@@ -150,8 +150,6 @@ theorem connectionCurvatureCoordAt_congr
     (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
     (hD : CovariantDerivative.ContMDiffCovariantDerivativeLocally D ∞)
     (hC : CovariantDerivative.ContMDiffCovariantDerivativeLocally C ∞)
-    (_hDC : ∀ (σ : (y : M) → TangentSpace I y) (y : M),
-      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) y → D σ y = C σ y)
     (x₀ : M) : ConnectionCurvatureCoordAt D x₀ ↔ ConnectionCurvatureCoordAt C x₀ := by
   exact iff_of_true (connection_curvature_coord_of_christoffel D hD x₀)
     (connection_curvature_coord_of_christoffel C hC x₀)

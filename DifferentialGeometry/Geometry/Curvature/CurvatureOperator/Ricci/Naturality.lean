@@ -35,7 +35,6 @@ omit [SigmaCompactSpace M] in
 private lemma pushforward_covApply_eq
     (g : SmoothRiemannianMetric I M) (Φ : M ≃ₘ⟮I, I⟯ M)
     {Y Z : ∀ x : M, TangentSpace I x}
-    (_hY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Y))
     (hZ : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Z)) :
     Diffeomorph.pushforward Φ
         (covApply (leviCivitaConnection (I := I) (Diffeomorph.pullbackMetric g Φ)) Y Z)
@@ -104,8 +103,8 @@ private lemma riemannSec_pullback_pointwise
       (mlieBracket I X Y x) hZ_at
     exact h
   rw [hterm1, hterm2, hterm3]
-  have hcovYZ_eq := pushforward_covApply_eq (I := I) g Φ hY hZ
-  have hcovXZ_eq := pushforward_covApply_eq (I := I) g Φ hX hZ
+  have hcovYZ_eq := pushforward_covApply_eq (I := I) g Φ (Y := Y) hZ
+  have hcovXZ_eq := pushforward_covApply_eq (I := I) g Φ (Y := X) hZ
   have hX_eval : mfderiv I I (⇑Φ) x (X x) = X' (Φ x) := by
     rw [hX'_def]; exact (Diffeomorph.pushforward_image (I := I) Φ X x).symm
   have hY_eval : mfderiv I I (⇑Φ) x (Y x) = Y' (Φ x) := by

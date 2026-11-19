@@ -557,7 +557,7 @@ private lemma W_chartFrame_expand
 
 private lemma diffCurv_arith_core
     {CR Sa Su T N G U : ℝ}
-    (_hCR : 0 ≤ CR) (_hSa : 0 ≤ Sa) (_hSu : 0 ≤ Su) (hT : 0 ≤ T)
+    (hT : 0 ≤ T)
     (hN : 0 ≤ N) (hG : 0 ≤ G) (hU : 0 ≤ U)
     (hSa_sq : Sa ^ 2 ≤ N * G) (hSu_sq : Su ^ 2 ≤ N * G * U) (hT_le : T ≤ N ^ 2 * G) :
     (CR * Sa * Su * T) ^ 2 ≤ CR ^ 2 * (N ^ 6 * G ^ 4) * U := by
@@ -573,7 +573,7 @@ private lemma diffCurv_arith_core
     _ = CR ^ 2 * (N ^ 6 * G ^ 4) * U := by ring
 
 private lemma diffCurv_coeff_sq_sum_le
-    {n : ℕ} {CR G U : ℝ} (hCR : 0 ≤ CR) (hG : 0 ≤ G) (hU : 0 ≤ U)
+    {n : ℕ} {CR G U : ℝ} (hG : 0 ≤ G) (hU : 0 ≤ U)
     (bi : Fin n → Fin n → ℝ) (ca du : Fin n → ℝ)
     (R : Fin n → Fin n → Fin n → Fin n → Fin n → ℝ)
     (hRbound : ∀ p q r s l, |R p q r s l| ≤ CR)
@@ -663,7 +663,7 @@ private lemma diffCurv_coeff_sq_sum_le
         ring
   have hSaTU_sq : (CR * Sa * Su * T) ^ 2 ≤
       CR ^ 2 * ((n : ℝ) ^ 6 * G ^ 4) * U :=
-    diffCurv_arith_core hCR hSa_nn hSu_nn hT_nn hn_nn hG hU hSa_sq hSu_sq hT_le
+    diffCurv_arith_core hT_nn hn_nn hG hU hSa_sq hSu_sq hT_le
   calc (∑ l : Fin n, coeff l ^ 2) ≤ (n : ℝ) * (CR * Sa * Su * T) ^ 2 :=
       hsum_coeff_sq
     _ ≤ (n : ℝ) * (CR ^ 2 * ((n : ℝ) ^ 6 * G ^ 4) * U) :=
@@ -677,7 +677,7 @@ private lemma nablaBaseSlotCurv_frameSum_normSq_le_chartConstants_mul_normSq_u
     (g : SmoothRiemannianMetric I M) (α : M) {x : M}
     (hx_base : x ∈ (trivializationAt E (TangentSpace I) α).baseSet)
     (hx_good : x ∈ chartLeviCivitaGoodSet (I := I) α)
-    {CR CG cg : ℝ} (hCR : 0 ≤ CR) (hCG : 0 ≤ CG) (hcg : 0 < cg)
+    {CR CG cg : ℝ} (hCG : 0 ≤ CG) (hcg : 0 < cg)
     (hCRbound : ∀ p q r s l : Fin (Module.finrank ℝ E),
       |nablaChartRiemannCoeff (I := I) g α p q r s l (extChartAt I α x)| ≤ CR)
     (hCGbound : ∀ ξ : Fin (Module.finrank ℝ E) → ℝ,
@@ -744,7 +744,7 @@ private lemma nablaBaseSlotCurv_frameSum_normSq_le_chartConstants_mul_normSq_u
     chartCoord_sq_sum_le (I := I) g α hx_base hcg hcgbound u
   have hcoeffsum_le : ∑ l : Fin (Module.finrank ℝ E), coeff l ^ 2 ≤
       CR ^ 2 * (Module.finrank ℝ E : ℝ) ^ 7 * cg⁻¹ ^ 4 * g.inner x u u :=
-    diffCurv_coeff_sq_sum_le hCR (le_of_lt (inv_pos.mpr hcg))
+    diffCurv_coeff_sq_sum_le (le_of_lt (inv_pos.mpr hcg))
       (metric_inner_self_nonneg (I := I) g x u) bi ca du R hCRbound hbi_sq hca_sq hdu_sq
   exact hgnorm_le.trans (by
     simpa only [mul_assoc] using mul_le_mul_of_nonneg_left hcoeffsum_le hCG)
@@ -835,7 +835,7 @@ theorem exists_continuous_nablaCurvSec_frameSum_gNorm_envelope
           (smoothOrthoFrame_smooth (I := I) g x a)) x) = 1 := hBon a
   have hpt := nablaBaseSlotCurv_frameSum_normSq_le_chartConstants_mul_normSq_u (I := I) g α hx_base
     hx_good
-    (CR := CR α) (CG := CG α) (cg := cg α) (hCR0 α) (hCG0 α) (hcg0 α)
+    (CR := CR α) (CG := CG α) (cg := cg α) (hCG0 α) (hcg0 α)
     (fun p q r s l => hCRbound α x hx_tsupport p q r s l)
     (fun ξ => hCGbound α x hx_tsupport ξ)
     (fun ξ => hcgbound α x hx_tsupport ξ)

@@ -516,7 +516,7 @@ theorem gInf_pde
           metricCovDerivNorm (I := I) q
             (gSeqExt (I := I) Φ R bf hsrc htgt k t) R z ≤ C)
     (hreg : Set.Iio 0 ⊆ X.D.regular)
-    {t : Real} (_ht : t ∈ X.D.regular) (htneg : t < 0)
+    {t : Real} (htneg : t < 0)
     (x : P.M)
     (v w : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted

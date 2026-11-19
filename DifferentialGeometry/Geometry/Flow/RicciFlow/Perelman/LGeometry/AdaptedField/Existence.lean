@@ -52,7 +52,7 @@ omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
 private theorem movingMetric_chartGram_contDiffOn
     (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSolutionOn (I := I) S) (T : Real)
-    {Omega : Set Real} (_hOmega : IsOpen Omega)
+    {Omega : Set Real}
     (hreg : ∀ s ∈ Omega, T - s ^ 2 ∈ D.regular) (x₀ : M)
     (i j : Fin (Module.finrank Real E)) :
     ContMDiffOn ((modelWithCornersSelf Real Real).prod I)
@@ -94,7 +94,7 @@ private theorem movingCov_smooth
   DifferentialGeometry.Geometry.Metric.Family.contMDiffOn_covDerivAlong_metricFamily
     (I := I) hOmega
     (fun x₀ i j =>
-      movingMetric_chartGram_contDiffOn S hS T hOmega hreg x₀ i j)
+      movingMetric_chartGram_contDiffOn S hS T hreg x₀ i j)
     halpha.contMDiffOn hY
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]

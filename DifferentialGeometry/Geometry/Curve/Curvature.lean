@@ -104,7 +104,7 @@ theorem curvatureVector_eq_speed_inv_sq_smul_covDerivAlong_sub
 
 theorem norm_covDerivAlong_unitTangent_eq_curvature_mul_speed
     {γ : ℝ → M} {g : SmoothRiemannianMetric I M} {x : ℝ}
-    (_hγ : ContMDiffAt 𝓘(ℝ, ℝ) I 2 γ x) (himm : velocity (I := I) γ x ≠ 0) :
+    (himm : velocity (I := I) γ x ≠ 0) :
     Real.sqrt (g.inner (γ x) (covDerivAlong g γ (fun y => unitTangent g γ y) x)
       (covDerivAlong g γ (fun y => unitTangent g γ y) x)) =
         curvature g γ x * speed g γ x := by

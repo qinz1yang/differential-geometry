@@ -918,7 +918,7 @@ private lemma heart_per_summand_swap [I.Boundaryless]
 
 private lemma heart_per_summand_riemann_form
     (g : SmoothRiemannianMetric I M)
-    {f : M → ℝ} (_hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (x : M)
+    {f : M → ℝ} (x : M)
     (W : Π b : M, TangentSpace I b)
     (hW : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% W))
     (i : Fin (Module.finrank ℝ E)) :
@@ -1023,7 +1023,7 @@ private lemma heart_per_summand_assembled [I.Boundaryless]
   set Gf : Π b : M, TangentSpace I b := fun b => gradFun (I := I) g f b with hGf_def
   set Q : Π b : M, TangentSpace I b := covApply cov B Gf with hQ_def
   have h_swap := heart_per_summand_swap (I := I) g hf x W hW i
-  have h_riem := heart_per_summand_riemann_form (I := I) g hf x W hW i
+  have h_riem := heart_per_summand_riemann_form (I := I) (f := f) g x W hW i
   have hB_smooth : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% B) :=
     smoothOrthoFrame_smooth (I := I) g x i
   have hGf_smooth : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Gf) :=

@@ -25,7 +25,7 @@ variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
 theorem riemannianEDistOf_antitone_of_ricci_nonnegative
     (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSolutionOn (I := I) S)
-    {a b : ℝ} (_hab : a ≤ b)
+    {a b : ℝ}
     (hslab : Icc a b ⊆ D.carrier)
     (hreg : Ioo a b ⊆ D.regular)
     (hRic : ∀ t ∈ Ioo a b, ∀ z : M, ∀ v : TangentSpace I z,

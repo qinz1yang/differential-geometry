@@ -329,9 +329,6 @@ theorem lichnerowiczRHSInFrame_eq_ricciEvolutionRHSInFrame_of_actions
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (roughLapRic : Real -> M -> Idx -> Idx -> Real)
     (t : Real) (x : M) (i j : Idx)
-    (_h_left : ricciLeftActionCompInFrame (I := I) S gInv frame
-        (ricciCompInFrame (I := I) S frame) t x i j =
-      ricciQuadraticCompInFrame (I := I) S gInv frame t x i j)
     (h_right : ricciRightActionCompInFrame (I := I) S gInv frame
         (ricciCompInFrame (I := I) S frame) t x i j =
       ricciQuadraticCompInFrame (I := I) S gInv frame t x i j) :
@@ -386,11 +383,6 @@ theorem ricciLichnerowiczSpecializesInFrame_of_actions
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (roughLapRic : Real -> M -> Idx -> Idx -> Real)
-    (h_left : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
-      (x : M) (i j : Idx),
-      ricciLeftActionCompInFrame (I := I) S gInv frame
-          (ricciCompInFrame (I := I) S frame) (t : Real) x i j =
-        ricciQuadraticCompInFrame (I := I) S gInv frame (t : Real) x i j)
     (h_right : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
       (x : M) (i j : Idx),
       ricciRightActionCompInFrame (I := I) S gInv frame
@@ -401,7 +393,7 @@ theorem ricciLichnerowiczSpecializesInFrame_of_actions
   intro t x i j
   exact lichnerowiczRHSInFrame_eq_ricciEvolutionRHSInFrame_of_actions
     (I := I) S Rm04 gInv frame roughLapRic t x i j
-    (h_left t x i j) (h_right t x i j)
+    (h_right t x i j)
 
 omit [DecidableEq Idx] in
 omit [SigmaCompactSpace M] [T2Space M] in
@@ -418,9 +410,6 @@ theorem ricciLichnerowiczSpecializesInFrame_of_symm
       (I := I) S Rm04 gInv frame roughLapRic :=
   ricciLichnerowiczSpecializesInFrame_of_actions
     (I := I) S Rm04 gInv frame roughLapRic
-    (fun t x i j =>
-      ricciLeftActionCompInFrame_eq_quadratic
-        (I := I) S gInv frame (t : Real) x i j)
     (fun t x i j =>
       ricciRightActionCompInFrame_eq_quadratic_of_symm
         (I := I) S gInv frame hRic hInv (t : Real) x i j)
@@ -439,10 +428,7 @@ theorem ricciLichnerowiczSpecializesInFrame_regular
     RicciLichnerowiczSpecializesInFrame
       (I := I) S Rm04 gInv frame roughLapRic := by
   refine ricciLichnerowiczSpecializesInFrame_of_actions
-    (I := I) S Rm04 gInv frame roughLapRic ?_ ?_
-  · intro t x i j
-    exact ricciLeftActionCompInFrame_eq_quadratic
-      (I := I) S gInv frame (t : Real) x i j
+    (I := I) S Rm04 gInv frame roughLapRic ?_
   · intro t x i j
     exact ricciRightActionCompInFrame_eq_quadratic_at
       (I := I) S gInv frame (t : Real) x i j
@@ -717,9 +703,6 @@ theorem ricciLichAt
         (ricciCompInFrame (I := I) S frame)
         (raisedRicciCompInFrame (I := I) S gInv frame)
         (t : Real) x i j) D.carrier (t : Real) := by
-  have hLeft :=
-    ricciLeftActionCompInFrame_eq_quadratic
-      (I := I) S gInv frame (t : Real) x i j
   have hRight :=
     ricciRightActionCompInFrame_eq_quadratic_at
       (I := I) S gInv frame (t : Real) x i j hInv hRic
@@ -731,7 +714,7 @@ theorem ricciLichAt
         ricciEvolutionRHSInFrame (I := I) S Rm04 gInv frame roughLapRic
           (t : Real) x i j :=
     lichnerowiczRHSInFrame_eq_ricciEvolutionRHSInFrame_of_actions
-      (I := I) S Rm04 gInv frame roughLapRic (t : Real) x i j hLeft hRight
+      (I := I) S Rm04 gInv frame roughLapRic (t : Real) x i j hRight
   exact hRicci.congr_deriv hSpec.symm
 
 omit [SigmaCompactSpace M] in

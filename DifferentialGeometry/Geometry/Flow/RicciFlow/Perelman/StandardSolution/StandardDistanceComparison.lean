@@ -26,7 +26,7 @@ theorem PartialStandardSolution.riemannianEDistOf_le_initial
     exact (mem_lifetimeInterval_regular S.lifetime S.lifetime_pos s).mpr
       ⟨hs.1, (ENNReal.ofReal_le_ofReal hs.2.le).trans_lt htime.2⟩
   have hanti := riemannianEDistOf_antitone_of_ricci_nonnegative
-    S.toSolutionOn S.isSolutionOn htime.1 hslab hreg
+    S.toSolutionOn S.isSolutionOn hslab hreg
     (fun s hs z v =>
       S.ricciTensor_nonnegative s (hslab ⟨hs.1.le, hs.2.le⟩) z v) x y
   have h := hanti ⟨le_rfl, htime.1⟩ ⟨htime.1, le_rfl⟩ htime.1

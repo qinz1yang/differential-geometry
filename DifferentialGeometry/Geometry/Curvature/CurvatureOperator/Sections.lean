@@ -152,11 +152,10 @@ lemma riemannSec_eq_of_Y_eq_at
 
 omit [CompleteSpace E] [FiniteDimensional ℝ E] [SigmaCompactSpace M] [T2Space M]
     [BoundarylessManifold I M] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
-    [FiniteDimensional ℝ F] in
+    [FiniteDimensional ℝ F] [IsManifold I ∞ M] in
 private lemma covApply_eventuallyEq_of_Z_eq
     (cov : CovariantDerivative I F V)
     {Y : Π b : M, TangentSpace I b} {Z Z' : Π b : M, V b} {x : M}
-    (_hY : MDiff (T% Y))
     (hZ : MDiff (T% Z)) (hZ' : MDiff (T% Z'))
     (hZZ' : ∀ᶠ b in 𝓝 x, Z b = Z' b) :
     ∀ᶠ b in 𝓝 x, covApply cov Y Z b = covApply cov Y Z' b := by
@@ -186,8 +185,6 @@ lemma riemannSec_eq_of_Z_eventuallyEq
     (hZZ' : ∀ᶠ b in 𝓝 x, Z b = Z' b) :
     riemannSec cov X Y Z x = riemannSec cov X Y Z' x := by
   classical
-  have hY_mdiff : MDiff (T% Y) := hY.mdifferentiable (by simp)
-  have hX_mdiff : MDiff (T% X) := hX.mdifferentiable (by simp)
   have hZ_mdiff : MDiff (T% Z) := by
     have : ContMDiff I (I.prod 𝓘(ℝ, F)) ∞ (T% Z) :=
       hZ.of_le (by exact_mod_cast le_self_add)
@@ -208,9 +205,9 @@ lemma riemannSec_eq_of_Z_eventuallyEq
   have hcXZ'_at : MDiffAt (T% (covApply cov X Z')) x :=
     covApply_mdifferentiableAt_local (cov := cov) hX_at hZ'
   have hev_cYZ : ∀ᶠ b in 𝓝 x, covApply cov Y Z b = covApply cov Y Z' b :=
-    covApply_eventuallyEq_of_Z_eq cov hY_mdiff hZ_mdiff hZ'_mdiff hZZ'
+    covApply_eventuallyEq_of_Z_eq cov (Y := Y) hZ_mdiff hZ'_mdiff hZZ'
   have hev_cXZ : ∀ᶠ b in 𝓝 x, covApply cov X Z b = covApply cov X Z' b :=
-    covApply_eventuallyEq_of_Z_eq cov hX_mdiff hZ_mdiff hZ'_mdiff hZZ'
+    covApply_eventuallyEq_of_Z_eq cov (Y := X) hZ_mdiff hZ'_mdiff hZZ'
   have hT1 : cov.toFun (covApply cov Y Z) x = cov.toFun (covApply cov Y Z') x :=
     cov.isCovariantDerivativeOnUniv.congr_of_eventuallyEq
       hcYZ_at hcYZ'_at Filter.univ_mem hev_cYZ

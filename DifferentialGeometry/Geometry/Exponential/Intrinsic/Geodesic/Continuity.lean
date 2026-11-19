@@ -1555,8 +1555,7 @@ private theorem intrinsicGeodesic_junctionData_of_lift_continuousOn
           (intrinsicGeodesic (I := I) g hEnorm p v) t,
         deriv (DifferentialGeometry.Geometry.Riemannian.AlongCurve.chartCurve (I := I) α
           (intrinsicGeodesic (I := I) g hEnorm p v)) t) : E × E))
-    {x₀ w₀ : E} (_hx₀ : x₀ = (z v₀).1) (_hw₀ : w₀ = (z v₀).2)
-    (_hx₀_int : x₀ ∈ interior (extChartAt I α).target) (hz0 : z v₀ = (x₀, w₀))
+    {x₀ w₀ : E} (hz0 : z v₀ = (x₀, w₀))
     {r₀ a c : ℝ} (hr₀ : 0 < r₀) (ht_mem : t ∈ Set.Ioo a c)
     (hlift_cont : ContinuousOn
       (fun vs : TangentSpace I p × ℝ =>
@@ -1779,7 +1778,7 @@ private theorem intrinsicVelocityLift_continuousOn_step
     rw [← hα_def]; exact mem_chart_source H α
   obtain ⟨rz, hrz, hz_cont, hgeo⟩ :=
     intrinsicGeodesic_junctionData_of_lift_continuousOn (I := I) g hEnorm p v₀ τ
-      (α := α) hα_source (z := z) hz_def (x₀ := x₀) (w₀ := w₀) hx₀_def hw₀_def hx₀ hz0
+      (α := α) hα_source (z := z) hz_def (x₀ := x₀) (w₀ := w₀) hz0
       hr₀ hτ_mem hlift_cont
   exact intrinsicVelocityLift_window_of_junction_data (I := I) g hEnorm p v₀ α
     (x₀ := x₀) (w₀ := w₀) hx₀ (z := z) (tₖ := τ) (rz := rz) hrz hz_cont hz0 hgeo
@@ -2721,20 +2720,10 @@ private theorem intrinsicVelocityLift_step_uniformWidth
     with hz_def
   set x₀ : E := (z v₀).1 with hx₀_def
   set w₀ : E := (z v₀).2 with hw₀_def
-  have hx₀_eq : x₀ = extChartAt I α (intrinsicGeodesic (I := I) g hEnorm p v₀ τ) := by
-    simp only [hx₀_def, hz_def,
-      DifferentialGeometry.Geometry.Riemannian.AlongCurve.chartCurve_def]
-  have hx₀ : x₀ ∈ interior (extChartAt I α).target := by
-    rw [hx₀_eq]
-    have hsrc' : intrinsicGeodesic (I := I) g hEnorm p v₀ τ ∈ (extChartAt I α).source := by
-      rw [extChartAt_source]; exact hα_source
-    exact
-      Integral.DivergenceTheorem.extChartAt_target_subset_interior_of_boundaryless
-      (I := I) α ((extChartAt I α).map_source hsrc')
   have hz0 : z v₀ = (x₀, w₀) := by rw [hx₀_def, hw₀_def]
   obtain ⟨rz, hrz, hz_cont, _hgeo⟩ :=
     intrinsicGeodesic_junctionData_of_lift_continuousOn (I := I) g hEnorm p v₀ τ
-      (α := α) hα_source (z := z) hz_def (x₀ := x₀) (w₀ := w₀) hx₀_def hw₀_def hx₀ hz0
+      (α := α) hα_source (z := z) hz_def (x₀ := x₀) (w₀ := w₀) hz0
       hr₀ hτ_mem hlift_cont
   set L : TangentSpace I p × ℝ → TangentBundle I M :=
     fun vs => intrinsicVelocityLift (I := I) g hEnorm p vs.1 vs.2 with hL_def
@@ -2997,7 +2986,7 @@ theorem intrinsicGeodesic_tangentLift_jointContinuity
     have hα_source : intrinsicGeodesic (I := I) g hEnorm p v₀ t ∈ (chartAt H α).source := by
       rw [hα_foot]; exact mem_chart_source H α
     exact intrinsicGeodesic_junctionData_of_lift_continuousOn (I := I) g hEnorm p v₀ t
-      (α := α) hα_source (z := z) hz_def (x₀ := x₀) (w₀ := w₀) hx₀_def hw₀_def hx₀ hz0
+      (α := α) hα_source (z := z) hz_def (x₀ := x₀) (w₀ := w₀) hz0
       hr₀ ht_mem hlift
   exact intrinsicVelocityLift_window_of_junction_data (I := I) g hEnorm p v₀ α
     (x₀ := x₀) (w₀ := w₀) hx₀ (z := z) (tₖ := t) (rz := rz) hrz hz_cont hz0 hgeo

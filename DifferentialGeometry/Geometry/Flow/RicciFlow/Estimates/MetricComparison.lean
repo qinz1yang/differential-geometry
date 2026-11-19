@@ -96,7 +96,7 @@ theorem metric_inner_antitoneOn_of_ricci_nonnegative
     {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSolutionOn (I := I) S)
-    {a b : Real} (_hab : a < b)
+    {a b : Real}
     (hslab : Set.Icc a b ⊆ D.carrier)
     (hreg : Set.Ioc a b ⊆ D.regular)
     (hRic : ∀ t ∈ Set.Icc a b, ∀ x : M, ∀ v : TangentSpace I x,

@@ -876,7 +876,7 @@ theorem hamilton_trace_harnack_distance
     intro t ht
     exact D.regular_subset (hpathRegular ht)
   have hmetricAnti := metric_inner_antitoneOn_of_ricci_nonnegative
-    (I := I) S hS htimes hcarrier
+    (I := I) S hS hcarrier
       (fun t ht => hpathRegular ⟨ht.1.le, ht.2⟩) hRic
   let energy : Real → Real := fun t =>
     (S.base.metric t).inner (gamma t)

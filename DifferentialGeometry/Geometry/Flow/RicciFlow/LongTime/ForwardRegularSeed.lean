@@ -59,7 +59,6 @@ private theorem small_seed_norm_le_forward_CXSP {H : ObservedHistory.{u}}
 
 private theorem ball_half_subset_of_quad_four_forward_CXSP
     {P : OrientedThreeStage.{u}} (g h : P.Metric) (p : P.Carrier) {r : ℝ}
-    (_hr : 0 < r)
     (hquad : ∀ z (v : TangentSpace ThreeModel z), g.inner z v v ≤ 4 * h.inner z v v) :
     riemannianBallOf h p (r / 2) ⊆ riemannianBallOf g p r := by
   intro z hz
@@ -140,7 +139,7 @@ private theorem small_seed_forward_of_stage_bounds_CXSP
   have hzτ : zt ∈ riemannianBallOf (H.stageMetric (H.activeStage t) τ) p (r / 2) :=
     (LongTime.metricBall_heq (congrArg H.stage hstage)
       (stage_metric_heq_forward_CXSP H hstage τ) hp hzt.symm (r / 2)).mp hz
-  have hztBall := ball_half_subset_of_quad_four_forward_CXSP _ _ p hr hquad hzτ
+  have hztBall := ball_half_subset_of_quad_four_forward_CXSP _ _ p hquad hzτ
   obtain ⟨B, hB⟩ := htraces zt hztBall
   have hBK : B.isRmBoundedBy (hat := hat) K := by
     have h := (B.isRmControlled_iff_isRmBoundedBy (by positivity)).mp hB

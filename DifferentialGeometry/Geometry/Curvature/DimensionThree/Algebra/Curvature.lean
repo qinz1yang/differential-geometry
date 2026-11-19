@@ -359,7 +359,7 @@ private theorem isAlgCurvForm_smul_fourth {V : Type*} [AddCommGroup V] [Module R
 
 theorem eq_ricci_formula_of_finrank_eq_three {V : Type*}
     [NormedAddCommGroup V] [InnerProductSpace Real V]
-    (_h : Module.finrank Real V = 3) (R : V -> V -> V -> V -> Real)
+    (R : V -> V -> V -> V -> Real)
     (hR : IsAlgCurvForm R) (Ric : V -> V -> Real) (S : Real)
     (b : OrthonormalBasis (Fin 3) Real V)
     (hRic : forall x z, Ric x z = ∑ i, R (b i) x (b i) z)

@@ -85,12 +85,6 @@ theorem physical_unitTangent_covariant_norm (c : ProductCurve M)
   let γ := fun x => c.physicalLift lambda x t
   let G := coverProductMetric (g t) 1 zero_lt_one
   let V := fun x => c.physicalField lambda (c.unitTangent g lambda) x t
-  let Φ := (Diffeomorph.refl I M ∞).prodCongr
-    (LinearEquiv.smulOfNeZero ℝ ℝ lambda hlambda.ne').toContinuousLinearEquiv.toDiffeomorph
-  have hγtop : ContMDiffAt 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, ℝ)) ∞ γ x :=
-    (Φ.contMDiff.comp (c.coverLift_space_contMDiff hc t ht)).contMDiffAt
-  have hγ : ContMDiffAt 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, ℝ)) 2 γ x :=
-    hγtop.of_le (by norm_num)
   have himm : DifferentialGeometry.Geometry.Curvature.velocity (I := I.prod 𝓘(ℝ, ℝ)) γ x ≠ 0 := by
     intro hzero
     have hspeedG : DifferentialGeometry.Geometry.Curvature.speed G γ x = 0 := by
@@ -131,7 +125,7 @@ theorem physical_unitTangent_covariant_norm (c : ProductCurve M)
     exact c.physicalLift_speed g lambda hlambda.ne' hc x t ht
   have hgen :=
     DifferentialGeometry.Geometry.Curvature.norm_covDerivAlong_unitTangent_eq_curvature_mul_speed
-      (g := G) (γ := γ) hγ himm
+      (g := G) (γ := γ) himm
   rw [hV, hcurv, hspeed] at hgen
   exact hgen
 

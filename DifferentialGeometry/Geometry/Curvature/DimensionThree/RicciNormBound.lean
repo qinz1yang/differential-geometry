@@ -96,7 +96,7 @@ private theorem ricci_quadratic_basis
 
 omit [FiniteDimensional ℝ V] in
 private theorem ricci_norm_identity
-    (h : Module.finrank ℝ V = 3) (R : V → V → V → V → ℝ)
+    (R : V → V → V → V → ℝ)
     (hR : IsAlgCurvForm R) (Ric : V → V → ℝ) (S : ℝ)
     (b : OrthonormalBasis (Fin 3) ℝ V)
     (hRic : ∀ x z, Ric x z = ∑ i, R (b i) x (b i) z)
@@ -104,7 +104,7 @@ private theorem ricci_norm_identity
     (∑ i, ∑ j, ∑ k, ∑ l, (R (b i) (b j) (b k) (b l)) ^ 2) =
       4 * (∑ i, ∑ j, (Ric (b i) (b j)) ^ 2) - S ^ 2 := by
   classical
-  have hformula := eq_ricci_formula_of_finrank_eq_three h R hR Ric S b hRic hS
+  have hformula := eq_ricci_formula_of_finrank_eq_three R hR Ric S b hRic hS
   have hcomp (i j k l : Fin 3) :
       R (b i) (b j) (b k) (b l) =
         Ric (b i) (b k) * delta3 j l - Ric (b j) (b k) * delta3 i l -
@@ -133,7 +133,7 @@ private theorem ricci_norm_identity
 
 omit [FiniteDimensional ℝ V] in
 theorem riemannNormSq_le_three_mul_scalar_sq_of_ricci_nonneg
-    (h : Module.finrank ℝ V = 3) (R : V → V → V → V → ℝ)
+    (R : V → V → V → V → ℝ)
     (hR : IsAlgCurvForm R) (Ric : V → V → ℝ) (S : ℝ)
     (b : OrthonormalBasis (Fin 3) ℝ V)
     (hRic : ∀ x z, Ric x z = ∑ i, R (b i) x (b i) z)
@@ -181,7 +181,7 @@ theorem riemannNormSq_le_three_mul_scalar_sq_of_ricci_nonneg
     ring
   have hsqle : (∑ i, ∑ j, (a i j) ^ 2) ≤ S ^ 2 := by
     nlinarith [hminor 0 1, hminor 0 2, hminor 1 2]
-  have hnorm := ricci_norm_identity h R hR Ric S b hRic hS
+  have hnorm := ricci_norm_identity R hR Ric S b hRic hS
   change (∑ i, ∑ j, ∑ k, ∑ l, (R (b i) (b j) (b k) (b l)) ^ 2) =
     4 * (∑ i, ∑ j, (a i j) ^ 2) - S ^ 2 at hnorm
   nlinarith

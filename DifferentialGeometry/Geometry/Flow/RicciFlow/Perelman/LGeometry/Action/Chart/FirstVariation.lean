@@ -934,7 +934,6 @@ private theorem inner_quadraticVariationalForce_eq_lChartForce
     (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSolutionOn (I := I) S) (T a : Real) (p : M)
     {L : Real} (u : timeH1 E L) (r : Real) (w : E)
-    (_hr : r ∈ Icc (0 : Real) L)
     (hreg : T - (a + r) ^ 2 ∈ D.regular)
     (hx : u.toFun r ∈ interior (extChartAt I p).target) :
     inner Real
@@ -1109,7 +1108,7 @@ theorem hasDerivAt_lChartAction_line
         (chartGramOp (I := I) S.family p
           (T - (a + r) ^ 2, u.toFun r) (u.deriv r)) (v.deriv r)
   rw [inner_quadraticVariationalForce_eq_lChartForce (I := I) S hS T a p u r
-    (v.toFun r) hr' (hreg r hr') hx]
+    (v.toFun r) (hreg r hr') hx]
 
 omit [SigmaCompactSpace M] in
 theorem lChartAction_weak_euler_lagrange_of_isLocalMinOn

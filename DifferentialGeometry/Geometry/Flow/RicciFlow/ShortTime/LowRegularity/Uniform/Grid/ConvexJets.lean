@@ -130,7 +130,7 @@ structure HasUniformConvexPerturbationJetBounds
 omit [BoundarylessManifold I M] in
 private theorem convex_hs_norm_le
     (g : SmoothRiemannianMetric I M) (q : ℝ)
-    (T T' : SmoothCcTensor g 0 2) {R s : ℝ} (_hR : 0 ≤ R)
+    (T T' : SmoothCcTensor g 0 2) {R s : ℝ}
     (hT : ‖ccTensorToHs (I := I) (M := M) g 2 q T‖ ≤ R)
     (hT' : ‖ccTensorToHs (I := I) (M := M) g 2 q T'‖ ≤ R)
     (hs : s ∈ Set.Icc (0 : ℝ) 1) :
@@ -171,7 +171,7 @@ theorem convex_h23_of_act
   obtain ⟨hact₂, hact₃⟩ := hK.bounds g hEq hjet
   constructor
   · intro T T' R hR hT hT' s hs
-    have hpath := convex_hs_norm_le (I := I) (M := M) g 2 T T' hR hT hT' hs
+    have hpath := convex_hs_norm_le (I := I) (M := M) g 2 T T' hT hT' hs
     have hsum := covsum_hs_two (I := I) (M := M) g 2 hact₂
       (convexPerturbation (I := I) g T T' s)
     have hsum' : (∑ j ∈ Finset.range 3,
@@ -189,7 +189,7 @@ theorem convex_h23_of_act
           (iteratedCovGrad (I := I) g 0 2 j
             (convexPerturbation (I := I) g T T' s))) hsum' 2)
   · intro T T' R hR hT hT' s hs
-    have hpath := convex_hs_norm_le (I := I) (M := M) g 3 T T' hR hT hT' hs
+    have hpath := convex_hs_norm_le (I := I) (M := M) g 3 T T' hT hT' hs
     have hsum := covsum_hs_three (I := I) (M := M) g 2 hact₂ hact₃
       (convexPerturbation (I := I) g T T' s)
     have hsum' : (∑ j ∈ Finset.range 4,

@@ -487,7 +487,7 @@ theorem exists_complete_smooth_flow_limit_subsequence_of_halfLine_regularity
     have htneg : t < 0 := by
       simpa only [hregular, Set.mem_Iio] using ht
     exact HalfLineMetricConvergenceData.gInf_pde (I := I) Φ₀ co cLow hcLow hbound hcovTail
-      (fun s hs => by simpa only [hregular] using hs) ht htneg x v w
+      (fun s hs => by simpa only [hregular] using hs) htneg x v w
   have hsol : DifferentialGeometry.RicciFlow.IsSolutionOn (I := I)
       ({ base := { metric := co.gInf } } :
         DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := mc.limit.M) Y.D) :=

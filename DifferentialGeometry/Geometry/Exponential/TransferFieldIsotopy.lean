@@ -32,7 +32,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 variable (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (hEnorm : IsMetricNorm g)
 
 theorem exists_CkSmall_transfer_field_with_isotopy [ConnectedSpace M] (A : CkAtlas 𝓘(ℝ, E) M)
-    {D D1 D2 V : Set M} (_hD : IsCompact D) (hD1 : IsCompact D1) (hD2 : IsCompact D2)
+    {D D1 D2 V : Set M} (hD1 : IsCompact D1) (hD2 : IsCompact D2)
     (hDD1 : D ⊆ D1) (hD12 : D1 ⊆ interior D2) (hD2A : D2 ⊆ A.cover) (_hV : IsOpen V)
     (hD2V : D2 ⊆ V) (k : ℕ) (hk : 1 ≤ k) :
     ∃ O : Set M, IsOpen O ∧ D2 ⊆ O ∧ ∃ ρ : ℝ, 0 < ρ ∧
@@ -70,7 +70,7 @@ universe u
 
 theorem exists_CkSmall_transfer_field_with_isotopy_finiteVolumeHyperbolic (Hm : FiniteVolumeHyperbolicModel.{u})
     (A : CkAtlas (𝓡 3) Hm.Carrier) {D D1 D2 V : Set Hm.Carrier}
-    (hD : IsCompact D) (hD1 : IsCompact D1) (hD2 : IsCompact D2)
+    (hD1 : IsCompact D1) (hD2 : IsCompact D2)
     (hDD1 : D ⊆ D1) (hD12 : D1 ⊆ interior D2) (hD2A : D2 ⊆ A.cover) (hV : IsOpen V)
     (hD2V : D2 ⊆ V) (k : ℕ) (hk : 1 ≤ k) :
     withS99% Hm as hE,
@@ -99,6 +99,6 @@ theorem exists_CkSmall_transfer_field_with_isotopy_finiteVolumeHyperbolic (Hm : 
             (∀ μ ∈ Icc (0 : ℝ) 1, ∀ p : Hm.Carrier,
               riemannianEDistOf Hm.metric p (Ψ μ 0 p) ≤ ENNReal.ofReal ε) :=
   withS99% Hm as hE,
-    exists_CkSmall_transfer_field_with_isotopy Hm.metric hE A hD hD1 hD2 hDD1 hD12 hD2A hV hD2V k hk
+    exists_CkSmall_transfer_field_with_isotopy Hm.metric hE A hD1 hD2 hDD1 hD12 hD2A hV hD2V k hk
 
 end DifferentialGeometry.Geometry.Riemannian.Exponential

@@ -857,7 +857,7 @@ private theorem exists_unified_chartFlow_data_inf
 omit [T2Space (TangentBundle I M)] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem exists_unified_chartFlow_data_nat
-    (g : SmoothRiemannianMetric I M) (p : M) (n : ℕ) (_hn : 1 ≤ n) :
+    (g : SmoothRiemannianMetric I M) (p : M) (n : ℕ) :
     ∃ (Φ : (E × E) × ℝ → E × E) (ρ T T_match : ℝ),
       0 < ρ ∧ 0 < T ∧ 0 < T_match ∧ T_match ≤ T ∧
       ContDiffOn ℝ (n : ℕ∞) Φ
@@ -1012,14 +1012,14 @@ private lemma expMap_contMDiffAtN_of_chartData
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem expMap_contMDiffAtN_of_norm_lt
-    (g : SmoothRiemannianMetric I M) (p : M) (n : ℕ) (hn : 1 ≤ n) :
+    (g : SmoothRiemannianMetric I M) (p : M) (n : ℕ) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ w : E, ‖w‖ < δ →
       ContMDiffAt 𝓘(ℝ, E) I ((n : ℕ∞) : WithTop ℕ∞)
         (fun u : E => (expMap (I := I) g p (show TangentSpace I p from u) : M))
         w := by
   obtain ⟨Φ, ρ, T, T_match, hρ_pos, hT_pos, hT_match_pos, hT_match_le_T,
     hΦ_cd, _hΦ_initial0, hΦ_initial_v, hΦ_target, hΦ_phase, _hΦ_const_zero, _hF_int⟩ :=
-    exists_unified_chartFlow_data_nat (I := I) g p n hn
+    exists_unified_chartFlow_data_nat (I := I) g p n
   exact ⟨(T_match / 2) * ρ, by positivity, fun w hw =>
     expMap_contMDiffAtN_of_chartData g p n hT_match_pos hT_match_le_T hΦ_cd
       hΦ_initial_v hΦ_target hΦ_phase hw⟩

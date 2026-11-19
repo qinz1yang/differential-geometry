@@ -26,7 +26,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 theorem eq_scalar_div_six_formula_of_einstein_finrank_eq_three {V : Type*}
     [NormedAddCommGroup V] [InnerProductSpace Real V]
-    (h : Module.finrank Real V = 3) (R : V -> V -> V -> V -> Real)
+    (R : V -> V -> V -> V -> Real)
     (hR : IsAlgCurvForm R) (Ric : V -> V -> Real) (S : Real)
     (b : OrthonormalBasis (Fin 3) Real V)
     (hRic : forall x z, Ric x z = ∑ i, R (b i) x (b i) z)
@@ -35,7 +35,7 @@ theorem eq_scalar_div_six_formula_of_einstein_finrank_eq_three {V : Type*}
     forall x y z w, R x y z w =
       (S / 6) * (inner Real x z * inner Real y w - inner Real y z * inner Real x w) := by
   intro x y z w
-  rw [eq_ricci_formula_of_finrank_eq_three h R hR Ric S b hRic hS x y z w]
+  rw [eq_ricci_formula_of_finrank_eq_three R hR Ric S b hRic hS x y z w]
   rw [hEin x z, hEin y z, hEin x w, hEin y w]
   ring
 
