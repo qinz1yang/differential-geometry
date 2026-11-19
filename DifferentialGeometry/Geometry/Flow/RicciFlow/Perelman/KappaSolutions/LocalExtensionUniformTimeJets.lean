@@ -1,23 +1,194 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.OpenChartTimeJets
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniformOrdinaryMetricJets
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.WithinTower
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.TimeJets
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ClosedWindowMetricFields
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniformTimeJetConvergence
+public import DifferentialGeometry.Geometry.Metric.Coordinates.OpenRestriction
+public import DifferentialGeometry.Geometry.Metric.OpenRestrictionVolume
 import all Mathlib.Algebra.GroupWithZero.Defs
 import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
 import all Mathlib.Data.FunLike.Basic
 import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
 import all Mathlib.Topology.Algebra.Ring.Real
 import all Mathlib.Topology.Neighborhoods
 
 @[expose] public section
 
-set_option autoImplicit false
 noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+section
+
+open DifferentialGeometry.Tensor.Coordinates
+open _root_.Bundle Filter Set
+open scoped _root_.Manifold ContDiff _root_.Topology
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor.Multilinear
+open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.DivergenceTheorem
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [CompleteSpace E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
+
+private theorem ambient_time_jet_chart_eq_local
+    (U : TopologicalSpace.Opens M) [SigmaCompactSpace U]
+    {D : RealTimeInterval} (T : SolutionOn (I := I) (M := U) D) (hT : IsSolutionOn T)
+    {b t : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b) (ht : t ≤ b)
+    (g : ℝ → SmoothRiemannianMetric I M)
+    (hmetric : ∀ s, T.base.metric s = (g s).restrictOpen (I := I) U)
+    (B : ℕ → ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2)
+    (hBzero : ∀ s, B 0 s = metricTensorField (g s))
+    (hB : ∀ q s, s ≤ b → ∀ x : M,
+      HasDerivWithinAt (fun u => B q u x) (B (q + 1) s x) (Iic b) s)
+    (p x : U) (hx : (x : M) ∈ (chartAt H (p : M)).source) (q : ℕ)
+    (slots : Fin 2 → Fin (Module.finrank ℝ E)) :
+    B q t (x : M) (fun j => chartBasisVecFiber (I := I) (p : M) (slots j) (x : M)) =
+      (iteratedDerivWithin q (fun s => metricTensorField (T.base.metric s) x) (Iic b) t)
+        (fun j => chartBasisVecFiber (I := I) p (slots j) x) := by
+  obtain ⟨C, hCzero, hC⟩ := exists_ancient_ordinary_metric_time_jets T hT hcarrier hregular
+  let vM : Fin 2 → TangentSpace I (x : M) :=
+    fun j => chartBasisVecFiber (I := I) (p : M) (slots j) (x : M)
+  let vU : Fin 2 → TangentSpace I x := fun j => chartBasisVecFiber (I := I) p (slots j) x
+  let f (q : ℕ) (s : ℝ) := B q s (x : M) vM
+  let h (q : ℕ) (s : ℝ) := C q s x vU
+  have hf (q : ℕ) (s : ℝ) (hs : s ∈ Iic b) :
+      HasDerivWithinAt (f q) (f (q + 1) s) (Iic b) s :=
+    (tensor0SEvalCLM (I := I) (x := (x : M)) vM).hasFDerivAt.comp_hasDerivWithinAt s
+      (hB q s hs (x : M))
+  have hh (q : ℕ) (s : ℝ) (hs : s ∈ Iic b) :
+      HasDerivWithinAt (h q) (h (q + 1) s) (Iic b) s :=
+    (tensor0SEvalCLM (I := I) (x := x) vU).hasFDerivAt.comp_hasDerivWithinAt s
+      (hC q s hs x).2
+  have hzero (s : ℝ) (_hs : s ∈ Iic b) : f 0 s = h 0 s := by
+    change B 0 s (x : M) vM = C 0 s x vU
+    calc
+      _ = (g s).inner (x : M) (vM 0) (vM 1) := by rw [hBzero, metricTensorField_apply]
+      _ = (T.base.metric s).inner x (vU 0) (vU 1) := by
+        rw [hmetric, SmoothRiemannianMetric.restrictOpen_inner]
+        dsimp only [vM, vU]
+        rw [chartBasisVecFiber_open U p x hx, chartBasisVecFiber_open U p x hx]
+      _ = C 0 s x vU := by rw [hCzero, metricTensorField_apply]
+  have heq : f q t = h q t :=
+    (DifferentialGeometry.Analysis.derivWithin_tower_eq f h
+      (fun q t ht => ((hf q t ht).derivWithin (uniqueDiffOn_Iic b t ht)).symm)
+      (fun q t ht => ((hh q t ht).derivWithin (uniqueDiffOn_Iic b t ht)).symm)
+      hzero q) ht
+  change B q t (x : M) vM = C q t x vU at heq
+  rw [(hC q t ht x).1] at heq
+  exact heq
+
+private theorem ambient_time_jet_chart_eq_local_on_closedWindow
+    (U : TopologicalSpace.Opens M) [SigmaCompactSpace U]
+    {D : RealTimeInterval} (T : SolutionOn (I := I) (M := U) D) (hT : IsSolutionOn T)
+    {a c b t : ℝ} (hac : a < c) (hcb : c < b)
+    (hslab : Icc a b ⊆ D.carrier) (hregular : Ioo a b ⊆ D.regular)
+    (ht : t ∈ Icc c b)
+    (g : ℝ → SmoothRiemannianMetric I M)
+    (hmetric : ∀ s, T.base.metric s = (g s).restrictOpen (I := I) U)
+    (B : ℕ → ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2)
+    (hBzero : ∀ s, B 0 s = metricTensorField (g s))
+    (hB : ∀ q s, s ∈ Icc c b → ∀ x : M,
+      HasDerivWithinAt (fun u => B q u x) (B (q + 1) s x) (Icc c b) s)
+    (p x : U) (hx : (x : M) ∈ (chartAt H (p : M)).source) (q : ℕ)
+    (slots : Fin 2 → Fin (Module.finrank ℝ E)) :
+    B q t (x : M) (fun j => chartBasisVecFiber (I := I) (p : M) (slots j) (x : M)) =
+      (iteratedDerivWithin q (fun s => metricTensorField (T.base.metric s) x) (Icc c b) t)
+        (fun j => chartBasisVecFiber (I := I) p (slots j) x) := by
+  obtain ⟨C, hCzero, hC⟩ := CanonicalNeighborhood.exists_closedWindow_metric_time_fields T hT hac hcb hslab hregular
+  let vM : Fin 2 → TangentSpace I (x : M) :=
+    fun j => chartBasisVecFiber (I := I) (p : M) (slots j) (x : M)
+  let vU : Fin 2 → TangentSpace I x := fun j => chartBasisVecFiber (I := I) p (slots j) x
+  let f (q : ℕ) (s : ℝ) := B q s (x : M) vM
+  let h (q : ℕ) (s : ℝ) := C q s x vU
+  have hf (q : ℕ) (s : ℝ) (hs : s ∈ Icc c b) :
+      HasDerivWithinAt (f q) (f (q + 1) s) (Icc c b) s :=
+    (tensor0SEvalCLM (I := I) (x := (x : M)) vM).hasFDerivAt.comp_hasDerivWithinAt s
+      (hB q s hs (x : M))
+  have hh (q : ℕ) (s : ℝ) (hs : s ∈ Icc c b) :
+      HasDerivWithinAt (h q) (h (q + 1) s) (Icc c b) s :=
+    (tensor0SEvalCLM (I := I) (x := x) vU).hasFDerivAt.comp_hasDerivWithinAt s
+      (hC q s hs x).2
+  have hzero (s : ℝ) (_hs : s ∈ Icc c b) : f 0 s = h 0 s := by
+    change B 0 s (x : M) vM = C 0 s x vU
+    calc
+      _ = (g s).inner (x : M) (vM 0) (vM 1) := by rw [hBzero, metricTensorField_apply]
+      _ = (T.base.metric s).inner x (vU 0) (vU 1) := by
+        rw [hmetric, SmoothRiemannianMetric.restrictOpen_inner]
+        dsimp only [vM, vU]
+        rw [chartBasisVecFiber_open U p x hx, chartBasisVecFiber_open U p x hx]
+      _ = C 0 s x vU := by rw [hCzero, metricTensorField_apply]
+  have heq : f q t = h q t :=
+    (DifferentialGeometry.Analysis.derivWithin_tower_eq f h
+      (fun q t ht => ((hf q t ht).derivWithin (uniqueDiffOn_Icc hcb t ht)).symm)
+      (fun q t ht => ((hh q t ht).derivWithin (uniqueDiffOn_Icc hcb t ht)).symm)
+      hzero q) ht
+  change B q t (x : M) vM = C q t x vU at heq
+  rw [(hC q t ht x).1] at heq
+  exact heq
+
+end
+
+section
+
+open DifferentialGeometry.CheegerGromovCompactness
+
+open _root_.Bundle Filter Set
+open scoped _root_.Manifold ContDiff _root_.Topology
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Integral.Measure
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M]
+
+omit [BoundarylessManifold I M] in
+private theorem uniform_metric_time_jets_on_compact_closedWindow
+    {D : ℕ → RealTimeInterval} {D₀ : RealTimeInterval}
+    (S : (n : ℕ) → SolutionOn (I := I) (M := M) (D n)) (hS : ∀ n, IsSolutionOn (S n))
+    (S₀ : SolutionOn (I := I) (M := M) D₀) (hS₀ : IsSolutionOn S₀)
+    {a c b : ℝ} (hac : a < c) (hcb : c < b)
+    (hslab : ∀ n, Icc a b ⊆ (D n).carrier) (hregular : ∀ n, Ioo a b ⊆ (D n).regular)
+    (hslab₀ : Icc a b ⊆ D₀.carrier) (hregular₀ : Ioo a b ⊆ D₀.regular)
+    {J : Set ℝ} (hJ : IsCompact J) (hJb : J ⊆ Icc c b) (p : M)
+    {U : Set E} (hU : IsOpen U) (hUt : U ⊆ (extChartAt I p).target)
+    (hgram : ∀ i j : Fin (Module.finrank ℝ E), ∀ K : Set E, IsCompact K → K ⊆ U →
+      ∀ r : ℕ, ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ J, ∀ y ∈ K,
+        ‖iteratedFDeriv ℝ r (chartGramOnE (I := I) ((S n).base.metric t) p i j) y -
+          iteratedFDeriv ℝ r (chartGramOnE (I := I) (S₀.base.metric t) p i j) y‖ ≤ ε)
+    {K : Set E} (hK : IsCompact K) (hKU : K ⊆ U) (r q : ℕ)
+    (slots : Fin 2 → Fin (Module.finrank ℝ E)) :
+    ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ J, ∀ y ∈ K,
+      ‖iteratedFDeriv ℝ r (fun z =>
+          (iteratedDerivWithin q
+            (fun s => metricTensorField ((S n).base.metric s) ((extChartAt I p).symm z)) (Icc c b) t)
+            (fun j => chartBasisVecFiber (I := I) p (slots j) ((extChartAt I p).symm z))) y -
+        iteratedFDeriv ℝ r (fun z =>
+          (iteratedDerivWithin q
+            (fun s => metricTensorField (S₀.base.metric s) ((extChartAt I p).symm z)) (Icc c b) t)
+            (fun j => chartBasisVecFiber (I := I) p (slots j) ((extChartAt I p).symm z))) y‖ ≤ ε := by
+  let D' := RealTimeInterval.closed a b (hac.trans hcb).le
+  exact uniform_ordinary_metric_jets_on_compact_time_of_closed_interval
+    (fun n => (S n).timeRestrict D')
+    (fun n => isSolutionOn_timeRestrict (hS n) (hslab n) (hregular n))
+    (S₀.timeRestrict D') (isSolutionOn_timeRestrict hS₀ hslab₀ hregular₀)
+    hac hcb rfl Subset.rfl hJ hJb p hU hUt hgram hK hKU r q slots
+
+end
+
+section
 
 open DifferentialGeometry.Tensor.Coordinates
 open _root_.Bundle Filter Set
@@ -266,5 +437,7 @@ theorem local_extensions_uniform_mixed_coordinate_jets_on_closedWindow
   rw [hjetEq (T n) (hT n) (hslab n) (hregular n) (G n) (hmetric n) (B n) (hBzero n) (hB n) (hJb ht) (hKU hy),
     hjetEq L₀ hL₀ hslab₀ hregular₀ L.base.metric (fun _ => rfl) C hCzero hC (hJb ht) (hKU hy)]
   exact hN n hn t ht y hy
+
+end
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
