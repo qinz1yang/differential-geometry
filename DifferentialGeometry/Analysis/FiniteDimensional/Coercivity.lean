@@ -1,10 +1,12 @@
 module
 
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Analysis.Normed.Module.Normalize
 public import Mathlib.Analysis.Normed.Operator.Bilinear
 public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 public import Mathlib.Analysis.Normed.Group.Bounded
 public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.MetricSpace.ProperSpace
 public import Mathlib.Topology.Separation.Regular
 
 @[expose] public section
@@ -49,6 +51,53 @@ theorem ContinuousOn.exists_uniform_bilin_quadratic_lower_bound
       _ = B x v v := by
         simp only [map_smul, smul_apply, smul_eq_mul]
         field_simp
+
+section
+
+variable {Y V : Type*} [TopologicalSpace Y] [NormedAddCommGroup V] [NormedSpace ℝ V]
+  [ProperSpace V]
+
+theorem exists_pos_mul_norm_sq_le_of_isCompact_of_homogeneous_two
+    (K : Set Y) (hK : IsCompact K) (Q : Y → V → ℝ)
+    (hcont : ContinuousOn (fun p : Y × V => Q p.1 p.2) (K ×ˢ univ))
+    (hpos : ∀ y ∈ K, ∀ v : V, v ≠ 0 → 0 < Q y v)
+    (hscale : ∀ y v c, Q y (c • v) = c ^ 2 * Q y v) :
+    ∃ c : ℝ, 0 < c ∧ ∀ y ∈ K, ∀ v : V, c * ‖v‖ ^ 2 ≤ Q y v := by
+  let B := K ×ˢ Metric.sphere (0 : V) 1
+  have hB : IsCompact B := hK.prod (isCompact_sphere (0 : V) 1)
+  have hnorm {v : V} (hv : v ∈ Metric.sphere (0 : V) 1) : ‖v‖ = 1 := by
+    simpa only [Metric.mem_sphere, dist_zero_right] using hv
+  have hunit {v : V} (hv : v ∈ Metric.sphere (0 : V) 1) : v ≠ 0 := by
+    intro hv0
+    simpa [hv0] using hnorm hv
+  by_cases hne : B.Nonempty
+  · obtain ⟨p, hp, hmin⟩ := hB.exists_isMinOn hne
+      (hcont.mono (fun q hq => ⟨hq.1, mem_univ _⟩))
+    refine ⟨Q p.1 p.2, hpos p.1 hp.1 p.2 (hunit hp.2), ?_⟩
+    intro y hy v
+    by_cases hv : v = 0
+    · have hz : Q y (0 : V) = 0 := by simpa using hscale y (0 : V) 0
+      simp [hv, hz]
+    · have hnormalize : NormedSpace.normalize v ∈ Metric.sphere (0 : V) 1 := by
+        simpa only [Metric.mem_sphere, dist_zero_right] using NormedSpace.norm_normalize hv
+      have hb := hmin (a := (y, NormedSpace.normalize v)) ⟨hy, hnormalize⟩
+      have hscaled := mul_le_mul_of_nonneg_left hb (sq_nonneg ‖v‖)
+      have heq := hscale y (NormedSpace.normalize v) ‖v‖
+      rw [NormedSpace.norm_smul_normalize] at heq
+      calc
+        _ = ‖v‖ ^ 2 * Q p.1 p.2 := mul_comm _ _
+        _ ≤ ‖v‖ ^ 2 * Q y (NormedSpace.normalize v) := hscaled
+        _ = Q y v := heq.symm
+  · refine ⟨1, zero_lt_one, ?_⟩
+    intro y hy v
+    by_cases hv : v = 0
+    · have hz : Q y (0 : V) = 0 := by simpa using hscale y (0 : V) 0
+      simp [hv, hz]
+    · have hnormalize : NormedSpace.normalize v ∈ Metric.sphere (0 : V) 1 := by
+        simpa only [Metric.mem_sphere, dist_zero_right] using NormedSpace.norm_normalize hv
+      exact (hne ⟨(y, NormedSpace.normalize v), hy, hnormalize⟩).elim
+
+end
 
 omit [TopologicalSpace Z] in
 theorem ContinuousLinearMap.isCoercive_of_posDef

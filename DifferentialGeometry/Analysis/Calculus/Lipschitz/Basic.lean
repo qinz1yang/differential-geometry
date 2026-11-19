@@ -9,6 +9,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set
+open scoped NNReal
 
 namespace DifferentialGeometry.Analysis
 
@@ -36,3 +37,25 @@ theorem exists_lipschitzOn_with_not_lipschitzWith_two :
     norm_num at h3
 
 end DifferentialGeometry.Analysis
+
+namespace LipschitzOnWith
+
+theorem of_abs_sub_le_mul_dist_add_dist
+    {X Y : Type*} [PseudoMetricSpace X] [PseudoMetricSpace Y]
+    {f : X × Y → ℝ} {S : Set (X × Y)} {K : ℝ≥0}
+    (h : ∀ x ∈ S, ∀ y ∈ S,
+      |f x - f y| ≤ (K : ℝ) * (dist x.1 y.1 + dist x.2 y.2)) :
+    LipschitzOnWith (2 * K) f S := by
+  apply LipschitzOnWith.of_dist_le_mul
+  intro x hx y hy
+  change |f x - f y| ≤ ((2 * K : ℝ≥0) : ℝ) * dist x y
+  rw [NNReal.coe_mul, NNReal.coe_ofNat, Prod.dist_eq]
+  calc
+    _ ≤ (K : ℝ) * (dist x.1 y.1 + dist x.2 y.2) := h x hx y hy
+    _ ≤ (K : ℝ) * (max (dist x.1 y.1) (dist x.2 y.2) +
+        max (dist x.1 y.1) (dist x.2 y.2)) :=
+      mul_le_mul_of_nonneg_left
+        (add_le_add (le_max_left _ _) (le_max_right _ _)) K.coe_nonneg
+    _ = _ := by ring
+
+end LipschitzOnWith
