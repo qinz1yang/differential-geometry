@@ -26394,6 +26394,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ClawBall
 public import DifferentialGeometry.Topology.PiecewiseLinear.ClawHoles
 public import DifferentialGeometry.Topology.PiecewiseLinear.ClawIncidence
 public import DifferentialGeometry.Topology.PiecewiseLinear.ClosedBranchOrientability
+public import DifferentialGeometry.Topology.PiecewiseLinear.ClosedBranchOrientability.Defs
 public import DifferentialGeometry.Topology.PiecewiseLinear.ClosedSeamResolution
 public import DifferentialGeometry.Topology.PiecewiseLinear.ClosedStarCone
 public import DifferentialGeometry.Topology.PiecewiseLinear.ClosedStarFiber

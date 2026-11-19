@@ -6,6 +6,7 @@ Authors: Yuan Liao
 module
 
 public import Mathlib.Data.ZMod.Basic
+public import DifferentialGeometry.Topology.PiecewiseLinear.ClosedBranchOrientability.Defs
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderSplice
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalMonodromy
 
@@ -121,21 +122,75 @@ theorem HasIncreasingCircleLift.apply_apply_eq_of_sheetExchange {ψ : loopCircle
 
 namespace PiecewiseLinear
 
-structure IsSheetExchange {E : Type*} (u : E → E) (g : loopCircle → E) (α β γ δ : ℝ) : Prop where
-  lt_fst : α < β
-  lt_snd : β < γ
-  lt_thd : γ < δ
-  lt_period : δ < α + 1
-  map_fst : u (g (α : loopCircle)) = g (β : loopCircle) ∨
-    u (g (α : loopCircle)) = g (δ : loopCircle)
-  map_snd : u (g (β : loopCircle)) = g (α : loopCircle) ∨
-    u (g (β : loopCircle)) = g (γ : loopCircle)
-  map_thd : u (g (γ : loopCircle)) = g (β : loopCircle) ∨
-    u (g (γ : loopCircle)) = g (δ : loopCircle)
-  map_fth : u (g (δ : loopCircle)) = g (α : loopCircle) ∨
-    u (g (δ : loopCircle)) = g (γ : loopCircle)
-  ne_fst : u (g (α : loopCircle)) ≠ u (g (γ : loopCircle))
-  ne_snd : u (g (β : loopCircle)) ≠ u (g (δ : loopCircle))
+def IsSheetExchange {E : Type*} (u : E → E) (g : loopCircle → E) (α β γ δ : ℝ) : Prop :=
+  α < β ∧ β < γ ∧ γ < δ ∧ δ < α + 1 ∧
+    (u (g (α : loopCircle)) = g (β : loopCircle) ∨
+      u (g (α : loopCircle)) = g (δ : loopCircle)) ∧
+      (u (g (β : loopCircle)) = g (α : loopCircle) ∨
+        u (g (β : loopCircle)) = g (γ : loopCircle)) ∧
+        (u (g (γ : loopCircle)) = g (β : loopCircle) ∨
+          u (g (γ : loopCircle)) = g (δ : loopCircle)) ∧
+          (u (g (δ : loopCircle)) = g (α : loopCircle) ∨
+            u (g (δ : loopCircle)) = g (γ : loopCircle)) ∧
+            u (g (α : loopCircle)) ≠ u (g (γ : loopCircle)) ∧
+              u (g (β : loopCircle)) ≠ u (g (δ : loopCircle))
+
+namespace IsSheetExchange
+
+variable {E : Type*} {u : E → E} {g : loopCircle → E} {α β γ δ : ℝ}
+
+theorem lt_fst (h : IsSheetExchange u g α β γ δ) : α < β := h.1
+
+theorem lt_snd (h : IsSheetExchange u g α β γ δ) : β < γ := h.2.1
+
+theorem lt_thd (h : IsSheetExchange u g α β γ δ) : γ < δ := h.2.2.1
+
+theorem lt_period (h : IsSheetExchange u g α β γ δ) : δ < α + 1 := h.2.2.2.1
+
+theorem map_fst (h : IsSheetExchange u g α β γ δ) :
+    u (g (α : loopCircle)) = g (β : loopCircle) ∨
+      u (g (α : loopCircle)) = g (δ : loopCircle) := h.2.2.2.2.1
+
+theorem map_snd (h : IsSheetExchange u g α β γ δ) :
+    u (g (β : loopCircle)) = g (α : loopCircle) ∨
+      u (g (β : loopCircle)) = g (γ : loopCircle) := h.2.2.2.2.2.1
+
+theorem map_thd (h : IsSheetExchange u g α β γ δ) :
+    u (g (γ : loopCircle)) = g (β : loopCircle) ∨
+      u (g (γ : loopCircle)) = g (δ : loopCircle) := h.2.2.2.2.2.2.1
+
+theorem map_fth (h : IsSheetExchange u g α β γ δ) :
+    u (g (δ : loopCircle)) = g (α : loopCircle) ∨
+      u (g (δ : loopCircle)) = g (γ : loopCircle) := h.2.2.2.2.2.2.2.1
+
+theorem ne_fst (h : IsSheetExchange u g α β γ δ) :
+    u (g (α : loopCircle)) ≠ u (g (γ : loopCircle)) := h.2.2.2.2.2.2.2.2.1
+
+theorem ne_snd (h : IsSheetExchange u g α β γ δ) :
+    u (g (β : loopCircle)) ≠ u (g (δ : loopCircle)) := h.2.2.2.2.2.2.2.2.2
+
+end IsSheetExchange
+
+namespace SheetExchangeData
+
+theorem isSheetExchange_iff {E : Type*} (d : SheetExchangeData E) :
+    IsSheetExchange d.u d.g d.α d.β d.γ d.δ ↔
+      d.lt_fst ∧ d.lt_snd ∧ d.lt_thd ∧ d.lt_period ∧ d.map_fst ∧ d.map_snd ∧
+        d.map_thd ∧ d.map_fth ∧ d.ne_fst ∧ d.ne_snd :=
+  ⟨fun h => ⟨h.lt_fst, h.lt_snd, h.lt_thd, h.lt_period, h.map_fst, h.map_snd, h.map_thd,
+      h.map_fth, h.ne_fst, h.ne_snd⟩,
+    fun h => ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2.1,
+      h.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2⟩⟩
+
+theorem toIsSheetExchange {E : Type*} (d : SheetExchangeData E) (hlt_fst : d.lt_fst)
+    (hlt_snd : d.lt_snd) (hlt_thd : d.lt_thd) (hlt_period : d.lt_period)
+    (hmap_fst : d.map_fst) (hmap_snd : d.map_snd) (hmap_thd : d.map_thd)
+    (hmap_fth : d.map_fth) (hne_fst : d.ne_fst) (hne_snd : d.ne_snd) :
+    IsSheetExchange d.u d.g d.α d.β d.γ d.δ :=
+  ⟨hlt_fst, hlt_snd, hlt_thd, hlt_period, hmap_fst, hmap_snd, hmap_thd, hmap_fth, hne_fst,
+    hne_snd⟩
+
+end SheetExchangeData
 
 variable {E : Type*} [NormedAddCommGroup E]
 
