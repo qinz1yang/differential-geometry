@@ -644,10 +644,10 @@ private theorem isLocalParametrization_id_univ (n : ℕ) :
     fun K hK _ ↦ by rwa [preimage_id, univ_inter], fun x _ ↦ by
       rw [fderiv_id, ContinuousLinearMap.coe_id']
       exact Function.injective_id⟩
-theorem ae_slice_measure_zero_of_fderiv_not_surjective : ∀ (m k : ℕ) (G : EuclideanSpace ℝ (Fin (m + k)) → EuclideanSpace ℝ (Fin m)), 0 < k →
+theorem ae_slice_measure_zero_of_fderiv_not_surjective : ∀ (m k : ℕ) (G : EuclideanSpace ℝ (Fin (m + k)) → EuclideanSpace ℝ (Fin m)),
     ContDiff ℝ 1 G → ∀ᵐ y ∂(volume : Measure (EuclideanSpace ℝ (Fin m))),
       μHE[k] ({u | ¬ Function.Surjective (fderiv ℝ G u)} ∩ G ⁻¹' {y}) = 0 := by
-  intro m k G _ hG
+  intro m k G hG
   have hpar := isLocalParametrization_id_univ (m + k)
   have hM : Submanifold.IsEuclideanSubmanifold (E := EuclideanSpace ℝ (Fin (m + k))) 1
       (univ : Set (EuclideanSpace ℝ (Fin (m + k)))) :=
@@ -663,7 +663,7 @@ theorem ae_slice_measure_zero_of_fderiv_not_surjective : ∀ (m k : ℕ) (G : Eu
     ContinuousLinearMap.comp_id]
   exact hu.1
 theorem c1_parametric_coarea_formula : ∀ (m k N : ℕ) (D : Set (EuclideanSpace ℝ (Fin (m + k))))
-    (ψ : EuclideanSpace ℝ (Fin (m + k)) → EuclideanSpace ℝ (Fin N)) (G : EuclideanSpace ℝ (Fin (m + k)) → EuclideanSpace ℝ (Fin m)), 0 < m → 0 < k → IsOpen D →
+    (ψ : EuclideanSpace ℝ (Fin (m + k)) → EuclideanSpace ℝ (Fin N)) (G : EuclideanSpace ℝ (Fin (m + k)) → EuclideanSpace ℝ (Fin m)), IsOpen D →
     ContDiffOn ℝ 1 ψ D → InjOn ψ D → ContDiff ℝ 1 G → ∀ B ⊆ D, MeasurableSet B →
     ∀ φ : EuclideanSpace ℝ (Fin N) → ℝ≥0∞, Measurable φ →
       AEMeasurable (fun y : EuclideanSpace ℝ (Fin m) ↦ ∫⁻ x in ψ '' (B ∩ G ⁻¹' {y}), φ x ∂μHE[k]) volume ∧
@@ -672,14 +672,14 @@ theorem c1_parametric_coarea_formula : ∀ (m k N : ℕ) (D : Set (EuclideanSpac
                 (LinearMap.ker (fderiv ℝ G u).toLinearMap).subtype).normDet *
               (LinearMap.adjoint (fderiv ℝ G u).toLinearMap).normDet) =
           ∫⁻ y, (∫⁻ x in ψ '' (B ∩ G ⁻¹' {y}), φ x ∂μHE[k]) ∂volume := by
-  intro m k N D ψ G _hm hk hD hψ hinj hG
+  intro m k N D ψ G hD hψ hinj hG
   refine gluing (m + k) N m k D {u | ¬ Function.Surjective (fderiv ℝ G u)} ψ G
     (fun u ↦ ENNReal.ofReal
       (((fderiv ℝ ψ u).toLinearMap ∘ₗ (LinearMap.ker (fderiv ℝ G u).toLinearMap).subtype).normDet *
         (LinearMap.adjoint (fderiv ℝ G u).toLinearMap).normDet))
     hD hψ.continuousOn hinj hG.continuous ?_ ?_
   · exact critical_part m k N D ψ G hD hψ
-      (ae_slice_measure_zero_of_fderiv_not_surjective m k G hk hG)
+      (ae_slice_measure_zero_of_fderiv_not_surjective m k G hG)
   · intro p hpD hpZ
     obtain ⟨Φ, hpΦ, hsrc, hΦ, hΦs, hfst⟩ :=
       exists_implicit_chart_fst_eq m k G D p hD hpD hG (not_not.mp hpZ)

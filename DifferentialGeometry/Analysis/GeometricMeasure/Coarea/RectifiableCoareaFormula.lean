@@ -390,9 +390,9 @@ private theorem normDet_chain_rule : ∀ (n N m : ℕ) (T : Submodule ℝ (Eucli
       exact ⟨v, (hΓA' v).trans ht⟩
     rw [(normDet_adjoint_eq_normDet_comp_ker_orthogonal L).2 hLsurj,
       (normDet_adjoint_eq_normDet_comp_ker_orthogonal Γ).2 hsurj, zero_mul, mul_zero]
-private theorem c1_slice_image_countablyRectifiable : ∀ (m k N : ℕ) (D : Set (EuclideanSpace ℝ (Fin (m + k)))) (ψ : EuclideanSpace ℝ (Fin (m + k)) → EuclideanSpace ℝ (Fin N)) (G : EuclideanSpace ℝ (Fin (m + k)) → EuclideanSpace ℝ (Fin m)), 0 < k → IsOpen D → ContDiffOn ℝ 1 ψ D → ContDiff ℝ 1 G → ∀ᵐ y ∂(volume : Measure (EuclideanSpace ℝ (Fin m))), CountablyRectifiable k (ψ '' (D ∩ G ⁻¹' {y})) := by
-  intro m k N D ψ G hk hD hψ hG
-  filter_upwards [ae_slice_measure_zero_of_fderiv_not_surjective m k G hk hG] with y hy
+private theorem c1_slice_image_countablyRectifiable : ∀ (m k N : ℕ) (D : Set (EuclideanSpace ℝ (Fin (m + k)))) (ψ : EuclideanSpace ℝ (Fin (m + k)) → EuclideanSpace ℝ (Fin N)) (G : EuclideanSpace ℝ (Fin (m + k)) → EuclideanSpace ℝ (Fin m)), IsOpen D → ContDiffOn ℝ 1 ψ D → ContDiff ℝ 1 G → ∀ᵐ y ∂(volume : Measure (EuclideanSpace ℝ (Fin m))), CountablyRectifiable k (ψ '' (D ∩ G ⁻¹' {y})) := by
+  intro m k N D ψ G hD hψ hG
+  filter_upwards [ae_slice_measure_zero_of_fderiv_not_surjective m k G hG] with y hy
   have hsplit : ψ '' (D ∩ G ⁻¹' {y}) ⊆
       ⋃₀ {ψ '' (D ∩ {u | Function.Surjective (fderiv ℝ G u)} ∩ G ⁻¹' {y}),
         ψ '' (D ∩ ({u | ¬ Function.Surjective (fderiv ℝ G u)} ∩ G ⁻¹' {y}))} := by
@@ -596,7 +596,7 @@ private theorem chart_piece_coarea_formula : (∀ (n ℓ p : ℕ) (M U : Set (Eu
     ∀ (m k ℓ : ℕ) (M U : Set (EuclideanSpace ℝ (Fin (m + k + ℓ)))) (θ : EuclideanSpace ℝ (Fin (m + k + ℓ)) → ℝ)
       (f : EuclideanSpace ℝ (Fin (m + k + ℓ)) → EuclideanSpace ℝ (Fin m)) (D E : Set (EuclideanSpace ℝ (Fin (m + k)))) (ψ : EuclideanSpace ℝ (Fin (m + k)) → EuclideanSpace ℝ (Fin (m + k + ℓ)))
       (G : EuclideanSpace ℝ (Fin (m + k)) → EuclideanSpace ℝ (Fin m)),
-      0 < k → NullMeasurableSet M μHE[m + k] → IsPositiveLocallyIntegrableWeight (m + k) M θ →
+      NullMeasurableSet M μHE[m + k] → IsPositiveLocallyIntegrableWeight (m + k) M θ →
       IsOpen U → M ⊆ U → LocallyLipschitzOn U f → IsOpen D → ContDiffOn ℝ 1 ψ D → InjOn ψ D →
       (∃ K, LipschitzOnWith K ψ D) → (∀ u ∈ D, Function.Injective (fderiv ℝ ψ u)) →
       ContDiff ℝ 1 G → MeasurableSet E → E ⊆ D →
@@ -606,18 +606,8 @@ private theorem chart_piece_coarea_formula : (∀ (n ℓ p : ℕ) (M U : Set (Eu
           ∫⁻ x in B, φ x * ENNReal.ofReal (coareaJacobianOf (approxTangentPlane (m + k) M θ x) f x)
               ∂μHE[m + k] =
             ∫⁻ y, (∫⁻ x in B ∩ f ⁻¹' {y}, φ x ∂μHE[k]) ∂volume := by
-  intro hCT m k ℓ M U θ f D E ψ G hk hM hθ hU hMU hf hD hψ hψinj _ hψD hG hE hED hEG
+  intro hCT m k ℓ M U θ f D E ψ G hM hθ hU hMU hf hD hψ hψinj _ hψD hG hE hED hEG
     B hB hBm φ hφ
-  rcases Nat.eq_zero_or_pos m with rfl | hm
-  · refine ⟨Subsingleton.measurable.aemeasurable, ?_⟩
-    have hslice : ∀ y : EuclideanSpace ℝ (Fin 0), B ∩ f ⁻¹' {y} = B := fun y ↦
-      inter_eq_left.2 fun x _ ↦ Subsingleton.elim (f x) y
-    have hJ : ∀ x, coareaJacobianOf (approxTangentPlane (0 + k) M θ x) f x = 1 := fun x ↦
-      LinearMap.normDet_of_subsingleton _
-    have hμ : (μHE[0 + k] : Measure (EuclideanSpace ℝ (Fin (0 + k + ℓ)))) = μHE[k] :=
-      congrArg (fun d ↦ (μHE[d] : Measure (EuclideanSpace ℝ (Fin (0 + k + ℓ))))) (Nat.zero_add k)
-    simp only [hslice, hJ, hμ, ENNReal.ofReal_one, mul_one, lintegral_const,
-      volume_euclideanSpace_eq_dirac, measure_univ]
   set B' : Set (EuclideanSpace ℝ (Fin (m + k))) := E ∩ ψ ⁻¹' B with hB'
   have hB'D : B' ⊆ D := inter_subset_left.trans hED
   have hB'm : MeasurableSet B' := by
@@ -639,7 +629,7 @@ private theorem chart_piece_coarea_formula : (∀ (n ℓ p : ℕ) (M U : Set (Eu
       refine ⟨u, ⟨⟨huE, hxB⟩, ?_⟩, rfl⟩
       rw [mem_preimage, ← (hEG u huE).1]
       exact hxy
-  obtain ⟨hmeas, hc1⟩ := c1_parametric_coarea_formula m k (m + k + ℓ) D ψ G hm hk hD
+  obtain ⟨hmeas, hc1⟩ := c1_parametric_coarea_formula m k (m + k + ℓ) D ψ G hD
     hψ hψinj hG B' hB'D hB'm φ hφ
   simp only [hslice] at hmeas hc1
   refine ⟨hmeas, ?_⟩
@@ -851,7 +841,7 @@ private theorem ae_tangent_and_tangentialDifferential :
   · exact Or.inl ⟨hxM, hxcov⟩
 private theorem coarea_formula_and_slices : CoareaFormula ∧ SlicesAreRectifiable := by
   refine ⟨?_, ?_⟩
-  · intro m k ℓ hk M U θ f hM hrect hθ hU hMU hf
+  · intro m k ℓ _ M U θ f hM hrect hθ hU hMU hf
     obtain ⟨D, ψ, G, E, hDo, hψC, hψi, hψL, hψd, hGC, hEm, hED, hfG, hnull⟩ :=
       exists_rectifiable_c1_chart_pieces         exists_contDiff_one_approx_of_lipschitz (m + k) ℓ m M U f hrect hU hMU hf
     obtain ⟨Mb, hMbM, hMbm, hMbae⟩ := hM.exists_measurable_subset_ae_eq
@@ -874,12 +864,12 @@ private theorem coarea_formula_and_slices : CoareaFormula ∧ SlicesAreRectifiab
       hS hSnull
       (fun j B hB hBm φ hφ => chart_piece_coarea_formula
         ae_hasWeightedApproximateTangentSpaceAt_and_hasLineDerivAt_chart m k ℓ M U θ f (D j) (E j) (ψ j) (G j)
-        hk hM hθ hU hMU hf (hDo j) (hψC j) (hψi j) (hψL j) (hψd j) (hGC j) (hEm j) (hED j) (hfG j)
+        hM hθ hU hMU hf (hDo j) (hψC j) (hψi j) (hψL j) (hψd j) (hGC j) (hEm j) (hED j) (hfG j)
         B (fun x hx => ⟨(hB hx).1, hMbM (hB hx).2⟩) hBm φ hφ)
     refine ⟨ae_tangent_and_tangentialDifferential       exists_contDiff_one_approx_of_lipschitz ae_hasWeightedApproximateTangentSpaceAt_and_hasLineDerivAt_chart
       (m + k) ℓ m M U θ f hM hrect hθ hU hMU hf, fun A hAM hA => ?_, hc⟩
     simpa only [one_mul, setLIntegral_one] using hc A hAM hA (fun _ => 1) aemeasurable_const
-  · intro m k ℓ hk M U f _ hrect hU hMU hf
+  · intro m k ℓ _ M U f _ hrect hU hMU hf
     obtain ⟨D, ψ, G, E, hDo, hψC, -, -, -, hGC, -, hED, hfG, hnull⟩ :=
       exists_rectifiable_c1_chart_pieces         exists_contDiff_one_approx_of_lipschitz (m + k) ℓ m M U f hrect hU hMU hf
     have hZ := ae_slice_measure_zero_of_eilenberg
@@ -888,7 +878,7 @@ private theorem coarea_formula_and_slices : CoareaFormula ∧ SlicesAreRectifiab
     have hR : ∀ᵐ y ∂(volume : Measure (EuclideanSpace ℝ (Fin m))), ∀ j,
         CountablyRectifiable k (ψ j '' (D j ∩ G j ⁻¹' {y})) :=
       ae_all_iff.2 fun j => c1_slice_image_countablyRectifiable m k (m + k + ℓ) (D j)
-        (ψ j) (G j) hk (hDo j) (hψC j) (hGC j)
+        (ψ j) (G j) (hDo j) (hψC j) (hGC j)
     filter_upwards [hZ, hR] with y hy hyR
     obtain ⟨M₀, hM₀, F, hF, hcov⟩ := countablyRectifiable_iUnion _ hyR
     refine ⟨M₀ ∪ ((M \ ⋃ j, ψ j '' E j) ∩ f ⁻¹' {y}), measure_union_null hM₀ hy, F, hF, ?_⟩
