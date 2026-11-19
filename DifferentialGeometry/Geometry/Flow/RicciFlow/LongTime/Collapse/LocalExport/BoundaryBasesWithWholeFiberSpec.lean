@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesWithSmallSourceBuffer
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeChart
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBasesCore
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParentSet
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesCoreSourceDistance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundarySlimChart
 
