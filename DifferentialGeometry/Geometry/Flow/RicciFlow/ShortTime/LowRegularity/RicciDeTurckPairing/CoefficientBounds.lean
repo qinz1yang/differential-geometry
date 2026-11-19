@@ -12,6 +12,7 @@ public import DifferentialGeometry.Geometry.Connection.OperatorField.Calculus.Co
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.SlotInsertion
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.SymmetrizedSlotInsertion
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.PathIntegral
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.CoefficientBounds
 
 @[expose] public section
 
@@ -4431,86 +4432,6 @@ theorem exists_metricComparisonSlotInsertion_covariantJetNormSq_two_bound
     simpa only [B] using Real.sq_sqrt (hL R)]
   exact mul_le_mul_of_nonneg_left (add_le_add le_rfl hpert) (by norm_num)
 
-theorem exists_operatorFieldComposition_covariantJetNormSq_two_bound
-    (hDim : Module.finrank ℝ E = 3)
-    (g : SmoothRiemannianMetric I M) (p r c : ℕ) :
-    ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (Φ : SmoothCcTensor g r c) (W : SmoothCcTensor g p r)
-        (X Y : ℝ), 0 ≤ X → 0 ≤ Y →
-        covariantJetNormSq (I := I) (M := M) g 2 Φ ≤ X ^ 2 →
-        covariantJetNormSq (I := I) (M := M) g 2 W ≤ Y ^ 2 →
-      covariantJetNormSq (I := I) (M := M) g 2
-          (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W) ≤
-        (C * X * Y) ^ 2 := by
-  obtain ⟨K, hK, happ⟩ := exists_covariantJetNormSq_two_operatorFieldComposition_le (I := I) (M := M) hDim g p r c
-  let C : ℝ := Real.sqrt K
-  have hC : 0 ≤ C := Real.sqrt_nonneg _
-  have hCsq : C ^ 2 = K := by
-    simpa only [C] using Real.sq_sqrt hK
-  refine ⟨C, hC, ?_⟩
-  intro Φ W X Y hX hY hΦ hW
-  refine (happ Φ W).trans ?_
-  calc
-    K * covariantJetNormSq (I := I) (M := M) g 2 Φ *
-        covariantJetNormSq (I := I) (M := M) g 2 W ≤
-      K * X ^ 2 * Y ^ 2 :=
-        mul_le_mul (mul_le_mul_of_nonneg_left hΦ hK) hW
-          (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g W)
-          (mul_nonneg hK (sq_nonneg X))
-    _ = (C * X * Y) ^ 2 := by rw [← hCsq]; ring
-
-theorem exists_operatorFieldComposition_difference_covariantJetNormSq_two_bound
-    (hDim : Module.finrank ℝ E = 3)
-    (g : SmoothRiemannianMetric I M) (p r c : ℕ) :
-    ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (ΦT ΦU : SmoothCcTensor g r c)
-        (WT WU : SmoothCcTensor g p r)
-        (FD FB WB WD : ℝ),
-        0 ≤ FD → 0 ≤ FB → 0 ≤ WB → 0 ≤ WD →
-        covariantJetNormSq (I := I) (M := M) g 2 (ΦT - ΦU) ≤ FD ^ 2 →
-        covariantJetNormSq (I := I) (M := M) g 2 ΦU ≤ FB ^ 2 →
-        covariantJetNormSq (I := I) (M := M) g 2 WT ≤ WB ^ 2 →
-        covariantJetNormSq (I := I) (M := M) g 2 (WT - WU) ≤ WD ^ 2 →
-      covariantJetNormSq (I := I) (M := M) g 2
-          (ccOperatorFieldComp (I := I) (M := M) g p r c ΦT WT -
-            ccOperatorFieldComp (I := I) (M := M) g p r c ΦU WU) ≤
-        (C * (FD * WB + FB * WD)) ^ 2 := by
-  obtain ⟨C₀, hC₀, happ⟩ :=
-    exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g p r c
-  let C : ℝ := 2 * C₀
-  refine ⟨C, mul_nonneg (by norm_num) hC₀, ?_⟩
-  intro ΦT ΦU WT WU FD FB WB WD hFD hFB hWB hWD
-    hΦdiff hΦU hWT hWdiff
-  let X : SmoothCcTensor g p c :=
-    ccOperatorFieldComp (I := I) (M := M) g p r c (ΦT - ΦU) WT
-  let Y : SmoothCcTensor g p c :=
-    ccOperatorFieldComp (I := I) (M := M) g p r c ΦU (WT - WU)
-  let x : ℝ := C₀ * FD * WB
-  let y : ℝ := C₀ * FB * WD
-  have hx0 : 0 ≤ x := mul_nonneg (mul_nonneg hC₀ hFD) hWB
-  have hy0 : 0 ≤ y := mul_nonneg (mul_nonneg hC₀ hFB) hWD
-  have hX : covariantJetNormSq (I := I) (M := M) g 2 X ≤ x ^ 2 := by
-    simpa only [X, x] using happ (ΦT - ΦU) WT FD WB hFD hWB hΦdiff hWT
-  have hY : covariantJetNormSq (I := I) (M := M) g 2 Y ≤ y ^ 2 := by
-    simpa only [Y, y] using happ ΦU (WT - WU) FB WD hFB hWD hΦU hWdiff
-  have hsplit :
-      ccOperatorFieldComp (I := I) (M := M) g p r c ΦT WT -
-          ccOperatorFieldComp (I := I) (M := M) g p r c ΦU WU = X + Y := by
-    simp only [X, Y, operatorFieldComposition_sub_left, Analysis.Spectral.ccOperatorFieldComp_sub_right]
-    module
-  rw [hsplit]
-  refine (covariantJetNormSq_add_le (I := I) (M := M) g 2 X Y).trans ?_
-  calc
-    2 * (covariantJetNormSq (I := I) (M := M) g 2 X +
-        covariantJetNormSq (I := I) (M := M) g 2 Y) ≤
-      2 * (x ^ 2 + y ^ 2) :=
-        mul_le_mul_of_nonneg_left (add_le_add hX hY) (by norm_num)
-    _ ≤ (2 * (x + y)) ^ 2 := by
-      nlinarith [sq_nonneg x, sq_nonneg y, mul_nonneg hx0 hy0]
-    _ = (C * (FD * WB + FB * WD)) ^ 2 := by
-      simp only [C, x, y]
-      ring
-
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
 theorem connectionDifferenceMetricLoweringCoefficient_eq
@@ -4539,7 +4460,7 @@ theorem exists_connectionDifferenceMetricLoweringCoefficient_product_covariantJe
               (RicciDeTurckLowOrder.connectionDifferenceLowOrderOperator (I := I) (M := M) g gm)) ≤ Y ^ 2 →
       covariantJetNormSq (I := I) (M := M) g 2
           (connectionDifferenceMetricLoweringCoefficient (I := I) (M := M) g gm) ≤ (C * X * Y) ^ 2 := by
-  obtain ⟨C, hC, happ⟩ := exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 3 3
+  obtain ⟨C, hC, happ⟩ := DifferentialGeometry.Analysis.Spectral.exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 3 3
   refine ⟨C, hC, ?_⟩
   intro gm X Y hX hY hf hi
   rw [connectionDifferenceMetricLoweringCoefficient_eq (I := I) (M := M) g gm]
@@ -4615,7 +4536,7 @@ theorem exists_connectionDifferenceMetricLoweringCoefficient_pairing_secondOrder
   obtain ⟨Cr, hCr, hrev⟩ :=
     RicciDeTurckLowOrder.reverse_slot_sobolev_two_bound (I := I) (M := M) g
   obtain ⟨P, hP, happ⟩ :=
-    exists_operatorFieldComposition_difference_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 3 3
+    DifferentialGeometry.Analysis.Spectral.exists_operatorFieldComposition_difference_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 3 3
   let ρ : ℝ := min ρcp ρcb
   let fr : ℝ := Module.finrank ℝ E
   let a : ℝ := fr * Bc
@@ -4781,7 +4702,7 @@ theorem exists_connectionDifferenceQuadraticTermDerivativeCoefficients_pairing_s
   obtain ⟨Bl, hBl, hlb⟩ :=
     deTurck_lie_term_two_coefficient_sobolev_two_bound (I := I) (M := M) hDim g
   obtain ⟨P, hP, happ⟩ :=
-    exists_operatorFieldComposition_difference_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 3 4
+    DifferentialGeometry.Analysis.Spectral.exists_operatorFieldComposition_difference_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 3 4
   let ρ : ℝ := min ρop ρob
   let Ld : ℝ → ℝ := fun R => L0 R + L1 R
   let B : ℝ → ℝ := fun R =>
@@ -5126,7 +5047,7 @@ theorem exists_deTurckLieCovariantDerivativeSecondOrderCoefficient_covariantJetN
           (deTurckLieCovariantDerivativeSecondOrderCoefficient (I := I) (M := M) g gm) ≤
         (B R * (1 + A)) ^ 2 := by
   obtain ⟨Bc, hBc, hconn⟩ := exists_connectionDifferenceContravariantInsertionField_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
-  obtain ⟨Ca, hCa, happ⟩ := exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 4 4
+  obtain ⟨Ca, hCa, happ⟩ := DifferentialGeometry.Analysis.Spectral.exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 4 4
   let J : ℝ := covariantJetNormSq (I := I) (M := M) g 2
     (permCoeff (I := I) (M := M) g Analysis.Spectral.ricciQuadraticPermutationSwapBlocks)
   let Cp : ℝ := Real.sqrt J
@@ -5188,8 +5109,8 @@ theorem exists_connectionDifferenceQuadraticTermDerivativeCoefficients_covariant
   obtain ⟨ρ, Bo, hρ, hBo, homega⟩ :=
     exists_connectionDifferenceMetricLoweringCoefficient_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
   obtain ⟨Bl, hBl, harm⟩ := exists_deTurckLieCovariantDerivativeSecondOrderCoefficient_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
-  obtain ⟨Cb, hCb, hb⟩ := exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 3 4
-  obtain ⟨Cs, hCs, hs⟩ := exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 3 3
+  obtain ⟨Cb, hCb, hb⟩ := DifferentialGeometry.Analysis.Spectral.exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 3 4
+  obtain ⟨Cs, hCs, hs⟩ := DifferentialGeometry.Analysis.Spectral.exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 3 3
   let Jp : ℝ := covariantJetNormSq (I := I) (M := M) g 2
     (permCoeff (I := I) (M := M) g (Equiv.swap (0 : Fin 3) 1))
   let Cp : ℝ := Real.sqrt Jp
@@ -5344,7 +5265,7 @@ theorem exists_connectionDifferenceQuadraticCurvatureDerivativeCoefficient_covar
         (B R * (1 + A)) ^ 2 := by
   obtain ⟨ρ, Bq, Ba, hρ, hBq, hBa, hqba⟩ :=
     exists_connectionDifferenceQuadraticTermDerivativeCoefficients_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
-  obtain ⟨Ca, hCa, happ⟩ := exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 4 4
+  obtain ⟨Ca, hCa, happ⟩ := DifferentialGeometry.Analysis.Spectral.exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 4 4
   let Jp : ℝ := quadraticCurvaturePermutationJetCap (I := I) (M := M) g
   let Cp : ℝ := Real.sqrt Jp
   let D : ℝ → ℝ := fun R => Bq R + Ba R
@@ -5477,7 +5398,7 @@ theorem exists_lieCorrectionQuadraticFirstDerivativeIntermediateCoefficient_cova
   obtain ⟨ρ, Bo, hρ, hBo, hop⟩ :=
     exists_connectionDifferenceQuadraticCurvatureDerivativeCoefficient_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
   obtain ⟨Ct, hCt, hprod⟩ := exists_tensorThreeTwoProductCoefficient_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
-  obtain ⟨Ca, hCa, happ⟩ := exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 5 6
+  obtain ⟨Ca, hCa, happ⟩ := DifferentialGeometry.Analysis.Spectral.exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 5 6
   let fr : ℝ := Module.finrank ℝ E
   let Cr : ℝ := Real.sqrt Ct
   let B : ℝ → ℝ := fun R => Ca * fr * Bo R * Cr * R
@@ -5554,7 +5475,7 @@ theorem exists_lieCorrectionQuadraticFirstDerivativeCoefficient_covariantJetNorm
     exists_lieCorrectionQuadraticFirstDerivativeIntermediateCoefficient_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
   obtain ⟨ρp, Bp, hρp, hBp, hpair⟩ :=
     RicciDeTurckLowOrder.pair_trace_sobolev_two_bound (I := I) (M := M) hDim g
-  obtain ⟨Ca, hCa, happ⟩ := exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 6 2
+  obtain ⟨Ca, hCa, happ⟩ := DifferentialGeometry.Analysis.Spectral.exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 6 2
   let ρ : ℝ := min ρm ρp
   let B : ℝ → ℝ := fun R => Ca * Bp * Bm R
   have hρ : 0 < ρ := lt_min hρm hρp
@@ -5645,7 +5566,7 @@ theorem exists_lieCorrectionQuadraticFirstDerivativeIntermediateCoefficient_pair
     exists_connectionDifferenceQuadraticCurvatureDerivativeCoefficient_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
   obtain ⟨Ct, hCt, hprod⟩ := exists_tensorThreeTwoProductCoefficient_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
   obtain ⟨P, hP, happ⟩ :=
-    exists_operatorFieldComposition_difference_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 5 6
+    DifferentialGeometry.Analysis.Spectral.exists_operatorFieldComposition_difference_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 5 6
   let ρ : ℝ := min ρd ρb
   let fr : ℝ := Module.finrank ℝ E
   let Cr : ℝ := Real.sqrt Ct
@@ -5816,7 +5737,7 @@ theorem exists_lieCorrectionQuadraticFirstDerivativeCoefficient_pairing_secondOr
   obtain ⟨ρpb, Bp, hρpb, hBp, hbddp⟩ :=
     RicciDeTurckLowOrder.pair_trace_sobolev_two_bound (I := I) (M := M) hDim g
   obtain ⟨P, hP, happ⟩ :=
-    exists_operatorFieldComposition_difference_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 6 2
+    DifferentialGeometry.Analysis.Spectral.exists_operatorFieldComposition_difference_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 6 2
   let ρ : ℝ := min (min ρmd ρmb) (min ρpp ρpb)
   let B : ℝ → ℝ := fun R =>
     P * (Cp * Bmb R + Bp * Bmd R)
@@ -6514,7 +6435,7 @@ theorem exists_connectionDifferenceInsertionInnerActionCoefficient_pairing_secon
   obtain ⟨Cib, hCib, hinBdd⟩ :=
     exists_connectionDifferenceInsertionInnerDerivativeCoefficient_secondOrder_bound (I := I) (M := M) hDim g
   obtain ⟨Ca, hCa, happ⟩ :=
-    exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 3 3
+    DifferentialGeometry.Analysis.Spectral.exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 3 3
   let ρ : ℝ := min ρp ρb
   let B : ℝ := 2 * Ca * (Ci * Cb + Cib * Cp)
   have hρ : 0 < ρ := lt_min hρp hρb
@@ -6628,9 +6549,9 @@ theorem exists_ricciQuadraticKernelDerivativeBlock_pairing_secondOrder_bound
             ricciQuadraticKernelDerivativeBlock (I := I) (M := M) g gU pm ZU) ≤
         (C * P * (OD * ZB + OU * ZD)) ^ 2 := by
   obtain ⟨C4, hC4, hout⟩ :=
-    exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 4 4
+    DifferentialGeometry.Analysis.Spectral.exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 4 4
   obtain ⟨C3, hC3, hinn⟩ :=
-    exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 3 4
+    DifferentialGeometry.Analysis.Spectral.exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 3 4
   let C : ℝ := 2 * C4 * C3
   have hC : 0 ≤ C := by dsimp only [C]; positivity
   refine ⟨C, hC, ?_⟩
@@ -6839,23 +6760,23 @@ theorem exists_lieCorrectionZeroMixedConnectionHalfDerivativeCoefficient_pairing
       (δ₀ := (1 : ℝ) / 3) (by norm_num) (by norm_num)
   obtain ⟨Cp, hCp, hprod⟩ := exists_tensorThreeTwoProductCoefficient_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
   obtain ⟨C0, hC0, happ0⟩ :=
-    exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 3 5
+    DifferentialGeometry.Analysis.Spectral.exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 3 5
   obtain ⟨C1, hC1, happ1⟩ :=
-    exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 5 3
+    DifferentialGeometry.Analysis.Spectral.exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 5 3
   obtain ⟨P1, hP1, hpair1⟩ :=
-    exists_operatorFieldComposition_difference_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 5 3
+    DifferentialGeometry.Analysis.Spectral.exists_operatorFieldComposition_difference_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 5 3
   obtain ⟨C2, hC2, happ2⟩ :=
-    exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 3 6
+    DifferentialGeometry.Analysis.Spectral.exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 3 6
   obtain ⟨P2, hP2, hpair2⟩ :=
-    exists_operatorFieldComposition_difference_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 3 6
+    DifferentialGeometry.Analysis.Spectral.exists_operatorFieldComposition_difference_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 3 6
   obtain ⟨C3, hC3, happ3⟩ :=
-    exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 6 4
+    DifferentialGeometry.Analysis.Spectral.exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 6 4
   obtain ⟨P3, hP3, hpair3⟩ :=
-    exists_operatorFieldComposition_difference_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 6 4
+    DifferentialGeometry.Analysis.Spectral.exists_operatorFieldComposition_difference_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 6 4
   obtain ⟨C4, hC4, happ4⟩ :=
-    exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 4 2
+    DifferentialGeometry.Analysis.Spectral.exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 4 2
   obtain ⟨P4, hP4, hpair4⟩ :=
-    exists_operatorFieldComposition_difference_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 4 2
+    DifferentialGeometry.Analysis.Spectral.exists_operatorFieldComposition_difference_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 4 2
   let fr : ℝ := Module.finrank ℝ E
   let Jm : ℝ := covariantJetNormSq (I := I) (M := M) g 2
     (metricConnectionDifferenceLoweringCoefficient (I := I) (M := M) g)
@@ -7646,21 +7567,21 @@ theorem exists_lieCorrectionZeroVectorBundleDerivativeCoefficient_pairing_second
   obtain ⟨SM, DM, hSM, hDM, hvm⟩ :=
     exists_lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm_pairing_second_order_bounds (I := I) (M := M) hDim g
   obtain ⟨C0, hC0, happ0⟩ :=
-    exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 3 1
+    DifferentialGeometry.Analysis.Spectral.exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 3 1
   obtain ⟨P0, hP0, hpair0⟩ :=
-    exists_operatorFieldComposition_difference_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 3 1
+    DifferentialGeometry.Analysis.Spectral.exists_operatorFieldComposition_difference_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 3 1
   obtain ⟨C1, hC1, happ1⟩ :=
-    exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 1 1
+    DifferentialGeometry.Analysis.Spectral.exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 1 1
   obtain ⟨P1, hP1, hpair1⟩ :=
-    exists_operatorFieldComposition_difference_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 1 1
+    DifferentialGeometry.Analysis.Spectral.exists_operatorFieldComposition_difference_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 1 1
   obtain ⟨C2, hC2, happ2⟩ :=
-    exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 1 4
+    DifferentialGeometry.Analysis.Spectral.exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 1 4
   obtain ⟨P2, hP2, hpair2⟩ :=
-    exists_operatorFieldComposition_difference_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 1 4
+    DifferentialGeometry.Analysis.Spectral.exists_operatorFieldComposition_difference_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 1 4
   obtain ⟨C3, hC3, happ3⟩ :=
-    exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 4 2
+    DifferentialGeometry.Analysis.Spectral.exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 4 2
   obtain ⟨P3, hP3, hpair3⟩ :=
-    exists_operatorFieldComposition_difference_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 4 2
+    DifferentialGeometry.Analysis.Spectral.exists_operatorFieldComposition_difference_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 4 2
   let ρ : ℝ :=
     min (min ρt1p ρt1b) (min (min ρcp ρcb) (min ρt2p ρt2b))
   let S0 : ℝ := C0 * Bt1 * Bc

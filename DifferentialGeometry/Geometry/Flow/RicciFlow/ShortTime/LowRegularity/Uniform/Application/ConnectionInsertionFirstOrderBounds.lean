@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegulari
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.MixedTensorFirstSecondOrderBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.MixedTensorSecondOrderBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients.SecondOrderBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Grid.FirstOrderBounds
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.Uniform
 import all DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.Coefficient.Decomposition
 
 @[expose] public section
@@ -64,7 +64,7 @@ theorem connSec_h1_uniform
               (connectionDifferenceSection (I := I) g₁ g₀)‖ ^ 2) ≤ (B R) ^ 2 := by
   classical
   obtain ⟨C, hC, hpt⟩ := connectionDifference_grid_uniform (I := I) (M := M) hδ₀
-  obtain ⟨B, hB, hlow⟩ := h1_low_uniform
+  obtain ⟨B, hB, hlow⟩ := exists_uniform_lowJetGrid_h1_bound
     (I := I) (M := M) hDim gBase hΛ (r := 1) (s := 2) C hC
   refine ⟨B, hB, ?_⟩
   intro g₀ hEq hjet1 hjet2 g₁ P htie δ hδ_le hδ_nonneg hbound R hR hP

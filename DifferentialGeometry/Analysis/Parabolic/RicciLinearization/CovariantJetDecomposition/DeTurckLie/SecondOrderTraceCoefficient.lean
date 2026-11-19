@@ -158,6 +158,24 @@ omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
       (show Tensor0SBundle.TensorRSSpace 4 2 I x from deTurckLieTraceFib (I := I) g₁ σ x) := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
+theorem deTurckLieTraceCoeff_eq_reindexCoefficientInputSlots_pureTrace
+    (g gm : SmoothRiemannianMetric I M)
+    (σ : Equiv.Perm (Fin 4)) :
+    deTurckLieTraceCoeff (I := I) (M := M) g gm σ =
+      reindexCoefficientInputSlots (I := I) (M := M) g 4 2
+        (pureTrace (I := I) (M := M) g gm 2) σ := by
+  apply SmoothCcTensor.ext
+  apply ContMDiffSection.ext
+  intro x
+  rw [deTurckLieTraceCoeff_toSection, reindexCoefficientInputSlots_toSection,
+    pureTrace_toSection]
+  apply ContinuousLinearMap.ext
+  intro D
+  rw [reindexCoefficientInputSlotsFiber_apply, deTurckLieTraceFib,
+    ContinuousLinearMap.comp_apply, domDomCongrFibPerm_apply]
+
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 theorem deTurckLieTraceCoeff_metricPerturbationPath_jointContMDiff (g₀ : SmoothRiemannianMetric I M)
     (T T' : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)

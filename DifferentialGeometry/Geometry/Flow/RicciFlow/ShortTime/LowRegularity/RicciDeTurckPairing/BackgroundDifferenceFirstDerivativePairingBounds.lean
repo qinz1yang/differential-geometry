@@ -1076,7 +1076,7 @@ private theorem exists_deTurckLieFirstOrderCoefficient_backgroundDifference_diff
   obtain ⟨ρp, Pp, Bp, hρp, hPp, hBp, hpsi⟩ :=
     exists_deTurckLieFirstOrderBackgroundCoefficient_difference_pairing_secondOrder_bound (I := I) (M := M) hDim g gB hδ₀0 hδ₀
   obtain ⟨Cp, hCp, hpiece⟩ :=
-    liePiece_pair (I := I) (M := M) hDim g
+    exists_deTurckLieTracePiece_pairing_h2_bound (I := I) (M := M) hDim g
   let F : SmoothCcTensor g 1 2 :=
     lieFirstOrderFixCd (I := I) (M := M) g gB
   let F0 : ℝ := Real.sqrt (covariantJetNormSq (I := I) (M := M) g 2 F)

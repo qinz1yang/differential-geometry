@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.TraceRadiusFreeBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Grid.SecondOrderBounds
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.Uniform
 
 @[expose] public section
 
@@ -58,7 +58,7 @@ theorem trace_h2_uniform
             (B R) ^ 2 := by
   classical
   obtain ⟨C, hC, hpt⟩ := trace_grid_uniform (I := I) (M := M) p hδ₀
-  obtain ⟨B, hB_nn, hB⟩ := h2_low_uniform
+  obtain ⟨B, hB_nn, hB⟩ := exists_uniform_lowJetGrid_h2_bound
     (I := I) (M := M) hDim gBase hΛ (r := p + 2) (s := p) C hC
   refine ⟨B, hB_nn, ?_⟩
   intro g₀ hEq hjet1 hjet2 g₁ P htie δ hδ_le hδ_nonneg hbound σ R hR hP
@@ -121,7 +121,7 @@ theorem sharp_h2_uniform
             (B R) ^ 2 := by
   classical
   obtain ⟨C, hC, hpt⟩ := sharpFlat_grid_uniform (I := I) (M := M) hδ₀
-  obtain ⟨B, hB_nn, hB⟩ := h2_low_uniform
+  obtain ⟨B, hB_nn, hB⟩ := exists_uniform_lowJetGrid_h2_bound
     (I := I) (M := M) hDim gBase hΛ (r := 1) (s := 1) C hC
   refine ⟨B, hB_nn, ?_⟩
   intro g₀ hEq hjet1 hjet2 g₁ P htie δ hδ_le hδ_nonneg hbound R hR hP
@@ -180,7 +180,7 @@ theorem connLow_tame_uniform
             (B0 R + B1 R * A) ^ 2 := by
   classical
   obtain ⟨C, hC, hpt⟩ := connectionDifference_grid_uniform (I := I) (M := M) hδ₀
-  obtain ⟨B0, B1, hB0, hB1, hB⟩ := h2_tame_uniform
+  obtain ⟨B0, B1, hB0, hB1, hB⟩ := exists_uniform_lowJetGrid_h2_tame_bound
     (I := I) (M := M) hDim gBase hΛ (r := 0) (s := 3) C hC
   refine ⟨B0, B1, hB0, hB1, ?_⟩
   intro g₀ hEq hjet1 hjet2 g₁ P htie δ hδ_le hδ_nonneg hbound

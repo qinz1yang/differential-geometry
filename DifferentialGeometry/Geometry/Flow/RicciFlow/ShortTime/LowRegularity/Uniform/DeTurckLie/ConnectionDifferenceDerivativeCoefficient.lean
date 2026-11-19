@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Kernel.Uniform
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.FixedConnectionSecondOrderBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Grid.TameBounds
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.Uniform
 
 @[expose] public section
 
@@ -65,7 +65,7 @@ theorem exists_uniform_deTurckLieConnectionDifferenceDerivativeCoefficient_covar
     (I := I) (M := M) gBase hΛ
   obtain ⟨C, hC, hpt⟩ := exists_deTurckLieConnectionDifferenceDerivativeKernel_gridBound_of_connectionDifference
     (I := I) (M := M) hδ₀ F hF
-  obtain ⟨B0, B1, hB0, hB1, hint⟩ := h1_grid_uniform
+  obtain ⟨B0, B1, hB0, hB1, hint⟩ := exists_uniform_jetGrid_h1_tame_bound
     (I := I) (M := M) hDim gBase hΛ0 C hC
   refine ⟨B0, B1, hB0, hB1, ?_⟩
   intro g₀ hEq hjet1 hjet2 hjet3 g₁ P htie δ hδ_le hδ_nonneg hbound

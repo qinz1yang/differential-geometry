@@ -119,7 +119,7 @@ theorem exists_ricciQuadraticKernelDerivativeCoefficient_pairing_secondOrder_bou
   obtain ⟨Cb, hCb, hblk⟩ :=
     exists_ricciQuadraticKernelDerivativeBlock_pairing_secondOrder_bound (I := I) (M := M) hDim g
   obtain ⟨Cm, hCm, hmid⟩ :=
-    exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 3 3
+    DifferentialGeometry.Analysis.Spectral.exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 3 3
   let J : ℝ := ricciQuadraticPermutationJetCap (I := I) (M := M) g
   let P : ℝ := Real.sqrt J
   let Zf : ℝ := 1 + Cm * P
@@ -568,7 +568,7 @@ theorem exists_ricciConnectionDifferenceQuadraticDerivativeCoefficient_pairing_s
   obtain ⟨ρtb, Bt, hρtb, hBt, htraceBdd⟩ :=
     exists_ricciCometricFourTraceCoefficient_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
   obtain ⟨Ca, hCa, happ⟩ :=
-    exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 4 2
+    DifferentialGeometry.Analysis.Spectral.exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 4 2
   let ρ : ℝ := min ρkp (min ρkb (min ρtp ρtb))
   let B : ℝ → ℝ := fun R =>
     2 * Ca * (Ct * Bk R + Bt * Bp R)
@@ -782,7 +782,7 @@ theorem exists_ricciConnectionDifferenceDerivativeMetricWeight_pairing_secondOrd
     exists_slotInsertEndoCc_metricComparisonEndomorphismField_covariantJetNormSq_difference_bound (I := I) (M := M) hDim g
       (δ₀ := (1 : ℝ) / 3) (by norm_num) (by norm_num)
   obtain ⟨C, hC, happ⟩ :=
-    exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 0 2 2
+    DifferentialGeometry.Analysis.Spectral.exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 0 2 2
   let B : ℝ → ℝ := fun R => 2 * C * (Bed R * R + Be R)
   have hB : ∀ R : ℝ, 0 ≤ R → 0 ≤ B R := by
     intro R hR
@@ -1006,7 +1006,7 @@ theorem exists_ricciConnectionDerivativeTransposedCoefficient_pairing_secondOrde
       (I := I) (M := M) hDim g
       (δ₀ := (1 : ℝ) / 3) (by norm_num) (by norm_num)
   obtain ⟨Ca, hCa, happ⟩ :=
-    exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 4 2
+    DifferentialGeometry.Analysis.Spectral.exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 4 2
   let C0 : SmoothCcTensor g 4 2 :=
     RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeTransposedCoefficient (I := I) (M := M) g g
       (0 : SmoothCcTensor g 0 2)

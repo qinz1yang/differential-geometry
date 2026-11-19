@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.MixedTensorFirstSecondOrderBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients.SecondOrderBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Grid.TameBounds
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.Uniform
 
 @[expose] public section
 
@@ -90,7 +90,7 @@ theorem linearizedRicciConnectionDifferenceOrder0CoeffField_h1_uniform_bound
   obtain ⟨Ck, hCk, hkerPt⟩ :=
     ricci0_ker_grid_uniform (I := I) (M := M) hδ₀
   obtain ⟨Bk0, Bk1, hBk0, hBk1, hker⟩ :=
-    h1_grid_uniform (I := I) (M := M) hDim gBase hΛ0
+    exists_uniform_jetGrid_h1_tame_bound (I := I) (M := M) hDim gBase hΛ0
       (r := 2) (s := 4) Ck hCk
   let B0 : ℝ → ℝ := fun R => Capp * (2 * Bt R) * Bk0 R
   let B1 : ℝ → ℝ := fun R => Capp * (2 * Bt R) * Bk1 R
