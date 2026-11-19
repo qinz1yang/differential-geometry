@@ -344,7 +344,7 @@ theorem contributor_boundary_zero (hR : BoundaryEnhancedPlaneSpec R Γ sg eg) {r
     rw [hy']
     change blockRestrict (Φ.stageTagsAug st) (S.boundaryOriginalMap _) (Sum.inr i) = 0
     rw [BoundaryInteriorSlots.stageTagsAug, blockRestrict_disjSum_inr,
-      BoundaryMap.boundaryOriginalMap_boundary_block, hb, map_zero]
+      BoundarySupplyCore.boundaryOriginalMap_boundary_block, hb, map_zero]
   · have hmeet := (BoundaryCollar.mem_boundarySupportList_iff_edist
       (P := S.boundaryCollar.toBoundaryCollar)).mp hi
     have h2 := S.toBoundarySupplyCore.rho_lt_two_of_meets hrd hprem hΛ hΛC hmeet

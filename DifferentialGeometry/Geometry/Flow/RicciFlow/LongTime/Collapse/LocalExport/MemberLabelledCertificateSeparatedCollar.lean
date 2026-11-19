@@ -66,7 +66,7 @@ theorem member_separated_to_labelled_certificate_of_geometric_decomposition {K :
   obtain ⟨hεr, he⟩ := ea.f3_premises
   obtain ⟨hΔ, -, -, -, -, -, hT, -, -, hb, hs, -, hσL, hbη, h3b, hbH, hLΛ, hμΔ⟩ :=
     hm.premises.1
-  exact labelledCertificate_of_cuspComponents Sup.collar Sup.cuspEq
+  exact labelledCertificate_of_cuspComponents Sup
     (C.boundary_graph_presentation_of_decomposition hβ2 hγ hd (by omega) mr.index hμ hτ hσc hbA hC hε0 hε
       hγc hγc1 hβc1 hεr he R.rd_pos R.toBoundaryRegisterOver.rd_lt_ten_thousandth
       rr.rd_mul (memberPremise hm) EW.θ_lt hΔ EW.early.Λ_pos.le hT EW.early.σs_pos.le

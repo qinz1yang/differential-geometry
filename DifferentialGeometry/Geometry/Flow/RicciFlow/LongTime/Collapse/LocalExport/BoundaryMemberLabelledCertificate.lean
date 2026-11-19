@@ -63,7 +63,7 @@ theorem member_separated_to_labelled_certificate {K : ℕ} {hK : 10 ≤ K} {A : 
     ∃ Et : BoundaryTori (Sq.W m) (Sq.B m).count,
       Nonempty {D : DecompositionCertificate (Sq.W m) Et // D.RimProduct} ∧
         ∀ i, range (Et.torusMap i) = (Sq.B m).component i :=
-  labelledCertificate_of_cuspComponents Sup.collar Sup.cuspEq
+  labelledCertificate_of_cuspComponents Sup
     (C.boundary_graphPresentation_of_decomposition dec geom Q R.rd_pos
       R.toBoundaryRegisterOver.rd_lt_ten_thousandth rr.rd_mul
       (memberPremise hm) EW.θ_lt hlift)

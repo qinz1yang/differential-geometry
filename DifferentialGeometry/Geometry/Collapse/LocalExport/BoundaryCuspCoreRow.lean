@@ -185,7 +185,7 @@ end BoundaryCollar
 
 end Kernel
 
-section Components
+section Supply
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -197,48 +197,31 @@ attribute [local instance] interiorCharted interiorManifold
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier] {g : SmoothRiemannianMetric W.model W.Carrier}
-  {δn : ℝ}
+  {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-theorem row_of_separatedZeroBall
-    (P : BoundaryCollarWithProductOrSeparation W g K A δn (cuspTolerance (β 1) βd εN))
-    (M : BoundaryCompletion W g) (Bscale : BoundaryScale W g w Λ)
-    (F : BoundaryCharts W g M w Λ Bscale β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
-      ζ Λz oM)
-    (hgeometry :
-      letI := inducedMetricSpace M.metric
-      letI := M.complete
-      letI := F.instMetricN
-      letI := F.instChartedN
-      letI := F.instMetricC
-      LabelledWholeProduct P ∨
-        ((∀ i j : Fin P.cusp.count, i ≠ j →
-          Disjoint ((P.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})
-            ((P.cusp.collar j).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92}) ∧
-          Disjoint {x | P.level i x ≤ 90} {y | P.level j y ≤ 90} ∧
-          ∀ x y, P.level i x ≤ 90 → P.level j y ≤ 90 →
-            ENNReal.ofReal 1 ≤ riemannianEDistOf g x y) ∧
-        (∀ z (hz : z ∈ F.zero.centres) (i : Fin P.cusp.count),
-          Disjoint (riemannianBallOf g z.val (F.zero.zero z hz).radius)
-            ((P.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})) ∧
-        Disjoint (⋃ z, ⋃ hz : z ∈ F.zero.centres,
-            riemannianBallOf g z.val (F.zero.zero z hz).radius)
-          (⋃ i, tsupport (P.toBoundaryCollar.block i))))
-    {u v : Fin P.cusp.count → W.Carrier → ℝ}
+namespace BoundarySupplyCore
+
+variable (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+  ζ Λz W g δn n B oM)
+
+theorem row_supply {u v : Fin S.boundaryCollar.cusp.count → W.Carrier → ℝ}
     (hu : ∀ i, ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (u i))
     {εd c₃ : ℝ} (hεd : εd < 1 / 1000000) (hc₃0 : 0 ≤ c₃) (hc₃ : c₃ < 1 / 100000)
-    (hBI : ∀ i x, |u i x - (P.block i x).1| < εd ∧ |v i x - (P.block i x).2| < εd)
-    (hBFM : ∀ i, ∀ x ∈ P.safeBand i, v i x = 1)
-    (hBD : ∀ i, ∀ x ∈ P.collarBand i, 38 ≤ P.height i x →
-      P.height i x ≤ 42 →
-      ∀ y : TangentSpace W.model x, |mvfderiv W.model (fun z => u i z - P.height i z) x y| ≤
+    (hBI : ∀ i x, |u i x - (S.boundaryCollar.block i x).1| < εd ∧ |v i x - (S.boundaryCollar.block i x).2| < εd)
+    (hBFM : ∀ i, ∀ x ∈ S.boundaryCollar.safeBand i, v i x = 1)
+    (hBD : ∀ i, ∀ x ∈ S.boundaryCollar.collarBand i, 38 ≤ S.boundaryCollar.height i x →
+      S.boundaryCollar.height i x ≤ 42 →
+      ∀ y : TangentSpace W.model x, |mvfderiv W.model (fun z => u i z - S.boundaryCollar.height i z) x y| ≤
         c₃ * Real.sqrt (g.inner x y y)) :
-    (∀ i, P.toBoundaryCollar.BoundaryCuspCoreComponent u v i) ∧
-      BoundaryCollar.BoundaryGeometricOutput P.toBoundaryCollar u v
-        (zeroBall (M := M) (Bscale := Bscale) (F := F)) :=
-  P.toBoundaryCollar.cuspCore_row (cuspTolerance_le_thousandth _ _ _) hu
-    hεd hc₃0 hc₃ hBI hBFM hBD zeroBall (geometric_alternative P M Bscale F hgeometry)
+    (∀ i, S.boundaryCollar.toBoundaryCollar.BoundaryCuspCoreComponent u v i) ∧
+      BoundaryCollar.BoundaryGeometricOutput S.boundaryCollar.toBoundaryCollar u v
+        S.zeroBall :=
+  S.boundaryCollar.toBoundaryCollar.cuspCore_row (cuspTolerance_le_thousandth _ _ _) hu
+    hεd hc₃0 hc₃ hBI hBFM hBD S.zeroBall S.geometric_alternative
 
-end Components
+end BoundarySupplyCore
+
+end Supply
 
 end DifferentialGeometry.Geometry.Collapse

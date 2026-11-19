@@ -94,7 +94,7 @@ theorem member_separated_to_labelled_certificate_of_exit_lift {K : ℕ} {hK : 10
       div_lt_div_of_pos_right hb' (by norm_num)
     exact (EW.early.s_lt_b'.trans h1).trans
       (by norm_num : ((1 : ℝ) / 1000000) / 100000 < 1 / 1000000)
-  refine labelledCertificate_of_cuspComponents Sup.collar Sup.cuspEq ?_
+  refine labelledCertificate_of_cuspComponents Sup ?_
   exact C.boundary_graphPresentation hβ2 hγ hd hK5 mr.index hμ hτ hσc hbA hC hε0 hε
     hγc hγc1 hβc1 hεr he R.rd_pos R.toBoundaryRegisterOver.rd_lt_ten_thousandth
     rr.rd_mul (memberPremise hm) EW.θ_lt hΔ EW.early.Λ_pos.le hT EW.early.σs_pos.le

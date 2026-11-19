@@ -702,7 +702,7 @@ theorem augmentedBoundaryCoord_stage_snd_eq_one_on_safeBand
     linarith only [he1, h3, h4]
   have hv0 : S.boundaryMarkerCLM i (S.boundaryOriginalMap p) = 1 := by
     change (S.boundaryOriginalMap p (Sum.inr i)).snd = 1
-    rw [BoundaryMap.boundaryOriginalMap_boundary_block, planeBlockEmbed_snd,
+    rw [BoundarySupplyCore.boundaryOriginalMap_boundary_block, planeBlockEmbed_snd,
       S.boundaryCollar.toBoundaryCollar.block_eq_of_mem_safeBand i hp]
   have hv1 : S.boundaryMarkerCLM i (C.g₁ p) = 1 :=
     (C.slot 0).adjustment_marker_eq_one hθ hΞ0 hS0 hSΞ0 hψ0 hrd hrd4 hprem hΛ hΔ hΛΔ hp

@@ -141,7 +141,7 @@ theorem stage_boundaryMarker_eq_one
     exact he1.trans h3
   have hv0 : S.boundaryMarkerCLM i (S.boundaryOriginalMap p) = 1 := by
     change (S.boundaryOriginalMap p (Sum.inr i)).snd = 1
-    rw [BoundaryMap.boundaryOriginalMap_boundary_block, planeBlockEmbed_snd,
+    rw [BoundarySupplyCore.boundaryOriginalMap_boundary_block, planeBlockEmbed_snd,
       S.boundaryCollar.toBoundaryCollar.block_eq_of_mem_safeBand i hp]
   have hv1 : S.boundaryMarkerCLM i (C.g₁ p) = 1 :=
     (C.slot 0).stage_marker hc he hs hθ hSΞ0 hrd hrd4 hprem hΛ hΔ hΛΔ hp
