@@ -49,10 +49,10 @@ namespace MobiusPiece
 
 variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier}
 
-def modelSection : mobiusBundleSet.{u} → (Circle × unitInterval) × Circle :=
+private def modelSection : mobiusBundleSet.{u} → (Circle × unitInterval) × Circle :=
   surjInv MobiusModelChart.surjective_chart
 
-theorem chart_modelSection (x : mobiusBundleSet.{u}) :
+private theorem chart_modelSection (x : mobiusBundleSet.{u}) :
     MobiusModelChart.chart (modelSection x) = x :=
   surjInv_eq MobiusModelChart.surjective_chart x
 
@@ -72,24 +72,24 @@ namespace PieceData
 
 variable {F : CircleFibration C U} {M : MobiusBase.{u}} (D : PieceData F M)
 
-protected def atlas : SmoothBoundaryAtlas (SurfaceModel.model F.base.kind) 2 (range D.ι) :=
+private def atlas : SmoothBoundaryAtlas (SurfaceModel.model F.base.kind) 2 (range D.ι) :=
   Classical.choice (nonempty_mobiusAtlas M D.hι D.c D.hc D.b D.σ D.hcol D.hint)
 
-theorem isClosed_range : IsClosed (range D.ι) :=
+private theorem isClosed_range : IsClosed (range D.ι) :=
   (isCompact_range D.hι.contMDiff.continuous).isClosed
 
-abbrev total : CompactCarrier.{u} := CircleFibration.restrictTotal F D.atlas D.isClosed_range
+private abbrev total : CompactCarrier.{u} := CircleFibration.restrictTotal F D.atlas D.isClosed_range
 
-abbrev fib : CircleFibration D.total ⊤ :=
+private abbrev fib : CircleFibration D.total ⊤ :=
   letI := connectedSpace_range_mobius F M D.hι
   CircleFibration.restrict F D.atlas D.isClosed_range
 
-def baseDiffeo : D.fib.base.Carrier ≃ₘ⟮SurfaceModel.model D.fib.base.kind,
+private def baseDiffeo : D.fib.base.Carrier ≃ₘ⟮SurfaceModel.model D.fib.base.kind,
     SurfaceModel.model M.surface.kind⟯ M.surface.Carrier :=
   letI := connectedSpace_range_mobius F M D.hι
   (mobiusDiffeo F M D.hι D.atlas D.isClosed_range).symm
 
-theorem exists_chart :
+private theorem exists_chart :
     ∃ Ψ : (Circle × unitInterval) × Circle → (⊤ : TopologicalSpace.Opens D.total.Carrier),
       IsTwistedChart D.fib (M.embedding ∘ D.baseDiffeo) Ψ ∧
       ∀ p₀, ∃ W : Set D.total.Carrier, IsOpen W ∧ (Ψ p₀ : D.total.Carrier) ∈ W ∧
@@ -98,28 +98,28 @@ theorem exists_chart :
           ∀ᶠ p in 𝓝 p₀, G (Ψ p : D.total.Carrier) = p :=
   circleBundlesOverPlanarBases_mobius_localInv D.total ⊤ D.fib M D.baseDiffeo
 
-def chartF : (Circle × unitInterval) × Circle → (⊤ : TopologicalSpace.Opens D.total.Carrier) :=
+private def chartF : (Circle × unitInterval) × Circle → (⊤ : TopologicalSpace.Opens D.total.Carrier) :=
   Classical.choose D.exists_chart
 
-def Ψ (p : (Circle × unitInterval) × Circle) : U := (D.chartF p).val.val
+private def Ψ (p : (Circle × unitInterval) × Circle) : U := (D.chartF p).val.val
 
-def χ₀ (x : mobiusBundleSet.{u}) : U := D.Ψ (modelSection x)
+@[no_expose] def χ₀ (x : mobiusBundleSet.{u}) : U := D.Ψ (modelSection x)
 
 def χinv (y : U) : mobiusBundleSet.{u} := invFun D.χ₀ y
 
-theorem spec_chart : IsTwistedChart D.fib (M.embedding ∘ D.baseDiffeo) D.chartF ∧
+private theorem spec_chart : IsTwistedChart D.fib (M.embedding ∘ D.baseDiffeo) D.chartF ∧
     ∀ p₀, ∃ W : Set D.total.Carrier, IsOpen W ∧ (D.chartF p₀ : D.total.Carrier) ∈ W ∧
       ∃ G : D.total.Carrier → (Circle × unitInterval) × Circle,
         ContMDiffOn D.total.model (((𝓡 1).prod (𝓡∂ 1)).prod (𝓡 1)) ∞ G W ∧
         ∀ᶠ p in 𝓝 p₀, G (D.chartF p : D.total.Carrier) = p :=
   Classical.choose_spec D.exists_chart
 
-theorem contMDiff_Ψ : ContMDiff (((𝓡 1).prod (𝓡∂ 1)).prod (𝓡 1)) C.model ∞
+private theorem contMDiff_Ψ : ContMDiff (((𝓡 1).prod (𝓡∂ 1)).prod (𝓡 1)) C.model ∞
     (fun p => (D.Ψ p).val) :=
   contMDiff_subtype_val.comp ((CircleFibration.contMDiff_restrictTotal_val F D.atlas
     D.isClosed_range).comp (contMDiff_subtype_val.comp D.spec_chart.1.1))
 
-theorem Ψ_eq_Ψ_iff (p q : (Circle × unitInterval) × Circle) :
+private theorem Ψ_eq_Ψ_iff (p q : (Circle × unitInterval) × Circle) :
     D.Ψ p = D.Ψ q ↔ q = p ∨ q = mobiusDeck p := by
   rw [← D.spec_chart.1.2.2.1 p q]
   constructor
@@ -129,12 +129,12 @@ theorem Ψ_eq_Ψ_iff (p q : (Circle × unitInterval) × Circle) :
     change (D.chartF p).val.val = (D.chartF q).val.val
     rw [h]
 
-theorem Ψ_modelSection_chart (p : (Circle × unitInterval) × Circle) :
+private theorem Ψ_modelSection_chart (p : (Circle × unitInterval) × Circle) :
     D.Ψ (modelSection (MobiusModelChart.chart p)) = D.Ψ p :=
   ((D.Ψ_eq_Ψ_iff p _).mpr ((MobiusModelChart.chart_eq_chart_iff p _).mp
     (chart_modelSection _).symm)).symm
 
-theorem χ₀_eq_of_chart {s : mobiusBundleSet.{u} → (Circle × unitInterval) × Circle}
+private theorem χ₀_eq_of_chart {s : mobiusBundleSet.{u} → (Circle × unitInterval) × Circle}
     {x : mobiusBundleSet.{u}} (hx : MobiusModelChart.chart (s x) = x) : D.χ₀ x = D.Ψ (s x) := by
   change D.Ψ (modelSection x) = _
   conv_lhs => rw [← hx]
@@ -156,7 +156,7 @@ theorem injective_χ₀ : Injective D.χ₀ := by
   rw [chart_modelSection, chart_modelSection] at h2
   exact h2
 
-theorem injective_mfderiv_Ψ (p : (Circle × unitInterval) × Circle) :
+private theorem injective_mfderiv_Ψ (p : (Circle × unitInterval) × Circle) :
     Injective (mfderiv (((𝓡 1).prod (𝓡∂ 1)).prod (𝓡 1)) C.model (fun p => (D.Ψ p).val) p) := by
   let T := D.total
   let y := D.chartF p
@@ -219,7 +219,7 @@ theorem bijective_mfderiv_χ₀ (x : mobiusBundleSet.{u}) :
   exact ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hdim
     (f := (mfderiv (𝓡∂ 3) C.model (fun x => (D.χ₀ x).val) x).toLinearMap)).mp hinj⟩
 
-theorem range_Ψ : range D.Ψ = F.projection ⁻¹' range D.ι := by
+private theorem range_Ψ : range D.Ψ = F.projection ⁻¹' range D.ι := by
   ext y
   constructor
   · rintro ⟨p, rfl⟩
@@ -239,7 +239,7 @@ theorem range_χ₀ : range D.χ₀ = F.projection ⁻¹' range D.ι := by
   · rintro ⟨p, rfl⟩
     exact ⟨MobiusModelChart.chart p, D.Ψ_modelSection_chart p⟩
 
-theorem exists_mobiusPoint_zero_iff (z : Circle) (t : unitInterval) :
+private theorem exists_mobiusPoint_zero_iff (z : Circle) (t : unitInterval) :
     (∃ z' : Circle, mobiusPoint z t = mobiusPoint z' 0) ↔ ((t : ℝ) = 0 ∨ (t : ℝ) = 1) := by
   constructor
   · rintro ⟨z', h⟩
@@ -264,13 +264,13 @@ theorem exists_mobiusPoint_zero_iff (z : Circle) (t : unitInterval) :
         Circle.coe_neg, ← MobiusCover.modelOf_neg]
       norm_num
 
-theorem ι_baseDiffeo (k : D.fib.base.Carrier) : D.ι (D.baseDiffeo k) = k.val := by
+private theorem ι_baseDiffeo (k : D.fib.base.Carrier) : D.ι (D.baseDiffeo k) = k.val := by
   let _ := connectedSpace_range_mobius F M D.hι
   have h2 := (mobiusDiffeo F M D.hι D.atlas D.isClosed_range).toEquiv.apply_symm_apply k
   exact (mobiusDiffeo_apply_val F M D.hι D.atlas D.isClosed_range _).symm.trans
     (congrArg Subtype.val h2)
 
-theorem projection_Ψ (p : (Circle × unitInterval) × Circle) :
+private theorem projection_Ψ (p : (Circle × unitInterval) × Circle) :
     F.projection (D.Ψ p) = D.ι (D.baseDiffeo (D.fib.projection (D.chartF p))) := by
   rw [D.ι_baseDiffeo]
   rfl
@@ -297,16 +297,16 @@ theorem χinv_χ₀ (x : mobiusBundleSet.{u}) : D.χinv (D.χ₀ x) = x :=
 theorem χ₀_χinv {y : U} (hy : y ∈ range D.χ₀) : D.χ₀ (D.χinv y) = y :=
   invFun_eq hy
 
-theorem isClosedEmbedding_χ₀ : Topology.IsClosedEmbedding D.χ₀ := by
+private theorem isClosedEmbedding_χ₀ : Topology.IsClosedEmbedding D.χ₀ := by
   have _ : CompactSpace mobiusBundleSet.{u} := mobiusBundleCarrier.{u}.compact
   have hc : Continuous D.χ₀ := by
     have h := D.contMDiff_χ₀.continuous
     exact continuous_induced_rng.mpr h
   exact hc.isClosedEmbedding D.injective_χ₀
 
-def liftT (y : U) : D.total.Carrier := (D.chartF (modelSection (D.χinv y))).val
+private def liftT (y : U) : D.total.Carrier := (D.chartF (modelSection (D.χinv y))).val
 
-theorem liftT_val {y : U} (hy : y ∈ range D.χ₀) : (D.liftT y).val = y :=
+private theorem liftT_val {y : U} (hy : y ∈ range D.χ₀) : (D.liftT y).val = y :=
   D.χ₀_χinv hy
 
 private theorem contMDiffAt_liftT_of_eventually_mem_range {EX : Type*}

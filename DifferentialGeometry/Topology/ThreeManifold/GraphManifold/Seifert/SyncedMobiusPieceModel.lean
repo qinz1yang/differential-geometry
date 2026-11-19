@@ -80,7 +80,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace MobiusModelChart
 
-def halfWidth (v : ℂ) : ℝ := Real.arcosh (8 - (v ^ 2).re) / 2
+private def halfWidth (v : ℂ) : ℝ := Real.arcosh (8 - (v ^ 2).re) / 2
 
 private theorem re_sq_le_one {v : ℂ} (hv : ‖v‖ = 1) : (v ^ 2).re ≤ 1 := by
   have h : v.re ^ 2 + v.im ^ 2 = 1 := by
@@ -160,7 +160,7 @@ private theorem norm_joukowski_exp_eq_iff {v : ℂ} (hv : ‖v‖ = 1) (x : ℝ)
   rw [e1, e2, e3, hN, hc]
   constructor <;> intro h <;> linarith
 
-def annulusPt (t : ℝ) (v : ℂ) : ℂ := (Real.exp ((2 * t - 1) * halfWidth v) : ℂ) * v
+private def annulusPt (t : ℝ) (v : ℂ) : ℂ := (Real.exp ((2 * t - 1) * halfWidth v) : ℂ) * v
 
 private theorem annulusPt_ne_zero (t : ℝ) {v : ℂ} (hv : v ≠ 0) : annulusPt t v ≠ 0 :=
   mul_ne_zero (Complex.ofReal_ne_zero.mpr (Real.exp_pos _).ne') hv
@@ -248,7 +248,7 @@ private theorem annulusTime_mem {u : ℂ} (hu : u ≠ 0) (hJ : ‖joukowski u‖
   rw [abs_le] at h2
   exact ⟨by linarith, by linarith⟩
 
-def modelOf (p : (Circle × unitInterval) × Circle) : ℂ × ℂ :=
+private def modelOf (p : (Circle × unitInterval) × Circle) : ℂ × ℂ :=
   ((p.1.1 : ℂ), annulusPt (p.1.2 : ℝ) (p.2 : ℂ))
 
 private theorem modelOf_mobiusDeck (p : (Circle × unitInterval) × Circle) :
@@ -267,26 +267,26 @@ private theorem modelOf_injective : Function.Injective modelOf := by
 private theorem modelDeck_modelDeck (q : ℂ × ℂ) : modelDeck (modelDeck q) = q := by
   simp [modelDeck]
 
-theorem exists_lift (p : (Circle × unitInterval) × Circle) :
+private theorem exists_lift (p : (Circle × unitInterval) × Circle) :
     ∃ x : Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1,
       bundleQuartic (lensPair x) ≤ 0 ∧ modelPoint (lensPair x) = modelOf p :=
   exists_sphere_modelPoint _ _ (Circle.norm_coe _) (annulusPt_ne_zero _ (Circle.coe_ne_zero _))
     (norm_joukowski_annulusPt_le p.1.2.2 (Circle.norm_coe _))
 
-def chartLift (p : (Circle × unitInterval) × Circle) :
+private def chartLift (p : (Circle × unitInterval) × Circle) :
     Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1 :=
   Classical.choose (exists_lift p)
 
-theorem chartLift_spec (p : (Circle × unitInterval) × Circle) :
+private theorem chartLift_spec (p : (Circle × unitInterval) × Circle) :
     bundleQuartic (lensPair (chartLift p)) ≤ 0 ∧ modelPoint (lensPair (chartLift p)) = modelOf p :=
   Classical.choose_spec (exists_lift p)
 
-theorem lensUp_mem {x : Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1}
+private theorem lensUp_mem {x : Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1}
     (hx : bundleQuartic (lensPair x) ≤ 0) :
     lensUp.{u} (mobiusLensGroup.projection x) ∈ mobiusBundleSet.{u} :=
   hx
 
-def chart (p : (Circle × unitInterval) × Circle) : mobiusBundleSet.{u} :=
+@[no_expose] def chart (p : (Circle × unitInterval) × Circle) : mobiusBundleSet.{u} :=
   ⟨lensUp (mobiusLensGroup.projection (chartLift p)), lensUp_mem (chartLift_spec p).1⟩
 
 private theorem chart_eq_iff (p : (Circle × unitInterval) × Circle)

@@ -256,7 +256,7 @@ private theorem exists_branch_localInv {τ : FibreCoordinate (pullFibration F hE
 
 end LocalInverse
 
-theorem exists_isTwistedChart_localInv (F : CircleFibration C U)
+private theorem exists_isTwistedChart_localInv (F : CircleFibration C U)
     {E : F.base.Carrier → EuclideanSpace ℝ (Fin 3)}
     (hE : Manifold.IsSmoothEmbedding (SurfaceModel.model F.base.kind)
       𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞ E) (hrange : range E = mobiusModel) :
