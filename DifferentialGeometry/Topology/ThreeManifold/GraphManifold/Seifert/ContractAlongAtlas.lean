@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ContractAlong
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensSeam
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluingCollar
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
 public import DifferentialGeometry.Topology.Manifold.CollarStretch
 public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Pullback
@@ -211,7 +212,7 @@ def alongLeftAmbientHomeomorph {W : CompactCarrier.{u}}
     (T : DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation W) (k : Fin T.pairing.count) :
     halfCollarSource ≃ₜ T.alongSeamHalfRange k false where
   toFun p := ⟨T.seam k (p.val.1, -(p.val.2.val 0)), by
-    have hs := T.mem_seam_source k (TwistedCover.neg_halfCoord_mem p.property)
+    have hs := T.mem_seam_source k (DifferentialGeometry.Topology.ThreeManifold.neg_halfCoord_mem_signedCollarSource p.property)
     refine ⟨(T.seam k).map_source hs, ?_⟩
     change 0 ≤ -((T.seam k).symm (T.seam k (p.val.1, -(p.val.2.val 0)))).2
     have he := congrArg (fun z : Torus × ℝ => 0 ≤ -z.2) ((T.seam k).left_inv hs)
@@ -219,7 +220,7 @@ def alongLeftAmbientHomeomorph {W : CompactCarrier.{u}}
   invFun y := ⟨T.leftCrossInv k y.val, T.leftCrossInv_mem k y.property.1⟩
   left_inv p := by
     apply Subtype.ext
-    have hs := T.mem_seam_source k (TwistedCover.neg_halfCoord_mem p.property)
+    have hs := T.mem_seam_source k (DifferentialGeometry.Topology.ThreeManifold.neg_halfCoord_mem_signedCollarSource p.property)
     change T.leftCrossInv k (T.seam k (p.val.1, -(p.val.2.val 0))) = p.val
     have he := congrArg (fun z : Torus × ℝ => (z.1, Manifold.halfSpaceOneLift (-z.2)))
       ((T.seam k).left_inv hs)
@@ -238,7 +239,7 @@ def alongLeftAmbientHomeomorph {W : CompactCarrier.{u}}
     apply Continuous.subtype_mk
     have hc := (T.seam k).contMDiffOn.continuousOn.comp
       contMDiff_halfCollar_negCoord.continuous.continuousOn
-      (fun p hp => T.mem_seam_source k (TwistedCover.neg_halfCoord_mem hp))
+      (fun p hp => T.mem_seam_source k (DifferentialGeometry.Topology.ThreeManifold.neg_halfCoord_mem_signedCollarSource hp))
     exact hc.domRestrict
   continuous_invFun := by
     apply Continuous.subtype_mk

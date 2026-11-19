@@ -1,8 +1,10 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensSolidTorus
+public import DifferentialGeometry.Topology.ThreeManifold.LensCover
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Sphere
-public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluingZeroSection
+public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.CliffordCoordinates
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluingCollar
 import DifferentialGeometry.Analysis.Complex.Circle
 
 @[expose] public section
@@ -17,21 +19,13 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 attribute [local instance 1001] EuclideanSpace.instFactEqNatFinrankFin finrank_real_complex_fact'
 
-theorem cliffordSeamMap_circle_mul (u v a b : Circle) (s : ℝ) :
-    cliffordSeamMap.{0} ((u * a, v * b), s) = circlePairAct u v (cliffordSeamMap ((a, b), s)) := by
-  apply sphere_ext
-  · rw [sphereFirst_cliffordSeamMap, sphereFirst_circlePairAct, sphereFirst_cliffordSeamMap,
-      Circle.coe_mul, mul_smul_comm]
-  · rw [sphereSecond_cliffordSeamMap, sphereSecond_circlePairAct, sphereSecond_cliffordSeamMap,
-      Circle.coe_mul, mul_smul_comm]
-
 def twistSeamPoint (e : ℤ) (y : Torus × ℝ) (v : Circle) : LensSphere :=
   cliffordSeamMap ((y.1.1 * v ^ e, v), y.2)
 
 theorem twistSeamPoint_toCircle_mul {p : ℕ} [NeZero p] (e : ℤ) (y : Torus × ℝ) (v : Circle)
     (j : ZMod p) :
     twistSeamPoint e y (ZMod.toCircle j * v) = lensTwist p e j (twistSeamPoint e y v) := by
-  rw [twistSeamPoint, twistSeamPoint, lensTwist, ← cliffordSeamMap_circle_mul,
+  rw [twistSeamPoint, twistSeamPoint, lensTwist, ← DifferentialGeometry.Topology.ThreeManifold.cliffordSeamMap_circle_mul,
     Analysis.ZMod.toCircle_intCast_mul_eq_zpow, mul_zpow, mul_left_comm]
 
 def twistSeamInv (p : ℕ) (e : ℤ) (x : LensSphere) : Torus × ℝ :=
@@ -69,16 +63,6 @@ theorem contMDiffAt_twistSeamPoint (e : ℤ) {y : Torus × ℝ} (hy : y ∈ sign
   exact (cliffordSeam.{0}.contMDiffOn.contMDiffAt
     (cliffordSeam.{0}.open_source.mem_nhds hmem)).comp (y, v) hg.contMDiffAt
 
-theorem mem_cliffordSeamTarget_of_height {x : LensSphere}
-    (h : -1 < cliffordHeight x ∧ cliffordHeight x < 1) : x ∈ cliffordSeamTarget.{0} := by
-  have h₁ := norm_sphereFirst_sq_eq x
-  have h₂ := norm_sphereSecond_sq_eq x
-  refine ⟨fun h0 => ?_, fun h0 => ?_⟩
-  · rw [h0, norm_zero] at h₁
-    linarith [h.1]
-  · rw [h0, norm_zero] at h₂
-    linarith [h.2]
-
 theorem sqrt_two_mul_seamFirst_zero' : (√2 : ℝ) * seamFirst 0 = 1 := by
   rw [seamFirst, seamClamp_of_mem (by norm_num) (by norm_num), ← Real.sqrt_mul (by norm_num)]
   norm_num
@@ -87,16 +71,6 @@ theorem halfPoint_congr {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (h : a = b) :
     halfSpacePoint a ha = halfSpacePoint b hb := by
   subst h
   rfl
-
-namespace TwistedCover
-
-theorem _root_.DifferentialGeometry.Topology.ThreeManifold.TwistedCover.neg_halfCoord_mem {y : Torus × EuclideanHalfSpace 1} (hy : y ∈ halfCollarSource) :
-    (y.1, -y.2.val 0) ∈ signedCollarSource := by
-  have h1 : y.2.val 0 < 1 := hy
-  have h0 : 0 ≤ y.2.val 0 := y.2.2
-  exact ⟨by linarith, by linarith⟩
-
-end TwistedCover
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
@@ -142,7 +116,7 @@ theorem seamInv_seamMap {y : Torus × ℝ} (hy : y ∈ signedCollarSource) :
   rw [h1, h2, h3, mul_assoc, ← zpow_add, add_neg_cancel, zpow_zero, mul_one, DifferentialGeometry.Circle.circleRootOf_pow]
 
 theorem seamMap_seamInv {w : W} (hw : w ∈ T.seamTarget) : T.seamMap (T.seamInv w) = w := by
-  have hx : T.lift w ∈ cliffordSeamTarget.{0} := mem_cliffordSeamTarget_of_height hw
+  have hx : T.lift w ∈ cliffordSeamTarget.{0} := DifferentialGeometry.Topology.ThreeManifold.mem_cliffordSeamTarget_of_height hw
   have hr := cliffordSeam.{0}.right_inv hx
   change cliffordSeamMap (cliffordSeamInv (T.lift w)) = T.lift w at hr
   have hv : unitOf (sphereSecond (T.lift w)) ^ p = (T.seamInv w).1.2 := rfl
@@ -179,7 +153,7 @@ def seam : PartialDiffeomorph signedCollarModel (𝓡 3) (Torus × ℝ) W ∞ wh
       (contMDiffAt_twistSeamPoint e hy)
       (fun y v j => twistSeamPoint_toCircle_mul e y v j)).contMDiffWithinAt
   contMDiffOn_invFun w hw := by
-    have hx : T.lift w ∈ cliffordSeamTarget.{0} := mem_cliffordSeamTarget_of_height hw
+    have hx : T.lift w ∈ cliffordSeamTarget.{0} := DifferentialGeometry.Topology.ThreeManifold.mem_cliffordSeamTarget_of_height hw
     have hev : ∀ᶠ y in 𝓝 (T.lift w), ∀ j, twistSeamInv p e (lensTwist p e j y) =
         twistSeamInv p e y := by
       filter_upwards [isOpen_cliffordSeamTarget.{0}.mem_nhds hx] with y hy j
@@ -219,14 +193,14 @@ def collar :
   target := {w | -1 < T.height w.val}
   map_source' y hy := by
     change -1 < T.height (T.seamMap (y.1, -y.2.val 0))
-    rw [T.height_seamMap_of_mem (DifferentialGeometry.Topology.ThreeManifold.TwistedCover.neg_halfCoord_mem hy)]
-    exact (DifferentialGeometry.Topology.ThreeManifold.TwistedCover.neg_halfCoord_mem hy).1
+    rw [T.height_seamMap_of_mem (DifferentialGeometry.Topology.ThreeManifold.neg_halfCoord_mem_signedCollarSource hy)]
+    exact (DifferentialGeometry.Topology.ThreeManifold.neg_halfCoord_mem_signedCollarSource hy).1
   map_target' w hw := by
     change -T.height w.val < 1
     have hw' : -1 < T.height w.val := hw
     linarith
   left_inv' y hy := by
-    have hs := DifferentialGeometry.Topology.ThreeManifold.TwistedCover.neg_halfCoord_mem hy
+    have hs := DifferentialGeometry.Topology.ThreeManifold.neg_halfCoord_mem_signedCollarSource hy
     have hl := T.seamInv_seamMap hs
     have h1 := congrArg Prod.fst hl
     refine Prod.ext h1 ?_
@@ -249,7 +223,7 @@ def collar :
     have hmap : ContMDiff halfCollarModel signedCollarModel ∞
         (fun q : Torus × EuclideanHalfSpace 1 => (q.1, -q.2.val 0)) :=
       contMDiff_fst.prodMk (Manifold.contMDiff_halfSpaceOneCoordinate.comp contMDiff_snd).neg
-    exact T.seam.contMDiffOn.comp hmap.contMDiffOn (fun q hq => DifferentialGeometry.Topology.ThreeManifold.TwistedCover.neg_halfCoord_mem hq)
+    exact T.seam.contMDiffOn.comp hmap.contMDiffOn (fun q hq => DifferentialGeometry.Topology.ThreeManifold.neg_halfCoord_mem_signedCollarSource hq)
   contMDiffOn_invFun := by
     have hval := T.contMDiff_piece_val
     have htorus : ContMDiffOn (𝓡∂ 3) torusModel ∞ (fun w : T.pieceSet => (T.seamInv w.val).1)
@@ -283,7 +257,7 @@ theorem torusPoint_val (t : Torus) : (T.torusPoint t).val = T.seam (t, 0) := by
 
 theorem height_torusPoint (t : Torus) : T.height (T.torusPoint t).val = 0 := by
   rw [torusPoint_val]
-  exact T.height_seamMap_of_mem (DifferentialGeometry.Topology.ThreeManifold.TwistedCover.zero_mem_signedCollarSource t)
+  exact T.height_seamMap_of_mem (DifferentialGeometry.Topology.ThreeManifold.zero_mem_signedCollarSource t)
 
 theorem continuous_torusPoint : Continuous T.torusPoint := by
   have hs : ContMDiff torusModel (𝓡∂ 3) ∞ (fun t : Torus => T.collar (t, halfZero)) :=
@@ -317,7 +291,7 @@ theorem pieceDiffeo_torusPoint (t : Torus) :
       T.cover (cliffordSeamMap ((t.1 * Circle.circleRootOf p t.2 ^ e, Circle.circleRootOf p t.2), 0)) :=
     T.torusPoint_val t
   have hmem : ((t.1 * Circle.circleRootOf p t.2 ^ e, Circle.circleRootOf p t.2), (0 : ℝ)) ∈
-      cliffordSeam.{0}.source := DifferentialGeometry.Topology.ThreeManifold.TwistedCover.zero_mem_signedCollarSource _
+      cliffordSeam.{0}.source := DifferentialGeometry.Topology.ThreeManifold.zero_mem_signedCollarSource _
   have hl : cliffordSeamInv (cliffordSeamMap ((t.1 * Circle.circleRootOf p t.2 ^ e,
       Circle.circleRootOf p t.2), 0)) = ((t.1 * Circle.circleRootOf p t.2 ^ e, Circle.circleRootOf p t.2), 0) :=
     cliffordSeam.{0}.left_inv hmem

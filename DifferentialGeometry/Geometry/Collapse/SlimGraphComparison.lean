@@ -29,9 +29,4 @@ theorem slim_model_support_inside {Δ : ℝ} (hΔ : 1 ≤ Δ) :
     (by positivity) (by positivity)
   linarith
 
-theorem slim_value_comparison {s v E θ : ℝ} (hs : s < 101 / 100) (hv0 : 0 ≤ v)
-    (hv : v < θ / 100) (hE : E < θ / 100) : s * v + E + v < θ := by
-  have h := mul_le_mul_of_nonneg_right hs.le hv0
-  nlinarith
-
 end DifferentialGeometry.Geometry.Collapse

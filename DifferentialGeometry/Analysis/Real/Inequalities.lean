@@ -141,4 +141,9 @@ theorem scale_ratio {δ ρe ρT r R : ℝ} (hδ : 0 < δ) (hρe : 0 < ρe) (hr :
     mul_lt_mul_of_pos_left h2 (pow_pos hδ 2)
   linarith
 
+theorem mul_add_add_lt_of_lt_one_add_hundredth {s v E θ : ℝ} (hs : s < 101 / 100) (hv0 : 0 ≤ v)
+    (hv : v < θ / 100) (hE : E < θ / 100) : s * v + E + v < θ := by
+  have h := mul_le_mul_of_nonneg_right hs.le hv0
+  nlinarith
+
 end DifferentialGeometry.Analysis.Real

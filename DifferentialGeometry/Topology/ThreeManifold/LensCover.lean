@@ -61,6 +61,14 @@ def circlePairAct (u v : Circle) (x : LensSphere) : LensSphere :=
     sphereSecond (circlePairAct u v x) = (v : ℂ) * sphereSecond x :=
   sphereSecond_sphereOfPair _ _ _
 
+theorem cliffordSeamMap_circle_mul (u v a b : Circle) (s : ℝ) :
+    cliffordSeamMap.{0} ((u * a, v * b), s) = circlePairAct u v (cliffordSeamMap ((a, b), s)) := by
+  apply sphere_ext
+  · rw [sphereFirst_cliffordSeamMap, sphereFirst_circlePairAct, sphereFirst_cliffordSeamMap,
+      Circle.coe_mul, mul_smul_comm]
+  · rw [sphereSecond_cliffordSeamMap, sphereSecond_circlePairAct, sphereSecond_cliffordSeamMap,
+      Circle.coe_mul, mul_smul_comm]
+
 theorem cliffordHeight_circlePairAct (u v : Circle) (x : LensSphere) :
     cliffordHeight (circlePairAct u v x) = cliffordHeight x := by
   rw [cliffordHeight, cliffordHeight, sphereFirst_circlePairAct, sphereSecond_circlePairAct,

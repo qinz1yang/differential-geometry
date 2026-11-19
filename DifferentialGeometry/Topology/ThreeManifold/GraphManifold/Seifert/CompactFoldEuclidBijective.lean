@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
+public import DifferentialGeometry.Geometry.Euclidean.EuclidShapeFold
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidCore
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatPatches
 public import Mathlib.RingTheory.Etale.Weakly
@@ -35,33 +36,6 @@ open DifferentialGeometry.Geometry.Euclidean
 open DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 variable (σ : Geometry.Euclidean.EuclidShape)
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.germ_wallZero {a : ℝ} (ha : 0 < a) :
-    compactOuterGerm σ.p₃ (a : ℂ) = ((-(7 / 2 - a ^ σ.p₃ / 2) : ℝ) : ℂ) := by
-  have hn : ‖(a : ℂ)‖ = a := by rw [Complex.norm_real, Real.norm_eq_abs, abs_of_pos ha]
-  have hq : conj (a : ℂ) / ((a : ℝ) : ℂ) = 1 := by
-    rw [Complex.conj_ofReal, div_self (ofReal_ne_zero.2 ha.ne')]
-  rw [compactOuterGerm, hn, hq, one_pow, mul_one]
-  push_cast
-  ring
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.germ_wallOne {a : ℝ} (ha : 0 < a) :
-    compactOuterGerm σ.p₃ ((a : ℂ) * exp ((σ.θ₃ : ℂ) * I)) = ((7 / 2 - a ^ σ.p₃ / 2 : ℝ) : ℂ) := by
-  have hn : ‖(a : ℂ) * exp ((σ.θ₃ : ℂ) * I)‖ = a := by
-    rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos ha,
-      _root_.Complex.norm_exp_ofReal_mul_I, mul_one]
-  have hc : conj (exp ((σ.θ₃ : ℂ) * I)) = exp (-((σ.θ₃ : ℂ) * I)) := Geometry.Euclidean.EuclidShape.conj_exp_mul_I σ.θ₃
-  have hq : conj ((a : ℂ) * exp ((σ.θ₃ : ℂ) * I)) / ((a : ℝ) : ℂ) =
-      exp (-((σ.θ₃ : ℂ) * I)) := by
-    rw [map_mul, Complex.conj_ofReal, hc, mul_div_right_comm, div_self (ofReal_ne_zero.2 ha.ne'),
-      one_mul]
-  have hp : exp (-((σ.θ₃ : ℂ) * I)) ^ σ.p₃ = -1 := by
-    rw [← Complex.exp_nat_mul, show (σ.p₃ : ℂ) * -((σ.θ₃ : ℂ) * I) =
-      -(((σ.θ₃ * σ.p₃ : ℝ) : ℂ) * I) by push_cast; ring, σ.θ₃_mul, Complex.exp_neg,
-      Complex.exp_pi_mul_I]
-    norm_num
-  rw [compactOuterGerm, hn, hq, hp]
-  ring
 
 section Local
 

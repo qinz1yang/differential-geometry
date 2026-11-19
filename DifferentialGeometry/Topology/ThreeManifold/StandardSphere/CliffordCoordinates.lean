@@ -334,6 +334,16 @@ def cliffordSeamInv (p : SphereCarrier.{u}) : Torus × ℝ :=
 
 def cliffordSeamTarget : Set SphereCarrier.{u} := {p | sphereFirst p ≠ 0 ∧ sphereSecond p ≠ 0}
 
+theorem mem_cliffordSeamTarget_of_height {x : SphereCarrier.{u}}
+    (h : -1 < cliffordHeight x ∧ cliffordHeight x < 1) : x ∈ cliffordSeamTarget.{u} := by
+  have h₁ := norm_sphereFirst_sq_eq x
+  have h₂ := norm_sphereSecond_sq_eq x
+  refine ⟨fun h0 => ?_, fun h0 => ?_⟩
+  · rw [h0, norm_zero] at h₁
+    linarith [h.1]
+  · rw [h0, norm_zero] at h₂
+    linarith [h.2]
+
 theorem isOpen_cliffordSeamTarget : IsOpen cliffordSeamTarget.{u} :=
   (isOpen_ne_fun contMDiff_sphereFirst.continuous continuous_const).inter
     (isOpen_ne_fun contMDiff_sphereSecond.continuous continuous_const)

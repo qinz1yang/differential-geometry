@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.Order.MonotoneBound
 public import DifferentialGeometry.Geometry.Metric.L2Product
 public import DifferentialGeometry.Geometry.Collapse.SlimChartAlignment
 public import DifferentialGeometry.Analysis.InnerProductSpace.FormSaturation
+public import DifferentialGeometry.Analysis.Real.Inequalities
 public import DifferentialGeometry.Geometry.Geodesic.Rescaling
 public import DifferentialGeometry.Topology.MetricSpace.WithLpProduct
 public import DifferentialGeometry.Geometry.Fibration.RiemannianDerivativeTools
@@ -728,7 +729,7 @@ theorem slim_affine_comparison {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 
         have := Order.mul_mul_le_mul_mul (k := 95 / 100) (k' := 30) (L := 1000000 * Δ)
           (by norm_num) (by positivity) hri.le
         linarith) hxi))
-    exact h.trans (slim_value_comparison hs2 hvs0 hvθ hEθ')
+    exact h.trans (DifferentialGeometry.Analysis.Real.mul_add_add_lt_of_lt_one_add_hundredth hs2 hvs0 hvθ hEθ')
 
 end Row
 
