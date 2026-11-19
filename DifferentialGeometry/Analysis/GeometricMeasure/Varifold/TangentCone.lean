@@ -163,7 +163,6 @@ private theorem restricted_firstVariation_control :
   rw [W.totalVariationMeasure_eq_norm hW' O hO.1 hO.2]
   exact hnorm O
 
-
 private theorem rescaledMeasure_prod_univ :
     ∀ (N n : ℕ) (U : Set (EuclideanSpace ℝ (Fin N))) (V : Varifold n U)
       (x : EuclideanSpace ℝ (Fin N)) (t : ℝ) (ht : 0 < t),
@@ -202,7 +201,6 @@ private theorem rescaledMeasure_prod_univ :
     rw [mem_ofPred_eq, mem_closedBall, mem_closedBall, dist_eq_norm, dist_eq_norm, hw, norm_smul,
       Real.norm_of_nonneg (inv_nonneg.2 ht.le), inv_mul_le_iff₀ ht]
   rw [hcyl _ measurableSet_closedBall, hball]
-
 
 private theorem bad_set_weight_le :
     ∀ (N n : ℕ) (U : Set (EuclideanSpace ℝ (Fin N))) (V : Varifold n U) (x : EuclideanSpace ℝ (Fin N)) (t R : ℝ) (ht : 0 < t) (_hR : 0 < R)
@@ -256,7 +254,6 @@ private theorem bad_set_weight_le :
           (V.weight {z | z ∈ closedBall x (t * R) ∧ z ∈ E} / ENNReal.ofReal (t * R) ^ n)) := by
         rw [harith]
 
-
 private theorem restricted_hasDensity :
     ∀ (N n : ℕ) (U : Set (EuclideanSpace ℝ (Fin N))) (V : Varifold n U) (x : EuclideanSpace ℝ (Fin N)) (t R : ℝ) (ht : 0 < t)
       (c θ : ℝ≥0∞) (W : Varifold n (ball (0 : EuclideanSpace ℝ (Fin N)) R))
@@ -277,7 +274,6 @@ private theorem restricted_hasDensity :
     Measure.restrict_apply (measurableSet_closedBall.prod MeasurableSet.univ),
     Set.inter_eq_left.2 (Set.prod_mono hsub subset_rfl),
     (rescaledMeasure_prod_univ N n U V x t ht).2 y ρ]
-
 
 private theorem ae_hasDensity_of_restricted :
     ∀ (N n : ℕ) (U Ω : Set (EuclideanSpace ℝ (Fin N))) (V : Varifold n U) (W : Varifold n Ω) (c : ℝ≥0∞), c ≠ 0 → c ≠ ∞ → W.toMeasure = c • V.toMeasure.restrict (Ω ×ˢ (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N))))) → (∀ᵐ y ∂W.weight, ∃ θ : ℝ≥0∞, MeasureTheory.HasDimensionalDensityAt W.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) Set.univ y θ ∧ 1 ≤ θ) → ∀ᵐ y ∂V.weight, y ∈ Ω → ∃ θ : ℝ≥0∞, MeasureTheory.HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) Set.univ y θ ∧ c⁻¹ ≤ θ := by
@@ -302,7 +298,6 @@ private theorem ae_hasDensity_of_restricted :
       ENNReal.inv_mul_cancel hc0 hctop, one_mul]
   · calc c⁻¹ = c⁻¹ * 1 := (mul_one _).symm
       _ ≤ c⁻¹ * θ := by gcongr
-
 
 private theorem rescaled_integral_eq :
     ∀ (N n : ℕ) (U : Set (EuclideanSpace ℝ (Fin N))) (V : Varifold n U) (x : EuclideanSpace ℝ (Fin N)) (t : ℝ) (ht : 0 < t)
@@ -340,7 +335,6 @@ private theorem rescaled_integral_eq :
   simp only [hdiv, rescalePointMap]
   rfl
 
-
 private theorem firstVariation_le_variationMeasure :
     ∀ (N n : ℕ) (U : Set (EuclideanSpace ℝ (Fin N))) (V : Varifold n U) (W : Set (EuclideanSpace ℝ (Fin N))) (Y : EuclideanSpace ℝ (Fin N) → EuclideanSpace ℝ (Fin N)) (K : ℝ)
       (hV : V.hasLocallyBoundedFirstVariation), IsOpen W → IsCompact (closure W) → closure W ⊆ U → ContDiff ℝ 1 Y → tsupport Y ⊆ W → (∀ z, ‖Y z‖ ≤ K) → ENNReal.ofReal |V.firstVariation Y| ≤ ENNReal.ofReal K * V.totalVariationMeasure hV W := by
@@ -369,7 +363,6 @@ private theorem firstVariation_le_variationMeasure :
         = ENNReal.ofReal K * ENNReal.ofReal (K⁻¹ * |V.firstVariation Y|) := by
           rw [← ENNReal.ofReal_mul hK, ← mul_assoc, mul_inv_cancel₀ hKpos.ne', one_mul]
       _ ≤ ENNReal.ofReal K * V.firstVariationNormOn W := mul_le_mul_right hle _
-
 
 private theorem rescaled_divergence_bound :
     ∀ (N n : ℕ) (U : Set (EuclideanSpace ℝ (Fin N))) (V : Varifold n U) (x : EuclideanSpace ℝ (Fin N)) (t R M : ℝ) (ht : 0 < t)
@@ -419,7 +412,6 @@ private theorem rescaled_divergence_bound :
             (ENNReal.ofReal R * (ENNReal.ofReal R)⁻¹) ^ n) := by
         rw [hr, one_pow, mul_one, mul_one]
     _ = _ := by ring
-
 
 private theorem tendsto_rescaledMeasure_closedBall_prod :
     ∀ (N n : ℕ) (U : Set (EuclideanSpace ℝ (Fin N))) (V : Varifold n U)
@@ -793,7 +785,6 @@ private theorem scaling_of_euler_identity :
     pow_of_hasDerivAt n
       (fun r : ℝ ↦ ∫ y, g (r⁻¹ • y) ∂μ) hF s hs
 
-
 private theorem tendsto_integral_of_uniform_approx :
     ∀ (N : ℕ) (μ : Measure (EuclideanSpace ℝ (Fin N))) (K : Set (EuclideanSpace ℝ (Fin N))) (F : ℕ → EuclideanSpace ℝ (Fin N) → ℝ) (G : EuclideanSpace ℝ (Fin N) → ℝ), IsFiniteMeasureOnCompacts μ → IsCompact K → (∀ k, Integrable (F k) μ) → Integrable G μ → (∀ k, ∀ y ∉ K, F k y = G y) → (∀ ε > 0, ∃ k₀ : ℕ, ∀ k ≥ k₀, ∀ y, |F k y - G y| ≤ ε) → Tendsto (fun k => ∫ y, F k y ∂μ) atTop (𝓝 (∫ y, G y ∂μ)) := by
   intro N μ K F G hμ hK hF hG hV hU
@@ -919,7 +910,6 @@ theorem homogeneous_of_stationary :
   exact measure_homogeneous N n C.weight s hfin hs
     (scaling_continuous N n C.weight s hfin hs
       fun g hg hgc ↦ hS1 g hg hgc s hs) A
-
 
 private theorem restricted_radon_converges :
     ∀ (N n : ℕ) (Ω : Set (EuclideanSpace ℝ (Fin N)))
@@ -1183,7 +1173,6 @@ private theorem exists_subseq_tendsto_integral {X : Type*} [TopologicalSpace X] 
   rw [Real.dist_eq, abs_lt]
   constructor <;> linarith
 
-
 private theorem exists_measure_of_tendsto_integral {X : Type*} [TopologicalSpace X] [T2Space X]
     [LocallyCompactSpace X] [MeasurableSpace X] [BorelSpace X] (μ : ℕ → Measure X)
     (hμ : ∀ K : Set X, IsCompact K → ∃ C : ℝ≥0∞, C ≠ ∞ ∧ ∀ᶠ j in atTop, μ j K ≤ C)
@@ -1262,7 +1251,6 @@ private theorem exists_radonConverges_rescaled (N n : ℕ) (U : Set (EuclideanSp
     (MeasurableEmbedding.subtype_coe hS).integral_map _
   rw [hVf]
   exact (hconv f').congr hμf
-
 
 theorem exists_vagueConverges_rescaledMeasure_of_tendsto_variation :
     ∀ (N n : ℕ) (U : Set (EuclideanSpace ℝ (Fin N))) (V : Varifold n U)

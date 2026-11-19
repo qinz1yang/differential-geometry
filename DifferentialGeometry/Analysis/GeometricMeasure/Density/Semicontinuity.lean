@@ -17,7 +17,6 @@ noncomputable section
 
 variable {N n : ℕ} {U : Set (EuclideanSpace ℝ (Fin N))}
 
-
 namespace DifferentialGeometry.Analysis.Integration.Measure
 
 open DifferentialGeometry.Analysis.GeometricMeasure (isRelCompactOpenIn)
@@ -46,7 +45,6 @@ theorem ae_of_forall_relCompactOpen_null_exceptional :
     obtain ⟨ε, hε, hεU⟩ := Metric.isOpen_iff.1 hU x x.2
     exact ⟨ε / 2, half_pos hε, (closedBall_subset_ball (half_lt_self hε)).trans hεU⟩
   choose r hr0 hrU using hr
-  
   have hW : ∀ x : U, isRelCompactOpenIn (ball (x : EuclideanSpace ℝ (Fin N)) (r x)) U := fun x ↦
     ⟨isOpen_ball, (isCompact_closedBall _ _).of_isClosed_subset isClosed_closure
       closure_ball_subset_closedBall, closure_ball_subset_closedBall.trans (hrU x)⟩
@@ -74,7 +72,6 @@ theorem measure_bad_interior_exceptional_eq_zero :
     fun i k ℓ hℓ ↦ interior_subset.trans (iInter₂_subset ℓ hℓ)
   have hO_mono : ∀ k, Monotone fun i ↦ interior (⋂ ℓ : ℕ, ⋂ (_ : i ≤ ℓ), Bad ℓ k) :=
     fun k i i' hii' ↦ interior_mono (subset_iInter₂ fun ℓ hℓ ↦ iInter₂_subset ℓ (hii'.trans hℓ))
-  
   have hstep2 : ∀ i k, 1 ≤ k →
       μ (interior (⋂ ℓ : ℕ, ⋂ (_ : i ≤ ℓ), Bad ℓ k)) ≤
         (C : ℝ≥0∞) * (k : ℝ≥0∞)⁻¹ * liminf a atTop := by
@@ -91,7 +88,6 @@ theorem measure_bad_interior_exceptional_eq_zero :
       _ = liminf (fun q ↦ (C : ℝ≥0∞) * (k : ℝ≥0∞)⁻¹ * a q) atTop :=
           ENNReal.liminf_add_of_right_tendsto_zero hb _
       _ = (C : ℝ≥0∞) * (k : ℝ≥0∞)⁻¹ * liminf a atTop := ENNReal.liminf_const_mul_of_ne_top hc
-  
   have hstep3 : ∀ k : ℕ, 1 ≤ k →
       μ (⋂ k : ℕ, ⋂ (_ : 1 ≤ k), ⋃ i : ℕ, interior (⋂ ℓ : ℕ, ⋂ (_ : i ≤ ℓ), Bad ℓ k)) ≤
         (C : ℝ≥0∞) * (k : ℝ≥0∞)⁻¹ * liminf a atTop := fun k hk ↦
@@ -108,7 +104,6 @@ theorem measure_bad_interior_exceptional_eq_zero :
 theorem exists_nearby_points_off_bad_sets :
     ∀ (N : ℕ) (W : Set (EuclideanSpace ℝ (Fin N))) (Bad : ℕ → Set (EuclideanSpace ℝ (Fin N))) (x : EuclideanSpace ℝ (Fin N)), IsOpen W → x ∈ W → (∀ i : ℕ, x ∉ interior (⋂ ℓ : ℕ, ⋂ (_ : i ≤ ℓ), Bad ℓ)) → ∃ (q : ℕ → ℕ) (y : ℕ → EuclideanSpace ℝ (Fin N)), Tendsto q atTop atTop ∧ Tendsto y atTop (𝓝 x) ∧ ∀ i, y i ∈ W ∧ y i ∉ Bad (q i) := by
   intro N W Bad x hW hxW hx
-  
   have key : ∀ i : ℕ, ∃ ℓ : ℕ, ∃ z : EuclideanSpace ℝ (Fin N),
       i ≤ ℓ ∧ z ∈ W ∧ dist z x < 1 / ((i : ℝ) + 1) ∧ z ∉ Bad ℓ := by
     intro i
@@ -325,7 +320,6 @@ theorem weight_portmanteau_of_radonConverges :
   have hlim := varifold_weight_integral_tendsto_of_radonConverges N n U Vi V hconv
   have hfin : ∀ (X : Varifold n U) (K : Set (EuclideanSpace ℝ (Fin N))), IsCompact K → K ⊆ U →
       X.weight K ≠ ∞ := fun X ↦ X.weight_finite_on_compact
-  
   exact ⟨measure_open_le_liminf_of_tendsto_integral N U (fun i ↦ (Vi i).weight)
       V.weight (fun i ↦ hfin (Vi i)) (hfin V) hlim,
     limsup_measure_compact_le_of_tendsto_integral N U (fun i ↦ (Vi i).weight)
@@ -526,7 +520,6 @@ private theorem lower_density_ge_one_ae_of_radonConverges :
   have hWU : W ⊆ U := subset_closure.trans hW.2.2
   have hballU : ∀ y ∈ W, ball y ρ₀ ⊆ U := fun y hy ↦
     (ball_subset_thickening hy ρ₀).trans (subset_closure.trans hWt.2.2)
-  
   set Bad : ℕ → ℕ → Set (EuclideanSpace ℝ (Fin N)) := fun q k ↦ W \ {y | y ∉ B q ∧ ∀ ρ : ℝ, 0 < ρ → ρ < ρ₀ →
     (Vi q).totalVariationMeasure (hLB q) (closedBall y ρ) ≤ ENNReal.ofReal k * (Vi q).weight (closedBall y ρ)}
   have hcover : ∀ q k : ℕ, 1 ≤ k → (Vi q).weight (Bad q k) ≤
@@ -534,7 +527,6 @@ private theorem lower_density_ge_one_ae_of_radonConverges :
         (Vi q).weight (B q ∩ W) := by
     intro q k hk
     have hk0 : (k : ℝ≥0∞) ≠ 0 := Nat.cast_ne_zero.2 (by omega)
-    
     have hratio : ∀ x ∈ Bad q k \ B q, ∃ σ : ℝ, 0 < σ ∧ σ < ρ₀ ∧
         (Vi q).weight (closedBall x σ) ≤
           (k : ℝ≥0∞)⁻¹ * (Vi q).totalVariationMeasure (hLB q) (closedBall x σ) := by

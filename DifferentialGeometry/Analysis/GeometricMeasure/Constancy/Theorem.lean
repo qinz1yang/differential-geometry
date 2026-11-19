@@ -18,7 +18,6 @@ open DifferentialGeometry.Analysis.GeometricMeasure.Submanifold
 noncomputable section
 namespace Constancy
 
-
 theorem classicalTangentSpace_eq_range_fderiv {E F : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
     {r : ℕ∞} {M : Set F} {V : Set E} {W : Set F} {φ : E → F}

@@ -95,7 +95,6 @@ private theorem measurable_ratio {n : ℕ} {E : Type*} [NormedAddCommGroup E]
     (hsub.norm).pow_const 2
   exact hnum.div hden
 
-
 def normalDefect (V : Varifold n U) (ξ : EuclideanSpace ℝ (Fin N))
     (A : Set (EuclideanSpace ℝ (Fin N))) : ℝ≥0∞ :=
   ∫⁻ z in (A \ {ξ}) ×ˢ (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N)))),

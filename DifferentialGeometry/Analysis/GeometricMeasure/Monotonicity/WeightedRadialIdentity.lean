@@ -95,7 +95,6 @@ private theorem measurable_ratio {n : ℕ} {E : Type*} [NormedAddCommGroup E]
     (hsub.norm).pow_const 2
   exact hnum.div hden
 
-
 open Set Filter MeasureTheory Function Metric
 open scoped Topology ENNReal
 
