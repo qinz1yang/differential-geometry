@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.Manifold.DiffeomorphOrientationDichotomy
+public import DifferentialGeometry.Topology.Manifold.AddCircle.CircleDiffeomorphism
 import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.HalfSpaceExtension
 public import DifferentialGeometry.Analysis.Calculus.Manifold.Slice
@@ -403,40 +404,6 @@ end FibreCoordinate
 
 section Orientation
 
-theorem mfderiv_circleInv_apply (v : EuclideanSpace ℝ (Fin 1)) :
-    mfderiv (𝓡 1) (𝓡 1) (fun z : Circle => z⁻¹) 1 v = -v := by
-  have hloc := AnnulusStraightening.isLocalDiffeomorph_cexp 0
-  have hAinv : (mfderiv 𝓘(ℝ, ℝ) (𝓡 1) AnnulusStraightening.cexp 0).IsInvertible :=
-    hloc.isInvertible_mfderiv (by simp)
-  obtain ⟨e, he⟩ := hAinv
-  have hinv : ∀ z : Circle, MDifferentiableAt (𝓡 1) (𝓡 1) (fun z : Circle => z⁻¹) z :=
-    fun z => ((contMDiff_inv (𝓡 1) ∞).mdifferentiable (by simp)) z
-  have hcexp : ∀ t : ℝ, MDifferentiableAt 𝓘(ℝ, ℝ) (𝓡 1) AnnulusStraightening.cexp t :=
-    fun t => (AnnulusStraightening.contMDiff_cexp.mdifferentiable (by simp)) t
-  have hneg : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun t : ℝ => -t) 0 :=
-    ((contDiff_neg (n := ∞)).contMDiff.mdifferentiable (by simp)) 0
-  have hcomp : (fun z : Circle => z⁻¹) ∘ AnnulusStraightening.cexp =
-      AnnulusStraightening.cexp ∘ fun t => -t :=
-    funext fun t => (AnnulusStraightening.cexp_neg t).symm
-  have hnegd : ∀ s : TangentSpace 𝓘(ℝ, ℝ) (0 : ℝ),
-      mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun t : ℝ => -t) 0 s = -s := by
-    intro s
-    have h : HasMFDerivAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun t : ℝ => -t) 0 (-ContinuousLinearMap.id ℝ ℝ) :=
-      ((hasFDerivAt_id (0 : ℝ)).neg).hasMFDerivAt
-    rw [h.mfderiv]
-    rfl
-  obtain ⟨t, rfl⟩ : ∃ t : TangentSpace 𝓘(ℝ, ℝ) (0 : ℝ),
-      mfderiv 𝓘(ℝ, ℝ) (𝓡 1) AnnulusStraightening.cexp 0 t = v :=
-    ⟨e.symm v, by rw [← he]; exact e.apply_symm_apply v⟩
-  have key : mfderiv (𝓡 1) (𝓡 1) (fun z : Circle => z⁻¹) (AnnulusStraightening.cexp 0)
-      (mfderiv 𝓘(ℝ, ℝ) (𝓡 1) AnnulusStraightening.cexp 0 t) =
-        mfderiv 𝓘(ℝ, ℝ) (𝓡 1) AnnulusStraightening.cexp 0 (-t) := by
-    rw [← mfderiv_comp_apply (0 : ℝ) (hinv _) (hcexp 0), hcomp,
-      mfderiv_comp_apply_of_eq (0 : ℝ) (hcexp 0) hneg neg_zero, hnegd]
-  have h1 : (1 : Circle) = AnnulusStraightening.cexp 0 := AnnulusStraightening.cexp_zero.symm
-  rw [h1, key, map_neg]
-  rfl
-
 theorem circleInvDiffeo_preservesOrientation :
     circleInvDiffeo.preservesOrientation circleOrientation circleOrientation.opposite := by
   rcases circleInvDiffeo.preservesOrientation_or_preservesOrientation_opposite circleOrientation
@@ -445,7 +412,7 @@ theorem circleInvDiffeo_preservesOrientation :
     let E1 := EuclideanSpace ℝ (Fin 1)
     let L : E1 ≃ₗ[ℝ] E1 :=
       (circleInvDiffeo.mfderivToContinuousLinearEquiv (by simp) 1).toLinearEquiv
-    have hLv : ∀ v, L v = -v := fun v => mfderiv_circleInv_apply v
+    have hLv : ∀ v, L v = -v := fun v => AddCircle.mfderiv_circle_inv_one v
     have hL : (L : E1 →ₗ[ℝ] E1) = (-1 : ℝ) • LinearMap.id := by
       refine LinearMap.ext fun v => ?_
       rw [LinearEquiv.coe_coe, hLv, LinearMap.smul_apply, LinearMap.id_apply, neg_smul, one_smul]

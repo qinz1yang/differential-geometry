@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.Inverse.Determinant
 public import DifferentialGeometry.Analysis.Order.SmallParameter
 public import DifferentialGeometry.Geometry.Hyperbolic.UpperHalfPlane
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGenericShape
@@ -238,7 +239,7 @@ theorem im_f_pos {z : ℂ} (hz : z ∈ σ.plane) (h : ∀ i, 0 < σ.wallSide i z
   obtain ⟨h0, h1, h2⟩ := σ.ne_of_mem_openTriangle hO
   have hT : z ∈ σ.triangle \ {0} := ⟨σ.openTriangle_subset hO, h0⟩
   have hzU := D.triangle_diff_subset_U hT
-  have himg := image_mem_nhds_of_det_ne_zero (σ.isOpen_openTriangle.mem_nhds hO)
+  have himg := DifferentialGeometry.Analysis.image_mem_nhds_of_det_fderiv_ne_zero (σ.isOpen_openTriangle.mem_nhds hO)
     (D.contDiffOn_f.contDiffAt (D.isOpen_U.mem_nhds hzU)) (D.det_fderiv_pos z hzU h1 h2).ne'
   refine DifferentialGeometry.Geometry.Hyperbolic.UpperHalfPlane.im_pos_of_upperHalf_mem_nhds (Filter.mem_of_superset himg ?_)
   rintro _ ⟨w, hw, rfl⟩

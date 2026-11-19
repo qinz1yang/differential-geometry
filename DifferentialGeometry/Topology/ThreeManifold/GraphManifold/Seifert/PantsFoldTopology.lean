@@ -317,16 +317,6 @@ theorem exists_isPreconnected_path_top {z : ℂ} (hz : z ∈ triangleSet)
         · obtain ⟨him, h1, h2⟩ := mem_hSeg hwh
           exact (htop w him (le_trans (by norm_num) h1) (le_trans h2 (by norm_num))).2
 
-theorem image_mem_nhds_of_det_ne_zero {F : ℂ → ℂ} {z : ℂ} {s : Set ℂ} (hs : s ∈ 𝓝 z)
-    (hF : ContDiffAt ℝ ∞ F z) (hdet : (fderiv ℝ F z).det ≠ 0) : F '' s ∈ 𝓝 (F z) := by
-  have hstrict := hF.hasStrictFDerivAt (by decide)
-  have hrange : LinearMap.range (fderiv ℝ F z : ℂ →ₗ[ℝ] ℂ) = ⊤ := by
-    have hu : IsUnit ((fderiv ℝ F z) : ℂ →ₗ[ℝ] ℂ) :=
-      (LinearMap.isUnit_iff_isUnit_det _).2 (isUnit_iff_ne_zero.2 hdet)
-    exact (LinearMap.isUnit_iff_range_eq_top _).1 hu
-  rw [← hstrict.map_nhds_eq_of_surj hrange]
-  exact Filter.image_mem_map hs
-
 theorem planarFunction_three_neg_iff (u : ℂ) : planarFunction 3 u < 0 ↔
     ‖u‖ < 3 ∧ 1 / 2 < ‖u - 3 / 2‖ ∧ 1 / 2 < ‖u + 3 / 2‖ := by
   have e1 : u - (((3 / 2 : ℝ)) : ℂ) = u - 3 / 2 := by push_cast; ring

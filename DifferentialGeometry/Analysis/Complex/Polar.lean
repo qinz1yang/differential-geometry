@@ -72,3 +72,37 @@ theorem conj_polar (c S Θ : ℝ) :
   ring
 
 end Complex
+
+open Complex
+
+namespace DifferentialGeometry.Analysis.Complex
+
+theorem conj_eq_norm_mul_exp_neg {w : ℂ} {β : ℝ} (hw : w = ‖w‖ * exp ((β : ℂ) * I)) :
+    conj w = ‖conj w‖ * exp (((-β : ℝ) : ℂ) * I) := by
+  rw [norm_conj]
+  conv_lhs => rw [hw]
+  rw [map_mul, conj_ofReal, ← exp_conj, map_mul, conj_ofReal, conj_I]
+  push_cast
+  ring_nf
+
+theorem exp_mul_conj_eq_norm_mul_exp {w : ℂ} {β : ℝ}
+    (hw : w = ‖w‖ * exp ((β : ℂ) * I)) (t : ℝ) :
+    exp ((t : ℂ) * I) * conj w =
+      ‖exp ((t : ℂ) * I) * conj w‖ * exp (((t - β : ℝ) : ℂ) * I) := by
+  have hc := conj_eq_norm_mul_exp_neg hw
+  rw [norm_conj] at hc
+  rw [norm_mul, norm_exp_ofReal_mul_I, one_mul, norm_conj]
+  conv_lhs => rw [hc]
+  rw [mul_left_comm, ← exp_add]
+  push_cast
+  ring_nf
+
+theorem exp_mul_eq_norm_mul_exp_arg_add (η : ℂ) (t : ℝ) :
+    exp ((t : ℂ) * I) * η = ‖exp ((t : ℂ) * I) * η‖ * exp (((arg η + t : ℝ) : ℂ) * I) := by
+  rw [norm_mul, norm_exp_ofReal_mul_I, one_mul]
+  conv_lhs => rw [← norm_mul_exp_arg_mul_I η]
+  push_cast
+  rw [add_mul, exp_add]
+  ring
+
+end DifferentialGeometry.Analysis.Complex

@@ -58,7 +58,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.bijOn_of_loca
     rintro _ ⟨z, hz, rfl⟩
     obtain ⟨-, h1, h2⟩ := σ.ne_of_interior hz
     have hzU := hTU (hTi z hz)
-    exact image_mem_nhds_of_det_ne_zero (σ.isOpen_interiorSet.mem_nhds hz)
+    exact DifferentialGeometry.Analysis.image_mem_nhds_of_det_fderiv_ne_zero (σ.isOpen_interiorSet.mem_nhds hz)
       (hF.contDiffAt (hU.mem_nhds hzU)) (hdet z hzU h1 h2)
   have hint : ∀ z ∈ ClosedTriangle.intT σ, F z ∈ openHalfSeven := by
     intro z hz

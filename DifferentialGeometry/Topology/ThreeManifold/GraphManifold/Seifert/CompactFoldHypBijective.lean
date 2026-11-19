@@ -155,7 +155,7 @@ theorem hypBijOn_of_local {U : Set ℂ} {F : ℂ → ℂ} (hU : IsOpen U) (hTU :
     rintro _ ⟨z, hz, rfl⟩
     obtain ⟨-, h1, h2⟩ := σ.ne_of_mem_openTriangle hz
     have hzU := hTU (hTi z hz)
-    exact image_mem_nhds_of_det_ne_zero (σ.isOpen_openTriangle.mem_nhds hz)
+    exact DifferentialGeometry.Analysis.image_mem_nhds_of_det_fderiv_ne_zero (σ.isOpen_openTriangle.mem_nhds hz)
       (hF.contDiffAt (hU.mem_nhds hzU)) (hdet z hzU h1 h2)
   have hint : ∀ z ∈ σ.openTriangle, F z ∈ openHalfSeven := by
     intro z hz

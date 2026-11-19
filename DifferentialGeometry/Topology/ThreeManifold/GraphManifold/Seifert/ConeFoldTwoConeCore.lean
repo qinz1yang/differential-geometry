@@ -79,7 +79,7 @@ theorem foldE₂_mem_openTarget {p q : ℕ} (hp : 1 ≤ p) (hq : 1 ≤ q) (hpθ 
   obtain ⟨g, D, hD, hzD, hg, hEg, hdet⟩ := σ.foldE₂_local hθ h₁ h₂ hp hq hz hcore
   have hT : σ.triangle ∈ 𝓝 z := σ.interior_mem_of_wallSide_pos hz hint
   have hN : σ.triangle ∩ {w | σ.foldE₂ hθ p q w = g w} ∈ 𝓝 z := inter_mem hT hEg
-  have himg := image_mem_nhds_of_det_ne_zero hN (hg.contDiffAt (hD.mem_nhds hzD)) (hdet hzv hzv2)
+  have himg := DifferentialGeometry.Analysis.image_mem_nhds_of_det_fderiv_ne_zero hN (hg.contDiffAt (hD.mem_nhds hzD)) (hdet hzv hzv2)
   have hsub : g '' (σ.triangle ∩ {w | σ.foldE₂ hθ p q w = g w}) ⊆ {v : ℂ | 0 ≤ v.im} := by
     rintro _ ⟨w, ⟨hwT, hwe⟩, rfl⟩
     change 0 ≤ (g w).im

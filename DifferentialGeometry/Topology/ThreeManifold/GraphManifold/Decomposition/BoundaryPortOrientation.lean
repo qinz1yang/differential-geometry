@@ -120,7 +120,7 @@ private theorem boundaryPortHalfReflection_negative
       mfderiv_prodMap mdifferentiableAt_id (circleInvDiffeo.contMDiff.mdifferentiableAt (by simp)),
       mfderiv_id, mfderiv_id]
     change ((v.1.1, mfderiv (𝓡 1) (𝓡 1) circleInvDiffeo 1 v.1.2), v.2) = _
-    erw [mfderiv_circleInv_apply]
+    erw [AddCircle.mfderiv_circle_inv_one]
     rfl
   have hd : LinearMap.det L.toLinearMap < 0 := by
     erw [he, LinearMap.det_prodMap, LinearMap.det_prodMap,

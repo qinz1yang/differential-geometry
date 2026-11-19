@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.Inverse.Determinant
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsCoreDescent
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldCore
 
@@ -415,7 +416,7 @@ theorem fold_surjOn {F : ℂ → ℂ} (hF1 : ∀ z, 1 / 10 ≤ ‖z - foldCenter
   · have hopen : IsOpen (F '' triangleInterior) := by
       rw [isOpen_iff_mem_nhds]
       rintro _ ⟨z, hz, rfl⟩
-      exact image_mem_nhds_of_det_ne_zero (isOpen_triangleInterior.mem_nhds hz) (hF2 z hz.1)
+      exact DifferentialGeometry.Analysis.image_mem_nhds_of_det_fderiv_ne_zero (isOpen_triangleInterior.mem_nhds hz) (hF2 z hz.1)
         (hF3 z hz.1)
     have hz₁ : ((1 / 4 : ℝ) + (1 : ℂ) * Complex.I) ∈ triangleInterior := by
       refine ⟨by simp, by simp, by simp; norm_num, ?_⟩

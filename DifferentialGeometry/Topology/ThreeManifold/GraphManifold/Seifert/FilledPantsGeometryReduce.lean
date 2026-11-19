@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryGenerators
+public import DifferentialGeometry.Analysis.Complex.Polar
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.GroupWithZero.Defs
@@ -159,33 +160,6 @@ theorem exp_round {θ : ℝ} {P : ℕ} (hθP : θ * P = Real.pi) (hP : P ≠ 0) 
     rw [← hθP]; push_cast; ring
   rw [this, exp_add, exp_int_mul_two_pi_mul_I, mul_one]
 
-theorem polar_rot (η : ℂ) (t : ℝ) :
-    exp ((t : ℂ) * I) * η = ‖exp ((t : ℂ) * I) * η‖ * exp (((arg η + t : ℝ) : ℂ) * I) := by
-  rw [norm_mul, norm_exp_ofReal_mul_I, one_mul]
-  conv_lhs => rw [← norm_mul_exp_arg_mul_I η]
-  push_cast
-  rw [add_mul, exp_add]
-  ring
-
-theorem polar_conj {w : ℂ} {β : ℝ} (hw : w = ‖w‖ * exp ((β : ℂ) * I)) :
-    conj w = ‖conj w‖ * exp (((-β : ℝ) : ℂ) * I) := by
-  rw [norm_conj]
-  conv_lhs => rw [hw]
-  rw [map_mul, conj_ofReal, ← exp_conj, map_mul, conj_ofReal, conj_I]
-  push_cast
-  ring_nf
-
-theorem polar_conj_rot {w : ℂ} {β : ℝ} (hw : w = ‖w‖ * exp ((β : ℂ) * I)) (t : ℝ) :
-    exp ((t : ℂ) * I) * conj w =
-      ‖exp ((t : ℂ) * I) * conj w‖ * exp (((t - β : ℝ) : ℂ) * I) := by
-  have hc := polar_conj hw
-  rw [norm_conj] at hc
-  rw [norm_mul, norm_exp_ofReal_mul_I, one_mul, norm_conj]
-  conv_lhs => rw [hc]
-  rw [mul_left_comm, ← exp_add]
-  push_cast
-  ring_nf
-
 theorem xi_refl_zero (z : ℂ) :
     exp (σ.θ₂ * I) * Hyperbolic.coneDisc σ.vertexTwo (σ.refl 0 z) =
       exp (((2 * σ.θ₂ : ℝ) : ℂ) * I) * conj (exp (σ.θ₂ * I) * Hyperbolic.coneDisc σ.vertexTwo z) := by
@@ -324,7 +298,7 @@ theorem exists_foldRel_of_discOne {y : ModelCoordinates} (hy : zOf y ∈ discOne
   have hpol : Hyperbolic.coneDisc σ.vertexOne (zOf y₁) =
       ‖Hyperbolic.coneDisc σ.vertexOne (zOf y₁)‖ * exp ((β : ℂ) * I) := by
     rw [hη₁, hexp]
-    exact polar_rot _ _
+    exact DifferentialGeometry.Analysis.Complex.exp_mul_eq_norm_mul_exp_arg_add _ _
   have hfl := Int.floor_le ((arg (Hyperbolic.coneDisc σ.vertexOne (zOf y)) + σ.θ₁) / (2 * σ.θ₁))
   have hlt := Int.lt_floor_add_one ((arg (Hyperbolic.coneDisc σ.vertexOne (zOf y)) + σ.θ₁) / (2 * σ.θ₁))
   rw [← hj₀] at hfl hlt
@@ -343,7 +317,7 @@ theorem exists_foldRel_of_discOne {y : ModelCoordinates} (hy : zOf y ∈ discOne
       (by linarith) (by linarith))
     · linarith [re_of_mem_discOne D hθ₁ (refl_one_mem_discOne D hθ₁ hd₁), σ.width_pos]
     · rw [σ.coneDisc_vertexOne_refl_one]
-      exact polar_conj hpol
+      exact DifferentialGeometry.Analysis.Complex.conj_eq_norm_mul_exp_neg hpol
 
 include hp in
 theorem exists_foldRel_of_discTwo {y : ModelCoordinates} (hy : zOf y ∈ discTwo D hθ₂) :
@@ -361,7 +335,7 @@ theorem exists_foldRel_of_discTwo {y : ModelCoordinates} (hy : zOf y ∈ discTwo
   have hpol : exp (σ.θ₂ * I) * Hyperbolic.coneDisc σ.vertexTwo (zOf y₁) =
       ‖exp (σ.θ₂ * I) * Hyperbolic.coneDisc σ.vertexTwo (zOf y₁)‖ * exp ((β : ℂ) * I) := by
     rw [hη₁, hexp, mul_left_comm]
-    exact polar_rot _ _
+    exact DifferentialGeometry.Analysis.Complex.exp_mul_eq_norm_mul_exp_arg_add _ _
   have hfl := Int.floor_le ((arg (exp (σ.θ₂ * I) * Hyperbolic.coneDisc σ.vertexTwo (zOf y)) + 0) /
     (2 * σ.θ₂))
   have hlt := Int.lt_floor_add_one ((arg (exp (σ.θ₂ * I) * Hyperbolic.coneDisc σ.vertexTwo (zOf y)) + 0) /
@@ -381,7 +355,7 @@ theorem exists_foldRel_of_discTwo {y : ModelCoordinates} (hy : zOf y ∈ discTwo
     refine Or.inl (mem_triangle_of_sector_two (β := 2 * σ.θ₂ - β) (σ.refl_im_pos (zOf_im_pos _) 0)
       (by rw [ConeShape.re_refl_zero]; linarith) hθpos ?_ (by linarith) (by linarith))
     rw [xi_refl_zero]
-    exact polar_conj_rot hpol _
+    exact DifferentialGeometry.Analysis.Complex.exp_mul_conj_eq_norm_mul_exp hpol _
 
 theorem mem_cases_of_main {w : ℂ} (hw : w ∈ mainSet D hθ₁ hθ₂) :
     w ∈ σ.domain ∨ (w ∈ patchOne D hθ₁ ∧ σ.refl 1 w ∈ σ.triangle) ∨

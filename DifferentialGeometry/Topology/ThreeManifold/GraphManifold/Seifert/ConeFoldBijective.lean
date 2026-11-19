@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.Inverse.Determinant
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldFermi
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldSpec
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldTopology
@@ -474,7 +475,7 @@ theorem isOpen_image_triangleInterior (hU : IsOpen U) (hTU : σ.triangle ⊆ U)
   rw [isOpen_iff_mem_nhds]
   rintro _ ⟨z, hz, rfl⟩
   have hzU := hTU (σ.patchInt_subset_triangle hz)
-  exact image_mem_nhds_of_det_ne_zero (σ.isOpen_patchInt.mem_nhds hz)
+  exact DifferentialGeometry.Analysis.image_mem_nhds_of_det_fderiv_ne_zero (σ.isOpen_patchInt.mem_nhds hz)
     (hf.contDiffAt (hU.mem_nhds hzU))
     (hdet z hzU (fun h => σ.vertexOne_not_mem_triangleInterior (h ▸ hz))
       (fun h => σ.vertexTwo_not_mem_triangleInterior (h ▸ hz)))

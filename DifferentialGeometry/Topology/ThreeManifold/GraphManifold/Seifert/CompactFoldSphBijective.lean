@@ -296,7 +296,7 @@ theorem sphBijOn_of_local {U : Set ℂ} {F : ℂ → ℂ} (hU : IsOpen U) (hTU :
     rintro _ ⟨z, hz, rfl⟩
     obtain ⟨-, h1, h2⟩ := ne_vertices_of_pos_sph hs hz
     have hzU := hTU (hTi z hz)
-    exact image_mem_nhds_of_det_ne_zero ((isOpen_interior_sph hs).mem_nhds hz)
+    exact DifferentialGeometry.Analysis.image_mem_nhds_of_det_fderiv_ne_zero ((isOpen_interior_sph hs).mem_nhds hz)
       (hF.contDiffAt (hU.mem_nhds hzU)) (hdet z hzU h1 h2)
   have hint : ∀ z ∈ Ti, F z ∈ openHalfSeven := by
     intro z hz
