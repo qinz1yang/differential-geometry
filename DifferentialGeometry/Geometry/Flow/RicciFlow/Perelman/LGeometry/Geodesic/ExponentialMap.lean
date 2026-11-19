@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.Basic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ExponentialMap.Defs
 public import DifferentialGeometry.Analysis.ODE.Flow.Nonautonomous
 
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
@@ -38,26 +39,6 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 variable {D : RealTimeInterval}
-
-def IsLRegularizedGeodesicOn
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
-    (alpha : Real → M) (J : Set Real) : Prop :=
-  ∀ s ∈ J,
-      T - s ^ 2 ∈ D.regular ∧
-        MDifferentiableAt 𝓘(Real, Real) I alpha s ∧
-        DifferentiableAt Real
-          (chartRepAt (I := I) alpha
-            (fun r : Real => lVelocity (I := I) alpha r) s) s ∧
-        covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) alpha
-            (fun r : Real => lVelocity (I := I) alpha r) s =
-          lRegularizedAccel S T s (alpha s) (lVelocity (I := I) alpha s)
-
-def IsLRegularizedCurveOn
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
-    (alpha : Real → M) (J : Set Real) (x : M) (Z : TangentSpace I x) : Prop :=
-  alpha 0 = x ∧
-    lVelocity (I := I) alpha 0 = 2 • Z ∧
-    IsLRegularizedGeodesicOn S T alpha J
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
@@ -1240,18 +1221,6 @@ theorem lRegularizedFamily_extend
       ⟨0, Set.left_mem_uIcc, hGood0⟩ hclosed
   exact hall Set.right_mem_uIcc
 
-def HasLRegularizedCurveAt
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
-    (x : M) (Z : TangentSpace I x) (s : Real) : Prop :=
-  ∃ alpha : Real → M, ∃ J : Set Real,
-    IsOpen J ∧ IsPreconnected J ∧ (0 : Real) ∈ J ∧ s ∈ J ∧
-      IsLRegularizedCurveOn S T alpha J x Z
-
-def lRegularizedDomain
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
-    (x : M) (Z : TangentSpace I x) : Set Real :=
-  {s | HasLRegularizedCurveAt S T x Z s}
-
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem lRegularizedDomain_isOpen
@@ -1311,29 +1280,6 @@ theorem zero_mem_lRegularizedDomain
     constructor <;> simpa using hepsilon
   exact ⟨alpha, Set.Ioo (-epsilon) epsilon, isOpen_Ioo,
     isPreconnected_Ioo, hzero, hzero, hstart, hvel, halpha⟩
-
-noncomputable def lRegularizedChosen
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
-    (x : M) (Z : TangentSpace I x) {s : Real}
-    (h : HasLRegularizedCurveAt S T x Z s) : Real → M :=
-  Classical.choose h
-
-omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
-  [SigmaCompactSpace M] in
-theorem lRegularizedChosen_spec
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
-    (x : M) (Z : TangentSpace I x) {s : Real}
-    (h : HasLRegularizedCurveAt S T x Z s) :
-    ∃ J : Set Real, IsOpen J ∧ IsPreconnected J ∧
-      (0 : Real) ∈ J ∧ s ∈ J ∧
-      IsLRegularizedCurveOn S T (lRegularizedChosen S T x Z h) J x Z :=
-  Classical.choose_spec h
-
-noncomputable def lRegularizedCurve
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
-    (x : M) (Z : TangentSpace I x) (s : Real) : M :=
-  letI : Decidable (HasLRegularizedCurveAt S T x Z s) := Classical.dec _
-  if h : HasLRegularizedCurveAt S T x Z s then lRegularizedChosen S T x Z h s else x
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
@@ -1418,11 +1364,6 @@ theorem lRegularizedCurve_smoothAt
       (fun p : E × Real => lRegularizedCurve S T x p.1 p.2) (Z0, 0) := by
   exact lRegularizedCurve_smooth S hS T x
     (zero_mem_lRegularizedDomain S hS T x Z0 hT)
-
-def lRegularizedJointDom
-    (S : SolutionOn (I := I) (M := M) D) (T : Real) (x : M) :
-    Set (E × Real) :=
-  {p | p.2 ∈ lRegularizedDomain S T x p.1}
 
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -1523,11 +1464,6 @@ theorem lRegularizedCurve_velocity_zero
   rw [Filter.EventuallyEq.mfderiv_eq (I := 𝓘(Real, Real)) (I' := I) heq]
   exact hchosen.2.1.trans (Nat.cast_smul_eq_nsmul Real 2 Z).symm
 
-def lExpDomain
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
-    (x : M) (Z : TangentSpace I x) : Set Real :=
-  {tau | 0 ≤ tau ∧ Real.sqrt tau ∈ lRegularizedDomain S T x Z}
-
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem zero_mem_lExpDomain
@@ -1535,11 +1471,6 @@ theorem zero_mem_lExpDomain
     (T : Real) (x : M) (Z : TangentSpace I x) (hT : T ∈ D.regular) :
     (0 : Real) ∈ lExpDomain S T x Z := by
   exact ⟨le_rfl, by simpa using zero_mem_lRegularizedDomain S hS T x Z hT⟩
-
-noncomputable def lExp
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
-    (x : M) (Z : TangentSpace I x) (tau : Real) : M :=
-  lRegularizedCurve S T x Z (Real.sqrt tau)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -1570,11 +1501,6 @@ theorem lExp_velocity_sqrt
   rw [← hvel] at hsq
   rw [show s ^ 2 = tau by simpa only [s] using Real.sq_sqrt htau.le] at hsq
   exact hsq
-
-def lExpPosDom
-    (S : SolutionOn (I := I) (M := M) D) (T : Real) (x : M) :
-    Set (E × Real) :=
-  {p | 0 < p.2 ∧ (p.1, Real.sqrt p.2) ∈ lRegularizedJointDom S T x}
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
