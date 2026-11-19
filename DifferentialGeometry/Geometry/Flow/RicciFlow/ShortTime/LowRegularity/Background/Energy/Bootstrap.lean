@@ -153,7 +153,7 @@ theorem exists_background_smooth_ricciDeTurck_solution_of_all_order_mode_bounds
 theorem exists_jointly_smooth_ricciDeTurck_metric_solution_of_spectral_solution (g g_bg : SmoothRiemannianMetric I M)
     (K : LowRegularityBoundParameters)
     (hK : HasLowRegularityBoundsAt (I := I) (M := M) g g_bg K) {T : ℝ}
-    (hT : 0 < T) (hT1 : T ≤ 1)
+    (hT : 0 < T)
     (P : BackgroundSmoothRicciDeTurckSolution (I := I) (M := M) g g_bg K T) :
     ∃ g_DT : ℝ → SmoothRiemannianMetric I M,
       IsQuasilinearMetricParabolicSolution (I := I)
@@ -193,7 +193,7 @@ theorem exists_jointly_smooth_ricciDeTurck_metric_solution_of_spectral_solution 
     maxreg_solution_jointly_smooth_representative_of_tame_nemytskii
       (I := I) (M := M) g 2
       (deTurckRicciRHS (I := I) g_bg)
-      (deTurckRemainderSectionBackground (I := I) (M := M) g g_bg) hrepr hT hT1
+      (deTurckRemainderSectionBackground (I := I) (M := M) g g_bg) hrepr hT
       P.carrier P.trace_zero P.modePath P.mode_smooth P.mode_mass P.mode_eq
       C hC_pos hC hstate P.realize_bound P.force_coeff
   refine ⟨fun t : ℝ => tensorSectionRealizeMetric (I := I) g
@@ -290,7 +290,7 @@ theorem exists_uniform_jointly_smooth_ricciDeTurck_metric_solution (hDim : Modul
   obtain ⟨P⟩ := exists_background_smooth_ricciDeTurck_solution_of_all_order_mode_bounds (I := I) (M := M) g gBase K
     hsolveAt.bounds hT hT1 u gforce hsolveAt.solve hmass
   exact exists_jointly_smooth_ricciDeTurck_metric_solution_of_spectral_solution (I := I) (M := M) g gBase K
-    hsolveAt.bounds hT hT1 P
+    hsolveAt.bounds hT P
 
 end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 

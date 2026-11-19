@@ -1219,7 +1219,7 @@ theorem exists_jointly_smooth_metric_solution_of_spectral_data (hDim : Module.fi
       ccTensorBilinSymm (I := I) g
           (Nsec S hδ_lt hδ + rawTensorConnLapSmooth (I := I) g 0 2 S) x v w =
         F_RHS (tensorSectionRealizeMetric (I := I) g S hδ_lt hδ) x v w)
-    {T : ℝ} (hT : 0 < T) (hT1 : T ≤ 1)
+    {T : ℝ} (hT : 0 < T)
     (u : MaximalRegularitySolutionSpace (I := I) (M := M) (g := g) (r := 0) (s := 2) (2 : ℝ) T)
     (htrace : timeH1.trace0 _ T u = 0)
     (fc : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ → ℝ)
@@ -1279,7 +1279,7 @@ theorem exists_jointly_smooth_metric_solution_of_spectral_data (hDim : Module.fi
         (fun t : ℝ => tensorSectionRealizeMetric (I := I) g (F t) hδ_lt (hδ t)) := by
   obtain ⟨hC_pos, hC⟩ := (hs2_opBound_at_two (I := I) (M := M) hDim g).choose_spec
   exact maxreg_solution_jointly_smooth_representative_of_tame_nemytskii
-    (I := I) (M := M) g 2 F_RHS Nsec hRepr hT hT1 u htrace fc hf_smooth hf_mass
+    (I := I) (M := M) g 2 F_RHS Nsec hRepr hT u htrace fc hf_smooth hf_mass
     hf_id _ hC_pos hC hstate hball_full hForce
 
 theorem exists_jointly_smooth_metric_solution_of_compatible_second_order_solution (hDim : Module.finrank ℝ E = 3)
@@ -1339,7 +1339,7 @@ theorem exists_jointly_smooth_metric_solution_of_compatible_second_order_solutio
       1 / (2 * (hs2_opBound_at_two (I := I) (M := M) hDim g).choose) :=
     fun t ht => (hstateU t ht).trans hRcapC
   exact ⟨u, exists_jointly_smooth_metric_solution_of_spectral_data (I := I) (M := M) hDim g F_RHS
-    (deTurckRemainderSection (I := I) (M := M) g) hRepr hT hT1 u htr
+    (deTurckRemainderSection (I := I) (M := M) g) hRepr hT u htr
     fc hf_smooth hf_mass hf_id hstate hball_full
     (fun F _ hδ_lt hδ' h_pin _ => hForce F hδ_lt hδ' h_pin)⟩
 

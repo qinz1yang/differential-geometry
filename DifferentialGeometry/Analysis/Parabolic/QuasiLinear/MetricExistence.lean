@@ -160,12 +160,12 @@ theorem Analysis.Parabolic.QuasiLinear.quasilinear_metric_short_time_existence_o
                     (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2)
                       (Nsec (Ffam t) hδ_lt (hδ t))) i) :=
     hForce hT_pos hT_le1 hT_le₀ u gforce hduh hforce hgforce htrace
-  obtain ⟨d₂F, hd₂F_pos, hd₂F_le, f, hf_smooth, hf_mass, hf_id, R₀, hR₀pos, hHorizon,
+  obtain ⟨d₂F, hd₂F_pos, -, f, hf_smooth, hf_mass, hf_id, R₀, hR₀pos, hHorizon,
     hForceRepr_fam⟩ :=
     hForce2
   obtain ⟨T₁, hT₁pos, hT₁le, F_fam, δ, hδ_lt, hδ, hF_zero, hF_pin, hF_flow, hF_joint⟩ :=
     maxreg_solution_jointly_smooth_representative_of_nemytskii g₀ a ha_eq F Nsec hRepr
-      hT_pos hT_le1 u htrace hd₂F_pos hd₂F_le f hf_smooth hf_mass hf_id hHorizon
+      hT_pos u htrace hd₂F_pos f hf_smooth hf_mass hf_id hHorizon
         hForceRepr_fam
   refine ⟨T₁, fun t : ℝ => tensorSectionRealizeMetric (I := I) g₀ (F_fam t) hδ_lt (hδ t),
     ⟨hT₁pos, ?_, ?_⟩, hF_joint⟩
