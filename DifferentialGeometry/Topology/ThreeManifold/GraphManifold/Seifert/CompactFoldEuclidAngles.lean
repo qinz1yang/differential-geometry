@@ -113,37 +113,6 @@ open DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 variable (σ : Geometry.Euclidean.EuclidShape)
 
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.hasDerivAt_wallSide_two_curve {γ : ℝ → ℂ} {V : ℂ} (hγ : HasDerivAt γ V 0) :
-    HasDerivAt (fun t => σ.wallSide 2 (γ t))
-      (-(Real.sin σ.θ₂ * V.re) - Real.cos σ.θ₂ * V.im) 0 := by
-  have hre : HasDerivAt (fun t => (γ t).re) V.re 0 := by
-    refine (reCLM.hasFDerivAt.comp_hasDerivAt (0 : ℝ) hγ).congr_deriv ?_
-    simp
-  have him : HasDerivAt (fun t => (γ t).im) V.im 0 := by
-    refine (imCLM.hasFDerivAt.comp_hasDerivAt (0 : ℝ) hγ).congr_deriv ?_
-    simp
-  have e : (fun t => σ.wallSide 2 (γ t)) = fun t => Real.sin σ.θ₁ * Real.sin σ.θ₂ -
-      Real.sin σ.θ₂ * (γ t).re - Real.cos σ.θ₂ * (γ t).im := by
-    funext t
-    rw [Geometry.Euclidean.EuclidShape.wallSide_two_apply]
-  rw [e]
-  refine ((hasDerivAt_const _ _).sub (hre.const_mul _)).sub (him.const_mul _) |>.congr_deriv ?_
-  ring
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.inner_circThree_two (z : ℂ) :
-    (z - σ.vertexTwo).re * (z * I).re + (z - σ.vertexTwo).im * (z * I).im =
-      Real.sin σ.θ₁ * σ.wallSide 0 z := by
-  rw [Geometry.Euclidean.EuclidShape.wallSide_zero_apply]
-  simp only [mul_re, mul_im, sub_re, sub_im, I_re, I_im, show σ.vertexTwo.re = Real.sin σ.θ₁ from Complex.ofReal_re _, σ.vertexTwo_im]
-  ring
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.inner_circThree_one (z : ℂ) :
-    (z - σ.vertexOne).re * (z * I).re + (z - σ.vertexOne).im * (z * I).im =
-      -(Real.sin σ.θ₂ * σ.wallSide 1 z) := by
-  rw [Geometry.Euclidean.EuclidShape.wallSide_one_apply]
-  simp only [mul_re, mul_im, sub_re, sub_im, I_re, I_im, σ.vertexOne_re, σ.vertexOne_im]
-  ring
-
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.hasDerivAt_norm_circ_sub (c z q : ℂ) (h : z ≠ q) :
     HasDerivAt (fun t => ‖circ c z t - q‖)
       (((z - q).re * ((z - c) * I).re + (z - q).im * ((z - c) * I).im) / ‖z - q‖) 0 := by
@@ -191,28 +160,6 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.modThree_circ
   have := norm_circ_sub 0 z t
   rw [sub_zero, sub_zero] at this
   rw [this]
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.wall_deriv_one_two (z : ℂ) :
-    -(Real.sin σ.θ₂ * ((z - σ.vertexOne) * I).re) - Real.cos σ.θ₂ * ((z - σ.vertexOne) * I).im =
-      (σ.rotTwo z).re - Real.sin σ.θ₃ := by
-  have h := σ.rotTwo_eq_rotOne z
-  have e : (σ.rotTwo z).re - Real.sin σ.θ₃ = -(exp ((σ.θ₂ : ℂ) * I) * (z - σ.vertexOne)).re := by
-    have hm := σ.vertexTwo_sub_vertexOne
-    rw [Geometry.Euclidean.EuclidShape.rotTwo, show z - σ.vertexTwo = (z - σ.vertexOne) - (σ.vertexTwo - σ.vertexOne) by ring,
-      hm, mul_sub, mul_left_comm, ← Complex.exp_add, add_neg_cancel, Complex.exp_zero, mul_one]
-    simp only [neg_re, sub_re, ofReal_re]
-    ring
-  rw [e]
-  simp only [mul_re, mul_im, sub_re, sub_im, I_re, I_im, Complex.exp_ofReal_mul_I_re,
-    Complex.exp_ofReal_mul_I_im]
-  ring
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.wall_deriv_two_two (z : ℂ) :
-    -(Real.sin σ.θ₂ * ((z - σ.vertexTwo) * I).re) - Real.cos σ.θ₂ * ((z - σ.vertexTwo) * I).im =
-      (σ.rotTwo z).re := by
-  simp only [Geometry.Euclidean.EuclidShape.rotTwo, neg_re, mul_re, mul_im, sub_re, sub_im, I_re, I_im,
-    Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im]
-  ring
 
 def _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.angleOneAtOne (z : ℂ) : ℝ :=
   halfArg (σ.modOne z) ((σ.bridgeOne z).re - 3 / 2) (σ.bridgeOne z).im

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypCorners
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphPolar
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
+public import DifferentialGeometry.Analysis.Complex.Polar
 
 @[expose] public section
 
@@ -161,7 +162,7 @@ theorem cornerOne_refl_one (a b β β' : ℝ) {z : ℂ}
       ring
     · rw [h1, h2]
       ring
-  rw [cornerOne, cornerOne, hn, hΘ, _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.conj_polar]
+  rw [cornerOne, cornerOne, hn, hΘ, Complex.conj_polar]
 
 theorem cornerOne_refl_two (a b β β' : ℝ) {z : ℂ} (hz : ‖z‖ < 1)
     (hψ : 0 < ‖σ.rotOne z‖ + (σ.rotOne z).re)
@@ -180,7 +181,9 @@ theorem cornerOne_refl_two (a b β β' : ℝ) {z : ℂ} (hz : ‖z‖ < 1)
       linear_combination 2 * hp
     · rw [h3, h4]
       linear_combination 2 * (1 - Analysis.Parabolic.Energy.timeCutoff a b (hd σ 0 z)) * hp
-  rw [cornerOne, cornerOne, hn, hΘ, Geometry.Euclidean.EuclidShape.exp_two_pi_sub, _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.conj_polar]
+  rw [cornerOne, cornerOne, hn, hΘ, Complex.conj_polar]
+  simp only [Complex.ofReal_sub, Complex.ofReal_mul, Complex.ofReal_ofNat, Complex.ofReal_neg, sub_mul, neg_mul,
+    Complex.exp_periodic.sub_eq']
 
 theorem cornerTwo_refl_two (a b β β' : ℝ) {z : ℂ} (hz : ‖z‖ < 1)
     (hc : Analysis.Parabolic.Energy.timeCutoff a b (hd σ 1 z) = 0 ∨
@@ -194,7 +197,7 @@ theorem cornerTwo_refl_two (a b β β' : ℝ) {z : ℂ} (hz : ‖z‖ < 1)
       ring
     · rw [h1, h2]
       ring
-  rw [cornerTwo, cornerTwo, hn, hΘ, _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.conj_polar]
+  rw [cornerTwo, cornerTwo, hn, hΘ, Complex.conj_polar]
 
 theorem cornerTwo_refl_zero (a b β β' : ℝ) {z : ℂ}
     (hψ : 0 < ‖σ.rotTwo z‖ + (σ.rotTwo z).re)
@@ -213,7 +216,9 @@ theorem cornerTwo_refl_zero (a b β β' : ℝ) {z : ℂ}
       linear_combination 2 * hp
     · rw [h3, h4]
       linear_combination 2 * (1 - Analysis.Parabolic.Energy.timeCutoff a b (hd σ 1 z)) * hp
-  rw [cornerTwo, cornerTwo, hn, hΘ, Geometry.Euclidean.EuclidShape.exp_two_pi_sub, _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.conj_polar]
+  rw [cornerTwo, cornerTwo, hn, hΘ, Complex.conj_polar]
+  simp only [Complex.ofReal_sub, Complex.ofReal_mul, Complex.ofReal_ofNat, Complex.ofReal_neg, sub_mul, neg_mul,
+    Complex.exp_periodic.sub_eq']
 
 theorem cornerThree_refl_zero (a b w δ : ℝ) {z : ℂ}
     (hc : Analysis.Parabolic.Energy.timeCutoff a b ‖z‖ = 0 ∨ (nuThree σ w δ z = 0 ∧ nuThree σ w δ (σ.refl 0 z) = 0)) :
@@ -228,7 +233,9 @@ theorem cornerThree_refl_zero (a b w δ : ℝ) {z : ℂ}
       ring
     · rw [h1, h2]
       ring
-  rw [cornerThree, cornerThree, hn, hΘ, Geometry.Euclidean.EuclidShape.exp_two_pi_sub, _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.conj_polar]
+  rw [cornerThree, cornerThree, hn, hΘ, Complex.conj_polar]
+  simp only [Complex.ofReal_sub, Complex.ofReal_mul, Complex.ofReal_ofNat, Complex.ofReal_neg, sub_mul, neg_mul,
+    Complex.exp_periodic.sub_eq']
 
 theorem cornerThree_refl_one (a b w δ : ℝ) {z : ℂ} (hψ : 0 < ‖z‖ + z.re)
     (h1 : -Real.pi < 2 * σ.θ₃ - discAngle z) (h2 : 2 * σ.θ₃ - discAngle z < Real.pi)
@@ -246,7 +253,7 @@ theorem cornerThree_refl_one (a b w δ : ℝ) {z : ℂ} (hψ : 0 < ‖z‖ + z.r
       linear_combination (-2) * hp
     · rw [h3, h4]
       linear_combination (-2) * (1 - Analysis.Parabolic.Energy.timeCutoff a b ‖z‖) * hp
-  rw [cornerThree, cornerThree, hn, hΘ, _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.conj_polar]
+  rw [cornerThree, cornerThree, hn, hΘ, Complex.conj_polar]
 
 theorem three_halves_lt_re_bridgeOne {z : ℂ} (hz : ‖z‖ < 1) :
     3 / 2 < (bridgeOne σ z).re := by

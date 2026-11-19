@@ -7,6 +7,8 @@ public import DifferentialGeometry.Analysis.Complex.Polar
 public import DifferentialGeometry.Analysis.Real.Reciprocal
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidTriangle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGerms
+public import DifferentialGeometry.Analysis.Complex.NormSq
+public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
 
 @[expose] public section
 
@@ -87,7 +89,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.det_polar_bri
   have key := Analysis.det_fderiv_polar (c := (c : ℂ)) (S := fun d : ℝ => 3 / 2 + Geometry.Euclidean.EuclidShape.profileSlope * (d - r₀))
     (ρ := fun u => ‖u - v‖) (Θ := Θ) (N := z - v) hSd hρ hΘ (hasDerivAt_circ v z)
     (circ_zero _ _) hργ hΘγ (HasDerivAt.norm_ray z v) (_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.hasDerivAt_comp_ray hΘ)
-  rw [Geometry.Euclidean.EuclidShape.cross_mul_I] at key
+  rw [Complex.cross_mul_I] at key
   have hκ : (0 : ℝ) < Geometry.Euclidean.EuclidShape.profileSlope := by unfold Geometry.Euclidean.EuclidShape.profileSlope; norm_num
   exact Real.pos_of_mul_eq_pos (by positivity) key (by positivity)
 
@@ -249,10 +251,6 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.norm_sub_vert
     Real.sin σ.θ₃ - ‖z - σ.vertexOne‖ ≤ ‖z - σ.vertexTwo‖ := by
   linarith [σ.triangle_vertexOne_vertexTwo z]
 
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.norm_sub_vertexOne_ge (z : ℂ) :
-    Real.sin σ.θ₃ - ‖z - σ.vertexTwo‖ ≤ ‖z - σ.vertexOne‖ := by
-  linarith [σ.triangle_vertexOne_vertexTwo z]
-
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.norm_ge_of_vertexOne (z : ℂ) : Real.sin σ.θ₂ - ‖z - σ.vertexOne‖ ≤ ‖z‖ := by
   have h := norm_sub_le_norm_sub_add_norm_sub σ.vertexOne z 0
   rw [sub_zero, sub_zero, Geometry.Euclidean.EuclidShape.norm_vertexOne, ← norm_neg (σ.vertexOne - z), neg_sub] at h
@@ -262,11 +260,6 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.norm_ge_of_ve
   have h := norm_sub_le_norm_sub_add_norm_sub σ.vertexTwo z 0
   rw [sub_zero, sub_zero, Geometry.Euclidean.EuclidShape.norm_vertexTwo, ← norm_neg (σ.vertexTwo - z), neg_sub] at h
   linarith
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.abs_wallSide_two_sub_le (z w : ℂ) : |σ.wallSide 2 z - σ.wallSide 2 w| ≤ ‖z - w‖ := by
-  change |(σ.rotTwo z).im - (σ.rotTwo w).im| ≤ _
-  rw [σ.norm_sub_eq_rotTwo, ← sub_im]
-  exact Complex.abs_im_le_norm _
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.norm_ge_of_lens {z : ℂ} (h : |σ.wallSide 2 z| < σ.lensWidth) :
     σ.outerGermRadius < ‖z‖ := by
@@ -571,15 +564,6 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_gt {f : �
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contAt_norm (z : ℂ) : ContinuousAt (fun u : ℂ => ‖u‖) z := continuous_norm.continuousAt
 
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contAt_wallSide (i : Fin 3) (z : ℂ) : ContinuousAt (σ.wallSide i) z :=
-  (σ.contDiff_wallSide i).continuous.continuousAt
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contAt_abs_wallSide (z : ℂ) : ContinuousAt (fun u => |σ.wallSide 2 u|) z :=
-  ((σ.contDiff_wallSide 2).continuous.abs).continuousAt
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contAt_re_rotTwo (z : ℂ) : ContinuousAt (fun u => (σ.rotTwo u).re) z :=
-  (Complex.contDiff_re.comp σ.contDiff_rotTwo).continuous.continuousAt
-
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contAt_reBridgeOne {z : ℂ} (hz : z ∈ σ.domOne) :
     ContinuousAt (fun u => (σ.bridgeOne u).re) z :=
   (Complex.contDiffAt_re_comp (σ.contDiffAt_bridgeOne hz)).continuousAt
@@ -595,9 +579,6 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contAt_reBrid
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contAt_foldBlend {z : ℂ} (hψ : 0 < ‖z‖ + z.re) (h1 : z ≠ σ.vertexOne)
     (h2 : z ≠ σ.vertexTwo) : ContinuousAt σ.foldBlend z :=
   (σ.contDiffAt_blendThree 1 σ.cornerShrink hψ h1 h2).continuousAt
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contAt_normAddRe (z : ℂ) : ContinuousAt (fun u : ℂ => ‖u‖ + u.re) z :=
-  (continuous_norm.add Complex.continuous_re).continuousAt
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.isOpen_pieceApexOne : IsOpen σ.pieceApexOne :=
   isOpen_lt (continuous_norm.comp (continuous_id.sub continuous_const)) continuous_const

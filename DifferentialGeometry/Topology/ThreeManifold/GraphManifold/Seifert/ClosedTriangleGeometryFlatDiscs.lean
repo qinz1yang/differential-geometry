@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidTriangle
 public import Mathlib.Analysis.Complex.Trigonometric
 public import Mathlib.Order.CompletePartialOrder
+public import DifferentialGeometry.Analysis.Complex.NormSq
 
 @[expose] public section
 
@@ -257,13 +258,6 @@ theorem wallSide_two_of_mem_discThree {z : ℂ} (hz : z ∈ discThree D) :
 theorem wallSide_zero_of_mem_discOne {z : ℂ} (hz : z ∈ discOne D) :
     3 * rhoZero σ < σ.wallSide 0 z := im_pos_of_mem_discOne D hz
 
-theorem norm_sub_lt_of_disc {a b : ℂ} {r s d : ℝ} {z : ℂ} (hz : ‖z - a‖ < r) (hw : ‖z - b‖ < s)
-    (hd : d ≤ ‖a - b‖) (hrs : r + s ≤ d) : False := by
-  have htri := norm_sub_le_norm_sub_add_norm_sub a z b
-  rw [norm_sub_rev a z] at htri
-  have hsum : ‖z - a‖ + ‖z - b‖ < d := lt_of_lt_of_le (add_lt_add hz hw) hrs
-  exact (not_lt_of_ge hd) (lt_of_le_of_lt htri hsum)
-
 theorem disjoint_discOne_discTwo : Disjoint (discOne D) (discTwo D) := by
   rw [Set.disjoint_left]
   intro z h1 h2
@@ -274,7 +268,7 @@ theorem disjoint_discOne_discTwo : Disjoint (discOne D) (discTwo D) := by
   have hb := radTwo_le_rhoZero D
   have := sProd_pos (σ := σ)
   unfold rhoZero at ha hb
-  exact norm_sub_lt_of_disc h1 h2 hd (by linarith)
+  exact Complex.false_of_norm_sub_lt h1 h2 hd (by linarith)
 
 theorem disjoint_discOne_discThree : Disjoint (discOne D) (discThree D) := by
   rw [Set.disjoint_left]
@@ -286,7 +280,7 @@ theorem disjoint_discOne_discThree : Disjoint (discOne D) (discThree D) := by
   have hb := radThree_le_rhoZero D
   have := sProd_pos (σ := σ)
   unfold rhoZero at ha hb
-  exact norm_sub_lt_of_disc h1 h3' hd (by linarith)
+  exact Complex.false_of_norm_sub_lt h1 h3' hd (by linarith)
 
 theorem disjoint_discTwo_discThree : Disjoint (discTwo D) (discThree D) := by
   rw [Set.disjoint_left]
@@ -298,7 +292,7 @@ theorem disjoint_discTwo_discThree : Disjoint (discTwo D) (discThree D) := by
   have hb := radThree_le_rhoZero D
   have := sProd_pos (σ := σ)
   unfold rhoZero at ha hb
-  exact norm_sub_lt_of_disc h2 h3' hd (by linarith)
+  exact Complex.false_of_norm_sub_lt h2 h3' hd (by linarith)
 
 theorem disjoint_discOne_discOneMirror : Disjoint (discOne D) (discOneMirror D) := by
   rw [Set.disjoint_left]

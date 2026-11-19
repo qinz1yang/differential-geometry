@@ -36,6 +36,7 @@ import all Mathlib.Tactic.NormNum.Result
 import all Mathlib.Tactic.Positivity.Core
 import all Mathlib.Tactic.Ring.Basic
 import all Mathlib.Tactic.Ring.Common
+public import DifferentialGeometry.Analysis.Complex.NormSq
 
 @[expose] public section
 
@@ -129,16 +130,6 @@ theorem radThree_le_half : radThree K ≤ 1 / 2 := min_le_right _ _
 end Constants
 
 section Generic
-
-theorem re_mul_ge (c z u : ℂ) : (c * u).re - ‖c‖ * ‖z - u‖ ≤ (c * z).re := by
-  have h : (c * z).re = (c * u).re + (c * (z - u)).re := by
-    rw [← add_re]
-    congr 1
-    ring1
-  have h2 := abs_re_le_norm (c * (z - u))
-  rw [norm_mul] at h2
-  have h3 := (abs_le.mp h2).1
-  linarith only [h, h3]
 
 end Generic
 
@@ -247,7 +238,7 @@ theorem wallSide_two_gt_of_mem_discThree {z : ℂ} (hz : z ∈ discThreeR (radTh
 
 theorem re_one_add_conj_vertexOne_of_discOne {z : ℂ} (hz : z ∈ discOneR K (radOne K)) :
     0 < (1 + conj K.σ.vertexOne * z).re := by
-  have h := re_mul_ge (conj K.σ.vertexOne) z K.σ.vertexOne
+  have h := DifferentialGeometry.Analysis.Complex.re_mul_sub_le (conj K.σ.vertexOne) z K.σ.vertexOne
   have h0 := CompactShape.conj_vertexOne_mul_re_nonneg_sph K.hσ
     (CompactShape.vertexOne_mem_triangle_sph K.hσ)
   rw [Complex.norm_conj, norm_vertexOne] at h
@@ -260,7 +251,7 @@ theorem re_one_add_conj_vertexOne_of_discOne {z : ℂ} (hz : z ∈ discOneR K (r
 
 theorem re_one_add_vertexTwo_of_discOne {z : ℂ} (hz : z ∈ discOneR K (radOne K)) :
     0 < (1 + conj K.σ.vertexTwo * z).re := by
-  have h := re_mul_ge (conj K.σ.vertexTwo) z K.σ.vertexOne
+  have h := DifferentialGeometry.Analysis.Complex.re_mul_sub_le (conj K.σ.vertexTwo) z K.σ.vertexOne
   have h0 := CompactShape.vertexTwo_mul_re_nonneg_sph K.hσ
     (CompactShape.vertexOne_mem_triangle_sph K.hσ)
   rw [Complex.norm_conj, norm_vertexTwo] at h
@@ -273,7 +264,7 @@ theorem re_one_add_vertexTwo_of_discOne {z : ℂ} (hz : z ∈ discOneR K (radOne
 
 theorem re_one_add_vertexTwo_of_discTwo {z : ℂ} (hz : z ∈ discTwoR K (radTwo K)) :
     0 < (1 + conj K.σ.vertexTwo * z).re := by
-  have h := re_mul_ge (conj K.σ.vertexTwo) z K.σ.vertexTwo
+  have h := DifferentialGeometry.Analysis.Complex.re_mul_sub_le (conj K.σ.vertexTwo) z K.σ.vertexTwo
   have h0 := CompactShape.vertexTwo_mul_re_nonneg_sph K.hσ
     (CompactShape.vertexTwo_mem_triangle_sph K.hσ)
   rw [Complex.norm_conj, norm_vertexTwo] at h
@@ -326,7 +317,7 @@ theorem disjoint_one_two : Disjoint (discOneR K (radOne K)) (discTwoR K (radTwo 
   have h1' := norm_sub_vertexOne_lt K h1
   have h2' := norm_sub_vertexTwo_lt K h2
   have hμ := sphMu_le_one K
-  exact norm_sub_lt_of_disc h1' h2' hd (by linarith only [hμ, hd, sphMu_pos K])
+  exact Complex.false_of_norm_sub_lt h1' h2' hd (by linarith only [hμ, hd, sphMu_pos K])
 
 theorem disjoint_one_three : Disjoint (discOneR K (radOne K)) (discThreeR (radThree K)) := by
   rw [Set.disjoint_left]
@@ -337,7 +328,7 @@ theorem disjoint_one_three : Disjoint (discOneR K (radOne K)) (discThreeR (radTh
     exact (le_abs_self _).trans (abs_im_le_norm _)
   have h1' := norm_sub_vertexOne_lt K h1
   have hμ := sphMu_le_one K
-  exact norm_sub_lt_of_disc h1' h3' hd (by linarith only [hμ, hd, sphMu_pos K])
+  exact Complex.false_of_norm_sub_lt h1' h3' hd (by linarith only [hμ, hd, sphMu_pos K])
 
 theorem disjoint_two_three : Disjoint (discTwoR K (radTwo K)) (discThreeR (radThree K)) := by
   rw [Set.disjoint_left]
@@ -348,7 +339,7 @@ theorem disjoint_two_three : Disjoint (discTwoR K (radTwo K)) (discThreeR (radTh
     exact mul_le_of_le_one_right (tTwo_pos K).le (_root_.Real.sin_le_one _)
   have h2' := norm_sub_vertexTwo_lt K h2
   have hμ := sphMu_le_two K
-  exact norm_sub_lt_of_disc h2' h3' hd (by linarith only [hμ, hd, sphMu_pos K])
+  exact Complex.false_of_norm_sub_lt h2' h3' hd (by linarith only [hμ, hd, sphMu_pos K])
 
 theorem conj_mem_discTwoR {r : ℝ} {z : ℂ} (hz : z ∈ discTwoR K r) : conj z ∈ discTwoR K r := by
   have hv := CompactShape.conj_vertexTwo_sph K.σ

@@ -4,6 +4,8 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphPolar
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphRadial
 public import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
+public import DifferentialGeometry.Analysis.Complex.Polar
+public import DifferentialGeometry.Analysis.Complex.NormSq
 
 @[expose] public section
 
@@ -207,7 +209,7 @@ theorem det_fderiv_sphCornerThree_pos {a b w δ : ℝ} (hab : a < b) (hb : b ≤
   have hS0 := sphOuterRadial_pos (p := σ.p₃) hab hb (sphTau_pos hs 2).le hd.le
     (by linarith [hz1.2.2.2.2.1, norm_exp_neg_mul_sph (σ := σ) z])
   have hcross : 0 < z.re * (z * I).im - (z * I).re * z.im := by
-    rw [Geometry.Euclidean.EuclidShape.cross_mul_I]
+    rw [Complex.cross_mul_I]
     exact pow_pos hd 2
   have hsign : 0 < sphOuterRadial σ.p₃ a b (σ.sphTau 2) ‖z‖ * S' * D * ‖z‖ := by
     have := mul_pos_of_neg_of_neg hS' hD
@@ -254,7 +256,9 @@ theorem sphCornerThree_refl_zero (a b w δ : ℝ) {z : ℂ}
       ring
     · rw [h1, h2]
       ring
-  rw [sphCornerThree, sphCornerThree, hn, hΘ, Geometry.Euclidean.EuclidShape.exp_two_pi_sub, Geometry.Euclidean.EuclidShape.conj_polar]
+  rw [sphCornerThree, sphCornerThree, hn, hΘ, Complex.conj_polar]
+  simp only [Complex.ofReal_sub, Complex.ofReal_mul, Complex.ofReal_ofNat, Complex.ofReal_neg, sub_mul, neg_mul,
+    Complex.exp_periodic.sub_eq']
 
 theorem sphCornerThree_refl_one (a b w δ : ℝ) {z : ℂ} (hψ : 0 < ‖z‖ + z.re)
     (h1 : -Real.pi < 2 * σ.θ₃ - discAngle z) (h2 : 2 * σ.θ₃ - discAngle z < Real.pi)
@@ -271,7 +275,7 @@ theorem sphCornerThree_refl_one (a b w δ : ℝ) {z : ℂ} (hψ : 0 < ‖z‖ + 
       linear_combination (-2) * hp
     · rw [h3, h4]
       linear_combination (-2) * (1 - Analysis.Parabolic.Energy.timeCutoff a b ‖z‖) * hp
-  rw [sphCornerThree, sphCornerThree, hn, hΘ, Geometry.Euclidean.EuclidShape.conj_polar]
+  rw [sphCornerThree, sphCornerThree, hn, hΘ, Complex.conj_polar]
 
 end Spherical
 

@@ -119,18 +119,6 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.cofOneTwo_pos
   unfold Geometry.Euclidean.EuclidShape.cofOneTwo
   positivity
 
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.rad_le_one_aux {a b c : ℝ} (ha : a ≤ 1) (hb : b ≤ 1) (hc : 0 < c) :
-    (a + b - c) / 2 < 1 := by linarith
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.radOne_lt_one : σ.radOne < 1 :=
-  Geometry.Euclidean.EuclidShape.rad_le_one_aux (_root_.Real.sin_le_one _) (_root_.Real.sin_le_one _) σ.sin_θ₁_pos
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.radTwo_lt_one : σ.radTwo < 1 :=
-  Geometry.Euclidean.EuclidShape.rad_le_one_aux (_root_.Real.sin_le_one _) (_root_.Real.sin_le_one _) σ.sin_θ₂_pos
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.radThree_lt_one : σ.radThree < 1 :=
-  Geometry.Euclidean.EuclidShape.rad_le_one_aux (_root_.Real.sin_le_one _) (_root_.Real.sin_le_one _) σ.sin_θ₃_pos
-
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.canon_ge (j : Fin 3) (z : ℂ) : -1 < σ.canon j z := by
   fin_cases j
   · change -1 < ‖z - σ.vertexOne‖ - σ.radOne
@@ -294,10 +282,6 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.heron_bridgeT
       (σ.modOne z + σ.modTwo z - 3) * (σ.modOne z + σ.modTwo z + 3) := by ring
   rw [this, e]
   ring
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.exp_neg_mul_vertexOne :
-    exp (-((σ.θ₃ : ℂ) * I)) * σ.vertexOne = (Real.sin σ.θ₂ : ℂ) := by
-  rw [Geometry.Euclidean.EuclidShape.vertexOne, mul_left_comm, ← Complex.exp_add, neg_add_cancel, Complex.exp_zero, mul_one]
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ne_zero_of_mem_domOne {z : ℂ} (hz : z ∈ σ.domOne) : z ≠ 0 := by
   rintro rfl
@@ -480,22 +464,6 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.bridgeTwo_ref
     rw [Geometry.Euclidean.EuclidShape.cofBridgeTwo, Geometry.Euclidean.EuclidShape.cofBridgeTwo, Geometry.Euclidean.EuclidShape.modOne, Geometry.Euclidean.EuclidShape.modOne, Geometry.Euclidean.EuclidShape.modTwo, Geometry.Euclidean.EuclidShape.modTwo, h0, h1, hc]
   rw [Geometry.Euclidean.EuclidShape.bridgeTwo, Geometry.Euclidean.EuclidShape.bridgeTwo, Geometry.Euclidean.EuclidShape.modOne, Geometry.Euclidean.EuclidShape.modOne, Geometry.Euclidean.EuclidShape.modTwo, Geometry.Euclidean.EuclidShape.modTwo, h0, h1, hb, Geometry.Euclidean.EuclidShape.wallSide_refl,
     Geometry.Euclidean.twoCircle_neg]
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiff_rotTwo : ContDiff ℝ ∞ σ.rotTwo := by
-  have h : σ.rotTwo = fun z => -(exp ((σ.θ₂ : ℂ) * I) * (z - σ.vertexTwo)) := rfl
-  rw [h]
-  exact ((Complex.contDiff_const_mul _).comp (contDiff_id.sub contDiff_const)).neg
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiff_wallSide (i : Fin 3) : ContDiff ℝ ∞ (σ.wallSide i) := by
-  fin_cases i
-  · exact Complex.contDiff_im
-  · have h : σ.wallSide 1 = fun z => Real.sin σ.θ₃ * z.re - Real.cos σ.θ₃ * z.im :=
-      funext σ.wallSide_one_apply
-    change ContDiff ℝ ∞ (σ.wallSide 1)
-    rw [h]
-    exact (contDiff_const.mul Complex.contDiff_re).sub (contDiff_const.mul Complex.contDiff_im)
-  · change ContDiff ℝ ∞ (fun z => (σ.rotTwo z).im)
-    exact Complex.contDiff_im.comp σ.contDiff_rotTwo
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiffAt_canon_zero {z : ℂ} (h : z ≠ σ.vertexOne) :
     ContDiffAt ℝ ∞ (σ.canon 0) z := by

@@ -118,6 +118,8 @@ public import Mathlib.Topology.UniformSpace.Ascoli
 public import Mathlib.Topology.UniformSpace.Dini
 public import Mathlib.Topology.UniformSpace.OfCompactT2
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Estimates
+public import DifferentialGeometry.Analysis.Complex.NormSq
+public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
 
 @[expose] public section
 
@@ -416,7 +418,7 @@ theorem disjoint_discOne_discTwo : Disjoint (discOne D) (discTwo D) := by
   have hm := hypMu_le_one (σ := σ)
   have := rhoZero_eq (σ := σ)
   have := rhoZero_pos (σ := σ)
-  exact DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.norm_sub_lt_of_disc (norm_sub_vertexOne_lt hσ h1) (norm_sub_vertexTwo_lt hσ h2) hd
+  exact Complex.false_of_norm_sub_lt (norm_sub_vertexOne_lt hσ h1) (norm_sub_vertexTwo_lt hσ h2) hd
     (by linarith)
 
 theorem disjoint_discOne_discThree : Disjoint (discOne D) (discThree D) := by
@@ -431,7 +433,7 @@ theorem disjoint_discOne_discThree : Disjoint (discOne D) (discThree D) := by
   have hm := hypMu_le_one (σ := σ)
   have := rhoZero_eq (σ := σ)
   have := rhoZero_pos (σ := σ)
-  exact DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.norm_sub_lt_of_disc (norm_sub_vertexOne_lt hσ h1) h3' hd (by linarith)
+  exact Complex.false_of_norm_sub_lt (norm_sub_vertexOne_lt hσ h1) h3' hd (by linarith)
 
 theorem disjoint_discTwo_discThree : Disjoint (discTwo D) (discThree D) := by
   rw [Set.disjoint_left]
@@ -446,7 +448,7 @@ theorem disjoint_discTwo_discThree : Disjoint (discTwo D) (discThree D) := by
   have hm := hypMu_le_two (σ := σ)
   have := rhoZero_eq (σ := σ)
   have := rhoZero_pos (σ := σ)
-  exact DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.norm_sub_lt_of_disc (norm_sub_vertexTwo_lt hσ h2) h3' hd (by linarith)
+  exact Complex.false_of_norm_sub_lt (norm_sub_vertexTwo_lt hσ h2) h3' hd (by linarith)
 
 theorem disjoint_discOne_discOneMirror : Disjoint (discOne D) (discOneMirror D) := by
   rw [Set.disjoint_left]

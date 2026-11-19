@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidCorners
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphPolar
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphRadial
+public import DifferentialGeometry.Analysis.Complex.Polar
+public import DifferentialGeometry.Analysis.Complex.NormSq
 
 @[expose] public section
 
@@ -343,7 +345,7 @@ theorem det_fderiv_sphCornerOne_pos {a b β β' : ℝ} (hab : a < b) (hb : b ≤
     exact hne' this.symm
   have hcross : 0 < (sphRayDir σ.vertexOne z).re * (sphRayDir σ.vertexOne z * I).im -
       (sphRayDir σ.vertexOne z * I).re * (sphRayDir σ.vertexOne z).im := by
-    rw [Geometry.Euclidean.EuclidShape.cross_mul_I]
+    rw [Complex.cross_mul_I]
     exact pow_pos (norm_pos_iff.mpr hN) 2
   have hS0 := sphInnerRadial_pos (p := σ.p₁) (a := a) (b := b) (sphTau_pos hs 0).le
     (sphTau_lt_one hs 0) hϖ
@@ -405,7 +407,7 @@ theorem sphCornerOne_refl_one (a b β β' : ℝ) {z : ℂ}
       ring
     · rw [h1, h2]
       ring
-  rw [sphCornerOne, sphCornerOne, hn, hΘ, Geometry.Euclidean.EuclidShape.conj_polar]
+  rw [sphCornerOne, sphCornerOne, hn, hΘ, Complex.conj_polar]
 
 theorem sphPsiOne_refl_two {z : ℂ} (hz : z ∈ σ.reflChart 2) (hv1 : 1 + conj σ.vertexOne * z ≠ 0)
     (hψ : 0 < ‖σ.rotOne z‖ + (σ.rotOne z).re)
@@ -433,7 +435,9 @@ theorem sphCornerOne_refl_two (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.reflCh
       linear_combination 2 * hp
     · rw [h3, h4]
       linear_combination 2 * (1 - Analysis.Parabolic.Energy.timeCutoff a b ‖σ.rotOne z‖) * hp
-  rw [sphCornerOne, sphCornerOne, hn, hΘ, _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.exp_two_pi_sub, Geometry.Euclidean.EuclidShape.conj_polar]
+  rw [sphCornerOne, sphCornerOne, hn, hΘ, Complex.conj_polar]
+  simp only [Complex.ofReal_sub, Complex.ofReal_mul, Complex.ofReal_ofNat, Complex.ofReal_neg, sub_mul, neg_mul,
+    Complex.exp_periodic.sub_eq']
 
 end Spherical
 

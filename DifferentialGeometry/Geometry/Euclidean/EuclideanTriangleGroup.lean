@@ -1388,6 +1388,136 @@ theorem re_rotOne (z : ℂ) :
     rw [vertexOne, mul_left_comm, ← Complex.exp_add, neg_add_cancel, Complex.exp_zero, mul_one]
   rw [rotOne, mul_sub, hv, neg_sub, sub_re, ofReal_re]
 
+theorem hasDerivAt_wallSide_two_curve {γ : ℝ → ℂ} {V : ℂ} (hγ : HasDerivAt γ V 0) :
+    HasDerivAt (fun t => σ.wallSide 2 (γ t))
+      (-(Real.sin σ.θ₂ * V.re) - Real.cos σ.θ₂ * V.im) 0 := by
+  have hre : HasDerivAt (fun t => (γ t).re) V.re 0 := by
+    refine (reCLM.hasFDerivAt.comp_hasDerivAt (0 : ℝ) hγ).congr_deriv ?_
+    simp
+  have him : HasDerivAt (fun t => (γ t).im) V.im 0 := by
+    refine (imCLM.hasFDerivAt.comp_hasDerivAt (0 : ℝ) hγ).congr_deriv ?_
+    simp
+  have e : (fun t => σ.wallSide 2 (γ t)) = fun t => Real.sin σ.θ₁ * Real.sin σ.θ₂ -
+      Real.sin σ.θ₂ * (γ t).re - Real.cos σ.θ₂ * (γ t).im := by
+    funext t
+    rw [Geometry.Euclidean.EuclidShape.wallSide_two_apply]
+  rw [e]
+  refine ((hasDerivAt_const _ _).sub (hre.const_mul _)).sub (him.const_mul _) |>.congr_deriv ?_
+  ring
+
+theorem inner_circThree_one (z : ℂ) :
+    (z - σ.vertexOne).re * (z * I).re + (z - σ.vertexOne).im * (z * I).im =
+      -(Real.sin σ.θ₂ * σ.wallSide 1 z) := by
+  rw [Geometry.Euclidean.EuclidShape.wallSide_one_apply]
+  simp only [mul_re, mul_im, sub_re, sub_im, I_re, I_im, σ.vertexOne_re_aux, σ.vertexOne_im_aux]
+  ring
+
+theorem inner_circThree_two (z : ℂ) :
+    (z - σ.vertexTwo).re * (z * I).re + (z - σ.vertexTwo).im * (z * I).im =
+      Real.sin σ.θ₁ * σ.wallSide 0 z := by
+  rw [Geometry.Euclidean.EuclidShape.wallSide_zero_apply]
+  simp only [mul_re, mul_im, sub_re, sub_im, I_re, I_im, show σ.vertexTwo.re = Real.sin σ.θ₁ from Complex.ofReal_re _, σ.vertexTwo_im]
+  ring
+
+theorem wall_deriv_one_two (z : ℂ) :
+    -(Real.sin σ.θ₂ * ((z - σ.vertexOne) * I).re) - Real.cos σ.θ₂ * ((z - σ.vertexOne) * I).im =
+      (σ.rotTwo z).re - Real.sin σ.θ₃ := by
+  have h := σ.rotTwo_eq_rotOne z
+  have e : (σ.rotTwo z).re - Real.sin σ.θ₃ = -(exp ((σ.θ₂ : ℂ) * I) * (z - σ.vertexOne)).re := by
+    have hm := σ.vertexTwo_sub_vertexOne
+    rw [Geometry.Euclidean.EuclidShape.rotTwo, show z - σ.vertexTwo = (z - σ.vertexOne) - (σ.vertexTwo - σ.vertexOne) by ring,
+      hm, mul_sub, mul_left_comm, ← Complex.exp_add, add_neg_cancel, Complex.exp_zero, mul_one]
+    simp only [neg_re, sub_re, ofReal_re]
+    ring
+  rw [e]
+  simp only [mul_re, mul_im, sub_re, sub_im, I_re, I_im, Complex.exp_ofReal_mul_I_re,
+    Complex.exp_ofReal_mul_I_im]
+  ring
+
+theorem wall_deriv_two_two (z : ℂ) :
+    -(Real.sin σ.θ₂ * ((z - σ.vertexTwo) * I).re) - Real.cos σ.θ₂ * ((z - σ.vertexTwo) * I).im =
+      (σ.rotTwo z).re := by
+  simp only [Geometry.Euclidean.EuclidShape.rotTwo, neg_re, mul_re, mul_im, sub_re, sub_im, I_re, I_im,
+    Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im]
+  ring
+
+theorem contDiff_rotTwo : ContDiff ℝ ∞ σ.rotTwo := by
+  have h : σ.rotTwo = fun z => -(exp ((σ.θ₂ : ℂ) * I) * (z - σ.vertexTwo)) := rfl
+  rw [h]
+  exact ((Complex.contDiff_const_mul _).comp (contDiff_id.sub contDiff_const)).neg
+
+theorem contDiff_wallSide (i : Fin 3) : ContDiff ℝ ∞ (σ.wallSide i) := by
+  fin_cases i
+  · exact Complex.contDiff_im
+  · have h : σ.wallSide 1 = fun z => Real.sin σ.θ₃ * z.re - Real.cos σ.θ₃ * z.im :=
+      funext σ.wallSide_one_apply
+    change ContDiff ℝ ∞ (σ.wallSide 1)
+    rw [h]
+    exact (contDiff_const.mul Complex.contDiff_re).sub (contDiff_const.mul Complex.contDiff_im)
+  · change ContDiff ℝ ∞ (fun z => (σ.rotTwo z).im)
+    exact Complex.contDiff_im.comp σ.contDiff_rotTwo
+
+theorem exp_neg_mul_vertexOne :
+    exp (-((σ.θ₃ : ℂ) * I)) * σ.vertexOne = (Real.sin σ.θ₂ : ℂ) := by
+  rw [Geometry.Euclidean.EuclidShape.vertexOne, mul_left_comm, ← Complex.exp_add, neg_add_cancel, Complex.exp_zero, mul_one]
+
+private theorem rad_le_one_aux {a b c : ℝ} (ha : a ≤ 1) (hb : b ≤ 1) (hc : 0 < c) :
+    (a + b - c) / 2 < 1 := by linarith
+
+theorem radOne_lt_one : σ.radOne < 1 :=
+  rad_le_one_aux (_root_.Real.sin_le_one _) (_root_.Real.sin_le_one _) σ.sin_θ₁_pos
+
+theorem radThree_lt_one : σ.radThree < 1 :=
+  rad_le_one_aux (_root_.Real.sin_le_one _) (_root_.Real.sin_le_one _) σ.sin_θ₃_pos
+
+theorem radTwo_lt_one : σ.radTwo < 1 :=
+  rad_le_one_aux (_root_.Real.sin_le_one _) (_root_.Real.sin_le_one _) σ.sin_θ₂_pos
+
+theorem norm_lineMap_sub (c z : ℂ) {s : ℝ} (hs : 0 ≤ s) :
+    ‖c + (s : ℂ) * (z - c) - c‖ = s * ‖z - c‖ := by
+  rw [add_sub_cancel_left, norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hs]
+
+theorem contDiffAt_dist_vertexOne {z : ℂ} (h : z ≠ σ.vertexOne) :
+    ContDiffAt ℝ ∞ (fun u => ‖u - σ.vertexOne‖) z :=
+  (contDiffAt_id.sub contDiffAt_const).norm ℝ (sub_ne_zero.2 h)
+
+theorem contDiffAt_dist_vertexTwo {z : ℂ} (h : z ≠ σ.vertexTwo) :
+    ContDiffAt ℝ ∞ (fun u => ‖u - σ.vertexTwo‖) z :=
+  (contDiffAt_id.sub contDiffAt_const).norm ℝ (sub_ne_zero.2 h)
+
+theorem one_le_p₁ : 1 ≤ σ.p₁ := le_trans (by norm_num) σ.two_le_p₁
+
+theorem one_le_p₂ : 1 ≤ σ.p₂ := le_trans (by norm_num) σ.two_le_p₂
+
+theorem one_le_p₃ : 1 ≤ σ.p₃ := le_trans (by norm_num) σ.two_le_p₃
+
+theorem abs_wallSide_two_sub_le (z w : ℂ) : |σ.wallSide 2 z - σ.wallSide 2 w| ≤ ‖z - w‖ := by
+  change |(σ.rotTwo z).im - (σ.rotTwo w).im| ≤ ‖z - w‖
+  have h : |(σ.rotTwo z).im - (σ.rotTwo w).im| ≤ ‖σ.rotTwo z - σ.rotTwo w‖ := by
+    simpa only [sub_im] using Complex.abs_im_le_norm (σ.rotTwo z - σ.rotTwo w)
+  have hrot : σ.rotTwo z - σ.rotTwo w = -(exp ((σ.θ₂ : ℂ) * I) * (z - w)) := by
+    unfold rotTwo
+    ring
+  rwa [hrot, norm_neg, norm_mul, norm_exp_ofReal_mul_I, one_mul] at h
+
+theorem contAt_wallSide (i : Fin 3) (z : ℂ) : ContinuousAt (σ.wallSide i) z :=
+  (σ.contDiff_wallSide i).continuous.continuousAt
+
+theorem contAt_abs_wallSide (z : ℂ) : ContinuousAt (fun u => |σ.wallSide 2 u|) z :=
+  ((σ.contDiff_wallSide 2).continuous.abs).continuousAt
+
+theorem contAt_re_rotTwo (z : ℂ) : ContinuousAt (fun u => (σ.rotTwo u).re) z :=
+  (Complex.contDiff_re.comp σ.contDiff_rotTwo).continuous.continuousAt
+
+theorem contAt_normAddRe (z : ℂ) : ContinuousAt (fun u : ℂ => ‖u‖ + u.re) z :=
+  (continuous_norm.add Complex.continuous_re).continuousAt
+
+theorem norm_sub_vertexOne_ge (z : ℂ) :
+    Real.sin σ.θ₃ - ‖z - σ.vertexTwo‖ ≤ ‖z - σ.vertexOne‖ := by
+  have h := norm_sub_le_norm_sub_add_norm_sub σ.vertexOne z σ.vertexTwo
+  rw [norm_vertexOne_sub_vertexTwo, ← norm_neg (σ.vertexOne - z), neg_sub] at h
+  linarith
+
 end EuclidShape
 
 end DifferentialGeometry.Geometry.Euclidean

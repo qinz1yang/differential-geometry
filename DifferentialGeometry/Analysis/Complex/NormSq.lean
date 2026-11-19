@@ -6,6 +6,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Comp
 public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.Analysis.Calculus.Deriv.Pow
 public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Complex.Circle
 public import Mathlib.Analysis.Complex.Norm
 public import Mathlib.Tactic.Linarith
 
@@ -34,6 +35,31 @@ theorem HasDerivAt.normSq {γ : ℝ → ℂ} {V : ℂ} {t : ℝ} (hγ : HasDeriv
   refine (((hre.pow 2).add (him.pow 2))).congr_deriv ?_
   simp
   ring
+
+namespace DifferentialGeometry.Analysis.Complex
+
+theorem norm_real_smul_circle_sq {r : ℝ} (hr : 0 ≤ r) (w : Circle) :
+    ‖r • (w : ℂ)‖ ^ 2 = r ^ 2 := by
+  rw [norm_smul, Circle.norm_coe, mul_one, Real.norm_of_nonneg hr]
+
+theorem norm_inv_smul_mul_circle_sq {r : ℝ} (hr : 0 ≤ r) (P : ℂ) (w : Circle) :
+    ‖(2 * r)⁻¹ • (P * w)‖ ^ 2 = ‖P‖ ^ 2 / (4 * r ^ 2) := by
+  rw [norm_smul, norm_mul, Circle.norm_coe, mul_one, norm_inv,
+    Real.norm_of_nonneg (by positivity : (0 : ℝ) ≤ 2 * r)]
+  field_simp
+  ring
+
+theorem re_mul_sub_le (c z u : ℂ) : (c * u).re - ‖c‖ * ‖z - u‖ ≤ (c * z).re := by
+  have h : (c * z).re = (c * u).re + (c * (z - u)).re := by
+    rw [← add_re]
+    congr 1
+    ring
+  have h2 := abs_re_le_norm (c * (z - u))
+  rw [norm_mul] at h2
+  have h3 := (abs_le.mp h2).1
+  linarith only [h, h3]
+
+end DifferentialGeometry.Analysis.Complex
 
 namespace Complex
 
@@ -129,6 +155,18 @@ theorem re_sq_add_im_sq_le_of_mem_closedBall {z : ℂ} (hz : z ∈ Metric.closed
     z.re ^ 2 + z.im ^ 2 ≤ 9 := by
   have h := (ofReal_add_mem_closedBall_iff z.re z.im).mp (by rwa [Complex.re_add_im])
   exact h
+
+theorem false_of_norm_sub_lt {a b : ℂ} {r s d : ℝ} {z : ℂ} (hz : ‖z - a‖ < r) (hw : ‖z - b‖ < s)
+    (hd : d ≤ ‖a - b‖) (hrs : r + s ≤ d) : False := by
+  have htri := norm_sub_le_norm_sub_add_norm_sub a z b
+  rw [norm_sub_rev a z] at htri
+  have hsum : ‖z - a‖ + ‖z - b‖ < d := lt_of_lt_of_le (add_lt_add hz hw) hrs
+  exact (not_lt_of_ge hd) (lt_of_le_of_lt htri hsum)
+
+theorem cross_mul_I (N : ℂ) : N.re * (N * I).im - (N * I).re * N.im = ‖N‖ ^ 2 := by
+  rw [← Complex.normSq_eq_norm_sq, normSq_apply]
+  simp only [mul_im, mul_re, I_re, I_im]
+  ring
 
 end Complex
 

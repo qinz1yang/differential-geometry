@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCornerOne
+public import DifferentialGeometry.Analysis.Complex.Polar
+public import DifferentialGeometry.Analysis.Complex.NormSq
 
 @[expose] public section
 
@@ -183,7 +185,7 @@ theorem det_fderiv_sphCornerTwo_pos {a b β β' : ℝ} (hab : a < b) (hb : b ≤
     exact hne' this.symm
   have hcross : 0 < (sphRayDir σ.vertexTwo z).re * (sphRayDir σ.vertexTwo z * I).im -
       (sphRayDir σ.vertexTwo z * I).re * (sphRayDir σ.vertexTwo z).im := by
-    rw [Geometry.Euclidean.EuclidShape.cross_mul_I]
+    rw [Complex.cross_mul_I]
     exact pow_pos (norm_pos_iff.mpr hN) 2
   have hS0 := sphInnerRadial_pos (p := σ.p₂) (a := a) (b := b) (sphTau_pos hs 1).le
     (sphTau_lt_one hs 1) hϖ
@@ -231,7 +233,7 @@ theorem sphCornerTwo_refl_two (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.reflCh
       ring
     · rw [h1, h2]
       ring
-  rw [sphCornerTwo, sphCornerTwo, hn, hΘ, Geometry.Euclidean.EuclidShape.conj_polar]
+  rw [sphCornerTwo, sphCornerTwo, hn, hΘ, Complex.conj_polar]
 
 theorem sphCornerTwo_refl_zero (a b β β' : ℝ) {z : ℂ}
     (hψ : 0 < ‖σ.rotTwo z‖ + (σ.rotTwo z).re)
@@ -252,7 +254,9 @@ theorem sphCornerTwo_refl_zero (a b β β' : ℝ) {z : ℂ}
       linear_combination 2 * hp
     · rw [h3, h4]
       linear_combination 2 * (1 - Analysis.Parabolic.Energy.timeCutoff a b ‖σ.rotTwo z‖) * hp
-  rw [sphCornerTwo, sphCornerTwo, hn, hΘ, _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.exp_two_pi_sub, Geometry.Euclidean.EuclidShape.conj_polar]
+  rw [sphCornerTwo, sphCornerTwo, hn, hΘ, Complex.conj_polar]
+  simp only [Complex.ofReal_sub, Complex.ofReal_mul, Complex.ofReal_ofNat, Complex.ofReal_neg, sub_mul, neg_mul,
+    Complex.exp_periodic.sub_eq']
 
 end Spherical
 

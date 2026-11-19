@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.CliffordCoordinates
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereProduct
 import DifferentialGeometry.Analysis.Complex.UnitCircle
+public import DifferentialGeometry.Analysis.Complex.NormSq
 
 @[expose] public section
 
@@ -198,22 +199,11 @@ theorem sphereSecond_ne_zero_of_cliffordHeight_ne {p : SphereCarrier.{u}}
   rw [cliffordHeight, h0, norm_zero]
   linarith
 
-theorem norm_real_smul_circle_sq {r : ℝ} (hr : 0 ≤ r) (w : Circle) :
-    ‖r • (w : ℂ)‖ ^ 2 = r ^ 2 := by
-  rw [norm_smul, Circle.norm_coe, mul_one, Real.norm_of_nonneg hr]
-
-theorem norm_inv_smul_mul_circle_sq {r : ℝ} (hr : 0 ≤ r) (P : ℂ) (w : Circle) :
-    ‖(2 * r)⁻¹ • (P * w)‖ ^ 2 = ‖P‖ ^ 2 / (4 * r ^ 2) := by
-  rw [norm_smul, norm_mul, Circle.norm_coe, mul_one, norm_inv,
-    Real.norm_of_nonneg (by positivity : (0 : ℝ) ≤ 2 * r)]
-  field_simp
-  ring
-
 theorem norm_hopfUpperSecond_sq {P : ℂ} {t : ℝ} (h : ‖P‖ ^ 2 + t ^ 2 = 1) (ht : -1 < t)
     (w : Circle) :
     ‖(2 * hopfUpperRadius t)⁻¹ • (conj P * w)‖ ^ 2 = (1 - t) / 2 := by
   have hr := hopfUpperRadius_pos ht
-  rw [norm_inv_smul_mul_circle_sq hr.le, Complex.norm_conj, hopfUpperRadius_sq ht.le]
+  rw [DifferentialGeometry.Analysis.Complex.norm_inv_smul_mul_circle_sq hr.le, Complex.norm_conj, hopfUpperRadius_sq ht.le]
   have h1 : (1 + t) ≠ 0 := by linarith
   field_simp
   linear_combination 4 * h
@@ -222,7 +212,7 @@ theorem norm_hopfLowerFirst_sq {P : ℂ} {t : ℝ} (h : ‖P‖ ^ 2 + t ^ 2 = 1)
     (w : Circle) :
     ‖(2 * hopfLowerRadius t)⁻¹ • (P * w)‖ ^ 2 = (1 + t) / 2 := by
   have hr := hopfLowerRadius_pos ht
-  rw [norm_inv_smul_mul_circle_sq hr.le, hopfLowerRadius_sq ht.le]
+  rw [DifferentialGeometry.Analysis.Complex.norm_inv_smul_mul_circle_sq hr.le, hopfLowerRadius_sq ht.le]
   have h1 : (1 - t) ≠ 0 := by linarith
   field_simp
   linear_combination 4 * h
@@ -239,7 +229,7 @@ def hopfUpperPoint (b : SphereTwoLift.{u}) (hb : sphereTwoHeight b ≠ -1) (w : 
     SphereCarrier.{u} :=
   sphereOfPair (hopfUpperRadius (sphereTwoHeight b) • (w : ℂ))
     ((2 * hopfUpperRadius (sphereTwoHeight b))⁻¹ • (conj (sphereTwoPlane b) * w)) (by
-      rw [norm_real_smul_circle_sq (hopfUpperRadius_pos (neg_one_lt_sphereTwoHeight hb)).le,
+      rw [DifferentialGeometry.Analysis.Complex.norm_real_smul_circle_sq (hopfUpperRadius_pos (neg_one_lt_sphereTwoHeight hb)).le,
         norm_hopfUpperSecond_sq (norm_sphereTwoPlane_sq_add b) (neg_one_lt_sphereTwoHeight hb),
         hopfUpperRadius_sq (neg_one_lt_sphereTwoHeight hb).le]
       ring)
@@ -248,7 +238,7 @@ def hopfLowerPoint (b : SphereTwoLift.{u}) (hb : sphereTwoHeight b ≠ 1) (w : C
     SphereCarrier.{u} :=
   sphereOfPair ((2 * hopfLowerRadius (sphereTwoHeight b))⁻¹ • (sphereTwoPlane b * w))
     (hopfLowerRadius (sphereTwoHeight b) • (w : ℂ)) (by
-      rw [norm_real_smul_circle_sq (hopfLowerRadius_pos (sphereTwoHeight_lt_one hb)).le,
+      rw [DifferentialGeometry.Analysis.Complex.norm_real_smul_circle_sq (hopfLowerRadius_pos (sphereTwoHeight_lt_one hb)).le,
         norm_hopfLowerFirst_sq (norm_sphereTwoPlane_sq_add b) (sphereTwoHeight_lt_one hb),
         hopfLowerRadius_sq (sphereTwoHeight_lt_one hb).le]
       ring)
@@ -270,7 +260,7 @@ theorem hopfMap_hopfUpperPoint (b : SphereTwoLift.{u}) (hb : sphereTwoHeight b �
       (2 * (hopfUpperRadius (sphereTwoHeight b) : ℂ))⁻¹) * Circle.coe_mul_conj w +
       sphereTwoPlane b * hinv
   · rw [sphereTwoHeight_hopfMap, cliffordHeight, hopfUpperPoint, sphereFirst_sphereOfPair,
-      sphereSecond_sphereOfPair, norm_real_smul_circle_sq hr.le,
+      sphereSecond_sphereOfPair, DifferentialGeometry.Analysis.Complex.norm_real_smul_circle_sq hr.le,
       norm_hopfUpperSecond_sq (norm_sphereTwoPlane_sq_add b) ht, hopfUpperRadius_sq ht.le]
     ring
 
@@ -291,7 +281,7 @@ theorem hopfMap_hopfLowerPoint (b : SphereTwoLift.{u}) (hb : sphereTwoHeight b �
       (2 * (hopfLowerRadius (sphereTwoHeight b) : ℂ))⁻¹) * Circle.coe_mul_conj w +
       sphereTwoPlane b * hinv
   · rw [sphereTwoHeight_hopfMap, cliffordHeight, hopfLowerPoint, sphereFirst_sphereOfPair,
-      sphereSecond_sphereOfPair, norm_real_smul_circle_sq hr.le,
+      sphereSecond_sphereOfPair, DifferentialGeometry.Analysis.Complex.norm_real_smul_circle_sq hr.le,
       norm_hopfLowerFirst_sq (norm_sphereTwoPlane_sq_add b) ht, hopfLowerRadius_sq ht.le]
     ring
 

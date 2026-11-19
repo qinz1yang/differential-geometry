@@ -9,6 +9,8 @@ public import Mathlib.Tactic.Positivity
 
 noncomputable section
 
+open scoped ComplexConjugate
+
 namespace DifferentialGeometry.Analysis
 
 theorem eq_polar_of_re_pos {a b r : ℝ} (hr : 0 < r) (ha : 0 < a)
@@ -59,5 +61,14 @@ theorem norm_real_add_polar (c S Θ : ℝ) (hS : 0 ≤ S) :
     ‖((c : ℝ) : ℂ) + (S : ℂ) * exp ((Θ : ℂ) * I) - (c : ℂ)‖ = S := by
   rw [add_sub_cancel_left, norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, mul_one, Complex.norm_real,
     Real.norm_eq_abs, abs_of_nonneg hS]
+
+theorem conj_polar (c S Θ : ℝ) :
+    conj ((c : ℂ) + (S : ℂ) * exp ((Θ : ℂ) * I)) =
+      (c : ℂ) + (S : ℂ) * exp (((-Θ : ℝ) : ℂ) * I) := by
+  rw [map_add, map_mul, Complex.conj_ofReal, Complex.conj_ofReal, ← Complex.exp_conj]
+  congr 3
+  simp only [map_mul, Complex.conj_ofReal, Complex.conj_I]
+  push_cast
+  ring
 
 end Complex

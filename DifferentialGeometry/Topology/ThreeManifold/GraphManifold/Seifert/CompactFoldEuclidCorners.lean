@@ -6,6 +6,9 @@ public import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
 public import DifferentialGeometry.Analysis.Real.Reciprocal
 public import DifferentialGeometry.Analysis.InnerProductSpace.NormDerivative
 public import Mathlib.Analysis.Complex.Trigonometric
+public import DifferentialGeometry.Analysis.Complex.Polar
+public import DifferentialGeometry.Analysis.Complex.NormSq
+public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
 
 @[expose] public section
 
@@ -149,10 +152,6 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.modOne_eq (z 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiffAt_lensSwitch (β β' : ℝ) (z : ℂ) : ContDiffAt ℝ ∞ (σ.lensSwitch β β') z :=
   (Analysis.Parabolic.Energy.contDiff_timeCutoff β β').contDiffAt.comp z (σ.contDiff_wallSide 2).contDiffAt
 
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiffAt_dist_vertexOne {z : ℂ} (h : z ≠ σ.vertexOne) :
-    ContDiffAt ℝ ∞ (fun u => ‖u - σ.vertexOne‖) z :=
-  (contDiffAt_id.sub contDiffAt_const).norm ℝ (sub_ne_zero.2 h)
-
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiffAt_angleCornerOne (a b β β' : ℝ) {z : ℂ} (hz1 : z ∈ σ.domOne)
     (hz2 : z ∈ σ.domTwo) (hψ : 0 < ‖σ.rotOne z‖ + (σ.rotOne z).re)
     (hpos1 : 0 < σ.modOne z + ((σ.bridgeOne z).re - 3 / 2))
@@ -184,12 +183,6 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiffAt_co
   exact contDiffAt_const.add ((hof.contDiffAt.comp z hS).mul
     (((hof.contDiffAt.comp z hΘ).mul contDiffAt_const).cexp))
 
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.one_le_p₁ : 1 ≤ σ.p₁ := le_trans (by norm_num) σ.two_le_p₁
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.one_le_p₂ : 1 ≤ σ.p₂ := le_trans (by norm_num) σ.two_le_p₂
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.one_le_p₃ : 1 ≤ σ.p₃ := le_trans (by norm_num) σ.two_le_p₃
-
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.hasDerivAt_comp_ray {Θ : ℂ → ℝ} {z N : ℂ} (hΘ : DifferentiableAt ℝ Θ z) :
     HasDerivAt (fun t : ℝ => Θ (z + t * N)) (fderiv ℝ Θ z N) 0 := by
   have hl : HasDerivAt (fun t : ℝ => z + (t : ℂ) * N) N 0 := by
@@ -198,11 +191,6 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.hasDerivAt_co
     rw [ofReal_zero, zero_mul, add_zero]
     exact hΘ.hasFDerivAt
   exact hF'.comp_hasDerivAt 0 hl
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.cross_mul_I (N : ℂ) : N.re * (N * I).im - (N * I).re * N.im = ‖N‖ ^ 2 := by
-  rw [← Complex.normSq_eq_norm_sq, normSq_apply]
-  simp only [mul_im, mul_re, I_re, I_im]
-  ring
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.hasDerivAt_lensSwitch_circOne (β β' : ℝ) (z : ℂ) :
     HasDerivAt (fun t => σ.lensSwitch β β' (circ σ.vertexOne z t))
@@ -298,23 +286,9 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.det_fderiv_co
     (Θ := σ.angleCornerOne a b β β') (N := z - σ.vertexOne) hSd hρ hΘd
     (hasDerivAt_circ σ.vertexOne z) (circ_zero _ _) hργ hΘγ (HasDerivAt.norm_ray z σ.vertexOne)
     (Geometry.Euclidean.EuclidShape.hasDerivAt_comp_ray hΘd)
-  rw [Geometry.Euclidean.EuclidShape.cross_mul_I] at key
+  rw [Complex.cross_mul_I] at key
   have hS0 := innerRadial_pos (p := σ.p₁) (a := a) (b := b) σ.radOne_lt_one hd
   exact Real.pos_of_mul_eq_pos (by positivity) key (by positivity)
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.conj_polar (c S Θ : ℝ) :
-    conj ((c : ℂ) + (S : ℂ) * exp ((Θ : ℂ) * I)) =
-      (c : ℂ) + (S : ℂ) * exp (((-Θ : ℝ) : ℂ) * I) := by
-  rw [map_add, map_mul, Complex.conj_ofReal, Complex.conj_ofReal, ← Complex.exp_conj]
-  congr 3
-  simp only [map_mul, Complex.conj_ofReal, Complex.conj_I]
-  push_cast
-  ring
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.exp_two_pi_sub (Θ : ℝ) :
-    exp (((2 * Real.pi - Θ : ℝ) : ℂ) * I) = exp (((-Θ : ℝ) : ℂ) * I) := by
-  rw [show ((2 * Real.pi - Θ : ℝ) : ℂ) * I = ((-Θ : ℝ) : ℂ) * I + 2 * Real.pi * I by
-    push_cast; ring, Complex.exp_add, Complex.exp_two_pi_mul_I, mul_one]
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.polar_pow {w : ℂ} (h : 0 < ‖w‖ + w.re) (p : ℕ) :
     w ^ p = ((‖w‖ ^ p : ℝ) : ℂ) * exp ((((p : ℝ) * discAngle w : ℝ) : ℂ) * I) := by
@@ -367,7 +341,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.cornerOne_ref
       ring
     · rw [h1, h2]
       ring
-  rw [Geometry.Euclidean.EuclidShape.cornerOne, Geometry.Euclidean.EuclidShape.cornerOne, hn, hΘ, Geometry.Euclidean.EuclidShape.conj_polar]
+  rw [Geometry.Euclidean.EuclidShape.cornerOne, Geometry.Euclidean.EuclidShape.cornerOne, hn, hΘ, Complex.conj_polar]
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.cornerOne_refl_two (a b β β' : ℝ) {z : ℂ} (hψ : 0 < ‖σ.rotOne z‖ + (σ.rotOne z).re)
     (h1 : -Real.pi < 2 * σ.θ₁ - σ.psiOne z) (h2 : 2 * σ.θ₁ - σ.psiOne z < Real.pi)
@@ -385,7 +359,9 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.cornerOne_ref
       linear_combination 2 * hp
     · rw [h3, h4]
       linear_combination 2 * (1 - timeCutoff a b ‖z - σ.vertexOne‖) * hp
-  rw [Geometry.Euclidean.EuclidShape.cornerOne, Geometry.Euclidean.EuclidShape.cornerOne, hn, hΘ, Geometry.Euclidean.EuclidShape.exp_two_pi_sub, Geometry.Euclidean.EuclidShape.conj_polar]
+  rw [Geometry.Euclidean.EuclidShape.cornerOne, Geometry.Euclidean.EuclidShape.cornerOne, hn, hΘ, Complex.conj_polar]
+  simp only [Complex.ofReal_sub, Complex.ofReal_mul, Complex.ofReal_ofNat, Complex.ofReal_neg, sub_mul, neg_mul,
+    Complex.exp_periodic.sub_eq']
 
 def _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.angleCornerTwo (a b β β' : ℝ) (z : ℂ) : ℝ :=
   (1 - timeCutoff a b ‖z - σ.vertexTwo‖) * (σ.p₂ * σ.psiTwo z) +
@@ -398,10 +374,6 @@ def _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.cornerTwo (a b β
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.modTwo_eq (z : ℂ) : σ.modTwo z = 3 / 2 + Geometry.Euclidean.EuclidShape.profileSlope * (‖z - σ.vertexTwo‖ - σ.radTwo) :=
   rfl
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiffAt_dist_vertexTwo {z : ℂ} (h : z ≠ σ.vertexTwo) :
-    ContDiffAt ℝ ∞ (fun u => ‖u - σ.vertexTwo‖) z :=
-  (contDiffAt_id.sub contDiffAt_const).norm ℝ (sub_ne_zero.2 h)
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiff_innerRadial (p : ℕ) (a b r₀ : ℝ) : ContDiff ℝ ∞ (innerRadial p a b r₀) := by
   unfold innerRadial
@@ -523,7 +495,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.det_fderiv_co
     (Θ := σ.angleCornerTwo a b β β') (N := z - σ.vertexTwo) hSd hρ hΘd
     (hasDerivAt_circ σ.vertexTwo z) (circ_zero _ _) hργ hΘγ (HasDerivAt.norm_ray z σ.vertexTwo)
     (Geometry.Euclidean.EuclidShape.hasDerivAt_comp_ray hΘd)
-  rw [Geometry.Euclidean.EuclidShape.cross_mul_I] at key
+  rw [Complex.cross_mul_I] at key
   have hS0 := innerRadial_pos (p := σ.p₂) (a := a) (b := b) σ.radTwo_lt_one hd
   exact Real.pos_of_mul_eq_pos (by positivity) key (by positivity)
 
@@ -571,7 +543,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.cornerTwo_ref
       ring
     · rw [h1, h2]
       ring
-  rw [Geometry.Euclidean.EuclidShape.cornerTwo, Geometry.Euclidean.EuclidShape.cornerTwo, hn, hΘ, Geometry.Euclidean.EuclidShape.conj_polar]
+  rw [Geometry.Euclidean.EuclidShape.cornerTwo, Geometry.Euclidean.EuclidShape.cornerTwo, hn, hΘ, Complex.conj_polar]
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.cornerTwo_refl_zero (a b β β' : ℝ) {z : ℂ} (hψ : 0 < ‖σ.rotTwo z‖ + (σ.rotTwo z).re)
     (h1 : -Real.pi < 2 * σ.θ₂ - σ.psiTwo z) (h2 : 2 * σ.θ₂ - σ.psiTwo z < Real.pi)
@@ -589,7 +561,9 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.cornerTwo_ref
       linear_combination 2 * hp
     · rw [h3, h4]
       linear_combination 2 * (1 - timeCutoff a b ‖z - σ.vertexTwo‖) * hp
-  rw [Geometry.Euclidean.EuclidShape.cornerTwo, Geometry.Euclidean.EuclidShape.cornerTwo, hn, hΘ, Geometry.Euclidean.EuclidShape.exp_two_pi_sub, Geometry.Euclidean.EuclidShape.conj_polar]
+  rw [Geometry.Euclidean.EuclidShape.cornerTwo, Geometry.Euclidean.EuclidShape.cornerTwo, hn, hΘ, Complex.conj_polar]
+  simp only [Complex.ofReal_sub, Complex.ofReal_mul, Complex.ofReal_ofNat, Complex.ofReal_neg, sub_mul, neg_mul,
+    Complex.exp_periodic.sub_eq']
 
 def _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.blendThree (w δ : ℝ) (z : ℂ) : ℝ :=
   w * (2 * discAngle z / σ.θ₃ - 1) + w / δ * (σ.canon 1 z - σ.canon 0 z)
@@ -785,7 +759,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.det_fderiv_co
     (S := outerRadial σ.p₃ a b σ.radThree) (ρ := fun u : ℂ => ‖u‖)
     (Θ := σ.angleCornerThree a b w δ) (N := z) hSd hρ hΘd hγ (circ_zero _ _) hργ hΘγ hρN
     (Geometry.Euclidean.EuclidShape.hasDerivAt_comp_ray hΘd)
-  rw [Geometry.Euclidean.EuclidShape.cross_mul_I] at key
+  rw [Complex.cross_mul_I] at key
   have hS0 := outerRadial_pos (p := σ.p₃) hab hb σ.radThree_pos.le hd.le hz1.2.2
   have hpos : 0 < outerRadial σ.p₃ a b σ.radThree ‖z‖ * S' * D * ‖z‖ := by
     have := mul_pos_of_neg_of_neg hS' hD
@@ -846,7 +820,9 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.cornerThree_r
       ring
     · rw [h1, h2]
       ring
-  rw [Geometry.Euclidean.EuclidShape.cornerThree, Geometry.Euclidean.EuclidShape.cornerThree, hn, hΘ, Geometry.Euclidean.EuclidShape.exp_two_pi_sub, Geometry.Euclidean.EuclidShape.conj_polar]
+  rw [Geometry.Euclidean.EuclidShape.cornerThree, Geometry.Euclidean.EuclidShape.cornerThree, hn, hΘ, Complex.conj_polar]
+  simp only [Complex.ofReal_sub, Complex.ofReal_mul, Complex.ofReal_ofNat, Complex.ofReal_neg, sub_mul, neg_mul,
+    Complex.exp_periodic.sub_eq']
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.cornerThree_refl_one (a b w δ : ℝ) {z : ℂ} (hψ : 0 < ‖z‖ + z.re)
     (h1 : -Real.pi < 2 * σ.θ₃ - discAngle z) (h2 : 2 * σ.θ₃ - discAngle z < Real.pi)
@@ -864,7 +840,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.cornerThree_r
       linear_combination (-2) * hp
     · rw [h3, h4]
       linear_combination (-2) * (1 - timeCutoff a b ‖z‖) * hp
-  rw [Geometry.Euclidean.EuclidShape.cornerThree, Geometry.Euclidean.EuclidShape.cornerThree, hn, hΘ, Geometry.Euclidean.EuclidShape.conj_polar]
+  rw [Geometry.Euclidean.EuclidShape.cornerThree, Geometry.Euclidean.EuclidShape.cornerThree, hn, hΘ, Complex.conj_polar]
 
 end DifferentialGeometry.Geometry.Euclidean.EuclidShape
 

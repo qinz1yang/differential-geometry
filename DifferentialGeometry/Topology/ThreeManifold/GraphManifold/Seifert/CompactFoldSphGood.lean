@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphWalls
 public import DifferentialGeometry.Analysis.Complex.Continuity
 public import DifferentialGeometry.Analysis.Complex.Polar
+public import DifferentialGeometry.Analysis.Complex.NormSq
+public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
 
 @[expose] public section
 
@@ -44,7 +46,7 @@ theorem det_polar_sph_bridge {c τ : ℝ} {a z : ℂ} {Θ : ℂ → ℝ} {g : �
     exact hne this.symm
   have hcross : 0 < (sphRayDir a z).re * (sphRayDir a z * I).im -
       (sphRayDir a z * I).re * (sphRayDir a z).im := by
-    rw [Geometry.Euclidean.EuclidShape.cross_mul_I]
+    rw [Complex.cross_mul_I]
     exact pow_pos (norm_pos_iff.mpr hN) 2
   have hm := norm_pos_iff.2 hne
   have hκ : (0 : ℝ) < compactProfileSlope := by unfold compactProfileSlope; norm_num

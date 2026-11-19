@@ -110,10 +110,6 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.core_consts :
 
 def _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.coreOut : Set ℂ := {z | z ∈ σ.triangle ∧ z ≠ 0 ∧ σ.coreRadius < ‖z - σ.incenter‖}
 
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.norm_lineMap_sub (c z : ℂ) {s : ℝ} (hs : 0 ≤ s) :
-    ‖c + (s : ℂ) * (z - c) - c‖ = s * ‖z - c‖ := by
-  rw [add_sub_cancel_left, norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hs]
-
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.isPreconnected_coreOut : IsPreconnected σ.coreOut := by
   obtain ⟨hδ, hδr, hrρ⟩ := σ.core_consts
   set c := σ.incenter with hc
