@@ -1349,7 +1349,6 @@ theorem CurrentOn.IsIntegerMultiplicity.tendsto_contDiff_pushforward_eq_lipschit
   refine ⟨S, hSpush, hSint, ?_⟩
   obtain ⟨M', θ', ξ', L', hM', hX', hL', hS⟩ := hSpush
   intro gj Λ' hgj hgjL hgjg ω
-  
   obtain ⟨hMM', hθξ⟩ := IsRectifiableTriple.unique_on_open P k univ univ isOpen_univ subset_rfl
     M M' θ θ' ξ ξ' hM hM' fun ω _ => (hX ω).symm.trans (hX' ω)
   have hrestr : (μHE[k] : Measure (EuclideanSpace ℝ (Fin P))).restrict M =
@@ -1358,7 +1357,6 @@ theorem CurrentOn.IsIntegerMultiplicity.tendsto_contDiff_pushforward_eq_lipschit
     simpa only [inter_univ] using hMM'
   have hθξM : ∀ᵐ x ∂((μHE[k] : Measure (EuclideanSpace ℝ (Fin P))).restrict M), θ x = θ' x ∧ ξ x = ξ' x := by
     simpa only [inter_univ] using hθξ
-  
   have hL : ∀ᵐ x ∂((μHE[k] : Measure (EuclideanSpace ℝ (Fin P))).restrict M), ∀ Tx : Submodule ℝ (EuclideanSpace ℝ (Fin P)),
       HasWeightedApproximateTangentSpaceAt k M θ x Tx →
         ∀ v ∈ Tx, HasDerivAt (fun t : ℝ => g (x + t • v)) (L' x v) 0 := by
@@ -1367,7 +1365,6 @@ theorem CurrentOn.IsIntegerMultiplicity.tendsto_contDiff_pushforward_eq_lipschit
     filter_upwards [hL'M, hθξM] with x hx hxθξ Tx hTx
     exact hx Tx (DifferentialGeometry.Analysis.GeometricMeasure.Currents.hasWeightedApproximateTangentSpaceAt_congr_on_open P k M M' θ θ' x univ isOpen_univ
       (mem_univ x) hMM' (hθξ.mono fun y hy => hy.1) hxθξ.1 Tx hTx)
-  
   have hint : ∀ K : Set (EuclideanSpace ℝ (Fin Q)), IsCompact K →
       IntegrableOn θ (M ∩ g ⁻¹' K) (μHE[k] : Measure (EuclideanSpace ℝ (Fin P))) := by
     intro K hK
