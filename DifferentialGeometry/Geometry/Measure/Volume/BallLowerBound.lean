@@ -20,15 +20,15 @@ variable {n : ℕ} [NeZero n]
 
 local notation "𝔼" => EuclideanSpace ℝ (Fin n)
 
-local instance : MeasurableSpace 𝔼 := borel 𝔼
+attribute [local instance 2000] borel
 local instance : BorelSpace 𝔼 := ⟨rfl⟩
 
-local instance : RiemannianBundle (fun x : 𝔼 => TangentSpace 𝓘(ℝ, 𝔼) x) :=
+@[reducible] private local instance : RiemannianBundle (fun x : 𝔼 => TangentSpace 𝓘(ℝ, 𝔼) x) :=
   ⟨(euclideanMetric : SmoothRiemannianMetric 𝓘(ℝ, 𝔼) 𝔼).toRiemannianMetric⟩
-local instance (x : 𝔼) : NormedAddCommGroup (TangentSpace 𝓘(ℝ, 𝔼) x) :=
+@[reducible] private local instance (x : 𝔼) : NormedAddCommGroup (TangentSpace 𝓘(ℝ, 𝔼) x) :=
   Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal
     (E := fun y : 𝔼 => TangentSpace 𝓘(ℝ, 𝔼) y) x
-local instance (x : 𝔼) : InnerProductSpace ℝ (TangentSpace 𝓘(ℝ, 𝔼) x) :=
+@[reducible] private local instance (x : 𝔼) : InnerProductSpace ℝ (TangentSpace 𝓘(ℝ, 𝔼) x) :=
   Bundle.instInnerProductSpaceReal (E := fun y : 𝔼 => TangentSpace 𝓘(ℝ, 𝔼) y) x
 
 omit [NeZero n] in

@@ -51,7 +51,7 @@ private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 local instance OpenSubtypeVolume.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-local instance OpenSubtypeVolume.instMeasurableSpaceSubtype_differentialGeometry (U : Opens M) : MeasurableSpace U := borel U
+attribute [local instance 2000] borel
 private local instance (U : Opens M) : BorelSpace U := ⟨rfl⟩
 
 private def volumeChartParam (p : M) : PartialDiffeomorph 𝓘(ℝ, E) I E M 1 where
