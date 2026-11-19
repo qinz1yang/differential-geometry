@@ -104,7 +104,7 @@ variable {M : Type*} [TopologicalSpace M]
 
 private local instance : MeasurableSpace (EuclideanSpace ℝ (Fin n)) := borel _
 private local instance : BorelSpace (EuclideanSpace ℝ (Fin n)) := ⟨rfl⟩
-local instance DirichletWeakFormChart.instMeasurableSpace_differentialGeometry : MeasurableSpace M := borel M
+attribute [local instance] borel
 private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "I_hs" => modelWithCornersEuclideanHalfSpace n
@@ -274,7 +274,7 @@ private theorem chartVossWeylLaplacian_chartPullback
   simp only [ContinuousLinearEquiv.coe_coe, ContinuousLinearEquiv.apply_symm_apply]
   rfl
 
-local instance DirichletWeakFormChart.instMeasurableSpaceEuclideanSpaceRealFinFinrank_differentialGeometry : MeasurableSpace EuStd :=
+private local instance : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
 theorem integral_mul_chartPullback_eq_integral_euclidean

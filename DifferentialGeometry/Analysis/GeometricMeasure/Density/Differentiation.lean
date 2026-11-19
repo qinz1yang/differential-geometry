@@ -24,7 +24,7 @@ variable {X : Type*} [MetricSpace X]
 
 section Borel
 
-local instance : MeasurableSpace X := borel X
+attribute [local instance] borel
 local instance : BorelSpace X := ⟨rfl⟩
 
 private theorem ae_outerRelativeUpperDensity_withDensity_le
