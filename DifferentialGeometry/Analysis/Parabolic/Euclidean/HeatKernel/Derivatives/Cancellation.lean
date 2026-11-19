@@ -195,7 +195,7 @@ theorem heatD2_half_bound {t : ℝ} (ht : 0 < t) (v w x : V) :
       mul_le_mul_of_nonneg_right (heatD2_bound ht v w x) (Real.sqrt_nonneg _)
     _ = ‖v‖ * ‖w‖ * (Real.sqrt ‖x‖ * heatD2Maj t x) := by ring
 
-theorem integral_halfD2 {t : ℝ} (ht : 0 < t) (v w : V) :
+theorem integral_secondDerivative_sqrt_le {t : ℝ} (ht : 0 < t) (v w : V) :
     (∫ x : V, ‖heatD2 t v w x‖ * Real.sqrt ‖x‖) ≤
       ‖v‖ * ‖w‖ * heatScaleThreeQuartersInv t * heatC2Half V := by
   have hmajor : Integrable
@@ -356,7 +356,7 @@ theorem heatD2Cancel_norm {t : ℝ} (ht : 0 < t) {K : ℝ≥0}
           rw [Real.sqrt_eq_rpow]
           norm_num
           ring
-        _ ≤ ‖v‖ * ‖w‖ * heatScaleThreeQuartersInv t * heatC2Half V := integral_halfD2 ht v w
+        _ ≤ ‖v‖ * ‖w‖ * heatScaleThreeQuartersInv t * heatC2Half V := integral_secondDerivative_sqrt_le ht v w
     _ = ‖v‖ * ‖w‖ * (K : ℝ) * heatScaleThreeQuartersInv t * heatC2Half V := by
       ring
 

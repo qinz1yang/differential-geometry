@@ -104,24 +104,6 @@ theorem iteratedCovGrad_toSobolev_embedding_Cm
           unfold iteratedCovGradSobolevNorm
           exact norm_nonneg _
 
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
-omit [BoundarylessManifold I M] in
-theorem iteratedCovGrad_toSobolev_embedding_C2
-    (g : SmoothRiemannianMetric I M) (k : ℕ)
-    (h_super : 2 * k > Module.finrank ℝ E + 4) :
-    ∃ C : ℝ, 0 < C ∧
-      ∀ (T : SmoothCcTensor g 0 2) (x : M),
-        (∑ j ∈ Finset.range 3,
-            (letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 (2 + j) I b) :=
-              Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g 0 (2 + j)
-            ‖(iteratedCovGrad g 0 2 j T).toSection x‖)) ≤
-          C * ∑ j ∈ Finset.range 3,
-            iteratedCovGradSobolevNorm g 0 2 k j T := by
-  have h_super' : 2 * k > Module.finrank ℝ E + 2 * 2 := by omega
-  simpa using
-    iteratedCovGrad_toSobolev_embedding_Cm (I := I) (M := M) g 0 2 k 2 h_super'
-
 end InnerProductSpaceModel
 
 end DifferentialGeometry.Analysis.Sobolev
