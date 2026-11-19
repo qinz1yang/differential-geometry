@@ -1,15 +1,265 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedVolumeConvergence
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedVolumeLowerBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticShrinkerNormalizationReduction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientRescaledVolume
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticShrinkerBlowdown
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalPoleCenters
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Asymptotic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Scaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.UpperBound
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ShrinkerMass
 
 @[expose] public section
 
-set_option autoImplicit false
 noncomputable section
+
+section
+
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open Filter Set MeasureTheory
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Integral.Measure
+open CanonicalNeighborhood
+open scoped ContDiff ENNReal _root_.Topology
+open DifferentialGeometry.Geometry.Metric.RicciSoliton
+universe u uE uH
+variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+variable {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+variable (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+local instance AncientReducedVolumeLowerBound.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
+local instance instChartedSpaceAncientReducedVolumeLowerBound : ChartedSpace H F.M := F.charted
+local instance instIsManifoldAncientReducedVolumeLowerBound : IsManifold I ∞ F.M := F.smooth
+local instance AncientReducedVolumeLowerBound.instT2SpaceM : T2Space F.M := F.t2
+local instance AncientReducedVolumeLowerBound.instSigmaCompactSpaceM : SigmaCompactSpace F.M := F.sigmaCompact
+private local instance : MeasurableSpace F.M := borel F.M
+private local instance : BorelSpace F.M := ⟨rfl⟩
+
+private theorem exists_pos_le_ancient_reducedVolume
+    {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) :
+    ∃ v : ℝ, 0 < v ∧ ∀ (p : F.M) (tau : ℝ), 0 < tau →
+      ENNReal.ofReal v ≤ intrinsicReducedVolume F.S 0 p tau := by
+  let A : ℝ := (Module.finrank ℝ E : ℝ) / 2
+  let L : ℝ := (Real.sqrt A + Real.sqrt 3 / 2) ^ 2
+  let K : ℝ := 1 + (Module.finrank ℝ E : ℝ) ^ 2 * (3 * L)
+  have hK : 0 < K := by dsimp only [K, L]; positivity
+  let r : ℝ := min 1 (1 / Real.sqrt K)
+  have hr : 0 < r := lt_min zero_lt_one (one_div_pos.mpr (Real.sqrt_pos.mpr hK))
+  have hr1 : r ≤ 1 := min_le_left _ _
+  have hrK : r ^ 2 * ((Module.finrank ℝ E : ℝ) ^ 2 * (3 * L)) ≤ 1 := by
+    have hm : r * Real.sqrt K ≤ 1 :=
+      (le_div_iff₀ (Real.sqrt_pos.mpr hK)).mp (min_le_right _ _)
+    have hs := (sq_le_sq₀ (mul_nonneg hr.le (Real.sqrt_nonneg K)) zero_le_one).2 hm
+    rw [mul_pow, Real.sq_sqrt hK.le, one_pow] at hs
+    have hB : (Module.finrank ℝ E : ℝ) ^ 2 * (3 * L) ≤ K := by dsimp only [K]; linarith
+    exact (mul_le_mul_of_nonneg_left hB (sq_nonneg r)).trans hs
+  let c : ℝ := Real.exp (-L - ((Module.finrank ℝ E : ℝ) / 2) * Real.log (4 * Real.pi))
+  have hc : 0 < c := Real.exp_pos _
+  refine ⟨kappa * r ^ Module.finrank ℝ E * c, by positivity [hF.kappa_pos], ?_⟩
+  intro p tau htau
+  obtain ⟨q, hq⟩ := exists_redLength_le_half_finrank_of_ancient F hF p htau
+  let g := scaleMetric tau⁻¹ (inv_pos.mpr htau) (F.S.base.metric (-tau))
+  let B : Set F.M := {y | riemannianEDistOf g q y < ENNReal.ofReal r}
+  let mu := riemannianVolumeMeasure (I := I) (M := F.M) g
+  have hB : MeasurableSet B :=
+    (isOpen_lt (DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist g q)
+      continuous_const).measurableSet
+  have hvol : ENNReal.ofReal kappa * ENNReal.ofReal r ^ Module.finrank ℝ E ≤ mu B := by
+    apply volume_lower_bound_of_rescaled_distance_le F hF p q q htau (D := 0) le_rfl hq
+    · simp only [riemannianEDistOf_self, ENNReal.ofReal_zero, le_refl]
+    · exact hr
+    · exact hr1
+    · simpa only [zero_add, mul_one] using hrK
+  have hlength : ∀ y ∈ B, redLength F.S 0 p y tau ≤ L := by
+    intro y hy
+    have hd : riemannianEDistOf g q y ≤ ENNReal.ofReal 1 :=
+      hy.le.trans (ENNReal.ofReal_le_ofReal hr1)
+    simpa only [mul_one] using redLength_le_of_rescaled_distance_le F hF p q y htau
+      zero_le_one hq hd
+  have hmass : mu B * ENNReal.ofReal c ≤ normalizedShrinkerMass g (fun y => redLength F.S 0 p y tau) := by
+    calc
+      _ = ∫⁻ _ in B, ENNReal.ofReal c ∂mu := by rw [setLIntegral_const, mul_comm]
+      _ ≤ ∫⁻ y in B, ENNReal.ofReal (Real.exp (-redLength F.S 0 p y tau -
+          ((Module.finrank ℝ E : ℝ) / 2) * Real.log (4 * Real.pi))) ∂mu := by
+        apply lintegral_mono_ae
+        apply ae_restrict_of_forall_mem hB
+        intro y hy
+        apply ENNReal.ofReal_le_ofReal
+        apply Real.exp_le_exp.mpr
+        have hl := hlength y hy
+        linarith
+      _ ≤ normalizedShrinkerMass g (fun y => redLength F.S 0 p y tau) :=
+        lintegral_mono' Measure.restrict_le_self le_rfl
+  have hscale : intrinsicReducedVolume F.S 0 p tau =
+      normalizedShrinkerMass g (fun y => redLength F.S 0 p y tau) := by
+    simpa only [zero_sub] using intrinsicReducedVolume_eq_normalizedShrinkerMass F.S 0 p htau
+  rw [hscale]
+  calc
+    ENNReal.ofReal (kappa * r ^ Module.finrank ℝ E * c) =
+        (ENNReal.ofReal kappa * ENNReal.ofReal r ^ Module.finrank ℝ E) * ENNReal.ofReal c := by
+      rw [ENNReal.ofReal_mul (mul_nonneg hF.kappa_pos.le (pow_nonneg hr.le _)),
+        ENNReal.ofReal_mul hF.kappa_pos.le, ENNReal.ofReal_pow hr.le]
+    _ ≤ mu B * ENNReal.ofReal c := mul_le_mul_of_nonneg_right hvol (by positivity)
+    _ ≤ _ := hmass
+
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+end
+
+section
+
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+open _root_.Bundle Filter Set
+open DifferentialGeometry.Geometry
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.CheegerGromovCompactness
+open CanonicalNeighborhood
+open scoped _root_.Manifold ContDiff _root_.Topology
+open DifferentialGeometry.Geometry.Metric.RicciSoliton
+
+universe u uE uH
+
+variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [CompleteSpace E]
+  {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+
+local instance reductionSourceTopology : TopologicalSpace F.M := F.topology
+local instance reductionSourceCharted : ChartedSpace H F.M := F.charted
+local instance reductionSourceSmooth : IsManifold I ∞ F.M := F.smooth
+local instance reductionSourceT2 : T2Space F.M := F.t2
+local instance reductionSourceSigma : SigmaCompactSpace F.M := F.sigmaCompact
+
+private theorem ancientReducedVolume_rmNormSq_eq_zero_of_finrank_le_one
+    (hE : Module.finrank ℝ E ≤ 1) (t : ℝ) (x : F.M) :
+    F.rmNormSq t x = 0 := by
+  have hzero : F.S.base.rm04 t x = 0 := by
+    simpa only [SolutionFamily.rm04, metricRm04_apply] using
+      metricRm04At_eq_zero_of_finrank_le_one (I := I) (M := F.M) (F.S.base.metric t) hE x
+  rw [PointedFlowData.rmNormSq, hzero]
+  simp only [SolutionOn.family_metric]
+  simp [Tensor0SBundle.normSq0S, Tensor0SBundle.inner0S,
+    Tensor0SBundle.MetricFiberData.inner]
+
+private theorem not_isAncientKappaSolution_of_finrank_le_one
+    {kappa : ℝ} (hE : Module.finrank ℝ E ≤ 1) :
+    ¬ IsAncientKappaSolution kappa F := by
+  intro hF
+  obtain ⟨t, _ht, x, hx⟩ := hF.notFlat
+  exact hx (ancientReducedVolume_rmNormSq_eq_zero_of_finrank_le_one F hE t x)
+
+theorem two_le_finrank_of_isAncientKappaSolution
+    {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) :
+    2 ≤ Module.finrank ℝ E := by
+  by_contra h
+  exact not_isAncientKappaSolution_of_finrank_le_one F (by omega) hF
+
+theorem neZero_finrank_of_isAncientKappaSolution
+    {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) :
+    NeZero (Module.finrank ℝ E) :=
+  ⟨by have h := two_le_finrank_of_isAncientKappaSolution F hF; omega⟩
+
+private theorem ancient_reducedVolume_antitone_of_finrank_le_one
+    {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
+    (hE : Module.finrank ℝ E ≤ 1) (p : F.M) :
+    AntitoneOn (intrinsicReducedVolume F.S 0 p) (Ioi 0) :=
+  (not_isAncientKappaSolution_of_finrank_le_one F hE hF).elim
+
+omit [I.Boundaryless] in
+private theorem ancient_reducedVolume_antitone_of_terminalLimits
+    (p : F.M)
+    (hregular : ∀ T : ℝ, T < 0 →
+      AntitoneOn (intrinsicReducedVolume F.S T p) (Ioi 0))
+    (hlower : ∀ tau ∈ Ioi 0,
+      intrinsicReducedVolume F.S 0 p tau ≤
+        liminf (fun T : ℝ => intrinsicReducedVolume F.S T p tau) (𝓝[<] (0 : ℝ)))
+    (hupper : ∀ tau ∈ Ioi 0,
+      limsup (fun T : ℝ => intrinsicReducedVolume F.S T p tau) (𝓝[<] (0 : ℝ)) ≤
+        intrinsicReducedVolume F.S 0 p tau) :
+    AntitoneOn (intrinsicReducedVolume F.S 0 p) (Ioi 0) := by
+  intro tau1 h1 tau2 h2 h12
+  have hcompare : ∀ᶠ T in 𝓝[<] (0 : ℝ),
+      intrinsicReducedVolume F.S T p tau2 ≤ intrinsicReducedVolume F.S T p tau1 := by
+    filter_upwards [self_mem_nhdsWithin] with T hT
+    exact (hregular T hT) h1 h2 h12
+  have hliminf := Filter.liminf_le_liminf hcompare
+  have hlimsup := Filter.liminf_le_limsup (f := 𝓝[<] (0 : ℝ))
+    (u := fun T : ℝ => intrinsicReducedVolume F.S T p tau1)
+  exact (hlower tau2 h2).trans (hliminf.trans (hlimsup.trans (hupper tau1 h1)))
+
+section NormalizedShrinker
+
+variable [NeZero (Module.finrank ℝ E)]
+
+private theorem exists_samePole_normalized_asymptotic_shrinker_of_limit_shrinker
+    {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (p : F.M)
+    (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M)
+    (hcost : ∀ i, lCost F.S 0 p (q i) (tau i) / (2 * Real.sqrt (tau i)) ≤
+      (Module.finrank ℝ E : ℝ) / 2)
+    (hcompact : backwardSliceApproximateMetricCompactness F hF tau htau q)
+    (hlimit : ∀ (phi : ℕ → ℕ) (L : PointedRiemannianManifold.{u, uE, uH} (I := I)),
+      StrictMono phi →
+      ∀ (Phi : PointedRiemannianConvergenceMaps (I := I)
+        (backwardSliceSequence F tau htau q) L phi)
+        (C : MetricConvergenceData (I := I) Phi),
+      (∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData (I := I) Phi k) →
+      MetricComplete (I := I) L →
+      (let _ : TopologicalSpace L.M := L.topology
+       let _ : ChartedSpace H L.M := L.charted
+       let _ : IsManifold I ∞ L.M := L.smooth
+       let _ : T2Space L.M := L.t2
+       let _ : SigmaCompactSpace L.M := L.sigmaCompact
+       ConnectedSpace L.M →
+       (∃ x : L.M, metricScalarAt L.metric x ≠ 0) ∧
+       (∀ x : L.M, ∀ (n : ℕ) (c : Fin n → ℝ)
+           (v w : Fin n → TangentSpace I x),
+         0 ≤ ∑ i, ∑ j,
+           c i * c j * metricRm04StandardAt L.metric x (v i) (w i) (w j) (v j)) ∧
+       ∃ f : C^∞⟮I, L.M; ℝ⟯,
+         gradientRicciSoliton L.metric f 1 ∧
+         IsHamiltonNormalizedPotential L.metric f ∧
+         Tendsto (fun i => intrinsicReducedVolume F.S 0 p (tau (phi i)))
+           atTop (𝓝 (normalizedShrinkerMass L.metric f)))) :
+    ∃ (q : ℕ → F.M) (L : PointedRiemannianManifold.{u, uE, uH} (I := I)) (phi : ℕ → ℕ),
+      StrictMono phi ∧
+      (∀ i, lCost F.S 0 p (q i) (tau i) / (2 * Real.sqrt (tau i)) ≤
+        (Module.finrank ℝ E : ℝ) / 2) ∧
+      ∃ (Phi : PointedRiemannianConvergenceMaps (I := I)
+            (backwardSliceSequence F tau htau q) L phi)
+        (C : MetricConvergenceData (I := I) Phi),
+        (∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Phi k) ∧
+        MetricComplete (I := I) L ∧
+        (let _ : TopologicalSpace L.M := L.topology
+         let _ : ChartedSpace H L.M := L.charted
+         let _ : IsManifold I ∞ L.M := L.smooth
+         let _ : T2Space L.M := L.t2
+         let _ : SigmaCompactSpace L.M := L.sigmaCompact
+         ConnectedSpace L.M ∧
+         (∃ x : L.M, metricScalarAt L.metric x ≠ 0) ∧
+         (∀ x : L.M, ∀ (n : ℕ) (c : Fin n → ℝ)
+             (v w : Fin n → TangentSpace I x),
+           0 ≤ ∑ i, ∑ j,
+             c i * c j * metricRm04StandardAt L.metric x (v i) (w i) (w j) (v j)) ∧
+         ∃ f : C^∞⟮I, L.M; ℝ⟯,
+           gradientRicciSoliton L.metric f 1 ∧
+           IsHamiltonNormalizedPotential L.metric f ∧
+           Tendsto (fun i => intrinsicReducedVolume F.S 0 p (tau (phi i)))
+             atTop (𝓝 (normalizedShrinkerMass L.metric f))) := by
+  obtain ⟨L, phi, hphi, Phi, C, hdomain, hreference, hcomplete, hconnected⟩ :=
+    exists_backward_slice_pointed_limit F hF tau htau q hcompact
+  obtain ⟨hnonflat, hnco, hlimit⟩ := hlimit phi L hphi Phi C hdomain hcomplete hconnected
+  exact ⟨q, L, phi, hphi, hcost, Phi, C, hdomain, hcomplete,
+    hconnected, hnonflat, hnco, hlimit⟩
+
+end NormalizedShrinker
+
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+end
+
+section
+
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open Filter Set
 open DifferentialGeometry.Geometry.Curvature
@@ -71,7 +321,7 @@ theorem ancient_asymptoticReducedVolume_le_one
   (asymptoticReducedVolume_le_redVolume F.S 0 p one_pos).trans
     (ancient_reducedVolume_le_one F hF le_rfl p one_pos)
 
-theorem ancient_asymptoticReducedVolume_pos
+private theorem ancient_asymptoticReducedVolume_pos
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (p : F.M) :
     0 < asymptoticReducedVolume F.S 0 p := by
   obtain ⟨v, hv, hbound⟩ := exists_pos_le_ancient_reducedVolume F hF
@@ -79,3 +329,5 @@ theorem ancient_asymptoticReducedVolume_pos
     (le_iInf fun tau : Set.Ioi (0 : ℝ) => hbound p tau tau.property)
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+end
