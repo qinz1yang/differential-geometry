@@ -101,7 +101,7 @@ end DifferentialGeometry.Geometry.Metric
 namespace DifferentialGeometry.Geometry.Metric
 
 theorem dist_eq_iInf_of_covering_cylinder {X Z Y : Type*} [MetricSpace X]
-    {l : ℝ} (_hl : 0 < l) (dZ : Z → Z → ℝ) (dY : Y → Y → ℝ)
+    {l : ℝ} (dZ : Z → Z → ℝ) (dY : Y → Y → ℝ)
     (fst : X → Z) (snd : X → ℝ) (mk : Z → ℝ → X) (cover : X → Y)
     (hmk_fst : ∀ z t, fst (mk z t) = z)
     (hmk_snd : ∀ z t, snd (mk z t) = t)

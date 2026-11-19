@@ -45,7 +45,6 @@ theorem exists_member_eq_of_isConnected_of_finite_closed_partition
     {X : Type*} [TopologicalSpace X] {C : Set (Set X)}
     (hC : C.Finite) (hclosed : ∀ T ∈ C, IsClosed T)
     (hdis : C.PairwiseDisjoint id)
-    (_harc : ∀ T ∈ C, Nonempty (Icc (0 : ℝ) 1 ≃ₜ T))
     {A W : Set X} {p q : X} (hA : IsConnected A)
     (hcover : A ⊆ ⋃₀ C) (hW : A ∩ W = {p, q}) (hpq : p ≠ q)
     (hmarks : ∀ T ∈ C, ∃ e : Icc (0 : ℝ) 1 ≃ₜ T,

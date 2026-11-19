@@ -43,7 +43,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 variable (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (hEnorm : IsMetricNorm g)
 
 theorem exists_compactly_supported_isotopy_of_ck_close_in_open [ConnectedSpace M] (A : CkAtlas 𝓘(ℝ, E) M)
-    {D D1 D2 V : Set M} (_hD : IsCompact D) (hD1 : IsCompact D1) (hD2 : IsCompact D2)
+    {D D1 D2 V : Set M} (hD1 : IsCompact D1) (hD2 : IsCompact D2)
     (hDD1 : D ⊆ D1) (hD12 : D1 ⊆ interior D2) (hD2A : D2 ⊆ A.cover) (hV : IsOpen V)
     (hD2V : D2 ⊆ V) (k : ℕ) (hk : 1 ≤ k) :
     ∃ O : Set M, IsOpen O ∧ D2 ⊆ O ∧ O ⊆ V ∧ ∃ ρ : ℝ, 0 < ρ ∧
@@ -79,7 +79,7 @@ universe u
 
 theorem exists_compactly_supported_isotopy_of_ck_close_in_open_hyperbolic (Hm : FiniteVolumeHyperbolicModel.{u})
     (A : CkAtlas (𝓡 3) Hm.Carrier) {D D1 D2 V : Set Hm.Carrier}
-    (hD : IsCompact D) (hD1 : IsCompact D1) (hD2 : IsCompact D2)
+    (hD1 : IsCompact D1) (hD2 : IsCompact D2)
     (hDD1 : D ⊆ D1) (hD12 : D1 ⊆ interior D2) (hD2A : D2 ⊆ A.cover) (hV : IsOpen V)
     (hD2V : D2 ⊆ V) (k : ℕ) (hk : 1 ≤ k) :
     withS99% Hm as hE,
@@ -107,7 +107,6 @@ theorem exists_compactly_supported_isotopy_of_ck_close_in_open_hyperbolic (Hm : 
               Hm.metric.inner (Ψ μ 0 p) v v ≤ ε ^ 2) ∧
             (∀ μ ∈ Icc (0 : ℝ) 1, ∀ p : Hm.Carrier,
               riemannianEDistOf Hm.metric p (Ψ μ 0 p) ≤ ENNReal.ofReal ε) :=
-  have _ := hD
   withS99% Hm as hE,
     DifferentialGeometry.Geometry.Riemannian.Isotopy.exists_compactly_supported_isotopy_of_ck_close_in_open
       Hm.metric hE A hD1 hD2 hDD1 hD12 hD2A hV hD2V k hk

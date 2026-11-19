@@ -36,7 +36,6 @@ theorem hlift (H H' : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     (hbU : riemannianBallOf H.metric H.basepoint (2 * R + 2) ⊆ U)
     (hbU' : riemannianBallOf H'.metric H'.basepoint (8 * R + 8) ⊆ U')
     (hfU : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U)
-    (hfemb : IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x))
     (hφU' : ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ U')
     (hφemb : IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U' => φ x))
     (hbase : f H.basepoint = φ H'.basepoint)
@@ -56,12 +55,10 @@ theorem hlift (H H' : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
   have hB'U' : (B' : Set H'.Carrier) ⊆ U' := hbU'
   have hfB : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f B := hfU.mono hBU
   have hφB' : ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ B' := hφU'.mono hB'U'
-  have hinjfB : ∀ y ∈ B, Function.Injective (mfderiv (𝓡 3) (𝓡 3) f y) := fun y hy =>
-    Geometry.Metric.Pullback.injective_mfderiv_of_isSmoothEmbedding f U hfU hfemb y (hBU hy)
   have hinjφB' : ∀ y ∈ B', Function.Injective (mfderiv (𝓡 3) (𝓡 3) φ y) := fun y hy =>
     Geometry.Metric.Pullback.injective_mfderiv_of_isSmoothEmbedding φ U' hφU' hφemb y (hB'U' hy)
-  have spf := speed_comparison H gN f B hfB hinjfB hck
-  have spφ := speed_comparison H' gN φ B' hφB' hinjφB' hck'
+  have spf := speed_comparison H gN f B hck
+  have spφ := speed_comparison H' gN φ B' hck'
   set F : B' → N := fun z => φ z with hFdef
   have hFsm : ContMDiff (𝓡 3) (𝓡 3) ∞ F := Geometry.Metric.Pullback.contMDiff_restrict φ B' hφB'
   have hFinj : ∀ x : B', Function.Injective (mfderiv (𝓡 3) (𝓡 3) F x) :=

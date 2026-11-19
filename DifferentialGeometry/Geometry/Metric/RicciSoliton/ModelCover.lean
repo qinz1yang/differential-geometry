@@ -180,7 +180,6 @@ theorem solitonModelCovering_deckGroup_preserves
           (solitonModelCovering_isLocalDiffeomorph hπ) gamma).toContMDiffMap = Fpot := by
   refine ⟨?_, ?_⟩
   · exact coveringDeckGroup_isometry_cross
-      (solitonModelCovering_isCoveringMap hπ)
       (solitonModelCovering_isLocalDiffeomorph hπ)
       (solitonModelCovering_metric_eq_localPull hπ).symm gamma
       (coveringDeckGroupDiffeomorph

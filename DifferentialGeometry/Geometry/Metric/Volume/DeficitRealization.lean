@@ -30,11 +30,11 @@ theorem sqrt_mul_scalar_mul_volume_le_deficit
     {X : Type*} [TopologicalSpace X] [ChartedSpace H X]
     [IsManifold I ∞ X] [T2Space X] [CompactSpace X]
     (m : SmoothRiemannianMetric I X) {c T t : ℝ} (hdim : Module.finrank ℝ E = 3)
-    (_hTc : 0 < T + c) (ht : 0 < t)
+    (ht : 0 < t)
     (hRlow : ∀ x, -(3 / (2 * (T + c))) ≤ metricScalarAt m x)
     (f : W → X) (hf : IsLocalDiffeomorph I I ∞ f)
     (hinj : Function.Injective f) {B : Set W} (hB : MeasurableSet B)
-    {kappa : ℝ} (_hκ : 0 ≤ kappa)
+    {kappa : ℝ}
     (hkB : ∀ y ∈ B, kappa ≤ metricScalarAt (scaleMetric t⁻¹ (inv_pos.mpr ht)
       (localPullMetric m f hf)) y + 3 * t / (2 * (T + c))) :
     Real.sqrt t * kappa * (riemannianVolumeMeasure I W

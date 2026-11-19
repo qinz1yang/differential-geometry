@@ -143,7 +143,7 @@ theorem min_le_riemannianEDistOf_of_thinRegion_scalar :
       interior (thinRegion (by decide : 1 ≤ 3) σ.range r S) := hlabel
   have hmain := min_le_dist_of_ball_image_eq_of_lipschitz_invariant
     (pi := pH) (hc := Real.sqrt_pos.mpr (neg_pos.mpr hκ))
-    hballImage b hLip hconst hp hq hR
+    hballImage b hLip hconst hq hR
   have hdist : dist (pH p) (pH q) =
       (riemannianEDistOf g (pH p) (pH q)).toReal := by
     rw [dist_edist, SmoothRiemannianMetric.toPseudoMetricSpace_edist]

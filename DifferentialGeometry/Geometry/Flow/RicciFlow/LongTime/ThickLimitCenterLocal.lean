@@ -32,17 +32,17 @@ local instance measurableSpaceW : MeasurableSpace W := borel W
 private local instance borelW_O7 : BorelSpace W := ⟨rfl⟩
 
 theorem deficit_ge_of_pullback {X : OrientedThreeStage.{u}} (m : X.Metric) {c T t : ℝ}
-    (hTc : 0 < T + c) (ht : 0 < t)
+    (ht : 0 < t)
     (hRlow : ∀ x, -(3 / (2 * (T + c))) ≤ metricScalarAt m x)
     (f : W → X.Carrier) (hf : IsLocalDiffeomorph ThreeModel ThreeModel ∞ f)
-    (hinj : Function.Injective f) {B : Set W} (hB : MeasurableSet B) {κ : ℝ} (hκ : 0 ≤ κ)
+    (hinj : Function.Injective f) {B : Set W} (hB : MeasurableSet B) {κ : ℝ}
     (hκB : ∀ y ∈ B, κ ≤ metricScalarAt (scaleMetric t⁻¹ (inv_pos.mpr ht)
       (localPullMetric m f hf)) y + 3 * t / (2 * (T + c))) :
     Real.sqrt t * κ * (riemannianVolumeMeasure ThreeModel W (scaleMetric t⁻¹ (inv_pos.mpr ht)
       (localPullMetric m f hf)) B).toReal ≤ metricDeficit m c T := by
   have h := DifferentialGeometry.Geometry.Metric.sqrt_mul_scalar_mul_volume_le_deficit (I := ThreeModel) (W := W)
     (X := X.Carrier) (m := m) (c := c) (T := T) (t := t) (hdim := by simp)
-    hTc ht hRlow f hf hinj hB hκ hκB
+    ht hRlow f hf hinj hB hκB
   simpa only [metricDeficit] using h
 
 

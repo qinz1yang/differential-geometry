@@ -23,8 +23,6 @@ universe u
 theorem speed_comparison (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
     (gN : SmoothRiemannianMetric (𝓡 3) N) (f : H.Carrier → N) (B : Opens H.Carrier)
-    (hfB : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f B)
-    (hinj : ∀ y ∈ B, Function.Injective (mfderiv (𝓡 3) (𝓡 3) f y))
     (hck : ∀ p ∈ B, Geometry.Hyperbolic.ckErr H gN 1 f 0 p < 1 / 8) :
     ∀ x ∈ B, ∀ v : TangentSpace (𝓡 3) x,
       gN.inner (f x) (mfderiv (𝓡 3) (𝓡 3) f x v) (mfderiv (𝓡 3) (𝓡 3) f x v) ≤
@@ -40,6 +38,6 @@ theorem speed_comparison (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
       (Geometry.Metric.Pullback.rawPullbackError gN H.metric f p) < 1 / 8 at h
     exact h
   exact DifferentialGeometry.Geometry.Metric.metric_le_two_mul_pullback_of_pullbackError_lt
-    H.metric gN f B hfB hinj herr
+    H.metric gN f B herr
 
 end DifferentialGeometry.RicciFlow.LongTime

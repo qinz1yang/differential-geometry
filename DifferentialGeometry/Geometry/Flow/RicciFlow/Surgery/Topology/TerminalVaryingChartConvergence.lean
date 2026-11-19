@@ -94,7 +94,7 @@ theorem TerminalLimitMetric.eventually_metricDerivNormSupOn_varying_pullbacks
     filter_upwards [himage] with n hn x hx
     exact hKK' (hn x hx)
   exact eventually_metricDerivNormSupOn_pullbackCross_of_uniform_jets
-    (I := I) hK' p gSeq L.metric hconv V Φ T U hU hTU himage'
+    (I := I) p gSeq L.metric hconv V Φ T U hU hTU himage'
     gSource (fun n => rfl) gRef hC hB hQ hQmax hequiv hjets ε hε
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab

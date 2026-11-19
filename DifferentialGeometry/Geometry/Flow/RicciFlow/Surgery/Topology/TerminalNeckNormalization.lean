@@ -202,7 +202,7 @@ theorem TerminalLimitMetric.eventually_moving_scalar_normalized_pullback_differe
     filter_upwards [himage] with n hn x hx
     exact hKK' (hn x hx)
   exact eventually_metricDerivNormSupOn_scale_pullback_lt
-    (I := I) hK' p gSeq L.metric hconv V Φ T hT U hU hTU himage'
+    (I := I) p gSeq L.metric hconv V Φ T hT U hU hTU himage'
     gSource (fun n => Diffeomorph.pullbackMetricCross (L.metric.restrictOpen (V n)) (Φ n))
     (fun n => rfl) (fun n => rfl) gRef hQ hQ' hqmin hrange hscale hclose ε hε
 

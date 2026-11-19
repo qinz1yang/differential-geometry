@@ -871,7 +871,7 @@ theorem min_le_dist_of_ball_image_eq_of_lipschitz_invariant
     (b : X → Real) (hb : LipschitzWith 1 b)
     {U : Set X}
     (hconst : ∀ x ∈ U, ∀ y ∈ U, pi x = pi y → b x = b y)
-    {p q : X} (_hp : p ∈ U) (hq : q ∈ U) {R : Real}
+    {p q : X} (hq : q ∈ U) {R : Real}
     (hR : Metric.ball p (c * R) ⊆ U) :
     min R (|b q - b p| / c) ≤ dist (pi p) (pi q) := by
   by_contra h

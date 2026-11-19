@@ -70,7 +70,7 @@ theorem exists_partial_diffeomorph_metric_approximation_of_subset
 theorem exists_partial_diffeomorph_metric_approximation_on_compact
     [Nonempty M]
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric I N)
-    (U : Set M) (hU : IsOpen U) (K : Set M) (_hK : IsCompact K) (hKU : K ⊆ U)
+    (U : Set M) (hU : IsOpen U) (K : Set M) (hKU : K ⊆ U)
     (F : M → N)
     (hloc : IsLocalDiffeomorphOn I I (∞ : WithTop ℕ∞) F U)
     (hinj : Set.InjOn F U)

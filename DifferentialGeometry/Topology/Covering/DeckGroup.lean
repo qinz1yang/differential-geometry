@@ -305,7 +305,7 @@ theorem coveringDeckGroup_isometry
     {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
     {M : Type*} [TopologicalSpace M] [ChartedSpace G M] [IsManifold J ∞ M]
     {g : SmoothRiemannianMetric J M} {h : SmoothRiemannianMetric I N}
-    {pi : N → M} (_hpi : IsCoveringMap pi)
+    {pi : N → M}
     (hlocal : IsLocalDiffeomorph I J ∞ pi)
     (hpull : localPullMetric g pi hlocal = h)
     (gamma : coveringDeckGroup pi) (tau : Diffeomorph I I N N ∞)
@@ -324,14 +324,14 @@ theorem coveringDeckGroup_isometry_cross
     {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
     {M : Type*} [TopologicalSpace M] [ChartedSpace G M] [IsManifold J ∞ M]
     {g : SmoothRiemannianMetric J M} {h : SmoothRiemannianMetric I N}
-    {pi : N → M} (hpi : IsCoveringMap pi)
+    {pi : N → M}
     (hlocal : IsLocalDiffeomorph I J ∞ pi)
     (hpull : localPullMetric g pi hlocal = h)
     (gamma : coveringDeckGroup pi) (tau : Diffeomorph I I N N ∞)
     (htau : ∀ x, tau x = gamma • x) :
     Diffeomorph.pullbackMetricCross h tau = h := by
   rw [Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
-  exact coveringDeckGroup_isometry hpi hlocal hpull gamma tau htau
+  exact coveringDeckGroup_isometry hlocal hpull gamma tau htau
 
 theorem coveringDeckGroup_comp_eq
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

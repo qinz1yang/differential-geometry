@@ -211,7 +211,7 @@ theorem standard_closed_source_first_time_jet_converges
     (hpde : ∀ t ∈ Ioo 0 τ, ∀ (q : P.M) (v w : TangentSpace (𝓡 3) q),
       HasDerivAt (fun s => (co.gInf s).inner q v w)
         (-2 * ricciTensor (co.gInf t) q v w) t)
-    (θ : ℝ) (_hθ : 0 ≤ θ) (hθτ : θ < τ)
+    (θ : ℝ) (hθτ : θ < τ)
     (q : P.M) (v w : TangentSpace (𝓡 3) q) :
     ∀ ε : ℝ, 0 < ε → ∃ k₀ : ℕ, ∀ k ≥ k₀,
       ∃ hq : q ∈ Φ.source (co.φ k),

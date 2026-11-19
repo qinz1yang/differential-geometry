@@ -107,7 +107,7 @@ theorem exists_log_radius_volume_superlevel_subset_ball_of_radius_pos
         riemannianBallOf H.metric o (C + Real.log (1 / w)) := by
   simpa only [finrank_euclideanSpace_fin, Real.rpow_natCast] using
     DifferentialGeometry.Geometry.Metric.exists_log_radius_volume_superlevel_subset_ball
-      H.metric H.complete H.finite_volume o (hyperbolicTruncationEnds Tr o) hR
+      H.metric H.finite_volume o (hyperbolicTruncationEnds Tr o) hR
 theorem exists_log_radius_volume_superlevel_subset_ball
     {H : FiniteVolumeHyperbolicModel.{u}} (Tr : HyperbolicTruncation H) (o : H.Carrier) :
     ∃ C > 0, ∀ w : ℝ, 0 < w → w ≤ 1 →
@@ -118,7 +118,7 @@ theorem exists_log_radius_volume_superlevel_subset_ball
   simpa only [finrank_euclideanSpace_fin, Real.rpow_natCast,
     show (2 : ℝ) ^ 3 = 8 by norm_num, mul_comm] using
     DifferentialGeometry.Geometry.Metric.exists_log_radius_volume_superlevel_subset_ball
-      H.metric H.complete H.finite_volume o (hyperbolicTruncationEnds Tr o)
+      H.metric H.finite_volume o (hyperbolicTruncationEnds Tr o)
       (by norm_num : (0 : ℝ) < 2)
 
 theorem exists_inv_radius_volume_superlevel_subset_ball_of_radius_pos

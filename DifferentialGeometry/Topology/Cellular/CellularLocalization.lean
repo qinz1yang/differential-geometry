@@ -102,7 +102,7 @@ theorem isCellular.subtype_of_subset_interior {K D : Set X} (hK : isCellular n K
       exact hanti (Nat.le_add_left i N) hi
 
 theorem isCellular.subtype {K D : Set X} (hK : isCellular n K)
-    (_hD : IsClosed D) (hKD : K ⊆ interior D) :
+    (hKD : K ⊆ interior D) :
     isCellular n (Subtype.val ⁻¹' K : Set D) :=
   hK.subtype_of_subset_interior hKD
 

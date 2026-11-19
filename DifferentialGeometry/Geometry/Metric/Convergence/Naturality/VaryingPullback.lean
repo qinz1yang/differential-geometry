@@ -33,7 +33,7 @@ variable {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
 omit [I.Boundaryless] [VectorBundle ℝ E (TangentSpace I : X → Type _)]
   [ContMDiffVectorBundle 1 E (TangentSpace I : X → Type _) I] in
 theorem eventually_metricDerivNormSupOn_pullbackCross_of_uniform_jets
-    {K' : Set N} (_hK' : IsCompact K') (p : ℕ)
+    {K' : Set N} (p : ℕ)
     (gSeq : ℕ → SmoothRiemannianMetric ThreeModel N) (gInf : SmoothRiemannianMetric ThreeModel N)
     (hconv : ∀ δ : ℝ, 0 < δ → ∀ᶠ n in atTop, ∀ j ≤ p, ∀ y ∈ K',
       metricDerivNorm j (gSeq n) gInf gInf y < δ)
@@ -130,7 +130,7 @@ theorem eventually_metricDerivNormSupOn_pullbackCross_of_uniform_jets
 omit [I.Boundaryless] [VectorBundle ℝ E (TangentSpace I : X → Type _)]
   [ContMDiffVectorBundle 1 E (TangentSpace I : X → Type _) I] in
 theorem eventually_metricDerivNorm_pullbackCross_of_uniform_jets
-    {K' : Set N} (_hK' : IsCompact K') (p : ℕ)
+    {K' : Set N} (p : ℕ)
     (gSeq : ℕ → SmoothRiemannianMetric ThreeModel N) (gInf : SmoothRiemannianMetric ThreeModel N)
     (hconv : ∀ δ : ℝ, 0 < δ → ∀ᶠ n in atTop, ∀ j ≤ p, ∀ y ∈ K',
       metricDerivNorm j (gSeq n) gInf gInf y < δ)
@@ -159,7 +159,7 @@ theorem eventually_metricDerivNorm_pullbackCross_of_uniform_jets
           (Diffeomorph.pullbackMetricCross (gInf.restrictOpen (V n)) (Φ n))) gRef x < ε := by
   intro ε hε
   have h := eventually_metricDerivNormSupOn_pullbackCross_of_uniform_jets
-    _hK' p gSeq gInf hconv V Φ T U hU hTU himage
+    p gSeq gInf hconv V Φ T U hU hTU himage
     gSource hgSource gRef hC hB hQ hQmax hequiv hjets ε hε
   filter_upwards [h] with n hn j hj x hx
   exact (derivNorm_le_sup hT hj _ _ _ hx).trans_lt hn

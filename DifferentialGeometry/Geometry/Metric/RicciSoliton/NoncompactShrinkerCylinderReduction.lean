@@ -191,14 +191,12 @@ theorem mem_orbit_cylinderDiagonalGroup_iff {a b : Cylinder} :
     · rw [h]
       exact ⟨cylinderDiagonalGroupGenerator, cylinderDiagonalGroupGenerator_smul b⟩
 
-omit [NoncompactSpace M] in
+omit [NoncompactSpace M] [CompleteSpace E] in
 set_option backward.isDefEq.respectTransparency false in
 theorem complete_noncompact_three_shrinker_universal_cover_fibres_of_classification
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; ℝ⟯)
-    {sigma : ℝ} (hsigma : 0 < sigma) (_hdim : Module.finrank ℝ E = 3)
+    {sigma : ℝ} (hsigma : 0 < sigma)
     (hcomplete : RiemannianMetricComplete (I := I) g)
-    (_hsoliton : gradientRicciSoliton (I := I) g f sigma)
-    (_hnonflat : ∃ x : M, metricScalarAt (I := I) g x ≠ 0)
     (hclass : NoncompactShrinkerCylinderClassification (I := I) (M := M) g f sigma) :
     ∃ Psi : Cylinder ≃ₘ⟮CylinderI, I⟯ UniversalCover M,
       (∀ (x : SphereTwo) (s : ℝ) (v w : TangentSpace (𝓡 2) x) (a b : ℝ),
@@ -414,19 +412,17 @@ theorem complete_noncompact_three_shrinker_universal_cover_fibres_of_classificat
             DifferentialGeometry.Geometry.cylinderDiagonal_apply]
           ring
 
-omit [NoncompactSpace M] in
+omit [NoncompactSpace M] [CompleteSpace E] in
 theorem cylinderQuotientModels_of_classification
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; ℝ⟯)
-    {sigma : ℝ} (hsigma : 0 < sigma) (hdim : Module.finrank ℝ E = 3)
+    {sigma : ℝ} (hsigma : 0 < sigma)
     (hcomplete : RiemannianMetricComplete (I := I) g)
-    (hsoliton : gradientRicciSoliton (I := I) g f sigma)
-    (hnonflat : ∃ x : M, metricScalarAt (I := I) g x ≠ 0)
     (hclass : NoncompactShrinkerCylinderClassification (I := I) (M := M) g f sigma) :
     ∃ Psi : Cylinder ≃ₘ⟮CylinderI, I⟯ UniversalCover M,
       ProjectiveSpace.CylinderQuotientModels (I := I) (fun p : Cylinder => UniversalCover.proj (Psi p)) := by
   obtain ⟨Psi, _hmetric, hfibres⟩ :=
     complete_noncompact_three_shrinker_universal_cover_fibres_of_classification
-      g f hsigma hdim hcomplete hsoliton hnonflat hclass
+      g f hsigma hcomplete hclass
   have hlocal : IsLocalDiffeomorph CylinderI I ∞
       (fun p : Cylinder => UniversalCover.proj (Psi p)) :=
     isLocalDiffeomorph_comp (UniversalCover.proj_localDiffeo (I := I)) Psi.isLocalDiffeomorph

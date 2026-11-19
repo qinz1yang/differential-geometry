@@ -28,7 +28,7 @@ variable {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
 omit [I.Boundaryless] [VectorBundle ℝ E (TangentSpace I : X → Type _)]
   [ContMDiffVectorBundle 1 E (TangentSpace I : X → Type _) I] in
 theorem eventually_metricDerivNormSupOn_scale_pullback_lt
-    {K : Set N} (_hK : IsCompact K) (p : ℕ)
+    {K : Set N} (p : ℕ)
     (gSeq : ℕ → SmoothRiemannianMetric ThreeModel N) (gInf : SmoothRiemannianMetric ThreeModel N)
     (hconv : ∀ δ : ℝ, 0 < δ → ∀ᶠ n in atTop, ∀ j ≤ p, ∀ y ∈ K,
       metricDerivNorm j (gSeq n) gInf gInf y < δ)
@@ -67,7 +67,7 @@ theorem eventually_metricDerivNormSupOn_scale_pullback_lt
     filter_upwards [hrange, hsource] with n hn hc
     exact (hcontrol (U n) (hU n) (gSource n) gRef (Q n) (hQ n) hn.1 hn.2 hc).2
   have hterminal := eventually_metricDerivNorm_pullbackCross_of_uniform_jets
-    (I := I) _hK p gSeq gInf hconv V Φ T _hT U hU hTU himage
+    (I := I) p gSeq gInf hconv V Φ T _hT U hU hTU himage
     gSource hgSource gRef hC hB hQ (hrange.mono fun _ hn => hn.2) hequiv hjets
   let Z := (2 + Real.sqrt (Module.finrank ℝ E : ℝ)) / qmin
   have hZ : 0 ≤ Z := by dsimp [Z]; positivity

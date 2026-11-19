@@ -28,7 +28,6 @@ noncomputable def pullbackError (g : SmoothRiemannianMetric I M) (h : SmoothRiem
 
 theorem metric_le_two_mul_pullback_of_pullbackError_lt (g : SmoothRiemannianMetric I M)
     (h : SmoothRiemannianMetric J N) (f : M → N) (U : Opens M)
-    (_hf : ContMDiffOn I J ∞ f U) (_hinj : ∀ x ∈ U, Function.Injective (mfderiv I J f x))
     (herr : ∀ x ∈ U, pullbackError g h f x < 1 / 8) :
     ∀ x ∈ U, ∀ v : TangentSpace I x,
       h.inner (f x) (mfderiv I J f x v) (mfderiv I J f x v) ≤ 2 * g.inner x v v ∧

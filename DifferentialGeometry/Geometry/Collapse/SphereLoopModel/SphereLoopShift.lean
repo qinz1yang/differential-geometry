@@ -224,7 +224,7 @@ theorem loopDist_eq_iInf_round (ℓ a : ℝ) (hℓ : 0 < ℓ) (x y : sphereCylin
         ⨅ y' : {y' : sphereCylinder //
           loopCoverS ℓ a y' = loopCoverS ℓ a y}, dist x y'.val :=
     loopDist_eq_iInf ℓ a hℓ
-  have h := dist_eq_iInf_of_covering_cylinder (l := ℓ) hℓ
+  have h := dist_eq_iInf_of_covering_cylinder (l := ℓ)
     (dZ := sphereDist) (dY := loopDist ℓ hℓ)
     (fst := Prod.fst) (snd := Prod.snd) (mk := Prod.mk) (cover := loopCoverS ℓ a)
     (fun _ _ => rfl) (fun _ _ => rfl) (fun _ => rfl) hdistX hcover hdist x y

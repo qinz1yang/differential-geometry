@@ -52,7 +52,7 @@ theorem PairedAngleComparison.eventually_uniform_lift
   refine ⟨r, M + 3, hr, hrsmall, hR, ?_⟩
   filter_upwards [hconv.eventually_approx (R := M + 2) hε (by linarith), hcomp (M + 3) hR] with n hn hcn
   obtain ⟨f⟩ := hn
-  obtain ⟨z, _, hzrad, _, hzdist⟩ := f.exists_lift_configuration hM hεsmall v hv
+  obtain ⟨z, _, hzrad, _, hzdist⟩ := f.exists_lift_configuration hεsmall v hv
   let y : Z n := (z none).val
   let c : ι ⊕ ι → Z n := fun j => (z (some j)).val
   have hy : dist y (p n) < 1 / 2 := by

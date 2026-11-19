@@ -17,7 +17,7 @@ variable [MetricSpace X] [MetricSpace Y]
 
 theorem PointedBallApprox.exists_lift_configuration
     {p : X} {q : Y} {M ε : ℝ}
-    (f : PointedBallApprox p q (M + 2) ε) (_hM : 1 ≤ M)
+    (f : PointedBallApprox p q (M + 2) ε)
     (hε : ε < 1 / 4) (y : ι → Y) (hy : ∀ a, dist (y a) q ≤ M) :
     ∃ z : ι → BallCarrier p (M + 2),
       (∀ a, dist (f.toFun (z a)) (y a) < ε) ∧
@@ -43,7 +43,7 @@ theorem PointedBallApprox.exists_lift_configuration
 
 theorem PointedBallApprox.exists_injective_lift_configuration
     {p : X} {q : Y} {M ε : ℝ}
-    (f : PointedBallApprox p q (M + 2) ε) (hM : 1 ≤ M)
+    (f : PointedBallApprox p q (M + 2) ε)
     (hε : ε < 1 / 4) (y : ι → Y) (hy : ∀ a, dist (y a) q ≤ M)
     (hsep : ∀ a b, a ≠ b → 3 * ε < dist (y a) (y b)) :
     ∃ z : ι → BallCarrier p (M + 2), Function.Injective z ∧
@@ -51,7 +51,7 @@ theorem PointedBallApprox.exists_injective_lift_configuration
       (∀ a, dist (z a).val p < dist (y a) q + 2 * ε) ∧
       (∀ a, dist (y a) q + 2 * ε < M + 2) ∧
       (∀ a b, |dist (z a).val (z b).val - dist (y a) (y b)| < 3 * ε) := by
-  obtain ⟨z, hi, hr, hR, hd⟩ := f.exists_lift_configuration hM hε y hy
+  obtain ⟨z, hi, hr, hR, hd⟩ := f.exists_lift_configuration hε y hy
   refine ⟨z, ?_, hi, hr, hR, hd⟩
   intro a b hab
   by_contra hne
@@ -79,7 +79,7 @@ theorem PointedGHConverges.exists_subsequence_lift_configuration
     (hP j).and (h.eventually_approx (hεpos j) (by linarith [hεsmall j]))
   obtain ⟨φ, hφ, hsel⟩ := extraction_forall_of_eventually hchoose
   let f (j : ℕ) := Classical.choice (hsel j).2
-  have hlift (j : ℕ) := (f j).exists_lift_configuration hM (hεsmall j) y hy
+  have hlift (j : ℕ) := (f j).exists_lift_configuration (hεsmall j) y hy
   choose z hi hr hR hd using hlift
   refine ⟨φ, hφ, fun j => (hsel j).1, z, hr, ?_, hd, ?_⟩
   · intro j a

@@ -26,7 +26,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 omit [FiniteDimensional ℝ E] in
 theorem orthonormalFrame_bicontraction_contMDiff
-    (g : SmoothRiemannianMetric I M)
     {K D : (x : M) → TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ}
     (hK : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
       (fun x : M => TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ)
@@ -36,8 +35,7 @@ theorem orthonormalFrame_bicontraction_contMDiff
         (E := fun y : M => TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ) x (D x)))
     {e : Fin (Module.finrank ℝ E) → (x : M) → TangentSpace I x}
     (he_smooth : ∀ i, ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (fun x : M => TotalSpace.mk' E (E := TangentSpace I) x (e i x)))
-    (_he : ∀ x i j, g.inner x (e i x) (e j x) = if i = j then 1 else 0) :
+      (fun x : M => TotalSpace.mk' E (E := TangentSpace I) x (e i x))) :
     ContMDiff I 𝓘(ℝ, ℝ) ∞
       (fun x : M => ∑ i, ∑ j,
         K x (e i x) (e j x) * D x (e i x) (e j x)) := by

@@ -147,7 +147,7 @@ theorem ExponentialCylindricalEnd.volume_ball_le
   exact mul_le_mul_of_nonneg_left (ENNReal.ofReal_le_ofReal hfactor) (by positivity)
 
 theorem exists_log_radius_volume_superlevel_subset_ball
-    (g : SmoothRiemannianMetric I M) (_hg : RiemannianMetricComplete g)
+    (g : SmoothRiemannianMetric I M)
     (hvol : (riemannianVolumeMeasure (I := I) (M := M) g) (Set.univ : Set M) < ⊤)
     (o : M) (hends : HasFiniteExponentialCylindricalEnds.{uE, uH, uM, uF, uG, uC} g o)
     {R : ℝ} (hR : 0 < R) :

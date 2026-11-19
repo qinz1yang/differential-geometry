@@ -90,7 +90,7 @@ theorem PointedGHConverges.exists_uniform_lifted_configuration
     hcompare R (by linarith)] with i hi hcomp
   obtain ⟨f⟩ := hi
   obtain ⟨z, hz, hzf, hzr, hzR, hzd⟩ :=
-    f.exists_injective_lift_configuration hM (by linarith) c hbound hεsep
+    f.exists_injective_lift_configuration (by linarith) c hbound hεsep
   have hqnear : dist (z none).val (p i) < 1 / 2 := by linarith [hzr none]
   have hball : ball (z none).val (2 * r) ⊆ ball (p i) R := by
     intro w hw

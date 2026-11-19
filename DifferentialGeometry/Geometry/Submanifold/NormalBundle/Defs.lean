@@ -156,11 +156,9 @@ theorem normalSpaceAt_eq_bot_of_surjective_derivative
     subst v
     exact Submodule.zero_mem _
 
-omit [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ E] [IsManifold IN ∞ N] [IsManifold I ∞ M] in
 theorem mfderiv_eq_zero_of_finrank_eq_zero
-    {gN : SmoothRiemannianMetric IN N}
-    {gM : SmoothRiemannianMetric I M} {iota : N → M}
-    (_h : IsRiemannianIsometricImmersion gN gM iota)
+    {iota : N → M}
     (hdim : Module.finrank ℝ EN = 0) (x : N) :
     mfderiv IN I iota x = 0 := by
   let _ : Subsingleton EN := Module.finrank_zero_iff.mp hdim
@@ -197,7 +195,7 @@ def normalBundleTotalSpaceEquivTangentSpaceAt
   refine (Equiv.uniqueSigma (fun x ↦ h.normalSpaceAt x)).trans ?_
   apply normalSpaceAtEquivTangentSpaceOfEqTop h x0
   exact h.normalSpaceAt_eq_top_of_derivative_eq_zero x0
-    (h.mfderiv_eq_zero_of_finrank_eq_zero hdim x0)
+    (mfderiv_eq_zero_of_finrank_eq_zero hdim x0)
 
 end IsRiemannianIsometricImmersion
 end DifferentialGeometry.Geometry

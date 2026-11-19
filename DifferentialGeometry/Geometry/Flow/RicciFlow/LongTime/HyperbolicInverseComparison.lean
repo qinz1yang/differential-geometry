@@ -42,7 +42,7 @@ theorem inverse_comparison : ∀ (H : FiniteVolumeHyperbolicModel.{u}) (R ε : �
   refine ⟨δ, hδ, m, ?_⟩
   intro H' N _ _ _ _ gN U U' f φ hbU hbU' hfU hfemb hφU' hφemb hbase hck hck'
   exact key H' gN U U' f φ hbU hbU' hfU hfemb hφU' hφemb hck hck'
-    (hlift H H' gN U U' f φ R hR hbU hbU' hfU hfemb hφU' hφemb hbase
+    (hlift H H' gN U U' f φ R hR hbU hbU' hfU hφU' hφemb hbase
       (fun p hp => lt_of_lt_of_le (hck 0 (Nat.zero_le _) p hp) hδ8)
       (fun q hq => lt_of_lt_of_le (hck' 0 (Nat.zero_le _) q hq) hδ8))
 

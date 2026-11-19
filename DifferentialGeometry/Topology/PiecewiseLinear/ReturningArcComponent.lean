@@ -74,8 +74,6 @@ theorem exists_member_eq_of_arc_between_partition_boundary_marks
     rw [hTW]
     rfl
   exact Topology.exists_member_eq_of_isConnected_of_finite_closed_partition
-    hC hclosed hdis (fun T hTC => by
-      obtain ⟨δ, hδ, -⟩ := hcharts T hTC
-      exact ⟨hδ.homeomorph⟩) hA hAC hAW hne hmarks
+    hC hclosed hdis hA hAC hAW hne hmarks
 
 end DifferentialGeometry.Topology.PiecewiseLinear
