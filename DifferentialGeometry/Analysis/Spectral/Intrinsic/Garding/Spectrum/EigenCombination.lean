@@ -230,7 +230,7 @@ private lemma finiteEigenCombo_iterRawConnLap_tensorL2Coeff
   by_cases h : i ∈ F <;> simp [h]
 
 omit [BoundarylessManifold I M] in
-theorem finiteEigenCombo_iterRawConnLap_l2NormSq
+theorem finiteEigenCombo_iteratedRawConnectionLaplacian_l2NormSq_eq_sum
     (F : Finset (Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2))
     (c : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ) (j : ℕ) :
     ‖SmoothCcTensor.toL2

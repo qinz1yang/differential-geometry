@@ -103,14 +103,6 @@ lemma SmoothCcTensorH1.l2Norm_le_h1Norm
   have h_rhs_nn : 0 ≤ ‖S‖ := norm_nonneg _
   exact abs_le_of_sq_le_sq' h_sq h_rhs_nn |>.2
 
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-lemma SmoothCcTensorH1.l2Norm_le_one_mul_h1Norm
-    {g : SmoothRiemannianMetric I M} {r s : ℕ}
-    (S : SmoothCcTensorH1 g r s) :
-    ‖S.toCcTensor‖ ≤ 1 * ‖S‖ := by
-  rw [one_mul]; exact SmoothCcTensorH1.l2Norm_le_h1Norm (I := I) (M := M) S
-
 noncomputable def smoothCcTensorH1ToTensorL2Lin
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     SmoothCcTensorH1 g r s →ₗ[ℝ] TensorL2 r s g where
@@ -145,8 +137,9 @@ lemma smoothCcTensorH1ToTensorL2Lin_norm_le
   calc ‖smoothCcTensorH1ToTensorL2Lin (I := I) (M := M) g r s S‖
       = ‖(S.toCcTensor : TensorL2 r s g)‖ := rfl
     _ = ‖S.toCcTensor‖ := h_coe_norm
-    _ ≤ 1 * ‖S‖ :=
-      SmoothCcTensorH1.l2Norm_le_one_mul_h1Norm (I := I) (M := M) S
+    _ ≤ 1 * ‖S‖ := by
+      rw [one_mul]
+      exact SmoothCcTensorH1.l2Norm_le_h1Norm (I := I) (M := M) S
 
 noncomputable def smoothCcTensorH1ToTensorL2
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :

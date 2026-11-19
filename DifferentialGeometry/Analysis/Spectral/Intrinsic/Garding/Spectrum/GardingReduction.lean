@@ -72,7 +72,8 @@ theorem finiteEigenCombo_iterRawConnLap_l2NormSq_le_spectral
         (rawTensorConnLapIter (I := I) g 0 2 j
           (finiteEigenCombo (I := I) (M := M) g F c))‖ ^ 2 ≤
       ‖finiteEigenComboHs (I := I) (M := M) g F c ((2 * k : ℕ) : ℝ)‖ ^ 2 := by
-  rw [finiteEigenCombo_iterRawConnLap_l2NormSq (I := I) (M := M) g F c j,
+  rw [finiteEigenCombo_iteratedRawConnectionLaplacian_l2NormSq_eq_sum
+    (I := I) (M := M) g F c j,
     finiteEigenCombo_spectral_normSq (I := I) (M := M) g F c ((2 * k : ℕ) : ℝ)]
   simp only [Real.rpow_natCast]
   exact sum_spectralWeight_le_sum_top
