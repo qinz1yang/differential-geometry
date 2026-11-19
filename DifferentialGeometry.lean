@@ -14740,7 +14740,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RefinedDrive
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegimeGlue
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegionalScalarCurvatureBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegionalTracedRegions
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularCrossingDerivativeBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularCrossingDerivativeBoundExtendedCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularCrossingDerivativeBoundWitnessCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularCrossingGradientBound
