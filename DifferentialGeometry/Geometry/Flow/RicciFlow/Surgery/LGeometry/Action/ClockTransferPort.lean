@@ -243,7 +243,7 @@ theorem eventually_exists_regularizedC1ActionValues_le_add
     DifferentialGeometry.Analysis.Calculus.eventually_exists_contDiff_clock_reparametrization_action_le
       (I := ThreeModel) (M := (H.stage first).Carrier) (D := D') (g := g) (φ := φ)
       (c := c) (d := d) (v := v) (E₀ := E + (2 * B / 3) * c ^ 3) (ε := ε)
-      hg' D'.regular_isOpen hreg' subset_rfl hφ hc0 hcv hvd ⟨K, hK, hexp⟩ hε
+      hg' D'.regular_isOpen hreg' subset_rfl hφ hcv hvd ⟨K, hK, hexp⟩ hε
   filter_upwards [nhdsWithin_le_nhds hwarp, self_mem_nhdsWithin] with w hw hwab
   obtain ⟨hcw, hwd, θ, hθ, hθid, hθv, hθaction⟩ := hw
   intro q ell hmember hell

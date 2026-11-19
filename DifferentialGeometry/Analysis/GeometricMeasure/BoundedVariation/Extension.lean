@@ -1512,8 +1512,8 @@ theorem variationOn_compl_closure_eq_zero
 theorem variationOn_univ_le_of_convex_isOpen
     {n : ℕ} {δ R : ℝ} {U : Set (EuclideanSpace ℝ (Fin n))}
     {ξ : EuclideanSpace ℝ (Fin n)} {u : EuclideanSpace ℝ (Fin n) → ℝ}
-    (hδ : 0 < δ) (_hδ1 : δ < 1) (hUo : IsOpen U) (hUb : Bornology.IsBounded U)
-    (hUc : Convex ℝ U) (hR : 0 < R) (_hξ : ξ ∈ U)
+    (hδ : 0 < δ) (hUo : IsOpen U) (hUb : Bornology.IsBounded U)
+    (hUc : Convex ℝ U) (hR : 0 < R)
     (hball : closedBall ξ (δ * R) ⊆ U) (hUR : U ⊆ closedBall ξ R)
     (hu : IsBVOn univ u) (hsupp : ∀ᵐ x ∂volume, x ∉ closure U → u x = 0) :
     variationOn u univ ≤ ENNReal.ofReal (max (1 + δ⁻¹) (n * δ⁻¹)) *

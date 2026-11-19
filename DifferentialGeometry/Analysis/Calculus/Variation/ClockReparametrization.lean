@@ -141,7 +141,7 @@ theorem eventually_exists_contDiff_clock_reparametrization_action_le
     (hg : DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn (I := I) (M := M) D g)
     {U : Set ℝ} (hU : IsOpen U) (hcdU : Icc c d ⊆ U) (hUreg : U ⊆ D.regular)
     (hφ : ContinuousOn (fun p : ℝ × M => φ p.1 p.2) (U ×ˢ univ))
-    (_hc : 0 < c) (hcv : c < v) (hvd : v < d)
+    (hcv : c < v) (hvd : v < d)
     (hexp : ∃ K : ℝ, 0 ≤ K ∧ ∀ s ∈ Icc c d, ∀ t ∈ Icc c d,
       ∀ (x : M) (z : TangentSpace I x),
         (g s).inner x z z ≤ Real.exp (K * |s - t|) * (g t).inner x z z)

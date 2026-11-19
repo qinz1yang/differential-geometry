@@ -271,8 +271,8 @@ theorem mul_hausdorffOuterMeasure_le_of_le_dimensionalUpperDensity
 omit [MeasurableSpace Y] [BorelSpace Y] in
 theorem mul_hausdorffOuterMeasure_le_of_le_dimensionalUpperDensity_of_borelRegular
     (μ : OuterMeasure Y) (hμ : OuterMeasure.IsBorelRegular μ)
-    {n : ℝ} (hn : 0 ≤ n) (A₁ A₂ : Set Y) (_hA : A₁ ⊆ A₂)
-    {t : ℝ} (_ht : 0 ≤ t)
+    {n : ℝ} (hn : 0 ≤ n) (A₁ A₂ : Set Y)
+    {t : ℝ}
     (hden : ∀ x ∈ A₁, ENNReal.ofReal t ≤ dimensionalUpperDensity μ n hn A₂ x) :
     ENNReal.ofReal t * hausdorffOuterMeasure n hn A₁ ≤ μ A₂ :=
   mul_hausdorffOuterMeasure_le_of_le_dimensionalUpperDensity μ hμ.borel_le_caratheodory

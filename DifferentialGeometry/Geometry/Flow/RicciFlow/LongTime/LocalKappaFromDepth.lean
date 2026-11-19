@@ -45,7 +45,7 @@ theorem hsepK_of_scale {Ho : ℕ → RetainedCoreHistory.{u}} {c : ℕ → ℝ} 
     (c := c) (Q := Qs) (R := R)
     (s := fun n => ((n : ℝ) + 1) * max (((n : ℝ) + 1) / c n) (Qs n))
     (A := 3 / ((1 : ℝ) / 100) ^ 2) (C := C)
-    hc hRpos hRQ (fun _ => le_rfl) (by positivity) hC
+    hc hRpos hRQ (fun _ => le_rfl)
   filter_upwards [hmain] with n hn i hi b _
   have h := (Ho n).hscaleK_rescale (hc n) (recP n) (hsc n) i hi b
   refine hn.trans_le ?_

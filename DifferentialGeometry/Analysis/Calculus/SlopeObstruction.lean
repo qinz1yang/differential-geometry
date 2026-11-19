@@ -50,7 +50,6 @@ theorem two_pi_add_half_scalar_mul_le_error_of_constant_on_Icc {A S Err : ℝ �
   linarith
 
 theorem le_of_isLocalMin_of_slope_bound {F : ℝ → ℝ} {a b C t : ℝ} (hat : a < t) (htb : t < b)
-    (_hcont : ContinuousOn F (Icc a b))
     (hmin : ∀ s ∈ Ioo a b, F t ≤ F s)
     (hslope : ∀ ε > 0, ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ, t + h ≤ b →
       (F (t + h) - F t) / h ≤ C + ε) :

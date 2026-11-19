@@ -20,7 +20,7 @@ theorem exists_contMDiff_regularLevel_extension {E H M : Type*}
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [NormalSpace M]
     [SigmaCompactSpace M] (U : TopologicalSpace.Opens M)
-    (_hU : (U : Set M) ⊆ I.interior M) (f : M → ℝ) (c : ℝ)
+    (f : M → ℝ) (c : ℝ)
     (hf : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f U)
     (hreg : ∀ x ∈ U, f x = c → mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0)
     (hK : IsCompact {x | x ∈ U ∧ f x ≤ c}) :

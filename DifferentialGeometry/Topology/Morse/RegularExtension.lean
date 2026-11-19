@@ -30,7 +30,7 @@ theorem exists_regular_extension_agree
       ∀ x, x ∈ U → f x ≤ c → F =ᶠ[𝓝 x] f := by
   obtain ⟨F, hFs, hregF, hle, hFK⟩ :=
     DifferentialGeometry.Analysis.exists_contMDiff_regularLevel_extension
-      (I := I) U hU f c hf hreg hK
+      (I := I) U f c hf hreg hK
   refine ⟨F, hFs, hregF, ?_, hle, ?_, hFK⟩
   · intro x hx
     exact hU ((hle x).mp hx.le).1

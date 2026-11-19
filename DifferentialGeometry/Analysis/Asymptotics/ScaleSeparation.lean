@@ -17,7 +17,7 @@ theorem eventually_two_mul_max_lt_mul_of_scale_separation
     (hc : ∀ n, 0 < c n) (hR : ∀ n, 0 < R n)
     (hRQ : ∀ n, R n ≤ c n * Q n)
     (hscale : ∀ n : ℕ, ((n : ℝ) + 1) * max (((n : ℝ) + 1) / c n) (Q n) ≤ s n)
-    {A C : ℝ} (_hA : 0 ≤ A) (_hC : 0 ≤ C) :
+    {A C : ℝ} :
     ∀ᶠ n in atTop, 2 * max A (C * R n) < c n * s n := by
   obtain ⟨N, hN⟩ := exists_nat_gt (max (2 * A) (2 * C) + 1)
   filter_upwards [eventually_ge_atTop N] with n hn

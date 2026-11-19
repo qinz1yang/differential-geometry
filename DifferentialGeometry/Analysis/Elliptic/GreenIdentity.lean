@@ -142,7 +142,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem integral_inner_grad_eq_neg_integral_laplacian_mul
     (g : SmoothRiemannianMetric I M)
     {u : H1Compl g} (hu : u ∈ laplacianDomain g)
-    {ψ : M → ℝ} (hψ : ContMDiff I 𝓘(ℝ, ℝ) ∞ ψ) (_hψ_cs : HasCompactSupport ψ) :
+    {ψ : M → ℝ} (hψ : ContMDiff I 𝓘(ℝ, ℝ) ∞ ψ) :
     ∫ x, ((gradInnerCLM (I := I) (M := M) g ⟨ψ, hψ⟩ u :
           Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) x
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) =

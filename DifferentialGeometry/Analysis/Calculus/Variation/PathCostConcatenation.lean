@@ -44,7 +44,7 @@ end DifferentialGeometry.Analysis.Calculus
 namespace DifferentialGeometry.Analysis.Calculus
 
 theorem le_sInf_add_of_forall_le
-    {S : Set ℝ} {c A : ℝ} (hne : S.Nonempty) (_hb : BddBelow S)
+    {S : Set ℝ} {c A : ℝ} (hne : S.Nonempty)
     (h : ∀ x ∈ S, c ≤ x + A) :
     c ≤ sInf S + A := by
   refine le_of_forall_pos_le_add ?_

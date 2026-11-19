@@ -339,8 +339,7 @@ theorem heatD2Cancel_norm {t : ℝ} (ht : 0 < t) {K : ℝ≥0}
       rw [hsqrt, mul_comm]
       exact heatD2_half_bound ht v w y
   have hmain := MeasureTheory.norm_integral_sub_le_holder_of_integral_eq_zero
-    (K := fun y => heatD2 t v w y) (_hK := heatD2_int ht v w)
-    (_hK0 := integral_heatD2_zero ht v w) (r := 1 / 2) (Kc := K) hf x hmom
+    (K := fun y => heatD2 t v w y) (r := 1 / 2) (Kc := K) hf x hmom
   calc
     ‖heatD2Cancel t v w f x‖ =
         ‖∫ y : V, heatD2 t v w y • (f (x - y) - f x)‖ := by

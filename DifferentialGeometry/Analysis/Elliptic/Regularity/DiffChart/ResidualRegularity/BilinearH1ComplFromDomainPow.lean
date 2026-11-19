@@ -200,7 +200,7 @@ private lemma chosenInnerPartialChartPushedU_isWeakPartial
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 lemma locallyIntegrable_of_memLp_two_of_subset_compact
-    (K Ω' : Set EuclN) (_hK_compact : IsCompact K) (hΩ'_subset_K : Ω' ⊆ K)
+    (K Ω' : Set EuclN) (hΩ'_subset_K : Ω' ⊆ K)
     (hΩ'_meas : MeasurableSet Ω')
     {f : EuclN → ℝ}
     (hf_memLp_K : MemLp f 2 ((volume : Measure EuclN).restrict K)) :
@@ -292,12 +292,12 @@ private lemma chartPushedWeakPartialLp_ae_eq_chosenInner_on_open
        ) : EuclN → ℝ))
       ((volume : Measure EuclN).restrict Ω') :=
     locallyIntegrable_of_memLp_two_of_subset_compact
-      K Ω' hK_compact hΩ'_subset_K hΩ'_meas h_chartPushed_memLp_K
+      K Ω' hΩ'_subset_K hΩ'_meas h_chartPushed_memLp_K
   have h_chosenInner_localInt : LocallyIntegrable
       (chosenInnerPartialChartPushedU (I := I) (M := M) g α u_h i)
       ((volume : Measure EuclN).restrict Ω') :=
     locallyIntegrable_of_memLp_two_of_subset_compact
-      K Ω' hK_compact hΩ'_subset_K hΩ'_meas h_chosenInner_memLp_K
+      K Ω' hΩ'_subset_K hΩ'_meas h_chosenInner_memLp_K
   exact DeGiorgi.HasWeakPartialDeriv.ae_eq hΩ'_open
     h_chartPushed_restr h_chosenInner_restr
     h_chartPushed_localInt h_chosenInner_localInt

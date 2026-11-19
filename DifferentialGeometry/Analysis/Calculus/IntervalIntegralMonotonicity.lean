@@ -82,7 +82,7 @@ end DifferentialGeometry.Analysis
 namespace StrictAntiOn
 
 theorem surjOn_Ioc_of_tendsto_atTop {f : ℝ → ℝ} {a : ℝ}
-    (_hmono : StrictAntiOn f (Ici a)) (hcont : ContinuousOn f (Ici a))
+    (hcont : ContinuousOn f (Ici a))
     (hlim : Tendsto f atTop (𝓝 0)) : SurjOn f (Ici a) (Ioc 0 (f a)) := by
   intro y hy
   have hy0 : 0 < y := hy.1

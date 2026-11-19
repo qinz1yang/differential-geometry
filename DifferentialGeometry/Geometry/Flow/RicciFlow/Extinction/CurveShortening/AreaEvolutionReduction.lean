@@ -157,7 +157,7 @@ theorem two_pi_add_half_scalarMinimum_mul_le_areaError_of_localMin
     (C := -2 * Real.pi - scalarMinimum B.family t *
       loopFamilyLeastArea B.family.metric γ t / 2 +
       (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t)
-    (t := t) ht.1 ht.2 hcont hmin hslope'
+    (t := t) ht.1 ht.2 hmin hslope'
   linarith
 
 omit hNonempty [SigmaCompactSpace M] in

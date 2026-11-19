@@ -67,7 +67,7 @@ theorem lCost_le_add_lRegularizedAction_of_curvature_bound_on_carrier
       beta alpha hbeta.contMDiffOn halpha.contMDiffOn hbetaa hback ⟨K, hRm⟩
     simpa only [hbeta0] using hjoin
   have hmain := DifferentialGeometry.Analysis.Calculus.le_sInf_add_of_forall_le
-    hne hbdd hforall
+    hne hforall
   have hcost : sInf Sset = lCost S T p (alpha a) (a ^ 2) := by
     unfold Sset lCost
     congr 1

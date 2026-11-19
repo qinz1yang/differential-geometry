@@ -142,7 +142,6 @@ lemma capRadius_two_div_of_le_eight_sevenths {s : ℝ} (hs : 0 < s) (h : s ≤ 8
 
 lemma capRadius_surjOn : SurjOn capRadius (Ici 1) (Ioc 0 1) := by
   have h := StrictAntiOn.surjOn_Ioc_of_tendsto_atTop (f := capRadius) (a := 1)
-    capRadius_strictAntiOn
     (contDiffOn_capRadius.continuousOn.mono (fun y hy => by
       have hy' : (1 : ℝ) ≤ y := hy
       change (0 : ℝ) < y

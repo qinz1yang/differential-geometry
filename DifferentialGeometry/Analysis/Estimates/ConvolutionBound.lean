@@ -17,18 +17,13 @@ namespace Analysis
 theorem norm_l2_le_of_pointwise_convolution_bound {α V : Type*} [MeasurableSpace α]
     [NormedAddCommGroup V] (μ : Measure α)
     (Z : α → V) (C D : ℕ → α → V) (j : ℕ) (G R Λ : ℝ) (cC cCS cD cDS : ℕ → ℝ)
-    (hG : 0 ≤ G) (_hR : 0 ≤ R) (hΛ : 0 ≤ Λ)
-    (_hC_nn : ∀ i, 0 ≤ cC i) (_hCS_nn : ∀ i, 0 ≤ cCS i)
-    (_hD_nn : ∀ l, 0 ≤ cD l) (_hDS_nn : ∀ l, 0 ≤ cDS l)
+    (hG : 0 ≤ G) (hΛ : 0 ≤ Λ)
     (hZint : Integrable (fun x => ‖Z x‖ ^ 2) μ)
-    (_hCint : ∀ i, Integrable (fun x => ‖C i x‖ ^ 2) μ)
     (hDint : ∀ l, Integrable (fun x => ‖D l x‖ ^ 2) μ)
     (hpt : ∀ᵐ x ∂μ, ‖Z x‖ ^ 2 ≤ G * ∑ i ∈ Finset.range (j + 1),
       ‖C i x‖ ^ 2 * ∑ l ∈ Finset.range (j + 1 - i), ‖D l x‖ ^ 2)
-    (_hCL2 : ∀ i, (∫ x, ‖C i x‖ ^ 2 ∂μ) ≤ (cC i * (1 + R)) ^ 2)
     (hCsup : ∀ i x, ‖C i x‖ ≤ cCS i * (1 + R))
-    (hDL2 : ∀ l, (∫ x, ‖D l x‖ ^ 2 ∂μ) ≤ (cD l * Λ) ^ 2)
-    (_hDsup : ∀ l x, ‖D l x‖ ≤ cDS l * Λ) :
+    (hDL2 : ∀ l, (∫ x, ‖D l x‖ ^ 2 ∂μ) ≤ (cD l * Λ) ^ 2) :
     Real.sqrt (∫ x, ‖Z x‖ ^ 2 ∂μ) ≤
       Real.sqrt (G * ((∑ i ∈ Finset.range (j + 1), (cCS i * (1 + R)) ^ 2) *
           (∑ l ∈ Finset.range (j + 1), (cD l) ^ 2) +

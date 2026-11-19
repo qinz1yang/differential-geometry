@@ -369,7 +369,6 @@ def step
     {u_h : H1Compl (I := I) (M := M) g}
     {dirs_seq : ℕ → Fin (Module.finrank ℝ E)}
     {M_max K m : ℕ}
-    (_hm : m + 1 ≤ M_max)
     (B_m : CanonicalBundleWithMemWkp (I := I) (M := M) g α u_h dirs_seq
       M_max K m)
     (h_chart_H_m_plus_1 :
@@ -461,7 +460,7 @@ def canonicalBundleWithMemWkp
       rw [h_idx_eq] at h_step_memWkp_m
       exact CanonicalBundleWithMemWkp.step (I := I) (M := M)
         (g := g) (α := α) (u_h := u_h) (dirs_seq := dirs_seq)
-        (M_max := M_max) (K := K) (m := m) hm B_m
+        (M_max := M_max) (K := K) (m := m) B_m
         h_chart_H_m_plus_1 h_chart_H_m_plus_2 h_step_w1p_m h_step_memWkp_m
 
 def iteratedDiffChartBilinearDataCanonicalMemWkp

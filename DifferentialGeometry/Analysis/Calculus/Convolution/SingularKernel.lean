@@ -15,7 +15,7 @@ namespace MeasureTheory
 
 theorem norm_integral_sub_le_holder_of_integral_eq_zero {V F : Type*}
     [NormedAddCommGroup V] [MeasureSpace V] [NormedAddCommGroup F] [NormedSpace ℝ F]
-    (K : V → ℝ) (_hK : Integrable K) (_hK0 : ∫ y, K y = 0)
+    (K : V → ℝ)
     {r Kc : ℝ≥0} {f : V → F} (hf : HolderWith Kc r f) (x : V)
     (hmom : Integrable fun y => ‖y‖ ^ (r : ℝ) * ‖K y‖) :
     ‖∫ y, K y • (f (x - y) - f x)‖ ≤

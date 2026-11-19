@@ -155,7 +155,7 @@ theorem eq_of_snd_eq_of_isStableCrossingBlock {f : EuclideanSpace ℝ (Fin 2) �
   have hbz' : (A (ec z)).2.1 = b ((A (ec z)).1, (A (ec y)).2.2) := by
     simpa only [← ht] using hbz
   obtain ⟨hu, hv⟩ :=
-    DifferentialGeometry.Analysis.eq_of_eq_of_lipschitz hLa hLb hprod hLipa hLipb
+    DifferentialGeometry.Analysis.eq_of_eq_of_lipschitz hLa hprod hLipa hLipb
       hay hby haz' hbz'
   have hAeq : A (ec y) = A (ec z) := Prod.ext_iff.2 ⟨hu, Prod.ext_iff.2 ⟨hv, ht⟩⟩
   have hecyz : ec y = ec z := by

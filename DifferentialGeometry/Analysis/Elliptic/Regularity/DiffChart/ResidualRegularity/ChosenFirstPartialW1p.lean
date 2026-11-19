@@ -154,12 +154,12 @@ theorem chartPushedWeakPartialLp_ae_eq_chosenFirstPartial_on_precompact_open
        ) : EuclN → ℝ))
       ((volume : Measure EuclN).restrict Ω') :=
     locallyIntegrable_of_memLp_two_of_subset_compact
-      K Ω' hK_compact hΩ'_subset_K hΩ'_meas h_chartPushed_memLp_K
+      K Ω' hΩ'_subset_K hΩ'_meas h_chartPushed_memLp_K
   have h_chosenFirst_localInt : LocallyIntegrable
       (chartPushedChosenFirstPartial (I := I) (M := M) g α u_h i)
       ((volume : Measure EuclN).restrict Ω') :=
     locallyIntegrable_of_memLp_two_of_subset_compact
-      K Ω' hK_compact hΩ'_subset_K hΩ'_meas h_chosenFirst_memLp_K
+      K Ω' hΩ'_subset_K hΩ'_meas h_chosenFirst_memLp_K
   exact DeGiorgi.HasWeakPartialDeriv.ae_eq hΩ'_open
     h_chartPushed_isWeakPartial_Ω' h_chosenFirst_isWeakPartial_Ω'
     h_chartPushed_localInt h_chosenFirst_localInt

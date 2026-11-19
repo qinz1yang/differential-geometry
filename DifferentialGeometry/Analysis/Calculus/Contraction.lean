@@ -45,7 +45,7 @@ theorem exists_fixedPoint_affineSimilarity {E : Type*}
 namespace Analysis
 
 theorem eq_of_eq_of_lipschitz {a b : ℝ × ℝ → ℝ} {La Lb : ℝ}
-    (hLa : 0 ≤ La) (_hLb : 0 ≤ Lb) (hprod : La * Lb < 1)
+    (hLa : 0 ≤ La) (hprod : La * Lb < 1)
     (ha : ∀ x x' t, |a (x, t) - a (x', t)| ≤ La * |x - x'|)
     (hb : ∀ y y' t, |b (y, t) - b (y', t)| ≤ Lb * |y - y'|)
     {x y x' y' t : ℝ} (hx : x = a (y, t)) (hy : y = b (x, t))

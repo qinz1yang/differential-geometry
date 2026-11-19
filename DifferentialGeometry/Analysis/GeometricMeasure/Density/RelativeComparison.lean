@@ -116,7 +116,7 @@ theorem mul_measure_le_of_le_relativeUpperDensity
     (μ ν : OuterMeasure X) (hμ : OuterMeasure.IsBorelRegular μ)
     (hν : OuterMeasure.IsBorelRegular ν) (hopenμ : OuterMeasure.IsOpenSigmaFinite μ)
     (hopenν : OuterMeasure.IsOpenSigmaFinite ν) (hV : HasSymmetricVitaliProperty ν)
-    (A : Set X) {t : ℝ} (_ht : 0 ≤ t)
+    (A : Set X) {t : ℝ}
     (hden : ∀ x ∈ A, ENNReal.ofReal t ≤ outerRelativeUpperDensity μ ν x) :
     ENNReal.ofReal t * ν A ≤ μ A :=
   mul_measure_le_of_le_outerRelativeUpperDensity μ ν hμ hν hopenμ hopenν hV A _ hden
