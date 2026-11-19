@@ -17,7 +17,7 @@ noncomputable section
 open Complex
 open scoped ComplexConjugate
 
-open DifferentialGeometry.Geometry.Hyperbolic (norm_mob_ofReal_lt_one norm_mob_ofReal_sq bracket_identity_real canon_add_aux bracketCof cay uncay cay_pos radTan oplus_radTan uncay_lt_one neg_one_lt_uncay uncay_pos cay_mul_cay cay_lt_cay radTan_comm radTan_lt_one radTan_pos)
+open DifferentialGeometry.Geometry.Hyperbolic (norm_mob_ofReal_lt_one bracket_identity_real canon_add_aux bracketCof cay uncay cay_pos radTan oplus_radTan uncay_lt_one neg_one_lt_uncay uncay_pos cay_mul_cay cay_lt_cay radTan_comm radTan_lt_one radTan_pos)
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
@@ -53,7 +53,7 @@ theorem canon_add_aux {a b x y t : ℝ} (ht : Geometry.Hyperbolic.oplus x y = t)
 theorem norm_mob_ofReal_sq {t : ℝ} {W : ℂ} (h : 1 - (t : ℂ) * W ≠ 0) :
     ‖Complex.diskMoebius (t : ℂ) W‖ ^ 2 * ((1 - t * W.re) ^ 2 + t ^ 2 * W.im ^ 2) =
       (W.re - t) ^ 2 + W.im ^ 2 := by
-  exact DifferentialGeometry.Geometry.Hyperbolic.norm_mob_ofReal_sq h
+  exact Complex.norm_diskMoebius_ofReal_sq h
 
 def pairCof (t a b : ℝ) (W : ℂ) : ℝ :=
   (1 + a * b) / ((1 - ‖W‖ * a) * (1 - ‖Complex.diskMoebius (t : ℂ) W‖ * b)) *
