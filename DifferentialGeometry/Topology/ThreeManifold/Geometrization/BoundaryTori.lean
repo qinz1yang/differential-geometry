@@ -46,6 +46,10 @@ theorem image_cast {C : CompactCarrier.{u}} {n m : ℕ} (Γ : BoundaryTori C n) 
   subst hn
   rfl
 
+theorem torusMap_mem_collar_target {C : CompactCarrier.{u}} {n : ℕ} (T : BoundaryTori C n)
+    (a : Fin n) (t : Torus) : T.torusMap a t ∈ (T.collar a).target :=
+  (T.collar a).map_source ((T.source_eq a).symm ▸ zero_mem_halfCollarSource t)
+
 theorem exists_collar_mem_openPartition {C : CompactCarrier.{u}} {n : ℕ} (R : BoundaryTori C n)
     {m : ℕ} {O : Fin m → Set C.Carrier} (hOo : ∀ j, IsOpen (O j))
     (hOd : Pairwise (Disjoint on O)) (hOc : ∀ x, ∃ j, x ∈ O j) :

@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormRP3Pieces
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecPorts
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamFacesBase
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.BoundaryTori
 
 @[expose] public section
 
@@ -203,8 +204,8 @@ theorem faces_torusFaced {W : CompactCarrier.{u}} (v : Vertex W)
   · rintro _ ⟨t, rfl⟩ ⟨s, hs⟩
     have h := ψ.injective hs
     exact Set.disjoint_left.mp (R.external.disjoint hij.symm)
-      (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.PortRestriction.torusMap_mem_target R.external j s)
-      (h ▸ DifferentialGeometry.Topology.ThreeManifold.GraphManifold.PortRestriction.torusMap_mem_target R.external i t)
+      (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.BoundaryTori.torusMap_mem_collar_target R.external j s)
+      (h ▸ DifferentialGeometry.Topology.ThreeManifold.GraphManifold.BoundaryTori.torusMap_mem_collar_target R.external i t)
   · ext q
     simp only [mem_iUnion, mem_range]
     constructor

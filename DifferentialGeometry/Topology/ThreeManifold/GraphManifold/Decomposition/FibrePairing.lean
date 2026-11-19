@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreCollarAvoidance
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePairingOrientation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePairingTopology
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -39,20 +40,6 @@ variable {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1)
 variable (hleft : ∀ j, (shrinkHalfCollar hδ (G.pairing.leftCollar j)).target ⊆ O.source)
 variable (hright : ∀ j, (shrinkHalfCollar hδ (G.pairing.rightCollar j)).target ⊆ O.source)
 
-theorem fibreRetainedCollar_source
-    (c : PartialDiffeomorph halfCollarModel G.cutCarrier.model
-      (Torus × EuclideanHalfSpace 1) G.cutCarrier.Carrier ∞)
-    (hc : c.source = halfCollarSource) (ha : c.target ⊆ O.source) :
-    (c.trans O).source = halfCollarSource := by
-  ext p
-  change (p ∈ c.source ∧ c p ∈ O.source) ↔ p ∈ halfCollarSource
-  constructor
-  · intro hp
-    exact hc ▸ hp.1
-  · intro hp
-    have hs : p ∈ c.source := hc.symm ▸ hp
-    exact ⟨hs, ha (c.map_source hs)⟩
-
 include hO in
 private theorem fibreRetainedCollar_apply
     (c : PartialDiffeomorph halfCollarModel G.cutCarrier.model
@@ -76,9 +63,11 @@ theorem fibreRetainedCollars_reversing (j : Fin G.pairing.count) :
   let f := m.prodCongr (Diffeomorph.refl (𝓡∂ 1) (EuclideanHalfSpace 1) ∞)
   let r' := f.toPartialDiffeomorph.trans r
   have hl : l.source = halfCollarSource :=
-    G.fibreRetainedCollar_source K O (P.leftCollar j) (P.left_source j) (hleft j)
+    (PartialDiffeomorph.trans_source_eq_of_target_subset (P.leftCollar j) O (hleft j)).trans
+      (P.left_source j)
   have hr : r.source = halfCollarSource :=
-    G.fibreRetainedCollar_source K O (P.rightCollar j) (P.right_source j) (hright j)
+    (PartialDiffeomorph.trans_source_eq_of_target_subset (P.rightCollar j) O (hright j)).trans
+      (P.right_source j)
   have hr' : r'.source = halfCollarSource := by
     ext p
     change (p ∈ univ ∧ (m p.1, p.2) ∈ r.source) ↔ p ∈ halfCollarSource
@@ -106,10 +95,12 @@ def fibreRetainedPairing : TorusPairing K where
   matching_eq := G.fibreRetainedGluing_matching φ h3 hI K ι hι hrange
   leftCollar j := (shrinkHalfCollar hδ (G.pairing.leftCollar j)).trans O
   rightCollar j := (shrinkHalfCollar hδ (G.pairing.rightCollar j)).trans O
-  left_source j := G.fibreRetainedCollar_source K O _
-    (shrinkHalfCollar_source hδ hδ1 (G.pairing.left_source j)) (hleft j)
-  right_source j := G.fibreRetainedCollar_source K O _
-    (shrinkHalfCollar_source hδ hδ1 (G.pairing.right_source j)) (hright j)
+  left_source j := (PartialDiffeomorph.trans_source_eq_of_target_subset
+    (shrinkHalfCollar hδ (G.pairing.leftCollar j)) O (hleft j)).trans
+      (shrinkHalfCollar_source hδ hδ1 (G.pairing.left_source j))
+  right_source j := (PartialDiffeomorph.trans_source_eq_of_target_subset
+    (shrinkHalfCollar hδ (G.pairing.rightCollar j)) O (hright j)).trans
+      (shrinkHalfCollar_source hδ hδ1 (G.pairing.right_source j))
   left_zero j t := by
     apply hι.injective
     rw [G.fibreRetainedCollar_apply K ι O hO _

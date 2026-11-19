@@ -29,6 +29,17 @@ theorem trans_source (Φ : PartialDiffeomorph I J M N n) (Ψ : PartialDiffeomorp
   rw [show (Φ.trans Ψ).source = (Φ.toPartialEquiv.trans Ψ.toPartialEquiv).source from rfl]
   exact PartialEquiv.trans_source _ _
 
+theorem trans_source_eq_of_target_subset (Φ : PartialDiffeomorph I J M N n)
+    (Ψ : PartialDiffeomorph J K N P n) (h : Φ.target ⊆ Ψ.source) :
+    (Φ.trans Ψ).source = Φ.source := by
+  rw [trans_source]
+  ext x
+  constructor
+  · intro hx
+    exact hx.1
+  · intro hx
+    exact ⟨hx, h (Φ.map_source hx)⟩
+
 theorem symm_source (Φ : PartialDiffeomorph I J M N n) : Φ.symm.source = Φ.target := rfl
 
 theorem symm_target (Φ : PartialDiffeomorph I J M N n) : Φ.symm.target = Φ.source := rfl

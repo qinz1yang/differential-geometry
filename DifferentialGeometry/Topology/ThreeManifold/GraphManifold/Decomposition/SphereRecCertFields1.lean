@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCertCircleApplications
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCertIndex
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.BoundaryTori
 public import DifferentialGeometry.Topology.Subtype
 
 @[expose] public section
@@ -89,7 +90,7 @@ theorem ccV_externalOwner
   set ā := (PortRestriction.componentPortEquiv X.capping.retained DQ i a).1
   let t : Torus := (1, 1)
   have hx : E.torusMap (Fin.cast X.hn ā) t ∈ (E.collar (Fin.cast X.hn ā)).target :=
-    PortRestriction.torusMap_mem_target E _ t
+    BoundaryTori.torusMap_mem_collar_target E _ t
   have hpiece : X.transport '' (E.collar (Fin.cast X.hn ā)).target ⊆ DQ.piece i := by
     rw [X.transport_image_externalTarget]
     have h := PortRestriction.target_subset_of_port X.capping.retained DQ i

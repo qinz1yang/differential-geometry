@@ -612,7 +612,7 @@ theorem portPiece_eq_of_face {f : Fin D.faceCount} (hf : D.ccF c X DQ i f) {a : 
   rw [hface, X.transport_image_range_torusMap] at hsub
   let t : Torus := (1, 1)
   exact PortRestriction.portPiece_eq_iff.mpr (BoundaryTori.collar_target_subset_piece_of_mem _ DQ _
-    (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.PortRestriction.torusMap_mem_target _ _ t) (hsub ⟨t, rfl⟩))
+    (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.BoundaryTori.torusMap_mem_collar_target _ _ t) (hsub ⟨t, rfl⟩))
 
 theorem ccT_of_face {f : Fin D.faceCount} (hf : D.ccF c X DQ i f) {d : Fin D.torusSeamCount}
     {b : Bool} (hk : D.faceKind f = .torusSeam d b) : D.ccT c X DQ i d := by

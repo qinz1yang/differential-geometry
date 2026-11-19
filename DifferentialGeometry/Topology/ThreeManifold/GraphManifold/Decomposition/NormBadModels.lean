@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ModelsApplications
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormMeasure
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecPorts
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.BoundaryTori
 public import DifferentialGeometry.Topology.FundamentalGroup.SurfaceNonHomeomorph
 
 @[expose] public section
@@ -70,8 +71,8 @@ theorem Vertex.disjoint_rawTorus (v : Vertex W) (R : RawGraphPresentation X)
   rintro _ ⟨t, rfl⟩ ⟨s, hs⟩
   have h := ψ.injective (v.piece.injective hs)
   exact Set.disjoint_left.mp (R.external.disjoint hij.symm)
-    (PortRestriction.torusMap_mem_target R.external j s)
-    (h ▸ PortRestriction.torusMap_mem_target R.external i t)
+    (BoundaryTori.torusMap_mem_collar_target R.external j s)
+    (h ▸ BoundaryTori.torusMap_mem_collar_target R.external i t)
 
 end RawBoundary
 

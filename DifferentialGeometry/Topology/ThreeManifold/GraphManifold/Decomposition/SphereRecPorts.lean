@@ -24,9 +24,6 @@ namespace PortRestriction
 
 variable {Q : CompactCarrier.{u}} {m : ℕ} (T : BoundaryTori Q m) (DQ : Q.Components)
 
-theorem torusMap_mem_target (a : Fin m) (t : Torus) : T.torusMap a t ∈ (T.collar a).target :=
-  (T.collar a).map_source ((T.source_eq a).symm ▸ zero_mem_halfCollarSource t)
-
 def portPiece (a : Fin m) : Fin DQ.count :=
   (T.existsUnique_collar_target_subset_piece DQ a).exists.choose
 
@@ -117,7 +114,7 @@ theorem boundary_restrictComponent (hT : Q.model.boundary Q.Carrier = T.image)
     obtain ⟨a, t, hat⟩ := mem_iUnion.mp hx'
     have ha : portPiece T DQ a = i := by
       by_contra hne
-      have hmem := target_subset_portPiece T DQ a (torusMap_mem_target T a t)
+      have hmem := target_subset_portPiece T DQ a (BoundaryTori.torusMap_mem_collar_target T a t)
       rw [hat] at hmem
       exact Set.disjoint_left.mp (DQ.disjoint hne) hmem x.property
     refine mem_iUnion.mpr ⟨(componentPortEquiv T DQ i).symm ⟨a, ha⟩, t, Subtype.ext ?_⟩
