@@ -57,15 +57,4 @@ theorem slice_canonical {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P
       obtain ⟨W, -⟩ := Hp.canonical v hv0 x hx
       exact ⟨W⟩)
 
-theorem slice_scalar_spread {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
-    (Hp : AnalyticSurgeryProfile F δ) (s : RegularSlice F.observation)
-    (v : Icc (0 : ℝ) s.history.horizon)
-    (x : (s.history.stage (s.history.activeStage v)).Carrier) {Mb : ℝ} (hMb : 0 < Mb)
-    (hNM : (Hp.parameters.neckRadius v ^ 2)⁻¹ ≤ Mb)
-    (hx : metricScalarAt (s.history.stageMetric (s.history.activeStage v) v) x ≤ Mb) :
-    ∀ y ∈ riemannianBallOf (s.history.stageMetric (s.history.activeStage v) v) x
-        (Real.sqrt (2 * Hp.C2 * Mb))⁻¹,
-      metricScalarAt (s.history.stageMetric (s.history.activeStage v) v) y < 2 * Hp.C2 * Mb :=
-  cn_scalar_spread _ Hp.C2_ge_one (slice_canonical Hp s v) x hMb hNM hx
-
 end DifferentialGeometry.RicciFlow.LongTime

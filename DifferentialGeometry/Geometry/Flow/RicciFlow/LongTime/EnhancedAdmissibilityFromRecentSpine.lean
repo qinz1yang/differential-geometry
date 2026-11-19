@@ -1,6 +1,10 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedSurgeryProfileFromTwoCombinedResidualEstimates
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CappedTowerCollar
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InitialRecordSlots
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeWindowNeckCeilingDistance
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionResidual
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeFromRecentData
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateTimeCoreFromLateLinkedRecords
 
 @[expose] public section
@@ -51,14 +55,6 @@ theorem a12EnhancedFull_v11fin0
         (hGate P g e'
           (fun _ _ => (min_le_left _ _).trans ((min_le_left _ _).trans (min_le_right _ _)))
           (fun _ _ => min_le_right _ _))))
-
-theorem fin2_of_fin0 (P : OrientedThreeStage.{u}) (g : P.Metric) :
-    type_of% (a12EnhancedFull_v11fin0 P g) → type_of% (exists_enhancedSurgeryProfile_of_twoConj2Estimates P g) :=
-  fun h _ _ => h
-
-theorem fin_of_fin0 (P : OrientedThreeStage.{u}) (g : P.Metric) :
-    type_of% (a12EnhancedFull_v11fin0 P g) → type_of% (enhanced_surgery_full_existence_of_five_residual_estimates P g) :=
-  fun h _ _ _ _ _ => h
 
 end ObservedHistory
 end DifferentialGeometry.RicciFlow.Surgery.Topology
