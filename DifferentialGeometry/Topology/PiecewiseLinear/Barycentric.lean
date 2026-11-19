@@ -203,6 +203,31 @@ theorem weights_eq {s : Finset E} (hs : AffineIndependent ℝ ((↑) : s → E))
     (hwx : ∑ v ∈ s, w v • v = x) : ∀ v ∈ s, weights s x v = w v :=
   eq_on_of_sum_smul_eq hs (sum_weights hx) hw ((sum_weights_smul hx).trans hwx.symm)
 
+theorem weights_eq_of_subset [DecidableEq E] {s t : Finset E}
+    (hs : AffineIndependent ℝ ((↑) : s → E)) (hts : t ⊆ s) {x : E}
+    (hxt : x ∈ convexHull ℝ (t : Set E)) :
+    ∀ v ∈ s, weights s x v = if v ∈ t then weights t x v else 0 := by
+  have hxs : x ∈ convexHull ℝ (s : Set E) := convexHull_mono (Finset.coe_subset.mpr hts) hxt
+  refine weights_eq hs hxs ?_ ?_
+  · rw [Finset.sum_ite_mem, Finset.inter_eq_right.mpr hts]
+    exact sum_weights hxt
+  · simp_rw [ite_smul, zero_smul]
+    rw [Finset.sum_ite_mem, Finset.inter_eq_right.mpr hts]
+    exact sum_weights_smul hxt
+
+theorem weights_eq_of_subset_of_mem {s t : Finset E} (hs : AffineIndependent ℝ ((↑) : s → E))
+    (hts : t ⊆ s) {x : E} (hxt : x ∈ convexHull ℝ (t : Set E)) {v : E} (hv : v ∈ t) :
+    weights s x v = weights t x v := by
+  classical
+  rw [weights_eq_of_subset hs hts hxt v (hts hv), ite_eq_left hv]
+
+theorem weights_eq_zero_of_subset_of_notMem {s t : Finset E}
+    (hs : AffineIndependent ℝ ((↑) : s → E)) (hts : t ⊆ s) {x : E}
+    (hxt : x ∈ convexHull ℝ (t : Set E)) {v : E} (hvs : v ∈ s) (hvt : v ∉ t) :
+    weights s x v = 0 := by
+  classical
+  rw [weights_eq_of_subset hs hts hxt v hvs, ite_eq_right hvt]
+
 theorem weights_combo {s : Finset E} (hs : AffineIndependent ℝ ((↑) : s → E)) {a b : E}
     (ha : a ∈ convexHull ℝ (s : Set E)) (hb : b ∈ convexHull ℝ (s : Set E)) {α β : ℝ}
     (hα : 0 ≤ α) (hβ : 0 ≤ β) (hab : α + β = 1) :

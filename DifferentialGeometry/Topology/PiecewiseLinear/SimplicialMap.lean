@@ -45,31 +45,6 @@ theorem carrierFace_subset {K : Geometry.SimplicialComplex ℝ E} {x : E} (hx : 
   face_subset_of_mem_openSimplex_of_mem_convexHull K (carrierFace_mem hx) hs
     (mem_openSimplex_carrierFace hx) hxs
 
-theorem weights_eq_of_subset [DecidableEq E] {s t : Finset E}
-    (hs : AffineIndependent ℝ ((↑) : s → E)) (hts : t ⊆ s) {x : E}
-    (hxt : x ∈ convexHull ℝ (t : Set E)) :
-    ∀ v ∈ s, weights s x v = if v ∈ t then weights t x v else 0 := by
-  have hxs : x ∈ convexHull ℝ (s : Set E) := convexHull_mono (Finset.coe_subset.mpr hts) hxt
-  refine weights_eq hs hxs ?_ ?_
-  · rw [Finset.sum_ite_mem, Finset.inter_eq_right.mpr hts]
-    exact sum_weights hxt
-  · simp_rw [ite_smul, zero_smul]
-    rw [Finset.sum_ite_mem, Finset.inter_eq_right.mpr hts]
-    exact sum_weights_smul hxt
-
-theorem weights_eq_of_subset_of_mem {s t : Finset E} (hs : AffineIndependent ℝ ((↑) : s → E))
-    (hts : t ⊆ s) {x : E} (hxt : x ∈ convexHull ℝ (t : Set E)) {v : E} (hv : v ∈ t) :
-    weights s x v = weights t x v := by
-  classical
-  rw [weights_eq_of_subset hs hts hxt v (hts hv), ite_eq_left hv]
-
-theorem weights_eq_zero_of_subset_of_notMem {s t : Finset E}
-    (hs : AffineIndependent ℝ ((↑) : s → E)) (hts : t ⊆ s) {x : E}
-    (hxt : x ∈ convexHull ℝ (t : Set E)) {v : E} (hvs : v ∈ s) (hvt : v ∉ t) :
-    weights s x v = 0 := by
-  classical
-  rw [weights_eq_of_subset hs hts hxt v hvs, ite_eq_right hvt]
-
 noncomputable def simplicialMap (K : Geometry.SimplicialComplex ℝ E) (φ : E → F) (x : E) : F :=
   ∑ v ∈ carrierFace K x, weights (carrierFace K x) x v • φ v
 

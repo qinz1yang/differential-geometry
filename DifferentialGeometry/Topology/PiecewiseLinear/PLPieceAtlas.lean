@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundarySphere
 public import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiecewiseLinearTransport
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Compression
 
 @[expose] public section
 
@@ -171,5 +172,17 @@ theorem plPresentation_of_plPieceAtlas_set {X : Type u} [TopologicalSpace X] [T2
       exact ⟨⟨y, hy⟩, hyS, rfl⟩
   rw [heq, ← htr.1.image_eq]
   exact (isPolyhedron_space S.complex).image_of_isPiecewiseAffineOn htr.2.1 htr.1.injOn
+
+theorem plPresentation_of_plPieceAtlas_set_of_isTriangulationOrientable {X : Type u} [TopologicalSpace X] [T2Space X]
+    [CompactSpace X] [Nonempty X] {Y : Set X}
+    (hA : ∃ A : ChartedSpace (EuclideanSpace ℝ (Fin 3)) X,
+      letI := A
+      HasGroupoid X (plGroupoid 3) ∧
+        ∃ N : ℕ, Nonempty (PLPieceIn (EuclideanSpace ℝ (Fin N)) 3 X Y))
+    (hO : IsTriangulationOrientable X) :
+    ∃ (N : ℕ) (K : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin N)))
+      (_ : Finite K.faces) (h : K.space ≃ₜ X), IsCombinatorialManifold 3 K ∧ IsOrientable 3 K ∧
+        IsPolyhedron (((↑) : K.space → EuclideanSpace ℝ (Fin N)) '' (h ⁻¹' Y)) :=
+  _root_.DifferentialGeometry.Topology.PiecewiseLinear.plPresentation_of_plPieceAtlas_set hA hO
 
 end DifferentialGeometry.Topology.PiecewiseLinear

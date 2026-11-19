@@ -100,18 +100,6 @@ theorem centroid_mem_convexHull_of_subset {T : Finset E} {f : Finset E} (hfT : f
   convexHull_mono (Finset.coe_subset.mpr hfT)
     (openSimplex_subset_convexHull f (centroid_mem_openSimplex hf))
 
-theorem weights_centroid_of_mem {T : Finset E} (hT : AffineIndependent ℝ ((↑) : T → E))
-    {f : Finset E} (hfT : f ⊆ T) (hf : f.Nonempty) {v : E} (hv : v ∈ f) :
-    weights T (f.centroid ℝ id) v = (f.card : ℝ)⁻¹ := by
-  classical
-  rw [weights_centroid hT hfT hf (hfT hv), ite_eq_left hv]
-
-theorem weights_centroid_of_notMem {T : Finset E} (hT : AffineIndependent ℝ ((↑) : T → E))
-    {f : Finset E} (hfT : f ⊆ T) (hf : f.Nonempty) {v : E} (hv : v ∈ T) (hvf : v ∉ f) :
-    weights T (f.centroid ℝ id) v = 0 := by
-  classical
-  rw [weights_centroid hT hfT hf hv, ite_eq_right hvf]
-
 theorem exists_weights_of_mem_convexHull_image [DecidableEq E] {T : Finset E}
     (hT : AffineIndependent ℝ ((↑) : T → E)) {d : Finset (Finset E)}
     (hd : ∀ s ∈ d, s.Nonempty ∧ s ⊆ T) {x : E}
