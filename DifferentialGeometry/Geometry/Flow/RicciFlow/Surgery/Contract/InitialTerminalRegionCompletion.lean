@@ -1,7 +1,11 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.InitialTerminalRegionFrontier
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ExteriorRegion
+public import DifferentialGeometry.Topology.ThreeManifold.SphericalRegionExterior
+public import DifferentialGeometry.Topology.Connected.CoverBySides
+public import DifferentialGeometry.Topology.Manifold.InteriorImage
+public import DifferentialGeometry.Topology.SphereSeparation.NormalChartHalves
+public import DifferentialGeometry.Topology.ThreeManifold.SphereSeparation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SmoothCutCapTransitionInstance
 
 @[expose] public section

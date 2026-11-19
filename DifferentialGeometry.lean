@@ -17982,7 +17982,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Even
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventRetainedVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventSurvivorMap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventTimeNonaccumulation
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ExteriorRegion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ExtinctEventExistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ExtinctEventModelConstruction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ExtinctionBound

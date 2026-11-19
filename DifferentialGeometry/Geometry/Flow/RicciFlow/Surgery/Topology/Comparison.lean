@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ComparisonSupportRegion
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ExteriorRegion
+public import DifferentialGeometry.Topology.ThreeManifold.SphericalRegionExterior
 public import DifferentialGeometry.Topology.Connected.Components
 public import Mathlib.Analysis.Normed.Group.Basic
 public import DifferentialGeometry.Topology.ThreeManifold.Homology
@@ -238,7 +238,7 @@ theorem rfs_comparison_support_of_region_data
      support_terminal := G.support_terminal_of_region c S hregion
      boundaryLabel := hlabel
      boundary_eq := hboundary
-     exterior := Classical.choice (exists_exteriorRegions (G.Parent c) S)
+     exterior := Classical.choice (DifferentialGeometry.Topology.ThreeManifold.exists_exteriorRegions (G.Parent c) S)
      localCollapse := G.localCollapseMap c
      localCollapse_eq := fun _ _ => rfl
      tip := G.tipPoint c

@@ -93,38 +93,6 @@ theorem splittingCarrierOrientation_eq_iff
         oM.val (φ s).val :=
   ambientSplitSmoothOrientation_eq_iff _ _
 
-omit [IsManifold IS ∞ S] in
-theorem splittingCarrierFrame_apply
-    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
-    (hr : 2 ≤ r)
-    (hnorm : ∀ (x : M) (v : TangentSpace I x),
-      ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
-    (e : M ≃ᵢ WithLp 2 (F × Y)) (bF : Basis ιF ℝ F)
-    (σ : ιF ⊕ Fin (finrank ℝ V) ≃ Fin (finrank ℝ E)) (φ : S → {x : M // (e x).fst = 0})
-    (hφ : letI := splittingFactorChartedSpace g hr hnorm e; ContMDiff IS IZ 1 φ)
-    (hinj : letI := splittingFactorChartedSpace g hr hnorm e;
-      ∀ s, Injective (mfderiv IS IZ φ s))
-    (s : S) (b : Basis (Fin (finrank ℝ V)) ℝ V) :
-    letI := splittingFactorChartedSpace g hr hnorm e
-    (∀ a, splitFrameBasis bF b σ (ambientSplitFrameEquiv I IS (Subtype.val ∘ φ)
-        (fun s => splittingFrame g e (φ s).val)
-        (bijective_splittingFrame_carrier g hr hnorm e bF σ φ hφ hinj) s).toLinearEquiv
-          (σ (Sum.inl a)) = splittingFrame g e (φ s).val (bF a)) ∧
-    (∀ i, splitFrameBasis bF b σ (ambientSplitFrameEquiv I IS (Subtype.val ∘ φ)
-        (fun s => splittingFrame g e (φ s).val)
-        (bijective_splittingFrame_carrier g hr hnorm e bF σ φ hφ hinj) s).toLinearEquiv
-          (σ (Sum.inr i)) =
-        mfderiv IZ I (Subtype.val : {x : M // (e x).fst = 0} → M) (φ s)
-          (mfderiv IS IZ φ s (b i))) := by
-  let _ := splittingFactorChartedSpace g hr hnorm e
-  refine ⟨fun a => ?_, fun i => ?_⟩
-  · rw [splitFrameBasis_apply_inl]
-    exact ambientSplitFrame_inl I IS (Subtype.val ∘ φ) (fun s => splittingFrame g e (φ s).val) s
-      (bF a)
-  · rw [splitFrameBasis_apply_inr]
-    exact (ambientSplitFrame_inr I IS (Subtype.val ∘ φ) (fun s => splittingFrame g e (φ s).val) s
-      (b i)).trans (mfderiv_val_comp_carrier g hr hnorm e φ hφ s (b i))
-
 omit [FiniteDimensional ℝ V] [IsManifold IS ∞ S] in
 theorem splittingCarrierFrame_eq_mfderiv_product
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))

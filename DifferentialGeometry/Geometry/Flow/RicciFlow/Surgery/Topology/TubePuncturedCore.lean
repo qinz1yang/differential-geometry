@@ -280,19 +280,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
 variable {M : Type*} [TopologicalSpace M] [T2Space M]
     [LocallyPathConnectedSpace M] [SimplyConnectedSpace M] (T : TubeSystem M)
 
-theorem simplyConnectedSpace_connectedComponentIn_puncturedCore
-    (hopen : ∀ a, IsOpen (T.removedBand a))
-    {x : M} (hx : x ∈ T.puncturedCore) :
-    SimplyConnectedSpace ↥(connectedComponentIn T.puncturedCore x) := by
-  let _ : SimplyConnectedSpace (Sphere 2) :=
-    DifferentialGeometry.Topology.sphereTwoSimplyConnectedSpace
-  have heq := T.puncturedCore_eq_compl_iUnion_middleSphereCollar_zero_range hopen
-  simp only [T.middleSphereCollar_zero] at heq
-  rw [heq] at hx ⊢
-  exact DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar.simplyConnectedSpace_connectedComponentIn_compl_iUnion
-    (fun a => T.middleSphereCollar a (hopen a))
-    (T.pairwise_disjoint_middleSphereCollar_range hopen) hx
-
 theorem componentwiseSimplyConnected_of_isOpen_removedBand
     (hopen : ∀ a, IsOpen (T.removedBand a)) :
     T.componentwiseSimplyConnected := by
@@ -303,8 +290,18 @@ theorem componentwiseSimplyConnected_of_isOpen_removedBand
   change SimplyConnectedSpace {y : ↥T.puncturedCore |
     ConnectedComponents.mk y = ConnectedComponents.mk x}
   rw [hset]
-  exact (DifferentialGeometry.Topology.simplyConnectedSpace_connectedComponentIn_iff x.2).mp
-    (T.simplyConnectedSpace_connectedComponentIn_puncturedCore hopen x.2)
+  let y : M := x.1
+  have hsc : SimplyConnectedSpace ↥(connectedComponentIn T.puncturedCore y) := by
+    let _ : SimplyConnectedSpace (Sphere 2) :=
+      DifferentialGeometry.Topology.sphereTwoSimplyConnectedSpace
+    have hx : y ∈ T.puncturedCore := x.2
+    have heq := T.puncturedCore_eq_compl_iUnion_middleSphereCollar_zero_range hopen
+    simp only [T.middleSphereCollar_zero] at heq
+    rw [heq] at hx ⊢
+    exact DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar.simplyConnectedSpace_connectedComponentIn_compl_iUnion
+      (fun a => T.middleSphereCollar a (hopen a))
+      (T.pairwise_disjoint_middleSphereCollar_range hopen) hx
+  exact (DifferentialGeometry.Topology.simplyConnectedSpace_connectedComponentIn_iff x.2).mp (by simpa [y] using hsc)
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
 

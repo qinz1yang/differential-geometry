@@ -60,16 +60,6 @@ section Scaling
 variable (c : ℝ) (hc : 0 < c)
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem _root_.DifferentialGeometry.Geometry.Curvature.scaleMetric_normalized_eq (hQ : 0 < metricScalarAt g x) :
-    DifferentialGeometry.scaleMetric (metricScalarAt (DifferentialGeometry.scaleMetric c hc g) x)
-        (metricScalarAt_scaleMetric_pos c hc hQ) (DifferentialGeometry.scaleMetric c hc g) =
-      DifferentialGeometry.scaleMetric (metricScalarAt g x) hQ g := by
-  apply SmoothRiemannianMetric.ext_inner
-  intro y v w
-  rw [scaleMetric_inner, scaleMetric_inner, scaleMetric_inner, metricScalarAt_scaleMetric]
-  field_simp
-
-omit [T2Space M] [SigmaCompactSpace M] in
 def _root_.DifferentialGeometry.Geometry.Neck.SpatialOrderedNeckChain.scaleMetric (ch : SpatialOrderedNeckChain g eps U) :
     SpatialOrderedNeckChain (DifferentialGeometry.scaleMetric c hc g) eps U where
   count := ch.count
