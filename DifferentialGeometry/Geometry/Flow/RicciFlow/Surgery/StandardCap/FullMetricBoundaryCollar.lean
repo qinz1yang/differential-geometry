@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullPreparedGluing
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.PreparedMetricGluing
 public import DifferentialGeometry.Geometry.Metric.EmbeddingComposition
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RetainedCoreMaps
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness

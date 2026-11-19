@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.EmbeddingSectional
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CanonicalStaticWindow
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullPreparedGluing
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.PreparedMetricGluing
 public import DifferentialGeometry.Geometry.Metric.EmbeddingComposition
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
 import all Mathlib.Algebra.CharZero.Defs

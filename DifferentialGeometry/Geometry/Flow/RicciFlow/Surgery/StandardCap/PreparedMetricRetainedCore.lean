@@ -1,10 +1,13 @@
 module
 
 public import DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.PreparedMetricGluing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullMetricBoundaryCollar
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCoreSmoothEmbedding
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RetainedCoreCollarDifferential
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RetainedCoreDomainSmooth
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RetainedCoreInteriorDifferential
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.GroupWithZero.Defs
@@ -22,7 +25,6 @@ import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Notation
 import all Mathlib.Topology.Algebra.Ring.Real
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -36,13 +38,14 @@ open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow.StandardCap
-private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (InsertionQuotient hB) :=
+
+private local instance retainedCoreStaticChartedSpace {B : ℝ} {hB : 0 < B} : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
-private local instance {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
+private local instance retainedCoreStaticIsManifold {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
+
 abbrev RetTensorS2 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [Fact (Module.finrank ℝ E = 3)] [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
@@ -127,4 +130,78 @@ theorem finiteFullPreparedMetric_retainedCore_collar (b : RetTensorGB) :
         (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel I (Ψ ∘ κ) q z₀) :=
     finiteFullPreparedMetric_closed_collar I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w b q v₀ z₀
   simpa only [hΦd, hΨd, hv, hz] using h
+
+theorem finiteFullPreparedMetric_retainedCore_interior (p : retainedCore f R)
+    (hp : p.val.val ∈ interior (cutCore f)) :
+    let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
+    let : ChartedSpace ProductHalfSpaceBoundary.HalfSpaceProduct (retainedCore f R) := retainedCoreChartedSpace I Fact.out hδ f hf hdisj R
+    let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) RetTensorGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+    let : IsManifold (𝓡 3) ∞ RetTensorGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
+    let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
+    let Φ := finiteRetainedCoreInclusion transitionEnd_pos hδ f hf hdisj R
+    let Ψ := retainedCoreDomainMap f R U hRet
+    ∀ (v z : TangentSpace ProductHalfSpaceBoundary.SphereHalfSpaceModel p),
+      gRet.inner (Φ p) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel (𝓡 3) Φ p v) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel (𝓡 3) Φ p z) =
+        g.inner (Ψ p) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel I Ψ p v) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel I Ψ p z) := by
+  let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
+  let : ChartedSpace ProductHalfSpaceBoundary.HalfSpaceProduct (retainedCore f R) := retainedCoreChartedSpace I Fact.out hδ f hf hdisj R
+  let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) RetTensorGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+  let : IsManifold (𝓡 3) ∞ RetTensorGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
+  let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
+  let Φ := finiteRetainedCoreInclusion transitionEnd_pos hδ f hf hdisj R
+  let Ψ := retainedCoreDomainMap f R U hRet
+  dsimp only
+  intro v z
+  have hd : mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel (𝓡 3) Φ p =
+      (mfderiv I (𝓡 3) (finiteCoreInteriorMap transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj)
+        (⟨p.val.val, hp⟩ : coreInteriorDomain f)).comp (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel I Ψ p) :=
+    finiteRetainedCoreInclusion_mfderiv_interior I Fact.out transitionEnd_pos hδ f hf hdisj hs R U hRet p hp
+  change gRet.inner (Φ p) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel (𝓡 3) Φ p v) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel (𝓡 3) Φ p z) =
+    g.inner (Ψ p) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel I Ψ p v) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel I Ψ p z)
+  rw [hd]
+  exact finiteFullPreparedMetric_original_inner I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
+    ⟨p.val.val, hp⟩ p.property (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel I Ψ p v) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel I Ψ p z)
+
+theorem finiteFullPreparedMetric_retainedCore_inner :
+    let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
+    let : ChartedSpace ProductHalfSpaceBoundary.HalfSpaceProduct (retainedCore f R) := retainedCoreChartedSpace I Fact.out hδ f hf hdisj R
+    let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) RetTensorGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+    let : IsManifold (𝓡 3) ∞ RetTensorGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
+    let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
+    let Φ := finiteRetainedCoreInclusion transitionEnd_pos hδ f hf hdisj R
+    let Ψ := retainedCoreDomainMap f R U hRet
+    ∀ (p : retainedCore f R) (v z : TangentSpace ProductHalfSpaceBoundary.SphereHalfSpaceModel p),
+      gRet.inner (Φ p) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel (𝓡 3) Φ p v) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel (𝓡 3) Φ p z) =
+        g.inner (Ψ p) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel I Ψ p v) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel I Ψ p z) := by
+  let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
+  let : ChartedSpace ProductHalfSpaceBoundary.HalfSpaceProduct (retainedCore f R) := retainedCoreChartedSpace I Fact.out hδ f hf hdisj R
+  let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) RetTensorGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+  let : IsManifold (𝓡 3) ∞ RetTensorGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
+  let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
+  let Φ := finiteRetainedCoreInclusion transitionEnd_pos hδ f hf hdisj R
+  let Ψ := retainedCoreDomainMap f R U hRet
+  let metricAgreement (p : retainedCore f R) : Prop :=
+    ∀ (v z : TangentSpace ProductHalfSpaceBoundary.SphereHalfSpaceModel p),
+      gRet.inner (Φ p) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel (𝓡 3) Φ p v) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel (𝓡 3) Φ p z) =
+        g.inner (Ψ p) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel I Ψ p v) (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel I Ψ p z)
+  change ∀ p, metricAgreement p
+  intro p
+  by_cases hp : p.val.val ∈ interior (cutCore f)
+  · exact finiteFullPreparedMetric_retainedCore_interior I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w p hp
+  · have hfront : p.val ∈ range (cuttingSphereAttachment hδ f (fun i => (hf i).injective) hdisj) := by
+      rw [range_cuttingSphereAttachment hδ f hf hdisj]
+      exact ⟨subset_closure p.val.property, hp⟩
+    obtain ⟨⟨b, y⟩, he⟩ := hfront
+    have hb : cuttingSphereComponent hδ f hf hdisj b ∈ R :=
+      (cuttingSphere_mem_retainedCore_iff hδ f hf hdisj R b y).mp (he.symm ▸ p.property)
+    let b' : RetTensorGB := ⟨b, hb⟩
+    let hB := (preparedFullCapWidth_bounds c (precision b.1) hc (hδ b.1)).1
+    let q : RetTensorS2 × Ico (0 : ℝ) (c * precision b.1)⁻¹ := (y, ⟨0, le_rfl, hB⟩)
+    let κ := finiteRetainedCollarCoreMap transitionEnd_pos hδ f hf hdisj R b' (preparedFullCapWidth_bounds c (precision b.1) hc (hδ b.1)).2.le
+    have hq : κ q = p := Subtype.ext
+      ((finiteRetainedCollarCoreMap_zero transitionEnd_pos hδ f hf hdisj R b'
+        (preparedFullCapWidth_bounds c (precision b.1) hc (hδ b.1)).2.le hB y).trans he)
+    have h : metricAgreement (κ q) :=
+      finiteFullPreparedMetric_retainedCore_collar I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w b' q
+    exact hq ▸ h
 end DifferentialGeometry.RicciFlow.StandardCap
