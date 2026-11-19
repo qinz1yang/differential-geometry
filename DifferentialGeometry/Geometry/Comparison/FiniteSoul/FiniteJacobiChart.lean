@@ -105,7 +105,7 @@ theorem koszul_christoffel_data {b : E → E →L[ℝ] E →L[ℝ] ℝ} {x : E} 
   · exact (DifferentialGeometry.Analysis.eventually_metric_compat_raisedKoszulOp
       (hb.of_le (by norm_num)) hsymm hco).self_of_nhds
 
-theorem hasDerivAt_jacobi_pairing {b : E → E →L[ℝ] E →L[ℝ] ℝ} {x U J K W : ℝ → E} {h : ℝ}
+private theorem hasDerivAt_jacobi_pairing {b : E → E →L[ℝ] E →L[ℝ] ℝ} {x U J K W : ℝ → E} {h : ℝ}
     (hb : ContDiffAt ℝ 2 b (x h)) (hsymm : ∀ᶠ y in 𝓝 (x h), ∀ u v : E, b y u v = b y v u)
     (hco : IsCoercive (b (x h))) (hx : HasDerivAt x (U h) h)
     (hU : HasDerivAt U (-(raisedKoszulOp (b (x h)) (fderiv ℝ b (x h)) (U h) (U h))) h)
@@ -172,6 +172,39 @@ theorem coefficientRm04_jacobi_symm {b : E → E →L[ℝ] E →L[ℝ] ℝ} {x :
   rw [coefficientRm04_pair_symm hb hsymm hco X u u Y,
     DifferentialGeometry.Analysis.coefficientRm04_swap_left b x Y u X u,
     DifferentialGeometry.Analysis.coefficientRm04_swap_right hb hsymm hco Y u u X, neg_neg]
+
+theorem hasDerivAt_jacobi_pairing_of_geodesic_family {b : E → E →L[ℝ] E →L[ℝ] ℝ}
+    {Y V : ℝ × ℝ → E} {W : ℝ → E} {t₀ h₀ : ℝ}
+    (hb : ContDiffAt ℝ 2 b (Y (t₀, h₀)))
+    (hsymm : ∀ᶠ y in 𝓝 (Y (t₀, h₀)), ∀ u v : E, b y u v = b y v u) (hco : IsCoercive (b (Y (t₀, h₀))))
+    (hY : ContDiffAt ℝ 2 Y (t₀, h₀)) (hV : ContDiffAt ℝ 2 V (t₀, h₀))
+    (hgY : ∀ᶠ z in 𝓝 (t₀, h₀), HasDerivAt (fun s => Y (z.1, s)) (V z) z.2)
+    (hgV : ∀ᶠ z in 𝓝 (t₀, h₀),
+      HasDerivAt (fun s => V (z.1, s)) (-(raisedKoszulOp (b (Y z)) (fderiv ℝ b (Y z)) (V z) (V z))) z.2)
+    (hW : HasDerivAt W
+      (-(raisedKoszulOp (b (Y (t₀, h₀))) (fderiv ℝ b (Y (t₀, h₀))) (V (t₀, h₀)) (W h₀))) h₀) :
+    HasDerivAt (fun s => b (Y (t₀, s)) (fderiv ℝ Y (t₀, s) ((1 : ℝ), (0 : ℝ))) (W s))
+        (b (Y (t₀, h₀)) (fderiv ℝ V (t₀, h₀) ((1 : ℝ), (0 : ℝ)) +
+          raisedKoszulOp (b (Y (t₀, h₀))) (fderiv ℝ b (Y (t₀, h₀))) (V (t₀, h₀))
+            (fderiv ℝ Y (t₀, h₀) ((1 : ℝ), (0 : ℝ)))) (W h₀)) h₀ ∧
+      HasDerivAt (fun s => b (Y (t₀, s)) (fderiv ℝ V (t₀, s) ((1 : ℝ), (0 : ℝ)) +
+          raisedKoszulOp (b (Y (t₀, s))) (fderiv ℝ b (Y (t₀, s))) (V (t₀, s))
+            (fderiv ℝ Y (t₀, s) ((1 : ℝ), (0 : ℝ)))) (W s))
+        (-(coefficientRm04 b (Y (t₀, h₀)) (fderiv ℝ Y (t₀, h₀) ((1 : ℝ), (0 : ℝ))) (V (t₀, h₀))
+          (V (t₀, h₀)) (W h₀))) h₀ := by
+  obtain ⟨hΓsym, hΓd, -⟩ := koszul_christoffel_data hb hsymm hco
+  obtain ⟨hJ, hK⟩ := hasDerivAt_chart_jacobi_of_geodesic_family
+    (Γ := fun y => (raisedKoszulOp (b y) (fderiv ℝ b y) : E →L[ℝ] E →L[ℝ] E)) hY hV hΓd hΓsym hgY hgV
+  exact hasDerivAt_jacobi_pairing (x := fun s => Y (t₀, s)) (U := fun s => V (t₀, s))
+    (J := fun s => fderiv ℝ Y (t₀, s) ((1 : ℝ), (0 : ℝ)))
+    (K := fun s => fderiv ℝ V (t₀, s) ((1 : ℝ), (0 : ℝ))) hb hsymm hco hgY.self_of_nhds
+    hgV.self_of_nhds hJ hK hW
+
+theorem coefficientRm04_jacobi_matrix_symm {b : E → E →L[ℝ] E →L[ℝ] ℝ} {x : E}
+    (hb : ContDiffAt ℝ 2 b x) (hsymm : ∀ᶠ y in 𝓝 x, ∀ u v : E, b y u v = b y v u)
+    (hco : IsCoercive (b x)) {n : ℕ} (e : Fin n → E) (u : E) (i k : Fin n) :
+    coefficientRm04 b x (e k) u u (e i) = coefficientRm04 b x (e i) u u (e k) :=
+  coefficientRm04_jacobi_symm hb hsymm hco (e k) u (e i)
 
 end Koszul
 

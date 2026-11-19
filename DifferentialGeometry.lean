@@ -8644,7 +8644,6 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesic
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.DimThreeSoulDiffeomorph
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ExhaustionApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteJacobiChart
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteJacobiChartApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteNormalChart
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelChart
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelChartApplications

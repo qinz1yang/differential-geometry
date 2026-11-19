@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteJacobiChartApplications
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteJacobiChart
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftFrame
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftInitial
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftParallelRegularity

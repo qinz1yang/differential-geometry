@@ -33,25 +33,6 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
-theorem normalExpJacobian_radial_jets
-    [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
-    [IsContinuousRiemannianBundle E (fun y : M ↦ TangentSpace I y)]
-    (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g) (p : M) (u : E) :
-    iteratedDeriv 1
-        (fun t : ℝ ↦ normalExpJacobian (I := I) g hEnorm p (t • u)) 0 = 0 ∧
-      iteratedDeriv 2
-        (fun t : ℝ ↦ normalExpJacobian (I := I) g hEnorm p (t • u)) 0 =
-        -(1 / 3 : ℝ) * ricciTensor (I := I) g p
-          (normalFrame (I := I) g p u)
-          (normalFrame (I := I) g p u) := by
-  exact normalExpJacobian_radial_jets_of_intrLaunchJet_two_zero
-    (I := I) g hEnorm p u
-    (fun a b ↦ intrinsicLaunchJet_two_zero (I := I) g hEnorm p a b)
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-omit [T2Space (TangentBundle I M)] in
 theorem normalExpJacobian_uniform_taylor_remainder
     [ConnectedSpace M] [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
