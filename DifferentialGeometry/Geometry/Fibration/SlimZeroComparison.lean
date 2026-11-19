@@ -257,7 +257,8 @@ theorem LocalChartAtlasWithZeroShell.zero_adapted_phys
         (((P.zero.zero k hk).radius / ρ x * ((P.zero.zero k hk).radius⁻¹ * dist x y))⁻¹ • v) =
         (P.zero.zero k hk).radius / ρ x * mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x
         (((P.zero.zero k hk).radius / ρ x * ((P.zero.zero k hk).radius⁻¹ * dist x y))⁻¹ • v) :=
-      mvfderiv_comp_hasDerivAt hdiff hφ _
+      (DifferentialGeometry.Analysis.mvfderiv_comp_hasFDerivAt hdiff hφ.hasFDerivAt _).trans
+        (by rw [ContinuousLinearMap.toSpanSingleton_apply, smul_eq_mul, mul_comm])
     have ht' : |(P.zero.zero k hk).radius / ρ x * mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x
         (((P.zero.zero k hk).radius / ρ x * ((P.zero.zero k hk).radius⁻¹ * dist x y))⁻¹ • v) -
         ((P.zero.zero k hk).radius / ρ x * ((P.zero.zero k hk).radius⁻¹ * dist k y -

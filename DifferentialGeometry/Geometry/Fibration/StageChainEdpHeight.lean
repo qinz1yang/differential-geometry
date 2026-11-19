@@ -465,7 +465,7 @@ theorem StageChain.edge_vertical_rank
   obtain ⟨W, hW⟩ := hs y
   refine ⟨W, ?_⟩
   change (mvfderiv 𝓘(ℝ, E3) (fun z => bf (gq z)) p W, mvfderiv 𝓘(ℝ, E3) Tq p W) = y
-  rw [mvfderiv_comp_hasDerivAt hgd hbf W]
+  rw [DifferentialGeometry.Analysis.mvfderiv_comp_hasFDerivAt hgd hbf.hasFDerivAt W, ContinuousLinearMap.toSpanSingleton_apply, smul_eq_mul, mul_comm]
   exact hW
 
 end DifferentialGeometry.Geometry.Collapse

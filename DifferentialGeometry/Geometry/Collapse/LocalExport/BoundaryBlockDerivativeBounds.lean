@@ -140,7 +140,7 @@ theorem slim_block_derivative_bound
   have hζ : |mvfderiv 𝓘(ℝ, E3) (L.slim.cutoff j) x v| ≤
       cgpProfileBound * (1 / (10 ^ 5 * Δ)) * ((1 + σs) / ρ j * ν) := by
     rw [mvfderiv_congr (slimFamilyOn_cutoff_eventuallyEq L hj hxb) v,
-      mvfderiv_comp_hasDerivAt hud hφd v, abs_mul, abs_mul, abs_of_pos (one_div_pos.mpr hc0)]
+      DifferentialGeometry.Analysis.mvfderiv_comp_hasFDerivAt hud hφd.hasFDerivAt v, ContinuousLinearMap.toSpanSingleton_apply, smul_eq_mul, mul_comm, abs_mul, abs_mul, abs_of_pos (one_div_pos.mpr hc0)]
     exact mul_le_mul (mul_le_mul_of_nonneg_right (hφ _) (one_div_pos.mpr hc0).le) hu
       (abs_nonneg _) (by positivity)
   have hC : ‖planeAxis (u x)‖ ≤ 89 * 10 ^ 4 * Δ := by
@@ -209,7 +209,7 @@ theorem zero_block_derivative_bound {N' C' : X → Type} [∀ a, MetricSpace (N'
     hΦd.differentiableAt.comp_mdifferentiableAt hud
   have hζ : |mvfderiv 𝓘(ℝ, E3) (fun y => Calculus.annularCutoff Calculus.cutoffProfile (u y)) x v|
       ≤ cgpProfileBound * ((1 + εr) / Zb.radius * ν) := by
-    rw [mvfderiv_comp_hasDerivAt hud hΦd v, abs_mul]
+    rw [DifferentialGeometry.Analysis.mvfderiv_comp_hasFDerivAt hud hΦd.hasFDerivAt v, ContinuousLinearMap.toSpanSingleton_apply, smul_eq_mul, mul_comm, abs_mul]
     exact mul_le_mul (hΦ _) hu (abs_nonneg _) (by linarith)
   have hC : ‖planeAxis (u x)‖ ≤ 9 / 10 + 2 * e := by
     rw [norm_planeAxis, abs_of_nonneg (hnn x)]
@@ -534,7 +534,7 @@ theorem edgeMarker_block_derivative_bound
     hRd.differentiableAt.comp_mdifferentiableAt hSd
   have hB : |mvfderiv 𝓘(ℝ, E3) (fun y => cfsRamp edgeTransition (1 / 2) 1 (edgeCutoffSum L y))
       x v| ≤ cgpProfileBound * |mvfderiv 𝓘(ℝ, E3) (edgeCutoffSum L) x v| := by
-    rw [mvfderiv_comp_hasDerivAt hSd hRd v, abs_mul]
+    rw [DifferentialGeometry.Analysis.mvfderiv_comp_hasFDerivAt hSd hRd.hasFDerivAt v, ContinuousLinearMap.toSpanSingleton_apply, smul_eq_mul, mul_comm, abs_mul]
     exact mul_le_mul_of_nonneg_right (hRmp _) (abs_nonneg _)
   have hzv : mvfderiv 𝓘(ℝ, E3) (edgeMarker L) x v =
       cgpEdgeH (edgeHeight L x / Δ) *

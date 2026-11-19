@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.BoundaryLipschitzDerivative
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightTransport
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGlobalDerivativeBound
@@ -38,14 +39,6 @@ section Generic
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
-
-theorem mvfderiv_clm_comp_BDFB {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    [NormedAddCommGroup G] [NormedSpace ℝ G] (L : F →L[ℝ] G) {f : M → F} {x : M}
-    (hf : MDifferentiableAt I 𝓘(ℝ, F) f x) (v : TangentSpace I x) :
-    mvfderiv I (fun y => L (f y)) x v = L (mvfderiv I f x v) := by
-  have h := L.hasFDerivAt.hasMFDerivAt.comp x hf.hasMFDerivAt
-  rw [DifferentialGeometry.Analysis.mvfderiv_apply, DifferentialGeometry.Analysis.mvfderiv_apply]
-  exact congrArg (fun T => T v) h.mfderiv
 
 theorem norm_planeBlockEmbed_sq_le (z : ℝ × ℝ) :
     ‖planeBlockEmbed z‖ ^ 2 ≤ 2 * ‖z‖ ^ 2 := by
@@ -94,7 +87,7 @@ theorem norm_mvfderiv_boundaryAugmentedMap_le {n : WithTop ℕ∞} (hn : n ≠ 0
       planeBlockEmbed (mvfderiv I (Bk b) x v) := by
     intro b
     rw [DifferentialGeometry.Analysis.mvfderiv_piLp_apply hAd]
-    exact mvfderiv_clm_comp_BDFB planeBlockEmbed (hBd b) v
+    exact DifferentialGeometry.Analysis.mvfderiv_clm_comp planeBlockEmbed (hBd b) v
   have ha0 : 0 ≤ a := (norm_nonneg _).trans ha
   have hs0 : 0 ≤ ∑ b, ‖mvfderiv I (Bk b) x v‖ := Finset.sum_nonneg fun b _ => norm_nonneg _
   have hc0 : 0 ≤ c := hs0.trans hc
@@ -307,7 +300,7 @@ theorem norm_mvfderiv_interiorMapW_le_of_lt_four (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ)
       · rfl
       · exact absurd rfl h
     rw [hfun]
-    exact mvfderiv_clm_comp_BDFB L0 hρd v
+    exact DifferentialGeometry.Analysis.mvfderiv_clm_comp L0 hρd v
   have hsq : ‖mvfderiv W.model S.interiorMapW p v‖ ^ 2 =
       |mvfderiv W.model S.rho p v| ^ 2 := by
     have hnorm : ‖(WithLp.toLp 2 ((0 : ℝ²), mvfderiv W.model S.rho p v) :

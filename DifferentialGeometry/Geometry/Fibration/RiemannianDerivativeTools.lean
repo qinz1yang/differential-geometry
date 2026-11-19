@@ -24,22 +24,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-section Chain
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-  {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-  {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
-
-theorem mvfderiv_comp_hasDerivAt {f : M → ℝ} {x : M} (hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f x)
-    {φ : ℝ → ℝ} {φ' : ℝ} (hφ : HasDerivAt φ φ' (f x)) (v : TangentSpace I x) :
-    mvfderiv I (fun y => φ (f y)) x v = φ' * mvfderiv I f x v := by
-  rw [DifferentialGeometry.Analysis.mvfderiv_comp_hasFDerivAt hf hφ.hasFDerivAt v]
-  simp [mul_comm]
-
-end Chain
-
 section Lipschitz
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

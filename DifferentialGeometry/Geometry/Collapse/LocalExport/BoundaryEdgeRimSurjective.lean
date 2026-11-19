@@ -45,7 +45,7 @@ theorem mvfderiv_clm_comp_val {H : Type*} [NormedAddCommGroup H] [InnerProductSp
       ℓ (mvfderiv W.model f q.val (mfderiv (𝓡 3) W.model Subtype.val q u)) := by
   have hl : MDifferentiableAt W.model 𝓘(ℝ, ℝ) (fun y => ℓ (f y)) q.val :=
     ℓ.differentiableAt.mdifferentiableAt.comp q.val hf
-  rw [mvfderiv_comp_val W (fun y => ℓ (f y)) q hl u, mvfderiv_clm_comp_BDFB ℓ hf]
+  rw [mvfderiv_comp_val W (fun y => ℓ (f y)) q hl u, DifferentialGeometry.Analysis.mvfderiv_clm_comp ℓ hf]
 
 namespace BoundarySupplyCore
 
@@ -533,7 +533,7 @@ theorem rim_surjective (hc : c 2 < 1 / 100000)
   obtain ⟨u, hu⟩ := hsurj y
   refine ⟨mfderiv (𝓡 3) W.model Subtype.val q u, ?_⟩
   have e1 := mvfderiv_clm_comp_val (S.edgeRatio j) C.toChain.E q hE u
-  have e1' := mvfderiv_clm_comp_BDFB (I := W.model) (S.edgeRatio j) hE
+  have e1' := DifferentialGeometry.Analysis.mvfderiv_clm_comp (Iint := W.model) (S.edgeRatio j) hE
     (mfderiv (𝓡 3) W.model Subtype.val q u)
   have e2 := mvfderiv_comp_val W C.toChain.heightRatio q hTd u
   beta_reduce at hu ⊢

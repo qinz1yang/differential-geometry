@@ -252,7 +252,7 @@ theorem edgeKappa_mvfderiv_eq (j : S.EdgeIdx) {q : W.pieceInterior ⊤}
       (fun q' : W.pieceInterior ⊤ => S.boundaryOriginalMap q'.val) q :=
     hFd.comp q (mdifferentiableAt_val W q)
   have f1 := mvfderiv_comp_val W _ q hFd u
-  have f2 := mvfderiv_clm_comp_BDFB (S.edgeKappa j) hFv u
+  have f2 := DifferentialGeometry.Analysis.mvfderiv_clm_comp (S.edgeKappa j) hFv u
   have f3 := DifferentialGeometry.Analysis.mvfderiv_congr
     (S.edgeKappa_boundaryOriginalMap_eventuallyEq hΔ j hq hη hh) u
   exact (congrArg (S.edgeKappa j) f1).symm.trans (f2.symm.trans f3)

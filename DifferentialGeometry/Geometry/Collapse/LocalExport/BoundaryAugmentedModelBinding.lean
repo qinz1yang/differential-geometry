@@ -69,7 +69,8 @@ theorem mvfderiv_smul_block (W : CompactCarrier.{0})
     have hφ : HasDerivAt (fun t : ℝ => (t - c) / R) R⁻¹ (P.height b x) := by
       have := ((hasDerivAt_id (P.height b x)).sub_const c).div_const R
       simpa [div_eq_mul_inv] using this
-    exact mvfderiv_comp_hasDerivAt hηdv hφ u
+    rw [DifferentialGeometry.Analysis.mvfderiv_comp_hasFDerivAt hηdv hφ.hasFDerivAt u,
+      ContinuousLinearMap.toSpanSingleton_apply, smul_eq_mul, mul_comm]
   rw [hL, hRr, mvfderiv_comp_val W (P.block b) x hBd u,
     mvfderiv_comp_val W (P.height b) x hηd u, ← hw, hblock, ← smul_eq_mul, map_smul]
 

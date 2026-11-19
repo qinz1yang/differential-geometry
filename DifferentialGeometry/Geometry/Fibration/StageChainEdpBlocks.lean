@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 public import DifferentialGeometry.Geometry.Fibration.FreezeScale
 public import DifferentialGeometry.Analysis.Real.SqrtBounds
 public import DifferentialGeometry.Geometry.Fibration.StageChain
@@ -37,12 +38,6 @@ theorem mvfderiv_clm_comp_apply_of_mdifferentiableAt (ℓ : F →L[ℝ] G) {f : 
   have hh := _root_.mvfderiv_comp_apply x ℓ.differentiableAt.mdifferentiableAt hf v
   rw [mvfderiv_eq_fderiv, ℓ.fderiv] at hh
   exact hh
-
-theorem mvfderiv_congr_of_eventuallyEq {f f' : M → F} {x : M} (h : f =ᶠ[𝓝 x] f') :
-    mvfderiv I f x = mvfderiv I f' x := by
-  unfold mvfderiv
-  rw [h.mfderiv_eq, h.eq_of_nhds]
-  rfl
 
 end Calculus
 
@@ -375,7 +370,7 @@ theorem derivative (C : StageChain P Kj Ξ Γ S eg c cw) :
         P.edge.smoothing := by
       filter_upwards [hopen.mem_nhds ⟨hp, hη, ht3, ht8⟩] with y hy
       rw [edgeMarker_eq_one P hΔ0 hj hy.1 hy.2.1 hy.2.2.1.le hy.2.2.2.le, one_mul]
-    rw [← mvfderiv_congr_of_eventuallyEq hev, ← hAfun]
+    rw [← ContinuousLinearMap.ext fun v => DifferentialGeometry.Analysis.mvfderiv_congr hev v, ← hAfun]
     exact hA p W
   · have hj := (Set.Finite.mem_toFinset _).mp j.2
     have hopen := isOpen_edgeBand P hj (8 * Δ) (-1) (8 * Δ)
@@ -394,7 +389,7 @@ theorem derivative (C : StageChain P Kj Ξ Γ S eg c cw) :
         (gafEdgeVector P.toLocalChartFamily P.zero j)).contDiff.contMDiff.comp hE)
           p).mdifferentiableAt (by simp)
     have h1 := hU j p W
-    rw [hUfun j, mvfderiv_congr_of_eventuallyEq hev, DifferentialGeometry.mvfderiv_const_mul _ _ hηd] at h1
+    rw [hUfun j, ContinuousLinearMap.ext fun v => DifferentialGeometry.Analysis.mvfderiv_congr hev v, DifferentialGeometry.mvfderiv_const_mul _ _ hηd] at h1
     have hdiv : mvfderiv 𝓘(ℝ, E3)
         (fun y => EuclideanSpace.proj (0 : Fin 2)
           (gafEdgeVector P.toLocalChartFamily P.zero j (C.E y)) / ρ j.1) p W =

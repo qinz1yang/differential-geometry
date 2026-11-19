@@ -82,7 +82,7 @@ theorem edgePairRank_eq_two_of_surjective (p : W.Carrier)
     intro y
     obtain ⟨v, hv⟩ := hsurj y
     refine ⟨v, ?_⟩
-    have hc := mvfderiv_clm_comp_BDFB ℓ hf v
+    have hc := DifferentialGeometry.Analysis.mvfderiv_clm_comp ℓ hf v
     beta_reduce at hv ⊢
     rw [hc] at hv
     exact hv

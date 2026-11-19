@@ -199,7 +199,7 @@ theorem zeroAdjustedFunctional_derivative_close
     linarith only [hgl]
   have hη : mvfderiv 𝓘(ℝ, E3) Zk.radial p W =
       zeroAdjustedFunctional L Z k (mvfderiv 𝓘(ℝ, E3) (globalBlockMap L Z) p W) := by
-    rw [← h2, mvfderiv_congr_of_eventuallyEq hev, mvfderiv_sub hηd mdifferentiableAt_const,
+    rw [← h2, ContinuousLinearMap.ext fun v => DifferentialGeometry.Analysis.mvfderiv_congr hev v, mvfderiv_sub hηd mdifferentiableAt_const,
       mvfderiv_const, sub_zero]
   rw [h1, hη, ← map_sub]
   have h3 := (abs_zeroAdjustedFunctional_le L Z k (mvfderiv 𝓘(ℝ, E3) f p W -
@@ -313,7 +313,7 @@ theorem level_differential_surjective
     have hτ0 := hτ.1
     have hτ1 := hτ.2
     nlinarith only [hn, hn0, hHd, hεr, hτ0, hτ1, hd1, hd2, hdη, hdq, hsq]
-  rw [← mvfderiv_congr_of_eventuallyEq hev] at hpos
+  rw [← ContinuousLinearMap.ext fun v => DifferentialGeometry.Analysis.mvfderiv_congr hev v] at hpos
   refine DifferentialGeometry.Topology.Ehresmann.surjective_of_ne_zero _ fun h0 => ?_
   have h00 : mvfderiv 𝓘(ℝ, E3) (fun z =>
       zspPsi (Zk.radial z) +
@@ -758,7 +758,7 @@ theorem exists_definingFunction_on_faceNeighborhood
       unfold mvfderiv
       rw [h0]
       rfl
-    rw [mvfderiv_congr_of_eventuallyEq hev, hval] at h00
+    rw [ContinuousLinearMap.ext fun v => DifferentialGeometry.Analysis.mvfderiv_congr hev v, hval] at h00
     have hRv0 : 0 < Zk.radius /
         (f z (.inr (.inr (.inr (.inl k))))).snd := div_pos hR hv0
     have : 0 < (Zk.radius /

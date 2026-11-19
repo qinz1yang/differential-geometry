@@ -548,7 +548,7 @@ theorem circle_native_mvfderiv (j : S.CircleIdx) {q : W.pieceInterior ⊤}
       (f := fun q' : W.pieceInterior ⊤ => S.boundaryOriginalMap q'.val) hmap hFv
   have e1 := mvfderiv_comp_val W _ q hhd u
   have e2 := DifferentialGeometry.Analysis.mvfderiv_congr hev u
-  have e3 := mvfderiv_clm_comp_BDFB (S.circleKappa j) hin u
+  have e3 := DifferentialGeometry.Analysis.mvfderiv_clm_comp (S.circleKappa j) hin u
   have e4 := mvfderiv_comp_apply_of_differentiableAt hFv hmap u
   have e5 := mvfderiv_comp_val W _ q hFd u
   exact e1.symm.trans (e2.trans (e3.trans (congrArg (S.circleKappa j)
@@ -575,7 +575,7 @@ theorem circleKappa_mvfderiv_eq (j : S.CircleIdx) {q : W.pieceInterior ⊤}
       (fun q' : W.pieceInterior ⊤ => S.boundaryOriginalMap q'.val) q :=
     hFd.comp q (mdifferentiableAt_val W q)
   have f1 := mvfderiv_comp_val W _ q hFd u
-  have f2 := mvfderiv_clm_comp_BDFB (S.circleKappa j) hFv u
+  have f2 := DifferentialGeometry.Analysis.mvfderiv_clm_comp (S.circleKappa j) hFv u
   have f3 := DifferentialGeometry.Analysis.mvfderiv_congr (S.circleKappa_boundaryOriginalMap_eventuallyEq j hq hη) u
   have f4 := congrArg (fun f => mvfderiv (𝓡 3) f q u) (S.circleEta_eq_cgpCircleCoord j)
   exact (congrArg (S.circleKappa j) f1).symm.trans (f2.symm.trans (f3.trans f4))
@@ -810,7 +810,7 @@ theorem slimKappa_mvfderiv_eq (j : S.SlimIdx) {q : W.pieceInterior ⊤}
       (fun q' : W.pieceInterior ⊤ => S.boundaryOriginalMap q'.val) q :=
     hFd.comp q (mdifferentiableAt_val W q)
   have f1 := mvfderiv_comp_val W _ q hFd u
-  have f2 := mvfderiv_clm_comp_BDFB (S.slimKappa j) hFv u
+  have f2 := DifferentialGeometry.Analysis.mvfderiv_clm_comp (S.slimKappa j) hFv u
   have f3 := DifferentialGeometry.Analysis.mvfderiv_congr
     (S.slimKappa_boundaryOriginalMap_eventuallyEq j hq hη hΔ.le) u
   exact (congrArg (S.slimKappa j) f1).symm.trans (f2.symm.trans f3)

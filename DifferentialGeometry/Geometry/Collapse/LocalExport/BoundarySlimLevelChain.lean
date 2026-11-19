@@ -144,7 +144,7 @@ theorem exists_slimKappa_comp_stageMap_deriv_close (hc : c 2 < 1 / 1000) :
   have e0 := congrArg (fun f => mvfderiv (𝓡 3) f q u) hfun
   have e1 := mvfderiv_comp_val W
     (fun p => S.slimKappa j (C.toChain.stage (2 : Fin 3).succ p)) q hκE u
-  have e2 := mvfderiv_clm_comp_BDFB (S.slimKappa j) hE
+  have e2 := DifferentialGeometry.Analysis.mvfderiv_clm_comp (S.slimKappa j) hE
     (mfderiv (𝓡 3) W.model Subtype.val q u)
   have e3 := C.slimKappa_mvfderiv_eq j hq hη u
   have key := congrArg₂ (fun a b => a - b) (e0.trans (e1.trans e2)) e3.symm

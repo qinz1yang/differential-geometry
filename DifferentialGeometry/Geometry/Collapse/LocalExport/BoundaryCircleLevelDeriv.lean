@@ -75,7 +75,7 @@ theorem circle_deriv_close (hc : c 2 < 1 / 1000) :
   have e0 := congrArg (fun f => mvfderiv (𝓡 3) f q u) hfun
   have e1 := mvfderiv_comp_val W
     (fun p => S.circleKappa j (C.toChain.stage (2 : Fin 3).succ p)) q hκE u
-  have e2 := mvfderiv_clm_comp_BDFB (S.circleKappa j) hE
+  have e2 := DifferentialGeometry.Analysis.mvfderiv_clm_comp (S.circleKappa j) hE
     (mfderiv (𝓡 3) W.model Subtype.val q u)
   have e3 := C.circleKappa_mvfderiv_eq j hq hη u
   have e4 := congrArg (fun f => mvfderiv (𝓡 3) f q u) (S.circleEta_eq_cgpCircleCoord j)

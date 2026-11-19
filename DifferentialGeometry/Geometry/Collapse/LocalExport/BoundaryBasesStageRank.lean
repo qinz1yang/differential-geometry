@@ -243,7 +243,7 @@ theorem stage_rank_ge (st : Fin 3) {F : Type*} [NormedAddCommGroup F] [NormedSpa
   refine finrank_le_finrank_range_of_comp_surjective _ (κ : _ →ₗ[ℝ] F) ?_
   intro y
   obtain ⟨v, hv⟩ := hs y
-  exact ⟨v, (mvfderiv_clm_comp_BDFB κ hmd v).symm.trans hv⟩
+  exact ⟨v, (DifferentialGeometry.Analysis.mvfderiv_clm_comp κ hmd v).symm.trans hv⟩
 
 theorem circle_stage_tube (j : S.CircleIdx) {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric; dist q j.1 < 200 * S.rho j.1)

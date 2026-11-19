@@ -58,7 +58,7 @@ private theorem abs_mvfderiv_comp_sub_le_GAFC (ℓ : F →L[ℝ] ℝ)
     |mvfderiv I (fun y => ℓ (f y)) p W - mvfderiv I η p W| ≤ a * b := by
   have h₁ := mvfderiv_clm_comp_apply_of_mdifferentiableAt ℓ hf W
   have h₂ := mvfderiv_clm_comp_apply_of_mdifferentiableAt ℓ hf₀ W
-  rw [h₁, ← mvfderiv_congr_of_eventuallyEq hη, h₂, ← map_sub]
+  rw [h₁, ← ContinuousLinearMap.ext fun v => DifferentialGeometry.Analysis.mvfderiv_congr hη v, h₂, ← map_sub]
   exact (hℓ _).trans (mul_le_mul_of_nonneg_left hder ha)
 
 end Calculus
@@ -155,7 +155,7 @@ theorem circle_derivative (C : StageChain P Kj Ξ Γ S eg c cw) :
     rw [hℓ, smul_apply, hu, smul_smul, inv_mul_cancel₀ hri.ne', one_smul]
   have h1 := mvfderiv_clm_comp_apply_of_mdifferentiableAt ℓ ((hE p).mdifferentiableAt (by simp)) W
   have h2 := mvfderiv_clm_comp_apply_of_mdifferentiableAt ℓ ((hF p).mdifferentiableAt (by simp)) W
-  rw [(C.circle_smooth i).1, h1, ← mvfderiv_congr_of_eventuallyEq hev, h2, ← map_sub,
+  rw [(C.circle_smooth i).1, h1, ← ContinuousLinearMap.ext fun v => DifferentialGeometry.Analysis.mvfderiv_congr hev v, h2, ← map_sub,
     DifferentialGeometry.Analysis.Real.sqrt_inv_sq_mul hri]
   calc ‖ℓ (mvfderiv 𝓘(ℝ, E3) C.E p W -
         mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) p W)‖
