@@ -313,8 +313,6 @@ private theorem contracted_slot1_eq_quadratic
     (gInv : Idx -> Idx -> Real)
     (A : Tensor02At (I := I) (M := M) x)
     (hTrace : RicciRealizesRm04FirstTraceAt (I := I) A Rm04 gInv basis)
-    (_hPair : forall W X Y Z : TangentSpace I x,
-      Rm04 (vec4 W X Y Z) = Rm04 (vec4 Y Z W X))
     (hOutput : Rm04OutputSkewAt (I := I) Rm04)
     (hA : forall i j : Idx, A (vec2 (basis i) (basis j)) =
       A (vec2 (basis j) (basis i)))
@@ -439,7 +437,6 @@ private theorem contracted_slot0_eq_neg_rm04RicciContraction
     (_hFirst : FirstBianchiAt (I := I) Rm04)
     (hA : forall i j : Idx, A (vec2 (basis i) (basis j)) =
       A (vec2 (basis j) (basis i)))
-    (_hInv : forall i j : Idx, gInv i j = gInv j i)
     (a b : Idx) :
     (∑ k : Idx, ∑ l : Idx,
         gInv k l *
@@ -752,7 +749,7 @@ theorem contracted_curvatureAction0SAt_vec2_eq
         -rm04RicciContractionAt (I := I) basis Rm04 gInv A a b := by
     simp_rw [hslot0]
     exact contracted_slot0_eq_neg_rm04RicciContraction
-      (I := I) basis Rm04 gInv A hPair hOutput hFirst hA hInv a b
+      (I := I) basis Rm04 gInv A hPair hOutput hFirst hA a b
   have hslot1_contracted :
       -(∑ k : Idx, ∑ l : Idx,
         gInv k l *
@@ -761,7 +758,7 @@ theorem contracted_curvatureAction0SAt_vec2_eq
         ricciQuadraticAt (I := I) basis gInv A a b := by
     simp_rw [hslot1]
     exact contracted_slot1_eq_quadratic
-      (I := I) basis Rm04 gInv A hTrace hPair hOutput hA hInv a b
+      (I := I) basis Rm04 gInv A hTrace hOutput hA hInv a b
   calc
     (∑ k : Idx, ∑ l : Idx,
         gInv k l *

@@ -196,7 +196,7 @@ private lemma chosenSecond_ae_zero_off_K_α
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma locallyIntegrableOn_of_locally_memLp_two_chart
-    (_g : SmoothRiemannianMetric I M) (α : M)
+    (α : M)
     {f : EuclN → ℝ}
     (hf : ∀ K : Set EuclN, IsCompact K →
       K ⊆ chartTargetEuclid (I := I) (M := M) α →
@@ -252,7 +252,7 @@ private lemma chosenThird_ae_zero_off_K_α
       (chosenThirdMixedPartialChartPushedU (I := I) (M := M) g α u_h i l j)
       (chartTargetEuclid (I := I) (M := M) α \ K_α (I := I) (M := M) α)
       (volume : Measure EuclN) :=
-    locallyIntegrableOn_of_locally_memLp_two_chart (I := I) (M := M) g α
+    locallyIntegrableOn_of_locally_memLp_two_chart (I := I) (M := M) α
       (fun K hK hK_in =>
         chosenThirdMixedPartialChartPushedU_locally_memLp
           (I := I) (M := M) g α hu_h i l j hK hK_in)
@@ -340,7 +340,7 @@ private lemma base_weak_partial_ae_zero_off_chart_image_pou_tsupport
   have hw_li : LocallyIntegrableOn (D.weakPartial i)
       (chartTargetEuclid (I := I) (M := M) α \ K_α (I := I) (M := M) α)
       (volume : Measure EuclN) :=
-    locallyIntegrableOn_of_locally_memLp_two_chart (I := I) (M := M) g α
+    locallyIntegrableOn_of_locally_memLp_two_chart (I := I) (M := M) α
       (fun K' hK' hK'_in => D.weak_partial_locally_memLp i K' hK' hK'_in)
   have hf_ae := base_u_chart_ae_zero_off_K_α (I := I) (M := M) g α hu_h
   exact DeGiorgi.HasWeakPartialDeriv.ae_eq_zero_on_open

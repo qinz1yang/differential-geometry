@@ -113,7 +113,7 @@ local notation "E" => EuclideanSpace ℝ (Fin d)
 
 theorem chosenWeakPartialOrZero_ae_zero_off_of_ae_zero
     {p : ℝ≥0∞} (hp : 1 ≤ p)
-    {Ω K : Set E} (hΩ : IsOpen Ω) (hK : IsCompact K) (_hKΩ : K ⊆ Ω)
+    {Ω K : Set E} (hΩ : IsOpen Ω) (hK : IsCompact K)
     {u : E → ℝ}
     (hu : u =ᵐ[volume.restrict (Ω \ K)] 0) (i : Fin d) :
     chosenWeakPartialOrZero p i u Ω =ᵐ[volume.restrict (Ω \ K)] 0 := by
@@ -195,8 +195,8 @@ theorem iteratedWeakSobolevNorm_iterWeakPartial_le
                 congr 1
 
 theorem iteratedChosenWeakPartial_memWkp_and_wkpNorm_le
-    {k m : ℕ} {p : ℝ≥0∞} (_hp : 1 ≤ p)
-    {Ω : Set E} (_hΩ : IsOpen Ω)
+    {k m : ℕ} {p : ℝ≥0∞}
+    {Ω : Set E}
     {f : E → ℝ} (hf : MemWkp (k + m) p f Ω)
     (dirs : Fin m → Fin d) :
     MemWkp k p (iteratedChosenWeakPartial p Ω m dirs f) Ω ∧

@@ -413,10 +413,7 @@ private lemma h1Inner_smoothToH1Compl_eq_lpInner_oneSubLap_of_laplacianDomain
 private noncomputable def rhoChartWeightSmoothScalarOn
     (g : SmoothRiemannianMetric I M) (α : M)
     {θ : EuclN → ℝ}
-    (_hθ_cont : Continuous θ)
-    (hθ_contDiffOn : ContDiffOn ℝ ∞ θ (chartTargetEuclid (I := I) (M := M) α))
-    (_hθ_cs : HasCompactSupport θ)
-    (_hθ_support : tsupport θ ⊆ chartTargetEuclid (I := I) (M := M) α) :
+    (hθ_contDiffOn : ContDiffOn ℝ ∞ θ (chartTargetEuclid (I := I) (M := M) α)) :
     SmoothScalar g where
   toFun := fun x : M =>
     ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x *
@@ -510,12 +507,9 @@ omit [NeZero (Module.finrank ℝ E)] in
 @[simp] private lemma rhoChartWeightSmoothScalarOn_toFun
     (g : SmoothRiemannianMetric I M) (α : M)
     {θ : EuclN → ℝ}
-    (hθ_cont : Continuous θ)
-    (hθ_contDiffOn : ContDiffOn ℝ ∞ θ (chartTargetEuclid (I := I) (M := M) α))
-    (hθ_cs : HasCompactSupport θ)
-    (hθ_support : tsupport θ ⊆ chartTargetEuclid (I := I) (M := M) α) :
+    (hθ_contDiffOn : ContDiffOn ℝ ∞ θ (chartTargetEuclid (I := I) (M := M) α)) :
     (rhoChartWeightSmoothScalarOn (I := I) (M := M) g α
-        hθ_cont hθ_contDiffOn hθ_cs hθ_support).toFun =
+        hθ_contDiffOn).toFun =
       fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x *
         chartPulledIntegralWeight (I := I) (M := M) g α θ x := rfl
 
@@ -532,7 +526,7 @@ private lemma smoothMulLp_chartWeight_eq_smoothToLp_rhoWeightOn
           hθ_cont hθ_cs hθ_support) =
       smoothToLp (I := I) (M := M) g
         (rhoChartWeightSmoothScalarOn (I := I) (M := M) g α
-          hθ_cont hθ_contDiffOn hθ_cs hθ_support) := by
+          hθ_contDiffOn) := by
   classical
   apply MeasureTheory.Lp.ext
   have h_mul := smoothMulLp_apply_coeFn (I := I) (M := M) g
@@ -548,13 +542,13 @@ private lemma smoothMulLp_chartWeight_eq_smoothToLp_rhoWeightOn
       (I := I) (M := M) g α hθ_cont hθ_cs hθ_support)
   have h_rhs_coe : ((smoothToLp (I := I) (M := M) g
         (rhoChartWeightSmoothScalarOn (I := I) (M := M) g α
-          hθ_cont hθ_contDiffOn hθ_cs hθ_support) :
+          hθ_contDiffOn) :
         Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) =ᵐ[
         riemannianVolumeMeasure (I := I) (M := M) g]
       (rhoChartWeightSmoothScalarOn
-        (I := I) (M := M) g α hθ_cont hθ_contDiffOn hθ_cs hθ_support).toFun :=
+        (I := I) (M := M) g α hθ_contDiffOn).toFun :=
     MemLp.coeFn_toLp (rhoChartWeightSmoothScalarOn (I := I) (M := M) g α
-      hθ_cont hθ_contDiffOn hθ_cs hθ_support).memLp_two
+      hθ_contDiffOn).memLp_two
   refine h_mul.trans ?_
   filter_upwards [h_w_coe, h_rhs_coe] with x hx_w hx_rhs
   change ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x *
@@ -563,7 +557,7 @@ private lemma smoothMulLp_chartWeight_eq_smoothToLp_rhoWeightOn
         Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) x =
     ((smoothToLp (I := I) (M := M) g
         (rhoChartWeightSmoothScalarOn (I := I) (M := M) g α
-          hθ_cont hθ_contDiffOn hθ_cs hθ_support) :
+          hθ_contDiffOn) :
         Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) x
   rw [hx_w, hx_rhs]
   rfl
@@ -616,7 +610,7 @@ lemma chartPulledIntegralCLM_smoothMulLp_oneSubLap_tendsto
     densityPsi_contDiffOn (I := I) (M := M) g α hψ
   let w_smooth : SmoothScalar g :=
     rhoChartWeightSmoothScalarOn (I := I) (M := M) g α
-      hθ_cont hθ_contDiffOn hθ_cs hθ_support
+      hθ_contDiffOn
   have h_clm_eq_inner_n : ∀ n,
       chartPulledIntegralCLM (I := I) (M := M) g α hθ_cont hθ_cs hθ_support
           (smoothMulLp (I := I) (M := M) g (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)

@@ -117,7 +117,6 @@ omit [I.Boundaryless] in
 private theorem grid_h1_low
     (g : SmoothRiemannianMetric I M) {r s : ℕ} (P : SmoothCcTensor g 0 2)
     (K C : ℕ → ℝ)
-    (_hK : ∀ k, 0 ≤ K k)
     (hgrid : ∀ k : ℕ, k ≤ 2 →
       MeasureTheory.Integrable (lowJetGrid (I := I) (M := M) g P k)
         (riemannianVolumeMeasure (I := I) (M := M) g) ∧
@@ -212,7 +211,7 @@ theorem connSec_h1
     rw [hlow]
     exact hgrid P R hR hP k hk
   have hle := grid_h1_low (I := I) (M := M) g₀ P (K R) C
-    (hK R hR) hgr hC (connectionDifferenceSection (I := I) g₁ g₀) (by
+    hgr hC (connectionDifferenceSection (I := I) g₁ g₀) (by
       intro i hi x
       simpa only [lowJetGrid, Combinatorics.compositionGrid] using
         hpt g₁ P htie hδ_le hδ_nonneg hbound i x)
@@ -273,7 +272,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
 private theorem normSq_scaled
     (g : SmoothRiemannianMetric I M) (r₁ s₁ r₂ s₂ : ℕ)
     (X : SmoothCcTensor g r₁ s₁) (Y : SmoothCcTensor g r₂ s₂)
-    (c : ℝ) (_hc : 0 ≤ c)
+    (c : ℝ)
     (hpt : ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g r₁ s₁ x (X.toSection x) ≤
         c * riemannianFiberNormSq (I := I) (M := M) g r₂ s₂ x
@@ -301,7 +300,6 @@ private theorem slotIns_h1
         ∑ i ∈ Finset.range 2,
           ‖iteratedCovGrad (I := I) g₀ 1 1 i
             (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0 N)‖ ^ 2 := by
-  have hfr : 0 ≤ (Module.finrank ℝ E : ℝ) := Nat.cast_nonneg _
   calc
     _ ≤ ∑ i ∈ Finset.range 2, (Module.finrank ℝ E : ℝ) *
         ‖iteratedCovGrad (I := I) g₀ 1 1 i
@@ -313,7 +311,7 @@ private theorem slotIns_h1
           (endoSlotZeroCcTensor (I := I) (M := M) g₀ 1 N))
         (iteratedCovGrad (I := I) g₀ 1 1 i
           (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0 N))
-        (Module.finrank ℝ E : ℝ) hfr ?_
+        (Module.finrank ℝ E : ℝ) ?_
       intro x
       have h := riemannianFiberNormSq_iteratedCovGrad_slotInsertEndoCc_le_endo
         (I := I) (M := M) g₀ 1 N i x

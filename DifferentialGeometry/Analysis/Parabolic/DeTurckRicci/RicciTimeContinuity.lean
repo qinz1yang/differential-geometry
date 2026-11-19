@@ -346,7 +346,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 private lemma chartDeTurckVFComp_continuous_of_hC2
     (g_DT : ℝ → SmoothRiemannianMetric I M) (g_bg : SmoothRiemannianMetric I M) (α : M)
     (k : Fin (Module.finrank ℝ E)) {y : E}
-    (_hy : y ∈ interior (extChartAt I α).target) (s : Set ℝ)
+    (s : Set ℝ)
     (hx : ((extChartAt I α).symm y) ∈
       (trivializationAt E (TangentSpace I) α).baseSet)
     (h0 : ∀ a b : Fin (Module.finrank ℝ E),
@@ -446,7 +446,7 @@ private lemma chartLieDeTurckComp_continuous_of_hC2
   have hVF : ∀ k : Fin (Module.finrank ℝ E),
       ContinuousOn (fun t : ℝ =>
         DeTurckLinearization.chartDeTurckVFComp (I := I) (g_DT t) g_bg α k y) s :=
-    fun k => chartDeTurckVFComp_continuous_of_hC2 (I := I) g_DT g_bg α k hy s hx h0 h1
+    fun k => chartDeTurckVFComp_continuous_of_hC2 (I := I) g_DT g_bg α k s hx h0 h1
   have hVFp : ∀ m k : Fin (Module.finrank ℝ E),
       ContinuousOn (fun t : ℝ =>
         DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m

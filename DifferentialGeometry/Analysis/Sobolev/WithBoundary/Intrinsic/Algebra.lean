@@ -245,7 +245,6 @@ private lemma chartSmoothExt_local_eq_chartPushed_on_target
 omit [IsManifold (𝓡∂ n) ∞ M] [T2Space M] [SigmaCompactSpace M] in
 private lemma chartSmoothExt_local_eq_zero_off_image_tsupport
     (α : M) {f : M → ℝ}
-    (_hf_support : tsupport f ⊆ (chartAt (EuclideanHalfSpace n) α).source)
     {y : EuclideanSpace ℝ (Fin n)}
     (hy_off : y ∉ (extChartAt I_hs α) '' (tsupport f)) :
     chartPullbackZeroExtend (n := n) (M := M) α f y = 0 := by
@@ -359,7 +358,7 @@ private lemma contDiffAt_chartSmoothExt_local_of_notMem_image_tsupport
     contDiffAt_const
   filter_upwards [hK_compl_open.mem_nhds hy_compl] with z hz
   exact chartSmoothExt_local_eq_zero_off_image_tsupport
-    (n := n) (M := M) α (f := f) hf_support hz
+    (n := n) (M := M) α (f := f) hz
 
 variable [CompactSpace M]
 
@@ -414,7 +413,7 @@ private lemma hasCompactSupport_chartSmoothExt_local
   by_contra hyK
   apply hy_support
   exact chartSmoothExt_local_eq_zero_off_image_tsupport
-    (n := n) (M := M) α (f := f) hf_support hyK
+    (n := n) (M := M) α (f := f) hyK
 
 omit [IsManifold (𝓡∂ n) ∞ M] [T2Space M] [SigmaCompactSpace M] in
 private lemma tsupport_chartSmoothExt_local
@@ -432,7 +431,7 @@ private lemma tsupport_chartSmoothExt_local
     by_contra hyK
     apply hy
     exact chartSmoothExt_local_eq_zero_off_image_tsupport
-      (n := n) (M := M) α (f := f) hf_support hyK
+      (n := n) (M := M) α (f := f) hyK
   rw [tsupport]
   exact hK_closed.closure_subset_iff.mpr h_support_sub
 
@@ -947,7 +946,7 @@ private lemma chartPushed_mul_eq_chartPushed_mul_chartLifted_local_ae
 omit [CompactSpace M] in
 private lemma eLpNorm_chartPushed_mul_le_vMax_eLpNorm_chartPushed_u
     (α : M) {u v : M → ℝ} {vMax : ℝ}
-    (hv_bound : ∀ x : M, ‖v x‖ ≤ vMax) (_hvMax_nn : 0 ≤ vMax)
+    (hv_bound : ∀ x : M, ‖v x‖ ≤ vMax)
     (hf : AEStronglyMeasurable
       (chartPushed (n := n) (M := M)
         (DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M) α

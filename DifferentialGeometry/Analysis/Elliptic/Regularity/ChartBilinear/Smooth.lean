@@ -850,8 +850,7 @@ private theorem bilinear_identity_of_smooth
     (hB_match : ∀ y ∈ euclideanChartImageOfTsupport (I := I) (M := M) α f,
       ∀ i j : Fin (Module.finrank ℝ E),
         B.a y i j = weightedInvGramOnEuclid (I := I) g α i j y)
-    {ψ : EuclN → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
-    (_hψ_cs : HasCompactSupport ψ) :
+    {ψ : EuclN → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ) :
     B.bilin (chartPullback (I := I) α f) ψ =
       ∫ y, negDensityLaplacianPullback (I := I) g hf α y * ψ y := by
   classical
@@ -984,9 +983,9 @@ theorem chart_pulled_smooth_weak_solution
   refine ⟨B, hB_match, hB_c, ?_⟩
   refine chart_pulled_smooth_weak_solution_of_chartIdentity
     (I := I) (M := M) g α hf hf_cs hf_support B ?_
-  intro ψ hψ hψ_cs
+  intro ψ hψ _
   exact bilinear_identity_of_smooth (I := I) (M := M) g α hf hf_cs hf_support B hB_c hB_match
-    hψ hψ_cs
+    hψ
 
 end ChartBilinearSmooth
 end Laplacian

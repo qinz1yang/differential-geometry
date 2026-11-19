@@ -807,7 +807,7 @@ private theorem regularizedWeightedCross_sqrt_bound
 
 omit [BoundarylessManifold I M] in
 private theorem weightedCovIBP_lpFiberJet_fin_regularityIneq
-    (g : SmoothRiemannianMetric I M) (k m i : ℕ) (_hk : 1 ≤ k) (_hi : 1 ≤ i) (_hik : i + 1 < k)
+    (g : SmoothRiemannianMetric I M) (k m i : ℕ) (_hi : 1 ≤ i) (_hik : i + 1 < k)
     (w : Integral.L2.SmoothCcTensor g 0 m) (ε : ℝ) (_hε : 0 < ε) :
     (∫ x, (riemannianFiberNormSq (I := I) (M := M) g 0 (m + 1) x
             ((covGrad (I := I) (M := M) g 0 m w).toSection x)) *
@@ -1154,7 +1154,7 @@ omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] in
 private theorem weightedCovIBP_lpFiberJet_fin_regularityLimit
-    (g : SmoothRiemannianMetric I M) (k m i : ℕ) (_hk : 1 ≤ k) (_hi : 1 ≤ i) (_hik : i + 1 < k)
+    (g : SmoothRiemannianMetric I M) (k m i : ℕ) (_hi : 1 ≤ i) (_hik : i + 1 < k)
     (w : Integral.L2.SmoothCcTensor g 0 m) :
     Filter.Tendsto
         (fun n : ℕ => ∫ x, (riemannianFiberNormSq (I := I) (M := M) g 0 (m + 1) x
@@ -1290,7 +1290,7 @@ private theorem weightedCovIBP_lpFiberJet_fin_regularityLimit
 
 omit [BoundarylessManifold I M] in
 private theorem weightedCovIBP_lpFiberJet_fin
-    (g : SmoothRiemannianMetric I M) (k m i : ℕ) (_hk : 1 ≤ k) (_hi : 1 ≤ i) (_hik : i + 1 < k)
+    (g : SmoothRiemannianMetric I M) (k m i : ℕ) (_hi : 1 ≤ i) (_hik : i + 1 < k)
     (w : Integral.L2.SmoothCcTensor g 0 m) :
     (∫ x, (riemannianFiberNormSq (I := I) (M := M) g 0 (m + 1) x
             ((covGrad (I := I) (M := M) g 0 m w).toSection x)) ^ ((k : ℝ) / (i + 1))
@@ -1305,7 +1305,7 @@ private theorem weightedCovIBP_lpFiberJet_fin
           ∂(DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure I M g) := by
   set D' : ℝ := 2 * ((k : ℝ) / (i + 1) - 1) + Real.sqrt (Module.finrank ℝ E : ℝ) with hD'
   obtain ⟨hLlim, hRlim⟩ :=
-    weightedCovIBP_lpFiberJet_fin_regularityLimit (I := I) (M := M) g k m i _hk _hi _hik w
+    weightedCovIBP_lpFiberJet_fin_regularityLimit (I := I) (M := M) g k m i _hi _hik w
   have hreg : ∀ n : ℕ, (∫ x, (riemannianFiberNormSq (I := I) (M := M) g 0 (m + 1) x
               ((covGrad (I := I) (M := M) g 0 m w).toSection x)) *
             ((riemannianFiberNormSq (I := I) (M := M) g 0 (m + 1) x
@@ -1322,7 +1322,7 @@ private theorem weightedCovIBP_lpFiberJet_fin
           ∂(DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure I M g) := by
     intro n
     have hεpos : (0 : ℝ) < 1 / ((n : ℝ) + 1) := by positivity
-    exact weightedCovIBP_lpFiberJet_fin_regularityIneq (I := I) (M := M) g k m i _hk _hi _hik w
+    exact weightedCovIBP_lpFiberJet_fin_regularityIneq (I := I) (M := M) g k m i _hi _hik w
       (1 / ((n : ℝ) + 1)) hεpos
   exact le_of_tendsto_of_tendsto' hLlim (hRlim.const_mul D') hreg
 
@@ -1677,7 +1677,7 @@ private theorem secondOrderInterp_lpFiberJet_fin
         MeasureTheory.integral_congr_ae (MeasureTheory.ae_of_all _ he3)] at hHolder
     have hprod_pt : ∀ x, a x ^ (1 / 2 : ℝ) * b x ^ (p - 1) * c x ^ (1 / 2 : ℝ)
         = f₁ x * f₂ x * f₃ x := fun x => by rw [hf₁_def, hf₂_def, hf₃_def]
-    have hIBP := weightedCovIBP_lpFiberJet_fin (I := I) (M := M) g k m i _hk hi1 hreg w
+    have hIBP := weightedCovIBP_lpFiberJet_fin (I := I) (M := M) g k m i hi1 hreg w
     rw [show (∫ x, (riemannianFiberNormSq (I := I) (M := M) g 0 m x (w.toSection x)) ^ (1 / 2 : ℝ) *
               (riemannianFiberNormSq (I := I) (M := M) g 0 (m + 1) x
                 ((covGrad (I := I) (M := M) g 0 m w).toSection x)) ^ ((k : ℝ) / (i + 1) - 1) *

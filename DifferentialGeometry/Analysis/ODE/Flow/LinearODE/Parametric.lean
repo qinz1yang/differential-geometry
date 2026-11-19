@@ -497,7 +497,7 @@ private theorem variationalW_norm_bound_on_Icc
       (U ×ˢ Set.Ioo a b'))
     (hZ₀_cont : ContinuousOn Z₀ U)
     {x : F} (hx : x ∈ U)
-    {α β : ℝ} (_hαβ : α ≤ β) (hα_lt : a < α) (hβ_lt : β < b')
+    {α β : ℝ} (hα_lt : a < α) (hβ_lt : β < b')
     (hh₀_mem : h₀ ∈ Set.Icc α β)
     (M P Q R : ℝ) (hM_nn : 0 ≤ M) (hP_nn : 0 ≤ P) (hQ_nn : 0 ≤ Q) (hR_nn : 0 ≤ R)
     (hA_bd : ∀ s ∈ Set.Icc α β, ‖A x s‖ ≤ M)
@@ -684,7 +684,7 @@ noncomputable def variationalWClm
       have hRv_nn : 0 ≤ Rv := norm_nonneg _
       refine ⟨gronwallBound Rv Mv (Pv * Qv) (β - α), fun v => ?_⟩
       have h := variationalW_norm_bound_on_Icc h₀_mem hU hA_cont hDA_cont hZ₀_cont
-        hx hα_le_β ha_lt_α hβ_lt_b' hh₀_mem Mv Pv Qv Rv hMv_nn hPv_nn hQv_nn hRv_nn
+        hx ha_lt_α hβ_lt_b' hh₀_mem Mv Pv Qv Rv hMv_nn hPv_nn hQv_nn hRv_nn
         hMv_bd hPv_bd hQv_bd le_rfl v t h_t_Icc
       simpa using h)
 

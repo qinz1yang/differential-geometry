@@ -34,7 +34,6 @@ private theorem reactionErr_lt_gain
     {K epsilon delta c g : Real}
     (hK : 0 ≤ K)
     (hepsilon : 0 < epsilon)
-    (_hdelta : 0 < delta)
     (hc_nonneg : 0 ≤ c)
     (hc_le : c ≤ 2 * delta)
     (hsmall : 4 * K * delta < 1)
@@ -130,7 +129,7 @@ theorem strictBarrierBounds
       linarith
     exact reactionErr_lt_gain (K := K) (epsilon := epsilon) (delta := delta)
       (c := delta + t - t0) (g := (G t).inner x v v)
-      hK hepsilon.1 hdelta htime_nonneg htime_le hsmall ((G t).pos x v hv)
+      hK hepsilon.1 htime_nonneg htime_le hsmall ((G t).pos x v hv)
 
 structure TensorParabolicSupersolutionWithDriftOn
     (G : Real -> SmoothRiemannianMetric I M)

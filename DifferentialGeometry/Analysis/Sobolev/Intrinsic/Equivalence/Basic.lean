@@ -105,7 +105,7 @@ private lemma chartPushedExt_eq_chartPushed_on_target
 omit [IsManifold I ∞ M] in
 private lemma chartPushedExt_eq_zero_off_image_tsupport
     (α : M) {f : M → ℝ}
-    (_hf_support : tsupport f ⊆ (chartAt H α).source) {y : EuclN E}
+    {y : EuclN E}
     (hy_off : y ∉ (toEuclidean (E := E)) ''
         ((extChartAt I α) '' (tsupport f))) :
     chartPushedExt (I := I) (M := M) α f y = 0 := by
@@ -144,7 +144,7 @@ private lemma hasCompactSupport_chartPushedExt
   by_contra hyK
   apply hy_support
   exact chartPushedExt_eq_zero_off_image_tsupport
-    (I := I) (M := M) α (f := f) hf_support hyK
+    (I := I) (M := M) α (f := f) hyK
 
 private lemma contDiffOn_chartPushedExt_formula
     (α : M) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) :
@@ -214,7 +214,7 @@ private lemma contDiffAt_chartPushedExt_of_notMem_image_tsupport_compact
   apply ContDiffAt.congr_of_eventuallyEq (f := fun _ : EuclN E => (0 : ℝ)) contDiffAt_const
   filter_upwards [hK_compl_open.mem_nhds hy_compl] with z hz
   exact chartPushedExt_eq_zero_off_image_tsupport
-    (I := I) (M := M) α (f := f) hf_support hz
+    (I := I) (M := M) α (f := f) hz
 
 private lemma contDiff_chartPushedExt
     (α : M) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)

@@ -2072,11 +2072,11 @@ omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem lichnerowicz_velocitySecondCovGrad_eq_covariantJet_symm
     (g₀ : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
-    {δ : ℝ} (_hδ_lt : δ < 1)
+    {δ : ℝ}
     (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-    {δ' : ℝ} (_hδ'_lt : δ' < 1)
+    {δ' : ℝ}
     (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
-    {s : ℝ} (_hs : s ∈ Set.Ioo (0 : ℝ) 1) (x : M) (v : Fin 2 → E) :
+    {s : ℝ} (x : M) (v : Fin 2 → E) :
     unitModel (I := I) (M := M) g₀ 2
         (operatorFieldApply (I := I) (M := M) g₀ 4 2
           (linearizedRicciSecondOrderFieldLichnerowicz (I := I) g₀ T T' hδ hδ' s)
@@ -2312,7 +2312,7 @@ theorem linearizedRicciAt_eq_covariantJet_connectionDifferenceCoeff (g₀ : Smoo
         (TensorSpectral.secondCovGradVelocity (I := I) g₀ T T' hδ hδ' s)) x vE at hlin
   rw [hlin]
   exact lichnerowicz_velocitySecondCovGrad_eq_covariantJet_symm (I := I) (M := M) g₀ T T'
-    hδ_lt hδ hδ'_lt hδ' hs x vE
+    hδ hδ' x vE
 
 end TensorSpectral
 end Parabolic

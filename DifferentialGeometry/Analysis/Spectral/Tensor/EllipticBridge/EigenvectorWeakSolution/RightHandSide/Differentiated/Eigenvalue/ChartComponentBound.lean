@@ -128,7 +128,7 @@ private lemma iteratedPartial_wkpNorm_le_of_chart_perK
   have h_partial_iter :=
     (iteratedChosenWeakPartial_memWkp_and_wkpNorm_le
       (d := Module.finrank ℝ E) (k := 2 + K') (m := j) (p := 2)
-      (by norm_num) hΩ_open h_chart_compact_memWkp idx).2
+      h_chart_compact_memWkp idx).2
   have h_partial : iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (2 + K') 2
         (eigenvectorChartIteratedPartial (I := I) (M := M)
           g r s i α P₀ j idx)

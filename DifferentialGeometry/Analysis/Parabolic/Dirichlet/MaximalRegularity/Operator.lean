@@ -70,7 +70,7 @@ def derivModeCoeff (hT : 0 ≤ T)
     (timeModeCoeff f i)
 
 
-private def timeModeSpectralModes (_hT : 0 ≤ T)
+private def timeModeSpectralModes
     (f : timeL2 (DirichletHs g a) T) :
     SpectralModes (dirichletLaplacianEigenvalue (g := g)) a T where
   coeff := fun i => timeModeCoeff f i
@@ -78,10 +78,10 @@ private def timeModeSpectralModes (_hT : 0 ≤ T)
     simpa only [spectralWeight, dirichletSobolevWeight] using
       (summable_weight_mul_norm_timeModeCoeff_sq (a := a) (f := f))
 
-@[simp] private lemma timeModeSpectralModes_coeff (hT : 0 ≤ T)
+@[simp] private lemma timeModeSpectralModes_coeff
     (f : timeL2 (DirichletHs g a) T)
     (i : DirichletLaplacianEigenIndex g) :
-    (timeModeSpectralModes (a := a) hT f).coeff i = timeModeCoeff f i := rfl
+    (timeModeSpectralModes (a := a) f).coeff i = timeModeCoeff f i := rfl
 
 private theorem norm_solModeCoeff_le (hT : 0 ≤ T)
     (f : timeL2 (DirichletHs g a) T)
@@ -299,9 +299,9 @@ theorem maximalRegularitySolFieldHa1_timeModeCoeff (hT : 0 < T)
     (summable_solModeCoeff_Ha1 (a := a) hT hT1
       f) i
 
-private lemma norm_timeModeSpectralModes (hT : 0 ≤ T)
+private lemma norm_timeModeSpectralModes
     (f : timeL2 (DirichletHs g a) T) :
-    (timeModeSpectralModes (a := a) hT f).norm = ‖f‖ := by
+    (timeModeSpectralModes (a := a) f).norm = ‖f‖ := by
   rw [SpectralModes.norm, ← Real.sqrt_sq (norm_nonneg f),
     norm_sq_eq_tsum_timeModeCoeff]
   apply congrArg Real.sqrt
@@ -315,7 +315,7 @@ private lemma norm_maximalRegularitySolField_eq_spectral (hT : 0 ≤ T)
       (maximalRegularitySolutionFieldOfSpectral
         (dirichletLaplacianEigenvalue (g := g))
         (dirichletLaplacianEigenvalue_nonneg (g := g)) hT
-        (timeModeSpectralModes (a := a) hT f)).norm := by
+        (timeModeSpectralModes (a := a) f)).norm := by
   rw [SpectralModes.norm, ← Real.sqrt_sq (norm_nonneg _),
     norm_sq_eq_tsum_timeModeCoeff]
   apply congrArg Real.sqrt
@@ -331,7 +331,7 @@ private lemma norm_maximalRegularitySolFieldHa1_eq_spectral
       (maximalRegularitySolutionFieldHa1OfSpectral
         (dirichletLaplacianEigenvalue (g := g))
         (dirichletLaplacianEigenvalue_nonneg (g := g)) hT hT1
-        (timeModeSpectralModes (a := a) hT.le f)).norm := by
+        (timeModeSpectralModes (a := a) f)).norm := by
   rw [SpectralModes.norm, ← Real.sqrt_sq (norm_nonneg _),
     norm_sq_eq_tsum_timeModeCoeff]
   apply congrArg Real.sqrt
@@ -346,7 +346,7 @@ private lemma norm_maximalRegularityDerivField_eq_spectral (hT : 0 ≤ T)
       (maximalRegularityDerivFieldOfSpectral
         (dirichletLaplacianEigenvalue (g := g))
         (dirichletLaplacianEigenvalue_nonneg (g := g)) hT
-        (timeModeSpectralModes (a := a) hT f)).norm := by
+        (timeModeSpectralModes (a := a) f)).norm := by
   rw [SpectralModes.norm, ← Real.sqrt_sq (norm_nonneg _),
     norm_sq_eq_tsum_timeModeCoeff]
   apply congrArg Real.sqrt
@@ -363,9 +363,9 @@ theorem maximalRegularitySolFieldHa1_norm_le
   have h := maximalRegularitySolFieldHa1_norm_le_of_spectral
     (dirichletLaplacianEigenvalue (g := g))
     (dirichletLaplacianEigenvalue_nonneg (g := g)) hT hT1
-    (timeModeSpectralModes (a := a) hT.le f)
+    (timeModeSpectralModes (a := a) f)
   rwa [← norm_maximalRegularitySolFieldHa1_eq_spectral (a := a) hT hT1 f,
-    norm_timeModeSpectralModes (a := a) hT.le f] at h
+    norm_timeModeSpectralModes (a := a) f] at h
 
 theorem maximalRegularitySolFieldHa1_add (hT : 0 < T) (hT1 : T ≤ 1)
     (f f' : timeL2 (DirichletHs g a) T) :
@@ -422,9 +422,9 @@ theorem maximalRegularityOp_norm_Ha2_le
   have h := maximalRegularityOp_norm_Ha2_le_of_spectral
     (dirichletLaplacianEigenvalue (g := g))
     (dirichletLaplacianEigenvalue_nonneg (g := g)) hT
-    (timeModeSpectralModes (a := a) hT.le f)
+    (timeModeSpectralModes (a := a) f)
   rwa [← norm_maximalRegularitySolField_eq_spectral (a := a) hT.le f,
-    norm_timeModeSpectralModes (a := a) hT.le f] at h
+    norm_timeModeSpectralModes (a := a) f] at h
 
 theorem maximalRegularityOp_norm_deriv_le
     (hT : 0 < T)
@@ -434,9 +434,9 @@ theorem maximalRegularityOp_norm_deriv_le
   have h := maximalRegularityOp_norm_deriv_le_of_spectral
     (dirichletLaplacianEigenvalue (g := g))
     (dirichletLaplacianEigenvalue_nonneg (g := g)) hT
-    (timeModeSpectralModes (a := a) hT.le f)
+    (timeModeSpectralModes (a := a) f)
   rwa [← norm_maximalRegularityDerivField_eq_spectral (a := a) hT.le f,
-    norm_timeModeSpectralModes (a := a) hT.le f] at h
+    norm_timeModeSpectralModes (a := a) f] at h
 
 private lemma norm_maximalRegularityOp_eq_spectral (hT : 0 < T)
     (f : timeL2 (DirichletHs g a) T) :
@@ -444,12 +444,12 @@ private lemma norm_maximalRegularityOp_eq_spectral (hT : 0 < T)
       (maximalRegularityOpOfSpectral
         (dirichletLaplacianEigenvalue (g := g))
         (dirichletLaplacianEigenvalue_nonneg (g := g)) hT
-        (timeModeSpectralModes (a := a) hT.le f)).norm := by
+        (timeModeSpectralModes (a := a) f)).norm := by
   have hsq : ‖maximalRegularityOp a hT f‖ ^ 2 =
       (maximalRegularityOpOfSpectral
         (dirichletLaplacianEigenvalue (g := g))
         (dirichletLaplacianEigenvalue_nonneg (g := g)) hT
-        (timeModeSpectralModes (a := a) hT.le f)).norm ^ 2 := by
+        (timeModeSpectralModes (a := a) f)).norm ^ 2 := by
     rw [TimeSobolev.timeH1.norm_sq_eq,
       SpectralH1.norm_sq (dirichletLaplacianEigenvalue_nonneg (g := g))]
     have hinit : (maximalRegularityOp a hT f).initial = 0 := rfl
@@ -459,7 +459,7 @@ private lemma norm_maximalRegularityOp_eq_spectral (hT : 0 < T)
     have hinitS : (maximalRegularityOpOfSpectral
         (dirichletLaplacianEigenvalue (g := g))
         (dirichletLaplacianEigenvalue_nonneg (g := g)) hT
-        (timeModeSpectralModes (a := a) hT.le f)).initial = fun _ => 0 := rfl
+        (timeModeSpectralModes (a := a) f)).initial = fun _ => 0 := rfl
     rw [hinitS]
     have hz : (∑' i, spectralWeight (dirichletLaplacianEigenvalue (g := g)) a i *
         (0 : ℝ) ^ 2) = 0 := by
@@ -473,7 +473,7 @@ private lemma norm_maximalRegularityOp_eq_spectral (hT : 0 < T)
   have hright_nn := (maximalRegularityOpOfSpectral
     (dirichletLaplacianEigenvalue (g := g))
     (dirichletLaplacianEigenvalue_nonneg (g := g)) hT
-    (timeModeSpectralModes (a := a) hT.le f)).norm_nonneg
+    (timeModeSpectralModes (a := a) f)).norm_nonneg
   have h := congrArg Real.sqrt hsq
   rwa [Real.sqrt_sq hleft_nn, Real.sqrt_sq hright_nn] at h
 
@@ -484,9 +484,9 @@ theorem maximalRegularityOp_norm_le
   have h := maximalRegularityOp_norm_le_of_spectral
     (dirichletLaplacianEigenvalue (g := g))
     (dirichletLaplacianEigenvalue_nonneg (g := g)) hT
-    (timeModeSpectralModes (a := a) hT.le f)
+    (timeModeSpectralModes (a := a) f)
   simpa only [← norm_maximalRegularityOp_eq_spectral (a := a) hT f,
-    norm_timeModeSpectralModes (a := a) hT.le f] using h
+    norm_timeModeSpectralModes (a := a) f] using h
 
 end MaximalRegularity
 end Dirichlet

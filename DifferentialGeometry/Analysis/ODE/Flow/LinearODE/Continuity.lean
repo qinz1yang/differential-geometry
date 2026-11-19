@@ -21,7 +21,7 @@ variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G
 omit [CompleteSpace G] in
 private theorem linearODE_apriori_bound
     {A : ℝ → (G →L[ℝ] G)} {a b α β c M : ℝ}
-    (_hαβ : α ≤ β) (hα_lt : a < α) (hβ_lt : β < b)
+    (hα_lt : a < α) (hβ_lt : β < b)
     (hc_mem : c ∈ Icc α β) (hM_nn : 0 ≤ M)
     (hA_bd : ∀ s ∈ Icc α β, ‖A s‖ ≤ M)
     {Z : ℝ → G} (hZ_deriv : ∀ t ∈ Ioo a b, HasDerivAt Z (A t (Z t)) t)
@@ -408,7 +408,7 @@ theorem linearODESolution_continuousOn
     have hZx_deriv_all : ∀ s ∈ Ioo a b, HasDerivAt (Z x) (A x s (Z x s)) s :=
       hZ_deriv x (hWopen_sub_U hx)
     have habs := linearODE_apriori_bound (A := A x) (a := a) (b := b) (α := α) (β := β)
-      (c := h₀) (M := K) hα_le_β hα_lt_a hβ_lt_b hh₀_mem_Icc hK_nn
+      (c := h₀) (M := K) hα_lt_a hβ_lt_b hh₀_mem_Icc hK_nn
       (fun s hs => hMbd_W x hx s hs) hZx_deriv_all t ht
     rw [hZxh₀_eq] at habs
     exact habs

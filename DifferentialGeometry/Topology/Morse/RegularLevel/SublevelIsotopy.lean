@@ -1037,7 +1037,7 @@ private lemma eq_self_of_deriv_one_on_unit
   linarith
 
 private lemma sublevel_const_of_deriv_eq_zero_ge'
-    {f : ℝ → ℝ} (hf : DifferentiableOn ℝ f Set.univ) {L : ℝ} (_hL : 0 < L) {a : ℝ}
+    {f : ℝ → ℝ} (hf : DifferentiableOn ℝ f Set.univ) {L : ℝ} {a : ℝ}
     (hfa : f a ∈ Set.Ioo (-L) L)
     (hderiv : ∀ t : ℝ, f t ∈ Set.Icc (-L) L → deriv f t = 0)
     {t₁ : ℝ} (ht₁ : a ≤ t₁) (hgt : f a < f t₁) : f t₁ = f a := by
@@ -1140,7 +1140,7 @@ private lemma sublevel_const_of_deriv_eq_zero_ge'
   exact False.elim (lt_irrefl (f a) hcontr)
 
 private lemma sublevel_const_of_deriv_eq_zero_ge
-    {f : ℝ → ℝ} (hf : DifferentiableOn ℝ f Set.univ) {L : ℝ} (hL : 0 < L) {a : ℝ}
+    {f : ℝ → ℝ} (hf : DifferentiableOn ℝ f Set.univ) {L : ℝ} {a : ℝ}
     (hfa : f a ∈ Set.Ioo (-L) L)
     (hderiv : ∀ t : ℝ, f t ∈ Set.Icc (-L) L → deriv f t = 0) :
     ∀ t : ℝ, a ≤ t → f t = f a := by
@@ -1171,23 +1171,23 @@ private lemma sublevel_const_of_deriv_eq_zero_ge
           · simpa using (neg_le_neg hu.1)
         rw [hderiv u hu']
         simp
-      have hgmain := sublevel_const_of_deriv_eq_zero_ge' hg hL hgfa hgderiv ht₁ (by
+      have hgmain := sublevel_const_of_deriv_eq_zero_ge' hg hgfa hgderiv ht₁ (by
         dsimp [g]
         exact neg_lt_neg hlt)
       have hgval : g t₁ = -f t₁ := rfl
       have hgvala : g a = -f a := rfl
       rw [hgval, hgvala] at hgmain
       exact neg_inj.mp hgmain
-    · exact sublevel_const_of_deriv_eq_zero_ge' hf hL hfa hderiv ht₁ hgt
+    · exact sublevel_const_of_deriv_eq_zero_ge' hf hfa hderiv ht₁ hgt
 
 private lemma sublevel_const_of_deriv_eq_zero_on_interval
-    {f : ℝ → ℝ} (hf : DifferentiableOn ℝ f Set.univ) {L : ℝ} (hL : 0 < L) {a : ℝ}
+    {f : ℝ → ℝ} (hf : DifferentiableOn ℝ f Set.univ) {L : ℝ} {a : ℝ}
     (hfa : f a ∈ Set.Ioo (-L) L)
     (hderiv : ∀ t : ℝ, f t ∈ Set.Icc (-L) L → deriv f t = 0) :
     ∀ t : ℝ, f t = f a := by
   intro t₁
   by_cases ht₁a : a ≤ t₁
-  · exact sublevel_const_of_deriv_eq_zero_ge hf hL hfa hderiv t₁ ht₁a
+  · exact sublevel_const_of_deriv_eq_zero_ge hf hfa hderiv t₁ ht₁a
   · have hlt : t₁ < a := lt_of_not_ge ht₁a
     let g : ℝ → ℝ := fun u => f (a - u)
     have hg : DifferentiableOn ℝ g Set.univ := by
@@ -1218,7 +1218,7 @@ private lemma sublevel_const_of_deriv_eq_zero_on_interval
       rw [hderiv (a - u) hu]
       simp
     have hle : 0 ≤ a - t₁ := by linarith
-    have hmain := sublevel_const_of_deriv_eq_zero_ge hg hL hgfa hgderiv (a - t₁) hle
+    have hmain := sublevel_const_of_deriv_eq_zero_ge hg hgfa hgderiv (a - t₁) hle
     have hgval : g (a - t₁) = f t₁ := by
       dsimp [g]
       ring_nf
@@ -1226,7 +1226,7 @@ private lemma sublevel_const_of_deriv_eq_zero_on_interval
     simpa [g] using hmain
 
 private lemma sublevel_const_of_deriv_eq_zero_on_unit'
-    {f : ℝ → ℝ} (hf : DifferentiableOn ℝ f Set.univ) {L : ℝ} (_hL : 0 < L)
+    {f : ℝ → ℝ} (hf : DifferentiableOn ℝ f Set.univ) {L : ℝ}
     (hf0 : f 0 ∈ Set.Ioo (-L) L)
     (hderiv : ∀ t : ℝ, t ∈ Set.Icc 0 1 → f t ∈ Set.Icc (-L) L → deriv f t = 0)
     {t₁ : ℝ} (ht₁ : t₁ ∈ Set.Icc 0 1) (hgt : f 0 < f t₁) : f t₁ = f 0 := by
@@ -1425,7 +1425,7 @@ private lemma sublevel_const_of_deriv_eq_zero_on_unit'
   exact False.elim (lt_irrefl (f 0) hcontr)
 
 private lemma sublevel_const_of_deriv_eq_zero_on_unit
-    {f : ℝ → ℝ} (hf : DifferentiableOn ℝ f Set.univ) {L : ℝ} (hL : 0 < L)
+    {f : ℝ → ℝ} (hf : DifferentiableOn ℝ f Set.univ) {L : ℝ}
     (hf0 : f 0 ∈ Set.Ioo (-L) L)
     (hderiv : ∀ t : ℝ, t ∈ Set.Icc 0 1 → f t ∈ Set.Icc (-L) L → deriv f t = 0) :
     ∀ t : ℝ, t ∈ Set.Icc 0 1 → f t = f 0 := by
@@ -1457,14 +1457,14 @@ private lemma sublevel_const_of_deriv_eq_zero_on_unit
           · simpa using (neg_le_neg hgt.1)
         rw [hderiv t ht hft]
         simp
-      have hmain := sublevel_const_of_deriv_eq_zero_on_unit' hg hL hg0 hgderiv ht₁ (by
+      have hmain := sublevel_const_of_deriv_eq_zero_on_unit' hg hg0 hgderiv ht₁ (by
         dsimp [g]
         exact neg_lt_neg hlt)
       have hgval : g t₁ = -f t₁ := rfl
       have hgvala : g 0 = -f 0 := rfl
       rw [hgval, hgvala] at hmain
       exact neg_inj.mp hmain
-    · exact sublevel_const_of_deriv_eq_zero_on_unit' hf hL hf0 hderiv ht₁ hgt
+    · exact sublevel_const_of_deriv_eq_zero_on_unit' hf hf0 hderiv ht₁ hgt
 theorem localUnitSpeedFamilyVectorField_at_noncritical
     (I : ModelWithCorners ℝ (MorseModel (m + 1)) H) [I.Boundaryless]
     [IsManifold I (↑(⊤ : ℕ∞) : WithTop ℕ∞) M]
@@ -2707,7 +2707,7 @@ theorem exists_relative_sublevel_isotopy_of_regular_homotopy
     intro x u hu hval0
     have hmain : (fun t : ℝ => F (curveAt Vsusp hcomplete (x, 0) t).1 (curveAt Vsusp hcomplete (x, 0) t).2) u =
         (fun t : ℝ => F (curveAt Vsusp hcomplete (x, 0) t).1 (curveAt Vsusp hcomplete (x, 0) t).2) 0 :=
-      sublevel_const_of_deriv_eq_zero_on_unit (hf_sm x) h2ε
+      sublevel_const_of_deriv_eq_zero_on_unit (hf_sm x)
         (by simpa only [curveAt_zero Vsusp hcomplete (x, 0)] using hval0) (hf_deriv0 x) u hu
     change F (curveAt Vsusp hcomplete (x, 0) u).1 (curveAt Vsusp hcomplete (x, 0) u).2 = F x 0
     simpa only [curveAt_zero Vsusp hcomplete (x, 0)] using hmain
@@ -2937,7 +2937,7 @@ theorem exists_relative_sublevel_isotopy_of_regular_homotopy
     intro y u hu hval0
     have hmain : (fun t : ℝ => F (curveAt Vsusp hcomplete (y, 1) (-t)).1 (curveAt Vsusp hcomplete (y, 1) (-t)).2) u =
         (fun t : ℝ => F (curveAt Vsusp hcomplete (y, 1) (-t)).1 (curveAt Vsusp hcomplete (y, 1) (-t)).2) 0 :=
-      sublevel_const_of_deriv_eq_zero_on_unit (hf_back_sm y) h2ε
+      sublevel_const_of_deriv_eq_zero_on_unit (hf_back_sm y)
         (by simpa only [neg_zero, curveAt_zero Vsusp hcomplete (y, 1)] using hval0) (hf_back_deriv0 y) u hu
     change F (curveAt Vsusp hcomplete (y, 1) (-u)).1 (curveAt Vsusp hcomplete (y, 1) (-u)).2 = F y 1
     simpa only [neg_zero, curveAt_zero Vsusp hcomplete (y, 1)] using hmain

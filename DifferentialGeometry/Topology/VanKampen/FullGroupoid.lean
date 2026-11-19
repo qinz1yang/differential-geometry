@@ -140,7 +140,7 @@ theorem extension_comp_right (hU : IsOpen U) (hV : IsOpen V)
         exact (normalizeHom_heq _ _ _).trans (heq_of_eq (congrArg F.right.map
           (congrArg Path.Homotopic.Quotient.mk (pathIn_map_subsetToAmbient p hp))))
 
-theorem alternate_obj_eq (_hU : IsOpen U) (_hV : IsOpen V)
+theorem alternate_obj_eq
     (hcover : U ∪ V = univ) (L : FundamentalGroupoid X ⥤ G)
     (hleft : FundamentalGroupoid.map (subsetToAmbient U) ⋙ L = F.left)
     (hright : FundamentalGroupoid.map (subsetToAmbient V) ⋙ L = F.right)
@@ -175,7 +175,7 @@ theorem alternate_obj_eq (_hU : IsOpen U) (_hV : IsOpen V)
         symm
         exact F.gluedObj_eq_right hcover hzV
 
-theorem alternate_map_mk_heq_sidePathMap (_hU : IsOpen U) (_hV : IsOpen V)
+theorem alternate_map_mk_heq_sidePathMap
     (hcover : U ∪ V = univ) (L : FundamentalGroupoid X ⥤ G)
     (hleft : FundamentalGroupoid.map (subsetToAmbient U) ⋙ L = F.left)
     (hright : FundamentalGroupoid.map (subsetToAmbient V) ⋙ L = F.right)
@@ -239,7 +239,7 @@ theorem mappedStandardPathChain_hom_heq (L : FundamentalGroupoid X ⥤ G)
   rw [hraw, L.map_comp, L.map_comp]
   simp only [CategoryTheory.eqToHom_map]
 
-noncomputable def alternateNormalizedChain (hU : IsOpen U) (hV : IsOpen V)
+noncomputable def alternateNormalizedChain
     (hcover : U ∪ V = univ) (L : FundamentalGroupoid X ⥤ G)
     (hleft : FundamentalGroupoid.map (subsetToAmbient U) ⋙ L = F.left)
     (hright : FundamentalGroupoid.map (subsetToAmbient V) ⋙ L = F.right)
@@ -247,40 +247,40 @@ noncomputable def alternateNormalizedChain (hU : IsOpen U) (hV : IsOpen V)
   normalizedChainOf
     (fun i ↦ F.gluedObj hcover (p (standardTime n i)))
     ((L.mapComposableArrows n).obj (standardPathChain p n))
-    (fun i ↦ (F.alternate_obj_eq hU hV hcover L hleft hright
+    (fun i ↦ (F.alternate_obj_eq hcover L hleft hright
       ⟨p (standardTime n i)⟩).symm)
 
 set_option backward.isDefEq.respectTransparency false in
 theorem alternateNormalizedChain_eq_assignedChain
-    (hU : IsOpen U) (hV : IsOpen V) (hcover : U ∪ V = univ)
+    (hcover : U ∪ V = univ)
     (L : FundamentalGroupoid X ⥤ G)
     (hleft : FundamentalGroupoid.map (subsetToAmbient U) ⋙ L = F.left)
     (hright : FundamentalGroupoid.map (subsetToAmbient V) ⋙ L = F.right)
     {x y : X} (p : _root_.Path x y) {n : ℕ} (sigma : CoverAssignment p U V n) :
-    F.alternateNormalizedChain hU hV hcover L hleft hright p n =
+    F.alternateNormalizedChain hcover L hleft hright p n =
       F.assignedChain hcover p sigma := by
   unfold alternateNormalizedChain normalizedChainOf assignedChain
   congr 1
   funext i
   change LocalFunctorData.normalizeHom
-      ((F.alternate_obj_eq hU hV hcover L hleft hright
+      ((F.alternate_obj_eq hcover L hleft hright
         ⟨p (standardTime n i.castSucc)⟩).symm)
-      ((F.alternate_obj_eq hU hV hcover L hleft hright
+      ((F.alternate_obj_eq hcover L hleft hright
         ⟨p (standardTime n i.succ)⟩).symm)
       (L.map (Path.Homotopic.Quotient.mk (standardSubpath p i))) =
         F.sidePathMap hcover (standardSubpath p i) (sigma.side i) (sigma.range_subset i)
   calc
     LocalFunctorData.normalizeHom
-        ((F.alternate_obj_eq hU hV hcover L hleft hright
+        ((F.alternate_obj_eq hcover L hleft hright
           ⟨p (standardTime n i.castSucc)⟩).symm)
-        ((F.alternate_obj_eq hU hV hcover L hleft hright
+        ((F.alternate_obj_eq hcover L hleft hright
           ⟨p (standardTime n i.succ)⟩).symm)
         (L.map (Path.Homotopic.Quotient.mk (standardSubpath p i))) =
       LocalFunctorData.normalizeHom rfl rfl
         (F.sidePathMap hcover (standardSubpath p i) (sigma.side i)
           (sigma.range_subset i)) := by
         apply normalizeHom_eq_of_heq
-        exact F.alternate_map_mk_heq_sidePathMap hU hV hcover L hleft hright
+        exact F.alternate_map_mk_heq_sidePathMap hcover L hleft hright
           (standardSubpath p i) (sigma.side i) (sigma.range_subset i)
     _ = F.sidePathMap hcover (standardSubpath p i) (sigma.side i)
         (sigma.range_subset i) := by simp [LocalFunctorData.normalizeHom]
@@ -296,7 +296,7 @@ theorem alternate_map_mk_heq_rawEvaluation
   obtain ⟨n, hn, hp⟩ := Path.exists_isCovered p hU hV hcover
   let sigma := CoverAssignment.ofIsCovered hp
   let mappedChain := (L.mapComposableArrows n).obj (standardPathChain p n)
-  let normalizedChain := F.alternateNormalizedChain hU hV hcover L hleft hright p n
+  let normalizedChain := F.alternateNormalizedChain hcover L hleft hright p n
   have hmapped : mappedChain.hom ≍ L.map (Path.Homotopic.Quotient.mk p) := by
     exact mappedStandardPathChain_hom_heq L p hn
   have hnormalized : normalizedChain.hom ≍ mappedChain.hom := by
@@ -305,7 +305,7 @@ theorem alternate_map_mk_heq_rawEvaluation
     apply normalizeHom_heq
   have hassigned : normalizedChain.hom ≍ (F.assignedChain hcover p sigma).hom := by
     apply Functor.hcongr_hom
-    exact F.alternateNormalizedChain_eq_assignedChain hU hV hcover L hleft hright p sigma
+    exact F.alternateNormalizedChain_eq_assignedChain hcover L hleft hright p sigma
   have hcovered : (F.assignedChain hcover p sigma).hom ≍
       F.coveredEvaluation hcover p hn hp := by
     unfold sigma coveredEvaluation assignedEvaluation
@@ -323,7 +323,7 @@ theorem extension_unique (hU : IsOpen U) (hV : IsOpen V)
     L = F.extension hU hV hcover := by
   apply CategoryTheory.Functor.hext
   · intro z
-    exact F.alternate_obj_eq hU hV hcover L hleft hright z
+    exact F.alternate_obj_eq hcover L hleft hright z
   · intro a b gamma
     induction gamma using Path.Homotopic.Quotient.ind with
     | mk p =>

@@ -345,7 +345,7 @@ omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma covGrad_component_iteratedFDeriv_norm_le
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (T : SmoothCcTensor g r s)
-    (α : M) (Γbd : ℝ) (_hΓbd_nn : 0 ≤ Γbd)
+    (α : M) (Γbd : ℝ)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin (s + 1) → Fin (Module.finrank ℝ E)) (j : ℕ)
     (hΓ : ∀ (m : Fin (Module.finrank ℝ E))
@@ -565,7 +565,7 @@ private lemma covGradComp_basisSum_le_rhsHsContent
     change 0 ≤ 1 + Γbd * (Np : ℝ) * (2 : ℝ) ^ (2 * σ); linarith
   have hFop_le : Fop ≤ B0 * Real.sqrt R := by
     have h_comb := covGrad_component_iteratedFDeriv_norm_le (I := I) (M := M)
-      g r s T α Γbd hΓbd_nn Idx Jdx j
+      g r s T α Γbd Idx Jdx j
       (fun m Idx0 Jdx0 p l hl z hz => hΓ m Idx0 Jdx0 p l (by omega) z hz) hy_K
     have h_lead : ‖iteratedFDeriv ℝ (j + 1)
         (rawPull (I := I) (M := M) g r s T α Idx (Matrix.vecTail Jdx)) y‖ ≤ Real.sqrt R := by
@@ -931,7 +931,6 @@ omit [BoundarylessManifold I M] in
 private lemma covGrad_per_alpha_inner_bound
     (g : SmoothRiemannianMetric I M) (r s σ : ℕ) (T : SmoothCcTensor g r s)
     (α : M) (Γfun : M → ℝ) (Γmax : ℝ) (hΓmax_nn : 0 ≤ Γmax)
-    (_hΓfun_nn : ∀ α : M, 0 ≤ Γfun α)
     (hΓfun : ∀ (α : M) (m : Fin (Module.finrank ℝ E))
         (Idx0 : Fin r → Fin (Module.finrank ℝ E))
         (Jdx0 : Fin s → Fin (Module.finrank ℝ E))
@@ -1131,7 +1130,7 @@ theorem exists_covGrad_tensorPouSobolevHsNorm_le
     rw [← ENNReal.tsum_mul_left]
     refine ENNReal.tsum_le_tsum (fun α => ?_)
     exact covGrad_per_alpha_inner_bound (I := I) (M := M) g r s σ T α
-      Γfun Γmax hΓmax_nn (fun α' => hΓfun_nn α') hΓfun hΓmax_ge Cmax hCmax_def
+      Γfun Γmax hΓmax_nn hΓfun hΓmax_ge Cmax hCmax_def
       hlhsInner_def hrhsInner_def
   have h_rpow : (∑' α : M, lhsInner α) ^ (1 / 2 : ℝ) ≤
       (ENNReal.ofReal Cmax * ∑' α : M, rhsInner α) ^ (1 / 2 : ℝ) :=

@@ -138,12 +138,12 @@ private def bilinearTraceOperator (D : MetricFiberData V)
   D.flat.symm.toLinearMap.comp A
 
 private theorem linearIndependent_of_metric_orthonormal
-    (D : MetricFiberData V) {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (D : MetricFiberData V) {ι : Type*} [Finite ι] [DecidableEq ι]
     (b : ι → V)
-    (hb : ∀ i j, D.inner (b i) (b j) = if i = j then (1 : ℝ) else 0)
-    (_hcard : Fintype.card ι = Module.finrank ℝ V) :
+    (hb : ∀ i j, D.inner (b i) (b j) = if i = j then (1 : ℝ) else 0) :
     LinearIndependent ℝ b := by
   classical
+  cases nonempty_fintype ι
   rw [Fintype.linearIndependent_iff]
   intro g hg j
   have hmap : (∑ i, g i * D.inner (b j) (b i)) = 0 := by
@@ -179,7 +179,7 @@ private noncomputable def basisOfMetricOrthonormal
   classical
   letI : Nonempty ι := hne
   exact basisOfLinearIndependentOfCardEqFinrank (b := b)
-    (linearIndependent_of_metric_orthonormal D b hb hcard) hcard
+    (linearIndependent_of_metric_orthonormal D b hb) hcard
 
 private theorem coe_basisOfMetricOrthonormal
     (D : MetricFiberData V) {ι : Type*} [Fintype ι] [DecidableEq ι]
@@ -190,7 +190,7 @@ private theorem coe_basisOfMetricOrthonormal
   classical
   unfold basisOfMetricOrthonormal
   exact coe_basisOfLinearIndependentOfCardEqFinrank
-    (b := b) (linearIndependent_of_metric_orthonormal D b hb hcard) hcard
+    (b := b) (linearIndependent_of_metric_orthonormal D b hb) hcard
 
 private theorem sum_bilinear_eq_trace
     (D : MetricFiberData V) (A : V →ₗ[ℝ] V →ₗ[ℝ] ℝ)

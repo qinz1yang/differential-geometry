@@ -51,7 +51,7 @@ variable [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 private lemma integral_chosenSecond_mul_eq_integral_u_mixed
-    {u : EuclN → ℝ} {Ω : Set EuclN} (_hΩ_open : IsOpen Ω)
+    {u : EuclN → ℝ} {Ω : Set EuclN}
     (hu : MemWkp (d := Module.finrank ℝ E) 2 2 u Ω)
     (i j : Fin (Module.finrank ℝ E))
     {ψ : EuclN → ℝ} (hψ_smooth : ContDiff ℝ (⊤ : ℕ∞) ψ)
@@ -135,10 +135,10 @@ private lemma integral_chosenSecond_mul_swap
           (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 j u Ω) Ω y * ψ y
         ∂(volume : Measure EuclN) := by
   classical
-  rw [integral_chosenSecond_mul_eq_integral_u_mixed hΩ_open hu i j
+  rw [integral_chosenSecond_mul_eq_integral_u_mixed hu i j
       hψ_smooth hψ_cs hψ_support]
   rw [integral_u_mixed_partial_swap (u := u) hΩ_open i j hψ_smooth]
-  rw [← integral_chosenSecond_mul_eq_integral_u_mixed hΩ_open hu j i
+  rw [← integral_chosenSecond_mul_eq_integral_u_mixed hu j i
       hψ_smooth hψ_cs hψ_support]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in

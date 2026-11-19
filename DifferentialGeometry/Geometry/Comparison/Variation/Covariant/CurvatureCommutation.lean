@@ -282,7 +282,7 @@ open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong in
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
 private lemma slice_transverseField_longitudinal_chartRep_differentiableAt
-    (_g : SmoothRiemannianMetric I M) (f : ℝ → ℝ → M)
+    (f : ℝ → ℝ → M)
     (hf : IsSmoothVariation (I := I) f) (s t₀ : ℝ) :
     DifferentiableAt ℝ
       (chartRepAt (I := I) (fun v : ℝ => f s v)
@@ -342,7 +342,7 @@ open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong in
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
 private lemma slice_transverseVelocity_chartRep_differentiableAt
-    (_g : SmoothRiemannianMetric I M) (f : ℝ → ℝ → M)
+    (f : ℝ → ℝ → M)
     (hf : IsSmoothVariation (I := I) f) (v : ℝ) :
     DifferentiableAt ℝ
       (chartRepAt (I := I) (fun u : ℝ => f u v)
@@ -492,7 +492,7 @@ theorem commute_ds_dt_curvature_innerS
   have h0R : t ∈ {v : ℝ | f 0 v ∈ (chartAt H β).source} := hsrcβ
   have hinnerL_diff : ∀ s : ℝ, DifferentiableAt ℝ
       (chartRepAt (I := I) (fun v : ℝ => f s v) (fun v : ℝ => velocityS s v) t) t := fun s =>
-    slice_transverseField_longitudinal_chartRep_differentiableAt (I := I) g f hf s t
+    slice_transverseField_longitudinal_chartRep_differentiableAt (I := I) f hf s t
   have hinnerL : ∀ s : ℝ, f s t ∈ (chartAt H β).source →
       chartCovDerivAlong (I := I) g β (fun v : ℝ => f s v) (fun v : ℝ => Y s v) t
         = (trivializationAt E (TangentSpace I) β).continuousLinearMapAt ℝ (f s t)
@@ -506,7 +506,7 @@ theorem commute_ds_dt_curvature_innerS
           (hinnerL_diff s)).symm
   have hinnerR_diff : ∀ v : ℝ, DifferentiableAt ℝ
       (chartRepAt (I := I) (fun u : ℝ => f u v) (fun u : ℝ => velocityS u v) 0) 0 := fun v =>
-    slice_transverseVelocity_chartRep_differentiableAt (I := I) g f hf v
+    slice_transverseVelocity_chartRep_differentiableAt (I := I) f hf v
   have hinnerR : ∀ v : ℝ, f 0 v ∈ (chartAt H β).source →
       chartCovDerivAlong (I := I) g β (fun u : ℝ => f u v) (fun u : ℝ => Y u v) 0
         = (trivializationAt E (TangentSpace I) β).continuousLinearMapAt ℝ (f 0 v)
@@ -993,7 +993,7 @@ lemma slice_secondCovDeriv_central_chartRep_differentiableAt
     change f 0 t ∈ (chartAt H β).source; exact hsrc0
   have hinnerR_diff : ∀ v : ℝ, DifferentiableAt ℝ
       (chartRepAt (I := I) (fun u : ℝ => f u v) (fun u : ℝ => velocityS u v) 0) 0 := fun v =>
-    slice_transverseVelocity_chartRep_differentiableAt (I := I) g f hf v
+    slice_transverseVelocity_chartRep_differentiableAt (I := I) f hf v
   have hbridge : (chartRepAt (I := I) (fun v : ℝ => f 0 v)
         (fun v : ℝ => covDerivAlong (I := I) g (fun u : ℝ => f u v)
           (fun u : ℝ => velocityS u v) 0) t)

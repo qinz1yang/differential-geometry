@@ -111,7 +111,6 @@ lemma chosenWeakPartialOrZero_ae_zero_off_chartPouKernel_of_ae_zero
     (DifferentialGeometry.Analysis.Laplacian.MetricExtension.chartTargetEuclid_isOpen
       (I := I) (M := M) α)
     (chartPouKernel_isCompact (I := I) (M := M) α)
-    (chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α)
     hu_ae i
 
 open DifferentialGeometry.Analysis.Spectral in

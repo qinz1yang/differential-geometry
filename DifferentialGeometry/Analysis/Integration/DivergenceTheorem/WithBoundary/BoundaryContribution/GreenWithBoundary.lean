@@ -141,7 +141,7 @@ omit hI in
 private lemma f_mul_Δ_hasCompactSupport
     [CompactSpace M]
     (g : SmoothRiemannianMetric I M)
-    {f h : M → ℝ} (_hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hh : ContMDiff I 𝓘(ℝ, ℝ) ∞ h)
+    {f h : M → ℝ} (hh : ContMDiff I 𝓘(ℝ, ℝ) ∞ h)
     (hh_int : tsupport h ⊆ I.interior M) :
     HasCompactSupport (fun x : M =>
       f x * ΔGWithBoundary (I := I) g hh hh_int x) :=
@@ -159,7 +159,7 @@ private lemma f_mul_Δ_integrable
   have : IsFiniteMeasure (riemannianVolumeMeasure (I := I) (M := M) g) :=
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) g
   exact (f_mul_Δ_continuous (I := I) g hf hh hh_int).integrable_of_hasCompactSupport
-    (f_mul_Δ_hasCompactSupport (I := I) g hf hh hh_int)
+    (f_mul_Δ_hasCompactSupport (I := I) g hh hh_int)
 
 omit hI in
 private lemma inner_grad_grad_integrable
