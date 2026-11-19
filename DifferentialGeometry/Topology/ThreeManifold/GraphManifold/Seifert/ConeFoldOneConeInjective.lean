@@ -344,8 +344,8 @@ theorem bridgeTwo_injective (hθ : σ.θ₂ = 0) {z z' : ℂ} (hz : z ∈ σ.tri
     have e1 := σ.norm_bridgeTwo_sub hθ hz2
     have e2 := σ.norm_bridgeTwo_sub hθ hz2'
     rw [heq, e2] at e1
-    exact (strictMonoOn_coneProfile hK).injOn (cuspZeroHeight_pos hz.1).le
-      (cuspZeroHeight_pos hz'.1).le e1.symm
+    exact (strictMonoOn_coneProfile hK).injOn (Geometry.Hyperbolic.cuspZeroHeight_pos hz.1).le
+      (Geometry.Hyperbolic.cuspZeroHeight_pos hz'.1).le e1.symm
   have hη₁ : σ.etaOne z = σ.etaOne z' := by
     have e1 := σ.norm_bridgeTwo_add hθ hz2
     have e2 := σ.norm_bridgeTwo_add hθ hz2'
@@ -569,7 +569,7 @@ theorem mem_triangle_of_horo (hθ : σ.θ₂ = 0) {w : ℂ} (hw : 0 < w.im) (hX0
       rw [Geometry.Hyperbolic.cuspZeroHeight, div_mul_cancel₀ _ hw.ne', normSq_apply]; ring
     have h2 : (2 * w.re) ^ 2 ≤ Geometry.Hyperbolic.cuspZeroHeight w ^ 2 := by
       nlinarith [sq_nonneg (2 * w.im - Geometry.Hyperbolic.cuspZeroHeight w)]
-    have h3 := (pow_le_pow_iff_left₀ (by positivity) (cuspZeroHeight_pos hw).le two_ne_zero).1 h2
+    have h3 := (pow_le_pow_iff_left₀ (by positivity) (Geometry.Hyperbolic.cuspZeroHeight_pos hw).le two_ne_zero).1 h2
     linarith
   · change 0 ≤ σ.wallSide 2 w
     rw [σ.wallSide_two_eq_horoX hθ]
@@ -596,8 +596,8 @@ theorem cornerZero_injective (hθ : σ.θ₂ = 0) (h₁ : Real.cos σ.θ₁ = 0 
       rw [cornerZero, add_sub_cancel_left, norm_ofReal_mul_exp _ _ (σ.holeModulus_pos z').le]
     rw [← h1, ← h2, heq]
   have hη : Geometry.Hyperbolic.cuspZeroHeight z = Geometry.Hyperbolic.cuspZeroHeight z' :=
-    (strictMonoOn_coneProfile hK).injOn (cuspZeroHeight_pos hz.1).le
-      (cuspZeroHeight_pos hz'.1).le hG
+    (strictMonoOn_coneProfile hK).injOn (Geometry.Hyperbolic.cuspZeroHeight_pos hz.1).le
+      (Geometry.Hyperbolic.cuspZeroHeight_pos hz'.1).le hG
   have hzv := σ.ne_vertexOne_of_cuspZeroHeight_le hθ h₁ h0.le
   have hzv' := σ.ne_vertexOne_of_cuspZeroHeight_le hθ h₁ h0'.le
   have hA := σ.angleHole_mem hθ σ.foldA₀ σ.foldB₀ (σ.mem_domTwo_of_mem_triangle hz hzv)
@@ -731,7 +731,7 @@ theorem foldE_mem_target {p : ℕ} (hp : 1 ≤ p) (hpθ : σ.θ₁ * p = Real.pi
     · have := norm_le_norm_add_norm_sub' (σ.foldE p z) (3 / 2)
       have h3 : ‖(3 / 2 : ℂ)‖ = 3 / 2 := by norm_num
       linarith
-    · rw [e]; exact half_lt_coneProfile hK (cuspZeroHeight_pos hz.1).ne'
+    · rw [e]; exact half_lt_coneProfile hK (Geometry.Hyperbolic.cuspZeroHeight_pos hz.1).ne'
   rcases lt_or_ge (σ.etaOne z) σ.foldH with h1 | h1
   · obtain ⟨-, hlt, him⟩ := σ.foldE_image_cone hθ h₁ hp hpθ hz h1
     refine ⟨?_, him, ?_⟩
@@ -746,7 +746,7 @@ theorem foldE_mem_target {p : ℕ} (hp : 1 ≤ p) (hpθ : σ.θ₁ * p = Real.pi
   rcases lt_or_ge |σ.sinhN z| (1 / 10) with hL | hL
   · obtain ⟨e1, -, -, -, hn, him⟩ := σ.foldE_image_lens hθ h₁ (p := p) hz h0 h1 hL
     have h3 : 1 / 2 < ‖σ.foldE p z - 3 / 2‖ := by
-      rw [e1]; exact half_lt_coneProfile hK (cuspZeroHeight_pos hz.1).ne'
+      rw [e1]; exact half_lt_coneProfile hK (Geometry.Hyperbolic.cuspZeroHeight_pos hz.1).ne'
     exact ⟨by linarith, him, h3⟩
   · obtain ⟨e, -, -, him⟩ := σ.foldE_image_inf hθ h₁ (p := p) hz h0 h1 hL
     have h2 : 2 < ‖σ.foldE p z‖ := by

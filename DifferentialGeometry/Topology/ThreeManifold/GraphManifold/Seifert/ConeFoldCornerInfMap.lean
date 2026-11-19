@@ -179,7 +179,7 @@ theorem angleZeroInf_nonneg {z : ℂ} (hz : 0 < z.im) (hx : 0 ≤ z.re) :
     · have : (σ.bridgeZero z).im = 0 := by
         simp [bridgeZero, outerBridge, ← h]
       rw [this]
-    · exact (outerBridge_im_pos σ.constK_pos (Or.inl rfl) hz (cuspZeroHeight_pos hz)
+    · exact (outerBridge_im_pos σ.constK_pos (Or.inl rfl) hz (Geometry.Hyperbolic.cuspZeroHeight_pos hz)
         (by simpa using hz) h).le
   unfold angleZeroInf halfArg
   have := Real.arctan_nonneg.2 (div_nonneg hI hS.le)

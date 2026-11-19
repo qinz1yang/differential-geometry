@@ -133,7 +133,7 @@ theorem exists_hasDerivAt_angleZeroInf {z : ℂ} (hz : 0 < z.im) :
   have hA₀pos : 0 < A₀ := σ.outerModulus_pos z
   set η : ℝ → ℝ := fun t => Geometry.Hyperbolic.cuspZeroHeight (z + t) with hη
   have hη' : HasDerivAt η (2 * z.re / z.im) 0 := hasDerivAt_cuspZeroHeight_horizontal z
-  have hηpos : ∀ t : ℝ, 0 < η t := fun t => cuspZeroHeight_pos (by simpa using hz)
+  have hηpos : ∀ t : ℝ, 0 < η t := fun t => Geometry.Hyperbolic.cuspZeroHeight_pos (by simpa using hz)
   set κ := 4 * K * η 0 / (η 0 ^ 2 + K) ^ 2 * (2 / z.im) with hκ
   have hG : HasDerivAt (fun t => coneProfile K (η t)) ((z + ((0 : ℝ) : ℂ)).re * κ) 0 := by
     refine ((hasDerivAt_coneProfile hK (η 0)).comp 0 hη').congr_deriv ?_
@@ -145,7 +145,7 @@ theorem exists_hasDerivAt_angleZeroInf {z : ℂ} (hz : 0 < z.im) :
       0 := by
     have hc : ContDiffAt ℝ ∞ (fun u : ℂ => outerCofactor K (3 / 2) u.im (Geometry.Hyperbolic.cuspZeroHeight u)
         (1 / u.im)) z := by
-      have h1 := contDiffAt_cuspZeroHeight hz
+      have h1 := Geometry.Hyperbolic.contDiffAt_cuspZeroHeight hz
       have hi : ContDiffAt ℝ ∞ (fun u : ℂ => u.im) z := imCLM.contDiff.contDiffAt
       unfold outerCofactor
       have hd : (Geometry.Hyperbolic.cuspZeroHeight z ^ 2 + K) * (z.im ^ 2 + K) ≠ 0 := by positivity
@@ -170,7 +170,7 @@ theorem exists_hasDerivAt_angleZeroInf {z : ℂ} (hz : 0 < z.im) :
     refine Eventually.of_forall fun t => ?_
     have h := outerBridge_heron hK (Or.inl rfl) (y := z.im) (η := η t) (w := (z + t).re)
       (q := 1 / z.im) (by
-        have := cuspZeroHeight_sub_im (z := z + t) (by simpa using hz)
+        have := Geometry.Hyperbolic.cuspZeroHeight_sub_im (z := z + t) (by simpa using hz)
         simpa using this)
     rw [hA₀]
     linarith [h]

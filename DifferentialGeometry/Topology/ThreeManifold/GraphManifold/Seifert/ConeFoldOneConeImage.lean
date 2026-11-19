@@ -169,7 +169,7 @@ theorem foldE_image_zero {p : ℕ} {z : ℂ} (hz : z ∈ σ.triangle)
     (σ.wallTwo_nonneg_of_mem_triangle hz)
   have hG := σ.holeModulus_pos z
   rw [σ.foldE_of_zero h0]
-  refine ⟨?_, (coneProfile_lt_iff σ.constK_pos (cuspZeroHeight_pos hz.1).le
+  refine ⟨?_, (coneProfile_lt_iff σ.constK_pos (Geometry.Hyperbolic.cuspZeroHeight_pos hz.1).le
     σ.foldH_pos.le).2 h0, ?_⟩
   · rw [cornerZero, add_sub_cancel_left, norm_ofReal_mul_exp _ _ hG.le]
   · rw [cornerZero, add_im, show (3 / 2 : ℂ).im = 0 by norm_num, zero_add]

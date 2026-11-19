@@ -234,6 +234,18 @@ def coneHeight (v z : ℂ) : ℝ := v.im * (1 + ‖coneDisc v z‖) / (1 - ‖co
 
 def cuspZeroHeight (z : ℂ) : ℝ := normSq z / z.im
 
+theorem cuspZeroHeight_pos {z : ℂ} (hz : 0 < z.im) : 0 < cuspZeroHeight z := by
+  have : 0 < normSq z := normSq_pos.2 (fun h => by rw [h] at hz; simp at hz)
+  unfold cuspZeroHeight
+  positivity
+
+theorem cuspZeroHeight_sub_im {z : ℂ} (hz : 0 < z.im) :
+    cuspZeroHeight z - z.im = z.re ^ 2 * (1 / z.im) := by
+  unfold cuspZeroHeight
+  rw [normSq_apply]
+  field_simp
+  ring
+
 theorem coneHeight_pos {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) : 0 < coneHeight v z := by
   have h := norm_coneDisc_lt_one hv hz
   have h0 := norm_nonneg (coneDisc v z)
@@ -489,6 +501,17 @@ theorem continuousAt_cuspZeroHeight {z : ℂ} (hz : 0 < z.im) :
   simp only [normSq_apply]
   exact ((continuous_re.mul continuous_re).add (continuous_im.mul continuous_im)).continuousAt.div
     continuous_im.continuousAt hz.ne'
+
+theorem contDiffAt_cuspZeroHeight {z : ℂ} (hz : 0 < z.im) :
+    ContDiffAt ℝ ∞ cuspZeroHeight z := by
+  have h1 : ContDiffAt ℝ ∞ (fun u : ℂ => normSq u) z := by
+    have : (fun u : ℂ => normSq u) = fun u => u.re * u.re + u.im * u.im := by
+      funext u
+      rw [normSq_apply]
+    rw [this]
+    exact ((reCLM.contDiff.contDiffAt.mul reCLM.contDiff.contDiffAt).add
+      (imCLM.contDiff.contDiffAt.mul imCLM.contDiff.contDiffAt))
+  exact h1.div imCLM.contDiff.contDiffAt hz.ne'
 
 theorem contDiffAt_real_coneDisc {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) :
     ContDiffAt ℝ ∞ (coneDisc v) z := by

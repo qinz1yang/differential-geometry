@@ -157,7 +157,7 @@ theorem three_halves_hole_pos {z : ℂ} (hz : 0 < z.im) :
   have hK := σ.constK_pos
   have h1 := σ.norm_bridgeZero_sub hz
   have h2 := σ.norm_bridgeZero hz
-  have hG := half_lt_coneProfile hK (cuspZeroHeight_pos hz).ne'
+  have hG := half_lt_coneProfile hK (Geometry.Hyperbolic.cuspZeroHeight_pos hz).ne'
   have hG' := coneProfile_lt hK (Geometry.Hyperbolic.cuspZeroHeight z)
   have hR : 2 < 3 / 2 + coneProfile σ.constK z.im := by
     have := half_lt_coneProfile hK hz.ne'
@@ -178,7 +178,7 @@ theorem exists_hasDerivAt_angleZeroHole {z : ℂ} (hz : 0 < z.im) :
   set K := σ.constK
   have hK := σ.constK_pos
   set η₀ := Geometry.Hyperbolic.cuspZeroHeight z with hη₀
-  have hη₀pos : 0 < η₀ := cuspZeroHeight_pos hz
+  have hη₀pos : 0 < η₀ := Geometry.Hyperbolic.cuspZeroHeight_pos hz
   set A₀ := coneProfile K η₀ with hA₀
   have hA₀pos : 0 < A₀ := by have := half_le_coneProfile hK η₀; linarith
   set y : ℝ → ℝ := fun t => (horoCurve z t).im with hydef
@@ -217,7 +217,7 @@ theorem exists_hasDerivAt_angleZeroHole {z : ℂ} (hz : 0 < z.im) :
       x t ^ 2 * outerCofactor K (3 / 2) (y t) η₀ (1 / y t) := by
     refine Eventually.of_forall fun t => ?_
     have hsub : η₀ - y t = x t ^ 2 * (1 / y t) := by
-      have := cuspZeroHeight_sub_im (horoCurve_im_pos hz t)
+      have := Geometry.Hyperbolic.cuspZeroHeight_sub_im (horoCurve_im_pos hz t)
       rw [cuspZeroHeight_horoCurve hz t] at this
       simpa [hydef, hxdef] using this
     have h := outerBridge_heron hK (Or.inl rfl) (y := y t) (η := η₀) (w := x t)
@@ -435,7 +435,7 @@ theorem bridgeTwo_hole_pos (hθ : σ.θ₂ = 0) {z : ℂ} (hz : z ∈ σ.domTwo)
   have hK := σ.constK_pos
   have h1 := σ.norm_bridgeTwo_sub hθ hz
   have h2 := σ.norm_bridgeTwo_lt_two hθ hz
-  have hG := half_lt_coneProfile hK (cuspZeroHeight_pos hz.1).ne'
+  have hG := half_lt_coneProfile hK (Geometry.Hyperbolic.cuspZeroHeight_pos hz.1).ne'
   have e1 : ((σ.bridgeTwo z).re - 3 / 2) ^ 2 + (σ.bridgeTwo z).im ^ 2 =
       coneProfile σ.constK (Geometry.Hyperbolic.cuspZeroHeight z) ^ 2 := by
     have := sq_add_sq_eq_of_norm h1
@@ -453,7 +453,7 @@ theorem exists_hasDerivAt_angleTwoHole (hθ : σ.θ₂ = 0) {z : ℂ} (hz : z �
   set K := σ.constK
   have hK := σ.constK_pos
   set η₀ := Geometry.Hyperbolic.cuspZeroHeight z with hη₀
-  have hη₀pos : 0 < η₀ := cuspZeroHeight_pos hz.1
+  have hη₀pos : 0 < η₀ := Geometry.Hyperbolic.cuspZeroHeight_pos hz.1
   set A₀ := coneProfile K η₀ with hA₀
   have hA₀pos : 0 < A₀ :=
     lt_of_lt_of_le (by norm_num) (half_le_coneProfile hK η₀)
@@ -560,7 +560,7 @@ theorem holeModulus_pos (z : ℂ) : 0 < coneProfile σ.constK (Geometry.Hyperbol
 
 theorem contDiffAt_holeModulus {z : ℂ} (hz : 0 < z.im) :
     ContDiffAt ℝ ∞ (fun u => coneProfile σ.constK (Geometry.Hyperbolic.cuspZeroHeight u)) z :=
-  (contDiff_coneProfile σ.constK_pos).contDiffAt.comp z (contDiffAt_cuspZeroHeight hz)
+  (contDiff_coneProfile σ.constK_pos).contDiffAt.comp z (Geometry.Hyperbolic.contDiffAt_cuspZeroHeight hz)
 
 theorem contDiffAt_angleZeroHole {z : ℂ} (hz : 0 < z.im) :
     ContDiffAt ℝ ∞ σ.angleZeroHole z := by
@@ -607,14 +607,14 @@ theorem angleZeroHole_le_angleTwoHole (hθ : σ.θ₂ = 0) {z : ℂ} (hz : z ∈
     · have : (σ.bridgeZero z).im = 0 := by
         simp [bridgeZero, outerBridge, ← h]
       rw [this]
-    · exact (outerBridge_im_pos σ.constK_pos (Or.inl rfl) hz.1 (cuspZeroHeight_pos hz.1)
+    · exact (outerBridge_im_pos σ.constK_pos (Or.inl rfl) hz.1 (Geometry.Hyperbolic.cuspZeroHeight_pos hz.1)
         (by simpa using hz.1) h).le
   have hI2 : 0 ≤ (σ.bridgeTwo z).im := by
     rcases eq_or_lt_of_le hw with h | h
     · have : (σ.bridgeTwo z).im = 0 := by
         simp [bridgeTwo, innerBridge, ← h]
       rw [this]
-    · exact (innerBridge_im_pos σ.constK_pos (cuspZeroHeight_pos hz.1) (σ.etaOne_pos hz.1)
+    · exact (innerBridge_im_pos σ.constK_pos (Geometry.Hyperbolic.cuspZeroHeight_pos hz.1) (σ.etaOne_pos hz.1)
         (σ.cofTwo_pos hz) h).le
   have hβ0 : 0 ≤ σ.angleZeroHole z := by
     unfold angleZeroHole halfArg
@@ -680,10 +680,10 @@ theorem det_fderiv_cornerZero_ne_zero (hθ : σ.θ₂ = 0) {a b : ℝ} (hab : a 
     (fderiv ℝ (σ.cornerZero a b) z).det ≠ 0 := by
   have hK := σ.constK_pos
   obtain ⟨D, hD, hDd⟩ := σ.exists_hasDerivAt_angleHole hθ hab hz hβγ
-  have hη := cuspZeroHeight_pos hz.1
+  have hη := Geometry.Hyperbolic.cuspZeroHeight_pos hz.1
   have hS := hasDerivAt_coneProfile hK (Geometry.Hyperbolic.cuspZeroHeight z)
   have hρd : DifferentiableAt ℝ Geometry.Hyperbolic.cuspZeroHeight z :=
-    (contDiffAt_cuspZeroHeight hz.1).differentiableAt (by simp)
+    (Geometry.Hyperbolic.contDiffAt_cuspZeroHeight hz.1).differentiableAt (by simp)
   have hΘd := (σ.contDiffAt_angleHole hθ a b hz).differentiableAt (by simp)
   have hγ := hasDerivAt_horoCurve hz.1
   have hργ : ∀ᶠ t : ℝ in 𝓝 0, Geometry.Hyperbolic.cuspZeroHeight (horoCurve z t) = Geometry.Hyperbolic.cuspZeroHeight z :=

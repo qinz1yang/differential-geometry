@@ -173,29 +173,6 @@ section Cusp
 def bridgeZero (z : ℂ) : ℂ :=
   outerBridge σ.constK (3 / 2) z.im (cuspZeroHeight z) z.re (1 / z.im)
 
-theorem cuspZeroHeight_pos {z : ℂ} (hz : 0 < z.im) : 0 < cuspZeroHeight z := by
-  have : 0 < normSq z := normSq_pos.2 (fun h => by rw [h] at hz; simp at hz)
-  unfold cuspZeroHeight
-  positivity
-
-theorem cuspZeroHeight_sub_im {z : ℂ} (hz : 0 < z.im) :
-    cuspZeroHeight z - z.im = z.re ^ 2 * (1 / z.im) := by
-  unfold cuspZeroHeight
-  rw [normSq_apply]
-  field_simp
-  ring
-
-theorem contDiffAt_cuspZeroHeight {z : ℂ} (hz : 0 < z.im) :
-    ContDiffAt ℝ ∞ cuspZeroHeight z := by
-  have h1 : ContDiffAt ℝ ∞ (fun u : ℂ => normSq u) z := by
-    have : (fun u : ℂ => normSq u) = fun u => u.re * u.re + u.im * u.im := by
-      funext u
-      rw [normSq_apply]
-    rw [this]
-    exact ((reCLM.contDiff.contDiffAt.mul reCLM.contDiff.contDiffAt).add
-      (imCLM.contDiff.contDiffAt.mul imCLM.contDiff.contDiffAt))
-  exact h1.div imCLM.contDiff.contDiffAt hz.ne'
-
 theorem contDiffAt_bridgeZero {z : ℂ} (hz : 0 < z.im) : ContDiffAt ℝ ∞ σ.bridgeZero z :=
   contDiffAt_outerBridge σ.constK_pos (Or.inl rfl) imCLM.contDiff.contDiffAt
     (contDiffAt_cuspZeroHeight hz) reCLM.contDiff.contDiffAt

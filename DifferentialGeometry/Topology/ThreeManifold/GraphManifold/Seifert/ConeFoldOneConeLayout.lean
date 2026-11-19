@@ -547,7 +547,7 @@ theorem discAngle_mem_of_mem_triangle {z : ℂ} (hz : z ∈ σ.triangle) (hzv : 
   linarith
 
 theorem im_le_cuspZeroHeight {z : ℂ} (hz : 0 < z.im) : z.im ≤ Geometry.Hyperbolic.cuspZeroHeight z := by
-  have := cuspZeroHeight_sub_im hz
+  have := Geometry.Hyperbolic.cuspZeroHeight_sub_im hz
   have : 0 ≤ z.re ^ 2 * (1 / z.im) := by positivity
   linarith
 
@@ -559,7 +559,7 @@ theorem im_le_etaOne {z : ℂ} (hz : z ∈ σ.domOne) : z.im ≤ σ.etaOne z := 
 theorem foldH_lt_etaOne_of_cuspZeroHeight_le (hθ : σ.θ₂ = 0) {z : ℂ} (hz : 0 < z.im)
     (h : Geometry.Hyperbolic.cuspZeroHeight z ≤ σ.foldH) : σ.foldH < σ.etaOne z := by
   have hK := σ.constK_le_coneHeight_mul_cuspZero hθ hz
-  have h0 := cuspZeroHeight_pos hz
+  have h0 := Geometry.Hyperbolic.cuspZeroHeight_pos hz
   have hH := σ.foldH_pos
   have hs := σ.sqrt_constK_pos
   have hKs : σ.constK = Real.sqrt σ.constK ^ 2 := (Real.sq_sqrt σ.constK_pos.le).symm
@@ -682,7 +682,7 @@ theorem horoX_lt_foldA₀ (hθ : σ.θ₂ = 0) {z : ℂ} (hz : 0 < z.im)
 theorem foldB₀_lt_horoX (hθ : σ.θ₂ = 0) {z : ℂ} (hz : 0 < z.im)
     (h0 : Geometry.Hyperbolic.cuspZeroHeight z ≤ σ.foldH) (hs : 7 / 50 < σ.sinhN z) : σ.foldB₀ < horoX z := by
   have hH := σ.foldH_pos
-  have hc := cuspZeroHeight_pos hz
+  have hc := Geometry.Hyperbolic.cuspZeroHeight_pos hz
   rw [σ.sinhN_eq_horoX hθ hz] at hs
   unfold foldB₀
   have hpos : 0 < horoX z + 1 / 2 := by

@@ -442,7 +442,7 @@ theorem angleTwoCone_le_angleOneCone (hθ : σ.θ₂ = 0) {z : ℂ} (hz1 : z ∈
     · have : (σ.bridgeTwo z).im = 0 := by
         simp [bridgeTwo, innerBridge, ← h]
       rw [this]
-    · exact (innerBridge_im_pos σ.constK_pos (cuspZeroHeight_pos hz2.1) (σ.etaOne_pos hz2.1)
+    · exact (innerBridge_im_pos σ.constK_pos (Geometry.Hyperbolic.cuspZeroHeight_pos hz2.1) (σ.etaOne_pos hz2.1)
         (σ.cofTwo_pos hz2) h).le
   have hΘ1 : 0 ≤ σ.angleOneCone z := le_of_lt negHalfArg_mem.1
   have hΘ2π : σ.angleTwoCone z ≤ Real.pi := by

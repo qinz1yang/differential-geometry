@@ -57,7 +57,7 @@ theorem continuousAt_blendFn (hθ : σ.θ₂ = 0) {z : ℂ} (hz : 0 < z.im) :
   have h0 := DifferentialGeometry.Geometry.Hyperbolic.continuousAt_cuspZeroHeight hz
   have h1 := σ.continuousAt_etaOne hz
   have hne : Geometry.Hyperbolic.cuspZeroHeight z + σ.etaOne z ≠ 0 :=
-    (add_pos (cuspZeroHeight_pos hz) (σ.etaOne_pos hz)).ne'
+    (add_pos (Geometry.Hyperbolic.cuspZeroHeight_pos hz) (σ.etaOne_pos hz)).ne'
   have e : σ.blendFn = fun u => 2 * u.re / σ.width - 1 +
       42 * (Geometry.Hyperbolic.cuspZeroHeight u - σ.etaOne u) / (Geometry.Hyperbolic.cuspZeroHeight u + σ.etaOne u) := by
     funext u
@@ -69,10 +69,10 @@ theorem continuousAt_blendFn (hθ : σ.θ₂ = 0) {z : ℂ} (hz : 0 < z.im) :
 
 theorem contDiffAt_blendFn (hθ : σ.θ₂ = 0) {z : ℂ} (hz : 0 < z.im) (hzv : z ≠ σ.vertexOne) :
     ContDiffAt ℝ ∞ σ.blendFn z := by
-  have h0 := contDiffAt_cuspZeroHeight hz
+  have h0 := Geometry.Hyperbolic.contDiffAt_cuspZeroHeight hz
   have h1 : ContDiffAt ℝ ∞ σ.etaOne z := DifferentialGeometry.Geometry.Hyperbolic.contDiffAt_coneHeight σ.vertexOne_im_pos hz hzv
   have hne : Geometry.Hyperbolic.cuspZeroHeight z + σ.etaOne z ≠ 0 :=
-    (add_pos (cuspZeroHeight_pos hz) (σ.etaOne_pos hz)).ne'
+    (add_pos (Geometry.Hyperbolic.cuspZeroHeight_pos hz) (σ.etaOne_pos hz)).ne'
   have e : σ.blendFn = fun u => 2 * u.re / σ.width - 1 +
       42 * (Geometry.Hyperbolic.cuspZeroHeight u - σ.etaOne u) / (Geometry.Hyperbolic.cuspZeroHeight u + σ.etaOne u) := by
     funext u

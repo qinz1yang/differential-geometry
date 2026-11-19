@@ -36,7 +36,7 @@ theorem horoX_refl_two (hθ : σ.θ₂ = 0) {z : ℂ} (hz : 0 < z.im) :
   have h1 := σ.sinhN_eq_horoX hθ hz
   have h2 := σ.sinhN_eq_horoX hθ (σ.refl_im_pos hz 2)
   rw [σ.sinhN_refl_two hz, σ.cuspZeroHeight_refl_two hθ hz, h1] at h2
-  have hc := cuspZeroHeight_pos hz
+  have hc := Geometry.Hyperbolic.cuspZeroHeight_pos hz
   have : 4 * Geometry.Hyperbolic.cuspZeroHeight z * (horoX (σ.refl 2 z) + 1 / 2 + (horoX z + 1 / 2)) = 0 := by
     linear_combination -h2
   rcases mul_eq_zero.1 this with h | h
@@ -416,7 +416,7 @@ theorem foldWall_subset_wallSet (i : Fin 3) : σ.foldWall i ⊆ σ.wallSet i := 
     refine ⟨hz.1, by rw [hs0]; norm_num, Or.inr ?_, ?_⟩
     · have h1 := σ.sinhN_eq_horoX hθ hz.1
       rw [hs0] at h1
-      have hc := cuspZeroHeight_pos hz.1
+      have hc := Geometry.Hyperbolic.cuspZeroHeight_pos hz.1
       have : horoX z + 1 / 2 = 0 := by
         rcases mul_eq_zero.1 h1.symm with h | h
         · linarith
@@ -607,7 +607,7 @@ theorem foldE_wall_two_re {p : ℕ} (hp : 1 ≤ p) (hpθ : σ.θ₁ * p = Real.p
   · have hX : horoX z ≤ σ.foldA₀ := by
       have h1 := σ.sinhN_eq_horoX hθ hz.1
       rw [hs0] at h1
-      have hc := cuspZeroHeight_pos hz.1
+      have hc := Geometry.Hyperbolic.cuspZeroHeight_pos hz.1
       have : horoX z + 1 / 2 = 0 := by
         rcases mul_eq_zero.1 h1.symm with h | h
         · linarith

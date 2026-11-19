@@ -381,7 +381,7 @@ theorem exists_hasDerivAt_angleTwoCone (hθ : σ.θ₂ = 0) {z : ℂ} (hz : z �
     simp only [h0, sub_zero]
   set κ := 4 * K * e 0 / (e 0 ^ 2 + K) ^ 2 * κ₀ with hκ
   have hκneg : κ < 0 := by
-    have : 0 < e 0 := by rw [he0]; exact cuspZeroHeight_pos hz.1
+    have : 0 < e 0 := by rw [he0]; exact Geometry.Hyperbolic.cuspZeroHeight_pos hz.1
     have : 0 < 4 * K * e 0 / (e 0 ^ 2 + K) ^ 2 := by positivity
     exact mul_neg_of_pos_of_neg this hκ₀neg
   have hB : HasDerivAt (fun t => coneProfile K (e t)) (σ.wallTwo (γ 0) * κ) 0 := by
@@ -399,10 +399,10 @@ theorem exists_hasDerivAt_angleTwoCone (hθ : σ.θ₂ = 0) {z : ℂ} (hz : z �
     ring
   have hPc : ContDiffAt ℝ ∞
       (fun u : ℂ => innerCofactor K (Geometry.Hyperbolic.cuspZeroHeight u) η₁ (σ.cofTwo u)) z := by
-    have h1 := contDiffAt_cuspZeroHeight hz.1
+    have h1 := Geometry.Hyperbolic.contDiffAt_cuspZeroHeight hz.1
     have h2 := σ.contDiffAt_cofTwo hz
     have hηz := σ.etaOne_pos hz.1
-    have hcz := cuspZeroHeight_pos hz.1
+    have hcz := Geometry.Hyperbolic.cuspZeroHeight_pos hz.1
     unfold innerCofactor
     have hd : (Geometry.Hyperbolic.cuspZeroHeight z ^ 2 + K) * (η₁ ^ 2 + K) ≠ 0 := by positivity
     have hG' := (contDiff_coneProfile hK).contDiffAt (x := Geometry.Hyperbolic.cuspZeroHeight z)
@@ -417,7 +417,7 @@ theorem exists_hasDerivAt_angleTwoCone (hθ : σ.θ₂ = 0) {z : ℂ} (hz : z �
     simpa [Function.comp_def, hedef] using this
   have hP0 : ∀ᶠ t : ℝ in 𝓝 0, 0 < innerCofactor K (e t) η₁ (σ.cofTwo (γ t)) := by
     filter_upwards [hev] with t ht
-    exact innerCofactor_pos hK (cuspZeroHeight_pos ht.1) (σ.etaOne_pos hz.1) (σ.cofTwo_pos ht)
+    exact innerCofactor_pos hK (Geometry.Hyperbolic.cuspZeroHeight_pos ht.1) (σ.etaOne_pos hz.1) (σ.cofTwo_pos ht)
   have hH : ∀ᶠ t : ℝ in 𝓝 0, ((A₀ + coneProfile K (e t)) ^ 2 - (3 / 2 - -(3 / 2)) ^ 2) *
       ((3 / 2 - -(3 / 2)) ^ 2 - (A₀ - coneProfile K (e t)) ^ 2) =
       σ.wallTwo (γ t) ^ 2 * innerCofactor K (e t) η₁ (σ.cofTwo (γ t)) := by

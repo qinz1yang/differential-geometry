@@ -131,7 +131,7 @@ theorem foldH_half_lt_of_coreMap_le (hθ : σ.θ₂ = 0) {z : ℂ} (hz : 0 < z.i
   by_contra hle
   push Not at hle
   have h1 : (σ.fermiChart z).im * Geometry.Hyperbolic.cuspZeroHeight z ≤ 1173 / 1000 * (20 / 21 * √σ.constK / 2) :=
-    mul_le_mul hY hle (cuspZeroHeight_pos hz).le (by norm_num)
+    mul_le_mul hY hle (Geometry.Hyperbolic.cuspZeroHeight_pos hz).le (by norm_num)
   nlinarith
 
 theorem not_core_of_wall {z : ℂ} (h₁ : Real.cos σ.θ₁ = 0 ∨ 1 / 2 ≤ Real.cos σ.θ₁)
