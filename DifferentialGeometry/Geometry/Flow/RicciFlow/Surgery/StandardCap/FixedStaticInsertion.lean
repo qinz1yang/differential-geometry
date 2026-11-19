@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionQuotient
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.NormalizedInsertion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.NormalizedInsertionOrder
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticPinchingInsertion
 public import DifferentialGeometry.Geometry.Neck.StandardCap.InsertionVolume
@@ -48,7 +48,6 @@ import all Mathlib.Topology.Order.OrderClosed
 
 @[expose] public section
 
-set_option autoImplicit false
 noncomputable section
 open Set Function TopologicalSpace Manifold DifferentialGeometry
 open DifferentialGeometry.Topology DifferentialGeometry.Geometry.Curvature

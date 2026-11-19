@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Measure.Area.ManifoldEuclidean
 public import DifferentialGeometry.Geometry.Metric.Restriction
 public import DifferentialGeometry.Geometry.Metric.Distance.RestrictOpen
 public import DifferentialGeometry.Analysis.LinearAlgebra.LinearFunctional
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CanonicalStaticWitnessDistance
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CollapseMapDistance
 public import DifferentialGeometry.Geometry.Metric.CurveVariation.Comparison
 public import DifferentialGeometry.Geometry.Metric.Distance.PointwiseComparison
 public import DifferentialGeometry.Topology.Homology.InfiniteCyclicDegree
@@ -14,7 +14,6 @@ public import DifferentialGeometry.Topology.Homology.SquareBoundaryDegree
 
 @[expose] public section
 
-set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal

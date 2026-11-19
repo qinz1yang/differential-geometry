@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionQuotient
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.NormalizedInsertion
 public import DifferentialGeometry.Geometry.Neck.StandardCapMetric
 public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 public import DifferentialGeometry.Geometry.Comparison.OpenEmbeddingBallCapture
@@ -18,7 +18,6 @@ public import DifferentialGeometry.Topology.SigmaCompactOpen
 
 open DifferentialGeometry.CheegerGromovCompactness
 
-set_option autoImplicit false
 noncomputable section
 open Set Function Bundle Manifold MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Geometry.Neck

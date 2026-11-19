@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.Closure
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FixedRegions
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.ModelWindow
 import all Mathlib.Algebra.EuclideanDomain.Basic
 import all Mathlib.Algebra.EuclideanDomain.Field
 import all Mathlib.Algebra.Group.Basic
@@ -50,7 +50,6 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 open DifferentialGeometry.Geometry.Coordinates DifferentialGeometry.Geometry.Neck
 
-set_option autoImplicit false
 noncomputable section
 open Set Bundle Manifold TopologicalSpace DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold.Attachment DifferentialGeometry.Topology.Manifold

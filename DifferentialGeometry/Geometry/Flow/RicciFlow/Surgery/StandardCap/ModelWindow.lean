@@ -1,16 +1,20 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.Distance
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FixedRegions
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.NormalizedInsertion
+public import DifferentialGeometry.Geometry.Neck.StandardCapCurvature
 public import DifferentialGeometry.Geometry.Neck.StandardCap.NormalizedInsertionNorm
+import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
 import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Module.Pi
 import all Mathlib.Algebra.Order.GroupWithZero.Basic
 import all Mathlib.Algebra.Order.GroupWithZero.Defs
 import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
 import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Algebra.Ring.Nat
 import all Mathlib.Analysis.Normed.Group.Constructions
@@ -46,24 +50,90 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
-set_option autoImplicit false
 noncomputable section
-open Set Function Bundle Manifold IsManifold TopologicalSpace DifferentialGeometry
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Topology
-open DifferentialGeometry.Topology.Manifold.Attachment DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Metric
+
+section
+open DifferentialGeometry.Geometry.Coordinates
+open Bundle Manifold Set Function IsManifold TopologicalSpace DifferentialGeometry
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold.Attachment DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.StandardCap
-abbrev ModelWindow.E3 := EuclideanSpace ℝ (Fin 3)
-local instance ModelWindow.quotientChartedSpace {B : ℝ} {hB : 0 < B} :
-    ChartedSpace ModelWindow.E3 (InsertionQuotient hB) := radialCapAttachmentChartedSpace transitionEnd_pos hB
-local instance ModelWindow.quotientIsManifold {B : ℝ} {hB : 0 < B} :
-    IsManifold (𝓡 3) ∞ (InsertionQuotient hB) := radialCapAttachment_isManifold transitionEnd_pos hB
 
-def modelWindow (R : ℝ) : Opens ModelWindow.E3 :=
+def deepRadius (A : ℝ) : ℝ := min 1 (min transitionEnd (conformalRadius (-7 * A / 4))) / 2
+
+def positiveRadius (A : ℝ) : ℝ := deepRadius A / 2
+
+def positiveRegion (A : ℝ) : Set InsertionQuotient.E3 := {x | ‖x‖ ≤ positiveRadius A}
+
+def deepRegion (A : ℝ) : Set InsertionQuotient.E3 := {x | ‖x‖ ≤ deepRadius A}
+
+theorem fixed_radii_bounds (A : ℝ) :
+    0 < positiveRadius A ∧ positiveRadius A < deepRadius A ∧
+      deepRadius A < min 1 transitionEnd ∧ deepRadius A < conformalRadius (-7 * A / 4) := by
+  let R := min 1 (min transitionEnd (conformalRadius (-7 * A / 4)))
+  have hR : 0 < R := lt_min zero_lt_one (lt_min transitionEnd_pos (conformalRadius_pos _))
+  have hd : 0 < deepRadius A := half_pos hR
+  refine ⟨half_pos hd, half_lt_self hd, ?_, ?_⟩
+  · apply lt_min
+    · exact (half_lt_self hR).trans_le (min_le_left _ _)
+    · exact (half_lt_self hR).trans_le ((min_le_right _ _).trans (min_le_left _ _))
+  · exact (half_lt_self hR).trans_le ((min_le_right _ _).trans (min_le_right _ _))
+
+theorem fixed_regions_properties (A : ℝ) :
+    IsCompact (positiveRegion A) ∧ IsCompact (deepRegion A) ∧
+      positiveRegion A ⊆ deepRegion A ∧
+      ∀ x ∈ positiveRegion A, ∀ u v : TangentSpace (𝓡 3) x,
+        StandardCap.metric.inner x u u * StandardCap.metric.inner x v v - StandardCap.metric.inner x u v ^ 2 ≠ 0 →
+          0 < sectionalCurvature StandardCap.metric x u v := by
+  obtain ⟨_hp, hpd, hd, _hc⟩ := fixed_radii_bounds A
+  have hpcompact : IsCompact (positiveRegion A) := by
+    simpa only [positiveRegion, Metric.closedBall, dist_zero_right] using
+      isCompact_closedBall (0 : InsertionQuotient.E3) (positiveRadius A)
+  have hdcompact : IsCompact (deepRegion A) := by
+    simpa only [deepRegion, Metric.closedBall, dist_zero_right] using
+      isCompact_closedBall (0 : InsertionQuotient.E3) (deepRadius A)
+  refine ⟨hpcompact, hdcompact, fun x hx => hx.trans hpd.le, ?_⟩
+  intro x hx u v hplane
+  have hxL : ‖x‖ < transitionEnd := (hx.trans_lt hpd).trans (hd.trans_le (min_le_right _ _))
+  exact StandardCap.sectionalCurvature_pos hxL u v hplane
+
+attribute [local instance] InsertionQuotient.quotientChartedSpace InsertionQuotient.quotientIsManifold
+
+theorem normalizedDatum_positiveSideInsertionMetric_fixed_deep
+    {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)]
+    [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+    [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
+    {g : SmoothRiemannianMetric I M} {x₀ : M} {δ : ℝ} {k : ℕ}
+    (d : normalizedDatum g x₀ δ k) {A : ℝ} (hA : 0 < A) (hAB : 2 * A < δ⁻¹) :
+    let hB := inv_pos.mpr d.precision_pos
+    letI := radialCapAttachmentChartedSpace transitionEnd_pos hB
+    letI := closedBallChartedSpace transitionEnd_pos
+    ∀ (x : {x : InsertionQuotient.E3 // ‖x‖ ≤ transitionEnd}), x.val ∈ deepRegion A →
+      ∀ (v w : TangentSpace (𝓡∂ 3) x),
+      (scaleMetric (metricScalarAt g x₀) d.scalar_pos (d.positiveSideInsertionMetric hA hAB)).inner
+        (adjunctionCell (radialCapBoundary transitionEnd_pos) (retainedBoundary hB) x)
+        (mfderiv (𝓡∂ 3) (𝓡 3) (adjunctionCell (radialCapBoundary transitionEnd_pos) (retainedBoundary hB)) x v)
+        (mfderiv (𝓡∂ 3) (𝓡 3) (adjunctionCell (radialCapBoundary transitionEnd_pos) (retainedBoundary hB)) x w) =
+      (1 - Real.sqrt δ) * StandardCap.metric.inner x.val
+        (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : {x : InsertionQuotient.E3 // ‖x‖ ≤ transitionEnd} → InsertionQuotient.E3) x v)
+        (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : {x : InsertionQuotient.E3 // ‖x‖ ≤ transitionEnd} → InsertionQuotient.E3) x w) := by
+  let := closedBallChartedSpace transitionEnd_pos
+  dsimp only
+  intro x hx v w
+  have hx' : ‖x.val‖ < conformalRadius (-7 * A / 4) := hx.trans_lt (fixed_radii_bounds A).2.2.2
+  have h := d.positiveSideInsertionMetric_cap_of_inner hA hAB x hx' v w
+  rw [scaleMetric_inner, h]
+  field_simp [d.scalar_pos.ne']
+
+
+def modelWindow (R : ℝ) : Opens InsertionQuotient.E3 :=
   ⟨{x | ‖x‖ < R}, isOpen_lt continuous_norm continuous_const⟩
 
 theorem modelWindow_eq_intrinsic (R : ℝ) :
-    (modelWindow R : Set ModelWindow.E3) = {x | (riemannianEDistOf Geometry.Neck.StandardCap.metric 0 x).toReal < R} := by
+    (modelWindow R : Set InsertionQuotient.E3) = {x | (riemannianEDistOf Geometry.Neck.StandardCap.metric 0 x).toReal < R} := by
   ext x
   change ‖x‖ < R ↔ (riemannianEDistOf Geometry.Neck.StandardCap.metric 0 x).toReal < R
   rw [Geometry.Neck.StandardCap.distance_zero]
@@ -82,11 +152,11 @@ theorem modelWindowMap_realization {R B : ℝ} (hB : 0 < B) (hfit : R ≤ transi
       Opens.inclusion (modelWindow_le_insertionBall hfit) x :=
   (radialCapAttachmentDiffeomorph transitionEnd_pos hB).apply_symm_apply _
 
-private theorem restrictedChart_mem_maximalAtlas (U : Opens ModelWindow.E3) (hU : Nonempty U)
-    (e : OpenPartialHomeomorph ModelWindow.E3 ModelWindow.E3) (he : e ∈ maximalAtlas (𝓡 3) ∞ ModelWindow.E3) :
+private theorem restrictedChart_mem_maximalAtlas (U : Opens InsertionQuotient.E3) (hU : Nonempty U)
+    (e : OpenPartialHomeomorph InsertionQuotient.E3 InsertionQuotient.E3) (he : e ∈ maximalAtlas (𝓡 3) ∞ InsertionQuotient.E3) :
     e.subtypeRestr hU ∈ maximalAtlas (𝓡 3) ∞ U := by
   apply OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn
-  · change ContMDiffOn (𝓡 3) (𝓡 3) ∞ (e ∘ (Subtype.val : U → ModelWindow.E3))
+  · change ContMDiffOn (𝓡 3) (𝓡 3) ∞ (e ∘ (Subtype.val : U → InsertionQuotient.E3))
       (e.subtypeRestr hU).source
     exact (contMDiffOn_of_mem_maximalAtlas he).comp
       (contMDiff_subtype_val (U := U)).contMDiffOn
@@ -101,8 +171,8 @@ private theorem restrictedChart_mem_maximalAtlas (U : Opens ModelWindow.E3) (hU 
 private theorem smoothEmbedding_into_open
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
-    (U : Opens ModelWindow.E3) (f : M → U)
-    (hf : IsSmoothEmbedding I (𝓡 3) ∞ (fun x => (f x : ModelWindow.E3))) :
+    (U : Opens InsertionQuotient.E3) (f : M → U)
+    (hf : IsSmoothEmbedding I (𝓡 3) ∞ (fun x => (f x : InsertionQuotient.E3))) :
     IsSmoothEmbedding I (𝓡 3) ∞ f := by
   refine ⟨?_, (_root_.Topology.IsEmbedding.subtypeVal.of_comp_iff).mp hf.isEmbedding⟩
   obtain ⟨F, hF, hF', hfimm⟩ := hf.isImmersion
@@ -193,7 +263,7 @@ theorem modelWindowMap_isLocalDiffeomorph {R B : ℝ} (hB : 0 < B)
   · rfl
 
 theorem modelWindowMap_agrees_cap {R B : ℝ} (hB : 0 < B) (hfit : R ≤ transitionEnd + B)
-    (x : {x : ModelWindow.E3 // ‖x‖ ≤ transitionEnd}) (hx : ‖x.val‖ < R) :
+    (x : {x : InsertionQuotient.E3 // ‖x‖ ≤ transitionEnd}) (hx : ‖x.val‖ < R) :
     modelWindowMap hB hfit ⟨x.val, hx⟩ =
       adjunctionCell (radialCapBoundary transitionEnd_pos) (retainedBoundary hB) x := by
   apply (radialCapAttachmentDiffeomorph transitionEnd_pos hB).injective
@@ -284,7 +354,7 @@ theorem normalizedDatum_modelWindowPullback
   rw [d.positiveSideInsertionMetric_normalization]
   exact modelWindowPullback_insertedQuotientMetric hA hAB _ _ hfit
 
-private local instance (O : Opens ModelWindow.E3) : SigmaCompactSpace O :=
+private local instance (O : Opens InsertionQuotient.E3) : SigmaCompactSpace O :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) O.isOpen)
 
@@ -337,3 +407,4 @@ theorem exists_normalizedDatum_modelWindow_error_lt
   exact (window_norm_le_ball hfit _ m).trans_lt (hb k hmk g x₀ d)
 
 end DifferentialGeometry.RicciFlow.StandardCap
+end
