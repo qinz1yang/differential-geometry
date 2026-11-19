@@ -8,7 +8,6 @@ public import Mathlib.Geometry.Euclidean.Inversion.Calculus
 public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
 public import Mathlib.Order.Interval.Set.IsoIoo
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BaseMorse
-public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 public import DifferentialGeometry.Topology.Morse.RegularLevel.Bicollar
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -66,8 +65,8 @@ namespace BaseMorseData
 
 variable {B : CompactSurface.{u}}
 
-theorem mfderiv_ne_zero_of_near_level (D : BaseMorseData B) (i : Fin (D.m + 1)) {x : B.Carrier}
-    (hx : |D.f x - D.level i| < 2 * D.κ) :
+private theorem mfderiv_ne_zero_of_near_level (D : BaseMorseData B) (i : Fin (D.m + 1))
+    {x : B.Carrier} (hx : |D.f x - D.level i| < 2 * D.κ) :
     mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) D.f x ≠ 0 := by
   intro hz
   have hu := D.field_unit i x hx
@@ -75,8 +74,9 @@ theorem mfderiv_ne_zero_of_near_level (D : BaseMorseData B) (i : Fin (D.m + 1)) 
   have h01 : (0 : ℝ) = 1 := hu
   norm_num at h01
 
-theorem isInteriorPoint_of_near_level (D : BaseMorseData B) (i : Fin (D.m + 1)) {x : B.Carrier}
-    (hx : |D.f x - D.level i| < 2 * D.κ) : (SurfaceModel.model B.kind).IsInteriorPoint x := by
+private theorem isInteriorPoint_of_near_level (D : BaseMorseData B) (i : Fin (D.m + 1))
+    {x : B.Carrier} (hx : |D.f x - D.level i| < 2 * D.κ) :
+    (SurfaceModel.model B.kind).IsInteriorPoint x := by
   have h0 : D.level 0 ≤ D.level i := D.level_strictMono.monotone (Fin.zero_le i)
   exact D.isInteriorPoint_of_pos (by linarith [(abs_lt.mp hx).1, D.two_κ_lt_level])
 

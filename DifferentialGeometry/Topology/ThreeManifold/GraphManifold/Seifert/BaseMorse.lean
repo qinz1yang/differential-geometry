@@ -9,14 +9,10 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
 public import Mathlib.Order.Interval.Set.IsoIoo
 public import DifferentialGeometry.Topology.Manifold.BoundaryExtrema
 public import DifferentialGeometry.Topology.Manifold.ConnectedInterior
-public import DifferentialGeometry.Topology.Morse.RegularLevel.Components
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation
 public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.RegularSublevel
 public import DifferentialGeometry.Topology.Morse.RegularLevel.SuperlevelAtlas
 public import Mathlib.Algebra.Order.PUnit
-public import DifferentialGeometry.Analysis.Calculus.LipschitzFamily
-public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
-public import DifferentialGeometry.Topology.UniformSpace.Periodic
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic
@@ -79,7 +75,6 @@ import all Mathlib.Topology.Order.OrderClosed
 import all Mathlib.Topology.Separation.GDelta
 import all Mathlib.Topology.Separation.Regular
 public import DifferentialGeometry.Topology.Morse.RegularLevel.Superlevel
-public import DifferentialGeometry.Topology.Morse.RelativePerturbationChart
 
 @[expose] public section
 
@@ -255,13 +250,13 @@ private theorem exists_superlevelChart {f : M → ℝ} (hf : ContMDiff I 𝓘(�
     rw [h] at h0
     simp at h0
 
-def superlevelAtlas {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {a : ℝ}
+private def superlevelAtlas {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {a : ℝ}
     (hint : ∀ x, a ≤ f x → I.IsInteriorPoint x)
     (hreg : ∀ x, f x = a → mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0) :
     SmoothBoundaryAtlas I 2 {x | a ≤ f x} :=
   RegularLevel.superlevelAtlas (m := 1) (by norm_num) hf hint hreg
 
-theorem superlevelAtlas_isBoundaryPoint_iff {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
+private theorem superlevelAtlas_isBoundaryPoint_iff {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     {a : ℝ} (hint : ∀ x, a ≤ f x → I.IsInteriorPoint x)
     (hreg : ∀ x, f x = a → mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0) (x : {x | a ≤ f x}) :
     letI := (superlevelAtlas hf hint hreg).toChartedSpace
@@ -299,7 +294,7 @@ private theorem exists_mem_interior_range_ne_zero
     exact ⟨y, hy1, hp0 ▸ hy2⟩
   · exact ⟨p, hp, hp0⟩
 
-theorem isSmoothEmbedding_superlevelAtlas_val {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
+private theorem isSmoothEmbedding_superlevelAtlas_val {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     {a : ℝ} (hint : ∀ x, a ≤ f x → I.IsInteriorPoint x)
     (hreg : ∀ x, f x = a → mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0) :
     letI := (superlevelAtlas hf hint hreg).toChartedSpace
@@ -357,13 +352,14 @@ theorem isInteriorPoint_of_pos {x : B.Carrier} (hx : 0 < D.f x) :
   ((SurfaceModel.model B.kind).isInteriorPoint_iff_not_isBoundaryPoint x).mpr
     fun hb => hx.ne' ((D.eq_zero_iff x).mpr hb)
 
-theorem pos_of_isInteriorPoint {x : B.Carrier}
+private theorem pos_of_isInteriorPoint {x : B.Carrier}
     (hx : (SurfaceModel.model B.kind).IsInteriorPoint x) : 0 < D.f x :=
   lt_of_le_of_ne (D.nonneg x) fun h =>
     ((SurfaceModel.model B.kind).isInteriorPoint_iff_not_isBoundaryPoint x).mp hx
       ((D.eq_zero_iff x).mp h.symm)
 
-theorem level_zero_lt_of_mem_crit {p : B.Carrier} (hp : p ∈ D.crit) : D.level 0 < D.f p := by
+private theorem level_zero_lt_of_mem_crit {p : B.Carrier} (hp : p ∈ D.crit) :
+    D.level 0 < D.f p := by
   obtain ⟨i, hi, -⟩ := D.slab p hp
   exact (D.level_strictMono.monotone (Fin.zero_le _)).trans_lt hi.1
 
@@ -384,10 +380,11 @@ theorem exists_level_zero_lt : ∃ x, D.level 0 < D.f x := by
   exact ⟨p, D.level_zero_lt_of_mem_crit ((D.mem_crit p).mpr hcrit)⟩
 
 def coreAtlas : SmoothBoundaryAtlas (SurfaceModel.model B.kind) 2 {x | D.level 0 ≤ D.f x} :=
-  superlevelAtlas D.smooth (fun _ hx => D.isInteriorPoint_of_pos (D.level_zero_pos.trans_le hx))
+  RegularLevel.superlevelAtlas (m := 1) (by norm_num) D.smooth
+    (fun _ hx => D.isInteriorPoint_of_pos (D.level_zero_pos.trans_le hx))
     (fun _ hx => D.mfderiv_ne_zero_of_le hx.le)
 
-theorem isConnected_core : IsConnected {x | D.level 0 ≤ D.f x} :=
+private theorem isConnected_core : IsConnected {x | D.level 0 ≤ D.f x} :=
   DifferentialGeometry.Topology.Morse.isConnected_superlevel_of_boundaryDefining
     (I := SurfaceModel.model B.kind) (M := B.Carrier) D.smooth D.nonneg D.eq_zero_iff
     D.level_zero_pos (fun _ _ hy => D.mfderiv_ne_zero_of_le hy) D.exists_level_zero_lt
@@ -402,7 +399,10 @@ def core : CompactSurface.{u} where
   smooth := D.coreAtlas.isManifold
   compact := isCompact_iff_compactSpace.mp
     (isClosed_le continuous_const D.smooth.continuous).isCompact
-  connected := isConnected_iff_connectedSpace.mp D.isConnected_core
+  connected := isConnected_iff_connectedSpace.mp
+    (DifferentialGeometry.Topology.Morse.isConnected_superlevel_of_boundaryDefining
+      (I := SurfaceModel.model B.kind) (M := B.Carrier) D.smooth D.nonneg D.eq_zero_iff
+      D.level_zero_pos (fun _ _ hy => D.mfderiv_ne_zero_of_le hy) D.exists_level_zero_lt)
 
 instance instChartedSpaceCore : ChartedSpace (EuclideanHalfSpace 2) D.core.Carrier :=
   D.core.charts
@@ -422,7 +422,7 @@ theorem core_isBoundaryPoint_iff (x : D.core.Carrier) :
     (𝓡∂ 2).IsBoundaryPoint x ↔ D.f x.val = D.level 0 :=
   superlevelAtlas_isBoundaryPoint_iff D.smooth _ _ x
 
-theorem isSmoothEmbedding_core_val (D : BaseMorseData B) :
+private theorem isSmoothEmbedding_core_val (D : BaseMorseData B) :
     Manifold.IsSmoothEmbedding (𝓡∂ 2) (SurfaceModel.model B.kind) ∞
       (Subtype.val : D.core.Carrier → B.Carrier) :=
   isSmoothEmbedding_superlevelAtlas_val D.smooth _ _

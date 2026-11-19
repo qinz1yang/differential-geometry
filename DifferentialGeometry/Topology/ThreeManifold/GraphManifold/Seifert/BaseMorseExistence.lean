@@ -2,7 +2,6 @@ module
 
 public import Mathlib.Topology.Instances.Shrink
 public import DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.Signature
-public import DifferentialGeometry.Topology.Manifold.OneManifold.CircleClassification
 public import DifferentialGeometry.Topology.Morse.BoundaryExcellent
 public import DifferentialGeometry.Topology.Morse.Existence
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BaseMorse
@@ -72,15 +71,9 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open DifferentialGeometry.Topology.Morse
 open scoped Manifold ContDiff Topology
 
-universe u uE uH uM
+universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
-
-theorem circleClassification : CircleClassification.{uE, uH, uM} := by
-  intro E H F _ _ _ _ _ _ J _ _ _ _ _ hdim
-  exact
-    DifferentialGeometry.Topology.Manifold.OneManifold.nonempty_circle_diffeomorph_of_finrank_eq_one
-      E H F J hdim
 
 section Thin
 
@@ -424,7 +417,8 @@ private theorem exists_excellent (B : CompactSurface.{0}) :
     exact iff_of_false (hgpos x (mem_univ x)).ne'
       (((𝓡 2).isInteriorPoint_iff_not_isBoundaryPoint x).mp (hint x))
 
-theorem exists_baseMorseData_of_small (B : CompactSurface.{0}) : Nonempty (BaseMorseData B) := by
+private theorem exists_baseMorseData_of_small (B : CompactSurface.{0}) :
+    Nonempty (BaseMorseData B) := by
   obtain ⟨r, hr, hnn, hzero, hcrit, hfin, hinj⟩ := exists_excellent B
   exact exists_baseMorseData_of_morse hr hnn hzero hcrit hfin hinj
 
@@ -615,7 +609,8 @@ namespace BaseMorseData
 
 variable {B : CompactSurface.{u}}
 
-theorem exists_level_zero_eq (D : BaseMorseData B) {a : ℝ} (ha : 0 < a) (haD : a < D.level 0) :
+private theorem exists_level_zero_eq (D : BaseMorseData B) {a : ℝ} (ha : 0 < a)
+    (haD : a < D.level 0) :
     ∃ D' : BaseMorseData B, D'.f = D.f ∧ D'.crit = D.crit ∧ D'.level 0 = a ∧
       ∀ i, ∃ j, D'.level j = D.level i := by
   classical
@@ -700,7 +695,9 @@ theorem exists_level_zero_eq (D : BaseMorseData B) {a : ℝ} (ha : 0 < a) (haD :
     | zero =>
       exfalso
       have h1 : level' (Fin.succ 0) = D.level 0 := rfl
-      have h2 := D.level_zero_lt_of_mem_crit hp
+      have h2 : D.level 0 < D.f p := by
+        obtain ⟨i, hi, -⟩ := D.slab p hp
+        exact (D.level_strictMono.monotone (Fin.zero_le _)).trans_lt hi.1
       rw [h1] at hi
       exact absurd hi.2 (not_lt.mpr h2.le)
     | succ j =>
