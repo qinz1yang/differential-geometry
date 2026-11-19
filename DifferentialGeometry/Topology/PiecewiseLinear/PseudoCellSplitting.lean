@@ -139,7 +139,12 @@ theorem pseudo_cell_splits_dual_cells_of_nested_solid_tori (h307 : NestedSolidTo
     exact Disjoint.mono_right (hch.bridgeSubset i) (disjoint_union_right.mpr
       ⟨disjoint_union_right.mpr ⟨hBxS _, hBxS _⟩, hBxS _⟩)
   obtain ⟨U₁, U₂, hU₁, hU₂, hc₁, hc₂, hd, hcover, hpre, hf₁, hf₂, hF₁, hF₂⟩ :=
-    exists_twoComponents_of_pseudoCell ht hu hv huv he hP' hWsub hWfr hE rfl hUW hsepU hpairs
+    exists_twoComponents_of_pseudoCell ⟨K, N, C, D, Dbd, h, N'⟩ ht.facesFinite
+      ht.oneDimensional ht.hasEdge ht.isNeighborhood ht.derivedModel ht.dualBall ht.splitCell
+      ht.unionEq ht.splitProper ht.splitSeparates ht.freeFaceConnected ht.isEmbedding ht.imageEq
+      ⟨annularChain H B P' ∪ h '' Dbd {u, v}, annularChain H B P', h '' Dbd {u, v}, P'⟩
+      hE.carrierEq hE.isOpenCell hE.disjointRim hE.closureEq hE.centerMem
+      hu hv huv he hP' hWsub hWfr rfl hUW hsepU hpairs
       ⟨hBuc, hBucon, hBuu, hBuC, hdisjE Bu subset_union_left hBuD, hBuF⟩
       ⟨hBvc, hBvcon, hBvv, hBvC, hdisjE Bv subset_union_right hBvD, hBvF⟩
   exact ⟨_, _, _, U₁, U₂, hE, rfl, hUW, hsepU, hEK, hU₁, hU₂, hc₁, hc₂, hd, hcover, hpre,

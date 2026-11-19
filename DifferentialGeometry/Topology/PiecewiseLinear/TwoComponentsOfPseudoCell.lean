@@ -172,33 +172,55 @@ variable {K : Geometry.SimplicialComplex ℝ E3} {N N' : Set E3} {C : E3 → Set
   {φ : E3 → E3} {Pt : ℤ → E3} {Dp Dpint J A S T S'' T'' H B Jlo Jhi : ℤ → Set E3}
 
 open Classical in
-theorem exists_twoComponents_of_pseudoCell (ht : IsTube K N C D Dbd h N') (hu : u ∈ K.vertices)
-    (hv : v ∈ K.vertices) (huv : u ≠ v) (he : ({u, v} : Finset E3) ∈ K.faces)
-    (hP' : P' = h (({u, v} : Finset E3).centroid ℝ id))
-    (hWsub : W ⊆ h '' C u ∪ h '' C v)
-    (hWfr : W ∩ frontier (h '' C u ∪ h '' C v) = h '' Dbd {u, v})
-    {Ec Eint Ebd : Set E3} (hE : IsPseudoCell Ec Eint Ebd P') (hEbd : Ebd = h '' Dbd {u, v})
-    (hEW : Ec ⊆ W)
-    (hsep : Separates (((↑) : interior (h '' C u ∪ h '' C v) → E3) ⁻¹' Eint)
-      (((↑) : interior (h '' C u ∪ h '' C v) → E3) ⁻¹' {h u})
-      (((↑) : interior (h '' C u ∪ h '' C v) → E3) ⁻¹' {h v}))
-    (hcell : ∀ x ∈ Eint \ {P'}, ∃ Q₁ Q₂ DQ : Set E3,
-      IsPLBall 3 Q₁ ∧ IsPLBall 3 Q₂ ∧ Q₁ ∩ Q₂ = DQ ∧ IsPLBall 2 DQ ∧ DQ ⊆ Eint \ {P'} ∧
-      Q₁ ∪ Q₂ ∈ 𝓝 x ∧ Q₁ ∪ Q₂ ⊆ interior (h '' C u ∪ h '' C v) ∧ (Q₁ ∪ Q₂) ∩ Ec = DQ)
+theorem exists_twoComponents_of_pseudoCell (d : TubeData)
+    (hfacesFinite : d.facesFinite) (honeDimensional : d.oneDimensional)
+    (hhasEdge : d.hasEdge) (hisNeighborhood : d.isNeighborhood)
+    (hderivedModel : d.derivedModel) (hdualBall : d.dualBall)
+    (hsplitCell : d.splitCell) (hunionEq : d.unionEq)
+    (hsplitProper : d.splitProper) (hsplitSeparates : d.splitSeparates)
+    (hfreeFaceConnected : d.freeFaceConnected) (hisEmbedding : d.isEmbedding)
+    (himageEq : d.imageEq) (dE : PseudoCellData)
+    (hEcarrierEq : dE.carrierEq) (hEisOpenCell : dE.isOpenCell)
+    (hEdisjointRim : dE.disjointRim) (hEclosureEq : dE.closureEq)
+    (hEcenterMem : dE.centerMem) (hu : u ∈ d.K.vertices)
+    (hv : v ∈ d.K.vertices) (huv : u ≠ v) (he : ({u, v} : Finset E3) ∈ d.K.faces)
+    (hP' : dE.P = d.h (({u, v} : Finset E3).centroid ℝ id))
+    (hWsub : W ⊆ d.h '' d.C u ∪ d.h '' d.C v)
+    (hWfr : W ∩ frontier (d.h '' d.C u ∪ d.h '' d.C v) = d.h '' d.Dbd {u, v})
+    (hEbd : dE.Ebd = d.h '' d.Dbd {u, v})
+    (hEW : dE.Ec ⊆ W)
+    (hsep : Separates (((↑) : interior (d.h '' d.C u ∪ d.h '' d.C v) → E3) ⁻¹' dE.Eint)
+      (((↑) : interior (d.h '' d.C u ∪ d.h '' d.C v) → E3) ⁻¹' {d.h u})
+      (((↑) : interior (d.h '' d.C u ∪ d.h '' d.C v) → E3) ⁻¹' {d.h v}))
+    (hcell : ∀ x ∈ dE.Eint \ {dE.P}, ∃ Q₁ Q₂ DQ : Set E3,
+      IsPLBall 3 Q₁ ∧ IsPLBall 3 Q₂ ∧ Q₁ ∩ Q₂ = DQ ∧ IsPLBall 2 DQ ∧
+      DQ ⊆ dE.Eint \ {dE.P} ∧
+      Q₁ ∪ Q₂ ∈ 𝓝 x ∧ Q₁ ∪ Q₂ ⊆ interior (d.h '' d.C u ∪ d.h '' d.C v) ∧
+      (Q₁ ∪ Q₂) ∩ dE.Ec = DQ)
     {Bu Bv : Set E3}
-    (hBu : IsCompact Bu ∧ IsConnected Bu ∧ h u ∈ Bu ∧ Bu ⊆ h '' C u ∧ Disjoint Bu Ec ∧
-      (Bu ∩ h '' ((frontier (C u) ∩ frontier N) \
-        ⋃ f ∈ {f : Finset E3 | f ∈ K.faces ∧ f.card = 2 ∧ u ∈ f}, Dbd f)).Nonempty)
-    (hBv : IsCompact Bv ∧ IsConnected Bv ∧ h v ∈ Bv ∧ Bv ⊆ h '' C v ∧ Disjoint Bv Ec ∧
-      (Bv ∩ h '' ((frontier (C v) ∩ frontier N) \
-        ⋃ f ∈ {f : Finset E3 | f ∈ K.faces ∧ f.card = 2 ∧ v ∈ f}, Dbd f)).Nonempty) :
-    ∃ U₁ U₂ : Set E3, h u ∈ U₁ ∧ h v ∈ U₂ ∧ IsConnected U₁ ∧ IsConnected U₂ ∧
-      Disjoint U₁ U₂ ∧ U₁ ∪ U₂ = (h '' C u ∪ h '' C v) \ Ec ∧
-      (∀ V : Set E3, IsPreconnected V → V ⊆ (h '' C u ∪ h '' C v) \ Ec →
+    (hBu : IsCompact Bu ∧ IsConnected Bu ∧ d.h u ∈ Bu ∧ Bu ⊆ d.h '' d.C u ∧
+      Disjoint Bu dE.Ec ∧
+      (Bu ∩ d.h '' ((frontier (d.C u) ∩ frontier d.N) \
+        ⋃ f ∈ {f : Finset E3 | f ∈ d.K.faces ∧ f.card = 2 ∧ u ∈ f}, d.Dbd f)).Nonempty)
+    (hBv : IsCompact Bv ∧ IsConnected Bv ∧ d.h v ∈ Bv ∧ Bv ⊆ d.h '' d.C v ∧
+      Disjoint Bv dE.Ec ∧
+      (Bv ∩ d.h '' ((frontier (d.C v) ∩ frontier d.N) \
+        ⋃ f ∈ {f : Finset E3 | f ∈ d.K.faces ∧ f.card = 2 ∧ v ∈ f}, d.Dbd f)).Nonempty) :
+    ∃ U₁ U₂ : Set E3, d.h u ∈ U₁ ∧ d.h v ∈ U₂ ∧ IsConnected U₁ ∧ IsConnected U₂ ∧
+      Disjoint U₁ U₂ ∧ U₁ ∪ U₂ = (d.h '' d.C u ∪ d.h '' d.C v) \ dE.Ec ∧
+      (∀ V : Set E3, IsPreconnected V → V ⊆ (d.h '' d.C u ∪ d.h '' d.C v) \ dE.Ec →
         V ⊆ U₁ ∨ V ⊆ U₂) ∧
-      Ec ⊆ frontier U₁ ∧ Ec ⊆ frontier U₂ ∧
-      h '' (frontier (C u) ∩ frontier N) ⊆ frontier U₁ ∧
-      h '' (frontier (C v) ∩ frontier N) ⊆ frontier U₂ := by
+      dE.Ec ⊆ frontier U₁ ∧ dE.Ec ⊆ frontier U₂ ∧
+      d.h '' (frontier (d.C u) ∩ frontier d.N) ⊆ frontier U₁ ∧
+      d.h '' (frontier (d.C v) ∩ frontier d.N) ⊆ frontier U₂ := by
+  obtain ⟨K, N, C, D, Dbd, h, N'⟩ := d
+  obtain ⟨Ec, Eint, Ebd, P'⟩ := dE
+  dsimp only [TubeData.mk] at *
+  dsimp only [PseudoCellData.carrierEq, PseudoCellData.isOpenCell, PseudoCellData.disjointRim, PseudoCellData.closureEq, PseudoCellData.centerMem] at hEcarrierEq hEisOpenCell hEdisjointRim hEclosureEq hEcenterMem
+  let ht : IsTube K N C D Dbd h N' :=
+    ⟨hfacesFinite, honeDimensional, hhasEdge, hisNeighborhood, hderivedModel, hdualBall,
+      hsplitCell, hunionEq, hsplitProper, hsplitSeparates, hfreeFaceConnected, hisEmbedding,
+      himageEq⟩
   obtain ⟨-, hBuc, hBuu, hBuC, hBuE, hBuF⟩ := hBu
   obtain ⟨-, hBvc, hBvv, hBvC, hBvE, hBvF⟩ := hBv
   have hue : u ∈ ({u, v} : Finset E3) := Finset.mem_insert_self u {v}
@@ -237,7 +259,7 @@ theorem exists_twoComponents_of_pseudoCell (ht : IsTube K N C D Dbd h N') (hu : 
     have hxb' : x ∉ Dbd {u, v} := fun h' => hxb ⟨x, h', rfl⟩
     exact hxF.2 (hintD ⟨x, ⟨hxD, hxb'⟩, rfl⟩)
   have hEcl : IsClosed Ec := by
-    rw [hE.carrierEq, ← hE.closureEq]
+    rw [hEcarrierEq, ← hEclosureEq]
     exact isClosed_closure
   have hEbdF : Ebd ⊆ frontier (h '' C u ∪ h '' C v) := by
     rw [hEbd, ← hWfr]
@@ -247,10 +269,10 @@ theorem exists_twoComponents_of_pseudoCell (ht : IsTube K N C D Dbd h N') (hu : 
     rw [hEbd, ← hWfr]
     exact ⟨hEW hxE, hxF⟩
   have hEintEc : Eint ⊆ Ec := by
-    rw [hE.carrierEq]
+    rw [hEcarrierEq]
     exact subset_union_left
   have hEbdEc : Ebd ⊆ Ec := by
-    rw [hE.carrierEq]
+    rw [hEcarrierEq]
     exact subset_union_right
   have hEintI : Eint ⊆ interior (h '' C u ∪ h '' C v) := by
     intro x hx
@@ -258,10 +280,10 @@ theorem exists_twoComponents_of_pseudoCell (ht : IsTube K N C D Dbd h N') (hu : 
     by_contra hxI
     have hxF : x ∈ frontier (h '' C u ∪ h '' C v) :=
       ⟨subset_closure (hWsub (hEW hxE)), hxI⟩
-    exact disjoint_left.mp hE.disjointRim hx (hEcF ⟨hxE, hxF⟩)
+    exact disjoint_left.mp hEdisjointRim hx (hEcF ⟨hxE, hxF⟩)
   have hEcI : Ec ∩ interior (h '' C u ∪ h '' C v) ⊆ Eint := by
     rintro x ⟨hxE, hxI⟩
-    rw [hE.carrierEq] at hxE
+    rw [hEcarrierEq] at hxE
     rcases hxE with h1 | h1
     · exact h1
     · exact absurd hxI (hEbdF h1).2
@@ -296,8 +318,8 @@ theorem exists_twoComponents_of_pseudoCell (ht : IsTube K N C D Dbd h N') (hu : 
   have hDfrV : h '' D {u, v} ⊆ frontier (h '' C v) := by
     rw [frontier_image_eq_image_frontier_of_isCompact hCvc (hcont.mono hCvN) (hinj.mono hCvN)]
     exact image_mono (ht.splitDisk_subset_frontier hv he hc hve)
-  have hPE : P' ∈ Eint := hE.centerMem
-  obtain ⟨hSgc, hSgd⟩ := hE.isOpenCell.isConnected_sdiff_singleton hPE
+  have hPE : P' ∈ Eint := hEcenterMem
+  obtain ⟨hSgc, hSgd⟩ := hEisOpenCell.isConnected_sdiff_singleton hPE
   obtain ⟨z₀, hz₀D, hz₀P⟩ : ∃ z₀ ∈ h '' (D {u, v} \ Dbd {u, v}), z₀ ≠ P' := by
     obtain ⟨r, hr, hrb⟩ := ht.splitCell _ he hc
     have hopen1 : r '' Analysis.Convex.openSimplex (stdVertices 1) = D {u, v} \ Dbd {u, v} := by
@@ -651,7 +673,7 @@ theorem exists_twoComponents_of_pseudoCell (ht : IsTube K N C D Dbd h N') (hu : 
     · exact Or.inl (subset_inter hVZ h1)
     · exact Or.inr (subset_inter hVZ h1)
   have hESg : Ec ⊆ closure (Eint \ {P'}) := by
-    rw [hE.carrierEq, ← hE.closureEq]
+    rw [hEcarrierEq, ← hEclosureEq]
     exact closure_minimal hSgd isClosed_closure
   have hEfr : ∀ w ∈ O, Ec ⊆ frontier ((Y \ Ec) ∩ closure (connectedComponentIn O w)) := by
     intro w hwO x hx
