@@ -18107,11 +18107,9 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Even
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ExteriorRegion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ExtinctEventExistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ExtinctEventModelConstruction
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ExtinctObservationNucleus
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ExtinctionBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ExtinctionCutCapEvent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ExtinctionExistenceReduction
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ExtinctionFrontierLattice
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ExtinctionFrontierSatisfiability
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ExtinctionReconstruction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteEventHistory
@@ -18339,7 +18337,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Regu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RegularizedCostTailReplacement
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreExtinctHistory
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreExtinctionLevel
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreExtinctionTimeBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryAbsorption
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryClosedSlabRestart
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryCompatibility
@@ -31766,3 +31763,10 @@ public import DifferentialGeometry.Topology.VectorField.Spanning
 public import DifferentialGeometry.Topology.VectorField.Transport
 public import DifferentialGeometry.Topology.VectorField.VerticalLinearization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoricalFootprint.FlowLimit
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.Decomposition
+public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.AdjustedScale
+public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.HeightQuotient
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.MetricDistortion
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimGraph
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CompactTransfer
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Volume

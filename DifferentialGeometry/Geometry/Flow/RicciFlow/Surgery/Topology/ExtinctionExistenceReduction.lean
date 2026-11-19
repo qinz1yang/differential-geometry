@@ -2,11 +2,9 @@ module
 
 public import Mathlib.Tactic.Linarith
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.ExtinctionTimeBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreExtinctHistory
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreUniformRecords
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.InitialScalarBarrier
 public import DifferentialGeometry.Geometry.Curvature.ScalarLowerBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurgeryContinuationTower
 
 @[expose] public section
 
@@ -32,96 +30,37 @@ theorem exists_initialScalarBarrier_of_compact
       (DifferentialGeometry.Geometry.Curvature.metricScalar_smooth g).continuous
   exact ⟨c, hc, hbar⟩
 
-theorem exists_initialScalarBarrier_of_connectedClosedOrientedManifold
-    (M : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
-    (g : SmoothRiemannianMetric (𝓡 3) M.Carrier) :
-    ∃ c : ℝ, 0 < c ∧ InitialScalarBarrier g c :=
-  letI : Nonempty M.Carrier := M.connected.toNonempty
-  exists_initialScalarBarrier_of_compact g
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
-def RetainedCoreObservationTower.HasUniformHistoryScalarLowerBound
-    {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (T : RetainedCoreObservationTower P g) (c : ℝ) : Prop :=
-  ∀ (b : ℝ) (hb : 0 < b),
-    HistoryScalarLowerBound (T.toObservationTower.observe b hb.le) c
+namespace DifferentialGeometry.RicciFlow.Surgery
 
-def HasMorganTianExtinctionInput (P : OrientedThreeStage.{u}) (g : P.Metric) : Prop :=
-  ∃ (T : RetainedCoreObservationTower P g) (parameters : ℝ → CutoffParameters)
-    (_cutoff : ∀ (b : ℝ) (hb : 0 < b),
+universe u
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
+theorem exists_poincare_controlled_extinction_of_retainedCoreTower_scalarLowerBound
+    {M : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3}
+    [SimplyConnectedSpace M.Carrier]
+    {g : SmoothRiemannianMetric (𝓡 3) M.Carrier}
+    (T : RetainedCoreObservationTower
+      (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g)
+    (hbfr : T.hasBoundaryFrameReversing) (hctrl : T.hasPoincareStandardDiscarded)
+    (parameters : ℝ → CutoffParameters)
+    (cutoff : ∀ (b : ℝ) (hb : 0 < b),
       ∀ i : Fin (T.toObservationTower.observe b hb.le).eventCount,
         GeometricCutoffRecord (T.toObservationTower.observe b hb.le) i (parameters b))
-    (c : ℝ),
-    0 < c ∧ T.hasBoundaryFrameReversing ∧ T.hasPoincareStandardDiscarded ∧
-      T.HasUniformHistoryScalarLowerBound c
+    {c : ℝ} (hc : 0 < c)
+    (hscalar : ∀ (b : ℝ) (hb : 0 < b),
+      HistoryScalarLowerBound (T.toObservationTower.observe b hb.le) c) :
+    Nonempty (PoincareControlledExtinction M.toClosedOrientedManifold g) :=
+  letI : ConnectedSpace
+      (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold).Carrier :=
+    M.connected
+  letI : SimplyConnectedSpace
+      (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold).Carrier :=
+    inferInstanceAs (SimplyConnectedSpace M.Carrier)
+  (T.toObservationTower.uniformRecordsAbove_of_scalarLowerBound parameters cutoff hc hscalar).elim
+    fun _ h => exists_poincare_controlled_extinction_of_extinctObservationTower M g
+      (hasExtinctObservationTower_of_retainedCoreTower_uniformRecordsAbove M g T hbfr hctrl h)
 
-def HasUniformRecordsSurgeryTower (P : OrientedThreeStage.{u}) (g : P.Metric) : Prop :=
-  ∃ (T : RetainedCoreObservationTower P g) (c A : ℝ),
-    T.hasBoundaryFrameReversing ∧ T.hasPoincareStandardDiscarded ∧
-      T.toObservationTower.UniformRecordsAbove c A
-
-theorem hasSurgeryContinuationTower_of_isEmpty (P : OrientedThreeStage.{u})
-    [hP : IsEmpty P.Carrier] (g : P.Metric) : HasSurgeryContinuationTower P g := by
-  obtain ⟨q⟩ := nonempty_cutoffParameters
-  refine ⟨RetainedCoreObservationTower.empty P g, fun _ => q, ?_,
-    (fun _ j => Fin.elim0 j), (fun _ j => Fin.elim0 j)⟩
-  intro b hb i
-  exact Fin.elim0 (Fin.cast (RetainedCoreObservationTower.empty_observe_eventCount P g b hb.le) i)
-
-theorem hasMorganTianExtinctionInput_of_isEmpty (P : OrientedThreeStage.{u})
-    [hP : IsEmpty P.Carrier] (g : P.Metric) : HasMorganTianExtinctionInput P g := by
-  obtain ⟨q⟩ := nonempty_cutoffParameters
-  refine ⟨RetainedCoreObservationTower.empty P g, fun _ => q, ?_, 1, one_pos,
-    (fun _ j => Fin.elim0 j), (fun _ j => Fin.elim0 j), ?_⟩
-  · intro b hb i
-    exact Fin.elim0 (Fin.cast (RetainedCoreObservationTower.empty_observe_eventCount P g b hb.le) i)
-  · intro b hb
-    exact fun _ _ x => (hP.false x).elim
-
-theorem hasUniformRecordsSurgeryTower_of_isEmpty (P : OrientedThreeStage.{u})
-    [hP : IsEmpty P.Carrier] (g : P.Metric) : HasUniformRecordsSurgeryTower P g :=
-  ⟨RetainedCoreObservationTower.empty P g, 1, 1, (fun _ j => Fin.elim0 j),
-    (fun _ j => Fin.elim0 j), ObservationTower.uniformRecordsAbove_empty P g 1 1⟩
-
-theorem hasMorganTianExtinctionInput_of_hasSurgeryContinuationTower
-    {P : OrientedThreeStage.{u}} [Nonempty P.Carrier] {g : P.Metric}
-    (h : HasSurgeryContinuationTower P g) : HasMorganTianExtinctionInput P g := by
-  obtain ⟨T, parameters, cutoff, hbfr, hctrl⟩ := h
-  obtain ⟨c, hc, hbarrier⟩ := exists_initialScalarBarrier_of_compact g
-  exact ⟨T, parameters, cutoff, c, hc, hbfr, hctrl,
-    T.toObservationTower.historyScalarLowerBound_of_initialScalarBarrier
-      parameters cutoff hc hbarrier⟩
-
-theorem hasExtinctRetainedCoreHistory_of_hasUniformRecordsSurgeryTower
-    (M : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
-    (g : SmoothRiemannianMetric (𝓡 3) M.Carrier)
-    (h : HasUniformRecordsSurgeryTower
-      (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g) :
-    HasExtinctRetainedCoreHistory M g := by
-  obtain ⟨T, _c, _A, hbfr, hctrl, hrec⟩ := h
-  exact RetainedCoreObservationTower.hasExtinctRetainedCoreHistory M T hbfr hctrl
-    (T.toObservationTower.towerExtinct_of_uniformRecordsAbove hrec)
-
-theorem hasUniformRecordsSurgeryTower_of_hasMorganTianExtinctionInput
-    {P : OrientedThreeStage.{u}} [ConnectedSpace P.Carrier] [SimplyConnectedSpace P.Carrier]
-    {g : P.Metric} (h : HasMorganTianExtinctionInput P g) :
-    HasUniformRecordsSurgeryTower P g := by
-  obtain ⟨T, parameters, cutoff, c, hc, hbfr, hctrl, hscalar⟩ := h
-  obtain ⟨Γ₀, hrec⟩ := T.toObservationTower.uniformRecordsAbove_of_scalarLowerBound
-    parameters cutoff hc hscalar
-  exact ⟨T, c, Extinction.Width.familyMaximum g Γ₀.1, hbfr, hctrl, hrec⟩
-
-theorem hasExtinctRetainedCoreHistory_of_hasMorganTianExtinctionInput
-    (M : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
-    [SimplyConnectedSpace M.Carrier]
-    (g : SmoothRiemannianMetric (𝓡 3) M.Carrier)
-    (h : HasMorganTianExtinctionInput
-      (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g) :
-    HasExtinctRetainedCoreHistory M g :=
-  letI : ConnectedSpace (OrientedThreeStage.ofClosedOrientedManifold
-      M.toClosedOrientedManifold).Carrier := M.connected
-  letI : SimplyConnectedSpace (OrientedThreeStage.ofClosedOrientedManifold
-      M.toClosedOrientedManifold).Carrier := inferInstanceAs (SimplyConnectedSpace M.Carrier)
-  hasExtinctRetainedCoreHistory_of_hasUniformRecordsSurgeryTower M g
-    (hasUniformRecordsSurgeryTower_of_hasMorganTianExtinctionInput h)
-
-end DifferentialGeometry.RicciFlow.Surgery.Topology
+end DifferentialGeometry.RicciFlow.Surgery

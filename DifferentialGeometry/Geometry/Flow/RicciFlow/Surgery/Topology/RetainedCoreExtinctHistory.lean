@@ -60,35 +60,31 @@ theorem isEmpty_stage_last_of_restrict_last {H : ObservedHistory.{u}}
   rw [hlast] at h
   exact h
 
+theorem exists_isEmpty_stage_iff_isEmpty_last_stage (H : ObservedHistory.{u}) :
+    (∃ j : Fin (H.eventCount + 1), IsEmpty (H.stage j).Carrier) ↔
+      IsEmpty (H.stage (Fin.last H.eventCount)).Carrier := by
+  refine ⟨?_, fun h => ⟨Fin.last H.eventCount, h⟩⟩
+  rintro ⟨j, hj⟩
+  have hlast : j = Fin.last H.eventCount := ObservedHistory.empty_stage_is_last H j
+  rw [hlast] at hj
+  exact hj
+
 end ObservedHistory
 
-def HasExtinctRetainedCoreHistory
-    (M : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
-    (g : SmoothRiemannianMetric (𝓡 3) M.Carrier) : Prop :=
-  ∃ (H : RetainedCoreHistory.{u})
-    (_ : InitialIdentification
-      (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g H.toHistory),
-    (∀ i : Fin H.eventCount, (H.coreEvent i).transition.boundaryFrameReversing) ∧
-    (∀ i : Fin H.eventCount,
-      (H.coreEvent i).toMetricCutCapEvent.poincareStandardDiscarded) ∧
-    IsEmpty (H.stage (Fin.last H.eventCount)).Carrier
+theorem MetricCutCapEvent.hasCutCapCompletion_of_boundaryFrameReversing
+    {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
+    (h : E.transition.boundaryFrameReversing) : E.hasCutCapCompletion :=
+  ⟨E.transition.toSmoothCutCapCompletion h⟩
 
-theorem exists_poincare_controlled_extinction_of_hasExtinctRetainedCoreHistory
-    (M : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
-    (g : SmoothRiemannianMetric (𝓡 3) M.Carrier)
-    (h : HasExtinctRetainedCoreHistory M g) :
-    Nonempty (PoincareControlledExtinction M.toClosedOrientedManifold g) := by
-  obtain ⟨H, A, hbfr, hctrl, hempty⟩ := h
-  exact exists_poincare_controlled_extinction_of_retainedCoreHistory M g H A hbfr hctrl hempty
-
-theorem RetainedCoreObservationTower.hasExtinctRetainedCoreHistory
-    (M : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
-    {g : SmoothRiemannianMetric (𝓡 3) M.Carrier}
-    (T : RetainedCoreObservationTower
-      (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g)
+theorem RetainedCoreObservationTower.exists_retainedCoreHistory_extinct_of_towerExtinct
+    {P : OrientedThreeStage.{u}} {g : P.Metric} (T : RetainedCoreObservationTower P g)
     (hbfr : T.hasBoundaryFrameReversing) (hctrl : T.hasPoincareStandardDiscarded)
     (hextinct : towerExtinct T.toObservationTower) :
-    HasExtinctRetainedCoreHistory M g := by
+    ∃ (H : RetainedCoreHistory.{u}) (_ : InitialIdentification P g H.toHistory),
+      (∀ i : Fin H.eventCount, (H.coreEvent i).transition.boundaryFrameReversing) ∧
+      (∀ i : Fin H.eventCount,
+        (H.coreEvent i).toMetricCutCapEvent.poincareStandardDiscarded) ∧
+      IsEmpty (H.stage (Fin.last H.eventCount)).Carrier := by
   obtain ⟨b, hb, hempty⟩ := hextinct
   refine ⟨T.history (Nat.ceil b), T.initial (Nat.ceil b), ?_, ?_, ?_⟩
   · intro i
@@ -103,23 +99,5 @@ theorem RetainedCoreObservationTower.hasExtinctRetainedCoreHistory
       exact Nat.le_ceil b
     · simpa only [ObservationTower.observe, ObservationTower.atIndex,
         RetainedCoreObservationTower.toObservationTower] using hempty
-
-theorem exists_retainedCoreHistory_extinct_of_isEmpty (P : OrientedThreeStage.{u})
-    [hP : IsEmpty P.Carrier] (g : P.Metric) :
-    ∃ (H : RetainedCoreHistory.{u}) (_ : InitialIdentification P g H.toHistory),
-      (∀ i : Fin H.eventCount, (H.coreEvent i).transition.boundaryFrameReversing) ∧
-      (∀ i : Fin H.eventCount,
-        (H.coreEvent i).toMetricCutCapEvent.poincareStandardDiscarded) ∧
-      IsEmpty (H.stage (Fin.last H.eventCount)).Carrier := by
-  refine ⟨(RetainedCoreObservationTower.empty P g).history 0,
-    (RetainedCoreObservationTower.empty P g).initial 0, ?_, ?_, ?_⟩
-  · intro i
-    exact Fin.elim0 (Fin.cast (RetainedCoreObservationTower.empty_eventCount P g 0) i)
-  · intro i
-    exact Fin.elim0 (Fin.cast (RetainedCoreObservationTower.empty_eventCount P g 0) i)
-  · have hstage : ((RetainedCoreObservationTower.empty P g).history 0).stage
-        (Fin.last ((RetainedCoreObservationTower.empty P g).history 0).eventCount) = P := rfl
-    rw [hstage]
-    exact hP
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

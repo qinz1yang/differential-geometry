@@ -1,7 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.TowerExtinctionLevel
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreExtinctHistory
+public import DifferentialGeometry.Analysis.ODE.ScalarThreshold
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.TowerExtinctionBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreTower
 import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Analysis.Normed.Group.Defs
 import all Mathlib.Analysis.Normed.Group.Real
@@ -12,6 +13,8 @@ import all Mathlib.Order.Notation
 set_option autoImplicit false
 
 noncomputable section
+
+open DifferentialGeometry.Analysis.ODE
 
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
@@ -55,100 +58,21 @@ theorem not_restrict_zero_isExtinctAtHorizon {P : OrientedThreeStage.{u}} {g : P
 
 end ObservedHistory
 
-namespace RetainedCoreHistory
+namespace ObservationTower
 
-theorem exists_restrict_isExtinctAtHorizon_of_isExtinctAtHorizon (H : RetainedCoreHistory.{u})
-    (h : H.toHistory.IsExtinctAtHorizon) :
-    ∃ t : Icc (0 : ℝ) H.horizon, (H.toHistory.restrict t).IsExtinctAtHorizon :=
-  H.toHistory.exists_restrict_isExtinctAtHorizon_of_isExtinctAtHorizon h
+theorem exists_uniformRecordsAbove_of_towerExtinct {P : OrientedThreeStage.{u}} {g : P.Metric}
+    (T : ObservationTower P g) (h : towerExtinct T) :
+    ∃ c A : ℝ, T.UniformRecordsAbove c A := by
+  obtain ⟨B, hB⟩ := T.extinctAbove_iff_towerExtinct.mpr h
+  obtain ⟨c, A, -, -, hBA⟩ := exists_extinctionThreshold_ge B
+  exact ⟨c, A, T.uniformRecordsAbove_of_extinctAbove_extinctionThreshold
+    (T.extinctAbove_mono hBA hB)⟩
 
-end RetainedCoreHistory
-
-def HasExtinctRetainedCoreHistoryAtTime
-    (M : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
-    (g : SmoothRiemannianMetric (𝓡 3) M.Carrier) : Prop :=
-  ∃ (H : RetainedCoreHistory.{u})
-    (_ : InitialIdentification
-      (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g H.toHistory)
-    (t : Icc (0 : ℝ) H.horizon),
-    (∀ i : Fin H.eventCount, (H.coreEvent i).transition.boundaryFrameReversing) ∧
-    (∀ i : Fin H.eventCount,
-      (H.coreEvent i).toMetricCutCapEvent.poincareStandardDiscarded) ∧
-    (H.toHistory.restrict t).IsExtinctAtHorizon
-
-theorem hasExtinctRetainedCoreHistory_of_hasExtinctRetainedCoreHistoryAtTime
-    (M : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
-    (g : SmoothRiemannianMetric (𝓡 3) M.Carrier)
-    (h : HasExtinctRetainedCoreHistoryAtTime M g) : HasExtinctRetainedCoreHistory M g := by
-  obtain ⟨H, A, t, hbfr, hctrl, hext⟩ := h
-  exact ⟨H, A, hbfr, hctrl,
-    ObservedHistory.isEmpty_stage_last_of_restrict_last (H := H.toHistory) t hext⟩
-
-theorem hasExtinctRetainedCoreHistoryAtTime_of_hasExtinctRetainedCoreHistory
-    (M : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
-    (g : SmoothRiemannianMetric (𝓡 3) M.Carrier)
-    (h : HasExtinctRetainedCoreHistory M g) : HasExtinctRetainedCoreHistoryAtTime M g := by
-  obtain ⟨H, A, hbfr, hctrl, hempty⟩ := h
-  obtain ⟨t, ht⟩ := H.exists_restrict_isExtinctAtHorizon_of_isExtinctAtHorizon hempty
-  exact ⟨H, A, t, hbfr, hctrl, ht⟩
-
-theorem hasExtinctRetainedCoreHistoryAtTime_iff_hasExtinctRetainedCoreHistory
-    (M : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
-    (g : SmoothRiemannianMetric (𝓡 3) M.Carrier) :
-    HasExtinctRetainedCoreHistoryAtTime M g ↔ HasExtinctRetainedCoreHistory M g :=
-  ⟨hasExtinctRetainedCoreHistory_of_hasExtinctRetainedCoreHistoryAtTime M g,
-    hasExtinctRetainedCoreHistoryAtTime_of_hasExtinctRetainedCoreHistory M g⟩
+end ObservationTower
 
 namespace RetainedCoreObservationTower
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
-
-def HasExtinctionLevel (T : RetainedCoreObservationTower P g) : Prop :=
-  ∃ n : ℕ, 0 < n ∧ (T.history n).toHistory.IsExtinctAtHorizon
-
-theorem towerExtinct_toObservationTower_of_hasExtinctionLevel
-    (T : RetainedCoreObservationTower P g) (h : T.HasExtinctionLevel) :
-    towerExtinct T.toObservationTower := by
-  obtain ⟨n, hn, hext⟩ := h
-  refine (ObservationTower.towerExtinct_iff_exists_extinct_level T.toObservationTower).mpr
-    ⟨n, hn, ?_⟩
-  exact (ObservedHistory.isExtinctAtHorizon_iff_of_samePresentation
-    (ObservationTower.observe_eq_history T.toObservationTower n)).mpr hext
-
-theorem hasExtinctionLevel_of_towerExtinct (T : RetainedCoreObservationTower P g)
-    (h : towerExtinct T.toObservationTower) : T.HasExtinctionLevel := by
-  obtain ⟨n, hn, hext⟩ := (ObservationTower.towerExtinct_iff_exists_extinct_level
-    T.toObservationTower).mp h
-  exact ⟨n, hn, (ObservedHistory.isExtinctAtHorizon_iff_of_samePresentation
-    (ObservationTower.observe_eq_history T.toObservationTower n)).mp hext⟩
-
-theorem hasExtinctionLevel_iff_towerExtinct (T : RetainedCoreObservationTower P g) :
-    T.HasExtinctionLevel ↔ towerExtinct T.toObservationTower :=
-  ⟨T.towerExtinct_toObservationTower_of_hasExtinctionLevel,
-    T.hasExtinctionLevel_of_towerExtinct⟩
-
-theorem hasExtinctionLevel_iff_exists_extinctByLevelWithin
-    (T : RetainedCoreObservationTower P g) :
-    T.HasExtinctionLevel ↔ ∃ B : ℝ, T.toObservationTower.ExtinctByLevelWithin B := by
-  constructor
-  · rintro ⟨n, hn, hext⟩
-    exact ⟨(n : ℝ), n, hn, le_rfl, hext⟩
-  · rintro ⟨_B, n, hn, _hnB, hext⟩
-    exact ⟨n, hn, hext⟩
-
-theorem hasExtinctionLevel_of_extinctAbove (T : RetainedCoreObservationTower P g) {B : ℝ}
-    (h : T.toObservationTower.ExtinctAbove B) : T.HasExtinctionLevel :=
-  T.hasExtinctionLevel_of_towerExtinct
-    (ObservationTower.towerExtinct_of_extinctAbove T.toObservationTower h)
-
-theorem hasExtinctionLevel_of_uniformRecordsAbove (T : RetainedCoreObservationTower P g)
-    {c A : ℝ} (h : T.toObservationTower.UniformRecordsAbove c A) : T.HasExtinctionLevel :=
-  T.hasExtinctionLevel_of_towerExtinct
-    (ObservationTower.towerExtinct_of_uniformRecordsAbove T.toObservationTower h)
-
-theorem hasExtinctionLevel_empty (P : OrientedThreeStage.{u}) [hP : IsEmpty P.Carrier]
-    (g : P.Metric) : (empty P g).HasExtinctionLevel :=
-  (empty P g).hasExtinctionLevel_of_towerExtinct (towerExtinct_empty P g)
 
 theorem not_history_zero_isExtinctAtHorizon (T : RetainedCoreObservationTower P g)
     [Nonempty P.Carrier] : ¬ (T.history 0).toHistory.IsExtinctAtHorizon := by
@@ -164,54 +88,6 @@ theorem not_history_zero_isExtinctAtHorizon (T : RetainedCoreObservationTower P 
 
 end RetainedCoreObservationTower
 
-def HasExtinctRetainedCoreTower
-    (M : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
-    (g : SmoothRiemannianMetric (𝓡 3) M.Carrier) : Prop :=
-  ∃ T : RetainedCoreObservationTower
-      (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g,
-    T.hasBoundaryFrameReversing ∧ T.hasPoincareStandardDiscarded ∧ T.HasExtinctionLevel
-
-theorem hasExtinctRetainedCoreHistory_of_hasExtinctRetainedCoreTower
-    (M : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
-    (g : SmoothRiemannianMetric (𝓡 3) M.Carrier)
-    (h : HasExtinctRetainedCoreTower M g) : HasExtinctRetainedCoreHistory M g := by
-  obtain ⟨T, hbfr, hctrl, hlevel⟩ := h
-  exact RetainedCoreObservationTower.hasExtinctRetainedCoreHistory M T hbfr hctrl
-    (T.towerExtinct_toObservationTower_of_hasExtinctionLevel hlevel)
-
-theorem hasExtinctObservationTower_of_hasExtinctRetainedCoreTower
-    (M : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
-    (g : SmoothRiemannianMetric (𝓡 3) M.Carrier)
-    (h : HasExtinctRetainedCoreTower M g) : hasExtinctObservationTower M g := by
-  obtain ⟨T, hbfr, hctrl, hlevel⟩ := h
-  exact DifferentialGeometry.RicciFlow.Surgery.hasExtinctObservationTower_of_retainedCoreTower_cutCap
-    M g T hbfr hctrl (T.towerExtinct_toObservationTower_of_hasExtinctionLevel hlevel)
-
-theorem exists_pos_hasControlledExtinctionWithin_of_hasExtinctRetainedCoreHistory
-    (M : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
-    (g : SmoothRiemannianMetric (𝓡 3) M.Carrier)
-    (h : HasExtinctRetainedCoreHistory M g) :
-    ∃ B : ℝ, 0 < B ∧ HasControlledExtinctionWithin M.toClosedOrientedManifold g B := by
-  obtain ⟨H, A, hbfr, hctrl, hempty⟩ := h
-  have hcarrier : Nonempty (OrientedThreeStage.ofClosedOrientedManifold
-      M.toClosedOrientedManifold).Carrier := M.connected.toNonempty
-  have hn : 0 < H.eventCount := H.eventCount_pos_of_empty A hempty
-  refine ⟨H.time (Fin.last H.eventCount),
-    ObservedHistory.last_time_pos (H := H.toHistory) hn, ?_⟩
-  exact DifferentialGeometry.RicciFlow.Surgery.hasControlledExtinctionWithin_of_observedHistory
-    (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g H.toHistory A
-    (fun i => ((H.coreEvent i).toMetricCutCapEvent_hasCutCapCompletion (hbfr i)).some)
-    (fun i => (H.coreEvent i).toMetricCutCapEvent_coreInclusionIsSmoothEmbedding)
-    (fun i => hctrl i) hempty le_rfl
-
-theorem exists_pos_hasControlledExtinctionWithin_of_hasExtinctRetainedCoreTower
-    (M : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
-    (g : SmoothRiemannianMetric (𝓡 3) M.Carrier)
-    (h : HasExtinctRetainedCoreTower M g) :
-    ∃ B : ℝ, 0 < B ∧ HasControlledExtinctionWithin M.toClosedOrientedManifold g B :=
-  exists_pos_hasControlledExtinctionWithin_of_hasExtinctRetainedCoreHistory M g
-    (hasExtinctRetainedCoreHistory_of_hasExtinctRetainedCoreTower M g h)
-
 theorem not_atZero_toHistory_isExtinctAtHorizon (P : OrientedThreeStage.{u}) [Nonempty P.Carrier]
     (g : P.Metric) : ¬ (RetainedCoreHistory.atZero P g).toHistory.IsExtinctAtHorizon := by
   intro h
@@ -219,34 +95,5 @@ theorem not_atZero_toHistory_isExtinctAtHorizon (P : OrientedThreeStage.{u}) [No
       (Fin.last (RetainedCoreHistory.atZero P g).toHistory.eventCount) = P := rfl
   rw [ObservedHistory.IsExtinctAtHorizon, hstage] at h
   exact h.false (inferInstance : Nonempty P.Carrier).some
-
-theorem not_exists_history_zero_isExtinctAtHorizon_atTower
-    (M : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
-    (g : SmoothRiemannianMetric (𝓡 3) M.Carrier) :
-    ¬ (∃ T : RetainedCoreObservationTower
-        (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g,
-      T.hasBoundaryFrameReversing ∧ T.hasPoincareStandardDiscarded ∧
-        (T.history 0).toHistory.IsExtinctAtHorizon) := by
-  have hcarrier : Nonempty (OrientedThreeStage.ofClosedOrientedManifold
-      M.toClosedOrientedManifold).Carrier := M.connected.toNonempty
-  rintro ⟨T, _, _, h⟩
-  exact T.not_history_zero_isExtinctAtHorizon h
-
-theorem exists_retainedCoreHistory_extinctAtTime_of_isEmpty (P : OrientedThreeStage.{u})
-    [hP : IsEmpty P.Carrier] (g : P.Metric) :
-    ∃ (H : RetainedCoreHistory.{u}) (_ : InitialIdentification P g H.toHistory)
-      (t : Icc (0 : ℝ) H.horizon),
-      (∀ i : Fin H.eventCount, (H.coreEvent i).transition.boundaryFrameReversing) ∧
-      (∀ i : Fin H.eventCount,
-        (H.coreEvent i).toMetricCutCapEvent.poincareStandardDiscarded) ∧
-      (H.toHistory.restrict t).IsExtinctAtHorizon := by
-  obtain ⟨n, _hn, hlevel⟩ := RetainedCoreObservationTower.hasExtinctionLevel_empty P g
-  obtain ⟨t, ht⟩ := ObservedHistory.exists_restrict_isExtinctAtHorizon_of_isExtinctAtHorizon
-    (H := ((RetainedCoreObservationTower.empty P g).history n).toHistory) hlevel
-  exact ⟨(RetainedCoreObservationTower.empty P g).history n,
-    (RetainedCoreObservationTower.empty P g).initial n, t,
-    (fun i => Fin.elim0 (Fin.cast (RetainedCoreObservationTower.empty_eventCount P g n) i)),
-    (fun i => Fin.elim0 (Fin.cast (RetainedCoreObservationTower.empty_eventCount P g n) i)),
-    ht⟩
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

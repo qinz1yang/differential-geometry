@@ -26,49 +26,6 @@ def hasCoreCompatibleEvents {P : OrientedThreeStage.{u}} {g : P.Metric}
     (T : ObservationTower P g) : Prop :=
   ∀ (b : ℝ) (hb : 0 ≤ b), hasCoreCompatibleEventsOfHistory (T.observe b hb)
 
-theorem hasCoreCompatibleEventsOfHistory_observe_zero {P : OrientedThreeStage.{u}}
-    {g : P.Metric} (T : ObservationTower P g) :
-    hasCoreCompatibleEventsOfHistory (T.observe 0 le_rfl) := by
-  intro i
-  have h : (T.observe 0 le_rfl).eventCount = 0 :=
-    ObservedHistory.eventCount_eq_zero_of_horizon_zero (T.observe 0 le_rfl) rfl
-  exact (h ▸ i).elim0
-
-theorem isOpen_old_of_coreCompatibleEvents {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (T : ObservationTower P g) (h : hasCoreCompatibleEvents T) :
-    ∀ (b : ℝ) (hb : 0 ≤ b) (i : Fin (T.observe b hb).eventCount),
-      IsOpen (((T.observe b hb).event i).old :
-        Set ((T.observe b hb).event i).transition.trace.tubes.core) :=
-  fun b hb i => ((T.observe b hb).event i).isOpen_old_of_coreCompatibility (h b hb i)
-
-theorem coreInclusion_isSmoothEmbedding_of_coreCompatibleEvents
-    {P : OrientedThreeStage.{u}} {g : P.Metric} (T : ObservationTower P g)
-    (h : hasCoreCompatibleEvents T) :
-    ∀ (b : ℝ) (hb : 0 ≤ b) (i : Fin (T.observe b hb).eventCount),
-      letI : ChartedSpace (EuclideanHalfSpace 3) ((T.observe b hb).event i).old :=
-        ((T.observe b hb).event i).oldCharts
-      IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞
-        (fun x : ((T.observe b hb).event i).old =>
-          ((T.observe b hb).event i).transition.trace.capping.coreInclusion x.1) :=
-  fun b hb i =>
-    ((T.observe b hb).event i).coreInclusion_isSmoothEmbedding_of_coreCompatibility (h b hb i)
-
-theorem hasExtinctObservationTower_of_coreCompatibleEvents
-    (M : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
-    (g : SmoothRiemannianMetric (𝓡 3) M.Carrier)
-    (T : ObservationTower
-      (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g)
-    (hc : ∀ (b : ℝ) (hb : 0 ≤ b) (i : Fin (T.observe b hb).eventCount),
-      Nonempty (SmoothCutCapCompletion ((T.observe b hb).event i).transition))
-    (hcore : hasCoreCompatibleEvents T)
-    (hctrl : ∀ (b : ℝ) (hb : 0 ≤ b) (i : Fin (T.observe b hb).eventCount),
-      ∀ q : ConnectedComponents ((T.observe b hb).event i).discarded.Carrier,
-        DifferentialGeometry.Topology.isPoincareStandard
-          (((T.observe b hb).event i).discarded.toClosedOrientedManifold.component q).Carrier)
-    (hextinct : towerExtinct T) :
-    hasExtinctObservationTower M g :=
-  ⟨T, hc, coreInclusion_isSmoothEmbedding_of_coreCompatibleEvents T hcore, hctrl, hextinct⟩
-
 def hasCoreCompatibleObservationTower
     (M : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
     (g : SmoothRiemannianMetric (𝓡 3) M.Carrier) : Prop :=
@@ -88,7 +45,9 @@ theorem hasExtinctObservationTower_of_coreCompatible
     (g : SmoothRiemannianMetric (𝓡 3) M.Carrier)
     (h : hasCoreCompatibleObservationTower M g) : hasExtinctObservationTower M g := by
   obtain ⟨T, hc, hcore, hctrl, hextinct⟩ := h
-  exact hasExtinctObservationTower_of_coreCompatibleEvents M g T hc hcore hctrl hextinct
+  exact ⟨T, hc, fun b hb i =>
+    ((T.observe b hb).event i).coreInclusion_isSmoothEmbedding_of_coreCompatibility (hcore b hb i),
+    hctrl, hextinct⟩
 
 theorem exists_poincare_controlled_extinction_of_coreCompatible
     (M : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)

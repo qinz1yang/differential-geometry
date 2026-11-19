@@ -86,36 +86,6 @@ def ofEmptyTubes (h : M ≃ₜ N) (e : N ≃ₜ Q ⊕ D) (hD : Nonempty D) :
 
 end CutCapTopology
 
-def emptySumHomeomorph (α : Type*) [TopologicalSpace α] : α ≃ₜ PEmpty ⊕ α where
-  toFun := Sum.inr
-  invFun := Sum.elim (fun q => PEmpty.elim q) id
-  left_inv := fun _ => rfl
-  right_inv := by
-    rintro (q | a)
-    · exact PEmpty.elim q
-    · rfl
-  continuous_toFun := continuous_inr
-  continuous_invFun :=
-    Continuous.sumElim (continuous_iff_continuousAt.mpr fun x => isEmptyElim x) continuous_id
-
-def sphereThreeExtinctTrace :
-    CutCapTopology sphereThreeStage.Carrier PEmpty sphereThreeStage.Carrier
-      sphereThreeStage.Carrier :=
-  CutCapTopology.ofEmptyTubes (Homeomorph.refl _)
-    (emptySumHomeomorph sphereThreeStage.Carrier) sphereThreeStage_nonempty
-
-theorem sphereThreeExtinctTrace_retainedCore :
-    sphereThreeExtinctTrace.retainedCore = ∅ := by
-  apply Set.eq_empty_iff_forall_notMem.mpr
-  rintro x ⟨q, -⟩
-  exact isEmptyElim q
-
-theorem exists_sphereThree_extinctTrace :
-    ∃ E : CutCapTopology sphereThreeStage.Carrier PEmpty sphereThreeStage.Carrier
-        sphereThreeStage.Carrier,
-      Nonempty sphereThreeStage.Carrier ∧ E.retainedCore = ∅ :=
-  ⟨sphereThreeExtinctTrace, sphereThreeStage_nonempty, sphereThreeExtinctTrace_retainedCore⟩
-
 private theorem localFrame_eq_chartVector (P : OrientedThreeStage.{u}) (p x : P.Carrier)
     (hx : x ∈ (trivializationAt ThreeSpace (TangentSpace ThreeModel) p).baseSet)
     (i : Fin 3) :

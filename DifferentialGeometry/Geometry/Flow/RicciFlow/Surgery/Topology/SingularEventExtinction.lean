@@ -174,55 +174,6 @@ theorem exists_poincare_controlled_extinction_of_singular_events_of_horizon_inva
     (fun H hH => hH.1) (fun H hH => hH.2.1) (fun H hH => hH.2.2.1)
     hdebit hclosed p (fun H hH => Classical.choice (hrecords H hH)) hbfr hctrl hc hscalar0 hthr
 
-theorem exists_poincare_controlled_extinction_of_singular_events_of_invariant
-    (P : OrientedThreeStage.{u}) [SimplyConnectedSpace P.Carrier] (g : P.Metric)
-    (Inv : RetainedCoreHistory.{u} → Prop) (hInv : Inv (RetainedCoreHistory.atZero P g))
-    (hproduce : ∀ B : ℝ, 0 < B → ∃ (p₀ : CutoffParameters) (v : ℝ), 0 < v ∧
-      ∀ H : RetainedCoreHistory.{u}, InitialIdentification P g H.toHistory → Inv H →
-        ∀ p : CutoffParameters,
-        H.time (Fin.last H.eventCount) = H.horizon → H.horizon < B →
-        p.fixed = p₀.fixed → p.modelRadius = p₀.modelRadius →
-        p.modelOrder = p₀.modelOrder → p.modelAccuracy = p₀.modelAccuracy →
-        p.recenterConstant = p₀.recenterConstant →
-        (∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p) →
-        (∀ i : Fin H.eventCount, (H.coreEvent i).transition.boundaryFrameReversing) →
-          (∀ i : Fin H.eventCount,
-            (H.coreEvent i).toMetricCutCapEvent.poincareStandardDiscarded) →
-          (∀ i : Fin H.eventCount,
-            ∃ F : Set (H.coreEvent i).incoming.terminalRegularOpen, IsCompact F ∧
-              riemannianVolumeMeasure ThreeModel (H.stage i.succ).Carrier
-                (H.coreEvent i).outputMetric univ +
-                  ENNReal.ofReal ((Nat.card (H.coreEvent i).transition.trace.tubes.Index : ℝ) * v) ≤
-              riemannianVolumeMeasure ThreeModel (H.coreEvent i).incoming.terminalRegularOpen
-                (H.coreEvent i).terminal.metric F) →
-        ∀ (s : ℝ) (G : (H.stage (Fin.last H.eventCount)).IncomingSlab
-          (H.time (Fin.last H.eventCount)) s), s ≤ B →
-          G.flow.base.metric (H.time (Fin.last H.eventCount)) =
-            H.initialMetric (Fin.last H.eventCount) → G.SingularEndpoint →
-          ∃ (Q : OrientedThreeStage.{u})
-            (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
-              (H.time (Fin.last H.eventCount)) s)
-            (hinit : E.toMetricCutCapEvent.incoming.flow.base.metric
-              (H.time (Fin.last H.eventCount)) = H.initialMetric (Fin.last H.eventCount))
-            (q : CutoffParameters),
-            E.incoming = G ∧ Inv (H.appendEvent E.incoming.lt E hinit) ∧
-            q.fixed = p.fixed ∧ q.modelRadius = p.modelRadius ∧
-            q.modelOrder = p.modelOrder ∧ q.modelAccuracy = p.modelAccuracy ∧
-            q.recenterConstant = p.recenterConstant ∧
-            Nonempty (GeometricCutoffRecord (H.appendEvent E.incoming.lt E hinit).toHistory
-              (Fin.last H.eventCount) q) ∧ E.transition.boundaryFrameReversing ∧
-            E.toMetricCutCapEvent.poincareStandardDiscarded ∧
-            ∃ F : Set E.incoming.terminalRegularOpen, IsCompact F ∧
-              riemannianVolumeMeasure ThreeModel Q.Carrier E.outputMetric univ +
-                ENNReal.ofReal ((Nat.card E.transition.trace.tubes.Index : ℝ) * v) ≤
-              riemannianVolumeMeasure ThreeModel E.incoming.terminalRegularOpen
-                E.terminal.metric F) :
-    Nonempty (PoincareControlledExtinction P.toClosedOrientedManifold g) := by
-  apply exists_poincare_controlled_extinction_of_singular_events_of_horizon_invariants P g
-  intro B hB
-  obtain ⟨p₀, v, hv, hstep⟩ := hproduce B hB
-  exact ⟨p₀, v, Inv, hv, hInv, hstep⟩
-
 theorem exists_poincare_controlled_extinction_of_singular_events
     (P : OrientedThreeStage.{u}) [SimplyConnectedSpace P.Carrier] (g : P.Metric)
     (hproduce : ∀ B : ℝ, 0 < B → ∃ (p₀ : CutoffParameters) (v : ℝ), 0 < v ∧
@@ -266,11 +217,10 @@ theorem exists_poincare_controlled_extinction_of_singular_events
               riemannianVolumeMeasure ThreeModel E.incoming.terminalRegularOpen
                 E.terminal.metric F) :
     Nonempty (PoincareControlledExtinction P.toClosedOrientedManifold g) := by
-  apply exists_poincare_controlled_extinction_of_singular_events_of_invariant P g
-    (fun _ => True) trivial
+  apply exists_poincare_controlled_extinction_of_singular_events_of_horizon_invariants P g
   intro B hB
   obtain ⟨p₀, v, hv, hstep⟩ := hproduce B hB
-  refine ⟨p₀, v, hv, ?_⟩
+  refine ⟨p₀, v, fun _ => True, hv, trivial, ?_⟩
   intro H A _ p htime hHB hfixed hradius horder haccuracy hrecenter hrecords hbfr hctrl
     hdebit s G hs hinit hsing
   obtain ⟨Q, E, hE, q, hincoming, hqfixed, hqradius, hqorder, hqaccuracy, hqrecenter,

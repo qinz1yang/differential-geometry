@@ -1,12 +1,11 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ClosedSlabExistence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ControlledExtinctionTimeBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ExtinctEventModelConstruction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ExtinctionFrontierSatisfiability
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SmoothCutCapFrameReversing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalCurvatureBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ThreeBallChartDictionary
-public import DifferentialGeometry.Topology.Manifold.SphereOutwardFrameDictionary
 
 @[expose] public section
 
@@ -44,29 +43,6 @@ theorem OrientedThreeStage.exists_retainedCoreEvent_of_isEmpty_output_of_attachi
     RetainedCoreEvent.ofEmptyOutput X G hL.some (OrientedThreeStage.metricOfIsEmpty Q)
   exact ⟨s, hs, E, hmet, X.boundaryFrameReversing_of_attaching_eq_refl h hout,
     E.toMetricCutCapEvent_hasCutCapCompletion_of_attaching_eq_refl h hout⟩
-
-theorem hasExtinctRetainedCoreHistory_of_isEmpty_output_of_attaching_eq_refl
-    (M : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)
-    (g : SmoothRiemannianMetric (𝓡 3) M.Carrier)
-    {Q D N : OrientedThreeStage.{u}}
-    (X : SmoothCutCapTransition
-      (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) Q D N)
-    [IsEmpty Q.Carrier]
-    (h : ∀ b, X.attaching b = Diffeomorph.refl (𝓡 2) (Sphere 2) ∞)
-    (hout : (SphericalTubeSystem.ofSmoothCutCapTransition X)
-      |>.outwardNormalFirstIsStandardSphereOrientation)
-    (hctrl : ∀ q : ConnectedComponents D.Carrier,
-      DifferentialGeometry.Topology.isPoincareStandard
-        (D.toClosedOrientedManifold.component q).Carrier) :
-    HasExtinctRetainedCoreHistory M g := by
-  obtain ⟨s, hs, G, hL, hmet⟩ :=
-    OrientedThreeStage.exists_incomingSlab_terminalLimitMetric_of_metric
-      (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) g 0
-  let E : RetainedCoreEvent
-      (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold) Q 0 s :=
-    RetainedCoreEvent.ofEmptyOutput X G hL.some (OrientedThreeStage.metricOfIsEmpty Q)
-  exact hasExtinctRetainedCoreHistory_of_extinctionEvent M g hs inferInstance E hmet
-    (X.boundaryFrameReversing_of_attaching_eq_refl h hout) hctrl
 
 theorem hasControlledExtinctionWithin_mono
     {M : DifferentialGeometry.Topology.ClosedOrientedManifold.{u} 3}
@@ -159,72 +135,6 @@ theorem OrientedThreeStage.ClosedSlab.not_singularEndpoint {P : OrientedThreeSta
     ¬ (G.restrictIncoming le_rfl G.lt le_rfl).SingularEndpoint :=
   fun h => OrientedThreeStage.IncomingSlab.terminalRegularRegion_ne_univ_of_singularEndpoint _
     h (G.terminalRegularRegion_eq_univ P)
-
-attribute [local instance] Topology.ThreeManifold.Surgery.threeBallChartedSpace Topology.ThreeManifold.Surgery.threeBall_isManifold
-
-private abbrev standardNeckFrameEquiv
-    (hi : Function.Bijective (mfderiv (𝓡∂ 3) ThreeModel
-      (Subtype.val : Topology.Manifold.ThreeBall → ThreeSpace) 0))
-    (hj : Function.Bijective (mfderiv (𝓡∂ 3) ThreeModel
-      (standardNeckCapping.cap standardNeckBoundaryFalse) 0)) :
-    EuclideanSpace ℝ (Fin 3) ≃ₗ[ℝ]
-      TangentSpace ThreeModel (standardNeckCapping.cap standardNeckBoundaryFalse 0) :=
-  (LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) ThreeModel
-      (Subtype.val : Topology.Manifold.ThreeBall → ThreeSpace) 0).toLinearMap hi).symm.trans
-    (LinearEquiv.ofBijective (mfderiv (𝓡∂ 3) ThreeModel
-      (standardNeckCapping.cap standardNeckBoundaryFalse) 0).toLinearMap hj)
-
-private abbrev standardNeckAmbientDeriv :
-    TangentSpace (𝓡 3) (standardNeckCapFun false 0) →L[ℝ] EuclideanSpace ℝ (Fin 4) :=
-  mfderiv (𝓡 3) (𝓡 4) (fun y : Sphere 3 => (y : EuclideanSpace ℝ (Fin 4)))
-    (standardNeckCapFun false 0)
-
-private theorem standardNeckCapBoundaryFrame_not_pos
-    (hi : Function.Bijective (mfderiv (𝓡∂ 3) ThreeModel
-      (Subtype.val : Topology.Manifold.ThreeBall → ThreeSpace) 0))
-    (hj : Function.Bijective (mfderiv (𝓡∂ 3) ThreeModel
-      (standardNeckCapping.cap standardNeckBoundaryFalse) 0)) :
-    ¬ 0 < sphereOutwardDeterminant 3 (standardNeckCapFun false 0)
-      ((EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.map (standardNeckFrameEquiv hi hj)) := by
-  rw [sphereOutwardDeterminant_eq_basisDet_frame]
-  have hfun : (fun j : Fin 4 => Fin.cases (standardNeckCapFun false 0)
-        (fun k : Fin 3 => standardNeckAmbientDeriv
-          (((EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.map
-            (standardNeckFrameEquiv hi hj)) k)) j)
-      = (Fin.cons (EuclideanSpace.single (Fin.last 3) (1 : ℝ))
-          (Fin.cons (standardNeckAmbientDeriv
-              ((standardNeckFrameEquiv hi hj) (standardNeckCapChartVector 0)))
-            (Fin.cons (standardNeckAmbientDeriv
-                ((standardNeckFrameEquiv hi hj) (standardNeckCapChartVector 1)))
-              (Fin.cons (standardNeckAmbientDeriv
-                  ((standardNeckFrameEquiv hi hj) (standardNeckCapChartVector 2)))
-                ![])))) := by
-    funext j
-    induction j using Fin.cases with
-    | zero => simp only [Fin.cases_zero, Fin.cons_zero, standardNeckCapFun_false_zero_val]
-    | succ i =>
-      simp only [Fin.cases_succ, Fin.cons_succ]
-      induction i using Fin.cases with
-      | zero =>
-        simp only [Fin.cons_zero, OrthonormalBasis.coe_toBasis, Module.Basis.map_apply,
-          EuclideanSpace.basisFun_apply, standardNeckCapChartVector_eq_single]
-      | succ k =>
-        simp only [Fin.cons_succ]
-        induction k using Fin.cases with
-        | zero =>
-          simp only [Fin.cons_zero, OrthonormalBasis.coe_toBasis, Module.Basis.map_apply,
-            EuclideanSpace.basisFun_apply, standardNeckCapChartVector_eq_single,
-            Fin.succ_zero_eq_one]
-        | succ l =>
-          simp only [Fin.cons_succ]
-          induction l using Fin.cases with
-          | zero =>
-            simp only [Fin.cons_zero, OrthonormalBasis.coe_toBasis, Module.Basis.map_apply,
-              EuclideanSpace.basisFun_apply, standardNeckCapChartVector_eq_single,
-              Fin.succ_zero_eq_one, Fin.succ_one_eq_two]
-          | succ m => exact Fin.elim0 m
-  intro h
-  exact standardNeckCapDictionaryFrame_det_not_pos hi hj (hfun ▸ h)
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology
 
