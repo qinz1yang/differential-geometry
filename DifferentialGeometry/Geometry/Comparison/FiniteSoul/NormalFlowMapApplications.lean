@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowMap
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalParamBundle
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulBaseApplications
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulBaseSurface
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulTube
 
 @[expose] public section

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalParamBundle
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulBaseApplications
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulBaseSurface
 
 @[expose] public section
 
