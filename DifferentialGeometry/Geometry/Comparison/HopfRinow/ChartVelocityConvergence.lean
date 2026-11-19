@@ -243,8 +243,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [RiemannianBundle (fun (x : M) ↦ TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M] in
 private lemma chartGramQuad_eq_inner
-    (g : SmoothRiemannianMetric I M) (y : M) {z : E}
-    (_hz : z ∈ (extChartAt I y).target) (V : E) :
+    (g : SmoothRiemannianMetric I M) (y : M) {z : E} (V : E) :
     chartGramQuad (I := I) g y z V =
       g.inner ((extChartAt I y).symm z)
         ((trivializationAt E (TangentSpace I) y).symmL ℝ ((extChartAt I y).symm z) V)
@@ -265,7 +264,7 @@ private lemma chartGramQuad_pos
     (hz : z ∈ (extChartAt I y).target) {V : E} (hV : V ≠ 0) :
     0 < chartGramQuad (I := I) g y z V := by
   classical
-  rw [chartGramQuad_eq_inner (I := I) g y hz V]
+  rw [chartGramQuad_eq_inner (I := I) (z := z) g y V]
   set x : M := (extChartAt I y).symm z with hx_def
   have hx_source : x ∈ (chartAt H y).source := by
     rw [hx_def, ← extChartAt_source_eq_chartAt_source (I := I)]
@@ -440,8 +439,6 @@ theorem chartVelocity_bound_near_limit
   have hraw := raw_mfderiv_eq_symmL_fderiv_at (I := I) (γ := γ) (α := y)
     (s := s) hγ_s hγ_source
   rw [hVeq] at hraw
-  have hu_target : chartCurve (I := I) y γ s ∈ (extChartAt I y).target :=
-    interior_subset (hS_sub hu_memS)
   have hinv : (extChartAt I y).symm (chartCurve (I := I) y γ s) = γ s := by
     rw [chartCurve_def]
     exact (extChartAt I y).left_inv (by
@@ -449,7 +446,7 @@ theorem chartVelocity_bound_near_limit
   have hspeed_eq :
       chartGramQuad (I := I) g y (chartCurve (I := I) y γ s) V =
         (g.inner (γ s)) (mfderiv 𝓘(ℝ, ℝ) I γ s 1) (mfderiv 𝓘(ℝ, ℝ) I γ s 1) := by
-    rw [chartGramQuad_eq_inner (I := I) g y hu_target V, hinv]
+    rw [chartGramQuad_eq_inner (I := I) (z := chartCurve (I := I) y γ s) g y V, hinv]
     rw [← hraw]
     rfl
   have hQ_le : chartGramQuad (I := I) g y (chartCurve (I := I) y γ s) V ≤ c ^ 2 := by

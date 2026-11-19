@@ -377,7 +377,7 @@ private lemma section_omega_eIdx_apply_eq_sum_gram_components
 private lemma sum_prod_gram_sq_le_uniform_const
     {r : ℕ} {n : ℕ}
     (G : Fin n → Fin n → ℝ)
-    {C : ℝ} (_hC : 0 ≤ C)
+    {C : ℝ}
     (hG : ∀ i j : Fin n, |G i j| ≤ C)
     (Idx : Fin r → Fin n) :
     ∑ Idx' : Fin r → Fin n,
@@ -499,7 +499,7 @@ theorem fiberNormSqSummand_chartAlpha_le_raw_components_sq
     sum_prod_gram_sq_le_uniform_const
       (n := n) (r := r)
       (G := fun i j : Fin n => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b i j)
-      hCG_nonneg (fun i j => hCG_bound hb i j) Idx
+      (fun i j => hCG_bound hb i j) Idx
   have h_sum_Jdx_nn :
       0 ≤ ∑ Idx' : Fin r → Fin n,
         (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx' Jdx b) ^ 2 :=

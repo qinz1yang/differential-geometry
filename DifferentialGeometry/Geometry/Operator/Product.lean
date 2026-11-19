@@ -165,8 +165,6 @@ theorem Operator.hessFun_prod
     (I := J) h k.contMDiff
   let X := Curvature.smoothExtensionTangent (I := I) x.1 uM
   let Y := Curvature.smoothExtensionTangent (I := J) x.2 uN
-  have hX := Curvature.smoothExtensionTangent_contMDiff (I := I) x.1 uM
-  have hY := Curvature.smoothExtensionTangent_contMDiff (I := J) x.2 uN
   have hXx : X x.1 = uM := Curvature.smoothExtensionTangent_eq x.1 uM
   have hYx : Y x.2 = uN := Curvature.smoothExtensionTangent_eq x.2 uN
   have hu : u = productLift (I := I) (J := J) X Y x := by
@@ -192,7 +190,7 @@ theorem Operator.hessFun_prod
       Connection.leviCivita_prod (I := I) (J := J) g h
       X (fun p => Operator.gradFun (I := I) g f p)
       Y (fun p => Operator.gradFun (I := J) h k p)
-      hX hgradM hY hgradN x
+      hgradM hgradN x
   have hfstConn : mfderiv (I.prod J) I Prod.fst x
       (productLift (I := I) (J := J) A B x) = A x.1 := by
     rw [productLift_apply, mfderiv_fst]

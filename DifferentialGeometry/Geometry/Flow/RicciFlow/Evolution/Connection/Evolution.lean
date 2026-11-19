@@ -95,7 +95,7 @@ private theorem christoffelEvolution_of_inverseMetricDerivative
     DifferentialGeometry.Geometry.Connection.hasDerivAt_christoffelSymbol_of_inverseMetric_and_connectionDifference_variation
       (I := I) (M := M)
       (cov := fun s => S.family.connection s)
-      (frame := frame) (u := u) hframe hx i j k
+      (frame := frame) (u := u) (x := x) hframe i j k
       (J := D.carrier) (t := (t : Real))
       (gInv := gInv)
       (B := fun s y a b l =>

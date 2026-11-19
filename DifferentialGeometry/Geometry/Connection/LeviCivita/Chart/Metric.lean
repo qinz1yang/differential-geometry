@@ -375,7 +375,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 private lemma fderiv_chartGramOnE_apply_eq_partialDeriv_sum
     (g : SmoothRiemannianMetric I M) (α : M)
     (i j : Fin (Module.finrank ℝ E))
-    {y₀ : E} (_hy₀ : y₀ ∈ interior (extChartAt I α).target) (w : E) :
+    {y₀ : E} (w : E) :
     fderiv ℝ (chartGramOnE (I := I) g α i j) y₀ w =
       ∑ k : Fin (Module.finrank ℝ E),
         ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr w) k *
@@ -504,7 +504,7 @@ private lemma mfderiv_g_inner_chart_expand
             (extChartAt I α x) (trivToE (I := I) α x v))) j :=
     chartReprComp_fderiv_apply (I := I) α Z hx hZ j (trivToE (I := I) α x v)
   rw [hreprY, hreprZ, hfderivY, hfderivZ]
-  rw [fderiv_chartGramOnE_apply_eq_partialDeriv_sum (I := I) g α i j hx_int
+  rw [fderiv_chartGramOnE_apply_eq_partialDeriv_sum (I := I) (y₀ := extChartAt I α x) g α i j
     (trivToE (I := I) α x v)]
   rw [show (∑ k : Fin (Module.finrank ℝ E),
       ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (trivToE (I := I) α x v)) k *

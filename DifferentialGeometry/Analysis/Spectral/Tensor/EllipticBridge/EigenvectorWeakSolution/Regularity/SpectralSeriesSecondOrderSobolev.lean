@@ -288,7 +288,7 @@ variable (g : SmoothRiemannianMetric I M) (r s : ℕ) (k : ℕ)
 
 omit [CompleteSpace E] in
 private lemma summand_wtwokTwoNorm_le
-    {C : ℝ} (_hC_nn : 0 ≤ C)
+    {C : ℝ}
     (hC_bound : ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
       wtwokTwoNorm (I := I) (M := M) g k
           (eigenvectorSmooth (I := I) (M := M) g r s i)
@@ -328,7 +328,7 @@ private lemma summand_wtwokTwoNorm_le
 
 omit [CompleteSpace E] in
 private lemma smoothEigenvectorPartialSum_wtwokTwoNorm_le_sum
-    {C : ℝ} (hC_nn : 0 ≤ C)
+    {C : ℝ}
     (hC_bound : ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
       wtwokTwoNorm (I := I) (M := M) g k
           (eigenvectorSmooth (I := I) (M := M) g r s i)
@@ -365,7 +365,7 @@ private lemma smoothEigenvectorPartialSum_wtwokTwoNorm_le_sum
       rw [Finset.sum_insert hj]
       have h_sumand_bd :=
         summand_wtwokTwoNorm_le (I := I) (M := M) g r s k
-          hC_nn hC_bound c j
+          hC_bound c j
       exact add_le_add h_sumand_bd ih
 
 end TensorHsSmoothRepresentative
@@ -391,7 +391,7 @@ theorem tensorHsSmoothRepr_wtwokTwoNorm_le_uniform
   unfold tensorHsSmoothRepr
   refine le_trans
     (TensorHsSmoothRepresentative.smoothEigenvectorPartialSum_wtwokTwoNorm_le_sum
-      (I := I) (M := M) g r s k hC_nn hC_bound hT_fs.toFinset T.coeff)
+      (I := I) (M := M) g r s k hC_bound hT_fs.toFinset T.coeff)
     ?_
   have h_eigval_inv_one_le :
       ∀ i : TensorEigenIdx (I := I) (M := M) g r s, (1 : ℝ) ≤ (i.fst.val)⁻¹ :=

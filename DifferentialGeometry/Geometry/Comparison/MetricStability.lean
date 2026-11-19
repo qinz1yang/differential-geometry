@@ -133,7 +133,6 @@ private theorem pullback_riemannOp_norm_le
     (F : PartialDiffeomorph I I N M (∞ : WithTop ℕ∞))
     (U : TopologicalSpace.Opens N) (hU : (U : Set N) ⊆ F.source) (y : U)
     {Λ Λ' Λ'' K : ℝ}
-    (_hK : 0 ≤ K)
     [T2Space U] [IsManifold I 1 U] [BoundarylessManifold I N]
     (hEq : MetricUniformEquivalentOn (I := I) (M := U) ({y} : Set U)
       (h.restrictOpen (I := I) U)
@@ -246,7 +245,7 @@ theorem rmNormSq_le_of_metricComparison
     exact add_nonneg hC (Real.sqrt_nonneg _)
   have hbound := rmNormSq_le_of_riemannOp_norm_le (I := I) (M := U)
     (PartialDiffeomorph.pullbackMetricOn F U hU g) y hC0
-    (pullback_riemannOp_norm_le (I := I) (M := M) (N := N) g h F U hU y hK
+    (pullback_riemannOp_norm_le (I := I) (M := M) (N := N) g h F U hU y
       hEq hJ1 hJ2 hmodel)
   refine hbound.trans ?_
   have hbase : (0 : ℝ) ≤ (Module.finrank ℝ E : ℝ) ^ 2 * (10 + 2 * K) := by positivity

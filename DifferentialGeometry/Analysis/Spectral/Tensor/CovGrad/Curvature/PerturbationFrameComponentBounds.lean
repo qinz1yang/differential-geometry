@@ -127,7 +127,6 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [Boundary
     [T2Space M] [SigmaCompactSpace M] in
 private theorem riemannianFiberNormSq_le_of_componentSlice_sq_sum_le
     (g₀ : SmoothRiemannianMetric I M) (x : M) (S : TensorRSSpace 2 2 I x) (C : ℝ)
-    (_hC : 0 ≤ C)
     (hslice : ∀ (e : Fin (Module.finrank ℝ E) → TangentSpace I x)
       (_horth : ∀ a b : Fin (Module.finrank ℝ E),
         g₀.inner x (e a) (e b) = if a = b then (1 : ℝ) else 0)
@@ -482,7 +481,7 @@ theorem exists_riemannBiContrFib_perturbed_riemannianFiberNormSq_le_of_jetEnvelo
   intro g₁ P δ hδ_le hδ htie x henv
   have hred := riemannianFiberNormSq_le_of_componentSlice_sq_sum_le (I := I) (M := M) g₀ x
     (show TensorRSSpace 2 2 I x from TensorRSSpace.ofCLM (riemannBiContrFib (I := I) g₁ x)) C
-    hC_nn (fun e horth K => hC g₁ P hδ_le hδ htie x henv e horth K)
+    (fun e horth K => hC g₁ P hδ_le hδ htie x henv e horth K)
   refine le_trans hred (le_of_eq ?_)
   rw [mul_pow]
 
@@ -747,7 +746,7 @@ theorem exists_ricciOrderZeroCurvCoeffFib_perturbed_riemannianFiberNormSq_le_of_
   intro g₁ P δ hδ_le hδ htie x henv
   have hred := riemannianFiberNormSq_le_of_componentSlice_sq_sum_le (I := I) (M := M) g₀ x
     (show TensorRSSpace 2 2 I x from TensorRSSpace.ofCLM (ricciOrderZeroCurvCoeffFib (I := I) g₁ x))
-    C hC_nn (fun e horth K => hC g₁ P hδ_le hδ htie x henv e horth K)
+    C (fun e horth K => hC g₁ P hδ_le hδ htie x henv e horth K)
   refine le_trans hred (le_of_eq ?_)
   rw [mul_pow]
 

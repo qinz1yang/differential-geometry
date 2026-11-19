@@ -2115,9 +2115,8 @@ private theorem deTurckRHSCovariantTermDifference_covariantJet_coeffC0_jetL2_cru
 
 omit [BoundarylessManifold I M] in
 private theorem deTurckSmoothRemainderDiff_connLapResidual_topCoeff_crude_ballUniform
-    (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
-    (_ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (_hR : 0 ≤ R)
-    {ΛC Γ : ℝ} (_hΛC_nn : 0 ≤ ΛC) (_hΓ_nn : 0 ≤ Γ)
+    (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ) {R : ℝ}
+    {ΛC Γ : ℝ}
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ Λw Γw : ℝ, 0 ≤ Λw ∧ 0 ≤ Γw ∧
       ∀ (T T' : SmoothCcTensor g₀ 0 2)
@@ -2272,7 +2271,7 @@ private theorem deTurckSmoothRemainderDiff_intrinsicPalatini_coeffC0_jetL2_crude
     deTurckRHSCovariantTermDifference_covariantJet_coeffC0_jetL2_crude_ballUniform (I := I) g₀ g_bg a ha_super hR hδ₀
   obtain ⟨Λw, Γw, hΛw_nn, hΓw_nn, hresid⟩ :=
     deTurckSmoothRemainderDiff_connLapResidual_topCoeff_crude_ballUniform
-      (I := I) g₀ g_bg a ha_super hR hΛC_nn hΓ_nn hδ₀
+      (I := I) (R := R) (ΛC := ΛC) (Γ := Γ) g₀ g_bg a hδ₀
   refine ⟨max ΛC Λw, max Γ Γw, le_trans hΛC_nn (le_max_left _ _),
     le_trans hΓ_nn (le_max_left _ _), ?_⟩
   intro T T' δ hδ_le hδ δ' hδ'_le hδ' hTball hT'ball

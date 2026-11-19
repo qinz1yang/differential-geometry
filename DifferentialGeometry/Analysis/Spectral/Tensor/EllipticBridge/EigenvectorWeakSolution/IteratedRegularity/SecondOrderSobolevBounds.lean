@@ -82,7 +82,7 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 private lemma sqrt_geometricEnergy_le
     {n : ℕ} {A B K_f : ℝ} {a : Fin n → ℝ} {a_u a_f : ℝ}
-    (hA : 0 ≤ A) (hB : 0 ≤ B) (_hK_f : 0 ≤ K_f)
+    (hA : 0 ≤ A) (hB : 0 ≤ B)
     (ha_nn : ∀ l, 0 ≤ a l) (ha_le : ∀ l, a l ≤ A)
     (ha_u_nn : 0 ≤ a_u) (ha_u_le : a_u ≤ A)
     (ha_f_nn : 0 ≤ a_f) (ha_f_le : a_f ≤ K_f * B) :
@@ -118,7 +118,7 @@ private lemma sqrt_geometricEnergy_le
     have h_step2 : (n : ℝ) * A ^ 2 + A ^ 2 + K_f ^ 2 * B ^ 2 ≤
         ((n : ℝ) + 1 + K_f ^ 2) * (A + B) ^ 2 := by
       have hn_nn : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n
-      nlinarith [h_AB_sq, h_BB_sq, hn_nn, sq_nonneg K_f, _hK_f]
+      nlinarith [h_AB_sq, h_BB_sq, hn_nn, sq_nonneg K_f]
     linarith
   calc Real.sqrt ((∑ l : Fin n, (a l) ^ 2) + a_u ^ 2 + a_f ^ 2)
       ≤ Real.sqrt (((n : ℝ) + 1 + K_f ^ 2) * (A + B) ^ 2) :=
@@ -705,7 +705,7 @@ lemma eigenvectorChartIteratedPartial_wkpNorm_two_two_le_shared
             ((volume : Measure EuclN).restrict (closure Ω'))).toReal ^ 2)
       ≤ C₂ * (A + B) := by
     rw [hC₂_def]
-    exact sqrt_geometricEnergy_le hA_nn hB_nn hc_d_nn
+    exact sqrt_geometricEnergy_le hA_nn hB_nn
       (fun l => ENNReal.toReal_nonneg) h_wp_toReal_le
       ENNReal.toReal_nonneg h_uChart_toReal_le
       ENNReal.toReal_nonneg h_fchart_toReal_le

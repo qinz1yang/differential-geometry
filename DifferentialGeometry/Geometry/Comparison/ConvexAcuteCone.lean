@@ -318,7 +318,7 @@ private theorem angle_lower_bound {rho sp th r c : ℝ} (hr : 0 < r) (hc : 0 < c
     field_simp
   linarith
 
-private theorem time_upper_bound {t ε r c rho : ℝ} (_hr : 0 < r) (hc : 0 < c) (ht : t ≤ ε)
+private theorem time_upper_bound {t ε r c rho : ℝ} (hc : 0 < c) (ht : t ≤ ε)
     (hε : ε ≤ r * c / 4) (hrho : r / 2 ≤ rho) : t ≤ 2 * rho * (c / 4) := by
   nlinarith
 
@@ -739,7 +739,7 @@ private theorem exists_mem_of_acute_unit
           (by rw [hyreach, riemannian_toReal_eq_dist (I := I), dist_comm, hdisty])
         rw [hyreach, riemannian_toReal_eq_dist (I := I)] at hh
         have hbound : t ≤ 2 * ρ * (c / 4) :=
-          time_upper_bound hr0 hcpos ht.2 (min_le_left _ _) hs2.le
+          time_upper_bound (r := r) hcpos ht.2 (min_le_left _ _) hs2.le
         have hd : dist y (intrinsicGeodesic (I := I) g hEnorm (cur s) u t) ≤ ρ :=
           dist_le_of_hinge dist_nonneg hρpos ht0 hangle hbound hh
         rw [Metric.mem_ball, dist_comm]

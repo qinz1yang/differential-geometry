@@ -1675,9 +1675,8 @@ private lemma lieCorrectionZero_committed_value (hδ_lt : δ < 1)
   rw [hW1, hW2]
 omit [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
-private lemma lieCorrectionZero_phi0b_value_split (_hδ_lt : δ < 1)
+private lemma lieCorrectionZero_phi0b_value_split
     (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-    (_hδ'_lt : δ' < 1)
     (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
     (g_bg : SmoothRiemannianMetric I M) (s : ℝ) (x : M)
     (i j : Fin (Module.finrank ℝ E)) :
@@ -3036,7 +3035,7 @@ theorem lie0_order0_eq (hδ_lt : δ < 1)
       i j)
   have hnormal_raw := hnormal.trans hright.symm
   have hleft_raw := hleft.trans hnormal_raw
-  have hfinal := (lieCorrectionZero_phi0b_value_split (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ'
+  have hfinal := (lieCorrectionZero_phi0b_value_split (I := I) g₀ T T' hδ hδ'
     g_bg s x i j).trans hleft_raw
   exact hfinal
 

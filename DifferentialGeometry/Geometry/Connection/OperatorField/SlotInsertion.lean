@@ -191,7 +191,6 @@ private theorem core_slotInsert_curry_reading_of_connection
     (g : SmoothRiemannianMetric I M)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     [ContMDiffCovariantDerivative cov ∞] (s : ℕ)
-    [_hN : NeZero (Module.finrank ℝ E)]
     (Λ : ContMDiffSection I (E →L[ℝ] E) ∞ (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x))
     (x : M) (v : TangentSpace I x) (D : Tensor0SSpace (s + 1) I x) (v0 : TangentSpace I x) :
     (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x
@@ -272,7 +271,8 @@ private theorem core_slotInsert_curry_reading_of_connection
       tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x (w x) from rfl]
   rw [← add_assoc, add_sub_cancel_right, add_sub_cancel_left]
 
-omit [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
+    [SigmaCompactSpace M] in
 theorem tensorRSCovariantDerivative_endoSlotZeroSection
     (g : SmoothRiemannianMetric I M)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))

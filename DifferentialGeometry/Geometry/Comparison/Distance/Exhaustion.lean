@@ -38,7 +38,7 @@ private theorem distanceExhaustionProfile_eq_self {s : Real} (hs : 2 ≤ s) :
   change smoothTransitionProfile s = s
   exact smoothTransitionProfile_eq_self hs
 
-private theorem distanceExhaustionProfile_nonneg {s : Real} (_hs : 0 ≤ s) :
+private theorem distanceExhaustionProfile_nonneg {s : Real} :
     0 ≤ distanceExhaustionProfile s := by
   change 0 ≤ smoothTransitionProfile s
   exact smoothTransitionProfile_nonneg s
@@ -382,7 +382,7 @@ theorem exists_proper_distance_exhaustion
     le_max_left _ _, ?_⟩
   · intro x
     exact le_add_of_nonneg_right
-      (distanceExhaustionProfile_nonneg dist_nonneg)
+      distanceExhaustionProfile_nonneg
   · intro x
     by_cases hx : x = O
     · subst x
@@ -587,7 +587,7 @@ theorem exists_proper_distance_exhaustion_with_hessian_bound
     le_max_left _ _, ?_⟩
   · intro x
     exact le_add_of_nonneg_right
-      (distanceExhaustionProfile_nonneg dist_nonneg)
+      distanceExhaustionProfile_nonneg
   · intro x
     by_cases hx : x = O
     · subst x

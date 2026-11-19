@@ -27,7 +27,7 @@ theorem hasDerivAt_christoffelSymbol_of_inverseMetric_and_connectionDifference_v
     {cov : Real → CovariantDerivative I E (TangentSpace I)}
     {frame : Idx → (x : M) → TangentSpace I x}
     {u : Set M} (hframe : IsLocalFrameOn I E 1 frame u)
-    {x : M} (_hx : x ∈ u) (i j k : Idx)
+    {x : M} (i j k : Idx)
     {J : Set Real} {t : Real}
     {gInv : Real → M → Idx → Idx → Real}
     {B : Real → M → Idx → Idx → Idx → Real}

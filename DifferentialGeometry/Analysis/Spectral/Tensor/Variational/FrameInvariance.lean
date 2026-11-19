@@ -60,7 +60,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 private lemma trace_invariance_under_change_of_basis
     {n : ℕ} (T : Matrix (Fin n) (Fin n) ℝ) (hT : IsUnit T)
-    (G : Matrix (Fin n) (Fin n) ℝ) (_hG : IsUnit G)
+    (G : Matrix (Fin n) (Fin n) ℝ)
     (B : Matrix (Fin n) (Fin n) ℝ) :
     let G' := Tᵀ * G * T
     let B' := Tᵀ * B * T

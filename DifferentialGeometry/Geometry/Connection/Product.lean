@@ -132,9 +132,7 @@ theorem leviCivita_productVectorField
 theorem leviCivita_prod
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     (X Z : (x : M) → TangentSpace I x) (Y W : (x : N) → TangentSpace J x)
-    (_hX : ContMDiff I (I.prod (modelWithCornersSelf ℝ E)) ∞ (T% X))
     (hZ : ContMDiff I (I.prod (modelWithCornersSelf ℝ E)) ∞ (T% Z))
-    (_hY : ContMDiff J (J.prod (modelWithCornersSelf ℝ F)) ∞ (T% Y))
     (hW : ContMDiff J (J.prod (modelWithCornersSelf ℝ F)) ∞ (T% W))
     (x : M × N) :
     (leviCivitaConnection (I := I.prod J) (g.prod h)).toFun

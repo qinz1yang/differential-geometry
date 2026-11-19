@@ -168,7 +168,7 @@ omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Bound
 private theorem fderiv_chartRepr_jointContinuousOn
     (g₀ : SmoothRiemannianMetric I M) (r s : ℕ)
     (F : ℝ → SmoothCcTensor g₀ r s)
-    (S : Set ℝ) (_hS : IsOpen S) (α : M) {U : Set E} (hU : IsOpen U)
+    (S : Set ℝ) (α : M) {U : Set E} (hU : IsOpen U)
     (hUtgt : U ⊆ (extChartAt I α).target)
     (hF : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
       (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel r s ℝ E)
@@ -257,7 +257,7 @@ private theorem hasFDerivAt_chartRepr_pathIntegral
   have hfderiv_cont : ContinuousOn
       (fun q : ℝ × E => F' q.2 q.1)
       (S ×ˢ interior ((extChartAt I α).target : Set E)) := by
-    have := fderiv_chartRepr_jointContinuousOn (I := I) g₀ r s Φ S hS α
+    have := fderiv_chartRepr_jointContinuousOn (I := I) g₀ r s Φ S α
       (U := interior ((extChartAt I α).target : Set E)) hInt_open hInt_sub hjoint
     exact this
   have hfderiv_cont_swap : ContinuousOn
@@ -392,7 +392,7 @@ private theorem fderiv_chartRepr_pathIntegral_apply_data
       volume 0 1 := by
   have hhas := hasFDerivAt_chartRepr_pathIntegral (I := I) g₀ r s Φ S hS hSI hjoint α hy₀
   have hcont := by
-    have hjc := fderiv_chartRepr_jointContinuousOn (I := I) g₀ r s Φ S hS α
+    have hjc := fderiv_chartRepr_jointContinuousOn (I := I) g₀ r s Φ S α
       (U := interior ((extChartAt I α).target : Set E)) isOpen_interior interior_subset hjoint
     have hmaps : Set.MapsTo (fun t : ℝ => (t, y₀)) (Set.uIcc (0:ℝ) 1)
         (S ×ˢ interior ((extChartAt I α).target : Set E)) := fun t ht => ⟨hSI ht, hy₀⟩

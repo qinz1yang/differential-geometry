@@ -1756,7 +1756,6 @@ private theorem flatTensorExtension_eval_eventually_eq
     {s : ℕ} (A : Tensor0SSpace s I p)
     (χ : SmoothBumpFunction I p)
     (W : Idx → ContMDiffSection I E ∞ (TangentSpace I : M → Type _))
-    (_hsupport : tsupport (χ : M → ℝ) ⊆ radialTransportSectionDomain (I := I) g p)
     (hW : ∀ i y, W i y = χ y • radialTransportSection (I := I) g p (basis i) y)
     (J : Fin s → Idx) :
     (fun y => flatTensorExtension (I := I) (M := M) g p basis A W y
@@ -1819,7 +1818,6 @@ private theorem flatTensorExtension_nabla_center_zero
     {s : ℕ} (A : Tensor0SSpace s I p)
     (χ : SmoothBumpFunction I p)
     (W : Idx → ContMDiffSection I E ∞ (TangentSpace I : M → Type _))
-    (hsupport : tsupport (χ : M → ℝ) ⊆ radialTransportSectionDomain (I := I) g p)
     (hW : ∀ i y, W i y = χ y • radialTransportSection (I := I) g p (basis i) y)
     (d : CanonicalSpatialDerivs0S (I := I) (M := M) (leviCivitaConnection (I := I) g)
       (flatTensorExtension (I := I) (M := M) g p basis A W)) :
@@ -1845,7 +1843,7 @@ private theorem flatTensorExtension_nabla_center_zero
     | succ a => simp [V, hWp]
   have hfirst := d.first.eval_smooth_slots (I := I) X V p
   have hscalar := flatTensorExtension_eval_eventually_eq (I := I) (M := M)
-    g p basis horth A χ W hsupport hW (fun a : Fin s => idx a.succ)
+    g p basis horth A χ W hW (fun a : Fin s => idx a.succ)
   have hderiv : mvfderiv (I := I)
       (fun y : M => flatTensorExtension (I := I) (M := M) g p basis A W y
         (fun a : Fin s => V a y)) p (X p) = 0 := by
@@ -1885,7 +1883,6 @@ private theorem flatTensorExtension_nabla2_diagonal_center_zero
     {s : ℕ} (η₀ : Tensor0SSpace s I p)
     (χ : SmoothBumpFunction I p)
     (W : Idx → ContMDiffSection I E ∞ (TangentSpace I : M → Type _))
-    (hsupport : tsupport (χ : M → ℝ) ⊆ radialTransportSectionDomain (I := I) g p)
     (hW : ∀ i y, W i y = χ y • radialTransportSection (I := I) g p (basis i) y)
     (d : CanonicalSpatialDerivs0S (I := I) (M := M) (leviCivitaConnection (I := I) g)
       (flatTensorExtension (I := I) (M := M) g p basis η₀ W))
@@ -1939,7 +1936,7 @@ private theorem flatTensorExtension_nabla2_diagonal_center_zero
     exact hmain
   have hnabla : d.nablaA p = 0 :=
     flatTensorExtension_nabla_center_zero
-      (I := I) g p basis horth η₀ χ W hsupport hW d
+      (I := I) g p basis horth η₀ χ W hW d
   let q : Fin s → M → ℝ := fun j y =>
     A y (fun b => (Function.update V j (D j)) b y)
   have hqsm : ∀ j : Fin s, ContMDiff I 𝓘(ℝ, ℝ) ∞ (q j) := by
@@ -1975,7 +1972,7 @@ private theorem flatTensorExtension_nabla2_diagonal_center_zero
   let f : M → ℝ := fun y => A y (fun j => V j y)
   have hfconst : f =ᶠ[𝓝 p] fun _ => η₀ (fun j => basis (J j)) := by
     simpa [f, A, V] using flatTensorExtension_eval_eventually_eq
-      (I := I) (M := M) g p basis horth η₀ χ W hsupport hW J
+      (I := I) (M := M) g p basis horth η₀ χ W hW J
   have hEqSet : {y : M | f y = η₀ (fun j => basis (J j))} ∈ 𝓝 p := by
     change ∀ᶠ y in 𝓝 p, f y = η₀ (fun j => basis (J j))
     exact hfconst
@@ -2064,7 +2061,6 @@ private theorem flatTensorExtension_metricTrace_center_zero
     {s : ℕ} (η₀ : Tensor0SSpace s I p)
     (χ : SmoothBumpFunction I p)
     (W : Idx → ContMDiffSection I E ∞ (TangentSpace I : M → Type _))
-    (hsupport : tsupport (χ : M → ℝ) ⊆ radialTransportSectionDomain (I := I) g p)
     (hW : ∀ i y, W i y = χ y • radialTransportSection (I := I) g p (basis i) y)
     (d : CanonicalSpatialDerivs0S (I := I) (M := M) (leviCivitaConnection (I := I) g)
       (flatTensorExtension (I := I) (M := M) g p basis η₀ W)) :
@@ -2082,7 +2078,7 @@ private theorem flatTensorExtension_metricTrace_center_zero
   rw [Finset.sum_eq_single i]
   · rw [identityInvMetric_apply_self, one_mul]
     exact flatTensorExtension_nabla2_diagonal_center_zero
-      (I := I) g p basis horth η₀ χ W hsupport hW d i J
+      (I := I) g p basis horth η₀ χ W hW d i J
   · intro j _ hji
     rw [identityInvMetric, diagonalInvMetric_eq_zero_of_ne hji.symm, zero_mul]
   · intro hi
@@ -2348,7 +2344,7 @@ private theorem exists_tensorField_flat_at_succ
   refine ⟨η, d, ?_, ?_, ?_, ?_, ?_⟩
   · exact flatTensorExtension_hasCompactSupport (I := I) g x₀ basis A χ W hW
   · exact flatTensorExtension_initial (I := I) (M := M) g x₀ basis horth A W hWp
-  · exact flatTensorExtension_nabla_center_zero (I := I) g x₀ basis horth A χ W hsupport hW d
+  · exact flatTensorExtension_nabla_center_zero (I := I) g x₀ basis horth A χ W hW d
   · intro Idx _ _ basis' gInv hinv'
     ext tail
     rw [metricTrace0S2TensorInBasis_apply]
@@ -2357,7 +2353,7 @@ private theorem exists_tensorField_flat_at_succ
     rw [← metricTrace0S2TensorInBasis_apply]
     exact congrArg (fun T => T tail)
       (flatTensorExtension_metricTrace_center_zero
-        (I := I) g x₀ basis horth A χ W hsupport hW d)
+        (I := I) g x₀ basis horth A χ W hW d)
   · exact flatTensorExtension_inner_self_le (I := I) (M := M) g x₀ basis horth A χ W hsupport hW
 
 omit [CompleteSpace E] [IsManifold I 3 M] [SigmaCompactSpace M]

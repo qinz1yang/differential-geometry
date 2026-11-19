@@ -6382,7 +6382,7 @@ private lemma coeffAction_orderZero_oneMinusConnLapIter_l2_le
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R₀ : ℝ} (hR₀ : 0 ≤ R₀)
     (Kc : ℕ → ℝ) (hKc_nn : ∀ i, 0 ≤ Kc i)
-    (εa : ℝ) (hεa_nn : 0 ≤ εa) (Λa : ℝ) (_hΛa_nn : 0 ≤ Λa) :
+    (εa : ℝ) (hεa_nn : 0 ≤ εa) (Λa : ℝ) :
     ∃ Kop : ℕ → ℝ, (∀ p, 0 ≤ Kop p) ∧
       ∀ (C₀ : SmoothCcTensor g₀ (2 + 0) 2) (T₀ : SmoothCcTensor g₀ 0 2) (B : ℝ),
         0 ≤ B →
@@ -6642,7 +6642,7 @@ private lemma exists_smoothCcToTensorHs_coeffAction_orderZero_opNorm_le_of_dataB
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R₀ : ℝ} (hR₀ : 0 ≤ R₀)
     (Kc : ℕ → ℝ) (hKc_nn : ∀ i, 0 ≤ Kc i)
-    (εa : ℝ) (hεa_nn : 0 ≤ εa) (Λa : ℝ) (hΛa_nn : 0 ≤ Λa) :
+    (εa : ℝ) (hεa_nn : 0 ≤ εa) (Λa : ℝ) :
     ∃ Cop : ℕ → ℝ, (∀ m, 0 ≤ Cop m) ∧
       ∀ (C₀ : SmoothCcTensor g₀ (2 + 0) 2) (T₀ : SmoothCcTensor g₀ 0 2) (B : ℝ),
         0 ≤ B →
@@ -6666,7 +6666,7 @@ private lemma exists_smoothCcToTensorHs_coeffAction_orderZero_opNorm_le_of_dataB
   classical
   obtain ⟨Kop, hKop_nn, hKop⟩ :=
     coeffAction_orderZero_oneMinusConnLapIter_l2_le (I := I) (M := M) g₀ a ha_super hR₀
-      Kc hKc_nn εa hεa_nn Λa hΛa_nn
+      Kc hKc_nn εa hεa_nn Λa
   refine ⟨fun m => Kop (m / 2), fun m => hKop_nn (m / 2),
     fun C₀ T₀ B hB_nn hball hdata hsup henv m => ?_⟩
   have hlad := hKop C₀ T₀ B hB_nn hball hdata hsup henv
@@ -6719,7 +6719,7 @@ private lemma exists_smoothCcToTensorHs_coeffAction_orderZero_opNorm_le_of_gFibr
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R₀ : ℝ} (hR₀ : 0 ≤ R₀)
     (Kc : ℕ → ℝ) (hKc_nn : ∀ i, 0 ≤ Kc i)
-    (εa : ℝ) (hεa_nn : 0 ≤ εa) (Λa : ℝ) (hΛa_nn : 0 ≤ Λa) :
+    (εa : ℝ) (hεa_nn : 0 ≤ εa) (Λa : ℝ) :
     ∃ Cop : ℕ → ℝ, (∀ m, 0 ≤ Cop m) ∧
       ∀ (C₀ : SmoothCcTensor g₀ (2 + 0) 2) (T₀ : SmoothCcTensor g₀ 0 2) (δ : ℝ),
         0 ≤ δ →
@@ -6746,7 +6746,7 @@ private lemma exists_smoothCcToTensorHs_coeffAction_orderZero_opNorm_le_of_gFibr
   obtain ⟨Cop, hCop_nn, hcore⟩ :=
     exists_smoothCcToTensorHs_coeffAction_orderZero_opNorm_le_of_dataBound (I := I) (M := M) g₀ a
       ha_super hR₀ Kc hKc_nn
-      εa hεa_nn Λa hΛa_nn
+      εa hεa_nn Λa
   refine ⟨Cop, hCop_nn, fun C₀ T₀ δ hδ_nn hball hTsymm hfibre hsup hjet m => ?_⟩
   rcases isEmpty_or_nonempty M with hM | hM
   · have hzero : ∀ (τ : ℝ) (X : SmoothCcTensor g₀ 0 2),
@@ -6786,7 +6786,7 @@ private theorem exists_smoothCcToTensorHs_coeffAction_orderZero_opNorm_le
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R₀ : ℝ} (hR₀ : 0 ≤ R₀)
     {δ : ℝ} (Kc : ℕ → ℝ) (hKc_nn : ∀ i, 0 ≤ Kc i)
-    (εa : ℝ) (hεa_nn : 0 ≤ εa) (Λa : ℝ) (hΛa_nn : 0 ≤ Λa) :
+    (εa : ℝ) (hεa_nn : 0 ≤ εa) (Λa : ℝ) :
     ∃ εB : ℝ, 0 ≤ εB ∧
       (0 ≤ δ → εB ≤ 2 * Real.sqrt (Module.finrank ℝ E) * εa * δ) ∧
     ∃ Cop : ℕ → ℝ, (∀ m, 0 ≤ Cop m) ∧
@@ -6814,7 +6814,7 @@ private theorem exists_smoothCcToTensorHs_coeffAction_orderZero_opNorm_le
   obtain ⟨Cop, hCop_nn, hcore⟩ :=
     exists_smoothCcToTensorHs_coeffAction_orderZero_opNorm_le_of_gFibreOpBound (I := I) (M := M) g₀ a
       ha_super hR₀
-      Kc hKc_nn εa hεa_nn Λa hΛa_nn
+      Kc hKc_nn εa hεa_nn Λa
   refine ⟨Real.sqrt (Module.finrank ℝ E) * εa * max δ 0,
     mul_nonneg (mul_nonneg (Real.sqrt_nonneg _) hεa_nn) (le_max_right _ _),
     fun hδ_nn => ?_, Cop, hCop_nn, fun C₀ T₀ hball hTsymm hfibre hsup hjet m => ?_⟩
@@ -6883,7 +6883,7 @@ theorem exists_deTurckSmoothRemainderDiff_eq_principalCometricTerm_add_smallThir
             ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + (k : ℝ) - 1) tame‖ ≤
               Ctame k * ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + (k : ℝ)) T₀‖) := by
   classical
-  obtain ⟨εC, hεC_nn, hεC_cap, hεC_cap', Kc, hKc_nn, εa, hεa_nn, hεa_cap, Λa, hΛa_nn,
+  obtain ⟨εC, hεC_nn, hεC_cap, hεC_cap', Kc, hKc_nn, εa, hεa_nn, hεa_cap, Λa, _,
     Ctame, hCtame_nn, htame⟩ :=
     exists_smoothCcToTensorHs_deTurckRemainderDiff_sub_principalCometricTerm_smallThirdTerm_tame_le
       (I := I) (M := M) g₀ g_bg a ha_super hR₀ hδ_le hδ_fibre
@@ -6892,7 +6892,7 @@ theorem exists_deTurckSmoothRemainderDiff_eq_principalCometricTerm_add_smallThir
       (I := I) (M := M) g₀ a ha_super hR₀ εC hεC_nn Kc hKc_nn
   obtain ⟨εB, hεB_nn, hεB_cap, CopB, hCopB_nn, hB'⟩ :=
     exists_smoothCcToTensorHs_coeffAction_orderZero_opNorm_le
-      (I := I) (M := M) g₀ a ha_super hR₀ (δ := δ) Kc hKc_nn εa hεa_nn Λa hΛa_nn
+      (I := I) (M := M) g₀ a ha_super hR₀ (δ := δ) Kc hKc_nn εa hεa_nn Λa
   refine ⟨deTurckTermFibreConst (Module.finrank ℝ E) * εC + εB,
     add_nonneg (mul_nonneg (de_turck_term_fibre_const_nonneg _) hεC_nn) hεB_nn,
     fun hδ_nn => ?_,

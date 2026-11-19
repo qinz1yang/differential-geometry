@@ -154,7 +154,6 @@ private lemma sum_sq_repr_le_inv_c
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma mkPiAlgebra_inner_eK_expand_repr
     (g : SmoothRiemannianMetric I M) (α : M) {b : M}
-    (_hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet)
     (r : ℕ) {n : ℕ}
     (e : Fin n → TangentSpace I b)
     (K : Fin r → Fin n)
@@ -244,7 +243,6 @@ omit [NeZero (Module.finrank ℝ E)] in
 private lemma fiberNormSqSummand_at_eg_le_chartAlpha_sum
     (g : SmoothRiemannianMetric I M) (r s : ℕ) {b : M}
     (α : M)
-    (hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet)
     (T : TensorRSSpace r s I b)
     {n : ℕ} (e : Fin n → TangentSpace I b)
     (A : Fin n → Fin (Module.finrank ℝ E) → ℝ)
@@ -266,7 +264,7 @@ private lemma fiberNormSqSummand_at_eg_le_chartAlpha_sum
                 DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b) I' J') := by
   classical
   have h_cov_expand :=
-    mkPiAlgebra_inner_eK_expand_repr (I := I) (M := M) g α hb_base r e K A hA
+    mkPiAlgebra_inner_eK_expand_repr (I := I) (M := M) g α r e K A hA
   have h_cov_expand_TSp :
       (tensor0SSpaceFiberContinuousLinearEquiv (I := I) r b).symm
         ((ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin r) ℝ).compContinuousLinearMap
@@ -493,7 +491,7 @@ theorem riemannianFiberNormSq_le_chartAlpha_summand_sum_on_pouTsupport
     intro K J
     have h_per :=
       fiberNormSqSummand_at_eg_le_chartAlpha_sum (I := I) (M := M)
-        g r s α hb_base (S.toSection b) e A hA_expand K J
+        g r s α (S.toSection b) e A hA_expand K J
     have h_prod_K_le :
         (∏ k : Fin r,
           ∑ l : Fin (Module.finrank ℝ E), A (K k) l ^ 2) ≤ ((1 : ℝ) / c) ^ r := by

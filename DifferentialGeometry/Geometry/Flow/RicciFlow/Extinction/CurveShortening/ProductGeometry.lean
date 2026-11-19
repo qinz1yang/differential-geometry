@@ -167,17 +167,12 @@ theorem coverVerticalUnit_smooth_parallel (g : SmoothRiemannianMetric I M)
       DifferentialGeometry.Geometry.Curvature.smoothExtensionTangent (I := 𝓘(ℝ, ℝ)) p.2 v.2
     let Z : (q : M) → TangentSpace I q := fun _ => 0
     let W : (q : ℝ) → TangentSpace 𝓘(ℝ, ℝ) q := fun _ => (lambda⁻¹ : ℝ)
-    have hX : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% X) :=
-      DifferentialGeometry.Geometry.Curvature.smoothExtensionTangent_contMDiff (I := I) p.1 v.1
-    have hY : ContMDiff 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) ∞ (T% Y) :=
-      DifferentialGeometry.Geometry.Curvature.smoothExtensionTangent_contMDiff (I := 𝓘(ℝ, ℝ))
-        p.2 v.2
     have hZ : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Z) :=
       contMDiff_zeroSection ℝ (TangentSpace I)
     have hW : ContMDiff 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) ∞ (T% W) :=
       (contMDiff_vectorSpace_iff_contDiff (𝕜 := ℝ)).mpr contDiff_const
     have hconn := DifferentialGeometry.Geometry.Connection.leviCivita_prod
-      (I := I) (J := 𝓘(ℝ, ℝ)) g hline X Z Y W hX hZ hY hW p
+      (I := I) (J := 𝓘(ℝ, ℝ)) g hline X Z Y W hZ hW p
     have hv : (X p.1, Y p.2) = v := by
       have hX' : X p.1 = v.1 :=
         DifferentialGeometry.Geometry.Curvature.smoothExtensionTangent_eq (I := I) p.1 v.1
