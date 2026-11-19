@@ -142,7 +142,7 @@ theorem IsInitialSpokeSegment.outerArc_isPLBall
     (hT : IsPLBall 1 T) (hE : IsPLBall 2 E)
     (_h : IsInitialSpokeSegment T E c w v) : IsPLBall 1 (T \ interior E) := by
   apply isPLBall_one_of_isArcBetween_of_isPolygonal _h.outerArc
-  exact (hT.isPolyhedron.sdiff_interior_of_isPLBall hE).isPolygonal_of_isArcBetween _h.outerArc
+  exact (hT.isPolyhedron.sdiff_interior_of_isPLBall_of_finrank (n := 1) (by simp) hE).isPolygonal_of_isArcBetween _h.outerArc
 
 theorem subset_inside_sector_of_inner_arc
     {H J A₁ A₂ β : Set Plane} {p q a b : Plane}

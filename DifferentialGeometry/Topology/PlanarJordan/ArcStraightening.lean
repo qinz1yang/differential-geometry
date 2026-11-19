@@ -192,7 +192,7 @@ theorem exists_homeomorph_polygonal_arc_of_polygonal_ends
       Subset.antisymm (fun _ hx => ⟨(hcover hx.1).resolve_right fun h => hx.2 (hCD' h), hx.2⟩)
         (fun _ hx => ⟨hTA hx.1, hx.2⟩)
     rw [heq]
-    exact hT.sdiff_interior_of_isPLBall hD'
+    exact hT.sdiff_interior_of_isPLBall_of_finrank (n := 1) (by simp) hD'
   obtain ⟨e, he, hfix, hdist⟩ := exists_homeomorph_polygonal_arc_of_finite_frontier_inter
     ⟨f, hf, hi, rfl, rfl, rfl⟩ hD'
     (fun hx => disjoint_left.mp hD'Z (interior_subset hx) (Or.inl rfl))

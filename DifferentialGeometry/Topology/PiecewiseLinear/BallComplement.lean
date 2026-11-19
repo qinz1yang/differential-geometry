@@ -42,11 +42,6 @@ theorem IsPolyhedron.sdiff_interior_of_isPLBall_of_finrank [FiniteDimensional �
   exact (hP.closure_sdiff hD.isPolyhedron).union
     (hP.inter (hD.isPLSphere_frontier_of_finrank hdim).isPolyhedron)
 
-theorem IsPolyhedron.sdiff_interior_of_isPLBall {n : ℕ}
-    {P D : Set (EuclideanSpace ℝ (Fin (n + 1)))} (hP : IsPolyhedron P)
-    (hD : IsPLBall (n + 1) D) : IsPolyhedron (P \ interior D) := by
-  simpa using IsPolyhedron.sdiff_interior_of_isPLBall_of_finrank (n := n) (by simp) hP hD
-
 theorem IsPolyhedron.sdiff_iUnion_interior_of_isPLBall_of_finrank [FiniteDimensional ℝ E]
     {n : ℕ} (hdim : Module.finrank ℝ E = n + 1) {ι : Type*} [Finite ι]
     {P : Set E} {D : ι → Set E} (hP : IsPolyhedron P)

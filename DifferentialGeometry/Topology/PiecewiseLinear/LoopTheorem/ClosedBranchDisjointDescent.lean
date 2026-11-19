@@ -162,7 +162,7 @@ theorem exists_descendingSurgery_of_adaptedCap [T2Space M]
     rw [hE'clean] at hmem
     exact hmem
   have hOpoly : IsPolyhedron (D.domain \ interior E') :=
-    D.isPLBall_domain.isPolyhedron.sdiff_interior_of_isPLBall hE'
+    D.isPLBall_domain.isPolyhedron.sdiff_interior_of_isPLBall_of_finrank (n := 1) (by simp) hE'
   have hOclosed : IsClosed (D.domain \ interior E') := hDclosed.sdiff isOpen_interior
   have hseam : E' ∩ (D.domain \ interior E') = frontier E' := by
     refine Subset.antisymm (fun x hx => hfrontE' x hx.1 hx.2.2) fun x hx => ?_

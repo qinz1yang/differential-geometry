@@ -54,7 +54,7 @@ theorem exists_polyhedral_sectors_of_isPiecewiseAffineOn
       A ∪ B = Δ' \ interior D ∧ MapsTo ρ A J ∧ MapsTo ρ B Jc ∧
       IsPiecewiseAffineOn ρ A ∧ IsPiecewiseAffineOn ρ B := by
   have hann : IsPolyhedron (Δ' \ interior D) :=
-    hΔ'.isPolyhedron.sdiff_interior_of_isPLBall hD
+    hΔ'.isPolyhedron.sdiff_interior_of_isPLBall_of_finrank (n := 1) (by simp) hD
   refine ⟨(Δ' \ interior D) ∩ ρ ⁻¹' J, (Δ' \ interior D) ∩ ρ ⁻¹' Jc,
     hρ.isPolyhedron_inter_preimage_of_isPolyhedron hann hJ,
     hρ.isPolyhedron_inter_preimage_of_isPolyhedron hann hJc, ?_,

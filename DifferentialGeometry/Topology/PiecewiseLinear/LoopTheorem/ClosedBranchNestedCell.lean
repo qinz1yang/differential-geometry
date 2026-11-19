@@ -169,7 +169,7 @@ theorem exists_isNestedDiskReplacementCell [T2Space M] (hD : NormalSingularCellD
         (hkmaps.mono_right hQD)
     have h₂ : IsPLOn 2 3 (⇑D) (D.domain \ interior E) :=
       D.isPLOn.mono_of_isPolyhedron
-        (D.isPLBall_domain.isPolyhedron.sdiff_interior_of_isPLBall hE) Set.sdiff_subset
+        (D.isPLBall_domain.isPolyhedron.sdiff_interior_of_isPLBall_of_finrank (n := 1) (by simp) hE) Set.sdiff_subset
     have h₃ : EqOn (⇑D ∘ k) (⇑D) (E ∩ (D.domain \ interior E)) := by
       rw [hseam]
       exact fun x hx => (hkcompat hx).symm

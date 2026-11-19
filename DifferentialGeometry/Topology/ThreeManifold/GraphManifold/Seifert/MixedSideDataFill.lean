@@ -7,8 +7,6 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
 
-set_option autoImplicit false
-
 noncomputable section
 open Set Function Metric Filter
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
@@ -98,7 +96,7 @@ theorem exists_capFill (t : Bool) :
         G x = torusPD q) ∧
       ∃ V : Set E3, IsOpen V ∧ sphere (0 : E3) 1 ⊆ V ∧ V ⊆ shellSet ∧
         ∀ x ∈ V, G x = σ.shellMap h SD hlin t x := by
-  obtain ⟨F, hFs, hF⟩ := σ.exists_shellPD h SD hlin t
+  obtain ⟨F, hFs, hF⟩ := σ.exists_partialDiffeomorph_shellMap h SD hlin t
   set D := σ.fakeSet h t with hD
   set U := torusPD '' D with hU
   have hDsrc : D ⊆ torusPD.source := fun q hq => show ‖q.1‖ < 4 by linarith [hq.1]
