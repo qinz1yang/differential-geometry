@@ -3,7 +3,6 @@ module
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.CoreBase
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCompactSlimFaces
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRemainderInSource
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimZeroFibreIsolation
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsLanding
 public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroDomainsOfSelectedCores
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
@@ -20,6 +19,7 @@ public import DifferentialGeometry.Geometry.Fibration.StagePlaneData
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CuspLocalModel
 public import DifferentialGeometry.Topology.Support.Invariant
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.VerticalLocalModel
+public import DifferentialGeometry.Topology.Fibration.LocalProductChart
 
 @[expose] public section
 
@@ -1297,9 +1297,9 @@ theorem exists_isOpen_inter_image_eq_singleton {C : Chain D Kj Ξ Sg eg c cw bcu
   have hw : C.stageMap 2 p ∈ Bs.base 2 := Bs.image_eq 2 ▸ mem_image_of_mem _ hpX
   have hB : C.stageMap 2 '' Bs.source 2 ⊆ Bs.base 2 := (Bs.image_eq 2).subset
   rcases WF.slim_chart _ hw with h | h
-  · exact exists_isOpen_inter_image_zero_eq_singleton h hB
+  · exact DifferentialGeometry.Topology.SmoothProductChartAt.exists_isOpen_inter_image_eq_singleton h hB
       (by rw [finrank_euclideanSpace_fin, finrank_euclideanSpace_fin]) hFd hfib hsat hpX rfl hreg
-  · exact exists_isOpen_inter_image_zero_eq_singleton h hB
+  · exact DifferentialGeometry.Topology.SmoothProductChartAt.exists_isOpen_inter_image_eq_singleton h hB
       (by rw [finrank_euclideanSpace_fin, Module.finrank_prod, finrank_euclideanSpace_fin]) hFd hfib
       hsat hpX rfl hreg
 

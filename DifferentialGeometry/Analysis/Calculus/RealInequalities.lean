@@ -178,6 +178,17 @@ theorem exists_nat_pos_div_lt {T ρ : ℝ} (hρ : 0 < ρ) :
   rw [div_lt_iff₀ hρ] at hN
   linarith
 
+theorem sqrt_le_inv_sq_of_pow_four_mul_le {r X : ℝ}
+    (hr : 0 < r) (hX : 0 ≤ X) (h : r ^ 4 * X ≤ 1) :
+    Real.sqrt X ≤ 1 / r ^ 2 := by
+  have hs : (r ^ 2 * Real.sqrt X) ^ 2 ≤ 1 := by
+    rw [mul_pow, ← pow_mul, Real.sq_sqrt hX]
+    exact h
+  have hp : r ^ 2 * Real.sqrt X ≤ 1 := by
+    nlinarith [Real.sqrt_nonneg X]
+  apply (le_div_iff₀ (sq_pos_of_pos hr)).mpr
+  simpa only [mul_comm] using hp
+
 end DifferentialGeometry.Analysis.Calculus
 
 namespace Real

@@ -8,6 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegulari
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients.SecondOrderBounds
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.MetricPerturbation.H2
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.FirstOrderTerm.ConnectionDifferenceBounds
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.UniformCoefficients
 
 @[expose] public section
 
@@ -927,7 +928,7 @@ theorem deTurckLieFirstOrder_h2_uniform_bound
   obtain ⟨Bt, hBt, htrace⟩ :=
     trace2_h2_uniform (E := E) (H := H) (I := I) (M := M) hDim gBase hΛ0 hδ₀
   obtain ⟨Bc0, Bc1, hBc0, hBc1, hconn⟩ :=
-    connLow_tame_uniform (I := I) (M := M) hDim gBase hΛ0 hδ₀
+    DifferentialGeometry.Analysis.Spectral.exists_uniform_ricciConnectionDifferenceLowOrder_tame_bound (I := I) (M := M) hDim gBase hΛ0 hδ₀
   obtain ⟨Bp0, Bp1, hBp0, hBp1, hpsi⟩ :=
     psi_h2_uniform (I := I) (M := M) hDim gBase hΛ hδ₀
   obtain ⟨C, hC, hpiece⟩ :=

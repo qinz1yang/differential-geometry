@@ -1,9 +1,9 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroCuspFrontierSaturation
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimZeroFibreIsolation
 public import DifferentialGeometry.Topology.Homology.HurewiczThreeWitness
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspFrontComponent
+public import DifferentialGeometry.Topology.Fibration.LocalProductChart
 
 @[expose] public section
 
@@ -54,9 +54,9 @@ theorem slim_isolation {Bs : Bases C.toChain}
   have hw : C.toChain.stageMap 2 p ∈ Bs.base 2 := Bs.image_eq 2 ▸ mem_image_of_mem _ hpX
   have hB : C.toChain.stageMap 2 '' Bs.source 2 ⊆ Bs.base 2 := (Bs.image_eq 2).subset
   rcases WF.slim_chart _ hw with h | h
-  · exact exists_isOpen_inter_image_zero_eq_singleton h hB
+  · exact DifferentialGeometry.Topology.SmoothProductChartAt.exists_isOpen_inter_image_eq_singleton h hB
       (by rw [finrank_euclideanSpace_fin, finrank_euclideanSpace_fin]) hFd hfib hsat hpX rfl hreg
-  · exact exists_isOpen_inter_image_zero_eq_singleton h hB
+  · exact DifferentialGeometry.Topology.SmoothProductChartAt.exists_isOpen_inter_image_eq_singleton h hB
       (by rw [finrank_euclideanSpace_fin, Module.finrank_prod, finrank_euclideanSpace_fin]) hFd hfib
       hsat hpX rfl hreg
 

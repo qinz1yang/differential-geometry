@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryParabolicBall
 public import Mathlib.Analysis.Complex.ExponentialBounds
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 
 @[expose] public section
 
@@ -17,17 +18,6 @@ open scoped Manifold ContDiff Topology BigOperators ENNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
-
-theorem sqrt_le_inv_sq_of_scale_bound {r X : ℝ}
-    (hr : 0 < r) (hX : 0 ≤ X) (h : r ^ 4 * X ≤ 1) :
-    Real.sqrt X ≤ 1 / r ^ 2 := by
-  have hs : (r ^ 2 * Real.sqrt X) ^ 2 ≤ 1 := by
-    rw [mul_pow, ← pow_mul, Real.sq_sqrt hX]
-    exact h
-  have hp : r ^ 2 * Real.sqrt X ≤ 1 := by
-    nlinarith [Real.sqrt_nonneg X]
-  apply (le_div_iff₀ (sq_pos_of_pos hr)).mpr
-  simpa only [mul_comm] using hp
 
 private theorem exists_past_seed_core_traces_of_metric_distortion
     (H : ObservedHistory.{u}) (t a : Icc (0 : ℝ) H.horizon) (hat : a ≤ t)
@@ -94,7 +84,7 @@ private theorem exists_past_seed_core_traces_of_metric_distortion
       (z : TangentSpace ThreeModel x) :
       |ricciTensor (S.base.metric s) x z z| ≤
         (3 / r ^ 2) * (S.base.metric s).inner x z z := by
-    have hnorm := sqrt_le_inv_sq_of_scale_bound hr
+    have hnorm := DifferentialGeometry.Analysis.Calculus.sqrt_le_inv_sq_of_pow_four_mul_le hr
       (normSq0S_nonneg (S.base.metric s) x 4 (metricRm04At (S.base.metric s) x))
       (hRm s hs x)
     have hraw := abs_ricciTensor_self_le_finrank_mul_sqrt_normSq
@@ -209,7 +199,7 @@ private theorem ricci_le_on_past_seed_core_of_metric_distortion
     dsimp only [g]
     rw [← hclock]
     exact hb
-  have hnorm := sqrt_le_inv_sq_of_scale_bound hr (normSq0S_nonneg g y 4 _) hRmY
+  have hnorm := DifferentialGeometry.Analysis.Calculus.sqrt_le_inv_sq_of_pow_four_mul_le hr (normSq0S_nonneg g y 4 _) hRmY
   have hraw := abs_ricciTensor_self_le_finrank_mul_sqrt_normSq
     (g := g) (x := y) w
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]

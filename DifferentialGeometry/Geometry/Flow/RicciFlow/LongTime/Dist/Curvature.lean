@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.SmoothDistortion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaSeedPatch
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PinchingTimeScale
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 
 @[expose] public section
 
@@ -129,7 +130,7 @@ theorem seed_rmNorm_le_of_smallParabolic (H : ObservedHistory.{u})
   obtain ⟨x', -, A, hA, hApt⟩ := hcov z hz'
   have hb := hA.1 τ hb'τ h2
   rw [hApt] at hb
-  exact sqrt_le_inv_sq_of_scale_bound hr (normSq0S_nonneg _ _ _ _) hb
+  exact DifferentialGeometry.Analysis.Calculus.sqrt_le_inv_sq_of_pow_four_mul_le hr (normSq0S_nonneg _ _ _ _) hb
 
 theorem hRm_of_seed_pinching (H : ObservedHistory.{u})
     {T aSeed s : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ T) (hsT : s ≤ T) (has : aSeed ≤ s)

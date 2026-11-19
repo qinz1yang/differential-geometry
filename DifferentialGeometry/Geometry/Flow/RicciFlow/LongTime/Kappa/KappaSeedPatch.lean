@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaContracts
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 
 @[expose] public section
 
@@ -86,7 +87,7 @@ theorem exists_terminal_preimage_of_past_seed_ball
       (z : TangentSpace ThreeModel x) :
       |ricciTensor (S.base.metric s) x z z| ≤
         (3 / r ^ 2) * (S.base.metric s).inner x z z := by
-    have hnorm := sqrt_le_inv_sq_of_scale_bound hr
+    have hnorm := DifferentialGeometry.Analysis.Calculus.sqrt_le_inv_sq_of_pow_four_mul_le hr
       (normSq0S_nonneg (S.base.metric s) x 4 (metricRm04At (S.base.metric s) x))
       (hRm s hs x)
     have hraw := DifferentialGeometry.Geometry.Curvature.abs_ricciTensor_self_le_finrank_mul_sqrt_normSq (S.base.metric s) x z
