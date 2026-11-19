@@ -238,7 +238,7 @@ theorem lActBranch_cont
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
-theorem lActBranch_hasMFD
+theorem lActBranch_hasMFDerivAt
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
     (T : Real) (x : M) (Z : TangentSpace I x) (tau : Real)
     (hdom : (Z, tau) ∈ lExpPosDom S T x)
@@ -1129,13 +1129,13 @@ theorem lCost_nondiff_two
   let hZbranch : IsMinimizingBranch (I := I) (S.base.metric (T - tau))
       (fun q : M => lCost S T x q tau) y :=
     { branch := lActBranch S hS T x Z tau hZdom hZconj
-      differentiableAt := (lActBranch_hasMFD S hS T x Z tau hZdom hZconj).mdifferentiableAt
+      differentiableAt := (lActBranch_hasMFDerivAt S hS T x Z tau hZdom hZconj).mdifferentiableAt
       upper := by
         simpa only [y] using lActBranch_upper S hS T x Z tau hZdom hZconj
       touch := by
         simpa only [y, hZdom] using lActBranch_touch S hS T x Z tau hZmin hZconj
       velocity := lVelocity (I := I) (lRegularizedCurve S T x Z) b
-      mfderiv_branch := (lActBranch_hasMFD S hS T x Z tau hZdom hZconj).mfderiv }
+      mfderiv_branch := (lActBranch_hasMFDerivAt S hS T x Z tau hZdom hZconj).mfderiv }
   let hWbranch : IsMinimizingBranch (I := I) (S.base.metric (T - tau))
       (fun q : M => lCost S T x q tau) y :=
     { branch := lActBranch S hS T x W tau hWdom hWconj
@@ -1143,7 +1143,7 @@ theorem lCost_nondiff_two
         change MDifferentiableAt I (modelWithCornersSelf Real Real)
           (lActBranch S hS T x W tau hWdom hWconj) (lExp S T x Z tau)
         rw [hpos]
-        exact (lActBranch_hasMFD S hS T x W tau hWdom hWconj).mdifferentiableAt
+        exact (lActBranch_hasMFDerivAt S hS T x W tau hWdom hWconj).mdifferentiableAt
       upper := by
         change (fun q : M => lCost S T x q tau) ≤ᶠ[nhds (lExp S T x Z tau)]
           lActBranch S hS T x W tau hWdom hWconj
@@ -1163,7 +1163,7 @@ theorem lCost_nondiff_two
               (lExp S T x Z tau)
               (lVelocity (I := I) (lRegularizedCurve S T x W) (Real.sqrt tau)))
         rw [hpos]
-        exact (lActBranch_hasMFD S hS T x W tau hWdom hWconj).mfderiv }
+        exact (lActBranch_hasMFDerivAt S hS T x W tau hWdom hWconj).mfderiv }
   have hvelNe : hZbranch.velocity ≠ hWbranch.velocity := by
     dsimp only [hZbranch, hWbranch]
     rcases (mem_lExpPosDom S T x Z tau).1 hZdom with ⟨_htau, _hZtau, hZb⟩

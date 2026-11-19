@@ -143,13 +143,13 @@ theorem lCost_nondiff_two_of_bdd
   let hZbranch : IsMinimizingBranch (I := I) (S.base.metric (T - tau))
       (fun q : M => lCost S T x q tau) y :=
     { branch := lActBranch S hS T x Z tau hZdom hZconj
-      differentiableAt := (lActBranch_hasMFD S hS T x Z tau hZdom hZconj).mdifferentiableAt
+      differentiableAt := (lActBranch_hasMFDerivAt S hS T x Z tau hZdom hZconj).mdifferentiableAt
       upper := by
         simpa only [y] using lActBranch_upper_of_bdd S hS T x Z tau hZdom hZconj hbdd
       touch := by
         simpa only [y, hZdom] using lActBranch_touch S hS T x Z tau hZmin hZconj
       velocity := lVelocity (I := I) (lRegularizedCurve S T x Z) b
-      mfderiv_branch := (lActBranch_hasMFD S hS T x Z tau hZdom hZconj).mfderiv }
+      mfderiv_branch := (lActBranch_hasMFDerivAt S hS T x Z tau hZdom hZconj).mfderiv }
   have hbddW : ∀ᶠ y in nhds (lExp S T x W tau),
       BddBelow {r : ℝ | ∃ gamma : ℝ → M,
         ContMDiff 𝓘(ℝ, ℝ) I 1 gamma ∧ gamma 0 = x ∧
@@ -164,7 +164,7 @@ theorem lCost_nondiff_two_of_bdd
         change MDifferentiableAt I (modelWithCornersSelf ℝ ℝ)
           (lActBranch S hS T x W tau hWdom hWconj) (lExp S T x Z tau)
         rw [hpos]
-        exact (lActBranch_hasMFD S hS T x W tau hWdom hWconj).mdifferentiableAt
+        exact (lActBranch_hasMFDerivAt S hS T x W tau hWdom hWconj).mdifferentiableAt
       upper := by
         change (fun q : M => lCost S T x q tau) ≤ᶠ[nhds (lExp S T x Z tau)]
           lActBranch S hS T x W tau hWdom hWconj
@@ -184,7 +184,7 @@ theorem lCost_nondiff_two_of_bdd
               (lExp S T x Z tau)
               (lVelocity (I := I) (lRegularizedCurve S T x W) (Real.sqrt tau)))
         rw [hpos]
-        exact (lActBranch_hasMFD S hS T x W tau hWdom hWconj).mfderiv }
+        exact (lActBranch_hasMFDerivAt S hS T x W tau hWdom hWconj).mfderiv }
   have hvelNe : hZbranch.velocity ≠ hWbranch.velocity := by
     rcases (mem_lExpPosDom S T x Z tau).1 hZdom with ⟨_htau, _hZtau, hZb⟩
     rcases (mem_lExpPosDom S T x W tau).1 hWdom with ⟨_hWtau, _hWtau0, hWb⟩

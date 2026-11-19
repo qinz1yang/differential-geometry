@@ -268,9 +268,9 @@ theorem exists_kappa_volume_lower_bound_of_rescaled_curvature :
         obtain rfl : tt = t k := Subtype.ext htt
         obtain rfl : y'' = y' k := eq_of_heq (hy''.trans (hy' k).symm)
         exact (hcompR k).trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal hdiv)))
-      (fun z hz => ((Kh k).ballAt_of_TRat (i k) (pm k) hRck hK ht1 ht2 hth hTRt z hz))
+      (fun z hz => ((Kh k).metricScalar_le_on_ball_of_isTracedRegion (i k) (pm k) hRck hK ht1 ht2 hth hTRt z hz))
       (fun tt h1 h2 a h3 hat' h4 z' hP A j hj w haw hwt hw =>
-        ((Kh k).gridAt_of_TRat (i k) (pm k) hRck hK ht1 ht2 hTRt tt h1 h2 a h3 hat' h4
+        ((Kh k).gridAt_of_isTracedRegion (i k) (pm k) hRck hK ht1 ht2 hTRt tt h1 h2 a h3 hat' h4
           z' hP A j hj w haw hwt hw).trans h9)
     have he : (Kh k).activeStage (t k) = (i k).castSucc :=
       (Kh k).activeStage_eq_of_mem_slab (i k) (t k) ht1.le ht2

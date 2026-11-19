@@ -134,7 +134,7 @@ theorem no_scalar_curvature_blowup_sequence_of_neck_ray (P : OrientedThreeStage.
         Tendsto (fun i => r i / Real.sqrt (t i : ℝ)) atTop (𝓝 0) →
       False :=
   native_hnzero_of_flowRay P g
-    (hflowNRay_of_NJseg P g (exists_uniform_curvDerivNorm_bound_of_bounded_ball P g hSL1))
+    (exists_neck_ray_of_uniform_curvature_derivative_bound P g (exists_uniform_curvDerivNorm_bound_of_bounded_ball P g hSL1))
 
 theorem spine_two_level_time_of_neck_ray (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hSL1 :

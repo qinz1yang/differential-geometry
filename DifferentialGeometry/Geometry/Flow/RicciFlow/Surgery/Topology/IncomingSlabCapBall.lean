@@ -221,16 +221,6 @@ theorem continuousOn_riemannNorm_apply (x : P.Carrier) :
   have hcomp := (G.continuousOn_riemannNorm).comp hpair hmaps
   simpa [riemannNorm, Function.comp_def] using hcomp
 
-theorem tendsto_riemannNorm_nhdsGT (x : P.Carrier) :
-    Tendsto (fun t : ℝ => G.riemannNorm t x) (𝓝[>] a) (𝓝 (G.riemannNorm a x)) := by
-  have hci : ContinuousWithinAt (fun t : ℝ => G.riemannNorm t x) (Ico a s) a :=
-    (G.continuousOn_riemannNorm_apply x).continuousWithinAt ⟨le_rfl, G.lt⟩
-  have hle : 𝓝[Ioo a s] a ≤ 𝓝[Ico a s] a :=
-    nhdsWithin_mono a fun t ht => ⟨ht.1.le, ht.2⟩
-  have h2 : Tendsto (fun t : ℝ => G.riemannNorm t x) (𝓝[Ioo a s] a)
-      (𝓝 (G.riemannNorm a x)) := hci.mono_left hle
-  rwa [nhdsWithin_Ioo_eq_nhdsGT G.lt] at h2
-
 theorem continuousOn_ricciAt (x : P.Carrier) (X Y : TangentSpace ThreeModel x) :
     ContinuousOn (fun t => G.flow.ricciAt t x (vec2 X Y)) (Ico a s) := by
   have heval := tensor0SFamilyContinuousOnSet.eval_continuous

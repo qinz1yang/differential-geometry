@@ -59,34 +59,4 @@ theorem hasFDerivAt_capNumT (v : CapAmbientDerivatives.E3) :
   have h2 := h.const_sub (1 : ℝ)
   simpa [neg_smul, smul_smul, mul_comm, mul_left_comm, mul_assoc] using h2
 
-theorem hasFDerivAt_capSRaw (v : CapAmbientDerivatives.E3) :
-    HasFDerivAt (fun w : CapAmbientDerivatives.E3 => (2 * Topology.capRadius) *
-        ((fun x : ℝ => x⁻¹) ∘ standardNeckCapDenAmbient) w)
-      ((2 * Topology.capRadius) •
-        (ContinuousLinearMap.toSpanSingleton ℝ (-(standardNeckCapDenAmbient v ^ 2)⁻¹) ∘SL
-          ((2 * Topology.capRadius ^ 2) • innerSL ℝ v))) v :=
-  (hasFDerivAt_capDenInv v).const_mul (2 * Topology.capRadius)
-
-theorem hasFDerivAt_capTRaw (v : CapAmbientDerivatives.E3) :
-    HasFDerivAt ((fun w : CapAmbientDerivatives.E3 => 1 - Topology.capRadius ^ 2 * ‖w‖ ^ 2) *
-        ((fun x : ℝ => x⁻¹) ∘ standardNeckCapDenAmbient))
-      ((1 - Topology.capRadius ^ 2 * ‖v‖ ^ 2) •
-          ContinuousLinearMap.toSpanSingleton ℝ (-(standardNeckCapDenAmbient v ^ 2)⁻¹) ∘SL
-            ((2 * Topology.capRadius ^ 2) • (innerSL ℝ) v) +
-        ((fun x : ℝ => x⁻¹) ∘ standardNeckCapDenAmbient) v • -(2 * Topology.capRadius ^ 2) • (innerSL ℝ) v)
-      v :=
-  (hasFDerivAt_capNumT v).mul (hasFDerivAt_capDenInv v)
-
-theorem hasFDerivAt_capURaw (v : CapAmbientDerivatives.E3) :
-    HasFDerivAt ((fun w : CapAmbientDerivatives.E3 => 2 * Topology.capRadius *
-        ((fun x : ℝ => x⁻¹) ∘ standardNeckCapDenAmbient) w) • id)
-      ((2 * Topology.capRadius *
-            ((fun x : ℝ => x⁻¹) ∘ standardNeckCapDenAmbient) v) • ContinuousLinearMap.id ℝ CapAmbientDerivatives.E3 +
-          ((2 * Topology.capRadius) •
-                ContinuousLinearMap.toSpanSingleton ℝ (-(standardNeckCapDenAmbient v ^ 2)⁻¹) ∘SL
-                  ((2 * Topology.capRadius ^ 2) • (innerSL ℝ) v)).smulRight
-            (id v))
-      v :=
-  (hasFDerivAt_capSRaw v).smul (hasFDerivAt_id v)
-
 end DifferentialGeometry.RicciFlow.Surgery.Topology

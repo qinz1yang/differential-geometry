@@ -280,19 +280,14 @@ theorem prepared_of_lane_outputs (hext : SmoothDiskExtension (E := E) f F)
 
 end Output
 
-theorem flatDisk_f4Output :
-    PreparedSheetComplexOutput (E := Euclidean3) flatDisk (⇑flatCLM) triComplex radialGrid 3
-      bipyramid (⇑flatAffine) bipyramidRealization :=
-  flatDisk_collaredPrepared.f4Output
-
 theorem flatDisk_adaptedTriangulation :
     IsAdaptedTriangulation triComplex radialGrid
       (collisionSet (⇑flatCLM)) (tangencySet (E := Euclidean3) (⇑flatCLM)) :=
-  flatDisk_f4Output.tri
+  flatDisk_collaredPrepared.f4Output.tri
 
 theorem flatDisk_thickeningOutput :
     IsThickeningOutput (E := Euclidean3) flatDisk (⇑flatCLM) triComplex
       radialGrid 3 bipyramid (⇑flatAffine) bipyramidRealization :=
-  flatDisk_f4Output.thick
+  flatDisk_collaredPrepared.f4Output.thick
 
 end DifferentialGeometry.Geometry

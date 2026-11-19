@@ -21,7 +21,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem ObservedHistory.ballAt_of_TRat (H : ObservedHistory.{u}) (i : Fin H.eventCount)
+theorem ObservedHistory.metricScalar_le_on_ball_of_isTracedRegion (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     (p' : (H.stage i.castSucc).Carrier) {ρ τ K R t : ℝ} (hR : 0 < R) (hK : 0 ≤ K)
     (ht1 : H.time i.castSucc < t) (ht2 : t < H.time i.succ) (hth : t ≤ H.horizon)
     (hTR : ∀ (tt : Icc (0 : ℝ) H.horizon), (tt : ℝ) = t →
@@ -48,7 +48,7 @@ theorem ObservedHistory.ballAt_of_TRat (H : ObservedHistory.{u}) (i : Fin H.even
     ObservedHistory.stageMetric_castSucc_apply] at hb
   exact hb
 
-theorem ObservedHistory.gridAt_of_TRat (H : ObservedHistory.{u}) (i : Fin H.eventCount)
+theorem ObservedHistory.gridAt_of_isTracedRegion (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     (p' : (H.stage i.castSucc).Carrier) {aSeed σ : Icc (0 : ℝ) H.horizon} {ρ T K R t β : ℝ}
     (hR : 0 < R) (hK : 0 ≤ K) (ht1 : H.time i.castSucc < t) (ht2 : t < H.time i.succ)
     (hTR : ∀ (tt : Icc (0 : ℝ) H.horizon), (tt : ℝ) = t →
@@ -529,10 +529,10 @@ theorem hstopE_deep_tower_pc :
     Ioo_mem_nhdsLT hcs] with t hst hti
   intro hTRt
   have hth : t ≤ (Kh k).horizon := hti.2.le.trans ((hi k) ▸ (σ k).2.2)
-  refine hst (fun z hz => ((Kh k).ballAt_of_TRat (i k) p' hRk (hK r T) hti.1 hti.2 hth
+  refine hst (fun z hz => ((Kh k).metricScalar_le_on_ball_of_isTracedRegion (i k) p' hRk (hK r T) hti.1 hti.2 hth
     hTRt z hz).trans h9) ?_
   intro tt h1 h2 a h3 hat h4 z' hP A j hj w haw hwt hw
-  exact ((Kh k).gridAt_of_TRat (i k) p' hRk (hK r T) hti.1 hti.2 hTRt tt h1 h2 a h3 hat h4
+  exact ((Kh k).gridAt_of_isTracedRegion (i k) p' hRk (hK r T) hti.1 hti.2 hTRt tt h1 h2 a h3 hat h4
     z' hP A j hj w haw hwt hw).trans (h9.trans (mul_le_mul_of_nonneg_right hCG hRk.le))
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

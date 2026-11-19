@@ -38,9 +38,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold ğ“˜(â„
 theorem cgpHeight_eq_edgeBHeight : edgeHeight L = L.edgeBHeight :=
   rfl
 
-theorem cgpEdgeSum_eq_edgeBSum : edgeCutoffSum L = L.edgeBSum :=
-  rfl
-
 theorem cgpEdgeMarker_eq_edgeBMarker : edgeMarker L = L.edgeBMarker :=
   rfl
 

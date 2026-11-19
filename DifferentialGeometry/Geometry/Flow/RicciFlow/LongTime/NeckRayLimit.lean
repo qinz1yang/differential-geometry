@@ -27,7 +27,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-theorem hflowNRay_of_NJseg (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem exists_neck_ray_of_uniform_curvature_derivative_bound (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hNJ :
       ∃ ε₀ : ℝ, 0 < ε₀ ∧
         ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
@@ -437,7 +437,7 @@ theorem no_bad_zero_ratio_sequence_of_bounded_ball (P : OrientedThreeStage.{u}) 
         Tendsto (fun i => r i / Real.sqrt (t i : ℝ)) atTop (𝓝 0) →
       False := by
   apply native_hnzero_of_flowRay P g
-  apply hflowNRay_of_NJseg P g
+  apply exists_neck_ray_of_uniform_curvature_derivative_bound P g
   exact uniform_local_curvature_derivative_bound_of_trace_window P g hSL1 hBorn
 
 theorem two_level_time_of_bounded_ball (P : OrientedThreeStage.{u}) (g : P.Metric)

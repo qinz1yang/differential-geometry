@@ -100,7 +100,7 @@ theorem lCost_smooth
   intro y hy
   exact hVsub hy.2
 
-theorem lCost_hasMFD
+theorem lCost_hasMFDerivAt
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
     (T : Real) (x : M) {Z : TangentSpace I x} {tau : Real}
     (htau : 0 < tau) (hZ : Z ∈ lInjDomain S T x tau) :
@@ -118,7 +118,7 @@ theorem lCost_hasMFD
     ((mem_lMinDomain S T x Z tau).1 hminTau).1
   have hconj : ¬ IsLConjugate S T x Z tau :=
     lMinimizingVector_nconj_lt S hS T x hmin hsigma
-  exact (lActBranch_hasMFD S hS T x Z tau hdom hconj).congr_of_eventuallyEq
+  exact (lActBranch_hasMFDerivAt S hS T x Z tau hdom hconj).congr_of_eventuallyEq
     (lCost_eq_branch S hS T x ⟨sigma, hsigma, hmin⟩ hdom hconj)
 
 theorem lCost_grad
@@ -130,7 +130,7 @@ theorem lCost_grad
       lVelocity (I := I) (lRegularizedCurve S T x Z) (Real.sqrt tau) := by
   apply gradientFun_eq_of_flat
   ext V
-  have hmfd := lCost_hasMFD S hS T x htau hZ
+  have hmfd := lCost_hasMFDerivAt S hS T x htau hZ
   have hd := congrArg (fun L : TangentSpace I (lExp S T x Z tau) →L[Real]
     TangentSpace (modelWithCornersSelf Real Real)
       (lCost S T x (lExp S T x Z tau) tau) ↦ L V) hmfd.mfderiv
@@ -619,7 +619,7 @@ theorem redLength_hess_le
       dsimp only [c]
       field_simp
 
-theorem redLength_hasMFD
+theorem redLength_hasMFDerivAt
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
     (T : Real) (x : M) {Z : TangentSpace I x} {tau : Real}
     (htau : 0 < tau) (hZ : Z ∈ lInjDomain S T x tau) :
@@ -631,7 +631,7 @@ theorem redLength_hasMFD
           (lVelocity (I := I) (lRegularizedCurve S T x Z)
             (Real.sqrt tau)))) := by
   have hcost :=
-    (lCost_hasMFD S hS T x htau hZ).const_smul
+    (lCost_hasMFDerivAt S hS T x htau hZ).const_smul
       (2 * Real.sqrt tau)⁻¹
   apply hcost.congr_of_eventuallyEq
   exact Filter.Eventually.of_forall fun y ↦ by
@@ -655,7 +655,7 @@ theorem redLength_grad
   rw [hfun]
   rw [gradientFun_const_smul (I := I) (S.base.metric (T - tau))
     (2 * Real.sqrt tau)⁻¹
-    (lCost_hasMFD S hS T x htau hZ).mdifferentiableAt]
+    (lCost_hasMFDerivAt S hS T x htau hZ).mdifferentiableAt]
   rw [lCost_grad S hS T x htau hZ]
   rfl
 

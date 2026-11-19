@@ -314,7 +314,7 @@ theorem dihedralEndLimitPartial_pullback_on (ε L : ℝ) (hε : 0 < ε) (hL : 0 
     g.inner (z : dihedralEndCarrier) v w) hmetric
   rw [localPullMetric_inner (I := 𝓡 3) (J := 𝓡 3) _ jm hjm (z : dihedralEndCarrier) v w] at h
   exact h
-theorem dihedralEndShear_CInf (ε : ℝ) (hε : 0 < ε)
+theorem dihedralEndShear_metricCInfConvergence (ε : ℝ) (hε : 0 < ε)
     (σ : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) (s : ℕ → ℝ)
     (hs : Filter.Tendsto s Filter.atTop (nhds 0)) :
     CheegerGromovCompactness.MetricCInfConvergenceOnCompacts
@@ -409,7 +409,7 @@ theorem exists_dihedralEnd_nativeCharts (ε : ℝ) (hε : 0 < ε) (L c : ℕ →
   have hshift : StrictMono (fun l : ℕ => l + i0) := by
     intro i j hij
     exact Nat.add_lt_add_right hij i0
-  have hconv := ((dihedralEndShear_CInf ε hε σ s hs).comp_subseq hshift).restrictOpen U
+  have hconv := ((dihedralEndShear_metricCInfConvergence ε hε σ s hs).comp_subseq hshift).restrictOpen U
   have heq : (fun l => PartialDiffeomorph.pullbackMetricOn (jm (l + i0)) U (hsub l)
         (dihedralMetric ε (L (l + i0)) hε (hL (l + i0)))) =
       (fun l => (Diffeomorph.pullbackMetricCross (dihedralEndMetric ε hε)

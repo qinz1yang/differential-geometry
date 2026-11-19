@@ -164,7 +164,7 @@ theorem lCost_hasMFD_of_rm
     ((mem_lMinDomain S T x Z tau).1 hminTau).1
   have hconj : ¬ IsLConjugate S T x Z tau :=
     lMinimizingVector_nconj_lt_of_slab_bounds S hS T x hRm hmin hsigma
-  exact (lActBranch_hasMFD S hS T x Z tau hdom hconj).congr_of_eventuallyEq
+  exact (lActBranch_hasMFDerivAt S hS T x Z tau hdom hconj).congr_of_eventuallyEq
     (lCost_eq_branch_of_rm S hS T hg x hRm ⟨sigma, hsigma, hmin⟩ hdom hconj)
 
 theorem lCost_grad_of_rm

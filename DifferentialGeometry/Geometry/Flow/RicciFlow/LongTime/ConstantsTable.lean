@@ -299,31 +299,27 @@ theorem firstTotalCeiling_le_augmentedFirstCeiling (C : ClosedBirthConstants) (C
     firstTotalCeiling C Ccore Cu ≤ p6C1 C Ccore Cu Cε :=
   le_max_left _ _
 
-theorem Ceps_le_p6C1 (C : ClosedBirthConstants) (Ccore Cu Cε : ℝ) :
+theorem epsilon_le_augmentedFirstCeiling (C : ClosedBirthConstants) (Ccore Cu Cε : ℝ) :
     Cε ≤ p6C1 C Ccore Cu Cε :=
   le_max_right _ _
-
-theorem one_le_p6C1 (C : ClosedBirthConstants) (Ccore Cu Cε : ℝ) :
-    1 ≤ p6C1 C Ccore Cu Cε :=
-  (one_le_first_total_ceiling C Ccore Cu).trans (firstTotalCeiling_le_augmentedFirstCeiling C Ccore Cu Cε)
 
 theorem secondTotalCeiling_le_augmentedSecondCeiling (C : ClosedBirthConstants) (Ccore Cu Cε : ℝ) :
     secondTotalCeiling C Ccore Cu ≤ p6C2 C Ccore Cu Cε :=
   le_max_left _ _
 
-theorem Ceps_le_p6C2 (C : ClosedBirthConstants) (Ccore Cu Cε : ℝ) :
+theorem epsilon_le_augmentedSecondCeiling (C : ClosedBirthConstants) (Ccore Cu Cε : ℝ) :
     Cε ≤ p6C2 C Ccore Cu Cε :=
   le_max_right _ _
 
-theorem one_le_p6C2 (C : ClosedBirthConstants) (Ccore Cu Cε : ℝ) :
+theorem one_le_augmentedSecondCeiling (C : ClosedBirthConstants) (Ccore Cu Cε : ℝ) :
     1 ≤ p6C2 C Ccore Cu Cε :=
   (one_le_second_total_ceiling C Ccore Cu).trans (secondTotalCeiling_le_augmentedSecondCeiling C Ccore Cu Cε)
 
-theorem Ctime_le_p6Ctime (C : ClosedBirthConstants) (Cε : ℝ) :
+theorem timeConstant_le_augmentedTimeCeiling (C : ClosedBirthConstants) (Cε : ℝ) :
     C.Ctime ≤ p6Ctime C Cε :=
   le_max_left _ _
 
-theorem Ceps_toNNReal_le_p6Ctime (C : ClosedBirthConstants) (Cε : ℝ) :
+theorem epsilon_toNNReal_le_augmentedTimeCeiling (C : ClosedBirthConstants) (Cε : ℝ) :
     Cε.toNNReal ≤ p6Ctime C Cε :=
   le_max_right _ _
 
@@ -334,9 +330,9 @@ theorem p6_accommodate (C : ClosedBirthConstants) (Ccore Cu Cε : ℝ) :
       Cε ≤ p6C2 C Ccore Cu Cε ∧ Cε.toNNReal ≤ p6Ctime C Cε ∧
       1 ≤ p6C1 C Ccore Cu Cε ∧ 1 ≤ p6C2 C Ccore Cu Cε :=
   ⟨firstTotalCeiling_le_augmentedFirstCeiling C Ccore Cu Cε, secondTotalCeiling_le_augmentedSecondCeiling C Ccore Cu Cε,
-    Ctime_le_p6Ctime C Cε, Ceps_le_p6C1 C Ccore Cu Cε,
-    Ceps_le_p6C2 C Ccore Cu Cε, Ceps_toNNReal_le_p6Ctime C Cε,
-    one_le_p6C1 C Ccore Cu Cε, one_le_p6C2 C Ccore Cu Cε⟩
+    timeConstant_le_augmentedTimeCeiling C Cε, epsilon_le_augmentedFirstCeiling C Ccore Cu Cε,
+    epsilon_le_augmentedSecondCeiling C Ccore Cu Cε, epsilon_toNNReal_le_augmentedTimeCeiling C Cε,
+    (one_le_first_total_ceiling C Ccore Cu).trans (firstTotalCeiling_le_augmentedFirstCeiling C Ccore Cu Cε), one_le_augmentedSecondCeiling C Ccore Cu Cε⟩
 
 theorem firstTotalCeiling_le_augmentedCombinedCeiling (C : ClosedBirthConstants) (Ccore Cu Cε : ℝ) :
     firstTotalCeiling C Ccore Cu ≤ p6Constant C Ccore Cu Cε :=
@@ -362,10 +358,6 @@ theorem Ceps_toNNReal_le_p6Constant (C : ClosedBirthConstants) (Ccore Cu Cε : �
     Cε.toNNReal ≤ (p6Constant C Ccore Cu Cε).toNNReal :=
   Real.toNNReal_le_toNNReal (Ceps_le_p6Constant C Ccore Cu Cε)
 
-theorem Ctime_le_p6Constant_toNNReal (C : ClosedBirthConstants) (Ccore Cu Cε : ℝ) :
-    C.Ctime ≤ (p6Constant C Ccore Cu Cε).toNNReal := by
-  simpa using Real.toNNReal_le_toNNReal (Ctime_le_p6Constant C Ccore Cu Cε)
-
 theorem p6Constant_accommodates (C : ClosedBirthConstants) (Ccore Cu Cε : ℝ) :
     Cε ≤ p6Constant C Ccore Cu Cε ∧ Cε ≤ p6Constant C Ccore Cu Cε ∧
       Cε.toNNReal ≤ (p6Constant C Ccore Cu Cε).toNNReal ∧
@@ -374,7 +366,7 @@ theorem p6Constant_accommodates (C : ClosedBirthConstants) (Ccore Cu Cε : ℝ) 
       C.Ctime ≤ (p6Constant C Ccore Cu Cε).toNNReal :=
   ⟨Ceps_le_p6Constant C Ccore Cu Cε, Ceps_le_p6Constant C Ccore Cu Cε,
     Ceps_toNNReal_le_p6Constant C Ccore Cu Cε, firstTotalCeiling_le_augmentedCombinedCeiling C Ccore Cu Cε,
-    secondTotalCeiling_le_augmentedCombinedCeiling C Ccore Cu Cε, Ctime_le_p6Constant_toNNReal C Ccore Cu Cε⟩
+    secondTotalCeiling_le_augmentedCombinedCeiling C Ccore Cu Cε, (by simpa using Real.toNNReal_le_toNNReal (Ctime_le_p6Constant C Ccore Cu Cε))⟩
 
 end DifferentialGeometry.RicciFlow.Surgery
 

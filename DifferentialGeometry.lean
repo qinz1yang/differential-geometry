@@ -19720,7 +19720,6 @@ public import DifferentialGeometry.Geometry.Metric.Comparison.ActionCoercivity
 public import DifferentialGeometry.Geometry.Metric.Comparison.ActionComparison
 public import DifferentialGeometry.Geometry.Metric.Comparison.ApproximateIsometry
 public import DifferentialGeometry.Geometry.Metric.Comparison.BallCapture
-public import DifferentialGeometry.Geometry.Metric.Comparison.BallCaptureHGI
 public import DifferentialGeometry.Geometry.Metric.Comparison.BallImage
 public import DifferentialGeometry.Geometry.Metric.Comparison.BallImageLower
 public import DifferentialGeometry.Geometry.Metric.Comparison.BallMonotonicity
@@ -19746,7 +19745,6 @@ public import DifferentialGeometry.Geometry.Metric.Comparison.GeometricCurveEner
 public import DifferentialGeometry.Geometry.Metric.Comparison.GramPerturbation
 public import DifferentialGeometry.Geometry.Metric.Comparison.IntrinsicBallImage
 public import DifferentialGeometry.Geometry.Metric.Comparison.Inverse
-public import DifferentialGeometry.Geometry.Metric.Comparison.InverseHGI
 public import DifferentialGeometry.Geometry.Metric.Comparison.IsometricBalls
 public import DifferentialGeometry.Geometry.Metric.Comparison.JetRegularity
 public import DifferentialGeometry.Geometry.Metric.Comparison.LocalDiffeomorphBallCoverage

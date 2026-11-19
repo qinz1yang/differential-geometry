@@ -195,16 +195,6 @@ theorem inwardConormalWithin_comp_homPD_of_mdiff
   inwardConormalWithin_comp_homPD g hc (partialWithin_comp_homPD c hc.ne' hF hmaps hU 1)
     (partialWithin_comp_homPD c hc.ne' hF hmaps hU Complex.I)
 
-omit [IsManifold 𝓘(ℝ, E) ∞ M] in
-theorem mfderivWithin_comp_homPD {F : ℂ → M} {H H' : Set ℂ} {c : ℝ} (hc : 0 < c) {z : ℂ}
-    (hF : MDifferentiableWithinAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F H (homPD c hc.ne' z))
-    (hmaps : MapsTo (homPD c hc.ne' : ℂ → ℂ) H' H)
-    (hU : UniqueMDiffWithinAt 𝓘(ℝ, ℂ) H' z) (v : ℂ) :
-    (show ℂ →L[ℝ] E from mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (F ∘ (homPD c hc.ne' : ℂ → ℂ)) H' z) v =
-      c • (show ℂ →L[ℝ] E from
-        mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F H (homPD c hc.ne' z)) v :=
-  partialWithin_comp_homPD c hc.ne' hF hmaps hU v
-
 end Deriv
 
 section HalfDisk
@@ -310,8 +300,16 @@ theorem injective_mfderivWithin_comp_homPD {F : ℂ → M} {c : ℝ} (hc : 0 < c
   have hFd : MDifferentiableWithinAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F (closedHalfDisk p R)
       (homPD c hc.ne' z) := (hF.mdifferentiableOn (by simp)) _ (hmapsC hz)
   have hU := uniqueMDiffOn_closedHalfDisk (p / c) (div_pos hR hc) z hz
-  have e1 := mfderivWithin_comp_homPD (F := F) hc hFd hmapsC hU v
-  have e2 := mfderivWithin_comp_homPD (F := F) hc hFd hmapsC hU w
+  have e1 : (show ℂ →L[ℝ] E from mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E)
+      (F ∘ (homPD c hc.ne' : ℂ → ℂ)) (closedHalfDisk (p / c) (R / c)) z) v =
+      c • (show ℂ →L[ℝ] E from mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F
+        (closedHalfDisk p R) (homPD c hc.ne' z)) v :=
+    partialWithin_comp_homPD (F := F) c hc.ne' hFd hmapsC hU v
+  have e2 : (show ℂ →L[ℝ] E from mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E)
+      (F ∘ (homPD c hc.ne' : ℂ → ℂ)) (closedHalfDisk (p / c) (R / c)) z) w =
+      c • (show ℂ →L[ℝ] E from mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F
+        (closedHalfDisk p R) (homPD c hc.ne' z)) w :=
+    partialWithin_comp_homPD (F := F) c hc.ne' hFd hmapsC hU w
   have hvw' : (show ℂ →L[ℝ] E from mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E)
       (F ∘ (homPD c hc.ne' : ℂ → ℂ)) (closedHalfDisk (p / c) (R / c)) z) v =
       (show ℂ →L[ℝ] E from mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E)

@@ -310,11 +310,6 @@ variable
       (fun k => ((c a.1.1 k).toNormalBallChart (g k) (hEnorm k) (x a.1.1 k) hρ).transition
         ((c a.1.2 k).toNormalBallChart (g k) (hEnorm k) (x a.1.2 k) hρ)) (J a))
 
-theorem IntrinsicBallChart.finiteBufferedTransitionGlueData_t2Space :
-    T2Space (IntrinsicBallChart.finiteBufferedTransitionGlueData g hEnorm x hρ c near hclass J hcont hconv).toGlueData.glued := by
-  unfold IntrinsicBallChart.finiteBufferedTransitionGlueData
-  exact IntrinsicBallChart.bufferedTransitionGlueData_t2Space _ _ _ _ _ _ _ _ _ _
-
 theorem IntrinsicBallChart.finiteBufferedTransitionGlueData_secondCountableTopology :
     SecondCountableTopology (IntrinsicBallChart.finiteBufferedTransitionGlueData g hEnorm x hρ c near hclass J hcont hconv).toGlueData.glued := by
   let D := IntrinsicBallChart.finiteBufferedTransitionGlueData g hEnorm x hρ c near hclass J hcont hconv

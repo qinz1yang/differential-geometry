@@ -241,7 +241,7 @@ theorem exists_scalar_derivWithin_bound_of_traced_region_with_extended_ceiling (
                   |derivWithin (fun w' => ((Kh k).event (i k)).incoming.flow.scalar w' z)
                       (Iic v') v'| ≤
                     Cder * ((Kh k).event (i k)).incoming.flow.scalar v' z ^ 2 := by
-  obtain ⟨ε₀, hε₀, hTRo⟩ := hderivL_of_hgood_firstExit_TRonly.{u}
+  obtain ⟨ε₀, hε₀, hG2⟩ := hderivL_of_hgood_firstExit_deep.{u}
   intro pB Γ Γf hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord ε C1 C2 Ctime
     hε hC1 hC2 hCt Cg hCg
   obtain ⟨qp, hqr, hqa, hqo, hqδ, hfam⟩ :=
@@ -255,9 +255,21 @@ theorem exists_scalar_derivWithin_bound_of_traced_region_with_extended_ceiling (
   refine ⟨Ctime, ?_⟩
   intro Tw r hTw hr ind c hc Kh Tn pT hTc aSeed haT hclock h1 hsm seedTrace σ y R hsT has L hRdef
     hRpos hRr hL hsel hgood hwin hwin' hroom hradii i hi
-  have hmain := hTRo (F := F) (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime) (qp := qp)
-    (Ktr := Ktr) hC2n hqr hqa hqo hqδ hK hfam htr Tw r hTw hr ind c hc Tn pT hTc aSeed haT hclock
-    h1 hsm seedTrace σ y R hsT has L hRdef hRpos hRr hL hsel hgood hwin hwin' hroom hradii i hi
+  have hb := betaStar (Ctime := Ctime) (Cball := fun r => 9 * Ktr r 1)
+    (Cgrid := fun r T => 9 * Ktr r T)
+  have hmain := hG2 (P := P) (g := g) (F := F) (ε := ε) (C1 := C1) (C2 := C2)
+    (Ctime := Ctime) (Cball := fun r => 9 * Ktr r 1) (qp := qp)
+    (Cgrid := fun r T => 9 * Ktr r T)
+    (β := fun r T => gridStep Ctime (fun r => 9 * Ktr r 1) (fun r T => 9 * Ktr r T) r T)
+    hC2n hqr hqa hqo hqδ hb.1 hb.2 hfam
+    (hballT_of_tracedRegion (P := P) (g := g) (F := F) (ε := ε) (C1 := C1)
+      (C2 := C2) (Ctime := Ctime) (Ktr := Ktr) hK htr)
+    (hgridTr_of_tracedRegion (P := P) (g := g) (F := F) (ε := ε) (C1 := C1)
+      (C2 := C2) (Ctime := Ctime) (Ktr := Ktr)
+      (β := fun r T => gridStep Ctime (fun r => 9 * Ktr r 1)
+        (fun r T => 9 * Ktr r T) r T) hK htr)
+    Tw r hTw hr ind c hc Tn pT hTc aSeed haT hclock h1 hsm seedTrace σ y R hsT has L hRdef
+    hRpos hRr hL hsel hgood hwin hwin' hroom hradii i hi
   filter_upwards [hmain] with k hk
   intro p' q' hq' hcr
   filter_upwards [hk p' q' hq' hcr] with t ht

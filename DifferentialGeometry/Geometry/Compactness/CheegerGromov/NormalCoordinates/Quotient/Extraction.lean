@@ -182,7 +182,9 @@ theorem exists_finite_pointed_buffered_smooth_transition_quotient
     IntrinsicBallChart.transitionGlueCore_subset_compactCore _ _ _ _ _ _ _ _ _ _,
     IntrinsicBallChart.isCompact_closure_transitionGlueCore _ _ _ _ _ _ _ _ _ _,
     IntrinsicBallChart.zero_mem_transitionGlueCore _ _ _ _ _ _ _ _ _ _ (ULift.up 0),
-    IntrinsicBallChart.finiteBufferedTransitionGlueData_t2Space _ _ _ _ _ _ _ _ _ _,
+    (by
+      unfold IntrinsicBallChart.finiteBufferedTransitionGlueData
+      exact IntrinsicBallChart.bufferedTransitionGlueData_t2Space _ _ _ _ _ _ _ _ _ _),
     IntrinsicBallChart.finiteBufferedTransitionGlueData_secondCountableTopology _ _ _ _ _ _ _ _ _ _,
     rfl, ?_, ?_⟩
   · exact IntrinsicBallChart.pointed_intrinsic_chart_zero

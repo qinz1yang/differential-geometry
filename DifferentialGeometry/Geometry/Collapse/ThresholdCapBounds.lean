@@ -109,7 +109,7 @@ theorem on_tail (hv : PartialClosedStaticThresholdValidity K A Wseq gseq D T)
 
 end PartialClosedStaticThresholdValidity
 
-theorem ClosedStaticRegister.β_ne_c14Pre {D : ClosedEarlyData} {T : ClosedStaticThresholds D}
+theorem ClosedStaticRegister.beta_ne_localChartFamilyBeta {D : ClosedEarlyData} {T : ClosedStaticThresholds D}
     (hT : T.threeSplittingExclusionBound ≤ threeSplittingExclusionThreshold.{0, 0}) (R : ClosedStaticRegister D T)
     (P : LocalChartFamilyParameters) : P.β ≠ R.β := by
   intro h
