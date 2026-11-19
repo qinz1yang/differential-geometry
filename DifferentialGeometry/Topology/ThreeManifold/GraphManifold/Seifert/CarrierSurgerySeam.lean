@@ -4,7 +4,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.HalfSpac
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusPairing
 public import DifferentialGeometry.Topology.Manifold.HalfLine
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryCollars
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryTopology
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlapVertical
 
 @[expose] public section
@@ -97,7 +96,7 @@ theorem surgery_quotientMap_injOn_sideCollar (P : TorusPairing C)
     (i : Fin P.count ⊕ Fin P.count) :
     InjOn P.quotientMap (P.surgerySideCollar i).target := by
   intro x hx y hy hxy
-  rcases (P.surgery_quotientMap_eq_iff x y).mp hxy with h | ⟨j, hj, hjy⟩
+  rcases ((Quotient.eq' (s₁ := P.gluing.setoid)).mp hxy) with h | ⟨j, hj, hjy⟩
   · exact h
   · rcases hj with hj | hj
     · have hxl : x ∈ range fun t => P.surgerySideCollar (.inl j) (t, halfZero) := by
@@ -135,7 +134,7 @@ theorem surgery_quotientMap_cross_collar (P : TorusPairing C)
   have hqr : q ∈ (P.rightCollar j).source := (P.right_source j).symm ▸ hq
   have hxl := (P.leftCollar j).map_source' hpl
   have hyr := (P.rightCollar j).map_source' hqr
-  rcases (P.surgery_quotientMap_eq_iff _ _).mp hxy with he | ⟨k, hk, he⟩
+  rcases ((Quotient.eq' (s₁ := P.gluing.setoid)).mp hxy) with he | ⟨k, hk, he⟩
   · have hdj := hd (Sum.inl_ne_inr : Sum.inl j ≠ Sum.inr j)
     exact (hdj.le_bot ⟨hxl, he.symm ▸ hyr⟩).elim
   · rcases hk with hk | hk
@@ -350,7 +349,7 @@ theorem surgerySeamMap_preimage_range (P : TorusPairing C)
   ext x
   constructor
   · rintro ⟨y, hy, hyx⟩
-    exact P.surgerySeamUnion_rel hd j hy ((P.surgery_quotientMap_eq_iff y x).mp hyx)
+    exact P.surgerySeamUnion_rel hd j hy (((Quotient.eq' (s₁ := P.gluing.setoid)).mp hyx))
   · intro hx
     exact ⟨x, hx, rfl⟩
 
@@ -535,7 +534,7 @@ theorem surgerySignedSeam_disjoint (P : TorusPairing C)
   rw [P.surgerySignedSeam_target hd i, P.surgerySignedSeam_target hd j,
     P.surgerySeamMap_range i, P.surgerySeamMap_range j, disjoint_left]
   rintro z ⟨x, hx, rfl⟩ ⟨y, hy, hyx⟩
-  have hxj := P.surgerySeamUnion_rel hd j hy ((P.surgery_quotientMap_eq_iff y x).mp hyx)
+  have hxj := P.surgerySeamUnion_rel hd j hy (((Quotient.eq' (s₁ := P.gluing.setoid)).mp hyx))
   rcases hx with hx | hx
   · rcases hxj with hxj | hxj
     · exact (hd (fun h => hij (Sum.inl.inj h))).le_bot ⟨hx, hxj⟩

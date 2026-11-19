@@ -110,7 +110,7 @@ theorem surgeryInteriorPatch_preimage_target (P : TorusPairing C) (D : C.Compone
     have he : y = x := P.gluing.eq_of_rel_of_notMem (by
       intro j hj
       exact C.model.disjoint_interior_boundary.le_bot
-        ⟨hy, hb (mem_iUnion.mpr ⟨j, hj⟩)⟩) ((P.surgery_quotientMap_eq_iff y x).mp hyx)
+        ⟨hy, hb (mem_iUnion.mpr ⟨j, hj⟩)⟩) (((Quotient.eq' (s₁ := P.gluing.setoid)).mp hyx))
     exact he ▸ hy
   · intro hx
     exact ⟨x, hx, rfl⟩

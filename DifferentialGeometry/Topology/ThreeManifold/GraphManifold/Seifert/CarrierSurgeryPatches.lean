@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgerySeam
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusPairing
+public import DifferentialGeometry.Topology.Quotient.OpenEmbedding
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.CarrierComponents
 
 @[expose] public section
@@ -58,9 +59,20 @@ def surgeryExternalPatch (P : TorusPairing C) {n : ℕ} (E : BoundaryTori C n)
   let q : U → P.QuotientSpace := fun x => P.quotientMap x.val
   letI := hu
   exact (U.openPartialHomeomorphSubtypeCoe hu).symm.trans
-    ((P.surgery_quotientMap_isOpenEmbedding U (by
-      intro x hx j
-      exact P.surgeryExternal_target_avoids E he i hx j)).toOpenPartialHomeomorph q)
+    ((isOpenEmbedding_quotientMap_restrict_of_notMem_blocks (r := P.gluing.setoid)
+        (B := P.gluing.block) P.quotientMap (by
+          have h : Topology.IsQuotientMap (Quotient.mk P.gluing.setoid) :=
+            isQuotientMap_quotient_mk'
+          simpa [TorusPairing.quotientMap] using h)
+        (fun x y => Quotient.eq'')
+        (by
+          intro x y hxy
+          rcases hxy with rfl | ⟨j, hx, hy⟩
+          · exact Or.inl rfl
+          · exact Or.inr ⟨j, hx, by rw [hy]; exact P.gluing.flip_mem_block hx⟩)
+        U.isOpen (by
+          intro x hx j
+          exact P.surgeryExternal_target_avoids E he i hx j)).toOpenPartialHomeomorph q)
 
 theorem surgeryExternalPatch_source (P : TorusPairing C) {n : ℕ} (E : BoundaryTori C n)
     (he : ∀ i j, Disjoint (E.collar i).target (P.surgerySideCollar j).target)
@@ -113,10 +125,21 @@ def surgeryInteriorPatch (P : TorusPairing C) (D : C.Components)
   let q : C.interior → P.QuotientSpace := fun x => P.quotientMap x.val
   letI := hu
   exact (C.interior.openPartialHomeomorphSubtypeCoe hu).symm.trans
-    ((P.surgery_quotientMap_isOpenEmbedding C.interior (by
-      intro x hx j hj
-      exact C.model.disjoint_interior_boundary.le_bot
-        ⟨hx, hb (mem_iUnion.mpr ⟨j, hj⟩)⟩)).toOpenPartialHomeomorph q)
+    ((isOpenEmbedding_quotientMap_restrict_of_notMem_blocks (r := P.gluing.setoid)
+        (B := P.gluing.block) P.quotientMap (by
+          have h : Topology.IsQuotientMap (Quotient.mk P.gluing.setoid) :=
+            isQuotientMap_quotient_mk'
+          simpa [TorusPairing.quotientMap] using h)
+        (fun x y => Quotient.eq'')
+        (by
+          intro x y hxy
+          rcases hxy with rfl | ⟨j, hx, hy⟩
+          · exact Or.inl rfl
+          · exact Or.inr ⟨j, hx, by rw [hy]; exact P.gluing.flip_mem_block hx⟩)
+        C.interior.isOpen (by
+          intro x hx j hj
+          exact C.model.disjoint_interior_boundary.le_bot
+            ⟨hx, hb (mem_iUnion.mpr ⟨j, hj⟩)⟩)).toOpenPartialHomeomorph q)
 
 theorem surgeryInteriorPatch_source (P : TorusPairing C) (D : C.Components)
     (hb : (⋃ j, P.gluing.block j) ⊆ C.model.boundary C.Carrier) :

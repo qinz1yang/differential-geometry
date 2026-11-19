@@ -138,7 +138,8 @@ private theorem surgeryOrientation_seam_local
       Orientation.map (Fin 3) (carrierSurgeryPatchTangentEquiv d hz)
         ((o j).orientation z) = f (d z) := by
     intro z hz
-    obtain ⟨x, hxq⟩ := P.surgery_quotientMap_surjective (d z)
+    obtain ⟨x, hxq⟩ := (Quotient.mk''_surjective (s₁ := P.gluing.setoid)) (d z)
+    change P.quotientMap x = d z at hxq
     have hxs : x ∈ (P.leftCollar j).target ∪ (P.rightCollar j).target := by
       have hxqmem : P.quotientMap x ∈ (P.surgerySignedSeam hd j).target := by
         rw [hxq]

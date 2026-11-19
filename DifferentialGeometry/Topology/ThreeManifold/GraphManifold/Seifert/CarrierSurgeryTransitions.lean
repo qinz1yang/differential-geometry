@@ -49,7 +49,7 @@ theorem surgeryExternalCollar_preimage_target (P : TorusPairing C) {n : ℕ}
   · rintro ⟨y, hy, hyx⟩
     have hxy := P.gluing.eq_of_rel_of_notMem
       (P.surgeryExternal_target_notMem_block E he i hy)
-      ((P.surgery_quotientMap_eq_iff y x).mp hyx)
+      (((Quotient.eq' (s₁ := P.gluing.setoid)).mp hyx))
     exact hxy ▸ hy
   · intro hx
     exact ⟨x, hx, rfl⟩
@@ -115,7 +115,7 @@ theorem surgeryExternalCollar_targets_disjoint (P : TorusPairing C) {n : ℕ}
   intro i j hij
   apply disjoint_left.mpr
   intro q hqi hqj
-  obtain ⟨x, rfl⟩ := P.surgery_quotientMap_surjective q
+  obtain ⟨x, rfl⟩ := (Quotient.mk''_surjective (s₁ := P.gluing.setoid)) q
   exact (E.disjoint hij).le_bot
     ⟨(P.surgeryExternalCollar_preimage_target E he i).subset hqi,
       (P.surgeryExternalCollar_preimage_target E he j).subset hqj⟩
@@ -128,7 +128,7 @@ theorem surgeryExternalCollar_seam_disjoint (P : TorusPairing C) {n : ℕ}
     Disjoint (P.surgeryExternalCollar E he i).target (P.surgerySignedSeam hd j).target := by
   apply disjoint_left.mpr
   intro q hqe hqs
-  obtain ⟨x, rfl⟩ := P.surgery_quotientMap_surjective q
+  obtain ⟨x, rfl⟩ := (Quotient.mk''_surjective (s₁ := P.gluing.setoid)) q
   have hx := (P.surgeryExternalCollar_preimage_target E he i).subset hqe
   rw [P.surgerySignedSeam_target] at hqs
   rcases (P.surgerySeamMap_preimage_range hd j).subset hqs with hl | hr

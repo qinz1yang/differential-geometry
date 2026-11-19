@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryBoundary
+public import DifferentialGeometry.Topology.Quotient.SecondCountable
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryFold
 
 @[expose] public section
@@ -29,7 +30,7 @@ abbrev surgeryCarrier (O : ManifoldOrientation k.model P.QuotientSpace 3) : Comp
   smooth := inferInstance
   hausdorff := inferInstance
   compact := inferInstance
-  secondCountable := P.surgery_quotient_secondCountable
+  secondCountable := secondCountableTopology_quotient_of_isClosed_rel P.gluing.isClosed_setOf_rel
   orientation := O
 
 variable (D : C.Components) {n : ℕ} (E : BoundaryTori C n)

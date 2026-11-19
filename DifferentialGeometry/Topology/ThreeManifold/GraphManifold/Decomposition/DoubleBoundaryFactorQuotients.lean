@@ -33,7 +33,19 @@ private theorem doublePort_relation {C D : CompactCarrier.{u}}
       x = y ∨ ∃ t : Torus,
         (x = Sum.inl (E.torusMap 0 t) ∧ y = Sum.inr (F.torusMap 0 (f t))) ∨
         (y = Sum.inl (E.torusMap 0 t) ∧ x = Sum.inr (F.torusMap 0 (f t))) := by
-  erw [TorusPairing.surgery_quotientMap_eq_iff, DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPairing.rel_iff_params]
+  let x' : (C.withBoundarySum D hC hD).Carrier := x
+  let y' : (C.withBoundarySum D hC hD).Carrier := y
+  change (Quotient.mk' (s := (boundaryPortPairing C D hC hD E F f hf).gluing.setoid) x' =
+      Quotient.mk' (s := (boundaryPortPairing C D hC hD E F f hf).gluing.setoid) y') ↔
+    x' = y' ∨ ∃ t : Torus,
+      (x' = Sum.inl (E.torusMap 0 t) ∧ y' = Sum.inr (F.torusMap 0 (f t))) ∨
+      (y' = Sum.inl (E.torusMap 0 t) ∧ x' = Sum.inr (F.torusMap 0 (f t)))
+  rw [Quotient.eq']
+  change (boundaryPortPairing C D hC hD E F f hf).gluing.rel x' y' ↔
+    x' = y' ∨ ∃ t : Torus,
+      (x' = Sum.inl (E.torusMap 0 t) ∧ y' = Sum.inr (F.torusMap 0 (f t))) ∨
+      (y' = Sum.inl (E.torusMap 0 t) ∧ x' = Sum.inr (F.torusMap 0 (f t)))
+  rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPairing.rel_iff_params]
   constructor
   · rintro (he | ⟨j, t, he⟩)
     · exact Or.inl he

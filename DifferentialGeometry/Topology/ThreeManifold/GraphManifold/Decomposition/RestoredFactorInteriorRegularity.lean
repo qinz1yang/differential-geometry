@@ -177,7 +177,7 @@ theorem restoredFactorInterior_isLocalDiffeomorph :
   intro x
   have hFx : IsLocalDiffeomorphAt (𝓡 3) N.model ∞ F x.val := by
     obtain ⟨z, hz⟩ := e.surjective (c.toBallChart.interiorToPunctured x)
-    obtain ⟨w, hw⟩ := P0.surgery_quotientMap_surjective z
+    obtain ⟨w, hw⟩ := (Quotient.mk''_surjective (s₁ := P0.gluing.setoid)) z
     have hval : (e (P0.quotientMap w)).val = x.val :=
       congrArg Subtype.val ((congrArg e hw).trans hz)
     rcases w with y | y

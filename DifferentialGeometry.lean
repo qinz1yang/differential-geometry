@@ -18732,6 +18732,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.Boundary.Mobius
 public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
 public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalRadii
 public import DifferentialGeometry.Geometry.Hyperbolic.Circle
+public import DifferentialGeometry.Geometry.Hyperbolic.CkChartError
 public import DifferentialGeometry.Geometry.Hyperbolic.CkError
 public import DifferentialGeometry.Geometry.Hyperbolic.CkMetricError
 public import DifferentialGeometry.Geometry.Hyperbolic.CkMetricImmersion
@@ -19098,6 +19099,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.ThinRegionMembership
 public import DifferentialGeometry.Geometry.Hyperbolic.TopologicalStability
 public import DifferentialGeometry.Geometry.Hyperbolic.TriangleTrig
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.CollarInterior
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.CoreCapture
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.GlobalDepthTower
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.LoopCollarFamily
@@ -30481,7 +30483,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryShrink
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgerySmoothPatches
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryTangent
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryTopology
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryTransitions
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClassicalInputs
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CliffordBlocks

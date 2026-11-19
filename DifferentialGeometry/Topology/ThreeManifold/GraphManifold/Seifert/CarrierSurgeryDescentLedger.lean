@@ -120,7 +120,7 @@ theorem surgeryFoldOrientation_wellDefined
         P.surgerySeamInverseCoordinates_mem j hys⟩))
       (carrierSurgeryPatchTangentEquiv_congr d hxg hyg hg)
   · have heq : x = y := P.gluing.eq_of_rel_of_notMem
-      (fun j hj => hx ⟨j, hj⟩) ((P.surgery_quotientMap_eq_iff x y).mp hxy)
+      (fun j hj => hx ⟨j, hj⟩) (((Quotient.eq' (s₁ := P.gluing.setoid)).mp hxy))
     subst y
     rfl
 

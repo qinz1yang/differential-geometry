@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.OpenCoreCollar
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.CollarInterior
 public import DifferentialGeometry.Topology.Manifold.HalfLine
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortGeodesicClosedRange
 public import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollarRestriction
@@ -8,6 +9,7 @@ public import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollarRestric
 @[expose] public section
 
 open DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Geometry.Hyperbolic.HyperbolicTruncation
 
 set_option autoImplicit false
 
