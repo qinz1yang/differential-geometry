@@ -799,7 +799,7 @@ private theorem galerkinCoordFieldSymm_lipschitzWith
 
 private theorem galerkinODE_solution_uniqueSymm
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
-    (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {T : ℝ} (_hT : 0 < T)
+    (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {T : ℝ}
     (S : Finset (TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2))
     (V V' : ℝ → TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ)
     (hVcont : ∀ i ∈ S, ContinuousOn (fun t => V t i) (Set.Icc (0 : ℝ) T))
@@ -1525,7 +1525,7 @@ private theorem galerkinForcing_norm_le_ballRadiusSymm
     · filter_upwards [hVco, ae_restrict_mem (μ := volume) measurableSet_Icc] with t htV htmem
       have htmem' : t ∈ Set.Icc (0 : ℝ) T := htmem
       rw [htV, finiteEigenComboHs_coeff, ite_eq_left hi]
-      exact galerkinODE_solution_uniqueSymm (I := I) (M := M) g₀ g_bg a ha_super hT
+      exact galerkinODE_solution_uniqueSymm (I := I) (M := M) g₀ g_bg a ha_super
         (eigenIdxFinset (I := I) (M := M) g₀ N) (U N) W (hUcont N) hUderivN hWcont hWderiv
         hinit i hi htmem'
     · filter_upwards [hVco, hyN_mode i, ae_restrict_mem (μ := volume) measurableSet_Icc]
@@ -2392,7 +2392,7 @@ private theorem deTurckSobolevNHa2Symm_embed_eq_raw_embed_ccTensor02Symm
 private theorem deTurckForcing_jetSpectralMass_preservingSymm
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a)
-    {T : ℝ} (_hT : 0 < T) {d₂ : ℝ} (hd₂_pos : 0 < d₂) (_hd₂_le : d₂ ≤ T)
+    {d₂ : ℝ} (hd₂_pos : 0 < d₂)
     (w : ℝ → TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))
     (hw_ball : ∀ᵐ t ∂(MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) d₂)),
       ‖w t‖ ≤ deTurckRealizabilityRadius (I := I) (M := M) g₀ a ha_super)
@@ -2944,7 +2944,7 @@ theorem exists_contDiff_forcingCoeff_eq
       g₀ g_bg a ha_super hT hT1 hTT₀ gforce hforce hgforce
   obtain ⟨ψ, hψ_ctrl, hψ_ae⟩ :=
     deTurckForcing_jetSpectralMass_preservingSymm (I := I) (M := M)
-      g₀ g_bg a (by omega) hT hd₂_pos hd₂_le
+      g₀ g_bg a (by omega) hd₂_pos
       (fun t => maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
         (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce t)
       hφ_ball φ hφ_ctrl hφ_ae
@@ -3217,7 +3217,7 @@ private theorem tensorL2_ext_of_tensorL2Coeff_jsmooth
 
 omit [BoundarylessManifold I M] in
 private theorem realizedSolutionField_continuousOn_smoothCcToTensorHs
-    (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {T₁ : ℝ} (_hT₁_pos : 0 < T₁)
+    (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {T₁ : ℝ}
     (F : ℝ → SmoothCcTensor g₀ 0 2)
     (φ : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
     (hφ_smooth : ∀ i, ContDiff ℝ ∞ (φ i))
@@ -3288,9 +3288,9 @@ private theorem metricPerturbationPathily_flowDeriv_of_repr
       ccTensorBilinSymm (I := I) g₀
           (Nsec S hδ_lt hδ + rawTensorConnLapSmooth (I := I) g₀ 0 2 S) x v w =
         F_RHS (tensorSectionRealizeMetric (I := I) g₀ S hδ_lt hδ) x v w)
-    {T : ℝ} (_hT : 0 < T) (_hT1 : T ≤ 1)
-    {T₁ : ℝ} (_hT₁_pos : 0 < T₁) (_hT₁_le : T₁ ≤ T)
-    {d₂F : ℝ} (hd₂F_pos : 0 < d₂F) (_hd₂F_le : d₂F ≤ T) (hT₁_le_d2F : T₁ ≤ d₂F)
+    {T : ℝ}
+    {T₁ : ℝ}
+    {d₂F : ℝ} (hd₂F_pos : 0 < d₂F) (hT₁_le_d2F : T₁ ≤ d₂F)
     (u : MaximalRegularitySolutionSpace (I := I) (M := M) (a : ℝ) T)
     (F : ℝ → SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : ∀ t : ℝ, metricCauchySchwarzBound (I := I) (M := M) g₀
@@ -3641,8 +3641,7 @@ private theorem forcingSmoothCoordsRealizeSymm
       (fun t => deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a
         (maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
           (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce t)))
-    (hgforce : ‖gforce‖ ≤ (nemytskiiForcingRadius C₁))
-    (_htrace : timeH1.trace0 _ T u = 0) :
+    (hgforce : ‖gforce‖ ≤ (nemytskiiForcingRadius C₁)) :
     ∃ d₂ : ℝ, 0 < d₂ ∧ d₂ ≤ T ∧
       ∃ f : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ,
       (∀ i, ContDiff ℝ ∞ (f i)) ∧
@@ -3717,7 +3716,6 @@ private theorem realizedSolution_solutionField_smallnessHorizon_Ha2Symm
         (maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
           (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce t)))
     (hgforce : ‖gforce‖ ≤ (nemytskiiForcingRadius C₁))
-    (htrace : timeH1.trace0 _ T u = 0)
     {R₀ : ℝ} (hR₀ : 0 < R₀) :
     ∃ d₂ : ℝ, 0 < d₂ ∧ d₂ ≤ T ∧
       ∀ t ∈ Set.Icc (0 : ℝ) d₂, ∀ S : SmoothCcTensor g₀ 0 2,
@@ -3729,7 +3727,7 @@ private theorem realizedSolution_solutionField_smallnessHorizon_Ha2Symm
   classical
   obtain ⟨d₂F, hd₂F_pos, hd₂F_le, f, hf_smooth, hf_mass, hf_id, _⟩ :=
     forcingSmoothCoordsRealizeSymm (C₁ := C₁) (C₂ := C₂) (hMix := hMix) (I := I) (M := M) g₀ g_bg a ha_super hT hT1 hTT₀ u gforce
-      hduh hforce hgforce htrace
+      hduh hforce hgforce
   obtain ⟨B, hB_sum, hB_le⟩ := hf_mass 0 ((a : ℝ) + 2) (by positivity)
   obtain ⟨d₂, hd₂_pos, hd₂_le, hbound⟩ :=
     tensorHs_smallTime_norm_le_of_perModeConvolution (I := I) (M := M)
@@ -3754,14 +3752,11 @@ private theorem realizedSolution_solutionField_smallnessHorizon_Ha2Symm
 
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (ccTensor02Symm) in
 private theorem realizedForcingCoord_eq_smoothNSymm
-    (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ) (C₁ C₂ : ℝ≥0)
+    (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a)
     {T : ℝ} (hT : 0 < T)
-    (_hTT₀ : T ≤ (nemytskiiExistenceTime C₁ C₂
-      ‖deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a
-        (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))‖))
-    {T₁ : ℝ} (hT₁_pos : 0 < T₁) (hT₁_le : T₁ ≤ T)
-    {d₂F : ℝ} (hd₂F_pos : 0 < d₂F) (_hd₂F_le : d₂F ≤ T) (hT₁_le_d2F : T₁ ≤ d₂F)
+    {T₁ : ℝ} (hT₁_le : T₁ ≤ T)
+    {d₂F : ℝ} (hd₂F_pos : 0 < d₂F) (hT₁_le_d2F : T₁ ≤ d₂F)
     (u : MaximalRegularitySolutionSpace (I := I) (M := M) (a : ℝ) T)
     (gforce : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T)
     (hduh : u = maximalRegularityDuhamelMap (I := I) (M := M) (a : ℝ) hT
@@ -3839,7 +3834,7 @@ private theorem realizedForcingCoord_eq_smoothNSymm
   have hfield_cont : ContinuousOn
       (fun t : ℝ => smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) (F t))
       (Set.Icc (0 : ℝ) T₁) :=
-    realizedSolutionField_continuousOn_smoothCcToTensorHs (I := I) (M := M) g₀ a hT₁_pos F φ hφ_smooth
+    realizedSolutionField_continuousOn_smoothCcToTensorHs (I := I) (M := M) g₀ a F φ hφ_smooth
       hcoeff hmodemass
   have hu_eq : u = recentredCarrier (I := I) (M := M) hT
       (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce := by
@@ -4053,7 +4048,7 @@ theorem deTurckRicci_forcingBootstrap_symm
   intro T hT hT1 hTT₀ u gforce hduh hforce hgforce htrace
   obtain ⟨d₂F, hd₂F_pos, hd₂F_le, f, hf_smooth, hf_mass, hf_id, hforce_coord⟩ :=
     forcingSmoothCoordsRealizeSymm (C₁ := C₁) (C₂ := C₂) (hMix := hMix) (I := I) (M := M) g₀ g_bg a ha_super hT hT1 hTT₀ u gforce
-      hduh hforce hgforce htrace
+      hduh hforce hgforce
   refine ⟨d₂F, hd₂F_pos, hd₂F_le, f, hf_smooth, hf_mass, hf_id, ?_⟩
   set R₀ : ℝ := (Classical.choose
     (exists_deTurckSobolev_fiber_bound_on_ball_of_supercritical (I := I) (M := M) g₀ a (by omega))).1 with hR₀_def
@@ -4062,10 +4057,10 @@ theorem deTurckRicci_forcingBootstrap_symm
       (exists_deTurckSobolev_fiber_bound_on_ball_of_supercritical (I := I) (M := M) g₀ a (by omega))).1
   refine ⟨R₀, hR₀_pos, ?_, ?_⟩
   · exact realizedSolution_solutionField_smallnessHorizon_Ha2Symm (C₁ := C₁) (C₂ := C₂) (hMix := hMix) (I := I) (M := M) g₀ g_bg a ha_super
-      hT hT1 hTT₀ u gforce hduh hforce hgforce htrace hR₀_pos
+      hT hT1 hTT₀ u gforce hduh hforce hgforce hR₀_pos
   · intro T₁ hT₁_pos hT₁_le hT₁_le_d2F Ffam δ hδ_lt hδ h_pin hball
-    exact realizedForcingCoord_eq_smoothNSymm (C₁ := C₁) (C₂ := C₂) (I := I) (M := M) g₀ g_bg a (by omega)
-      hT hTT₀ hT₁_pos hT₁_le hd₂F_pos hd₂F_le hT₁_le_d2F u gforce hduh hforce htrace
+    exact realizedForcingCoord_eq_smoothNSymm (I := I) (M := M) g₀ g_bg a (by omega)
+      hT hT₁_le hd₂F_pos hT₁_le_d2F u gforce hduh hforce htrace
       Ffam hδ_lt hδ f hf_id hf_smooth hf_mass hforce_coord h_pin hball
 
 theorem maxreg_solution_jointly_smooth_representative_of_nemytskii
@@ -4084,10 +4079,10 @@ theorem maxreg_solution_jointly_smooth_representative_of_nemytskii
       ccTensorBilinSymm (I := I) g₀
           (Nsec S hδ_lt hδ + rawTensorConnLapSmooth (I := I) g₀ 0 2 S) x v w =
         F_RHS (tensorSectionRealizeMetric (I := I) g₀ S hδ_lt hδ) x v w)
-    {T : ℝ} (hT : 0 < T) (hT1 : T ≤ 1)
+    {T : ℝ} (hT : 0 < T)
     (u : MaximalRegularitySolutionSpace (I := I) (M := M) (a : ℝ) T)
     (htrace : timeH1.trace0 _ T u = 0)
-    {d₂F : ℝ} (hd₂F_pos : 0 < d₂F) (hd₂F_le : d₂F ≤ T)
+    {d₂F : ℝ} (hd₂F_pos : 0 < d₂F)
     (f : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
     (hf_smooth : ∀ i, ContDiff ℝ ∞ (f i))
     (hf_mass : ∀ (j : ℕ) (τ : ℝ), 0 ≤ τ →
@@ -4344,7 +4339,7 @@ theorem maxreg_solution_jointly_smooth_representative_of_nemytskii
             (Nsec (F t) hδ_lt (hF_small t))) i :=
     hForceRepr_fam hT₁_pos hT₁_le hT₁_le_d2F F hδ_lt hF_small hF_pin hball
   have hF_flow := metricPerturbationPathily_flowDeriv_of_repr (I := I) (M := M) g₀ a
-    F_RHS Nsec hRepr hT hT1 hT₁_pos hT₁_le hd₂F_pos hd₂F_le hT₁_le_d2F u F hδ_lt hF_small
+    F_RHS Nsec hRepr hd₂F_pos hT₁_le_d2F u F hδ_lt hF_small
     hF_pin f hf_smooth hf_mass hf_id hForceRepr
   have hcoeff : ∀ t ∈ Set.Icc (0 : ℝ) T₁,
       ∀ (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2),
@@ -4390,7 +4385,7 @@ theorem maxreg_solution_jointly_smooth_representative_of_tame_nemytskii
       ccTensorBilinSymm (I := I) g₀
           (Nsec S hδ_lt hδ + rawTensorConnLapSmooth (I := I) g₀ 0 2 S) x v w =
         F_RHS (tensorSectionRealizeMetric (I := I) g₀ S hδ_lt hδ) x v w)
-    {T : ℝ} (hT : 0 < T) (hT1 : T ≤ 1)
+    {T : ℝ} (hT : 0 < T)
     (u : MaximalRegularitySolutionSpace (I := I) (M := M) (a : ℝ) T)
     (htrace : timeH1.trace0 _ T u = 0)
     (f : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ)
@@ -4606,7 +4601,7 @@ theorem maxreg_solution_jointly_smooth_representative_of_tame_nemytskii
             (Nsec (F t) hδ_lt (hF_small t))) i :=
     hForce F hδ_lt hF_small hF_pin hball
   have hF_flow := metricPerturbationPathily_flowDeriv_of_repr (I := I) (M := M) g₀ a
-    F_RHS Nsec hRepr hT hT1 hT (le_refl T) hT (le_refl T) (le_refl T) u F hδ_lt hF_small
+    F_RHS Nsec hRepr hT (le_refl T) u F hδ_lt hF_small
     hF_pin f hf_smooth hf_mass hf_id hForceRepr
   have hcoeff : ∀ t ∈ Set.Icc (0 : ℝ) T,
       ∀ (i : Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g₀ 0 2),

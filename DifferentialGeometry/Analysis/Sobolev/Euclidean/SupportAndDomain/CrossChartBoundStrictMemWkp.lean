@@ -64,7 +64,7 @@ private lemma chosenWeakPartial_ae_eq_on_subset
     {d : ℕ}
     {p : ℝ≥0∞} (hp_one : 1 ≤ p)
     {Ω Ω' : Set (EuclideanSpace ℝ (Fin d))}
-    (_hΩ : IsOpen Ω) (hΩ' : IsOpen Ω') (hΩΩ' : Ω' ⊆ Ω)
+    (hΩ' : IsOpen Ω') (hΩΩ' : Ω' ⊆ Ω)
     {u : EuclideanSpace ℝ (Fin d) → ℝ}
     (hu : DeGiorgi.MemW1p (d := d) p u Ω) (i : Fin d) :
     chosenWeakPartialOrZero (d := d) p i u Ω =ᵐ[volume.restrict Ω']
@@ -101,8 +101,8 @@ private lemma iterWeakPartial_ae_eq_of_ae_zero_open_subset
     {d : ℕ}
     {h : ℕ} {p : ℝ≥0∞} (hp_one : 1 ≤ p)
     {Ω Ω' U : Set (EuclideanSpace ℝ (Fin d))}
-    (hΩ : IsOpen Ω) (hΩ' : IsOpen Ω') (hU_open : IsOpen U)
-    (hΩΩ' : Ω' ⊆ Ω) (hU_sub : U ⊆ Ω) (_hU_contains : Ω \ Ω' ⊆ U)
+    (hΩ' : IsOpen Ω') (hU_open : IsOpen U)
+    (hΩΩ' : Ω' ⊆ Ω) (hU_sub : U ⊆ Ω)
     {u : EuclideanSpace ℝ (Fin d) → ℝ}
     (hu_mem : MemWkp (d := d) h p u Ω)
     (hu_zero : u =ᵐ[volume.restrict U] (fun _ => 0))
@@ -128,7 +128,7 @@ private lemma iterWeakPartial_ae_eq_of_ae_zero_open_subset
           rw [MemWkp_succ] at hu_mem; exact hu_mem.1
         have h_ae_eq : chosenWeakPartialOrZero (d := d) p (α 0) u Ω =ᵐ[volume.restrict U]
             chosenWeakPartialOrZero (d := d) p (α 0) u U :=
-          chosenWeakPartial_ae_eq_on_subset (d := d) hp_one hΩ hU_open hU_sub hu_memW1p (α 0)
+          chosenWeakPartial_ae_eq_on_subset (d := d) hp_one hU_open hU_sub hu_memW1p (α 0)
         have h_ae_zero : chosenWeakPartialOrZero (d := d) p (α 0) u U =ᵐ[volume.restrict U]
             (fun _ => 0) :=
           chosenWeakPartialOrZero_ae_zero_of_ae_zero (d := d) hp_one hU_open hu_zero (α 0)
@@ -137,7 +137,7 @@ private lemma iterWeakPartial_ae_eq_of_ae_zero_open_subset
         rw [hf_def, hg_def]
         have hu_memW1p : DeGiorgi.MemW1p (d := d) p u Ω := by
           rw [MemWkp_succ] at hu_mem; exact hu_mem.1
-        exact chosenWeakPartial_ae_eq_on_subset (d := d) hp_one hΩ hΩ' hΩΩ'
+        exact chosenWeakPartial_ae_eq_on_subset (d := d) hp_one hΩ' hΩΩ'
           hu_memW1p (α 0)
       have h_ih : iterWeakPartial (d := d) p h (fun i : Fin h => α i.succ) f Ω
           =ᵐ[volume.restrict Ω']
@@ -157,25 +157,19 @@ private lemma iterWeakPartial_ae_eq_tsupport_subset
     (hΩ : IsOpen Ω) (hΩ' : IsOpen Ω') (hΩΩ' : Ω' ⊆ Ω)
     {u : EuclideanSpace ℝ (Fin d) → ℝ}
     (hu_mem : MemWkp (d := d) j p u Ω)
-    (hu_support : tsupport u ⊆ Ω')
     (α : Fin j → Fin d) :
     iterWeakPartial (d := d) p j α u Ω =ᵐ[volume.restrict Ω']
       iterWeakPartial (d := d) p j α u Ω' := by
   set U : Set (EuclideanSpace ℝ (Fin d)) := Ω \ tsupport u with hU_def
   have hU_open : IsOpen U := hΩ.sdiff (isClosed_tsupport _)
   have hU_sub : U ⊆ Ω := fun x hx => hx.1
-  have hU_contains : Ω \ Ω' ⊆ U := by
-    intro x hx
-    refine ⟨hx.1, ?_⟩
-    intro hx_support
-    exact hx.2 (hu_support hx_support)
   have hu_zero : u =ᵐ[volume.restrict U] (fun _ => 0) := by
     refine (ae_restrict_iff' hU_open.measurableSet).mpr ?_
     refine Filter.Eventually.of_forall ?_
     intro x hx
     exact image_eq_zero_of_notMem_tsupport hx.2
   exact iterWeakPartial_ae_eq_of_ae_zero_open_subset (d := d) hp_one
-    hΩ hΩ' hU_open hΩΩ' hU_sub hU_contains hu_mem hu_zero α
+    hΩ' hU_open hΩΩ' hU_sub hu_mem hu_zero α
 
 lemma wkpNorm_eq_of_tsupport_subset
     {d : ℕ}
@@ -198,7 +192,7 @@ lemma wkpNorm_eq_of_tsupport_subset
         refine ⟨DeGiorgi.MemW1pWitness.restrict (d := d) hΩ' hΩΩ'
           hu.1.someWitness |>.memW1p, fun i => ?_⟩
         exact (MemWkp_congr_ae (d := d) hp_one hΩ'
-          (chosenWeakPartial_ae_eq_on_subset (d := d) hp_one hΩ hΩ' hΩΩ' hu.1 i)).mp
+          (chosenWeakPartial_ae_eq_on_subset (d := d) hp_one hΩ' hΩΩ' hu.1 i)).mp
             (ih (hu.2 i))
   have h_norm_eq : iteratedWeakSobolevNorm (d := d) k p u Ω = iteratedWeakSobolevNorm (d := d) k p u
     Ω' := by
@@ -213,7 +207,7 @@ lemma wkpNorm_eq_of_tsupport_subset
     have h_iter_ae : iterWeakPartial (d := d) p j α u Ω =ᵐ[volume.restrict Ω']
         iterWeakPartial (d := d) p j α u Ω' :=
       iterWeakPartial_ae_eq_tsupport_subset (d := d) hp_one hΩ hΩ' hΩΩ'
-        hu_mem_j hu_support α
+        hu_mem_j α
     have h_iter_zero_on_diff :
         iterWeakPartial (d := d) p j α u Ω =ᵐ[volume.restrict (Ω \ Ω')]
           (fun _ => 0) := by
@@ -238,7 +232,7 @@ lemma wkpNorm_eq_of_tsupport_subset
                 =ᵐ[volume.restrict U] (fun _ => 0) := by
               have h_ae_eq : chosenWeakPartialOrZero (d := d) p (α' 0) v Ω =ᵐ[volume.restrict U]
                   chosenWeakPartialOrZero (d := d) p (α' 0) v U :=
-                chosenWeakPartial_ae_eq_on_subset (d := d) hp_one hΩ hU_open' hU_sub'
+                chosenWeakPartial_ae_eq_on_subset (d := d) hp_one hU_open' hU_sub'
                   hv_memW1p (α' 0)
               have h_ae_zero : chosenWeakPartialOrZero (d := d) p (α' 0) v U =ᵐ[volume.restrict U]
                   (fun _ => 0) :=
@@ -295,7 +289,7 @@ private lemma eLpNorm_iterWeakPartial_Ω_le_Ω'_with_U
     {j : ℕ} {p : ℝ≥0∞} (hp_one : 1 ≤ p)
     {Ω Ω' U : Set (EuclideanSpace ℝ (Fin d))}
     (hΩ : IsOpen Ω) (hΩ' : IsOpen Ω') (hU_open : IsOpen U)
-    (hΩΩ' : Ω' ⊆ Ω) (hU_sub : U ⊆ Ω) (_hU_contains : Ω \ Ω' ⊆ U)
+    (hΩΩ' : Ω' ⊆ Ω) (hU_sub : U ⊆ Ω)
     {u : EuclideanSpace ℝ (Fin d) → ℝ}
     (hu_mem : MemWkp (d := d) j p u Ω')
     (hu_zero_U : u =ᵐ[volume.restrict U] (fun _ => 0))
@@ -314,13 +308,13 @@ private lemma eLpNorm_iterWeakPartial_Ω_le_Ω'_with_U
       by_cases hu_memW1p_Ω : DeGiorgi.MemW1p (d := d) p u Ω
       · have h_ae_f : f_Ω =ᵐ[volume.restrict Ω'] f_Ω' := by
           rw [hf_Ω_def, hf_Ω'_def]
-          exact chosenWeakPartial_ae_eq_on_subset (d := d) hp_one hΩ hΩ' hΩΩ'
+          exact chosenWeakPartial_ae_eq_on_subset (d := d) hp_one hΩ' hΩΩ'
             hu_memW1p_Ω (α 0)
         have hf_Ω_zero_U : f_Ω =ᵐ[volume.restrict U] (fun _ => 0) := by
           rw [hf_Ω_def]
           have h_ae_eq : chosenWeakPartialOrZero (d := d) p (α 0) u Ω =ᵐ[volume.restrict U]
               chosenWeakPartialOrZero (d := d) p (α 0) u U :=
-            chosenWeakPartial_ae_eq_on_subset (d := d) hp_one hΩ hU_open hU_sub hu_memW1p_Ω (α 0)
+            chosenWeakPartial_ae_eq_on_subset (d := d) hp_one hU_open hU_sub hu_memW1p_Ω (α 0)
           have h_ae_zero : chosenWeakPartialOrZero (d := d) p (α 0) u U =ᵐ[volume.restrict U]
               (fun _ => 0) :=
             chosenWeakPartialOrZero_ae_zero_of_ae_zero (d := d) hp_one hU_open hu_zero_U (α 0)
@@ -473,7 +467,7 @@ lemma wkpNorm_le_of_tsupport_subset_mem_small
       hΩ.measurableSet hΩ'.measurableSet hΩΩ' h_iter_zero_on_diff
   rw [h_eLp_Ω_eq_Ω']
   exact eLpNorm_iterWeakPartial_Ω_le_Ω'_with_U (d := d) hp_one hΩ hΩ' hU_open hΩΩ' hU_sub
-    h_diff_sub_U hu_mem_j hu_zero_U α
+    hu_mem_j hu_zero_U α
 
 lemma wkpNorm_le_of_tsupport_subset_mem_small_one
     {d : ℕ}
