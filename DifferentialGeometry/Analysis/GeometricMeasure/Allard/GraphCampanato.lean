@@ -109,10 +109,10 @@ private theorem graph_normal_bound : ∀ (n ℓ : ℕ) (q : EuclideanSpace ℝ (
   intro n ℓ q A x y hA
   have hl : ∀ (a : EuclideanSpace ℝ (Fin n)) (b : EuclideanSpace ℝ (Fin ℓ)) (i : Fin n), EuclideanSpace.finAddEquivProd.symm (a, b) (Fin.castAdd ℓ i) = a i := by
     intro a b i
-    simp 
+    simp
   have hr : ∀ (a : EuclideanSpace ℝ (Fin n)) (b : EuclideanSpace ℝ (Fin ℓ)) (j : Fin ℓ), EuclideanSpace.finAddEquivProd.symm (a, b) (Fin.natAdd n j) = b j := by
     intro a b j
-    simp 
+    simp
   have hadd : ∀ (a a' : EuclideanSpace ℝ (Fin n)) (b b' : EuclideanSpace ℝ (Fin ℓ)),
       EuclideanSpace.finAddEquivProd.symm (a + a', b + b') = EuclideanSpace.finAddEquivProd.symm (a, b) + EuclideanSpace.finAddEquivProd.symm (a', b') := by
     intro a a' b b'
@@ -437,7 +437,7 @@ private theorem hilbertSchmidtInner_swap : ∀ (n ℓ : ℕ) (H : EuclideanSpace
     intro x y
     rw [EuclideanSpace.real_norm_sq_eq, EuclideanSpace.real_norm_sq_eq,
       EuclideanSpace.real_norm_sq_eq, Fin.sum_univ_add]
-    simp 
+    simp
   have hE₁ : ∀ i : Fin n, (EuclideanSpace.single (Fin.castAdd ℓ i) (1 : ℝ) : EuclideanSpace ℝ (Fin (n + ℓ))) =
       EuclideanSpace.finAddEquivProd.symm (EuclideanSpace.single i 1, 0) := by
     intro i
@@ -599,7 +599,6 @@ private theorem graph_plane_algebra : ∀ (n ℓ : ℕ), ∃ L₀ : ℝ, 0 < L�
     exact (continuous_const.clm_comp
       ((graphProj_smooth n ℓ).1.continuous.clm_comp continuous_const)).congr
       fun A => (hmap _).symm
-
 
 private theorem ae_tendsto_hilbertSchmidt_average : ∀ (n m k : ℕ) (G : EuclideanSpace ℝ (Fin n) → (EuclideanSpace ℝ (Fin m) →L[ℝ] EuclideanSpace ℝ (Fin k))) (B : ℝ), Measurable G → (∀ x, ‖G x‖ ≤ B) → ∀ᵐ z ∂(volume : Measure (EuclideanSpace ℝ (Fin n))), Tendsto (fun t : ℝ => (volume (closedBall z t))⁻¹ * ∫⁻ x in closedBall z t, ENNReal.ofReal (ContinuousLinearMap.hilbertSchmidtInner (G x - G z) (G x - G z))) (𝓝[>] 0) (𝓝 0) := by
   intro n m k G B hG hB

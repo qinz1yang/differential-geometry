@@ -130,7 +130,6 @@ private theorem measurable_tangentProjection_of_isVarifoldOf {n ℓ : ℕ}
   exact (Grassmannian.continuous_starProjection.comp_aestronglyMeasurable
     hPm.aestronglyMeasurable).congr hEq.symm
 
-
 private theorem key : ∀ (n : ℕ), 1 ≤ n → ∀ (p : ℝ), (n : ℝ) < p → ∀ (δ ρ : ℝ), 0 < δ →
       δ ≤ (p - n) / (4 * p) → 0 < ρ →
       ∀ {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -1160,7 +1159,6 @@ theorem monotonicity_bounds_of_allardBounds {n ℓ : ℕ} (hn : 1 ≤ n) {p : �
             ENNReal.ofReal (‖x - (Q x) x‖ ^ 2 / ‖x‖ ^ (n + 2)) ∂V.weight :=
           lintegral_congr_ae (ae_restrict_of_ae hPQ)
     _ ≤ _ := k3
-
 
 theorem conical_height_bound_of_allardBounds
     (hConical :
