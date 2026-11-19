@@ -19,20 +19,20 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompositio
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-theorem cycleRimChart_false_false_apply (p : Circle × (ℝ × ℝ)) :
+private theorem cycleRimChart_false_false_apply (p : Circle × (ℝ × ℝ)) :
     cycleRimChart false false p = cycleBallAmbient false ((1 + (1 / 16 : ℝ) * p.2.2) •
       ((Handle.stereoChart northPole).symm ((1 + (1 / 16 : ℝ) * p.2.1) • planeOfCircle p.1) :
         E3)) := by
   rfl
 
-theorem cycleRimChart_false_false_eq_handle (θ : Circle) (x : ℝ) :
+private theorem cycleRimChart_false_false_eq_handle (θ : Circle) (x : ℝ) :
     cycleRimChart false false (θ, (x, 0)) =
       cycleHandleChart false ((1 + (1 / 16 : ℝ) * x) • planeOfCircle θ, 0) := by
   rw [cycleRimChart_false_false_apply, cycleHandleChart_eq]
   simp only [mul_zero, add_zero, one_smul, Bool.false_eq_true, ↓reduceIte]
   rw [cycleHandleRadius_inner (by norm_num), add_zero, one_smul]
 
-theorem edgeHeightR_cycleRimChart (θ : Circle) {x : ℝ} (hx : |x| < 2) :
+private theorem edgeHeightR_cycleRimChart (θ : Circle) {x : ℝ} (hx : |x| < 2) :
     edgeHeightR (cycleRimChart false false (θ, (x, 0))) = (1 + (1 / 16 : ℝ) * x) ^ 2 := by
   have hpos : 0 < 1 + (1 / 16 : ℝ) * x := by
     have hx' := (abs_lt.1 hx).1
@@ -45,7 +45,7 @@ theorem edgeHeightR_cycleRimChart (θ : Circle) {x : ℝ} (hx : |x| < 2) :
   rw [cycleRimChart_false_false_eq_handle, edgeHeightR_chart hbox,
     norm_smul_planeOfCircle hpos]
 
-theorem not_linear_height_cycleRimChart (lam : ℝ) :
+private theorem not_linear_height_cycleRimChart (lam : ℝ) :
     ¬ ∀ p ∈ (cycleRimChart false false).source,
       ∃ hx : cycleRimChart false false p ∈ sphereEdgeBundle.source,
         sphereEdgeBundle.height ⟨cycleRimChart false false p, hx⟩ - sphereEdgeBundle.level =

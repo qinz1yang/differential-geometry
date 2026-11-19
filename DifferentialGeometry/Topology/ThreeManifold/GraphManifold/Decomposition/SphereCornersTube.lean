@@ -28,7 +28,7 @@ def circHandleW : Bool → ℝ → Circle → E2
   | false, ψ, θ => ψ • planeOfCircle θ
   | true, ψ, θ => (4 / ψ) • planeOfCircle (circleAntipode θ)
 
-theorem abs_sixteen_mul_lt {s : ℝ} (h : |16 * s| < 2) : -(1 / 8) < s ∧ s < 1 / 8 := by
+private theorem abs_sixteen_mul_lt {s : ℝ} (h : |16 * s| < 2) : -(1 / 8) < s ∧ s < 1 / 8 := by
   rw [abs_lt] at h
   constructor <;> linarith [h.1, h.2]
 
@@ -66,7 +66,7 @@ theorem circHandleS_mem (σ' : Bool) {r : ℝ} (hr : 0 < r) (h : |16 * circSlack
     field_simp
     ring
 
-theorem circHandleW_norm (b : Bool) {ψ : ℝ} (hψ : 0 < ψ) (θ : Circle) :
+private theorem circHandleW_norm (b : Bool) {ψ : ℝ} (hψ : 0 < ψ) (θ : Circle) :
     ‖circHandleW b ψ θ‖ = if b then 4 / ψ else ψ := by
   cases b
   · exact norm_smul_planeOfCircle hψ θ
@@ -81,7 +81,7 @@ theorem circHandleW_norm_sq (b : Bool) {ψ : ℝ} (hψ : 0 < ψ) (θ : Circle) :
     rw [div_pow]
     norm_num
 
-theorem circHandleW_mem_ball (b : Bool) {ψ : ℝ} (hψ : 0 < ψ) (θ : Circle)
+private theorem circHandleW_mem_ball (b : Bool) {ψ : ℝ} (hψ : 0 < ψ) (θ : Circle)
     (h : |16 * circSlack false b ψ| < 2) : circHandleW b ψ θ ∈ Metric.ball (0 : E2) 2 := by
   have hb := abs_sixteen_mul_lt h
   rw [Metric.mem_ball, dist_zero_right]
@@ -89,7 +89,7 @@ theorem circHandleW_mem_ball (b : Bool) {ψ : ℝ} (hψ : 0 < ψ) (θ : Circle)
   have hn := norm_nonneg (circHandleW b ψ θ)
   nlinarith
 
-theorem circTube_mem_edgeBox {b σ' : Bool} {u : ℝ × ℝ} (hu : u ∈ circPlaneTarget b σ')
+private theorem circTube_mem_edgeBox {b σ' : Bool} {u : ℝ × ℝ} (hu : u ∈ circPlaneTarget b σ')
     (θ : Circle) :
     (circHandleW b u.1 θ, handleRadiusParam b (circHandleS σ' u.2)) ∈ edgeBox :=
   ⟨circHandleW_mem_ball b hu.1 θ hu.2.2.1,
@@ -99,8 +99,8 @@ theorem handleRadiusParam_involutive (b : Bool) (s : ℝ) :
     handleRadiusParam b (handleRadiusParam b s) = s := by
   cases b <;> simp [handleRadiusParam]
 
-theorem sphereCircleChart_eq_handle {b σ' : Bool} {u : ℝ × ℝ} (hu : u ∈ circPlaneTarget b σ')
-    (θ : Circle) :
+private theorem sphereCircleChart_eq_handle {b σ' : Bool} {u : ℝ × ℝ}
+    (hu : u ∈ circPlaneTarget b σ') (θ : Circle) :
     sphereCircleChart (sphereCircleEquiv.symm u, θ) =
       cycleHandleChart b (circHandleW b u.1 θ, handleRadiusParam b (circHandleS σ' u.2)) := by
   have hr := (circHandleS_mem σ' hu.2.1 hu.2.2.2).2.1
@@ -154,14 +154,14 @@ section Tube
 
 variable {b σ' : Bool} {x : sphereCircleDomain}
 
-theorem circTube_eq_handle
+private theorem circTube_eq_handle
     (hx : sphereCircleEquiv (sphereCircleProj x).val ∈ circPlaneTarget b σ') :
     x.val = cycleHandleChart b
       (circHandleW b (circCoordL false (sphereCircleProj x).val) (sphereCircleChart.symm x.val).2,
         handleRadiusParam b (circHandleS σ' (circCoordL true (sphereCircleProj x).val))) :=
   (circDomain_eq_chart x).trans (sphereCircleChart_eq_handle hx _)
 
-theorem circTube_mem_box
+private theorem circTube_mem_box
     (hx : sphereCircleEquiv (sphereCircleProj x).val ∈ circPlaneTarget b σ') :
     (circHandleW b (circCoordL false (sphereCircleProj x).val) (sphereCircleChart.symm x.val).2,
         handleRadiusParam b (circHandleS σ' (circCoordL true (sphereCircleProj x).val))) ∈

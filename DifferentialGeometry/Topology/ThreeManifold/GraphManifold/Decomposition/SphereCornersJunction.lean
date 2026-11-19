@@ -22,7 +22,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompositio
 
 local notation "E1" => EuclideanSpace ℝ (Fin 1)
 
-theorem CircleBundle.eq_of_fibre_eq {W : CompactCarrier.{u}} {R : CircleBundle W}
+private theorem CircleBundle.eq_of_fibre_eq {W : CompactCarrier.{u}} {R : CircleBundle W}
     {c c' : R.Base} (h : R.fibre c = R.fibre c') (hne : (R.fibre c).Nonempty) : c = c' := by
   obtain ⟨_, y, hy, rfl⟩ := hne
   have hy' : (y : W.Carrier) ∈ R.fibre c' := h ▸ ⟨y, hy, rfl⟩
@@ -57,16 +57,16 @@ theorem circEnd_val (e : sphereEdgeBundle.EdgeEnd) :
   rw [Equiv.apply_symm_apply] at h
   exact h
 
-theorem edgeEndLabel_symm (e : sphereEdgeBundle.EdgeEnd) :
+private theorem edgeEndLabel_symm (e : sphereEdgeBundle.EdgeEnd) :
     edgeEndLabel (sphereEdgeEndEquiv.symm e) = circEndLabel e := by
   change (circEndSide e != circEndEnd e) = (circEndSide e ^^ circEndEnd e)
   cases circEndSide e <;> cases circEndEnd e <;> rfl
 
-theorem sphereHorizontal_eq_circEndLabel (e : sphereEdgeBundle.EdgeEnd) :
+private theorem sphereHorizontal_eq_circEndLabel (e : sphereEdgeBundle.EdgeEnd) :
     sphereHorizontal e = sphereResidual (circEndLabel e) := by
   rw [sphereHorizontal, edgeEndLabel_symm]
 
-theorem sphereEdge_rim_eq (b e : Bool) :
+private theorem sphereEdge_rim_eq (b e : Bool) :
     sphereEdgeBundle.rim (edgeInterval b (iccEnd e)) =
       sphereCircleBundle.fibre (circCornerChart b e (0, 0)) := by
   have h1 := cycleS3Handle_rim b (iccEnd e)
@@ -86,7 +86,7 @@ theorem sphereEdge_rim_eq (b e : Bool) :
   · rintro ⟨θ, rfl⟩
     exact ⟨(θ, (0, 0)), rfl, hc θ⟩
 
-theorem sphereCircleBundle_fibre_nonempty (c : sphereCircleBaseOpens) :
+private theorem sphereCircleBundle_fibre_nonempty (c : sphereCircleBaseOpens) :
     (sphereCircleBundle.fibre c).Nonempty := by
   rw [sphereCircleBundle_fibre]
   exact range_nonempty _
@@ -107,7 +107,7 @@ theorem sphereResidualHeight_injective : Injective sphereResidualHeight := by
   intro b b' h
   cases b <;> cases b' <;> first | rfl | norm_num [sphereResidualHeight] at h
 
-theorem horizontal_eq_sphereHorizontal (e : sphereEdgeBundle.EdgeEnd) :
+private theorem horizontal_eq_sphereHorizontal (e : sphereEdgeBundle.EdgeEnd) :
     J.horizontal e = sphereHorizontal e := by
   obtain ⟨c, hc⟩ := sphereResidual_surjective (J.horizontal e)
   obtain ⟨a, rfl⟩ := sphereEdgeEndEquiv.surjective e
@@ -207,7 +207,7 @@ theorem circDomain_mem_residualNear (σ : Bool) (x : sphereCircleDomain) :
   · rw [residualNear_sphereResidual_true]
     exact mem_univ _
 
-theorem circHandleS_mem_Icc_iff {σ' : Bool} {r : ℝ} (hr : 0 < r)
+private theorem circHandleS_mem_Icc_iff {σ' : Bool} {r : ℝ} (hr : 0 < r)
     (h : |16 * circSlack true σ' r| < 2) :
     circHandleS σ' r ∈ Icc (0 : ℝ) 1 ↔ 0 ≤ circSlack true σ' r := by
   obtain ⟨-, -, h1, h2⟩ := circHandleS_mem σ' hr h
@@ -239,7 +239,8 @@ theorem handleRadiusParam_mem_Icc_iff (b : Bool) {s : ℝ} :
     rwa [handleRadiusParam_involutive] at h'
   · exact handleRadiusParam_mem_Icc b
 
-theorem circSlack_mem_Icc_iff (a σ : Bool) {t : ℝ} (ht : 0 < t) (h : |16 * circSlack a σ t| < 2) :
+private theorem circSlack_mem_Icc_iff (a σ : Bool) {t : ℝ} (ht : 0 < t)
+    (h : |16 * circSlack a σ t| < 2) :
     t ∈ Icc (1 : ℝ) 4 ↔ 0 ≤ circSlack a σ t := by
   have h' : |circSlack a σ t| < 1 / 8 := by
     rw [abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 16)] at h
@@ -256,12 +257,12 @@ theorem circSlack_mem_Icc_iff (a σ : Bool) {t : ℝ} (ht : 0 < t) (h : |16 * ci
 
 end TubePoint
 
-theorem contDiff_handleRadiusParam (b : Bool) : ContDiff ℝ ∞ (handleRadiusParam b) := by
+private theorem contDiff_handleRadiusParam (b : Bool) : ContDiff ℝ ∞ (handleRadiusParam b) := by
   cases b
   · exact contDiff_id
   · exact contDiff_const.sub contDiff_id
 
-theorem hasDerivAt_handleRadiusParam (b : Bool) (t : ℝ) :
+private theorem hasDerivAt_handleRadiusParam (b : Bool) (t : ℝ) :
     HasDerivAt (handleRadiusParam b) (bif b then -1 else 1) t := by
   cases b
   · exact hasDerivAt_id t
@@ -279,13 +280,13 @@ def circDescendedBase (e : sphereEdgeBundle.EdgeEnd) : TopologicalSpace.Opens ed
   ⟨edgeBaseCoord ⁻¹' Ioo (edgeShift (circEndSide e) - 1 / 2) (edgeShift (circEndSide e) + 3 / 2),
     isOpen_Ioo.preimage continuous_edgeBaseCoord⟩
 
-theorem circDescended_param_mem {e : sphereEdgeBundle.EdgeEnd} {t : ℝ}
+private theorem circDescended_param_mem {e : sphereEdgeBundle.EdgeEnd} {t : ℝ}
     (ht : t ∈ Ioo (edgeShift (circEndSide e) - 1 / 2) (edgeShift (circEndSide e) + 3 / 2)) :
     handleRadiusParam (circEndSide e) (t - edgeShift (circEndSide e)) ∈
       Ioo (-1 / 2 : ℝ) (3 / 2) :=
   handleRadiusParam_mem_Ioo _ ⟨by linarith [ht.1], by linarith [ht.2]⟩
 
-theorem hasDerivAt_circDescendedReal {e : sphereEdgeBundle.EdgeEnd} {t : ℝ}
+private theorem hasDerivAt_circDescendedReal {e : sphereEdgeBundle.EdgeEnd} {t : ℝ}
     (ht : t ∈ Ioo (edgeShift (circEndSide e) - 1 / 2) (edgeShift (circEndSide e) + 3 / 2)) :
     ∃ d : ℝ, d ≠ 0 ∧ HasDerivAt (circDescendedReal e) d t := by
   have hs := circDescended_param_mem ht
@@ -304,7 +305,7 @@ theorem hasDerivAt_circDescendedReal {e : sphereEdgeBundle.EdgeEnd} {t : ℝ}
     (cycleHandleRadius_deriv_pos (show s < 2 from hs2)).ne' (mul_ne_zero ?_ one_ne_zero))
   cases circEndSide e <;> norm_num
 
-theorem contDiffAt_circDescendedReal {e : sphereEdgeBundle.EdgeEnd} {t : ℝ}
+private theorem contDiffAt_circDescendedReal {e : sphereEdgeBundle.EdgeEnd} {t : ℝ}
     (ht : t ∈ Ioo (edgeShift (circEndSide e) - 1 / 2) (edgeShift (circEndSide e) + 3 / 2)) :
     ContDiffAt ℝ ∞ (circDescendedReal e) t := by
   have hs := circDescended_param_mem ht
@@ -331,7 +332,7 @@ theorem circDescended_smooth (e : sphereEdgeBundle.EdgeEnd) :
   exact ((contMDiffAt_iff_contDiffAt.2 hF).comp c
     contMDiff_subtype_val.contMDiffAt).contMDiffWithinAt
 
-theorem mfderiv_circDescended_ne_zero {e : sphereEdgeBundle.EdgeEnd} {c : edgeBaseOpens}
+private theorem mfderiv_circDescended_ne_zero {e : sphereEdgeBundle.EdgeEnd} {c : edgeBaseOpens}
     (hc : c ∈ circDescendedBase e) : mfderiv (𝓡 1) 𝓘(ℝ, ℝ) (circDescended e) c ≠ 0 := by
   obtain ⟨d, hd, hD⟩ := hasDerivAt_circDescendedReal hc
   let G : E1 → ℝ := fun s => circDescendedReal e (edgeLineEquiv.symm s)
@@ -353,7 +354,7 @@ theorem circDescended_regular (e : sphereEdgeBundle.EdgeEnd) :
     mfderiv (𝓡 1) 𝓘(ℝ, ℝ) (circDescended e) e.1 ≠ 0 :=
   mfderiv_circDescended_ne_zero (mem_circDescendedBase e)
 
-theorem circTube_descended {e : sphereEdgeBundle.EdgeEnd} {x : sphereCircleDomain}
+private theorem circTube_descended {e : sphereEdgeBundle.EdgeEnd} {x : sphereCircleDomain}
     (hx : sphereCircleProj x ∈ circTubeBase e) :
     circSlack true (circEndLabel e) (circCoordL true (sphereCircleProj x).val) =
       circDescended e (edgeProj ⟨x.val, circTube_mem_edgeSource (circTube_target hx)⟩) := by
@@ -453,13 +454,5 @@ def sphereLabelledTubes : LabelledCornerTubes J where
   vertex_side {_} {x} _ := circTube_vertex_side J (x := x)
   edge_side {_} {_} hx := circTube_edge_side hx
   region_side {_} {_} hx := circTube_region_side hx
-
-theorem sphereLabelledTubes_base (e : sphereEdgeBundle.EdgeEnd) :
-    (sphereLabelledTubes J).base e = circTubeBase e :=
-  rfl
-
-theorem sphereLabelledTubes_chart (e : sphereEdgeBundle.EdgeEnd) :
-    (sphereLabelledTubes J).chart e = circTubeChart e :=
-  rfl
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

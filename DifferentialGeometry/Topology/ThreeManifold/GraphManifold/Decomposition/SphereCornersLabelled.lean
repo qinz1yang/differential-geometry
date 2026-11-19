@@ -1,6 +1,5 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCornersDry
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCornersJunction
 
 @[expose] public section
@@ -14,9 +13,46 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open Manifold
 open scoped Manifold ContDiff Topology
 
+universe u
+
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
+
+section Regression
+
+variable {W : CompactCarrier.{u}}
+
+private theorem LabelledCornerCompatibility.dryCircleLink {n : ℕ} {E : BoundaryTori W n}
+    {Pr : Prepared W E} {H : EdgeLayer W} {circ : CircleRegion W} {K : RimChartLayer W H circ}
+    (L : LabelledCornerCompatibility Pr H circ K) :
+    DryCircleLink Pr.rows.edge Pr.rows.circle circ := by
+  refine ⟨L.circleLink.region_eq, L.circleLink.ι, L.circleLink.ι_isOpenEmbedding,
+    L.circleLink.proj_eq, fun k => ?_, fun c hc => ?_⟩
+  · refine ⟨(L.endOfCorner k).1, (L.endOfCorner k).2, ?_⟩
+    rw [L.corner_center k]
+    exact Pr.rows.junctions.rim_fibre _ (Pr.rows.edge.frontier_cbase_subset (L.endOfCorner k).2)
+  · let e : Pr.rows.edge.EdgeEnd := ⟨c, hc⟩
+    refine ⟨L.endOfCorner.symm e, ?_⟩
+    have he : (L.endOfCorner (L.endOfCorner.symm e)).1 = c := by
+      rw [Equiv.apply_symm_apply]
+    rw [L.corner_center, he]
+    exact Pr.rows.junctions.rim_fibre c (Pr.rows.edge.frontier_cbase_subset hc)
+
+theorem regressionC_projected {n : ℕ} {E : BoundaryTori W n} {Pr : Prepared W E}
+    {H : EdgeLayer W} {circ : CircleRegion W} (K : RimChartLayer W H circ)
+    (L : LabelledCornerCompatibility Pr H circ K) (h : Fin H.handleCount) (b : Bool)
+    (V₀ : Set W.Carrier) (θ : Circle)
+    (hv : ∀ {p}, p ∈ (K.rimChart h b).source → (K.rimChart h b p ∈ V₀ ↔ p.2.2 ≤ 0)) :
+    DryCircleLink Pr.rows.edge Pr.rows.circle circ ∧
+      DryCircleLink Pr.rows.edge Pr.rows.circle (swapAxesRegion circ) ∧
+      Nonempty (RimChartLayer W H (swapAxesRegion circ)) ∧
+      (¬ ∀ {p}, p ∈ (K.swap.rimChart h b).source → (K.swap.rimChart h b p ∈ V₀ ↔ p.2.2 ≤ 0)) ∧
+      IsEmpty (LabelledCornerCompatibility Pr H (swapAxesRegion circ) K.swap) := by
+  obtain ⟨h1, h2, h3, h4⟩ := regressionC K L h b V₀ θ hv
+  exact ⟨L.dryCircleLink, h1 L.dryCircleLink, h2, h3, h4⟩
+
+end Regression
 
 theorem circEndSide_apply (i : Fin 2) (e : Bool) :
     circEndSide (sphereEdgeEndEquiv (i, e)) = finTwoEquiv i := by
@@ -25,7 +61,7 @@ theorem circEndSide_apply (i : Fin 2) (e : Bool) :
 theorem circEndEnd_apply (i : Fin 2) (e : Bool) : circEndEnd (sphereEdgeEndEquiv (i, e)) = e := by
   rw [circEndEnd, Equiv.symm_apply_apply]
 
-theorem circEndLabel_apply (i : Fin 2) (e : Bool) :
+private theorem circEndLabel_apply (i : Fin 2) (e : Bool) :
     circEndLabel (sphereEdgeEndEquiv (i, e)) = (finTwoEquiv i ^^ e) := by
   rw [circEndLabel, circEndSide_apply, circEndEnd_apply]
 
@@ -33,11 +69,11 @@ def circVerticalComponent (b : Bool) : sphereEdgeBundle.EdgeBaseComponent :=
   ⟨range (edgeInterval b), edgeInterval b (iccEnd false), range_edgeInterval_subset b ⟨_, rfl⟩,
     (connectedComponentIn_edgeCbase ⟨_, rfl⟩).symm⟩
 
-theorem component_eq_circVerticalComponent (e : sphereEdgeBundle.EdgeEnd) :
+private theorem component_eq_circVerticalComponent (e : sphereEdgeBundle.EdgeEnd) :
     e.component = circVerticalComponent (circEndSide e) :=
   Subtype.ext (connectedComponentIn_edgeCbase ⟨iccEnd (circEndEnd e), (circEnd_val e).symm⟩)
 
-theorem circVerticalComponent_injective : Injective circVerticalComponent := by
+private theorem circVerticalComponent_injective : Injective circVerticalComponent := by
   intro b b' h
   have hm : edgeInterval b (iccEnd false) ∈ (circVerticalComponent b').1 := by
     rw [← h]
@@ -47,7 +83,7 @@ theorem circVerticalComponent_injective : Injective circVerticalComponent := by
     edgeShift_mem_Icc_iff (mem_Ioo_of_Icc _)] at hm
   exact hm.1
 
-theorem circVerticalComponent_surjective (C : sphereEdgeBundle.EdgeBaseComponent) :
+private theorem circVerticalComponent_surjective (C : sphereEdgeBundle.EdgeBaseComponent) :
     ∃ b, circVerticalComponent b = C := by
   obtain ⟨_, x, hx, rfl⟩ := C
   change x ∈ edgeCbase at hx
@@ -80,15 +116,15 @@ def circFace :
     Fin 4 ≃ CircleFaceLabel sphereSlimPieces.ResidualFace sphereEdgeBundle.EdgeBaseComponent :=
   circFaceEquiv.symm.trans (Equiv.ofBijective _ circFaceFun_bijective)
 
-theorem circFace_apply (p : Bool × Bool) :
+private theorem circFace_apply (p : Bool × Bool) :
     circFace (circFaceEquiv p) = circFaceFun p := by
   simp [circFace]
 
-theorem circFace_symm (p : Bool × Bool) :
+private theorem circFace_symm (p : Bool × Bool) :
     circFace.symm (circFaceFun p) = circFaceEquiv p := by
   rw [Equiv.symm_apply_eq, circFace_apply]
 
-theorem sphereCircleChart_source_mem (c : sphereCircleBaseOpens) (s : Circle) :
+private theorem sphereCircleChart_source_mem (c : sphereCircleBaseOpens) (s : Circle) :
     (c.val, s) ∈ sphereCircleChart.source := by
   rw [sphereCircleChart_source]
   exact ⟨c.2, mem_univ _⟩
@@ -102,7 +138,7 @@ theorem sphereHeight_chart_base (c : sphereCircleBaseOpens) (s : Circle) :
   rw [hc] at h
   exact h
 
-theorem fibre_subset_residualSet_iff {σ : Bool} {c : sphereCircleBaseOpens} :
+private theorem fibre_subset_residualSet_iff {σ : Bool} {c : sphereCircleBaseOpens} :
     sphereCircleBundle.fibre c ⊆ sphereSlimPieces.residualSet (sphereResidual σ) ↔
       circFaceFn true σ c = 0 := by
   rw [residualSet_sphereResidual, sphereCircleBundle_fibre, range_subset_iff]
@@ -123,11 +159,12 @@ theorem fibre_subset_residualSet_iff {σ : Bool} {c : sphereCircleBaseOpens} :
   · change _ = 3 / 5 ↔ 3 / 5 - circHeight _ = 0
     constructor <;> intro h <;> linarith
 
-def circRimDir (b : Bool) (w : E2) : Circle :=
+private def circRimDir (b : Bool) (w : E2) : Circle :=
   bif b then circleAntipode (unitOf (Complex.orthonormalBasisOneI.repr.symm w))
   else unitOf (Complex.orthonormalBasisOneI.repr.symm w)
 
-theorem handle_eq_circle (b : Bool) (w : ClosedCell 2) (hw : ‖w.val‖ = 1) (t : Icc (0 : ℝ) 1) :
+private theorem handle_eq_circle (b : Bool) (w : ClosedCell 2) (hw : ‖w.val‖ = 1)
+    (t : Icc (0 : ℝ) 1) :
     (cycleS3Handle b).map (w, t) = sphereCircleChart
       (sphereCircleEquiv.symm (circEndVal b, cycleHandleRadius (handleRadiusParam b t)),
         circRimDir b w.val) := by
@@ -141,7 +178,7 @@ theorem handle_eq_circle (b : Bool) (w : ClosedCell 2) (hw : ‖w.val‖ = 1) (t
     rw [cycleHandleChart_true_eq_circle hw0, hw, div_one]
     rfl
 
-theorem handle_mem_wholeVertical (b : Bool) (w : ClosedCell 2) (hw : ‖w.val‖ = 1)
+private theorem handle_mem_wholeVertical (b : Bool) (w : ClosedCell 2) (hw : ‖w.val‖ = 1)
     (t : Icc (0 : ℝ) 1) :
     (cycleS3Handle b).map (w, t) ∈ sphereEdgeBundle.wholeVertical (circVerticalComponent b) := by
   obtain ⟨hx, hproj⟩ := cycleS3Handle_proj b w t
@@ -152,13 +189,13 @@ theorem handle_mem_wholeVertical (b : Bool) (w : ClosedCell 2) (hw : ‖w.val‖
   · change edgeHeightR ((cycleS3Handle b).map (w, t)) = 1
     rw [cycleS3Handle_map, edgeHeightR_chart (handle_box w t), hw, one_pow]
 
-theorem wholeVertical_subset_handle (b : Bool) :
+private theorem wholeVertical_subset_handle (b : Bool) :
     sphereEdgeBundle.wholeVertical (circVerticalComponent b) ⊆ range (cycleS3Handle b).map := by
   rintro _ ⟨y, ⟨hy1, hy2⟩, rfl⟩
   rw [range_cycleS3Handle_eq]
   exact ⟨y, ⟨hy1, le_of_eq hy2⟩, rfl⟩
 
-theorem fibre_subset_wholeVertical_iff {b : Bool} {c : sphereCircleBaseOpens}
+private theorem fibre_subset_wholeVertical_iff {b : Bool} {c : sphereCircleBaseOpens}
     (hc : c ∈ sphereCircleCbase) :
     sphereCircleBundle.fibre c ⊆ sphereEdgeBundle.wholeVertical (circVerticalComponent b) ↔
       circFaceFn false b c = 0 := by
@@ -379,7 +416,7 @@ theorem circRim_tube_point (b e : Bool) {p : Circle × (ℝ × ℝ)} (hp : p.2 �
     obtain ⟨h1, h2⟩ := circCoordL_circCornerChart b e hp
     rw [h1, h2, circSlack_circCornerInv _ _ hp.1, circSlack_circCornerInv _ _ hp.2]
 
-theorem circTube_height_chart {e : sphereEdgeBundle.EdgeEnd} {x : sphereCircleDomain}
+private theorem circTube_height_chart {e : sphereEdgeBundle.EdgeEnd} {x : sphereCircleDomain}
     (hx : sphereCircleProj x ∈ circTubeBase e) :
     edgeHeightR x.val - 1 = (circTubeChart e (sphereCircleProj x)).1 := by
   rw [circTubeChart_apply, circTube_height (circTube_target hx)]
@@ -456,18 +493,5 @@ theorem circRim_vertex_side (h : Fin 2) (b : Bool) {p : Circle × (ℝ × ℝ)}
   refine hv.trans ?_
   change 1 / 16 * p.2.2 ≤ 0 ↔ _
   constructor <;> intro h <;> linarith
-
-theorem sphereRegressionC (h : Fin 2) (b : Bool) :
-    DryCircleLink sphereEdgeBundle sphereCircleBundle sphereCircleRegion ∧
-      DryCircleLink sphereEdgeBundle sphereCircleBundle (swapAxesRegion sphereCircleRegion) ∧
-      Nonempty (RimChartLayer sphereW sphereEdgeLayer (swapAxesRegion sphereCircleRegion)) ∧
-      (¬ ∀ {p}, p ∈ (sphereRimLayer.swap.rimChart h b).source →
-        (sphereRimLayer.swap.rimChart h b p ∈
-            sphereSlimPieces.rowSet ((sphereLabelledCompatibility J).handleEndOwner h b) ↔
-          p.2.2 ≤ 0)) ∧
-      IsEmpty (LabelledCornerCompatibility (spherePrepared J) sphereEdgeLayer
-        (swapAxesRegion sphereCircleRegion) sphereRimLayer.swap) :=
-  regressionC_projected sphereRimLayer (sphereLabelledCompatibility J) h b _ 1
-    (circRim_vertex_side J h b)
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

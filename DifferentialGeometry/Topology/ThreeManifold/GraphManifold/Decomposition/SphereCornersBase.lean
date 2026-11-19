@@ -59,7 +59,7 @@ private theorem linearIndependent_circCoordL_smul_pair {L L' : E2 →L[ℝ] ℝ}
   (LinearIndependent.pair_smul_smul_iff (isUnit_iff_ne_zero.mpr hα)
     (isUnit_iff_ne_zero.mpr hβ)).2 h
 
-theorem surjective_circCoordL_pair {a a' : Bool} (h : a ≠ a') {α β : ℝ} (hα : α ≠ 0)
+private theorem surjective_circCoordL_pair {a a' : Bool} (h : a ≠ a') {α β : ℝ} (hα : α ≠ 0)
     (hβ : β ≠ 0) : Surjective fun w : E2 => ((α • circCoordL a) w, (β • circCoordL a') w) := by
   have hLI : LinearIndependent ℝ ![α • circCoordL a, β • circCoordL a'] := by
     cases a <;> cases a'
@@ -116,7 +116,7 @@ theorem contMDiff_circFaceFn (a σ : Bool) : ContMDiff (𝓡 2) 𝓘(ℝ, ℝ) �
   fun c => contMDiffAt_circAxis (fun t => -circSlack a σ t) a c
     (contDiffAt_circSlack a σ (circCoordL_pos a c)).neg
 
-theorem circFaceFn_mfderiv_ne_zero (a σ : Bool) (c : sphereCircleBaseOpens) :
+private theorem circFaceFn_mfderiv_ne_zero (a σ : Bool) (c : sphereCircleBaseOpens) :
     mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (circFaceFn a σ) c ≠ 0 := by
   rw [(hasMFDerivAt_circFaceFn a σ c).mfderiv]
   exact circCoordL_smul_ne_zero a (neg_ne_zero.2 (circSlackDeriv_ne_zero a σ (circCoordL_pos a c)))
@@ -126,12 +126,12 @@ theorem circFaceFn_eq_zero_iff {a σ : Bool} {c : sphereCircleBaseOpens} :
   rw [circFaceFn, neg_eq_zero]
   exact circSlack_eq_zero_iff a (circCoordL_pos a c)
 
-theorem circFaceFn_nonpos_false {a : Bool} {c : sphereCircleBaseOpens} :
+private theorem circFaceFn_nonpos_false {a : Bool} {c : sphereCircleBaseOpens} :
     circFaceFn a false c ≤ 0 ↔ 1 ≤ circCoordL a c.val := by
   rw [circFaceFn, neg_nonpos]
   exact circSlack_false_nonneg_iff a (circCoordL_pos a c)
 
-theorem circFaceFn_nonpos_true {a : Bool} {c : sphereCircleBaseOpens} :
+private theorem circFaceFn_nonpos_true {a : Bool} {c : sphereCircleBaseOpens} :
     circFaceFn a true c ≤ 0 ↔ circCoordL a c.val ≤ 4 := by
   rw [circFaceFn, neg_nonpos]
   exact circSlack_true_nonneg_iff a (circCoordL_pos a c)
@@ -157,10 +157,7 @@ theorem circDefining_regular (l : Fin 4) (c : sphereCircleBaseOpens) :
     mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (circDefining l) c ≠ 0 :=
   circFaceFn_mfderiv_ne_zero _ _ c
 
-theorem circEndVal_eq_four_iff {σ : Bool} : circEndVal σ = 4 ↔ σ = true := by
-  cases σ <;> norm_num [circEndVal]
-
-theorem circDefining_zero_index {l : Fin 4} {c : sphereCircleBaseOpens}
+private theorem circDefining_zero_index {l : Fin 4} {c : sphereCircleBaseOpens}
     (h : circDefining l c = 0) :
     l = circFaceEquiv ((circFaceEquiv.symm l).1,
       decide (circCoordL (circFaceEquiv.symm l).1 c.val = 4)) := by

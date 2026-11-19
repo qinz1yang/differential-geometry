@@ -34,7 +34,7 @@ theorem circRim_apply (b e : Bool) (p : Circle × (ℝ × ℝ)) :
       sphereCircleChart (sphereCircleEquiv.symm (circPlaneMap b (b ^^ e) p.2), p.1) := by
   rfl
 
-theorem circRim_chart_source (b e : Bool) {p : Circle × (ℝ × ℝ)} (hp : p.2 ∈ rimBox 2) :
+private theorem circRim_chart_source (b e : Bool) {p : Circle × (ℝ × ℝ)} (hp : p.2 ∈ rimBox 2) :
     (sphereCircleEquiv.symm (circPlaneMap b (b ^^ e) p.2), p.1) ∈ sphereCircleChart.source := by
   rw [sphereCircleChart_source]
   exact ⟨circPlaneMap_mem_base hp, mem_univ _⟩
@@ -82,7 +82,7 @@ theorem circRim_disjoint {b e b' e' : Bool} (h : (b, e) ≠ (b', e')) :
     exact Prod.ext h1 (aux _ _ _ h2)
   exact Set.disjoint_left.1 (circPlaneTarget_disjoint hne) hx.2 hx'.2
 
-theorem cycleHandleRadius_iccEnd (e : Bool) :
+private theorem cycleHandleRadius_iccEnd (e : Bool) :
     cycleHandleRadius (iccEnd e : ℝ) = circEndVal e := by
   cases e
   · change cycleHandleRadius 0 = 1
@@ -92,7 +92,7 @@ theorem cycleHandleRadius_iccEnd (e : Bool) :
     rw [cycleHandleRadius_outer (by norm_num)]
     norm_num
 
-theorem cycleHandleRadius_one_sub_iccEnd (e : Bool) :
+private theorem cycleHandleRadius_one_sub_iccEnd (e : Bool) :
     cycleHandleRadius (1 - (iccEnd e : ℝ)) = circEndVal (!e) := by
   cases e
   · change cycleHandleRadius (1 - 0) = 4
@@ -108,7 +108,7 @@ theorem unitOf_planeOfCircle (θ : Circle) :
   apply Circle.ext
   rw [coe_unitOf (Circle.coe_ne_zero θ), Circle.norm_coe, inv_one, one_smul]
 
-theorem circRim_center (b e : Bool) (θ : Circle) :
+private theorem circRim_center (b e : Bool) (θ : Circle) :
     circRim b e (θ, (0, 0)) =
       sphereCircleChart (sphereCircleEquiv.symm (circEndVal b, circEndVal (b ^^ e)), θ) := by
   rw [circRim_apply]
@@ -187,9 +187,5 @@ def sphereRimLayer : RimChartLayer sphereW sphereEdgeLayer sphereCircleRegion wh
   rim_disjoint h e h' e' hne := circRim_disjoint (fun heq => hne (by
     obtain ⟨h1, h2⟩ := Prod.mk.inj heq
     rw [finTwoEquiv.injective h1, h2]))
-
-theorem sphereRimLayer_rimChart (h : Fin 2) (e : Bool) :
-    sphereRimLayer.rimChart h e = circRim (finTwoEquiv h) e :=
-  rfl
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

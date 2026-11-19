@@ -22,7 +22,11 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompositio
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-theorem circPlaneTargetW_disjoint {σ₁ σ₁' σ₂ σ₂' : Bool} (h : (σ₁, σ₁') ≠ (σ₂, σ₂')) :
+theorem CircleBundle.isCompact_region {W : CompactCarrier.{u}} (R : CircleBundle W) :
+    IsCompact R.region :=
+  R.isCompact_tube R.cbase_compact
+
+private theorem circPlaneTargetW_disjoint {σ₁ σ₁' σ₂ σ₂' : Bool} (h : (σ₁, σ₁') ≠ (σ₂, σ₂')) :
     Disjoint (circPlaneTargetW σ₁ σ₁') (circPlaneTargetW σ₂ σ₂') := by
   refine Set.disjoint_left.2 fun u hu hu' => ?_
   have key : ∀ (a σ τ : Bool) (t : ℝ), 0 < t → |16 * circSlack a σ t| < 5 / 2 →
@@ -40,7 +44,7 @@ theorem circPlaneTargetW_disjoint {σ₁ σ₁' σ₂ σ₂' : Bool} (h : (σ₁
   exact h (Prod.ext (key false σ₁ σ₂ u.1 hu.1 hu.2.2.1 hu'.2.2.1)
     (key true σ₁' σ₂' u.2 hu.2.1 hu.2.2.2 hu'.2.2.2))
 
-theorem circEnd_injective {e e' : sphereEdgeBundle.EdgeEnd}
+private theorem circEnd_injective {e e' : sphereEdgeBundle.EdgeEnd}
     (h : (circEndSide e, circEndLabel e) = (circEndSide e', circEndLabel e')) : e = e' := by
   obtain ⟨h1, h2⟩ := Prod.mk.inj h
   have h3 : circEndEnd e = circEndEnd e' := by
@@ -50,27 +54,27 @@ theorem circEnd_injective {e e' : sphereEdgeBundle.EdgeEnd}
   apply sphereEdgeEndEquiv.symm.injective
   exact Prod.ext (finTwoEquiv.injective h1) h3
 
-theorem circTubeBaseW_disjoint {e e' : sphereEdgeBundle.EdgeEnd} (h : e ≠ e') :
+private theorem circTubeBaseW_disjoint {e e' : sphereEdgeBundle.EdgeEnd} (h : e ≠ e') :
     Disjoint (circTubeBaseW e : Set sphereCircleBaseOpens) (circTubeBaseW e') := by
   refine Set.disjoint_left.2 fun c hc hc' => ?_
   exact Set.disjoint_left.1 (circPlaneTargetW_disjoint fun h' => h (circEnd_injective h'))
     (mem_circTubeBaseW.1 hc) (mem_circTubeBaseW.1 hc')
 
-def circWideMap (b e : Bool) (p : Circle × (ℝ × ℝ)) : sphereW.Carrier :=
+private def circWideMap (b e : Bool) (p : Circle × (ℝ × ℝ)) : sphereW.Carrier :=
   sphereCircleChart (sphereCircleEquiv.symm (circPlaneMap b (b ^^ e) p.2), p.1)
 
-def circClosedSquare (ρ : ℝ) : Set (ℝ × ℝ) :=
+private def circClosedSquare (ρ : ℝ) : Set (ℝ × ℝ) :=
   Icc (-ρ) ρ ×ˢ Icc (-ρ) ρ
 
-theorem circClosedSquare_subset {ρ ρ' : ℝ} (h : ρ < ρ') : circClosedSquare ρ ⊆ rimBox ρ' :=
+private theorem circClosedSquare_subset {ρ ρ' : ℝ} (h : ρ < ρ') : circClosedSquare ρ ⊆ rimBox ρ' :=
   fun v hv => ⟨abs_lt.2 ⟨by linarith [hv.1.1], by linarith [hv.1.2]⟩,
     abs_lt.2 ⟨by linarith [hv.2.1], by linarith [hv.2.2]⟩⟩
 
-theorem rimBox_subset_closedSquare (ρ : ℝ) : rimBox ρ ⊆ circClosedSquare ρ :=
+private theorem rimBox_subset_closedSquare (ρ : ℝ) : rimBox ρ ⊆ circClosedSquare ρ :=
   fun v hv => ⟨⟨by linarith [(abs_lt.1 hv.1).1], by linarith [(abs_lt.1 hv.1).2]⟩,
     ⟨by linarith [(abs_lt.1 hv.2).1], by linarith [(abs_lt.1 hv.2).2]⟩⟩
 
-theorem continuousOn_circWideMap (b e : Bool) :
+private theorem continuousOn_circWideMap (b e : Bool) :
     ContinuousOn (circWideMap b e) (univ ×ˢ rimBox (5 / 2)) := by
   have h1 : ContinuousOn (fun p : Circle × (ℝ × ℝ) =>
       (sphereCircleEquiv.symm (circPlaneMap b (b ^^ e) p.2), p.1)) (univ ×ˢ rimBox (5 / 2)) :=
@@ -81,12 +85,13 @@ theorem continuousOn_circWideMap (b e : Bool) :
   rw [sphereCircleChart_source]
   exact ⟨circPlaneMap_mem_baseW hp.2, mem_univ _⟩
 
-theorem isCompact_circWideMap_square (b e : Bool) {ρ : ℝ} (hρ : ρ < 5 / 2) :
+private theorem isCompact_circWideMap_square (b e : Bool) {ρ : ℝ} (hρ : ρ < 5 / 2) :
     IsCompact (circWideMap b e '' (univ ×ˢ circClosedSquare ρ)) :=
   (isCompact_univ.prod (isCompact_Icc.prod isCompact_Icc)).image_of_continuousOn
     ((continuousOn_circWideMap b e).mono (prod_mono subset_rfl (circClosedSquare_subset hρ)))
 
-theorem tube_circCornerChartW_image (b e : Bool) {S : Set (ℝ × ℝ)} (hS : S ⊆ rimBox (5 / 2)) :
+private theorem tube_circCornerChartW_image (b e : Bool) {S : Set (ℝ × ℝ)}
+    (hS : S ⊆ rimBox (5 / 2)) :
     sphereCircleBundle.tube (circCornerChartW b e '' S) = circWideMap b e '' (univ ×ˢ S) := by
   refine (sphereCircleBundle_tube _).trans ?_
   ext x
@@ -100,7 +105,7 @@ theorem tube_circCornerChartW_image (b e : Bool) {S : Set (ℝ × ℝ)} (hS : S 
     change sphereCircleChart ((circCornerChartW b e v).val, θ) = sphereCircleChart _
     rw [circCornerChartW_val b e (hS hv)]
 
-theorem sphereHeight_circWideMap (b e : Bool) {p : Circle × (ℝ × ℝ)}
+private theorem sphereHeight_circWideMap (b e : Bool) {p : Circle × (ℝ × ℝ)}
     (hp : p.2 ∈ circClosedSquare (9 / 4)) : -4 / 5 < sphereHeight (circWideMap b e p) := by
   have hv : p.2 ∈ rimBox (5 / 2) := circClosedSquare_subset (by norm_num) hp
   have hbase := circPlaneMap_mem_baseW (σ := b) (σ' := b ^^ e) hv
@@ -213,7 +218,7 @@ theorem rimBase_mem_circSafeBase (e : sphereEdgeBundle.EdgeEnd) : J.rimBase e.1 
   rw [rimBase_eq_circCorner J e]
   exact ⟨(0, 0), ⟨by norm_num, by norm_num⟩, rfl⟩
 
-theorem closure_tube_circSafeBase (e : sphereEdgeBundle.EdgeEnd) :
+private theorem closure_tube_circSafeBase (e : sphereEdgeBundle.EdgeEnd) :
     closure (sphereCircleBundle.tube (circSafeBase e : Set sphereCircleBaseOpens)) ⊆
       circWideMap (circEndSide e) (circEndEnd e) '' (univ ×ˢ circClosedSquare (9 / 4)) := by
   refine closure_minimal ?_ (isCompact_circWideMap_square _ _ (by norm_num)).isClosed
@@ -222,7 +227,7 @@ theorem closure_tube_circSafeBase (e : sphereEdgeBundle.EdgeEnd) :
   rw [tube_circCornerChartW_image _ _ (rimBox_mono (by norm_num))]
   exact image_mono (prod_mono subset_rfl (rimBox_subset_closedSquare _))
 
-theorem circWideMap_square_subset_tubeW (e : sphereEdgeBundle.EdgeEnd) :
+private theorem circWideMap_square_subset_tubeW (e : sphereEdgeBundle.EdgeEnd) :
     circWideMap (circEndSide e) (circEndEnd e) '' (univ ×ˢ circClosedSquare (9 / 4)) ⊆
       sphereCircleBundle.tube (circTubeBaseW e : Set sphereCircleBaseOpens) := by
   have h := tube_circCornerChartW_image (circEndSide e) (circEndEnd e)
@@ -345,11 +350,5 @@ def sphereJointLabelledCompatibility :
     LabelledCornerCompatibility (spherePreparedW sphereJunctions) sphereEdgeLayer
       sphereCircleRegion sphereRimLayer :=
   sphereLabelledCompatibilityW sphereJunctions
-
-theorem sphereJointRegressionC (b : Bool) :
-    DryCircleLink sphereEdgeBundle sphereCircleBundle (swapAxesRegion sphereCircleRegion) ∧
-      IsEmpty (LabelledCornerCompatibility (spherePreparedW sphereJunctions) sphereEdgeLayer
-        (swapAxesRegion sphereCircleRegion) sphereRimLayer.swap) :=
-  ⟨(sphereRegressionCW sphereJunctions 0 b).2.1, (sphereRegressionCW sphereJunctions 0 b).2.2.2.2⟩
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

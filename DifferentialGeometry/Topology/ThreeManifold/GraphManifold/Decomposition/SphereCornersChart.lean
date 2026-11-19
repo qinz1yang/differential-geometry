@@ -151,10 +151,6 @@ theorem mem_circCornerChart_target {b e : Bool} {c : sphereCircleBaseOpens} :
   rw [mem_inter_iff, mem_preimage, circToBase_symm]
   exact ⟨fun h => h.2, fun h => ⟨mem_circToBase_target c, h⟩⟩
 
-theorem circCornerChart_symm (b e : Bool) (c : sphereCircleBaseOpens) :
-    (circCornerChart b e).symm c = circPlaneInv b (b ^^ e) (sphereCircleEquiv c.val) :=
-  rfl
-
 def circCornerEquiv : Bool × Bool ≃ Fin 4 where
   toFun p := ⟨(if p.1 then 2 else 0) + (if p.2 then 1 else 0), by
     rcases p with ⟨_ | _, _ | _⟩ <;> decide⟩

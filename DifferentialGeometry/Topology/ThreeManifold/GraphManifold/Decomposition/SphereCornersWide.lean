@@ -17,7 +17,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompositio
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-theorem one_add_pos_of_absW {s : ℝ} (hs : |s| < 5 / 2) : 0 < 1 + 1 / 16 * s := by
+private theorem one_add_pos_of_absW {s : ℝ} (hs : |s| < 5 / 2) : 0 < 1 + 1 / 16 * s := by
   have := (abs_lt.1 hs).1
   linarith
 
@@ -49,7 +49,7 @@ theorem circSlack_circCornerInvW (a σ : Bool) {s : ℝ} (hs : |s| < 5 / 2) :
   · rw [circHeight_circQ ⟨by linarith, by linarith⟩]
     ring
 
-theorem circCornerInv_mem_wideW (a σ : Bool) {s : ℝ} (hs : |s| < 5 / 2) :
+private theorem circCornerInv_mem_wideW (a σ : Bool) {s : ℝ} (hs : |s| < 5 / 2) :
     circCornerInv a σ s ∈ Ioo (1 / 2 : ℝ) 8 := by
   have hu := one_add_pos_of_absW hs
   have hl := (abs_lt.1 hs).1
@@ -71,7 +71,7 @@ theorem circCornerInv_mem_wideW (a σ : Bool) {s : ℝ} (hs : |s| < 5 / 2) :
   · exact circQ_mem_wide (by linarith) (by linarith)
   · exact circQ_mem_wide (by linarith) (by linarith)
 
-theorem contDiffAt_circCornerInvW (a σ : Bool) {s : ℝ} (hs : |s| < 5 / 2) :
+private theorem contDiffAt_circCornerInvW (a σ : Bool) {s : ℝ} (hs : |s| < 5 / 2) :
     ContDiffAt ℝ ∞ (circCornerInv a σ) s := by
   have hu := one_add_pos_of_absW hs
   have hl := (abs_lt.1 hs).1
@@ -101,7 +101,8 @@ theorem circSlack_other_gtW (a σ : Bool) {t : ℝ} (ht : 0 < t) (h : |circSlack
   · linarith
   · linarith
 
-theorem abs_sixteen_mul_ltW {s : ℝ} (h : |16 * s| < 5 / 2) : -(5 / 32) < s ∧ s < 5 / 32 := by
+private theorem abs_sixteen_mul_ltW {s : ℝ} (h : |16 * s| < 5 / 2) :
+    -(5 / 32) < s ∧ s < 5 / 32 := by
   rw [abs_lt] at h
   constructor <;> linarith [h.1, h.2]
 
@@ -185,19 +186,18 @@ theorem circCornerChartW_val (b e : Bool) {v : ℝ × ℝ} (hv : v ∈ rimBox (5
     (circCornerChartW b e v).val = sphereCircleEquiv.symm (circPlaneMap b (b ^^ e) v) :=
   circToBase_val (circPlaneMap_mem_baseW hv)
 
-theorem mem_circCornerChartW_target {b e : Bool} {c : sphereCircleBaseOpens} :
+private theorem mem_circCornerChartW_target {b e : Bool} {c : sphereCircleBaseOpens} :
     c ∈ (circCornerChartW b e).target ↔ sphereCircleEquiv c.val ∈ circPlaneTargetW b (b ^^ e) := by
   change c ∈ circToBase.target ∩ circToBase.symm ⁻¹' circPlaneTargetW b (b ^^ e) ↔ _
   rw [mem_inter_iff, mem_preimage, circToBase_symm]
   exact ⟨fun h => h.2, fun h => ⟨mem_circToBase_target c, h⟩⟩
 
-theorem circCornerChartW_eq (b e : Bool) (v : ℝ × ℝ) : circCornerChartW b e v = circCornerChart b e v :=
-  rfl
-
-theorem circPlaneTarget_subset_W (σ σ' : Bool) : circPlaneTarget σ σ' ⊆ circPlaneTargetW σ σ' :=
+private theorem circPlaneTarget_subset_W (σ σ' : Bool) :
+    circPlaneTarget σ σ' ⊆ circPlaneTargetW σ σ' :=
   fun _ hu => ⟨hu.1, hu.2.1, by linarith [hu.2.2.1], by linarith [hu.2.2.2]⟩
 
-theorem circHandleS_memW (σ' : Bool) {r : ℝ} (hr : 0 < r) (h : |16 * circSlack true σ' r| < 5 / 2) :
+private theorem circHandleS_memW (σ' : Bool) {r : ℝ} (hr : 0 < r)
+    (h : |16 * circSlack true σ' r| < 5 / 2) :
     circHandleS σ' r ∈ Ioo (-1 / 2 : ℝ) (3 / 2) ∧ cycleHandleRadius (circHandleS σ' r) = r ∧
       (σ' = false → circHandleS σ' r ≤ 1 / 4) ∧ (σ' = true → 3 / 4 ≤ circHandleS σ' r) := by
   have hb := abs_sixteen_mul_ltW h
@@ -231,7 +231,7 @@ theorem circHandleS_memW (σ' : Bool) {r : ℝ} (hr : 0 < r) (h : |16 * circSlac
     field_simp
     ring
 
-theorem circHandleW_mem_ballW (b : Bool) {ψ : ℝ} (hψ : 0 < ψ) (θ : Circle)
+private theorem circHandleW_mem_ballW (b : Bool) {ψ : ℝ} (hψ : 0 < ψ) (θ : Circle)
     (h : |16 * circSlack false b ψ| < 5 / 2) : circHandleW b ψ θ ∈ Metric.ball (0 : E2) 2 := by
   have hb := abs_sixteen_mul_ltW h
   rw [Metric.mem_ball, dist_zero_right]
@@ -239,14 +239,14 @@ theorem circHandleW_mem_ballW (b : Bool) {ψ : ℝ} (hψ : 0 < ψ) (θ : Circle)
   have hn := norm_nonneg (circHandleW b ψ θ)
   nlinarith
 
-theorem circTube_mem_edgeBoxW {b σ' : Bool} {u : ℝ × ℝ} (hu : u ∈ circPlaneTargetW b σ')
+private theorem circTube_mem_edgeBoxW {b σ' : Bool} {u : ℝ × ℝ} (hu : u ∈ circPlaneTargetW b σ')
     (θ : Circle) :
     (circHandleW b u.1 θ, handleRadiusParam b (circHandleS σ' u.2)) ∈ edgeBox :=
   ⟨circHandleW_mem_ballW b hu.1 θ hu.2.2.1,
     handleRadiusParam_mem_Ioo b (circHandleS_memW σ' hu.2.1 hu.2.2.2).1⟩
 
-theorem sphereCircleChart_eq_handleW {b σ' : Bool} {u : ℝ × ℝ} (hu : u ∈ circPlaneTargetW b σ')
-    (θ : Circle) :
+private theorem sphereCircleChart_eq_handleW {b σ' : Bool} {u : ℝ × ℝ}
+    (hu : u ∈ circPlaneTargetW b σ') (θ : Circle) :
     sphereCircleChart (sphereCircleEquiv.symm u, θ) =
       cycleHandleChart b (circHandleW b u.1 θ, handleRadiusParam b (circHandleS σ' u.2)) := by
   have hr := (circHandleS_memW σ' hu.2.1 hu.2.2.2).2.1
@@ -268,14 +268,14 @@ section TubeW
 
 variable {b σ' : Bool} {x : sphereCircleDomain}
 
-theorem circTube_eq_handleW
+private theorem circTube_eq_handleW
     (hx : sphereCircleEquiv (sphereCircleProj x).val ∈ circPlaneTargetW b σ') :
     x.val = cycleHandleChart b
       (circHandleW b (circCoordL false (sphereCircleProj x).val) (sphereCircleChart.symm x.val).2,
         handleRadiusParam b (circHandleS σ' (circCoordL true (sphereCircleProj x).val))) :=
   (circDomain_eq_chart x).trans (sphereCircleChart_eq_handleW hx _)
 
-theorem circTube_mem_boxW
+private theorem circTube_mem_boxW
     (hx : sphereCircleEquiv (sphereCircleProj x).val ∈ circPlaneTargetW b σ') :
     (circHandleW b (circCoordL false (sphereCircleProj x).val) (sphereCircleChart.symm x.val).2,
         handleRadiusParam b (circHandleS σ' (circCoordL true (sphereCircleProj x).val))) ∈
@@ -294,7 +294,7 @@ theorem circTube_heightW
   rw [circTube_eq_handleW hx, edgeHeightR_chart (circTube_mem_boxW hx)]
   exact circHandleW_norm_sq b (circCoordL_pos false _) _
 
-theorem circTube_edgeProjE_of_mem_circPlaneTargetW
+private theorem circTube_edgeProjE_of_mem_circPlaneTargetW
     (hx : sphereCircleEquiv (sphereCircleProj x).val ∈ circPlaneTargetW b σ') :
     edgeProjE x.val = edgeLineEquiv
       (handleRadiusParam b (circHandleS σ' (circCoordL true (sphereCircleProj x).val)) +
@@ -344,7 +344,7 @@ theorem circTube_targetW (hx : sphereCircleProj x ∈ circTubeBaseW e) :
       circPlaneTargetW (circEndSide e) (circEndLabel e) :=
   mem_circTubeBaseW.1 hx
 
-theorem circHandleS_mem_Icc_iffW {σ' : Bool} {r : ℝ} (hr : 0 < r)
+private theorem circHandleS_mem_Icc_iffW {σ' : Bool} {r : ℝ} (hr : 0 < r)
     (h : |16 * circSlack true σ' r| < 5 / 2) :
     circHandleS σ' r ∈ Icc (0 : ℝ) 1 ↔ 0 ≤ circSlack true σ' r := by
   obtain ⟨-, -, h1, h2⟩ := circHandleS_memW σ' hr h
@@ -368,7 +368,7 @@ theorem circHandleS_mem_Icc_iffW {σ' : Bool} {r : ℝ} (hr : 0 < r)
     · intro h
       exact ⟨by linarith, by linarith [key.2 h]⟩
 
-theorem circSlack_mem_Icc_iffW (a σ : Bool) {t : ℝ} (ht : 0 < t)
+private theorem circSlack_mem_Icc_iffW (a σ : Bool) {t : ℝ} (ht : 0 < t)
     (h : |16 * circSlack a σ t| < 5 / 2) :
     t ∈ Icc (1 : ℝ) 4 ↔ 0 ≤ circSlack a σ t := by
   have h' : |circSlack a σ t| < 5 / 32 := by
@@ -386,7 +386,7 @@ theorem circSlack_mem_Icc_iffW (a σ : Bool) {t : ℝ} (ht : 0 < t)
       (by simp only [Bool.not_true] at hother; linarith)
     exact ⟨fun h => h.2, fun h => ⟨h1, h⟩⟩
 
-theorem circTube_descendedW (hx : sphereCircleProj x ∈ circTubeBaseW e) :
+private theorem circTube_descendedW (hx : sphereCircleProj x ∈ circTubeBaseW e) :
     circSlack true (circEndLabel e) (circCoordL true (sphereCircleProj x).val) =
       circDescended e (edgeProj ⟨x.val, circTube_mem_edgeSourceW (circTube_targetW hx)⟩) := by
   have hx' := circTube_targetW hx
@@ -479,9 +479,5 @@ def sphereLabelledTubesW : LabelledCornerTubes J where
     exact circTube_vertex_side J (x := x)
   edge_side {_} {_} hx := circTube_edge_sideW hx
   region_side {_} {_} hx := circTube_region_sideW hx
-
-theorem sphereLabelledTubesW_base (e : sphereEdgeBundle.EdgeEnd) :
-    (sphereLabelledTubesW J).base e = circTubeBaseW e :=
-  rfl
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

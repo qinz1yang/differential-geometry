@@ -19,7 +19,7 @@ local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc
 
-theorem hasDerivAt_circCornerInv (a σ : Bool) {s : ℝ} (hs : |s| < 2) :
+private theorem hasDerivAt_circCornerInv (a σ : Bool) {s : ℝ} (hs : |s| < 2) :
     HasDerivAt (circCornerInv a σ) (1 / (16 * circSlackDeriv a σ (circCornerInv a σ s))) s := by
   have hd : DifferentiableAt ℝ (circCornerInv a σ) s :=
     (contDiffAt_circCornerInv a σ hs).differentiableAt (by simp)
@@ -40,22 +40,22 @@ theorem hasDerivAt_circCornerInv (a σ : Bool) {s : ℝ} (hs : |s| < 2) :
   rw [← hval]
   exact hd.hasDerivAt
 
-def circClamp (y : ℝ) : ℝ :=
+private def circClamp (y : ℝ) : ℝ :=
   y * Real.smoothTransition (3 - 2 * y) * Real.smoothTransition (3 + 2 * y)
 
-theorem contDiff_circClamp : ContDiff ℝ ∞ circClamp := by
+private theorem contDiff_circClamp : ContDiff ℝ ∞ circClamp := by
   unfold circClamp
   have hs : ContDiff ℝ ∞ Real.smoothTransition := Real.smoothTransition.contDiff (n := ⊤)
   exact (contDiff_id.mul (hs.comp (contDiff_const.sub (contDiff_const.mul contDiff_id)))).mul
     (hs.comp (contDiff_const.add (contDiff_const.mul contDiff_id)))
 
-theorem circClamp_eq {y : ℝ} (hy : |y| ≤ 1) : circClamp y = y := by
+private theorem circClamp_eq {y : ℝ} (hy : |y| ≤ 1) : circClamp y = y := by
   have hl := (abs_le.1 hy).1
   have hu := (abs_le.1 hy).2
   rw [circClamp, Real.smoothTransition.one_of_one_le (by linarith),
     Real.smoothTransition.one_of_one_le (by linarith), mul_one, mul_one]
 
-theorem abs_circClamp_lt (y : ℝ) : |circClamp y| < 2 := by
+private theorem abs_circClamp_lt (y : ℝ) : |circClamp y| < 2 := by
   have h1 := Real.smoothTransition.nonneg (3 - 2 * y)
   have h2 := Real.smoothTransition.le_one (3 - 2 * y)
   have h3 := Real.smoothTransition.nonneg (3 + 2 * y)
@@ -74,24 +74,24 @@ theorem abs_circClamp_lt (y : ℝ) : |circClamp y| < 2 := by
     · rw [Real.smoothTransition.zero_of_nonpos (by linarith : 3 + 2 * y ≤ 0)]
       simp
 
-theorem circClamp_eventuallyEq {y : ℝ} (hy : |y| < 1) : circClamp =ᶠ[𝓝 y] id := by
+private theorem circClamp_eventuallyEq {y : ℝ} (hy : |y| < 1) : circClamp =ᶠ[𝓝 y] id := by
   have hU : ∀ᶠ y' in 𝓝 y, |y'| < 1 := (isOpen_lt continuous_abs continuous_const).mem_nhds hy
   filter_upwards [hU] with y' hy'
   exact circClamp_eq hy'.le
 
-def circRho (x : ℝ) : ℝ :=
+private def circRho (x : ℝ) : ℝ :=
   circCornerInv false false (circClamp x)
 
-def circTau : Bool → ℝ → ℝ
+private def circTau : Bool → ℝ → ℝ
   | false, y => circCornerInv true false (circClamp y) - 1
   | true, y => 4 / circCornerInv true true (circClamp y) - 1
 
-theorem contDiff_circRho : ContDiff ℝ ∞ circRho :=
+private theorem contDiff_circRho : ContDiff ℝ ∞ circRho :=
   contDiff_iff_contDiffAt.2 fun x =>
     (contDiffAt_circCornerInv false false (abs_circClamp_lt x)).comp x
       contDiff_circClamp.contDiffAt
 
-theorem contDiff_circTau (σ : Bool) : ContDiff ℝ ∞ (circTau σ) := by
+private theorem contDiff_circTau (σ : Bool) : ContDiff ℝ ∞ (circTau σ) := by
   refine contDiff_iff_contDiffAt.2 fun y => ?_
   have hc := contDiff_circClamp.contDiffAt (x := y)
   cases σ
@@ -101,32 +101,32 @@ theorem contDiff_circTau (σ : Bool) : ContDiff ℝ ∞ (circTau σ) := by
       ((contDiffAt_circCornerInv true true (abs_circClamp_lt y)).comp y hc)
       (circCornerInv_pos true true (abs_circClamp_lt y)).ne').sub contDiffAt_const
 
-theorem circRho_eq {x : ℝ} (hx : |x| ≤ 1) : circRho x = circCornerInv false false x := by
+private theorem circRho_eq {x : ℝ} (hx : |x| ≤ 1) : circRho x = circCornerInv false false x := by
   rw [circRho, circClamp_eq hx]
 
-theorem circTau_false_eq {y : ℝ} (hy : |y| ≤ 1) :
+private theorem circTau_false_eq {y : ℝ} (hy : |y| ≤ 1) :
     circTau false y = circCornerInv true false y - 1 := by
   rw [circTau, circClamp_eq hy]
 
-theorem circTau_true_eq {y : ℝ} (hy : |y| ≤ 1) :
+private theorem circTau_true_eq {y : ℝ} (hy : |y| ≤ 1) :
     circTau true y = 4 / circCornerInv true true y - 1 := by
   rw [circTau, circClamp_eq hy]
 
-theorem circRho_zero : circRho 0 = 1 := by
+private theorem circRho_zero : circRho 0 = 1 := by
   rw [circRho_eq (by norm_num), circCornerInv_zero]
   rfl
 
-theorem circTau_zero (σ : Bool) : circTau σ 0 = 0 := by
+private theorem circTau_zero (σ : Bool) : circTau σ 0 = 0 := by
   cases σ
   · rw [circTau_false_eq (by norm_num), circCornerInv_zero]
     norm_num [circEndVal]
   · rw [circTau_true_eq (by norm_num), circCornerInv_zero]
     norm_num [circEndVal]
 
-theorem circRho_pos (x : ℝ) : 0 < circRho x :=
+private theorem circRho_pos (x : ℝ) : 0 < circRho x :=
   circCornerInv_pos false false (abs_circClamp_lt x)
 
-theorem deriv_circRho_pos {x : ℝ} (hx : |x| < 1) : 0 < deriv circRho x := by
+private theorem deriv_circRho_pos {x : ℝ} (hx : |x| < 1) : 0 < deriv circRho x := by
   have hx2 : |x| < 2 := by linarith
   have he : circRho =ᶠ[𝓝 x] circCornerInv false false := by
     have := (circClamp_eventuallyEq hx)
@@ -138,7 +138,7 @@ theorem deriv_circRho_pos {x : ℝ} (hx : |x| < 1) : 0 < deriv circRho x := by
   simp only [circSlackDeriv]
   positivity
 
-theorem deriv_circTau_pos (σ : Bool) {y : ℝ} (hy : |y| < 1) : 0 < deriv (circTau σ) y := by
+private theorem deriv_circTau_pos (σ : Bool) {y : ℝ} (hy : |y| < 1) : 0 < deriv (circTau σ) y := by
   have hy2 : |y| < 2 := by linarith
   have hc := circClamp_eventuallyEq hy
   have hp := circCornerInv_pos true σ hy2
@@ -187,7 +187,7 @@ theorem unitOf_smul_neg_planeOfCircle {r : ℝ} (hr : 0 < r) (θ : Circle) :
   rw [coe_unitOf hne, coe_circleAntipode, norm_neg, norm_smul, Circle.norm_coe, mul_one,
     Real.norm_of_nonneg hr.le, smul_neg, smul_smul, inv_mul_cancel₀ hr.ne', one_smul]
 
-theorem cycleHandleRadius_circTau (b e : Bool) {y : ℝ} (hy0 : 0 ≤ y) (hy1 : y < 1) :
+private theorem cycleHandleRadius_circTau (b e : Bool) {y : ℝ} (hy0 : 0 ≤ y) (hy1 : y < 1) :
     cycleHandleRadius (if b then 1 - endCoord e (circTau (b ^^ e) y) else
       endCoord e (circTau (b ^^ e) y)) = circCornerInv true (b ^^ e) y := by
   have hy : |y| ≤ 1 := by rw [abs_of_nonneg hy0]; exact hy1.le
@@ -239,10 +239,10 @@ theorem cycleHandleRadius_circTau (b e : Bool) {y : ℝ} (hy0 : 0 ≤ y) (hy1 : 
   · rw [sub_sub_cancel, cycleHandleRadius_inner hτf.2, circTau_false_eq hy]
     ring
 
-def circRimIsometry (b : Bool) : E2 ≃ₗᵢ[ℝ] E2 :=
+private def circRimIsometry (b : Bool) : E2 ≃ₗᵢ[ℝ] E2 :=
   if b then LinearIsometryEquiv.neg ℝ else LinearIsometryEquiv.refl ℝ E2
 
-theorem circRim_rimProductAt (b e : Bool) :
+private theorem circRim_rimProductAt (b e : Bool) :
     RimProductAt (W := sphereW) (circRim b e) (cycleS3Handle b) e := by
   refine ⟨1, by norm_num, by norm_num, circRimIsometry b, circRho, circTau (b ^^ e),
     contDiff_circRho, contDiff_circTau _, circRho_zero, circTau_zero _, ?_, ?_, ?_⟩

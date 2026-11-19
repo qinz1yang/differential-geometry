@@ -40,9 +40,6 @@ def circEndVal : Bool → ℝ
 def circQ (q : ℝ) : ℝ :=
   stereographicHeightInv 2 q
 
-theorem circQ_eq_sqrt (q : ℝ) :
-    2 * √((1 + q) / (1 - q)) = circQ q := rfl
-
 def circCornerInv : Bool → Bool → ℝ → ℝ
   | false, false, s => √(1 + 1 / 16 * s)
   | false, true, s => 4 / √(1 + 1 / 16 * s)
@@ -61,7 +58,7 @@ theorem circHeight_sub {t : ℝ} : 3 / 5 - circHeight t = 2 * (16 - t ^ 2) / (5 
   field_simp
   ring
 
-theorem hasDerivAt_circHeight (t : ℝ) :
+private theorem hasDerivAt_circHeight (t : ℝ) :
     HasDerivAt circHeight (16 * t / (t ^ 2 + 4) ^ 2) t := by
   have h : t ^ 2 + 4 ≠ 0 := by positivity
   have h1 : HasDerivAt (fun t : ℝ => t ^ 2 - 4) (2 * t) t := by
@@ -72,12 +69,13 @@ theorem hasDerivAt_circHeight (t : ℝ) :
   field_simp
   ring
 
-theorem contDiff_circHeight : ContDiff ℝ ∞ circHeight := by
+private theorem contDiff_circHeight : ContDiff ℝ ∞ circHeight := by
   unfold circHeight
   exact ((contDiff_id.pow 2).sub contDiff_const).div ((contDiff_id.pow 2).add contDiff_const)
     fun t => by positivity
 
-theorem circQ_sq {q : ℝ} (hq : q ∈ Ioo (-1 : ℝ) 1) : circQ q ^ 2 = 4 * ((1 + q) / (1 - q)) := by
+private theorem circQ_sq {q : ℝ} (hq : q ∈ Ioo (-1 : ℝ) 1) :
+    circQ q ^ 2 = 4 * ((1 + q) / (1 - q)) := by
   rw [circQ]
   have h := stereographicHeightInv_sq 2 q hq
   norm_num at h
@@ -96,7 +94,7 @@ theorem circHeight_circQ {q : ℝ} (hq : q ∈ Ioo (-1 : ℝ) 1) : circHeight (c
   field_simp
   ring
 
-theorem circQ_circHeight {t : ℝ} (ht : 0 < t) : circQ (circHeight t) = t := by
+private theorem circQ_circHeight {t : ℝ} (ht : 0 < t) : circQ (circHeight t) = t := by
   have h : t ^ 2 + 4 ≠ 0 := by positivity
   have hz : (1 + circHeight t) / (1 - circHeight t) = (t / 2) ^ 2 := by
     rw [circHeight]
@@ -217,7 +215,7 @@ theorem circSlack_other_gt (a σ : Bool) {t : ℝ} (ht : 0 < t) (h : |circSlack 
   · linarith
   · linarith
 
-theorem one_add_pos_of_abs {s : ℝ} (hs : |s| < 2) : 0 < 1 + 1 / 16 * s := by
+private theorem one_add_pos_of_abs {s : ℝ} (hs : |s| < 2) : 0 < 1 + 1 / 16 * s := by
   have := (abs_lt.1 hs).1
   linarith
 
