@@ -1039,7 +1039,7 @@ private theorem exists_prepared_incoming_window_control
     · exact hmono hs.2 (hstepControl t htpos hPt)
     · exact hbase s ⟨by simpa using hs.1, by simpa using hs.2⟩
   have hcontrol := DifferentialGeometry.Analysis.le_of_local_step
-    (P := Q) (delta := δ / 2) hhalf hbaseQ hstepQ hΘ
+    (P := Q) (delta := δ / 2) (Theta := Θ) hhalf hbaseQ hstepQ
   have hprepared : preparedIncomingControl.{u, uE, uH, uM} Θ Θ C P Cstep Cbirth :=
     (hcontrol Θ ⟨hΘ.le, le_rfl⟩).2
   exact ⟨P, Cstep, Cbirth, hP, hCstep, hCbirth, hprepared⟩

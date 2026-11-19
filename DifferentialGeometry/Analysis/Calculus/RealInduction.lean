@@ -11,7 +11,7 @@ namespace DifferentialGeometry.Analysis
 theorem le_of_local_step {P : ℝ → Prop} {delta : ℝ} (hdelta : 0 < delta)
     (h0 : ∀ t, t ∈ Set.Icc 0 (delta / 2) → P t)
     (hstep : ∀ t, P t → ∀ s, s ∈ Set.Icc t (t + delta) → P s)
-    {Theta : ℝ} (_hTheta : 0 < Theta) :
+    {Theta : ℝ} :
     ∀ t, t ∈ Set.Icc 0 Theta → P t := by
   have hcover : ∀ n : ℕ, ∀ t ∈ Set.Icc 0 (delta / 2 + n * delta), P t := by
     intro n
