@@ -253,10 +253,10 @@ theorem not_nullhomotopic_inclusion_of_nested_tori
   have hclosed₂ : IsClosed S₂ := (isCompact_of_isTopologicalSolidTorus hS₂).isClosed
   let i₁₂ : C(S₁, S₂) :=
     ⟨Set.inclusion (h₁₂.trans interior_subset), continuous_inclusion _⟩
-  obtain ⟨φ, hfront, hback⟩ := hshell
+  obtain ⟨φ, hfront, _⟩ := hshell
   obtain ⟨eShell, heShell⟩ :=
     DifferentialGeometry.Topology.homotopyEquiv_inclusion_of_isShell
-      hclosed₁ hclosed₂ h₁₂ φ hfront hback
+      hclosed₁ hclosed₂ h₁₂ φ hfront
   obtain ⟨x⟩ := (isConnected_of_isTopologicalSolidTorus hS₁).nonempty.to_subtype
   have hi₁₂ : Function.Injective (FundamentalGroup.map i₁₂ x) :=
     (DifferentialGeometry.Topology.bijective_fundamentalGroup_map_of_homotopyEquiv_leftInverse

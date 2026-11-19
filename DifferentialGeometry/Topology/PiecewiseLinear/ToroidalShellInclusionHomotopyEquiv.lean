@@ -124,8 +124,8 @@ theorem homotopyEquiv_inclusion_of_isToroidalShell
       (⟨Set.inclusion (show S₁ ⊆ S₂ from fun _x hx => interior_subset (hsub hx)),
         continuous_inclusion (show S₁ ⊆ S₂ from fun _x hx => interior_subset (hsub hx))⟩ :
         C(S₁, S₂)) := by
-  obtain ⟨φ, hfront, hback⟩ := hshell
+  obtain ⟨φ, hfront, _⟩ := hshell
   exact DifferentialGeometry.Topology.homotopyEquiv_inclusion_of_isShell
-    hS₁ hS₂ hsub φ hfront hback
+    hS₁ hS₂ hsub φ hfront
 
 end DifferentialGeometry.Topology.PiecewiseLinear

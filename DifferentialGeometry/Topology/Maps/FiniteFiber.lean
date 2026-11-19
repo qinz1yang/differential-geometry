@@ -15,7 +15,7 @@ namespace DifferentialGeometry.Topology
 
 theorem finite_fiber_of_compact_of_locally_finite_fiber_off
     {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] [CompactSpace X]
-    [T1Space Y] {f : X → Y} (hf : Continuous f) {B : Set X} (_hB : IsClosed B)
+    [T1Space Y] {f : X → Y} (hf : Continuous f) {B : Set X}
     (hBsingleton : ∀ y, (f ⁻¹' {y} ∩ B).Nonempty → (f ⁻¹' {y}).Subsingleton)
     (hlocal : ∀ x ∈ (Bᶜ : Set X), ∃ U ∈ 𝓝 x, ∀ y, (U ∩ f ⁻¹' {y}).Finite) :
     ∀ y, (f ⁻¹' {y}).Finite := by

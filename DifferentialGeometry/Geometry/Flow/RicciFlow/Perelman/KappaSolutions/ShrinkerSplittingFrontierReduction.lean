@@ -35,8 +35,7 @@ def SubsequenceStaircaseCompactnessFrontier
     (hcomplete : SeqMetricComplete (I := I) X)
     (hconnected : ∀ i : ℕ,
       let _ : TopologicalSpace (X.obj i).M := (X.obj i).topology
-      ConnectedSpace (X.obj i).M)
-    (_hinj : BaseInjBound (I := I) X) : Prop :=
+      ConnectedSpace (X.obj i).M) : Prop :=
   ∀ φ : ℕ → ℕ, StrictMono φ → Nonempty (SeqBallGeometry (I := I) (X.subseq φ)) →
     HasSubsequencePairwiseApproximateIsometries (I := I) (X.subseq φ)
       (fun k => properMetricOn (I := I) ((X.subseq φ).obj k)
@@ -51,7 +50,7 @@ theorem subsequenceStaircaseCompactnessFrontier_of_localStaircaseCompactnessFron
       ConnectedSpace (X.obj i).M)
     (hinj : BaseInjBound (I := I) X)
     (h : LocalStaircaseCompactnessFrontier (I := I) X) :
-    SubsequenceStaircaseCompactnessFrontier (I := I) X hcomplete hconnected hinj := by
+    SubsequenceStaircaseCompactnessFrontier (I := I) X hcomplete hconnected := by
   intro φ hφ hball
   obtain ⟨ψ, hψ, b, hd⟩ := h φ hφ (hcomplete.subseq φ)
     (PointedRiemannianSeq.connected_subseq hconnected φ) (hinj.subseq φ) hball
@@ -69,7 +68,7 @@ theorem subsequenceStaircaseCompactnessFrontier_of_seqBoundedGeometry
       ConnectedSpace (X.obj i).M)
     (hinj : BaseInjBound (I := I) X)
     (hgeom : SeqBoundedGeometry (I := I) X) :
-    SubsequenceStaircaseCompactnessFrontier (I := I) X hcomplete hconnected hinj := by
+    SubsequenceStaircaseCompactnessFrontier (I := I) X hcomplete hconnected := by
   intro φ hφ hball
   exact staircaseApproximateIsometryFrontier_of_seqBoundedGeometry (I := I) (X.subseq φ)
     (hgeom.subseq φ) (hcomplete.subseq φ)
@@ -81,7 +80,6 @@ theorem exists_local_pointed_metric_compactness_of_subsequenceStaircaseFrontier
     (hconnected : ∀ i : ℕ,
       let _ : TopologicalSpace (X.obj i).M := (X.obj i).topology
       ConnectedSpace (X.obj i).M)
-    (hinj : BaseInjBound (I := I) X)
     (hjets : ∀ A : ℝ, 0 < A → ∀ p : ℕ, ∃ C : ℝ, 0 ≤ C ∧
       ∀ᶠ i in atTop,
         let _ : TopologicalSpace (X.obj i).M := (X.obj i).topology
@@ -92,7 +90,7 @@ theorem exists_local_pointed_metric_compactness_of_subsequenceStaircaseFrontier
         ∀ x : (X.obj i).M,
           riemannianEDistOf (I := I) (X.obj i).metric (X.obj i).basepoint x ≤
             ENNReal.ofReal A → curvDerivNorm (I := I) p (X.obj i).metric x ≤ C)
-    (hfrontier : SubsequenceStaircaseCompactnessFrontier (I := I) X hcomplete hconnected hinj) :
+    (hfrontier : SubsequenceStaircaseCompactnessFrontier (I := I) X hcomplete hconnected) :
     ∃ P : MetricCompactLimit (I := I) X,
       (∀ k : ℕ, P.convergence.metrics.domain k =
         CanonicalMetricCompactness.canonicalSourceData (I := I) P.maps k) ∧

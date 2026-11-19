@@ -66,7 +66,6 @@ theorem DiskRegularity.morrey_finite_fibers_of_boundary_fibers_singleton
       ∀ z : closedDisk, u z = u a → z = a) :
     ∀ y : M, (u ⁻¹' {y}).Finite := by
   let B : Set closedDisk := Subtype.val ⁻¹' Metric.sphere (0 : ℂ) 1
-  have hB : IsClosed B := Metric.isClosed_sphere.preimage continuous_subtype_val
   have hboundary' : ∀ y : M, (u ⁻¹' {y} ∩ B).Nonempty →
       (u ⁻¹' {y}).Subsingleton := by
     rintro y ⟨a, ha, haB⟩ z hz w hw
@@ -94,4 +93,4 @@ theorem DiskRegularity.morrey_finite_fibers_of_boundary_fibers_singleton
         simpa only [Metric.mem_ball, dist_zero_right] using hxlt)
     exact ⟨U, hUopen.mem_nhds hxU, hUfin⟩
   exact DifferentialGeometry.Topology.finite_fiber_of_compact_of_locally_finite_fiber_off
-    (B := B) (f := (u : closedDisk → M)) u.continuous hB hboundary' hlocal
+    (B := B) (f := (u : closedDisk → M)) u.continuous hboundary' hlocal

@@ -91,7 +91,7 @@ theorem exists_minimizing_segment_meeting_separator
           dist (γ a) (γ b) ≤ (b - a) * (dist x y + ε))
     {A : Type*} [TopologicalSpace A] (U : TopologicalSpace.Opens X) (e : A ≃ₜ U)
     {S : Set A} (d : DifferentialGeometry.Topology.SphereSeparation.ComplementPair S)
-    (o : X) (a b : A) (ha : a ∈ d.left) (hb : b ∈ d.right) {R : ℝ} (_hR : 0 ≤ R)
+    (o : X) (a b : A) (ha : a ∈ d.left) (hb : b ∈ d.right) {R : ℝ}
     (hdistA : dist o (e a) ≤ R) (hdistB : dist o (e b) ≤ R)
     (hcompact : IsCompact (Metric.closedBall o (3 * R + 1)))
     (hcapture : Metric.closedBall o (3 * R) ⊆ U) :

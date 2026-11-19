@@ -117,8 +117,7 @@ theorem homotopyEquiv_inclusion_of_isShell
     {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     {A B : Set Y} (hA : IsClosed A) (hB : IsClosed B) (hAB : A ⊆ interior B)
     (φ : X × Set.Icc (0 : ℝ) 1 ≃ₜ closure (B \ A))
-    (hfront : frontier A = Subtype.val '' (φ '' {p | (p.2 : ℝ) = 0}))
-    (_hback : frontier B = Subtype.val '' (φ '' {p | (p.2 : ℝ) = 1})) :
+    (hfront : frontier A = Subtype.val '' (φ '' {p | (p.2 : ℝ) = 0})) :
     ∃ e : B ≃ₕ A, Function.LeftInverse e
       (⟨Set.inclusion (fun _ hx => interior_subset (hAB hx)),
         continuous_inclusion _⟩ : C(A, B)) := by
