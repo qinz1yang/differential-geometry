@@ -582,10 +582,10 @@ private theorem exists_lipschitz_chart_eq_fibres_starProjection : ∀ (n ℓ : �
       rw [LinearIsometryEquiv.symm_apply_apply, Submodule.starProjection_apply]
     rw [hP, hJ.euclideanHausdorffMeasure_image, EuclideanSpace.euclideanHausdorffMeasure_eq_volume]
 
-private theorem euclideanHausdorffMeasure_projection_infinite_fibre_eq_zero : (∀ (N m k : ℕ), ∃ C : ℝ≥0, ∀ (A : Set (EuclideanSpace ℝ (Fin N))) (f : EuclideanSpace ℝ (Fin N) → EuclideanSpace ℝ (Fin m)) (L : ℝ≥0), LipschitzWith L f → ∃ g : EuclideanSpace ℝ (Fin m) → ℝ≥0∞, Measurable g ∧ (∀ y, μHE[k] (A ∩ f ⁻¹' {y}) ≤ g y) ∧ ∫⁻ y, g y ≤ ((C * L ^ m : ℝ≥0) : ℝ≥0∞) * μHE[m + k] A) → ∀ (n ℓ : ℕ) (W : Submodule ℝ (EuclideanSpace ℝ (Fin (n + ℓ)))), finrank ℝ W = n → ∀ A : Set (EuclideanSpace ℝ (Fin (n + ℓ))), μHE[n] A < ∞ → μHE[n] (W.starProjection '' {a | a ∈ A ∧ {b | b ∈ A ∧ W.starProjection b = W.starProjection a}.Infinite}) = 0 := by
-  intro hEil n ℓ W hW A hA
+private theorem euclideanHausdorffMeasure_projection_infinite_fibre_eq_zero : ∀ (n ℓ : ℕ) (W : Submodule ℝ (EuclideanSpace ℝ (Fin (n + ℓ)))), finrank ℝ W = n → ∀ A : Set (EuclideanSpace ℝ (Fin (n + ℓ))), μHE[n] A < ∞ → μHE[n] (W.starProjection '' {a | a ∈ A ∧ {b | b ∈ A ∧ W.starProjection b = W.starProjection a}.Infinite}) = 0 := by
+  intro n ℓ W hW A hA
   obtain ⟨f, hf, hfib, hvol⟩ := exists_lipschitz_chart_eq_fibres_starProjection n ℓ W hW
-  obtain ⟨C, hC⟩ := hEil (n + ℓ) n 0
+  obtain ⟨C, hC⟩ := eilenberg_inequality (n + ℓ) n 0
   obtain ⟨g, hg, hgle, hgint⟩ := hC A f 1 hf
   have hnull : volume {y | ¬g y < ∞} = 0 :=
     ae_iff.mp (ae_lt_top hg
@@ -602,15 +602,11 @@ private theorem euclideanHausdorffMeasure_projection_infinite_fibre_eq_zero : (�
   exact not_lt.mpr hfa
 
 private theorem forAlmostAllProjections_image_null_of_isCompact_purelyUnrectifiable :
-    (∀ (N m k : ℕ), ∃ C : ℝ≥0, ∀ (A : Set (EuclideanSpace ℝ (Fin N))) (f : EuclideanSpace ℝ (Fin N) → EuclideanSpace ℝ (Fin m)) (L : ℝ≥0),
-      LipschitzWith L f → ∃ g : EuclideanSpace ℝ (Fin m) → ℝ≥0∞, Measurable g ∧
-        (∀ y, μHE[k] (A ∩ f ⁻¹' {y}) ≤ g y) ∧
-          ∫⁻ y, g y ≤ ((C * L ^ m : ℝ≥0) : ℝ≥0∞) * μHE[m + k] A) →
-      ∀ (n ℓ : ℕ), 0 < n → 0 < ℓ → ∀ A : Set (EuclideanSpace ℝ (Fin (n + ℓ))), IsCompact A →
+    ∀ (n ℓ : ℕ), 0 < n → 0 < ℓ → ∀ A : Set (EuclideanSpace ℝ (Fin (n + ℓ))), IsCompact A →
         PurelyUnrectifiable n A → μHE[n] A < ∞ →
           ∀ᵐ P : EuclideanSpace ℝ (Fin (n + ℓ)) →L[ℝ] EuclideanSpace ℝ (Fin (n + ℓ)) ∂grassmannianMeasure (n + ℓ) n,
             μHE[n] (P '' A) = 0 := by
-  intro hEil n ℓ hn hℓ A hAc hAu hAfin
+  intro n ℓ hn hℓ A hAc hAu hAfin
   have htri := fun i : ℕ ↦
     ae_coneTrichotomy_forAlmostAllProjections n ℓ hn hℓ A hAc hAfin (1 / ((i : ℝ) + 1))
       Nat.one_div_pos_of_nat
@@ -629,7 +625,7 @@ private theorem forAlmostAllProjections_image_null_of_isCompact_purelyUnrectifia
   have hA2 := fun i : ℕ ↦
     euclideanHausdorffMeasure_projection_infinite_coneDensity_eq_zero n ℓ hn W hW A hAc hAfin (1 / ((i : ℝ) + 1))
       Nat.one_div_pos_of_nat
-  have hA3 := euclideanHausdorffMeasure_projection_infinite_fibre_eq_zero hEil n ℓ W hW A hAfin
+  have hA3 := euclideanHausdorffMeasure_projection_infinite_fibre_eq_zero n ℓ W hW A hAfin
   refine measure_mono_null ?_ (measure_union_null (measure_union_null
     (hPnull _ (measure_iUnion_null fun i ↦ measure_union_null (hv i) (hA1 i)))
     (measure_iUnion_null hA2)) hA3)
@@ -739,7 +735,7 @@ theorem besicovitch_federer_projection :
   have hKae : ∀ᵐ P : EuclideanSpace ℝ (Fin (n + ℓ)) →L[ℝ] EuclideanSpace ℝ (Fin (n + ℓ)) ∂grassmannianMeasure (n + ℓ) n,
       ∀ i, μHE[n] (P '' K i) = 0 :=
     ae_all_iff.2 fun i ↦ forAlmostAllProjections_image_null_of_isCompact_purelyUnrectifiable
-      eilenberg_inequality n ℓ hn hℓ (K i) (hK i).1 (hK i).2.1
+      n ℓ hn hℓ (K i) (hK i).1 (hK i).2.1
       (hK i).2.2
   filter_upwards [hKae] with P hv
   refine measure_mono_null (image_mono hQZK) ?_
