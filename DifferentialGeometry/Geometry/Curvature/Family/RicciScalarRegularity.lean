@@ -4,16 +4,19 @@ public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 public import Mathlib.Analysis.Calculus.TangentCone.Real
 public import Mathlib.Analysis.Calculus.TangentCone.Prod
 public import Mathlib.Analysis.Calculus.Deriv.Mul
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardSolution
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.ContractedBianchi
+public import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
 public import DifferentialGeometry.Geometry.Metric.Family.Cartesian
+public import DifferentialGeometry.Geometry.Metric.Family.ChartGramSmoothness
+public import DifferentialGeometry.Geometry.Metric.Family.Continuity
 
 @[expose] public section
 
 set_option autoImplicit false
 noncomputable section
-open Set Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Geometry.Curvature
-open scoped Manifold ContDiff Topology ENNReal
+open Set Manifold DifferentialGeometry
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
+open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
@@ -88,24 +91,6 @@ theorem cartesianRicciFamily_contDiffOn
   change ricciTensor (g p.1) p.2 v w = (-1 / 2 : ℝ) * cartesianTimeDerivative g K p v w
   linarith
 
-theorem uniqueDiffOn_lifetimeInterval (T : ℝ≥0∞) (hT : 0 < T) :
-    UniqueDiffOn ℝ (lifetimeInterval T hT).carrier := by
-  by_cases htop : T = ⊤
-  · simpa only [lifetimeInterval, htop, dite_true, RealTimeInterval.closedInfinite] using
-      uniqueDiffOn_Ici (0 : ℝ)
-  · simpa only [lifetimeInterval, htop, dite_false, RealTimeInterval.closedOpen] using
-      uniqueDiffOn_Ico (0 : ℝ) T.toReal
-
-theorem PartialStandardSolution.ricci_contDiffOn (S : PartialStandardSolution) :
-    ContDiffOn ℝ ∞ (cartesianRicciFamily S.metric)
-      (S.domain ×ˢ (univ : Set (EuclideanSpace ℝ (Fin 3)))) := by
-  apply cartesianRicciFamily_contDiffOn S.metric S.domain
-    (uniqueDiffOn_lifetimeInterval S.lifetime S.lifetime_pos) S.smooth
-  intro t ht x v w
-  exact (S.equation t ht x v w).mono
-    (fun s hs => ((mem_lifetimeInterval_carrier S.lifetime S.lifetime_pos s).mp hs).1)
-
-open DifferentialGeometry.Integral.Measure in
 theorem ricciFamilyContinuous_of_cartesian
     (g : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) E) (K : Set ℝ)
     (hg : ContinuousOn (cartesianRicciFamily g) (K ×ˢ (univ : Set E))) :
@@ -135,8 +120,25 @@ theorem ricciFamilyContinuous_of_cartesian
   exact metricRicciAt_apply_eq_ricciTensor (g q.1.val) q.2
     (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E (idx 0)) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E (idx 1))
 
-theorem PartialStandardSolution.ricciFamilyContinuous (S : PartialStandardSolution) :
-    tensor0SFamilyContinuousOnSet (I := 𝓡 3) (M := EuclideanSpace ℝ (Fin 3)) 2 S.domain
-      (fun t x => metricRicci (S.metric t) x) :=
-  ricciFamilyContinuous_of_cartesian S.metric S.domain S.ricci_contDiffOn.continuousOn
+theorem scalarFamily_contDiffOn
+    (g : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) E) (K : Set ℝ)
+    (hg : ContDiffOn ℝ ∞ (Geometry.Metric.Family.cartesianMetricFamily g) (K ×ˢ (univ : Set E)))
+    (hRic : ContDiffOn ℝ ∞ (cartesianRicciFamily g) (K ×ˢ (univ : Set E))) :
+    ContDiffOn ℝ ∞ (fun p : ℝ × E => metricScalarAt (g p.1) p.2)
+      (K ×ˢ (univ : Set E)) := by
+  have hsum : ContDiffOn ℝ ∞ (fun p : ℝ × E =>
+      ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
+        chartInvGramMatrix (g p.1) p.2 p.2 i j *
+          cartesianRicciFamily g p (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j))
+      (K ×ˢ (univ : Set E)) := by
+    refine ContDiffOn.sum fun i _ => ContDiffOn.sum fun j _ => ?_
+    exact (DifferentialGeometry.Geometry.Metric.cartesianInverseMetric_contDiffOn g K hg i j).mul
+      ((hRic.clm_apply (contDiffOn_const (c := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i))).clm_apply
+        (contDiffOn_const (c := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j)))
+  apply hsum.congr
+  intro p _
+  rw [metric_scalar_at_eq_chart_ricci_sum]
+  simp only [DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis_apply,
+    DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_symm_apply]
+  rfl
 end DifferentialGeometry.RicciFlow
