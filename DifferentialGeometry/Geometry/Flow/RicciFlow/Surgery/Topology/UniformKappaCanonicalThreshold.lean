@@ -36,7 +36,7 @@ private theorem rescalePinchingFunction_antitone_scale {Phi : ℝ → ℝ}
     (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) {A₀ A : ℝ} (hA₀ : 0 < A₀)
     (hA : A₀ ≤ A) (v : ℝ) :
     DifferentialGeometry.Analysis.rescalePinchingFunction A Phi v ≤ DifferentialGeometry.Analysis.rescalePinchingFunction A₀ Phi v := by
-  exact DifferentialGeometry.RicciFlow.Perelman.rescalePinchingFunction_antitone
+  exact DifferentialGeometry.Analysis.rescalePinchingFunction_antitone
     hPhi hA₀ hA v
 
 theorem exists_uniform_canonical_threshold_of_parabolically_noncollapsed
