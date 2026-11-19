@@ -419,7 +419,7 @@ theorem rings_body_with_decoupled_witness {η₁ : ℝ}
     (hη : 0 < η₁ ∧ η₁ < 1 / 11) {ε : ℝ} (hε : 0 < ε)
     (hεW : ε ≤ Classical.choose ancientWitness_decoupled.{u})
     (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) (hεN : ε ≤ crossingNeckAccuracy.{u})
-    (_hεcone : ε ≤ coneAccuracy) {C1₁ C2₁ : ℝ} {Ctime₁ : ℝ≥0}
+    {C1₁ C2₁ : ℝ} {Ctime₁ : ℝ≥0}
     (hC1 : LongTime.p6CoarseC.{u} η₁ ≤ C1₁) (hC2 : LongTime.p6CoarseC.{u} η₁ ≤ C2₁)
     (hCt : (LongTime.p6CoarseC.{u} η₁).toNNReal ≤ Ctime₁)
     {C1' C2' : ℝ} {Ctime' : ℝ≥0} (hC2' : 0 ≤ C2') :

@@ -104,7 +104,7 @@ theorem rfs_prepared_family_flow_of_input
 
 omit [SigmaCompactSpace Q] hBoundary in
 def UniformRampAlternativeInput (B : RicciBackground (I := I) (M := Q) D a b)
-    (L₀ Theta₀ Ainit : ℝ) (ell _epsilon : ℝ) : Prop :=
+    (L₀ Theta₀ Ainit : ℝ) (ell : ℝ) : Prop :=
   RampProductBounds (I := I) (Q := Q) (D := D) (a := a) (b := b) B ∧
     RampAreaBounds (I := I) (Q := Q) (D := D) (a := a) (b := b) B Ainit ∧
     ∀ eta : ℝ, 0 < eta → eta < 1 → ∀ threshold : ℝ, 1 ≤ threshold →
@@ -118,7 +118,7 @@ theorem rfs_uniform_ramp_alternative_of_input
     (hdim : Module.finrank ℝ E = 3)
     (L₀ Theta₀ Ainit : ℝ) (hL₀ : 0 ≤ L₀) (hTheta₀ : 0 ≤ Theta₀)
     (hAinit : 0 ≤ Ainit) (ell epsilon : ℝ) (hell : 0 < ell)
-    (hepsilon : 0 < epsilon) (h : UniformRampAlternativeInput B L₀ Theta₀ Ainit ell epsilon) :
+    (hepsilon : 0 < epsilon) (h : UniformRampAlternativeInput B L₀ Theta₀ Ainit ell) :
     ∃ lambda₀ : ℝ, 0 < lambda₀ ∧ lambda₀ ≤ 1 ∧
       ∀ lambda : ℝ, 0 < lambda → lambda ≤ lambda₀ → ∀ c : ProductCurve Q,
         c.IsSolutionOn B.family.metric lambda (Icc a b) →

@@ -60,7 +60,7 @@ theorem reg_concat {N : ObservedHistory.{u}} {ae a u : Icc (0 : ℝ) N.horizon}
         BackwardPointTrace.concat_point_of_ge X Z _ _ _ hai]
       exact hevX i hai hl
 
-theorem depth_reach_R {w τ' : ℝ} (_hτ' : 0 < τ') (hτ'1 : τ' ≤ 1)
+theorem depth_reach_R {w τ' : ℝ} (hτ'1 : τ' ≤ 1)
     (hKLvol : ∀ (H : ObservedHistory.{u}) (top : Icc (0 : ℝ) H.horizon)
         (x0 : (H.stageAt top).Carrier) (r0 τ : ℝ) (a : Icc (0 : ℝ) H.horizon) (hat : a ≤ top)
         (X : BackwardPointTrace H (H.activeStage a) (H.activeStage top)

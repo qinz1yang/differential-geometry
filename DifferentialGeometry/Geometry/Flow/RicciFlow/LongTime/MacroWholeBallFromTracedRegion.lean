@@ -103,16 +103,7 @@ theorem w2_of_g2 :
   exact slice_seed_tracedRegion Hp s hτ hr hK hΛ hKΛ hexp (a := l) rfl hlt hlow.1.le
     hy Y (fun v hlv _ => hY v hlv) (hδ s.time hsδ) hrec
 
-theorem w2_of_g1_g2
-    (_hG1 : ∀ w : ℝ, 0 < w → ∀ ε : ℝ, 0 < ε → ∃ θ : ℝ, 0 < θ ∧
-      ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace ThreeSpace X]
-        [IsManifold ThreeModel ∞ X] [T2Space X] [CompactSpace X]
-        (gX : SmoothRiemannianMetric ThreeModel X) (p : X) (r : ℝ), 0 < r →
-        (∀ q ∈ riemannianBallOf gX p r, SectionalBoundedBelowAt gX q (-(r ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * r ^ 3) ≤ ballVolume gX p r →
-        ∃ y : X, riemannianBallOf gX y (θ * r) ⊆ riemannianBallOf gX p r ∧
-          ∀ z ∈ riemannianBallOf gX y (θ * r), ∀ b : ℝ, 0 < b → b ≤ θ * r →
-            ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * b ^ 3) ≤ ballVolume gX z b) :
+theorem w2_of_g1_g2 :
     ∀ w : ℝ, 0 < w → ∃ T Λ b τ C : ℝ, 0 < T ∧ 1 ≤ Λ ∧ 0 < b ∧ 0 < τ ∧ 0 < C ∧
       τ * b ^ 2 < 1 / 2 ∧
       ∀ s : RegularSlice F.observation, T ≤ s.time →
@@ -132,17 +123,8 @@ theorem w2_of_g1_g2
 theorem macro_whole_ball_of_g2 : MacroWholeBall Hp :=
   macroWholeBall_of_bufferedTrace Hp (w2_of_g2 Hp hdec hG2)
 
-theorem macro_whole_ball_of_g1_g2
-    (hG1 : ∀ w : ℝ, 0 < w → ∀ ε : ℝ, 0 < ε → ∃ θ : ℝ, 0 < θ ∧
-      ∀ (X : Type u) [TopologicalSpace X] [ChartedSpace ThreeSpace X]
-        [IsManifold ThreeModel ∞ X] [T2Space X] [CompactSpace X]
-        (gX : SmoothRiemannianMetric ThreeModel X) (p : X) (r : ℝ), 0 < r →
-        (∀ q ∈ riemannianBallOf gX p r, SectionalBoundedBelowAt gX q (-(r ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * r ^ 3) ≤ ballVolume gX p r →
-        ∃ y : X, riemannianBallOf gX y (θ * r) ⊆ riemannianBallOf gX p r ∧
-          ∀ z ∈ riemannianBallOf gX y (θ * r), ∀ b : ℝ, 0 < b → b ≤ θ * r →
-            ENNReal.ofReal ((1 - ε) * euclideanUnitBallVolume 3 * b ^ 3) ≤ ballVolume gX z b) :
+theorem macro_whole_ball_of_g1_g2 :
     MacroWholeBall Hp :=
-  macroWholeBall_of_bufferedTrace Hp (w2_of_g1_g2 Hp hdec hG2 hG1)
+  macroWholeBall_of_bufferedTrace Hp (w2_of_g1_g2 Hp hdec hG2)
 
 end DifferentialGeometry.RicciFlow.LongTime

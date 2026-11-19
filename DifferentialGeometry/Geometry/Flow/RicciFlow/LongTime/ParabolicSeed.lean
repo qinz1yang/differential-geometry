@@ -23,7 +23,7 @@ universe u
 theorem hasSmallParabolicCurvature.earlier_seed_on_half_depth
     {H : ObservedHistory.{u}} {T aSeed : Icc (0 : ℝ) H.horizon}
     (haT : aSeed ≤ T) (p : (H.stageAt T).Carrier) (r A : ℝ)
-    (_hA : 1 < A) (htime : 2 * r ^ 2 < (T : ℝ))
+    (htime : 2 * r ^ 2 < (T : ℝ))
     (hclock : (aSeed : ℝ) = (T : ℝ) - r ^ 2)
     (hseed : hasSmallParabolicCurvature H T p r)
     (hvolume : ENNReal.ofReal (A⁻¹ * r ^ 3) ≤

@@ -27,8 +27,8 @@ open DifferentialGeometry.RicciFlow.LongTime (coarseSpatialWitnessCeiling one_le
 def depthExtensionResidualWithSpatialWitnessCeiling
     {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (ε C1 C2 : ℝ)
-    (Ctime _Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ)
-    (Cb _Rn _ζ δ₀ : ℝ≥0 → ℕ → ℝ) (_m₀ : ℝ≥0 → ℕ → ℕ) (_a₀ : ℝ) : Prop :=
+    (Ctime : ℝ≥0) (T₀ Qt : ℕ → ℝ)
+    (Cb δ₀ : ℝ≥0 → ℕ → ℝ) : Prop :=
   (SurgeryParamCompat q 2) ∧
   (∀ (C : ℝ≥0) (n : ℕ), 2 * δ₀ C n ^ 2 ≤ Cb C n) ∧
   (∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),

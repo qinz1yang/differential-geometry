@@ -357,7 +357,7 @@ theorem rfs_ramp_projected_length (B : RicciBackground (I := I) (M := Q) D a b) 
     ⟨hsol.smooth.1.mono (Set.prod_mono Subset.rfl hbI),
       hsol.smooth.2.mono (Set.prod_mono Subset.rfl hbI)⟩
   exact DifferentialGeometry.Geometry.loopLength_projection_le_productCurve_length
-    (B.family.metric b) c lambda b hlambda (γ b) hγ hc
+    (B.family.metric b) c lambda b (γ b) hγ hc
 
 omit hCompact hConnected hBoundary in
 def RampAreaBounds (B : RicciBackground (I := I) (M := Q) D a b) (Ainit : ℝ) : Prop :=

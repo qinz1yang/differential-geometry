@@ -18,7 +18,7 @@ variable {X : Type*} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
   [IsManifold ThreeModel ∞ X] [T2Space X]
 theorem _root_.DifferentialGeometry.RicciFlow.LongTime.sqrt_normSq_rm_le_of_pinching_at_time_scale (g : SmoothRiemannianMetric ThreeModel X) (x : X)
     {a₀ t u s b CR : ℝ} (ha₀ : 0 ≤ a₀) (ht : 0 < t) (hu : t / 2 ≤ u) (hs : 0 < s)
-    (_hb : 0 < b) (hsb : s ≤ b * Real.sqrt t) (hCR : 0 ≤ CR)
+    (hsb : s ≤ b * Real.sqrt t) (hCR : 0 ≤ CR)
     (hfixed : InFixedHamiltonIveyRegion g (a₀ + u) x)
     (hscalar : metricScalarAt g x ≤ CR / s ^ 2) :
     Real.sqrt (normSq0S g x 4 (metricRm04At g x)) ≤

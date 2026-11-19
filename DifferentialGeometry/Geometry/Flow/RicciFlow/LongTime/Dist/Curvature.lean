@@ -62,7 +62,7 @@ theorem sqrt_rmNormSq_le_of_hamiltonIvey_scalar {X : Type*} [TopologicalSpace X]
     rw [hs2, div_inv_eq_mul]
     exact hscalar
   have h := LongTime.sqrt_normSq_rm_le_of_pinching_at_time_scale g x ha₀ hτ (by linarith : τ / 2 ≤ τ)
-    hs one_pos hsb hC hfixed hscal'
+    hs hsb hC hfixed hscal'
   rw [hs2, one_pow, mul_one, div_inv_eq_mul] at h
   exact h
 

@@ -235,7 +235,7 @@ theorem exists_tracedRegion_of_seed_and_regionalCurvatureBound {P : OrientedThre
       linarith only [this])).trans
       (hvol x (DifferentialGeometry.RicciFlow.LongTime.mem_riemannianBallOf_self _ x hr) (r / 4) (by positivity) (by linarith only [hr]))
   obtain ⟨a, hau, X, ha, hReg⟩ :=
-    @depth_reach_R ((1 - ε) * euclideanUnitBallVolume 3) τ₈₂ hτ₈₂ hτ₈₂1
+    @depth_reach_R ((1 - ε) * euclideanUnitBallVolume 3) τ₈₂ hτ₈₂1
       (fun H top x0 r0 τ a hat X _ _ _ hr0 hτ hττ ha hRegA hvt =>
         hvolR H top x0 r0 τ a hat X hr0 hτ hττ ha hRegA hvt)
       (sliceTowerHistory s) F.observation.eventTimes Phi u hPhi

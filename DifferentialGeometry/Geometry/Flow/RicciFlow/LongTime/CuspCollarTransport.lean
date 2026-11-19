@@ -26,7 +26,7 @@ def collarTransport (cores : PersistentHyperbolicCores F K) (i : Fin cores.count
     (Function.invFunOn (cores.map i t₀ ht₀) (cores.domain i t₀) y)
 
 def collarTransportSet (cores : PersistentHyperbolicCores F K) (i : Fin cores.count)
-    {t₀ t : ℝ} (ht₀ : cores.start ≤ t₀) (_ht : cores.start ≤ t) :
+    {t₀ t : ℝ} (ht₀ : cores.start ≤ t₀) :
     Set (postStage F.observation t₀).Carrier :=
   cores.map i t₀ ht₀ '' ((cores.domain i t₀ : Set (cores.model i).Carrier) ∩ cores.domain i t)
 
@@ -40,14 +40,14 @@ theorem collarTransport_map (i : Fin cores.count) {t₀ t : ℝ} (ht₀ : cores.
   have := (injOn_map_domain i ht₀).leftInvOn_invFunOn hx
   simp only [collarTransport, this]
 
-theorem isOpen_collarSet (i : Fin cores.count) {t₀ t : ℝ} (ht₀ : cores.start ≤ t₀)
-    (ht : cores.start ≤ t) : IsOpen (collarTransportSet cores i ht₀ ht) :=
+theorem isOpen_collarSet (i : Fin cores.count) {t₀ t : ℝ} (ht₀ : cores.start ≤ t₀) :
+    IsOpen (collarTransportSet cores i ht₀ (t := t)) :=
   isOpen_map_image i ht₀ ((cores.domain i t₀).isOpen.inter (cores.domain i t).isOpen)
     inter_subset_left
 
 theorem injOn_collarTransport (i : Fin cores.count) {t₀ t : ℝ} (ht₀ : cores.start ≤ t₀)
     (ht : cores.start ≤ t) :
-    InjOn (collarTransport cores i ht₀ ht) (collarTransportSet cores i ht₀ ht) := by
+    InjOn (collarTransport cores i ht₀ ht) (collarTransportSet cores i ht₀ (t := t)) := by
   rintro _ ⟨x, ⟨hx0, hx1⟩, rfl⟩ _ ⟨x', ⟨hx0', hx1'⟩, rfl⟩ h
   rw [collarTransport_map i ht₀ ht hx0, collarTransport_map i ht₀ ht hx0'] at h
   rw [injOn_map_domain i ht hx1 hx1' h]
@@ -55,11 +55,11 @@ theorem injOn_collarTransport (i : Fin cores.count) {t₀ t : ℝ} (ht₀ : core
 theorem contMDiffOn_collarTransport (i : Fin cores.count) {t₀ t : ℝ}
     (ht₀ : cores.start ≤ t₀) (ht : cores.start ≤ t) :
     ContMDiffOn (𝓡 3) (𝓡 3) ∞ (collarTransport cores i ht₀ ht)
-      (collarTransportSet cores i ht₀ ht) := by
+      (collarTransportSet cores i ht₀ (t := t)) := by
   intro y hy
   refine ContMDiffAt.contMDiffWithinAt ?_
   let W : TopologicalSpace.Opens (postStage F.observation t₀).Carrier :=
-    ⟨collarTransportSet cores i ht₀ ht, isOpen_collarSet i ht₀ ht⟩
+    ⟨collarTransportSet cores i ht₀ (t := t), isOpen_collarSet i ht₀ (t := t)⟩
   rw [← contMDiffAt_subtype_iff (U := W) (x := ⟨y, hy⟩)]
   have hf := cores.embedding i t₀ ht₀
   have hgf : range (Subtype.val : W → (postStage F.observation t₀).Carrier) ⊆
@@ -98,7 +98,7 @@ theorem range_inclusion_subset_domain_both (E : PersistentCuspExterior cores)
 theorem map_inclusion_mem_collarSet (E : PersistentCuspExterior cores) (i : Fin cores.count)
     {t₀ t : ℝ} (ht₀ : E.start ≤ t₀) (ht : E.start ≤ t) (c : (E.truncation i).core.Carrier) :
     cores.map i t₀ (E.after_cores.trans ht₀) ((E.truncation i).inclusion c) ∈
-      collarTransportSet cores i (E.after_cores.trans ht₀) (E.after_cores.trans ht) :=
+      collarTransportSet cores i (E.after_cores.trans ht₀) (t := t) :=
   ⟨_, range_inclusion_subset_domain_both E i ht₀ ht ⟨c, rfl⟩, rfl⟩
 
 theorem mfderiv_map_injective (i : Fin cores.count) {t : ℝ} (ht : cores.start ≤ t)
@@ -121,31 +121,31 @@ theorem mfderiv_map_injective (i : Fin cores.count) {t : ℝ} (ht : cores.start 
 
 theorem collarTransport_left_inv (i : Fin cores.count) {t₀ t : ℝ} (ht₀ : cores.start ≤ t₀)
     (ht : cores.start ≤ t) {y : (postStage F.observation t₀).Carrier}
-    (hy : y ∈ collarTransportSet cores i ht₀ ht) :
+    (hy : y ∈ collarTransportSet cores i ht₀ (t := t)) :
     collarTransport cores i ht ht₀ (collarTransport cores i ht₀ ht y) = y := by
   obtain ⟨x, ⟨hx0, hx1⟩, rfl⟩ := hy
   rw [collarTransport_map i ht₀ ht hx0, collarTransport_map i ht ht₀ hx1]
 
 theorem mfderiv_collarTransport_injective (i : Fin cores.count) {t₀ t : ℝ}
     (ht₀ : cores.start ≤ t₀) (ht : cores.start ≤ t) {y : (postStage F.observation t₀).Carrier}
-    (hy : y ∈ collarTransportSet cores i ht₀ ht) :
+    (hy : y ∈ collarTransportSet cores i ht₀ (t := t)) :
     Function.Injective (mfderiv (𝓡 3) (𝓡 3) (collarTransport cores i ht₀ ht) y) := by
   have hne : (∞ : WithTop ℕ∞) ≠ 0 := by decide
   have hP : ContMDiffAt (𝓡 3) (𝓡 3) ∞ (collarTransport cores i ht₀ ht) y :=
     (contMDiffOn_collarTransport i ht₀ ht).contMDiffAt
-      ((isOpen_collarSet i ht₀ ht).mem_nhds hy)
+      ((isOpen_collarSet i ht₀ (t := t)).mem_nhds hy)
   obtain ⟨x, ⟨hx0, hx1⟩, rfl⟩ := hy
   have hy' : collarTransport cores i ht₀ ht (cores.map i t₀ ht₀ x) ∈
-      collarTransportSet cores i ht ht₀ := by
+      collarTransportSet cores i ht (t := t₀) := by
     rw [collarTransport_map i ht₀ ht hx0]
     exact ⟨x, ⟨hx1, hx0⟩, rfl⟩
   have hP' : ContMDiffAt (𝓡 3) (𝓡 3) ∞ (collarTransport cores i ht ht₀)
       (collarTransport cores i ht₀ ht (cores.map i t₀ ht₀ x)) :=
     (contMDiffOn_collarTransport i ht ht₀).contMDiffAt
-      ((isOpen_collarSet i ht ht₀).mem_nhds hy')
+      ((isOpen_collarSet i ht (t := t₀)).mem_nhds hy')
   have hev : (collarTransport cores i ht ht₀ ∘ collarTransport cores i ht₀ ht)
       =ᶠ[𝓝 (cores.map i t₀ ht₀ x)] id := by
-    filter_upwards [(isOpen_collarSet i ht₀ ht).mem_nhds ⟨x, ⟨hx0, hx1⟩, rfl⟩] with z hz
+    filter_upwards [(isOpen_collarSet i ht₀ (t := t)).mem_nhds ⟨x, ⟨hx0, hx1⟩, rfl⟩] with z hz
     exact collarTransport_left_inv i ht₀ ht hz
   have hcomp := mfderiv_comp (cores.map i t₀ ht₀ x) (hP'.mdifferentiableAt hne)
     (hP.mdifferentiableAt hne)
@@ -187,7 +187,7 @@ theorem mem_cuspUnion_iff {E : PersistentCuspExterior cores} {i : Fin cores.coun
 theorem collarTransport_mem_region_iff {E : PersistentCuspExterior cores}
     (i : Fin cores.count) {t₀ t : ℝ} (ht₀ : E.start ≤ t₀) (ht : E.start ≤ t)
     {y : (postStage F.observation t₀).Carrier}
-    (hy : y ∈ collarTransportSet cores i (E.after_cores.trans ht₀) (E.after_cores.trans ht)) :
+    (hy : y ∈ collarTransportSet cores i (E.after_cores.trans ht₀) (t := t)) :
     y ∈ E.region t₀ ↔
       collarTransport cores i (E.after_cores.trans ht₀) (E.after_cores.trans ht) y ∈
         E.region t := by

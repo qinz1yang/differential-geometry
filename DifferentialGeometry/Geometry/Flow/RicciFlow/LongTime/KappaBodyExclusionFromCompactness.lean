@@ -580,7 +580,7 @@ theorem last_slab_body_exclusion_decoupled {η₁ : ℝ}
       (C1' := C1') (C2' := C2') (Ctime' := Ctime') := by
   have hR : RingsDecBodyT.{u} (η₁ := η₁) (ε := ε) (C1₁ := C1₁) (C2₁ := C2₁)
       (Ctime₁ := Ctime₁) (C1' := C1') (C2' := C2') (Ctime' := Ctime') :=
-    rings_body_with_decoupled_witness.{u} hη hε hεW hεX hεN hεcone hC1 hC2 hCt hC20
+    rings_body_with_decoupled_witness.{u} hη hε hεW hεX hεN hC1 hC2 hCt hC20
   intro Ctime phi hphi K t htl htK G hG Q T₀ tK p pF recordsK recordsF yG a₀ hHI hcanK hδF hacc hrad
     hord hscaleK hbirthA hpinchK0 hpinchF hslabK hderF hCtt hqR hnotK Kh hKh σ y R hσ hyG hRn hRpos
     κd hκd hvolK aP haP hpinL hT₀ Tn aSeed haT hsT has hTnK pT seedTrace L hL Cg hCg hgood hwin

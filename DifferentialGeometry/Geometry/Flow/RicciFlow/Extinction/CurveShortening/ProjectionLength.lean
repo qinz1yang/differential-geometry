@@ -24,7 +24,7 @@ omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace Q] [T2Space 
   [I.Boundaryless] in
 theorem loopLength_projection_le_productCurve_length
     (g : SmoothRiemannianMetric I Q) (c : ProductCurve Q) (lambda t : ℝ)
-    (_hlambda : 0 < lambda) (gamma : ContinuousFreeLoop Q)
+    (gamma : ContinuousFreeLoop Q)
     (hgamma : ∀ z, gamma z = c.projection z t)
     (hc : c.SmoothOn (I := I) {t}) :
     loopLength g gamma ≤ c.length (fun _ => g) lambda t := by

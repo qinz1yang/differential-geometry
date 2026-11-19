@@ -191,7 +191,7 @@ theorem hEndSfam {P : OrientedThreeStage.{u}} {g : P.Metric}
     :
   ∀ (old : ℕ) (Hold : Fin old → FiniteVolumeHyperbolicModel.{u}) (sold : Fin old → ℝ)
       (mold : ∀ i (t : ℝ), sold i ≤ t → (Hold i).Carrier → (postStage F.observation t).Carrier)
-      (_Rold : Fin old → ℝ) (H : FiniteVolumeHyperbolicModel.{u}) (S : LatePointSequence F)
+      (H : FiniteVolumeHyperbolicModel.{u}) (S : LatePointSequence F)
       (Φ : PointedRiemannianConvergenceMaps S.pointedSeq (modelPointed H) id)
       (C : MetricConvergenceData Φ)
       (_hcan : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Φ k),
@@ -266,7 +266,7 @@ theorem hEndSfam {P : OrientedThreeStage.{u}} {g : P.Metric}
               (inv_pos.mpr (lt_of_lt_of_le ht hs.1)) (postMetric F.observation s))
               (f s hs (E (μ, y))) r)
     := by
-  intro old Hold sold mold Rold H S Φ C hcan hgo hW hESC hMIN
+  intro old Hold sold mold H S Φ C hcan hgo hW hESC hMIN
   exact hEnd F H wstar a S Φ C hcan hHG06 hHPS01 (hHG03 H).some (hthickWF H)
     (hanchor F H wstar old Hold sold mold hHG03 hHG06 hMIN
       (hold F H old Hold sold mold hHG06 hPRrev hgo) (hNewLimF old Hold sold mold H))
