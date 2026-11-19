@@ -67,8 +67,6 @@ private theorem continuous_left_inverse :
     exact (mul_self_le_mul_self_iff (norm_nonneg p) (norm_nonneg v)).2
       (by nlinarith [mul_self_nonneg ‖v - p‖])
 
-
-
 private theorem pointwise_cutoff_tendsto :
     ∀ (P : ℕ) (U : Set (EuclideanSpace ℝ (Fin P))), IsOpen U → ∀ (f : EuclideanSpace ℝ (Fin P) → ℝ) (L : ℝ≥0), LipschitzOnWith L f U → ∀ (ν : Measure (EuclideanSpace ℝ (Fin P))) (F : EuclideanSpace ℝ (Fin P) → ℝ), Integrable F ν → (∀ x, x ∉ U → F x = 0) → ∀ (t : ℝ) (χ : ℝ → ℝ → ℝ), (∀ h : ℝ, 0 < h → Measurable (χ h)) → (∀ h s : ℝ, 0 < h → |χ h s| ≤ 1) → (∀ h s : ℝ, 0 < h → s ≤ t - h → χ h s = 1) → (∀ h s : ℝ, 0 < h → t ≤ s → χ h s = 0) → Tendsto (fun h : ℝ => ∫ x, χ h (f x) * F x ∂ν) (𝓝[>] 0) (𝓝 (∫ x in {x | x ∈ U ∧ f x < t}, F x ∂ν)) := by
   intro P U hU f L hf ν F hF hF0 t χ hχm hχb hχ1 hχ0
@@ -115,7 +113,6 @@ private theorem pointwise_cutoff_tendsto :
     · rw [indicator_of_notMem (show x ∉ A from fun h => hx h.1), hF0 x hx]
       simp
 
-
 private theorem extDeriv_smul_eq_smul_add :
     ∀ (P m : ℕ) (ψ : EuclideanSpace ℝ (Fin P) → ℝ) (ω : EuclideanForm (EuclideanSpace ℝ (Fin P)) m) (x : EuclideanSpace ℝ (Fin P)), DifferentiableAt ℝ ψ x → DifferentiableAt ℝ ω x → extDeriv (fun y => ψ y • ω y : EuclideanForm (EuclideanSpace ℝ (Fin P)) m) x = ψ x • extDeriv ω x + ContinuousAlternatingMap.alternatizeUncurryFin ((fderiv ℝ ψ x).smulRight (ω x)) := by
   intro P m ψ ω x hψ hω
@@ -152,7 +149,6 @@ private theorem exists_testForm_wedge :
   exact (ContinuousAlternatingMap.alternatizeUncurryFinCLM ℝ (EuclideanSpace ℝ (Fin P)) ℝ).contDiff.comp
     (hα.smulRight hωs)
 
-
 private theorem chart_preimage_null : ∀ (P n : ℕ) (Φ : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin P)) (Ω : Set (EuclideanSpace ℝ (Fin n))) (c : ℝ), 0 < c → (∀ w ∈ Ω, ∀ w' ∈ Ω, c * ‖w - w'‖ ≤ ‖Φ w - Φ w'‖) → ∀ Z : Set (EuclideanSpace ℝ (Fin P)), (μHE[n] : Measure (EuclideanSpace ℝ (Fin P))) Z = 0 → (volume : Measure (EuclideanSpace ℝ (Fin n))) (Ω ∩ Φ ⁻¹' Z) = 0 := by
   intro P n Φ Ω c hc hΦ Z hZ
   have hinj : InjOn Φ Ω := by
@@ -183,8 +179,6 @@ private theorem chart_preimage_null : ∀ (P n : ℕ) (Φ : EuclideanSpace ℝ (
   rw [← EuclideanSpace.euclideanHausdorffMeasure_eq_volume]
   exact measure_mono_null hsub himg
 
-
-
 private theorem ae_pullback : ∀ (P n : ℕ) (M : Set (EuclideanSpace ℝ (Fin P))) (Φ : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin P)) (Ω : Set (EuclideanSpace ℝ (Fin n))) (p : EuclideanSpace ℝ (Fin P) → Prop), MeasurableSet Ω → Measurable Φ → (∃ c : ℝ, 0 < c ∧ ∀ w ∈ Ω, ∀ w' ∈ Ω, c * ‖w - w'‖ ≤ ‖Φ w - Φ w'‖) → NullMeasurableSet M (μHE[n] : Measure (EuclideanSpace ℝ (Fin P))) → (∀ᵐ x ∂((μHE[n] : Measure (EuclideanSpace ℝ (Fin P))).restrict (M ∩ Φ '' Ω)), p x) → NullMeasurableSet (Ω ∩ Φ ⁻¹' M) (volume : Measure (EuclideanSpace ℝ (Fin n))) ∧ ∀ᵐ w ∂((volume : Measure (EuclideanSpace ℝ (Fin n))).restrict (Ω ∩ Φ ⁻¹' M)), p (Φ w) := by
   intro P n M Φ Ω p hΩ hΦ ⟨c, hc, hanti⟩ hM hp
   have hnull := chart_preimage_null P n Φ Ω c hc hanti
@@ -205,7 +199,6 @@ private theorem ae_pullback : ∀ (P n : ℕ) (M : Set (EuclideanSpace ℝ (Fin 
   have hw' : ¬(w ∈ Ω ∩ Φ ⁻¹' M → p (Φ w)) := hw
   obtain ⟨⟨hwΩ, hwM⟩, hwp⟩ := not_imp.mp hw'
   exact ⟨hwΩ, hwp, hwM, mem_image_of_mem Φ hwΩ⟩
-
 
 private theorem chart_nondiff_image_null :
     ∀ (P Q n : ℕ) (U : Set (EuclideanSpace ℝ (Fin P))) (f : EuclideanSpace ℝ (Fin P) → EuclideanSpace ℝ (Fin Q)) (Φ : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin P))
@@ -249,15 +242,12 @@ private theorem chart_nondiff_image_null :
   rw [hZ, mul_zero] at himage
   exact nonpos_iff_eq_zero.1 himage
 
-
- 
 private theorem coarea_null_sets : ∀ (P : ℕ) (μ ν : Measure (Eucl P)) (M : Set (Eucl P)) (f : Eucl P → ℝ) (G : Eucl P → Eucl P), Measurable f → Measurable G → (∀ g : Eucl P → ℝ≥0∞, Measurable g → AEMeasurable (fun t : ℝ => ∫⁻ x in M ∩ f ⁻¹' {t}, g x ∂ν) (volume : Measure ℝ) ∧ ∫⁻ t, (∫⁻ x in M ∩ f ⁻¹' {t}, g x ∂ν) ∂(volume : Measure ℝ) = ∫⁻ x in M, ‖G x‖ₑ * g x ∂μ) → (∀ c : ℝ, ∀ᵐ x ∂(μ.restrict M), f x = c → G x = 0) ∧ ∀ Z : Set (Eucl P), Z ⊆ M → μ Z = 0 → ∀ᵐ t ∂(volume : Measure ℝ), ν (Z ∩ f ⁻¹' {t}) = 0 := by
   intro P μ ν M f G hf hG CA
   constructor
   · intro c
     have hmc : MeasurableSet (f ⁻¹' {c}) := hf (measurableSet_singleton c)
     obtain ⟨-, hCA⟩ := CA ((f ⁻¹' {c}).indicator 1) (measurable_one.indicator hmc)
-    
     have hslice : ∀ t, t ≠ c → ∫⁻ x in M ∩ f ⁻¹' {t}, (f ⁻¹' {c}).indicator 1 x ∂ν = 0 := by
       intro t ht
       rw [lintegral_indicator_one hmc, Measure.restrict_apply hmc]
@@ -267,7 +257,6 @@ private theorem coarea_null_sets : ∀ (P : ℕ) (μ ν : Measure (Eucl P)) (M :
         not_and]
       intro hxc _ hxt
       exact ht (hxt.symm.trans hxc)
-    
     have hL : ∫⁻ t, (∫⁻ x in M ∩ f ⁻¹' {t}, (f ⁻¹' {c}).indicator 1 x ∂ν)
         ∂(volume : Measure ℝ) = 0 := by
       have : (fun t => ∫⁻ x in M ∩ f ⁻¹' {t}, (f ⁻¹' {c}).indicator 1 x ∂ν) =ᵐ[volume] 0 := by
@@ -277,7 +266,6 @@ private theorem coarea_null_sets : ∀ (P : ℕ) (μ ν : Measure (Eucl P)) (M :
         exact hslice t ht
       rw [lintegral_congr_ae this]
       simp
-    
     rw [hL] at hCA
     have hmeas : AEMeasurable (fun x => ‖G x‖ₑ * (f ⁻¹' {c}).indicator 1 x) (μ.restrict M) :=
       (hG.enorm.mul (measurable_one.indicator hmc)).aemeasurable
@@ -287,11 +275,9 @@ private theorem coarea_null_sets : ∀ (P : ℕ) (μ ν : Measure (Eucl P)) (M :
     simp only [Pi.zero_apply, indicator_of_mem hxc, Pi.one_apply, mul_one, enorm_eq_zero] at hx
     exact hx
   · intro Z hZM hZ
-    
     have hZ'm : MeasurableSet (toMeasurable μ Z) := measurableSet_toMeasurable μ Z
     have hZ'0 : μ (toMeasurable μ Z) = 0 := by rw [measure_toMeasurable]; exact hZ
     obtain ⟨hae, hCA⟩ := CA ((toMeasurable μ Z).indicator 1) (measurable_one.indicator hZ'm)
-    
     have hR : ∫⁻ x in M, ‖G x‖ₑ * (toMeasurable μ Z).indicator 1 x ∂μ = 0 := by
       have hnull : ∀ᵐ x ∂μ, x ∉ toMeasurable μ Z := measure_eq_zero_iff_ae_notMem.1 hZ'0
       have : (fun x => ‖G x‖ₑ * (toMeasurable μ Z).indicator 1 x) =ᵐ[μ.restrict M] 0 := by
@@ -299,7 +285,6 @@ private theorem coarea_null_sets : ∀ (P : ℕ) (μ ν : Measure (Eucl P)) (M :
         simp [indicator_of_notMem hx]
       rw [lintegral_congr_ae this]
       simp
-    
     rw [hR] at hCA
     have h0 := (lintegral_eq_zero_iff' hae).1 hCA
     filter_upwards [h0] with t ht
@@ -308,13 +293,11 @@ private theorem coarea_null_sets : ∀ (P : ℕ) (μ ν : Measure (Eucl P)) (M :
     refine measure_mono_null (fun x hx => ?_) ht
     exact ⟨subset_toMeasurable μ Z hx.1, hZM hx.1, hx.2⟩
 
- 
 private theorem mollify :
     ∀ (P : ℕ) (h : Eucl P → ℝ) (L : ℝ≥0), LipschitzWith L h → ∃ g : ℕ → Eucl P → ℝ,
       (∀ k, ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (g k)) ∧ (∀ k, LipschitzWith L (g k)) ∧
         TendstoUniformly g h atTop := by
   intro P h L hL
-  
   have hbump : ∀ k : ℕ, ∃ ρ : Eucl P → ℝ, ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) ρ ∧
       HasCompactSupport ρ ∧ (∀ y, 0 ≤ ρ y) ∧
       Function.support ρ ⊆ ball (0 : Eucl P) (1 / ((k : ℝ) + 1)) ∧ ∫ y, ρ y = 1 := by
@@ -336,14 +319,11 @@ private theorem mollify :
     exact mul_inv_cancel₀ hpos.ne'
   choose ρ hρs hρc hρn hρsupp hρi using hbump
   have hρint : ∀ k, Integrable (ρ k) := fun k => integrable_of_integral_eq_one (hρi k)
-  
   have hex : ∀ k, ConvolutionExists (ρ k) h (ContinuousLinearMap.lsmul ℝ ℝ) volume := fun k =>
     (hρc k).convolutionExists_left _ (hρs k).continuous hL.continuous.locallyIntegrable
   refine ⟨fun k => convolution (ρ k) h (ContinuousLinearMap.lsmul ℝ ℝ) volume, ?_, ?_, ?_⟩
-  
   · intro k
     exact (hρc k).contDiff_convolution_left _ (hρs k) hL.continuous.locallyIntegrable
-  
   · intro k
     refine LipschitzWith.of_dist_le_mul fun x x' => ?_
     have hx := (hex k x).integrable
@@ -358,7 +338,6 @@ private theorem mollify :
       · calc dist (h (x - t)) (h (x' - t)) ≤ L * dist (x - t) (x' - t) := hL.dist_le_mul _ _
           _ = L * dist x x' := by rw [dist_sub_right]
     · rw [integral_mul_const, hρi k, one_mul]
-  
   · have hbound : ∀ k x, dist (convolution (ρ k) h (ContinuousLinearMap.lsmul ℝ ℝ) volume x) (h x)
         ≤ L * (1 / ((k : ℝ) + 1)) := by
       intro k x
@@ -376,15 +355,12 @@ private theorem mollify :
     rw [dist_comm]
     exact (hbound k x).trans_lt hk
 
- 
 private theorem multiplier_tendsto :
     ∀ (P : ℕ) (ν : Measure (Eucl P)) (F : Eucl P → ℝ) (K : Set (Eucl P)) (f : Eucl P → ℝ)
       (g : ℕ → Eucl P → ℝ), Integrable F ν → IsCompact K → (∀ x, x ∉ K → F x = 0) →
       Continuous f → (∀ k, Continuous (g k)) → TendstoUniformly g f atTop →
       Tendsto (fun k => ∫ x, g k x * F x ∂ν) atTop (𝓝 (∫ x, f x * F x ∂ν)) := by
   intro P ν F K f g hF hK hFK hf hg hgf
-  
-  
   have hint : ∀ φ : Eucl P → ℝ, Continuous φ → Integrable (fun x => φ x * F x) ν := by
     intro φ hφ
     obtain ⟨B, hB⟩ := hK.exists_bound_of_continuousOn hφ.continuousOn
@@ -394,8 +370,6 @@ private theorem multiplier_tendsto :
     by_cases hx : x ∈ K
     · exact mul_le_mul_of_nonneg_right (hB x hx) (norm_nonneg _)
     · simp [hFK x hx]
-  
-  
   set I := ∫ x, ‖F x‖ ∂ν
   have hI : 0 ≤ I := integral_nonneg fun x => norm_nonneg _
   rw [Metric.tendsto_atTop]
@@ -413,11 +387,9 @@ private theorem multiplier_tendsto :
         rw [div_mul_eq_mul_div, div_lt_iff₀ (by linarith)]
         nlinarith
 
- 
 private theorem smooth_leibniz :
     ∀ (P m : ℕ) (U M : Set (Eucl P)) (θ : Eucl P → ℝ) (ξ : Eucl P → NVector (Eucl P) (m + 1)) (T : CurrentOn U (m + 1)), (∀ η : TestFormOn U (m + 1), T η = rectifiableCurrentIntegral (m + 1) M θ ξ η) → ∀ (μ : Measure (Eucl P)) (v : Eucl P → NVector (Eucl P) (m + 1)) (μ' : Measure (Eucl P)) (v' : Eucl P → NVector (Eucl P) m), IsMeasureRepresentation T μ v → IsMeasureRepresentation T.boundary μ' v' → ∀ (ω : TestFormOn U m) (ψ : Eucl P → ℝ), ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) ψ → ∫ x in M, θ x * ξ x (ContinuousAlternatingMap.alternatizeUncurryFin ((fderiv ℝ ψ x).smulRight ((ω : EuclideanForm (Eucl P) m) x))) ∂(μHE[m + 1] : Measure (Eucl P)) = (∫ x, ψ x * v' x ((ω : EuclideanForm (Eucl P) m) x) ∂μ') - (∫ x, ψ x * v x (extDeriv (ω : EuclideanForm (Eucl P) m) x) ∂μ) := by
   intro P m U M θ ξ T hT μ v μ' v' hv hv' ω ψ hψ
-  
   have hdω : ((extDerivTestOn U m ω : TestFormOn U (m + 1)) :
       EuclideanForm (Eucl P) (m + 1)) = extDeriv (ω : EuclideanForm (Eucl P) m) :=
     rfl
@@ -426,7 +398,6 @@ private theorem smooth_leibniz :
     DifferentialGeometry.Analysis.GeometricMeasure.Slicing.exists_testForm_smul P (m + 1) U (extDerivTestOn U m ω) ψ hψ
   obtain ⟨η₃, hη₃⟩ :=
     DifferentialGeometry.Analysis.GeometricMeasure.Slicing.exists_testForm_wedge P m U ω (fderiv ℝ ψ) (hψ.fderiv_right (by simp))
-  
   have hd : extDerivTestOn U m η₁ = η₂ + η₃ := by
     have hω : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (ω : EuclideanForm (Eucl P) m) := ω.2.1.1
     have h₁ : (η₁ : EuclideanForm (Eucl P) m) =
@@ -437,11 +408,9 @@ private theorem smooth_leibniz :
       (η₂ : EuclideanForm (Eucl P) (m + 1)) x + (η₃ : EuclideanForm (Eucl P) (m + 1)) x
     rw [h₁, hη₂, hη₃, hdω, DifferentialGeometry.Analysis.GeometricMeasure.Slicing.extDeriv_smul_eq_smul_add P m ψ _ x
       (hψ.differentiable (by simp) x) (hω.differentiable (by simp) x)]
-  
   have hb : T.boundary η₁ = T η₂ + T η₃ := by
     rw [CurrentOn.boundary_apply, hd]
     exact map_add T.toAlgebraicCurrent η₂ η₃
-  
   have h₁ : T.boundary η₁ = ∫ x, ψ x * v' x ((ω : EuclideanForm (Eucl P) m) x) ∂μ' := by
     simp only [(hv' η₁).2, hη₁, map_smul, smul_eq_mul]
   have h₂ : T η₂ =
@@ -454,7 +423,6 @@ private theorem smooth_leibniz :
   rw [← h₁, ← h₂, ← h₃, hb]
   ring
 
- 
 private theorem borel_density :
     ∀ (P m : ℕ) (U M : Set (Eucl P)) (θ : Eucl P → ℝ) (ξ : Eucl P → NVector (Eucl P) (m + 1)) (G : Eucl P → Eucl P) (ω : TestFormOn U m), IsRectifiableTriple U (m + 1) M θ ξ → Measurable G → ∃ g : Eucl P → ℝ, Measurable g ∧ Integrable g ((μHE[m + 1] : Measure (Eucl P)).restrict M) ∧ (∀ x, G x = 0 → g x = 0) ∧ ∀ᵐ x ∂((μHE[m + 1] : Measure (Eucl P)).restrict M), (G x ≠ 0 → g x = θ x * (ξ x).comp ((ContinuousAlternatingMap.alternatizeUncurryFinCLM ℝ (Eucl P) ℝ).comp (ContinuousLinearMap.smulRightL ℝ (Eucl P) (Covector (Eucl P) m) (innerSL ℝ (‖G x‖⁻¹ • G x)))) ((ω : EuclideanForm (Eucl P) m) x)) ∧ θ x * ξ x (ContinuousAlternatingMap.alternatizeUncurryFin ((innerSL ℝ (G x)).smulRight ((ω : EuclideanForm (Eucl P) m) x))) = ‖G x‖ * g x := by
   intro P m U M θ ξ G ω hM hG
@@ -467,11 +435,9 @@ private theorem borel_density :
   have hw0 : ∀ x, x ∉ K → (ω : EuclideanForm (Eucl P) m) x = 0 := fun x hx =>
     image_eq_zero_of_notMem_tsupport (hK ▸ hx)
   obtain ⟨Cw, hCw⟩ := hwc.bounded_above_of_compact_support ω.2.1.2
-  
   have hθK : IntegrableOn θ (M ∩ K) (μHE[m + 1] : Measure (Eucl P)) := hM.integrableOn K hKc hKU
   obtain ⟨θ', hθ'm, hθθ'⟩ := hθK.aestronglyMeasurable
   obtain ⟨ξ', hξ'm, hξξ'⟩ := hM.aestronglyMeasurable
-  
   have hνm : Measurable (fun x => ‖G x‖⁻¹ • G x) := (hG.norm.inv).smul hG
   have hνle : ∀ x, ‖‖G x‖⁻¹ • G x‖ ≤ 1 := by
     intro x
@@ -512,7 +478,6 @@ private theorem borel_density :
     have h4 := (continuous_fst.clm_apply continuous_snd).comp_stronglyMeasurable (hξ'm.prodMk hβm)
     beta_reduce at h4
     exact h4
-  
   have hSm : MeasurableSet {x | x ∈ K ∧ G x ≠ 0} :=
     hKm.inter (hG (measurableSet_singleton (0 : Eucl P))).compl
   obtain ⟨g, hg⟩ : ∃ g : Eucl P → ℝ,
@@ -520,7 +485,6 @@ private theorem borel_density :
   have hgm : Measurable g := by
     rw [hg]
     exact (hθ'm.measurable.mul hξβm.measurable).indicator hSm
-  
   have hθae : ∀ᵐ x ∂((μHE[m + 1] : Measure (Eucl P)).restrict M), x ∈ K → θ x = θ' x := by
     have : ∀ᵐ x ∂(((μHE[m + 1] : Measure (Eucl P)).restrict M).restrict K), θ x = θ' x := by
       rw [Measure.restrict_restrict hKm, inter_comm]; exact hθθ'
@@ -593,11 +557,9 @@ private theorem borel_density :
         part1 hG0]
       ring
 
- 
 private theorem signed_coarea :
     ∀ (P : ℕ) (μ ν : Measure (Eucl P)) (M : Set (Eucl P)) (f : Eucl P → ℝ) (G : Eucl P → Eucl P) (g : Eucl P → ℝ), Measurable f → Measurable G → Measurable g → Integrable (fun x => ‖G x‖ * g x) (μ.restrict M) → (∀ h : Eucl P → ℝ≥0∞, Measurable h → AEMeasurable (fun t : ℝ => ∫⁻ x in M ∩ f ⁻¹' {t}, h x ∂ν) (volume : Measure ℝ) ∧ ∫⁻ t, (∫⁻ x in M ∩ f ⁻¹' {t}, h x ∂ν) ∂(volume : Measure ℝ) = ∫⁻ x in M, ‖G x‖ₑ * h x ∂μ) → Integrable (fun t : ℝ => ∫ x in M ∩ f ⁻¹' {t}, g x ∂ν) (volume : Measure ℝ) ∧ ∀ a b : ℝ, ∫ x in M ∩ f ⁻¹' Ioo a b, ‖G x‖ * g x ∂μ = ∫ t in Ioo a b, (∫ x in M ∩ f ⁻¹' {t}, g x ∂ν) := by
   intro P μ ν M f G g hf hG hg hGg CA
-  
   have hgp : Measurable (fun x => ENNReal.ofReal (g x)) := ENNReal.measurable_ofReal.comp hg
   have hgn : Measurable (fun x => ENNReal.ofReal (-g x)) := ENNReal.measurable_ofReal.comp hg.neg
   obtain ⟨hφpm, hφp⟩ := CA _ hgp
@@ -606,14 +568,12 @@ private theorem signed_coarea :
     intro x; rw [ENNReal.ofReal_mul (norm_nonneg _), ofReal_norm]
   have hprodn : ∀ x, ‖G x‖ₑ * ENNReal.ofReal (-g x) = ENNReal.ofReal (-(‖G x‖ * g x)) := by
     intro x; rw [← mul_neg, ENNReal.ofReal_mul (norm_nonneg _), ofReal_norm]
-  
   have hfinp : ∫⁻ t, (∫⁻ x in M ∩ f ⁻¹' {t}, ENNReal.ofReal (g x) ∂ν) ∂(volume : Measure ℝ) ≠ ∞ := by
     rw [hφp]; simp_rw [hprod]; exact hGg.lintegral_lt_top.ne
   have hfinn : ∫⁻ t, (∫⁻ x in M ∩ f ⁻¹' {t}, ENNReal.ofReal (-g x) ∂ν) ∂(volume : Measure ℝ) ≠ ∞ := by
     rw [hφn]; simp_rw [hprodn]; exact hGg.neg.lintegral_lt_top.ne
   have hltp := ae_lt_top' hφpm hfinp
   have hltn := ae_lt_top' hφnm hfinn
-  
   have hae : (fun t : ℝ => ∫ x in M ∩ f ⁻¹' {t}, g x ∂ν) =ᵐ[volume]
       fun t => (∫⁻ x in M ∩ f ⁻¹' {t}, ENNReal.ofReal (g x) ∂ν).toReal -
         (∫⁻ x in M ∩ f ⁻¹' {t}, ENNReal.ofReal (-g x) ∂ν).toReal := by
@@ -636,7 +596,6 @@ private theorem signed_coarea :
       (integrable_toReal_of_lintegral_ne_top hφnm hfinn)
   refine ⟨hψ.congr hae.symm, fun a b => ?_⟩
   have hE : MeasurableSet (f ⁻¹' Ioo a b) := hf measurableSet_Ioo
-  
   have part : ∀ h : Eucl P → ℝ≥0∞, Measurable h →
       ∫⁻ x in M ∩ f ⁻¹' Ioo a b, ‖G x‖ₑ * h x ∂μ = ∫⁻ t in Ioo a b, (∫⁻ x in M ∩ f ⁻¹' {t}, h x ∂ν) := by
     intro h hh
@@ -677,7 +636,6 @@ private theorem signed_coarea :
   have hnn := part _ hgn
   have hGgE : Integrable (fun x => ‖G x‖ * g x) (μ.restrict (M ∩ f ⁻¹' Ioo a b)) :=
     hGg.mono_measure (Measure.restrict_mono inter_subset_left le_rfl)
-  
   rw [integral_eq_lintegral_pos_part_sub_lintegral_neg_part hGgE]
   simp_rw [← hprod, ← hprodn]
   rw [hpp, hnn]
@@ -687,20 +645,16 @@ private theorem signed_coarea :
   rw [integral_toReal hφpm.restrict (ae_restrict_of_ae hltp),
     integral_toReal hφnm.restrict (ae_restrict_of_ae hltn)]
 
- 
 private theorem slice_ae_transfer :
     ∀ (P : ℕ) (μ ν : Measure (Eucl P)) (M S : Set (Eucl P)) (f g F : Eucl P → ℝ), NullMeasurableSet M μ → MeasurableSet S → Measurable f → (∀ Z : Set (Eucl P), Z ⊆ M → μ Z = 0 → ∀ᵐ t ∂(volume : Measure ℝ), ν (Z ∩ f ⁻¹' {t}) = 0) → (∀ x, x ∉ S → g x = 0) → (∀ᵐ x ∂(μ.restrict M), x ∈ S → g x = F x) → ∀ᵐ t ∂(volume : Measure ℝ), ∫ x in M ∩ f ⁻¹' {t}, g x ∂ν = ∫ x in {x | x ∈ M ∧ f x = t ∧ x ∈ S}, F x ∂ν := by
   intro P μ ν M S f g F hM hS hf hNT hg0 hgF
-  
   obtain ⟨M₁, hM₁M, hM₁m, hM₁ae⟩ := hM.exists_measurable_subset_ae_eq
   have hZ₁ : μ ({x | ¬(x ∈ S → g x = F x)} ∩ M) = 0 :=
     le_antisymm ((Measure.le_restrict_apply M _).trans (ae_iff.1 hgF).le) (zero_le)
   have hZ₂ : μ (M \ M₁) = 0 := (ae_eq_set.1 hM₁ae).2
   have hZ : μ (({x | ¬(x ∈ S → g x = F x)} ∩ M) ∪ (M \ M₁)) = 0 := measure_union_null hZ₁ hZ₂
-  
   filter_upwards [hNT _ (union_subset inter_subset_right sdiff_subset) hZ] with t ht
   have hft : MeasurableSet (f ⁻¹' {t}) := hf (measurableSet_singleton t)
-  
   have hA : (M ∩ f ⁻¹' {t} : Set (Eucl P)) =ᵐ[ν] (M₁ ∩ f ⁻¹' {t} : Set (Eucl P)) := by
     rw [ae_eq_set]
     constructor
@@ -722,7 +676,6 @@ private theorem slice_ae_transfer :
         exact h2 (hM₁M h1.1.1) h1.1.2 h1.2
       rw [this, measure_empty]
   rw [Measure.restrict_congr_set hA, Measure.restrict_congr_set hB]
-  
   have hgS : (fun x => g x) = S.indicator g := by
     funext x
     by_cases hx : x ∈ S
@@ -730,7 +683,6 @@ private theorem slice_ae_transfer :
     · rw [indicator_of_notMem hx, hg0 x hx]
   rw [show (∫ x in M₁ ∩ f ⁻¹' {t}, g x ∂ν) = ∫ x in M₁ ∩ f ⁻¹' {t}, S.indicator g x ∂ν by
     rw [← hgS], setIntegral_indicator hS]
-  
   apply setIntegral_congr_ae ((hM₁m.inter hft).inter hS)
   rw [ae_iff]
   refine measure_mono_null ?_ ht
@@ -739,13 +691,11 @@ private theorem slice_ae_transfer :
   obtain ⟨⟨⟨hxM₁, hxt⟩, hxS⟩, hne⟩ := hx
   exact ⟨Or.inl ⟨fun h => hne (h hxS), hM₁M hxM₁⟩, hxt⟩
 
- 
 private theorem cutoff_tangential_gradient :
     ∀ (P : ℕ) (μ : Measure (Eucl P)) (Tan : Eucl P → Submodule ℝ (Eucl P) → Prop) (f : Eucl P → ℝ) (L : ℝ≥0) (G : Eucl P → Eucl P) (t ε : ℝ), 0 < ε → LipschitzWith L f → Measurable G → (∀ x, ‖G x‖ ≤ L) → (∀ᵐ x ∂μ, ∀ Q : Submodule ℝ (Eucl P), Tan x Q → G x ∈ Q ∧ ∀ u ∈ Q, HasDerivAt (fun s : ℝ => f (x + s • u)) (inner ℝ (G x) u) 0) → (∀ᵐ x ∂μ, f x = t - ε → G x = 0) → (∀ᵐ x ∂μ, f x = t → G x = 0) → ∃ K : ℝ≥0, LipschitzWith K (fun x => max 0 (min 1 ((t - f x) / ε))) ∧ Measurable ((f ⁻¹' Ioo (t - ε) t).indicator (fun y => (-ε⁻¹) • G y)) ∧ (∀ x, ‖(f ⁻¹' Ioo (t - ε) t).indicator (fun y => (-ε⁻¹) • G y) x‖ ≤ K) ∧ ∀ᵐ x ∂μ, ∀ Q : Submodule ℝ (Eucl P), Tan x Q → (f ⁻¹' Ioo (t - ε) t).indicator (fun y => (-ε⁻¹) • G y) x ∈ Q ∧ ∀ u ∈ Q, HasDerivAt (fun s : ℝ => max 0 (min 1 ((t - f (x + s • u)) / ε))) (inner ℝ ((f ⁻¹' Ioo (t - ε) t).indicator (fun y => (-ε⁻¹) • G y) x) u) 0 := by
   intro P μ Tan f L G t ε hε hf hG hGL hTG h1 h2
   set ψ : ℝ → ℝ := fun s => max 0 (min 1 ((t - s) / ε)) with hψdef
   set Kψ : ℝ≥0 := ⟨ε⁻¹, inv_nonneg.2 hε.le⟩ with hKψ
-  
   have hψL : LipschitzWith Kψ ψ := by
     have hlin : LipschitzWith Kψ (fun s : ℝ => (t - s) / ε) := by
       refine LipschitzWith.of_dist_le_mul fun a b => ?_
@@ -773,9 +723,7 @@ private theorem cutoff_tangential_gradient :
     intro u hu
     have hd := hder u hu
     have hc : ContinuousAt (fun s : ℝ => f (x + s • u)) 0 := hd.continuousAt
-    
     change HasDerivAt (fun s => ψ (f (x + s • u))) _ 0
-    
     have edge : G x = 0 → HasDerivAt (fun s : ℝ => ψ (f (x + s • u))) 0 (0 : ℝ) := by
       intro hG0
       rw [hG0, inner_zero_left] at hd
@@ -785,7 +733,6 @@ private theorem cutoff_tangential_gradient :
       refine Asymptotics.IsBigO.of_bound (Kψ : ℝ) (Eventually.of_forall fun s => ?_)
       have := hψL.dist_le_mul (f (x + s • u)) (f (x + (0 : ℝ) • u))
       simpa [Real.dist_eq, Real.norm_eq_abs] using this
-    
     rcases lt_trichotomy (f x) (t - ε) with hlt | heq | hgt
     · have hxE : x ∉ E := fun h => by simp [hEdef] at h; linarith [h.1]
       rw [indicator_of_notMem hxE, inner_zero_left]
@@ -831,7 +778,6 @@ private theorem cutoff_tangential_gradient :
         have : (t - f (x + s • u)) / ε ≤ 0 := div_nonpos_of_nonpos_of_nonneg (by linarith) hε.le
         simp only [hψdef, max_eq_left ((min_le_right _ _).trans this)]
 
- 
 private theorem tangent_dual_field :
     ∀ (P m : ℕ) (U M : Set (Eucl P)) (θ : Eucl P → ℝ) (ξ : Eucl P → NVector (Eucl P) (m + 1)),
       IsRectifiableTriple U (m + 1) M θ ξ → ∀ ω : TestFormOn U m,
@@ -843,13 +789,11 @@ private theorem tangent_dual_field :
           HasWeightedApproximateTangentSpaceAt (m + 1) M θ x Q → Y x ∈ Q := by
   intro P m U M θ ξ hT ω
   set f : EuclideanForm (Eucl P) m := (ω : EuclideanForm (Eucl P) m)
-  
   let Λ : Eucl P → (Eucl P →L[ℝ] ℝ) →L[ℝ] ℝ := fun x =>
     θ x • (ξ x).comp ((ContinuousAlternatingMap.alternatizeUncurryFinCLM ℝ (Eucl P) ℝ).comp
       ((ContinuousLinearMap.smulRightL ℝ (Eucl P) (Covector (Eucl P) m)).flip (f x)))
   have hΛ : ∀ x φ, Λ x φ = θ x * ξ x
       (ContinuousAlternatingMap.alternatizeUncurryFin (φ.smulRight (f x))) := fun x φ => rfl
-  
   let b := EuclideanSpace.basisFun (Fin P) ℝ
   let Y : Eucl P → Eucl P := fun x => ∑ i, Λ x (innerSL ℝ (b i)) • b i
   have hdual : ∀ φ : Eucl P →L[ℝ] ℝ, ∑ i, φ (b i) • innerSL ℝ (b i) = φ := by
@@ -867,7 +811,6 @@ private theorem tangent_dual_field :
     have hθK : IntegrableOn θ (tsupport f ∩ M) (μHE[m + 1] : Measure (Eucl P)) := by
       rw [inter_comm]
       exact hT.integrableOn _ hω.1.2 hω.2
-    
     have hξb : ∀ᵐ x ∂((μHE[m + 1] : Measure (Eucl P)).restrict M),
         ∀ β : Covector (Eucl P) (m + 1), ‖ξ x β‖ ≤ ‖β‖ := by
       filter_upwards [hT.orients] with x hx β
@@ -876,7 +819,6 @@ private theorem tangent_dual_field :
         simpa [hτ.1] using β.le_opNorm τ
       rcases hξ with h | h <;> simpa [h] using h1
     refine integrable_finsetSum _ fun i _ => Integrable.smul_const ?_ (b i)
-    
     let β : Eucl P → Covector (Eucl P) (m + 1) := fun x =>
       ((ContinuousAlternatingMap.alternatizeUncurryFinCLM ℝ (Eucl P) ℝ).comp
         (ContinuousLinearMap.smulRightL ℝ (Eucl P) (Covector (Eucl P) m) (innerSL ℝ (b i)))) (f x)
@@ -884,7 +826,6 @@ private theorem tangent_dual_field :
     have hβs : HasCompactSupport β := hω.1.2.comp_left (map_zero _)
     obtain ⟨C, hC⟩ := hβc.bounded_above_of_compact_support hβs
     have hΛβ : ∀ x, Λ x (innerSL ℝ (b i)) = θ x * ξ x (β x) := fun x => rfl
-    
     have hsupp : Function.support (fun x => Λ x (innerSL ℝ (b i))) ⊆ tsupport f := by
       intro x hx
       by_contra hxK
@@ -919,15 +860,11 @@ private theorem tangent_dual_field :
     rcases hξ with h | h <;>
       simp [h, ContinuousAlternatingMap.alternatizeUncurryFin_apply, hτu]
 
- 
 private theorem weighted_transfer : ∀ (X Y E : Type) [MeasurableSpace X] [MeasurableSpace Y] [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] (μ : Measure X) (ν : Measure Y) (Φ : X → Y) (J : X → ℝ) (F : Y → E), AEMeasurable Φ μ → AEMeasurable J μ → (∀ x, 0 ≤ J x) → (∀ g : Y → ℝ≥0∞, Measurable g → ∫⁻ y, g y ∂ν = ∫⁻ x, g (Φ x) * ENNReal.ofReal (J x) ∂μ) → Integrable F ν → Integrable (fun x => J x • F (Φ x)) μ ∧ ∫ y, F y ∂ν = ∫ x, J x • F (Φ x) ∂μ := by
   intro X Y E _ _ _ _ _ μ ν Φ J F hΦ hJ hJ0 hcv hF
-  
-  
   have hf : AEMeasurable (fun x => (J x).toNNReal) μ := hJ.real_toNNReal
   have hΦρ : AEMeasurable Φ (μ.withDensity fun x => ((J x).toNNReal : ℝ≥0∞)) :=
     hΦ.mono_ac (withDensity_absolutelyContinuous _ _)
-  
   have hmap : (μ.withDensity fun x => ((J x).toNNReal : ℝ≥0∞)).map Φ = ν := by
     refine Measure.ext fun S hS => ?_
     have hS' : NullMeasurableSet (Φ ⁻¹' S) μ := hΦ.nullMeasurableSet_preimage hS
@@ -939,7 +876,6 @@ private theorem weighted_transfer : ∀ (X Y E : Type) [MeasurableSpace X] [Meas
     · rw [indicator_of_mem (show x ∈ Φ ⁻¹' S from hx), indicator_of_mem hx, Pi.one_apply, one_mul]
       rfl
     · rw [indicator_of_notMem (show x ∉ Φ ⁻¹' S from hx), indicator_of_notMem hx, zero_mul]
-  
   have hFmap : Integrable F ((μ.withDensity fun x => ((J x).toNNReal : ℝ≥0∞)).map Φ) := by
     rw [hmap]
     exact hF
@@ -947,7 +883,6 @@ private theorem weighted_transfer : ∀ (X Y E : Type) [MeasurableSpace X] [Meas
     (integrable_map_measure hFmap.aestronglyMeasurable hΦρ).mp hFmap
   have hint : ∫ y, F y ∂ν = ∫ x, F (Φ x) ∂(μ.withDensity fun x => ((J x).toNNReal : ℝ≥0∞)) := by
     rw [← integral_map hΦρ hFmap.aestronglyMeasurable, hmap]
-  
   have hcoe : ∀ x, ((J x).toNNReal : ℝ) • F (Φ x) = J x • F (Φ x) := fun x => by
     rw [Real.coe_toNNReal _ (hJ0 x)]
   refine ⟨((integrable_withDensity_iff_integrable_coe_smul₀ hf).mp hFρ).congr
@@ -957,30 +892,24 @@ private theorem weighted_transfer : ∀ (X Y E : Type) [MeasurableSpace X] [Meas
   dsimp only
   rw [NNReal.smul_def, hcoe]
 
- 
 private theorem jacobian_measurable : ∀ (P n : ℕ) (Φ : Eucl n → Eucl P), Measurable (fun w : Eucl n => Real.sqrt (Matrix.of fun i j => inner ℝ (fderiv ℝ Φ w (EuclideanSpace.single i 1)) (fderiv ℝ Φ w (EuclideanSpace.single j 1))).det) := by
   intro P n Φ
-  
   have hG : Continuous fun L : Eucl n →L[ℝ] Eucl P => Real.sqrt (Matrix.of fun i j =>
       inner ℝ (L (EuclideanSpace.single i 1)) (L (EuclideanSpace.single j 1))).det := by
     fun_prop
-  
   exact hG.measurable.comp (measurable_fderiv ℝ Φ)
 
- 
 private theorem gram_field :
     ∀ (P n : ℕ) (Φ : Eucl n → Eucl P) (Ω : Set (Eucl n)) (h : Eucl n → ℝ), IsOpen Ω → ContDiff ℝ 1 Φ → (∀ w ∈ Ω, Function.Injective (fderiv ℝ Φ w)) → ∃ γ : Eucl n → Eucl P, Measurable γ ∧ ∀ w ∈ Ω, γ w ∈ LinearMap.range (fderiv ℝ Φ w).toLinearMap ∧ ∀ u : Eucl n, inner ℝ (γ w) (fderiv ℝ Φ w u) = fderiv ℝ h w u := by
   intro P n Φ Ω h hΩ hΦ hinj
   classical
   set A : Eucl n → (Eucl n →L[ℝ] Eucl P) := fderiv ℝ Φ with hA
   have hAc : Continuous A := hΦ.continuous_fderiv one_ne_zero
-  
   let G : Eucl n → (Eucl n →L[ℝ] Eucl n) := fun w => (ContinuousLinearMap.adjoint (A w)).comp (A w)
   have hGc : Continuous G := by
     have h1 : Continuous fun w => ContinuousLinearMap.adjoint (A w) :=
       (ContinuousLinearMap.adjoint (𝕜 := ℝ) (E := Eucl n) (F := Eucl P)).continuous.comp hAc
     exact h1.clm_comp hAc
-  
   have hGunit : ∀ w ∈ Ω, IsUnit (G w) := by
     intro w hw
     rw [ContinuousLinearMap.isUnit_iff_bijective]
@@ -998,7 +927,6 @@ private theorem gram_field :
     refine ⟨hi, ?_⟩
     exact (LinearMap.injective_iff_surjective
       (f := ((G w : Eucl n →L[ℝ] Eucl n) : Eucl n →ₗ[ℝ] Eucl n))).mp hi
-  
   let B : Eucl n → (Eucl n →L[ℝ] Eucl P) := fun w => (A w).comp (Ring.inverse (G w))
   have hBc : ContinuousOn B Ω := by
     intro w hw
@@ -1009,11 +937,9 @@ private theorem gram_field :
       rw [hU] at h2
       exact h2.comp hGc.continuousAt
     exact hAc.continuousAt.clm_comp h1
-  
   let a : Eucl n → Eucl n := fun w => (InnerProductSpace.toDual ℝ (Eucl n)).symm (fderiv ℝ h w)
   have ham : Measurable a :=
     (InnerProductSpace.toDual ℝ (Eucl n)).symm.continuous.measurable.comp (measurable_fderiv ℝ h)
-  
   let Bt : Eucl n → (Eucl n →L[ℝ] Eucl P) := Ω.piecewise B 0
   have hBtm : Measurable Bt :=
     ContinuousOn.measurable_piecewise hBc continuousOn_const hΩ.measurableSet
@@ -1024,7 +950,6 @@ private theorem gram_field :
     simp only [hBt]
     refine ⟨LinearMap.mem_range.mpr ⟨Ring.inverse (G w) (a w), rfl⟩, ?_⟩
     intro u
-    
     obtain ⟨U, hU⟩ := hGunit w hw
     have hGR : G w (Ring.inverse (G w) (a w)) = a w := by
       rw [← hU, Ring.inverse_unit]
@@ -1039,43 +964,32 @@ private theorem gram_field :
       _ = inner ℝ (a w) u := by rw [hGR]
       _ = fderiv ℝ h w u := InnerProductSpace.toDual_symm_apply
 
- 
 private theorem gram_borel_transfer :
     ∀ (n P Q : ℕ) (Φ : Eucl n → Eucl P) (D : Set (Eucl n)) (γ : Eucl n → Eucl Q), MeasurableSet D → ContinuousOn Φ D → InjOn Φ D → Measurable γ → ∃ g : Eucl P → Eucl Q, Measurable g ∧ (∀ w ∈ D, g (Φ w) = γ w) ∧ ∀ y, y ∉ Φ '' D → g y = 0 := by
   intro n P Q Φ D γ hD hc hi hγ
-  
   have hE := hc.measurableEmbedding hD hi
-  
   refine ⟨Function.extend (D.domRestrict Φ) (D.domRestrict γ) 0,
     hE.measurable_extend (hγ.comp measurable_subtype_coe) measurable_const, ?_, ?_⟩
-  
   · intro w hw
     exact hE.injective.extend_apply (D.domRestrict γ) 0 ⟨w, hw⟩
-  
   · intro y hy
     rw [Function.extend_apply']
     · rfl
     rintro ⟨⟨w, hw⟩, hwy⟩
     exact hy ⟨w, hw, hwy⟩
 
- 
 private theorem line_deriv_of_comp : ∀ (n P : ℕ) (f : Eucl P → ℝ) (L : ℝ≥0) (Φ : Eucl n → Eucl P) (w : Eucl n), LipschitzWith L f → DifferentiableAt ℝ Φ w → DifferentiableAt ℝ (f ∘ Φ) w → ∀ u : Eucl n, HasDerivAt (fun s : ℝ => f (Φ w + s • fderiv ℝ Φ w u)) (fderiv ℝ (f ∘ Φ) w u) 0 := by
   intro n P f L Φ w hf hΦ hfΦ u
-  
   have hℓ : HasDerivAt (fun s : ℝ => w + s • u) u 0 := by
     simpa using ((hasDerivAt_id (0 : ℝ)).smul_const u).const_add w
   have hℓ0 : w = w + (0 : ℝ) • u := by simp
-  
-  
   have hφ : HasDerivAt (fun s : ℝ => Φ (w + s • u)) (fderiv ℝ Φ w u) 0 :=
     hΦ.hasFDerivAt.comp_hasDerivAt_of_eq (0 : ℝ) hℓ hℓ0
   have hγ₁ : HasDerivAt (fun s : ℝ => f (Φ (w + s • u))) (fderiv ℝ (f ∘ Φ) w u) 0 :=
     hfΦ.hasFDerivAt.comp_hasDerivAt_of_eq (0 : ℝ) hℓ hℓ0
-  
   have hrem : (fun s : ℝ => Φ (w + s • u) - Φ w - s • fderiv ℝ Φ w u) =o[𝓝 0]
       fun s : ℝ => s := by
     simpa using hφ.isLittleO
-  
   have hO : (fun s : ℝ => f (Φ w + s • fderiv ℝ Φ w u) - f (Φ (w + s • u))) =O[𝓝 0]
       fun s : ℝ => Φ (w + s • u) - Φ w - s • fderiv ℝ Φ w u := by
     refine Asymptotics.IsBigO.of_bound L ?_
@@ -1084,21 +998,17 @@ private theorem line_deriv_of_comp : ∀ (n P : ℕ) (f : Eucl P → ℝ) (L : �
     rw [dist_eq_norm, dist_eq_norm] at hL
     rw [sub_sub, norm_sub_rev (Φ (w + s • u))]
     exact hL
-  
   have hh : HasDerivAt (fun s : ℝ => f (Φ w + s • fderiv ℝ Φ w u) - f (Φ (w + s • u))) 0 0 := by
     rw [hasDerivAt_iff_isLittleO]
     simpa using hO.trans_isLittleO hrem
-  
   have hsum := hγ₁.add hh
   rw [add_zero] at hsum
   refine hsum.congr_of_eventuallyEq (Filter.Eventually.of_forall fun s => ?_)
   simp
 
- 
 private theorem chart_gradient : ∀ (P n : ℕ) (Φ : Eucl n → Eucl P) (Ω : Set (Eucl n)) (f : Eucl P → ℝ) (L : ℝ≥0), IsOpen Ω → ContDiff ℝ 1 Φ → (∃ K : ℝ≥0, LipschitzOnWith K Φ Ω) → (∃ c : ℝ, 0 < c ∧ ∀ w ∈ Ω, ∀ w' ∈ Ω, c * ‖w - w'‖ ≤ ‖Φ w - Φ w'‖) → LipschitzWith L f → ∃ g : Eucl P → Eucl P, Measurable g ∧ (∀ x, ‖g x‖ ≤ L) ∧ ∀ᵐ y ∂((μHE[n] : Measure (Eucl P)).restrict (Φ '' Ω)), ∀ w ∈ Ω, Φ w = y → g y ∈ LinearMap.range (fderiv ℝ Φ w).toLinearMap ∧ ∀ v ∈ LinearMap.range (fderiv ℝ Φ w).toLinearMap, HasDerivAt (fun s : ℝ => f (y + s • v)) (inner ℝ (g y) v) 0 := by
   rintro P n Φ Ω f L hΩ hΦ ⟨K, hK⟩ ⟨c, hc, hanti⟩ hf
   have hdiff : Differentiable ℝ Φ := hΦ.differentiable one_ne_zero
-  
   have hinj : ∀ w ∈ Ω, Function.Injective (fderiv ℝ Φ w) := by
     intro w hw
     rw [injective_iff_map_eq_zero]
@@ -1111,16 +1021,12 @@ private theorem chart_gradient : ∀ (P n : ℕ) (Φ : Eucl n → Eucl P) (Ω : 
     have h1 := hanti w hw w' hw'
     rw [hww', sub_self, norm_zero] at h1
     exact sub_eq_zero.mp (norm_le_zero_iff.mp (by nlinarith [norm_nonneg (w - w')]))
-  
   obtain ⟨γ, hγm, hγ⟩ := gram_field P n Φ Ω (f ∘ Φ) hΩ hΦ hinj
-  
   set D : Set (Eucl n) := Ω ∩ {w | DifferentiableAt ℝ (f ∘ Φ) w}
   have hDm : MeasurableSet D :=
     hΩ.measurableSet.inter (measurableSet_of_differentiableAt ℝ (f ∘ Φ))
-  
   obtain ⟨g, hgm, hgD, hg0⟩ := gram_borel_transfer n P P Φ D γ hDm
     hdiff.continuous.continuousOn (hΦinj.mono inter_subset_left) hγm
-  
   have hkey : ∀ w ∈ D, g (Φ w) ∈ LinearMap.range (fderiv ℝ Φ w).toLinearMap ∧
       ∀ v ∈ LinearMap.range (fderiv ℝ Φ w).toLinearMap,
         HasDerivAt (fun s : ℝ => f (Φ w + s • v)) (inner ℝ (g (Φ w)) v) 0 := by
@@ -1131,7 +1037,6 @@ private theorem chart_gradient : ∀ (P n : ℕ) (Φ : Eucl n → Eucl P) (Ω : 
     have h1 := line_deriv_of_comp n P f L Φ w hf (hdiff w) hw.2 u
     rw [← (hγ w hw.1).2 u] at h1
     exact h1
-  
   have hbound : ∀ x, ‖g x‖ ≤ L := by
     intro x
     by_cases hx : x ∈ Φ '' D
@@ -1147,8 +1052,6 @@ private theorem chart_gradient : ∀ (P n : ℕ) (Φ : Eucl n → Eucl P) (Ω : 
     · rw [hg0 x hx, norm_zero]
       exact L.coe_nonneg
   refine ⟨g, hgm, hbound, ae_restrict_of_ae ?_⟩
-  
-  
   let e : ℝ ≃L[ℝ] Eucl 1 :=
     (ContinuousLinearEquiv.funUnique (Fin 1) ℝ ℝ).symm.trans (EuclideanSpace.equiv (Fin 1) ℝ).symm
   have hef : LocallyLipschitzOn univ (e ∘ f) :=
@@ -1166,7 +1069,6 @@ private theorem chart_gradient : ∀ (P n : ℕ) (Φ : Eucl n → Eucl P) (Ω : 
   exact hy' ⟨w, ⟨hw, mem_univ _, fun hd =>
     hnd ((e.comp_differentiableAt_iff (f := f ∘ Φ) (x := w)).mp hd)⟩, rfl⟩
 
- 
 private theorem tangential_gradient :
     ∀ (P m : ℕ) (U M : Set (Eucl P)) (θ : Eucl P → ℝ) (ξ : Eucl P → NVector (Eucl P) (m + 1))
       (f : Eucl P → ℝ) (L : ℝ≥0), IsOpen U → IsRectifiableTriple U (m + 1) M θ ξ →
@@ -1176,10 +1078,8 @@ private theorem tangential_gradient :
             ∀ u ∈ Q, HasDerivAt (fun s : ℝ => f (x + s • u)) (inner ℝ (G x) u) 0 := by
   intro P m U M θ ξ f L hU hT hf
   classical
-  
   obtain ⟨Φ, Ω, hΩ, hΦ, hΦlip, hΦanti, hcov⟩ :=
     DifferentialGeometry.Analysis.GeometricMeasure.Lipschitz.countably_rectifiable_c1_cover P (m + 1) M hT.countablyRectifiable
-  
   have hSm : ∀ j, MeasurableSet (Φ j '' Ω j) := by
     intro j
     obtain ⟨c, hc, hcΦ⟩ := hΦanti j
@@ -1188,14 +1088,11 @@ private theorem tangential_gradient :
     have h := hcΦ w hw w' hw'
     rw [hww', sub_self, norm_zero, ← mul_zero c] at h
     exact sub_eq_zero.mp (norm_le_zero_iff.mp (le_of_mul_le_mul_left h hc))
-  
   choose g hgm hgL hg using fun j =>
     chart_gradient P (m + 1) (Φ j) (Ω j) f L (hΩ j) (hΦ j) (hΦlip j)
       (hΦanti j) hf
-  
   obtain ⟨G, hGm, hG⟩ : ∃ G : Eucl P → Eucl P, Measurable G ∧ ∀ x,
       (x ∉ ⋃ j, Φ j '' Ω j ∧ G x = 0) ∨ ∃ j, x ∈ Φ j '' Ω j ∧ G x = g j x := by
-    
     let t : ℕ → Set (Eucl P) := fun
       | 0 => (⋃ j, Φ j '' Ω j)ᶜ
       | j + 1 => Φ j '' Ω j
@@ -1228,19 +1125,16 @@ private theorem tangential_gradient :
       exact L.coe_nonneg
     · rw [hx]
       exact hgL j x
-  
   have hcovae : ∀ᵐ x ∂((μHE[m + 1] : Measure (Eucl P)).restrict M), x ∈ ⋃ j, Φ j '' Ω j := by
     rw [ae_restrict_iff'₀ hT.nullMeasurableSet, ae_iff]
     refine measure_mono_null (fun x hx => ?_) hcov
     simp only [mem_ofPred_eq, not_imp] at hx
     exact hx
-  
   have hgae : ∀ᵐ x ∂((μHE[m + 1] : Measure (Eucl P)).restrict M), ∀ j, x ∈ Φ j '' Ω j →
       ∀ w ∈ Ω j, Φ j w = x → g j x ∈ LinearMap.range (fderiv ℝ (Φ j) w).toLinearMap ∧
         ∀ v ∈ LinearMap.range (fderiv ℝ (Φ j) w).toLinearMap,
           HasDerivAt (fun s : ℝ => f (x + s • v)) (inner ℝ (g j x) v) 0 :=
     ae_all_iff.mpr fun j => ae_restrict_of_ae ((ae_restrict_iff' (hSm j)).mp (hg j))
-  
   have htae : ∀ᵐ x ∂((μHE[m + 1] : Measure (Eucl P)).restrict M), ∀ j, x ∈ Φ j '' Ω j →
       ∀ w ∈ Ω j, Φ j w = x → HasWeightedApproximateTangentSpaceAt (m + 1) M θ x
         (LinearMap.range (fderiv ℝ (Φ j) w).toLinearMap) := by
@@ -1255,14 +1149,12 @@ private theorem tangential_gradient :
   have hgrad := hgx j hxj
   have htan := htx j hxj
   obtain ⟨w, hw, hwx⟩ := hxj
-  
   obtain rfl : LinearMap.range (fderiv ℝ (Φ j) w).toLinearMap = Q :=
     HasWeightedApproximateTangentSpaceAt.unique
       (hT.pos x hxM).ne' (htan w hw hwx) hQ
   rw [hGx]
   exact hgrad w hw hwx
 
- 
 private theorem partition_tendsto :
     ∀ (X : Type) [MeasurableSpace X] (ν : Measure X) (V : ℕ → Set X) (b : X → ℝ)
       (F : ℕ → X → ℝ) (Flim : X → ℝ), (∀ j, MeasurableSet (V j)) →
@@ -1271,15 +1163,12 @@ private theorem partition_tendsto :
       (∀ j, Tendsto (fun k => ∫ x in V j, F k x ∂ν) atTop (𝓝 (∫ x in V j, Flim x ∂ν))) →
       Tendsto (fun k => ∫ x, F k x ∂ν) atTop (𝓝 (∫ x, Flim x ∂ν)) := by
   intro X _ ν V b F Flim hVm hVd hVc hb hF hFb hFlim hlim
-  
   have hν : ν.restrict (⋃ j, V j) = ν := Measure.restrict_eq_self_of_ae_mem (mem_ae_iff.2 hVc)
   have hsum : ∀ H : X → ℝ, Integrable H ν →
       HasSum (fun j => ∫ x in V j, H x ∂ν) (∫ x, H x ∂ν) := fun H hH => by
     simpa only [hν] using hasSum_integral_iUnion hVm hVd hH.integrableOn
-  
   have hbound : ∀ k j, ‖∫ x in V j, F k x ∂ν‖ ≤ ∫ x in V j, b x ∂ν := fun k j =>
     norm_integral_le_of_norm_le hb.integrableOn (ae_restrict_of_ae (hFb k))
-  
   have tannery : ∀ (f : ℕ → ℕ → ℝ) (g : ℕ → ℝ) (bound : ℕ → ℝ), Summable bound →
       (∀ j, Tendsto (f · j) atTop (𝓝 (g j))) → (∀ᶠ n in atTop, ∀ j, ‖f n j‖ ≤ bound j) →
       Tendsto (fun n => ∑' j, f n j) atTop (𝓝 (∑' j, g j)) := by
@@ -1317,25 +1206,19 @@ private theorem partition_tendsto :
         exact (h_suma.subtype _).tsum_le_tsum (h_bound ·) (h_sum.subtype _)
       · refine ((norm_tsum_le_tsum_norm <| h_sumg.subtype _).trans ?_).trans_lt h1
         exact (h_sumg.subtype _).tsum_le_tsum (h_g_le ·) (h_sum.subtype _)
-  
   have hlim' := tannery (fun k j => ∫ x in V j, F k x ∂ν) (fun j => ∫ x in V j, Flim x ∂ν)
     (fun j => ∫ x in V j, b x ∂ν) (hsum b hb).summable hlim (Eventually.of_forall hbound)
   rw [← (hsum Flim hFlim).tsum_eq]
   exact hlim'.congr fun k => (hsum (F k) (hF k)).tsum_eq
 
- 
 private theorem chart_integral_eq : ∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] (P n : ℕ) (Φ : Eucl n → Eucl P) (Ω : Set (Eucl n)) (A : Set (Eucl P)) (F : Eucl P → E), IsOpen Ω → (∃ K : ℝ≥0, LipschitzOnWith K Φ Ω) → (∃ κ : ℝ, 0 < κ ∧ ∀ w ∈ Ω, ∀ w' ∈ Ω, κ * ‖w - w'‖ ≤ ‖Φ w - Φ w'‖) → A ⊆ Φ '' Ω → NullMeasurableSet A (μHE[n] : Measure (Eucl P)) → IntegrableOn F A (μHE[n] : Measure (Eucl P)) → NullMeasurableSet (Ω ∩ Φ ⁻¹' A) (volume : Measure (Eucl n)) ∧ IntegrableOn (fun w => Real.sqrt (Matrix.of fun i j => inner ℝ (fderiv ℝ Φ w (EuclideanSpace.single i 1)) (fderiv ℝ Φ w (EuclideanSpace.single j 1))).det • F (Φ w)) (Ω ∩ Φ ⁻¹' A) (volume : Measure (Eucl n)) ∧ ∫ x in A, F x ∂(μHE[n] : Measure (Eucl P)) = ∫ w in Ω ∩ Φ ⁻¹' A, Real.sqrt (Matrix.of fun i j => inner ℝ (fderiv ℝ Φ w (EuclideanSpace.single i 1)) (fderiv ℝ Φ w (EuclideanSpace.single j 1))).det • F (Φ w) ∂(volume : Measure (Eucl n)) := by
   intro E _ _ _ P n Φ Ω A F hΩ hLip hanti hAΩ hA hF
-  
   have hD : NullMeasurableSet (Ω ∩ Φ ⁻¹' A) (volume : Measure (Eucl n)) :=
     (DifferentialGeometry.Analysis.GeometricMeasure.Lipschitz.chart_change_of_variables P n Φ Ω A (fun _ => 0) hΩ hLip hanti hAΩ hA
       aemeasurable_const).1
-  
   obtain ⟨K, hK⟩ := hLip
   have hΦ : AEMeasurable Φ ((volume : Measure (Eucl n)).restrict (Ω ∩ Φ ⁻¹' A)) :=
     (hK.continuousOn.aemeasurable hΩ.measurableSet).mono_set inter_subset_left
-  
-  
   exact ⟨hD, weighted_transfer (Eucl n) (Eucl P) E
     ((volume : Measure (Eucl n)).restrict (Ω ∩ Φ ⁻¹' A)) ((μHE[n] : Measure (Eucl P)).restrict A)
     Φ (fun w => Real.sqrt (Matrix.of fun i j => inner ℝ (fderiv ℝ Φ w (EuclideanSpace.single i 1))
@@ -1345,13 +1228,10 @@ private theorem chart_integral_eq : ∀ (E : Type) [NormedAddCommGroup E] [Norme
     (fun g hg => (DifferentialGeometry.Analysis.GeometricMeasure.Lipschitz.chart_change_of_variables P n Φ Ω A g hΩ ⟨K, hK⟩ hanti hAΩ
       hA hg.aemeasurable).2.2) hF⟩
 
- 
 private theorem coefficient_field : ∀ (P n : ℕ) (Φ : Eucl n → Eucl P) (Ω : Set (Eucl n)) (A : Set (Eucl P)) (Y : Eucl P → Eucl P), IsOpen Ω → ContDiff ℝ 1 Φ → (∃ K : ℝ≥0, LipschitzOnWith K Φ Ω) → (∃ κ : ℝ, 0 < κ ∧ ∀ w ∈ Ω, ∀ w' ∈ Ω, κ * ‖w - w'‖ ≤ ‖Φ w - Φ w'‖) → A ⊆ Φ '' Ω → NullMeasurableSet A (μHE[n] : Measure (Eucl P)) → IntegrableOn Y A (μHE[n] : Measure (Eucl P)) → (∀ᵐ x ∂((μHE[n] : Measure (Eucl P)).restrict A), ∀ w ∈ Ω, Φ w = x → Y x ∈ LinearMap.range (fderiv ℝ Φ w).toLinearMap) → ∃ c : Eucl n → Eucl n, IntegrableOn c Ω (volume : Measure (Eucl n)) ∧ (∀ w, w ∉ Ω ∩ Φ ⁻¹' A → c w = 0) ∧ ∀ᵐ w ∂((volume : Measure (Eucl n)).restrict (Ω ∩ Φ ⁻¹' A)), fderiv ℝ Φ w (c w) = Real.sqrt (Matrix.of fun i j => inner ℝ (fderiv ℝ Φ w (EuclideanSpace.single i 1)) (fderiv ℝ Φ w (EuclideanSpace.single j 1))).det • Y (Φ w) := by
   intro P n Φ Ω A Y hΩ hΦ hlip hanti hAΩ hA hY htan
   obtain ⟨κ, hκ, hκanti⟩ := hanti
-  
   obtain ⟨Λ, hΛcont, hΛ⟩ := continuous_left_inverse n P
-  
   have hlow : ∀ w ∈ Ω, ∀ s, κ * ‖s‖ ≤ ‖fderiv ℝ Φ w s‖ := fun w hw =>
     DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula.chart_fderiv_lower_bound P n Φ Ω κ w hΩ hw
       (hΦ.differentiable one_ne_zero w) hκanti
@@ -1366,17 +1246,14 @@ private theorem coefficient_field : ∀ (P n : ℕ) (Φ : Eucl n → Eucl P) (Ω
   have hΛle : ∀ w ∈ Ω, ∀ v, ‖Λ (fderiv ℝ Φ w) v‖ ≤ κ⁻¹ * ‖v‖ := fun w hw v =>
     (le_inv_mul_iff₀ hκ).2
       ((hlow w hw (Λ (fderiv ℝ Φ w) v)).trans ((hΛ _ (hinj w hw)).2 v))
-  
   have hΛm : AEStronglyMeasurable (fun w => Λ (fderiv ℝ Φ w))
       ((volume : Measure (Eucl n)).restrict (Ω ∩ Φ ⁻¹' A)) :=
     ((hΛcont.comp (hΦ.continuous_fderiv one_ne_zero).continuousOn fun w hw =>
       hinj w hw).aestronglyMeasurable hΩ.measurableSet).mono_set inter_subset_left
-  
   obtain ⟨hDm, hpull⟩ := ae_pullback P n A Φ Ω
     (fun x => ∀ w ∈ Ω, Φ w = x → Y x ∈ LinearMap.range (fderiv ℝ Φ w).toLinearMap)
     hΩ.measurableSet hΦ.continuous.measurable ⟨κ, hκ, hκanti⟩ hA
     (ae_restrict_of_ae_restrict_of_subset inter_subset_left htan)
-  
   have key : ∀ Z : Eucl n → Eucl P, IntegrableOn Z (Ω ∩ Φ ⁻¹' A) (volume : Measure (Eucl n)) →
       (∀ᵐ w ∂((volume : Measure (Eucl n)).restrict (Ω ∩ Φ ⁻¹' A)),
         Z w ∈ LinearMap.range (fderiv ℝ Φ w).toLinearMap) →
@@ -1385,7 +1262,6 @@ private theorem coefficient_field : ∀ (P n : ℕ) (Φ : Eucl n → Eucl P) (Ω
         ∀ᵐ w ∂((volume : Measure (Eucl n)).restrict (Ω ∩ Φ ⁻¹' A)),
           fderiv ℝ Φ w (c w) = Z w := by
     intro Z hZ hZr
-    
     have hf : IntegrableOn (fun w => Λ (fderiv ℝ Φ w) (Z w)) (Ω ∩ Φ ⁻¹' A)
         (volume : Measure (Eucl n)) := by
       refine Integrable.mono' ((Integrable.norm hZ).const_mul κ⁻¹)
@@ -1395,7 +1271,6 @@ private theorem coefficient_field : ∀ (P n : ℕ) (Φ : Eucl n → Eucl P) (Ω
       exact hΛle w hw.1 (Z w)
     refine ⟨(Ω ∩ Φ ⁻¹' A).indicator fun w => Λ (fderiv ℝ Φ w) (Z w),
       (hf.integrable_indicator₀ hDm).integrableOn, fun w hw => indicator_of_notMem hw _, ?_⟩
-    
     filter_upwards [hZr, ae_restrict_mem₀ hDm] with w hw hwD
     obtain ⟨t, ht⟩ := LinearMap.mem_range.1 hw
     have ht' : fderiv ℝ Φ w t = Z w := ht
@@ -1403,28 +1278,23 @@ private theorem coefficient_field : ∀ (P n : ℕ) (Φ : Eucl n → Eucl P) (Ω
     change fderiv ℝ Φ w (Λ (fderiv ℝ Φ w) (Z w)) = Z w
     rw [← ht', ← ContinuousLinearMap.comp_apply (Λ (fderiv ℝ Φ w)) (fderiv ℝ Φ w),
       (hΛ _ (hinj w hwD.1)).1, ContinuousLinearMap.id_apply]
-  
   obtain ⟨-, hZ, -⟩ := chart_integral_eq (Eucl P) P n Φ Ω A Y hΩ
     hlip ⟨κ, hκ, hκanti⟩ hAΩ hA hY
   refine key _ hZ ?_
   filter_upwards [hpull, ae_restrict_mem₀ hDm] with w hw hwD
   exact Submodule.smul_mem _ _ (hw w hwD.1 rfl)
 
- 
 private theorem chart_hasFDerivAt : ∀ (P n : ℕ) (Φ : Eucl n → Eucl P) (Ω : Set (Eucl n)) (A : Set (Eucl P)) (h : Eucl P → ℝ) (L : ℝ≥0) (G : Eucl P → Eucl P), IsOpen Ω → ContDiff ℝ 1 Φ → (∃ K : ℝ≥0, LipschitzOnWith K Φ Ω) → (∃ κ : ℝ, 0 < κ ∧ ∀ w ∈ Ω, ∀ w' ∈ Ω, κ * ‖w - w'‖ ≤ ‖Φ w - Φ w'‖) → NullMeasurableSet A (μHE[n] : Measure (Eucl P)) → LipschitzWith L h → (∀ᵐ x ∂((μHE[n] : Measure (Eucl P)).restrict A), ∀ w ∈ Ω, Φ w = x → ∀ u ∈ LinearMap.range (fderiv ℝ Φ w).toLinearMap, HasDerivAt (fun s : ℝ => h (x + s • u)) (inner ℝ (G x) u) 0) → ∀ᵐ w ∂((volume : Measure (Eucl n)).restrict (Ω ∩ Φ ⁻¹' A)), HasFDerivAt (h ∘ Φ) ((innerSL ℝ (G (Φ w))).comp (fderiv ℝ Φ w)) w := by
   intro P n Φ Ω A h L G hΩ hΦ ⟨K, hK⟩ hanti hA hh hG
-  
   obtain ⟨hD, hpull⟩ := ae_pullback P n A Φ Ω
     (fun x => ∀ w ∈ Ω, Φ w = x → ∀ u ∈ LinearMap.range (fderiv ℝ Φ w).toLinearMap,
       HasDerivAt (fun s : ℝ => h (x + s • u)) (inner ℝ (G x) u) 0)
     hΩ.measurableSet hΦ.continuous.measurable hanti hA
     (ae_restrict_of_ae_restrict_of_subset inter_subset_left hG)
-  
   have hrad : ∀ᵐ w ∂(volume : Measure (Eucl n)), w ∈ Ω → DifferentiableWithinAt ℝ (h ∘ Φ) Ω w :=
     (hh.comp_lipschitzOnWith hK).ae_differentiableWithinAt_of_mem
   filter_upwards [hpull, ae_restrict_of_ae hrad, ae_restrict_mem₀ hD] with w hpw hdw hwD
   have hdiff : DifferentiableAt ℝ (h ∘ Φ) w := (hdw hwD.1).differentiableAt (hΩ.mem_nhds hwD.1)
-  
   have key : fderiv ℝ (h ∘ Φ) w = (innerSL ℝ (G (Φ w))).comp (fderiv ℝ Φ w) := by
     refine ContinuousLinearMap.ext fun s => ?_
     rw [ContinuousLinearMap.comp_apply, innerSL_apply_apply]
@@ -1435,11 +1305,9 @@ private theorem chart_hasFDerivAt : ∀ (P n : ℕ) (Φ : Eucl n → Eucl P) (Ω
         (by simp)
     have hφ₁ : HasDerivAt (fun t : ℝ => h (Φ (w + t • s))) (fderiv ℝ (h ∘ Φ) w s) 0 :=
       hdiff.hasFDerivAt.comp_hasDerivAt_of_eq (0 : ℝ) hline (by simp)
-    
     have h₁ : HasDerivAt (fun t : ℝ => h (Φ w + t • fderiv ℝ Φ w s))
         (inner ℝ (G (Φ w)) (fderiv ℝ Φ w s)) 0 :=
       hpw w hwD.1 rfl _ ⟨s, rfl⟩
-    
     have h₂ : HasDerivAt (fun t : ℝ => h (Φ w + t • fderiv ℝ Φ w s)) (fderiv ℝ (h ∘ Φ) w s) 0 := by
       rw [hasDerivAt_iff_isLittleO] at hΦline hφ₁ ⊢
       have hO : (fun t : ℝ => h (Φ w + t • fderiv ℝ Φ w s) - h (Φ (w + t • s))) =O[𝓝 0]
@@ -1457,18 +1325,14 @@ private theorem chart_hasFDerivAt : ∀ (P n : ℕ) (Φ : Eucl n → Eucl P) (Ω
   rw [← key]
   exact hdiff.hasFDerivAt
 
- 
 private theorem chart_representation : ∀ (P n : ℕ) (Φ : Eucl n → Eucl P) (Ω : Set (Eucl n)) (A : Set (Eucl P)) (h : Eucl P → ℝ) (L : ℝ≥0) (G Y : Eucl P → Eucl P), IsOpen Ω → ContDiff ℝ 1 Φ → (∃ K : ℝ≥0, LipschitzOnWith K Φ Ω) → (∃ κ : ℝ, 0 < κ ∧ ∀ w ∈ Ω, ∀ w' ∈ Ω, κ * ‖w - w'‖ ≤ ‖Φ w - Φ w'‖) → A ⊆ Φ '' Ω → NullMeasurableSet A (μHE[n] : Measure (Eucl P)) → LipschitzWith L h → Measurable G → (∀ x, ‖G x‖ ≤ L) → IntegrableOn Y A (μHE[n] : Measure (Eucl P)) → (∀ᵐ x ∂((μHE[n] : Measure (Eucl P)).restrict A), ∀ w ∈ Ω, Φ w = x → Y x ∈ LinearMap.range (fderiv ℝ Φ w).toLinearMap ∧ ∀ u ∈ LinearMap.range (fderiv ℝ Φ w).toLinearMap, HasDerivAt (fun s : ℝ => h (x + s • u)) (inner ℝ (G x) u) 0) → ∃ c : Eucl n → Eucl n, IntegrableOn c Ω (volume : Measure (Eucl n)) ∧ (∀ (f : Eucl P → ℝ) (K : ℝ≥0), Differentiable ℝ f → LipschitzWith K f → ∫ x in A, fderiv ℝ f x (Y x) ∂(μHE[n] : Measure (Eucl P)) = ∫ w in Ω, fderiv ℝ (f ∘ Φ) w (c w)) ∧ ∫ x in A, inner ℝ (G x) (Y x) ∂(μHE[n] : Measure (Eucl P)) = ∫ w in Ω, fderiv ℝ (h ∘ Φ) w (c w) := by
   intro P n Φ Ω A h L G Y hΩ hΦ hLip hanti hAΦ hA hh hGm hGL hY hae
-  
   obtain ⟨c, hc, hc0, hcD⟩ := coefficient_field P n Φ Ω A Y hΩ hΦ
     hLip hanti hAΦ hA hY (hae.mono fun x hx w hw hwx => (hx w hw hwx).1)
-  
   have hhD := chart_hasFDerivAt P n Φ Ω A h L G hΩ hΦ hLip hanti hA
     hh (hae.mono fun x hx w hw hwx => (hx w hw hwx).2)
   have hΦd : Differentiable ℝ Φ := hΦ.differentiable one_ne_zero
   have hY' : Integrable Y ((μHE[n] : Measure (Eucl P)).restrict A) := hY
-  
   have hred : ∀ g : Eucl n → (Eucl n →L[ℝ] ℝ),
       ∫ w in Ω, g w (c w) = ∫ w in Ω ∩ Φ ⁻¹' A, g w (c w) := fun g =>
     setIntegral_eq_of_subset_of_forall_sdiff_eq_zero hΩ.measurableSet inter_subset_left
@@ -1501,7 +1365,6 @@ private theorem chart_representation : ∀ (P n : ℕ) (Φ : Eucl n → Eucl P) 
     rw [hw'.fderiv, ContinuousLinearMap.comp_apply, hw, innerSL_apply_apply,
       real_inner_smul_right, smul_eq_mul]
 
- 
 private theorem pairing_bound :
     ∀ (n : ℕ) (Ω : Set (Eucl n)) (C : ℝ≥0) (f : Eucl n → ℝ), IsOpen Ω → LipschitzOnWith C f Ω →
       ∀ b b' : Eucl n → Eucl n, IntegrableOn b Ω (volume : Measure (Eucl n)) →
@@ -1509,28 +1372,22 @@ private theorem pairing_bound :
         |(∫ w in Ω, fderiv ℝ f w (b w)) - ∫ w in Ω, fderiv ℝ f w (b' w)| ≤
           C * ∫ w in Ω, ‖b w - b' w‖ := by
   intro n Ω C f hΩ hf b b' hb hb'
-  
   have hD : ∀ w ∈ Ω, ‖fderiv ℝ f w‖ ≤ C := fun w hw =>
     norm_fderiv_le_of_lipschitzOn ℝ (hΩ.mem_nhds hw) hf
-  
   have hle : ∀ v : Eucl n → Eucl n,
       ∀ᵐ w ∂(volume : Measure (Eucl n)).restrict Ω, ‖fderiv ℝ f w (v w)‖ ≤ C * ‖v w‖ := by
     intro v
     refine (ae_restrict_iff' hΩ.measurableSet).2 (Eventually.of_forall fun w hw => ?_)
     exact (fderiv ℝ f w).le_of_opNorm_le (hD w hw) (v w)
-  
-  
   have hint : ∀ v : Eucl n → Eucl n, IntegrableOn v Ω volume →
       IntegrableOn (fun w => fderiv ℝ f w (v w)) Ω volume := fun v hv =>
     (hv.norm.const_mul C).mono' ((ContinuousLinearMap.apply ℝ ℝ).aestronglyMeasurable_comp₂
       hv.aestronglyMeasurable (measurable_fderiv ℝ f).aestronglyMeasurable) (hle v)
-  
   rw [← integral_sub (hint b hb) (hint b' hb')]
   simp_rw [← map_sub]
   rw [← Real.norm_eq_abs, ← integral_const_mul]
   exact norm_integral_le_of_norm_le ((hb.sub hb').norm.const_mul C) (hle (b - b'))
 
- 
 private theorem lipschitz_ibp :
     ∀ (n : ℕ) (Ω : Set (Eucl n)) (b : Eucl n → Eucl n), IsOpen Ω → ContDiff ℝ 1 b →
       HasCompactSupport b → tsupport b ⊆ Ω → ∃ g : Eucl n → ℝ,
@@ -1540,8 +1397,6 @@ private theorem lipschitz_ibp :
           ∫ w in Ω, fderiv ℝ f w (b w) = -∫ w in Ω, f w * g w := by
   intro n Ω b hΩ hb hbc hbΩ
   classical
-  
-  
   let e : Fin n → Eucl n := fun i => EuclideanSpace.single i 1
   let bi : Fin n → Eucl n → ℝ := fun i x => EuclideanSpace.proj i (b x)
   have hbi_cd : ∀ i, ContDiff ℝ 1 (bi i) := fun i =>
@@ -1557,8 +1412,6 @@ private theorem lipschitz_ibp :
     (hbi_cd i).continuous_fderiv one_ne_zero
   have hDbi_zero : ∀ i w, w ∉ tsupport b → fderiv ℝ (bi i) w = 0 := fun i w hw =>
     image_eq_zero_of_notMem_tsupport fun h => hw (hbi_ts i (tsupport_fderiv_subset ℝ h))
-  
-  
   let g : Eucl n → ℝ := fun w => ∑ i, fderiv ℝ (bi i) w (e i)
   have hg_cont : Continuous g :=
     continuous_finsetSum _ fun i _ => (hbi_cfd i).clm_apply continuous_const
@@ -1566,15 +1419,12 @@ private theorem lipschitz_ibp :
     Finset.sum_eq_zero fun i _ => by simp [hDbi_zero i w hw]
   have hg_cs : HasCompactSupport g := HasCompactSupport.intro hbc hg_zero
   refine ⟨g, hg_cont.integrable_of_hasCompactSupport hg_cs, fun L f hf => ?_⟩
-  
   obtain ⟨F, hF, hfF⟩ := hf.extend_real
   have hDf : ∀ w ∈ Ω, fderiv ℝ f w = fderiv ℝ F w := fun w hw =>
     Filter.EventuallyEq.fderiv_eq (Filter.eventuallyEq_of_mem (hΩ.mem_nhds hw) hfF)
-  
   have hFg_int : Integrable (fun w => F w * g w) volume :=
     (hF.continuous.mul hg_cont).integrable_of_hasCompactSupport (hg_cs.mul_left (f := F))
   refine ⟨hFg_int.integrableOn.congr_fun (fun w hw => by simp [hfF hw]) hΩ.measurableSet, ?_⟩
-  
   have h1 : ∫ w in Ω, fderiv ℝ f w (b w) = ∫ w, fderiv ℝ F w (b w) := by
     rw [setIntegral_congr_fun hΩ.measurableSet (g := fun w => fderiv ℝ F w (b w))
       (fun w hw => by simp only [hDf w hw])]
@@ -1586,8 +1436,6 @@ private theorem lipschitz_ibp :
     refine setIntegral_eq_integral_of_forall_compl_eq_zero fun w hw => ?_
     simp [hg_zero w fun h => hw (hbΩ h)]
   rw [h1, h2]
-  
-  
   have hexp : ∀ w, fderiv ℝ F w (b w) = ∑ i, fderiv ℝ F w (e i) * bi i w := by
     intro w
     conv_lhs => rw [← (EuclideanSpace.basisFun (Fin n) ℝ).sum_repr (b w)]
@@ -1600,7 +1448,6 @@ private theorem lipschitz_ibp :
     filter_upwards with w
     exact (ContinuousLinearMap.le_opNorm _ _).trans
       (mul_le_mul_of_nonneg_right (norm_fderiv_le_of_lipschitz ℝ hF) (norm_nonneg _))
-  
   have hibp : ∀ i, ∫ w, fderiv ℝ F w (e i) * bi i w
       = -∫ w, fderiv ℝ (bi i) w (e i) * F w := by
     intro i
@@ -1614,7 +1461,6 @@ private theorem lipschitz_ibp :
     ext w
     rw [((hbi_diff i) w).lineDeriv_eq_fderiv]
     simp
-  
   have hterm2_int : ∀ i, Integrable (fun w => fderiv ℝ (bi i) w (e i) * F w) volume := by
     intro i
     refine (((hbi_cfd i).clm_apply continuous_const).mul
@@ -1633,22 +1479,16 @@ private theorem lipschitz_ibp :
         refine integral_congr_ae (Eventually.of_forall fun w => ?_)
         simp [g, Finset.mul_sum, mul_comm]
 
- 
 private theorem smooth_tendsto : ∀ (n : ℕ) (Ω : Set (Eucl n)) (C : ℝ≥0) (u : Eucl n → ℝ) (ug : ℕ → Eucl n → ℝ), IsOpen Ω → LipschitzOnWith C u Ω → (∀ k, LipschitzOnWith C (ug k) Ω) → TendstoUniformlyOn ug u atTop Ω → ∀ b : Eucl n → Eucl n, ContDiff ℝ 1 b → HasCompactSupport b → tsupport b ⊆ Ω → Tendsto (fun k => ∫ w in Ω, fderiv ℝ (ug k) w (b w)) atTop (𝓝 (∫ w in Ω, fderiv ℝ u w (b w))) := by
   intro n Ω C u ug hΩ hu hug hconv b hb hbc hbΩ
-  
-  
   obtain ⟨g, hg, hgf⟩ := lipschitz_ibp n Ω b hΩ hb hbc hbΩ
   obtain ⟨hu_int, hu_eq⟩ := hgf C u hu
-  
   have hdiff : ∀ k, (∫ w in Ω, fderiv ℝ (ug k) w (b w)) - ∫ w in Ω, fderiv ℝ u w (b w) =
       ∫ w in Ω, (u w - ug k w) * g w := fun k => by
     obtain ⟨hk_int, hk_eq⟩ := hgf C (ug k) (hug k)
     simp only [sub_mul]
     rw [hk_eq, hu_eq, integral_sub hu_int hk_int]
     ring
-  
-  
   obtain ⟨A, hA⟩ : ∃ A, ∫ w in Ω, |g w| = A := ⟨_, rfl⟩
   have hA0 : 0 ≤ A := by
     rw [← hA]
@@ -1658,7 +1498,6 @@ private theorem smooth_tendsto : ∀ (n : ℕ) (Ω : Set (Eucl n)) (C : ℝ≥0)
   have hη : 0 < ε / (2 * (A + 1)) := div_pos hε hA1
   obtain ⟨N, hN⟩ := eventually_atTop.1 (Metric.tendstoUniformlyOn_iff.1 hconv _ hη)
   refine ⟨N, fun k hk => ?_⟩
-  
   have hbound : ∀ w ∈ Ω, ‖(u w - ug k w) * g w‖ ≤ ε / (2 * (A + 1)) * |g w| := fun w hw => by
     rw [norm_mul, Real.norm_eq_abs, Real.norm_eq_abs, ← Real.dist_eq]
     exact mul_le_mul_of_nonneg_right (hN k hk w hw).le (abs_nonneg (g w))
@@ -1666,13 +1505,11 @@ private theorem smooth_tendsto : ∀ (n : ℕ) (Ω : Set (Eucl n)) (C : ℝ≥0)
     norm_integral_le_of_norm_le (hg.integrableOn.abs.const_mul _)
       (ae_restrict_of_forall_mem hΩ.measurableSet hbound)
   rw [integral_const_mul, hA] at hest
-  
   rw [Real.dist_eq, hdiff k, ← Real.norm_eq_abs]
   calc ‖∫ w in Ω, (u w - ug k w) * g w‖ ≤ ε / (2 * (A + 1)) * A := hest
     _ < ε / (2 * (A + 1)) * (2 * (A + 1)) := mul_lt_mul_of_pos_left (by linarith) hη
     _ = ε := div_mul_cancel₀ ε hA1.ne'
 
- 
 private theorem gradient_weak_star :
     ∀ (n : ℕ) (Ω : Set (Eucl n)) (C : ℝ≥0) (u : Eucl n → ℝ) (ug : ℕ → Eucl n → ℝ), IsOpen Ω →
       LipschitzOnWith C u Ω → (∀ k, LipschitzOnWith C (ug k) Ω) →
@@ -1683,8 +1520,6 @@ private theorem gradient_weak_star :
   intro n Ω C u ug hΩ hu hug hconv c hc
   rw [Metric.tendsto_atTop]
   intro ε hε
-  
-  
   obtain ⟨b, hb, hbc, hbΩ, hcb⟩ := DifferentialGeometry.Analysis.GeometricMeasure.Currents.exists_contDiff_compactSupport_integral_sub_lt n Ω c hΩ hc
     (ε / (3 * (C + 1))) (by positivity)
   have hCcb : (C : ℝ) * ∫ w in Ω, ‖c w - b w‖ < ε / 3 := by
@@ -1695,13 +1530,10 @@ private theorem gradient_weak_star :
           nlinarith
   have hbi : IntegrableOn b Ω (volume : Measure (Eucl n)) :=
     (hb.continuous.integrable_of_hasCompactSupport hbc).integrableOn
-  
   obtain ⟨k₀, hk₀⟩ := Metric.tendsto_atTop.1
     (smooth_tendsto n Ω C u ug hΩ hu hug hconv b
       (hb.of_le (by exact_mod_cast le_top)) hbc hbΩ) (ε / 3) (by positivity)
   refine ⟨k₀, fun k hk => ?_⟩
-  
-  
   have h₁ := pairing_bound n Ω C (ug k) hΩ (hug k) c b hc hbi
   have h₂ := pairing_bound n Ω C u hΩ hu c b hc hbi
   have h₃ := hk₀ k hk
@@ -1713,14 +1545,10 @@ private theorem gradient_weak_star :
   rw [abs_sub_comm (∫ w in Ω, fderiv ℝ u w (b w))] at h₅
   linarith
 
- 
 private theorem tangential_weak_limit : ∀ (P n : ℕ) (U M : Set (Eucl P)) (θ : Eucl P → ℝ) (ξ : Eucl P → NVector (Eucl P) n), IsOpen U → IsRectifiableTriple U n M θ ξ → ∀ (h : Eucl P → ℝ) (L : ℝ≥0) (G : Eucl P → Eucl P), LipschitzWith L h → Measurable G → (∀ x, ‖G x‖ ≤ L) → (∀ᵐ x ∂((μHE[n] : Measure (Eucl P)).restrict M), ∀ Q : Submodule ℝ (Eucl P), HasWeightedApproximateTangentSpaceAt n M θ x Q → G x ∈ Q ∧ ∀ u ∈ Q, HasDerivAt (fun s : ℝ => h (x + s • u)) (inner ℝ (G x) u) 0) → ∀ Y : Eucl P → Eucl P, Integrable Y ((μHE[n] : Measure (Eucl P)).restrict M) → (∀ᵐ x ∂((μHE[n] : Measure (Eucl P)).restrict M), ∀ Q : Submodule ℝ (Eucl P), HasWeightedApproximateTangentSpaceAt n M θ x Q → Y x ∈ Q) → ∀ g : ℕ → Eucl P → ℝ, (∀ k, Differentiable ℝ (g k)) → (∀ k, LipschitzWith L (g k)) → TendstoUniformly g h atTop → Tendsto (fun k => ∫ x in M, fderiv ℝ (g k) x (Y x) ∂(μHE[n] : Measure (Eucl P))) atTop (𝓝 (∫ x in M, inner ℝ (G x) (Y x) ∂(μHE[n] : Measure (Eucl P)))) := by
   intro P n U M θ ξ hU hT h L G hh hG hGL hTG Y hY hYtan g hgd hgL hgu
-  
-  
   obtain ⟨Φ, Ω, hΩ, hΦ, hLip, hanti, hcover⟩ :=
     DifferentialGeometry.Analysis.GeometricMeasure.Lipschitz.countably_rectifiable_c1_cover P n M hT.countablyRectifiable
-  
   have himg : ∀ j, MeasurableSet (Φ j '' Ω j) := by
     intro j
     obtain ⟨κ, hκ, hκΦ⟩ := hanti j
@@ -1729,14 +1557,12 @@ private theorem tangential_weak_limit : ∀ (P n : ℕ) (U M : Set (Eucl P)) (θ
     have h₁ := hκΦ w hw w' hw'
     rw [hww', sub_self, norm_zero] at h₁
     exact sub_eq_zero.1 (norm_le_zero_iff.1 (nonpos_of_mul_nonpos_right h₁ hκ))
-  
   set V : ℕ → Set (Eucl P) := disjointed fun j => Φ j '' Ω j with hV
   have hVm : ∀ j, MeasurableSet (V j) := MeasurableSet.disjointed himg
   have hnull : ((μHE[n] : Measure (Eucl P)).restrict M) (⋃ j, V j)ᶜ = 0 := by
     rw [Measure.restrict_apply (MeasurableSet.iUnion hVm).compl, hV, iUnion_disjointed,
       inter_comm, ← sdiff_eq]
     exact hcover
-  
   have hb : Integrable (fun x => (L : ℝ) * ‖Y x‖) ((μHE[n] : Measure (Eucl P)).restrict M) :=
     hY.norm.const_mul _
   have hFb : ∀ k x, ‖fderiv ℝ (g k) x (Y x)‖ ≤ (L : ℝ) * ‖Y x‖ := fun k x =>
@@ -1752,20 +1578,15 @@ private theorem tangential_weak_limit : ∀ (P n : ℕ) (U M : Set (Eucl P)) (θ
     hb.mono' (continuous_inner.comp_aestronglyMeasurable₂ (g := fun a b => inner ℝ a b)
       hG.aestronglyMeasurable hY.aestronglyMeasurable) (ae_of_all _ fun x =>
       (norm_inner_le_norm _ _).trans (mul_le_mul_of_nonneg_right (hGL x) (norm_nonneg _)))
-  
   refine partition_tendsto (Eucl P)
     ((μHE[n] : Measure (Eucl P)).restrict M) V (fun x => (L : ℝ) * ‖Y x‖)
     (fun k x => fderiv ℝ (g k) x (Y x)) (fun x => inner ℝ (G x) (Y x)) hVm
     (disjoint_disjointed _) hnull hb hF (fun k => ae_of_all _ (hFb k)) hFlim fun j => ?_
-  
   rw [Measure.restrict_restrict (hVm j)]
   have hAΦ : V j ∩ M ⊆ Φ j '' Ω j := inter_subset_left.trans (disjointed_subset _ j)
-  
-  
   have hwtA := ae_restrict_of_ae_restrict_of_subset (subset_inter inter_subset_right hAΦ)
     (DifferentialGeometry.Analysis.GeometricMeasure.Lipschitz.weighted_tangent_on_c1_chart P n U M θ (Φ j) (Ω j) hU hT.subset
       hT.nullMeasurableSet hT.pos hT.integrableOn (hΩ j) (hΦ j) (hanti j))
-  
   obtain ⟨c, hc, hcf, hch⟩ := chart_representation P n (Φ j) (Ω j)
     (V j ∩ M) h L G Y (hΩ j) (hΦ j) (hLip j) (hanti j) hAΦ
     ((hVm j).nullMeasurableSet.inter hT.nullMeasurableSet) hh hG hGL
@@ -1773,8 +1594,6 @@ private theorem tangential_weak_limit : ∀ (P n : ℕ) (U M : Set (Eucl P)) (θ
       filter_upwards [hwtA, ae_restrict_of_ae_restrict_of_subset inter_subset_right hTG,
         ae_restrict_of_ae_restrict_of_subset inter_subset_right hYtan] with x h₁ h₂ h₃ w hw hwx
       exact ⟨h₃ _ (h₁ w hw hwx), (h₂ _ (h₁ w hw hwx)).2⟩)
-  
-  
   obtain ⟨K, hK⟩ := hLip j
   rw [hch]
   exact (gradient_weak_star n (Ω j) (L * K) (h ∘ Φ j)
@@ -1782,15 +1601,12 @@ private theorem tangential_weak_limit : ∀ (P n : ℕ) (U M : Set (Eucl P)) (θ
     (fun k => (hgL k).comp_lipschitzOnWith hK) (hgu.comp (Φ j)).tendstoUniformlyOn c hc).congr
     fun k => (hcf (g k) L (hgd k) (hgL k)).symm
 
- 
 private theorem lipschitz_leibniz :
     ∀ (P m : ℕ) (U M : Set (Eucl P)) (θ : Eucl P → ℝ) (ξ : Eucl P → NVector (Eucl P) (m + 1)) (T : CurrentOn U (m + 1)), IsOpen U → IsRectifiableTriple U (m + 1) M θ ξ → (∀ η : TestFormOn U (m + 1), T η = rectifiableCurrentIntegral (m + 1) M θ ξ η) → ∀ (μ : Measure (Eucl P)) (v : Eucl P → NVector (Eucl P) (m + 1)) (μ' : Measure (Eucl P)) (v' : Eucl P → NVector (Eucl P) m), IsMeasureRepresentation T μ v → IsMeasureRepresentation T.boundary μ' v' → ∀ (h : Eucl P → ℝ) (Lh : ℝ≥0) (Gh : Eucl P → Eucl P), LipschitzWith Lh h → Measurable Gh → (∀ x, ‖Gh x‖ ≤ Lh) → (∀ᵐ x ∂((μHE[m + 1] : Measure (Eucl P)).restrict M), ∀ Q : Submodule ℝ (Eucl P), HasWeightedApproximateTangentSpaceAt (m + 1) M θ x Q → Gh x ∈ Q ∧ ∀ u ∈ Q, HasDerivAt (fun s : ℝ => h (x + s • u)) (inner ℝ (Gh x) u) 0) → ∀ ω : TestFormOn U m, (∫ x, h x * v' x ((ω : EuclideanForm (Eucl P) m) x) ∂μ') - (∫ x, h x * v x (extDeriv (ω : EuclideanForm (Eucl P) m) x) ∂μ) = ∫ x in M, θ x * ξ x (ContinuousAlternatingMap.alternatizeUncurryFin ((innerSL ℝ (Gh x)).smulRight ((ω : EuclideanForm (Eucl P) m) x))) ∂(μHE[m + 1] : Measure (Eucl P)) := by
   intro P m U M θ ξ T hU hMθξ hT μ v μ' v' hrep hrep' h Lh Gh hh hGm hGb hTG ω
   obtain ⟨⟨hωs, hωc⟩, -⟩ := ω.2
-  
   obtain ⟨g, hg, hgL, hgh⟩ := mollify P h Lh hh
   obtain ⟨Y, hY, hYφ, hYT⟩ := tangent_dual_field P m U M θ ξ hMθξ ω
-  
   have hk : ∀ k, ∫ x in M, fderiv ℝ (g k) x (Y x) ∂(μHE[m + 1] : Measure (Eucl P)) =
       (∫ x, g k x * v' x ((ω : EuclideanForm (Eucl P) m) x) ∂μ') -
         ∫ x, g k x * v x (extDeriv (ω : EuclideanForm (Eucl P) m) x) ∂μ := by
@@ -1798,8 +1614,6 @@ private theorem lipschitz_leibniz :
     rw [← smooth_leibniz P m U M θ ξ T hT μ v μ' v' hrep hrep' ω (g k)
       (hg k)]
     exact integral_congr_ae (Eventually.of_forall fun x => hYφ x _)
-  
-  
   have hrhs := (multiplier_tendsto P μ'
       (fun x => v' x ((ω : EuclideanForm (Eucl P) m) x))
       (tsupport (ω : EuclideanForm (Eucl P) m)) h g (hrep' ω).1 hωc
@@ -1811,38 +1625,30 @@ private theorem lipschitz_leibniz :
       (hrep (extDerivTestOn U m ω)).1 (extDeriv_isTestForm ⟨hωs, hωc⟩).2
       (fun x hx => by simp [image_eq_zero_of_notMem_tsupport hx]) hh.continuous
       (fun k => (hg k).continuous) hgh)
-  
   have hlhs := tangential_weak_limit P (m + 1) U M θ ξ hU hMθξ h Lh Gh
     hh hGm hGb hTG Y hY hYT g (fun k => (hg k).differentiable (by simp)) hgL hgh
   have hlim : ∫ x in M, inner ℝ (Gh x) (Y x) ∂(μHE[m + 1] : Measure (Eucl P)) =
       (∫ x, h x * v' x ((ω : EuclideanForm (Eucl P) m) x) ∂μ') -
         ∫ x, h x * v x (extDeriv (ω : EuclideanForm (Eucl P) m) x) ∂μ :=
     tendsto_nhds_unique hlhs (hrhs.congr fun k => (hk k).symm)
-  
   rw [← hlim]
   exact integral_congr_ae (Eventually.of_forall fun x => by
     dsimp only
     rw [← hYφ x (innerSL ℝ (Gh x)), innerSL_apply_apply])
 
- 
 private theorem slice_identity : ∀ (P m : ℕ) (U M : Set (Eucl P)) (θ : Eucl P → ℝ) (ξ : Eucl P → NVector (Eucl P) (m + 1)) (T : CurrentOn U (m + 1)) (f : Eucl P → ℝ) (L : ℝ≥0) (G : Eucl P → Eucl P), IsOpen U → IsRectifiableTriple U (m + 1) M θ ξ → (∀ η : TestFormOn U (m + 1), T η = rectifiableCurrentIntegral (m + 1) M θ ξ η) → LipschitzWith L f → Measurable G → (∀ x, ‖G x‖ ≤ L) → (∀ᵐ x ∂((μHE[m + 1] : Measure (Eucl P)).restrict M), ∀ Q : Submodule ℝ (Eucl P), HasWeightedApproximateTangentSpaceAt (m + 1) M θ x Q → G x ∈ Q ∧ ∀ u ∈ Q, HasDerivAt (fun s : ℝ => f (x + s • u)) (inner ℝ (G x) u) 0) → ∀ ω : TestFormOn U m, ∀ᵐ t ∂(volume : Measure ℝ), ∀ S : CurrentOn U m, IsSlice T f t S → S ω = rectifiableCurrentIntegral m {x | x ∈ M ∧ f x = t ∧ G x ≠ 0} θ (fun x => (ξ x).comp ((ContinuousAlternatingMap.alternatizeUncurryFinCLM ℝ (Eucl P) ℝ).comp (ContinuousLinearMap.smulRightL ℝ (Eucl P) (Covector (Eucl P) m) (innerSL ℝ (‖G x‖⁻¹ • G x))))) ω := by
   intro P m U M θ ξ T f L G hU hM hT hf hGm hGL hTG ω
   have hfm : Measurable f := hf.continuous.measurable
-  
   have hCA := coarea P m U M θ ξ f L G hU hM hf hGm hGL hTG
-  
   obtain ⟨hlev, hNT⟩ := coarea_null_sets P
     (μHE[m + 1] : Measure (Eucl P)) (μHE[m] : Measure (Eucl P)) M f G hfm hGm hCA
-  
   obtain ⟨g, hgm, hgi, hg0, hgae⟩ :=
     borel_density P m U M θ ξ G ω hM hGm
   have hGg : Integrable (fun x => ‖G x‖ * g x) ((μHE[m + 1] : Measure (Eucl P)).restrict M) :=
     hgi.bdd_mul (c := (L : ℝ)) hGm.norm.aestronglyMeasurable
       (Eventually.of_forall fun x => by rw [norm_norm]; exact hGL x)
-  
   obtain ⟨hφi, hφab⟩ := signed_coarea P
     (μHE[m + 1] : Measure (Eucl P)) (μHE[m] : Measure (Eucl P)) M f G g hfm hGm hgm hGg hCA
-  
   have htr := slice_ae_transfer P (μHE[m + 1] : Measure (Eucl P))
     (μHE[m] : Measure (Eucl P)) M {x | G x ≠ 0} f g
     (fun x => θ x *
@@ -1851,22 +1657,18 @@ private theorem slice_identity : ∀ (P m : ℕ) (U M : Set (Eucl P)) (θ : Eucl
           (innerSL ℝ (‖G x‖⁻¹ • G x)))) ((ω : EuclideanForm (Eucl P) m) x))
     hM.nullMeasurableSet (hGm (measurableSet_singleton 0).compl) hfm hNT
     (fun x hx => hg0 x (not_not.mp hx)) (hgae.mono fun x hx hxS => hx.1 hxS)
-  
   have left_lebesgue_point :
       ∀ φ : ℝ → ℝ, LocallyIntegrable φ (volume : Measure ℝ) → ∀ᵐ t ∂(volume : Measure ℝ), Tendsto (fun ε : ℝ => ε⁻¹ * ∫ r in Ioo (t - ε) t, φ r) (𝓝[>] 0) (𝓝 (φ t)) := by
     intro φ hφ
-  
     filter_upwards [(IsUnifLocDoublingMeasure.vitaliFamily (volume : Measure ℝ) 1).ae_tendsto_average hφ]
       with t ht
     have hleft := ht.comp (Real.tendsto_Icc_vitaliFamily_left t)
-  
     have hsub : Tendsto (fun ε : ℝ => t - ε) (𝓝[>] 0) (𝓝[<] t) := by
       refine tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _ ?_ ?_
       · have : Tendsto (fun ε : ℝ => t - ε) (𝓝 0) (𝓝 (t - 0)) := tendsto_const_nhds.sub tendsto_id
         simpa using this.mono_left nhdsWithin_le_nhds
       · filter_upwards [self_mem_nhdsWithin] with ε (hε : 0 < ε)
         simp only [mem_Iio]; linarith
-  
     refine (hleft.comp hsub).congr' ?_
     filter_upwards [self_mem_nhdsWithin] with ε (hε : 0 < ε)
     simp only [Function.comp_apply, average, Measure.restrict_apply MeasurableSet.univ, univ_inter,
@@ -1875,11 +1677,9 @@ private theorem slice_identity : ∀ (P m : ℕ) (U M : Set (Eucl P)) (θ : Eucl
       ENNReal.toReal_inv, ENNReal.toReal_ofReal hε.le, smul_eq_mul]
   have hleb := left_lebesgue_point
     (fun r => ∫ x in M ∩ f ⁻¹' {r}, g x ∂(μHE[m] : Measure (Eucl P))) hφi.locallyIntegrable
-  
   filter_upwards [htr, hleb] with t ht ht'
   intro S hS
   obtain ⟨A, B, ⟨-, μ₁, v₁, hrep₁, hA⟩, ⟨-, μ₂, v₂, hrep₂, hB⟩, hSAB⟩ := hS
-  
   have hsmul : ∀ (c : ℝ) (w : Eucl P) (α : Covector (Eucl P) m),
       ContinuousAlternatingMap.alternatizeUncurryFin ((innerSL ℝ (c • w)).smulRight α) =
         c • ContinuousAlternatingMap.alternatizeUncurryFin ((innerSL ℝ w).smulRight α) := by
@@ -1888,8 +1688,6 @@ private theorem slice_identity : ∀ (P m : ℕ) (U M : Set (Eucl P)) (θ : Eucl
     congr 1
     ext v u
     simp [mul_assoc]
-  
-  
   have hkey : ∀ ε : ℝ, 0 < ε →
       (∫ x, max 0 (min 1 ((t - f x) / ε)) * v₂ x ((ω : EuclideanForm (Eucl P) m) x) ∂μ₂) -
           (∫ x, max 0 (min 1 ((t - f x) / ε)) *
@@ -1903,7 +1701,6 @@ private theorem slice_identity : ∀ (P m : ℕ) (U M : Set (Eucl P)) (θ : Eucl
     rw [lipschitz_leibniz P m U M θ ξ T hU hM hT μ₁ v₁ μ₂ v₂ hrep₁ hrep₂
       (fun x => max 0 (min 1 ((t - f x) / ε))) K
       ((f ⁻¹' Ioo (t - ε) t).indicator (fun y => (-ε⁻¹) • G y)) hKlip hGεm hGεK hGεTG ω]
-    
     have hpt : ∀ᵐ x ∂((μHE[m + 1] : Measure (Eucl P)).restrict M),
         θ x * ξ x (ContinuousAlternatingMap.alternatizeUncurryFin ((innerSL ℝ
           ((f ⁻¹' Ioo (t - ε) t).indicator (fun y => (-ε⁻¹) • G y) x)).smulRight
@@ -1919,7 +1716,6 @@ private theorem slice_identity : ∀ (P m : ℕ) (U M : Set (Eucl P)) (θ : Eucl
     rw [integral_congr_ae hpt, setIntegral_indicator (hfm measurableSet_Ioo), integral_const_mul,
       hφab]
     ring
-  
   have hχm : ∀ ε : ℝ, 0 < ε → Measurable fun s : ℝ => max 0 (min 1 ((t - s) / ε)) :=
     fun ε _ => by fun_prop
   have hχb : ∀ ε s : ℝ, 0 < ε → |max 0 (min 1 ((t - s) / ε))| ≤ 1 := by
@@ -1931,7 +1727,6 @@ private theorem slice_identity : ∀ (P m : ℕ) (U M : Set (Eucl P)) (θ : Eucl
     rw [min_eq_left ((one_le_div hε).mpr (by linarith)), max_eq_right zero_le_one]
   have hχ0 : ∀ ε s : ℝ, 0 < ε → t ≤ s → max 0 (min 1 ((t - s) / ε)) = 0 := fun ε s hε hs =>
     max_eq_left ((min_le_right _ _).trans (div_nonpos_of_nonpos_of_nonneg (by linarith) hε.le))
-  
   have hlim₂ := DifferentialGeometry.Analysis.GeometricMeasure.Slicing.pointwise_cutoff_tendsto P U hU f L hf.lipschitzOnWith μ₂
     (fun x => v₂ x ((ω : EuclideanForm (Eucl P) m) x)) (hrep₂ ω).1
     (fun x hx => by simp [image_eq_zero_of_notMem_tsupport fun h => hx (ω.property.2 h)])
@@ -1943,7 +1738,6 @@ private theorem slice_identity : ∀ (P m : ℕ) (U M : Set (Eucl P)) (θ : Eucl
       simp [image_eq_zero_of_notMem_tsupport fun h =>
         hx (ω.property.2 (tsupport_extDeriv_subset _ h))])
     t (fun ε s => max 0 (min 1 ((t - s) / ε))) hχm hχb hχ1 hχ0
-  
   have hBA := tendsto_nhds_unique
     ((hlim₂.sub hlim₁).congr' (eventually_nhdsWithin_of_forall (s := Ioi 0) fun ε hε => hkey ε hε))
     ht'.neg
@@ -1957,10 +1751,8 @@ private theorem slice_identity : ∀ (P m : ℕ) (U M : Set (Eucl P)) (θ : Eucl
   rw [hSAB ω, hφt, ht]
   rfl
 
- 
 private theorem countable_seq_dense : ∀ (P k : ℕ) (U K : Set (Eucl P)), IsCompact K → K ⊆ U → ∃ E : Set (TestFormOn U k), E.Countable ∧ ∀ ω : TestFormOn U k, tsupport (ω : EuclideanForm (Eucl P) k) ⊆ K → ∃ e : ℕ → TestFormOn U k, (∀ l, e l ∈ E) ∧ TestFormOnConverges e ω := by
   intro P k U K hK hKU
-  
   have hgen : ∀ (G : Type) [NormedAddCommGroup G] [NormedSpace ℝ G] [SecondCountableTopology G]
       (i : ℕ), SecondCountableTopology (ContinuousMultilinearMap ℝ (fun _ : Fin i => Eucl P) G) := by
     intro G _ _ _ i
@@ -1976,22 +1768,18 @@ private theorem countable_seq_dense : ∀ (P k : ℕ) (U K : Set (Eucl P)), IsCo
   have hSC : ∀ i : ℕ, SecondCountableTopology
       (ContinuousMultilinearMap ℝ (fun _ : Fin i => Eucl P) (Covector (Eucl P) k)) :=
     fun i => hgen _ i
-  
   let J : (m : ℕ) → TestFormOn U k → Eucl P → ((i : Fin (m + 1)) →
       ContinuousMultilinearMap ℝ (fun _ : Fin i => Eucl P) (Covector (Eucl P) k)) :=
     fun m ω x i => iteratedFDeriv ℝ i (ω : EuclideanForm (Eucl P) k) x
   have hJcont : ∀ m (ω : TestFormOn U k), Continuous (J m ω) := fun m ω =>
     continuous_pi fun i => ω.2.1.1.continuous_iteratedFDeriv (by exact_mod_cast le_top)
   let D : Set (TestFormOn U k) := {ω | tsupport (ω : EuclideanForm (Eucl P) k) ⊆ K}
-  
   have hnet : ∀ j : ℕ, ∃ t : Finset (Eucl P), (↑t : Set (Eucl P)) ⊆ K ∧
       K ⊆ ⋃ y ∈ t, Metric.ball y (1 / ((j : ℝ) + 1)) := by
     intro j
     obtain ⟨t, htK, ht, hcov⟩ := hK.finite_cover_balls (e := 1 / ((j : ℝ) + 1)) (by positivity)
     exact ⟨ht.toFinset, by simpa using htK, by simpa using hcov⟩
   choose net hnetK hnet using hnet
-  
-  
   have key : ∀ m j : ℕ, ∃ E' : Set (TestFormOn U k), E'.Countable ∧ E' ⊆ D ∧
       ∀ ω ∈ D, (∀ x ∈ K, ∀ y ∈ K, dist x y < 1 / ((j : ℝ) + 1) →
           dist (J m ω x) (J m ω y) < 1 / ((m : ℝ) + 1)) →
@@ -2036,7 +1824,6 @@ private theorem countable_seq_dense : ∀ (P k : ℕ) (U K : Set (Eucl P)), IsCo
   refine ⟨⋃ m, ⋃ j, E' m j,
     Set.countable_iUnion fun m => Set.countable_iUnion fun j => hE'c m j, ?_⟩
   intro ω hω
-  
   have hlevel : ∀ m : ℕ, ∃ η ∈ ⋃ m', ⋃ j, E' m' j, η ∈ D ∧
       ∀ x ∈ K, dist (J m ω x) (J m η x) < 3 / ((m : ℝ) + 1) := by
     intro m
@@ -2049,7 +1836,6 @@ private theorem countable_seq_dense : ∀ (P k : ℕ) (U K : Set (Eucl P)), IsCo
     obtain ⟨η, hηE, hη⟩ := hE' m j ω hω fun x hx y hy hxy => hδ' x hx y hy (hxy.trans hj)
     exact ⟨η, Set.mem_iUnion.2 ⟨m, Set.mem_iUnion.2 ⟨j, hηE⟩⟩, hE'D m j hηE, hη⟩
   choose e heE heD he using hlevel
-  
   refine ⟨e, heE, K, hK, hKU, heD, hω, fun i => Metric.tendstoUniformlyOn_iff.2 fun ε hε => ?_⟩
   obtain ⟨m₀, hm₀⟩ := exists_nat_gt (3 / ε)
   filter_upwards [eventually_ge_atTop (max i m₀)] with m hm x hx
@@ -2061,17 +1847,14 @@ private theorem countable_seq_dense : ∀ (P k : ℕ) (U K : Set (Eucl P)), IsCo
     nlinarith
   exact (dist_le_pi_dist (J m ω x) (J m (e m) x) ⟨i, him⟩).trans_lt ((he m x hx).trans h3)
 
- 
 private theorem current_tendsto :
     ∀ (P k : ℕ) (U : Set (Eucl P)) (S : CurrentOn U k) (e : ℕ → TestFormOn U k)
       (ω : TestFormOn U k), TestFormOnConverges e ω →
         Tendsto (fun l => S (e l)) atTop (𝓝 (S ω)) := by
   intro P k U S e ω ⟨K, hK, hKU, he, hω, hd⟩
-  
   have hconv : TestFormOnConverges (fun l => e l - ω) 0 := by
     refine ⟨K, hK, hKU, fun l => (tsupport_sub _ _).trans (union_subset (he l) hω), by simp,
       fun i => Metric.tendstoUniformlyOn_iff.2 fun ε hε => ?_⟩
-    
     have hsub : ∀ l x, iteratedFDeriv ℝ i
         ((e l : EuclideanForm (Eucl P) k) - (ω : EuclideanForm (Eucl P) k)) x =
           iteratedFDeriv ℝ i (e l : EuclideanForm (Eucl P) k) x -
@@ -2080,40 +1863,31 @@ private theorem current_tendsto :
         (ω.property.1.1.of_le (by exact_mod_cast le_top)).contDiffAt
     filter_upwards [Metric.tendstoUniformlyOn_iff.1 (hd i) ε hε] with l hl x hx
     simpa [hsub, dist_eq_norm, norm_sub_rev] using hl x hx
-  
   have hlim := (S.continuous' _ hconv).add_const (S ω)
   rw [zero_add] at hlim
   refine hlim.congr fun l => ?_
   rw [S.toAlgebraicCurrent.map_sub (e l) ω, sub_add_cancel]
 
- 
 private theorem testform_determining :
     ∀ (P k : ℕ) (U : Set (Eucl P)), IsOpen U → ∃ E : Set (TestFormOn U k), E.Countable ∧
       ∀ S R : CurrentOn U k, (∀ e ∈ E, S e = R e) → S = R := by
   intro P k U hU
-  
-  
   obtain ⟨W, hW, hWK⟩ := DifferentialGeometry.Analysis.GeometricMeasure.Currents.exists_compactlyContainedOpen_exhaustion P U hU
   choose E hE hEω using fun i => countable_seq_dense P k U
     (closure (W i)) (hW i).2.1 (hW i).2.2
   refine ⟨⋃ i, E i, countable_iUnion hE, fun S R hSR => CurrentOn.ext fun ω => ?_⟩
-  
   obtain ⟨i, hi⟩ := hWK _ ω.2.1.2 ω.2.2
   obtain ⟨e, heE, he⟩ := hEω i ω (hi.trans subset_closure)
-  
   refine tendsto_nhds_unique (current_tendsto P k U S e ω he) ?_
   exact (current_tendsto P k U R e ω he).congr fun l =>
     (hSR (e l) (mem_iUnion.2 ⟨i, heE l⟩)).symm
 
- 
 private theorem tau_current : ∀ (P k : ℕ) (U M : Set (Eucl P)) (θ : Eucl P → ℝ) (ξ : Eucl P → NVector (Eucl P) k), IsRectifiableTriple U k M θ ξ → ∃ R : CurrentOn U k, ∀ ω : TestFormOn U k, R ω = rectifiableCurrentIntegral k M θ ξ ω := by
   intro P k U M θ ξ hT
-  
   have hI : ∀ ω : TestFormOn U k, IntegrableOn
       (fun x => θ x * ξ x ((ω : EuclideanForm (Eucl P) k) x)) M (μHE[k] : Measure (Eucl P)) :=
     fun ω => (DifferentialGeometry.Analysis.GeometricMeasure.Currents.integrableOn_rectifiableCurrentIntegral P k U M θ ξ hT).2 _
       (ContDiff.continuous ω.property.1.1) ω.property.1.2 ω.property.2
-  
   have hunit : ∀ᵐ x ∂((μHE[k] : Measure (Eucl P)).restrict M),
       ∀ α : Covector (Eucl P) k, |ξ x α| ≤ ‖α‖ := by
     filter_upwards [hT.orients] with x hx α
@@ -2139,7 +1913,6 @@ private theorem tau_current : ∀ (P k : ℕ) (U M : Set (Eucl P)) (θ : Eucl P 
   · change Tendsto (fun j => rectifiableCurrentIntegral k M θ ξ (ωs j)) atTop (𝓝 0)
     obtain ⟨K, hKc, hKU, hsupp, -, hderiv⟩ := hconv
     have hKm : MeasurableSet K := hKc.isClosed.measurableSet
-    
     have hsmall : ∀ ε > 0, ∀ᶠ j in atTop, ∀ x, ‖(ωs j : EuclideanForm (Eucl P) k) x‖ < ε := by
       intro ε hε
       filter_upwards [Metric.tendstoUniformlyOn_iff.mp (hderiv 0) ε hε] with j hj x
@@ -2147,7 +1920,6 @@ private theorem tau_current : ∀ (P k : ℕ) (U M : Set (Eucl P)) (θ : Eucl P 
       · simpa using hj x hx
       · rw [image_eq_zero_of_notMem_tsupport (fun h => hx (hsupp j h)), norm_zero]
         exact hε
-    
     have key := tendsto_integral_filter_of_dominated_convergence
       (μ := (μHE[k] : Measure (Eucl P)).restrict M) (l := atTop)
       (F := fun j x => θ x * ξ x ((ωs j : EuclideanForm (Eucl P) k) x))
@@ -2175,11 +1947,9 @@ private theorem tau_current : ∀ (P k : ℕ) (U M : Set (Eucl P)) (θ : Eucl P 
       rw [map_zero] at h1
       simpa using (tendsto_const_nhds (x := θ x)).mul h1
 
- 
 theorem integer_multiplicity_ae : ∀ (P m : ℕ) (U : Set (Eucl P)), IsOpen U → ∀ T : CurrentOn U (m + 1), (∀ W, IsCompactlyContainedOpen W U → T.massOn W < ∞ ∧ T.boundary.massOn W < ∞) → ∀ (f : Eucl P → ℝ) (L : ℝ≥0), LipschitzOnWith L f U → IsIntegerMultiplicity T → ∀ᵐ t ∂(volume : Measure ℝ), ∀ S : CurrentOn U m, IsSlice T f t S → IsIntegerMultiplicity S := by
   intro P m U hU T _hmass f L hf hT
   obtain ⟨M, θ, ξ, hMθξ, hθ, hTM⟩ := hT
-  
   obtain ⟨g, hg, hfg⟩ := hf.extend_real
   have hslice : ∀ t (S : CurrentOn U m), IsSlice T f t S → IsSlice T g t S := by
     intro t S hS
@@ -2187,17 +1957,13 @@ theorem integer_multiplicity_ae : ∀ (P m : ℕ) (U : Set (Eucl P)), IsOpen U �
       Set.ext fun x => and_congr_right fun hx => by rw [hfg hx]
     unfold IsSlice at hS ⊢
     rwa [← hA]
-  
   obtain ⟨G, hGm, hGL, hG⟩ := tangential_gradient P m U M θ ξ g L hU hMθξ hg
   obtain ⟨E, hEc, hE⟩ := testform_determining P m U hU
-  
-  
   filter_upwards [slice_triple P m U M θ ξ g L G hU hMθξ hg hGm hGL hG,
     (ae_ball_iff hEc).2 fun e (_ : e ∈ E) =>
       slice_identity P m U M θ ξ T g L G hU hMθξ hTM hg hGm hGL hG e]
     with t ht hSE
   intro S hS
-  
   obtain ⟨R, hR⟩ := tau_current P m U _ θ _ ht
   have hSR : S = R := hE S R fun e he => (hSE e he S (hslice t S hS)).trans (hR e).symm
   refine ⟨_, θ, _, ht, fun x hx => hθ x hx.1, fun ω => ?_⟩

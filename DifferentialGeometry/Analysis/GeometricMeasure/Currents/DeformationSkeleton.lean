@@ -26,9 +26,6 @@ open DifferentialGeometry.Analysis.GeometricMeasure.Deformation
 open DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula
 open DifferentialGeometry.Analysis.Calculus
 
-
- 
- 
 private theorem skeleton_facts :
     ∀ (m ℓ : ℕ) (a : Eucl (m + 1 + ℓ)), (∀ i, 1 / 4 < a i ∧ a i < 3 / 4) → ∀ La : Set (Eucl (m + 1 + ℓ)), La = {y | ∃ J : Finset (Fin (m + 1 + ℓ)), J.card = m + 2 ∧ ∀ i ∈ J, ∃ k : ℤ, y i - a i = k} → IsClosed La ∧ (∀ (J : Finset (Fin (m + 1 + ℓ))) (c : Eucl (m + 1 + ℓ)), m + 2 ≤ J.card → (∀ i ∈ J, c i = a i) → c ∈ La) ∧ ∀ (J : Finset (Fin (m + 1 + ℓ))) (c x y : Eucl (m + 1 + ℓ)) (s : ℝ), (∀ i ∈ J, c i = a i) → (∀ i ∉ J, c i = 0 ∨ c i = 1) → (∀ i ∉ J, x i = c i) → (∀ i, 0 ≤ y i ∧ y i ≤ 1) → 0 < s → (∀ i, y i - c i = s * (x i - c i)) → y ∈ La → x ∈ La := by
   intro m ℓ a ha La hLa
@@ -54,7 +51,6 @@ private theorem skeleton_facts :
     obtain ⟨k, hk⟩ := hyJ' i hi
     obtain ⟨ha1, ha2⟩ := ha i
     obtain ⟨hy0, hy1⟩ := hy i
-    
     have hk0 : k = 0 := by
       have h1 : (-1 : ℝ) < k := by linarith
       have h2 : (k : ℝ) < 1 := by linarith
@@ -70,7 +66,6 @@ private theorem skeleton_facts :
     · rw [hxc i hiJ, sub_self, mul_zero] at h
       rcases hc01 i hiJ with h0 | h0 <;> linarith
 
- 
 private theorem cube_retraction_construction :
     ∀ m ℓ : ℕ, 1 ≤ ℓ → ∀ a : Eucl (m + 1 + ℓ), (∀ i, 1 / 4 < a i ∧ a i < 3 / 4) →
       ∀ La : Set (Eucl (m + 1 + ℓ)),
@@ -92,12 +87,9 @@ private theorem cube_retraction_construction :
             (∀ i, y i - c i = s * (x i - c i)) → (∃ i ∈ J, y i = 0 ∨ y i = 1) → ψ₀ y = ψ₀ x := by
   intro m ℓ _ a ha La hLa
   classical
-  
-  
   obtain ⟨-, -, hcone⟩ := skeleton_facts m ℓ a ha La hLa
   have ha1 : ∀ i, 0 < a i := fun i => by linarith [(ha i).1]
   have ha2 : ∀ i, 0 < 1 - a i := fun i => by linarith [(ha i).2]
-  
   obtain ⟨Jx, hJx⟩ : ∃ Jx : Eucl (m + 1 + ℓ) → Finset (Fin (m + 1 + ℓ)),
       ∀ y i, i ∈ Jx y ↔ (0 < y i ∧ y i < 1) :=
     ⟨fun y => Finset.univ.filter (fun i => 0 < y i ∧ y i < 1), fun y i => by simp⟩
@@ -108,7 +100,6 @@ private theorem cube_retraction_construction :
     rcases (hy i).1.lt_or_eq with h0 | h0
     · exact Or.inr (le_antisymm (hy i).2 (not_lt.1 fun h1 => hi ⟨h0, h1⟩))
     · exact Or.inl h0.symm
-  
   obtain ⟨N, hNle, hNex⟩ : ∃ N : Eucl (m + 1 + ℓ) → ℝ,
       (∀ y, ∀ i ∈ Jx y, max ((y i - a i) / (1 - a i)) ((a i - y i) / a i) ≤ N y) ∧
       (∀ y, (Jx y).Nonempty → ∃ i ∈ Jx y,
@@ -123,8 +114,6 @@ private theorem cube_retraction_construction :
       obtain ⟨i, hi, he⟩ := Finset.exists_mem_eq_sup' h
         (fun i => max ((y i - a i) / (1 - a i)) ((a i - y i) / a i))
       exact ⟨i, hi, by simp only [dite_eq_left h]; exact he⟩
-  
-  
   obtain ⟨R, hRa, hRn⟩ : ∃ R : Eucl (m + 1 + ℓ) → Eucl (m + 1 + ℓ),
       (∀ y, ((∀ i, 0 ≤ y i ∧ y i ≤ 1) ∧ y ∉ La ∧ m + 2 ≤ (Jx y).card) →
         ∀ i, R y i = if i ∈ Jx y then a i + (y i - a i) / N y else y i) ∧
@@ -137,13 +126,11 @@ private theorem cube_retraction_construction :
     · intro y hy
       dsimp only
       rw [ite_eq_right hy]
-  
   have step : ∀ y, ((∀ i, 0 ≤ y i ∧ y i ≤ 1) ∧ y ∉ La ∧ m + 2 ≤ (Jx y).card) →
       0 < N y ∧ (∀ i, 0 ≤ R y i ∧ R y i ≤ 1) ∧ R y ∉ La ∧ (Jx (R y)).card + 1 ≤ (Jx y).card := by
     intro y hact
     have hRi := hRa y hact
     obtain ⟨hyC, hyL, hyJ⟩ := hact
-    
     have hNpos : 0 < N y := by
       by_contra hle
       rw [not_lt] at hle
@@ -178,7 +165,6 @@ private theorem cube_retraction_construction :
       split_ifs with hi
       · exact hbd i hi
       · exact hyC i
-    
     have hne : (Jx y).Nonempty := Finset.card_pos.1 (by omega)
     obtain ⟨i₀, hi₀, hNi₀⟩ := hNex y hne
     have hext : R y i₀ = 0 ∨ R y i₀ = 1 := by
@@ -210,7 +196,6 @@ private theorem cube_retraction_construction :
       rw [Finset.card_erase_of_mem hi₀] at h5
       have : 0 < (Jx y).card := Finset.card_pos.2 hne
       omega
-    
     have hRL : R y ∉ La := by
       intro hRyL
       apply hyL
@@ -224,7 +209,6 @@ private theorem cube_retraction_construction :
       · ring
       · ring
     exact ⟨hNpos, hRC, hRL, hcard⟩
-  
   have iter : ∀ k : ℕ, ∀ y : Eucl (m + 1 + ℓ), (∀ i, 0 ≤ y i ∧ y i ≤ 1) → y ∉ La →
       (∀ i, 0 ≤ R^[k] y i ∧ R^[k] y i ≤ 1) ∧ R^[k] y ∉ La ∧
         ((Jx (R^[k] y)).card ≤ m + 1 ∨ (Jx (R^[k] y)).card + k ≤ (Jx y).card) := by
@@ -245,7 +229,6 @@ private theorem cube_retraction_construction :
         refine ⟨hzC, hzL, Or.inl ?_⟩
         by_contra h
         exact hact ⟨hzC, hzL, by omega⟩
-  
   have hfinal : ∀ y : Eucl (m + 1 + ℓ), (∀ i, 0 ≤ y i ∧ y i ≤ 1) → y ∉ La →
       (Jx (R^[ℓ] y)).card ≤ m + 1 := by
     intro y hyC hyL
@@ -442,26 +425,21 @@ private theorem cube_retraction_construction :
         linarith
       rw [hyx]
 
- 
 private theorem lipschitzAt_comp : ∀ (X Y Z : Type) [PseudoMetricSpace X] [PseudoMetricSpace Y] [PseudoMetricSpace Z] (f : X → Y) (g : Y → Z) (A : Set X) (B : Set Y) (x : X) (K₁ K₂ : ℝ), 0 ≤ K₁ → 0 ≤ K₂ → MapsTo f A B → (∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧ ∀ x' ∈ A, dist x' x < δ → dist (f x') (f x) ≤ (K₁ + ε) * dist x' x) → (∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧ ∀ y' ∈ B, dist y' (f x) < δ → dist (g y') (g (f x)) ≤ (K₂ + ε) * dist y' (f x)) → ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧ ∀ x' ∈ A, dist x' x < δ → dist (g (f x')) (g (f x)) ≤ (K₁ * K₂ + ε) * dist x' x := by
   intro X Y Z _ _ _ f g A B x K₁ K₂ hK₁ hK₂ hfAB hf hg ε hε
-  
   have hS : 0 < K₁ + K₂ + 1 := by linarith
   obtain ⟨η, hη, hη1, hηε⟩ : ∃ η : ℝ, 0 < η ∧ η ≤ 1 ∧ η * (K₁ + K₂ + 1) ≤ ε :=
     ⟨min 1 (ε / (K₁ + K₂ + 1)), lt_min one_pos (div_pos hε hS), min_le_left _ _,
       (le_div_iff₀ hS).1 (min_le_right _ _)⟩
-  
   obtain ⟨δ₁, hδ₁, h₁⟩ := hf η hη
   obtain ⟨δ₂, hδ₂, h₂⟩ := hg η hη
   have hL : 0 < K₁ + η := by linarith
   refine ⟨min δ₁ (δ₂ / (K₁ + η)), lt_min hδ₁ (div_pos hδ₂ hL), fun x' hx' hd => ?_⟩
-  
   have hfx : dist (f x') (f x) ≤ (K₁ + η) * dist x' x := h₁ x' hx' (hd.trans_le (min_le_left _ _))
   have hd₂ : (K₁ + η) * dist x' x < δ₂ := by
     rw [← lt_div_iff₀' hL]
     exact hd.trans_le (min_le_right _ _)
   have hgx := h₂ (f x') (hfAB hx') (hfx.trans_lt hd₂)
-  
   have hη2 : η * (K₁ + K₂ + η) ≤ η * (K₁ + K₂ + 1) :=
     mul_le_mul_of_nonneg_left (by linarith) hη.le
   calc dist (g (f x')) (g (f x)) ≤ (K₂ + η) * dist (f x') (f x) := hgx
@@ -469,11 +447,8 @@ private theorem lipschitzAt_comp : ∀ (X Y Z : Type) [PseudoMetricSpace X] [Pse
     _ = (K₁ * K₂ + η * (K₁ + K₂ + η)) * dist x' x := by ring
     _ ≤ (K₁ * K₂ + ε) * dist x' x := mul_le_mul_of_nonneg_right (by linarith) dist_nonneg
 
- 
 private theorem lipschitzAt_union : ∀ (X Y : Type) [PseudoMetricSpace X] [PseudoMetricSpace Y] (ι : Type) [Finite ι] (G : ι → Set X) (B : Set X) (g : X → Y) (y : X) (K : ℝ), (∀ k, IsClosed (G k)) → B ⊆ ⋃ k, G k → (∀ k, y ∈ G k → ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧ ∀ y' ∈ G k ∩ B, dist y' y < δ → dist (g y') (g y) ≤ (K + ε) * dist y' y) → ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧ ∀ y' ∈ B, dist y' y < δ → dist (g y') (g y) ≤ (K + ε) * dist y' y := by
   intro X Y _ _ ι _ G B g y K hG hB hloc ε hε
-  
-  
   have hr : ∀ k, ∃ r : ℝ, 0 < r ∧
       ∀ y' ∈ G k ∩ B, dist y' y < r → dist (g y') (g y) ≤ (K + ε) * dist y' y := by
     intro k
@@ -482,29 +457,23 @@ private theorem lipschitzAt_union : ∀ (X Y : Type) [PseudoMetricSpace X] [Pseu
     · obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.1 (hG k).isOpen_compl y hyk
       exact ⟨r, hr, fun y' hy' hdist => absurd hy'.1 (hball (Metric.mem_ball.2 hdist))⟩
   choose r hr0 hrb using hr
-  
   obtain ⟨δ, hδ, hδr⟩ : ∃ δ : ℝ, 0 < δ ∧ ∀ k, δ ≤ r k := by
     rcases isEmpty_or_nonempty ι with hι | hι
     · exact ⟨1, one_pos, fun k => isEmptyElim k⟩
     · obtain ⟨k₀, hk₀⟩ := Finite.exists_min r
       exact ⟨r k₀, hr0 k₀, hk₀⟩
-  
   refine ⟨δ, hδ, fun y' hy' hdist => ?_⟩
   obtain ⟨k, hk⟩ := Set.mem_iUnion.1 (hB hy')
   exact hrb k y' ⟨hk, hy'⟩ (hdist.trans_le (hδr k))
 
- 
 private theorem similarity_bound : ∀ (m ℓ : ℕ) (a : Eucl (m + 1 + ℓ)), (∀ i, 1 / 4 < a i ∧ a i < 3 / 4) → ∀ La : Set (Eucl (m + 1 + ℓ)), La = {y | ∃ J : Finset (Fin (m + 1 + ℓ)), J.card = m + 2 ∧ ∀ i ∈ J, ∃ k : ℤ, y i - a i = k} → ∀ (J : Finset (Fin (m + 1 + ℓ))) (c x y : Eucl (m + 1 + ℓ)) (s : ℝ), (∀ i ∈ J, c i = a i) → (∀ i ∉ J, c i = 0 ∨ c i = 1) → (∀ i ∉ J, x i = c i) → (∀ i, 0 ≤ y i ∧ y i ≤ 1) → 0 < s → (∀ i, y i - c i = s * (x i - c i)) → min (1 / 4) (s * infDist x La) ≤ infDist y La := by
   intro m ℓ a ha La hLa J c x y s hcJ hcJc hxJc hy hs hrel
-  
   rcases La.eq_empty_or_nonempty with hE | hne
   · simp [hE]
   rw [Metric.le_infDist hne]
   intro w hw
-  
   rw [hLa, Set.mem_ofPred_eq] at hw
   obtain ⟨J', hJ'card, hJ'⟩ := hw
-  
   have hcoord : ∀ i, 1 / 4 ≤ |y i - w i| → min (1 / 4) (s * infDist x La) ≤ dist y w := by
     intro i hi
     have hi' := PiLp.dist_apply_le y w i
@@ -552,7 +521,6 @@ private theorem similarity_bound : ∀ (m ℓ : ℕ) (a : Eucl (m + 1 + ℓ)), (
     rcases hk' with hk1 | hk1
     · exact (show (1 : ℝ) / 4 ≤ y i - w i by linarith).trans (le_abs_self _)
     · exact (show (1 : ℝ) / 4 ≤ -(y i - w i) by linarith).trans (neg_le_abs _)
-  
   push Not at h2
   have hw' : c + s⁻¹ • (w - c) ∈ La := by
     rw [hLa, Set.mem_ofPred_eq]
@@ -571,15 +539,12 @@ private theorem similarity_bound : ∀ (m ℓ : ℕ) (a : Eucl (m + 1 + ℓ)), (
   exact (min_le_right _ _).trans
     (mul_le_mul_of_nonneg_left (Metric.infDist_le_dist_of_mem hw') hs.le)
 
- 
 private theorem radial_map : ∀ (D : ℕ) (a : Eucl D), (∀ i, 1 / 4 < a i ∧ a i < 3 / 4) → ∀ (J : Finset (Fin D)) (c : Eucl D), (∀ i ∈ J, c i = a i) → ∃ g : Eucl D → Eucl D, ∀ x : Eucl D, (∀ i, 0 ≤ x i ∧ x i ≤ 1) → (∀ i ∉ J, x i = c i) → x ≠ c → (∀ i, 0 ≤ g x i ∧ g x i ≤ 1) ∧ (∃ i ∈ J, g x i = 0 ∨ g x i = 1) ∧ ∃ s : ℝ, 0 < s ∧ (∀ i, g x i - c i = s * (x i - c i)) ∧ s * dist x c ≤ Real.sqrt (D : ℝ) ∧ ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧ ∀ x' : Eucl D, (∀ i, 0 ≤ x' i ∧ x' i ≤ 1) → (∀ i ∉ J, x' i = c i) → dist x' x < δ → dist (g x') (g x) ≤ ((1 + 4 * Real.sqrt (D : ℝ)) * s + ε) * dist x' x := by
   intro D a ha J c hcJ
-  
   rcases J.eq_empty_or_nonempty with hJ | hJ
   · refine ⟨id, fun x _ hxJ hxc => absurd ?_ hxc⟩
     ext i
     exact hxJ i (by simp [hJ])
-  
   have ha0 : ∀ i, 0 < a i := fun i => by linarith [(ha i).1]
   have ha1 : ∀ i, 0 < 1 - a i := fun i => by linarith [(ha i).2]
   have hcoord : ∀ (v : Eucl D) (i : Fin D), |v i| ≤ ‖v‖ := by
@@ -598,7 +563,6 @@ private theorem radial_map : ∀ (D : ℕ) (a : Eucl D), (∀ i, 1 / 4 < a i ∧
           rw [Real.dist_eq, sq_abs]
           nlinarith [mul_nonneg h1 h2]
       _ = D := by simp
-  
   obtain ⟨f, hf⟩ : ∃ f : Eucl D → Fin D → ℝ,
       ∀ v i, f v i = max (v i / (1 - a i)) (-v i / a i) := ⟨_, fun _ _ => rfl⟩
   obtain ⟨N, hN⟩ : ∃ N : Eucl D → ℝ, ∀ v, N v = J.sup' hJ (f v) := ⟨_, fun _ => rfl⟩
@@ -610,7 +574,6 @@ private theorem radial_map : ∀ (D : ℕ) (a : Eucl D), (∀ i, 1 / 4 < a i ∧
     intro v
     obtain ⟨i, hi, h⟩ := Finset.exists_mem_eq_sup' hJ (f v)
     exact ⟨i, hi, (hN v).trans h⟩
-  
   have hfLip : ∀ v w : Eucl D, ∀ i, f w i ≤ f v i + 4 * ‖w - v‖ := by
     intro v w i
     have hwv : |w i - v i| ≤ ‖w - v‖ := hcoord (w - v) i
@@ -638,8 +601,6 @@ private theorem radial_map : ∀ (D : ℕ) (a : Eucl D), (∀ i, 1 / 4 < a i ∧
       rw [norm_sub_rev] at h
       linarith
     · linarith [hNle v w]
-  
-  
   have key : ∀ (ν μ ρ ε : ℝ) (V W : Eucl D), 0 < ν → ‖W‖ = ρ → |μ - ν| ≤ 4 * ρ →
       ν⁻¹ * ‖V‖ ≤ Real.sqrt D → ρ < ν / 8 → ρ < ε * ν ^ 2 / (8 * (1 + 4 * Real.sqrt D)) →
       ‖μ⁻¹ • W + (μ⁻¹ - ν⁻¹) • V‖ ≤ ((1 + 4 * Real.sqrt D) * ν⁻¹ + ε) * ρ := by
@@ -654,7 +615,6 @@ private theorem radial_map : ∀ (D : ℕ) (a : Eucl D), (∀ i, 1 / 4 < a i ∧
     have huμ : μ⁻¹ * μ = 1 := inv_mul_cancel₀ hμ0.ne'
     generalize ν⁻¹ = t at ht htν hV ⊢
     generalize μ⁻¹ = u at hu huμ ⊢
-    
     have hut : u - t = u * t * (ν - μ) := by linear_combination (-u) * htν + t * huμ
     have habs : |u - t| ≤ 4 * u * t * ρ := by
       rw [hut, abs_mul, abs_of_pos (mul_pos hu ht), abs_sub_comm ν μ]
@@ -667,7 +627,6 @@ private theorem radial_map : ∀ (D : ℕ) (a : Eucl D), (∀ i, 1 / 4 < a i ∧
         rw [h, htν, mul_one]
       have h3 : u * (μ * ν) < 2 * t * (μ * ν) := by rw [h1, h2]; linarith
       exact lt_of_mul_lt_mul_right h3 (mul_pos hμ0 hν).le
-    
     have hu_le : u ≤ t + 8 * t ^ 2 * ρ := by
       have h1 : u - t ≤ 4 * u * t * ρ := (le_abs_self _).trans habs
       have h2 := mul_le_mul_of_nonneg_right hu2t.le (by positivity : (0 : ℝ) ≤ 4 * t * ρ)
@@ -680,7 +639,6 @@ private theorem radial_map : ∀ (D : ℕ) (a : Eucl D), (∀ i, 1 / 4 < a i ∧
         _ ≤ t ^ 2 * (ε * ν ^ 2) := mul_le_mul_of_nonneg_left h1.le (by positivity)
         _ = ε * (t * ν) ^ 2 := by ring
         _ = ε := by rw [htν, one_pow, mul_one]
-    
     calc ‖u • W + (u - t) • V‖ ≤ ‖u • W‖ + ‖(u - t) • V‖ := norm_add_le _ _
       _ = u * ρ + |u - t| * ‖V‖ := by
           rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs, abs_of_pos hu, hW]
@@ -698,7 +656,6 @@ private theorem radial_map : ∀ (D : ℕ) (a : Eucl D), (∀ i, 1 / 4 < a i ∧
       _ ≤ ((1 + 4 * Real.sqrt D) * t + ε) * ρ := by
           refine mul_le_mul_of_nonneg_right ?_ hρ0
           linarith
-  
   obtain ⟨g, hg⟩ : ∃ g : Eucl D → Eucl D, ∀ y, g y = c + (N (y - c))⁻¹ • (y - c) :=
     ⟨_, fun _ => rfl⟩
   have hgi : ∀ y i, g y i = c i + (N (y - c))⁻¹ * (y i - c i) := by
@@ -706,7 +663,6 @@ private theorem radial_map : ∀ (D : ℕ) (a : Eucl D), (∀ i, 1 / 4 < a i ∧
     rw [hg]
     rfl
   refine ⟨g, fun x hx hxJ hxc => ?_⟩
-  
   have hxc_i : ∀ i, (x - c) i = x i - c i := fun i => rfl
   have hν : 0 < N (x - c) := by
     by_contra hle
@@ -719,7 +675,6 @@ private theorem radial_map : ∀ (D : ℕ) (a : Eucl D), (∀ i, 1 / 4 < a i ∧
         hxc_i] at h
       linarith [h.1, h.2]
     · exact hxJ i hi
-  
   have hgx_cube : ∀ i, 0 ≤ g x i ∧ g x i ≤ 1 := by
     intro i
     rw [hgi]
@@ -735,7 +690,6 @@ private theorem radial_map : ∀ (D : ℕ) (a : Eucl D), (∀ i, 1 / 4 < a i ∧
       constructor <;> linarith [hcJ i hi]
     · rw [← hxJ i hi, sub_self, mul_zero, add_zero]
       exact hx i
-  
   have hc_cube : ∀ i, 0 ≤ c i ∧ c i ≤ 1 := by
     intro i
     by_cases hi : i ∈ J
@@ -783,7 +737,6 @@ private theorem radial_map : ∀ (D : ℕ) (a : Eucl D), (∀ i, 1 / 4 < a i ∧
     exact key (N (x - c)) (N (x' - c)) (dist x' x) ε (x - c) ((x' - c) - (x - c)) hν hwv hμν hR5
       (hx'.trans_le (min_le_left _ _)) (hx'.trans_le (min_le_right _ _))
 
- 
 private theorem pointwise_lipschitz :
     ∀ m ℓ : ℕ, 1 ≤ ℓ → ∃ c₁ : ℝ, 0 ≤ c₁ ∧ ∀ a : Eucl (m + 1 + ℓ), (∀ i, 1 / 4 < a i ∧ a i < 3 / 4) →
       ∀ La : Set (Eucl (m + 1 + ℓ)),
@@ -800,7 +753,6 @@ private theorem pointwise_lipschitz :
           ∃ δ : ℝ, 0 < δ ∧ ∀ x' : Eucl (m + 1 + ℓ), (∀ i, 0 ≤ x' i ∧ x' i ≤ 1) → x' ∉ La →
             dist x' x < δ → dist (ψ₀ x') (ψ₀ x) ≤ (c₁ / infDist x La + ε) * dist x' x := by
   intro m ℓ hℓ
-  
   obtain ⟨r, hr⟩ : ∃ r : ℝ, Real.sqrt ((m + 1 + ℓ : ℕ) : ℝ) = r := ⟨_, rfl⟩
   have hr1 : 1 ≤ r := by
     rw [← hr, Real.one_le_sqrt]
@@ -811,16 +763,11 @@ private theorem pointwise_lipschitz :
   have hβq : 1 + 4 * r ≤ 4 * r * (1 + 4 * r) := by nlinarith
   refine ⟨(1 + 4 * r) * r * (4 * r * (1 + 4 * r)) ^ (m + 1 + ℓ - (m + 2)), by positivity, ?_⟩
   intro a ha La hLa ψ₀ hS1 hS2
-  
-  
   obtain ⟨hLac, hcLa, hcone⟩ := skeleton_facts m ℓ a ha La hLa
   have hLane : La.Nonempty :=
     ⟨a, hcLa Finset.univ a (by rw [Finset.card_univ, Fintype.card_fin]; omega) fun i _ => rfl⟩
   have hdpos : ∀ z, z ∉ La → 0 < infDist z La := fun z hz =>
     (hLac.notMem_iff_infDist_pos hLane).1 hz
-  
-  
-  
   have setup : ∀ (J : Finset (Fin (m + 1 + ℓ))) (c : Eucl (m + 1 + ℓ)), m + 2 ≤ J.card →
       (∀ i ∈ J, c i = a i) → (∀ i ∉ J, c i = 0 ∨ c i = 1) →
       ∃ g : Eucl (m + 1 + ℓ) → Eucl (m + 1 + ℓ),
@@ -846,8 +793,6 @@ private theorem pointwise_lipschitz :
       rw [hr] at hsr hlip
       exact ⟨s, hs, hscale,
         (mul_le_mul_of_nonneg_left (infDist_le_dist_of_mem hc) hs.le).trans hsr, hlip⟩
-  
-  
   have key : ∀ j : ℕ, m + 2 ≤ j → ∀ (J : Finset (Fin (m + 1 + ℓ))) (c : Eucl (m + 1 + ℓ)),
       J.card = j → (∀ i ∈ J, c i = a i) → (∀ i ∉ J, c i = 0 ∨ c i = 1) →
       ∀ x : Eucl (m + 1 + ℓ), (∀ i, 0 ≤ x i ∧ x i ≤ 1) → (∀ i ∉ J, x i = c i) → x ∉ La →
@@ -859,8 +804,6 @@ private theorem pointwise_lipschitz :
     intro j hj
     induction j, hj using Nat.le_induction with
     | base =>
-      
-      
       intro J c hJc hcJ hcJc x hxC hxF hxLa ε hε
       obtain ⟨g, hgA, hgx⟩ := setup J c hJc.ge hcJ hcJc
       have hψg : ∀ z : Eucl (m + 1 + ℓ), (∀ i, 0 ≤ z i ∧ z i ≤ 1) → (∀ i ∉ J, z i = c i) →
@@ -892,8 +835,6 @@ private theorem pointwise_lipschitz :
       obtain ⟨hyC, hyF, -, hyLa, hψy⟩ := hgA x hxC hxF hxLa
       have hdx := hdpos x hxLa
       have hdy := hdpos (g x) hyLa
-      
-      
       have hψB : ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧ ∀ y' ∈ {y' : Eucl (m + 1 + ℓ) |
           (∀ i, 0 ≤ y' i ∧ y' i ≤ 1) ∧ (∀ i ∉ J, y' i = c i) ∧ (∃ i ∈ J, y' i = 0 ∨ y' i = 1) ∧
             y' ∉ La}, dist y' (g x) < δ → dist (ψ₀ y') (ψ₀ (g x)) ≤
@@ -947,7 +888,6 @@ private theorem pointwise_lipschitz :
           refine ⟨δ, hδ, fun y' hy' hy'y => ?_⟩
           obtain ⟨⟨hy'C, hy'F, -, hy'i⟩, -, -, -, hy'La⟩ := hy'
           exact hδlip y' hy'C (hF' y' hy'F hy'i) hy'La hy'y
-      
       have hcomp := lipschitzAt_comp (Eucl (m + 1 + ℓ)) (Eucl (m + 1 + ℓ))
         (Eucl (m + 1 + ℓ)) g ψ₀
         {x' : Eucl (m + 1 + ℓ) | (∀ i, 0 ≤ x' i ∧ x' i ≤ 1) ∧ (∀ i ∉ J, x' i = c i) ∧ x' ∉ La}
@@ -964,8 +904,6 @@ private theorem pointwise_lipschitz :
           obtain ⟨δ, hδ, h⟩ := hlip ε hε
           exact ⟨δ, hδ, fun x' hx' hx'x => h x' hx'.1 hx'.2.1 hx'x⟩)
         hψB
-      
-      
       have hsim := similarity_bound m ℓ a ha La hLa J c x (g x) s hcJ hcJc hxF
         hyC hs hscale
       have hkey : (1 + 4 * r) * s * infDist x La ≤ 4 * r * (1 + 4 * r) * infDist (g x) La := by
@@ -985,7 +923,6 @@ private theorem pointwise_lipschitz :
       rw [show j + 1 - (m + 2) = j - (m + 2) + 1 by omega, pow_succ, mul_div_assoc',
         div_le_div_iff₀ hdy hdx]
       nlinarith [mul_le_mul_of_nonneg_left hkey hQ]
-  
   intro x hxC hxLa ε hε
   obtain ⟨δ, hδ, h⟩ := key (m + 1 + ℓ) (by omega) Finset.univ a
     (by rw [Finset.card_univ, Fintype.card_fin]) (fun i _ => rfl)
@@ -994,21 +931,15 @@ private theorem pointwise_lipschitz :
   exact ⟨δ, hδ, fun x' hx'C hx'La hx'x =>
     h x' hx'C (fun i hi => absurd (Finset.mem_univ i) hi) hx'La hx'x⟩
 
- 
 theorem exists_unitCube_skeleton_retraction_lipschitz : ∀ m ℓ : ℕ, 1 ≤ ℓ → ∃ c₁ : ℝ, 0 ≤ c₁ ∧ ∀ a : Eucl (m + 1 + ℓ), (∀ i, 1 / 4 < a i ∧ a i < 3 / 4) → ∀ La : Set (Eucl (m + 1 + ℓ)), La = {y | ∃ J : Finset (Fin (m + 1 + ℓ)), J.card = m + 2 ∧ ∀ i ∈ J, ∃ k : ℤ, y i - a i = k} → ∃ ψ₀ : Eucl (m + 1 + ℓ) → Eucl (m + 1 + ℓ), (∀ x : Eucl (m + 1 + ℓ), (∀ i, 0 ≤ x i ∧ x i ≤ 1) → x ∉ La → (∀ i, 0 ≤ ψ₀ x i ∧ ψ₀ x i ≤ 1) ∧ ∃ I : Finset (Fin (m + 1 + ℓ)), I.card = ℓ ∧ ∀ i ∈ I, ψ₀ x i = 0 ∨ ψ₀ x i = 1) ∧ (∀ x x' : Eucl (m + 1 + ℓ), (∀ i, 0 ≤ x i ∧ x i ≤ 1) → x ∉ La → (∀ i, 0 ≤ x' i ∧ x' i ≤ 1) → x' ∉ La → (∀ i, ∃ k : ℤ, x' i - x i = k) → ∀ i, ψ₀ x' i - ψ₀ x i = x' i - x i) ∧ ∀ x : Eucl (m + 1 + ℓ), (∀ i, 0 ≤ x i ∧ x i ≤ 1) → x ∉ La → ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧ ∀ x' : Eucl (m + 1 + ℓ), (∀ i, 0 ≤ x' i ∧ x' i ≤ 1) → x' ∉ La → dist x' x < δ → dist (ψ₀ x') (ψ₀ x) ≤ (c₁ / infDist x La + ε) * dist x' x := by
   intro m ℓ hℓ
-  
   obtain ⟨c₁, hc₁, hlip⟩ := pointwise_lipschitz m ℓ hℓ
   refine ⟨c₁, hc₁, fun a ha La hLa => ?_⟩
-  
   obtain ⟨ψ₀, hα, hβ, hS1, hS2⟩ := cube_retraction_construction m ℓ hℓ a ha La hLa
-  
   exact ⟨ψ₀, hα, hβ, hlip a ha La hLa ψ₀ hS1 hS2⟩
 
- 
 theorem exists_periodic_skeleton_retraction_of_cube_core : ∀ (m ℓ : ℕ) (c₁ : ℝ) (a : Eucl (m + 1 + ℓ)) (La : Set (Eucl (m + 1 + ℓ))), La = {y | ∃ J : Finset (Fin (m + 1 + ℓ)), J.card = m + 2 ∧ ∀ i ∈ J, ∃ k : ℤ, y i - a i = k} → ∀ ψ₀ : Eucl (m + 1 + ℓ) → Eucl (m + 1 + ℓ), (∀ x : Eucl (m + 1 + ℓ), (∀ i, 0 ≤ x i ∧ x i ≤ 1) → x ∉ La → (∀ i, 0 ≤ ψ₀ x i ∧ ψ₀ x i ≤ 1) ∧ ∃ I : Finset (Fin (m + 1 + ℓ)), I.card = ℓ ∧ ∀ i ∈ I, ψ₀ x i = 0 ∨ ψ₀ x i = 1) → (∀ x x' : Eucl (m + 1 + ℓ), (∀ i, 0 ≤ x i ∧ x i ≤ 1) → x ∉ La → (∀ i, 0 ≤ x' i ∧ x' i ≤ 1) → x' ∉ La → (∀ i, ∃ k : ℤ, x' i - x i = k) → ∀ i, ψ₀ x' i - ψ₀ x i = x' i - x i) → (∀ x : Eucl (m + 1 + ℓ), (∀ i, 0 ≤ x i ∧ x i ≤ 1) → x ∉ La → ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧ ∀ x' : Eucl (m + 1 + ℓ), (∀ i, 0 ≤ x' i ∧ x' i ≤ 1) → x' ∉ La → dist x' x < δ → dist (ψ₀ x') (ψ₀ x) ≤ (c₁ / infDist x La + ε) * dist x' x) → ∃ ψ : Eucl (m + 1 + ℓ) → Eucl (m + 1 + ℓ), (∀ x, x ∉ La → ∃ I : Finset (Fin (m + 1 + ℓ)), I.card = ℓ ∧ ∀ i ∈ I, ∃ k : ℤ, ψ x i = k) ∧ (∀ (z : Fin (m + 1 + ℓ) → ℤ) (x : Eucl (m + 1 + ℓ)), x ∉ La → (∀ i, (z i : ℝ) ≤ x i ∧ x i ≤ z i + 1) → ∀ i, (z i : ℝ) ≤ ψ x i ∧ ψ x i ≤ z i + 1) ∧ ∀ (z : Fin (m + 1 + ℓ) → ℤ) (x : Eucl (m + 1 + ℓ)), x ∉ La → (∀ i, (z i : ℝ) ≤ x i ∧ x i ≤ z i + 1) → ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧ ∀ x' : Eucl (m + 1 + ℓ), x' ∉ La → (∀ i, (z i : ℝ) ≤ x' i ∧ x' i ≤ z i + 1) → dist x' x < δ → dist (ψ x') (ψ x) ≤ (c₁ / infDist x La + ε) * dist x' x := by
   intro m ℓ c₁ a La hLa ψ₀ hα hβ hγ
-  
   have hper : ∀ y y' : Eucl (m + 1 + ℓ), (∀ i, ∃ k : ℤ, y' i - y i = k) → y ∈ La → y' ∈ La := by
     intro y y' hyy' hy
     rw [hLa] at hy ⊢
@@ -1017,14 +948,12 @@ theorem exists_periodic_skeleton_retraction_of_cube_core : ∀ (m ℓ : ℕ) (c�
     obtain ⟨k, hk⟩ := hJk i hi
     obtain ⟨k', hk'⟩ := hyy' i
     exact ⟨k + k', by push_cast; linarith⟩
-  
   let zv : (Fin (m + 1 + ℓ) → ℤ) → Eucl (m + 1 + ℓ) := fun z => WithLp.toLp 2 (fun i => (z i : ℝ))
   have zv_apply : ∀ z i, zv z i = (z i : ℝ) := fun z i => rfl
   have hsub_notin : ∀ (z : Fin (m + 1 + ℓ) → ℤ) (x : Eucl (m + 1 + ℓ)), x ∉ La → x - zv z ∉ La := by
     intro z x hx hxz
     refine hx (hper (x - zv z) x (fun i => ⟨z i, ?_⟩) hxz)
     simp [PiLp.sub_apply, zv_apply]
-  
   have hdist : ∀ (z : Fin (m + 1 + ℓ) → ℤ) (x : Eucl (m + 1 + ℓ)),
       infDist (x - zv z) La = infDist x La := by
     intro z x
@@ -1041,7 +970,6 @@ theorem exists_periodic_skeleton_retraction_of_cube_core : ∀ (m ℓ : ℕ) (c�
     have := Metric.infDist_image (x := x) (t := La) (IsometryEquiv.subRight (zv z)).isometry
     rw [himg] at this
     simpa using this
-  
   let fl : Eucl (m + 1 + ℓ) → (Fin (m + 1 + ℓ) → ℤ) := fun x i => ⌊x i⌋
   let ψ : Eucl (m + 1 + ℓ) → Eucl (m + 1 + ℓ) := fun x => zv (fl x) + ψ₀ (x - zv (fl x))
   have hflC : ∀ x : Eucl (m + 1 + ℓ), ∀ i, 0 ≤ (x - zv (fl x)) i ∧ (x - zv (fl x)) i ≤ 1 := by
@@ -1055,7 +983,6 @@ theorem exists_periodic_skeleton_retraction_of_cube_core : ∀ (m ℓ : ℕ) (c�
     intro z x hx i
     simp only [PiLp.sub_apply, zv_apply]
     constructor <;> linarith [(hx i).1, (hx i).2]
-  
   have hkey : ∀ (z : Fin (m + 1 + ℓ) → ℤ) (x : Eucl (m + 1 + ℓ)), x ∉ La →
       (∀ i, (z i : ℝ) ≤ x i ∧ x i ≤ z i + 1) → ∀ i, ψ x i = z i + ψ₀ (x - zv z) i := by
     intro z x hx hxz i
@@ -1089,11 +1016,8 @@ theorem exists_periodic_skeleton_retraction_of_cube_core : ∀ (m ℓ : ℕ) (c�
     rw [dist_eq_norm, hψ, ← dist_eq_norm]
     exact h1
 
- 
 theorem lipschitzOnWith_of_cube_pointwise_lipschitz : ∀ (N : ℕ) (c₁ : ℝ), 0 ≤ c₁ → ∃ c : ℝ≥0, ∀ (L : Set (Eucl N)) (ψ : Eucl N → Eucl N), (∀ (z : Fin N → ℤ) (x : Eucl N), x ∉ L → (∀ i, (z i : ℝ) ≤ x i ∧ x i ≤ z i + 1) → ∀ i, (z i : ℝ) ≤ ψ x i ∧ ψ x i ≤ z i + 1) → (∀ (z : Fin N → ℤ) (x : Eucl N), x ∉ L → (∀ i, (z i : ℝ) ≤ x i ∧ x i ≤ z i + 1) → ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧ ∀ x' : Eucl N, x' ∉ L → (∀ i, (z i : ℝ) ≤ x' i ∧ x' i ≤ z i + 1) → dist x' x < δ → dist (ψ x') (ψ x) ≤ (c₁ / infDist x L + ε) * dist x' x) → ∀ σ : ℝ, 0 < σ → σ ≤ 1 / 4 → LipschitzOnWith (c / Real.toNNReal σ) ψ {x | σ ≤ infDist x L} := by
   intro N c₁ hc₁
-  
-  
   have cube_ray : ∀ p v : Eucl N, ∃ z : Fin N → ℤ, ∃ τ : ℝ, 0 < τ ∧ ∀ t : ℝ, 0 ≤ t → t < τ →
       ∀ i, (z i : ℝ) ≤ p i + t * v i ∧ p i + t * v i ≤ z i + 1 := by
     intro p v
@@ -1126,15 +1050,12 @@ theorem lipschitzOnWith_of_cube_pointwise_lipschitz : ∀ (N : ℕ) (c₁ : ℝ)
         exact ⟨ht.le, by linarith [Int.le_ceil (p i)]⟩
     obtain ⟨τ, hτ, hsub⟩ := mem_nhdsGE_iff_exists_Ico_subset.1 (Filter.eventually_all.2 hev)
     exact ⟨z, τ, hτ, fun t ht htτ => hsub ⟨ht, htτ⟩⟩
-  
   have hsqrt : 0 ≤ Real.sqrt N := Real.sqrt_nonneg _
   refine ⟨.mk (max (2 * c₁) (1 / 4 + 4 * Real.sqrt N)) (le_max_of_le_left (by linarith)), ?_⟩
   intro L ψ H1 H2 σ hσ hσ4
-  
   have notL : ∀ w : Eucl N, 0 < infDist w L → w ∉ L := fun w hw hwL => by
     rw [infDist_zero_of_mem hwL] at hw
     exact lt_irrefl 0 hw
-  
   have displacement : ∀ y : Eucl N, y ∉ L → dist (ψ y) y ≤ Real.sqrt N := by
     intro y hy
     have hy' : ∀ i, ((fun i => ⌊y i⌋ : Fin N → ℤ) i : ℝ) ≤ y i ∧
@@ -1154,9 +1075,6 @@ theorem lipschitzOnWith_of_cube_pointwise_lipschitz : ∀ (N : ℕ) (c₁ : ℝ)
     calc ∑ i, dist (ψ y i) (y i) ^ 2 ≤ ∑ _i : Fin N, (1 : ℝ) :=
           Finset.sum_le_sum fun i _ => hle i
       _ = N := by simp
-  
-  
-  
   have segment_slope : ∀ (K : ℝ) (x v : Eucl N),
       (∀ s ∈ Icc (0 : ℝ) 1, x + s • v ∉ L ∧ c₁ / infDist (x + s • v) L ≤ K) →
       ∀ s ∈ Icc (0 : ℝ) 1, ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧ ∀ s' ∈ Icc (0 : ℝ) 1,
@@ -1192,7 +1110,6 @@ theorem lipschitzOnWith_of_cube_pointwise_lipschitz : ∀ (N : ℕ) (c₁ : ℝ)
     have hqL : x + s' • v ∉ L := (hseg s' hs').1
     have hdist : dist (x + s' • v) (x + s • v) = |s' - s| * ‖v‖ := by
       rw [hq, dist_eq_norm, add_sub_cancel_left, norm_smul, Real.norm_eq_abs]
-    
     have key : ∀ (z : Fin N → ℤ) (δ' : ℝ), (∀ x' : Eucl N, x' ∉ L →
         (∀ i, (z i : ℝ) ≤ x' i ∧ x' i ≤ z i + 1) → dist x' (x + s • v) < δ' →
         dist (ψ x') (ψ (x + s • v)) ≤
@@ -1227,8 +1144,6 @@ theorem lipschitzOnWith_of_cube_pointwise_lipschitz : ∀ (N : ℕ) (c₁ : ℝ)
         ring
       rw [hcoord]
       exact h
-  
-  
   apply LipschitzOnWith.of_dist_le_mul
   intro x hx x' hx'
   have hx0 : σ ≤ infDist x L := hx
@@ -1258,8 +1173,6 @@ theorem lipschitzOnWith_of_cube_pointwise_lipschitz : ∀ (N : ℕ) (c₁ : ℝ)
     nlinarith
   · set v := x' - x with hv
     have hnv : ‖v‖ = dist x x' := by rw [hv, ← dist_eq_norm, dist_comm]
-    
-    
     have hseg : ∀ s ∈ Icc (0 : ℝ) 1,
         x + s • v ∉ L ∧ c₁ / infDist (x + s • v) L ≤ 2 * c₁ / σ := by
       intro s hs
@@ -1275,8 +1188,6 @@ theorem lipschitzOnWith_of_cube_pointwise_lipschitz : ∀ (N : ℕ) (c₁ : ℝ)
       calc c₁ / infDist (x + s • v) L ≤ c₁ / (σ / 2) :=
             div_le_div_of_nonneg_left hc₁ (by positivity) hlow.le
         _ = 2 * c₁ / σ := by field_simp
-    
-    
     have segment_estimate : ∀ (N : ℕ) (γ : ℝ → Eucl N) (K : ℝ),
         (∀ s ∈ Icc (0 : ℝ) 1, ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧ ∀ s' ∈ Icc (0 : ℝ) 1,
           |s' - s| < δ → ‖γ s' - γ s‖ ≤ (K + ε) * |s' - s|) → ‖γ 1 - γ 0‖ ≤ K := by
@@ -1334,10 +1245,8 @@ theorem lipschitzOnWith_of_cube_pointwise_lipschitz : ∀ (N : ℕ) (c₁ : ℝ)
     calc ‖ψ x' - ψ x‖ ≤ 2 * c₁ / σ * dist x x' := hd
       _ ≤ c / σ * dist x x' := by gcongr
 
- 
 theorem mem_unit_lattice_skeleton_of_int_coords : ∀ (m ℓ : ℕ) (x : Eucl (m + 1 + ℓ)), (∃ I : Finset (Fin (m + 1 + ℓ)), I.card = ℓ ∧ ∀ i ∈ I, ∃ k : ℤ, x i = k) → x ∈ ⋃ F : LatticeFaceIndex (m + 1) (m + 1 + ℓ), latticeFace 1 F := by
   rintro m ℓ x ⟨I, hIcard, hI⟩
-  
   have hc : Iᶜ.card = m + 1 := by
     rw [Finset.card_compl, Fintype.card_fin, hIcard, Nat.add_sub_cancel]
   refine mem_iUnion.2 ⟨(fun i => ⌊x i⌋, Iᶜ.orderEmbOfFin hc), fun i => ⟨fun _ => ?_, fun hi => ?_⟩⟩
@@ -1349,14 +1258,11 @@ theorem mem_unit_lattice_skeleton_of_int_coords : ∀ (m ℓ : ℕ) (x : Eucl (m
     obtain ⟨k, hk⟩ := hI i hiI
     simp only [one_mul, hk, Int.floor_intCast]
 
- 
 theorem exists_skeleton_deformation_retraction : ∀ m ℓ : ℕ, 1 ≤ ℓ → ∃ c : ℝ≥0, ∀ a : Eucl (m + 1 + ℓ), ∑ i, (a i - 1 / 2) ^ 2 < 1 / 16 → ∀ La : Set (Eucl (m + 1 + ℓ)), La = {y | ∃ J : Finset (Fin (m + 1 + ℓ)), J.card = m + 2 ∧ ∀ i ∈ J, ∃ k : ℤ, y i - a i = k} → ∃ ψ : Eucl (m + 1 + ℓ) → Eucl (m + 1 + ℓ), (∀ x, x ∉ La → ψ x ∈ ⋃ F : LatticeFaceIndex (m + 1) (m + 1 + ℓ), latticeFace 1 F) ∧ (∀ (z : Fin (m + 1 + ℓ) → ℤ) (x : Eucl (m + 1 + ℓ)), x ∉ La → (∀ i, (z i : ℝ) ≤ x i ∧ x i ≤ z i + 1) → ∀ i, (z i : ℝ) ≤ ψ x i ∧ ψ x i ≤ z i + 1) ∧ ∀ σ : ℝ, 0 < σ → σ ≤ 1 / 4 → LipschitzOnWith (c / Real.toNNReal σ) ψ {x | σ ≤ infDist x La} := by
   intro m ℓ hℓ
-  
   obtain ⟨c₁, hc₁, hcore⟩ := exists_unitCube_skeleton_retraction_lipschitz m ℓ hℓ
   obtain ⟨c, hc⟩ := lipschitzOnWith_of_cube_pointwise_lipschitz (m + 1 + ℓ) c₁ hc₁
   refine ⟨c, fun a ha La hLa => ?_⟩
-  
   have ha' : ∀ i, 1 / 4 < a i ∧ a i < 3 / 4 := by
     intro i
     have hi : (a i - 1 / 2) ^ 2 < (1 / 4) ^ 2 :=
@@ -1366,28 +1272,22 @@ theorem exists_skeleton_deformation_retraction : ∀ m ℓ : ℕ, 1 ≤ ℓ → 
         _ = (1 / 4) ^ 2 := by norm_num
     obtain ⟨h1, h2⟩ := abs_lt_of_sq_lt_sq' hi (by norm_num)
     constructor <;> linarith
-  
   obtain ⟨ψ₀, hα, hβ, hγ⟩ := hcore a ha' La hLa
   obtain ⟨ψ, hskel, hcube, hloc⟩ :=
     exists_periodic_skeleton_retraction_of_cube_core m ℓ c₁ a La hLa ψ₀ hα hβ hγ
-  
-  
   exact ⟨ψ, fun x hx => mem_unit_lattice_skeleton_of_int_coords m ℓ (ψ x) (hskel x hx),
     hcube, hc La ψ hcube hloc⟩
 
- 
 private theorem tube_cover :
     ∀ (d k : ℕ), k ≤ d → ∀ (a : Eucl d) (La : Set (Eucl d)), La = {y | ∃ J : Finset (Fin d), J.card = k ∧ ∀ i ∈ J, ∃ n : ℤ, y i - a i = n} → ∀ (σ : ℝ) (x : Eucl d), infDist x La < σ → ∃ J : Finset (Fin d), J.card = k ∧ ∃ z : J → ℤ, ∑ i : J, (x i - a i - z i) ^ 2 < σ ^ 2 := by
   classical
   intro d k hkd a La hLa σ x hx
   subst hLa
-  
   have hne : {y : Eucl d | ∃ J : Finset (Fin d), J.card = k ∧
       ∀ i ∈ J, ∃ n : ℤ, y i - a i = n}.Nonempty := by
     obtain ⟨J₀, -, hJ₀⟩ :=
       Finset.exists_subset_card_eq (s := (Finset.univ : Finset (Fin d))) (by simpa using hkd)
     exact ⟨a, J₀, hJ₀, fun i _ => ⟨0, by simp⟩⟩
-  
   obtain ⟨y, ⟨J, hJ, hy⟩, hxy⟩ := (infDist_lt_iff hne).1 hx
   choose n hn using hy
   refine ⟨J, hJ, fun i => n i.1 i.2, ?_⟩
@@ -1403,17 +1303,13 @@ private theorem tube_cover :
         simp [Real.dist_eq, sq_abs]
     _ < σ ^ 2 := by gcongr
 
- 
- 
 private theorem lattice_tubes_disjoint :
     ∀ (ι : Type) [Fintype ι] (g₀ b b' : EuclideanSpace ℝ ι) (σ σ' : ℝ), dist b g₀ < 1 / 4 → dist b' g₀ < 1 / 4 → 0 < σ → σ < 1 / 4 → 0 < σ' → σ' < 1 / 4 → Disjoint (closedBall b σ) (closedBall b' σ') → Disjoint {y : EuclideanSpace ℝ ι | ∃ z : ι → ℤ, ∑ i, (y i - b i - z i) ^ 2 < σ ^ 2} {y : EuclideanSpace ℝ ι | ∃ z : ι → ℤ, ∑ i, (y i - b' i - z i) ^ 2 < σ' ^ 2} := by
   intro ι _ g₀ b b' σ σ' hb hb' hσ hσ4 hσ' hσ'4 hbb'
   rw [Set.disjoint_left]
   rintro y ⟨z, hz⟩ ⟨z', hz'⟩
-  
   obtain ⟨w, hw⟩ : ∃ w : (ι → ℤ) → EuclideanSpace ℝ ι, ∀ z i, w z i = y i - z i :=
     ⟨fun z => WithLp.toLp 2 fun i => y i - z i, fun _ _ => rfl⟩
-  
   have hdist : ∀ (c : EuclideanSpace ℝ ι) (z : ι → ℤ) (τ : ℝ), 0 < τ →
       ∑ i, (y i - c i - z i) ^ 2 < τ ^ 2 → dist (w z) c < τ := by
     intro c z τ hτ h
@@ -1449,8 +1345,6 @@ private theorem lattice_tubes_disjoint :
         _ = 1 := by norm_num
     linarith
 
- 
- 
 theorem volume_bad_periodic_tube_centers_le :
     ∀ (ι : Type) [Fintype ι] (X : Type) [MeasurableSpace X] (μ : Measure X), IsFiniteMeasure μ →
       ∀ p : X → EuclideanSpace ℝ ι, Measurable p → ∀ (g₀ : EuclideanSpace ℝ ι) (β : ℝ), 0 < β →
@@ -1462,7 +1356,6 @@ theorem volume_bad_periodic_tube_centers_le :
   set Bad := {g : EuclideanSpace ℝ ι | dist g g₀ < 1 / 4 ∧ ∃ σ : ℝ, 0 < σ ∧ σ < 1 / 4 ∧
     ENNReal.ofReal (β * σ ^ Fintype.card ι) * μ univ <
       μ {x | ∃ z : ι → ℤ, ∑ i, (p x i - g i - z i) ^ 2 < σ ^ 2}}
-  
   have hmeas : ∀ (g : EuclideanSpace ℝ ι) (σ : ℝ),
       MeasurableSet {x | ∃ z : ι → ℤ, ∑ i, (p x i - g i - z i) ^ 2 < σ ^ 2} := by
     intro g σ
@@ -1473,7 +1366,6 @@ theorem volume_bad_periodic_tube_centers_le :
         (((PiLp.continuous_apply 2 _ i).sub continuous_const).sub continuous_const).pow 2)
         continuous_const
     exact hp hopen.measurableSet
-  
   rcases eq_or_ne (μ univ) 0 with h0 | h0
   · have hempty : Bad = ∅ := by
       refine eq_empty_iff_forall_notMem.2 fun g hg => ?_
@@ -1482,7 +1374,6 @@ theorem volume_bad_periodic_tube_centers_le :
       exact hlt.ne' (measure_mono_null (subset_univ _) h0)
     rw [hempty, measure_empty]
     exact zero_le
-  
   have hex : ∀ b : EuclideanSpace ℝ ι, ∃ σ : ℝ, b ∈ Bad → 0 < σ ∧ σ < 1 / 4 ∧
       ENNReal.ofReal (β * σ ^ Fintype.card ι) * μ univ <
         μ {x | ∃ z : ι → ℤ, ∑ i, (p x i - b i - z i) ^ 2 < σ ^ 2} := by
@@ -1499,7 +1390,6 @@ theorem volume_bad_periodic_tube_centers_le :
           u.Countable ∧ ∑' b : u, ENNReal.ofReal (r b ^ Fintype.card ι) ≤ ENNReal.ofReal M) →
         volume S ≤ ENNReal.ofReal (10 ^ Fintype.card ι * M) := by
     intro ι _ S r R M hr hpack
-  
     obtain ⟨u, huS, hdisj, hcov⟩ :=
       Vitali.exists_disjoint_subfamily_covering_enlargement_closedBall S (fun b => b) r R
         (fun a ha => (hr a ha).2) 5 (by norm_num)
@@ -1508,7 +1398,6 @@ theorem volume_bad_periodic_tube_centers_le :
       intro a ha
       obtain ⟨b, hb, hsub⟩ := hcov a ha
       exact mem_biUnion hb (hsub (mem_closedBall_self (hr a ha).1.le))
-  
     have hball : ∀ b ∈ u, volume (closedBall b (5 * r b)) ≤
         ENNReal.ofReal (10 ^ Fintype.card ι) * ENNReal.ofReal (r b ^ Fintype.card ι) := by
       intro b hb
@@ -1541,7 +1430,6 @@ theorem volume_bad_periodic_tube_centers_le :
   have key := vitali_volume_bound ι Bad r (1 / 4) (1 / β)
     (fun b hb => ⟨(hr b hb).1, (hr b hb).2.1.le⟩) ?_
   · rwa [mul_one_div] at key
-  
   intro u hu hdisj
   set A : u → Set X := fun b =>
     {x | ∃ z : ι → ℤ, ∑ i, (p x i - (b : EuclideanSpace ℝ ι) i - z i) ^ 2 < r b ^ 2}
@@ -1552,13 +1440,11 @@ theorem volume_bad_periodic_tube_centers_le :
       (hr b (hu b.2)).1 (hr b (hu b.2)).2.1 (hr b' (hu b'.2)).1 (hr b' (hu b'.2)).2.1
       (hdisj b.2 b'.2 (Subtype.coe_injective.ne hne))).preimage p
   have hApos : ∀ b : u, 0 < μ (A b) := fun b => zero_le.trans_lt (hr b (hu b.2)).2.2
-  
   have hcount : u.Countable := by
     have h : (univ : Set u).Countable :=
       (Measure.countable_meas_pos_of_disjoint_iUnion hAm hAd).mono fun b _ => hApos b
     exact countable_coe_iff.1 (countable_univ_iff.1 h)
   refine ⟨hcount, ?_⟩
-  
   have hsum : (∑' b : u, ENNReal.ofReal (β * r b ^ Fintype.card ι)) * μ univ ≤ 1 * μ univ := by
     rw [← ENNReal.tsum_mul_right, one_mul]
     calc ∑' b : u, ENNReal.ofReal (β * r b ^ Fintype.card ι) * μ univ
@@ -1570,34 +1456,27 @@ theorem volume_bad_periodic_tube_centers_le :
   rw [one_div, ENNReal.ofReal_inv_of_pos hβ, ENNReal.le_inv_iff_mul_le, mul_comm]
   exact h1
 
- 
 theorem volume_unitCube_proj_preimage_le :
     ∀ (ι : Type) [Fintype ι] (J : Finset ι) (B : Set (EuclideanSpace ℝ J)),
       volume {a : EuclideanSpace ℝ ι | (∀ i, 0 ≤ a i ∧ a i ≤ 1) ∧
         WithLp.toLp 2 (fun i : J => a i) ∈ B} ≤ volume B := by
   intro ι _ J B
   classical
-  
-  
-  
   let e := (MeasurableEquiv.toLp 2 (ι → ℝ)).symm.trans
     (MeasurableEquiv.piEquivPiSubtypeProd (fun _ : ι => ℝ) (· ∈ J))
   have he : MeasurePreserving e := by
     convert (EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp ι).trans
       (volume_preserving_piEquivPiSubtypeProd (fun _ : ι => ℝ) (· ∈ J))
-  
   let B' : Set (J → ℝ) := MeasurableEquiv.toLp 2 (J → ℝ) ⁻¹' B
   let C : Set ({i // i ∉ J} → ℝ) := univ.pi fun _ => Icc 0 1
   have hsub : {a : EuclideanSpace ℝ ι | (∀ i, 0 ≤ a i ∧ a i ≤ 1) ∧
       WithLp.toLp 2 (fun i : J => a i) ∈ B} ⊆ e ⁻¹' (B' ×ˢ C) :=
     fun a ha => ⟨ha.2, fun i _ => ha.1 i⟩
-  
   have hB' : volume B' = volume B :=
     (EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp J).symm.measure_preimage_equiv B
   have hC : volume C = 1 := by
     simp only [C, volume_pi_pi, Real.volume_Icc, sub_zero, ENNReal.ofReal_one,
       Finset.prod_const_one]
-  
   calc volume {a : EuclideanSpace ℝ ι | (∀ i, 0 ≤ a i ∧ a i ≤ 1) ∧
         WithLp.toLp 2 (fun i : J => a i) ∈ B}
       ≤ volume (e ⁻¹' (B' ×ˢ C)) := measure_mono hsub
@@ -1605,11 +1484,9 @@ theorem volume_unitCube_proj_preimage_le :
       rw [he.measure_preimage_equiv, Measure.volume_eq_prod, Measure.prod_prod]
     _ = volume B := by rw [hB', hC, mul_one]
 
- 
 theorem isClosed_lattice_skeleton :
     ∀ (n N : ℕ) (ρ : ℝ), 0 < ρ → IsClosed (⋃ F : LatticeFaceIndex n N, latticeFace ρ F) := by
   intro n N ρ hρ
-  
   have hclosed : ∀ F : LatticeFaceIndex n N, IsClosed (latticeFace ρ F) := by
     intro F
     rw [latticeFace, ofPred_forall]
@@ -1619,7 +1496,6 @@ theorem isClosed_lattice_skeleton :
     · simpa [hi, ofPred_and] using
         (isClosed_le continuous_const hc).inter (isClosed_le hc continuous_const)
     · simpa [hi] using isClosed_eq hc continuous_const
-  
   refine LocallyFinite.isClosed_iUnion (fun x => ?_) hclosed
   refine ⟨ball x ρ, ball_mem_nhds x hρ, ?_⟩
   let T : Fin N → Set ℤ := fun i => ((↑) : ℤ → ℝ) ⁻¹' Ioo (x i / ρ - 2) (x i / ρ + 2)
@@ -1629,14 +1505,12 @@ theorem isClosed_lattice_skeleton :
   refine ((Finite.pi hT).prod (toFinite (univ : Set (IncreasingMultiIndex n N)))).subset ?_
   rintro ⟨z, α⟩ ⟨y, hyF, hyB⟩
   refine ⟨fun i _ => ?_, mem_univ _⟩
-  
   have hy : ρ * (z i : ℝ) ≤ y i ∧ y i ≤ ρ * (z i : ℝ) + ρ := by
     by_cases hi : i ∈ range α
     · have h : ρ * (z i : ℝ) ≤ y i ∧ y i ≤ ρ * ((z i : ℝ) + 1) := (hyF i).1 hi
       exact ⟨h.1, by linarith [h.2]⟩
     · have h : y i = ρ * (z i : ℝ) := (hyF i).2 hi
       exact ⟨h.ge, by linarith⟩
-  
   have hxy : |y i - x i| < ρ := by
     have h1 : dist y x < ρ := hyB
     have h2 : dist (y i) (x i) ≤ dist y x := PiLp.dist_apply_le y x i
@@ -1650,18 +1524,15 @@ theorem isClosed_lattice_skeleton :
   · rw [← sub_lt_iff_lt_add, lt_div_iff₀ hρ]
     linarith [hy.1]
 
- 
 theorem exists_good_slice_radius_of_lintegral_le :
     ∀ (a b : ℝ) (g : ℝ → ℝ≥0∞) (K : ℝ≥0∞) (N : Set ℝ), a < b → Measurable g → ∫⁻ t in Ioo a b, g t ≤ K → volume N = 0 → ∃ t ∈ Ioo a b, t ∉ N ∧ g t ≤ 2 * K / ENNReal.ofReal (b - a) := by
   intro a b g K N hab hg hK hN
-  
   set ℓ : ℝ≥0∞ := ENNReal.ofReal (b - a)
   have hℓ0 : ℓ ≠ 0 := (ENNReal.ofReal_pos.2 (sub_pos.2 hab)).ne'
   have hℓtop : ℓ ≠ ∞ := ENNReal.ofReal_ne_top
   have hvol : volume (Ioo a b) = ℓ := Real.volume_Ioo
   set s : ℝ≥0∞ := 2 * K / ℓ with hsdef
   set B : Set ℝ := Ioo a b ∩ {t | s < g t} with hBdef
-  
   have hB : volume B < ℓ := by
     rcases eq_or_ne K ∞ with hKtop | hKtop
     · have hs : s = ∞ := by
@@ -1696,7 +1567,6 @@ theorem exists_good_slice_radius_of_lintegral_le :
         calc s * ℓ ≤ s * volume.restrict (Ioo a b) {t | s ≤ g t} := by gcongr
           _ ≤ K := hmarkov
       exact nonpos_iff_eq_zero.1 ((ENNReal.add_le_add_iff_left hKtop).1 h2K)
-  
   have hsub : ¬ Ioo a b ⊆ B ∪ N := by
     intro h
     refine (lt_irrefl ℓ) (lt_of_le_of_lt ?_ hB)
@@ -1704,19 +1574,14 @@ theorem exists_good_slice_radius_of_lintegral_le :
       _ ≤ volume (B ∪ N) := measure_mono h
       _ ≤ volume B + volume N := measure_union_le _ _
       _ = volume B := by rw [hN, add_zero]
-  
   obtain ⟨t, htI, htBN⟩ := not_subset.1 hsub
   exact ⟨t, htI, fun htN => htBN (Or.inr htN), not_lt.1 fun hts => htBN (Or.inl ⟨htI, hts⟩)⟩
 
- 
 theorem CurrentOn.exists_weak_limit_of_summable_increments : ∀ (N k : ℕ) (A B : ℕ → CurrentOn (univ : Set (Eucl N)) k), (∀ ν ω, A (ν + 1) ω = A ν ω + B ν ω) → (∑' ν, (B ν).mass) < ∞ → ∃ A' : CurrentOn (univ : Set (Eucl N)) k, WeaklyConvergesOn A A' ∧ A'.mass ≤ (A 0).mass + ∑' ν, (B ν).mass ∧ (∀ (ν : ℕ) (Dν : CurrentOn (univ : Set (Eucl N)) k), (∀ ω, Dν ω = A' ω - A ν ω) → Dν.mass ≤ ∑' μ, (B (μ + ν)).mass) ∧ ∀ F : Set (Eucl N), IsClosed F → (∀ ν, (A ν).support ⊆ F) → A'.support ⊆ F := by
   intro N k A B hAB hB
-  
-  
   have hS : ∀ ν : ℕ, ∃ S : CurrentOn (univ : Set (Eucl N)) k,
       (∀ ω, HasSum (fun μ => B (μ + ν) ω) (S ω)) ∧ S.mass ≤ ∑' μ, (B (μ + ν)).mass := by
     intro ν
-    
     have hfin : ∀ W, IsCompactlyContainedOpen W (univ : Set (Eucl N)) →
         (∑' μ, (((fun _ : ℕ => (1 : ℤ)) μ).natAbs : ℝ≥0∞) * (B (μ + ν)).massOn W) < ∞ := by
       intro W _
@@ -1734,19 +1599,16 @@ theorem CurrentOn.exists_weak_limit_of_summable_increments : ∀ (N k : ℕ) (A 
   choose S hSsum hSmass using hS
   have hS0 : ∀ ω, HasSum (fun μ => B μ ω) (S 0 ω) := fun ω => by
     simpa only [add_zero] using hSsum 0 ω
-  
   obtain ⟨A', hA'⟩ : ∃ A' : CurrentOn (univ : Set (Eucl N)) k,
       ∀ ω, A' ω = A 0 ω + S 0 ω :=
     ⟨⟨(A 0).toAlgebraicCurrent + (S 0).toAlgebraicCurrent, fun ωs h => by
       simpa only [LinearMap.add_apply, add_zero] using
         ((A 0).continuous' ωs h).add ((S 0).continuous' ωs h)⟩, fun ω => rfl⟩
-  
   have htel : ∀ ν ω, A ν ω = A 0 ω + ∑ μ ∈ Finset.range ν, B μ ω := by
     intro ν ω
     induction ν with
     | zero => simp
     | succ ν ih => rw [hAB, ih, Finset.sum_range_succ, add_assoc]
-  
   have hconv : WeaklyConvergesOn A A' := by
     intro ω
     rw [hA']
@@ -1770,19 +1632,15 @@ theorem CurrentOn.exists_weak_limit_of_summable_increments : ∀ (N k : ℕ) (A 
     rw [hDS]
     exact hSmass ν
 
- 
 theorem CurrentOn.IsIntegerMultiplicity.tendsto_contDiff_pushforward_eq_lipschitzPushforward : ∀ (P Q k : ℕ) (X : CurrentOn (univ : Set (Eucl P)) k) (M : Set (Eucl P)) (θ : Eucl P → ℝ) (ξ : Eucl P → NVector (Eucl P) k), IsRectifiableTriple (univ : Set (Eucl P)) k M θ ξ → (∀ x ∈ M, ∃ j : ℕ, θ x = j) → (∀ ω : TestFormOn (univ : Set (Eucl P)) k, X ω = rectifiableCurrentIntegral k M θ ξ ω) → ∀ (g : Eucl P → Eucl Q) (Λ : ℝ≥0), LipschitzWith Λ g → (∀ K : Set (Eucl Q), IsCompact K → IsCompact (g ⁻¹' K ∩ X.support)) → ∃ S : CurrentOn (univ : Set (Eucl Q)) k, IsLipschitzPushforward X g S ∧ IsIntegerMultiplicity S ∧ ∀ (gj : ℕ → Eucl P → Eucl Q) (Λ' : ℝ≥0), (∀ j, ContDiff ℝ 1 (gj j)) → (∀ j, LipschitzWith Λ' (gj j)) → TendstoUniformly gj g atTop → ∀ ω : TestFormOn (univ : Set (Eucl Q)) k, Tendsto (fun j => ∫ x in M, θ x * nVectorPushforward k (fderiv ℝ (gj j) x) (ξ x) ((ω : EuclideanForm (Eucl Q) k) (gj j x)) ∂(μHE[k] : Measure (Eucl P))) atTop (𝓝 (S ω)) := by
   intro P Q k X M θ ξ hM hθ hX g Λ hg hprop
   have hLPF := DifferentialGeometry.Analysis.GeometricMeasure.Lipschitz.lipschitz_pushforward_isIntegerMultiplicity
-  
   obtain ⟨S, hSpush, hSint⟩ := hLPF P Q k univ univ isOpen_univ isOpen_univ X g
     ⟨M, θ, ξ, hM, hθ, hX⟩ (locallyLipschitzOn_univ.2 hg.locallyLipschitz) (mapsTo_univ g univ)
     fun K hK _ => hprop K hK
   refine ⟨S, hSpush, hSint, ?_⟩
   obtain ⟨M', θ', ξ', L', hM', hX', hL', hS⟩ := hSpush
   intro gj Λ' hgj hgjL hgjg ω
-  
-  
   obtain ⟨hMM', hθξ⟩ := IsRectifiableTriple.unique_on_open P k univ univ isOpen_univ subset_rfl
     M M' θ θ' ξ ξ' hM hM' fun ω _ => (hX ω).symm.trans (hX' ω)
   have hrestr : (μHE[k] : Measure (Eucl P)).restrict M =
@@ -1791,8 +1649,6 @@ theorem CurrentOn.IsIntegerMultiplicity.tendsto_contDiff_pushforward_eq_lipschit
     simpa only [inter_univ] using hMM'
   have hθξM : ∀ᵐ x ∂((μHE[k] : Measure (Eucl P)).restrict M), θ x = θ' x ∧ ξ x = ξ' x := by
     simpa only [inter_univ] using hθξ
-  
-  
   have hL : ∀ᵐ x ∂((μHE[k] : Measure (Eucl P)).restrict M), ∀ Tx : Submodule ℝ (Eucl P),
       HasWeightedApproximateTangentSpaceAt k M θ x Tx →
         ∀ v ∈ Tx, HasDerivAt (fun t : ℝ => g (x + t • v)) (L' x v) 0 := by
@@ -1801,8 +1657,6 @@ theorem CurrentOn.IsIntegerMultiplicity.tendsto_contDiff_pushforward_eq_lipschit
     filter_upwards [hL'M, hθξM] with x hx hxθξ Tx hTx
     exact hx Tx (DifferentialGeometry.Analysis.GeometricMeasure.Currents.hasWeightedApproximateTangentSpaceAt_congr_on_open P k M M' θ θ' x univ isOpen_univ
       (mem_univ x) hMM' (hθξ.mono fun y hy => hy.1) hxθξ.1 Tx hTx)
-  
-  
   have hint : ∀ K : Set (Eucl Q), IsCompact K →
       IntegrableOn θ (M ∩ g ⁻¹' K) (μHE[k] : Measure (Eucl P)) := by
     intro K hK
@@ -1810,11 +1664,9 @@ theorem CurrentOn.IsIntegerMultiplicity.tendsto_contDiff_pushforward_eq_lipschit
     refine measure_mono_null ?_ (DifferentialGeometry.Analysis.GeometricMeasure.Lipschitz.rectifiable_support_null P k univ X M θ ξ hM hX)
     rintro x ⟨⟨hxM, hxK⟩, hx⟩
     exact ⟨hxM, fun hxX => hx ⟨hxM, hxK, hxX⟩⟩
-  
   have hconv := DifferentialGeometry.Analysis.GeometricMeasure.Currents.chart_convergence P Q k M θ ξ g Λ L' hM hg hL hint
     gj Λ' hgj hgjL hgjg (ω : EuclideanForm (Eucl Q) k) ω.property.1.1.continuous
     ω.property.1.2
-  
   have hlim : ∫ x in M, θ x * nVectorPushforward k (L' x) (ξ x)
       ((ω : EuclideanForm (Eucl Q) k) (g x)) ∂(μHE[k] : Measure (Eucl P)) = S ω := by
     rw [hS ω, ← hrestr]
@@ -1824,22 +1676,18 @@ theorem CurrentOn.IsIntegerMultiplicity.tendsto_contDiff_pushforward_eq_lipschit
   rw [← hlim]
   exact hconv
 
- 
 theorem exists_good_dualSkeleton_center : ∀ m ℓ : ℕ, 1 ≤ ℓ → ∃ c : ℝ≥0, ∀ μ₁ μ₂ : Measure (Eucl (m + 1 + ℓ)), IsFiniteMeasure μ₁ → IsFiniteMeasure μ₂ → ∃ a : Eucl (m + 1 + ℓ), ∑ i, (a i - 1 / 2) ^ 2 < 1 / 16 ∧ ∀ La : Set (Eucl (m + 1 + ℓ)), La = {y | ∃ J : Finset (Fin (m + 1 + ℓ)), J.card = m + 2 ∧ ∀ i ∈ J, ∃ k : ℤ, y i - a i = k} → ∀ σ : ℝ, 0 < σ → σ < 1 / 4 → μ₁ {x | infDist x La < σ} ≤ c * ENNReal.ofReal (σ ^ (m + 2)) * μ₁ univ ∧ μ₂ {x | infDist x La < σ} ≤ c * ENNReal.ofReal (σ ^ (m + 2)) * μ₂ univ := by
   intro m ℓ hℓ
   have hkd : m + 2 ≤ m + 1 + ℓ := by omega
   generalize m + 1 + ℓ = d at hkd ⊢
-  
   set 𝒥 : Finset (Finset (Fin d)) := Finset.univ.filter (fun J => J.card = m + 2)
   set N : ℕ := 𝒥.card
-  
   set q : Eucl d := WithLp.toLp 2 (fun _ => (1 / 2 : ℝ))
   have hball_pos : 0 < volume (ball q (1 / 4 : ℝ)) := measure_ball_pos _ _ (by norm_num)
   have hball_lt : volume (ball q (1 / 4 : ℝ)) < ∞ := measure_ball_lt_top
   set V : ℝ := (volume (ball q (1 / 4 : ℝ))).toReal
   have hV : 0 < V := ENNReal.toReal_pos hball_pos.ne' hball_lt.ne
   have hVball : ENNReal.ofReal V = volume (ball q (1 / 4 : ℝ)) := ENNReal.ofReal_toReal hball_lt.ne
-  
   set β : ℝ := (2 * N * 10 ^ (m + 2) + 1) / V with hβ_def
   have hβ : 0 < β := by positivity
   have hβV : 2 * N * (10 ^ (m + 2) / β) < V := by
@@ -1847,8 +1695,6 @@ theorem exists_good_dualSkeleton_center : ∀ m ℓ : ℕ, 1 ≤ ℓ → ∃ c :
     nlinarith
   refine ⟨Real.toNNReal (N * β), ?_⟩
   intro μ₁ μ₂ h₁ h₂
-  
-  
   let Bad : ∀ J : Finset (Fin d), Measure (Eucl d) → Set (EuclideanSpace ℝ J) := fun J μ =>
     {g : EuclideanSpace ℝ J | dist g (WithLp.toLp 2 (fun i : J => q i)) < 1 / 4 ∧
       ∃ σ : ℝ, 0 < σ ∧ σ < 1 / 4 ∧ ENNReal.ofReal (β * σ ^ Fintype.card J) * μ univ <
@@ -1856,7 +1702,6 @@ theorem exists_good_dualSkeleton_center : ∀ m ℓ : ℕ, 1 ≤ ℓ → ∃ c :
           g i - z i) ^ 2 < σ ^ 2}}
   let A : Finset (Fin d) → Measure (Eucl d) → Set (Eucl d) := fun J μ =>
     {a : Eucl d | (∀ i, 0 ≤ a i ∧ a i ≤ 1) ∧ WithLp.toLp 2 (fun i : J => a i) ∈ Bad J μ}
-  
   have hA : ∀ J ∈ 𝒥, ∀ μ : Measure (Eucl d), IsFiniteMeasure μ →
       volume (A J μ) ≤ ENNReal.ofReal (10 ^ (m + 2) / β) := by
     intro J hJ μ hμ
@@ -1871,7 +1716,6 @@ theorem exists_good_dualSkeleton_center : ∀ m ℓ : ℕ, 1 ≤ ℓ → ∃ c :
     have h3 : ENNReal.ofReal (10 ^ Fintype.card J / β) = ENNReal.ofReal (10 ^ (m + 2) / β) := by
       rw [Fintype.card_coe, hJc]
     exact h1.trans (h2.trans_eq h3)
-  
   have hU : volume (⋃ J ∈ 𝒥, (A J μ₁ ∪ A J μ₂)) < volume (ball q (1 / 4 : ℝ)) := by
     calc volume (⋃ J ∈ 𝒥, (A J μ₁ ∪ A J μ₂))
         ≤ ∑ J ∈ 𝒥, volume (A J μ₁ ∪ A J μ₂) := measure_biUnion_finset_le _ _
@@ -1885,21 +1729,18 @@ theorem exists_good_dualSkeleton_center : ∀ m ℓ : ℕ, 1 ≤ ℓ → ∃ c :
           ring
       _ < ENNReal.ofReal V := (ENNReal.ofReal_lt_ofReal_iff hV).mpr hβV
       _ = volume (ball q (1 / 4 : ℝ)) := hVball
-  
   obtain ⟨a, haball, haA⟩ : ∃ a ∈ ball q (1 / 4 : ℝ), a ∉ ⋃ J ∈ 𝒥, (A J μ₁ ∪ A J μ₂) := by
     by_contra h
     push Not at h
     exact absurd (measure_mono (μ := volume) h) (not_le.mpr hU)
   have hdist : dist a q < 1 / 4 := mem_ball.mp haball
   have hqi : ∀ i, q i = 1 / 2 := fun i => rfl
-  
   have hcube : ∀ i, 0 ≤ a i ∧ a i ≤ 1 := by
     intro i
     have h := (PiLp.dist_apply_le a q i).trans_lt hdist
     rw [Real.dist_eq, hqi] at h
     have h' := abs_lt.mp h
     constructor <;> linarith [h'.1, h'.2]
-  
   have hdistJ : ∀ J : Finset (Fin d), dist (WithLp.toLp 2 (fun i : J => a i) : EuclideanSpace ℝ J)
       (WithLp.toLp 2 (fun i : J => q i)) < 1 / 4 := by
     intro J
@@ -1908,7 +1749,6 @@ theorem exists_good_dualSkeleton_center : ∀ m ℓ : ℕ, 1 ≤ ℓ → ∃ c :
     apply Real.sqrt_le_sqrt
     rw [Finset.sum_coe_sort J (fun i => dist (a i) (q i) ^ 2)]
     exact Finset.sum_le_univ_sum_of_nonneg (fun i => sq_nonneg _)
-  
   have hgood : ∀ J ∈ 𝒥, ∀ μ : Measure (Eucl d), a ∉ A J μ → ∀ σ : ℝ, 0 < σ → σ < 1 / 4 →
       μ {x | ∃ z : J → ℤ, ∑ i : J, (x i - a i - z i) ^ 2 < σ ^ 2} ≤
         ENNReal.ofReal (β * σ ^ (m + 2)) * μ univ := by
@@ -1923,7 +1763,6 @@ theorem exists_good_dualSkeleton_center : ∀ m ℓ : ℕ, 1 ≤ ℓ → ∃ c :
   have hnot : ∀ J ∈ 𝒥, a ∉ A J μ₁ ∧ a ∉ A J μ₂ := fun J hJ =>
     ⟨fun h => haA (mem_iUnion₂.mpr ⟨J, hJ, Or.inl h⟩),
       fun h => haA (mem_iUnion₂.mpr ⟨J, hJ, Or.inr h⟩)⟩
-  
   have hfinal : ∀ μ : Measure (Eucl d), (∀ J ∈ 𝒥, a ∉ A J μ) →
       ∀ La : Set (Eucl d), La = {y | ∃ J : Finset (Fin d), J.card = m + 2 ∧
         ∀ i ∈ J, ∃ k : ℤ, y i - a i = k} → ∀ σ : ℝ, 0 < σ → σ < 1 / 4 →
@@ -1948,7 +1787,6 @@ theorem exists_good_dualSkeleton_center : ∀ m ℓ : ℕ, 1 ≤ ℓ → ∃ c :
           rw [ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_mul (by positivity),
             ENNReal.ofReal_natCast]
           ring
-  
   have hsum : ∑ i, (a i - 1 / 2) ^ 2 < 1 / 16 := by
     have h := hdist
     rw [EuclideanSpace.dist_eq, Real.sqrt_lt' (by norm_num)] at h
@@ -1959,9 +1797,6 @@ theorem exists_good_dualSkeleton_center : ∀ m ℓ : ℕ, 1 ≤ ℓ → ∃ c :
     ⟨hfinal μ₁ (fun J hJ => (hnot J hJ).1) La hLa σ hσ hσ',
       hfinal μ₂ (fun J hJ => (hnot J hJ).2) La hLa σ hσ hσ'⟩⟩
 
-
-
- 
 private theorem normCont : ∀ N k : ℕ,
       Continuous (fun α : Covector (Eucl N) k => euclideanCovectorNorm α) := by
     intro N k
@@ -2045,14 +1880,13 @@ private theorem massZero : ∀ {N k : ℕ} {U : Set (Eucl N)} (W : Set (Eucl N))
     refine le_antisymm (sSup_le ?_) bot_le
     rintro r ⟨ω, -, rfl⟩
     simp
-  
+
 private theorem supportRestr : ∀ {N k : ℕ} (μ : Measure (Eucl N))
       (X Y : CurrentOn (univ : Set (Eucl N)) k) (A : Set (Eucl N)),
       μ X.supportᶜ = 0 → (∀ W, IsOpen W → Y.massOn W = μ (W ∩ A)) →
         Y.support ⊆ X.support ∩ closure A := by
     intro N k μ X Y A hμ hY x hx
     by_contra hxn
-    
     have key : ∃ r > 0, μ (ball x r ∩ A) = 0 := by
       by_cases hxX : x ∈ X.support
       · have hxA : x ∉ closure A := fun h => hxn ⟨hxX, h⟩
@@ -2165,9 +1999,7 @@ private theorem boundH : ∀ (cK Λ : ℝ≥0) (k : ℕ) (MX Z : ℝ≥0∞) (r 
     gcongr
     rw [← ENNReal.ofReal_coe_nnreal]
     exact ENNReal.ofReal_le_ofReal hΛ
-  
-  
-  
+
 private theorem nbNull : ∀ (_hSL : (∀ (P m : ℕ) (U : Set (Eucl P)), IsOpen U → ∀ T : CurrentOn U (m + 1), (∀ W, IsCompactlyContainedOpen W U → T.massOn W < ∞ ∧ T.boundary.massOn W < ∞) → ∀ (f : Eucl P → ℝ) (L : ℝ≥0), LipschitzOnWith L f U → ∃ S : ℝ → CurrentOn U m, (∀ t, IsSlice T f t (S t)) ∧ (∀ t, (S t).support ⊆ T.support ∩ {x | f x = t}) ∧ (IsIntegerMultiplicity T → ∀ᵐ t ∂(volume : Measure ℝ), IsIntegerMultiplicity (S t)) ∧ ∀ W, IsOpen W → W ⊆ U → ∀ LW : ℝ≥0, (∀ᵐ x ∂(volume : Measure (Eucl P)), x ∈ W → ‖fderiv ℝ f x‖₊ ≤ LW) → ∀ a b : ℝ, a < b → ∀ R : CurrentOn U (m + 1), IsRestriction T {x | x ∈ U ∧ a < f x ∧ f x < b} R → ∃ g : ℝ → ℝ≥0∞, Measurable g ∧ (∀ t ∈ Ioo a b, (S t).massOn W ≤ g t) ∧ ∫⁻ t in Ioo a b, g t ≤ (LW : ℝ≥0∞) * R.massOn W)) (N m : ℕ)
       (T : CurrentOn (univ : Set (Eucl N)) (m + 1)), T.boundary.mass < ∞ →
       ∀ f : Eucl N → ℝ, LipschitzWith 1 f →
@@ -2232,7 +2064,7 @@ private theorem nbNull : ∀ (_hSL : (∀ (P m : ℕ) (U : Set (Eucl P)), IsOpen
         rw [hSAB ω, hA', hB', CurrentOn.zero_apply, sub_zero]
       rw [hbd]
       exact (hgmaj t ht.1).trans_lt (lt_top_iff_ne_top.2 hgt)
-  
+
 private theorem lamLe : ∀ (cA : ℝ≥0) (s L : ℝ), 0 < L → L ≤ s →
       ((cA / (s / 2).toNNReal : ℝ≥0) : ℝ) ≤ 2 * cA / L := by
     intro cA s L hL hLs
@@ -2268,7 +2100,7 @@ private theorem constLe : ∀ (cK c₀ bb B x X₀ y Y : ℝ) (k n : ℕ), 0 ≤
     apply mul_le_mul _ hY hy (mul_nonneg (mul_nonneg hc₀' hB') hX')
     apply mul_le_mul _ h1 (pow_nonneg hx k) (mul_nonneg hc₀' hB')
     exact mul_le_mul hc₀ hB hbb hc₀'
-  
+
 private theorem incrP : ∀ (cK Λ : ℝ≥0) (k e : ℕ) (MX Z : ℝ≥0∞) (x cb b β r K : ℝ),
       (cK : ℝ) * x ^ k * cb ≤ K → 0 ≤ x → 0 ≤ cb → 0 < b → b ≤ 1 → b ≤ β → 0 ≤ r → k + 1 ≤ e →
       MX ≤ ENNReal.ofReal (cb * b ^ e * r) → (Λ : ℝ) ≤ x / b →
@@ -2287,7 +2119,7 @@ private theorem incrP : ∀ (cK Λ : ℝ≥0) (k e : ℕ) (MX Z : ℝ≥0∞) (x
       _ = (cK * x ^ k * cb) * b * r := by ring
       _ ≤ K * β * r := mul_le_mul_of_nonneg_right (mul_le_mul hconst hbβ hb.le hK) hr
       _ = K * r * β := by ring
-  
+
 private theorem incrH : ∀ (cK Λ : ℝ≥0) (k e : ℕ) (MX Z : ℝ≥0∞) (x bb cb b β r K : ℝ),
       (cK : ℝ) * bb * (1 + x) ^ k * cb ≤ K → 0 ≤ x → 0 ≤ bb → 0 ≤ cb → 0 < b → b ≤ 1 →
       b ≤ β → 0 ≤ r → k + 1 ≤ e → MX ≤ ENNReal.ofReal (cb * b ^ e * r) → (Λ : ℝ) ≤ x / b →
@@ -2327,7 +2159,7 @@ private theorem initH : ∀ (cK Λ : ℝ≥0) (k : ℕ) (MX Z : ℝ≥0∞) (x b
     intro cK Λ k MX Z x bb r K hconst hbb hr hMX hΛ hZ
     exact (boundH cK Λ k MX Z r x bb hbb hMX hΛ hZ).trans
       (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right hconst hr))
-  
+
 private theorem dispBound : ∀ (N : ℕ) (ψ : Eucl N → Eucl N) (L : Set (Eucl N)),
       (∀ (z : Fin N → ℤ) (x : Eucl N), x ∉ L → (∀ i, (z i : ℝ) ≤ x i ∧ x i ≤ z i + 1) →
         ∀ i, (z i : ℝ) ≤ ψ x i ∧ ψ x i ≤ z i + 1) →
@@ -2347,7 +2179,7 @@ private theorem dispBound : ∀ (N : ℕ) (ψ : Eucl N → Eucl N) (L : Set (Euc
           exact (sq_le_one_iff_abs_le_one _).2
             (abs_le.2 ⟨by linarith [h1.1], by linarith [h1.2]⟩)
       _ = (N : ℝ) := by simp
-  
+
 private theorem constBounds : ∀ (m : ℕ) (c₀ c₁ cA cB bD K : ℝ), 0 ≤ c₀ → 0 ≤ c₁ → 0 ≤ cA → 0 ≤ cB → 0 ≤ bD →
       K = (c₀ + c₁) * (1 + bD) * (1 + 32 * cA) ^ (m + 1) * (1 + 4 * cB) →
         c₁ * (32 * cA) ^ (m + 1) ≤ K ∧ c₁ * bD * (1 + 32 * cA) ^ (m + 1) ≤ K ∧
@@ -2390,9 +2222,7 @@ private theorem constBounds : ∀ (m : ℕ) (c₀ c₁ cA cB bD K : ℝ), 0 ≤ 
         (by positivity) (by linarith) hm (by positivity) (by linarith)
     · exact key c₀ bD (1 + 4 * cA) (4 * cB) m h₀ hc₀ hD hBb (by positivity) (by linarith) hm
         (by positivity) (by linarith)
-  
-  
-  
+
 private theorem goodRadii : (∀ (a b : ℝ) (g : ℝ → ℝ≥0∞) (K : ℝ≥0∞) (N : Set ℝ), a < b → Measurable g →
         ∫⁻ t in Ioo a b, g t ≤ K → volume N = 0 →
           ∃ t ∈ Ioo a b, t ∉ N ∧ g t ≤ 2 * K / ENNReal.ofReal (b - a)) →
@@ -2441,7 +2271,7 @@ private theorem massTotal : ∀ (MA' MA0 : ℝ≥0∞) (MB : ℕ → ℝ≥0∞)
           ← ENNReal.ofReal_mul (mul_nonneg (by norm_num) hK)]
         congr 1
         ring
-  
+
 private theorem lamBounds : ∀ (cA : ℝ≥0) (σ : ℕ → ℝ),
       (∀ ν, σ ν ∈ Ioo ((1 / 2 : ℝ) ^ (ν + 4)) ((1 / 2 : ℝ) ^ (ν + 3))) →
       (∀ ν, ((cA / (σ (ν + 1) / 2).toNNReal : ℝ≥0) : ℝ) ≤ 8 * cA / (1 / 2 : ℝ) ^ (ν + 3)) ∧
@@ -2470,45 +2300,8 @@ private theorem lamBounds : ∀ (cA : ℝ≥0) (σ : ℕ → ℝ),
       calc ((cA / (σ 0 / 2).toNNReal : ℝ≥0) : ℝ) ≤ 2 * cA / (1 / 16) :=
             lamLe cA _ _ (by norm_num) hL
         _ = 32 * cA := by ring
-  
-  
 
 theorem deformation_onto_unit_skeleton : ∀ m ℓ : ℕ, 1 ≤ ℓ → ∃ C : ℝ≥0, ∀ T : CurrentOn (univ : Set (Eucl (m + 1 + ℓ))) (m + 1), T.mass + T.boundary.mass < ∞ → ∃ (Q : CurrentOn (univ : Set (Eucl (m + 1 + ℓ))) (m + 1)) (R : CurrentOn (univ : Set (Eucl (m + 1 + ℓ))) (m + 2)) (S : CurrentOn (univ : Set (Eucl (m + 1 + ℓ))) (m + 1)), (∀ ω, T ω - Q ω = R.boundary ω + S ω) ∧ Q.support ⊆ ⋃ F : LatticeFaceIndex (m + 1) (m + 1 + ℓ), latticeFace 1 F ∧ (∀ (F : LatticeFaceIndex (m + 1) (m + 1 + ℓ)) (y : Eucl (m + 1 + ℓ)) (r : ℝ), ball y r ∩ (⋃ G : LatticeFaceIndex (m + 1) (m + 1 + ℓ), latticeFace 1 G) ⊆ latticeFace 1 F → ∀ ω : TestFormOn (univ : Set (Eucl (m + 1 + ℓ))) (m + 1), tsupport (ω : EuclideanForm (Eucl (m + 1 + ℓ)) (m + 1)) ⊆ ball y r → (∀ x, (ω : EuclideanForm (Eucl (m + 1 + ℓ)) (m + 1)) x (fun j => EuclideanSpace.single (F.2 j) (1 : ℝ)) = 0) → Q ω = 0) ∧ Q.mass ≤ C * T.mass ∧ Q.boundary.mass ≤ C * T.boundary.mass ∧ R.mass ≤ C * T.mass ∧ S.mass ≤ C * T.boundary.mass ∧ Q.support ∪ R.support ⊆ cthickening (Real.sqrt ((m + 1 + ℓ : ℕ) : ℝ)) T.support ∧ Q.boundary.support ∪ S.support ⊆ cthickening (Real.sqrt ((m + 1 + ℓ : ℕ) : ℝ)) T.boundary.support ∧ (IsIntegerMultiplicity T → IsIntegerMultiplicity Q ∧ IsIntegerMultiplicity R) ∧ (IsIntegerMultiplicity T → IsIntegerMultiplicity T.boundary → IsIntegerMultiplicity S) := by
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
   have hSkel := isClosed_lattice_skeleton
   have hRad := exists_good_slice_radius_of_lintegral_le
   have hTel := CurrentOn.exists_weak_limit_of_summable_increments
@@ -2527,10 +2320,6 @@ theorem deformation_onto_unit_skeleton : ∀ m ℓ : ℕ, 1 ≤ ℓ → ∃ C : 
         filter_upwards [DifferentialGeometry.Analysis.GeometricMeasure.Slicing.integer_multiplicity_ae P m U hU T hT f L hf hIM] with t ht
         exact ht (S t) (hS t),
       DifferentialGeometry.Analysis.GeometricMeasure.Slicing.mass_bound P m U hU T hT f L hf S hS⟩
-  
-  
-  
-  
   obtain ⟨cA, hcA⟩ := exists_skeleton_deformation_retraction m ℓ hℓ
   obtain ⟨cB, hcB⟩ := hGC m ℓ hℓ
   obtain ⟨c, hc⟩ := hPH (hIPL) (m + 1 + ℓ)
@@ -2547,9 +2336,6 @@ theorem deformation_onto_unit_skeleton : ∀ m ℓ : ℕ, 1 ≤ ℓ → ∃ C : 
   refine ⟨Real.toNNReal (3 * K), fun T hT => ?_⟩
   have hC : ((Real.toNNReal (3 * K) : ℝ≥0) : ℝ≥0∞) = ENNReal.ofReal (3 * K) := rfl
   rw [hC]
-  
-  
-  
   have hTm : T.mass < ∞ := (ENNReal.add_lt_top.1 hT).1
   have hTbm : T.boundary.mass < ∞ := (ENNReal.add_lt_top.1 hT).2
   obtain ⟨t, hTt, ht0⟩ : ∃ t : ℝ, T.mass = ENNReal.ofReal t ∧ 0 ≤ t :=
@@ -2583,7 +2369,6 @@ theorem deformation_onto_unit_skeleton : ∀ m ℓ : ℕ, 1 ≤ ℓ → ∃ C : 
     ∀ i ∈ J, ∃ k : ℤ, y i - a i = k}
   obtain ⟨ψ, hψL, hψcube, hψlip⟩ := hcA a ha La rfl
   obtain ⟨Pf, Hf, hPH1, hPH2⟩ := hc ψ
-  
   have hμTlt : ∀ s : ℝ, 0 < s → s < 1 / 4 →
       μT {x | infDist x La < s} ≤ ENNReal.ofReal (cB * s ^ (m + 2) * t) := by
     intro s hs hs4
@@ -2596,9 +2381,6 @@ theorem deformation_onto_unit_skeleton : ∀ m ℓ : ℕ, 1 ≤ ℓ → ∃ C : 
     refine ((haL La rfl s hs hs4).2).trans (le_of_eq ?_)
     rw [hμBu, hTt', ENNReal.ofReal_mul (mul_nonneg hcB0 (pow_nonneg hs.le _)),
       ENNReal.ofReal_mul hcB0, ENNReal.ofReal_coe_nnreal]
-  
-  
-  
   have hEc : ∀ s : ℝ, IsClosed {x : Eucl (m + 1 + ℓ) | s ≤ infDist x La} := fun s =>
     isClosed_le continuous_const (continuous_infDist_pt La)
   have hEm : ∀ s : ℝ, MeasurableSet {x : Eucl (m + 1 + ℓ) | s ≤ infDist x La} := fun s =>
@@ -2636,9 +2418,6 @@ theorem deformation_onto_unit_skeleton : ∀ m ℓ : ℕ, 1 ≤ ℓ → ∃ C : 
       (hXs : X.support ⊆ {x | s ≤ infDist x La}) =>
     hPH2 m {x | s ≤ infDist x La} (cA / (s / 2).toNNReal) (s / 2) bD X (hEc s) (half_pos hs)
       (hlipE s hs hs2) (fun x hx => hdisp x (hELa s hs x hx)) hXm hXb hXs
-  
-  
-  
   have hd_lip : LipschitzWith 1 (fun x : Eucl (m + 1 + ℓ) => infDist x La) :=
     lipschitz_infDist_pt La
   have hfd : ∀ᵐ x ∂(volume : Measure (Eucl (m + 1 + ℓ))), x ∈ (univ : Set (Eucl (m + 1 + ℓ))) →
@@ -2661,7 +2440,6 @@ theorem deformation_onto_unit_skeleton : ∀ m ℓ : ℕ, 1 ≤ ℓ → ∃ C : 
     intro s ω
     obtain ⟨A, B, hA, hB, hSAB⟩ := hSlice s
     rw [hSAB ω, (hrT _ (hltm s)).2.2.2.1 A hA, (hrB _ (hltm s)).2.2.2.1 B hB]
-  
   have hR0 : ∀ (k : ℕ) (A : Set (Eucl (m + 1 + ℓ)))
       (B : CurrentOn (univ : Set (Eucl (m + 1 + ℓ))) k),
       MeasurableSet A → IsRestriction 0 A B → B = 0 := by
@@ -2673,8 +2451,6 @@ theorem deformation_onto_unit_skeleton : ∀ m ℓ : ℕ, 1 ≤ ℓ → ∃ C : 
     have h0 : IsRestriction (0 : CurrentOn (univ : Set (Eucl (m + 1 + ℓ))) k) A 0 :=
       ⟨hA, 0, 0, fun ω => ⟨by simp, by simp⟩, fun ω => by simp⟩
     rw [huniq B hB, ← huniq 0 h0]
-  
-  
   have hrad := goodRadii hRad (fun s => (Sl s).mass)
     (fun s => ∀ (j : ℕ) (Y : CurrentOn (univ : Set (Eucl (m + 1 + ℓ))) (j + 1)),
       m = j + 1 → HEq Y (rB {x | x ∈ (univ : Set (Eucl (m + 1 + ℓ))) ∧ infDist x La < s}) →
@@ -2694,9 +2470,6 @@ theorem deformation_onto_unit_skeleton : ∀ m ℓ : ℕ, 1 ≤ ℓ → ∃ C : 
       hd_lip rB (fun A hA => ⟨(hrB A hA).1, (hrBm A hA).le.trans (by
         rw [← hμBu]; exact measure_mono (subset_univ A)), (hrB A hA).2.2.2.1⟩) hR0 a b hab)
   choose σ hσI hσNB hσSl using hrad
-  
-  
-  
   have hbpos : ∀ ν : ℕ, (0 : ℝ) < (1 / 2 : ℝ) ^ (ν + 3) := fun ν => by positivity
   have hb1 : ∀ ν : ℕ, (1 / 2 : ℝ) ^ (ν + 3) ≤ 1 := fun ν =>
     pow_le_one₀ (by norm_num) (by norm_num)
@@ -2718,10 +2491,6 @@ theorem deformation_onto_unit_skeleton : ∀ m ℓ : ℕ, 1 ≤ ℓ → ∃ C : 
     have h3 : (1 / 2 : ℝ) ^ (ν + 1 + 3) = (1 / 2 : ℝ) ^ (ν + 4) := by ring_nf
     linarith
   obtain ⟨hΛ1, hΛ0, hΛi⟩ := lamBounds cA σ hσI
-  
-  
-  
-  
   obtain ⟨X, hX⟩ : ∃ X : ℕ → CurrentOn (univ : Set (Eucl (m + 1 + ℓ))) (m + 1),
       ∀ ν, X ν = rT {x | σ ν ≤ infDist x La} := ⟨_, fun _ => rfl⟩
   obtain ⟨Y, hY⟩ : ∃ Y : ℕ → CurrentOn (univ : Set (Eucl (m + 1 + ℓ))) (m + 1),
@@ -2747,7 +2516,6 @@ theorem deformation_onto_unit_skeleton : ∀ m ℓ : ℕ, 1 ≤ ℓ → ∃ C : 
     intro s
     ext x
     simp [not_le]
-  
   have hTX : ∀ ν ω, T ω = X ν ω + Tl ν ω := by
     intro ν ω
     rw [hX, hTl, (hrT _ (hEm _)).2.1, (hrT _ (hltm _)).2.1, ← hcompl,
@@ -2766,7 +2534,6 @@ theorem deformation_onto_unit_skeleton : ∀ m ℓ : ℕ, 1 ≤ ℓ → ∃ C : 
     rw [hZ', hZ', hZ, (hrB _ (hEm _)).2.1, (hrB _ (hEm _)).2.1, (hrB _ (hDm ν)).2.1,
       ← setIntegral_union disjoint_sdiff_right (hDm ν) (hBrep ω).1.integrableOn
         (hBrep ω).1.integrableOn, union_sdiff_cancel (hEmono _ _ (hσdec ν))]
-  
   have hXbdry : ∀ ν ω, (X ν).boundary ω = 1 * Z' ν ω + (-1) * Sν ν ω := by
     intro ν ω
     have h1 := hTX ν (extDerivTestOn univ m ω)
@@ -2793,7 +2560,6 @@ theorem deformation_onto_unit_skeleton : ∀ m ℓ : ℕ, 1 ≤ ℓ → ∃ C : 
     have h2 := hSlid (σ ν) ω
     rw [← hTl ν, ← hBl ν, ← hSν ν] at h2
     linarith
-  
   have hXm : ∀ ν, (X ν).mass ≤ ENNReal.ofReal t := fun ν => by
     rw [hX]; exact hrTle _ (hEm _)
   have hZ'm : ∀ ν, (Z' ν).mass ≤ ENNReal.ofReal t' := fun ν => by
@@ -2839,7 +2605,6 @@ theorem deformation_onto_unit_skeleton : ∀ m ℓ : ℕ, 1 ≤ ℓ → ∃ C : 
     refine (massLinLe _ _ _ 1 (-1) (hYbdry ν) univ).trans_lt
       (ENNReal.add_lt_top.2 ⟨ENNReal.mul_lt_top ENNReal.ofReal_lt_top (hXbm (ν + 1)),
         ENNReal.mul_lt_top ENNReal.ofReal_lt_top (hXbm ν)⟩)
-  
   have hNB_Bl : ∀ ν, ∀ (j : ℕ) (Y' : CurrentOn (univ : Set (Eucl (m + 1 + ℓ))) (j + 1)),
       m = j + 1 → HEq Y' (Bl ν) → Y'.boundary.mass < ∞ := fun ν => by
     rw [hBl]; exact hσNB ν
@@ -2852,7 +2617,6 @@ theorem deformation_onto_unit_skeleton : ∀ m ℓ : ℕ, 1 ≤ ℓ → ∃ C : 
   have hNB_S : ∀ ν, ∀ (j : ℕ) (Y' : CurrentOn (univ : Set (Eucl (m + 1 + ℓ))) (j + 1)),
       m = j + 1 → HEq Y' (Sν ν) → Y'.boundary.mass < ∞ := fun ν =>
     bdryLin _ _ _ 1 (-1) (hSνeq ν) (bdryBdry (Tl ν)) (hNB_Bl ν)
-  
   have hXs : ∀ ν, (X ν).support ⊆ T.support ∩ {x | σ ν ≤ infDist x La} := by
     intro ν
     rw [hX]
@@ -2881,9 +2645,6 @@ theorem deformation_onto_unit_skeleton : ∀ m ℓ : ℕ, 1 ≤ ℓ → ∃ C : 
     (hXs ν).trans inter_subset_right
   have hZ'sE : ∀ ν, (Z' ν).support ⊆ {x | σ ν ≤ infDist x La} := fun ν =>
     (hZ's ν).trans inter_subset_right
-  
-  
-  
   have hPX := fun ν => hI (m + 1) (σ ν) (X ν) (hσpos ν) (hσ8 ν) (hXmf ν)
     (bdrySucc _ (hXbm ν)) (hXsE ν)
   have hPXn := fun ν => hI (m + 1) (σ (ν + 1)) (X ν) (hσpos _) (hσ8 _) (hXmf ν)
@@ -2896,7 +2657,6 @@ theorem deformation_onto_unit_skeleton : ∀ m ℓ : ℕ, 1 ≤ ℓ → ∃ C : 
   have hPZ := fun ν => hI m (σ (ν + 1)) (Z ν) (hσpos _) (hσ8 _) (hZmf ν) (hNB_Z ν) (hZs ν)
   have hPS := fun ν => hI m (σ ν) (Sν ν) (hσpos ν) (hσ8 ν) (hSνmf ν) (hNB_S ν) (hSνs ν)
   have hHX := fun ν => hII (σ ν) (X ν) (hσpos ν) (hσ8 ν) (hXmf ν) (hXbm ν) (hXsE ν)
-  
   have hlinX : ∀ ν, (∀ ω, Pf (m + 1) (X (ν + 1)) ω =
       1 * Pf (m + 1) (X ν) ω + 1 * Pf (m + 1) (Y ν) ω) ∧
       ∀ ω, Hf (m + 1) (X (ν + 1)) ω = 1 * Hf (m + 1) (X ν) ω + 1 * Hf (m + 1) (Y ν) ω :=
@@ -2910,7 +2670,6 @@ theorem deformation_onto_unit_skeleton : ∀ m ℓ : ℕ, 1 ≤ ℓ → ∃ C : 
       ∀ ω, Hf m (X ν).boundary ω = 1 * Hf m (Z' ν) ω + (-1) * Hf m (Sν ν) ω :=
     fun ν => (hPZ' ν).2.2.2.2.2.2 (Sν ν) (X ν).boundary 1 (-1) (hSνmf ν) (hNB_S ν) (hSνs ν)
       (hXbdry ν)
-  
   have hAQ0 : (Pf (m + 1) (X 0)).mass ≤ ENNReal.ofReal (K * t) :=
     initP (c (m + 1)) _ (m + 1) _ _ (32 * cA) t K hc1 ht0 (hXm 0) hΛi (hPX 0).1
   have hAR0 : (Hf (m + 1) (X 0)).mass ≤ ENNReal.ofReal (K * t) :=
@@ -2958,10 +2717,6 @@ theorem deformation_onto_unit_skeleton : ∀ m ℓ : ℕ, 1 ≤ ℓ → ∃ C : 
   have hsumQ' : (∑' ν, (Pf m (Z ν)).mass) < ∞ :=
     (tsumGeomLe (fun ν => (Pf m (Z ν)).mass) _ hKt' hBQ').trans_lt
       ENNReal.ofReal_lt_top
-  
-  
-  
-  
   obtain ⟨Q, hQw, hQm, hQtail, hQsupp⟩ := hTel (m + 1 + ℓ) (m + 1) (fun ν => Pf (m + 1) (X ν))
     (fun ν => Pf (m + 1) (Y ν)) (fun ν ω => by simpa using (hlinX ν).1 ω) hsumQ
   obtain ⟨R, hRw, hRm, hRtail, hRsupp⟩ := hTel (m + 1 + ℓ) (m + 1 + 1)
@@ -2996,12 +2751,10 @@ theorem deformation_onto_unit_skeleton : ∀ m ℓ : ℕ, 1 ≤ ℓ → ∃ C : 
   have hPS0 : ∀ ω, Tendsto (fun ν => Pf m (Sν ν) ω) atTop (𝓝 0) := fun ω =>
     tendstoZeroOfMass (fun ν => Pf m (Sν ν)) (fun ν => K * t * (1 / 2 : ℝ) ^ ν)
       (fun ν => mul_nonneg hKt (by positivity)) (hgeo _) hPSm ω
-  
   have hhom : ∀ ν ω, X ν ω - Pf (m + 1) (X ν) ω =
       (Hf (m + 1) (X ν)).boundary ω + (1 * Hf m (Z' ν) ω + (-1) * Hf m (Sν ν) ω) := by
     intro ν ω
     rw [(hHX ν).2 ω, (hlinS ν).2 ω]
-  
   have hQbd : Q.boundary = Q' := by
     ext ω
     have h1 : Tendsto (fun ν => (Pf (m + 1) (X ν)).boundary ω) atTop (𝓝 (Q.boundary ω)) :=
@@ -3016,9 +2769,6 @@ theorem deformation_onto_unit_skeleton : ∀ m ℓ : ℕ, 1 ≤ ℓ → ∃ C : 
     have h4 := tendsto_nhds_unique (h1.congr h2) h3
     rw [h4]
     ring
-  
-  
-  
   refine ⟨Q, R, S₁, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro ω
     have h1 : Tendsto (fun ν => X ν ω - Pf (m + 1) (X ν) ω) atTop (𝓝 (T ω - Q ω)) :=

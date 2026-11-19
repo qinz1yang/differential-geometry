@@ -74,7 +74,6 @@ private theorem covector_expansion : ∀ (P k : ℕ) (α : Covector (EuclideanSp
     ContinuousAlternatingMap.coe_toAlternatingMap]
   exact h2 v hv
 
-
 private theorem representation_unique :
     ∀ (P k : ℕ) (U : Set (EuclideanSpace ℝ (Fin P))), IsOpen U → ∀ (μ₁ μ₂ : Measure (EuclideanSpace ℝ (Fin P)))
       (v₁ v₂ : EuclideanSpace ℝ (Fin P) → NVector (EuclideanSpace ℝ (Fin P)) k),
@@ -180,38 +179,30 @@ private theorem representation_unique :
   obtain ⟨C, hC⟩ := hab β
   exact ⟨C, fun x => (Real.norm_eq_abs (a β x)).symm.le.trans (hC x)⟩
 
-
- 
 theorem exists_slice :
     ∀ (P m : ℕ) (U : Set (Eucl P)), IsOpen U → ∀ T : CurrentOn U (m + 1),
       (∀ W, IsCompactlyContainedOpen W U → T.massOn W < ∞ ∧ T.boundary.massOn W < ∞) →
       ∀ (f : Eucl P → ℝ) (L : ℝ≥0), LipschitzOnWith L f U → ∀ t : ℝ,
         ∃ S : CurrentOn U m, IsSlice T f t S := by
   intro P m U hU T hT f L hf t
-  
   have hAt : MeasurableSet {x | x ∈ U ∧ f x < t} :=
     (hf.continuousOn.isOpen_inter_preimage hU isOpen_Iio).measurableSet
-  
   obtain ⟨μ, v, hrep, -, -, -, hres, -⟩ :=
     DifferentialGeometry.Analysis.GeometricMeasure.Currents.mass_representation P (m + 1) U hU T fun W hW => (hT W hW).1
   obtain ⟨A, hA⟩ := hres _ hAt
-  
   obtain ⟨μ', v', hrep', -, -, -, hres', -⟩ :=
     DifferentialGeometry.Analysis.GeometricMeasure.Currents.mass_representation P m U hU T.boundary fun W hW => (hT W hW).2
   obtain ⟨B, hB⟩ := hres' _ hAt
-  
   refine ⟨⟨A.boundary.toAlgebraicCurrent - B.toAlgebraicCurrent, fun ωs hωs => ?_⟩,
     A, B, ⟨hAt, μ, v, hrep, hA⟩, ⟨hAt, μ', v', hrep', hB⟩, fun ω => rfl⟩
   simpa using (A.boundary.continuous' ωs hωs).sub (B.continuous' ωs hωs)
 
- 
 theorem support_slice_subset :
     ∀ (P m : ℕ) (U : Set (Eucl P)), IsOpen U → ∀ T : CurrentOn U (m + 1),
       ∀ (f : Eucl P → ℝ) (L : ℝ≥0), LipschitzOnWith L f U →
       ∀ (t : ℝ) (S : CurrentOn U m), IsSlice T f t S →
         S.support ⊆ T.support ∩ {x | f x = t} := by
   intro P m U hU T f L hf t S hS
-  
   obtain ⟨A, B, ⟨hAt, μ, v, hrep, hA⟩, ⟨-, μ', v', hrep', hB⟩, hSAB⟩ := hS
   set At : Set (Eucl P) := {x | x ∈ U ∧ f x < t}
   have hS_eq : ∀ ω : TestFormOn U m, S ω =
@@ -219,8 +210,6 @@ theorem support_slice_subset :
         EuclideanForm (Eucl P) (m + 1)) x) ∂μ) -
       ∫ x in At, v' x ((ω : EuclideanForm (Eucl P) m) x) ∂μ' := fun ω => by
     rw [hSAB ω, CurrentOn.boundary_apply, hA, hB]
-  
-  
   have hloc : ∀ {k : ℕ} (X : CurrentOn U k) (ν : Measure (Eucl P))
       (w : Eucl P → NVector (Eucl P) k), IsMeasureRepresentation X ν w →
       ∀ W : Set (Eucl P), IsOpen W → X.VanishesOn W →
@@ -230,7 +219,6 @@ theorem support_slice_subset :
     simpa using representation_unique P k U hU ν 0 w 0 (fun η => (hX η).1)
       (fun _ => integrable_zero_measure) W hW
       (fun η hη => by rw [← (hX η).2, hvan η hη]; simp) At hAt ω hω
-  
   have hzero : ∀ {k : ℕ} (w : Eucl P → NVector (Eucl P) k) (η : EuclideanForm (Eucl P) k)
       (y : Eucl P), y ∉ tsupport η → w y (η y) = 0 := fun w η y hy => by
     rw [image_eq_zero_of_notMem_tsupport hy, map_zero]
@@ -239,7 +227,6 @@ theorem support_slice_subset :
       tsupport (((extDerivTestOn U m ω : TestFormOn U (m + 1)) :
         EuclideanForm (Eucl P) (m + 1))) ⊆ W' := fun _ _ hω =>
     (tsupport_extDeriv_subset _).trans hω
-  
   rintro x ⟨hxU, hxS⟩
   have hS_ne : ∀ W' : Set (Eucl P), IsOpen W' → IsCompact (closure W') → closure W' ⊆ U →
       x ∈ W' → S.VanishesOn W' → False := fun W' h1 h2 h3 hxW hvan => by
