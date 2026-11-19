@@ -18,8 +18,7 @@ theorem integral_mul_cutoff_eq_of_eq_zero_off_compact
     {ν : Measure (ℝ × EuclideanSpace ℝ (Fin d))}
     {S : ℝ × EuclideanSpace ℝ (Fin d) → ℝ}
     (hS : ∀ᵐ p ∂ν, p.2 ∉ K → S p = 0)
-    {ψ : EuclideanSpace ℝ (Fin d) → ℝ}
-    (_hψ : ContDiffOn ℝ (⊤ : ℕ∞) ψ Ω) :
+    {ψ : EuclideanSpace ℝ (Fin d) → ℝ} :
     ∃ χ : EuclideanSpace ℝ (Fin d) → ℝ,
       ContDiff ℝ (⊤ : ℕ∞) χ ∧ HasCompactSupport χ ∧ tsupport χ ⊆ Ω ∧
       (∀ x ∈ K, χ x = 1) ∧ (∀ x ∈ K, fderiv ℝ χ x = 0) ∧

@@ -639,7 +639,7 @@ theorem RectifiableVarifold.tendsto_rescaled_weight_of_piece_blowup
     (N K : Set (EuclideanSpace ℝ (Fin (n + ℓ)))) (x : EuclideanSpace ℝ (Fin (n + ℓ)))
     (f : C_c(EuclideanSpace ℝ (Fin (n + ℓ)), ℝ)) {Γ L : ℝ}
     (hNm : MeasurableSet N) (hNfin : (μHE[n] : Measure (EuclideanSpace ℝ (Fin (n + ℓ)))) N ≠ ⊤)
-    (hKc : IsCompact K) (hKMN : K ⊆ M ∩ N) (_hxK : x ∈ K) (hθc : ContinuousWithinAt θ K x)
+    (hKc : IsCompact K) (hKMN : K ⊆ M ∩ N) (hθc : ContinuousWithinAt θ K x)
     (hΓ : ∀ ρ : ℝ, 0 < ρ →
       (μHE[n] : Measure (EuclideanSpace ℝ (Fin (n + ℓ)))) (N ∩ closedBall x ρ) ≤
         ENNReal.ofReal (Γ * ρ ^ n))
@@ -895,7 +895,7 @@ theorem RectifiableVarifold.ae_tendsto_rescaled_weight_piece
   have hL := hblow w hw (hxD w hw hFw) f
   rw [hFw] at hL
   exact RectifiableVarifold.tendsto_rescaled_weight_of_piece_blowup hM hθ hPm hPt (F '' C) (K k) x f hNm hNfin (hK k).1
-    (hK k).2.1 hk ((hK k).2.2 x hk) (hΓ x hxN) (hxA k fun h ↦ h hk) (hxB k fun h ↦ h hk) hL
+    (hK k).2.1 ((hK k).2.2 x hk) (hΓ x hxN) (hxA k fun h ↦ h hk) (hxB k fun h ↦ h hk) hL
 end
 
 end DifferentialGeometry.Analysis.GeometricMeasure.Varifold

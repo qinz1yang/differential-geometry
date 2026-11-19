@@ -33,11 +33,10 @@ theorem volume_preimage_eq_zero_of_contDiffOn_left_inv {E : Type*}
 theorem quasiMeasurePreserving_of_contDiffOn_bijection {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasureSpace E] [BorelSpace E] [Measure.IsAddHaarMeasure (volume : Measure E)]
-    {U V : Set E} (_hU : IsOpen U) (_hV : IsOpen V)
-    {phi psi : E → E} (hphi_m : Measurable phi) (_hphi : ContDiffOn ℝ 1 phi U)
+    {U V : Set E}
+    {phi psi : E → E} (hphi_m : Measurable phi)
     (hpsi : ContDiffOn ℝ 1 psi V) (hmaps : Set.MapsTo phi U V)
-    (hleft : Set.LeftInvOn psi phi U)
-    (_hright : Set.RightInvOn psi phi V) :
+    (hleft : Set.LeftInvOn psi phi U) :
     Measure.QuasiMeasurePreserving phi (volume.restrict U) (volume.restrict V) := by
   refine ⟨hphi_m, ?_⟩
   refine MeasureTheory.Measure.AbsolutelyContinuous.mk ?_

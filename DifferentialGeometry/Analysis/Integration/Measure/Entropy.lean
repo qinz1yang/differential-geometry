@@ -15,7 +15,7 @@ open Set MeasureTheory
 
 theorem integral_mul_log_ge_const_mul_log_mul_measure
     {X : Type*} [MeasurableSpace X] {μ : Measure X} [instμ : IsFiniteMeasure μ]
-    {f : X → ℝ} (hf : ∀ x, 0 < f x) (_hfint : Integrable f μ)
+    {f : X → ℝ} (hf : ∀ x, 0 < f x)
     (hflogint : Integrable (fun x => f x * Real.log (f x * μ.real univ)) μ)
     {B : Set X} (hB : MeasurableSet B) {c : ℝ} (hc : 0 < c)
     (hcB : ∀ x ∈ B, c ≤ f x) (hcA : 1 ≤ c * μ.real univ) :

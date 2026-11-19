@@ -20,8 +20,7 @@ theorem exists_basis_diagonalizing_of_quadraticForm_le
     (hg_symm : ∀ v w, g v w = g w v)
     (hg_pos : ∀ v, v ≠ 0 → 0 < g v v)
     (hh_symm : ∀ v w, h v w = h w v)
-    (_hh_pos : ∀ v, v ≠ 0 → 0 < h v v)
-    {C : ℝ} (_hC : 1 ≤ C)
+    {C : ℝ}
     (hle : ∀ v, C⁻¹ * g v v ≤ h v v ∧ h v v ≤ C * g v v) :
     ∃ b : Module.Basis (Fin (Module.finrank ℝ V)) ℝ V,
       ∃ mu : Fin (Module.finrank ℝ V) → ℝ,
@@ -96,8 +95,7 @@ theorem exists_orthonormal_basis_diagonalizing
     (hgsymm : ∀ x y, g x y = g y x)
     (hhsymm : ∀ x y, h x y = h y x)
     (hg : ∀ v, v ≠ 0 → 0 < g v v)
-    (hh : ∀ v, v ≠ 0 → 0 < h v v)
-    {C : ℝ} (hC : 1 ≤ C)
+    {C : ℝ}
     (hequiv : ∀ v, C⁻¹ * g v v ≤ h v v ∧ h v v ≤ C * g v v) :
     ∃ b : Module.Basis (Fin (Module.finrank ℝ V)) ℝ V,
       (∀ i j, g (b i) (b j) = if i = j then 1 else 0) ∧
@@ -105,7 +103,7 @@ theorem exists_orthonormal_basis_diagonalizing
         (∀ i j, h (b i) (b j) = if i = j then μ i else 0) ∧
         ∀ i, C⁻¹ ≤ μ i ∧ μ i ≤ C := by
   obtain ⟨b, μ, hbound, hgorth, hhdiag⟩ :=
-    exists_basis_diagonalizing_of_quadraticForm_le g h hgsymm hg hhsymm hh hC hequiv
+    exists_basis_diagonalizing_of_quadraticForm_le g h hgsymm hg hhsymm hequiv
   exact ⟨b, hgorth, μ, hhdiag, hbound⟩
 
 end LinearMap

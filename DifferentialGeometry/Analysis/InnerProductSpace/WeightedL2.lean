@@ -420,7 +420,7 @@ lemma inclusion_weighted_summable (w v : ι → ℝ)
   intro i
   exact mul_le_mul_of_nonneg_right (hwv i) (sq_nonneg _)
 
-def inclusion (w v : ι → ℝ) (hw : ∀ i, 0 < w i) (_hv : ∀ i, 0 < v i)
+def inclusion (w v : ι → ℝ) (hw : ∀ i, 0 < w i)
     [Fact (∀ i, 0 < w i)] [Fact (∀ i, 0 < v i)]
     (hwv : ∀ i, w i ≤ v i) : WeightedL2 v →L[ℝ] WeightedL2 w := by
   refine LinearMap.mkContinuous
@@ -464,22 +464,22 @@ def inclusion (w v : ι → ℝ) (hw : ∀ i, 0 < w i) (_hv : ∀ i, 0 < v i)
     exact (sq_le_sq₀ h1 h2).mp h_sq_le
 
 @[simp] lemma inclusion_coeff (w v : ι → ℝ) (hw : ∀ i, 0 < w i)
-    (hv : ∀ i, 0 < v i) [Fact (∀ i, 0 < w i)] [Fact (∀ i, 0 < v i)]
+    [Fact (∀ i, 0 < w i)] [Fact (∀ i, 0 < v i)]
     (hwv : ∀ i, w i ≤ v i)
     (S : WeightedL2 v) :
-    (inclusion w v hw hv hwv S).coeff = S.coeff := rfl
+    (inclusion w v hw hwv S).coeff = S.coeff := rfl
 
 @[simp] lemma inclusion_coeff_apply (w v : ι → ℝ) (hw : ∀ i, 0 < w i)
-    (hv : ∀ i, 0 < v i) [Fact (∀ i, 0 < w i)] [Fact (∀ i, 0 < v i)]
+    [Fact (∀ i, 0 < w i)] [Fact (∀ i, 0 < v i)]
     (hwv : ∀ i, w i ≤ v i)
     (S : WeightedL2 v) (i : ι) :
-    (inclusion w v hw hv hwv S).coeff i = S.coeff i := rfl
+    (inclusion w v hw hwv S).coeff i = S.coeff i := rfl
 
 theorem norm_inclusion_apply_le (w v : ι → ℝ) (hw : ∀ i, 0 < w i)
-    (hv : ∀ i, 0 < v i) [Fact (∀ i, 0 < w i)] [Fact (∀ i, 0 < v i)]
+    [Fact (∀ i, 0 < w i)] [Fact (∀ i, 0 < v i)]
     (hwv : ∀ i, w i ≤ v i)
     (S : WeightedL2 v) :
-    ‖inclusion w v hw hv hwv S‖ ≤ ‖S‖ := by
+    ‖inclusion w v hw hwv S‖ ≤ ‖S‖ := by
   change ‖(⟨S.coeff, inclusion_weighted_summable w v hw hwv S⟩ : WeightedL2 w)‖
     ≤ ‖S‖
   have h_t_sq :
@@ -508,16 +508,16 @@ theorem norm_inclusion_apply_le (w v : ι → ℝ) (hw : ∀ i, 0 < w i)
   exact (sq_le_sq₀ h1 h2).mp h_sq_le
 
 theorem inclusion_opNorm_le_one (w v : ι → ℝ) (hw : ∀ i, 0 < w i)
-    (hv : ∀ i, 0 < v i) [Fact (∀ i, 0 < w i)] [Fact (∀ i, 0 < v i)]
+    [Fact (∀ i, 0 < w i)] [Fact (∀ i, 0 < v i)]
     (hwv : ∀ i, w i ≤ v i) :
-    ‖inclusion w v hw hv hwv‖ ≤ 1 :=
+    ‖inclusion w v hw hwv‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one
-    (fun S => by simpa using norm_inclusion_apply_le w v hw hv hwv S)
+    (fun S => by simpa using norm_inclusion_apply_le w v hw hwv S)
 
 theorem inclusion_injective (w v : ι → ℝ) (hw : ∀ i, 0 < w i)
-    (hv : ∀ i, 0 < v i) [Fact (∀ i, 0 < w i)] [Fact (∀ i, 0 < v i)]
+    [Fact (∀ i, 0 < w i)] [Fact (∀ i, 0 < v i)]
     (hwv : ∀ i, w i ≤ v i) :
-    Function.Injective (inclusion w v hw hv hwv) := by
+    Function.Injective (inclusion w v hw hwv) := by
   intro S T hST
   ext i
   have h := congrArg (fun U => (U : WeightedL2 w).coeff i) hST
@@ -525,18 +525,18 @@ theorem inclusion_injective (w v : ι → ℝ) (hw : ∀ i, 0 < w i)
 
 theorem inclusion_refl (w : ι → ℝ) (hw : ∀ i, 0 < w i)
     [Fact (∀ i, 0 < w i)] :
-    inclusion w w hw hw (fun i => le_refl (w i)) =
+    inclusion w w hw (fun i => le_refl (w i)) =
       ContinuousLinearMap.id ℝ (WeightedL2 w) := by
   refine ContinuousLinearMap.ext (fun S => ?_)
   ext i
   simp only [inclusion_coeff_apply, ContinuousLinearMap.id_apply]
 
 theorem inclusion_trans (w v u : ι → ℝ) (hw : ∀ i, 0 < w i)
-    (hv : ∀ i, 0 < v i) (hu : ∀ i, 0 < u i)
+    (hv : ∀ i, 0 < v i)
     [Fact (∀ i, 0 < w i)] [Fact (∀ i, 0 < v i)] [Fact (∀ i, 0 < u i)]
     (hwv : ∀ i, w i ≤ v i) (hvu : ∀ i, v i ≤ u i) :
-    inclusion w u hw hu (fun i => (hwv i).trans (hvu i)) =
-      (inclusion w v hw hv hwv).comp (inclusion v u hv hu hvu) := by
+    inclusion w u hw (fun i => (hwv i).trans (hvu i)) =
+      (inclusion w v hw hwv).comp (inclusion v u hv hvu) := by
   refine ContinuousLinearMap.ext (fun S => ?_)
   ext i
   simp only [inclusion_coeff_apply, ContinuousLinearMap.coe_comp,

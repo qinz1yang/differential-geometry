@@ -77,7 +77,7 @@ section ChoiceGluing
 
 variable {X : Type u} {ι : Type v} {Y : Type w}
 
-noncomputable def glueDisjointFields (D : ι → Set X) (_hD : Pairwise (Disjoint on D))
+noncomputable def glueDisjointFields (D : ι → Set X)
     (f : ι → X → Y) (defaultValue : Y) (x : X) : Y := by
   classical
   exact if hx : ∃ i, x ∈ D i then f hx.choose x else defaultValue
@@ -85,7 +85,7 @@ noncomputable def glueDisjointFields (D : ι → Set X) (_hD : Pairwise (Disjoin
 private theorem glueDisjointFields_of_mem (D : ι → Set X)
     (hD : Pairwise (Disjoint on D)) (f : ι → X → Y) (defaultValue : Y)
     {i : ι} {x : X} (hx : x ∈ D i) :
-    glueDisjointFields D hD f defaultValue x = f i x := by
+    glueDisjointFields D f defaultValue x = f i x := by
   classical
   have hex : ∃ i, x ∈ D i := ⟨i, hx⟩
   rw [glueDisjointFields, dite_eq_left hex]
@@ -95,19 +95,19 @@ private theorem glueDisjointFields_of_mem (D : ι → Set X)
   rw [hi]
 
 private theorem glueDisjointFields_of_notMem (D : ι → Set X)
-    (hD : Pairwise (Disjoint on D)) (f : ι → X → Y) (defaultValue : Y) {x : X}
+    (f : ι → X → Y) (defaultValue : Y) {x : X}
     (hx : x ∉ ⋃ i, D i) :
-    glueDisjointFields D hD f defaultValue x = defaultValue := by
+    glueDisjointFields D f defaultValue x = defaultValue := by
   classical
   unfold glueDisjointFields
   apply dite_eq_right
   simpa only [mem_iUnion] using hx
 
 private theorem glueDisjointFields_property (D : ι → Set X)
-    (hD : Pairwise (Disjoint on D)) (f : ι → X → Y)
+    (f : ι → X → Y)
     (defaultValue : Y) {P : Y → Prop} (hdefault : P defaultValue)
     (hf : ∀ i x, x ∈ D i → P (f i x)) (x : X) :
-    P (glueDisjointFields D hD f defaultValue x) := by
+    P (glueDisjointFields D f defaultValue x) := by
   classical
   unfold glueDisjointFields
   split
@@ -123,7 +123,7 @@ private theorem measurable_glueDisjointFields (D : ι → Set X)
     (hcount : ∀ C : Set X, IsCompact C → {i | (D i ∩ C).Nonempty}.Countable)
     (f : ι → X → Y) (hf : ∀ i, Measurable (f i)) (defaultValue : Y) :
     @Measurable X Y μ.toOuterMeasure.caratheodory _
-      (glueDisjointFields D hdisj f defaultValue) := by
+      (glueDisjointFields D f defaultValue) := by
   classical
   apply (isRadonOuterMeasure_toOuterMeasure μ).measurable_of_inter_isCompact
   intro C hC A hA
@@ -133,7 +133,7 @@ private theorem measurable_glueDisjointFields (D : ι → Set X)
     MeasurableSet.biUnion hJ fun i _ => hD i
   have hpre : MeasurableSet (⋃ i ∈ J, D i ∩ C ∩ (f i ⁻¹' A)) :=
     MeasurableSet.biUnion hJ fun i _ => ((hD i).inter hC.measurableSet).inter (hf i hA)
-  have heq : (glueDisjointFields D hdisj f defaultValue ⁻¹' A) ∩ C =
+  have heq : (glueDisjointFields D f defaultValue ⁻¹' A) ∩ C =
       (⋃ i ∈ J, D i ∩ C ∩ (f i ⁻¹' A)) ∪
         (if defaultValue ∈ A then C \ ⋃ i ∈ J, D i else ∅) := by
     ext x
@@ -147,7 +147,7 @@ private theorem measurable_glueDisjointFields (D : ι → Set X)
           using hxA
       · have hxu : x ∉ ⋃ i, D i := by simpa only [mem_iUnion] using hx
         have hd : defaultValue ∈ A := by
-          simpa only [mem_preimage, glueDisjointFields_of_notMem D hdisj f defaultValue hxu]
+          simpa only [mem_preimage, glueDisjointFields_of_notMem D f defaultValue hxu]
             using hxA
         apply Or.inr
         rw [ite_eq_left hd]
@@ -167,7 +167,7 @@ private theorem measurable_glueDisjointFields (D : ι → Set X)
             intro h
             obtain ⟨i, hxi⟩ := mem_iUnion.mp h
             exact hx.2 (mem_iUnion₂.mpr ⟨i, ⟨x, hxi, hx.1⟩, hxi⟩)
-          simpa only [mem_preimage, glueDisjointFields_of_notMem D hdisj f defaultValue hxu]
+          simpa only [mem_preimage, glueDisjointFields_of_notMem D f defaultValue hxu]
             using hd
         · exact hx.elim
   rw [heq]
@@ -241,7 +241,7 @@ theorem exists_measurable_gluing_on_compact_supports
   let S : ι → Set X := fun i => (μ.restrict (K i)).support
   let D := disjointCore S
   have hDdisj : Pairwise (Disjoint on D) := pairwise_disjoint_disjointCore S
-  let ν := glueDisjointFields D hDdisj f defaultValue
+  let ν := glueDisjointFields D f defaultValue
   have hDcount (C : Set X) (hC : IsCompact C) :
       {i | (D i ∩ C).Nonempty}.Countable := by
     apply (countable_restricted_supports_meeting_compact μ K hK hdisj hC).mono
@@ -259,7 +259,7 @@ theorem exists_measurable_gluing_on_compact_supports
     · obtain ⟨i, hxi⟩ := hx
       exact Or.inr ⟨i, support_restrict_subset_of_isCompact μ (hK i) hxi.1,
         glueDisjointFields_of_mem D hDdisj f defaultValue hxi⟩
-    · exact Or.inl (glueDisjointFields_of_notMem D hDdisj f defaultValue
+    · exact Or.inl (glueDisjointFields_of_notMem D f defaultValue
         (by simpa only [mem_iUnion] using hx))
 
 omit hK hdisj

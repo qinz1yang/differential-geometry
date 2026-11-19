@@ -789,7 +789,7 @@ theorem morseReducedFamily_separating (a : MorseModel (n + 1) → MorseModel (n 
     simpa [B, clmBilin, morseConsLinear, morsePivot, morseFirstBasisVector, morseCons] using hpiv
   have hschur :=
     DifferentialGeometry.Tensor.QuadraticForm.schurComplement_separatingLeft B hBpiv hBsep
-  have hEq : DifferentialGeometry.Tensor.QuadraticForm.schurComplement B hBpiv =
+  have hEq : DifferentialGeometry.Tensor.QuadraticForm.schurComplement B =
       morseReducedFamily (clmBilin a) 0 := by
     ext u v
     simp [DifferentialGeometry.Tensor.QuadraticForm.schurComplement_apply, B, clmBilin,

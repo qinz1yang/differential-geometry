@@ -73,7 +73,7 @@ theorem basisInvMetric_isInverse {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
       DifferentialGeometry.Analysis.InnerProductSpace.basisInvCoefficient,
       tangentFlatEquiv_apply] using
       DifferentialGeometry.Analysis.InnerProductSpace.sum_basisInvCoefficient_mul_apply
-        (tangentFlatEquiv (I := I) g x) (fun v w => g.symm x v w) basis i j
+        (tangentFlatEquiv (I := I) g x) basis i j
   · simpa [basisInvMetric,
       DifferentialGeometry.Analysis.InnerProductSpace.basisInvCoefficient,
       tangentFlatEquiv_apply] using

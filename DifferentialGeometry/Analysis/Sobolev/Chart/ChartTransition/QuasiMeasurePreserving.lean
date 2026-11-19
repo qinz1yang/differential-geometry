@@ -145,10 +145,8 @@ private theorem chartTransitionEuclidRestr_quasiMeasurePreserving_restrict
       (chartTransitionEuclid_mapsTo_overlap (I := I) (M := M) α γ hy)]
     exact chartTransitionEuclid_left_inv (I := I) (M := M) α γ hy
   exact DifferentialGeometry.Analysis.Integration.Measure.quasiMeasurePreserving_of_contDiffOn_bijection
-    (chartOverlapEuclid_isOpen (I := I) (M := M) γ α)
-    (chartOverlapEuclid_isOpen (I := I) (M := M) α γ)
     (chartTransitionEuclidRestr_measurable (I := I) (M := M) γ α)
-    hphi hpsi hmap hleft hright
+    hpsi hmap hleft
 
 theorem chartTransitionEuclid_quasiMeasurePreserving_restrict
     [I.Boundaryless] (γ α : M) :

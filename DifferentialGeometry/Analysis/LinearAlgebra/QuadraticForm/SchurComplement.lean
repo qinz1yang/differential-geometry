@@ -15,8 +15,7 @@ open LinearMap
 
 variable {W : Type*} [AddCommGroup W] [Module ℝ W]
 
-def schurComplement (B : LinearMap.BilinForm ℝ (ℝ × W))
-    (_hpiv : B (1, 0) (1, 0) ≠ 0) : LinearMap.BilinForm ℝ W :=
+def schurComplement (B : LinearMap.BilinForm ℝ (ℝ × W)) : LinearMap.BilinForm ℝ W :=
   LinearMap.mk₂ ℝ
     (fun v w => B (0, v) (0, w) -
       B (0, v) (1, 0) * B (1, 0) (0, w) / B (1, 0) (1, 0))
@@ -47,8 +46,8 @@ def schurComplement (B : LinearMap.BilinForm ℝ (ℝ × W))
 
 @[simp]
 theorem schurComplement_apply (B : LinearMap.BilinForm ℝ (ℝ × W))
-    (hpiv : B (1, 0) (1, 0) ≠ 0) (v w : W) :
-    schurComplement B hpiv v w =
+    (v w : W) :
+    schurComplement B v w =
       B (0, v) (0, w) -
         B (0, v) (1, 0) * B (1, 0) (0, w) / B (1, 0) (1, 0) := by
   simp only [schurComplement, LinearMap.mk₂_apply]
@@ -82,7 +81,7 @@ theorem bilinForm_completeSquare_sign_sqrt (B : LinearMap.BilinForm ℝ (ℝ × 
 
 theorem schurComplement_separatingLeft (B : LinearMap.BilinForm ℝ (ℝ × W))
     (hpiv : B (1, 0) (1, 0) ≠ 0) (hsep : B.SeparatingLeft) :
-    (schurComplement B hpiv).SeparatingLeft := by
+    (schurComplement B).SeparatingLeft := by
   intro v hv
   let p : ℝ := B (1, 0) (1, 0)
   let c : ℝ := B (0, v) (1, 0)

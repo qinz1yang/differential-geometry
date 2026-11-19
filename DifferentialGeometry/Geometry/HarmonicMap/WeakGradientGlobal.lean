@@ -40,7 +40,7 @@ theorem exists_weak_gradient_norm_sq_le_pullback_metric
   intro d Ω hΩ f hf hfK
   apply ae_all_iff.mpr
   intro j
-  refine MeasureTheory.ae_restrict_of_locally_ae hΩ ?_
+  refine MeasureTheory.ae_restrict_of_locally_ae ?_
   intro x hx
   obtain ⟨a, ha, haΩ⟩ := Metric.mem_nhds_iff.mp (hΩ.mem_nhds hx)
   refine ⟨Metric.ball x (a / 2), Metric.isOpen_ball,

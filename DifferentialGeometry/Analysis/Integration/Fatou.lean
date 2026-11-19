@@ -87,7 +87,7 @@ theorem tendsto_integral_le_integral_of_eventually_le
 
 theorem lowerSemicontinuousAt_integral_of_continuousAt_of_integrable_le
     {X : Type*} [TopologicalSpace X] [FirstCountableTopology X] {x₀ : X} {μ : Measure ℝ} {s : Set ℝ}
-    (_hs : MeasurableSet s) (_hμ : μ s ≠ ∞) {f : X → ℝ → ℝ} {g : ℝ → ℝ}
+    {f : X → ℝ → ℝ} {g : ℝ → ℝ}
     (hg : Integrable g (μ.restrict s))
     (hgf : ∀ x, ∀ᵐ r ∂(μ.restrict s), g r ≤ f x r)
     (hf : ∀ x, Integrable (f x) (μ.restrict s))

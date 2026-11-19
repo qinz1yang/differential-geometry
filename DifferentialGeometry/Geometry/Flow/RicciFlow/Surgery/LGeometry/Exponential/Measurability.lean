@@ -177,7 +177,7 @@ private theorem lowerSemicontinuousAt_integral_pieceLagrangian
     filter_upwards [ae_restrict_mem measurableSet_Ioo] with r hr
     exact continuousAt_pieceLagrangian hv hZ₀ j hr
   exact MeasureTheory.lowerSemicontinuousAt_integral_of_continuousAt_of_integrable_le
-    (X := ThreeSpace) (x₀ := Z₀) (μ := volume) (s := I) measurableSet_Ioo hIfin hg hbound hfint hcont
+    (X := ThreeSpace) (x₀ := Z₀) (μ := volume) (s := I) hg hbound hfint hcont
 
 private theorem historyLCurve_last_zero (Z : H.historyLExpDomain hle T v p) :
     H.historyLCurve hle T v p Z ⟨last, hle, le_rfl⟩ 0 = p := by

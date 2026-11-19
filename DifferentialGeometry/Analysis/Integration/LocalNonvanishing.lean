@@ -23,7 +23,7 @@ theorem exists_integral_sq_threshold_of_holder {X Y : Type*}
     [MeasureTheory.IsFiniteMeasureOnCompacts (volume : Measure X)]
     [Measure.IsOpenPosMeasure (volume : Measure X)]
     [NormedAddCommGroup Y]
-    {R alpha H : ℝ} (hR : 0 < R) (halpha : 0 < alpha) (_hH : 0 ≤ H)
+    {R alpha H : ℝ} (hR : 0 < R) (halpha : 0 < alpha)
     {e : Y} (he : ‖e‖ = 1) :
     ∃ epsilon > 0, ∀ G : X → Y,
       (∀ x ∈ Metric.ball (0 : X) R, ∀ y ∈ Metric.ball (0 : X) R,
@@ -35,7 +35,7 @@ theorem exists_integral_sq_threshold_of_holder {X Y : Type*}
     continuous_const.mul (continuous_norm.rpow_const (fun _ => Or.inr halpha.le))
   have hcenter : H * ‖(0 : X)‖ ^ alpha < 1 / 2 := by
     rw [norm_zero, Real.zero_rpow halpha.ne']
-    nlinarith [_hH]
+    nlinarith
   have hsmallN : ∀ᶠ x : X in 𝓝 0, H * ‖x‖ ^ alpha < 1 / 2 :=
     hmod.continuousAt.eventually (gt_mem_nhds hcenter)
   obtain ⟨r, hr, hrsmall⟩ := Metric.mem_nhds_iff.mp hsmallN

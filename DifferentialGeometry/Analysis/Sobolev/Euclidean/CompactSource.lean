@@ -73,7 +73,7 @@ theorem integral_tensor_of_compact_source_support
       (by
         filter_upwards [hS] with p hp
         intro hpK
-        rw [hp hpK, mul_zero]) hψ
+        rw [hp hpK, mul_zero])
   have hχψs : tsupport (fun x => χ x * ψ x) ⊆ Ω := tsupport_mul_subset_left.trans hχs
   have hχψ : ContDiff ℝ (⊤ : ℕ∞) (fun x => χ x * ψ x) :=
     (hχ.contDiffOn.mul hψ).contDiff_of_tsupport_subset hΩ hχψs

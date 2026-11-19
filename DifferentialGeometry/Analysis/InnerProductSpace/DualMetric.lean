@@ -255,7 +255,6 @@ theorem basisInvCoefficient_symm (B : V ≃ₗ[ℝ] Module.Dual ℝ V)
           rw [basisInvCoefficient, B.apply_symm_apply]
 
 theorem sum_basisInvCoefficient_mul_apply (B : V ≃ₗ[ℝ] Module.Dual ℝ V)
-    (_hBsymm : ∀ v w : V, B v w = B w v)
     (basis : Module.Basis ι ℝ V) (i j : ι) :
     (∑ k : ι, basisInvCoefficient B basis i k * B (basis k) (basis j)) =
       (if i = j then 1 else 0) := by
@@ -288,7 +287,7 @@ theorem sum_apply_mul_basisInvCoefficient (B : V ≃ₗ[ℝ] Module.Dual ℝ V)
           rw [basisInvCoefficient_symm B hBsymm basis k j, hBsymm (basis i) (basis k)]
           ring
     _ = (if j = i then 1 else 0) :=
-        sum_basisInvCoefficient_mul_apply B hBsymm basis j i
+        sum_basisInvCoefficient_mul_apply B basis j i
     _ = (if i = j then 1 else 0) := by
           by_cases hij : i = j
           · subst hij

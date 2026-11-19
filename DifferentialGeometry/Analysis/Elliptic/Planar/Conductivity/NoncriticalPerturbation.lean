@@ -29,7 +29,7 @@ theorem exists_l2_threshold_for_nonzero_at_center_of_uniform_holder
       G 0 ≠ 0 := by
   obtain ⟨epsilon, hepsilon, hthreshold⟩ :=
     exists_integral_sq_threshold_of_holder (X := V) (Y := V)
-      (R := R) (alpha := 1 / 2) (H := (H : ℝ)) hR (by norm_num) H.coe_nonneg he
+      (R := R) (alpha := 1 / 2) (H := (H : ℝ)) hR (by norm_num) he
   refine ⟨epsilon, hepsilon, ?_⟩
   intro G hHolder hInt hError
   exact hthreshold G hHolder hInt hError

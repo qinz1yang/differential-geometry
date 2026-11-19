@@ -50,7 +50,7 @@ theorem surfaceEntropy_ge_of_ball (g : SmoothRiemannianMetric I M)
     exact hcont.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
   have h := DifferentialGeometry.Analysis.Integration.Measure.integral_mul_log_ge_const_mul_log_mul_measure
     (μ := riemannianVolumeMeasure I M g) (instμ := hfin) (f := metricScalarAt g)
-    hpos hfint hflogint hB hc hcB
+    hpos hflogint hB hc hcB
     (by simpa only [surfaceArea] using hcA)
   simpa only [surfaceEntropy, surfaceArea] using h
 

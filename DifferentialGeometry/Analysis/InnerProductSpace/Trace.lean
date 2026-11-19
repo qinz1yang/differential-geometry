@@ -50,7 +50,7 @@ namespace LinearMap
 
 theorem abs_trace_le_of_norm_le_mul_norm
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-    (A : E →ₗ[ℝ] E) {c : ℝ} (_hc : 0 ≤ c)
+    (A : E →ₗ[ℝ] E) {c : ℝ}
     (hA : ∀ v, ‖A v‖ ≤ c * ‖v‖) :
     |LinearMap.trace ℝ E A| ≤ (Module.finrank ℝ E : ℝ) * c := by
   classical
@@ -112,7 +112,8 @@ theorem abs_trace_le_of_sqrt_apply_le_mul_sqrt_apply
     intro v
     rw [norm_eq_sqrt_real_inner (A v), norm_eq_sqrt_real_inner v, hinner, hinner]
     exact hA v
-  exact abs_trace_le_of_norm_le_mul_norm A hc hA'
+  have hc_nonneg : 0 ≤ c := hc
+  exact abs_trace_le_of_norm_le_mul_norm A hA'
 
 end LinearMap
 

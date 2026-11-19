@@ -13,7 +13,7 @@ namespace MeasureTheory
 
 theorem ae_restrict_of_locally_ae
     {X : Type*} [TopologicalSpace X] [HereditarilyLindelofSpace X]
-    [MeasurableSpace X] {μ : Measure X} {Ω : Set X} (_hΩ : IsOpen Ω)
+    [MeasurableSpace X] {μ : Measure X} {Ω : Set X}
     {P : X → Prop}
     (h : ∀ x ∈ Ω, ∃ U : Set X, IsOpen U ∧ x ∈ U ∧ U ⊆ Ω ∧
       ∀ᵐ y ∂μ.restrict U, P y) :

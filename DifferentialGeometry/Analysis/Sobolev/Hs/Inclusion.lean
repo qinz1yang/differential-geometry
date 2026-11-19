@@ -106,7 +106,6 @@ lemma norm_inclusionFun_le {τ σ : ℝ} (hτσ : τ ≤ σ)
         (fun i : EigenIdx (I := I) (M := M) g =>
           scalarSobolevWeight (I := I) (M := M) i σ)
         (fun i => scalarSobolevWeight_pos (I := I) (M := M) i τ)
-        (fun i => scalarSobolevWeight_pos (I := I) (M := M) i σ)
         (fun i => scalarSobolevWeight_mono (I := I) (M := M) i hτσ)
         (eσ T) := by
     ext i
@@ -121,7 +120,6 @@ lemma norm_inclusionFun_le {τ σ : ℝ} (hτσ : τ ≤ σ)
           (fun i : EigenIdx (I := I) (M := M) g =>
             scalarSobolevWeight (I := I) (M := M) i σ)
           (fun i => scalarSobolevWeight_pos (I := I) (M := M) i τ)
-          (fun i => scalarSobolevWeight_pos (I := I) (M := M) i σ)
           (fun i => scalarSobolevWeight_mono (I := I) (M := M) i hτσ)
           (eσ T)‖ := by
             rw [hmap]
@@ -132,7 +130,6 @@ lemma norm_inclusionFun_le {τ σ : ℝ} (hτσ : τ ≤ σ)
           (fun i : EigenIdx (I := I) (M := M) g =>
             scalarSobolevWeight (I := I) (M := M) i σ)
           (fun i => scalarSobolevWeight_pos (I := I) (M := M) i τ)
-          (fun i => scalarSobolevWeight_pos (I := I) (M := M) i σ)
           (fun i => scalarSobolevWeight_mono (I := I) (M := M) i hτσ)
           (eσ T)
     _ = ‖T‖ := by

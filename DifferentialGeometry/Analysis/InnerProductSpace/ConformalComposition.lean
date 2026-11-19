@@ -13,7 +13,6 @@ open scoped RealInnerProductSpace
 
 theorem isConformalMap_of_comp_of_injective {F : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℝ F] (B : ℂ →L[ℝ] F) (A : ℂ →L[ℝ] ℂ)
-    (_hB : Function.Injective B) (_hA : Function.Injective A)
     (hBc : IsConformalMap B) (hBAc : IsConformalMap (B.comp A)) :
     IsConformalMap A := by
   rw [isConformalMap_iff] at hBc hBAc ⊢
