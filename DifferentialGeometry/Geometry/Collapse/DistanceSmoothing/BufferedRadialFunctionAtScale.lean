@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.JointWitnessConeRadial
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RadialFunction
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 public import Mathlib.Analysis.Calculus.ImplicitContDiff

@@ -22,7 +22,7 @@ open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.MetricGeometry
 open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -70,7 +70,7 @@ theorem exists_radialFunction_of_kleinerLottApprox (g : SmoothRiemannianMetric I
       {x : M | 1 / 20 < dist x p ∧ dist x p < 20} := fun x hx =>
     ⟨by linarith [hx.1], by linarith [hx.2]⟩
   obtain ⟨F, O, hO, hCO, hFO, hclose, hout, hlip, hLip⟩ :=
-    exists_localized_point_distance_smoothing g hEnorm hε (isOpen_radialShell p _ _) hpU
+    DifferentialGeometry.Geometry.Collapse.exists_localized_point_distance_smoothing g hEnorm hε (isOpen_radialShell p _ _) hpU
       (minimizingDirectionsTo_pairwise_lt_of_kleinerLottApprox g hEnorm φ H hsec
         (by positivity) hδ) hCc hCU he
   exact ⟨F, hLip, ⟨O, hO, hCO, hFO⟩, hclose, hout, hlip,
@@ -137,7 +137,7 @@ theorem exists_buffered_radialFunction_of_kleinerLottApprox (g : SmoothRiemannia
       {x : M | 1 / 20 < dist x p ∧ dist x p < 20} := fun x hx =>
     ⟨by linarith [hx.1], by linarith [hx.2]⟩
   obtain ⟨F, O, hO, hCO, hFO, hclose, hout, hlip, hLip⟩ :=
-    exists_localized_point_distance_smoothing g hEnorm hε (isOpen_radialShell p _ _) hpU
+    DifferentialGeometry.Geometry.Collapse.exists_localized_point_distance_smoothing g hEnorm hε (isOpen_radialShell p _ _) hpU
       (minimizingDirectionsTo_pairwise_lt_of_kleinerLottApprox g hEnorm φ H hsec
         (by positivity) hδ) hCc hCU he
   have hCO' : {x : M | 1 / 10 ≤ dist x p ∧ dist x p ≤ 10} ⊆ O := fun x hx =>
@@ -194,4 +194,4 @@ theorem exists_annularCutoff_of_kleinerLottApprox (g : SmoothRiemannianMetric I 
     Topology.MetricSpace.hasCompactSupport_annularCutoff_comp_radial (fun _ ht => cutoffProfile_eq_zero ht) p hclose',
     h2, h3, h4, h5⟩
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Comparison.DistanceSmoothing

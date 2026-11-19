@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.AnnularCutoffComp
-public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.RadialFunction
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RadialFunction
 public import DifferentialGeometry.Geometry.Collapse.GoodAnnulusConeScaleFull
 public import DifferentialGeometry.Geometry.Collapse.GoodAnnulusConeScaleRiemannian
 public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace

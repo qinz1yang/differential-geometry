@@ -497,7 +497,7 @@ theorem injective_mfderiv_pullSndU_assembled (q₀ : annulusSurface.{u}.Carrier 
         ((SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1)) ∞ G y₀ :=
       (pullFibration F hE hrange).smooth.contMDiffAt.prodMk
         ((τu.contMDiffOn_angle _ hv0).contMDiffAt
-          ((FibreCoordinate.isOpen_preimage _).mem_nhds hv0))
+          ((IsOpen.preimage (pullFibration F hE hrange).projection.continuous (rightOpen.{u} ⊔ leftOpen.{u}).isOpen).mem_nhds hv0))
     have hH : MDifferentiableAt C.model
         ((SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1)) (G ∘ sec) (pullSndU y₀) := by
       have := (hsec0 ▸ hG).comp (pullSndU y₀) hsec
@@ -522,7 +522,7 @@ theorem injective_mfderiv_pullSndU_assembled (q₀ : annulusSurface.{u}.Carrier 
       (pullFibration F hE hrange).smooth.contMDiffAt.prodMk
         (((contMDiff_inv (𝓡 1) ∞).contMDiffAt).comp y₀
           (((τu.contMDiffOn_angle _ hv0).contMDiffAt
-            ((FibreCoordinate.isOpen_preimage _).mem_nhds hv0)).comp y₀
+            ((IsOpen.preimage (pullFibration F hE hrange).projection.continuous (rightOpen.{u} ⊔ leftOpen.{u}).isOpen).mem_nhds hv0)).comp y₀
               ((contMDiff_deckT F hE hrange) y₀)))
     have hH : MDifferentiableAt C.model
         ((SurfaceModel.model annulusSurface.{u}.kind).prod (𝓡 1)) (G ∘ sec) (pullSndU y₀) := by

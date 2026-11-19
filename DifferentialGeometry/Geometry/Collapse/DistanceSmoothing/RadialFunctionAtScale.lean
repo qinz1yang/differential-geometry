@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.AnnularAdaptedCoordinates
-public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.RadialFunction
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RadialFunction
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 public import Mathlib.Analysis.Calculus.ImplicitContDiff

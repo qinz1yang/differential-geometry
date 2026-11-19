@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.AnnularAdaptedCoordinates
-public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.RadialFunction
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RadialFunction
 
 @[expose] public section
 

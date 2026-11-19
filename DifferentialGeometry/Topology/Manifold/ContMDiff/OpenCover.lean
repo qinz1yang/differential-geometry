@@ -57,4 +57,16 @@ theorem contMDiffOn_of_open_cover_prod
   · change f (t, x) = f (t, (hloc.localInverse x : M))
     rw [hleft]
 
+
+theorem contMDiff_of_eqOn_compl {f g : M → N} {K U : Set M} (hK : IsClosed K)
+    (hKU : K ⊆ U) (hU : IsOpen U) (hf : ContMDiffOn J L ∞ f U)
+    (hg : ContMDiff J L ∞ g) (hfg : ∀ b ∉ K, f b = g b) :
+    ContMDiff J L ∞ f := by
+  intro b
+  by_cases hb : b ∈ U
+  · exact hf.contMDiffAt (hU.mem_nhds hb)
+  · have hbK : b ∉ K := fun h => hb (hKU h)
+    exact (hg b).congr_of_eventuallyEq
+      (Filter.eventually_of_mem (hK.isOpen_compl.mem_nhds hbK) fun y hy => hfg y hy)
+
 end DifferentialGeometry

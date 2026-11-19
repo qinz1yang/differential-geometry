@@ -654,6 +654,7 @@ public import DifferentialGeometry.Analysis.Calculus.Manifold.RegularLevel
 public import DifferentialGeometry.Analysis.Calculus.Manifold.RicciChartDifference
 public import DifferentialGeometry.Analysis.Calculus.Manifold.RiemannChartBounds
 public import DifferentialGeometry.Analysis.Calculus.Manifold.RiemannianAbsolutelyContinuous
+public import DifferentialGeometry.Analysis.Calculus.Manifold.Slice
 public import DifferentialGeometry.Analysis.Calculus.Manifold.Smoothness
 public import DifferentialGeometry.Analysis.Calculus.Manifold.TensorFiberNormBounds
 public import DifferentialGeometry.Analysis.Calculus.Manifold.ValZeroDerivative
@@ -6790,7 +6791,6 @@ public import DifferentialGeometry.Geometry.Collapse.DihedralZeroSublevelSelecte
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.BufferedRadialFunctionAtScale
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.BufferedRadialFunctionAtScaleApplications
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.Applications
-public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.RadialFunction
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.RadialFunctionAtScale
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.RadialFunctionAtScaleApplications
 public import DifferentialGeometry.Geometry.Collapse.EdgeAdaptedStability
@@ -8568,6 +8568,7 @@ public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.LongTes
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RadialAdaptedCoordinates
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RadialAnnularBand
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RadialClausesAtScale
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RadialFunction
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RadialFunctionAtScale
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RankOneAdaptedCoordinates
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RankOneTests
@@ -18208,7 +18209,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Pros
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ProspectiveNeckSurvivalVariableThreshold
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PuncturedCoreComponent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PuncturedCoreCutSystems
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PuncturedCoreTubeHalves
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PuncturedCoreTwoCover
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.QuantitativeStageWindowProtection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RecentCaptureScale
@@ -22209,14 +22209,11 @@ public import DifferentialGeometry.Geometry.TensorField.Smoothness.Parametric
 public import DifferentialGeometry.Geometry.TensorField.Tensoriality
 public import DifferentialGeometry.Geometry.Thurston.Atlas
 public import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
-public import DifferentialGeometry.Geometry.Thurston.CyclicFibre
-public import DifferentialGeometry.Geometry.Thurston.CyclicRaw
 public import DifferentialGeometry.Geometry.Thurston.CyclicSphericalRaw
 public import DifferentialGeometry.Geometry.Thurston.CyclicSphericalRecognition
 public import DifferentialGeometry.Geometry.Thurston.Descent
 public import DifferentialGeometry.Geometry.Thurston.ElementaryModels
 public import DifferentialGeometry.Geometry.Thurston.FlatPrime
-public import DifferentialGeometry.Geometry.Thurston.FlatTorusRaw
 public import DifferentialGeometry.Geometry.Thurston.FlatTwistedBundle
 public import DifferentialGeometry.Geometry.Thurston.FoldDescent
 public import DifferentialGeometry.Geometry.Thurston.GeometricStructureTransport

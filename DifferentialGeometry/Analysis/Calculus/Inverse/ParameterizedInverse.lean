@@ -5,11 +5,14 @@ public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 public import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import DifferentialGeometry.Topology.Manifold.CompactModel
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.HalfSpaceExtension
 
 @[expose] public section
 
 noncomputable section
 open scoped ContDiff Manifold Topology
+open DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Analysis
 
@@ -293,5 +296,41 @@ theorem exists_contDiff_equiv_prodMk_of_fiber_sign {h h' : E × ℝ → ℝ} (hh
   refine ⟨e, ?_, ?_, fun p x => rfl⟩
   · exact contDiff_fst.prodMk hh
   · exact contDiff_fst.prodMk hR
+
+theorem contMDiffOn_right_inverse_of_injective_slice_of_modelBoundary {k : ModelBoundaryKind} {X : Type*} [TopologicalSpace X]
+    [ChartedSpace (ModelBoundaryKind.Space k 2) X] [IsManifold (ModelBoundaryKind.model k 2) ∞ X]
+    {W : Set X} (hW : IsOpen W) {G R : X × ℝ → ℝ}
+    (hG : ContMDiffOn ((ModelBoundaryKind.model k 2).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞ G (W ×ˢ univ))
+    (hinj : ∀ b ∈ W, Function.Injective fun t => G (b, t))
+    (hderiv : ∀ b ∈ W, ∀ t, deriv (fun t => G (b, t)) t ≠ 0)
+    (hR : ∀ b ∈ W, ∀ s, G (b, R (b, s)) = s) :
+    ContMDiffOn ((ModelBoundaryKind.model k 2).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞ R (W ×ˢ univ) := by
+  cases k with
+  | closed =>
+    have hrange : range (𝓡 2) ×ˢ (univ : Set ℝ) = (univ : Set (EuclideanSpace ℝ (Fin 2) × ℝ)) := by
+      rw [ModelWithCorners.Boundaryless.range_eq_univ]
+      simp
+    refine DifferentialGeometry.Analysis.contMDiffOn_right_inverse_of_injective_slice
+      hW hG hinj hderiv hR ?_
+    intro g S q hS hq _ hg
+    exact ⟨S, g, hS, hq, by simpa only [hrange, inter_univ] using hg, fun x _ => rfl⟩
+  | withBoundary =>
+    have hrange : range (𝓡∂ 2) ×ˢ (univ : Set ℝ) =
+        {p : EuclideanSpace ℝ (Fin 2) × ℝ | 0 ≤ p.1 0} := by
+      ext q
+      change q.1 ∈ range (𝓡∂ 2) ∧ q.2 ∈ univ ↔ _
+      rw [range_modelWithCornersEuclideanHalfSpace]
+      simp
+    refine DifferentialGeometry.Analysis.contMDiffOn_right_inverse_of_injective_slice
+      hW hG hinj hderiv hR ?_
+    intro g S q hS hq hqr hg
+    have hq0 : 0 ≤ q.1 0 := by
+      have h := hqr.1
+      rwa [range_modelWithCornersEuclideanHalfSpace] at h
+    rw [hrange] at hg
+    obtain ⟨U, hU, hqU, -, g', hg', hgeq⟩ := exists_extension_halfPlane hS hq hq0 hg
+    refine ⟨U, g', hU, hqU, hg', ?_⟩
+    intro x hx
+    exact hgeq (by rwa [hrange] at hx)
 
 end DifferentialGeometry.Analysis

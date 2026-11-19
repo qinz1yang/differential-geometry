@@ -229,7 +229,7 @@ private theorem exists_branch_localInv {τ : FibreCoordinate (pullFibration F hE
   · refine ⟨(pullFibration F hE hrange).projection ⁻¹'
         ((rightOpen.{u} ⊔ leftOpen.{u} : TopologicalSpace.Opens _) :
           Set annulusSurface.{u}.Carrier),
-      FibreCoordinate.isOpen_preimage _, ?_,
+      IsOpen.preimage (pullFibration F hE hrange).projection.continuous (rightOpen.{u} ⊔ leftOpen.{u}).isOpen, ?_,
       fun y => ((pullFibration F hE hrange).projection y, τu.angle y),
       (pullFibration F hE hrange).smooth.contMDiffOn.prodMk τu.contMDiffOn_angle, ?_⟩
     · rw [mem_preimage, projection_assembled]
@@ -242,7 +242,7 @@ private theorem exists_branch_localInv {τ : FibreCoordinate (pullFibration F hE
     refine ⟨deckT F hE hrange ⁻¹' ((pullFibration F hE hrange).projection ⁻¹'
         ((rightOpen.{u} ⊔ leftOpen.{u} : TopologicalSpace.Opens _) :
           Set annulusSurface.{u}.Carrier)),
-      (FibreCoordinate.isOpen_preimage _).preimage (contMDiff_deckT F hE hrange).continuous, ?_,
+      (IsOpen.preimage (pullFibration F hE hrange).projection.continuous (rightOpen.{u} ⊔ leftOpen.{u}).isOpen).preimage (contMDiff_deckT F hE hrange).continuous, ?_,
       fun y => ((pullFibration F hE hrange).projection y, (τu.angle (deckT F hE hrange y))⁻¹),
       (pullFibration F hE hrange).smooth.contMDiffOn.prodMk
         ((contMDiff_inv (𝓡 1) ∞).comp_contMDiffOn (τu.contMDiffOn_angle.comp

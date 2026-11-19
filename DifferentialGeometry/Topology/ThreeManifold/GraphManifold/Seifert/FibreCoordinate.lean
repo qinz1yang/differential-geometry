@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Topology.Manifold.DiffeomorphOrientationDichotomy
 import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.HalfSpaceExtension
+public import DifferentialGeometry.Analysis.Calculus.Manifold.Slice
+public import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenCover
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Fiberwise
 public import DifferentialGeometry.Topology.Manifold.OrientationLinear
 public import DifferentialGeometry.Topology.Covering.SimplyConnectedProduct
@@ -304,10 +306,6 @@ theorem symm_angle (τ : FibreCoordinate F V) (x : U) (hx : F.projection x ∈ V
   have h := τ.toDiffeo_apply ⟨x, hx⟩
   rw [← h, Diffeomorph.symm_apply_apply]
 
-theorem isOpen_preimage (V : TopologicalSpace.Opens F.base.Carrier) :
-    IsOpen (F.projection ⁻¹' (V : Set F.base.Carrier)) :=
-  V.isOpen.preimage F.projection.continuous
-
 theorem contMDiffOn_angle (τ : FibreCoordinate F V) :
     ContMDiffOn C.model (𝓡 1) ∞ τ.angle (F.projection ⁻¹' (V : Set F.base.Carrier)) := by
   intro x hx
@@ -343,7 +341,7 @@ def ofAngle (V : TopologicalSpace.Opens F.base.Carrier) (θ : U → Circle) (σ 
         · apply (ContMDiff.subtypeVal_comp_iff V _).mp
           exact F.smooth.comp contMDiff_subtype_val
         · intro x
-          exact (hθ x.val x.2).contMDiffAt ((isOpen_preimage V).mem_nhds x.2) |>.comp x
+          exact (hθ x.val x.2).contMDiffAt ((IsOpen.preimage F.projection.continuous V.isOpen).mem_nhds x.2) |>.comp x
             contMDiff_subtype_val.contMDiffAt
       contMDiff_invFun := (ContMDiff.subtypeVal_comp_iff _ _).mp hσ }
   fst_eq x := rfl
@@ -611,144 +609,10 @@ theorem FibreCoordinate.IsPositive.restrict
     {τ : FibreCoordinate F V} (hτ : τ.IsPositive (o.restrictOpen V)) (hWV : W ≤ V) :
     (τ.restrict hWV).IsPositive (o.restrictOpen W) := by
   refine (τ.restrict hWV).isPositive_of_local o fun x hx => ⟨V, τ, hWV hx, hτ, ?_⟩
-  filter_upwards [(FibreCoordinate.isOpen_preimage W).mem_nhds hx] with y hy
+  filter_upwards [(IsOpen.preimage F.projection.continuous W.isOpen).mem_nhds hx] with y hy
   exact τ.angle_restrict hWV y hy
 
 end Locality
-
-section ParametricInverse
-
-def halfPlaneFlip (p : EuclideanSpace ℝ (Fin 2) × ℝ) : (ℝ × ℝ) × ℝ := ((p.1 1, p.2), p.1 0)
-
-def halfPlaneUnflip (q : (ℝ × ℝ) × ℝ) : EuclideanSpace ℝ (Fin 2) × ℝ :=
-  (q.2 • EuclideanSpace.single 0 1 + q.1.1 • EuclideanSpace.single 1 1, q.1.2)
-
-theorem contDiff_halfPlaneFlip : ContDiff ℝ ∞ halfPlaneFlip :=
-  (((DifferentialGeometry.Analysis.contDiff_euclideanSpace_apply 1).comp contDiff_fst).prodMk contDiff_snd).prodMk
-    ((DifferentialGeometry.Analysis.contDiff_euclideanSpace_apply 0).comp contDiff_fst)
-
-theorem contDiff_halfPlaneUnflip : ContDiff ℝ ∞ halfPlaneUnflip :=
-  ((contDiff_snd.smul contDiff_const).add
-    ((contDiff_fst.comp contDiff_fst).smul contDiff_const)).prodMk
-    (contDiff_snd.comp contDiff_fst)
-
-theorem halfPlaneUnflip_flip (p : EuclideanSpace ℝ (Fin 2) × ℝ) :
-    halfPlaneUnflip (halfPlaneFlip p) = p := by
-  refine Prod.ext ?_ rfl
-  ext i
-  fin_cases i <;> simp [halfPlaneUnflip, halfPlaneFlip]
-
-theorem halfPlaneUnflip_fst_zero (q : (ℝ × ℝ) × ℝ) : (halfPlaneUnflip q).1 0 = q.2 := by
-  simp [halfPlaneUnflip]
-
-theorem exists_extension_halfPlane {f : EuclideanSpace ℝ (Fin 2) × ℝ → ℝ}
-    {N : Set (EuclideanSpace ℝ (Fin 2) × ℝ)} (hN : IsOpen N) {p₀ : EuclideanSpace ℝ (Fin 2) × ℝ}
-    (hp₀ : p₀ ∈ N) (hp₀r : 0 ≤ p₀.1 0) (hf : ContDiffOn ℝ ∞ f (N ∩ {p | 0 ≤ p.1 0})) :
-    ∃ N' : Set (EuclideanSpace ℝ (Fin 2) × ℝ), IsOpen N' ∧ p₀ ∈ N' ∧ N' ⊆ N ∧
-      ∃ g : EuclideanSpace ℝ (Fin 2) × ℝ → ℝ, ContDiffOn ℝ ∞ g N' ∧
-        EqOn g f (N' ∩ {p | 0 ≤ p.1 0}) := by
-  have hcont0 : Continuous fun p : EuclideanSpace ℝ (Fin 2) × ℝ => p.1 0 :=
-    (DifferentialGeometry.Analysis.contDiff_euclideanSpace_apply 0).continuous.comp continuous_fst
-  rcases eq_or_lt_of_le hp₀r with h0 | hpos
-  · let U' := halfPlaneUnflip ⁻¹' N
-    have hU' : IsOpen U' := hN.preimage contDiff_halfPlaneUnflip.continuous
-    have hq : ((p₀.1 1, p₀.2), (0 : ℝ)) ∈ U' := by
-      change halfPlaneUnflip ((p₀.1 1, p₀.2), 0) ∈ N
-      have h := halfPlaneUnflip_flip p₀
-      rw [halfPlaneFlip, ← h0] at h
-      rw [h]
-      exact hp₀
-    have hf' : ContDiffOn ℝ ∞ (f ∘ halfPlaneUnflip) (U' ∩ (univ ×ˢ Ici (0 : ℝ))) := by
-      refine hf.comp contDiff_halfPlaneUnflip.contDiffOn fun q hq => ⟨hq.1, ?_⟩
-      change 0 ≤ (halfPlaneUnflip q).1 0
-      rw [halfPlaneUnflip_fst_zero]
-      exact hq.2.2
-    obtain ⟨V', hV', hqV', hV'U', g', hg', heq'⟩ :=
-      DifferentialGeometry.Analysis.exists_contDiffOn_extension_across_halfSpace_boundary hU' hq hf'
-    refine ⟨halfPlaneFlip ⁻¹' V', hV'.preimage contDiff_halfPlaneFlip.continuous, ?_, ?_,
-      g' ∘ halfPlaneFlip, hg'.comp contDiff_halfPlaneFlip.contDiffOn fun p hp => hp, ?_⟩
-    · change halfPlaneFlip p₀ ∈ V'
-      rw [halfPlaneFlip, ← h0]
-      exact hqV'
-    · intro p hp
-      have h := hV'U' hp
-      change halfPlaneUnflip (halfPlaneFlip p) ∈ N at h
-      rwa [halfPlaneUnflip_flip] at h
-    · intro p hp
-      have h := heq' ⟨hp.1, mem_univ _, (show 0 ≤ (halfPlaneFlip p).2 from hp.2)⟩
-      simp only [Function.comp_apply] at h ⊢
-      rw [h, halfPlaneUnflip_flip]
-  · refine ⟨N ∩ {p | 0 < p.1 0}, hN.inter (isOpen_lt continuous_const hcont0), ⟨hp₀, hpos⟩,
-      inter_subset_left, f,
-      hf.mono fun p hp => ⟨hp.1, show 0 ≤ p.1 0 from (show 0 < p.1 0 from hp.2).le⟩,
-      fun p _ => rfl⟩
-
-theorem exists_extension_surfaceModel (k : SurfaceModel) {f : EuclideanSpace ℝ (Fin 2) × ℝ → ℝ}
-    {N : Set (EuclideanSpace ℝ (Fin 2) × ℝ)} (hN : IsOpen N) {p₀ : EuclideanSpace ℝ (Fin 2) × ℝ}
-    (hp₀ : p₀ ∈ N) (hp₀r : p₀.1 ∈ range (SurfaceModel.model k))
-    (hf : ContDiffOn ℝ ∞ f (N ∩ (range (SurfaceModel.model k) ×ˢ univ))) :
-    ∃ N' : Set (EuclideanSpace ℝ (Fin 2) × ℝ), IsOpen N' ∧ p₀ ∈ N' ∧ N' ⊆ N ∧
-      ∃ g : EuclideanSpace ℝ (Fin 2) × ℝ → ℝ, ContDiffOn ℝ ∞ g N' ∧
-        EqOn g f (N' ∩ (range (SurfaceModel.model k) ×ˢ univ)) := by
-  cases k with
-  | closed =>
-    have hr : range (SurfaceModel.model ModelBoundaryKind.closed) = univ :=
-      eq_univ_of_forall fun y => ⟨y, rfl⟩
-    rw [hr] at hf ⊢
-    exact ⟨N, hN, hp₀, subset_rfl, f, hf.mono fun q hq => ⟨hq, mem_univ _, mem_univ _⟩,
-      fun _ _ => rfl⟩
-  | withBoundary =>
-    have hr : range (SurfaceModel.model ModelBoundaryKind.withBoundary) ×ˢ (univ : Set ℝ) =
-        {p : EuclideanSpace ℝ (Fin 2) × ℝ | 0 ≤ p.1 0} := by
-      ext q
-      change q.1 ∈ range (𝓡∂ 2) ∧ q.2 ∈ univ ↔ _
-      rw [range_modelWithCornersEuclideanHalfSpace]
-      simp
-    have hp₀' : 0 ≤ p₀.1 0 := by
-      have h : (p₀.1, (0 : ℝ)) ∈ range (SurfaceModel.model ModelBoundaryKind.withBoundary) ×ˢ
-          (univ : Set ℝ) := ⟨hp₀r, mem_univ _⟩
-      rw [hr] at h
-      exact h
-    rw [hr] at hf ⊢
-    exact exists_extension_halfPlane hN hp₀ hp₀' hf
-
-theorem contMDiffOn_inverse_param {k : SurfaceModel} {X : Type*} [TopologicalSpace X]
-    [ChartedSpace (SurfaceModel.Space k) X] [IsManifold (SurfaceModel.model k) ∞ X]
-    {W : Set X} (hW : IsOpen W) {G R : X × ℝ → ℝ}
-    (hG : ContMDiffOn ((SurfaceModel.model k).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞ G (W ×ˢ univ))
-    (hinj : ∀ b ∈ W, Function.Injective fun t => G (b, t))
-    (hderiv : ∀ b ∈ W, ∀ t, deriv (fun t => G (b, t)) t ≠ 0)
-    (hR : ∀ b ∈ W, ∀ s, G (b, R (b, s)) = s) :
-    ContMDiffOn ((SurfaceModel.model k).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞ R (W ×ˢ univ) := by
-  cases k with
-  | closed =>
-    have hrange : range (𝓡 2) ×ˢ (univ : Set ℝ) = (univ : Set (EuclideanSpace ℝ (Fin 2) × ℝ)) := by
-      rw [ModelWithCorners.Boundaryless.range_eq_univ]
-      simp
-    refine DifferentialGeometry.Analysis.contMDiffOn_right_inverse_of_injective_slice
-      hW hG hinj hderiv hR ?_
-    intro g S q hS hq _ hg
-    exact ⟨S, g, hS, hq, by simpa only [hrange, inter_univ] using hg, fun x _ => rfl⟩
-  | withBoundary =>
-    have hrange : range (𝓡∂ 2) ×ˢ (univ : Set ℝ) =
-        {p : EuclideanSpace ℝ (Fin 2) × ℝ | 0 ≤ p.1 0} := by
-      ext q
-      change q.1 ∈ range (𝓡∂ 2) ∧ q.2 ∈ univ ↔ _
-      rw [range_modelWithCornersEuclideanHalfSpace]
-      simp
-    refine DifferentialGeometry.Analysis.contMDiffOn_right_inverse_of_injective_slice
-      hW hG hinj hderiv hR ?_
-    intro g S q hS hq hqr hg
-    have hq0 : 0 ≤ q.1 0 := by
-      have h := hqr.1
-      rwa [range_modelWithCornersEuclideanHalfSpace] at h
-    rw [hrange] at hg
-    obtain ⟨U, hU, hqU, -, g', hg', hgeq⟩ := exists_extension_halfPlane hS hq hq0 hg
-    refine ⟨U, g', hU, hqU, hg', ?_⟩
-    intro x hx
-    exact hgeq (by rwa [hrange] at hx)
-
-end ParametricInverse
 
 section FibreOrientation
 
@@ -1017,19 +881,6 @@ def collarPull (c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceMo
     (Circle × ℝ) F.base.Carrier ∞) (ε : ℝ) (b : F.base.Carrier) : F.base.Carrier :=
   if b ∈ c.target then c ((c.symm b).1, (c.symm b).2 - collarShift ε (c.symm b).2) else b
 
-theorem contMDiff_of_eqOn_compl {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
-    [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'} [TopologicalSpace N]
-    [ChartedSpace H' N] {f g : F.base.Carrier → N} {K : Set F.base.Carrier} (hK : IsClosed K)
-    (hKc : K ⊆ c.target) (hf : ContMDiffOn (SurfaceModel.model F.base.kind) J ∞ f c.target)
-    (hg : ContMDiff (SurfaceModel.model F.base.kind) J ∞ g) (hfg : ∀ b ∉ K, f b = g b) :
-    ContMDiff (SurfaceModel.model F.base.kind) J ∞ f := by
-  intro b
-  by_cases hb : b ∈ c.target
-  · exact hf.contMDiffAt (c.open_target.mem_nhds hb)
-  · have hbK : b ∉ K := fun h => hb (hKc h)
-    exact (hg b).congr_of_eventuallyEq
-      (Filter.eventually_of_mem (hK.isOpen_compl.mem_nhds hbK) fun y hy => hfg y hy)
-
 def collarCore (c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model F.base.kind)
     (Circle × ℝ) F.base.Carrier ∞) (ε : ℝ) : Set F.base.Carrier :=
   c '' (univ ×ˢ Icc (-(ε / 2)) (ε / 2))
@@ -1085,7 +936,7 @@ theorem isClosed_core {ε : ℝ} (hε : ε ≤ L.width) : IsClosed (collarCore c
 
 theorem contMDiff_collarShiftFn {ε : ℝ} (hε : 0 < ε) (hεw : ε ≤ L.width) :
     ContMDiff (SurfaceModel.model F.base.kind) 𝓘(ℝ, ℝ) ∞ (collarShiftFn c ε) := by
-  refine contMDiff_of_eqOn_compl (L.isClosed_core hεw) (L.core_subset_target hεw) ?_
+  refine DifferentialGeometry.contMDiff_of_eqOn_compl (L.isClosed_core hεw) (L.core_subset_target hεw) c.open_target ?_
     (contMDiff_const (c := (0 : ℝ))) fun b hb => ?_
   · have hs : ContMDiffOn (SurfaceModel.model F.base.kind) ((𝓡 1).prod 𝓘(ℝ, ℝ)) ∞ c.symm
         c.target := c.symm.contMDiffOn
@@ -1111,7 +962,7 @@ theorem collarPull_mem_source {ε : ℝ} (hε : 0 < ε) (hεw : ε ≤ L.width) 
 theorem contMDiff_collarPull {ε : ℝ} (hε : 0 < ε) (hεw : ε ≤ L.width) :
     ContMDiff (SurfaceModel.model F.base.kind) (SurfaceModel.model F.base.kind) ∞
       (collarPull c ε) := by
-  refine contMDiff_of_eqOn_compl (L.isClosed_core hεw) (L.core_subset_target hεw) ?_
+  refine DifferentialGeometry.contMDiff_of_eqOn_compl (L.isClosed_core hεw) (L.core_subset_target hεw) c.open_target ?_
     contMDiff_id fun b hb => ?_
   · have hs : ContMDiffOn (SurfaceModel.model F.base.kind) ((𝓡 1).prod 𝓘(ℝ, ℝ)) ∞ c.symm
         c.target := c.symm.contMDiffOn
@@ -1362,7 +1213,7 @@ theorem orientation_map_fibrewise_lift
   have hA : MDifferentiableAt C.model ((SurfaceModel.model F.base.kind).prod (𝓡 1))
       (fun y : U => (F.projection y, τ.angle y)) x :=
     (F.smooth.mdifferentiableAt (by decide)).prodMk
-      ((τ.contMDiffOn_angle.contMDiffAt ((isOpen_preimage V).mem_nhds hx)).mdifferentiableAt
+      ((τ.contMDiffOn_angle.contMDiffAt ((IsOpen.preimage F.projection.continuous V.isOpen).mem_nhds hx)).mdifferentiableAt
         (by decide))
   let La : TangentSpace C.model x ≃ₗ[ℝ]
       (EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 1)) :=
@@ -1678,21 +1529,6 @@ theorem contMDiffOn_transitionLift (hcov : V₁ ⊓ V₂ = ⨆ O' ∈ O, O')
   filter_upwards [hopen] with q hq
   exact transitionLift_eq τ₁ τ₂ hdis hO' hq.1
 
-theorem hasDerivAt_slice {G : F.base.Carrier × ℝ → ℝ} {W : Set F.base.Carrier} (hW : IsOpen W)
-    (hG : ContMDiffOn ((SurfaceModel.model F.base.kind).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞ G (W ×ˢ univ))
-    {b : F.base.Carrier} (hb : b ∈ W) (t : ℝ) :
-    HasDerivAt (fun s => G (b, s)) (deriv (fun s => G (b, s)) t) t := by
-  have h1 : ContMDiffAt ((SurfaceModel.model F.base.kind).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞ G (b, t) :=
-    hG.contMDiffAt ((hW.prod isOpen_univ).mem_nhds ⟨hb, mem_univ _⟩)
-  have h2 : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ (fun s => G (b, s)) t :=
-    h1.comp t (contMDiffAt_const.prodMk contMDiffAt_id)
-  exact ((contMDiffAt_iff_contDiffAt.mp h2).differentiableAt (by simp)).hasDerivAt
-
-theorem continuous_slice {G : F.base.Carrier × ℝ → ℝ} {W : Set F.base.Carrier} (hW : IsOpen W)
-    (hG : ContMDiffOn ((SurfaceModel.model F.base.kind).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞ G (W ×ˢ univ))
-    {b : F.base.Carrier} (hb : b ∈ W) : Continuous fun s => G (b, s) :=
-  continuous_iff_continuousAt.mpr fun t => (hasDerivAt_slice hW hG hb t).continuousAt
-
 theorem deriv_transitionLift_pos
     (o : ManifoldOrientation (SurfaceModel.model F.base.kind) F.base.Carrier 2)
     (h₁ : τ₁.IsPositive (o.restrictOpen V₁)) (h₂ : τ₂.IsPositive (o.restrictOpen V₂))
@@ -1709,7 +1545,7 @@ theorem deriv_transitionLift_pos
   have hKsm := contMDiffOn_transitionLift (τ₁ := τ₁) (τ₂ := τ₂) hcov hdis hsc
   let TA : F.base.Carrier × Circle → Circle := fun q => transitionAngle τ₁ τ₂ q.1 q.2
   have hθ : ∀ᶠ y in 𝓝 x, τ₂.angle y = TA (F.projection y, τ₁.angle y) := by
-    filter_upwards [(isOpen_preimage V₁).mem_nhds hx₁] with y hy
+    filter_upwards [(IsOpen.preimage F.projection.continuous V₁.isOpen).mem_nhds hx₁] with y hy
     change τ₂.angle y = τ₂.angle (τ₁.symmFn (F.projection y) (τ₁.angle y))
     rw [τ₁.symmFn_angle y hy]
   have hh : MDifferentiableAt ((SurfaceModel.model F.base.kind).prod (𝓡 1)) (𝓡 1)
@@ -1719,7 +1555,7 @@ theorem deriv_transitionLift_pos
     rw [hπx]
     exact hb
   have hz : τ₁.angle x = cexp t := τ₁.angle_symmFn hb.1 (cexp t)
-  have hG := hasDerivAt_slice hV₁₂ hKsm hb t
+  have hG := DifferentialGeometry.Analysis.hasDerivAt_slice hV₁₂ hKsm hb t
   have hlift : (fun s => TA (F.projection x, cexp s)) =ᶠ[𝓝 t]
         fun s => cexp (transitionLift τ₁ τ₂ O (b, s)) :=
     Filter.Eventually.of_forall fun s => by
@@ -1758,7 +1594,7 @@ theorem transitionLift_add_one
   have hV₁₂ : IsOpen (((V₁ ⊓ V₂ : TopologicalSpace.Opens F.base.Carrier) :
       Set F.base.Carrier)) := (V₁ ⊓ V₂).isOpen
   have hKsm := contMDiffOn_transitionLift (τ₁ := τ₁) (τ₂ := τ₂) hcov hdis hsc
-  have hc : Continuous K := continuous_slice hV₁₂ hKsm hb
+  have hc : Continuous K := DifferentialGeometry.Analysis.continuous_slice hV₁₂ hKsm hb
   have hcexp : ∀ s, cexp (K s) = transitionAngle τ₁ τ₂ b (cexp s) := fun s =>
     cexp_transitionLift hcov hdis hsc (p := (b, s)) hb
   have hper : ∀ s, cexp (K (s + 1)) = cexp (K s) := fun s => by
@@ -1894,7 +1730,7 @@ theorem contMDiffOn_glueLift :
 include h₁ h₂ hcov hdis hsc hℓ0 hℓ1 in
 theorem deriv_glueLift_pos {b : F.base.Carrier} (hb : b ∈ V₁ ⊓ V₂) (t : ℝ) :
     0 < deriv (fun s => glueLift τ₁ τ₂ O ℓ (b, s)) t := by
-  have hK := hasDerivAt_slice (V₁ ⊓ V₂).isOpen (contMDiffOn_transitionLift (τ₁ := τ₁)
+  have hK := DifferentialGeometry.Analysis.hasDerivAt_slice (V₁ ⊓ V₂).isOpen (contMDiffOn_transitionLift (τ₁ := τ₁)
     (τ₂ := τ₂) hcov hdis hsc) hb t
   have hd : HasDerivAt (fun s => glueLift τ₁ τ₂ O ℓ (b, s))
       ((1 - ℓ b) * 1 + ℓ b * deriv (fun s => transitionLift τ₁ τ₂ O (b, s)) t) t :=
@@ -1929,7 +1765,7 @@ theorem contMDiffOn_glueInv :
     ContMDiffOn ((SurfaceModel.model F.base.kind).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞
       (glueInv τ₁ τ₂ O ℓ)
       (((V₁ ⊓ V₂ : TopologicalSpace.Opens F.base.Carrier) : Set F.base.Carrier) ×ˢ univ) :=
-  contMDiffOn_inverse_param (V₁ ⊓ V₂).isOpen (contMDiffOn_glueLift hcov hdis hsc hℓ)
+  DifferentialGeometry.Analysis.contMDiffOn_right_inverse_of_injective_slice_of_modelBoundary (V₁ ⊓ V₂).isOpen (contMDiffOn_glueLift hcov hdis hsc hℓ)
     (fun b (hb : b ∈ V₁ ⊓ V₂) => (bijective_glueLift o h₁ h₂ hcov hdis hsc hℓ0 hℓ1 hb).1)
     (fun b (hb : b ∈ V₁ ⊓ V₂) t => (deriv_glueLift_pos o h₁ h₂ hcov hdis hsc hℓ0 hℓ1 hb t).ne')
     (fun b (hb : b ∈ V₁ ⊓ V₂) s => glueLift_glueInv o h₁ h₂ hcov hdis hsc hℓ0 hℓ1 hb s)
@@ -2107,11 +1943,11 @@ theorem contMDiffOn_glueAngle (hz : ∀ b ∈ V₁, b ∉ V₂ → ℓ =ᶠ[𝓝
   refine ContMDiffAt.contMDiffWithinAt ?_
   by_cases h : F.projection x ∈ V₁ ⊓ V₂
   · have hn : F.projection ⁻¹' ((V₁ ⊓ V₂ : TopologicalSpace.Opens F.base.Carrier) :
-        Set F.base.Carrier) ∈ 𝓝 x := (isOpen_preimage (V₁ ⊓ V₂)).mem_nhds h
+        Set F.base.Carrier) ∈ 𝓝 x := (IsOpen.preimage F.projection.continuous (V₁ ⊓ V₂).isOpen).mem_nhds h
     have hin : ContMDiffAt C.model ((SurfaceModel.model F.base.kind).prod (𝓡 1)) ∞
         (fun y : U => (F.projection y, τ₁.angle y)) x :=
       F.smooth.contMDiffAt.prodMk
-        (τ₁.contMDiffOn_angle.contMDiffAt ((isOpen_preimage V₁).mem_nhds h.1))
+        (τ₁.contMDiffOn_angle.contMDiffAt ((IsOpen.preimage F.projection.continuous V₁.isOpen).mem_nhds h.1))
     have hg : ContMDiffAt ((SurfaceModel.model F.base.kind).prod (𝓡 1)) (𝓡 1) ∞
         (glueMap τ₁ τ₂ O ℓ) (F.projection x, τ₁.angle x) :=
       (contMDiffOn_glueMap o h₁ h₂ hcov hdis hsc hℓ).contMDiffAt
@@ -2124,14 +1960,14 @@ theorem contMDiffOn_glueAngle (hz : ∀ b ∈ V₁, b ∉ V₂ → ℓ =ᶠ[𝓝
       have hev := (F.projection.continuous.continuousAt (x := x)).eventually
         (eventually_zero_and_mem h' (hz _ h' hb₂))
       refine (τ₁.contMDiffOn_angle.contMDiffAt
-        ((isOpen_preimage V₁).mem_nhds h')).congr_of_eventuallyEq ?_
+        ((IsOpen.preimage F.projection.continuous V₁.isOpen).mem_nhds h')).congr_of_eventuallyEq ?_
       filter_upwards [hev] with y hy
       exact glueAngle_of_zero hy.1 hy.2
     · have hx₂ : F.projection x ∈ V₂ := (TopologicalSpace.Opens.mem_sup.mp hx').resolve_left h'
       have hev := (F.projection.continuous.continuousAt (x := x)).eventually
         (eventually_zero_and_mem hx₂ (hone _ hx₂ h'))
       refine (τ₂.contMDiffOn_angle.contMDiffAt
-        ((isOpen_preimage V₂).mem_nhds hx₂)).congr_of_eventuallyEq ?_
+        ((IsOpen.preimage F.projection.continuous V₂.isOpen).mem_nhds hx₂)).congr_of_eventuallyEq ?_
       filter_upwards [hev] with y hy
       exact glueAngle_of_one hcov hdis hsc hy.1 hy.2
 
@@ -2227,7 +2063,7 @@ theorem glue (τ₁ : FibreCoordinate F V₁) (τ₂ : FibreCoordinate F V₂)
   · refine τ.isPositive_of_ambient o fun x hx L hL => ?_
     by_cases h : F.projection x ∈ V₁ ⊓ V₂
     · have hθ : ∀ᶠ y in 𝓝 x, τ.angle y = glueMap τ₁ τ₂ O ℓ (F.projection y, τ₁.angle y) := by
-        filter_upwards [(isOpen_preimage (V₁ ⊓ V₂)).mem_nhds h] with y hy
+        filter_upwards [(IsOpen.preimage F.projection.continuous (V₁ ⊓ V₂).isOpen).mem_nhds h] with y hy
         rw [hτθ y (hsup₁ hy.1), glueAngle_of_mem_inf hy]
       have hh : MDifferentiableAt ((SurfaceModel.model F.base.kind).prod (𝓡 1)) (𝓡 1)
           (glueMap τ₁ τ₂ O ℓ) (F.projection x, τ₁.angle x) :=
@@ -2235,7 +2071,7 @@ theorem glue (τ₁ : FibreCoordinate F V₁) (τ₂ : FibreCoordinate F V₂)
           (((V₁ ⊓ V₂).isOpen.prod isOpen_univ).mem_nhds ⟨h, mem_univ _⟩)).mdifferentiableAt
             (by simp)
       have hz : τ₁.angle x = cexp (rep (τ₁.angle x)) := (cexp_rep _).symm
-      have hG := hasDerivAt_slice (V₁ ⊓ V₂).isOpen (contMDiffOn_glueLift (τ₁ := τ₁)
+      have hG := DifferentialGeometry.Analysis.hasDerivAt_slice (V₁ ⊓ V₂).isOpen (contMDiffOn_glueLift (τ₁ := τ₁)
         (τ₂ := τ₂) hcov hdis hsc hℓ) h (rep (τ₁.angle x))
       have hlift : (fun t => glueMap τ₁ τ₂ O ℓ (F.projection x, cexp t)) =ᶠ[𝓝 (rep (τ₁.angle x))]
           fun t => cexp (glueLift τ₁ τ₂ O ℓ (F.projection x, t)) :=
