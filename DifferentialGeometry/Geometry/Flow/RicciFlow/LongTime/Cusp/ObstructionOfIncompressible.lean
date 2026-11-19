@@ -62,7 +62,7 @@ theorem hasAttainedExteriorAreaObstructionAfter_of_morrey_chain_top
 
 theorem hasLateSequenceTests_of_thick_thin_and_morrey_chain
     {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (δ : ℝ → ℝ)
     (henh : LongTime.hasEnhancedAdmissibilityFull F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (hmorrey : ∀ {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices),
@@ -72,9 +72,8 @@ theorem hasLateSequenceTests_of_thick_thin_and_morrey_chain
         (∀ t ∈ Ici T, hasLocalSmoothUpperBarrier A (Ici T) t
           (3 * A t / (4 * (t + c)) - Real.pi))) :
     hasLateSequenceTests F K := by
-  intro slices htimes hnonempty
-  obtain ⟨L⟩ := LongTime.exists_late_cut_family_of_enhanced F K hK δ henh hdec slices htimes
-    hnonempty
+  intro slices htimes _
+  obtain ⟨L⟩ := LongTime.exists_late_cut_family_of_enhanced F K δ henh hdec slices htimes
   obtain ⟨A, hA, htests⟩ := L.exists_late_tests_of_derivative_bounds
     (LongTime.late_derivative_tests_of_flow_of_enhanced F K δ henh hdec slices htimes
       L)

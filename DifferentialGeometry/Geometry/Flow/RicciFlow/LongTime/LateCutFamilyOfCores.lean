@@ -23,12 +23,9 @@ universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 theorem exists_lateCutFamily_of_bufferedPersistentCores_and_noncore_points {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ)
-    (hadm : hasAnalyticAdmissibility F δ)
-    (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     (slices : ℕ → RegularSlice F.observation)
     (htimes : ∀ j : ℕ, (j : ℝ) < (slices j).time)
-    (hnonempty : ∀ j : ℕ, Nonempty (slices j).stage.Carrier)
     (B : BufferedPersistentCores F (K + 4))
     (base : ∀ i : Fin B.count, HyperbolicTruncation (B.model i))
     (hNCB : ∀ (T : ℝ) (hT : B.start ≤ T) (level : ℕ → ℝ) (two_le : ∀ j, 2 ≤ level j)
@@ -109,7 +106,7 @@ theorem exists_lateCutFamily_of_bufferedPersistentCores_and_noncore_points {P : 
               (B.restart T hT).map c (slices j).time (ceil_le_time (B.restart T hT) slices htimes j hj) ''
                 Set.range (trunc (B.restart T hT) base level two_le j c).inclusion) :
     Nonempty (LateCutFamily F K slices) :=
-  exists_late_cut_family_of_buffered_cores_with_thin_ambient F K hK δ hadm hdec slices htimes hnonempty B base
+  exists_late_cut_family_of_buffered_cores_with_thin_ambient F K slices htimes B base
     (collarNegativePlane K) (fun _ _ N => exists_negative_plane_of_nearlyCuspidal N)
     hNCB (hTrans B) hNC
 

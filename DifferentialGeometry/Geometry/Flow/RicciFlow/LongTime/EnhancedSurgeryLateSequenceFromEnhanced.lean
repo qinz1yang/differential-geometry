@@ -25,14 +25,14 @@ theorem exists_enhanced_surgery_with_late_sequence_tests_of_enhanced
       AntitoneOn δ (Ici 0) ∧
       (∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) ∧
       hasEnhancedAdmissibilityFull F δ)
-    (K : ℕ) (hK : lateDerivativeOrder ≤ K) :
+    (K : ℕ) :
     ∃ (δ : ℝ → ℝ) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
       AntitoneOn δ (Ici 0) ∧
       (∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) ∧
       hasEnhancedAdmissibilityFull F δ ∧ hasLateSequenceTests F K := by
   obtain ⟨δ, F, ha, hd, hprofile⟩ := hA12'
   exact ⟨δ, F, ha, hd, hprofile,
-    DifferentialGeometry.RicciFlow.LongTime.hasLateSequenceTests_of_thick_thin_and_obstruction F K hK δ hprofile hd⟩
+    DifferentialGeometry.RicciFlow.LongTime.hasLateSequenceTests_of_thick_thin_and_obstruction F K δ hprofile hd⟩
 
 theorem exists_admissible_surgery_with_late_sequence_tests_of_enhanced
     (P : OrientedThreeStage.{u}) (g : P.Metric)
@@ -40,13 +40,13 @@ theorem exists_admissible_surgery_with_late_sequence_tests_of_enhanced
       AntitoneOn δ (Ici 0) ∧
       (∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) ∧
       hasEnhancedAdmissibilityFull F δ)
-    (K : ℕ) (hK : lateDerivativeOrder ≤ K) :
+    (K : ℕ) :
     ∃ (δ : ℝ → ℝ) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
       AntitoneOn δ (Ici 0) ∧
       (∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) ∧
       hasAnalyticAdmissibility F δ ∧ hasLateSequenceTests F K := by
   obtain ⟨δ, F, ha, hd, hprofile, ht⟩ :=
-    exists_enhanced_surgery_with_late_sequence_tests_of_enhanced P g hA12' K hK
+    exists_enhanced_surgery_with_late_sequence_tests_of_enhanced P g hA12' K
   exact ⟨δ, F, ha, hd, hasAnalyticAdmissibility_of_full hprofile, ht⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

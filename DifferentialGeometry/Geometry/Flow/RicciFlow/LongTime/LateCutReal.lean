@@ -137,12 +137,9 @@ theorem realBlock_dichotomy {K : ℕ} {cores : PersistentHyperbolicCores F K} {t
   · exact Or.inr ⟨c, hd⟩
 
 theorem exists_lateCutFamily {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (_hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ)
-    (_hadm : hasAnalyticAdmissibility F δ)
-    (_hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     (slices : ℕ → RegularSlice F.observation)
     (htimes : ∀ j : ℕ, (j : ℝ) < (slices j).time)
-    (_hnonempty : ∀ j : ℕ, Nonempty (slices j).stage.Carrier)
     (B : BufferedPersistentCores F (K + 4))
     (base : ∀ i : Fin B.count, HyperbolicTruncation (B.model i)) (level : ℕ → ℝ)
     (two_le : ∀ j, 2 ≤ level j)

@@ -52,12 +52,10 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem exists_lateCutFamily_of_supplies {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ)
-    (hadm : hasAnalyticAdmissibility F δ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (δ : ℝ → ℝ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (slices : ℕ → RegularSlice F.observation)
     (htimes : ∀ j : ℕ, (j : ℝ) < (slices j).time)
-    (hnonempty : ∀ j : ℕ, Nonempty (slices j).stage.Carrier)
     (hHG03 : ∀ H : FiniteVolumeHyperbolicModel.{u}, Nonempty (HyperbolicTruncation H))
     (Hp : AnalyticSurgeryProfile F δ)
     (hP1 : hasLinkedCanonicalWindows Hp) (Ctime : ℝ≥0) (hP2 : hasUniformScalarTimeDerivativeBound Hp Ctime) (hP3 : hasAllOrderCanonicalCollarWitnesses Hp) (hP4 : hasExplicitConeToleranceBound Hp)
@@ -176,6 +174,6 @@ theorem exists_lateCutFamily_of_supplies {P : OrientedThreeStage.{u}} {g : P.Met
           (hdrift F count model start map Rold) L hL)
       hextract (exists_uniform_ballVolume_lower_of_hyperbolic_model_embedding F (K + 4))
       (hvolw F (K + 4) Hp (normalizedVolumeBounded Hp) hMGL))
-  exact exists_lateCutFamily_of_bufferedCores F K hK δ hadm hdec slices htimes hnonempty B base
+  exact exists_lateCutFamily_of_bufferedCores F K slices htimes B base
 
 end DifferentialGeometry.RicciFlow.LongTime

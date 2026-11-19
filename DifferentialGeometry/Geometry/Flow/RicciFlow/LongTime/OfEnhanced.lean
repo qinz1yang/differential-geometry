@@ -49,17 +49,15 @@ theorem exists_global_diffeomorph_of_smoothEmbedding_ckErr :
   exists_isometry_close_of_ckErr_and_truncation_count_le.{u, u}
 
 theorem exists_late_cut_family_of_enhanced {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (δ : ℝ → ℝ)
     (hadm : LongTime.hasEnhancedAdmissibilityFull F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (slices : ℕ → RegularSlice F.observation)
-    (htimes : ∀ j : ℕ, (j : ℝ) < (slices j).time)
-    (hnonempty : ∀ j : ℕ, Nonempty (slices j).stage.Carrier) :
+    (htimes : ∀ j : ℕ, (j : ℝ) < (slices j).time) :
     Nonempty (LateCutFamily F K slices) := by
-  have hadm' : hasAnalyticAdmissibility F δ := hasAnalyticAdmissibility_of_full hadm
   obtain ⟨E⟩ := hadm
-  exact LongTime.exists_lateCutFamily_of_supplies (F := F) (K := K) (hK := hK) (δ := δ) (hadm := hadm')
-    (hdec := hdec) (slices := slices) (htimes := htimes) (hnonempty := hnonempty)
+  exact LongTime.exists_lateCutFamily_of_supplies (F := F) (K := K) (δ := δ)
+    (hdec := hdec) (slices := slices) (htimes := htimes)
     (hHG03 := nonempty_hyperbolicTruncation.{u})
     (Hp := E.toAnalyticSurgeryProfile)
     (hP1 := hasLinkedCanonicalWindows_of_linkedWindows _ E.linked_windows) (Ctime := E.Ctime)

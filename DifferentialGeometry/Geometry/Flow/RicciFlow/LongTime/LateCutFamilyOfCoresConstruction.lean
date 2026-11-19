@@ -113,12 +113,9 @@ theorem exists_restart_ball_inputs {P : OrientedThreeStage.{u}} {g : P.Metric}
     fun j hj => (hpt j (hlate j hj)).2.1, fun j hj => (hpt j (hlate j hj)).2.2⟩
 
 theorem exists_late_cut_family_of_cores {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ)
-    (hadm : hasAnalyticAdmissibility F δ)
-    (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     (slices : ℕ → RegularSlice F.observation)
     (htimes : ∀ j : ℕ, (j : ℝ) < (slices j).time)
-    (hnonempty : ∀ j : ℕ, Nonempty (slices j).stage.Carrier)
     (B : BufferedPersistentCores F (K + 4))
     (base : ∀ i : Fin B.count, HyperbolicTruncation (B.model i))
     (hG2 : CollarNegativePlane.{u} K)
@@ -200,7 +197,7 @@ theorem exists_late_cut_family_of_cores {P : OrientedThreeStage.{u}} {g : P.Metr
     Nonempty (LateCutFamily F K slices) := by
   obtain ⟨T, hT, level, two_le, hlev, hball, hcore, hinner⟩ :=
     exists_restart_ball_inputs B base slices htimes
-  exact exists_late_cut_family_thin F K hK δ hadm hdec slices htimes hnonempty
+  exact exists_late_cut_family_thin F K slices htimes
     (B.restart T hT) base level two_le hball hcore hG2 hNP
     (hNCB T hT level two_le hball hcore hlev hinner)
     (hAmbS T hT level two_le hball hcore hlev hinner)

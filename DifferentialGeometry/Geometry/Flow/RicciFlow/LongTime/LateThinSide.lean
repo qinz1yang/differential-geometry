@@ -67,12 +67,9 @@ theorem hasThinVolumeGeometry_of_piece {M : ConnectedClosedOrientedManifold.{u} 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
 theorem exists_late_cut_family_thin
-    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ)
-    (hadm : hasAnalyticAdmissibility F δ)
-    (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     (slices : ℕ → RegularSlice F.observation)
     (htimes : ∀ j : ℕ, (j : ℝ) < (slices j).time)
-    (hnonempty : ∀ j : ℕ, Nonempty (slices j).stage.Carrier)
     (B : BufferedPersistentCores F (K + 4))
     (base : ∀ i : Fin B.count, HyperbolicTruncation (B.model i)) (level : ℕ → ℝ)
     (two_le : ∀ j, 2 ≤ level j)
@@ -129,7 +126,7 @@ theorem exists_late_cut_family_thin
           volumeCollapsedAtCurvatureScale ((slices j).componentMetric C) w
             (cutPieceMap (realDec B base level two_le slices htimes hball j C) i p)) :
     Nonempty (LateCutFamily F K slices) := by
-  refine exists_lateCutFamily F K hK δ hadm hdec slices htimes hnonempty B base level
+  refine exists_lateCutFamily F K slices htimes B base level
     two_le hball hcore
     (fun j C i =>
       ¬ (((realDec B base level two_le slices htimes hball j C).component i).model.boundary
