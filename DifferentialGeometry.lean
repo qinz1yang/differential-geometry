@@ -14509,9 +14509,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Noncollapsed
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncollapsedCanonicalHypothesesDefs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncollapsedCanonicalHypothesesFromWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Noncollapsing
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Noncollapsing.PreparedClosedBirthClass
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Noncollapsing.PreparedOverlapClosedBirth
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Noncollapsing.PreparedOverlapClosedSeam
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncorePoint
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncorePointBase
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NormalizedPersistence
@@ -31547,3 +31544,4 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimGraph
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CompactTransfer
 public import DifferentialGeometry.Analysis.GeometricMeasure.Allard.GraphCampanato
 public import DifferentialGeometry.Analysis.GeometricMeasure.Allard.TiltExcessDecayAtOrigin
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Noncollapsing.PreparedOverlapExtension
