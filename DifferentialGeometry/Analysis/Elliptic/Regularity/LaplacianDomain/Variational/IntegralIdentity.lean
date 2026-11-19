@@ -338,7 +338,6 @@ omit [NeZero (Module.finrank ℝ E)] in
 private lemma smooth_lhs_principal_per_i_integral_eq_weighted
     (g : SmoothRiemannianMetric I M) (α : M)
     (i : Fin (Module.finrank ℝ E)) {ψ : EuclN → ℝ}
-    (_hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
     (v : SmoothScalar g) :
     ∫ y in chartTargetEuclid (I := I) (M := M) α,
         (∑ j : Fin (Module.finrank ℝ E),
@@ -404,7 +403,7 @@ private lemma smooth_lhs_principal_per_i_eq_inner
         chartPushedPartialLp (I := I) (M := M) g α i v
           (chartPushedPartial_memLp (I := I) (M := M) g α i v)⟫_ℝ := by
   classical
-  rw [smooth_lhs_principal_per_i_integral_eq_weighted (I := I) (M := M) g α i hψ v]
+  rw [smooth_lhs_principal_per_i_integral_eq_weighted (I := I) (M := M) g α i v]
   rw [L2.inner_def (𝕜 := ℝ)]
   refine MeasureTheory.integral_congr_ae ?_
   have h_P := principalMultiplierLp_coeFn (I := I) (M := M) g α i hψ hψ_cs hψ_support
@@ -1034,7 +1033,7 @@ private lemma general_lhs_principal_full_integrand_pointwise
     (g : SmoothRiemannianMetric I M) (α : M)
     {ψ : EuclN → ℝ}
     (u_h : H1Compl g)
-    {y : EuclN} (_hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
+    {y : EuclN} :
     (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
         weightedInvGramOnEuclid (I := I) g α i j y *
           ((chartPushedWeakPartialLp (I := I) (M := M) g α i
@@ -1102,7 +1101,7 @@ private lemma general_lhs_principal_eq_sum_inner
   have h_meas_chartTarget : MeasurableSet (chartTargetEuclid (I := I) (M := M) α) :=
     (Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α).measurableSet
   rw [MeasureTheory.setIntegral_congr_fun h_meas_chartTarget
-    (fun y hy => general_lhs_principal_full_integrand_pointwise (I := I) (M := M) g α u_h hy)]
+    (fun y _ => general_lhs_principal_full_integrand_pointwise (I := I) (M := M) g α u_h)]
   rw [← setIntegral_chartPulledWeighted_eq_setIntegral_density_mul_volume
     (I := I) (M := M) g α
     (fun y => ∑ i : Fin (Module.finrank ℝ E),
@@ -1431,7 +1430,7 @@ theorem laplacianDomain_variational_identity
           ∂(volume : Measure EuclN) =
           ∫ y, principalMultiplier (I := I) (M := M) g α i ψ y *
               chartPushedPartial (I := I) (M := M) g α i (v n) y ∂μ := fun i =>
-      smooth_lhs_principal_per_i_integral_eq_weighted (I := I) (M := M) g α i hψ (v n)
+      smooth_lhs_principal_per_i_integral_eq_weighted (I := I) (M := M) g α i (v n)
     have h_full_eq :
         ∫ y in chartTargetEuclid (I := I) (M := M) α,
             (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),

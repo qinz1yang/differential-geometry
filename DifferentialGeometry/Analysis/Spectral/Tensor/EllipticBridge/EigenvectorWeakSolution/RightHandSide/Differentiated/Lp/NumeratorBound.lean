@@ -617,7 +617,7 @@ private lemma eigenvectorChartRHSDiffNumerator_layerA_eLpNorm_le_eigenIndexUnifo
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (α : M) (P₀ : TensorCompIdx (E := E) r s) (m : ℕ)
     (l : Fin (m + 1) → Fin (Module.finrank ℝ E))
-    (CatomA : ℝ) (eAtomA : ℕ) (_hCatomA_nn : 0 ≤ CatomA)
+    (CatomA : ℝ) (eAtomA : ℕ)
     (hAtomA_bd : ∀ (i : TensorEigenIdx (I := I) (M := M) g r s)
         (a : Fin (Module.finrank ℝ E)),
       eLpNorm (eigenvectorChartIteratedPartial (I := I) (M := M)
@@ -738,7 +738,7 @@ private lemma eigenvectorChartRHSDiffNumerator_layerB_eLpNorm_le_eigenIndexUnifo
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (α : M) (P₀ : TensorCompIdx (E := E) r s) (m : ℕ)
     (l : Fin (m + 1) → Fin (Module.finrank ℝ E))
-    (CatomB : ℝ) (eAtomB : ℕ) (_hCatomB_nn : 0 ≤ CatomB)
+    (CatomB : ℝ) (eAtomB : ℕ)
     (hAtomB_bd : ∀ (i : TensorEigenIdx (I := I) (M := M) g r s)
         (a b : Fin (Module.finrank ℝ E)),
       eLpNorm (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 b
@@ -843,7 +843,7 @@ private lemma eigenvectorChartRHSDiffNumerator_layerC_eLpNorm_le_eigenIndexUnifo
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (α : M) (P₀ : TensorCompIdx (E := E) r s) (m : ℕ)
     (l : Fin (m + 1) → Fin (Module.finrank ℝ E))
-    (CatomC : ℝ) (eAtomC : ℕ) (_hCatomC_nn : 0 ≤ CatomC)
+    (CatomC : ℝ) (eAtomC : ℕ)
     (hAtomC_bd : ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
       eLpNorm (eigenvectorChartIteratedPartial (I := I) (M := M)
           g r s i α P₀ m (Fin.init l)) 2
@@ -905,10 +905,10 @@ private lemma eigenvectorChartRHSDiffNumerator_layerC_eLpNorm_le_eigenIndexUnifo
 omit [CompleteSpace E] in
 private lemma eigenvectorChartRHSDiffNumerator_layerD_eLpNorm_le_eigenIndexUniform
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (α : M) (_P₀ : TensorCompIdx (E := E) r s) (m : ℕ)
+    (α : M) (m : ℕ)
     (l : Fin (m + 1) → Fin (Module.finrank ℝ E))
     (fChartEffectivePrev : TensorEigenIdx (I := I) (M := M) g r s → EuclN → ℝ)
-    (CatomD : ℝ) (eAtomD : ℕ) (_hCatomD_nn : 0 ≤ CatomD)
+    (CatomD : ℝ) (eAtomD : ℕ)
     (hAtomD_bd : ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
       eLpNorm (fChartEffectivePrev i) 2
         ((volume : Measure EuclN).restrict
@@ -967,10 +967,10 @@ private lemma eigenvectorChartRHSDiffNumerator_layerD_eLpNorm_le_eigenIndexUnifo
 omit [CompleteSpace E] in
 private lemma eigenvectorChartRHSDiffNumerator_layerE_eLpNorm_le_eigenIndexUniform
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (α : M) (_P₀ : TensorCompIdx (E := E) r s) (m : ℕ)
+    (α : M) (m : ℕ)
     (l : Fin (m + 1) → Fin (Module.finrank ℝ E))
     (fChartEffectivePrev : TensorEigenIdx (I := I) (M := M) g r s → EuclN → ℝ)
-    (CatomE : ℝ) (eAtomE : ℕ) (_hCatomE_nn : 0 ≤ CatomE)
+    (CatomE : ℝ) (eAtomE : ℕ)
     (hAtomE_bd : ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
       eLpNorm (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 (l (Fin.last m))
           (fChartEffectivePrev i) (chartTargetEuclid (I := I) (M := M) α)) 2
@@ -1159,21 +1159,21 @@ theorem eigenvectorChartRHSDiffNumerator_eLpNorm_le_eigenIndexUniform
   classical
   obtain ⟨CA, hCA_nn, hCA⟩ :=
     eigenvectorChartRHSDiffNumerator_layerA_eLpNorm_le_eigenIndexUniform
-      (I := I) (M := M) g r s α P₀ m l CatomA eAtomA hCatomA_nn hAtomA_bd
+      (I := I) (M := M) g r s α P₀ m l CatomA eAtomA hAtomA_bd
   obtain ⟨CB, hCB_nn, hCB⟩ :=
     eigenvectorChartRHSDiffNumerator_layerB_eLpNorm_le_eigenIndexUniform
-      (I := I) (M := M) g r s α P₀ m l CatomB eAtomB hCatomB_nn hAtomB_bd
+      (I := I) (M := M) g r s α P₀ m l CatomB eAtomB hAtomB_bd
   obtain ⟨CC, hCC_nn, hCC⟩ :=
     eigenvectorChartRHSDiffNumerator_layerC_eLpNorm_le_eigenIndexUniform
-      (I := I) (M := M) g r s α P₀ m l CatomC eAtomC hCatomC_nn hAtomC_bd
+      (I := I) (M := M) g r s α P₀ m l CatomC eAtomC hAtomC_bd
   obtain ⟨CD, hCD_nn, hCD⟩ :=
     eigenvectorChartRHSDiffNumerator_layerD_eLpNorm_le_eigenIndexUniform
-      (I := I) (M := M) g r s α P₀ m l fChartEffectivePrev CatomD eAtomD
-      hCatomD_nn hAtomD_bd
+      (I := I) (M := M) g r s α m l fChartEffectivePrev CatomD eAtomD
+      hAtomD_bd
   obtain ⟨CE, hCE_nn, hCE⟩ :=
     eigenvectorChartRHSDiffNumerator_layerE_eLpNorm_le_eigenIndexUniform
-      (I := I) (M := M) g r s α P₀ m l fChartEffectivePrev CatomE eAtomE
-      hCatomE_nn hAtomE_bd
+      (I := I) (M := M) g r s α m l fChartEffectivePrev CatomE eAtomE
+      hAtomE_bd
   set e : ℕ := max (max eAtomA (max eAtomB eAtomC)) (max eAtomD eAtomE)
     with he_def
   have heA : eAtomA ≤ e := le_max_of_le_left (le_max_left _ _)

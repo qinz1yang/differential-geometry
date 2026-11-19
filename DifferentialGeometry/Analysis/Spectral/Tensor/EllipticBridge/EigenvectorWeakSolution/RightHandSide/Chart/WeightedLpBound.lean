@@ -293,7 +293,7 @@ private def eigenvectorChartComponentELpNorm
 private def crossLeftLimitELpNormSum
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (_P₀ : TensorCompIdx (E := E) r s) : ℝ≥0∞ :=
+    (α : M) : ℝ≥0∞ :=
   ∑ P : TensorCompIdx (E := E) r (s + 1),
     eLpNorm ((crossLeftLimitComponent (I := I) (M := M)
         g r s i α P :
@@ -304,7 +304,7 @@ private def crossLeftLimitELpNormSum
 private def crossRightLimitELpNormSum
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (_P₀ : TensorCompIdx (E := E) r s) : ℝ≥0∞ :=
+    (α : M) : ℝ≥0∞ :=
   ∑ P : TensorCompIdx (E := E) r s,
     eLpNorm ((crossRightLimitComponent (I := I) (M := M)
         g r s i α P :
@@ -315,7 +315,7 @@ private def crossRightLimitELpNormSum
 private def partialLimitELpNormSum
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (_P₀ : TensorCompIdx (E := E) r s) : ℝ≥0∞ :=
+    (α : M) : ℝ≥0∞ :=
   ∑ P : TensorCompIdx (E := E) r s,
     ∑ k : Fin (Module.finrank ℝ E),
       eLpNorm ((partialLpLimit (I := I) (M := M) g r s i α P k :
@@ -326,7 +326,7 @@ private def partialLimitELpNormSum
 private def componentLimitELpNormSum
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (_P₀ : TensorCompIdx (E := E) r s) : ℝ≥0∞ :=
+    (α : M) : ℝ≥0∞ :=
   ∑ p : TensorCompIdx (E := E) r s,
     eLpNorm ((componentLpLimit (I := I) (M := M) g r s i α p :
         Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) 2
@@ -336,7 +336,7 @@ private def componentLimitELpNormSum
 private def cutoffPartialLimitELpNormSum
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (_P₀ : TensorCompIdx (E := E) r s) : ℝ≥0∞ :=
+    (α : M) : ℝ≥0∞ :=
   ∑ P : TensorCompIdx (E := E) r s,
     ∑ l : Fin (Module.finrank ℝ E),
       eLpNorm ((cutoffPartialLpLimit (I := I) (M := M)
@@ -350,11 +350,11 @@ private def eigenvectorChartRHSELpControl
     (i : TensorEigenIdx (I := I) (M := M) g r s)
     (α : M) (P₀ : TensorCompIdx (E := E) r s) : ℝ≥0∞ :=
   eigenvectorChartComponentELpNorm (I := I) (M := M) g r s i α P₀ +
-    crossLeftLimitELpNormSum (I := I) (M := M) g r s i α P₀ +
-    crossRightLimitELpNormSum (I := I) (M := M) g r s i α P₀ +
-    partialLimitELpNormSum (I := I) (M := M) g r s i α P₀ +
-    componentLimitELpNormSum (I := I) (M := M) g r s i α P₀ +
-    cutoffPartialLimitELpNormSum (I := I) (M := M) g r s i α P₀
+    crossLeftLimitELpNormSum (I := I) (M := M) g r s i α +
+    crossRightLimitELpNormSum (I := I) (M := M) g r s i α +
+    partialLimitELpNormSum (I := I) (M := M) g r s i α +
+    componentLimitELpNormSum (I := I) (M := M) g r s i α +
+    cutoffPartialLimitELpNormSum (I := I) (M := M) g r s i α
 
 omit [CompleteSpace E] in
 private lemma eigenvectorChartComponentELpNorm_le_rhsELpControl
@@ -371,7 +371,7 @@ private lemma crossLeftLimitELpNormSum_le_rhsELpControl
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s)
     (α : M) (P₀ : TensorCompIdx (E := E) r s) :
-    crossLeftLimitELpNormSum (I := I) (M := M) g r s i α P₀
+    crossLeftLimitELpNormSum (I := I) (M := M) g r s i α
       ≤ eigenvectorChartRHSELpControl (I := I) (M := M) g r s i α P₀ := by
   rw [eigenvectorChartRHSELpControl]
   exact (le_sixSum _ _ _ _ _ _).2.1
@@ -381,7 +381,7 @@ private lemma crossRightLimitELpNormSum_le_rhsELpControl
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s)
     (α : M) (P₀ : TensorCompIdx (E := E) r s) :
-    crossRightLimitELpNormSum (I := I) (M := M) g r s i α P₀
+    crossRightLimitELpNormSum (I := I) (M := M) g r s i α
       ≤ eigenvectorChartRHSELpControl (I := I) (M := M) g r s i α P₀ := by
   rw [eigenvectorChartRHSELpControl]
   exact (le_sixSum _ _ _ _ _ _).2.2.1
@@ -391,7 +391,7 @@ private lemma partialLimitELpNormSum_le_rhsELpControl
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s)
     (α : M) (P₀ : TensorCompIdx (E := E) r s) :
-    partialLimitELpNormSum (I := I) (M := M) g r s i α P₀
+    partialLimitELpNormSum (I := I) (M := M) g r s i α
       ≤ eigenvectorChartRHSELpControl (I := I) (M := M) g r s i α P₀ := by
   rw [eigenvectorChartRHSELpControl]
   exact (le_sixSum _ _ _ _ _ _).2.2.2.1
@@ -401,7 +401,7 @@ private lemma componentLimitELpNormSum_le_rhsELpControl
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s)
     (α : M) (P₀ : TensorCompIdx (E := E) r s) :
-    componentLimitELpNormSum (I := I) (M := M) g r s i α P₀
+    componentLimitELpNormSum (I := I) (M := M) g r s i α
       ≤ eigenvectorChartRHSELpControl (I := I) (M := M) g r s i α P₀ := by
   rw [eigenvectorChartRHSELpControl]
   exact (le_sixSum _ _ _ _ _ _).2.2.2.2.1
@@ -411,7 +411,7 @@ private lemma cutoffPartialLimitELpNormSum_le_rhsELpControl
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s)
     (α : M) (P₀ : TensorCompIdx (E := E) r s) :
-    cutoffPartialLimitELpNormSum (I := I) (M := M) g r s i α P₀
+    cutoffPartialLimitELpNormSum (I := I) (M := M) g r s i α
       ≤ eigenvectorChartRHSELpControl (I := I) (M := M) g r s i α P₀ := by
   rw [eigenvectorChartRHSELpControl]
   exact (le_sixSum _ _ _ _ _ _).2.2.2.2.2
