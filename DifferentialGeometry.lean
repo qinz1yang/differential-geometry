@@ -1400,6 +1400,7 @@ public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic.Comparis
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic.Decay
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic.EnergyDecay
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic.GradientRegularity
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.HarmonicApproximation
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.HarmonicComparison
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.InteriorGradient
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.LaplaceCoefficient
@@ -1868,6 +1869,7 @@ public import DifferentialGeometry.Analysis.FunctionalAnalysis.SeminormBounds
 public import DifferentialGeometry.Analysis.FunctionalAnalysis.TensorField.Contraction
 public import DifferentialGeometry.Analysis.FunctionalAnalysis.TensorField.FlatEvaluation
 public import DifferentialGeometry.Analysis.FunctionalAnalysis.TensorField.SymmetricPerturbationBound
+public import DifferentialGeometry.Analysis.GeometricMeasure.Allard.Basic
 public import DifferentialGeometry.Analysis.GeometricMeasure.Allard.Rectifiability
 public import DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula.Approximation
 public import DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula.Branches
@@ -2003,6 +2005,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.MassMea
 public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.PlaneDisintegration
 public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.RectifiabilityTheorem
 public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.SubmanifoldCover
+public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.TangentChartCover
 public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.TangentGraphCover
 public import DifferentialGeometry.Analysis.GeometricMeasure.Slicing.IntegerMultiplicity
 public import DifferentialGeometry.Analysis.GeometricMeasure.Slicing.MassBound
@@ -2012,6 +2015,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.SobolevInequality.M
 public import DifferentialGeometry.Analysis.GeometricMeasure.Submanifold.Basic
 public import DifferentialGeometry.Analysis.GeometricMeasure.Submanifold.DivergenceIdentity
 public import DifferentialGeometry.Analysis.GeometricMeasure.Submanifold.TangentSpace
+public import DifferentialGeometry.Analysis.GeometricMeasure.Varifold.ApproximateTangent
 public import DifferentialGeometry.Analysis.GeometricMeasure.Varifold.Basic
 public import DifferentialGeometry.Analysis.GeometricMeasure.Varifold.CanonicalRepresentative
 public import DifferentialGeometry.Analysis.GeometricMeasure.Varifold.ClassicalTangent
