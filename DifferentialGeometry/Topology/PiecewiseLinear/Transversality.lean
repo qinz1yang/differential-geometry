@@ -11,28 +11,6 @@ open Set Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-def CrossesSurface {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    (F M : Set E) (P : E) : Prop :=
-  ∃ (n : ℕ) (G : Fin n → Set E),
-    (⟨n, G⟩ : CrossesSurfaceData F M P).isPLSpheres ∧
-      (⟨n, G⟩ : CrossesSurfaceData F M P).pairwiseDisjoint ∧
-      (⟨n, G⟩ : CrossesSurfaceData F M P).unionEq ∧
-      (⟨n, G⟩ : CrossesSurfaceData F M P).subsetSdiff ∧
-      CrossesAtEveryPoint F M
-
-theorem crossesSurface_iff_exists_data
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    (F M : Set E) (P : E) :
-    CrossesSurface F M P ↔
-      ∃ d : CrossesSurfaceData F M P,
-        d.isPLSpheres ∧ d.pairwiseDisjoint ∧ d.unionEq ∧ d.subsetSdiff ∧
-          CrossesAtEveryPoint F M := by
-  constructor
-  · rintro ⟨n, G, hspheres, hdisjoint, hunion, hsubset, hcrossing⟩
-    exact ⟨⟨n, G⟩, hspheres, hdisjoint, hunion, hsubset, hcrossing⟩
-  · rintro ⟨d, hspheres, hdisjoint, hunion, hsubset, hcrossing⟩
-    exact ⟨d.n, d.G, hspheres, hdisjoint, hunion, hsubset, hcrossing⟩
-
 private theorem HasPLCrossingAt.exists_lineChart_of_surface
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {A X : Set E} {x : E} (hcross : HasPLCrossingAt A (frontier X) x) (hxA : x ∈ A)
@@ -70,7 +48,12 @@ theorem exists_small_transverse_ball_of_local_surface
     (hU : IsOpen U) (hPU : P ∈ U) (hUR : U ∩ R ⊆ A ∪ {P})
     (hδ : 0 < δ) :
     ∃ Bl : Set E, IsPLBall 3 Bl ∧ Bl ⊆ Metric.ball P δ ∧ P ∈ interior Bl ∧
-      CrossesSurface (frontier Bl) A P := by
+      ∃ (n : ℕ) (G : Fin n → Set E),
+        (∀ i, IsPLSphere 1 (G i)) ∧
+        Pairwise (fun i j => Disjoint (G i) (G j)) ∧
+        frontier Bl ∩ A = ⋃ i, G i ∧
+        (⋃ i, G i) ⊆ A \ {P} ∧
+        CrossesAtEveryPoint (frontier Bl) A := by
   classical
   obtain ⟨ρ, hρ, hρU⟩ := Metric.isOpen_iff.mp hU P hPU
   let δ' := min δ ρ
@@ -362,7 +345,12 @@ theorem exists_small_transverse_ball_of_locallyPolyhedral
     (hlocal : ∀ x ∈ M, ∃ U ∈ 𝓝 x, IsOpenTopologicalCell 2 (M ∩ U))
     {P : E} (hP : P ∈ M) {δ : ℝ} (hδ : 0 < δ) :
     ∃ Bl : Set E, IsPLBall 3 Bl ∧ Bl ⊆ Metric.ball P δ ∧ P ∈ interior Bl ∧
-      CrossesSurface (frontier Bl) M P := by
+      ∃ (n : ℕ) (G : Fin n → Set E),
+        (∀ i, IsPLSphere 1 (G i)) ∧
+        Pairwise (fun i j => Disjoint (G i) (G j)) ∧
+        frontier Bl ∩ M = ⋃ i, G i ∧
+        (⋃ i, G i) ⊆ M \ {P} ∧
+        CrossesAtEveryPoint (frontier Bl) M := by
   classical
   obtain ⟨R, hRpoly, hRM, hRnhds⟩ := hM P hP
   obtain ⟨U₀, hU₀, hU₀M⟩ := mem_nhdsWithin_iff_exists_mem_nhds_inter.mp hRnhds
