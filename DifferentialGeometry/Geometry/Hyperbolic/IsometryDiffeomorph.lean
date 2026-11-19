@@ -19,27 +19,6 @@ variable {M : Type u} {N : Type v}
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem contMDiff_isometryEquiv_of_constant_negative_curvature
-    (g : SmoothRiemannianMetric (𝓡 3) M) (h : SmoothRiemannianMetric (𝓡 3) N)
-    (κ : ℝ) (hκ : κ < 0) (hg : DifferentialGeometry.RiemannianMetricComplete g)
-    (hh : DifferentialGeometry.RiemannianMetricComplete h)
-    (hsecg : ∀ (p : M) (v w : TangentSpace (𝓡 3) p),
-      Curvature.metricRm04StandardAt g p v w w v =
-        κ * (g.inner p v v * g.inner p w w - g.inner p v w * g.inner p v w))
-    (hsech : ∀ (p : N) (v w : TangentSpace (𝓡 3) p),
-      Curvature.metricRm04StandardAt h p v w w v =
-        κ * (h.inner p v v * h.inner p w w - h.inner p v w * h.inner p v w)) :
-    letI : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace (𝓡 3) M
-    letI : TopologicalSpace.MetrizableSpace N := Manifold.metrizableSpace (𝓡 3) N
-    letI : PseudoMetricSpace M := g.toPseudoMetricSpace
-    letI : MetricSpace M := MetricSpace.ofT0PseudoMetricSpace M
-    letI : PseudoMetricSpace N := h.toPseudoMetricSpace
-    letI : MetricSpace N := MetricSpace.ofT0PseudoMetricSpace N
-    ∀ a : M ≃ᵢ N, ContMDiff (𝓡 3) (𝓡 3) ∞ a := by
-  exact contMDiff_isometryEquiv g h κ hκ hg hh hsecg hsech
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_diffeomorph_eq_isometryEquiv_of_constant_negative_curvature
     (g : SmoothRiemannianMetric (𝓡 3) M) (h : SmoothRiemannianMetric (𝓡 3) N)
     (κ : ℝ) (hκ : κ < 0) (hg : DifferentialGeometry.RiemannianMetricComplete g)
@@ -71,9 +50,9 @@ theorem exists_diffeomorph_eq_isometryEquiv_of_constant_negative_curvature
   let f : M ≃ₘ⟮𝓡 3, 𝓡 3⟯ N := {
     toEquiv := a.toEquiv
     contMDiff_toFun :=
-      contMDiff_isometryEquiv_of_constant_negative_curvature g h κ hκ hg hh hsecg hsech a
+      contMDiff_isometryEquiv g h κ hκ hg hh hsecg hsech a
     contMDiff_invFun :=
-      contMDiff_isometryEquiv_of_constant_negative_curvature h g κ hκ hh hg hsech hsecg a.symm }
+      contMDiff_isometryEquiv h g κ hκ hh hg hsech hsecg a.symm }
   refine ⟨f, fun _ => rfl, ?_⟩
   intro p v w
   have hd : ∀ᶠ x in 𝓝 p, (riemannianEDistOf h (f x) (f p)).toReal =
