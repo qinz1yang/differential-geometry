@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.SlimArcEnds
 public import DifferentialGeometry.Geometry.Collapse.SmoothCompactOneDomainComponents
 public import DifferentialGeometry.Geometry.Fibration.StageChainSlimEndFace
 public import DifferentialGeometry.Geometry.Fibration.StageChainSlimFullRow
+public import DifferentialGeometry.Topology.Ehresmann.SurfaceIntervalProduct
 
 @[expose] public section
 

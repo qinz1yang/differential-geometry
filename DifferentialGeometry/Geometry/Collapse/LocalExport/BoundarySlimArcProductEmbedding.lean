@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimStandardFibre
+public import DifferentialGeometry.Topology.Ehresmann.SurfaceIntervalProduct
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
