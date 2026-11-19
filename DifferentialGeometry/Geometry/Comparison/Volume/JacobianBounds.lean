@@ -265,7 +265,7 @@ lemma density_le_gronwall
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [T2Space M] [SigmaCompactSpace M] in
-lemma density_le_gronwall_of_initial_bound
+private lemma density_le_gronwall_of_initial_bound
     (g : SmoothRiemannianMetric I M) (p : M) {x : E} {K b A B : ℝ}
     (hxsrc : x ∈ (NormalCoordinates.expMapDiffeo (I := I) g p).source)
     (hxrad : ‖x‖ < expMapC2Radius (I := I) g p)
@@ -321,7 +321,7 @@ lemma density_le_gronwall_of_initial_bound
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [T2Space M] [SigmaCompactSpace M] in
-lemma density_le_gronwall_of_deriv_eq
+private lemma density_le_gronwall_of_deriv_eq
     (g : SmoothRiemannianMetric I M) (p : M) {x : E} {K b A B : ℝ}
     (hxsrc : x ∈ (NormalCoordinates.expMapDiffeo (I := I) g p).source)
     (hxrad : ‖x‖ < expMapC2Radius (I := I) g p)
@@ -377,7 +377,7 @@ lemma density_le_gronwall_of_deriv_eq
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [T2Space M] [SigmaCompactSpace M] in
-lemma density_le_gronwall_of_radius_deriv
+private lemma density_le_gronwall_of_radius_deriv
     (g : SmoothRiemannianMetric I M) (p : M) {x : E} {r K b A B : ℝ}
     (hxsrc : x ∈ (NormalCoordinates.expMapDiffeo (I := I) g p).source)
     (hxrad : ‖x‖ < expMapC2Radius (I := I) g p)
@@ -436,7 +436,7 @@ lemma density_le_gronwall_of_radius_deriv
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [T2Space M] [SigmaCompactSpace M] in
-lemma density_le_gronwall_of_scaled_radius
+private lemma density_le_gronwall_of_scaled_radius
     (g : SmoothRiemannianMetric I M) (p : M) {x : E} {a r K b A B : ℝ}
     (hxsrc : x ∈ (NormalCoordinates.expMapDiffeo (I := I) g p).source)
     (hxrad : ‖x‖ < expMapC2Radius (I := I) g p)

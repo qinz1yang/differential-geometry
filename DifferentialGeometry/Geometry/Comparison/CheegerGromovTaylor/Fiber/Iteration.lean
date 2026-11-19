@@ -1522,7 +1522,7 @@ theorem intrinsicIter_ne
       omega
     rw [hiSucc, hperiod]
 
-theorem intrinsicIter_ne_of_lt
+private theorem intrinsicIter_ne_of_lt
     (g : SmoothRiemannianMetric I M)
     (hEnorm : ∀ (x : M) (v : TangentSpace I x),
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
@@ -1963,7 +1963,7 @@ theorem intrinsicIter_family_of_nonzero_frameLift
     exact intrinsicIter_norm (I := I) g hEnorm p hR hL ha hfit hloc
       c hc hcLen i.val (hiMul.trans_lt hNLa)
 
-theorem intrinsicFiber_encard_ge_of_nonzero_frameLift
+private theorem intrinsicFiber_encard_ge_of_nonzero_frameLift
     (g : SmoothRiemannianMetric I M)
     (hEnorm : ∀ (x : M) (v : TangentSpace I x),
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
