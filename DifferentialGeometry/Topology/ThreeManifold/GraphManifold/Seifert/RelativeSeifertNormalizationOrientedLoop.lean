@@ -4,7 +4,8 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationOriented
 public import DifferentialGeometry.Topology.ThreeManifold.PairedBallLoopSmooth
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationLoop
+public import DifferentialGeometry.Topology.ThreeManifold.PairedBallMergeDiffeomorph
+public import DifferentialGeometry.Topology.ThreeManifold.PairedBallLoopRadial
 
 @[expose] public section
 
