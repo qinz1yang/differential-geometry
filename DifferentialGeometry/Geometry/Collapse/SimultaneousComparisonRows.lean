@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.AnnularStrainers
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousCircleProduction
+public import DifferentialGeometry.Geometry.Metric.Approximation.TestedResidualParameter
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 public import Mathlib.Analysis.Calculus.ImplicitContDiff
@@ -159,7 +160,9 @@ theorem circle_tolerance_precedes_noncollapse :
           (∀ x, ζ x ∈ Icc 0 1) ∧ (∀ x ∈ ball q 200, ‖η x‖ ≤ 8 → ζ x = 1) ∧
           ∀ x, ζ x ≠ 0 → x ∈ ball q 200 ∧ ‖η x‖ < 9
  := by
-  obtain ⟨η, hη, hη1, hres⟩ := exists_simultaneous_circle_residual_threshold.{u, v, w}
+  obtain ⟨η, hη, hη1, hres⟩ :=
+    exists_tested_residual_parameter_of_nonnegative_models.{u, v, w} (n := 2) (by norm_num) 201 1
+      zero_lt_one
   obtain ⟨a₂, ha₂, hsm⟩ := exists_uniform_simultaneous_circle_parameters.{uE, uH, u, v, w}
   refine ⟨min η a₂, lt_min hη ha₂, (min_le_left _ _).trans_lt hη1, ?_, ?_⟩
   · intro Z _ z C _ _ c hlen hdim hcomp A _ a σ β hσ hβ hφ F x hx

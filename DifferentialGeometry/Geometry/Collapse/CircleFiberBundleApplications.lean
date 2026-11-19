@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.CircleFiberBundle
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousComparisonData
+public import DifferentialGeometry.Geometry.Metric.Approximation.TestedResidualParameter
 
 @[expose] public section
 
@@ -56,7 +57,9 @@ theorem exists_circleFiberBundle_threshold (g : SmoothRiemannianMetric I M) (hEn
             (diskPreimageMap (ball q 200) isOpen_ball η hη.continuousOn 100 ⁻¹' {z})) ∧
           ∃ ζ : M → ℝ, ContMDiff I 𝓘(ℝ, ℝ) ∞ ζ ∧ HasCompactSupport ζ ∧
             ∀ x ∈ ball q 200, ‖η x‖ ≤ 8 → ζ x = 1 := by
-  obtain ⟨η₁, hη₁, -, hres⟩ := exists_simultaneous_circle_residual_threshold.{u, v, w}
+  obtain ⟨η₁, hη₁, -, hres⟩ :=
+    exists_tested_residual_parameter_of_nonnegative_models.{u, v, w} (n := 2) (by norm_num) 201 1
+      zero_lt_one
   refine ⟨min η₁ (1 / 200), lt_min hη₁ (by norm_num), ?_⟩
   intro C _ _ c hlen hdim hcomp Y _ a σ β hσ hβ f F η hη hrank hlip hq hclose
   have hres' : ∀ x ∈ ball q 200, dist (F.toFun x).snd a < 1 := fun x hx =>

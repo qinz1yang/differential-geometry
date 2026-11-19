@@ -10,6 +10,7 @@ public import DifferentialGeometry.Geometry.Metric.Scaling.Volume
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousComparisonData
 public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovSectionalThree
 public import DifferentialGeometry.Geometry.Comparison.Volume.RicciScaleMultiplicity
+public import DifferentialGeometry.Geometry.Metric.Approximation.TestedResidualParameter
 
 @[expose] public section
 
@@ -213,7 +214,9 @@ theorem exists_simultaneous_three_circle_tests :
         ∀ F : Fin 3 → KleinerLottApprox z
           (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin 2)), a)) β,
           ∀ i x, dist x z ≤ 201 → dist ((F i).toFun x).snd a < 1 := by
-  obtain ⟨η, hη, hηsmall, htest⟩ := exists_simultaneous_circle_residual_threshold.{u, v, w}
+  obtain ⟨η, hη, hηsmall, htest⟩ :=
+    exists_tested_residual_parameter_of_nonnegative_models.{u, v, w} (n := 2) (by norm_num) 201 1
+      zero_lt_one
   refine ⟨η, hη, hηsmall, ?_⟩
   intro Z mZ z C mC hcomplete c hcurves hdim hcomp A mA a σ β hσ hβ happrox F i x hx
   exact htest Z z C c hcurves hdim hcomp A a σ β hσ hβ happrox (F i) x hx

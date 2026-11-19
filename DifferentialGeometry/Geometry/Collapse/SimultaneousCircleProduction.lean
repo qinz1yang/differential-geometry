@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RankTwo
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousComparisonData
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottRescaling
 public import DifferentialGeometry.Geometry.Metric.Approximation.ScaledProductCollapse
+public import DifferentialGeometry.Geometry.Metric.Approximation.TestedResidualParameter
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
@@ -287,7 +288,8 @@ theorem exists_uniform_simultaneous_circle_parameters :
           ∀ x, ζ x ≠ 0 → x ∈ ball q 200 ∧ ‖η x‖ < 9
  := by
   obtain ⟨a₀, ha₀, ha₀small, hres⟩ :=
-    exists_simultaneous_circle_residual_threshold.{u, v, w}
+    exists_tested_residual_parameter_of_nonnegative_models.{u, v, w} (n := 2) (by norm_num) 201 1
+      zero_lt_one
   refine ⟨a₀, ha₀, ?_⟩
   intro γ hγ hγone
   obtain ⟨β₀, hβ₀, hsmall, hcoordinates⟩ :=

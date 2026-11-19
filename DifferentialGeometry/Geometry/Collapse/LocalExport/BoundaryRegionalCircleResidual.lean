@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalCircle
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleResidualEnclosure
+public import DifferentialGeometry.Geometry.Metric.Approximation.TestedResidualParameter
 
 @[expose] public section
 
@@ -76,7 +77,9 @@ theorem exists_circleChart_with_tests_residual_at_scale_complete :
           intrinsicGeodesic gR hnR x w (dist x z) = z →
           ‖mvfderiv (I := 𝓘(ℝ, E3)) c.coord x w -
             (dist x z)⁻¹ • ((F.toFun z).fst - (F.toFun x).fst)‖ < γ) := by
-  obtain ⟨a₀, ha₀, -, hres⟩ := exists_simultaneous_circle_residual_threshold.{u, 0, 0}
+  obtain ⟨a₀, ha₀, -, hres⟩ :=
+    exists_tested_residual_parameter_of_nonnegative_models.{u, 0, 0} (n := 2) (by norm_num) 201 1
+      zero_lt_one
   obtain ⟨a₂, ha₂, hK⟩ := exists_circleChart_with_tests_at_scale_complete.{u}
   refine ⟨min a₂ a₀, lt_min ha₂ ha₀, fun γ hγ hγ1 => ?_⟩
   obtain ⟨β₀, hβ₀, hβ₀a, hK⟩ := hK γ hγ hγ1

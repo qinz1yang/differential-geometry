@@ -116,23 +116,3 @@ theorem simultaneous_edge_model_angle_bound {κ Δ τ a b c : ℝ}
   · exact hcoef
 
 end DifferentialGeometry.Geometry.Collapse
-
-namespace DifferentialGeometry.MetricGeometry
-
-universe u v w
-
-theorem exists_simultaneous_circle_residual_threshold :
-    ∃ η : ℝ, 0 < η ∧ η < 1 / 10 ∧
-      ∀ (Z : Type u) [MetricSpace Z] (z : Z)
-        (C : Type v) [MetricSpace C] [CompleteSpace C] (c : C),
-      (∀ x y : C, ∀ e : ℝ, 0 < e →
-        ∃ γ : unitInterval → C, Continuous γ ∧ γ 0 = x ∧ γ 1 = y ∧
-          eVariationOn γ univ < ENNReal.ofReal (dist x y + e)) →
-      dimH (univ : Set C) ≤ 2 → fourPointComparison 0 (univ : Set C) →
-      ∀ (A : Type w) [MetricSpace A] (a : A) (σ β : ℝ), σ ≤ η → β ≤ η →
-        KleinerLottApprox z c σ →
-        ∀ F : KleinerLottApprox z (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin 2)), a)) β,
-          ∀ x : Z, dist x z ≤ 201 → dist (F.toFun x).snd a < 1 :=
-  exists_tested_residual_parameter_of_nonnegative_models (by norm_num) 201 1 zero_lt_one
-
-end DifferentialGeometry.MetricGeometry

@@ -25,6 +25,7 @@ public import Mathlib.Topology.Algebra.Order.LiminfLimsup
 public import Mathlib.Topology.Metrizable.ContinuousMap
 public import Mathlib.Topology.Order.IsLocallyClosed
 public import Mathlib.Topology.UniformSpace.Ascoli
+public import DifferentialGeometry.Geometry.Metric.Approximation.TestedResidualParameter
 public import DifferentialGeometry.Geometry.Metric.Scaling.Product
 public import DifferentialGeometry.Geometry.Metric.Scaling.ScaledDerivativeTests
 
@@ -397,7 +398,8 @@ theorem exists_circleChart_with_tests :
           ‖mvfderiv (I := I) ch.coord x w -
             (dist x z)⁻¹ • ((F.toFun z).fst - (F.toFun x).fst)‖ < γ := by
   obtain ⟨a₀, ha₀, ha₀small, hres⟩ :=
-    exists_simultaneous_circle_residual_threshold.{u, v, w}
+    exists_tested_residual_parameter_of_nonnegative_models.{u, v, w} (n := 2) (by norm_num) 201 1
+      zero_lt_one
   refine ⟨min a₀ (1 / 4), lt_min ha₀ (by norm_num), ?_⟩
   intro γ hγ hγone
   obtain ⟨β₀, hβ₀, hsmall, hcoordinates⟩ :=
