@@ -1595,8 +1595,7 @@ private theorem fiber_sum_glue : ∀ (X Y : Type) [MeasurableSpace X] [Measurabl
 private theorem ae_eq_of_hasFDerivWithinAt {E F : Type*}
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E]
-    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
-    [MeasurableSpace F] [BorelSpace F]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     {s : Set E} (hs : MeasurableSet s) {f : E → F} {L Q : E → E →L[ℝ] F}
     (hL : ∀ x ∈ s, HasFDerivWithinAt f (L x) s x)
     (hQ : ∀ x ∈ s, HasFDerivWithinAt f (Q x) s x) :
@@ -1616,7 +1615,6 @@ private theorem ae_fderivWithin_eq_of_lipschitz_extension {E F : Type*}
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E]
     [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
-    [MeasurableSpace F] [BorelSpace F]
     {s : Set E} (hs : NullMeasurableSet s volume) {f g : E → F} {K : ℝ≥0}
     (hg : LipschitzWith K g) (hfg : EqOn f g s) :
     fderivWithin ℝ f s =ᵐ[volume.restrict s] fderiv ℝ g := by

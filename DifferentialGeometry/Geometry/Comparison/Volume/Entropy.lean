@@ -311,61 +311,6 @@ omit [CompleteSpace E] in
     (mk value gradient value_memLp weak_gradient gradient_memLp nonnegative normalized).gradient =
       gradient := rfl
 
-omit [CompleteSpace E] in
-@[simp] theorem value_memLp_mk {value : M → ℝ} {gradient : M → E}
-    {value_memLp : MemLp value 2 (riemannianVolumeMeasure I M g)}
-    {weak_gradient : HasWeakRiemannianGradLp g value gradient}
-    {gradient_memLp : MemLp (fun x => Real.sqrt (g.inner x (gradient x) (gradient x))) 2
-      (riemannianVolumeMeasure I M g)}
-    {nonnegative : ∀ᵐ x ∂(riemannianVolumeMeasure I M g), 0 ≤ value x}
-    {normalized : (∫ x, value x ^ 2 ∂(riemannianVolumeMeasure I M g)) = 1} :
-    (mk value gradient value_memLp weak_gradient gradient_memLp nonnegative normalized).value_memLp =
-      value_memLp := rfl
-
-omit [CompleteSpace E] in
-@[simp] theorem weak_gradient_mk {value : M → ℝ} {gradient : M → E}
-    {value_memLp : MemLp value 2 (riemannianVolumeMeasure I M g)}
-    {weak_gradient : HasWeakRiemannianGradLp g value gradient}
-    {gradient_memLp : MemLp (fun x => Real.sqrt (g.inner x (gradient x) (gradient x))) 2
-      (riemannianVolumeMeasure I M g)}
-    {nonnegative : ∀ᵐ x ∂(riemannianVolumeMeasure I M g), 0 ≤ value x}
-    {normalized : (∫ x, value x ^ 2 ∂(riemannianVolumeMeasure I M g)) = 1} :
-    (mk value gradient value_memLp weak_gradient gradient_memLp nonnegative normalized).weak_gradient =
-      weak_gradient := rfl
-
-omit [CompleteSpace E] in
-@[simp] theorem gradient_memLp_mk {value : M → ℝ} {gradient : M → E}
-    {value_memLp : MemLp value 2 (riemannianVolumeMeasure I M g)}
-    {weak_gradient : HasWeakRiemannianGradLp g value gradient}
-    {gradient_memLp : MemLp (fun x => Real.sqrt (g.inner x (gradient x) (gradient x))) 2
-      (riemannianVolumeMeasure I M g)}
-    {nonnegative : ∀ᵐ x ∂(riemannianVolumeMeasure I M g), 0 ≤ value x}
-    {normalized : (∫ x, value x ^ 2 ∂(riemannianVolumeMeasure I M g)) = 1} :
-    (mk value gradient value_memLp weak_gradient gradient_memLp nonnegative normalized).gradient_memLp =
-      gradient_memLp := rfl
-
-omit [CompleteSpace E] in
-@[simp] theorem nonnegative_mk {value : M → ℝ} {gradient : M → E}
-    {value_memLp : MemLp value 2 (riemannianVolumeMeasure I M g)}
-    {weak_gradient : HasWeakRiemannianGradLp g value gradient}
-    {gradient_memLp : MemLp (fun x => Real.sqrt (g.inner x (gradient x) (gradient x))) 2
-      (riemannianVolumeMeasure I M g)}
-    {nonnegative : ∀ᵐ x ∂(riemannianVolumeMeasure I M g), 0 ≤ value x}
-    {normalized : (∫ x, value x ^ 2 ∂(riemannianVolumeMeasure I M g)) = 1} :
-    (mk value gradient value_memLp weak_gradient gradient_memLp nonnegative normalized).nonnegative =
-      nonnegative := rfl
-
-omit [CompleteSpace E] in
-@[simp] theorem normalized_mk {value : M → ℝ} {gradient : M → E}
-    {value_memLp : MemLp value 2 (riemannianVolumeMeasure I M g)}
-    {weak_gradient : HasWeakRiemannianGradLp g value gradient}
-    {gradient_memLp : MemLp (fun x => Real.sqrt (g.inner x (gradient x) (gradient x))) 2
-      (riemannianVolumeMeasure I M g)}
-    {nonnegative : ∀ᵐ x ∂(riemannianVolumeMeasure I M g), 0 ≤ value x}
-    {normalized : (∫ x, value x ^ 2 ∂(riemannianVolumeMeasure I M g)) = 1} :
-    (mk value gradient value_memLp weak_gradient gradient_memLp nonnegative normalized).normalized =
-      normalized := rfl
-
 end EntropyTest
 
 def entropyValue (g : SmoothRiemannianMetric I M) (tau : ℝ) (w : EntropyTest g) : ℝ :=

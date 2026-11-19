@@ -132,7 +132,7 @@ theorem IsBorelRegular.measure_eq_isOpen_and_isClosed_of_closedSetsAreGDelta
     fun _ hA => hμ.measure_eq_iSup_isClosed_of_closedSetsAreGDelta hopen hX hA⟩
 
 theorem IsBorelRegular.measure_eq_iSup_isCompact_of_closedSetsAreGDelta
-    [T2Space X] [SigmaCompactSpace X]
+    [SigmaCompactSpace X]
     {μ : OuterMeasure X} (hμ : IsBorelRegular μ)
     (hopen : IsOpenSigmaFinite μ) (hX : ClosedSetsAreGDelta X)
     {A : Set X} (hA : μ.IsCaratheodory A) (hAfin : μ A < ∞) :

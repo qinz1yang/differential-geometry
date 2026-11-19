@@ -45,7 +45,7 @@ theorem coareaJacobian_eq_normDet_adjoint {E F : Type*}
   exact congrArg Real.sqrt hsq.symm
 
 theorem coareaJacobian_eq_zero_iff_not_surjective {E₁ E₂ F : Type*}
-    [NormedAddCommGroup E₁] [InnerProductSpace ℝ E₁] [FiniteDimensional ℝ E₁]
+    [NormedAddCommGroup E₁] [InnerProductSpace ℝ E₁]
     [NormedAddCommGroup E₂] [InnerProductSpace ℝ E₂] [FiniteDimensional ℝ E₂]
     [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
     {M : Set E₂} {f : E₂ → F} {x : E₂} (hxM : x ∈ M)

@@ -293,7 +293,7 @@ theorem nhdsGT_zero_basis_rat :
     exact ⟨(q : ℝ), by exact_mod_cast hq, subset_rfl⟩
 
 private theorem iSup_rat_Ioo_eq_of_tendsto_right
-    {Y : Type*} [CompleteLinearOrder Y] [DenselyOrdered Y]
+    {Y : Type*} [CompleteLinearOrder Y]
     [TopologicalSpace Y] [OrderTopology Y]
     (f : ℝ → Y) (δ : ℝ)
     (hf : ∀ r ∈ Set.Ioo 0 δ, Tendsto f (𝓝[>] r) (𝓝 (f r))) :

@@ -36,7 +36,7 @@ def HasTangentialDifferentialAt {E F : Type*} [NormedAddCommGroup E] [NormedSpac
 
 noncomputable def areaJacobian {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
-    [FiniteDimensional ℝ F] {T : Submodule ℝ E} (L : T →L[ℝ] F) : ℝ :=
+    {T : Submodule ℝ E} (L : T →L[ℝ] F) : ℝ :=
   L.toLinearMap.normDet
 
 noncomputable def coareaJacobian {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]

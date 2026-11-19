@@ -23,7 +23,7 @@ variable {X : Type u} [TopologicalSpace X]
 namespace SimpleFunc
 
 private theorem exists_isClosed_continuousOn
-    [MeasurableSpace X] [OpensMeasurableSpace X]
+    [MeasurableSpace X]
     (ν : Measure X)
     (hreg : ∀ ⦃S : Set X⦄, MeasurableSet S → ν S ≠ ∞ →
       ∀ ⦃δ : ℝ≥0∞⦄, δ ≠ 0 →

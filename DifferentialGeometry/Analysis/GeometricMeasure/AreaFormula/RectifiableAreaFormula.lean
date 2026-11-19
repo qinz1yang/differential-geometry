@@ -26,8 +26,8 @@ noncomputable def approxTangentPlane (n : ℕ) {E : Type*} [NormedAddCommGroup E
 
 open Classical in
 noncomputable def tangentialDifferential {E F : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup F]
-    [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    [InnerProductSpace ℝ E] [NormedAddCommGroup F]
+    [InnerProductSpace ℝ F]
     (T : Submodule ℝ E) (f : E → F) (x : E) : T →L[ℝ] F :=
   if h : ∃ L : T →L[ℝ] F, HasTangentialDifferentialAt T f x L then h.choose else 0
 
@@ -42,8 +42,8 @@ theorem approxTangentPlane_eq_of_has {n : ℕ} {E : Type*} [NormedAddCommGroup E
   exact HasWeightedApproximateTangentSpaceAt.unique hθ hex.choose_spec hP
 
 theorem tangentialDifferential_eq_of_has {E F : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup F]
-    [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    [InnerProductSpace ℝ E] [NormedAddCommGroup F]
+    [InnerProductSpace ℝ F]
     {T : Submodule ℝ E} {f : E → F} {x : E} {L : T →L[ℝ] F}
     (hL : HasTangentialDifferentialAt T f x L) :
     tangentialDifferential T f x = L := by
@@ -1258,13 +1258,13 @@ private theorem area_formula_of_countablyRectifiable_aux :
 
 private noncomputable def canonicalAreaJacobian {E F : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
-    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     (n : ℕ) (M : Set E) (θ : E → ℝ) (f : E → F) (x : E) : ℝ :=
   Rectifiable.areaJacobian (tangentialDifferential (approxTangentPlane n M θ x) f x)
 
 def IsAreaJacobianSelection {E F : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
-    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     (n : ℕ) (M : Set E) (θ : E → ℝ) (f : E → F) (J : E → ℝ) : Prop :=
   ∀ᵐ x ∂(μHE[n] : Measure E), x ∈ M →
     ∃ (P : Submodule ℝ E) (L : P →L[ℝ] F),

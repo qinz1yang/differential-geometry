@@ -418,7 +418,7 @@ theorem aemeasurable_normalizedHausdorffMeasureReal_fiber
   exact hmeas.aemeasurable.congr hae
 
 theorem eilenberg_inequality
-    {X : Type*} [MetricSpace X] [SigmaCompactSpace X] [MeasurableSpace X] [BorelSpace X]
+    {X : Type*} [MetricSpace X] [MeasurableSpace X] [BorelSpace X]
     (m : ℕ) {k : ℝ} {A : Set X} {f : X → EuclideanSpace ℝ (Fin m)} {K : ℝ≥0}
     (hk : 0 < k)
     (hAfin : normalizedHausdorffMeasureReal ((m : ℝ) + k)
