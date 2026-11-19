@@ -1,16 +1,182 @@
 module
 
-public import Mathlib.Topology.Order.IsLUB
 public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderBackgroundJets
-public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Scaling
-public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
 public import Mathlib.RingTheory.Flat.TorsionFree
 public import Mathlib.RingTheory.SimpleRing.Principal
 public import Mathlib.RingTheory.TotallySplit
+public import Mathlib.Topology.Order.IsLUB
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.StrongNeck
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.CovariantTwoTensor
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Scaling
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Self
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
+public import DifferentialGeometry.Geometry.Metric.Cylinder.ShrinkingCylinderOpenCovariantJets
 public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.PositiveSpaceForm
 
 @[expose] public section
+
+section
+
+set_option autoImplicit false
+noncomputable section
+
+open scoped EuclideanSpace
+
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+open _root_.Bundle Filter _root_.Manifold Set
+open DifferentialGeometry.Geometry DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Tensor0SBundle
+open scoped _root_.Manifold ContDiff _root_.Topology
+
+private theorem shrinkingCylinder_scaled_time_error_inner
+    (a : ℝ) (ha : 0 < a) (s : ℝ) (hs : s ≤ 0)
+    (x : SpatialNeckCylinder) (v w : TangentSpace SpatialNeckCylinderModel x) :
+    (scaleMetric a ha (Metric.Cylinder.scalarOneShrinkingCylinderMetric (s / a)
+      ((div_nonpos_of_nonpos_of_nonneg hs ha.le).trans_lt zero_lt_one))).inner x v w -
+      (Metric.Cylinder.scalarOneShrinkingCylinderMetric s (hs.trans_lt zero_lt_one)).inner x v w =
+        (a - 1) * Metric.Cylinder.doubleSphereCylinderMetric.inner x v w := by
+  rcases x with ⟨y, z⟩
+  rcases v with ⟨v, r⟩
+  rcases w with ⟨w, t⟩
+  erw [scaleMetric_inner, Metric.Cylinder.scalarOneShrinkingCylinderMetric_inner,
+    Metric.Cylinder.scalarOneShrinkingCylinderMetric_inner, DifferentialGeometry.Geometry.Metric.Cylinder.doubleSphereCylinderMetric_inner]
+  field_simp [ha.ne']
+  ring
+
+private theorem shrinkingCylinder_backward_forward_reference_equivalent
+    (theta s : ℝ) (htheta : theta ∈ Icc (1 : ℝ) 3) (hs : s ∈ Icc (-1 : ℝ) 0) :
+    MetricUniformEquivalentOn (I := SpatialNeckCylinderModel) univ
+      (Metric.Cylinder.scalarOneShrinkingCylinderMetric (1 - theta) (by linarith [htheta.1]))
+      (Metric.Cylinder.scalarOneShrinkingCylinderMetric s (hs.2.trans_lt zero_lt_one)) 3 := by
+  refine ⟨by norm_num, ?_⟩
+  rintro ⟨y, z⟩ _ ⟨v, r⟩
+  have hround : 0 ≤ (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner y v v := by
+    by_cases hv : v = 0
+    · subst v
+      exact (map_zero ((roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner y 0)).ge
+    · exact ((roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).pos y v hv).le
+  have hlo : 2 * (1 - (1 - theta)) ≤ 3 * (2 * (1 - s)) := by
+    linarith [htheta.2, hs.2]
+  have hhi : 2 * (1 - s) ≤ 3 * (2 * (1 - (1 - theta))) := by
+    linarith [htheta.1, hs.1]
+  have hlo' := mul_le_mul_of_nonneg_right hlo hround
+  have hhi' := mul_le_mul_of_nonneg_right hhi hround
+  erw [Metric.Cylinder.scalarOneShrinkingCylinderMetric_inner, Metric.Cylinder.scalarOneShrinkingCylinderMetric_inner]
+  constructor <;> linarith only [hlo', hhi', sq_nonneg r]
+
+private theorem shrinkingCylinder_backward_forward_tensor_norm_le
+    (theta s : ℝ) (htheta : theta ∈ Icc (1 : ℝ) 3) (hs : s ∈ Icc (-1 : ℝ) 0)
+    (x : SpatialNeckCylinder) (r : ℕ) (T : Tensor0SSpace r SpatialNeckCylinderModel x) :
+    Real.sqrt (normSq0S (Metric.Cylinder.scalarOneShrinkingCylinderMetric s (hs.2.trans_lt zero_lt_one)) x r T) ≤
+      Real.sqrt ((3 : ℝ) ^ r) *
+        Real.sqrt (normSq0S (Metric.Cylinder.scalarOneShrinkingCylinderMetric (1 - theta)
+          (by linarith [htheta.1])) x r T) := by
+  have heq := shrinkingCylinder_backward_forward_reference_equivalent theta s htheta hs
+  exact sqrt_normSq0S_le_of_metric_equiv _ _ x r (by norm_num) (heq.2 x (mem_univ x)) T
+
+private theorem strongNeckBackground_scaled_time_error_inner
+    (epsilon a : ℝ) (ha : 0 < a) (s : ℝ) (hs : s ≤ 0)
+    (x : spatialNeckBuffer epsilon) (v w : TangentSpace SpatialNeckCylinderModel x) :
+    (scaleMetric a ha (strongNeckBackgroundMetric epsilon (s / a))).inner x v w -
+      (strongNeckBackgroundMetric epsilon s).inner x v w =
+        (a - 1) * (strongNeckBackgroundMetric epsilon 0).inner x v w := by
+  have hsa : s / a ≤ 0 := div_nonpos_of_nonpos_of_nonneg hs ha.le
+  have hmodel := shrinkingCylinder_scaled_time_error_inner a ha s hs
+    (x : SpatialNeckCylinder) v w
+  erw [scaleMetric_inner] at hmodel
+  rw [scaleMetric_inner, strongNeckBackgroundMetric_of_nonpos epsilon (s / a) hsa,
+    strongNeckBackgroundMetric_of_nonpos epsilon s hs,
+    strongNeckBackgroundMetric_of_nonpos epsilon 0 le_rfl,
+    Metric.Cylinder.scalarOneShrinkingCylinderMetric_zero]
+  simpa only [SmoothRiemannianMetric.restrictOpen_inner] using hmodel
+
+private theorem strongNeckBackground_time_error_hasDerivWithinAt
+    (epsilon a : ℝ) (ha : 0 < a) (s : ℝ) (hs : s ∈ Icc (-1 : ℝ) 0)
+    (x : spatialNeckBuffer epsilon) (v w : TangentSpace SpatialNeckCylinderModel x) :
+    HasDerivWithinAt (fun t =>
+      (scaleMetric a ha (strongNeckBackgroundMetric epsilon (t / a))).inner x v w -
+        (strongNeckBackgroundMetric epsilon t).inner x v w) 0 (Icc (-1 : ℝ) 0) s := by
+  exact (hasDerivWithinAt_const s (Icc (-1 : ℝ) 0)
+    ((a - 1) * (strongNeckBackgroundMetric epsilon 0).inner x v w)).congr_of_eventuallyEq
+    (Filter.eventuallyEq_of_mem self_mem_nhdsWithin fun t ht =>
+      strongNeckBackground_scaled_time_error_inner epsilon a ha t ht.2 x v w)
+    (strongNeckBackground_scaled_time_error_inner epsilon a ha s hs.2 x v w)
+
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+end
+
+end
+
+section
+
+set_option autoImplicit false
+noncomputable section
+
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+open _root_.Bundle _root_.Manifold Set
+open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Tensor0SBundle
+open scoped _root_.Manifold ContDiff
+
+private theorem strongNeckBackground_tensor02CovDeriv_eq
+    (epsilon s t : ℝ)
+    (A : Tensor0SField (I := SpatialNeckCylinderModel)
+      (M := spatialNeckBuffer epsilon) (n := ∞) 2) (a : ℕ) :
+    tensor02CovDeriv A (strongNeckBackgroundMetric epsilon s) a =
+      tensor02CovDeriv A (strongNeckBackgroundMetric epsilon t) a := by
+  exact DifferentialGeometry.Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric_open_tensor02CovDeriv_eq (min s 0) (min t 0)
+    ((min_le_right s 0).trans_lt zero_lt_one)
+    ((min_le_right t 0).trans_lt zero_lt_one) (spatialNeckBuffer epsilon) A a
+
+theorem strongNeckBackground_backward_forward_covNorm_le
+    (epsilon theta s : ℝ) (htheta : theta ∈ Icc (1 : ℝ) 3)
+    (hs : s ∈ Icc (-1 : ℝ) 0)
+    (A : Tensor0SField (I := SpatialNeckCylinderModel)
+      (M := spatialNeckBuffer epsilon) (n := ∞) 2)
+    (a : ℕ) (x : spatialNeckBuffer epsilon) :
+    tensor02CovDerivNormWith a A
+        (strongNeckBackgroundMetric epsilon s) (strongNeckBackgroundMetric epsilon s) x ≤
+      Real.sqrt ((3 : ℝ) ^ (a + 2)) * tensor02CovDerivNormWith a A
+        (strongNeckBackgroundMetric epsilon (1 - theta))
+        (strongNeckBackgroundMetric epsilon (1 - theta)) x := by
+  have htheta' : 1 - theta ≤ 0 := sub_nonpos.mpr htheta.1
+  have hpoint := (shrinkingCylinder_backward_forward_reference_equivalent
+    theta s htheta hs).2 (x : SpatialNeckCylinder) (mem_univ _)
+  have hpoint' : ∀ v : TangentSpace SpatialNeckCylinderModel x,
+      (3 : ℝ)⁻¹ * (strongNeckBackgroundMetric epsilon (1 - theta)).inner x v v ≤
+        (strongNeckBackgroundMetric epsilon s).inner x v v ∧
+      (strongNeckBackgroundMetric epsilon s).inner x v v ≤
+        3 * (strongNeckBackgroundMetric epsilon (1 - theta)).inner x v v := by
+    intro v
+    simpa only [strongNeckBackgroundMetric_of_nonpos epsilon s hs.2,
+      strongNeckBackgroundMetric_of_nonpos epsilon (1 - theta) htheta',
+      SmoothRiemannianMetric.restrictOpen_inner] using hpoint v
+  simp only [tensor02CovDerivNormWith,
+    strongNeckBackground_tensor02CovDeriv_eq epsilon s (1 - theta) A a]
+  exact sqrt_normSq0S_le_of_metric_equiv
+    (strongNeckBackgroundMetric epsilon (1 - theta))
+    (strongNeckBackgroundMetric epsilon s) x (a + 2)
+    (show (1 : ℝ) ≤ 3 by norm_num) hpoint'
+    (tensor02CovDeriv A (strongNeckBackgroundMetric epsilon (1 - theta)) a x)
+
+private theorem strongNeckBackground_metric_tensor_parallel
+    (epsilon s : ℝ) (a : ℕ) :
+    tensor02CovDeriv (metricTensorField (strongNeckBackgroundMetric epsilon 0))
+      (strongNeckBackgroundMetric epsilon s) (a + 1) = 0 := by
+  rw [strongNeckBackground_tensor02CovDeriv_eq epsilon s 0, tensor02_cov_deriv_eq_cov_deriv_of_field,
+    ← metricCovDeriv_eq_covDerivOfField]
+  exact covDeriv_self_succ _ a
+
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+end
+
+end
+
+section
 
 set_option autoImplicit false
 noncomputable section
@@ -43,7 +209,7 @@ theorem cylinderTimeErrorJet_zero (epsilon c : ℝ) (hc : 0 < c)
   change (c - 1) * metricTensorField (strongNeckBackgroundMetric epsilon 0) x v = _
   rw [metricTensorField_apply]
 
-theorem cylinderTimeErrorJet_succ (epsilon c s : ℝ) (q : ℕ) :
+private theorem cylinderTimeErrorJet_succ (epsilon c s : ℝ) (q : ℕ) :
     cylinderTimeErrorJet epsilon c (q + 1) s = 0 := by
   simp only [cylinderTimeErrorJet, Nat.add_eq_zero_iff, Nat.one_ne_zero, and_false, ite_false]
 
@@ -55,7 +221,7 @@ theorem cylinderTimeErrorJet_hasDerivWithinAt (epsilon c : ℝ)
   rw [cylinderTimeErrorJet_succ]
   exact hasDerivWithinAt_const s times (cylinderTimeErrorJet epsilon c q s x v)
 
-theorem cylinderTimeErrorJet_spatial_succ (epsilon c s : ℝ) (q a : ℕ) :
+private theorem cylinderTimeErrorJet_spatial_succ (epsilon c s : ℝ) (q a : ℕ) :
     tensor02CovDeriv (cylinderTimeErrorJet epsilon c q s)
       (strongNeckBackgroundMetric epsilon s) (a + 1) = 0 := by
   by_cases hq : q = 0
@@ -109,7 +275,7 @@ theorem cylinderTimeErrorJet_covNorm_le (epsilon c s : ℝ)
 
 section ReferencePerturbation
 
-theorem strongNeckBackground_covNorm_le_zero
+private theorem strongNeckBackground_covNorm_le_zero
     (ε v : ℝ) (hv : v ∈ Icc (-1 : ℝ) 0)
     (A : Tensor0SField (I := SpatialNeckCylinderModel) (M := spatialNeckBuffer ε) ∞ 2)
     (r : ℕ) (x : spatialNeckBuffer ε) :
@@ -120,7 +286,7 @@ theorem strongNeckBackground_covNorm_le_zero
   simpa only [sub_self] using strongNeckBackground_backward_forward_covNorm_le ε 1 v
     (by norm_num) hv A r x
 
-theorem strongNeckBackground_metric_tensor_parallel_at
+private theorem strongNeckBackground_metric_tensor_parallel_at
     (ε u v : ℝ) (r : ℕ) :
     tensor02CovDeriv (metricTensorField (strongNeckBackgroundMetric ε u))
       (strongNeckBackgroundMetric ε v) (r + 1) = 0 := by
@@ -128,7 +294,7 @@ theorem strongNeckBackground_metric_tensor_parallel_at
     tensor02_cov_deriv_eq_cov_deriv_of_field, ← metricCovDeriv_eq_covDerivOfField]
   exact covDeriv_self_succ _ r
 
-theorem strongNeckBackground_time_difference_tensor
+private theorem strongNeckBackground_time_difference_tensor
     (ε u v : ℝ) (hu : u ≤ 0) (hv : v ≤ 0) :
     metricTensorField (strongNeckBackgroundMetric ε u) -
       metricTensorField (strongNeckBackgroundMetric ε v) =
@@ -191,7 +357,7 @@ private theorem strongNeckBackground_time_difference_norm_le
   rw [sub_eq_add_neg]
   exact htri.trans (by linarith only [hn0, hn1])
 
-theorem strongNeckBackground_time_difference_covNorm_le
+private theorem strongNeckBackground_time_difference_covNorm_le
     (ε u v : ℝ) (hu : u ∈ Icc (-1 : ℝ) 0) (hv : v ∈ Icc (-1 : ℝ) 0)
     (r : ℕ) (x : spatialNeckBuffer ε) :
     tensor02CovDerivNormWith r
@@ -215,7 +381,7 @@ theorem strongNeckBackground_time_difference_covNorm_le
       MetricFiberData.inner, map_zero, Real.sqrt_zero]
     positivity
 
-theorem strongNeckBackground_metric_tensor_covNorm_le
+private theorem strongNeckBackground_metric_tensor_covNorm_le
     (ε u v : ℝ) (hu : u ∈ Icc (-1 : ℝ) 0) (hv : v ∈ Icc (-1 : ℝ) 0)
     (r : ℕ) (x : spatialNeckBuffer ε) :
     tensor02CovDerivNormWith r (metricTensorField (strongNeckBackgroundMetric ε u))
@@ -247,7 +413,7 @@ theorem strongNeckBackground_metric_tensor_covNorm_le
       MetricFiberData.inner, map_zero, Real.sqrt_zero]
     positivity
 
-theorem strongNeckBackground_scale_time_error_covNorm_le
+private theorem strongNeckBackground_scale_time_error_covNorm_le
     (ε c u v : ℝ) (hc : 0 < c) (hu : u ∈ Icc (-1 : ℝ) 0)
     (hv : v ∈ Icc (-1 : ℝ) 0) (r : ℕ) (x : spatialNeckBuffer ε) :
     tensor02CovDerivNormWith r
@@ -375,3 +541,7 @@ theorem shrinkingCylinderTimeJet_scale_time_error_covNorm_le
 end ReferencePerturbation
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+end
+
+end
