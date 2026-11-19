@@ -4,16 +4,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zhengyang Zhang
 -/
 module
-
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.LinearAlgebra.Basis.Basic
 public import Mathlib.Topology.MetricSpace.ProperSpace
 public import DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula.Linear
 
 @[expose] public section
-
-open Function Module Set
-open scoped ENNReal
+open Function Module Set Filter MeasureTheory Metric
+open scoped ENNReal Topology
 
 namespace DifferentialGeometry.Analysis.GeometricMeasure.Submanifold
 
@@ -42,6 +40,10 @@ def IsEuclideanSubmanifold (r : ℕ∞) (M : Set F) : Prop :=
   1 ≤ r ∧
     ∀ y ∈ M, ∃ (V : Set E) (W : Set F) (φ : E → F),
       y ∈ W ∧ IsLocalParametrization r M V W φ
+
+def classicalTangentSpace (M : Set F) (y : F) (_hy : y ∈ M) : Set F :=
+  {v | ∃ γ : ℝ → F, ContDiffOn ℝ 1 γ (Ioo (-1) 1) ∧ MapsTo γ (Ioo (-1) 1) M ∧
+    γ 0 = y ∧ HasDerivAt γ v 0}
 
 theorem IsEuclideanSubmanifold.exists_localParametrization {r : ℕ∞} {M : Set F}
     (h : IsEuclideanSubmanifold (E := E) r M) {y : F} (hy : y ∈ M) :
@@ -97,7 +99,6 @@ theorem IsLocalParametrization.injective_fderiv {r : ℕ∞} {M : Set F}
     (h : IsLocalParametrization r M V W φ) {x : E} (hx : x ∈ V) :
     Injective (fderiv ℝ φ x) :=
   h.2.2.2.2.2.2 x hx
-
 noncomputable def parametrizedTangentSpace (φ : E → F) (x : E) :
     Submodule ℝ F :=
   LinearMap.range (fderiv ℝ φ x).toLinearMap
@@ -116,5 +117,6 @@ theorem IsLocalParametrization.basis_parametrizedTangentSpace
   rfl
 
 end
+
 
 end DifferentialGeometry.Analysis.GeometricMeasure.Submanifold
