@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidInjective
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypLayout
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
+public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypWalls
 public import Mathlib.RingTheory.Etale.Weakly
 public import Mathlib.RingTheory.Flat.TorsionFree
@@ -19,19 +21,6 @@ open scoped ComplexConjugate ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace HypFold
-
-theorem strictMonoOn_canonForm {τ : ℝ} (hτ0 : 0 < τ) (hτ1 : τ < 1) :
-    StrictMonoOn (Geometry.Hyperbolic.canonForm τ) (Ico 0 1) :=
-  fun _ _ _ hy hxy => DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.canonForm_lt_canonForm hτ0 hτ1 hxy hy.2
-
-theorem hyp_canonForm_zero (τ : ℝ) : Geometry.Hyperbolic.canonForm τ 0 = -τ := by
-  simp [Geometry.Hyperbolic.canonForm]
-
-theorem hyp_canonForm_neg {τ ϖ : ℝ} (hτ1 : τ < 1) (hϖ0 : 0 ≤ ϖ) (hϖ : ϖ < τ) :
-    Geometry.Hyperbolic.canonForm τ ϖ < 0 := by
-  have hD : 0 < 1 - ϖ * τ := by nlinarith
-  rw [Geometry.Hyperbolic.canonForm]
-  exact div_neg_of_neg_of_pos (by linarith) hD
 
 theorem strictMonoOn_hypInnerRadial {p : ℕ} (hp : 1 ≤ p) {a b τ : ℝ} (hab : a < b)
     (hτ0 : 0 < τ) (hτ1 : τ < 1) : StrictMonoOn (hypInnerRadial p a b τ) (Ico 0 1) := by
@@ -91,7 +80,7 @@ theorem hypInnerRadial_lt_of_canonForm {p : ℕ} (hp : 1 ≤ p) {a b τ e ϖ : �
 
 theorem hypOuterRadial_gt {p : ℕ} {a b τ ϖ : ℝ} (hτ0 : 0 < τ) (hτ1 : τ < 1) (hϖ0 : 0 ≤ ϖ)
     (hϖ1 : ϖ < 1) : 13 / 5 < hypOuterRadial p a b τ ϖ := by
-  have hc := abs_lt.1 (abs_canonForm_lt_one hτ0 hτ1 hϖ0 hϖ1)
+  have hc := abs_lt.1 (Geometry.Hyperbolic.abs_canonForm_lt_one hτ0 hτ1 hϖ0 hϖ1)
   have hϖp : ϖ ^ p ≤ 1 := pow_le_one₀ hϖ0 hϖ1.le
   have h0 := coneStep_nonneg a b ϖ
   have h1 := coneStep_le_one a b ϖ
@@ -108,7 +97,7 @@ theorem hypOuterRadial_gt {p : ℕ} {a b τ ϖ : ℝ} (hτ0 : 0 < τ) (hτ1 : τ
 
 theorem three_le_hypOuterRadial {p : ℕ} {a b τ ϖ : ℝ} (hτ1 : τ < 1) (hϖ0 : 0 ≤ ϖ)
     (hϖ1 : ϖ < 1) (hϖ : ϖ < τ) : 3 ≤ hypOuterRadial p a b τ ϖ := by
-  have hc := hyp_canonForm_neg hτ1 hϖ0 hϖ
+  have hc := Geometry.Hyperbolic.canonForm_neg hτ1 hϖ0 hϖ
   have hϖp : ϖ ^ p ≤ 1 := pow_le_one₀ hϖ0 hϖ1.le
   have h0 := coneStep_nonneg a b ϖ
   have h1 := coneStep_le_one a b ϖ
@@ -136,7 +125,7 @@ theorem norm_hypArc_arg (φ : ℝ) : ‖u * ((ϖ : ℂ) * exp ((φ : ℂ) * I))�
   exact hϖ1
 
 theorem mob_hypArc (φ : ℝ) : Complex.diskMoebius v (hypArc v u ϖ φ) = u * ((ϖ : ℂ) * exp ((φ : ℂ) * I)) :=
-  mob_mobInv (by have := normSq_lt_one_of_norm_lt hv; linarith)
+  mob_mobInv (by have := Geometry.Hyperbolic.normSq_lt_one_of_norm_lt hv; linarith)
     (one_add_conj_mul_ne_zero hv (norm_hypArc_arg hu hϖ0 hϖ1 φ))
 
 theorem norm_hypArc_lt_one (φ : ℝ) : ‖hypArc v u ϖ φ‖ < 1 := by
@@ -218,7 +207,7 @@ theorem eq_hypArc {v u z R : ℂ} (hv : ‖v‖ < 1) (hz : ‖z‖ < 1) (hR : Co
     rintro rfl
     simp at hpos
   rw [hypArc, ← halfArg_polar_self hR0 hpos, ← hR,
-    mobInv_mob (by have := normSq_lt_one_of_norm_lt hv; linarith)
+    mobInv_mob (by have := Geometry.Hyperbolic.normSq_lt_one_of_norm_lt hv; linarith)
       (one_sub_conj_mul_ne_zero hv hz)]
 
 variable (σ : CompactShape)
@@ -282,7 +271,7 @@ omit h in
 theorem hypArc_zero_one {r φ : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) :
     hypArc 0 1 r φ = (r : ℂ) * exp ((φ : ℂ) * I) := by
   have := mob_hypArc (v := 0) (u := 1) (φ := φ) (by simp) norm_one hr0 hr1
-  rwa [mob_zero_left, one_mul] at this
+  rwa [Complex.diskMoebius_zero, one_mul] at this
 
 omit h in
 theorem hyp_im_polar_rot (r θ φ : ℝ) :
@@ -587,7 +576,7 @@ theorem eq_of_cornerThree {a b w δ : ℝ} (hw : 0 < w) (hδ : 0 < δ) {z z' : �
     (hΘ : angleCornerThree σ a b w δ z = angleCornerThree σ a b w δ z') : z = z' := by
   have hv : ‖(0 : ℂ)‖ < 1 := by simp
   have hzn := norm_lt_one_of_mem h hz
-  have hR : ∀ x : ℂ, Complex.diskMoebius 0 x = 1 * x := fun x => by rw [mob_zero_left, one_mul]
+  have hR : ∀ x : ℂ, Complex.diskMoebius 0 x = 1 * x := fun x => by rw [Complex.diskMoebius_zero, one_mul]
   have pz := eq_hypArc hv hzn (hR z) (valid_three hz hz0)
   have pw := eq_hypArc hv (norm_lt_one_of_mem h hz') (hR z') (valid_three hz' hz0')
   rw [hr] at pw
@@ -617,7 +606,7 @@ theorem hyp_e_lt : L.e < tauOne σ ∧ L.e < tauTwo σ := by
     (by linarith only [hg0, hga, hab]) hb1
   have e2 := DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.canonForm_lt_canonForm (tauTwo_pos h) (tauTwo_lt_one (σ := σ)) (x := 0)
     (by linarith only [hg0, hga, hab]) hb1
-  rw [hyp_canonForm_zero] at e1 e2
+  rw [Geometry.Hyperbolic.canonForm_zero] at e1 e2
   exact ⟨(by linarith only [e1, hc1]), (by linarith only [e2, hc2])⟩
 
 theorem canon_zero_lt_of_hd {z : ℂ} (hlt : hd σ 0 z < L.g) : canon σ 0 z < -L.e := by
@@ -638,7 +627,7 @@ omit h in
 theorem canon_two_neg_of_norm {z : ℂ} (hlt : ‖z‖ < L.g₃) : canon σ 2 z < 0 := by
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, hga₃, hab₃, hb₃, -⟩ := id hp
   rw [canon_two_eq]
-  exact hyp_canonForm_neg (tauThree_lt_one (σ := σ)) (norm_nonneg z)
+  exact Geometry.Hyperbolic.canonForm_neg (tauThree_lt_one (σ := σ)) (norm_nonneg z)
     (by linarith only [hlt, hga₃, hab₃, hb₃])
 
 theorem ne_vertexOne_of_canon {z : ℂ} (hc : -L.e ≤ canon σ 0 z) : z ≠ σ.vertexOne := by
@@ -981,10 +970,10 @@ theorem injOn_hypRegionLens
     linarith only [m2]
   rw [canon_zero_eq, canon_zero_eq] at k1
   rw [canon_one_eq, canon_one_eq] at k2
-  have e0 : hd σ 0 z = hd σ 0 w := (strictMonoOn_canonForm (tauOne_pos h)
+  have e0 : hd σ 0 z = hd σ 0 w := (Geometry.Hyperbolic.strictMonoOn_canonForm (tauOne_pos h)
     (tauOne_lt_one (σ := σ))).injOn ⟨hd_nonneg 0 z, hd_lt_one h 0 hzn⟩
       ⟨hd_nonneg 0 w, hd_lt_one h 0 hwn⟩ k1
-  have e1 : hd σ 1 z = hd σ 1 w := (strictMonoOn_canonForm (tauTwo_pos h)
+  have e1 : hd σ 1 z = hd σ 1 w := (Geometry.Hyperbolic.strictMonoOn_canonForm (tauTwo_pos h)
     (tauTwo_lt_one (σ := σ))).injOn ⟨hd_nonneg 1 z, hd_lt_one h 1 hzn⟩
       ⟨hd_nonneg 1 w, hd_lt_one h 1 hwn⟩ k2
   have n1 : ‖σ.rotTwo z‖ = ‖σ.rotTwo w‖ := by

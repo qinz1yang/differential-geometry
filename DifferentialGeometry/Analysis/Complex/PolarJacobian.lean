@@ -161,4 +161,14 @@ theorem halfArg_le_negHalfArg {S R J R' J' : ℝ} (hS : 0 < S) (hSR : 0 < S + R)
   rw [div_lt_div_iff_of_pos_right hS] at this
   linarith
 
+theorem polar_of_norm_sub_negHalfArg {u : ℂ} {c S : ℝ} (hS : 0 < S) (hn : ‖u - c‖ = S)
+    (hpos : 0 < S - (u.re - c)) :
+    u = (c : ℂ) + (S : ℂ) * exp ((negHalfArg S (u.re - c) u.im : ℂ) * I) := by
+  have hsq : (u.re - c) ^ 2 + u.im ^ 2 = S ^ 2 := by
+    rw [← hn, Complex.sq_norm, normSq_apply]
+    simp only [sub_re, sub_im, ofReal_re, ofReal_im, sub_zero]
+    ring
+  rw [← negHalfArg_polar hS hpos hsq]
+  apply Complex.ext <;> simp
+
 end DifferentialGeometry.Geometry.Euclidean

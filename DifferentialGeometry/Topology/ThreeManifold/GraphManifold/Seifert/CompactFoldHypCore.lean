@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Analysis.Complex.Ray
+public import DifferentialGeometry.Analysis.Complex.Argument
+public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidCore
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypLayout
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypWalls
@@ -61,7 +63,7 @@ theorem wallSide_mobInv_smul (i : Fin 3) {p z : ℂ} (hp : ‖p‖ < 1) (hpi : 0
     exact lt_of_le_of_lt (mul_le_of_le_one_left (norm_nonneg Z) hs1) hZ1
   have hD : 1 + conj p * Z ≠ 0 := one_add_conj_mul_ne_zero hp hZ1
   have hDs : 1 + conj p * ((s : ℂ) * Z) ≠ 0 := one_add_conj_mul_ne_zero hp hsZ
-  have hzz : mobInv p Z = z := mobInv_mob (normSq_lt_one_of_norm_lt hp).ne
+  have hzz : mobInv p Z = z := mobInv_mob (Geometry.Hyperbolic.normSq_lt_one_of_norm_lt hp).ne
     (one_sub_conj_mul_ne_zero hp hz)
   have e0' := DifferentialGeometry.Geometry.Hyperbolic.halfPlaneForm_mobInv
     (α := α) (u := u) (p := p) (Z := Z) hD
@@ -81,7 +83,7 @@ theorem wallSide_mobInv_smul (i : Fin 3) {p z : ℂ} (hp : ‖p‖ < 1) (hpi : 0
   rw [← hw] at es
   have hge := hpForm_smul_ge hnn hs0
   have hN : 0 < normSq (1 + conj p * ((s : ℂ) * Z)) := normSq_pos.2 hDs
-  have hR : normSq Z < 1 := normSq_lt_one_of_norm_lt hZ1
+  have hR : normSq Z < 1 := Geometry.Hyperbolic.normSq_lt_one_of_norm_lt hZ1
   have hsR : s * normSq Z < 1 :=
     lt_of_le_of_lt (mul_le_of_le_one_left (normSq_nonneg Z) hs1) hR
   constructor
@@ -131,11 +133,11 @@ theorem continuousAt_mobInv {p Z : ℂ} (hp : ‖p‖ < 1) (hZ : ‖Z‖ < 1) :
 
 omit h in
 theorem mob_mobInv_of_norm {p Z : ℂ} (hp : ‖p‖ < 1) (hZ : ‖Z‖ < 1) : Complex.diskMoebius p (mobInv p Z) = Z :=
-  mob_mobInv (normSq_lt_one_of_norm_lt hp).ne (one_add_conj_mul_ne_zero hp hZ)
+  mob_mobInv (Geometry.Hyperbolic.normSq_lt_one_of_norm_lt hp).ne (one_add_conj_mul_ne_zero hp hZ)
 
 omit h in
 theorem mobInv_mob_of_norm {p z : ℂ} (hp : ‖p‖ < 1) (hz : ‖z‖ < 1) : mobInv p (Complex.diskMoebius p z) = z :=
-  mobInv_mob (normSq_lt_one_of_norm_lt hp).ne (one_sub_conj_mul_ne_zero hp hz)
+  mobInv_mob (Geometry.Hyperbolic.normSq_lt_one_of_norm_lt hp).ne (one_sub_conj_mul_ne_zero hp hz)
 
 end Star
 
@@ -254,45 +256,11 @@ theorem discAngle_mem_sector_open {θ : ℝ} (hθ : 0 < θ) (hθ' : θ ≤ Real.
     rw [hp, mul_comm, mul_assoc, Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg, mul_one, ofReal_im] at h2
     exact lt_irrefl 0 h2
 
-theorem im_pow_of_sector {θ : ℝ} {p : ℕ} (hθ : 0 < θ) (hθ' : θ ≤ Real.pi / 2)
-    (hp : θ * p = Real.pi) {w : ℂ} (h1 : 0 ≤ w.im) (h2 : (exp (-((θ : ℂ) * I)) * w).im ≤ 0) :
-    0 ≤ (w ^ p).im ∧ (0 < w.im → (exp (-((θ : ℂ) * I)) * w).im < 0 → 0 < (w ^ p).im) := by
-  have hp0 : (0 : ℝ) < p := by
-    by_contra hc
-    have : (p : ℝ) = 0 := le_antisymm (not_lt.1 hc) (Nat.cast_nonneg p)
-    rw [this, mul_zero] at hp
-    exact Real.pi_pos.ne hp
-  by_cases hw : w = 0
-  · subst hw
-    have : p ≠ 0 := by
-      rintro rfl
-      simp at hp0
-    refine ⟨by rw [zero_pow this, zero_im], fun h => ?_⟩
-    rw [zero_im] at h
-    exact absurd h (lt_irrefl 0)
-  have hpos := DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.norm_add_re_pos_of_re hw (re_nonneg_of_sector hθ hθ' h1 h2)
-  have hψ := discAngle_mem_sector hθ hθ' hw h1 h2
-  have e : (w ^ p).im = ‖w‖ ^ p * Real.sin (p * discAngle w) := by
-    rw [Geometry.Euclidean.EuclidShape.polar_pow hpos, im_ofReal_mul, Complex.exp_ofReal_mul_I_im]
-  have hle : (p : ℝ) * discAngle w ≤ Real.pi := by
-    rw [← hp, mul_comm θ]
-    exact mul_le_mul_of_nonneg_left hψ.2 hp0.le
-  have hn : 0 < ‖w‖ ^ p := pow_pos (norm_pos_iff.2 hw) p
-  refine ⟨?_, fun h3 h4 => ?_⟩
-  · rw [e]
-    exact mul_nonneg hn.le (Real.sin_nonneg_of_nonneg_of_le_pi (mul_nonneg hp0.le hψ.1) hle)
-  · obtain ⟨a, b⟩ := discAngle_mem_sector_open hθ hθ' h3 h4
-    have hlt : (p : ℝ) * discAngle w < Real.pi := by
-      rw [← hp, mul_comm θ]
-      exact mul_lt_mul_of_pos_left b hp0
-    rw [e]
-    exact mul_pos hn (Real.sin_pos_of_pos_of_lt_pi (mul_pos hp0 a) hlt)
-
 theorem hypInnerRadial_lt {p : ℕ} {a b τ ϖ : ℝ} (hτ0 : 0 < τ) (hτ1 : τ < 1) (hϖ0 : 0 ≤ ϖ)
     (hϖ1 : ϖ < 1) : hypInnerRadial p a b τ ϖ < 19 / 10 := by
   have hc0 := coneStep_nonneg a b ϖ
   have hc1 := coneStep_le_one a b ϖ
-  have hc := abs_lt.1 (abs_canonForm_lt_one hτ0 hτ1 hϖ0 hϖ1)
+  have hc := abs_lt.1 (Geometry.Hyperbolic.abs_canonForm_lt_one hτ0 hτ1 hϖ0 hϖ1)
   have hA : ϖ ^ p / 2 < 19 / 10 := by
     have := pow_le_one₀ hϖ0 hϖ1.le (n := p)
     linarith only [this]
@@ -307,7 +275,7 @@ theorem hypOuterRadial_lt {p : ℕ} {a b τ ϖ : ℝ} (hτ0 : 0 < τ) (hτ1 : τ
     (hϖ1 : ϖ < 1) : hypOuterRadial p a b τ ϖ < 7 / 2 := by
   have hc0 := coneStep_nonneg a b ϖ
   have hc1 := coneStep_le_one a b ϖ
-  have hc := abs_lt.1 (abs_canonForm_lt_one hτ0 hτ1 hϖ0.le hϖ1)
+  have hc := abs_lt.1 (Geometry.Hyperbolic.abs_canonForm_lt_one hτ0 hτ1 hϖ0.le hϖ1)
   have hA : 7 / 2 - ϖ ^ p / 2 < 7 / 2 := by
     have := pow_pos hϖ0 p
     linarith only [this]
@@ -332,7 +300,7 @@ theorem apexOne_image {z : ℂ} (hz : z ∈ σ.triangle) :
       ((∀ i, 0 < σ.wallSide i z) → 0 < (3 / 2 + σ.rotOne z ^ σ.p₁ / 2 : ℂ).im) := by
   have hz1 := norm_lt_one_of_mem h hz
   have hs := sector_one h hz
-  have him := im_pow_of_sector (p := σ.p₁) (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_le σ) (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_mul_sph σ) hs.1 hs.2
+  have him := Complex.im_pow_of_sector (p := σ.p₁) (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_mul_sph σ) hs.1 hs.2
   have e : (3 / 2 + σ.rotOne z ^ σ.p₁ / 2 : ℂ).im = (σ.rotOne z ^ σ.p₁).im / 2 := by
     simp
   have hn : ‖σ.rotOne z ^ σ.p₁‖ ≤ 1 := by
@@ -359,7 +327,7 @@ theorem apexTwo_image {z : ℂ} (hz : z ∈ σ.triangle) :
       ((∀ i, 0 < σ.wallSide i z) → 0 < (-(3 / 2) + σ.rotTwo z ^ σ.p₂ / 2 : ℂ).im) := by
   have hz1 := norm_lt_one_of_mem h hz
   have hs := sector_two h hz
-  have him := im_pow_of_sector (p := σ.p₂) (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₂_pos σ) (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₂_le σ) (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₂_mul_sph σ) hs.1 hs.2
+  have him := Complex.im_pow_of_sector (p := σ.p₂) (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₂_pos σ) (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₂_mul_sph σ) hs.1 hs.2
   have e : (-(3 / 2) + σ.rotTwo z ^ σ.p₂ / 2 : ℂ).im = (σ.rotTwo z ^ σ.p₂).im / 2 := by
     simp
   have hn : ‖σ.rotTwo z ^ σ.p₂‖ ≤ 1 := by
@@ -590,7 +558,7 @@ theorem det_fderiv_mobInv_pos {p Z : ℂ} (hp : ‖p‖ < 1) (hZ : ‖Z‖ < 1) 
   rw [e]
   apply Complex.det_fderiv_diskMoebius_pos
   · rw [normSq_neg]
-    exact (normSq_lt_one_of_norm_lt hp).ne
+    exact (Geometry.Hyperbolic.normSq_lt_one_of_norm_lt hp).ne
   · rw [map_neg, neg_mul, sub_neg_eq_add]
     exact one_add_conj_mul_ne_zero hp hZ
 
@@ -813,7 +781,7 @@ theorem exists_hypFoldCore {E : ℂ → ℂ} {G : Set ℂ} {p : ℂ} {t m : ℝ}
     rcases hz.1 with hw | hg
     · rw [(hevW z hw).fderiv_eq, det_fderiv_comp (hQs.contDiffAt.differentiableAt (by simp))
         ((hφc z (hWmem z hw).1).differentiableAt (by simp))]
-      exact mul_pos (hQpos _) (Complex.det_fderiv_diskMoebius_pos (normSq_lt_one_of_norm_lt hp).ne
+      exact mul_pos (hQpos _) (Complex.det_fderiv_diskMoebius_pos (Geometry.Hyperbolic.normSq_lt_one_of_norm_lt hp).ne
         (one_sub_conj_mul_ne_zero hp (hWmem z hw).1))
     · rw [(hevG z hg).fderiv_eq]
       exact hEd z hg.1 h1 h2

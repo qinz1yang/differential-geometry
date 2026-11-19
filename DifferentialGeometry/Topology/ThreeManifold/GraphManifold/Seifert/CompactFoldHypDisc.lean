@@ -30,13 +30,6 @@ def mobInv (a w : ℂ) : ℂ := (w + a) / (1 + conj a * w)
 theorem mob_self (a : ℂ) : diskMoebius a a = 0 := by
   simp [diskMoebius]
 
-theorem mob_zero_left (z : ℂ) : diskMoebius 0 z = z := by
-  simp [diskMoebius]
-
-theorem normSq_lt_one_of_norm_lt {z : ℂ} (hz : ‖z‖ < 1) : normSq z < 1 := by
-  rw [← Complex.sq_norm]
-  nlinarith [norm_nonneg z]
-
 theorem one_sub_conj_mul_ne_zero {a z : ℂ} (ha : ‖a‖ < 1) (hz : ‖z‖ < 1) :
     1 - conj a * z ≠ 0 := by
   intro h
@@ -50,21 +43,9 @@ theorem one_add_conj_mul_ne_zero {a w : ℂ} (ha : ‖a‖ < 1) (hw : ‖w‖ < 
   have h := one_sub_conj_mul_ne_zero ha (show ‖-w‖ < 1 by rwa [norm_neg])
   rwa [mul_neg, sub_neg_eq_add] at h
 
-theorem one_sub_normSq_mob {a z : ℂ} (h : 1 - conj a * z ≠ 0) :
-    1 - normSq (diskMoebius a z) = (1 - normSq a) * (1 - normSq z) / normSq (1 - conj a * z) := by
-  exact DifferentialGeometry.Geometry.Hyperbolic.one_sub_normSq_mob h
-
-theorem one_sub_conj_mul_self_ne_zero {a : ℂ} (ha : normSq a ≠ 1) : (1 : ℂ) - conj a * a ≠ 0 := by
-  rw [mul_comm, Complex.mul_conj]
-  intro h
-  apply ha
-  have := congrArg Complex.re h
-  simp at this
-  linarith
-
 theorem mob_mobInv {a w : ℂ} (ha : normSq a ≠ 1) (hw : 1 + conj a * w ≠ 0) :
     diskMoebius a (mobInv a w) = w := by
-  have ha' := one_sub_conj_mul_self_ne_zero ha
+  have ha' := Complex.one_sub_conj_mul_self_ne_zero ha
   have hnum : (w + a) / (1 + conj a * w) - a = w * (1 - conj a * a) / (1 + conj a * w) := by
     rw [eq_div_iff hw, sub_mul, div_mul_cancel₀ _ hw]
     ring
@@ -76,7 +57,7 @@ theorem mob_mobInv {a w : ℂ} (ha : normSq a ≠ 1) (hw : 1 + conj a * w ≠ 0)
 
 theorem mobInv_mob {a z : ℂ} (ha : normSq a ≠ 1) (hz : 1 - conj a * z ≠ 0) :
     mobInv a (diskMoebius a z) = z := by
-  have ha' := one_sub_conj_mul_self_ne_zero ha
+  have ha' := Complex.one_sub_conj_mul_self_ne_zero ha
   have hnum : (z - a) / (1 - conj a * z) + a = z * (1 - conj a * a) / (1 - conj a * z) := by
     rw [eq_div_iff hz, add_mul, div_mul_cancel₀ _ hz]
     ring
@@ -86,36 +67,9 @@ theorem mobInv_mob {a z : ℂ} (ha : normSq a ≠ 1) (hz : 1 - conj a * z ≠ 0)
     ring
   rw [mobInv, diskMoebius, hnum, hden, div_div_div_cancel_right₀ hz, mul_div_assoc, div_self ha', mul_one]
 
-theorem one_add_conj_mul_mob {a z : ℂ} (h : 1 - conj a * z ≠ 0) :
-    1 + conj a * diskMoebius a z = (1 - normSq a) / (1 - conj a * z) := by
-  rw [diskMoebius, Complex.normSq_eq_conj_mul_self]
-  field_simp
-  ring
-
 theorem one_sub_conj_mul_mobInv {a w : ℂ} (h : 1 + conj a * w ≠ 0) :
     1 - conj a * mobInv a w = (1 - normSq a) / (1 + conj a * w) := by
   rw [mobInv, Complex.normSq_eq_conj_mul_self]
-  field_simp
-  ring
-
-theorem mob_mul_normSq {a z : ℂ} (h : 1 - conj a * z ≠ 0) :
-    diskMoebius a z * (normSq (1 - conj a * z) : ℂ) = (z - a) * conj (1 - conj a * z) := by
-  rw [diskMoebius, Complex.normSq_eq_conj_mul_self, div_mul_eq_mul_div, mul_div_assoc,
-    mul_div_cancel_right₀ _ h]
-
-theorem im_mob_mul_normSq (a z : ℂ) :
-    (diskMoebius a z).im * normSq (1 - conj a * z) = ((z - a) * conj (1 - conj a * z)).im := by
-  by_cases h : 1 - conj a * z = 0
-  · simp [h]
-  · rw [← mob_mul_normSq h, Complex.mul_im, ofReal_re, ofReal_im, mul_zero, zero_add]
-
-theorem hasDerivAt_mob {a z : ℂ} (h : 1 - conj a * z ≠ 0) :
-    HasDerivAt (diskMoebius a) ((1 - conj a * a) / (1 - conj a * z) ^ 2) z := by
-  have h1 : HasDerivAt (fun w : ℂ => w - a) 1 z := (hasDerivAt_id z).sub_const a
-  have h2 : HasDerivAt (fun w : ℂ => 1 - conj a * w) (-(conj a)) z := by
-    simpa using ((hasDerivAt_id z).const_mul (conj a)).const_sub 1
-  have h3 := h1.div h2 h
-  refine h3.congr_deriv ?_
   field_simp
   ring
 

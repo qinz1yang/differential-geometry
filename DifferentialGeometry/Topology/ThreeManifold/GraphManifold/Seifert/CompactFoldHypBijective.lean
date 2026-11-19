@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidBijective
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypCompact
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypCore
+public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
 public import DifferentialGeometry.Geometry.Hyperbolic.HalfPlane
 
 @[expose] public section
@@ -76,7 +77,7 @@ theorem wallSide_mobInv_smul_nonneg (i : Fin 3) {p z : ℂ} (hp : ‖p‖ < 1)
   rw [← hw] at es
   have hge := hpForm_smul_ge hnn hs0
   have hN : 0 < normSq (1 + conj p * ((s : ℂ) * Z)) := normSq_pos.2 hDs
-  have hR : normSq Z < 1 := normSq_lt_one_of_norm_lt hZ1
+  have hR : normSq Z < 1 := Geometry.Hyperbolic.normSq_lt_one_of_norm_lt hZ1
   have hsR : s * normSq Z < 1 := by nlinarith [normSq_nonneg Z]
   have : 0 ≤ σ.wallSide i (mobInv p ((s : ℂ) * Z)) * normSq (1 + conj p * ((s : ℂ) * Z)) := by
     rw [es]

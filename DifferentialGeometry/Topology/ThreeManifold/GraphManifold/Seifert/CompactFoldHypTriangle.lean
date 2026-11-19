@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypShape
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
 public import Mathlib.Analysis.Complex.Trigonometric
 
 @[expose] public section
@@ -162,7 +163,7 @@ theorem refl_eq_self (i : Fin 3) {z : ℂ} (hz : ‖z‖ < 1) (hw : σ.wallSide 
       (one_sub_conj_mul_ne_zero (norm_vertexTwo_lt_one h) hz)]
 
 theorem norm_disc_refl_zero_zero (z : ℂ) : ‖σ.disc 0 (σ.refl 0 z)‖ = ‖σ.disc 0 z‖ := by
-  rw [CompactShape.disc_eq_mob h, CompactShape.disc_eq_mob h, mob_zero_left, mob_zero_left]
+  rw [CompactShape.disc_eq_mob h, CompactShape.disc_eq_mob h, Complex.diskMoebius_zero, Complex.diskMoebius_zero]
   exact Complex.norm_conj z
 
 theorem norm_disc_refl_zero_two (z : ℂ) :
@@ -171,7 +172,7 @@ theorem norm_disc_refl_zero_two (z : ℂ) :
   exact Complex.norm_diskMoebius_ofReal_conj _ z
 
 theorem norm_disc_refl_one_zero (z : ℂ) : ‖σ.disc 0 (σ.refl 1 z)‖ = ‖σ.disc 0 z‖ := by
-  rw [CompactShape.disc_eq_mob h, CompactShape.disc_eq_mob h, mob_zero_left, mob_zero_left]
+  rw [CompactShape.disc_eq_mob h, CompactShape.disc_eq_mob h, Complex.diskMoebius_zero, Complex.diskMoebius_zero]
   change ‖exp (2 * (σ.θ₃ : ℂ) * I) * conj z‖ = ‖z‖
   rw [norm_mul, DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.norm_exp_two, one_mul, Complex.norm_conj]
 

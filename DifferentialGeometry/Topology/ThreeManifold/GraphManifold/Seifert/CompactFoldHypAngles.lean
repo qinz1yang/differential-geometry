@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypBridges
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
+public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypCircle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphAngles
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
@@ -90,7 +92,7 @@ theorem hd_eq (j : Fin 3) (u : ℂ) : hd σ j u = ‖Complex.diskMoebius (vtx σ
   · rfl
   · rfl
   · change ‖u‖ = ‖Complex.diskMoebius 0 u‖
-    rw [mob_zero_left]
+    rw [Complex.diskMoebius_zero]
 
 section Hyp
 
@@ -131,7 +133,7 @@ theorem exists_hasDerivAt_canon_hcirc (j : Fin 3) {v z u : ℂ} (hu : ‖u‖ = 
   have hc := DifferentialGeometry.Analysis.HasDerivAt.sub_div_one_sub_mul hdd hden
   have hm := Complex.norm_diskMoebius_lt_one hv hz
   have hm2 : 0 < 1 - normSq (Complex.diskMoebius v z) := by
-    have := normSq_lt_one_of_norm_lt hm
+    have := Geometry.Hyperbolic.normSq_lt_one_of_norm_lt hm
     linarith
   have hq : 1 - conj (Complex.diskMoebius v (vtx σ j)) * Complex.diskMoebius v z ≠ 0 :=
     one_sub_conj_mul_ne_zero (Complex.norm_diskMoebius_lt_one hv ha) hm
@@ -216,12 +218,12 @@ theorem exists_hasDerivAt_angleOneAtThree {z : ℂ} (hz : z ∈ domOneThree σ)
   have hP0 := cofBridgeOne_pos h hz
   have h00 : ‖(0 : ℂ)‖ < 1 := by simp
   obtain ⟨c, hc0, hc⟩ := exists_hasDerivAt_canon_hcirc h 0 (u := 1) norm_one h00 hz1 hv.2
-    (sideOneThree_pos h) (α := σ.θ₃) (by rw [one_mul, mob_zero_left]; rfl)
+    (sideOneThree_pos h) (α := σ.θ₃) (by rw [one_mul, Complex.diskMoebius_zero]; rfl)
   have hB' : HasDerivAt (fun t => modOne σ (hcirc 0 z t))
       (σ.wallSide 1 z * (-(compactProfileSlope * c))) 0 := by
     have := (hc.const_mul compactProfileSlope).const_add (3 / 2)
     refine this.congr_deriv ?_
-    rw [one_mul, mob_zero_left, DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.wallSide_one_eq_neg_im]
+    rw [one_mul, Complex.diskMoebius_zero, DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.wallSide_one_eq_neg_im]
     ring
   have hW : HasDerivAt (fun t => σ.wallSide 1 (hcirc 0 z t))
       (-(exp (-((σ.θ₃ : ℂ) * I)) * z).re) 0 := by
@@ -279,12 +281,12 @@ theorem exists_hasDerivAt_angleZeroAtThree {z : ℂ} (hz : z ∈ domZeroThree σ
   have h00 : ‖(0 : ℂ)‖ < 1 := by simp
   obtain ⟨c, hc0, hc⟩ := exists_hasDerivAt_canon_hcirc h 1 (u := 1) norm_one h00 hz1 hv.2
     (sideTwoThree_pos h) (α := 0) (by
-      rw [one_mul, mob_zero_left, ofReal_zero, zero_mul, Complex.exp_zero, mul_one]; rfl)
+      rw [one_mul, Complex.diskMoebius_zero, ofReal_zero, zero_mul, Complex.exp_zero, mul_one]; rfl)
   have hB' : HasDerivAt (fun t => modTwo σ (hcirc 0 z t))
       (σ.wallSide 0 z * (compactProfileSlope * c)) 0 := by
     have := (hc.const_mul compactProfileSlope).const_add (3 / 2)
     refine this.congr_deriv ?_
-    rw [one_mul, mob_zero_left, ofReal_zero, zero_mul, neg_zero, Complex.exp_zero, one_mul]
+    rw [one_mul, Complex.diskMoebius_zero, ofReal_zero, zero_mul, neg_zero, Complex.exp_zero, one_mul]
     change compactProfileSlope * (z.im * c) = z.im * (compactProfileSlope * c)
     ring
   have hW : HasDerivAt (fun t => σ.wallSide 0 (hcirc 0 z t)) z.re 0 := by

@@ -240,11 +240,11 @@ theorem norm_neg_exp_neg (x : ℝ) : ‖-exp (-((x : ℂ) * I))‖ = 1 := by
     _root_.Complex.norm_exp_ofReal_mul_I]
 
 theorem normSq_vertexTwo_ne_one : normSq σ.vertexTwo ≠ 1 := by
-  have h1 := normSq_lt_one_of_norm_lt (norm_vertexTwo_lt_one h)
+  have h1 := Geometry.Hyperbolic.normSq_lt_one_of_norm_lt (norm_vertexTwo_lt_one h)
   exact h1.ne
 
 theorem normSq_vertexOne_ne_one : normSq σ.vertexOne ≠ 1 := by
-  have h1 := normSq_lt_one_of_norm_lt (norm_vertexOne_lt_one h)
+  have h1 := Geometry.Hyperbolic.normSq_lt_one_of_norm_lt (norm_vertexOne_lt_one h)
   exact h1.ne
 
 theorem rotOne_eq_mob_rotTwo {z : ℂ} (hz : ‖z‖ < 1) :
@@ -279,17 +279,6 @@ theorem rotOne_eq_mob_rotTwo {z : ℂ} (hz : ‖z‖ < 1) :
       diskMoebius σ.vertexOne z) * e3
 
 omit h in
-theorem im_mob_ofReal (t : ℝ) (W : ℂ) :
-    (diskMoebius (t : ℂ) W).im * normSq (1 - (t : ℂ) * W) = (1 - t ^ 2) * W.im := by
-  have e := im_mob_mul_normSq (t : ℂ) W
-  rw [Complex.conj_ofReal] at e
-  rw [e]
-  simp only [mul_im, mul_re, sub_re, sub_im, ofReal_re, ofReal_im, conj_re, conj_im, one_re,
-    one_im, map_sub, map_one, map_mul, Complex.conj_ofReal]
-  ring
-
-omit h in
-omit h in
 theorem wallSide_one_eq_neg_im (z : ℂ) :
     σ.wallSide 1 z = -(exp (-((σ.θ₃ : ℂ) * I)) * z).im := by
   change (exp ((σ.θ₃ : ℂ) * I) * conj z).im = _
@@ -316,7 +305,7 @@ theorem rotOne_im_mul_normSq {z : ℂ} (hz : ‖z‖ < 1) :
   have hD := one_sub_conj_vertexOne_mul_ne_zero h hz
   have e : σ.rotOne z * (normSq (1 - conj σ.vertexOne * z) : ℂ) =
       -(exp (-((σ.θ₃ : ℂ) * I)) * ((z - σ.vertexOne) * conj (1 - conj σ.vertexOne * z))) := by
-    rw [rotOne_eq_mul_mob h, mul_assoc, mob_mul_normSq hD]
+    rw [rotOne_eq_mul_mob h, mul_assoc, Complex.diskMoebius_mul_normSq hD]
     ring
   have him := congrArg Complex.im e
   rw [Complex.mul_im, ofReal_re, ofReal_im, mul_zero, zero_add] at him
@@ -341,7 +330,7 @@ theorem exp_neg_mul_rotOne {z : ℂ} (hz : ‖z‖ < 1) :
 theorem rotTwo_rot_im_mul_normSq (z : ℂ) :
     (exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo z).im * normSq (1 - σ.vertexTwo * z) =
       -((1 - σ.sideTanTwo ^ 2) * σ.wallSide 0 z) := by
-  have e := im_mob_mul_normSq σ.vertexTwo z
+  have e := Complex.diskMoebius_im_mul_normSq σ.vertexTwo z
   rw [(show conj σ.vertexTwo = σ.vertexTwo from Complex.conj_ofReal _)] at e
   rw [exp_neg_mul_rotTwo h, neg_im, neg_mul, e, σ.vertexTwo_eq_real]
   change -((z - (σ.sideTanTwo : ℂ)) * conj (1 - (σ.sideTanTwo : ℂ) * z)).im =
@@ -358,7 +347,7 @@ theorem rotOne_rot_im_mul_normSq {z : ℂ} (hz : ‖z‖ < 1) :
     (exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z).im *
         normSq (1 - (σ.sphTOneTwo : ℂ) * σ.rotTwo z) =
       -((1 - σ.sphTOneTwo ^ 2) * (σ.rotTwo z).im) := by
-  rw [exp_neg_mul_rotOne h hz, neg_im, neg_mul, im_mob_ofReal]
+  rw [exp_neg_mul_rotOne h hz, neg_im, neg_mul, Complex.diskMoebius_im_ofReal_mul_normSq]
 
 omit h in
 theorem normSq_pos_of_ne {w : ℂ} (hw : w ≠ 0) : 0 < normSq w := normSq_pos.2 hw

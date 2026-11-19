@@ -5,13 +5,14 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
 public import DifferentialGeometry.Geometry.Hyperbolic.TriangleTrig
 public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
 
 @[expose] public section
 
 noncomputable section
 
 open Complex
-open scoped ComplexConjugate
+open scoped ComplexConjugate ContDiff
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
@@ -24,7 +25,7 @@ theorem oplus_lt_one {a b : ℝ} (ha1 : a < 1) (hb1 : b < 1) (hab : 0 < 1 + a * 
   rw [oplus, div_lt_one hab]
   nlinarith
 
-private theorem normSq_lt_one_of_norm_lt {z : ℂ} (hz : ‖z‖ < 1) : normSq z < 1 := by
+theorem normSq_lt_one_of_norm_lt {z : ℂ} (hz : ‖z‖ < 1) : normSq z < 1 := by
   rw [← Complex.sq_norm]
   nlinarith [norm_nonneg z]
 
@@ -41,7 +42,7 @@ private theorem one_sub_conj_mul_ne_zero {a z : ℂ} (ha : ‖a‖ < 1) (hz : �
   rw [h1, norm_one] at this
   exact lt_irrefl _ this
 
-private theorem one_sub_normSq_mob {a z : ℂ} (h : 1 - conj a * z ≠ 0) :
+theorem one_sub_normSq_mob {a z : ℂ} (h : 1 - conj a * z ≠ 0) :
     1 - normSq (diskMoebius a z) = (1 - normSq a) * (1 - normSq z) / normSq (1 - conj a * z) := by
   have hp : normSq (1 - conj a * z) ≠ 0 := normSq_eq_zero.not.2 h
   rw [diskMoebius, map_div₀, eq_div_iff hp, sub_mul, div_mul_cancel₀ _ hp, one_mul,
@@ -79,15 +80,6 @@ theorem normSq_one_sub_ofReal_mul (t : ℝ) (W : ℂ) :
   rw [normSq_apply]
   simp only [sub_re, sub_im, one_re, one_im, mul_re, mul_im, ofReal_re, ofReal_im, zero_mul,
     sub_zero, zero_sub]
-  ring
-
-private theorem norm_mob_ofReal_sq {t : ℝ} {W : ℂ} (h : 1 - (t : ℂ) * W ≠ 0) :
-    ‖diskMoebius (t : ℂ) W‖ ^ 2 * ((1 - t * W.re) ^ 2 + t ^ 2 * W.im ^ 2) =
-      (W.re - t) ^ 2 + W.im ^ 2 := by
-  have hN : normSq (1 - (t : ℂ) * W) ≠ 0 := normSq_eq_zero.not.2 h
-  rw [Complex.sq_norm, normSq_diskMoebius_eq, Complex.conj_ofReal, ← normSq_one_sub_ofReal_mul,
-    div_mul_cancel₀ _ hN, normSq_apply]
-  simp only [sub_re, sub_im, ofReal_re, ofReal_im, sub_zero]
   ring
 
 private theorem norm_mob_ofReal_lt_one {t : ℝ} (ht0 : 0 < t) (ht1 : t < 1) {W : ℂ}
@@ -262,7 +254,7 @@ theorem pair_bracket {t a b : ℝ} (ht0 : 0 < t) (ht1 : t < 1) (ha0 : 0 < a) (ha
   have hX : W.re < 1 := lt_of_le_of_lt (Complex.re_le_norm W) hW1
   have hD : 0 < 1 - t * W.re := by nlinarith
   have hN : 0 < (1 - t * W.re) ^ 2 + t ^ 2 * W.im ^ 2 := by positivity
-  have hm := norm_mob_ofReal_sq hne
+  have hm := Complex.norm_diskMoebius_ofReal_sq hne
   have hr : ‖W‖ ^ 2 = W.re ^ 2 + W.im ^ 2 := by
     rw [Complex.sq_norm, normSq_apply]
     ring
@@ -356,5 +348,52 @@ theorem hTan_lt_oplus {α β γ : ℝ} (hα : 0 < α) (hα' : α ≤ Real.pi / 2
     (hTan_pos hα hα' hβ hβ' hγ hγ' hs).le (Real.cos_nonneg_of_mem_Icc ⟨by linarith, hγ'⟩)
     (Real.cos_le_one γ)
     (normSq_circle_placement_eq (hTan_placement hα hα' hβ hβ' hγ hγ' hs))
+
+theorem canonForm_zero (τ : ℝ) : canonForm τ 0 = -τ := by
+  simp [canonForm]
+
+theorem canonForm_neg {τ ϖ : ℝ} (hτ1 : τ < 1) (hϖ0 : 0 ≤ ϖ) (hϖ : ϖ < τ) :
+    canonForm τ ϖ < 0 := by
+  have hD : 0 < 1 - ϖ * τ := by nlinarith
+  rw [canonForm]
+  exact div_neg_of_neg_of_pos (by linarith) hD
+
+theorem strictMonoOn_canonForm {τ : ℝ} (hτ0 : 0 < τ) (hτ1 : τ < 1) :
+    StrictMonoOn (canonForm τ) (Set.Ico 0 1) := by
+  intro x hx y hy hxy
+  rw [Set.mem_Ico] at hx hy
+  have hxτ : x * τ < 1 := by
+    have := mul_le_of_le_one_right hx.1 hτ1.le
+    linarith [hx.2]
+  have hyτ : y * τ < 1 := by
+    have := mul_le_of_le_one_right hy.1 hτ1.le
+    linarith [hy.2]
+  have hdx : 0 < 1 - x * τ := by linarith
+  have hdy : 0 < 1 - y * τ := by linarith
+  rw [canonForm, canonForm, div_lt_div_iff₀ hdx hdy]
+  nlinarith [mul_pos (sub_pos.2 hxy) (by nlinarith : (0 : ℝ) < 1 - τ ^ 2)]
+
+theorem abs_canonForm_lt_one {τ ϖ : ℝ} (hτ0 : 0 < τ) (hτ1 : τ < 1) (hϖ0 : 0 ≤ ϖ)
+    (hϖ1 : ϖ < 1) : |canonForm τ ϖ| < 1 := by
+  have hD : 0 < 1 - ϖ * τ := by nlinarith
+  rw [canonForm, abs_lt, lt_div_iff₀ hD, div_lt_one hD]
+  constructor <;> nlinarith
+
+theorem hasDerivAt_canonForm {τ ϖ : ℝ} (hD : 1 - ϖ * τ ≠ 0) :
+    HasDerivAt (canonForm τ) ((1 - τ ^ 2) / (1 - ϖ * τ) ^ 2) ϖ := by
+  have h := ((hasDerivAt_id' ϖ).sub_const τ).div (((hasDerivAt_id' ϖ).mul_const τ).const_sub 1) hD
+  refine h.congr_deriv ?_
+  field_simp
+  ring
+
+theorem contDiffAt_canonForm {τ ϖ : ℝ} (hD : 1 - ϖ * τ ≠ 0) :
+    ContDiffAt ℝ ∞ (canonForm τ) ϖ :=
+  (contDiffAt_id.sub contDiffAt_const).div (contDiffAt_const.sub (contDiffAt_id.mul
+    contDiffAt_const)) hD
+
+theorem le_oplus_left {a b : ℝ} (ha0 : 0 ≤ a) (ha1 : a < 1) (hb0 : 0 ≤ b) :
+    a ≤ oplus a b := by
+  rw [oplus, le_div_iff₀ (by positivity)]
+  nlinarith [mul_nonneg hb0 (by nlinarith : (0 : ℝ) ≤ 1 - a ^ 2)]
 
 end DifferentialGeometry.Geometry.Hyperbolic

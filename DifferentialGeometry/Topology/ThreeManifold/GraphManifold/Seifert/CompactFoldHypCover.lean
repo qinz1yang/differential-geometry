@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypPieces
+public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypInjective
 
 @[expose] public section
@@ -41,7 +42,7 @@ theorem b_lt_hd_of_canon {j : Fin 3} {z : ℂ} {b e : ℝ} (hb1 : b < 1)
 
 theorem wallSide_two_pos_of_lens {z : ℂ} (hz1 : ‖z‖ < 1) (hl : 0 < lensCoord σ z) :
     0 < σ.wallSide 2 z := by
-  have hn := normSq_lt_one_of_norm_lt (norm_rotTwo_lt_one h hz1)
+  have hn := Geometry.Hyperbolic.normSq_lt_one_of_norm_lt (norm_rotTwo_lt_one h hz1)
   unfold lensCoord at hl
   have hi : 0 < (σ.rotTwo z).im := by
     by_contra hc

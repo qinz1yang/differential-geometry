@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypRadii
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphBridges
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 
@@ -367,8 +368,8 @@ theorem hd_refl_zero_one (z : ℂ) : hd σ 1 (σ.refl 0 z) = hd σ 1 z := by
 
 theorem hd_refl_zero_two (z : ℂ) : hd σ 2 (σ.refl 0 z) = hd σ 2 z := by
   have e := norm_disc_refl_zero_zero h z
-  rwa [CompactShape.disc_eq_mob h, CompactShape.disc_eq_mob h, mob_zero_left,
-    mob_zero_left] at e
+  rwa [CompactShape.disc_eq_mob h, CompactShape.disc_eq_mob h, Complex.diskMoebius_zero,
+    Complex.diskMoebius_zero] at e
 
 theorem hd_refl_one_zero (z : ℂ) : hd σ 0 (σ.refl 1 z) = hd σ 0 z := by
   have e := norm_disc_refl_one_one h z
@@ -376,8 +377,8 @@ theorem hd_refl_one_zero (z : ℂ) : hd σ 0 (σ.refl 1 z) = hd σ 0 z := by
 
 theorem hd_refl_one_two (z : ℂ) : hd σ 2 (σ.refl 1 z) = hd σ 2 z := by
   have e := norm_disc_refl_one_zero h z
-  rwa [CompactShape.disc_eq_mob h, CompactShape.disc_eq_mob h, mob_zero_left,
-    mob_zero_left] at e
+  rwa [CompactShape.disc_eq_mob h, CompactShape.disc_eq_mob h, Complex.diskMoebius_zero,
+    Complex.diskMoebius_zero] at e
 
 theorem hd_refl_two_zero {z : ℂ} (hz : ‖z‖ < 1) : hd σ 0 (σ.refl 2 z) = hd σ 0 z := by
   have e := norm_disc_refl_two_one h hz

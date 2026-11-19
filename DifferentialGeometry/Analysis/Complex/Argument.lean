@@ -491,6 +491,75 @@ theorem im_rot_nonpos_of_arg_le {w : ℂ} {θ : ℝ} (hθ0 : 0 < θ) (hθ : θ �
 theorem arg_conj_of_neg {w : ℂ} (h : arg w < 0) : arg (conj w) = -arg w := by
   rw [arg_conj, ite_eq_right_iff.mpr (fun h' => absurd h' (by linarith only [Real.pi_pos, h, h']))]
 
+theorem im_pow_of_sector {θ : ℝ} {p : ℕ} (hθ : 0 < θ)
+    (hp : θ * p = Real.pi) {w : ℂ} (h1 : 0 ≤ w.im)
+    (h2 : (exp (-((θ : ℂ) * I)) * w).im ≤ 0) :
+    0 ≤ (w ^ p).im ∧
+      (0 < w.im → (exp (-((θ : ℂ) * I)) * w).im < 0 → 0 < (w ^ p).im) := by
+  have hp0 : (0 : ℝ) < p := by
+    by_contra hc
+    have : (p : ℝ) = 0 := le_antisymm (not_lt.1 hc) (Nat.cast_nonneg p)
+    rw [this, mul_zero] at hp
+    exact Real.pi_pos.ne hp
+  by_cases hw : w = 0
+  · subst w
+    have hpne : p ≠ 0 := by
+      rintro rfl
+      simp at hp0
+    refine ⟨by rw [zero_pow hpne, zero_im], fun h => ?_⟩
+    rw [zero_im] at h
+    exact absurd h (lt_irrefl 0)
+  have h2' : 0 ≤ (exp (((θ : ℂ) * I)) * conj w).im := by
+    have hc : exp (((θ : ℂ) * I)) * conj w = conj (exp (-((θ : ℂ) * I)) * w) := by
+      rw [map_mul, ← Complex.exp_conj]
+      congr 1
+      simp only [map_neg, map_mul, Complex.conj_ofReal, Complex.conj_I]
+      ring_nf
+    rw [hc, Complex.conj_im]
+    linarith
+  have harg := arg_mem_Icc_of_im_nonneg hθ hw h1 h2'
+  have hnorm : (0 : ℝ) < ‖w‖ := norm_pos_iff.mpr hw
+  have hwrep : w = (‖w‖ : ℂ) * exp ((arg w : ℂ) * I) :=
+    (norm_mul_exp_arg_mul_I w).symm
+  have hrot : (exp (-((θ : ℂ) * I)) * w).im = ‖w‖ * Real.sin (arg w - θ) := by
+    rw [show -((θ : ℂ) * I) = ((-θ : ℝ) : ℂ) * I by push_cast; ring]
+    rw [mul_im, exp_ofReal_mul_I_re, exp_ofReal_mul_I_im, ← norm_mul_cos_arg w,
+      ← norm_mul_sin_arg w]
+    have e : Real.cos (-θ) * (‖w‖ * Real.sin (arg w)) +
+        Real.sin (-θ) * (‖w‖ * Real.cos (arg w)) = ‖w‖ * Real.sin (arg w - θ) := by
+      rw [Real.sin_sub, Real.cos_neg, Real.sin_neg]
+      ring
+    rw [e]
+  have hpow : (w ^ p).im = ‖w‖ ^ p * Real.sin (p * arg w) := by
+    conv_lhs => rw [hwrep]
+    rw [mul_pow, ← Complex.ofReal_pow, ← exp_nat_mul]
+    rw [show (p : ℂ) * ((arg w : ℂ) * I) = ((p * arg w : ℝ) : ℂ) * I by push_cast; ring]
+    rw [mul_im, ofReal_re, ofReal_im, exp_ofReal_mul_I_im, zero_mul, add_zero]
+  have hpθ : (p : ℝ) * arg w ≤ Real.pi := by
+    rw [← hp, mul_comm θ]
+    exact mul_le_mul_of_nonneg_left harg.2 hp0.le
+  refine ⟨?_, fun h3 h4 => ?_⟩
+  · rw [hpow]
+    exact mul_nonneg (pow_nonneg (norm_nonneg w) p)
+      (Real.sin_nonneg_of_nonneg_of_le_pi (mul_nonneg hp0.le harg.1) hpθ)
+  · have hargpos : 0 < arg w := by
+      refine lt_of_le_of_ne harg.1 ?_
+      intro h0
+      have him0 : w.im = 0 := (arg_eq_zero_iff.mp h0.symm).2
+      linarith
+    have hltθ : arg w < θ := by
+      rcases lt_or_eq_of_le harg.2 with h | h
+      · exact h
+      · rw [h, sub_self, Real.sin_zero, mul_zero] at hrot
+        linarith
+    have hsin : 0 < Real.sin (p * arg w) := by
+      apply Real.sin_pos_of_pos_of_lt_pi
+      · exact mul_pos hp0 hargpos
+      · rw [← hp, mul_comm θ]
+        exact mul_lt_mul_of_pos_left hltθ hp0
+    rw [hpow]
+    exact mul_pos (pow_pos hnorm p) hsin
+
 end Complex
 
 end

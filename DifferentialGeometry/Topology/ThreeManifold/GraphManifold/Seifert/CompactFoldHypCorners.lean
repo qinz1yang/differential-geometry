@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Analysis.Complex.NormSq
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
+public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
 public import DifferentialGeometry.Analysis.Complex.PolarJacobian
 public import DifferentialGeometry.Analysis.InnerProductSpace.NormDerivative
 public import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
@@ -33,29 +35,11 @@ def hypOuterRadial (p : ℕ) (a b τ ϖ : ℝ) : ℝ :=
   (1 - timeCutoff a b ϖ) * (7 / 2 - ϖ ^ p / 2) +
     timeCutoff a b ϖ * (3 - compactProfileSlope * canonForm τ ϖ)
 
-theorem abs_canonForm_lt_one {τ ϖ : ℝ} (hτ0 : 0 < τ) (hτ1 : τ < 1) (hϖ0 : 0 ≤ ϖ)
-    (hϖ1 : ϖ < 1) : |canonForm τ ϖ| < 1 := by
-  have hD : 0 < 1 - ϖ * τ := by nlinarith
-  rw [canonForm, abs_lt, lt_div_iff₀ hD, div_lt_one hD]
-  constructor <;> nlinarith
-
-theorem hasDerivAt_canonForm' {τ ϖ : ℝ} (hD : 1 - ϖ * τ ≠ 0) :
-    HasDerivAt (canonForm τ) ((1 - τ ^ 2) / (1 - ϖ * τ) ^ 2) ϖ := by
-  have h := ((hasDerivAt_id' ϖ).sub_const τ).div (((hasDerivAt_id' ϖ).mul_const τ).const_sub 1) hD
-  refine h.congr_deriv ?_
-  field_simp
-  ring
-
-theorem contDiffAt_canonForm {τ ϖ : ℝ} (hD : 1 - ϖ * τ ≠ 0) :
-    ContDiffAt ℝ ∞ (canonForm τ) ϖ :=
-  (contDiffAt_id.sub contDiffAt_const).div (contDiffAt_const.sub (contDiffAt_id.mul
-    contDiffAt_const)) hD
-
 theorem hypInnerRadial_pos {p : ℕ} {a b τ ϖ : ℝ} (hτ0 : 0 < τ) (hτ1 : τ < 1) (hϖ0 : 0 < ϖ)
     (hϖ1 : ϖ < 1) : 0 < hypInnerRadial p a b τ ϖ := by
   have hτ0' := coneStep_nonneg a b ϖ
   have hτ1' := coneStep_le_one a b ϖ
-  have hc := abs_lt.1 (abs_canonForm_lt_one hτ0 hτ1 hϖ0.le hϖ1)
+  have hc := abs_lt.1 (Geometry.Hyperbolic.abs_canonForm_lt_one hτ0 hτ1 hϖ0.le hϖ1)
   have hR : 0 < 3 / 2 + compactProfileSlope * canonForm τ ϖ := by
     unfold compactProfileSlope
     linarith [hc.1]
@@ -69,7 +53,7 @@ theorem exists_hasDerivAt_hypInnerRadial {p : ℕ} (hp : 1 ≤ p) {a b τ ϖ : �
     ∃ S' : ℝ, 0 < S' ∧ HasDerivAt (hypInnerRadial p a b τ) S' ϖ := by
   have hD : 0 < 1 - ϖ * τ := by nlinarith
   have hτ := Analysis.Parabolic.Energy.hasDerivAt_timeCutoff_deriv a b ϖ
-  have hc := hasDerivAt_canonForm' (τ := τ) hD.ne'
+  have hc := Geometry.Hyperbolic.hasDerivAt_canonForm (τ := τ) hD.ne'
   have h := (((hasDerivAt_const ϖ (1 : ℝ)).sub hτ).mul ((hasDerivAt_pow p ϖ).div_const 2)).add
     (hτ.mul ((hasDerivAt_const ϖ (3 / 2 : ℝ)).add (hc.const_mul compactProfileSlope)))
   have h' : HasDerivAt (hypInnerRadial p a b τ)
@@ -87,7 +71,7 @@ theorem exists_hasDerivAt_hypInnerRadial {p : ℕ} (hp : 1 ≤ p) {a b τ ϖ : �
   have hτ1' := coneStep_le_one a b ϖ
   have hτ' := Analysis.Parabolic.Energy.deriv_timeCutoff_nonneg hab ϖ
   have hpR : (0 : ℝ) < p := by exact_mod_cast hp
-  have hc1 := abs_lt.1 (abs_canonForm_lt_one hτ0 hτ1 hϖ0.le hϖ1)
+  have hc1 := abs_lt.1 (Geometry.Hyperbolic.abs_canonForm_lt_one hτ0 hτ1 hϖ0.le hϖ1)
   have hϖp : ϖ ^ p ≤ 1 := pow_le_one₀ hϖ0.le hϖ1.le
   have h1 : 0 ≤ deriv (timeCutoff a b) ϖ *
       (3 / 2 + compactProfileSlope * canonForm τ ϖ - ϖ ^ p / 2) := by
@@ -106,7 +90,7 @@ theorem hypOuterRadial_pos {p : ℕ} {a b τ ϖ : ℝ} (hτ0 : 0 < τ) (hτ1 : �
     (hϖ1 : ϖ < 1) : 0 < hypOuterRadial p a b τ ϖ := by
   have hτ0' := coneStep_nonneg a b ϖ
   have hτ1' := coneStep_le_one a b ϖ
-  have hc := abs_lt.1 (abs_canonForm_lt_one hτ0 hτ1 hϖ0 hϖ1)
+  have hc := abs_lt.1 (Geometry.Hyperbolic.abs_canonForm_lt_one hτ0 hτ1 hϖ0 hϖ1)
   have hR : 0 < 3 - compactProfileSlope * canonForm τ ϖ := by
     unfold compactProfileSlope
     linarith [hc.2]
@@ -120,7 +104,7 @@ theorem exists_hasDerivAt_hypOuterRadial {p : ℕ} (hp : 1 ≤ p) {a b τ ϖ : �
     ∃ S' : ℝ, S' < 0 ∧ HasDerivAt (hypOuterRadial p a b τ) S' ϖ := by
   have hD : 0 < 1 - ϖ * τ := by nlinarith
   have hτ := Analysis.Parabolic.Energy.hasDerivAt_timeCutoff_deriv a b ϖ
-  have hc := hasDerivAt_canonForm' (τ := τ) hD.ne'
+  have hc := Geometry.Hyperbolic.hasDerivAt_canonForm (τ := τ) hD.ne'
   have h := (((hasDerivAt_const ϖ (1 : ℝ)).sub hτ).mul ((hasDerivAt_const ϖ (7 / 2 : ℝ)).sub
     ((hasDerivAt_pow p ϖ).div_const 2))).add (hτ.mul ((hasDerivAt_const ϖ (3 : ℝ)).sub
       (hc.const_mul compactProfileSlope)))
@@ -138,7 +122,7 @@ theorem exists_hasDerivAt_hypOuterRadial {p : ℕ} (hp : 1 ≤ p) {a b τ ϖ : �
   have hτ1' := coneStep_le_one a b ϖ
   have hτ' := Analysis.Parabolic.Energy.deriv_timeCutoff_nonneg hab ϖ
   have hpR : (0 : ℝ) < p := by exact_mod_cast hp
-  have hc1 := abs_lt.1 (abs_canonForm_lt_one hτ0 hτ1 hϖ0.le hϖ1)
+  have hc1 := abs_lt.1 (Geometry.Hyperbolic.abs_canonForm_lt_one hτ0 hτ1 hϖ0.le hϖ1)
   have h1 : deriv (timeCutoff a b) ϖ * ((3 - compactProfileSlope * canonForm τ ϖ) -
       (7 / 2 - ϖ ^ p / 2)) ≤ 0 := by
     rcases le_or_gt ϖ b with hdb | hdb
@@ -160,7 +144,7 @@ theorem contDiffAt_hypInnerRadial (p : ℕ) (a b : ℝ) {τ ϖ : ℝ} (hD : 1 - 
   unfold hypInnerRadial
   exact (((contDiffAt_const.sub (Analysis.Parabolic.Energy.contDiff_timeCutoff a b).contDiffAt).mul
     (contDiffAt_id.pow _)).div_const _).add ((Analysis.Parabolic.Energy.contDiff_timeCutoff a b).contDiffAt.mul
-      (contDiffAt_const.add (contDiffAt_const.mul (contDiffAt_canonForm hD))))
+      (contDiffAt_const.add (contDiffAt_const.mul (Geometry.Hyperbolic.contDiffAt_canonForm hD))))
 
 theorem contDiffAt_hypOuterRadial (p : ℕ) (a b : ℝ) {τ ϖ : ℝ} (hD : 1 - ϖ * τ ≠ 0) :
     ContDiffAt ℝ ∞ (hypOuterRadial p a b τ) ϖ := by
@@ -168,7 +152,7 @@ theorem contDiffAt_hypOuterRadial (p : ℕ) (a b : ℝ) {τ ϖ : ℝ} (hD : 1 - 
   exact ((contDiffAt_const.sub (Analysis.Parabolic.Energy.contDiff_timeCutoff a b).contDiffAt).mul
     (contDiffAt_const.sub ((contDiffAt_id.pow _).div_const _))).add
       ((Analysis.Parabolic.Energy.contDiff_timeCutoff a b).contDiffAt.mul
-        (contDiffAt_const.sub (contDiffAt_const.mul (contDiffAt_canonForm hD))))
+        (contDiffAt_const.sub (contDiffAt_const.mul (Geometry.Hyperbolic.contDiffAt_canonForm hD))))
 
 theorem hasDerivAt_norm_mob_hrad {v z : ℂ} (hv : ‖v‖ < 1) (hz : ‖z‖ < 1)
     (hne : diskMoebius v z ≠ 0) :
@@ -178,21 +162,6 @@ theorem hasDerivAt_norm_mob_hrad {v z : ℂ} (hv : ‖v‖ < 1) (hz : ‖z‖ < 
   refine h.congr_deriv ?_
   rw [mul_comm, Complex.mul_conj, Complex.normSq_eq_norm_sq, ofReal_re]
   have : ‖diskMoebius v z‖ ≠ 0 := norm_ne_zero_iff.2 hne
-  field_simp
-
-theorem lensForm_mob {t : ℝ} (ht0 : 0 < t) (ht1 : t < 1) {W : ℂ} (hW : ‖W‖ < 1) :
-    2 * (diskMoebius (t : ℂ) W).im / (1 - normSq (diskMoebius (t : ℂ) W)) = 2 * W.im / (1 - normSq W) := by
-  have hne := Geometry.Hyperbolic.one_sub_ofReal_mul_ne_zero ht0 ht1 hW
-  have hN : 0 < normSq (1 - (t : ℂ) * W) := normSq_pos.2 hne
-  have hne' : 1 - conj (t : ℂ) * W ≠ 0 := by rwa [Complex.conj_ofReal]
-  have e1 := im_mob_ofReal t W
-  have e2 := one_sub_normSq_mob hne'
-  rw [Complex.conj_ofReal, normSq_ofReal] at e2
-  have hW2 : 0 < 1 - normSq W := by have := normSq_lt_one_of_norm_lt hW; linarith
-  have ht2 : 0 < 1 - t * t := by nlinarith only [ht0, ht1]
-  rw [e2, eq_div_iff hW2.ne', div_mul_eq_mul_div, div_eq_iff (by positivity)]
-  rw [show (diskMoebius (t : ℂ) W).im = (1 - t ^ 2) * W.im / normSq (1 - (t : ℂ) * W) by
-    rw [eq_div_iff hN.ne', e1]]
   field_simp
 
 variable (σ : CompactShape)
@@ -252,10 +221,10 @@ theorem contDiffAt_rotOne {z : ℂ} (hz : ‖z‖ < 1) : ContDiffAt ℝ ∞ σ.r
     (norm_vertexOne_lt_one h) hz))
 
 theorem normSq_rotTwo_lt_one {z : ℂ} (hz : ‖z‖ < 1) : normSq (σ.rotTwo z) < 1 :=
-  normSq_lt_one_of_norm_lt (norm_rotTwo_lt_one h hz)
+  Geometry.Hyperbolic.normSq_lt_one_of_norm_lt (norm_rotTwo_lt_one h hz)
 
 theorem normSq_rotOne_lt_one {z : ℂ} (hz : ‖z‖ < 1) : normSq (σ.rotOne z) < 1 :=
-  normSq_lt_one_of_norm_lt (norm_rotOne_lt_one h hz)
+  Geometry.Hyperbolic.normSq_lt_one_of_norm_lt (norm_rotOne_lt_one h hz)
 
 theorem lensCoord_eq_rotOne {z : ℂ} (hz : ‖z‖ < 1) :
     lensCoord σ z = -(2 * (exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z).im /
@@ -266,7 +235,7 @@ theorem lensCoord_eq_rotOne {z : ℂ} (hz : ‖z‖ < 1) :
       show -((σ.θ₁ : ℂ) * I) = ((-σ.θ₁ : ℝ) : ℂ) * I by push_cast; ring,
       _root_.Complex.norm_exp_ofReal_mul_I]
     ring
-  rw [lensCoord, hn, e, neg_im, ← lensForm_mob (sideOneTwo_pos h) (sideOneTwo_lt_one h)
+  rw [lensCoord, hn, e, neg_im, ← Complex.im_diskMoebius_div_one_sub_normSq (sideOneTwo_pos h) (sideOneTwo_lt_one h)
     (norm_rotTwo_lt_one h hz)]
   ring
 
@@ -594,17 +563,6 @@ theorem cornerOne_eq_apexOne {a b β β' : ℝ} (hab : a < b) (ha : 0 ≤ a) {z 
     ring
 
 omit h in
-theorem polar_of_norm_sub_neg' {u : ℂ} {c S : ℝ} (hS : 0 < S) (hn : ‖u - c‖ = S)
-    (hpos : 0 < S - (u.re - c)) :
-    u = (c : ℂ) + (S : ℂ) * exp ((negHalfArg S (u.re - c) u.im : ℂ) * I) := by
-  have hsq : (u.re - c) ^ 2 + u.im ^ 2 = S ^ 2 := by
-    rw [← hn, Complex.sq_norm, normSq_apply]
-    simp only [sub_re, sub_im, ofReal_re, ofReal_im, sub_zero]
-    ring
-  rw [← negHalfArg_polar hS hpos hsq]
-  apply Complex.ext <;> simp
-
-omit h in
 theorem modOne_eq_radial (z : ℂ) :
     modOne σ z = 3 / 2 + compactProfileSlope * canonForm (tauOne σ) (HypFold.hd σ 0 z) := rfl
 
@@ -631,7 +589,7 @@ theorem cornerOne_eq_bridgeTwo {a b β β' : ℝ} (hab : a < b) (hβ : β < β')
   have hn : ‖bridgeTwo σ z - ((3 / 2 : ℝ) : ℂ)‖ = modOne σ z := by
     rw [show ((3 / 2 : ℝ) : ℂ) = 3 / 2 by push_cast; ring]
     exact (norm_bridgeTwo h hz2).1
-  conv_rhs => rw [polar_of_norm_sub_neg' hS hn hpos2]
+  conv_rhs => rw [DifferentialGeometry.Geometry.Euclidean.polar_of_norm_sub_negHalfArg hS hn hpos2]
   rw [cornerOne, angleCornerOne, hypInnerRadial, coneStep_eq_one hab hd, lensSwitch,
     coneStep_eq_zero hβ hs, modOne_eq_radial, angleTwoAtOne, modOne_eq_radial]
   simp only [sub_self, zero_mul, one_mul, zero_add, sub_zero, zero_div]
@@ -840,7 +798,7 @@ theorem cornerTwo_eq_bridgeZero {a b β β' : ℝ} (hab : a < b) (hβ : β < β'
     exact (norm_bridgeZero h hz0).2
   have hp : 0 < modTwo σ z - ((bridgeZero σ z).re - -(3 / 2)) := by
     rw [sub_neg_eq_add]; exact hpos0
-  conv_rhs => rw [polar_of_norm_sub_neg' hS hn hp]
+  conv_rhs => rw [DifferentialGeometry.Geometry.Euclidean.polar_of_norm_sub_negHalfArg hS hn hp]
   rw [cornerTwo, angleCornerTwo, hypInnerRadial, coneStep_eq_one hab hd, lensSwitch,
     coneStep_eq_one hβ hs, modTwo_eq_radial, angleZeroAtTwo, modTwo_eq_radial, sub_neg_eq_add]
   simp only [sub_self, zero_mul, one_mul, zero_add, zero_div]
@@ -899,14 +857,14 @@ theorem exists_hasDerivAt_nuThree {w δ : ℝ} (hw : 0 < w) (hδ : 0 < δ) {z : 
   have hψd := hasDerivAt_psiThree_hcirc hψ
   obtain ⟨c₁, hc₁, hC1⟩ := exists_hasDerivAt_canon_hcirc h 1 (u := 1) norm_one h00 hz h2
     (sideTwoThree_pos h) (α := 0) (by
-      rw [one_mul, mob_zero_left, ofReal_zero, zero_mul, Complex.exp_zero, mul_one]; rfl)
+      rw [one_mul, Complex.diskMoebius_zero, ofReal_zero, zero_mul, Complex.exp_zero, mul_one]; rfl)
   obtain ⟨c₀, hc₀, hC0⟩ := exists_hasDerivAt_canon_hcirc h 0 (u := 1) norm_one h00 hz h1
-    (sideOneThree_pos h) (α := σ.θ₃) (by rw [one_mul, mob_zero_left]; rfl)
+    (sideOneThree_pos h) (α := σ.θ₃) (by rw [one_mul, Complex.diskMoebius_zero]; rfl)
   have e1 : (exp (-(((0 : ℝ) : ℂ) * I)) * (1 * diskMoebius 0 z)).im = σ.wallSide 0 z := by
-    rw [one_mul, mob_zero_left, ofReal_zero, zero_mul, neg_zero, Complex.exp_zero, one_mul]
+    rw [one_mul, Complex.diskMoebius_zero, ofReal_zero, zero_mul, neg_zero, Complex.exp_zero, one_mul]
     rfl
   have e0 : (exp (-((σ.θ₃ : ℂ) * I)) * (1 * diskMoebius 0 z)).im = -σ.wallSide 1 z := by
-    rw [one_mul, mob_zero_left, DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.wallSide_one_eq_neg_im, neg_neg]
+    rw [one_mul, Complex.diskMoebius_zero, DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.wallSide_one_eq_neg_im, neg_neg]
   rw [e1] at hC1
   rw [e0] at hC0
   have hB : HasDerivAt (fun t => blendThree σ w δ (hcirc 0 z t))
@@ -1010,10 +968,10 @@ theorem det_fderiv_cornerThree_pos {a b w δ : ℝ} (hab : a < b) (hb : b ≤ 1 
     (contDiffAt_angleCornerThree h a b w δ hz1 hz0 hψ hpos1 hpos0).differentiableAt (by simp)
   have hργ : ∀ᶠ t in 𝓝 (0 : ℝ), ‖hcirc 0 z t‖ = ‖z‖ :=
     Eventually.of_forall fun t => by rw [hcirc_zero_left, Complex.norm_mul_exp_I]
-  have hm0 : diskMoebius 0 z ≠ 0 := by rwa [mob_zero_left]
+  have hm0 : diskMoebius 0 z ≠ 0 := by rwa [Complex.diskMoebius_zero]
   have hρN : HasDerivAt (fun t : ℝ => ‖z + t * hrad 0 z‖) ‖z‖ 0 := by
     have := hasDerivAt_norm_mob_hrad h00 hz hm0
-    simp only [mob_zero_left] at this
+    simp only [Complex.diskMoebius_zero] at this
     exact this
   have key := Analysis.det_fderiv_polar (c := ((0 : ℝ) : ℂ))
     (S := hypOuterRadial σ.p₃ a b (tauThree σ)) (ρ := fun u : ℂ => ‖u‖)
@@ -1059,7 +1017,7 @@ theorem cornerThree_eq_bridgeZero {a b w δ : ℝ} (hab : a < b) (hw : 0 < w) {z
     rw [ofReal_zero, sub_zero]
     exact (norm_bridgeZero h hz0).1
   have hp : 0 < modThree σ z - ((bridgeZero σ z).re - 0) := by rw [sub_zero]; exact hpos0
-  conv_rhs => rw [polar_of_norm_sub_neg' hS hn hp]
+  conv_rhs => rw [DifferentialGeometry.Geometry.Euclidean.polar_of_norm_sub_negHalfArg hS hn hp]
   rw [cornerThree, angleCornerThree, hypOuterRadial, coneStep_eq_one hab hd, nuThree,
     coneStep_eq_zero (by linarith) hν, modThree_eq_radial, angleZeroAtThree, modThree_eq_radial,
     sub_zero]

@@ -117,44 +117,6 @@ theorem hyp_gap_bound {τ e X Y : ℝ} (hτ0 : 0 < τ) (hτ1 : τ < 1) (he0 : 0 
     have h9 : 0 < τ ^ 2 * (1 - τ ^ 2) := mul_pos (pow_pos hτ0 2) hq
     linarith only [h7, key, hcY, hY4, h8, h9]
 
-theorem mob_mob_neg_ofReal {a b : ℝ} {Z : ℂ} (hb : 1 + (b : ℂ) * Z ≠ 0)
-    (hd : (1 + (b : ℂ) * Z) - a * (Z + b) ≠ 0)
-    (hc : 1 - (((a - b) / (1 - a * b) : ℝ) : ℂ) * Z ≠ 0) (hab : 1 - a * b ≠ 0) :
-    Complex.diskMoebius (a : ℂ) (Complex.diskMoebius (-(b : ℂ)) Z) = Complex.diskMoebius (((a - b) / (1 - a * b) : ℝ) : ℂ) Z := by
-  have hm : Complex.diskMoebius (-(b : ℂ)) Z = (Z + b) / (1 + b * Z) := by
-    simp only [Complex.diskMoebius, map_neg, Complex.conj_ofReal, sub_neg_eq_add, neg_mul]
-  have hW : (Z + b) / (1 + b * Z) * (1 + b * Z) = Z + b := div_mul_cancel₀ _ hb
-  rw [hm, Complex.diskMoebius, Complex.conj_ofReal]
-  set W := (Z + b) / (1 + b * Z) with hWdef
-  have h1aW : 1 - (a : ℂ) * W ≠ 0 := by
-    intro h0
-    apply hd
-    linear_combination (1 + (b : ℂ) * Z) * h0 + (a : ℂ) * hW
-  rw [div_eq_div_iff h1aW hd |>.mpr (by linear_combination (1 - (a : ℂ) ^ 2) * hW :
-    (W - a) * ((1 + (b : ℂ) * Z) - a * (Z + b)) = ((Z + b) - a * (1 + b * Z)) * (1 - a * W))]
-  have hab' : (1 : ℂ) - a * b ≠ 0 := by exact_mod_cast hab
-  have hcdef : ((((a - b) / (1 - a * b) : ℝ) : ℂ)) * (1 - a * b) = a - b := by
-    push_cast
-    field_simp
-  rw [Complex.diskMoebius, Complex.conj_ofReal, div_eq_div_iff hd hc]
-  linear_combination (1 - Z ^ 2) * hcdef
-
-theorem re_mob_mul_normSq (a z : ℂ) :
-    (Complex.diskMoebius a z).re * normSq (1 - conj a * z) = ((z - a) * conj (1 - conj a * z)).re := by
-  by_cases h : 1 - conj a * z = 0
-  · simp [h]
-  · rw [← mob_mul_normSq h, Complex.mul_re, ofReal_re, ofReal_im, mul_zero, sub_zero]
-
-theorem re_mob_ofReal (t : ℝ) (W : ℂ) :
-    (Complex.diskMoebius (t : ℂ) W).re * normSq (1 - (t : ℂ) * W) =
-      (W.re - t) * (1 - t * W.re) - t * W.im ^ 2 := by
-  have e := re_mob_mul_normSq (t : ℂ) W
-  rw [Complex.conj_ofReal] at e
-  rw [e]
-  simp only [mul_re, mul_im, sub_re, sub_im, ofReal_re, ofReal_im, conj_re, conj_im, one_re,
-    one_im, map_sub, map_one, map_mul, Complex.conj_ofReal]
-  ring
-
 theorem xbound_of_mob {τ e : ℝ} {Z : ℂ} (hτ0 : 0 < τ) (hτ1 : τ < 1) (he0 : 0 < e)
     (he : 2 * e ≤ τ) (hZ : ‖Z‖ < 1) (hY0 : 0 ≤ Z.im) (hY : 64 * Z.im ≤ τ * (1 - τ ^ 2))
     (hc : -e ≤ Geometry.Hyperbolic.canonForm τ ‖Complex.diskMoebius (τ : ℂ) Z‖) (hs : (Complex.diskMoebius (τ : ℂ) Z).re ≤ 0) :
@@ -174,24 +136,13 @@ theorem xbound_of_mob {τ e : ℝ} {Z : ℂ} (hτ0 : 0 < τ) (hτ1 : τ < 1) (he
           ((1 - τ * Z.re) ^ 2 + τ ^ 2 * Z.im ^ 2) := this
       _ = (1 - τ * e) ^ 2 * ((Z.re - τ) ^ 2 + Z.im ^ 2) := by rw [mul_assoc, hsq]
       _ = (1 - τ * e) ^ 2 * ((Z.re - τ) ^ 2 + Z.im ^ 2) := rfl
-  · have e1 := re_mob_ofReal τ Z
+  · have e1 := Complex.diskMoebius_re_ofReal τ Z
     have := mul_nonpos_of_nonpos_of_nonneg hs hN.le
     linarith
 
-theorem mob_ofReal_neg_conj (t : ℝ) (Z : ℂ) :
-    Complex.diskMoebius (t : ℂ) (-conj Z) = -conj (Complex.diskMoebius (-(t : ℂ)) Z) := by
-  simp only [Complex.diskMoebius, map_neg, Complex.conj_ofReal, map_div₀, sub_neg_eq_add, neg_mul, map_add,
-    map_one, map_mul]
-  rw [← neg_div]
-  congr 1 <;> ring
-
-theorem norm_mob_ofReal_neg_conj (t : ℝ) (Z : ℂ) :
+theorem norm_diskMoebius_ofReal_neg_conj (t : ℝ) (Z : ℂ) :
     ‖Complex.diskMoebius (t : ℂ) (-conj Z)‖ = ‖Complex.diskMoebius (-(t : ℂ)) Z‖ := by
-  rw [mob_ofReal_neg_conj, norm_neg, Complex.norm_conj]
-
-theorem re_mob_ofReal_neg_conj (t : ℝ) (Z : ℂ) :
-    (Complex.diskMoebius (t : ℂ) (-conj Z)).re = -(Complex.diskMoebius (-(t : ℂ)) Z).re := by
-  rw [mob_ofReal_neg_conj, neg_re, Complex.conj_re]
+  rw [Complex.diskMoebius_ofReal_neg_conj, norm_neg, Complex.norm_conj]
 
 theorem small_of_mob {τ u : ℝ} {Z : ℂ} (hτ0 : 0 < τ) (hτ1 : τ < 1) (hu : 0 < u)
     (hμ : 1024 * u ≤ τ * (1 - τ ^ 2)) (hZ : ‖Z‖ < 1) (hY0 : 0 ≤ Z.im)
@@ -207,121 +158,6 @@ theorem small_of_mob {τ u : ℝ} {Z : ℂ} (hτ0 : 0 < τ) (hτ1 : τ < 1) (hu 
     have : Z.im ^ 2 ≤ (16 * u) ^ 2 := pow_le_pow_left₀ hY0 hY 2
     nlinarith only [this, hμ, hu]
   linarith only [hx, hb]
-
-theorem pseudo_triangle {τ : ℝ} {Z : ℂ} (hτ0 : 0 ≤ τ) (hτ1 : τ < 1) (hZ : ‖Z‖ < 1) :
-    ‖Complex.diskMoebius (τ : ℂ) Z‖ * (1 + τ * ‖Z‖) ≤ τ + ‖Z‖ := by
-  have hXr := Complex.abs_re_le_norm Z
-  rw [abs_le] at hXr
-  have hD0 : 0 < 1 - τ * Z.re := by nlinarith [norm_nonneg Z]
-  have hne : 1 - (τ : ℂ) * Z ≠ 0 := by
-    intro h0
-    have := congrArg Complex.re h0
-    simp only [sub_re, one_re, mul_re, ofReal_re, ofReal_im, zero_mul, sub_zero,
-      zero_re] at this
-    linarith only [this, hD0]
-  have hsq := norm_mob_ofReal_sq hne
-  have hr : ‖Z‖ ^ 2 = Z.re ^ 2 + Z.im ^ 2 := by
-    rw [Complex.sq_norm, normSq_apply]; ring
-  have hD : 0 < (1 - τ * Z.re) ^ 2 + τ ^ 2 * Z.im ^ 2 :=
-    add_pos_of_pos_of_nonneg (pow_pos hD0 2) (mul_nonneg (sq_nonneg τ) (sq_nonneg Z.im))
-  have hid : (τ + ‖Z‖) ^ 2 * ((1 - τ * Z.re) ^ 2 + τ ^ 2 * Z.im ^ 2) -
-      ((Z.re - τ) ^ 2 + Z.im ^ 2) * (1 + τ * ‖Z‖) ^ 2 =
-        (1 - τ ^ 2) * (1 - ‖Z‖ ^ 2) * (2 * τ * (‖Z‖ + Z.re)) := by
-    have hzi : Z.im ^ 2 = ‖Z‖ ^ 2 - Z.re ^ 2 := by linarith only [hr]
-    rw [hzi]; ring
-  have hnn : 0 ≤ (1 - τ ^ 2) * (1 - ‖Z‖ ^ 2) * (2 * τ * (‖Z‖ + Z.re)) := by
-    have h1 : 0 ≤ 1 - τ ^ 2 := by nlinarith only [hτ0, hτ1]
-    have h2 : 0 ≤ 1 - ‖Z‖ ^ 2 := by nlinarith only [hZ, norm_nonneg Z]
-    have h3 : 0 ≤ 2 * τ * (‖Z‖ + Z.re) :=
-      mul_nonneg (mul_nonneg (by norm_num) hτ0) (by linarith only [hXr.1])
-    exact mul_nonneg (mul_nonneg h1 h2) h3
-  have e2 : (‖Complex.diskMoebius (τ : ℂ) Z‖ * (1 + τ * ‖Z‖)) ^ 2 *
-      ((1 - τ * Z.re) ^ 2 + τ ^ 2 * Z.im ^ 2) =
-      ((Z.re - τ) ^ 2 + Z.im ^ 2) * (1 + τ * ‖Z‖) ^ 2 := by
-    rw [← hsq]; ring
-  have key : (‖Complex.diskMoebius (τ : ℂ) Z‖ * (1 + τ * ‖Z‖)) ^ 2 ≤ (τ + ‖Z‖) ^ 2 := by
-    have : (‖Complex.diskMoebius (τ : ℂ) Z‖ * (1 + τ * ‖Z‖)) ^ 2 * ((1 - τ * Z.re) ^ 2 + τ ^ 2 * Z.im ^ 2) ≤
-        (τ + ‖Z‖) ^ 2 * ((1 - τ * Z.re) ^ 2 + τ ^ 2 * Z.im ^ 2) := by
-      linarith only [e2, hid, hnn]
-    exact le_of_mul_le_mul_right this hD
-  have h0 : 0 ≤ τ + ‖Z‖ := add_nonneg hτ0 (norm_nonneg Z)
-  exact le_of_pow_le_pow_left₀ two_ne_zero h0 key
-
-theorem norm_mob_I_sq {k : ℝ} {Z : ℂ} (hk : |k| < 1) (hZ : ‖Z‖ < 1) :
-    ‖Complex.diskMoebius ((k : ℂ) * I) Z‖ ^ 2 * ((1 - k * Z.im) ^ 2 + (k * Z.re) ^ 2) =
-      Z.re ^ 2 + (Z.im - k) ^ 2 := by
-  have hk' : ‖(k : ℂ) * I‖ < 1 := by
-    rw [norm_mul, Complex.norm_I, mul_one, Complex.norm_real, Real.norm_eq_abs]; exact hk
-  have hne := one_sub_conj_mul_ne_zero hk' hZ
-  have hN : normSq (1 - conj ((k : ℂ) * I) * Z) ≠ 0 := normSq_eq_zero.not.2 hne
-  have e1 : normSq (1 - conj ((k : ℂ) * I) * Z) = (1 - k * Z.im) ^ 2 + (k * Z.re) ^ 2 := by
-    rw [normSq_apply]
-    simp only [map_mul, Complex.conj_ofReal, Complex.conj_I, sub_re, sub_im, one_re, one_im,
-      mul_re, mul_im, ofReal_re, ofReal_im, neg_re, neg_im, I_re, I_im]
-    ring
-  have e2 : normSq (Z - (k : ℂ) * I) = Z.re ^ 2 + (Z.im - k) ^ 2 := by
-    rw [normSq_apply]
-    simp only [sub_re, sub_im, mul_re, mul_im, ofReal_re, ofReal_im, I_re, I_im]
-    ring
-  rw [Complex.sq_norm, Geometry.Hyperbolic.normSq_diskMoebius_eq, ← e1, div_mul_cancel₀ _ hN, e2]
-
-theorem im_rot_mob_neg (θ τ : ℝ) (Z : ℂ) :
-    (exp (-((θ : ℂ) * I)) * Complex.diskMoebius (-(τ : ℂ)) Z).im * normSq (1 + (τ : ℂ) * Z) =
-      Z.im * (1 - τ ^ 2) * Real.cos θ -
-        (Z.re * (1 + τ ^ 2) + τ * (1 + Z.re ^ 2 + Z.im ^ 2)) * Real.sin θ := by
-  have hrw : (1 : ℂ) + τ * Z = 1 - conj (-(τ : ℂ)) * Z := by
-    rw [map_neg, Complex.conj_ofReal]; ring
-  by_cases h0 : (1 : ℂ) + τ * Z = 0
-  · have hZ : Z = -1 / τ := by
-      have hτ : (τ : ℂ) ≠ 0 := by
-        intro ht; rw [ht] at h0; simp at h0
-      field_simp
-      linear_combination h0
-    have hre : Z.re = -1 / τ := by rw [hZ]; simp
-    have him : Z.im = 0 := by rw [hZ]; simp
-    have hτ : τ ≠ 0 := by
-      intro ht; rw [ht] at h0; simp at h0
-    rw [h0, map_zero, mul_zero, hre, him]
-    field_simp
-    ring
-  · have e := mob_mul_normSq (a := -(τ : ℂ)) (z := Z) (by rw [← hrw]; exact h0)
-    rw [← hrw] at e
-    have : (exp (-((θ : ℂ) * I)) * Complex.diskMoebius (-(τ : ℂ)) Z).im * normSq (1 + (τ : ℂ) * Z) =
-        (exp (-((θ : ℂ) * I)) * (Complex.diskMoebius (-(τ : ℂ)) Z * (normSq (1 + (τ : ℂ) * Z) : ℂ))).im := by
-      rw [← mul_assoc, Complex.im_mul_ofReal]
-    rw [this, e, DifferentialGeometry.Geometry.Hyperbolic.exp_neg_ofReal_mul_I_eq]
-    simp only [mul_im, mul_re, sub_re, sub_im, ofReal_re, ofReal_im, I_re, I_im, map_add,
-      map_one, map_mul, Complex.conj_ofReal, conj_re, conj_im, add_re, add_im, one_re, one_im,
-      sub_neg_eq_add]
-    ring
-
-theorem im_rot_mob (θ τ : ℝ) (Z : ℂ) :
-    (-exp ((θ : ℂ) * I) * Complex.diskMoebius (τ : ℂ) Z).im * normSq (1 - (τ : ℂ) * Z) =
-      (τ * (1 + Z.re ^ 2 + Z.im ^ 2) - Z.re * (1 + τ ^ 2)) * Real.sin θ -
-        Z.im * (1 - τ ^ 2) * Real.cos θ := by
-  have hrw : (1 : ℂ) - τ * Z = 1 - conj (τ : ℂ) * Z := by rw [Complex.conj_ofReal]
-  by_cases h0 : (1 : ℂ) - τ * Z = 0
-  · have hτ : τ ≠ 0 := by
-      intro ht; rw [ht] at h0; simp at h0
-    have hτc : (τ : ℂ) ≠ 0 := by exact_mod_cast hτ
-    have hZ : Z = 1 / τ := by
-      rw [eq_div_iff hτc]
-      linear_combination -h0
-    have hre : Z.re = 1 / τ := by rw [hZ]; simp
-    have him : Z.im = 0 := by rw [hZ]; simp
-    rw [h0, map_zero, mul_zero, hre, him]
-    field_simp
-    ring
-  · have e := mob_mul_normSq (a := (τ : ℂ)) (z := Z) (by rw [← hrw]; exact h0)
-    rw [← hrw] at e
-    have : (-exp ((θ : ℂ) * I) * Complex.diskMoebius (τ : ℂ) Z).im * normSq (1 - (τ : ℂ) * Z) =
-        (-exp ((θ : ℂ) * I) * (Complex.diskMoebius (τ : ℂ) Z * (normSq (1 - (τ : ℂ) * Z) : ℂ))).im := by
-      rw [← mul_assoc, Complex.im_mul_ofReal]
-    rw [this, e, exp_ofReal_mul_I]
-    simp only [mul_im, mul_re, neg_re, neg_im, sub_re, sub_im, ofReal_re, ofReal_im, I_re, I_im,
-      map_sub, map_one, map_mul, Complex.conj_ofReal, conj_re, conj_im, add_re, add_im, one_re,
-      one_im]
-    ring
 
 theorem window_aux {u X Y : ℝ} (hu : 0 < u) (hu1 : 1024 * u ≤ 1) (hX : |X| ≤ 2 * u)
     (hY0 : 0 ≤ Y) (hY : Y ≤ 16 * u) (hlo : 8 * u * (1 - (X ^ 2 + Y ^ 2)) ≤ Y) :
@@ -681,7 +517,7 @@ theorem mob_sideOneTwo_rotTwo {z : ℂ} (hz : ‖z‖ < 1) :
     ring
   have hd : (1 : ℂ) + tauTwo σ * pChart σ z - CompactShape.sphTOneTwo σ * (pChart σ z + tauTwo σ) ≠ 0 := by
     rw [e]; exact mul_ne_zero hab' hc'
-  rw [rotTwo_eq_mob_pChart h hz, mob_mob_neg_ofReal hb hd hc' hab, sideOneTwo_comp h]
+  rw [rotTwo_eq_mob_pChart h hz, Complex.diskMoebius_cocycle_neg_ofReal hb hd hc' hab, sideOneTwo_comp h]
 
 theorem hd_zero_eq_pChart {z : ℂ} (hz : ‖z‖ < 1) :
     hd σ 0 z = ‖Complex.diskMoebius (tauOne σ : ℂ) (pChart σ z)‖ := by
@@ -706,7 +542,7 @@ theorem re_mob_neg_tauTwo_pChart_nonneg {z : ℂ} (hz : z ∈ σ.triangle) :
 theorem im_pChart_nonneg {z : ℂ} (hz : z ∈ σ.triangle) : 0 ≤ (pChart σ z).im := by
   have hz1 := norm_lt_one_of_mem h hz
   have hW := norm_rotTwo_lt_one h hz1
-  have e := im_mob_ofReal (tauTwo σ) (σ.rotTwo z)
+  have e := Complex.diskMoebius_im_ofReal_mul_normSq (tauTwo σ) (σ.rotTwo z)
   have hN : 0 < normSq (1 - (tauTwo σ : ℂ) * σ.rotTwo z) :=
     normSq_pos.2 (Geometry.Hyperbolic.one_sub_ofReal_mul_ne_zero (tauTwo_pos h) tauTwo_lt_one hW)
   have hq : 0 ≤ 1 - tauTwo σ ^ 2 := by nlinarith only [tauTwo_pos h, tauTwo_lt_one (σ := σ)]
@@ -717,7 +553,7 @@ theorem im_pChart_nonneg {z : ℂ} (hz : z ∈ σ.triangle) : 0 ≤ (pChart σ z
 
 theorem lensCoord_eq_pChart {z : ℂ} (hz : ‖z‖ < 1) :
     lensCoord σ z = 2 * (pChart σ z).im / (1 - normSq (pChart σ z)) :=
-  (lensForm_mob (tauTwo_pos h) tauTwo_lt_one (norm_rotTwo_lt_one h hz)).symm
+  (Complex.im_diskMoebius_div_one_sub_normSq (tauTwo_pos h) tauTwo_lt_one (norm_rotTwo_lt_one h hz)).symm
 
 theorem coreUnit_pos : 0 < coreUnit σ := by
   have := layoutScale_pos h
@@ -781,7 +617,7 @@ theorem pChart_small {z : ℂ} (hz : z ∈ σ.triangle) (h0 : -coreUnit σ ≤ c
   have hZ := norm_pChart_lt_one h hz1
   have hu := coreUnit_pos h
   have hY0 := im_pChart_nonneg h hz
-  have hN := normSq_lt_one_of_norm_lt hZ
+  have hN := Geometry.Hyperbolic.normSq_lt_one_of_norm_lt hZ
   have hN0 := normSq_nonneg (pChart σ z)
   rw [lensCoord_eq_pChart h hz1, div_le_iff₀ (by linarith only [hN])] at hl
   have hY : (pChart σ z).im ≤ 16 * coreUnit σ := by
@@ -795,8 +631,8 @@ theorem pChart_small {z : ℂ} (hz : z ∈ σ.triangle) (h0 : -coreUnit σ ≤ c
     have hi : (-conj (pChart σ z)).im = (pChart σ z).im := by simp
     have := small_of_mob (tauTwo_pos h) tauTwo_lt_one hu (coreUnit_le_two h) hZ'
       (by rw [hi]; exact hY0) (by rw [hi]; exact hY)
-      (by rw [norm_mob_ofReal_neg_conj, ← hd_one_eq_pChart h hz1]; exact h1)
-      (by rw [re_mob_ofReal_neg_conj]; linarith [re_mob_neg_tauTwo_pChart_nonneg h hz])
+      (by rw [norm_diskMoebius_ofReal_neg_conj, ← hd_one_eq_pChart h hz1]; exact h1)
+      (by rw [Complex.diskMoebius_re_ofReal_neg_conj]; linarith [re_mob_neg_tauTwo_pChart_nonneg h hz])
     have hr : (-conj (pChart σ z)).re = -(pChart σ z).re := by simp
     linarith only [this, hr]
   · exact small_of_mob (tauOne_pos h) tauOne_lt_one hu (coreUnit_le_one h) hZ hY0 hY
@@ -807,16 +643,16 @@ theorem canon_zero_le_norm_pChart {z : ℂ} (hz : ‖z‖ < 1) : canon σ 0 z �
   rw [canon_zero_eq, hd_zero_eq_pChart h hz]
   exact Geometry.Hyperbolic.canonForm_le_of_triangle (tauOne_pos h).le tauOne_lt_one
     (norm_mob_ofReal_lt_one (tauOne_pos h) tauOne_lt_one hZ)
-    (pseudo_triangle (tauOne_pos h).le tauOne_lt_one hZ)
+    (Complex.norm_diskMoebius_mul_one_add_norm_le (tauOne_pos h).le tauOne_lt_one hZ)
 
 theorem canon_one_le_norm_pChart {z : ℂ} (hz : ‖z‖ < 1) : canon σ 1 z ≤ ‖pChart σ z‖ := by
   have hZ := norm_pChart_lt_one h hz
   have hZ' : ‖-conj (pChart σ z)‖ < 1 := by rwa [norm_neg, Complex.norm_conj]
   have hn : ‖-conj (pChart σ z)‖ = ‖pChart σ z‖ := by rw [norm_neg, Complex.norm_conj]
-  rw [canon_one_eq, hd_one_eq_pChart h hz, ← norm_mob_ofReal_neg_conj, ← hn]
+  rw [canon_one_eq, hd_one_eq_pChart h hz, ← norm_diskMoebius_ofReal_neg_conj, ← hn]
   exact Geometry.Hyperbolic.canonForm_le_of_triangle (tauTwo_pos h).le tauTwo_lt_one
     (norm_mob_ofReal_lt_one (tauTwo_pos h) tauTwo_lt_one hZ')
-    (pseudo_triangle (tauTwo_pos h).le tauTwo_lt_one hZ')
+    (Complex.norm_diskMoebius_mul_one_add_norm_le (tauTwo_pos h).le tauTwo_lt_one hZ')
 
 theorem norm_ge_of_pChart {z : ℂ} (hz : z ∈ σ.triangle) :
     tauThree σ - ‖pChart σ z‖ ≤ ‖z‖ := by
@@ -893,7 +729,7 @@ theorem chart_sq_hypCore {z : ℂ} (hz : ‖z‖ < 1) :
   have hk : |12 * coreUnit σ| < 1 := by
     rw [abs_of_pos (mul_pos (by norm_num) (coreUnit_pos h))]; linarith [coreUnit_small (σ := σ)]
   rw [norm_mob_hypCoreCenter h hz]
-  exact norm_mob_I_sq hk (norm_pChart_lt_one h hz)
+  exact Complex.norm_diskMoebius_I_sq hk (norm_pChart_lt_one h hz)
 
 theorem hypCore_params : 0 < hypCoreMargin σ ∧ hypCoreMargin σ < hypCoreRadius σ ∧
     hypCoreRadius σ + hypCoreMargin σ < 1 := by
@@ -914,7 +750,7 @@ theorem window_mem_core {z : ℂ} (hz : z ∈ σ.triangle) (h0 : -(hypLayout σ)
   rw [hypLayout_β'] at hhi
   rw [hypLayout_β] at hlo
   obtain ⟨hX, hY0, hY⟩ := pChart_small h hz h0 h1 hhi
-  have hN := normSq_lt_one_of_norm_lt hZ
+  have hN := Geometry.Hyperbolic.normSq_lt_one_of_norm_lt hZ
   rw [lensCoord_eq_pChart h hz1, le_div_iff₀ (by linarith only [hN])] at hlo
   have hns : normSq (pChart σ z) = (pChart σ z).re ^ 2 + (pChart σ z).im ^ 2 := by
     rw [normSq_apply]; ring
@@ -984,7 +820,7 @@ theorem wallSide_two_pos_of_chart {z : ℂ} (hz : ‖z‖ < 1) (hY : 0 < (pChart
   have h20 := tauTwo_pos h
   have h21 := tauTwo_lt_one (σ := σ)
   rw [CompactShape.wallSide_two_eq, rotTwo_eq_mob_pChart h hz]
-  have e := im_mob_ofReal (-tauTwo σ) (pChart σ z)
+  have e := Complex.diskMoebius_im_ofReal_mul_normSq (-tauTwo σ) (pChart σ z)
   push_cast at e
   have hne : (1 : ℂ) - -(tauTwo σ : ℂ) * pChart σ z ≠ 0 := by
     have := one_add_conj_mul_ne_zero (tauTwo_norm_lt_one h) hZ
@@ -1036,7 +872,7 @@ theorem wallSide_zero_pos_of_chart {z : ℂ} (hz : ‖z‖ < 1)
     (hY : (pChart σ z).im < 20 * coreUnit σ) : 0 < σ.wallSide 0 z := by
   have hZ := norm_pChart_lt_one h hz
   have e := rotTwo_rot_im_mul_normSq h z
-  have e2 := im_rot_mob_neg σ.θ₂ (tauTwo σ) (pChart σ z)
+  have e2 := Complex.im_exp_mul_diskMoebius_neg σ.θ₂ (tauTwo σ) (pChart σ z)
   rw [← rotTwo_eq_mob_pChart h hz] at e2
   have hk := sin_bound_aux (tauTwo_pos h) tauTwo_lt_one (coreUnit_pos h) hX hY0 hY
     (Geometry.Euclidean.EuclidShape.sin_pos_aux (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ)) (_root_.Real.sin_le_one _)
@@ -1071,7 +907,7 @@ theorem wallSide_one_pos_of_chart {z : ℂ} (hz : ‖z‖ < 1)
     (hY : (pChart σ z).im < 20 * coreUnit σ) : 0 < σ.wallSide 1 z := by
   have hZ := norm_pChart_lt_one h hz
   have e := rotOne_im_mul_normSq h hz
-  have e2 := im_rot_mob σ.θ₁ (tauOne σ) (pChart σ z)
+  have e2 := Complex.im_exp_mul_diskMoebius σ.θ₁ (tauOne σ) (pChart σ z)
   rw [← mob_sideOneTwo_rotTwo h hz, ← rotOne_eq_mob_rotTwo h hz] at e2
   have hk := sin_bound_aux (tauOne_pos h) tauOne_lt_one (coreUnit_pos h) hX hY0 hY
     (Geometry.Euclidean.EuclidShape.sin_pos_aux (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ)) (_root_.Real.sin_le_one _)
@@ -1171,7 +1007,7 @@ theorem core_separation {z : ℂ} (hz : ‖z‖ < 1) (hc : ‖Complex.diskMoebiu
       (by linarith only [h1, hx1]) hX hY
     simp only [hypLayout]
     linarith only [this, tauMin_le_one (σ := σ)]
-  · rw [hd_one_eq_pChart h hz, ← norm_mob_ofReal_neg_conj]
+  · rw [hd_one_eq_pChart h hz, ← norm_diskMoebius_ofReal_neg_conj]
     have := third_lt_norm_mob (Z := -conj (pChart σ z)) (tauTwo_pos h) tauTwo_lt_one hu
       (by linarith only [h2, hx2]) (by simpa using hX) (by simpa using hY)
     simp only [hypLayout]

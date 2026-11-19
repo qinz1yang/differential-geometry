@@ -1,6 +1,9 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypCornerWalls
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
+public import DifferentialGeometry.Analysis.Complex.PolarJacobian
+public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
 public import DifferentialGeometry.Geometry.Hyperbolic.TriangleTrig
 
 @[expose] public section
@@ -45,7 +48,7 @@ theorem modOne_polar {z : ℂ} (hz : z ∈ domOneTwo σ)
   have hn : ‖bridgeTwo σ z - ((3 / 2 : ℝ) : ℂ)‖ = modOne σ z := by
     rw [show ((3 / 2 : ℝ) : ℂ) = 3 / 2 by push_cast; ring]
     exact (norm_bridgeTwo h hz).1
-  exact polar_of_norm_sub_neg' hS hn hpos2
+  exact DifferentialGeometry.Geometry.Euclidean.polar_of_norm_sub_negHalfArg hS hn hpos2
 
 theorem hpos_two_at_one {z : ℂ} (hz : z ∈ domOneTwo σ) :
     0 < modOne σ z - ((bridgeTwo σ z).re - 3 / 2) := by
@@ -100,7 +103,7 @@ theorem det_fderiv_bridgeTwo_pos {z : ℂ} (hz : z ∈ domOneTwo σ)
   have hS : HasDerivAt (fun ϖ => 3 / 2 + compactProfileSlope * Geometry.Hyperbolic.canonForm (tauOne σ) ϖ)
       (compactProfileSlope * ((1 - tauOne σ ^ 2) / (1 - hd σ 0 z * tauOne σ) ^ 2))
       (hd σ 0 z) :=
-    ((hasDerivAt_canonForm' hD).const_mul _).const_add _
+    ((Geometry.Hyperbolic.hasDerivAt_canonForm hD).const_mul _).const_add _
   obtain ⟨D, hD0, hΘγ⟩ := exists_hasDerivAt_angleTwoAtOne h hz (hpos_two_at_one h hz) hψ'
   have hρ : DifferentiableAt ℝ (hd σ 0) z :=
     (contDiffAt_hd h 0 hz1 hne).differentiableAt (by simp)
@@ -155,7 +158,7 @@ theorem det_fderiv_bridgeOne_pos {z : ℂ} (hz : z ∈ domOneThree σ) :
   rw [hev.fderiv_eq]
   have hS : HasDerivAt (fun ϖ => 3 - compactProfileSlope * Geometry.Hyperbolic.canonForm (tauThree σ) ϖ)
       (-(compactProfileSlope * ((1 - tauThree σ ^ 2) / (1 - ‖z‖ * tauThree σ) ^ 2))) ‖z‖ :=
-    ((hasDerivAt_canonForm' hD).const_mul _).const_sub _
+    ((Geometry.Hyperbolic.hasDerivAt_canonForm hD).const_mul _).const_sub _
   obtain ⟨D, hD0, hΘγ⟩ := exists_hasDerivAt_angleOneAtThree h hz (hpos_one_at_three h hz1)
   have hnc : ContDiffAt ℝ ∞ (fun u : ℂ => ‖u‖) z := contDiffAt_norm ℝ hz0
   have hρ : DifferentiableAt ℝ (fun u : ℂ => ‖u‖) z := hnc.differentiableAt (by simp)
@@ -163,10 +166,10 @@ theorem det_fderiv_bridgeOne_pos {z : ℂ} (hz : z ∈ domOneThree σ) :
     (contDiffAt_angleOneAtThree h hz (hpos_one_at_three h hz1)).differentiableAt (by simp)
   have hργ : ∀ᶠ t in 𝓝 (0 : ℝ), ‖hcirc 0 z t‖ = ‖z‖ :=
     Eventually.of_forall fun t => by rw [hcirc_zero_left, Complex.norm_mul_exp_I]
-  have hm0 : Complex.diskMoebius 0 z ≠ 0 := by rwa [mob_zero_left]
+  have hm0 : Complex.diskMoebius 0 z ≠ 0 := by rwa [Complex.diskMoebius_zero]
   have hρN : HasDerivAt (fun t : ℝ => ‖z + t * hrad 0 z‖) ‖z‖ 0 := by
     have := hasDerivAt_norm_mob_hrad h00 hz1 hm0
-    simp only [mob_zero_left] at this
+    simp only [Complex.diskMoebius_zero] at this
     exact this
   have key := Analysis.det_fderiv_polar (c := ((0 : ℝ) : ℂ)) hS hρ hΘd
     (hasDerivAt_hcirc h00 hz1) (hcirc_zero h00 hz1) hργ hΘγ hρN (Geometry.Euclidean.EuclidShape.hasDerivAt_comp_ray hΘd)
@@ -196,7 +199,7 @@ theorem bridgeZero_polar {z : ℂ} (hz : z ∈ domZeroThree σ) :
   have hn : ‖bridgeZero σ z - ((0 : ℝ) : ℂ)‖ = modThree σ z := by
     rw [ofReal_zero, sub_zero]
     exact (norm_bridgeZero h hz).1
-  have e := polar_of_norm_sub_neg' hS hn (by rw [sub_zero]; exact hpos_zero_at_three h hz1)
+  have e := DifferentialGeometry.Geometry.Euclidean.polar_of_norm_sub_negHalfArg hS hn (by rw [sub_zero]; exact hpos_zero_at_three h hz1)
   rw [sub_zero] at e
   exact e
 
@@ -217,7 +220,7 @@ theorem det_fderiv_bridgeZero_pos {z : ℂ} (hz : z ∈ domZeroThree σ) :
   rw [hev.fderiv_eq]
   have hS : HasDerivAt (fun ϖ => 3 - compactProfileSlope * Geometry.Hyperbolic.canonForm (tauThree σ) ϖ)
       (-(compactProfileSlope * ((1 - tauThree σ ^ 2) / (1 - ‖z‖ * tauThree σ) ^ 2))) ‖z‖ :=
-    ((hasDerivAt_canonForm' hD).const_mul _).const_sub _
+    ((Geometry.Hyperbolic.hasDerivAt_canonForm hD).const_mul _).const_sub _
   obtain ⟨D, hD0, hΘγ⟩ := exists_hasDerivAt_angleZeroAtThree h hz (hpos_zero_at_three h hz1)
   have hnc : ContDiffAt ℝ ∞ (fun u : ℂ => ‖u‖) z := contDiffAt_norm ℝ hz0
   have hρ : DifferentiableAt ℝ (fun u : ℂ => ‖u‖) z := hnc.differentiableAt (by simp)
@@ -225,10 +228,10 @@ theorem det_fderiv_bridgeZero_pos {z : ℂ} (hz : z ∈ domZeroThree σ) :
     (contDiffAt_angleZeroAtThree h hz (hpos_zero_at_three h hz1)).differentiableAt (by simp)
   have hργ : ∀ᶠ t in 𝓝 (0 : ℝ), ‖hcirc 0 z t‖ = ‖z‖ :=
     Eventually.of_forall fun t => by rw [hcirc_zero_left, Complex.norm_mul_exp_I]
-  have hm0 : Complex.diskMoebius 0 z ≠ 0 := by rwa [mob_zero_left]
+  have hm0 : Complex.diskMoebius 0 z ≠ 0 := by rwa [Complex.diskMoebius_zero]
   have hρN : HasDerivAt (fun t : ℝ => ‖z + t * hrad 0 z‖) ‖z‖ 0 := by
     have := hasDerivAt_norm_mob_hrad h00 hz1 hm0
-    simp only [mob_zero_left] at this
+    simp only [Complex.diskMoebius_zero] at this
     exact this
   have key := Analysis.det_fderiv_polar (c := ((0 : ℝ) : ℂ)) hS hρ hΘd
     (hasDerivAt_hcirc h00 hz1) (hcirc_zero h00 hz1) hργ hΘγ hρN (Geometry.Euclidean.EuclidShape.hasDerivAt_comp_ray hΘd)

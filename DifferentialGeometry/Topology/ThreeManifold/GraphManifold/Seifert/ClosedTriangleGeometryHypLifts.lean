@@ -7,6 +7,7 @@ public import DifferentialGeometry.Analysis.Calculus.Complex.ProductLift
 public import DifferentialGeometry.Analysis.Complex.Argument
 public import DifferentialGeometry.Analysis.Calculus.Determinant
 public import DifferentialGeometry.Analysis.Complex.Derivative
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
 import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.PoincareDisk
 import DifferentialGeometry.Analysis.Complex.SmoothMul
 import all DifferentialGeometry.Geometry.Thurston.Models.CoordinateHomogeneity
@@ -688,12 +689,15 @@ theorem isLocalDiffeomorphAt_liftM {x : ModelCoordinates}
 theorem hasDerivAt_rotOne {z : ℂ} (hz : ‖z‖ < 1) :
     ∃ d : ℂ, d ≠ 0 ∧ HasDerivAt K.σ.rotOne d z := by
   have hd := HypFold.one_sub_conj_vertexOne_mul_ne_zero K.hσ hz
-  have hm := HypFold.hasDerivAt_mob hd
+  have hm := (by
+    convert Complex.hasDerivAt_diskMoebius hd using 1
+    rw [Complex.normSq_eq_conj_mul_self] : HasDerivAt (Complex.diskMoebius K.σ.vertexOne)
+      ((1 - conj K.σ.vertexOne * K.σ.vertexOne) / (1 - conj K.σ.vertexOne * z) ^ 2) z)
   have e : K.σ.rotOne = fun w => -exp (-((K.σ.θ₃ : ℂ) * I)) * Complex.diskMoebius K.σ.vertexOne w :=
     funext (HypFold.rotOne_eq_mul_mob K.hσ)
   refine ⟨_, ?_, e ▸ hm.const_mul (-exp (-((K.σ.θ₃ : ℂ) * I)))⟩
   have hv : (1 : ℂ) - conj K.σ.vertexOne * K.σ.vertexOne ≠ 0 :=
-    HypFold.one_sub_conj_mul_self_ne_zero (HypFold.normSq_vertexOne_ne_one K.hσ)
+    Complex.one_sub_conj_mul_self_ne_zero (HypFold.normSq_vertexOne_ne_one K.hσ)
   exact mul_ne_zero (neg_ne_zero.2 (Complex.exp_ne_zero _)) (div_ne_zero hv (pow_ne_zero 2 hd))
 
 theorem hasDerivAt_rotTwo {z : ℂ} (hz : ‖z‖ < 1) :
@@ -701,12 +705,15 @@ theorem hasDerivAt_rotTwo {z : ℂ} (hz : ‖z‖ < 1) :
   have hd : 1 - conj K.σ.vertexTwo * z ≠ 0 := by
     rw [(show conj K.σ.vertexTwo = K.σ.vertexTwo from Complex.conj_ofReal _)]
     exact HypFold.one_sub_vertexTwo_mul_ne_zero K.hσ hz
-  have hm := HypFold.hasDerivAt_mob hd
+  have hm := (by
+    convert Complex.hasDerivAt_diskMoebius hd using 1
+    rw [Complex.normSq_eq_conj_mul_self] : HasDerivAt (Complex.diskMoebius K.σ.vertexTwo)
+      ((1 - conj K.σ.vertexTwo * K.σ.vertexTwo) / (1 - conj K.σ.vertexTwo * z) ^ 2) z)
   have e : K.σ.rotTwo = fun w => -exp ((K.σ.θ₂ : ℂ) * I) * Complex.diskMoebius K.σ.vertexTwo w :=
     funext (HypFold.rotTwo_eq_mul_mob K.hσ)
   refine ⟨_, ?_, e ▸ hm.const_mul (-exp ((K.σ.θ₂ : ℂ) * I))⟩
   have hv : (1 : ℂ) - conj K.σ.vertexTwo * K.σ.vertexTwo ≠ 0 :=
-    HypFold.one_sub_conj_mul_self_ne_zero (HypFold.normSq_vertexTwo_ne_one K.hσ)
+    Complex.one_sub_conj_mul_self_ne_zero (HypFold.normSq_vertexTwo_ne_one K.hσ)
   exact mul_ne_zero (neg_ne_zero.2 (Complex.exp_ne_zero _)) (div_ne_zero hv (pow_ne_zero 2 hd))
 
 theorem contDiffOn_rotOne : ContDiffOn ℝ ∞ K.σ.rotOne (Metric.ball 0 1) := by

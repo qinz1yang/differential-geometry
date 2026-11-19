@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypLayout
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
+public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypWalls
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidPieces
 public import DifferentialGeometry.Analysis.Complex.ConformalJacobian
@@ -66,11 +68,6 @@ theorem sub_le_norm_mob {τ : ℝ} {Z : ℂ} (hτ0 : 0 ≤ τ) (hτ1 : τ < 1) (
   have : ‖Complex.diskMoebius (τ : ℂ) Z‖ * (1 - τ * ‖Z‖) ≤ ‖Complex.diskMoebius (τ : ℂ) Z‖ :=
     mul_le_of_le_one_right hm0 (by nlinarith [norm_nonneg Z])
   linarith
-
-theorem le_oplus_left {a b : ℝ} (ha0 : 0 ≤ a) (ha1 : a < 1) (hb0 : 0 ≤ b) :
-    a ≤ Geometry.Hyperbolic.oplus a b := by
-  rw [Geometry.Hyperbolic.oplus, le_div_iff₀ (by positivity)]
-  nlinarith [mul_nonneg hb0 (by nlinarith : (0 : ℝ) ≤ 1 - a ^ 2)]
 
 variable (σ : CompactShape)
 
@@ -168,7 +165,7 @@ theorem hd_zero_eq_mob_rotTwo {z : ℂ} (hz : ‖z‖ < 1) :
 theorem tauMin_le_sideOneTwo : tauMin σ ≤ CompactShape.sphTOneTwo σ := by
   rw [← oplus_tauOne_tauTwo h]
   exact le_trans tauMin_le_one
-    (le_oplus_left (tauOne_pos h).le tauOne_lt_one (tauTwo_pos h).le)
+    (Geometry.Hyperbolic.le_oplus_left (tauOne_pos h).le tauOne_lt_one (tauTwo_pos h).le)
 
 theorem far_of_hd_lt {z : ℂ} (hz : ‖z‖ < 1) :
     CompactShape.sphTOneTwo σ - hd σ 1 z ≤ hd σ 0 z := by
@@ -202,16 +199,16 @@ theorem g_lt_hd_of_outer {z : ℂ} (hz : ‖z‖ < (hypLayout σ).g₃) :
   have hz1 : ‖z‖ < 1 := by linarith [hp.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1]
   have t13a : tauOne σ ≤ CompactShape.sideTanOne σ := by
     rw [← oplus_tauOne_tauThree h]
-    exact le_oplus_left (tauOne_pos h).le tauOne_lt_one hτ3.le
+    exact Geometry.Hyperbolic.le_oplus_left (tauOne_pos h).le tauOne_lt_one hτ3.le
   have t13b : tauThree σ ≤ CompactShape.sideTanOne σ := by
     rw [← oplus_tauOne_tauThree h, oplus_comm]
-    exact le_oplus_left hτ3.le tauThree_lt_one (tauOne_pos h).le
+    exact Geometry.Hyperbolic.le_oplus_left hτ3.le tauThree_lt_one (tauOne_pos h).le
   have t23a : tauTwo σ ≤ CompactShape.sideTanTwo σ := by
     rw [← oplus_tauTwo_tauThree h]
-    exact le_oplus_left (tauTwo_pos h).le tauTwo_lt_one hτ3.le
+    exact Geometry.Hyperbolic.le_oplus_left (tauTwo_pos h).le tauTwo_lt_one hτ3.le
   have t23b : tauThree σ ≤ CompactShape.sideTanTwo σ := by
     rw [← oplus_tauTwo_tauThree h, oplus_comm]
-    exact le_oplus_left hτ3.le tauThree_lt_one (tauTwo_pos h).le
+    exact Geometry.Hyperbolic.le_oplus_left hτ3.le tauThree_lt_one (tauTwo_pos h).le
   have m1 := tauMin_le_one (σ := σ)
   have m2 := tauMin_le_two (σ := σ)
   have e1 : hd σ 0 z = ‖Complex.diskMoebius (CompactShape.sideTanOne σ : ℂ) (exp (-((σ.θ₃ : ℂ) * I)) * z)‖ := by
@@ -551,7 +548,12 @@ theorem hasDerivAt_rotOne_hyp {z : ℂ} (hz : ‖z‖ < 1) :
   have e : σ.rotOne = fun u => -exp (-((σ.θ₃ : ℂ) * I)) * Complex.diskMoebius σ.vertexOne u :=
     funext (rotOne_eq_mul_mob h)
   rw [e]
-  exact (hasDerivAt_mob (one_sub_conj_mul_ne_zero (norm_vertexOne_lt_one h) hz)).const_mul _
+  have hm : HasDerivAt (Complex.diskMoebius σ.vertexOne)
+      ((1 - conj σ.vertexOne * σ.vertexOne) / (1 - conj σ.vertexOne * z) ^ 2) z := by
+    convert Complex.hasDerivAt_diskMoebius
+      (one_sub_conj_mul_ne_zero (norm_vertexOne_lt_one h) hz) using 1
+    rw [Complex.normSq_eq_conj_mul_self]
+  exact hm.const_mul _
 
 theorem hasDerivAt_rotTwo_hyp {z : ℂ} (hz : ‖z‖ < 1) :
     HasDerivAt σ.rotTwo (-exp ((σ.θ₂ : ℂ) * I) * ((1 - conj σ.vertexTwo * σ.vertexTwo) /
@@ -559,7 +561,12 @@ theorem hasDerivAt_rotTwo_hyp {z : ℂ} (hz : ‖z‖ < 1) :
   have e : σ.rotTwo = fun u => -exp ((σ.θ₂ : ℂ) * I) * Complex.diskMoebius σ.vertexTwo u :=
     funext (rotTwo_eq_mul_mob h)
   rw [e]
-  exact (hasDerivAt_mob (one_sub_conj_mul_ne_zero (norm_vertexTwo_lt_one h) hz)).const_mul _
+  have hm : HasDerivAt (Complex.diskMoebius σ.vertexTwo)
+      ((1 - conj σ.vertexTwo * σ.vertexTwo) / (1 - conj σ.vertexTwo * z) ^ 2) z := by
+    convert Complex.hasDerivAt_diskMoebius
+      (one_sub_conj_mul_ne_zero (norm_vertexTwo_lt_one h) hz) using 1
+    rw [Complex.normSq_eq_conj_mul_self]
+  exact hm.const_mul _
 
 theorem good_apexOne {z : ℂ} (hz : ‖z‖ < 1) :
     ContDiffAt ℝ ∞ (fun u => 3 / 2 + σ.rotOne u ^ σ.p₁ / 2) z ∧
@@ -574,7 +581,7 @@ theorem good_apexOne {z : ℂ} (hz : ‖z‖ < 1) :
   have hr := rotOne_ne_zero h hz hv
   have hp : (σ.p₁ : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (by have := σ.two_le_p₁; omega)
   have hD : (1 - conj σ.vertexOne * σ.vertexOne) / (1 - conj σ.vertexOne * z) ^ 2 ≠ 0 :=
-    div_ne_zero (one_sub_conj_mul_self_ne_zero (normSq_vertexOne_ne_one h))
+    div_ne_zero (Complex.one_sub_conj_mul_self_ne_zero (normSq_vertexOne_ne_one h))
       (pow_ne_zero _ (one_sub_conj_mul_ne_zero (norm_vertexOne_lt_one h) hz))
   exact div_ne_zero (mul_ne_zero (mul_ne_zero hp (pow_ne_zero _ hr))
     (mul_ne_zero (neg_ne_zero.2 (Complex.exp_ne_zero _)) hD)) two_ne_zero
@@ -594,7 +601,7 @@ theorem good_apexTwo {z : ℂ} (hz : ‖z‖ < 1) :
     exact hv (rotTwo_injOn h hz (norm_vertexTwo_lt_one h) (by rw [h0, DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.rotTwo_vertexTwo h]))
   have hp : (σ.p₂ : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (by have := σ.two_le_p₂; omega)
   have hD : (1 - conj σ.vertexTwo * σ.vertexTwo) / (1 - conj σ.vertexTwo * z) ^ 2 ≠ 0 :=
-    div_ne_zero (one_sub_conj_mul_self_ne_zero (normSq_vertexTwo_ne_one h))
+    div_ne_zero (Complex.one_sub_conj_mul_self_ne_zero (normSq_vertexTwo_ne_one h))
       (pow_ne_zero _ (one_sub_conj_mul_ne_zero (norm_vertexTwo_lt_one h) hz))
   exact div_ne_zero (mul_ne_zero (mul_ne_zero hp (pow_ne_zero _ hr))
     (mul_ne_zero (neg_ne_zero.2 (Complex.exp_ne_zero _)) hD)) two_ne_zero

@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.Circle
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 public import DifferentialGeometry.Analysis.Calculus.TwoCircleAngle
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
+public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Estimates
 
 @[expose] public section
@@ -33,13 +34,13 @@ include hv hz
 
 theorem hcirc_zero : hcirc v z 0 = z := by
   rw [hcirc, ofReal_zero, zero_mul, Complex.exp_zero, mul_one,
-    mobInv_mob (normSq_lt_one_of_norm_lt hv).ne (one_sub_conj_mul_ne_zero hv hz)]
+    mobInv_mob (Geometry.Hyperbolic.normSq_lt_one_of_norm_lt hv).ne (one_sub_conj_mul_ne_zero hv hz)]
 
 theorem norm_hcirc_lt_one (t : ℝ) : ‖hcirc v z t‖ < 1 :=
   norm_mobInv_lt_one hv (Complex.norm_diskMoebius_mul_exp_lt hv hz t)
 
 theorem mob_hcirc (t : ℝ) : Complex.diskMoebius v (hcirc v z t) = Complex.diskMoebius v z * exp ((t : ℂ) * I) :=
-  mob_mobInv (normSq_lt_one_of_norm_lt hv).ne
+  mob_mobInv (Geometry.Hyperbolic.normSq_lt_one_of_norm_lt hv).ne
     (one_add_conj_mul_ne_zero hv (Complex.norm_diskMoebius_mul_exp_lt hv hz t))
 
 theorem norm_mob_hcirc (t : ℝ) : ‖Complex.diskMoebius v (hcirc v z t)‖ = ‖Complex.diskMoebius v z‖ := by
@@ -48,12 +49,12 @@ theorem norm_mob_hcirc (t : ℝ) : ‖Complex.diskMoebius v (hcirc v z t)‖ = �
 theorem norm_mob_hcirc_other {a : ℂ} (ha : ‖a‖ < 1) (t : ℝ) :
     ‖Complex.diskMoebius a (hcirc v z t)‖ = ‖Complex.diskMoebius (Complex.diskMoebius v a) (Complex.diskMoebius v z * exp ((t : ℂ) * I))‖ := by
   have hc := norm_hcirc_lt_one hv hz t
-  rw [← mob_hcirc hv hz t, Complex.norm_diskMoebius_cocycle (normSq_lt_one_of_norm_lt hv).ne
+  rw [← mob_hcirc hv hz t, Complex.norm_diskMoebius_cocycle (Geometry.Hyperbolic.normSq_lt_one_of_norm_lt hv).ne
     (one_sub_conj_mul_ne_zero hv ha) (one_sub_conj_mul_ne_zero hv hc)
     (one_sub_conj_mul_ne_zero ha hc)]
 
 theorem hasDerivAt_hcirc : HasDerivAt (hcirc v z) (I * hrad v z) 0 := by
-  have hv1 := normSq_lt_one_of_norm_lt hv
+  have hv1 := Geometry.Hyperbolic.normSq_lt_one_of_norm_lt hv
   have hD : 1 - conj v * z ≠ 0 := one_sub_conj_mul_ne_zero hv hz
   have hm := Complex.norm_diskMoebius_lt_one hv hz
   have hE : HasDerivAt (fun t : ℝ => Complex.diskMoebius v z * exp ((t : ℂ) * I)) (Complex.diskMoebius v z * I) 0 := by
@@ -70,7 +71,7 @@ theorem hasDerivAt_hcirc : HasDerivAt (hcirc v z) (I * hrad v z) 0 := by
   have h := hN.div hDd hden
   refine h.congr_deriv ?_
   simp only [ofReal_zero, zero_mul, Complex.exp_zero, mul_one]
-  have e1 := one_add_conj_mul_mob hD
+  have e1 := Complex.one_add_conj_mul_diskMoebius hD
   have hv0 : (1 : ℂ) - (normSq v : ℂ) ≠ 0 := by
     intro h0
     have := congrArg Complex.re h0
@@ -92,7 +93,10 @@ theorem hasDerivAt_mob_hrad :
     simpa using ((Complex.ofRealCLM.hasDerivAt (x := (0 : ℝ))).mul_const (hrad v z)).const_add z
   have hM : HasDerivAt (Complex.diskMoebius v) ((1 - conj v * v) / (1 - conj v * z) ^ 2)
       (z + ((0 : ℝ) : ℂ) * hrad v z) := by
-    simpa using hasDerivAt_mob hD
+    have h := Complex.hasDerivAt_diskMoebius (a := v) (z := z) hD
+    convert h using 1
+    · rw [Complex.normSq_eq_conj_mul_self]
+    · simp
   have h := (hM.hasFDerivAt.restrictScalars ℝ).comp_hasDerivAt 0 hl
   refine h.congr_deriv ?_
   simp only [ContinuousLinearMap.coe_restrictScalars', ContinuousLinearMap.toSpanSingleton_apply,
@@ -101,7 +105,7 @@ theorem hasDerivAt_mob_hrad :
     intro h0
     have := congrArg Complex.re h0
     simp at this
-    linarith [normSq_lt_one_of_norm_lt hv]
+    linarith [Geometry.Hyperbolic.normSq_lt_one_of_norm_lt hv]
   rw [hrad, Complex.normSq_eq_conj_mul_self]
   rw [Complex.normSq_eq_conj_mul_self] at hv0
   field_simp
@@ -112,7 +116,7 @@ theorem hrad_ne_zero (hne : Complex.diskMoebius v z ≠ 0) : hrad v z ≠ 0 := b
     intro h0
     have := congrArg Complex.re h0
     simp at this
-    linarith [normSq_lt_one_of_norm_lt hv]
+    linarith [Geometry.Hyperbolic.normSq_lt_one_of_norm_lt hv]
   rw [hrad]
   exact div_ne_zero (mul_ne_zero hne (pow_ne_zero 2 hD)) hv0
 
@@ -143,7 +147,7 @@ theorem hasDerivAt_norm_mob_hcirc {v z a : ℂ} (hv : ‖v‖ < 1) (hz : ‖z‖
   have hm := Complex.norm_diskMoebius_lt_one hv hz
   have h1 : 1 - conj (Complex.diskMoebius v a) * Complex.diskMoebius v z ≠ 0 := one_sub_conj_mul_ne_zero hq hm
   have hnn : ‖Complex.diskMoebius (Complex.diskMoebius v a) (Complex.diskMoebius v z)‖ = ‖Complex.diskMoebius a z‖ :=
-    Complex.norm_diskMoebius_cocycle (normSq_lt_one_of_norm_lt hv).ne (one_sub_conj_mul_ne_zero hv ha)
+    Complex.norm_diskMoebius_cocycle (Geometry.Hyperbolic.normSq_lt_one_of_norm_lt hv).ne (one_sub_conj_mul_ne_zero hv ha)
       (one_sub_conj_mul_ne_zero hv hz) (one_sub_conj_mul_ne_zero ha hz)
   have hne' : Complex.diskMoebius (Complex.diskMoebius v a) (Complex.diskMoebius v z) ≠ 0 := by
     rw [← norm_ne_zero_iff, hnn]

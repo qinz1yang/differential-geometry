@@ -5,6 +5,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Inv
 public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.Analysis.Calculus.Deriv.Add
 public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.Analysis.Complex.Trigonometric
 
 @[expose] public section
 
@@ -378,6 +379,267 @@ theorem norm_diskMoebius_mul_exp_lt {v z : ℂ} (hv : ‖v‖ < 1) (hz : ‖z‖
     ‖diskMoebius v z * exp ((t : ℂ) * I)‖ < 1 := by
   rw [norm_mul, Complex.norm_exp_ofReal_mul_I, mul_one]
   exact norm_diskMoebius_lt_one hv hz
+
+theorem one_sub_conj_mul_self_ne_zero {a : ℂ} (ha : normSq a ≠ 1) : (1 : ℂ) - conj a * a ≠ 0 := by
+  rw [mul_comm, Complex.mul_conj]
+  intro h
+  apply ha
+  have := congrArg Complex.re h
+  simp at this
+  linarith
+
+theorem diskMoebius_zero (z : ℂ) : diskMoebius 0 z = z := by
+  simp [diskMoebius]
+
+theorem diskMoebius_mul_normSq {a z : ℂ} (h : 1 - conj a * z ≠ 0) :
+    diskMoebius a z * (normSq (1 - conj a * z) : ℂ) = (z - a) * conj (1 - conj a * z) := by
+  rw [diskMoebius, Complex.normSq_eq_conj_mul_self, div_mul_eq_mul_div, mul_div_assoc,
+    mul_div_cancel_right₀ _ h]
+
+theorem diskMoebius_im_mul_normSq (a z : ℂ) :
+    (diskMoebius a z).im * normSq (1 - conj a * z) = ((z - a) * conj (1 - conj a * z)).im := by
+  by_cases h : 1 - conj a * z = 0
+  · simp [h]
+  · rw [← diskMoebius_mul_normSq h, Complex.mul_im, ofReal_re, ofReal_im, mul_zero, zero_add]
+
+theorem diskMoebius_re_mul_normSq (a z : ℂ) :
+    (diskMoebius a z).re * normSq (1 - conj a * z) = ((z - a) * conj (1 - conj a * z)).re := by
+  by_cases h : 1 - conj a * z = 0
+  · simp [h]
+  · rw [← diskMoebius_mul_normSq h, Complex.mul_re, ofReal_re, ofReal_im, mul_zero, sub_zero]
+
+theorem one_add_conj_mul_diskMoebius {a z : ℂ} (h : 1 - conj a * z ≠ 0) :
+    1 + conj a * diskMoebius a z = (1 - normSq a) / (1 - conj a * z) := by
+  rw [diskMoebius, Complex.normSq_eq_conj_mul_self]
+  field_simp
+  ring
+
+theorem diskMoebius_im_ofReal_mul_normSq (t : ℝ) (W : ℂ) :
+    (diskMoebius (t : ℂ) W).im * normSq (1 - (t : ℂ) * W) = (1 - t ^ 2) * W.im := by
+  have e := diskMoebius_im_mul_normSq (t : ℂ) W
+  rw [Complex.conj_ofReal] at e
+  rw [e]
+  simp only [mul_im, mul_re, sub_re, sub_im, ofReal_re, ofReal_im, conj_re, conj_im, one_re,
+    one_im, map_sub, map_one, map_mul, Complex.conj_ofReal]
+  ring
+
+theorem diskMoebius_re_ofReal (t : ℝ) (W : ℂ) :
+    (diskMoebius (t : ℂ) W).re * normSq (1 - (t : ℂ) * W) =
+      (W.re - t) * (1 - t * W.re) - t * W.im ^ 2 := by
+  have e := diskMoebius_re_mul_normSq (t : ℂ) W
+  rw [Complex.conj_ofReal] at e
+  rw [e]
+  simp only [mul_re, mul_im, sub_re, sub_im, ofReal_re, ofReal_im, conj_re, conj_im, one_re,
+    one_im, map_sub, map_one, map_mul, Complex.conj_ofReal]
+  ring
+
+theorem diskMoebius_ofReal_neg_conj (t : ℝ) (Z : ℂ) :
+    diskMoebius (t : ℂ) (-conj Z) = -conj (diskMoebius (-(t : ℂ)) Z) := by
+  simp only [diskMoebius, map_neg, Complex.conj_ofReal, map_div₀, sub_neg_eq_add, neg_mul,
+    map_add, map_one, map_mul]
+  rw [← neg_div]
+  congr 1 <;> ring
+
+theorem diskMoebius_re_ofReal_neg_conj (t : ℝ) (Z : ℂ) :
+    (diskMoebius (t : ℂ) (-conj Z)).re = -(diskMoebius (-(t : ℂ)) Z).re := by
+  rw [diskMoebius_ofReal_neg_conj, neg_re, Complex.conj_re]
+
+theorem im_exp_mul_diskMoebius (θ τ : ℝ) (Z : ℂ) :
+    (-exp ((θ : ℂ) * I) * diskMoebius (τ : ℂ) Z).im * normSq (1 - (τ : ℂ) * Z) =
+      (τ * (1 + Z.re ^ 2 + Z.im ^ 2) - Z.re * (1 + τ ^ 2)) * Real.sin θ -
+        Z.im * (1 - τ ^ 2) * Real.cos θ := by
+  have hrw : (1 : ℂ) - τ * Z = 1 - conj (τ : ℂ) * Z := by rw [Complex.conj_ofReal]
+  by_cases h0 : (1 : ℂ) - τ * Z = 0
+  · have hτ : τ ≠ 0 := by
+      intro ht; rw [ht] at h0; simp at h0
+    have hτc : (τ : ℂ) ≠ 0 := by exact_mod_cast hτ
+    have hZ : Z = 1 / τ := by
+      rw [eq_div_iff hτc]
+      linear_combination -h0
+    have hre : Z.re = 1 / τ := by rw [hZ]; simp
+    have him : Z.im = 0 := by rw [hZ]; simp
+    rw [h0, map_zero, mul_zero, hre, him]
+    field_simp
+    ring
+  · have e := diskMoebius_mul_normSq (a := (τ : ℂ)) (z := Z) (by rw [← hrw]; exact h0)
+    rw [← hrw] at e
+    have : (-exp ((θ : ℂ) * I) * diskMoebius (τ : ℂ) Z).im * normSq (1 - (τ : ℂ) * Z) =
+        (-exp ((θ : ℂ) * I) * (diskMoebius (τ : ℂ) Z * (normSq (1 - (τ : ℂ) * Z) : ℂ))).im := by
+      rw [← mul_assoc, Complex.im_mul_ofReal]
+    rw [this, e, Complex.exp_ofReal_mul_I]
+    simp only [mul_im, mul_re, neg_re, neg_im, sub_re, sub_im, ofReal_re, ofReal_im, I_re, I_im,
+      map_sub, map_one, map_mul, Complex.conj_ofReal, conj_re, conj_im, add_re, add_im, one_re,
+      one_im]
+    ring
+
+theorem im_exp_mul_diskMoebius_neg (θ τ : ℝ) (Z : ℂ) :
+    (exp (-((θ : ℂ) * I)) * diskMoebius (-(τ : ℂ)) Z).im * normSq (1 + (τ : ℂ) * Z) =
+      Z.im * (1 - τ ^ 2) * Real.cos θ -
+        (Z.re * (1 + τ ^ 2) + τ * (1 + Z.re ^ 2 + Z.im ^ 2)) * Real.sin θ := by
+  have hrw : (1 : ℂ) + τ * Z = 1 - conj (-(τ : ℂ)) * Z := by
+    rw [map_neg, Complex.conj_ofReal]; ring
+  by_cases h0 : (1 : ℂ) + τ * Z = 0
+  · have hZ : Z = -1 / τ := by
+      have hτ : (τ : ℂ) ≠ 0 := by
+        intro ht; rw [ht] at h0; simp at h0
+      field_simp
+      linear_combination h0
+    have hre : Z.re = -1 / τ := by rw [hZ]; simp
+    have him : Z.im = 0 := by rw [hZ]; simp
+    have hτ : τ ≠ 0 := by
+      intro ht; rw [ht] at h0; simp at h0
+    rw [h0, map_zero, mul_zero, hre, him]
+    field_simp
+    ring
+  · have e := diskMoebius_mul_normSq (a := -(τ : ℂ)) (z := Z) (by rw [← hrw]; exact h0)
+    rw [← hrw] at e
+    have hexp : exp (-((θ : ℂ) * I)) = (Real.cos θ : ℂ) - (Real.sin θ : ℂ) * I := by
+      rw [show -((θ : ℂ) * I) = ((-θ : ℝ) : ℂ) * I by push_cast; ring,
+        Complex.exp_ofReal_mul_I, Real.cos_neg, Real.sin_neg]
+      push_cast
+      ring
+    have : (exp (-((θ : ℂ) * I)) * diskMoebius (-(τ : ℂ)) Z).im * normSq (1 + (τ : ℂ) * Z) =
+        (exp (-((θ : ℂ) * I)) * (diskMoebius (-(τ : ℂ)) Z * (normSq (1 + (τ : ℂ) * Z) : ℂ))).im := by
+      rw [← mul_assoc, Complex.im_mul_ofReal]
+    rw [this, e, hexp]
+    simp only [mul_im, mul_re, sub_re, sub_im, ofReal_re, ofReal_im, I_re, I_im, map_add,
+      map_one, map_mul, Complex.conj_ofReal, conj_re, conj_im, add_re, add_im, one_re, one_im,
+      sub_neg_eq_add]
+    ring
+
+theorem diskMoebius_cocycle_neg_ofReal {a b : ℝ} {Z : ℂ} (hb : 1 + (b : ℂ) * Z ≠ 0)
+    (hd : (1 + (b : ℂ) * Z) - a * (Z + b) ≠ 0)
+    (hc : 1 - (((a - b) / (1 - a * b) : ℝ) : ℂ) * Z ≠ 0) (hab : 1 - a * b ≠ 0) :
+    diskMoebius (a : ℂ) (diskMoebius (-(b : ℂ)) Z) =
+      diskMoebius (((a - b) / (1 - a * b) : ℝ) : ℂ) Z := by
+  have hm : diskMoebius (-(b : ℂ)) Z = (Z + b) / (1 + b * Z) := by
+    simp only [diskMoebius, map_neg, Complex.conj_ofReal, sub_neg_eq_add, neg_mul]
+  have hW : (Z + b) / (1 + b * Z) * (1 + b * Z) = Z + b := div_mul_cancel₀ _ hb
+  rw [hm, diskMoebius, Complex.conj_ofReal]
+  set W := (Z + b) / (1 + b * Z) with hWdef
+  have h1aW : 1 - (a : ℂ) * W ≠ 0 := by
+    intro h0
+    apply hd
+    linear_combination (1 + (b : ℂ) * Z) * h0 + (a : ℂ) * hW
+  rw [div_eq_div_iff h1aW hd |>.mpr (by linear_combination (1 - (a : ℂ) ^ 2) * hW :
+    (W - a) * ((1 + (b : ℂ) * Z) - a * (Z + b)) = ((Z + b) - a * (1 + b * Z)) * (1 - a * W))]
+  have hab' : (1 : ℂ) - a * b ≠ 0 := by exact_mod_cast hab
+  have hcdef : ((((a - b) / (1 - a * b) : ℝ) : ℂ)) * (1 - a * b) = a - b := by
+    push_cast
+    field_simp
+  rw [diskMoebius, Complex.conj_ofReal, div_eq_div_iff hd hc]
+  linear_combination (1 - Z ^ 2) * hcdef
+
+theorem norm_diskMoebius_I_sq {k : ℝ} {Z : ℂ} (hk : |k| < 1) (hZ : ‖Z‖ < 1) :
+    ‖diskMoebius ((k : ℂ) * I) Z‖ ^ 2 * ((1 - k * Z.im) ^ 2 + (k * Z.re) ^ 2) =
+      Z.re ^ 2 + (Z.im - k) ^ 2 := by
+  have hk' : ‖(k : ℂ) * I‖ < 1 := by
+    rw [norm_mul, Complex.norm_I, mul_one, Complex.norm_real, Real.norm_eq_abs]; exact hk
+  have hne := diskMoebius_denominator_ne_zero hk' hZ.le
+  have hN : normSq (1 - conj ((k : ℂ) * I) * Z) ≠ 0 := normSq_eq_zero.not.2 hne
+  have e1 : normSq (1 - conj ((k : ℂ) * I) * Z) = (1 - k * Z.im) ^ 2 + (k * Z.re) ^ 2 := by
+    rw [normSq_apply]
+    simp only [map_mul, Complex.conj_ofReal, Complex.conj_I, sub_re, sub_im, one_re, one_im,
+      mul_re, mul_im, ofReal_re, ofReal_im, neg_re, neg_im, I_re, I_im]
+    ring
+  have hsq : normSq (diskMoebius ((k : ℂ) * I) Z) * normSq (1 - conj ((k : ℂ) * I) * Z) =
+      normSq (Z - (k : ℂ) * I) := by
+    rw [diskMoebius, map_div₀, div_mul_cancel₀ _ hN]
+  have e2 : normSq (Z - (k : ℂ) * I) = Z.re ^ 2 + (Z.im - k) ^ 2 := by
+    rw [normSq_apply]
+    simp only [sub_re, sub_im, mul_re, mul_im, ofReal_re, ofReal_im, I_re, I_im]
+    ring
+  rw [Complex.sq_norm, ← e1, hsq, e2]
+
+theorem norm_diskMoebius_ofReal_sq {t : ℝ} {W : ℂ} (h : 1 - (t : ℂ) * W ≠ 0) :
+    ‖diskMoebius (t : ℂ) W‖ ^ 2 * ((1 - t * W.re) ^ 2 + t ^ 2 * W.im ^ 2) =
+      (W.re - t) ^ 2 + W.im ^ 2 := by
+  have hN : normSq (1 - (t : ℂ) * W) ≠ 0 := normSq_eq_zero.not.2 h
+  have hsq : normSq (diskMoebius (t : ℂ) W) * normSq (1 - (t : ℂ) * W) =
+      normSq (W - (t : ℂ)) := by
+    rw [diskMoebius, map_div₀, Complex.conj_ofReal, div_mul_cancel₀ _ hN]
+  have eN : normSq (1 - (t : ℂ) * W) = (1 - t * W.re) ^ 2 + t ^ 2 * W.im ^ 2 := by
+    rw [normSq_apply]
+    simp only [sub_re, sub_im, one_re, one_im, mul_re, mul_im, ofReal_re, ofReal_im, zero_mul,
+      sub_zero, zero_sub]
+    ring
+  have eW : normSq (W - (t : ℂ)) = (W.re - t) ^ 2 + W.im ^ 2 := by
+    rw [normSq_apply]
+    simp only [sub_re, sub_im, ofReal_re, ofReal_im, sub_zero]
+    ring
+  rw [Complex.sq_norm, ← eN, hsq, eW]
+
+theorem norm_diskMoebius_mul_one_add_norm_le {τ : ℝ} {Z : ℂ} (hτ0 : 0 ≤ τ) (hτ1 : τ < 1) (hZ : ‖Z‖ < 1) :
+    ‖diskMoebius (τ : ℂ) Z‖ * (1 + τ * ‖Z‖) ≤ τ + ‖Z‖ := by
+  have hXr := Complex.abs_re_le_norm Z
+  rw [abs_le] at hXr
+  have hD0 : 0 < 1 - τ * Z.re := by nlinarith [norm_nonneg Z]
+  have hne : 1 - (τ : ℂ) * Z ≠ 0 := by
+    intro h0
+    have := congrArg Complex.re h0
+    simp only [sub_re, one_re, mul_re, ofReal_re, ofReal_im, zero_mul, sub_zero,
+      zero_re] at this
+    linarith only [this, hD0]
+  have hsq := norm_diskMoebius_ofReal_sq hne
+  have hr : ‖Z‖ ^ 2 = Z.re ^ 2 + Z.im ^ 2 := by
+    rw [Complex.sq_norm, normSq_apply]; ring
+  have hD : 0 < (1 - τ * Z.re) ^ 2 + τ ^ 2 * Z.im ^ 2 :=
+    add_pos_of_pos_of_nonneg (pow_pos hD0 2) (mul_nonneg (sq_nonneg τ) (sq_nonneg Z.im))
+  have hid : (τ + ‖Z‖) ^ 2 * ((1 - τ * Z.re) ^ 2 + τ ^ 2 * Z.im ^ 2) -
+      ((Z.re - τ) ^ 2 + Z.im ^ 2) * (1 + τ * ‖Z‖) ^ 2 =
+        (1 - τ ^ 2) * (1 - ‖Z‖ ^ 2) * (2 * τ * (‖Z‖ + Z.re)) := by
+    have hzi : Z.im ^ 2 = ‖Z‖ ^ 2 - Z.re ^ 2 := by linarith only [hr]
+    rw [hzi]; ring
+  have hnn : 0 ≤ (1 - τ ^ 2) * (1 - ‖Z‖ ^ 2) * (2 * τ * (‖Z‖ + Z.re)) := by
+    have h1 : 0 ≤ 1 - τ ^ 2 := by nlinarith only [hτ0, hτ1]
+    have h2 : 0 ≤ 1 - ‖Z‖ ^ 2 := by nlinarith only [hZ, norm_nonneg Z]
+    have h3 : 0 ≤ 2 * τ * (‖Z‖ + Z.re) :=
+      mul_nonneg (mul_nonneg (by norm_num) hτ0) (by linarith only [hXr.1])
+    exact mul_nonneg (mul_nonneg h1 h2) h3
+  have e2 : (‖diskMoebius (τ : ℂ) Z‖ * (1 + τ * ‖Z‖)) ^ 2 *
+      ((1 - τ * Z.re) ^ 2 + τ ^ 2 * Z.im ^ 2) =
+      ((Z.re - τ) ^ 2 + Z.im ^ 2) * (1 + τ * ‖Z‖) ^ 2 := by
+    rw [← hsq]; ring
+  have key : (‖diskMoebius (τ : ℂ) Z‖ * (1 + τ * ‖Z‖)) ^ 2 ≤ (τ + ‖Z‖) ^ 2 := by
+    have : (‖diskMoebius (τ : ℂ) Z‖ * (1 + τ * ‖Z‖)) ^ 2 *
+        ((1 - τ * Z.re) ^ 2 + τ ^ 2 * Z.im ^ 2) ≤
+        (τ + ‖Z‖) ^ 2 * ((1 - τ * Z.re) ^ 2 + τ ^ 2 * Z.im ^ 2) := by
+      linarith only [e2, hid, hnn]
+    exact le_of_mul_le_mul_right this hD
+  have h0 : 0 ≤ τ + ‖Z‖ := add_nonneg hτ0 (norm_nonneg Z)
+  exact le_of_pow_le_pow_left₀ two_ne_zero h0 key
+
+theorem im_diskMoebius_div_one_sub_normSq {t : ℝ} (ht0 : 0 < t) (ht1 : t < 1) {W : ℂ}
+    (hW : ‖W‖ < 1) :
+    2 * (diskMoebius (t : ℂ) W).im / (1 - normSq (diskMoebius (t : ℂ) W)) =
+      2 * W.im / (1 - normSq W) := by
+  have htabs : ‖(t : ℂ)‖ < 1 := by
+    rw [Complex.norm_real, Real.norm_eq_abs, abs_of_pos ht0]; exact ht1
+  have hne := diskMoebius_denominator_ne_zero htabs hW.le
+  rw [Complex.conj_ofReal] at hne
+  have hN : normSq (1 - (t : ℂ) * W) ≠ 0 := normSq_eq_zero.not.2 hne
+  have him := diskMoebius_im_ofReal_mul_normSq t W
+  have hsq : normSq (diskMoebius (t : ℂ) W) * normSq (1 - (t : ℂ) * W) =
+      normSq (W - (t : ℂ)) := by
+    rw [diskMoebius, map_div₀, Complex.conj_ofReal, div_mul_cancel₀ _ hN]
+  have hnum : 1 - normSq (diskMoebius (t : ℂ) W) =
+      (1 - normSq (t : ℂ)) * (1 - normSq W) / normSq (1 - (t : ℂ) * W) := by
+    rw [eq_div_iff hN, sub_mul, hsq, one_mul]
+    have h := normSq_diskMoebius_identity (t : ℂ) W
+    rw [Complex.conj_ofReal] at h
+    exact h
+  have him' : (diskMoebius (t : ℂ) W).im =
+      (1 - t ^ 2) * W.im / normSq (1 - (t : ℂ) * W) := by
+    rw [eq_div_iff hN]
+    linear_combination him
+  have hW2 : 1 - normSq W ≠ 0 := by
+    have h : normSq W < 1 := by
+      rw [← Complex.sq_norm]
+      nlinarith [norm_nonneg W]
+    linarith
+  have ht2 : 1 - t ^ 2 ≠ 0 := by nlinarith
+  rw [hnum, him', normSq_ofReal]
+  field_simp
 
 end Complex
 

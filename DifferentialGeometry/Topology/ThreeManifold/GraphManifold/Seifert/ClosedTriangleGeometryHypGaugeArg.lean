@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.LoopSpace.RadialLoopExtension
 public import DifferentialGeometry.Analysis.Complex.Basic
 public import DifferentialGeometry.Analysis.Complex.Argument
+public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
 public import DifferentialGeometry.Analysis.Complex.UnitDisc
 public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
 public import DifferentialGeometry.Topology.Order.Interval
@@ -41,7 +42,7 @@ theorem hypGauge_self {c : ℂ} (hc : ‖c‖ < 1) : hypGauge c c = 0 := by
   have h : 1 - conj c * c = ((1 - normSq c : ℝ) : ℂ) := by
     rw [mul_comm, mul_conj]; push_cast; ring
   have hpos : 0 < 1 - normSq c := by
-    have := HypFold.normSq_lt_one_of_norm_lt hc
+    have := Geometry.Hyperbolic.normSq_lt_one_of_norm_lt hc
     linarith
   rw [hypGauge, h, arg_ofReal_of_nonneg hpos.le, mul_zero]
 
