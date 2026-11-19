@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelBaseParameterExistence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelBaseParameters
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NonResurgeryPairFromSeparation
 
 @[expose] public section
@@ -90,7 +90,8 @@ theorem nrPair_request (P : OrientedThreeStage.{u}) (g : P.Metric) (Θ : ℝ) (h
           ((records e₂).static b₂).window z₂ ≠ y₂) := by
   obtain ⟨Csep, hCsep, Pc, Creset, Cbirth, hPc, hCreset, hCbirth, hnr⟩ :=
     RetainedCoreHistory.nonResurgery_pair_of_tube_sep.{u} Θ hΘ hΘ1
-  obtain ⟨Cdist, Γ, Γf, hfine, h1, h2, h3, h4, hmake⟩ := hpbaseTwoLevel_cap.{u} P g
+  obtain ⟨Cdist, Γ, Γf, hfine, h1, h2, h3, h4, hmake⟩ :=
+    hpbaseTwoLevel_eps.{u} P g epsW.{u} epsW_pos.{u}
   refine ⟨Csep, hCsep, Pc, Creset, Cbirth, hPc, hCreset, hCbirth, Cdist, Γ, Γf, hfine, h1, h2, h3,
     h4, fun C => ?_⟩
   have hD : 0 < StandardCap.transitionEnd + 10 := by
@@ -99,7 +100,7 @@ theorem nrPair_request (P : OrientedThreeStage.{u}) (g : P.Metric) (Θ : ℝ) (h
   obtain ⟨R, hDR, m₀, hm₀, ζ₀, δ₀, hζ₀, hζhalf, hδ₀, hcore⟩ :=
     hnr C (StandardCap.transitionEnd + 10) 1 1 hD one_pos one_pos 0
   refine ⟨R, hDR, m₀, hm₀, ζ₀, δ₀, hζ₀, hζhalf, hδ₀, fun εReserve hεReserve hεζ => ?_⟩
-  obtain ⟨pB, prepared, hbase, hdist, hres, hR, hm, hcollar, hstep⟩ :=
+  obtain ⟨pB, prepared, hbase, hdist, hres, ⟨hR, hm⟩, hcollar, hstep⟩ :=
     hmake R m₀ εReserve hεReserve
   have hb := pBase_bounds_of_reserve hbase hres
   refine ⟨pB, prepared, ⟨hbase, hdist, hres, hcollar, hstep⟩, hb, hR, hm, ?_⟩
@@ -242,9 +243,10 @@ theorem ccPrime_premises_request (P : OrientedThreeStage.{u}) (g : P.Metric) (ε
         ∀ j : ℕ, BlockStep pB Γf P g Cdist 1 (capWindowRadius + 1) εReserve j) ∧
       pB.modelAccuracy ≤ ε₀ ∧ capWindowRadius + 1 ≤ pB.modelRadius ∧
       2 ≤ pB.modelOrder ∧ Rn Γf ≤ pB.modelRadius ∧ mn Γf ≤ pB.modelOrder := by
-  obtain ⟨Cdist, Γ, Γf, hfine, h1, h2, h3, h4, hmake⟩ := hpbaseTwoLevel_cap.{u} P g
+  obtain ⟨Cdist, Γ, Γf, hfine, h1, h2, h3, h4, hmake⟩ :=
+    hpbaseTwoLevel_eps.{u} P g epsW.{u} epsW_pos.{u}
   refine ⟨Cdist, Γ, Γf, hfine, h1, h2, h3, h4, fun εReserve hεReserve hε₀ => ?_⟩
-  obtain ⟨pB, prepared, hbase, hdist, hres, hR, hm, hcollar, hstep⟩ :=
+  obtain ⟨pB, prepared, hbase, hdist, hres, ⟨hR, hm⟩, hcollar, hstep⟩ :=
     hmake (Rn Γf) (mn Γf) εReserve hεReserve
   obtain ⟨hacc, hrad, hord⟩ := pBase_bounds_of_reserve hbase hres
   exact ⟨pB, prepared, ⟨hbase, hdist, hres, hcollar, hstep⟩, hacc.trans hε₀, hrad, hord, hR, hm⟩

@@ -28,6 +28,11 @@ universe u
 def capWindowRadius : ℝ :=
   64 * (DifferentialGeometry.RicciFlow.StandardCap.transitionEnd + 1002 + 1000) + 1
 
+theorem capWindowRadius_add_one_pos : 0 < capWindowRadius + 1 := by
+  have hte := StandardCap.transitionEnd_pos
+  unfold capWindowRadius
+  positivity
+
 section LinkedWindow
 
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}

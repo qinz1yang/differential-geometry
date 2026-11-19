@@ -15365,9 +15365,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncationLe
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncationLevelDiam
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TubeConv
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TubeThread
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelBaseParameterExistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelBaseParameters
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelBaseParametersBridge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelConstants
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelLocalCanonicalCutoffSupplyFromWindowEstimates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelOuterGates
