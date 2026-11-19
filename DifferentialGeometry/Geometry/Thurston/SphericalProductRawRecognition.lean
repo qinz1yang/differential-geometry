@@ -6,6 +6,8 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawConnectedSumConnector
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawGraphPresentationLiftAlong
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierDiffeomorphTransport
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SphericalSpaceFormGraphPresentation
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SphereProductGraphPresentation
 import all Mathlib.Algebra.Field.ZMod
 
 @[expose] public section
@@ -34,80 +36,6 @@ theorem nonempty_rawGraphPresentation_of_cyclicCylinderPresentation
     A c hA hc pr
   exact GraphManifold.exists_rawGraphPresentation_of_sphereTwoTimesCircle_diffeomorph
     (NoCuts.carrier Q) e
-
-private theorem rawRecognition_toCircle_two_one : (ZMod.toCircle (1 : ZMod 2) : ℂ) = -1 := by
-  have h := ZMod.toCircle_natCast (N := 2) 1
-  norm_num at h
-  calc
-    _ = Complex.exp (2 * Real.pi * Complex.I / 2) := h
-    _ = Complex.exp (Real.pi * Complex.I) := by congr 1; ring
-    _ = -1 := Complex.exp_pi_mul_I
-private theorem rawRecognition_lensPairRotation_neg (u : Circle) (hu : (u : ℂ) = -1) :
-    lensPairRotation u u = LinearIsometryEquiv.neg ℝ := by
-  ext1 x
-  apply lensCoordinates.injective
-  rw [lensCoordinates_lensPairRotation]
-  simp only [hu, neg_one_mul, LinearIsometryEquiv.coe_neg, map_neg]
-  rw [WithLp.ext_iff]
-  exact Prod.ext rfl rfl
-
-private theorem rawRecognition_lensAction_two_one :
-    lensSpaceFormAction 2 1 (Multiplicative.ofAdd (1 : ZMod 2)) =
-      LinearIsometryEquiv.neg ℝ := by
-  rw [lensSpaceFormAction_apply, Int.cast_one, one_mul, toAdd_ofAdd]
-  exact rawRecognition_lensPairRotation_neg _ rawRecognition_toCircle_two_one
-
-open DifferentialGeometry.Topology (antipodalIsometry)
-
-theorem lensSpaceFormGroup_two_one_eq_antipodal (hpq : IsCoprime (2 : ℤ) 1) :
-    lensSpaceFormGroup 2 1 hpq = SphericalSpaceFormGroup.antipodal := by
-  have h : (lensSpaceFormGroup 2 1 hpq).group =
-      SphericalSpaceFormGroup.antipodal.group := by
-    ext g
-    change (∃ k, lensSpaceFormAction 2 1 k = g) ↔ g = 1 ∨ g = antipodalIsometry
-    constructor
-    · rintro ⟨k, rfl⟩
-      have hk : Multiplicative.toAdd k = 0 ∨ Multiplicative.toAdd k = 1 := by
-        generalize Multiplicative.toAdd k = a
-        fin_cases a
-        · exact Or.inl rfl
-        · exact Or.inr rfl
-      rcases hk with hk | hk
-      · left
-        have hzero : k = 1 := Multiplicative.toAdd.injective hk
-        rw [hzero, map_one]
-      · right
-        have hone : k = Multiplicative.ofAdd (1 : ZMod 2) :=
-          Multiplicative.toAdd.injective hk
-        rw [hone, rawRecognition_lensAction_two_one]
-        rfl
-    · rintro (rfl | rfl)
-      · exact ⟨1, map_one _⟩
-      · exact ⟨Multiplicative.ofAdd (1 : ZMod 2), rawRecognition_lensAction_two_one⟩
-  generalize lensSpaceFormGroup 2 1 hpq = G at h
-  generalize SphericalSpaceFormGroup.antipodal = H at h
-  cases G
-  cases H
-  cases h
-  rfl
-
-theorem nonempty_rawGraphPresentation_antipodal :
-    Nonempty (RawGraphPresentation
-      (NoCuts.carrier SphericalSpaceFormGroup.antipodal.manifold)) := by
-  have h := lensSpaceFormGroup_two_one_eq_antipodal isCoprime_one_right
-  exact h ▸ (⟨lensSpaceRawGraphPresentation 2 1 isCoprime_one_right⟩ :
-    Nonempty (RawGraphPresentation
-      (NoCuts.carrier (lensSpaceFormGroup 2 1 isCoprime_one_right).manifold)))
-
-theorem nonempty_rawGraphPresentation_projectiveThreeSpaceLift :
-    Nonempty (RawGraphPresentation (NoCuts.carrier projectiveThreeSpaceLift.{u})) := by
-  obtain ⟨R⟩ := nonempty_rawGraphPresentation_antipodal
-  exact nonempty_rawGraphPresentation_transport_universe
-    (ClosedOrientedManifold.uliftDiffeomorph.{0, u}
-      SphericalSpaceFormGroup.antipodal.manifold.toClosedOrientedManifold)
-    (ClosedOrientedManifold.uliftDiffeomorph_preservesOrientation.{0, u}
-      SphericalSpaceFormGroup.antipodal.manifold.toClosedOrientedManifold)
-    ⟨R⟩
 
 theorem rawGraphPresentation_of_sphericalProduct
     (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]

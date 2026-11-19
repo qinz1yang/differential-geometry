@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SphericalSpaceFormGraphPresentation
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SphereProductGraphPresentation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawConnectedSumConnector
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereBundle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.ProjectiveLens

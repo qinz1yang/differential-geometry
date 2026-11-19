@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SphericalSpaceFormGraphPresentation
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SphereProductGraphPresentation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeCircleSolidTorus
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1Cycle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormSphereCutProjective
