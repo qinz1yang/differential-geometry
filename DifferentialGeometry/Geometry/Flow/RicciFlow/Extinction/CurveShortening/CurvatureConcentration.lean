@@ -62,7 +62,7 @@ theorem curvatureSq_sub_le_arcLength (c : CurveMap M) (g : ℝ → SmoothRiemann
 theorem exists_arcTotalCurvature_ge_of_curvatureSq_bounds
     (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M)
     {J : Set ℝ} (hc : c.SmoothOn (I := I) J) (hi : c.ImmersedOn (I := I) J)
-    {p q t Λ N ell κ : ℝ} (ht : t ∈ J) (hpq : p ≤ q) (hell : 0 ≤ ell) (hκ : 0 ≤ κ)
+    {p q t Λ N ell κ : ℝ} (ht : t ∈ J) (hpq : p ≤ q) (hell : 0 ≤ ell)
     (hlen : ell ≤ c.arcLength g p q t)
     (hcurv : ∀ z ∈ Icc p q, c.curvatureSq g z t ≤ Λ)
     (hderiv : ∀ z ∈ Icc p q, c.normSq g (c.Ds g (c.curvatureVector g)) z t ≤ N)
@@ -82,7 +82,7 @@ theorem exists_arcTotalCurvature_ge_of_curvatureSq_bounds
   obtain ⟨v, hv, hveq, hbound⟩ :=
     DifferentialGeometry.Analysis.exists_integral_sqrt_mul_ge_of_lipschitz_of_peak
       (f := fun z => c.curvatureSq g z t) (g := fun z => c.speed g z t)
-      hpq (by positivity) hκ hell
+      hpq (by positivity) hell
       (c.curvatureSq_contDiff g J hc hi t ht).continuous.continuousOn
       (c.speed_contDiff g J hc hi t ht).continuous.continuousOn
       (fun z _ => c.speed_nonneg g z t) hlip
@@ -116,7 +116,7 @@ theorem exists_arcTotalCurvature_ge_of_curvatureSq_peak
     field_simp
     norm_num
   obtain ⟨v, hv, heq, htc⟩ := c.exists_arcTotalCurvature_ge_of_curvatureSq_bounds g hc hi ht hpq
-    (by positivity) (by positivity) hlen hcurv hderiv (κ := Real.sqrt Λ / 2) (by
+    (by positivity) hlen hcurv hderiv (κ := Real.sqrt Λ / 2) (by
       rw [hdrop]
       linarith only [hpeak, hΛ])
   exact ⟨v, hv, heq, by rwa [hmass] at htc⟩

@@ -200,10 +200,9 @@ theorem exists_pos_not_nonempty_realizedFiniteHorn
   intro eps heps hepsStar' sigma hsigma Phi hPhi X hH
   obtain ⟨H⟩ := hH
   obtain ⟨B, eta, _, _, hlimits'⟩ := hlimits eps heps hepsStar' sigma hsigma Phi hPhi
-  obtain ⟨endData⟩ := H.end_rays
-  obtain ⟨angles⟩ := H.end_angle endData
+  obtain ⟨angles⟩ := H.end_angle
   have : CompactSpace (UniformSpace.Completion angles.quotient) :=
-    (H.direction_compactness endData angles).2.1
+    (H.direction_compactness angles).2.1
   let ray := H.horn.axial
   obtain ⟨upper, _, hupper⟩ := H.curvatureUpper.upper
   obtain ⟨tau, lambda, htau, hlambda, _, hscale0⟩ :=
@@ -222,7 +221,7 @@ theorem exists_pos_not_nonempty_realizedFiniteHorn
     hscale0.comp hshift.tendsto_atTop
   have hQall : ∀ i, 1 ≤ metricScalarAt H.metric (ray.point (d i)) :=
     fun i => hN0 (N0 + i) (Nat.le_add_right N0 i)
-  obtain ⟨annuli⟩ := H.cone_convergence endData angles ray d hd hzero
+  obtain ⟨annuli⟩ := H.cone_convergence angles ray d hd hzero
   obtain ⟨N, R, j, hR, hj, _, _, hq, hcompact, hdiagonal⟩ :=
     H.exists_original_source_rescaled_diagonal angles ray d hd hzero annuli (fun _ => 0)
   let hQ : ∀ n, 1 ≤ metricScalarAt H.metric (ray.point (d (N + n))) := fun _ => hQall _

@@ -157,15 +157,14 @@ theorem exists_eightRadiusResidualThreshold_of_surgeryParamCompat {P : OrientedT
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {q : CutoffParameters}
     (hq : ∀ t : ℝ, 0 ≤ t → q.delta t = (LongTime.chainDiagonal T.toChain).delta t ∧
       q.neckRadius t = (LongTime.chainDiagonal T.toChain).neckRadius t)
-    (hbad : ¬ SurgeryParamCompat (LongTime.chainDiagonal T.toChain) 2)
-    (Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ) (m₀ : ℝ≥0 → ℕ → ℕ) (a₀ : ℝ) :
+    (hbad : ¬ SurgeryParamCompat (LongTime.chainDiagonal T.toChain) 2) :
     ∃ Θ : ℕ → ℝ,
       ∀ {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0} {T₀ : ℕ → ℝ}, ε = Γ.epsilon →
       C1 = LongTime.firstClosedTermCeiling.{u} LongTime.extendedFirstCeilingTerm.{u} Γ →
       C2 = LongTime.secondClosedTermCeiling.{u} LongTime.extendedSecondCeilingTerm.{u} Γ →
       Ctime = LongTime.extendedTimeCeiling.{u} Γ → Ctime₀ = Γf.Ctime → (∀ n, Θ n ≤ T₀ n) →
       SurgeryParamCompat q 2 →
-      localGapDepthExtensionResidualAtEightRadiusWithSpatialWitnessCeiling F q ε C1 C2 Ctime Ctime₀ T₀ (fun _ => (0 : ℝ)) Cb Rn ζ δ₀ m₀ a₀ :=
+      localGapDepthExtensionResidualAtEightRadiusWithSpatialWitnessCeiling F q ε C1 C2 Ctime T₀ (fun _ => (0 : ℝ)) :=
   ⟨fun _ => 0, fun _ _ _ _ _ _ hpc => absurd
     (paramCompat_of_eqOn hpc fun t ht => ⟨(hq t ht).1.symm, (hq t ht).2.symm⟩) hbad⟩
 

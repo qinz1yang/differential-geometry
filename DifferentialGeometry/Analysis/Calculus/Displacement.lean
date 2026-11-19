@@ -113,7 +113,7 @@ theorem abs_sub_le_mul_integral_of_abs_deriv_le_mul {f v : ℝ → ℝ} {a b C :
   simpa only [Real.norm_eq_abs] using hmain x hx y hy
 
 theorem norm_sub_le_of_norm_deriv_le_sqrt_div {f : ℝ → E} {s u C K : ℝ}
-    (_hsu : s ≤ u) (_hC : 0 ≤ C) (hK : 0 ≤ K)
+    (hK : 0 ≤ K)
     (hf : ContinuousOn f (Icc s u)) (hfd : DifferentiableOn ℝ f (Ioo s u))
     (h : ∀ t ∈ Ioo s u, ‖deriv f t‖ ≤ C * Real.sqrt (K / (t - s))) :
     ∀ t ∈ Icc s u, ‖f t - f s‖ ≤ 2 * C * Real.sqrt (K * (t - s)) := by
@@ -169,7 +169,7 @@ theorem norm_sub_le_of_norm_deriv_le_sqrt_div {f : ℝ → E} {s u C K : ℝ}
     _ ≤ 2 * C * (Real.sqrt K * Real.sqrt (t - s)) := hmain'
 
 theorem exists_integral_sqrt_mul_ge_of_lipschitz_of_peak {f g : ℝ → ℝ} {p q C κ l : ℝ}
-    (hpq : p ≤ q) (hC : 0 ≤ C) (_hκ : 0 ≤ κ) (hl : 0 ≤ l)
+    (hpq : p ≤ q) (hC : 0 ≤ C) (hl : 0 ≤ l)
     (hf : ContinuousOn f (Icc p q)) (hg : ContinuousOn g (Icc p q))
     (hgnn : ∀ x ∈ Icc p q, 0 ≤ g x)
     (hlip : ∀ x ∈ Icc p q, f p - C * ∫ z in p..x, g z ≤ f x)
@@ -221,8 +221,8 @@ theorem exists_integral_sqrt_mul_ge_of_lipschitz_of_peak {f g : ℝ → ℝ} {p 
   exact hmono
 
 theorem exists_integral_sqrt_ge_of_lipschitz_of_peak {f : ℝ → ℝ} {p q C κ l : ℝ}
-    (hpq : p ≤ q) (hC : 0 ≤ C) (hκ : 0 ≤ κ) (hl : 0 ≤ l) (hlq : l ≤ q - p)
-    (hf : ContinuousOn f (Icc p q)) (_hfnn : ∀ x ∈ Icc p q, 0 ≤ f x)
+    (hpq : p ≤ q) (hC : 0 ≤ C) (hl : 0 ≤ l) (hlq : l ≤ q - p)
+    (hf : ContinuousOn f (Icc p q))
     (hlip : ∀ x ∈ Icc p q, f p - C * (x - p) ≤ f x)
     (hpeak : κ ^ 2 + C * l ≤ f p) :
     ∃ v ∈ Icc p q, v - p = l ∧ κ * l ≤ ∫ x in p..v, Real.sqrt (f x) := by
@@ -231,7 +231,7 @@ theorem exists_integral_sqrt_ge_of_lipschitz_of_peak {f : ℝ → ℝ} {p q C κ
     intro x hx
     simpa using hlip x hx
   obtain ⟨v, hv, hveq, hbound⟩ := exists_integral_sqrt_mul_ge_of_lipschitz_of_peak
-    (f := f) (g := fun _ : ℝ => (1 : ℝ)) hpq hC hκ hl hf continuousOn_const
+    (f := f) (g := fun _ : ℝ => (1 : ℝ)) hpq hC hl hf continuousOn_const
     (fun _ _ => zero_le_one) hlip' hlq' hpeak
   refine ⟨v, hv, ?_, ?_⟩
   · simpa using hveq

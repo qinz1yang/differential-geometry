@@ -88,16 +88,14 @@ theorem not_local_gap_residual_with_scalar_control_counterexample {P : OrientedT
 
 theorem hgwResE3_cex_false {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
-    (ε C1 C2 : ℝ) (Ctime Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ) (a₀ : ℝ) :
-    ¬ HgwResE3 F q ε C1 C2 Ctime Ctime₀ T₀ Qt cexCb cexRn
-      cexDelta cexDelta counterexampleModelOrder a₀ :=
+    (ε C1 C2 : ℝ) (Ctime : ℝ≥0) (T₀ Qt : ℕ → ℝ) :
+    ¬ HgwResE3 F q ε C1 C2 Ctime T₀ Qt cexCb cexDelta :=
   fun h => not_hδ₀Cb_cex h.2.1
 
 theorem not_local_gap_residual_with_depth_extension_and_crossing_counterexample {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
-    (ε C1 C2 : ℝ) (Ctime Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ) (a₀ : ℝ) :
-    ¬ canonicalDepthCrossingResidualWithEightfoldCurvatureLowerBound F q ε C1 C2 Ctime Ctime₀ T₀ Qt cexCb cexRn
-      cexDelta cexDelta counterexampleModelOrder a₀ :=
+    (ε C1 C2 : ℝ) (Ctime : ℝ≥0) (T₀ Qt : ℕ → ℝ) :
+    ¬ canonicalDepthCrossingResidualWithEightfoldCurvatureLowerBound F q ε C1 C2 Ctime T₀ Qt cexCb cexDelta :=
   fun h => not_hδ₀Cb_cex h.2.1
 
 theorem hgw5_hresJ_refuted (P : OrientedThreeStage.{u}) (g : P.Metric)
@@ -203,12 +201,6 @@ theorem hgwResE4_tuple_indep {P : OrientedThreeStage.{u}} {g : P.Metric}
     {T₀ Qt : ℕ → ℝ} (Cb Rn ζ δ₀ Cb' Rn' ζ' δ₀' : ℝ≥0 → ℕ → ℝ) (m₀ m₀' : ℝ≥0 → ℕ → ℕ) (a₀ a₀' : ℝ) :
     HgwResE4 F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀ ↔
       HgwResE4 F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb' Rn' ζ' δ₀' m₀' a₀' := Iff.rfl
-
-theorem local_gap_residual_with_selected_cutoffs_parameter_independent {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0}
-    {T₀ Qt : ℕ → ℝ} (Cb Rn ζ δ₀ Cb' Rn' ζ' δ₀' : ℝ≥0 → ℕ → ℝ) (m₀ m₀' : ℝ≥0 → ℕ → ℕ) (a₀ a₀' : ℝ) :
-    localGapResidualAtEightRadiusWithSelectedCutoffs F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀ ↔
-      localGapResidualAtEightRadiusWithSelectedCutoffs F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb' Rn' ζ' δ₀' m₀' a₀' := Iff.rfl
 
 theorem cexTuple_shrink :
     ∃ d : ℝ≥0 → ℕ → ℝ, (∀ (C : ℝ≥0) (n : ℕ), 0 < d C n ∧ d C n ≤ 1 / ((n : ℝ) + 1)) ∧

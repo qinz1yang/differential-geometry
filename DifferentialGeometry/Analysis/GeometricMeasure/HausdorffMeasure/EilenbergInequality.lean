@@ -380,7 +380,7 @@ private theorem eilenberg_covering_majorant
 theorem aemeasurable_normalizedHausdorffMeasureReal_fiber
     {X : Type*} [MetricSpace X] [SigmaCompactSpace X] [MeasurableSpace X] [BorelSpace X]
     (m : ℕ) {k : ℝ} {A : Set X} {f : X → EuclideanSpace ℝ (Fin m)} {K : ℝ≥0}
-    (_hm : 1 ≤ m) (hk : 0 < k)
+    (hk : 0 < k)
     (hA : NullMeasurableSet A
       (normalizedHausdorffMeasureReal ((m : ℝ) + k) (add_nonneg (Nat.cast_nonneg m) hk.le)))
     (hAfin : normalizedHausdorffMeasureReal ((m : ℝ) + k)
@@ -420,7 +420,7 @@ theorem aemeasurable_normalizedHausdorffMeasureReal_fiber
 theorem eilenberg_inequality
     {X : Type*} [MetricSpace X] [SigmaCompactSpace X] [MeasurableSpace X] [BorelSpace X]
     (m : ℕ) {k : ℝ} {A : Set X} {f : X → EuclideanSpace ℝ (Fin m)} {K : ℝ≥0}
-    (_hm : 1 ≤ m) (hk : 0 < k)
+    (hk : 0 < k)
     (hAfin : normalizedHausdorffMeasureReal ((m : ℝ) + k)
       (add_nonneg (Nat.cast_nonneg m) hk.le) A < ⊤)
     (hf : LipschitzOnWith K f A) :

@@ -106,7 +106,7 @@ theorem canonicalLateTimeCore_of_gap_resolvents_extended_ceilings (P : OrientedT
       C1 = firstClosedTermCeiling.{u} extendedFirstCeilingTerm.{u} Γ →
       C2 = secondClosedTermCeiling.{u} extendedSecondCeilingTerm.{u} Γ →
       Ctime = extendedTimeCeiling.{u} Γ → Ctime₀ = Γf.Ctime → (∀ n, Θ n ≤ T₀ n) →
-      localGapDepthExtensionResidualAtEightRadiusWithSpatialWitnessCeiling F q ε C1 C2 Ctime Ctime₀ T₀ (fun _ => (0 : ℝ)) Cb Rn ζ δ₀ m₀ a₀)
+      localGapDepthExtensionResidualAtEightRadiusWithSpatialWitnessCeiling F q ε C1 C2 Ctime T₀ (fun _ => (0 : ℝ)))
     (hresJF :
       ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, FineOf.{u} Γf Γ →
       Γ.epsilon ≤ εStrong.{u} → Γ.epsilon ≤ epsW.{u} →

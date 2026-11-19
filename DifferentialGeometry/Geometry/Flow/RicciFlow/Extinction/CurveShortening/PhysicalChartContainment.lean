@@ -99,7 +99,7 @@ theorem physicalLift_mem_chart_closedBall_and_displacement_le (c : ProductCurve 
       htarget hfd (hv u) hvn hb ((hvint u).trans_lt hsmall)
   refine ⟨hstay, ?_⟩
   exact DifferentialGeometry.Analysis.norm_sub_le_of_norm_deriv_le_sqrt_div
-    (f := e ∘ γ) hsu hC hK
+    (f := e ∘ γ) hK
     (e.continuousOn.comp hγ (fun τ hτ => hVs (hstay hτ)))
     (fun τ hτ => (hfd τ hτ (hVs (hstay (Ioo_subset_Icc_self hτ)))).differentiableWithinAt)
     (fun τ hτ => (hb τ hτ (hstay (Ioo_subset_Icc_self hτ))).trans_eq (by

@@ -26,8 +26,7 @@ open DifferentialGeometry.RicciFlow.LongTime (coarseSpatialWitnessCeiling one_le
 def localGapDepthExtensionResidualAtEightRadiusWithSpatialWitnessCeiling
     {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (ε C1 C2 : ℝ)
-    (Ctime _Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ)
-    (_Cb _Rn _ζ _δ₀ : ℝ≥0 → ℕ → ℝ) (_m₀ : ℝ≥0 → ℕ → ℕ) (_a₀ : ℝ) : Prop :=
+    (Ctime : ℝ≥0) (T₀ Qt : ℕ → ℝ) : Prop :=
   (SurgeryParamCompat q 2) ∧
   (∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
         let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)

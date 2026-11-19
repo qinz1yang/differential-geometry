@@ -168,13 +168,13 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.hornRadialExitPosit
   linarith
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finite_horn_barriers_of_endChartSectionSubendCapture
-    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} (H : Geometry.Neck.FiniteHorn g) (endData : Geometry.Neck.FiniteHorn.EndGeometry H)
+    {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} (H : Geometry.Neck.FiniteHorn g)
     (ray : Geometry.EndRay H.endpoint) (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
       Filter.atTop Filter.atTop)
     (h : EndChartSectionSubendCapture g H ray d) : Nonempty (Geometry.Neck.FiniteHorn.HornBarriers H ray d) :=
-  finite_horn_barriers_of_hornRadialExitPositionAtEndChart H endData ray d hd hzero hlarge
+  finite_horn_barriers_of_hornRadialExitPositionAtEndChart H ray d hd hzero hlarge
     (hornRadialExitPositionAtEndChart_of_endChartSectionSubendCapture H ray d hd h)
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.not_endChartTipSide_le_transverseScale {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W}

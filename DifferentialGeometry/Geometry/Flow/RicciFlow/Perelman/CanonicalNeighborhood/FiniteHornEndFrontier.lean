@@ -130,8 +130,7 @@ theorem escapeFiniteHornRealization_of_finiteHornEndRealization
 
 theorem exists_endAngles_of_hornOnLimit {X : FlowSequence.{u}} {L : CheegerGromovLimit X}
     (K : HornOnLimit X L) : Nonempty (EndAngles K.horn) :=
-  (RealizedFiniteHorn.ofParts L K).end_rays.elim fun e =>
-    (RealizedFiniteHorn.ofParts L K).end_angle e
+  (RealizedFiniteHorn.ofParts L K).end_angle
 
 theorem directionCompactness_of_hornOnLimit {X : FlowSequence.{u}} {L : CheegerGromovLimit X}
     (K : HornOnLimit X L) (angles : EndAngles K.horn) :
@@ -139,17 +138,15 @@ theorem directionCompactness_of_hornOnLimit {X : FlowSequence.{u}} {L : CheegerG
     TotallyBounded (Set.univ : Set angles.quotient) ∧
       CompactSpace (UniformSpace.Completion angles.quotient) ∧
       ∃ a b : Geometry.EndRay K.horn.endpoint, 0 < angles.angle a b :=
-  (RealizedFiniteHorn.ofParts L K).end_rays.elim fun e =>
-    finite_horn_direction_compactness K.horn e angles K.directionNet K.separatedRays
+  finite_horn_direction_compactness K.horn angles K.directionNet K.separatedRays
 
 theorem exists_annularConvergence_of_hornOnLimit {X : FlowSequence.{u}} {L : CheegerGromovLimit X}
     (K : HornOnLimit X L) :
     ∃ angles : EndAngles K.horn,
       Nonempty (AnnularConvergence K.horn angles K.horn.axial K.radii) :=
-  (RealizedFiniteHorn.ofParts L K).end_rays.elim fun e =>
-    ((RealizedFiniteHorn.ofParts L K).end_angle e).elim fun angles =>
-      ⟨angles, (RealizedFiniteHorn.ofParts L K).cone_convergence e angles K.horn.axial K.radii
-        K.radii_mem K.radii_zero⟩
+  (RealizedFiniteHorn.ofParts L K).end_angle.elim fun angles =>
+    ⟨angles, (RealizedFiniteHorn.ofParts L K).cone_convergence angles K.horn.axial K.radii
+      K.radii_mem K.radii_zero⟩
 
 theorem exists_twoScaleComparison_of_hornOnLimit {X : FlowSequence.{u}} {L : CheegerGromovLimit X}
     (K : HornOnLimit X L) :
@@ -165,9 +162,8 @@ theorem exists_hornBarriers_of_hornOnLimit {X : FlowSequence.{u}} {L : CheegerGr
       K.radii i ^ 2) Filter.atTop Filter.atTop)
     (hexit : HornRadialExitPositionAtEndChart L.metric K.horn K.horn.axial K.radii) :
     Nonempty (HornBarriers K.horn K.horn.axial K.radii) :=
-  (RealizedFiniteHorn.ofParts L K).end_rays.elim fun e =>
-    finite_horn_barriers_of_hornRadialExitPositionAtEndChart K.horn e K.horn.axial K.radii
-      K.radii_mem K.radii_zero hlarge hexit
+  finite_horn_barriers_of_hornRadialExitPositionAtEndChart K.horn K.horn.axial K.radii
+    K.radii_mem K.radii_zero hlarge hexit
 
 def _root_.DifferentialGeometry.Geometry.Neck.ScalarBoundedAbove {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

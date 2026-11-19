@@ -107,8 +107,7 @@ theorem canonicalLateTimeCore_of_gap_resolvents_and_extended_ceilings
       C2 = secondClosedTermCeiling.{u} extendedSecondCeilingTerm.{u} Γ →
       Ctime = extendedTimeCeiling.{u} Γ → Ctime₀ = Γf.Ctime → (∀ n, Θ n ≤ T₀ n) →
       SurgeryParamCompat q 2 →
-      driverCoreResidualWithSpatialWitnessCeiling F q ε C1 C2 Ctime Ctime₀ T₀ (fun _ => (0 : ℝ)) Cb Rn ζ δ₀
-        m₀ a₀)
+      driverCoreResidualWithSpatialWitnessCeiling F q ε C1 C2 Ctime T₀ (fun _ => (0 : ℝ)) a₀)
     (hresJF :
       ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, FineOf.{u} Γf Γ →
       Γ.epsilon ≤ εStrong.{u} → Γ.epsilon ≤ epsW.{u} →

@@ -27,15 +27,15 @@ namespace DifferentialGeometry.Analysis.GeometricMeasure.Coarea
 noncomputable def coareaJacobian {E F : Type*}
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
-    (M : Set E) (f : E → F) (x : E) (hxM : x ∈ M) (_hfx : DifferentiableAt ℝ f x) : ℝ :=
+    (M : Set E) (f : E → F) (x : E) (hxM : x ∈ M) : ℝ :=
   let L : tangentSpace M x hxM →L[ℝ] F := (fderiv ℝ f x).comp (tangentSpace M x hxM).subtypeL
   Real.sqrt ((L ∘L ContinuousLinearMap.adjoint L).det)
 
 theorem coareaJacobian_eq_normDet_adjoint {E F : Type*}
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
-    (M : Set E) (f : E → F) (x : E) (hxM : x ∈ M) (hfx : DifferentiableAt ℝ f x) :
-    coareaJacobian M f x hxM hfx =
+    (M : Set E) (f : E → F) (x : E) (hxM : x ∈ M) :
+    coareaJacobian M f x hxM =
       (LinearMap.adjoint
         ((fderiv ℝ f x).comp (tangentSpace M x hxM).subtypeL).toLinearMap).normDet := by
   have hsq :=
@@ -48,10 +48,10 @@ theorem coareaJacobian_eq_zero_iff_not_surjective {E₁ E₂ F : Type*}
     [NormedAddCommGroup E₁] [InnerProductSpace ℝ E₁] [FiniteDimensional ℝ E₁]
     [NormedAddCommGroup E₂] [InnerProductSpace ℝ E₂] [FiniteDimensional ℝ E₂]
     [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
-    {M : Set E₂} {f : E₂ → F} {x : E₂} (hxM : x ∈ M) (hfx : DifferentiableAt ℝ f x)
+    {M : Set E₂} {f : E₂ → F} {x : E₂} (hxM : x ∈ M)
     (A : E₁ →L[ℝ] E₂)
     (hT : tangentSpace M x hxM = LinearMap.range A.toLinearMap) :
-    coareaJacobian M f x hxM hfx = 0 ↔ ¬ Surjective ((fderiv ℝ f x).comp A) := by
+    coareaJacobian M f x hxM = 0 ↔ ¬ Surjective ((fderiv ℝ f x).comp A) := by
   rw [coareaJacobian_eq_normDet_adjoint, LinearMap.normDet_eq_zero_iff_ker_ne_bot,
     ← LinearMap.orthogonal_range, ne_eq, Submodule.orthogonal_eq_bot_iff, LinearMap.range_eq_top]
   refine not_congr ⟨fun hs y ↦ ?_, fun hs y ↦ ?_⟩
@@ -410,14 +410,14 @@ private theorem normDet_adjoint_mul_normDet_chart
 private theorem coareaJacobian_mul_normDet_chart
     {N m k : ℕ} (M : Set (EuclideanSpace ℝ (Fin N)))
     (f : EuclideanSpace ℝ (Fin N) → EuclideanSpace ℝ (Fin m)) (x : EuclideanSpace ℝ (Fin N))
-    (hxM : x ∈ M) (hfx : DifferentiableAt ℝ f x)
+    (hxM : x ∈ M)
     (A : WithLp 2 (EuclideanSpace ℝ (Fin m) × EuclideanSpace ℝ (Fin k)) →L[ℝ]
       EuclideanSpace ℝ (Fin N))
     (B : EuclideanSpace ℝ (Fin k) →L[ℝ] EuclideanSpace ℝ (Fin N))
     (hA : Injective A) (hT : tangentSpace M x hxM = LinearMap.range A.toLinearMap)
     (hD : ∀ p, fderiv ℝ f x (A p) = WithLp.fst p)
     (hB : ∀ b, B b = A (WithLp.toLp 2 (0, b))) :
-    coareaJacobian M f x hxM hfx * A.toLinearMap.normDet = B.toLinearMap.normDet := by
+    coareaJacobian M f x hxM * A.toLinearMap.normDet = B.toLinearMap.normDet := by
   have hAT : ∀ p, A.toLinearMap p ∈ tangentSpace M x hxM := fun p ↦
     hT ▸ LinearMap.mem_range_self A.toLinearMap p
   have hBT : ∀ b, B.toLinearMap b ∈ tangentSpace M x hxM := fun b ↦ by
@@ -452,7 +452,7 @@ private theorem chart_area_pullback
       tangentSpace M (Ψ p) (hΨM p hp) = LinearMap.range (fderiv ℝ Ψ p).toLinearMap)
     (hS : MeasurableSet S) (hSΨ : S ⊆ Ψ '' Ω) :
     ∫⁻ x in S,
-        (if hx : x ∈ M then g x * ENNReal.ofReal (coareaJacobian M f x hx (hfdU x (hMU hx)))
+        (if hx : x ∈ M then g x * ENNReal.ofReal (coareaJacobian M f x hx)
         else 0) ∂μHE[m + k] =
       ∫⁻ p in Ω ∩ Ψ ⁻¹' S,
         ENNReal.ofReal (((fderiv ℝ Ψ p).comp
@@ -492,7 +492,7 @@ private theorem chart_area_pullback
     (s := Ω ∩ Ψ ⁻¹' S) (f := Ψ) hS'meas (fun p hp ↦ hdiff p hp.1)
     (fun p hp ↦ hreg p hp.1) (hΨinj.mono inter_subset_left)
     (fun x ↦ if hx : x ∈ M then
-      g x * ENNReal.ofReal (coareaJacobian M f x hx (hfdU x (hMU hx))) else 0)
+      g x * ENNReal.ofReal (coareaJacobian M f x hx) else 0)
   rw [himS, hfin] at key
   rw [key]
   have hchain : ∀ p ∈ Ω, ∀ v, fderiv ℝ f (Ψ p) (fderiv ℝ Ψ p v) = WithLp.fst v := by
@@ -510,18 +510,18 @@ private theorem chart_area_pullback
   apply setLIntegral_congr_fun hS'meas
   intro p hp
   have hpM : Ψ p ∈ M := hΨM p hp.1
-  have hjac := coareaJacobian_mul_normDet_chart M f (Ψ p) hpM (hfdU (Ψ p) (hMU hpM))
+  have hjac := coareaJacobian_mul_normDet_chart M f (Ψ p) hpM
     (fderiv ℝ Ψ p)
     ((fderiv ℝ Ψ p).comp
       ((WithLp.prodContinuousLinearEquiv 2 ℝ (EuclideanSpace ℝ (Fin m))
         (EuclideanSpace ℝ (Fin k))).symm.toContinuousLinearMap.comp
         (ContinuousLinearMap.inr ℝ (EuclideanSpace ℝ (Fin m)) (EuclideanSpace ℝ (Fin k)))))
     (hreg p hp.1) (hT p hp.1) (hchain p hp.1) (fun _ ↦ rfl)
-  have hnn : 0 ≤ coareaJacobian M f (Ψ p) hpM (hfdU (Ψ p) (hMU hpM)) := Real.sqrt_nonneg _
+  have hnn : 0 ≤ coareaJacobian M f (Ψ p) hpM := Real.sqrt_nonneg _
   dsimp only
   split_ifs
   change ENNReal.ofReal (areaJacobian Ψ p) *
-    (g (Ψ p) * ENNReal.ofReal (coareaJacobian M f (Ψ p) hpM (hfdU (Ψ p) (hMU hpM)))) = _
+    (g (Ψ p) * ENNReal.ofReal (coareaJacobian M f (Ψ p) hpM)) = _
   dsimp only [areaJacobian]
   rw [← hjac, ENNReal.ofReal_mul hnn]
   ring
@@ -995,19 +995,16 @@ theorem critical_fibers_null
     {N m k : ℕ} {M U : Set (EuclideanSpace ℝ (Fin N))}
     {f : EuclideanSpace ℝ (Fin N) → EuclideanSpace ℝ (Fin m)}
     (hM : IsEuclideanSubmanifold (E := EuclideanSpace ℝ (Fin (m + k))) 1 M)
-    (_hk : 0 < k) (hU : IsOpen U) (hMU : M ⊆ U) (hf : ContDiffOn ℝ 1 f U) :
+    (hU : IsOpen U) (hMU : M ⊆ U) (hf : ContDiffOn ℝ 1 f U) :
     ∀ᵐ y ∂(volume : Measure (EuclideanSpace ℝ (Fin m))),
       μHE[k] {x | ∃ hx : x ∈ M, f x = y ∧
-        coareaJacobian M f x hx
-          ((hf.differentiableOn one_ne_zero).differentiableAt (hU.mem_nhds (hMU hx))) = 0} = 0 := by
-  have hfd : ∀ x ∈ U, DifferentiableAt ℝ f x := fun x hx ↦
-    (hf.differentiableOn one_ne_zero).differentiableAt (hU.mem_nhds hx)
+        coareaJacobian M f x hx = 0} = 0 := by
   have hchart : ∀ (V : Set (EuclideanSpace ℝ (Fin (m + k)))) (W : Set (EuclideanSpace ℝ (Fin N)))
       (ψ : EuclideanSpace ℝ (Fin (m + k)) → EuclideanSpace ℝ (Fin N)),
       IsLocalParametrization 1 M V W ψ →
       ∀ᵐ y ∂(volume : Measure (EuclideanSpace ℝ (Fin m))),
         μHE[k] (W ∩ {x | ∃ hx : x ∈ M, f x = y ∧
-          coareaJacobian M f x hx (hfd x (hMU hx)) = 0}) = 0 := by
+          coareaJacobian M f x hx = 0}) = 0 := by
     intro V W ψ hrep
     have hV : IsOpen V := hrep.isOpen_source
     have hψ : ContDiffOn ℝ 1 ψ V := hrep.contDiffOn
@@ -1027,7 +1024,7 @@ theorem critical_fibers_null
       rw [fderiv_comp x ((hf.differentiableOn one_ne_zero).differentiableAt
         (hU.mem_nhds (hψU hx))) ((hψ.differentiableOn one_ne_zero).differentiableAt
           (hV.mem_nhds hx))]
-      exact (coareaJacobian_eq_zero_iff_not_surjective hpM (hfd (ψ x) (hMU hpM))
+      exact (coareaJacobian_eq_zero_iff_not_surjective hpM
         (fderiv ℝ ψ x) (hrep.tangentSpace_eq_range_fderiv le_rfl hx hpM)).1 hpC
     · refine (measure_biUnion_null_iff hTc).2 fun x hx ↦ nonpos_iff_eq_zero.1 ?_
       calc
@@ -1042,7 +1039,7 @@ theorem critical_fibers_null
     fun z hz ↦ mem_nhdsWithin_of_mem_nhds ((hrep z hz).isOpen_target.mem_nhds (hzW z hz))
   have hae : ∀ᵐ y ∂(volume : Measure (EuclideanSpace ℝ (Fin m))), ∀ z ∈ I,
       μHE[k] (W z ∩ {x | ∃ hx : x ∈ M, f x = y ∧
-        coareaJacobian M f x hx (hfd x (hMU hx)) = 0}) = 0 :=
+        coareaJacobian M f x hx = 0}) = 0 :=
     (ae_ball_iff hIc).2 fun z hz ↦ hchart _ _ _ (hrep z (hIM hz))
   filter_upwards [hae] with y hy
   refine measure_mono_null ?_ ((measure_biUnion_null_iff hIc).2 hy)
@@ -1056,8 +1053,7 @@ private theorem exists_straightening_chart
     (hM : IsEuclideanSubmanifold (E := EuclideanSpace ℝ (Fin (m + k))) 1 M)
     (hU : IsOpen U) (hMU : M ⊆ U) (hf : ContDiffOn ℝ 1 f U)
     (hx₀ : x₀ ∈ M)
-    (hJ : coareaJacobian M f x₀ hx₀
-      ((hf.differentiableOn one_ne_zero).differentiableAt (hU.mem_nhds (hMU hx₀))) ≠ 0) :
+    (hJ : coareaJacobian M f x₀ hx₀ ≠ 0) :
     ∃ (Ω : Set (WithLp 2 (EuclideanSpace ℝ (Fin m) × EuclideanSpace ℝ (Fin k))))
       (O : Set (EuclideanSpace ℝ (Fin N)))
       (Ψ : WithLp 2 (EuclideanSpace ℝ (Fin m) × EuclideanSpace ℝ (Fin k)) →
@@ -1081,7 +1077,7 @@ private theorem exists_straightening_chart
   have hsurj : Surjective (fderiv ℝ (f ∘ ψ) a) := by
     rw [hDG]
     by_contra hns
-    exact hJ ((coareaJacobian_eq_zero_iff_not_surjective hx₀ _ (fderiv ℝ ψ a)
+    exact hJ ((coareaJacobian_eq_zero_iff_not_surjective hx₀ (fderiv ℝ ψ a)
       (hψ.tangentSpace_eq_range_fderiv le_rfl haV hx₀)).2 hns)
   obtain ⟨Ω, Λ, hΩ, hΛC, hΛinj, hΛΩ, haΛ, hΛV, hΛder, hGΛ⟩ :=
     straightening_submersion_chart hψ.isOpen_source hGC haV hsurj
@@ -1111,7 +1107,7 @@ private theorem coarea_formula_on_straightening_chart
     (hS : MeasurableSet S) (hSΨ : S ⊆ Ψ '' Ω) (hg : Measurable g) :
     Measurable (fun y ↦ ∫⁻ x in S ∩ f ⁻¹' {y}, g x ∂μHE[k]) ∧
       ∫⁻ x in S,
-          (if hx : x ∈ M then g x * ENNReal.ofReal (coareaJacobian M f x hx (hfdU x (hMU hx)))
+          (if hx : x ∈ M then g x * ENNReal.ofReal (coareaJacobian M f x hx)
           else 0) ∂μHE[m + k] =
         ∫⁻ y, ∫⁻ x in S ∩ f ⁻¹' {y}, g x ∂μHE[k] ∂volume := by
   have hpull := chart_area_pullback hMU hfdU g hΩ hΨ hΨi hΨd hfΨ hΨM hT hS hSΨ
@@ -1124,12 +1120,11 @@ private theorem coarea_formula_of_measurable_aux
     {f : EuclideanSpace ℝ (Fin N) → EuclideanSpace ℝ (Fin m)}
     {g : EuclideanSpace ℝ (Fin N) → ℝ≥0∞}
     (hM : IsEuclideanSubmanifold (E := EuclideanSpace ℝ (Fin (m + k))) 1 M)
-    (hk : 0 < k) (hU : IsOpen U) (hMU : M ⊆ U) (hf : ContDiffOn ℝ 1 f U) (hg : Measurable g) :
+    (hU : IsOpen U) (hMU : M ⊆ U) (hf : ContDiffOn ℝ 1 f U) (hg : Measurable g) :
     AEMeasurable (fun y ↦ ∫⁻ x in M ∩ f ⁻¹' {y}, g x ∂μHE[k]) volume ∧
       ∫⁻ x in M,
           (if hx : x ∈ M then
-            g x * ENNReal.ofReal (coareaJacobian M f x hx
-              ((hf.differentiableOn one_ne_zero).differentiableAt (hU.mem_nhds (hMU hx))))
+            g x * ENNReal.ofReal (coareaJacobian M f x hx)
           else 0) ∂μHE[m + k] =
         ∫⁻ y, ∫⁻ x in M ∩ f ⁻¹' {y}, g x ∂μHE[k] ∂volume := by
   classical
@@ -1148,7 +1143,7 @@ private theorem coarea_formula_of_measurable_aux
     rw [heq]
     exact hX.diff hopen.measurableSet
   let R : Set (EuclideanSpace ℝ (Fin N)) :=
-    {x | ∃ hx : x ∈ M, coareaJacobian M f x hx (hfd x (hMU hx)) ≠ 0}
+    {x | ∃ hx : x ∈ M, coareaJacobian M f x hx ≠ 0}
   choose Ω O Ψ hΩo hOo hxO hΨc hΨi hΨim hΨd hΨf hΨM hΨt using fun x : R ↦
     exists_straightening_chart hM hU hMU hf x.2.1 x.2.2
   obtain ⟨T, hTc, hTU⟩ := TopologicalSpace.isOpen_iUnion_countable (fun x : R ↦ O x) hOo
@@ -1173,7 +1168,7 @@ private theorem coarea_formula_of_measurable_aux
     · simp only [Ω', O', Ψ', hx, Option.elim_some]
       exact ⟨hΩo x, hOo x, hΨc x, hΨi x, hΨim x, hΨd x, hΨf x, hΨM x, hΨt x⟩
   have hcover : ∀ (x : EuclideanSpace ℝ (Fin N)) (hxM : x ∈ M),
-      coareaJacobian M f x hxM (hfd x (hMU hxM)) ≠ 0 → ∃ n, x ∈ O' n := by
+      coareaJacobian M f x hxM ≠ 0 → ∃ n, x ∈ O' n := by
     intro x hxM hxJ
     have hx : x ∈ ⋃ i : R, O i := mem_iUnion.2 ⟨⟨x, hxM, hxJ⟩, hxO _⟩
     rw [← hTU] at hx
@@ -1194,14 +1189,14 @@ private theorem coarea_formula_of_measurable_aux
   have hR'm : MeasurableSet R' := MeasurableSet.iUnion hSm
   have hR'M : R' ⊆ M := iUnion_subset hSM
   have hC : ∀ (x : EuclideanSpace ℝ (Fin N)) (hxM : x ∈ M), x ∉ R' →
-      coareaJacobian M f x hxM (hfd x (hMU hxM)) = 0 := by
+      coareaJacobian M f x hxM = 0 := by
     intro x hxM hxR'
     by_contra hJ
     obtain ⟨n, hn⟩ := hcover x hxM hJ
     exact hxR' (hR'eq ▸ mem_iUnion.2 ⟨n, hn, hxM⟩)
   have hloc : ∀ n, Measurable (fun y ↦ ∫⁻ x in S n ∩ f ⁻¹' {y}, g x ∂μHE[k]) ∧
       ∫⁻ x in S n,
-          (if hx : x ∈ M then g x * ENNReal.ofReal (coareaJacobian M f x hx (hfd x (hMU hx)))
+          (if hx : x ∈ M then g x * ENNReal.ofReal (coareaJacobian M f x hx)
           else 0) ∂μHE[m + k] =
         ∫⁻ y, ∫⁻ x in S n ∩ f ⁻¹' {y}, g x ∂μHE[k] ∂volume := by
     intro n
@@ -1211,11 +1206,11 @@ private theorem coarea_formula_of_measurable_aux
     rw [hΨimn]
     exact hSA n
   have hLHS : ∫⁻ x in M,
-      (if hx : x ∈ M then g x * ENNReal.ofReal (coareaJacobian M f x hx (hfd x (hMU hx)))
+      (if hx : x ∈ M then g x * ENNReal.ofReal (coareaJacobian M f x hx)
       else 0) ∂μHE[m + k] =
       ∫⁻ y, ∑' n, ∫⁻ x in S n ∩ f ⁻¹' {y}, g x ∂μHE[k] ∂volume := by
     have hzero : ∫⁻ x in M \ R',
-        (if hx : x ∈ M then g x * ENNReal.ofReal (coareaJacobian M f x hx (hfd x (hMU hx)))
+        (if hx : x ∈ M then g x * ENNReal.ofReal (coareaJacobian M f x hx)
         else 0) ∂μHE[m + k] = 0 := by
       rw [setLIntegral_congr_fun (hMm.diff hR'm) (g := fun _ ↦ 0)
         (fun x hx ↦ by simp [hx.1, hC x hx.1 hx.2])]
@@ -1231,9 +1226,9 @@ private theorem coarea_formula_of_measurable_aux
       (fun i j hij ↦ (hSd hij).mono inter_subset_left inter_subset_left) _
   have hae : ∀ᵐ y ∂(volume : Measure (EuclideanSpace ℝ (Fin m))),
       ∫⁻ x in M ∩ f ⁻¹' {y}, g x ∂μHE[k] = ∑' n, ∫⁻ x in S n ∩ f ⁻¹' {y}, g x ∂μHE[k] := by
-    filter_upwards [critical_fibers_null hM hk hU hMU hf] with y hy
+    filter_upwards [critical_fibers_null hM hU hMU hf] with y hy
     have hsub : (M \ R') ∩ f ⁻¹' {y} ⊆
-        {x | ∃ hx : x ∈ M, f x = y ∧ coareaJacobian M f x hx (hfd x (hMU hx)) = 0} :=
+        {x | ∃ hx : x ∈ M, f x = y ∧ coareaJacobian M f x hx = 0} :=
       fun x hx ↦ ⟨hx.1.1, hx.2, hC x hx.1.1 hx.1.2⟩
     have hnull : μHE[k] ((M \ R') ∩ f ⁻¹' {y}) = 0 := measure_mono_null hsub hy
     have hsplit : M ∩ f ⁻¹' {y} = (R' ∩ f ⁻¹' {y}) ∪ ((M \ R') ∩ f ⁻¹' {y}) := by
@@ -1251,9 +1246,9 @@ theorem aemeasurable_lintegral_fiber_of_measurable
     {f : EuclideanSpace ℝ (Fin N) → EuclideanSpace ℝ (Fin m)}
     {g : EuclideanSpace ℝ (Fin N) → ℝ≥0∞}
     (hM : IsEuclideanSubmanifold (E := EuclideanSpace ℝ (Fin (m + k))) 1 M)
-    (hk : 0 < k) (hU : IsOpen U) (hMU : M ⊆ U) (hf : ContDiffOn ℝ 1 f U) (hg : Measurable g) :
+    (hU : IsOpen U) (hMU : M ⊆ U) (hf : ContDiffOn ℝ 1 f U) (hg : Measurable g) :
     AEMeasurable (fun y ↦ ∫⁻ x in M ∩ f ⁻¹' {y}, g x ∂μHE[k]) volume :=
-  (coarea_formula_of_measurable_aux hM hk hU hMU hf hg).1
+  (coarea_formula_of_measurable_aux hM hU hMU hf hg).1
 
 open Classical in
 theorem coarea_formula_of_measurable
@@ -1261,14 +1256,13 @@ theorem coarea_formula_of_measurable
     {f : EuclideanSpace ℝ (Fin N) → EuclideanSpace ℝ (Fin m)}
     {g : EuclideanSpace ℝ (Fin N) → ℝ≥0∞}
     (hM : IsEuclideanSubmanifold (E := EuclideanSpace ℝ (Fin (m + k))) 1 M)
-    (hk : 0 < k) (hU : IsOpen U) (hMU : M ⊆ U) (hf : ContDiffOn ℝ 1 f U) (hg : Measurable g) :
+    (hU : IsOpen U) (hMU : M ⊆ U) (hf : ContDiffOn ℝ 1 f U) (hg : Measurable g) :
     ∫⁻ x in M,
         (if hx : x ∈ M then
-          g x * ENNReal.ofReal (coareaJacobian M f x hx
-            ((hf.differentiableOn one_ne_zero).differentiableAt (hU.mem_nhds (hMU hx))))
+          g x * ENNReal.ofReal (coareaJacobian M f x hx)
         else 0) ∂μHE[m + k] =
       ∫⁻ y, ∫⁻ x in M ∩ f ⁻¹' {y}, g x ∂μHE[k] ∂volume :=
-  (coarea_formula_of_measurable_aux hM hk hU hMU hf hg).2
+  (coarea_formula_of_measurable_aux hM hU hMU hf hg).2
 
 open Classical in
 private theorem coarea_formula_aux
@@ -1276,23 +1270,21 @@ private theorem coarea_formula_aux
     {f : EuclideanSpace ℝ (Fin N) → EuclideanSpace ℝ (Fin m)}
     {g : EuclideanSpace ℝ (Fin N) → ℝ≥0∞}
     (hM : IsEuclideanSubmanifold (E := EuclideanSpace ℝ (Fin (m + k))) 1 M)
-    (hk : 0 < k) (hU : IsOpen U) (hMU : M ⊆ U) (hf : ContDiffOn ℝ 1 f U)
+    (hU : IsOpen U) (hMU : M ⊆ U) (hf : ContDiffOn ℝ 1 f U)
     (hg : AEMeasurable g (μHE[m + k].restrict M)) :
     AEMeasurable (fun y ↦ ∫⁻ x in M ∩ f ⁻¹' {y}, g x ∂μHE[k]) volume ∧
       ∫⁻ x in M,
           (if hx : x ∈ M then
-            g x * ENNReal.ofReal (coareaJacobian M f x hx
-              ((hf.differentiableOn one_ne_zero).differentiableAt (hU.mem_nhds (hMU hx))))
+            g x * ENNReal.ofReal (coareaJacobian M f x hx)
           else 0) ∂μHE[m + k] =
         ∫⁻ y, ∫⁻ x in M ∩ f ⁻¹' {y}, g x ∂μHE[k] ∂volume := by
   obtain ⟨g₀, hg₀, hgg₀⟩ := hg
   obtain ⟨Z, hgZ, hZ, hZnull⟩ := exists_measurable_superset_of_null (ae_iff.1 hgg₀)
   obtain ⟨hZae, hZform⟩ :=
-    coarea_formula_of_measurable_aux hM hk hU hMU hf (measurable_one.indicator hZ)
+    coarea_formula_of_measurable_aux hM hU hMU hf (measurable_one.indicator hZ)
   have hZlhs : ∫⁻ x in M,
       (if hx : x ∈ M then
-        Z.indicator 1 x * ENNReal.ofReal (coareaJacobian M f x hx
-          ((hf.differentiableOn one_ne_zero).differentiableAt (hU.mem_nhds (hMU hx))))
+        Z.indicator 1 x * ENNReal.ofReal (coareaJacobian M f x hx)
       else 0) ∂μHE[m + k] = 0 := by
     refine (lintegral_congr_ae ?_).trans lintegral_zero
     filter_upwards [measure_eq_zero_iff_ae_notMem.1 hZnull] with x hx
@@ -1305,18 +1297,16 @@ private theorem coarea_formula_aux
       rw [← lintegral_indicator_one hZ]
       exact hy
     exact lintegral_congr_ae (ae_iff.2 (measure_mono_null (fun x hx ↦ hgZ (Ne.symm hx)) hyZ))
-  obtain ⟨hmeas₀, hform₀⟩ := coarea_formula_of_measurable_aux hM hk hU hMU hf hg₀
+  obtain ⟨hmeas₀, hform₀⟩ := coarea_formula_of_measurable_aux hM hU hMU hf hg₀
   refine ⟨hmeas₀.congr hfib, ?_⟩
   calc
     ∫⁻ x in M,
         (if hx : x ∈ M then
-          g x * ENNReal.ofReal (coareaJacobian M f x hx
-            ((hf.differentiableOn one_ne_zero).differentiableAt (hU.mem_nhds (hMU hx))))
+          g x * ENNReal.ofReal (coareaJacobian M f x hx)
         else 0) ∂μHE[m + k]
         = ∫⁻ x in M,
             (if hx : x ∈ M then
-              g₀ x * ENNReal.ofReal (coareaJacobian M f x hx
-                ((hf.differentiableOn one_ne_zero).differentiableAt (hU.mem_nhds (hMU hx))))
+              g₀ x * ENNReal.ofReal (coareaJacobian M f x hx)
             else 0) ∂μHE[m + k] :=
           lintegral_congr_ae (hgg₀.mono fun x hx ↦ by simp only [hx])
     _ = ∫⁻ y, ∫⁻ x in M ∩ f ⁻¹' {y}, g₀ x ∂μHE[k] ∂volume := hform₀
@@ -1327,10 +1317,10 @@ theorem aemeasurable_lintegral_fiber
     {f : EuclideanSpace ℝ (Fin N) → EuclideanSpace ℝ (Fin m)}
     {g : EuclideanSpace ℝ (Fin N) → ℝ≥0∞}
     (hM : IsEuclideanSubmanifold (E := EuclideanSpace ℝ (Fin (m + k))) 1 M)
-    (hk : 0 < k) (hU : IsOpen U) (hMU : M ⊆ U) (hf : ContDiffOn ℝ 1 f U)
+    (hU : IsOpen U) (hMU : M ⊆ U) (hf : ContDiffOn ℝ 1 f U)
     (hg : AEMeasurable g (μHE[m + k].restrict M)) :
     AEMeasurable (fun y ↦ ∫⁻ x in M ∩ f ⁻¹' {y}, g x ∂μHE[k]) volume :=
-  (coarea_formula_aux hM hk hU hMU hf hg).1
+  (coarea_formula_aux hM hU hMU hf hg).1
 
 open Classical in
 theorem coarea_formula
@@ -1338,14 +1328,13 @@ theorem coarea_formula
     {f : EuclideanSpace ℝ (Fin N) → EuclideanSpace ℝ (Fin m)}
     {g : EuclideanSpace ℝ (Fin N) → ℝ≥0∞}
     (hM : IsEuclideanSubmanifold (E := EuclideanSpace ℝ (Fin (m + k))) 1 M)
-    (hk : 0 < k) (hU : IsOpen U) (hMU : M ⊆ U) (hf : ContDiffOn ℝ 1 f U)
+    (hU : IsOpen U) (hMU : M ⊆ U) (hf : ContDiffOn ℝ 1 f U)
     (hg : AEMeasurable g (μHE[m + k].restrict M)) :
     ∫⁻ x in M,
         (if hx : x ∈ M then
-          g x * ENNReal.ofReal (coareaJacobian M f x hx
-            ((hf.differentiableOn one_ne_zero).differentiableAt (hU.mem_nhds (hMU hx))))
+          g x * ENNReal.ofReal (coareaJacobian M f x hx)
         else 0) ∂μHE[m + k] =
       ∫⁻ y, ∫⁻ x in M ∩ f ⁻¹' {y}, g x ∂μHE[k] ∂volume :=
-  (coarea_formula_aux hM hk hU hMU hf hg).2
+  (coarea_formula_aux hM hU hMU hf hg).2
 
 end DifferentialGeometry.Analysis.GeometricMeasure.Coarea

@@ -27,8 +27,7 @@ open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta coarseSpatialW
 def driverResidualWithSlabDerivativeBound
     {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (ε C1 C2 : ℝ)
-    (Ctime _Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ)
-    (_Cb _Rn _ζ _δ₀ : ℝ≥0 → ℕ → ℝ) (_m₀ : ℝ≥0 → ℕ → ℕ) (_a₀ : ℝ) : Prop :=
+    (Ctime : ℝ≥0) (T₀ Qt : ℕ → ℝ) : Prop :=
   (SurgeryParamCompat q 2) ∧
   ∀ records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q,
     (∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : CutoffParameters,
@@ -44,7 +43,7 @@ def driverResidualWithSlabDerivativeBound
 
 theorem driver_and_depth_residual_of_driver_residual_with_slab_derivative_bound {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ}
-    {Ctime Ctime₀ : ℝ≥0} {T₀ Qt : ℕ → ℝ} {Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ} {m₀ : ℝ≥0 → ℕ → ℕ} {a₀ : ℝ}
+    {Ctime : ℝ≥0} {T₀ Qt : ℕ → ℝ}
     (hε : 0 < ε) (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) (hεN : ε ≤ crossingNeckAccuracy.{u})
     (hεle : ε ≤ coneAccuracy) (hC2 : 0 ≤ C2)
     (hanti : AntitoneOn q.neckRadius (Ici 0))
@@ -61,8 +60,8 @@ theorem driver_and_depth_residual_of_driver_residual_with_slab_derivative_bound 
             GeometricCutoffRecord (F.tower.history n).toHistory i p,
           (∀ i hi b, ((records' i hi).static b).hasCanonicalWindow) ∧
           ∀ i hi b, ((records' i hi).static b).neck.scale = ((records n i).static b).neck.scale)
-    (h : driverResidualWithSlabDerivativeBound F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀) :
-    localGapResidualAtEightRadiusWithSelectedCutoffs F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀ := by
+    (h : driverResidualWithSlabDerivativeBound F q ε C1 C2 Ctime T₀ Qt) :
+    localGapResidualAtEightRadiusWithSelectedCutoffs F q ε C1 C2 Ctime T₀ Qt := by
   have hCg8 : (4 : ℝ) ≤ 8 := by norm_num
   have hres := h.2 records hfine
   have hDrvJ := hDrvJ_of_drvRes_Cg (Cg := 8) hCg8 hε hεX hεN hεle hC2 hanti hder
@@ -74,8 +73,7 @@ theorem driver_and_depth_residual_of_driver_residual_with_slab_derivative_bound 
 def driverResidualWithSpatialWitnessCeilingAndSlabDerivativeBound
     {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (ε C1 C2 : ℝ)
-    (Ctime _Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ)
-    (_Cb _Rn _ζ _δ₀ : ℝ≥0 → ℕ → ℝ) (_m₀ : ℝ≥0 → ℕ → ℕ) (_a₀ : ℝ) : Prop :=
+    (Ctime : ℝ≥0) (T₀ Qt : ℕ → ℝ) : Prop :=
   (SurgeryParamCompat q 2) ∧
   ∀ records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q,
     (∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : CutoffParameters,
@@ -91,7 +89,7 @@ def driverResidualWithSpatialWitnessCeilingAndSlabDerivativeBound
 
 theorem driver_and_depth_residual_with_spatial_witness_ceiling_of_driver_residual_with_slab_derivative_bound {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ}
-    {Ctime Ctime₀ : ℝ≥0} {T₀ Qt : ℕ → ℝ} {Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ} {m₀ : ℝ≥0 → ℕ → ℕ} {a₀ : ℝ}
+    {Ctime : ℝ≥0} {T₀ Qt : ℕ → ℝ}
     (hε : 0 < ε) (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) (hεN : ε ≤ crossingNeckAccuracy.{u})
     (hεle : ε ≤ coneAccuracy) (hC2 : 0 ≤ C2)
     (hanti : AntitoneOn q.neckRadius (Ici 0))
@@ -108,8 +106,8 @@ theorem driver_and_depth_residual_with_spatial_witness_ceiling_of_driver_residua
             GeometricCutoffRecord (F.tower.history n).toHistory i p,
           (∀ i hi b, ((records' i hi).static b).hasCanonicalWindow) ∧
           ∀ i hi b, ((records' i hi).static b).neck.scale = ((records n i).static b).neck.scale)
-    (h : driverResidualWithSpatialWitnessCeilingAndSlabDerivativeBound F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀) :
-    localGapDepthExtensionResidualAtEightRadiusWithSpatialWitnessCeiling F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀ := by
+    (h : driverResidualWithSpatialWitnessCeilingAndSlabDerivativeBound F q ε C1 C2 Ctime T₀ Qt) :
+    localGapDepthExtensionResidualAtEightRadiusWithSpatialWitnessCeiling F q ε C1 C2 Ctime T₀ Qt := by
   have hCg8 : (4 : ℝ) ≤ 8 := by norm_num
   have hres := h.2 records hfine
   have hDrvJ := hDrvJ_of_drvRes_Cg (Cg := 8) hCg8 hε hεX hεN hεle hC2 hanti hder

@@ -18,13 +18,13 @@ namespace DifferentialGeometry.Analysis.GeometricMeasure.Coarea
 theorem coareaJacobian_eq_zero_iff_finrank_range_lt {E F : Type*}
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
-    (M : Set E) (f : E → F) (x : E) (hxM : x ∈ M) (hfx : DifferentiableAt ℝ f x) :
-    coareaJacobian M f x hxM hfx = 0 ↔
+    (M : Set E) (f : E → F) (x : E) (hxM : x ∈ M) :
+    coareaJacobian M f x hxM = 0 ↔
       Module.finrank ℝ (LinearMap.range ((fderiv ℝ f x).toLinearMap ∘ₗ (tangentSpace M x hxM).subtype)) <
         Module.finrank ℝ F := by
   set L : tangentSpace M x hxM →ₗ[ℝ] F :=
     (fderiv ℝ f x).toLinearMap ∘ₗ (tangentSpace M x hxM).subtype
-  have hJ : coareaJacobian M f x hxM hfx = Real.sqrt (L ∘ₗ L.adjoint).det := rfl
+  have hJ : coareaJacobian M f x hxM = Real.sqrt (L ∘ₗ L.adjoint).det := rfl
   have hdet : 0 ≤ (L ∘ₗ L.adjoint).det := by
     have hsq : L.adjoint.normDet ^ 2 = (L ∘ₗ L.adjoint).det := by
       simpa using L.adjoint.normDet_sq
@@ -43,11 +43,9 @@ theorem coareaJacobian_continuous {E F : Type*}
     (hU : IsOpen U) (hMU : M ⊆ U) (hf : ContDiffOn ℝ 1 f U)
     (hP : Continuous (fun x : M ↦ tangentProjection M x.1 x.2)) :
     Continuous (fun x : M ↦
-      coareaJacobian M f x.1 x.2
-        ((hf.differentiableOn one_ne_zero).differentiableAt (hU.mem_nhds (hMU x.2)))) := by
+      coareaJacobian M f x.1 x.2) := by
   have key : ∀ x : M,
-      coareaJacobian M f x.1 x.2
-        ((hf.differentiableOn one_ne_zero).differentiableAt (hU.mem_nhds (hMU x.2))) =
+      coareaJacobian M f x.1 x.2 =
       Real.sqrt ((fderiv ℝ f x.1 ∘L
         (tangentProjection M x.1 x.2 ∘L ContinuousLinearMap.adjoint (fderiv ℝ f x.1))).det) := by
     intro x
@@ -67,19 +65,17 @@ theorem exists_isClosed_inter_eq_critical_fiber
     {N m k : ℕ} {M U : Set (EuclideanSpace ℝ (Fin N))}
     {f : EuclideanSpace ℝ (Fin N) → EuclideanSpace ℝ (Fin m)}
     (hM : IsEuclideanSubmanifold (E := EuclideanSpace ℝ (Fin (m + k))) 1 M)
-    (_hk : 0 < k) (hU : IsOpen U) (hMU : M ⊆ U) (hf : ContDiffOn ℝ 1 f U)
+    (hU : IsOpen U) (hMU : M ⊆ U) (hf : ContDiffOn ℝ 1 f U)
     (y : EuclideanSpace ℝ (Fin m)) :
     ∃ F : Set (EuclideanSpace ℝ (Fin N)), IsClosed F ∧
       {x | ∃ hx : x ∈ M, f x = y ∧
-        coareaJacobian M f x hx
-          ((hf.differentiableOn one_ne_zero).differentiableAt (hU.mem_nhds (hMU hx))) = 0} =
+        coareaJacobian M f x hx = 0} =
       M ∩ F := by
   classical
   have hJ := coareaJacobian_continuous hU hMU hf hM.tangentProjection_continuous
   set S : Set (EuclideanSpace ℝ (Fin N)) :=
     {x | ∃ hx : x ∈ M, f x = y ∧
-      coareaJacobian M f x hx
-        ((hf.differentiableOn one_ne_zero).differentiableAt (hU.mem_nhds (hMU hx))) = 0}
+      coareaJacobian M f x hx = 0}
   refine ⟨closure S, isClosed_closure, Subset.antisymm (fun x hx ↦ ⟨hx.1, subset_closure hx⟩) ?_⟩
   rintro x ⟨hxM, hxS⟩
   have hSM : S ⊆ M := fun _ hz ↦ hz.1
@@ -88,12 +84,10 @@ theorem exists_isClosed_inter_eq_critical_fiber
   have hJwithin : ContinuousWithinAt (fun z : EuclideanSpace ℝ (Fin N) ↦
       if hz : z ∈ M then
         coareaJacobian M f z hz
-          ((hf.differentiableOn one_ne_zero).differentiableAt (hU.mem_nhds (hMU hz)))
       else 0) S x := by
     have hsub : ContinuousWithinAt (fun z : EuclideanSpace ℝ (Fin N) ↦
         if hz : z ∈ M then
           coareaJacobian M f z hz
-            ((hf.differentiableOn one_ne_zero).differentiableAt (hU.mem_nhds (hMU hz)))
         else 0) M x := by
       rw [continuousWithinAt_iff_continuousAt_domRestrict _ hxM]
       refine (hJ.continuousAt (x := ⟨x, hxM⟩)).congr (Eventually.of_forall fun z ↦ ?_)
@@ -101,7 +95,6 @@ theorem exists_isClosed_inter_eq_critical_fiber
     exact hsub.mono hSM
   have hJx : (if hx : x ∈ M then
       coareaJacobian M f x hx
-        ((hf.differentiableOn one_ne_zero).differentiableAt (hU.mem_nhds (hMU hx)))
       else 0) ∈ closure ({0} : Set ℝ) := by
     refine hJwithin.mem_closure hxS fun z hz ↦ ?_
     simp [hz.1, hz.2.2]
@@ -379,12 +372,11 @@ theorem regular_fiber_isEuclideanSubmanifold
     {N m k : ℕ} {M U : Set (EuclideanSpace ℝ (Fin N))}
     {f : EuclideanSpace ℝ (Fin N) → EuclideanSpace ℝ (Fin m)}
     (hM : IsEuclideanSubmanifold (E := EuclideanSpace ℝ (Fin (m + k))) 1 M)
-    (_hk : 0 < k) (hU : IsOpen U) (hMU : M ⊆ U) (hf : ContDiffOn ℝ 1 f U)
+    (hU : IsOpen U) (hMU : M ⊆ U) (hf : ContDiffOn ℝ 1 f U)
     (y : EuclideanSpace ℝ (Fin m)) :
     IsEuclideanSubmanifold (E := EuclideanSpace ℝ (Fin k)) 1
       {x | ∃ hx : x ∈ M, f x = y ∧
-        coareaJacobian M f x hx
-          ((hf.differentiableOn one_ne_zero).differentiableAt (hU.mem_nhds (hMU hx))) ≠ 0} := by
+        coareaJacobian M f x hx ≠ 0} := by
   classical
   have hJ := coareaJacobian_continuous hU hMU hf hM.tangentProjection_continuous
   refine ⟨le_rfl, ?_⟩
@@ -396,7 +388,6 @@ theorem regular_fiber_isEuclideanSubmanifold
   have hg_cont : ContinuousOn (fun x ↦
       if hx : x ∈ V then
         coareaJacobian M f (ψ x) (hψM hx)
-          ((hf.differentiableOn one_ne_zero).differentiableAt (hU.mem_nhds (hMU (hψM hx))))
       else 0) V := by
     rw [continuousOn_iff_continuous_domRestrict]
     have hψsub : Continuous (fun x : V ↦ (⟨ψ x.1, hψM x.2⟩ : M)) :=
@@ -406,7 +397,6 @@ theorem regular_fiber_isEuclideanSubmanifold
   set V' : Set (EuclideanSpace ℝ (Fin (m + k))) :=
     V ∩ (fun x ↦ if hx : x ∈ V then
       coareaJacobian M f (ψ x) (hψM hx)
-        ((hf.differentiableOn one_ne_zero).differentiableAt (hU.mem_nhds (hMU (hψM hx))))
       else 0) ⁻¹' {0}ᶜ
   have hV'open : IsOpen V' :=
     hg_cont.isOpen_inter_preimage hψ.isOpen_source isOpen_compl_singleton
@@ -420,7 +410,7 @@ theorem regular_fiber_isEuclideanSubmanifold
     (hψ.contDiffOn.differentiableOn one_ne_zero).differentiableAt (hψ.isOpen_source.mem_nhds hxpV)
   have hsurjL : LinearMap.range
       ((fderiv ℝ f (ψ xp)).toLinearMap ∘ₗ (tangentSpace M (ψ xp) hpM).subtype) = ⊤ := by
-    have h1 := (coareaJacobian_eq_zero_iff_finrank_range_lt M f (ψ xp) hpM hdf).not.mp hpZ
+    have h1 := (coareaJacobian_eq_zero_iff_finrank_range_lt M f (ψ xp) hpM).not.mp hpZ
     rw [finrank_euclideanSpace_fin] at h1
     apply Submodule.eq_top_of_finrank_eq
     have h2 := Submodule.finrank_le
@@ -445,8 +435,7 @@ theorem regular_fiber_isEuclideanSubmanifold
     submersion_level_set_chart hV'open hxpV' hG hsurjG
   set S : Set (EuclideanSpace ℝ (Fin N)) :=
     {x | ∃ hx : x ∈ M, f x = f (ψ xp) ∧
-      coareaJacobian M f x hx
-        ((hf.differentiableOn one_ne_zero).differentiableAt (hU.mem_nhds (hMU hx))) ≠ 0}
+      coareaJacobian M f x hx ≠ 0}
   have hset : V₁ ∩ (f ∘ ψ) ⁻¹' {(f ∘ ψ) xp} = V₁ ∩ ψ ⁻¹' S := by
     ext x
     constructor

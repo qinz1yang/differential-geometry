@@ -195,11 +195,11 @@ theorem not_nonempty_hornOnLimit_of_ricciTensor_eq_zero {X : FlowSequence.{u}}
   exact DifferentialGeometry.Geometry.Neck.not_nonempty_finiteHorn_of_ricciTensor_eq_zero L.metric hric ⟨K.horn⟩
 
 theorem hornOnLimit_annularConvergence {X : FlowSequence.{u}} (L : CheegerGromovLimit X)
-    (K : HornOnLimit X L) (endData : FiniteHorn.EndGeometry K.horn) (angles : FiniteHorn.EndAngles K.horn)
+    (K : HornOnLimit X L) (angles : FiniteHorn.EndAngles K.horn)
     (ray : Geometry.EndRay K.horn.endpoint) (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0)) :
     Nonempty (FiniteHorn.AnnularConvergence K.horn angles ray d) :=
-  (RealizedFiniteHorn.ofParts L K).cone_convergence endData angles ray d hd hzero
+  (RealizedFiniteHorn.ofParts L K).cone_convergence angles ray d hd hzero
 
 def euclideanFlowSequence : FlowSequence.{0} where
   interval _ := RealTimeInterval.closed (-1) 0 (by norm_num)

@@ -73,9 +73,8 @@ theorem not_E4_of_not_pc {P : OrientedThreeStage.{u}} {g : P.Metric}
 
 theorem not_driverResidualAtHorizonWithFineRecords_of_not_surgeryParamCompat {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ}
-    {Ctime Ctime₀ : ℝ≥0} {T₀ Qt : ℕ → ℝ} {Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ} {m₀ : ℝ≥0 → ℕ → ℕ}
-    {a₀ : ℝ} (hbad : ¬ SurgeryParamCompat q 2) :
-    ¬ driverResidualAtHorizonWithCanonicalWindowSupply F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀ :=
+    {Ctime : ℝ≥0} {T₀ Qt : ℕ → ℝ} (hbad : ¬ SurgeryParamCompat q 2) :
+    ¬ driverResidualAtHorizonWithCanonicalWindowSupply F q ε C1 C2 Ctime T₀ Qt :=
   fun h => hbad h.1
 
 theorem not_localGapDerivativeResidual_of_not_surgeryParamCompat {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -87,16 +86,14 @@ theorem not_localGapDerivativeResidual_of_not_surgeryParamCompat {P : OrientedTh
 
 theorem not_localGapResidualAtEightRadiusWithSelectedCutoffs_of_not_surgeryParamCompat {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ}
-    {Ctime Ctime₀ : ℝ≥0} {T₀ Qt : ℕ → ℝ} {Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ} {m₀ : ℝ≥0 → ℕ → ℕ}
-    {a₀ : ℝ} (hbad : ¬ SurgeryParamCompat q 2) :
-    ¬ localGapResidualAtEightRadiusWithSelectedCutoffs F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀ :=
+    {Ctime : ℝ≥0} {T₀ Qt : ℕ → ℝ} (hbad : ¬ SurgeryParamCompat q 2) :
+    ¬ localGapResidualAtEightRadiusWithSelectedCutoffs F q ε C1 C2 Ctime T₀ Qt :=
   fun h => hbad h.1
 
 theorem not_localGapDepthExtensionResidualAtEightRadiusWithSpatialWitnessCeiling_of_not_surgeryParamCompat {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ}
-    {Ctime Ctime₀ : ℝ≥0} {T₀ Qt : ℕ → ℝ} {Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ} {m₀ : ℝ≥0 → ℕ → ℕ}
-    {a₀ : ℝ} (hbad : ¬ SurgeryParamCompat q 2) :
-    ¬ localGapDepthExtensionResidualAtEightRadiusWithSpatialWitnessCeiling F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀ :=
+    {Ctime : ℝ≥0} {T₀ Qt : ℕ → ℝ} (hbad : ¬ SurgeryParamCompat q 2) :
+    ¬ localGapDepthExtensionResidualAtEightRadiusWithSpatialWitnessCeiling F q ε C1 C2 Ctime T₀ Qt :=
   fun h => hbad h.1
 
 instance instIsManifoldStageZeroCarrier_VAC
@@ -181,7 +178,7 @@ theorem false_of_uniform_depth_extendability_residual_and_not_surgeryParamCompat
       C1 = LongTime.firstClosedTermCeiling.{u} LongTime.extendedFirstCeilingTerm.{u} Γ →
       C2 = LongTime.secondClosedTermCeiling.{u} LongTime.extendedSecondCeilingTerm.{u} Γ →
       Ctime = LongTime.extendedTimeCeiling.{u} Γ → Ctime₀ = Γf.Ctime → (∀ n, Θ n ≤ T₀ n) →
-      localGapDepthExtensionResidualAtEightRadiusWithSpatialWitnessCeiling F q ε C1 C2 Ctime Ctime₀ T₀ (fun _ => (0 : ℝ)) Cb Rn ζ δ₀ m₀ a₀)
+      localGapDepthExtensionResidualAtEightRadiusWithSpatialWitnessCeiling F q ε C1 C2 Ctime T₀ (fun _ => (0 : ℝ)))
     {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants} (hfine : LongTime.FineOf.{u} Γf Γ)
     (he1 : Γ.epsilon ≤ εStrong.{u}) (he2 : Γ.epsilon ≤ LongTime.epsW.{u})
     (Cdist : ℝ≥0) (εR : ℝ)

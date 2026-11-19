@@ -110,8 +110,7 @@ theorem canonicalLateTimeCore_of_gap_resolvents_collar_extended_ceilings
       C2 = secondClosedTermCeiling.{u} extendedSecondCeilingTerm.{u} Γ →
       Ctime = extendedTimeCeiling.{u} Γ → Ctime₀ = Γf.Ctime → (∀ n, Θ n ≤ T₀ n) →
       SurgeryParamCompat q 2 →
-      localGapDepthExtensionResidualAtEightRadiusWithSpatialWitnessCeiling F q ε C1 C2 Ctime Ctime₀ T₀ (fun _ => (0 : ℝ)) Cb Rn ζ δ₀
-        m₀ a₀)
+      localGapDepthExtensionResidualAtEightRadiusWithSpatialWitnessCeiling F q ε C1 C2 Ctime T₀ (fun _ => (0 : ℝ)))
     (hresJF :
       ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, FineOf.{u} Γf Γ →
       Γ.epsilon ≤ εStrong.{u} → Γ.epsilon ≤ epsW.{u} →
@@ -365,7 +364,7 @@ theorem canonicalLateTimeCore_of_gap_resolvents_collar_extended_ceilings
   have hΘr : ∀ {ε C1 C2 : ℝ} {Ctime Ctime₀ : ℝ≥0} {T₀ : ℕ → ℝ}, ε = Γ.epsilon →
       C1 = firstClosedTermCeiling.{u} extendedFirstCeilingTerm.{u} Γ → C2 = secondClosedTermCeiling.{u} extendedSecondCeilingTerm.{u} Γ →
       Ctime = extendedTimeCeiling.{u} Γ → Ctime₀ = Γf.Ctime → (∀ n, Θr n ≤ T₀ n) →
-      localGapDepthExtensionResidualAtEightRadiusWithSpatialWitnessCeiling F q ε C1 C2 Ctime Ctime₀ T₀ (fun _ => (0 : ℝ)) Cbr Rnr ζr δ₀r' m₀r a₀ :=
+      localGapDepthExtensionResidualAtEightRadiusWithSpatialWitnessCeiling F q ε C1 C2 Ctime T₀ (fun _ => (0 : ℝ)) :=
     fun h1 h2 h3 h4 h5 h6 => hΘr0 h1 h2 h3 h4 h5 h6 hpc
   obtain ⟨ΘF, hΘF⟩ := hresJF hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord ha₀ hHI
   obtain ⟨ΘF8, hΘF8⟩ := hresJF8 hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord

@@ -200,7 +200,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.endChartSectionSube
   exact lt_trans hstrict (mul_lt_mul_of_pos_right (by linarith) hdpos)
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finite_horn_barriers_of_radialLevelCover {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W}
-    (H : Geometry.Neck.FiniteHorn g) (endData : Geometry.Neck.FiniteHorn.EndGeometry H) (ray : Geometry.EndRay H.endpoint) (d : ℕ → ℝ)
+    (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.EndRay H.endpoint) (d : ℕ → ℝ)
     (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
@@ -209,7 +209,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finite_horn_barrier
       {x : W | dist (x : UniformSpace.Completion W) H.endpoint < (1 + e / 2) * d i} ⊆
         H.subend (subendRadialLevel g H ((1 + e) * d i))) :
     Nonempty (Geometry.Neck.FiniteHorn.HornBarriers H ray d) :=
-  finite_horn_barriers_of_endChartSectionSubendCapture H endData ray d hd hzero hlarge
+  finite_horn_barriers_of_endChartSectionSubendCapture H ray d hd hzero hlarge
     (endChartSectionSubendCapture_of_radialLevelCover H ray d hd hlarge hcover)
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.ball_subset_subendRadialLevel_of_endChartSectionSubendCapture
