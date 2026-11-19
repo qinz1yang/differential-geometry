@@ -276,11 +276,4 @@ theorem normalizedMetric_radius_two_unit_pair (g : SmoothRiemannianMetric I M)
 
 end NormalizedMetric
 
-theorem ball_rescale_eq {X : Type*} [mX : MetricSpace X] {R : ℝ} (hR : 0 < R) (p : X) (L : ℝ) :
-    @Metric.ball X (mX.rescale R⁻¹ (inv_pos.mpr hR)).toPseudoMetricSpace p L =
-      Metric.ball p (L * R) := by
-  ext x
-  change R⁻¹ * dist x p < L ↔ dist x p < L * R
-  rw [inv_mul_lt_iff₀ hR, mul_comm]
-
 end DifferentialGeometry

@@ -40,7 +40,7 @@ theorem centered_c1_of_pointwise_derivative (g : SmoothRiemannianMetric 𝓘(ℝ
   have hconn : ConnectedSpace X := connectedSpace_of_aligned_metric g hmetric p
   set S : Set X := ball p (L * R) with hS
   have hball : @ball X (mX.rescale R⁻¹ (inv_pos.mpr hR)).toPseudoMetricSpace p L = S :=
-    ball_rescale_eq hR p L
+    rescale_inv_ball mX hR p L
   have hdist : ∀ x, R⁻¹ * dist p x = dist p x / R := fun x => by rw [div_eq_inv_mul]
   let hMc : CompleteSpace X := complete_of_compact
   let mR : MetricSpace X := mX.rescale R⁻¹ (inv_pos.mpr hR)
