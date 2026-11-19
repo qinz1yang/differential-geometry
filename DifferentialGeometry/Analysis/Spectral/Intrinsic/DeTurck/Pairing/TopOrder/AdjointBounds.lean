@@ -563,35 +563,6 @@ theorem metricComparisonRaiseCoefficient_iteratedCovGrad_bound (g : SmoothRieman
       _ = D * T1 := by simp only [D]; ring
   exact ⟨hR0', by simpa only [T1] using hR1'⟩
 
-omit [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
-theorem metricComparisonRaiseCoefficient_bounds (g : SmoothRiemannianMetric I M) :
-    ∃ Z D : Real, 0 ≤ Z ∧ 0 ≤ D ∧
-      ∀ (gm : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
-        (_hTsymm : ∀ (x : M) (v w : TangentSpace I x),
-          smoothCcTensorBilinForm (I := I) g T x v w =
-            smoothCcTensorBilinForm (I := I) g T x w v)
-        (_htie : ∀ (y : M) (v w : TangentSpace I y),
-          gm.inner y v w = g.inner y v w +
-            ccTensorBilinSymm (I := I) g T y v w)
-        {delta : Real}, delta ≤ 1 / 2 → 0 ≤ delta →
-        metricCauchySchwarzBound (I := I) (M := M) g
-          (ccTensorBilinSymm (I := I) g T) delta →
-        ∀ x : M,
-          riemannianFiberNormSq (I := I) (M := M) g 0 2 x
-              ((secondSlotMetricComparisonCoefficient (I := I) (M := M) g gm T).toSection x) ≤
-              Z * delta ^ 2 ∧
-            riemannianFiberNormSq (I := I) (M := M) g 0 3 x
-              ((covGrad (I := I) (M := M) g 0 2
-                (secondSlotMetricComparisonCoefficient (I := I) (M := M) g gm T)).toSection x) ≤
-              D * riemannianFiberNormSq (I := I) (M := M) g 0 3 x
-                ((iteratedCovGrad (I := I) g 0 2 1 T).toSection x) := by
-  obtain ⟨Z, D, hZ, hD, h⟩ := metricComparisonRaiseCoefficient_iteratedCovGrad_bound (I := I) (M := M) g
-  refine ⟨Z, D, hZ, hD, ?_⟩
-  intro gm T hTsymm htie delta hdelta hdelta0 hbound x
-  exact h gm T T hTsymm htie hdelta hdelta0 hbound hbound
-    (fun _ => le_rfl) x
-
 omit [SigmaCompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 lemma riemannianFiberNormSq_covGrad_slotExtendIter_scale (g : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g 0 2) (x : M) :
@@ -819,33 +790,6 @@ theorem topOrderPairingAdjoint_norm_bound (g : SmoothRiemannianMetric I M) :
     _ = C * delta ^ 2 *
         riemannianFiberNormSq (I := I) (M := M) g 0 2 x
           (T.toSection x) := by simp only [C]; ring
-
-omit [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
-theorem topOrderPairingAdjoint_covariantDerivative_bound (g : SmoothRiemannianMetric I M) :
-    ∃ C : Real, 0 ≤ C ∧
-      ∀ (gm : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
-        (_hTsymm : ∀ (x : M) (v w : TangentSpace I x),
-          smoothCcTensorBilinForm (I := I) g T x v w =
-            smoothCcTensorBilinForm (I := I) g T x w v)
-        (_htie : ∀ (y : M) (v w : TangentSpace I y),
-          gm.inner y v w = g.inner y v w +
-            ccTensorBilinSymm (I := I) g T y v w)
-        {delta : Real}, delta ≤ 1 / 2 → 0 ≤ delta →
-        metricCauchySchwarzBound (I := I) (M := M) g
-          (ccTensorBilinSymm (I := I) g T) delta →
-        ∀ (sigma : Equiv.Perm (Fin 4)) (x : M),
-          riemannianFiberNormSq (I := I) (M := M) g 0 5 x
-              ((covGrad (I := I) (M := M) g 0 4
-                (topOrderPairingAdjointCoefficient (I := I) (M := M) g gm T sigma)).toSection x) ≤
-            C * delta ^ 2 *
-              riemannianFiberNormSq (I := I) (M := M) g 0 3 x
-                ((iteratedCovGrad (I := I) g 0 2 1 T).toSection x) := by
-  obtain ⟨C, hC, h⟩ := topOrderPairingAdjoint_iteratedCovGrad_bound (I := I) (M := M) g
-  refine ⟨C, hC, ?_⟩
-  intro gm T hTsymm htie delta hdelta hdelta0 hbound sigma x
-  exact h gm T T hTsymm htie hdelta hdelta0 hbound hbound
-    (fun _ => le_rfl) sigma x
 
 omit [NeZero (Module.finrank Real E)] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
