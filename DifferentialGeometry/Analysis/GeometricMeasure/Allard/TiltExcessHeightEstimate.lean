@@ -40,7 +40,6 @@ theorem ae_tendsto_measure_inter_closedBall_div_pow_zero (n ℓ : ℕ)
     Measure.restrict_apply' hA, inter_assoc, inter_comm (closedBall x r) A, ← inter_assoc,
     inter_self, ENNReal.ofReal_toReal hfin]
 
-
 private theorem tangentialDivergence_height_test_field_eq {ζ : E → ℝ} {ξ x : E}
     (S T : Grassmannian n E) (hζ : DifferentiableAt ℝ ζ x) :
     tangentialDivergence (fun y => ζ y ^ 2 • T.toSubmoduleᗮ.starProjection (y - ξ)) x S =
