@@ -93,8 +93,6 @@ theorem covariantJetNormSq_add_le
     (fun q T U => by
       rw [iteratedCovGrad_add]
       exact norm_add_le _ _)
-    (fun q c T => by
-      rw [iteratedCovGrad_smul, norm_smul, Real.norm_eq_abs])
     S V
 
 omit [CompactSpace M] in

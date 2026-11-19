@@ -338,7 +338,6 @@ theorem IsMaximalIntegralCurveOn.mem_of_isCompact_range_of_deriv_le
     {U : Set ℝ} (hU : IsOpen U) (h0 : 0 ∈ U)
     {γ : ℝ → X} (hmax : IsMaximalIntegralCurveOn γ F U univ)
     {B Q : ℝ} (hB : 0 ≤ B)
-    (_hrange : IsCompact (γ '' (U ∩ Set.Icc 0 B)))
     (hspeed : ∀ s ∈ U ∩ Set.Icc 0 B, ‖deriv γ s‖ ≤ Q) :
     B ∈ U := by
   classical

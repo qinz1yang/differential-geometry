@@ -16,10 +16,8 @@ theorem exists_uniform_metric_equivalence_of_compact
     {E K : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace K] [CompactSpace K]
     (g₀ : E →L[ℝ] E →L[ℝ] ℝ)
-    (_hg₀sym : ∀ v w, g₀ v w = g₀ w v)
     (hg₀pos : ∀ v, v ≠ 0 → 0 < g₀ v v)
     (G : K → E →L[ℝ] E →L[ℝ] ℝ)
-    (_hGsym : ∀ k v w, G k v w = G k w v)
     (hGcont : Continuous G)
     (hGpos : ∀ k v, v ≠ 0 → 0 < G k v v) :
     ∃ c C : ℝ, 0 < c ∧ 0 < C ∧

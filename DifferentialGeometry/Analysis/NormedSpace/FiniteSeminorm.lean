@@ -14,10 +14,11 @@ namespace DifferentialGeometry.Analysis
 variable {V : Type*} [AddCommGroup V] [Module ℝ V]
 variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 
+omit [Module ℝ V] in
 theorem sum_sq_seminorm_add_le
     (p : ι → V → ℝ) (hp_nonneg : ∀ i x, 0 ≤ p i x)
     (hp_add : ∀ i x y, p i (x + y) ≤ p i x + p i y)
-    (_hp_smul : ∀ i c x, p i (c • x) = |c| * p i x) (x y : V) :
+    (x y : V) :
     ∑ i, p i (x + y) ^ 2 ≤
       2 * (∑ i, p i x ^ 2 + ∑ i, p i y ^ 2) := by
   calc
@@ -62,7 +63,7 @@ theorem sum_sq_seminorm_sub_le
   have hneg : ∀ i, p i (-y) = p i y := by
     intro i
     simpa using hp_smul i (-1 : ℝ) y
-  have h := sum_sq_seminorm_add_le (V := V) p hp_nonneg hp_add hp_smul x (-y)
+  have h := sum_sq_seminorm_add_le (V := V) p hp_nonneg hp_add x (-y)
   simpa [sub_eq_add_neg, hneg] using h
 
 theorem sum_sq_seminorm_sum_le
