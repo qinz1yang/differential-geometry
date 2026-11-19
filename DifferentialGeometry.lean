@@ -6758,6 +6758,7 @@ public import DifferentialGeometry.Geometry.Collapse.ClosedStaticRegisterConstru
 public import DifferentialGeometry.Geometry.Collapse.ClosedZeroDomainExit
 public import DifferentialGeometry.Geometry.Collapse.ClosedZeroDomains
 public import DifferentialGeometry.Geometry.Collapse.CompactBounds
+public import DifferentialGeometry.Geometry.Collapse.Comparison
 public import DifferentialGeometry.Geometry.Collapse.CompleteRiemannianSegments
 public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
 public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBallsApplications
@@ -11281,11 +11282,9 @@ public import DifferentialGeometry.Geometry.Fibration.CloudSpectralJetsApplicati
 public import DifferentialGeometry.Geometry.Fibration.CompactCircleRemainder
 public import DifferentialGeometry.Geometry.Fibration.ConstantComparison
 public import DifferentialGeometry.Geometry.Fibration.ConstantComparisonApplications
-public import DifferentialGeometry.Geometry.Fibration.ConstantComparisonPackage
 public import DifferentialGeometry.Geometry.Fibration.CutoffRegularity
 public import DifferentialGeometry.Geometry.Fibration.CutoffSmoothness
 public import DifferentialGeometry.Geometry.Fibration.DihedralTinyCharts
-public import DifferentialGeometry.Geometry.Fibration.DihedralTinyEdgeGeometry
 public import DifferentialGeometry.Geometry.Fibration.DihedralTinyEmbeddedBases
 public import DifferentialGeometry.Geometry.Fibration.DihedralZeroExclusion
 public import DifferentialGeometry.Geometry.Fibration.EdgeAffineComparison
