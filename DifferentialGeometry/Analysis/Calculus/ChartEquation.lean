@@ -46,7 +46,15 @@ theorem contDiff_koszul : ContDiff ℝ ∞ (koszul (E := E)) := by
   rw [h]
   exact (contDiff_id.add fl.contDiff).sub (contDiff_const.clm_comp fl.contDiff)
 
-theorem contDiffOn_chartODE [FiniteDimensional ℝ E] {P : E → E →L[ℝ] E →L[ℝ] ℝ} {T : Set E}
+end DifferentialGeometry.Geometry.Riemannian.Geodesic
+
+namespace DifferentialGeometry.Analysis.Calculus
+
+open DifferentialGeometry.Geometry.Riemannian.Geodesic
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+theorem contDiffOn_chartEquation [FiniteDimensional ℝ E] {P : E → E →L[ℝ] E →L[ℝ] ℝ} {T : Set E}
     (hT : IsOpen T) (hP : ContDiffOn ℝ ∞ P T) :
     ContDiffOn ℝ ∞ (chartODE P)
       (({A | A.IsInvertible} ×ˢ univ) ×ˢ (T ×ˢ univ)) := by
@@ -91,6 +99,12 @@ theorem contDiffOn_chartODE [FiniteDimensional ℝ E] {P : E → E →L[ℝ] E �
     (G := E →L[ℝ] E) ℝ).toContinuousLinearEquiv.toContinuousLinearMap)).clm_apply
       (hN.prodMk hS)
   exact hprod
+
+end DifferentialGeometry.Analysis.Calculus
+
+namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem fderiv_chartPair_eq [FiniteDimensional ℝ E] {P : E → E →L[ℝ] E →L[ℝ] ℝ}
     {Ψ : E → E} {y : E} (hP : DifferentiableAt ℝ P (Ψ y)) (hΨ : ContDiffAt ℝ ∞ Ψ y)

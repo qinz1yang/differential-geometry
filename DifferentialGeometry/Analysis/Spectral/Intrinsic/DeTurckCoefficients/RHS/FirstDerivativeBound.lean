@@ -670,7 +670,7 @@ theorem chartLieD_abs_le
     (fun m k => vfD_diffAt (I := I) g g_bg α m k hy)
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem partial_chartRHS
+theorem partialDeriv_chartDeTurckRightHandSideComponent
     (g_bg g : SmoothRiemannianMetric I M) (α : M)
     (d i j : Fin (Module.finrank ℝ E)) {y : E}
     (hy : y ∈ interior (extChartAt I α).target) :
@@ -700,7 +700,7 @@ theorem chartDeTurckRHSComp_partialDeriv_abs_le
       (chartLieDeTurckComp (I := I) g g_bg α i j) y| ≤ CLieD) :
     |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (chartDeTurckRHSComp (I := I) g_bg g α i j) y| ≤
       2 * CRicD + CLieD := by
-  rw [partial_chartRHS (I := I) g_bg g α d i j hy]
+  rw [partialDeriv_chartDeTurckRightHandSideComponent (I := I) g_bg g α d i j hy]
   calc
     |(-2 : ℝ) * DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (chartRicciTensor (I := I) g α i j) y +
         DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (chartLieDeTurckComp (I := I) g g_bg α i j) y| ≤

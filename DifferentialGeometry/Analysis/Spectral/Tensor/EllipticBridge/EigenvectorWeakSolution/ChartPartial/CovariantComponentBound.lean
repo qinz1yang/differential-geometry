@@ -422,7 +422,7 @@ private lemma exists_const_eLpNorm_pou_covDerivComponent_le_uniform
     eLpNorm_chartPushedRaw_le_const_mul_eLpNorm_riemannianMeasure_uniform_of_subset
       (I := I) (M := M) g α hKα_compact hKα_sub hp_one hp_top
   obtain ⟨C_cov, hC_cov_nn, hC_cov⟩ :=
-    exists_eLpNorm_chartPou_mul_sqrt_sum_chartRSTwistInv_cov_norm_sq_le_const_mul_h1Norm
+    exists_eLpNorm_chartPartitionOfUnity_mul_sqrt_sum_chartRSTwistInv_covariantNorm_sq_le_const_mul_h1SobolevNorm
       (I := I) (M := M) g r s α
   refine ⟨C_proj * (C_bridge * C_cov),
     mul_nonneg hC_proj_nn (mul_nonneg hC_bridge_pos.le hC_cov_nn), ?_⟩

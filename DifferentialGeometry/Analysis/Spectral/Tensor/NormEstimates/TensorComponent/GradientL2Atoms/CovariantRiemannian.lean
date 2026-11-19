@@ -240,7 +240,7 @@ theorem exists_eLpNorm_pou_mul_sum_fiber_chart_cov_le_const_mul_h1Norm
   let : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b) :=
     Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r s
   obtain ⟨Cg2, hCg2_nn, hG2⟩ :=
-    exists_eLpNorm_sq_pou_mul_sum_triv_chart_cov_le_const_mul_h1NormSq
+    exists_eLpNorm_partitionOfUnity_mul_sum_trivialization_chart_covariant_le_const_mul_h1SobolevNorm
       (I := I) (M := M) g r s α
   have hK_compact :
       IsCompact (tsupport (fun x : M =>

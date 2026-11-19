@@ -86,7 +86,7 @@ lemma ae_finset_abs_energyIntegrand_le :
     ∀ᵐ τ ∂(volume.restrict (Set.Icc (0 : ℝ) T)),
       ∀ S : Finset (TensorEigenIdx (I := I) (M := M) g r s),
       ∑ i ∈ S, |u.energyIntegrand i τ| ≤ 2 * (‖u.highRegularity τ‖ * ‖u.lowRegularity.deriv τ‖) := by
-  filter_upwards [u.ae_coeffFun_eq_hiL2] with τ hτ S
+  filter_upwards [u.ae_coeffFun_eq_highRegularity_coeff] with τ hτ S
   set f : TensorEigenIdx (I := I) (M := M) g r s → ℝ :=
     fun i => Real.sqrt (tensorSobolevWeight (I := I) (M := M) i (a + 2)) * |u.coeffFun i τ|
       with hf_def

@@ -373,7 +373,7 @@ theorem heatEvolutionCrossScale_repr_ae (hT : 0 < T)
     (heatEvolutionCrossScale hT.le hc u₀).repr =ᵐ[timeMeasure T]
       fun t => tensorHsInclusion (g := g) (r := r) (s := s)
         (show a + 1 ≤ a + 2 by linarith) (heatEvolutionField a T u₀ t) := by
-  have hp := (heatEvolutionCrossScale hT.le hc u₀).ae_coeffFun_eq_hiL2
+  have hp := (heatEvolutionCrossScale hT.le hc u₀).ae_coeffFun_eq_highRegularity_coeff
   filter_upwards [hp, ae_restrict_mem (μ := volume) measurableSet_Icc] with t hpt ht
   apply TensorHs.ext
   funext i
@@ -431,7 +431,7 @@ theorem strongPair_toFun_coeff
     have hmode : ∀ᵐ q ∂timeMeasure T,
         (u.deriv q).coeff i = -i.lambda * x.coeffFun i q := by
       have hDelta := timeScaleLaplacian_coeFn U
-      filter_upwards [hDelta, x.ae_coeffFun_eq_hiL2] with q hq hx
+      filter_upwards [hDelta, x.ae_coeffFun_eq_highRegularity_coeff] with q hq hx
       rw [show u.deriv = timeScaleLaplacian a U from heq, hq, tensorScaleLaplacian_coeff, hx i]
       rfl
     have hsub : Ioc (0 : ℝ) z ⊆ Icc (0 : ℝ) T :=

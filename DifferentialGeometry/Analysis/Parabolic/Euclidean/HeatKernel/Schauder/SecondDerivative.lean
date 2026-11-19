@@ -175,7 +175,7 @@ theorem heatD2_holder_bound (alpha : NNReal) {t : Real} (ht : 0 < t)
     _ = ‖v‖ * ‖w‖ * (‖x‖ ^ (alpha : Real) * heatD2Maj t x) := by
       ring
 
-theorem integral_holderD2 {alpha : NNReal} (halpha : alpha ≤ 1)
+theorem integral_secondDerivative_holderBound {alpha : NNReal} (halpha : alpha ≤ 1)
     {t : Real} (ht : 0 < t) (v w : V) :
     (∫ x : V, ‖heatD2 t v w x‖ * ‖x‖ ^ (alpha : Real)) ≤
       ‖v‖ * ‖w‖ * holderHeatScale alpha t * heatC2Holder (V := V) alpha := by

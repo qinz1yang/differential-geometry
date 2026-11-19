@@ -489,7 +489,7 @@ theorem exists_eLpNorm_sqrt_g_inner_gradFun_tensorChartComponentScalar_le_const_
     g_inner_gradFun_le_pou_weighted_atoms_on_pouTsupport_h1
       (I := I) (M := M) g r s α
   obtain ⟨C₂, hC₂_nn, h_G2⟩ :=
-    exists_eLpNorm_sq_pou_mul_sum_triv_chart_cov_le_const_mul_h1NormSq
+    exists_eLpNorm_partitionOfUnity_mul_sum_trivialization_chart_covariant_le_const_mul_h1SobolevNorm
       (I := I) (M := M) g r s α
   obtain ⟨C₄, hC₄_nn, h_G4⟩ :=
     exists_integral_indicator_tsupp_raw_sq_le_const_mul_h1NormSq

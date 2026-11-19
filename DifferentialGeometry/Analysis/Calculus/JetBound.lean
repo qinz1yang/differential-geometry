@@ -239,7 +239,7 @@ theorem chart_jet_bound [FiniteDimensional ℝ E] {P : E → E →L[ℝ] E →L[
       (hT.prod isOpen_univ)
   have hΦ : ContDiffOn ℝ ∞ (DifferentialGeometry.Geometry.Riemannian.Geodesic.chartODE P) (({A : E →L[ℝ] E →L[ℝ] ℝ | A.IsInvertible} ×ˢ
       (univ : Set (E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ))) ×ˢ (T ×ˢ (univ : Set (E →L[ℝ] E)))) :=
-    DifferentialGeometry.Geometry.Riemannian.Geodesic.contDiffOn_chartODE hT hP
+    DifferentialGeometry.Analysis.Calculus.contDiffOn_chartEquation hT hP
   obtain ⟨C, hC⟩ := DifferentialGeometry.Analysis.ODE.bootstrap_jet_bound (E := E) (Φ := DifferentialGeometry.Geometry.Riemannian.Geodesic.chartODE P) ht hΦ hK hKt B n
   refine ⟨η, hη, C, ?_⟩
   intro Ψ V hV hVK hΨ hΨK hjet

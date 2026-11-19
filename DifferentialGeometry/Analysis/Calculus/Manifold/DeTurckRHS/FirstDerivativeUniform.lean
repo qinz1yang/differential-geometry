@@ -602,8 +602,8 @@ theorem chartDeTurckRHS_partialDeriv_uniform_lipschitz_on_pouAtlas
       hV hDV hD2V hW₀ hW₁ hW₂
       (hQ₀ α hα k₁ b hb) (hQ₁ α hα k₁ b hb) (hQ₂ α hα k₁ b hb)
       hVF₂ hVFD₂ hVFD2₂ hVFsub hVFDsub hVFD2sub
-  rw [partial_chartRHS (I := I) gBase (gSeq k₁) α d i j hy,
-    partial_chartRHS (I := I) gBase (gSeq k₂) α d i j hy]
+  rw [partialDeriv_chartDeTurckRightHandSideComponent (I := I) gBase (gSeq k₁) α d i j hy,
+    partialDeriv_chartDeTurckRightHandSideComponent (I := I) gBase (gSeq k₂) α d i j hy]
   exact chartRHSD_pou_lip_abs_sub _ _ _ _ RicL LieL _
     (DifferentialGeometry.Tensor.Coordinates.chartMetricJet3DiffSum_nonneg (I := I) (M := M)
       (gSeq k₁) (gSeq k₂) α (extChartAt I α b)) hRic hLie

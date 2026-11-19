@@ -22,7 +22,7 @@ variable {V : Type*}
 
 omit [MeasurableSpace V] [BorelSpace V] [Nontrivial V] in
 omit [FiniteDimensional ℝ V] in
-theorem heatD2_space_sub_eq_integral_heatD3 {t : Real} (h v w z : V) :
+theorem heatSecondDerivative_sub_eq_integral_heatThirdDerivative {t : Real} (h v w z : V) :
     heatD2 t v w (z - h) - heatD2 t v w z =
       ∫ s : Real in 0..1, -heatD3 t h v w (z + s • (-h)) := by
   let gamma : Real → V := fun s => z + s • (-h)
@@ -284,7 +284,7 @@ theorem heatD2Convolution_space_sub_eq_integral_heatD3Convolution_of_holder
           -heatD3 t h v w (z + s • (-h))) • f (x - z) := by
       apply integral_congr_ae
       filter_upwards with z
-      rw [heatD2_space_sub_eq_integral_heatD3]
+      rw [heatSecondDerivative_sub_eq_integral_heatThirdDerivative]
     _ = ∫ z : V, ∫ s : Real in 0..1,
         (-heatD3 t h v w (z + s • (-h))) • f (x - z) := by
       apply integral_congr_ae

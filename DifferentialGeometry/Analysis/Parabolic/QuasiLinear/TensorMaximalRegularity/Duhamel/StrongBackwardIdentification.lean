@@ -159,7 +159,7 @@ theorem strongPair_zero (hT : 0 < T)
         fun t => (timeScaleLaplacian (I := I) (M := M) a field) t := by
       rw [heq']
     have hΔ := timeScaleLaplacian_coeFn (I := I) (M := M) (τ := a) field
-    filter_upwards [heqAe, hΔ, x.ae_coeffFun_eq_hiL2] with t hut hΔt hxt
+    filter_upwards [heqAe, hΔ, x.ae_coeffFun_eq_highRegularity_coeff] with t hut hΔt hxt
     have hc := congrArg (fun z => z.coeff i) hut
     rw [hΔt] at hc
     change (u.deriv t).coeff i =
@@ -212,7 +212,7 @@ theorem strongPair_zero (hT : 0 < T)
       (p := 2) (μ := timeMeasure T)
     have hmem : ∀ᵐ t ∂(timeMeasure T), t ∈ Icc (0 : ℝ) T :=
       ae_restrict_mem measurableSet_Icc
-    filter_upwards [x.ae_coeffFun_eq_hiL2, hzero, hmem] with t hxt hzt ht
+    filter_upwards [x.ae_coeffFun_eq_highRegularity_coeff, hzero, hmem] with t hxt hzt ht
     rw [hzt]
     refine TensorHs.ext (funext fun i => ?_)
     have hxi : x.coeffFun i t = (field t).coeff i := hxt i

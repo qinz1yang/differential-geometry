@@ -25,16 +25,6 @@ def AutonomizedFieldJointC1 (X : ℝ → ∀ x : M, TangentSpace I x) : Prop :=
         (⟨p, autonomizedFlowVF X p⟩ : TangentBundle (𝓘(ℝ, ℝ).prod I) (ℝ × M)))
       p
 
-omit [FiniteDimensional ℝ E] [T2Space M] in
-theorem exists_local_integral_curve_of_jointC1 [CompleteSpace E]
-    (X : ℝ → ∀ x : M, TangentSpace I x)
-    (hX : AutonomizedFieldJointC1 (I := I) X) (x : M) :
-    ∃ (ε : ℝ) (_ : 0 < ε) (γ : ℝ → M), γ 0 = x ∧
-      ∀ t ∈ Ioo (-ε) ε,
-        HasMFDerivWithinAt 𝓘(ℝ, ℝ) I γ (Ici 0) t
-          ((1 : ℝ →L[ℝ] ℝ).smulRight (X t (γ t))) :=
-  exists_local_integral_curve_of_contMDiff_autonomizedField X hX x
-
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [BoundarylessManifold I M]
   [T2Space M] in
 theorem autonomizedLift_hasMFDerivWithinAt (X : ℝ → ∀ x : M, TangentSpace I x)

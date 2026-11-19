@@ -57,7 +57,7 @@ private theorem crossRepr_hi_ae
       fun t => tensorHsInclusion (I := I) (M := M)
         (g := g) (r := r) (s := s)
         (show a + 1 ≤ a + 2 by linarith) (u.highRegularity t) := by
-  filter_upwards [u.ae_coeffFun_eq_hiL2,
+  filter_upwards [u.ae_coeffFun_eq_highRegularity_coeff,
     ae_restrict_mem (μ := volume) measurableSet_Icc] with t hcoeff ht
   refine TensorHs.ext ?_
   funext i

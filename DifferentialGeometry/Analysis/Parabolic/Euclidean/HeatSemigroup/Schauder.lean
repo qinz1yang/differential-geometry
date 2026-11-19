@@ -200,7 +200,7 @@ theorem heatD2Convolution_space_sub_eq_integral_heatD3Convolution_of_bounded
           -heatD3 t h v w (z + s • (-h))) • u (x - z) := by
       apply integral_congr_ae
       filter_upwards with z
-      rw [heatD2_space_sub_eq_integral_heatD3]
+      rw [heatSecondDerivative_sub_eq_integral_heatThirdDerivative]
     _ = ∫ z : V, ∫ s : Real in 0..1,
         (-heatD3 t h v w (z + s • (-h))) • u (x - z) := by
       apply integral_congr_ae

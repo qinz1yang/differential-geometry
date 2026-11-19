@@ -30,7 +30,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-theorem field_mem_lowerRS
+theorem maximalRegularityDuhamelSolutionField_mem_lowerStateRS
     (g₀ : SmoothRiemannianMetric I M) (r s a : ℕ) {T ρ R : ℝ}
     (hT : 0 < T) (hT1 : T ≤ 1) (hρR : 2 * ρ ≤ R)
     (F : timeL2 (TensorHs (I := I) (M := M) g₀ r s (a : ℝ)) T)

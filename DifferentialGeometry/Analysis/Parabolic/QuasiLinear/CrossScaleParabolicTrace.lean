@@ -175,7 +175,7 @@ lemma continuousOn_coeffFun (i : TensorEigenIdx (I := I) (M := M) g r s) :
   simpa only [coeffCLM_apply] using hcomp
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma ae_coeffFun_eq_hiL2 :
+lemma ae_coeffFun_eq_highRegularity_coeff :
     ∀ᵐ t ∂(timeMeasure T), ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
       u.coeffFun i t = (u.highRegularity t).coeff i := by
   filter_upwards [u.link] with t ht i
@@ -187,7 +187,7 @@ lemma ae_finset_top_sq_le (S : Finset (TensorEigenIdx (I := I) (M := M) g r s)) 
     ∀ᵐ t ∂(timeMeasure T),
       ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (a + 2) * (u.coeffFun i t) ^ 2 ≤
         ‖u.highRegularity t‖ ^ 2 := by
-  filter_upwards [u.ae_coeffFun_eq_hiL2] with t ht
+  filter_upwards [u.ae_coeffFun_eq_highRegularity_coeff] with t ht
   have hsum_eq : ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (a + 2) * (u.coeffFun i t) ^ 2 =
       ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (a + 2) * ((u.highRegularity t).coeff i) ^ 2 :=
     Finset.sum_congr rfl (fun i _ => by rw [ht i])
@@ -232,7 +232,7 @@ lemma ae_abs_finset_crossPairing_le :
         |∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (a + 1) *
           (u.coeffFun i τ * (u.lowRegularity.deriv τ).coeff i)| ≤
             ‖u.highRegularity τ‖ * ‖u.lowRegularity.deriv τ‖ := by
-  filter_upwards [u.ae_coeffFun_eq_hiL2] with τ hs S
+  filter_upwards [u.ae_coeffFun_eq_highRegularity_coeff] with τ hs S
   set f : TensorEigenIdx (I := I) (M := M) g r s → ℝ :=
     fun i => Real.sqrt (tensorSobolevWeight (I := I) (M := M) i (a + 2)) * u.coeffFun i τ with
                hf_def
@@ -315,7 +315,7 @@ lemma exists_uniform_bound (hT : 0 < T) :
   have : (ae (timeMeasure T)).NeBot := MeasureTheory.ae_neBot.2 hμ_ne
   have hcombine : ∀ᵐ t₀ ∂(timeMeasure T), t₀ ∈ Icc (0 : ℝ) T ∧
       (∀ i : TensorEigenIdx (I := I) (M := M) g r s, u.coeffFun i t₀ = (u.highRegularity t₀).coeff i) := by
-    filter_upwards [ae_restrict_mem (μ := volume) measurableSet_Icc, u.ae_coeffFun_eq_hiL2]
+    filter_upwards [ae_restrict_mem (μ := volume) measurableSet_Icc, u.ae_coeffFun_eq_highRegularity_coeff]
       with t₀ hmem hcoeff using ⟨hmem, hcoeff⟩
   obtain ⟨t₀, ht₀mem, ht₀coeff⟩ := hcombine.exists
   set C : ℝ := 2 * ∫ s in Set.Icc (0 : ℝ) T, ‖u.highRegularity s‖ * ‖u.lowRegularity.deriv s‖ with hC_def

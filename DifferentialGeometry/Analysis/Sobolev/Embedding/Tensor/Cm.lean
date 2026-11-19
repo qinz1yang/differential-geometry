@@ -58,50 +58,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
   [T2Space M] [SigmaCompactSpace M]
 
-omit [BoundarylessManifold I M] [I.Boundaryless] in
-theorem tensorChartComponentScalar_embedding_C0
-    [I.Boundaryless]
-    {g : SmoothRiemannianMetric I M} {r s k : ℕ}
-    (hk : Module.finrank ℝ E < 2 * k)
-    (hreg : DifferentialGeometry.Analysis.Sobolev.Chart.RegularExponent.IsRegular
-      (Module.finrank ℝ E : ℝ) 2 k)
-    (T : SmoothCcTensor g r s) (α : M)
-    (Idx : Fin r → Fin (Module.finrank ℝ E))
-    (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
-    ∃ (ũ : M → ℝ) (C : ℝ),
-      Continuous ũ ∧ 0 ≤ C ∧
-      (∀ᵐ x ∂(DifferentialGeometry.Integral.Measure.riemannianMeasure (I := I) g
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M)),
-        ũ x =
-          DifferentialGeometry.Analysis.Parabolic.TensorSpectral.tensorChartComponentScalar
-            (I := I) (M := M) g r s T α Idx Jdx x) ∧
-      (∀ x : M, ‖ũ x‖ ≤ C *
-        (DifferentialGeometry.Analysis.Sobolev.Chart.wkpNormChart (I := I) (M := M) k 2
-          (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.tensorChartComponentScalar
-            (I := I) (M := M) g r s T α Idx Jdx)).toReal) := by
-  classical
-  let : MeasurableSpace M := borel M
-  have : BorelSpace M := ⟨rfl⟩
-  have h_smooth :
-      ContMDiff I 𝓘(ℝ, ℝ) ∞
-        (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.tensorChartComponentScalar
-          (I := I) (M := M) g r s T α Idx Jdx) :=
-    DifferentialGeometry.Analysis.Parabolic.TensorSpectral.tensorChartComponentScalar_contMDiff
-      (I := I) (M := M) g r s T α Idx Jdx
-  have h_meas :
-      Measurable
-        (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.tensorChartComponentScalar
-          (I := I) (M := M) g r s T α Idx Jdx) :=
-    h_smooth.continuous.measurable
-  have h_mem :
-      DifferentialGeometry.Analysis.Sobolev.Chart.MemWkpChart (I := I) (M := M) k 2
-        (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.tensorChartComponentScalar
-          (I := I) (M := M) g r s T α Idx Jdx) :=
-    DifferentialGeometry.Analysis.Sobolev.Chart.memWkpChart_of_contMDiff_k
-      (I := I) (M := M) (p := 2) (by norm_num) k h_smooth
-  exact DifferentialGeometry.Analysis.Sobolev.Chart.sobolev_embedding_chart_C0_Hk
-    (I := I) (M := M) g hk hreg h_meas h_mem
-
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in

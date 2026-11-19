@@ -473,7 +473,7 @@ private lemma pou_mul_sqrt_sum_triv_chart_cov_eq_pou_mul_sqrt_sum_chartRSTwistIn
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
-theorem exists_eLpNorm_sq_pou_mul_sum_triv_chart_cov_le_const_mul_h1NormSq
+theorem exists_eLpNorm_partitionOfUnity_mul_sum_trivialization_chart_covariant_le_const_mul_h1SobolevNorm
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ (S : SmoothCcTensorH1 g r s),
@@ -492,7 +492,7 @@ theorem exists_eLpNorm_sq_pou_mul_sum_triv_chart_cov_le_const_mul_h1NormSq
           ENNReal.ofReal C * (‖S‖₊ : ℝ≥0∞) := by
   classical
   obtain ⟨C, hC_nn, h_eL⟩ :=
-    exists_eLpNorm_chartPou_mul_sqrt_sum_chartRSTwistInv_cov_norm_sq_le_const_mul_h1Norm
+    exists_eLpNorm_chartPartitionOfUnity_mul_sqrt_sum_chartRSTwistInv_covariantNorm_sq_le_const_mul_h1SobolevNorm
       (I := I) (M := M) g r s α
   refine ⟨C, hC_nn, ?_⟩
   intro S

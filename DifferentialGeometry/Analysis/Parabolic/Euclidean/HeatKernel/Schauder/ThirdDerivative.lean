@@ -210,7 +210,7 @@ theorem heatD3_holder_bound (alpha : NNReal) {t : Real} (ht : 0 < t)
     _ = ‖u‖ * ‖v‖ * ‖w‖ *
         (‖x‖ ^ (alpha : Real) * heatD3Maj t x) := by ring
 
-theorem integral_holderD3 {alpha : NNReal} (halpha : alpha ≤ 1)
+theorem integral_thirdDerivative_holderBound {alpha : NNReal} (halpha : alpha ≤ 1)
     {t : Real} (ht : 0 < t) (u v w : V) :
     (∫ x : V, ‖heatD3 t u v w x‖ * ‖x‖ ^ (alpha : Real)) ≤
       ‖u‖ * ‖v‖ * ‖w‖ * holderThirdHeatScale alpha t *

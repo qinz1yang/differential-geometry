@@ -38,12 +38,6 @@ theorem integrableOn_bdd_mul_timeL2 {k : ℝ → ℝ} (hk : Continuous k)
   · rw [Icc_eq_empty (by linarith)]
     exact integrableOn_empty
 
-theorem intervalIntegrable_exp_mul_timeL2 (lam : ℝ) (f : timeL2 ℝ T) (hT : 0 ≤ T) :
-    IntervalIntegrable (fun s => Real.exp (lam * s) * f s) volume 0 T := by
-  refine MeasureTheory.IntegrableOn.intervalIntegrable ?_
-  rw [Set.uIcc_of_le hT]
-  exact integrableOn_bdd_mul_timeL2 (by fun_prop) f
-
 theorem intervalIntegrable_kernel_mul_timeL2 (lam t : ℝ) (f : timeL2 ℝ T)
     (a b : ℝ) (ha : a ∈ Set.Icc (0 : ℝ) T) (hb : b ∈ Set.Icc (0 : ℝ) T) :
     IntervalIntegrable (fun s => Real.exp (-(lam * (t - s))) * f s) volume a b := by

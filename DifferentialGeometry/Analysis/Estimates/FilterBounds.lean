@@ -25,13 +25,13 @@ theorem eventually_sub_div_le_of_pos {Tn σ R : ℕ → ℝ} {a : ℝ}
       have h1 : B / R n ≤ 1 / R n := div_le_div_of_nonneg_right (by linarith) (hR n).le
       linarith
 
-theorem eventually_sub_le_inv_nhdsLT {s R : ℝ} (hR : 0 < R) :
+theorem eventually_sub_le_inv_nhdsWithin_Iio {s R : ℝ} (hR : 0 < R) :
     ∀ᶠ t in 𝓝[<] s, s - t ≤ 1 / R ∧ t < s := by
   have hpos : 0 < 1 / R := by positivity
   filter_upwards [Ioo_mem_nhdsLT (show s - 1 / R < s by linarith)] with t ht
   exact ⟨by linarith [ht.1], ht.2⟩
 
-theorem exists_seq_of_frequently_of_eventually_nhdsLT {s : ℕ → ℝ} {Bad Good : ℕ → ℝ → Prop}
+theorem exists_seq_of_frequently_and_eventually_nhdsWithin_Iio {s : ℕ → ℝ} {Bad Good : ℕ → ℝ → Prop}
     (hB : ∀ m, ∃ᶠ t in 𝓝[<] s m, Bad m t) (hG : ∀ m, ∀ᶠ t in 𝓝[<] s m, Good m t) :
     ∃ t : ℕ → ℝ, ∀ m, Bad m (t m) ∧ Good m (t m) := by
   choose t ht using fun m => ((hB m).and_eventually (hG m)).exists

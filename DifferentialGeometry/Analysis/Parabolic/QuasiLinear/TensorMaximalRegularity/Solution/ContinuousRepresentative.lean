@@ -62,7 +62,7 @@ theorem exists_continuousOn_intermediate_representative
     rw [timeH1.piLpEquiv_toFun u i ht]
   · have hcoeff : ∀ᵐ t ∂timeMeasure T, ∀ i : ι, ∀ j,
         (U i).coeffFun j t = ((U i).highRegularity t).coeff j :=
-      ae_all_iff.mpr fun i => (U i).ae_coeffFun_eq_hiL2
+      ae_all_iff.mpr fun i => (U i).ae_coeffFun_eq_highRegularity_coeff
     have hproj : ∀ᵐ t ∂timeMeasure T, ∀ i : ι,
         (Lp.piLpEquiv (𝕜 := ℝ) (timeMeasure T) v i) t = v t i :=
       ae_all_iff.mpr fun i => Lp.piLpEquiv_apply (𝕜 := ℝ) (timeMeasure T) v i
