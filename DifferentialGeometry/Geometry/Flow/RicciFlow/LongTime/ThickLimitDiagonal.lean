@@ -24,9 +24,6 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-theorem model_complete (M : FiniteVolumeHyperbolicModel.{u}) :
-    MetricComplete (modelPointed M) := M.complete.complete
-
 theorem exists_diagonal (w : ℝ)
     (models : ℕ → FiniteVolumeHyperbolicModel.{u})
     (hactual : ∀ j, IsWThickLimit F w (models j)) :
@@ -68,7 +65,7 @@ theorem exists_diagonal (w : ℝ)
       rw [hcan j n]
       exact canonicalSourceData_referenceMetric_eq_limitMetric _ _
     have hcap := (Φ j).eventually_ball_subset_image_closed_ball (C j) href
-      (model_complete (models j)) (modelPointed (models j)).basepoint
+      ((models j).complete.complete) (modelPointed (models j)).basepoint
       (A := (j : ℝ) + 1) (R := 3 * ((j : ℝ) + 1)) (L := 2) (by norm_num)
       (by linarith [Nat.cast_nonneg (α := ℝ) j])
     have ht := (rows j).times_tendsto.eventually (eventually_gt_atTop (j : ℝ))

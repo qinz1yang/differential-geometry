@@ -47,7 +47,8 @@ theorem actualThickLimitsSequentiallyCompact_of_extraction
   let Y : PointedRiemannianSeq.{u, 0, 0} ThreeModel := ⟨fun j => modelPointed (models j)⟩
   let : ConnectedSpace (modelPointed M).M := M.connected
   obtain ⟨k, hk, Ψ, D, hD⟩ := exists_convergence_of_diagonal (Y := Y)
-    (model_complete M) σ hσ A C₀ hcan₀ B U hp hb hcap happrox
+    (show MetricComplete (modelPointed M) from M.complete.complete)
+    σ hσ A C₀ hcan₀ B U hp hb hcap happrox
   obtain ⟨D', hD'⟩ := exists_canonical_subseq_convergence Ψ D hD
   exact ⟨σ ∘ k, hσ.comp hk, M, hactual, Ψ.subseq, D', hD'⟩
 
