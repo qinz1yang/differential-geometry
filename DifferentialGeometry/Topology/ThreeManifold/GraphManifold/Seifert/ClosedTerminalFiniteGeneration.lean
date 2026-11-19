@@ -89,7 +89,7 @@ theorem surjective_map_seamTorusToLeft (m : Fin d.fillingCount) (t : Torus) :
     Function.Surjective (FundamentalGroup.map
       (B.presentation.seamTorusToLeft (B.seam m)) t) := by
   obtain ⟨f, hf, hcomp⟩ := B.exists_bijective_leafRetraction_with_seam m
-  exact surjective_fundamentalGroup_map_of_comp_eq _ f _ hcomp t (hf _).1
+  exact DifferentialGeometry.Topology.surjective_fundamentalGroup_map_of_comp_eq _ f _ hcomp t (hf _).1
     ((B.solid m).surjective_map_portMap t)
 
 def leafSeamIn {S : Set W.Carrier} (m : Fin d.fillingCount)
@@ -107,7 +107,7 @@ theorem surjective_map_leafSeamIn {S : Set W.Carrier} (m : Fin d.fillingCount)
   let e := preimageValHomeo S (B.presentation.leftRegion (B.seam m)) hLS
   have hcomp : (e : C(_, _)).comp (B.leafSeamIn m hLS) =
       B.presentation.seamTorusToLeft (B.seam m) := ContinuousMap.ext fun t => rfl
-  exact surjective_fundamentalGroup_map_of_comp_eq _ (e : C(_, _)) _ hcomp t
+  exact DifferentialGeometry.Topology.surjective_fundamentalGroup_map_of_comp_eq _ (e : C(_, _)) _ hcomp t
     (bijective_fundamentalGroupMap_homeomorph e _).1 (B.surjective_map_seamTorusToLeft m t)
 
 set_option backward.isDefEq.respectTransparency false in

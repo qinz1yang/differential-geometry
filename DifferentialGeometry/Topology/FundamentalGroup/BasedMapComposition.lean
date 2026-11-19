@@ -116,6 +116,17 @@ theorem injective_fundamentalGroup_map_of_comp_right {T Y Z : Type*}
   rw [hgf hab]
 
 
+theorem surjective_fundamentalGroup_map_of_comp_eq (s : C(X, Y)) (f : C(Y, Z)) (p : C(X, Z))
+    (h : f.comp s = p) (x : X) (hf : Function.Injective (FundamentalGroup.map f (s x)))
+    (hp : Function.Surjective (FundamentalGroup.map p x)) :
+    Function.Surjective (FundamentalGroup.map s x) := by
+  subst h
+  intro a
+  obtain ⟨b, hb⟩ := hp (FundamentalGroup.map f (s x) a)
+  refine ⟨b, hf ?_⟩
+  rw [← hb, DifferentialGeometry.Topology.fundamentalGroup_map_comp]
+  rfl
+
 theorem surjective_fundamentalGroup_map_of_comp (f : C(X, Y)) (g : C(Y, Z)) (x : X)
     (h : Function.Surjective (FundamentalGroup.map (g.comp f) x)) :
     Function.Surjective (FundamentalGroup.map g (f x)) := by

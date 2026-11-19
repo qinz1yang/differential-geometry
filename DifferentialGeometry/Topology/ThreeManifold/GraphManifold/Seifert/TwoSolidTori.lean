@@ -34,17 +34,6 @@ private theorem mapOfEq_rfl (f : C(X, Y)) (x : X) :
   rw [FundamentalGroup.mapOfEq_apply]
   exact Path.Homotopic.Quotient.cast_rfl_rfl _
 
-theorem surjective_fundamentalGroup_map_of_comp_eq (s : C(X, Y)) (f : C(Y, Z)) (p : C(X, Z))
-    (h : f.comp s = p) (x : X) (hf : Function.Injective (FundamentalGroup.map f (s x)))
-    (hp : Function.Surjective (FundamentalGroup.map p x)) :
-    Function.Surjective (FundamentalGroup.map s x) := by
-  subst h
-  intro a
-  obtain ⟨b, hb⟩ := hp (FundamentalGroup.map f (s x) a)
-  refine ⟨b, hf ?_⟩
-  rw [← hb, DifferentialGeometry.Topology.fundamentalGroup_map_comp]
-  rfl
-
 end FundamentalGroup
 
 theorem PlanarBase.simplyConnectedSpace_one (B : PlanarBase.{u} 1) :
@@ -603,8 +592,8 @@ theorem surjective_seamTorus_of_twoSolidTori (hext : G.externalCount = 0)
       Function.Surjective (FundamentalGroup.map (G.seamTorusToRight j) torusBase) := by
   obtain ⟨⟨f, hf, hfc⟩, ⟨g, hg, hgc⟩⟩ :=
     G.regionEquivPiece j hext hc (G.leftPiece_ne_rightPiece j PL)
-  refine ⟨surjective_fundamentalGroup_map_of_comp_eq _ f _ hfc torusBase (hf _).1 ?_,
-    surjective_fundamentalGroup_map_of_comp_eq _ g _ hgc torusBase (hg _).1 ?_⟩
+  refine ⟨DifferentialGeometry.Topology.surjective_fundamentalGroup_map_of_comp_eq _ f _ hfc torusBase (hf _).1 ?_,
+    DifferentialGeometry.Topology.surjective_fundamentalGroup_map_of_comp_eq _ g _ hgc torusBase (hg _).1 ?_⟩
   · rw [G.leftPortTorus_eq j PL]
     exact PL.surjective_map_portMap torusBase
   · rw [G.rightPortTorus_eq j PR]

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.FundamentalGroup.BasedMapComposition
 public import DifferentialGeometry.Topology.FundamentalGroup.Basic
 public import DifferentialGeometry.Topology.FundamentalGroup.CircleDegree
 public import DifferentialGeometry.Topology.FundamentalGroup.Conjugacy
@@ -1552,7 +1553,7 @@ theorem exists_inner_hom (B : SeifertBlock W d) {m m' : Fin d.fillingCount} (hmm
     ⟨fun w => ⟨⟨w.1, hCR w.2⟩, Or.inr w.2, Or.inr w.2⟩,
       (continuous_subtype_val.subtype_mk _).subtype_mk _⟩
   have hτ' : Function.Surjective (FundamentalGroup.map τ' torusBase) :=
-    surjective_fundamentalGroup_map_of_comp_eq τ' e
+    DifferentialGeometry.Topology.surjective_fundamentalGroup_map_of_comp_eq τ' e
       (B.presentation.seamTorusIn (B.seam m') _ le_rfl) (ContinuousMap.ext fun t => rfl) torusBase
       (injective_fundamentalGroup_map_of_leftInverse e e' (fun z => rfl) _)
       (B.presentation.bijective_seamTorusIn (B.seam m') _ rfl torusBase).2

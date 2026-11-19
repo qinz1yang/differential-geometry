@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFibre
+public import DifferentialGeometry.Topology.FundamentalGroup.BasedMapComposition
 public import DifferentialGeometry.Topology.FundamentalGroup.Conjugacy
 public import DifferentialGeometry.Topology.FundamentalGroup.MarkedMapComposition
 public import DifferentialGeometry.Topology.VanKampen.SeamGluing
@@ -67,7 +68,7 @@ theorem exists_hom_glue_region (A L : Set X) (hA : IsOpen A) (hL : IsOpen L)
         right_inv := fun _ => rfl
         continuous_toFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
         continuous_invFun := (continuous_subtype_val.subtype_mk _).subtype_mk _ }
-    exact surjective_fundamentalGroup_map_of_comp_eq τ (e : C(↑(U ∩ V), ↑(L ∩ A)))
+    exact DifferentialGeometry.Topology.surjective_fundamentalGroup_map_of_comp_eq τ (e : C(↑(U ∩ V), ↑(L ∩ A)))
       (closedTriangleCod sg (L ∩ A) hs) (ContinuousMap.ext fun t => rfl) torusBase
       (bijective_fundamentalGroupMap_homeomorph e _).1 hsπ
   let eU : C(U, L) := ⟨fun z => ⟨z.1.1, z.2⟩,
