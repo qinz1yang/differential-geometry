@@ -103,7 +103,7 @@ theorem hasParallelVariationFocalBound_of_focalJacobiBound
         (fun r : ℝ => parallelShift (I := I) g hEnorm y u W r t) 0 (1 : ℝ)) = 0 := by
     rw [hvel0, htrans, hbase0]
     rw [g.symm (intrinsicGeodesic (I := I) g hEnorm y u t)]
-    exact hWpar.2.2.2 t ht
+    exact hWpar.perp t ht
   have hshift : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) I ∞
       (fun p : ℝ × ℝ =>
         parallelShift (I := I) g hEnorm y u W p.2 (t + p.1)) :=
@@ -130,7 +130,7 @@ theorem hasParallelVariationFocalBound_of_focalJacobiBound
     · exact congrArg (parallelShift (I := I) g hEnorm y u W b) (add_zero t).symm
     · exact heq_of_eq (hfield b).symm
   have hcmp := hb (intrinsicGeodesic (I := I) g hEnorm y u t) (W t) hdist
-    (hWpar.2.2.1 t ht) (fun r : ℝ => parallelShift (I := I) g hEnorm y u W r t) hσeq
+    (hWpar.unit t ht) (fun r : ℝ => parallelShift (I := I) g hEnorm y u W r t) hσeq
     (fun r : ℝ => mfderiv 𝓘(ℝ, ℝ) I
       (fun s : ℝ => parallelShift (I := I) g hEnorm y u W r s) t (1 : ℝ))
     hJsm

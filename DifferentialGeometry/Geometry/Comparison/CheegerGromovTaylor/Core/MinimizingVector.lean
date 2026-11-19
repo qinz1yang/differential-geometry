@@ -162,16 +162,27 @@ theorem intrinsicCore_minimizingVec_regular_unique
         (x := (pt : E)) (y := (q : E)) (u := u) (v := v)
         hpt hq huL hvL huEnd hvEnd').symm
 
-def intrinsicCoreDistGermProp
+theorem intrinsicCore_dist_germ
     (g : SmoothRiemannianMetric I M)
     (hEnorm : ∀ (x : M) (v : TangentSpace I x),
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
-    (p : M) {R : Real} (hR : 0 < R)
+    (p : M) {R a K : Real} (hR : 0 < R) (h4aR : 4 * a < R)
     (hloc :
       IsLocalDiffeomorphOn 𝓘(Real, E) I ∞
         (intrinsicFramedExp (I := I) g hEnorm p)
         (Metric.ball (0 : E) R))
-    {pt q : intrinsicPullBall (E := E) R} : Prop :=
+    (hK : 0 ≤ K)
+    (hsmall : K * (2 * a) ^ 2 < (Real.pi / 2) ^ 2)
+    (hRm :
+      ∀ z : E, ‖z‖ < 3 * R / 4 →
+        Real.sqrt (Tensor0SBundle.normSq0S (I := I) g
+          (intrinsicFramedExp (I := I) g hEnorm p z) 4
+          (DifferentialGeometry.Geometry.Curvature.metricRm04At
+            (I := I) (M := M) g
+            (intrinsicFramedExp (I := I) g hEnorm p z))) ≤ K)
+    {pt q : intrinsicPullBall (E := E) R}
+    (hpt : pt ∈ intrinsicCore (E := E) R a)
+    (hq : q ∈ intrinsicCore (E := E) R a) :
     let gExt := intrinsicExtMetric (I := I) g hEnorm p hR hloc
     letI : RiemannianBundle
         (fun z : E ↦ TangentSpace 𝓘(Real, E) z) :=
@@ -198,30 +209,7 @@ def intrinsicCoreDistGermProp
         (fun z =>
           (1 / 2 : Real) *
             (riemannianEDistOf
-              (I := 𝓘(Real, E)) gExt (pt : E) z).toReal ^ 2)
-
-theorem intrinsicCore_dist_germ
-    (g : SmoothRiemannianMetric I M)
-    (hEnorm : ∀ (x : M) (v : TangentSpace I x),
-      ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
-    (p : M) {R a K : Real} (hR : 0 < R) (h4aR : 4 * a < R)
-    (hloc :
-      IsLocalDiffeomorphOn 𝓘(Real, E) I ∞
-        (intrinsicFramedExp (I := I) g hEnorm p)
-        (Metric.ball (0 : E) R))
-    (hK : 0 ≤ K)
-    (hsmall : K * (2 * a) ^ 2 < (Real.pi / 2) ^ 2)
-    (hRm :
-      ∀ z : E, ‖z‖ < 3 * R / 4 →
-        Real.sqrt (Tensor0SBundle.normSq0S (I := I) g
-          (intrinsicFramedExp (I := I) g hEnorm p z) 4
-          (DifferentialGeometry.Geometry.Curvature.metricRm04At
-            (I := I) (M := M) g
-            (intrinsicFramedExp (I := I) g hEnorm p z))) ≤ K)
-    {pt q : intrinsicPullBall (E := E) R}
-    (hpt : pt ∈ intrinsicCore (E := E) R a)
-    (hq : q ∈ intrinsicCore (E := E) R a) :
-    intrinsicCoreDistGermProp (I := I) g hEnorm p hR hloc (pt := pt) (q := q) := by
+              (I := 𝓘(Real, E)) gExt (pt : E) z).toReal ^ 2) := by
   let gExt := intrinsicExtMetric (I := I) g hEnorm p hR hloc
   let : RiemannianBundle
       (fun z : E ↦ TangentSpace 𝓘(Real, E) z) :=
@@ -248,7 +236,13 @@ theorem intrinsicCore_dist_germ
         (I := 𝓘(Real, E)) gExt z v
   let u :=
     minimizingVec (I := 𝓘(Real, E)) gExt hExt (pt : E) (q : E)
-  dsimp only [intrinsicCoreDistGermProp]
+  change ∃ B : ExponentialInverseBranch (I := 𝓘(Real, E)) gExt hExt (pt : E),
+      (u : E) ∈ B.hom.source ∧
+      branchEnergy (I := 𝓘(Real, E)) gExt B =ᶠ[𝓝 (q : E)]
+        (fun z =>
+          (1 / 2 : Real) *
+            (riemannianEDistOf
+              (I := 𝓘(Real, E)) gExt (pt : E) z).toReal ^ 2)
   have hru :=
     intrinsicCore_minimizingVec_regular_unique
       (I := I) g hEnorm p hR h4aR hloc hK hsmall hRm hpt hq

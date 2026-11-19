@@ -977,7 +977,7 @@ theorem hasSliceParallelTransport_of_hasSliceDefiningFamilies
         curveVelocity (I := I) τ s ∈ sliceTangent I (maxSliceLocus I C) (τ s) := fun s hs =>
       curveVelocity_mem_sliceTangent_Icc hτsm hL hs hτN
     exact forall_mem_sliceTangent_of_hasFamilies hEnorm hC hCclosed hfam hτsm
-      hξ.1 hξ.2.1 hτN hvel (left_mem_Icc.2 hL.le) hξ0 t ht
+      hξ.differentiableAt hξ.parallel hτN hvel (left_mem_Icc.2 hL.le) hξ0 t ht
   · rcases lt_or_ge L 0 with hLneg | hL0
     · exact absurd (le_trans ht.1 ht.2) (not_le.2 hLneg)
     · have hL0' : L = 0 := le_antisymm hL hL0

@@ -119,8 +119,8 @@ theorem exists_smooth_eq_of_isParallelPerpUnitField
   refine ⟨δ, hδ, V, ?_, hVpar, hVsmooth⟩
   exact parallel_transport_unique_of_eq_at_point (I := I) g
     (intrinsicGeodesic (I := I) g hEnorm y u) (N := 2) le_rfl hsm2
-    V ξ (fun t ht => hVdiff t (hsub ht)) hξ.1
-    (fun t ht => hVpar t (hsub ht)) hξ.2.1 ⟨le_rfl, hL.le⟩ hV0
+    V ξ (fun t ht => hVdiff t (hsub ht)) hξ.differentiableAt
+    (fun t ht => hVpar t (hsub ht)) hξ.parallel ⟨le_rfl, hL.le⟩ hV0
 
 omit [ConnectedSpace M] in
 theorem isJacobiAlong_parallelShift_velocity (g : SmoothRiemannianMetric I M)
@@ -226,7 +226,7 @@ theorem covDerivAlong_parallelShift_velocity_zero (g : SmoothRiemannianMetric I 
       (parallelShift_transverse_velocity_zero (I := I) g hEnorm y u ξ))
   have hzero : (covDerivAlong (I := I) g
       (intrinsicGeodesic (I := I) g hEnorm y u) ξ t₀ : E) = (0 : E) := by
-    rw [hξ.2.1 t₀ ht₀]
+    rw [hξ.parallel t₀ ht₀]
     rfl
   exact hcong.trans hzero
 

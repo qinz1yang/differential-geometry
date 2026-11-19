@@ -54,10 +54,10 @@ private theorem shiftT_isParallelPerpUnitField_mono
     {ξ : ∀ t : ℝ, TangentSpace I (intrinsicGeodesic (I := I) g hEnorm y u t)} {L L' : ℝ}
     (hξ : IsParallelPerpUnitField (I := I) g hEnorm y u ξ L) (hL : L' ≤ L) :
     IsParallelPerpUnitField (I := I) g hEnorm y u ξ L' :=
-  ⟨fun t ht => hξ.1 t (Icc_subset_Icc le_rfl hL ht),
-    fun t ht => hξ.2.1 t (Icc_subset_Icc le_rfl hL ht),
-    fun t ht => hξ.2.2.1 t (Icc_subset_Icc le_rfl hL ht),
-    fun t ht => hξ.2.2.2 t (Icc_subset_Icc le_rfl hL ht)⟩
+  ⟨fun t ht => hξ.differentiableAt t (Icc_subset_Icc le_rfl hL ht),
+    fun t ht => hξ.parallel t (Icc_subset_Icc le_rfl hL ht),
+    fun t ht => hξ.unit t (Icc_subset_Icc le_rfl hL ht),
+    fun t ht => hξ.perp t (Icc_subset_Icc le_rfl hL ht)⟩
 
 private theorem shiftT_no_escape
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
@@ -219,7 +219,7 @@ theorem hasOrthogonalBoundaryShiftTangent_relBoundary
       linarith
     have hvlen : Real.sqrt (g.inner (intrinsicGeodesic (I := I) g hEnorm y u l)
         (h • ξ l) (h • ξ l)) = h := by
-      rw [sqrt_gInner_smul_self (I := I) g _ hh0, hξ.2.2.1 l hlIcc, Real.sqrt_one, mul_one]
+      rw [sqrt_gInner_smul_self (I := I) g _ hh0, hξ.unit l hlIcc, Real.sqrt_one, mul_one]
     have hmem' : expMapIntrinsic (I := I) g hEnorm
         (intrinsicGeodesic (I := I) g hEnorm y u l) (h • ξ l) ∈ maxSliceLocus I C := by
       rwa [parallelShift_apply] at hmem
@@ -227,7 +227,7 @@ theorem hasOrthogonalBoundaryShiftTangent_relBoundary
       (by rw [hvlen]; exact lt_of_lt_of_le hhρ hmin3) hmem'
     have hperp : 0 ≤ g.inner (intrinsicGeodesic (I := I) g hEnorm y u l) (ξ l)
         (curveVelocity (I := I) (intrinsicGeodesic (I := I) g hEnorm y u) l) :=
-      le_of_eq (hξ.2.2.2 l hlIcc).symm
+      le_of_eq (hξ.perp l hlIcc).symm
     have hev := hsupp y hy u hu hend (ξ l) hperp
     have hIoo : Ioo (0 : ℝ) h ∈ 𝓝[>] (0 : ℝ) := Ioo_mem_nhdsGT hhpos
     have hcomb : ∀ᶠ z in 𝓝[>] (0 : ℝ),
@@ -255,7 +255,7 @@ theorem hasOrthogonalBoundaryShiftTangent_relBoundary
       rw [hPS s t]
       have h := dist_intrinsicGeodesic_le_speed_mul (I := I) g hEnorm
         (intrinsicGeodesic (I := I) g hEnorm y u t) (ξ t) hsIcc.1
-      rwa [hξ.2.2.1 t ⟨htIcc.1, le_trans htIcc.2 hlL.le⟩, Real.sqrt_one, one_mul] at h
+      rwa [hξ.unit t ⟨htIcc.1, le_trans htIcc.2 hlL.le⟩, Real.sqrt_one, one_mul] at h
     have hle : Metric.infDist (intrinsicGeodesic (I := I) g hEnorm y u t) (relBoundary I C)
         ≤ s := le_trans (Metric.infDist_le_dist_of_mem hsB) hspeed
     rw [(hτfacts t htIcc.1 htIcc.2).2] at hle

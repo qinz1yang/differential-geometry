@@ -398,7 +398,7 @@ theorem hasOrthogonalBoundaryShift_relBoundary
       linarith
     have hvlen : Real.sqrt (g.inner (intrinsicGeodesic (I := I) g hEnorm y u l)
         (h • ξ l) (h • ξ l)) = h := by
-      rw [sqrt_gInner_smul_self (I := I) g _ hh0, hξ.2.2.1 l hlIcc, Real.sqrt_one, mul_one]
+      rw [sqrt_gInner_smul_self (I := I) g _ hh0, hξ.unit l hlIcc, Real.sqrt_one, mul_one]
     have hmem' : expMapIntrinsic (I := I) g hEnorm
         (intrinsicGeodesic (I := I) g hEnorm y u l) (h • ξ l) ∈ maxSliceLocus I C := by
       rwa [parallelShift_apply] at hmem
@@ -406,7 +406,7 @@ theorem hasOrthogonalBoundaryShift_relBoundary
       (by rw [hvlen]; exact lt_of_lt_of_le hhρ hmin3) hmem'
     have hperp : 0 ≤ g.inner (intrinsicGeodesic (I := I) g hEnorm y u l) (ξ l)
         (curveVelocity (I := I) (intrinsicGeodesic (I := I) g hEnorm y u) l) :=
-      le_of_eq (hξ.2.2.2 l hlIcc).symm
+      le_of_eq (hξ.perp l hlIcc).symm
     have hev := hsupp y hy u hu hend (ξ l) hperp
     have hIoo : Ioo (0 : ℝ) h ∈ 𝓝[>] (0 : ℝ) := Ioo_mem_nhdsGT hhpos
     have hcomb : ∀ᶠ z in 𝓝[>] (0 : ℝ),

@@ -750,7 +750,8 @@ private theorem transport_edist_le
         intro t ht
         exact γp.extend_apply ht
       _ = riemannianEDistOf gPull x y :=
-        coreJoin_len g hEnorm p hR h4aR hloc hjoin hx hy
+        coreJoin_len g hEnorm p hR h4aR hloc hx hy
+          hspec.1 hspec.2.2.2.2.1 hspec.2.2.2.2.2.1
   change riemannianEDistOf (intrinsicPullMetric g hEnorm p hloc)
     (loopTransport g hEnorm p hL ha hfit hloc c hc hcLen x hx)
     (loopTransport g hEnorm p hL ha hfit hloc c hc hcLen y hy) ≤

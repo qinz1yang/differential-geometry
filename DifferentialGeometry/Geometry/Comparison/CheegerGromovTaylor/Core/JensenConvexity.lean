@@ -62,36 +62,6 @@ private theorem branchEnergy_inf
     with_unfolding_all exact (hgp.clm_apply hinv).clm_apply hinv
   with_unfolding_all exact contMDiffOn_const.mul hinner
 
-def IsCoreMinJoin
-    (g : SmoothRiemannianMetric I M)
-    (hEnorm : ∀ (x : M) (v : TangentSpace I x),
-      ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
-    (p : M) {R a : Real} (hR : 0 < R)
-    (hloc :
-      IsLocalDiffeomorphOn 𝓘(Real, E) I ∞
-        (intrinsicFramedExp (I := I) g hEnorm p)
-        (Metric.ball (0 : E) R))
-    (join :
-      intrinsicPullBall (E := E) R →
-      intrinsicPullBall (E := E) R →
-      Real → intrinsicPullBall (E := E) R) : Prop :=
-  ∀ x ∈ intrinsicCore (E := E) R a,
-  ∀ y ∈ intrinsicCore (E := E) R a,
-    ContMDiff 𝓘(Real, Real) 𝓘(Real, E) ∞ (join x y) ∧
-    IsGeodesicOn (I := 𝓘(Real, E))
-      (intrinsicPullMetric (I := I) g hEnorm p hloc)
-      (join x y) (Set.Icc (0 : Real) 1) ∧
-    join x y 0 = x ∧ join x y 1 = y ∧
-    (∀ t ∈ Set.Icc (0 : Real) 1,
-      ‖((join x y t : intrinsicPullBall (E := E) R) : E)‖ <
-        3 * R / 4) ∧
-    Set.EqOn
-      (fun t => ((join x y t : intrinsicPullBall (E := E) R) : E))
-      (intrinsicExtJoin (I := I) g hEnorm p hR hloc (x : E) (y : E))
-      (Set.Icc (0 : Real) 1) ∧
-    ∀ t ∈ Set.Icc (0 : Real) 1,
-      join x y t ∈ intrinsicCore (E := E) R a
-
 def intrinsicCoreJensenMinProp
     (g : SmoothRiemannianMetric I M)
     (hEnorm : ∀ (x : M) (v : TangentSpace I x),
@@ -119,7 +89,22 @@ def intrinsicCoreJensenMinProp
         intrinsicPullBall (E := E) R →
         intrinsicPullBall (E := E) R →
         Real → intrinsicPullBall (E := E) R,
-      IsCoreMinJoin (I := I) (a := a) g hEnorm p hR hloc join ∧
+      (∀ x ∈ intrinsicCore (E := E) R a,
+      ∀ y ∈ intrinsicCore (E := E) R a,
+        ContMDiff 𝓘(Real, Real) 𝓘(Real, E) ∞ (join x y) ∧
+        IsGeodesicOn (I := 𝓘(Real, E))
+          (intrinsicPullMetric (I := I) g hEnorm p hloc)
+          (join x y) (Set.Icc (0 : Real) 1) ∧
+        join x y 0 = x ∧ join x y 1 = y ∧
+        (∀ t ∈ Set.Icc (0 : Real) 1,
+          ‖((join x y t : intrinsicPullBall (E := E) R) : E)‖ <
+            3 * R / 4) ∧
+        Set.EqOn
+          (fun t => ((join x y t : intrinsicPullBall (E := E) R) : E))
+          (intrinsicExtJoin (I := I) g hEnorm p hR hloc (x : E) (y : E))
+          (Set.Icc (0 : Real) 1) ∧
+        ∀ t ∈ Set.Icc (0 : Real) 1,
+          join x y t ∈ intrinsicCore (E := E) R a) ∧
         ∀ pt ∈ intrinsicCore (E := E) R a,
           CenterOfMass.StrictMidJensenOn join
             (intrinsicCore (E := E) R a) (CenterOfMass.halfSqDist pt)
@@ -160,15 +145,6 @@ theorem intrinsicCore_jensen_min
     HopfRinow.riemMetricSpace
       (I := 𝓘(Real, E)) (M := intrinsicPullBall (E := E) R)
   dsimp only [intrinsicCoreJensenMinProp]
-  change
-    ∃ join :
-        intrinsicPullBall (E := E) R →
-        intrinsicPullBall (E := E) R →
-        Real → intrinsicPullBall (E := E) R,
-      IsCoreMinJoin (I := I) (a := a) g hEnorm p hR hloc join ∧
-        ∀ pt ∈ intrinsicCore (E := E) R a,
-          CenterOfMass.StrictMidJensenOn join
-            (intrinsicCore (E := E) R a) (CenterOfMass.halfSqDist pt)
   obtain ⟨L, h2aL, hbudget, hsmallL⟩ :=
     exists_short_scale h4aR hsmall
   obtain ⟨join, hjoin⟩ :=
@@ -482,11 +458,16 @@ theorem coreJoin_len
       intrinsicPullBall (E := E) R →
       intrinsicPullBall (E := E) R →
       Real → intrinsicPullBall (E := E) R}
-    (hjoin : IsCoreMinJoin (I := I) (a := a)
-      g hEnorm p hR hloc join)
     {x y : intrinsicPullBall (E := E) R}
     (hx : x ∈ intrinsicCore (E := E) R a)
-    (hy : y ∈ intrinsicCore (E := E) R a) :
+    (hy : y ∈ intrinsicCore (E := E) R a)
+    (hsm : ContMDiff 𝓘(Real, Real) 𝓘(Real, E) ∞ (join x y))
+    (hfence : ∀ t ∈ Set.Icc (0 : Real) 1,
+      ‖((join x y t : intrinsicPullBall (E := E) R) : E)‖ < 3 * R / 4)
+    (heq : Set.EqOn
+      (fun t => ((join x y t : intrinsicPullBall (E := E) R) : E))
+      (intrinsicExtJoin (I := I) g hEnorm p hR hloc (x : E) (y : E))
+      (Set.Icc (0 : Real) 1)) :
     let gPull := intrinsicPullMetric (I := I) g hEnorm p hloc
     letI : RiemannianBundle
         (fun z : intrinsicPullBall (E := E) R ↦
@@ -501,11 +482,10 @@ theorem coreJoin_len
     ⟨gPull.toRiemannianMetric⟩
   let γU : Real → intrinsicPullBall (E := E) R := join x y
   let γE : Real → E := fun t => (γU t : E)
-  have hspec := hjoin x hx y hy
   have hγU :
       ContMDiffOn 𝓘(Real, Real) 𝓘(Real, E) 1 γU
         (Set.Icc (0 : Real) 1) :=
-    (hspec.1.of_le (by decide)).contMDiffOn
+    (hsm.of_le (by decide)).contMDiffOn
   have hγE :
       ContMDiffOn 𝓘(Real, Real) 𝓘(Real, E) 1 γE
         (Set.Icc (0 : Real) 1) := by
@@ -553,7 +533,7 @@ theorem coreJoin_len
       (intrinsicExt_pathLen (I := I) g hEnorm p hR hloc hγE
         (fun t ht => by
           rw [Metric.mem_closedBall, dist_zero_right]
-          exact (hspec.2.2.2.2.1 t ht).le))
+          exact (hfence t ht).le))
   have hjoinLen :
       Manifold.pathELength 𝓘(Real, E)
           (intrinsicExtJoin (I := I) g hEnorm p hR hloc (x : E) (y : E))
@@ -582,7 +562,7 @@ theorem coreJoin_len
     _ = Manifold.pathELength 𝓘(Real, E)
           (intrinsicExtJoin (I := I) g hEnorm p hR hloc
             (x : E) (y : E)) 0 1 :=
-      Manifold.pathELength_congr hspec.2.2.2.2.2.1
+      Manifold.pathELength_congr heq
     _ = riemannianEDistOf
           (I := 𝓘(Real, E)) gExt (x : E) (y : E) := hjoinLen
     _ = riemannianEDistOf

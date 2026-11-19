@@ -159,7 +159,7 @@ theorem parallelShift_mem_maxSliceLocus_of_sliceParallelTransport
     {h : ℝ} (hh : |h| < Metric.infDist (intrinsicGeodesic (I := I) g hEnorm y u t)
       (relBoundary I C)) :
     parallelShift (I := I) g hEnorm y u ξ h t ∈ maxSliceLocus I C :=
-  parallelShift_mem_maxSliceLocus hEnorm hC hCclosed (hτ t ht) (hξ.2.2.1 t ht)
+  parallelShift_mem_maxSliceLocus hEnorm hC hCclosed (hτ t ht) (hξ.unit t ht)
     (hpar y u ξ L hξ hτ hξ0 t ht) hh
 
 end DifferentialGeometry.Geometry.Topology

@@ -237,8 +237,8 @@ theorem exists_smooth_isParallelPerpUnitField (g : SmoothRiemannianMetric I M)
     W hWsm t, fun t ht => ?_, fun t ht => ?_, fun t ht => ?_⟩, hWsm⟩
   · rw [covDerivAlong_congr_of_eventuallyEq (I := I) g _ (hWnhds t ht)]
     exact hVpar t ⟨by linarith [ht.1, hδ], by linarith [ht.2, hδ]⟩
-  · rw [hWξ t ht]; exact hξ.2.2.1 t ht
-  · rw [hWξ t ht]; exact hξ.2.2.2 t ht
+  · rw [hWξ t ht]; exact hξ.unit t ht
+  · rw [hWξ t ht]; exact hξ.perp t ht
 
 omit [ConnectedSpace M] in
 theorem contMDiff_parallelShift (g : SmoothRiemannianMetric I M)

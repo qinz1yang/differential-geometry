@@ -106,19 +106,19 @@ theorem exists_parallel_perp_unit_field
     exact perp_to_velocity_preserved_of_parallel (I := I) g τ hsm hgeo V
       hVdiff hVpar hperp0 t ht
 
-def IsParallelPerpUnitField (g : SmoothRiemannianMetric I M)
+structure IsParallelPerpUnitField (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) (y : M) (u : TangentSpace I y)
     (ξ : ∀ t : ℝ, TangentSpace I (intrinsicGeodesic (I := I) g hEnorm y u t))
-    (L : ℝ) : Prop :=
-  (∀ t ∈ Icc (0 : ℝ) L, DifferentiableAt ℝ
-      (chartRepAt (I := I) (intrinsicGeodesic (I := I) g hEnorm y u) ξ t) t) ∧
-    (∀ t ∈ Icc (0 : ℝ) L,
-      covDerivAlong (I := I) g (intrinsicGeodesic (I := I) g hEnorm y u) ξ t = 0) ∧
-    (∀ t ∈ Icc (0 : ℝ) L,
-      g.inner (intrinsicGeodesic (I := I) g hEnorm y u t) (ξ t) (ξ t) = 1) ∧
-    (∀ t ∈ Icc (0 : ℝ) L,
-      g.inner (intrinsicGeodesic (I := I) g hEnorm y u t) (ξ t)
-        (curveVelocity (I := I) (intrinsicGeodesic (I := I) g hEnorm y u) t) = 0)
+    (L : ℝ) : Prop where
+  differentiableAt : ∀ t ∈ Icc (0 : ℝ) L, DifferentiableAt ℝ
+    (chartRepAt (I := I) (intrinsicGeodesic (I := I) g hEnorm y u) ξ t) t
+  parallel : ∀ t ∈ Icc (0 : ℝ) L,
+    covDerivAlong (I := I) g (intrinsicGeodesic (I := I) g hEnorm y u) ξ t = 0
+  unit : ∀ t ∈ Icc (0 : ℝ) L,
+    g.inner (intrinsicGeodesic (I := I) g hEnorm y u t) (ξ t) (ξ t) = 1
+  perp : ∀ t ∈ Icc (0 : ℝ) L,
+    g.inner (intrinsicGeodesic (I := I) g hEnorm y u t) (ξ t)
+      (curveVelocity (I := I) (intrinsicGeodesic (I := I) g hEnorm y u) t) = 0
 
 omit [ConnectedSpace M] in
 theorem exists_isParallelPerpUnitField
@@ -129,7 +129,7 @@ theorem exists_isParallelPerpUnitField
       ξ 0 = w ∧ IsParallelPerpUnitField (I := I) g hEnorm y u ξ L := by
   obtain ⟨ξ, h0, h1, h2, h3, h4⟩ :=
     exists_parallel_perp_unit_field (I := I) g hEnorm u w hw huw hL
-  exact ⟨ξ, h0, h1, h2, h3, h4⟩
+  exact ⟨ξ, h0, ⟨h1, h2, h3, h4⟩⟩
 
 def parallelShift (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) (y : M) (u : TangentSpace I y)
