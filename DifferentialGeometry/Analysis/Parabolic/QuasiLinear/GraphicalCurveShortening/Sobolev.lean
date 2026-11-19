@@ -64,12 +64,6 @@ theorem _root_.DeGiorgi.MemW1pWitness.graphDiffusionCoefficientSubOne_weakGrad
   rw [deriv_centeredGraphDiffusionCoefficient]
   rfl
 
-theorem graphDiffusionCoefficient_sub_one_memW1p
-    {Ω : Set E} (hΩ : IsOpen Ω) {u : E → ℝ}
-    (hu : DeGiorgi.MemW1p 2 u Ω) :
-    DeGiorgi.MemW1p 2 (fun x => graphDiffusionCoefficient (u x) - 1) Ω :=
-  (hu.someWitness.graphDiffusionCoefficientSubOne hΩ).memW1p
-
 theorem hasWeakPartialDeriv_graphDiffusionCoefficient_sub_one
     {Ω : Set E} (hΩ : IsOpen Ω) {u : E → ℝ}
     (hu : DeGiorgi.MemW1pWitness 2 u Ω) (i : Fin d) :

@@ -135,14 +135,6 @@ theorem memLp_fderiv_of_contDiffOn_of_memW1p
   exact hsum.mono' (measurable_fderiv ℝ v).aestronglyMeasurable
     (Eventually.of_forall fun x => norm_le_sum_norm_columns (fderiv ℝ v x))
 
-theorem integrableOn_norm_fderiv_sq_of_contDiffOn_of_memW1p
-    {Ω : Set (EuclideanSpace ℝ (Fin d))} (hΩ : IsOpen Ω)
-    {v : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ ι}
-    (hv : ∀ i, DeGiorgi.MemW1pWitness 2 (fun x => v x i) Ω)
-    (hvc : ContDiffOn ℝ 1 v Ω) :
-    IntegrableOn (fun x => ‖fderiv ℝ v x‖ ^ 2) Ω :=
-  (memLp_fderiv_of_contDiffOn_of_memW1p (by norm_num) hΩ hv hvc).norm.integrable_sq
-
 theorem integrableOn_norm_fderiv_comp_complex_repr_sq_of_contDiffOn_of_memW1p
     {v : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ ι} {R : ℝ}
     (hv : ∀ i, DeGiorgi.MemW1pWitness 2 (fun x => v x i) (Metric.ball 0 R))
@@ -160,7 +152,7 @@ theorem integrableOn_norm_fderiv_comp_complex_repr_sq_of_contDiffOn_of_memW1p
       Metric.isOpen_ball.measurableSet
     rwa [hpre] at h
   have hi := hmp.integrable_comp_of_integrable
-    (integrableOn_norm_fderiv_sq_of_contDiffOn_of_memW1p Metric.isOpen_ball hv hvc)
+    ((memLp_fderiv_of_contDiffOn_of_memW1p (by norm_num) Metric.isOpen_ball hv hvc).norm.integrable_sq)
   have heq (z : ℂ) : ‖fderiv ℝ (v ∘ e) z‖ = ‖fderiv ℝ v (e z)‖ := by
     have hd : fderiv ℝ (v ∘ e) z = (fderiv ℝ v (e z)).comp e.toContinuousLinearMap :=
       e.toContinuousLinearEquiv.comp_right_fderiv (f := v) (x := z)

@@ -134,7 +134,7 @@ theorem strongPair_norm_toFun_le_timeL2
   have hnon := div_nonneg (norm_nonneg u.toFunL2) (Real.sqrt_nonneg t)
   nlinarith [sq_nonneg (‖u.toFun t‖ + ‖u.toFunL2‖ / Real.sqrt t)]
 
-theorem strongPair_sobolev_norm_le_timeL2
+theorem tensorHeatSemigroupHs_apply_norm_le_timeL2
     (u : timeH1 (TensorHs g r s a) T)
     (U : timeL2 (TensorHs g r s (a + 2)) T)
     (hU : timeL2Inclusion (g := g) (r := r) (s := s)

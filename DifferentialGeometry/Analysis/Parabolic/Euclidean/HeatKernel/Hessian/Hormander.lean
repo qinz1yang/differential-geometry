@@ -125,7 +125,7 @@ theorem heatD2_one_bound {t : ℝ} (ht : 0 < t) (v w x : V) :
       mul_le_mul_of_nonneg_right (heatD2_bound ht v w x) (norm_nonneg x)
     _ = ‖v‖ * ‖w‖ * (‖x‖ * heatD2Maj t x) := by ring
 
-theorem integral_oneD2 {t : ℝ} (ht : 0 < t) (v w : V) :
+theorem integral_heatD2_norm_mul_norm_le {t : ℝ} (ht : 0 < t) (v w : V) :
     (∫ x : V, ‖heatD2 t v w x‖ * ‖x‖) ≤
       ‖v‖ * ‖w‖ * (heatScale t)⁻¹ * heatC2One V := by
   have hmajor : Integrable
