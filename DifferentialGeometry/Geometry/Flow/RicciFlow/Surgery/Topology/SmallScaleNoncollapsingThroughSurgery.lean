@@ -14,7 +14,9 @@ public import DifferentialGeometry.Topology.ThreeManifold.EventData
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitData
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StageComponentSimplyConnected
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Width.SurgeryWidthEvolution
+public import DifferentialGeometry.Geometry.Manifold.OrientedThreeStage.ComponentSimplyConnected
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
 
 @[expose] public section
@@ -501,6 +503,16 @@ theorem exists_initial_layer_noncollapsed_of_initialIdentification
         gcongr
     _ ≤ _ := hv
     _ ≤ _ := MeasureTheory.measure_mono (DifferentialGeometry.riemannianBallOf_mono _ _ (min_le_left _ _))
+
+private theorem RetainedCoreHistory.simplyConnectedSpace_connectedComponent_stage
+    {P₀ : OrientedThreeStage.{u}} [SimplyConnectedSpace P₀.Carrier] {g₀ : P₀.Metric}
+    {B : ℝ} {p₀ : CutoffParameters} {δbound ρbound : ℝ} (H : RetainedCoreHistory.{u})
+    (hH : H.InCutoffClass (P₀ := P₀) g₀ B p₀ δbound ρbound) (j : Fin (H.eventCount + 1))
+    (x : (H.stage j).Carrier) : SimplyConnectedSpace (connectedComponent x) := by
+  let h0 := Extinction.Width.initialIdentification_components_simplyConnected P₀ g₀
+    H.toHistory hH.1.some
+  have := rfs_simply_connected_history H.toHistory h0 j (ConnectedComponents.mk x)
+  exact (H.stage j).simplyConnectedSpace_connectedComponent x
 
 theorem smallScaleNoncollapsingThroughSurgery_of_simplyConnectedSpace
     (P₀ : OrientedThreeStage.{u}) [SimplyConnectedSpace P₀.Carrier] (g₀ : P₀.Metric) :
