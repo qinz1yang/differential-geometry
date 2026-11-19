@@ -9,6 +9,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Anci
 public import DifferentialGeometry.Analysis.Calculus.DifferentialInequalityStability
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Geometry.Metric.Isometry.PartialDiffeomorph
+public import DifferentialGeometry.Geometry.Metric.BallChain
 public import DifferentialGeometry.Geometry.Neck.RelativeNeckPath
 public import DifferentialGeometry.Geometry.Neck.SpatialTolerance
 public import DifferentialGeometry.Topology.Connected.MonotoneCover
@@ -475,26 +476,6 @@ private local instance opensSigmaCompactTransfer {Y : Type*} [TopologicalSpace Y
     [ChartedSpace ThreeSpace Y] [SigmaCompactSpace Y] (U : Opens Y) : SigmaCompactSpace U :=
   isSigmaCompact_iff_sigmaCompactSpace.mp (Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel U.isOpen)
 
-theorem monotone_and_cover_of_riemannianBallOf_eq {P : PointedRiemannianManifold.{w, 0, 0} ThreeSpaceModel}
-    (hconn : ConnectedSpace P.M) {V : ℕ → Opens P.M}
-    (hV : ∀ k, (V k : Set P.M) = riemannianBallOf P.metric P.basepoint (((k + 1 : ℕ) : ℝ) / 2)) :
-    Monotone V ∧ ∀ x : P.M, ∃ k, x ∈ V k := by
-  refine ⟨fun k l hkl z hz => ?_, fun x => ?_⟩
-  · change z ∈ (V l : Set P.M)
-    have hz' : z ∈ (V k : Set P.M) := hz
-    rw [hV] at hz' ⊢
-    refine DifferentialGeometry.riemannianBallOf_mono _ _ ?_ hz'
-    have : ((k + 1 : ℕ) : ℝ) ≤ ((l + 1 : ℕ) : ℝ) := by exact_mod_cast Nat.add_le_add_right hkl 1
-    linarith
-  · have hne := riemannianEDistOf_ne_top P.metric P.basepoint x
-    obtain ⟨k, hk⟩ := exists_nat_gt (2 * (riemannianEDistOf P.metric P.basepoint x).toReal)
-    refine ⟨k, ?_⟩
-    change x ∈ (V k : Set P.M)
-    rw [hV]
-    refine (ENNReal.lt_ofReal_iff_toReal_lt hne).mpr ?_
-    push_cast
-    linarith
-
 end PointedWitnessTransfer
 
 theorem neckAlternatives_of_spatialCanonicalWitness {M : Type v} [TopologicalSpace M]
@@ -788,7 +769,7 @@ theorem neck_alternatives_of_local_flow_limit {alpha : ℝ} (halpha : 0 < alpha)
   have hC2le : C2 ≤ C2' := le_max_left _ _
   have ha : 0 < a := by linarith only [hxq, le_max_right q 1]
   have hqa : q < a / 4 := by linarith only [hxq, le_max_left q 1]
-  obtain ⟨hVmono, hVcover⟩ := monotone_and_cover_of_riemannianBallOf_eq hconn hV
+  obtain ⟨hVmono, hVcover⟩ := Geometry.Metric.monotone_and_cover_of_riemannianBallOf_eq hconn hV
   have hgs := hcomplete s hs
   obtain ⟨R, δ, ε, hR, hδ, hε, hεa, hcore⟩ :=
     exists_neck_alternatives_transfer_constants.{w} halpha hsmall hC2 ha
@@ -1014,7 +995,7 @@ theorem _root_.DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.exi
   obtain ⟨hcone, hcomplete⟩ :=
     ancient_pointed_flow_limit_curvatureOperator_nonnegative_and_complete hf hPc hconn hV hG0
       hGsol hψ hconv hQ hPhi hpinch
-  obtain ⟨hVmono, hVcover⟩ := monotone_and_cover_of_riemannianBallOf_eq hconn hV
+  obtain ⟨hVmono, hVcover⟩ := Geometry.Metric.monotone_and_cover_of_riemannianBallOf_eq hconn hV
   have hW' : ∀ k : ℕ, ∀ᶠ n in atTop, ∀ s ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0, s ∉ E n →
       ∀ z : W k n, (z : (X.obj n).M) ∈
         riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint ((k + 1 : ℕ) : ℝ) →

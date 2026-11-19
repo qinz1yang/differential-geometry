@@ -353,7 +353,7 @@ theorem exists_subseq_windowAnchorBound_of_depthExtendable_kappaC
           (Filter.eventually_map.mpr hKev))) hPhi
       (fun D T hD hT => hσ.tendsto_atTop.eventually (hpinch D T hD hT))
   let _ : ConnectedSpace P.M := hconn
-  obtain ⟨hVmono, hVcover⟩ := Geometry.Neck.monotone_and_cover_of_riemannianBallOf_eq hconn hV
+  obtain ⟨hVmono, hVcover⟩ := Geometry.Metric.monotone_and_cover_of_riemannianBallOf_eq hconn hV
   obtain ⟨Gl, hGlsol, hGlres⟩ :=
     exists_openClosed_solution_of_compatible_open_cover_of_depth_schedule hT V hVmono hVcover
       Gloc hGsol hGcompat

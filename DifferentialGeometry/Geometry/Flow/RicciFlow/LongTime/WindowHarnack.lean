@@ -339,7 +339,7 @@ theorem harnack_window_limit
   obtain ⟨C, hC⟩ := exists_uniform_scalar_bound_of_local_flow_limit_on_window hf F Cd hcan hPc
     hconn hV hVF hφF hWF hT hτ hcτ hcmono hcT hG0 hGsol hψ hconv hsol hQ hPhi hpinch hLip hζ hE
     heps hC2 hκ hW hderiv hpar happrox
-  obtain ⟨hVmono, hVcover⟩ := Geometry.Neck.monotone_and_cover_of_riemannianBallOf_eq hconn hV
+  obtain ⟨hVmono, hVcover⟩ := Geometry.Metric.monotone_and_cover_of_riemannianBallOf_eq hconn hV
   have hcone := curvatureOperator_nonnegative_of_local_pinching_limit_on_window hf hVmono hVcover
     hcmono hcT hψ hconv hQ hPhi hpinch
   have hcompl0 : RiemannianMetricComplete (G 0) := by
@@ -442,7 +442,7 @@ theorem drift_window_limit
     (eps := eps) (qW := qW) (C2 := C2) (qD := qD) (Ctime := Ctime) (κ := κ)
     hf F Cd hcan hPc hconn hV hVF hφF hWF hT hτ hcτ hcmono hcT hG0 hGsol hψ hconv hsol hQ
     hPhi hpinch hLip hζ hE heps hC2 hκ hW hderiv hpar happrox
-  obtain ⟨hVmono, hVcover⟩ := Geometry.Neck.monotone_and_cover_of_riemannianBallOf_eq hconn hV
+  obtain ⟨hVmono, hVcover⟩ := Geometry.Metric.monotone_and_cover_of_riemannianBallOf_eq hconn hV
   have hcone : ∀ t ∈ Ioc (-T) 0, ∀ x : P.M,
       metricAlgebraicCurvatureTensorAt (G t) x ∈ algebraicCurvatureOperatorNonnegativeCone :=
     curvatureOperator_nonnegative_of_local_pinching_limit_on_window hf hVmono hVcover

@@ -105,7 +105,7 @@ open DifferentialGeometry.Geometry.Neck (SpatialNeck)
 open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
 open DifferentialGeometry.Geometry.Neck (neckModelTolerance)
 open DifferentialGeometry.Geometry.Neck (neckModelTolerance_le)
-open DifferentialGeometry.Geometry.Neck (monotone_and_cover_of_riemannianBallOf_eq)
+open DifferentialGeometry.Geometry.Metric (monotone_and_cover_of_riemannianBallOf_eq)
 open DifferentialGeometry.Geometry.Neck (exists_scalar_bound_of_curvatureOperator_nonnegative_of_neck_alternatives)
 open DifferentialGeometry.CheegerGromovCompactness (neck_alternatives_of_local_flow_limit_at_shifted_times)
 open DifferentialGeometry.CheegerGromovCompactness (tendsto_metricDerivNormSupOn_localPull_shifted_to_zero_of_time_lipschitz)
@@ -159,7 +159,7 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule
     exists_local_pointed_flow_limits_with_time_lipschitz_survivor_maps_of_depth_schedule
       H t y R hR hRlim τ hτ htraced hκ hρ hsliver hnc hPhi hpinch
   let _ : ConnectedSpace P.M := hconn
-  obtain ⟨hVmono, hVcover⟩ := Geometry.Neck.monotone_and_cover_of_riemannianBallOf_eq hconn hV
+  obtain ⟨hVmono, hVcover⟩ := Geometry.Metric.monotone_and_cover_of_riemannianBallOf_eq hconn hV
   have hβτ : ∀ k : ℕ, 0 < ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) * τ k := fun k =>
     mul_pos (by positivity) (hτ k)
   have hβτle : ∀ k : ℕ, ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) * τ k ≤ τ k := fun k => by

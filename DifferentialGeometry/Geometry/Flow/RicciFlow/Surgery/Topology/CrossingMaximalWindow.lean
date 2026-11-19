@@ -433,7 +433,7 @@ theorem exists_uniform_scalar_bound_of_local_flow_limit_on_window
     linarith only [halpha_def, this]
   have hnmt : Geometry.Neck.neckModelTolerance alpha < 1 / 11 :=
     (Geometry.Neck.neckModelTolerance_le alpha).trans_lt (by linarith only [halpha, hsmall])
-  obtain ⟨hVmono, hVcover⟩ := Geometry.Neck.monotone_and_cover_of_riemannianBallOf_eq hconn hV
+  obtain ⟨hVmono, hVcover⟩ := Geometry.Metric.monotone_and_cover_of_riemannianBallOf_eq hconn hV
   have hcone := curvatureOperator_nonnegative_of_local_pinching_limit_on_window hf hVmono hVcover
     hcmono hcT hψ hconv hQ hPhi hpinch
   have hcompl0 : RiemannianMetricComplete (G 0) := by

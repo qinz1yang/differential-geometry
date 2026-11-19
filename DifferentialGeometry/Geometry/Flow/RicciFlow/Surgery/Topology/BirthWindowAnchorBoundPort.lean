@@ -116,7 +116,7 @@ theorem exists_subseq_windowAnchorBound_at_birth_of_depthExtendable
       (fun m v hv z => RetainedCoreHistory.curvatureOperatorLowerBoundAt_before_of_eventSlabsPinched
         (H (σ m)) (hpinch (σ m)) (hlast (σ m)) v hv z)
   let _ : ConnectedSpace P.M := hconn
-  obtain ⟨hVmono, hVcover⟩ := Geometry.Neck.monotone_and_cover_of_riemannianBallOf_eq hconn hV
+  obtain ⟨hVmono, hVcover⟩ := Geometry.Metric.monotone_and_cover_of_riemannianBallOf_eq hconn hV
   obtain ⟨Gl, hGlsol, hGlres⟩ :=
     exists_openClosed_solution_of_compatible_open_cover_of_depth_schedule hT V hVmono hVcover
       Gloc hGsol hGcompat

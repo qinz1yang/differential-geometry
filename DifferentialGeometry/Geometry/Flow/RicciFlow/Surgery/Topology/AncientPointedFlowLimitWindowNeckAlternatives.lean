@@ -268,7 +268,7 @@ theorem neck_alternatives_of_local_flow_limit_on_window {alpha : ℝ} (halpha : 
   have hqa : q < a / 4 := by linarith [le_max_left q 1]
   by_cases hcptP : CompactSpace P.M
   · exact Or.inr (Or.inr hcptP)
-  obtain ⟨hVmono, hVcover⟩ := Geometry.Neck.monotone_and_cover_of_riemannianBallOf_eq hconn hV
+  obtain ⟨hVmono, hVcover⟩ := Geometry.Metric.monotone_and_cover_of_riemannianBallOf_eq hconn hV
   have hgs := hcomplete s hs
   obtain ⟨R, δ, ε, hR, hδ, hε, hεa, hcore⟩ :=
     exists_neck_alternatives_transfer_constants_near.{w} halpha hsmall hC2 ha

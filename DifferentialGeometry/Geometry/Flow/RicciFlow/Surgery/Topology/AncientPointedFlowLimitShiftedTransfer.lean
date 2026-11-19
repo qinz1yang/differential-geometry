@@ -404,7 +404,7 @@ theorem _root_.DifferentialGeometry.CheegerGromovCompactness.neck_alternatives_o
   have hC2le : C2 ≤ C2' := le_max_left _ _
   have ha : 0 < a := by linarith only [hxq, le_max_right q 1]
   have hqa : q < a / 4 := by linarith only [hxq, le_max_left q 1]
-  obtain ⟨hVmono, hVcover⟩ := Geometry.Neck.monotone_and_cover_of_riemannianBallOf_eq hconn hV
+  obtain ⟨hVmono, hVcover⟩ := Geometry.Metric.monotone_and_cover_of_riemannianBallOf_eq hconn hV
   have hgs := hcomplete s hs
   obtain ⟨R, δ, ε, hR, hδ, hε, hεa, hcore⟩ :=
     Geometry.Neck.exists_neck_alternatives_transfer_constants.{w} halpha hsmall hC2 ha
@@ -624,7 +624,7 @@ theorem exists_scalar_bound_of_ancient_pointed_flow_limit_of_approximants_of_tim
   obtain ⟨hcone, hcomplete⟩ :=
     ancient_pointed_flow_limit_curvatureOperator_nonnegative_and_complete hf hPc hconn hV hG0
       hGsol hψ hconv hQ hPhi hpinch
-  obtain ⟨hVmono, hVcover⟩ := Geometry.Neck.monotone_and_cover_of_riemannianBallOf_eq hconn hV
+  obtain ⟨hVmono, hVcover⟩ := Geometry.Metric.monotone_and_cover_of_riemannianBallOf_eq hconn hV
   have hW' : ∀ k : ℕ, ∀ᶠ n in atTop, ∀ s ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0, s ∉ E n →
       ∀ z : W k n, (z : (X.obj n).M) ∈
         riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint ((k + 1 : ℕ) : ℝ) →

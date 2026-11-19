@@ -6,6 +6,9 @@ public import DifferentialGeometry.Geometry.Geodesic.SeedSegment
 public import DifferentialGeometry.Geometry.Metric.ForwardTransfer
 public import DifferentialGeometry.Geometry.Metric.RestrictionDistance
 public import DifferentialGeometry.Geometry.Metric.Distance.Basic
+public import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
+public import DifferentialGeometry.Topology.ThreeManifold.CapCore
 public import DifferentialGeometry.Analysis.Calculus.Sequences.Basic
 
 @[expose] public section
@@ -15,6 +18,8 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set TopologicalSpace
+open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Topology.Manifold
 open scoped ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.Geometry.Metric
@@ -354,5 +359,32 @@ theorem riemannianEDistOf_lt_geomSeries_of_chain {E : Type*} [NormedAddCommGroup
     (DifferentialGeometry.Analysis.Calculus.Sequences.sum_range_one_div_sqrt_mul_lt hD hQ n)
 
 end BallChain
+
+universe w
+
+attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
+  PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
+  PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
+
+theorem monotone_and_cover_of_riemannianBallOf_eq {P : PointedRiemannianManifold.{w, 0, 0} ThreeSpaceModel}
+    (hconn : ConnectedSpace P.M) {V : ℕ → Opens P.M}
+    (hV : ∀ k, (V k : Set P.M) = riemannianBallOf P.metric P.basepoint (((k + 1 : ℕ) : ℝ) / 2)) :
+    Monotone V ∧ ∀ x : P.M, ∃ k, x ∈ V k := by
+  refine ⟨fun k l hkl z hz => ?_, fun x => ?_⟩
+  · change z ∈ (V l : Set P.M)
+    have hz' : z ∈ (V k : Set P.M) := hz
+    rw [hV] at hz' ⊢
+    refine DifferentialGeometry.riemannianBallOf_mono _ _ ?_ hz'
+    have : ((k + 1 : ℕ) : ℝ) ≤ ((l + 1 : ℕ) : ℝ) := by exact_mod_cast Nat.add_le_add_right hkl 1
+    linarith
+  · have hne := riemannianEDistOf_ne_top P.metric P.basepoint x
+    obtain ⟨k, hk⟩ := exists_nat_gt (2 * (riemannianEDistOf P.metric P.basepoint x).toReal)
+    refine ⟨k, ?_⟩
+    change x ∈ (V k : Set P.M)
+    rw [hV]
+    refine (ENNReal.lt_ofReal_iff_toReal_lt hne).mpr ?_
+    push_cast
+    linarith
+
 
 end DifferentialGeometry.Geometry.Metric
