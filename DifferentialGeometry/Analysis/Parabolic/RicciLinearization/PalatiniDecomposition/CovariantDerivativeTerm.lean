@@ -151,6 +151,27 @@ def cometricDoublePairTraceCoefficient
     (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 2)
     (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 4)
 
+section
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+  [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
+  [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
+
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
+theorem cometricDoublePairTraceCoefficient_eq_ccOperatorFieldComp_pureTrace
+    (g gm : SmoothRiemannianMetric I M) :
+    cometricDoublePairTraceCoefficient (I := I) (M := M) g gm =
+      ccOperatorFieldComp (I := I) (M := M) g 6 4 2
+        (pureTrace (I := I) (M := M) g gm 2)
+        (pureTrace (I := I) (M := M) g gm 4) := by
+  rfl
+
+end
+
 omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
 lemma palatiniPairTraceOp_apply_toModel (g₀ gm : SmoothRiemannianMetric I M)

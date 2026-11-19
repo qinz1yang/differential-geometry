@@ -523,7 +523,7 @@ theorem cometricDoublePairTraceCoefficient_metricPerturbationPath_jointlySmooth
   have h₂ := pureTrace_metricPerturbationPath_jointlySmooth (I := I) (M := M) g T hδ hδZ 2
   have h₄ := pureTrace_metricPerturbationPath_jointlySmooth (I := I) (M := M) g T hδ hδZ 4
   have hout := jointlySmoothCcTensorFamily_ccOperatorFieldComp (I := I) (M := M) g h₂ h₄
-  simpa only [IntrinsicSpectral.cometricDoublePairTraceCoefficient_eq_ccOperatorFieldComp_pureTrace] using hout
+  simpa only [cometricDoublePairTraceCoefficient_eq_ccOperatorFieldComp_pureTrace] using hout
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 theorem reindexedCometricDoubleTrace_metricPerturbationPath_jointlySmooth

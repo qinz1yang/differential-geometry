@@ -25,6 +25,7 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.MetricComparisonEndomorphismJetBounds
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Algebra.InputSlotSymmetrization
 public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.VectorField.L2JetBound
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.CovariantDerivativeTerm
 
 @[expose] public section
 
@@ -8229,16 +8230,6 @@ private theorem lcvR4_eq
     (s : ℝ) :
     deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g T hδ hδZ s =
       lcvR4 (I := I) (M := M) g T hδ hδZ s := by
-  rfl
-
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
-theorem cometricDoublePairTraceCoefficient_eq_ccOperatorFieldComp_pureTrace
-    (g gm : SmoothRiemannianMetric I M) :
-    cometricDoublePairTraceCoefficient (I := I) (M := M) g gm =
-      ccOperatorFieldComp (I := I) (M := M) g 6 4 2
-        (pureTrace (I := I) (M := M) g gm 2)
-        (pureTrace (I := I) (M := M) g gm 4) := by
   rfl
 
 namespace RicciDeTurckLowOrder

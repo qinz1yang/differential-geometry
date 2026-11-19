@@ -1505,8 +1505,8 @@ private theorem pairTrace_h2_lip
       cometricDoublePairTraceCoefficient (I := I) (M := M) g gT -
           cometricDoublePairTraceCoefficient (I := I) (M := M) g gU =
         Q₁ + Q₂ := by
-    rw [IntrinsicSpectral.cometricDoublePairTraceCoefficient_eq_ccOperatorFieldComp_pureTrace (I := I) (M := M) g gT,
-      IntrinsicSpectral.cometricDoublePairTraceCoefficient_eq_ccOperatorFieldComp_pureTrace (I := I) (M := M) g gU]
+    rw [cometricDoublePairTraceCoefficient_eq_ccOperatorFieldComp_pureTrace (I := I) (M := M) g gT,
+      cometricDoublePairTraceCoefficient_eq_ccOperatorFieldComp_pureTrace (I := I) (M := M) g gU]
     dsimp only [Q₁, Q₂, P₂, P₄]
     rw [operatorFieldComposition_sub_left, ccOperatorFieldComp_sub_right]
     abel

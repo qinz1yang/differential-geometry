@@ -702,7 +702,7 @@ theorem cometricDoublePairTraceCoefficient_h3_uniform
       riemannianFiberNormSq (I := I) (M := M) g 6 2 x
         ((cometricDoublePairTraceCoefficient (I := I) (M := M) g gm).toSection x) ≤ (Ct ^ 2) ^ 2 := by
     intro x
-    rw [IntrinsicSpectral.cometricDoublePairTraceCoefficient_eq_ccOperatorFieldComp_pureTrace]
+    rw [cometricDoublePairTraceCoefficient_eq_ccOperatorFieldComp_pureTrace]
     calc
       _ ≤ riemannianFiberNormSq (I := I) (M := M) g 4 2 x (T2.toSection x) *
           riemannianFiberNormSq (I := I) (M := M) g 6 4 x (T4.toSection x) :=
@@ -716,7 +716,7 @@ theorem cometricDoublePairTraceCoefficient_h3_uniform
       ‖iteratedCovGrad (I := I) g 6 2 j
         (cometricDoublePairTraceCoefficient (I := I) (M := M) g gm)‖ ^ 2) ≤
       K * (1 + N) ^ 2 := by
-    rw [IntrinsicSpectral.cometricDoublePairTraceCoefficient_eq_ccOperatorFieldComp_pureTrace]
+    rw [cometricDoublePairTraceCoefficient_eq_ccOperatorFieldComp_pureTrace]
     refine hraw.trans ?_
     calc
       Ca * (Ct ^ 2 * (∑ j ∈ Finset.range 4,

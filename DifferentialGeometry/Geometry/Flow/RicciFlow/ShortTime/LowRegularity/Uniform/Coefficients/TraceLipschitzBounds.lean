@@ -541,8 +541,8 @@ private theorem pairSplit (g gT gU : SmoothRiemannianMetric I M) :
           (pureTrace (I := I) (M := M) g gU 2)
           (pureTrace (I := I) (M := M) g gT 4 -
             pureTrace (I := I) (M := M) g gU 4) := by
-  rw [IntrinsicSpectral.cometricDoublePairTraceCoefficient_eq_ccOperatorFieldComp_pureTrace (I := I) (M := M) g gT,
-    IntrinsicSpectral.cometricDoublePairTraceCoefficient_eq_ccOperatorFieldComp_pureTrace (I := I) (M := M) g gU,
+  rw [cometricDoublePairTraceCoefficient_eq_ccOperatorFieldComp_pureTrace (I := I) (M := M) g gT,
+    cometricDoublePairTraceCoefficient_eq_ccOperatorFieldComp_pureTrace (I := I) (M := M) g gU,
     operatorFieldComposition_sub_left, Analysis.Spectral.ccOperatorFieldComp_sub_right]
   abel
 
@@ -827,7 +827,7 @@ theorem pair_trace_sobolev_two_uniform_bound
     rw [hB₄sq]
     dsimp only [A₄, vol]
     exact hraw₄
-  rw [IntrinsicSpectral.cometricDoublePairTraceCoefficient_eq_ccOperatorFieldComp_pureTrace (I := I) (M := M) g gT]
+  rw [cometricDoublePairTraceCoefficient_eq_ccOperatorFieldComp_pureTrace (I := I) (M := M) g gT]
   dsimp only [B]
   exact happ g hEq hjet1 hjet2 _ _ B₂ B₄ hB₂ hB₄ hT₂ hT₄
 

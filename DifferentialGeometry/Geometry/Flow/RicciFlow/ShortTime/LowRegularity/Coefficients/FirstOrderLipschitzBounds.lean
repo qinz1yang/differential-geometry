@@ -600,33 +600,6 @@ private theorem moving_correction
   rw [hcore]
   exact raise_cross (I := I) (M := M) g gT gU
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-theorem domDomCongrSection_sub
-    (g : SmoothRiemannianMetric I M) {s : ℕ}
-    (σ : Equiv.Perm (Fin s)) (A B : SmoothCcTensor g 0 s) :
-    domDomCongrSection (I := I) g σ (A - B) =
-      domDomCongrSection (I := I) g σ A -
-        domDomCongrSection (I := I) g σ B := by
-  apply smoothCcTensor_ext_of_unitModel (I := I) (M := M) g
-  intro x
-  have hsub : ∀ (P Q : SmoothCcTensor g 0 s),
-      unitModel (I := I) (M := M) g s (P - Q) x =
-        unitModel (I := I) (M := M) g s P x -
-          unitModel (I := I) (M := M) g s Q x := by
-    intro P Q
-    simp only [unitModel]
-    rw [SmoothCcTensor.toSection_sub]
-    rfl
-  rw [domDomCongrSection_unitModel, hsub A B]
-  rw [hsub
-    (domDomCongrSection (I := I) g σ A)
-    (domDomCongrSection (I := I) g σ B)]
-  rw [domDomCongrSection_unitModel, domDomCongrSection_unitModel]
-  apply ContinuousMultilinearMap.ext
-  intro v
-  simp only [sub_apply,
-    ContinuousMultilinearMap.domDomCongr_apply]
-
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
 private theorem raise_sub
@@ -2450,43 +2423,6 @@ private noncomputable def perturb0
     SmoothCcTensor g 1 1 :=
   endoSlotZeroCcTensor (I := I) (M := M) g 0
     (symmRaiseEndo (I := I) (M := M) g T)
-
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
-theorem covariantJetNormSq_add_le
-    (g : SmoothRiemannianMetric I M) {r s : ℕ} (m : ℕ)
-    (S V : SmoothCcTensor g r s) :
-    covariantJetNormSq (I := I) (M := M) g m (S + V) ≤
-      2 * (covariantJetNormSq (I := I) (M := M) g m S +
-        covariantJetNormSq (I := I) (M := M) g m V) := by
-  unfold covariantJetNormSq
-  calc
-    ∑ q ∈ Finset.range (m + 1),
-        ‖iteratedCovGrad (I := I) g r s q (S + V)‖ ^ 2 ≤
-      ∑ q ∈ Finset.range (m + 1),
-        2 * (‖iteratedCovGrad (I := I) g r s q S‖ ^ 2 +
-          ‖iteratedCovGrad (I := I) g r s q V‖ ^ 2) := by
-      refine Finset.sum_le_sum fun q _ => ?_
-      rw [iteratedCovGrad_add]
-      have htri := norm_add_le
-        (iteratedCovGrad (I := I) g r s q S)
-        (iteratedCovGrad (I := I) g r s q V)
-      calc
-        ‖iteratedCovGrad (I := I) g r s q S +
-            iteratedCovGrad (I := I) g r s q V‖ ^ 2 ≤
-          (‖iteratedCovGrad (I := I) g r s q S‖ +
-            ‖iteratedCovGrad (I := I) g r s q V‖) ^ 2 :=
-              pow_le_pow_left₀ (norm_nonneg _) htri 2
-        _ ≤ 2 * (‖iteratedCovGrad (I := I) g r s q S‖ ^ 2 +
-            ‖iteratedCovGrad (I := I) g r s q V‖ ^ 2) := by
-          nlinarith [sq_nonneg
-            (‖iteratedCovGrad (I := I) g r s q S‖ -
-              ‖iteratedCovGrad (I := I) g r s q V‖)]
-    _ = 2 * ((∑ q ∈ Finset.range (m + 1),
-          ‖iteratedCovGrad (I := I) g r s q S‖ ^ 2) +
-        ∑ q ∈ Finset.range (m + 1),
-          ‖iteratedCovGrad (I := I) g r s q V‖ ^ 2) := by
-      simp only [mul_add, Finset.sum_add_distrib, Finset.mul_sum]
 
 omit [I.Boundaryless] in
 private theorem correctionPk3_h2
