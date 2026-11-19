@@ -5,6 +5,8 @@ Authors: Zhengyang Zhang
 -/
 module
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.IntervalProduct
+public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.LipschitzPushforwardConvergence
+public import DifferentialGeometry.Analysis.GeometricMeasure.Lipschitz.Integrality
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.WeakLimitPositiveDensity
 public import DifferentialGeometry.Analysis.GeometricMeasure.Slicing.MassBound
 @[expose] public section
@@ -1338,14 +1340,62 @@ private theorem lipschitz_pushforward_preserves_isIntegerMultiplicity : (∀ (P 
     exact tendsto_nhds_unique hlim1 (hlim2.congr' (hevEq.mono fun n h => h.symm))
   obtain ⟨M', θ', ξ', hT', hθ', hS'τ⟩ := hS'im
   exact ⟨M', θ', ξ', hT', hθ', fun ω => (hSeq ω).trans (hS'τ ω)⟩
-theorem deformation_pushforward_homotopy : (∀ (P Q k : ℕ) (X : CurrentOn (univ : Set (EuclideanSpace ℝ (Fin P))) k) (M : Set (EuclideanSpace ℝ (Fin P))) (θ : EuclideanSpace ℝ (Fin P) → ℝ) (ξ : EuclideanSpace ℝ (Fin P) → NVector (EuclideanSpace ℝ (Fin P)) k), IsRectifiableTriple (univ : Set (EuclideanSpace ℝ (Fin P))) k M θ ξ → (∀ x ∈ M, ∃ j : ℕ, θ x = j) → (∀ ω : TestFormOn (univ : Set (EuclideanSpace ℝ (Fin P))) k, X ω = rectifiableCurrentIntegral k M θ ξ ω) → ∀ (g : EuclideanSpace ℝ (Fin P) → EuclideanSpace ℝ (Fin Q)) (Λ : ℝ≥0), LipschitzWith Λ g → (∀ K : Set (EuclideanSpace ℝ (Fin Q)), IsCompact K → IsCompact (g ⁻¹' K ∩ X.support)) → ∃ S : CurrentOn (univ : Set (EuclideanSpace ℝ (Fin Q))) k, IsLipschitzPushforward X g S ∧ IsIntegerMultiplicity S ∧ ∀ (gj : ℕ → EuclideanSpace ℝ (Fin P) → EuclideanSpace ℝ (Fin Q)) (Λ' : ℝ≥0), (∀ j, ContDiff ℝ 1 (gj j)) → (∀ j, LipschitzWith Λ' (gj j)) → TendstoUniformly gj g atTop → ∀ ω : TestFormOn (univ : Set (EuclideanSpace ℝ (Fin Q))) k, Tendsto (fun j => ∫ x in M, θ x * nVectorPushforward k (fderiv ℝ (gj j) x) (ξ x) ((ω : EuclideanForm (EuclideanSpace ℝ (Fin Q)) k) (gj j x)) ∂(μHE[k] : Measure (EuclideanSpace ℝ (Fin P)))) atTop (𝓝 (S ω))) → ∀ D : ℕ, ∃ c : ℕ → ℝ≥0, ∀ f : EuclideanSpace ℝ (Fin D) → EuclideanSpace ℝ (Fin D), ∃ (Pf : (k : ℕ) → CurrentOn (univ : Set (EuclideanSpace ℝ (Fin D))) k → CurrentOn (univ : Set (EuclideanSpace ℝ (Fin D))) k) (Hf : (k : ℕ) → CurrentOn (univ : Set (EuclideanSpace ℝ (Fin D))) k → CurrentOn (univ : Set (EuclideanSpace ℝ (Fin D))) (k + 1)), (∀ (k : ℕ) (E : Set (EuclideanSpace ℝ (Fin D))) (Λ : ℝ≥0) (δ b : ℝ) (X : CurrentOn (univ : Set (EuclideanSpace ℝ (Fin D))) k), IsClosed E → 0 < δ → LipschitzOnWith Λ f (thickening δ E) → (∀ x ∈ E, dist (f x) x ≤ b) → X.mass < ∞ → (∀ (j : ℕ) (Y : CurrentOn (univ : Set (EuclideanSpace ℝ (Fin D))) (j + 1)), k = j + 1 → HEq Y X → Y.boundary.mass < ∞) → X.support ⊆ E → (Pf k X).mass ≤ (c k : ℝ≥0∞) * (Λ : ℝ≥0∞) ^ k * X.mass ∧ (Hf k X).mass ≤ (c k : ℝ≥0∞) * ENNReal.ofReal b * (1 + (Λ : ℝ≥0∞)) ^ k * X.mass ∧ (Pf k X).support ⊆ closure (f '' X.support) ∧ (Hf k X).support ⊆ cthickening b X.support ∧ (IsIntegerMultiplicity X → IsIntegerMultiplicity (Pf k X) ∧ IsIntegerMultiplicity (Hf k X)) ∧ (∀ (α : IncreasingMultiIndex k D) (z : EuclideanSpace ℝ (Fin D)) (ω : TestFormOn (univ : Set (EuclideanSpace ℝ (Fin D))) k) (ε : ℝ), 0 < ε → (∀ x ∈ thickening ε X.support, f x ∈ thickening ε (tsupport (ω : EuclideanForm (EuclideanSpace ℝ (Fin D)) k)) → ∀ i, i ∉ range α → f x i = z i) → (∀ y, (ω : EuclideanForm (EuclideanSpace ℝ (Fin D)) k) y (fun j => EuclideanSpace.single (α j) (1 : ℝ)) = 0) → Pf k X ω = 0) ∧ ∀ (X₁ X₂ : CurrentOn (univ : Set (EuclideanSpace ℝ (Fin D))) k) (a a₁ : ℝ), X₁.mass < ∞ → (∀ (j : ℕ) (Y : CurrentOn (univ : Set (EuclideanSpace ℝ (Fin D))) (j + 1)), k = j + 1 → HEq Y X₁ → Y.boundary.mass < ∞) → X₁.support ⊆ E → (∀ ω, X₂ ω = a * X ω + a₁ * X₁ ω) → (∀ ω, Pf k X₂ ω = a * Pf k X ω + a₁ * Pf k X₁ ω) ∧ ∀ ω, Hf k X₂ ω = a * Hf k X ω + a₁ * Hf k X₁ ω) ∧ ∀ (j : ℕ) (E : Set (EuclideanSpace ℝ (Fin D))) (Λ : ℝ≥0) (δ b : ℝ) (X : CurrentOn (univ : Set (EuclideanSpace ℝ (Fin D))) (j + 1)), IsClosed E → 0 < δ → LipschitzOnWith Λ f (thickening δ E) → (∀ x ∈ E, dist (f x) x ≤ b) → X.mass < ∞ → X.boundary.mass < ∞ → X.support ⊆ E → (Pf (j + 1) X).boundary = Pf j X.boundary ∧ ∀ ω, X ω - Pf (j + 1) X ω = (Hf (j + 1) X).boundary ω + Hf j X.boundary ω := by
+theorem CurrentOn.IsIntegerMultiplicity.tendsto_contDiff_pushforward_eq_lipschitzPushforward : ∀ (P Q k : ℕ) (X : CurrentOn (univ : Set (EuclideanSpace ℝ (Fin P))) k) (M : Set (EuclideanSpace ℝ (Fin P))) (θ : EuclideanSpace ℝ (Fin P) → ℝ) (ξ : EuclideanSpace ℝ (Fin P) → NVector (EuclideanSpace ℝ (Fin P)) k), IsRectifiableTriple (univ : Set (EuclideanSpace ℝ (Fin P))) k M θ ξ → (∀ x ∈ M, ∃ j : ℕ, θ x = j) → (∀ ω : TestFormOn (univ : Set (EuclideanSpace ℝ (Fin P))) k, X ω = rectifiableCurrentIntegral k M θ ξ ω) → ∀ (g : EuclideanSpace ℝ (Fin P) → EuclideanSpace ℝ (Fin Q)) (Λ : ℝ≥0), LipschitzWith Λ g → (∀ K : Set (EuclideanSpace ℝ (Fin Q)), IsCompact K → IsCompact (g ⁻¹' K ∩ X.support)) → ∃ S : CurrentOn (univ : Set (EuclideanSpace ℝ (Fin Q))) k, IsLipschitzPushforward X g S ∧ IsIntegerMultiplicity S ∧ ∀ (gj : ℕ → EuclideanSpace ℝ (Fin P) → EuclideanSpace ℝ (Fin Q)) (Λ' : ℝ≥0), (∀ j, ContDiff ℝ 1 (gj j)) → (∀ j, LipschitzWith Λ' (gj j)) → TendstoUniformly gj g atTop → ∀ ω : TestFormOn (univ : Set (EuclideanSpace ℝ (Fin Q))) k, Tendsto (fun j => ∫ x in M, θ x * nVectorPushforward k (fderiv ℝ (gj j) x) (ξ x) ((ω : EuclideanForm (EuclideanSpace ℝ (Fin Q)) k) (gj j x)) ∂(μHE[k] : Measure (EuclideanSpace ℝ (Fin P)))) atTop (𝓝 (S ω)) := by
+  intro P Q k X M θ ξ hM hθ hX g Λ hg hprop
+  have hLPF := DifferentialGeometry.Analysis.GeometricMeasure.Lipschitz.lipschitz_pushforward_isIntegerMultiplicity
+  obtain ⟨S, hSpush, hSint⟩ := hLPF P Q k univ univ isOpen_univ isOpen_univ X g
+    ⟨M, θ, ξ, hM, hθ, hX⟩ (locallyLipschitzOn_univ.2 hg.locallyLipschitz) (mapsTo_univ g univ)
+    fun K hK _ => hprop K hK
+  refine ⟨S, hSpush, hSint, ?_⟩
+  obtain ⟨M', θ', ξ', L', hM', hX', hL', hS⟩ := hSpush
+  intro gj Λ' hgj hgjL hgjg ω
+  
+  obtain ⟨hMM', hθξ⟩ := IsRectifiableTriple.unique_on_open P k univ univ isOpen_univ subset_rfl
+    M M' θ θ' ξ ξ' hM hM' fun ω _ => (hX ω).symm.trans (hX' ω)
+  have hrestr : (μHE[k] : Measure (EuclideanSpace ℝ (Fin P))).restrict M =
+      (μHE[k] : Measure (EuclideanSpace ℝ (Fin P))).restrict M' := by
+    refine Measure.restrict_congr_set (measure_symmDiff_eq_zero_iff.1 ?_)
+    simpa only [inter_univ] using hMM'
+  have hθξM : ∀ᵐ x ∂((μHE[k] : Measure (EuclideanSpace ℝ (Fin P))).restrict M), θ x = θ' x ∧ ξ x = ξ' x := by
+    simpa only [inter_univ] using hθξ
+  
+  have hL : ∀ᵐ x ∂((μHE[k] : Measure (EuclideanSpace ℝ (Fin P))).restrict M), ∀ Tx : Submodule ℝ (EuclideanSpace ℝ (Fin P)),
+      HasWeightedApproximateTangentSpaceAt k M θ x Tx →
+        ∀ v ∈ Tx, HasDerivAt (fun t : ℝ => g (x + t • v)) (L' x v) 0 := by
+    have hL'M := hL'
+    rw [← hrestr] at hL'M
+    filter_upwards [hL'M, hθξM] with x hx hxθξ Tx hTx
+    exact hx Tx (DifferentialGeometry.Analysis.GeometricMeasure.Currents.hasWeightedApproximateTangentSpaceAt_congr_on_open P k M M' θ θ' x univ isOpen_univ
+      (mem_univ x) hMM' (hθξ.mono fun y hy => hy.1) hxθξ.1 Tx hTx)
+  
+  have hint : ∀ K : Set (EuclideanSpace ℝ (Fin Q)), IsCompact K →
+      IntegrableOn θ (M ∩ g ⁻¹' K) (μHE[k] : Measure (EuclideanSpace ℝ (Fin P))) := by
+    intro K hK
+    refine (hM.integrableOn _ (hprop K hK) (subset_univ _)).mono_set_ae (ae_le_set.2 ?_)
+    refine measure_mono_null ?_ (DifferentialGeometry.Analysis.GeometricMeasure.Lipschitz.rectifiable_support_null P k univ X M θ ξ hM hX)
+    rintro x ⟨⟨hxM, hxK⟩, hx⟩
+    exact ⟨hxM, fun hxX => hx ⟨hxM, hxK, hxX⟩⟩
+  have hconv := DifferentialGeometry.Analysis.GeometricMeasure.Currents.chart_convergence P Q k M θ ξ g Λ L' hM hg hL hint
+    gj Λ' hgj hgjL hgjg (ω : EuclideanForm (EuclideanSpace ℝ (Fin Q)) k) ω.property.1.1.continuous
+    ω.property.1.2
+  have hlim : ∫ x in M, θ x * nVectorPushforward k (L' x) (ξ x)
+      ((ω : EuclideanForm (EuclideanSpace ℝ (Fin Q)) k) (g x)) ∂(μHE[k] : Measure (EuclideanSpace ℝ (Fin P))) = S ω := by
+    rw [hS ω, ← hrestr]
+    refine integral_congr_ae ?_
+    filter_upwards [hθξM] with x hx
+    rw [hx.1, hx.2]
+  rw [← hlim]
+  exact hconv
+
+theorem deformation_pushforward_homotopy : ∀ D : ℕ, ∃ c : ℕ → ℝ≥0, ∀ f : EuclideanSpace ℝ (Fin D) → EuclideanSpace ℝ (Fin D), ∃ (Pf : (k : ℕ) → CurrentOn (univ : Set (EuclideanSpace ℝ (Fin D))) k → CurrentOn (univ : Set (EuclideanSpace ℝ (Fin D))) k) (Hf : (k : ℕ) → CurrentOn (univ : Set (EuclideanSpace ℝ (Fin D))) k → CurrentOn (univ : Set (EuclideanSpace ℝ (Fin D))) (k + 1)), (∀ (k : ℕ) (E : Set (EuclideanSpace ℝ (Fin D))) (Λ : ℝ≥0) (δ b : ℝ) (X : CurrentOn (univ : Set (EuclideanSpace ℝ (Fin D))) k), IsClosed E → 0 < δ → LipschitzOnWith Λ f (thickening δ E) → (∀ x ∈ E, dist (f x) x ≤ b) → X.mass < ∞ → (∀ (j : ℕ) (Y : CurrentOn (univ : Set (EuclideanSpace ℝ (Fin D))) (j + 1)), k = j + 1 → HEq Y X → Y.boundary.mass < ∞) → X.support ⊆ E → (Pf k X).mass ≤ (c k : ℝ≥0∞) * (Λ : ℝ≥0∞) ^ k * X.mass ∧ (Hf k X).mass ≤ (c k : ℝ≥0∞) * ENNReal.ofReal b * (1 + (Λ : ℝ≥0∞)) ^ k * X.mass ∧ (Pf k X).support ⊆ closure (f '' X.support) ∧ (Hf k X).support ⊆ cthickening b X.support ∧ (IsIntegerMultiplicity X → IsIntegerMultiplicity (Pf k X) ∧ IsIntegerMultiplicity (Hf k X)) ∧ (∀ (α : IncreasingMultiIndex k D) (z : EuclideanSpace ℝ (Fin D)) (ω : TestFormOn (univ : Set (EuclideanSpace ℝ (Fin D))) k) (ε : ℝ), 0 < ε → (∀ x ∈ thickening ε X.support, f x ∈ thickening ε (tsupport (ω : EuclideanForm (EuclideanSpace ℝ (Fin D)) k)) → ∀ i, i ∉ range α → f x i = z i) → (∀ y, (ω : EuclideanForm (EuclideanSpace ℝ (Fin D)) k) y (fun j => EuclideanSpace.single (α j) (1 : ℝ)) = 0) → Pf k X ω = 0) ∧ ∀ (X₁ X₂ : CurrentOn (univ : Set (EuclideanSpace ℝ (Fin D))) k) (a a₁ : ℝ), X₁.mass < ∞ → (∀ (j : ℕ) (Y : CurrentOn (univ : Set (EuclideanSpace ℝ (Fin D))) (j + 1)), k = j + 1 → HEq Y X₁ → Y.boundary.mass < ∞) → X₁.support ⊆ E → (∀ ω, X₂ ω = a * X ω + a₁ * X₁ ω) → (∀ ω, Pf k X₂ ω = a * Pf k X ω + a₁ * Pf k X₁ ω) ∧ ∀ ω, Hf k X₂ ω = a * Hf k X ω + a₁ * Hf k X₁ ω) ∧ ∀ (j : ℕ) (E : Set (EuclideanSpace ℝ (Fin D))) (Λ : ℝ≥0) (δ b : ℝ) (X : CurrentOn (univ : Set (EuclideanSpace ℝ (Fin D))) (j + 1)), IsClosed E → 0 < δ → LipschitzOnWith Λ f (thickening δ E) → (∀ x ∈ E, dist (f x) x ≤ b) → X.mass < ∞ → X.boundary.mass < ∞ → X.support ⊆ E → (Pf (j + 1) X).boundary = Pf j X.boundary ∧ ∀ ω, X ω - Pf (j + 1) X ω = (Hf (j + 1) X).boundary ω + Hf j X.boundary ω := by
   have hSA := lipschitz_smooth_approx
   have hIP := DifferentialGeometry.Analysis.GeometricMeasure.Currents.interval_product
   have hIPIM := DifferentialGeometry.Analysis.GeometricMeasure.Currents.isIntegerMultiplicity_of_interval_product
   have hSH := DifferentialGeometry.Analysis.GeometricMeasure.Currents.smooth_homotopy_formula
   have hLPF := DifferentialGeometry.Analysis.GeometricMeasure.Currents.lipschitz_pushforward_exists
   have hLPFIM := DifferentialGeometry.Analysis.GeometricMeasure.Currents.lipschitz_pushforward_preserves_isIntegerMultiplicity
-  intro hS5 D
+  have hS5 := CurrentOn.IsIntegerMultiplicity.tendsto_contDiff_pushforward_eq_lipschitzPushforward
+  intro D
   classical
   obtain ⟨tl, htl⟩ : ∃ tl : EuclideanSpace ℝ (Fin (D + 1)) →L[ℝ] EuclideanSpace ℝ (Fin D), ∀ y, tl y =
       (EuclideanSpace.equiv (Fin D) ℝ).symm

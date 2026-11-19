@@ -1632,50 +1632,6 @@ theorem CurrentOn.exists_weak_limit_of_summable_increments : ∀ (N k : ℕ) (A 
     rw [hDS]
     exact hSmass ν
 
-theorem CurrentOn.IsIntegerMultiplicity.tendsto_contDiff_pushforward_eq_lipschitzPushforward : ∀ (P Q k : ℕ) (X : CurrentOn (univ : Set (Eucl P)) k) (M : Set (Eucl P)) (θ : Eucl P → ℝ) (ξ : Eucl P → NVector (Eucl P) k), IsRectifiableTriple (univ : Set (Eucl P)) k M θ ξ → (∀ x ∈ M, ∃ j : ℕ, θ x = j) → (∀ ω : TestFormOn (univ : Set (Eucl P)) k, X ω = rectifiableCurrentIntegral k M θ ξ ω) → ∀ (g : Eucl P → Eucl Q) (Λ : ℝ≥0), LipschitzWith Λ g → (∀ K : Set (Eucl Q), IsCompact K → IsCompact (g ⁻¹' K ∩ X.support)) → ∃ S : CurrentOn (univ : Set (Eucl Q)) k, IsLipschitzPushforward X g S ∧ IsIntegerMultiplicity S ∧ ∀ (gj : ℕ → Eucl P → Eucl Q) (Λ' : ℝ≥0), (∀ j, ContDiff ℝ 1 (gj j)) → (∀ j, LipschitzWith Λ' (gj j)) → TendstoUniformly gj g atTop → ∀ ω : TestFormOn (univ : Set (Eucl Q)) k, Tendsto (fun j => ∫ x in M, θ x * nVectorPushforward k (fderiv ℝ (gj j) x) (ξ x) ((ω : EuclideanForm (Eucl Q) k) (gj j x)) ∂(μHE[k] : Measure (Eucl P))) atTop (𝓝 (S ω)) := by
-  intro P Q k X M θ ξ hM hθ hX g Λ hg hprop
-  have hLPF := DifferentialGeometry.Analysis.GeometricMeasure.Lipschitz.lipschitz_pushforward_isIntegerMultiplicity
-  obtain ⟨S, hSpush, hSint⟩ := hLPF P Q k univ univ isOpen_univ isOpen_univ X g
-    ⟨M, θ, ξ, hM, hθ, hX⟩ (locallyLipschitzOn_univ.2 hg.locallyLipschitz) (mapsTo_univ g univ)
-    fun K hK _ => hprop K hK
-  refine ⟨S, hSpush, hSint, ?_⟩
-  obtain ⟨M', θ', ξ', L', hM', hX', hL', hS⟩ := hSpush
-  intro gj Λ' hgj hgjL hgjg ω
-  obtain ⟨hMM', hθξ⟩ := IsRectifiableTriple.unique_on_open P k univ univ isOpen_univ subset_rfl
-    M M' θ θ' ξ ξ' hM hM' fun ω _ => (hX ω).symm.trans (hX' ω)
-  have hrestr : (μHE[k] : Measure (Eucl P)).restrict M =
-      (μHE[k] : Measure (Eucl P)).restrict M' := by
-    refine Measure.restrict_congr_set (measure_symmDiff_eq_zero_iff.1 ?_)
-    simpa only [inter_univ] using hMM'
-  have hθξM : ∀ᵐ x ∂((μHE[k] : Measure (Eucl P)).restrict M), θ x = θ' x ∧ ξ x = ξ' x := by
-    simpa only [inter_univ] using hθξ
-  have hL : ∀ᵐ x ∂((μHE[k] : Measure (Eucl P)).restrict M), ∀ Tx : Submodule ℝ (Eucl P),
-      HasWeightedApproximateTangentSpaceAt k M θ x Tx →
-        ∀ v ∈ Tx, HasDerivAt (fun t : ℝ => g (x + t • v)) (L' x v) 0 := by
-    have hL'M := hL'
-    rw [← hrestr] at hL'M
-    filter_upwards [hL'M, hθξM] with x hx hxθξ Tx hTx
-    exact hx Tx (DifferentialGeometry.Analysis.GeometricMeasure.Currents.hasWeightedApproximateTangentSpaceAt_congr_on_open P k M M' θ θ' x univ isOpen_univ
-      (mem_univ x) hMM' (hθξ.mono fun y hy => hy.1) hxθξ.1 Tx hTx)
-  have hint : ∀ K : Set (Eucl Q), IsCompact K →
-      IntegrableOn θ (M ∩ g ⁻¹' K) (μHE[k] : Measure (Eucl P)) := by
-    intro K hK
-    refine (hM.integrableOn _ (hprop K hK) (subset_univ _)).mono_set_ae (ae_le_set.2 ?_)
-    refine measure_mono_null ?_ (DifferentialGeometry.Analysis.GeometricMeasure.Lipschitz.rectifiable_support_null P k univ X M θ ξ hM hX)
-    rintro x ⟨⟨hxM, hxK⟩, hx⟩
-    exact ⟨hxM, fun hxX => hx ⟨hxM, hxK, hxX⟩⟩
-  have hconv := DifferentialGeometry.Analysis.GeometricMeasure.Currents.chart_convergence P Q k M θ ξ g Λ L' hM hg hL hint
-    gj Λ' hgj hgjL hgjg (ω : EuclideanForm (Eucl Q) k) ω.property.1.1.continuous
-    ω.property.1.2
-  have hlim : ∫ x in M, θ x * nVectorPushforward k (L' x) (ξ x)
-      ((ω : EuclideanForm (Eucl Q) k) (g x)) ∂(μHE[k] : Measure (Eucl P)) = S ω := by
-    rw [hS ω, ← hrestr]
-    refine integral_congr_ae ?_
-    filter_upwards [hθξM] with x hx
-    rw [hx.1, hx.2]
-  rw [← hlim]
-  exact hconv
-
 theorem exists_good_dualSkeleton_center : ∀ m ℓ : ℕ, 1 ≤ ℓ → ∃ c : ℝ≥0, ∀ μ₁ μ₂ : Measure (Eucl (m + 1 + ℓ)), IsFiniteMeasure μ₁ → IsFiniteMeasure μ₂ → ∃ a : Eucl (m + 1 + ℓ), ∑ i, (a i - 1 / 2) ^ 2 < 1 / 16 ∧ ∀ La : Set (Eucl (m + 1 + ℓ)), La = {y | ∃ J : Finset (Fin (m + 1 + ℓ)), J.card = m + 2 ∧ ∀ i ∈ J, ∃ k : ℤ, y i - a i = k} → ∀ σ : ℝ, 0 < σ → σ < 1 / 4 → μ₁ {x | infDist x La < σ} ≤ c * ENNReal.ofReal (σ ^ (m + 2)) * μ₁ univ ∧ μ₂ {x | infDist x La < σ} ≤ c * ENNReal.ofReal (σ ^ (m + 2)) * μ₂ univ := by
   intro m ℓ hℓ
   have hkd : m + 2 ≤ m + 1 + ℓ := by omega
@@ -2309,7 +2265,6 @@ theorem deformation_onto_unit_skeleton : ∀ m ℓ : ℕ, 1 ≤ ℓ → ∃ C : 
   have hGC := exists_good_dualSkeleton_center
   have hMR := exists_mass_measure_and_restriction
   have hIMC := DifferentialGeometry.Analysis.GeometricMeasure.Currents.isIntegerMultiplicity_of_tendsto_mass
-  have hIPL := CurrentOn.IsIntegerMultiplicity.tendsto_contDiff_pushforward_eq_lipschitzPushforward
   intro m ℓ hℓ
   have hLp := DifferentialGeometry.Analysis.GeometricMeasure.Lipschitz.lipschitz_pushforward_isIntegerMultiplicity
   have hSL : ∀ (P m : ℕ) (U : Set (Eucl P)), IsOpen U → ∀ T : CurrentOn U (m + 1), (∀ W, IsCompactlyContainedOpen W U → T.massOn W < ∞ ∧ T.boundary.massOn W < ∞) → ∀ (f : Eucl P → ℝ) (L : ℝ≥0), LipschitzOnWith L f U → ∃ S : ℝ → CurrentOn U m, (∀ t, IsSlice T f t (S t)) ∧ (∀ t, (S t).support ⊆ T.support ∩ {x | f x = t}) ∧ (IsIntegerMultiplicity T → ∀ᵐ t ∂(volume : Measure ℝ), IsIntegerMultiplicity (S t)) ∧ ∀ W, IsOpen W → W ⊆ U → ∀ LW : ℝ≥0, (∀ᵐ x ∂(volume : Measure (Eucl P)), x ∈ W → ‖fderiv ℝ f x‖₊ ≤ LW) → ∀ a b : ℝ, a < b → ∀ R : CurrentOn U (m + 1), IsRestriction T {x | x ∈ U ∧ a < f x ∧ f x < b} R → ∃ g : ℝ → ℝ≥0∞, Measurable g ∧ (∀ t ∈ Ioo a b, (S t).massOn W ≤ g t) ∧ ∫⁻ t in Ioo a b, g t ≤ (LW : ℝ≥0∞) * R.massOn W := by
@@ -2322,7 +2277,7 @@ theorem deformation_onto_unit_skeleton : ∀ m ℓ : ℕ, 1 ≤ ℓ → ∃ C : 
       DifferentialGeometry.Analysis.GeometricMeasure.Slicing.mass_bound P m U hU T hT f L hf S hS⟩
   obtain ⟨cA, hcA⟩ := exists_skeleton_deformation_retraction m ℓ hℓ
   obtain ⟨cB, hcB⟩ := hGC m ℓ hℓ
-  obtain ⟨c, hc⟩ := hPH (hIPL) (m + 1 + ℓ)
+  obtain ⟨c, hc⟩ := hPH (m + 1 + ℓ)
   set bD : ℝ := Real.sqrt ((m + 1 + ℓ : ℕ) : ℝ)
   have hbD : 0 ≤ bD := Real.sqrt_nonneg _
   have hcA0 : (0 : ℝ) ≤ cA := NNReal.coe_nonneg cA
