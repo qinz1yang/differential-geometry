@@ -52,14 +52,47 @@ def CompactDomain.restrictOpen (K : CompactDomain M)
       exact hy
     · intro hx
       exact ⟨⟨x, hKO hx⟩, hx, rfl⟩
+  let x₀ : M := Classical.choose K.connected.nonempty
+  have hx₀ : x₀ ∈ K.carrier := Classical.choose_spec K.connected.nonempty
+  letI : Nonempty O := ⟨⟨x₀, hKO hx₀⟩⟩
+  let e := O.isOpenEmbedding'.toOpenPartialHomeomorph (Subtype.val : O → M)
+  have he : (e : O → M) = Subtype.val :=
+    Topology.IsOpenEmbedding.toOpenPartialHomeomorph_apply _ _
+  have hsrc : e.source = univ :=
+    Topology.IsOpenEmbedding.toOpenPartialHomeomorph_source _ _
+  have heimage : e '' (Subtype.val ⁻¹' K.carrier : Set O) = K.carrier := by
+    simpa [he] using himage
+  have htgt : e.target = (O : Set M) := by
+    rw [Topology.IsOpenEmbedding.toOpenPartialHomeomorph_target, Subtype.range_coe]
+  have his : e.IsImage (Subtype.val ⁻¹' K.carrier : Set O) K.carrier := by
+    apply OpenPartialHomeomorph.IsImage.of_image_eq
+    rw [hsrc, htgt, Set.univ_inter, Set.inter_eq_right.mpr hKO]
+    exact heimage
+  have hpre : e ⁻¹' (e '' interior (Subtype.val ⁻¹' K.carrier : Set O)) =
+      interior (Subtype.val ⁻¹' K.carrier : Set O) := by
+    rw [Set.preimage_image_eq _]
+    intro x y hxy
+    exact Subtype.val_injective hxy
+  have hKclosed : IsClosed K.carrier := by
+    rw [← K.regular_closed]
+    exact isClosed_closure
+  have hpreF : e ⁻¹' (e '' frontier (Subtype.val ⁻¹' K.carrier : Set O)) =
+      frontier (Subtype.val ⁻¹' K.carrier : Set O) := by
+    rw [Set.preimage_image_eq _]
+    intro x y hxy
+    exact Subtype.val_injective hxy
   have hi : interior (Subtype.val ⁻¹' K.carrier : Set O) =
-      Subtype.val ⁻¹' interior K.carrier :=
-    (O.isOpenEmbedding'.isOpenMap.preimage_interior_eq_interior_preimage
-      O.isOpenEmbedding'.continuous K.carrier).symm
+      Subtype.val ⁻¹' interior K.carrier := by
+    have h := his.interior.image_eq
+    rw [hsrc, htgt, Set.univ_inter] at h
+    rw [Set.inter_eq_right.mpr ((interior_subset (s := K.carrier)).trans hKO)] at h
+    rw [← hpre, h, he]
   have hf : frontier (Subtype.val ⁻¹' K.carrier : Set O) =
-      Subtype.val ⁻¹' frontier K.carrier :=
-    (O.isOpenEmbedding'.isOpenMap.preimage_frontier_eq_frontier_preimage
-      O.isOpenEmbedding'.continuous K.carrier).symm
+      Subtype.val ⁻¹' frontier K.carrier := by
+    have h := his.frontier.image_eq
+    rw [hsrc, htgt, Set.univ_inter] at h
+    rw [Set.inter_eq_right.mpr (hKclosed.frontier_subset.trans hKO)] at h
+    rw [← hpreF, h, he]
   refine {
     carrier := Subtype.val ⁻¹' K.carrier
     compact := Topology.IsInducing.subtypeVal.isCompact_preimage' K.compact
@@ -143,14 +176,20 @@ def CompactDomain.map (U : CompactDomain M)
     connected := U.connected.image F hcont
     regular_closed := ?_
     boundary_chart := ?_ }
-  · rw [← U.image_interior F hU]
+  · have hreg := OpenPartialHomeomorph.image_interior_of_subset_source
+      F.toOpenPartialHomeomorph hU
+    simp only [PartialDiffeomorph.toFun'_toOpenPartialHomeomorph] at hreg ⊢
+    rw [← hreg]
     apply subset_antisymm
     · exact closure_minimal (image_mono interior_subset) hc.isClosed
     · have hcont' : ContinuousOn F (closure (interior U.carrier)) := by
         simpa only [U.regular_closed] using hcont
       simpa only [U.regular_closed] using hcont'.image_closure
   · intro y hy
-    rw [← U.image_frontier F hU] at hy
+    have hfront := OpenPartialHomeomorph.image_frontier_of_subset_source
+      F.toOpenPartialHomeomorph hU U.compact.isClosed hc.isClosed
+    simp only [PartialDiffeomorph.toFun'_toOpenPartialHomeomorph] at hfront ⊢
+    rw [← hfront] at hy
     obtain ⟨x, hx, rfl⟩ := hy
     have hxU : x ∈ U.carrier := by
       simpa only [U.compact.isClosed.closure_eq] using frontier_subset_closure hx

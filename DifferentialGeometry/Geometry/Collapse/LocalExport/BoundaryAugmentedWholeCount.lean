@@ -161,9 +161,14 @@ theorem ncard_augmented_zero_slot_le {α γ κ : Type*} {S : Set α} {Z : Set γ
     {N : ℕ} (hS : S.Finite) (hSN : S.ncard ≤ N) (hZ : Z.Finite) (hZ1 : Z.ncard ≤ 1)
     (hB : Jb.Subsingleton) (hZB : Jb.Nonempty → Z = ∅) :
     (augmentedSupportList (augmentedSupportList S Z) Jb).ncard ≤ N + 1 := by
-  have h := ncard_augmentedSupportList_zero_le hS hZ hB hZB
-  have hm : max Z.ncard 1 = 1 := max_eq_right hZ1
-  omega
+  have hSZ : (augmentedSupportList S Z).Finite := (hS.image _).union (hZ.image _)
+  rw [ncard_augmentedSupportList hSZ hB.finite, ncard_augmentedSupportList hS hZ]
+  rcases Jb.eq_empty_or_nonempty with hB0 | hB0
+  · rw [hB0, Set.ncard_empty]
+    simpa using Nat.add_le_add hSN hZ1
+  · rw [hZB hB0, Set.ncard_empty]
+    have h1 : Jb.ncard ≤ 1 := (Set.ncard_le_one hB.finite).mpr fun a ha b hb => hB ha hb
+    simpa using Nat.add_le_add hSN h1
 
 theorem augmented_count (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier) {Kc : ℕ} {Ac : ℝ → ℝ} {w₀ εB : ℝ}

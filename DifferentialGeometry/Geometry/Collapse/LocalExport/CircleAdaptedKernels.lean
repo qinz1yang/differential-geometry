@@ -159,49 +159,6 @@ theorem rescaled_rankTwo_tests (g : SmoothRiemannianMetric I M)
     g hEnorm F ηc (ε := ε) (R := R) htests' hder
 end Transport
 
-def circleProductRescale {Y : Type*} [mY : MetricSpace Y]
-    (c : ℝ) (hc : 0 < c) :
-    @IsometryEquiv (WithLp 2 (ℝ² × Y)) (WithLp 2 (ℝ² × Y))
-      ((inferInstance : MetricSpace (WithLp 2 (ℝ² × Y))).rescale c hc).toPseudoEMetricSpace
-      (MetricSpace.scaledProduct inferInstance mY c hc).toPseudoEMetricSpace := by
-  let e : WithLp 2 (ℝ² × Y) ≃ WithLp 2 (ℝ² × Y) :=
-    { toFun := fun x => WithLp.toLp 2 (c • x.fst, x.snd)
-      invFun := fun x => WithLp.toLp 2 (c⁻¹ • x.fst, x.snd)
-      left_inv := by
-        intro x
-        apply (WithLp.equiv 2 _).injective
-        change (c⁻¹ • (c • x.fst), x.snd) = (x.fst, x.snd)
-        rw [smul_smul, inv_mul_cancel₀ hc.ne', one_smul]
-      right_inv := by
-        intro x
-        apply (WithLp.equiv 2 _).injective
-        change (c • (c⁻¹ • x.fst), x.snd) = (x.fst, x.snd)
-        rw [smul_smul, mul_inv_cancel₀ hc.ne', one_smul] }
-  refine @IsometryEquiv.mk (WithLp 2 (ℝ² × Y)) (WithLp 2 (ℝ² × Y))
-    ((inferInstance : MetricSpace (WithLp 2 (ℝ² × Y))).rescale c hc).toPseudoEMetricSpace
-    (MetricSpace.scaledProduct inferInstance mY c hc).toPseudoEMetricSpace e ?_
-  apply @Isometry.of_dist_eq (WithLp 2 (ℝ² × Y)) (WithLp 2 (ℝ² × Y))
-    ((inferInstance : MetricSpace (WithLp 2 (ℝ² × Y))).rescale c hc).toPseudoMetricSpace
-    (MetricSpace.scaledProduct inferInstance mY c hc).toPseudoMetricSpace
-  intro x y
-  change @dist (WithLp 2 (ℝ² × Y))
-    (MetricSpace.scaledProduct inferInstance mY c hc).toDist (e x) (e y) = c * dist x y
-  rw [MetricSpace.scaledProduct_dist, WithLp.prod_dist_eq_sqrt_sq_add_sq]
-  have hfirst : dist (e x).fst (e y).fst = c * dist x.fst y.fst := by
-    change dist (c • x.fst) (c • y.fst) = _
-    rw [dist_smul₀, Real.norm_eq_abs, abs_of_pos hc]
-  rw [hfirst, mul_pow, ← mul_add, Real.sqrt_mul (sq_nonneg c), Real.sqrt_sq hc.le]
-  rfl
-
-theorem circleProductRescale_eq_isometryEquiv_rescale_prod
-    {Y : Type*} [mY : MetricSpace Y] (c : ℝ) (hc : 0 < c) :
-    circleProductRescale (Y := Y) c hc =
-      MetricSpace.isometryEquiv_rescale_prod (Y := Y) c hc := by
-  apply DFunLike.coe_injective
-  funext x
-  rw [circleProductRescale, MetricSpace.isometryEquiv_rescale_prod_apply]
-  rfl
-
 theorem exists_large_ball_rankTwo_coordinate_with_tests {γ : ℝ}
     (hγ : 0 < γ) (hγone : γ < 1 / 10) :
     ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ 1 / 1000 ∧
@@ -264,11 +221,12 @@ theorem exists_large_ball_rankTwo_coordinate_with_tests {γ : ℝ}
   let original := F.toFun
   let Fc := F.recenterRescale q (by norm_num : (0 : ℝ) < (201 : ℝ)⁻¹)
     hbudget hνone hdomain
-  let e := circleProductRescale (Y := Y) (201 : ℝ)⁻¹ (by norm_num)
+  let e := rescaleProdIsometryEquiv (E := ℝ²) (Y := Y) (201 : ℝ)⁻¹ (by norm_num)
   have hbase : e (F.toFun q) = WithLp.toLp 2 ((0 : ℝ²), a) := by
     rw [F.basepoint]
-    change WithLp.toLp 2 ((201 : ℝ)⁻¹ • (0 : ℝ²), a) = _
-    rw [smul_zero]
+    dsimp only [e]
+    rw [rescaleProdIsometryEquiv_apply]
+    simp
   let F' := @KleinerLottApprox.mapTargetIsometryAt M (WithLp 2 (ℝ² × Y))
     (WithLp 2 (ℝ² × Y)) (m.rescale (201 : ℝ)⁻¹ (by norm_num))
     ((inferInstance : MetricSpace (WithLp 2 (ℝ² × Y))).rescale (201 : ℝ)⁻¹ (by norm_num))
@@ -288,7 +246,10 @@ theorem exists_large_ball_rankTwo_coordinate_with_tests {γ : ℝ}
   have hn : IsMetricNorm gc := isMetricNorm_of_riemannianBundle gc
   let : MetricSpace Y := mY.rescale (201 : ℝ)⁻¹ (by norm_num)
   have hF' (x : M) : F'.toFun x =
-      WithLp.toLp 2 ((201 : ℝ)⁻¹ • (original x).fst, (original x).snd) := rfl
+      WithLp.toLp 2 ((201 : ℝ)⁻¹ • (original x).fst, (original x).snd) := by
+    simp only [F', KleinerLottApprox.mapTargetIsometryAt_apply, e,
+      rescaleProdIsometryEquiv_apply]
+    rfl
   have hscaled : ∀ y ∈ ball q ν⁻¹, SectionalBoundedBelowAt gc y (-ν ^ 2) := by
     intro y hy
     have hball : y ∈ @ball M m.toPseudoMetricSpace q β⁻¹ := by
@@ -367,7 +328,17 @@ theorem exists_large_ball_rankTwo_coordinate_with_tests {γ : ℝ}
       change @dist M m.toDist z q < 201 * (ε⁻¹ + 3)
       change @dist M m.toDist z q < 201 * 10000 at hz
       linarith
-    exact (htransport ηc ε (ε⁻¹ + 3) htests hder x hx z hz' hxz w hw hgeo).trans_le hγε
+    refine (htransport ηc ε (ε⁻¹ + 3) ?_ hder x hx z hz' hxz w hw hgeo).trans_le hγε
+    dsimp only
+    intro x hx z hz hxz w hw hgeo
+    have h := htests x hx z hz hxz w hw hgeo
+    have hz' : (F'.toFun z).fst = (201 : ℝ)⁻¹ • (original z).fst := by
+      simp only [hF']
+      rfl
+    have hx' : (F'.toFun x).fst = (201 : ℝ)⁻¹ • (original x).fst := by
+      simp only [hF']
+      rfl
+    rwa [hz', hx'] at h
 
 theorem exists_circleChart_with_tests :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ (γ : ℝ), 0 < γ → γ < 1 / 10 →

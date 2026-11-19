@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.CuspBoundary
 public import DifferentialGeometry.Topology.HalfSpaceInvarianceOfDomain
 public import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpaceProd
+public import DifferentialGeometry.Topology.Manifold.InvarianceOfDomain
 public import DifferentialGeometry.Topology.Manifold.HalfLine
 import all DifferentialGeometry.Topology.Manifold.EuclideanHalfSpaceProd
 
@@ -35,13 +36,14 @@ private theorem targetHalfSpaceHomeomorph_height (y : EuclideanHalfSpace 3) :
   rw [← DifferentialGeometry.Manifold.euclideanHalfSpaceProdCoordinates_apply_zero,
     ContinuousLinearEquiv.apply_symm_apply]
 
-private theorem isOpen_image_cusp_of_boundary_preimage
+private theorem image_mem_nhds_cusp_of_boundary_preimage
     {k : CarrierModel} {M : Type u} [TopologicalSpace M] [ChartedSpace k.Space M]
     {f : CuspHalfSpace → M} (hf : ContinuousOn f cuspDomain)
     (hinj : InjOn f cuspDomain)
     (hboundary : ∀ p ∈ cuspDomain,
-      f p ∈ k.model.boundary M ↔ p.2.val 0 = 0) :
-    IsOpen (f '' cuspDomain) := by
+      f p ∈ k.model.boundary M ↔ p.2.val 0 = 0)
+    (p : CuspHalfSpace) (hp : p ∈ cuspDomain) :
+    f '' cuspDomain ∈ 𝓝 (f p) := by
   have hdomain : IsOpen cuspDomain :=
     isOpen_lt ((EuclideanSpace.proj 0).continuous.comp
       (continuous_subtype_val.comp continuous_snd)) continuous_const
@@ -56,8 +58,6 @@ private theorem isOpen_image_cusp_of_boundary_preimage
       rw [hempty] at hb
       exact hb.elim
   | withBoundary =>
-      rw [isOpen_iff_mem_nhds]
-      rintro y ⟨p, hp, rfl⟩
       let cT : OpenPartialHomeomorph Topology.Torus TorusCoordinates :=
         (chartAt (EuclideanSpace ℝ (Fin 1)) p.1.1).prod
           (chartAt (EuclideanSpace ℝ (Fin 1)) p.1.2)
@@ -133,13 +133,52 @@ theorem CuspEmbedding.isOpen_image_openness
     {K : ℕ} {δ : ℝ} {X : Set W.Carrier}
     (e : CuspEmbedding W g K δ X) :
     IsOpen (e.toFun '' cuspDomain) := by
-  apply isOpen_image_cusp_of_boundary_preimage
-    (k := W.kind) e.contMDiffOn.continuousOn
-  · intro p hp q hq hpq
-    exact congrArg Subtype.val (e.isEmbedding.injective
-      (show (fun x : cuspDomain => e.toFun x) ⟨p, hp⟩ =
-        (fun x : cuspDomain => e.toFun x) ⟨q, hq⟩ from hpq))
-  · intro p hp
-    exact e.boundary_preimage hp
+  rw [isOpen_iff_mem_nhds]
+  rintro y ⟨p, hp, rfl⟩
+  rcases (p.2.property : 0 ≤ p.2.val 0).eq_or_lt with h0 | hpos
+  · refine image_mem_nhds_cusp_of_boundary_preimage
+      (k := W.kind) e.contMDiffOn.continuousOn ?_ ?_ p hp
+    · intro p hp q hq hpq
+      exact congrArg Subtype.val (e.isEmbedding.injective
+        (show (fun x : cuspDomain => e.toFun x) ⟨p, hp⟩ =
+          (fun x : cuspDomain => e.toFun x) ⟨q, hq⟩ from hpq))
+    · intro p hp
+      exact e.boundary_preimage hp
+  · let U : Set CuspHalfSpace := {q | q ∈ cuspDomain ∧ 0 < q.2.val 0}
+    have hcont : Continuous (fun q : CuspHalfSpace => q.2.val 0) :=
+      (EuclideanSpace.proj 0).continuous.comp (continuous_subtype_val.comp continuous_snd)
+    have hU : IsOpen U := by
+      change IsOpen ((fun q : CuspHalfSpace => q.2.val 0) ⁻¹' Iio cuspDepth ∩
+        (fun q : CuspHalfSpace => q.2.val 0) ⁻¹' Ioi 0)
+      exact (isOpen_lt hcont continuous_const).inter (isOpen_lt continuous_const hcont)
+    have hUint : U ⊆ halfCollarModel.interior CuspHalfSpace := by
+      intro q hq
+      rw [ModelWithCorners.interior_prod]
+      refine ⟨BoundarylessManifold.isInteriorPoint, ?_⟩
+      change extChartAt (𝓡∂ 1) q.2 q.2 ∈ interior (Set.range (𝓡∂ 1))
+      rw [interior_range_modelWithCornersEuclideanHalfSpace]
+      simpa using hq.2
+    have hf : ContMDiffOn halfCollarModel W.model 1 e.toFun U := by
+      refine (e.contMDiffOn.of_le ?_).mono ?_
+      · exact_mod_cast Nat.le_add_left 1 K
+      · intro q hq
+        exact hq.1
+    have hinj : InjOn e.toFun U := by
+      intro p hp q hq hpq
+      have hsub : (⟨p, hp.1⟩ : cuspDomain) = ⟨q, hq.1⟩ :=
+        e.isEmbedding.injective (a₁ := ⟨p, hp.1⟩) (a₂ := ⟨q, hq.1⟩) hpq
+      exact congrArg Subtype.val hsub
+    have himm : ∀ q ∈ U, Function.Injective (mfderiv halfCollarModel W.model e.toFun q) :=
+      fun q hq => e.immersion q hq.1
+    have hdim : Module.finrank ℝ
+        ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × EuclideanSpace ℝ (Fin 1)) =
+        Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) := by
+      simp [Module.finrank_prod]
+    have hopen : IsOpen (e.toFun '' U) :=
+      DifferentialGeometry.Topology.Manifold.IsOpenMapOn.image_of_injective_immersion
+        hU hUint hf hinj himm hdim
+    exact Filter.mem_of_superset (hopen.mem_nhds ⟨p, ⟨hp, hpos⟩, rfl⟩) (by
+      rintro _ ⟨q, hq, rfl⟩
+      exact ⟨q, hq.1, rfl⟩)
 
 end DifferentialGeometry.Geometry.Collapse
