@@ -10,6 +10,7 @@ public import DifferentialGeometry.Analysis.Normed.EuclideanSpace
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PortCollar
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeBaseComponents
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.Inhabitants.CircleChart
+public import DifferentialGeometry.Analysis.LinearAlgebra.Rank
 
 @[expose] public section
 
@@ -237,7 +238,7 @@ theorem EdgeHandle.exists_entering_vertical (H : EdgeHandle W) {x : ClosedCell 2
       L (EuclideanSpace.single 0 1, 0)) h
     simp [ℓ₁] at this
   have htint : (𝓡∂ 1).IsInteriorPoint t := Icc_isInteriorPoint_interior ⟨ht0, ht1⟩
-  refine DifferentialGeometry.Topology.Manifold.exists_entering_of_halfSpace DifferentialGeometry.Geometry.Collapse.standardCircleChart_dimension H.smooth H.mfderiv_bijective
+  refine DifferentialGeometry.Topology.Manifold.exists_entering_of_halfSpace DifferentialGeometry.Analysis.finrank_euclideanTwo_prod_euclideanOne H.smooth H.mfderiv_bijective
     (ℓ := ℓ₁) hℓ₁0 (O := ℓ₂ ⁻¹' Ioi 0) (isOpen_Ioi.preimage ℓ₂.continuous) ?_ ?_ ?_
   · rw [mem_preimage, extChartAt_prod]
     exact DifferentialGeometry.Topology.Manifold.extChartAt_coord_pos_of_isInteriorPoint htint
@@ -271,7 +272,7 @@ theorem EdgeHandle.exists_entering_endDisk (H : EdgeHandle W) {x : ClosedCell 2}
     simp [ℓ₂] at this
   have hxint : (𝓡∂ 2).IsInteriorPoint x :=
     ((𝓡∂ 2).isInteriorPoint_iff_not_isBoundaryPoint x).mpr hx
-  refine DifferentialGeometry.Topology.Manifold.exists_entering_of_halfSpace DifferentialGeometry.Geometry.Collapse.standardCircleChart_dimension H.smooth H.mfderiv_bijective
+  refine DifferentialGeometry.Topology.Manifold.exists_entering_of_halfSpace DifferentialGeometry.Analysis.finrank_euclideanTwo_prod_euclideanOne H.smooth H.mfderiv_bijective
     (ℓ := ℓ₂) hℓ₂0 (O := ℓ₁ ⁻¹' Ioi 0) (isOpen_Ioi.preimage ℓ₁.continuous) ?_ ?_ ?_
   · rw [mem_preimage, extChartAt_prod]
     exact DifferentialGeometry.Topology.Manifold.extChartAt_coord_pos_of_isInteriorPoint hxint

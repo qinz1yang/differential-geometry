@@ -274,4 +274,18 @@ theorem surjective_mfderiv_clm_equiv_comp {EM HM M F G : Type*} [NormedAddCommGr
   rw [hcomp, hw]
   exact L.apply_symm_apply v
 
+section CompOfPointwise
+
+variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
+  {G : Type*} [TopologicalSpace G] {I : ModelWithCorners ℝ E' G}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace G M]
+  {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+
+theorem contMDiff_comp_of_contDiffAt {f : M → H} {Ψ : H → H}
+    (hf : ContMDiff I 𝓘(ℝ, H) ∞ f) (hΨ : ∀ p, ContDiffAt ℝ ∞ Ψ (f p)) :
+    ContMDiff I 𝓘(ℝ, H) ∞ (Ψ ∘ f) :=
+  fun p => (hΨ p).contMDiffAt.comp p (hf p)
+
+end CompOfPointwise
+
 end DifferentialGeometry.Analysis

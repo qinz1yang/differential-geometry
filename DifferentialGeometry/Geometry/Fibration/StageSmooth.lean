@@ -56,12 +56,4 @@ theorem stage_step_contDiffAt_point (Q : Submodule ℝ H) [Q.HasOrthogonalProjec
       (hψsm hp)
   · exact adjustmentMap_contDiffAt_of_notMem Q Pst hp
 
-variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] {G : Type*} [TopologicalSpace G]
-  {I : ModelWithCorners ℝ E' G} {M : Type*} [TopologicalSpace M] [ChartedSpace G M]
-
-theorem contMDiff_comp_of_contDiffAt {f : M → H} {Ψ : H → H}
-    (hf : ContMDiff I 𝓘(ℝ, H) ∞ f) (hΨ : ∀ p, ContDiffAt ℝ ∞ Ψ (f p)) :
-    ContMDiff I 𝓘(ℝ, H) ∞ (Ψ ∘ f) :=
-  fun p => (hΨ p).contMDiffAt.comp p (hf p)
-
 end DifferentialGeometry.Geometry.Collapse

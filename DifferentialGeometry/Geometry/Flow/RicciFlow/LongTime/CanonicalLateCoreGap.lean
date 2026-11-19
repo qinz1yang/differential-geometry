@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.QcanThreshold
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedNormalization
+public import DifferentialGeometry.Analysis.Asymptotics.Thresholds
 
 @[expose] public section
 
@@ -393,7 +394,7 @@ theorem localGap_of_prepared_spatial_chain {P : OrientedThreeStage.{u}} {g : P.M
   exact ⟨p, fun _ => q, recordsK, fun _ => a₀, ⟨fun n i => records (ind n) i⟩, fun _ => ha₀,
     fun n x => hHI (ind n) x, hcan, hδ, hacc, hrad, hord,
     fun n i hi b => ((hO.2.1) n).trans (hsc n i hi b),
-    (eventually_birth ha₀).mono (fun n hn i hi b =>
+    (DifferentialGeometry.Analysis.eventually_one_le_mul_succ_sq ha₀).mono (fun n hn i hi b =>
       hn.trans (mul_le_mul_of_nonneg_left ((hSc n).trans (hsc n i hi b)) ha₀.le)),
     fun n => hC₀.symm ▸ DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.eventSlabsDerivative_threshold_mono
       (DifferentialGeometry.RicciFlow.LongTime.eventSlabsDerivative_qcanSup S εcut Dcut mcut W hshift hoffset F

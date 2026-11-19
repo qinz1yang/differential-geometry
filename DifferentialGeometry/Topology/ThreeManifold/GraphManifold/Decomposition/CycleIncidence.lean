@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleVertical
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRounding
+public import DifferentialGeometry.Analysis.LinearAlgebra.Rank
 
 @[expose] public section
 
@@ -111,7 +112,7 @@ theorem handle_images_disjoint :
   intro h h' hne
   rw [Set.disjoint_left]
   rintro _ ⟨p, rfl⟩ hz
-  exact D.false_of_handle_mem_piece DifferentialGeometry.Geometry.Collapse.standardCircleChart_dimension (D.handle h').smooth
+  exact D.false_of_handle_mem_piece DifferentialGeometry.Analysis.finrank_euclideanTwo_prod_euclideanOne (D.handle h').smooth
     (D.handle h').mfderiv_bijective h p hz (D.handle_disjoint hne) (D.circ_handle_disjoint h')
     (fun b => D.vertex_handle_disjoint _ h')
 

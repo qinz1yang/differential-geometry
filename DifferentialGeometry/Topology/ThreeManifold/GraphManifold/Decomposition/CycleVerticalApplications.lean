@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleVertical
+public import DifferentialGeometry.Analysis.LinearAlgebra.Rank
 
 @[expose] public section
 
@@ -31,7 +32,7 @@ theorem handle_vertical_subset_region_diff_interior (h : Fin D.handleCount) :
   intro z hz
   refine ⟨D.handle_vertical_subset_region h hz, fun hint => ?_⟩
   obtain ⟨p, -, rfl⟩ := hz
-  obtain ⟨w, hw1, hw2⟩ := inter_interior_range_nonempty Geometry.Collapse.standardCircleChart_dimension
+  obtain ⟨w, hw1, hw2⟩ := inter_interior_range_nonempty DifferentialGeometry.Analysis.finrank_euclideanTwo_prod_euclideanOne
     (D.handle h).smooth (D.handle h).mfderiv_bijective isOpen_interior ⟨_, hint, ⟨p, rfl⟩⟩
   exact Set.disjoint_left.mp (D.circ_handle_disjoint h) hw1 hw2
 

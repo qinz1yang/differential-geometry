@@ -154,6 +154,10 @@ theorem surjective_const_of_ne_zero {ι V : Type*} [AddCommGroup V] [Module ℝ 
     rw [Subsingleton.elim i i₀, map_smul, smul_eq_mul, div_mul_cancel₀ _ hv₀]
   · exact ⟨0, funext fun i => absurd ⟨i⟩ hι⟩
 
+theorem finrank_euclideanTwo_prod_euclideanOne :
+    Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 1)) = 3 := by
+  simp
+
 theorem finrank_prod_euclidean_one_eq_euclidean_three : Module.finrank ℝ
       ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × EuclideanSpace ℝ (Fin 1)) =
       Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) := by

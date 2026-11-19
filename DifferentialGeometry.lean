@@ -2318,6 +2318,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.TwoDimensionalArea
 public import DifferentialGeometry.Analysis.InnerProductSpace.TwoStratumGraphRank
 public import DifferentialGeometry.Analysis.InnerProductSpace.ULift
 public import DifferentialGeometry.Analysis.InnerProductSpace.UniformQuadraticForm
+public import DifferentialGeometry.Analysis.InnerProductSpace.UnitRankComparison
 public import DifferentialGeometry.Analysis.InnerProductSpace.Variation
 public import DifferentialGeometry.Analysis.InnerProductSpace.WeakCompactness
 public import DifferentialGeometry.Analysis.InnerProductSpace.WeakLowerSemicontinuity
@@ -6524,6 +6525,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.ZeroLocalMod
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCirclePlaneModelExistence
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.AffineHeightDual
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.BlockIsolation
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.Decomposition
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.ExactMarker
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.RegisterBinding
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.RowConsequences
@@ -6801,7 +6803,9 @@ public import DifferentialGeometry.Geometry.Collapse.EdgeCylinderVectors
 public import DifferentialGeometry.Geometry.Collapse.EdgeCylinderVectorsApplications
 public import DifferentialGeometry.Geometry.Collapse.EdgeCylinderVerticalDirection
 public import DifferentialGeometry.Geometry.Collapse.EdgeDensityTail
+public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.AdjustedScale
 public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.Applications
+public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.HeightQuotient
 public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollar
 public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarApplications
 public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarComparison
@@ -6866,6 +6870,7 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeModelCore
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.FarPointBandBinding
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.FarPointDirections
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.FiniteSurfaceApplications
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.MetricDistortion
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimChartEstimates
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFactorOrientation
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreGraph
@@ -6874,6 +6879,7 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreProj
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreType
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreTypeApplications
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreTypeSequence
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimGraph
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelComparisonThreshold
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelComparisonThresholdApplications
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelEmbedding
@@ -7806,6 +7812,7 @@ public import DifferentialGeometry.Geometry.Collapse.StrongEdgeRiemannian
 public import DifferentialGeometry.Geometry.Collapse.StrongEdgeRiemannianApplications
 public import DifferentialGeometry.Geometry.Collapse.StrongEdgeTail
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CollarCoreIsotopy
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CompactTransfer
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CoreSublevelIsotopy
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.DiscCoreRow
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.DiscCoreRowApplications
@@ -12259,6 +12266,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.Ricc
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.RmTrace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.TraceAlgebra
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.SelfSimilar
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Volume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.VolumeDensity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.VolumeVariation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Limit.Smooth

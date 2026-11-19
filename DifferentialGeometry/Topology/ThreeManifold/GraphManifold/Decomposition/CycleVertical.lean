@@ -4,6 +4,7 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleSeamSides
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleThirdPieceApplications
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateRim
+public import DifferentialGeometry.Analysis.LinearAlgebra.Rank
 
 @[expose] public section
 
@@ -195,7 +196,7 @@ theorem false_of_vertical_mem_region_of_piece (hdim : Module.finrank ℝ E' = 3)
     (hHF : Disjoint (interior (range (D.handle h).map)) (interior (range F)))
     (hRF : Disjoint (interior D.circ.region) (interior (range F))) : False := by
   rcases D.region_trichotomy hR with hint | hent | ⟨h'', b'', hrim, hT⟩
-  · obtain ⟨w, hw1, hw2⟩ := inter_interior_range_nonempty DifferentialGeometry.Geometry.Collapse.standardCircleChart_dimension
+  · obtain ⟨w, hw1, hw2⟩ := inter_interior_range_nonempty DifferentialGeometry.Analysis.finrank_euclideanTwo_prod_euclideanOne
       (D.handle h).smooth (D.handle h).mfderiv_bijective isOpen_interior ⟨_, hint, ⟨(x, t), rfl⟩⟩
     exact Set.disjoint_left.mp (D.circ_handle_disjoint h) hw1 hw2
   · obtain ⟨q, hq⟩ := hmem
@@ -295,7 +296,7 @@ theorem false_of_vertical_mem_otherPieces (h : Fin D.handleCount) {x : ClosedCel
     exact D.false_of_vertical_mem_region_of_piece finrank_euclideanSpace_fin
       (D.vertex k).piece.smooth (D.vertex k).piece.mfderiv_bijective h hx ht0 ht1 hR hk hHF hRF
   · obtain ⟨h', hne, hh'⟩ := mem_iUnion₂.mp hh
-    exact D.false_of_vertical_mem_region_of_piece DifferentialGeometry.Geometry.Collapse.standardCircleChart_dimension (D.handle h').smooth
+    exact D.false_of_vertical_mem_region_of_piece DifferentialGeometry.Analysis.finrank_euclideanTwo_prod_euclideanOne (D.handle h').smooth
       (D.handle h').mfderiv_bijective h hx ht0 ht1 hR hh' (D.handle_disjoint (Ne.symm hne))
       (D.circ_handle_disjoint h')
   · obtain ⟨e, he⟩ := mem_iUnion.mp he

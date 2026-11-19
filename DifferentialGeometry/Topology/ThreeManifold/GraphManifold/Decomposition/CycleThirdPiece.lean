@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleHalfSpace
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimQuadrant
 public import DifferentialGeometry.Topology.Manifold.BallComplement
+public import DifferentialGeometry.Analysis.LinearAlgebra.Rank
 
 @[expose] public section
 
@@ -282,7 +283,7 @@ theorem disjoint_vertex_rimChart_target (h : Fin D.handleCount) (b : Bool) (k : 
 theorem disjoint_handle_rimChart_target (h : Fin D.handleCount) (b : Bool) (h' : Fin D.handleCount)
     (hh' : h' ≠ h) : Disjoint (range (D.handle h').map) (D.rimChart h b).target := by
   have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 1)) = 3 :=
-    DifferentialGeometry.Geometry.Collapse.standardCircleChart_dimension
+    DifferentialGeometry.Analysis.finrank_euclideanTwo_prod_euclideanOne
   exact D.disjoint_rimChart_target_of_interior
     (fun _ hO hne => inter_interior_range_nonempty hdim (D.handle h').smooth
       (D.handle h').mfderiv_bijective hO hne) h b

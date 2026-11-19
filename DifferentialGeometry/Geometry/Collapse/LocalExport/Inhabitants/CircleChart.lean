@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleChart
 public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
+public import DifferentialGeometry.Analysis.LinearAlgebra.Rank
 public import Mathlib.Analysis.CStarAlgebra.Classes
 
 @[expose] public section
@@ -144,10 +145,6 @@ def standardCircleChart : CircleChart circleModelCorners CircleModel where
       (fun x => surjective_mfderiv_diskPreimageMap isOpen_ball
         circleModel_fst_smooth.contMDiffOn (fun y hy => circleModel_rank y) 100 x) hR hRr
 
-theorem standardCircleChart_dimension :
-    Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 1)) = 3 := by
-  simp
-
 theorem standardCircleChart_fibre :
     let f := diskPreimageMap (ball standardCircleChart.center 200) isOpen_ball
       standardCircleChart.coord standardCircleChart.contMDiffOn_coord.continuousOn 100
@@ -159,6 +156,7 @@ theorem standardCircleChart_fibre :
       𝓘(ℝ, Fin (Module.finrank ℝ
         (EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 1)) -
           Module.finrank ℝ (EuclideanSpace ℝ (Fin 2))) → ℝ)⟯ {x // f x = z}) :=
-  standardCircleChart.nonempty_circle_diffeomorph standardCircleChart_dimension _
+  standardCircleChart.nonempty_circle_diffeomorph
+    DifferentialGeometry.Analysis.finrank_euclideanTwo_prod_euclideanOne _
 
 end DifferentialGeometry.Geometry.Collapse
