@@ -68,14 +68,4 @@ theorem lRegularizedAction_lExp_ge_of_scalar_lower
   rw [← hlen, hvec.2]
   nlinarith
 
-theorem iSup₂_exp_neg_div_two_mul_le_exp_of_lower_bound
-    {ι : Type*} {p : ι → Prop} (A : ι → ℝ) {v C : ℝ} (hv : 0 < v)
-    (h : ∀ i, p i → -(2 * C / 3) * v ^ 3 ≤ A i) :
-    (⨆ i, ⨆ (_ : p i), ENNReal.ofReal (Real.exp (-A i / (2 * v) -
-        (3 / 2 : ℝ) * Real.log (v ^ 2) - (3 / 2 : ℝ) * Real.log (4 * Real.pi)))) ≤
-      ENNReal.ofReal (Real.exp (C * v ^ 2 / 3 - (3 / 2 : ℝ) * Real.log (v ^ 2) -
-        (3 / 2 : ℝ) * Real.log (4 * Real.pi))) := by
-  refine iSup_le fun i => iSup_le fun hi => ?_
-  exact DifferentialGeometry.Analysis.Calculus.exp_neg_div_two_mul_le_exp_of_lower_bound hv (h i hi)
-
 end DifferentialGeometry.RicciFlow.Perelman

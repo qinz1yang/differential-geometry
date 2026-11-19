@@ -53,6 +53,29 @@ end PartialDiffeomorph
 
 namespace PartialDiffeomorph
 
+section RealGeneral
+
+variable {n : WithTop ℕ∞}
+variable {E E' E'' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup E'] [NormedSpace ℝ E'] [NormedAddCommGroup E''] [NormedSpace ℝ E'']
+variable {H H' H'' : Type*} [TopologicalSpace H] [TopologicalSpace H'] [TopologicalSpace H'']
+variable {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ E' H'} {K : ModelWithCorners ℝ E'' H''}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+variable {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
+variable {P : Type*} [TopologicalSpace P] [ChartedSpace H'' P]
+
+theorem trans_target (Φ : PartialDiffeomorph I J M N n) (Ψ : PartialDiffeomorph J K N P n) :
+    (Φ.trans Ψ).target = Ψ '' (Ψ.source ∩ Φ.target) := by
+  rw [PartialDiffeomorph.trans_toPartialEquiv, OpenPartialHomeomorph.trans_toPartialEquiv,
+    PartialEquiv.trans_target'']
+  rfl
+
+end RealGeneral
+
+end PartialDiffeomorph
+
+namespace PartialDiffeomorph
+
 section RealComposition
 
 open Set Manifold

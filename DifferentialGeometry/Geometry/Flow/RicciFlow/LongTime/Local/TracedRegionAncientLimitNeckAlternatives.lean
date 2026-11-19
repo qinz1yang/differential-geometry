@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.AncientPointedFlowLimitTransfer
 public import DifferentialGeometry.Geometry.Metric.Pullback.LocalDistance

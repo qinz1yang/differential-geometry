@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Estimates.ENNReal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.WindowSolutionMap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ray.ParabolicBallRange
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Noncollapsing.VolumeDistortion
@@ -96,7 +97,7 @@ private theorem regularizedDensity_historyLExp_le_of_scalar_lower
     rw [hv3, WithTop.coe_sum]
     exact Finset.sum_le_sum fun j _ => hpiece j
   unfold regularizedDensity
-  exact DifferentialGeometry.RicciFlow.Perelman.iSup₂_exp_neg_div_two_mul_le_exp_of_lower_bound
+  exact DifferentialGeometry.Analysis.Estimates.iSup₂_exp_neg_div_two_mul_le_exp_of_lower_bound
     (fun A : ℝ => A) hv (fun A hA => by
       have hcost : H.regularizedCost first last hle T B 0 v p (H.historyLExp hle T v p Z) ≤ A :=
         H.regularizedCost_le_of_competitor first last hle T B 0 v p _ hA

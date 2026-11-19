@@ -46,7 +46,7 @@ theorem StrongNeck.axial_fderiv_eq_of_right_trans
     fderiv ℝ (fun a : ℝ => (nk₁'.map.symm (nk₀'.map (z.1, a))).2) z.2 1 =
       fderiv ℝ (fun a : ℝ => (nk₁.map.symm (nk₀.map (z.1, a))).2) z.2 1 := by
   have hz0 : z ∈ nk₀.map.source := by
-    rw [h₀, partialDiffeomorph_trans_source] at hz
+    rw [h₀, PartialDiffeomorph.trans_source] at hz
     exact hz.1
   have hev : (fun a : ℝ => (nk₁'.map.symm (nk₀'.map (z.1, a))).2) =ᶠ[𝓝 z.2]
       fun a : ℝ => (nk₁.map.symm (nk₀.map (z.1, a))).2 := by
@@ -61,7 +61,7 @@ theorem StrongNeck.axial_fderiv_eq_of_right_trans
     change nk₀.map (z.1, a) ∈ e.source at ha
     rw [h₁, h₀]
     beta_reduce
-    simp only [partialDiffeomorph_trans_apply, PartialDiffeomorph.trans_symm_apply, ha]
+    simp only [PartialDiffeomorph.trans_apply, PartialDiffeomorph.trans_symm_apply, ha]
   exact congrArg (fun A : ℝ →L[ℝ] ℝ => A 1) hev.fderiv_eq
 
 def orderedNeckChainTransport
@@ -87,7 +87,7 @@ def orderedNeckChainTransport
           (c.necks i).map '' (Set.univ ×ˢ Set.Icc (c.lo i) (c.hi i)) :=
         Set.mem_iUnion.mpr ⟨i, ⟨z, hz, rfl⟩⟩
       exact c.swept_eq.ge hmem
-    rw [hmap i, partialDiffeomorph_trans_source]
+    rw [hmap i, PartialDiffeomorph.trans_source]
     exact ⟨c.inside i hz, hV hVmem⟩
   swept_eq := by
     have h := congrArg (fun s => e '' s) c.swept_eq
@@ -97,16 +97,16 @@ def orderedNeckChainTransport
   transition_increasing := by
     intro i j hij z hz hmem
     have hz0 : z ∈ (c.necks i).map.source := by
-      rw [hmap i, partialDiffeomorph_trans_source] at hz
+      rw [hmap i, PartialDiffeomorph.trans_source] at hz
       exact hz.1
     have hzs : (c.necks i).map z ∈ e.source := by
-      rw [hmap i, partialDiffeomorph_trans_source] at hz
+      rw [hmap i, PartialDiffeomorph.trans_source] at hz
       exact hz.2
     have hkj : (c.necks i).map z ∈ (c.necks j).map.target := by
-      rw [hmap j, partialDiffeomorph_trans_target] at hmem
+      rw [hmap j, PartialDiffeomorph.trans_target] at hmem
       obtain ⟨w, ⟨hw1, hw2⟩, hwe⟩ := hmem
       have : w = (c.necks i).map z := by
-        rw [hmap i, partialDiffeomorph_trans_apply] at hwe
+        rw [hmap i, PartialDiffeomorph.trans_apply] at hwe
         exact _root_.PartialDiffeomorph.injOn_of_subset_source e (subset_refl e.source) hw1 hzs hwe
       rwa [this] at hw2
     have hsrc := c.transition_increasing i j hij z hz0 hkj
@@ -167,7 +167,7 @@ def LocalCap.map
       e.toOpenPartialHomeomorph.image_interior_of_subset_source hcore]
     exact ⟨ym, L.center_inside, rfl⟩
   · intro z hz
-    rw [partialDiffeomorph_trans_source]
+    rw [PartialDiffeomorph.trans_source]
     exact ⟨L.tube_domain hz, htube (L.tube_eq ▸ ⟨z, hz, rfl⟩)⟩
   · rw [PartialDiffeomorph.image_trans, L.tube_eq]
   · change e '' Um = e '' L.core.carrier ∪ e '' L.tube
@@ -194,7 +194,7 @@ def LocalCap.map
       (_root_.PartialDiffeomorph.injOn_of_subset_source e (subset_refl e.source))
       (hcore_closed.frontier_subset.trans hcore) (hU_closed.frontier_subset.trans hU)
   · intro z
-    rw [partialDiffeomorph_trans_apply, L.core_boundary_eq]
+    rw [PartialDiffeomorph.trans_apply, L.core_boundary_eq]
 
 omit [SigmaCompactSpace P] [SigmaCompactSpace Mm] in
 @[simp] theorem LocalCap.map_tube

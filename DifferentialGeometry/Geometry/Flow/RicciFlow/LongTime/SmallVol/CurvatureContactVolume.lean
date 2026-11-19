@@ -547,10 +547,6 @@ theorem contact_volume_of_initial_or_trichotomy (P : OrientedThreeStage.{u}) (g 
           (fun q hq hqq => hq₀.mono_radius H hq hqq.le) q₀ hq₀pos le_rfl)
       exact (min_le_left _ _).trans (min_le_right _ _)
 
-theorem ofReal_mul_ofReal_cube (κ : ℝ) {q : ℝ} (hq : 0 ≤ q) :
-    ENNReal.ofReal κ * ENNReal.ofReal q ^ 3 = ENNReal.ofReal (κ * q ^ 3) := by
-  rw [ENNReal.ofReal_mul' (pow_nonneg hq 3), ENNReal.ofReal_pow hq]
-
 end Unified
 
 end DifferentialGeometry.RicciFlow.LongTime

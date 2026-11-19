@@ -697,7 +697,7 @@ private theorem transport_cap_alternative {g : SmoothRiemannianMetric ThreeSpace
   cases h
   refine ⟨F v, nk', fun z => ?_⟩
   change (c.tubeMap.trans F) z = nk'.map z
-  rw [hmap, partialDiffeomorph_trans_apply, partialDiffeomorph_trans_apply, hz]
+  rw [hmap, PartialDiffeomorph.trans_apply, PartialDiffeomorph.trans_apply, hz]
 
 theorem SpatialCanonicalWitness.exists_uniform_comparison_transport_tolerance
     {alpha m C1 C2 Rlow : ℝ} (ha : 0 < alpha) (hsmall : 2 * alpha < 1 / 11)

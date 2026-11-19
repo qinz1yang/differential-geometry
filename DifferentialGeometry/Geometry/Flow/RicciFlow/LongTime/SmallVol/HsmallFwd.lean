@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Estimates.ENNReal
 public import DifferentialGeometry.Analysis.Order.Monotone
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFwdWide
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.RecordsCoarsen
@@ -113,7 +114,7 @@ theorem hsmallFwd_of_wide_window_late (D : ℝ)
           (riemannianBallOf (H.stageMetric (H.activeStage v) v) x q) := by
     intro q hθq hqR hc
     have hq0 : 0 < q := hc.1
-    rw [ofReal_mul_ofReal_cube κR hq0.le]
+    rw [DifferentialGeometry.Analysis.Estimates.ofReal_mul_ofReal_cube κR hq0.le]
     have hR0 : 0 ≤ R := hρ'.le.trans hρR.le
     by_cases hcase : nr v / 50 ≤ (A + 1) * r
     · have hRe : R = nr v / 50 := min_eq_left hcase
@@ -153,7 +154,7 @@ theorem hsmallFwd_of_wide_window_late (D : ℝ)
       have hT0 : T₀ ≤ (v' : ℝ) := by nlinarith [sq_nonneg r]
       exact hcan n v v' hT0 hv'v w s hs (hsR.trans_le hRnr) hvs hcont)
     (hdeg n) hθ hκRpos.le hseed
-  rw [ofReal_mul_ofReal_cube _ hρ'.le] at hmain
+  rw [DifferentialGeometry.Analysis.Estimates.ofReal_mul_ofReal_cube _ hρ'.le] at hmain
   exact hmain
 
 theorem localKappaWideFwdSupply_clamp {P : OrientedThreeStage.{u}} {g : P.Metric}

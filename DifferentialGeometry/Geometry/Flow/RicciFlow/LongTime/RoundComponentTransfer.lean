@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WholeComponentTransfer
 public import DifferentialGeometry.Geometry.Metric.Comparison.TensorSlotBound
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Connected
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PartialPullback
 public import DifferentialGeometry.Topology.Filter.AtTop
@@ -167,12 +168,12 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialRoundComponent.transpor
       Q_pos := hQ'
       comparison := hcc'
       metric_bounds := ?_ }⟩
-  · rw [partialDiffeomorph_trans_source, R.source_eq, univ_inter]
+  · rw [PartialDiffeomorph.trans_source, R.source_eq, univ_inter]
     exact Set.eq_univ_of_forall fun z => htgt (hmap_mem z)
-  · rw [partialDiffeomorph_trans_target, Set.inter_eq_self_of_subset_right htgt, R.target_eq]
-  · rw [partialDiffeomorph_trans_apply, R.center_eq]
+  · rw [PartialDiffeomorph.trans_target, Set.inter_eq_self_of_subset_right htgt, R.target_eq]
+  · rw [PartialDiffeomorph.trans_apply, R.center_eq]
   · intro z v
-    rw [partialDiffeomorph_trans_apply]
+    rw [PartialDiffeomorph.trans_apply]
     have hpb := hcc'.pullback_eq 0 z (Set.mem_univ z) (fun _ => v)
     have hcf := hcc'.equivalence 0 rfl z (Set.mem_univ z) v
     rw [hpb] at hcf

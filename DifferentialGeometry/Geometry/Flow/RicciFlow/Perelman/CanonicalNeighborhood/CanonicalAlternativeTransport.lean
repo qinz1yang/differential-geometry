@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapRegionStructure
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PositiveComponentModels
 public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
 
 @[expose] public section
 
@@ -20,42 +21,6 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Tensor0SBundle
 
 universe u
-
-theorem _root_.DifferentialGeometry.Geometry.Neck.partialDiffeomorph_trans_apply {n : WithTop ℕ∞}
-    {E E' E'' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup E'] [NormedSpace ℝ E'] [NormedAddCommGroup E''] [NormedSpace ℝ E'']
-    {H H' H'' : Type*} [TopologicalSpace H] [TopologicalSpace H'] [TopologicalSpace H'']
-    {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ E' H'} {K : ModelWithCorners ℝ E'' H''}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-    {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
-    {P : Type*} [TopologicalSpace P] [ChartedSpace H'' P]
-    (Φ : PartialDiffeomorph I J M N n) (Ψ : PartialDiffeomorph J K N P n) (x : M) :
-    (Φ.trans Ψ) x = Ψ (Φ x) := rfl
-
-theorem _root_.DifferentialGeometry.Geometry.Neck.partialDiffeomorph_trans_source {n : WithTop ℕ∞}
-    {E E' E'' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup E'] [NormedSpace ℝ E'] [NormedAddCommGroup E''] [NormedSpace ℝ E'']
-    {H H' H'' : Type*} [TopologicalSpace H] [TopologicalSpace H'] [TopologicalSpace H'']
-    {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ E' H'} {K : ModelWithCorners ℝ E'' H''}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-    {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
-    {P : Type*} [TopologicalSpace P] [ChartedSpace H'' P]
-    (Φ : PartialDiffeomorph I J M N n) (Ψ : PartialDiffeomorph J K N P n) :
-    (Φ.trans Ψ).source = Φ.source ∩ Φ ⁻¹' Ψ.source := rfl
-
-theorem _root_.DifferentialGeometry.Geometry.Neck.partialDiffeomorph_trans_target {n : WithTop ℕ∞}
-    {E E' E'' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup E'] [NormedSpace ℝ E'] [NormedAddCommGroup E''] [NormedSpace ℝ E'']
-    {H H' H'' : Type*} [TopologicalSpace H] [TopologicalSpace H'] [TopologicalSpace H'']
-    {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ E' H'} {K : ModelWithCorners ℝ E'' H''}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-    {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
-    {P : Type*} [TopologicalSpace P] [ChartedSpace H'' P]
-    (Φ : PartialDiffeomorph I J M N n) (Ψ : PartialDiffeomorph J K N P n) :
-    (Φ.trans Ψ).target = Ψ '' (Ψ.source ∩ Φ.target) := by
-  rw [PartialDiffeomorph.trans_toPartialEquiv, OpenPartialHomeomorph.trans_toPartialEquiv,
-    PartialEquiv.trans_target'']
-  rfl
 
 theorem canonicalAlternative_transport_positive {P : Type u} [TopologicalSpace P]
     [ChartedSpace ThreeSpace P]
@@ -142,13 +107,13 @@ theorem roundComponent_transport_of_comparison {P : Type u} [TopologicalSpace P]
       Q_pos := hQ
       comparison := hcc'
       metric_bounds := ?_ }
-  · rw [partialDiffeomorph_trans_source, R.source_eq, univ_inter]
+  · rw [PartialDiffeomorph.trans_source, R.source_eq, univ_inter]
     exact Set.eq_univ_of_forall fun z => hU_source (hmap_mem z)
-  · rw [partialDiffeomorph_trans_target]
+  · rw [PartialDiffeomorph.trans_target]
     rw [Set.inter_eq_self_of_subset_right hU_source, R.target_eq]
-  · rw [partialDiffeomorph_trans_apply, R.center_eq, hbase]
+  · rw [PartialDiffeomorph.trans_apply, R.center_eq, hbase]
   · intro z v
-    rw [partialDiffeomorph_trans_apply]
+    rw [PartialDiffeomorph.trans_apply]
     have hpb := hcc'.pullback_eq 0 z (Set.mem_univ z) (fun _ => v)
     have hcf := hcc'.equivalence 0 rfl z (Set.mem_univ z) v
     rw [hpb] at hcf

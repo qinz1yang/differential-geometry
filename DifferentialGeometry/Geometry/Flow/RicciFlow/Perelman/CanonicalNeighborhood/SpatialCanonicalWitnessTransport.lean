@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.SqrtBounds
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.SectionalLowerBounds
 public import DifferentialGeometry.Geometry.Curvature.LocalIsometry
+public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalNorm
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.PartialDiffeomorph
 public import DifferentialGeometry.Geometry.Metric.BallVolumeTransfer
@@ -57,12 +58,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 section Scaling
 
 variable (c : ℝ) (hc : 0 < c)
-
-omit [T2Space M] [SigmaCompactSpace M] in
-theorem _root_.DifferentialGeometry.Geometry.Curvature.metricScalarAt_scaleMetric_pos (hQ : 0 < metricScalarAt g x) :
-    0 < metricScalarAt (DifferentialGeometry.scaleMetric c hc g) x := by
-  rw [metricScalarAt_scaleMetric]
-  exact mul_pos (inv_pos.mpr hc) hQ
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem _root_.DifferentialGeometry.Geometry.Curvature.scaleMetric_normalized_eq (hQ : 0 < metricScalarAt g x) :
@@ -360,7 +355,7 @@ def _root_.DifferentialGeometry.Geometry.Neck.SpatialNeck.pushforward {p : N} (n
     cylinder := nk.cylinder
     map := nk.map.trans e
     center := nk.center
-    center_eq := by rw [partialDiffeomorph_trans_apply, nk.center_eq]
+    center_eq := by rw [PartialDiffeomorph.trans_apply, nk.center_eq]
     domain := fun z hz => ⟨nk.domain hz, hwin z hz⟩
     comparison := (DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.mapIsometry nk.comparison) e
       hscale
@@ -393,7 +388,7 @@ private theorem _root_.DifferentialGeometry.Geometry.Curvature.axial_fderiv_tran
         (hc.preimage_mem_nhds (e.open_source.mem_nhds hzs))
     refine Filter.eventually_of_mem hmem ?_
     intro a ha
-    simp only [partialDiffeomorph_trans_apply, PartialDiffeomorph.trans_symm_apply _ _ ha.2]
+    simp only [PartialDiffeomorph.trans_apply, PartialDiffeomorph.trans_symm_apply _ _ ha.2]
   rw [hev.fderiv_eq]
 
 omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [IsManifold ThreeSpaceModel ∞ N] [T2Space N]
@@ -423,8 +418,8 @@ def _root_.DifferentialGeometry.Geometry.Neck.SpatialOrderedNeckChain.transport 
     simp only [hmap, PartialDiffeomorph.image_trans]
   transition_increasing := by
     intro i j hij z hz hmem
-    rw [hmap i, partialDiffeomorph_trans_source] at hz
-    rw [hmap i, hmap j, partialDiffeomorph_trans_target] at hmem
+    rw [hmap i, PartialDiffeomorph.trans_source] at hz
+    rw [hmap i, hmap j, PartialDiffeomorph.trans_target] at hmem
     rw [hmap i, hmap j, axial_fderiv_trans_eq _ _ e hz.1 hz.2]
     apply ch.transition_increasing i j hij z hz.1
     obtain ⟨w, ⟨hw1, hw2⟩, hwe⟩ := hmem
@@ -533,7 +528,7 @@ def _root_.DifferentialGeometry.Geometry.Neck.SpatialLocalCap.pushforward {eps' 
       (_root_.PartialDiffeomorph.injOn_of_subset_source e (subset_refl e.source))
       (hcoreC.frontier_subset.trans hcore) (hVc.isClosed.frontier_subset.trans hV)
   · intro z
-    rw [partialDiffeomorph_trans_apply, L.core_boundary_eq]
+    rw [PartialDiffeomorph.trans_apply, L.core_boundary_eq]
 
 omit [SigmaCompactSpace M] [SigmaCompactSpace N] in
 theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialLocalCap.pushforward_tube {eps' : ℝ} {x : N} {V : Set N}
@@ -597,17 +592,17 @@ def _root_.DifferentialGeometry.Geometry.Neck.SpatialRoundComponent.pushforward 
     constant_curvature := R.constant_curvature
     map := R.map.trans e
     source_eq := by
-      rw [partialDiffeomorph_trans_source, R.source_eq, univ_inter]
+      rw [PartialDiffeomorph.trans_source, R.source_eq, univ_inter]
       exact eq_univ_of_forall fun y => hV (hmem y)
     target_eq := by
-      rw [partialDiffeomorph_trans_target, R.target_eq, inter_eq_self_of_subset_right hV]
-    center_eq := by rw [partialDiffeomorph_trans_apply, R.center_eq]
+      rw [PartialDiffeomorph.trans_target, R.target_eq, inter_eq_self_of_subset_right hV]
+    center_eq := by rw [PartialDiffeomorph.trans_apply, R.center_eq]
     Q_pos := hQ
     comparison := (DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.mapIsometry R.comparison) e hscale
       (fun y _ => R.map.mdifferentiableAt (by decide) (hsrc y)) (fun y _ => hV (hmem y))
     metric_bounds := by
       intro z v
-      rw [mfderiv_trans_apply R.map e (hsrc z) (hV (hmem z)), partialDiffeomorph_trans_apply,
+      rw [mfderiv_trans_apply R.map e (hsrc z) (hV (hmem z)), PartialDiffeomorph.trans_apply,
         hiso _ (hV (hmem z)), hR]
       exact R.metric_bounds z v }
 

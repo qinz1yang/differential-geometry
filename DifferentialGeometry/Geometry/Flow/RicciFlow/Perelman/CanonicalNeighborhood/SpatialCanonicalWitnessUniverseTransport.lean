@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessTransport
+public import DifferentialGeometry.Geometry.Metric.BallComparison
 public import DifferentialGeometry.Geometry.Curvature.LocalIsometry
 public import DifferentialGeometry.Geometry.Measure.LocalIsometry
 public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
@@ -91,41 +92,6 @@ private theorem image_riemannianClosedBall_eq_of_isometric_on_compact_ball_lift
     obtain ⟨hyt, hx⟩ := DifferentialGeometry.PartialDiffeomorph.symm_mem_riemannianClosedBall_of_metric_lower h g F p hr
       (show (0 : ℝ) < 1 by norm_num) (by simpa using hbuffer) hcpt hsource hlower y hy
     exact ⟨F.symm y, by simpa only [one_mul] using hx, F.right_inv' hyt⟩
-
-theorem image_riemannianBall_eq_of_isometric_on_compact_ball_lift
-    (h : SmoothRiemannianMetric I N) (g : SmoothRiemannianMetric I M)
-    (F : PartialDiffeomorph I I N M ∞) (p : N)
-    {R r : ℝ} (hr : 0 < r) (hbuffer : r < R)
-    (hcpt : IsCompact (riemannianClosedBallOf h p R))
-    (hsource : riemannianClosedBallOf h p R ⊆ F.source)
-    (hmetric : ∀ x ∈ riemannianClosedBallOf h p R, ∀ v : TangentSpace I x,
-      g.inner (F x) (mfderiv I I (F : N → M) x v)
-        (mfderiv I I (F : N → M) x v) = h.inner x v v) :
-    (F : N → M) '' riemannianBallOf h p r = riemannianBallOf g (F p) r := by
-  have hR : 0 < R := hr.trans hbuffer
-  apply Set.Subset.antisymm
-  · rintro y ⟨x, hx, rfl⟩
-    have hxR := hx.trans ((ENNReal.ofReal_lt_ofReal_iff hR).mpr hbuffer)
-    have hle :=
-      Geometry.Metric.Comparison.edistOf_map_le_of_metric_upper_on_ball
-        h g F p x hR (show (0 : ℝ) < 1 by norm_num) hsource
-        (fun z hz v => by rw [one_pow, one_mul, hmetric z hz v]) hxR
-    exact lt_of_le_of_lt (by simpa only [_root_.ENNReal.ofReal_one, one_mul] using hle) hx
-  · intro y hy
-    have hfin : riemannianEDistOf g (F p) y ≠ ⊤ :=
-      ne_top_of_le_ne_top ENNReal.ofReal_ne_top hy.le
-    let d := (riemannianEDistOf g (F p) y).toReal
-    have hd : 0 ≤ d := ENNReal.toReal_nonneg
-    have hdr : d < r := (ENNReal.toReal_lt_of_lt_ofReal hy)
-    have hdeq : ENNReal.ofReal d = riemannianEDistOf g (F p) y := ENNReal.ofReal_toReal hfin
-    have hmem : y ∈ riemannianClosedBallOf g (F p) d := by
-      change riemannianEDistOf g (F p) y ≤ ENNReal.ofReal d
-      rw [hdeq]
-    rw [← image_riemannianClosedBall_eq_of_isometric_on_compact_ball_lift h g F p
-      hd (hdr.trans hbuffer) hcpt hsource hmetric] at hmem
-    obtain ⟨x, hx, hxy⟩ := hmem
-    refine ⟨x, ?_, hxy⟩
-    exact hx.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hr).mpr hdr)
 
 end IsometricBalls
 
@@ -366,7 +332,7 @@ def SpatialNeck.pushforwardLift {p : N} (nk : SpatialNeck h eps p) (e : PartialD
     cylinder := nk.cylinder
     map := nk.map.trans e
     center := nk.center
-    center_eq := by rw [partialDiffeomorph_trans_apply, nk.center_eq]
+    center_eq := by rw [PartialDiffeomorph.trans_apply, nk.center_eq]
     domain := fun z hz => ⟨nk.domain hz, hwin z hz⟩
     comparison := Geometry.Metric.Comparison.MetricComparisonOn.mapIsometryLift nk.comparison e
       hscale
@@ -394,7 +360,7 @@ private theorem axial_fderiv_trans_eq (m₀ m₁ : PartialDiffeomorph Geometry.N
         (continuous_const.prodMk continuous_id)).mem_nhds ⟨hz, hzs⟩
     refine Filter.eventually_of_mem hmem ?_
     intro a ha
-    simp only [partialDiffeomorph_trans_apply, PartialDiffeomorph.trans_symm_apply m₁ e ha.2]
+    simp only [PartialDiffeomorph.trans_apply, PartialDiffeomorph.trans_symm_apply m₁ e ha.2]
   exact congrArg (fun L : ℝ →L[ℝ] ℝ => L 1) hev.fderiv_eq
 
 omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [IsManifold ThreeSpaceModel ∞ N] [T2Space N]
@@ -424,8 +390,8 @@ def SpatialOrderedNeckChain.transportLift {g' : SmoothRiemannianMetric ThreeSpac
     simp only [hmap, PartialDiffeomorph.image_trans]
   transition_increasing := by
     intro i j hij z hz hmem
-    rw [hmap i, partialDiffeomorph_trans_source] at hz
-    rw [hmap i, hmap j, partialDiffeomorph_trans_target] at hmem
+    rw [hmap i, PartialDiffeomorph.trans_source] at hz
+    rw [hmap i, hmap j, PartialDiffeomorph.trans_target] at hmem
     rw [hmap i, hmap j, axial_fderiv_trans_eq _ _ e hz.1 hz.2]
     apply ch.transition_increasing i j hij z hz.1
     obtain ⟨w, ⟨hw1, hw2⟩, hwe⟩ := hmem
@@ -527,7 +493,7 @@ def SpatialLocalCap.pushforwardLift {eps' : ℝ} {x : N} {V : Set N} (L : Spatia
       (partialDiffeomorph_injOn_of_subset_source_lift e (subset_refl e.source))
       (hcoreC.frontier_subset.trans hcore) (hVc.isClosed.frontier_subset.trans hV)
   · intro z
-    rw [partialDiffeomorph_trans_apply, L.core_boundary_eq]
+    rw [PartialDiffeomorph.trans_apply, L.core_boundary_eq]
 
 omit [SigmaCompactSpace M] [SigmaCompactSpace N] in
 private theorem SpatialLocalCap.pushforwardLift_tube {eps' : ℝ} {x : N} {V : Set N}
@@ -621,15 +587,15 @@ def SpatialRoundComponent.pushforwardLift {x : N} {V : Set N}
       exact R.constant_curvature (Φ z) _ _
     map := Φ.toPartialDiffeomorph.trans (R.map.trans e)
     source_eq := by
-      rw [partialDiffeomorph_trans_source, partialDiffeomorph_trans_source, R.source_eq,
+      rw [PartialDiffeomorph.trans_source, PartialDiffeomorph.trans_source, R.source_eq,
         univ_inter]
       exact eq_univ_of_forall fun y => ⟨trivial, hV (hmem (Φ y))⟩
     target_eq := by
       have hs : (R.map.trans e).source = univ := by
-        rw [partialDiffeomorph_trans_source, R.source_eq, univ_inter]
+        rw [PartialDiffeomorph.trans_source, R.source_eq, univ_inter]
         exact eq_univ_of_forall fun y => hV (hmem y)
       have ht : (Φ.toPartialDiffeomorph).target = univ := rfl
-      rw [partialDiffeomorph_trans_target, ht, inter_univ, hs, PartialDiffeomorph.image_trans,
+      rw [PartialDiffeomorph.trans_target, ht, inter_univ, hs, PartialDiffeomorph.image_trans,
         ← R.source_eq, R.map.toPartialEquiv.image_source_eq_target, R.target_eq]
     center_eq := by
       change e (R.map R.p) = e x

@@ -8,6 +8,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionOne.Flat
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
 public import DifferentialGeometry.Geometry.Curvature.Riemann.Tensor
 public import DifferentialGeometry.Topology.Manifold.Background
+public import DifferentialGeometry.Topology.ThreeManifold.CapCore
 
 @[expose] public section
 
@@ -297,5 +298,28 @@ theorem metricRm04At_scaleMetric_euclideanMetric (c : ℝ) (hc : 0 < c) :
   simp
 
 end Moved
+
+end DifferentialGeometry.Geometry.Curvature
+
+namespace DifferentialGeometry.Geometry.Curvature
+
+section ThreeSpaceScaling
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Topology.Manifold
+open scoped Manifold ContDiff
+
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+  [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {g : SmoothRiemannianMetric ThreeSpaceModel M} {x : M}
+variable (c : ℝ) (hc : 0 < c)
+
+omit [T2Space M] [SigmaCompactSpace M] in
+theorem _root_.DifferentialGeometry.Geometry.Curvature.metricScalarAt_scaleMetric_pos (hQ : 0 < metricScalarAt g x) :
+    0 < metricScalarAt (DifferentialGeometry.scaleMetric c hc g) x := by
+  rw [metricScalarAt_scaleMetric]
+  exact mul_pos (inv_pos.mpr hc) hQ
+
+end ThreeSpaceScaling
 
 end DifferentialGeometry.Geometry.Curvature

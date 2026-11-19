@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.ExpBounds
 public import Mathlib.Order.Interval.Set.Basic
 public import Mathlib.Order.Filter.Basic
 public import Mathlib.Basic.ENNReal.Basic
@@ -88,6 +89,20 @@ theorem eventually_ne_top_of_add_ofReal_le {d : ℕ → ℝ≥0∞} {a b : ℕ �
 theorem le_add_ofReal_div_of_le {x e : ℝ≥0∞} {a c s : ℝ} (hac : a ≤ c)
     (hx : x ≤ e + ENNReal.ofReal (a / s)) (hs : 0 ≤ s) : x ≤ e + ENNReal.ofReal (c / s) :=
   hx.trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal (div_le_div_of_nonneg_right hac hs)))
+
+theorem ofReal_mul_ofReal_cube (κ : ℝ) {q : ℝ} (hq : 0 ≤ q) :
+    ENNReal.ofReal κ * ENNReal.ofReal q ^ 3 = ENNReal.ofReal (κ * q ^ 3) := by
+  rw [ENNReal.ofReal_mul' (pow_nonneg hq 3), ENNReal.ofReal_pow hq]
+
+theorem iSup₂_exp_neg_div_two_mul_le_exp_of_lower_bound
+    {ι : Type*} {p : ι → Prop} (A : ι → ℝ) {v C : ℝ} (hv : 0 < v)
+    (h : ∀ i, p i → -(2 * C / 3) * v ^ 3 ≤ A i) :
+    (⨆ i, ⨆ (_ : p i), ENNReal.ofReal (Real.exp (-A i / (2 * v) -
+        (3 / 2 : ℝ) * Real.log (v ^ 2) - (3 / 2 : ℝ) * Real.log (4 * Real.pi)))) ≤
+      ENNReal.ofReal (Real.exp (C * v ^ 2 / 3 - (3 / 2 : ℝ) * Real.log (v ^ 2) -
+        (3 / 2 : ℝ) * Real.log (4 * Real.pi))) := by
+  refine iSup_le fun i => iSup_le fun hi => ?_
+  exact DifferentialGeometry.Analysis.Calculus.exp_neg_div_two_mul_le_exp_of_lower_bound hv (h i hi)
 
 end Estimates
 end Analysis
