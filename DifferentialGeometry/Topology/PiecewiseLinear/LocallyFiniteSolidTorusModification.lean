@@ -30,8 +30,10 @@ theorem isParametrizedSolidTorusTransport_of_image_eq_self
     IsParametrizedSolidTorusTransport g P.space := by
   refine ⟨P, P, f, f, hPfin, hPfin, hP, hP, rfl, himage.symm,
     hsolid, ?_, hf, ?_, hends, hends⟩
-  · rwa [himage]
-  · rwa [himage]
+  · change IsTopologicalSolidTorus (g '' P.space)
+    rwa [himage]
+  · change IsCylindricalDiagram f (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) (g '' P.space)
+    rwa [himage]
 
 variable [FiniteDimensional ℝ E]
   [ChartedSpace (EuclideanSpace ℝ (Fin 3)) E] [HasGroupoid E (plGroupoid 3)]

@@ -6,6 +6,7 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.CommonCircleSolidTorus
+public import DifferentialGeometry.Topology.PiecewiseLinear.CommonCircleSolidTorusTransport.Defs
 
 @[expose] public section
 
@@ -19,15 +20,151 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 def IsParametrizedSolidTorusTransport (g : E → F) (N : Set E) : Prop :=
   ∃ (P : Geometry.SimplicialComplex ℝ E) (P' : Geometry.SimplicialComplex ℝ F)
       (f : (Fin 3 → ℝ) × ℝ → E) (f' : (Fin 3 → ℝ) × ℝ → F),
-    P.faces.Finite ∧ P'.faces.Finite ∧
-    IsCombinatorialManifoldWithBoundary 3 P ∧
-    IsCombinatorialManifoldWithBoundary 3 P' ∧
-    P.space = N ∧ P'.space = g '' N ∧
-    IsTopologicalSolidTorus N ∧ IsTopologicalSolidTorus (g '' N) ∧
-    IsCylindricalDiagram f (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) N ∧
-    IsCylindricalDiagram f' (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) (g '' N) ∧
-    (∀ x ∈ Convexity.StdSimplex.coordinateSet ℝ (Fin 3), f (x, 0) = f (x, 1)) ∧
-    ∀ x ∈ Convexity.StdSimplex.coordinateSet ℝ (Fin 3), f' (x, 0) = f' (x, 1)
+    (⟨g, N, P, P', f, f'⟩ : ParametrizedSolidTorusTransportData E F).facesFinite ∧
+    (⟨g, N, P, P', f, f'⟩ : ParametrizedSolidTorusTransportData E F).imageFacesFinite ∧
+    (⟨g, N, P, P', f, f'⟩ : ParametrizedSolidTorusTransportData E F).isCombinatorialManifoldWithBoundary ∧
+    (⟨g, N, P, P', f, f'⟩ : ParametrizedSolidTorusTransportData E F).imageIsCombinatorialManifoldWithBoundary ∧
+    (⟨g, N, P, P', f, f'⟩ : ParametrizedSolidTorusTransportData E F).spaceEq ∧
+    (⟨g, N, P, P', f, f'⟩ : ParametrizedSolidTorusTransportData E F).imageSpaceEq ∧
+    (⟨g, N, P, P', f, f'⟩ : ParametrizedSolidTorusTransportData E F).spaceIsTopologicalSolidTorus ∧
+    (⟨g, N, P, P', f, f'⟩ : ParametrizedSolidTorusTransportData E F).imageIsTopologicalSolidTorus ∧
+    (⟨g, N, P, P', f, f'⟩ : ParametrizedSolidTorusTransportData E F).isCylindricalDiagram ∧
+    (⟨g, N, P, P', f, f'⟩ : ParametrizedSolidTorusTransportData E F).imageIsCylindricalDiagram ∧
+    (⟨g, N, P, P', f, f'⟩ : ParametrizedSolidTorusTransportData E F).parametrizationEqEnds ∧
+    (⟨g, N, P, P', f, f'⟩ : ParametrizedSolidTorusTransportData E F).imageParametrizationEqEnds
+
+namespace ParametrizedSolidTorusTransportData
+
+theorem to_isParametrizedSolidTorusTransport (d : ParametrizedSolidTorusTransportData E F)
+    (hfacesFinite : d.facesFinite) (himageFacesFinite : d.imageFacesFinite)
+    (hcombinatorialManifold : d.isCombinatorialManifoldWithBoundary)
+    (himageCombinatorialManifold : d.imageIsCombinatorialManifoldWithBoundary)
+    (hspaceEq : d.spaceEq) (himageSpaceEq : d.imageSpaceEq)
+    (hsolid : d.spaceIsTopologicalSolidTorus) (himageSolid : d.imageIsTopologicalSolidTorus)
+    (hdiagram : d.isCylindricalDiagram) (himageDiagram : d.imageIsCylindricalDiagram)
+    (hends : d.parametrizationEqEnds) (himageEnds : d.imageParametrizationEqEnds) :
+    IsParametrizedSolidTorusTransport d.g d.N :=
+  ⟨d.P, d.P', d.f, d.f', hfacesFinite, himageFacesFinite, hcombinatorialManifold,
+    himageCombinatorialManifold, hspaceEq, himageSpaceEq, hsolid, himageSolid,
+    hdiagram, himageDiagram, hends, himageEnds⟩
+
+end ParametrizedSolidTorusTransportData
+
+theorem isParametrizedSolidTorusTransport_iff_exists_data {g : E → F} {N : Set E} :
+    IsParametrizedSolidTorusTransport g N ↔
+      ∃ d : ParametrizedSolidTorusTransportData E F,
+        d.g = g ∧ d.N = N ∧
+        d.facesFinite ∧ d.imageFacesFinite ∧
+        d.isCombinatorialManifoldWithBoundary ∧
+        d.imageIsCombinatorialManifoldWithBoundary ∧
+        d.spaceEq ∧ d.imageSpaceEq ∧
+        d.spaceIsTopologicalSolidTorus ∧ d.imageIsTopologicalSolidTorus ∧
+        d.isCylindricalDiagram ∧ d.imageIsCylindricalDiagram ∧
+        d.parametrizationEqEnds ∧ d.imageParametrizationEqEnds := by
+  constructor
+  · rintro ⟨P, P', f, f', h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12⟩
+    exact ⟨⟨g, N, P, P', f, f'⟩, rfl, rfl, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10,
+      h11, h12⟩
+  · rintro ⟨d, rfl, rfl, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12⟩
+    exact d.to_isParametrizedSolidTorusTransport h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12
+
+theorem IsParametrizedSolidTorusTransport.exists_data_facesFinite
+    {g : E → F} {N : Set E} (h : IsParametrizedSolidTorusTransport g N) :
+    ∃ d : ParametrizedSolidTorusTransportData E F,
+      d.g = g ∧ d.N = N ∧ d.facesFinite := by
+  obtain ⟨d, hg, hN, hc, -, -, -, -, -, -, -, -, -, -, -⟩ :=
+    isParametrizedSolidTorusTransport_iff_exists_data.mp h
+  exact ⟨d, hg, hN, hc⟩
+
+theorem IsParametrizedSolidTorusTransport.exists_data_imageFacesFinite
+    {g : E → F} {N : Set E} (h : IsParametrizedSolidTorusTransport g N) :
+    ∃ d : ParametrizedSolidTorusTransportData E F,
+      d.g = g ∧ d.N = N ∧ d.imageFacesFinite := by
+  obtain ⟨d, hg, hN, -, hc, -, -, -, -, -, -, -, -, -, -⟩ :=
+    isParametrizedSolidTorusTransport_iff_exists_data.mp h
+  exact ⟨d, hg, hN, hc⟩
+
+theorem IsParametrizedSolidTorusTransport.exists_data_isCombinatorialManifoldWithBoundary
+    {g : E → F} {N : Set E} (h : IsParametrizedSolidTorusTransport g N) :
+    ∃ d : ParametrizedSolidTorusTransportData E F,
+      d.g = g ∧ d.N = N ∧ d.isCombinatorialManifoldWithBoundary := by
+  obtain ⟨d, hg, hN, -, -, hc, -, -, -, -, -, -, -, -, -⟩ :=
+    isParametrizedSolidTorusTransport_iff_exists_data.mp h
+  exact ⟨d, hg, hN, hc⟩
+
+theorem IsParametrizedSolidTorusTransport.exists_data_imageIsCombinatorialManifoldWithBoundary
+    {g : E → F} {N : Set E} (h : IsParametrizedSolidTorusTransport g N) :
+    ∃ d : ParametrizedSolidTorusTransportData E F,
+      d.g = g ∧ d.N = N ∧ d.imageIsCombinatorialManifoldWithBoundary := by
+  obtain ⟨d, hg, hN, -, -, -, hc, -, -, -, -, -, -, -, -⟩ :=
+    isParametrizedSolidTorusTransport_iff_exists_data.mp h
+  exact ⟨d, hg, hN, hc⟩
+
+theorem IsParametrizedSolidTorusTransport.exists_data_spaceEq
+    {g : E → F} {N : Set E} (h : IsParametrizedSolidTorusTransport g N) :
+    ∃ d : ParametrizedSolidTorusTransportData E F,
+      d.g = g ∧ d.N = N ∧ d.spaceEq := by
+  obtain ⟨d, hg, hN, -, -, -, -, hc, -, -, -, -, -, -, -⟩ :=
+    isParametrizedSolidTorusTransport_iff_exists_data.mp h
+  exact ⟨d, hg, hN, hc⟩
+
+theorem IsParametrizedSolidTorusTransport.exists_data_imageSpaceEq
+    {g : E → F} {N : Set E} (h : IsParametrizedSolidTorusTransport g N) :
+    ∃ d : ParametrizedSolidTorusTransportData E F,
+      d.g = g ∧ d.N = N ∧ d.imageSpaceEq := by
+  obtain ⟨d, hg, hN, -, -, -, -, -, hc, -, -, -, -, -, -⟩ :=
+    isParametrizedSolidTorusTransport_iff_exists_data.mp h
+  exact ⟨d, hg, hN, hc⟩
+
+theorem IsParametrizedSolidTorusTransport.exists_data_isCylindricalDiagram
+    {g : E → F} {N : Set E} (h : IsParametrizedSolidTorusTransport g N) :
+    ∃ d : ParametrizedSolidTorusTransportData E F,
+      d.g = g ∧ d.N = N ∧ d.isCylindricalDiagram := by
+  obtain ⟨d, hg, hN, -, -, -, -, -, -, -, -, hc, -, -, -⟩ :=
+    isParametrizedSolidTorusTransport_iff_exists_data.mp h
+  exact ⟨d, hg, hN, hc⟩
+
+theorem IsParametrizedSolidTorusTransport.exists_data_imageIsCylindricalDiagram
+    {g : E → F} {N : Set E} (h : IsParametrizedSolidTorusTransport g N) :
+    ∃ d : ParametrizedSolidTorusTransportData E F,
+      d.g = g ∧ d.N = N ∧ d.imageIsCylindricalDiagram := by
+  obtain ⟨d, hg, hN, -, -, -, -, -, -, -, -, -, hc, -, -⟩ :=
+    isParametrizedSolidTorusTransport_iff_exists_data.mp h
+  exact ⟨d, hg, hN, hc⟩
+
+theorem IsParametrizedSolidTorusTransport.exists_data_parametrizationEqEnds
+    {g : E → F} {N : Set E} (h : IsParametrizedSolidTorusTransport g N) :
+    ∃ d : ParametrizedSolidTorusTransportData E F,
+      d.g = g ∧ d.N = N ∧ d.parametrizationEqEnds := by
+  obtain ⟨d, hg, hN, -, -, -, -, -, -, -, -, -, -, hc, -⟩ :=
+    isParametrizedSolidTorusTransport_iff_exists_data.mp h
+  exact ⟨d, hg, hN, hc⟩
+
+theorem IsParametrizedSolidTorusTransport.exists_data_imageParametrizationEqEnds
+    {g : E → F} {N : Set E} (h : IsParametrizedSolidTorusTransport g N) :
+    ∃ d : ParametrizedSolidTorusTransportData E F,
+      d.g = g ∧ d.N = N ∧ d.imageParametrizationEqEnds := by
+  obtain ⟨d, hg, hN, -, -, -, -, -, -, -, -, -, -, -, hc⟩ :=
+    isParametrizedSolidTorusTransport_iff_exists_data.mp h
+  exact ⟨d, hg, hN, hc⟩
+
+theorem IsParametrizedSolidTorusTransport.space_is_topological_solid_torus
+    {g : E → F} {N : Set E} (h : IsParametrizedSolidTorusTransport g N) :
+    IsTopologicalSolidTorus N := by
+  obtain ⟨d, -, hN, -, -, -, -, -, -, hc, -, -, -, -⟩ :=
+    isParametrizedSolidTorusTransport_iff_exists_data.mp h
+  change IsTopologicalSolidTorus d.N at hc
+  rw [hN] at hc
+  exact hc
+
+theorem IsParametrizedSolidTorusTransport.image_is_topological_solid_torus
+    {g : E → F} {N : Set E} (h : IsParametrizedSolidTorusTransport g N) :
+    IsTopologicalSolidTorus (g '' N) := by
+  obtain ⟨d, hg, hN, -, -, -, -, -, -, -, hc, -, -, -, -⟩ :=
+    isParametrizedSolidTorusTransport_iff_exists_data.mp h
+  change IsTopologicalSolidTorus (d.g '' d.N) at hc
+  rw [hg, hN] at hc
+  exact hc
 
 omit [NormedAddCommGroup F] [NormedSpace ℝ F] in
 open Classical in
