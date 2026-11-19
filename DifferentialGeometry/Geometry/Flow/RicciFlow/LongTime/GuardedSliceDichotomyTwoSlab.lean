@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Estimates.ElementaryBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceDichotomyGuard
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceDichotomyLateWindow
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
@@ -210,7 +211,7 @@ theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_loca
       {x | x ∈ U ∧ (v - T) * max q ((K.toHistory.event j).incoming.flow.scalar v x) ≤
         1 / (2 * max (Ctime : ℝ) 1)}
       (fun τ h1 h2 h3 h4 z' hz' => hnc τ (hTa.trans h1) h2 h3 h4 z' hz'.1
-        (cstar_guard_mono (hq.le.trans (le_max_left _ _)) hz'.2 h1))
+        (DifferentialGeometry.Analysis.Estimates.sub_mul_le_of_le_of_nonneg (hq.le.trans (le_max_left _ _)) hz'.2 h1))
       (K.prefixAt_time_last _)
     exact hncT T hT hTs hTt le_rfl z ⟨hz, hg⟩
   · intro K hfin GF hGF p T₀ records hcan hR hord hacc hpinch hpinchF v hv1 hv2 w q ρ hT₀ hq hqC hΛR
@@ -241,7 +242,7 @@ theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_loca
           (((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.scalar v x) ≤
         1 / (2 * max (Ctime : ℝ) 1)}
       (fun τ h1 h2 h3 h4 z' hz' => hnc τ (hTa.trans h1) h2 h3 h4 z' hz'.1
-        (cstar_guard_mono (hq.le.trans (le_max_left _ _)) hz'.2 h1))
+        (DifferentialGeometry.Analysis.Estimates.sub_mul_le_of_le_of_nonneg (hq.le.trans (le_max_left _ _)) hz'.2 h1))
       (K.prefixAt_time_last _)
     exact hncT T hT hTs hTt le_rfl z ⟨hz, hg⟩
 

@@ -89,4 +89,9 @@ theorem mul_max_le_inv_two_mul_of_le_one {Rz q C t v : ℝ} (hC : 0 < C)
   rw [e]
   exact h
 
+theorem div_le_of_le_mul_of_pos (T₀ c a : ℕ → ℝ) (hc : ∀ n, 0 < c n)
+    (h : ∀ n, T₀ n ≤ c n * a n) : ∀ n, T₀ n / c n ≤ a n := fun n => by
+  rw [div_le_iff₀ (hc n)]
+  linarith [h n]
+
 end DifferentialGeometry.Analysis

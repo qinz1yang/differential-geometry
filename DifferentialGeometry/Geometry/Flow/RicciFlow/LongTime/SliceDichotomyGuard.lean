@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Estimates.ElementaryBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalStarScalarBounds
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
@@ -20,10 +21,6 @@ open scoped Manifold NNReal Topology ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-
-theorem cstar_guard_mono {M t a b c : ℝ} (hM : 0 ≤ M) (h : (t - a) * M ≤ c) (hab : a ≤ b) :
-    (t - b) * M ≤ c :=
-  (mul_le_mul_of_nonneg_right (sub_le_sub_left hab t) hM).trans h
 
 theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_local_starG
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
@@ -130,7 +127,7 @@ theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_loca
     {x | x ∈ U ∧ (v - T) * max q ((K.toHistory.event j).incoming.flow.scalar v x) ≤
       1 / (2 * max (Ctime : ℝ) 1)}
     (fun τ h1 h2 h3 h4 z' hz' => hnc τ (hTa.trans h1) h2 h3 h4 z' hz'.1
-      (cstar_guard_mono (hq.le.trans (le_max_left _ _)) hz'.2 h1))
+      (DifferentialGeometry.Analysis.Estimates.sub_mul_le_of_le_of_nonneg (hq.le.trans (le_max_left _ _)) hz'.2 h1))
     (K.prefixAt_time_last _)
   exact hncT T hT hTs hTt le_rfl z ⟨hz, hg⟩
 

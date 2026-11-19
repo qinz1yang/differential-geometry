@@ -148,4 +148,8 @@ theorem max_one_mul_div_cancel {c a : ℝ} (hc : 0 < c) (h1 : 1 ≤ a) :
   rw [h]
   exact max_eq_right h1
 
+theorem sub_mul_le_of_le_of_nonneg {M t a b c : ℝ} (hM : 0 ≤ M)
+    (h : (t - a) * M ≤ c) (hab : a ≤ b) : (t - b) * M ≤ c :=
+  (mul_le_mul_of_nonneg_right (sub_le_sub_left hab t) hM).trans h
+
 end DifferentialGeometry.Analysis.Estimates

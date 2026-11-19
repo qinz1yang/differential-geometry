@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Estimates.ElementaryBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabDerivativeScalarControl
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
@@ -371,7 +372,7 @@ theorem ObservedHistory.terminalSlabUniformVariationControl_of_guardedSelection 
         (v - τ) * max (Cg * R n) (F.flow.scalar v x) ≤ 1 / (2 * max (Ctime' : ℝ) 1)}
       τ v ((hroom n).trans (hσL.trans hwτ)) (hvσ.trans (hsT n)) h1 h2
       (fun τ' haτ hτv' hτ1' _ x hx => hcl' x hx.1 τ'
-        (cstar_guard_mono (le_trans (mul_pos hCg0 hRn).le (le_max_left _ _)) hx.2 haτ)
+        (DifferentialGeometry.Analysis.Estimates.sub_mul_le_of_le_of_nonneg (le_trans (mul_pos hCg0 hRn).le (le_max_left _ _)) hx.2 haτ)
         hτv' hτ1') τ le_rfl hτv hτ1 hτ2 z ⟨hz, hg⟩
   · intro x hx v' hv' hBv' hRx hg
     obtain ⟨ha, hLτ⟩ := hwinB v' hBv'

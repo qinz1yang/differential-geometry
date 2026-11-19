@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.Coefficient.Decomposition
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.ReindexedPureTraceCovariantJet
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.FirstOrderLipschitzBounds
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.FrameContractionLinearity
@@ -4598,24 +4599,6 @@ private theorem ipLowCc_bounds_lip
         (mul_nonneg hC1 hJ)
     _ = (C1 * J * fr ^ 2 * Wm) * (p * u) := by ring
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
-theorem vbmcd_perm_eq
-    (g gm : SmoothRiemannianMetric I M) :
-    lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm (I := I) (M := M) g gm =
-      rsDomDomCongrSection (I := I) (M := M) g 1 4
-        Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation
-        (slotExtend (I := I) (M := M) g 0 3
-          (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g gm g)) := by
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  apply ContinuousLinearMap.ext
-  intro d
-  apply Tensor0SSpace.toModel_injective
-  beta_reduce
-  rw [rsDomDomCongrSection_toSection, toModel_rsDomDomCongr_apply]
-  exact toModel_lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm_eq_domDomCongr_slotExtend (I := I) (M := M) g gm x d
-
 omit [I.Boundaryless] in
 theorem vbmcd_h2_lip
     (g gm : SmoothRiemannianMetric I M) :
@@ -4623,7 +4606,7 @@ theorem vbmcd_h2_lip
       (Module.finrank ℝ E : ℝ) *
         covariantJetNormSq (I := I) (M := M) g 2
           (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g gm g) := by
-  rw [vbmcd_perm_eq, covariantJetNormSq_rsDomDomCongrSection]
+  rw [DifferentialGeometry.Integral.Connection.lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm_eq_rsDomDomCongrSection, covariantJetNormSq_rsDomDomCongrSection]
   exact covariantJetNormSq_slotExtend_le (I := I) (M := M) g 0 3 _
 
 omit [I.Boundaryless] in
@@ -4636,7 +4619,7 @@ private theorem vbmcd_sub_h1_lip
         covariantJetNormSq (I := I) (M := M) g 1
           (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g gT g -
             metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g gU g) := by
-  rw [vbmcd_perm_eq, vbmcd_perm_eq, ← rsDomDomCongr_sub, ← slotExtend_sub,
+  rw [DifferentialGeometry.Integral.Connection.lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm_eq_rsDomDomCongrSection, DifferentialGeometry.Integral.Connection.lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm_eq_rsDomDomCongrSection, ← rsDomDomCongr_sub, ← slotExtend_sub,
     covariantJetNormSq_rsDomDomCongrSection]
   exact covariantJetNormSq_slotExtend_le (I := I) (M := M) g 0 3 _
 

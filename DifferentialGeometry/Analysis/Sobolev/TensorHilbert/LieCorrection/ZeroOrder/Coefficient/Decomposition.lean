@@ -1173,6 +1173,24 @@ lemma toModel_lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm_eq_dom
   exact congrArg (ContinuousMultilinearMap.domDomCongr Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation)
     (toModel_rightProduct_metricConnectionDifferenceLoweredFib_eq_toModel_slotExtendFib (I := I) (M := M) g₀ g₁ y d)
 
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
+theorem lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm_eq_rsDomDomCongrSection
+    (g gm : SmoothRiemannianMetric I M) :
+    lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm (I := I) (M := M) g gm =
+      rsDomDomCongrSection (I := I) (M := M) g 1 4
+        Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation
+        (slotExtend (I := I) (M := M) g 0 3
+          (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g gm g)) := by
+  apply SmoothCcTensor.ext
+  apply ContMDiffSection.ext
+  intro x
+  apply ContinuousLinearMap.ext
+  intro d
+  apply Tensor0SSpace.toModel_injective
+  beta_reduce
+  rw [rsDomDomCongrSection_toSection, toModel_rsDomDomCongr_apply]
+  exact toModel_lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm_eq_domDomCongr_slotExtend (I := I) (M := M) g gm x d
+
 omit [SigmaCompactSpace M] [I.Boundaryless] in
 lemma riemannianFiberNormSq_iteratedCovGrad_lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm_le (g₀ g₁ : SmoothRiemannianMetric I M) (m : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g₀ 1 (4 + m) x
