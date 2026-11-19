@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapScalar
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapScalarBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindow.UniformBounds
 public import DifferentialGeometry.Geometry.Metric.Comparison.ScalarGradient
 public import DifferentialGeometry.Topology.Sequences.UniformEventually
 

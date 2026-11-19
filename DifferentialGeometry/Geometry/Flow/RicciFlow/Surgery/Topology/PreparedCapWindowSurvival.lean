@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowSurvival
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindow.UniformBounds
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitData
@@ -10,7 +10,6 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 open DifferentialGeometry.CheegerGromovCompactness
 
-set_option autoImplicit false
 noncomputable section
 open Set Function Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric
@@ -19,35 +18,8 @@ open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal NNReal
 
-namespace DifferentialGeometry.RicciFlow.StandardCap
-
-end DifferentialGeometry.RicciFlow.StandardCap
-
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
-
-private theorem window_inclusion_isSmoothEmbedding {D D' : ℝ} (hDD : D ≤ D') :
-    IsSmoothEmbedding ThreeModel ThreeModel ∞
-      (TopologicalSpace.Opens.inclusion
-        (show standardCapWindow D ≤ standardCapWindow D' from
-          by
-          intro x hx
-          change ‖x‖ < D' + 1
-          change ‖x‖ < D + 1 at hx
-          linarith only [hx, hDD])) := by
-  let inc := TopologicalSpace.Opens.inclusion
-    (show standardCapWindow D ≤ standardCapWindow D' from
-      by
-          intro x hx
-          change ‖x‖ < D' + 1
-          change ‖x‖ < D + 1 at hx
-          linarith only [hx, hDD])
-  have hc : ContMDiff ThreeModel ThreeModel ∞ inc := contMDiff_inclusion _
-  have hl := DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv
-    inc hc (fun x => by rw [mfderiv_opens_incl]; exact fun v w h => h) rfl
-  apply Topology.Manifold.localDiffeomorph_isSmoothEmbedding_of_injective hl
-  intro x y h
-  exact Subtype.ext (congrArg (fun z : standardCapWindow D' => z.val) h)
 
 theorem exists_uniform_prepared_cap_window_survival_time
     (D r eps : ℝ) (C : ℝ≥0)
@@ -95,53 +67,46 @@ theorem exists_uniform_prepared_cap_window_survival_time
         IsSmoothEmbedding ThreeModel ThreeModel ∞ Ψ ∧
         ∀ x, H.backwardSurvivorMap first last hle first le_rfl hle (Ψ x) = J x := by
   obtain ⟨C₀,hC₀,hscalar_bound⟩ := StandardCap.exists_uniform_window_image_scalar_bound_of_scaled_pullback
-  obtain ⟨η,ε₀,δ₀,hη,hε₀,hεhalf,hδ₀,hsurvive⟩ :=
-    exists_uniform_cap_window_survival_time D r eps C₀ C hC₀ heps hepssmall hr hfit
+  have hinv : 1000 ≤ eps⁻¹ := by
+    have hh := inv_anti₀ heps hepssmall
+    norm_num at hh
+    exact hh
+  have hD65 : 65 ≤ D := by linarith [StandardCap.transitionEnd_pos]
+  have hceil : 2 ≤ ⌈eps⁻¹⌉₊ := by
+    exact_mod_cast (show (2 : ℝ) ≤ (⌈eps⁻¹⌉₊ : ℝ) from
+      (by linarith : (2 : ℝ) ≤ eps⁻¹).trans (Nat.le_ceil _))
+  obtain ⟨η,ε₀,hη,hε₀,hεhalf,hsurvive⟩ :=
+    exists_uniform_cap_window_survival_time_of_radius_lower_bound C₀ C hC₀
+  obtain ⟨δ₀,hδ₀,hsurvive⟩ := hsurvive D hD65
   refine ⟨C₀,η,ε₀,δ₀,hC₀,hη,hε₀,hεhalf,hδ₀,?_⟩
   intro E H0 M _ _ _ _ _ I _ _ _ _ _ g x₀ δ k d A hA Dbig m ζ w hmargin hm hζ
     inc H first last hle Jbig hJbig J q q₀ a₀ hq hq₀ hq₀Q haq hzero parameters records hfixed hlower hδ hderiv htime
     z endpoint Atrace hanchor
-  have hD : 0 < D := by
-    have hi := inv_pos.mpr heps
-    have ht := StandardCap.transitionEnd_pos
-    linarith
-  have hDD : D ≤ Dbig := by linarith
-  let hs : standardCapWindow D ≤ standardCapWindow Dbig := by
-    intro x hx
-    change ‖x‖ < Dbig + 1
-    change ‖x‖ < D + 1 at hx
-    linarith only [hx, hDD]
-  let wsmall := w.restrictWindow hD hDD
-  have hJ : IsSmoothEmbedding ThreeModel ThreeModel ∞ J :=
-    hJbig.comp (window_inclusion_isSmoothEmbedding hDD) (by simp)
-  have hpoint (x : standardCapWindow D) : ‖(inc x).val‖ < Dbig :=
-    x.property.trans_le hmargin
-  have hupper (x : standardCapWindow D) (v : TangentSpace ThreeModel x) :
-      wsmall.windowMetric.inner x v v ≤ (3/2 : ℝ) * StandardCap.metric.inner x.val v v := by
-    rw [StandardCap.CanonicalStaticInsertionWitness.restrictWindow_windowMetric]
-    change w.windowMetric.inner (inc x) v v ≤ _
-    have hb := (w.window_inner_bounds (hζ.trans hεhalf) (hpoint x) v).2
-    rw [standardCapMetric_eq_metric] at hb
-    change w.windowMetric.inner (inc x) v v ≤ (3/2 : ℝ) * StandardCap.metric.inner x.val v v at hb
-    exact hb
-  have hmetric (x : standardCapWindow D) (v z : TangentSpace ThreeModel x) :
-      wsmall.windowMetric.inner x v z = q * (H.initialMetric first).inner (J x)
-        (mfderiv ThreeModel ThreeModel J x v) (mfderiv ThreeModel ThreeModel J x z) := by
-    rw [StandardCap.CanonicalStaticInsertionWitness.restrictWindow_windowMetric]
-    change w.windowMetric.inner (inc x) v z = _
-    have hz := hzero (inc x) (show TangentSpace ThreeModel (inc x) from v)
-      (show TangentSpace ThreeModel (inc x) from z)
-    have hd := mfderiv_comp x (hJbig.contMDiff.mdifferentiableAt (by simp))
-      ((contMDiff_inclusion (I := ThreeModel) (n := ∞) hs).mdifferentiableAt (by simp))
-    simp only [mfderiv_opens_incl] at hd
-    dsimp only [TangentSpace] at hd hz ⊢
-    rw [hd]
-    exact hz
-  have hscalar (x : standardCapWindow D) : metricScalarAt (H.initialMetric first) (J x) ≤ C₀*q := by
-    exact le_abs_self _ |>.trans (hscalar_bound w (hζ.trans hεhalf) (by omega)
-      (H.initialMetric first) Jbig hJbig q hq hzero (inc x) (hpoint x))
-  exact hsurvive wsmall hm hζ hupper H first last hle J hJ q q₀ a₀ hq hq₀ hq₀Q haq
+  have hD : 0 < D := by linarith only [hD65]
+  have hDD : D ≤ Dbig := by linarith only [hmargin]
+  obtain ⟨wsmall,hwsmall⟩ : ∃ ws : StandardCap.CanonicalStaticInsertionWitness d A hA D m ζ,
+      ws = w.restrictWindow hD hDD := ⟨_,rfl⟩
+  obtain ⟨hJ,hupperRaw,hmetricRaw,hscalar⟩ := prepared_window_restriction_bounds
+    (E := E) (H := H0) (M := M) (N := (H.stage first).Carrier) (I := I)
+    (g := g) (x₀ := x₀) (δ := δ) (k := k) (d := d) (A := A) (hA := hA) (m := m) (ζ := ζ)
+    hD hmargin w
+    (hζ.trans hεhalf) (H.initialMetric first) Jbig hJbig hzero
+    (fun x hx => (le_abs_self _).trans (hscalar_bound (E := E) (H := H0) (M := M) (N := (H.stage first).Carrier) (I := I)
+      (g := g) (x₀ := x₀) (δ := δ) (k := k) (d := d) (A := A) (hA := hA) (D := Dbig)
+      (m := m) (ε := ζ) w (hζ.trans hεhalf) (by omega)
+      (H.initialMetric first) Jbig hJbig q hq hzero x hx))
+  have hupper : ∀ x : standardCapWindow D, ∀ v : TangentSpace ThreeModel x,
+      wsmall.windowMetric.inner x v v ≤ (3/2:ℝ)*StandardCap.metric.inner x.val v v := by
+    rw [hwsmall]
+    exact hupperRaw
+  have hmetric : ∀ x (v t : TangentSpace ThreeModel x), wsmall.windowMetric.inner x v t =
+      q*(H.initialMetric first).inner (J x)
+        (mfderiv ThreeModel ThreeModel J x v) (mfderiv ThreeModel ThreeModel J x t) := by
+    rw [hwsmall]
+    exact hmetricRaw
+  exact hsurvive wsmall (by omega) hζ hupper H first last hle J hJ q q₀ a₀ hq hq₀ hq₀Q haq
     hmetric hscalar parameters records hfixed hlower hδ hderiv htime z endpoint Atrace hanchor
+
 theorem exists_uniform_prepared_incoming_cap_window_survival_time
     (D r eps : ℝ) (C : ℝ≥0)
     (heps : 0 < eps) (hepssmall : eps ≤ 1 / 1000)
@@ -195,50 +160,37 @@ theorem exists_uniform_prepared_incoming_cap_window_survival_time
   obtain ⟨C₀,hC₀,hscalar_bound⟩ := StandardCap.exists_uniform_window_image_scalar_bound_of_scaled_pullback
   obtain ⟨η,ε₀,δ₀,hη,hε₀,hεhalf,hδ₀,hsurvive⟩ :=
     exists_uniform_incoming_cap_window_survival_time D r eps C₀ C hC₀ heps hepssmall hr hfit
+  have hinv : 1000 ≤ eps⁻¹ := by
+    have hh := inv_anti₀ heps hepssmall
+    norm_num at hh
+    exact hh
+  have hD65 : 65 ≤ D := by linarith [StandardCap.transitionEnd_pos]
   refine ⟨C₀,η,ε₀,δ₀,hC₀,hη,hε₀,hεhalf,hδ₀,?_⟩
   intro E H0 M _ _ _ _ _ I _ _ _ _ _ g x₀ δ k d A hA Dbig m ζ w hmargin hm hζ
     inc H first last hle s G hinit Jbig hJbig J q q₀ a₀ hq hq₀ hq₀Q haq hzero parameters records hfixed hlower hδ hderiv hfinal htime
     z endpoint Atrace hanchor
-  have hD : 0 < D := by
-    have hi := inv_pos.mpr heps
-    have ht := StandardCap.transitionEnd_pos
-    linarith only [hi, ht, hr, hfit]
+  have hD : 0 < D := by linarith only [hD65]
   have hDD : D ≤ Dbig := by linarith only [hmargin]
-  let hs : standardCapWindow D ≤ standardCapWindow Dbig := by
-    intro x hx
-    change ‖x‖ < Dbig + 1
-    change ‖x‖ < D + 1 at hx
-    linarith only [hx, hDD]
-  let wsmall := w.restrictWindow hD hDD
-  have hJ : IsSmoothEmbedding ThreeModel ThreeModel ∞ J :=
-    hJbig.comp (window_inclusion_isSmoothEmbedding hDD) (by simp)
-  have hpoint (x : standardCapWindow D) : ‖(inc x).val‖ < Dbig :=
-    x.property.trans_le hmargin
-  have hupper (x : standardCapWindow D) (v : TangentSpace ThreeModel x) :
-      wsmall.windowMetric.inner x v v ≤ (3/2 : ℝ) * StandardCap.metric.inner x.val v v := by
-    rw [StandardCap.CanonicalStaticInsertionWitness.restrictWindow_windowMetric]
-    change w.windowMetric.inner (inc x) v v ≤ _
-    have hb := (w.window_inner_bounds (hζ.trans hεhalf) (hpoint x) v).2
-    rw [standardCapMetric_eq_metric] at hb
-    change w.windowMetric.inner (inc x) v v ≤ (3/2 : ℝ) * StandardCap.metric.inner x.val v v at hb
-    exact hb
-  have hmetric (x : standardCapWindow D) (v z : TangentSpace ThreeModel x) :
-      wsmall.windowMetric.inner x v z = q * (H.initialMetric first).inner (J x)
-        (mfderiv ThreeModel ThreeModel J x v) (mfderiv ThreeModel ThreeModel J x z) := by
-    rw [StandardCap.CanonicalStaticInsertionWitness.restrictWindow_windowMetric]
-    change w.windowMetric.inner (inc x) v z = _
-    have hz := hzero (inc x) (show TangentSpace ThreeModel (inc x) from v)
-      (show TangentSpace ThreeModel (inc x) from z)
-    have hd := mfderiv_comp x (hJbig.contMDiff.mdifferentiableAt (by simp))
-      ((contMDiff_inclusion (I := ThreeModel) (n := ∞) hs).mdifferentiableAt (by simp))
-    simp only [mfderiv_opens_incl] at hd
-    dsimp only [TangentSpace] at hd hz ⊢
-    rw [hd]
-    exact hz
-  have hscalar (x : standardCapWindow D) : metricScalarAt (H.initialMetric first) (J x) ≤ C₀*q := by
-    exact le_abs_self _ |>.trans (hscalar_bound w (hζ.trans hεhalf)
-      ((Nat.le_add_left 2 ⌈eps⁻¹⌉₊).trans hm)
-      (H.initialMetric first) Jbig hJbig q hq hzero (inc x) (hpoint x))
+  obtain ⟨wsmall,hwsmall⟩ : ∃ ws : StandardCap.CanonicalStaticInsertionWitness d A hA D m ζ,
+      ws = w.restrictWindow hD hDD := ⟨_,rfl⟩
+  obtain ⟨hJ,hupperRaw,hmetricRaw,hscalar⟩ := prepared_window_restriction_bounds
+    (E := E) (H := H0) (M := M) (N := (H.stage first).Carrier) (I := I)
+    (g := g) (x₀ := x₀) (δ := δ) (k := k) (d := d) (A := A) (hA := hA) (m := m) (ζ := ζ)
+    hD hmargin w
+    (hζ.trans hεhalf) (H.initialMetric first) Jbig hJbig hzero
+    (fun x hx => (le_abs_self _).trans (hscalar_bound (E := E) (H := H0) (M := M) (N := (H.stage first).Carrier) (I := I)
+      (g := g) (x₀ := x₀) (δ := δ) (k := k) (d := d) (A := A) (hA := hA) (D := Dbig)
+      (m := m) (ε := ζ) w (hζ.trans hεhalf) (by omega)
+      (H.initialMetric first) Jbig hJbig q hq hzero x hx))
+  have hupper : ∀ x : standardCapWindow D, ∀ v : TangentSpace ThreeModel x,
+      wsmall.windowMetric.inner x v v ≤ (3/2:ℝ)*StandardCap.metric.inner x.val v v := by
+    rw [hwsmall]
+    exact hupperRaw
+  have hmetric : ∀ x (v t : TangentSpace ThreeModel x), wsmall.windowMetric.inner x v t =
+      q*(H.initialMetric first).inner (J x)
+        (mfderiv ThreeModel ThreeModel J x v) (mfderiv ThreeModel ThreeModel J x t) := by
+    rw [hwsmall]
+    exact hmetricRaw
   exact hsurvive wsmall hm hζ hupper H first last hle s G hinit J hJ q q₀ a₀ hq hq₀ hq₀Q haq
     hmetric hscalar parameters records hfixed hlower hδ hderiv hfinal htime z endpoint Atrace hanchor
 
