@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Topology.Order.Compact
 public import Mathlib.Topology.Order.Real
+public import DifferentialGeometry.Topology.Compactness.ProductInterval
 public import DifferentialGeometry.Analysis.Calculus.Compactness.ExhaustionArzelaAscoli
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointReducedLengthEquicontinuity
 
@@ -44,30 +45,6 @@ attribute [local instance] PointedRiemannianManifold.topology
 local notation "U" => poleRescaledFlowSeq F hcar hreg b hbmem tau q hsigma
 local notation "Y" => poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma
 
-private theorem exists_compact_closed_cylinder
-    {X : Type*} [TopologicalSpace X] {A : Set (X × Ici (1 : ℝ))}
-    (hA : IsCompact A) :
-    ∃ (J : Set X) (c : ℝ), IsCompact J ∧ 1 ≤ c ∧
-      (∀ z ∈ A, z.1 ∈ J ∧ (z.2 : ℝ) ∈ Icc 1 c) ∧
-      ∃ embed : A → ↥(J ×ˢ Icc 1 c), Continuous embed ∧
-        ∀ z : A, (embed z).1 = (z.1.1, (z.1.2 : ℝ)) := by
-  let time : X × Ici (1 : ℝ) → ℝ := fun z => z.2
-  have htime : Continuous time := continuous_subtype_val.comp continuous_snd
-  obtain ⟨C, hC⟩ := (hA.image htime).bddAbove
-  let c := max 1 C
-  let J : Set X := Prod.fst '' A
-  have hJ : IsCompact J := hA.image continuous_fst
-  have hcontain : ∀ z ∈ A, z.1 ∈ J ∧ (z.2 : ℝ) ∈ Icc 1 c := by
-    intro z hz
-    exact ⟨⟨z, hz, rfl⟩, z.2.property, (hC ⟨z, hz, rfl⟩).trans (le_max_right _ _)⟩
-  let embed : A → ↥(J ×ˢ Icc 1 c) :=
-    fun z => ⟨(z.1.1, (z.1.2 : ℝ)), hcontain z.1 z.2⟩
-  have hembed : Continuous embed :=
-    ((continuous_fst.comp continuous_subtype_val).prodMk
-      (continuous_subtype_val.comp (continuous_snd.comp continuous_subtype_val))).subtype_mk
-        (fun z : A => hcontain z.1 z.2)
-  exact ⟨J, c, hJ, le_max_left _ _, hcontain, embed, hembed, fun _ => rfl⟩
-
 namespace HalfLineMetricConvergenceData
 
 theorem exists_subseq_tendstoLocallyUniformly_poleEndpoint_redLength
@@ -104,7 +81,7 @@ theorem exists_subseq_tendstoLocallyUniformly_poleEndpoint_redLength
       Equicontinuous (fun k (z : K n) => f (N + k) z) := by
     intro n
     obtain ⟨J, c, hJ, _, _, embed, hembed, hembed_val⟩ :=
-      exists_compact_closed_cylinder (K.isCompact n)
+      (K.isCompact n).exists_subset_prod_Icc_of_subset_prod_Ici
     obtain ⟨N, hN⟩ :=
       exists_equicontinuous_poleEndpoint_redLength_tail_on_compact_time_interval
         F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ
@@ -117,7 +94,7 @@ theorem exists_subseq_tendstoLocallyUniformly_poleEndpoint_redLength
   have hbdd : ∀ n, ∃ C : ℝ, ∀ᶠ k in atTop, ∀ z ∈ K n, |f k z| ≤ C := by
     intro n
     obtain ⟨J, c, hJ, _, hcontain, _⟩ :=
-      exists_compact_closed_cylinder (K.isCompact n)
+      (K.isCompact n).exists_subset_prod_Icc_of_subset_prod_Ici
     obtain ⟨V, _, hcost⟩ :=
       exists_eventually_poleEndpoint_redLength_le_on_compact_time_interval
         F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ

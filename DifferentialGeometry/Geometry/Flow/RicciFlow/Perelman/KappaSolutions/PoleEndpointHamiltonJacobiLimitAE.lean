@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Topology.Compactness.ProductInterval
 public import DifferentialGeometry.Analysis.Calculus.Derivative.WeakIdentification
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointWeakHamiltonJacobiLimit
 
@@ -66,25 +67,6 @@ private local instance covectorBilinNormedAddCommGroup :
 private local instance covectorBilinNormedSpace :
     NormedSpace ℝ ((E →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedSpace
-
-private theorem exists_compact_product_interval
-    {X T : Type*} [TopologicalSpace X] [TopologicalSpace T]
-    [LinearOrder T] [DenselyOrdered T] [ClosedIicTopology T] [ClosedIciTopology T]
-    {C : Set (X × T)} {W : Set X} {a c : T}
-    (hC : IsCompact C) (hne : C.Nonempty) (hCW : C ⊆ W ×ˢ Ioo a c) :
-    ∃ K : Set X, IsCompact K ∧ K ⊆ W ∧
-      ∃ a' c' : T, a < a' ∧ a' < c' ∧ c' < c ∧ C ⊆ K ×ˢ Icc a' c' := by
-  obtain ⟨zmin, hzmin, hmin⟩ := hC.exists_isMinOn hne continuous_snd.continuousOn
-  obtain ⟨zmax, hzmax, hmax⟩ := hC.exists_isMaxOn hne continuous_snd.continuousOn
-  obtain ⟨a', haa', ha'min⟩ := exists_between (hCW hzmin).2.1
-  obtain ⟨c', hmaxc', hc'c⟩ := exists_between (hCW hzmax).2.2
-  refine ⟨Prod.fst '' C, hC.image continuous_fst, ?_, a', c', haa', ?_, hc'c, ?_⟩
-  · rintro y ⟨z, hz, rfl⟩
-    exact (hCW hz).1
-  · exact (ha'min.trans_le (hmin hzmax)).trans hmaxc'
-  · intro z hz
-    exact ⟨⟨z, hz, rfl⟩, ha'min.le.trans (hmin hz),
-      (hmax hz).trans hmaxc'.le⟩
 
 namespace HalfLineMetricConvergenceData
 
@@ -198,7 +180,7 @@ theorem ae_poleEndpoint_redLength_limit_hamilton_jacobi
       subst ψ
       simp only [fderiv_zero, zero_apply, Pi.zero_apply, mul_zero, integral_zero]
     obtain ⟨K, hK, hKW, a', c', haa, _hac, hcc, hψC⟩ :=
-      exists_compact_product_interval hψc hne hψΩ
+      hψc.exists_subset_prod_Icc_of_subset_prod_Ioo hne hψΩ
     let C : Set (E × ℝ) := K ×ˢ Icc a' c'
     have hsub : C ⊆ K ×ˢ Icc a c := fun z hz =>
       ⟨hz.1, haa.le.trans hz.2.1, hz.2.2.trans hcc.le⟩

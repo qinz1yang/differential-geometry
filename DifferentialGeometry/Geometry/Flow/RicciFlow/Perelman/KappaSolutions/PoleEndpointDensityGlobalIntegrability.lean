@@ -8,6 +8,7 @@ public import DifferentialGeometry.Analysis.Calculus.Manifold.Rademacher
 public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.PartitionOfUnity
 public import DifferentialGeometry.Geometry.Coordinates.Calculus.ParametricZeroExtension
 public import DifferentialGeometry.Geometry.Coordinates.Fields.Scalar
+public import DifferentialGeometry.Geometry.Metric.ChartLipschitz.Joint
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointDensityLipschitzTests
 public import DifferentialGeometry.Topology.Manifold.CompactChartNeighborhood
 public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.ChartResidualTransport
@@ -29,56 +30,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-
-private theorem locallyLipschitzOn_chart_mul
-    [I.Boundaryless] {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
-    (alpha : M) {S : Set P} {rho : M → ℝ} {ψ : P × M → ℝ}
-    (hrho : ContMDiff I 𝓘(ℝ, ℝ) ∞ rho)
-    (hψ : LocallyLipschitzOn (S ×ˢ (extChartAt I alpha).target)
-      (fun z : P × E => ψ (z.1, (extChartAt I alpha).symm z.2))) :
-    LocallyLipschitzOn (S ×ˢ (extChartAt I alpha).target)
-      (fun z : P × E => rho ((extChartAt I alpha).symm z.2) *
-        ψ (z.1, (extChartAt I alpha).symm z.2)) := by
-  have hrhoC : ContDiffOn ℝ ∞
-      (fun z : P × E => rho ((extChartAt I alpha).symm z.2))
-      (univ ×ˢ (extChartAt I alpha).target) := by
-    exact (Tensor.Coordinates.scalarOnE_contDiffOn alpha hrho).comp
-      contDiffOn_snd (fun _ hz => hz.2)
-  have hrhoL : LocallyLipschitzOn (S ×ˢ (extChartAt I alpha).target)
-      (fun z : P × E => rho ((extChartAt I alpha).symm z.2)) := by
-    intro z hz
-    have hat : ContDiffAt ℝ 1
-        (fun z : P × E => rho ((extChartAt I alpha).symm z.2)) z :=
-      (hrhoC.of_le (by simp)).contDiffAt
-        ((isOpen_univ.prod (isOpen_extChartAt_target (I := I) alpha)).mem_nhds
-          ⟨mem_univ _, hz.2⟩)
-    obtain ⟨K, V, hV, hK⟩ := hat.exists_lipschitzOnWith
-    exact ⟨K, V, mem_nhdsWithin_of_mem_nhds hV, hK⟩
-  have hmul : LocallyLipschitz (fun z : ℝ × ℝ => z.1 * z.2) :=
-    (contDiff_fst.mul contDiff_snd : ContDiff ℝ 1 (fun z : ℝ × ℝ => z.1 * z.2)).locallyLipschitz
-  rw [locallyLipschitzOn_iff_restrict]
-  exact hmul.comp (hrhoL.restrict.prodMk hψ.restrict)
-
-omit [IsManifold I ∞ M] in
-private theorem locallyLipschitzOn_chart_prod_of_contMDiff
-    {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
-    [IsManifold I 1 M] [I.Boundaryless]
-    (alpha : M) {S : Set P} {ψ : P × M → ℝ}
-    (hψ : ContMDiff (𝓘(ℝ, P).prod I) 𝓘(ℝ, ℝ) 1 ψ) :
-    LocallyLipschitzOn (S ×ˢ (extChartAt I alpha).target)
-      (fun z : P × E => ψ (z.1, (extChartAt I alpha).symm z.2)) := by
-  have hraw : ContDiffOn ℝ 1
-      (fun z : P × E => ψ (z.1, (extChartAt I alpha).symm z.2))
-      (univ ×ˢ (extChartAt I alpha).target) :=
-    Tensor.Coordinates.scalarOnE_contDiffOn_prod (f := fun t x => ψ (t, x)) alpha hψ.contMDiffOn
-  intro z hz
-  have hat : ContDiffAt ℝ 1
-      (fun z : P × E => ψ (z.1, (extChartAt I alpha).symm z.2)) z :=
-    hraw.contDiffAt
-      ((isOpen_univ.prod (isOpen_extChartAt_target (I := I) alpha)).mem_nhds
-        ⟨mem_univ _, hz.2⟩)
-  obtain ⟨K, V, hV, hK⟩ := hat.exists_lipschitzOnWith
-  exact ⟨K, V, mem_nhdsWithin_of_mem_nhds hV, hK⟩
 
 end DifferentialGeometry.Geometry.Measure
 
@@ -415,7 +366,7 @@ theorem integrable_poleEndpoint_redDensity_limit_residual
       (tsupport_mul_subset_left hz)
   have hv (i : P.M) : LocallyLipschitzOn (Ioo a c ×ˢ (extChartAt I i).target)
       (fun z : ℝ × E => v i (z.1, (extChartAt I i).symm z.2)) :=
-    Geometry.Measure.locallyLipschitzOn_chart_mul i (ρ i).contMDiff (hψ i)
+    Geometry.Riemannian.locallyLipschitzOn_chart_mul i (ρ i).contMDiff (hψ i)
   have hlocal (i : P.M) :
       (∀ᵐ t ∂μ, Integrable (L (v i) t) (ν t)) ∧
       Integrable (fun t => ∫ x, L (v i) t x ∂ν t) μ := by
@@ -489,7 +440,7 @@ theorem integrable_poleEndpoint_redDensity_limit_residual_of_contMDiff
   exact integrable_poleEndpoint_redDensity_limit_residual
     F hcar hreg b hbmem tau q hsigma Phi R hR bf hsrc htgt co kappa hF p ha hbase
     rho hrho ell hconv haa hcc ψ
-    (fun x => Geometry.Measure.locallyLipschitzOn_chart_prod_of_contMDiff
+    (fun x => Geometry.Riemannian.locallyLipschitzOn_chart_prod_of_contMDiff
       (S := Ioo a c) x hψ) hψc hψsupp
 
 end HalfLineMetricConvergenceData

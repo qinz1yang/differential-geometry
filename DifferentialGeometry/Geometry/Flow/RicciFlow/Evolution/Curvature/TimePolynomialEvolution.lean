@@ -2,11 +2,10 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.CoefficientEvolution
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.KappaSolutions.CurvatureTimePolynomialEvolution
+public import DifferentialGeometry.Geometry.Curvature.Components.EvolutionPolynomial
 
 @[expose] public section
 
-set_option autoImplicit false
 noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
