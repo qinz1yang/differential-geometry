@@ -21,10 +21,10 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 omit [FiniteDimensional ℝ E] in
 lemma iteratedWeakSobolevNorm_one_smooth_mul_le
-    {p : ℝ≥0∞} (hp_one : 1 ≤ p) (_hp_top : p ≠ (⊤ : ℝ≥0∞))
+    {p : ℝ≥0∞} (hp_one : 1 ≤ p)
     {Ω : Set EuclN} (hΩ_open : IsOpen Ω)
     {η : EuclN → ℝ} (hη_smooth : ContDiff ℝ (⊤ : ℕ∞) η)
-    {C0 C1 : ℝ} (hC0_nn : 0 ≤ C0) (_hC1_nn : 0 ≤ C1)
+    {C0 C1 : ℝ} (hC0_nn : 0 ≤ C0)
     (hη0 : ∀ x ∈ Ω, ‖η x‖ ≤ C0)
     (hη1 : ∀ x ∈ Ω, ‖fderiv ℝ η x‖ ≤ C1)
     {u : EuclN → ℝ}

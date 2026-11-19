@@ -5545,7 +5545,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 private lemma summable_abs_mul_hsWeight_of_weighted
     (g : SmoothRiemannianMetric I M)
     (d : ScalarTensorEigenIdx g → ℝ)
-    {p : ℝ} (hp : 0 < p)
+    {p : ℝ}
     (htail : Summable (fun i : ScalarTensorEigenIdx g =>
       (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (-p)))
     (hd : Summable (fun i : ScalarTensorEigenIdx g =>
@@ -5558,7 +5558,7 @@ private lemma summable_abs_mul_hsWeight_of_weighted
   let σ : ℝ := (N₀ : ℝ)
   refine DifferentialGeometry.Analysis.Spectral.summable_abs_mul_rpow_of_summable_rpow_mul_sq
     (w := fun i : ScalarTensorEigenIdx g =>
-      1 + TensorEigenIdx.lambda (I := I) (M := M) i) (d := d) (p := p) (σ := σ) ?_ hp htail ?_
+      1 + TensorEigenIdx.lambda (I := I) (M := M) i) (d := d) (p := p) (σ := σ) ?_ htail ?_
   · intro i
     linarith [tensor_lambda_nonneg (I := I) (M := M) i]
   · simpa [tensorSobolevWeight, σ, N₀] using hd
@@ -5778,7 +5778,7 @@ theorem scalarForcedSlice_toL2_eq_mildSolution
       intro i
       have hb := hbm i t ht
       simpa [c, iteratedDeriv] using hb
-    exact summable_abs_mul_hsWeight_of_weighted (I := I) (M := M) g c hp htail_p hd
+    exact summable_abs_mul_hsWeight_of_weighted (I := I) (M := M) g c htail_p hd
   have hcoeff (i : ScalarTensorEigenIdx g) :
       ⟪scalarEigenFunctionLp g i, smoothToLp (I := I) (M := M) g slice⟫_ℝ = c i :=
     scalarSpecCoeff_eq_inner (I := I) (M := M) g c slice hslice hc_sum i
@@ -5919,7 +5919,7 @@ theorem scalarForcingSlice_toL2_eq_smoothRep
         ?_ hCm
       intro i
       simpa [c] using hbm i t ht
-    exact summable_abs_mul_hsWeight_of_weighted (I := I) (M := M) g c hp htail_p hd
+    exact summable_abs_mul_hsWeight_of_weighted (I := I) (M := M) g c htail_p hd
   have hcoeff (i : ScalarTensorEigenIdx g) :
       ⟪scalarEigenFunctionLp g i, smoothToLp (I := I) (M := M) g slice⟫_ℝ = c i :=
     scalarSpecCoeff_eq_inner (I := I) (M := M) g c slice hslice hc_sum i
@@ -6298,7 +6298,7 @@ private lemma scalarForcedLaplacianSlice_toL2_coeff_eq
       intro i
       have hb := hbm i t ht
       simpa [c, iteratedDeriv] using hb
-    exact summable_abs_mul_hsWeight_of_weighted (I := I) (M := M) g c hp htail_p hd
+    exact summable_abs_mul_hsWeight_of_weighted (I := I) (M := M) g c htail_p hd
   exact scalarSpecCoeff_eq_inner (I := I) (M := M) g c w hslice hc_sum i
 
 theorem scalarForcedFlow_laplacian_eq
@@ -6681,7 +6681,7 @@ private lemma scalarForcedLaplacianSlice_toL2_coeff_eq_on
       intro i
       have hb := hbm i t ht
       simpa [c, iteratedDeriv] using hb
-    exact summable_abs_mul_hsWeight_of_weighted (I := I) (M := M) g c hp htail_p hd
+    exact summable_abs_mul_hsWeight_of_weighted (I := I) (M := M) g c htail_p hd
   exact scalarSpecCoeff_eq_inner (I := I) (M := M) g c w hslice hc_sum i
 
 private lemma scalarForcedFlow_contMDiffOn_on
@@ -6797,7 +6797,7 @@ private lemma scalarForcedSlice_toL2_eq_mildSolution_on
       intro i
       have hb := hbm i t ht
       simpa [c, iteratedDeriv] using hb
-    exact summable_abs_mul_hsWeight_of_weighted (I := I) (M := M) g c hp htail_p hd
+    exact summable_abs_mul_hsWeight_of_weighted (I := I) (M := M) g c htail_p hd
   have hcoeff (i : ScalarTensorEigenIdx g) :
       ⟪scalarEigenFunctionLp g i, smoothToLp (I := I) (M := M) g slice⟫_ℝ = c i :=
     scalarSpecCoeff_eq_inner (I := I) (M := M) g c slice hslice hc_sum i
@@ -7066,7 +7066,7 @@ private lemma scalarForcingSlice_toL2_eq_smoothRep_on
         ?_ hCm
       intro i
       simpa [c] using hbm i t ht
-    exact summable_abs_mul_hsWeight_of_weighted (I := I) (M := M) g c hp htail_p hd
+    exact summable_abs_mul_hsWeight_of_weighted (I := I) (M := M) g c htail_p hd
   have hcoeff (i : ScalarTensorEigenIdx g) :
       ⟪scalarEigenFunctionLp g i, smoothToLp (I := I) (M := M) g slice⟫_ℝ = c i :=
     scalarSpecCoeff_eq_inner (I := I) (M := M) g c slice hslice hc_sum i
@@ -7314,12 +7314,12 @@ private theorem scalarForcedFlow_isHeatForcedOnStationary_of_suppliedForcingOn
               (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)) :=
         summable_abs_mul_hsWeight_of_weighted (I := I) (M := M) g
           (fun i => TensorEigenIdx.lambda (I := I) (M := M) i *
-            scalarForcedCoeff (I := I) (M := M) g u₀ f i t) hp htail_p hd1
+            scalarForcedCoeff (I := I) (M := M) g u₀ f i t) htail_p hd1
       have hs_abs2 : Summable (fun i : ScalarTensorEigenIdx g =>
           |scalarForcingCoeff (I := I) (M := M) g f i t| *
             (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)) :=
         summable_abs_mul_hsWeight_of_weighted (I := I) (M := M) g
-          (fun i => scalarForcingCoeff (I := I) (M := M) g f i t) hp htail_p hd2
+          (fun i => scalarForcingCoeff (I := I) (M := M) g f i t) htail_p hd2
       have hs_c : Summable (fun i : ScalarTensorEigenIdx g =>
           -TensorEigenIdx.lambda (I := I) (M := M) i *
             scalarForcedCoeff (I := I) (M := M) g u₀ f i t *
@@ -7546,12 +7546,12 @@ theorem scalarForcedFlow_isHeatForcedOnStationary_of_weightedCoeffBounds
               (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)) :=
         summable_abs_mul_hsWeight_of_weighted (I := I) (M := M) g
           (fun i => TensorEigenIdx.lambda (I := I) (M := M) i *
-            scalarForcedCoeff (I := I) (M := M) g u₀ f i t) hp htail_p hd1
+            scalarForcedCoeff (I := I) (M := M) g u₀ f i t) htail_p hd1
       have hs_abs2 : Summable (fun i : ScalarTensorEigenIdx g =>
           |scalarForcingCoeff (I := I) (M := M) g f i t| *
             (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)) :=
         summable_abs_mul_hsWeight_of_weighted (I := I) (M := M) g
-          (fun i => scalarForcingCoeff (I := I) (M := M) g f i t) hp htail_p hd2
+          (fun i => scalarForcingCoeff (I := I) (M := M) g f i t) htail_p hd2
       have hs_c : Summable (fun i : ScalarTensorEigenIdx g =>
           -TensorEigenIdx.lambda (I := I) (M := M) i *
             scalarForcedCoeff (I := I) (M := M) g u₀ f i t *

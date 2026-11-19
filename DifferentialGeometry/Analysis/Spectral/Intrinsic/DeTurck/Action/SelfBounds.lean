@@ -171,7 +171,7 @@ private theorem omegaCap (g₀ : SmoothRiemannianMetric I M)
         HasCapWin (I := I) (M := M) g₀ P (connectionDifferenceMetricLoweredTensor (I := I) (M := M) g₀ g₁) K := by
   classical
   have hΛ0 : (0 : ℝ) ≤ Λ := le_trans zero_le_one hΛ1
-  obtain ⟨Ce, hCe_nn, hce⟩ := DifferentialGeometry.Analysis.Sobolev.slotInsertEndo_metricComparisonDifference_antidiagonalTupleGridWindow_le (I := I) (M := M) g₀ hδ₀ 2
+  obtain ⟨Ce, hCe_nn, hce⟩ := DifferentialGeometry.Analysis.Sobolev.slotInsertEndo_metricComparisonDifference_antidiagonalTupleGridWindow_le (I := I) (M := M) g₀ 2
   obtain ⟨Ccd, hCcd_nn, hcd⟩ := riemannianFiberNormSq_iteratedCovGrad_connectionDifferenceSection_antidiagonalTupleGridWindow_rf (I := I) (M := M) g₀ hδ₀
   set KE : ℕ → ℝ := fun i => Ce i * antidiagonalTupleGridWindowShiftConstant Λ (i + 1) with hKE_def
   set KC : ℕ → ℝ := fun i => Ccd i * antidiagonalTupleGridWindowShiftConstant Λ (i + 1) with hKC_def

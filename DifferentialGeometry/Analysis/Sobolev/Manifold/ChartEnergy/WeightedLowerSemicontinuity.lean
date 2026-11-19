@@ -368,7 +368,7 @@ theorem exists_weighted_chart_energy_le_liminf
     (hρsmooth : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ ρ) (hρc : HasCompactSupport ρ)
     (hρnonneg : ∀ p, 0 ≤ ρ p)
     (hρ : tsupport ρ ⊆ interior {p | χ p = 1} ∩ Φ.target)
-    {Ω : Set (EuclideanSpace ℝ (Fin 2))} (_hΩ : IsOpen Ω) (hvol : volume Ω ≠ ⊤)
+    {Ω : Set (EuclideanSpace ℝ (Fin 2))} (hvol : volume Ω ≠ ⊤)
     (u : ℕ → EuclideanSpace ℝ (Fin 2) → M) (v : EuclideanSpace ℝ (Fin 2) → M) {A : ℝ}
     (hLip : ∀ n, ∃ C : ℝ≥0, ∀ x y : EuclideanSpace ℝ (Fin 2),
       riemannianEDistOf g (u n x) (u n y) ≤ (C : ℝ≥0∞) * edist x y)

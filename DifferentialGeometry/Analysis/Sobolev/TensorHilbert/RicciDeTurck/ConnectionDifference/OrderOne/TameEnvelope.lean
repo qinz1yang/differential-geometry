@@ -750,7 +750,7 @@ def kernelInputSlotCycleZeroOneTwo : Equiv.Perm (Fin 3) := ricciQuadraticPermuta
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [SigmaCompactSpace M] in
-theorem contMDiff_slotPermCLM_section (_g₀ : SmoothRiemannianMetric I M) {d : ℕ}
+theorem contMDiff_slotPermCLM_section {d : ℕ}
     (ρ : Equiv.Perm (Fin d)) :
     ContMDiff I (I.prod 𝓘(ℝ, Tensor0SBundle.TensorRSModel d d ℝ E)) ∞
       (fun x : M => TotalSpace.mk' (Tensor0SBundle.TensorRSModel d d ℝ E)
@@ -773,7 +773,7 @@ def slotPermCc (g₀ : SmoothRiemannianMetric I M) {d : ℕ} (ρ : Equiv.Perm (F
   toSection :=
     { toFun := fun x : M =>
         (show Tensor0SBundle.TensorRSSpace d d I x from slotPermCLM (I := I) ρ x)
-      contMDiff_toFun := contMDiff_slotPermCLM_section (I := I) (M := M) g₀ ρ }
+      contMDiff_toFun := contMDiff_slotPermCLM_section (I := I) (M := M) ρ }
   hasCompactSupport := HasCompactSupport.of_compactSpace _
 
 omit [I.Boundaryless] in

@@ -538,7 +538,7 @@ private def slotPermutationCc0 (g₀ : SmoothRiemannianMetric I M) {d : ℕ} (ρ
     { toFun := fun x : M =>
         (show Tensor0SBundle.TensorRSSpace d d I x from
           DifferentialGeometry.Analysis.Parabolic.TensorSpectral.slotPermCLM (I := I) ρ x)
-      contMDiff_toFun := contMDiff_slotPermCLM_section (I := I) (M := M) g₀ ρ }
+      contMDiff_toFun := contMDiff_slotPermCLM_section (I := I) (M := M) ρ }
   hasCompactSupport := HasCompactSupport.of_compactSpace _
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]

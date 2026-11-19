@@ -105,7 +105,7 @@ theorem top_scalar_le {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g
       ((sliceTowerHistory s).activeStage u) u) :=
     RiemannianMetricComplete.of_compact _
   have h := DifferentialGeometry.Geometry.metricScalarAt_le_of_almost_euclidean_balls
-    (I := Manifold.ThreeSpaceModel) (by simp [ThreeSpace]) L hL
+    (I := Manifold.ThreeSpaceModel) L hL
     ((sliceTowerHistory s).stageMetric ((sliceTowerHistory s).activeStage u) u) hg
     ((Hp.parameters.neckRadius u ^ 2)⁻¹)
     (fun z hz => by

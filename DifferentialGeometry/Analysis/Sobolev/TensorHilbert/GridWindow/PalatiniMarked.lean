@@ -41,7 +41,7 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 open DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower in
 omit [I.Boundaryless] in
 theorem slotInsertEndo_metricComparisonDifference_antidiagonalTupleGridWindow_le
-    (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (_hδ₀ : δ₀ < 1) (s : ℕ) :
+    (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (s : ℕ) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
         (_htie : ∀ (y : M) (v w : TangentSpace I y),
@@ -186,7 +186,7 @@ theorem omegaMark (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ
         HasMarkedGridWindow (I := I) (M := M) g₀ P (connectionDifferenceMetricLoweredTensor (I := I) (M := M) g₀ g₁) 1 K := by
   classical
   obtain ⟨Ce, hCe_nn, hce⟩ :=
-    slotInsertEndo_metricComparisonDifference_antidiagonalTupleGridWindow_le (I := I) (M := M) g₀ hδ₀ 2
+    slotInsertEndo_metricComparisonDifference_antidiagonalTupleGridWindow_le (I := I) (M := M) g₀ 2
   obtain ⟨Kcd, hKcd_nn, hcd⟩ := connectionDifferenceMark (I := I) (M := M) g₀ hδ₀
   refine ⟨operatorFieldCompositionGridConstant (E := E) 0 0 Ce Kcd,
     fun i => operatorFieldCompositionGridConstant_nonneg (E := E) (u := 0) (v := 0) hCe_nn hKcd_nn i, ?_⟩

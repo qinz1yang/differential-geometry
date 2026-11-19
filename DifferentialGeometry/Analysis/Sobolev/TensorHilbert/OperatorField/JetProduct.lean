@@ -29,7 +29,7 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 theorem exists_covariantJetNormSq_operatorFieldComposition_tame_bound
     (g : SmoothRiemannianMetric I M) (m : ℕ)
-    (_hm : Module.finrank ℝ E < 2 * m) (p r c : ℕ) :
+    (p r c : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ (Φ : SmoothCcTensor g r c) (W : SmoothCcTensor g p r),
         covariantJetNormSq (I := I) (M := M) g m
@@ -133,7 +133,7 @@ theorem exists_covariantJetNormSq_two_operatorFieldComposition_le
   have hm : Module.finrank ℝ E < 2 * 2 := by omega
   obtain ⟨C, hC, hle⟩ :=
     exists_covariantJetNormSq_operatorFieldComposition_tame_bound
-      (I := I) (M := M) g 2 hm p r c
+      (I := I) (M := M) g 2 p r c
   refine ⟨2 * C, mul_nonneg (by norm_num) hC, ?_⟩
   intro Φ W
   have hL : max (2 - 1) (Module.finrank ℝ E / 2 + 1) = 2 := by
@@ -306,7 +306,7 @@ theorem exists_covariantJetNormSq_three_operatorFieldComposition_tame_bound
   have hm : Module.finrank ℝ E < 2 * 3 := by omega
   obtain ⟨C, hC, hle⟩ :=
     exists_covariantJetNormSq_operatorFieldComposition_tame_bound
-      (I := I) (M := M) g 3 hm p r c
+      (I := I) (M := M) g 3 p r c
   refine ⟨C, hC, ?_⟩
   intro Φ W
   have hL : max (3 - 1) (Module.finrank ℝ E / 2 + 1) = 2 := by

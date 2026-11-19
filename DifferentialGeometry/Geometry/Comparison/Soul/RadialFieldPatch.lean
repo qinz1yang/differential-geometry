@@ -32,7 +32,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem exists_infDist_annulus_cutoff
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     {S : Set M} (hS : IsCompact S) (hSne : S.Nonempty)
-    {a b c r : ℝ} (ha : 0 < a) (hab : a < b) (_hbc : b < c) (hcr : c < r) :
+    {a b c r : ℝ} (ha : 0 < a) (hab : a < b) (hcr : c < r) :
     ∃ χ : C^∞⟮I, M; 𝓘(ℝ), ℝ⟯,
       HasCompactSupport (χ : M → ℝ) ∧
       (∀ q, χ q ∈ Icc 0 1) ∧
@@ -72,7 +72,7 @@ theorem exists_infDist_annulus_cutoff
 theorem exists_radial_outward_field_patch
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     {S : Set M} (hS : IsCompact S) (hSne : S.Nonempty)
-    {a b c r : ℝ} (ha : 0 < a) (hab : a < b) (hbc : b < c) (hcr : c < r)
+    {a b c r : ℝ} (ha : 0 < a) (hab : a < b) (hcr : c < r)
     (hd : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun q => Metric.infDist q S)
       {q : M | 0 < Metric.infDist q S ∧ Metric.infDist q S < r})
     (W : Cₛ^∞⟮I; E, TangentSpace I⟯) (C : ℝ) (hC : 0 ≤ C)
@@ -99,7 +99,7 @@ theorem exists_radial_outward_field_patch
   obtain ⟨hGsmooth, hG⟩ := infDist_gradient_smooth_outward_on g hEnorm hS hSne
     hU hd (fun _ hq => hq.1)
   obtain ⟨χ, _, hχrange, hχsupp, hχone⟩ :=
-    exists_infDist_annulus_cutoff g hEnorm hS hSne ha hab hbc hcr
+    exists_infDist_annulus_cutoff g hEnorm hS hSne ha hab hcr
   have hχsuppU : tsupport (χ : M → ℝ) ⊆ U := by
     intro q hq
     have hq' := hχsupp hq

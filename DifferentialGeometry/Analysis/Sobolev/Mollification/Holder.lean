@@ -74,7 +74,7 @@ theorem norm_convolution_sub_le_of_holderWith
     {η : E → ℝ} (hη_cont : Continuous η) (hη_cs : HasCompactSupport η)
     (hη_nonneg : ∀ x, 0 ≤ η x) (hη_int : ∫ x, η x ∂μ = 1)
     {K : ℝ≥0} {α : ℝ≥0} (hα : 0 < α) {u : E → ℝ} (hu : HolderWith K α u)
-    {ε : ℝ} (_hε : 0 < ε) (hη_support : tsupport η ⊆ Metric.closedBall 0 ε) :
+    {ε : ℝ} (hη_support : tsupport η ⊆ Metric.closedBall 0 ε) :
     ∀ x, ‖(η ⋆[ContinuousLinearMap.lsmul ℝ ℝ, μ] u) x - u x‖ ≤
       (K : ℝ) * ε ^ (α : ℝ) := by
   intro x

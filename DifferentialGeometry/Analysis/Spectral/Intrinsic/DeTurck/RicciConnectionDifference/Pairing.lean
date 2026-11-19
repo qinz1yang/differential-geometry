@@ -71,7 +71,7 @@ def permCoeff (g : SmoothRiemannianMetric I M) {d : Nat}
     { toFun := fun x : M =>
         (show Tensor0SBundle.TensorRSSpace d d I x from
           slotPermCLM (I := I) rho x)
-      contMDiff_toFun := contMDiff_slotPermCLM_section (I := I) (M := M) g rho }
+      contMDiff_toFun := contMDiff_slotPermCLM_section (I := I) (M := M) rho }
   hasCompactSupport := HasCompactSupport.of_compactSpace _
 
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] [I.Boundaryless]

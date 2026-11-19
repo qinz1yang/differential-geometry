@@ -61,7 +61,7 @@ theorem exists_soul_set_with_radial_outward_field
   obtain ⟨V, hVbound, _, hVrad, _, hVout⟩ :=
     exists_radial_outward_field_patch g hEnorm hScomp hSne
       (a := r / 8) (b := r / 4) (c := r / 2) (r := r)
-      (by positivity) (by linarith) (by linarith) (by linarith)
+      (by positivity) (by linarith) (by linarith)
       (hd.mono (fun q hq => ⟨hq.1, hq.2.trans_le hrr₀⟩)) W 2 (by norm_num)
       (fun q => by simpa only [show (2 : ℝ) ^ 2 = 4 by norm_num] using (hWbound q).le)
       (fun q hq u hu hend => hWout q hq u ⟨hu, hend⟩)

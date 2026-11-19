@@ -34,7 +34,6 @@ lemma tensorRSIntrinsicChartCLM_apply_norm_le
       ‖tensorRSChartFiberFromModel (I := I) r s α b D‖ ≤ C_fib * ‖D‖)
     (hC_fib_nn : 0 ≤ C_fib)
     (hC_J : ‖chartTrivializationLinearMap (I := I) (M := M) α b‖ ≤ C_J)
-    (_hC_J_nn : 0 ≤ C_J)
     (X : TangentSpace I b) :
     ‖tensorRSIntrinsicChartCLM (I := I) r s α T b X‖ ≤
       C_fib * C_J *

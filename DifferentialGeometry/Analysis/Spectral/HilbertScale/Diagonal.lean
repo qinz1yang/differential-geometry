@@ -30,7 +30,7 @@ open DifferentialGeometry.Analysis.WeightedL2
 variable {ι : Type*} {w : ι → ℝ} [hw : PositiveWeights w]
 variable {v : ι → ℝ} [hv : PositiveWeights v]
 
-def diagonalFun (a : ι → ℝ) (C : ℝ) (_hC : 0 ≤ C)
+def diagonalFun (a : ι → ℝ) (C : ℝ)
     (h : ∀ i, |a i| * Real.sqrt (w i / v i) ≤ C) (c : WeightedL2 v) :
     WeightedL2 w where
   coeff i := a i * c.coeff i
@@ -56,22 +56,22 @@ def diagonalFun (a : ι → ℝ) (C : ℝ) (_hC : 0 ≤ C)
     refine Summable.of_nonneg_of_le (fun i => mul_nonneg (hw.pos i).le (sq_nonneg _))
       hterm (c.weighted_summable.mul_left (C ^ 2))
 
-lemma diagonalFun_add (a : ι → ℝ) (C : ℝ) (hC : 0 ≤ C)
+lemma diagonalFun_add (a : ι → ℝ) (C : ℝ)
     (h : ∀ i, |a i| * Real.sqrt (w i / v i) ≤ C)
     (S T : WeightedL2 v) :
-    diagonalFun (w := w) (v := v) a C hC h (S + T) =
-      diagonalFun (w := w) (v := v) a C hC h S +
-        diagonalFun (w := w) (v := v) a C hC h T := by
+    diagonalFun (w := w) (v := v) a C h (S + T) =
+      diagonalFun (w := w) (v := v) a C h S +
+        diagonalFun (w := w) (v := v) a C h T := by
   apply WeightedL2.ext
   funext i
   simp only [diagonalFun, add_coeff]
   ring
 
-lemma diagonalFun_smul (a : ι → ℝ) (C : ℝ) (hC : 0 ≤ C)
+lemma diagonalFun_smul (a : ι → ℝ) (C : ℝ)
     (h : ∀ i, |a i| * Real.sqrt (w i / v i) ≤ C)
     (c : ℝ) (S : WeightedL2 v) :
-    diagonalFun (w := w) (v := v) a C hC h (c • S) =
-      c • diagonalFun (w := w) (v := v) a C hC h S := by
+    diagonalFun (w := w) (v := v) a C h (c • S) =
+      c • diagonalFun (w := w) (v := v) a C h S := by
   apply WeightedL2.ext
   funext i
   simp only [diagonalFun, smul_coeff]
@@ -79,7 +79,7 @@ lemma diagonalFun_smul (a : ι → ℝ) (C : ℝ) (hC : 0 ≤ C)
 
 lemma norm_diagonalFun_le (a : ι → ℝ) (C : ℝ) (hC : 0 ≤ C)
     (h : ∀ i, |a i| * Real.sqrt (w i / v i) ≤ C) (c : WeightedL2 v) :
-    ‖diagonalFun (w := w) (v := v) a C hC h c‖ ≤ C * ‖c‖ := by
+    ‖diagonalFun (w := w) (v := v) a C h c‖ ≤ C * ‖c‖ := by
   have hterm : ∀ i, w i * (a i * c.coeff i) ^ 2 ≤
       C ^ 2 * (v i * (c.coeff i) ^ 2) := by
     intro i
@@ -98,14 +98,14 @@ lemma norm_diagonalFun_le (a : ι → ℝ) (C : ℝ) (hC : 0 ≤ C)
     rw [hmain]
     exact mul_le_mul_of_nonneg_right hcoef2
       (mul_nonneg (hv.pos i).le (sq_nonneg _))
-  have hsq : ‖diagonalFun (w := w) (v := v) a C hC h c‖ ^ 2 ≤
+  have hsq : ‖diagonalFun (w := w) (v := v) a C h c‖ ^ 2 ≤
       (C * ‖c‖) ^ 2 := by
     rw [norm_sq_eq_tsum]
     calc
       ∑' i, w i * ((a i * c.coeff i)) ^ 2
           ≤ ∑' i, C ^ 2 * (v i * (c.coeff i) ^ 2) :=
             Summable.tsum_le_tsum hterm
-              (diagonalFun (w := w) (v := v) a C hC h c).weighted_summable
+              (diagonalFun (w := w) (v := v) a C h c).weighted_summable
               (c.weighted_summable.mul_left (C ^ 2))
       _ = C ^ 2 * ∑' i, v i * (c.coeff i) ^ 2 := by
         rw [tsum_mul_left]
@@ -119,9 +119,9 @@ def diagonal (a : ι → ℝ) (C : ℝ) (hC : 0 ≤ C)
     (h : ∀ i, |a i| * Real.sqrt (w i / v i) ≤ C) :
     WeightedL2 v →L[ℝ] WeightedL2 w :=
   LinearMap.mkContinuous
-    { toFun := diagonalFun (w := w) (v := v) a C hC h
-      map_add' := diagonalFun_add a C hC h
-      map_smul' := diagonalFun_smul a C hC h }
+    { toFun := diagonalFun (w := w) (v := v) a C h
+      map_add' := diagonalFun_add a C h
+      map_smul' := diagonalFun_smul a C h }
     C (norm_diagonalFun_le a C hC h)
 
 @[simp] theorem diagonal_coeff (a : ι → ℝ) (C : ℝ) (hC : 0 ≤ C)
@@ -133,7 +133,7 @@ theorem diagonal_opNorm_le (a : ι → ℝ) (C : ℝ) (hC : 0 ≤ C)
     ‖diagonal (w := w) (v := v) a C hC h‖ ≤ C :=
   ContinuousLinearMap.opNorm_le_bound _ hC
     (fun c => by
-      change ‖diagonalFun (w := w) (v := v) a C hC h c‖ ≤ C * ‖c‖
+      change ‖diagonalFun (w := w) (v := v) a C h c‖ ≤ C * ‖c‖
       simpa only [one_mul] using norm_diagonalFun_le a C hC h c)
 
 end WeightedL2

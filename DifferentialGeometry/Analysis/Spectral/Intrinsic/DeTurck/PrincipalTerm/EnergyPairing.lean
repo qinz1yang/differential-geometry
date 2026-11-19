@@ -2746,12 +2746,7 @@ private theorem oneMinusConnLapIter_term_sub_termPrincipalSlotPairing_le_jetProd
   linarith only [h₁u, h₂u, habs1, habs2, hgreen]
 
 theorem exists_tensorL2Inner_deTurckPrincipalCometricTerm_residual_le_smoothCcToTensorHs_succ_add_lower
-    (g₀ g₁ : SmoothRiemannianMetric I M) (n : ℕ)
-    (h : ∀ y : M, TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ)
-    (_htie : ∀ (y : M) (v w : TangentSpace I y),
-      g₁.inner y v w = g₀.inner y v w + h y v w)
-    {δ : ℝ} (_hδ_lt : δ < 1) (_hδ_nn : 0 ≤ δ)
-    (_hδ : metricCauchySchwarzBound (I := I) g₀ h δ) :
+    (g₀ g₁ : SmoothRiemannianMetric I M) (n : ℕ) :
     ∃ Clower : ℝ, 0 ≤ Clower ∧
       ∀ (u₀ : SmoothCcTensor g₀ 0 2),
         tensorL2Inner (I := I) (M := M) g₀ 0 2
@@ -2809,11 +2804,7 @@ theorem exists_tensorL2Inner_deTurckPrincipalCometricTerm_residual_le_smoothCcTo
   linarith only [hres_u, hyoung, hA, hB]
 
 private theorem exists_oneMinusConnLapIter_pairing_remainder
-    (g₀ g₁ : SmoothRiemannianMetric I M) (n : ℕ)
-    (h : ∀ y : M, TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ)
-    (htie : ∀ (y : M) (v w : TangentSpace I y),
-      g₁.inner y v w = g₀.inner y v w + h y v w)
-    {δ : ℝ} (hδ_lt : δ < 1) (hδ_nn : 0 ≤ δ) (hδ : metricCauchySchwarzBound (I := I) g₀ h δ) :
+    (g₀ g₁ : SmoothRiemannianMetric I M) (n : ℕ) :
     ∃ rem : SmoothCcTensor g₀ 0 2 → ℝ,
       (∀ (u₀ : SmoothCcTensor g₀ 0 2),
         tensorL2Inner (I := I) (M := M) g₀ 0 2
@@ -2834,7 +2825,7 @@ private theorem exists_oneMinusConnLapIter_pairing_remainder
     fun u₀ => by ring, ?_⟩
   obtain ⟨Clower, hClower_nn, hbound⟩ :=
     exists_tensorL2Inner_deTurckPrincipalCometricTerm_residual_le_smoothCcToTensorHs_succ_add_lower
-      (I := I) (M := M) g₀ g₁ n h htie hδ_lt hδ_nn hδ
+      (I := I) (M := M) g₀ g₁ n
   exact ⟨Clower, hClower_nn, hbound⟩
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -2941,7 +2932,7 @@ private theorem oneMinusConnLapIter_l2Inner_deTurckPrincipalCometricTerm_le
               Clower * ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((n : ℕ) : ℝ) u₀‖ ^ 2 := by
   intro g₁ h htie δ hδ_lt hδ_nn hδ
   obtain ⟨rem, hsplit, Clower₁, hClower₁_nn, hrem⟩ :=
-    exists_oneMinusConnLapIter_pairing_remainder (I := I) (M := M) g₀ g₁ n h htie hδ_lt hδ_nn hδ
+    exists_oneMinusConnLapIter_pairing_remainder (I := I) (M := M) g₀ g₁ n
   obtain ⟨Cgap, hCgap_nn, hgap⟩ :=
     exists_iteratedCovGrad_l2NormSq_le_smoothCcToTensorHs_succ_add_lower (I := I) (M := M) g₀ n
   have hκ_nn : 0 ≤ δ / (1 - δ) := div_nonneg hδ_nn (by linarith)

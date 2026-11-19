@@ -40,7 +40,7 @@ theorem scalar_le_of_almost_euclidean (C1 C2 : ℝ) :
   refine ⟨256 * L ^ 2 + 1, by nlinarith, ?_⟩
   intro M _ _ _ _ _ g hg eps heps Λ hcan ε hε x0 r0 hr0 hEuc y hy
   exact DifferentialGeometry.Geometry.metricScalarAt_le_of_almost_euclidean_balls
-    (I := Topology.Manifold.ThreeSpaceModel) (M := M) (by simp [ThreeSpace]) L hL g hg Λ
+    (I := Topology.Manifold.ThreeSpaceModel) (M := M) L hL g hg Λ
     (fun x hx => by
       obtain ⟨W, hW⟩ := hcan x hx
       exact hdef g hg heps W hW)
@@ -64,7 +64,7 @@ theorem slice_scalar_le_of_almost_euclidean {P : OrientedThreeStage.{u}} {g : P.
     RiemannianMetricComplete.of_compact _
   have h := DifferentialGeometry.Geometry.metricScalarAt_le_of_almost_euclidean_balls
     (I := Topology.Manifold.ThreeSpaceModel) (M := (DifferentialGeometry.RicciFlow.LongTime.postStage F.observation t).Carrier)
-    (by simp [ThreeSpace]) L hL
+    L hL
     (DifferentialGeometry.RicciFlow.LongTime.postMetric F.observation t) hg
     ((Hp.parameters.neckRadius t ^ 2)⁻¹)
     (fun x hx => by

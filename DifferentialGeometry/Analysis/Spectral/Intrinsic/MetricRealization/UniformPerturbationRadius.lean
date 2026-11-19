@@ -45,7 +45,7 @@ omit [BoundarylessManifold I M] in
 theorem exists_uniform_metricPerturbationRadius_of_curvatureAction
     (hDim : Module.finrank ℝ E = 3)
     (gBase : SmoothRiemannianMetric I M) {Λ Cpt K : ℝ}
-    (_hΛ : 1 ≤ Λ) (hCpt : 0 ≤ Cpt)
+    (hCpt : 0 ≤ Cpt)
     (hact : ∀ g : SmoothRiemannianMetric I M,
       MetricUniformEquivalentOn (I := I) Set.univ gBase g Λ →
       (∀ a ≤ 3, MetricCovDerivOrderBoundOn (I := I) Set.univ a g gBase Λ) →

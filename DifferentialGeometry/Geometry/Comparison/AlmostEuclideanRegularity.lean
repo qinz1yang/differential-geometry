@@ -24,7 +24,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 
 theorem metricScalarAt_le_of_almost_euclidean_balls
-    (_hdim : Module.finrank ℝ E = 3) (L : ℝ) (hL : 0 < L) :
+    (L : ℝ) (hL : 0 < L) :
     ∀ {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
       [T2Space M] [SigmaCompactSpace M]
       (g : SmoothRiemannianMetric I M), RiemannianMetricComplete (I := I) g →

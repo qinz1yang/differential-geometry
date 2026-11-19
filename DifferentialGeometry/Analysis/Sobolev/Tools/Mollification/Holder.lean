@@ -66,7 +66,7 @@ theorem norm_mollifyEps_sub_le_of_holderWith {ε : ℝ} (hε : 0 < ε)
   simpa only [mollifyEps] using
     norm_convolution_sub_le_of_holderWith (volume : Measure (EuclideanSpace ℝ (Fin d)))
       (mollifierEps_continuous hε) (mollifierEps_compactSupport hε)
-      (mollifierEps_nonneg hε) (mollifierEps_integral_eq_one hε) hα hf hε
+      (mollifierEps_nonneg hε) (mollifierEps_integral_eq_one hε) hα hf
       (mollifierEps_tsupport_subset_closedBall_eps hε) x
 
 end DifferentialGeometry.Analysis.Sobolev

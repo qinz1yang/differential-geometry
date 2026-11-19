@@ -234,7 +234,7 @@ theorem exists_weighted_chart_energy_le_liminf_of_cutoffs
     DifferentialGeometry.Analysis.exists_weighted_chart_energy_le_liminf
       (g := g) (L := L) (Φ := Φ) (χ := χ) (ρ := ρ)
       hχ hχc hχsupport hρsmooth hρc hρnonneg hρ
-      (Ω := Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) 1) isOpen_ball
+      (Ω := Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) 1)
       measure_ball_ne_top uE vE hLipE haeE henergyE
   have hweighted (n : ℕ) :
       (∫ x in Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) 1,

@@ -17,7 +17,7 @@ private lemma rpow_sq_eq {x : ℝ} (hx : 0 < x) (y : ℝ) : (x ^ y) ^ 2 = x ^ (2
   ring
 
 theorem summable_abs_mul_rpow_of_summable_rpow_mul_sq {ι : Type*}
-    {w : ι → ℝ} (hw : ∀ i, 1 ≤ w i) {d : ι → ℝ} {p σ : ℝ} (_hp : 0 < p)
+    {w : ι → ℝ} (hw : ∀ i, 1 ≤ w i) {d : ι → ℝ} {p σ : ℝ}
     (htail : Summable fun i => (w i) ^ (-p))
     (hd : Summable fun i => (w i) ^ (Nat.ceil (σ + p) : ℕ) * (d i) ^ 2) :
     Summable fun i => |d i| * (w i) ^ (σ / 2) := by
