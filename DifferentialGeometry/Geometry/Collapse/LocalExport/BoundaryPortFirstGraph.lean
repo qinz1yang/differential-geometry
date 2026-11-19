@@ -70,23 +70,8 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
   {vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-local instance instMetricN_TCP05A_KA7_BAUGP
-    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
-        U₁ U₂ Ue₁ Ue₂)
-    (a : X) : MetricSpace (P.N a) :=
-  P.instMetricN a
-
-local instance instChartedN_TCP05A_KA7_BAUGP
-    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
-        U₁ U₂ Ue₁ Ue₂)
-    (a : X) : ChartedSpace E3 (P.N a) :=
-  P.instChartedN a
-
-local instance instMetricC_TCP05A_KA7_BAUGP
-    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
-        U₁ U₂ Ue₁ Ue₂)
-    (a : X) : MetricSpace (P.C a) :=
-  P.instMetricC a
+attribute [local instance] LocalChartFamilyWithZeroModelsOn.instMetricN
+  LocalChartFamilyWithZeroModelsOn.instChartedN LocalChartFamilyWithZeroModelsOn.instMetricC
 
 theorem globalBlockMap_slimBlock_close_sgpModelBlock
     (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
@@ -177,23 +162,8 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
   {vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-local instance instMetricN_TCP05B_KA7_BAUGP
-    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
-        U₁ U₂ Ue₁ Ue₂)
-    (a : X) : MetricSpace (P.N a) :=
-  P.instMetricN a
-
-local instance instChartedN_TCP05B_KA7_BAUGP
-    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
-        U₁ U₂ Ue₁ Ue₂)
-    (a : X) : ChartedSpace E3 (P.N a) :=
-  P.instChartedN a
-
-local instance instMetricC_TCP05B_KA7_BAUGP
-    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
-        U₁ U₂ Ue₁ Ue₂)
-    (a : X) : MetricSpace (P.C a) :=
-  P.instMetricC a
+attribute [local instance] LocalChartFamilyWithZeroModelsOn.instMetricN
+  LocalChartFamilyWithZeroModelsOn.instChartedN LocalChartFamilyWithZeroModelsOn.instMetricC
 
 open Classical in
 theorem circleBlock_modelComponent_close
@@ -583,23 +553,8 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
   {vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-local instance instMetricN_TCP05C_KA7_BAUGP
-    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
-        U₁ U₂ Ue₁ Ue₂)
-    (a : X) : MetricSpace (P.N a) :=
-  P.instMetricN a
-
-local instance instChartedN_TCP05C_KA7_BAUGP
-    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
-        U₁ U₂ Ue₁ Ue₂)
-    (a : X) : ChartedSpace E3 (P.N a) :=
-  P.instChartedN a
-
-local instance instMetricC_TCP05C_KA7_BAUGP
-    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
-        U₁ U₂ Ue₁ Ue₂)
-    (a : X) : MetricSpace (P.C a) :=
-  P.instMetricC a
+attribute [local instance] LocalChartFamilyWithZeroModelsOn.instMetricN
+  LocalChartFamilyWithZeroModelsOn.instChartedN LocalChartFamilyWithZeroModelsOn.instMetricC
 
 open Classical in
 theorem globalBlockMap_close_blockModelGraph

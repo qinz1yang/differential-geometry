@@ -134,23 +134,8 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
   {vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-local instance instMetricN_GAF5p_BAUGP
-    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
-        U₁ U₂ Ue₁ Ue₂)
-    (a : X) : MetricSpace (P.N a) :=
-  P.instMetricN a
-
-local instance instChartedN_GAF5p_BAUGP
-    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
-        U₁ U₂ Ue₁ Ue₂)
-    (a : X) : ChartedSpace E3 (P.N a) :=
-  P.instChartedN a
-
-local instance instMetricC_GAF5p_BAUGP
-    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
-        U₁ U₂ Ue₁ Ue₂)
-    (a : X) : MetricSpace (P.C a) :=
-  P.instMetricC a
+attribute [local instance] LocalChartFamilyWithZeroModelsOn.instMetricN
+  LocalChartFamilyWithZeroModelsOn.instChartedN LocalChartFamilyWithZeroModelsOn.instMetricC
 
 end Packets
 

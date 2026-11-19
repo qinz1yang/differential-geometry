@@ -93,22 +93,7 @@ theorem stage_cloud_metric_comparability
 
 variable {Lmax τ γ : ℝ}
 
-local instance instMetricNSC_GAF2_BAUGP
-    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
-        U₁ U₂ Ue₁ Ue₂)
-    (a : X) : MetricSpace (P.N a) :=
-  P.instMetricN a
-
-local instance instChartedNSC_GAF2_BAUGP
-    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
-        U₁ U₂ Ue₁ Ue₂)
-    (a : X) : ChartedSpace E3 (P.N a) :=
-  P.instChartedN a
-
-local instance instMetricCSC_GAF2_BAUGP
-    (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
-        U₁ U₂ Ue₁ Ue₂)
-    (a : X) : MetricSpace (P.C a) :=
-  P.instMetricC a
+attribute [local instance] LocalChartFamilyWithZeroModelsOn.instMetricN
+  LocalChartFamilyWithZeroModelsOn.instChartedN LocalChartFamilyWithZeroModelsOn.instMetricC
 
 end DifferentialGeometry.Geometry.Collapse
