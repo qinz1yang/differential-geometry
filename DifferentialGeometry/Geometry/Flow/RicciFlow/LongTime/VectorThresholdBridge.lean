@@ -27,22 +27,6 @@ section Regular
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-theorem mem_event_times_history_iff {T : ObservationTower P g} (n : ℕ) {u : ℝ} (hu0 : 0 < u)
-    (hun : u ≤ (n : ℝ)) : u ∈ T.eventTimes ↔ u ∈ (T.history n).eventTimes := by
-  have h1 := T.eventTimes_inter u hu0.le
-  have h2 := (T.observe_eq_atIndex n u hu0.le hun).eventTimes_eq
-  rw [T.atIndex_eventTimes] at h2
-  have hm : u ∈ Ioc (0 : ℝ) u := ⟨hu0, le_rfl⟩
-  constructor
-  · intro h
-    have h3 : u ∈ T.eventTimes ∩ Ioc 0 u := ⟨h, hm⟩
-    rw [h1, h2] at h3
-    exact h3.1
-  · intro h
-    have h3 : u ∈ (T.history n).eventTimes ∩ Ioc 0 u := ⟨h, hm⟩
-    rw [← h2, ← h1] at h3
-    exact h3.1
-
 private theorem seed_transport {A B : OrientedThreeStage.{u}} (h : A = B) (gA : A.Metric) (gB : B.Metric)
     (hg : HEq gA gB) {c : ℝ} (hc : 0 < c) (a v L ε : ℝ)
     (HA : ∀ p : A.Carrier,
@@ -100,7 +84,7 @@ theorem uniformVectorThreshold_on_surgeryHistory {δ : ℝ → ℝ} (Hp : Analyt
   have hact : actS (F.tower.history n).toHistory s' = (F.tower.history n).toHistory.activeStage τ :=
     actS_eq_activeStage (F.tower.history n).toHistory τ
   have hnot : s' ∉ F.observation.eventTimes := by
-    rw [mem_event_times_history_iff (T := F.observation) n hs' hsn]
+    rw [ObservationTower.mem_eventTimes_iff_mem_history_eventTimes (T := F.observation) n hs' hsn]
     refine (regular_iff_not_mem_eventTimes (H := (F.tower.history n).toHistory) (t := τ) hs').mp ?_
     rw [← hact]
     exact hreg

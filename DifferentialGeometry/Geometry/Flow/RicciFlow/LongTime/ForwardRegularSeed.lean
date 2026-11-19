@@ -3,7 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallParabolicCurvaturePresentation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallParabolicCurvatureRestriction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceBridge
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VectorThresholdBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EmptyThickCores
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularInterchange
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicSeedVolumePort
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryParabolicBallForwardFlow
 
@@ -475,7 +476,7 @@ theorem exists_forward_regular_seed_same_flow
   have hnotK : (τ : ℝ) ∉ K.eventTimes :=
     (LongTime.regular_iff_not_mem_eventTimes hτpos).mp hage
   have hnot : (τ : ℝ) ∉ F.observation.eventTimes := fun he =>
-    hnotK ((LongTime.mem_event_times_history_iff
+    hnotK ((ObservationTower.mem_eventTimes_iff_mem_history_eventTimes
       (T := F.observation) (n + 1) hτpos hτN).mp he)
   obtain ⟨s, hs⟩ := LongTime.regularSlice_exists_of_not_eventTime
     F.observation τ hτpos hnot

@@ -43,7 +43,7 @@ theorem regular_history_canonical_of_supply
   have hnotH : (t : ℝ) ∉ H.eventTimes :=
     (LongTime.regular_iff_not_mem_eventTimes htpos).mp hage
   have hnot : (t : ℝ) ∉ F.observation.eventTimes := fun he =>
-    hnotH ((LongTime.mem_event_times_history_iff (T := F.observation) n htpos htn).mp he)
+    hnotH ((ObservationTower.mem_eventTimes_iff_mem_history_eventTimes (T := F.observation) n htpos htn).mp he)
   have hpreceding : (F.observation.observe t htpos.le).time
       (Fin.last (F.observation.observe t htpos.le).eventCount) < (t : ℝ) := by
     obtain ⟨s₀, hs₀⟩ := LongTime.regularSlice_exists_of_not_eventTime F.observation t htpos hnot

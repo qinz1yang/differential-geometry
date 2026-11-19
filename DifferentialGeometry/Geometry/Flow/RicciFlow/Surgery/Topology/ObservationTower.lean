@@ -567,5 +567,23 @@ theorem observe_ancestry_restrict (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hab
     hearlier.trans (hf _).symm
   intro j
   exact (R.finite_ancestry earlier terminalK hterminal j).trans (hf _)
+
+theorem mem_eventTimes_iff_mem_history_eventTimes {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {T : ObservationTower P g} (n : ℕ) {u : ℝ} (hu0 : 0 < u) (hun : u ≤ (n : ℝ)) :
+    u ∈ T.eventTimes ↔ u ∈ (T.history n).eventTimes := by
+  have h1 := T.eventTimes_inter u hu0.le
+  have h2 := (T.observe_eq_atIndex n u hu0.le hun).eventTimes_eq
+  rw [T.atIndex_eventTimes] at h2
+  have hm : u ∈ Ioc (0 : ℝ) u := ⟨hu0, le_rfl⟩
+  constructor
+  · intro h
+    have h3 : u ∈ T.eventTimes ∩ Ioc 0 u := ⟨h, hm⟩
+    rw [h1, h2] at h3
+    exact h3.1
+  · intro h
+    have h3 : u ∈ (T.history n).eventTimes ∩ Ioc 0 u := ⟨h, hm⟩
+    rw [← h2, ← h1] at h3
+    exact h3.1
+
 end ObservationTower
 end DifferentialGeometry.RicciFlow.Surgery.Topology
