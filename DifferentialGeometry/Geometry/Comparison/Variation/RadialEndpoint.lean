@@ -29,16 +29,30 @@ variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
 
-structure RadialEndpointVariation
+structure RadialVariationData
     (g : SmoothRiemannianMetric I M) (gamma beta : ℝ → M) (L : ℝ) where
-  baseCurve : ℝ → M
-  parallelField : ∀ t, TangentSpace I (baseCurve t)
-  radialField : ∀ t, TangentSpace I (baseCurve t)
   variation : ℝ → ℝ → M
+  baseCurve : ℝ → M
   smooth : IsSmoothVariation (I := I) variation
   central : ∀ t : ℝ, variation 0 t = baseCurve t
   agrees : ∀ t ∈ Set.Icc (0 : ℝ) L, baseCurve t = gamma t
   agreesGerm : ∀ t ∈ Set.Icc (0 : ℝ) L, baseCurve =ᶠ[𝓝 t] gamma
+  fixedInitial : ∀ s : ℝ, variation s 0 = variation 0 0
+  terminalGerm : (fun s : ℝ ↦ variation s L) =ᶠ[𝓝 (0 : ℝ)] beta
+  terminalGeodesic : HasGeodesicEquationAt (I := I) g
+    (fun s : ℝ ↦ variation s L) 0
+  centralGeodesic : IsGeodesicOn (I := I) g
+    (fun t : ℝ ↦ variation 0 t) (Set.Icc 0 L)
+  centralUnitSpeed : ∀ t ∈ Set.Icc (0 : ℝ) L,
+    g.inner (variation 0 t)
+      (mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ ↦ variation 0 u) t (1 : ℝ))
+      (mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ ↦ variation 0 u) t (1 : ℝ)) = 1
+
+structure RadialFieldData
+    (g : SmoothRiemannianMetric I M) (gamma beta : ℝ → M) (L : ℝ)
+    extends RadialVariationData (I := I) g gamma beta L where
+  parallelField : ∀ t, TangentSpace I (baseCurve t)
+  radialField : ∀ t, TangentSpace I (baseCurve t)
   parallelDifferentiable : ∀ t ∈ Set.Icc (0 : ℝ) L,
     DifferentiableAt ℝ (chartRepAt (I := I) baseCurve parallelField t) t
   parallelCovDeriv : ∀ t ∈ Set.Icc (0 : ℝ) L,
@@ -46,16 +60,6 @@ structure RadialEndpointVariation
   parallelTerminalVelocity :
     (parallelField L : E) =
       mfderiv 𝓘(ℝ, ℝ) I beta 0 (1 : ℝ)
-  centralGeodesic : IsGeodesicOn (I := I) g
-    (fun t : ℝ ↦ variation 0 t) (Set.Icc 0 L)
-  centralUnitSpeed : ∀ t ∈ Set.Icc (0 : ℝ) L,
-    g.inner (variation 0 t)
-      (mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ ↦ variation 0 u) t (1 : ℝ))
-      (mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ ↦ variation 0 u) t (1 : ℝ)) = 1
-  fixedInitial : ∀ s : ℝ, variation s 0 = variation 0 0
-  terminalGerm : (fun s : ℝ ↦ variation s L) =ᶠ[𝓝 (0 : ℝ)] beta
-  terminalGeodesic : HasGeodesicEquationAt (I := I) g
-    (fun s : ℝ ↦ variation s L) 0
   centralField : ∀ t : ℝ,
     centralVariationField (I := I) variation t = radialField t
   radialValue : ∀ t ∈ Set.Icc (0 : ℝ) L,
@@ -65,6 +69,10 @@ structure RadialEndpointVariation
       (1 / L) • parallelField t
   parallelUnit : ∀ t ∈ Set.Icc (0 : ℝ) L,
     g.inner (baseCurve t) (parallelField t) (parallelField t) = 1
+
+structure RadialEndpointVariation
+    (g : SmoothRiemannianMetric I M) (gamma beta : ℝ → M) (L : ℝ)
+    extends RadialFieldData (I := I) g gamma beta L where
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_radialEndpointVariation
