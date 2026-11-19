@@ -3,11 +3,13 @@ module
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Indices
 public import DifferentialGeometry.Geometry.Collapse.Boundary.HeightAlignment
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedOriginalMap
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceZeroDomains
-public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSelectedSmoothCoreExistence
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedWeakEdge
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedInteriorKernels
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimCutoffOn
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedSupportSlot
+public import DifferentialGeometry.Geometry.Fibration.StageOneCutoff
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SelectedCoreOfCompactModel
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SelectedCoreOfSublevel
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceAugmented
 
 @[expose] public section
 
@@ -21,10 +23,21 @@ open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometr
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
+local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+abbrev BoundaryAmbient (ι κ : Type) : Type :=
+  BlockSpace (fun _ : ι ⊕ κ => ℝ²)
+
+def boundaryStageDomain (Δ : ℝ) : Fin 3 → ℝ :=
+  ![10, 20 * Δ, 950000 * Δ]
+
+end DifferentialGeometry.Geometry.Collapse
+
 namespace DifferentialGeometry.Geometry.Collapse.BoundaryStage
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
-local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace

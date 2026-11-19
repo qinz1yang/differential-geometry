@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.AugmentedData
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreDefs
 public import DifferentialGeometry.Geometry.Metric.CloudManifold
 
 @[expose] public section

@@ -1,9 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.ZeroDomains
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeFiberCharts
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageSubmersion
-public import DifferentialGeometry.Geometry.Fibration.EdgeRimFibre
+public import DifferentialGeometry.Topology.Fibration.LocalProductChart
 public import DifferentialGeometry.Topology.Manifold.OneManifold.Embedding
 
 @[expose] public section

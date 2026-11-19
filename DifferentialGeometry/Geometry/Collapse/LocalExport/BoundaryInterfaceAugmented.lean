@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.Cutoff.BoundaryBlockModel
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedInterior
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedSupportSlot
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspSaturation
+public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Maps
 public import DifferentialGeometry.Geometry.Fibration.StagePlaneData
 
 @[expose] public section
@@ -29,17 +30,11 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] interiorCharted interiorManifold
 
-abbrev BoundaryAmbient (ι κ : Type) : Type :=
-  BlockSpace (fun _ : ι ⊕ κ => ℝ²)
-
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
   {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier] {g : SmoothRiemannianMetric W.model W.Carrier}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
-
-def boundaryStageDomain (Δ : ℝ) : Fin 3 → ℝ :=
-  ![10, 20 * Δ, 950000 * Δ]
 
 namespace BoundarySupplyCore
 

@@ -1,7 +1,6 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.WholeFiber
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceDecomposition
 
 @[expose] public section
 
@@ -15,6 +14,13 @@ open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manif
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis DifferentialGeometry.Topology
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+def relInterior {X : Type*} [TopologicalSpace X] (Y Z : Set X) : Set X :=
+  Subtype.val '' interior (Subtype.val ⁻¹' Z : Set Y)
+
+end DifferentialGeometry.Geometry.Collapse
 
 namespace DifferentialGeometry.Geometry.Collapse.BoundaryStage
 

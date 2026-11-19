@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupplySlots
+public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Existence
 public import DifferentialGeometry.Geometry.Fibration.EdgeComparisonList
 
 @[expose] public section
@@ -26,22 +27,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
 attribute [local instance] interiorCharted interiorManifold
-
-
-def edgeCount : ℕ := ⌊edgeChartCountBound⌋₊
-
-
-def slimCount : ℕ := ⌊slimChartCountBound⌋₊
-
-def cutoffOneConst : ℝ :=
-  10 ^ 4 * ((edgeCount : ℝ) + 1) ^ 2 * cgpProfileBound ^ 4
-
-def cutoffTwoConst : ℝ :=
-  10 ^ 4 * ((slimCount : ℝ) + 1) ^ 2 * cgpProfileBound ^ 4
-
-def cutoffKappa : ℝ :=
-  min (1 / (1000 * ((edgeCount : ℝ) + 1) * cgpProfileBound ^ 2))
-    (1 / (1000 * ((slimCount : ℝ) + 1) * cgpProfileBound ^ 2))
 
 theorem cutoffOneConst_nonneg : 0 ≤ cutoffOneConst := by
   unfold cutoffOneConst

@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Stratification
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryDecompositionSourceBufferedFive
+public import DifferentialGeometry.Topology.Surface.Recognition.EmbeddedFacePartition
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreSpec
 
 @[expose] public section
 

@@ -2,8 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Slots
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspSaturation
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.BoundaryBlockModel
 public import DifferentialGeometry.Geometry.Fibration.StagePlaneData
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEnhancedPlaneSpec
 
 @[expose] public section
 
@@ -17,6 +17,13 @@ open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manif
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+def smallBlockFactor : Fin 3 → ℝ :=
+  ![1 / 2, 99 / 100, 99 / 100]
+
+end DifferentialGeometry.Geometry.Collapse
 
 namespace DifferentialGeometry.Geometry.Collapse.BoundaryStage
 

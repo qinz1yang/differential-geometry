@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.WithBounds
+public import DifferentialGeometry.Geometry.Fibration.EdgeComparisonList
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedModelTable
 public import DifferentialGeometry.Geometry.Fibration.StageTargets
 public import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentMapBounds
@@ -17,6 +18,29 @@ open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manif
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.Analysis
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+def edgeCount : ℕ := ⌊edgeChartCountBound⌋₊
+
+def slimCount : ℕ := ⌊slimChartCountBound⌋₊
+
+def cutoffOneConst : ℝ :=
+  10 ^ 4 * ((edgeCount : ℝ) + 1) ^ 2 * cgpProfileBound ^ 4
+
+def cutoffTwoConst : ℝ :=
+  10 ^ 4 * ((slimCount : ℝ) + 1) ^ 2 * cgpProfileBound ^ 4
+
+def cutoffKappa : ℝ :=
+  min (1 / (1000 * ((edgeCount : ℝ) + 1) * cgpProfileBound ^ 2))
+    (1 / (1000 * ((slimCount : ℝ) + 1) * cgpProfileBound ^ 2))
+
+def circleCount : ℕ := ⌊slimChartCountBound⌋₊
+
+def cutoffZeroConst : ℝ :=
+  10 ^ 4 * ((circleCount : ℝ) + 1) ^ 2 * cgpProfileBound ^ 4
+
+end DifferentialGeometry.Geometry.Collapse
 
 namespace DifferentialGeometry.Geometry.Collapse.BoundaryStage
 

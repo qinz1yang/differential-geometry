@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutoffO
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutoffZero
 public import DifferentialGeometry.Geometry.Fibration.StageChainRoughData
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransferStages
+public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.WithBounds
 
 @[expose] public section
 
@@ -22,24 +23,6 @@ def boundaryChainCutoffConst : ℝ :=
 
 theorem boundaryChainCutoffConst_nonneg : 0 ≤ boundaryChainCutoffConst :=
   le_max_of_le_left cutoffZeroConst_nonneg
-
-structure BoundaryChainChoiceValidity (Ξ Γ Sg eg c cw : Fin 3 → ℝ) (cadj : ℝ) : Prop where
-  quality : ∀ j, 0 < Γ j ∧ Γ j < 1 ∧ Sg j < Γ j / 250 ∧ 0 < eg j ∧ eg j < 1 / 100 ∧
-    eg j < Γ j * Sg j / 100
-  graph : Sg 0 < Γ 0 ^ 3 / (125 * (tcpGraphConst + 2 * bmConst)) ∧
-    Sg 1 < Γ 1 ^ 3 / (125 * (egpGraphConst + 2 * bmConst)) ∧
-    Sg 2 < Γ 2 ^ 3 / (125 * (sgpGraphBound + 2 * bmConst))
-  os : ∀ j, Ξ j < 1 / (1000 * (gafGraphOmega + 1)) ∧ eg j < Sg j / 1000 ∧
-    2 * eg j < 1 / (48 * gafGraphOmega)
-  one_sheet : ∀ j (Rr rx : ℝ), 0 < Rr → 9 / 20 * Sg j * Rr ≤ rx →
-    (2 * eg j + 25 / 12 * (1 + gafGraphOmega) * Ξ j * Sg j) * Rr < Sg j * Rr / 100 ∧
-      Sg j * Rr / 100 < rx / 4 ∧ Ξ j < 1 / (2 * gafGraphOmega)
-  rank_margin : ∀ j (ν : ℝ), ν ≤ eg j → ν + eg j ≤ 1 / (48 * gafGraphOmega)
-  sigma_le : ∀ j, Sg j < Ξ j / 10000
-  cw_nonneg : ∀ j, 0 ≤ cw j
-  c_lt_adj : c 2 < cadj
-  c_two_lt : c 2 < 1 / 1000
-  c_two_lt_one_hundred_thousandth : c 2 < 1 / 100000
 
 def boundaryChoiceGraphConst : Fin 3 → ℝ :=
   ![2 * (tcpGraphConst + 2 * bmConst) + 3, 2 * (egpGraphConst + 2 * bmConst) + 3,
