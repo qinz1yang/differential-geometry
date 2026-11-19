@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Heat.Smoothing.Regularity.SmoothRepr
 public import DifferentialGeometry.Analysis.Heat.Smoothing.Spectral.IteratedDomain
 public import DifferentialGeometry.Analysis.Spectral.Scalar.EigenIdx
 public import DifferentialGeometry.Analysis.Spectral.Scalar.PoissonSolvability
-public import DifferentialGeometry.Analysis.Spectral.Scalar.SpectralGap
+public import DifferentialGeometry.Analysis.Spectral.Scalar.Enumeration
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Nat.Defs
