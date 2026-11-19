@@ -75,6 +75,68 @@ structure IsMinimizingBranch (g : SmoothRiemannianMetric I M) (F : M → Real) (
   mfderiv_branch : mfderiv I (modelWithCornersSelf Real Real) branch y =
     LinearMap.toContinuousLinearMap (Geometry.Operator.metricFlatMap g y velocity)
 
+namespace IsMinimizingBranch
+
+variable {g : SmoothRiemannianMetric I M} {F : M → Real} {y : M}
+
+omit [I.Boundaryless] in
+@[simp] theorem branch_mk {branch : M → Real}
+    {differentiableAt : MDifferentiableAt I (modelWithCornersSelf Real Real) branch y}
+    {upper : F ≤ᶠ[nhds y] branch} {touch : branch y = F y}
+    {velocity : TangentSpace I y}
+    {mfderiv_branch : mfderiv I (modelWithCornersSelf Real Real) branch y =
+      LinearMap.toContinuousLinearMap (Geometry.Operator.metricFlatMap g y velocity)} :
+    (mk branch differentiableAt upper touch velocity mfderiv_branch).branch = branch := rfl
+
+omit [I.Boundaryless] in
+@[simp] theorem differentiableAt_mk {branch : M → Real}
+    {differentiableAt : MDifferentiableAt I (modelWithCornersSelf Real Real) branch y}
+    {upper : F ≤ᶠ[nhds y] branch} {touch : branch y = F y}
+    {velocity : TangentSpace I y}
+    {mfderiv_branch : mfderiv I (modelWithCornersSelf Real Real) branch y =
+      LinearMap.toContinuousLinearMap (Geometry.Operator.metricFlatMap g y velocity)} :
+    (mk branch differentiableAt upper touch velocity mfderiv_branch).differentiableAt =
+      differentiableAt := rfl
+
+omit [I.Boundaryless] in
+@[simp] theorem upper_mk {branch : M → Real}
+    {differentiableAt : MDifferentiableAt I (modelWithCornersSelf Real Real) branch y}
+    {upper : F ≤ᶠ[nhds y] branch} {touch : branch y = F y}
+    {velocity : TangentSpace I y}
+    {mfderiv_branch : mfderiv I (modelWithCornersSelf Real Real) branch y =
+      LinearMap.toContinuousLinearMap (Geometry.Operator.metricFlatMap g y velocity)} :
+    (mk branch differentiableAt upper touch velocity mfderiv_branch).upper = upper := rfl
+
+omit [I.Boundaryless] in
+@[simp] theorem touch_mk {branch : M → Real}
+    {differentiableAt : MDifferentiableAt I (modelWithCornersSelf Real Real) branch y}
+    {upper : F ≤ᶠ[nhds y] branch} {touch : branch y = F y}
+    {velocity : TangentSpace I y}
+    {mfderiv_branch : mfderiv I (modelWithCornersSelf Real Real) branch y =
+      LinearMap.toContinuousLinearMap (Geometry.Operator.metricFlatMap g y velocity)} :
+    (mk branch differentiableAt upper touch velocity mfderiv_branch).touch = touch := rfl
+
+omit [I.Boundaryless] in
+@[simp] theorem velocity_mk {branch : M → Real}
+    {differentiableAt : MDifferentiableAt I (modelWithCornersSelf Real Real) branch y}
+    {upper : F ≤ᶠ[nhds y] branch} {touch : branch y = F y}
+    {velocity : TangentSpace I y}
+    {mfderiv_branch : mfderiv I (modelWithCornersSelf Real Real) branch y =
+      LinearMap.toContinuousLinearMap (Geometry.Operator.metricFlatMap g y velocity)} :
+    (mk branch differentiableAt upper touch velocity mfderiv_branch).velocity = velocity := rfl
+
+omit [I.Boundaryless] in
+@[simp] theorem mfderiv_branch_mk {branch : M → Real}
+    {differentiableAt : MDifferentiableAt I (modelWithCornersSelf Real Real) branch y}
+    {upper : F ≤ᶠ[nhds y] branch} {touch : branch y = F y}
+    {velocity : TangentSpace I y}
+    {mfderiv_branch : mfderiv I (modelWithCornersSelf Real Real) branch y =
+      LinearMap.toContinuousLinearMap (Geometry.Operator.metricFlatMap g y velocity)} :
+    (mk branch differentiableAt upper touch velocity mfderiv_branch).mfderiv_branch =
+      mfderiv_branch := rfl
+
+end IsMinimizingBranch
+
 def IsMinimizingBranch.endpointVelocity {g : SmoothRiemannianMetric I M}
     {F : M → Real} {y : M} (h : IsMinimizingBranch g F y) : TangentSpace I y :=
   h.velocity
