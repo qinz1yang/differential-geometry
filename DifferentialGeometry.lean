@@ -28621,7 +28621,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.TetraSkeleton
 public import DifferentialGeometry.Topology.PiecewiseLinear.TetrahedronDeletion
 public import DifferentialGeometry.Topology.PiecewiseLinear.TetrahedronPush
 public import DifferentialGeometry.Topology.PiecewiseLinear.TetrahedronStarComplement
-public import DifferentialGeometry.Topology.PiecewiseLinear.ThreeCellExtension
 public import DifferentialGeometry.Topology.PiecewiseLinear.ThreeCrossingModel
 public import DifferentialGeometry.Topology.PiecewiseLinear.ThreeDimensionalChartGluing
 public import DifferentialGeometry.Topology.PiecewiseLinear.ThreeSurfaces
