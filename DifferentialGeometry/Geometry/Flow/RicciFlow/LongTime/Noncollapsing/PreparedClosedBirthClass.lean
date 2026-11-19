@@ -143,7 +143,7 @@ private theorem exists_prepared_closed_birth_class_before_quality_with_native_ce
   refine ⟨p₀, δb, ρb, εClass, κClass, κ, qcan, qs, Qbirth, max Qbirth Qzero,
     hReserveRadius, hReserveAccuracy, hReserveOrder, hReserveScale,
     ⟨strongC1.{u} ε C1, strongC2.{u} ε C2 Cgrad, qh,
-      one_le_strongC1 hstr.1 ε, one_le_strongC2 hstr.2.1 ε Cgrad, le_rfl, le_rfl,
+      one_le_strongC1 hstr.1 ε, hstr.2.1.trans (C2_le_strongC2 ε C2 Cgrad), le_rfl, le_rfl,
       hqh, ?_⟩,
     hfixed, hrc, hδb, hρb, hεClass, hεClass11, hκClass, hκ,
     hqcan, hqs, hqsC, hQbirth, rfl, hQzero.trans_le (le_max_right _ _),

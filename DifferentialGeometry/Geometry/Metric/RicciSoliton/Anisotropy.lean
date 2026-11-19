@@ -120,7 +120,7 @@ private theorem two_mul_inner_nablaRic_product_dscalar_eq_gradient_inner
     totalNabla0S_realizes (I := I) 2 cov Ric _
   have hdu : DuFieldRealizes (I := I) S duS :=
     duSec_realizes (I := I) S S.contMDiff
-  have hnorm := du_norm0S (I := I) cov g hmc Ric nablaRic hRic duS hdu W
+  have hnorm := du_normSq_apply (I := I) cov g hmc Ric nablaRic hRic duS hdu W
   calc
     2 * inner0S (I := I) g x 3 (nablaRic x)
           (Tensor0SSpace.product

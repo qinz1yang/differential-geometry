@@ -130,17 +130,11 @@ def strongC1 (ε C1 : ℝ) : ℝ :=
 def strongC2 (ε C2 : ℝ) (Cgrad : ℝ≥0) : ℝ :=
   max C2 (max (max (strongCore.{u} ε) (strongWindow.{u} ε)) (Cgrad : ℝ))
 
-theorem C1_le_strongC1 (ε C1 : ℝ) : C1 ≤ strongC1.{u} ε C1 := le_max_left _ _
-
 theorem one_le_strongC1 {C1 : ℝ} (h : 1 ≤ C1) (ε : ℝ) : 1 ≤ strongC1.{u} ε C1 :=
-  h.trans (C1_le_strongC1 ε C1)
+  h.trans (le_max_left _ _)
 
 theorem C2_le_strongC2 (ε C2 : ℝ) (Cgrad : ℝ≥0) : C2 ≤ strongC2.{u} ε C2 Cgrad :=
   le_max_left _ _
-
-theorem one_le_strongC2 {C2 : ℝ} (h : 1 ≤ C2) (ε : ℝ) (Cgrad : ℝ≥0) :
-    1 ≤ strongC2.{u} ε C2 Cgrad :=
-  h.trans (C2_le_strongC2 ε C2 Cgrad)
 
 theorem strongCore_eq {ε : ℝ} (hε : 0 < ε) (hεs : ε ≤ εStrong.{u}) :
     strongCore.{u} ε = (native_strongFull_uniform_of_classFull_radial.{u}

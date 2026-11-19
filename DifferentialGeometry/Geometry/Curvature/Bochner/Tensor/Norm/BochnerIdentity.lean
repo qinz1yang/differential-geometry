@@ -375,7 +375,7 @@ theorem freeze0S_deriv {s : ℕ}
         rw [hAderiv, hBderiv, hBdef, hadd]
 
 omit [CompleteSpace E] [SigmaCompactSpace M] in
-theorem du_norm0S {s : ℕ}
+theorem du_normSq_apply {s : ℕ}
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (g : DifferentialGeometry.SmoothRiemannianMetric I M)
     (hmc : IsMetricCompatible (I := I) cov g)
@@ -458,7 +458,7 @@ theorem normSq0S_du_le {s : ℕ}
           apply Finset.sum_congr rfl
           intro i _
           rw [component0S_apply,
-            du_norm0S (I := I) cov g hmc T nablaT hA du hdu (basis i)]
+            du_normSq_apply (I := I) cov g hmc T nablaT hA du hdu (basis i)]
     _ <= ∑ i,
           4 *
             (normSq0S (I := I) g x s
@@ -534,7 +534,7 @@ theorem hess_norm0S {s : ℕ}
           2 * inner0S (I := I) g y s
             (partialEval0SField (I := I) nablaT (Xb j) y) (T y) := by
     funext y
-    rw [du_norm0S (I := I) cov g hmc T nablaT hA du hdu (Xb j y)]
+    rw [du_normSq_apply (I := I) cov g hmc T nablaT hA du hdu (Xb j y)]
     rw [partialEval0SField_apply]
   have hnablaDu :
       nablaDuAt (I := I) cov (Xb i) du x (fun _ : Fin 1 => basis j) =
@@ -546,7 +546,7 @@ theorem hess_norm0S {s : ℕ}
     simpa [nablaDuAt, hfields j] using h
   have hder := freeze0S_deriv (I := I) cov g hmc T nablaT nabla2T hA h2
     (Xb i) (Xb j) x
-  have hcorr := du_norm0S (I := I) cov g hmc T nablaT hA du hdu
+  have hcorr := du_normSq_apply (I := I) cov g hmc T nablaT hA du hdu
     ((cov (fun y : M => Xb j y) x) (Xb i x))
   have hraw :
       normSecond x (vec2 (I := I) (basis i) (basis j)) =

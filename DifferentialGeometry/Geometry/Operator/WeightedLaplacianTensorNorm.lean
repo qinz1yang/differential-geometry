@@ -31,7 +31,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable [SigmaCompactSpace M] [T2Space M] [I.Boundaryless]
 
 omit [SigmaCompactSpace M] in
-theorem weightedLaplacian_normSq0S
+theorem weightedLaplacian_normSq
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; Real⟯) {s : Nat}
     (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s) (x : M) :
@@ -105,7 +105,7 @@ theorem weightedLaplacian_normSq0S
         2 * inner0S (I := I) g x s
           (tensor0SCurry (I := I) (s := s) x (nablaA x)
             (gradFun (I := I) g f x)) (A x) := by
-    have hdu := du_norm0S (I := I) cov g hmc A nablaA hA du
+    have hdu := du_normSq_apply (I := I) cov g hmc A nablaA hA du
       (duSec_realizes (I := I) (u : M → Real) u.contMDiff)
       (gradFun (I := I) g f x)
     calc
@@ -149,7 +149,7 @@ theorem laplacian_normSq0S_eq (g : SmoothRiemannianMetric I M) {s : ℕ}
       (⟨fun y => normSq0S g y s (A y), normSq0S_smooth g A⟩ : C^∞⟮I, M; Real⟯) x =
       2 * inner0S g x s (weightedRoughLaplacian0S g 0 A x) (A x) +
         2 * normSq0S g x (s + 1) (CheegerGromovCompactness.iterCov g s A 1 x) :=
-    weightedLaplacian_normSq0S g (0 : C^∞⟮I, M; Real⟯) A x
+    weightedLaplacian_normSq g (0 : C^∞⟮I, M; Real⟯) A x
   have hgrad0 : gradFun g ((0 : C^∞⟮I, M; Real⟯) : M → Real) x = 0 := by
     apply SmoothRiemannianMetric.eq_of_inner_eq g
     intro u

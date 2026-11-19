@@ -1321,7 +1321,7 @@ theorem gradientRicciSoliton_weightedLaplacian_ricci_norm_sq
   let Ric := metricRicci (I := I) (M := M) g
   let nablaRic := totalNabla0S (I := I) 2 cov Ric
     (totalNabla0S_regularity (I := I) 2 cov hcov Ric)
-  have hnorm := Operator.weightedLaplacian_normSq0S
+  have hnorm := Operator.weightedLaplacian_normSq
     (I := I) (M := M) g f Ric x
   have hric := gradientRicciSoliton_weightedRoughLaplacian_ricci
     (I := I) (M := M) h x

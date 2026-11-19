@@ -133,7 +133,7 @@ theorem exists_prepared_spatial_base_with_small_test_margin
     spatialRadiusCoefficient_ge_one := le_rfl
     spatialScalarComparison_ge_one := le_rfl
     spatialRadiusCoefficient_le := one_le_strongC1 C.C1_ge_one _
-    spatialScalarComparison_le := one_le_strongC2 C.C2_ge_one _ _
+    spatialScalarComparison_le := C.C2_ge_one.trans (C2_le_strongC2 _ _ _)
     strong_threshold_le := by
       rw [hqStrong]
       exact (le_max_right _ _).trans hthreshold
