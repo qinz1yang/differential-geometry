@@ -1,12 +1,9 @@
 module
 
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedConeFromTerminalCone
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedTerminalPointedCompactness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedShortTimeScalarBound
 
 @[expose] public section
-
-set_option autoImplicit false
 
 noncomputable section
 
