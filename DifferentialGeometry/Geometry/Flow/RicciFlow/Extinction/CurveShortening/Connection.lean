@@ -311,7 +311,7 @@ private theorem nablaRicci_last_two_symm
     metricNablaRic_last_two_symm (G.metric t) p A V Z
 
 omit [SigmaCompactSpace M] in
-theorem rfs_csf_connection [_sigmaCompactM : SigmaCompactSpace M]
+theorem rfs_csf_connection
     {D : RealTimeInterval} {a b : ℝ}
     (B : RicciBackground (I := I) (M := M) D a b) (t : ℝ) (ht : t ∈ Icc a b)
     (p : M) (A V Z : TangentSpace I p) :
@@ -333,6 +333,7 @@ theorem rfs_csf_connection [_sigmaCompactM : SigmaCompactSpace M]
   rw [hpair, nablaRicci_last_two_symm B.family t p Z V A]
   ring
 
+omit [SigmaCompactSpace M] in
 theorem connectionVariation_tensor {D : RealTimeInterval} {a b : ℝ}
     (B : RicciBackground (I := I) (M := M) D a b) (t : ℝ) (ht : t ∈ Icc a b)
     (p : M) :
@@ -2111,6 +2112,7 @@ theorem connectionVariation_congr_set
   unfold connectionVariation
   rw [hderiv]
 
+omit [SigmaCompactSpace M] in
 theorem rfs_csf_connection_of_subset
     (B : RicciBackground (I := I) (M := M) D a b)
     (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)

@@ -36,7 +36,7 @@ def intervalTranslationHomeomorph (a b : ℝ) :
 
 noncomputable def regularBandHomeomorph
     [I.Boundaryless] [IsManifold I (⊤ : WithTop ℕ∞) M] [T2Space M]
-    (f : M → ℝ) (a b : ℝ) (_hab : a < b)
+    (f : M → ℝ) (a b : ℝ)
     (hf : ContMDiff I (modelWithCornersSelf ℝ ℝ)
       (↑(⊤ : ℕ∞) : WithTop ℕ∞) f)
     (v : (x : M) → TangentSpace I x)
@@ -66,7 +66,7 @@ noncomputable def regularBandHomeomorph
 
 theorem regularBandHomeomorph_apply
     [I.Boundaryless] [IsManifold I (⊤ : WithTop ℕ∞) M] [T2Space M]
-    (f : M → ℝ) (a b : ℝ) (hab : a < b)
+    (f : M → ℝ) (a b : ℝ)
     (hf : ContMDiff I (modelWithCornersSelf ℝ ℝ)
       (↑(⊤ : ℕ∞) : WithTop ℕ∞) f)
     (v : (x : M) → TangentSpace I x)
@@ -82,7 +82,7 @@ theorem regularBandHomeomorph_apply
       (NormedSpace.fromTangentSpace (f x))
           ((mfderiv I (modelWithCornersSelf ℝ ℝ) f x) (v x)) ≤ 0)
     (p : LevelSetSpace f a × Set.Icc a b) :
-    (regularBandHomeomorph f a b hab hf v hv hsupp hdfOn hrate p).1 =
+    (regularBandHomeomorph f a b hf v hv hsupp hdfOn hrate p).1 =
       curveAt v (exists_globalIntegralCurve_of_compactSupport v hv hsupp) p.1.1 (a - p.2.1) := by
   simp only [regularBandHomeomorph, intervalTranslationHomeomorph,
     DifferentialGeometry.Topology.Morse.levelSetCollarHomeomorph]
@@ -93,7 +93,7 @@ theorem regularBandHomeomorph_apply
 
 theorem regularBandHomeomorph_height
     [I.Boundaryless] [IsManifold I (⊤ : WithTop ℕ∞) M] [T2Space M]
-    (f : M → ℝ) (a b : ℝ) (hab : a < b)
+    (f : M → ℝ) (a b : ℝ)
     (hf : ContMDiff I (modelWithCornersSelf ℝ ℝ)
       (↑(⊤ : ℕ∞) : WithTop ℕ∞) f)
     (v : (x : M) → TangentSpace I x)
@@ -109,7 +109,7 @@ theorem regularBandHomeomorph_height
       (NormedSpace.fromTangentSpace (f x))
           ((mfderiv I (modelWithCornersSelf ℝ ℝ) f x) (v x)) ≤ 0)
     (p : LevelSetSpace f a × Set.Icc a b) :
-    f (regularBandHomeomorph f a b hab hf v hv hsupp hdfOn hrate p).1 = p.2.1 := by
+    f (regularBandHomeomorph f a b hf v hv hsupp hdfOn hrate p).1 = p.2.1 := by
   rw [regularBandHomeomorph_apply]
   have ht : p.2.1 - a ∈ Set.Icc (0 : ℝ) (b - a) := by
     exact ⟨sub_nonneg.mpr p.2.2.1, sub_le_sub_right p.2.2.2 a⟩
@@ -140,7 +140,7 @@ theorem regularBandHomeomorph_lower_endpoint
       (NormedSpace.fromTangentSpace (f x))
           ((mfderiv I (modelWithCornersSelf ℝ ℝ) f x) (v x)) ≤ 0)
     (x : LevelSetSpace f a) :
-    (regularBandHomeomorph f a b hab hf v hv hsupp hdfOn hrate
+    (regularBandHomeomorph f a b hf v hv hsupp hdfOn hrate
       (x, ⟨a, le_rfl, hab.le⟩)).1 = x.1 := by
   rw [regularBandHomeomorph_apply]
   simp [curveAt_zero]
@@ -163,14 +163,14 @@ theorem regularBandHomeomorph_upper_endpoint
       (NormedSpace.fromTangentSpace (f x))
           ((mfderiv I (modelWithCornersSelf ℝ ℝ) f x) (v x)) ≤ 0)
     (x : LevelSetSpace f a) :
-    f (regularBandHomeomorph f a b hab hf v hv hsupp hdfOn hrate
+    f (regularBandHomeomorph f a b hf v hv hsupp hdfOn hrate
       (x, ⟨b, hab.le, le_rfl⟩)).1 = b := by
-  exact regularBandHomeomorph_height f a b hab hf v hv hsupp hdfOn hrate
+  exact regularBandHomeomorph_height f a b hf v hv hsupp hdfOn hrate
     (x, ⟨b, hab.le, le_rfl⟩)
 
 theorem regularBandHomeomorph_symm_formula
     [I.Boundaryless] [IsManifold I (⊤ : WithTop ℕ∞) M] [T2Space M]
-    (f : M → ℝ) (a b : ℝ) (hab : a < b)
+    (f : M → ℝ) (a b : ℝ)
     (hf : ContMDiff I (modelWithCornersSelf ℝ ℝ)
       (↑(⊤ : ℕ∞) : WithTop ℕ∞) f)
     (v : (x : M) → TangentSpace I x)
@@ -186,17 +186,17 @@ theorem regularBandHomeomorph_symm_formula
       (NormedSpace.fromTangentSpace (f x))
           ((mfderiv I (modelWithCornersSelf ℝ ℝ) f x) (v x)) ≤ 0)
     (y : f ⁻¹' Set.Icc a b) :
-  let q := (regularBandHomeomorph f a b hab hf v hv hsupp hdfOn hrate).symm y;
+  let q := (regularBandHomeomorph f a b hf v hv hsupp hdfOn hrate).symm y;
     q.1.1 = curveAt v (exists_globalIntegralCurve_of_compactSupport v hv hsupp)
         y.1 (f y.1 - a) ∧ q.2.1 = f y.1 := by
-  let Hband := regularBandHomeomorph f a b hab hf v hv hsupp hdfOn hrate
+  let Hband := regularBandHomeomorph f a b hf v hv hsupp hdfOn hrate
   let q := Hband.symm y
   have hHq : Hband q = y := Hband.apply_symm_apply y
-  have hqheight := regularBandHomeomorph_height f a b hab hf v hv hsupp hdfOn hrate q
+  have hqheight := regularBandHomeomorph_height f a b hf v hv hsupp hdfOn hrate q
   have htime : q.2.1 = f y.1 := by
     rw [hHq] at hqheight
     exact hqheight.symm
-  have hforward := regularBandHomeomorph_apply f a b hab hf v hv hsupp hdfOn hrate q
+  have hforward := regularBandHomeomorph_apply f a b hf v hv hsupp hdfOn hrate q
   have hyflow : curveAt v (exists_globalIntegralCurve_of_compactSupport v hv hsupp)
       q.1.1 (a - q.2.1) = y.1 := by
     rw [← hforward]
@@ -222,7 +222,7 @@ theorem regularBandHomeomorph_symm_formula
 theorem nonempty_regularBandHomeomorph
     [I.Boundaryless] [IsManifold I (⊤ : WithTop ℕ∞) M]
     [T2Space M] [SigmaCompactSpace M]
-    (f : M → ℝ) (a b : ℝ) (hab : a < b)
+    (f : M → ℝ) (a b : ℝ)
     (hf : ContMDiff I (modelWithCornersSelf ℝ ℝ)
       (↑(⊤ : ℕ∞) : WithTop ℕ∞) f)
     (hcompact : IsCompact (f ⁻¹' Set.Icc a b))
@@ -230,7 +230,7 @@ theorem nonempty_regularBandHomeomorph
     Nonempty (LevelSetSpace f a × Set.Icc a b ≃ₜ (f ⁻¹' Set.Icc a b)) := by
   rcases exists_unitSpeedVectorField_on_strip I f hf a b hcompact hregular with
     ⟨v, hv, hsupp, hdfOn, hrate⟩
-  exact ⟨regularBandHomeomorph f a b hab hf v hv hsupp hdfOn hrate⟩
+  exact ⟨regularBandHomeomorph f a b hf v hv hsupp hdfOn hrate⟩
 
 def affineIntervalDiffeomorph (a b : ℝ) [h : Fact (a < b)] :
     Diffeomorph (𝓡∂ 1) (𝓡∂ 1) (Set.Icc (0 : ℝ) 1) (Set.Icc a b)

@@ -35,7 +35,7 @@ private theorem metricTensorField_contDiffOn_time
         TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
           (fun x => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)))
       (Icc c b ×ˢ (univ : Set M)))
-    (_hcb : c < b) (x : M) :
+    (x : M) :
     ContDiffOn ℝ ∞ (fun t => metricTensorField (g t) x) (Icc c b) := by
   classical
   let V := (extChartAt I x).target
@@ -78,7 +78,7 @@ private theorem metric_timeJet_eval
       (iteratedDerivWithin q (fun s => metricTensorField (g s) x) (Icc c b) t) v := by
   have hq : (q : WithTop ℕ∞) ≤ ∞ := WithTop.coe_le_coe.mpr le_top
   have hh := (tensor0SEvalCLM (I := I) v).iteratedFDerivWithin_comp_left
-    (metricTensorField_contDiffOn_time hg hcb x t ht)
+    (metricTensorField_contDiffOn_time hg x t ht)
     (uniqueDiffOn_Icc hcb) ht hq
   have he := congrArg (fun A : ContinuousMultilinearMap ℝ (fun _ : Fin q => ℝ) ℝ =>
     A (fun _ => 1)) hh
@@ -189,7 +189,7 @@ theorem exists_time_derivative_fields
   intro q t ht x
   refine ⟨hB q t ht x, ?_⟩
   have hq : (q : WithTop ℕ∞) < ∞ := WithTop.coe_lt_coe.mpr (WithTop.coe_lt_top q)
-  have hf := metricTensorField_contDiffOn_time hg hcb x
+  have hf := metricTensorField_contDiffOn_time hg x
   have hd := (hf.differentiableOn_iteratedDerivWithin hq
     (uniqueDiffOn_Icc hcb) t ht).hasDerivWithinAt
   rw [← iteratedDerivWithin_succ] at hd

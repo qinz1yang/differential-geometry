@@ -318,14 +318,13 @@ theorem gradientFun_eq_zero_at_spatial_min_of_isInteriorPoint
   exact gradientFun_eq_zero_of_mfderiv_eq_zero (I := I) g f
     (mfderiv_eq_zero_at_spatial_min_of_isInteriorPoint (I := I) hmin hx hf)
 
+omit [FiniteDimensional ℝ E] in
 private theorem fderiv_fderiv_self_nonneg_of_isLocalMin
-    (g : SmoothRiemannianMetric I M)
     {f : M -> Real} {x : M}
     (hmin : IsLocalMin f x)
     (hx : I.IsInteriorPoint x)
     (hf : MDifferentiableAt I 𝓘(Real, Real) f x)
     (hf_near : ∀ᶠ y in nhds x, MDifferentiableAt I 𝓘(Real, Real) f y)
-    (_hgrad : MDiffAt (T% fun y : M => gradientFun (I := I) g f y) x)
     (v : TangentSpace I x) :
     0 <=
       mvfderiv (I := I)
@@ -508,7 +507,7 @@ theorem cov_gradientFun_inner_self_nonneg_at_spatial_min_of_isInteriorPoint
     exact hmetricScalar
   rw [← hmetric']
   exact fderiv_fderiv_self_nonneg_of_isLocalMin
-    (I := I) g hmin hx hf hf_near hgrad v
+    (I := I) hmin hx hf hf_near v
 
 theorem laplacian_nonneg_of_isLocalMin
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))

@@ -66,7 +66,7 @@ private theorem radial_eq_of_end
     rw [h0]
     simpa only [γ] using hL
   have h := DifferentialGeometry.Topology.edist_eq_of_le_edist_of_endpoint
-    (γ := γ) (L := L) (hr.trans hrL) hγ hend 0 r le_rfl hr hrL
+    (γ := γ) (L := L) hγ hend 0 r le_rfl hr hrL
   rw [IsRiemannianManifold.out (I := I) (γ 0) (γ r)] at h
   rw [h0] at h
   simpa only [γ, sub_zero] using h
@@ -107,7 +107,7 @@ private theorem pair_eq_of_radial
     rw [h0]
     simpa only [γ] using hradial (hs.trans hst)
   have h := DifferentialGeometry.Topology.edist_eq_of_le_edist_of_endpoint
-    (γ := γ) (L := t) (hs.trans hst) hγ hend s t hs hst le_rfl
+    (γ := γ) (L := t) hγ hend s t hs hst le_rfl
   rw [IsRiemannianManifold.out (I := I) (γ s) (γ t)] at h
   simpa only [γ] using h
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup

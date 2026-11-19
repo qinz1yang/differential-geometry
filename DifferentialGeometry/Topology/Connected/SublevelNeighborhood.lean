@@ -15,7 +15,7 @@ theorem exists_isOpen_isConnected_isCompact_closure_sublevel_subset
     {X : Type*} [TopologicalSpace X] [T2Space X] [LocallyCompactSpace X]
     [LocallyPathConnectedSpace X]
     {C : Set X} (hCopen : IsOpen C) (hCclosed : IsClosed C) (hCconn : IsConnected C)
-    {f : X → ℝ} (_hf : Continuous f) {A : ℝ}
+    {f : X → ℝ} {A : ℝ}
     (hK : IsCompact {x : X | x ∈ C ∧ f x ≤ A})
     (hne : ({x : X | x ∈ C ∧ f x ≤ A}).Nonempty) :
     ∃ U : Set X, IsOpen U ∧ IsConnected U ∧ IsCompact (closure U) ∧

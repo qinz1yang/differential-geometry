@@ -230,7 +230,7 @@ private theorem unitRest_compact
         (TangentSpace I : M → Type _) → M))
     [e.IsLinear Real]
     {K : Set M} (hK : IsCompact K) (hKe : K ⊆ e.baseSet)
-    {R : Real} (_hR : 0 ≤ R)
+    {R : Real}
     (hbound : ∀ y ∈ K, ∀ v : TangentSpace I y,
       g.inner y v v = 1 →
         ‖e.continuousLinearMapAt Real y v‖ ≤ R) :
@@ -347,13 +347,13 @@ theorem isCompact_unitTangentBundle_of_isCompact
     fun i => {p | p.proj ∈ Kloc i ∧ g.inner p.proj p.2 p.2 = 1}
   have hlocal_compact : ∀ i ∈ t, IsCompact (localPiece i) := by
     intro i hi
-    obtain ⟨R, hR, hbound⟩ :=
+    obtain ⟨R, _, hbound⟩ :=
       coordMetric_bound (I := I) (M := M) g i
         (hKcompact i) (by simpa [U] using hKsub i)
     simpa [localPiece] using
       unitRest_compact (I := I) (M := M) g
         (trivializationAt E (TangentSpace I) i)
-        (hKcompact i) (by simpa [U] using hKsub i) hR hbound
+        (hKcompact i) (by simpa [U] using hKsub i) hbound
   have hunion :
       {p : TangentBundle I M | p.proj ∈ K ∧ g.inner p.proj p.2 p.2 = 1} =
         ⋃ i ∈ t, localPiece i := by

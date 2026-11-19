@@ -577,7 +577,7 @@ private lemma deriv_chartChristoffelContraction_along (g : SmoothRiemannianMetri
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E]
   [T2Space M] [T2Space (TangentBundle I M)] in
-private lemma chartE_contDiffOn2 (_g : SmoothRiemannianMetric I M) (p : M)
+private lemma chartE_contDiffOn2 (p : M)
     (σ : Π y : M, TangentSpace I y)
     (hσ : ContMDiffAt I I.tangent (∞ : WithTop ℕ∞) (T% σ) p) :
     ∃ U : Set E, U ∈ 𝓝 (extChartAt I p p) ∧
@@ -813,7 +813,7 @@ private lemma chartDirSecondDerivAlongRadial_zero
     have hdx : HasDerivAt xcrv (deriv xcrv 0) 0 :=
       (hxcdAt.differentiableAt (by norm_num : (2 : WithTop ℕ∞) ≠ 0)).hasDerivAt
     simpa [hd] using hdx
-  obtain ⟨U, hU, hfcd⟩ := chartE_contDiffOn2 (I := I) g p σ hσ
+  obtain ⟨U, hU, hfcd⟩ := chartE_contDiffOn2 (I := I) p σ hσ
   obtain ⟨V, hVU, hV_open, hx₀V⟩ := _root_.mem_nhds_iff.mp hU
   have hfcdV : ContDiffOn ℝ 2 f V := hfcd.mono hVU
   have hfdV : ContDiffOn ℝ 1 (fderiv ℝ f) V :=

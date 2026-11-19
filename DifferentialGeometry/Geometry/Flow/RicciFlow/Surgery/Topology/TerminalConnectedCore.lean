@@ -42,7 +42,7 @@ theorem TerminalLimitMetric.exists_connected_compact_neighborhood_scalar_subleve
     ⟨x, mem_connectedComponent, hx⟩
   obtain ⟨U, hUopen, hUconn, hUcompact, hUclosure, hUlow, hUbarrier⟩ :=
     DifferentialGeometry.Topology.exists_isOpen_isConnected_isCompact_closure_sublevel_subset
-      hCopen hCclosed hCconn (metricScalar_smooth L.metric).continuous hK hne
+      hCopen hCclosed hCconn hK hne
   have hlow : {z : G.terminalRegularOpen |
       ConnectedComponents.mk z = ConnectedComponents.mk x ∧
         metricScalarAt L.metric z ≤ A} ⊆ U := by

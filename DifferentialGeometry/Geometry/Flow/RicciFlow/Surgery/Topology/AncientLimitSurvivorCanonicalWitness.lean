@@ -41,7 +41,7 @@ private theorem localPullMetric_inner_of_eq_partialDiffeomorph
     [T2Space A] [TopologicalSpace B] [ChartedSpace ThreeSpace B] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ B]
     (U : Opens A) (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel B)
     (e : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel A B ∞) (φ : U → B)
-    (hφ : IsLocalDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ φ) (_hsrc : (U : Set A) ⊆ e.source)
+    (hφ : IsLocalDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ φ)
     (heq : ∀ x : U, e x = φ x) :
     ∀ (x : U) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel x),
       (localPullMetric g φ hφ).inner x v w =
@@ -197,7 +197,7 @@ theorem eventually_exists_canonicalWitness_survivor_of_ancient_pointed_flow_limi
       (fun s hs => (show s < 0 from hs.2))
   have hpair := fun i s =>
     localPullMetric_inner_of_eq_partialDiffeomorph (V k) (h k (f (m i)) s) (E i)
-      (φ k (m i) (hNk i)) (hφ k (m i) (hNk i)) (hsrcE i) (hEφ i)
+      (φ k (m i) (hNk i)) (hφ k (m i) (hNk i)) (hEφ i)
   have hconvW : ∀ K : Set (V k), IsCompact K → ∀ r : ℕ, ∀ e : ℝ, 0 < e →
       ∃ N' : ℕ, ∀ i ≥ N', ∀ s ∈ Icc (-T) 0,
         metricDerivNormSupOn K r ((Sw i).base.metric s)

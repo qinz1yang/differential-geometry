@@ -134,12 +134,7 @@ theorem canonicalBefore_end_of_continuation_spatial {ε C1 C2 C1s C2s qcan qs τ
       · exact hPt.2.2.2 y v ⟨hv.1, hvt⟩ hR
       · exact hspat y v hv.1 htv (lt_of_lt_of_le hv.2 hltη)
           (lt_of_lt_of_le hv.2 hlts) hR
-  have ha : P a :=
-    ⟨G.canonicalBefore_start ε C1 C2 qcan τmin,
-      G.derivativeBoundBefore_start Ctime qcan,
-      G.gradientBoundBefore_start Cgrad qcan,
-      G.spatiallyCanonicalBefore_start ε C1s C2s qs⟩
-  exact DifferentialGeometry.Topology.continuation_on_Icc (P := P) G.lt.le ha hclosed hlocal
+  exact DifferentialGeometry.Topology.continuation_on_Icc (P := P) G.lt.le hclosed hlocal
 
 end OrientedThreeStage.IncomingSlab
 

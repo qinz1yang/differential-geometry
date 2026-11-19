@@ -20,7 +20,7 @@ namespace DifferentialGeometry
 namespace Topology
 
 theorem edist_eq_of_le_edist_of_endpoint {X : Type*} [PseudoEMetricSpace X]
-    {γ : ℝ → X} {L : ℝ} (_hL : 0 ≤ L)
+    {γ : ℝ → X} {L : ℝ}
     (hγ : ∀ s t, 0 ≤ s → s ≤ t → t ≤ L → edist (γ s) (γ t) ≤ ENNReal.ofReal (t - s))
     (hend : edist (γ 0) (γ L) = ENNReal.ofReal L) :
     ∀ s t, 0 ≤ s → s ≤ t → t ≤ L → edist (γ s) (γ t) = ENNReal.ofReal (t - s) := by

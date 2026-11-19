@@ -29,7 +29,6 @@ variable {E F V W H H' : Type*}
 
 theorem contMDiff_of_covering
     (q : X → M) (p : Y → N)
-    (_hq : IsCoveringMap q) (_hp : IsCoveringMap p)
     (hqs : Surjective q)
     (hqd : IsLocalDiffeomorph 𝓘(ℝ, E) I n q)
     (hpd : ContMDiff 𝓘(ℝ, F) J n p)

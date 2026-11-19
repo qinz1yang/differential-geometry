@@ -265,7 +265,7 @@ def regularBandDiffeomorph :
   let _ := manifoldLevelSetIsManifold I f a hf (fun x hx ↦ hreg x (Or.inl hx))
   let _ := regularBandChartedSpace f a b hab hf hreg
   let _ := regularBandIsManifold f a b hab hf hreg
-  let e := regularBandHomeomorph f a b hab hf v hv hsupp hdfOn hrate
+  let e := regularBandHomeomorph f a b hf v hv hsupp hdfOn hrate
   have hflow := contMDiff_globalFlow_joint_of_compactSupport v hv hsupp
   have hincA := contMDiff_levelSetInclusion I f a hf (fun x hx ↦ hreg x (Or.inl hx))
   have hincB := contMDiff_regularBandInclusion f a b hab hf hreg
@@ -276,7 +276,7 @@ def regularBandDiffeomorph :
     have hamb := hflow.comp (ht.prodMk (hincA.comp contMDiff_fst))
     have he : ContMDiff ((𝓘(ℝ, MorseModel m)).prod (𝓡∂ 1)) I ∞
         (fun p ↦ (e p).1) :=
-      hamb.congr (regularBandHomeomorph_apply f a b hab hf v hv hsupp hdfOn hrate)
+      hamb.congr (regularBandHomeomorph_apply f a b hf v hv hsupp hdfOn hrate)
     exact contMDiff_regularBandCorestrict f a b hab hf hreg _ he (fun p ↦ (e p).2)
   · have hheight : ContMDiff (morseModelWithCornersHalfSpace m) 𝓘(ℝ) ∞
         (fun y : f ⁻¹' Set.Icc a b ↦ f y.1) := hf.comp hincB
@@ -284,7 +284,7 @@ def regularBandDiffeomorph :
     have he : ContMDiff (morseModelWithCornersHalfSpace m) I ∞
         (fun y ↦ (e.symm y).1.1) :=
       hamb.congr (fun y ↦
-        (regularBandHomeomorph_symm_formula f a b hab hf v hv hsupp hdfOn hrate y).1)
+        (regularBandHomeomorph_symm_formula f a b hf v hv hsupp hdfOn hrate y).1)
     have hfirst := contMDiff_levelSet_factor I f a hf (fun x hx ↦ hreg x (Or.inl hx))
       _ he (fun y ↦ (e.symm y).1.2)
     have hsecond : ContMDiff (morseModelWithCornersHalfSpace m) (𝓡∂ 1) ∞
@@ -292,7 +292,7 @@ def regularBandDiffeomorph :
       rw [contMDiff_iff_comp_subtypeVal_Icc]
       exact ⟨continuous_snd.comp e.symm.continuous,
         hheight.congr (fun y ↦
-          (regularBandHomeomorph_symm_formula f a b hab hf v hv hsupp hdfOn hrate y).2)⟩
+          (regularBandHomeomorph_symm_formula f a b hf v hv hsupp hdfOn hrate y).2)⟩
     exact hfirst.prodMk hsecond
 
 theorem regularBandDiffeomorph_toHomeomorph :
@@ -300,16 +300,16 @@ theorem regularBandDiffeomorph_toHomeomorph :
     let _ := manifoldLevelSetChartedSpace I f a hf (fun x hx ↦ hreg x (Or.inl hx))
     let _ := regularBandChartedSpace f a b hab hf hreg
     (regularBandDiffeomorph f a b hab hf hreg v hv hsupp hdfOn hrate).toHomeomorph =
-      regularBandHomeomorph f a b hab hf v hv hsupp hdfOn hrate := rfl
+      regularBandHomeomorph f a b hf v hv hsupp hdfOn hrate := rfl
 
 theorem regularBandDiffeomorph_apply (p : LevelSetSpace f a × Set.Icc a b) :
     (regularBandDiffeomorph f a b hab hf hreg v hv hsupp hdfOn hrate p).1 =
       curveAt v (exists_globalIntegralCurve_of_compactSupport v hv hsupp) p.1.1 (a - p.2.1) :=
-  regularBandHomeomorph_apply f a b hab hf v hv hsupp hdfOn hrate p
+  regularBandHomeomorph_apply f a b hf v hv hsupp hdfOn hrate p
 
 theorem regularBandDiffeomorph_height (p : LevelSetSpace f a × Set.Icc a b) :
     f (regularBandDiffeomorph f a b hab hf hreg v hv hsupp hdfOn hrate p).1 = p.2.1 :=
-  regularBandHomeomorph_height f a b hab hf v hv hsupp hdfOn hrate p
+  regularBandHomeomorph_height f a b hf v hv hsupp hdfOn hrate p
 
 theorem regularBandDiffeomorph_lower_endpoint (x : LevelSetSpace f a) :
     (regularBandDiffeomorph f a b hab hf hreg v hv hsupp hdfOn hrate
@@ -328,7 +328,7 @@ theorem regularBandDiffeomorph_symm_formula (y : f ⁻¹' Set.Icc a b) :
     let q := (regularBandDiffeomorph f a b hab hf hreg v hv hsupp hdfOn hrate).toEquiv.symm y
     q.1.1 = curveAt v (exists_globalIntegralCurve_of_compactSupport v hv hsupp)
         y.1 (f y.1 - a) ∧ q.2.1 = f y.1 :=
-  regularBandHomeomorph_symm_formula f a b hab hf v hv hsupp hdfOn hrate y
+  regularBandHomeomorph_symm_formula f a b hf v hv hsupp hdfOn hrate y
 
 end Flow
 

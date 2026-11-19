@@ -44,7 +44,7 @@ theorem contMDiff_isometryEquiv_of_covering {n : ℕ∞ω}
   obtain ⟨e, he⟩ := Hyperboloid.exists_isometryEquiv_eq_lift q p hq hp hqball hpball a f hcomm
   have hecomm (x : Hyperboloid E) : p (e x) = a (q x) := by rw [he]; exact hcomm x
   exact IsometryEquiv.contMDiff_of_covering (E := E) (F := F) (V := V) (W := W)
-    (I := I) (J := J) q p hq hp hqs hqd hpd a e
+    (I := I) (J := J) q p hqs hqd hpd a e
     (Hyperboloid.contMDiff_isometryEquiv e) hecomm
 
 

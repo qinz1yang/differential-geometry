@@ -89,9 +89,9 @@ private theorem ball_subset_of_eqOn_open
 
 omit [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M] in
 private theorem ball_subset_of_eqOn_open_of_ball_subset
-    (g g' : SmoothRiemannianMetric I M) {U : Set M} (_hU : IsOpen U)
+    (g g' : SmoothRiemannianMetric I M) {U : Set M}
     (heq : ∀ x ∈ U, g.inner x = g'.inner x)
-    (q : M) {R : ℝ} (_hR : 0 < R) (hball : riemannianBallOf g q R ⊆ U) :
+    (q : M) {R : ℝ} (hball : riemannianBallOf g q R ⊆ U) :
     riemannianBallOf g q R ⊆ riemannianBallOf g' q R := by
   intro y hy
   obtain ⟨γ, hγ0, hγ1, hγ, hlen⟩ := exists_lt_of_edistOf_lt (I := I) (g := g) hy
@@ -137,7 +137,7 @@ theorem ball_eq_and_bounds_transfer_of_eqOn_ball
   · have hge : riemannianBallOf g' q R = riemannianBallOf g q R := by
       exact Set.Subset.antisymm
         (ball_subset_of_eqOn_open g g' hU heq q hRpos hball)
-        (ball_subset_of_eqOn_open_of_ball_subset g g' hU heq q hRpos hball)
+        (ball_subset_of_eqOn_open_of_ball_subset g g' heq q hball)
     refine ⟨hge, ?_, ?_⟩
     · have hball_open : IsOpen (riemannianBallOf g q R) :=
         isOpen_lt (continuous_riemannianEDist (I := I) g q) continuous_const

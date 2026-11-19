@@ -10,7 +10,7 @@ open Set
 
 namespace DifferentialGeometry.Topology
 
-theorem continuation_on_Icc {P : ℝ → Prop} {a b : ℝ} (hab : a ≤ b) (_ha : P a)
+theorem continuation_on_Icc {P : ℝ → Prop} {a b : ℝ} (hab : a ≤ b)
     (hclosed : ∀ t ∈ Icc a b, (∀ s ∈ Ico a t, P s) → P t)
     (hlocal : ∀ t ∈ Ico a b, P t →
       ∃ ε > 0, ∀ s ∈ Icc t (min b (t + ε)), P s) : P b := by
