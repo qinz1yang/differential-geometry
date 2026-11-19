@@ -1,6 +1,5 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonDescent
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCurveCrossing
 public import DifferentialGeometry.Analysis.Calculus.Crossing.IntegerLevel
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCurveSquare

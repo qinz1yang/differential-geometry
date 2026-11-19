@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LinearSeams
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonAnnulus
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonIsotopy
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCurveRelativePush
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCurveStraightening
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBlockPresentation

@@ -18,11 +18,11 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-theorem bigonRegion_eq_closure (γ : ℝ → ℝ × ℝ) (t₁ t₂ : ℝ) :
+private theorem bigonRegion_eq_closure (γ : ℝ → ℝ × ℝ) (t₁ t₂ : ℝ) :
     bigonRegion γ t₁ t₂ = closure (bigonInside γ t₁ t₂) :=
   bigonPlaneEquiv.toHomeomorph.preimage_closure _
 
-theorem isClosed_bigonRegion (γ : ℝ → ℝ × ℝ) (t₁ t₂ : ℝ) : IsClosed (bigonRegion γ t₁ t₂) :=
+private theorem isClosed_bigonRegion (γ : ℝ → ℝ × ℝ) (t₁ t₂ : ℝ) : IsClosed (bigonRegion γ t₁ t₂) :=
   isClosed_closure.preimage bigonPlaneEquiv.continuous
 
 namespace IsUpperBigon
@@ -36,7 +36,7 @@ theorem isCompact_region (h : IsUpperBigon γ c t₁ t₂) : IsCompact (bigonReg
     hsep.isBounded_inside.isCompact_closure
   exact bigonPlaneEquiv.toHomeomorph.isCompact_preimage.mpr hk
 
-theorem mem_open_segment (h : IsUpperBigon γ c t₁ t₂) {p : ℝ × ℝ}
+private theorem mem_open_segment (h : IsUpperBigon γ c t₁ t₂) {p : ℝ × ℝ}
     (hp : p ∈ bigonCurveSet γ t₁ t₂) (hpa : p ∉ γ '' Icc t₁ t₂) :
     p.2 = c ∧ min (γ t₁).1 (γ t₂).1 < p.1 ∧ p.1 < max (γ t₁).1 (γ t₂).1 := by
   rcases hp with hp | hp
@@ -59,7 +59,7 @@ theorem mem_open_segment (h : IsUpperBigon γ c t₁ t₂) {p : ℝ × ℝ}
       · exact h1 he
       · exact h2 he
 
-theorem inside_snd (h : IsUpperBigon γ c t₁ t₂) {M : ℝ} (hM : ∀ t ∈ Icc t₁ t₂, (γ t).2 ≤ M)
+private theorem inside_snd (h : IsUpperBigon γ c t₁ t₂) {M : ℝ} (hM : ∀ t ∈ Icc t₁ t₂, (γ t).2 ≤ M)
     {p : ℝ × ℝ} (hp : p ∈ bigonInside γ t₁ t₂) : c < p.2 ∧ p.2 ≤ M := by
   have hpD := bigonInside_subset_region γ t₁ t₂ hp
   refine ⟨lt_of_le_of_ne (h.region_snd_ge p hpD) fun he => ?_, h.region_snd_le hM p hpD⟩

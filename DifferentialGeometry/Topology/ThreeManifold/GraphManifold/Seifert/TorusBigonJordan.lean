@@ -78,7 +78,7 @@ theorem segment_eq (h : IsUpperBigon γ c t₁ t₂) :
   have e2 : γ t₂ = ((γ t₂).1, c) := Prod.ext rfl h.right
   rw [← DifferentialGeometry.Analysis.segment_prod_const_snd, ← e1, ← e2]
 
-theorem curveSet_snd_ge (h : IsUpperBigon γ c t₁ t₂) :
+private theorem curveSet_snd_ge (h : IsUpperBigon γ c t₁ t₂) :
     ∀ p ∈ bigonCurveSet γ t₁ t₂, c ≤ p.2 := by
   rintro p (⟨t, ht, rfl⟩ | hp)
   · rcases eq_or_lt_of_le ht.1 with h' | h'
@@ -89,7 +89,7 @@ theorem curveSet_snd_ge (h : IsUpperBigon γ c t₁ t₂) :
   · rw [h.segment_eq] at hp
     exact hp.2.symm.le
 
-theorem curveSet_snd_eq (h : IsUpperBigon γ c t₁ t₂) {p : ℝ × ℝ}
+private theorem curveSet_snd_eq (h : IsUpperBigon γ c t₁ t₂) {p : ℝ × ℝ}
     (hp : p ∈ bigonCurveSet γ t₁ t₂) (hc : p.2 = c) : p ∈ segment ℝ (γ t₁) (γ t₂) := by
   rcases hp with ⟨t, ht, rfl⟩ | hp
   · rcases eq_or_lt_of_le ht.1 with h' | h'

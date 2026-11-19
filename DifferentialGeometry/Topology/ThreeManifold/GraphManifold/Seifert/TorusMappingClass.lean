@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Circle.RegularValue
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Adapters
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverAnnulus
 public import DifferentialGeometry.Analysis.Calculus.Periodic.Affine
@@ -31,6 +32,28 @@ def betaCircle (w : Circle) : Torus := (1, w)
 
 def heightOnCircle (φ : TDiff) (z : Circle) : Circle := (φ (alphaCircle z)).2
 
+def IsRegularHeight (φ : TDiff) (s : Circle) : Prop :=
+  ∀ z, heightOnCircle φ z = s → mfderiv (𝓡 1) (𝓡 1) (heightOnCircle φ) z ≠ 0
+
+theorem contMDiff_alphaCircle : ContMDiff (𝓡 1) torusModel ∞ alphaCircle :=
+  contMDiff_id.prodMk contMDiff_const
+
+theorem contMDiff_heightOnCircle (φ : TDiff) :
+    ContMDiff (𝓡 1) (𝓡 1) ∞ (heightOnCircle φ) :=
+  contMDiff_snd.comp (φ.contMDiff.comp contMDiff_alphaCircle)
+
+private theorem exists_isRegularHeight_mem (φ : TDiff) {U : Set Circle} (hU : IsOpen U)
+    (hne : U.Nonempty) : ∃ s ∈ U, IsRegularHeight φ s :=
+  circle_exists_regular_mem (contMDiff_heightOnCircle φ) hU hne
+
+theorem exists_isRegularHeight (φ : TDiff) : ∃ s : Circle, IsRegularHeight φ s := by
+  obtain ⟨s, -, hs⟩ := exists_isRegularHeight_mem φ isOpen_univ univ_nonempty
+  exact ⟨s, hs⟩
+
+theorem IsRegularHeight.finite {φ : TDiff} {s : Circle} (hs : IsRegularHeight φ s) :
+    {z | heightOnCircle φ z = s}.Finite :=
+  circle_finite_fiber_of_regular (contMDiff_heightOnCircle φ) hs
+
 theorem torusMappingClassLinear_of_isotopic_refl
     (h : ∀ φ : TDiff, torusMatrix φ = 1 → IsotopicDiffeomorph φ torusRefl) :
     TorusMappingClassLinear := by
@@ -50,6 +73,18 @@ theorem torusMappingClassLinear_of_isotopic_refl
     rw [h0]; exact Diffeomorph.ext fun x => L.apply_symm_apply (φ x)
   · change (F 1).trans L = L
     rw [h1]; exact Diffeomorph.ext fun x => rfl
+
+theorem isotopicDiffeomorph_trans_of_refl (φ : TDiff) {Q : TDiff}
+    (hQ : IsotopicDiffeomorph torusRefl Q) : IsotopicDiffeomorph φ (φ.trans Q) := by
+  obtain ⟨F, hF, hF', h0, h1⟩ := hQ
+  refine ⟨fun t => φ.trans (F t), hF.comp (contMDiff_fst.prodMk (φ.contMDiff.comp contMDiff_snd)),
+    φ.symm.contMDiff.comp hF', ?_, ?_⟩
+  · refine Diffeomorph.ext fun x => ?_
+    change F 0 (φ x) = φ x
+    rw [h0]
+    rfl
+  · change φ.trans (F 1) = φ.trans Q
+    rw [h1]
 
 def torusCover (p : ℝ × ℝ) : Torus :=
   (Circle.exp (2 * Real.pi * p.1), Circle.exp (2 * Real.pi * p.2))
@@ -81,7 +116,7 @@ theorem torusCover_zero : torusCover 0 = torusBase := by
   rw [torusCover_eq]
   exact Prod.ext cexp_zero cexp_zero
 
-def planeModelEquiv : (ℝ × ℝ) ≃ₘ⟮𝓘(ℝ, ℝ × ℝ), 𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)⟯ (ℝ × ℝ) where
+private def planeModelEquiv : (ℝ × ℝ) ≃ₘ⟮𝓘(ℝ, ℝ × ℝ), 𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)⟯ (ℝ × ℝ) where
   toEquiv := Equiv.refl _
   contMDiff_toFun := contDiff_fst.contMDiff.prodMk contDiff_snd.contMDiff
   contMDiff_invFun := contMDiff_fst.prodMk_space contMDiff_snd
@@ -110,7 +145,7 @@ theorem linearTorusMap_torusCover (A : Matrix (Fin 2) (Fin 2) ℤ) (p : ℝ × �
     rw [mul_left_comm _ ((A _ _ : ℤ) : ℝ), mul_left_comm _ ((A _ _ : ℤ) : ℝ),
       Circle.exp_intCast_mul, Circle.exp_intCast_mul]
 
-theorem exists_int_of_torusCover_eq {A : Type*} [TopologicalSpace A] [PreconnectedSpace A]
+private theorem exists_int_of_torusCover_eq {A : Type*} [TopologicalSpace A] [PreconnectedSpace A]
     {F F' : A → ℝ × ℝ} (hF : Continuous F) (hF' : Continuous F')
     (h : ∀ a, torusCover (F' a) = torusCover (F a)) (a₀ : A) :
     ∃ m n : ℤ, ∀ a, F' a = ((F a).1 + m, (F a).2 + n) := by
@@ -129,7 +164,7 @@ def torusSection (z : Torus) : ℝ × ℝ := (rep z.1, rep z.2)
 theorem torusCover_torusSection (z : Torus) : torusCover (torusSection z) = z := by
   rw [torusCover_eq, torusSection, cexp_rep, cexp_rep]
 
-theorem exists_torusSection_torusCover (p : ℝ × ℝ) :
+private theorem exists_torusSection_torusCover (p : ℝ × ℝ) :
     ∃ m n : ℤ, torusSection (torusCover p) = (p.1 + m, p.2 + n) :=
   torusCover_eq_torusCover_iff.mp (torusCover_torusSection (torusCover p))
 
@@ -141,14 +176,14 @@ section Lift
 
 variable {φ : TDiff} {Φ : ℝ × ℝ → ℝ × ℝ}
 
-theorem exists_torusLift_shift (hΦ : Continuous Φ)
+private theorem exists_torusLift_shift (hΦ : Continuous Φ)
     (hlift : ∀ p, φ (torusCover p) = torusCover (Φ p)) (m n : ℤ) :
     ∃ a b : ℤ, ∀ p : ℝ × ℝ, Φ (p.1 + m, p.2 + n) = ((Φ p).1 + a, (Φ p).2 + b) :=
   exists_int_of_torusCover_eq hΦ
     (hΦ.comp ((continuous_fst.add continuous_const).prodMk (continuous_snd.add continuous_const)))
     (fun p => by rw [← hlift, ← hlift, torusCover_add_int]) 0
 
-theorem exists_matrix_torusLift (hΦ : Continuous Φ)
+private theorem exists_matrix_torusLift (hΦ : Continuous Φ)
     (hlift : ∀ p, φ (torusCover p) = torusCover (Φ p)) :
     ∃ A : Matrix (Fin 2) (Fin 2) ℤ, ∀ (p : ℝ × ℝ) (m n : ℤ),
       Φ (p.1 + m, p.2 + n) =
@@ -283,7 +318,7 @@ theorem eq_of_torusCover_eq {A : Type*} [TopologicalSpace A] [PreconnectedSpace 
   funext a
   rw [hmn a, hm, hn, add_zero, add_zero]
 
-theorem exists_torusLift_apply_eq (φ : TDiff) {p₀ q₀ : ℝ × ℝ}
+private theorem exists_torusLift_apply_eq (φ : TDiff) {p₀ q₀ : ℝ × ℝ}
     (h₀ : φ (torusCover p₀) = torusCover q₀) :
     ∃ Φ : ℝ × ℝ → ℝ × ℝ, ContDiff ℝ ∞ Φ ∧ Φ p₀ = q₀ ∧
       ∀ p, φ (torusCover p) = torusCover (Φ p) := by
@@ -326,18 +361,18 @@ theorem exists_torusLiftDiffeomorph (φ : TDiff) {p₀ q₀ : ℝ × ℝ}
       contMDiff_invFun := hΨ.contMDiff }
   exact ⟨D, hΦ₀, hΦl, hΨl, torusLift_add_int hΦ.continuous hΦl⟩
 
-def timeCover (q : ℝ × (ℝ × ℝ)) : ℝ × Torus := (q.1, torusCover q.2)
+private def timeCover (q : ℝ × (ℝ × ℝ)) : ℝ × Torus := (q.1, torusCover q.2)
 
-theorem isLocalDiffeomorph_timeCover :
+private theorem isLocalDiffeomorph_timeCover :
     IsLocalDiffeomorph (𝓘(ℝ).prod 𝓘(ℝ, ℝ × ℝ)) (𝓘(ℝ).prod torusModel) ∞ timeCover :=
   (Diffeomorph.refl 𝓘(ℝ) ℝ ∞).isLocalDiffeomorph.prodMap isLocalDiffeomorph_torusCover
 
-theorem timeCover_surjective : Function.Surjective timeCover := by
+private theorem timeCover_surjective : Function.Surjective timeCover := by
   rintro ⟨t, z⟩
   obtain ⟨p, rfl⟩ := torusCover_surjective z
   exact ⟨(t, p), rfl⟩
 
-theorem contMDiff_of_contDiff_timeCover {G : ℝ × (ℝ × ℝ) → ℝ × ℝ} (hG : ContDiff ℝ ∞ G)
+private theorem contMDiff_of_contDiff_timeCover {G : ℝ × (ℝ × ℝ) → ℝ × ℝ} (hG : ContDiff ℝ ∞ G)
     {f : ℝ × Torus → Torus} (hf : ∀ q, f (timeCover q) = torusCover (G q)) :
     ContMDiff (𝓘(ℝ).prod torusModel) torusModel ∞ f := by
   refine isLocalDiffeomorph_timeCover.contMDiff_of_comp_of_surjective timeCover_surjective ?_
@@ -408,7 +443,7 @@ end Family
 
 section EasyLayer
 
-theorem exists_fibrePreserving_lift (φ : TDiff)
+private theorem exists_fibrePreserving_lift (φ : TDiff)
     (hφ : ∀ u v v' : Circle, (φ (u, v)).1 = (φ (u, v')).1) :
     ∃ (a : ℝ → ℝ) (b : ℝ × ℝ → ℝ), ContDiff ℝ ∞ a ∧ ContDiff ℝ ∞ b ∧
       (∀ p, φ (torusCover p) = torusCover (a p.1, b p)) ∧
