@@ -5,6 +5,7 @@ public import Mathlib.Analysis.Matrix.Normed
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
 public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.MetricFamilySmoothOn
+public import DifferentialGeometry.Geometry.Metric.Family.Continuity
 
 @[expose] public section
 

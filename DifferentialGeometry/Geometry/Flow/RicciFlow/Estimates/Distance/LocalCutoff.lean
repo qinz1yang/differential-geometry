@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.DistanceFamily
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.Barrier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.Laplacian
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Weak
 
 @[expose] public section
 

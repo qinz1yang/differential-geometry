@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.Evolution.Intrinsic
 public import DifferentialGeometry.Analysis.Parabolic.QuotientEvolution
 public import DifferentialGeometry.Analysis.Calculus.CompactBounds
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Weak
 
 @[expose] public section
 

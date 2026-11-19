@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.CurvatureMetricComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.CurvatureContinuity
 public import DifferentialGeometry.Geometry.Metric.Pullback.LocalDistance
+public import DifferentialGeometry.Geometry.Metric.Family.Continuity
 
 @[expose] public section
 

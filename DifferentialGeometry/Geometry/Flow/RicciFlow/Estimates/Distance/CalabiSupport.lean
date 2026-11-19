@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.LengthBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.LengthVariation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.HeatEquation
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Weak
 
 @[expose] public section
 
