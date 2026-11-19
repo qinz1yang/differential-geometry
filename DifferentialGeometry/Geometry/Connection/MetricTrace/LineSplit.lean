@@ -146,7 +146,6 @@ theorem trace_eq_line_add
       LinearMap.BilinForm.orthogonal b (Submodule.span ℝ {Z}) :=
     Submodule.eq_of_le_of_finrank_eq hVle (hVdim.trans hWdim.symm)
   obtain ⟨basis, hbasisON⟩ := Tensor0SBundle.exists_orthonormal_basis (I := I) g x
-  
   have htraceON : metricTracePair0SAt (I := I) g H =
       ∑ i, Hb (basis i) (basis i) := by
     rw [metricTracePair0SAt_eq_sum_basis (I := I) g basis
