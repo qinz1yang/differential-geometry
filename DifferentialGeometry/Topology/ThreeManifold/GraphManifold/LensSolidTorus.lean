@@ -85,7 +85,7 @@ theorem twistFiberValue_lensTwist {p : ℕ} [NeZero p] {e : ℤ} {x : LensSphere
 theorem norm_twistDiscValue_sq (e : ℤ) (x : LensSphere) :
     ‖twistDiscValue e x‖ ^ 2 = 1 + cliffordHeight x := by
   rw [twistDiscValue, norm_circle_mul, norm_smul, mul_pow, Real.norm_eq_abs, sq_abs,
-    DifferentialGeometry.Topology.ThreeManifold.GraphManifold.sqrt_two_sq, norm_sphereFirst_sq_eq]
+    Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2), norm_sphereFirst_sq_eq]
   ring
 
 theorem contMDiffAt_unitOf_sphereSecond {x : LensSphere} (hx : sphereSecond x ≠ 0) :

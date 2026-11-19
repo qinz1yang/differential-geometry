@@ -205,7 +205,7 @@ theorem productDiscCollar_norm_sq (t : Circle) (h : EuclideanHalfSpace 1)
     (hh : h.val 0 < 1) :
     ‖(cliffordDiscCollarMap.{0} (t, h)).down.val‖ ^ 2 = 1 - h.val 0 := by
   rw [cliffordDiscCollarMap_val, norm_smul, mul_pow, Real.norm_eq_abs, sq_abs,
-    Circle.norm_coe, one_pow, mul_one, mul_pow, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.sqrt_two_sq, seamFirst_sq,
+    Circle.norm_coe, one_pow, mul_one, mul_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2), seamFirst_sq,
     seamClamp_of_mem (by linarith) (by linarith [h.property])]
   ring
 
@@ -293,7 +293,7 @@ theorem productDiscCollar_scale (t : Circle) (h : EuclideanHalfSpace 1)
   have ha : 0 ≤ ((√2 : ℝ) * seamFirst (-h.val 0)) :=
     mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
   have hs : ((√2 : ℝ) * seamFirst (-h.val 0)) ^ 2 = 1 - h.val 0 := by
-    rw [mul_pow, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.sqrt_two_sq, seamFirst_sq,
+    rw [mul_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2), seamFirst_sq,
       seamClamp_of_mem (by linarith) (by linarith [h.property])]
     ring
   rw [productDiscCollar_norm_sq t h hh]

@@ -134,7 +134,7 @@ theorem edgeHalfCarrier_height (q : UnitDisc.{0} × Circle) :
   change ‖((√2 : ℝ)⁻¹) • ((1 / 2 : ℝ) • q.1.down.val)‖ ^ 2 =
     (1 + height (edgeHalfCarrier q)) / 2 at hn
   rw [norm_smul, norm_smul, mul_pow, mul_pow, Real.norm_eq_abs,
-    Real.norm_eq_abs, sq_abs, sq_abs, inv_pow, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.sqrt_two_sq] at hn
+    Real.norm_eq_abs, sq_abs, sq_abs, inv_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)] at hn
   linarith [hn]
 
 def edgeProductMap (q : UnitDisc.{0} × Circle) : radialEdgeSet :=
@@ -154,7 +154,7 @@ def edgeDiscDouble (p : radialEdgeSet) : UnitDisc.{0} :=
   ULift.up ⟨(2 : ℝ) • (discOfSolidTorus (edgeAsSolidTorus p)).down.val, by
     change ‖(2 : ℝ) • ((√2 : ℝ) • sphereFirst p.val)‖ ^ 2 ≤ 1
     rw [norm_smul, norm_smul, mul_pow, mul_pow,
-      Real.norm_eq_abs, Real.norm_eq_abs, sq_abs, sq_abs, DifferentialGeometry.Topology.ThreeManifold.GraphManifold.sqrt_two_sq]
+      Real.norm_eq_abs, Real.norm_eq_abs, sq_abs, sq_abs, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
     have hn := norm_sphereFirst_sq_eq p.val
     have hh : cliffordHeight p.val ≤ -(3 / 4 : ℝ) :=
       sub_nonpos.mp (show cliffordHeight p.val - (-(3 / 4 : ℝ)) ≤ 0 from p.property)

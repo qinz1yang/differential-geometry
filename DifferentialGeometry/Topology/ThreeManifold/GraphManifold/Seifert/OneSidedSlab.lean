@@ -139,7 +139,7 @@ theorem mobiusHeight_eq_norm_blowDown (x : MobiusBand) :
   have hs := Real.sin_sq_add_cos_sq θ
   rw [Real.cos_two_mul]
   linear_combination (-(y - Real.sqrt 2 * Real.sin θ) ^ 2) * hs +
-    (-(Real.cos θ) ^ 2) * sqrt_two_sq + Real.sqrt 2 ^ 2 * hs
+    (-(Real.cos θ) ^ 2) * (Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)) + Real.sqrt 2 ^ 2 * hs
 
 def mobiusPole : ℂ := ((Real.sqrt 2 : ℝ) : ℂ) * Complex.I
 

@@ -33,7 +33,7 @@ theorem one_sub_deriv_warpingFunction_sq_div_eq_angle (r : ℝ) :
       (1 - 2 * (Real.cos (angle r)) ^ 2 * (deriv angle r) ^ 2) /
         (2 * (Real.sin (angle r)) ^ 2) := by
   rw [deriv_warpingFunction, warpingFunction]
-  simp only [mul_pow, Topology.ThreeManifold.GraphManifold.sqrt_two_sq]
+  simp only [mul_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
 
 theorem neg_deriv_deriv_warpingFunction_div_nonneg {r : ℝ} (hr : 0 < r) :
     0 ≤ -deriv (deriv warpingFunction) r / warpingFunction r :=
@@ -43,13 +43,13 @@ theorem neg_deriv_deriv_warpingFunction_div_nonneg {r : ℝ} (hr : 0 < r) :
 private theorem deriv_angle_sq_le_half (r : ℝ) : (deriv angle r) ^ 2 ≤ 1 / 2 := by
   have hbound := pow_le_pow_left₀ (deriv_angle_nonneg r) (deriv_angle_le r) 2
   have hsq : (1 / Real.sqrt 2) ^ 2 = (1 : ℝ) / 2 := by
-    rw [div_pow, one_pow, Topology.ThreeManifold.GraphManifold.sqrt_two_sq]
+    rw [div_pow, one_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
   exact hbound.trans_eq hsq
 
 theorem deriv_warpingFunction_sq_add_half_sq_le_one (r : ℝ) :
     (deriv warpingFunction r) ^ 2 + (warpingFunction r) ^ 2 / 2 ≤ 1 := by
   rw [deriv_warpingFunction, warpingFunction]
-  simp only [mul_pow, Topology.ThreeManifold.GraphManifold.sqrt_two_sq]
+  simp only [mul_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
   have hprod := mul_le_mul_of_nonneg_left (deriv_angle_sq_le_half r)
     (show 0 ≤ 2 * (Real.cos (angle r)) ^ 2 by positivity)
   nlinarith [Real.sin_sq_add_cos_sq (angle r)]
@@ -84,14 +84,14 @@ theorem neg_deriv_deriv_warpingFunction_div_eq_half_of_lt_transitionStart
   rw [neg_deriv_deriv_warpingFunction_div_eq_angle hr,
     deriv_angle_eq_of_le_transitionStart hround.le,
     deriv_deriv_angle_eq_zero_of_lt_transitionStart hround,
-    mul_zero, sub_zero, div_pow, one_pow, Topology.ThreeManifold.GraphManifold.sqrt_two_sq]
+    mul_zero, sub_zero, div_pow, one_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
 
 theorem one_sub_deriv_warpingFunction_sq_div_eq_half_of_lt_transitionStart
     {r : ℝ} (hr : 0 < r) (hround : r < RicciFlow.Surgery.Topology.standardCapShift) :
     (1 - (deriv warpingFunction r) ^ 2) / (warpingFunction r) ^ 2 = 1 / 2 := by
   rw [one_sub_deriv_warpingFunction_sq_div_eq_angle,
     deriv_angle_eq_of_le_transitionStart hround.le,
-    div_pow, one_pow, Topology.ThreeManifold.GraphManifold.sqrt_two_sq]
+    div_pow, one_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
   have hsin := (sin_angle_pos hr).ne'
   field_simp
   nlinarith [Real.sin_sq_add_cos_sq (angle r)]
@@ -121,7 +121,7 @@ theorem one_sub_deriv_warpingFunction_sq_div_eq_half_of_transitionEnd_le
     {r : ℝ} (hr : transitionEnd ≤ r) :
     (1 - (deriv warpingFunction r) ^ 2) / (warpingFunction r) ^ 2 = 1 / 2 := by
   rw [deriv_warpingFunction_eq_zero_of_transitionEnd_le hr,
-    warpingFunction_eq_sqrt_two hr, Topology.ThreeManifold.GraphManifold.sqrt_two_sq]
+    warpingFunction_eq_sqrt_two hr, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
   norm_num
 
 end DifferentialGeometry.Geometry.Neck.StandardCap
