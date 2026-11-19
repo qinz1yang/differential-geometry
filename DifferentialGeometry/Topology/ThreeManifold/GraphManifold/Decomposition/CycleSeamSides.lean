@@ -103,12 +103,6 @@ theorem face_disjoint_of_faceOwner_eq {f f' : Fin D.faceCount} (hne : f ≠ f')
     · exact D.torusSide_ne c _ e2 e1
     · exact D.torusSide_ne c _ e1 e2
 
-theorem isConnected_face (f : Fin D.faceCount) : IsConnected (D.face f) := by
-  rw [isConnected_iff_connectedSpace]
-  rcases D.faceModel f with φ | ψ
-  · exact φ.symm.surjective.connectedSpace φ.symm.continuous
-  · exact ψ.symm.surjective.connectedSpace ψ.symm.continuous
-
 theorem boundaryImage_subset_face_union (f : Fin D.faceCount) :
     (D.vertex (D.faceOwner f)).boundaryImage ⊆
       D.face f ∪ ⋃ (f' : Fin D.faceCount) (_ : D.faceOwner f' = D.faceOwner f) (_ : f' ≠ f),
@@ -144,6 +138,24 @@ theorem subset_face_of_isPreconnected (f : Fin D.faceCount) {s : Set W.Carrier}
     (hsB.trans (D.boundaryImage_subset_face_union f)) hempty with h | h
   · exact h
   · exact (Set.disjoint_left.mp (D.disjoint_otherFaces f) hz (h hzs)).elim
+
+theorem isConnected_face (f : Fin D.faceCount) : IsConnected (D.face f) := by
+  obtain ⟨z, hz⟩ := D.face_nonempty f
+  have hpre : IsPreconnected (D.face f) := by
+    rcases D.faceModel f with φ | ψ
+    · exact isPreconnected_iff_preconnectedSpace.mpr
+        (φ.symm.surjective.connectedSpace φ.symm.continuous).toPreconnectedSpace
+    · exact isPreconnected_iff_preconnectedSpace.mpr
+        (ψ.symm.surjective.connectedSpace ψ.symm.continuous).toPreconnectedSpace
+  have hC : connectedComponentIn (D.vertex (D.faceOwner f)).boundaryImage z ⊆ D.face f :=
+    D.subset_face_of_isPreconnected f isPreconnected_connectedComponentIn
+      (connectedComponentIn_subset _ _)
+      (mem_connectedComponentIn (D.face_subset_boundaryImage f hz)) hz
+  have hface : D.face f = connectedComponentIn (D.vertex (D.faceOwner f)).boundaryImage z :=
+    Subset.antisymm (hpre.subset_connectedComponentIn hz (D.face_subset_boundaryImage f)) hC
+  rw [hface]
+  exact ⟨⟨z, mem_connectedComponentIn (D.face_subset_boundaryImage f hz)⟩,
+    isPreconnected_connectedComponentIn⟩
 
 theorem face_eq_connectedComponentIn (f : Fin D.faceCount) {z : W.Carrier} (hz : z ∈ D.face f) :
     D.face f = connectedComponentIn (D.vertex (D.faceOwner f)).boundaryImage z := by

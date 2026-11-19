@@ -179,16 +179,52 @@ theorem neckRadius_add_diag (ε s τ d : ℝ) :
   exact roundedMin_add_right (ε / 4) s (1 + τ) d
 
 theorem neckRadius_mono_left (ε : ℝ) {s s' : ℝ} (τ : ℝ) (h : s ≤ s') :
-    neckRadius ε s τ ≤ neckRadius ε s' τ :=
-  roundedMin_mono_left (ε / 4) (1 + τ) h
+    neckRadius ε s τ ≤ neckRadius ε s' τ := by
+  by_contra hle
+  rw [not_le] at hle
+  let d := (neckRadius ε s τ - neckRadius ε s' τ) / 2
+  have hd : 0 < d := by dsimp [d]; linarith
+  have hlt : neckRadius ε s τ < neckRadius ε (s' + d) (τ + d) := by
+    rw [neckRadius, neckRadius]
+    exact roundedMin_lt_of_lt (by linarith) (by linarith)
+  have hshift : neckRadius ε (s' + d) (τ + d) = neckRadius ε s' τ + d := by
+    rw [neckRadius, neckRadius, show 1 + (τ + d) = (1 + τ) + d by ring,
+      roundedMin_add_right]
+  rw [hshift] at hlt
+  dsimp [d] at hlt ⊢
+  linarith
 
 theorem neckRadius_mono_right (ε s : ℝ) {τ τ' : ℝ} (h : τ ≤ τ') :
-    neckRadius ε s τ ≤ neckRadius ε s τ' :=
-  roundedMin_mono_right (ε / 4) s (by linarith : 1 + τ ≤ 1 + τ')
+    neckRadius ε s τ ≤ neckRadius ε s τ' := by
+  by_contra hle
+  rw [not_le] at hle
+  let d := (neckRadius ε s τ - neckRadius ε s τ') / 2
+  have hd : 0 < d := by dsimp [d]; linarith
+  have hlt : neckRadius ε s τ < neckRadius ε (s + d) (τ' + d) := by
+    rw [neckRadius, neckRadius]
+    exact roundedMin_lt_of_lt (by linarith) (by linarith)
+  have hshift : neckRadius ε (s + d) (τ' + d) = neckRadius ε s τ' + d := by
+    rw [neckRadius, neckRadius, show 1 + (τ' + d) = (1 + τ') + d by ring,
+      roundedMin_add_right]
+  rw [hshift] at hlt
+  dsimp [d] at hlt ⊢
+  linarith
 
 theorem neckRadius_mono (ε : ℝ) {s s' τ τ' : ℝ} (hs : s ≤ s') (hτ : τ ≤ τ') :
-    neckRadius ε s τ ≤ neckRadius ε s' τ' :=
-  roundedMin_mono (ε / 4) hs (by linarith : 1 + τ ≤ 1 + τ')
+    neckRadius ε s τ ≤ neckRadius ε s' τ' := by
+  by_contra hle
+  rw [not_le] at hle
+  let d := (neckRadius ε s τ - neckRadius ε s' τ') / 2
+  have hd : 0 < d := by dsimp [d]; linarith
+  have hlt : neckRadius ε s τ < neckRadius ε (s' + d) (τ' + d) := by
+    rw [neckRadius, neckRadius]
+    exact roundedMin_lt_of_lt (by linarith) (by linarith)
+  have hshift : neckRadius ε (s' + d) (τ' + d) = neckRadius ε s' τ' + d := by
+    rw [neckRadius, neckRadius, show 1 + (τ' + d) = (1 + τ') + d by ring,
+      roundedMin_add_right]
+  rw [hshift] at hlt
+  dsimp [d] at hlt ⊢
+  linarith
 
 theorem neckRadius_lt_of_lt (ε : ℝ) {s s' τ τ' : ℝ} (hs : s < s') (hτ : τ < τ') :
     neckRadius ε s τ < neckRadius ε s' τ' :=
