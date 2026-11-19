@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Comparison.AdaptedStabilityRiemannian
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortConstantComparison
 public import DifferentialGeometry.Geometry.Fibration.CircleGramExternal
 public import DifferentialGeometry.Geometry.Fibration.OriginalSlabs
@@ -120,7 +121,8 @@ theorem circle_gram_right_inverse
   have hup : ∀ w : TangentSpace 𝓘(ℝ, E3) x, ‖w‖ = 1 →
       ‖mvfderiv 𝓘(ℝ, E3) (circleCoord L j hj) x w‖ ≤ 1 + γ := by
     intro w hw
-    have h := norm_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_ball hx hηd
+    have h := DifferentialGeometry.Geometry.Comparison.norm_mvfderiv_le_of_lipschitzOn_riemannianEDistOf
+      g hmetric isOpen_ball hx hηd
       (L := (1 + γ) / ρ j) (by positivity) hphys w
     have hs : Real.sqrt ((ρ j)⁻¹ ^ 2 * g.inner x w w) =
         (ρ j)⁻¹ * Real.sqrt (g.inner x w w) := by

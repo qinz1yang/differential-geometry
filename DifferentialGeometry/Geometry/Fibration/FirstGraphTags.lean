@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Comparison.AdaptedStabilityRiemannian
 public import DifferentialGeometry.Geometry.Fibration.EdgeGraphModel
 public import DifferentialGeometry.Geometry.Fibration.FirstGraphBlocks
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
@@ -68,7 +69,8 @@ theorem norm_mvfderiv_circleCoord_le
   have hd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (cgpCircleCoord P.toLocalChartFamily i hi) x :=
     ((cgpCircleCoord_contMDiffOn P.toLocalChartFamily hi).contMDiffAt
       (isOpen_ball.mem_nhds hx)).mdifferentiableAt (by simp)
-  have h := norm_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_ball hx hd (by positivity)
+  have h := DifferentialGeometry.Geometry.Comparison.norm_mvfderiv_le_of_lipschitzOn_riemannianEDistOf
+    g hmetric isOpen_ball hx hd (by positivity)
     (cgpCircleCoord_lipschitz P.toLocalChartFamily hi) w
   have hsq : Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) = (ρ i)⁻¹ * Real.sqrt (g.inner x w w) := by
     rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (inv_pos.mpr hri).le]

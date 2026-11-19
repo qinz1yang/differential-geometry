@@ -1,7 +1,14 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroShellSplitting
-public import DifferentialGeometry.Geometry.Fibration.RiemannianDerivativeTools
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.TangentialGradientPinning
+public import DifferentialGeometry.Geometry.Operator.Gradient.Comparison
+public import Mathlib.Topology.Order.IsLUB
+public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
+public import DifferentialGeometry.Topology.Order.Interval
+public import DifferentialGeometry.Topology.Sequences.EventualDiagonal
 
 @[expose] public section
 

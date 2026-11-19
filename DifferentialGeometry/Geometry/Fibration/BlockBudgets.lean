@@ -1,8 +1,8 @@
 module
 
+public import DifferentialGeometry.Geometry.Comparison.AdaptedStabilityRiemannian
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyQuantitativeApplications
 public import DifferentialGeometry.Geometry.Fibration.GlobalBlockMap
-public import DifferentialGeometry.Geometry.Fibration.RiemannianDerivativeTools
 public import DifferentialGeometry.Geometry.Metric.Approximation.MetricComparison
 public import DifferentialGeometry.Geometry.Metric.InnerProductPositivity
 public import DifferentialGeometry.Geometry.Geodesic.Convergence.CoarseBorderDirectionTransfer
@@ -202,7 +202,8 @@ theorem circle_block_budget
     ((cgpCircleCoord_contMDiffOn L.toLocalChartFamily hj).contMDiffAt
       (isOpen_ball.mem_nhds hxb)).mdifferentiableAt (by simp)
   have hη : ‖mvfderiv 𝓘(ℝ, E3) η x v‖ ≤ 2 / ρ j * Real.sqrt (g.inner x v v) :=
-    norm_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_ball hxb hηd (by positivity)
+    DifferentialGeometry.Geometry.Comparison.norm_mvfderiv_le_of_lipschitzOn_riemannianEDistOf
+      g hmetric isOpen_ball hxb hηd (by positivity)
       (cgpCircleCoord_lipschitz L.toLocalChartFamily hj) v
   have hζd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (L.circle.cutoff j) x :=
     (L.circle.contMDiff_cutoff j hj x).mdifferentiableAt (by simp)
@@ -312,7 +313,8 @@ theorem slim_block_budget
   have hud : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) u x :=
     (hcm.contMDiffAt (isOpen_ball.mem_nhds hxb)).mdifferentiableAt (by simp)
   have hu : |mvfderiv 𝓘(ℝ, E3) u x v| ≤ (1 + σs) / ρ j * ν :=
-    abs_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_ball hxb hud
+    DifferentialGeometry.Geometry.Comparison.abs_mvfderiv_le_of_lipschitzOn_riemannianEDistOf
+      g hmetric isOpen_ball hxb hud
       (fun y _ z _ => slimCentre_coord_lipschitz _ (by linarith) y z) v
   have hηd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (fun y => planeAxis (u y)) x :=
     planeAxis.hasFDerivAt.differentiableAt.comp_mdifferentiableAt hud
@@ -415,7 +417,8 @@ theorem zero_block_budget {N' C' : X → Type} [∀ a, MetricSpace (N' a)]
   have hud : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) u x :=
     (hOsm.contMDiffAt (hO.mem_nhds hxO)).mdifferentiableAt (by simp)
   have hu : |mvfderiv 𝓘(ℝ, E3) u x v| ≤ (1 + εr) / Zb.radius * ν :=
-    abs_mvfderiv_le_of_lipschitzOn_riem g hmet isOpen_univ (mem_univ x) hud
+    DifferentialGeometry.Geometry.Comparison.abs_mvfderiv_le_of_lipschitzOn_riemannianEDistOf
+      g hmet isOpen_univ (mem_univ x) hud
       (fun y _ z _ => hlip y z) v
   have hηd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (fun y => planeAxis (u y)) x :=
     planeAxis.hasFDerivAt.differentiableAt.comp_mdifferentiableAt hud
@@ -564,7 +567,8 @@ theorem EdgeFamily.cutoff_deriv_budget {β : ℕ → ℝ}
   have hud : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) u x :=
     ((F.contMDiffOn_coord hj).contMDiffAt hball).mdifferentiableAt (by simp)
   have hu : |mvfderiv 𝓘(ℝ, E3) u x v| ≤ (1 + σc) / ρ j * ν :=
-    abs_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_univ (mem_univ x) hud
+    DifferentialGeometry.Geometry.Comparison.abs_mvfderiv_le_of_lipschitzOn_riemannianEDistOf
+      g hmetric isOpen_univ (mem_univ x) hud
       (fun y _ z _ => F.coord_lipschitz (by linarith) hj y z) v
   obtain ⟨hAd, hA⟩ := abs_mvfderiv_comp_div_le hfd hf hΔ hud v
   have htc : Continuous fun y => t y / Δ :=
@@ -641,7 +645,8 @@ theorem EdgeFamily.cutoff_deriv_budget {β : ℕ → ℝ}
     (F.contMDiffAt_height_of_collar hj hxb hcoord10 hc1 hc2).mdifferentiableAt (by simp)
   have hx100 : x ∈ ball x (100 * ρ x) := mem_ball_self (by positivity)
   have ht : |mvfderiv 𝓘(ℝ, E3) t x v| ≤ (1 + γc) / ρ x * ν :=
-    abs_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_ball hx100 htd htlip v
+    DifferentialGeometry.Geometry.Comparison.abs_mvfderiv_le_of_lipschitzOn_riemannianEDistOf
+      g hmetric isOpen_ball hx100 htd htlip v
   obtain ⟨hBd, hB⟩ := abs_mvfderiv_comp_div_le hgd hg hΔ htd v
   rw [Connection.mvfderiv_mul_apply hAd hBd v]
   have hfx := (edgeProfiles_mem_Icc (u x / Δ)).1
@@ -723,7 +728,8 @@ theorem edge_block_budget {β : ℕ → ℝ}
   have hud : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (F.coord j) x :=
     ((F.contMDiffOn_coord hj).contMDiffAt hball).mdifferentiableAt (by simp)
   have hu : |mvfderiv 𝓘(ℝ, E3) (F.coord j) x v| ≤ (1 + σc) / ρ j * ν :=
-    abs_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_univ (mem_univ x) hud
+    DifferentialGeometry.Geometry.Comparison.abs_mvfderiv_le_of_lipschitzOn_riemannianEDistOf
+      g hmetric isOpen_univ (mem_univ x) hud
       (fun y _ z _ => F.coord_lipschitz (by linarith) hj y z) v
   have hηd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (fun y => planeAxis (F.coord j y)) x :=
     planeAxis.hasFDerivAt.differentiableAt.comp_mdifferentiableAt hud
@@ -778,7 +784,8 @@ theorem edgeMarker_block_budget
     (L.edge.contMDiffAt_height_of_collar hk hxk hck.le hk1.le hk2.le).mdifferentiableAt (by simp)
   have hx100 : x ∈ ball x (100 * ρ x) := mem_ball_self (by positivity)
   have ht : |mvfderiv 𝓘(ℝ, E3) (cgpHeight L) x v| ≤ (1 + γc) / ρ x * ν :=
-    abs_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_ball hx100 htd htlip v
+    DifferentialGeometry.Geometry.Comparison.abs_mvfderiv_le_of_lipschitzOn_riemannianEDistOf
+      g hmetric isOpen_ball hx100 htd htlip v
   have hρd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ρ x :=
     (L.contMDiff_scale x).mdifferentiableAt (by simp)
   have hρv : |mvfderiv 𝓘(ℝ, E3) ρ x v| ≤ Λ * ν :=

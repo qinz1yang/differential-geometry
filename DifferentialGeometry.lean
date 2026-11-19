@@ -11443,7 +11443,6 @@ public import DifferentialGeometry.Geometry.Fibration.ReplacementIndex
 public import DifferentialGeometry.Geometry.Fibration.ReplacementIndexApplications
 public import DifferentialGeometry.Geometry.Fibration.RetainedMarkerCloud
 public import DifferentialGeometry.Geometry.Fibration.RetainedMarkerCloudApplications
-public import DifferentialGeometry.Geometry.Fibration.RiemannianDerivativeTools
 public import DifferentialGeometry.Geometry.Fibration.RiemannianOverlapComparison
 public import DifferentialGeometry.Geometry.Fibration.SegmentLocalization
 public import DifferentialGeometry.Geometry.Fibration.SegmentLocalizationApplications

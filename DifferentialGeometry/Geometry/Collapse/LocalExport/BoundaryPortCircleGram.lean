@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Comparison.AdaptedStabilityRiemannian
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstComparisonList
 public import DifferentialGeometry.Geometry.Fibration.CircleGram
 public import DifferentialGeometry.Topology.MetricSpace.WithLpProduct
@@ -210,7 +211,8 @@ theorem circleAdapted_gram_upper_local
   have hηd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (circleCoord P j hj) x :=
     ((circleCoord_contMDiffOn P hj).contMDiffAt
       (isOpen_ball.mem_nhds hx)).mdifferentiableAt (by simp)
-  have h := norm_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_ball hx hηd
+  have h := DifferentialGeometry.Geometry.Comparison.norm_mvfderiv_le_of_lipschitzOn_riemannianEDistOf
+    g hmetric isOpen_ball hx hηd
     (L := (1 + γ) / ρ j) (by positivity) (coord_sub_split_lt_and_lipschitz P hγ hj).2 w
   have hs : Real.sqrt ((ρ j)⁻¹ ^ 2 * g.inner x w w) = (ρ j)⁻¹ * Real.sqrt (g.inner x w w) := by
     rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (inv_pos.mpr hrj).le]
