@@ -5,6 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Calculus
 import DifferentialGeometry.Topology.Combinatorics.FinTwo
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanNormal
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveTerminalSelfSeam
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusPairing
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -442,44 +443,6 @@ theorem disjointOpensDiffeomorph_inr (U V : TopologicalSpace.Opens M)
 
 end Partial
 
-namespace TorusPairing
-variable {C : CompactCarrier.{u}}
-
-theorem rel_iff_params (P : TorusPairing C) (x y : C.Carrier) :
-    P.gluing.rel x y ↔ x = y ∨ ∃ k t,
-      (x = (P.leftParam k t).val ∧ y = (P.rightParam k (P.matching k t)).val) ∨
-        (y = (P.leftParam k t).val ∧ x = (P.rightParam k (P.matching k t)).val) := by
-  constructor
-  · rintro (rfl | ⟨k, hk, rfl⟩)
-    · exact Or.inl rfl
-    · right
-      rcases hk with hl | hr
-      · let t := (P.leftParam k).symm ⟨x, hl⟩
-        have hx : (P.leftParam k t).val = x :=
-          congrArg Subtype.val ((P.leftParam k).apply_symm_apply ⟨x, hl⟩)
-        refine ⟨k, t, Or.inl ⟨hx.symm, ?_⟩⟩
-        rw [P.gluing.flip_of_mem_left hl]
-        have hm := congrArg Subtype.val (P.matching_eq k t)
-        rwa [show P.leftParam k t = ⟨x, hl⟩ from Subtype.ext hx] at hm
-      · let t := (P.matching k).symm ((P.rightParam k).symm ⟨x, hr⟩)
-        have hx : P.rightParam k (P.matching k t) = ⟨x, hr⟩ := by
-          simp [t]
-        refine ⟨k, t, Or.inr ⟨?_, (congrArg Subtype.val hx).symm⟩⟩
-        rw [P.gluing.flip_of_mem_right hr]
-        have hm := congrArg (P.gluing.attaching k).symm (P.matching_eq k t)
-        rw [Homeomorph.symm_apply_apply, hx] at hm
-        exact (congrArg Subtype.val hm).symm
-  · rintro (rfl | ⟨k, t, ht | ht⟩)
-    · exact Or.inl rfl
-    · rcases ht with ⟨rfl, rfl⟩
-      have h := P.gluing.rel_of_mem_left (P.leftParam k t).property
-      simpa only [P.matching_eq] using h
-    · rcases ht with ⟨rfl, rfl⟩
-      have h := P.gluing.rel_of_mem_left (P.leftParam k t).property
-      exact P.gluing.isEquivalence_rel.symm (by simpa only [P.matching_eq] using h)
-
-end TorusPairing
-
 namespace TorusPresentation
 variable {W W' : CompactCarrier.{u}}
 
@@ -560,8 +523,8 @@ theorem cutRelation_iff_of_params (T : TorusPresentation W) (D : TorusPresentati
       (D.pairing.rightParam (e k) (D.pairing.matching (e k) (A k t))).val)
     (x y : T.cutCarrier.Carrier) :
     T.pairing.gluing.rel x y ↔ D.pairing.gluing.rel (F x) (F y) := by
-  rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPairing.rel_iff_params T.pairing,
-    DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPairing.rel_iff_params D.pairing]
+  rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing.gluing_rel_iff T.pairing,
+    DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing.gluing_rel_iff D.pairing]
   constructor
   · rintro (rfl | ⟨k, t, ht | ht⟩)
     · exact Or.inl rfl
@@ -1734,7 +1697,7 @@ theorem NormalFillingTrivializations.outerCutMap_rel
     (x y : B.presentation.cutCarrier.Carrier) :
     B.presentation.pairing.gluing.rel x y ↔ X.outerCutMap x = X.outerCutMap y := by
   constructor
-  · rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPairing.rel_iff_params]
+  · rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing.gluing_rel_iff]
     rintro (rfl | ⟨k, t, h | h⟩)
     · rfl
     · rcases h with ⟨rfl, rfl⟩
@@ -1747,7 +1710,7 @@ theorem NormalFillingTrivializations.outerCutMap_rel
     change outerFillingCutModel q (X.cutDiffeomorph.symm (X.cutDiffeomorph x)) =
       outerFillingCutModel q (X.cutDiffeomorph.symm (X.cutDiffeomorph y)) at h
     rw [Diffeomorph.symm_apply_apply, Diffeomorph.symm_apply_apply] at h
-    rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPairing.rel_iff_params]
+    rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing.gluing_rel_iff]
     rcases x with x | x <;> rcases y with y | y
     · left
       change ElementaryPresentation.outerCappingHostProduct q

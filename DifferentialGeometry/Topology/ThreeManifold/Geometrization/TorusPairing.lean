@@ -63,4 +63,37 @@ theorem mdifferentiableAt_matchedRight (P : TorusPairing C) (i : Fin P.count) (t
     (((P.matching i).contMDiff.prodMap contMDiff_id).mdifferentiableAt (by simp)
       (x := (t, halfZero)))
 
+theorem gluing_rel_iff (P : TorusPairing C) (x y : C.Carrier) :
+    P.gluing.rel x y ↔ x = y ∨ ∃ k t,
+      (x = (P.leftParam k t).val ∧ y = (P.rightParam k (P.matching k t)).val) ∨
+        (y = (P.leftParam k t).val ∧ x = (P.rightParam k (P.matching k t)).val) := by
+  constructor
+  · rintro (rfl | ⟨k, hk, rfl⟩)
+    · exact Or.inl rfl
+    · right
+      rcases hk with hl | hr
+      · let t := (P.leftParam k).symm ⟨x, hl⟩
+        have hx : (P.leftParam k t).val = x :=
+          congrArg Subtype.val ((P.leftParam k).apply_symm_apply ⟨x, hl⟩)
+        refine ⟨k, t, Or.inl ⟨hx.symm, ?_⟩⟩
+        rw [P.gluing.flip_of_mem_left hl]
+        have hm := congrArg Subtype.val (P.matching_eq k t)
+        rwa [show P.leftParam k t = ⟨x, hl⟩ from Subtype.ext hx] at hm
+      · let t := (P.matching k).symm ((P.rightParam k).symm ⟨x, hr⟩)
+        have hx : P.rightParam k (P.matching k t) = ⟨x, hr⟩ := by
+          simp [t]
+        refine ⟨k, t, Or.inr ⟨?_, (congrArg Subtype.val hx).symm⟩⟩
+        rw [P.gluing.flip_of_mem_right hr]
+        have hm := congrArg (P.gluing.attaching k).symm (P.matching_eq k t)
+        rw [Homeomorph.symm_apply_apply, hx] at hm
+        exact (congrArg Subtype.val hm).symm
+  · rintro (rfl | ⟨k, t, ht | ht⟩)
+    · exact Or.inl rfl
+    · rcases ht with ⟨rfl, rfl⟩
+      have h := P.gluing.rel_of_mem_left (P.leftParam k t).property
+      simpa only [P.matching_eq] using h
+    · rcases ht with ⟨rfl, rfl⟩
+      have h := P.gluing.rel_of_mem_left (P.leftParam k t).property
+      exact P.gluing.isEquivalence_rel.symm (by simpa only [P.matching_eq] using h)
+
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing

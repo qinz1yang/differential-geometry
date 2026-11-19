@@ -932,6 +932,231 @@ theorem puncturedCore_ne_univ (a : T.Index) (y : Sphere 2) :
     trivial
   exact ((T.mem_puncturedCore_iff _).mp hcore a) hmem
 
+
+section PuncturedCoreTubeAPI
+
+theorem middleSphere_disjoint_puncturedCore (a : T.Index) :
+    Disjoint (T.middleSphere a) T.puncturedCore := by
+  rw [puncturedCore]
+  exact Set.disjoint_left.mpr fun x hx hx' => hx' (Set.mem_iUnion.mpr ⟨a, hx⟩)
+
+theorem tubeTop_inter_tubeBot (a : T.Index) :
+    T.tubeTop a ∩ T.tubeBot a = T.middleSphere a := by
+  rw [tubeTop, tubeBot, middleSphere, ← Set.image_inter (T.embedding a).injective]
+  congr 1
+  ext z
+  exact ⟨fun h => le_antisymm h.2 h.1, fun h => ⟨le_of_eq h.symm, le_of_eq h⟩⟩
+
+theorem tubeTop_union_tubeBot (a : T.Index) :
+    T.tubeTop a ∪ T.tubeBot a = Set.range (T.tube a) := by
+  have h : ({z : TubeDomain | 0 ≤ z.2.1} ∪ {z : TubeDomain | z.2.1 ≤ 0}) = univ := by
+    ext z
+    exact ⟨fun _ => trivial, fun _ => (le_total z.2.1 0).elim Or.inr Or.inl⟩
+  rw [tubeTop, tubeBot, ← Set.image_union, h, Set.image_univ]
+
+theorem positiveTube_inter_negativeTube (a : T.Index) :
+    T.positiveTube a ∩ T.negativeTube a = ∅ := by
+  rw [positiveTube, negativeTube, ← Set.image_inter (T.embedding a).injective]
+  rw [Set.image_eq_empty]
+  ext z
+  constructor
+  · intro h
+    have h1 : (0 : ℝ) < z.2.1 := h.1
+    have h2 : (z.2.1 : ℝ) < 0 := h.2
+    exact absurd h2 (not_lt.mpr h1.le)
+  · intro h
+    exact (h : False).elim
+
+theorem puncturedCore_eq_compl_range_union_tubeHalves :
+    T.puncturedCore = (⋃ a, range (T.tube a))ᶜ ∪
+      ⋃ a, (T.positiveTube a ∪ T.negativeTube a) := by
+  ext x
+  constructor
+  · intro hx
+    by_cases hrange : x ∈ ⋃ a, range (T.tube a)
+    · obtain ⟨a, ha⟩ := Set.mem_iUnion.mp hrange
+      have hne : (T.tubeCoord a x ha).2.1 ≠ 0 := T.tubeCoord_snd_ne_zero hx ha
+      rcases lt_or_gt_of_ne hne with hlt | hgt
+      · exact Or.inr (Set.mem_iUnion.mpr ⟨a, Or.inr ⟨T.tubeCoord a x ha, hlt,
+          T.tube_tubeCoord a x ha⟩⟩)
+      · exact Or.inr (Set.mem_iUnion.mpr ⟨a, Or.inl ⟨T.tubeCoord a x ha, hgt,
+          T.tube_tubeCoord a x ha⟩⟩)
+    · exact Or.inl hrange
+  · rintro (hx | hx)
+    · rw [T.mem_puncturedCore_iff]
+      intro a ha
+      exact hx (Set.mem_iUnion.mpr ⟨a, T.middleSphere_subset_range a ha⟩)
+    · obtain ⟨a, ha | ha⟩ := Set.mem_iUnion.mp hx
+      · exact T.positiveTube_subset_puncturedCore a ha
+      · exact T.negativeTube_subset_puncturedCore a ha
+
+theorem tubeHalves_inter_puncturedCore (a : T.Index) :
+    (T.tubeTop a ∩ T.puncturedCore) ∩ (T.tubeBot a ∩ T.puncturedCore) = ∅ := by
+  rw [← Set.not_nonempty_iff_eq_empty]
+  rintro ⟨x, hx⟩
+  have h1 : x ∈ T.tubeTop a ∩ T.tubeBot a := ⟨hx.1.1, hx.2.1⟩
+  rw [T.tubeTop_inter_tubeBot a] at h1
+  exact Set.disjoint_left.mp (T.middleSphere_disjoint_puncturedCore a) h1 hx.2.2
+
+theorem puncturedCore_pos_of_mem_tubeHalves_of_mem_tubeTop {a : T.Index} {x : M}
+    (hx : x ∈ T.puncturedCore) (htop : x ∈ T.tubeTop a)
+    (hhalves : x ∈ T.positiveTube a ∪ T.negativeTube a) : x ∈ T.positiveTube a := by
+  rcases hhalves with h | h
+  · exact h
+  · have ha : x ∈ range (T.tube a) :=
+      T.tubeBot_subset_range a (T.negativeTube_subset_tubeBot a h)
+    have hle : (T.tubeCoord a x ha).2.1 ≤ 0 :=
+      T.nonpos_tubeCoord_of_mem_tubeBot (T.negativeTube_subset_tubeBot a h) ha
+    have hne : (T.tubeCoord a x ha).2.1 ≠ 0 := T.tubeCoord_snd_ne_zero hx ha
+    have hlt : (T.tubeCoord a x ha).2.1 < 0 := lt_of_le_of_ne hle hne
+    have ha' : x ∈ range (T.tube a) := T.tubeTop_subset_range a htop
+    have hge : 0 ≤ (T.tubeCoord a x ha').2.1 := T.nonneg_tubeCoord_of_mem_tubeTop htop ha'
+    rw [T.tubeCoord_congr a x ha ha'] at hlt
+    linarith
+
+section Obstruction
+
+variable [T2Space M]
+
+private theorem not_pathConnectedSpace_of_isClosed_disjoint_cover {X : Type*} [TopologicalSpace X]
+    {P Q : Set X} (hP : IsClosed P) (hQ : IsClosed Q) (hd : Disjoint P Q)
+    (hc : P ∪ Q = univ) (hPn : P.Nonempty) (hQn : Q.Nonempty) : ¬ PathConnectedSpace X := by
+  have hPeq : P = Qᶜ := by
+    ext x
+    constructor
+    · intro hx
+      exact fun hxQ => Set.disjoint_left.mp hd hx hxQ
+    · intro hx
+      rcases (show x ∈ P ∪ Q from hc ▸ Set.mem_univ x) with h | h
+      · exact h
+      · exact absurd h hx
+  have hQeq : Q = Pᶜ := by
+    ext x
+    constructor
+    · intro hx
+      exact fun hxP => Set.disjoint_left.mp hd hxP hx
+    · intro hx
+      rcases (show x ∈ P ∪ Q from hc ▸ Set.mem_univ x) with h | h
+      · exact absurd h hx
+      · exact h
+  have hPo : IsOpen P := by rw [hPeq]; exact hQ.isOpen_compl
+  have hQo : IsOpen Q := by rw [hQeq]; exact hP.isOpen_compl
+  intro hpc
+  have hpre : IsPreconnected (univ : Set X) :=
+    (pathConnectedSpace_iff_univ.mp hpc).isConnected.isPreconnected
+  have hne : (univ ∩ P).Nonempty := by rwa [Set.univ_inter]
+  have hsub : (univ : Set X) ⊆ P := hpre.subset_left_of_subset_union hPo hQo hd (by rw [hc]) hne
+  obtain ⟨y, hy⟩ := hQn
+  exact Set.disjoint_left.mp hd (hsub (Set.mem_univ y)) hy
+
+theorem not_pathConnectedSpace_of_subset_puncturedTube {a : T.Index}
+    {S : Set ↥T.puncturedCore}
+    (hS : S ⊆ {u | (u : M) ∈ T.positiveTube a ∪ T.negativeTube a})
+    (hp : (S ∩ {u | (u : M) ∈ T.positiveTube a}).Nonempty)
+    (hn : (S ∩ {u | (u : M) ∈ T.negativeTube a}).Nonempty) :
+    ¬ PathConnectedSpace ↥S := by
+  let P : Set ↥S := {u | (u : M) ∈ T.tubeTop a}
+  let Q : Set ↥S := {u | (u : M) ∈ T.tubeBot a}
+  have hcont : Continuous fun u : ↥S => (u : M) :=
+    continuous_subtype_val.comp continuous_subtype_val
+  have hP : IsClosed P := by
+    have h_eq : P = (fun u : ↥S => (u : M)) ⁻¹' closure (T.positiveTube a) := by
+      ext u
+      simp only [P, Set.mem_ofPred_eq, Set.mem_preimage, T.closure_positiveTube a]
+    rw [h_eq]
+    exact isClosed_closure.preimage hcont
+  have hQ : IsClosed Q := by
+    have h_eq : Q = (fun u : ↥S => (u : M)) ⁻¹' closure (T.negativeTube a) := by
+      ext u
+      simp only [Q, Set.mem_ofPred_eq, Set.mem_preimage, T.closure_negativeTube a]
+    rw [h_eq]
+    exact isClosed_closure.preimage hcont
+  have hd : Disjoint P Q := by
+    rw [Set.disjoint_left]
+    intro u huP huQ
+    have h1 : (u : M) ∈ T.tubeTop a ∩ T.tubeBot a := ⟨huP, huQ⟩
+    rw [T.tubeTop_inter_tubeBot a] at h1
+    exact Set.disjoint_left.mp (T.middleSphere_disjoint_puncturedCore a) h1 u.1.2
+  have hc : P ∪ Q = univ := by
+    refine Set.eq_univ_of_forall fun u => ?_
+    rcases hS u.2 with h | h
+    · exact Or.inl (T.positiveTube_subset_tubeTop a h)
+    · exact Or.inr (T.negativeTube_subset_tubeBot a h)
+  obtain ⟨u, huS, huP⟩ := hp
+  obtain ⟨v, hvS, hvQ⟩ := hn
+  exact not_pathConnectedSpace_of_isClosed_disjoint_cover hP hQ hd hc
+    ⟨⟨u, huS⟩, T.positiveTube_subset_tubeTop a huP⟩
+    ⟨⟨v, hvS⟩, T.negativeTube_subset_tubeBot a hvQ⟩
+
+theorem not_pathConnectedSpace_puncturedTube (a : T.Index) :
+    ¬ PathConnectedSpace ↥({u : ↥T.puncturedCore |
+      (u : M) ∈ T.positiveTube a ∪ T.negativeTube a}) := by
+  have hy : Sphere 2 := ⟨EuclideanSpace.single 0 1, by simp [Sphere, PiLp.norm_single]⟩
+  let lp : Set.Icc (-2 : ℝ) 2 := ⟨1, by norm_num, by norm_num⟩
+  let ln : Set.Icc (-2 : ℝ) 2 := ⟨-1, by norm_num, by norm_num⟩
+  have hpos : T.tube a (hy, lp) ∈ T.positiveTube a := ⟨(hy, lp), by norm_num [lp], rfl⟩
+  have hneg : T.tube a (hy, ln) ∈ T.negativeTube a := ⟨(hy, ln), by norm_num [ln], rfl⟩
+  have hp : ({u : ↥T.puncturedCore |
+      (u : M) ∈ T.positiveTube a ∪ T.negativeTube a} ∩
+      {u | (u : M) ∈ T.positiveTube a}).Nonempty :=
+    ⟨⟨T.tube a (hy, lp), T.positiveTube_subset_puncturedCore a hpos⟩, Or.inl hpos, hpos⟩
+  have hn : ({u : ↥T.puncturedCore |
+      (u : M) ∈ T.positiveTube a ∪ T.negativeTube a} ∩
+      {u | (u : M) ∈ T.negativeTube a}).Nonempty :=
+    ⟨⟨T.tube a (hy, ln), T.negativeTube_subset_puncturedCore a hneg⟩, Or.inr hneg, hneg⟩
+  exact T.not_pathConnectedSpace_of_subset_puncturedTube (fun _ h => h) hp hn
+
+theorem not_pathConnectedSpace_puncturedCollar (a : T.Index) {ε : ℝ} (hε : 0 < ε) :
+    ¬ PathConnectedSpace ↥({u : ↥T.puncturedCore | (u : M) ∈ T.tube a ''
+      {z : TubeDomain | 0 < |(z.2 : ℝ)| ∧ |(z.2 : ℝ)| < ε}}) := by
+  have hy : Sphere 2 := ⟨EuclideanSpace.single 0 1, by simp [Sphere, PiLp.norm_single]⟩
+  have hδpos : 0 < min (ε / 2) 1 := lt_min (by linarith) one_pos
+  have hδlt : min (ε / 2) 1 < ε := lt_of_le_of_lt (min_le_left _ _) (by linarith)
+  let lp : Set.Icc (-2 : ℝ) 2 := ⟨min (ε / 2) 1, by
+    exact ⟨by linarith [min_le_right (ε / 2) 1], by linarith [min_le_right (ε / 2) 1]⟩⟩
+  let ln : Set.Icc (-2 : ℝ) 2 := ⟨-(min (ε / 2) 1), by
+    exact ⟨by linarith [min_le_right (ε / 2) 1], by linarith [min_le_right (ε / 2) 1]⟩⟩
+  have hpos : T.tube a (hy, lp) ∈ T.positiveTube a := ⟨(hy, lp), hδpos, rfl⟩
+  have hneg : T.tube a (hy, ln) ∈ T.negativeTube a := ⟨(hy, ln), by dsimp [ln]; linarith, rfl⟩
+  have hlp : (lp : ℝ) = min (ε / 2) 1 := rfl
+  have hln : (ln : ℝ) = -(min (ε / 2) 1) := rfl
+  have hcolpos : T.tube a (hy, lp) ∈ T.tube a ''
+      {z : TubeDomain | 0 < |(z.2 : ℝ)| ∧ |(z.2 : ℝ)| < ε} := by
+    refine ⟨(hy, lp), ?_, rfl⟩
+    change 0 < |(lp : ℝ)| ∧ |(lp : ℝ)| < ε
+    rw [hlp, abs_of_pos hδpos]
+    exact ⟨hδpos, hδlt⟩
+  have hcolneg : T.tube a (hy, ln) ∈ T.tube a ''
+      {z : TubeDomain | 0 < |(z.2 : ℝ)| ∧ |(z.2 : ℝ)| < ε} := by
+    refine ⟨(hy, ln), ?_, rfl⟩
+    change 0 < |(ln : ℝ)| ∧ |(ln : ℝ)| < ε
+    rw [hln, abs_neg, abs_of_pos hδpos]
+    exact ⟨by linarith, hδlt⟩
+  have hp : ({u : ↥T.puncturedCore | (u : M) ∈ T.tube a ''
+      {z : TubeDomain | 0 < |(z.2 : ℝ)| ∧ |(z.2 : ℝ)| < ε}} ∩
+      {u | (u : M) ∈ T.positiveTube a}).Nonempty :=
+    ⟨⟨T.tube a (hy, lp), T.positiveTube_subset_puncturedCore a hpos⟩, hcolpos, hpos⟩
+  have hn : ({u : ↥T.puncturedCore | (u : M) ∈ T.tube a ''
+      {z : TubeDomain | 0 < |(z.2 : ℝ)| ∧ |(z.2 : ℝ)| < ε}} ∩
+      {u | (u : M) ∈ T.negativeTube a}).Nonempty :=
+    ⟨⟨T.tube a (hy, ln), T.negativeTube_subset_puncturedCore a hneg⟩, hcolneg, hneg⟩
+  refine T.not_pathConnectedSpace_of_subset_puncturedTube ?_ hp hn
+  rintro u ⟨z, hz, hzu⟩
+  have hz0 : (z.2 : ℝ) ≠ 0 := abs_pos.mp hz.1
+  change (u : M) ∈ T.positiveTube a ∪ T.negativeTube a
+  rw [← hzu]
+  rcases lt_or_gt_of_ne hz0 with hlt | hgt
+  · exact Or.inr ⟨z, hlt, rfl⟩
+  · exact Or.inl ⟨z, hgt, rfl⟩
+
+end Obstruction
+
+theorem puncturedCore_eq_univ_of_isEmpty [IsEmpty T.Index] : T.puncturedCore = univ := by
+  simp [puncturedCore]
+
+
+end PuncturedCoreTubeAPI
+
 end TubeSystem
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

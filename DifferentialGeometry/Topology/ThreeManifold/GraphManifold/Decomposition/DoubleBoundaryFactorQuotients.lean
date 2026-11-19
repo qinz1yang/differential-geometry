@@ -45,7 +45,7 @@ private theorem doublePort_relation {C D : CompactCarrier.{u}}
     x' = y' ∨ ∃ t : Torus,
       (x' = Sum.inl (E.torusMap 0 t) ∧ y' = Sum.inr (F.torusMap 0 (f t))) ∨
       (y' = Sum.inl (E.torusMap 0 t) ∧ x' = Sum.inr (F.torusMap 0 (f t)))
-  rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPairing.rel_iff_params]
+  rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing.gluing_rel_iff]
   constructor
   · rintro (he | ⟨j, t, he⟩)
     · exact Or.inl he

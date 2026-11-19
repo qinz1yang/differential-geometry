@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryExteriorParentCore
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.TubeSystemCoreRetraction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryKernelParent
 
 @[expose] public section
@@ -102,7 +102,7 @@ theorem injective_coreComponent_exterior {P Q D N : OrientedThreeStage.{u}}
       ((continuous_const.prodMk ((continuous_subtype_val.comp continuous_subtype_val).subtype_mk hpc)) :
         Continuous fun y : K => ((1 : I), (⟨y.1.1, hpc y⟩ : T.puncturedCore)))
   have hwO : ∀ y : K, T.coreFun ((1 : I), y.1.1) ∈ Oᶜ := fun y =>
-    coreFun_one_not_mem T hO hOc (hpc y) y.1.2
+    DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem.coreFun_one_not_mem T hO hOc (hpc y) y.1.2
   have hwcore : ∀ y : K, T.coreFun ((1 : I), y.1.1) ∈ T.core := fun y =>
     T.coreFun_mem_core (p := ((1 : I), y.1.1)) (hpc y)
   let g : C(↥K, ↥Oᶜ) := ⟨fun y => ⟨T.coreFun ((1 : I), y.1.1), hwO y⟩,

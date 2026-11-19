@@ -24,33 +24,6 @@ namespace TubeSystem
 
 variable {M : Type u} [TopologicalSpace M] (T : TubeSystem M)
 
-theorem tubeTop_inter_tubeBot (a : T.Index) :
-    T.tubeTop a ∩ T.tubeBot a = T.middleSphere a := by
-  rw [tubeTop, tubeBot, middleSphere, ← Set.image_inter (T.embedding a).injective]
-  congr 1
-  ext z
-  exact ⟨fun h => le_antisymm h.2 h.1, fun h => ⟨le_of_eq h.symm, le_of_eq h⟩⟩
-
-theorem tubeTop_union_tubeBot (a : T.Index) :
-    T.tubeTop a ∪ T.tubeBot a = Set.range (T.tube a) := by
-  have h : ({z : TubeDomain | 0 ≤ z.2.1} ∪ {z : TubeDomain | z.2.1 ≤ 0}) = univ := by
-    ext z
-    exact ⟨fun _ => trivial, fun _ => (le_total z.2.1 0).elim Or.inr Or.inl⟩
-  rw [tubeTop, tubeBot, ← Set.image_union, h, Set.image_univ]
-
-theorem positiveTube_inter_negativeTube (a : T.Index) :
-    T.positiveTube a ∩ T.negativeTube a = ∅ := by
-  rw [positiveTube, negativeTube, ← Set.image_inter (T.embedding a).injective]
-  rw [Set.image_eq_empty]
-  ext z
-  constructor
-  · intro h
-    have h1 : (0 : ℝ) < z.2.1 := h.1
-    have h2 : (z.2.1 : ℝ) < 0 := h.2
-    exact absurd h2 (not_lt.mpr h1.le)
-  · intro h
-    exact (h : False).elim
-
 section Alignment
 
 variable {M : Type u} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace M]

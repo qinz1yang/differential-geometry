@@ -73,7 +73,7 @@ theorem boundaryCappingLeftInterior_avoidsClosedCaps (x : C1.Carrier)
   have hr := Quotient.exact he
   change (P0).gluing.rel
     (Sum.inr (B.sphere i (z, halfZero))) (Sum.inl x) at hr
-  have hr' := (TorusPairing.rel_iff_params (P0)
+  have hr' := (TorusPairing.gluing_rel_iff (P0)
     (Sum.inr (B.sphere i (z, halfZero))) (Sum.inl x)).mp hr
   rcases hr' with he | ⟨j, t, h | h⟩
   · exact Sum.inr_ne_inl he
