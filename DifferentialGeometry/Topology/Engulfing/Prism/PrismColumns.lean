@@ -60,7 +60,7 @@ theorem exists_prism_engulfing_relative_columns {Y Z : Type*}
   have hrboundary (z : F) (hz : z.1 ∈ frontier F) : r z = g z :=
     le_antisymm (hrg z) ((hboundary z hz) ▸ hfr z)
   apply exists_transverse_semicontinuous_prism_engulfing_keeping o hF
-    hf.lowerSemicontinuous hr hg hfr hrg hrboundary hU hW hA hAU
+    hf.lowerSemicontinuous hr hg hfr hrboundary hU hW hA hAU
   · intro z t ht
     by_cases hz : z ∈ J
     · exact hcolumns z hz t ⟨ht.1, ht.2.trans (hrg z)⟩

@@ -5672,15 +5672,14 @@ theorem lie_correction_zero_normal_form {n : ℕ} (ig cg f : Fin n → Fin n →
     (f := f) hcol higs hcgs hgbe hdgs2 hga1e hga0s hgbgs i j]
   rw [mixedBackgroundHalfBlock_eq (ig := ig) (cg := cg) (dg := dg) (gb := gb) (ga1 := ga1) (ga0 := ga0) (gbg := gbg)
     (f := f) hcol higs hcgs hgbe hdgs2 hga1e hga0s hgbgs j i]
-  linear_combination (zero_order_vector_correction_normal_form ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
-    hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige
-    hgbe hdgbe i j) + (metric_derivative_block_normal_form ig f dig ga0 ga1 dga0 dga1 hfs i j) + (connection_square_block_normal_form ig f ga0 ga1 hfs i j) +
+  linear_combination (zero_order_vector_correction_normal_form ig cg f dig ga1 gbg dga1 dgbg higs hcgs hfs
+    hga1s hgbgs hdga1s hdgbgs i j) + (metric_derivative_block_normal_form ig f dig ga0 ga1 dga0 dga1 hfs i j) + (connection_square_block_normal_form ig f ga0 ga1 hfs i j) +
     (2 : ℝ) * (mixed_background_connection_block_normal_form ig cg f ga0 ga1 gbg higs hcgs hga1s hgbgs i j) + (2 : ℝ) *
     (mixed_background_connection_block_normal_form_swap ig cg f ga0 ga1 gbg higs hcgs hga1s hgbgs i j) +
     (background_deTurck_connection_block_normal_form ig f ga0 ga1 gbg hfs hga0s hga1s i j) +
     (curvature_contraction_block_normal_form (ig := ig) (ga0 := ga0) (dga0 := dga0) (f := f) higs hga0s hdga0s i j) -
-    (zero_order_correction_normal_form ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2 hga0s hga1s
-    hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe hdgbe i j) +
+    (zero_order_correction_normal_form ig cg f dg dig ga1 gbg gb dga1 dgbg dgb higs hcgs hfs hga1s
+    hgbgs hdigs hcol i j) +
     (nf_t2h (ig := ig) (ga0 := ga0) (dga0 := dga0) (f := f) (f3 := f3) higs hga0s hdga0s hfs i j) +
     (first_derivative_remainder_normal_form ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs hdgs2 hga0s hga1s
     hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e hdige hgbe hdgbe i j) +
