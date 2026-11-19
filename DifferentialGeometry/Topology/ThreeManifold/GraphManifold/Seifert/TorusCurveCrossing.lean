@@ -36,7 +36,7 @@ theorem torusCover_mem_of_band {U : Set Torus} (hU : IsOpen U) (hαU : range alp
   exact hεU ⟨⟨by linarith [Int.fract_nonneg p.1], by linarith [Int.fract_lt_one p.1]⟩,
     ⟨hp.1, hp.2⟩⟩
 
-theorem exists_torusMatrix_eq_shear_of_eqOn (φ : TDiff) {U : Set Torus} (hU : IsOpen U)
+private theorem exists_torusMatrix_eq_shear_of_eqOn (φ : TDiff) {U : Set Torus} (hU : IsOpen U)
     (hαU : range alphaCircle ⊆ U) (hφU : ∀ p ∈ U, φ p = p) :
     ∃ n : ℤ, torusMatrix φ = !![1, n; 0, 1] := by
   obtain ⟨ε, hε, hεU⟩ := torusCover_mem_of_band hU hαU
@@ -145,7 +145,7 @@ def HasSameSideArcIn (f : Circle → Circle) (s : Circle) (I : Set ℝ) : Prop :
 
 variable {f : Circle → Circle} {g : ℝ → ℝ}
 
-theorem cexp_eq_cexp_iff_sub {σ x : ℝ} : cexp x = cexp σ ↔ ∃ k : ℤ, x - σ = k := by
+private theorem cexp_eq_cexp_iff_sub {σ x : ℝ} : cexp x = cexp σ ↔ ∃ k : ℤ, x - σ = k := by
   rw [cexp_eq_cexp_iff]
   constructor
   · rintro ⟨n, hn⟩
@@ -153,7 +153,7 @@ theorem cexp_eq_cexp_iff_sub {σ x : ℝ} : cexp x = cexp σ ↔ ∃ k : ℤ, x 
   · rintro ⟨n, hn⟩
     exact ⟨n, by linarith⟩
 
-theorem deriv_ne_zero_of_mfderiv_ne_zero (hf : ContMDiff (𝓡 1) (𝓡 1) ∞ f)
+private theorem deriv_ne_zero_of_mfderiv_ne_zero (hf : ContMDiff (𝓡 1) (𝓡 1) ∞ f)
     (hg : ContDiff ℝ ∞ g) (hfg : ∀ t, f (cexp t) = cexp (g t)) {t : ℝ}
     (hd : mfderiv (𝓡 1) (𝓡 1) f (cexp t) ≠ 0) : deriv g t ≠ 0 := by
   intro h0
@@ -216,7 +216,7 @@ theorem heightOnCircle_cexp {φ : TDiff} {Φ : ℝ × ℝ → ℝ × ℝ}
     exact Prod.ext rfl cexp_zero.symm
   rw [heightOnCircle, hα, hlift, torusCover_eq]
 
-theorem forall_heightOnCircle_ne_of_not_hasSameSideArc (φ : TDiff) (h : torusMatrix φ = 1)
+private theorem forall_heightOnCircle_ne_of_not_hasSameSideArc (φ : TDiff) (h : torusMatrix φ = 1)
     {s : Circle} (hs : IsRegularHeight φ s) (hno : ¬ HasSameSideArcIn (heightOnCircle φ) s univ) :
     ∀ z, heightOnCircle φ z ≠ s := by
   obtain ⟨Φ, hΦ, hlift, hdeck⟩ := exists_torusLift φ

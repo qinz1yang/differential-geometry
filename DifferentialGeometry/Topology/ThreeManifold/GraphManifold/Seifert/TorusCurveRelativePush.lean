@@ -24,7 +24,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 open AnnulusStraightening
 
-theorem exists_relative_bigon (Ψ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ))
+private theorem exists_relative_bigon (Ψ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ))
     (hdeck : ∀ (p : ℝ × ℝ) (m n : ℤ), Ψ (p.1 + m, p.2 + n) = ((Ψ p).1 + m, (Ψ p).2 + n))
     {ε₀ : ℝ} (hε₀ : 0 < ε₀) (hband : ∀ p : ℝ × ℝ, |p.1| < ε₀ → Ψ p = p)
     (σ : ℝ) (γ : ℝ → ℝ × ℝ) (hγ : ∀ t, γ t = Ψ (t, 0))
@@ -373,7 +373,7 @@ theorem exists_relative_bigon (Ψ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ))
       constructor <;> linarith only [hm.2.1, hm.2.2]
     exact ⟨hn, hm.1⟩
 
-def sgnSwap (ζ : ℤ) (hζ : ζ * ζ = 1) : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ) where
+private def sgnSwap (ζ : ℤ) (hζ : ζ * ζ = 1) : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ) where
   toFun p := (p.2, (ζ : ℝ) * p.1)
   invFun q := ((ζ : ℝ) * q.2, q.1)
   left_inv p := by
@@ -389,11 +389,11 @@ section SgnSwap
 
 variable {ζ : ℤ} {hζ : ζ * ζ = 1}
 
-theorem sgnSwap_apply (p : ℝ × ℝ) : sgnSwap ζ hζ p = (p.2, (ζ : ℝ) * p.1) := rfl
+private theorem sgnSwap_apply (p : ℝ × ℝ) : sgnSwap ζ hζ p = (p.2, (ζ : ℝ) * p.1) := rfl
 
-theorem sgnSwap_symm_apply (q : ℝ × ℝ) : (sgnSwap ζ hζ).symm q = ((ζ : ℝ) * q.2, q.1) := rfl
+private theorem sgnSwap_symm_apply (q : ℝ × ℝ) : (sgnSwap ζ hζ).symm q = ((ζ : ℝ) * q.2, q.1) := rfl
 
-theorem sgnSwap_image_segment (u v : ℝ × ℝ) :
+private theorem sgnSwap_image_segment (u v : ℝ × ℝ) :
     sgnSwap ζ hζ '' segment ℝ u v = segment ℝ (sgnSwap ζ hζ u) (sgnSwap ζ hζ v) := by
   rw [segment_eq_image_lineMap, segment_eq_image_lineMap, image_image]
   refine image_congr fun r _ => ?_
@@ -403,7 +403,7 @@ theorem sgnSwap_image_segment (u v : ℝ × ℝ) :
   · simp only [Prod.fst_add, Prod.smul_fst, Prod.snd_add, Prod.smul_snd, smul_eq_mul]
     ring
 
-theorem sgnSwap_bigonRegion (γ : ℝ → ℝ × ℝ) (a b : ℝ) :
+private theorem sgnSwap_bigonRegion (γ : ℝ → ℝ × ℝ) (a b : ℝ) :
     sgnSwap ζ hζ '' bigonRegion γ a b = bigonRegion (fun t => sgnSwap ζ hζ (γ t)) a b := by
   refine bigonRegion_image (sgnSwap ζ hζ).toHomeomorph ?_
   unfold bigonCurveSet
@@ -415,7 +415,7 @@ theorem sgnSwap_bigonRegion (γ : ℝ → ℝ × ℝ) (a b : ℝ) :
 
 end SgnSwap
 
-theorem exists_isotopic_beta_push_of_sign (φ : TDiff)
+private theorem exists_isotopic_beta_push_of_sign (φ : TDiff)
     {Φ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ)} (hlift : ∀ p, φ (torusCover p) = torusCover (Φ p))
     (hper : ∀ (p : ℝ × ℝ) (m n : ℤ), Φ (p.1 + m, p.2 + n) = ((Φ p).1 + m, (Φ p).2 + n))
     {ε₀ : ℝ} (hε₀ : 0 < ε₀) (hband : ∀ p : ℝ × ℝ, |p.2| < ε₀ → Φ p = p)
@@ -623,7 +623,7 @@ theorem exists_isotopic_beta_push_of_sign (φ : TDiff)
   · exact torusCover_not_mem_image_of_int hNo2 (k := 0) (by simp) (hCN hx)
   · exact fun hw => ((hiff w).mp hw).1
 
-theorem exists_isotopic_beta_push_add_two (φ : TDiff) (h : torusMatrix φ = 1) {U : Set Torus}
+private theorem exists_isotopic_beta_push_add_two (φ : TDiff) (h : torusMatrix φ = 1) {U : Set Torus}
     (hU : IsOpen U) (hαU : range alphaCircle ⊆ U) (hφU : ∀ p ∈ U, φ p = p) {s : Circle}
     (hs : ∀ w, (φ (betaCircle w)).1 = s →
       mfderiv (𝓡 1) (𝓡 1) (fun w => (φ (betaCircle w)).1) w ≠ 0)
@@ -759,7 +759,7 @@ theorem exists_isotopic_beta_push (φ : TDiff) (h : torusMatrix φ = 1) (U : Set
       rw [this, hg₁, hσ]⟩
   exact ⟨ψ, hψ, hU', hreg, by omega⟩
 
-theorem exists_isotopic_eqOn_nhds_axes (φ : TDiff) (h : torusMatrix φ = 1) {U : Set Torus}
+private theorem exists_isotopic_eqOn_nhds_axes (φ : TDiff) (h : torusMatrix φ = 1) {U : Set Torus}
     (hU : IsOpen U) (hαU : range alphaCircle ⊆ U) (hφU : ∀ p ∈ U, φ p = p) :
     ∃ ψ : TDiff, IsotopicDiffeomorph φ ψ ∧ ∃ V : Set Torus, IsOpen V ∧
       range alphaCircle ∪ range betaCircle ⊆ V ∧ ∀ p ∈ V, ψ p = p :=
