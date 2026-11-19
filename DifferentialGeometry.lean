@@ -8709,7 +8709,6 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveGeneralAp
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveGeneralConcavity
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveGeneralShift
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveGeneralShiftApplications
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveGeneralSteps
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveHinge
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveInteriorRays
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveMaximalSet
