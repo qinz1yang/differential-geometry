@@ -1101,7 +1101,7 @@ variable (g₀ g₁ : SmoothRiemannianMetric I M)
 
 omit [NeZero (Module.finrank ℝ E)] [TopologicalSpace M] [CompactSpace M] [T2Space M]
     [SigmaCompactSpace M] in
-private lemma toModel_vec3_slot1_sum_smul (_x : M)
+private lemma toModel_vec3_slot1_sum_smul
     (Zm : Tensor0SModel 3 ℝ E) (d : ℕ) (t : Fin d → ℝ) (u : Fin d → E) (a b : E) :
     Zm ![a, ∑ c, t c • u c, b] = ∑ c, t c * Zm ![a, u c, b] := by
   classical
@@ -1299,7 +1299,7 @@ private lemma qCommContractionWeights_unitModel_eq_kernel (P : SmoothCcTensor g�
     rw [← koszulCovecCc_unitModel_eq_connectionDifference_g1_inner (I := I) (M := M) g₀ g₁ P htie x
       (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x q p) v0 v1]
     conv_lhs => rw [hexp q p]
-    exact toModel_vec3_slot1_sum_smul (E := E) x
+    exact toModel_vec3_slot1_sum_smul (E := E)
       (unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ P) x)
       (Module.finrank ℝ E)
       (fun e => g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x q p)
@@ -1318,7 +1318,7 @@ private lemma qCommContractionWeights_unitModel_eq_kernel (P : SmoothCcTensor g�
     rw [← koszulCovecCc_unitModel_eq_connectionDifference_g1_inner (I := I) (M := M) g₀ g₁ P htie x
       (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0) p v1]
     conv_lhs => rw [hexp q v0]
-    exact toModel_vec3_slot1_sum_smul (E := E) x
+    exact toModel_vec3_slot1_sum_smul (E := E)
       (unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ P) x)
       (Module.finrank ℝ E)
       (fun e => g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0)

@@ -146,8 +146,6 @@ private lemma mfderiv_triv_symm_const_eq_fderiv_scalarOnE
 private lemma fderiv_chartSmoothExt_apply_eq_fderiv_scalarOnE
     [I.Boundaryless]
     (α : M) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
-    (_hf_support : tsupport f ⊆ (chartAt H α).source)
-    (_hf_compact : IsCompact (tsupport f))
     {y : EuclN_E}
     (hy : y ∈ DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
       (I := I) (M := M) α)
@@ -229,8 +227,6 @@ private lemma sq_fderiv_chartSmoothExt_apply_le_g_inner_mul
     [I.Boundaryless]
     (g : DifferentialGeometry.SmoothRiemannianMetric I M)
     (α : M) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
-    (hf_support_chart : tsupport f ⊆ (chartAt H α).source)
-    (hf_compact : IsCompact (tsupport f))
     {y : EuclN_E}
     (hy : y ∈ DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
       (I := I) (M := M) α)
@@ -270,7 +266,7 @@ private lemma sq_fderiv_chartSmoothExt_apply_le_g_inner_mul
   have hf_diff : MDifferentiableAt I 𝓘(ℝ, ℝ) f x :=
     hf.mdifferentiable (by simp) x
   have h_fderiv_eq_chain := fderiv_chartSmoothExt_apply_eq_fderiv_scalarOnE
-    (I := I) (M := M) α hf hf_support_chart hf_compact (y := y) hy i
+    (I := I) (M := M) α hf (y := y) hy i
   set v_E : E := (toEuclidean (E := E) : E ≃L[ℝ] EuclN_E).symm
     (EuclideanSpace.single i (1 : ℝ)) with hv_E_def
   have h_mfderiv_eq :
@@ -551,7 +547,7 @@ private lemma abs_fderiv_chartSmoothExt_apply_pou_mul_le
         (I := I) (M := M) α
   · set x : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y) with hx_def
     have h_sq_bound := sq_fderiv_chartSmoothExt_apply_le_g_inner_mul (I := I) (M := M) g
-      α hf_smooth hf_support_chart hf_compact (y := y) hy_in i
+      α hf_smooth (y := y) hy_in i
     have h_lhs_nn : 0 ≤ |fderiv ℝ
         (Chart.smoothExtension
           (I := I) (M := M) α f) y (EuclideanSpace.single i (1 : ℝ))| := abs_nonneg _
@@ -823,9 +819,6 @@ private lemma abs_fderiv_chartSmoothExt_apply_pou_mul_le_indicator
         rw [h_eq]
         exact tsupport_smul_subset_left
           (f := fun z : M => ((ρ : C^∞⟮I, M; ℝ⟯) : M → ℝ) z) (g := u)
-      have hf_support_chart : tsupport f ⊆ (chartAt H α).source :=
-        hf_support.trans (DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M α)
-      have hf_compact : IsCompact (tsupport f) := (isClosed_tsupport _).isCompact
       have hx_off_f : x ∉ tsupport f := fun hin => hx_Kα (hf_support hin)
       have h_grad_zero : DifferentialGeometry.Geometry.Operator.gradFun
           (I := I) g f x = 0 := by
@@ -836,7 +829,7 @@ private lemma abs_fderiv_chartSmoothExt_apply_pou_mul_le_indicator
         exact DifferentialGeometry.Geometry.Operator.gradFun_eq_zero_of_eventuallyEq_zero
           (I := I) g heqz
       have h_sq := sq_fderiv_chartSmoothExt_apply_le_g_inner_mul (I := I) (M := M) g
-        α hf_smooth hf_support_chart hf_compact (y := y) hy_in i
+        α hf_smooth (y := y) hy_in i
       simp only at h_sq
       have h_inner_zero : g.inner x
           (DifferentialGeometry.Geometry.Operator.gradFun (I := I) g f x)

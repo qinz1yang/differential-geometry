@@ -292,7 +292,7 @@ private lemma exists_bound_g_norm_gradFun
 private lemma eLpNorm_g_norm_gradFun_chart_local_lt_top_smooth
     [CompactSpace M] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
     (g : DifferentialGeometry.SmoothRiemannianMetric I M)
-    {p : ℝ≥0∞} (_hp_one : 1 ≤ p) (α : M)
+    {p : ℝ≥0∞} (α : M)
     {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u) :
     eLpNorm (Set.indicator (chartAt H α).source
         (fun x : M => Real.sqrt
@@ -373,7 +373,7 @@ theorem eLpNorm_g_norm_gradFun_chart_local_le_const_mul_wkpNormChart_smooth
   let : MeasurableSpace M := borel M
   have : BorelSpace M := ⟨rfl⟩
   have h_lt_top := eLpNorm_g_norm_gradFun_chart_local_lt_top_smooth
-    (I := I) (M := M) g hp_one α hu_smooth
+    (I := I) (M := M) (p := p) g α hu_smooth
   have hu_chart : MemWkpChart (I := I) (M := M) 1 p u :=
     DifferentialGeometry.Analysis.Sobolev.Equivalence.MemWkpChart_of_contMDiff
       (I := I) (M := M) hp_one hu_smooth

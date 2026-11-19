@@ -366,7 +366,7 @@ private lemma eLpNorm_Eu_dR_Ev_bound
 
 private lemma per_chart_bilinear_bound
     [CompactSpace M] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
-    {p : ℝ≥0∞} (hp_one : 1 ≤ p) (_hp_top : p ≠ (⊤ : ℝ≥0∞)) (α : M) :
+    {p : ℝ≥0∞} (hp_one : 1 ≤ p) (α : M) :
     ∃ Bα : ℝ, 0 ≤ Bα ∧
       ∀ {u v : M → ℝ}, ContMDiff I 𝓘(ℝ, ℝ) ∞ u → ContMDiff I 𝓘(ℝ, ℝ) ∞ v →
         ∀ {uMax vMax : ℝ}, 0 ≤ uMax → 0 ≤ vMax →
@@ -820,7 +820,6 @@ private lemma mul_smooth_chart_bound_explicit_form
   have hp_enn_one : (1 : ℝ≥0∞) ≤ ENNReal.ofReal p := by
     rw [show (1 : ℝ≥0∞) = ENNReal.ofReal 1 from by simp]
     exact ENNReal.ofReal_le_ofReal hp_one
-  have hp_enn_top : ENNReal.ofReal p ≠ (⊤ : ℝ≥0∞) := ENNReal.ofReal_ne_top
   set S : Finset M := DifferentialGeometry.Integral.Measure.chartAtlasPOUFinset
     (I := I) (M := M) with hS_def
   have h_per_α : ∀ α ∈ S, ∃ Bα : ℝ, 0 ≤ Bα ∧
@@ -846,7 +845,7 @@ private lemma mul_smooth_chart_bound_explicit_form
                   (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α v)
                 (chartTargetEuclid (I := I) (M := M) α) +
             ENNReal.ofReal (Bα * uMax * vMax) := fun α _ =>
-    per_chart_bilinear_bound (I := I) (M := M) hp_enn_one hp_enn_top α
+    per_chart_bilinear_bound (I := I) (M := M) hp_enn_one α
   set Bfun : M → ℝ := fun α =>
     if hα : α ∈ S then Classical.choose (h_per_α α hα) else 0 with hBfun_def
   have hBfun_eq_of_mem : ∀ α (hα : α ∈ S), Bfun α = Classical.choose (h_per_α α hα) := by

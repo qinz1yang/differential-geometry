@@ -22,7 +22,7 @@ local notation "E" => EuclideanSpace ℝ (Fin d)
 private theorem cross_2_pointwise_bound_nonsmooth
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     (g : Fin d → E → ℝ)
-    {η : E → ℝ} (_hη : ContDiff ℝ (⊤ : ℕ∞) η)
+    {η : E → ℝ}
     (hη_range : Set.range η ⊆ Set.Icc (0 : ℝ) 1)
     (i j k : Fin d)
     {Ω' : Set E} {M : ℝ} (hM_nn : 0 ≤ M)
@@ -376,7 +376,7 @@ theorem coefficient_difference_quotient_mixed_term_bound_nonsmooth_quantitative
   have hpoint (i j : Fin d) (x : E) :
       |F i j x| ≤ (ε / n) * P j x + b * Q i x := by
     simpa only [F, P, Q, b, mul_assoc] using
-      cross_2_pointwise_bound_nonsmooth (d := d) B g hη hη_range i j k hM.1 hM.2
+      cross_2_pointwise_bound_nonsmooth (d := d) B g hη_range i j k hM.1 hM.2
         (hh_support_in_Ω' hh_le) ha_pos x
   have hraw := cross2_abs_sum_integral_bound (volume : Measure E) F P Q
     (ε / n) b hF hP hQ hpoint

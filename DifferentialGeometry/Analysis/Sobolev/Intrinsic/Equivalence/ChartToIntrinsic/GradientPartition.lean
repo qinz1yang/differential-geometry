@@ -39,7 +39,7 @@ open DifferentialGeometry.Analysis.Sobolev.IntrinsicLp
 
 private lemma gradFun_eq_zero_off_tsupport_smooth
     (g : DifferentialGeometry.SmoothRiemannianMetric I M)
-    {f : M → ℝ} (_hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {x : M}
+    {f : M → ℝ} {x : M}
     (hx : x ∉ tsupport f) :
     DifferentialGeometry.Geometry.Operator.gradFun (I := I) g f x =
       (0 : TangentSpace I x) := by
@@ -74,11 +74,11 @@ lemma gNormGrad_nonneg
 
 lemma gNormGrad_eq_zero_of_notMem_tsupport
     (g : DifferentialGeometry.SmoothRiemannianMetric I M)
-    {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {x : M}
+    {f : M → ℝ} {x : M}
     (hx : x ∉ tsupport f) :
     gNormGrad (I := I) (M := M) g f x = 0 := by
   unfold gNormGrad
-  rw [gradFun_eq_zero_off_tsupport_smooth (I := I) (M := M) g hf hx]
+  rw [gradFun_eq_zero_off_tsupport_smooth (I := I) (M := M) g hx]
   simp
 
 private lemma gradFun_eq_sum_gradFun_pou_mul

@@ -134,8 +134,7 @@ private lemma contDiffAt_smoothExtension_of_mem_target
 
 omit [IsManifold I ∞ M] in
 private lemma smoothExtension_eq_zero_off_image_tsupport
-    (α : M) {f : M → ℝ}
-    (_hf_support : tsupport f ⊆ (chartAt H α).source) {y : EuclN}
+    (α : M) {f : M → ℝ} {y : EuclN}
     (hy_off : y ∉ (toEuclidean (E := E)) ''
         ((extChartAt I α) '' (tsupport f))) :
     smoothExtension (I := I) (M := M) α f y = 0 := by
@@ -182,7 +181,7 @@ lemma contDiff_smoothExtension
       (f := fun _ : EuclN => (0 : ℝ)) contDiffAt_const
     filter_upwards [hK_compl_open.mem_nhds hy_off] with z hz
     exact smoothExtension_eq_zero_off_image_tsupport
-      (I := I) (M := M) α (f := f) hf_support hz
+      (I := I) (M := M) α (f := f) hz
 
 omit [IsManifold I ∞ M] in
 lemma hasCompactSupport_smoothExtension
@@ -199,7 +198,7 @@ lemma hasCompactSupport_smoothExtension
   by_contra hyK
   apply hy_support
   exact smoothExtension_eq_zero_off_image_tsupport
-    (I := I) (M := M) α (f := f) hf_support hyK
+    (I := I) (M := M) α (f := f) hyK
 
 omit [FiniteDimensional ℝ E] in
 lemma iteratedFDeriv_bound_of_compactSupport
@@ -367,7 +366,7 @@ lemma tsupport_smoothExtension_subset_image
     by_contra hyK
     apply hy
     exact smoothExtension_eq_zero_off_image_tsupport (I := I) (M := M) α
-      (f := f) hf_support hyK
+      (f := f) hyK
   rw [tsupport]
   exact hK_closed.closure_subset_iff.mpr h_support_sub
 

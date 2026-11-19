@@ -64,7 +64,6 @@ private lemma riemannianFiberNormSq_deTurckPrincipalCometricCoeff_sub_le
     (hδb : metricCauchySchwarzBound (I := I) (M := M) g₀ hb δb)
     (hδab_nn : 0 ≤ δab)
     (hδab : metricCauchySchwarzBound (I := I) (M := M) g₀ (fun y => ha y - hb y) δab)
-    (_hδa_nn : 0 ≤ δa)
     (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x
         ((deTurckPrincipalCometricCoeff (I := I) (M := M) g₀ ga
@@ -284,7 +283,7 @@ private theorem deTurckPhiTotPath_integrand_fibreSupremum_le
     rw [hΔt_def, hΔ1_def]
     exact riemannianFiberNormSq_deTurckPrincipalCometricCoeff_sub_le (I := I) (M := M) g₀ g_t g₁ _ _
       htie_t htie_1 htδ_lt hδa hδ_lt hδ0 hδT
-      (mul_nonneg (sub_nonneg.mpr ht1) hδ0) hδab htδ_nn x
+      (mul_nonneg (sub_nonneg.mpr ht1) hδ0) hδab x
   have hdev_sqrt : Real.sqrt (riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x
       ((Δt - Δ1).toSection x)) ≤
       fC * ((1 - t) * δ / ((1 - t * δ) * (1 - δ))) := by

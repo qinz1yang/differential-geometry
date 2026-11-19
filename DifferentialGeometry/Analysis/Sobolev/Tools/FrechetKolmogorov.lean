@@ -405,7 +405,7 @@ private lemma integrable_of_memLp_compactSupport
 
 omit [NeZero d] in
 private lemma convolution_support_subset_cthickening
-    {ε : ℝ} (_hε : 0 ≤ ε)
+    {ε : ℝ}
     {K : Set E} {u η : E → ℝ}
     (hu_support : ∀ x, x ∉ K → u x = 0)
     (hη_support : Function.support η ⊆ Metric.closedBall (0 : E) ε) (x : E)

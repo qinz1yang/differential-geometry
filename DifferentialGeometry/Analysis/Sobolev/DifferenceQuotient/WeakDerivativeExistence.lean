@@ -543,8 +543,7 @@ omit [NeZero d] in
 
 omit [NeZero d] in
 private lemma diffQuot_eq_zero_of_notMem_cthickening_local
-    {φ : E → ℝ} (_hφ_support : HasCompactSupport φ)
-    (k : Fin d) {h₀ : ℝ} (_hh₀ : 0 ≤ h₀) {h : ℝ} (hh_bd : |h| ≤ h₀) :
+    {φ : E → ℝ} (k : Fin d) {h₀ : ℝ} {h : ℝ} (hh_bd : |h| ≤ h₀) :
     ∀ x : E, x ∉ Metric.cthickening h₀ (tsupport φ) →
       diffQuot k h φ x = 0 := by
   intro x hx
@@ -618,7 +617,6 @@ private lemma tendsto_integral_w_diffQuot_phi_local
       exact hLip_apply
   obtain ⟨L, _hL_nn, hLip⟩ := h_lip
   set h₀ : ℝ := 1 with h₀_def
-  have hh₀_nn : (0 : ℝ) ≤ h₀ := by simp [h₀_def]
   have hN : ∀ᶠ n in atTop, |hₙ n| ≤ h₀ := by
     have hAbs : Tendsto (fun n => |hₙ n|) atTop (𝓝 0) := by
       have := hₙ_tendsto.abs; simpa using this
@@ -681,8 +679,7 @@ private lemma tendsto_integral_w_diffQuot_phi_local
       linarith
     · have h_neg_h_bd : |-(hₙ n)| ≤ h₀ := by rw [abs_neg]; exact hn
       have hdq_zero : diffQuot k (-(hₙ n)) φ x = 0 :=
-        diffQuot_eq_zero_of_notMem_cthickening_local (d := d) hφ_support k hh₀_nn
-          h_neg_h_bd x hx
+        diffQuot_eq_zero_of_notMem_cthickening_local (d := d) k h_neg_h_bd x hx
       rw [hdq_zero, mul_zero, norm_zero]
       simp [bound, Set.indicator_of_notMem hx]
   have h_pointwise_convergence :

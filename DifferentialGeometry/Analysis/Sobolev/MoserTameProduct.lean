@@ -839,7 +839,7 @@ private theorem l2Norm_le_sup_mul_sqrt_vol
 
 omit [BoundarylessManifold I M] in
 private theorem l2Interp_pow_iteratedCovGrad
-    (g : SmoothRiemannianMetric I M) (s k : ℕ) (_hk : 1 ≤ k) :
+    (g : SmoothRiemannianMetric I M) (s k : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ (u : Integral.L2.SmoothCcTensor g 0 s) (Λ₀ : ℝ), 0 ≤ Λ₀ →
         (∀ x : M, riemannianFiberNormSq (I := I) (M := M) g 0 s x (u.toSection x) ≤ Λ₀ ^ 2) →
@@ -917,7 +917,7 @@ theorem exists_gagliardoNirenberg_iteratedCovGrad_l2Norm_le
               (Integral.L2.tensorL2Norm (I := I) g 0 (s + k)
                   (DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad
                     (I := I) g 0 s k u).toFun) ^ ((j : ℝ) / k) := by
-  obtain ⟨C, hC0, hC⟩ := l2Interp_pow_iteratedCovGrad (I := I) (M := M) g s k hk
+  obtain ⟨C, hC0, hC⟩ := l2Interp_pow_iteratedCovGrad (I := I) (M := M) g s k
   refine ⟨C, hC0, ?_⟩
   intro u Λ₀ hΛ₀ hsup j hj0 hjk
   have hk0 : (k : ℕ) ≠ 0 := by omega

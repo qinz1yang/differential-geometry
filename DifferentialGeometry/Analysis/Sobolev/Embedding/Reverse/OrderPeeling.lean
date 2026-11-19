@@ -1622,7 +1622,7 @@ private lemma reverse_per_alpha_inner_bound
                     (Fin (Module.finrank ℝ E)) ℝ (basisIdx i))| ^ 2)
           ∂(volume : Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))))
 
-@[reducible] private def reverseRhsInner (g : SmoothRiemannianMetric I M) (r s _k : ℕ)
+@[reducible] private def reverseRhsInner (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : SmoothCcTensor g r s) (α : M) (i : ℕ) : ℝ≥0∞ :=
   ∑ IJ : (Fin r → Fin (Module.finrank ℝ E)) ×
       (Fin (s + (0 + i)) → Fin (Module.finrank ℝ E)),
@@ -1665,7 +1665,7 @@ private lemma exists_tensorPouSobolevHsNormSq_le
   have h_perα : ∀ α : M,
       (reverseLhsInner (I := I) (M := M) g r s k T α) ≤
         ENNReal.ofReal Cmax * ∑ i ∈ Finset.range (2 * k + 1),
-          reverseRhsInner (I := I) (M := M) g r s k T α i := by
+          reverseRhsInner (I := I) (M := M) g r s T α i := by
     intro α
     by_cases hα : α ∈ actF
     · have hbound := reverse_per_alpha_inner_bound (I := I) (M := M) g r s k T α

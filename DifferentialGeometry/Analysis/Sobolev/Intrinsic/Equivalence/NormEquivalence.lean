@@ -574,7 +574,6 @@ private lemma gNormGrad_pou_mul_le_indicator_sqrt
   set ρ : C^∞⟮I, M; ℝ⟯ :=
     DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α with hρ_def
   set f : M → ℝ := fun y : M => (ρ : M → ℝ) y * u y with hf_def
-  have hf_smooth : ContMDiff I 𝓘(ℝ, ℝ) ∞ f := ρ.contMDiff.mul hu
   by_cases hx_pou : x ∈ tsupport ((ρ : C^∞⟮I, M; ℝ⟯) : M → ℝ)
   · exact gNormGrad_pou_mul_le_sqrt_partial_sum (I := I) (M := M) g α hu hx_pou
   · have hx_support_f : x ∉ tsupport f := by
@@ -587,7 +586,7 @@ private lemma gNormGrad_pou_mul_le_indicator_sqrt
         exact tsupport_smul_subset_left
           (f := fun y : M => ((ρ : C^∞⟮I, M; ℝ⟯) : M → ℝ) y) (g := u)
       exact h_subset hx_in
-    rw [gNormGrad_eq_zero_of_notMem_tsupport (I := I) (M := M) g hf_smooth hx_support_f]
+    rw [gNormGrad_eq_zero_of_notMem_tsupport (I := I) (M := M) g hx_support_f]
     have h1 : (0 : ℝ) ≤ Real.sqrt
         (gramInvL1SumSupOnPouTsupport (I := I) (M := M) g α) :=
       Real.sqrt_nonneg _
@@ -660,7 +659,7 @@ private lemma eLpNorm_gNormGrad_pou_mul_le_const_mul_wkpNormChart_smooth
     by_contra hy_off
     apply hy
     have : gNormGrad (I := I) (M := M) g f y = 0 :=
-      gNormGrad_eq_zero_of_notMem_tsupport (I := I) (M := M) g hf_smooth hy_off
+      gNormGrad_eq_zero_of_notMem_tsupport (I := I) (M := M) g hy_off
     exact this
   have h_step1 := hCbridge_bound h_gNormGrad_meas h_gNormGrad_support
   refine h_step1.trans ?_
@@ -776,7 +775,7 @@ private lemma eLpNorm_gNormGrad_pou_mul_le_const_mul_wkpNormChart_smooth
                 (Chart.smoothExtension
                   (I := I) (M := M) α f) y‖ := by ring
       · have hz_off_f : z ∉ tsupport f := fun hin => hz_pou (hf_support hin)
-        rw [gNormGrad_eq_zero_of_notMem_tsupport (I := I) (M := M) g hf_smooth hz_off_f]
+        rw [gNormGrad_eq_zero_of_notMem_tsupport (I := I) (M := M) g hz_off_f]
         positivity
     · rw [DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_notMem
         (I := I) α (gNormGrad (I := I) (M := M) g f) hy_in]
@@ -1417,7 +1416,7 @@ theorem wkpNormChart_w1pNormIntrinsicLp_equiv_smooth_uniform
 private lemma eLpNorm_gradFun_le_eLpNorm_smooth_of_HasWeakRiemannianGradLp
     [CompactSpace M] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
     (g : DifferentialGeometry.SmoothRiemannianMetric I M)
-    {p : ℝ≥0∞} (hp_one : 1 ≤ p) (_hp_top : p ≠ ⊤)
+    {p : ℝ≥0∞} (hp_one : 1 ≤ p)
     {u : M → ℝ} (hu_smooth : ContMDiff I 𝓘(ℝ, ℝ) ∞ u)
     {G : M → E}
     (hG_weak : DifferentialGeometry.Analysis.Sobolev.IntrinsicLp.HasWeakRiemannianGradLp

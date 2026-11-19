@@ -239,7 +239,7 @@ private lemma eLpNorm_fderiv_apply_basisTuple_le_eLpNorm_iteratedFDeriv_succ
 
 omit [NeZero d] in
 private lemma smooth_iteratedFDeriv_norm_memLp_on_ball
-    {p : ℝ} (_hp_pos : 0 < p) {x₀ : E} {R : ℝ} (_hR : 0 < R) (j : ℕ)
+    {p : ℝ} {x₀ : E} {R : ℝ} (j : ℕ)
     {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u) :
     MemLp (fun y : E => ‖iteratedFDeriv ℝ j u y‖) (ENNReal.ofReal p)
       (volume.restrict (Metric.ball x₀ R)) := by
@@ -265,11 +265,11 @@ private lemma smooth_iteratedFDeriv_norm_memLp_on_ball
 
 omit [NeZero d] in
 private lemma smooth_iteratedFDeriv_norm_eLpNorm_ne_top
-    {p : ℝ} (hp_pos : 0 < p) {x₀ : E} {R : ℝ} (hR : 0 < R) (j : ℕ)
+    {p : ℝ} {x₀ : E} {R : ℝ} (j : ℕ)
     {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u) :
     eLpNorm (fun y : E => ‖iteratedFDeriv ℝ j u y‖) (ENNReal.ofReal p)
       (volume.restrict (Metric.ball x₀ R)) ≠ ⊤ :=
-  (smooth_iteratedFDeriv_norm_memLp_on_ball hp_pos hR j hu).eLpNorm_ne_top
+  (smooth_iteratedFDeriv_norm_memLp_on_ball j hu).eLpNorm_ne_top
 
 theorem smooth_morrey_iteratedFDeriv_bound_uniform
     {p : ℝ} (hp : (d : ℝ) < p)
@@ -283,8 +283,6 @@ theorem smooth_morrey_iteratedFDeriv_bound_uniform
               (eLpNorm (fun z => ‖iteratedFDeriv ℝ j u z‖) (ENNReal.ofReal p)
                 (volume.restrict (Metric.ball x₀ R))).toReal) := by
   classical
-  have hd_pos : (0 : ℝ) < d := Nat.cast_pos.mpr (NeZero.pos d)
-  have hp_pos : 0 < p := lt_trans hd_pos hp
   obtain ⟨C₀, hC₀_nn, hC₀_bound⟩ :=
     smooth_morrey_sup_bound_uniform (d := d) hp (x₀ := x₀) (R := R) hR
   set N : ℕ := Fintype.card (Fin m → Fin d) with hN_def
@@ -309,10 +307,10 @@ theorem smooth_morrey_iteratedFDeriv_bound_uniform
   have hNm1_nn : 0 ≤ Nm1 := ENNReal.toReal_nonneg
   have hNm_finite : eLpNorm (fun z => ‖iteratedFDeriv ℝ m u z‖) (ENNReal.ofReal p)
       (volume.restrict (Metric.ball x₀ R)) ≠ ⊤ :=
-    smooth_iteratedFDeriv_norm_eLpNorm_ne_top hp_pos hR m hu
+    smooth_iteratedFDeriv_norm_eLpNorm_ne_top m hu
   have hNm1_finite : eLpNorm (fun z => ‖iteratedFDeriv ℝ (m + 1) u z‖) (ENNReal.ofReal p)
       (volume.restrict (Metric.ball x₀ R)) ≠ ⊤ :=
-    smooth_iteratedFDeriv_norm_eLpNorm_ne_top hp_pos hR (m + 1) hu
+    smooth_iteratedFDeriv_norm_eLpNorm_ne_top (m + 1) hu
   have h_each_α_simplified : ∀ α : Fin m → Fin d, ‖g α x‖ ≤ C₀ * (Nm + Nm1) := by
     intro α
     refine (h_per_α α).trans ?_
@@ -412,8 +410,6 @@ private theorem smooth_compactSupport_pair_iteratedFDeriv_bound
             (iteratedWeakSobolevNorm (d := d) (m + 1) (ENNReal.ofReal p) (fun y => f y - g y)
               (Metric.ball x₀ R)).toReal := by
   classical
-  have hd_pos : (0 : ℝ) < d := Nat.cast_pos.mpr (NeZero.pos d)
-  have hp_pos : 0 < p := lt_trans hd_pos hp
   have hp_one : 1 ≤ p := by
     have hd_one_le : (1 : ℝ) ≤ d :=
       by exact_mod_cast (Nat.one_le_iff_ne_zero.mpr (NeZero.ne d))
@@ -496,7 +492,7 @@ private theorem smooth_compactSupport_pair_iteratedFDeriv_bound
   have h_eLp_finite : ∀ i ∈ Finset.range (m + 2),
       eLpNorm (fun z => ‖iteratedFDeriv ℝ i h z‖) (ENNReal.ofReal p)
         (volume.restrict (Metric.ball x₀ R)) ≠ ⊤ := fun i _ =>
-    smooth_iteratedFDeriv_norm_eLpNorm_ne_top hp_pos hR i hh_smooth
+    smooth_iteratedFDeriv_norm_eLpNorm_ne_top i hh_smooth
   have h_sum_toReal_eq :
       ((Finset.range (m + 2)).sum fun i =>
         (eLpNorm (fun z => ‖iteratedFDeriv ℝ i h z‖) (ENNReal.ofReal p)

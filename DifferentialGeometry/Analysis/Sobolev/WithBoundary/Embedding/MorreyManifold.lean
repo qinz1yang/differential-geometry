@@ -93,8 +93,7 @@ private lemma image_extChartAt_tsupport_compact_subset_target
 
 omit [IsManifold (𝓡∂ n) ∞ M] in
 private lemma chartSmoothExt_eq_zero_off_image_tsupport
-    (α : M) {f : M → ℝ}
-    (_hf_support : tsupport f ⊆ (chartAt (EuclideanHalfSpace n) α).source) {y : EuN}
+    (α : M) {f : M → ℝ} {y : EuN}
     (hy_off : y ∉ (extChartAt I_hs α) '' (tsupport f)) :
     chartSmoothExt (n := n) (M := M) α f y = 0 := by
   classical
@@ -124,7 +123,7 @@ private lemma hasCompactSupport_chartSmoothExt
   by_contra hyK
   apply hy_support
   exact chartSmoothExt_eq_zero_off_image_tsupport
-    (n := n) (M := M) α (f := f) hf_support hyK
+    (n := n) (M := M) α (f := f) hyK
 
 omit [IsManifold (𝓡∂ n) ∞ M] in
 private lemma tsupport_chartSmoothExt_subset
@@ -143,7 +142,7 @@ private lemma tsupport_chartSmoothExt_subset
     by_contra hyK
     apply hy
     exact chartSmoothExt_eq_zero_off_image_tsupport
-      (n := n) (M := M) α (f := f) hf_support hyK
+      (n := n) (M := M) α (f := f) hyK
   rw [tsupport]
   exact hK_closed.closure_subset_iff.mpr h_support_sub
 
@@ -232,7 +231,7 @@ private lemma contDiffAt_chartSmoothExt_of_notMem_image_tsupport
   apply ContDiffAt.congr_of_eventuallyEq (f := fun _ : EuN => (0 : ℝ)) contDiffAt_const
   filter_upwards [hK_compl_open.mem_nhds hy_compl] with z hz
   exact chartSmoothExt_eq_zero_off_image_tsupport
-    (n := n) (M := M) α (f := f) hf_support hz
+    (n := n) (M := M) α (f := f) hz
 
 private lemma contDiff_chartSmoothExt
     [CompactSpace M] (α : M) {f : M → ℝ} (hf : ContMDiff I_hs 𝓘(ℝ, ℝ) ∞ f)

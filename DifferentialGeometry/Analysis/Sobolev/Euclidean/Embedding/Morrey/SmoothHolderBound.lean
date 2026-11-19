@@ -969,7 +969,7 @@ lemma smooth_grad_eLpNorm_le_of_ball_subset
 
 omit [NeZero d] in
 private theorem smooth_memLp_on_ball
-    {p : ℝ} (_hp_pos : 0 < p) {x₀ : E} {R : ℝ} (_hR : 0 < R)
+    {p : ℝ} {x₀ : E} {R : ℝ}
     {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u) :
     MemLp u (ENNReal.ofReal p) (volume.restrict (Metric.ball x₀ R)) := by
   obtain ⟨M, hM⟩ := IsCompact.exists_bound_of_continuousOn
@@ -990,14 +990,14 @@ private theorem smooth_memLp_on_ball
 
 omit [NeZero d] in
 private lemma smooth_setIntegral_norm_le_eLpNorm
-    {p : ℝ} (hp_one : 1 < p) {x₀ : E} {R : ℝ} (hR : 0 < R)
+    {p : ℝ} (hp_one : 1 < p) {x₀ : E} {R : ℝ}
     {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u) :
     ∫ y in Metric.ball x₀ R, ‖u y‖ ∂volume ≤
       (eLpNorm u (ENNReal.ofReal p) (volume.restrict (Metric.ball x₀ R))).toReal *
         ((volume (Metric.ball x₀ R)).toReal) ^ (1 - 1 / p) := by
   have hp_pos : 0 < p := lt_trans zero_lt_one hp_one
   have hu_memLp : MemLp u (ENNReal.ofReal p)
-      (volume.restrict (Metric.ball x₀ R)) := smooth_memLp_on_ball hp_pos hR hu
+      (volume.restrict (Metric.ball x₀ R)) := smooth_memLp_on_ball hu
   set μ : Measure E := volume.restrict (Metric.ball x₀ R) with hμ_def
   have : IsFiniteMeasure μ := by
     refine ⟨?_⟩
@@ -1067,7 +1067,7 @@ lemma smooth_norm_average_le
       ‖∫ y in Metric.ball x₀ R, u y ∂volume‖ ≤
         ∫ y in Metric.ball x₀ R, ‖u y‖ ∂volume := by
     exact norm_integral_le_integral_norm _
-  have h_L1_le := smooth_setIntegral_norm_le_eLpNorm (x₀ := x₀) hp_one hR hu
+  have h_L1_le := smooth_setIntegral_norm_le_eLpNorm (x₀ := x₀) (R := R) hp_one hu
   have h_combined :
       ‖∫ y in Metric.ball x₀ R, u y ∂volume‖ ≤
         (eLpNorm u (ENNReal.ofReal p) (volume.restrict (Metric.ball x₀ R))).toReal *

@@ -227,7 +227,7 @@ private theorem wkpNorm_subseq_lt
     {Ω : Set E} (hΩ : IsOpen Ω)
     {u : ℕ → E → ℝ}
     (hu_mem : ∀ n, MemWkp (d := d) k p (u n) Ω)
-    {φ : ℕ → ℕ} (_hφ : StrictMono φ)
+    {φ : ℕ → ℕ}
     (h_geom : ∀ i, iteratedWeakSobolevNorm (d := d) k p (fun x => u (φ (i + 1)) x - u (φ i) x) Ω ≤
       ENNReal.ofReal ((1 : ℝ) / 2 ^ (i + 1))) :
     ∀ N n m : ℕ, N ≤ n → N ≤ m →
@@ -296,7 +296,7 @@ private theorem exists_iter_limits_subseq
     {Ω : Set E} (hΩ : IsOpen Ω)
     {u : ℕ → E → ℝ}
     (hu_mem : ∀ n, MemWkp (d := d) k p (u n) Ω)
-    {φ : ℕ → ℕ} (hφ_strict : StrictMono φ)
+    {φ : ℕ → ℕ}
     (h_geom : ∀ i, iteratedWeakSobolevNorm (d := d) k p
         (fun x => u (φ (i + 1)) x - u (φ i) x) Ω ≤
       ENNReal.ofReal ((1 : ℝ) / 2 ^ (i + 1))) :
@@ -315,7 +315,7 @@ private theorem exists_iter_limits_subseq
   have h_cau : ∀ N n m : ℕ, N ≤ n → N ≤ m →
       iteratedWeakSobolevNorm (d := d) k p
         (fun x => u (φ n) x - u (φ m) x) Ω < B N :=
-    wkpNorm_subseq_lt (d := d) hp_one hΩ hu_mem hφ_strict h_geom
+    wkpNorm_subseq_lt (d := d) hp_one hΩ hu_mem h_geom
   have hu_φ : ∀ i, MemWkp (d := d) k p (u (φ i)) Ω := fun i => hu_mem (φ i)
   have h_each : ∀ (j : ℕ) (β : Fin j → Fin d), j ≤ k → ∃ v_jβ : E → ℝ,
       MemLp v_jβ p (volume.restrict Ω) ∧
@@ -348,7 +348,7 @@ private theorem subseq_limit_memWkp_and_wkpNorm_tendsto
     {Ω : Set E} (hΩ : IsOpen Ω)
     {u : ℕ → E → ℝ}
     (hu_mem : ∀ n, MemWkp (d := d) k p (u n) Ω)
-    {φ : ℕ → ℕ} (hφ_strict : StrictMono φ)
+    {φ : ℕ → ℕ}
     (h_geom : ∀ i, iteratedWeakSobolevNorm (d := d) k p
         (fun x => u (φ (i + 1)) x - u (φ i) x) Ω ≤
       ENNReal.ofReal ((1 : ℝ) / 2 ^ (i + 1))) :
@@ -358,7 +358,7 @@ private theorem subseq_limit_memWkp_and_wkpNorm_tendsto
         atTop (𝓝 0) := by
   classical
   obtain ⟨v, hv_lp, h_v_tendsto⟩ :=
-    exists_iter_limits_subseq (d := d) hp_one hΩ hu_mem hφ_strict h_geom
+    exists_iter_limits_subseq (d := d) hp_one hΩ hu_mem h_geom
   obtain ⟨h_lim_mem, h_lim_iter_ae⟩ :=
     MemWkp_of_iter_tendsto_eLpNorm (d := d) hp_one hΩ k
       (u_n := fun i => u (φ i)) (fun i => hu_mem (φ i)) v hv_lp h_v_tendsto
@@ -533,7 +533,7 @@ theorem MemWkp.exists_limit_of_wkpNorm_cauchy
     exists_subseq_geom_bound (d := d) (k := k) (p := p) (Ω := Ω) (u := u) hu_cauchy
   obtain ⟨u_lim, hu_lim_mem, h_subseq_tendsto⟩ :=
     subseq_limit_memWkp_and_wkpNorm_tendsto (d := d) hp_one hΩ_open
-      hu_mem hφ_strict h_geom
+      hu_mem h_geom
   refine ⟨u_lim, hu_lim_mem, ?_⟩
   exact wkpNorm_tendsto_of_cauchy_of_subseq (d := d) hp_one hΩ_open
     hu_mem hu_lim_mem hu_cauchy hφ_strict h_subseq_tendsto

@@ -757,7 +757,7 @@ private lemma eLpNorm_pou_mul_diff_riemannianMeasure_le
   exact hC_bnd h_diff_meas h_diff_support
 
 private lemma eLpNorm_chartPushedRaw_diff_chartTarget_eq_chartNeighborhoodM
-    {p : ℝ} (_hp_one : 1 < p) (α : M) (u v : M → ℝ) :
+    {p : ℝ} (α : M) (u v : M → ℝ) :
     eLpNorm (chartPushedRaw (I := I) (M := M) α
         (fun x : M =>
           ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
@@ -1035,7 +1035,7 @@ private lemma exists_riemannianMeasure_limit_pou_mul
           (fun x : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
             : C^∞⟮I, M; ℝ⟯) x * u (φ k) x)
       have h_eq := eLpNorm_chartPushedRaw_diff_chartTarget_eq_chartNeighborhoodM
-        (I := I) (M := M) hp_one α (u (φ j)) (u (φ k))
+        (I := I) (M := M) (p := p) α (u (φ j)) (u (φ k))
       have h_chart_jk_target :
           eLpNorm (chartPushedRaw (I := I) (M := M) α
               (fun x : M =>

@@ -397,7 +397,7 @@ private lemma tendsto_eLpNorm_one_of_tendsto_eLpNorm_p
 
 omit [NeZero d] in
 private lemma tendsto_setIntegral_of_eLpNorm_p_to_zero
-    {p : ℝ} (hp : 1 < p) {Ω : Set E} (_hΩ : MeasurableSet Ω)
+    {p : ℝ} (hp : 1 < p) {Ω : Set E}
     (hΩ_finite : volume Ω ≠ ⊤)
     {g : E → ℝ} {F : ℕ → E → ℝ}
     (hg : MemLp g (ENNReal.ofReal p) (volume.restrict Ω))
@@ -460,7 +460,7 @@ private lemma tendsto_setAverage_of_eLpNorm_p_to_zero
     Tendsto (fun n => ⨍ x in Metric.ball z r, F n x ∂volume) atTop
       (𝓝 (⨍ x in Metric.ball z r, g x ∂volume)) := by
   have h_int_tendsto :=
-    tendsto_setIntegral_of_eLpNorm_p_to_zero (d := d) hp measurableSet_ball
+    tendsto_setIntegral_of_eLpNorm_p_to_zero (d := d) hp
       measure_ball_lt_top.ne hg hF h
   have hvol_pos : 0 < (volume (Metric.ball z r)).toReal :=
     ENNReal.toReal_pos (measure_ball_pos volume z hr).ne' measure_ball_lt_top.ne

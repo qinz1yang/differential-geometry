@@ -127,7 +127,7 @@ theorem metricComparisonEndomorphism_pairing_balance
 
 omit [NeZero (Module.finrank Real E)] [TopologicalSpace M] [CompactSpace M]
   [T2Space M] [SigmaCompactSpace M] in
-private lemma edge_cons_sum (_x : M) {n : Nat}
+private lemma edge_cons_sum {n : Nat}
     (Zm : Tensor0SModel (n + 1) Real E) (d : Nat) (t : Fin d → Real)
     (u : Fin d → E) (rest : Fin n → E) :
     Zm (Fin.cons (∑ c, t c • u c) rest) =

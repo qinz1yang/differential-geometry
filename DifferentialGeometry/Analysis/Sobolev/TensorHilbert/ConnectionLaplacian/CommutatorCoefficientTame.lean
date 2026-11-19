@@ -129,8 +129,8 @@ private lemma master_operatorFieldApplication_jet_le_sharp
     (b₀ s₀ dc dd t : ℕ) (hdc : dc ≤ 3) (hdd : dd ≤ 3)
     (ht1 : t + Module.finrank ℝ E / 2 + 1 + dc ≤ a + 2)
     (ht2 : Module.finrank ℝ E / 2 + 1 + dd ≤ t + 4)
-    (Kc : ℕ → ℝ) (_hKc_nn : ∀ i, 0 ≤ Kc i)
-    (Kw : ℕ → ℝ) (_hKw_nn : ∀ l, 0 ≤ Kw l) :
+    (Kc : ℕ → ℝ)
+    (Kw : ℕ → ℝ) :
     ∃ Cm : ℕ → ℝ, (∀ q, 0 ≤ Cm q) ∧
       ∀ {R₀ : ℝ} (p : ℕ) (T₀ : SmoothCcTensor g₀ 0 2)
         (_hball : ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) T₀‖ ≤ R₀)
@@ -451,8 +451,8 @@ private lemma coeffContraction_Hs_bound_sharp
     (b₀ dc dd t : ℕ) (hdc : dc ≤ 3) (hdd : dd ≤ 3)
     (ht1 : t + Module.finrank ℝ E / 2 + 1 + dc ≤ a + 2)
     (ht2 : Module.finrank ℝ E / 2 + 1 + dd ≤ t + 4)
-    (Kc : ℕ → ℝ) (hKc_nn : ∀ i, 0 ≤ Kc i)
-    (Kw : ℕ → ℝ) (hKw_nn : ∀ l, 0 ≤ Kw l) :
+    (Kc : ℕ → ℝ)
+    (Kw : ℕ → ℝ) :
     ∃ CE : ℕ → ℝ, (∀ j, 0 ≤ CE j) ∧
       ∀ {R₀ : ℝ} (p : ℕ) (T₀ : SmoothCcTensor g₀ 0 2)
         (_hball : ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) T₀‖ ≤ R₀)
@@ -472,7 +472,7 @@ private lemma coeffContraction_Hs_bound_sharp
   classical
   obtain ⟨Cm, hCm_nn, hCm⟩ :=
     master_operatorFieldApplication_jet_le_sharp (I := I) (M := M) g₀ a b₀ 2 dc dd t hdc hdd ht1 ht2
-      Kc hKc_nn Kw hKw_nn
+      Kc Kw
   have hstep : ∀ j, ∃ c, 0 ≤ c ∧ ∀ {R₀ : ℝ}
       (p : ℕ) (T₀ : SmoothCcTensor g₀ 0 2)
       (hball : ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) T₀‖ ≤ R₀)
@@ -843,8 +843,6 @@ theorem exists_rawConnLap_coeffContraction_secondCovGrad_commutator_Hs_family_af
       (exists_iteratedCovGrad_sum_le_smoothCcToTensorHs
         (I := I) (M := M) g₀ m).choose_spec.2 Z
   set KcLin : ℕ → ℝ := fun i => Real.sqrt (Kc i) * (1 + Cbr (i + 1)) with hKcLindef
-  have hKcLin_nn : ∀ i, 0 ≤ KcLin i := fun i =>
-    mul_nonneg (Real.sqrt_nonneg _) (by linarith [hCbr_nn (i + 1)])
   obtain ⟨Kptc2, hKptc2_nn, hKptc2⟩ :=
     exists_iteratedCovGrad_pointwiseTensorCurv_l2Norm_le (I := I) (M := M) g₀ 2
   obtain ⟨Kptc3, hKptc3_nn, hKptc3⟩ :=
@@ -852,23 +850,20 @@ theorem exists_rawConnLap_coeffContraction_secondCovGrad_commutator_Hs_family_af
   obtain ⟨Cm4in, hCm4in_nn, hCm4in⟩ :=
     master_operatorFieldApplication_jet_le_sharp (I := I) (M := M) g₀ a (2 + 2) (2 + 2) 3 2
       (Module.finrank ℝ E / 2 - 1) (by omega) (by omega) (by omega) (by omega)
-      (fun i => KcLin (i + 2)) (fun i => hKcLin_nn _) (fun l => Cbr (l + 2)) (fun l => hCbr_nn _)
+      (fun i => KcLin (i + 2)) (fun l => Cbr (l + 2))
   obtain ⟨Cm56in, hCm56in_nn, hCm56in⟩ :=
     master_operatorFieldApplication_jet_le_sharp (I := I) (M := M) g₀ a (2 + 2 + 1) (2 + 2) 2 3
       (Module.finrank ℝ E / 2) (by omega) (by omega) (by omega) (by omega)
       (fun i => Real.sqrt (Module.finrank ℝ E) * KcLin (i + 1))
-      (fun i => mul_nonneg (Real.sqrt_nonneg _) (hKcLin_nn _)) (fun l => Cbr (l + 3))
-      (fun l => hCbr_nn _)
+      (fun l => Cbr (l + 3))
   obtain ⟨CE2, hCE2_nn, hCE2⟩ :=
     coeffContraction_Hs_bound_sharp (I := I) (M := M) g₀ a (2 + 2) 1 2
       (Module.finrank ℝ E / 2 - 1) (by omega) (by omega) (by omega) (by omega)
-      KcLin hKcLin_nn (fun l => Kptc2 (1 + l) * Cbr (l + 2))
-      (fun l => mul_nonneg (hKptc2_nn _) (hCbr_nn _))
+      KcLin (fun l => Kptc2 (1 + l) * Cbr (l + 2))
   obtain ⟨CE3, hCE3_nn, hCE3⟩ :=
     coeffContraction_Hs_bound_sharp (I := I) (M := M) g₀ a (2 + 2) 1 2
       (Module.finrank ℝ E / 2 - 1) (by omega) (by omega) (by omega) (by omega)
-      KcLin hKcLin_nn (fun l => Kptc3 l * Cbr (l + 2))
-      (fun l => mul_nonneg (hKptc3_nn _) (hCbr_nn _))
+      KcLin (fun l => Kptc3 l * Cbr (l + 2))
   obtain ⟨CE4, hCE4_nn, hCE4⟩ :=
     fixed_coeffContraction_Hs_of_jet_le (I := I) (M := M) g₀ (2 + 2)
       (DeTurck.cometricDoubleTraceField (I := I) g₀ 2) Cm4in hCm4in_nn
