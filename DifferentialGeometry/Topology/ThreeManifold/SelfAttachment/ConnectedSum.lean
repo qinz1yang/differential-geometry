@@ -100,4 +100,19 @@ theorem exists_smoothSelfAttachment_orientedDiffeomorph_retaining_charts :
   obtain ⟨hx', hmap⟩ := he₀ i x hx
   exact ⟨hx', congrArg F.val hmap⟩
 
+namespace ThreeManifold
+
+theorem exists_orientedDiffeomorph_selfAttachment_connectedSum_sphereProduct
+    (N : ConnectedClosedOrientedManifold 3)
+    (B0 B1 : OrientedBallChart N.toClosedOrientedManifold)
+    (hdisj : Disjoint (B0.chart '' Metric.closedBall (0 : ConnectedSum.E3) 2)
+      (B1.chart '' Metric.closedBall (0 : ConnectedSum.E3) 2)) :
+    ∃ S : SmoothSelfAttachment B0 B1 hdisj boundaryAttachment,
+      Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
+        S.toConnectedClosedOrientedManifold.toClosedOrientedManifold
+        (connectedSum N sphereTwoTimesCircleLift).toClosedOrientedManifold) :=
+  exists_smoothSelfAttachment_orientedDiffeomorph N B0 B1 hdisj
+
+end ThreeManifold
+
 end DifferentialGeometry.Topology

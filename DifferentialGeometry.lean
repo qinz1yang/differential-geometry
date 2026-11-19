@@ -29497,7 +29497,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedF
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedLaws
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedPresentation
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedTransport
-public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ProjectiveSumDihedral
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.PuncturedImageBall
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.PuncturedPair
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.PuncturedQuotient
@@ -29508,7 +29507,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamChart
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientation
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientationGlue
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamTransition
-public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SelfAttachment
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SmoothStructure
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereCapFilling
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereCapFillingIsometry
