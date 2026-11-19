@@ -63,154 +63,6 @@ theorem diskClamp_val {w : EuclideanSpace ℝ (Fin 2)} (h : ‖w‖ ≤ 1) :
     (diskClamp w : EuclideanSpace ℝ (Fin 2)) = w := by
   rw [diskClamp, dite_eq_left h]
 
-def plateau (c₁ c₂ δ t : ℝ) : ℝ :=
-  smoothTransition ((t - (c₁ - δ)) / δ) * smoothTransition ((c₂ + δ - t) / δ)
-
-theorem contDiff_plateau (c₁ c₂ δ : ℝ) : ContDiff ℝ ∞ (plateau c₁ c₂ δ) := by
-  unfold plateau
-  exact (smoothTransition.contDiff.comp ((contDiff_id.sub contDiff_const).div_const δ)).mul
-    (smoothTransition.contDiff.comp ((contDiff_const.sub contDiff_id).div_const δ))
-
-theorem plateau_nonneg (c₁ c₂ δ t : ℝ) : 0 ≤ plateau c₁ c₂ δ t :=
-  mul_nonneg (smoothTransition.nonneg _) (smoothTransition.nonneg _)
-
-theorem plateau_le_one (c₁ c₂ δ t : ℝ) : plateau c₁ c₂ δ t ≤ 1 := by
-  unfold plateau
-  have h1 := smoothTransition.le_one ((t - (c₁ - δ)) / δ)
-  have h2 := smoothTransition.le_one ((c₂ + δ - t) / δ)
-  have h3 := smoothTransition.nonneg ((t - (c₁ - δ)) / δ)
-  have h4 := smoothTransition.nonneg ((c₂ + δ - t) / δ)
-  nlinarith
-
-theorem plateau_eq_one {c₁ c₂ δ t : ℝ} (hδ : 0 < δ) (ht : t ∈ Icc c₁ c₂) :
-    plateau c₁ c₂ δ t = 1 := by
-  unfold plateau
-  rw [smoothTransition.one_of_one_le, smoothTransition.one_of_one_le, mul_one]
-  · rw [le_div_iff₀ hδ]
-    linarith [ht.2]
-  · rw [le_div_iff₀ hδ]
-    linarith [ht.1]
-
-theorem plateau_eq_zero_of_le {c₁ c₂ δ t : ℝ} (hδ : 0 < δ) (ht : c₂ + δ ≤ t) :
-    plateau c₁ c₂ δ t = 0 := by
-  unfold plateau
-  rw [smoothTransition.zero_of_nonpos (x := (c₂ + δ - t) / δ), mul_zero]
-  exact div_nonpos_of_nonpos_of_nonneg (by linarith) hδ.le
-
-theorem plateau_eq_zero_of_ge {c₁ c₂ δ t : ℝ} (hδ : 0 < δ) (ht : t ≤ c₁ - δ) :
-    plateau c₁ c₂ δ t = 0 := by
-  unfold plateau
-  rw [smoothTransition.zero_of_nonpos (x := (t - (c₁ - δ)) / δ), zero_mul]
-  exact div_nonpos_of_nonpos_of_nonneg (by linarith) hδ.le
-
-def rimWeight (t : ℝ) : ℝ := 1 / (1 + t ^ 2)
-
-theorem contDiff_rimWeight : ContDiff ℝ ∞ rimWeight := by
-  unfold rimWeight
-  exact contDiff_const.div (contDiff_const.add (contDiff_id.pow 2)) (fun t => by positivity)
-
-theorem rimWeight_pos (t : ℝ) : 0 < rimWeight t := by
-  unfold rimWeight
-  positivity
-
-theorem rimWeight_le_one (t : ℝ) : rimWeight t ≤ 1 := by
-  unfold rimWeight
-  rw [div_le_one (by positivity)]
-  nlinarith [sq_nonneg t]
-
-def compressionDensity (c₁ c₂ δ θ t : ℝ) : ℝ :=
-  plateau c₁ c₂ δ t + (1 - plateau c₁ c₂ δ t) * (θ * rimWeight t)
-
-theorem contDiff_compressionDensity (c₁ c₂ δ θ : ℝ) :
-    ContDiff ℝ ∞ (compressionDensity c₁ c₂ δ θ) := by
-  unfold compressionDensity
-  exact (contDiff_plateau c₁ c₂ δ).add
-    ((contDiff_const.sub (contDiff_plateau c₁ c₂ δ)).mul (contDiff_const.mul contDiff_rimWeight))
-
-theorem compressionDensity_pos {c₁ c₂ δ θ : ℝ} (hθ : 0 < θ) (hθ1 : θ ≤ 1) (t : ℝ) :
-    0 < compressionDensity c₁ c₂ δ θ t := by
-  unfold compressionDensity
-  have hB0 := plateau_nonneg c₁ c₂ δ t
-  have hB1 := plateau_le_one c₁ c₂ δ t
-  have hw := rimWeight_pos t
-  have hw1 := rimWeight_le_one t
-  have hθw : θ * rimWeight t ≤ 1 := by nlinarith
-  have hθw0 : 0 < θ * rimWeight t := mul_pos hθ hw
-  nlinarith
-
-theorem compressionDensity_le {c₁ c₂ δ θ : ℝ} (hθ : 0 < θ) (t : ℝ) :
-    compressionDensity c₁ c₂ δ θ t ≤ plateau c₁ c₂ δ t + θ * rimWeight t := by
-  unfold compressionDensity
-  have hB0 := plateau_nonneg c₁ c₂ δ t
-  have : 0 ≤ θ * rimWeight t := (mul_pos hθ (rimWeight_pos t)).le
-  nlinarith
-
-theorem compressionDensity_eq_one {c₁ c₂ δ θ t : ℝ} (hδ : 0 < δ) (ht : t ∈ Icc c₁ c₂) :
-    compressionDensity c₁ c₂ δ θ t = 1 := by
-  unfold compressionDensity
-  rw [plateau_eq_one hδ ht]
-  ring
-
-theorem integral_plateau_right_le {c₁ c₂ δ : ℝ} (hδ : 0 < δ) {y : ℝ} (hy : c₂ ≤ y) :
-    ∫ t in c₂..y, plateau c₁ c₂ δ t ≤ δ := by
-  have hint : ∀ a b : ℝ, IntervalIntegrable (plateau c₁ c₂ δ) MeasureTheory.volume a b :=
-    fun a b => (contDiff_plateau c₁ c₂ δ).continuous.intervalIntegrable a b
-  by_cases hym : y ≤ c₂ + δ
-  · calc ∫ t in c₂..y, plateau c₁ c₂ δ t ≤ ∫ _ in c₂..y, (1 : ℝ) :=
-          intervalIntegral.integral_mono_on hy (hint _ _) intervalIntegrable_const
-            (fun t _ => plateau_le_one c₁ c₂ δ t)
-      _ = y - c₂ := by simp
-      _ ≤ δ := by linarith
-  · have hsplit := intervalIntegral.integral_add_adjacent_intervals (hint c₂ (c₂ + δ))
-      (hint (c₂ + δ) y)
-    have hzero : ∫ t in (c₂ + δ)..y, plateau c₁ c₂ δ t = 0 := by
-      rw [intervalIntegral.integral_congr (g := fun _ => (0 : ℝ))]
-      · simp
-      · intro t ht
-        rw [uIcc_of_le (le_of_not_ge hym)] at ht
-        exact plateau_eq_zero_of_le hδ ht.1
-    have hfirst : ∫ t in c₂..(c₂ + δ), plateau c₁ c₂ δ t ≤ δ := by
-      calc ∫ t in c₂..(c₂ + δ), plateau c₁ c₂ δ t ≤ ∫ _ in c₂..(c₂ + δ), (1 : ℝ) :=
-            intervalIntegral.integral_mono_on (by linarith) (hint _ _) intervalIntegrable_const
-              (fun t _ => plateau_le_one c₁ c₂ δ t)
-        _ = δ := by simp
-    linarith
-
-theorem integral_plateau_left_le {c₁ c₂ δ : ℝ} (hδ : 0 < δ) {y : ℝ} (hy : y ≤ c₁) :
-    ∫ t in y..c₁, plateau c₁ c₂ δ t ≤ δ := by
-  have hint : ∀ a b : ℝ, IntervalIntegrable (plateau c₁ c₂ δ) MeasureTheory.volume a b :=
-    fun a b => (contDiff_plateau c₁ c₂ δ).continuous.intervalIntegrable a b
-  by_cases hym : c₁ - δ ≤ y
-  · calc ∫ t in y..c₁, plateau c₁ c₂ δ t ≤ ∫ _ in y..c₁, (1 : ℝ) :=
-          intervalIntegral.integral_mono_on hy (hint _ _) intervalIntegrable_const
-            (fun t _ => plateau_le_one c₁ c₂ δ t)
-      _ = c₁ - y := by simp
-      _ ≤ δ := by linarith
-  · have hsplit := intervalIntegral.integral_add_adjacent_intervals (hint y (c₁ - δ))
-      (hint (c₁ - δ) c₁)
-    have hzero : ∫ t in y..(c₁ - δ), plateau c₁ c₂ δ t = 0 := by
-      rw [intervalIntegral.integral_congr (g := fun _ => (0 : ℝ))]
-      · simp
-      · intro t ht
-        rw [uIcc_of_le (le_of_not_ge hym)] at ht
-        exact plateau_eq_zero_of_ge hδ ht.2
-    have hsecond : ∫ t in (c₁ - δ)..c₁, plateau c₁ c₂ δ t ≤ δ := by
-      calc ∫ t in (c₁ - δ)..c₁, plateau c₁ c₂ δ t ≤ ∫ _ in (c₁ - δ)..c₁, (1 : ℝ) :=
-            intervalIntegral.integral_mono_on (by linarith) (hint _ _) intervalIntegrable_const
-              (fun t _ => plateau_le_one c₁ c₂ δ t)
-        _ = δ := by simp
-    linarith
-
-theorem integral_weight_le {θ : ℝ} (hθ : 0 < θ) (a b : ℝ) :
-    ∫ t in a..b, θ * rimWeight t < θ * π := by
-  rw [intervalIntegral.integral_const_mul]
-  unfold rimWeight
-  rw [integral_one_div_one_add_sq]
-  have h1 := arctan_lt_pi_div_two b
-  have h2 := neg_pi_div_two_lt_arctan a
-  have : arctan b - arctan a < π := by linarith
-  exact mul_lt_mul_of_pos_left this hθ
-
 theorem standardRimRounding_comp_nonpos_iff {f g : ℝ → ℝ} (hf : StrictMono f)
     (hg : StrictMono g) (hf0 : ∀ x ∈ Icc (0 : ℝ) (3 / 4), f x = x)
     (hg0 : ∀ y ∈ Icc (0 : ℝ) (3 / 4), g y = y) {x y : ℝ} :
@@ -280,11 +132,12 @@ def radialMap (φ : ℝ → ℝ) (z : EuclideanSpace ℝ (Fin 2)) : EuclideanSpa
 theorem contDiff_radialMap {φ : ℝ → ℝ} (hφ : ContDiff ℝ ∞ φ) : ContDiff ℝ ∞ (radialMap φ) :=
   (hφ.comp (contDiff_norm_sq ℝ)).smul contDiff_id
 
-theorem norm_radialMap {φ : ℝ → ℝ} (z : EuclideanSpace ℝ (Fin 2)) :
+private theorem norm_radialMap {φ : ℝ → ℝ} (z : EuclideanSpace ℝ (Fin 2)) :
     ‖radialMap φ z‖ = |φ (‖z‖ ^ 2)| * ‖z‖ := by
   rw [radialMap, norm_smul, Real.norm_eq_abs]
 
-theorem hasFDerivAt_radialMap {φ : ℝ → ℝ} (hφ : ContDiff ℝ ∞ φ) (z : EuclideanSpace ℝ (Fin 2)) :
+private theorem hasFDerivAt_radialMap {φ : ℝ → ℝ} (hφ : ContDiff ℝ ∞ φ)
+    (z : EuclideanSpace ℝ (Fin 2)) :
     HasFDerivAt (radialMap φ)
       (φ (‖z‖ ^ 2) • ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 2)) +
         (deriv φ (‖z‖ ^ 2) • (2 • (innerSL ℝ z))).smulRight z) z := by
@@ -342,11 +195,11 @@ theorem radialMap_injOn {φ : ℝ → ℝ} {R : ℝ}
     exact this
   exact smul_right_injective _ (hpos _ (norm_nonneg _) hz).ne' h'
 
-def handleRadialProfile (ρ : ℝ → ℝ) (t : ℝ) : ℝ :=
+private def handleRadialProfile (ρ : ℝ → ℝ) (t : ℝ) : ℝ :=
   ρ (-3 / 4) + smoothTransition ((t - (233 / 256) ^ 2) / ((117 / 128) ^ 2 - (233 / 256) ^ 2)) *
     (ρ (8 * (√t - 1)) / √t - ρ (-3 / 4))
 
-theorem handleRadialProfile_mul_sq (ρ : ℝ → ℝ) {r : ℝ} (hr : 0 < r) :
+private theorem handleRadialProfile_mul_sq (ρ : ℝ → ℝ) {r : ℝ} (hr : 0 < r) :
     r * handleRadialProfile ρ (r ^ 2) = ρ (-3 / 4) * r +
       smoothTransition ((r ^ 2 - (233 / 256) ^ 2) / ((117 / 128) ^ 2 - (233 / 256) ^ 2)) *
         (ρ (8 * (r - 1)) - ρ (-3 / 4) * r) := by

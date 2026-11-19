@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksCharts
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksCollar
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1Necks
 public import DifferentialGeometry.Topology.Manifold.ChartPartialDiffeomorph
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 

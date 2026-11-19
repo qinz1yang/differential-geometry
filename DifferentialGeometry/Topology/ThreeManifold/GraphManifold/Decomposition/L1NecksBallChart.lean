@@ -37,7 +37,7 @@ section Interior
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin 3)) H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-theorem exists_ballChart_of_closedCell_interior_bijective (c : ClosedCell 3 → M)
+private theorem exists_ballChart_of_closedCell_interior_bijective (c : ClosedCell 3 → M)
     (hc : ContMDiff (𝓡∂ 3) I ∞ c) (hinj : Injective c)
     (hcb : ∀ x, Bijective (mfderiv (𝓡∂ 3) I c x)) (hcI : ∀ x, I.IsInteriorPoint (c x)) :
     ∃ φ : PartialDiffeomorph (𝓡 3) I (EuclideanSpace ℝ (Fin 3)) M ∞,

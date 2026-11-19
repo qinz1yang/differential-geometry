@@ -35,7 +35,7 @@ local instance diskChartsSuccO :
 local instance diskSmoothSuccO : IsManifold (𝓡∂ (1 + 1)) ∞ (ClosedCell (1 + 1)) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
-theorem contMDiff_handleModelVal :
+private theorem contMDiff_handleModelVal :
     ContMDiff ((𝓡∂ 2).prod (𝓡∂ 1)) 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) ∞
       (Prod.map Subtype.val Subtype.val :
         ClosedCell 2 × Icc (0 : ℝ) 1 → EuclideanSpace ℝ (Fin 2) × ℝ) := by
@@ -43,7 +43,7 @@ theorem contMDiff_handleModelVal :
   exact (isSmoothEmbedding_closedCell_inclusion 1).contMDiff.prodMap
     (contMDiff_subtypeVal_Icc (x := (0 : ℝ)) (y := 1) (n := ∞))
 
-theorem bijective_mfderiv_handleModelVal (x : ClosedCell 2 × Icc (0 : ℝ) 1) :
+private theorem bijective_mfderiv_handleModelVal (x : ClosedCell 2 × Icc (0 : ℝ) 1) :
     Bijective (mfderiv ((𝓡∂ 2).prod (𝓡∂ 1)) 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ)
       (Prod.map Subtype.val Subtype.val :
         ClosedCell 2 × Icc (0 : ℝ) 1 → EuclideanSpace ℝ (Fin 2) × ℝ) x) := by
@@ -53,7 +53,7 @@ theorem bijective_mfderiv_handleModelVal (x : ClosedCell 2 × Icc (0 : ℝ) 1) :
   exact bijective_mfderiv_of_isImmersionAt ((𝓡∂ 2).prod (𝓡∂ 1)) ((𝓡 2).prod 𝓘(ℝ, ℝ))
     (Prod.map Subtype.val Subtype.val) x (hi.isImmersion.isImmersionAt x) (by simp)
 
-theorem exists_handleLift {Φ : EuclideanSpace ℝ (Fin 2) × ℝ → EuclideanSpace ℝ (Fin 2) × ℝ}
+private theorem exists_handleLift {Φ : EuclideanSpace ℝ (Fin 2) × ℝ → EuclideanSpace ℝ (Fin 2) × ℝ}
     {q : EuclideanSpace ℝ (Fin 2) × ℝ} (hΦ : ContDiffAt ℝ ∞ Φ q)
     (hev : ∀ᶠ q' in 𝓝 q, ‖(Φ q').1‖ ≤ 1 ∧ (Φ q').2 ∈ Icc (0 : ℝ) 1) :
     ∃ Ψ : EuclideanSpace ℝ (Fin 2) × ℝ → ClosedCell 2 × Icc (0 : ℝ) 1,
@@ -89,7 +89,8 @@ theorem exists_handleLift {Φ : EuclideanSpace ℝ (Fin 2) × ℝ → EuclideanS
   · filter_upwards [hev₁, hev₂] with q' h₁ h₂
     exact Prod.ext h₁ h₂
 
-theorem hasFDerivAt_neckProduct (A : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2))
+private theorem hasFDerivAt_neckProduct
+    (A : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2))
     {P T : ℝ → ℝ} (hP : ContDiff ℝ ∞ P) (hT : ContDiff ℝ ∞ T) (b : Bool) (τ : ℝ) :
     HasFDerivAt (fun q : EuclideanSpace ℝ (Fin 2) × ℝ =>
         (A (P (‖q.1‖ ^ 2) • q.1), endCoord b (T q.2)))
@@ -118,7 +119,8 @@ theorem hasFDerivAt_neckProduct (A : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] E
   refine (h2.prodMk h4).congr_fderiv ?_
   cases b <;> ext v <;> simp
 
-theorem EdgeHandle.neckPreservesAt_iff_of_product {W : CompactCarrier.{u}} (H : EdgeHandle W)
+private theorem EdgeHandle.neckPreservesAt_iff_of_product {W : CompactCarrier.{u}}
+    (H : EdgeHandle W)
     (N : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) W.model
       (EuclideanSpace ℝ (Fin 2) × ℝ) W.Carrier ∞)
     {ε δ : ℝ} (hδ : 0 < δ) (hδε : δ ≤ 2 * ε) (hN : N.source = neckDomain ε)

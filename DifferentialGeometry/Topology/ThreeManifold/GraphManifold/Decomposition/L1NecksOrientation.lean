@@ -52,13 +52,6 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-section Linear
-
-variable {V₁ V₂ V₃ : Type*} [AddCommGroup V₁] [Module ℝ V₁] [AddCommGroup V₂] [Module ℝ V₂]
-  [AddCommGroup V₃] [Module ℝ V₃]
-
-end Linear
-
 section Generic
 
 variable {E F V H K X Y : Type*}
@@ -70,7 +63,7 @@ variable {E F V H K X Y : Type*}
   [TopologicalSpace X] [ChartedSpace H X] [IsManifold I ∞ X]
   [TopologicalSpace Y] [ChartedSpace K Y] [IsManifold J ∞ Y]
 
-theorem orientationMap_mfderiv_iff_of_isPreconnected
+private theorem orientationMap_mfderiv_iff_of_isPreconnected
     {Φ : PartialDiffeomorph 𝓘(ℝ, V) J V Y ∞} {n : ℕ} {oY : ManifoldOrientation J Y n}
     {oV : Orientation ℝ V (Fin n)} {s : Set V} (hs : IsPreconnected s)
     {hsource : s ⊆ Φ.source} {x y : V} (hx : x ∈ s) (hy : y ∈ s) :
@@ -134,11 +127,11 @@ local instance ballChartsSuccO :
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 3) M]
 
-theorem contMDiff_closedCellVal_comp (e : M ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ClosedCell 3) :
+private theorem contMDiff_closedCellVal_comp (e : M ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ClosedCell 3) :
     ContMDiff (𝓡∂ 3) (𝓡 3) ∞ ((Subtype.val : ClosedCell 3 → EuclideanSpace ℝ (Fin 3)) ∘ e) :=
   (isSmoothEmbedding_closedCell_inclusion 2).contMDiff.comp e.contMDiff
 
-theorem bijective_mfderiv_closedCellVal_comp (e : M ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ClosedCell 3) (p : M) :
+private theorem bijective_mfderiv_closedCellVal_comp (e : M ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ClosedCell 3) (p : M) :
     Bijective (mfderiv (𝓡∂ 3) (𝓡 3)
       ((Subtype.val : ClosedCell 3 → EuclideanSpace ℝ (Fin 3)) ∘ e) p) :=
   bijective_mfderiv_comp (𝓡∂ 3) (𝓡∂ 3) (𝓡 3) e Subtype.val e.contMDiff
@@ -146,7 +139,7 @@ theorem bijective_mfderiv_closedCellVal_comp (e : M ≃ₘ⟮𝓡∂ 3, 𝓡∂ 
     (fun p => (e.mfderivToContinuousLinearEquiv (by simp) p).bijective)
     (closedCell_inclusion_mfderiv_bijective 2) p
 
-theorem PieceEmbedding.neckPreservesAt_iff_ballSide {W : CompactCarrier.{u}}
+private theorem PieceEmbedding.neckPreservesAt_iff_ballSide {W : CompactCarrier.{u}}
     (B : PieceEmbedding W) (e : B.Piece ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ClosedCell 3)
     {N : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) W.model
       (EuclideanSpace ℝ (Fin 2) × ℝ) W.Carrier ∞}

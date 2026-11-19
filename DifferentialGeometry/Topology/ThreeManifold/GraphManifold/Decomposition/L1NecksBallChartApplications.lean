@@ -52,36 +52,12 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 local instance ballChartsBallHandleCycle : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
 
-local instance diskChartsBallHandleCycle : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
-  DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
-
 theorem BallHandleCycle.exists_rimSlice_nhds {W : CompactCarrier.{u}} (C : BallHandleCycle W) :
     ∃ O : Fin C.len × Bool → Set W.Carrier, (∀ p, IsOpen (O p)) ∧
       (∀ p, C.rimSlice p.1 p.2 ⊆ O p) ∧ Pairwise (Disjoint on O) :=
   DifferentialGeometry.Topology.exists_pairwise_disjoint_open_nhds
     (K := fun p : Fin C.len × Bool => C.rimSlice p.1 p.2)
     (fun p => C.isCompact_rimSlice p.1 p.2) (fun _ _ hpp' => C.disjoint_rimSlice hpp')
-
-theorem BallHandleCycle.rimHeight_lt_one {W : CompactCarrier.{u}} (C : BallHandleCycle W)
-    (k : Fin C.len) {a₀ a₁ : ℝ} (ha₀ : 3 / 4 < a₀) (ha₀' : a₀ ≤ 2) (ha₁ : 3 / 4 < a₁)
-    (ha₁' : a₁ ≤ 2)
-    (A₀ A₁ : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2))
-    {ρ₀ σ₀ ρ₁ σ₁ : ℝ → ℝ} (hσ₀ : ContDiff ℝ ∞ σ₀) (hσ₁ : ContDiff ℝ ∞ σ₁)
-    (hρ₀0 : ρ₀ 0 = 1) (hρ₁0 : ρ₁ 0 = 1) (hσ₀0 : σ₀ 0 = 0) (hσ₁0 : σ₁ 0 = 0)
-    (hσ₀d : ∀ y ∈ Ico 0 a₀, 0 < deriv σ₀ y) (hσ₁d : ∀ y ∈ Ico 0 a₁, 0 < deriv σ₁ y)
-    (heq₀ : ∀ (θ : Circle) (x y : ℝ) (w : ClosedCell 2) (t : Icc (0 : ℝ) 1),
-      -a₀ < x → x ≤ 0 → 0 ≤ y → y < a₀ →
-      (w : EuclideanSpace ℝ (Fin 2)) = ρ₀ x • A₀ (planeOfCircle θ) →
-      (t : ℝ) = endCoord false (σ₀ y) → C.rimChart k false (θ, (x, y)) = (C.handle k).map (w, t))
-    (heq₁ : ∀ (θ : Circle) (x y : ℝ) (w : ClosedCell 2) (t : Icc (0 : ℝ) 1),
-      -a₁ < x → x ≤ 0 → 0 ≤ y → y < a₁ →
-      (w : EuclideanSpace ℝ (Fin 2)) = ρ₁ x • A₁ (planeOfCircle θ) →
-      (t : ℝ) = endCoord true (σ₁ y) → C.rimChart k true (θ, (x, y)) = (C.handle k).map (w, t))
-    {y₀ : ℝ} (hy₀ : y₀ ∈ Ico 0 a₀) : σ₀ y₀ < 1 := by
-  have h := C.rimHeight_lt k ha₀ ha₀' ha₁ ha₁' A₀ A₁ hσ₀ hσ₁ hρ₀0 hρ₁0 hσ₀0 hσ₁0 hσ₀d hσ₁d
-    heq₀ heq₁ hy₀ (⟨le_rfl, by linarith⟩ : (0 : ℝ) ∈ Ico 0 a₁)
-  rw [hσ₁0, sub_zero] at h
-  exact h
 
 theorem exists_flipNeck_neckPreservesAt_iff {W : CompactCarrier.{u}}
     (N : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) W.model

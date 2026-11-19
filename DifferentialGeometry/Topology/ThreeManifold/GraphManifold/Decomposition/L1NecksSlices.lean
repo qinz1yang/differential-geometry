@@ -25,7 +25,8 @@ def BallHandleCycle.rimSlice {W : CompactCarrier.{u}} (C : BallHandleCycle W) (k
     (b : Bool) : Set W.Carrier :=
   (C.handle k).endDisk b ∪ C.rimChart k b '' (univ ×ˢ (Icc (0 : ℝ) 1 ×ˢ {(0 : ℝ)}))
 
-theorem BallHandleCycle.rimAnnulus_subset_source {W : CompactCarrier.{u}} (C : BallHandleCycle W)
+private theorem BallHandleCycle.rimAnnulus_subset_source {W : CompactCarrier.{u}}
+    (C : BallHandleCycle W)
     (k : Fin C.len) (b : Bool) :
     univ ×ˢ (Icc (0 : ℝ) 1 ×ˢ {(0 : ℝ)}) ⊆ (C.rimChart k b).source := by
   rintro p ⟨-, hx, hy⟩
@@ -46,7 +47,7 @@ theorem BallHandleCycle.isCompact_rimSlice {W : CompactCarrier.{u}} (C : BallHan
       (isCompact_univ.prod (isCompact_Icc.prod isCompact_singleton)) ?_
     exact (C.rimChart k b).toOpenPartialHomeomorph.continuousOn.mono (C.rimAnnulus_subset_source k b)
 
-theorem BallHandleCycle.endDisk_disjoint_rimAnnulus {W : CompactCarrier.{u}}
+private theorem BallHandleCycle.endDisk_disjoint_rimAnnulus {W : CompactCarrier.{u}}
     (C : BallHandleCycle W) {k k' : Fin C.len} {b b' : Bool} (h : (k, b) ≠ (k', b')) :
     Disjoint ((C.handle k).endDisk b)
       (C.rimChart k' b' '' (univ ×ˢ (Icc (0 : ℝ) 1 ×ˢ {(0 : ℝ)}))) := by
@@ -89,7 +90,7 @@ theorem BallHandleCycle.disjoint_rimSlice {W : CompactCarrier.{u}} (C : BallHand
       (C.mem_target_of_mem_source (C.rimAnnulus_subset_source k b hp))
       (hpp' ▸ C.mem_target_of_mem_source (C.rimAnnulus_subset_source k' b' hp'))
 
-theorem exists_planeOfCircle_eq {v : EuclideanSpace ℝ (Fin 2)} (hv : ‖v‖ = 1) :
+private theorem exists_planeOfCircle_eq {v : EuclideanSpace ℝ (Fin 2)} (hv : ‖v‖ = 1) :
     ∃ θ : Circle, planeOfCircle θ = v := by
   refine ⟨unitOf (Complex.orthonormalBasisOneI.repr.symm v), ?_⟩
   have hne : Complex.orthonormalBasisOneI.repr.symm v ≠ 0 := by

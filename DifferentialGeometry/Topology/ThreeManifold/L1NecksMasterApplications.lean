@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksMaster
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1Necks
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section

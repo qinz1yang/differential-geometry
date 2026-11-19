@@ -66,7 +66,7 @@ def neckFlipEquiv (F : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace 
     (EuclideanSpace ℝ (Fin 2) × ℝ) ≃L[ℝ] (EuclideanSpace ℝ (Fin 2) × ℝ) :=
   F.toContinuousLinearEquiv.prodCongr (ContinuousLinearEquiv.refl ℝ ℝ)
 
-theorem neckFlipEquiv_apply (F : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2))
+private theorem neckFlipEquiv_apply (F : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2))
     (q : EuclideanSpace ℝ (Fin 2) × ℝ) : neckFlipEquiv F q = (F q.1, q.2) :=
   rfl
 
@@ -92,7 +92,7 @@ theorem flipNeck_apply (q : EuclideanSpace ℝ (Fin 2) × ℝ) : flipNeck N F q 
   rw [PartialEquiv.coe_trans]
   rfl
 
-theorem flipNeck_eq_comp : (flipNeck N F : EuclideanSpace ℝ (Fin 2) × ℝ → W.Carrier) =
+private theorem flipNeck_eq_comp : (flipNeck N F : EuclideanSpace ℝ (Fin 2) × ℝ → W.Carrier) =
     N ∘ neckFlipEquiv F := by
   funext q
   rw [flipNeck_apply, Function.comp_apply, neckFlipEquiv_apply]
@@ -165,7 +165,7 @@ theorem neckPreservesAt_iff {W : CompactCarrier.{u}}
   · intro h
     exact ⟨neckDiffEquiv N hq, neckDiffEquiv_apply N hq, h⟩
 
-theorem det_neckFlipEquiv (F : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2)) :
+private theorem det_neckFlipEquiv (F : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2)) :
     LinearMap.det ((neckFlipEquiv F).toLinearEquiv : (EuclideanSpace ℝ (Fin 2) × ℝ) →ₗ[ℝ]
       (EuclideanSpace ℝ (Fin 2) × ℝ)) = LinearMap.det F.toLinearMap := by
   have h : ((neckFlipEquiv F).toLinearEquiv : (EuclideanSpace ℝ (Fin 2) × ℝ) →ₗ[ℝ]
@@ -173,7 +173,7 @@ theorem det_neckFlipEquiv (F : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] Euclide
     ext v <;> rfl
   rw [h, LinearMap.det_prodMap, LinearMap.det_id, mul_one]
 
-theorem mfderiv_flipNeck {W : CompactCarrier.{u}}
+private theorem mfderiv_flipNeck {W : CompactCarrier.{u}}
     (N : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) W.model
       (EuclideanSpace ℝ (Fin 2) × ℝ) W.Carrier ∞)
     (F : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2))
@@ -190,7 +190,7 @@ theorem mfderiv_flipNeck {W : CompactCarrier.{u}}
   rw [flipNeck_eq_comp, mfderiv_comp q h1 h2, mfderiv_eq_fderiv, ContinuousLinearEquiv.fderiv]
   rfl
 
-theorem mfderiv_flipNeck_zero {W : CompactCarrier.{u}}
+private theorem mfderiv_flipNeck_zero {W : CompactCarrier.{u}}
     (N : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) W.model
       (EuclideanSpace ℝ (Fin 2) × ℝ) W.Carrier ∞)
     (F : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2))
@@ -344,6 +344,5 @@ theorem ballNeckDetAmb_ne_zero {W : CompactCarrier.{u}} (B : PieceEmbedding W)
       (hN.comp neckSpaceEquiv.bijective)))
   have hu := LinearEquiv.isUnit_det' (LinearEquiv.ofBijective _ hbij)
   exact hu.ne_zero
-
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
