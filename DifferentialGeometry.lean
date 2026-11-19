@@ -12720,6 +12720,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTrac
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTraceEventTransition
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTraceRegularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTraceScalarBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTraceScalarComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTraceStart
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTraceWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BadSequenceExclusionOfNeckRadiusBound
@@ -15363,9 +15364,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncatedCan
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncatedJointCanonicalLateCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncatedKernelSelection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncatedScalarBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncatedSliceDerivative
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncatedSliceDichotomy
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncatedSliceVolumeComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncationBallInputs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncationBallMain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncationLevel
