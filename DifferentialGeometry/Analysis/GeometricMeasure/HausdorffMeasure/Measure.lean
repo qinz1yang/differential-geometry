@@ -119,13 +119,6 @@ theorem hausdorffContent_union_of_le_setEDist
     exact (hδ.trans <| (setEDist_le_edist hxA hyB).trans <|
       Metric.edist_le_ediam_of_mem hxC hyC).not_gt hC
 
-theorem hausdorffContent_union_of_lt_half_setEDist
-    (m : ℝ) (hm : 0 ≤ m) (δ : ℝ≥0∞) {A B : Set X}
-    (hδ : δ < setEDist A B / 2) :
-    hausdorffContent m hm δ (A ∪ B) =
-      hausdorffContent m hm δ A + hausdorffContent m hm δ B :=
-  hausdorffContent_union_of_le_setEDist m hm δ (hδ.le.trans ENNReal.half_le_self)
-
 theorem hausdorffContent_lt_top_of_totallyBounded
     {m : ℝ} (hm : 0 ≤ m) {δ : ℝ≥0∞} (hδ : 0 < δ)
     {A : Set X} (hA : TotallyBounded A) :
