@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageLocalFacesVert
+public import DifferentialGeometry.Topology.RelativeInterior
 
 @[expose] public section
 
@@ -79,7 +80,7 @@ theorem frontier_classification (F : JunctionFaceFacts A D R)
       refine mem_interior.2 ⟨interior D.M₂ ∩ (D.edgeSet)ᶜ, ?_,
         isOpen_interior.inter hEc.isOpen_compl, ⟨hxM2, hxE⟩⟩
       rintro y ⟨hyM, hyE⟩
-      exact ⟨interior_subset hyM, fun hr => hyE (relInt_subset_right hr)⟩
+      exact ⟨interior_subset hyM, fun hr => hyE ((relInterior_subset _ _ hr).2)⟩
     have hxv : x ∈ R.edge.vertical := by rw [← hreg]; exact ⟨hxE, hxM3⟩
     obtain ⟨c', hc', hcc'⟩ := R.exists_rimBase_of_mem_vertical rimBase hrim hxc hxv
     by_cases hnf : c' ∈ frontier R.edge.cbase

@@ -41,7 +41,7 @@ theorem radialCut_coverFacts : CutCoverFacts radialStage radialCut where
         ⋃ b, range (radialCuspCores.piece b).map)
     · exact Or.inl (Or.inl (interior_subset hx))
     · by_cases h2 : x ∈ Topology.relInterior (zeroCuspComplement radialZeros radialCuspCores) radialCut.slimSet
-      · exact Or.inl (Or.inr (relInt_subset_right h2))
+      · exact Or.inl (Or.inr ((relInterior_subset _ _ h2).2))
       · exact Or.inr ⟨hx, h2⟩
   slimSet_subset_M₁ := by
     intro x hx

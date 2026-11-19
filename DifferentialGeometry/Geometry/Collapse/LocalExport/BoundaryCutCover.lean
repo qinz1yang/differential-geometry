@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroCuspFrontier
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLandingExitsOfBufferedDecomposition
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DecompositionJunctions
+public import DifferentialGeometry.Topology.RelativeInterior
 
 @[expose] public section
 
@@ -78,7 +79,7 @@ theorem cutCover (P : BoundaryStageGeometryOfBufferedDecomposition zc) {rd : ℝ
     · have hp1 : p ∈ zeroCuspComplement zc.zero zc.cusp := h1
       by_cases h2 : p ∈ P.cut.slimSet
       · exact Or.inl (Or.inr h2)
-      · exact Or.inr ⟨hp1, fun hr => h2 (relInt_subset_right hr)⟩
+      · exact Or.inr ⟨hp1, fun hr => h2 ((relInterior_subset _ _ hr).2)⟩
   · rw [hS, hM1]
     rintro x ⟨hxX, -, hxD⟩
     have hq : x ∈ dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' dec.bases.slimBaseDomain :=

@@ -148,7 +148,7 @@ theorem localFaces_horizontal [IsEmpty (Fin n)] (F : JunctionFaceFacts A D R)
       ((x : W.Carrier) ∈ D.M₃ ↔ 0 ≤ R.slimPieces.residualFn Fl x) := by
     intro x hx
     obtain ⟨-, hnE⟩ := hO x hx
-    have hrel : (x : W.Carrier) ∉ Topology.relInterior D.M₂ D.edgeSet := fun h => hnE (relInt_subset_right h)
+    have hrel : (x : W.Carrier) ∉ Topology.relInterior D.M₂ D.edgeSet := fun h => hnE ((relInterior_subset _ _ h).2)
     change (x : W.Carrier) ∈ D.M₂ \ Topology.relInterior D.M₂ D.edgeSet ↔ _
     rw [← (hP x hx).2.1]
     exact ⟨fun h => h.1, fun h => ⟨h, hrel⟩⟩

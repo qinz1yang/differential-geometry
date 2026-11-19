@@ -61,7 +61,7 @@ theorem faceModel_cusp (R : CutRows A D) (cov : CutCoverFacts A D)
     obtain ⟨⟨⟨hxsl, hxZ⟩, hxCo⟩, hxn'⟩ := hx
     have hxint : x ∈ W.interior := A.cusp.near_interior b hxn'
     have hxrel : x ∉ Topology.relInterior (zeroCuspComplement A.zero A.cusp) D.slimSet := fun h =>
-      hxsl (relInt_subset_right h)
+      hxsl ((relInterior_subset _ _ h).2)
     have hM2 : x ∈ D.M₂ ↔ x ∈ zeroCuspComplement A.zero A.cusp := by
       change x ∈ zeroCuspComplement A.zero A.cusp \ Topology.relInterior (zeroCuspComplement A.zero A.cusp) D.slimSet ↔ _
       exact ⟨fun h => h.1, fun h => ⟨h, hxrel⟩⟩
