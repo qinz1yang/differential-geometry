@@ -133,8 +133,6 @@ theorem CuspEmbedding.exists_pos_on_collar (e : CuspEmbedding W g K δ X) {G : W
     change 0 < G (e.toFun (x, halfSpaceOneLift 0))
     rw [h0]
     exact hX _ ((Set.ext_iff.mp e.boundary_image _).mp ⟨x, rfl⟩)
-  obtain ⟨s₀, hs₀, hs₀1, hpos⟩ :=
-    DifferentialGeometry.Topology.exists_pos_of_compact_zero_level hGc hG0
-  exact ⟨s₀, hs₀, hs₀1, fun x s hs => hpos x s hs⟩
+  exact DifferentialGeometry.Topology.exists_pos_of_compact_zero_level hGc hG0
 
 end DifferentialGeometry.Geometry.Collapse

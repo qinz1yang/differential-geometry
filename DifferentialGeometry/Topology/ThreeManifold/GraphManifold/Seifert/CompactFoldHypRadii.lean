@@ -229,7 +229,8 @@ theorem norm_mob_vertexOne_eq (z : ℂ) :
 
 theorem canon_add_canon_zero_three {z : ℂ} (hz : z ∈ domZeroThree σ) :
     canon σ 1 z + canon σ 2 z = σ.wallSide 0 z ^ 2 * cofZeroThree σ z := by
-  have e := pair_bracket (sideTwoThree_pos h) (sideTwoThree_lt_one h) (tauThree_pos h)
+  have e := _root_.DifferentialGeometry.Geometry.Hyperbolic.pair_bracket
+    (sideTwoThree_pos h) (sideTwoThree_lt_one h) (tauThree_pos h)
     tauThree_lt_one (tauTwo_pos h) tauTwo_lt_one
     (by rw [oplus_comm]; exact oplus_tauTwo_tauThree h) hz
   rw [add_comm]
@@ -237,7 +238,8 @@ theorem canon_add_canon_zero_three {z : ℂ} (hz : z ∈ domZeroThree σ) :
 
 theorem canon_add_canon_one_three {z : ℂ} (hz : z ∈ domOneThree σ) :
     canon σ 0 z + canon σ 2 z = σ.wallSide 1 z ^ 2 * cofOneThree σ z := by
-  have e := pair_bracket (sideOneThree_pos h) (sideOneThree_lt_one h) (tauThree_pos h)
+  have e := _root_.DifferentialGeometry.Geometry.Hyperbolic.pair_bracket
+    (sideOneThree_pos h) (sideOneThree_lt_one h) (tauThree_pos h)
     tauThree_lt_one (tauOne_pos h) tauOne_lt_one
     (by rw [oplus_comm]; exact oplus_tauOne_tauThree h) hz
   have hn : ‖exp (-((σ.θ₃ : ℂ) * I)) * z‖ = ‖z‖ := by
@@ -249,9 +251,11 @@ theorem canon_add_canon_one_three {z : ℂ} (hz : z ∈ domOneThree σ) :
 
 theorem canon_add_canon_one_two {z : ℂ} (hz : z ∈ domOneTwo σ) :
     canon σ 0 z + canon σ 1 z = σ.wallSide 2 z ^ 2 * cofOneTwo σ z := by
-  have e := pair_bracket (sideOneTwo_pos h) (sideOneTwo_lt_one h) (tauTwo_pos h)
+  have e := _root_.DifferentialGeometry.Geometry.Hyperbolic.pair_bracket
+    (sideOneTwo_pos h) (sideOneTwo_lt_one h) (tauTwo_pos h)
     tauTwo_lt_one (tauOne_pos h) tauOne_lt_one
     (by rw [oplus_comm]; exact oplus_tauOne_tauTwo h) hz.2
+  rw [← pairCof_eq] at e
   have h1 := norm_disc_vertexOne_eq h hz.1
   rw [CompactShape.disc_eq_mob h] at h1
   rw [norm_rotTwo h, ← h1] at e

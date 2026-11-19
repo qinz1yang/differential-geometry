@@ -60,7 +60,7 @@ theorem toTopological_boundarySphere (b : T.Boundary) :
 theorem toTopological_coreBoundarySphere (b : T.Boundary) :
     T.toTopological.coreBoundarySphere b = T.coreBoundarySphere b := rfl
 
-@[reducible] private def toTopologicalTube :
+@[reducible] def toTopologicalTube :
     DifferentialGeometry.Topology.Attachment.TubeSystem M.Carrier where
   Index := T.Index
   finiteIndex := T.finiteIndex
@@ -124,7 +124,7 @@ noncomputable def toTopological :
       (K.cap_disjoint hne).mono (range_capMap K b).subset
         (range_capMap K b').subset }
 
-private noncomputable def toTopologicalCapping :
+noncomputable def toTopologicalCapping :
     DifferentialGeometry.Topology.Attachment.Capping T.toTopologicalTube N.Carrier := by
   letI := K.coreCharts
   letI := K.coreSmooth
@@ -167,8 +167,13 @@ theorem rfs_cap_component_bijection
 
 noncomputable def componentEquiv
     [T2Space N.Carrier] :
-    ConnectedComponents T.core ≃ ConnectedComponents N.Carrier :=
-  Equiv.ofBijective K.componentMap (K.rfs_cap_component_bijection)
+    ConnectedComponents T.core ≃ ConnectedComponents N.Carrier := by
+  let _ : CompactSpace T.core := isCompact_iff_compactSpace.mp K.core_compact
+  let _ : LocallyConnectedSpace T.core :=
+    K.coreCharts.locallyConnectedSpace (EuclideanHalfSpace 3) T.core
+  exact Equiv.ofBijective K.componentMap
+    (DifferentialGeometry.Topology.Attachment.Capping.componentMap_bijective
+      K.toTopologicalCapping)
 
 theorem componentEquiv_apply
     [T2Space N.Carrier] (x : T.core) :
