@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity.BilinearH1ComplResidualChain
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity.BilinearH1ComplResidual
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity.BilinearH1ComplResidualMemW1p
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.CLM.ChartFormula
 public import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.SmoothMul

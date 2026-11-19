@@ -5,6 +5,9 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Ker
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.UnitModel
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.Linearization
 public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.EmptyNorm
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Remainder.Coefficient.PerOrderEnvelopes
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.LoweredCoefficient
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.LoweredTrilinear
 
 @[expose] public section
 

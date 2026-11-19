@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cores
 public import DifferentialGeometry.Geometry.Hyperbolic.CuspThickDistanceVolume
 public import DifferentialGeometry.Geometry.Curvature.OuterTransferRadius
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBarrierTransferB
+public import DifferentialGeometry.Geometry.Hyperbolic.Distance
+public import DifferentialGeometry.Geometry.Hyperbolic.HeightWindow
 
 @[expose] public section
 

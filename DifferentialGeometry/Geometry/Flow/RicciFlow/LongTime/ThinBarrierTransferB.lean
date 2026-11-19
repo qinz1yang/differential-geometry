@@ -2,7 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.Bounds.MetricPerturbation
 public import DifferentialGeometry.Geometry.Curvature.Metric.ConstantSectionalNorm
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterCurvature
+public import DifferentialGeometry.Geometry.Hyperbolic.CurvatureRadius
+public import DifferentialGeometry.Geometry.Metric.Pullback.FiniteCovariantJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBarrierTransferA
 public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
