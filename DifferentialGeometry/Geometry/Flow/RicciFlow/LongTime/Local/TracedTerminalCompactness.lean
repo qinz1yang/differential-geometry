@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.IncompleteLocal
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TerminalCurvatureDerivativeBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HistorySurvivorIncomingDerivatives
+public import DifferentialGeometry.Geometry.Metric.Distance.MetricLocality
 public import Mathlib.Analysis.Calculus.ContDiff.Bounds
 public import Mathlib.Geometry.Euclidean.Inversion.Calculus
 public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
@@ -105,14 +106,43 @@ private theorem exists_normalized_curvature_derivative_bounds_of_buffered_backwa
   have hKUL : ∀ y ∈ riemannianClosedBallOf L.metric x
       ((a * Real.sqrt A + r * Real.sqrt A) / Real.sqrt (A * Q)), y.val ∈ U := by
     rw [houter, ← hball]; exact hKU
-  have hbound := H.curvDerivNorm_scaleMetric_terminal_le_on_closedBall_of_backward_point_trace
-    first last hle G L hinit x (mul_nonneg ha (Real.sqrt_nonneg _))
-    (mul_pos hr (Real.sqrt_pos.mpr hAp)) hq hqAQ hAQ (mul_pos hAp hθ)
-    (by rw [houter, ← hball]; exact hcompact) U hKUL hPhi hderiv
-    (fun y hy => hfinal y.val (hKUL y hy))
-    hpinch hpinchFinal (by simpa only [houter, ← hball] using hscalar)
-    (by simpa only [houter, ← hball] using htrace) (by simpa only [ht] using hstart) htime y
-      (by rw [hradius, ← hball]; exact hy) m
+  have hcompactL : IsCompact (riemannianClosedBallOf L.metric x
+      ((a * Real.sqrt A + r * Real.sqrt A) / Real.sqrt (A * Q))) := by
+    rw [houter, ← hball]; exact hcompact
+  have hfinalL : ∀ z ∈ riemannianClosedBallOf L.metric x
+      ((a * Real.sqrt A + r * Real.sqrt A) / Real.sqrt (A * Q)),
+      ∀ t ∈ Ioo (H.time last) s, q < G.flow.scalar t z.val →
+      |derivWithin (fun v => G.flow.scalar v z.val) (Iic t) t| ≤ C * G.flow.scalar t z.val ^ 2 := by
+    intro z hz
+    exact hfinal z.val (hKUL z hz)
+  have hscalarL : ∀ z ∈ riemannianClosedBallOf L.metric x
+      ((a * Real.sqrt A + r * Real.sqrt A) / Real.sqrt (A * Q)),
+      metricScalarAt L.metric z ≤ 2 * (A * Q) := by
+    simpa only [houter, ← hball] using hscalar
+  have htraceL : ∀ z ∈ riemannianClosedBallOf L.metric x
+      ((a * Real.sqrt A + r * Real.sqrt A) / Real.sqrt (A * Q)),
+      Nonempty (BackwardPointTrace H first last hle z.val) := by
+    simpa only [houter, ← hball] using htrace
+  have hyL : y ∈ riemannianClosedBallOf L.metric x
+      (a * Real.sqrt A / Real.sqrt (A * Q)) := by
+    rw [hradius, ← hball]
+    exact hy
+  have hsub : riemannianClosedBallOf L.metric y (r * Real.sqrt A / Real.sqrt (A * Q)) ⊆
+      riemannianClosedBallOf L.metric x
+        ((a * Real.sqrt A + r * Real.sqrt A) / Real.sqrt (A * Q)) :=
+    riemannianClosedBallOf_subset_of_add_radius_le L.metric
+      (div_nonneg (mul_nonneg ha (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _))
+      (div_nonneg (mul_nonneg hr.le (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _))
+      (by rw [add_div]) hyL
+  have hbound := H.curvDerivNorm_scaleMetric_terminal_le_of_backward_point_trace
+    first last hle G L hinit y (mul_pos hr (Real.sqrt_pos.mpr hAp)) hq hqAQ hAQ
+    (mul_pos hAp hθ)
+    (hcompactL.of_isClosed_subset
+      (Geometry.Metric.isClosed_riemannianClosedBallOf L.metric y _) hsub)
+    U (fun z hz => hKUL z (hsub hz)) hPhi hderiv
+    (fun z hz => hfinalL z (hsub hz)) hpinch hpinchFinal
+    (fun z hz => hscalarL z (hsub hz)) (fun z hz => htraceL z (hsub hz))
+    (by simpa only [ht] using hstart) htime m
   have hmetric : scaleMetric (A * Q) (zero_lt_one.trans_le hAQ) L.metric =
       scaleMetric A hAp (scaleMetric Q hQp L.metric) := by
     apply SmoothRiemannianMetric.ext_inner

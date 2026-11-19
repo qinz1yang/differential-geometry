@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Scaling
 public import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormBridge
 public import DifferentialGeometry.Geometry.Metric.Scaling.Volume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AncientTimeControlFromTracedSeed
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalAncientLimitNoncollapse
 public import DifferentialGeometry.Topology.Sequences.EventualDiagonal
 
 @[expose] public section
@@ -199,68 +198,6 @@ theorem exists_tracedKappa_of_kseq
     exact tendsto_natCast_atTop_atTop.atTop_add tendsto_const_nhds
   obtain ⟨ρnc, -, hradii, hkappa⟩ := exists_tracedKappa_le hK _ hσ
   exact ⟨ρnc, hradii, hkappa⟩
-
-theorem exists_local_ancient_limit_kappa_noncollapsed_of_kseq
-    (H : ℕ → ObservedHistory.{u}) (t : ∀ n, Icc (0 : ℝ) (H n).horizon)
-    (y : ∀ n, ((H n).stageAt (t n)).Carrier) (R : ℕ → ℝ) (hR : ∀ n, 0 < R n)
-    (hRlim : Tendsto R atTop atTop)
-    (htraced : ∀ A T : ℝ, 0 < A → 0 < T → ∃ K : ℝ, 0 ≤ K ∧ ∀ᶠ n in atTop,
-      (H n).isTracedRegion (t n) (y n) (A / Real.sqrt (R n)) (T / R n) (K * R n))
-    {r₀ w : ℝ} (hr₀ : 0 < r₀) (hw : 0 < w)
-    (hseed : ∀ᶠ n in atTop,
-      ENNReal.ofReal (w * (r₀ / Real.sqrt (R n)) ^ 3) ≤
-        Integral.Measure.riemannianVolumeMeasure ThreeModel ((H n).stageAt (t n)).Carrier
-          ((H n).stageMetric ((H n).activeStage (t n)) (t n))
-          (riemannianBallOf ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n)
-            (r₀ / Real.sqrt (R n))))
-    {κ : ℝ} (hκ : 0 < κ)
-    (hK : ∀ D L B : ℝ, 0 < D → 0 < L → 0 < B → ∀ᶠ n in atTop,
-        ∀ x ∈ riemannianBallOf ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n)
-            (D / Real.sqrt (R n)),
-        ∀ (v : Icc (0 : ℝ) (H n).horizon) (hvt : v ≤ t n), (t n : ℝ) - B / R n ≤ v →
-        ∀ tr : BackwardPointTrace (H n) ((H n).activeStage v) ((H n).activeStage (t n))
-          ((H n).activeStage_mono hvt) x,
-        ∀ ϱ : ℝ, 0 < ϱ → ϱ ≤ L →
-          (H n).isParabolicallyRmControlledBall v
-            (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt))
-            (ϱ / Real.sqrt (R n)) →
-          ENNReal.ofReal (κ * ϱ ^ 3) ≤
-            Geometry.Collapse.ballVolume
-              (scaleMetric (R n) (hR n) ((H n).stageMetric ((H n).activeStage v) v))
-              (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) ϱ)
-    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
-    (hpinch : ∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
-      ∀ x ∈ riemannianBallOf ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n)
-          (D / Real.sqrt (R n)),
-      ∀ (v : Icc (0 : ℝ) (H n).horizon) (hvt : v ≤ t n), (t n : ℝ) - T / R n ≤ v →
-      ∀ tr : BackwardPointTrace (H n) ((H n).activeStage v) ((H n).activeStage (t n))
-        ((H n).activeStage_mono hvt) x,
-        curvatureOperatorLowerBoundAt ((H n).stageMetric ((H n).activeStage v) v)
-          (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt))
-          (metricAlgebraicCurvatureTensorAt ((H n).stageMetric ((H n).activeStage v) v)
-            (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)))
-          (Phi (metricScalarAt ((H n).stageMetric ((H n).activeStage v) v)
-            (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt))))) :
-    let X : PointedRiemannianSeq.{u, 0, 0} ThreeModel :=
-      { obj := fun n =>
-          { M := ((H n).stageAt (t n)).Carrier
-            basepoint := y n
-            metric := scaleMetric (R n) (hR n)
-              ((H n).stageMetric ((H n).activeStage (t n)) (t n)) } }
-    ∃ (f : ℕ → ℕ), StrictMono f ∧
-      ∃ (P : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
-        (_ : PointedRiemannianConvergenceMaps X P f),
-        MetricComplete P ∧ ConnectedSpace P.M ∧
-        ∃ (G : ℝ → SmoothRiemannianMetric ThreeModel P.M)
-          (_ : IsSolutionOn ({ base.metric := G } : SolutionOn (I := ThreeModel) (M := P.M)
-            ancientTimeInterval)),
-          G 0 = P.metric ∧
-          ∀ ρ : ℝ, 0 < ρ → Perelman.ParabolicallyKappaNoncollapsedBelowScale
-            ({ base.metric := G } : SolutionOn (I := ThreeModel) (M := P.M)
-              ancientTimeInterval) (κ / 250) ρ := by
-  obtain ⟨ρnc, hradii, hkappa⟩ := exists_tracedKappa_of_kseq hK
-  exact exists_local_ancient_limit_kappa_noncollapsed H t y R hR hRlim htraced hr₀ hw hseed
-    hκ ρnc hradii hkappa hPhi hpinch
 
 theorem exists_eventually_hasSpatialCanonicalTimeControl_of_kseq :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
