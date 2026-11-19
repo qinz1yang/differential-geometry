@@ -18770,7 +18770,6 @@ public import DifferentialGeometry.Geometry.Hyperbolic.CoreInterior
 public import DifferentialGeometry.Geometry.Hyperbolic.CovariantDerivativeErrorEstimates
 public import DifferentialGeometry.Geometry.Hyperbolic.CurvatureRadius
 public import DifferentialGeometry.Geometry.Hyperbolic.Cusp
-public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.BoundaryFromCover
 public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.Convexity
 public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.Cover
 public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.CoverCommutation
