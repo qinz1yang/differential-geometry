@@ -5,6 +5,11 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Scalar.RankZeroRealization
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleDerivative
 public import DifferentialGeometry.Geometry.Operator.Laplacian.AddCircle
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Scaling
+public import DifferentialGeometry.Geometry.Operator.Scaling
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.SmoothCompactSupportDense
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.LaplacianNorm
+
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Nat.Defs
@@ -42,9 +47,17 @@ import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Separation.GDelta
 import all Mathlib.Topology.Separation.Regular
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
 
 @[expose] public section
 
+section
 section
 
 open scoped Manifold ContDiff
@@ -323,3 +336,245 @@ theorem piLpMap_tensorScaleLaplacian_eq_principal_add_drift
     (rawTensorConnLapSmooth_eq_principal_add_drift g)
 
 end AddCircle
+
+end
+end
+
+section
+noncomputable section
+open scoped Manifold ContDiff
+open DifferentialGeometry
+open DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Operator
+
+namespace AddCircle
+
+open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Elliptic
+open DifferentialGeometry.Analysis.Spectral
+open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
+
+private theorem laplacian_scaleMetric_flatMetric_eq_deriv
+    (a : ℝ) (ha : 0 < a) {f : AddCircle (1 : ℝ) → ℝ}
+    (hf : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ f) (x : ℝ) :
+    laplacian (leviCivitaConnection (scaleMetric a ha flatMetric))
+      (scaleMetric a ha flatMetric) f (x : AddCircle (1 : ℝ)) =
+      a⁻¹ * deriv (deriv (fun t : ℝ => f (t : AddCircle (1 : ℝ)))) x := by
+  have hconn : leviCivitaConnection (scaleMetric a ha flatMetric) = leviCivitaConnection flatMetric := by
+    simpa using lcConn_scaleMetric a ha flatMetric
+  have hgrad : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ).tangent
+      (fun y : AddCircle (1 : ℝ) =>
+        Bundle.TotalSpace.mk' ℝ y (gradientFun flatMetric f y))
+      (x : AddCircle (1 : ℝ)) :=
+    gradientFun_mdiffAt flatMetric hf _
+  calc
+    laplacian (leviCivitaConnection (scaleMetric a ha flatMetric))
+        (scaleMetric a ha flatMetric) f (x : AddCircle (1 : ℝ)) =
+        laplacian (leviCivitaConnection flatMetric) (scaleMetric a ha flatMetric)
+          f (x : AddCircle (1 : ℝ)) := by rw [hconn]
+    _ = a⁻¹ * laplacian (leviCivitaConnection flatMetric) flatMetric f
+          (x : AddCircle (1 : ℝ)) :=
+        laplacian_scaleMetric a ha (leviCivitaConnection flatMetric) flatMetric hgrad
+    _ = a⁻¹ * deriv (deriv (fun t : ℝ => f (t : AddCircle (1 : ℝ)))) x := by
+        rw [laplacian_flatMetric_coe (f := f)
+          (hf.of_le (by decide : (2 : ℕ∞ω) ≤ ∞)) x]
+
+theorem rawTensorConnLapSmooth_scaleMetric_flatMetric
+    (a : ℝ) (ha : 0 < a)
+    (S : SmoothCcTensor (scaleMetric a ha flatMetric) 0 0) :
+    rawTensorConnLapSmooth (scaleMetric a ha flatMetric) 0 0 S =
+      a⁻¹ • parameterDerivativeCcTensor (scaleMetric a ha flatMetric)
+        (parameterDerivativeCcTensor (scaleMetric a ha flatMetric) S) := by
+  apply SmoothCcTensor.ext
+  rw [← TensorRSField.lift_scalar0 (rawTensorConnLapSmooth (scaleMetric a ha flatMetric) 0 0 S).toSection,
+    ← TensorRSField.lift_scalar0
+      (a⁻¹ • parameterDerivativeCcTensor (scaleMetric a ha flatMetric)
+        (parameterDerivativeCcTensor (scaleMetric a ha flatMetric) S)).toSection]
+  congr 2
+  funext z
+  obtain ⟨x, rfl⟩ := QuotientAddGroup.mk_surjective z
+  rw [SmoothCcTensor.toSection_smul, TensorRSField.scalar0_smul]
+  change TensorRSField.scalar0 (rawTensorConnLapSmooth _ 0 0 S).toSection
+    (x : AddCircle (1 : ℝ)) = a⁻¹ * _
+  let hf := TensorRSField.scalar0_smooth S.toSection
+  rw [rawLap_cc_scalar, scalar0_parameterDerivativeCcTensor_twice_coe]
+  rw [← laplacian_levi_eq _ hf]
+  exact laplacian_scaleMetric_flatMetric_eq_deriv a ha hf x
+
+theorem tensorScaleLaplacian_scaleMetric_flatMetric
+    (a : ℝ) (ha : 0 < a) (n : ℕ) :
+    tensorScaleLaplacian (g := scaleMetric a ha flatMetric) (r := 0) (s := 0) (n : ℝ) =
+      a⁻¹ • parameterSecondDerivativeHs (scaleMetric a ha flatMetric) n := by
+  let g := scaleMetric a ha flatMetric
+  let L := tensorScaleLaplacian (g := g) (r := 0) (s := 0) (n : ℝ)
+  let R := a⁻¹ • parameterSecondDerivativeHs g n
+  have heq : (L : _ → _) = R :=
+    (ccToHsLin_dense g 0 (by positivity : (0 : ℝ) ≤ (n : ℝ) + 2)).equalizer
+      L.continuous R.continuous (by
+        funext S
+        simp only [Function.comp_apply, L, R, smul_apply, ccToHsLin_apply]
+        rw [tensorScaleLaplacian_apply_ccTensorToHs,
+          parameterSecondDerivativeHs_apply_ccTensorToHs,
+          rawTensorConnLapSmooth_scaleMetric_flatMetric, ccTensorToHs_smul])
+  exact ContinuousLinearMap.coeFn_injective heq
+
+theorem piLpMap_tensorScaleLaplacian_scaleMetric_flatMetric
+    {ι : Type*} (a : ℝ) (ha : 0 < a) (n : ℕ) :
+    ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
+      tensorScaleLaplacian (g := scaleMetric a ha flatMetric) (r := 0) (s := 0) (n : ℝ)) =
+      ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
+        a⁻¹ • parameterSecondDerivativeHs (scaleMetric a ha flatMetric) n) := by
+  rw [tensorScaleLaplacian_scaleMetric_flatMetric]
+
+end AddCircle
+
+end
+end
+
+section
+noncomputable section
+
+open scoped Manifold ContDiff
+
+namespace DifferentialGeometry.Analysis.Spectral
+
+open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+open DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.Analysis.Elliptic
+open DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+  [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
+  [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
+
+omit [SigmaCompactSpace M] [BoundarylessManifold I M] in
+theorem rawTensorConnLapSmooth_scalarCc_const (g : SmoothRiemannianMetric I M) (c : ℝ) :
+    rawTensorConnLapSmooth g 0 0 (scalarCc g ⟨fun _ => c, contMDiff_const⟩) = 0 := by
+  let zeta : C^∞⟮I, M; ℝ⟯ := ⟨fun _ => c, contMDiff_const⟩
+  let S := scalarCc g zeta
+  change rawTensorConnLapSmooth g 0 0 S = 0
+  have h : TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞))
+        (rawTensorConnLapSmooth g 0 0 S).toSection =
+      TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞))
+        (0 : SmoothCcTensor g 0 0).toSection := by
+    funext x
+    rw [rawLap_cc_scalar,
+      ← laplacian_levi_eq g (TensorRSField.scalar0_smooth S.toSection)]
+    rw [show TensorRSField.scalar0 S.toSection = (fun _ => c) from scalar0_scalarCc g zeta]
+    rw [laplacian_const, SmoothCcTensor.toSection_zero, TensorRSField.scalar0_zero]
+    rfl
+  apply SmoothCcTensor.ext
+  rw [← TensorRSField.lift_scalar0 (rawTensorConnLapSmooth g 0 0 S).toSection,
+    ← TensorRSField.lift_scalar0 (0 : SmoothCcTensor g 0 0).toSection]
+  simp only [h]
+
+omit [BoundarylessManifold I M] in
+theorem tensorScaleLaplacian_ccTensorToHs_scalarCc_const
+    (g : SmoothRiemannianMetric I M) (m c : ℝ) :
+    tensorScaleLaplacian (g := g) (r := 0) (s := 0) m
+      (ccTensorToHs g 0 (m + 2) (scalarCc g ⟨fun _ => c, contMDiff_const⟩)) = 0 := by
+  rw [tensorScaleLaplacian_apply_ccTensorToHs, rawTensorConnLapSmooth_scalarCc_const,
+    ← ccToHsLin_apply]
+  exact map_zero _
+
+end DifferentialGeometry.Analysis.Spectral
+end
+end
+
+section
+noncomputable section
+open scoped Manifold ContDiff
+
+namespace AddCircle
+
+open DifferentialGeometry
+open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Spectral
+open DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.Analysis.Elliptic
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+
+theorem exists_norm_ccTensorToHs_add_two_le_add_parameterDerivative
+    (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n : ℕ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ S : SmoothCcTensor g 0 0,
+      ‖ccTensorToHs g 0 ((n : ℝ) + 2) S‖ ≤
+        C * (‖ccTensorToHs g 0 (n : ℝ) S‖ +
+          ‖ccTensorToHs g 0 ((n : ℝ) + 1) (parameterDerivativeCcTensor g S)‖) := by
+  let A := appHs g 0 0 n (scalarCc g (laplacianPrincipalCoefficient g))
+  let B := appHs g 0 0 n (scalarCc g (laplacianDriftCoefficient g))
+  let D := parameterDerivativeHs g n
+  refine ⟨1 + ‖A‖ * ‖D‖ + ‖B‖, by positivity, ?_⟩
+  intro S
+  have hD : ‖ccTensorToHs g 0 (n : ℝ)
+        (parameterDerivativeCcTensor g (parameterDerivativeCcTensor g S))‖ ≤
+      ‖D‖ * ‖ccTensorToHs g 0 ((n : ℝ) + 1) (parameterDerivativeCcTensor g S)‖ := by
+    have hh := (parameterDerivativeHs g n).le_opNorm
+      (ccTensorToHs g 0 ((n : ℝ) + 1) (parameterDerivativeCcTensor g S))
+    rw [parameterDerivativeHs_apply_ccTensorToHs] at hh
+    exact hh
+  have hB : ‖ccTensorToHs g 0 (n : ℝ) (parameterDerivativeCcTensor g S)‖ ≤
+      ‖ccTensorToHs g 0 ((n : ℝ) + 1) (parameterDerivativeCcTensor g S)‖ :=
+    ccToHs_norm_mono g 0 (by linarith) _
+  have hmul (a : C^∞⟮𝓘(ℝ, ℝ), AddCircle (1 : ℝ); ℝ⟯) (W : SmoothCcTensor g 0 0) :
+      ‖ccTensorToHs g 0 (n : ℝ) (scalarSmul g 0 0 a W)‖ ≤
+        ‖appHs g 0 0 n (scalarCc g a)‖ * ‖ccTensorToHs g 0 (n : ℝ) W‖ := by
+    have hh := (appHs g 0 0 n (scalarCc g a)).le_opNorm
+      (ccTensorToHs g 0 (n : ℝ) W)
+    rw [appHs_apply_ccTensorToHs, app_scalarCc] at hh
+    exact hh
+  have hsub (U V : SmoothCcTensor g 0 0) :
+      ccTensorToHs g 0 (n : ℝ) (U - V) = ccTensorToHs g 0 (n : ℝ) U - ccTensorToHs g 0 (n : ℝ) V :=
+    (ccToHsLin g 0 (n : ℝ)).map_sub U V
+  calc
+    ‖ccTensorToHs g 0 ((n : ℝ) + 2) S‖ =
+        ‖ccTensorToHs g 0 (n : ℝ) (oneMinusConnLapSmooth g 0 0 S)‖ := by
+      exact ccTensorToHs_add_two_norm_eq_oneMinusConnLap g 0 (n : ℝ) S
+    _ ≤ ‖ccTensorToHs g 0 (n : ℝ) S‖ +
+        ‖ccTensorToHs g 0 (n : ℝ) (rawTensorConnLapSmooth g 0 0 S)‖ := by
+      rw [oneMinusConnLapSmooth, hsub]
+      exact norm_sub_le _ _
+    _ ≤ ‖ccTensorToHs g 0 (n : ℝ) S‖ +
+        (‖A‖ * (‖D‖ * ‖ccTensorToHs g 0 ((n : ℝ) + 1) (parameterDerivativeCcTensor g S)‖) +
+          ‖B‖ * ‖ccTensorToHs g 0 ((n : ℝ) + 1) (parameterDerivativeCcTensor g S)‖) := by
+      rw [add_le_add_iff_left]
+      rw [rawTensorConnLapSmooth_eq_principal_add_drift, ccTensorToHs_add]
+      exact (norm_add_le _ _).trans (add_le_add
+        ((hmul _ _).trans (mul_le_mul_of_nonneg_left hD (norm_nonneg A)))
+        ((hmul _ _).trans (mul_le_mul_of_nonneg_left hB (norm_nonneg B))))
+    _ ≤ _ := by
+      nlinarith [norm_nonneg (ccTensorToHs g 0 (n : ℝ) S),
+        norm_nonneg (ccTensorToHs g 0 ((n : ℝ) + 1) (parameterDerivativeCcTensor g S)),
+        mul_nonneg (mul_nonneg (norm_nonneg A) (norm_nonneg D))
+          (norm_nonneg (ccTensorToHs g 0 (n : ℝ) S)),
+        mul_nonneg (norm_nonneg B) (norm_nonneg (ccTensorToHs g 0 (n : ℝ) S))]
+
+theorem exists_norm_ccTensorToHs_two_le_add_parameterDerivative
+    (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ S : SmoothCcTensor g 0 0,
+      ‖ccTensorToHs g 0 2 S‖ ≤
+        C * (‖ccTensorToHs g 0 0 S‖ +
+          ‖ccTensorToHs g 0 1 (parameterDerivativeCcTensor g S)‖) := by
+  obtain ⟨C, hC, hbound⟩ := exists_norm_ccTensorToHs_add_two_le_add_parameterDerivative g 0
+  refine ⟨C, hC, fun S => ?_⟩
+  have hn {a b : ℝ} (h : a = b) (W : SmoothCcTensor g 0 0) :
+      ‖ccTensorToHs g 0 a W‖ = ‖ccTensorToHs g 0 b W‖ :=
+    congrArg (fun t : ℝ => ‖ccTensorToHs g 0 t W‖) h
+  have h := hbound S
+  rw [hn (show ((0 : ℕ) : ℝ) + 2 = 2 by norm_num),
+    hn (show ((0 : ℕ) : ℝ) = 0 by norm_num),
+    hn (show ((0 : ℕ) : ℝ) + 1 = 1 by norm_num)] at h
+  exact h
+
+end AddCircle
+
+end
+end

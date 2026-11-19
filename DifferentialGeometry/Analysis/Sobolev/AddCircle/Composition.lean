@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Nemytskii.Composition
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Product
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.ScalarContinuousInjective
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.ScalarComposition
-public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleLaplacianNorm
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleLaplacian
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.ProductDifference
 
 @[expose] public section
