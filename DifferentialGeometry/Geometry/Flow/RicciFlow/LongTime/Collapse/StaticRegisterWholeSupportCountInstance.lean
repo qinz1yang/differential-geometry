@@ -23,11 +23,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] instMetricNC14I_CNTb
-
-attribute [local instance] instChartedNC14I_CNTb
-
-attribute [local instance] instMetricCC14I_CNTb
+attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN LocalChartAtlas.instMetricC
 
 theorem exists_partialClosedThresholdValidityRows_wholeCounts (K : ℕ) (hK : 10 ≤ K)
     (A : ℝ → ℝ) (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
