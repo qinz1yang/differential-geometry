@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageChainPlateau
 public import DifferentialGeometry.Topology.Support.Invariant
 public import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentMapBounds
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorSlotsProjection
+public import DifferentialGeometry.Geometry.Metric.BlockMap
 
 @[expose] public section
 
@@ -28,19 +29,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
 attribute [local instance] interiorCharted interiorManifold
-
-theorem blockRestrict_of_subset {κ : Type*} {V : κ → Type*} [∀ i, NormedAddCommGroup (V i)]
-    [∀ i, InnerProductSpace ℝ (V i)] [DecidableEq κ] {s t : Finset κ} (hst : s ⊆ t)
-    (y : BlockSpace V) :
-    blockRestrict s (blockRestrict t y) = blockRestrict s y ∧
-      blockRestrict t (blockRestrict s y) = blockRestrict s y := by
-  constructor
-  · have h := congrArg (fun L => L y) (blockRestrict_comp (V := V) t s)
-    simp only [ContinuousLinearMap.comp_apply] at h
-    rw [h, Finset.inter_eq_right.mpr hst]
-  · have h := congrArg (fun L => L y) (blockRestrict_comp (V := V) s t)
-    simp only [ContinuousLinearMap.comp_apply] at h
-    rw [h, Finset.inter_eq_left.mpr hst]
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}

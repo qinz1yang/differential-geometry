@@ -187,7 +187,8 @@ theorem edge_rim_pair_interior (hc : c 2 < 1 / 100000)
   have hTc := (C.heightRatio_interior_contMDiff) q
   have hpair : Surjective (mfderiv (𝓡 3) 𝓘(ℝ, ℝ × ℝ) (fun z : W.pieceInterior ⊤ =>
       (S.edgeRatio j (C.toChain.E z.val), C.toChain.heightRatio z.val)) q) :=
-    surjective_mfderiv_pair hg hTc fun y => by
+    DifferentialGeometry.Topology.Manifold.MFDeriv.surjective_mfderiv_prodMk_of_mvfderiv
+      hg hTc fun y => by
       obtain ⟨u, hu⟩ := hsurj y
       exact ⟨u, congrArg Prod.fst hu, congrArg Prod.snd hu⟩
   let L : (ℝ × ℝ) ≃L[ℝ] (ℝ¹ × ℝ) := realToFin1.prodCongr (ContinuousLinearEquiv.refl ℝ ℝ)

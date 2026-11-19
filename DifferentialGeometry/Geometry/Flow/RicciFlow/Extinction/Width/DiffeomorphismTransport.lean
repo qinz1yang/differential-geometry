@@ -10,6 +10,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShort
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.ChainRule
 public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
 public import DifferentialGeometry.Topology.Manifold.MFDeriv.Affine
+public import DifferentialGeometry.Topology.Manifold.MFDeriv.Surjectivity
 
 @[expose] public section
 
@@ -567,17 +568,6 @@ theorem loopVelocity_postcomposeDiffeomorph
       (loopVelocity (I := I) γ.toContinuousLoop x)
   exact h
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ Q] [IsManifold 𝓘(ℝ, E) ∞ A] in
-theorem mfderiv_eq_zero_iff_of_diffeomorph (Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A)
-    {p : Q} (X : TangentSpace I p) :
-    mfderiv I 𝓘(ℝ, E) (Φ : Q → A) p X = 0 ↔ X = 0 := by
-  constructor
-  · intro h
-    have hc := congrArg (mfderiv 𝓘(ℝ, E) I (fun q => Φ.symm q) (Φ p)) h
-    rwa [Geometry.mfderiv_symm_apply_mfderiv_apply, map_zero] at hc
-  · intro h
-    rw [h, map_zero]
-
 theorem disk_curvature_inequality [hBoundary : I.Boundaryless] [hT2 : T2Space Q]
     [hCompact : CompactSpace Q]
     (g : SmoothRiemannianMetric I Q) (hdim : Module.finrank ℝ E = 3)
@@ -610,7 +600,8 @@ theorem disk_curvature_inequality [hBoundary : I.Boundaryless] [hT2 : T2Space Q]
       (γ.postcomposeDiffeomorph c.equiv).toContinuousLoop x ≠ 0 := by
     intro x hzero
     rw [loopVelocity_postcomposeDiffeomorph c.equiv γ hγ x] at hzero
-    exact himm x ((mfderiv_eq_zero_iff_of_diffeomorph c.equiv _).mp hzero)
+    exact himm x ((DifferentialGeometry.Topology.Manifold.MFDeriv.mfderiv_diffeomorph_eq_zero_iff
+      c.equiv _).mp hzero)
   have htrace' : ∀ theta, (SmoothDisk.compDiffeomorph c.equiv u).map (diskBoundary theta) =
       (γ.postcomposeDiffeomorph c.equiv) (sigma.map theta) := by
     intro theta
@@ -683,7 +674,8 @@ theorem SmoothDisk.isHarmonic_comp_diffeomorph_symm
       (fun w => Φ (F.map w)) z = 0 := h z G
   have hnat := diskLocalTension_natCrossAt (g := g) (Φ := Φ)
     (F := F.map) (F.smooth.contMDiffAt (F.isOpen_domain.mem_nhds F.mem_domain))
-  exact (mfderiv_eq_zero_iff_of_diffeomorph Φ (diskLocalTension g F.map z)).mp
+  exact (DifferentialGeometry.Topology.Manifold.MFDeriv.mfderiv_diffeomorph_eq_zero_iff
+    Φ (diskLocalTension g F.map z)).mp
     (hnat.symm.trans hzero)
 
 end DifferentialGeometry.RicciFlow.Extinction.Width

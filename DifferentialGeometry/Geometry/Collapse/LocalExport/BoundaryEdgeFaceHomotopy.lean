@@ -152,9 +152,13 @@ theorem homotopy_reg (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8) (hσc :
   refine DifferentialGeometry.Topology.Manifold.MFDeriv.surjective_mfderiv_of_mvfderiv_ne_zero w ?_
   have e1 := DifferentialGeometry.Manifold.mvfderiv_convex_comb θ hηc hgc w
   beta_reduce at e1
-  have e2 := mvfderiv_sub_const (I := 𝓡 3)
-    (f := fun z : W.pieceInterior ⊤ => S.edgeRatio j (C.toChain.E z.val))
-    (hg0.mdifferentiableAt (by simp)) a w
+  have e2 : mvfderiv (I := 𝓡 3) (fun z : W.pieceInterior ⊤ =>
+      S.edgeRatio j (C.toChain.E z.val) - a) q w =
+      mvfderiv (I := 𝓡 3) (fun z : W.pieceInterior ⊤ =>
+        S.edgeRatio j (C.toChain.E z.val)) q w :=
+    congrArg (fun L : TangentSpace (𝓡 3) q →L[ℝ] ℝ => L w)
+      (DifferentialGeometry.Topology.Manifold.MFDeriv.mfderiv_sub_const (I := 𝓡 3)
+        (f := fun z : W.pieceInterior ⊤ => S.edgeRatio j (C.toChain.E z.val)) (x := q) a)
   rw [e1, e2]
   have h1 := (abs_le.mp hcl).1
   have h2 : θ * (-Hd) ≤ θ * (mvfderiv (𝓡 3) (fun z : W.pieceInterior ⊤ =>
@@ -359,23 +363,31 @@ theorem homotopy_face (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8) (hσc 
   obtain ⟨hη41, -, hrimt⟩ := C.edge_trace hc hC j ha hθ hδ0 hδ hq hfib hrim.le
   obtain ⟨h39, h41⟩ := hrimt hrim
   have hdH := DifferentialGeometry.Analysis.mvfderiv_congr_of_eventuallyEq (I := 𝓡 3) (edgeH0_eventuallyEq S hΔ0 (by linarith only [h39, hΔ0]))
-  refine surjective_mfderiv_pair ((contMDiffAt_const.mul hηc).add (contMDiffAt_const.mul hgc))
+  refine DifferentialGeometry.Topology.Manifold.MFDeriv.surjective_mfderiv_prodMk_of_mvfderiv
+    ((contMDiffAt_const.mul hηc).add (contMDiffAt_const.mul hgc))
     ((contMDiffAt_const.mul hHc).add (contMDiffAt_const.mul hTc)) fun y => ?_
   obtain ⟨v, hv1, hv2⟩ := C.homotopy_face_pair hc hC hε0 hε hγc hγc1 hβc1 j hθ hq.1 hη41 h39
     h41 y
   refine ⟨v, ?_, ?_⟩
   · have e1 := DifferentialGeometry.Manifold.mvfderiv_convex_comb θ hηc hgc v
     beta_reduce at e1
-    have e2 := mvfderiv_sub_const (I := 𝓡 3)
-      (f := fun z : W.pieceInterior ⊤ => S.edgeRatio j (C.toChain.E z.val))
-      (hg0.mdifferentiableAt (by simp)) a v
+    have e2 : mvfderiv (I := 𝓡 3) (fun z : W.pieceInterior ⊤ =>
+        S.edgeRatio j (C.toChain.E z.val) - a) q v =
+        mvfderiv (I := 𝓡 3) (fun z : W.pieceInterior ⊤ =>
+          S.edgeRatio j (C.toChain.E z.val)) q v :=
+      congrArg (fun L : TangentSpace (𝓡 3) q →L[ℝ] ℝ => L v)
+        (DifferentialGeometry.Topology.Manifold.MFDeriv.mfderiv_sub_const (I := 𝓡 3)
+          (f := fun z : W.pieceInterior ⊤ => S.edgeRatio j (C.toChain.E z.val)) (x := q) a)
     rw [e1, e2]
     exact hv1
   · have e1 := DifferentialGeometry.Manifold.mvfderiv_convex_comb θ hHc hTc v
     beta_reduce at e1
-    have e2 := mvfderiv_sub_const (I := 𝓡 3)
-      (f := fun z : W.pieceInterior ⊤ => C.toChain.heightRatio z.val)
-      (hT0.mdifferentiableAt (by simp)) δ v
+    have e2 : mvfderiv (I := 𝓡 3) (fun z : W.pieceInterior ⊤ =>
+        C.toChain.heightRatio z.val - δ) q v =
+        mvfderiv (I := 𝓡 3) (fun z : W.pieceInterior ⊤ => C.toChain.heightRatio z.val) q v :=
+      congrArg (fun L : TangentSpace (𝓡 3) q →L[ℝ] ℝ => L v)
+        (DifferentialGeometry.Topology.Manifold.MFDeriv.mfderiv_sub_const (I := 𝓡 3)
+          (f := fun z : W.pieceInterior ⊤ => C.toChain.heightRatio z.val) (x := q) δ)
     rw [e1, e2, hdH]
     exact hv2
 

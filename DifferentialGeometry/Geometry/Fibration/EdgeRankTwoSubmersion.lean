@@ -25,22 +25,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-section Subtype
-
-variable {EX HX : Type*} [NormedAddCommGroup EX] [NormedSpace ℝ EX] [TopologicalSpace HX]
-  {I : ModelWithCorners ℝ EX HX} {Mf : Type*} [TopologicalSpace Mf] [ChartedSpace HX Mf]
-  {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
-
-theorem mvfderiv_comp_subtype_val (U : TopologicalSpace.Opens Mf) {f : Mf → V}
-    {g : U → V} (hg : ∀ z : U, g z = f z) (x : U)
-    (hf : MDifferentiableAt I 𝓘(ℝ, V) f (x : Mf)) :
-    mvfderiv I g x = mvfderiv I f (x : Mf) := by
-  unfold mvfderiv
-  rw [hg x, mfderiv_comp_subtype_val U hg x hf]
-  rfl
-
-end Subtype
-
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}

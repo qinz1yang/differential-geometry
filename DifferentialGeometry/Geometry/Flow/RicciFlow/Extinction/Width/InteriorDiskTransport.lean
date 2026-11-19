@@ -105,6 +105,7 @@ theorem InteriorSmoothDisk.isHarmonic_comp_diffeomorph_symm [I.Boundaryless]
       (fun w => Φ (F.map w)) z = 0 := h z hz G
   have hnat := diskLocalTension_natCrossAt (g := g) (Φ := Φ)
     (F := F.map) (F.smooth.contMDiffAt (F.isOpen_domain.mem_nhds F.mem_domain))
-  exact (mfderiv_eq_zero_iff_of_diffeomorph Φ (diskLocalTension g F.map z)).mp (hnat.symm.trans hzero)
+  exact (DifferentialGeometry.Topology.Manifold.MFDeriv.mfderiv_diffeomorph_eq_zero_iff
+    Φ (diskLocalTension g F.map z)).mp (hnat.symm.trans hzero)
 
 end DifferentialGeometry.RicciFlow.Extinction.Width

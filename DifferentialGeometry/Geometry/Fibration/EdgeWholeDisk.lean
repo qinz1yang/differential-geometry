@@ -144,7 +144,8 @@ theorem StageChain.whole_disk
           ![fun z => (1 - θ) * L.edge.coord j z + θ * gq z,
             fun z => (1 - θ) * edgeRowHeight Δ L.edge.smoothing ρ z + θ * Tq z]) y W) ξ
         exact lt_trans (sub_pos.mpr (lt_trans hcn (by norm_num))) hW⟩
-    exact surjective_mfderiv_pair hf' hh'
+    exact DifferentialGeometry.Topology.Manifold.MFDeriv.surjective_mfderiv_prodMk_of_mvfderiv
+      hf' hh'
       (Comparison.Toponogov.pair_form_of_surjective_edgeReferenceCoordinates hf' hh' hsurj)
   have hloc : ∀ θ ∈ Icc (0 : ℝ) 1, ∀ y ∈ (O : Set X),
       (1 - θ) * L.edge.coord j y + θ * gq y = a →

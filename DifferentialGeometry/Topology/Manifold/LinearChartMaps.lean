@@ -130,6 +130,14 @@ theorem mfderiv_comp_subtype_val (U : TopologicalSpace.Opens Mf) {f : Mf → V} 
   rw [hgf, mfderiv_comp x hf hv, DifferentialGeometry.mfderiv_subtype_val]
   rfl
 
+theorem mvfderiv_comp_subtype_val (U : TopologicalSpace.Opens Mf) {f : Mf → V}
+    {g : U → V} (hg : ∀ z : U, g z = f z) (x : U)
+    (hf : MDifferentiableAt I 𝓘(ℝ, V) f (x : Mf)) :
+    mvfderiv I g x = mvfderiv I f (x : Mf) := by
+  unfold mvfderiv
+  rw [hg x, mfderiv_comp_subtype_val U hg x hf]
+  rfl
+
 variable {EX HX : Type*} [NormedAddCommGroup EX] [NormedSpace ℝ EX] [TopologicalSpace HX]
   {J : ModelWithCorners ℝ EX HX} {Xs : Type*} [TopologicalSpace Xs] [ChartedSpace HX Xs]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [Nontrivial F]

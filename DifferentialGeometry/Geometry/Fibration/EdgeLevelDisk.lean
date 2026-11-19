@@ -29,36 +29,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 
-section Calculus
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-
-theorem surjective_mfderiv_pair {f h : M → ℝ} {x : M}
-    (hf : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ f x) (hh : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ h x)
-    (hs : ∀ y : ℝ × ℝ, ∃ W : TangentSpace I x,
-      mvfderiv (I := I) f x W = y.1 ∧ mvfderiv (I := I) h x W = y.2) :
-    Surjective (mfderiv I 𝓘(ℝ, ℝ × ℝ) (fun z => (f z, h z)) x) := by
-  intro y'
-  let y : ℝ × ℝ := y'
-  obtain ⟨W, hW1, hW2⟩ := hs y
-  refine ⟨W, ?_⟩
-  change mvfderiv (I := I) (fun z => (f z, h z)) x W = y
-  rw [DifferentialGeometry.Topology.Manifold.MFDeriv.mvfderiv_prodMk_apply hf hh W, hW1, hW2]
-  rfl
-
-theorem mvfderiv_sub_const {f : M → ℝ} {x : M} (hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f x)
-    (c : ℝ) (w : TangentSpace I x) :
-    mvfderiv (I := I) (fun z => f z - c) x w = mvfderiv (I := I) f x w := by
-  have h := DifferentialGeometry.Analysis.mvfderiv_comp_apply_of_differentiableAt
-    (Ψ := fun u : ℝ => u - c) hf (by fun_prop) w
-  change mvfderiv (I := I) ((fun u : ℝ => u - c) ∘ f) x w = _
-  rw [h]
-  simp
-
-end Calculus
-
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -177,10 +147,14 @@ theorem LocalChartFamilyWithZeroCurvatureAndEdgeSections.edge_levelDisk
       Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ) (fun z => η z - τ * a) y) := by
     intro τ hτ y hy _ _
     obtain ⟨w, -, hw⟩ := hdη y hy
-    have hηd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) η y := (hηY y hy).mdifferentiableAt (by simp)
     refine DifferentialGeometry.Topology.Manifold.MFDeriv.surjective_mfderiv_of_mvfderiv_ne_zero (I := 𝓘(ℝ, E3))
       (f := fun z => η z - τ * a) (x := y) w ?_
-    rw [mvfderiv_sub_const hηd]
+    have hsub : mvfderiv (I := 𝓘(ℝ, E3)) (fun z => η z - τ * a) y w =
+        mvfderiv (I := 𝓘(ℝ, E3)) η y w :=
+      congrArg (fun L : TangentSpace 𝓘(ℝ, E3) y →L[ℝ] ℝ => L w)
+        (DifferentialGeometry.Topology.Manifold.MFDeriv.mfderiv_sub_const (I := 𝓘(ℝ, E3))
+          (f := η) (x := y) (τ * a))
+    rw [hsub]
     exact (lt_trans (by norm_num) hw).ne'
   have hface : ∀ τ ∈ Icc (0 : ℝ) 1, ∀ y ∈ (O : Set X), η y - τ * a = 0 → H₀ y = 4 * Δ →
       Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ × ℝ) (fun z => (η z - τ * a, H₀ z)) y) := by
@@ -188,13 +162,19 @@ theorem LocalChartFamilyWithZeroCurvatureAndEdgeSections.edge_levelDisk
     have ht4 : L.edge.smoothing y / ρ y = 4 * Δ := (edgeRowHeight_eq_four_mul_iff hΔ0).mp hT4
     obtain ⟨-, -, hsurj, -⟩ := L.edge.collar_height_conorm hγc hγc1 hβc1 hΔ0 hj hy.1 hy.2.1
       (by linarith) (by linarith)
-    refine surjective_mfderiv_pair (f := fun z => η z - τ * a) (h := H₀)
+    refine DifferentialGeometry.Topology.Manifold.MFDeriv.surjective_mfderiv_prodMk_of_mvfderiv
+      (f := fun z => η z - τ * a) (h := H₀)
       ((hηY y hy).sub contMDiffAt_const) (hHY y hy) ?_
     intro yy
     obtain ⟨W, hW1, hW2⟩ := Comparison.Toponogov.pair_form_of_surjective_edgeReferenceCoordinates (hηY y hy) (hHY y hy)
       hsurj yy
     refine ⟨W, ?_, hW2⟩
-    rw [mvfderiv_sub_const ((hηY y hy).mdifferentiableAt (by simp))]
+    have hsub : mvfderiv (I := 𝓘(ℝ, E3)) (fun z => η z - τ * a) y W =
+        mvfderiv (I := 𝓘(ℝ, E3)) η y W :=
+      congrArg (fun L : TangentSpace 𝓘(ℝ, E3) y →L[ℝ] ℝ => L W)
+        (DifferentialGeometry.Topology.Manifold.MFDeriv.mfderiv_sub_const (I := 𝓘(ℝ, E3))
+          (f := η) (x := y) (τ * a))
+    rw [hsub]
     exact hW1
   have hloc : ∀ τ ∈ Icc (0 : ℝ) 1, ∀ y ∈ (O : Set X), η y - τ * a = 0 → H₀ y ≤ 4 * Δ →
       y ∈ Q := by

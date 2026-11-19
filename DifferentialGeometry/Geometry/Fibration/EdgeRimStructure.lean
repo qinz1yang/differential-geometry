@@ -98,10 +98,16 @@ theorem edge_corner_rank_raw (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw)
         (hF.mdifferentiableAt (by simp))
     rw [← h1]
     rfl
-  refine surjective_mfderiv_pair (hTg.contMDiffAt.sub contMDiffAt_const) hF (fun y => ?_)
+  refine DifferentialGeometry.Topology.Manifold.MFDeriv.surjective_mfderiv_prodMk_of_mvfderiv
+    (hTg.contMDiffAt.sub contMDiffAt_const) hF (fun y => ?_)
   obtain ⟨v, hv⟩ := hpair (y.2, y.1)
   refine ⟨v, ?_, ?_⟩
-  · rw [mvfderiv_sub_const (hTg.contMDiffAt.mdifferentiableAt (by simp))]
+  · have hsub : mvfderiv (I := 𝓘(ℝ, E3)) (fun y : X => Ĉ.edgeHeightGlobal y - 4 * Δ) x.1 v =
+        mvfderiv (I := 𝓘(ℝ, E3)) Ĉ.edgeHeightGlobal x.1 v :=
+      congrArg (fun L : TangentSpace 𝓘(ℝ, E3) x.1 →L[ℝ] ℝ => L v)
+        (DifferentialGeometry.Topology.Manifold.MFDeriv.mfderiv_sub_const (I := 𝓘(ℝ, E3))
+          (f := Ĉ.edgeHeightGlobal) (x := x.1) (4 * Δ))
+    rw [hsub]
     exact (hT' v).symm.trans (congrArg Prod.snd hv)
   · exact (hF' v).symm.trans (congrArg Prod.fst hv)
 

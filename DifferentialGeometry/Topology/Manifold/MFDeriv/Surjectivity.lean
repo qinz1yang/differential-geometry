@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
+public import DifferentialGeometry.Topology.Manifold.Diffeomorph
 
 @[expose] public section
 
@@ -112,6 +113,19 @@ theorem mvfderiv_prodMk_apply {f h : M → ℝ} {x : M}
     (mvfderiv I (fun z => (f z, h z)) x W) at hsnd
   exact Prod.ext hfst.symm hsnd.symm
 
+theorem surjective_mfderiv_prodMk_of_mvfderiv {f h : M → ℝ} {x : M}
+    (hf : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ f x) (hh : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ h x)
+    (hs : ∀ y : ℝ × ℝ, ∃ W : TangentSpace I x,
+      mvfderiv (I := I) f x W = y.1 ∧ mvfderiv (I := I) h x W = y.2) :
+    Surjective (mfderiv I 𝓘(ℝ, ℝ × ℝ) (fun z => (f z, h z)) x) := by
+  intro y'
+  let y : ℝ × ℝ := y'
+  obtain ⟨W, hW1, hW2⟩ := hs y
+  refine ⟨W, ?_⟩
+  change mvfderiv (I := I) (fun z => (f z, h z)) x W = y
+  rw [mvfderiv_prodMk_apply hf hh W, hW1, hW2]
+  rfl
+
 theorem surjective_mfderiv_of_mvfderiv_ne_zero {f : M → ℝ} {x : M}
     (w : TangentSpace I x) (hw : mvfderiv (I := I) f x w ≠ 0) :
     Surjective (mfderiv I 𝓘(ℝ, ℝ) f x) := by
@@ -123,5 +137,22 @@ theorem surjective_mfderiv_of_mvfderiv_ne_zero {f : M → ℝ} {x : M}
   exact div_mul_cancel₀ y hw
 
 end Kernel
+
+section Diffeomorph
+
+theorem mfderiv_diffeomorph_eq_zero_iff
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q]
+    {A : Type*} [TopologicalSpace A] [ChartedSpace E A]
+    (Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A) {p : Q} (X : TangentSpace I p) :
+    mfderiv I 𝓘(ℝ, E) (Φ : Q → A) p X = 0 ↔ X = 0 := by
+  constructor
+  · intro h
+    exact _root_.Diffeomorph.injective_mfderiv Φ p (h.trans (map_zero _).symm)
+  · intro h
+    rw [h, map_zero]
+
+end Diffeomorph
 
 end DifferentialGeometry.Topology.Manifold.MFDeriv

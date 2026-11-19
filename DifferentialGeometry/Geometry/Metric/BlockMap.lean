@@ -181,6 +181,17 @@ theorem blockRestrict_univ [Fintype κ] :
   ext x i
   simp [blockRestrict_apply]
 
+theorem blockRestrict_of_subset {s t : Finset κ} (hst : s ⊆ t) (y : BlockSpace V) :
+    blockRestrict s (blockRestrict t y) = blockRestrict s y ∧
+      blockRestrict t (blockRestrict s y) = blockRestrict s y := by
+  constructor
+  · have h := congrArg (fun L => L y) (blockRestrict_comp (V := V) t s)
+    simp only [ContinuousLinearMap.comp_apply] at h
+    rw [h, Finset.inter_eq_right.mpr hst]
+  · have h := congrArg (fun L => L y) (blockRestrict_comp (V := V) s t)
+    simp only [ContinuousLinearMap.comp_apply] at h
+    rw [h, Finset.inter_eq_left.mpr hst]
+
 end Restrict
 
 section Scale

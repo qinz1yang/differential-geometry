@@ -81,7 +81,8 @@ theorem exists_conformal_harmonic_minimizing_disk_of_isContractibleLoop (g : Smo
     Φ.toHomeomorph.isEmbedding.comp hemb
   have himm' (t : ℝ) : loopVelocity (I := 𝓘(ℝ, E)) γ'.toContinuousLoop t ≠ 0 := by
     rw [loopVelocity_postcomposeDiffeomorph Φ γ hγ]
-    exact fun h => himm t ((mfderiv_eq_zero_iff_of_diffeomorph Φ _).mp h)
+    exact fun h => himm t ((DifferentialGeometry.Topology.Manifold.MFDeriv.mfderiv_diffeomorph_eq_zero_iff
+      Φ _).mp h)
   have hctr' : Surgery.Topology.IsContractibleLoop γ'.toContinuousLoop :=
     hctr.postcompose ⟨Φ, Φ.continuous⟩
   obtain ⟨u, σ, htrace, hconf, hharm, hmin⟩ :=
