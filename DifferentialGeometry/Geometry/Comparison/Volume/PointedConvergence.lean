@@ -335,7 +335,7 @@ theorem constantPointedRiemannianCGMaps_capturesSourceBalls
     exact ⟨y, hy, rfl⟩
 
 omit [CompleteSpace E] in
-theorem constantPointedRiemannianCGMaps_capturesSourceBalls_of_complete
+private theorem constantPointedRiemannianCGMaps_capturesSourceBalls_of_complete
     (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
     (hY : MetricComplete (I := I) Y) :
     CapturesSourceBalls (I := I)

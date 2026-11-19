@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Comparison.EuclideanTangentStrut
+public import DifferentialGeometry.Geometry.Comparison.SimplexStrutNeighborhood
 public import DifferentialGeometry.Geometry.Comparison.LocalDenseEuclideanTangents
 
 @[expose] public section

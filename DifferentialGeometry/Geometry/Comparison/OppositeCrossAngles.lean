@@ -35,7 +35,7 @@ theorem germComparisonAngle_eq_pi_div_two_of_opposite_cross_lower_bounds
   have hzero : lineCoordinate γ (β 1) = 0 := by linarith
   rw [germComparisonAngle_crossing_isometries hs hγ hβ hbase, hzero, Real.arccos_zero]
 
-theorem sq_dist_crossing_isometries_of_opposite_cross_lower_bounds
+private theorem sq_dist_crossing_isometries_of_opposite_cross_lower_bounds
     (hs : fourPointComparison 0 (univ : Set X)) (hγ : Isometry γ) (hβ : Isometry β)
     (hbase : γ 0 = β 0) {T : ℝ} (hT : 0 < T)
     (hplus : Real.pi / 2 ≤ comparisonAngle T T (dist (γ T) (β T)))
