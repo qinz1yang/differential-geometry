@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.ODE.Gronwall.ClosedEdge
 public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.Symmetry
 public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.Regularity.JointChart
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Difference.TensorFields
-public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Positivity.UnitVectorBound
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Positivity.PerturbedInnerProductBound
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Metric.OrthonormalComponents
 public import DifferentialGeometry.Geometry.Metric.Family.Continuity
 public import DifferentialGeometry.Geometry.Metric.Family.TensorNorm
