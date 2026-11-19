@@ -85,7 +85,7 @@ theorem spatial_neck_component_union_meeting
           ((neck i).map (q, level i + σ * t) ∈ interior R ↔ t < 0)) := by
   obtain ⟨atlasW, _⟩ := DifferentialGeometry.Topology.Manifold.exists_smoothBoundaryAtlas_of_sphere_frontier
     (fun i : ι => fun q : Sphere 2 => (neck i).map (q, level i))
-    hWcompact hWregular hfrontier (fun i => (neck i).isSmoothEmbedding_level (hlevel i)) hdisjoint
+    hWregular hfrontier (fun i => (neck i).isSmoothEmbedding_level (hlevel i)) hdisjoint
   let _ := atlasW.toChartedSpace
   let _ := atlasW.isManifold
   let _ : LocallyConnectedSpace W :=
@@ -125,7 +125,7 @@ theorem spatial_neck_component_union_meeting
   have hatlas := DifferentialGeometry.Topology.Manifold.exists_smoothBoundaryAtlas_of_sphere_frontier
     (fun i : {i : ι | (range (fun q : Sphere 2 => (neck i).map (q, level i)) ∩ R).Nonempty} =>
       fun q : Sphere 2 => (neck i.val).map (q, level i.val))
-    hRcompact hRregular hfrontR
+    hRregular hfrontR
     (fun i => (neck i.val).isSmoothEmbedding_level (hlevel i.val)) hpairR
   refine ⟨hRcompact, hRW, hLR, hRregular, hRfront, hanchor, hatlas, ?_⟩
   intro i hi r σ hsource hside hinside

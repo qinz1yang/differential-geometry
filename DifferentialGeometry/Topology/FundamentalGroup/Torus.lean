@@ -30,7 +30,6 @@ theorem exists_nontrivial_relation_of_surjective_first_factor
     {G H X : Type*} [Group G] [Group H] [Group X]
     (φ : G × H →* X) (l : G) (m : H)
     (hl : ∀ a : G, ∃ n : ℤ, l ^ n = a)
-    (_hm : ∀ b : H, ∃ n : ℤ, m ^ n = b)
     (hm_infinite : ∀ n : ℤ, m ^ n = 1 → n = 0)
     (hsurj : Function.Surjective (φ.comp (MonoidHom.inl G H))) :
     (∀ x : X, ∃ n : ℤ, (φ (l, 1)) ^ n = x) ∧

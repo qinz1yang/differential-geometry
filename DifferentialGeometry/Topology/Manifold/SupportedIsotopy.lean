@@ -13,7 +13,6 @@ theorem not_supported_equiv_swap {ι : Type u} {M : Type v}
     (J : ι → M ≃ M) (V : ι → Set M) (x : ι → M) {i j : ι}
     (hij : i ≠ j) (hne : x i ≠ x j)
     (hfix : ∀ k y, y ∉ V k → J k y = y)
-    (_hdisj : ∀ k l, k ≠ l → Disjoint (V k) (V l))
     (hx : ∀ k l, k ≠ l → x k ∉ V l) :
     ¬ (J i (x i) = x j ∧ J j (x j) = x i) := by
   rintro ⟨hi, hj⟩

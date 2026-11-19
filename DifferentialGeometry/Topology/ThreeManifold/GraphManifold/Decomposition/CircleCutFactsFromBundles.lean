@@ -31,7 +31,7 @@ private theorem isCompact_preimage_proj {K : Set R.Base} (hK : IsCompact K) :
   have : LocallyCompactSpace R.Base :=
     ChartedSpace.locallyCompactSpace (EuclideanSpace ℝ (Fin 2)) R.Base
   exact DifferentialGeometry.Topology.FiberBundle.isCompact_preimage_of_locallyTrivial
-    R.proj.continuous (fun b => by
+    (fun b => by
       refine ⟨R.neighborhood b, (R.neighborhood b).isOpen.mem_nhds (R.mem_neighborhood b), ?_⟩
       exact ⟨(R.trivialization b).toHomeomorph, fun x => R.projection_trivialization b x⟩) hK
 

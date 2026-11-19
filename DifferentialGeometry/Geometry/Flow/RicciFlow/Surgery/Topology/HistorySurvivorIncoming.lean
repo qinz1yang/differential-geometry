@@ -290,7 +290,8 @@ theorem image_preimage_backwardSurvivorIncomingMap
     (htrace : ∀ x ∈ K, Nonempty (BackwardPointTrace H first last hle x.val)) :
     H.backwardSurvivorIncomingMap first last hle G ''
       (H.backwardSurvivorIncomingMap first last hle G ⁻¹' K) = K :=
-  (H.backwardSurvivorIncomingMap_isOpenEmbedding first last hle G).image_preimage
+  _root_.Topology.IsOpenEmbedding.image_preimage
+    (f := H.backwardSurvivorIncomingMap first last hle G)
     (fun x hx => (H.mem_range_backwardSurvivorIncomingMap_iff first last hle G x).mpr
       (htrace x hx))
 

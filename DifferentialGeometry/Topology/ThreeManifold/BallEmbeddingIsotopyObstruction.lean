@@ -32,7 +32,6 @@ theorem not_supportedBallEmbeddingIsotopy_swap {ι : Type u} [DecidableEq ι]
   exact DifferentialGeometry.Topology.Manifold.not_supported_equiv_swap
     (fun k => (J k 1).toEquiv) V (fun k => (e k).chart 0) hij hne
     (fun k y hy => by simpa using hVfix k 1 hy)
-    hVd
     (fun k l hkl => havoid k l hkl 0 hmem)
     ⟨by simpa [hij] using hJ1 i 0 hmem,
       by simpa [hij.symm] using hJ1 j 0 hmem⟩

@@ -20,7 +20,7 @@ theorem exists_smoothBoundaryAtlas_of_sphere_frontier
     [IsManifold (𝓡 3) ∞ M] [T2Space M]
     {ι : Type*} [Finite ι] {W : Set M}
     (e : ι → Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 → M)
-    (_hW : IsCompact W) (hreg : closure (interior W) = W)
+    (hreg : closure (interior W) = W)
     (hfront : frontier W = ⋃ i, range (e i))
     (he : ∀ i, IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ (e i))
     (hpair : Pairwise (fun i j => Disjoint (range (e i)) (range (e j)))) :

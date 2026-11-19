@@ -50,7 +50,7 @@ end PartialDiffeomorph
 namespace PartialHomeomorph
 
 theorem closure_image_symm {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] [T2Space X]
-    (e : PartialHomeomorph X Y) {A : Set Y} (_hA : IsOpen A)
+    (e : PartialHomeomorph X Y) {A : Set Y}
     (hcl : closure A ⊆ e.target) (hcpt : IsCompact (closure A)) :
     closure (e.symm '' A) = e.symm '' closure A := by
   have hcont : ContinuousOn e.symm (closure A) := e.continuousOn_invFun.mono hcl

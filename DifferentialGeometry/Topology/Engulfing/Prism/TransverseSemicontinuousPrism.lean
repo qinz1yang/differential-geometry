@@ -12,7 +12,7 @@ open Set _root_.Topology
 theorem exists_transverse_semicontinuous_prism_engulfing {Y Z : Type*}
     [MetricSpace Y] [MetricSpace Z] (o : Y) {F : Set Z} (hF : IsClosed F)
     {l f g : F → ℝ} (hl : LowerSemicontinuous l) (hf : UpperSemicontinuous f)
-    (hg : Continuous g) (hlf : ∀ z, l z ≤ f z) (_hfg : ∀ z, f z ≤ g z)
+    (hg : Continuous g) (hlf : ∀ z, l z ≤ f z)
     (hboundary : ∀ z : F, z.1 ∈ frontier F → f z = g z)
     {U W : Set ((Y × Z) × ℝ)} (hU : IsOpen U) (hW : IsOpen W)
     (hbase : ∀ (z : F) t, t ∈ Icc (l z) (f z) → ((o, z.1), t) ∈ U)
@@ -146,7 +146,7 @@ theorem exists_transverse_semicontinuous_prism_engulfing {Y Z : Type*}
 theorem exists_transverse_semicontinuous_prism_engulfing_keeping {Y Z : Type*}
     [MetricSpace Y] [MetricSpace Z] (o : Y) {F : Set Z} (hF : IsClosed F)
     {l f g : F → ℝ} (hl : LowerSemicontinuous l) (hf : UpperSemicontinuous f)
-    (hg : Continuous g) (hlf : ∀ z, l z ≤ f z) (hfg : ∀ z, f z ≤ g z)
+    (hg : Continuous g) (hlf : ∀ z, l z ≤ f z)
     (hboundary : ∀ z : F, z.1 ∈ frontier F → f z = g z)
     {U W A : Set ((Y × Z) × ℝ)} (hU : IsOpen U) (hW : IsOpen W)
     (hA : IsClosed A) (hAU : A ⊆ U)
@@ -159,7 +159,7 @@ theorem exists_transverse_semicontinuous_prism_engulfing_keeping {Y Z : Type*}
       A ⊆ H '' U ∧
       ∀ (z : F) t, t ∈ Icc (l z) (g z) → ((o, z.1), t) ∈ H '' U := by
   obtain ⟨H, hHfst, hHfix, hHout, -, hHprism⟩ :=
-    exists_transverse_semicontinuous_prism_engulfing o hF hl hf hg hlf hfg hboundary
+    exists_transverse_semicontinuous_prism_engulfing o hF hl hf hg hlf hboundary
       hU (hW.sdiff hA) hbase (fun z t ht => ⟨hprism z t ht, havoid z t ht⟩)
   have hHA (p) (hp : p ∈ A) : H p = p := hHfix p (fun h => h.2 hp)
   exact ⟨H, hHfst, fun p hp => hHfix p (fun h => hp h.1), hHA, hHout,

@@ -79,7 +79,7 @@ theorem exists_meridian_class_of_surjective_longitude
     exact (DFunLike.congr_fun (fundamentalGroup_map_comp
       (⟨fun z => (z, y), continuous_id.prodMk continuous_const⟩ : C(J, J × Q)) f x) b).symm.trans hb
   obtain ⟨hgen, k, hk, hne⟩ :=
-    exists_nontrivial_relation_of_surjective_first_factor φ l m hl hmgen hm_infinite hsurj'
+    exists_nontrivial_relation_of_surjective_first_factor φ l m hl hm_infinite hsurj'
   have hcomp : (fundamentalGroupProdEquiv x y) (transverse * long ^ k) = (l ^ k, m) := by
     rw [map_mul, map_zpow]
     simp only [transverse, long, MulEquiv.apply_symm_apply]

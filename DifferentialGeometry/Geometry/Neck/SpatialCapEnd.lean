@@ -512,7 +512,7 @@ private theorem NeckFrontierState.exists_boundaryAtlas (S : NeckFrontierState g 
       (fun h => hij (Subtype.ext h))
     simpa only [face, RecordedNeckSphere.range_map] using h
   obtain ⟨C, _⟩ := DifferentialGeometry.Topology.Manifold.exists_smoothBoundaryAtlas_of_sphere_frontier
-    face (NeckFrontierState.compact S) (NeckFrontierState.regular S) hfront
+    face (NeckFrontierState.regular S) hfront
     (fun i => (RecordedNeckSphere.neck (NeckFrontierState.sphere S i.val)).isSmoothEmbedding_level
       (hlevel i)) hpair
   exact ⟨C⟩

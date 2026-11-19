@@ -16,9 +16,8 @@ namespace DifferentialGeometry.Topology
 
 theorem exists_homotopy_of_preconnected_family
     {C X : Type*} [TopologicalSpace C] [PreconnectedSpace C] [TopologicalSpace X]
-    {U : Set X} {S : C → Set X}
+    {U : Set X}
     {φ : C → C(Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1, U)}
-    (_hφ : ∀ c, Set.range (φ c) = S c)
     (hlocal : ∀ c, ∃ V ∈ 𝓝 c, ∀ a ∈ V, ∀ b ∈ V, (φ a).Homotopic (φ b)) :
     ∀ a b, (φ a).Homotopic (φ b) := by
   intro a b

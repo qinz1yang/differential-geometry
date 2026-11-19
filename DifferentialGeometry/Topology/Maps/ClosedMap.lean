@@ -12,7 +12,7 @@ namespace DifferentialGeometry.Topology
 
 theorem frontier_image_subset_image_frontier_of_isClosedMap
     {X B : Type*} [TopologicalSpace X] [TopologicalSpace B] {p : X → B}
-    (_hcont : Continuous p) (hp : IsClosedMap p) (hsurj : Surjective p)
+    (hp : IsClosedMap p) (hsurj : Surjective p)
     {M : Set X} (hM : IsClosed M) (hsat : p ⁻¹' (p '' M) = M) :
     frontier (p '' M) ⊆ p '' frontier M := by
   intro b hb

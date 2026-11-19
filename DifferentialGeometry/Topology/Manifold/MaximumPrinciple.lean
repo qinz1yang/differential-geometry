@@ -25,8 +25,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 omit [T2Space M] in
 theorem exists_boundaryPoint_mem_component_of_sublevel
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
-    (_hnonneg : ∀ x, 0 ≤ f x) (_h0 : ∀ x, f x = 0 ↔ I.IsBoundaryPoint x)
-    {ℓ : ℝ} (_hℓ : 0 < ℓ)
+    {ℓ : ℝ}
     (hreg : ∀ x, I.IsInteriorPoint x → f x ≤ ℓ →
       mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0)
     (x : M) (hx : f x ≤ ℓ) :

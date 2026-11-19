@@ -80,7 +80,7 @@ theorem exists_frontier_fibre_point {c : R.circle.Base} (hc : c ∈ frontier R.c
     simpa [himg] using hc
   obtain ⟨x, hxfr, hxc⟩ :=
     DifferentialGeometry.Topology.frontier_image_subset_image_frontier_of_isClosedMap
-      R.circle.proj.continuous (isClosedMap_circleBundle_proj R.circleFacts) hsurj
+      (isClosedMap_circleBundle_proj R.circleFacts) hsurj
       hMclosed hsat hfr
   refine ⟨x, ?_, ?_⟩
   · exact ⟨x, hxc, rfl⟩

@@ -145,7 +145,7 @@ def scaleBy {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem scaleBy_apply {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {N : Type*} [TopologicalSpace N] [ChartedSpace H N] {n : ℕ}
-    (c : BallChart n I N) (a : ℝ) (ha : 0 < a) (_ha1 : a ≤ 1)
+    (c : BallChart n I N) (a : ℝ) (ha : 0 < a)
     (x : EuclideanSpace ℝ (Fin n)) :
     ((ScaleModel.scaleDiffeomorphBy a (ne_of_gt ha)).toPartialDiffeomorph.trans c.chart :
         EuclideanSpace ℝ (Fin n) → N) x = c.chart (a • x) := by
@@ -168,7 +168,7 @@ omit [IsManifold (𝓡 3) ∞ M] [T2Space M] in
 theorem scale_apply' (c : BallChart 3 (𝓡 3) M) (a : ℝ) (ha : 0 < a) (ha1 : a ≤ 1) (x : BallChartScale.E3) :
     (c.scale a ha ha1).chart x = c.chart (a • x) := by
   rw [scale_eq_scaleBy]
-  exact scaleBy_apply c a ha ha1 x
+  exact scaleBy_apply c a ha x
 
 omit [IsManifold (𝓡 3) ∞ M] [T2Space M] in
 theorem scale_target' (c : BallChart 3 (𝓡 3) M) (a : ℝ) (ha : 0 < a) (ha1 : a ≤ 1) :

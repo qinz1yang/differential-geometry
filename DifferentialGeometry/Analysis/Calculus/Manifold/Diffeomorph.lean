@@ -83,7 +83,7 @@ theorem image_symm_frontier_closure {E H E' H' : Type*}
       N → M) = φ.symm := rfl
   have hc : closure (φ.symm '' A) = φ.symm '' closure A := by
     simpa only [hsymm] using PartialHomeomorph.closure_image_symm
-      (φ.toOpenPartialHomeomorph.toPartialHomeomorph) hA hcl' hcpt
+      (φ.toOpenPartialHomeomorph.toPartialHomeomorph) hcl' hcpt
   have hAt : A ⊆ φ.target := subset_closure.trans hcl
   have ho : IsOpen (φ.symm '' A) :=
     φ.toOpenPartialHomeomorph.symm.isOpen_image_of_subset_source hA hAt

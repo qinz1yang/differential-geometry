@@ -54,7 +54,7 @@ theorem exists_local_obstacle_attachment_preparation
     (subset_union_right.trans hcover) (disjoint_empty _)
   obtain ⟨S₀⟩ := exists_local_obstacle_chart_setup K L hK hLK hd (Nat.le_succ p) g b
     (convexHull ℝ (V : Set E)) (V.finite_toSet.isCompact_convexHull ℝ)
-    (K.convexHull_subset_space hV) hVcore (lt_min hε hδ)
+    hVcore (lt_min hε hδ)
   let S : LocalObstacleChartSetup K L g b (convexHull ℝ (V : Set E)) (p + 1) ε :=
     { S₀ with map_near := fun x => (S₀.map_near x).trans_le (min_le_left ε δ) }
   obtain ⟨m⟩ := S.approximation.exists_pullbackModel hpn

@@ -285,7 +285,7 @@ theorem exists_isBoundaryPoint_mem_component (hUc : IsClosed (U : Set C.Carrier)
   obtain ⟨y, hyC, hyb⟩ :=
     DifferentialGeometry.Topology.Manifold.exists_boundaryPoint_mem_component_of_sublevel
       (M := U) (I := C.model) (f := portHeight F D)
-      (contMDiff_portHeight F D) (portHeight_nonneg F D) h0 (D.level_zero_pos)
+      (contMDiff_portHeight F D)
       hreg x hx
   refine ⟨y, ?_, ?_⟩
   · exact (ModelWithCorners.isBoundaryPoint_iff_isBoundaryPoint_val (x := y)).mp hyb

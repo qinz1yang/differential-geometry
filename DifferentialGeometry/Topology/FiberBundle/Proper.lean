@@ -15,7 +15,7 @@ namespace DifferentialGeometry.Topology.FiberBundle
 
 theorem isCompact_preimage_of_locallyTrivial {E B F : Type*} [TopologicalSpace E]
     [TopologicalSpace B] [TopologicalSpace F] [CompactSpace F] [LocallyCompactSpace B]
-    [T2Space B] {p : E → B} (_hp : Continuous p)
+    [T2Space B] {p : E → B}
     (hloc : ∀ b, ∃ U ∈ 𝓝 b, ∃ Φ : p ⁻¹' U ≃ₜ U × F, ∀ x, (Φ x).1 = p x)
     {K : Set B} (hK : IsCompact K) : IsCompact (p ⁻¹' K) := by
   classical
