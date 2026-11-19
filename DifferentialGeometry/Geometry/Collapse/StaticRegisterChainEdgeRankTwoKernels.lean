@@ -45,7 +45,7 @@ private theorem exists_descended_functional_of_linear_factorization_ORK
       = ℓ (mvfderiv I₁ (ι ∘ F) x w) :=
         (congrArg (fun L => ℓ (L w)) hchain).symm
     _ = mvfderiv I₁ (fun z : N₁ => ℓ ((ι ∘ F) z)) x w :=
-        (mvfderiv_clm_comp_apply_of_mdifferentiableAt ℓ hcomp w).symm
+        (mvfderiv_clm_comp ℓ hcomp w).symm
     _ = mvfderiv I₁ G x w := congrArg (fun f => mvfderiv I₁ f x w) heq
 
 namespace ClosedChainOrientedRowsSource

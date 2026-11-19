@@ -97,7 +97,7 @@ theorem abs_zeroAdjustedFunctional_le
       ‖y‖ := by
   set Zk := Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2) with hZk
   have hR := Zk.radius_pos
-  obtain ⟨h1, h2⟩ := abs_block_components_le (y (.inr (.inr (.inr (.inl k)))))
+  obtain ⟨h1, h2⟩ := EuclideanSpace.abs_withLp_prod_fst_zero_and_snd_le_norm (y (.inr (.inr (.inr (.inl k)))))
   have hk : ‖y (.inr (.inr (.inr (.inl k))))‖ ≤ ‖y‖ := PiLp.norm_apply_le y _
   have hmain : |zeroAdjustedFunctional L Z k y| ≤
       7 / 5 * (Zk.radius)⁻¹ *
@@ -182,9 +182,9 @@ theorem zeroAdjustedFunctional_derivative_close
   have hηd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ)
       Zk.radial p :=
     (hO'sm.contMDiffAt (hO'o.mem_nhds hpO)).mdifferentiableAt (by simp)
-  have h1 := mvfderiv_clm_comp_apply_of_mdifferentiableAt (zeroAdjustedFunctional L Z k) ((hf p).mdifferentiableAt
+  have h1 := mvfderiv_clm_comp (zeroAdjustedFunctional L Z k) ((hf p).mdifferentiableAt
     (by simp)) W
-  have h2 := mvfderiv_clm_comp_apply_of_mdifferentiableAt (zeroAdjustedFunctional L Z k) ((hF p).mdifferentiableAt
+  have h2 := mvfderiv_clm_comp (zeroAdjustedFunctional L Z k) ((hF p).mdifferentiableAt
     (by simp)) W
   have hopen : IsOpen {z | 3 / 10 < Zk.radial z ∧
       Zk.radial z < 4 / 5} :=
@@ -479,7 +479,7 @@ theorem zeroDomain_eq_sublevel_and_face
         (f z (.inr (.inr (.inr (.inl k))))).snd := fun z hb => by
     obtain ⟨-, hF2⟩ := globalZeroBlockMap_apply L Z k z
     rw [← hZk] at hF2
-    obtain ⟨-, hc2⟩ := abs_block_components_le (f z (.inr (.inr (.inr (.inl k)))) -
+    obtain ⟨-, hc2⟩ := EuclideanSpace.abs_withLp_prod_fst_zero_and_snd_le_norm (f z (.inr (.inr (.inr (.inl k)))) -
       globalBlockMap L Z z (.inr (.inr (.inr (.inl k)))))
     rw [WithLp.sub_snd, hF2, hone z hb, mul_one] at hc2
     have := (abs_lt.mp (hc2.trans_lt (hZE z))).1
@@ -605,7 +605,7 @@ theorem marker_gt_on_band
   rw [← hZk] at hone
   obtain ⟨-, hF2⟩ := globalZeroBlockMap_apply L Z k z
   rw [← hZk] at hF2
-  obtain ⟨-, hc2⟩ := abs_block_components_le (f z (.inr (.inr (.inr (.inl k)))) -
+  obtain ⟨-, hc2⟩ := EuclideanSpace.abs_withLp_prod_fst_zero_and_snd_le_norm (f z (.inr (.inr (.inr (.inl k)))) -
     globalBlockMap L Z z (.inr (.inr (.inr (.inl k)))))
   rw [WithLp.sub_snd, hF2, hone z hb, mul_one] at hc2
   have := (abs_lt.mp (hc2.trans_lt (hZE z))).1

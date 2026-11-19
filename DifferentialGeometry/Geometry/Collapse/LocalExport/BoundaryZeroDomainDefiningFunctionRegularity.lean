@@ -95,7 +95,7 @@ theorem zeroMarker_pos_band (k : S.ZeroIdx) :
       ((S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) := rfl
   have hd : |fz.snd - gz.snd| ≤ ‖fz - gz‖ := by
     rw [← WithLp.sub_snd]
-    exact (abs_block_components_le (fz - gz)).2
+    exact (EuclideanSpace.abs_withLp_prod_fst_zero_and_snd_le_norm (fz - gz)).2
   rw [hg, hone, mul_one] at hd
   have hZE := C.toChain.zeroBind (lt_of_lt_of_le zero_lt_one C.T_ge_one) C.e_lt_E k
   have hlt := (abs_lt.mp (hd.trans_lt (hZE z))).1

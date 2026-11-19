@@ -146,7 +146,7 @@ theorem exists_descended_functional (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c
       ((Ĉ.contMDiff_edgeCoordG k).contMDiffAt.mdifferentiableAt (by simp))
   have h2 : (fun z : Ĉ.edgeSource => ℓ ((valB ∘ Ĉ.edgeProj) z)) =
       fun z : Ĉ.edgeSource => Ĉ.edgeCoordG k z.1 := funext fun z => hℓ z
-  have h3 := mvfderiv_clm_comp_apply_of_mdifferentiableAt (I := 𝓘(ℝ, E3)) ℓ hPv v
+  have h3 := mvfderiv_clm_comp (Iint := 𝓘(ℝ, E3)) ℓ hPv v
   calc u (mfderiv 𝓘(ℝ, E3) (𝓡 1) Ĉ.edgeProj x v)
       = ℓ (mvfderiv 𝓘(ℝ, E3) (valB ∘ Ĉ.edgeProj) x v) := by
         rw [hchain]

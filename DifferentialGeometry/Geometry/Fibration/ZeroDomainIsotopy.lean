@@ -94,7 +94,7 @@ theorem abs_zeroBlockRadialFunctional_le
     |zeroBlockRadialFunctional L Z k y| ≤ 7 / 5 * ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius)⁻¹ *
       ‖y‖ := by
   have hR := (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos
-  obtain ⟨h1, h2⟩ := abs_block_components_le (y (.inr (.inr (.inr (.inl k)))))
+  obtain ⟨h1, h2⟩ := EuclideanSpace.abs_withLp_prod_fst_zero_and_snd_le_norm (y (.inr (.inr (.inr (.inl k)))))
   have hk : ‖y (.inr (.inr (.inr (.inl k))))‖ ≤ ‖y‖ := PiLp.norm_apply_le y _
   have hmain : |zeroBlockRadialFunctional L Z k y| ≤
       7 / 5 * ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius)⁻¹ *
@@ -170,9 +170,9 @@ theorem zsp_q_deriv
   have hηd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ)
       (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial p :=
     (hO'sm.contMDiffAt (hO'o.mem_nhds hpO)).mdifferentiableAt (by simp)
-  have h1 := mvfderiv_clm_comp_apply_of_mdifferentiableAt (zeroBlockRadialFunctional L Z k) ((hf p).mdifferentiableAt
+  have h1 := mvfderiv_clm_comp (zeroBlockRadialFunctional L Z k) ((hf p).mdifferentiableAt
     (by simp)) W
-  have h2 := mvfderiv_clm_comp_apply_of_mdifferentiableAt (zeroBlockRadialFunctional L Z k) ((hF p).mdifferentiableAt
+  have h2 := mvfderiv_clm_comp (zeroBlockRadialFunctional L Z k) ((hF p).mdifferentiableAt
     (by simp)) W
   have hopen : IsOpen {z | 3 / 10 < (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z ∧
       (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z < 4 / 5} :=
@@ -453,7 +453,7 @@ theorem zsp_sublevel_eq
         (1 - δ₀) * (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius <
         (f z (.inr (.inr (.inr (.inl k))))).snd := fun z hb => by
     obtain ⟨-, hF2⟩ := cgpGlobalMap_zeroBlock L Z k z
-    obtain ⟨-, hc2⟩ := abs_block_components_le (f z (.inr (.inr (.inr (.inl k)))) -
+    obtain ⟨-, hc2⟩ := EuclideanSpace.abs_withLp_prod_fst_zero_and_snd_le_norm (f z (.inr (.inr (.inr (.inl k)))) -
       cgpGlobalMap L Z z (.inr (.inr (.inr (.inl k)))))
     rw [WithLp.sub_snd, hF2, hone z hb, mul_one] at hc2
     have := (abs_lt.mp (hc2.trans_lt (hZE z))).1
@@ -700,7 +700,7 @@ theorem zsp_band_marker
       (f z (.inr (.inr (.inr (.inl k))))).snd := by
   obtain ⟨-, -, -, -, hone⟩ := zsp_radial_facts Z k
   obtain ⟨-, hF2⟩ := cgpGlobalMap_zeroBlock L Z k z
-  obtain ⟨-, hc2⟩ := abs_block_components_le (f z (.inr (.inr (.inr (.inl k)))) -
+  obtain ⟨-, hc2⟩ := EuclideanSpace.abs_withLp_prod_fst_zero_and_snd_le_norm (f z (.inr (.inr (.inr (.inl k)))) -
     cgpGlobalMap L Z z (.inr (.inr (.inr (.inl k)))))
   rw [WithLp.sub_snd, hF2, hone z hb, mul_one] at hc2
   have := (abs_lt.mp (hc2.trans_lt (hZE z))).1

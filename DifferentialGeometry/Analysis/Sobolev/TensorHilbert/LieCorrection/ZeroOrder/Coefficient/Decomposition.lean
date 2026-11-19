@@ -1191,6 +1191,16 @@ theorem lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm_eq_rsDomDomC
   rw [rsDomDomCongrSection_toSection, toModel_rsDomDomCongr_apply]
   exact toModel_lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm_eq_domDomCongr_slotExtend (I := I) (M := M) g gm x d
 
+omit [I.Boundaryless] in
+theorem lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm_covariantJetNormSq_two_le
+    (g gm : SmoothRiemannianMetric I M) :
+    covariantJetNormSq (I := I) (M := M) g 2 (lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm (I := I) (M := M) g gm) ≤
+      (Module.finrank ℝ E : ℝ) *
+        covariantJetNormSq (I := I) (M := M) g 2
+          (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g gm g) := by
+  rw [DifferentialGeometry.Integral.Connection.lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm_eq_rsDomDomCongrSection, covariantJetNormSq_rsDomDomCongrSection]
+  exact covariantJetNormSq_slotExtend_le (I := I) (M := M) g 0 3 _
+
 omit [SigmaCompactSpace M] [I.Boundaryless] in
 lemma riemannianFiberNormSq_iteratedCovGrad_lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm_le (g₀ g₁ : SmoothRiemannianMetric I M) (m : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g₀ 1 (4 + m) x

@@ -128,7 +128,7 @@ theorem BoundaryStageChain.exists_val_of_zeroMarker (hT : 1 ≤ T) (he : e < 1 /
     have : 0 ≤ c 2 := (C.c_pos_mono.1.le.trans C.c_pos_mono.2.1).trans
       C.c_pos_mono.2.2
     nlinarith
-  have hsnd := (abs_block_components_le (S.zeroBlockCLM k (C.E p))).2
+  have hsnd := (EuclideanSpace.abs_withLp_prod_fst_zero_and_snd_le_norm (S.zeroBlockCLM k (C.E p))).2
   have hm : C.zeroMarker k p = (S.zeroBlockCLM k (C.E p)).snd := rfl
   have hb : 200 * c 2 / T * S.zeroRadius k ≤ 200 / 512 * S.zeroRadius k :=
     mul_le_mul_of_nonneg_right hc2' hR.le

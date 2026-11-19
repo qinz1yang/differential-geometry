@@ -4600,16 +4600,6 @@ private theorem ipLowCc_bounds_lip
     _ = (C1 * J * fr ^ 2 * Wm) * (p * u) := by ring
 
 omit [I.Boundaryless] in
-theorem vbmcd_h2_lip
-    (g gm : SmoothRiemannianMetric I M) :
-    covariantJetNormSq (I := I) (M := M) g 2 (lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm (I := I) (M := M) g gm) ≤
-      (Module.finrank ℝ E : ℝ) *
-        covariantJetNormSq (I := I) (M := M) g 2
-          (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g gm g) := by
-  rw [DifferentialGeometry.Integral.Connection.lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm_eq_rsDomDomCongrSection, covariantJetNormSq_rsDomDomCongrSection]
-  exact covariantJetNormSq_slotExtend_le (I := I) (M := M) g 0 3 _
-
-omit [I.Boundaryless] in
 private theorem vbmcd_sub_h1_lip
     (g gT gU : SmoothRiemannianMetric I M) :
     covariantJetNormSq (I := I) (M := M) g 1
@@ -4649,8 +4639,8 @@ private theorem vbmcd_bounds_lip
           ((Module.finrank ℝ E : ℝ) *
             (2 * b0 ^ 2 + 2 * b1 ^ 2)) * (p * u) := by
   have hfr : 0 ≤ (Module.finrank ℝ E : ℝ) := Nat.cast_nonneg _
-  refine ⟨(vbmcd_h2_lip (I := I) (M := M) g gT).trans ?_,
-    (vbmcd_h2_lip (I := I) (M := M) g gU).trans ?_,
+  refine ⟨(lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm_covariantJetNormSq_two_le (I := I) (M := M) g gT).trans ?_,
+    (lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm_covariantJetNormSq_two_le (I := I) (M := M) g gU).trans ?_,
     (vbmcd_sub_h1_lip (I := I) (M := M) g gT gU).trans ?_⟩
   · exact (mul_le_mul_of_nonneg_left hT hfr).trans_eq (by ring)
   · exact (mul_le_mul_of_nonneg_left hU hfr).trans_eq (by ring)

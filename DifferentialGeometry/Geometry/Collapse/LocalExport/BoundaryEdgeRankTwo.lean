@@ -83,9 +83,9 @@ theorem BoundaryStageGeometryOfBufferedDecomposition.edge_rank_two
       mvfderiv W.model P.cut.edgeHeight x v) := by
     intro v
     refine Prod.ext ?_ ?_
-    · exact (mvfderiv_clm_comp_apply_of_mdifferentiableAt (ContinuousLinearMap.fst ℝ _ ℝ)
+    · exact (mvfderiv_clm_comp (ContinuousLinearMap.fst ℝ _ ℝ)
         (hΨ.mdifferentiableAt (by simp)) v).symm
-    · exact (mvfderiv_clm_comp_apply_of_mdifferentiableAt (ContinuousLinearMap.snd ℝ _ ℝ)
+    · exact (mvfderiv_clm_comp (ContinuousLinearMap.snd ℝ _ ℝ)
         (hΨ.mdifferentiableAt (by simp)) v).symm
   have hfirst : ∀ v, mvfderiv W.model (fun z => ιV (Pj z)) x v =
       mvfderiv (𝓡 1) ιV (Pj x) (mfderiv W.model (𝓡 1) Pj x v) := fun v =>

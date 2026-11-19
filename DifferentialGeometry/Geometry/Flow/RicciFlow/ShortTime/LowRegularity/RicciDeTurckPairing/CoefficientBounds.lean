@@ -3987,7 +3987,7 @@ theorem exists_lieCorrectionZeroVectorBundleDerivativeCoefficient_secondOrder_bo
   have hvm : covariantJetNormSq (I := I) (M := M) g 2
       (lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm (I := I) (M := M) g gm) ≤
         fr * Bm R ^ 2 * S := by
-    refine (vbmcd_h2_lip (I := I) (M := M) g gm).trans ?_
+    refine (lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm_covariantJetNormSq_two_le (I := I) (M := M) g gm).trans ?_
     calc
       (Module.finrank ℝ E : ℝ) *
           covariantJetNormSq (I := I) (M := M) g 2
@@ -7458,7 +7458,7 @@ private theorem exists_lieCorrectionZeroVectorBundleMetricConnectionDifferenceTe
           (lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm (I := I) (M := M) g gT) ≤
           fr * covariantJetNormSq (I := I) (M := M) g 2
             (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g gT g) := by
-        simpa only [fr] using vbmcd_h2_lip (I := I) (M := M) g gT
+        simpa only [fr] using lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm_covariantJetNormSq_two_le (I := I) (M := M) g gT
       _ ≤ fr * (Bm R * (1 + A)) ^ 2 :=
         mul_le_mul_of_nonneg_left hm hfr
       _ ≤ (1 + fr) ^ 2 * (Bm R * (1 + A)) ^ 2 :=
@@ -7476,7 +7476,7 @@ private theorem exists_lieCorrectionZeroVectorBundleMetricConnectionDifferenceTe
           (lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm (I := I) (M := M) g gU) ≤
           fr * covariantJetNormSq (I := I) (M := M) g 2
             (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g gU g) := by
-        simpa only [fr] using vbmcd_h2_lip (I := I) (M := M) g gU
+        simpa only [fr] using lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm_covariantJetNormSq_two_le (I := I) (M := M) g gU
       _ ≤ fr * (Bm R * (1 + A)) ^ 2 :=
         mul_le_mul_of_nonneg_left hm hfr
       _ ≤ (1 + fr) ^ 2 * (Bm R * (1 + A)) ^ 2 :=

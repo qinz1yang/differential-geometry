@@ -56,8 +56,8 @@ private theorem abs_mvfderiv_comp_sub_le_GAFC (ℓ : F →L[ℝ] ℝ)
     (hℓ : ∀ v : F, |ℓ v| ≤ a * ‖v‖) (ha : 0 ≤ a)
     (hder : ‖mvfderiv I f p W - mvfderiv I f₀ p W‖ ≤ b) :
     |mvfderiv I (fun y => ℓ (f y)) p W - mvfderiv I η p W| ≤ a * b := by
-  have h₁ := mvfderiv_clm_comp_apply_of_mdifferentiableAt ℓ hf W
-  have h₂ := mvfderiv_clm_comp_apply_of_mdifferentiableAt ℓ hf₀ W
+  have h₁ := mvfderiv_clm_comp ℓ hf W
+  have h₂ := mvfderiv_clm_comp ℓ hf₀ W
   rw [h₁, ← ContinuousLinearMap.ext fun v => DifferentialGeometry.Analysis.mvfderiv_congr hη v, h₂, ← map_sub]
   exact (hℓ _).trans (mul_le_mul_of_nonneg_left hder ha)
 
@@ -153,8 +153,8 @@ theorem circle_derivative (C : StageChain P Kj Ξ Γ S eg c cw) :
     filter_upwards [hO.mem_nhds ⟨hpi, hη⟩] with y hy
     obtain ⟨-, hu, -, -⟩ := C.circle_full_block i hy.1 (le_of_lt hy.2)
     rw [hℓ, smul_apply, hu, smul_smul, inv_mul_cancel₀ hri.ne', one_smul]
-  have h1 := mvfderiv_clm_comp_apply_of_mdifferentiableAt ℓ ((hE p).mdifferentiableAt (by simp)) W
-  have h2 := mvfderiv_clm_comp_apply_of_mdifferentiableAt ℓ ((hF p).mdifferentiableAt (by simp)) W
+  have h1 := mvfderiv_clm_comp ℓ ((hE p).mdifferentiableAt (by simp)) W
+  have h2 := mvfderiv_clm_comp ℓ ((hF p).mdifferentiableAt (by simp)) W
   rw [(C.circle_smooth i).1, h1, ← ContinuousLinearMap.ext fun v => DifferentialGeometry.Analysis.mvfderiv_congr hev v, h2, ← map_sub,
     DifferentialGeometry.Analysis.Real.sqrt_inv_sq_mul hri]
   calc ‖ℓ (mvfderiv 𝓘(ℝ, E3) C.E p W -

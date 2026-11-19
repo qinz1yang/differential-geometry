@@ -71,7 +71,7 @@ theorem zeroModel_radial_bounds
   intro p hv9
   have hR := (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos
   obtain ⟨hF1, hF2⟩ := globalZeroBlockMap_apply L Z k p
-  obtain ⟨hc1, hc2⟩ := abs_block_components_le (f p (.inr (.inr (.inr (.inl k)))) -
+  obtain ⟨hc1, hc2⟩ := EuclideanSpace.abs_withLp_prod_fst_zero_and_snd_le_norm (f p (.inr (.inr (.inr (.inl k)))) -
     globalBlockMap L Z p (.inr (.inr (.inr (.inl k)))))
   rw [WithLp.sub_fst, PiLp.sub_apply, hF1] at hc1
   rw [WithLp.sub_snd, hF2] at hc2
@@ -99,7 +99,7 @@ theorem zeroModel_annulus_bounds
     Calculus.annularCutoff_eq_one (fun _ ht => Calculus.cutoffProfile_eq_one ht)
       ⟨h3, by linarith⟩
   obtain ⟨hF1, hF2⟩ := globalZeroBlockMap_apply L Z k p
-  obtain ⟨hc1, hc2⟩ := abs_block_components_le (f p (.inr (.inr (.inr (.inl k)))) -
+  obtain ⟨hc1, hc2⟩ := EuclideanSpace.abs_withLp_prod_fst_zero_and_snd_le_norm (f p (.inr (.inr (.inr (.inl k)))) -
     globalBlockMap L Z p (.inr (.inr (.inr (.inl k)))))
   rw [WithLp.sub_fst, PiLp.sub_apply, hF1, hone, mul_one] at hc1
   rw [WithLp.sub_snd, hF2, hone, mul_one] at hc2

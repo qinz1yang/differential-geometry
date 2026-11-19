@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Normed.Euclidean
 public import DifferentialGeometry.Geometry.Fibration.GlobalBlockMap
 public import DifferentialGeometry.Geometry.Metric.ZeroDomainEstimates
 
@@ -25,16 +26,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 theorem planeAxis_apply_zero (t : ℝ) : (planeAxis t : ℝ²) 0 = t := by
   rw [planeAxis_apply]
   simp
-
-theorem abs_block_components_le (w : WithLp 2 (ℝ² × ℝ)) :
-    |(w.fst : ℝ²) 0| ≤ ‖w‖ ∧ |w.snd| ≤ ‖w‖ := by
-  refine ⟨?_, ?_⟩
-  · have h1 : |(w.fst : ℝ²) 0| ≤ ‖w.fst‖ := by
-      rw [← Real.norm_eq_abs]
-      exact PiLp.norm_apply_le w.fst 0
-    exact h1.trans (WithLp.norm_fst_le (x := w))
-  · rw [← Real.norm_eq_abs]
-    exact WithLp.norm_snd_le (x := w)
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -84,7 +75,7 @@ theorem original_radial
   intro p hv9
   have hR := (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos
   obtain ⟨hF1, hF2⟩ := cgpGlobalMap_zeroBlock L Z k p
-  obtain ⟨hc1, hc2⟩ := abs_block_components_le (f p (.inr (.inr (.inr (.inl k)))) -
+  obtain ⟨hc1, hc2⟩ := EuclideanSpace.abs_withLp_prod_fst_zero_and_snd_le_norm (f p (.inr (.inr (.inr (.inl k)))) -
     cgpGlobalMap L Z p (.inr (.inr (.inr (.inl k)))))
   rw [WithLp.sub_fst, PiLp.sub_apply, hF1] at hc1
   rw [WithLp.sub_snd, hF2] at hc2
@@ -112,7 +103,7 @@ theorem original_annulus
     Calculus.annularCutoff_eq_one (fun _ ht => Calculus.cutoffProfile_eq_one ht)
       ⟨h3, by linarith⟩
   obtain ⟨hF1, hF2⟩ := cgpGlobalMap_zeroBlock L Z k p
-  obtain ⟨hc1, hc2⟩ := abs_block_components_le (f p (.inr (.inr (.inr (.inl k)))) -
+  obtain ⟨hc1, hc2⟩ := EuclideanSpace.abs_withLp_prod_fst_zero_and_snd_le_norm (f p (.inr (.inr (.inr (.inl k)))) -
     cgpGlobalMap L Z p (.inr (.inr (.inr (.inl k)))))
   rw [WithLp.sub_fst, PiLp.sub_apply, hF1, hone, mul_one] at hc1
   rw [WithLp.sub_snd, hF2, hone, mul_one] at hc2

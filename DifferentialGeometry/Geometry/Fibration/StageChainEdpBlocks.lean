@@ -25,22 +25,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-section Calculus
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-  {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G]
-
-theorem mvfderiv_clm_comp_apply_of_mdifferentiableAt (ℓ : F →L[ℝ] G) {f : M → F} {x : M}
-    (hf : MDifferentiableAt I 𝓘(ℝ, F) f x) (v : TangentSpace I x) :
-    mvfderiv I (fun y => ℓ (f y)) x v = ℓ (mvfderiv I f x v) := by
-  have hh := _root_.mvfderiv_comp_apply x ℓ.differentiableAt.mdifferentiableAt hf v
-  rw [mvfderiv_eq_fderiv, ℓ.fderiv] at hh
-  exact hh
-
-end Calculus
-
 theorem proj_planeAxis (t : ℝ) : EuclideanSpace.proj (0 : Fin 2) (planeAxis t) = t := by
   simp [planeAxis_apply]
 
@@ -60,9 +44,9 @@ private theorem mvfderiv_proj_block_sub_le_EDPE {κ : Type*} [Fintype κ] (i : �
       mvfderiv I (fun y => EuclideanSpace.proj (0 : Fin 2)
         (blockVectorCLM (V := fun _ : κ => ℝ²) i (f' y))) p W| ≤
       ‖mvfderiv I f p W - mvfderiv I f' p W‖ := by
-  have h1 := mvfderiv_clm_comp_apply_of_mdifferentiableAt ((EuclideanSpace.proj (0 : Fin 2)).comp
+  have h1 := mvfderiv_clm_comp ((EuclideanSpace.proj (0 : Fin 2)).comp
     (blockVectorCLM (V := fun _ : κ => ℝ²) i)) hf W
-  have h2 := mvfderiv_clm_comp_apply_of_mdifferentiableAt ((EuclideanSpace.proj (0 : Fin 2)).comp
+  have h2 := mvfderiv_clm_comp ((EuclideanSpace.proj (0 : Fin 2)).comp
     (blockVectorCLM (V := fun _ : κ => ℝ²) i)) hf' W
   simp only [ContinuousLinearMap.comp_apply] at h1 h2
   rw [h1, h2, ← map_sub, ← map_sub]

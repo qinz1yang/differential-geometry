@@ -595,7 +595,7 @@ theorem exists_lieCorrectionZeroVectorBundle_covariantJetNormSq_difference_bound
         exact double_slot_extension_scalar_factor Cipp Jp fr (Wm R) (pl2 * u)
   have hVmT2 : covariantJetNormSq (I := I) (M := M) g 2 VmT ≤ Vb R * pl2 := by
     rw [hVmT]
-    refine (vbmcd_h2_lip (I := I) (M := M) g gmT).trans ?_
+    refine (lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm_covariantJetNormSq_two_le (I := I) (M := M) g gmT).trans ?_
     calc
       fr * covariantJetNormSq (I := I) (M := M) g 2
           (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g gmT g) ≤
@@ -607,7 +607,7 @@ theorem exists_lieCorrectionZeroVectorBundle_covariantJetNormSq_difference_bound
         exact (mul_assoc fr ((Bm R) ^ 2) pl2).symm
   have hVmU2 : covariantJetNormSq (I := I) (M := M) g 2 VmU ≤ Vb R * pl2 := by
     rw [hVmU]
-    refine (vbmcd_h2_lip (I := I) (M := M) g gmU).trans ?_
+    refine (lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm_covariantJetNormSq_two_le (I := I) (M := M) g gmU).trans ?_
     calc
       fr * covariantJetNormSq (I := I) (M := M) g 2
           (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g gmU g) ≤

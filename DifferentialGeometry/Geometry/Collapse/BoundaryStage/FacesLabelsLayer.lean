@@ -581,7 +581,7 @@ theorem exists_val_of_zeroMarker (C : Chain DP.toAugmentedData Kj Ξ Sg eg c cw 
     rw [div_le_iff₀ hT0]
     have : 0 ≤ c 2 := ((c_pos_mono C).1.le.trans (c_pos_mono C).2.1).trans (c_pos_mono C).2.2
     nlinarith
-  have hsnd := (abs_block_components_le
+  have hsnd := (EuclideanSpace.abs_withLp_prod_fst_zero_and_snd_le_norm
     (zeroBlockCLM (P := P) (M := M) (Bscale := Bscale) (F := F) k (C.E p))).2
   have hm : C.zeroMarker k p =
       (zeroBlockCLM (P := P) (M := M) (Bscale := Bscale) (F := F) k (C.E p)).snd := rfl
