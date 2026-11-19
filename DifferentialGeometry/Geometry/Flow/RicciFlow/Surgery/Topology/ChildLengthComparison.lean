@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildComparisonCompactSupport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildTerminalDistance
+public import DifferentialGeometry.Geometry.Metric.CurveVariation.Comparison
 public import DifferentialGeometry.Geometry.Metric.CurveVariation.Restriction
 
 @[expose] public section
@@ -19,15 +20,32 @@ namespace GeometricCutoffRecord
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
   (G : GeometricCutoffRecord H i parameters)
 
-private theorem local_length_comparison_of_local_terminal_edist_comparison
-    (Kc : (c : ConnectedComponents (H.stage i.succ).Carrier) → G.ComparisonSupport c)
-    (hcollapse : G.LocalTerminalEDistComparison Kc) :
+def LocalLengthComparison
+    (Kc : (c : ConnectedComponents (H.stage i.succ).Carrier) → G.ComparisonSupport c) : Prop :=
+  ∃ s₀ ∈ Ico (H.time i.castSucc) (H.time i.succ), ∃ ell : ℝ → ℝ,
+    (∀ s ∈ Ioo s₀ (H.time i.succ), 1 ≤ ell s) ∧
+    Filter.Tendsto ell (𝓝[<] (H.time i.succ)) (𝓝 1) ∧
+    ∀ c, ∀ s ∈ Ioo s₀ (H.time i.succ), ∀ x ∈ (Kc c).support.region,
+      ∃ U ∈ 𝓝 x, ∀ (a b : ℝ) (γ : ℝ → (G.Parent c).Carrier),
+        a ≤ b → ContinuousOn γ (Icc a b) → MapsTo γ (Icc a b) U →
+        Geometry.Metric.CurveVariation.riemannianCurveLength ((H.stage i.castSucc).componentMetric
+          ((H.event i).incoming.flow.base.metric s)
+          (G.transition.childParent c)) γ a b ≠ ⊤ →
+        Geometry.Metric.CurveVariation.riemannianCurveLength
+          ((H.stage i.succ).componentMetric (H.event i).outputMetric c)
+          (fun t => (Kc c).canonicalWholeParentMap (γ t)) a b ≤
+        ENNReal.ofReal (ell s) * Geometry.Metric.CurveVariation.riemannianCurveLength
+          ((H.stage i.castSucc).componentMetric
+            ((H.event i).incoming.flow.base.metric s) (G.transition.childParent c)) γ a b
+
+theorem local_length_comparison
+    (Kc : (c : ConnectedComponents (H.stage i.succ).Carrier) → G.ComparisonSupport c) :
     G.LocalLengthComparison Kc := by
   obtain ⟨K, hK, hsupport, d, hd, ell, hell, htend, hquad⟩ :=
     G.exists_compact_comparison_support_quad_modulus Kc
   refine ⟨d, hd, ell, hell, htend, ?_⟩
   intro c s hs x hx
-  obtain ⟨V, hV, hterm, hcollapseV⟩ := hcollapse c x hx
+  obtain ⟨V, hV, hterm, hcollapseV, -⟩ := (Kc c).rfs_whole_parent_map_localTerminalLengthControl x hx
   let U : Set (G.Parent c).Carrier :=
     Subtype.val ⁻¹' (Subtype.val '' interior K)
   have hU : IsOpen U :=
@@ -67,6 +85,7 @@ private theorem local_length_comparison_of_local_terminal_edist_comparison
     have hb := hcollapseV (γ (p.2.1 (j + 1))) (hmap ht₁).2
       (γ (p.2.1 j)) (hmap ht₀).2
       (hterm _ (hmap ht₁).2) (hterm _ (hmap ht₀).2)
+    rw [(H.stage i.succ).edistOf_componentMetric]
     convert hb using 1
     congr 1 <;> apply Subtype.ext <;>
       simp only [γT, projIcc_of_mem, ht₀, ht₁]
@@ -103,12 +122,6 @@ private theorem local_length_comparison_of_local_terminal_edist_comparison
     rfl
   exact hlength.trans (by simpa only [hincoming] using hmetric)
 
-theorem local_length_comparison
-    (Kc : (c : ConnectedComponents (H.stage i.succ).Carrier) → G.ComparisonSupport c) :
-    G.LocalLengthComparison Kc :=
-  G.local_length_comparison_of_local_terminal_edist_comparison Kc
-    (G.local_terminal_edist_comparison Kc)
-
 theorem child_comparison_metric
     (Kc : (c : ConnectedComponents (H.stage i.succ).Carrier) → G.ComparisonSupport c) :
     ∃ f : (c : ConnectedComponents (H.stage i.succ).Carrier) →
@@ -121,8 +134,57 @@ theorem child_comparison_metric
           riemannianEDistOf ((H.stage i.succ).componentMetric (H.event i).outputMetric c)
             (f c x) (f c y) ≤ ENNReal.ofReal (ell s) *
             riemannianEDistOf ((H.stage i.castSucc).componentMetric
-              ((H.event i).incoming.flow.base.metric s) (G.transition.childParent c)) x y :=
-  G.rfs_child_comparison_metric_of_local_length_comparison Kc (G.local_length_comparison Kc)
+              ((H.event i).incoming.flow.base.metric s) (G.transition.childParent c)) x y := by
+  obtain ⟨s₀, hs₀, ell, hell, htend, hloc⟩ := G.local_length_comparison Kc
+  refine ⟨fun c => (Kc c).canonicalWholeParentMap, fun c => rfl, s₀, hs₀, ell, hell, htend, ?_⟩
+  intro c s hs x y
+  let gs : SmoothRiemannianMetric ThreeModel (G.Parent c).Carrier :=
+    (H.stage i.castSucc).componentMetric ((H.event i).incoming.flow.base.metric s)
+      (G.transition.childParent c)
+  let hc : SmoothRiemannianMetric ThreeModel (G.Child c).Carrier :=
+    (H.stage i.succ).componentMetric (H.event i).outputMetric c
+  have hL : (0 : ℝ) ≤ ell s := le_trans zero_le_one (hell s hs)
+  have hlocFull : ∀ x : (G.Parent c).Carrier, ∃ U ∈ 𝓝 x,
+      ∀ (a b : ℝ) (γ : ℝ → (G.Parent c).Carrier),
+        a ≤ b → ContinuousOn γ (Icc a b) → MapsTo γ (Icc a b) U →
+        Geometry.Metric.CurveVariation.riemannianCurveLength gs γ a b ≠ ⊤ →
+        Geometry.Metric.CurveVariation.riemannianCurveLength hc (fun t => (Kc c).canonicalWholeParentMap (γ t)) a b ≤
+          ENNReal.ofReal (ell s) * Geometry.Metric.CurveVariation.riemannianCurveLength gs γ a b := by
+    intro x
+    by_cases hx : x ∈ (Kc c).support.region
+    · obtain ⟨U, hU, hU'⟩ := hloc c s hs x hx
+      exact ⟨U, hU, hU'⟩
+    · obtain ⟨U, hU, hconst⟩ := (Kc c).rfs_whole_parent_map_locallyConstant_of_notMem hx
+      refine ⟨U, hU, fun a b γ hab hγ hmap hfin => ?_⟩
+      have hone : ∀ t ∈ Icc a b, (fun t => (Kc c).canonicalWholeParentMap (γ t)) t =
+          (Kc c).canonicalWholeParentMap x :=
+        fun t ht => hconst (γ t) (hmap ht)
+      have hzero := DifferentialGeometry.Geometry.Metric.CurveVariation.riemannianCurveLength_eq_zero_of_apply_eq_const (g := hc)
+        (γ := fun t => (Kc c).canonicalWholeParentMap (γ t))
+        (a := a) (b := b) (q := (Kc c).canonicalWholeParentMap x) hone
+      rw [hzero]
+      exact bot_le
+  let : SecondCountableTopology (G.Parent c).Carrier :=
+    ChartedSpace.secondCountable_of_sigmaCompact ThreeSpace (G.Parent c).Carrier
+  let : SecondCountableTopology (G.Child c).Carrier :=
+    ChartedSpace.secondCountable_of_sigmaCompact ThreeSpace (G.Child c).Carrier
+  by_cases hfin : riemannianEDistOf gs x y = ⊤
+  · rw [hfin, ENNReal.mul_top (ne_of_gt (ENNReal.ofReal_pos.mpr
+      (lt_of_lt_of_le (zero_lt_one : (0 : ℝ) < 1) (hell s hs))))]
+    exact le_top
+  · have hlocCoe : ∀ x : (G.Parent c).Carrier, ∃ U ∈ 𝓝 x,
+        ∀ (a b : ℝ) (γ : ℝ → (G.Parent c).Carrier),
+          a ≤ b → ContinuousOn γ (Icc a b) → MapsTo γ (Icc a b) U →
+          Geometry.Metric.CurveVariation.riemannianCurveLength gs γ a b ≠ ⊤ →
+          Geometry.Metric.CurveVariation.riemannianCurveLength hc (fun t => (Kc c).canonicalWholeParentMap (γ t)) a b ≤
+            ↑(NNReal.mk (ell s) hL) * Geometry.Metric.CurveVariation.riemannianCurveLength gs γ a b :=
+      fun x => by
+        obtain ⟨U, hU, hU'⟩ := hlocFull x
+        exact ⟨U, hU, fun a b γ hab hγ hmap hfin => by
+          simpa only [ENNReal.ofReal_eq_coe_nnreal hL] using hU' a b γ hab hγ hmap hfin⟩
+    have h := Geometry.Metric.CurveVariation.rfs_local_to_global_length_of_ne_top gs hc
+      ((Kc c).canonicalWholeParentMap) (NNReal.mk (ell s) hL) hlocCoe hfin
+    rwa [ENNReal.ofReal_eq_coe_nnreal hL]
 
 end GeometricCutoffRecord
 

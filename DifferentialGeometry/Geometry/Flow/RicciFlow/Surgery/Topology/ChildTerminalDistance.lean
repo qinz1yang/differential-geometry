@@ -4,7 +4,10 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Core
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventRetainedMaps
 public import DifferentialGeometry.Geometry.Neck.StaticCapDistance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalRegionConvexity
+public import DifferentialGeometry.Geometry.Metric.DistancePullback
 public import DifferentialGeometry.Geometry.Metric.RestrictionDistance
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
 
@@ -16,6 +19,37 @@ noncomputable section
 
 open Set Manifold
 open scoped Manifold ContDiff Topology
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+
+universe u
+
+variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
+  (G : GeometricCutoffRecord H i parameters)
+
+theorem inclusion_edist_le (c : ConnectedComponents (H.stage i.succ).Carrier)
+    (b : G.ChildBoundary c) (u v : (G.static b.1).witness.Output) :
+    riemannianEDistOf (H.event i).outputMetric
+        ((G.static b.1).inclusion u) ((G.static b.1).inclusion v) ≤
+      riemannianEDistOf (G.static b.1).witness.metric u v := by
+  have hld : IsLocalDiffeomorph ThreeModel ThreeModel ∞
+      ((G.static b.1).inclusion : (G.static b.1).witness.Output →
+        (H.stage i.succ).Carrier) := by
+    obtain ⟨Q, hQng, hQns, hQimm⟩ := (G.static b.1).inclusion_smooth.isImmersion
+    refine DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv _
+      (G.static b.1).inclusion_smooth.contMDiff (fun x => ?_) (by simp)
+    exact DifferentialGeometry.Topology.Manifold.injective_mfderiv_of_isImmersionAt
+      ThreeModel ThreeModel _ x ⟨Q, hQng, hQns, hQimm x⟩
+  have h := DifferentialGeometry.Geometry.Metric.edistOf_le_of_quad_of_localDiffeomorph
+    (G.static b.1).witness.metric
+    (H.event i).outputMetric
+    ((G.static b.1).inclusion : (G.static b.1).witness.Output →
+      (H.stage i.succ).Carrier) hld
+    (c := 1) one_pos (fun x v => by
+      simpa only [one_mul] using ((G.static b.1).inclusion_metric x v v).ge) u v
+  simpa using h
+
+end DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport
 
@@ -246,19 +280,6 @@ private theorem localCollapse_edist_le (b : G.ChildBoundary c)
   exact G.inclusion_edist_le c b _ _
 
 end ComparisonSupport
-
-theorem local_terminal_edist_comparison_iff_local_terminal_distance_control
-    (Kc : (c : ConnectedComponents (H.stage i.succ).Carrier) → G.ComparisonSupport c) :
-    G.LocalTerminalEDistComparison Kc ↔
-      ∀ c, (Kc c).LocalTerminalDistanceControl (Kc c).canonicalWholeParentMap := by
-  constructor
-  · intro h c
-    exact ComparisonSupport.localTerminalDistanceControl_of_localTerminalEDistComparison Kc h
-  · intro h c x hx
-    obtain ⟨U, hU, hterm, hdist⟩ := h c x hx
-    refine ⟨U, hU, hterm, fun y hy z hz hy' hz' => ?_⟩
-    rw [(H.stage i.succ).edistOf_componentMetric]
-    exact hdist y hy z hz hy' hz'
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
 
@@ -580,17 +601,23 @@ private theorem exists_nhds_terminal_edist_le_on_collar (b : G.ChildBoundary c)
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport
 
 universe u
 
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
-  (G : GeometricCutoffRecord H i parameters)
+  {G : GeometricCutoffRecord H i parameters}
+  {c : ConnectedComponents (H.stage i.succ).Carrier} (K : G.ComparisonSupport c)
 
-theorem ComparisonSupport.rfs_whole_parent_map_localTerminalDistanceControl
-    {c : ConnectedComponents (H.stage i.succ).Carrier} (K : G.ComparisonSupport c) :
-    K.LocalTerminalDistanceControl K.canonicalWholeParentMap := by
-  intro x hx
+private theorem exists_nhds_terminal_edist_le (x : (G.Parent c).Carrier)
+    (hx : x ∈ K.support.region) :
+    ∃ U ∈ 𝓝 x, (∀ y ∈ U, y.1 ∈ (H.event i).incoming.terminalRegularRegion) ∧
+      ∀ y ∈ U, ∀ z ∈ U,
+        ∀ hy : y.1 ∈ (H.event i).incoming.terminalRegularRegion,
+        ∀ hz : z.1 ∈ (H.event i).incoming.terminalRegularRegion,
+        riemannianEDistOf (H.event i).outputMetric (K.canonicalWholeParentMap y).1
+            (K.canonicalWholeParentMap z).1 ≤
+          riemannianEDistOf (H.event i).terminal.metric ⟨y.1, hy⟩ ⟨z.1, hz⟩ := by
   obtain (⟨y, hy, rfl⟩ | ⟨b, p, rfl⟩) := K.mem_interior_childCore_range_or_collar x hx
   · exact K.exists_nhds_terminal_edist_le_of_core_interior y hy
   · obtain ⟨U, hU, hterm, hdist⟩ := K.exists_nhds_terminal_edist_le_on_collar b p
@@ -598,10 +625,19 @@ theorem ComparisonSupport.rfs_whole_parent_map_localTerminalDistanceControl
     have h := hdist z hz w hw hz' hw'
     rwa [(H.stage i.succ).edistOf_componentMetric] at h
 
-theorem local_terminal_edist_comparison
-    (Kc : (c : ConnectedComponents (H.stage i.succ).Carrier) → G.ComparisonSupport c) :
-    G.LocalTerminalEDistComparison Kc :=
-  (local_terminal_edist_comparison_iff_local_terminal_distance_control (G := G) Kc).mpr
-    fun c => ComparisonSupport.rfs_whole_parent_map_localTerminalDistanceControl G (Kc c)
+theorem rfs_whole_parent_map_localTerminalLengthControl :
+    K.LocalTerminalLengthControl K.canonicalWholeParentMap := by
+  intro x hx
+  obtain ⟨U, hU, hterm, hdist⟩ := K.exists_nhds_terminal_edist_le x hx
+  refine ⟨U, hU, hterm, hdist, ?_⟩
+  intro γ hparent a b hab hγ hγU hlen
+  unfold Geometry.Metric.CurveVariation.riemannianCurveLength
+  refine iSup_le fun p => ?_
+  refine le_trans (Finset.sum_le_sum fun k _ => ?_) (le_iSup (fun q : ℕ ×
+    {u : ℕ → ℝ // Monotone u ∧ ∀ j, u j ∈ Icc a b} =>
+      ∑ j ∈ Finset.range q.1, riemannianEDistOf (H.event i).terminal.metric
+        (γ (q.2.1 (j + 1))) (γ (q.2.1 j))) p)
+  exact hdist _ (hγU _ (p.2.2.2 (k + 1))) _ (hγU _ (p.2.2.2 k))
+    (γ (p.2.1 (k + 1))).2 (γ (p.2.1 k)).2
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord
+end DifferentialGeometry.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport

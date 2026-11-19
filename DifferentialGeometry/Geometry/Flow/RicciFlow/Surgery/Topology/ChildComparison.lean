@@ -33,8 +33,7 @@ theorem rfs_collapse_degree :
     Topology.integralHomologyMap 3 K.canonicalWholeParentMap (Topology.ThreeManifold.fundamentalClass (G.Parent c).orientation) =
       Topology.ThreeManifold.fundamentalClass (G.Child c).orientation ∧
     Function.Surjective K.canonicalWholeParentMap := by
-  exact ⟨K.rfs_whole_parent_map_localTerminalLengthControl_of_localTerminalDistanceControl
-    (rfs_whole_parent_map_localTerminalDistanceControl G K),
+  exact ⟨K.rfs_whole_parent_map_localTerminalLengthControl,
     fun _ hx => K.rfs_whole_parent_map_locallyConstant_of_notMem hx,
     K.rfs_whole_parent_map_childCore, K.rfs_whole_parent_map_fundamentalClass,
     K.rfs_whole_parent_map_surjective_of_cover K.rfs_collapse_cover⟩
@@ -61,9 +60,10 @@ theorem rfs_child_comparison
     fun c => by
       letI := hSC (G.transition.childParent c)
       exact Classical.choice (G.rfs_comparison_support c)
-  exact G.rfs_child_comparison_of_local_length_comparison Kc
-    (fun c => (Kc c).rfs_whole_parent_map_fundamentalClass)
-    (G.local_length_comparison Kc)
+  obtain ⟨f, hf, hmetric⟩ := G.child_comparison_metric Kc
+  exact ⟨f, fun c => ⟨Kc c, hf c⟩, fun c => by
+    rw [hf c]
+    exact (Kc c).rfs_whole_parent_map_fundamentalClass, hmetric⟩
 
 end GeometricCutoffRecord
 
