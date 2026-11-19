@@ -5,6 +5,7 @@ public import DifferentialGeometry.Analysis.Complex.Continuity
 public import DifferentialGeometry.Analysis.Complex.Polar
 public import DifferentialGeometry.Analysis.Complex.NormSq
 public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
+public import DifferentialGeometry.Analysis.Calculus.Derivative
 
 @[expose] public section
 
@@ -60,7 +61,7 @@ theorem det_polar_sph_bridge {c τ : ℝ} {a z : ℂ} {Θ : ℂ → ℝ} {g : �
     (S := fun d : ℝ => 3 / 2 + compactProfileSlope * sphCanonF τ d)
     (ρ := fun u => ‖sphMoeb a u‖) (Θ := Θ) (N := sphRayDir a z) hSd hρ hΘ hγ (sphCirc_zero ha)
     (eventually_norm_sphMoeb_sphCirc ha) hΘγ (hasDerivAt_norm_sphMoeb_ray ha hne)
-    (_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.hasDerivAt_comp_ray hΘ)
+    (HasDerivAt.comp_ray hΘ)
     hcross hsign
 
 namespace CompactShape

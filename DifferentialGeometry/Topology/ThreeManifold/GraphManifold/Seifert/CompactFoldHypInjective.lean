@@ -5,6 +5,8 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
 public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypWalls
+public import DifferentialGeometry.Analysis.Real.TrigBounds
+public import DifferentialGeometry.Analysis.Calculus.Derivative
 public import Mathlib.RingTheory.Etale.Weakly
 public import Mathlib.RingTheory.Flat.TorsionFree
 public import Mathlib.RingTheory.TotallySplit
@@ -167,7 +169,7 @@ theorem hypArc_lt {Θ : ℂ → ℝ} {ψ ψ' : ℝ} (hψ : ψ < ψ')
     · rw [interior_Icc] at hφ
       obtain ⟨D, hD, hder⟩ := (hin φ hφ).2
       simp only [hcirc_hypArc hv hu hϖ0 hϖ1] at hder
-      rw [(hasDerivAt_of_shift' hder).deriv]
+      rw [(HasDerivAt.of_comp_add hder).deriv]
       exact hD
   exact hmono ⟨le_rfl, hψ.le⟩ ⟨hψ.le, le_rfl⟩ hψ
 
@@ -440,8 +442,8 @@ theorem angleCornerOne_mem_of_mem (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.tr
   have hpψ : (σ.p₁ : ℝ) * psiOne σ z ≤ Real.pi := by
     rw [← _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_mul_sph σ, mul_comm σ.θ₁]
     exact mul_le_mul_of_nonneg_left hψ.2 hp
-  exact convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
-    ⟨mul_nonneg hp hψ.1, hpψ⟩ (_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.convex_angle' (coneStep_nonneg _ _ _)
+  exact Analysis.Real.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
+    ⟨mul_nonneg hp hψ.1, hpψ⟩ (Analysis.Real.convex_angle (coneStep_nonneg _ _ _)
       (coneStep_le_one _ _ _) ⟨a1.1, a1.2.le⟩ ⟨a2.1.le, a2.2⟩)
 
 theorem angleCornerTwo_mem_of_mem (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.triangle)
@@ -459,8 +461,8 @@ theorem angleCornerTwo_mem_of_mem (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.tr
   have hpψ : (σ.p₂ : ℝ) * psiTwo σ z ≤ Real.pi := by
     rw [← DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₂_mul_sph σ, mul_comm σ.θ₂]
     exact mul_le_mul_of_nonneg_left hψ.2 hp
-  exact convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
-    ⟨mul_nonneg hp hψ.1, hpψ⟩ (convex_mem_angle (coneStep_nonneg _ _ _)
+  exact Analysis.Real.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
+    ⟨mul_nonneg hp hψ.1, hpψ⟩ (Analysis.Real.convex_mem_angle (coneStep_nonneg _ _ _)
       (coneStep_le_one _ _ _) ⟨a2.1, a2.2.le⟩ ⟨a0.1.le, a0.2⟩)
 
 theorem angleCornerThree_mem_of_mem (a b w δ : ℝ) {z : ℂ} (hz : z ∈ σ.triangle)
@@ -474,10 +476,10 @@ theorem angleCornerThree_mem_of_mem (a b w δ : ℝ) {z : ℂ} (hz : z ∈ σ.tr
   have hpψ : (σ.p₃ : ℝ) * discAngle z ≤ Real.pi := by
     rw [← _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_mul σ, mul_comm σ.θ₃]
     exact mul_le_mul_of_nonneg_left hψ.2 hp
-  exact convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
+  exact Analysis.Real.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
     ⟨(by linarith only [hpψ]),
       (by linarith only [mul_nonneg hp hψ.1])⟩
-    (convex_mem_angle (coneStep_nonneg _ _ _)
+    (Analysis.Real.convex_mem_angle (coneStep_nonneg _ _ _)
       (coneStep_le_one _ _ _) ⟨a0.1.le, a0.2⟩ ⟨a1.1, a1.2.le⟩)
 
 omit h in

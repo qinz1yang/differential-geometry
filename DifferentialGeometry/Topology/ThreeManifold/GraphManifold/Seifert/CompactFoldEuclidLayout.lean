@@ -45,31 +45,6 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.inradius_pos 
   unfold Geometry.Euclidean.EuclidShape.inradius
   positivity
 
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.cos_θ₁_eq : Real.cos σ.θ₁ = Real.sin σ.θ₂ * Real.sin σ.θ₃ -
-    Real.cos σ.θ₂ * Real.cos σ.θ₃ := by
-  rw [show σ.θ₁ = Real.pi - (σ.θ₂ + σ.θ₃) by linarith [σ.θ_sum], Real.cos_pi_sub,
-    Real.cos_add]
-  ring
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.cos_θ₂_eq : Real.cos σ.θ₂ = Real.sin σ.θ₁ * Real.sin σ.θ₃ -
-    Real.cos σ.θ₁ * Real.cos σ.θ₃ := by
-  rw [show σ.θ₂ = Real.pi - (σ.θ₁ + σ.θ₃) by linarith [σ.θ_sum], Real.cos_pi_sub,
-    Real.cos_add]
-  ring
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.cos_θ₃_eq : Real.cos σ.θ₃ = Real.sin σ.θ₁ * Real.sin σ.θ₂ -
-    Real.cos σ.θ₁ * Real.cos σ.θ₂ := by
-  rw [show σ.θ₃ = Real.pi - (σ.θ₁ + σ.θ₂) by linarith [σ.θ_sum], Real.cos_pi_sub,
-    Real.cos_add]
-  ring
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.lawOfCosines_one : Real.sin σ.θ₂ ^ 2 + Real.sin σ.θ₃ ^ 2 - Real.sin σ.θ₁ ^ 2 =
-    2 * Real.sin σ.θ₂ * Real.sin σ.θ₃ * Real.cos σ.θ₁ := by
-  rw [σ.sin_θ₁_eq, σ.cos_θ₁_eq]
-  have h2 := Real.sin_sq_add_cos_sq σ.θ₂
-  have h3 := Real.sin_sq_add_cos_sq σ.θ₃
-  linear_combination (-(Real.sin σ.θ₂ ^ 2)) * h3 - Real.sin σ.θ₃ ^ 2 * h2
-
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.inradius_le_radOne : σ.inradius ≤ σ.radOne := by
   have hS := σ.sinSum_pos
   have hL := σ.lawOfCosines_one
@@ -83,20 +58,6 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.inradius_le_r
     nlinarith [mul_pos h2 h3]
   rw [Geometry.Euclidean.EuclidShape.inradius, Geometry.Euclidean.EuclidShape.radOne, div_le_iff₀ hS]
   linarith
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.lawOfCosines_two : Real.sin σ.θ₁ ^ 2 + Real.sin σ.θ₃ ^ 2 - Real.sin σ.θ₂ ^ 2 =
-    2 * Real.sin σ.θ₁ * Real.sin σ.θ₃ * Real.cos σ.θ₂ := by
-  rw [σ.sin_θ₂_eq, σ.cos_θ₂_eq]
-  have h1 := Real.sin_sq_add_cos_sq σ.θ₁
-  have h3 := Real.sin_sq_add_cos_sq σ.θ₃
-  linear_combination (-(Real.sin σ.θ₁ ^ 2)) * h3 - Real.sin σ.θ₃ ^ 2 * h1
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.lawOfCosines_three : Real.sin σ.θ₁ ^ 2 + Real.sin σ.θ₂ ^ 2 - Real.sin σ.θ₃ ^ 2 =
-    2 * Real.sin σ.θ₁ * Real.sin σ.θ₂ * Real.cos σ.θ₃ := by
-  rw [σ.sin_θ₃_eq, σ.cos_θ₃_eq]
-  have h1 := Real.sin_sq_add_cos_sq σ.θ₁
-  have h2 := Real.sin_sq_add_cos_sq σ.θ₂
-  linear_combination (-(Real.sin σ.θ₁ ^ 2)) * h2 - Real.sin σ.θ₂ ^ 2 * h1
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.inradius_le_radTwo : σ.inradius ≤ σ.radTwo := by
   have hS := σ.sinSum_pos
@@ -125,64 +86,6 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.inradius_le_r
     nlinarith [mul_pos h1 h2]
   rw [Geometry.Euclidean.EuclidShape.inradius, Geometry.Euclidean.EuclidShape.radThree, div_le_iff₀ hS]
   linarith
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.radOne_lt_altitude : σ.radOne < Real.sin σ.θ₂ * Real.sin σ.θ₃ := by
-  have he := σ.sin_θ₁_eq
-  have a2 := DifferentialGeometry.Analysis.Real.one_le_sin_add_cos σ.θ₂_pos σ.θ₂_le
-  have a3 := DifferentialGeometry.Analysis.Real.one_le_sin_add_cos σ.θ₃_pos σ.θ₃_le
-  have h1 := σ.sin_θ₁_pos
-  have h2 := σ.sin_θ₂_pos
-  have h3 := σ.sin_θ₃_pos
-  have hc2 := σ.cos_θ₂_nonneg
-  have hc3 := σ.cos_θ₃_nonneg
-  have hstrict : 0 < Real.cos σ.θ₂ ∨ 0 < Real.cos σ.θ₃ := by
-    by_contra hc
-    push Not at hc
-    have e2 : Real.cos σ.θ₂ = 0 := le_antisymm hc.1 hc2
-    have e3 : Real.cos σ.θ₃ = 0 := le_antisymm hc.2 hc3
-    rw [e2, e3] at he
-    linarith
-  rw [Geometry.Euclidean.EuclidShape.radOne, he]
-  rcases hstrict with h | h
-  · have : 1 < Real.sin σ.θ₂ + Real.cos σ.θ₂ := by
-      have hp := Real.sin_sq_add_cos_sq σ.θ₂
-      nlinarith [mul_pos h2 h]
-    nlinarith [mul_pos h3 (by linarith : 0 < Real.sin σ.θ₂ + Real.cos σ.θ₂ - 1),
-      mul_nonneg h2.le (by linarith : 0 ≤ Real.sin σ.θ₃ + Real.cos σ.θ₃ - 1)]
-  · have : 1 < Real.sin σ.θ₃ + Real.cos σ.θ₃ := by
-      have hp := Real.sin_sq_add_cos_sq σ.θ₃
-      nlinarith [mul_pos h3 h]
-    nlinarith [mul_pos h2 (by linarith : 0 < Real.sin σ.θ₃ + Real.cos σ.θ₃ - 1),
-      mul_nonneg h3.le (by linarith : 0 ≤ Real.sin σ.θ₂ + Real.cos σ.θ₂ - 1)]
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.radTwo_lt_altitude : σ.radTwo < Real.sin σ.θ₁ * Real.sin σ.θ₃ := by
-  have he := σ.sin_θ₂_eq
-  have a1 := DifferentialGeometry.Analysis.Real.one_le_sin_add_cos σ.θ₁_pos σ.θ₁_le
-  have a3 := DifferentialGeometry.Analysis.Real.one_le_sin_add_cos σ.θ₃_pos σ.θ₃_le
-  have h1 := σ.sin_θ₁_pos
-  have h2 := σ.sin_θ₂_pos
-  have h3 := σ.sin_θ₃_pos
-  have hc1 := σ.cos_θ₁_nonneg
-  have hc3 := σ.cos_θ₃_nonneg
-  have hstrict : 0 < Real.cos σ.θ₁ ∨ 0 < Real.cos σ.θ₃ := by
-    by_contra hc
-    push Not at hc
-    have e1 : Real.cos σ.θ₁ = 0 := le_antisymm hc.1 hc1
-    have e3 : Real.cos σ.θ₃ = 0 := le_antisymm hc.2 hc3
-    rw [e1, e3] at he
-    linarith
-  rw [Geometry.Euclidean.EuclidShape.radTwo, he]
-  rcases hstrict with h | h
-  · have : 1 < Real.sin σ.θ₁ + Real.cos σ.θ₁ := by
-      have hp := Real.sin_sq_add_cos_sq σ.θ₁
-      nlinarith [mul_pos h1 h]
-    nlinarith [mul_pos h3 (by linarith : 0 < Real.sin σ.θ₁ + Real.cos σ.θ₁ - 1),
-      mul_nonneg h1.le (by linarith : 0 ≤ Real.sin σ.θ₃ + Real.cos σ.θ₃ - 1)]
-  · have : 1 < Real.sin σ.θ₃ + Real.cos σ.θ₃ := by
-      have hp := Real.sin_sq_add_cos_sq σ.θ₃
-      nlinarith [mul_pos h3 h]
-    nlinarith [mul_pos h1 (by linarith : 0 < Real.sin σ.θ₃ + Real.cos σ.θ₃ - 1),
-      mul_nonneg h3.le (by linarith : 0 ≤ Real.sin σ.θ₁ + Real.cos σ.θ₁ - 1)]
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.two_inradius_lt_altitudeThree : 2 * σ.inradius < Real.sin σ.θ₁ * Real.sin σ.θ₂ := by
   have hS := σ.sinSum_pos
@@ -237,12 +140,6 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.wallSide_two_
   rw [he]
   ring
 
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.rotTwo_re_eq (z : ℂ) : (σ.rotTwo z).re = -(Real.cos σ.θ₂ * z.re) +
-    Real.cos σ.θ₂ * Real.sin σ.θ₁ + Real.sin σ.θ₂ * z.im := by
-  simp only [Geometry.Euclidean.EuclidShape.rotTwo, neg_re, mul_re, sub_re, sub_im, Complex.exp_ofReal_mul_I_re,
-    Complex.exp_ofReal_mul_I_im, show σ.vertexTwo.re = Real.sin σ.θ₁ from Complex.ofReal_re _, σ.vertexTwo_im]
-  ring
-
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.rotTwo_incenter_re : (σ.rotTwo σ.incenter).re = σ.radTwo := by
   have hS := σ.sinSum_pos.ne'
   have h2 := Real.sin_sq_add_cos_sq σ.θ₂
@@ -268,11 +165,6 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.rotTwo_incent
     rw [Geometry.Euclidean.EuclidShape.wallSide_two_incenter]
     simp
 
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.norm_sub_eq_rotTwo (z w : ℂ) : ‖z - w‖ = ‖σ.rotTwo z - σ.rotTwo w‖ := by
-  rw [Geometry.Euclidean.EuclidShape.rotTwo, Geometry.Euclidean.EuclidShape.rotTwo, neg_sub_neg, ← mul_sub, norm_mul, norm_exp_ofReal_mul_I, one_mul, norm_sub_rev]
-  congr 1
-  ring
-
 def _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.lensWidth : ℝ := σ.inradius / 16
 
 def _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.switchTop : ℝ := σ.inradius / 8
@@ -289,17 +181,6 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.norm_sq_sub_i
   simp only [sub_re, add_re, ofReal_re, mul_re, ofReal_im, I_re, I_im, sub_im, add_im, mul_im]
   change _ = _ + ((σ.rotTwo z).im - σ.inradius) ^ 2
   ring
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.norm_sq_sub_vertexTwo (z : ℂ) : ‖z - σ.vertexTwo‖ ^ 2 =
-    (σ.rotTwo z).re ^ 2 + σ.wallSide 2 z ^ 2 := by
-  rw [← σ.norm_rotTwo, _root_.DifferentialGeometry.Geometry.sq_norm_complex]
-  rfl
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.norm_sq_sub_vertexOne (z : ℂ) : ‖z - σ.vertexOne‖ ^ 2 =
-    (Real.sin σ.θ₃ - (σ.rotTwo z).re) ^ 2 + σ.wallSide 2 z ^ 2 := by
-  rw [σ.norm_sub_vertexOne_eq_rotTwo, _root_.DifferentialGeometry.Geometry.sq_norm_complex]
-  simp only [sub_re, ofReal_re, sub_im, ofReal_im, zero_sub, neg_sq]
-  rfl
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.tangential_bound {z : ℂ} (hz : z ∈ σ.triangle) {y : ℝ} (hy : σ.wallSide 2 z = y)
     (h1 : σ.radOne - σ.cornerShrink ≤ ‖z - σ.vertexOne‖)
@@ -399,15 +280,6 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.switchWindow_
     unfold Geometry.Euclidean.EuclidShape.lensWidth Geometry.Euclidean.EuclidShape.coreRadius Geometry.Euclidean.EuclidShape.coreMargin at *
     nlinarith [mul_pos hρ hρ]
   exact lt_of_pow_lt_pow_left₀ 2 hc.le key
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.shape236_θ₁ : Geometry.Euclidean.EuclidShape.shape236.θ₁ = Real.pi / 2 := by
-  simp [Geometry.Euclidean.EuclidShape.θ₁, Geometry.Euclidean.EuclidShape.shape236]
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.shape236_θ₂ : Geometry.Euclidean.EuclidShape.shape236.θ₂ = Real.pi / 3 := by
-  simp [Geometry.Euclidean.EuclidShape.θ₂, Geometry.Euclidean.EuclidShape.shape236]
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.shape236_θ₃ : Geometry.Euclidean.EuclidShape.shape236.θ₃ = Real.pi / 6 := by
-  simp [Geometry.Euclidean.EuclidShape.θ₃, Geometry.Euclidean.EuclidShape.shape236]
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.shape236_radThree_div_inradius :
     Geometry.Euclidean.EuclidShape.shape236.radThree / Geometry.Euclidean.EuclidShape.shape236.inradius = 2 + Real.sqrt 3 := by

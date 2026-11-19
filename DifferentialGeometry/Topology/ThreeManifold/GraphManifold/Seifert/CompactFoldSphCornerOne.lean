@@ -5,6 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphRadial
 public import DifferentialGeometry.Analysis.Complex.Polar
 public import DifferentialGeometry.Analysis.Complex.NormSq
+public import DifferentialGeometry.Analysis.Calculus.Derivative
 
 @[expose] public section
 
@@ -355,7 +356,7 @@ theorem det_fderiv_sphCornerOne_pos {a b β β' : ℝ} (hab : a < b) (hb : b ≤
     (S := sphInnerRadial σ.p₁ a b (σ.sphTau 0)) (ρ := fun u => ‖σ.rotOne u‖)
     (Θ := σ.sphAngleCornerOne a b β β') (N := sphRayDir σ.vertexOne z) hSd hρ hΘd hγ
     (sphCirc_zero hv1) hργ hΘγ hρN
-    (_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.hasDerivAt_comp_ray hΘd)
+    (HasDerivAt.comp_ray hΘd)
     hcross hsign
 
 omit hs in

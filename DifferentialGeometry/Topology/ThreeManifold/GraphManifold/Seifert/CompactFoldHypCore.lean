@@ -381,10 +381,10 @@ theorem cornerOne_image (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.triangle) (h
     (hpos_one_at_one h hz1)
   have hA2 := DifferentialGeometry.Analysis.negHalfArg_mem_Ioc (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg (sector_two h hz).1 : 0 ≤ (bridgeTwo σ z).im)
     (hpos_two_at_one h hd12)
-  have hin := Geometry.Euclidean.EuclidShape.convex_angle' (coneStep_nonneg β β' (lensCoord σ z)) (coneStep_le_one β β' _)
+  have hin := Analysis.Real.convex_angle (coneStep_nonneg β β' (lensCoord σ z)) (coneStep_le_one β β' _)
     ⟨hA1.1, hA1.2.le⟩ ⟨hA2.1.le, hA2.2⟩
   have hΘ : 0 ≤ angleCornerOne σ a b β β' z ∧ angleCornerOne σ a b β β' z ≤ Real.pi :=
-    DifferentialGeometry.Topology.ThreeManifold.Seifert.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) hA0 hin
+    Analysis.Real.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) hA0 hin
   refine ⟨?_, ?_, fun hpos => ?_⟩
   · refine lt_of_le_of_lt (norm_real_add_polar_le _ _ _ hS0.le) ?_
     rw [abs_of_pos (by norm_num : (0 : ℝ) < 3 / 2)]
@@ -403,7 +403,7 @@ theorem cornerOne_image (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.triangle) (h
     have hin' := DifferentialGeometry.Analysis.Real.angle_open_combo_swap (coneStep_nonneg β β' (lensCoord σ z))
       (coneStep_le_one β β' _) ⟨hB1, hA1.2⟩ ⟨hA2.1, hB2⟩
     have hΘ' : 0 < angleCornerOne σ a b β β' z ∧ angleCornerOne σ a b β β' z < Real.pi :=
-      angle_open_combo (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) hB0 hin'
+      Analysis.Real.angle_open_combo (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) hB0 hin'
     rw [cornerOne, im_real_add_polar]
     exact mul_pos hS0 (Real.sin_pos_of_pos_of_lt_pi hΘ'.1 hΘ'.2)
 
@@ -434,10 +434,10 @@ theorem cornerTwo_image (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.triangle) (h
     (hpos_two_at_two h hd12)
   have hA0' := DifferentialGeometry.Analysis.negHalfArg_mem_Ioc (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg (hz.2 0) : 0 ≤ (bridgeZero σ z).im)
     (hpos_zero_at_two h hz1)
-  have hin := DifferentialGeometry.Topology.ThreeManifold.Seifert.convex_mem_angle (coneStep_nonneg β β' (lensCoord σ z)) (coneStep_le_one β β' _)
+  have hin := Analysis.Real.convex_mem_angle (coneStep_nonneg β β' (lensCoord σ z)) (coneStep_le_one β β' _)
     ⟨hA2.1, hA2.2.le⟩ ⟨hA0'.1.le, hA0'.2⟩
   have hΘ : 0 ≤ angleCornerTwo σ a b β β' z ∧ angleCornerTwo σ a b β β' z ≤ Real.pi :=
-    DifferentialGeometry.Topology.ThreeManifold.Seifert.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) hA0 hin
+    Analysis.Real.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) hA0 hin
   refine ⟨?_, ?_, fun hpos => ?_⟩
   · refine lt_of_le_of_lt (norm_real_add_polar_le _ _ _ hS0.le) ?_
     rw [abs_of_neg (by norm_num : (-(3 / 2) : ℝ) < 0)]
@@ -453,10 +453,10 @@ theorem cornerTwo_image (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.triangle) (h
         (im_bridgeTwo_pos h hd12 (im_rotTwo_pos h (hpos 2)))
     have hB3 : angleZeroAtTwo σ z < Real.pi :=
       negHalfArg_lt_pi (hpos_zero_at_two h hz1) (im_bridgeZero_pos h hd03 (hpos 0))
-    have hin' := angle_open_combo (coneStep_nonneg β β' (lensCoord σ z))
+    have hin' := Analysis.Real.angle_open_combo (coneStep_nonneg β β' (lensCoord σ z))
       (coneStep_le_one β β' _) ⟨hB2, hA2.2⟩ ⟨hA0'.1, hB3⟩
     have hΘ' : 0 < angleCornerTwo σ a b β β' z ∧ angleCornerTwo σ a b β β' z < Real.pi :=
-      angle_open_combo (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) hB0 hin'
+      Analysis.Real.angle_open_combo (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) hB0 hin'
     rw [cornerTwo, im_real_add_polar]
     exact mul_pos hS0 (Real.sin_pos_of_pos_of_lt_pi hΘ'.1 hΘ'.2)
 
@@ -484,10 +484,10 @@ theorem cornerThree_image (a b w δ : ℝ) {z : ℂ} (hz : z ∈ σ.triangle) (h
     (hpos_zero_at_three h hz1)
   have hO := DifferentialGeometry.Analysis.halfArg_mem_Ico (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg (hz.2 1) : 0 ≤ (bridgeOne σ z).im)
     (hpos_one_at_three h hz1)
-  have hin := DifferentialGeometry.Topology.ThreeManifold.Seifert.convex_mem_angle (coneStep_nonneg (-w) w (blendThree σ w δ z)) (coneStep_le_one _ _ _)
+  have hin := Analysis.Real.convex_mem_angle (coneStep_nonneg (-w) w (blendThree σ w δ z)) (coneStep_le_one _ _ _)
     ⟨hZ.1.le, hZ.2⟩ ⟨hO.1, hO.2.le⟩
   have hΘ : 0 ≤ angleCornerThree σ a b w δ z ∧ angleCornerThree σ a b w δ z ≤ Real.pi :=
-    DifferentialGeometry.Topology.ThreeManifold.Seifert.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) hA0 hin
+    Analysis.Real.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) hA0 hin
   refine ⟨?_, ?_, fun hpos => ?_⟩
   · refine lt_of_le_of_lt (norm_real_add_polar_le _ _ _ hS0.le) ?_
     rw [abs_zero, zero_add]
@@ -505,10 +505,10 @@ theorem cornerThree_image (a b w δ : ℝ) {z : ℂ} (hz : z ∈ σ.triangle) (h
       negHalfArg_lt_pi (hpos_zero_at_three h hz1) (im_bridgeZero_pos h hd03 (hpos 0))
     have hB1 : 0 < angleOneAtThree σ z :=
       halfArg_pos (hpos_one_at_three h hz1) (im_bridgeOne_pos h hd13 (hpos 1))
-    have hin' := angle_open_combo (coneStep_nonneg (-w) w (blendThree σ w δ z))
+    have hin' := Analysis.Real.angle_open_combo (coneStep_nonneg (-w) w (blendThree σ w δ z))
       (coneStep_le_one _ _ _) ⟨hZ.1, hB3⟩ ⟨hB1, hO.2⟩
     have hΘ' : 0 < angleCornerThree σ a b w δ z ∧ angleCornerThree σ a b w δ z < Real.pi :=
-      angle_open_combo (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) hB0 hin'
+      Analysis.Real.angle_open_combo (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) hB0 hin'
     rw [cornerThree, im_real_add_polar]
     exact mul_pos hS0 (Real.sin_pos_of_pos_of_lt_pi hΘ'.1 hΘ'.2)
 

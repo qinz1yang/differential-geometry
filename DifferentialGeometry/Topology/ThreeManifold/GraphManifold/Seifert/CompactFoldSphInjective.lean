@@ -5,6 +5,8 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypInjective
 public import DifferentialGeometry.Analysis.Complex.CircleRotation
 public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.Angle
+public import DifferentialGeometry.Analysis.Real.TrigBounds
+public import DifferentialGeometry.Analysis.Calculus.Derivative
 
 @[expose] public section
 
@@ -138,7 +140,7 @@ theorem strictMonoOn_sphInjArc {a u : ℂ} {ρ : ℝ} {Θ : ℂ → ℝ} {lo hi 
   rw [interior_Icc] at hφ
   obtain ⟨D, hD, h⟩ := hder φ hφ
   simp only [sphCirc_sphInjArc (hne φ)] at h
-  rw [(hasDerivAt_of_shift' h).deriv]
+  rw [(HasDerivAt.of_comp_add h).deriv]
   exact hD
 
 theorem strictAntiOn_sphInjArc {a u : ℂ} {ρ : ℝ} {Θ : ℂ → ℝ} {lo hi : ℝ}
@@ -154,7 +156,7 @@ theorem strictAntiOn_sphInjArc {a u : ℂ} {ρ : ℝ} {Θ : ℂ → ℝ} {lo hi 
   rw [interior_Icc] at hφ
   obtain ⟨D, hD, h⟩ := hder φ hφ
   simp only [sphCirc_sphInjArc (hne φ)] at h
-  rw [(hasDerivAt_of_shift' h).deriv]
+  rw [(HasDerivAt.of_comp_add h).deriv]
   exact hD
 
 theorem sphInjArc_zero_one (r φ : ℝ) : sphInjArc 0 1 r φ = (r : ℂ) * exp ((φ : ℂ) * I) := by
@@ -1049,9 +1051,9 @@ theorem sphAngleCornerOne_mem_sphInj {u : ℂ} (hu : u ∈ σ.triangle) (h0 : u 
   have a1 := DifferentialGeometry.Analysis.halfArg_mem_Ico (im_sphBridgeOne_nonneg_sphInj hs hu) hp1
   have a2 := DifferentialGeometry.Analysis.negHalfArg_mem_Ioc (im_sphBridgeTwo_nonneg_sphInj hs hu) hp2
   obtain ⟨-, ψ0, ψ1⟩ := sphPsiOne_mem_sphInj hs hu h1
-  exact DifferentialGeometry.Topology.ThreeManifold.Seifert.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
+  exact Analysis.Real.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
     (mul_mem_angle_sphInj σ.θ₁_mul_sph ψ0 ψ1)
-    (_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.convex_angle' (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
+    (Analysis.Real.convex_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
       ⟨a1.1, a1.2.le⟩ ⟨a2.1.le, a2.2⟩)
 
 theorem sphAngleCornerTwo_mem_sphInj {u : ℂ} (hu : u ∈ σ.triangle) (h0 : u ≠ 0)
@@ -1065,9 +1067,9 @@ theorem sphAngleCornerTwo_mem_sphInj {u : ℂ} (hu : u ∈ σ.triangle) (h0 : u 
   have a2' : 0 ≤ σ.sphAngleTwoAtTwo u ∧ σ.sphAngleTwoAtTwo u < Real.pi := a2
   have a0' : 0 < σ.sphAngleZeroAtTwo u ∧ σ.sphAngleZeroAtTwo u ≤ Real.pi := a0
   obtain ⟨-, ψ0, ψ1⟩ := sphPsiTwo_mem_sphInj hs hu h2
-  exact DifferentialGeometry.Topology.ThreeManifold.Seifert.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
+  exact Analysis.Real.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
     (mul_mem_angle_sphInj σ.θ₂_mul_sph ψ0 ψ1)
-    (DifferentialGeometry.Topology.ThreeManifold.Seifert.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
+    (Analysis.Real.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
       ⟨a2'.1, a2'.2.le⟩ ⟨a0'.1.le, a0'.2⟩)
 
 theorem injOn_sphRegionOne : InjOn σ.sphPreFold σ.sphRegionOne := by
@@ -1273,9 +1275,9 @@ theorem sphAngleCornerThree_mem_sphInj {z : ℂ} (hz : z ∈ σ.triangle) (h0 : 
         Real.pi := by
   obtain ⟨-, -, -, -, -, a0, a10, a1π⟩ := sphValidThree_sphInj hs hz h0 h1 h2
   obtain ⟨-, ψ0, ψ1⟩ := discAngle_mem_sphInj hs hz h0
-  exact DifferentialGeometry.Topology.ThreeManifold.Seifert.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
+  exact Analysis.Real.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
     (sub_mul_mem_angle_sphInj σ.θ₃_mul ψ0 ψ1)
-    (DifferentialGeometry.Topology.ThreeManifold.Seifert.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) ⟨by linarith, a1π⟩
+    (Analysis.Real.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) ⟨by linarith, a1π⟩
       ⟨a0, by linarith⟩)
 
 theorem continuousAt_sphAngleCornerThree_sphInj {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)

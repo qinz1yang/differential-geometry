@@ -5,6 +5,7 @@ public import DifferentialGeometry.Analysis.Complex.Polar
 public import DifferentialGeometry.Analysis.Complex.NormSq
 public import DifferentialGeometry.Analysis.InnerProductSpace.NormDerivative
 public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
+public import DifferentialGeometry.Analysis.Real.TrigBounds
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidTriangle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeInjective
 public import DifferentialGeometry.Analysis.Calculus.CircularArc
@@ -21,12 +22,6 @@ open Complex Filter Set
 open scoped ComplexConjugate ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
-
-theorem hasDerivAt_of_shift' {g : ℝ → ℝ} {x D : ℝ} (h : HasDerivAt (fun t => g (x + t)) D 0) :
-    HasDerivAt g D x := by
-  have h' : HasDerivAt (fun t => g (x + t)) D (x - x) := by rwa [sub_self]
-  have := h'.comp_sub_const x x
-  simpa using this
 
 theorem circ_arc (c w : ℂ) (φ t : ℝ) :
     circ c (c + w * exp ((φ : ℂ) * I)) t = c + w * exp (((φ + t : ℝ) : ℂ) * I) := by
@@ -68,10 +63,6 @@ theorem outerRadial_of_ge {p : ℕ} {a b r₀ d : ℝ} (hab : a < b) (hd : b ≤
     outerRadial p a b r₀ d = 3 - Geometry.Euclidean.EuclidShape.profileSlope * (d - r₀) := by
   rw [outerRadial, coneStep_eq_one hab hd]
   ring
-
-theorem convex_mem_angle {τ x y : ℝ} (h0 : 0 ≤ τ) (h1 : τ ≤ 1) (hx : 0 ≤ x ∧ x ≤ Real.pi)
-    (hy : 0 ≤ y ∧ y ≤ Real.pi) : 0 ≤ (1 - τ) * x + τ * y ∧ (1 - τ) * x + τ * y ≤ Real.pi := by
-  constructor <;> nlinarith only [h0, h1, hx, hy]
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert
 
@@ -476,10 +467,6 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.injOn_regionL
     exact (pow_left_inj₀ (hT 2) (hT' 2) two_ne_zero).1 hsq
   exact σ.rotTwo_injective (Complex.ext hX hW)
 
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.convex_angle' {s x y : ℝ} (h0 : 0 ≤ s) (h1 : s ≤ 1) (hx : 0 ≤ x ∧ x ≤ Real.pi)
-    (hy : 0 ≤ y ∧ y ≤ Real.pi) : 0 ≤ s * x + (1 - s) * y ∧ s * x + (1 - s) * y ≤ Real.pi := by
-  constructor <;> nlinarith only [h0, h1, hx, hy]
-
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.validOne_of {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) (h1 : z ≠ σ.vertexOne)
     (h2 : z ≠ σ.vertexTwo) (hd : ‖z - σ.vertexOne‖ ≤ σ.radOne) :
     z ∈ σ.domOne ∧ z ∈ σ.domTwo ∧ 0 < ‖σ.rotOne z‖ + (σ.rotOne z).re ∧
@@ -518,8 +505,8 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.angleCornerOn
   have a1 := DifferentialGeometry.Analysis.halfArg_mem_Ico (σ.im_bridgeOne_nonneg hz) hp1
   have a2 := DifferentialGeometry.Analysis.negHalfArg_mem_Ioc (σ.im_bridgeTwo_nonneg hz) hp2
   have hψ := σ.psiOne_mem hz h0 h1
-  exact DifferentialGeometry.Topology.ThreeManifold.Seifert.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
-    (σ.p₁_mul_le hψ.1 hψ.2) (_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.convex_angle' (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
+  exact Analysis.Real.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
+    (σ.p₁_mul_le hψ.1 hψ.2) (Analysis.Real.convex_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
       ⟨a1.1, a1.2.le⟩ ⟨a2.1.le, a2.2⟩)
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.angleCornerTwo_mem {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) (h1 : z ≠ σ.vertexOne)
@@ -532,8 +519,8 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.angleCornerTw
   have hψ := σ.psiTwo_mem hz h1 h2
   have a2' : 0 ≤ σ.angleTwoAtTwo z ∧ σ.angleTwoAtTwo z < Real.pi := a2
   have a0' : 0 < σ.angleZeroAtTwo z ∧ σ.angleZeroAtTwo z ≤ Real.pi := a0
-  exact DifferentialGeometry.Topology.ThreeManifold.Seifert.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
-    (σ.p₂_mul_le hψ.1 hψ.2) (DifferentialGeometry.Topology.ThreeManifold.Seifert.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
+  exact Analysis.Real.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
+    (σ.p₂_mul_le hψ.1 hψ.2) (Analysis.Real.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
       ⟨a2'.1, a2'.2.le⟩ ⟨a0'.1.le, a0'.2⟩)
 
 def _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.arcOne (d φ : ℝ) : ℂ :=
@@ -958,8 +945,8 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.angleCornerTh
   obtain ⟨a0, a10, a1π⟩ := σ.angles_three hz h0 h1 h2
   have hψ := σ.discAngle_mem hz h0
   have hp := σ.p₃_mul_le hψ.1 hψ.2.1
-  exact DifferentialGeometry.Topology.ThreeManifold.Seifert.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
-    ⟨by linarith, by linarith⟩ (DifferentialGeometry.Topology.ThreeManifold.Seifert.convex_mem_angle (coneStep_nonneg _ _ _)
+  exact Analysis.Real.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
+    ⟨by linarith, by linarith⟩ (Analysis.Real.convex_mem_angle (coneStep_nonneg _ _ _)
       (coneStep_le_one _ _ _) ⟨by linarith, a1π⟩ ⟨a0, by linarith⟩)
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.angleThree_lt {r ψ ψ' : ℝ} (hr0 : 0 < r) (hr1 : r ≤ 1) (h0 : 0 ≤ ψ) (hψ : ψ < ψ')

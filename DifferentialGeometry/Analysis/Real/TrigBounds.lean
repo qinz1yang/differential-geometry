@@ -41,4 +41,34 @@ theorem div_two_le_pi_of_le_pi_div_two (θ : ℝ) (h0 : 0 < θ) (h : θ ≤ Real
     θ / 2 ≤ Real.pi := by
   linarith [Real.pi_pos]
 
+theorem convex_mem_angle {τ x y : ℝ} (h0 : 0 ≤ τ) (h1 : τ ≤ 1) (hx : 0 ≤ x ∧ x ≤ Real.pi)
+    (hy : 0 ≤ y ∧ y ≤ Real.pi) : 0 ≤ (1 - τ) * x + τ * y ∧ (1 - τ) * x + τ * y ≤ Real.pi := by
+  constructor <;> nlinarith only [h0, h1, hx, hy]
+
+theorem convex_angle {s x y : ℝ} (h0 : 0 ≤ s) (h1 : s ≤ 1) (hx : 0 ≤ x ∧ x ≤ Real.pi)
+    (hy : 0 ≤ y ∧ y ≤ Real.pi) : 0 ≤ s * x + (1 - s) * y ∧ s * x + (1 - s) * y ≤ Real.pi := by
+  have h := convex_mem_angle (τ := s) (x := y) (y := x) h0 h1 hy hx
+  simpa [add_comm] using h
+
+theorem angle_open_combo {τ x y : ℝ} (h0 : 0 ≤ τ) (h1 : τ ≤ 1) (hx : 0 < x ∧ x < Real.pi)
+    (hy : 0 < y ∧ y < Real.pi) :
+    0 < (1 - τ) * x + τ * y ∧ (1 - τ) * x + τ * y < Real.pi := by
+  have a := mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 (min_le_left x y))
+  have b := mul_nonneg h0 (sub_nonneg.2 (min_le_right x y))
+  have c := mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 (le_max_left x y))
+  have d := mul_nonneg h0 (sub_nonneg.2 (le_max_right x y))
+  have hm := lt_min hx.1 hy.1
+  have hM := max_lt hx.2 hy.2
+  constructor <;> nlinarith
+
+theorem half_le_sin_pi_div {p : ℕ} (h2 : 2 ≤ p) (h6 : p ≤ 6) :
+    1 / 2 ≤ Real.sin (Real.pi / p) := by
+  have hp : (0 : ℝ) < p := by exact_mod_cast (lt_of_lt_of_le (by norm_num) h2)
+  have h1 : Real.pi / 6 ≤ Real.pi / p :=
+    div_le_div_of_nonneg_left Real.pi_pos.le hp (by exact_mod_cast h6)
+  have hp2 : Real.pi / p ≤ Real.pi / 2 :=
+    div_le_div_of_nonneg_left Real.pi_pos.le (by norm_num : (0 : ℝ) < 2) (by exact_mod_cast h2)
+  rw [← Real.sin_pi_div_six]
+  exact Real.sin_le_sin_of_le_of_le_pi_div_two (by linarith [Real.pi_pos]) hp2 h1
+
 end DifferentialGeometry.Analysis.Real

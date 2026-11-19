@@ -6,6 +6,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
 public import DifferentialGeometry.Analysis.Complex.Polar
 public import DifferentialGeometry.Analysis.Complex.NormSq
+public import DifferentialGeometry.Analysis.Calculus.Derivative
 
 @[expose] public section
 
@@ -220,7 +221,7 @@ theorem det_fderiv_sphCornerThree_pos {a b w δ : ℝ} (hab : a < b) (hb : b ≤
     (S := sphOuterRadial σ.p₃ a b (σ.sphTau 2)) (ρ := fun u : ℂ => ‖u‖)
     (Θ := σ.sphAngleCornerThree a b w δ) (N := z) hSd hρ hΘd
     (hasDerivAt_sphCirc_center_zero z) (sphCirc_zero (by simp)) hργ hΘγ hρN
-    (Geometry.Euclidean.EuclidShape.hasDerivAt_comp_ray hΘd) hcross hsign
+    (HasDerivAt.comp_ray hΘd) hcross hsign
 
 theorem sphCornerThree_eq_bridgeZero {a b w δ : ℝ} (hab : a < b) (hw : 0 < w) {z : ℂ}
     (hz0 : z ∈ σ.sphDomZero) (hpos0 : 0 < σ.sphModThree z - (σ.sphBridgeZero z).re)

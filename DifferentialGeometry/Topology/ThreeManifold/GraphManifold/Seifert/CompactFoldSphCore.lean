@@ -41,11 +41,6 @@ theorem negHalfArg_mem_Ioo_sph {S R J : ℝ} (hSR : 0 < S - R) (hJ : 0 < J) :
     0 < negHalfArg S R J ∧ negHalfArg S R J < Real.pi :=
   ⟨(negHalfArg_mem (S := S) (R := R) (J := J)).1, negHalfArg_lt_pi hSR hJ⟩
 
-theorem im_polar_nonneg_sph {c S Θ : ℝ} (hS : 0 ≤ S) (hΘ : 0 ≤ Θ ∧ Θ ≤ Real.pi) :
-    0 ≤ ((c : ℂ) + (S : ℂ) * exp ((Θ : ℂ) * I)).im := by
-  rw [im_real_add_polar]
-  exact mul_nonneg hS (Real.sin_nonneg_of_nonneg_of_le_pi hΘ.1 hΘ.2)
-
 theorem im_polar_pos_sph {c S Θ : ℝ} (hS : 0 < S) (hΘ : 0 < Θ ∧ Θ < Real.pi) :
     0 < ((c : ℂ) + (S : ℂ) * exp ((Θ : ℂ) * I)).im := by
   rw [im_real_add_polar]
@@ -400,8 +395,8 @@ theorem sphAngleCornerOne_mem_Icc (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.tr
   have a1 := halfArg_mem_Icc_sph r1.1 (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.im_sphBridgeOne_nonneg_sphInj hs hz)
   have a2 := negHalfArg_mem_Icc_sph r2.2 (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.im_sphBridgeTwo_nonneg_sphInj hs hz)
   unfold sphAngleCornerOne sphLensSwitch sphPsiOne sphAngleOneAtOne sphAngleTwoAtOne
-  exact DifferentialGeometry.Topology.ThreeManifold.Seifert.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) hb
-    (Geometry.Euclidean.EuclidShape.convex_angle' (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) a1 a2)
+  exact Analysis.Real.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) hb
+    (Analysis.Real.convex_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) a1 a2)
 
 theorem sphAngleCornerOne_mem_Ioo (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.triangle)
     (hpos : ∀ i, 0 < σ.wallSide i z) :
@@ -422,7 +417,7 @@ theorem sphAngleCornerOne_mem_Ioo (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.tr
   have a1 := halfArg_mem_Ioo_sph r1.1 j1
   have a2 := negHalfArg_mem_Ioo_sph r2.2 j2
   unfold sphAngleCornerOne sphLensSwitch sphPsiOne sphAngleOneAtOne sphAngleTwoAtOne
-  exact angle_open_combo (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) hb
+  exact Analysis.Real.angle_open_combo (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) hb
     (DifferentialGeometry.Analysis.Real.angle_open_combo_swap (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) a1 a2)
 
 theorem sphAngleCornerTwo_mem_Icc (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
@@ -438,8 +433,8 @@ theorem sphAngleCornerTwo_mem_Icc (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.tr
   have a2 := halfArg_mem_Icc_sph r2.1 (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.im_sphBridgeTwo_nonneg_sphInj hs hz)
   have a0 := negHalfArg_mem_Icc_sph r0.2 (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.im_sphBridgeZero_nonneg_sphInj hs hz)
   unfold sphAngleCornerTwo sphLensSwitch sphPsiTwo sphAngleTwoAtTwo sphAngleZeroAtTwo
-  exact DifferentialGeometry.Topology.ThreeManifold.Seifert.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) hb
-    (DifferentialGeometry.Topology.ThreeManifold.Seifert.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) a2 a0)
+  exact Analysis.Real.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) hb
+    (Analysis.Real.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) a2 a0)
 
 theorem sphAngleCornerTwo_mem_Ioo (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.triangle)
     (hpos : ∀ i, 0 < σ.wallSide i z) :
@@ -460,8 +455,8 @@ theorem sphAngleCornerTwo_mem_Ioo (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.tr
   have a2 := halfArg_mem_Ioo_sph r2.1 j2
   have a0 := negHalfArg_mem_Ioo_sph r0.2 j0
   unfold sphAngleCornerTwo sphLensSwitch sphPsiTwo sphAngleTwoAtTwo sphAngleZeroAtTwo
-  exact angle_open_combo (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) hb
-    (angle_open_combo (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) a2 a0)
+  exact Analysis.Real.angle_open_combo (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) hb
+    (Analysis.Real.angle_open_combo (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) a2 a0)
 
 theorem sphAngleCornerThree_mem_Icc (a b w δ : ℝ) {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
     (h1 : z ≠ σ.vertexOne) (h2 : z ≠ σ.vertexTwo) :
@@ -476,8 +471,8 @@ theorem sphAngleCornerThree_mem_Icc (a b w δ : ℝ) {z : ℂ} (hz : z ∈ σ.tr
   have a0 := negHalfArg_mem_Icc_sph r0.2 (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.im_sphBridgeZero_nonneg_sphInj hs hz)
   have a1 := halfArg_mem_Icc_sph r1.1 (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.im_sphBridgeOne_nonneg_sphInj hs hz)
   unfold sphAngleCornerThree sphNuThree sphAngleZeroAtThree sphAngleOneAtThree
-  exact DifferentialGeometry.Topology.ThreeManifold.Seifert.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) hb'
-    (DifferentialGeometry.Topology.ThreeManifold.Seifert.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) a0 a1)
+  exact Analysis.Real.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) hb'
+    (Analysis.Real.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) a0 a1)
 
 theorem sphAngleCornerThree_mem_Ioo (a b w δ : ℝ) {z : ℂ} (hz : z ∈ σ.triangle)
     (hpos : ∀ i, 0 < σ.wallSide i z) :
@@ -497,8 +492,8 @@ theorem sphAngleCornerThree_mem_Ioo (a b w δ : ℝ) {z : ℂ} (hz : z ∈ σ.tr
   have a0 := negHalfArg_mem_Ioo_sph r0.2 j0
   have a1 := halfArg_mem_Ioo_sph r1.1 j1
   unfold sphAngleCornerThree sphNuThree sphAngleZeroAtThree sphAngleOneAtThree
-  exact angle_open_combo (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) hb'
-    (angle_open_combo (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) a0 a1)
+  exact Analysis.Real.angle_open_combo (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) hb'
+    (Analysis.Real.angle_open_combo (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) a0 a1)
 
 theorem sphCornerOne_bounds (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
     (h1 : z ≠ σ.vertexOne) (h2 : z ≠ σ.vertexTwo) :
@@ -512,7 +507,7 @@ theorem sphCornerOne_bounds (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.triangle
   have hn := HypFold.norm_real_add_polar_le (3 / 2) _ (σ.sphAngleCornerOne a b β β' z) hS0.le
   rw [abs_of_pos (by norm_num1 : (0 : ℝ) < 3 / 2)] at hn
   rw [sphCornerOne]
-  exact ⟨im_polar_nonneg_sph hS0.le hΘ, by linarith only [hn, hS2]⟩
+  exact ⟨Geometry.Euclidean.im_ofReal_add_ofReal_mul_exp_nonneg hS0.le hΘ, by linarith only [hn, hS2]⟩
 
 theorem im_sphCornerOne_pos (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.triangle)
     (hpos : ∀ i, 0 < σ.wallSide i z) : 0 < (σ.sphCornerOne a b β β' z).im := by
@@ -535,7 +530,7 @@ theorem sphCornerTwo_bounds (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.triangle
   have hn := HypFold.norm_real_add_polar_le (-(3 / 2)) _ (σ.sphAngleCornerTwo a b β β' z) hS0.le
   rw [abs_of_neg (by norm_num1 : (-(3 / 2) : ℝ) < 0)] at hn
   rw [sphCornerTwo]
-  exact ⟨im_polar_nonneg_sph hS0.le hΘ, by linarith only [hn, hS2]⟩
+  exact ⟨Geometry.Euclidean.im_ofReal_add_ofReal_mul_exp_nonneg hS0.le hΘ, by linarith only [hn, hS2]⟩
 
 theorem im_sphCornerTwo_pos (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.triangle)
     (hpos : ∀ i, 0 < σ.wallSide i z) : 0 < (σ.sphCornerTwo a b β β' z).im := by
@@ -558,7 +553,7 @@ theorem sphCornerThree_bounds {a b : ℝ} (hab : a < b) (hb : b ≤ 1 / 5) (w δ
   have hn := HypFold.norm_real_add_polar_le 0 _ (σ.sphAngleCornerThree a b w δ z) hS0.le
   rw [abs_zero, zero_add] at hn
   rw [sphCornerThree]
-  exact ⟨im_polar_nonneg_sph hS0.le hΘ, by linarith only [hn, hS7]⟩
+  exact ⟨Geometry.Euclidean.im_ofReal_add_ofReal_mul_exp_nonneg hS0.le hΘ, by linarith only [hn, hS7]⟩
 
 theorem im_sphCornerThree_pos {a b : ℝ} (hab : a < b) (hb : b ≤ 1 / 5) (w δ : ℝ) {z : ℂ}
     (hz : z ∈ σ.triangle) (hpos : ∀ i, 0 < σ.wallSide i z) :

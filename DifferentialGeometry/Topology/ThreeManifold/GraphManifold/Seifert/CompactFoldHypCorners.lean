@@ -11,6 +11,7 @@ public import DifferentialGeometry.Geometry.Euclidean.CircleAngle
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypAngles
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidCorners
+public import DifferentialGeometry.Analysis.Calculus.Derivative
 
 @[expose] public section
 
@@ -533,7 +534,7 @@ theorem det_fderiv_cornerOne_pos {a b β β' : ℝ} (hab : a < b) (hβ : β < β
   have key := Analysis.det_fderiv_polar (c := ((3 / 2 : ℝ) : ℂ))
     (S := hypInnerRadial σ.p₁ a b (tauOne σ)) (ρ := hd σ 0)
     (Θ := angleCornerOne σ a b β β') (N := hrad σ.vertexOne z) hSd hρ hΘd
-    (hasDerivAt_hcirc hv1 hz) (hcirc_zero hv1 hz) hργ hΘγ hρN (Geometry.Euclidean.EuclidShape.hasDerivAt_comp_ray hΘd)
+    (hasDerivAt_hcirc hv1 hz) (hcirc_zero hv1 hz) hργ hΘγ hρN (HasDerivAt.comp_ray hΘd)
   rw [Complex.cross_I_mul] at key
   have hN : 0 < ‖hrad σ.vertexOne z‖ ^ 2 := by
     have := norm_pos_iff.2 (hrad_ne_zero hv1 hz hm0)
@@ -737,7 +738,7 @@ theorem det_fderiv_cornerTwo_pos {a b β β' : ℝ} (hab : a < b) (hβ : β < β
   have key := Analysis.det_fderiv_polar (c := ((-(3 / 2) : ℝ) : ℂ))
     (S := hypInnerRadial σ.p₂ a b (tauTwo σ)) (ρ := hd σ 1)
     (Θ := angleCornerTwo σ a b β β') (N := hrad σ.vertexTwo z) hSd hρ hΘd
-    (hasDerivAt_hcirc hv2 hz) (hcirc_zero hv2 hz) hργ hΘγ hρN (Geometry.Euclidean.EuclidShape.hasDerivAt_comp_ray hΘd)
+    (hasDerivAt_hcirc hv2 hz) (hcirc_zero hv2 hz) hργ hΘγ hρN (HasDerivAt.comp_ray hΘd)
   rw [Complex.cross_I_mul] at key
   have hN : 0 < ‖hrad σ.vertexTwo z‖ ^ 2 := by
     have := norm_pos_iff.2 (hrad_ne_zero hv2 hz hm0)
@@ -976,7 +977,7 @@ theorem det_fderiv_cornerThree_pos {a b w δ : ℝ} (hab : a < b) (hb : b ≤ 1 
   have key := Analysis.det_fderiv_polar (c := ((0 : ℝ) : ℂ))
     (S := hypOuterRadial σ.p₃ a b (tauThree σ)) (ρ := fun u : ℂ => ‖u‖)
     (Θ := angleCornerThree σ a b w δ) (N := hrad 0 z) hSd hρ hΘd
-    (hasDerivAt_hcirc h00 hz) (hcirc_zero h00 hz) hργ hΘγ hρN (Geometry.Euclidean.EuclidShape.hasDerivAt_comp_ray hΘd)
+    (hasDerivAt_hcirc h00 hz) (hcirc_zero h00 hz) hργ hΘγ hρN (HasDerivAt.comp_ray hΘd)
   rw [Complex.cross_I_mul] at key
   have hN : 0 < ‖hrad 0 z‖ ^ 2 := by
     have := norm_pos_iff.2 (hrad_ne_zero h00 hz hm0)

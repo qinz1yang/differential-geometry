@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCornerOne
 public import DifferentialGeometry.Analysis.Complex.Polar
 public import DifferentialGeometry.Analysis.Complex.NormSq
+public import DifferentialGeometry.Analysis.Calculus.Derivative
 
 @[expose] public section
 
@@ -195,7 +196,7 @@ theorem det_fderiv_sphCornerTwo_pos {a b β β' : ℝ} (hab : a < b) (hb : b ≤
     (S := sphInnerRadial σ.p₂ a b (σ.sphTau 1)) (ρ := fun u => ‖σ.rotTwo u‖)
     (Θ := σ.sphAngleCornerTwo a b β β') (N := sphRayDir σ.vertexTwo z) hSd hρ hΘd hγ
     (sphCirc_zero hv2') hργ hΘγ hρN
-    (_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.hasDerivAt_comp_ray hΘd)
+    (HasDerivAt.comp_ray hΘd)
     hcross hsign
 
 theorem sphCornerTwo_eq_bridgeTwo {a b β β' : ℝ} (hab : a < b) (hβ : β < β') {z : ℂ}

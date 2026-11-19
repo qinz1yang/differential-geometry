@@ -8,6 +8,7 @@ public import Mathlib.Analysis.Complex.Trigonometric
 public import DifferentialGeometry.Analysis.Complex.Continuity
 public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 public import DifferentialGeometry.Analysis.Real.Reciprocal
+public import DifferentialGeometry.Analysis.Real.TrigBounds
 public import DifferentialGeometry.Geometry.Curvature.IndexFormPointwiseGE
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Analysis.CStarAlgebra.Classes
@@ -1518,6 +1519,198 @@ theorem norm_sub_vertexOne_ge (z : ℂ) :
   rw [norm_vertexOne_sub_vertexTwo, ← norm_neg (σ.vertexOne - z), neg_sub] at h
   linarith
 
+theorem cos_θ₁_eq : Real.cos σ.θ₁ = Real.sin σ.θ₂ * Real.sin σ.θ₃ -
+    Real.cos σ.θ₂ * Real.cos σ.θ₃ := by
+  rw [show σ.θ₁ = Real.pi - (σ.θ₂ + σ.θ₃) by linarith [σ.θ_sum], Real.cos_pi_sub,
+    Real.cos_add]
+  ring
+
+theorem cos_θ₂_eq : Real.cos σ.θ₂ = Real.sin σ.θ₁ * Real.sin σ.θ₃ -
+    Real.cos σ.θ₁ * Real.cos σ.θ₃ := by
+  rw [show σ.θ₂ = Real.pi - (σ.θ₁ + σ.θ₃) by linarith [σ.θ_sum], Real.cos_pi_sub,
+    Real.cos_add]
+  ring
+
+theorem cos_θ₃_eq : Real.cos σ.θ₃ = Real.sin σ.θ₁ * Real.sin σ.θ₂ -
+    Real.cos σ.θ₁ * Real.cos σ.θ₂ := by
+  rw [show σ.θ₃ = Real.pi - (σ.θ₁ + σ.θ₂) by linarith [σ.θ_sum], Real.cos_pi_sub,
+    Real.cos_add]
+  ring
+
+theorem lawOfCosines_one : Real.sin σ.θ₂ ^ 2 + Real.sin σ.θ₃ ^ 2 - Real.sin σ.θ₁ ^ 2 =
+    2 * Real.sin σ.θ₂ * Real.sin σ.θ₃ * Real.cos σ.θ₁ := by
+  rw [σ.sin_θ₁_eq, σ.cos_θ₁_eq]
+  have h2 := Real.sin_sq_add_cos_sq σ.θ₂
+  have h3 := Real.sin_sq_add_cos_sq σ.θ₃
+  linear_combination (-(Real.sin σ.θ₂ ^ 2)) * h3 - Real.sin σ.θ₃ ^ 2 * h2
+
+theorem lawOfCosines_two : Real.sin σ.θ₁ ^ 2 + Real.sin σ.θ₃ ^ 2 - Real.sin σ.θ₂ ^ 2 =
+    2 * Real.sin σ.θ₁ * Real.sin σ.θ₃ * Real.cos σ.θ₂ := by
+  rw [σ.sin_θ₂_eq, σ.cos_θ₂_eq]
+  have h1 := Real.sin_sq_add_cos_sq σ.θ₁
+  have h3 := Real.sin_sq_add_cos_sq σ.θ₃
+  linear_combination (-(Real.sin σ.θ₁ ^ 2)) * h3 - Real.sin σ.θ₃ ^ 2 * h1
+
+theorem lawOfCosines_three : Real.sin σ.θ₁ ^ 2 + Real.sin σ.θ₂ ^ 2 - Real.sin σ.θ₃ ^ 2 =
+    2 * Real.sin σ.θ₁ * Real.sin σ.θ₂ * Real.cos σ.θ₃ := by
+  rw [σ.sin_θ₃_eq, σ.cos_θ₃_eq]
+  have h1 := Real.sin_sq_add_cos_sq σ.θ₁
+  have h2 := Real.sin_sq_add_cos_sq σ.θ₂
+  linear_combination (-(Real.sin σ.θ₁ ^ 2)) * h2 - Real.sin σ.θ₂ ^ 2 * h1
+
+theorem radOne_lt_altitude : σ.radOne < Real.sin σ.θ₂ * Real.sin σ.θ₃ := by
+  have he := σ.sin_θ₁_eq
+  have a2 := DifferentialGeometry.Analysis.Real.one_le_sin_add_cos σ.θ₂_pos σ.θ₂_le
+  have a3 := DifferentialGeometry.Analysis.Real.one_le_sin_add_cos σ.θ₃_pos σ.θ₃_le
+  have h1 := σ.sin_θ₁_pos
+  have h2 := σ.sin_θ₂_pos
+  have h3 := σ.sin_θ₃_pos
+  have hc2 := σ.cos_θ₂_nonneg
+  have hc3 := σ.cos_θ₃_nonneg
+  have hstrict : 0 < Real.cos σ.θ₂ ∨ 0 < Real.cos σ.θ₃ := by
+    by_contra hc
+    push Not at hc
+    have e2 : Real.cos σ.θ₂ = 0 := le_antisymm hc.1 hc2
+    have e3 : Real.cos σ.θ₃ = 0 := le_antisymm hc.2 hc3
+    rw [e2, e3] at he
+    linarith
+  rw [Geometry.Euclidean.EuclidShape.radOne, he]
+  rcases hstrict with h | h
+  · have : 1 < Real.sin σ.θ₂ + Real.cos σ.θ₂ := by
+      have hp := Real.sin_sq_add_cos_sq σ.θ₂
+      nlinarith [mul_pos h2 h]
+    nlinarith [mul_pos h3 (by linarith : 0 < Real.sin σ.θ₂ + Real.cos σ.θ₂ - 1),
+      mul_nonneg h2.le (by linarith : 0 ≤ Real.sin σ.θ₃ + Real.cos σ.θ₃ - 1)]
+  · have : 1 < Real.sin σ.θ₃ + Real.cos σ.θ₃ := by
+      have hp := Real.sin_sq_add_cos_sq σ.θ₃
+      nlinarith [mul_pos h3 h]
+    nlinarith [mul_pos h2 (by linarith : 0 < Real.sin σ.θ₃ + Real.cos σ.θ₃ - 1),
+      mul_nonneg h3.le (by linarith : 0 ≤ Real.sin σ.θ₂ + Real.cos σ.θ₂ - 1)]
+
+theorem radTwo_lt_altitude : σ.radTwo < Real.sin σ.θ₁ * Real.sin σ.θ₃ := by
+  have he := σ.sin_θ₂_eq
+  have a1 := DifferentialGeometry.Analysis.Real.one_le_sin_add_cos σ.θ₁_pos σ.θ₁_le
+  have a3 := DifferentialGeometry.Analysis.Real.one_le_sin_add_cos σ.θ₃_pos σ.θ₃_le
+  have h1 := σ.sin_θ₁_pos
+  have h2 := σ.sin_θ₂_pos
+  have h3 := σ.sin_θ₃_pos
+  have hc1 := σ.cos_θ₁_nonneg
+  have hc3 := σ.cos_θ₃_nonneg
+  have hstrict : 0 < Real.cos σ.θ₁ ∨ 0 < Real.cos σ.θ₃ := by
+    by_contra hc
+    push Not at hc
+    have e1 : Real.cos σ.θ₁ = 0 := le_antisymm hc.1 hc1
+    have e3 : Real.cos σ.θ₃ = 0 := le_antisymm hc.2 hc3
+    rw [e1, e3] at he
+    linarith
+  rw [Geometry.Euclidean.EuclidShape.radTwo, he]
+  rcases hstrict with h | h
+  · have : 1 < Real.sin σ.θ₁ + Real.cos σ.θ₁ := by
+      have hp := Real.sin_sq_add_cos_sq σ.θ₁
+      nlinarith [mul_pos h1 h]
+    nlinarith [mul_pos h3 (by linarith : 0 < Real.sin σ.θ₁ + Real.cos σ.θ₁ - 1),
+      mul_nonneg h1.le (by linarith : 0 ≤ Real.sin σ.θ₃ + Real.cos σ.θ₃ - 1)]
+  · have : 1 < Real.sin σ.θ₃ + Real.cos σ.θ₃ := by
+      have hp := Real.sin_sq_add_cos_sq σ.θ₃
+      nlinarith [mul_pos h3 h]
+    nlinarith [mul_pos h1 (by linarith : 0 < Real.sin σ.θ₃ + Real.cos σ.θ₃ - 1),
+      mul_nonneg h3.le (by linarith : 0 ≤ Real.sin σ.θ₁ + Real.cos σ.θ₁ - 1)]
+
+theorem rotTwo_re_eq (z : ℂ) : (σ.rotTwo z).re = -(Real.cos σ.θ₂ * z.re) +
+    Real.cos σ.θ₂ * Real.sin σ.θ₁ + Real.sin σ.θ₂ * z.im := by
+  simp only [Geometry.Euclidean.EuclidShape.rotTwo, neg_re, mul_re, sub_re, sub_im, Complex.exp_ofReal_mul_I_re,
+    Complex.exp_ofReal_mul_I_im, show σ.vertexTwo.re = Real.sin σ.θ₁ from Complex.ofReal_re _, σ.vertexTwo_im]
+  ring
+
+theorem norm_sub_eq_rotTwo (z w : ℂ) : ‖z - w‖ = ‖σ.rotTwo z - σ.rotTwo w‖ := by
+  rw [Geometry.Euclidean.EuclidShape.rotTwo, Geometry.Euclidean.EuclidShape.rotTwo, neg_sub_neg, ← mul_sub, norm_mul, norm_exp_ofReal_mul_I, one_mul, norm_sub_rev]
+  congr 1
+  ring
+
+theorem norm_sq_sub_vertexTwo (z : ℂ) : ‖z - σ.vertexTwo‖ ^ 2 =
+    (σ.rotTwo z).re ^ 2 + σ.wallSide 2 z ^ 2 := by
+  rw [σ.norm_sub_eq_rotTwo z σ.vertexTwo]
+  have h0 : σ.rotTwo σ.vertexTwo = 0 := by
+    simp [rotTwo]
+  rw [h0, sub_zero, _root_.DifferentialGeometry.Geometry.sq_norm_complex]
+  rfl
+
+theorem norm_sq_sub_vertexOne (z : ℂ) : ‖z - σ.vertexOne‖ ^ 2 =
+    (Real.sin σ.θ₃ - (σ.rotTwo z).re) ^ 2 + σ.wallSide 2 z ^ 2 := by
+  rw [σ.norm_sub_vertexOne_eq_rotTwo, _root_.DifferentialGeometry.Geometry.sq_norm_complex]
+  simp only [sub_re, ofReal_re, sub_im, ofReal_im, zero_sub, neg_sq]
+  rfl
+
+theorem shape236_θ₁ : Geometry.Euclidean.EuclidShape.shape236.θ₁ = Real.pi / 2 := by
+  simp [Geometry.Euclidean.EuclidShape.θ₁, Geometry.Euclidean.EuclidShape.shape236]
+
+theorem shape236_θ₂ : Geometry.Euclidean.EuclidShape.shape236.θ₂ = Real.pi / 3 := by
+  simp [Geometry.Euclidean.EuclidShape.θ₂, Geometry.Euclidean.EuclidShape.shape236]
+
+theorem shape236_θ₃ : Geometry.Euclidean.EuclidShape.shape236.θ₃ = Real.pi / 6 := by
+  simp [Geometry.Euclidean.EuclidShape.θ₃, Geometry.Euclidean.EuclidShape.shape236]
+
+theorem triangle_vertexOne_vertexTwo (z : ℂ) :
+    Real.sin σ.θ₃ ≤ ‖z - σ.vertexOne‖ + ‖z - σ.vertexTwo‖ := by
+  have h := norm_sub_le_norm_sub_add_norm_sub σ.vertexOne z σ.vertexTwo
+  rw [Geometry.Euclidean.EuclidShape.norm_vertexOne_sub_vertexTwo, ← norm_neg (σ.vertexOne - z), neg_sub] at h
+  exact h
+
+theorem norm_sub_vertexTwo_ge (z : ℂ) :
+    Real.sin σ.θ₃ - ‖z - σ.vertexOne‖ ≤ ‖z - σ.vertexTwo‖ := by
+  linarith [σ.triangle_vertexOne_vertexTwo z]
+
+theorem norm_ge_of_vertexOne (z : ℂ) : Real.sin σ.θ₂ - ‖z - σ.vertexOne‖ ≤ ‖z‖ := by
+  have h := norm_sub_le_norm_sub_add_norm_sub σ.vertexOne z 0
+  rw [sub_zero, sub_zero, Geometry.Euclidean.EuclidShape.norm_vertexOne, ← norm_neg (σ.vertexOne - z), neg_sub] at h
+  linarith
+
+theorem norm_ge_of_vertexTwo (z : ℂ) : Real.sin σ.θ₁ - ‖z - σ.vertexTwo‖ ≤ ‖z‖ := by
+  have h := norm_sub_le_norm_sub_add_norm_sub σ.vertexTwo z 0
+  rw [sub_zero, sub_zero, Geometry.Euclidean.EuclidShape.norm_vertexTwo, ← norm_neg (σ.vertexTwo - z), neg_sub] at h
+  linarith
+
+theorem wallSide_two_of_wallZero {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSide 0 z = 0) :
+    σ.wallSide 2 z = Real.sin σ.θ₂ * ‖z - σ.vertexTwo‖ := by
+  have h0 := σ.wallSide_zero_eq_proj z
+  rw [hw] at h0
+  have hn := σ.norm_sq_sub_vertexTwo z
+  have hX := σ.proj_two_nonneg hz
+  have hW := hz 2
+  have hs := σ.sin_θ₂_pos
+  have hcs := Real.sin_sq_add_cos_sq σ.θ₂
+  have key : σ.wallSide 2 z ^ 2 = (Real.sin σ.θ₂ * ‖z - σ.vertexTwo‖) ^ 2 := by
+    have e : Real.sin σ.θ₂ * (σ.rotTwo z).re = Real.cos σ.θ₂ * σ.wallSide 2 z := by linarith
+    have e2 : Real.sin σ.θ₂ ^ 2 * (σ.rotTwo z).re ^ 2 =
+        Real.cos σ.θ₂ ^ 2 * σ.wallSide 2 z ^ 2 := by
+      rw [← mul_pow, ← mul_pow, e]
+    rw [mul_pow, hn]
+    linear_combination (-1 : ℝ) * e2 - σ.wallSide 2 z ^ 2 * hcs
+  exact (pow_left_inj₀ hW (by positivity) two_ne_zero).1 key
+
+theorem wallSide_two_of_wallOne {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSide 1 z = 0) :
+    σ.wallSide 2 z = Real.sin σ.θ₁ * ‖z - σ.vertexOne‖ := by
+  have h1 := σ.wallSide_one_eq_proj z
+  rw [hw] at h1
+  have hn := σ.norm_sq_sub_vertexOne z
+  have hW := hz 2
+  have hs := σ.sin_θ₁_pos
+  have hcs := Real.sin_sq_add_cos_sq σ.θ₁
+  have key : σ.wallSide 2 z ^ 2 = (Real.sin σ.θ₁ * ‖z - σ.vertexOne‖) ^ 2 := by
+    have e : Real.sin σ.θ₁ * (Real.sin σ.θ₃ - (σ.rotTwo z).re) =
+        Real.cos σ.θ₁ * σ.wallSide 2 z := by linarith
+    have e2 : Real.sin σ.θ₁ ^ 2 * (Real.sin σ.θ₃ - (σ.rotTwo z).re) ^ 2 =
+        Real.cos σ.θ₁ ^ 2 * σ.wallSide 2 z ^ 2 := by
+      rw [← mul_pow, ← mul_pow, e]
+    rw [mul_pow, hn]
+    linear_combination (-1 : ℝ) * e2 - σ.wallSide 2 z ^ 2 * hcs
+  exact (pow_left_inj₀ hW (by positivity) two_ne_zero).1 key
+
 end EuclidShape
+
+theorem im_ofReal_add_ofReal_mul_exp_nonneg {c S Θ : ℝ} (hS : 0 ≤ S) (hΘ : 0 ≤ Θ ∧ Θ ≤ Real.pi) :
+    0 ≤ ((c : ℂ) + (S : ℂ) * exp ((Θ : ℂ) * I)).im := by
+  rw [add_im, ofReal_im, zero_add, im_ofReal_mul, Complex.exp_ofReal_mul_I_im]
+  exact mul_nonneg hS (Real.sin_nonneg_of_nonneg_of_le_pi hΘ.1 hΘ.2)
 
 end DifferentialGeometry.Geometry.Euclidean

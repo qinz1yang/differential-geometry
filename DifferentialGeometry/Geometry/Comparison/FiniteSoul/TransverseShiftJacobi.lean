@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftGauss
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftRegularity
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidInjective
+public import DifferentialGeometry.Analysis.Calculus.Derivative
 public import DifferentialGeometry.Geometry.Curvature.Surface.PeriodicGaussBonnet
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
@@ -435,10 +435,10 @@ private theorem transverseShift_jacobi_of_basis (hr : 3 ≤ r) (hdim : Module.fi
     exact deriv_comp_const_add (f := fun h => Real.sqrt (transverseSpeedSq g p ξ (t₀, h)))
       (a := h₀) (x := s)
   rw [hdφ] at hφ''
-  have hj₁ := (Topology.ThreeManifold.Seifert.hasDerivAt_of_shift'
+  have hj₁ := (HasDerivAt.of_comp_add
     (g := fun h => Real.sqrt (transverseSpeedSq g p ξ (t₀, h))) hφd.self_of_nhds)
   refine ⟨hj₁.differentiableAt.hasDerivAt, ?_⟩
-  have hj₂ := Topology.ThreeManifold.Seifert.hasDerivAt_of_shift'
+  have hj₂ := HasDerivAt.of_comp_add
     (g := deriv (fun h => Real.sqrt (transverseSpeedSq g p ξ (t₀, h)))) hφ''
   rw [coefficientSectional_shiftCoeff g bE hr hdom p hJ hV hunit hperp ht₀ hG₀, ← hGline] at hj₂
   exact hj₂

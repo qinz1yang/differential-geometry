@@ -9,6 +9,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGerms
 public import DifferentialGeometry.Analysis.Complex.NormSq
 public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
+public import DifferentialGeometry.Analysis.Calculus.Derivative
 
 @[expose] public section
 
@@ -88,7 +89,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.det_polar_bri
     Eventually.of_forall fun t => norm_circ_sub _ _ _
   have key := Analysis.det_fderiv_polar (c := (c : ℂ)) (S := fun d : ℝ => 3 / 2 + Geometry.Euclidean.EuclidShape.profileSlope * (d - r₀))
     (ρ := fun u => ‖u - v‖) (Θ := Θ) (N := z - v) hSd hρ hΘ (hasDerivAt_circ v z)
-    (circ_zero _ _) hργ hΘγ (HasDerivAt.norm_ray z v) (_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.hasDerivAt_comp_ray hΘ)
+    (circ_zero _ _) hργ hΘγ (HasDerivAt.norm_ray z v) (HasDerivAt.comp_ray hΘ)
   rw [Complex.cross_mul_I] at key
   have hκ : (0 : ℝ) < Geometry.Euclidean.EuclidShape.profileSlope := by unfold Geometry.Euclidean.EuclidShape.profileSlope; norm_num
   exact Real.pos_of_mul_eq_pos (by positivity) key (by positivity)
@@ -240,26 +241,6 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.params :
   unfold Geometry.Euclidean.EuclidShape.germRadius Geometry.Euclidean.EuclidShape.blendStart Geometry.Euclidean.EuclidShape.blendEnd Geometry.Euclidean.EuclidShape.outerGermRadius Geometry.Euclidean.EuclidShape.outerBlendStart Geometry.Euclidean.EuclidShape.outerBlendEnd Geometry.Euclidean.EuclidShape.lensWidth
     Geometry.Euclidean.EuclidShape.switchTop Geometry.Euclidean.EuclidShape.cornerShrink
   refine ⟨hρ, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> linarith
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.triangle_vertexOne_vertexTwo (z : ℂ) :
-    Real.sin σ.θ₃ ≤ ‖z - σ.vertexOne‖ + ‖z - σ.vertexTwo‖ := by
-  have h := norm_sub_le_norm_sub_add_norm_sub σ.vertexOne z σ.vertexTwo
-  rw [Geometry.Euclidean.EuclidShape.norm_vertexOne_sub_vertexTwo, ← norm_neg (σ.vertexOne - z), neg_sub] at h
-  exact h
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.norm_sub_vertexTwo_ge (z : ℂ) :
-    Real.sin σ.θ₃ - ‖z - σ.vertexOne‖ ≤ ‖z - σ.vertexTwo‖ := by
-  linarith [σ.triangle_vertexOne_vertexTwo z]
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.norm_ge_of_vertexOne (z : ℂ) : Real.sin σ.θ₂ - ‖z - σ.vertexOne‖ ≤ ‖z‖ := by
-  have h := norm_sub_le_norm_sub_add_norm_sub σ.vertexOne z 0
-  rw [sub_zero, sub_zero, Geometry.Euclidean.EuclidShape.norm_vertexOne, ← norm_neg (σ.vertexOne - z), neg_sub] at h
-  linarith
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.norm_ge_of_vertexTwo (z : ℂ) : Real.sin σ.θ₁ - ‖z - σ.vertexTwo‖ ≤ ‖z‖ := by
-  have h := norm_sub_le_norm_sub_add_norm_sub σ.vertexTwo z 0
-  rw [sub_zero, sub_zero, Geometry.Euclidean.EuclidShape.norm_vertexTwo, ← norm_neg (σ.vertexTwo - z), neg_sub] at h
-  linarith
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.norm_ge_of_lens {z : ℂ} (h : |σ.wallSide 2 z| < σ.lensWidth) :
     σ.outerGermRadius < ‖z‖ := by

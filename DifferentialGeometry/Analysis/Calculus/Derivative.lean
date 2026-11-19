@@ -1,6 +1,8 @@
 module
 
 public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import Mathlib.Analysis.Calculus.Deriv.Linear
+public import Mathlib.Analysis.Calculus.Deriv.Shift
 public import Mathlib.Analysis.Calculus.FDeriv.Equiv
 public import Mathlib.Analysis.Calculus.Deriv.Prod
 public import Mathlib.Analysis.Calculus.ContDiff.Basic
@@ -38,6 +40,25 @@ theorem of_components {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   simpa [e, Function.comp_def] using h'
 
 end HasDerivWithinAt
+
+namespace HasDerivAt
+
+theorem comp_ray {Θ : ℂ → ℝ} {z N : ℂ} (hΘ : DifferentiableAt ℝ Θ z) :
+    HasDerivAt (fun t : ℝ => Θ (z + t * N)) (fderiv ℝ Θ z N) 0 := by
+  have hl : HasDerivAt (fun t : ℝ => z + (t : ℂ) * N) N 0 := by
+    simpa using ((Complex.ofRealCLM.hasDerivAt (x := (0 : ℝ))).mul_const N).const_add z
+  have hF' : HasFDerivAt Θ (fderiv ℝ Θ z) (z + ((0 : ℝ) : ℂ) * N) := by
+    rw [Complex.ofReal_zero, zero_mul, add_zero]
+    exact hΘ.hasFDerivAt
+  exact hF'.comp_hasDerivAt 0 hl
+
+theorem of_comp_add {g : ℝ → ℝ} {x D : ℝ} (h : HasDerivAt (fun t => g (x + t)) D 0) :
+    HasDerivAt g D x := by
+  have h' : HasDerivAt (fun t => g (x + t)) D (x - x) := by rwa [sub_self]
+  have := h'.comp_sub_const x x
+  simpa using this
+
+end HasDerivAt
 
 namespace DifferentialGeometry.Analysis.Calculus
 
