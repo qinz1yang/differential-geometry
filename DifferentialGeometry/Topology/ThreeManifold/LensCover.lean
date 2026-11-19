@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.CliffordCoordinates
 public import DifferentialGeometry.Topology.ThreeManifold.LensSpace
 public import DifferentialGeometry.Analysis.SpecialFunctions.CircleCovering
+public import DifferentialGeometry.Analysis.Complex.Circle
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Coordinates
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
@@ -84,6 +85,17 @@ theorem sphereSwap_circlePairAct (u v : Circle) (x : LensSphere) :
 
 def lensTwist (p : ℕ) [NeZero p] (e : ℤ) (j : ZMod p) (x : LensSphere) : LensSphere :=
   circlePairAct (ZMod.toCircle ((e : ZMod p) * j)) (ZMod.toCircle j) x
+
+theorem unitOf_sphereSecond_lensTwist {p : ℕ} [NeZero p] {e : ℤ} {x : LensSphere}
+    (hx : sphereSecond x ≠ 0) (j : ZMod p) :
+    unitOf (sphereSecond (lensTwist p e j x)) = ZMod.toCircle j * unitOf (sphereSecond x) := by
+  rw [lensTwist, sphereSecond_circlePairAct, unitOf_circle_mul _ hx]
+
+theorem unitOf_sphereFirst_lensTwist {p : ℕ} [NeZero p] {e : ℤ} {x : LensSphere}
+    (hx : sphereFirst x ≠ 0) (j : ZMod p) :
+    unitOf (sphereFirst (lensTwist p e j x)) = ZMod.toCircle j ^ e * unitOf (sphereFirst x) := by
+  rw [lensTwist, sphereFirst_circlePairAct, unitOf_circle_mul _ hx,
+    Analysis.ZMod.toCircle_intCast_mul_eq_zpow]
 
 structure TwistedCover (p : ℕ) [NeZero p] (e : ℤ) (W : Type) [TopologicalSpace W]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) W] where

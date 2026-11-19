@@ -50,17 +50,6 @@ theorem contMDiff_discRotate :
     (unitDiscAtlas.contMDiff_iff_subtype_val _).mpr hval
   exact (uliftDiffeomorph (𝓡∂ 2) unitDiscSet).contMDiff.comp h
 
-theorem unitOf_sphereSecond_lensTwist {p : ℕ} [NeZero p] {e : ℤ} {x : LensSphere}
-    (hx : sphereSecond x ≠ 0) (j : ZMod p) :
-    unitOf (sphereSecond (lensTwist p e j x)) = ZMod.toCircle j * unitOf (sphereSecond x) := by
-  rw [lensTwist, sphereSecond_circlePairAct, unitOf_circle_mul _ hx]
-
-theorem unitOf_sphereFirst_lensTwist {p : ℕ} [NeZero p] {e : ℤ} {x : LensSphere}
-    (hx : sphereFirst x ≠ 0) (j : ZMod p) :
-    unitOf (sphereFirst (lensTwist p e j x)) = ZMod.toCircle j ^ e * unitOf (sphereFirst x) := by
-  rw [lensTwist, sphereFirst_circlePairAct, unitOf_circle_mul _ hx,
-    Analysis.ZMod.toCircle_intCast_mul_eq_zpow]
-
 def twistDiscValue (e : ℤ) (x : LensSphere) : ℂ :=
   ((unitOf (sphereSecond x) ^ (-e) : Circle) : ℂ) * ((√2 : ℝ) • sphereFirst x)
 
@@ -87,16 +76,6 @@ theorem norm_twistDiscValue_sq (e : ℤ) (x : LensSphere) :
   rw [twistDiscValue, norm_circle_mul, norm_smul, mul_pow, Real.norm_eq_abs, sq_abs,
     Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2), norm_sphereFirst_sq_eq]
   ring
-
-theorem contMDiffAt_unitOf_sphereSecond {x : LensSphere} (hx : sphereSecond x ≠ 0) :
-    ContMDiffAt (𝓡 3) (𝓡 1) ∞ (fun y : LensSphere => unitOf (sphereSecond y)) x :=
-  (contMDiffOn_unitOf.contMDiffAt (isOpen_ne.mem_nhds hx)).comp x
-    contMDiff_sphereSecond.contMDiffAt
-
-theorem contMDiffAt_unitOf_sphereFirst {x : LensSphere} (hx : sphereFirst x ≠ 0) :
-    ContMDiffAt (𝓡 3) (𝓡 1) ∞ (fun y : LensSphere => unitOf (sphereFirst y)) x :=
-  (contMDiffOn_unitOf.contMDiffAt (isOpen_ne.mem_nhds hx)).comp x
-    contMDiff_sphereFirst.contMDiffAt
 
 theorem contMDiffAt_twistDiscValue (e : ℤ) {x : LensSphere} (hx : sphereSecond x ≠ 0) :
     ContMDiffAt (𝓡 3) 𝓘(ℝ, ℂ) ∞ (twistDiscValue e) x :=

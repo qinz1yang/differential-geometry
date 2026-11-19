@@ -2,7 +2,8 @@ module
 
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.ConjugatingFlow.Properties
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.DeTurck.InitialData
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.MetricExistence
+public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.ShortTimeExistence
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.DeTurckConjugatingFlow
 public import DifferentialGeometry.Analysis.Calculus.Derivative.LeftEndpoint
 

@@ -207,6 +207,16 @@ theorem contMDiffOn_unitOf : ContMDiffOn 𝓘(ℝ, ℂ) (𝓡 1) ∞ unitOf {z |
     · exact coe_unitOf hz
   exact contMDiffOn_sphere_of_val (E := ℂ) (k := 1) hopen hval
 
+theorem contMDiffAt_unitOf_sphereSecond {x : SphereCarrier.{u}} (hx : sphereSecond x ≠ 0) :
+    ContMDiffAt (𝓡 3) (𝓡 1) ∞ (fun y : SphereCarrier.{u} => unitOf (sphereSecond y)) x :=
+  (contMDiffOn_unitOf.contMDiffAt (isOpen_ne.mem_nhds hx)).comp x
+    contMDiff_sphereSecond.contMDiffAt
+
+theorem contMDiffAt_unitOf_sphereFirst {x : SphereCarrier.{u}} (hx : sphereFirst x ≠ 0) :
+    ContMDiffAt (𝓡 3) (𝓡 1) ∞ (fun y : SphereCarrier.{u} => unitOf (sphereFirst y)) x :=
+  (contMDiffOn_unitOf.contMDiffAt (isOpen_ne.mem_nhds hx)).comp x
+    contMDiff_sphereFirst.contMDiffAt
+
 def cliffordHeight (p : SphereCarrier.{u}) : ℝ := ‖sphereFirst p‖ ^ 2 - ‖sphereSecond p‖ ^ 2
 
 theorem contMDiff_cliffordHeight : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ cliffordHeight.{u} :=

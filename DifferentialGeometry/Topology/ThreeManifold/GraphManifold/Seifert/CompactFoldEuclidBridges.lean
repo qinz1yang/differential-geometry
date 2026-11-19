@@ -119,71 +119,6 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.cofOneTwo_pos
   unfold Geometry.Euclidean.EuclidShape.cofOneTwo
   positivity
 
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.canon_ge (j : Fin 3) (z : ℂ) : -1 < σ.canon j z := by
-  fin_cases j
-  · change -1 < ‖z - σ.vertexOne‖ - σ.radOne
-    linarith [norm_nonneg (z - σ.vertexOne), σ.radOne_lt_one]
-  · change -1 < ‖z - σ.vertexTwo‖ - σ.radTwo
-    linarith [norm_nonneg (z - σ.vertexTwo), σ.radTwo_lt_one]
-  · change -1 < ‖z‖ - σ.radThree
-    linarith [norm_nonneg z, σ.radThree_lt_one]
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.canon_lt_of_mem (j : Fin 3) {z : ℂ} (hz : z ∈ σ.triangle) : σ.canon j z < 1 := by
-  fin_cases j
-  · change ‖z - σ.vertexOne‖ - σ.radOne < 1
-    linarith [σ.norm_sub_vertexOne_le hz, σ.radOne_pos]
-  · change ‖z - σ.vertexTwo‖ - σ.radTwo < 1
-    linarith [σ.norm_sub_vertexTwo_le hz, σ.radTwo_pos]
-  · change ‖z‖ - σ.radThree < 1
-    linarith [σ.norm_le_one_of_mem hz, σ.radThree_pos]
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.canon_le_of_norm (j : Fin 3) {z : ℂ} (hz : ‖z‖ < 2) : σ.canon j z < 3 := by
-  have h1 : ‖σ.vertexOne‖ ≤ 1 := by rw [Geometry.Euclidean.EuclidShape.norm_vertexOne]; exact _root_.Real.sin_le_one _
-  have h2 : ‖σ.vertexTwo‖ ≤ 1 := by rw [Geometry.Euclidean.EuclidShape.norm_vertexTwo]; exact _root_.Real.sin_le_one _
-  fin_cases j
-  · change ‖z - σ.vertexOne‖ - σ.radOne < 3
-    linarith [norm_sub_le z σ.vertexOne, σ.radOne_pos]
-  · change ‖z - σ.vertexTwo‖ - σ.radTwo < 3
-    linarith [norm_sub_le z σ.vertexTwo, σ.radTwo_pos]
-  · change ‖z‖ - σ.radThree < 3
-    linarith [σ.radThree_pos]
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.canon_two_sub_canon_zero_le (z : ℂ) : σ.canon 2 z - σ.canon 0 z ≤ 2 := by
-  change ‖z‖ - σ.radThree - (‖z - σ.vertexOne‖ - σ.radOne) ≤ 2
-  have h := norm_le_norm_add_norm_sub' z σ.vertexOne
-  have h1 : ‖σ.vertexOne‖ ≤ 1 := by rw [Geometry.Euclidean.EuclidShape.norm_vertexOne]; exact _root_.Real.sin_le_one _
-  have := σ.radOne_lt_one
-  have := σ.radThree_pos
-  have h3 : ‖z‖ ≤ ‖σ.vertexOne‖ + ‖z - σ.vertexOne‖ := by
-    have := norm_add_le σ.vertexOne (z - σ.vertexOne)
-    rwa [add_sub_cancel] at this
-  linarith
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.canon_two_sub_canon_one_le (z : ℂ) : σ.canon 2 z - σ.canon 1 z ≤ 2 := by
-  change ‖z‖ - σ.radThree - (‖z - σ.vertexTwo‖ - σ.radTwo) ≤ 2
-  have h1 : ‖σ.vertexTwo‖ ≤ 1 := by rw [Geometry.Euclidean.EuclidShape.norm_vertexTwo]; exact _root_.Real.sin_le_one _
-  have := σ.radTwo_lt_one
-  have := σ.radThree_pos
-  have h3 : ‖z‖ ≤ ‖σ.vertexTwo‖ + ‖z - σ.vertexTwo‖ := by
-    have := norm_add_le σ.vertexTwo (z - σ.vertexTwo)
-    rwa [add_sub_cancel] at this
-  linarith
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.abs_canon_zero_sub_canon_one_le (z : ℂ) : |σ.canon 0 z - σ.canon 1 z| ≤ 2 := by
-  change |‖z - σ.vertexOne‖ - σ.radOne - (‖z - σ.vertexTwo‖ - σ.radTwo)| ≤ 2
-  have h := abs_norm_sub_norm_le (z - σ.vertexOne) (z - σ.vertexTwo)
-  have e : z - σ.vertexOne - (z - σ.vertexTwo) = σ.vertexTwo - σ.vertexOne := by ring
-  have hn : ‖σ.vertexTwo - σ.vertexOne‖ = Real.sin σ.θ₃ := by
-    rw [← norm_neg, neg_sub, Geometry.Euclidean.EuclidShape.norm_vertexOne_sub_vertexTwo]
-  rw [e, hn] at h
-  have := _root_.Real.sin_le_one σ.θ₃
-  have := σ.radOne_lt_one
-  have := σ.radTwo_lt_one
-  have := σ.radOne_pos
-  have := σ.radTwo_pos
-  rw [abs_le] at h ⊢
-  constructor <;> linarith [h.1, h.2]
-
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.cofBridgeOne_pos {z : ℂ} (hz : z ∈ σ.domOne) : 0 < σ.cofBridgeOne z := by
   have hc := σ.cofOneThree_pos hz
   have h0 := σ.canon_le_of_norm 0 hz.2.2
@@ -394,23 +329,6 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.im_bridgeZero
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.im_bridgeTwo_eq_zero {z : ℂ} (hw : σ.wallSide 2 z = 0) : (σ.bridgeTwo z).im = 0 := by
   rw [Geometry.Euclidean.EuclidShape.bridgeTwo, hw, Geometry.Euclidean.twoCircle_im_eq_zero]
 
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.canon_zero_refl (i : Fin 3) (z : ℂ) (h : σ.wallSide i σ.vertexOne = 0) :
-    σ.canon 0 (σ.refl i z) = σ.canon 0 z := by
-  change ‖σ.refl i z - σ.vertexOne‖ - σ.radOne = ‖z - σ.vertexOne‖ - σ.radOne
-  rw [σ.norm_refl_sub i z _ h]
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.canon_one_refl (i : Fin 3) (z : ℂ) (h : σ.wallSide i σ.vertexTwo = 0) :
-    σ.canon 1 (σ.refl i z) = σ.canon 1 z := by
-  change ‖σ.refl i z - σ.vertexTwo‖ - σ.radTwo = ‖z - σ.vertexTwo‖ - σ.radTwo
-  rw [σ.norm_refl_sub i z _ h]
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.canon_two_refl (i : Fin 3) (z : ℂ) (h : σ.wallSide i 0 = 0) :
-    σ.canon 2 (σ.refl i z) = σ.canon 2 z := by
-  change ‖σ.refl i z‖ - σ.radThree = ‖z‖ - σ.radThree
-  have h' := σ.norm_refl_sub i z _ h
-  rw [sub_zero, sub_zero] at h'
-  rw [h']
-
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.bridgeOne_refl_one (z : ℂ) : σ.bridgeOne (σ.refl 1 z) = conj (σ.bridgeOne z) := by
   have h0 : σ.canon 0 (σ.refl 1 z) = σ.canon 0 z := σ.canon_zero_refl 1 z σ.wallSide_one_vertexOne
   have h2 : σ.canon 2 (σ.refl 1 z) = σ.canon 2 z := σ.canon_two_refl 1 z σ.wallSide_one_zero
@@ -474,10 +392,6 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiffAt_ca
     ContDiffAt ℝ ∞ (σ.canon 1) z := by
   change ContDiffAt ℝ ∞ (fun u => ‖u - σ.vertexTwo‖ - σ.radTwo) z
   exact ((contDiffAt_id.sub contDiffAt_const).norm ℝ (sub_ne_zero.2 h)).sub contDiffAt_const
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiffAt_canon_two {z : ℂ} (h : z ≠ 0) : ContDiffAt ℝ ∞ (σ.canon 2) z := by
-  change ContDiffAt ℝ ∞ (fun u => ‖u‖ - σ.radThree) z
-  exact (contDiffAt_norm ℝ h).sub contDiffAt_const
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiffAt_cofOneThree {z : ℂ} (hz : z ∈ σ.domOne) :
     ContDiffAt ℝ ∞ σ.cofOneThree z := by

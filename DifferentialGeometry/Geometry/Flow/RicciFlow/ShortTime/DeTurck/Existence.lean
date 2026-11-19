@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.DeTurck.InitialData
+public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.ShortTimeExistence
 
 @[expose] public section
 
