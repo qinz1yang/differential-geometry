@@ -795,7 +795,7 @@ theorem hasParallelShiftBound_of_sec_nonneg (g : SmoothRiemannianMetric I M)
   hasParallelShiftBound_of_focalJacobiBound (I := I) g hEnorm
     (hasFocalJacobiBound_of_sec_nonneg (I := I) g hEnorm hsec)
 
-theorem hasOrthogonalBoundaryShift_relBoundary_of_sec_nonneg
+private theorem hasOrthogonalBoundaryShift_relBoundary_of_sec_nonneg
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     (hsec : ∀ z : M, metricRm04At (I := I) (M := M) g z ∈
       tensor04SectionalNonnegativeCone (I := I) (M := M))
