@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Fibration.StageCloudBudget
-public import DifferentialGeometry.Geometry.Fibration.CloudPlaneApproximation
+public import DifferentialGeometry.Geometry.Collapse.Centres
 
 @[expose] public section
 

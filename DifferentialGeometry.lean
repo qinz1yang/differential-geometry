@@ -6720,6 +6720,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSelectedSmoothC
 public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelChartFamily
 public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelFaceStandard
 public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelForget
+public import DifferentialGeometry.Geometry.Collapse.Centres
 public import DifferentialGeometry.Geometry.Collapse.CircleChartExistence
 public import DifferentialGeometry.Geometry.Collapse.CircleCutFacts
 public import DifferentialGeometry.Geometry.Collapse.CircleCutTrivialization
@@ -11221,7 +11222,6 @@ public import DifferentialGeometry.Geometry.Exponential.Variation.Radial
 public import DifferentialGeometry.Geometry.Exponential.Variation.Smoothness
 public import DifferentialGeometry.Geometry.Exponential.VolumeDensity
 public import DifferentialGeometry.Geometry.Fibration.ActiveSupportBound
-public import DifferentialGeometry.Geometry.Fibration.ActiveSupportPointwiseBound
 public import DifferentialGeometry.Geometry.Fibration.AdjustedMapApproximation
 public import DifferentialGeometry.Geometry.Fibration.AdjustedScaleBlend
 public import DifferentialGeometry.Geometry.Fibration.AdjustedScaleBlendApplications
@@ -11269,7 +11269,6 @@ public import DifferentialGeometry.Geometry.Fibration.CloudBudget
 public import DifferentialGeometry.Geometry.Fibration.CloudCores
 public import DifferentialGeometry.Geometry.Fibration.CloudLargeCover
 public import DifferentialGeometry.Geometry.Fibration.CloudLargeCoverApplications
-public import DifferentialGeometry.Geometry.Fibration.CloudPlaneApproximation
 public import DifferentialGeometry.Geometry.Fibration.CloudPlaneCoherence
 public import DifferentialGeometry.Geometry.Fibration.CloudPlaneCoherenceApplications
 public import DifferentialGeometry.Geometry.Fibration.CloudProjectionScales
