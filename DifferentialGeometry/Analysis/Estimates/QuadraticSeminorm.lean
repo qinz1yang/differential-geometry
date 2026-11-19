@@ -12,7 +12,7 @@ set_option autoImplicit false
 namespace DifferentialGeometry.Analysis
 
 theorem quadratic_seminorm_five_term_weighted_le {V : Type*} [AddCommMonoid V] [Module ℝ V]
-    (q : V → ℝ) (_hq : ∀ x, 0 ≤ q x) (hadd : ∀ x y, q (x + y) ≤ 2 * (q x + q y))
+    (q : V → ℝ) (hadd : ∀ x y, q (x + y) ≤ 2 * (q x + q y))
     (hsmul : ∀ (c : ℝ) (x : V), q (c • x) = c ^ 2 * q x)
     {Y1 Y2 Y3 Y4 Y5 : V} {Z1 Z2 Z3 Z4 Z5 : ℝ}
     (hZ1 : 0 ≤ Z1) (hZ2 : 0 ≤ Z2) (hZ3 : 0 ≤ Z3) (hZ4 : 0 ≤ Z4) (hZ5 : 0 ≤ Z5)

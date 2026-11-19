@@ -37,7 +37,7 @@ noncomputable def hausdorffCoverCost
     (fun C (_ : ediam C < δ) => (ediam C / 2) ^ m) C
 
 noncomputable def hausdorffClosedCoverCost
-    (m : ℝ) (_hm : 0 ≤ m) (δ : ℝ≥0∞) (C : Set X) : ℝ≥0∞ :=
+    (m : ℝ) (δ : ℝ≥0∞) (C : Set X) : ℝ≥0∞ :=
   MeasureTheory.extend
     (fun C (_ : ediam C < δ ∧ IsClosed C) => (ediam C / 2) ^ m) C
 
@@ -49,7 +49,7 @@ noncomputable def hausdorffContentOuter
 noncomputable def hausdorffClosedContentOuter
     (m : ℝ) (hm : 0 ≤ m) (δ : ℝ≥0∞) : OuterMeasure X :=
   realUnitBallVolume m hm •
-    OuterMeasure.boundedBy (hausdorffClosedCoverCost (X := X) m hm δ)
+    OuterMeasure.boundedBy (hausdorffClosedCoverCost (X := X) m δ)
 
 noncomputable def hausdorffContent
     (m : ℝ) (hm : 0 ≤ m) (δ : ℝ≥0∞) (A : Set X) : ℝ≥0∞ :=
@@ -72,28 +72,28 @@ theorem hausdorffClosedContentOuter_eq
       hausdorffContentOuter (X := X) m hm δ := by
   have hcost (C : Set X) :
       hausdorffCoverCost m hm δ C ≤
-        hausdorffClosedCoverCost m hm δ C := by
+        hausdorffClosedCoverCost m δ C := by
     by_cases hd : ediam C < δ <;>
       by_cases hc : IsClosed C <;>
         simp [hausdorffCoverCost, hausdorffClosedCoverCost,
           MeasureTheory.extend, hd, hc]
   have hunrestricted_le_closed :
       OuterMeasure.boundedBy (hausdorffCoverCost (X := X) m hm δ) ≤
-        OuterMeasure.boundedBy (hausdorffClosedCoverCost (X := X) m hm δ) :=
+        OuterMeasure.boundedBy (hausdorffClosedCoverCost (X := X) m δ) :=
     OuterMeasure.le_boundedBy.2 fun C =>
       (OuterMeasure.boundedBy_le C).trans (hcost C)
   have hclosed_le_unrestricted :
-      OuterMeasure.boundedBy (hausdorffClosedCoverCost (X := X) m hm δ) ≤
+      OuterMeasure.boundedBy (hausdorffClosedCoverCost (X := X) m δ) ≤
         OuterMeasure.boundedBy (hausdorffCoverCost (X := X) m hm δ) := by
     apply OuterMeasure.le_boundedBy.2
     intro C
     by_cases hd : ediam C < δ
     · calc
-        OuterMeasure.boundedBy (hausdorffClosedCoverCost (X := X) m hm δ) C ≤
+        OuterMeasure.boundedBy (hausdorffClosedCoverCost (X := X) m δ) C ≤
             OuterMeasure.boundedBy
-              (hausdorffClosedCoverCost (X := X) m hm δ) (closure C) :=
+              (hausdorffClosedCoverCost (X := X) m δ) (closure C) :=
           measure_mono subset_closure
-        _ ≤ hausdorffClosedCoverCost m hm δ (closure C) :=
+        _ ≤ hausdorffClosedCoverCost m δ (closure C) :=
           OuterMeasure.boundedBy_le _
         _ = hausdorffCoverCost m hm δ C := by
           simp [hausdorffCoverCost, hausdorffClosedCoverCost,

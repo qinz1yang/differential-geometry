@@ -296,7 +296,6 @@ noncomputable def derived_weak_partial
     (g : SmoothRiemannianMetric I M) (α : M)
     (l : Fin (Module.finrank ℝ E))
     {u_h : H1Compl (I := I) (M := M) g}
-    (_hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2)
     (i : Fin (Module.finrank ℝ E)) : EuclN → ℝ :=
   chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l
 
@@ -307,7 +306,7 @@ lemma derived_weak_partial_isWeakPartial
     (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2)
     (i : Fin (Module.finrank ℝ E)) :
     DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) i
-      (derived_weak_partial (I := I) (M := M) g α l hu_h i)
+      (derived_weak_partial (I := I) (M := M) (u_h := u_h) g α l i)
       (derived_u_chart (I := I) (M := M) g α l hu_h)
       (chartTargetEuclid (I := I) (M := M) α) := by
   classical
@@ -378,7 +377,7 @@ lemma derived_weak_partial_locally_memLp
     (i : Fin (Module.finrank ℝ E))
     {K : Set EuclN} (hK_compact : IsCompact K)
     (hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α) :
-    MemLp (derived_weak_partial (I := I) (M := M) g α l hu_h i) 2
+    MemLp (derived_weak_partial (I := I) (M := M) (u_h := u_h) g α l i) 2
       ((volume : Measure EuclN).restrict K) := by
   unfold derived_weak_partial
   exact chosenSecondPartialChartPushedU_locally_memLp
@@ -396,7 +395,7 @@ noncomputable def derivedChartBilinearH1ComplData
           (∑ i : Fin (Module.finrank ℝ E),
             ∑ j : Fin (Module.finrank ℝ E),
               weightedInvGramOnEuclid (I := I) g α i j y *
-                derived_weak_partial (I := I) (M := M) g α l hu_h i y *
+                derived_weak_partial (I := I) (M := M) (u_h := u_h) g α l i y *
                 (fderiv ℝ ψ y) (EuclideanSpace.single j 1))
           ∂(volume : Measure EuclN)) +
         (∫ y in chartTargetEuclid (I := I) (M := M) α,
@@ -410,7 +409,7 @@ noncomputable def derivedChartBilinearH1ComplData
     ChartBilinearH1ComplData (I := I) (M := M) g α where
   uChart := derived_u_chart (I := I) (M := M) g α l hu_h
   fChart := derived_f_chart (I := I) (M := M) g α l hu_h
-  weakPartial := derived_weak_partial (I := I) (M := M) g α l hu_h
+  weakPartial := derived_weak_partial (I := I) (M := M) (u_h := u_h) g α l
   u_chart_memLp_weighted :=
     derived_u_chart_memLp_weighted (I := I) (M := M) g α l hu_h
   f_chart_memLp_weighted :=

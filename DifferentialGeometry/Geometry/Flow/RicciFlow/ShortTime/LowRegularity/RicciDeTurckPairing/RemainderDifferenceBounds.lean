@@ -47,8 +47,6 @@ private theorem covariantJetNormSq_weighted_five_term_sum_le
       (4 * (2 * Z1 + Z2 + Z3 + Z4 + Z5)) ^ 2 := by
   exact DifferentialGeometry.Analysis.quadratic_seminorm_five_term_weighted_le
     (fun S => covariantJetNormSq (I := I) (M := M) g 2 S)
-    (fun S => DifferentialGeometry.Analysis.Sobolev.covariantJetNormSq_nonneg
-      (I := I) (M := M) g (m := 2) S)
     (fun S V => covariantJetNormSq_add_le (I := I) (M := M) g 2 S V)
     (fun c S => covariantJetNormSq_smul (I := I) (M := M) g 2 c S)
     hZ1 hZ2 hZ3 hZ4 hZ5 hY1 hY2 hY3 hY4 hY5
