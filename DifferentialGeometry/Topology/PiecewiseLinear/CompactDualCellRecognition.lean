@@ -31,16 +31,19 @@ theorem isPLCellOn_compactDualCutCell
   | splitDisk e => exact isPLCellOn_compactDualSplitDisk M K hKM hM e
   | faceDisk s => exact isPLCellOn_compactDualFaceDisk M K hKM s
   | patch x =>
-    exact isPLCellOn_compactDualCutCell_of_isPLBall M K hKM (.patch x)
+    exact isPLCellOn_of_isPLBall_restrict_space (secondDerived M)
       (isPLBall_compactDualCutCell_patch M K hKM x)
+      (restrict_compactDualCutCell_space M K hKM (.patch x))
   | faceArc a => exact isPLCellOn_compactDualFaceArc M K hKM a
   | edgeArc i => exact isPLCellOn_compactDualEdgeArc M K hKM i
   | markedPoint p => exact isPLCellOn_compactDualMarkedPoint M K hKM p
   | outerFace o =>
-    exact isPLCellOn_compactDualCutCell_of_isPLBall M K hKM (.outerFace o)
+    exact isPLCellOn_of_isPLBall_restrict_space (secondDerived M)
       (isPLBall_compactDualCutCell_outerFace M K hM hK hKM hint o)
+      (restrict_compactDualCutCell_space M K hKM (.outerFace o))
   | outerArc q =>
-    exact isPLCellOn_compactDualCutCell_of_isPLBall M K hKM (.outerArc q)
+    exact isPLCellOn_of_isPLBall_restrict_space (secondDerived M)
       (isPLBall_compactDualCutCell_outerArc M K hM hK hKM hint q)
+      (restrict_compactDualCutCell_space M K hKM (.outerArc q))
 
 end DifferentialGeometry.Topology.PiecewiseLinear

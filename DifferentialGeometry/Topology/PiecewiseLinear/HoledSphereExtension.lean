@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallReplacement
 public import DifferentialGeometry.Topology.PiecewiseLinear.HoledDiskBoundaryExtension
 
@@ -222,9 +223,9 @@ theorem IsPLSphere.exists_isPLHomeomorphOn_holed {ι : Type*} [Finite ι]
     exact (hdis' fun h => hkl (Subtype.ext h)).image hχ'.bijOn.injOn (hχ'i k.1 k.2).1
       (hχ'i l.1 l.2).1
   have hPc : IsPolyhedron (Δ \ ⋃ k, interior (A k)) :=
-    hΔ.isPolyhedron.sdiff_iUnion_interior_of_isPLBall (n := 1) hA
+    hΔ.isPolyhedron.sdiff_iUnion_interior_of_isPLBall_of_finrank (n := 1) (by simp) hA
   have hPc' : IsPolyhedron (Δ' \ ⋃ k, interior (B k)) :=
-    hΔ'.isPolyhedron.sdiff_iUnion_interior_of_isPLBall (n := 1) hB
+    hΔ'.isPolyhedron.sdiff_iUnion_interior_of_isPLBall_of_finrank (n := 1) (by simp) hB
   have hχP : IsPLHomeomorphOn χ (S \ ⋃ i, (D i \ q i '' stdSimplexBoundary 2))
       (Δ \ ⋃ k, interior (A k)) := by
     have hinv := hχ.symm.restrict hPc sdiff_subset

@@ -122,6 +122,7 @@ theorem compactDualCutBoundary_patch_eq_union
       ⋃ (i : CompactEdgeArcIndex K K)
         (_ : i.1.1 = x.1.1 ∧ x.1.2.1 ⊆ i.1.2.1),
           compactDualCutCell M K hKM (.edgeArc i) := by
+  let dNative : DecidableEq E3 := inferInstance
   let : DecidableEq E3 := Classical.decEq E3
   let t := x.1.1
   let w := x.1.2
@@ -146,7 +147,10 @@ theorem compactDualCutBoundary_patch_eq_union
     exact hi.symm.subset.trans inter_subset_left
   obtain ⟨q, hq, hqb⟩ := exists_isPLHomeomorphOn_compactDualPatch_with_boundary M K hKM x
   have hlocal := isPLCellOn_id_of_isPLBall hq
-  have hcanonical := isPLCellOn_compactDualCutCell_of_isPLBall M K hKM (.patch x) ⟨q, hq⟩
+  have hcanonical : IsPLCellOn 2 (compactDualCutCell M K hKM (.patch x))
+      (compactDualCutBoundary M K hKM (.patch x)) :=
+    isPLCellOn_of_isPLBall_restrict_space (@secondDerived E3 _ _ dNative M) ⟨q, hq⟩
+      (restrict_compactDualCutCell_space M K hKM (.patch x))
   rw [hcanonical.boundary_eq hlocal, hqb, inter_union_distrib_left,
     compactDualPatch_inter_tetraBoundary M K hKM x]
   congr 1

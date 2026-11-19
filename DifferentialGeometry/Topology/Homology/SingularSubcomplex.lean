@@ -295,9 +295,6 @@ def inclOfLE {A B : Set X} (h : A ⊆ B) : TopCat.of A ⟶ TopCat.of B :=
 @[reassoc (attr := simp)]
 lemma inclOfLE_incl {A B : Set X} (h : A ⊆ B) : inclOfLE h ≫ incl X B = incl X A := rfl
 
-lemma inclOfLE_inclOfLE {A B D : Set X} (h : A ⊆ B) (h' : B ⊆ D) :
-    inclOfLE h ≫ inclOfLE h' = inclOfLE (h.trans h') := rfl
-
 lemma inclOfLE_refl (A : Set X) : inclOfLE (le_refl A) = 𝟙 _ := rfl
 
 instance {A B : Set X} (h : A ⊆ B) : Mono (inclOfLE h) := mono_of_mono_fac (inclOfLE_incl h)

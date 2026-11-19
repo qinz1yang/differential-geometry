@@ -71,8 +71,6 @@ import all Mathlib.Topology.Order.OrderClosed
 
 @[expose] public section
 
-set_option autoImplicit false
-
 noncomputable section
 open Set Function Metric Filter
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
@@ -352,7 +350,7 @@ theorem exists_capFill (t : Bool) :
         G x = torusPD q) ∧
       ∃ V : Set E3, IsOpen V ∧ sphere (0 : E3) 1 ⊆ V ∧ V ⊆ shellSet ∧
         ∀ x ∈ V, G x = E.shellMap h hlin t x := by
-  obtain ⟨F, hFs, hF⟩ := E.exists_shellPD h hlin t
+  obtain ⟨F, hFs, hF⟩ := E.exists_partialDiffeomorph_shellMap h hlin t
   let D := E.fakeSet h t
   let U := torusPD '' D
   have hDsrc : D ⊆ torusPD.source := fun q hq => show ‖q.1‖ < 4 by linarith [hq.1]

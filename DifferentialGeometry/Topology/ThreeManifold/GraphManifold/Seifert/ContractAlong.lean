@@ -6,8 +6,6 @@ public import DifferentialGeometry.Topology.Quotient.OpenEmbedding
 
 @[expose] public section
 
-set_option autoImplicit false
-
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
@@ -80,12 +78,6 @@ theorem restrictAlong_rel_closed
     IsClosed {p : (T.subCarrier S).Carrier × (T.subCarrier S).Carrier |
       (T.restrictAlongGluing S K hK).rel p.1 p.2} :=
   (T.restrictAlongGluing S K hK).isClosed_setOf_rel
-
-theorem restrictAlong_t2Space
-    (hK : ∀ k ∈ K, T.leftPiece k ∈ S ∧ T.rightPiece k ∈ S) :
-    T2Space (T.restrictAlongPairing S K hK).QuotientSpace :=
-  DifferentialGeometry.Topology.t2Space_quotient_of_isClosed_rel
-    (T.restrictAlong_rel_closed S K hK)
 
 theorem restrictAlongPairing_count
     (hK : ∀ k ∈ K, T.leftPiece k ∈ S ∧ T.rightPiece k ∈ S) :

@@ -57,12 +57,6 @@ theorem IsSpine.carriesFundamentalGroupOnto {S J : Set E3} (hJ : IsSpine S J) :
     CarriesFundamentalGroupOnto J S :=
   ⟨hJ.subset, fun hJS x => (fundamentalGroup_map_inclusion_bijective_of_isSpine hJ hJS x).2⟩
 
-theorem IsSpine.not_subset_of_isPLBall {S J D : Set E3} {d : ℕ}
-    (hJ : IsSpine S J) (hD : IsPLBall d D) (hDS : D ⊆ S) : ¬ J ⊆ D := by
-  intro hJD
-  exact hJ.isTopologicalSolidTorus.not_carriesFundamentalGroupOnto_of_subset_isPLBall
-    hD hDS hJ.nonempty hJD hJ.carriesFundamentalGroupOnto
-
 theorem IsPLCellOn.not_subset_of_isSpine_image_chart
     {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M]
     {d : ℕ} {D B A : Set M} {S : Set E3} (hD : IsPLCellOn d D B)
@@ -71,8 +65,9 @@ theorem IsPLCellOn.not_subset_of_isSpine_image_chart
     ¬ D ⊆ A := by
   intro hDA
   obtain ⟨q, hq, -⟩ := hD.exists_isPLHomeomorphOn_image_chart hc (hDA.trans hAc)
-  exact hspine.not_subset_of_isPLBall ⟨q, hq⟩ ((image_mono hDA).trans hAS)
-    (image_mono hD.boundary_subset)
+  exact hspine.isTopologicalSolidTorus.not_carriesFundamentalGroupOnto_of_subset_isPLBall
+    ⟨q, hq⟩ ((image_mono hDA).trans hAS) hspine.nonempty
+    (image_mono hD.boundary_subset) hspine.carriesFundamentalGroupOnto
 
 theorem outerTorus_of_isSpine
     {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]

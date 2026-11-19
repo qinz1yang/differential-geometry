@@ -95,8 +95,11 @@ theorem compactDualCutBoundary_outerArc_eq_splitBoundary_inter_frontier
       _ = (boundaryComplex 1 D).space :=
         (congrArg Geometry.SimplicialComplex.space
           (boundaryComplex_splittingDisk_one_eq_upperLink B hB heB q.1.2.2.1)).symm
-  have hcell := isPLCellOn_compactDualCutCell_of_isPLBall M K hKM (.outerArc q)
-    (isPLBall_compactDualCutCell_outerArc M K hM hK hKM hint q)
+  have hcell : IsPLCellOn 1 (compactDualCutCell M K hKM (.outerArc q))
+      (compactDualCutBoundary M K hKM (.outerArc q)) :=
+    isPLCellOn_of_isPLBall_restrict_space (@secondDerived E3 _ _ dNative M)
+      (isPLBall_compactDualCutCell_outerArc M K hM hK hKM hint q)
+      (restrict_compactDualCutCell_space M K hKM (.outerArc q))
   obtain ⟨a, b, hab, habd⟩ := hcell.exists_boundary_eq_pair
   obtain ⟨c, d, hcd, hcdB⟩ := isPLSphere_zero_iff.mp
     (isPLSphere_boundaryComplex_space_of_isPLBall D hD)
@@ -158,8 +161,11 @@ theorem compactDualOuterArc_eq_splitBoundary_inter_complement
         rw [compactDualCutBoundary_outerArc_eq_splitBoundary_inter_frontier
           M K hM hK hKM hint q]
         exact ⟨hxD, hxB⟩
-      exact (isPLCellOn_compactDualCutCell_of_isPLBall M K hKM (.outerArc q)
-        (isPLBall_compactDualCutCell_outerArc M K hM hK hKM hint q)).boundary_subset hxo
+      exact (show IsPLCellOn 1 (compactDualCutCell M K hKM (.outerArc q))
+          (compactDualCutBoundary M K hKM (.outerArc q)) from
+        isPLCellOn_of_isPLBall_restrict_space (@secondDerived E3 _ _ dNative M)
+          (isPLBall_compactDualCutCell_outerArc M K hM hK hKM hint q)
+          (restrict_compactDualCutCell_space M K hKM (.outerArc q))).boundary_subset hxo
     · apply subset_closure
       rw [compactDualCutBoundary_splitDisk M K hKM q.1] at hxD
       exact ⟨hxD, hxK⟩

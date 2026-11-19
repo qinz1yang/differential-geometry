@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.HoledDiskBoundaryExtension
 
 @[expose] public section
@@ -43,8 +44,10 @@ theorem IsPLHomeomorphOn.exists_holed_surface_extension_of_planar_charts
   obtain ⟨g, hg, hgf, hgψ⟩ :=
     hf.exists_holed_disk_extension_of_positive_boundary_corrections
       hD hD' hA hB hAD hBD hBdis hmatch hψ hpos
-  have hR : IsPolyhedron R := hD.isPolyhedron.sdiff_iUnion_interior_of_isPLBall hA
-  have hR' : IsPolyhedron R' := hD'.isPolyhedron.sdiff_iUnion_interior_of_isPLBall hB
+  have hR : IsPolyhedron R :=
+    hD.isPolyhedron.sdiff_iUnion_interior_of_isPLBall_of_finrank (n := 1) (by simp) hA
+  have hR' : IsPolyhedron R' :=
+    hD'.isPolyhedron.sdiff_iUnion_interior_of_isPLBall_of_finrank (n := 1) (by simp) hB
   have hRD : R ⊆ D := sdiff_subset
   have hR'D' : R' ⊆ D' := sdiff_subset
   have hsource : IsPolyhedron (Function.invFunOn χ C '' R) :=

@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.HoledSphereExtension
 
 @[expose] public section
@@ -46,7 +47,7 @@ theorem IsPLSphere.isClosed_holed_disk_family
   have hA : ∀ k, IsPLBall 2 (A k) := fun k =>
     IsPLBall.of_isPLHomeomorphOn ⟨q k.1, hq k.1⟩ (hχi k.1 k.2).2.2.1
   have hRpoly : IsPolyhedron (Δ \ ⋃ k, interior (A k)) :=
-    hΔ.isPolyhedron.sdiff_iUnion_interior_of_isPLBall hA
+    hΔ.isPolyhedron.sdiff_iUnion_interior_of_isPLBall_of_finrank (n := 1) (by simp) hA
   have hRcompact : IsCompact (Δ \ ⋃ k, interior (A k)) := hRpoly.isCompact
   have hRsubset : Δ \ ⋃ k, interior (A k) ⊆ Δ := sdiff_subset
   have hRimage : Function.invFunOn χ (S \ (D i₀ \ q i₀ '' stdSimplexBoundary 2)) ''

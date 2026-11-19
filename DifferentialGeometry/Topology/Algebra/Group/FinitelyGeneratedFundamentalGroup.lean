@@ -12,8 +12,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.CutCapSummandCountTopo
 
 @[expose] public section
 
-set_option autoImplicit false
-
 noncomputable section
 
 open scoped TensorProduct
@@ -62,14 +60,14 @@ theorem groupFG_of_groupFG_coprodI {ι : Type v} (G : ι → Type u)
   have := h
   exact Group.fg_of_surjective (f := Monoid.CoprodI.lift φ) hsurj
 
-theorem moduleFinite_int_additive_abelianization_of_groupFG {G : Type u} [Group G]
+theorem moduleFinite_int_additive_abelianization_of_fg {G : Type u} [Group G]
     (h : Group.FG G) : Module.Finite ℤ (Additive (Abelianization G)) :=
   Module.Finite.iff_addGroup_fg.mpr (GroupFG.iff_add_fg.mp (groupFG_abelianization h))
 
 theorem moduleFinite_rat_tensor_additive_abelianization_of_groupFG {G : Type u} [Group G]
     (h : Group.FG G) : Module.Finite ℚ (ℚ ⊗[ℤ] Additive (Abelianization G)) :=
   Module.Finite.base_change (R := ℤ) (A := ℚ) (M := Additive (Abelianization G))
-    (h := moduleFinite_int_additive_abelianization_of_groupFG h)
+    (h := moduleFinite_int_additive_abelianization_of_fg h)
 
 theorem groupFG_fundamentalGroup_finiteConnectedSum
     (L : List (ConnectedClosedOrientedManifold.{u} 3))
@@ -129,7 +127,7 @@ def FinitelyGeneratedFundamentalGroupClosedThreeManifold : Prop :=
 theorem abelianizationModuleFinite_of_finitelyGeneratedFundamentalGroup
     (M : ConnectedClosedOrientedManifold.{u} 3) (h : FinitelyGeneratedFundamentalGroup M) :
     connectedClosedOrientedManifoldAbelianizationModuleFinite M :=
-  moduleFinite_int_additive_abelianization_of_groupFG (h (chosenPoint M))
+  moduleFinite_int_additive_abelianization_of_fg (h (chosenPoint M))
 
 theorem abelianizationRationalFinite_of_finitelyGeneratedFundamentalGroup
     (M : ConnectedClosedOrientedManifold.{u} 3) (h : FinitelyGeneratedFundamentalGroup M) :
@@ -140,7 +138,7 @@ theorem abelianizationRationalFinite_of_finitelyGeneratedFundamentalGroup
 theorem finitelyGeneratedAbelianizationFundamentalGroupClosedThreeManifold_of_finitelyGenerated
     (h : FinitelyGeneratedFundamentalGroupClosedThreeManifold.{u}) :
     FinitelyGeneratedAbelianizationFundamentalGroupClosedThreeManifold.{u} :=
-  fun M p => moduleFinite_int_additive_abelianization_of_groupFG (h M p)
+  fun M p => moduleFinite_int_additive_abelianization_of_fg (h M p)
 
 theorem finiteConnectedSumSummandCountUnique_of_finitelyGeneratedFundamentalGroup
     (h : FinitelyGeneratedFundamentalGroupClosedThreeManifold.{u})

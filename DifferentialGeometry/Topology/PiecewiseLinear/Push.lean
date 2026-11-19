@@ -22,6 +22,7 @@ theorem exists_isPLHomeomorphOn_push_boundary_ball_of_boundary_param
     ∃ h : EuclideanSpace ℝ (Fin 3) ≃ₜ EuclideanSpace ℝ (Fin 3),
       IsPLHomeomorphOn h univ univ ∧ h '' D = closure (frontier C \ D) ∧
         EqOn h id Nᶜ := by
-  exact (hasPushProperty_of_isPLBall hC).2 D ⟨r, hr⟩ hDC |>.2.2.2 r hr N hN hCN
+  exact (hasPushProperty_of_isSimplyEmbedded_frontier hC
+    hC.isPLSphere_frontier.isSimplyEmbedded).2 D ⟨r, hr⟩ hDC |>.2.2.2 r hr N hN hCN
 
 end DifferentialGeometry.Topology.PiecewiseLinear

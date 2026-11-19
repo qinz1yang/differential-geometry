@@ -15,13 +15,6 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-theorem IsPLBall.closure_sdiff_eq_of_inter_isPLBall {n m : ℕ} {A B : Set E}
-    (hA : IsPLBall (n + 1) A) (hI : IsPLBall m (A ∩ B)) (hm : m < n + 1) :
-    closure (A \ B) = A := by
-  have heq : A \ B = A \ (A ∩ B) := by ext x; simp only [mem_sdiff, mem_inter_iff]; tauto
-  rw [heq]
-  exact hA.closure_sdiff_eq_of_isPLBall hI inter_subset_left hm
-
 open Classical in
 theorem boundary_contact_after_ball_deletion
     (K C R Z : Geometry.SimplicialComplex ℝ E)
@@ -63,20 +56,45 @@ theorem boundary_contact_after_ball_deletion
       · exact ⟨hxZ, Or.inl (subset_closure
           ⟨hxB, fun hxC => disjoint_left.mp hdis hxZ hxC⟩)⟩
       · exact (disjoint_left.mp hdis hxZ hxC).elim
-  · have hZdense := hZ.closure_sdiff_eq_of_inter_isPLBall hI (by omega)
+  · have hZdense : closure (Z.space \ C.space) = Z.space := by
+      have heq : Z.space \ C.space = Z.space \ (Z.space ∩ C.space) := by
+        ext x
+        simp only [mem_sdiff, mem_inter_iff]
+        tauto
+      rw [heq]
+      exact hZ.closure_sdiff_eq_of_isPLBall hI inter_subset_left (by omega)
     have hZd : Z.space ⊆ R.space := by
       rw [hRspace, ← hZdense]
       exact closure_mono (sdiff_subset_sdiff_left hZK)
     have hIdC : Z.space ∩ C.space ⊆ (boundaryComplex 3 C).space := by
       rw [inter_comm] at hI ⊢
       exact hK.inter_subset_boundaryComplex_of_isPLBall C hC hCK hZ hZK hI
-    have hIdense := hI.closure_sdiff_eq_of_inter_isPLBall hIB (by omega)
+    have hIdense : closure ((Z.space ∩ C.space) \ (boundaryComplex 3 K).space) =
+        Z.space ∩ C.space := by
+      have heq : (Z.space ∩ C.space) \ (boundaryComplex 3 K).space =
+          (Z.space ∩ C.space) \
+            ((Z.space ∩ C.space) ∩ (boundaryComplex 3 K).space) := by
+        ext x
+        simp only [mem_sdiff, mem_inter_iff]
+        tauto
+      rw [heq]
+      exact (show IsPLBall 2 (Z.space ∩ C.space) from by
+        simpa [Set.inter_comm] using hI).closure_sdiff_eq_of_isPLBall hIB inter_subset_left (by omega)
     have hZIB : IsPLBall 1 ((Z.space ∩ (boundaryComplex 3 K).space) ∩ C.space) := by
       convert hIB using 1
       ext x
       simp only [mem_inter_iff]
       tauto
-    have hBdense := hZB.closure_sdiff_eq_of_inter_isPLBall hZIB (by omega)
+    have hBdense : closure ((Z.space ∩ (boundaryComplex 3 K).space) \ C.space) =
+        Z.space ∩ (boundaryComplex 3 K).space := by
+      have heq : (Z.space ∩ (boundaryComplex 3 K).space) \ C.space =
+          (Z.space ∩ (boundaryComplex 3 K).space) \
+            ((Z.space ∩ (boundaryComplex 3 K).space) ∩ C.space) := by
+        ext x
+        simp only [mem_sdiff, mem_inter_iff]
+        tauto
+      rw [heq]
+      exact hZB.closure_sdiff_eq_of_isPLBall hZIB inter_subset_left (by omega)
     refine ⟨hZd, Subset.antisymm hleft ?_⟩
     rw [hbd]
     rintro x (hxB | hxI)

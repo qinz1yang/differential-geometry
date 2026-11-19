@@ -33,7 +33,7 @@ end FiniteUnion
 
 section EuclideanModel
 
-theorem exists_isPLHomeomorphOn_euclidean_of_isPLBall {E : Type*} [NormedAddCommGroup E]
+theorem IsPLBall.exists_isPLHomeomorphOn_euclidean {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] {k : ℕ} {P : Set E} (hP : IsPLBall k P) :
     ∃ (Q : Set (EuclideanSpace ℝ (Fin k))) (ρ : E → EuclideanSpace ℝ (Fin k)),
       IsPLBall k Q ∧ IsPLHomeomorphOn ρ P Q := by
@@ -84,7 +84,7 @@ theorem IsPLCellOn.inter_eq_empty_of_subset_iUnion {S B : Set M₁} (hS : IsPLCe
     V ∩ S = ∅ := by
   classical
   obtain ⟨P, r, u, hr, hu, hSP, -⟩ := hS
-  obtain ⟨Q, ρ, hQ, hρ⟩ := exists_isPLHomeomorphOn_euclidean_of_isPLBall (P := P) ⟨r, hr⟩
+  obtain ⟨Q, ρ, hQ, hρ⟩ := IsPLBall.exists_isPLHomeomorphOn_euclidean (P := P) ⟨r, hr⟩
   set q : M₁ → EuclideanSpace ℝ (Fin 3) := Function.invFunOn u P with hqdef
   set Φ : M₁ → EuclideanSpace ℝ (Fin 2) := ρ ∘ q with hΦdef
   set Ψ : EuclideanSpace ℝ (Fin 2) → M₁ := u ∘ Function.invFunOn ρ P with hΨdef

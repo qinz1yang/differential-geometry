@@ -230,6 +230,7 @@ theorem isPLCellOn_compactDualMarkedPoint
   have hball : IsPLBall 0 (compactDualCutCell M K hKM (.markedPoint p)) := by
     rw [hP]
     exact isPLBall_zero_singleton _
-  exact isPLCellOn_compactDualCutCell_of_isPLBall M K hKM (.markedPoint p) hball
+  exact isPLCellOn_of_isPLBall_restrict_space (secondDerived M) hball
+    (restrict_compactDualCutCell_space M K hKM (.markedPoint p))
 
 end DifferentialGeometry.Topology.PiecewiseLinear

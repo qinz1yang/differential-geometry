@@ -102,13 +102,4 @@ theorem restrict_compactDualCutCell_space
           (splittingDisk_faces_subset M (hKM q.1.2.1)))
     exact restrict_closure_sdiff_of_restrict_spaces hbd hKspace
 
-theorem isPLCellOn_compactDualCutCell_of_isPLBall
-    (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
-    (hKM : K.faces ⊆ M.faces) (l : CompactLabelOf K K)
-    (hcell : IsPLBall (boundedDim l) (compactDualCutCell M K hKM l)) :
-    IsPLCellOn (boundedDim l) (compactDualCutCell M K hKM l)
-      (compactDualCutBoundary M K hKM l) :=
-  isPLCellOn_of_isPLBall_restrict_space (secondDerived M) hcell
-    (restrict_compactDualCutCell_space M K hKM l)
-
 end DifferentialGeometry.Topology.PiecewiseLinear

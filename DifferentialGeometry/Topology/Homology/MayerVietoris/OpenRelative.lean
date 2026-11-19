@@ -131,16 +131,13 @@ lemma relativeHomologyInfIso_hom (k : ℕ) :
 
 variable {P Q}
 
-lemma restr_id_eq_inclOfLE {A B : Set X} (h : A ⊆ B) :
-    restr (𝟙 X) ((by simpa using (Set.mapsTo_id _).mono_right h)) = inclOfLE h := rfl
-
 lemma singSubPairIso_hom_pairMap_id {A B : Set X} (h : A ⊆ B) :
     (singSubPairIso X A).hom ≫ pairMap (𝟙 X) ((by simpa using (Set.mapsTo_id _).mono_right h)) =
       pairOfLE (singSub_mono X h) ≫ (singSubPairIso X B).hom := by
   refine MorphismProperty.Comma.Hom.ext' (CommaMorphism.ext ?_ ?_)
   · change (singSubIso X A).hom ≫ TopCat.toSSet.map (restr (𝟙 X) h) =
       SSet.Subcomplex.homOfLE (singSub_mono X h) ≫ (singSubIso X B).hom
-    rw [restr_id_eq_inclOfLE]
+    rw [show restr (𝟙 X) h = inclOfLE h from rfl]
     exact singSubIso_hom_map_inclOfLE h
   · change 𝟙 _ ≫ TopCat.toSSet.map (𝟙 X) = 𝟙 _ ≫ 𝟙 _
     rw [CategoryTheory.Functor.map_id]

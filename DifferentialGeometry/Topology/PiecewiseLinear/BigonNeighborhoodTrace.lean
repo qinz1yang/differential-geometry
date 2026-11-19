@@ -121,7 +121,7 @@ theorem IsCombinatorialManifold.exists_disk_neighborhood_with_crosscuts
     intro i
     by_contra! hn
     have heq : B ∩ J i = J i := inter_eq_right.mpr hn
-    exact (hJ i).not_isPLBall (heq ▸ hBJ i)
+    exact (heq ▸ hBJ i).not_isPLSphere (hJ i)
   choose p hpJ hpB using hex
   let W : Set E := Ω \ range p
   have hW : IsOpen W := hΩ.sdiff (finite_range p).isClosed

@@ -25966,7 +25966,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ArrangementGeneralPo
 public import DifferentialGeometry.Topology.PiecewiseLinear.Atlas.Compact
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallChain
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallComplement
-public import DifferentialGeometry.Topology.PiecewiseLinear.BallComplementFamily
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallCyclePair
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallDensity
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier

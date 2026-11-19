@@ -69,7 +69,7 @@ theorem rationalFiniteAbelianizationFundamentalGroupClosedThreeManifold_of_finit
     RationalFiniteAbelianizationFundamentalGroupClosedThreeManifold.{u} :=
   fun M p => Module.Finite.base_change (R := ℤ) (A := ℚ)
     (M := Additive (Abelianization (FundamentalGroup M.Carrier p)))
-    (h := moduleFinite_int_additive_abelianization_of_groupFG (h M p))
+    (h := moduleFinite_int_additive_abelianization_of_fg (h M p))
 
 private theorem forall_mem_cons_cons_of_isSphereTwoTimesCircleFactor
     {S : ConnectedClosedOrientedManifold.{u} 3} (hS : isSphereTwoTimesCircleFactor S) :

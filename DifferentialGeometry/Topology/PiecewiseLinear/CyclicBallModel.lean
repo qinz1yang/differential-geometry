@@ -27,7 +27,7 @@ theorem exists_isCombinatorialSolidTorus_model_of_cycle_in_ball {B : Set E}
     ∃ (P : Set (EuclideanSpace ℝ (Fin 3))) (g : EuclideanSpace ℝ (Fin 3) → E),
       IsCombinatorialSolidTorus P ∧ IsPLHomeomorphOn g P (⋃ i, C i) := by
   classical
-  obtain ⟨Q, ρ, -, hρ⟩ := exists_isPLHomeomorphOn_euclidean_of_isPLBall hB
+  obtain ⟨Q, ρ, -, hρ⟩ := IsPLBall.exists_isPLHomeomorphOn_euclidean hB
   let D := fun i => ρ '' C i
   have hD (i : Fin (n + 3)) : IsPLBall 3 (D i) :=
     (hC i).of_isPLHomeomorphOn (hρ.restrict (hC i).isPolyhedron (hCB i))

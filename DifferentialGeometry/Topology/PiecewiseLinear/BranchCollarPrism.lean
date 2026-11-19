@@ -28,16 +28,6 @@ theorem isPLBall_one_image_chart_of_isPLOn
     ((isPLOn_iff_isPiecewiseAffineOn_comp_chart ec hec hmap).mp hq)
     (ec.injOn.comp hinj hmap)
 
-theorem exists_isPLHomeomorphOn_Icc_image_chart_of_isPLOn
-    {q : EuclideanSpace ℝ (Fin 2) → M} {J : Set (EuclideanSpace ℝ (Fin 2))}
-    (hJ : IsPLBall 1 J) (hq : IsPLOn 2 3 q J) (hinj : InjOn q J)
-    (ec : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin 3)))
-    (hec : ec ∈ (plGroupoid 3).maximalAtlas M) (hmap : MapsTo q J ec.source) :
-    ∃ γ : ℝ → EuclideanSpace ℝ (Fin 3),
-      IsPLHomeomorphOn γ (Icc (0 : ℝ) 1) ((ec ∘ q) '' J) :=
-  exists_isPLHomeomorphOn_Icc_of_isPLBall_one
-    (isPLBall_one_image_chart_of_isPLOn hJ hq hinj ec hec hmap)
-
 theorem exists_isPiecewiseAffineOn_prism_arc_landing
     {J : Set (EuclideanSpace ℝ (Fin 2))} {θ : ℝ → EuclideanSpace ℝ (Fin 2)}
     (hθ : IsPLHomeomorphOn θ (Icc (0 : ℝ) 1) J)

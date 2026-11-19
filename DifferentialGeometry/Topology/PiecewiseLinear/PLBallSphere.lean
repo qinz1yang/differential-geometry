@@ -153,8 +153,4 @@ theorem IsPLBall.not_isPLSphere {n : ℕ} {P : Set E} (hB : IsPLBall n P)
   obtain ⟨g, hg⟩ := hS
   exact not_isPLHomeomorphOn_stdSimplex_stdSimplexBoundary n _ (hf.trans hg.symm)
 
-theorem IsPLSphere.not_isPLBall {n : ℕ} {P : Set E} (hS : IsPLSphere n P)
-    (hB : IsPLBall n P) : False :=
-  hB.not_isPLSphere hS
-
 end DifferentialGeometry.Topology.PiecewiseLinear

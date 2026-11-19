@@ -64,8 +64,6 @@ import all Mathlib.Topology.Separation.Regular
 
 @[expose] public section
 
-set_option autoImplicit false
-
 noncomputable section
 open Set Function Metric Filter
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
@@ -338,7 +336,7 @@ theorem shellMap_injOn (t : Bool) : InjOn (E.shellMap h hlin t) shellSet := by
   rw [← Manifold.norm_smul_sphereDirection SphericalCapping.poleS2 hx0, ← Manifold.norm_smul_sphereDirection
     SphericalCapping.poleS2 hy0, hn, hd]
 
-theorem exists_shellPD (t : Bool) :
+theorem exists_partialDiffeomorph_shellMap (t : Bool) :
     ∃ F : PartialDiffeomorph 𝓘(ℝ, E3) 𝓘(ℝ, E3) E3 E3 ∞,
       F.toPartialEquiv.source = shellSet ∧ ∀ x, F x = E.shellMap h hlin t x := by
   obtain ⟨F, hs, -, hf⟩ := IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn

@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarDiskFamilyMove
 public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarHoledCollars
 
@@ -80,7 +81,8 @@ theorem IsPLHomeomorphOn.exists_holed_disk_extension_of_positive_boundary_correc
     rw [hf.bijOn.injOn.image_sdiff_subset
       (iUnion_subset fun i => interior_subset.trans (hAD i)), hf.image_eq, hinner]
   have hholes := hf.restrict
-    (hD.isPolyhedron.sdiff_iUnion_interior_of_isPLBall hA) sdiff_subset
+    (hD.isPolyhedron.sdiff_iUnion_interior_of_isPLBall_of_finrank (n := 1) (by simp) hA)
+    sdiff_subset
   rw [himage] at hholes
   refine ⟨q ∘ f, hholes.trans hq, ?_, ?_⟩
   · intro x hx

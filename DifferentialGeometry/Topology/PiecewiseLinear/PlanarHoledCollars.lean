@@ -6,7 +6,7 @@ Authors: DifferentialGeometry contributors
 module
 
 public import Mathlib.Order.Filter.Finite
-public import DifferentialGeometry.Topology.PiecewiseLinear.BallComplementFamily
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryCollarExtension
 public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarOuterCollar
 
@@ -99,7 +99,8 @@ theorem exists_boundary_collars_holed_disk
           (hCU (some j) (interior_subset hj))
   have hAdis : Pairwise fun i j => Disjoint (A i) (A j) :=
     fun i j hij => (hUdis hij).mono (hAU i) (hAU j)
-  have hP : IsPolyhedron P := hD.isPolyhedron.sdiff_iUnion_interior_of_isPLBall hH
+  have hP : IsPolyhedron P :=
+    hD.isPolyhedron.sdiff_iUnion_interior_of_isPLBall_of_finrank (n := 1) (by simp) hH
   let B := closure (P \ ⋃ i, A i)
   have hB : IsPolyhedron B := hP.closure_sdiff (IsPolyhedron.iUnion hA)
   have hBP : B ⊆ P := closure_minimal sdiff_subset hP.isClosed

@@ -26,7 +26,7 @@ private theorem exists_spine_image_inside_ball {N R : Set Ea} (hN : IsPLBall 3 N
     (hR : IsPLSphere 1 R) (hRN : R ⊆ N) {f : Ea → E3}
     (hfc : ContinuousOn f N) (hfi : InjOn f N) (hRi : f '' R ⊆ interior (f '' N)) :
     ∃ S : Set E3, IsSpine S (f '' R) ∧ f '' R ⊆ interior S ∧ S ⊆ f '' N := by
-  obtain ⟨Q, ρ, -, hρ⟩ := exists_isPLHomeomorphOn_euclidean_of_isPLBall hN
+  obtain ⟨Q, ρ, -, hρ⟩ := IsPLBall.exists_isPLHomeomorphOn_euclidean hN
   let v := ρ ∘ Function.invFunOn f N
   have hfb := hfi.bijOn_image
   have hvc : ContinuousOn v (f '' N) := hρ.isPiecewiseAffineOn.continuousOn.comp

@@ -5,7 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.BallComplementFamily
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallComplement
 public import DifferentialGeometry.Topology.Connected.SeparatingComponent
 public import DifferentialGeometry.Topology.PiecewiseLinear.AmbientPointMove
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscut
@@ -307,7 +307,9 @@ theorem exists_isPLHomeomorphOn_holed_disk_eqOn_outer_boundary
     rw [hf.bijOn.injOn.image_sdiff_subset
       (iUnion_subset fun i => interior_subset.trans ((hAD i).trans interior_subset)),
       hf.image_eq, hinner]
-  have hholes := hf.restrict (hD.isPolyhedron.sdiff_iUnion_interior_of_isPLBall hA) sdiff_subset
+  have hholes := hf.restrict
+    (hD.isPolyhedron.sdiff_iUnion_interior_of_isPLBall_of_finrank (n := 1) (by simp) hA)
+    sdiff_subset
   rw [himage] at hholes
   refine ⟨f, hf, hholes, ?_, fun i => ⟨hmatch i, ?_⟩⟩
   · intro x hx

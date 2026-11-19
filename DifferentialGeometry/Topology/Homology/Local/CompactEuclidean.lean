@@ -26,9 +26,6 @@ def inclSubSub (K : Set (TopCat.of A)) (hKB : Subtype.val '' K ⊆ B) :
   TopCat.ofHom ⟨fun x => ⟨x.1.1, hKB ⟨x.1, x.2, rfl⟩⟩,
     (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _⟩
 
-lemma inclSubSub_inclOfLE (K : Set (TopCat.of A)) (hKB : Subtype.val '' K ⊆ B) (hB : B ⊆ A) :
-    inclSubSub K hKB ≫ inclOfLE hB = incl (TopCat.of A) K := rfl
-
 theorem exists_isCompact_subset_forall_mem_range (X : TopCat.{u}) (A : Set X) (k : ℕ)
     (c : singularHomology R (TopCat.of A) k) :
     ∃ K : Set X, IsCompact K ∧ K ⊆ A ∧ ∀ (B : Set X) (hB : B ⊆ A), K ⊆ B →
@@ -36,7 +33,8 @@ theorem exists_isCompact_subset_forall_mem_range (X : TopCat.{u}) (A : Set X) (k
   obtain ⟨K', hK', w, hw⟩ := exists_isCompact_mem_range_inclMap R (TopCat.of A) k c
   refine ⟨Subtype.val '' K', hK'.image continuous_subtype_val, Subtype.coe_image_subset A K',
     fun B hB hKB => ⟨singularHomologyMap R (inclSubSub K' hKB) k w, ?_⟩⟩
-  rw [← ModuleCat.comp_apply, ← singularHomologyMap_comp, inclSubSub_inclOfLE]
+  rw [← ModuleCat.comp_apply, ← singularHomologyMap_comp,
+    show inclSubSub K' hKB ≫ inclOfLE hB = incl (TopCat.of A) K' from rfl]
   exact hw
 
 end support
