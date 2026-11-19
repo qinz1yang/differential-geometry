@@ -26,8 +26,8 @@ variable {X : Type u} [TopologicalSpace X] [T2Space X] [LocallyCompactSpace X]
 
 private theorem norm_eq_one_on_compact_of_measure_envelope
     (μ : Measure X) [IsFiniteMeasureOnCompacts μ]
-    (L : C_c(X, H) →ₗ[ℝ] ℝ) (hL : IsLocallyBoundedCcFunctional L)
-    (henv : ∀ f : C_c(X, ℝ≥0), vectorFunctionalEnvelope L hL f =
+    (L : C_c(X, H) →ₗ[ℝ] ℝ)
+    (henv : ∀ f : C_c(X, ℝ≥0), vectorFunctionalEnvelope L f =
       ∫ x, (f x : ℝ) ∂μ)
     (ν : X → H) (hν : AEStronglyMeasurable ν μ)
     (hνle : ∀ᵐ x ∂μ, ‖ν x‖ ≤ 1)
@@ -146,7 +146,7 @@ theorem riesz_representation_caratheodory [SecondCountableTopology H]
   obtain ⟨ν, hνmeas, hνle, hrep⟩ := riesz_representation_bounded_caratheodory L hL
   have hν : StronglyMeasurable[μ₀.toOuterMeasure.caratheodory] ν :=
     hνmeas.stronglyMeasurable
-  have henv : ∀ f : C_c(X, ℝ≥0), vectorFunctionalEnvelope L hL f =
+  have henv : ∀ f : C_c(X, ℝ≥0), vectorFunctionalEnvelope L f =
       ∫ x, (f x : ℝ) ∂(isRadonOuterMeasure_toOuterMeasure μ₀).toCaratheodoryMeasure := by
     intro f
     have hf : StronglyMeasurable (fun x => (f x : ℝ)) :=
@@ -164,7 +164,7 @@ theorem riesz_representation_caratheodory [SecondCountableTopology H]
   let _ : OpensMeasurableSpace X := hopen
   let _ : μ.Regular := hμregular
   have hlocal : ∀ K : Set X, IsCompact K → ∀ᵐ x ∂μ, x ∈ K → ‖ν x‖ = 1 :=
-    fun _ hK => norm_eq_one_on_compact_of_measure_envelope μ L hL henv ν
+    fun _ hK => norm_eq_one_on_compact_of_measure_envelope μ L henv ν
       hν.aestronglyMeasurable (Eventually.of_forall hνle) hrep hK
   rcases subsingleton_or_nontrivial H with hH | hH
   · have hcompact : ∀ K : Set X, IsCompact K → μ K = 0 := by

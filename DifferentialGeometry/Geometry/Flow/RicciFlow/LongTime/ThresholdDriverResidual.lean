@@ -51,7 +51,7 @@ theorem eventually_slabTime_sub_oneHundredthSq_lt_threshold {T₀ c σ L R : ℕ
       σ n - (1 / 100 : ℝ) ^ 2 < max 1 (max (T₀ n) (c n * (σ n - L n / R n)) / c n) := by
   have hconv : Filter.Tendsto (fun n => L n / R n) Filter.atTop (𝓝 0) :=
     _root_.DifferentialGeometry.Analysis.tendsto_div_atTop_nhds_zero_of_sq_div_le
-      (A := 1 / 2) (by norm_num) hR hL hLR
+      (A := 1 / 2) hR hL hLR
   filter_upwards [hconv.eventually
     (Iio_mem_nhds (by norm_num : (0 : ℝ) < (1 / 100 : ℝ) ^ 2))] with n h3
   have h4 : σ n - L n / R n ≤ max (T₀ n) (c n * (σ n - L n / R n)) / c n := by

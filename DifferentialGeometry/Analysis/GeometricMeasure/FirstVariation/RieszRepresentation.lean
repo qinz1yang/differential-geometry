@@ -128,7 +128,7 @@ theorem exists_stronglyMeasurable_domainPolarField (V : Varifold n U)
     have h3 : (∫ x, inner ℝ (f x) (g x) ∂μcar) = ∫ x, inner ℝ (f x) (g x) ∂μ :=
       hint_μ (f.continuous.stronglyMeasurable.inner (𝕜 := ℝ) hgsm)
     exact h2.trans h3
-  have henv : ∀ f : C_c(U, ℝ≥0), MeasureTheory.vectorFunctionalEnvelope L hL f =
+  have henv : ∀ f : C_c(U, ℝ≥0), MeasureTheory.vectorFunctionalEnvelope L f =
       ∫ x, (f x : ℝ) ∂μ := fun f =>
     MeasureTheory.riesz_representation_positive_envelope L hL f
   have hnorm_one : ∀ᵐ x ∂μ, ‖g x‖ = 1 := by

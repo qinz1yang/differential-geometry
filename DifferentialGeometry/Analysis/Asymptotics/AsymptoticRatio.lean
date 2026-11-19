@@ -19,7 +19,7 @@ open scoped Topology
 namespace DifferentialGeometry.Analysis
 
 theorem tendsto_div_atTop_nhds_zero_of_sq_div_le
-    {L R : ℕ → ℝ} {A : ℝ} (_hA : 0 < A) (hR : ∀ n, 0 < R n)
+    {L R : ℕ → ℝ} {A : ℝ} (hR : ∀ n, 0 < R n)
     (hL : Tendsto L atTop atTop) (hLR : ∀ n, L n ^ 2 / R n ≤ A) :
     Tendsto (fun n => L n / R n) atTop (𝓝 0) := by
   have hLpos : ∀ᶠ n in atTop, 0 < L n := hL.eventually_gt_atTop 0

@@ -317,7 +317,7 @@ theorem ObservedHistory.terminal_slab_canonical_control_of_selection_guarded {ep
     have e := le_max_right (max 1 (6 * Cg)) (2 * Cg / localPropagationRadius C2' ^ 2)
     rw [← hCcdef, div_le_iff₀ (pow_pos hρ 2)] at e
     linarith only [e, mul_comm Cc (localPropagationRadius C2' ^ 2)]
-  have hbudP := pa_bud (Ctime'.coe_nonneg) hCg0
+  have hbudP := pa_bud (Ct := Ctime') hCg0
   have hwseed2 : riemannianEDistOf ((((K n).finalSlab (hfin n)).restrictIncoming le_rfl (hfin n)
       le_rfl).flow.base.metric v)
       ((seedTrace n).point (Fin.last (K n).eventCount) h1 h2) w ≤
@@ -352,7 +352,7 @@ theorem ObservedHistory.terminal_slab_canonical_control_of_selection_guarded {ep
       lt_of_lt_of_le (mul_pos hCg0 hRn) (le_max_left _ _)
     have hlow := pa_lower (σ := (σ n : ℝ)) hRn (DifferentialGeometry.Analysis.le_max_mul_div
       (X := (((K n).finalSlab (hfin n)).restrictIncoming le_rfl (hfin n) le_rfl).flow.scalar v x)
-          hCg0 hRn) hβ0 hβ1 hvσ1 (le_max_right B 0)
+          hCg0) hβ0 hβ1 hvσ1 (le_max_right B 0)
     exact ⟨hwn.trans hlow, (pa_L hRn hLX hX1).trans hlow, DifferentialGeometry.Analysis.sub_div_div_le_of_sub_mul_le hCg0 hMpos hg⟩
   have hcl' : ∀ x ∈ riemannianBallOf ((((K n).finalSlab (hfin n)).restrictIncoming le_rfl (hfin
       n) le_rfl).flow.base.metric v) w
@@ -388,7 +388,7 @@ theorem ObservedHistory.terminal_slab_canonical_control_of_selection_guarded {ep
     have hxG := Analysis.Integration.ENNReal.add_le_add_ofReal_div_of_add_le hsR.le e4 (div_nonneg e1 hsR.le) e3 hwseed hwx
     exact RetainedCoreHistory.windowSeed_pointAnchor hC2 (K n) (hfin n) (haT n)
       (hsT n) (has n) (hsmall n) (hclock n) (seedTrace n) (haP n) (hpin n) (y n) hRn (hgood n) h1
-      h2 hv2 (DifferentialGeometry.Analysis.le_max_mul_div hCg0 hRn) hCg0 (DifferentialGeometry.Analysis.mul_le_mul_max_div hCg0) hbudP hC1c hΛC hρC hRr hLc hρL hav
+      h2 hv2 (DifferentialGeometry.Analysis.le_max_mul_div hCg0) hCg0 (DifferentialGeometry.Analysis.mul_le_mul_max_div hCg0) hbudP hC1c hΛC hρC hRr hLc hρL hav
       hvσ hσL hlate x ((riemannianEDistOf_triangle _ _ _ _).trans hxG) (DifferentialGeometry.Analysis.le_mul_max_mul_div hCg0) τ hwτ
       hτv hτ1
   have hst' := hst v hv1 hv2 hvσ1 hvσ2 x₁ hx₁ hjσ tr h1 h2 w

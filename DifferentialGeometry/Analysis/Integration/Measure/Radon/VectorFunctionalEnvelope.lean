@@ -26,7 +26,7 @@ def IsLocallyBoundedCcFunctional (L : C_c(X, H) →ₗ[ℝ] ℝ) : Prop :=
     BddAbove (L '' {ω : C_c(X, H) | (∀ x, ‖ω x‖ ≤ 1) ∧ tsupport ω ⊆ K})
 
 noncomputable def vectorFunctionalEnvelope (L : C_c(X, H) →ₗ[ℝ] ℝ)
-    (_hL : IsLocallyBoundedCcFunctional L) (f : C_c(X, ℝ≥0)) : ℝ :=
+    (f : C_c(X, ℝ≥0)) : ℝ :=
   sSup (L '' {ω : C_c(X, H) | ∀ x, ‖ω x‖ ≤ (f x : ℝ)})
 
 private theorem vectorFunctionalEnvelope_values_nonempty (L : C_c(X, H) →ₗ[ℝ] ℝ)
@@ -72,19 +72,19 @@ private theorem vectorFunctionalEnvelope_values_bddAbove (L : C_c(X, H) →ₗ[�
 theorem le_vectorFunctionalEnvelope (L : C_c(X, H) →ₗ[ℝ] ℝ)
     (hL : IsLocallyBoundedCcFunctional L) (f : C_c(X, ℝ≥0))
     (ω : C_c(X, H)) (hω : ∀ x, ‖ω x‖ ≤ (f x : ℝ)) :
-    L ω ≤ vectorFunctionalEnvelope L hL f :=
+    L ω ≤ vectorFunctionalEnvelope L f :=
   le_csSup (vectorFunctionalEnvelope_values_bddAbove L hL f) ⟨ω, hω, rfl⟩
 
 theorem vectorFunctionalEnvelope_le (L : C_c(X, H) →ₗ[ℝ] ℝ)
-    (hL : IsLocallyBoundedCcFunctional L) (f : C_c(X, ℝ≥0)) {C : ℝ}
+    (f : C_c(X, ℝ≥0)) {C : ℝ}
     (hC : ∀ ω : C_c(X, H), (∀ x, ‖ω x‖ ≤ (f x : ℝ)) → L ω ≤ C) :
-    vectorFunctionalEnvelope L hL f ≤ C :=
+    vectorFunctionalEnvelope L f ≤ C :=
   csSup_le (vectorFunctionalEnvelope_values_nonempty L f)
     (by rintro y ⟨ω, hω, rfl⟩; exact hC ω hω)
 
 theorem vectorFunctionalEnvelope_nonneg (L : C_c(X, H) →ₗ[ℝ] ℝ)
     (hL : IsLocallyBoundedCcFunctional L) (f : C_c(X, ℝ≥0)) :
-    0 ≤ vectorFunctionalEnvelope L hL f := by
+    0 ≤ vectorFunctionalEnvelope L f := by
   simpa using le_vectorFunctionalEnvelope L hL f 0 (by simp)
 
 private theorem norm_vectorFunctionalSplit_le (f g : C_c(X, ℝ≥0)) (ω : C_c(X, H))
@@ -144,7 +144,7 @@ private theorem vectorFunctionalSplit_add (f g : C_c(X, ℝ≥0)) (ω : C_c(X, H
       div_self hz, one_smul]
 
 @[simp] theorem vectorFunctionalEnvelope_zero (L : C_c(X, H) →ₗ[ℝ] ℝ)
-    (hL : IsLocallyBoundedCcFunctional L) : vectorFunctionalEnvelope L hL 0 = 0 := by
+    (hL : IsLocallyBoundedCcFunctional L) : vectorFunctionalEnvelope L 0 = 0 := by
   apply le_antisymm _ (vectorFunctionalEnvelope_nonneg L hL 0)
   apply vectorFunctionalEnvelope_le
   intro ω hω
@@ -155,8 +155,8 @@ private theorem vectorFunctionalSplit_add (f g : C_c(X, ℝ≥0)) (ω : C_c(X, H
 
 theorem vectorFunctionalEnvelope_add (L : C_c(X, H) →ₗ[ℝ] ℝ)
     (hL : IsLocallyBoundedCcFunctional L) (f g : C_c(X, ℝ≥0)) :
-    vectorFunctionalEnvelope L hL (f + g) =
-      vectorFunctionalEnvelope L hL f + vectorFunctionalEnvelope L hL g := by
+    vectorFunctionalEnvelope L (f + g) =
+      vectorFunctionalEnvelope L f + vectorFunctionalEnvelope L g := by
   apply le_antisymm
   · apply vectorFunctionalEnvelope_le
     intro ω hω
@@ -165,24 +165,24 @@ theorem vectorFunctionalEnvelope_add (L : C_c(X, H) →ₗ[ℝ] ℝ)
       L ω = L (vectorFunctionalSplit f g ω hω') +
           L (vectorFunctionalSplit g f ω (by simpa only [add_comm] using hω')) := by
         rw [← map_add, vectorFunctionalSplit_add]
-      _ ≤ vectorFunctionalEnvelope L hL f + vectorFunctionalEnvelope L hL g :=
+      _ ≤ vectorFunctionalEnvelope L f + vectorFunctionalEnvelope L g :=
         add_le_add
           (le_vectorFunctionalEnvelope L hL f _ (norm_vectorFunctionalSplit_le f g ω hω'))
           (le_vectorFunctionalEnvelope L hL g _
             (norm_vectorFunctionalSplit_le g f ω (by simpa only [add_comm] using hω')))
   · have hpair (ω₁ ω₂ : C_c(X, H))
         (h₁ : ∀ x, ‖ω₁ x‖ ≤ (f x : ℝ)) (h₂ : ∀ x, ‖ω₂ x‖ ≤ (g x : ℝ)) :
-        L ω₁ + L ω₂ ≤ vectorFunctionalEnvelope L hL (f + g) := by
+        L ω₁ + L ω₂ ≤ vectorFunctionalEnvelope L (f + g) := by
       rw [← map_add]
       apply le_vectorFunctionalEnvelope L hL
       intro x
       exact (norm_add_le _ _).trans (add_le_add (h₁ x) (h₂ x))
-    have hfirst : vectorFunctionalEnvelope L hL f ≤
-        vectorFunctionalEnvelope L hL (f + g) - vectorFunctionalEnvelope L hL g := by
+    have hfirst : vectorFunctionalEnvelope L f ≤
+        vectorFunctionalEnvelope L (f + g) - vectorFunctionalEnvelope L g := by
       apply vectorFunctionalEnvelope_le
       intro ω₁ h₁
-      have hsecond : vectorFunctionalEnvelope L hL g ≤
-          vectorFunctionalEnvelope L hL (f + g) - L ω₁ := by
+      have hsecond : vectorFunctionalEnvelope L g ≤
+          vectorFunctionalEnvelope L (f + g) - L ω₁ := by
         apply vectorFunctionalEnvelope_le
         intro ω₂ h₂
         linarith [hpair ω₁ ω₂ h₁ h₂]
@@ -191,7 +191,7 @@ theorem vectorFunctionalEnvelope_add (L : C_c(X, H) →ₗ[ℝ] ℝ)
 
 theorem vectorFunctionalEnvelope_smul (L : C_c(X, H) →ₗ[ℝ] ℝ)
     (hL : IsLocallyBoundedCcFunctional L) (c : ℝ≥0) (f : C_c(X, ℝ≥0)) :
-    vectorFunctionalEnvelope L hL (c • f) = (c : ℝ) * vectorFunctionalEnvelope L hL f := by
+    vectorFunctionalEnvelope L (c • f) = (c : ℝ) * vectorFunctionalEnvelope L f := by
   by_cases hc0 : c = 0
   · simp [hc0, vectorFunctionalEnvelope_zero L hL]
   have hc : 0 < (c : ℝ) := NNReal.coe_pos.mpr (pos_iff_ne_zero.mpr hc0)
@@ -209,13 +209,13 @@ theorem vectorFunctionalEnvelope_smul (L : C_c(X, H) →ₗ[ℝ] ℝ)
     calc
       L ω = (c : ℝ) * L ((c : ℝ)⁻¹ • ω) := by
         rw [map_smul, smul_eq_mul, ← mul_assoc, mul_inv_cancel₀ hc.ne', one_mul]
-      _ ≤ (c : ℝ) * vectorFunctionalEnvelope L hL f :=
+      _ ≤ (c : ℝ) * vectorFunctionalEnvelope L f :=
         mul_le_mul_of_nonneg_left (le_vectorFunctionalEnvelope L hL f _ hscaled) hc.le
-  · have hdiv : vectorFunctionalEnvelope L hL f ≤
-        vectorFunctionalEnvelope L hL (c • f) / (c : ℝ) := by
+  · have hdiv : vectorFunctionalEnvelope L f ≤
+        vectorFunctionalEnvelope L (c • f) / (c : ℝ) := by
       apply vectorFunctionalEnvelope_le
       intro ω hω
-      have hscaled : L ((c : ℝ) • ω) ≤ vectorFunctionalEnvelope L hL (c • f) := by
+      have hscaled : L ((c : ℝ) • ω) ≤ vectorFunctionalEnvelope L (c • f) := by
         apply le_vectorFunctionalEnvelope L hL
         intro x
         rw [CompactlySupportedContinuousMap.smul_apply, norm_smul, Real.norm_of_nonneg hc.le]
@@ -224,14 +224,14 @@ theorem vectorFunctionalEnvelope_smul (L : C_c(X, H) →ₗ[ℝ] ℝ)
       apply (le_div_iff₀ hc).mpr
       simpa only [mul_comm] using hscaled
     calc
-      (c : ℝ) * vectorFunctionalEnvelope L hL f ≤
-          (c : ℝ) * (vectorFunctionalEnvelope L hL (c • f) / (c : ℝ)) :=
+      (c : ℝ) * vectorFunctionalEnvelope L f ≤
+          (c : ℝ) * (vectorFunctionalEnvelope L (c • f) / (c : ℝ)) :=
         mul_le_mul_of_nonneg_left hdiv hc.le
-      _ = vectorFunctionalEnvelope L hL (c • f) := mul_div_cancel₀ _ hc.ne'
+      _ = vectorFunctionalEnvelope L (c • f) := mul_div_cancel₀ _ hc.ne'
 
 noncomputable def vectorFunctionalEnvelopeNNReal (L : C_c(X, H) →ₗ[ℝ] ℝ)
     (hL : IsLocallyBoundedCcFunctional L) : C_c(X, ℝ≥0) →ₗ[ℝ≥0] ℝ≥0 where
-  toFun f := ⟨vectorFunctionalEnvelope L hL f, vectorFunctionalEnvelope_nonneg L hL f⟩
+  toFun f := ⟨vectorFunctionalEnvelope L f, vectorFunctionalEnvelope_nonneg L hL f⟩
   map_add' f g := Subtype.ext (vectorFunctionalEnvelope_add L hL f g)
   map_smul' c f := Subtype.ext (vectorFunctionalEnvelope_smul L hL c f)
 
@@ -242,7 +242,7 @@ noncomputable def vectorFunctionalPositiveEnvelope (L : C_c(X, H) →ₗ[ℝ] �
 private theorem vectorFunctionalPositiveEnvelope_apply_nonneg
     (L : C_c(X, H) →ₗ[ℝ] ℝ) (hL : IsLocallyBoundedCcFunctional L)
     (f : C_c(X, ℝ≥0)) :
-    vectorFunctionalPositiveEnvelope L hL f.toReal = vectorFunctionalEnvelope L hL f :=
+    vectorFunctionalPositiveEnvelope L hL f.toReal = vectorFunctionalEnvelope L f :=
   eq_toRealPositiveLinear_toReal _ _
 
 section RadonMeasure
@@ -261,7 +261,7 @@ theorem riesz_representation_positive_envelope (L : C_c(X, H) →ₗ[ℝ] ℝ)
     (hL : IsLocallyBoundedCcFunctional L) (f : C_c(X, ℝ≥0)) :
     sSup (L '' {ω : C_c(X, H) | ∀ x, ‖ω x‖ ≤ (f x : ℝ)}) =
       ∫ x, (f x : ℝ) ∂vectorFunctionalEnvelopeMeasure L hL := by
-  change vectorFunctionalEnvelope L hL f = _
+  change vectorFunctionalEnvelope L f = _
   rw [vectorFunctionalEnvelopeMeasure,
     ← vectorFunctionalPositiveEnvelope_apply_nonneg L hL f]
   simpa only [toReal_apply] using
@@ -278,10 +278,10 @@ theorem abs_apply_le_integral_vectorFunctionalEnvelopeMeasure
     |L ω| ≤ ∫ x, (f x : ℝ) ∂vectorFunctionalEnvelopeMeasure L hL := by
   rw [← riesz_representation_positive_envelope L hL f, abs_le]
   constructor
-  · have hneg : -L ω ≤ vectorFunctionalEnvelope L hL f := by
+  · have hneg : -L ω ≤ vectorFunctionalEnvelope L f := by
       simpa only [map_neg] using
         le_vectorFunctionalEnvelope L hL f (-ω) (by simpa using hω)
-    change -vectorFunctionalEnvelope L hL f ≤ L ω
+    change -vectorFunctionalEnvelope L f ≤ L ω
     linarith
   · exact le_vectorFunctionalEnvelope L hL f ω hω
 

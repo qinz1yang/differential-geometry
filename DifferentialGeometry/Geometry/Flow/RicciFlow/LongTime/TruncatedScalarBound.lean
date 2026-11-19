@@ -640,7 +640,7 @@ theorem ObservedHistory.hasSpatialCanonicalTimeControl_of_guardedSelection {eps 
     have e := le_max_right (max 1 (6 * Cg)) (2 * Cg / localPropagationRadius C2' ^ 2)
     rw [← hCcdef, div_le_iff₀ (by positivity)] at e
     linarith only [e, mul_comm Cc (localPropagationRadius C2' ^ 2)]
-  have hbudP := pa_bud (Ctime'.coe_nonneg) hCg0
+  have hbudP := pa_bud (Ct := Ctime') hCg0
   have hwseed2 : riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v)
       ((seedTrace n).point j'.castSucc h1 h2) w ≤
       riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
@@ -668,7 +668,7 @@ theorem ObservedHistory.hasSpatialCanonicalTimeControl_of_guardedSelection {eps 
     have hMpos : 0 < max (Cg * R n) (((Kh n).event j').incoming.flow.scalar v x) :=
       lt_of_lt_of_le (mul_pos hCg0 hRn) (le_max_left _ _)
     have hlow := pa_lower (σ := (σ n : ℝ)) hRn (DifferentialGeometry.Analysis.le_max_mul_div
-      (X := ((Kh n).event j').incoming.flow.scalar v x) hCg0 hRn) hβ0 hβ1 hvσ1
+      (X := ((Kh n).event j').incoming.flow.scalar v x) hCg0) hβ0 hβ1 hvσ1
       (le_max_right B 0)
     have hX1 : 1 ≤ max B 0 - σ₁ + 1 := hX1
     exact ⟨hwn.trans hlow, (pa_L hRn hLX hX1).trans hlow, DifferentialGeometry.Analysis.sub_div_div_le_of_sub_mul_le hCg0 hMpos hg⟩
@@ -699,7 +699,7 @@ theorem ObservedHistory.hasSpatialCanonicalTimeControl_of_guardedSelection {eps 
     have hxG := Analysis.Integration.ENNReal.add_le_add_ofReal_div_of_add_le hsR.le e4 (div_nonneg e1 hsR.le) e3 hwseed hwx
     exact Topology.ObservedHistory.windowSeed_pointAnchor hC2 (Kh n) (haT n) (hsT n) (has n)
       (hsmall n) (hclock n) (seedTrace n) (haP n) (hpin n) (y n) hRn (hgood n) j' h1 h2 hv2
-      (DifferentialGeometry.Analysis.le_max_mul_div hCg0 hRn) hCg0 (DifferentialGeometry.Analysis.mul_le_mul_max_div hCg0) hbudP hC1c hΛC hρC hRr hLc hρL hav hvσ
+      (DifferentialGeometry.Analysis.le_max_mul_div hCg0) hCg0 (DifferentialGeometry.Analysis.mul_le_mul_max_div hCg0) hbudP hC1c hΛC hρC hRr hLc hρL hav hvσ
       hσL hlate x ((riemannianEDistOf_triangle _ _ _ _).trans hxG) (DifferentialGeometry.Analysis.le_mul_max_mul_div hCg0) τ hwτ hτv
       hτ1
   refine ⟨?_, ?_, ?_, ?_, ?_⟩

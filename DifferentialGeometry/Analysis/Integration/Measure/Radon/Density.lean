@@ -87,7 +87,7 @@ private theorem exists_hasCompactSupport_eLpNorm_sub_le_of_radon
   · intro f g hf hg
     exact ⟨hf.1.add hg.1, hf.2.add hg.2⟩
 
-theorem compactlySupportedContinuous_dense_Lp {p : ℝ≥0∞} (_hp : 1 ≤ p) (hpfin : p < ∞)
+theorem compactlySupportedContinuous_dense_Lp {p : ℝ≥0∞} (hpfin : p < ∞)
     {f : X → ℝ} (hf : MemLp f p ν) {ε : ℝ≥0∞} (hε : 0 < ε) :
     ∃ g : C_c(X, ℝ), eLpNorm (f - (g : X → ℝ)) p ν < ε := by
   obtain ⟨δ, hδpos, hδε⟩ := exists_between hε
@@ -99,7 +99,7 @@ end MeasureDensity
 
 theorem IsRadonOuterMeasure.compactlySupportedContinuous_dense_Lp
     {μ : OuterMeasure X} (hμ : IsRadonOuterMeasure μ)
-    {p : ℝ≥0∞} (hp : 1 ≤ p) (hpfin : p < ∞) {f : X → ℝ}
+    {p : ℝ≥0∞} (hpfin : p < ∞) {f : X → ℝ}
     (hf : @MemLp X ℝ μ.caratheodory _ _ f p hμ.toCaratheodoryMeasure)
     {ε : ℝ≥0∞} (hε : 0 < ε) :
     ∃ g : C_c(X, ℝ),
@@ -108,7 +108,7 @@ theorem IsRadonOuterMeasure.compactlySupportedContinuous_dense_Lp
   let _ : MeasurableSpace X := μ.caratheodory
   let _ : OpensMeasurableSpace X := ⟨hμ.borel_regular.borel_le_caratheodory⟩
   let _ : Measure.Regular hμ.toCaratheodoryMeasure := hμ.toCaratheodoryMeasure_regular
-  exact MeasureTheory.compactlySupportedContinuous_dense_Lp hp hpfin hf hε
+  exact MeasureTheory.compactlySupportedContinuous_dense_Lp hpfin hf hε
 
 theorem compactlySupportedContinuous_dense_L1_and_isRadon
     [MeasurableSpace X] [BorelSpace X]
@@ -121,7 +121,7 @@ theorem compactlySupportedContinuous_dense_L1_and_isRadon
   have hRadon :=
     isRadonOuterMeasure_of_openSigmaCompact hX (OuterMeasure.measure_toOuterMeasure_isBorelRegular ν) hfin
   let _ : ν.Regular := hRadon.regular_of_toOuterMeasure
-  exact ⟨fun _ hf _ hε => compactlySupportedContinuous_dense_Lp le_rfl (by simp) hf hε,
+  exact ⟨fun _ hf _ hε => compactlySupportedContinuous_dense_Lp (by simp) hf hε,
     ν.toOuterMeasure, hRadon, fun _ _ => rfl⟩
 
 end MeasureTheory

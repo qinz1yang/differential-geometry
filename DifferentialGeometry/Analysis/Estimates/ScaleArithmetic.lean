@@ -50,7 +50,7 @@ theorem mul_le_mul_max_div {Cg Rn X : ℝ} (hCg : 0 < Cg) :
   rw [mul_div_cancel₀ _ hCg.ne']
   exact le_max_left _ _
 
-theorem le_max_mul_div {Cg Rn X : ℝ} (hCg : 0 < Cg) (_hRn : 0 < Rn) :
+theorem le_max_mul_div {Cg Rn X : ℝ} (hCg : 0 < Cg) :
     Rn ≤ max (Cg * Rn) X / Cg := by
   rw [le_div_iff₀ hCg, mul_comm]
   exact le_max_left _ _
