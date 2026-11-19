@@ -14,7 +14,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
-local instance VolumeDensityIntegrability.instMeasurableSpace_differentialGeometry : MeasurableSpace M := borel M
+attribute [local instance] borel
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem integrable_riemannianVolumeMeasure_iff

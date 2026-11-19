@@ -38,7 +38,7 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 private local instance : MeasurableSpace EuN := borel _
 private local instance : BorelSpace EuN := ⟨rfl⟩
-local instance HeatWeakEquationChart.instMeasurableSpaceEuclideanSpaceRealFinFinrank_differentialGeometry : MeasurableSpace EuStd :=
+private local instance : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
 private theorem integral_mul_add_mul_chartPullback_eq_integral

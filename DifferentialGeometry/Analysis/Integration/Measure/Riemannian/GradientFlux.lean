@@ -20,7 +20,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M]
   {T : Type*} [TopologicalSpace T] [MeasurableSpace T] [OpensMeasurableSpace T]
 
-local instance GradientFlux.instMeasurableSpace_differentialGeometry : MeasurableSpace M := borel M
+attribute [local instance] borel
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem integrable_integral_mul_inner_gradientFun_family

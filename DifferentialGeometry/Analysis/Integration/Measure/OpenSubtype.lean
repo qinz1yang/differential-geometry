@@ -26,9 +26,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-local instance OpenSubtype.instMeasurableSpace_differentialGeometry : MeasurableSpace M := borel M
+attribute [local instance] borel
 private local instance : BorelSpace M := ⟨rfl⟩
-local instance OpenSubtype.instMeasurableSpaceSubtype_differentialGeometry
+local instance borelMeasurableSpaceOpens
     (U : TopologicalSpace.Opens M) : MeasurableSpace U := borel U
 private local instance (U : TopologicalSpace.Opens M) : BorelSpace U := ⟨rfl⟩
 

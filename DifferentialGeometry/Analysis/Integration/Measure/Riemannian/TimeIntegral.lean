@@ -21,7 +21,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {T : Type*} [MeasurableSpace T]
   {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-local instance TimeIntegral.instMeasurableSpace_differentialGeometry : MeasurableSpace M := borel M
+attribute [local instance] borel
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem aestronglyMeasurable_integral_riemannianVolumeMeasure

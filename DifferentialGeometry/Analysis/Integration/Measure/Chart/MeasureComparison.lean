@@ -1334,7 +1334,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-local instance MeasureComparison.instMeasurableSpace_differentialGeometry_3 : MeasurableSpace M := borel M
+attribute [local instance] borel
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem lintegral_chartPushedRaw_le_const_mul_lintegral_riemannianMeasure_uniform

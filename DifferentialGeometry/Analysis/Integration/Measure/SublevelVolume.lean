@@ -107,7 +107,7 @@ private def strictSublevelPartialDiffeomorph (f : M → ℝ) (a : ℝ)
       exact congrArg Subtype.val (e.right_inv hy)
     exact hs.contMDiffWithinAt.of_le (by norm_num)
 
-local instance SublevelVolume.instMeasurableSpace_differentialGeometry : MeasurableSpace M := borel M
+attribute [local instance] borel
 private local instance : BorelSpace M := ⟨rfl⟩
 local instance instMeasurableSpaceSublevelVolume (f : M → ℝ) (a : ℝ) : MeasurableSpace (SublevelSpace f a) :=
   borel (SublevelSpace f a)

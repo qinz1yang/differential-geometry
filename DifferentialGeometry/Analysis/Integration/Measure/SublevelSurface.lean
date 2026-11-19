@@ -31,12 +31,12 @@ variable {m : ℕ} {H : Type} [TopologicalSpace H] {M : Type} [TopologicalSpace 
   [ChartedSpace H M] (I : ModelWithCorners ℝ (MorseModel (m + 1)) H)
   [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-local instance SublevelSurface.instMeasurableSpace_differentialGeometry : MeasurableSpace M := borel M
+attribute [local instance] borel
 private local instance : BorelSpace M := ⟨rfl⟩
 private local instance (f : M → ℝ) (a : ℝ) : MeasurableSpace (SublevelSpace f a) :=
   borel (SublevelSpace f a)
 private local instance (f : M → ℝ) (a : ℝ) : BorelSpace (SublevelSpace f a) := ⟨rfl⟩
-local instance SublevelSurface.instMeasurableSpaceLevelSetSpace_differentialGeometry
+local instance borelMeasurableSpaceLevelSetSpace
     (f : M → ℝ) (a : ℝ) : MeasurableSpace (LevelSetSpace f a) :=
   borel (LevelSetSpace f a)
 private local instance (f : M → ℝ) (a : ℝ) : BorelSpace (LevelSetSpace f a) := ⟨rfl⟩

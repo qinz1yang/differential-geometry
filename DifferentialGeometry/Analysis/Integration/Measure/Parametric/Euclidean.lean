@@ -29,7 +29,7 @@ open MeasureTheory Set Manifold
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-local instance Euclidean.instMeasurableSpace_differentialGeometry : MeasurableSpace E := borel E
+attribute [local instance] borel
 local instance Euclidean.instBorelSpaceEuclidean_differentialGeometry : BorelSpace E := ⟨rfl⟩
 
 theorem riemannianVolumeMeasure_euclideanMetric_image_eq
