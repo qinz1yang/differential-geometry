@@ -807,7 +807,7 @@ theorem normalForm_zeroRS (g : SmoothRiemannianMetric I M) (r : ℕ)
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
-theorem normalForm_of_baseRS (g : SmoothRiemannianMetric I M) (r : ℕ)
+theorem normalFormRS_of_base (g : SmoothRiemannianMetric I M) (r : ℕ)
     (op : ∀ (p rr : ℕ), SmoothCcTensor g r rr → SmoothCcTensor g r (rr + p))
     (covGrad_op : ∀ (p rr : ℕ) (W : SmoothCcTensor g r rr),
       covGrad g r (rr + p) (op p rr W) =
@@ -895,7 +895,7 @@ theorem normalForm_of_base (g : SmoothRiemannianMetric I M)
     (p : ℕ) : ∀ r : ℕ, IsIteratedCovGradNormalForm (I := I) (M := M) g op p r := by
   intro r
   refine (normalFormRS_zero_iff (I := I) (M := M) g op p r).mp ?_
-  exact normalForm_of_baseRS (I := I) (M := M) (g := g) 0 op covGrad_op Φ₀
+  exact normalFormRS_of_base (I := I) (M := M) (g := g) 0 op covGrad_op Φ₀
     (fun rr W => by rw [hbase rr W, ← operatorFieldComposition_zero_eq_operatorFieldApply]) p r
 
 end Spectral
@@ -993,10 +993,10 @@ theorem exists_normalForm_and_jetBound (g : SmoothRiemannianMetric I M) (r : ℕ
               riemannianFiberNormSq (I := I) (M := M) g r (rr + k) x
                 ((iteratedCovGrad g r rr k W).toSection x) := by
   constructor
-  · exact normalForm_of_baseRS (I := I) (M := M) g r op hrec A₀ hbase
+  · exact normalFormRS_of_base (I := I) (M := M) g r op hrec A₀ hbase
   · intro p rr
     exact exists_jet_bound_of_isOperatorNormalForm (I := I) (M := M) g r op p rr
-      (normalForm_of_baseRS (I := I) (M := M) g r op hrec A₀ hbase p rr)
+      (normalFormRS_of_base (I := I) (M := M) g r op hrec A₀ hbase p rr)
 
 end Connection
 end Geometry

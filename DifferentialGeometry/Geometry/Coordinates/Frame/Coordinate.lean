@@ -805,7 +805,7 @@ namespace LocalChartAt
 namespace Frame
 
 omit [CompleteSpace 𝕜] in
-theorem default_comp0S {s : ℕ} {x₀ : M}
+theorem defaultFrame_comp0S_eq_coordComponent {s : ℕ} {x₀ : M}
     (A : Tensor0SSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) s x₀)
     (slots : Fin s -> CoordinateIdx (𝕜 := 𝕜) E) :
     (LocalChartAt.defaultFrame (I := I) x₀).comp0S
@@ -815,7 +815,7 @@ theorem default_comp0S {s : ℕ} {x₀ : M}
     LocalChartAt.defaultFrame, coordComponent0SAt, coordinateFrameAtToBasis,
     coordinateFrameAtBasis]
 
-theorem default_compRS {r s : ℕ} {x₀ : M}
+theorem defaultFrame_compRS_eq_coordComponent {r s : ℕ} {x₀ : M}
     (T : TensorRSSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r s x₀)
     (upper : Fin r -> CoordinateIdx (𝕜 := 𝕜) E)
     (lower : Fin s -> CoordinateIdx (𝕜 := 𝕜) E) :

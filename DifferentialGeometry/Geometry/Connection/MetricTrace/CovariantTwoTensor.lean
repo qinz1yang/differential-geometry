@@ -538,7 +538,7 @@ theorem differential_metricTrace_eq_trace_totalNabla_inBasis
             inner0S (I := I) g y 2
               (Tensor0SBundle.metricTensorField (I := I) g y) (A y) := by
       funext y
-      simp [traceA, metricTracePair0SAt, metricTrace_metricField_eq0S]
+      simp [traceA, metricTracePair0SAt, metricTensorField_eq_metricTensor0S]
     have hzero :
         inner0S (I := I) g x 2
           (0 : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
@@ -562,7 +562,7 @@ theorem differential_metricTrace_eq_trace_totalNabla_inBasis
     rw [hfun]
     rw [hinner, hmetric]
     rw [hzero]
-    simp [metricTracePair0SAt, metricTrace_metricField_eq0S]
+    simp [metricTracePair0SAt, metricTensorField_eq_metricTensor0S]
   have hnabla :
       ∀ i j : Idx,
         nablaA (vec3 (I := I) X (basis i) (basis j)) =

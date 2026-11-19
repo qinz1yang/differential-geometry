@@ -216,7 +216,7 @@ theorem ricci_unitQuad_le_of_trace
   calc |Ric (vec2 (I := I) u u)| ≤ (n : Real) * ((n : Real) * B) := hmain
     _ = (n : Real) ^ 2 * B := by ring
 
-theorem tensor02_quadForm_abs_le_normSq0S
+theorem tensor02_quadForm_abs_le_normSq
     (g : SmoothRiemannianMetric I M) {x : M}
     (T : Tensor02At (I := I) (M := M) x) (v : TangentSpace I x) :
     |T (vec2 (I := I) v v)|

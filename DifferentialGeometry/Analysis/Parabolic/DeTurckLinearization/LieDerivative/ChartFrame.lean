@@ -71,7 +71,7 @@ private lemma differentiableAt_chartE_pullback_W_alpha
         (extChartAt I α).symm) (extChartAt I α x) := by
   classical
   have hW_at : MDiffAt (T% fun y => W y) x := W.mdifferentiableAt
-  exact differentiableAt_chartE_pullback_of_MDiff (I := I) α hx hW_at
+  exact differentiableAt_chartE_pullback_of_mdifferentiableAt (I := I) α hx hW_at
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in

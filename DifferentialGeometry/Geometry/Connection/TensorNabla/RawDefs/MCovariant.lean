@@ -29,7 +29,7 @@ section SmoothVectorFieldRSNabla
 variable [IsManifold I 1 M] [IsManifold I (n + 1) M]
 
 omit [IsManifold I n M] [IsManifold I (n + 1) M] in
-theorem modelAt_mcovRS {r s : ℕ}
+theorem modelAt_mcovariantDeriv {r s : ℕ}
     (X : ContMDiffSection I E n (TangentSpace I : M → Type _))
     (ΓX : E → E →L[𝕜] E)
     (T : TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)

@@ -56,7 +56,7 @@ theorem curvatureOperatorLowerBoundAt_iff_le_leastCurvatureOperatorEigenvalueAt
   rw [curvatureOperatorLowerBoundAt_iff_neg_leastCurvatureOperatorEigenvalueAt_le basis horth]
   constructor <;> intro h <;> linarith
 
-theorem curvatureOperatorLowerBoundAt_sqrt_normSq0S
+theorem curvatureOperatorLowerBoundAt_sqrt_normSq
     [FiniteDimensional Real E]
     (g : SmoothRiemannianMetric I M) (x : M)
     (hdim : Module.finrank Real (TangentSpace I x) = 3)
@@ -104,7 +104,7 @@ theorem exists_curvatureOperatorLowerBoundAt_metricRm04
   obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := I) g x hdimx
   rw [curvatureOperatorLowerBoundAt_iff_le_leastCurvatureOperatorEigenvalueAt
     (I := I) g x basis horth]
-  have h := curvatureOperatorLowerBoundAt_sqrt_normSq0S (I := I) g x hdimx
+  have h := curvatureOperatorLowerBoundAt_sqrt_normSq (I := I) g x hdimx
     ⟨metricRm04 (I := I) g x,
       metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) g x⟩
   rw [curvatureOperatorLowerBoundAt_iff_le_leastCurvatureOperatorEigenvalueAt

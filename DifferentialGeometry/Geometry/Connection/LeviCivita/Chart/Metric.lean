@@ -153,7 +153,7 @@ private lemma chartReprComp_differentiableAt
   have hY_pull : DifferentiableAt ℝ
       (chartESectionRepr (I := I) α Y ∘ (extChartAt I α).symm)
       (extChartAt I α x) :=
-    differentiableAt_chartE_pullback_of_MDiff (I := I) α hx hY
+    differentiableAt_chartE_pullback_of_mdifferentiableAt (I := I) α hx hY
   exact differentiableAt_repr_comp hY_pull i
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -171,7 +171,7 @@ private lemma chartReprComp_fderiv_apply
   set ci : E →L[ℝ] ℝ := ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap
   have hfun : chartReprComp (I := I) α Y i = ci ∘ fE := rfl
   have hfE_diff : DifferentiableAt ℝ fE (extChartAt I α x) :=
-    differentiableAt_chartE_pullback_of_MDiff (I := I) α hx hY
+    differentiableAt_chartE_pullback_of_mdifferentiableAt (I := I) α hx hY
   have hci_diff : DifferentiableAt ℝ ci (fE (extChartAt I α x)) := ci.differentiableAt
   have hcomp : fderiv ℝ (ci ∘ fE) (extChartAt I α x) =
       (fderiv ℝ ci (fE (extChartAt I α x))).comp (fderiv ℝ fE (extChartAt I α x)) :=

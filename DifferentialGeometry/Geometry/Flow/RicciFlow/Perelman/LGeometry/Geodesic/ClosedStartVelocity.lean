@@ -195,7 +195,7 @@ private theorem exists_slab_gradient_ricci_bounds [CompactSpace M]
     have h := abs_scalarDifferential_le_of_curvature_jet S x hfirst V
     rw [inner_gradientFun, DifferentialGeometry.mvfderiv_real_eq_mfderiv]
     exact h
-  · have h := tensor02_quadForm_abs_le_normSq0S (S.base.metric t) (S.ricciAt t x) V
+  · have h := tensor02_quadForm_abs_le_normSq (S.base.metric t) (S.ricciAt t x) V
     have hroot : Real.sqrt (Tensor0SBundle.normSq0S (S.base.metric t) x 2 (S.ricciAt t x)) ≤
         Real.sqrt BR := Real.sqrt_le_sqrt (hric t ht x)
     have hV := metric_inner_self_nonneg (S.base.metric t) x V

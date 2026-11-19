@@ -32,7 +32,7 @@ theorem curvatureDerivativeNorm_nonneg (g : SmoothRiemannianMetric I M) (k : ℕ
     0 ≤ curvatureDerivativeNorm g k x := Real.sqrt_nonneg _
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem curvatureDerivativeNorm_sq_eq_normSq0S (g : SmoothRiemannianMetric I M) (k : ℕ) (x : M) :
+theorem curvatureDerivativeNorm_sq_eq_normSq (g : SmoothRiemannianMetric I M) (k : ℕ) (x : M) :
     curvatureDerivativeNorm g k x ^ 2 = normSq0S g x (4 + k)
       (iteratedMetricCovariantDerivative g 4 (metricRm04At g) k x) :=
   tensor0SFiberNorm_sq_eq_normSq0S g x _ _

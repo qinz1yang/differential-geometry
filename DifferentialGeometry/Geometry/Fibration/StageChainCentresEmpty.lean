@@ -107,20 +107,18 @@ theorem markedPatch_eq_empty_of_centres_empty (C : StageChain P Kj Ξ Γ S eg c 
   rw [C.zeroSet_eq_empty_of_centres_empty h] at hw'
   exact hw'
 
-theorem markedBase_subset_zeroSet_BASP (C : StageChain P Kj Ξ Γ S eg c cw) (st : Fin 3) :
-    C.markedBase st ⊆ (C.slot st).zeroSet := by
-  fin_cases st
-  · change (⋃ j, C.circlePatch j) ⊆ (C.slot 0).zeroSet
-    exact Set.iUnion_subset fun j w hw => hw.1
-  · change (⋃ j, C.edgePatch j) ⊆ (C.slot 1).zeroSet
-    exact Set.iUnion_subset fun j w hw => hw.1
-  · change (⋃ j, C.slimPatch j) ⊆ (C.slot 2).zeroSet
-    exact Set.iUnion_subset fun j w hw => hw.1
-
 theorem markedBase_eq_empty_of_centres_empty (C : StageChain P Kj Ξ Γ S eg c cw)
-    {st : Fin 3} (h : gafStageCentres P st = ∅) : C.markedBase st = ∅ :=
-  Set.eq_empty_of_subset_empty
-    ((C.markedBase_subset_zeroSet_BASP st).trans (C.zeroSet_eq_empty_of_centres_empty h).le)
+    {st : Fin 3} (h : gafStageCentres P st = ∅) : C.markedBase st = ∅ := by
+  refine Set.eq_empty_of_subset_empty ?_
+  have hsub : C.markedBase st ⊆ (C.slot st).zeroSet := by
+    fin_cases st
+    · change (⋃ j, C.circlePatch j) ⊆ (C.slot 0).zeroSet
+      exact Set.iUnion_subset fun j w hw => hw.1
+    · change (⋃ j, C.edgePatch j) ⊆ (C.slot 1).zeroSet
+      exact Set.iUnion_subset fun j w hw => hw.1
+    · change (⋃ j, C.slimPatch j) ⊆ (C.slot 2).zeroSet
+      exact Set.iUnion_subset fun j w hw => hw.1
+  exact hsub.trans (C.zeroSet_eq_empty_of_centres_empty h).le
 
 theorem finalBase_eq_empty_of_centres_empty (C : StageChain P Kj Ξ Γ S eg c cw)
     {st : Fin 3} (h : gafStageCentres P st = ∅) : C.finalBase st = ∅ := by

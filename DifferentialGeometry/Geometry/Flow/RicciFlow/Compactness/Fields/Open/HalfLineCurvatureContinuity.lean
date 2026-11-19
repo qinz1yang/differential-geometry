@@ -153,7 +153,7 @@ private theorem chartBasisVecFiber_subtype_contMDiffAt
         (z : P.M))).symm
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] in
-theorem gSeqExt_rm04At
+theorem gSeqExt_metricCurvatureAt
     (R : letI : TopologicalSpace P.M := P.topology
       letI : ChartedSpace H P.M := P.charted
       letI : IsManifold I ∞ P.M := P.smooth
@@ -480,7 +480,7 @@ theorem gSeqExt_metricRm04At_contOn
           (fun a : Fin 4 => v a q) := by simp only [hrmMetric]
     _ = metricRm04At (I := I) (gSeqExt (I := I) Φ R bf hsrc htgt k q.1.1) q.1.2
           (fun a : Fin 4 => v a q) := by
-          exact (gSeqExt_rm04At (I := I) Φ R bf hsrc htgt k q.1.1 q.1.2 q.2.2.2
+          exact (gSeqExt_metricCurvatureAt (I := I) Φ R bf hsrc htgt k q.1.1 q.1.2 q.2.2.2
             (fun a : Fin 4 => v a q)).symm
     _ = metricRm04At (I := I) (gSeqExt (I := I) Φ R bf hsrc htgt k q.1.1) q.1.2
           (fun a : Fin 4 =>

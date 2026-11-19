@@ -105,7 +105,7 @@ private lemma deriv_chartE_repr_comp_curve_eq
   have hgood : α ∈ chartLeviCivitaGoodSet (I := I) α :=
     self_mem_chartLeviCivitaGoodSet (I := I) (α := α)
   have hf_diff : DifferentiableAt ℝ f (extChartAt I α (γ r₀)) :=
-    differentiableAt_chartE_pullback_of_MDiff (I := I) α hgood hX
+    differentiableAt_chartE_pullback_of_mdifferentiableAt (I := I) α hgood hX
   have hu_hd : HasDerivAt u (deriv u r₀) r₀ :=
     ((contDiffAt_chartCurve (I := I) hγ r₀).differentiableAt (by simp)).hasDerivAt
   have hxu : u r₀ = extChartAt I α (γ r₀) := by rw [hu_def, chartCurve_def]

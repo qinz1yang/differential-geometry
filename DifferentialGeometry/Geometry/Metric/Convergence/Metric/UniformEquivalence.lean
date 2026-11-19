@@ -162,7 +162,7 @@ theorem metricQuadFormDiff_le_metricDerivNorm
         Tensor0SBundle.Tensor0SSpace.sub_apply 2 x _ _ _
       _ = gk.inner x v v - gInf.inner x v v := by rw [hk, hI]
   have hbound :=
-    DifferentialGeometry.Geometry.Curvature.tensor02_quadForm_abs_le_normSq0S
+    DifferentialGeometry.Geometry.Curvature.tensor02_quadForm_abs_le_normSq
       (I := I) gRef (metricDiffCovDerivAt (I := I) 0 gk gInf gRef x) v
   rw [heval] at hbound
   rw [metricDerivNorm]

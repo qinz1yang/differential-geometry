@@ -928,7 +928,7 @@ theorem nablaRSFun_eval_moving {r s : ℕ}
       dsimp only [F]
       unfold nablaRSFun TensorLieDeriv.mcovariantDerivTensorRSFromConnection
         TensorLieDeriv.mcovariantDerivTensorRSWithinFromConnection
-      rw [TensorLieDeriv.modelAt_mcovRS]
+      rw [TensorLieDeriv.modelAt_mcovariantDeriv]
       simp only [Tm, Set.preimage_univ, Set.univ_inter]
       rfl
     calc

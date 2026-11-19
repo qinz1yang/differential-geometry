@@ -118,7 +118,7 @@ private lemma differentiableAt_chartE_pullback_self
   have hx_good : x ∈ chartLeviCivitaGoodSet (I := I) x :=
     self_mem_chartLeviCivitaGoodSet (I := I) (α := x)
   have hW_at : MDiffAt (T% fun y => W y) x := W.mdifferentiableAt
-  exact differentiableAt_chartE_pullback_of_MDiff (I := I) x hx_good hW_at
+  exact differentiableAt_chartE_pullback_of_mdifferentiableAt (I := I) x hx_good hW_at
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in

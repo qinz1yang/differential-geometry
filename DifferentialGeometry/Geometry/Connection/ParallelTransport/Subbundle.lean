@@ -54,7 +54,7 @@ private theorem sectionAlongCurve_chartRepAt_differentiableAt
   have hgood : α ∈ chartLeviCivitaGoodSet (I := I) α :=
     self_mem_chartLeviCivitaGoodSet (I := I) α
   have hf : DifferentiableAt ℝ f (extChartAt I α (γ t)) :=
-    differentiableAt_chartE_pullback_of_MDiff (I := I) α hgood
+    differentiableAt_chartE_pullback_of_mdifferentiableAt (I := I) α hgood
       hs
   have hu : DifferentiableAt ℝ u t := by
     have hchart : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E)

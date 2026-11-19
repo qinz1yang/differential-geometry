@@ -278,7 +278,7 @@ lemma chartLeviCivita_apply (g : SmoothRiemannianMetric I M)
   rw [chartLeviCivitaInnerCLM_apply]
 
 omit [FiniteDimensional ℝ E] in
-lemma differentiableAt_chartE_pullback_of_MDiff
+lemma differentiableAt_chartE_pullback_of_mdifferentiableAt
     (α : M) {σ : Π x : M, TangentSpace I x} {x : M}
     (hx : x ∈ chartLeviCivitaGoodSet (I := I) α)
     (hσ : MDiffAt (T% σ) x) :
@@ -317,11 +317,11 @@ lemma chartLeviCivita_add (g : SmoothRiemannianMetric I M) (α : M)
   have hdiff_σ : DifferentiableAt ℝ
       (chartESectionRepr (I := I) α σ ∘ (extChartAt I α).symm)
       (extChartAt I α x) :=
-    differentiableAt_chartE_pullback_of_MDiff (I := I) α hx hσ
+    differentiableAt_chartE_pullback_of_mdifferentiableAt (I := I) α hx hσ
   have hdiff_σ' : DifferentiableAt ℝ
       (chartESectionRepr (I := I) α σ' ∘ (extChartAt I α).symm)
       (extChartAt I α x) :=
-    differentiableAt_chartE_pullback_of_MDiff (I := I) α hx hσ'
+    differentiableAt_chartE_pullback_of_mdifferentiableAt (I := I) α hx hσ'
   have hfderiv_split :
       fderiv ℝ
           (chartESectionRepr (I := I) α (σ + σ') ∘ (extChartAt I α).symm)
@@ -386,7 +386,7 @@ lemma chartLeviCivita_leibniz (g : SmoothRiemannianMetric I M) (α : M)
   have hdiff_σ : DifferentiableAt ℝ
       (chartESectionRepr (I := I) α σ ∘ (extChartAt I α).symm)
       (extChartAt I α x) :=
-    differentiableAt_chartE_pullback_of_MDiff (I := I) α hx hσ
+    differentiableAt_chartE_pullback_of_mdifferentiableAt (I := I) α hx hσ
   have hdiff_f : DifferentiableAt ℝ (f ∘ (extChartAt I α).symm)
       (extChartAt I α x) := by
     have hxsrc : x ∈ (extChartAt I α).source := by

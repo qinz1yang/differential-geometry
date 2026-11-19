@@ -58,7 +58,7 @@ private theorem deriv_repr_comp_at
   have hY : MDiffAt (T% (fun x : M => Y x)) (gamma t) :=
     Y.mdifferentiableAt
   have hf_diff : DifferentiableAt ℝ f (extChartAt I a (gamma t)) :=
-    differentiableAt_chartE_pullback_of_MDiff (I := I) a hgood hY
+    differentiableAt_chartE_pullback_of_mdifferentiableAt (I := I) a hgood hY
   have hu_hd : HasDerivAt u (deriv u t) t := by
     have hchart : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞
         (fun s => extChartAt I a (gamma s)) t :=

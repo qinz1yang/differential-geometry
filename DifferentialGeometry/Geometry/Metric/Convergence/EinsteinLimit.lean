@@ -45,7 +45,7 @@ theorem ricciDefectSet_bddAbove (g : SmoothRiemannianMetric I M) (p : M) :
   have hq : ∀ u : TangentSpace I p, |ricciTensor g p u u| ≤ C * g.inner p u u := by
     intro u
     rw [← metricRicciAt_apply_eq_ricciTensor]
-    exact tensor02_quadForm_abs_le_normSq0S g (metricRicciAt g p) u
+    exact tensor02_quadForm_abs_le_normSq g (metricRicciAt g p) u
   refine ⟨2 * C + 1, ?_⟩
   rintro r ⟨v, w, hv, hw, rfl⟩
   have hsym := ricciTensor_symm g p v w

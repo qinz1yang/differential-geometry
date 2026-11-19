@@ -90,7 +90,7 @@ theorem curvatureDerivativeNorm_zero_sq_eq_of_constant_sectional_numerator
         κ * (g.inner x u u * g.inner x v v - g.inner x u v ^ 2)) :
     curvatureDerivativeNorm g 0 x ^ 2 =
       2 * (Module.finrank ℝ E : ℝ) * ((Module.finrank ℝ E : ℝ) - 1) * κ ^ 2 := by
-  rw [curvatureDerivativeNorm_sq_eq_normSq0S]
+  rw [curvatureDerivativeNorm_sq_eq_normSq]
   exact normSq0S_metricRm04At_eq_of_constant_sectional_numerator g x κ hsec
 
 theorem curvatureDerivativeNorm_zero_sq_eq_three_quarters_of_constant_sectional_neg_quarter

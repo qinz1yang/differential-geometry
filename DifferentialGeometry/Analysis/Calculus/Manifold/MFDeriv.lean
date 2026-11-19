@@ -71,7 +71,7 @@ theorem chartRepAt_section_differentiableAt (γ : ℝ → M) {t : ℝ}
   have hgood : α ∈ chartLeviCivitaGoodSet (I := I) α :=
     self_mem_chartLeviCivitaGoodSet (I := I) α
   have hf : DifferentiableAt ℝ f (extChartAt I α (γ t)) :=
-    differentiableAt_chartE_pullback_of_MDiff (I := I) α hgood hs
+    differentiableAt_chartE_pullback_of_mdifferentiableAt (I := I) α hgood hs
   have hu : DifferentiableAt ℝ u t := by
     have hchart : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun r => extChartAt I α (γ r)) t :=
       (mdifferentiableAt_extChartAt (I := I) (mem_chart_source H (γ t))).comp t hγ

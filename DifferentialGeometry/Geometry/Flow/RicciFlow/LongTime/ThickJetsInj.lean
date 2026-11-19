@@ -105,7 +105,7 @@ theorem hinj_of_supplies
       Real.sqrt (Tensor0SBundle.normSq0S X.metric y 4 (metricRm04At X.metric y)) ≤ max C 1 := by
     intro y hy
     have h1 := hC (S.slices n) hT' y (hn y hy)
-    have hsq := curvatureDerivativeNorm_sq_eq_normSq0S (S.slices n).normalizedMetric 0 y
+    have hsq := curvatureDerivativeNorm_sq_eq_normSq (S.slices n).normalizedMetric 0 y
     have h0 := curvatureDerivativeNorm_nonneg (S.slices n).normalizedMetric 0 y
     have hrw : Real.sqrt (Tensor0SBundle.normSq0S X.metric y 4 (metricRm04At X.metric y)) =
         curvatureDerivativeNorm (S.slices n).normalizedMetric 0 y := by

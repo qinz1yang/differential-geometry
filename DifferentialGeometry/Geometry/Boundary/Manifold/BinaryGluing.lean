@@ -434,10 +434,6 @@ theorem unitIntervalBinaryCollaredGluing_blocks_ne :
       BoundaryComponent.sumInr (I := 𝓡∂ 1) unitIntervalBinaryCollaredGluing.right :=
   BinaryCollaredGluing.blocks_ne unitIntervalBinaryCollaredGluing
 
-theorem unitIntervalBinaryCollaredGluing_t2Space :
-    T2Space (Quotient unitIntervalBinaryCollaredGluing.toBoundaryGluing.setoid) :=
-  BinaryCollaredGluing.t2Space_quotient unitIntervalBinaryCollaredGluing
-
 theorem unitIntervalCollaredGluing_notMem_carrier :
     (⟨1 / 2, by norm_num⟩ : Icc (0 : ℝ) 1) ∉
       BoundaryComponent.carrier (unitIntervalCollaredGluing.left 0) ∪

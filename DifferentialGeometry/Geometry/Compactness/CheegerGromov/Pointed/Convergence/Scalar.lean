@@ -88,7 +88,7 @@ theorem pointedScalar_tendstoUniformlyOn_of_canonical_metric_convergence
   have hKb (x : L.M) (hx : x ∈ K) (v : TangentSpace I x) :
       |ricciTensor (I := I) L.metric x v v| ≤ Kb * L.metric.inner x v v := by
     rw [← metricRicciAt_apply_eq_ricciTensor (I := I) L.metric x v v]
-    exact (tensor02_quadForm_abs_le_normSq0S L.metric (metricRicciAt L.metric x) v).trans
+    exact (tensor02_quadForm_abs_le_normSq L.metric (metricRicciAt L.metric x) v).trans
       (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (hA x hx) hn)
         (metric_inner_self_nonneg L.metric x v))
   apply Metric.tendstoUniformlyOn_iff.mpr
@@ -237,7 +237,7 @@ theorem pointedScalar_tendsto_of_canonical_metric_convergence
   have hKb (v : TangentSpace I x) :
       |ricciTensor (I := I) L.metric x v v| ≤ Kb * L.metric.inner x v v := by
     rw [← metricRicciAt_apply_eq_ricciTensor (I := I) L.metric x v v]
-    exact tensor02_quadForm_abs_le_normSq0S L.metric (metricRicciAt (I := I) L.metric x) v
+    exact tensor02_quadForm_abs_le_normSq L.metric (metricRicciAt (I := I) L.metric x) v
   apply Metric.tendsto_atTop.mpr
   intro epsilon hepsilon
   let delta : ℝ := min 1 (min (1 / (2 * (n + 1))) (epsilon / (B + 1)))
