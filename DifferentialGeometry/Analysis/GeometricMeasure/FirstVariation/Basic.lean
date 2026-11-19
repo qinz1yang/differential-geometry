@@ -206,6 +206,11 @@ def isFirstVariationPolarRepresentation (V : Varifold n U)
 def isStationary (V : Varifold n U) : Prop :=
   ∀ X : TestVectorField (E := E) U, V.firstVariation X = 0
 
+def hasMeanCurvature (V : Varifold n U) (H : E → E) : Prop :=
+  LocallyIntegrableOn H U V.weight ∧
+    ∀ X : TestVectorField (E := E) U,
+      V.firstVariation X = -∫ x, inner ℝ (X x) (H x) ∂V.weight
+
 theorem isStationary_iff (V : Varifold n U) : V.isStationary ↔
     ∀ X : E → E,
       ContDiff ℝ 1 X → HasCompactSupport X → tsupport X ⊆ U →

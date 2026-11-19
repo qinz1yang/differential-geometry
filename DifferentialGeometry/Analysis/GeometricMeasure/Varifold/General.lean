@@ -255,6 +255,49 @@ def isIntegral (V : Varifold n U) : Prop :=
   ∃ M θ, V.isVarifoldOf M θ ∧
     ∀ᵐ x ∂((μHE[n] : Measure E).restrict M), ∃ k : ℕ, θ x = k
 
+open scoped CompactlySupported in
+def isApproxTangentAt (V : Varifold n U) (x : E) (P : Grassmannian n E) : Prop :=
+  ∃ c : ℝ, 0 < c ∧ ∀ f : C_c(E, ℝ),
+    Tendsto (fun t : ℝ ↦ (t ^ n)⁻¹ * ∫ y, f (t⁻¹ • (y - x)) ∂V.weight) (𝓝[>] 0)
+      (𝓝 (c * ∫ y in (P.toSubmodule : Set E), f y ∂μHE[n]))
+
+theorem isApproxTangentAt.unique {V : Varifold n U} {x : E} {P Q : Grassmannian n E}
+    (hP : V.isApproxTangentAt x P) (hQ : V.isApproxTangentAt x Q) : P = Q := by
+  obtain ⟨c, hc, hPlim⟩ := hP
+  obtain ⟨c', hc', hQlim⟩ := hQ
+  let := Rectifiable.regular_euclideanHausdorffMeasure_restrict_submodule P.finrank_eq
+  let := Rectifiable.regular_euclideanHausdorffMeasure_restrict_submodule Q.finrank_eq
+  have hmeas : ENNReal.ofReal c • (μHE[n] : Measure E).restrict (P.toSubmodule : Set E) =
+      ENNReal.ofReal c' • (μHE[n] : Measure E).restrict (Q.toSubmodule : Set E) := by
+    let : (ENNReal.ofReal c • (μHE[n] : Measure E).restrict (P.toSubmodule : Set E)).Regular :=
+      .smul ENNReal.ofReal_ne_top
+    let : (ENNReal.ofReal c' • (μHE[n] : Measure E).restrict (Q.toSubmodule : Set E)).Regular :=
+      .smul ENNReal.ofReal_ne_top
+    refine Measure.ext_of_integral_eq_on_compactlySupported fun f ↦ ?_
+    rw [integral_smul_measure, integral_smul_measure, ENNReal.toReal_ofReal hc.le,
+      ENNReal.toReal_ofReal hc'.le, smul_eq_mul, smul_eq_mul]
+    exact tendsto_nhds_unique (hPlim f) (hQlim f)
+  have hsupp (a : ℝ≥0∞) (μ : Measure E) (ha : a ≠ 0) : (a • μ).support = μ.support :=
+    Measure.smul_absolutelyContinuous.support_mono.antisymm
+      (Measure.absolutelyContinuous_smul ha).support_mono
+  apply Grassmannian.ext
+  apply SetLike.ext'
+  calc (P.toSubmodule : Set E)
+      = ((μHE[n] : Measure E).restrict (P.toSubmodule : Set E)).support :=
+        (Rectifiable.support_euclideanHausdorffMeasure_restrict_submodule P.finrank_eq).symm
+    _ = (ENNReal.ofReal c • (μHE[n] : Measure E).restrict (P.toSubmodule : Set E)).support :=
+        (hsupp _ _ (ENNReal.ofReal_pos.2 hc).ne').symm
+    _ = (ENNReal.ofReal c' • (μHE[n] : Measure E).restrict (Q.toSubmodule : Set E)).support := by
+        rw [hmeas]
+    _ = ((μHE[n] : Measure E).restrict (Q.toSubmodule : Set E)).support :=
+        hsupp _ _ (ENNReal.ofReal_pos.2 hc').ne'
+    _ = (Q.toSubmodule : Set E) :=
+        Rectifiable.support_euclideanHausdorffMeasure_restrict_submodule Q.finrank_eq
+
+def approxTangentAt (V : Varifold n U) (x : E) (hx : ∃ P, V.isApproxTangentAt x P) :
+    Grassmannian n E :=
+  Classical.choose hx
+
 end Varifold
 
 namespace Varifold

@@ -1934,8 +1934,11 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.FirstVariation.Jaco
 public import DifferentialGeometry.Analysis.GeometricMeasure.FirstVariation.JacobianDerivative
 public import DifferentialGeometry.Analysis.GeometricMeasure.FirstVariation.LocalBounds
 public import DifferentialGeometry.Analysis.GeometricMeasure.FirstVariation.MeanCurvatureBoundary
+public import DifferentialGeometry.Analysis.GeometricMeasure.FirstVariation.PieceAreaVariation
+public import DifferentialGeometry.Analysis.GeometricMeasure.FirstVariation.RadialField
 public import DifferentialGeometry.Analysis.GeometricMeasure.FirstVariation.Representation
 public import DifferentialGeometry.Analysis.GeometricMeasure.FirstVariation.RieszRepresentation
+public import DifferentialGeometry.Analysis.GeometricMeasure.FirstVariation.Stationary
 public import DifferentialGeometry.Analysis.GeometricMeasure.FirstVariation.StationarySubmanifold
 public import DifferentialGeometry.Analysis.GeometricMeasure.FirstVariation.SubmanifoldVariation
 public import DifferentialGeometry.Analysis.GeometricMeasure.FirstVariation.SymmetricDensity
@@ -1975,6 +1978,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.Besicov
 public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.BesicovitchFedererProjection
 public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.ChartTangentDifferential
 public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.ConeTrichotomy
+public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.LipschitzPieces
 public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.MassMeasureRepresentation
 public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.SubmanifoldCover
 public import DifferentialGeometry.Analysis.GeometricMeasure.Slicing.IntegerMultiplicity
@@ -1989,9 +1993,12 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Varifold.Density
 public import DifferentialGeometry.Analysis.GeometricMeasure.Varifold.FirstVariation
 public import DifferentialGeometry.Analysis.GeometricMeasure.Varifold.General
 public import DifferentialGeometry.Analysis.GeometricMeasure.Varifold.Monotonicity
+public import DifferentialGeometry.Analysis.GeometricMeasure.Varifold.PieceWeightedBlowup
 public import DifferentialGeometry.Analysis.GeometricMeasure.Varifold.RadonConvergence
 public import DifferentialGeometry.Analysis.GeometricMeasure.Varifold.Rescaling
+public import DifferentialGeometry.Analysis.GeometricMeasure.Varifold.Support
 public import DifferentialGeometry.Analysis.GeometricMeasure.Varifold.TangentCone
+public import DifferentialGeometry.Analysis.GeometricMeasure.Varifold.TangentSpace
 public import DifferentialGeometry.Analysis.HamiltonJacobi.Differentiability
 public import DifferentialGeometry.Analysis.HamiltonJacobi.QuadraticHamiltonian
 public import DifferentialGeometry.Analysis.HamiltonJacobi.Stability
@@ -31697,10 +31704,3 @@ public import DifferentialGeometry.Topology.VectorField.RiemannianGradientLinear
 public import DifferentialGeometry.Topology.VectorField.Spanning
 public import DifferentialGeometry.Topology.VectorField.Transport
 public import DifferentialGeometry.Topology.VectorField.VerticalLinearization
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.Decomposition
-public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.AdjustedScale
-public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.HeightQuotient
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.MetricDistortion
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimGraph
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CompactTransfer
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Volume
