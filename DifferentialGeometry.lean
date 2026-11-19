@@ -22296,7 +22296,6 @@ public import DifferentialGeometry.Geometry.Thurston.SphericalProductRawRecognit
 public import DifferentialGeometry.Geometry.Thurston.SphericalProductUniversalCover
 public import DifferentialGeometry.Geometry.Thurston.SphericalScrew
 public import DifferentialGeometry.Geometry.Thurston.SphericalSpaceFormReduction
-public import DifferentialGeometry.Geometry.Thurston.SphericalSpaceFormReductionApplications
 public import DifferentialGeometry.Geometry.Thurston.SphericalStructureStandard
 public import DifferentialGeometry.Geometry.Thurston.StandardFactorGeometry
 public import DifferentialGeometry.Geometry.Thurston.Transport
