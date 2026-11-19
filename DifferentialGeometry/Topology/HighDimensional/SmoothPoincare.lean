@@ -41,7 +41,7 @@ theorem poincare_smooth_ge6 {n : ℕ} (h6 : 6 ≤ n) {M : Type*} [TopologicalSpa
     (isClosed_Icc.preimage hf.continuous).isCompact
   have hreg' : ∀ x, f x = -1/2 ∨ f x = 1/2 → ¬ DifferentialGeometry.Topology.Morse.IsCriticalPointAt (morseModelI (m + 1)) f x := by
     intro x hx
-    rw [isCriticalPointAt_morseModelI_iff hf]
+    rw [isCriticalPointAt_morseModelI_iff]
     exact hreg x hx
   obtain ⟨Φ, hΦ₁, hΦ₂⟩ := hcobordism_strip (morseModelI (m + 1)) (by omega : 6 ≤ m + 1)
     f hf' (by norm_num : (-1/2 : ℝ) < 1/2) hcompact hreg' hW hS₀ hS₁ hH

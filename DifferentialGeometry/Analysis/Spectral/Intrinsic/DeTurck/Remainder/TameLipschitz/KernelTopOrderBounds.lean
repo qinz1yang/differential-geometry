@@ -1938,7 +1938,7 @@ private theorem riemannianFiberNormSq_comp_slotExtendIterFib_operator_le (g : Sm
     (bse : Module.Basis (Fin n) ℝ (TangentSpace I x))
     (hn : n = Module.finrank ℝ E) (hbse : ∀ i : Fin n, bse i = e i)
     (horth : ∀ i j : Fin n, g.inner x (e i) (e j) = if i = j then (1 : ℝ) else 0)
-    (w p b c : ℕ) (A : Tensor0SSpace b I x →L[ℝ] Tensor0SSpace c I x) (κ : ℝ) (_hκ : 0 ≤ κ)
+    (w p b c : ℕ) (A : Tensor0SSpace b I x →L[ℝ] Tensor0SSpace c I x) (κ : ℝ)
     (hA : ∀ V : (Fin b → Fin n) → ℝ,
       ∑ L : Fin c → Fin n,
           (∑ Q : Fin b → Fin n, V Q *
@@ -2116,13 +2116,13 @@ theorem riemannianFiberNormSq_operatorFieldComposition_ricciCometricFourTraceCoe
     (show Tensor0SSpace 4 I x →L[ℝ] Tensor0SSpace 2 I x from
       (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciCometricFourTraceCoefficient
         (I := I) g₀ g₁).toSection x)
-    (4 * (Module.finrank ℝ E : ℝ) * (1 / (1 - δ₀)) ^ 2) (by positivity)
+    (4 * (Module.finrank ℝ E : ℝ) * (1 / (1 - δ₀)) ^ 2)
     hA
     (show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace (4 + i) I x from U.toSection x)
 
 omit [I.Boundaryless] in
 theorem linearizedRicciConnectionDifferenceOrder0CoeffField_fiberNormSq_le (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ}
-    (hδ₀ : δ₀ < 1) (_hδ₀half : δ₀ ≤ 1 / 2) :
+    (hδ₀ : δ₀ < 1) :
     ∃ K : ℕ → ℝ, (∀ i, 0 ≤ K i) ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
         (_htie : ∀ (y : M) (v w : TangentSpace I y),
@@ -2935,7 +2935,7 @@ theorem decompositionKernelContractionMonomialField_eq_of_finrank_one (h1 : Modu
 
 omit [I.Boundaryless] in
 theorem riemannianFiberNormSq_iteratedCovGrad_decompositionKernelContractionField_le (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ}
-    (hδ₀ : δ₀ < 1) (_hδ₀half : δ₀ ≤ 1 / 2) :
+    (hδ₀ : δ₀ < 1) :
     ∃ K : ℕ → ℝ, (∀ i, 0 ≤ K i) ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
         (_htie : ∀ (y : M) (v w : TangentSpace I y),

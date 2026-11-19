@@ -79,8 +79,7 @@ def BackwardSliceLimitRigidityFrontier
 theorem exists_backward_slice_asymptotic_shrinker_of_frontiers
     [NeZero (Module.finrank ℝ E)]
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa G)
-    (hdim : 2 ≤ Module.finrank ℝ E)
-    (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (hescape : Tendsto tau atTop atTop)
+    (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i)
     (p : G.M)
     (hmono : BackwardSliceReducedVolumeAntitoneFrontier (G := G) p)
     (hcompact : BackwardSliceMetricCompactnessFrontier (G := G) hF tau htau)
@@ -100,7 +99,7 @@ theorem exists_backward_slice_asymptotic_shrinker_of_frontiers
          (∃ x : L.M, metricScalarAt (I := I) L.metric x ≠ 0) ∧
          ∃ f : C^∞⟮I, L.M; ℝ⟯, gradientRicciSoliton (I := I) L.metric f 1) := by
   obtain ⟨q, hq⟩ := hcompact
-  exact exists_backward_slice_asymptotic_shrinker_of_input (G := G) hF hdim tau htau hescape
+  exact exists_backward_slice_asymptotic_shrinker_of_input (G := G) hF tau htau
     ⟨q, p, hmono, hq, hrigid q⟩
 
 end AsymptoticGeneral
@@ -137,9 +136,8 @@ theorem backwardSliceReducedVolumeAntitoneFrontier_of_metric_eq_const
   ancient_reducedVolume_antitone_of_metric_eq_const (F := G) hF p g hconst
 
 theorem exists_samePole_normalized_asymptotic_shrinker_of_components
-    {kappa : ℝ} (hF : IsAncientKappaSolution kappa G)
-    (hdim : 2 ≤ Module.finrank ℝ E) (p : G.M)
-    (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (hescape : Tendsto tau atTop atTop)
+    (p : G.M)
+    (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i)
     (hdata : SamePoleAsymptoticShrinkerData (G := G) p tau htau)
     (hmass : SamePoleNormalizedMassLimit (G := G) p tau htau) :
     ∃ (q : ℕ → G.M) (L : PointedRiemannianManifold.{u, uE, uH} (I := I)) (phi : ℕ → ℕ),
@@ -164,8 +162,8 @@ theorem exists_samePole_normalized_asymptotic_shrinker_of_components
            IsHamiltonNormalizedPotential L.metric f ∧
            Tendsto (fun i => intrinsicReducedVolume G.S 0 p (tau (phi i)))
              atTop (𝓝 (normalizedShrinkerMass L.metric f))) :=
-  exists_samePole_normalized_asymptotic_shrinker_of_data_and_mass (G := G) hF hdim p tau htau
-    hescape hdata hmass
+  exists_samePole_normalized_asymptotic_shrinker_of_data_and_mass (G := G) p tau htau
+    hdata hmass
 
 end AsymptoticAncient
 

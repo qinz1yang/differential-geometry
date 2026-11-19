@@ -471,7 +471,7 @@ private theorem smoothOrthoFrame_g0Norm_le_of_perturbation
   have hgen := DifferentialGeometry.norm_le_inv_sqrt_one_sub_of_inner_add_bilin
     (V := TangentSpace I x) (fun v w => g₁.inner x v w)
     (fun v w => ccTensorBilinSymm (I := I) g₀ P x v w)
-    hg1 hsymm hδ0 hδle hδlt hbound
+    hg1 hδle hδlt hbound
   have hnorm := hgen Ba hg1BB
   have hright : 1 / Real.sqrt (1 - δ₁) = Real.sqrt (1 / (1 - δ₁)) := by
     rw [one_div, one_div (1 - δ₁), Real.sqrt_inv]

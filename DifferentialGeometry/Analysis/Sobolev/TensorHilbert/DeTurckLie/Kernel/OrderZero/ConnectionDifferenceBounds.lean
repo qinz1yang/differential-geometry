@@ -126,7 +126,7 @@ theorem abs_g1_inner_le_two_sqrt (g₀ g₁ : SmoothRiemannianMetric I M)
   have htwo := DifferentialGeometry.abs_inner_add_bilin_le_two_mul_norm_mul_norm
     (V := TangentSpace I x) (fun v w => g₁.inner x v w)
     (fun v w => ccTensorBilinSymm (I := I) g₀ P x v w)
-    hg1 hδ0 hδle hbound u w
+    hg1 hδle hbound u w
   simpa [hsqrt u, hsqrt w, mul_assoc] using htwo
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]

@@ -291,7 +291,7 @@ theorem OrientedThreeStage.ClosedSlab.exists_rebase_chain {P : OrientedThreeStag
     exact A.scalar_le_six_mul_on_ball_of_gradient_bound Cgrad hQ hqQ hgradient z hzQ y hy'
   obtain ⟨x, N, pc, hx, hxz, hpc0, hpcN, hchain, hstep, hbudget⟩ :=
     DifferentialGeometry.Geometry.Metric.exists_chain_to_level_set_of_scalar_bound
-      (A.flow.base.metric T) hg f hf hq Cgrad.coe_nonneg hsub hball hyz hz
+      (A.flow.base.metric T) f hf hq Cgrad.coe_nonneg hsub hball hyz hz
   refine ⟨x, N, pc, hx, hxz, hpc0, hpcN, ?_, ?_, ?_⟩
   · exact hchain
   · exact hstep

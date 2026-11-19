@@ -661,7 +661,7 @@ theorem exists_deTurckLieEdgePairingFamily_secondOrder_tame_bound
 theorem exists_linearizedRicciConnectionDifferenceOrderZeroCoefficient_secondOrder_tame_bound
     (hDim : Module.finrank Real E = 3)
     (g : SmoothRiemannianMetric I M) {delta0 : Real}
-    (hdelta0_lt : delta0 < 1) (hdelta0_half : delta0 <= 1 / 2) :
+    (hdelta0_lt : delta0 < 1) :
     ∃ Ctop : Nat -> Real, (forall i, 0 <= Ctop i) ∧
       ∃ B : Real -> Real, (forall A, 0 <= A -> 0 <= B A) ∧
         forall (g1 : SmoothRiemannianMetric I M)
@@ -687,7 +687,7 @@ theorem exists_linearizedRicciConnectionDifferenceOrderZeroCoefficient_secondOrd
                 (B A) ^ 2 := by
   obtain ⟨C, hC, hpoint⟩ :=
     linearizedRicciConnectionDifferenceOrder0CoeffField_fiberNormSq_le
-      (I := I) (M := M) g hdelta0_lt hdelta0_half
+      (I := I) (M := M) g hdelta0_lt
   let Ctop : Nat -> Real := fun _ =>
     ((21 / 4 : Real) * (Module.finrank Real E : Real) *
       (1 / (1 - delta0)) ^ 2) ^ 2
@@ -706,7 +706,7 @@ theorem exists_linearizedRicciConnectionDifferenceOrderZeroCoefficient_secondOrd
 theorem exists_decompositionKernelContractionField_secondOrder_tame_bound
     (hDim : Module.finrank Real E = 3)
     (g : SmoothRiemannianMetric I M) {delta0 : Real}
-    (hdelta0_lt : delta0 < 1) (hdelta0_half : delta0 <= 1 / 2) :
+    (hdelta0_lt : delta0 < 1) :
     ∃ Ctop : Nat -> Real, (∀ i, 0 <= Ctop i) ∧
       ∃ B : Real -> Real, (∀ A, 0 <= A -> 0 <= B A) ∧
         ∀ (g1 : SmoothRiemannianMetric I M)
@@ -738,7 +738,7 @@ theorem exists_decompositionKernelContractionField_secondOrder_tame_bound
                 (B A) ^ 2 := by
   obtain ⟨C, hC, hpoint⟩ :=
     riemannianFiberNormSq_iteratedCovGrad_decompositionKernelContractionField_le
-      (I := I) (M := M) g hdelta0_lt hdelta0_half
+      (I := I) (M := M) g hdelta0_lt
   let Ctop : Nat -> Real := fun _ =>
     ((23 / 20 : Real) * (Module.finrank Real E : Real) *
       (1 / (1 - delta0)) ^ 2) ^ 2
@@ -1348,8 +1348,7 @@ private theorem rhsDecompositionZero_tame_collect
 theorem exists_rhsDecompositionZero_secondOrder_tame_bound
     (hDim : Module.finrank Real E = 3)
     (g g_bg : SmoothRiemannianMetric I M) {delta0 : Real}
-    (hdelta0_nonneg : 0 <= delta0) (hdelta0_lt : delta0 < 1)
-    (hdelta0_half : delta0 <= 1 / 2) :
+    (hdelta0_nonneg : 0 <= delta0) (hdelta0_lt : delta0 < 1) :
     ∃ Ctop : Nat -> Real, (∀ i, 0 <= Ctop i) ∧
       ∃ C4 : Real, 0 <= C4 ∧
         ∃ B : Real -> Real, (∀ A, 0 <= A -> 0 <= B A) ∧
@@ -1383,10 +1382,10 @@ theorem exists_rhsDecompositionZero_secondOrder_tame_bound
   classical
   obtain ⟨Cc, hCc, Bc, hBc, hconn⟩ :=
     exists_linearizedRicciConnectionDifferenceOrderZeroCoefficient_secondOrder_tame_bound (I := I) (M := M)
-      hDim g hdelta0_lt hdelta0_half
+      hDim g hdelta0_lt
   obtain ⟨Ck, hCk, Bk, hBk, hker⟩ :=
     exists_decompositionKernelContractionField_secondOrder_tame_bound (I := I) (M := M)
-      hDim g hdelta0_lt hdelta0_half
+      hDim g hdelta0_lt
   obtain ⟨Cd, hCd, Bd, hBd, hdLa⟩ :=
     exists_deTurckLieConnectionDifferenceDerivativeCoefficient_covariantJetNormSq_two_tame_bound (I := I) (M := M)
       g g_bg hdelta0_nonneg hdelta0_lt

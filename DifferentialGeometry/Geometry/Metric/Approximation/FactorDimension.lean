@@ -35,7 +35,7 @@ theorem PointedGHConverges.exists_polynomial_nets_at (h : PointedGHConverges p q
     hU (show 0 < δ / 2 by positivity) (show δ / 2 ≤ 1 by linarith) hc
   obtain ⟨T, hTcard, hTinside, hTcover⟩ :=
     Metric.exists_internal_finset_net_of_finite_centers (Metric.closedBall z R) F id
-      (show 0 < δ / 2 by positivity) (fun y hy => hnet y (by
+      (fun y hy => hnet y (by
         have ht := dist_triangle y z q
         change dist y z ≤ R at hy
         linarith))

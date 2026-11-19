@@ -227,8 +227,8 @@ theorem secondSimplex_inter_roof_union_first {V B : Finset E} (hV : V ∈ K.face
       simplexRoof (d.secondSimplex V) (d.secondRoof B) :=
   d.reverse.firstSimplex_inter_roof_union_second hV hb ha hBV
 
-theorem proper_firstRoof {V B : Finset E} (_hV : V ∈ K.faces)
-    (_ha : d.a ∈ V) (hb : d.b ∈ V) (hB : ProperSimplexRoof V B)
+theorem proper_firstRoof {V B : Finset E}
+    (hb : d.b ∈ V) (hB : ProperSimplexRoof V B)
     (horder : d.b ∈ B → d.a ∈ B) :
     ProperSimplexRoof (d.firstSimplex V) (d.firstRoof B) := by
   refine ⟨?_, ?_, ?_⟩
@@ -248,7 +248,7 @@ theorem proper_firstRoof {V B : Finset E} (_hV : V ∈ K.faces)
       simp [d.point_ne_right.symm]
 
 theorem proper_secondRoof {V B : Finset E} (hV : V ∈ K.faces)
-    (ha : d.a ∈ V) (_hb : d.b ∈ V) (hB : ProperSimplexRoof V B)
+    (ha : d.a ∈ V) (hB : ProperSimplexRoof V B)
     (horder : d.b ∈ B → d.a ∈ B) :
     ProperSimplexRoof (d.secondSimplex V) (d.secondRoof B) := by
   refine ⟨?_, Finset.insert_nonempty _ _, ?_⟩
@@ -290,9 +290,9 @@ theorem stellar_attachments_ordered {A : Set E} {V B : Finset E} (hV : V ∈ K.f
     d.convexHull_subset_parent
       (Finset.insert_subset_insert _ (Finset.erase_subset _ _)) (fun _ => ⟨ha, hb⟩)
   refine ⟨⟨(d.left_piece_isFace hV ha hb).affineIndependent d,
-    d.proper_firstRoof hV ha hb hattach.properRoof horder, ?_⟩,
+    d.proper_firstRoof hb hattach.properRoof horder, ?_⟩,
     ⟨(d.right_piece_isFace hV ha hb).affineIndependent d,
-      d.proper_secondRoof hV ha hb hattach.properRoof horder, ?_⟩, ?_⟩
+      d.proper_secondRoof hV ha hattach.properRoof horder, ?_⟩, ?_⟩
   · have h := d.firstSimplex_inter_roof hV ha hb hattach.properRoof.subset horder
     rwa [← hattach.intersection, inter_assoc, inter_eq_right.mpr hsub₁] at h
   · have hi : A ∩ convexHull ℝ (d.secondSimplex V : Set E) =

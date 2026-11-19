@@ -880,10 +880,7 @@ theorem rawTensorConnLap_psi_tensorialAt_left
       (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
         (E := fun z : M => TensorRSSpace r s I z) y (T y)))
     (y : M)
-    {Y : Π b : M, TangentSpace I b}
-    (_hY_diff : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
-      (fun z : M => TotalSpace.mk' E
-        (E := fun w : M => TangentSpace I w) z (Y z)) y) :
+    {Y : Π b : M, TangentSpace I b} :
     TensorialAt I E
       (fun (X : Π b : M, TangentSpace I b) =>
         (TensorRSNabla.tensorRSCovariantDerivative I M r s
@@ -939,14 +936,8 @@ omit [BoundarylessManifold I M] in
 theorem rawTensorConnLap_psi_tensorialAt_right
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : Π b : M, TensorRSSpace r s I b)
-    (_hT_total : ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-      (fun y : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun z : M => TensorRSSpace r s I z) y (T y)))
     (y : M)
-    {X : Π b : M, TangentSpace I b}
-    (_hX_diff : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
-      (fun z : M => TotalSpace.mk' E
-        (E := fun w : M => TangentSpace I w) z (X z)) y) :
+    {X : Π b : M, TangentSpace I b} :
     TensorialAt I E
       (fun (Y : Π b : M, TangentSpace I b) =>
         (TensorRSNabla.tensorRSCovariantDerivative I M r s
@@ -1009,10 +1000,10 @@ noncomputable def tensorHessianBilinAt
           (leviCivitaConnection (I := I) g)).toFun T y
         ((leviCivitaConnection (I := I) g).toFun X y (Y y)))
     y
-    (fun Y hY =>
-      rawTensorConnLap_psi_tensorialAt_left g r s T hT_total y (Y := Y) hY)
-    (fun X hX =>
-      rawTensorConnLap_psi_tensorialAt_right g r s T hT_total y (X := X) hX)
+    (fun Y _ =>
+      rawTensorConnLap_psi_tensorialAt_left g r s T hT_total y (Y := Y))
+    (fun X _ =>
+      rawTensorConnLap_psi_tensorialAt_right g r s T y (X := X))
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in

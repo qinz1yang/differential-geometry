@@ -18,8 +18,7 @@ theorem norm_le_inv_sqrt_one_sub_of_inner_add_bilin
     {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     (g1 : V → V → ℝ) (h : V → V → ℝ)
     (hg1 : ∀ v w, g1 v w = ⟪v, w⟫_ℝ + h v w)
-    (_hsym : ∀ v w, h v w = h w v)
-    {δ δ0 : ℝ} (_hδ0 : 0 ≤ δ) (hδle : δ ≤ δ0) (hδlt : δ0 < 1)
+    {δ δ0 : ℝ} (hδle : δ ≤ δ0) (hδlt : δ0 < 1)
     (hbound : ∀ v w, |h v w| ≤ δ * ‖v‖ * ‖w‖) :
     ∀ v : V, g1 v v = 1 → ‖v‖ ≤ 1 / Real.sqrt (1 - δ0) := by
   intro v hv
@@ -51,7 +50,7 @@ theorem abs_inner_add_bilin_le_two_mul_norm_mul_norm
     {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     (g1 : V → V → ℝ) (h : V → V → ℝ)
     (hg1 : ∀ v w, g1 v w = ⟪v, w⟫_ℝ + h v w)
-    {δ : ℝ} (_hδ0 : 0 ≤ δ) (hδle : δ ≤ 1)
+    {δ : ℝ} (hδle : δ ≤ 1)
     (hbound : ∀ v w, |h v w| ≤ δ * ‖v‖ * ‖w‖) :
     ∀ v w : V, |g1 v w| ≤ 2 * ‖v‖ * ‖w‖ := by
   intro v w

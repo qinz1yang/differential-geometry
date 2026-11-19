@@ -24,7 +24,7 @@ variable {E B : Type*} [UniformSpace E] [TopologicalSpace B]
 
 theorem eventually_mem_trivialization_source_of_cauchySeq
     {p : E → B} (hcover : IsCoveringMap p) {u : ℕ → E} {y : B}
-    (_hu : CauchySeq u) (hy : Tendsto (fun n => p (u n)) atTop (𝓝 y)) :
+    (hy : Tendsto (fun n => p (u n)) atTop (𝓝 y)) :
     ∃ e : Trivialization (p ⁻¹' {y}) p,
       y ∈ e.baseSet ∧ ∀ᶠ n in atTop, u n ∈ e.source := by
   classical
@@ -49,7 +49,7 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 theorem pathELength_eq_of_isRiemannianCovering
     [∀ x : N, ENorm (TangentSpace I x)]
     [∀ x : M, ENorm (TangentSpace J x)]
-    {p : N → M} (_hcover : IsCoveringMap p)
+    {p : N → M}
     (hdiff : ∀ x : N, MDifferentiableAt I J p x)
     (hnorm : ∀ (x : N) (v : TangentSpace I x),
       ‖mfderiv I J p x v‖ₑ = ‖v‖ₑ)

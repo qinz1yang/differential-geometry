@@ -24,7 +24,7 @@ theorem exists_equatorial_collar {g : M → ℝ} (hg : ContMDiff (𝓡 n) 𝓘(�
   have hg' := contMDiff_morseModelI_iff.mpr hg
   have h := exists_regular_level_collar hg' (c := 0) (by
     intro x hx
-    rw [isCriticalPointAt_morseModelI_iff hg]
+    rw [isCriticalPointAt_morseModelI_iff]
     exact hreg x hx)
   obtain ⟨δ, hδ, Φ, hΦ, hΦ0⟩ := h
   let A : Icc (-δ) δ ≃ₜ Icc (0 - δ) (0 + δ) :=
@@ -38,8 +38,8 @@ theorem exists_equatorial_collar {g : M → ℝ} (hg : ContMDiff (𝓡 n) 𝓘(�
       (Φ' (x, ⟨0, h⟩)).1 = x.1 := hΦ0 (by simpa only [zero_sub, zero_add] using h) x
   have hη : 0 < Real.sqrt δ := Real.sqrt_pos.mpr hδ
   have hηδ : Real.sqrt δ ^ 2 ≤ δ := (Real.sq_sqrt hδ.le).le
-  refine ⟨Real.sqrt δ, hη, boundaryBandHomeomorph hη.le hηδ Φ' hΦ',
-    boundaryBandHomeomorph_height hη.le hηδ Φ' hΦ', ?_⟩
+  refine ⟨Real.sqrt δ, hη, boundaryBandHomeomorph hηδ Φ' hΦ',
+    boundaryBandHomeomorph_height hηδ Φ' hΦ', ?_⟩
   intro h x
   exact boundaryBandHomeomorph_zero hη.le hηδ Φ' hΦ' hΦ0' x
 

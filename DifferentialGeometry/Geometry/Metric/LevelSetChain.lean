@@ -219,7 +219,7 @@ theorem div_lt_of_ceil_div_add_one {l r0 : ℝ} (hr0 : 0 < r0) :
   nlinarith
 
 theorem exists_chain_to_level_set_of_gradient_bound
-    (g : SmoothRiemannianMetric I M) (_hg : RiemannianMetricComplete g)
+    (g : SmoothRiemannianMetric I M)
     (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ, ℝ) 1 f) {q C : ℝ} (hq : 0 < q) (hC : 0 ≤ C)
     (hsub : IsCompact {x : M | f x ≤ q})
     (hgrad : ∀ x : M, q < f x → ∀ v : TangentSpace I x,
@@ -343,7 +343,7 @@ theorem exists_chain_to_level_set_of_gradient_bound
       nlinarith only [hmul, hlz.le]
 
 theorem exists_chain_to_level_set_of_scalar_bound
-    (g : SmoothRiemannianMetric I M) (_hg : RiemannianMetricComplete g)
+    (g : SmoothRiemannianMetric I M)
     (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ, ℝ) 1 f) {q C : ℝ} (hq : 0 < q) (hC : 0 ≤ C)
     (hsub : IsCompact {x : M | f x ≤ q})
     (hball : ∀ (z : M) (Q : ℝ), 0 < Q → q ≤ Q → f z ≤ Q →

@@ -32,7 +32,7 @@ theorem PointedGHConverges.exists_internal_finset_net
   obtain ⟨f⟩ := hi
   obtain ⟨F, hFcard, hFin, hFnet⟩ := hFi
   obtain ⟨T, hTcard, hTin, hTnet⟩ :=
-    f.exists_internal_finset_net hR hδ hεquarter hεδ F hFin hFnet
+    f.exists_internal_finset_net hεquarter hεδ F hFin hFnet
   refine ⟨T, ?_, hTin, hTnet⟩
   exact (show (T.card : ℝ) ≤ F.card by exact_mod_cast hTcard).trans hFcard
 

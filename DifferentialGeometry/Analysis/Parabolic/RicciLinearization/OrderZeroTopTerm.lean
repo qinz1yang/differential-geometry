@@ -123,10 +123,10 @@ theorem exists_linearizedRicci_orderZero_topTerm_bound
       omega
     obtain ⟨KC, hKC_nn, hKC⟩ :=
       linearizedRicciConnectionDifferenceOrder0CoeffField_fiberNormSq_le
-      (I := I) (M := M) g₀ hδ₀ hδ₀half
+      (I := I) (M := M) g₀ hδ₀
     obtain ⟨KR, hKR_nn, hKR⟩ :=
       riemannianFiberNormSq_iteratedCovGrad_decompositionKernelContractionField_le
-      (I := I) (M := M) g₀ hδ₀ hδ₀half
+      (I := I) (M := M) g₀ hδ₀
     obtain ⟨KA, hKA_nn, hKA⟩ :=
       exists_ricciOrderZeroCommutatorCoefficientField_fiberNormSq_jet_le_gridWindow
         (I := I) (M := M) g₀ hδ₀

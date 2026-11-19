@@ -47,8 +47,7 @@ def BackwardSliceAsymptoticShrinkerInput [NeZero (Module.finrank ℝ E)]
 theorem exists_backward_slice_asymptotic_shrinker_of_input
     [NeZero (Module.finrank ℝ E)]
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa G)
-    (_hdim : 2 ≤ Module.finrank ℝ E)
-    (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (_hescape : Tendsto tau atTop atTop)
+    (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i)
     (h : BackwardSliceAsymptoticShrinkerInput (G := G) hF tau htau) :
     ∃ (q : ℕ → G.M) (L : PointedRiemannianManifold.{u, uE, uH} (I := I)) (phi : ℕ → ℕ),
       StrictMono phi ∧
@@ -126,9 +125,8 @@ def SamePoleNormalizedMassLimit
     NormalizedShrinkerMassConvergence (G := G) p tau phi L
 
 theorem exists_samePole_normalized_asymptotic_shrinker_of_data_and_mass
-    {kappa : ℝ} (_hF : IsAncientKappaSolution kappa G)
-    (_hdim : 2 ≤ Module.finrank ℝ E) (p : G.M)
-    (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (_hescape : Tendsto tau atTop atTop)
+    (p : G.M)
+    (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i)
     (hdata : SamePoleAsymptoticShrinkerData (G := G) p tau htau)
     (hmass : SamePoleNormalizedMassLimit (G := G) p tau htau) :
     ∃ (q : ℕ → G.M) (L : PointedRiemannianManifold.{u, uE, uH} (I := I)) (phi : ℕ → ℕ),

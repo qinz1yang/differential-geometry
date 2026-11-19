@@ -87,7 +87,7 @@ theorem proj_pathELength_eq
     (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ (Set.Icc (0 : ℝ) 1)) :
     pathELength I (proj ∘ γ) 0 1 = pathELength I γ 0 1 := by
   exact pathELength_eq_of_isRiemannianCovering (p := proj)
-    proj_isCoveringMap (fun x => (proj_hasMFDerivAt_id (I := I) (M := M) x).mdifferentiableAt)
+    (fun x => (proj_hasMFDerivAt_id (I := I) (M := M) x).mdifferentiableAt)
     (fun x v => by
       rw [(proj_hasMFDerivAt_id (I := I) (M := M) x).mfderiv, hEnormCover x v]
       exact hEnormBase (proj x) ((ContinuousLinearMap.id ℝ E) v))
@@ -246,7 +246,7 @@ theorem tail_in_single_sheet
     (UniversalCover.proj_isCoveringMap (X := M)) y
   obtain ⟨t, hyU, _htail_source⟩ :=
     eventually_mem_trivialization_source_of_cauchySeq
-      (p := p) (UniversalCover.proj_isCoveringMap (X := M)) hCauchy
+      (p := p) (UniversalCover.proj_isCoveringMap (X := M))
       (by simpa [p] using hlim)
   set U : Set M := t.baseSet with hU_def
   have hUopen : IsOpen U := t.open_baseSet

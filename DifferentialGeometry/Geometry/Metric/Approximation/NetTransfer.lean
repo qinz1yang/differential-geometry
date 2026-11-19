@@ -13,7 +13,7 @@ namespace Metric
 
 theorem exists_internal_finset_net_of_finite_centers
     {Y L : Type*} [PseudoMetricSpace Y] (A : Set Y) (F : Finset L) (c : L → Y)
-    {η : ℝ} (_hη : 0 < η)
+    {η : ℝ}
     (hcover : ∀ y ∈ A, ∃ a ∈ F, dist y (c a) < η) :
     ∃ T : Finset Y, T.card ≤ F.card ∧ (∀ y ∈ T, y ∈ A) ∧
       ∀ y ∈ A, ∃ z ∈ T, dist y z < 2 * η := by
@@ -49,7 +49,7 @@ variable {X Y : Type*} [MetricSpace X] [MetricSpace Y]
 variable {p : X} {q : Y} {R δ ε : ℝ}
 
 theorem exists_internal_finset_net (f : PointedBallApprox p q (R + 2) ε)
-    (_hR : 0 < R) (hδ : 0 < δ) (hεquarter : ε < 1 / 4) (hεδ : ε < δ / 8)
+    (hεquarter : ε < 1 / 4) (hεδ : ε < δ / 8)
     (F : Finset X) (hFin : ∀ a ∈ F, dist a p ≤ R + 1)
     (hnet : ∀ x : X, dist x p ≤ R + 1 → ∃ a ∈ F, dist x a ≤ δ / 4) :
     ∃ T : Finset Y, T.card ≤ F.card ∧ (∀ y ∈ T, dist y q ≤ R) ∧
@@ -74,8 +74,7 @@ theorem exists_internal_finset_net (f : PointedBallApprox p q (R + 2) ε)
     change dist (f.toFun x) (f.toFun aR) - dist x.val a < ε at hd
     linarith
   obtain ⟨T, hcard, hinside, hcoverT⟩ :=
-    Metric.exists_internal_finset_net_of_finite_centers (Metric.closedBall q R) F c
-      (half_pos hδ) hcover
+    Metric.exists_internal_finset_net_of_finite_centers (Metric.closedBall q R) F c hcover
   refine ⟨T, hcard, hinside, fun y hy => ?_⟩
   obtain ⟨z, hz, hyz⟩ := hcoverT y hy
   exact ⟨z, hz, by linarith⟩

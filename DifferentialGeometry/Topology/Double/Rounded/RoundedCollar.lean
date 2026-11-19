@@ -13,7 +13,7 @@ variable {X : Type*} [TopologicalSpace X] {g : X → ℝ}
 def boundaryBand (g : X → ℝ) (η : ℝ) : Set (boundary g) :=
   {p | p.1.2 ∈ Icc (-η) η}
 
-noncomputable def boundaryBandHomeomorph {δ η : ℝ} (_hη : 0 ≤ η) (hηδ : η ^ 2 ≤ δ)
+noncomputable def boundaryBandHomeomorph {δ η : ℝ} (hηδ : η ^ 2 ≤ δ)
     (Φ : (g ⁻¹' {0}) × Icc (-δ) δ ≃ₜ (g ⁻¹' Icc (-δ) δ))
     (hΦ : ∀ p, g (Φ p).1 = p.2.1) :
     (g ⁻¹' {0}) × Icc (-η) η ≃ₜ boundaryBand g η := by
@@ -78,17 +78,17 @@ noncomputable def boundaryBandHomeomorph {δ η : ℝ} (_hη : 0 ≤ η) (hηδ 
         (((continuous_subtype_val.comp continuous_subtype_val).fst).subtype_mk _))
     · exact ((continuous_subtype_val.comp continuous_subtype_val).snd).subtype_mk _
 
-theorem boundaryBandHomeomorph_height {δ η : ℝ} (hη : 0 ≤ η) (hηδ : η ^ 2 ≤ δ)
+theorem boundaryBandHomeomorph_height {δ η : ℝ} (hηδ : η ^ 2 ≤ δ)
     (Φ : (g ⁻¹' {0}) × Icc (-δ) δ ≃ₜ (g ⁻¹' Icc (-δ) δ))
     (hΦ : ∀ p, g (Φ p).1 = p.2.1) (p : (g ⁻¹' {0}) × Icc (-η) η) :
-    (boundaryBandHomeomorph hη hηδ Φ hΦ p).1.1.2 = p.2.1 := rfl
+    (boundaryBandHomeomorph hηδ Φ hΦ p).1.1.2 = p.2.1 := rfl
 
 theorem boundaryBandHomeomorph_zero {δ η : ℝ} (hη : 0 ≤ η) (hηδ : η ^ 2 ≤ δ)
     (Φ : (g ⁻¹' {0}) × Icc (-δ) δ ≃ₜ (g ⁻¹' Icc (-δ) δ))
     (hΦ : ∀ p, g (Φ p).1 = p.2.1)
     (hΦ0 : ∀ (h : 0 ∈ Icc (-δ) δ) (x : g ⁻¹' {0}), (Φ (x, ⟨0, h⟩)).1 = x.1)
     (x : g ⁻¹' {0}) :
-    (boundaryBandHomeomorph hη hηδ Φ hΦ (x, ⟨0, ⟨neg_nonpos.mpr hη, hη⟩⟩)).1.1 =
+    (boundaryBandHomeomorph hηδ Φ hΦ (x, ⟨0, ⟨neg_nonpos.mpr hη, hη⟩⟩)).1.1 =
       (x.1, 0) := by
   apply Prod.ext
   · change (Φ (x, ⟨-0 ^ 2, _⟩)).1 = x.1

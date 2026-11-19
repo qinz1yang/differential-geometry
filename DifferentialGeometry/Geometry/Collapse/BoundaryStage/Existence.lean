@@ -223,12 +223,8 @@ def chainOfSlots
     (M : BoundaryCompletion W g)
     (Bscale : BoundaryScale W g w Λ)
     (F : BoundaryCharts W g M w Λ Bscale β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM)
-    {Φ : Slots P M F} (Λ' Δ' V' b'0 : ℝ) {Kj : ℕ} {Ξ c cw : Fin 3 → ℝ} {bcut bder : ℝ}
+    {Φ : Slots P M F} {Kj : ℕ} {Ξ c cw : Fin 3 → ℝ} {bcut bder : ℝ}
     {Γ Sg eg : Fin 3 → ℝ} {DP : AugmentedPlaneModel P M Bscale F Φ Γ Sg eg}
-    (_hΛ : 0 ≤ Λ') (_hΔ1 : 1 ≤ Δ') (_hΛΔ : 1000000 * Δ' * Λ' < 1 / 100000)
-    (_hV : 0 ≤ V') (_hβ1 : 0 < β 1) (_hb : 0 < b'0)
-    (_hb0 : cutoffZeroConst ≤ bcut) (_hb1 : cutoffOneConst ≤ bcut)
-    (_hb2 : cutoffTwoConst ≤ bcut)
     (hN : (∀ j, 0 < Ξ j ∧ 0 < Sg j ∧ 128 * (Ξ j)⁻¹ * Sg j ≤ 1 / 5 ∧ 0 ≤ eg j ∧
         Sg j ≤ Ξ j / 10000 ∧ 0 ≤ cw j) ∧
       5 / 3 * Ξ 0 * Sg 0 < c 0 ∧ c 0 ≤ 1 / 512 ∧
@@ -307,7 +303,7 @@ theorem augmentedPlaneModel_of_emptyStageCentres
     (Bscale : BoundaryScale W g w Λ)
     (F : BoundaryCharts W g M w Λ Bscale β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM)
     (hsep : BoundarySeparatedCollar P M F)
-    (_hempty : ∀ st, stageCentres M Bscale F st = ∅) (Γ Sg eg : Fin 3 → ℝ) :
+    (Γ Sg eg : Fin 3 → ℝ) :
     Nonempty (AugmentedPlaneModel P M Bscale F
       { stageTags := stageTags M Bscale F
         stageCore := fun _ => ∅
