@@ -20,6 +20,27 @@ theorem IsFlag.of_le {K L : Geometry.SimplicialComplex ℝ E} (hL : L.faces ⊆ 
     {d : Finset (Finset E)} (hd : IsFlag L d) : IsFlag K d :=
   ⟨fun s hs => hL (hd.1 s hs), hd.2⟩
 
+open Classical in
+theorem IsFlag.eq_of_image_centroid_eq {K : Geometry.SimplicialComplex ℝ E}
+    {d d' : Finset (Finset E)} (hd : IsFlag K d) (hd' : IsFlag K d')
+    (h : (d.image fun s => s.centroid ℝ id) = d'.image fun s => s.centroid ℝ id) : d = d' := by
+  classical
+  apply Finset.Subset.antisymm
+  · intro s hs
+    have hcs : s.centroid ℝ id ∈ d'.image (fun s => s.centroid ℝ id) :=
+      h ▸ Finset.mem_image_of_mem _ hs
+    obtain ⟨t, ht, hts⟩ := Finset.mem_image.mp hcs
+    have heq := injOn_faces_of_mem_openSimplex K (centroid_mem_openSimplex_of_mem_faces K)
+      (hd'.mem_faces ht) (hd.mem_faces hs) hts
+    exact heq ▸ ht
+  · intro s hs
+    have hcs : s.centroid ℝ id ∈ d.image (fun s => s.centroid ℝ id) :=
+      h.symm ▸ Finset.mem_image_of_mem _ hs
+    obtain ⟨t, ht, hts⟩ := Finset.mem_image.mp hcs
+    have heq := injOn_faces_of_mem_openSimplex K (centroid_mem_openSimplex_of_mem_faces K)
+      (hd.mem_faces ht) (hd'.mem_faces hs) hts
+    exact heq ▸ ht
+
 section Derived
 
 variable [DecidableEq E] {K L : Geometry.SimplicialComplex ℝ E}
@@ -76,6 +97,25 @@ theorem mem_derivedNeighborhood_faces_iff {u : Finset E} :
       IsFlag (barycentricSubdivision K) D ∧ D.Nonempty ∧
         (∀ e ∈ D, ∃ σ ∈ L.faces, σ.centroid ℝ id ∈ e) ∧
         u = D.image fun e => e.centroid ℝ id := Iff.rfl
+
+end Neighborhood
+
+open Classical in
+theorem mem_derivedNeighborhood_faces_iff_of_flag
+    {K L : Geometry.SimplicialComplex ℝ E} {d : Finset (Finset E)}
+    (hd : IsFlag (barycentricSubdivision K) d) (hne : d.Nonempty) :
+    (d.image fun s => s.centroid ℝ id) ∈ (derivedNeighborhood K L).faces ↔
+      ∀ e ∈ d, ∃ s ∈ L.faces, s.centroid ℝ id ∈ e := by
+  constructor
+  · intro hu
+    obtain ⟨d', hd', _, hsub, himage⟩ := (mem_derivedNeighborhood_faces_iff K L).mp hu
+    exact hd.eq_of_image_centroid_eq hd' himage ▸ hsub
+  · intro hsub
+    exact (mem_derivedNeighborhood_faces_iff K L).mpr ⟨d, hd, hne, hsub, rfl⟩
+
+section Neighborhood
+
+variable [DecidableEq E] (K L : Geometry.SimplicialComplex ℝ E)
 
 theorem derivedNeighborhood_faces_subset :
     (derivedNeighborhood K L).faces ⊆ (secondDerived K).faces :=

@@ -22,19 +22,6 @@ noncomputable def derivedNeighborhoodCell (K : Geometry.SimplicialComplex ℝ E)
   starComplex (secondDerived K) (s.centroid ℝ id)
 
 open Classical in
-theorem mem_derivedNeighborhood_faces_iff_of_flag
-    {K L : Geometry.SimplicialComplex ℝ E} {d : Finset (Finset E)}
-    (hd : IsFlag (barycentricSubdivision K) d) (hne : d.Nonempty) :
-    (d.image fun s => s.centroid ℝ id) ∈ (derivedNeighborhood K L).faces ↔
-      ∀ e ∈ d, ∃ s ∈ L.faces, s.centroid ℝ id ∈ e := by
-  constructor
-  · intro hu
-    obtain ⟨d', hd', _, hsub, himage⟩ := (mem_derivedNeighborhood_faces_iff K L).mp hu
-    exact hd.eq_of_image_centroid_eq hd' himage ▸ hsub
-  · intro hsub
-    exact (mem_derivedNeighborhood_faces_iff K L).mpr ⟨d, hd, hne, hsub, rfl⟩
-
-open Classical in
 theorem derivedNeighborhoodCell_eq_dualCell (K : Geometry.SimplicialComplex ℝ E)
     {s : Finset E} (hs : s ∈ K.faces) :
     derivedNeighborhoodCell K s = dualCell (barycentricSubdivision K) {s.centroid ℝ id}

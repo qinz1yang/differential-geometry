@@ -25,27 +25,6 @@ theorem mem_faces_of_mem_openSimplex_of_mem_space {K L : Geometry.SimplicialComp
     (K.nonempty_of_mem_faces hs)
 
 open Classical in
-theorem IsFlag.eq_of_image_centroid_eq {K : Geometry.SimplicialComplex ℝ E}
-    {d d' : Finset (Finset E)} (hd : IsFlag K d) (hd' : IsFlag K d')
-    (h : (d.image fun s => s.centroid ℝ id) = d'.image fun s => s.centroid ℝ id) : d = d' := by
-  classical
-  apply Finset.Subset.antisymm
-  · intro s hs
-    have hcs : s.centroid ℝ id ∈ d'.image (fun s => s.centroid ℝ id) :=
-      h ▸ Finset.mem_image_of_mem _ hs
-    obtain ⟨t, ht, hts⟩ := Finset.mem_image.mp hcs
-    have heq := injOn_faces_of_mem_openSimplex K (centroid_mem_openSimplex_of_mem_faces K)
-      (hd'.mem_faces ht) (hd.mem_faces hs) hts
-    exact heq ▸ ht
-  · intro s hs
-    have hcs : s.centroid ℝ id ∈ d.image (fun s => s.centroid ℝ id) :=
-      h.symm ▸ Finset.mem_image_of_mem _ hs
-    obtain ⟨t, ht, hts⟩ := Finset.mem_image.mp hcs
-    have heq := injOn_faces_of_mem_openSimplex K (centroid_mem_openSimplex_of_mem_faces K)
-      (hd.mem_faces ht) (hd'.mem_faces hs) hts
-    exact heq ▸ ht
-
-open Classical in
 theorem isConeBase_upperLink (K : Geometry.SimplicialComplex ℝ E) {e : Finset E}
     (he : e ∈ K.faces) : IsConeBase (e.centroid ℝ id) (upperLink K e) :=
   (isConeBase_geometricLink (barycentricSubdivision K)).of_faces_subset
