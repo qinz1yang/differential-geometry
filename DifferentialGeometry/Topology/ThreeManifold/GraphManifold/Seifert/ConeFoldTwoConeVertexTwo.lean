@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeRegion
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeSwap
 
+public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -83,7 +85,7 @@ include hθ in
 theorem contDiffAt_apexTwoBefore (q : ℕ) {z : ℂ} (hz : 0 < z.im) :
     ContDiffAt ℝ ∞ (σ.apexTwoBefore q) z := by
   have hd : ContDiffAt ℝ ∞ σ.discTwo z :=
-    (contDiffAt_coneDisc (σ.vertexTwo_im_pos hθ) hz).restrict_scalars ℝ
+    (Geometry.Hyperbolic.contDiffAt_coneDisc (σ.vertexTwo_im_pos hθ) hz).restrict_scalars ℝ
   have hc : ContDiffAt ℝ ∞ (fun u => conj (σ.discTwo u)) z :=
     (conjCLE : ℂ →L[ℝ] ℂ).contDiff.contDiffAt.comp z hd
   exact contDiffAt_const.add ((hc.pow q).div_const 2)

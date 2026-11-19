@@ -115,6 +115,8 @@ public import Mathlib.Topology.UniformSpace.Ascoli
 public import Mathlib.Topology.UniformSpace.Dini
 public import Mathlib.Topology.UniformSpace.OfCompactT2
 
+public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -406,7 +408,7 @@ theorem isOpen_patchDisc : IsOpen (D.patchDisc c hθ) := by
   rintro z ⟨hz, h1⟩
   have e1 : {w : ℂ | 0 < w.im} ∈ 𝓝 z := (isOpen_lt continuous_const continuous_im).mem_nhds hz
   have hcd : ContinuousAt (Hyperbolic.coneDisc σ.vertexOne) z :=
-    (contDiffAt_coneDisc σ.vertexOne_im_pos hz).continuousAt
+    (Geometry.Hyperbolic.contDiffAt_coneDisc σ.vertexOne_im_pos hz).continuousAt
   have e2 : ∀ᶠ w in 𝓝 z, ‖Hyperbolic.coneDisc σ.vertexOne w‖ < D.discRadius c hθ :=
     (continuous_norm.continuousAt.comp hcd).eventually_lt continuousAt_const h1
   filter_upwards [e1, e2] with w hw1 hw2

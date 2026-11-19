@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeImage
 public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 
+public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -125,7 +127,6 @@ theorem eq_horoCurve {z z' : ℂ} (hz : 0 < z.im) (hz' : 0 < z'.im)
   have : (4 : ℂ) * (horoCurve z (horoX z' - horoX z) - z') = 0 := by linear_combination -key
   have := (mul_eq_zero.1 this).resolve_left (by norm_num)
   linear_combination -this
-
 
 theorem circleCurve_add (v ω₀ : ℂ) (s u : ℝ) :
     circleCurve v (ω₀ * exp ((s : ℂ) * I)) u = circleCurve v ω₀ (s + u) := by
@@ -427,7 +428,7 @@ theorem mem_domOne_of_im_gt {w : ℂ} (hw : σ.vertexOne.im < w.im) : w ∈ σ.d
   by_cases hx : w.re = σ.width
   · refine ⟨hw0, ?_⟩
     have hN := Geometry.Hyperbolic.normSq_sub_conj_pos σ.vertexOne_im_pos hw0
-    have h := coneDisc_re_mul σ.vertexOne w
+    have h := Geometry.Hyperbolic.re_coneDisc_mul_normSq σ.vertexOne w
     rw [hx, vertexOne_re, sub_self] at h
     have : 0 < (Geometry.Hyperbolic.coneDisc σ.vertexOne w).re * normSq (w - conj σ.vertexOne) := by
       rw [h]; nlinarith [σ.vertexOne_im_pos]

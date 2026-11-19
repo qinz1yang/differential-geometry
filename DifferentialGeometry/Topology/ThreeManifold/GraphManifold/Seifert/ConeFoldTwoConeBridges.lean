@@ -253,7 +253,7 @@ theorem isOpen_domTwoC (hθ : 0 < σ.θ₂) : IsOpen σ.domTwoC := by
   intro z hz
   have hd1 : ContinuousAt σ.discOne z := (σ.contDiffAt_discOne hz.1).continuousAt
   have hd2 : ContinuousAt σ.discTwo z :=
-    (contDiffAt_coneDisc (σ.vertexTwo_im_pos hθ) hz.1).continuousAt
+    (Geometry.Hyperbolic.contDiffAt_coneDisc (σ.vertexTwo_im_pos hθ) hz.1).continuousAt
   have hrot : ContinuousAt (fun u => (σ.rotOne u).re) z :=
     continuous_re.continuousAt.comp (continuousAt_const.mul hd1)
   have hc1 : ContinuousAt (fun u => ‖σ.discOne u‖ + (σ.rotOne u).re) z := hd1.norm.add hrot
@@ -353,7 +353,7 @@ theorem contDiffAt_cofTwoC (hθ : 0 < σ.θ₂) {z : ℂ} (hz : z ∈ σ.domTwoC
   have hv2 := σ.vertexTwo_im_pos hθ
   have hd1 := σ.contDiffAt_discOne hz.1
   have hd2 : ContDiffAt ℝ ∞ σ.discTwo z :=
-    (contDiffAt_coneDisc hv2 hz.1).restrict_scalars ℝ
+    (Geometry.Hyperbolic.contDiffAt_coneDisc hv2 hz.1).restrict_scalars ℝ
   have hn1 : ContDiffAt ℝ ∞ (fun u => ‖σ.discOne u‖) z :=
     hd1.norm ℝ (σ.discOne_ne_zero_of_domTwoC hz)
   have hn2 : ContDiffAt ℝ ∞ (fun u => ‖σ.discTwo u‖) z :=
@@ -409,7 +409,7 @@ theorem contDiffAt_bridgeZeroC (hθ : 0 < σ.θ₂) {z : ℂ} (hz : z ∈ σ.dom
     ContDiffAt ℝ ∞ σ.bridgeZeroC z := by
   have hv2 := σ.vertexTwo_im_pos hθ
   have hd2 : ContDiffAt ℝ ∞ σ.discTwo z :=
-    (contDiffAt_coneDisc hv2 hz.1).restrict_scalars ℝ
+    (Geometry.Hyperbolic.contDiffAt_coneDisc hv2 hz.1).restrict_scalars ℝ
   have hne : σ.discTwo z ≠ 0 := by
     intro h
     have := hz.2

@@ -5,6 +5,7 @@ public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Analysis.Complex.Norm
 public import Mathlib.Analysis.Calculus.ContDiff.Basic
 public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
 
 @[expose] public section
 
@@ -13,7 +14,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Complex
-open scoped ComplexConjugate Topology
+open scoped ComplexConjugate Topology Manifold
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
 
@@ -115,6 +116,14 @@ theorem coneDisc_mul_normSq (v z : ℂ) :
   · simp [coneDisc, h]
   · rw [coneDisc, Complex.normSq_eq_conj_mul_self]
     field_simp
+
+theorem re_coneDisc_mul_normSq (v z : ℂ) :
+    (coneDisc v z).re * normSq (z - conj v) = (z.re - v.re) ^ 2 + z.im ^ 2 - v.im ^ 2 := by
+  have h := congrArg Complex.re (coneDisc_mul_normSq v z)
+  simp only [mul_re, ofReal_re, ofReal_im, mul_zero, sub_zero, sub_re, sub_im, conj_re,
+    conj_im] at h
+  rw [h]
+  ring
 
 theorem coneDisc_circle_aux {c r : ℝ} (hr : r ≠ 0) {u z : ℂ} (huu : u * conj u = r ^ 2)
     (hz : conj z - c ≠ 0) :
@@ -434,6 +443,28 @@ theorem eq_of_coneDisc_eq_zero {v w : ℂ} (hv : 0 < v.im) (hw : 0 < w.im)
   · exact sub_eq_zero.1 h
   · exact absurd h (sub_conj_ne_zero hv hw)
 
+theorem radial_coneVector_ne_zero {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) (hzv : z ≠ v) :
+    (z - v) * (normSq (z - conj v) : ℂ) - (z - conj v) * (normSq (z - v) : ℂ) ≠ 0 := by
+  intro h
+  have hre := congrArg Complex.re h
+  have him := congrArg Complex.im h
+  simp only [sub_re, mul_re, ofReal_re, ofReal_im, conj_re, conj_im, sub_im, mul_im, mul_zero,
+    sub_zero, zero_re, zero_im, normSq_apply] at hre him
+  have hx : z.re = v.re := by
+    have : (z.re - v.re) * (4 * z.im * v.im) = 0 := by linarith only [hre]
+    rcases mul_eq_zero.1 this with h1 | h1
+    · linarith only [h1]
+    · nlinarith only [h1, mul_pos hz hv]
+  rw [hx] at him
+  have hy : z.im = v.im := by
+    have : (z.im - v.im) * (z.im + v.im) * (2 * v.im) = 0 := by nlinarith only [him]
+    rcases mul_eq_zero.1 this with h1 | h1
+    · rcases mul_eq_zero.1 h1 with h2 | h2
+      · linarith only [h2]
+      · linarith only [h2, hz, hv]
+    · linarith only [h1, hv]
+  exact hzv (Complex.ext hx hy)
+
 theorem coneHeight_horizontal_deriv_factor_neg {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) (hzv : z ≠ v) :
     -(4 * z.im * v.im) / ((1 - ‖coneDisc v z‖) ^ 2 * ‖coneDisc v z‖ * normSq (z - conj v)) < 0 := by
   have hr1 := norm_coneDisc_lt_one hv hz
@@ -663,6 +694,23 @@ theorem exists_hasDerivAt_coneHeight_horizontal_nonpos {v z : ℂ} (hv : 0 < v.i
   rw [hfun] at hcomp
   exact ⟨-d, by linarith, hcomp⟩
 
+theorem hasDerivAt_coneDisc {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) :
+    HasDerivAt (coneDisc v) ((v - conj v) / (z - conj v) ^ 2) z := by
+  have h := sub_conj_ne_zero hv hz
+  have h1 : HasDerivAt (fun w : ℂ => w - v) 1 z := (hasDerivAt_id z).sub_const v
+  have h2 : HasDerivAt (fun w : ℂ => w - conj v) 1 z := (hasDerivAt_id z).sub_const (conj v)
+  have e : (v - conj v) / (z - conj v) ^ 2 =
+      (1 * (z - conj v) - (z - v) * 1) / (z - conj v) ^ 2 := by
+    congr 1
+    ring
+  rw [e]
+  exact h1.div h2 h
+
+theorem contDiffAt_coneDisc {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) :
+    ContDiffAt ℂ ∞ (coneDisc v) z := by
+  have h := sub_conj_ne_zero hv hz
+  exact (contDiffAt_id.sub contDiffAt_const).div (contDiffAt_id.sub contDiffAt_const) h
+
 theorem exists_ball_coneDisc_subset {v : ℂ} (hv : 0 < v.im) {S : Set ℂ} (hS : S ∈ 𝓝 v) :
     ∃ r : ℝ, 0 < r ∧ r ≤ 1 ∧ ∀ z : ℂ, 0 < z.im → ‖coneDisc v z‖ < r → z ∈ S := by
   set h : ℂ → ℂ := fun w => (v - conj v * w) / (1 - w)
@@ -704,5 +752,48 @@ theorem coneDisc_of_re_eq (v : ℂ) (y : ℝ) :
   rw [hden, hnum, mul_div_mul_right _ _ I_ne_zero]
   push_cast
   ring
+
+def mulLeftEquiv (d : ℂ) (hd : d ≠ 0) : ℂ ≃L[ℝ] ℂ :=
+  (ContinuousLinearEquiv.unitsEquivAut ℂ (Units.mk0 d hd)).restrictScalars ℝ
+
+theorem mulLeftEquiv_apply (d : ℂ) (hd : d ≠ 0) (w : ℂ) : mulLeftEquiv d hd w = w * d := rfl
+
+theorem isLocalDiffeomorphAt_coneDisc_prod {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) (s : ℝ) :
+    IsLocalDiffeomorphAt 𝓘(ℝ, ℂ × ℝ) 𝓘(ℝ, ℂ × ℝ) ∞
+      (fun y : ℂ × ℝ => (coneDisc v y.1, y.2)) (z, s) := by
+  set d := (v - conj v) / (z - conj v) ^ 2 with hd
+  have hd0 : d ≠ 0 := by
+    have h2 : v - conj v ≠ 0 := by
+      intro h
+      have := congrArg Complex.im h
+      simp at this
+      linarith
+    exact div_ne_zero h2 (pow_ne_zero _ (sub_conj_ne_zero hv hz))
+  refine
+    DifferentialGeometry.Topology.Manifold.isLocalDiffeomorphAt_of_contMDiffOn_of_hasMFDerivAt_equiv
+    _ (U := {y : ℂ × ℝ | 0 < y.1.im}) ?_ ?_ (z, s) hz
+    ((mulLeftEquiv d hd0).prodCongr (ContinuousLinearEquiv.refl ℝ ℝ)) ?_
+  · rw [contMDiffOn_iff_contDiffOn]
+    intro y hy
+    exact ((((contDiffAt_coneDisc hv hy).restrict_scalars ℝ).comp y contDiffAt_fst).prodMk
+      contDiffAt_snd).contDiffWithinAt
+  · exact isOpen_lt continuous_const (Complex.continuous_im.comp continuous_fst)
+  · refine HasFDerivAt.hasMFDerivAt ?_
+    have hfst : HasFDerivAt (Prod.fst : ℂ × ℝ → ℂ) (ContinuousLinearMap.fst ℝ ℂ ℝ) (z, s) :=
+      hasFDerivAt_fst
+    have h1 : HasFDerivAt (coneDisc v ∘ Prod.fst)
+        (((ContinuousLinearMap.smulRight (1 : ℂ →L[ℂ] ℂ) d).restrictScalars ℝ).comp
+          (ContinuousLinearMap.fst ℝ ℂ ℝ)) (z, s) :=
+      ((hasDerivAt_coneDisc hv hz).hasFDerivAt.restrictScalars ℝ).comp (z, s) hfst
+    have h2 : HasFDerivAt (fun y : ℂ × ℝ => y.2) (ContinuousLinearMap.snd ℝ ℂ ℝ) (z, s) :=
+      hasFDerivAt_snd
+    have hA : ((mulLeftEquiv d hd0).prodCongr (ContinuousLinearEquiv.refl ℝ ℝ) :
+        ℂ × ℝ →L[ℝ] ℂ × ℝ) =
+        (((ContinuousLinearMap.smulRight (1 : ℂ →L[ℂ] ℂ) d).restrictScalars ℝ).comp
+          (ContinuousLinearMap.fst ℝ ℂ ℝ)).prod (ContinuousLinearMap.snd ℝ ℂ ℝ) := by
+      refine ContinuousLinearMap.ext fun y => Prod.ext ?_ ?_
+      · simp [mulLeftEquiv_apply]
+      · simp
+    exact (h1.prodMk h2).congr_fderiv hA.symm
 
 end DifferentialGeometry.Geometry.Hyperbolic

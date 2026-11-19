@@ -103,28 +103,6 @@ theorem coneHeight_gt {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) (hzv : z ≠ v
   rw [Geometry.Hyperbolic.coneHeight, lt_div_iff₀ (by linarith)]
   nlinarith
 
-theorem radial_vector_ne {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) (hzv : z ≠ v) :
-    (z - v) * (normSq (z - conj v) : ℂ) - (z - conj v) * (normSq (z - v) : ℂ) ≠ 0 := by
-  intro h
-  have hre := congrArg Complex.re h
-  have him := congrArg Complex.im h
-  simp only [sub_re, mul_re, ofReal_re, ofReal_im, conj_re, conj_im, sub_im, mul_im, mul_zero,
-    sub_zero, zero_re, zero_im, normSq_apply] at hre him
-  have hx : z.re = v.re := by
-    have : (z.re - v.re) * (4 * z.im * v.im) = 0 := by linarith only [hre]
-    rcases mul_eq_zero.1 this with h1 | h1
-    · linarith only [h1]
-    · nlinarith only [h1, mul_pos hz hv]
-  rw [hx] at him
-  have hy : z.im = v.im := by
-    have : (z.im - v.im) * (z.im + v.im) * (2 * v.im) = 0 := by nlinarith only [him]
-    rcases mul_eq_zero.1 this with h1 | h1
-    · rcases mul_eq_zero.1 h1 with h2 | h2
-      · linarith only [h2]
-      · linarith only [h2, hz, hv]
-    · linarith only [h1, hv]
-  exact hzv (Complex.ext hx hy)
-
 namespace ConeShape
 
 variable (σ : ConeShape)
@@ -349,7 +327,7 @@ theorem det_fderiv_cornerCone_ne_zero (hθ : σ.θ₂ = 0) {p : ℕ} (hp : 1 ≤
     Eventually.of_forall fun t => σ.etaOne_circleCurve hz1.1 t
   set Wv := (z - σ.vertexOne) * (normSq (z - conj σ.vertexOne) : ℂ) -
     (z - conj σ.vertexOne) * (normSq (z - σ.vertexOne) : ℂ) with hWv
-  have hWne : Wv ≠ 0 := radial_vector_ne hv hz1.1 hzv
+  have hWne : Wv ≠ 0 := Geometry.Hyperbolic.radial_coneVector_ne_zero hv hz1.1 hzv
   have hl : HasDerivAt (fun t : ℝ => z + (t : ℂ) * Wv) Wv 0 := by
     simpa using ((Complex.ofRealCLM.hasDerivAt (x := (0 : ℝ))).mul_const Wv).const_add z
   have hρN0 := hasDerivAt_coneHeight_curve hv hl (by simpa using hz1.1) (by simpa using hzv)

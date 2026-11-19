@@ -8,6 +8,8 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Analysis.Complex.ConformalJacobian
 public import DifferentialGeometry.Analysis.Complex.Circle
 
+public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -31,7 +33,7 @@ theorem hasDerivAt_coneApexTwo (hθ : 0 < σ.θ₂) (q : ℕ) {z : ℂ} (hz : 0 
     HasDerivAt (σ.coneApexTwo q)
       (-(q * Geometry.Hyperbolic.coneDisc σ.vertexTwo z ^ (q - 1) *
         ((σ.vertexTwo - conj σ.vertexTwo) / (z - conj σ.vertexTwo) ^ 2) / 2)) z := by
-  have h := ((hasDerivAt_coneDisc (σ.vertexTwo_im_pos hθ) hz).pow q).div_const 2
+  have h := ((Geometry.Hyperbolic.hasDerivAt_coneDisc (σ.vertexTwo_im_pos hθ) hz).pow q).div_const 2
   exact (h.const_sub (-(3 / 2))).congr_deriv (by ring)
 
 theorem det_fderiv_coneApexTwo_pos (hθ : 0 < σ.θ₂) {q : ℕ} (hq : q ≠ 0) {z : ℂ} (hz : 0 < z.im)

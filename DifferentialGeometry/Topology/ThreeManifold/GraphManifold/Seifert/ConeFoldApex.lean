@@ -8,6 +8,8 @@ public import DifferentialGeometry.Geometry.Euclidean.EuclidShapeFold
 public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 
+public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -18,23 +20,6 @@ open Complex
 open scoped ComplexConjugate ContDiff
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
-
-theorem hasDerivAt_coneDisc {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) :
-    HasDerivAt (Geometry.Hyperbolic.coneDisc v) ((v - conj v) / (z - conj v) ^ 2) z := by
-  have h := Geometry.Hyperbolic.sub_conj_ne_zero hv hz
-  have h1 : HasDerivAt (fun w : ℂ => w - v) 1 z := (hasDerivAt_id z).sub_const v
-  have h2 : HasDerivAt (fun w : ℂ => w - conj v) 1 z := (hasDerivAt_id z).sub_const (conj v)
-  have e : (v - conj v) / (z - conj v) ^ 2 =
-      (1 * (z - conj v) - (z - v) * 1) / (z - conj v) ^ 2 := by
-    congr 1
-    ring
-  rw [e]
-  exact h1.div h2 h
-
-theorem contDiffAt_coneDisc {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) :
-    ContDiffAt ℂ ∞ (Geometry.Hyperbolic.coneDisc v) z := by
-  have h := Geometry.Hyperbolic.sub_conj_ne_zero hv hz
-  exact (contDiffAt_id.sub contDiffAt_const).div (contDiffAt_id.sub contDiffAt_const) h
 
 namespace ConeShape
 
@@ -65,13 +50,13 @@ theorem hasDerivAt_coneApexOne (p : ℕ) {z : ℂ} (hz : 0 < z.im) :
     HasDerivAt (σ.coneApexOne p)
       (p * Geometry.Hyperbolic.coneDisc σ.vertexOne z ^ (p - 1) *
         ((σ.vertexOne - conj σ.vertexOne) / (z - conj σ.vertexOne) ^ 2) / 2) z := by
-  have h := ((hasDerivAt_coneDisc σ.vertexOne_im_pos hz).pow p).div_const 2
+  have h := ((Geometry.Hyperbolic.hasDerivAt_coneDisc σ.vertexOne_im_pos hz).pow p).div_const 2
   exact h.const_add (3 / 2)
 
 theorem contDiffOn_coneApexOne (p : ℕ) :
     ContDiffOn ℝ ∞ (σ.coneApexOne p) {z : ℂ | 0 < z.im} := by
   intro z hz
-  have h := ((contDiffAt_coneDisc σ.vertexOne_im_pos hz).pow p).div_const 2
+  have h := ((Geometry.Hyperbolic.contDiffAt_coneDisc σ.vertexOne_im_pos hz).pow p).div_const 2
   exact ((contDiffAt_const.add h).restrict_scalars ℝ).contDiffWithinAt
 
 theorem det_fderiv_coneApexOne_pos {p : ℕ} (hp : p ≠ 0) {z : ℂ} (hz : 0 < z.im)

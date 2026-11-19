@@ -6,6 +6,8 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBlockPresentation
 public import DifferentialGeometry.Analysis.Complex.LocalPower
 
+public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -62,49 +64,6 @@ theorem isLocalDiffeomorph_untwist (θ ℓ : ℝ) [Fact (ℓ ≠ 0)] :
   (MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul (G := ScrewGroup θ ℓ) (M := ModelCoordinates) (n := ∞) (𝓡 3) x).comp
     (𝓘(ℝ, ℂ).prod (𝓡 1)) (ℂ × Circle)
     (ScrewGroup.isLocalDiffeomorph_untwistQuotient (Quotient.mk'' x))
-
-def mulLeftEquiv (d : ℂ) (hd : d ≠ 0) : ℂ ≃L[ℝ] ℂ :=
-  (ContinuousLinearEquiv.unitsEquivAut ℂ (Units.mk0 d hd)).restrictScalars ℝ
-
-theorem mulLeftEquiv_apply (d : ℂ) (hd : d ≠ 0) (w : ℂ) : mulLeftEquiv d hd w = w * d := rfl
-
-theorem isLocalDiffeomorphAt_coneDisc_prod {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) (s : ℝ) :
-    IsLocalDiffeomorphAt 𝓘(ℝ, ℂ × ℝ) 𝓘(ℝ, ℂ × ℝ) ∞
-      (fun y : ℂ × ℝ => (Hyperbolic.coneDisc v y.1, y.2)) (z, s) := by
-  set d := (v - conj v) / (z - conj v) ^ 2 with hd
-  have hd0 : d ≠ 0 := by
-    have h2 : v - conj v ≠ 0 := by
-      intro h
-      have := congrArg Complex.im h
-      simp at this
-      linarith
-    exact div_ne_zero h2 (pow_ne_zero _ (Hyperbolic.sub_conj_ne_zero hv hz))
-  refine
-    DifferentialGeometry.Topology.Manifold.isLocalDiffeomorphAt_of_contMDiffOn_of_hasMFDerivAt_equiv
-    _ (U := {y : ℂ × ℝ | 0 < y.1.im}) ?_ ?_ (z, s) hz
-    ((mulLeftEquiv d hd0).prodCongr (ContinuousLinearEquiv.refl ℝ ℝ)) ?_
-  · rw [contMDiffOn_iff_contDiffOn]
-    intro y hy
-    exact ((((contDiffAt_coneDisc hv hy).restrict_scalars ℝ).comp y contDiffAt_fst).prodMk
-      contDiffAt_snd).contDiffWithinAt
-  · exact isOpen_lt continuous_const (Complex.continuous_im.comp continuous_fst)
-  · refine HasFDerivAt.hasMFDerivAt ?_
-    have hfst : HasFDerivAt (Prod.fst : ℂ × ℝ → ℂ) (ContinuousLinearMap.fst ℝ ℂ ℝ) (z, s) :=
-      hasFDerivAt_fst
-    have h1 : HasFDerivAt (Hyperbolic.coneDisc v ∘ Prod.fst)
-        (((ContinuousLinearMap.smulRight (1 : ℂ →L[ℂ] ℂ) d).restrictScalars ℝ).comp
-          (ContinuousLinearMap.fst ℝ ℂ ℝ)) (z, s) :=
-      ((hasDerivAt_coneDisc hv hz).hasFDerivAt.restrictScalars ℝ).comp (z, s) hfst
-    have h2 : HasFDerivAt (fun y : ℂ × ℝ => y.2) (ContinuousLinearMap.snd ℝ ℂ ℝ) (z, s) :=
-      hasFDerivAt_snd
-    have hA : ((mulLeftEquiv d hd0).prodCongr (ContinuousLinearEquiv.refl ℝ ℝ) :
-        ℂ × ℝ →L[ℝ] ℂ × ℝ) =
-        (((ContinuousLinearMap.smulRight (1 : ℂ →L[ℂ] ℂ) d).restrictScalars ℝ).comp
-          (ContinuousLinearMap.fst ℝ ℂ ℝ)).prod (ContinuousLinearMap.snd ℝ ℂ ℝ) := by
-      refine ContinuousLinearMap.ext fun y => Prod.ext ?_ ?_
-      · simp [mulLeftEquiv_apply]
-      · simp
-    exact (h1.prodMk h2).congr_fderiv hA.symm
 
 namespace ConeFilling
 
@@ -364,7 +323,7 @@ theorem isLocalDiffeomorph_tubeOf :
 theorem isLocalDiffeomorphAt_coneTube {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) (s : ℝ) :
     IsLocalDiffeomorphAt 𝓘(ℝ, ℂ × ℝ) PlaneCircleModel ∞
       (fun y : ℂ × ℝ => c.coneTube.{u} v y.1 y.2) (z, s) :=
-  (isLocalDiffeomorphAt_coneDisc_prod hv hz s).comp PlaneCircleModel (PlaneLift.{u} × Circle)
+  (Geometry.Hyperbolic.isLocalDiffeomorphAt_coneDisc_prod hv hz s).comp PlaneCircleModel (PlaneLift.{u} × Circle)
     (c.isLocalDiffeomorph_tubeOf _)
 
 theorem isLocalDiffeomorphOn_coneTube {v : ℂ} (hv : 0 < v.im) :

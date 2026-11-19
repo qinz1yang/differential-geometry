@@ -9,6 +9,8 @@ import DifferentialGeometry.Analysis.Complex.UnitCircle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelCharts
 public import DifferentialGeometry.Analysis.Calculus.LogLift
 
+public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -95,7 +97,7 @@ theorem contDiffAt_foldLift (q : ℤ) {z : ℂ} (hz : 0 < z.im)
     (hs : Hyperbolic.coneDisc σ.vertexOne z ∈ slitPlane) : ContDiffAt ℝ ∞ (σ.foldLift q) z := by
   have hlog : ContDiffAt ℝ ∞ (fun w => Complex.log (Hyperbolic.coneDisc σ.vertexOne w)) z :=
     ((Complex.contDiffAt_log hs).comp z
-      (contDiffAt_coneDisc σ.vertexOne_im_pos hz)).restrict_scalars ℝ
+      (Geometry.Hyperbolic.contDiffAt_coneDisc σ.vertexOne_im_pos hz)).restrict_scalars ℝ
   have him : ContDiffAt ℝ ∞ (fun w => (Complex.log (Hyperbolic.coneDisc σ.vertexOne w)).im) z :=
     Complex.imCLM.contDiff.contDiffAt.comp z hlog
   have heq : (fun w => (Complex.log (Hyperbolic.coneDisc σ.vertexOne w)).im) =
@@ -142,7 +144,7 @@ theorem isLocalDiffeomorphAt_baseMap (hσ : σ.θ₂ = 0) {p : ModelCoordinates}
     have e1 : D.U ∈ 𝓝 z := D.isOpen_U.mem_nhds hz1
     have e2 : {w : ℂ | 0 < w.im} ∈ 𝓝 z := (isOpen_lt continuous_const continuous_im).mem_nhds hz2
     have e3 : ∀ᶠ w in 𝓝 z, Hyperbolic.coneDisc σ.vertexOne w ∈ slitPlane :=
-      (contDiffAt_coneDisc σ.vertexOne_im_pos hz2).continuousAt.preimage_mem_nhds
+      (Geometry.Hyperbolic.contDiffAt_coneDisc σ.vertexOne_im_pos hz2).continuousAt.preimage_mem_nhds
         (Complex.isOpen_slitPlane.mem_nhds hz3)
     filter_upwards [e1, e2, e3] with w hw1 hw2 hw3
     exact ⟨hw1, hw2, hw3⟩

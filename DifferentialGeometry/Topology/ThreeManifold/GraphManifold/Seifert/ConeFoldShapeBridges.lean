@@ -67,7 +67,7 @@ theorem cofOne_pos {z : ℂ} (hz : z ∈ σ.domOne) : 0 < σ.cofOne z := by
   positivity
 
 theorem contDiffAt_discOne {z : ℂ} (hz : 0 < z.im) : ContDiffAt ℝ ∞ σ.discOne z :=
-  (contDiffAt_coneDisc σ.vertexOne_im_pos hz).restrict_scalars ℝ
+  (Geometry.Hyperbolic.contDiffAt_coneDisc σ.vertexOne_im_pos hz).restrict_scalars ℝ
 
 theorem contDiffAt_norm_discOne {z : ℂ} (hz : z ∈ σ.domOne) :
     ContDiffAt ℝ ∞ (fun u => ‖σ.discOne u‖) z :=

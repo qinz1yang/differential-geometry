@@ -398,14 +398,6 @@ theorem sinhN_eq_sinhRad {z : ℂ} (hz : z ∈ σ.domOne) :
   rw [σ.sinhN_eq_wallTwo hz.1, σ.wallTwo_eq_polar hz, σ.sinhRad_etaOne hz.1]
   field_simp
 
-theorem coneDisc_re_mul (v z : ℂ) :
-    (Geometry.Hyperbolic.coneDisc v z).re * normSq (z - conj v) = (z.re - v.re) ^ 2 + z.im ^ 2 - v.im ^ 2 := by
-  have h := congrArg Complex.re (Geometry.Hyperbolic.coneDisc_mul_normSq v z)
-  simp only [mul_re, ofReal_re, ofReal_im, mul_zero, sub_zero, sub_re, sub_im, conj_re,
-    conj_im] at h
-  rw [h]
-  ring
-
 theorem rotRe_mul (z : ℂ) :
     (exp (-(σ.θ₁ * I)) * σ.discOne z).re * normSq (z - conj σ.vertexOne) =
       Real.cos σ.θ₁ * ((z.re - σ.centre) ^ 2 + z.im ^ 2 + 1 / 16) - (z.re - σ.centre) / 2 := by
@@ -504,7 +496,7 @@ theorem mem_domOne_of_mem_triangle {z : ℂ} (hz : z ∈ σ.triangle) (hzv : z �
       · exact h
       · exact absurd (Complex.ext (by rw [hx, vertexOne_re]) h.symm) hzv
     have hre : 0 < (σ.discOne z).re := by
-      have h := coneDisc_re_mul σ.vertexOne z
+      have h := Geometry.Hyperbolic.re_coneDisc_mul_normSq σ.vertexOne z
       rw [hx, vertexOne_re, sub_self] at h
       have : 0 < (Geometry.Hyperbolic.coneDisc σ.vertexOne z).re * normSq (z - conj σ.vertexOne) := by
         rw [h]; nlinarith [σ.vertexOne_im_pos]

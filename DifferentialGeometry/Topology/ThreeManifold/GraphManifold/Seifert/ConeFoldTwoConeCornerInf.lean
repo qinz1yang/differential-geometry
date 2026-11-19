@@ -283,7 +283,7 @@ theorem continuousAt_blendFnC (hθ : 0 < σ.θ₂) {z : ℂ} (hz : 0 < z.im) :
     ContinuousAt σ.blendFn z := by
   have hv2 := σ.vertexTwo_im_pos hθ
   have h0 : ContinuousAt σ.etaTwoC z := by
-    have hd : ContinuousAt (Geometry.Hyperbolic.coneDisc σ.vertexTwo) z := (contDiffAt_coneDisc hv2 hz).continuousAt
+    have hd : ContinuousAt (Geometry.Hyperbolic.coneDisc σ.vertexTwo) z := (Geometry.Hyperbolic.contDiffAt_coneDisc hv2 hz).continuousAt
     have hn : ContinuousAt (fun u => ‖Geometry.Hyperbolic.coneDisc σ.vertexTwo u‖) z := hd.norm
     have h1 : 1 - ‖Geometry.Hyperbolic.coneDisc σ.vertexTwo z‖ ≠ 0 := (sub_pos.2 (Geometry.Hyperbolic.norm_coneDisc_lt_one hv2 hz)).ne'
     change ContinuousAt (fun u => σ.vertexTwo.im * (1 + ‖Geometry.Hyperbolic.coneDisc σ.vertexTwo u‖) /
@@ -308,7 +308,7 @@ theorem contDiffAt_blendWeightC (hθ : 0 < σ.θ₂) {z : ℂ} (hz : 0 < z.im)
 theorem continuousAt_etaTwoC (hθ : 0 < σ.θ₂) {z : ℂ} (hz : 0 < z.im) :
     ContinuousAt σ.etaTwoC z := by
   have hv2 := σ.vertexTwo_im_pos hθ
-  have hd : ContinuousAt (Geometry.Hyperbolic.coneDisc σ.vertexTwo) z := (contDiffAt_coneDisc hv2 hz).continuousAt
+  have hd : ContinuousAt (Geometry.Hyperbolic.coneDisc σ.vertexTwo) z := (Geometry.Hyperbolic.contDiffAt_coneDisc hv2 hz).continuousAt
   have hn : ContinuousAt (fun u => ‖Geometry.Hyperbolic.coneDisc σ.vertexTwo u‖) z := hd.norm
   have h1 : 1 - ‖Geometry.Hyperbolic.coneDisc σ.vertexTwo z‖ ≠ 0 := (sub_pos.2 (Geometry.Hyperbolic.norm_coneDisc_lt_one hv2 hz)).ne'
   change ContinuousAt (fun u => σ.vertexTwo.im * (1 + ‖Geometry.Hyperbolic.coneDisc σ.vertexTwo u‖) /

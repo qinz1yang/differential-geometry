@@ -5,6 +5,8 @@ public import DifferentialGeometry.Analysis.Complex.ConformalJacobian
 public import DifferentialGeometry.Geometry.Hyperbolic.UpperHalfPlane
 public import DifferentialGeometry.Analysis.Complex.Circle
 
+public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -224,7 +226,7 @@ theorem hasDerivAt_coreMap {z : ℂ} (hz : 0 < z.im) :
     ∃ d : ℂ, d ≠ 0 ∧ HasDerivAt σ.coreMap d z := by
   have hY := σ.fermiChart_im_pos hz
   have h1 := σ.hasDerivAt_fermiChart hz
-  have h2 := hasDerivAt_coneDisc coreHyp_im_pos hY
+  have h2 := Geometry.Hyperbolic.hasDerivAt_coneDisc coreHyp_im_pos hY
   refine ⟨_, ?_, h2.comp z h1⟩
   have hk : (σ.chartScale : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 σ.chartScale_pos.ne'
   have hd : ((σ.rightFoot : ℂ) - σ.leftFoot) ≠ 0 := by
@@ -255,7 +257,7 @@ theorem contDiffAt_coreMap {z : ℂ} (hz : 0 < z.im) : ContDiffAt ℝ ∞ σ.cor
     unfold fermiChart
     exact (contDiffAt_const.mul (contDiffAt_id.sub contDiffAt_const)).div
       (contDiffAt_const.sub contDiffAt_id) h1
-  exact ((contDiffAt_coneDisc coreHyp_im_pos hY).comp z h1).restrict_scalars ℝ
+  exact ((Geometry.Hyperbolic.contDiffAt_coneDisc coreHyp_im_pos hY).comp z h1).restrict_scalars ℝ
 
 theorem contDiffAt_coreInv {w : ℂ} (hw : ‖w‖ < 1) : ContDiffAt ℝ ∞ σ.coreInv w := by
   have hζ := discInv_im_pos coreHyp_im_pos hw

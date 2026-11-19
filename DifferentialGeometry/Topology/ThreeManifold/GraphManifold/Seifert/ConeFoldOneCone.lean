@@ -30,7 +30,7 @@ def foldE (p : ℕ) (z : ℂ) : ℂ :=
 
 theorem continuousAt_etaOne {z : ℂ} (hz : 0 < z.im) : ContinuousAt σ.etaOne z := by
   have hv := σ.vertexOne_im_pos
-  have hd : ContinuousAt (Geometry.Hyperbolic.coneDisc σ.vertexOne) z := (contDiffAt_coneDisc hv hz).continuousAt
+  have hd : ContinuousAt (Geometry.Hyperbolic.coneDisc σ.vertexOne) z := (Geometry.Hyperbolic.contDiffAt_coneDisc hv hz).continuousAt
   have hn : ContinuousAt (fun u => ‖Geometry.Hyperbolic.coneDisc σ.vertexOne u‖) z := hd.norm
   have h1 : 1 - ‖Geometry.Hyperbolic.coneDisc σ.vertexOne z‖ ≠ 0 := (sub_pos.2 (Geometry.Hyperbolic.norm_coneDisc_lt_one hv hz)).ne'
   change ContinuousAt (fun u => σ.vertexOne.im * (1 + ‖Geometry.Hyperbolic.coneDisc σ.vertexOne u‖) /

@@ -8,6 +8,8 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOuterProfile
 public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 
+public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -198,7 +200,7 @@ theorem contMDiffAt_arg_coneDisc {z : ℂ} (hz : 0 < z.im) (hx : z.re ≠ σ.wid
   have hslit := σ.coneDisc_mem_slitPlane hx
   have hlog : ContDiffAt ℝ ∞ (fun w => Complex.log (Geometry.Hyperbolic.coneDisc σ.vertexOne w)) z :=
     ((Complex.contDiffAt_log hslit).comp z
-      (contDiffAt_coneDisc σ.vertexOne_im_pos hz)).restrict_scalars ℝ
+      (Geometry.Hyperbolic.contDiffAt_coneDisc σ.vertexOne_im_pos hz)).restrict_scalars ℝ
   have him : ContDiffAt ℝ ∞ (fun w => (Complex.log (Geometry.Hyperbolic.coneDisc σ.vertexOne w)).im) z :=
     Complex.imCLM.contDiff.contDiffAt.comp z hlog
   have heq : (fun w => (Complex.log (Geometry.Hyperbolic.coneDisc σ.vertexOne w)).im) =
@@ -218,7 +220,7 @@ theorem contMDiffAt_unitOf_coneDisc_zpow (q : ℤ) {z : ℂ} (hz : 0 < z.im)
     · exact sub_eq_zero.mp h
     · exact absurd h hne
   have hd : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ (Geometry.Hyperbolic.coneDisc σ.vertexOne) z :=
-    ((contDiffAt_coneDisc σ.vertexOne_im_pos hz).restrict_scalars ℝ).contMDiffAt
+    ((Geometry.Hyperbolic.contDiffAt_coneDisc σ.vertexOne_im_pos hz).restrict_scalars ℝ).contMDiffAt
   have hu : ContMDiffAt 𝓘(ℝ, ℂ) (𝓡 1) ∞ (fun w => unitOf (Geometry.Hyperbolic.coneDisc σ.vertexOne w)) z :=
     (contMDiffOn_unitOf.contMDiffAt (isOpen_ne.mem_nhds hω)).comp z hd
   exact (contMDiff_circle_zpow q).contMDiffAt.comp z hu

@@ -315,7 +315,7 @@ theorem isLocalDiffeomorphAt_tubeLift {v : ℂ} (hv : 0 < v.im) {μ : ℂ} (hμ 
       exact Analysis.Complex.contMDiff_mul_prod.comp_contMDiffOn (h1.contMDiffOn.prodMk_space h2)
     · exact contMDiff_eC.comp_contMDiffOn (contDiffOn_const.mul ht).contMDiffOn
   have hzp : 0 < (zOf p).im := hOup hp
-  have hd := hasDerivAt_coneDisc hv hzp
+  have hd := Geometry.Hyperbolic.hasDerivAt_coneDisc hv hzp
   set d := (v - conj v) / (zOf p - conj v) ^ 2 with hddef
   have hdne : d ≠ 0 :=
     div_ne_zero (Hyperbolic.sub_conj_ne_zero hv hv) (pow_ne_zero _ (Hyperbolic.sub_conj_ne_zero hv hzp))

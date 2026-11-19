@@ -7,6 +7,8 @@ public import DifferentialGeometry.Geometry.Euclidean.CircleAngle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneCone
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeAngles
 
+public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -309,7 +311,7 @@ theorem det_fderiv_cornerConeC_ne_zero (hθ : 0 < σ.θ₂) {p : ℕ} (hp : 1 �
     Eventually.of_forall fun t => σ.etaOne_circleCurve hz1.1 t
   set Wv := (z - σ.vertexOne) * (normSq (z - conj σ.vertexOne) : ℂ) -
     (z - conj σ.vertexOne) * (normSq (z - σ.vertexOne) : ℂ) with hWv
-  have hWne : Wv ≠ 0 := radial_vector_ne hv hz1.1 hzv
+  have hWne : Wv ≠ 0 := Geometry.Hyperbolic.radial_coneVector_ne_zero hv hz1.1 hzv
   have hl : HasDerivAt (fun t : ℝ => z + (t : ℂ) * Wv) Wv 0 := by
     simpa using ((Complex.ofRealCLM.hasDerivAt (x := (0 : ℝ))).mul_const Wv).const_add z
   have hρN0 := hasDerivAt_coneHeight_curve hv hl (by simpa using hz1.1) (by simpa using hzv)
