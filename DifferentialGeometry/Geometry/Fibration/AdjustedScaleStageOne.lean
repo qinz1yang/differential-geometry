@@ -29,20 +29,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-local instance instMetricNC14SO_GAFS2
-    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
-      V vs ζ Λz) (a : X) : MetricSpace (P.N a) :=
-  P.instMetricN a
-
-local instance instChartedNC14SO_GAFS2
-    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
-      V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
-  P.instChartedN a
-
-local instance instMetricCC14SO_GAFS2
-    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
-      V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
-  P.instMetricC a
+attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN LocalChartAtlas.instMetricC
 
 theorem value_arith {z ρp ρj Λ : ℝ} (hv : |z - ρj| ≤ 10 * Λ * ρj)
     (hp : |ρp - ρj| ≤ 10 * Λ * ρj) (hΛ : 0 ≤ Λ) (hΛ10 : 10 * Λ ≤ 1 / 4) (hρj : 0 < ρj) :
