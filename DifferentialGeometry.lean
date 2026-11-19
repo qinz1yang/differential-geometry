@@ -1899,6 +1899,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.Basic
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.BoundaryLocalization
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.Completeness
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.Constancy
+public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.Deformation
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.DeformationSkeleton
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.FiniteMassBoundary
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.Forms
@@ -1946,12 +1947,15 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.HausdorffMeasure.Eu
 public import DifferentialGeometry.Analysis.GeometricMeasure.HausdorffMeasure.LebesgueEquality
 public import DifferentialGeometry.Analysis.GeometricMeasure.HausdorffMeasure.LipschitzImage
 public import DifferentialGeometry.Analysis.GeometricMeasure.HausdorffMeasure.Measure
+public import DifferentialGeometry.Analysis.GeometricMeasure.Integrality.CycleReduction
+public import DifferentialGeometry.Analysis.GeometricMeasure.Integrality.IntegerDensity
 public import DifferentialGeometry.Analysis.GeometricMeasure.Integrality.Localization
 public import DifferentialGeometry.Analysis.GeometricMeasure.Isodiametric.Basic
 public import DifferentialGeometry.Analysis.GeometricMeasure.Isodiametric.SteinerDiameter
 public import DifferentialGeometry.Analysis.GeometricMeasure.Isodiametric.SteinerSliceBounds
 public import DifferentialGeometry.Analysis.GeometricMeasure.Isodiametric.SteinerSymmetry
 public import DifferentialGeometry.Analysis.GeometricMeasure.Isodiametric.SteinerVolume
+public import DifferentialGeometry.Analysis.GeometricMeasure.Isoperimetric.IsoperimetricInequality
 public import DifferentialGeometry.Analysis.GeometricMeasure.Lipschitz.Basic
 public import DifferentialGeometry.Analysis.GeometricMeasure.Lipschitz.C1Approximation
 public import DifferentialGeometry.Analysis.GeometricMeasure.Lipschitz.Extension
@@ -31699,10 +31703,3 @@ public import DifferentialGeometry.Topology.VectorField.RiemannianGradientLinear
 public import DifferentialGeometry.Topology.VectorField.Spanning
 public import DifferentialGeometry.Topology.VectorField.Transport
 public import DifferentialGeometry.Topology.VectorField.VerticalLinearization
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.Decomposition
-public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.AdjustedScale
-public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.HeightQuotient
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.MetricDistortion
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimGraph
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CompactTransfer
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Volume
