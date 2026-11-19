@@ -3,7 +3,6 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRemainderSaturated
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimVertical
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRestriction
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPiecesRest
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRemainderInSource
 
 @[expose] public section
@@ -42,22 +41,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 namespace BoundaryStageChainWithBounds
 
 variable (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
-
-theorem pieces {Bs : Bases C.toChain}
-    (WF : BoundarySmoothWholeFiberSpec C.toChain Bs) (Z : BoundaryZeroDomains C.toChain Bs)
-    (Kc : CompactSlimChoice Bs) (er : RelativeEdgeRestriction Kc)
-    (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hμ : μ ≤ 1 / 10 ^ 8) (hσc : σc ≤ 1 / 1000) (hσs : 0 ≤ σs)
-    (hσs1 : σs ≤ 1 / 100) (hγ34 : γ ≤ 3 / 4) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) :
-    Kc.remainder ⊆ Bs.source 0 ∧ Kc.edgePiece ∩ Kc.remainder = Kc.verticalFace ∧
-      Kc.remainder ∩ frontier Kc.M₂ =
-        frontier Kc.M₂ \ relInterior (frontier Kc.M₂) Kc.horizontalFace ∧
-      Kc.remainder = Bs.source 0 ∩ C.toChain.stageMap 0 ⁻¹' (C.toChain.stageMap 0 '' Kc.remainder) ∧
-      ∀ p ∈ Kc.verticalFace ∩ Kc.horizontalFace, ∃! ℓ, er.faceFun ℓ (C.toChain.stageMap 1 p) = 0 := by
-  have hX1 : Kc.remainder ⊆ Bs.source 0 :=
-    Kc.remainder_subset_source Z hΔ hΛ hμ hσc hσs hσs1 hγ34 hLΛ
-  exact Kc.pieces_of_rest er hX1
-    (C.verticalFace_subset_remainder WF Kc er) (C.remainder_inter_frontier_subset WF Kc er)
-    (Kc.remainder_saturated WF Z hX1)
 
 theorem rim3 {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)

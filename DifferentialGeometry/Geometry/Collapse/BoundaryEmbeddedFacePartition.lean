@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryFacePartitionOfRows
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPiecesRest
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRemainderInSource
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.FacePartitionRowsSupport
