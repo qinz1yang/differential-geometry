@@ -14058,8 +14058,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaDepthSc
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaDiagonalExtraction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaEventSlabAnchorBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaEventSlabAnchorTransport
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaEventSlabCompactnessContradiction
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaEventSlabContradiction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaEventSlabContradictionAnchor
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaEventSlabControlContradiction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaEventSlabEstimates
