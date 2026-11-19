@@ -26314,6 +26314,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CellAttachment
 public import DifferentialGeometry.Topology.PiecewiseLinear.CellComplex
 public import DifferentialGeometry.Topology.PiecewiseLinear.CellComplex.BoundaryLink
 public import DifferentialGeometry.Topology.PiecewiseLinear.CellDiagramApproximation
+public import DifferentialGeometry.Topology.PiecewiseLinear.CellDiagramApproximation.Defs
 public import DifferentialGeometry.Topology.PiecewiseLinear.CellDiskOrientationCorrection
 public import DifferentialGeometry.Topology.PiecewiseLinear.CellEnlargement
 public import DifferentialGeometry.Topology.PiecewiseLinear.CellEnlargements
