@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.DerivativeAtZero
-public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.GaussKernel
+public import DifferentialGeometry.Geometry.Connection.MetricSpray
 
 @[expose] public section
 

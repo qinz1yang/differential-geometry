@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-public import DifferentialGeometry.Geometry.Connection.MetricSpray
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.CoerciveBilinearInverse
 
 @[expose] public section
 

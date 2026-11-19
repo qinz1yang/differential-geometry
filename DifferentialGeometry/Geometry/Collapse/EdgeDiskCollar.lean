@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.EdgeSourceCutoff
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeChart
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
-public import DifferentialGeometry.Geometry.Collapse.EdgeRowSequenceHpreserving
+public import DifferentialGeometry.Geometry.Collapse.EdgeRowSequence
 
 @[expose] public section
 
