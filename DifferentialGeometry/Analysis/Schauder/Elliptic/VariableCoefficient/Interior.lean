@@ -13,66 +13,64 @@ open scoped BoundedContinuousFunction NNReal RealInnerProductSpace
 
 namespace DifferentialGeometry.Analysis.Schauder
 
-abbrev Interior.Euc (n : Type*) := EuclideanSpace Real n
-
 variable {n F : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
   [NormedAddCommGroup F] [NormedSpace Real F] [CompleteSpace F]
 
 def variableCutoffSourceSupConst
     (A : n → n → NNReal) (Mdchi Mdu Md2chi Mu : NNReal)
-    (chi : BoundedContinuousFunction (Interior.Euc n) Real)
-    (f : BoundedContinuousFunction (Interior.Euc n) F) : NNReal :=
+    (chi : BoundedContinuousFunction (EuclideanSpace ℝ n) Real)
+    (f : BoundedContinuousFunction (EuclideanSpace ℝ n) F) : NNReal :=
   cutoffValueSupConst chi f +
     matrixCutoffCommutatorSupConst A Mdchi Mdu Md2chi Mu
 
 def variableCutoffSourceHolderConst
     (A Ka : n → n → NNReal)
     (Kchi Kf Kdchi Kdu Kd2chi Ku Mdchi Mdu Md2chi Mu : NNReal)
-    (chi : BoundedContinuousFunction (Interior.Euc n) Real)
-    (f : BoundedContinuousFunction (Interior.Euc n) F) : NNReal :=
+    (chi : BoundedContinuousFunction (EuclideanSpace ℝ n) Real)
+    (f : BoundedContinuousFunction (EuclideanSpace ℝ n) F) : NNReal :=
   cutoffValueHolderConst Kchi Kf chi f +
     matrixCutoffCommutatorHolderConst A Ka
       Kdchi Kdu Kd2chi Ku Mdchi Mdu Md2chi Mu
 
 theorem variable_coefficient_interior_schauder_estimate_of_cutoffJet2_control_on
-    {s U : Set (Interior.Euc n)} (hU : IsOpen U) (hsU : s ⊆ U)
-    (coefficientSet : Set (Interior.Euc n))
+    {s U : Set (EuclideanSpace ℝ n)} (hU : IsOpen U) (hsU : s ⊆ U)
+    (coefficientSet : Set (EuclideanSpace ℝ n))
     {alpha Kchi Kf Kdchi Kdu Kd2chi Ku Mdchi Mdu Md2chi Mu
       Kd2w Md2w : NNReal}
     (halpha0 : 0 < alpha) (halpha1 : alpha < 1)
-    (a : n → n → BoundedContinuousFunction (Interior.Euc n) Real) (x0 : Interior.Euc n)
+    (a : n → n → BoundedContinuousFunction (EuclideanSpace ℝ n) Real) (x0 : EuclideanSpace ℝ n)
     (hA : Matrix.PosDef (fun i j ↦ a i j x0))
-    (chi : BoundedContinuousFunction (Interior.Euc n) Real)
-    (dchi : BoundedContinuousFunction (Interior.Euc n) (Interior.Euc n →L[Real] Real))
-    (d2chi : BoundedContinuousFunction (Interior.Euc n)
-      (Interior.Euc n →L[Real] Interior.Euc n →L[Real] Real))
-    (f u : BoundedContinuousFunction (Interior.Euc n) F)
-    (du : BoundedContinuousFunction (Interior.Euc n) (Interior.Euc n →L[Real] F))
-    (d2u : BoundedContinuousFunction (Interior.Euc n)
-      (Interior.Euc n →L[Real] Interior.Euc n →L[Real] F))
+    (chi : BoundedContinuousFunction (EuclideanSpace ℝ n) Real)
+    (dchi : BoundedContinuousFunction (EuclideanSpace ℝ n) (EuclideanSpace ℝ n →L[Real] Real))
+    (d2chi : BoundedContinuousFunction (EuclideanSpace ℝ n)
+      (EuclideanSpace ℝ n →L[Real] EuclideanSpace ℝ n →L[Real] Real))
+    (f u : BoundedContinuousFunction (EuclideanSpace ℝ n) F)
+    (du : BoundedContinuousFunction (EuclideanSpace ℝ n) (EuclideanSpace ℝ n →L[Real] F))
+    (d2u : BoundedContinuousFunction (EuclideanSpace ℝ n)
+      (EuclideanSpace ℝ n →L[Real] EuclideanSpace ℝ n →L[Real] F))
     (hchiOne : ∀ x ∈ U, chi x = 1)
-    (hchi : ∀ x, HasFDerivAt (chi : Interior.Euc n → Real) (dchi x) x)
+    (hchi : ∀ x, HasFDerivAt (chi : EuclideanSpace ℝ n → Real) (dchi x) x)
     (hdchi : ∀ x,
-      HasFDerivAt (dchi : Interior.Euc n → Interior.Euc n →L[Real] Real) (d2chi x) x)
-    (hu : ∀ x, HasFDerivAt (u : Interior.Euc n → F) (du x) x)
+      HasFDerivAt (dchi : EuclideanSpace ℝ n → EuclideanSpace ℝ n →L[Real] Real) (d2chi x) x)
+    (hu : ∀ x, HasFDerivAt (u : EuclideanSpace ℝ n → F) (du x) x)
     (hdu : ∀ x,
-      HasFDerivAt (du : Interior.Euc n → Interior.Euc n →L[Real] F) (d2u x) x)
+      HasFDerivAt (du : EuclideanSpace ℝ n → EuclideanSpace ℝ n →L[Real] F) (d2u x) x)
     (hsource : ∀ x, chi x ≠ 0 → variableMatrixLap a d2u x = f x)
     (A Ka omega : n → n → NNReal)
     (ha : ∀ i j, HolderWith (Ka i j) alpha
-      (coefficientSet.domRestrict (a i j : Interior.Euc n → Real)))
+      (coefficientSet.domRestrict (a i j : EuclideanSpace ℝ n → Real)))
     (homega : ∀ i j x, x ∈ coefficientSet →
       ‖a i j x0 - a i j x‖ ≤ omega i j)
     (haNorm : ∀ i j x, x ∈ coefficientSet → ‖a i j x‖ ≤ A i j)
-    (hchiHolder : HolderWith Kchi alpha (chi : Interior.Euc n → Real))
-    (hfHolder : HolderWith Kf alpha (f : Interior.Euc n → F))
+    (hchiHolder : HolderWith Kchi alpha (chi : EuclideanSpace ℝ n → Real))
+    (hfHolder : HolderWith Kf alpha (f : EuclideanSpace ℝ n → F))
     (hdchiHolder : HolderWith Kdchi alpha
-      (dchi : Interior.Euc n → Interior.Euc n →L[Real] Real))
+      (dchi : EuclideanSpace ℝ n → EuclideanSpace ℝ n →L[Real] Real))
     (hduHolder : HolderWith Kdu alpha
-      (du : Interior.Euc n → Interior.Euc n →L[Real] F))
+      (du : EuclideanSpace ℝ n → EuclideanSpace ℝ n →L[Real] F))
     (hd2chiHolder : HolderWith Kd2chi alpha
-      (d2chi : Interior.Euc n → Interior.Euc n →L[Real] Interior.Euc n →L[Real] Real))
-    (huHolder : HolderWith Ku alpha (u : Interior.Euc n → F))
+      (d2chi : EuclideanSpace ℝ n → EuclideanSpace ℝ n →L[Real] EuclideanSpace ℝ n →L[Real] Real))
+    (huHolder : HolderWith Ku alpha (u : EuclideanSpace ℝ n → F))
     (hdchiNorm : ∀ x, ‖dchi x‖ ≤ Mdchi)
     (hduNorm : ∀ x, ‖du x‖ ≤ Mdu)
     (hd2chiNorm : ∀ x, ‖d2chi x‖ ≤ Md2chi)
@@ -84,12 +82,12 @@ theorem variable_coefficient_interior_schauder_estimate_of_cutoffJet2_control_on
       ‖cutoffJet2 chi dchi d2chi u du d2u x‖ ≤ Md2w)
     (hd2wHolder : HolderWith Kd2w alpha
       (cutoffJet2 chi dchi d2chi u du d2u :
-        Interior.Euc n → Interior.Euc n →L[Real] Interior.Euc n →L[Real] F))
+        EuclideanSpace ℝ n → EuclideanSpace ℝ n →L[Real] EuclideanSpace ℝ n →L[Real] F))
     (hsmall : spdLaplacianSchauderDefectConst
       (fun i j ↦ a i j x0) hA alpha
         (∑ i, ∑ j, (omega i j + Ka i j))
         (∑ i, ∑ j, omega i j) < 1) :
-    eContDiffHolderGaugeOn 2 alpha s (u : Interior.Euc n → F) ≤
+    eContDiffHolderGaugeOn 2 alpha s (u : EuclideanSpace ℝ n → F) ≤
       ((spdLaplacianSchauderConst (fun i j ↦ a i j x0) hA alpha
         (variableCutoffSourceHolderConst A Ka
           Kchi Kf Kdchi Kdu Kd2chi Ku Mdchi Mdu Md2chi Mu chi f)
@@ -105,10 +103,10 @@ theorem variable_coefficient_interior_schauder_estimate_of_cutoffJet2_control_on
   have hd2wSupport : ∀ x, x ∉ coefficientSet → d2w x = 0 :=
     fun x hx ↦ cutoffJet2_eq_zero_of_cutoff_eq_zero chi dchi d2chi u du d2u x
       (hchiSupport x hx) (hdchiSupport x hx) (hd2chiSupport x hx)
-  have hw : ∀ x, HasFDerivAt (w : Interior.Euc n → F) (dw x) x :=
+  have hw : ∀ x, HasFDerivAt (w : EuclideanSpace ℝ n → F) (dw x) x :=
     cutoffValue_hasFDerivAt chi dchi u du hchi hu
   have hdw : ∀ x,
-      HasFDerivAt (dw : Interior.Euc n → Interior.Euc n →L[Real] F) (d2w x) x :=
+      HasFDerivAt (dw : EuclideanSpace ℝ n → EuclideanSpace ℝ n →L[Real] F) (d2w x) x :=
     cutoffJet1_hasFDerivAt chi dchi d2chi u du d2u hchi hdchi hu hdu
   have hcutoffSource : cutoffValue chi (variableMatrixLap a d2u) =
       cutoffValue chi f := by
@@ -130,7 +128,7 @@ theorem variable_coefficient_interior_schauder_estimate_of_cutoffJet2_control_on
   have hsourceHolder : HolderWith
       (variableCutoffSourceHolderConst A Ka
         Kchi Kf Kdchi Kdu Kd2chi Ku Mdchi Mdu Md2chi Mu chi f)
-      alpha (variableMatrixLap a d2w : Interior.Euc n → F) := by
+      alpha (variableMatrixLap a d2w : EuclideanSpace ℝ n → F) := by
     rw [hoperator]
     exact (cutoffValue_holderWith chi f hchiHolder hfHolder).add
       (matrixCutoffCommutator_holderWith_of_support coefficientSet
@@ -142,50 +140,50 @@ theorem variable_coefficient_interior_schauder_estimate_of_cutoffJet2_control_on
     halpha0 halpha1 coefficientSet a x0 hA w dw d2w hw hdw
     hsourceBound hsourceHolder Ka omega ha homega hd2wNorm hd2wHolder
     hd2wSupport hsmall
-  have heq : Set.EqOn (u : Interior.Euc n → F) (w : Interior.Euc n → F) U := by
+  have heq : Set.EqOn (u : EuclideanSpace ℝ n → F) (w : EuclideanSpace ℝ n → F) U := by
     intro x hx
     rw [show w x = cutoffValue chi u x from rfl, cutoffValue_apply,
       hchiOne x hx, one_smul]
   exact (eContDiffHolderGaugeOn_congr_of_eqOn_open hU hsU heq 2 alpha).trans_le
     ((eContDiffHolderGaugeOn_mono (Set.subset_univ s)
-      2 alpha (w : Interior.Euc n → F)).trans hglobal)
+      2 alpha (w : EuclideanSpace ℝ n → F)).trans hglobal)
 
 theorem variable_coefficient_interior_schauder_estimate_of_cutoffJet2_control
-    {s U : Set (Interior.Euc n)} (hU : IsOpen U) (hsU : s ⊆ U)
+    {s U : Set (EuclideanSpace ℝ n)} (hU : IsOpen U) (hsU : s ⊆ U)
     {alpha Kchi Kf Kdchi Kdu Kd2chi Ku Mdchi Mdu Md2chi Mu
       Kd2w Md2w : NNReal}
     (halpha0 : 0 < alpha) (halpha1 : alpha < 1)
-    (a : n → n → BoundedContinuousFunction (Interior.Euc n) Real) (x0 : Interior.Euc n)
+    (a : n → n → BoundedContinuousFunction (EuclideanSpace ℝ n) Real) (x0 : EuclideanSpace ℝ n)
     (hA : Matrix.PosDef (fun i j ↦ a i j x0))
-    (chi : BoundedContinuousFunction (Interior.Euc n) Real)
-    (dchi : BoundedContinuousFunction (Interior.Euc n) (Interior.Euc n →L[Real] Real))
-    (d2chi : BoundedContinuousFunction (Interior.Euc n)
-      (Interior.Euc n →L[Real] Interior.Euc n →L[Real] Real))
-    (f u : BoundedContinuousFunction (Interior.Euc n) F)
-    (du : BoundedContinuousFunction (Interior.Euc n) (Interior.Euc n →L[Real] F))
-    (d2u : BoundedContinuousFunction (Interior.Euc n)
-      (Interior.Euc n →L[Real] Interior.Euc n →L[Real] F))
+    (chi : BoundedContinuousFunction (EuclideanSpace ℝ n) Real)
+    (dchi : BoundedContinuousFunction (EuclideanSpace ℝ n) (EuclideanSpace ℝ n →L[Real] Real))
+    (d2chi : BoundedContinuousFunction (EuclideanSpace ℝ n)
+      (EuclideanSpace ℝ n →L[Real] EuclideanSpace ℝ n →L[Real] Real))
+    (f u : BoundedContinuousFunction (EuclideanSpace ℝ n) F)
+    (du : BoundedContinuousFunction (EuclideanSpace ℝ n) (EuclideanSpace ℝ n →L[Real] F))
+    (d2u : BoundedContinuousFunction (EuclideanSpace ℝ n)
+      (EuclideanSpace ℝ n →L[Real] EuclideanSpace ℝ n →L[Real] F))
     (hchiOne : ∀ x ∈ U, chi x = 1)
-    (hchi : ∀ x, HasFDerivAt (chi : Interior.Euc n → Real) (dchi x) x)
+    (hchi : ∀ x, HasFDerivAt (chi : EuclideanSpace ℝ n → Real) (dchi x) x)
     (hdchi : ∀ x,
-      HasFDerivAt (dchi : Interior.Euc n → Interior.Euc n →L[Real] Real) (d2chi x) x)
-    (hu : ∀ x, HasFDerivAt (u : Interior.Euc n → F) (du x) x)
+      HasFDerivAt (dchi : EuclideanSpace ℝ n → EuclideanSpace ℝ n →L[Real] Real) (d2chi x) x)
+    (hu : ∀ x, HasFDerivAt (u : EuclideanSpace ℝ n → F) (du x) x)
     (hdu : ∀ x,
-      HasFDerivAt (du : Interior.Euc n → Interior.Euc n →L[Real] F) (d2u x) x)
+      HasFDerivAt (du : EuclideanSpace ℝ n → EuclideanSpace ℝ n →L[Real] F) (d2u x) x)
     (hsource : ∀ x, chi x ≠ 0 → variableMatrixLap a d2u x = f x)
     (A Ka omega : n → n → NNReal)
-    (ha : ∀ i j, HolderWith (Ka i j) alpha (a i j : Interior.Euc n → Real))
+    (ha : ∀ i j, HolderWith (Ka i j) alpha (a i j : EuclideanSpace ℝ n → Real))
     (homega : ∀ i j x, ‖a i j x0 - a i j x‖ ≤ omega i j)
     (haNorm : ∀ i j x, ‖a i j x‖ ≤ A i j)
-    (hchiHolder : HolderWith Kchi alpha (chi : Interior.Euc n → Real))
-    (hfHolder : HolderWith Kf alpha (f : Interior.Euc n → F))
+    (hchiHolder : HolderWith Kchi alpha (chi : EuclideanSpace ℝ n → Real))
+    (hfHolder : HolderWith Kf alpha (f : EuclideanSpace ℝ n → F))
     (hdchiHolder : HolderWith Kdchi alpha
-      (dchi : Interior.Euc n → Interior.Euc n →L[Real] Real))
+      (dchi : EuclideanSpace ℝ n → EuclideanSpace ℝ n →L[Real] Real))
     (hduHolder : HolderWith Kdu alpha
-      (du : Interior.Euc n → Interior.Euc n →L[Real] F))
+      (du : EuclideanSpace ℝ n → EuclideanSpace ℝ n →L[Real] F))
     (hd2chiHolder : HolderWith Kd2chi alpha
-      (d2chi : Interior.Euc n → Interior.Euc n →L[Real] Interior.Euc n →L[Real] Real))
-    (huHolder : HolderWith Ku alpha (u : Interior.Euc n → F))
+      (d2chi : EuclideanSpace ℝ n → EuclideanSpace ℝ n →L[Real] EuclideanSpace ℝ n →L[Real] Real))
+    (huHolder : HolderWith Ku alpha (u : EuclideanSpace ℝ n → F))
     (hdchiNorm : ∀ x, ‖dchi x‖ ≤ Mdchi)
     (hduNorm : ∀ x, ‖du x‖ ≤ Mdu)
     (hd2chiNorm : ∀ x, ‖d2chi x‖ ≤ Md2chi)
@@ -194,12 +192,12 @@ theorem variable_coefficient_interior_schauder_estimate_of_cutoffJet2_control
       ‖cutoffJet2 chi dchi d2chi u du d2u x‖ ≤ Md2w)
     (hd2wHolder : HolderWith Kd2w alpha
       (cutoffJet2 chi dchi d2chi u du d2u :
-        Interior.Euc n → Interior.Euc n →L[Real] Interior.Euc n →L[Real] F))
+        EuclideanSpace ℝ n → EuclideanSpace ℝ n →L[Real] EuclideanSpace ℝ n →L[Real] F))
     (hsmall : spdLaplacianSchauderDefectConst
       (fun i j ↦ a i j x0) hA alpha
         (∑ i, ∑ j, (omega i j + Ka i j))
         (∑ i, ∑ j, omega i j) < 1) :
-    eContDiffHolderGaugeOn 2 alpha s (u : Interior.Euc n → F) ≤
+    eContDiffHolderGaugeOn 2 alpha s (u : EuclideanSpace ℝ n → F) ≤
       ((spdLaplacianSchauderConst (fun i j ↦ a i j x0) hA alpha
         (variableCutoffSourceHolderConst A Ka
           Kchi Kf Kdchi Kdu Kd2chi Ku Mdchi Mdu Md2chi Mu chi f)
@@ -233,43 +231,43 @@ theorem variable_coefficient_interior_schauder_estimate_of_cutoffJet2_control
   · exact hsmall
 
 theorem variable_coefficient_interior_schauder_estimate_of_cutoff
-    {s U : Set (Interior.Euc n)} (hU : IsOpen U) (hsU : s ⊆ U)
+    {s U : Set (EuclideanSpace ℝ n)} (hU : IsOpen U) (hsU : s ⊆ U)
     {alpha Kchi Kf Kdchi Kdu Kd2chi Ku Kd2u
       Mchi Mdchi Mdu Md2chi Mu Md2u : NNReal}
     (halpha0 : 0 < alpha) (halpha1 : alpha < 1)
-    (a : n → n → BoundedContinuousFunction (Interior.Euc n) Real) (x0 : Interior.Euc n)
+    (a : n → n → BoundedContinuousFunction (EuclideanSpace ℝ n) Real) (x0 : EuclideanSpace ℝ n)
     (hA : Matrix.PosDef (fun i j ↦ a i j x0))
-    (chi : BoundedContinuousFunction (Interior.Euc n) Real)
-    (dchi : BoundedContinuousFunction (Interior.Euc n) (Interior.Euc n →L[Real] Real))
-    (d2chi : BoundedContinuousFunction (Interior.Euc n)
-      (Interior.Euc n →L[Real] Interior.Euc n →L[Real] Real))
-    (f u : BoundedContinuousFunction (Interior.Euc n) F)
-    (du : BoundedContinuousFunction (Interior.Euc n) (Interior.Euc n →L[Real] F))
-    (d2u : BoundedContinuousFunction (Interior.Euc n)
-      (Interior.Euc n →L[Real] Interior.Euc n →L[Real] F))
+    (chi : BoundedContinuousFunction (EuclideanSpace ℝ n) Real)
+    (dchi : BoundedContinuousFunction (EuclideanSpace ℝ n) (EuclideanSpace ℝ n →L[Real] Real))
+    (d2chi : BoundedContinuousFunction (EuclideanSpace ℝ n)
+      (EuclideanSpace ℝ n →L[Real] EuclideanSpace ℝ n →L[Real] Real))
+    (f u : BoundedContinuousFunction (EuclideanSpace ℝ n) F)
+    (du : BoundedContinuousFunction (EuclideanSpace ℝ n) (EuclideanSpace ℝ n →L[Real] F))
+    (d2u : BoundedContinuousFunction (EuclideanSpace ℝ n)
+      (EuclideanSpace ℝ n →L[Real] EuclideanSpace ℝ n →L[Real] F))
     (hchiOne : ∀ x ∈ U, chi x = 1)
-    (hchi : ∀ x, HasFDerivAt (chi : Interior.Euc n → Real) (dchi x) x)
+    (hchi : ∀ x, HasFDerivAt (chi : EuclideanSpace ℝ n → Real) (dchi x) x)
     (hdchi : ∀ x,
-      HasFDerivAt (dchi : Interior.Euc n → Interior.Euc n →L[Real] Real) (d2chi x) x)
-    (hu : ∀ x, HasFDerivAt (u : Interior.Euc n → F) (du x) x)
+      HasFDerivAt (dchi : EuclideanSpace ℝ n → EuclideanSpace ℝ n →L[Real] Real) (d2chi x) x)
+    (hu : ∀ x, HasFDerivAt (u : EuclideanSpace ℝ n → F) (du x) x)
     (hdu : ∀ x,
-      HasFDerivAt (du : Interior.Euc n → Interior.Euc n →L[Real] F) (d2u x) x)
+      HasFDerivAt (du : EuclideanSpace ℝ n → EuclideanSpace ℝ n →L[Real] F) (d2u x) x)
     (hsource : ∀ x, chi x ≠ 0 → variableMatrixLap a d2u x = f x)
     (A Ka omega : n → n → NNReal)
-    (ha : ∀ i j, HolderWith (Ka i j) alpha (a i j : Interior.Euc n → Real))
+    (ha : ∀ i j, HolderWith (Ka i j) alpha (a i j : EuclideanSpace ℝ n → Real))
     (homega : ∀ i j x, ‖a i j x0 - a i j x‖ ≤ omega i j)
     (haNorm : ∀ i j x, ‖a i j x‖ ≤ A i j)
-    (hchiHolder : HolderWith Kchi alpha (chi : Interior.Euc n → Real))
-    (hfHolder : HolderWith Kf alpha (f : Interior.Euc n → F))
+    (hchiHolder : HolderWith Kchi alpha (chi : EuclideanSpace ℝ n → Real))
+    (hfHolder : HolderWith Kf alpha (f : EuclideanSpace ℝ n → F))
     (hdchiHolder : HolderWith Kdchi alpha
-      (dchi : Interior.Euc n → Interior.Euc n →L[Real] Real))
+      (dchi : EuclideanSpace ℝ n → EuclideanSpace ℝ n →L[Real] Real))
     (hduHolder : HolderWith Kdu alpha
-      (du : Interior.Euc n → Interior.Euc n →L[Real] F))
+      (du : EuclideanSpace ℝ n → EuclideanSpace ℝ n →L[Real] F))
     (hd2chiHolder : HolderWith Kd2chi alpha
-      (d2chi : Interior.Euc n → Interior.Euc n →L[Real] Interior.Euc n →L[Real] Real))
-    (huHolder : HolderWith Ku alpha (u : Interior.Euc n → F))
+      (d2chi : EuclideanSpace ℝ n → EuclideanSpace ℝ n →L[Real] EuclideanSpace ℝ n →L[Real] Real))
+    (huHolder : HolderWith Ku alpha (u : EuclideanSpace ℝ n → F))
     (hd2uHolder : HolderWith Kd2u alpha
-      (d2u : Interior.Euc n → Interior.Euc n →L[Real] Interior.Euc n →L[Real] F))
+      (d2u : EuclideanSpace ℝ n → EuclideanSpace ℝ n →L[Real] EuclideanSpace ℝ n →L[Real] F))
     (hchiNorm : ∀ x, ‖chi x‖ ≤ Mchi)
     (hdchiNorm : ∀ x, ‖dchi x‖ ≤ Mdchi)
     (hduNorm : ∀ x, ‖du x‖ ≤ Mdu)
@@ -280,7 +278,7 @@ theorem variable_coefficient_interior_schauder_estimate_of_cutoff
       (fun i j ↦ a i j x0) hA alpha
         (∑ i, ∑ j, (omega i j + Ka i j))
         (∑ i, ∑ j, omega i j) < 1) :
-    eContDiffHolderGaugeOn 2 alpha s (u : Interior.Euc n → F) ≤
+    eContDiffHolderGaugeOn 2 alpha s (u : EuclideanSpace ℝ n → F) ≤
       ((spdLaplacianSchauderConst (fun i j ↦ a i j x0) hA alpha
         (variableCutoffSourceHolderConst A Ka
           Kchi Kf Kdchi Kdu Kd2chi Ku Mdchi Mdu Md2chi Mu chi f)

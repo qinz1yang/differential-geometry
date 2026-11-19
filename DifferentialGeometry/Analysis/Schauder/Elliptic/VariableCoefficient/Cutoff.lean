@@ -14,16 +14,14 @@ namespace DifferentialGeometry.Analysis.Schauder
 
 open DifferentialGeometry.Analysis.Parabolic.Euclidean
 
-abbrev Cutoff.Euc (n : Type*) := EuclideanSpace Real n
-
 variable {n F : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
   [NormedAddCommGroup F] [NormedSpace Real F]
 
 def matrixCutoffCrossTerm
-    (a : n → n → BoundedContinuousFunction (Cutoff.Euc n) Real)
-    (dchi : BoundedContinuousFunction (Cutoff.Euc n) (Cutoff.Euc n →L[Real] Real))
-    (du : BoundedContinuousFunction (Cutoff.Euc n) (Cutoff.Euc n →L[Real] F)) :
-    BoundedContinuousFunction (Cutoff.Euc n) F :=
+    (a : n → n → BoundedContinuousFunction (EuclideanSpace ℝ n) Real)
+    (dchi : BoundedContinuousFunction (EuclideanSpace ℝ n) (EuclideanSpace ℝ n →L[Real] Real))
+    (du : BoundedContinuousFunction (EuclideanSpace ℝ n) (EuclideanSpace ℝ n →L[Real] F)) :
+    BoundedContinuousFunction (EuclideanSpace ℝ n) F :=
   ∑ i, ∑ j,
     ((a i j * gradientComponentBoundedContinuousFunction dchi i) • gradientComponentBoundedContinuousFunction du j +
       (a i j * gradientComponentBoundedContinuousFunction dchi j) • gradientComponentBoundedContinuousFunction du i)
@@ -31,10 +29,10 @@ def matrixCutoffCrossTerm
 omit [DecidableEq n] [Nonempty n] in
 @[simp]
 theorem matrixCutoffCrossTerm_apply
-    (a : n → n → BoundedContinuousFunction (Cutoff.Euc n) Real)
-    (dchi : BoundedContinuousFunction (Cutoff.Euc n) (Cutoff.Euc n →L[Real] Real))
-    (du : BoundedContinuousFunction (Cutoff.Euc n) (Cutoff.Euc n →L[Real] F))
-    (x : Cutoff.Euc n) :
+    (a : n → n → BoundedContinuousFunction (EuclideanSpace ℝ n) Real)
+    (dchi : BoundedContinuousFunction (EuclideanSpace ℝ n) (EuclideanSpace ℝ n →L[Real] Real))
+    (du : BoundedContinuousFunction (EuclideanSpace ℝ n) (EuclideanSpace ℝ n →L[Real] F))
+    (x : EuclideanSpace ℝ n) :
     matrixCutoffCrossTerm a dchi du x =
       ∑ i, ∑ j,
         ((a i j x * dchi x (EuclideanSpace.basisFun n Real i)) •
@@ -49,21 +47,21 @@ theorem matrixCutoffCrossTerm_apply
   rfl
 
 def matrixCutoffHessianTerm
-    (a : n → n → BoundedContinuousFunction (Cutoff.Euc n) Real)
-    (d2chi : BoundedContinuousFunction (Cutoff.Euc n)
-      (Cutoff.Euc n →L[Real] Cutoff.Euc n →L[Real] Real))
-    (u : BoundedContinuousFunction (Cutoff.Euc n) F) :
-    BoundedContinuousFunction (Cutoff.Euc n) F :=
+    (a : n → n → BoundedContinuousFunction (EuclideanSpace ℝ n) Real)
+    (d2chi : BoundedContinuousFunction (EuclideanSpace ℝ n)
+      (EuclideanSpace ℝ n →L[Real] EuclideanSpace ℝ n →L[Real] Real))
+    (u : BoundedContinuousFunction (EuclideanSpace ℝ n) F) :
+    BoundedContinuousFunction (EuclideanSpace ℝ n) F :=
   ∑ i, ∑ j,
     (a i j * hessianComponentBoundedContinuousFunction d2chi i j) • u
 
 omit [DecidableEq n] [Nonempty n] in
 @[simp]
 theorem matrixCutoffHessianTerm_apply
-    (a : n → n → BoundedContinuousFunction (Cutoff.Euc n) Real)
-    (d2chi : BoundedContinuousFunction (Cutoff.Euc n)
-      (Cutoff.Euc n →L[Real] Cutoff.Euc n →L[Real] Real))
-    (u : BoundedContinuousFunction (Cutoff.Euc n) F) (x : Cutoff.Euc n) :
+    (a : n → n → BoundedContinuousFunction (EuclideanSpace ℝ n) Real)
+    (d2chi : BoundedContinuousFunction (EuclideanSpace ℝ n)
+      (EuclideanSpace ℝ n →L[Real] EuclideanSpace ℝ n →L[Real] Real))
+    (u : BoundedContinuousFunction (EuclideanSpace ℝ n) F) (x : EuclideanSpace ℝ n) :
     matrixCutoffHessianTerm a d2chi u x =
       ∑ i, ∑ j,
         (a i j x * d2chi x (EuclideanSpace.basisFun n Real i)
@@ -76,25 +74,25 @@ theorem matrixCutoffHessianTerm_apply
   rfl
 
 def matrixCutoffCommutator
-    (a : n → n → BoundedContinuousFunction (Cutoff.Euc n) Real)
-    (dchi : BoundedContinuousFunction (Cutoff.Euc n) (Cutoff.Euc n →L[Real] Real))
-    (d2chi : BoundedContinuousFunction (Cutoff.Euc n)
-      (Cutoff.Euc n →L[Real] Cutoff.Euc n →L[Real] Real))
-    (u : BoundedContinuousFunction (Cutoff.Euc n) F)
-    (du : BoundedContinuousFunction (Cutoff.Euc n) (Cutoff.Euc n →L[Real] F)) :
-    BoundedContinuousFunction (Cutoff.Euc n) F :=
+    (a : n → n → BoundedContinuousFunction (EuclideanSpace ℝ n) Real)
+    (dchi : BoundedContinuousFunction (EuclideanSpace ℝ n) (EuclideanSpace ℝ n →L[Real] Real))
+    (d2chi : BoundedContinuousFunction (EuclideanSpace ℝ n)
+      (EuclideanSpace ℝ n →L[Real] EuclideanSpace ℝ n →L[Real] Real))
+    (u : BoundedContinuousFunction (EuclideanSpace ℝ n) F)
+    (du : BoundedContinuousFunction (EuclideanSpace ℝ n) (EuclideanSpace ℝ n →L[Real] F)) :
+    BoundedContinuousFunction (EuclideanSpace ℝ n) F :=
   matrixCutoffCrossTerm a dchi du + matrixCutoffHessianTerm a d2chi u
 
 omit [DecidableEq n] [Nonempty n] in
 @[simp]
 theorem matrixCutoffCommutator_apply
-    (a : n → n → BoundedContinuousFunction (Cutoff.Euc n) Real)
-    (dchi : BoundedContinuousFunction (Cutoff.Euc n) (Cutoff.Euc n →L[Real] Real))
-    (d2chi : BoundedContinuousFunction (Cutoff.Euc n)
-      (Cutoff.Euc n →L[Real] Cutoff.Euc n →L[Real] Real))
-    (u : BoundedContinuousFunction (Cutoff.Euc n) F)
-    (du : BoundedContinuousFunction (Cutoff.Euc n) (Cutoff.Euc n →L[Real] F))
-    (x : Cutoff.Euc n) :
+    (a : n → n → BoundedContinuousFunction (EuclideanSpace ℝ n) Real)
+    (dchi : BoundedContinuousFunction (EuclideanSpace ℝ n) (EuclideanSpace ℝ n →L[Real] Real))
+    (d2chi : BoundedContinuousFunction (EuclideanSpace ℝ n)
+      (EuclideanSpace ℝ n →L[Real] EuclideanSpace ℝ n →L[Real] Real))
+    (u : BoundedContinuousFunction (EuclideanSpace ℝ n) F)
+    (du : BoundedContinuousFunction (EuclideanSpace ℝ n) (EuclideanSpace ℝ n →L[Real] F))
+    (x : EuclideanSpace ℝ n) :
     matrixCutoffCommutator a dchi d2chi u du x =
       ((∑ i, ∑ j,
         ((a i j x * dchi x (EuclideanSpace.basisFun n Real i)) •
@@ -109,15 +107,15 @@ theorem matrixCutoffCommutator_apply
 
 omit [DecidableEq n] [Nonempty n] in
 theorem variableMatrixLap_cutoffJet2
-    (a : n → n → BoundedContinuousFunction (Cutoff.Euc n) Real)
-    (chi : BoundedContinuousFunction (Cutoff.Euc n) Real)
-    (dchi : BoundedContinuousFunction (Cutoff.Euc n) (Cutoff.Euc n →L[Real] Real))
-    (d2chi : BoundedContinuousFunction (Cutoff.Euc n)
-      (Cutoff.Euc n →L[Real] Cutoff.Euc n →L[Real] Real))
-    (u : BoundedContinuousFunction (Cutoff.Euc n) F)
-    (du : BoundedContinuousFunction (Cutoff.Euc n) (Cutoff.Euc n →L[Real] F))
-    (d2u : BoundedContinuousFunction (Cutoff.Euc n)
-      (Cutoff.Euc n →L[Real] Cutoff.Euc n →L[Real] F)) :
+    (a : n → n → BoundedContinuousFunction (EuclideanSpace ℝ n) Real)
+    (chi : BoundedContinuousFunction (EuclideanSpace ℝ n) Real)
+    (dchi : BoundedContinuousFunction (EuclideanSpace ℝ n) (EuclideanSpace ℝ n →L[Real] Real))
+    (d2chi : BoundedContinuousFunction (EuclideanSpace ℝ n)
+      (EuclideanSpace ℝ n →L[Real] EuclideanSpace ℝ n →L[Real] Real))
+    (u : BoundedContinuousFunction (EuclideanSpace ℝ n) F)
+    (du : BoundedContinuousFunction (EuclideanSpace ℝ n) (EuclideanSpace ℝ n →L[Real] F))
+    (d2u : BoundedContinuousFunction (EuclideanSpace ℝ n)
+      (EuclideanSpace ℝ n →L[Real] EuclideanSpace ℝ n →L[Real] F)) :
     variableMatrixLap a (cutoffJet2 chi dchi d2chi u du d2u) =
       cutoffValue chi (variableMatrixLap a d2u) +
         matrixCutoffCommutator a dchi d2chi u du := by
@@ -153,13 +151,13 @@ def matrixCutoffCommutatorHolderConst
 
 omit [DecidableEq n] [Nonempty n] in
 theorem norm_matrixCutoffCommutator_apply_le
-    (a : n → n → BoundedContinuousFunction (Cutoff.Euc n) Real)
-    (dchi : BoundedContinuousFunction (Cutoff.Euc n) (Cutoff.Euc n →L[Real] Real))
-    (d2chi : BoundedContinuousFunction (Cutoff.Euc n)
-      (Cutoff.Euc n →L[Real] Cutoff.Euc n →L[Real] Real))
-    (u : BoundedContinuousFunction (Cutoff.Euc n) F)
-    (du : BoundedContinuousFunction (Cutoff.Euc n) (Cutoff.Euc n →L[Real] F))
-    (A : n → n → NNReal) (Mdchi Mdu Md2chi Mu : NNReal) (x : Cutoff.Euc n)
+    (a : n → n → BoundedContinuousFunction (EuclideanSpace ℝ n) Real)
+    (dchi : BoundedContinuousFunction (EuclideanSpace ℝ n) (EuclideanSpace ℝ n →L[Real] Real))
+    (d2chi : BoundedContinuousFunction (EuclideanSpace ℝ n)
+      (EuclideanSpace ℝ n →L[Real] EuclideanSpace ℝ n →L[Real] Real))
+    (u : BoundedContinuousFunction (EuclideanSpace ℝ n) F)
+    (du : BoundedContinuousFunction (EuclideanSpace ℝ n) (EuclideanSpace ℝ n →L[Real] F))
+    (A : n → n → NNReal) (Mdchi Mdu Md2chi Mu : NNReal) (x : EuclideanSpace ℝ n)
     (haNorm : ∀ i j, ‖a i j x‖ ≤ A i j)
     (hdchiNorm : ‖dchi x‖ ≤ Mdchi)
     (hduNorm : ‖du x‖ ≤ Mdu)
@@ -230,12 +228,12 @@ theorem norm_matrixCutoffCommutator_apply_le
 
 omit [DecidableEq n] [Nonempty n] in
 theorem norm_matrixCutoffCommutator_le
-    (a : n → n → BoundedContinuousFunction (Cutoff.Euc n) Real)
-    (dchi : BoundedContinuousFunction (Cutoff.Euc n) (Cutoff.Euc n →L[Real] Real))
-    (d2chi : BoundedContinuousFunction (Cutoff.Euc n)
-      (Cutoff.Euc n →L[Real] Cutoff.Euc n →L[Real] Real))
-    (u : BoundedContinuousFunction (Cutoff.Euc n) F)
-    (du : BoundedContinuousFunction (Cutoff.Euc n) (Cutoff.Euc n →L[Real] F))
+    (a : n → n → BoundedContinuousFunction (EuclideanSpace ℝ n) Real)
+    (dchi : BoundedContinuousFunction (EuclideanSpace ℝ n) (EuclideanSpace ℝ n →L[Real] Real))
+    (d2chi : BoundedContinuousFunction (EuclideanSpace ℝ n)
+      (EuclideanSpace ℝ n →L[Real] EuclideanSpace ℝ n →L[Real] Real))
+    (u : BoundedContinuousFunction (EuclideanSpace ℝ n) F)
+    (du : BoundedContinuousFunction (EuclideanSpace ℝ n) (EuclideanSpace ℝ n →L[Real] F))
     (A : n → n → NNReal) (Mdchi Mdu Md2chi Mu : NNReal)
     (haNorm : ∀ i j x, ‖a i j x‖ ≤ A i j)
     (hdchiNorm : ∀ x, ‖dchi x‖ ≤ Mdchi)
@@ -252,13 +250,13 @@ theorem norm_matrixCutoffCommutator_le
 
 omit [DecidableEq n] [Nonempty n] in
 theorem norm_matrixCutoffCommutator_le_of_support
-    (s : Set (Cutoff.Euc n))
-    (a : n → n → BoundedContinuousFunction (Cutoff.Euc n) Real)
-    (dchi : BoundedContinuousFunction (Cutoff.Euc n) (Cutoff.Euc n →L[Real] Real))
-    (d2chi : BoundedContinuousFunction (Cutoff.Euc n)
-      (Cutoff.Euc n →L[Real] Cutoff.Euc n →L[Real] Real))
-    (u : BoundedContinuousFunction (Cutoff.Euc n) F)
-    (du : BoundedContinuousFunction (Cutoff.Euc n) (Cutoff.Euc n →L[Real] F))
+    (s : Set (EuclideanSpace ℝ n))
+    (a : n → n → BoundedContinuousFunction (EuclideanSpace ℝ n) Real)
+    (dchi : BoundedContinuousFunction (EuclideanSpace ℝ n) (EuclideanSpace ℝ n →L[Real] Real))
+    (d2chi : BoundedContinuousFunction (EuclideanSpace ℝ n)
+      (EuclideanSpace ℝ n →L[Real] EuclideanSpace ℝ n →L[Real] Real))
+    (u : BoundedContinuousFunction (EuclideanSpace ℝ n) F)
+    (du : BoundedContinuousFunction (EuclideanSpace ℝ n) (EuclideanSpace ℝ n →L[Real] F))
     (A : n → n → NNReal) (Mdchi Mdu Md2chi Mu : NNReal)
     (haNorm : ∀ i j x, x ∈ s → ‖a i j x‖ ≤ A i j)
     (hdchiNorm : ∀ x, ‖dchi x‖ ≤ Mdchi)
@@ -283,23 +281,23 @@ theorem norm_matrixCutoffCommutator_le_of_support
 omit [DecidableEq n] [Nonempty n] in
 theorem matrixCutoffCommutator_holderWith_of_support
     {alpha Kdchi Kdu Kd2chi Ku : NNReal}
-    (s : Set (Cutoff.Euc n))
-    (a : n → n → BoundedContinuousFunction (Cutoff.Euc n) Real)
-    (dchi : BoundedContinuousFunction (Cutoff.Euc n) (Cutoff.Euc n →L[Real] Real))
-    (d2chi : BoundedContinuousFunction (Cutoff.Euc n)
-      (Cutoff.Euc n →L[Real] Cutoff.Euc n →L[Real] Real))
-    (u : BoundedContinuousFunction (Cutoff.Euc n) F)
-    (du : BoundedContinuousFunction (Cutoff.Euc n) (Cutoff.Euc n →L[Real] F))
+    (s : Set (EuclideanSpace ℝ n))
+    (a : n → n → BoundedContinuousFunction (EuclideanSpace ℝ n) Real)
+    (dchi : BoundedContinuousFunction (EuclideanSpace ℝ n) (EuclideanSpace ℝ n →L[Real] Real))
+    (d2chi : BoundedContinuousFunction (EuclideanSpace ℝ n)
+      (EuclideanSpace ℝ n →L[Real] EuclideanSpace ℝ n →L[Real] Real))
+    (u : BoundedContinuousFunction (EuclideanSpace ℝ n) F)
+    (du : BoundedContinuousFunction (EuclideanSpace ℝ n) (EuclideanSpace ℝ n →L[Real] F))
     (A Ka : n → n → NNReal) (Mdchi Mdu Md2chi Mu : NNReal)
     (ha : ∀ i j, HolderWith (Ka i j) alpha
-      (s.domRestrict (a i j : Cutoff.Euc n → Real)))
+      (s.domRestrict (a i j : EuclideanSpace ℝ n → Real)))
     (hdchi : HolderWith Kdchi alpha
-      (dchi : Cutoff.Euc n → Cutoff.Euc n →L[Real] Real))
+      (dchi : EuclideanSpace ℝ n → EuclideanSpace ℝ n →L[Real] Real))
     (hdu : HolderWith Kdu alpha
-      (du : Cutoff.Euc n → Cutoff.Euc n →L[Real] F))
+      (du : EuclideanSpace ℝ n → EuclideanSpace ℝ n →L[Real] F))
     (hd2chi : HolderWith Kd2chi alpha
-      (d2chi : Cutoff.Euc n → Cutoff.Euc n →L[Real] Cutoff.Euc n →L[Real] Real))
-    (hu : HolderWith Ku alpha (u : Cutoff.Euc n → F))
+      (d2chi : EuclideanSpace ℝ n → EuclideanSpace ℝ n →L[Real] EuclideanSpace ℝ n →L[Real] Real))
+    (hu : HolderWith Ku alpha (u : EuclideanSpace ℝ n → F))
     (haNorm : ∀ i j x, x ∈ s → ‖a i j x‖ ≤ A i j)
     (hdchiNorm : ∀ x, ‖dchi x‖ ≤ Mdchi)
     (hduNorm : ∀ x, ‖du x‖ ≤ Mdu)
@@ -309,7 +307,7 @@ theorem matrixCutoffCommutator_holderWith_of_support
     (hd2chiSupport : ∀ x, x ∉ s → d2chi x = 0) :
     HolderWith (matrixCutoffCommutatorHolderConst A Ka
       Kdchi Kdu Kd2chi Ku Mdchi Mdu Md2chi Mu) alpha
-      (matrixCutoffCommutator a dchi d2chi u du : Cutoff.Euc n → F) := by
+      (matrixCutoffCommutator a dchi d2chi u du : EuclideanSpace ℝ n → F) := by
   let Q : n → n → NNReal := fun i j ↦
     (A i j * Mdchi) * Kdu +
       Mdu * (A i j * Kdchi + Mdchi * Ka i j)
@@ -469,7 +467,7 @@ theorem matrixCutoffCommutator_holderWith_of_support
         (a i j x * d2chi x (EuclideanSpace.basisFun n Real i)
           (EuclideanSpace.basisFun n Real j)) • u x))
     (fun i hi ↦ hinner i)
-  rw [show (matrixCutoffCommutator a dchi d2chi u du : Cutoff.Euc n → F) =
+  rw [show (matrixCutoffCommutator a dchi d2chi u du : EuclideanSpace ℝ n → F) =
       fun x ↦ ∑ i, ∑ j,
         ((a i j x * dchi x (EuclideanSpace.basisFun n Real i)) •
             du x (EuclideanSpace.basisFun n Real j) +
@@ -485,21 +483,21 @@ theorem matrixCutoffCommutator_holderWith_of_support
 omit [DecidableEq n] [Nonempty n] in
 theorem matrixCutoffCommutator_holderWith
     {alpha Kdchi Kdu Kd2chi Ku : NNReal}
-    (a : n → n → BoundedContinuousFunction (Cutoff.Euc n) Real)
-    (dchi : BoundedContinuousFunction (Cutoff.Euc n) (Cutoff.Euc n →L[Real] Real))
-    (d2chi : BoundedContinuousFunction (Cutoff.Euc n)
-      (Cutoff.Euc n →L[Real] Cutoff.Euc n →L[Real] Real))
-    (u : BoundedContinuousFunction (Cutoff.Euc n) F)
-    (du : BoundedContinuousFunction (Cutoff.Euc n) (Cutoff.Euc n →L[Real] F))
+    (a : n → n → BoundedContinuousFunction (EuclideanSpace ℝ n) Real)
+    (dchi : BoundedContinuousFunction (EuclideanSpace ℝ n) (EuclideanSpace ℝ n →L[Real] Real))
+    (d2chi : BoundedContinuousFunction (EuclideanSpace ℝ n)
+      (EuclideanSpace ℝ n →L[Real] EuclideanSpace ℝ n →L[Real] Real))
+    (u : BoundedContinuousFunction (EuclideanSpace ℝ n) F)
+    (du : BoundedContinuousFunction (EuclideanSpace ℝ n) (EuclideanSpace ℝ n →L[Real] F))
     (A Ka : n → n → NNReal) (Mdchi Mdu Md2chi Mu : NNReal)
-    (ha : ∀ i j, HolderWith (Ka i j) alpha (a i j : Cutoff.Euc n → Real))
+    (ha : ∀ i j, HolderWith (Ka i j) alpha (a i j : EuclideanSpace ℝ n → Real))
     (hdchi : HolderWith Kdchi alpha
-      (dchi : Cutoff.Euc n → Cutoff.Euc n →L[Real] Real))
+      (dchi : EuclideanSpace ℝ n → EuclideanSpace ℝ n →L[Real] Real))
     (hdu : HolderWith Kdu alpha
-      (du : Cutoff.Euc n → Cutoff.Euc n →L[Real] F))
+      (du : EuclideanSpace ℝ n → EuclideanSpace ℝ n →L[Real] F))
     (hd2chi : HolderWith Kd2chi alpha
-      (d2chi : Cutoff.Euc n → Cutoff.Euc n →L[Real] Cutoff.Euc n →L[Real] Real))
-    (hu : HolderWith Ku alpha (u : Cutoff.Euc n → F))
+      (d2chi : EuclideanSpace ℝ n → EuclideanSpace ℝ n →L[Real] EuclideanSpace ℝ n →L[Real] Real))
+    (hu : HolderWith Ku alpha (u : EuclideanSpace ℝ n → F))
     (haNorm : ∀ i j x, ‖a i j x‖ ≤ A i j)
     (hdchiNorm : ∀ x, ‖dchi x‖ ≤ Mdchi)
     (hduNorm : ∀ x, ‖du x‖ ≤ Mdu)
@@ -507,7 +505,7 @@ theorem matrixCutoffCommutator_holderWith
     (huNorm : ∀ x, ‖u x‖ ≤ Mu) :
     HolderWith (matrixCutoffCommutatorHolderConst A Ka
       Kdchi Kdu Kd2chi Ku Mdchi Mdu Md2chi Mu) alpha
-      (matrixCutoffCommutator a dchi d2chi u du : Cutoff.Euc n → F) := by
+      (matrixCutoffCommutator a dchi d2chi u du : EuclideanSpace ℝ n → F) := by
   apply matrixCutoffCommutator_holderWith_of_support Set.univ
     a dchi d2chi u du A Ka Mdchi Mdu Md2chi Mu
   · exact fun i j ↦ (ha i j).holderOnWith Set.univ |>.holderWith
