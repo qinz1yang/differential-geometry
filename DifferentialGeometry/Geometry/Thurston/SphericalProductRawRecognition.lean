@@ -4,7 +4,8 @@ public import DifferentialGeometry.Geometry.Thurston.ProjectiveSumDihedral
 public import DifferentialGeometry.Geometry.Thurston.SphericalProductUniversalCover
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereBundle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawConnectedSumConnector
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawUniverseLift
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawGraphPresentationLiftAlong
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierDiffeomorphTransport
 import all Mathlib.Algebra.Field.ZMod
 
 @[expose] public section
@@ -101,8 +102,12 @@ theorem nonempty_rawGraphPresentation_antipodal :
 theorem nonempty_rawGraphPresentation_projectiveThreeSpaceLift :
     Nonempty (RawGraphPresentation (NoCuts.carrier projectiveThreeSpaceLift.{u})) := by
   obtain ⟨R⟩ := nonempty_rawGraphPresentation_antipodal
-  exact RawUniverseLift.nonempty_rawGraphPresentation_ulift.{u}
-    SphericalSpaceFormGroup.antipodal.manifold R
+  exact nonempty_rawGraphPresentation_transport_universe
+    (ClosedOrientedManifold.uliftDiffeomorph.{0, u}
+      SphericalSpaceFormGroup.antipodal.manifold.toClosedOrientedManifold)
+    (ClosedOrientedManifold.uliftDiffeomorph_preservesOrientation.{0, u}
+      SphericalSpaceFormGroup.antipodal.manifold.toClosedOrientedManifold)
+    ⟨R⟩
 
 theorem rawGraphPresentation_of_sphericalProduct
     (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
@@ -123,7 +128,7 @@ theorem rawGraphPresentation_of_sphericalProduct
       obtain ⟨R⟩ := nonempty_rawGraphPresentation_projectiveThreeSpaceLift.{u}
       obtain ⟨S⟩ := rawGraphPresentation_connectedSum
         projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u} R R
-      exact rawGraphPresentation_of_diffeomorph S f.symm
+      exact nonempty_rawGraphPresentation_of_carrierDiffeomorph S f.symm
   obtain ⟨R⟩ := hRaw
   exact ⟨R.transport e.symm (Diffeomorph.preservesOrientation_symm hOrientation)⟩
 

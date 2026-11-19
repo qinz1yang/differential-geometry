@@ -142,16 +142,4 @@ theorem opposite_transport {W' : CompactCarrier.{u}}
 
 end RawGraphPresentation
 
-theorem rawGraphPresentation_of_diffeomorph {M N : ConnectedClosedOrientedManifold.{u} 3}
-    (G : RawGraphPresentation (NoCuts.carrier M))
-    (f : M.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ N.Carrier) :
-    Nonempty (RawGraphPresentation (NoCuts.carrier N)) := by
-  rcases f.preservesOrientation_or_preservesOrientation_opposite
-    M.orientation N.orientation with hf | hf
-  · exact ⟨G.transport f hf⟩
-  · have hp : f.preservesOrientation M.orientation.opposite N.orientation := by
-      simpa only [ManifoldOrientation.opposite_opposite] using
-        Diffeomorph.preservesOrientation_opposite hf
-    exact ⟨G.opposite.transport (W' := NoCuts.carrier N) f hp⟩
-
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

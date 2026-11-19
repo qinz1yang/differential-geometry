@@ -108,4 +108,10 @@ theorem exists_rawGraphPresentation_of_sphericalSpaceForm_cyclic (G : SphericalS
       (uliftDiffeomorph.{0, u} (𝓡 3) (lensSpaceFormGroup p q hpq).manifold.Carrier)
   exact exists_rawGraphPresentation_of_lensSpaceLift_diffeomorph p q hpq e
 
+theorem rawGraphPresentation_of_sphericalSpaceForm_cyclic (G : SphericalSpaceFormGroup)
+    [cyclic : IsCyclic G.group] :
+    Nonempty (RawGraphPresentation (NoCuts.carrier G.manifold.ulift.{0, u})) := by
+  obtain ⟨R, hR⟩ := exists_rawGraphPresentation_of_sphericalSpaceForm_cyclic.{u} G
+  exact ⟨R⟩
+
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

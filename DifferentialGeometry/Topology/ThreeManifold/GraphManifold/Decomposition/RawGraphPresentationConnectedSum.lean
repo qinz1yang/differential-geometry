@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawConnectedSumConnector
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierDiffeomorphTransport
 
 @[expose] public section
 
@@ -20,7 +21,7 @@ theorem nonempty_rawGraphPresentation_of_connectedSum_diffeomorph
     (f : (connectedSum M N).Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ Q.Carrier) :
     Nonempty (RawGraphPresentation (NoCuts.carrier Q)) := by
   obtain ⟨R⟩ := rawGraphPresentation_connectedSum M N G H
-  exact rawGraphPresentation_of_diffeomorph R f
+  exact nonempty_rawGraphPresentation_of_carrierDiffeomorph R f
 
 theorem nonempty_rawGraphPresentation_finiteConnectedSum
     (L : List (ConnectedClosedOrientedManifold.{u} 3))
@@ -50,7 +51,7 @@ theorem nonempty_rawGraphPresentation_of_finiteConnectedSum_diffeomorph
     (f : (finiteConnectedSum L).Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ Q.Carrier) :
     Nonempty (RawGraphPresentation (NoCuts.carrier Q)) := by
   obtain ⟨R⟩ := nonempty_rawGraphPresentation_finiteConnectedSum L h
-  exact rawGraphPresentation_of_diffeomorph R f
+  exact nonempty_rawGraphPresentation_of_carrierDiffeomorph R f
 
 theorem nonempty_rawGraphPresentation_of_primeDecomposition
     {M : ConnectedClosedOrientedManifold.{u} 3} (D : PrimeDecomposition M)

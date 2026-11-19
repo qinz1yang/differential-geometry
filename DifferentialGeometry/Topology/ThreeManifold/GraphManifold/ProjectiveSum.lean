@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.ProjectiveLens
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierDiffeomorphTransport
 
 @[expose] public section
 
@@ -24,7 +25,7 @@ theorem nonempty_rawGraphPresentation_smoothConnectedSum_projectiveThreeSpaceLif
         boundaryAttachment).toConnectedClosedOrientedManifold)) := by
   obtain ⟨R⟩ := rawGraphPresentation_connectedSum M projectiveThreeSpaceLift.{u} G
     projectiveThreeSpaceLensRawGraphPresentation.{u}
-  exact rawGraphPresentation_of_diffeomorph R
+  exact nonempty_rawGraphPresentation_of_carrierDiffeomorph R
     (fixedConnectedSumChartDiffeomorph M projectiveThreeSpaceLift.{u} c₀ c).symm
 
 theorem nonempty_rawGraphPresentation_smoothConnectedSum_projectiveThreeSpaceLift_left
@@ -36,7 +37,7 @@ theorem nonempty_rawGraphPresentation_smoothConnectedSum_projectiveThreeSpaceLif
         boundaryAttachment).toConnectedClosedOrientedManifold)) := by
   obtain ⟨R⟩ := rawGraphPresentation_connectedSum projectiveThreeSpaceLift.{u} M
     projectiveThreeSpaceLensRawGraphPresentation.{u} G
-  exact rawGraphPresentation_of_diffeomorph R
+  exact nonempty_rawGraphPresentation_of_carrierDiffeomorph R
     (fixedConnectedSumChartDiffeomorph projectiveThreeSpaceLift.{u} M c c₀).symm
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

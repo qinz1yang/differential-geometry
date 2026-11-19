@@ -251,10 +251,4 @@ def raw (W : CompactCarrier.{0}) (G : RawGraphPresentation W) :
     obtain ⟨t, ht⟩ := hx
     exact G.external_owned i ⟨t, congrArg ULift.down ht⟩
 
-theorem nonempty_rawGraphPresentation_ulift
-    (M : ConnectedClosedOrientedManifold.{0} 3)
-    (G : RawGraphPresentation (NoCuts.carrier M)) :
-    Nonempty (RawGraphPresentation (NoCuts.carrier M.ulift.{0, u})) :=
-  ⟨raw.{u} (NoCuts.carrier M) G⟩
-
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawUniverseLift

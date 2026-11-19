@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereSummandOccurrence
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierDiffeomorphTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.PrimeDecomposition.Existence
 
 @[expose] public section
@@ -24,7 +25,7 @@ theorem rawGraphPresentation_of_sphere_summand_of_structure_of_occurrence
   by_cases hsph :
       Nonempty (P.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ standardThreeSphereLift.{u}.Carrier)
   · obtain ⟨f⟩ := hsph
-    exact rawGraphPresentation_of_diffeomorph G₀ f.symm
+    exact nonempty_rawGraphPresentation_of_carrierDiffeomorph G₀ f.symm
   obtain ⟨L, hL, ⟨eL⟩⟩ := hS M G
   obtain ⟨L', hL', ⟨fL⟩⟩ := exists_nonsphere_finiteConnectedSum L
   obtain ⟨F⟩ := finiteConnectedSum_perm (List.getElem_cons_eraseIdx_perm S.index.isLt)
@@ -57,6 +58,6 @@ theorem rawGraphPresentation_of_sphere_summand_of_structure_of_occurrence
     (fun Q hQ => ⟨(hL Q (hL' Q hQ).1).1, (hL' Q hQ).2⟩) hK' (fL.trans eL)
     (a.trans (c.trans (b.symm.trans e₀))) P (List.mem_cons_self ..)
   obtain ⟨GQ⟩ := (hL Q (hL' Q hQ).1).2
-  exact rawGraphPresentation_of_diffeomorph GQ g
+  exact nonempty_rawGraphPresentation_of_carrierDiffeomorph GQ g
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

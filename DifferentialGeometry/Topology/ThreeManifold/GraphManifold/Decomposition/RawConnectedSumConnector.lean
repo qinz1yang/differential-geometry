@@ -13,6 +13,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RestoredFactorPointOrientation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RestoredPlugCoreInterior
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RestoredPlugRadialCoordinates
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierDiffeomorphTransport
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -287,6 +288,6 @@ theorem rawGraphPresentation_connectedSum
   obtain ⟨Q, hraw, F, hF⟩ := exists_rawConnectedSumIdentification M N
     φ0 h30 K0 ι0 Γ0 hK0 hι0 hr0 hΓ0 hb0 hbij0 hO0
     φ1 h31 K1 ι1 Γ1 hK1 hι1 hr1 hΓ1 hb1 hbij1 hO1 R0 R1
-  exact rawGraphPresentation_of_diffeomorph (Classical.choice hraw) F
+  exact nonempty_rawGraphPresentation_of_carrierDiffeomorph (Classical.choice hraw) F
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

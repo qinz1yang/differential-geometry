@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ChoiceIndependence
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Fold
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Opposite
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierDiffeomorphTransport
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Module.Pi
 import all Mathlib.Algebra.Ring.Defs
@@ -120,7 +121,7 @@ include hcross hiL hiR hcover hsL hsR hsC in
 theorem rawGraphPresentation_fixedConnectedSum_of_fold
     (G : RawGraphPresentation (DifferentialGeometry.Topology.ThreeManifold.NoCuts.carrier Q)) :
     Nonempty (RawGraphPresentation (DifferentialGeometry.Topology.ThreeManifold.NoCuts.carrier (connectedSum M N))) :=
-  rawGraphPresentation_of_diffeomorph G
+  nonempty_rawGraphPresentation_of_carrierDiffeomorph G
     (connectedSumFixedFoldDiffeomorph M N Q c d fL fR hcross hiL hiR hcover hsL hsR hsC)
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

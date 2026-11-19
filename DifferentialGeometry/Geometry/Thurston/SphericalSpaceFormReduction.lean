@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Thurston.CyclicSphericalRecognition
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SphericalSpaceFormGraphPresentation
 public import DifferentialGeometry.Geometry.Thurston.QuaternionPrismConjugateRaw
 public import DifferentialGeometry.Geometry.Thurston.SphericalStructureStandard
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.ClosedModel

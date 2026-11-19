@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.HopfSphe
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedBelow
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.NormalizeTerminal
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SplitMove
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierDiffeomorphTransport
 
 @[expose] public section
 
@@ -51,8 +52,8 @@ def sphereTwoTimesCircle : TerminalPresentation sphereTwoTimesCircleLift.ulift.{
 
 theorem nonempty_sphereTwoTimesCircle_opposite :
     Nonempty (TerminalPresentation sphereTwoTimesCircleLift.ulift.{0, u}.opposite) := by
-  obtain ⟨G⟩ := rawGraphPresentation_of_diffeomorph
-    (N := sphereTwoTimesCircleLift.ulift.{0, u}.opposite)
+  obtain ⟨G⟩ := nonempty_rawGraphPresentation_of_carrierDiffeomorph
+    (W' := NoCuts.carrier sphereTwoTimesCircleLift.ulift.{0, u}.opposite)
     sphereTwoTimesCircleUliftRawGraphPresentation (Diffeomorph.refl (𝓡 3) _ ∞)
   exact ⟨⟨G, seifertFactor_sphereTwoTimesCircle_opposite⟩⟩
 

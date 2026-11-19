@@ -5,7 +5,7 @@ public import Mathlib.Tactic
 public import DifferentialGeometry.Geometry.Thurston.QuaternionPrismHopfInvariance
 public import DifferentialGeometry.Geometry.Thurston.QuaternionPrismQuotientAction
 public import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceForm.QuaternionCircleBundle
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawUniverseLift
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawGraphPresentationLiftAlong
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.GroupWithZero.Defs
@@ -67,7 +67,11 @@ universe u
 theorem prismHopfRawPresentation_ulift (n : ℕ) [NeZero n] :
     Nonempty (RawGraphPresentation (NoCuts.carrier
       ((spaceForm n).manifold.ulift.{0, u}))) :=
-  RawUniverseLift.nonempty_rawGraphPresentation_ulift
-    (spaceForm n).manifold (prismHopfRawPresentation n)
+  nonempty_rawGraphPresentation_transport_universe
+    (ClosedOrientedManifold.uliftDiffeomorph.{0, u}
+      (spaceForm n).manifold.toClosedOrientedManifold)
+    (ClosedOrientedManifold.uliftDiffeomorph_preservesOrientation.{0, u}
+      (spaceForm n).manifold.toClosedOrientedManifold)
+    ⟨prismHopfRawPresentation n⟩
 
 end DifferentialGeometry.Geometry.QuaternionPrismCircleBundleRaw

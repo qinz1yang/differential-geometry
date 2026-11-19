@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Bases
 public import DifferentialGeometry.Geometry.Thurston.QuaternionHopfBaseSign
 public import DifferentialGeometry.Topology.Ehresmann.CircleBundleTrivialization
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawUniverseLift
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawGraphPresentationLiftAlong
 public import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceForm.QuaternionCircleBundle
 public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
 import all Mathlib.Algebra.Group.Basic
@@ -572,7 +572,11 @@ universe u
 theorem quaternionEightHopfRawPresentation_ulift :
     Nonempty (RawGraphPresentation (NoCuts.carrier
       quaternionEightSpaceForm.manifold.ulift.{0, u})) :=
-  RawUniverseLift.nonempty_rawGraphPresentation_ulift
-    quaternionEightSpaceForm.manifold quaternionEightHopfRawPresentation
+  nonempty_rawGraphPresentation_transport_universe
+    (ClosedOrientedManifold.uliftDiffeomorph.{0, u}
+      quaternionEightSpaceForm.manifold.toClosedOrientedManifold)
+    (ClosedOrientedManifold.uliftDiffeomorph_preservesOrientation.{0, u}
+      quaternionEightSpaceForm.manifold.toClosedOrientedManifold)
+    ⟨quaternionEightHopfRawPresentation⟩
 
 end
