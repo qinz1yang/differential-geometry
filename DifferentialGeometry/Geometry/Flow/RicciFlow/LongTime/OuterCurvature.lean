@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Hyperbolic.CurvatureRadius
 public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterCurvatureBridge
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncationBallInputs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BufferedCores
 public import DifferentialGeometry.Geometry.Metric.Pullback.FiniteCovariantJets
 
 @[expose] public section

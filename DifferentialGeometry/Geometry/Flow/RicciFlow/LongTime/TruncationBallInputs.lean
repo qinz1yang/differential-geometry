@@ -78,17 +78,4 @@ theorem lateCutBallInputs {P : OrientedThreeStage.{u}} {g : P.Metric}
     rw [ENNReal.ofReal_lt_ofReal_iff (by linarith [hAs0])]
     linarith
 
-theorem eventually_accuracy_inv_large {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K) (N : ℝ) :
-    ∃ T₀ : ℝ, B.start ≤ T₀ ∧ ∀ t, T₀ ≤ t → N ≤ (B.accuracy t)⁻¹ := by
-  obtain ⟨T, hT⟩ := B.accuracy_decay (1 / (max N 1)) (by positivity)
-  refine ⟨max B.start T, le_max_left _ _, fun t ht => ?_⟩
-  have h1 := hT t ((le_max_right _ _).trans ht)
-  have hp := B.accuracy_pos t ((le_max_left _ _).trans ht)
-  have hm : 0 < max N 1 := lt_of_lt_of_le one_pos (le_max_right _ _)
-  have : max N 1 < (B.accuracy t)⁻¹ := by
-    rw [lt_inv_comm₀ hm hp]
-    simpa [one_div] using h1
-  exact (le_max_left _ _).trans this.le
-
 end DifferentialGeometry.RicciFlow.LongTime
