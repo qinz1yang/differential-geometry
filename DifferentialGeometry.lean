@@ -27500,6 +27500,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSea
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamResolution
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamResolvedCell
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamTube
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamTube.Defs
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamTubePages
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamTubeReading
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamTubeTransverse
