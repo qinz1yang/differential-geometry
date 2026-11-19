@@ -200,7 +200,7 @@ theorem riemannianEDistOf_geodesicInterpolation
           simpa [mul_comm] using h
         exact le_antisymm hupper hlower
     have hcore := Metric.edist_of_minimizing_geodesic (x := x) (y := y) (γ := γ) (L := L)
-      hxyE hγlip hγ0 hγ1 hminE
+      hxyE hγlip hminE
     rw [hshort s, hshort t]
     change edist (γ s) (γ t) = ENNReal.ofReal |s - t| * riemannianEDistOf g x y
     rw [hcore s hs t ht]

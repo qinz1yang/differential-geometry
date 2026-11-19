@@ -180,7 +180,7 @@ private theorem inter_closure_aux_zero
     {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (K A : Geometry.SimplicialComplex ℝ E) [Finite K.faces] [Finite A.faces]
     (hK : IsCombinatorialManifoldWithBoundary 0 K)
-    (hA : IsCombinatorialManifoldWithBoundary 0 A) (_hAK : A.space ⊆ K.space) :
+    (hA : IsCombinatorialManifoldWithBoundary 0 A) :
     A.space ∩ closure (K.space \ A.space) =
       closure ((boundaryComplex 0 A).space \ (boundaryComplex 0 K).space) := by
   classical
@@ -230,7 +230,7 @@ private theorem inter_closure_aux :
   induction n with
   | zero =>
       intro E _ _ _ K A _ _ hK hA _hAK
-      exact inter_closure_aux_zero K A hK hA _hAK
+      exact inter_closure_aux_zero K A hK hA
   | succ m ih =>
       intro E _ _ _ K A _ _ hK hA hAK
       classical

@@ -27,9 +27,8 @@ theorem compactSide_congr_of_range_eq {e₁ e₂ : SphereTwo → E³}
   have hunion : d₂.compactSide ∪ d₂.endSide = (range e₁)ᶜ := by
     rw [d₂.union_eq_compl, h]
   exact ((d₁.side_sets_unique_of_core_properties d₂.compactSide d₂.endSide
-    d₂.isOpen_compactSide d₂.isOpen_endSide d₂.isConnected_compactSide d₂.isConnected_endSide
-    d₂.disjoint hunion d₂.isCompact_closure_compactSide
-    d₂.not_isCompact_closure_endSide).1).symm
+    d₂.isOpen_compactSide d₂.isOpen_endSide d₂.isConnected_compactSide
+    d₂.disjoint hunion d₂.isCompact_closure_compactSide).1).symm
 
 theorem exists_diffeomorph_image_ball_of_range_eq_sphere {e : SphereTwo → E³}
     (he : Manifold.IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ e) {c : E³} {r : ℝ} (hr : 0 < r)

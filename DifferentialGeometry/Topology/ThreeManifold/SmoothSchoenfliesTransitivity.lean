@@ -73,9 +73,8 @@ theorem exists_diffeomorph_image_compactSide_of_smoothSchoenfliesThree
   have huniq : d₂.compactSide = (d₁.toSphereSides.image Φ.toHomeomorph).compactSide :=
     ((d₁.toSphereSides.image Φ.toHomeomorph).side_sets_unique_of_core_properties
       d₂.compactSide d₂.endSide d₂.isOpen_compactSide d₂.isOpen_endSide
-      d₂.isConnected_compactSide d₂.isConnected_endSide d₂.disjoint
-      (by rw [d₂.union_eq_compl, ← hΦ]; rfl) d₂.isCompact_closure_compactSide
-      d₂.not_isCompact_closure_endSide).1
+      d₂.isConnected_compactSide d₂.disjoint
+      (by rw [d₂.union_eq_compl, ← hΦ]; rfl) d₂.isCompact_closure_compactSide).1
   refine ⟨Φ, ?_⟩
   change ⇑Φ '' d₁.compactSide = d₂.compactSide
   rw [huniq, SphereSeparation.SphereSides.image_compactSide, Diffeomorph.coe_toHomeomorph]

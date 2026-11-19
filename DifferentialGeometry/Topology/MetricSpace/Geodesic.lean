@@ -62,7 +62,6 @@ variable {X : Type*} [PseudoEMetricSpace X]
 theorem edist_of_minimizing_geodesic {x y : X} {γ : ℝ → X} {L : ℝ≥0}
     (hxy : edist x y = (L : ℝ≥0∞))
     (hγ : LipschitzOnWith L γ (Icc (0 : ℝ) 1))
-    (_h0 : γ 0 = x) (_h1 : γ 1 = y)
     (hmin : ∀ t ∈ Icc (0 : ℝ) 1,
       edist x (γ t) = ENNReal.ofReal (t * (L : ℝ)) ∧
       edist (γ t) y = ENNReal.ofReal ((1 - t) * (L : ℝ))) :
@@ -151,13 +150,15 @@ theorem dist_of_minimizing_geodesic {x y : X} {γ : ℝ → X} {L : ℝ≥0}
     constructor
     · rw [edist_dist, (hmin t ht).1, hxy]
     · rw [edist_dist, (hmin t ht).2, hxy]
-  have h := edist_of_minimizing_geodesic hxyE hγ h0 h1 hminE
+  have h := edist_of_minimizing_geodesic hxyE hγ hminE
   intro s hs t ht
   have hs' := h s hs t ht
   rw [edist_dist] at hs'
   have hreal := (ENNReal.ofReal_eq_ofReal_iff (dist_nonneg)
     (mul_nonneg (abs_nonneg _) L.property)).mp hs'
-  simpa [hxy, abs_sub_comm, mul_comm] using hreal
+  rw [← h0, ← h1] at hxy ⊢
+  rw [hxy]
+  exact hreal
 
 private theorem exists_dyadic_chain
     (hm : ∀ a b : X, ∃ m, dist a m = dist a b / 2 ∧ dist m b = dist a b / 2)

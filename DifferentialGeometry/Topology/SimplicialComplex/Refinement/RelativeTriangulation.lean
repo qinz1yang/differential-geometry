@@ -62,8 +62,8 @@ theorem not_mem_face {s : Finset E} (hs : s ∈ B.faces) : c ∉ s := by
 
 omit [DecidableEq E] in
 private theorem radial_unique {x y : E} (hx : x ∈ B.space) (hy : y ∈ B.space)
-    {a b a' b' : ℝ} (_ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1)
-    (_ha' : 0 ≤ a') (hb' : 0 ≤ b') (hab' : a' + b' = 1)
+    {a b a' b' : ℝ} (hb : 0 ≤ b) (hab : a + b = 1)
+    (hb' : 0 ≤ b') (hab' : a' + b' = 1)
     (he : a • c + b • x = a' • c + b' • y) :
     a = a' ∧ b = b' ∧ (b = 0 ∨ x = y) := by
   classical
@@ -117,7 +117,7 @@ theorem hull_insert_inter_hull_insert {s t : Finset E} (hs : s ∈ B.faces)
       mem_hull_insert_coordinates (B.nonempty_of_mem_faces ht) c x hx'
     obtain ⟨haa, hbb, hb0 | hyz⟩ := h.radial_unique
       (B.convexHull_subset_space hs hy) (B.convexHull_subset_space ht hz)
-      ha hb hab ha' hb' hab' (he.trans he'.symm)
+      hb hab hb' hab' (he.trans he'.symm)
     · have ha1 : a = 1 := by linarith
       have hxc : x = c := by simpa [ha1, hb0] using he.symm
       rw [hxc]

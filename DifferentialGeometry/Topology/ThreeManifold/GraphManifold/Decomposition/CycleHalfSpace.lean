@@ -33,7 +33,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {W : CompactCarrier.{u}} {F : M → W.Carrier}
 
-theorem symm_writtenInExtChartAt_mem_interior_range (_hdim : Module.finrank ℝ E = 3)
+theorem symm_writtenInExtChartAt_mem_interior_range
     (hF : ContMDiff I W.model ∞ F) (hbij : ∀ q, Bijective (mfderiv I W.model F q)) {q : M}
     {x : E} (hxT : x ∈ (extChartAt I q).target)
     (hxS : F ((extChartAt I q).symm x) ∈ (extChartAt W.model (F q)).source)

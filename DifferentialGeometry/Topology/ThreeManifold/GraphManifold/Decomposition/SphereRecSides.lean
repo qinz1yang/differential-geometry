@@ -291,11 +291,11 @@ def liftOtherSphereSeam {c' : Fin D.sphereSeamCount} (hc : c' ≠ c) : SphereSea
 def liftRimChart (h : Fin D.handleCount) (b : Bool) :
     PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) X.Q.model (Circle × (ℝ × ℝ)) X.Q.Carrier ∞ :=
   X.liftPartialDiffeomorph (D.rimChart h b)
-    (D.subset_compl_zeroSphere_of_disjoint (D.rim_sphereSeam_disjoint h b c))
 
 theorem liftRimChart_source (h : Fin D.handleCount) (b : Bool) :
     (D.liftRimChart c X h b).source = (D.rimChart h b).source :=
-  X.liftPartialDiffeomorph_source _ _
+  X.liftPartialDiffeomorph_source (D.rimChart h b)
+    (D.subset_compl_zeroSphere_of_disjoint (D.rim_sphereSeam_disjoint h b c))
 
 theorem liftRimChart_apply (h : Fin D.handleCount) (b : Bool) (p : Circle × (ℝ × ℝ)) :
     D.liftRimChart c X h b p = X.transport (D.rimChart h b p) :=

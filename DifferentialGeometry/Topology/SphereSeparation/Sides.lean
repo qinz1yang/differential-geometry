@@ -105,10 +105,9 @@ theorem side_sets_unique (d₁ d₂ : SphereSides S) :
 theorem side_sets_unique_of_core_properties
     (d : SphereSides S) (B E : Set X)
     (hBopen : IsOpen B) (hEopen : IsOpen E)
-    (hBconnected : IsConnected B) (_hEconnected : IsConnected E)
+    (hBconnected : IsConnected B)
     (hdisjoint : Disjoint B E) (hunion : B ∪ E = Sᶜ)
-    (hBcompact : IsCompact (closure B))
-    (_hEnoncompact : ¬ IsCompact (closure E)) :
+    (hBcompact : IsCompact (closure B)) :
     B = d.compactSide ∧ E = d.endSide := by
   have hBcompl : B ⊆ Sᶜ := by
     intro x hx

@@ -105,11 +105,9 @@ private theorem endSide_jordanBrouwer_coe_sphere :
     standardUnitSphereSides.isOpen_compactSide
     standardUnitSphereSides.isOpen_endSide
     standardUnitSphereSides.isConnected_compactSide
-    standardUnitSphereSides.isConnected_endSide
     standardUnitSphereSides.disjoint
     (by rw [hrange]; exact standardUnitSphereSides.union_eq_compl)
-    standardUnitSphereSides.isCompact_closure_compactSide
-    standardUnitSphereSides.not_isCompact_closure_endSide).2.symm
+    standardUnitSphereSides.isCompact_closure_compactSide).2.symm
 
 theorem exists_diffeomorph_image_closedBallComplement_roundSphere :
     ∃ D : E³ ≃ₘ[ℝ] E³,

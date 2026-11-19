@@ -103,8 +103,8 @@ theorem exists_diffeomorph_ball_of_cylinderCap_images
       change (A i '' sphere 0 1)ᶜ = _
       rw [hAsphere i]
     have hside := (d.side_sets_unique_of_core_properties d'.compactSide d'.endSide
-      d'.isOpen_compactSide d'.isOpen_endSide d'.isConnected_compactSide d'.isConnected_endSide
-      d'.disjoint hunion d'.isCompact_closure_compactSide d'.not_isCompact_closure_endSide).1
+      d'.isOpen_compactSide d'.isOpen_endSide d'.isConnected_compactSide
+      d'.disjoint hunion d'.isCompact_closure_compactSide).1
     change A i '' ball 0 1 = d.compactSide at hside
     have hclosure : A i '' closure (ball 0 1) = closure (A i '' ball 0 1) :=
       (A i).toHomeomorph.image_closure _

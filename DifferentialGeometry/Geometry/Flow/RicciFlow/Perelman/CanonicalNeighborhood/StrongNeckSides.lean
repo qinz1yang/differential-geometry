@@ -52,8 +52,8 @@ theorem bicollar_zero_sides_eq_of_centralSphere_eq (nk : StrongNeck S eps v t)
   change sides.lower 0 ∪ sides.upper 0 = W.centralSphereᶜ at hunion
   have heq :=
     (nk.bicollarSides ψ (axialZero (inv_pos.mpr nk.eps_pos))).side_sets_unique_of_core_properties
-      (sides.lower 0) (sides.upper 0) hlowerOpen hupperOpen hlower hupper hdisjoint
-      (hunion.trans (congrArg compl hslice.symm)) hcompact hnoncompact
+      (sides.lower 0) (sides.upper 0) hlowerOpen hupperOpen hlower hdisjoint
+      (hunion.trans (congrArg compl hslice.symm)) hcompact
   exact ⟨heq.1.symm, heq.2.symm⟩
 
 end StrongNeck

@@ -16,7 +16,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 private theorem exists_injOn_mem_nhdsWithin_comp_of_continuousWithinAt
     {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     {p : Y → Z} (hp : IsLocallyInjective p) {f : X → Y} {s : Set X} {x : X}
-    (hf : ContinuousWithinAt f s x) (hinj : InjOn f s) (_hx : x ∈ s) :
+    (hf : ContinuousWithinAt f s x) (hinj : InjOn f s) :
     ∃ U, U ⊆ s ∧ U ∈ nhdsWithin x s ∧ InjOn (p ∘ f) U := by
   obtain ⟨U, hU, hxU, hinjU⟩ := hp (f x)
   refine ⟨s ∩ f ⁻¹' U, inter_subset_left, Filter.inter_mem self_mem_nhdsWithin
@@ -382,7 +382,7 @@ theorem NormalSingularCellData.exists_mem_nhdsWithin_injOn_of_eqOn_comp
     have hval : (φ' a : D.domain).val = (φ' b : D.domain).val := congrArg Subtype.val hab
     simpa only [φ', dite_eq_left ha, dite_eq_left hb] using hval
   obtain ⟨V, hVS, hV, hinjV⟩ :=
-    exists_injOn_mem_nhdsWithin_comp_of_continuousWithinAt hp hcont' hinj' hxS
+    exists_injOn_mem_nhdsWithin_comp_of_continuousWithinAt hp hcont' hinj'
   refine ⟨V, mem_nhdsWithin_of_mem_nhdsWithin_of_mem_nhdsWithin hV hS, ?_⟩
   exact InjOn.congr hinjV (fun y hy => by
     simp only [Function.comp_apply, p, φ', dite_eq_left (hVS hy)]

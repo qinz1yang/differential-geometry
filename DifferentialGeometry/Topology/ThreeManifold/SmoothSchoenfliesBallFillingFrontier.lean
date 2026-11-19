@@ -32,12 +32,10 @@ theorem compactSide_jordanBrouwer_openThreeSpace_coe_sphere :
     SphereSeparation.standardUnitSphereSides.isOpen_compactSide
     SphereSeparation.standardUnitSphereSides.isOpen_endSide
     SphereSeparation.standardUnitSphereSides.isConnected_compactSide
-    SphereSeparation.standardUnitSphereSides.isConnected_endSide
     SphereSeparation.standardUnitSphereSides.disjoint
     (by rw [Subtype.range_coe]
         exact SphereSeparation.standardUnitSphereSides.union_eq_compl)
-    SphereSeparation.standardUnitSphereSides.isCompact_closure_compactSide
-    SphereSeparation.standardUnitSphereSides.not_isCompact_closure_endSide).1.symm
+    SphereSeparation.standardUnitSphereSides.isCompact_closure_compactSide).1.symm
 
 theorem exists_diffeomorph_image_ball_roundSphere :
     ∃ D : ℝ³ ≃ₘ[ℝ] ℝ³,

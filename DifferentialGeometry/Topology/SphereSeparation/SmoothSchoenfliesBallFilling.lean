@@ -104,9 +104,8 @@ theorem exists_diffeomorph_image_ball_of_diffeomorph_comp_coe (Φ : E³ ≃ₘ[�
       (isSmoothEmbedding_coe_sphereThree.postcomp_diffeomorph Φ)
       (Diffeomorph.refl 𝓘(ℝ, E³) E³ ∞)).toSphereSides
     d₀.compactSide d₀.endSide d₀.isOpen_compactSide d₀.isOpen_endSide
-    d₀.isConnected_compactSide d₀.isConnected_endSide d₀.disjoint
+    d₀.isConnected_compactSide d₀.disjoint
     (by rw [hidx]; simpa only [Diffeomorph.coe_toHomeomorph] using d₀.union_eq_compl)
-    d₀.isCompact_closure_compactSide
-    d₀.not_isCompact_closure_endSide).1
+    d₀.isCompact_closure_compactSide).1
 
 end DifferentialGeometry.Topology.SphereSeparation

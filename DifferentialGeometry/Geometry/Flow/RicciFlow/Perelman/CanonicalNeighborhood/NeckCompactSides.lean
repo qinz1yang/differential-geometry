@@ -131,10 +131,9 @@ theorem axialReflection_bicollar_zero_sides (nk : StrongNeck S eps x t)
   let d' := nk.axialReflection.bicollarSides ψ (axialZero (inv_pos.mpr nk.eps_pos))
   apply d.side_sets_unique_of_core_properties d'.compactSide d'.endSide
     d'.isOpen_compactSide d'.isOpen_endSide
-    d'.isConnected_compactSide d'.isConnected_endSide d'.disjoint
+    d'.isConnected_compactSide d'.disjoint
   · exact d'.union_eq_compl.trans (congrArg compl nk.axialReflection_bicollar_zero_slice)
   · exact d'.isCompact_closure_compactSide
-  · exact d'.not_isCompact_closure_endSide
 
 theorem axialReflection_bicollar_lower_half (nk : StrongNeck S eps x t) :
     lowerHalfImage nk.axialReflection.bicollar (axialZero (inv_pos.mpr nk.eps_pos)) =

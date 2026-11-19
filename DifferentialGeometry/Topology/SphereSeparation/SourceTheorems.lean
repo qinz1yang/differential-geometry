@@ -68,17 +68,16 @@ theorem jordanBrouwer_openThreeSpace_unique
     (ψ : Diffeomorph (𝓘(ℝ, EuclideanThree)) (𝓘(ℝ, EuclideanThree))
       N EuclideanThree ∞)
     (B E : Set N) (hBopen : IsOpen B) (hEopen : IsOpen E)
-    (hBconnected : IsConnected B) (hEconnected : IsConnected E)
+    (hBconnected : IsConnected B)
     (hdisjoint : Disjoint B E)
     (hunion : B ∪ E = (Set.range e)ᶜ)
-    (hBcompact : IsCompact (closure B))
-    (hEnoncompact : ¬ IsCompact (closure E)) :
+    (hBcompact : IsCompact (closure B)) :
     B = compactSideOpenThreeSpace e he ψ ∧
       E = endSideOpenThreeSpace e he ψ := by
   exact SphereSides.side_sets_unique_of_core_properties
     (smoothSphereSidesOpenThreeSpace e he ψ).toSphereSides B E
-    hBopen hEopen hBconnected hEconnected hdisjoint hunion
-    hBcompact hEnoncompact
+    hBopen hEopen hBconnected hdisjoint hunion
+    hBcompact
 
 noncomputable def connectedComponentsComplEquivFinTwoOpenThreeSpace
     {N : Type*} [TopologicalSpace N] [ChartedSpace EuclideanThree N]

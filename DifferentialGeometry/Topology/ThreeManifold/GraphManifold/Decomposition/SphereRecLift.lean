@@ -149,23 +149,23 @@ section Charts
 variable {EM HM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] [TopologicalSpace HM]
   {IM : ModelWithCorners ℝ EM HM} {M : Type*} [TopologicalSpace M] [ChartedSpace HM M]
 
-def liftPartialDiffeomorph (φ : PartialDiffeomorph IM W.model M W.Carrier ∞)
-    (_h : φ.target ⊆ S.zeroSphereᶜ) : PartialDiffeomorph IM X.Q.model M X.Q.Carrier ∞ :=
+def liftPartialDiffeomorph (φ : PartialDiffeomorph IM W.model M W.Carrier ∞) :
+    PartialDiffeomorph IM X.Q.model M X.Q.Carrier ∞ :=
   φ.trans X.transport
 
 theorem liftPartialDiffeomorph_apply (φ : PartialDiffeomorph IM W.model M W.Carrier ∞)
-    (h : φ.target ⊆ S.zeroSphereᶜ) (p : M) :
-    X.liftPartialDiffeomorph φ h p = X.transport (φ p) :=
+    (p : M) :
+    X.liftPartialDiffeomorph φ p = X.transport (φ p) :=
   rfl
 
 theorem liftPartialDiffeomorph_source (φ : PartialDiffeomorph IM W.model M W.Carrier ∞)
-    (h : φ.target ⊆ S.zeroSphereᶜ) : (X.liftPartialDiffeomorph φ h).source = φ.source := by
+    (h : φ.target ⊆ S.zeroSphereᶜ) : (X.liftPartialDiffeomorph φ).source = φ.source := by
   change φ.source ∩ φ ⁻¹' X.transport.source = φ.source
   exact inter_eq_left.mpr fun p hp => h (φ.map_source hp)
 
 theorem liftPartialDiffeomorph_target (φ : PartialDiffeomorph IM W.model M W.Carrier ∞)
     (h : φ.target ⊆ S.zeroSphereᶜ) :
-    (X.liftPartialDiffeomorph φ h).target = X.transport '' φ.target := by
+    (X.liftPartialDiffeomorph φ).target = X.transport '' φ.target := by
   ext y
   constructor
   · rintro ⟨hy, hy'⟩
@@ -181,10 +181,10 @@ theorem liftPartialDiffeomorph_target (φ : PartialDiffeomorph IM W.model M W.Ca
 end Charts
 
 def liftSphereSeam (S' : SphereSeam W) (h : S'.collar.target ⊆ S.zeroSphereᶜ) : SphereSeam X.Q where
-  collar := X.liftPartialDiffeomorph S'.collar h
+  collar := X.liftPartialDiffeomorph S'.collar
   source_eq := (X.liftPartialDiffeomorph_source S'.collar h).trans S'.source_eq
   target_interior := by
-    rw [X.liftPartialDiffeomorph_target]
+    rw [X.liftPartialDiffeomorph_target S'.collar h]
     exact X.transport_image_subset_interior S'.target_interior
 
 theorem liftSphereSeam_collar_apply (S' : SphereSeam W) (h : S'.collar.target ⊆ S.zeroSphereᶜ)
@@ -192,10 +192,10 @@ theorem liftSphereSeam_collar_apply (S' : SphereSeam W) (h : S'.collar.target �
   rfl
 
 def liftTorusSeam (T : TorusSeam W) (h : T.collar.target ⊆ S.zeroSphereᶜ) : TorusSeam X.Q where
-  collar := X.liftPartialDiffeomorph T.collar h
+  collar := X.liftPartialDiffeomorph T.collar
   source_eq := (X.liftPartialDiffeomorph_source T.collar h).trans T.source_eq
   target_interior := by
-    rw [X.liftPartialDiffeomorph_target]
+    rw [X.liftPartialDiffeomorph_target T.collar h]
     exact X.transport_image_subset_interior T.target_interior
 
 theorem liftTorusSeam_collar_apply (T : TorusSeam W) (h : T.collar.target ⊆ S.zeroSphereᶜ)

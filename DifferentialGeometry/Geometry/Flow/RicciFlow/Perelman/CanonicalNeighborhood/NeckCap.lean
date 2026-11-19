@@ -241,8 +241,7 @@ theorem nonempty_capCore_compactSide (nk : StrongNeck S eps v t)
       rw [d'.union_eq_compl, hindex]
     exact (d.side_sets_unique_of_core_properties d'.compactSide d'.endSide
       d'.isOpen_compactSide d'.isOpen_endSide d'.isConnected_compactSide
-      d'.isConnected_endSide d'.disjoint hunion d'.isCompact_closure_compactSide
-      d'.not_isCompact_closure_endSide).1.symm
+      d'.disjoint hunion d'.isCompact_closure_compactSide).1.symm
   have hcore : F '' _root_.Metric.closedBall (0 : ThreeSpace) 1 =
       ψ '' closure (nk.bicollarSides ψ c).compactSide := by
     rw [← hfill, hside]
