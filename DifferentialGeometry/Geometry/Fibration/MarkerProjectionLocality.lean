@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Fibration.MarkerKernelLocality
-public import DifferentialGeometry.Geometry.Fibration.BlockLocality
+public import DifferentialGeometry.Geometry.Collapse.Locality
 public import DifferentialGeometry.Geometry.Metric.BlockMap
 
 @[expose] public section
@@ -62,7 +62,7 @@ theorem blockRestrict_marker_starProjection_eq_zero (C : StageChainWithPlanes P 
             BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ]
               BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) := by
     intro u hu hmeet
-    have h := C.whole_block_locality st hpx hx (O.I_subset hu) hmeet i hi
+    have h := whole_block_locality C st hpx hx (O.I_subset hu) hmeet i hi
     refine ⟨DifferentialGeometry.Geometry.Metric.blockRestrict_singleton_eq_zero _ u h.1, fun w hw => ?_⟩
     exact DifferentialGeometry.Geometry.Metric.blockRestrict_singleton_eq_zero _ w (h.2 w hw)
   exact (marker_locality C.toChain st O hO {cgpMarkerTag P.toLocalChartFamily P.zero i} hx

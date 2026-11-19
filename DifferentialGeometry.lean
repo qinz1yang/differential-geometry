@@ -7611,6 +7611,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.StaticInterface
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBallApplications
 public import DifferentialGeometry.Geometry.Collapse.LocalVolumeRescaledCubes
+public import DifferentialGeometry.Geometry.Collapse.Locality
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.ApproxRankWiring
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.RankAdaptersExamples
 public import DifferentialGeometry.Geometry.Collapse.MetricRank.ThinOnlyRank
@@ -11240,7 +11241,6 @@ public import DifferentialGeometry.Geometry.Fibration.BaseImages
 public import DifferentialGeometry.Geometry.Fibration.BlockBudgets
 public import DifferentialGeometry.Geometry.Fibration.BlockBudgetsApplications
 public import DifferentialGeometry.Geometry.Fibration.BlockGraph
-public import DifferentialGeometry.Geometry.Fibration.BlockLocality
 public import DifferentialGeometry.Geometry.Fibration.BorderWitness
 public import DifferentialGeometry.Geometry.Fibration.BorderWitnessApplications
 public import DifferentialGeometry.Geometry.Fibration.CenteredComparison
@@ -11256,7 +11256,6 @@ public import DifferentialGeometry.Geometry.Fibration.CircleLevelSet
 public import DifferentialGeometry.Geometry.Fibration.CircleRemainder
 public import DifferentialGeometry.Geometry.Fibration.CircleRemainderBundle
 public import DifferentialGeometry.Geometry.Fibration.CircleRemainderFibreConstancy
-public import DifferentialGeometry.Geometry.Fibration.CircleRemainderHalfBundle
 public import DifferentialGeometry.Geometry.Fibration.CircleRemainderHalfSaturation
 public import DifferentialGeometry.Geometry.Fibration.CircleRemainderSaturation
 public import DifferentialGeometry.Geometry.Fibration.CircleSaturationDomains

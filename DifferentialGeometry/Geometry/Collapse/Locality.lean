@@ -155,8 +155,6 @@ theorem projMap_block_eq_zero (st : Fin 3) (i : RetainedMarkerIndex L) (q : X)
 
 end Models
 
-namespace StageChainWithPlanes
-
 variable {X : Type} [MetricSpace X] [ChartedSpace E3 X]
   [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -165,7 +163,7 @@ variable {X : Type} [MetricSpace X] [ChartedSpace E3 X]
   {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
     V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-theorem ref_ge (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)
+theorem markerCentre_scale_ge_four_fifths (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)
     (a : RetainedMarkerIndex P.toLocalChartFamily) {q : X}
     (hq : q ∈ ball (cgpMarkerCentre P.toLocalChartFamily a)
       (cgpMarkerDomain P.toLocalChartFamily a * ρ (cgpMarkerCentre P.toLocalChartFamily a))) :
@@ -212,7 +210,7 @@ theorem whole_block_locality (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw) (st
           1 / 2 * ρ (cgpMarkerCentre P.toLocalChartFamily a) := by
     intro q hq a ha
     have h1 := (key q hq).1
-    have h2 := ref_ge hΔ hΛ hsmall a ha
+    have h2 := markerCentre_scale_ge_four_fifths hΔ hΛ hsmall a ha
     have hp := hρ p
     nlinarith
   have hsel := C.toChain.hsel st
@@ -267,7 +265,5 @@ theorem whole_block_locality (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw) (st
         (cgpMarkerTag P.toLocalChartFamily P.zero i) w = 0 at hzero
       rw [blockProjCLM_apply] at hzero
       exact hzero
-
-end StageChainWithPlanes
 
 end DifferentialGeometry.Geometry.Collapse
