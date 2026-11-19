@@ -45,7 +45,7 @@ theorem sphereArc_bijective_comp (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier)
     (hm z).mdifferentiableAt (by simp)
   have he : MDifferentiableAt (𝓡 3) W.model e (m z) := e.mdifferentiable (by simp) _
   rw [mfderiv_comp z he hd]
-  exact (Decomposition.mfderiv_diffeo_bijective e (m z)).comp (sphereArc_bijective_mfderiv hmi z)
+  exact (Diffeomorph.isInvertible_mfderiv (x := m z) e (by simp)).bijective.comp (sphereArc_bijective_mfderiv hmi z)
 
 def sphereArcPiece (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier)
     (m : ClosureSphere.{0} × Icc (0 : ℝ) 1 → X)
@@ -98,7 +98,7 @@ theorem torusArc_bijective_comp (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier)
     (hm z).mdifferentiableAt (by simp)
   have he : MDifferentiableAt (𝓡 3) W.model e (m z) := e.mdifferentiable (by simp) _
   rw [mfderiv_comp z he hd]
-  exact (Decomposition.mfderiv_diffeo_bijective e (m z)).comp
+  exact (Diffeomorph.isInvertible_mfderiv (x := m z) e (by simp)).bijective.comp
     (DifferentialGeometry.Analysis.bijective_mfderiv_of_injective
       (f := m) (x := z) (I := torusModel.prod (𝓡∂ 1)) (J := (𝓡 3)) (by
         change Module.finrank ℝ ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) ×

@@ -106,7 +106,7 @@ def PieceEmbedding.ofComp {W : CompactCarrier.{u}} {EN HN : Type*} [NormedAddCom
     have hd : MDifferentiableAt (𝓡∂ 3) I j q := (hj q).mdifferentiableAt (by simp)
     have he : MDifferentiableAt I W.model e (j q) := e.mdifferentiable (by simp) _
     rw [mfderiv_comp q he hd]
-    exact (Decomposition.mfderiv_diffeo_bijective e (j q)).comp (hjb q)
+    exact (Diffeomorph.isInvertible_mfderiv (x := j q) e (by simp)).bijective.comp (hjb q)
   injective := e.injective.comp hji
 
 theorem PieceEmbedding.ofComp_range {W : CompactCarrier.{u}} {EN HN : Type*}
@@ -129,7 +129,7 @@ def PieceEmbedding.mapCarrier (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model�
       have hd : MDifferentiableAt (𝓡∂ 3) W₀.model P.map q := P.mdifferentiable_map q
       have he : MDifferentiableAt W₀.model W₁.model e (P.map q) := e.mdifferentiable (by simp) _
       rw [mfderiv_comp q he hd]
-      exact (Decomposition.mfderiv_diffeo_bijective e (P.map q)).comp (P.mfderiv_bijective q))
+      exact (Diffeomorph.isInvertible_mfderiv (x := P.map q) e (by simp)).bijective.comp (P.mfderiv_bijective q))
     (e.injective.comp P.injective)
 
 section Primitive
@@ -241,7 +241,7 @@ def CircleBundle.mapCarrier (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯
       (e.restrictOpens R.domain).mdifferentiable (by simp) x
     change Surjective (mfderiv W₁.model (𝓡 2) (R.proj ∘ e.restrictOpens R.domain) x)
     rw [mfderiv_comp x hp hr]
-    exact (R.proj_submersion _).comp (mfderiv_diffeo_bijective _ x).2
+    exact (R.proj_submersion _).comp (Diffeomorph.isInvertible_mfderiv (x := x) (e.restrictOpens R.domain) (by simp)).surjective
   neighborhood := R.neighborhood
   mem_neighborhood := R.mem_neighborhood
   trivialization c := ((e.restrictOpens R.domain).restrictPreimage
@@ -301,7 +301,7 @@ def EdgeBundle.mapCarrier (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W
       (e.restrictOpens P.source).mdifferentiable (by simp) x
     change Surjective (mfderiv W₁.model (𝓡 1) (P.proj ∘ e.restrictOpens P.source) x)
     rw [mfderiv_comp x hp hr]
-    exact (P.proj_submersion _).comp (mfderiv_diffeo_bijective _ x).2
+    exact (P.proj_submersion _).comp (Diffeomorph.isInvertible_mfderiv (x := x) (e.restrictOpens P.source) (by simp)).surjective
   height := P.height ∘ e.restrictOpens P.source
   height_smooth := P.height_smooth.comp (e.restrictOpens P.source).contMDiff
   level := P.level
@@ -316,7 +316,7 @@ def EdgeBundle.mapCarrier (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W
     have e2 := mfderiv_comp x hh hr
     intro ab
     obtain ⟨w, hw⟩ := P.rank_two (e.restrictOpens P.source x) hx ab
-    obtain ⟨v, rfl⟩ := (mfderiv_diffeo_bijective (e.restrictOpens P.source) x).2 w
+    obtain ⟨v, rfl⟩ := (Diffeomorph.isInvertible_mfderiv (x := x) (e.restrictOpens P.source) (by simp)).surjective w
     refine ⟨v, ?_⟩
     change (mfderiv W₁.model (𝓡 1) (P.proj ∘ e.restrictOpens P.source) x v,
       mfderiv W₁.model 𝓘(ℝ, ℝ) (P.height ∘ e.restrictOpens P.source) x v) = ab

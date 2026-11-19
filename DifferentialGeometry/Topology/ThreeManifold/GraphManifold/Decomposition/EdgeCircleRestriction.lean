@@ -27,14 +27,6 @@ local instance diskSmoothClosedCellTwo : IsManifold (𝓡∂ 2) ∞ (ClosedCell 
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-theorem mfderiv_diffeo_bijective {EN HN EN' HN' : Type*} [NormedAddCommGroup EN]
-    [NormedSpace ℝ EN] [TopologicalSpace HN] [NormedAddCommGroup EN'] [NormedSpace ℝ EN']
-    [TopologicalSpace HN'] {I : ModelWithCorners ℝ EN HN} {I' : ModelWithCorners ℝ EN' HN'}
-    {N N' : Type*} [TopologicalSpace N] [ChartedSpace HN N] [TopologicalSpace N']
-    [ChartedSpace HN' N'] (e : N ≃ₘ⟮I, I'⟯ N') (x : N) : Function.Bijective (mfderiv I I' e x) := by
-  have h := (e.mfderivToContinuousLinearEquiv (by simp) x).bijective
-  rwa [← ContinuousLinearEquiv.coe_coe, Diffeomorph.mfderivToContinuousLinearEquiv_coe] at h
-
 namespace EdgeBundle
 
 variable {W : CompactCarrier.{u}} {P : EdgeBundle W} {g : Circle → P.Base}
@@ -117,7 +109,7 @@ theorem surjective_mfderiv_projCircle (hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) 
   have hd2 : MDifferentiableAt (𝓡 1) (𝓡 1) (circleDiffeo hg).symm (projOpen hg y) :=
     ((circleDiffeo hg).symm.contMDiff _).mdifferentiableAt (by simp)
   have hcomp := mfderiv_comp y hd2 hd1
-  have hbij := mfderiv_diffeo_bijective (circleDiffeo hg).symm (projOpen hg y)
+  have hbij := (Diffeomorph.isInvertible_mfderiv (x := projOpen hg y) (circleDiffeo hg).symm (by simp)).bijective
   have hsurj : Function.Surjective (mfderiv W.model (𝓡 1) (projOpen (P := P) hg) y) := by
     rw [mfderiv_projOpen hg y]
     exact P.proj_submersion y.1
@@ -297,7 +289,7 @@ theorem surjective_mfderiv_angleHeight (hg : IsSmoothEmbedding (𝓡 1) (𝓡 1)
     DifferentialGeometry.Manifold.BoundaryTangentFlow.mfderiv_apply_eq_of_local_angle hθd hpθ v
   have hLH : LH = Lh := mfderiv_height_under hg y
   have hLpc : Lpc = L.comp Lp := mfderiv_projCircle_eq hg y
-  have hLinj : Function.Injective L := (mfderiv_diffeo_bijective _ _).injective
+  have hLinj : Function.Injective L := (Diffeomorph.isInvertible_mfderiv (x := projOpen hg y) (circleDiffeo hg).symm (by simp)).injective
   obtain ⟨v₁, hv₁⟩ : ∃ v : E3, (Lp v, Lh v) = ((0 : E1), (1 : ℝ)) :=
     P.rank_two y.1 hy ((0 : E1), (1 : ℝ))
   obtain ⟨v₂, hv₂⟩ : ∃ v : E3,

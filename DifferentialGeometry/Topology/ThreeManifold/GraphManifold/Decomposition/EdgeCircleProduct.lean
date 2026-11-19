@@ -62,7 +62,7 @@ theorem edge_circle_product {W : CompactCarrier.{u}} (P : EdgeBundle W)
     change Bijective (mfderiv ((𝓡∂ 2).prod (𝓡 1)) W.model
       ((Subtype.val : EdgeBundle.TotalC hg → W.Carrier) ∘ T) q)
     rw [mfderiv_comp q hd1 hd2, ContinuousLinearMap.coe_comp]
-    exact (P.mfderiv_total_val_bijective (T q)).comp (mfderiv_diffeo_bijective T q)
+    exact (P.mfderiv_total_val_bijective (T q)).comp (Diffeomorph.isInvertible_mfderiv (x := q) T (by simp)).bijective
   · exact Subtype.val_injective.comp T.injective
   · ext x
     constructor

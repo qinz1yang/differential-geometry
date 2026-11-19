@@ -31,7 +31,7 @@ def EdgeHandle.mapCarrier (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W
     have hd := (H.smooth p).mdifferentiableAt (by simp)
     have he : MDifferentiableAt W₀.model W₁.model e (H.map p) := e.mdifferentiable (by simp) _
     rw [mfderiv_comp p he hd]
-    exact (Decomposition.mfderiv_diffeo_bijective e (H.map p)).comp (H.mfderiv_bijective p)
+    exact (Diffeomorph.isInvertible_mfderiv (x := H.map p) e (by simp)).bijective.comp (H.mfderiv_bijective p)
   injective := e.injective.comp H.injective
   interior := by
     rw [range_comp]
@@ -105,7 +105,7 @@ def EdgeComponentModels.mapCarrier (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.m
     have he : MDifferentiableAt W₀.model W₁.model e (M.circleTriv j p) :=
       e.mdifferentiable (by simp) _
     rw [mfderiv_comp p he hd]
-    exact (mfderiv_diffeo_bijective e _).comp (M.circleTriv_mfderiv j p)
+    exact (Diffeomorph.isInvertible_mfderiv (x := M.circleTriv j p) e (by simp)).bijective.comp (M.circleTriv_mfderiv j p)
   circleTriv_injective j := e.injective.comp (M.circleTriv_injective j)
   circleTriv_range j := by
     have h := e.image_restrictOpens P.source
