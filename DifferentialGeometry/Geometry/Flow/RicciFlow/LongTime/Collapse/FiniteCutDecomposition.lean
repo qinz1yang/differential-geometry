@@ -47,7 +47,7 @@ theorem corner_rank_and_descent (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
   obtain ⟨b, U, heU, hb, hbreg, hCU, hN⟩ := S.edge_end_has_local_model B hT hεr A hK hNb hcw Htail e
   exact CutRows.cornerRankDescended_of_prim
     (S.zero_piece_boundary_slim_relInt B hT hεr A (S.zeroDomainExit hεr)) e
-    (S.cornerDescent_at3 B hT hεr A hK _ _ _ rfl
+    (S.cornerDescentAtSlimExit B hT hεr A hK _ _ _ rfl
       (S.facesAt3 B hT hεr A hK hNb hcw Htail).facts rims e) b U heU hb hbreg hCU hN
 
 open Classical in
@@ -56,7 +56,7 @@ def cornerCutFacts (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
     (rims : JunctionRimFacts (S.stagesAtZ B hT hεr A).A (S.stagesAtZ B hT hεr A).cut
       (S.rows3At B hT hεr A hK hNb hcw Htail)) :
     CornerCutFacts (S.facesAt3 B hT hεr A hK hNb hcw Htail).facts rims where
-  descent := fun e => S.cornerDescent_at3 B hT hεr A hK _ _ _ rfl
+  descent := fun e => S.cornerDescentAtSlimExit B hT hεr A hK _ _ _ rfl
     (S.facesAt3 B hT hεr A hK hNb hcw Htail).facts rims e
   rank := fun e => (S.corner_rank_and_descent B hT hεr A hK hNb hcw Htail rims e).choose
   descended := fun e => (S.corner_rank_and_descent B hT hεr A hK hNb hcw Htail rims e).choose_spec.some

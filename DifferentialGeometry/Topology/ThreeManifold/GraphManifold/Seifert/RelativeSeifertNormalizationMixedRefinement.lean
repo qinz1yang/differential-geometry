@@ -176,19 +176,19 @@ theorem toMixedStage_seam (d : Fin T.pairing.count) :
     R.toMixedStage.toTorus.seam (R.oldSeam d) = T.seam d :=
   R.splice_seam_old d
 
-def toMixedStage_protEquiv : Fin T.pairing.count ≃ R.toMixedStage.ProtSeam :=
+def toMixedStageProtectedSeamEquiv : Fin T.pairing.count ≃ R.toMixedStage.ProtSeam :=
   Equiv.ofBijective (fun d => ⟨R.oldSeam d, Finset.mem_image_of_mem _ (Finset.mem_univ d)⟩)
     ⟨fun d d' h => R.oldSeam_injective (congrArg Subtype.val h), fun c => by
       obtain ⟨d, -, hd⟩ := Finset.mem_image.mp c.2
       exact ⟨d, Subtype.ext hd⟩⟩
 
-theorem toMixedStage_protEquiv_val (d : Fin T.pairing.count) :
-    (R.toMixedStage_protEquiv d).val = R.oldSeam d := rfl
+theorem toMixedStageProtectedSeamEquiv_val (d : Fin T.pairing.count) :
+    (R.toMixedStageProtectedSeamEquiv d).val = R.oldSeam d := rfl
 
 theorem toMixedStage_collarLedger (d : Fin T.pairing.count) :
     Nonempty (CollarLedger Eq (T.seam d)
-      (R.toMixedStage.toTorus.seam (R.toMixedStage_protEquiv d).1)) := by
-  rw [toMixedStage_protEquiv_val, toMixedStage_seam]
+      (R.toMixedStage.toTorus.seam (R.toMixedStageProtectedSeamEquiv d).1)) := by
+  rw [toMixedStageProtectedSeamEquiv_val, toMixedStage_seam]
   exact ⟨CollarLedger.refl _⟩
 
 end MixedRefinement

@@ -29,7 +29,7 @@ variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] [I.Boundar
 def precompMap (Φ_fam : ℝ → M ≃ₘ⟮I, I⟯ M) (t : ℝ) (α : M) (z : E) : E :=
   extChartAt I α ((Φ_fam t : M → M) ((extChartAt I α).symm z))
 
-def Φ_euclLocal (ΦE : E × ℝ → E) (Φ_fam : ℝ → M ≃ₘ⟮I, I⟯ M) (t : ℝ) (α : M)
+def precompEuclideanFlow (ΦE : E × ℝ → E) (Φ_fam : ℝ → M ≃ₘ⟮I, I⟯ M) (t : ℝ) (α : M)
     (z : E) (s : ℝ) : E :=
   ΦE (precompMap (I := I) Φ_fam t α z, s)
 
@@ -56,12 +56,12 @@ theorem hagree_of_cocycle_realisation
     (hsrc_nhds : ∀ᶠ y : M in 𝓝 x, y ∈ (extChartAt I α).source) :
     ∀ᶠ s : ℝ in 𝓝 t,
       (fun y => extChartAt I α ((Φ_fam s : M → M) y))
-        =ᶠ[𝓝 x] (fun y => Φ_euclLocal (I := I) ΦE Φ_fam t α (extChartAt I α y) s) := by
+        =ᶠ[𝓝 x] (fun y => precompEuclideanFlow (I := I) ΦE Φ_fam t α (extChartAt I α y) s) := by
   filter_upwards [hrealΨ] with s hs
   filter_upwards [hs, hsrc_nhds] with y hy hysrc
   obtain ⟨hpt, htgt⟩ := hy
   rw [hpt, (extChartAt I α).right_inv htgt]
-  unfold Φ_euclLocal
+  unfold precompEuclideanFlow
   rw [precompMap_chartPoint (I := I) Φ_fam t α y hysrc]
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
@@ -71,10 +71,10 @@ theorem spatial_fderiv_precomp_factor
     (Φ_fam : ℝ → M ≃ₘ⟮I, I⟯ M) (α : M) (t s : ℝ) (ΦE : E × ℝ → E) (z₀ : E)
     (hΦE_diff : DifferentiableAt ℝ (fun w => ΦE (w, s)) (precompMap (I := I) Φ_fam t α z₀))
     (hprecomp_diff : DifferentiableAt ℝ (precompMap (I := I) Φ_fam t α) z₀) :
-    fderiv ℝ (fun z => Φ_euclLocal (I := I) ΦE Φ_fam t α z s) z₀
+    fderiv ℝ (fun z => precompEuclideanFlow (I := I) ΦE Φ_fam t α z s) z₀
       = (fderiv ℝ (fun w => ΦE (w, s)) (precompMap (I := I) Φ_fam t α z₀)).comp
           (fderiv ℝ (precompMap (I := I) Φ_fam t α) z₀) := by
-  have hcomp : (fun z => Φ_euclLocal (I := I) ΦE Φ_fam t α z s)
+  have hcomp : (fun z => precompEuclideanFlow (I := I) ΦE Φ_fam t α z s)
       = (fun w => ΦE (w, s)) ∘ (precompMap (I := I) Φ_fam t α) := rfl
   rw [hcomp, fderiv_comp z₀ hΦE_diff hprecomp_diff]
 
@@ -97,7 +97,7 @@ theorem chartPrecomp_spatialFderiv_hasDerivAt
         (precompMap (I := I) Φ_fam t α (extChartAt I α x))) :
     HasDerivAt
       (fun s : ℝ => fderiv ℝ
-        (fun z => Φ_euclLocal (I := I) ΦE Φ_fam t α z s) (extChartAt I α x))
+        (fun z => precompEuclideanFlow (I := I) ΦE Φ_fam t α z s) (extChartAt I α x))
       (((fderiv ℝ (f t) (ΦE (precompMap (I := I) Φ_fam t α (extChartAt I α x), t))).comp
           (fderiv ℝ (fun w => ΦE (w, t))
             (precompMap (I := I) Φ_fam t α (extChartAt I α x)))).comp
@@ -116,7 +116,7 @@ theorem chartPrecomp_spatialFderiv_hasDerivAt
       hPicard.clm_comp (hasDerivAt_const t
         (fderiv ℝ (precompMap (I := I) Φ_fam t α) z₀))
   have hev : (fun s : ℝ => fderiv ℝ
-        (fun z => Φ_euclLocal (I := I) ΦE Φ_fam t α z s) z₀)
+        (fun z => precompEuclideanFlow (I := I) ΦE Φ_fam t α z s) z₀)
       =ᶠ[𝓝 t] (fun s : ℝ => (fderiv ℝ (fun w => ΦE (w, s)) w₀).comp
         (fderiv ℝ (precompMap (I := I) Φ_fam t α) z₀)) := by
     filter_upwards [hΦsmooth_time] with s hsd
@@ -199,7 +199,7 @@ theorem rawVariationalIdentityFlat_of_localGeometricFlow
   set z₀ : E := extChartAt I α x with hz₀
   set w₀ : E := precompMap (I := I) Φ_fam t α z₀ with hw₀
   have hx_source' : x ∈ (extChartAt I α).source := by rwa [extChartAt_source]
-  set Φ_eucl : E → ℝ → E := Φ_euclLocal (I := I) ΦE Φ_fam t α with hΦeucl
+  set Φ_eucl : E → ℝ → E := precompEuclideanFlow (I := I) ΦE Φ_fam t α with hΦeucl
   have hΦtx_source : (Φ_fam t : M → M) x ∈ (chartAt H α).source := by
     rw [show (Φ_fam t : M → M) x = α from rfl]
     exact mem_chart_source H α
@@ -239,7 +239,7 @@ theorem rawVariationalIdentityFlat_of_localGeometricFlow
       filter_upwards [hagree] with s hs
       exact hs.self_of_nhds
     filter_upwards [hself] with s hs
-    simpa [hΦeucl, Φ_euclLocal, hz₀, hw₀] using hs
+    simpa [hΦeucl, precompEuclideanFlow, hz₀, hw₀] using hs
   have hc : HasDerivAt
       (fun s : ℝ => extChartAt I α ((Φ_fam s : M → M) x)) velocityChart t := by
     refine hc_eucl.congr_of_eventuallyEq ?_

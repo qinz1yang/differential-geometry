@@ -13,7 +13,7 @@ namespace Diffeomorph
 
 variable {a b : ℝ} [Fact (a < b)]
 
-noncomputable def of_image_Icc (D : ℝ ≃ₘ[ℝ] ℝ) (h : D '' Icc a b = Icc a b) :
+noncomputable def ofImageIcc (D : ℝ ≃ₘ[ℝ] ℝ) (h : D '' Icc a b = Icc a b) :
     Diffeomorph (𝓡∂ 1) (𝓡∂ 1) (Icc a b) (Icc a b) ∞ := by
   let H := (D.toHomeomorph.image (Icc a b)).trans (Homeomorph.setCongr h)
   have hval (t : Icc a b) : (H t).val = D t.val := rfl
@@ -29,7 +29,7 @@ noncomputable def of_image_Icc (D : ℝ ≃ₘ[ℝ] ℝ) (h : D '' Icc a b = Icc
     refine ⟨H.symm.continuous, ?_⟩
     exact (D.symm.contMDiff.comp contMDiff_subtypeVal_Icc).congr hival
 
-theorem of_image_Icc_apply (D : ℝ ≃ₘ[ℝ] ℝ) (h : D '' Icc a b = Icc a b) (t : Icc a b) :
-    (of_image_Icc D h t).val = D t.val := rfl
+theorem ofImageIcc_apply (D : ℝ ≃ₘ[ℝ] ℝ) (h : D '' Icc a b = Icc a b) (t : Icc a b) :
+    (ofImageIcc D h t).val = D t.val := rfl
 
 end Diffeomorph

@@ -32,7 +32,7 @@ theorem mixed_type_eq (r s : ℕ) (x : B) :
   unfold Bundle.continuousMultilinearMap
   congr 1 <;> exact topology_eq (𝕜 := 𝕜) (F := F) (E := E) _ x
 
-def mixed_normedInstances (r s : ℕ) (x : B) :
+def mixedNormedInstances (r s : ℕ) (x : B) :
     Σ' (ng : NormedAddCommGroup
           (Bundle.continuousMultilinearMap 𝕜 r F E x →L[𝕜]
            Bundle.continuousMultilinearMap 𝕜 s F E x)),
@@ -46,13 +46,13 @@ instance mixedInstNormedAddCommGroup (r s : ℕ) (x : B) :
     NormedAddCommGroup
       (Bundle.continuousMultilinearMap 𝕜 r F E x →L[𝕜]
        Bundle.continuousMultilinearMap 𝕜 s F E x) :=
-  (mixed_normedInstances (𝕜 := 𝕜) (F := F) (E := E) r s x).1
+  (mixedNormedInstances (𝕜 := 𝕜) (F := F) (E := E) r s x).1
 
 instance mixedInstNormedSpace (r s : ℕ) (x : B) :
     NormedSpace 𝕜
       (Bundle.continuousMultilinearMap 𝕜 r F E x →L[𝕜]
        Bundle.continuousMultilinearMap 𝕜 s F E x) :=
-  (mixed_normedInstances (𝕜 := 𝕜) (F := F) (E := E) r s x).2
+  (mixedNormedInstances (𝕜 := 𝕜) (F := F) (E := E) r s x).2
 
 def mixedContinuousLinearEquivAt (r s : ℕ) (x : B) :
     (Bundle.continuousMultilinearMap 𝕜 r F E x →L[𝕜]

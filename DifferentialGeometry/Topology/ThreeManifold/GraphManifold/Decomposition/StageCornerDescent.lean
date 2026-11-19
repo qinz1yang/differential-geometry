@@ -59,7 +59,7 @@ section Descent
 variable {A : SmoothDecompositionGeometry W E} {D : CutChoice A} {R : CutRows A D}
 
 open Classical in
-def cornerDescent_ofFibreConst (F : JunctionFaceFacts A D R) (G : JunctionRimFacts A D R)
+def cornerDescentOfFibreConst (F : JunctionFaceFacts A D R) (G : JunctionRimFacts A D R)
     (e : R.edge.EdgeEnd) (N : TopologicalSpace.Opens R.circle.Base) (hN : G.rimBase e.1 ∈ N)
     (hsrc : ∀ x : R.circle.domain, R.circle.proj x ∈ N → (x : W.Carrier) ∈ R.edge.source ∧
       (x : W.Carrier) ∈ R.slimPieces.residualNear (F.horizontal e))

@@ -71,7 +71,7 @@ theorem closed_rows_gate_prim3 (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
     obtain ⟨b, U, heU, hb, hbreg, hCU, hN⟩ := hprim e
     exact CutRows.cornerRankDescended_of_prim
       (S.zero_piece_boundary_slim_relInt B hT hεr A (S.zeroDomainExit hεr)) e
-      (S.cornerDescent_at3 B hT hεr A hK _ _ _ rfl faces.facts rims e) b U heU hb hbreg hCU hN
+      (S.cornerDescentAtSlimExit B hT hεr A hK _ _ _ rfl faces.facts rims e) b U heU hb hbreg hCU hN
 
 end At
 

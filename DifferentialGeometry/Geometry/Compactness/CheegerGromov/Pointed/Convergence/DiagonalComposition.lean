@@ -98,7 +98,7 @@ theorem exists_convergence_of_diagonal
     himage T hT, hsmall.eventually (eventually_lt_nhds (half_pos hε)),
     eventually_ge_atTop p] with n hn hTn hβ hnorder
   let D₁ := hn.some
-  let D₂ := (inverse_approximation (B (σ n)) (happrox (σ n)).some).monoOrder
+  let D₂ := (PartialDiffeomorphMetricApproximation.symm (B (σ n)) (happrox (σ n)).some).monoOrder
     (hnorder.trans (hσ.id_le n))
   let V : Opens (X.obj (σ n)).M := ⟨B (σ n) '' (U (σ n) : Set (Y.obj (σ n)).M),
     (B (σ n)).toOpenPartialHomeomorph.isOpen_image_of_subset_source (U (σ n)).isOpen

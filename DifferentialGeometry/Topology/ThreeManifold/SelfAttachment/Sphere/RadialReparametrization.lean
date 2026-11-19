@@ -35,11 +35,11 @@ theorem exists_stereographic_cylinder_reparametrization :
 
 def unitIntervalRestriction (D : ℝ ≃ₘ[ℝ] ℝ) (hI : D '' Icc (0 : ℝ) 1 = Icc (0 : ℝ) 1) :
     Diffeomorph (𝓡∂ 1) (𝓡∂ 1) (Icc (0 : ℝ) 1) (Icc (0 : ℝ) 1) ∞ :=
-  Diffeomorph.of_image_Icc D hI
+  Diffeomorph.ofImageIcc D hI
 
 theorem unitIntervalRestriction_apply (D : ℝ ≃ₘ[ℝ] ℝ)
     (hI : D '' Icc (0 : ℝ) 1 = Icc (0 : ℝ) 1) (t : Icc (0 : ℝ) 1) :
     (unitIntervalRestriction D hI t).val = D t.val :=
-  Diffeomorph.of_image_Icc_apply D hI t
+  Diffeomorph.ofImageIcc_apply D hI t
 
 end DifferentialGeometry.Topology.Manifold

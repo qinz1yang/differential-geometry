@@ -25,7 +25,7 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-def inverse_approximation
+protected def PartialDiffeomorphMetricApproximation.symm
     {M N : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
     (Φ : PartialDiffeomorph ThreeModel ThreeModel M.M N.M ∞)
     {U : Set M.M} {ε : ℝ} {p : ℕ}

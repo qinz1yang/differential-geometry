@@ -141,6 +141,6 @@ theorem exists_twoSolidComparison_of_linearCorrection
     change D.pairing.rightCollar (e j) (T.pairing.matching j t, halfSpacePoint s hs0) = _
     rw [hmatch]
     rfl
-  exact ⟨T.fillingComparisonDiffeomorph_of_collarGerms D H e A δ hδ hδ1 hl hr⟩
+  exact ⟨T.fillingComparisonDiffeomorphOfCollarGerms D H e A δ hδ hδ1 hl hr⟩
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert

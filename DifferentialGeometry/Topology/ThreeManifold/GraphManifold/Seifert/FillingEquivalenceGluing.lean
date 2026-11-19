@@ -206,7 +206,7 @@ theorem fillingCutComparisonHomeomorph_seam_of_collars (T : TorusPresentation W)
     rw [T.fillingCutComparisonHomeomorph_cutMap,
       hl k t (-s) (neg_nonneg.mpr hneg) (lt_of_le_of_lt (neg_le_abs s) hs)]
 
-def fillingCutComparisonDiffeomorph_of_seamGerms (T : TorusPresentation W)
+def fillingCutComparisonDiffeomorphOfSeamGerms (T : TorusPresentation W)
     (D : TorusPresentation W')
     (F : T.cutCarrier.Carrier ≃ₘ⟮T.cutCarrier.model, D.cutCarrier.model⟯ D.cutCarrier.Carrier)
     (hrel : ∀ x y, T.pairing.gluing.rel x y ↔ D.pairing.gluing.rel (F x) (F y))
@@ -332,16 +332,16 @@ theorem fillingRelation_of_collarGerms (x y : T.cutCarrier.Carrier) :
     rwa [hz, T.pairing.right_zero, D.pairing.right_zero] at hh
 
 include hδ hδ1 hl hr in
-def fillingComparisonDiffeomorph_of_collarGerms :
+def fillingComparisonDiffeomorphOfCollarGerms :
     W.Carrier ≃ₘ⟮W.model, W'.model⟯ W'.Carrier :=
-  T.fillingCutComparisonDiffeomorph_of_seamGerms D H
+  T.fillingCutComparisonDiffeomorphOfSeamGerms D H
     (T.fillingRelation_of_collarGerms D H e A δ hδ hl hr) e A δ hδ
     (fun k t s hs => T.fillingCutComparisonHomeomorph_seam_of_collars D H
       (T.fillingRelation_of_collarGerms D H e A δ hδ hl hr) e A δ hδ1 hl hr k t (s := s) hs)
 
 include hδ hδ1 hl hr in
 theorem fillingComparisonDiffeomorph_cutMap (x : T.cutCarrier.Carrier) :
-    T.fillingComparisonDiffeomorph_of_collarGerms D H e A δ hδ hδ1 hl hr (T.cutMap x) =
+    T.fillingComparisonDiffeomorphOfCollarGerms D H e A δ hδ hδ1 hl hr (T.cutMap x) =
       D.cutMap (H x) :=
   T.fillingCutComparisonHomeomorph_cutMap D H
     (T.fillingRelation_of_collarGerms D H e A δ hδ hl hr) x
@@ -349,10 +349,10 @@ theorem fillingComparisonDiffeomorph_cutMap (x : T.cutCarrier.Carrier) :
 include hδ hδ1 hl hr in
 theorem fillingComparisonDiffeomorph_oriented
     (hH : H.preservesOrientation T.cutCarrier.orientation D.cutCarrier.orientation) :
-    (T.fillingComparisonDiffeomorph_of_collarGerms D H e A δ hδ hδ1 hl hr).preservesOrientation
+    (T.fillingComparisonDiffeomorphOfCollarGerms D H e A δ hδ hδ1 hl hr).preservesOrientation
       W.orientation W'.orientation :=
   T.fillingComparison_preservesOrientation D H
-    (T.fillingComparisonDiffeomorph_of_collarGerms D H e A δ hδ hδ1 hl hr)
+    (T.fillingComparisonDiffeomorphOfCollarGerms D H e A δ hδ hδ1 hl hr)
     (T.fillingComparisonDiffeomorph_cutMap D H e A δ hδ hδ1 hl hr) hH
 
 include hδ hδ1 hl hr in
@@ -363,11 +363,11 @@ theorem fillingComparisonDiffeomorph_free_germ
       H (T.cutExternal.collar r p) = D.cutExternal.collar (eE r) (ψE r p.1, p.2))
     (r : Fin T.externalCount) (p : Torus × EuclideanHalfSpace 1)
     (hp : p ∈ halfCollarSource) (hlt : p.2.val 0 < δ) :
-    T.fillingComparisonDiffeomorph_of_collarGerms D H e A δ hδ hδ1 hl hr
+    T.fillingComparisonDiffeomorphOfCollarGerms D H e A δ hδ hδ1 hl hr
       (T.external.collar r p) = D.external.collar (eE r) (ψE r p.1, p.2) := by
   have hψ : (ψE r p.1, p.2) ∈ halfCollarSource := hp
   rw [← T.marked_collar r p hp]
-  change T.fillingComparisonDiffeomorph_of_collarGerms D H e A δ hδ hδ1 hl hr
+  change T.fillingComparisonDiffeomorphOfCollarGerms D H e A δ hδ hδ1 hl hr
     (T.cutMap (T.cutExternal.collar r p)) = _
   rw [T.fillingComparisonDiffeomorph_cutMap, hE r p hp hlt]
   exact D.marked_collar (eE r) (ψE r p.1, p.2) hψ

@@ -89,7 +89,7 @@ private theorem primitiveFillingComparison_of_pieceGerms
     rw [hc]
     simpa only [TorusPresentation.sideCollar, e, Equiv.trans_apply,
       Equiv.apply_symm_apply] using hh
-  let F := T.fillingComparisonDiffeomorph_of_collarGerms D H e A δ hδ hδ1 hl hr
+  let F := T.fillingComparisonDiffeomorphOfCollarGerms D H e A δ hδ hδ1 hl hr
   have hcomm (x : T.cutCarrier.Carrier) : F (T.cutMap x) = D.cutMap (H x) :=
     T.fillingComparisonDiffeomorph_cutMap D H e A δ hδ hδ1 hl hr x
   let q := (T.reconstruction.trans F.toHomeomorph).trans D.reconstruction.symm

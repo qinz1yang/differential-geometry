@@ -61,7 +61,7 @@ theorem exists_cornerDescent_loc (F : JunctionFaceFacts A D R)
   obtain ⟨p, hp⟩ : ∃ p : R.circle.domain, R.circle.proj p = G.rimBase e.1 := by
     obtain ⟨_, p, hp, rfl⟩ := R.fibre_nonempty (G.rimBase e.1)
     exact ⟨p, hp⟩
-  exact ⟨cornerDescent_ofFibreConst F G e N hN
+  exact ⟨cornerDescentOfFibreConst F G e N hN
     (fun x hx => ⟨(hNsub x hx).1, (hNsub x hx).2.1⟩)
     (fun x y hx hxy => hconstT x y (hNsub x hx).1
       (hNsub y (by rw [hxy]; exact hx)).1 hxy)

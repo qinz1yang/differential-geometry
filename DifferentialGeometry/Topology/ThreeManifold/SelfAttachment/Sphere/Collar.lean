@@ -25,7 +25,7 @@ def reparametrizationHomeomorph : Space f ≃ₜ Space f := by
     SelfAttachment.boundaryInclusion (attachingMap f)
     SelfAttachment.boundaryInclusion (attachingMap f)
     (Homeomorph.refl _) (Homeomorph.refl _)
-    ((Homeomorph.refl SphereTwo).prodCongr (Diffeomorph.of_image_Icc D hI).toHomeomorph)
+    ((Homeomorph.refl SphereTwo).prodCongr (Diffeomorph.ofImageIcc D hI).toHomeomorph)
   · intro q
     rfl
   · rintro ⟨b, z⟩

@@ -10545,7 +10545,7 @@ noncomputable def morseFarExpandMapSmoothSublevelDiffeomorph {m : ℕ} (c ε r �
   obtain ⟨hs_left, hs_right, hs_le⟩ :=
     morseFarExpandLevelInverse_profile (c := c) (ε := ε) (δ := δ) (ρ := ρ) (ρ' := ρ')
       (r := r) hρ hρ' hε hδ hr2 hρρ'
-  exact DifferentialGeometry.Analysis.exists_diffeomorph_sublevel_of_flow
+  exact DifferentialGeometry.Analysis.sublevelFlowDiffeomorph
     (m := m) (H := H) (M := M) (I := I)
     (c := c) (ε := ε) (r := r) (δ := δ) (ρ' := ρ')
     (hf := hf) (v := v) (hv := hv) (hsupp := hsupp)

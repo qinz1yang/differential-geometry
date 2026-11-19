@@ -35,7 +35,7 @@ variable (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBa
   (edge : EdgeCutExitWithCharts (S.stagesAtZ B hT hεr A))
   (final : CircleCutExitWithCharts (S.stagesAtZ B hT hεr A))
 
-def cornerDescent_at3
+def cornerDescentAtSlimExit
     (Rw : CutRows (S.stagesAtZ B hT hεr A).A (S.stagesAtZ B hT hεr A).cut)
     (hRw : Rw = (S.stagesAtZ B hT hεr A).rows
       (S.slimCutExit B hT hεr A (S.zeroDomainExit hεr)
@@ -44,7 +44,7 @@ def cornerDescent_at3
     (G : JunctionRimFacts (S.stagesAtZ B hT hεr A).A (S.stagesAtZ B hT hεr A).cut Rw)
     (e : Rw.edge.EdgeEnd) : CornerDescent F G e :=
   let hN := exists_cornerPatch F G e
-  cornerDescent_ofFibreConst F G e hN.choose hN.choose_spec.1 hN.choose_spec.2
+  cornerDescentOfFibreConst F G e hN.choose hN.choose_spec.1 hN.choose_spec.2
     (fun x y hx hxy => S.cornerT_const_on_fibre B hT hεr A (S.zeroDomainExit hεr) Rw x y
       (hN.choose_spec.2 x hx).1 (hN.choose_spec.2 y (by rw [hxy]; exact hx)).1 hxy)
     (fun x y hx hxy => by
@@ -75,7 +75,7 @@ theorem closed_rows_of_slim_corner_descent (hNb : T.Nb = maxNb) (hcw : T.cw = ma
       ClosedRowsLinkAt S B (S.goodCut B hT hεr) Rw ∧
       Nonempty (StrongCertificate W (BoundaryTori.empty W)) :=
   S.closed_rows_of_slim_exit_three B hT hNb hcw hεr A Htail hK faces rims
-    (fun e => S.cornerDescent_at3 B hT hεr A hK _ _ _ rfl faces.facts rims e) hrank
+    (fun e => S.cornerDescentAtSlimExit B hT hεr A hK _ _ _ rfl faces.facts rims e) hrank
 
 end At
 

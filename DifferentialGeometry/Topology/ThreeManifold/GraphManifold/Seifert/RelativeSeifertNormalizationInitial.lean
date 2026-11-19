@@ -140,16 +140,16 @@ theorem exists_initialMixedStage_of_kind {Q : ConnectedClosedOrientedManifold.{u
           exact hi (Finset.mem_compl.mpr h)
         rw [hdr i hi']
         exact (E' i hi').toPieceSystem.certificate }
-  refine ⟨R.toMixedStage, R.toMixedStage_protEquiv, fun j => ⟨
+  refine ⟨R.toMixedStage, R.toMixedStageProtectedSeamEquiv, fun j => ⟨
     { reparam := α (.inl j)
       scale := δ
       scale_pos := hδ
       scale_le_one := hδ1
       tracked := fun p _ => ?_ }⟩⟩
-  have hs : R.toMixedStage.toTorus.seam (R.toMixedStage_protEquiv j).1 = T₁.seam j :=
+  have hs : R.toMixedStage.toTorus.seam (R.toMixedStageProtectedSeamEquiv j).1 = T₁.seam j :=
     R.toMixedStage_seam j
   have h2 : T₁.seam j p = T.seam j (α (Sum.inl j) p.1, δ * p.2) := rfl
-  have h3 : (R.toMixedStage.toTorus.seam (R.toMixedStage_protEquiv j).1) p = T₁.seam j p :=
+  have h3 : (R.toMixedStage.toTorus.seam (R.toMixedStageProtectedSeamEquiv j).1) p = T₁.seam j p :=
     congrArg (fun F => F p) hs
   exact (h3.trans h2).symm
 

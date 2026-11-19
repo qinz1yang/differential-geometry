@@ -347,7 +347,7 @@ theorem sublevelFlowMap_left_inv {τ s : ℝ → ℝ}
 
 
 omit hf hdf hrate in
-noncomputable def exists_diffeomorph_sublevel_of_flow {f : M → ℝ}
+noncomputable def sublevelFlowDiffeomorph {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) (⊤ : ℕ∞) f)
     {v : (x : M) → TangentSpace I x}
     (hv : ContMDiff I (I.prod 𝓘(ℝ, MorseModel (m + 1))) (⊤ : ℕ∞)
