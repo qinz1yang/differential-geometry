@@ -21,7 +21,6 @@ theorem gronwall_integrating_factor {φ φ' A : ℝ → ℝ} {a b : ℝ}
     (hab : a ≤ b) (hφc : ContinuousOn φ (Set.Icc a b))
     (hφ : ∀ s ∈ Set.Ioo a b, HasDerivAt φ (φ' s) s)
     (hAc : ContinuousOn A (Set.Icc a b))
-    (_hprod : ∀ s ∈ Set.Icc a b, 0 ≤ A s * φ s)
     (hbound : ∀ s ∈ Set.Ioo a b, |φ' s| ≤ A s * φ s) :
     φ b ≤ Real.exp (∫ s in a..b, A s) * φ a ∧
       φ a ≤ Real.exp (∫ s in a..b, A s) * φ b := by

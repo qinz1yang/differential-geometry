@@ -370,7 +370,7 @@ theorem exists_metric_equiv_Ico_of_ricciTensor_bound
     DifferentialGeometry.Analysis.ODE.exp_neg_mul_le_of_abs_deriv_le_mul
       (u := fun t : ℝ => (g_fam t).inner x v v)
       (u' := fun t : ℝ => (-2 : ℝ) * ricciTensor (I := I) (g_fam t) x v v)
-      hs.1 (mul_nonneg (by norm_num) hK) hpos hcont hderiv hbound
+      hcont hderiv hbound
       (Set.right_mem_Icc.mpr hs.1)
   have hfα_nn : 0 ≤ (g_fam α).inner x v v := (hpos α (Set.left_mem_Icc.mpr hs.1)).le
   have hle_exp : 2 * K * (s - α) ≤ 2 * K * (omega - α) :=

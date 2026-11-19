@@ -72,7 +72,7 @@ theorem exists_uniform_shiFixedCutoff_of_complete_bounded_curvature
       {x : M | riemannianEDistOf (S.base.metric 0) p x ≤ ENNReal.ofReal R}
       r₁ (-Real.sqrt K) Clap Cconn (fun t _ => Real.sqrt t) := by
     simpa only [neg_neg, Clap, Cconn] using
-      initialDistanceFlowLaplacianBoundOn_of_solution (Ksec := -Real.sqrt K) S hS hT hslab hreg
+      initialDistanceFlowLaplacianBoundOn_of_solution (Ksec := -Real.sqrt K) S hS hslab hreg
         (fun t ht x _ => hcurv t ht x) hr₁ hC
         (fun _ _ _ => Real.sqrt_nonneg _) hdiffB p
   have hsec : ∀ x : M,
@@ -81,7 +81,7 @@ theorem exists_uniform_shiFixedCutoff_of_complete_bounded_curvature
     apply sectionalBoundedBelowAt_of_curvature_bound S (Real.sqrt_nonneg K) x
     rw [Real.sq_sqrt hK]
     exact hcurv 0 ⟨le_rfl, hT.le⟩ x
-  obtain ⟨idc⟩ := nonempty_shiInitialDistanceCutoff_of_solution S hS p hT hslab hreg
+  obtain ⟨idc⟩ := nonempty_shiInitialDistanceCutoff_of_solution S hS p hslab hreg
     hball (neg_nonpos.mpr (Real.sqrt_nonneg K)) (fun x _ => hsec x)
     (fun t ht x _ => hcurv t ht x) hr₁ hr₁₂ hr₂R hClap hCconn
     (fun _ _ => Real.sqrt_nonneg _) hlap

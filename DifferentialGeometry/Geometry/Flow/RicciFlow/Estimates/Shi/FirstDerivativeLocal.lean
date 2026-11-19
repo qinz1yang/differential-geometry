@@ -229,7 +229,7 @@ theorem shiFirstDerivative_local_of_solution
       (RealTimeInterval.closedOpen alpha omega halphaomega).carrier :=
     hreg.trans (RealTimeInterval.closedOpen alpha omega halphaomega).regular_subset
   obtain ⟨cut⟩ :=
-    nonempty_shiInitialDistanceCutoff_of_solution (I := I) S hS (K := 1) (r₂ := r₂) p hT
+    nonempty_shiInitialDistanceCutoff_of_solution (I := I) S hS (K := 1) (r₂ := r₂) p
       hslab (fun s hs => hreg ⟨hs.1.le, hs.2⟩) hball hKsec hsec hu hr₁ hr₁₂ hr₂R hClap
       hCconn hThetaNonneg hlap
   have huc : ∀ s ∈ Set.Icc (0 : Real) T, ∀ y : M, 0 < cut.chi y →

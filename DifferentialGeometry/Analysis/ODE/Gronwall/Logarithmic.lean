@@ -110,7 +110,6 @@ end DifferentialGeometry.Analysis.ODE
 namespace DifferentialGeometry.Analysis.ODE
 
 theorem exp_neg_mul_le_of_abs_deriv_le_mul {u u' : ℝ → ℝ} {a b K : ℝ}
-    (_hab : a ≤ b) (hK : 0 ≤ K) (hpos : ∀ t ∈ Set.Icc a b, 0 < u t)
     (hcont : ContinuousOn u (Set.Icc a b))
     (hderiv : ∀ t ∈ Set.Ioo a b, HasDerivAt u (u' t) t)
     (hbound : ∀ t ∈ Set.Ioo a b, |u' t| ≤ K * u t) {t : ℝ} (ht : t ∈ Set.Icc a b) :
@@ -122,7 +121,6 @@ theorem exp_neg_mul_le_of_abs_deriv_le_mul {u u' : ℝ → ℝ} {a b K : ℝ}
     ht.1 (hcont.mono hsub)
     (fun s hs => hderiv s ⟨hs.1, hs.2.trans_le ht.2⟩)
     continuousOn_const
-    (fun s hs => mul_nonneg hK (hpos s (hsub hs)).le)
     (fun s hs => hbound s ⟨hs.1, hs.2.trans_le ht.2⟩)
   have hint : (∫ s in a..t, K) = K * (t - a) := by
     simp [intervalIntegral.integral_const, smul_eq_mul]

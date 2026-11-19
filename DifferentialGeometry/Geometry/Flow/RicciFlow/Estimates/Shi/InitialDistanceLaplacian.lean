@@ -67,7 +67,6 @@ theorem initialDistanceFlowLaplacianBoundOn_of_solution
     (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSolutionOn (I := I) S)
     {T K Ksec r₁ Cconn : Real} {B : Set M}
-    (_hT : 0 < T)
     (hslab : Set.Icc 0 T ⊆ D.carrier)
     (hreg : Set.Ioc 0 T ⊆ D.regular)
     (hcurv : ∀ s ∈ Set.Icc 0 T, ∀ y ∈ B,
@@ -176,7 +175,6 @@ theorem initialDistanceFlowLaplacianBoundOn_of_solution_nablaRm
     (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSolutionOn (I := I) S)
     {T K Ksec r₁ Cconn : Real} {B : Set M}
-    (hT : 0 < T)
     (hslab : Set.Icc 0 T ⊆ D.carrier)
     (hreg : Set.Ioc 0 T ⊆ D.regular)
     (hcurv : ∀ s ∈ Set.Icc 0 T, ∀ y ∈ B,
@@ -193,7 +191,7 @@ theorem initialDistanceFlowLaplacianBoundOn_of_solution_nablaRm
         Real.exp (2 * ((Module.finrank Real E : Real) ^ 2 * Real.sqrt K) * T) *
         Cconn)
       (nablaRmTimeIntegral (I := I) S) :=
-  initialDistanceFlowLaplacianBoundOn_of_solution (I := I) S hS hT hslab hreg
+  initialDistanceFlowLaplacianBoundOn_of_solution (I := I) S hS hslab hreg
     hcurv hr₁ hCconn
     (fun _ ht y => nablaRmTimeIntegral_nonneg (I := I) S ht.1.le y) hdiff p
 
@@ -203,7 +201,6 @@ theorem initialDistanceFlowLaplacianBoundOn_of_solution_of_sectional_nonneg
     (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSolutionOn (I := I) S)
     {T K r₁ Cconn : Real} {B : Set M}
-    (hT : 0 < T)
     (hslab : Set.Icc 0 T ⊆ D.carrier)
     (hreg : Set.Ioc 0 T ⊆ D.regular)
     (hcurv : ∀ s ∈ Set.Icc 0 T, ∀ y ∈ B,
@@ -221,7 +218,7 @@ theorem initialDistanceFlowLaplacianBoundOn_of_solution_of_sectional_nonneg
         Real.exp (2 * ((Module.finrank Real E : Real) ^ 2 * Real.sqrt K) * T) *
         Cconn)
       Theta := by
-  have h := initialDistanceFlowLaplacianBoundOn_of_solution (I := I) S hS hT
+  have h := initialDistanceFlowLaplacianBoundOn_of_solution (I := I) S hS
     hslab hreg hcurv hr₁ hCconn (Ksec := 0) hTheta hdiff p
   have hconst :
       (Module.finrank Real E : Real) *

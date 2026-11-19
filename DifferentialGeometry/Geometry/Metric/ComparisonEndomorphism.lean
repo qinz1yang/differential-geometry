@@ -160,7 +160,6 @@ lemma sqrt_inner_metricComparisonDifferenceEndomorphism_le
       (h := (h x).toBilinForm)
       (D := (metricComparisonDifferenceEndomorphism (I := I) g₀ g₁ x).toLinearMap)
       (by intro a b; exact g₀.symm x a b)
-      (by intro a b; exact g₁.symm x a b)
       (by intro a hv; exact g₀.pos x a hv)
       (by intro a b; exact htie x a b)
       (by
@@ -191,7 +190,6 @@ theorem metricComparisonDifferenceEndomorphism_g0_self_adjoint (g₀ g₁ : Smoo
     DifferentialGeometry.Analysis.InnerProductSpace.metricComparisonDifferenceEndomorphism_self_adjoint
       (g₀ := (g₀.inner x).toBilinForm)
       (g₁ := (g₁.inner x).toBilinForm)
-      (g₁.inner x).toBilinForm
       (D := (metricComparisonDifferenceEndomorphism (I := I) g₀ g₁ x).toLinearMap)
       (by intro a b; exact g₀.symm x a b)
       (by intro a b; exact g₁.symm x a b)
@@ -222,7 +220,6 @@ theorem abs_sum_g0_inner_metricComparisonDifferenceEndomorphism_le
       (h := (h x).toBilinForm)
       (D := (metricComparisonDifferenceEndomorphism (I := I) g₀ g₁ x).toLinearMap)
       (by intro a b; exact g₀.symm x a b)
-      (by intro a b; exact g₁.symm x a b)
       (by intro a hv; exact g₀.pos x a hv)
       (by intro a b; exact htie x a b)
       (by
@@ -250,7 +247,6 @@ theorem metricComparisonDifferenceEndomorphism_inner_le_sqrt_mul
       (h := (h x).toBilinForm)
       (D := (metricComparisonDifferenceEndomorphism (I := I) g₀ g₁ x).toLinearMap)
       (by intro a b; exact g₀.symm x a b)
-      (by intro a b; exact g₁.symm x a b)
       (by intro a hv; exact g₀.pos x a hv)
       (by intro a b; exact htie x a b)
       (by

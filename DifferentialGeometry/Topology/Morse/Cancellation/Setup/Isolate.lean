@@ -300,7 +300,7 @@ theorem exists_reparam {g : M → ℝ} (D : GradientLikeStrip I f a b crit)
     rw [D'.flow_zero, D.flow_zero]
   obtain ⟨σ, hσmono, hσ0, hσsurj, hσeq⟩ :=
     DifferentialGeometry.Analysis.ODE.exists_strictMono_comp_eq_of_smul
-      (I := I) (V := D.V) (V' := D'.V) D.smooth_one D'.smooth_one
+      (I := I) (V := D.V) (V' := D'.V) D'.smooth_one
       hγ hδ h0 hφ hm hφb hV
   exact ⟨σ, hσmono, hσ0, hσsurj, fun s => congrFun hσeq s⟩
 
@@ -727,7 +727,6 @@ theorem exists_trajectoryCutoff' [T2Space M] [SigmaCompactSpace M] [I.Boundaryle
       rcases hP p hp hpI with hpP | hpP
       · exact Or.inl ((hmemA₀ x).2 ⟨p, hp, ⟨hpP, hpI⟩, hmem⟩)
       · exact Or.inr (Or.inl ((hmemA₁ x).2 ⟨p, hp, ⟨hpP, hpI⟩, hmem⟩))
-  have hΩstrip : IsOpen (f ⁻¹' Ioo a₂ b₂) := isOpen_Ioo.preimage hfc
   have hAdisj : Disjoint A₀ A₁ := by
     rw [Set.disjoint_left]
     exact hA01
@@ -742,7 +741,7 @@ theorem exists_trajectoryCutoff' [T2Space M] [SigmaCompactSpace M] [I.Boundaryle
       (Ω := f ⁻¹' Ioo a₂ b₂) (A₀ := A₀) (A₁ := A₁)
       (Ωπ := D.regularFlowDomain c) (ν := fun x => ν x) (π := D.π c)
       D.flow_zero (fun x => D.isMIntegralCurve_flow x)
-      (fun x => D.continuous_flow_curve x) hΩstrip hA₀open hA₁open hΩopen
+      (fun x => D.continuous_flow_curve x) hA₀open hA₁open hΩopen
       hcover' hAdisj ν.contMDiff hν01 (D.contMDiff_π hf c) hπflow hΩA₀ hΩA₁
   refine ⟨μ, ρ, fun p hp => ⟨hρ₀ p hp, hρr' p hp, hρε p hp⟩,
     hμΩ, hμ01, hμV, ?_, ?_⟩

@@ -12,7 +12,7 @@ namespace DifferentialGeometry.Analysis.Sobolev
 
 theorem h1_coercive_of_metric_perturbation
     {V : Type*} [SeminormedAddCommGroup V]
-    (C : ℝ≥0∞) (_hC0 : C ≠ 0) (_hCtop : C ≠ ⊤)
+    (C : ℝ≥0∞)
     {mass massH form formH : V → ℝ} {δ : ℝ}
     (hδ_half : δ < 1 / 2) (hδ_nn : 0 ≤ δ)
     (hmass0 : ∀ S, 0 ≤ mass S)

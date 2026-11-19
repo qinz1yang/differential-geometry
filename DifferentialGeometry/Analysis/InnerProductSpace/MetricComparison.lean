@@ -73,7 +73,7 @@ private theorem abs_pairing_le_sqrt_mul_sqrt
     _ = Real.sqrt (g v v) * Real.sqrt (g w w) := by simp [b, c]
 
 theorem metricComparisonDifferenceEndomorphism_self_adjoint
-    (g₀ g₁ _h : E →ₗ[ℝ] E →ₗ[ℝ] ℝ) (D : E →ₗ[ℝ] E)
+    (g₀ g₁ : E →ₗ[ℝ] E →ₗ[ℝ] ℝ) (D : E →ₗ[ℝ] E)
     (h0sym : ∀ v w, g₀ v w = g₀ w v)
     (h1sym : ∀ v w, g₁ v w = g₁ w v)
     (hD : ∀ v w, g₁ (D v) w = g₀ v w - g₁ v w) :
@@ -100,7 +100,6 @@ theorem metricComparisonDifferenceEndomorphism_self_adjoint
 theorem metricComparisonDifferenceEndomorphism_inner_le
     (g₀ g₁ h : E →ₗ[ℝ] E →ₗ[ℝ] ℝ) (D : E →ₗ[ℝ] E)
     (h0sym : ∀ v w, g₀ v w = g₀ w v)
-    (_h1sym : ∀ v w, g₁ v w = g₁ w v)
     (h0pos : ∀ v, v ≠ 0 → 0 < g₀ v v)
     (htie : ∀ v w, g₁ v w = g₀ v w + h v w)
     (hD : ∀ v w, g₁ (D v) w = g₀ v w - g₁ v w)
@@ -179,7 +178,6 @@ theorem metricComparisonDifferenceEndomorphism_inner_le
 theorem sqrt_metricComparisonDifferenceEndomorphism_le
     (g₀ g₁ h : E →ₗ[ℝ] E →ₗ[ℝ] ℝ) (D : E →ₗ[ℝ] E)
     (h0sym : ∀ v w, g₀ v w = g₀ w v)
-    (_h1sym : ∀ v w, g₁ v w = g₁ w v)
     (h0pos : ∀ v, v ≠ 0 → 0 < g₀ v v)
     (htie : ∀ v w, g₁ v w = g₀ v w + h v w)
     (hD : ∀ v w, g₁ (D v) w = g₀ v w - g₁ v w)
@@ -203,7 +201,7 @@ theorem sqrt_metricComparisonDifferenceEndomorphism_le
     dsimp [N]
     rw [← Real.sqrt_mul (hg0_nonneg _), Real.sqrt_mul_self (hg0_nonneg _)]
   have hb := metricComparisonDifferenceEndomorphism_inner_le
-    g₀ g₁ h D h0sym _h1sym h0pos htie hD hδ_lt hδ_nn hδ v (D v)
+    g₀ g₁ h D h0sym h0pos htie hD hδ_lt hδ_nn hδ v (D v)
   have hb' : N * N ≤ κ * Nv * N := by
     have hnonneg : 0 ≤ g₀ (D v) (D v) := hg0_nonneg _
     rw [hN_sq]
@@ -227,7 +225,6 @@ theorem abs_sum_metricComparisonDifferenceEndomorphism_le
     {ι : Type*} [Fintype ι]
     (g₀ g₁ h : E →ₗ[ℝ] E →ₗ[ℝ] ℝ) (D : E →ₗ[ℝ] E)
     (h0sym : ∀ v w, g₀ v w = g₀ w v)
-    (_h1sym : ∀ v w, g₁ v w = g₁ w v)
     (h0pos : ∀ v, v ≠ 0 → 0 < g₀ v v)
     (htie : ∀ v w, g₁ v w = g₀ v w + h v w)
     (hD : ∀ v w, g₁ (D v) w = g₀ v w - g₁ v w)
@@ -248,7 +245,7 @@ theorem abs_sum_metricComparisonDifferenceEndomorphism_le
   have hper : ∀ i, Real.sqrt (g₀ (D (u i)) (D (u i))) ≤ κ * α i := by
     intro i
     simpa [κ, α] using sqrt_metricComparisonDifferenceEndomorphism_le
-      g₀ g₁ h D h0sym _h1sym h0pos htie hD hδ_lt hδ_nn hδ (u i)
+      g₀ g₁ h D h0sym h0pos htie hD hδ_lt hδ_nn hδ (u i)
   have hterm : ∀ i, |g₀ (D (u i)) (v i)| ≤ κ * α i * β i := by
     intro i
     have hcs := abs_pairing_le_sqrt_mul_sqrt g₀ h0sym h0pos (D (u i)) (v i)

@@ -233,7 +233,6 @@ theorem initialConnectionDifferenceBound_nablaRmSupWeight_of_connectionVariation
     {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
     {T K cn : Real} {B : Set M}
-    (hT : 0 < T)
     (hslab : Set.Icc 0 T ⊆ D.carrier)
     (hreg : Set.Ioc 0 T ⊆ D.regular)
     (hcurv : ∀ s ∈ Set.Icc 0 T, ∀ y ∈ B,
@@ -261,7 +260,7 @@ theorem initialConnectionDifferenceBound_nablaRmSupWeight_of_connectionVariation
     rw [Set.uIcc_of_le ht.1.le]
     exact (hcont t ht y).sqrt
   have hbase := initialConnectionDifferenceBound_of_connectionVariation (I := I) S hS
-    hT hslab hreg hcurv hcn hkoszul hNR hrep hint
+    hslab hreg hcurv hcn hkoszul hNR hrep hint
   refine hbase.mono
     (mul_nonneg (mul_nonneg (by norm_num) hcn) (Real.exp_pos _).le)
     (fun t ht y =>
@@ -272,7 +271,6 @@ theorem initialDistanceFlowLaplacianBoundOn_of_solution_nablaRmSupWeight
     {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
     {T K Ksec r₁ Cconn : Real} {B : Set M}
-    (hT : 0 < T)
     (hslab : Set.Icc 0 T ⊆ D.carrier)
     (hreg : Set.Ioc 0 T ⊆ D.regular)
     (hcurv : ∀ s ∈ Set.Icc 0 T, ∀ y ∈ B,
@@ -289,7 +287,7 @@ theorem initialDistanceFlowLaplacianBoundOn_of_solution_nablaRmSupWeight
         Real.exp (2 * ((Module.finrank Real E : Real) ^ 2 * Real.sqrt K) * T) *
         Cconn)
       (nablaRmSupWeight (I := I) S) :=
-  initialDistanceFlowLaplacianBoundOn_of_solution (I := I) S hS hT hslab hreg
+  initialDistanceFlowLaplacianBoundOn_of_solution (I := I) S hS hslab hreg
     hcurv hr₁ hCconn
     (fun t _ y => nablaRmSupWeight_nonneg (I := I) S t y) hdiff p
 

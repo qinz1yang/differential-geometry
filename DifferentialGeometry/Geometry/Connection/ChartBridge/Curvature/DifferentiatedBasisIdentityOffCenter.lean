@@ -127,7 +127,6 @@ private lemma nablaCurvSec_chartBasisVec_alpha_leadingTerm
     (p q r s : Fin (Module.finrank ℝ E)) {x : M}
     (hx : x ∈ chartLeviCivitaGoodSet (I := I) α)
     {Xp Xq Xr Xs : Π b : M, TangentSpace I b} {U : Set M}
-    (_hXp : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Xp))
     (hXq : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Xq))
     (hXr : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Xr))
     (hXs : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Xs))
@@ -343,7 +342,6 @@ private lemma nablaCurvSec_chartBasisVec_alpha_correction_firstAntisym
     (hXr : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Xr))
     (hXs : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Xs))
     (hU_open : IsOpen U) (hxU : x ∈ U)
-    (_hU_good : U ⊆ chartLeviCivitaGoodSet (I := I) α)
     (hXp_eq : ∀ y ∈ U, Xp y = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α p y)
     (hXq_eq : ∀ y ∈ U, Xq y = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α q y)
     (hXr_eq : ∀ y ∈ U, Xr y = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α r y)
@@ -401,7 +399,6 @@ private lemma nablaCurvSec_chartBasisVec_alpha_correction_secondAntisym
     (hXr : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Xr))
     (hXs : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Xs))
     (hU_open : IsOpen U) (hxU : x ∈ U)
-    (_hU_good : U ⊆ chartLeviCivitaGoodSet (I := I) α)
     (hXp_eq : ∀ y ∈ U, Xp y = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α p y)
     (hXq_eq : ∀ y ∈ U, Xq y = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α q y)
     (hXr_eq : ∀ y ∈ U, Xr y = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α r y)
@@ -460,7 +457,6 @@ private lemma nablaCurvSec_chartBasisVec_alpha_correction_acted
     (hXr : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Xr))
     (hXs : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Xs))
     (hU_open : IsOpen U) (hxU : x ∈ U)
-    (_hU_good : U ⊆ chartLeviCivitaGoodSet (I := I) α)
     (hXp_eq : ∀ y ∈ U, Xp y = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α p y)
     (hXq_eq : ∀ y ∈ U, Xq y = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α q y)
     (hXr_eq : ∀ y ∈ U, Xr y = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α r y)
@@ -530,13 +526,13 @@ theorem nablaCurvSec_chartBasisVec_alpha_frame_expand
   classical
   rw [nablaCurvSec_def]
   rw [nablaCurvSec_chartBasisVec_alpha_leadingTerm (I := I) g α p q r s hx
-      hXp hXq hXr hXs hU_open hxU hU_good hXp_eq hXq_eq hXr_eq hXs_eq,
+      hXq hXr hXs hU_open hxU hU_good hXp_eq hXq_eq hXr_eq hXs_eq,
     nablaCurvSec_chartBasisVec_alpha_correction_firstAntisym (I := I) g α p q r s hx
-      hXp hXq hXr hXs hU_open hxU hU_good hXp_eq hXq_eq hXr_eq hXs_eq,
+      hXp hXq hXr hXs hU_open hxU hXp_eq hXq_eq hXr_eq hXs_eq,
     nablaCurvSec_chartBasisVec_alpha_correction_secondAntisym (I := I) g α p q r s hx
-      hXp hXq hXr hXs hU_open hxU hU_good hXp_eq hXq_eq hXr_eq hXs_eq,
+      hXp hXq hXr hXs hU_open hxU hXp_eq hXq_eq hXr_eq hXs_eq,
     nablaCurvSec_chartBasisVec_alpha_correction_acted (I := I) g α p q r s hx
-      hXp hXq hXr hXs hU_open hxU hU_good hXp_eq hXq_eq hXr_eq hXs_eq]
+      hXp hXq hXr hXs hU_open hxU hXp_eq hXq_eq hXr_eq hXs_eq]
   rw [← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib]
   refine Finset.sum_congr rfl (fun l _ => ?_)
   rw [← sub_smul, ← sub_smul, ← sub_smul]

@@ -18,8 +18,6 @@ variable {I : ModelWithCorners ℝ E H}
 theorem exists_strictMono_comp_eq_of_smul [IsManifold I ∞ M]
     [BoundarylessManifold I M] [T2Space M]
     {V V' : (x : M) → TangentSpace I x}
-    (_hV : ContMDiff I I.tangent 1
-      (fun x => (⟨x, V x⟩ : TangentBundle I M)))
     (hV' : ContMDiff I I.tangent 1
       (fun x => (⟨x, V' x⟩ : TangentBundle I M)))
     {γ δ : ℝ → M} (hγ : IsMIntegralCurve γ V) (hδ : IsMIntegralCurve δ V')

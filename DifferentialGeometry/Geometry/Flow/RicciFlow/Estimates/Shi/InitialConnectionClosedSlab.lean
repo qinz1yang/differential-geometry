@@ -114,7 +114,7 @@ theorem initialConnectionDifferenceBound_of_metric_regular
     hcarrier hregular
     (continuousWithinAt_initial_connection_pairing_of_metric_regular
       S.base.metric hT hgram) hspeed
-  apply initialConnectionDifferenceBound_of_connectionVariation S hS hT hcarrier hregular
+  apply initialConnectionDifferenceBound_of_connectionVariation S hS hcarrier hregular
     hcurv (Real.sqrt_nonneg _) (connectionVariationKoszulOn_connectionVariationSpeed S T)
     (nablaRicciNormBoundOn_nablaRicci S T) hrep
   intro t ht x
@@ -150,7 +150,7 @@ theorem initialDistanceFlowLaplacianBound_of_metric_regular
     intro t ht y
     exact (continuousOn_nablaKRm04NormSqIntrinsic_of_metric_regular S hT hgram 1 y).mono
       (Icc_subset_Icc le_rfl ht.2)
-  exact initialDistanceFlowLaplacianBoundOn_of_solution_nablaRmSupWeight S hS hT
+  exact initialDistanceFlowLaplacianBoundOn_of_solution_nablaRmSupWeight S hS
     hcarrier hregular hcurv hr₁ hCconn
     (initialConnectionDifferenceBound_nablaRmSupWeight_of_nablaRmTimeIntegral
       (initialConnectionDifferenceBound_of_metric_regular S hS hT hcarrier hregular

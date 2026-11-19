@@ -1078,7 +1078,7 @@ theorem harmonicMapFlowH1_coercive
       C.toReal * (harmonicMapFlowMassH1 (I := I) (M := M) q h S S +
         harmonicMapFlowFormH1 (I := I) (M := M) q h S S) := by
   exact DifferentialGeometry.Analysis.Sobolev.h1_coercive_of_metric_perturbation
-    (V := SmoothCcTensorH1 q 0 1) C hC0 hCtop
+    (V := SmoothCcTensorH1 q 0 1) C
     (mass := fun S => harmonicMapFlowMass (I := I) (M := M)
       q q S.toCcTensor S.toCcTensor)
     (massH := fun S => harmonicMapFlowMassH1 (I := I) (M := M) q h S S)
@@ -1399,10 +1399,6 @@ theorem harmonicMapFlowCompl_coercive
     C.toReal • (BM + BF)
   let e : SmoothCcTensorH1 q 0 1 → TensorH1Compl q 0 1 :=
     fun S => smoothToTensorH1Compl (I := I) (M := M) q 0 1 S
-  have hδ_lt : δ < 1 := lt_trans hδ_half (by norm_num)
-  have hden : 0 < 1 - δ := sub_pos.mpr hδ_lt
-  have hfrac : δ / (1 - δ) < 1 := (div_lt_one hden).2 (by linarith only [hδ_half])
-  have hc : 0 < 1 - δ / (1 - δ) := by linarith only [hfrac]
   have hnorm : ∀ S : SmoothCcTensorH1 q 0 1, ‖e S‖ = ‖S‖ := by
     intro S
     simp only [e, smoothToTensorH1Compl_apply, UniformSpace.Completion.norm_coe]
@@ -1425,7 +1421,7 @@ theorem harmonicMapFlowCompl_coercive
     (X := SmoothCcTensorH1 q 0 1) (H := TensorH1Compl q 0 1)
     (e := e) (he := hmf_dense (I := I) (M := M) q)
     (hnorm := hnorm) (B := B)
-    (c := 1 - δ / (1 - δ)) hc hcoer u
+    (c := 1 - δ / (1 - δ)) hcoer u
   have hB : B u u = C.toReal * (BM u u + BF u u) := by
     simp only [B, smul_apply, add_apply, smul_eq_mul]
   rw [hB] at hmain

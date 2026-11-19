@@ -141,7 +141,7 @@ theorem exists_shiFixedCutoff_ball_error_of_curvature_continuousOn
         riemannianEDistOf (I := I) (S.base.metric 0) p y < ENNReal.ofReal r₂} := by
   classical
   obtain ⟨idc⟩ :=
-    nonempty_shiInitialDistanceCutoff_of_solution (I := I) S hS (K := 1) p hT hslab
+    nonempty_shiInitialDistanceCutoff_of_solution (I := I) S hS (K := 1) p hslab
       hreg hball hKsec hsec hu hr₁ hr₁₂ hr₂R hClap
       hCconn (fun t y => nablaRmSupWeight_nonneg (I := I) S t y) hlap
   have hball : ∀ y : M, 0 < idc.chi y →

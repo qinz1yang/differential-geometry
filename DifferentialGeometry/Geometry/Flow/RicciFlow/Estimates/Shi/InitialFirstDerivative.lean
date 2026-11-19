@@ -110,7 +110,7 @@ theorem shiFirstDerivative_local_nablaRmSupWeight_of_closed_slab
         Real.sqrt (nablaKRm04NormSqIntrinsic S 1 t x) ≤
           shiFirstDerivativeLocalConst (Module.finrank ℝ E) a T r₁ r₂ Clap Cconn
             (2 * Real.sqrt T) / Real.sqrt t := by
-  obtain ⟨cut⟩ := nonempty_shiInitialDistanceCutoff_of_solution S hS (K := 1) p hT
+  obtain ⟨cut⟩ := nonempty_shiInitialDistanceCutoff_of_solution S hS (K := 1) p
     hslab hreg hball hKsec hsec hu hr₁ hr₁₂ hr₂R hClap hCconn
     (fun t y => nablaRmSupWeight_nonneg S t y) hlap
   refine shiFirstDerivative_local_of_cutoff_of_positive_time_regular S hS cut hT ha

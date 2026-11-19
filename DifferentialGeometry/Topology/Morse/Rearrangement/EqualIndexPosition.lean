@@ -672,8 +672,9 @@ private theorem stageInv.f_mem_of_mem_smallBall {D : GradientLikeStrip I f a b c
     pow_le_pow_left₀ (D.chart q hq).hr₀.le h1 2
   constructor <;> linarith [h.1, h.2]
 
-private theorem stageInv.k_eq_one {D : GradientLikeStrip I f a b crit} {S : Finset M}
-    (hS : StageSetup D₀ crit₁ ε) (_hD : stageInv D₀ D crit₁ S ε) {q : M} (hq₁ : q ∈ crit₁)
+omit [T2Space M] [I.Boundaryless] in
+private theorem stageInv.k_eq_one {D : GradientLikeStrip I f a b crit}
+    (hS : StageSetup D₀ crit₁ ε) {q : M} (hq₁ : q ∈ crit₁)
     (hq : q ∈ crit) : (D.chart q hq).k = 1 := by
   rw [← (D.chart q hq).hkidx]; exact ((hS.hcrit₁ q).1 hq₁).2
 
@@ -694,7 +695,7 @@ private theorem stageInv.f_arm {D : GradientLikeStrip I f a b crit} {S : Finset 
   obtain ⟨y, hy, rfl⟩ := hx
   exact (D.chart q' hq').f_chart_of_mem_leftModelSphere (hD.R_sq hS q' hq') hy
 
-private theorem stageInv.base (_hS : StageSetup D₀ crit₁ ε) : stageInv D₀ D₀ crit₁ ∅ ε :=
+private theorem stageInv.base : stageInv D₀ D₀ crit₁ ∅ ε :=
   ⟨fun _ _ => ⟨rfl, rfl, rfl, rfl⟩, fun _ _ => le_rfl,
     fun q _ h => absurd h (Finset.notMem_empty q), fun _ _ _ => rfl,
     fun q _ h => absurd h (Finset.notMem_empty q), fun q _ h => absurd h (Finset.notMem_empty q)⟩
@@ -892,7 +893,7 @@ private theorem stageInv.step (hS : StageSetup D₀ crit₁ ε) {S' : Finset M} 
   have hε := hS.hε
   obtain ⟨hD1, hD2, -, hD4, hD5, hD6⟩ := id hD
   have hp : p ∈ crit := ((hS.hcrit₁ p).1 hp₁).1
-  have hkp : (D.chart p hp).k = 1 := hD.k_eq_one hS hp₁ hp
+  have hkp : (D.chart p hp).k = 1 := stageInv.k_eq_one hS hp₁ hp
   obtain ⟨c, hcdef⟩ : ∃ c : ℝ, c = f p + 33 * ε := ⟨_, rfl⟩
   have hpab := hS.hab p hp
   have hpa : a < f p := by linarith [hpab.1]
@@ -908,7 +909,7 @@ private theorem stageInv.step (hS : StageSetup D₀ crit₁ ε) {S' : Finset M} 
     · exact Or.inr (hS.hgap p hp q hq h)
   have hQ : ∀ q ∈ S', q ∈ crit := fun q hq => ((hS.hcrit₁ q).1 (hS' hq)).1
   have hkQ : ∀ q (hq : q ∈ crit), q ∈ S' → (D.chart q hq).k = 1 :=
-    fun q hq hqS => hD.k_eq_one hS (hS' hqS) hq
+    fun q hq hqS => stageInv.k_eq_one hS (hS' hqS) hq
   have hεR : ∀ q hq, 2 * ε ≤ (D.chart q hq).R ^ 2 := hD.R_sq hS
   have hr₀p : 4 * (D.chart p hp).r₀ ^ 2 < 32 * ε := by linarith [hD.r₀_sq_lt hS p hp]
   have hrmp : 65 * ε < D.rm p hp ^ 2 := by rw [hD4 p hp hpS]; exact hS.hrm p hp
@@ -1099,7 +1100,7 @@ private theorem exists_stageInv_all (hS : StageSetup D₀ crit₁ ε) :
       intro S _ _ hcard
       rw [Finset.card_eq_zero] at hcard
       subst hcard
-      exact ⟨D₀, stageInv.base hS⟩
+      exact ⟨D₀, stageInv.base⟩
     | succ N ih =>
       intro S hSsub hup hcard
       have hne : S.Nonempty := by rw [← Finset.card_pos, hcard]; exact Nat.succ_pos N
@@ -1185,8 +1186,9 @@ private theorem stageInv.f_mem_of_mem_halfBall {D : GradientLikeStrip I f a b cr
   rw [h2] at h
   constructor <;> linarith [h.1, h.2]
 
-private theorem stageInv.halfBall_subset_smallBall {D : GradientLikeStrip I f a b crit} {S : Finset M}
-    (_hD : stageInv D₀ D crit₁ S ε) (m : M) (hm : m ∈ crit) :
+omit [T2Space M] [I.Boundaryless] in
+private theorem stageInv.halfBall_subset_smallBall {D : GradientLikeStrip I f a b crit}
+    (m : M) (hm : m ∈ crit) :
     (D.chart m hm).χ '' {z | morseNorm n z ≤ (D.chart m hm).r₀ / 2} ⊆ D.smallBall m hm :=
   image_mono fun z (hz : morseNorm n z ≤ _) => show morseNorm n z < _ by
     linarith [(D.chart m hm).hr₀]
@@ -1239,7 +1241,7 @@ theorem exists_pair_tube (hS : StageSetup D₀ crit₁ ε) {D : GradientLikeStri
       rw [hfx] at this; linarith [hs.2]
     by_cases hm₁ : m ∈ crit₁ ∧ f m < f q'
     · exact hD6 m hm hm₁.1 q' hq' hq'₁ hm₁.2 (d.χ y) ⟨y, hy, rfl⟩ s hs.1
-        (hD.halfBall_subset_smallBall m hm hmem)
+        (stageInv.halfBall_subset_smallBall m hm hmem)
     · rcases lt_or_ge (f m) (f q') with h | h
       · have hm₁' : m ∉ crit₁ := fun h' => hm₁ ⟨h', h⟩
         rcases lt_trichotomy (f m) (f q) with h' | h' | h'

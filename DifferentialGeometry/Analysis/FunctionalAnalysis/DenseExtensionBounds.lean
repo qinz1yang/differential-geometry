@@ -83,7 +83,7 @@ theorem coercive_of_denseRange
     {X H : Type*} [SeminormedAddCommGroup X]
     [NormedAddCommGroup H] [NormedSpace ℝ H]
     (e : X → H) (he : DenseRange e) (hnorm : ∀ x, ‖e x‖ = ‖x‖)
-    (B : H →L[ℝ] H →L[ℝ] ℝ) {c : ℝ} (_hc : 0 < c)
+    (B : H →L[ℝ] H →L[ℝ] ℝ) {c : ℝ}
     (h : ∀ x, c * ‖x‖ ^ 2 ≤ B (e x) (e x)) :
     ∀ u : H, c * ‖u‖ ^ 2 ≤ B u u := by
   have hclosed : IsClosed {u : H | c * ‖u‖ ^ 2 ≤ B u u} := by

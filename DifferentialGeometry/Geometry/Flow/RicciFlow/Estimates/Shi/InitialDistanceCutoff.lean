@@ -350,7 +350,6 @@ theorem nonempty_shiInitialDistanceCutoff_of_solution
     (hS : IsSolutionOn (I := I) S)
     {T K Ksec R r₁ r₂ Clap Cconn : Real}
     (p : M)
-    (_hT : 0 < T)
     (hslab : Set.Icc 0 T ⊆ D.carrier)
     (hreg : Set.Ioc 0 T ⊆ D.regular)
     (hball : IsCompact {y : M |
@@ -901,7 +900,6 @@ theorem exists_shiInitialDistanceCutoff_of_solution
     (hS : IsSolutionOn (I := I) S)
     {T K Ksec R r₁ r₂ Clap Cconn : Real}
     (p : M)
-    (hT : 0 < T)
     (hslab : Set.Icc 0 T ⊆ D.carrier)
     (hreg : Set.Ioc 0 T ⊆ D.regular)
     (hball : IsCompact {y : M |
@@ -930,7 +928,7 @@ theorem exists_shiInitialDistanceCutoff_of_solution
     shiInitialCutoffA_nonneg _ _ _ _ _,
     shiInitialCutoffB_nonneg _ hr₁₂.le hClap,
     shiInitialCutoffD_nonneg hr₁₂.le hCconn,
-    nonempty_shiInitialDistanceCutoff_of_solution (I := I) S hS p hT hslab hreg
+    nonempty_shiInitialDistanceCutoff_of_solution (I := I) S hS p hslab hreg
       hball hKsec hsec hcurv hr₁ hr₁₂ hr₂R hClap hCconn hTheta hlap⟩
 
 theorem exists_shiInitialDistanceCutoff_of_solution_of_sectional_nonneg
@@ -939,7 +937,6 @@ theorem exists_shiInitialDistanceCutoff_of_solution_of_sectional_nonneg
     (hS : IsSolutionOn (I := I) S)
     {T K R r₁ r₂ Clap Cconn : Real}
     (p : M)
-    (hT : 0 < T)
     (hslab : Set.Icc 0 T ⊆ D.carrier)
     (hreg : Set.Ioc 0 T ⊆ D.regular)
     (hball : IsCompact {y : M |
@@ -960,7 +957,7 @@ theorem exists_shiInitialDistanceCutoff_of_solution_of_sectional_nonneg
     ∃ A B Dcoef : Real, 0 ≤ A ∧ 0 ≤ B ∧ 0 ≤ Dcoef ∧
       Nonempty
         (ShiInitialDistanceCutoff (I := I) S T p r₁ r₂ A B Dcoef Theta) :=
-  exists_shiInitialDistanceCutoff_of_solution (I := I) S hS p hT hslab hreg
+  exists_shiInitialDistanceCutoff_of_solution (I := I) S hS p hslab hreg
     hball le_rfl
     (fun y _ => DifferentialGeometry.Geometry.Riemannian.sectionalBoundedBelow_zero_of_mem_cone (I := I)
       (S.base.metric 0) hsec y)

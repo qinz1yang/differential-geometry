@@ -83,7 +83,7 @@ theorem initialConnectionDifferenceBound_sqrt_of_complete_bounded_curvature
   have hC₀ : 0 ≤ C₀ := by dsimp [C₀]; positivity
   have hconn : InitialConnectionDifferenceBound S T univ C₀
       (nablaRmTimeIntegral S) :=
-    initialConnectionDifferenceBound_of_connectionVariation S hS hT hcarrier hregular
+    initialConnectionDifferenceBound_of_connectionVariation S hS hcarrier hregular
       (fun s hs y _ => hcurv s hs y) (Real.sqrt_nonneg _)
       (connectionVariationKoszulOn_connectionVariationSpeed S T)
       (nablaRicciNormBoundOn_nablaRicci S T) hrep hint

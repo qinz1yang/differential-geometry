@@ -56,7 +56,7 @@ theorem exists_contMDiff_flowInvariant_eq_zero_one
     (hΦcurve : ∀ x, IsMIntegralCurve (fun t => Φ t x) V)
     (hΦcont : ∀ x, Continuous (fun t => Φ t x))
     {Ω A₀ A₁ Ωπ : Set M}
-    (_hΩ : IsOpen Ω) (hA₀ : IsOpen A₀) (hA₁ : IsOpen A₁) (hΩπ : IsOpen Ωπ)
+    (hA₀ : IsOpen A₀) (hA₁ : IsOpen A₁) (hΩπ : IsOpen Ωπ)
     (hcover : ∀ x, x ∈ Ω → x ∈ A₀ ∨ x ∈ A₁ ∨ x ∈ Ωπ)
     (hdisj : Disjoint A₀ A₁)
     {ν : M → ℝ} (hν : ContMDiff I 𝓘(ℝ, ℝ) ∞ ν)

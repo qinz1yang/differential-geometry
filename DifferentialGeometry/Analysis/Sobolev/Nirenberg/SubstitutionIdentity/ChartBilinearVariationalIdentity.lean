@@ -49,7 +49,7 @@ private theorem exists_chart_target_cutoff_strong
     [I.Boundaryless]
     {α : M}
     {K_0 : Set EuclN} (hK_0_compact : IsCompact K_0)
-    {R₀ : ℝ} {h : ℝ} (_hh_le : |h| ≤ R₀)
+    {h : ℝ}
     (h_thick :
       Metric.cthickening |h| K_0 ⊆ chartTargetEuclid (I := I) (M := M) α) :
     ∃ (δ : ℝ) (χ : EuclN → ℝ),
@@ -92,7 +92,7 @@ private lemma fderiv_chi_zero_on_cthickening
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 private lemma chi_eq_one_on_cthickening
-    {δ : ℝ} (_hδ : 0 < δ) {χ : EuclN → ℝ} {h : ℝ} {K_0 : Set EuclN}
+    {δ : ℝ} {χ : EuclN → ℝ} {h : ℝ} {K_0 : Set EuclN}
     (hχ_one : ∀ x ∈ Metric.cthickening δ (Metric.cthickening |h| K_0), χ x = 1)
     {x : EuclN} (hx : x ∈ Metric.cthickening |h| K_0) : χ x = 1 := by
   have hx_inner : x ∈ Metric.cthickening δ (Metric.cthickening |h| K_0) :=
@@ -606,9 +606,9 @@ theorem variational_identity_at_v_h_of_compact_support
   obtain ⟨δ, χ, hδ_pos, hχ_smooth, hχ_cs, hχ_nn, hχ_le_one,
     hχ_one_strong, hχ_support⟩ :=
     exists_chart_target_cutoff_strong (I := I) (M := M) (α := α)
-      hK_0_compact hh_le h_thick
+      hK_0_compact h_thick
   have hχ_one : ∀ x ∈ Metric.cthickening |h| K_0, χ x = 1 := fun x hx =>
-    chi_eq_one_on_cthickening hδ_pos hχ_one_strong hx
+    chi_eq_one_on_cthickening hχ_one_strong hx
   have hχ_dx_zero : ∀ x ∈ Metric.cthickening |h| K_0, ∀ i,
       (fderiv ℝ χ x) (EuclideanSpace.single i 1) = 0 := fun x hx i =>
     fderiv_chi_zero_on_cthickening hδ_pos hχ_one_strong hx i
@@ -912,7 +912,7 @@ private lemma translate_weightedInvGramOnEuclid_continuousOn_K_0
     (g : SmoothRiemannianMetric I M) (α : M)
     (i j : Fin (Module.finrank ℝ E))
     {K_0 : Set EuclN} (k : Fin (Module.finrank ℝ E))
-    {R₀ : ℝ} {h : ℝ} (_hh_le : |h| ≤ R₀)
+    {h : ℝ}
     (h_thick : Metric.cthickening |h| K_0 ⊆
       chartTargetEuclid (I := I) (M := M) α) :
     ContinuousOn (DifferentialGeometry.Analysis.Sobolev.translate
@@ -970,7 +970,7 @@ private lemma diffQuot_weightedInvGramOnEuclid_continuousOn_K_0
   rw [h_dq_eq]
   have h_translate_cont :=
     translate_weightedInvGramOnEuclid_continuousOn_K_0 (I := I) (M := M)
-      g α i j (k := k) (h := h) hh_le h_thick
+      g α i j (k := k) (h := h) h_thick
   have h_w_cont : ContinuousOn (weightedInvGramOnEuclid (I := I) g α i j)
       (chartTargetEuclid (I := I) (M := M) α) :=
     (weightedInvGramOnEuclid_contDiffOn (I := I) g α i j).continuousOn
@@ -1043,7 +1043,7 @@ private lemma translatedCoeff_cutoffSq_diffQuotPartial_diffQuotPartial_integrabl
     {K_0 : Set EuclN} (hK_0_compact : IsCompact K_0)
     {η : EuclN → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η)
     (k : Fin (Module.finrank ℝ E))
-    {R₀ : ℝ} {h : ℝ} (hh : h ≠ 0) (hh_le : |h| ≤ R₀)
+    {h : ℝ} (hh : h ≠ 0)
     (h_thick : Metric.cthickening |h| K_0 ⊆
       chartTargetEuclid (I := I) (M := M) α)
     (i j : Fin (Module.finrank ℝ E)) :
@@ -1058,7 +1058,7 @@ private lemma translatedCoeff_cutoffSq_diffQuotPartial_diffQuotPartial_integrabl
         (d := Module.finrank ℝ E) k h (D.weakPartial j) y)
       ((volume : Measure EuclN).restrict K_0) := by
   have h_τw_cont := translate_weightedInvGramOnEuclid_continuousOn_K_0
-    (I := I) (M := M) g α i j (k := k) (h := h) hh_le h_thick
+    (I := I) (M := M) g α i j (k := k) (h := h) h_thick
   have hη_sq_cont : Continuous (fun y : EuclN => (η y) ^ 2) :=
     hη.continuous.pow 2
   have hdq_wp_i_lp := diffQuot_weakPartial_memLp_K_0 (I := I) (M := M) D i
@@ -1076,7 +1076,7 @@ private lemma translatedCoeff_cutoffDeriv_diffQuotPartial_diffQuotUChart_integra
     {K_0 : Set EuclN} (hK_0_compact : IsCompact K_0)
     {η : EuclN → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η)
     (k : Fin (Module.finrank ℝ E))
-    {R₀ : ℝ} {h : ℝ} (hh : h ≠ 0) (hh_le : |h| ≤ R₀)
+    {h : ℝ} (hh : h ≠ 0)
     (h_thick : Metric.cthickening |h| K_0 ⊆
       chartTargetEuclid (I := I) (M := M) α)
     (i j : Fin (Module.finrank ℝ E)) :
@@ -1093,7 +1093,7 @@ private lemma translatedCoeff_cutoffDeriv_diffQuotPartial_diffQuotUChart_integra
       ((volume : Measure EuclN).restrict K_0) := by
   classical
   have h_τw_cont := translate_weightedInvGramOnEuclid_continuousOn_K_0
-    (I := I) (M := M) g α i j (k := k) (h := h) hh_le h_thick
+    (I := I) (M := M) g α i j (k := k) (h := h) h_thick
   have h_top_ne_zero : ((⊤ : ℕ∞) : WithTop ℕ∞) ≠ 0 := by decide
   have hη_factor_cont : Continuous (fun y : EuclN =>
       (2 : ℝ) * η y * (fderiv ℝ η y) (EuclideanSpace.single j 1)) :=
@@ -1224,7 +1224,7 @@ private lemma principal_post_ibp_integral_eq_symbolic
     (D : ChartBilinearH1ComplData (I := I) (M := M) g α)
     {K_0 : Set EuclN} (hK_0_compact : IsCompact K_0)
     (hK_0_in : K_0 ⊆ chartTargetEuclid (I := I) (M := M) α)
-    {η : EuclN → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η) (_hη_support : HasCompactSupport η)
+    {η : EuclN → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η)
     (hη_support_in_K_0 : tsupport η ⊆ K_0)
     (k : Fin (Module.finrank ℝ E))
     {R₀ : ℝ} {h : ℝ} (hh : h ≠ 0) (hh_le : |h| ≤ R₀)
@@ -1479,12 +1479,12 @@ private lemma principal_post_ibp_integral_eq_symbolic
   have hT1_ij_int : ∀ i j, Integrable (T1 i j)
       ((volume : Measure EuclN).restrict K_0) := fun i j =>
     translatedCoeff_cutoffSq_diffQuotPartial_diffQuotPartial_integrable_K_0 (I := I) (M := M) D
-      hK_0_compact hη k hh hh_le
+      hK_0_compact hη k hh
       h_thick i j
   have hT2_ij_int : ∀ i j, Integrable (T2 i j)
       ((volume : Measure EuclN).restrict K_0) := fun i j =>
     translatedCoeff_cutoffDeriv_diffQuotPartial_diffQuotUChart_integrable_K_0 (I := I) (M := M) D
-      hK_0_compact hη k hh hh_le
+      hK_0_compact hη k hh
       h_thick i j
   have hT3_ij_int : ∀ i j, Integrable (T3 i j)
       ((volume : Measure EuclN).restrict K_0) := fun i j =>
@@ -1612,7 +1612,7 @@ theorem variational_identity_after_product_rule_of_compact_support
       (variational_identity_at_v_h_of_compact_support (I := I) (M := M) D
         hK_0_compact hη hη_support hη_support_in_K_0 k hh hh_le h_thick))
     (principal_post_ibp_integral_eq_symbolic (I := I) (M := M) D
-      hK_0_compact hK_0_in hη hη_support hη_support_in_K_0 k hh hh_le h_thick)
+      hK_0_compact hK_0_in hη hη_support_in_K_0 k hh hh_le h_thick)
     rfl rfl
 
 omit [NeZero (Module.finrank ℝ E)] in

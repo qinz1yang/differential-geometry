@@ -307,7 +307,7 @@ theorem initialConnectionDifferenceBound_of_solution_regular_window
     (S : SolutionOn (I := I) (M := M)
       (RealTimeInterval.closedOpen alpha omega halphaomega))
     (hS : IsSolutionOn (I := I) S) {T K : Real} {B : Set M}
-    (halpha : alpha < 0) (hT : 0 < T) (hTomega : T < omega)
+    (halpha : alpha < 0) (hTomega : T < omega)
     (hcurv : ∀ s ∈ Set.Icc (0 : Real) T, ∀ y ∈ B,
       nablaKRm04NormSqIntrinsic (I := I) S 0 s y ≤ K) :
     InitialConnectionDifferenceBound (I := I) S T B
@@ -318,7 +318,7 @@ theorem initialConnectionDifferenceBound_of_solution_regular_window
       (RealTimeInterval.closedOpen alpha omega halphaomega).regular := by
     intro s hs
     exact ⟨lt_of_lt_of_le halpha hs.1, lt_of_le_of_lt hs.2 hTomega⟩
-  exact initialConnectionDifferenceBound_of_connectionVariation (I := I) S hS hT
+  exact initialConnectionDifferenceBound_of_connectionVariation (I := I) S hS
     (hreg.trans (RealTimeInterval.closedOpen alpha omega halphaomega).regular_subset)
     (fun s hs => hreg ⟨hs.1.le, hs.2⟩) hcurv (Real.sqrt_nonneg _)
     (connectionVariationKoszulOn_connectionVariationSpeed (I := I) S T)
@@ -333,7 +333,7 @@ theorem initialDistanceFlowLaplacianBound_of_solution_regular_window
     (S : SolutionOn (I := I) (M := M)
       (RealTimeInterval.closedOpen alpha omega halphaomega))
     (hS : IsSolutionOn (I := I) S) {T K Ksec r₁ : Real} {B : Set M} (p : M)
-    (halpha : alpha < 0) (hT : 0 < T) (hTomega : T < omega)
+    (halpha : alpha < 0) (hTomega : T < omega)
     (hcurv : ∀ s ∈ Set.Icc (0 : Real) T, ∀ y ∈ B,
       nablaKRm04NormSqIntrinsic (I := I) S 0 s y ≤ K)
     (hr₁ : 0 < r₁) :
@@ -360,12 +360,12 @@ theorem initialDistanceFlowLaplacianBound_of_solution_regular_window
     intro t ht y
     exact continuousOn_nablaKRm04NormSqIntrinsic_of_subset_regular (I := I) hS 1
       (fun s hs => hreg ⟨hs.1, hs.2.trans ht.2⟩) y
-  exact initialDistanceFlowLaplacianBoundOn_of_solution_nablaRmSupWeight (I := I) S hS hT
+  exact initialDistanceFlowLaplacianBoundOn_of_solution_nablaRmSupWeight (I := I) S hS
     (hreg.trans (RealTimeInterval.closedOpen alpha omega halphaomega).regular_subset)
     (fun s hs => hreg ⟨hs.1.le, hs.2⟩) hcurv hr₁ hCconn
     (initialConnectionDifferenceBound_nablaRmSupWeight_of_nablaRmTimeIntegral
       (initialConnectionDifferenceBound_of_solution_regular_window (I := I) S hS
-        halpha hT hTomega hcurv) hCconn hcont) p
+        halpha hTomega hcurv) hCconn hcont) p
 
 omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [I.Boundaryless]
   [IsManifold I 2 M] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
@@ -422,7 +422,7 @@ theorem shi_local_all_orders_norm_of_solution_uniform
     rw [← shiLocalClap_eq (Module.finrank Real E) T R hc,
       ← shiLocalCconn_eq (Module.finrank Real E) T]
     exact (initialDistanceFlowLaplacianBound_of_solution_regular_window (I := I) S hS p
-      halpha hT hTomega (fun s hs y hy => hu s hs y hy) hR2).mono_radius hr.1.le
+      halpha hTomega (fun s hs y hy => hu s hs y hy) hR2).mono_radius hr.1.le
   exact shi_local_all_orders_norm_explicit_of_laplacianInput (I := I) S hS p halpha hT
     hTomega hR hball (by norm_num) hsec hu (shiLocalClap_nonneg _ _ hR)
     (shiLocalCconn_nonneg _ _) hlap
@@ -537,7 +537,7 @@ theorem shi_local_all_orders_curvature_scale_of_solution_uniform
     exact (initialDistanceFlowLaplacianBound_of_solution_regular_window (I := I)
       (curvatureScaleSolution (I := I) S hK h0)
       (isSolutionOn_curvatureScaleSolution (I := I) S hS hK h0) p
-      (mul_neg_of_pos_of_neg hK halpha) (mul_pos hK hT)
+      (mul_neg_of_pos_of_neg hK halpha)
       (mul_lt_mul_of_pos_left hTomega hK) hu' hR2).mono_radius hr.1.le
   exact shi_local_all_orders_curvature_scale_explicit_of_laplacianInput (I := I) S hS p
     halpha hK hT hTomega hR h0 hball (by linarith : (-K : Real) ≤ 0) hsec hu

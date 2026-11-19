@@ -84,7 +84,6 @@ theorem initialConnectionDifferenceBound_of_connectionVariation
     (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSolutionOn (I := I) S)
     {T K cn : Real} {B : Set M}
-    (_hT : 0 < T)
     (hslab : Set.Icc 0 T ⊆ D.carrier)
     (hreg : Set.Ioc 0 T ⊆ D.regular)
     (hcurv : ∀ s ∈ Set.Icc 0 T, ∀ y ∈ B,
