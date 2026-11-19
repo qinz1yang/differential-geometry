@@ -1,19 +1,69 @@
 module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.Regularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientTerminalBounds
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientDistanceRegularity
 public import DifferentialGeometry.Geometry.Metric.Family.DistanceContinuity
 
 @[expose] public section
 
 noncomputable section
 
-open Bundle Filter Manifold Set
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+section
+
+
+
+open _root_.Manifold Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open scoped ENNReal Manifold ContDiff Topology Bundle
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open scoped _root_.Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  (F : PointedFlowData (I := I) ancientTimeInterval)
+
+local instance movingDistanceTopology : TopologicalSpace F.M := F.topology
+local instance movingDistanceCharted : ChartedSpace H F.M := F.charted
+local instance movingDistanceSmooth : IsManifold I ∞ F.M := F.smooth
+local instance movingDistanceT2 : T2Space F.M := F.t2
+local instance movingDistanceSigma : SigmaCompactSpace F.M := F.sigmaCompact
+
+theorem IsAncientKappaSolution.absolutelyContinuousOnInterval_moving_distance
+    {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
+    {a b : ℝ} (ha : 0 < a) (hab : a ≤ b)
+    (x y : ℝ → F.M)
+    (hx : ContMDiffOn 𝓘(ℝ, ℝ) I 1 x (Icc a b))
+    (hy : ContMDiffOn 𝓘(ℝ, ℝ) I 1 y (Icc a b)) :
+    AbsolutelyContinuousOnInterval
+      (fun t => (riemannianEDistOf (F.S.base.metric (-t)) (x t) (y t)).toReal) a b := by
+  let _ : ConnectedSpace F.M := hF.connected
+  obtain ⟨K, hK⟩ := ancientKappa_rmNormSqBounded_finrank F hF
+  have hreg : Icc ((0 : ℝ) - b) (0 - a) ⊆ ancientTimeInterval.regular := by
+    intro t ht
+    simpa only [ancientTimeInterval_regular, mem_Iio] using ht.2.trans_lt (by linarith : 0 - a < 0)
+  have hRm (t : ℝ) (ht : t ∈ Icc ((0 : ℝ) - b) (0 - a)) (z : F.M) :
+      Tensor0SBundle.normSq0S (F.S.base.metric t) z 4 (F.S.base.rm04 t z) ≤ K :=
+    hK t (ancientTimeInterval.regular_subset (hreg ht)) z
+  simpa only [zero_sub] using
+    absolutelyContinuousOnInterval_riemannianEDistOf_toReal_of_normSq0S_metricRm04_le
+      F.S F.isSolution hab hreg hRm x y hx hy
+
+end
+
+section
+
+
+
+open _root_.Bundle Filter _root_.Manifold Set
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.CheegerGromovCompactness
+open scoped ENNReal _root_.Manifold ContDiff _root_.Topology _root_.Bundle
+
 
 open CanonicalNeighborhood
 
@@ -27,7 +77,7 @@ local instance terminalDistanceCharted : ChartedSpace H F.M := F.charted
 local instance terminalDistanceSmooth : IsManifold I ∞ F.M := F.smooth
 local instance terminalDistanceT2 : T2Space F.M := F.t2
 
-theorem continuousWithinAt_moving_distance_zero
+private theorem continuousWithinAt_moving_distance_zero
     (x y : ℝ → F.M) (hx : ContinuousAt x 0) (hy : ContinuousAt y 0)
     (hxy : x 0 = y 0) :
     ContinuousWithinAt
@@ -99,5 +149,7 @@ theorem continuousOn_moving_distance_from_common_initial_point
   filter_upwards [self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds (Ici_mem_nhds (half_lt_self htpos))]
     with s hs hsleft
   exact ⟨hsleft, hs.2⟩
+
+end
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
