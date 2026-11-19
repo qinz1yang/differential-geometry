@@ -14055,7 +14055,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaClosedS
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaCurvatureFrame
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaDataAlignment
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaDepthSchedule
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaDepthSubsequence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaDiagonalExtraction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaEventSlabAnchorBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaEventSlabAnchorTransport
