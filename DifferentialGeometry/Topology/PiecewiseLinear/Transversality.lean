@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.LocalLinePolyhedron
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeOuterTrace
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCurveTriangulation
+public import DifferentialGeometry.Topology.PiecewiseLinear.Transversality.Defs
 
 @[expose] public section
 
@@ -12,9 +13,25 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 def CrossesSurface {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (F M : Set E) (P : E) : Prop :=
-  ∃ (n : ℕ) (G : Fin n → Set E), (∀ i, IsPLSphere 1 (G i)) ∧
-    Pairwise (fun i j => Disjoint (G i) (G j)) ∧ F ∩ M = ⋃ i, G i ∧
-    (⋃ i, G i) ⊆ M \ {P} ∧ ∀ x ∈ F ∩ M, HasPLCrossingAt F M x
+  ∃ (n : ℕ) (G : Fin n → Set E),
+    (⟨n, G⟩ : CrossesSurfaceData F M P).isPLSpheres ∧
+      (⟨n, G⟩ : CrossesSurfaceData F M P).pairwiseDisjoint ∧
+      (⟨n, G⟩ : CrossesSurfaceData F M P).unionEq ∧
+      (⟨n, G⟩ : CrossesSurfaceData F M P).subsetSdiff ∧
+      CrossesAtEveryPoint F M
+
+theorem crossesSurface_iff_exists_data
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (F M : Set E) (P : E) :
+    CrossesSurface F M P ↔
+      ∃ d : CrossesSurfaceData F M P,
+        d.isPLSpheres ∧ d.pairwiseDisjoint ∧ d.unionEq ∧ d.subsetSdiff ∧
+          CrossesAtEveryPoint F M := by
+  constructor
+  · rintro ⟨n, G, hspheres, hdisjoint, hunion, hsubset, hcrossing⟩
+    exact ⟨⟨n, G⟩, hspheres, hdisjoint, hunion, hsubset, hcrossing⟩
+  · rintro ⟨d, hspheres, hdisjoint, hunion, hsubset, hcrossing⟩
+    exact ⟨d.n, d.G, hspheres, hdisjoint, hunion, hsubset, hcrossing⟩
 
 private theorem HasPLCrossingAt.exists_lineChart_of_surface
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
