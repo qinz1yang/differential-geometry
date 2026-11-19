@@ -67,7 +67,7 @@ theorem childSimplicityFrontier_iff_childCollaredStarCoverExists_and_puncturedCo
 
 theorem not_nonempty_childCarrierCollaredStarCover_of_not_simplyConnectedSpace
     (c : ConnectedComponents Q.Carrier) (hcore : SimplyConnectedSpace (E.ChildCore c))
-    (hcar : ¬ SimplyConnectedSpace (E.ChildCarrier c)) :
+    (hcar : ¬ SimplyConnectedSpace (SmoothCutCapTransition.ChildCarrier c)) :
     ¬ Nonempty (E.ChildCarrierCollaredStarCover c) :=
   fun hd => hcar (E.simplyConnectedSpace_childCarrier_of_collaredStarCover c hcore hd.some)
 

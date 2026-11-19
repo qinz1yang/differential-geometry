@@ -40,7 +40,7 @@ private theorem isOpen_range_childCap_sdiff_range_childCoreInclusion (c : Connec
     (isCompact_range Topology.Manifold.sphereToThreeBall.continuous).isClosed.isOpen_compl (Set.Subset.refl _)
 
 def childCapInterior (c : ConnectedComponents Q.Carrier) (b : E.ChildCapBoundary c) :
-    Set (E.ChildCarrier c) :=
+    Set (SmoothCutCapTransition.ChildCarrier c) :=
   Set.range (E.childCap c b) \ Set.range (E.childCoreInclusion c)
 
 theorem isOpen_childCapInterior (c : ConnectedComponents Q.Carrier) (b : E.ChildCapBoundary c) :
@@ -132,7 +132,7 @@ theorem simplyConnectedSpace_childCapInterior (c : ConnectedComponents Q.Carrier
 
 @[simp] theorem childCapInteriorHomeomorph_apply_val (c : ConnectedComponents Q.Carrier)
     (b : E.ChildCapBoundary c) (x : Metric.ball (0 : ThreeSpace) 1) :
-    ((E.childCapInteriorHomeomorph c b x : E.childCapInterior c b) : E.ChildCarrier c) =
+    ((E.childCapInteriorHomeomorph c b x : E.childCapInterior c b) : SmoothCutCapTransition.ChildCarrier c) =
       E.childCap c b ⟨x.1, Metric.ball_subset_closedBall x.2⟩ := rfl
 
 def annulusToThreeBall (r : ℝ) :
@@ -172,7 +172,7 @@ def childCoreNeighborhoodCapInteriorHomeomorph (c : ConnectedComponents Q.Carrie
     (c : ConnectedComponents Q.Carrier) (b : E.ChildCapBoundary c) (r : ℝ)
     (x : {x : ThreeSpace // r < ‖x‖ ∧ ‖x‖ < 1}) :
     ((E.childCoreNeighborhoodCapInteriorHomeomorph c b r x :
-      ↥(E.childCoreNeighborhood c r ∩ E.childCapInterior c b)) : E.ChildCarrier c) =
+      ↥(E.childCoreNeighborhood c r ∩ E.childCapInterior c b)) : SmoothCutCapTransition.ChildCarrier c) =
       E.childCap c b ⟨x.1, mem_closedBall_zero_iff.mpr x.2.2.le⟩ := rfl
 
 theorem simplyConnectedSpace_childCoreNeighborhood_inter_childCapInterior

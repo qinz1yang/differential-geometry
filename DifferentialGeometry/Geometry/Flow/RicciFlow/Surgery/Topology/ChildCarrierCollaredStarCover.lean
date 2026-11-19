@@ -61,7 +61,7 @@ private theorem eq_empty_or_eq_empty_of_isPreconnected_of_isClosed_disjoint
 
 theorem not_simplyConnectedSpace_of_capRange_subset_of_two_caps
     (c : ConnectedComponents Q.Carrier) {b₁ b₂ : E.ChildCapBoundary c} (hne : b₁ ≠ b₂)
-    {W : Set (E.ChildCarrier c)}
+    {W : Set (SmoothCutCapTransition.ChildCarrier c)}
     (h₁ : Set.range (E.childCap c b₁) ⊆ W) (h₂ : Set.range (E.childCap c b₂) ⊆ W)
     (hW : W ⊆ ⋃ b : E.ChildCapBoundary c, Set.range (E.childCap c b)) :
     ¬ SimplyConnectedSpace ↥W := by
@@ -69,22 +69,22 @@ theorem not_simplyConnectedSpace_of_capRange_subset_of_two_caps
   intro hsc
   have hpre : IsPreconnected (univ : Set ↥W) :=
     (pathConnectedSpace_iff_univ.mp (inferInstance : PathConnectedSpace ↥W)).isConnected.isPreconnected
-  set t : Set ↥W := {x | (x : E.ChildCarrier c) ∈ Set.range (E.childCap c b₁)} with ht_def
+  set t : Set ↥W := {x | (x : SmoothCutCapTransition.ChildCarrier c) ∈ Set.range (E.childCap c b₁)} with ht_def
   set t' : Set ↥W := ⋃ b : E.ChildCapBoundary c,
-    {x | b ≠ b₁ ∧ (x : E.ChildCarrier c) ∈ Set.range (E.childCap c b)} with ht'_def
+    {x | b ≠ b₁ ∧ (x : SmoothCutCapTransition.ChildCarrier c) ∈ Set.range (E.childCap c b)} with ht'_def
   have ht : IsClosed t := (E.isClosed_range_childCap c b₁).preimage continuous_subtype_val
   have ht' : IsClosed t' := by
     rw [ht'_def]
     refine isClosed_iUnion_of_finite fun b => ?_
     by_cases hb : b = b₁
-    · have hset : {x : ↥W | b ≠ b₁ ∧ (x : E.ChildCarrier c) ∈ Set.range (E.childCap c b)} =
+    · have hset : {x : ↥W | b ≠ b₁ ∧ (x : SmoothCutCapTransition.ChildCarrier c) ∈ Set.range (E.childCap c b)} =
           ∅ := by
         ext x
         simp [hb]
       rw [hset]
       exact isClosed_empty
-    · have hset : {x : ↥W | b ≠ b₁ ∧ (x : E.ChildCarrier c) ∈ Set.range (E.childCap c b)} =
-          {x : ↥W | (x : E.ChildCarrier c) ∈ Set.range (E.childCap c b)} := by
+    · have hset : {x : ↥W | b ≠ b₁ ∧ (x : SmoothCutCapTransition.ChildCarrier c) ∈ Set.range (E.childCap c b)} =
+          {x : ↥W | (x : SmoothCutCapTransition.ChildCarrier c) ∈ Set.range (E.childCap c b)} := by
         ext x
         simp [hb]
       rw [hset]
@@ -103,7 +103,7 @@ theorem not_simplyConnectedSpace_of_capRange_subset_of_two_caps
     refine Set.disjoint_left.mpr fun x hxt hxt' => ?_
     rw [ht'_def] at hxt'
     obtain ⟨b, hbne, hb⟩ := Set.mem_iUnion.mp hxt'
-    have hx₁ : (x : E.ChildCarrier c) ∈ Set.range (E.childCap c b₁) := by
+    have hx₁ : (x : SmoothCutCapTransition.ChildCarrier c) ∈ Set.range (E.childCap c b₁) := by
       rw [ht_def] at hxt
       exact hxt
     exact Set.disjoint_left.mp
@@ -133,8 +133,8 @@ theorem not_simplyConnectedSpace_iUnion_range_childCap_of_two_caps
     (Set.subset_iUnion (fun b => Set.range (E.childCap c b)) b₂) (Subset.refl _)
 
 structure ChildCarrierCollaredStarCover (c : ConnectedComponents Q.Carrier) : Type u where
-  U : Set (E.ChildCarrier c)
-  V : E.ChildCapBoundary c → Set (E.ChildCarrier c)
+  U : Set (SmoothCutCapTransition.ChildCarrier c)
+  V : E.ChildCapBoundary c → Set (SmoothCutCapTransition.ChildCarrier c)
   isOpen_U : IsOpen U
   isOpen_V : ∀ b, IsOpen (V b)
   cover : U ∪ (⋃ b, V b) = univ
@@ -179,7 +179,7 @@ end ChildCarrierCollaredStarCover
 
 theorem simplyConnectedSpace_childCarrier_of_collaredStarCover (c : ConnectedComponents Q.Carrier)
     (hcore : SimplyConnectedSpace (E.ChildCore c)) (d : E.ChildCarrierCollaredStarCover c) :
-    SimplyConnectedSpace (E.ChildCarrier c) :=
+    SimplyConnectedSpace (SmoothCutCapTransition.ChildCarrier c) :=
   @child_simplyConnected_of_starCover P Q D N E c d.U d.V d.isOpen_U d.isOpen_V d.cover
     d.disjoint_V (d.simplyConnectedSpace_U hcore) (fun b => d.simplyConnectedSpace_V b)
     (fun b => d.simplyConnectedSpace_inter b)
@@ -239,12 +239,12 @@ theorem child_simplyConnected_of_collaredStarCoverExists_and_componentwisePunctu
     ((E.componentwisePuncturedCoreOfParent_iff_childCoreSimplyConnectedOfParent).mp hpc) c
 
 theorem childCoreSimplyConnectedOfParent_of_childCarrierSimplyConnected
-    (hhe : ∀ c : ConnectedComponents Q.Carrier, Nonempty (E.ChildCore c ≃ₕ E.ChildCarrier c))
+    (hhe : ∀ c : ConnectedComponents Q.Carrier, Nonempty (E.ChildCore c ≃ₕ SmoothCutCapTransition.ChildCarrier c))
     (hcar : ∀ c : ConnectedComponents Q.Carrier,
       SimplyConnectedSpace (P.component (E.childParent c)).Carrier →
-        SimplyConnectedSpace (E.ChildCarrier c)) :
+        SimplyConnectedSpace (SmoothCutCapTransition.ChildCarrier c)) :
     E.childCoreSimplyConnectedOfParent :=
-  fun c h => @ContinuousMap.HomotopyEquiv.simplyConnectedSpace _ (E.ChildCarrier c) _ _
+  fun c h => @ContinuousMap.HomotopyEquiv.simplyConnectedSpace _ (SmoothCutCapTransition.ChildCarrier c) _ _
     (hcar c h) (hhe c).some
 
 theorem nonempty_childCarrierCollaredStarCover_of_isEmpty_childCapBoundary
@@ -253,8 +253,8 @@ theorem nonempty_childCarrierCollaredStarCover_of_isEmpty_childCapBoundary
   classical
   let Φ := E.childCoreHomeomorphOfIsEmptyChildCapBoundary c
   have hΦ : ∀ x : E.ChildCore c, Φ x = E.childCoreInclusion c x := fun _ => rfl
-  let ρ : C(↥(univ : Set (E.ChildCarrier c)), E.ChildCore c) :=
-    ⟨fun y => Φ.symm (y : E.ChildCarrier c), Φ.symm.continuous.comp continuous_subtype_val⟩
+  let ρ : C(↥(univ : Set (SmoothCutCapTransition.ChildCarrier c)), E.ChildCore c) :=
+    ⟨fun y => Φ.symm (y : SmoothCutCapTransition.ChildCarrier c), Φ.symm.continuous.comp continuous_subtype_val⟩
   have hρ : ∀ x : E.ChildCore c, ρ ⟨E.childCoreInclusion c x, mem_univ _⟩ = x := by
     intro x
     change Φ.symm (E.childCoreInclusion c x) = x
@@ -265,13 +265,13 @@ theorem nonempty_childCarrierCollaredStarCover_of_isEmpty_childCapBoundary
     intro x
     exact hρ x
   have hir : (E.childCoreInclusionRestrict c fun _ _ => mem_univ _).comp ρ =
-      ContinuousMap.id ↥(univ : Set (E.ChildCarrier c)) := by
+      ContinuousMap.id ↥(univ : Set (SmoothCutCapTransition.ChildCarrier c)) := by
     apply ContinuousMap.ext
     intro y
     apply Subtype.ext
-    change E.childCoreInclusion c (ρ y) = (y : E.ChildCarrier c)
+    change E.childCoreInclusion c (ρ y) = (y : SmoothCutCapTransition.ChildCarrier c)
     rw [← hΦ (ρ y)]
-    change Φ (Φ.symm (y : E.ChildCarrier c)) = (y : E.ChildCarrier c)
+    change Φ (Φ.symm (y : SmoothCutCapTransition.ChildCarrier c)) = (y : SmoothCutCapTransition.ChildCarrier c)
     exact Φ.apply_symm_apply _
   exact ⟨{ U := univ
            V := fun b => (IsEmpty.false b).elim

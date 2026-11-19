@@ -74,8 +74,8 @@ def childCoreCapCoverExists : Prop :=
 
 theorem simplyConnectedSpace_childCarrier_of_cover_univ_V (c : ConnectedComponents Q.Carrier)
     (d : E.ChildCarrierCoreCapCover c) (hV : d.V = univ) :
-    SimplyConnectedSpace (E.ChildCarrier c) :=
-  (Homeomorph.Set.univ (E.ChildCarrier c)).toHomotopyEquiv.simplyConnectedSpace_iff.mp
+    SimplyConnectedSpace (SmoothCutCapTransition.ChildCarrier c) :=
+  (Homeomorph.Set.univ (SmoothCutCapTransition.ChildCarrier c)).toHomotopyEquiv.simplyConnectedSpace_iff.mp
     (hV ▸ d.simplyConnected_V)
 
 theorem range_childCoreInclusion_eq_univ_of_isEmpty_childCapBoundary
@@ -87,38 +87,38 @@ theorem range_childCoreInclusion_eq_univ_of_isEmpty_childCapBoundary
 
 noncomputable def childCoreHomeomorphOfIsEmptyChildCapBoundary
     (c : ConnectedComponents Q.Carrier) [IsEmpty (E.ChildCapBoundary c)] :
-    E.ChildCore c ≃ₜ E.ChildCarrier c :=
+    E.ChildCore c ≃ₜ SmoothCutCapTransition.ChildCarrier c :=
   ((E.childCoreInclusion_isEmbedding c).toHomeomorph.trans
       (Homeomorph.setCongr (E.range_childCoreInclusion_eq_univ_of_isEmpty_childCapBoundary c))).trans
-    (Homeomorph.Set.univ (E.ChildCarrier c))
+    (Homeomorph.Set.univ (SmoothCutCapTransition.ChildCarrier c))
 
 theorem nonempty_childCarrierCoreCapCover_of_isEmpty_childCapBoundary
     (c : ConnectedComponents Q.Carrier) [IsEmpty (E.ChildCapBoundary c)]
-    (hsc : SimplyConnectedSpace (E.ChildCarrier c)) :
+    (hsc : SimplyConnectedSpace (SmoothCutCapTransition.ChildCarrier c)) :
     Nonempty (E.ChildCarrierCoreCapCover c) := by
   let Φ := E.childCoreHomeomorphOfIsEmptyChildCapBoundary c
   have hΦ : ∀ x : E.ChildCore c, Φ x = E.childCoreInclusion c x := fun _ => rfl
   obtain ⟨y₀, hy₀⟩ := ConnectedComponents.surjective_coe (E.childCoreComponent c)
-  let ρ : C(↥(univ : Set (E.ChildCarrier c)), E.ChildCore c) :=
-    ⟨fun y => Φ.symm (y : E.ChildCarrier c), Φ.symm.continuous.comp continuous_subtype_val⟩
+  let ρ : C(↥(univ : Set (SmoothCutCapTransition.ChildCarrier c)), E.ChildCore c) :=
+    ⟨fun y => Φ.symm (y : SmoothCutCapTransition.ChildCarrier c), Φ.symm.continuous.comp continuous_subtype_val⟩
   have hρ : ∀ x : E.ChildCore c, ρ ⟨E.childCoreInclusion c x, mem_univ _⟩ = x := by
     intro x
     change Φ.symm (E.childCoreInclusion c x) = x
     rw [← hΦ x, Φ.symm_apply_apply]
-  have hVsc : SimplyConnectedSpace ↥(univ : Set (E.ChildCarrier c)) :=
-    (Homeomorph.Set.univ (E.ChildCarrier c)).toHomotopyEquiv.simplyConnectedSpace_iff.mpr hsc
-  have hpc : PathConnectedSpace ↥(univ ∩ univ : Set (E.ChildCarrier c)) := by
+  have hVsc : SimplyConnectedSpace ↥(univ : Set (SmoothCutCapTransition.ChildCarrier c)) :=
+    (Homeomorph.Set.univ (SmoothCutCapTransition.ChildCarrier c)).toHomotopyEquiv.simplyConnectedSpace_iff.mpr hsc
+  have hpc : PathConnectedSpace ↥(univ ∩ univ : Set (SmoothCutCapTransition.ChildCarrier c)) := by
     rw [Set.inter_self]
-    exact (Homeomorph.Set.univ (E.ChildCarrier c)).symm.surjective.pathConnectedSpace
-      (Homeomorph.Set.univ (E.ChildCarrier c)).symm.continuous
+    exact (Homeomorph.Set.univ (SmoothCutCapTransition.ChildCarrier c)).symm.surjective.pathConnectedSpace
+      (Homeomorph.Set.univ (SmoothCutCapTransition.ChildCarrier c)).symm.continuous
   have hcomp : (childCoreInclusionRestrict E c fun _ _ => mem_univ _).comp ρ =
-      ContinuousMap.id ↥(univ : Set (E.ChildCarrier c)) := by
+      ContinuousMap.id ↥(univ : Set (SmoothCutCapTransition.ChildCarrier c)) := by
     apply ContinuousMap.ext
     intro y
     apply Subtype.ext
-    change E.childCoreInclusion c (ρ y) = (y : E.ChildCarrier c)
+    change E.childCoreInclusion c (ρ y) = (y : SmoothCutCapTransition.ChildCarrier c)
     rw [← hΦ (ρ y)]
-    change Φ (Φ.symm (y : E.ChildCarrier c)) = (y : E.ChildCarrier c)
+    change Φ (Φ.symm (y : SmoothCutCapTransition.ChildCarrier c)) = (y : SmoothCutCapTransition.ChildCarrier c)
     exact Φ.apply_symm_apply _
   exact ⟨univ, univ, Φ ⟨y₀, hy₀⟩, isOpen_univ, isOpen_univ, Set.union_self univ, mem_univ _,
     mem_univ _, fun _ _ => mem_univ _, fun _ _ => mem_univ _, hVsc, hpc, ρ, (by

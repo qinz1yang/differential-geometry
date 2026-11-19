@@ -21,8 +21,8 @@ namespace SmoothCutCapTransition
 variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
 structure ChildCarrierCoreCapCoverData (c : ConnectedComponents Q.Carrier) : Type u where
-  U : Set (E.ChildCarrier c)
-  V : Set (E.ChildCarrier c)
+  U : Set (SmoothCutCapTransition.ChildCarrier c)
+  V : Set (SmoothCutCapTransition.ChildCarrier c)
   isOpen_U : IsOpen U
   isOpen_V : IsOpen V
   cover : U ∪ V = univ
@@ -79,13 +79,13 @@ theorem nonempty_childCarrierCoreCapCoverData_iff_nonempty
 
 theorem simplyConnectedSpace_childCarrier_of_data_V_eq_univ
     {c : ConnectedComponents Q.Carrier} (d : ChildCarrierCoreCapCoverData E c)
-    (hV : d.V = univ) : SimplyConnectedSpace (E.ChildCarrier c) :=
+    (hV : d.V = univ) : SimplyConnectedSpace (SmoothCutCapTransition.ChildCarrier c) :=
   E.simplyConnectedSpace_childCarrier_of_cover_univ_V c
     (ChildCarrierCoreCapCoverData.toCover E d) hV
 
 theorem nonempty_childCarrierCoreCapCoverData_of_isEmpty_childCapBoundary
     (c : ConnectedComponents Q.Carrier) [IsEmpty (E.ChildCapBoundary c)]
-    (hsc : SimplyConnectedSpace (E.ChildCarrier c)) :
+    (hsc : SimplyConnectedSpace (SmoothCutCapTransition.ChildCarrier c)) :
     Nonempty (ChildCarrierCoreCapCoverData E c) :=
   (nonempty_childCarrierCoreCapCoverData_iff_nonempty E c).mpr
     (E.nonempty_childCarrierCoreCapCover_of_isEmpty_childCapBoundary c hsc)

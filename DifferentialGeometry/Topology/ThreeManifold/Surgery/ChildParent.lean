@@ -77,11 +77,10 @@ abbrev ChildCore (c : ConnectedComponents Q.Carrier) :=
 
 abbrev ParentCarrier (c : ConnectedComponents Q.Carrier) := ComponentCarrier (E.childParent c)
 
-abbrev ChildCarrier (_E : SmoothCutCapTransition P Q D N)
-    (c : ConnectedComponents Q.Carrier) := ComponentCarrier c
+abbrev ChildCarrier (c : ConnectedComponents Q.Carrier) := ComponentCarrier c
 
 theorem childCore_mapsTo_child (c : ConnectedComponents Q.Carrier) (x : E.ChildCore c) :
-    ∃! y : E.ChildCarrier c,
+    ∃! y : SmoothCutCapTransition.ChildCarrier c,
       E.trace.presentation (E.trace.capping.coreInclusion x.1) = Sum.inl y.1 := by
   classical
   let := E.core_compact
@@ -115,7 +114,7 @@ theorem childCore_mapsTo_child (c : ConnectedComponents Q.Carrier) (x : E.ChildC
     have hmem := ConnectedComponents.coe_eq_coe'.mp htagEq
     simp at hmem
 
-def childCoreInclusionFun (c : ConnectedComponents Q.Carrier) : E.ChildCore c → E.ChildCarrier c :=
+def childCoreInclusionFun (c : ConnectedComponents Q.Carrier) : E.ChildCore c → SmoothCutCapTransition.ChildCarrier c :=
   fun x => Classical.choose (E.childCore_mapsTo_child c x)
 
 theorem childCoreInclusionFun_eq (c : ConnectedComponents Q.Carrier) (x : E.ChildCore c) :
@@ -138,7 +137,7 @@ theorem childCoreInclusion_continuous (c : ConnectedComponents Q.Carrier) :
   rw [E.childCoreInclusionFun_eq c x]
   rfl
 
-def childCoreInclusion (c : ConnectedComponents Q.Carrier) : C(E.ChildCore c, E.ChildCarrier c) :=
+def childCoreInclusion (c : ConnectedComponents Q.Carrier) : C(E.ChildCore c, SmoothCutCapTransition.ChildCarrier c) :=
   ⟨E.childCoreInclusionFun c, E.childCoreInclusion_continuous c⟩
 
 theorem childCore_mem_parent (c : ConnectedComponents Q.Carrier) (x : E.ChildCore c) :
@@ -157,7 +156,7 @@ abbrev ChildCapBoundary (c : ConnectedComponents Q.Carrier) :=
 
 theorem childCap_mapsTo_child (c : ConnectedComponents Q.Carrier)
     (b : E.ChildCapBoundary c) (x : Topology.Manifold.ThreeBall) :
-    ∃! q : E.ChildCarrier c,
+    ∃! q : SmoothCutCapTransition.ChildCarrier c,
       E.trace.presentation (E.trace.capping.cap b.1 x) = Sum.inl q.1 := by
   classical
   let : ConnectedSpace Topology.Manifold.ThreeBall := isConnected_iff_connectedSpace.mp
@@ -199,7 +198,7 @@ theorem childCap_mapsTo_child (c : ConnectedComponents Q.Carrier)
     simp at hmem
 
 def childCapFun (c : ConnectedComponents Q.Carrier) (b : E.ChildCapBoundary c) :
-    Topology.Manifold.ThreeBall → E.ChildCarrier c := fun x => Classical.choose (E.childCap_mapsTo_child c b x)
+    Topology.Manifold.ThreeBall → SmoothCutCapTransition.ChildCarrier c := fun x => Classical.choose (E.childCap_mapsTo_child c b x)
 
 theorem childCapFun_eq (c : ConnectedComponents Q.Carrier) (b : E.ChildCapBoundary c)
     (x : Topology.Manifold.ThreeBall) : E.trace.presentation (E.trace.capping.cap b.1 x) =
@@ -221,11 +220,11 @@ theorem childCapFun_continuous (c : ConnectedComponents Q.Carrier) (b : E.ChildC
   rfl
 
 def childCap (c : ConnectedComponents Q.Carrier) (b : E.ChildCapBoundary c) :
-    C(Topology.Manifold.ThreeBall, E.ChildCarrier c) := ⟨E.childCapFun c b, E.childCapFun_continuous c b⟩
+    C(Topology.Manifold.ThreeBall, SmoothCutCapTransition.ChildCarrier c) := ⟨E.childCapFun c b, E.childCapFun_continuous c b⟩
 
 theorem childCap_isEmbedding (c : ConnectedComponents Q.Carrier) (b : E.ChildCapBoundary c) :
     Topology.IsEmbedding (E.childCap c b) := by
-  have hg : Topology.IsEmbedding (fun q : E.ChildCarrier c =>
+  have hg : Topology.IsEmbedding (fun q : SmoothCutCapTransition.ChildCarrier c =>
       (Sum.inl q.1 : Q.Carrier ⊕ D.Carrier)) :=
     Topology.IsEmbedding.inl.comp Topology.IsEmbedding.subtypeVal
   apply hg.of_comp_iff.mp
@@ -252,7 +251,7 @@ theorem childCap_boundary_eq (c : ConnectedComponents Q.Carrier) (b : E.ChildCap
 def childCarrierOpenCover (E : SmoothCutCapTransition P Q D N) : Prop :=
   ∀ c : ConnectedComponents Q.Carrier,
     SimplyConnectedSpace (P.component (E.childParent c)).Carrier →
-    ∃ (U V : Set (E.ChildCarrier c)) (x₀ : E.ChildCarrier c),
+    ∃ (U V : Set (SmoothCutCapTransition.ChildCarrier c)) (x₀ : SmoothCutCapTransition.ChildCarrier c),
       IsOpen U ∧ IsOpen V ∧ U ∪ V = univ ∧ x₀ ∈ U ∧ x₀ ∈ V ∧
       Set.range (E.childCoreInclusion c) ⊆ U ∧
       (⋃ b : E.ChildCapBoundary c, Set.range (E.childCap c b)) ⊆ V ∧
@@ -265,7 +264,7 @@ theorem child_simplyConnected_of_childCarrierOpenCover (E : SmoothCutCapTransiti
     SimplyConnectedSpace (Q.component c).Carrier := by
   obtain ⟨U, V, x₀, hU, hV, hcov, hxU, hxV, _, _, hSU, hSV, hpc⟩ := h c inferInstance
   exact @DifferentialGeometry.Topology.VanKampen.simplyConnectedSpace_of_open_cover
-    (E.ChildCarrier c) _ U V hU hV hcov x₀ ⟨hxU, hxV⟩ hSU hSV hpc
+    (SmoothCutCapTransition.ChildCarrier c) _ U V hU hV hcov x₀ ⟨hxU, hxV⟩ hSU hSV hpc
 
 theorem childCore_compactSpace (c : ConnectedComponents Q.Carrier) : CompactSpace (E.ChildCore c) := by
   let := E.core_compact

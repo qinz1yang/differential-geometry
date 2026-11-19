@@ -164,7 +164,7 @@ private theorem output_eq_old_union_negativeCollapseImage :
   apply Subset.antisymm
   · intro q _
     let c := ConnectedComponents.mk q
-    let q' : E.transition.ChildCarrier c := ⟨q, rfl⟩
+    let q' : SmoothCutCapTransition.ChildCarrier c := ⟨q, rfl⟩
     have hq : q' ∈ range (E.transition.childCoreInclusion c) ∪
         ⋃ b, range (E.transition.childCap c b) := by
       rw [E.transition.range_childCoreInclusion_union_range_childCap c]

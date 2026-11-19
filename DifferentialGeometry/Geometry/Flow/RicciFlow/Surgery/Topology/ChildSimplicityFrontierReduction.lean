@@ -34,7 +34,7 @@ theorem pathConnectedSpace_childCore (c : ConnectedComponents Q.Carrier) :
 open DifferentialGeometry.Topology.VanKampen in
 theorem childCore_simplyConnected_of_childCarrierSimplyConnected
     (c : ConnectedComponents Q.Carrier) (d : E.ChildCarrierCollaredStarCover c)
-    (h : SimplyConnectedSpace (E.ChildCarrier c)) :
+    (h : SimplyConnectedSpace (SmoothCutCapTransition.ChildCarrier c)) :
     SimplyConnectedSpace (E.ChildCore c) := by
   let _ : PathConnectedSpace (E.ChildCore c) := E.pathConnectedSpace_childCore c
   let _ : PathConnectedSpace Topology.Manifold.ThreeBall := isPathConnected_iff_pathConnectedSpace.mp
@@ -46,7 +46,7 @@ theorem childCore_simplyConnected_of_childCarrierSimplyConnected
     Topology.pathConnectedSpace_of_homotopyEquiv (Classical.choice (d.ball_homotopy_V b)).symm
   have hcov : SimplyConnectedSpace ↥(d.U ∪ ⋃ b, d.V b) :=
     d.cover.symm ▸
-      (Homeomorph.Set.univ (E.ChildCarrier c)).toHomotopyEquiv.simplyConnectedSpace_iff.mpr h
+      (Homeomorph.Set.univ (SmoothCutCapTransition.ChildCarrier c)).toHomotopyEquiv.simplyConnectedSpace_iff.mpr h
   exact e.simplyConnectedSpace_iff.mpr
     (simplyConnected_coverMembers_of_open_cover_of_pairwise_disjoint_of_fintype d.U d.V
       d.isOpen_U d.isOpen_V d.disjoint_V hUpc hVpc hcov
@@ -54,14 +54,14 @@ theorem childCore_simplyConnected_of_childCarrierSimplyConnected
 
 theorem childCore_simplyConnected_iff_childCarrier_of_isEmpty_childCapBoundary
     (c : ConnectedComponents Q.Carrier) [IsEmpty (E.ChildCapBoundary c)] :
-    SimplyConnectedSpace (E.ChildCore c) ↔ SimplyConnectedSpace (E.ChildCarrier c) :=
+    SimplyConnectedSpace (E.ChildCore c) ↔ SimplyConnectedSpace (SmoothCutCapTransition.ChildCarrier c) :=
   (E.childCoreHomeomorphOfIsEmptyChildCapBoundary c).toHomotopyEquiv.simplyConnectedSpace_iff
 
 theorem childCoreSimplyConnectedOfParent_of_childCollaredStarCover_of_childCarrier
     (hcover : E.childCollaredStarCoverExists)
     (hchild : ∀ c : ConnectedComponents Q.Carrier,
       SimplyConnectedSpace (P.component (E.childParent c)).Carrier →
-        SimplyConnectedSpace (E.ChildCarrier c)) :
+        SimplyConnectedSpace (SmoothCutCapTransition.ChildCarrier c)) :
     E.childCoreSimplyConnectedOfParent :=
   fun c hpar => E.childCore_simplyConnected_of_childCarrierSimplyConnected c
     (hcover c hpar).some (hchild c hpar)
@@ -70,7 +70,7 @@ theorem componentwisePuncturedCoreOfParent_of_childCollaredStarCoverExists_and_c
     (hcover : E.childCollaredStarCoverExists)
     (hchild : ∀ c : ConnectedComponents Q.Carrier,
       SimplyConnectedSpace (P.component (E.childParent c)).Carrier →
-        SimplyConnectedSpace (E.ChildCarrier c)) :
+        SimplyConnectedSpace (SmoothCutCapTransition.ChildCarrier c)) :
     E.ComponentwisePuncturedCoreOfParent :=
   (E.componentwisePuncturedCoreOfParent_iff_childCoreSimplyConnectedOfParent).mpr
     (E.childCoreSimplyConnectedOfParent_of_childCollaredStarCover_of_childCarrier hcover hchild)
@@ -80,7 +80,7 @@ theorem childSimplicityFrontier_iff_childCollaredStarCoverExists_and_childCarrie
       E.childCollaredStarCoverExists ∧
         ∀ c : ConnectedComponents Q.Carrier,
           SimplyConnectedSpace (P.component (E.childParent c)).Carrier →
-            SimplyConnectedSpace (E.ChildCarrier c) :=
+            SimplyConnectedSpace (SmoothCutCapTransition.ChildCarrier c) :=
   ⟨fun h => ⟨h.1, fun c _ => E.child_simplyConnected_of_childSimplicityFrontier h c⟩,
     fun h => ⟨h.1,
       E.componentwisePuncturedCoreOfParent_of_childCollaredStarCoverExists_and_childCarrierSimplyConnected h.1 h.2⟩⟩

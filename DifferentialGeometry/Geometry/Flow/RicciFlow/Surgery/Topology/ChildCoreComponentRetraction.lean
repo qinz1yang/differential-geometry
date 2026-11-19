@@ -303,15 +303,15 @@ theorem simplyConnectedSpace_childCore_of_puncturedCoreComponent
     (T := E.trace.tubes) (fun a => E.tube_smooth a) (E.childCoreComponent c) h
 
 noncomputable def childCoreInclusionRestrict (c : ConnectedComponents Q.Carrier)
-    {U : Set (E.ChildCarrier c)} (hU : Set.range (E.childCoreInclusion c) ⊆ U) :
+    {U : Set (SmoothCutCapTransition.ChildCarrier c)} (hU : Set.range (E.childCoreInclusion c) ⊆ U) :
     C(E.ChildCore c, ↥U) :=
   ⟨fun x => ⟨E.childCoreInclusion c x, hU (Set.mem_range_self x)⟩,
     (E.childCoreInclusion c).continuous.subtype_mk _⟩
 
 structure ChildCarrierCoreCapCover (c : ConnectedComponents Q.Carrier) : Type u where
-  U : Set (E.ChildCarrier c)
-  V : Set (E.ChildCarrier c)
-  x₀ : E.ChildCarrier c
+  U : Set (SmoothCutCapTransition.ChildCarrier c)
+  V : Set (SmoothCutCapTransition.ChildCarrier c)
+  x₀ : SmoothCutCapTransition.ChildCarrier c
   isOpen_U : IsOpen U
   isOpen_V : IsOpen V
   cover : U ∪ V = univ

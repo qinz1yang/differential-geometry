@@ -30,11 +30,11 @@ theorem not_simplyConnectedSpace_childCarrier_of_capRange_eq_univ
     {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
     (c : ConnectedComponents Q.Carrier) {b₁ b₂ : E.ChildCapBoundary c} (hne : b₁ ≠ b₂)
     (huniv : (⋃ b : E.ChildCapBoundary c, Set.range (E.childCap c b)) = Set.univ) :
-    ¬ SimplyConnectedSpace (E.ChildCarrier c) := by
+    ¬ SimplyConnectedSpace (SmoothCutCapTransition.ChildCarrier c) := by
   intro hsc
-  have hiff : SimplyConnectedSpace ↥(univ : Set (E.ChildCarrier c)) ↔
-      SimplyConnectedSpace (E.ChildCarrier c) :=
-    (Homeomorph.Set.univ (E.ChildCarrier c)).toHomotopyEquiv.simplyConnectedSpace_iff
+  have hiff : SimplyConnectedSpace ↥(univ : Set (SmoothCutCapTransition.ChildCarrier c)) ↔
+      SimplyConnectedSpace (SmoothCutCapTransition.ChildCarrier c) :=
+    (Homeomorph.Set.univ (SmoothCutCapTransition.ChildCarrier c)).toHomotopyEquiv.simplyConnectedSpace_iff
   exact E.not_simplyConnectedSpace_of_capRange_subset_of_two_caps c hne
     (W := Set.univ) (subset_univ _) (subset_univ _) (by rw [huniv])
     (hiff.mpr hsc)

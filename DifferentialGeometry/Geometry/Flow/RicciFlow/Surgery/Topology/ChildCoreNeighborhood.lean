@@ -29,7 +29,7 @@ theorem childSeamSphere_isEmbedding (c : ConnectedComponents Q.Carrier)
   have hs : _root_.Topology.IsEmbedding Topology.Manifold.sphereToThreeBall := by
     apply _root_.Topology.IsEmbedding.subtypeVal.of_comp_iff.mp
     exact _root_.Topology.IsEmbedding.subtypeVal
-  have hEq : (E.childSeamSphere c b : Sphere 2 → E.ChildCarrier c) =
+  have hEq : (E.childSeamSphere c b : Sphere 2 → SmoothCutCapTransition.ChildCarrier c) =
       E.childCap c b ∘ Topology.Manifold.sphereToThreeBall :=
     funext (fun y => (E.childCap_boundary_eq c b y).symm)
   rw [hEq]
@@ -70,7 +70,7 @@ theorem range_childCoreInclusion_inter_range_childCap (c : ConnectedComponents Q
     exact ⟨Topology.Manifold.sphereToThreeBall y, (E.childCap_boundary_eq c b y)⟩
 
 def childCoreNeighborhood (c : ConnectedComponents Q.Carrier) (r : ℝ) :
-    Set (E.ChildCarrier c) :=
+    Set (SmoothCutCapTransition.ChildCarrier c) :=
   (⋃ b : E.ChildCapBoundary c, E.childCap c b '' {x : Topology.Manifold.ThreeBall | ‖x.1‖ ≤ r})ᶜ
 
 theorem isOpen_childCoreNeighborhood (c : ConnectedComponents Q.Carrier) (r : ℝ) :
@@ -165,15 +165,15 @@ def childCapShellHomeomorph (c : ConnectedComponents Q.Carrier) (b : E.ChildCapB
 
 @[simp] theorem childCapShellHomeomorph_apply_val (c : ConnectedComponents Q.Carrier)
     (b : E.ChildCapBoundary c) (r : ℝ) (x : {x : Topology.Manifold.ThreeBall | r < ‖x.1‖}) :
-    ((E.childCapShellHomeomorph c b r x).1 : E.ChildCarrier c) = E.childCap c b x.1 := rfl
+    ((E.childCapShellHomeomorph c b r x).1 : SmoothCutCapTransition.ChildCarrier c) = E.childCap c b x.1 := rfl
 
-def coreCapPiece (c : ConnectedComponents Q.Carrier) (U : Set (E.ChildCarrier c)) :
+def coreCapPiece (c : ConnectedComponents Q.Carrier) (U : Set (SmoothCutCapTransition.ChildCarrier c)) :
     Option (E.ChildCapBoundary c) → Set U
   | none => Subtype.val ⁻¹' Set.range (E.childCoreInclusion c)
   | some b => Subtype.val ⁻¹' Set.range (E.childCap c b)
 
 theorem coreCapPiece_isClosed (c : ConnectedComponents Q.Carrier)
-    (U : Set (E.ChildCarrier c)) (o : Option (E.ChildCapBoundary c)) :
+    (U : Set (SmoothCutCapTransition.ChildCarrier c)) (o : Option (E.ChildCapBoundary c)) :
     IsClosed (coreCapPiece E c U o) := by
   cases o with
   | none =>
@@ -185,7 +185,7 @@ theorem coreCapPiece_isClosed (c : ConnectedComponents Q.Carrier)
         continuous_subtype_val
 
 theorem iUnion_coreCapPiece (c : ConnectedComponents Q.Carrier)
-    (U : Set (E.ChildCarrier c)) : ⋃ o, coreCapPiece E c U o = univ := by
+    (U : Set (SmoothCutCapTransition.ChildCarrier c)) : ⋃ o, coreCapPiece E c U o = univ := by
   rw [Set.iUnion_option]
   change (Subtype.val ⁻¹' Set.range (E.childCoreInclusion c)) ∪
     (⋃ b, Subtype.val ⁻¹' Set.range (E.childCap c b)) = univ

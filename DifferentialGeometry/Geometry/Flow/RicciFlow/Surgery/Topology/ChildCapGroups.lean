@@ -16,8 +16,8 @@ universe u
 
 theorem child_fundamentalGroup_equiv_core {P Q D N : OrientedThreeStage.{u}}
     (E : SmoothCutCapTransition P Q D N) (c : ConnectedComponents Q.Carrier)
-    (x : E.ChildCore c) (y : E.ChildCarrier c) :
-    Nonempty (FundamentalGroup (E.ChildCarrier c) y ≃* FundamentalGroup (E.ChildCore c) x) := by
+    (x : E.ChildCore c) (y : SmoothCutCapTransition.ChildCarrier c) :
+    Nonempty (FundamentalGroup (SmoothCutCapTransition.ChildCarrier c) y ≃* FundamentalGroup (E.ChildCore c) x) := by
   let r : ℝ := 1 / 2
   have hr : 0 ≤ r := by norm_num [r]
   have hr1 : r < 1 := by norm_num [r]
@@ -41,8 +41,8 @@ theorem child_fundamentalGroup_equiv_core {P Q D N : OrientedThreeStage.{u}}
 theorem child_fundamentalGroup_equiv_puncturedCore {P Q D N : OrientedThreeStage.{u}}
     (E : SmoothCutCapTransition P Q D N) (c : ConnectedComponents Q.Carrier)
     (z : E.trace.tubes.puncturedCoreComponent (E.childCoreComponent c))
-    (y : E.ChildCarrier c) :
-    Nonempty (FundamentalGroup (E.ChildCarrier c) y ≃*
+    (y : SmoothCutCapTransition.ChildCarrier c) :
+    Nonempty (FundamentalGroup (SmoothCutCapTransition.ChildCarrier c) y ≃*
       FundamentalGroup ↥(E.trace.tubes.puncturedCoreComponent (E.childCoreComponent c)) z) := by
   let H := E.trace.tubes.puncturedCoreComponentHomotopyEquivCoreComponent
     E.tube_smooth (E.childCoreComponent c)
@@ -53,8 +53,8 @@ theorem child_fundamentalGroup_equiv_puncturedCore {P Q D N : OrientedThreeStage
 theorem child_fundamentalGroup_card_eq_puncturedCore {P Q D N : OrientedThreeStage.{u}}
     (E : SmoothCutCapTransition P Q D N) (c : ConnectedComponents Q.Carrier)
     (z : E.trace.tubes.puncturedCoreComponent (E.childCoreComponent c))
-    (y : E.ChildCarrier c) :
-    Nat.card (FundamentalGroup (E.ChildCarrier c) y) =
+    (y : SmoothCutCapTransition.ChildCarrier c) :
+    Nat.card (FundamentalGroup (SmoothCutCapTransition.ChildCarrier c) y) =
       Nat.card (FundamentalGroup
         ↥(E.trace.tubes.puncturedCoreComponent (E.childCoreComponent c)) z) := by
   obtain ⟨e⟩ := child_fundamentalGroup_equiv_puncturedCore E c z y

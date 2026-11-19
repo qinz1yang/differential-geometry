@@ -70,8 +70,8 @@ theorem puncturedCore_componentCarrier_freeFactor {M : Type u} [TopologicalSpace
 theorem child_freeFactor_parent {P Q D N : OrientedThreeStage.{u}}
     (E : SmoothCutCapTransition P Q D N) (c : ConnectedComponents Q.Carrier)
     (z : E.trace.tubes.puncturedCoreComponent (E.childCoreComponent c))
-    (y : E.ChildCarrier c) :
-    DifferentialGeometry.GroupTheory.IsFreeFactor (FundamentalGroup (E.ChildCarrier c) y)
+    (y : SmoothCutCapTransition.ChildCarrier c) :
+    DifferentialGeometry.GroupTheory.IsFreeFactor (FundamentalGroup (SmoothCutCapTransition.ChildCarrier c) y)
       (FundamentalGroup (P.component (E.childParent c)).Carrier
         ⟨z.val.val, E.puncturedCoreComponent_mem_parent c z⟩) := by
   let : LocallyPathConnectedSpace P.Carrier :=
@@ -99,7 +99,7 @@ theorem smooth_retained_freeFactor {P Q D N : OrientedThreeStage.{u}}
   let : PathConnectedSpace (E.ChildCore c) := SmoothCutCapTransition.pathConnectedSpace_childCore E c
   let x : E.ChildCore c := Classical.choice inferInstance
   let z := H.invFun x
-  let y : E.ChildCarrier c := ⟨q, rfl⟩
+  let y : SmoothCutCapTransition.ChildCarrier c := ⟨q, rfl⟩
   have h := child_freeFactor_parent E c z y
   let a := componentFundamentalGroupEquiv Q.toClosedOrientedManifold c y
   let b := componentFundamentalGroupEquiv P.toClosedOrientedManifold (E.childParent c)
