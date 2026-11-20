@@ -23656,6 +23656,7 @@ public import DifferentialGeometry.Topology.Homotopy.Homeomorph
 public import DifferentialGeometry.Topology.Homotopy.Interval
 public import DifferentialGeometry.Topology.Homotopy.LoopFamily
 public import DifferentialGeometry.Topology.Homotopy.LoopModel
+public import DifferentialGeometry.Topology.Homotopy.LoopModel.Defs
 public import DifferentialGeometry.Topology.Homotopy.LoopTopology
 public import DifferentialGeometry.Topology.Homotopy.ManifoldVanishing
 public import DifferentialGeometry.Topology.Homotopy.Map
@@ -29332,6 +29333,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.CutCapWithoutCuts
 public import DifferentialGeometry.Topology.ThreeManifold.CylindricalCoreCapping
 public import DifferentialGeometry.Topology.ThreeManifold.DisjointUnionInitialRealization
 public import DifferentialGeometry.Topology.ThreeManifold.EventData
+public import DifferentialGeometry.Topology.ThreeManifold.EventData.Defs
 public import DifferentialGeometry.Topology.ThreeManifold.FiniteSphereFrontier
 public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassDisconnectedObstruction
 public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassDuality
@@ -29361,6 +29363,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Connect
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.FiniteConnectedSum
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.FlatGraphPresentation
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.Defs
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentationTransport
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HalfCollarBoundary
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HalfSpacePoint
