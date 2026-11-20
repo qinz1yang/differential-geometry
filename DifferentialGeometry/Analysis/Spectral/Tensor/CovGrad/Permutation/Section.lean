@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Operator.Tensor.SlotPassZero
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.FiberNorm
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.SymmetrizedSectionBound
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Norm
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -77,49 +78,6 @@ theorem riemannianFiberNormSq_iteratedCovGrad_rsDomDomCongrSection_eq
     (rsDomDomCongrSection (I := I) (M := M) g r s sigma R)
     (fun y d => by
       rw [rsDomDomCongrSection_toSection, toModel_rsDomDomCongr_apply]) i x
-
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
-theorem riemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_le
-    (g : SmoothRiemannianMetric I M) (P : SmoothCcTensor g 0 2) (k : ℕ) (x : M) :
-    riemannianFiberNormSq (I := I) (M := M) g 0 (2 + k) x
-        ((iteratedCovGrad (I := I) g 0 2 k
-          (ccTensor02Symm (I := I) (M := M) g P)).toSection x) ≤
-      riemannianFiberNormSq (I := I) (M := M) g 0 (2 + k) x
-        ((iteratedCovGrad (I := I) g 0 2 k P).toSection x) := by
-  rw [iteratedCovGrad_ccTensor02Symm_eq (I := I) (M := M) g P k]
-  rw [show (((1 / 2 : ℝ) • iteratedCovGrad (I := I) g 0 2 k P +
-      (1 / 2 : ℝ) • iteratedCovGrad (I := I) g 0 2 k
-        (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1) P)).toSection x) =
-      ((1 / 2 : ℝ) • iteratedCovGrad (I := I) g 0 2 k P).toSection x +
-        ((1 / 2 : ℝ) • iteratedCovGrad (I := I) g 0 2 k
-          (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1) P)).toSection x from by
-    rw [SmoothCcTensor.toSection_add]
-    rfl]
-  refine (riemannianFiberNormSq_add_le_sq_sqrt
-    (I := I) (M := M) g 0 (2 + k) x _ _).trans ?_
-  rw [show (((1 / 2 : ℝ) • iteratedCovGrad (I := I) g 0 2 k P).toSection x) =
-      (1 / 2 : ℝ) • (iteratedCovGrad (I := I) g 0 2 k P).toSection x from by
-    rw [SmoothCcTensor.toSection_smul]
-    rfl]
-  rw [show (((1 / 2 : ℝ) • iteratedCovGrad (I := I) g 0 2 k
-      (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1) P)).toSection x) =
-      (1 / 2 : ℝ) • (iteratedCovGrad (I := I) g 0 2 k
-        (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1) P)).toSection x from by
-    rw [SmoothCcTensor.toSection_smul]
-    rfl]
-  rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul,
-    DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul]
-  rw [riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection
-    (I := I) (M := M) g (Equiv.swap (0 : Fin 2) 1) P k x]
-  set A := riemannianFiberNormSq (I := I) (M := M) g 0 (2 + k) x
-    ((iteratedCovGrad (I := I) g 0 2 k P).toSection x) with hA_def
-  have hA0 : 0 ≤ A := riemannianFiberNormSq_nonneg (I := I) (M := M) g 0 (2 + k) x _
-  have hs : Real.sqrt ((1 / 2 : ℝ) ^ 2 * A) =
-      (1 / 2 : ℝ) * Real.sqrt A := by
-    rw [Real.sqrt_mul (by positivity) A, Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 1 / 2)]
-  rw [hs]
-  nlinarith [Real.sq_sqrt hA0, Real.sqrt_nonneg A]
-
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem exists_iteratedCovGrad_rsDomDomCongrSection

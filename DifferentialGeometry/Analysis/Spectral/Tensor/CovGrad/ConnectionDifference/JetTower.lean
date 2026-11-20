@@ -1,7 +1,9 @@
 module
 
 public import DifferentialGeometry.Geometry.Connection.CotangentCovariantDerivative
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.Section
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.SymmetrizedSectionBound
+public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.ConnectionDifference.CovariantDerivative
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.FiberNormJets
 public import Mathlib.RingTheory.RegularLocalRing.Defs
 import all DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
 import all DifferentialGeometry.Geometry.TensorField.Defs
