@@ -10786,7 +10786,7 @@ private theorem lowC0_act_tame
 private theorem rhsOne_act_tame
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M)
-    {δ₀ : ℝ} (_hδ₀0 : 0 ≤ δ₀) (hδ₀ : δ₀ < 1) :
+    {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ D : ℝ → ℝ,
       (∀ R : ℝ, 0 ≤ R → 0 ≤ D R) ∧
       ∀ (T : SmoothCcTensor g 0 2)
@@ -10946,7 +10946,7 @@ private theorem rhsOne_act_tame
 private theorem oneInt_act_tame
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M)
-    {δ₀ : ℝ} (hδ₀0 : 0 ≤ δ₀) (hδ₀ : δ₀ < 1) :
+    {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ D : ℝ → ℝ,
       (∀ R : ℝ, 0 ≤ R → 0 ≤ D R) ∧
       ∀ (T : SmoothCcTensor g 0 2)
@@ -10967,7 +10967,7 @@ private theorem oneInt_act_tame
             (iteratedCovGrad (I := I) g 0 2 1 T)) ≤
         (D R * (A + A ^ 2)) ^ 2 := by
   obtain ⟨D, hD, hcoeff⟩ :=
-    rhsOne_act_tame (I := I) (M := M) hDim g hδ₀0 hδ₀
+    rhsOne_act_tame (I := I) (M := M) hDim g hδ₀
   refine ⟨D, hD, ?_⟩
   intro T δ hδ_le hδ0 hδ hδZ R A hR hA hT2 hT3
   let S : Set ℝ := metricPerturbationPathDomain (δ := δ) (δ' := δ)
@@ -11033,7 +11033,7 @@ private theorem lowA1_act_tame
   obtain ⟨D0, hD0, hzero⟩ :=
     lowC0_act_tame (I := I) (M := M) hDim g hδ₀0 hδ₀
   obtain ⟨D1, hD1, hone⟩ :=
-    oneInt_act_tame (I := I) (M := M) hDim g hδ₀0 hδ₀
+    oneInt_act_tame (I := I) (M := M) hDim g hδ₀
   let K : ℝ → ℝ := fun R => 2 * (D0 R ^ 2 + D1 R ^ 2)
   let D : ℝ → ℝ := fun R => Real.sqrt (K R)
   have hK : ∀ R : ℝ, 0 ≤ K R := fun R =>
