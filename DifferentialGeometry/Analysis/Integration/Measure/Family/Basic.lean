@@ -13,6 +13,7 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 public import Mathlib.Topology.Compactness.LocallyFinite
 public import DifferentialGeometry.Analysis.Integration.Measure.Family.Decomposition
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.TimeDerivative
 public import Mathlib.MeasureTheory.Measure.WithDensity
 public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
 public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.FirstVariation

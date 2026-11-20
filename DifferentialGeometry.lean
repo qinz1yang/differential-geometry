@@ -2694,6 +2694,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Family.LocalVari
 public import DifferentialGeometry.Analysis.Integration.Measure.Family.Metric
 public import DifferentialGeometry.Analysis.Integration.Measure.Family.NormalizedVolume
 public import DifferentialGeometry.Analysis.Integration.Measure.Family.ParametricContinuity
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.TimeDerivative
 public import DifferentialGeometry.Analysis.Integration.Measure.Family.VolumeVariation
 public import DifferentialGeometry.Analysis.Integration.Measure.Fatou
 public import DifferentialGeometry.Analysis.Integration.Measure.FinitePacking

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Integration.Measure.Family.Defs
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.TimeDerivative
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricContinuity
 public import DifferentialGeometry.Geometry.Operator.CovariantTensor

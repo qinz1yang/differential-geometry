@@ -4,6 +4,7 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Topology.MetricSpace.ProperSpace
 public import Mathlib.Topology.Order.Compact
 public import DifferentialGeometry.Analysis.Integration.Measure.Family.Decomposition
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.TimeDerivative
 public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds.InnerLowerBound
 public import DifferentialGeometry.Analysis.InnerProductSpace.Matrix.InverseLoewner
 public import DifferentialGeometry.Analysis.InnerProductSpace.Matrix.QuadraticFormBounds

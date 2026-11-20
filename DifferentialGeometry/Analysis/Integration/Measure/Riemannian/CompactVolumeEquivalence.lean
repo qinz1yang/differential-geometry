@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Integration.Measure.Family.Decomposition
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.TimeDerivative
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricComparison
 public import DifferentialGeometry.Topology.Compactness.UniformComparability
 

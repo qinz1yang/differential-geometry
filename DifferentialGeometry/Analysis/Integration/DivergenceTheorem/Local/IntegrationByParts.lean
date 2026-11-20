@@ -10,6 +10,7 @@ public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import Mathlib.Topology.Algebra.Support
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
 public import DifferentialGeometry.Analysis.Integration.Measure.Family.Decomposition
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.TimeDerivative
 public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lipschitz.IntegrationByParts
 
 @[expose] public section

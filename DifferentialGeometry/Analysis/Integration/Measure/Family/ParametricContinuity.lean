@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Integration.Measure.Family.Decomposition
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.TimeDerivative
 
 @[expose] public section
 

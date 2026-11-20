@@ -3,6 +3,7 @@ module
 public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 public import Mathlib.Topology.UniformSpace.UniformEmbedding
 public import DifferentialGeometry.Analysis.Integration.Measure.Family.Decomposition
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.TimeDerivative
 public import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Chart.Banach
 public import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Euclidean.IteratedSobolevBanach
 

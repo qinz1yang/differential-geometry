@@ -17,6 +17,7 @@ public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 public import Mathlib.RingTheory.Derivation.Lie
 public import Mathlib.Tactic.Cases
 public import DifferentialGeometry.Analysis.Integration.Measure.Family.Defs
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.TimeDerivative
 
 @[expose] public section
 
