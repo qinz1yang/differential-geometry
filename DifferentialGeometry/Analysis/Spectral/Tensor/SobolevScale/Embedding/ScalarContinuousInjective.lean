@@ -3,7 +3,7 @@ module
 public import Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions
 public import DifferentialGeometry.Analysis.Heat.Smoothing.Scalar.HeatFlow
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.ScalarContinuous
-public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.SmoothCoreL2
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.SmoothInclusion
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Nat.Defs

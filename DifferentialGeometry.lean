@@ -5722,12 +5722,10 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic.G
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic.Interpolation
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Defs
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Inclusion
-public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.LpInclusion
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Product
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.ScalarContinuous
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.ScalarContinuousInjective
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.SmoothCompactSupportDense
-public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.SmoothCoreL2
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.SmoothInclusion
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.SmoothInjectivity
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Interpolation
