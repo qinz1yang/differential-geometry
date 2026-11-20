@@ -12752,7 +12752,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalNbh
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalNeckTopScalar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalNeighborhoodEstimates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalNeighborhoodGate
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalNeighborhoodNormalizedSeed
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalNeighborhoodScalarBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalNeighborhoodScalarLevel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalNeighborhoodScalarSpread

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Estimates.ScaleArithmetic
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalNeighborhoodNormalizedSeed
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalNeighborhoodScalarLevel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallFromBufferedTrace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionSectionalBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroLowPoint
