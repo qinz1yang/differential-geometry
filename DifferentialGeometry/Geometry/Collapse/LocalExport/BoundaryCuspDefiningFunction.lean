@@ -74,8 +74,9 @@ theorem cuspFnData {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
   · intro x hx hx0
     have hx40 : G x ≤ 40 := by linarith
     have hGd : MDifferentiableAt W.model 𝓘(ℝ, ℝ) G x := (hG x).mdifferentiableAt (by simp)
-    rw [← mvfderiv_ne_zero_iff, mvfderiv_fun_add hGd mdifferentiableAt_const,
-      mvfderiv_const, add_zero, mvfderiv_ne_zero_iff]
+    rw [← DifferentialGeometry.Analysis.mvfderiv_ne_zero_iff,
+      mvfderiv_fun_add hGd mdifferentiableAt_const, mvfderiv_const, add_zero,
+      DifferentialGeometry.Analysis.mvfderiv_ne_zero_iff]
     exact hreg x hx40
   · rw [hfront]
     ext x

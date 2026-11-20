@@ -166,7 +166,10 @@ theorem marker_on_boundary_chain {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 1000
       fun _ => (1 : ℝ) := by
     filter_upwards [isOpen_interior.mem_nhds hp] with y hy
     exact h1 k i y (interior_subset hy)
-  rw [mvfderiv_congr heq, mvfderiv_const]
+  rw [show mvfderiv W.model (fun y => (augmentedBoundaryCoord i (C.toChain.stage k y)).2) p =
+      mvfderiv W.model (fun _ => (1 : ℝ)) p from
+        ContinuousLinearMap.ext (fun v => DifferentialGeometry.Analysis.mvfderiv_congr heq v),
+    mvfderiv_const]
 
 theorem cuspCore_on_boundary_chain_component {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)

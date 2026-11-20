@@ -86,11 +86,6 @@ theorem hasDerivAt_sphCirc_center_zero (z : ℂ) : HasDerivAt (sphCirc 0 z) (z *
   have h := hasDerivAt_sphCirc (a := 0) (z := z) (by simp)
   simpa [sphMoeb] using h
 
-theorem hasDerivAt_im_curve_sph {γ : ℝ → ℂ} {V : ℂ} (hγ : HasDerivAt γ V 0) :
-    HasDerivAt (fun t => (γ t).im) V.im 0 := by
-  refine (imCLM.hasFDerivAt.comp_hasDerivAt (0 : ℝ) hγ).congr_deriv ?_
-  simp
-
 theorem re_lt_of_pairDom_im_zero {t : ℝ} {ζ : ℂ} (hζ : ζ ∈ sphPairDom t) (hY : ζ.im = 0) :
     ζ.re < t := by
   obtain ⟨-, h2, h3, -, -, -⟩ := hζ
@@ -139,7 +134,7 @@ theorem hasDerivAt_wallSide_one_curve_sph {γ : ℝ → ℂ} {V : ℂ} (hγ : Ha
     funext t
     rw [σ.wallSide_one_eq]
   rw [e]
-  exact ((HasDerivAt.complex_re hγ).const_mul _).sub ((hasDerivAt_im_curve_sph hγ).const_mul _)
+  exact ((HasDerivAt.complex_re hγ).const_mul _).sub ((HasDerivAt.complex_im hγ).const_mul _)
 
 section Spherical
 
@@ -324,7 +319,7 @@ theorem exists_hasDerivAt_sphAngleZeroAtThree {z : ℂ} (hz : z ∈ σ.sphDomZer
     rw [sphMoeb_zero, sphMoeb_zero, im_conj_vertexTwo_mul]
     ring
   have hW : HasDerivAt (fun t => σ.wallSide 0 (sphCirc 0 z t)) (z * I).im 0 :=
-    hasDerivAt_im_curve_sph hγ
+    HasDerivAt.complex_im hγ
   have h := Analysis.hasDerivAt_negHalfArg_twoCircle_curve (a := 0) (b := -(3 / 2)) (by norm_num)
     (A := σ.sphModThree) (B := σ.sphModTwo) (W := σ.wallSide 0) (P := σ.sphCofBridgeZero) hγ
     hγ0 hA0 hA hB hW (contDiffAt_sphCofBridgeZero hs hz) isOpen_sphDomZero hz
@@ -380,7 +375,7 @@ theorem eventually_rotTwo_sphCirc {z : ℂ} (h : 1 + σ.vertexTwo * z ≠ 0) :
 
 theorem hasDerivAt_sphSideTwo_sphCirc {z : ℂ} (h : 1 + σ.vertexTwo * z ≠ 0) :
     HasDerivAt (fun t => σ.sphSideTwo (sphCirc σ.vertexTwo z t)) (σ.rotTwo z).re 0 := by
-  have hd := hasDerivAt_im_curve_sph (Complex.hasDerivAt_mul_exp_I (σ.rotTwo z))
+  have hd := HasDerivAt.complex_im (Complex.hasDerivAt_mul_exp_I (σ.rotTwo z))
   have e : (σ.rotTwo z * I).im = (σ.rotTwo z).re := by simp
   rw [e] at hd
   refine hd.congr_of_eventuallyEq ?_
@@ -510,7 +505,7 @@ theorem exists_hasDerivAt_sphAngleZeroAtTwo {z : ℂ} (hz : z ∈ σ.sphDomZero)
   have hW : HasDerivAt (fun t => σ.wallSide 0 (sphCirc σ.vertexTwo z t))
       ((1 + conj σ.vertexTwo * σ.vertexTwo) / (1 - conj σ.vertexTwo * sphMoeb σ.vertexTwo z) ^ 2 *
         (sphMoeb σ.vertexTwo z * I)).im 0 :=
-    hasDerivAt_im_curve_sph hγ
+    HasDerivAt.complex_im hγ
   have h := Analysis.hasDerivAt_negHalfArg_twoCircle_curve (a := -(3 / 2)) (b := 0) (by norm_num)
     (A := σ.sphModTwo) (B := σ.sphModThree) (W := σ.wallSide 0) (P := σ.sphCofBridgeZero) hγ
     hγ0 hA0 hA hB hW (contDiffAt_sphCofBridgeZero hs hz) isOpen_sphDomZero hz
@@ -655,7 +650,7 @@ theorem exists_hasDerivAt_sphAngleOneAtOne {z : ℂ} (hz : z ∈ σ.sphDomOne)
     have hδ : HasDerivAt (fun t => 1 + conj σ.vertexOne * sphCirc σ.vertexOne z t)
         (conj σ.vertexOne * V) 0 := (hγ.const_mul _).const_add 1
     have hNd := HasDerivAt.normSq hδ
-    have hR := hasDerivAt_im_curve_sph (Complex.hasDerivAt_mul_exp_I (σ.rotOne z))
+    have hR := HasDerivAt.complex_im (Complex.hasDerivAt_mul_exp_I (σ.rotOne z))
     have h1 := (hR.mul hNd)
     have h2 := hW.mul_const (1 + σ.sideTanOne ^ 2)
     have heq : (fun t => σ.wallSide 1 (sphCirc σ.vertexOne z t) * (1 + σ.sideTanOne ^ 2)) =ᶠ[𝓝 0]
@@ -751,7 +746,7 @@ theorem exists_hasDerivAt_sphAngleTwoAtOne {z : ℂ} (hz : z ∈ σ.sphDomTwo)
   have hW : HasDerivAt (fun t => σ.sphSideTwo (sphCirc σ.vertexOne z t))
       (fderiv ℝ σ.rotTwo z ((1 + conj σ.vertexOne * σ.vertexOne) /
         (1 - conj σ.vertexOne * sphMoeb σ.vertexOne z) ^ 2 * (sphMoeb σ.vertexOne z * I))).im 0 :=
-    hasDerivAt_im_curve_sph hR2
+    HasDerivAt.complex_im hR2
   have h := Analysis.hasDerivAt_negHalfArg_twoCircle_curve (a := 3 / 2) (b := -(3 / 2)) (by norm_num)
     (A := σ.sphModOne) (B := σ.sphModTwo) (W := σ.sphSideTwo) (P := σ.sphCofBridgeTwo) hγ
     hγ0 hA0 hA hB hW (contDiffAt_sphCofBridgeTwo hs hz) (isOpen_sphDomTwo hs) hz
@@ -782,7 +777,7 @@ theorem exists_hasDerivAt_sphAngleTwoAtOne {z : ℂ} (hz : z ∈ σ.sphDomTwo)
           (1 - conj σ.vertexOne * sphMoeb σ.vertexOne z) ^ 2 * (sphMoeb σ.vertexOne z * I))) 0 :=
       (hR2.const_mul _).const_add 1
     have hNd := HasDerivAt.normSq hδ
-    have hR := hasDerivAt_im_curve_sph (Complex.hasDerivAt_mul_exp_I (conj c))
+    have hR := HasDerivAt.complex_im (Complex.hasDerivAt_mul_exp_I (conj c))
     have h1 := (hR.neg).mul hNd
     have h2 := hW.mul_const (1 + σ.sphTOneTwo ^ 2)
     have heq : (fun t => σ.sphSideTwo (sphCirc σ.vertexOne z t) * (1 + σ.sphTOneTwo ^ 2)) =ᶠ[𝓝 0]

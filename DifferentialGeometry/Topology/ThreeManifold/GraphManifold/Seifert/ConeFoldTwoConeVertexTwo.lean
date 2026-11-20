@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeRegion
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeSwap
+public import DifferentialGeometry.Analysis.Complex.NormSq
 
 public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
 
@@ -41,10 +42,6 @@ theorem swapPt_ne_iff {z w : ℂ} : σ.swapPt z ≠ σ.swapPt w ↔ z ≠ w := b
   constructor
   · intro h h'; exact h (by rw [h'])
   · intro h h'; apply h; rw [← σ.swapPt_swapPt z, h', σ.swapPt_swapPt]
-
-theorem norm_neg_conj_sub (u : ℂ) : ‖-conj u - 3 / 2‖ = ‖u + 3 / 2‖ := by
-  rw [show -conj u - 3 / 2 = -conj (u + 3 / 2) by simp [map_ofNat]; ring, norm_neg,
-    Complex.norm_conj]
 
 section VertexTwo
 
@@ -121,8 +118,8 @@ theorem regionTwoC_image {q : ℕ} (hq : 1 ≤ q) (hqθ : σ.θ₂ * q = Real.pi
   rw [σ.swap_etaOne hθ, σ.swap_constK hθ, σ.swap_vertexOne_im] at e1
   rw [σ.swap_constK hθ, σ.swap_foldH hθ] at e2
   refine ⟨?_, ?_, ?_⟩
-  · rw [regionTwoC, norm_neg_conj_sub, e1]
-  · rw [regionTwoC, norm_neg_conj_sub]; exact e2
+  · rw [regionTwoC, DifferentialGeometry.Analysis.Complex.norm_neg_conj_sub, e1]
+  · rw [regionTwoC, DifferentialGeometry.Analysis.Complex.norm_neg_conj_sub]; exact e2
   · rw [regionTwoC, neg_im, conj_im, neg_neg]; exact e3
 
 include h₁ h₂ in

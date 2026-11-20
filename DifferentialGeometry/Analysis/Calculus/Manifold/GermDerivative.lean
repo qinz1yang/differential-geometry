@@ -79,6 +79,21 @@ theorem mfderiv_ne_zero_of_mvfderiv_pos {η : M → ℝ} {x : M}
     {v : TangentSpace I x} (h : 0 < mvfderiv I η x v) : mfderiv I 𝓘(ℝ, ℝ) η x ≠ 0 :=
   mfderiv_ne_zero_of_mvfderiv (w := v) h.ne'
 
+omit [IsManifold I ∞ M] [IsManifold Iint ∞ Mint] in
+theorem mvfderiv_ne_zero_iff {f : M → ℝ} {x : M} :
+    mvfderiv I f x ≠ 0 ↔ mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0 := by
+  constructor
+  · intro h h0
+    apply h
+    unfold mvfderiv
+    rw [h0]
+    ext v
+    rfl
+  · intro h h0
+    apply h
+    ext v
+    exact congrArg (fun L => L v) h0
+
 theorem abs_mvfderiv_sub_of_germ_of_deriv_close
     {g : SmoothRiemannianMetric I M} {ĝ : SmoothRiemannianMetric Iint Mint}
     (val : Mint → M) (ℓ : H →L[ℝ] ℝ) {Mconst Hd : ℝ} (hM0 : 0 ≤ Mconst)

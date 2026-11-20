@@ -63,7 +63,7 @@ theorem original {c₃ : ℝ} (hc₃ : 0 ≤ c₃) (b : Fin P.cusp.count) :
     filter_upwards [hO.mem_nhds ⟨hx, by linarith, by linarith⟩] with y hy
     rw [originalBoundaryU, P.block_eq_of_mem_safeBand b ⟨hy.1, hy.2.1.le, hy.2.2.le⟩,
       sub_self]
-  rw [mvfderiv_congr heq, mvfderiv_const]
+  rw [DifferentialGeometry.Analysis.mvfderiv_congr heq, mvfderiv_const]
   simp only [zero_apply, abs_zero]
   exact mul_nonneg hc₃ (Real.sqrt_nonneg _)
 

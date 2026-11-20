@@ -197,9 +197,12 @@ theorem defining_differential_ne_zero (hε : ε ≤ 1 / 1000)
     ring
   have hGd : MDifferentiableAt W.model 𝓘(ℝ, ℝ) (P.coreLevel b (u b)) x :=
     ((P.contMDiff_coreLevel b hu) x).mdifferentiableAt (by simp)
-  rw [← mvfderiv_ne_zero_iff, mvfderiv_congr heq,
+  rw [← DifferentialGeometry.Analysis.mvfderiv_ne_zero_iff,
+    show mvfderiv W.model (fun y => u b y - 40 * v b y) x =
+      mvfderiv W.model (fun y => P.coreLevel b (u b) y + (-40)) x from
+        ContinuousLinearMap.ext (fun v => DifferentialGeometry.Analysis.mvfderiv_congr heq v),
     mvfderiv_fun_add hGd mdifferentiableAt_const, mvfderiv_const, add_zero,
-    mvfderiv_ne_zero_iff]
+    DifferentialGeometry.Analysis.mvfderiv_ne_zero_iff]
   exact hreg
 
 variable (P) in

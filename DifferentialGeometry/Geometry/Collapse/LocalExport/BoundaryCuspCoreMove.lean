@@ -142,7 +142,7 @@ theorem mfderiv_coreLevelT_ne_zero (hε : ε ≤ 1 / 1000) {u : W.Carrier → �
       exact P.coreLevelT_eq_on_strip b u τ hy
     obtain ⟨w, hw1, hw2⟩ := P.exists_heightUnit b hε hband
     apply mfderiv_ne_zero_of_mvfderiv (w := w)
-    rw [mvfderiv_congr heq]
+    rw [DifferentialGeometry.Analysis.mvfderiv_congr heq]
     have hηd : MDifferentiableAt W.model 𝓘(ℝ, ℝ) (P.height b) x :=
       ((P.contMDiff_height b) x).mdifferentiableAt (by simp)
     have hud : MDifferentiableAt W.model 𝓘(ℝ, ℝ) u x := (hu x).mdifferentiableAt (by simp)
@@ -207,7 +207,10 @@ theorem mfderiv_coreLevelT_ne_zero (hε : ε ≤ 1 / 1000) {u : W.Carrier → �
       have h : P.coreLevelT b u τ x = P.level b x := by
         rw [coreLevelT, hQx, mul_zero, add_zero]
       linarith
-    rw [← mvfderiv_ne_zero_iff, mvfderiv_congr heq, mvfderiv_ne_zero_iff]
+    rw [← DifferentialGeometry.Analysis.mvfderiv_ne_zero_iff,
+      show mvfderiv W.model (P.coreLevelT b u τ) x = mvfderiv W.model (P.level b) x from
+        ContinuousLinearMap.ext (fun v => DifferentialGeometry.Analysis.mvfderiv_congr heq v),
+      DifferentialGeometry.Analysis.mvfderiv_ne_zero_iff]
     exact P.mfderiv_level_ne_zero b hlev
 
 end BoundaryCollar
@@ -311,8 +314,9 @@ theorem exists_level_isotopy (hε : ε ≤ 1 / 1000) {u : W.Carrier → ℝ}
       have hGd : MDifferentiableAt W.model 𝓘(ℝ, ℝ)
           (P.coreLevelT b u (Real.smoothTransition q.1)) (q.2 : W.Carrier) :=
         ((((P.contMDiff_level b).add (contMDiff_const.mul hQ))) _).mdifferentiableAt (by simp)
-      rw [← mvfderiv_ne_zero_iff, mvfderiv_fun_add hGd mdifferentiableAt_const,
-        mvfderiv_const, add_zero, mvfderiv_ne_zero_iff]
+      rw [← DifferentialGeometry.Analysis.mvfderiv_ne_zero_iff,
+        mvfderiv_fun_add hGd mdifferentiableAt_const, mvfderiv_const, add_zero,
+        DifferentialGeometry.Analysis.mvfderiv_ne_zero_iff]
       exact hreg
     have hne := mfderiv_comp_val_ne_zero hGs q.2 hreg'
     have hfun : (fun y => Ψ (q.1, y)) = fun y : W.pieceInterior ⊤ =>

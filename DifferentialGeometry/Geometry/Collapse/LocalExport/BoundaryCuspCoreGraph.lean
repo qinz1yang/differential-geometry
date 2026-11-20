@@ -24,32 +24,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-section Helpers
-
-variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
-  {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
-
-theorem mvfderiv_congr {f f₁ : M → ℝ} {x : M} (h : f₁ =ᶠ[𝓝 x] f) :
-    mvfderiv I f₁ x = mvfderiv I f x := by
-  ext v
-  exact DifferentialGeometry.Analysis.mvfderiv_congr h v
-
-theorem mvfderiv_ne_zero_iff {f : M → ℝ} {x : M} :
-    mvfderiv I f x ≠ 0 ↔ mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0 := by
-  constructor
-  · intro h h0
-    apply h
-    unfold mvfderiv
-    rw [h0]
-    ext v
-    rfl
-  · intro h h0
-    apply h
-    ext v
-    exact congrArg (fun L => L v) h0
-
-end Helpers
-
 section Cutoff
 
 def coreCutoff (t : ℝ) : ℝ :=
@@ -542,7 +516,7 @@ theorem mfderiv_coreLevel_ne_zero (hε : ε ≤ 1 / 1000) {u : W.Carrier → ℝ
       exact P.coreLevel_eq_on_strip b u hy
     obtain ⟨w, hw1, hw2⟩ := P.exists_heightUnit b hε hband
     apply mfderiv_ne_zero_of_mvfderiv (w := w)
-    rw [mvfderiv_congr heq]
+    rw [DifferentialGeometry.Analysis.mvfderiv_congr heq]
     have hηd : MDifferentiableAt W.model 𝓘(ℝ, ℝ) (P.height b) x :=
       ((P.contMDiff_height b) x).mdifferentiableAt (by simp)
     have hud : MDifferentiableAt W.model 𝓘(ℝ, ℝ) u x := (hu x).mdifferentiableAt (by simp)
@@ -580,7 +554,10 @@ theorem mfderiv_coreLevel_ne_zero (hε : ε ≤ 1 / 1000) {u : W.Carrier → ℝ
     have hlev : P.level b x ≤ 90 := by
       have h : P.coreLevel b u x = P.level b x := by rw [coreLevel, hQx, add_zero]
       linarith
-    rw [← mvfderiv_ne_zero_iff, mvfderiv_congr heq, mvfderiv_ne_zero_iff]
+    rw [← DifferentialGeometry.Analysis.mvfderiv_ne_zero_iff,
+      show mvfderiv W.model (P.coreLevel b u) x = mvfderiv W.model (P.level b) x from
+        ContinuousLinearMap.ext (fun v => DifferentialGeometry.Analysis.mvfderiv_congr heq v),
+      DifferentialGeometry.Analysis.mvfderiv_ne_zero_iff]
     exact P.mfderiv_level_ne_zero b hlev
 
 theorem frontier_cuspCore (hε : ε ≤ 1 / 1000) {u v : Fin P.cusp.count → W.Carrier → ℝ}

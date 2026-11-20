@@ -90,7 +90,7 @@ theorem hasDerivAt_sphSideTwo_sphCircOne {z : ℂ} (hv1 : 1 + conj σ.vertexOne 
       (((σ.rotTwo z - σ.sphTOneTwo) * (1 + σ.sphTOneTwo * σ.rotTwo z)).re /
         (1 + σ.sphTOneTwo ^ 2)) 0 := by
   have hζ' : 1 + conj (σ.sphTOneTwo : ℂ) * σ.rotTwo z ≠ 0 := by rwa [Complex.conj_ofReal]
-  have hd := hasDerivAt_im_curve_sph (hasDerivAt_sphCirc hζ')
+  have hd := HasDerivAt.complex_im (hasDerivAt_sphCirc hζ')
   rw [sphCirc_deriv_eq, sphRayDir_eq hζ', Complex.conj_ofReal] at hd
   have e : ((σ.rotTwo z - σ.sphTOneTwo) * (1 + σ.sphTOneTwo * σ.rotTwo z) /
       (1 + σ.sphTOneTwo * σ.sphTOneTwo) * I).im =
@@ -248,7 +248,7 @@ theorem exists_hasDerivAt_sphAngleCornerOne_circ {a b β β' : ℝ} (hβ : β < 
   have hsw' : deriv (Analysis.Parabolic.Energy.timeCutoff β β') (σ.sphSideTwo z) *
       (((σ.rotTwo z - σ.sphTOneTwo) * (1 + σ.sphTOneTwo * σ.rotTwo z)).re /
         (1 + σ.sphTOneTwo ^ 2)) ≤ 0 := by
-    apply Geometry.Euclidean.EuclidShape.lensSwitch_deriv_nonpos hβ
+    apply DifferentialGeometry.Analysis.Parabolic.Energy.timeCutoff_deriv_mul_nonpos hβ
     rcases hlam with h | h | h
     · left
       exact div_nonpos_of_nonpos_of_nonneg h (by positivity)

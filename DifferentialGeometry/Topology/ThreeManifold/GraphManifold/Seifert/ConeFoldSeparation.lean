@@ -35,10 +35,6 @@ theorem tOne_mul_tTwo_lt_one : σ.tOne * σ.tTwo < 1 := by
   rw [tOne, tTwo, div_mul_div_comm, div_lt_one (by positivity)]
   nlinarith
 
-theorem im_sq_le_normSq (ζ : ℂ) : ζ.im ^ 2 ≤ normSq ζ := by
-  rw [normSq_apply]
-  nlinarith [sq_nonneg ζ.re]
-
 theorem etaTwo_pos {z : ℂ} (hz : 0 < z.im) : 0 < σ.etaTwo z := by
   unfold etaTwo
   split_ifs with h
@@ -64,7 +60,7 @@ theorem constK_le_coneHeight_mul (hθ : 0 < σ.θ₂) {z : ℂ} (hz : 0 < z.im) 
   rw [σ.vertexTwo_im_sq] at I2
   exact DifferentialGeometry.Analysis.le_mul_of_height_identities σ.sqrt_constK_pos (Real.sq_sqrt σ.constK_pos.le)
     (Geometry.Hyperbolic.coneHeight_pos σ.vertexOne_im_pos hz) (Geometry.Hyperbolic.coneHeight_pos hv₂ hz) (σ.fermiChart_im_pos hz)
-    (im_sq_le_normSq _) σ.tOne_pos.le σ.tOne_mul_tTwo_lt_one hg₁ hg₂ I1 I2
+    (by simpa [sq] using Complex.im_sq_le_normSq _) σ.tOne_pos.le σ.tOne_mul_tTwo_lt_one hg₁ hg₂ I1 I2
 
 theorem constK_le_coneHeight_mul_cuspZero (hθ : σ.θ₂ = 0) {z : ℂ} (hz : 0 < z.im) :
     σ.constK ≤ Geometry.Hyperbolic.coneHeight σ.vertexOne z * Geometry.Hyperbolic.cuspZeroHeight z := by
@@ -83,7 +79,7 @@ theorem constK_le_coneHeight_mul_cuspZero (hθ : σ.θ₂ = 0) {z : ℂ} (hz : 0
     linear_combination Geometry.Hyperbolic.cuspZeroHeight z * I2'
   exact DifferentialGeometry.Analysis.le_mul_of_height_identities σ.sqrt_constK_pos (Real.sq_sqrt σ.constK_pos.le)
     (Geometry.Hyperbolic.coneHeight_pos σ.vertexOne_im_pos hz) h0 (σ.fermiChart_im_pos hz)
-    (im_sq_le_normSq _) σ.tOne_pos.le (by simp) hg₁ (by rw [zero_mul]; positivity) I1 I2
+    (by simpa [sq] using Complex.im_sq_le_normSq _) σ.tOne_pos.le (by simp) hg₁ (by rw [zero_mul]; positivity) I1 I2
 
 theorem constK_le_coneHeight_mul_etaTwo {z : ℂ} (hz : 0 < z.im) :
     σ.constK ≤ Geometry.Hyperbolic.coneHeight σ.vertexOne z * σ.etaTwo z := by

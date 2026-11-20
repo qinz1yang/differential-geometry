@@ -193,13 +193,6 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.hasDerivAt_le
   rw [circ_zero] at h
   exact h
 
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.lensSwitch_deriv_nonpos {β β' : ℝ} (hβ : β < β') {x y : ℝ}
-    (h : y ≤ 0 ∨ β' < x ∨ x < β) : deriv (timeCutoff β β') x * y ≤ 0 := by
-  rcases h with h | h | h
-  · exact mul_nonpos_of_nonneg_of_nonpos (Analysis.Parabolic.Energy.deriv_timeCutoff_nonneg hβ x) h
-  · rw [Analysis.Parabolic.Energy.deriv_timeCutoff_eq_zero_of_gt hβ h, zero_mul]
-  · rw [Analysis.Parabolic.Energy.deriv_timeCutoff_eq_zero_of_lt hβ h, zero_mul]
-
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.exists_hasDerivAt_angleCornerOne_circ {a b β β' : ℝ} (hβ : β < β')
     {z : ℂ} (hz1 : z ∈ σ.domOne) (hz2 : z ∈ σ.domTwo)
     (hψ : 0 < ‖σ.rotOne z‖ + (σ.rotOne z).re)
@@ -215,7 +208,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.exists_hasDer
   obtain ⟨d₂, hd₂, h₂⟩ := σ.exists_hasDerivAt_angleTwoAtOne hz2 hpos2
   have hψd := σ.hasDerivAt_psiOne_circ hψ
   have hsw := σ.hasDerivAt_lensSwitch_circOne β β' z
-  have hsw' := _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.lensSwitch_deriv_nonpos hβ hlam
+  have hsw' := DifferentialGeometry.Analysis.Parabolic.Energy.timeCutoff_deriv_mul_nonpos hβ hlam
   set τ₀ := timeCutoff a b ‖z - σ.vertexOne‖ with hτ₀
   set sw' := deriv (timeCutoff β β') (σ.wallSide 2 z) * ((σ.rotTwo z).re - Real.sin σ.θ₃)
   have hΘγ : HasDerivAt (fun t => σ.angleCornerOne a b β β' (circ σ.vertexOne z t))

@@ -5,6 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldSpec
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldTopology
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentDomain
+public import DifferentialGeometry.Analysis.Complex.NormSq
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Algebra.AddConstMap.Basic
 public import Mathlib.Algebra.Category.ModuleCat.Biproducts
@@ -264,11 +265,6 @@ theorem isPreconnected_upperDisc {S : Set ℂ} (hS : ∀ c ∈ S, c.im = 0 ∧ �
           exact (sq_lt_sq₀ (by norm_num) (norm_nonneg _)).1 this
       · exact arcSet_subset hS hw
     · exact Complex.re_add_im u
-
-theorem norm_add_three_halves_of_im_eq_zero {u : ℂ} (h : u.im = 0) :
-    ‖u + 3 / 2‖ = |u.re + 3 / 2| := by
-  have e : u + 3 / 2 = ((u.re + 3 / 2 : ℝ) : ℂ) := Complex.ext (by simp) (by simp [h])
-  rw [e, Complex.norm_real, Real.norm_eq_abs]
 
 def wallZeroPt (y : ℝ) : ℂ := (y : ℂ) * I
 
@@ -805,7 +801,7 @@ theorem exists_wallZero_eq (hfc : ∀ z ∈ σ.triangle, ContinuousAt f z)
     obtain ⟨hz, hw⟩ := σ.wallZeroPt_mem (by rw [h, Real.sin_zero]; linarith) hy₀0
     have h1 := hδ _ hz (by rw [norm_wallZeroPt hy₀0.le]; exact hy₀δ)
     have h2 := hw0 _ hz hw
-    rw [norm_add_three_halves_of_im_eq_zero (hreal 0 _ hz hw), abs_of_nonpos (by linarith)] at h1
+    rw [DifferentialGeometry.Analysis.Complex.norm_add_ofReal_of_im_eq_zero (hreal 0 _ hz hw), abs_of_nonpos (by linarith)] at h1
     simp only [hg]
     linarith
   · have hθ : 0 < σ.θ₂ := lt_of_le_of_ne σ.θ₂_nonneg (Ne.symm h)
@@ -861,7 +857,7 @@ theorem exists_wallTwo_eq (hfc : ∀ z ∈ σ.triangle, ContinuousAt f z)
       exact (sq_lt_sq₀ (norm_nonneg _) hδ0.le).1 h2
     have h1 := hδ _ hz hn
     have h2 := hw2 _ hz hw
-    rw [norm_add_three_halves_of_im_eq_zero (hreal 2 _ hz hw), abs_of_nonneg (by linarith)] at h1
+    rw [DifferentialGeometry.Analysis.Complex.norm_add_ofReal_of_im_eq_zero (hreal 2 _ hz hw), abs_of_nonneg (by linarith)] at h1
     simp only [hg]
     linarith
   · have hθ : 0 < σ.θ₂ := lt_of_le_of_ne σ.θ₂_nonneg (Ne.symm h)
@@ -898,7 +894,7 @@ theorem bijOn_of_local {U : Set ℂ} {f : ℂ → ℂ} (hU : IsOpen U) (hTU : σ
     have hue : u = (u.re : ℂ) := Complex.ext (by simp) (by simp [him'])
     have hhole : σ.θ₂ = 0 → 1 / 2 < |u.re + 3 / 2| := fun h => by
       have := hu.2.2 h
-      rwa [norm_add_three_halves_of_im_eq_zero him'] at this
+      rwa [DifferentialGeometry.Analysis.Complex.norm_add_ofReal_of_im_eq_zero him'] at this
     obtain ⟨a1, a2⟩ := abs_lt.1 hu3
     rw [hue]
     rcases le_or_gt (3 / 2) u.re with h1 | h1

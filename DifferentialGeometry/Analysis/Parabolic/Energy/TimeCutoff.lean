@@ -140,6 +140,16 @@ theorem timeCutoff_deriv_mul_nonneg {β β' : ℝ} (hβ : β < β') {x y : ℝ}
     rw [hzero, zero_mul]
   · rw [deriv_timeCutoff_eq_zero_of_lt hβ h, zero_mul]
 
+theorem timeCutoff_deriv_mul_nonpos {β β' : ℝ} (hβ : β < β') {x y : ℝ}
+    (h : y ≤ 0 ∨ β' < x ∨ x < β) : deriv (timeCutoff β β') x * y ≤ 0 := by
+  rcases h with h | h | h
+  · exact mul_nonpos_of_nonneg_of_nonpos
+      (by
+        rw [(hasDerivAt_timeCutoff β β' x).deriv]
+        exact div_nonneg Real.smoothTransition.monotone.deriv_nonneg (sub_pos.mpr hβ).le) h
+  · rw [deriv_timeCutoff_eq_zero_of_gt hβ h, zero_mul]
+  · rw [deriv_timeCutoff_eq_zero_of_lt hβ h, zero_mul]
+
 theorem backwardTimeCutoff_eq_one_of_le
     {a b t : ℝ} (hab : a < b) (ht : t ≤ a) :
     backwardTimeCutoff a b t = 1 := by

@@ -15,7 +15,7 @@ public import Mathlib.Tactic.Linarith
 noncomputable section
 
 open Complex
-open scoped ContDiff
+open scoped ComplexConjugate ContDiff
 
 theorem HasDerivAt.normSq {γ : ℝ → ℂ} {V : ℂ} {t : ℝ} (hγ : HasDerivAt γ V t) :
     HasDerivAt (fun s => Complex.normSq (γ s))
@@ -41,6 +41,11 @@ theorem HasDerivAt.complex_re {γ : ℝ → ℂ} {V : ℂ} (hγ : HasDerivAt γ 
   refine (reCLM.hasFDerivAt.comp_hasDerivAt (0 : ℝ) hγ).congr_deriv ?_
   simp
 
+theorem HasDerivAt.complex_im {γ : ℝ → ℂ} {V : ℂ} (hγ : HasDerivAt γ V 0) :
+    HasDerivAt (fun t => (γ t).im) V.im 0 := by
+  refine (imCLM.hasFDerivAt.comp_hasDerivAt (0 : ℝ) hγ).congr_deriv ?_
+  simp
+
 namespace DifferentialGeometry.Analysis.Complex
 
 theorem norm_real_smul_circle_sq {r : ℝ} (hr : 0 ≤ r) (w : Circle) :
@@ -57,6 +62,15 @@ theorem norm_inv_smul_mul_circle_sq {r : ℝ} (hr : 0 ≤ r) (P : ℂ) (w : Circ
 theorem continuousAt_norm_add_re_comp {f : ℂ → ℂ} {z : ℂ} (hf : ContinuousAt f z) :
     ContinuousAt (fun u => ‖f u‖ + (f u).re) z :=
   (continuous_norm.continuousAt.comp hf).add (Complex.continuous_re.continuousAt.comp hf)
+
+theorem norm_add_ofReal_of_im_eq_zero {u : ℂ} (h : u.im = 0) :
+    ‖u + 3 / 2‖ = |u.re + 3 / 2| := by
+  have e : u + 3 / 2 = ((u.re + 3 / 2 : ℝ) : ℂ) := Complex.ext (by simp) (by simp [h])
+  rw [e, Complex.norm_real, Real.norm_eq_abs]
+
+theorem norm_neg_conj_sub (u : ℂ) : ‖-conj u - 3 / 2‖ = ‖u + 3 / 2‖ := by
+  rw [show -conj u - 3 / 2 = -conj (u + 3 / 2) by simp [map_ofNat]; ring, norm_neg,
+    Complex.norm_conj]
 
 theorem re_mul_sub_le (c z u : ℂ) : (c * u).re - ‖c‖ * ‖z - u‖ ≤ (c * z).re := by
   have h : (c * z).re = (c * u).re + (c * (z - u)).re := by

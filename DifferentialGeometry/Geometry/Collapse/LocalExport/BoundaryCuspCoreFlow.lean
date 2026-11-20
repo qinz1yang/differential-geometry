@@ -61,7 +61,7 @@ theorem mfderiv_coreLevelT_ne_zero_of_mem_closedStrip (hε : ε ≤ 1 / 1000)
     exact P.coreLevelT_eq_on_strip b u τ hy
   obtain ⟨w, hw1, hw2⟩ := P.exists_heightUnit b hε hband
   apply mfderiv_ne_zero_of_mvfderiv (w := w)
-  rw [mvfderiv_congr heq]
+  rw [DifferentialGeometry.Analysis.mvfderiv_congr heq]
   have hηd : MDifferentiableAt W.model 𝓘(ℝ, ℝ) (P.height b) x :=
     ((P.contMDiff_height b) x).mdifferentiableAt (by simp)
   have hud : MDifferentiableAt W.model 𝓘(ℝ, ℝ) u x := (hu x).mdifferentiableAt (by simp)

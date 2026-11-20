@@ -448,7 +448,7 @@ theorem exists_hasDerivAt_angleCornerOne {a b β β' : ℝ} (hβ : β < β') {z 
   set sw' := deriv (timeCutoff β β') (lensCoord σ z) *
     -(2 * (exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z).re / (1 - normSq (σ.rotOne z))) with hsw'
   have hsw0 : sw' ≤ 0 := by
-    apply Geometry.Euclidean.EuclidShape.lensSwitch_deriv_nonpos hβ
+    apply DifferentialGeometry.Analysis.Parabolic.Energy.timeCutoff_deriv_mul_nonpos hβ
     rcases hlam with hl | hl | hl
     · left
       have : 0 ≤ 2 * (exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z).re / (1 - normSq (σ.rotOne z)) :=

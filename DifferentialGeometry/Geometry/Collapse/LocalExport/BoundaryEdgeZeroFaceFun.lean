@@ -185,7 +185,7 @@ theorem exists_zeroFaceFun {Bs : Bases C.toChain}
     have hdef0 : Z.defFn k p = 0 := (hface_iff p).mp hpf
     have hreg : mvfderiv W.model (fun q => h (C.toChain.stageMap 1 q)) p ≠ 0 := by
       rw [DifferentialGeometry.Analysis.mvfderiv_congr_of_eventuallyEq hheq]
-      exact mvfderiv_ne_zero_iff.mpr (Z.defFn_regular k p hdef0)
+      exact DifferentialGeometry.Analysis.mvfderiv_ne_zero_iff.mpr (Z.defFn_regular k p hdef0)
     refine ⟨(Z.defFn_smooth k p).congr_of_eventuallyEq hheq, hreg, fun hT => ?_⟩
     have hyΩ : C.toChain.stageMap 1 p ∈ {z : BoundaryAmbient S.IntTag
         (Fin S.boundaryCollar.cusp.count) | (z (Sum.inl (S.zeroTag k))).snd ≠ 0} := hΩO p hpO

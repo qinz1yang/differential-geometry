@@ -152,7 +152,7 @@ theorem exists_cuspFaceFun {Bs : Bases C.toChain}
     have hF0 : F p = 0 := (hface_iff p hpn).mp hpf
     have hreg2 : mvfderiv W.model (fun q => h (C.toChain.stageMap 1 q)) p ≠ 0 := by
       rw [DifferentialGeometry.Analysis.mvfderiv_congr_of_eventuallyEq hheq]
-      exact mvfderiv_ne_zero_iff.mpr (hreg' p hpn hF0)
+      exact DifferentialGeometry.Analysis.mvfderiv_ne_zero_iff.mpr (hreg' p hpn hF0)
     refine ⟨(hsm'.contMDiffAt (near.isOpen.mem_nhds hpn)).congr_of_eventuallyEq hheq, hreg2,
       fun hT => ?_⟩
     have hhd : DifferentiableAt ℝ h (C.toChain.stageMap 1 p) :=
