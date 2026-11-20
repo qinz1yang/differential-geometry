@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.StarSum.TimeRecursion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.TailEvolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Data.UniformBounds
+public import DifferentialGeometry.Geometry.Metric.Family.UniformBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.SpeedBounds
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.ReloweringDifferenceNorm
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
@@ -1190,7 +1191,7 @@ private theorem forwardUniquenessVolSlab (g₁ : Real → SmoothRiemannianMetric
         (fun p : Real × M => chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
         (Icc a c ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) :=
     fun x₀ i j => (h1smooth x₀ i j).mono (Set.prod_mono hsub (Set.Subset.refl _))
-  obtain ⟨B, _, hB⟩ := ricciSlabSup (I := I) g₁ g₁ hres₁ hres₁
+  obtain ⟨B, _, hB⟩ := DifferentialGeometry.Geometry.Metric.Family.ricciNormSq_slabSup (I := I) g₁ g₁ hres₁ hres₁
   refine DifferentialGeometry.Geometry.Metric.Family.traceTimeDerivMetric_slabSup (I := I) g₁ (fun t ht x => ?_) (fun t ht x => hB t (Ioo_subset_Icc_self ht) x)
   exact forwardUniquenessTraceRd (I := I) g₁ (metricRicciAt (I := I) (g₁ t) x)
     (pde_hasDerivAt (I := I) g₁ h1pde ⟨ht.1, lt_trans ht.2 hc.2⟩ x)
@@ -1219,7 +1220,7 @@ theorem forwardUniquenessReactSlab (g₁ g₂ : Real → SmoothRiemannianMetric 
         (fun p : Real × M => chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
         (Icc a c ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) :=
     fun x₀ i j => (h1smooth x₀ i j).mono (Set.prod_mono hsub (Set.Subset.refl _))
-  obtain ⟨Λric, _, hΛ⟩ := ricciSlabSup (I := I) g₁ g₁ hres₁ hres₁
+  obtain ⟨Λric, _, hΛ⟩ := DifferentialGeometry.Geometry.Metric.Family.ricciNormSq_slabSup (I := I) g₁ g₁ hres₁ hres₁
   exact reactSlabLe (I := I) g₁ g₂
     (fun t ht x X Y => pde_hasDerivAt (I := I) g₁ h1pde ⟨ht.1, lt_trans ht.2 hc.2⟩ x X Y)
     (fun t ht x => hΛ t (Ioo_subset_Icc_self ht) x)
@@ -1336,7 +1337,7 @@ theorem forwardUniquenessRemSlab [CompactSpace M] (g₁ g₂ : Real → SmoothRi
   obtain ⟨BR2, hBR20, hBR2⟩ := DifferentialGeometry.Geometry.Metric.Family.rm04_slabSup (I := I) g₁ g₂ g₂ hres₁ hres₂ hres₂
   obtain ⟨BP, hBP0, hBP⟩ := DifferentialGeometry.Geometry.Metric.Family.rm04_slabSup (I := I) g₁ g₁ g₂ hres₁ hres₁ hres₂
   obtain ⟨BRic21, hBRic210, hBRic21⟩ :=
-    ricciSlabSup (I := I) g₁ g₂ hres₁ hres₂
+    DifferentialGeometry.Geometry.Metric.Family.ricciNormSq_slabSup (I := I) g₁ g₂ hres₁ hres₂
   obtain ⟨B5, hB50, hB5⟩ :=
     DifferentialGeometry.Geometry.Metric.Family.crossRm1_slabSup (I := I) g₁ g₂ g₂ g₂ hres₁ hres₂ hres₂ hres₂
   obtain ⟨B6, hB60, hB6⟩ :=
@@ -1348,7 +1349,7 @@ theorem forwardUniquenessRemSlab [CompactSpace M] (g₁ g₂ : Real → SmoothRi
   obtain ⟨BR2g2, hBR2g20, hBR2g2⟩ :=
     DifferentialGeometry.Geometry.Metric.Family.rm04_slabSup (I := I) g₂ g₂ g₂ hres₂ hres₂ hres₂
   obtain ⟨BRic2g2, hBRic2g20, hBRic2g2⟩ :=
-    ricciSlabSup (I := I) g₂ g₂ hres₂ hres₂
+    DifferentialGeometry.Geometry.Metric.Family.ricciNormSq_slabSup (I := I) g₂ g₂ hres₂ hres₂
   obtain ⟨B6g2, hB6g20, hB6g2⟩ :=
     DifferentialGeometry.Geometry.Metric.Family.crossRm2_slabSup (I := I) g₂ g₂ g₂ g₂ hres₂ hres₂ hres₂ hres₂
   obtain ⟨Background, _, hBackground⟩ := DifferentialGeometry.Geometry.Metric.Family.metricNormSq_slabSup (I := I) g₁ g₂ hres₁ hres₂
@@ -1950,10 +1951,10 @@ theorem forwardUniquenessAdotSlab (g₁ g₂ : Real → SmoothRiemannianMetric I
         (fun p : Real × M => chartGramMatrix (I := I) (g₂ p.1) x₀ p.2 i j)
         (Icc a c ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) :=
     fun x₀ i j => (h2smooth x₀ i j).mono (Set.prod_mono hsub (Set.Subset.refl _))
-  obtain ⟨Λric, hΛric0, hΛric⟩ := ricciSlabSup (I := I) g₁ g₁ hres₁ hres₁
+  obtain ⟨Λric, hΛric0, hΛric⟩ := DifferentialGeometry.Geometry.Metric.Family.ricciNormSq_slabSup (I := I) g₁ g₁ hres₁ hres₁
   obtain ⟨Λ, hΛ0, hΛ⟩ := DifferentialGeometry.Geometry.Metric.Family.exists_metric_le_mul_on_compact_time (I := I) g₁ g₂ hres₁ hres₂
   obtain ⟨B₁, hB₁0, hB₁⟩ := DifferentialGeometry.Geometry.Metric.Family.nablaRic_slabSup (I := I) g₁ g₂ hres₁ hres₂
-  obtain ⟨B₃, hB₃0, hB₃⟩ := ricciSlabSup (I := I) g₁ g₂ hres₁ hres₂
+  obtain ⟨B₃, hB₃0, hB₃⟩ := DifferentialGeometry.Geometry.Metric.Family.ricciNormSq_slabSup (I := I) g₁ g₂ hres₁ hres₂
   let K : Real := 2 * (200 * ((Module.finrank Real E : Real) ^ 6 + 1))
   let L : Real := (1 + Λ) ^ 2 * (B₁ + B₃)
   let C_A : Real := max (8 * Λric + K * L) K

@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarDeriv
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.SpeedBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.WindowSolutionMap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Data.UniformBounds
+public import DifferentialGeometry.Geometry.Metric.Family.UniformBounds
 public import DifferentialGeometry.Geometry.Metric.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -181,7 +182,7 @@ private theorem exists_slab_gradient_ricci_bounds [CompactSpace M]
           (S.base.metric p.1) x₀ p.2 i j)
         (Icc a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := fun x₀ i j =>
     chartGramMatrix_joint_contMDiffOn S.base.metric (Icc a b) hmetric x₀ i j
-  obtain ⟨BR, -, hric⟩ := ricciSlabSup (a := a) (c := b) S.base.metric S.base.metric hgram hgram
+  obtain ⟨BR, -, hric⟩ := DifferentialGeometry.Geometry.Metric.Family.ricciNormSq_slabSup (a := a) (c := b) S.base.metric S.base.metric hgram hgram
   obtain ⟨B1, -, hnab⟩ :=
     nablaKRmSlabSup (a := a) (c := b) S.base.metric S.base.metric hgram hgram 1
   refine ⟨(Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt B1, (Module.finrank ℝ E : ℝ) * Real.sqrt BR,

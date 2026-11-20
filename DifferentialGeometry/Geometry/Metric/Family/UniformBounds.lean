@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
 public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.ManifoldComponents
 public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.Regularity
 public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
@@ -186,6 +187,25 @@ theorem rm04_slabSup (gN gL gC : Real → SmoothRiemannianMetric I M)
     (fun t x => CovariantDerivative.riemannCurvature04At (I := I) (gL t)
       (metricCov (I := I) (gC t)) (metricCov_smooth (I := I) (gC t)) x) hgramN
     (fun x₀ K _ ht => DifferentialGeometry.Geometry.Curvature.riemann04_chart_jointContMDiffOn (I := I) gL gC x₀ (hgramL x₀) (hgramC x₀) K ht)
+
+
+omit [NeZero (Module.finrank ℝ E)] in
+theorem ricciNormSq_slabSup (g₁ g₂ : Real → SmoothRiemannianMetric I M)
+    (hgram₁ : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
+      ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
+        (fun p : Real × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
+        (Icc a c ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
+    (hgram₂ : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
+      ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
+        (fun p : Real × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₂ p.1) x₀ p.2 i j)
+        (Icc a c ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) :
+    ∃ B : Real, 0 ≤ B ∧ ∀ t ∈ Icc a c, ∀ x : M,
+      normSq0S (I := I) (g₁ t) x 2 (metricRicciAt (I := I) (g₂ t) x) ≤ B := by
+  obtain ⟨B, hB0, hB⟩ := DifferentialGeometry.Geometry.Metric.Family.rm04_slabSup (I := I) g₁ g₁ g₂ hgram₁ hgram₁ hgram₂
+  have hpow : (0 : Real) ≤ (Module.finrank Real E : Real) ^ 4 := by positivity
+  refine ⟨(Module.finrank Real E : Real) ^ 4 * B, mul_nonneg hpow hB0, fun t ht x => ?_⟩
+  exact (ricciSq_le_riemannCurvature04At (I := I) (g₁ t) (g₂ t) x).trans
+    (mul_le_mul_of_nonneg_left (hB t ht x) hpow)
 
 
 omit [NeZero (Module.finrank ℝ E)] in
