@@ -29487,6 +29487,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Landing
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.LandingSphere
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Layers
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Layers.Defs
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.LocalCornerDescent
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.LocalFacesAtFrontier
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.LocalFacesFiniteComponents
