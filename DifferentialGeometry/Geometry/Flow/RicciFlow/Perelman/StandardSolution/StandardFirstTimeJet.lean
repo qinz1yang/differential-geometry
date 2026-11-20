@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Equation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.SourceEstimates
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ClosedInitialRicciEquation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.LifetimeInterval
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardClosedReferenceBounds
 public import DifferentialGeometry.Geometry.Metric.Family.EndpointDerivative
 import all Mathlib.Algebra.CharZero.Defs

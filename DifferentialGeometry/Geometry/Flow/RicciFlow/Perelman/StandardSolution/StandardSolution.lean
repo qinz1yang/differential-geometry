@@ -1,11 +1,10 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.LifetimeInterval
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.LifetimeInterval
 public import DifferentialGeometry.Geometry.Neck.StandardCapMetric
 
 @[expose] public section
 
-set_option autoImplicit false
 noncomputable section
 open Set Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
