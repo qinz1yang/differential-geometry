@@ -22,7 +22,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffRecord
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParameterCompatibility
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SelectorCompatibility
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallDeltaRecords
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaTimeConstantSelection
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelOuterGates
 
 @[expose] public section
 
@@ -317,13 +317,13 @@ theorem canonicalLateTimeCore_of_gap_resolvents_and_collar
   have hcan₁ := DifferentialGeometry.RicciFlow.LongTime.historyCanonicalSupply_mono_all
     (DifferentialGeometry.RicciFlow.LongTime.hcan1_of_scrsPlus_fine hS hfine F q hF hq) le_rfl
     (DifferentialGeometry.RicciFlow.LongTime.p6FineEta_lt_eleventh Γ)
-    (DifferentialGeometry.RicciFlow.LongTime.p6BadC_le_p6Bad.{u} Γ)
-    (DifferentialGeometry.RicciFlow.LongTime.p6BadC_le_p6Bad.{u} Γ)
+    (le_max_left _ _ : p6BadC.{u} Γ ≤ p6Bad.{u} Γ)
+    (le_max_left _ _ : p6BadC.{u} Γ ≤ p6Bad.{u} Γ)
   obtain ⟨hcb, hL1, hL2, -⟩ := hrestP_bad_numerics.{u} Γ
     (C1 := firstClosedTermCeiling.{u} retainedFirstParameter.{u} Γ) (C2 := secondClosedTermCeiling.{u} retainedSecondParameter.{u} Γ)
     (Ctime := retainedTimeCeiling.{u} Γ) le_rfl le_rfl le_rfl
   have hdom := DifferentialGeometry.RicciFlow.LongTime.badConstant_bounds_first_and_secondCeilings.{u} Γ
-  have hc1 := DifferentialGeometry.RicciFlow.LongTime.one_le_p6Bad.{u} Γ
+  have hc1 := DifferentialGeometry.RicciFlow.LongTime.one_le_badConstant.{u} Γ
   have hC1f : 1 ≤ max (p6Bad.{u} Γ) 9 + Real.sqrt (p6Bad.{u} Γ) :=
     le_add_of_le_of_nonneg (le_trans (by norm_num) (le_max_right _ _)) (Real.sqrt_nonneg _)
   have hC2f : 1 ≤ 1200 * p6Bad.{u} Γ := by linarith only [hc1]
@@ -397,10 +397,10 @@ theorem canonicalLateTimeCore_of_gap_resolvents_and_collar
   have hbwRec : ∀ n, recentThr hrcs n ≤ T₀ n :=
     fun n => (le_max_right _ _).trans ((le_max_right _ _).trans ((le_max_right _ _).trans (hbw n)))
   have hCtt : Γf.Ctime ≤ retainedTimeCeiling.{u} Γ :=
-    (DifferentialGeometry.RicciFlow.LongTime.fine_Ctime_le_p6Ctime hfine).trans
+    (le_max_of_le_left hfine.2.2.2).trans
       (DifferentialGeometry.RicciFlow.LongTime.standardTimeCeiling_le_retainedTimeCeiling.{u} Γ)
   have hC2pos : (0 : ℝ) ≤ secondClosedTermCeiling.{u} retainedSecondParameter.{u} Γ := by
-    have h1 := DifferentialGeometry.RicciFlow.LongTime.one_le_p6Bad.{u} Γ
+    have h1 := DifferentialGeometry.RicciFlow.LongTime.one_le_badConstant.{u} Γ
     have h2 : 1200000 * p6Bad.{u} Γ ≤ retainedSecondParameter.{u} Γ :=
       (le_max_left _ _).trans (le_max_right _ _)
     have h3 := DifferentialGeometry.RicciFlow.LongTime.additional_term_le_second_closed_term_ceiling.{u} retainedSecondParameter.{u} Γ

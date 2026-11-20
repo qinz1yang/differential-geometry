@@ -77,7 +77,7 @@ theorem standardTimeCeiling_le_extendedTimeCeiling (Γ : ClosedBirthConstants) :
 
 theorem birthTime_le_extendedTimeCeiling (Γ : ClosedBirthConstants) :
     Γ.Ctime ≤ extendedTimeCeiling.{u} Γ :=
-  (Ctime_le_p6Ctime.{u} Γ).trans (standardTimeCeiling_le_extendedTimeCeiling Γ)
+  (timeConstant_le_twoLevelTimeBound.{u} Γ).trans (standardTimeCeiling_le_extendedTimeCeiling Γ)
 
 theorem surgeryFirstCeiling_le_extendedFirstCeilingTerm (Γ : ClosedBirthConstants) :
     surgeryFirstCeiling.{u} Γ ≤ firstClosedTermCeiling.{u} extendedFirstCeilingTerm.{u} Γ := le_max_left _ _
@@ -141,7 +141,7 @@ theorem coarseCanonicalConstant_fineEta_le_badSpatialWitnessCeiling (Γ : Closed
   (coarseCanonicalConstant_le_coarseSpatialWitnessCeiling _).trans (coarseSpatialWitnessCeiling_fineEta_le_badSpatialWitnessCeiling Γ)
 
 theorem one_le_badSpatialWitnessCeiling (Γ : ClosedBirthConstants) : 1 ≤ badSpatialWitnessCeiling.{u} Γ :=
-  (one_le_p6BadC.{u} Γ).trans (badConstant_le_badSpatialWitnessCeiling Γ)
+  (((one_le_first_ceiling.{u} Γ).trans (firstCeiling_le_badPointConstant Γ))).trans (badConstant_le_badSpatialWitnessCeiling Γ)
 
 theorem surgeryFirstCeiling_le_badSpatialWitnessCeiling (Γ : ClosedBirthConstants) :
     surgeryFirstCeiling.{u} Γ ≤ badSpatialWitnessCeiling.{u} Γ :=
@@ -184,7 +184,7 @@ theorem badTime_le_extendedTimeCeiling (Γ : ClosedBirthConstants) :
 
 theorem coarseTime_le_extendedTimeCeiling (Γ : ClosedBirthConstants) :
     (p6CoarseC.{u} Γ.epsilon).toNNReal ≤ extendedTimeCeiling.{u} Γ :=
-  le_extendedTimeCeiling_of_le_baseTime (coarseTime_le_p6Ctime.{u} Γ)
+  le_extendedTimeCeiling_of_le_baseTime ((toNNReal_le_twoLevelTimeBound Γ (coarseCanonicalConstant_le_firstClosedTermCeiling_at_standard Γ)))
 
 theorem coarse_le_extendedFirstCeiling (Γ : ClosedBirthConstants) :
     p6CoarseC.{u} Γ.epsilon ≤ firstClosedTermCeiling.{u} extendedFirstCeilingTerm.{u} Γ :=

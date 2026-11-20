@@ -34,7 +34,7 @@ def htransMBad (Γ : ClosedBirthConstants) : ℝ :=
   min (1 / 20) (1 / (10 * p6BadC.{u} Γ * Real.sqrt (p6BadC.{u} Γ)))
 
 theorem htransMBad_pos (Γ : ClosedBirthConstants) : 0 < htransMBad.{u} Γ := by
-  have h1 := one_le_p6BadC.{u} Γ
+  have h1 := ((one_le_first_ceiling.{u} Γ).trans (firstCeiling_le_badPointConstant Γ))
   have hs : 0 < Real.sqrt (p6BadC.{u} Γ) := Real.sqrt_pos.mpr (by linarith)
   have hc : 0 < 10 * p6BadC.{u} Γ * Real.sqrt (p6BadC.{u} Γ) :=
     mul_pos (mul_pos (by norm_num) (by linarith)) hs
@@ -63,7 +63,7 @@ theorem htrans_bad (Γ : ClosedBirthConstants) {P : OrientedThreeStage.{u}} {g :
           W.capTubeHasNeckChart (p6FineEta Γ.epsilon) :=
   htrans_of_transfers (F := F) (kk := kk) Γ.epsilon_pos
     (p6FineEta_pos Γ.epsilon_pos) (thirteenK_mul_fineEta_le Γ.epsilon)
-    (smallEta_le_backgroundJetSmallness Γ.epsilon) (one_le_p6BadC.{u} Γ) (one_le_p6BadC.{u} Γ)
+    (smallEta_le_backgroundJetSmallness Γ.epsilon) (((one_le_first_ceiling.{u} Γ).trans (firstCeiling_le_badPointConstant Γ))) (((one_le_first_ceiling.{u} Γ).trans (firstCeiling_le_badPointConstant Γ)))
     le_rfl le_rfl (min_le_left _ _) (min_le_right _ _) (hdomL_bad.{u} Γ).1
     (by linarith [(hdomL_bad.{u} Γ).2]) htube
 

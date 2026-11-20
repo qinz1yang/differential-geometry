@@ -718,7 +718,7 @@ theorem neckScaleLowerBound_and_tracedRegion_of_driver :
       DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow_hasCanonicalWindow _ (hlink' i hi b),
       fun i hi b => (hrel i hi).2.2.2.2.1 b⟩
   have hTD := timeDerivativeSupply_mono hTD₀
-    (((DifferentialGeometry.RicciFlow.LongTime.fine_Ctime_le_p6Ctime.{u} hfine).trans
+    (((le_max_of_le_left hfine.2.2.2).trans
       (DifferentialGeometry.RicciFlow.LongTime.standardTimeCeiling_le_extendedTimeCeiling.{u} Γ)).trans_eq hCt.symm)
   have hsupA := DifferentialGeometry.RicciFlow.LongTime.exists_kappaSeedWindowFwd_rescaled_of_certifiedTower (hεP6' Γ Γf) hcol T hcert F q₀ hF h2
     hacc hrad hord

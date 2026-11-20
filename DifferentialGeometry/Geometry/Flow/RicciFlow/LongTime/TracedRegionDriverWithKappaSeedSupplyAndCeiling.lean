@@ -719,7 +719,7 @@ theorem traced_region_before_regular_crossing_of_driver_with_kappa_seed_supply_a
       DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow_hasCanonicalWindow _ (hlink' i hi b),
       fun i hi b => (hrel i hi).2.2.2.2.1 b⟩
   have hTD := timeDerivativeSupply_mono hTD₀
-    (((DifferentialGeometry.RicciFlow.LongTime.fine_Ctime_le_p6Ctime.{u} hfine).trans
+    (((le_max_of_le_left hfine.2.2.2).trans
       (DifferentialGeometry.RicciFlow.LongTime.standardTimeCeiling_le_retainedTimeCeiling.{u} Γ)).trans_eq hCt.symm)
   have hsupA := hfr q₀ h2
   have hdq : ∀ x : ℝ, 0 ≤ x → q₀.neckRadius x = q.neckRadius x := fun x hx =>

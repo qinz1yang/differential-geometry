@@ -125,6 +125,6 @@ theorem fine_constants_for_spine {Γ Γf : ClosedBirthConstants}
       Γf.Ctime ≤ p6Ctime.{u} Γ ∧ Γ.epsilon ≤ coneAccuracy :=
   ⟨hfine.2.1.trans (first_ceiling_le_first_closed_term_ceiling firstStandardAdditionalCeiling.{u} Γ),
     hfine.2.2.1.trans (second_ceiling_le_second_closed_term_ceiling secondStandardAdditionalCeiling.{u} Γ),
-    hfine.2.2.2.trans (Ctime_le_p6Ctime Γ), Γ.epsilon_cone⟩
+    hfine.2.2.2.trans (timeConstant_le_twoLevelTimeBound Γ), Γ.epsilon_cone⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

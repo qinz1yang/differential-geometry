@@ -102,7 +102,7 @@ theorem hmargin_slot (P : OrientedThreeStage.{u}) (g : P.Metric)
   obtain ⟨-, hcanS, -, -⟩ := DifferentialGeometry.RicciFlow.LongTime.outerSupply_twoLevel hS hfine F q₀ hF hq₀
     (DifferentialGeometry.RicciFlow.LongTime.first_ceiling_le_first_closed_term_ceiling LongTime.firstStandardAdditionalCeiling.{u} Γ)
     (DifferentialGeometry.RicciFlow.LongTime.second_ceiling_le_second_closed_term_ceiling LongTime.secondStandardAdditionalCeiling.{u} Γ)
-    (DifferentialGeometry.RicciFlow.LongTime.Ctime_le_p6Ctime.{u} Γ)
+    (DifferentialGeometry.RicciFlow.LongTime.timeConstant_le_twoLevelTimeBound.{u} Γ)
   have hΓ : Γ.epsilon < 1 / 11 := by
     have := Γ.epsilon_small
     linarith

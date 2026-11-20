@@ -297,9 +297,7 @@ theorem false_of_joint_prefix_event_and_local_canonical_cutoff_supply_with_witne
   exact hB (η₁ := LongTime.p6FineEta ε) hη hε hεW hεX hεN hεcone
     (C1₁ := LongTime.p6Coarse.{u} (LongTime.p6FineEta ε))
     (C2₁ := LongTime.p6Coarse.{u} (LongTime.p6FineEta ε))
-    (Ctime₁ := (LongTime.p6Coarse.{u} (LongTime.p6FineEta ε)).toNNReal) (LongTime.p6CoarseC_le_p6Coarse
-      _) (LongTime.p6CoarseC_le_p6Coarse _) (Real.toNNReal_le_toNNReal (LongTime.p6CoarseC_le_p6Coarse
-        _)) hC2'
+    (Ctime₁ := (LongTime.p6Coarse.{u} (LongTime.p6FineEta ε)).toNNReal) ((le_max_left _ _)) ((le_max_left _ _)) (Real.toNNReal_le_toNNReal ((le_max_left _ _))) hC2'
 
 theorem false_of_joint_prefix_terminal_slab_and_local_canonical_cutoff_supply_with_witness_ceilings
     (hkerF8 : KernelDecT.{u}) {ε : ℝ} (hε : 0 < ε) (hsmall : ε < 1 / 11)
@@ -624,8 +622,8 @@ theorem false_of_joint_prefix_terminal_slab_and_local_canonical_cutoff_supply_wi
       (LongTime.p6Coarse.{u} (LongTime.p6FineEta ε))
       (LongTime.p6Coarse.{u} (LongTime.p6FineEta ε))
       (LongTime.p6Coarse.{u} (LongTime.p6FineEta ε)).toNNReal
-      (LongTime.p6CoarseC_le_p6Coarse _) (LongTime.p6CoarseC_le_p6Coarse _)
-      (Real.toNNReal_le_toNNReal (LongTime.p6CoarseC_le_p6Coarse _))
+      ((le_max_left _ _)) ((le_max_left _ _))
+      (Real.toNNReal_le_toNNReal ((le_max_left _ _)))
       C1 C2 Ctime hC2' P g F q T₀ Qt hgapJF8
   exact h
 

@@ -76,7 +76,7 @@ theorem standardTimeCeiling_le_retainedTimeCeiling (Γ : ClosedBirthConstants) :
 
 theorem birthTime_le_retainedTimeCeiling (Γ : ClosedBirthConstants) :
     Γ.Ctime ≤ retainedTimeCeiling.{u} Γ :=
-  (Ctime_le_p6Ctime.{u} Γ).trans (standardTimeCeiling_le_retainedTimeCeiling Γ)
+  (timeConstant_le_twoLevelTimeBound.{u} Γ).trans (standardTimeCeiling_le_retainedTimeCeiling Γ)
 
 theorem firstCeiling_le_retainedFirstCeiling (Γ : ClosedBirthConstants) :
     surgeryFirstCeiling.{u} Γ ≤ firstClosedTermCeiling.{u} retainedFirstParameter.{u} Γ := le_max_left _ _
@@ -129,26 +129,23 @@ theorem combinedTimeCeiling_le_toNNReal_coarseCeiling (η : ℝ) :
   have h := Real.toNNReal_le_toNNReal (combinedTimeCeiling_le_coarseCeiling.{u} η)
   rwa [Real.toNNReal_coe] at h
 
-theorem p6BadC_le_p6Bad (Γ : ClosedBirthConstants) :
-    p6BadC.{u} Γ ≤ p6Bad.{u} Γ := le_max_left _ _
-
 theorem coarseCeiling_fineEta_le_badConstant (Γ : ClosedBirthConstants) :
     p6Coarse.{u} (p6FineEta Γ.epsilon) ≤ p6Bad.{u} Γ := le_max_right _ _
 
-theorem coarseFine_le_p6Bad (Γ : ClosedBirthConstants) :
+theorem coarseConstant_fineEta_le_badConstant (Γ : ClosedBirthConstants) :
     p6CoarseC.{u} (p6FineEta Γ.epsilon) ≤ p6Bad.{u} Γ :=
   (p6CoarseC_le_p6Coarse _).trans (coarseCeiling_fineEta_le_badConstant Γ)
 
-theorem one_le_p6Bad (Γ : ClosedBirthConstants) : 1 ≤ p6Bad.{u} Γ :=
-  (one_le_p6BadC.{u} Γ).trans (p6BadC_le_p6Bad Γ)
+theorem one_le_badConstant (Γ : ClosedBirthConstants) : 1 ≤ p6Bad.{u} Γ :=
+  (((one_le_first_ceiling.{u} Γ).trans (firstCeiling_le_badPointConstant Γ))).trans ((le_max_left _ _))
 
 theorem firstCeiling_le_badConstant (Γ : ClosedBirthConstants) :
     surgeryFirstCeiling.{u} Γ ≤ p6Bad.{u} Γ :=
-  (firstCeiling_le_badPointConstant.{u} Γ).trans (p6BadC_le_p6Bad Γ)
+  (firstCeiling_le_badPointConstant.{u} Γ).trans ((le_max_left _ _))
 
 theorem secondCeiling_le_badConstant (Γ : ClosedBirthConstants) :
     surgerySecondCeiling.{u} Γ ≤ p6Bad.{u} Γ :=
-  (secondCeiling_le_badPointConstant.{u} Γ).trans (p6BadC_le_p6Bad Γ)
+  (secondCeiling_le_badPointConstant.{u} Γ).trans ((le_max_left _ _))
 
 theorem two_mul_badConstant_le_retainedFirstParameter (Γ : ClosedBirthConstants) :
     2 * (max (p6Bad.{u} Γ) 9 + Real.sqrt (p6Bad.{u} Γ)) ≤ retainedFirstParameter.{u} Γ :=
@@ -169,7 +166,7 @@ theorem badConstant_le_firstCeiling (Γ : ClosedBirthConstants) :
 theorem badConstant_le_retainedSecondCeiling (Γ : ClosedBirthConstants) :
     p6Bad.{u} Γ ≤ secondClosedTermCeiling.{u} retainedSecondParameter.{u} Γ := by
   have h := (mul_1200000_badConstant_le_retainedSecondParameter.{u} Γ).trans (additional_term_le_second_closed_term_ceiling retainedSecondParameter.{u} Γ)
-  have h1 := one_le_p6Bad.{u} Γ
+  have h1 := one_le_badConstant.{u} Γ
   linarith
 
 theorem toNNReal_le_retainedTimeCeiling (Γ : ClosedBirthConstants) {x : ℝ}
@@ -183,7 +180,7 @@ theorem badConstant_toNNReal_le_retainedTimeCeiling (Γ : ClosedBirthConstants) 
 
 theorem coarseConstant_toNNReal_le_retainedTimeCeiling (Γ : ClosedBirthConstants) :
     (p6CoarseC.{u} Γ.epsilon).toNNReal ≤ retainedTimeCeiling.{u} Γ :=
-  le_retainedTimeCeiling_of_le_standard (coarseTime_le_p6Ctime.{u} Γ)
+  le_retainedTimeCeiling_of_le_standard ((toNNReal_le_twoLevelTimeBound Γ (coarseCanonicalConstant_le_firstClosedTermCeiling_at_standard Γ)))
 
 theorem coarse_le (Γ : ClosedBirthConstants) :
     p6CoarseC.{u} Γ.epsilon ≤ firstClosedTermCeiling.{u} retainedFirstParameter.{u} Γ :=
@@ -206,7 +203,7 @@ theorem coarseCeiling_fineEta_toNNReal_le_retainedTimeCeiling (Γ : ClosedBirthC
 theorem coarseConstant_fineEta_toNNReal_le_retainedTimeCeiling (Γ : ClosedBirthConstants) :
     (p6CoarseC.{u} (p6FineEta Γ.epsilon)).toNNReal ≤ retainedTimeCeiling.{u} Γ :=
   toNNReal_le_retainedTimeCeiling Γ
-    ((coarseFine_le_p6Bad Γ).trans (badConstant_le_firstCeiling Γ))
+    ((coarseConstant_fineEta_le_badConstant Γ).trans (badConstant_le_firstCeiling Γ))
 
 theorem retainedTwoLevelDomination (Γ : ClosedBirthConstants) :
     p6Bad.{u} Γ ≤ firstClosedTermCeiling.{u} retainedFirstParameter.{u} Γ ∧
@@ -232,7 +229,7 @@ def retainedTransitionMargin (Γ : ClosedBirthConstants) : ℝ :=
   min (1 / 20) (1 / (10 * p6Bad.{u} Γ * Real.sqrt (p6Bad.{u} Γ)))
 
 theorem retainedTransitionMargin_pos (Γ : ClosedBirthConstants) : 0 < retainedTransitionMargin.{u} Γ := by
-  have h1 := one_le_p6Bad.{u} Γ
+  have h1 := one_le_badConstant.{u} Γ
   have hs : 0 < Real.sqrt (p6Bad.{u} Γ) := Real.sqrt_pos.mpr (by linarith)
   have hc : 0 < 10 * p6Bad.{u} Γ * Real.sqrt (p6Bad.{u} Γ) := by positivity
   exact lt_min (by norm_num) (by positivity)

@@ -115,7 +115,7 @@ theorem hsupply_of_scrs (P : OrientedThreeStage.{u}) (g : P.Metric)
   obtain ⟨-, hcanS, -, hTD⟩ := DifferentialGeometry.RicciFlow.LongTime.outerSupply_twoLevel hS hfine F q₀ hF hq₀
     (DifferentialGeometry.RicciFlow.LongTime.first_ceiling_le_first_closed_term_ceiling LongTime.firstStandardAdditionalCeiling.{u} Γ)
     (DifferentialGeometry.RicciFlow.LongTime.second_ceiling_le_second_closed_term_ceiling LongTime.secondStandardAdditionalCeiling.{u} Γ)
-    (DifferentialGeometry.RicciFlow.LongTime.Ctime_le_p6Ctime.{u} Γ)
+    (DifferentialGeometry.RicciFlow.LongTime.timeConstant_le_twoLevelTimeBound.{u} Γ)
   have hceil : ∀ k, R k ≤ c k * (q₀.neckRadius (c k * σ k) ^ 2)⁻¹ := fun k => by
     have h := (Kh k).ceiling_of_not_good (nr := (q₀.rescale (c k) (hc k)).neckRadius)
       ((F.tower.history (ind k)).canonical_rescale (hc k) (hcanS (ind k)))

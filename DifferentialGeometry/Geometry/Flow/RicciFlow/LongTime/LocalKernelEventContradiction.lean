@@ -295,9 +295,7 @@ theorem false_of_joint_prefix_and_local_kernel_event_with_refined_ceiling :
   exact hdata.2.2.2.2.2 (η₁ := LongTime.p6FineEta ε) hη hε hεW hεX hεN hεcone
     (C1₁ := LongTime.p6Coarse.{u} (LongTime.p6FineEta ε))
     (C2₁ := LongTime.p6Coarse.{u} (LongTime.p6FineEta ε))
-    (Ctime₁ := (LongTime.p6Coarse.{u} (LongTime.p6FineEta ε)).toNNReal) (LongTime.p6CoarseC_le_p6Coarse
-      _) (LongTime.p6CoarseC_le_p6Coarse _) (Real.toNNReal_le_toNNReal (LongTime.p6CoarseC_le_p6Coarse
-        _)) (C1 := C1) (C2 := C2) (Ctime := Ctime) hC2' (P := P) (g := g) (F := F)
+    (Ctime₁ := (LongTime.p6Coarse.{u} (LongTime.p6FineEta ε)).toNNReal) ((le_max_left _ _)) ((le_max_left _ _)) (Real.toNNReal_le_toNNReal ((le_max_left _ _))) (C1 := C1) (C2 := C2) (Ctime := Ctime) hC2' (P := P) (g := g) (F := F)
     (q := q)
 
 end ObservedHistory

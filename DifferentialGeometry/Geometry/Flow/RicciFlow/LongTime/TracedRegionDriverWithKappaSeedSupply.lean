@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BadTransitionPersistence
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaTimeConstantSelection
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelOuterGates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PinchingDriverGate
 
 @[expose] public section
@@ -732,7 +732,7 @@ theorem hTRs_of_driver_gate :
       DifferentialGeometry.RicciFlow.LongTime.linkedCanonicalWindow_hasCanonicalWindow _ (hlink' i hi b),
       fun i hi b => (hrel i hi).2.2.2.2.1 b⟩
   have hTD := timeDerivativeSupply_mono hTD₀
-    ((DifferentialGeometry.RicciFlow.LongTime.fine_Ctime_le_p6Ctime.{u} hfine).trans_eq hCt.symm)
+    ((le_max_of_le_left hfine.2.2.2).trans_eq hCt.symm)
   have hsupA := hfr q₀ h2
   have hdq : ∀ x : ℝ, 0 ≤ x → q₀.neckRadius x = q.neckRadius x := fun x hx =>
     (h2 x hx).2.trans (hq x hx).2.symm

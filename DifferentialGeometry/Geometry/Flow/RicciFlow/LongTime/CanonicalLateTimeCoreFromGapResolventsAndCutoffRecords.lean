@@ -18,7 +18,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffRecord
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParameterCompatibility
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SelectorCompatibility
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallDeltaRecords
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaTimeConstantSelection
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelOuterGates
 
 @[expose] public section
 

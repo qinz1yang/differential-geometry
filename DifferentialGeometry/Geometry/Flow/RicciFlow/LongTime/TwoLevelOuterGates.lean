@@ -27,7 +27,7 @@ universe u
 def p6Ctime (Γ : ClosedBirthConstants) : ℝ≥0 :=
   max Γ.Ctime (firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ).toNNReal
 
-theorem Ctime_le_p6Ctime (Γ : ClosedBirthConstants) :
+theorem timeConstant_le_twoLevelTimeBound (Γ : ClosedBirthConstants) :
     Γ.Ctime ≤ p6Ctime.{u} Γ :=
   le_max_left _ _
 
@@ -35,18 +35,14 @@ theorem firstClosedTermTime_le_twoLevelTimeBound (Γ : ClosedBirthConstants) :
     (firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ).toNNReal ≤ p6Ctime.{u} Γ :=
   le_max_right _ _
 
-theorem toNNReal_le_p6Ctime (Γ : ClosedBirthConstants) {x : ℝ}
+theorem toNNReal_le_twoLevelTimeBound (Γ : ClosedBirthConstants) {x : ℝ}
     (hx : x ≤ firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ) : x.toNNReal ≤ p6Ctime.{u} Γ :=
   (Real.toNNReal_le_toNNReal hx).trans (firstClosedTermTime_le_twoLevelTimeBound Γ)
-
-theorem coarseTime_le_p6Ctime (Γ : ClosedBirthConstants) :
-    (p6CoarseC.{u} Γ.epsilon).toNNReal ≤ p6Ctime.{u} Γ :=
-  toNNReal_le_p6Ctime Γ (coarseCanonicalConstant_le_firstClosedTermCeiling_at_standard Γ)
 
 theorem p6Ctime_bounds (Γ : ClosedBirthConstants) :
     Γ.Ctime ≤ p6Ctime.{u} Γ ∧
       (p6CoarseC.{u} Γ.epsilon).toNNReal ≤ p6Ctime.{u} Γ :=
-  ⟨Ctime_le_p6Ctime Γ, coarseTime_le_p6Ctime Γ⟩
+  ⟨timeConstant_le_twoLevelTimeBound Γ, (toNNReal_le_twoLevelTimeBound Γ (coarseCanonicalConstant_le_firstClosedTermCeiling_at_standard Γ))⟩
 
 theorem p6BadC_le (Γ : ClosedBirthConstants) :
     p6BadC.{u} Γ ≤ firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ := by
@@ -56,35 +52,24 @@ theorem p6BadC_le (Γ : ClosedBirthConstants) :
   have h9 : (9 : ℝ) ≤ max (p6BadC.{u} Γ) 9 := le_max_right _ _
   linarith
 
-theorem one_le_p6BadC (Γ : ClosedBirthConstants) : 1 ≤ p6BadC.{u} Γ :=
-  (one_le_first_ceiling.{u} Γ).trans (firstCeiling_le_badPointConstant Γ)
-
 theorem badPointConstant_le_two_level_C2_standard (Γ : ClosedBirthConstants) :
     p6BadC.{u} Γ ≤ secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ := by
   have h := (jointCeiling_mul_le_secondStandardAdditionalCeiling.{u} Γ).trans (additional_term_le_second_closed_term_ceiling secondStandardAdditionalCeiling.{u} Γ)
-  have h1 := one_le_p6BadC.{u} Γ
+  have h1 := ((one_le_first_ceiling.{u} Γ).trans (firstCeiling_le_badPointConstant Γ))
   linarith
-
-theorem badTime_le_p6Ctime (Γ : ClosedBirthConstants) :
-    (p6BadC.{u} Γ).toNNReal ≤ p6Ctime.{u} Γ :=
-  toNNReal_le_p6Ctime Γ (p6BadC_le Γ)
-
-theorem coarseFineTime_le_p6Ctime (Γ : ClosedBirthConstants) :
-    (p6CoarseC.{u} (p6FineEta Γ.epsilon)).toNNReal ≤ p6Ctime.{u} Γ :=
-  toNNReal_le_p6Ctime Γ ((coarseFine_le_p6BadC Γ).trans (p6BadC_le Γ))
 
 theorem hdomF_twoLevel (Γ : ClosedBirthConstants) :
     p6BadC.{u} Γ ≤ firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ ∧
       p6BadC.{u} Γ ≤ secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ ∧
       (p6CoarseC.{u} (p6FineEta Γ.epsilon)).toNNReal ≤ p6Ctime.{u} Γ :=
-  ⟨p6BadC_le Γ, badPointConstant_le_two_level_C2_standard Γ, coarseFineTime_le_p6Ctime Γ⟩
+  ⟨p6BadC_le Γ, badPointConstant_le_two_level_C2_standard Γ, (toNNReal_le_twoLevelTimeBound Γ ((coarseFine_le_p6BadC Γ).trans (p6BadC_le Γ)))⟩
 
 theorem hdomF_twoLevel_of_le (Γ : ClosedBirthConstants) {Ctime Ctime₁ : ℝ≥0}
     (hCt : p6Ctime.{u} Γ ≤ Ctime) (hCt₁ : Ctime₁ ≤ (p6BadC.{u} Γ).toNNReal) :
     p6BadC.{u} Γ ≤ firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ ∧
       p6BadC.{u} Γ ≤ secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ ∧ Ctime₁ ≤ Ctime :=
   ⟨p6BadC_le Γ, badPointConstant_le_two_level_C2_standard Γ,
-    hCt₁.trans ((badTime_le_p6Ctime Γ).trans hCt)⟩
+    hCt₁.trans (((toNNReal_le_twoLevelTimeBound Γ (p6BadC_le Γ))).trans hCt)⟩
 
 theorem hdomL_bad (Γ : ClosedBirthConstants) :
     2 * (max (p6BadC.{u} Γ) 9 + Real.sqrt (p6BadC.{u} Γ)) ≤

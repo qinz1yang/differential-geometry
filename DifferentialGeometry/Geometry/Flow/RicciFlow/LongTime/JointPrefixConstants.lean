@@ -973,7 +973,7 @@ theorem hrestP_bad_numerics (Γ : DifferentialGeometry.RicciFlow.Surgery.ClosedB
   ⟨DifferentialGeometry.RicciFlow.LongTime.coarseFine_le_p6BadC Γ,
     (DifferentialGeometry.RicciFlow.LongTime.hdomL_bad.{u} Γ).1.trans h1,
     (DifferentialGeometry.RicciFlow.LongTime.hdomL_bad.{u} Γ).2.trans h2,
-    (DifferentialGeometry.RicciFlow.LongTime.coarseFineTime_le_p6Ctime.{u} Γ).trans ht⟩
+    ((DifferentialGeometry.RicciFlow.LongTime.toNNReal_le_twoLevelTimeBound Γ ((DifferentialGeometry.RicciFlow.LongTime.coarseFine_le_p6BadC Γ).trans (DifferentialGeometry.RicciFlow.LongTime.p6BadC_le Γ)))).trans ht⟩
 
 end ObservedHistory
 

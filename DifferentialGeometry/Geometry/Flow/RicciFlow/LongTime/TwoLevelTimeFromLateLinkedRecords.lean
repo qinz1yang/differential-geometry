@@ -1173,7 +1173,7 @@ theorem exists_twoLevelCanonicalLateTimeCore_of_lateLinkedRecords (P : OrientedT
     (kk := kk) hP5L hδ₀ Γ.epsilon_pos (LongTime.p6FineEta_pos Γ.epsilon_pos)
     (DifferentialGeometry.RicciFlow.LongTime.thirteenK_mul_fineEta_le Γ.epsilon)
     (DifferentialGeometry.RicciFlow.LongTime.smallEta_le_backgroundJetSmallness Γ.epsilon)
-    (DifferentialGeometry.RicciFlow.LongTime.one_le_p6BadC.{u} Γ) (DifferentialGeometry.RicciFlow.LongTime.one_le_p6BadC.{u} Γ)
+    (((DifferentialGeometry.RicciFlow.Surgery.one_le_first_ceiling.{u} Γ).trans (DifferentialGeometry.RicciFlow.LongTime.firstCeiling_le_badPointConstant Γ))) (((DifferentialGeometry.RicciFlow.Surgery.one_le_first_ceiling.{u} Γ).trans (DifferentialGeometry.RicciFlow.LongTime.firstCeiling_le_badPointConstant Γ)))
     le_rfl le_rfl (min_le_left _ _) (min_le_right _ _) hdom.1
     (by simpa only [← mul_assoc, show (1000 : ℝ) * 1200 = 1200000 by norm_num] using hdom.2)
   have hmo := hmono hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord
@@ -1182,7 +1182,7 @@ theorem exists_twoLevelCanonicalLateTimeCore_of_lateLinkedRecords (P : OrientedT
     (Ctime := LongTime.p6Ctime.{u} Γ)
     (DifferentialGeometry.RicciFlow.LongTime.coarseCanonicalConstant_le_firstClosedTermCeiling_at_standard.{u} Γ)
     (DifferentialGeometry.RicciFlow.LongTime.coarseCanonicalConstant_le_secondClosedTermCeiling_at_standard.{u} Γ)
-    (DifferentialGeometry.RicciFlow.LongTime.coarseTime_le_p6Ctime.{u} Γ)
+    ((DifferentialGeometry.RicciFlow.LongTime.toNNReal_le_twoLevelTimeBound Γ (DifferentialGeometry.RicciFlow.LongTime.coarseCanonicalConstant_le_firstClosedTermCeiling_at_standard Γ)))
     (P := P) (g := g) (F := F) (q := q)
     (C1f := max (LongTime.p6BadC.{u} Γ) 9 + Real.sqrt (LongTime.p6BadC.{u} Γ))
     (C2f := 1200 * LongTime.p6BadC.{u} Γ) (m := LongTime.htransMBad.{u} Γ) (kk := kk)

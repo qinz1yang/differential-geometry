@@ -342,7 +342,7 @@ theorem smallDeltaLateRecords_bad (Γ : ClosedBirthConstants) {P : OrientedThree
     (hP5L : LateLinkedRecordsSupply F q) (hδq : Tendsto q.delta atTop (𝓝 0)) :
     SmallDeltaLateRecords F (epsDeltaBad.{u} Γ) ∧ epsDeltaBad.{u} Γ < 1 / 11 ∧
       epsDeltaBad.{u} Γ * (10 * p6BadC.{u} Γ * Real.sqrt (p6BadC.{u} Γ)) ≤ 1 := by
-  have h := smallDeltaEps_spec (one_le_p6BadC.{u} Γ) (one_le_p6BadC.{u} Γ)
+  have h := smallDeltaEps_spec (((one_le_first_ceiling.{u} Γ).trans (firstCeiling_le_badPointConstant Γ))) (((one_le_first_ceiling.{u} Γ).trans (firstCeiling_le_badPointConstant Γ)))
   exact ⟨smallDeltaLateRecords_of_late_linked_records hP5L hδq h.1, h.2.1, h.2.2⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

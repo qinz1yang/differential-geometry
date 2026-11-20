@@ -351,8 +351,8 @@ theorem not_exists_uncontrolledSequence_of_gap
     (C2₁ := LongTime.p6Coarse.{u} (LongTime.p6FineEta ε))
     (Ctime₁ := (LongTime.p6Coarse.{u} (LongTime.p6FineEta ε)).toNNReal)
     ⟨LongTime.p6FineEta_pos hε, (LongTime.p6FineEta_le ε).trans_lt ((half_lt_self hε).trans hsmall)⟩
-    hε hεW hεX hεN hεcone (LongTime.p6CoarseC_le_p6Coarse _) (LongTime.p6CoarseC_le_p6Coarse _)
-      (Real.toNNReal_le_toNNReal (LongTime.p6CoarseC_le_p6Coarse _)) hC2' T₀ Qt hgapJF8
+    hε hεW hεX hεN hεcone ((le_max_left _ _)) ((le_max_left _ _))
+      (Real.toNNReal_le_toNNReal ((le_max_left _ _))) hC2' T₀ Qt hgapJF8
 
 end ObservedHistory
 end DifferentialGeometry.RicciFlow.Surgery.Topology

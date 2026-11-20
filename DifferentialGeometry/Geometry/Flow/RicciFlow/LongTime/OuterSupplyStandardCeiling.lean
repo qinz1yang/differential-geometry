@@ -86,7 +86,7 @@ theorem hceil_of_outerSupply {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hO := DifferentialGeometry.RicciFlow.LongTime.outerSupply_twoLevel hS hfine F q hF hq
     (DifferentialGeometry.RicciFlow.LongTime.first_ceiling_le_first_closed_term_ceiling LongTime.firstStandardAdditionalCeiling.{u} Γ)
     (DifferentialGeometry.RicciFlow.LongTime.second_ceiling_le_second_closed_term_ceiling LongTime.secondStandardAdditionalCeiling.{u} Γ)
-    (DifferentialGeometry.RicciFlow.LongTime.Ctime_le_p6Ctime.{u} Γ)
+    (DifferentialGeometry.RicciFlow.LongTime.timeConstant_le_twoLevelTimeBound.{u} Γ)
   obtain ⟨-, hcan, -, hder⟩ := hO
   intro ind c hc Kh Tn pT hTc aSeed haT hclock h1 hsm seedTrace σ y R hsT has L hRdef hRpos
     hRr hL hsel hgood hwin hwin' hroom hradii i hi k

@@ -22,7 +22,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NonCapWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParameterCompatibility
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SelectorCompatibility
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallDeltaRecords
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaTimeConstantSelection
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelOuterGates
 
 @[expose] public section
 
@@ -393,7 +393,7 @@ theorem canonicalLateTimeCore_of_gap_resolvents_collar_extended_ceilings
   have hbwRec : ∀ n, recentThr hrcs n ≤ T₀ n :=
     fun n => (le_max_right _ _).trans ((le_max_right _ _).trans ((le_max_right _ _).trans (hbw n)))
   have hCtt : Γf.Ctime ≤ extendedTimeCeiling.{u} Γ :=
-    (DifferentialGeometry.RicciFlow.LongTime.fine_Ctime_le_p6Ctime hfine).trans
+    (le_max_of_le_left hfine.2.2.2).trans
       (DifferentialGeometry.RicciFlow.LongTime.standardTimeCeiling_le_extendedTimeCeiling.{u} Γ)
   have hC2pos : (0 : ℝ) ≤ secondClosedTermCeiling.{u} extendedSecondCeilingTerm.{u} Γ := by
     have h1 := DifferentialGeometry.RicciFlow.LongTime.one_le_badSpatialWitnessCeiling.{u} Γ
