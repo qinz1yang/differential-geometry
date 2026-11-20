@@ -6,7 +6,7 @@ public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Data.Fin.Tuple.Basic
 public import DifferentialGeometry.Topology.Homology.Subdivision.AffineSimplex
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -21,7 +21,7 @@ namespace DifferentialGeometry.Homology
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {k : Type u} [Ring k] (R : ModuleCat.{u} k)
 
-theorem affineCone_boundary_generator {n : ℕ} (p : E) (v : Fin (n + 2) → E) :
+private theorem affineCone_boundary_generator {n : ℕ} (p : E) (v : Fin (n + 2) → E) :
     (TopCat.toSSet.obj (TopCat.of E)).ιChainComplex
         (affineSingularSimplex (Fin.cons p v)) ≫
       ((TopCat.toSSet.obj (TopCat.of E)).chainComplex R).d (n + 2) (n + 1) =
@@ -36,7 +36,7 @@ theorem affineCone_boundary_generator {n : ℕ} (p : E) (v : Fin (n + 2) → E) 
   rw [sub_eq_add_neg]
   rfl
 
-theorem affineCone_boundary_generator_zero (p q : E) :
+private theorem affineCone_boundary_generator_zero (p q : E) :
     (TopCat.toSSet.obj (TopCat.of E)).ιChainComplex
         (affineSingularSimplex (Fin.cons p (fun _ : Fin 1 ↦ q))) ≫
       ((TopCat.toSSet.obj (TopCat.of E)).chainComplex R).d 1 0 =

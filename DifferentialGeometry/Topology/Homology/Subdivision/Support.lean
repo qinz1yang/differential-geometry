@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Homology.SmallChains
 public import DifferentialGeometry.Topology.Homology.Subdivision.Homotopy
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -21,7 +21,7 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
 local notation "A" => smallSingularSimplices (TopCat.of E) (fun _ : Unit ↦ s)
 
 omit [NormedSpace ℝ E] in
-theorem small_vertices_mem {n : ℕ} (σ : (A : SSet) _⦋n⦌) (i : Fin (n + 1)) :
+private theorem small_vertices_mem {n : ℕ} (σ : (A : SSet) _⦋n⦌) (i : Fin (n + 1)) :
     singularSimplexVertices σ.val i ∈ s := by
   obtain ⟨_, hσ⟩ := σ.property
   exact hσ ⟨Convexity.StdSimplex.single i, rfl⟩
@@ -30,7 +30,7 @@ def smallBarycenter {n : ℕ} (σ : (A : SSet) _⦋n⦌) : s :=
   ⟨singularSimplexBarycenter σ.val,
     singularSimplexBarycenter_mem _ hs (small_vertices_mem σ)⟩
 
-def smallAffineSimplex {n : ℕ} (σ : (A : SSet) _⦋n⦌) : (A : SSet) _⦋n⦌ :=
+private def smallAffineSimplex {n : ℕ} (σ : (A : SSet) _⦋n⦌) : (A : SSet) _⦋n⦌ :=
   ⟨affineSingularSimplex (singularSimplexVertices σ.val), by
     refine ⟨(), ?_⟩
     exact range_affineSimplex_subset _ hs (small_vertices_mem σ)⟩
@@ -41,7 +41,7 @@ def smallConeSimplex (p : s) {n : ℕ} (σ : (A : SSet) _⦋n⦌) :
     refine ⟨(), ?_⟩
     exact range_affineSimplex_subset _ hs (Fin.cases p.property (small_vertices_mem σ))⟩
 
-def smallAffineStraightening : (A : SSet) ⟶ (A : SSet) :=
+@[expose] def smallAffineStraightening : (A : SSet) ⟶ (A : SSet) :=
   SSet.Subcomplex.lift ((A).ι ≫ affineStraightening) (by
     intro n τ hτ
     obtain ⟨σ, rfl⟩ := hτ
@@ -84,7 +84,7 @@ theorem smallAffineCone_inclusion (p : s) (n : ℕ) :
     ← Category.assoc, SSet.ι_chainComplexMap_f, ι_affineCone]
   rfl
 
-def smallAffineSubdivisionMap (n : ℕ) : (KA).X n ⟶ (KA).X n :=
+@[expose] def smallAffineSubdivisionMap (n : ℕ) : (KA).X n ⟶ (KA).X n :=
   match n with
   | 0 => 𝟙 _
   | n + 1 => Sigma.desc (fun σ ↦ (A : SSet).ιChainComplex σ ≫
@@ -129,7 +129,7 @@ private theorem smallDifference_inclusion (n : ℕ) :
   simp only [HomologicalComplex.comp_f] at h
   rw [h, HomologicalComplex.sub_f_apply, Preadditive.comp_sub, affineSubdivision_f]
 
-def smallAffineSubdivisionHomotopyMap (n : ℕ) : (KA).X n ⟶ (KA).X (n + 1) :=
+@[expose] def smallAffineSubdivisionHomotopyMap (n : ℕ) : (KA).X n ⟶ (KA).X (n + 1) :=
   match n with
   | 0 => 0
   | n + 1 => Sigma.desc (fun σ ↦

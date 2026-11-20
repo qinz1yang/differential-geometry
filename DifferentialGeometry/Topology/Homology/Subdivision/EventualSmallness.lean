@@ -3,7 +3,7 @@ module
 public import Mathlib.LinearAlgebra.Quotient.Defs
 public import DifferentialGeometry.Topology.Homology.Subdivision.SimplexSmallness
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -54,7 +54,7 @@ private theorem singularChain_submodule_eq_top {n : ℕ} (P : Submodule k ((K).X
   have hc := congrArg (fun f ↦ ModuleCat.Hom.hom f c) hq
   exact (Submodule.Quotient.mk_eq_zero P).mp hc
 
-theorem exists_eventually_small_subdivision_power
+private theorem exists_eventually_small_subdivision_power
     (hopen : ∀ i, IsOpen (U i)) (hcover : ∀ x : X, ∃ i, x ∈ U i)
     (n : ℕ) (c : (K).X n) :
     ∃ N : ℕ, ∀ m ≥ N,

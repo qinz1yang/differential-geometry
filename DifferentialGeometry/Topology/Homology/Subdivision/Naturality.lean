@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Homology.Subdivision.Homotopy
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -20,7 +20,7 @@ variable {E E' : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
 local notation "Φ" => TopCat.toSSet.map
   (TopCat.ofHom (ContinuousMap.mk f (ContinuousLinearMap.continuous f)))
 
-theorem affineSimplex_map_linear {n : ℕ} (v : Fin (n + 1) → E) :
+private theorem affineSimplex_map_linear {n : ℕ} (v : Fin (n + 1) → E) :
     (⟨f, f.continuous⟩ : C(E, E')).comp (affineSimplex v) = affineSimplex (f ∘ v) := by
   ext x
   change f (∑ i, x.weights i • v i) = ∑ i, x.weights i • f (v i)
@@ -31,17 +31,17 @@ theorem map_affineSingularSimplex_linear {n : ℕ} (v : Fin (n + 1) → E) :
   apply ((TopCat.of E').toSSetObjEquiv (op ⦋n⦌)).injective
   exact affineSimplex_map_linear f v
 
-theorem singularSimplexVertices_map_linear {n : ℕ}
+private theorem singularSimplexVertices_map_linear {n : ℕ}
     (σ : TopCat.toSSet.obj (TopCat.of E) _⦋n⦌) :
     singularSimplexVertices ((Φ).app (op ⦋n⦌) σ) = f ∘ singularSimplexVertices σ := rfl
 
-theorem singularSimplexBarycenter_map_linear {n : ℕ}
+private theorem singularSimplexBarycenter_map_linear {n : ℕ}
     (σ : TopCat.toSSet.obj (TopCat.of E) _⦋n⦌) :
     singularSimplexBarycenter ((Φ).app (op ⦋n⦌) σ) = f (singularSimplexBarycenter σ) := by
   simp only [singularSimplexBarycenter, singularSimplexVertices_map_linear,
     Finset.centerMass, Function.comp_apply, map_smul, map_sum]
 
-theorem affineStraightening_naturality_linear :
+private theorem affineStraightening_naturality_linear :
     (Φ) ≫ affineStraightening (E := E') = affineStraightening (E := E) ≫ (Φ) := by
   ext n σ
   exact (congrArg affineSingularSimplex (singularSimplexVertices_map_linear f σ)).trans
@@ -55,7 +55,7 @@ local notation "L" => _root_.SSet.chainComplex (TopCat.toSSet.obj (TopCat.of E')
 local notation "S" => _root_.SSet.chainComplexMap (affineStraightening (E := E)) R
 local notation "S'" => _root_.SSet.chainComplexMap (affineStraightening (E := E')) R
 
-theorem affineStraightening_chain_naturality_linear : (T) ≫ (S') = (S) ≫ (T) := by
+private theorem affineStraightening_chain_naturality_linear : (T) ≫ (S') = (S) ≫ (T) := by
   change ((SSet.chainComplexFunctor _).obj R).map _ ≫
       ((SSet.chainComplexFunctor _).obj R).map _ =
     ((SSet.chainComplexFunctor _).obj R).map _ ≫

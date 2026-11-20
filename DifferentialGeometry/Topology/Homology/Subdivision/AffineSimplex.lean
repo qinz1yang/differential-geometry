@@ -4,7 +4,7 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.TopAdj
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Analysis.Convex.Combination
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -18,7 +18,7 @@ namespace DifferentialGeometry.Homology
 
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-def affineSimplex {n : ℕ} (v : Fin (n + 1) → E) :
+@[expose] def affineSimplex {n : ℕ} (v : Fin (n + 1) → E) :
     C(Convexity.StdSimplex ℝ (Fin (n + 1)), E) where
   toFun x := ∑ i, x.weights i • v i
   continuous_toFun := continuous_finsetSum _ (fun i _ ↦
@@ -53,17 +53,17 @@ theorem range_affineSimplex_subset {n : ℕ} (v : Fin (n + 1) → E) {s : Set E}
   rintro _ ⟨x, rfl⟩
   exact hs.sum_mem (fun i _ ↦ x.weights_nonneg i) x.total_of_fintype (fun i _ ↦ hv i)
 
-def affineSimplexIn {s : Set E} (hs : Convex ℝ s) {n : ℕ} (v : Fin (n + 1) → s) :
+@[expose] def affineSimplexIn {s : Set E} (hs : Convex ℝ s) {n : ℕ} (v : Fin (n + 1) → s) :
     C(Convexity.StdSimplex ℝ (Fin (n + 1)), s) :=
   ⟨fun x ↦ ⟨affineSimplex (fun i ↦ (v i : E)) x,
       range_affineSimplex_subset _ hs (fun i ↦ (v i).property) ⟨x, rfl⟩⟩,
     (affineSimplex (fun i ↦ (v i : E))).continuous.subtype_mk _⟩
 
-def affineSingularSimplex {n : ℕ} (v : Fin (n + 1) → E) :
+@[expose] def affineSingularSimplex {n : ℕ} (v : Fin (n + 1) → E) :
     TopCat.toSSet.obj (TopCat.of E) _⦋n⦌ :=
   ((TopCat.of E).toSSetObjEquiv (op ⦋n⦌)).symm (affineSimplex v)
 
-def singularSimplexVertices {n : ℕ} (σ : TopCat.toSSet.obj (TopCat.of E) _⦋n⦌) :
+@[expose] def singularSimplexVertices {n : ℕ} (σ : TopCat.toSSet.obj (TopCat.of E) _⦋n⦌) :
     Fin (n + 1) → E :=
   fun i ↦ (TopCat.of E).toSSetObjEquiv (op ⦋n⦌) σ (Convexity.StdSimplex.single i)
 
@@ -74,7 +74,7 @@ theorem singularSimplexVertices_affineSingularSimplex {n : ℕ} (v : Fin (n + 1)
   exact affineSimplex_vertex v i
 
 omit [NormedSpace ℝ E] in
-theorem singularSimplexVertices_map {n m : ℕ} (f : ⦋m⦌ ⟶ ⦋n⦌)
+private theorem singularSimplexVertices_map {n m : ℕ} (f : ⦋m⦌ ⟶ ⦋n⦌)
     (σ : TopCat.toSSet.obj (TopCat.of E) _⦋n⦌) :
     singularSimplexVertices ((TopCat.toSSet.obj (TopCat.of E)).map f.op σ) =
       singularSimplexVertices σ ∘ f := by
@@ -92,7 +92,7 @@ theorem singularSimplexVertices_δ {n : ℕ}
       singularSimplexVertices σ ∘ i.succAbove :=
   singularSimplexVertices_map (SimplexCategory.δ i) σ
 
-theorem map_affineSingularSimplex {n m : ℕ} (f : ⦋m⦌ ⟶ ⦋n⦌) (v : Fin (n + 1) → E) :
+private theorem map_affineSingularSimplex {n m : ℕ} (f : ⦋m⦌ ⟶ ⦋n⦌) (v : Fin (n + 1) → E) :
     (TopCat.toSSet.obj (TopCat.of E)).map f.op (affineSingularSimplex v) =
       affineSingularSimplex (v ∘ f) := by
   apply ((TopCat.of E).toSSetObjEquiv (op ⦋m⦌)).injective
@@ -100,7 +100,7 @@ theorem map_affineSingularSimplex {n m : ℕ} (f : ⦋m⦌ ⟶ ⦋n⦌) (v : Fin
     ⟨Convexity.StdSimplex.map f, Convexity.StdSimplex.continuous_map ℝ f⟩ = affineSimplex (v ∘ f)
   exact affineSimplex_comp_map v f
 
-def affineStraightening : TopCat.toSSet.obj (TopCat.of E) ⟶ TopCat.toSSet.obj (TopCat.of E) where
+@[expose] def affineStraightening : TopCat.toSSet.obj (TopCat.of E) ⟶ TopCat.toSSet.obj (TopCat.of E) where
   app n := ↾fun σ ↦ affineSingularSimplex (n := n.unop.len) (singularSimplexVertices σ)
   naturality n m f := by
     ext σ
@@ -135,7 +135,7 @@ theorem δ_affineSingularSimplex {n : ℕ} (v : Fin (n + 2) → E) (i : Fin (n +
       affineSimplex (v ∘ i.succAbove)
   exact affineSimplex_comp_map v i.succAbove
 
-def affineSingularSimplexIn {s : Set E} (hs : Convex ℝ s) {n : ℕ}
+@[expose] def affineSingularSimplexIn {s : Set E} (hs : Convex ℝ s) {n : ℕ}
     (v : Fin (n + 1) → s) : TopCat.toSSet.obj (TopCat.of s) _⦋n⦌ :=
   ((TopCat.of s).toSSetObjEquiv (op ⦋n⦌)).symm (affineSimplexIn hs v)
 

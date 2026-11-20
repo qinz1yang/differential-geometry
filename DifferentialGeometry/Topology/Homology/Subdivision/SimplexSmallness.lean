@@ -20,7 +20,7 @@ import all Mathlib.Topology.Algebra.Ring.Real
 import all Mathlib.Topology.MetricSpace.Pseudo.Pi
 public import DifferentialGeometry.Topology.Simplex.BallCoordinates
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -47,7 +47,7 @@ def affineSimplexCoordinateLift {n : ℕ} (v : Fin (n + 1) → ULift.{u} (Fin (n
     (Convexity.StdSimplex.coordinateHomeomorph ℝ (Fin (n + 1))).symm.continuous.comp
       ((continuous_uliftDown.comp (affineSimplex v).continuous).subtype_mk _)⟩
 
-theorem dist_affineSimplexCoordinateLift_le {n : ℕ}
+private theorem dist_affineSimplexCoordinateLift_le {n : ℕ}
     (v : Fin (n + 1) → ULift.{u} (Fin (n + 1) → ℝ))
     (hv : ∀ i, (v i).down ∈ Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 1))) {D : ℝ}
     (hD : ∀ i j, dist (v i) (v j) ≤ D)
@@ -56,7 +56,7 @@ theorem dist_affineSimplexCoordinateLift_le {n : ℕ}
   change dist (affineSimplex v x) (affineSimplex v y) ≤ D
   exact dist_affineSimplex_le v hD x y
 
-def affineSingularSimplexCoordinateLift {n : ℕ}
+private def affineSingularSimplexCoordinateLift {n : ℕ}
     (v : Fin (n + 1) → ULift.{u} (Fin (n + 1) → ℝ))
     (hv : ∀ i, (v i).down ∈ Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 1))) :
     TopCat.toSSet.obj (SimplexCategory.toTop.{u}.obj ⦋n⦌) _⦋n⦌ :=
@@ -64,7 +64,7 @@ def affineSingularSimplexCoordinateLift {n : ℕ}
     ⟨fun x ↦ ULift.up (affineSimplexCoordinateLift v hv x),
       continuous_uliftUp.comp (affineSimplexCoordinateLift v hv).continuous⟩
 
-theorem affineSingularSimplexCoordinateLift_embedding {n : ℕ}
+private theorem affineSingularSimplexCoordinateLift_embedding {n : ℕ}
     (v : Fin (n + 1) → ULift.{u} (Fin (n + 1) → ℝ))
     (hv : ∀ i, (v i).down ∈ Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 1))) :
     (TopCat.toSSet.map (simplexCoordinateEmbedding n)).app (op ⦋n⦌)
@@ -76,7 +76,7 @@ theorem affineSingularSimplexCoordinateLift_embedding {n : ℕ}
 
 variable {k : Type u} [Ring k] (R : ModuleCat.{u} k)
 
-theorem singularSubdivision_pow_naturality {X Y : TopCat.{u}} (f : X ⟶ Y) (m : ℕ) :
+private theorem singularSubdivision_pow_naturality {X Y : TopCat.{u}} (f : X ⟶ Y) (m : ℕ) :
     (End.of (singularSubdivision R X) ^ m) ≫ SSet.chainComplexMap (TopCat.toSSet.map f) R =
       SSet.chainComplexMap (TopCat.toSSet.map f) R ≫ (End.of (singularSubdivision R Y) ^ m) := by
   induction m with

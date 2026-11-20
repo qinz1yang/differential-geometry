@@ -6,7 +6,7 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 public import DifferentialGeometry.Topology.Homology.Subdivision.AffinePieces
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -20,7 +20,7 @@ namespace DifferentialGeometry.Homology
 
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-theorem dist_vertexBarycenter_le (n : ℕ) (v : Fin (n + 1) → E) (j : Fin (n + 1)) {D : ℝ}
+private theorem dist_vertexBarycenter_le (n : ℕ) (v : Fin (n + 1) → E) (j : Fin (n + 1)) {D : ℝ}
     (hv : ∀ i j, dist (v i) (v j) ≤ D) :
     dist (Finset.univ.centerMass (fun _ ↦ (1 : ℝ)) v) (v j) ≤
       (n : ℝ) / (n + 1) * D := by

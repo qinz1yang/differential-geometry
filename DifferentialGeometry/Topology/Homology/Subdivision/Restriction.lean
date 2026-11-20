@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Homology.Subdivision.Naturality
 public import DifferentialGeometry.Topology.Homology.Subdivision.Support
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -36,7 +36,7 @@ private theorem smallSubdivision_comm (n : ℕ) :
   rw [← Category.assoc ((KA).d (n + 1) n), ← (I).comm]
   simp only [Category.assoc]
 
-def smallAffineSubdivision : (KA) ⟶ (KA) where
+@[expose] def smallAffineSubdivision : (KA) ⟶ (KA) where
   f := smallAffineSubdivisionMap hs R
   comm' i j hij := by
     have h : j + 1 = i := hij

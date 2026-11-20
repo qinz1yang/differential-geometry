@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Convex.StdSimplex
 public import Mathlib.Analysis.Normed.Module.Basic
 public import DifferentialGeometry.Topology.Homology.SingularPair
 
-@[expose] public section
+public section
 
 open CategoryTheory Limits AlgebraicTopology Convexity
 open scoped Simplicial
@@ -19,11 +19,11 @@ abbrev Δ (n : ℕ) : Type := StdSimplex ℝ (Fin (n + 1))
 
 abbrev wt {n : ℕ} (t : Δ n) : Fin (n + 1) → ℝ := t.weights
 
-lemma weights_iConvexComb' {I J : Type*} (w : StdSimplex ℝ I) (f : I → StdSimplex ℝ J) :
+private lemma weights_iConvexComb' {I J : Type*} (w : StdSimplex ℝ I) (f : I → StdSimplex ℝ J) :
     (iConvexComb w f).weights = w.weights.sum (fun i r => r • (f i).weights) := by
   simp [iConvexComb, StdSimplex.weights_sConvexComb, Finsupp.sum_mapDomain_index, add_smul]
 
-lemma weights_affineMapMk_apply {m n : ℕ} (v : Fin (m + 1) → Δ n) (t : Δ m)
+private lemma weights_affineMapMk_apply {m n : ℕ} (v : Fin (m + 1) → Δ n) (t : Δ m)
     (j : Fin (n + 1)) :
     (StdSimplex.affineMapMk v t).weights j = ∑ i, t.weights i * (v i).weights j := by
   rw [StdSimplex.affineMapMk_apply, weights_iConvexComb',
@@ -37,7 +37,7 @@ lemma continuous_affineMapMk {m n : ℕ} (v : Fin (m + 1) → Δ n) :
   simp only [Function.comp_def, weights_affineMapMk_apply]
   fun_prop
 
-def affineSimplex {m n : ℕ} (v : Fin (m + 1) → Δ n) : C(Δ m, Δ n) :=
+@[expose] def affineSimplex {m n : ℕ} (v : Fin (m + 1) → Δ n) : C(Δ m, Δ n) :=
   ⟨StdSimplex.affineMapMk v, continuous_affineMapMk v⟩
 
 @[simp] lemma affineSimplex_apply {m n : ℕ} (v : Fin (m + 1) → Δ n) (t : Δ m) :
@@ -46,7 +46,7 @@ def affineSimplex {m n : ℕ} (v : Fin (m + 1) → Δ n) : C(Δ m, Δ n) :=
 lemma affineSimplex_single_apply {m n : ℕ} (v : Fin (m + 1) → Δ n) (i : Fin (m + 1)) :
     affineSimplex v (.single i) = v i := by simp
 
-lemma affineSimplex_single {n : ℕ} :
+private lemma affineSimplex_single {n : ℕ} :
     affineSimplex (fun i : Fin (n + 1) => (StdSimplex.single i : Δ n)) = .id _ := by
   ext t : 1
   simp [StdSimplex.affineMapMk_apply]
@@ -58,7 +58,7 @@ lemma affineSimplex_comp_map {k m n : ℕ} (v : Fin (m + 1) → Δ n)
   ext t : 1
   simp [StdSimplex.affineMapMk_apply, iConvexComb_map, Function.comp_def]
 
-lemma affineSimplex_comp_affineSimplex {k m n : ℕ} (v : Fin (m + 1) → Δ n)
+private lemma affineSimplex_comp_affineSimplex {k m n : ℕ} (v : Fin (m + 1) → Δ n)
     (w : Fin (k + 1) → Δ m) :
     (affineSimplex v).comp (affineSimplex w) = affineSimplex (affineSimplex v ∘ w) := by
   ext t : 1
@@ -66,7 +66,7 @@ lemma affineSimplex_comp_affineSimplex {k m n : ℕ} (v : Fin (m + 1) → Δ n)
   rw [StdSimplex.comp_affineMapMk]
   rfl
 
-lemma affineSimplex_single_comp {m n : ℕ} (f : Fin (m + 1) → Fin (n + 1)) :
+private lemma affineSimplex_single_comp {m n : ℕ} (f : Fin (m + 1) → Fin (n + 1)) :
     affineSimplex (fun i => (StdSimplex.single (f i) : Δ n)) =
       ⟨StdSimplex.map f, StdSimplex.continuous_map ℝ f⟩ := by
   ext t : 1
@@ -74,7 +74,7 @@ lemma affineSimplex_single_comp {m n : ℕ} (f : Fin (m + 1) → Fin (n + 1)) :
   rw [← iConvexComb_map t f StdSimplex.single]
   exact StdSimplex.iConvexComb_single _
 
-lemma toSSetObjEquiv_symm_δ {X : TopCat.{u}} {n : ℕ} (f : C(Δ (n + 1), X)) (i : Fin (n + 2)) :
+private lemma toSSetObjEquiv_symm_δ {X : TopCat.{u}} {n : ℕ} (f : C(Δ (n + 1), X)) (i : Fin (n + 2)) :
     (TopCat.toSSet.obj X).δ i ((X.toSSetObjEquiv _).symm f) =
       (X.toSSetObjEquiv _).symm (f.comp (affineSimplex fun j => .single (i.succAbove j))) := by
   rw [affineSimplex_single_comp]
@@ -91,30 +91,30 @@ lemma affineSimplex_bary {k m n : ℕ} (u : Fin (m + 1) → Δ n) (v : Fin (k + 
 lemma bary_const {m n : ℕ} (b : Δ n) : bary (fun _ : Fin (m + 1) => b) = b := by
   simp [bary]
 
-lemma weights_bary {m n : ℕ} (v : Fin (m + 1) → Δ n) (j : Fin (n + 1)) :
+private lemma weights_bary {m n : ℕ} (v : Fin (m + 1) → Δ n) (j : Fin (n + 1)) :
     (bary v).weights j = ∑ i, ((m : ℝ) + 1)⁻¹ * (v i).weights j := by
   rw [bary, weights_iConvexComb', Finsupp.sum_fintype _ _ (by simp)]
   simp [StdSimplex.weights_barycenter_apply]
 
 abbrev cone {m n : ℕ} (b : Δ n) (v : Fin m → Δ n) : Fin (m + 1) → Δ n := Fin.cons b v
 
-lemma cone_comp_succAbove_zero {m n : ℕ} (b : Δ n) (v : Fin m → Δ n) :
+private lemma cone_comp_succAbove_zero {m n : ℕ} (b : Δ n) (v : Fin m → Δ n) :
     cone b v ∘ (0 : Fin (m + 1)).succAbove = v := by
   funext j; simp [cone]
 
-lemma cone_comp_succAbove_succ {m n : ℕ} (b : Δ n) (v : Fin (m + 1) → Δ n) (i : Fin (m + 1)) :
+private lemma cone_comp_succAbove_succ {m n : ℕ} (b : Δ n) (v : Fin (m + 1) → Δ n) (i : Fin (m + 1)) :
     cone b v ∘ i.succ.succAbove = cone b (v ∘ i.succAbove) := by
   funext j
   refine Fin.cases ?_ (fun j => ?_) j
   · simp [cone]
   · simp [cone, Fin.succ_succAbove_succ]
 
-lemma cone_fin_zero {n : ℕ} (b : Δ n) (v : Fin 0 → Δ n) : cone b v = fun _ => b := by
+private lemma cone_fin_zero {n : ℕ} (b : Δ n) (v : Fin 0 → Δ n) : cone b v = fun _ => b := by
   funext j
   obtain rfl : j = 0 := Fin.ext (Nat.lt_one_iff.mp j.isLt)
   rfl
 
-lemma comp_cone {m n n' : ℕ} (u : Δ n → Δ n') (b : Δ n) (v : Fin m → Δ n) :
+private lemma comp_cone {m n n' : ℕ} (u : Δ n → Δ n') (b : Δ n) (v : Fin m → Δ n) :
     u ∘ cone b v = cone (u b) (u ∘ v) := by
   funext j
   refine Fin.cases ?_ (fun j => ?_) j <;> simp [cone]
@@ -126,7 +126,7 @@ namespace AffChain
 def push {n n' : ℕ} (u : Δ n → Δ n') (k : ℕ) : AffChain k n →ₗ[ℤ] AffChain k n' :=
   Finsupp.lmapDomain ℤ ℤ (fun w => u ∘ w)
 
-def coneL {n : ℕ} (b : Δ n) (k : ℕ) : AffChain k n →ₗ[ℤ] AffChain (k + 1) n :=
+@[expose] def coneL {n : ℕ} (b : Δ n) (k : ℕ) : AffChain k n →ₗ[ℤ] AffChain (k + 1) n :=
   Finsupp.lmapDomain ℤ ℤ (cone b)
 
 def face {n : ℕ} (k : ℕ) (i : Fin (k + 2)) : AffChain (k + 1) n →ₗ[ℤ] AffChain k n :=
@@ -237,7 +237,7 @@ lemma bd_coneL_zero {n : ℕ} (b : Δ n) (c : AffChain 0 n) :
     Finsupp.lsingle_apply] at h
   rw [h, Finsupp.smul_single, smul_eq_mul, mul_one]
 
-lemma neg_one_pow_succAbove_predAbove {k : ℕ} (i : Fin (k + 3)) (j : Fin (k + 2)) :
+private lemma neg_one_pow_succAbove_predAbove {k : ℕ} (i : Fin (k + 3)) (j : Fin (k + 2)) :
     (-1 : ℤ) ^ ((i.succAbove j : Fin (k + 3)) : ℕ) *
       (-1) ^ ((j.predAbove i : Fin (k + 2)) : ℕ) = -((-1) ^ (i : ℕ) * (-1) ^ (j : ℕ)) := by
   have key : (i.succAbove j : ℕ) + (j.predAbove i : ℕ) + 1 = i + j ∨
@@ -279,12 +279,12 @@ abbrev affSing {X : TopCat.{u}} {m : ℕ} (σ : C(Δ m, X)) {k : ℕ} (w : Fin (
     (TopCat.toSSet.obj X) _⦋k⦌ :=
   sing (σ.comp (affineSimplex w))
 
-lemma δ_sing {X : TopCat.{u}} {k : ℕ} (f : C(Δ (k + 1), X)) (i : Fin (k + 2)) :
+private lemma δ_sing {X : TopCat.{u}} {k : ℕ} (f : C(Δ (k + 1), X)) (i : Fin (k + 2)) :
     (TopCat.toSSet.obj X).δ i (sing f) =
       sing (f.comp (affineSimplex fun j => .single (i.succAbove j))) :=
   toSSetObjEquiv_symm_δ f i
 
-lemma δ_affSing {X : TopCat.{u}} {m : ℕ} (σ : C(Δ m, X)) {k : ℕ} (w : Fin (k + 2) → Δ m)
+private lemma δ_affSing {X : TopCat.{u}} {m : ℕ} (σ : C(Δ m, X)) {k : ℕ} (w : Fin (k + 2) → Δ m)
     (i : Fin (k + 2)) :
     (TopCat.toSSet.obj X).δ i (affSing σ w) = affSing σ (w ∘ i.succAbove) := by
   change (TopCat.toSSet.obj X).δ i (sing (σ.comp (affineSimplex w))) =
@@ -297,14 +297,14 @@ lemma δ_affSing {X : TopCat.{u}} {m : ℕ} (σ : C(Δ m, X)) {k : ℕ} (w : Fin
 @[simp] lemma rightComp_apply_eq {V : Type*} [Category V] [Preadditive V] (P : V) {Q S : V}
     (g : Q ⟶ S) (f : P ⟶ Q) : Preadditive.rightComp P g f = f ≫ g := rfl
 
-lemma affSing_comp {X : TopCat.{u}} {m m' : ℕ} (σ : C(Δ m, X)) (v : Fin (m' + 1) → Δ m)
+private lemma affSing_comp {X : TopCat.{u}} {m m' : ℕ} (σ : C(Δ m, X)) (v : Fin (m' + 1) → Δ m)
     {k : ℕ} (w : Fin (k + 1) → Δ m') :
     affSing (σ.comp (affineSimplex v)) w = affSing σ (affineSimplex v ∘ w) := by
   change sing ((σ.comp (affineSimplex v)).comp (affineSimplex w)) =
     sing (σ.comp (affineSimplex (affineSimplex v ∘ w)))
   rw [ContinuousMap.comp_assoc, affineSimplex_comp_affineSimplex]
 
-lemma toSSet_map_app_sing {X Y : TopCat.{u}} (f : X ⟶ Y) {k : ℕ} (g : C(Δ k, X)) :
+private lemma toSSet_map_app_sing {X Y : TopCat.{u}} (f : X ⟶ Y) {k : ℕ} (g : C(Δ k, X)) :
     (TopCat.toSSet.map f).app _ (sing g) = sing (f.hom.comp g) :=
   rfl
 
@@ -326,7 +326,7 @@ def toChain {X : TopCat.{u}} {m : ℕ} (σ : C(Δ m, X)) (k : ℕ) :
       z • (TopCat.toSSet.obj X).ιChainComplex (affSing σ w) := by
   simp [toChain]
 
-lemma toChain_apply {X : TopCat.{u}} {m : ℕ} (σ : C(Δ m, X)) {k : ℕ} (c : AffChain k m) :
+private lemma toChain_apply {X : TopCat.{u}} {m : ℕ} (σ : C(Δ m, X)) {k : ℕ} (c : AffChain k m) :
     toChain R σ k c =
       c.sum fun w z => z • (TopCat.toSSet.obj X).ιChainComplex (affSing σ w) := by
   rw [toChain, Finsupp.liftAddHom_apply]
@@ -365,7 +365,7 @@ lemma toChain_map {X Y : TopCat.{u}} (f : X ⟶ Y) {m : ℕ} (σ : C(Δ m, X)) (
 
 abbrev idVerts (m : ℕ) : Fin (m + 1) → Δ m := fun i => StdSimplex.single i
 
-lemma affSing_idVerts {X : TopCat.{u}} {m : ℕ} (σ : C(Δ m, X)) :
+private lemma affSing_idVerts {X : TopCat.{u}} {m : ℕ} (σ : C(Δ m, X)) :
     affSing σ (idVerts m) = sing σ := by
   simp [affSing, affineSimplex_single]
 
@@ -392,7 +392,7 @@ lemma toChainSub_ι {X : TopCat.{u}} (A : (TopCat.toSSet.obj X).Subcomplex) {m :
   rw [Preadditive.zsmul_comp, dite_eq_left (hc w hw), SSet.ι_chainComplexMap_f]
   rfl
 
-lemma wt_affineSimplex {m n : ℕ} (v : Fin (m + 1) → Δ n) (t : Δ m) :
+private lemma wt_affineSimplex {m n : ℕ} (v : Fin (m + 1) → Δ n) (t : Δ m) :
     wt (affineSimplex v t) = ∑ i, t.weights i • wt (v i) := by
   funext j
   simp [weights_affineMapMk_apply, Finset.sum_apply]

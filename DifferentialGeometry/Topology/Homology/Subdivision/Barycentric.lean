@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Homology.Subdivision.Cone
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -16,7 +16,7 @@ namespace DifferentialGeometry.Homology
 
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-def singularSimplexBarycenter {n : ℕ}
+@[expose] def singularSimplexBarycenter {n : ℕ}
     (σ : TopCat.toSSet.obj (TopCat.of E) _⦋n⦌) : E :=
   Finset.univ.centerMass (fun _ : Fin (n + 1) ↦ (1 : ℝ)) (singularSimplexVertices σ)
 
@@ -30,7 +30,7 @@ theorem singularSimplexBarycenter_mem {n : ℕ}
 
 variable {k : Type u} [Ring k] (R : ModuleCat.{u} k)
 
-def affineSubdivisionMap (n : ℕ) :
+@[expose] def affineSubdivisionMap (n : ℕ) :
     ((TopCat.toSSet.obj (TopCat.of E)).chainComplex R).X n ⟶
       ((TopCat.toSSet.obj (TopCat.of E)).chainComplex R).X n :=
   match n with
@@ -92,7 +92,7 @@ theorem affineSubdivisionMap_comm (n : ℕ) :
       (((TopCat.toSSet.obj (TopCat.of E)).chainComplex R).d (n + 2) (n + 1))]
     simp only [HomologicalComplex.d_comp_d, zero_comp, comp_zero, sub_zero]
 
-def affineSubdivision :
+@[expose] def affineSubdivision :
     (TopCat.toSSet.obj (TopCat.of E)).chainComplex R ⟶
       (TopCat.toSSet.obj (TopCat.of E)).chainComplex R where
   f := affineSubdivisionMap R

@@ -5,7 +5,7 @@ public import Mathlib.Analysis.SpecificLimits.Basic
 public import DifferentialGeometry.Topology.Homology.Subdivision.Mesh
 public import DifferentialGeometry.Topology.Homology.Subdivision.UniversalGeometry
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -22,7 +22,7 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 local notation "K" => _root_.SSet.chainComplex (TopCat.toSSet.obj (TopCat.of E)) R
 
-def affineMeshSubmodule (s : Set E) (n : ℕ) (D : ℝ) : Submodule k ((K).X n) :=
+@[expose] def affineMeshSubmodule (s : Set E) (n : ℕ) (D : ℝ) : Submodule k ((K).X n) :=
   Submodule.span k {c | ∃ v : Fin (n + 1) → E, (∀ i, v i ∈ s) ∧
     (∀ i j, dist (v i) (v j) ≤ D) ∧ ∃ r : R,
       c = (TopCat.toSSet.obj (TopCat.of E)).ιChainComplex (R := R) (affineSingularSimplex v) r}
@@ -34,7 +34,7 @@ theorem affineGenerator_mem_affineMeshSubmodule {s : Set E} {n : ℕ} {D : ℝ}
       affineMeshSubmodule R s n D :=
   Submodule.subset_span ⟨v, hvs, hvD, r, rfl⟩
 
-theorem affineMeshSubmodule_le_comap_subdivision {s : Set E} (hs : Convex ℝ s)
+private theorem affineMeshSubmodule_le_comap_subdivision {s : Set E} (hs : Convex ℝ s)
     (n : ℕ) (D : ℝ) :
     affineMeshSubmodule R s n D ≤
       (affineMeshSubmodule R s n ((n : ℝ) / (n + 1) * D)).comap
@@ -56,7 +56,7 @@ theorem affineMeshSubmodule_le_comap_subdivision {s : Set E} (hs : Convex ℝ s)
     (barycentricPieceVertices_mem n v p hs hvs)
     (dist_barycentricPieceVertices_le n v p hvD) r
 
-theorem singularSubdivision_pow_mem_affineMeshSubmodule {s : Set E} (hs : Convex ℝ s)
+private theorem singularSubdivision_pow_mem_affineMeshSubmodule {s : Set E} (hs : Convex ℝ s)
     (n m : ℕ) {D : ℝ} {c : (K).X n} (hc : c ∈ affineMeshSubmodule R s n D) :
     (End.of (singularSubdivision R (TopCat.of E)) ^ m).f n c ∈
       affineMeshSubmodule R s n (((n : ℝ) / (n + 1)) ^ m * D) := by

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Homology.Subdivision.Singular
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -18,7 +18,7 @@ variable (X : TopCat.{u}) {ι : Type v} (U : ι → Set X)
 
 local notation "A" => smallSingularSimplices X U
 
-def smallSingularSimplexPushforward {n : ℕ} (σ : (A : SSet) _⦋n⦌) :
+@[expose] def smallSingularSimplexPushforward {n : ℕ} (σ : (A : SSet) _⦋n⦌) :
     TopCat.toSSet.obj (SimplexCategory.toTop.obj ⦋n⦌) ⟶ (A : SSet) :=
   SSet.Subcomplex.lift (TopCat.toSSet.map (singularSimplexMap X σ.val)) (by
     intro m τ hτ
@@ -58,7 +58,7 @@ theorem ι_smallSingularSubdivisionMap {n : ℕ} (σ : (A : SSet) _⦋n⦌) :
         (SSet.chainComplexMap (smallSingularSimplexPushforward X U σ) R).f n :=
   Sigma.ι_comp_desc _ _
 
-theorem smallSingularSubdivisionMap_inclusion (n : ℕ) :
+private theorem smallSingularSubdivisionMap_inclusion (n : ℕ) :
     smallSingularSubdivisionMap X U R n ≫ (I).f n =
       (I).f n ≫ singularSubdivisionMap R X n := by
   apply SSet.chainComplex_hom_ext
@@ -106,7 +106,7 @@ private theorem smallSingularSubdivision_comm (n : ℕ) :
   rw [← Category.assoc ((KA).d (n + 1) n), ← (I).comm]
   simp only [Category.assoc]
 
-def smallSingularSubdivision : (KA) ⟶ (KA) where
+@[expose] def smallSingularSubdivision : (KA) ⟶ (KA) where
   f := smallSingularSubdivisionMap X U R
   comm' i j hij := by
     have h : j + 1 = i := hij

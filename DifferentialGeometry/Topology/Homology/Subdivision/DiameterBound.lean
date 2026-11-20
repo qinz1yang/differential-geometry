@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Normed.Module.Convex
 public import DifferentialGeometry.Topology.Homology.Subdivision.Subdivision
 
-@[expose] public section
+public section
 
 open CategoryTheory Limits AlgebraicTopology Convexity
 
@@ -90,7 +90,7 @@ theorem range_subset_hull_of_mem_support_barycentricSubdivision {n : ℕ} : ∀ 
       ((range_subset_hull_of_mem_support_barycentricSubdivision k _ _ hw'').trans
         (hull_mono_of_subset (range_comp_succAbove_subset_hull w i)))
 
-theorem range_subset_hull_of_mem_support_subdivisionHomotopyMap {n : ℕ} : ∀ (k : ℕ) (w : Fin (k + 1) → Δ n)
+private theorem range_subset_hull_of_mem_support_subdivisionHomotopyMap {n : ℕ} : ∀ (k : ℕ) (w : Fin (k + 1) → Δ n)
     (w' : Fin (k + 2) → Δ n), w' ∈ (subdivisionHomotopyMap k (Finsupp.single w 1)).support →
     Set.range (wt ∘ w') ⊆ hull w
   | 0, w, w', hw' => by
@@ -144,7 +144,7 @@ lemma div_succ_le_div_succ {a b : ℕ} (h : a ≤ b) : (a / (a + 1) : ℝ) ≤ b
 
 lemma div_succ_nonneg (a : ℕ) : (0 : ℝ) ≤ a / (a + 1) := by positivity
 
-lemma div_succ_lt_one (a : ℕ) : (a / (a + 1) : ℝ) < 1 := by
+private lemma div_succ_lt_one (a : ℕ) : (a / (a + 1) : ℝ) < 1 := by
   rw [div_lt_one (by positivity)]
   linarith
 
@@ -193,7 +193,7 @@ theorem diam_le_of_mem_support_barycentricSubdivision {n : ℕ} : ∀ (k : ℕ) 
       exact (Metric.dist_le_diam_of_mem (isBounded_range_wt_comp w'') ⟨a, rfl⟩
         ⟨b, rfl⟩).trans h1
 
-theorem diam_le_of_mem_support_iteratedBarycentricSubdivision {n : ℕ} (k : ℕ) (w : Fin (k + 1) → Δ n) :
+private theorem diam_le_of_mem_support_iteratedBarycentricSubdivision {n : ℕ} (k : ℕ) (w : Fin (k + 1) → Δ n) :
     ∀ (j : ℕ) (w' : Fin (k + 1) → Δ n), w' ∈ (iteratedBarycentricSubdivision k j (Finsupp.single w 1)).support →
     Metric.diam (Set.range (wt ∘ w')) ≤
       (k / (k + 1 : ℝ)) ^ j * Metric.diam (Set.range (wt ∘ w))
@@ -207,12 +207,12 @@ theorem diam_le_of_mem_support_iteratedBarycentricSubdivision {n : ℕ} (k : ℕ
     rw [pow_succ', mul_assoc]
     exact mul_le_mul_of_nonneg_left (diam_le_of_mem_support_iteratedBarycentricSubdivision k w j _ hw₁) (div_succ_nonneg _)
 
-lemma diam_range_wt_comp_le_one {m n : ℕ} (v : Fin (m + 1) → Δ n) :
+private lemma diam_range_wt_comp_le_one {m n : ℕ} (v : Fin (m + 1) → Δ n) :
     Metric.diam (Set.range (wt ∘ v)) ≤ 1 :=
   (Metric.diam_mono (by rintro _ ⟨i, rfl⟩; exact ⟨v i, rfl⟩) (isBounded_range_wt n)).trans
     (diam_range_wt_le n)
 
-theorem diam_le_of_mem_support_iteratedBarycentricSubdivision_idVerts (k j : ℕ) (w' : Fin (k + 1) → Δ k)
+private theorem diam_le_of_mem_support_iteratedBarycentricSubdivision_idVerts (k j : ℕ) (w' : Fin (k + 1) → Δ k)
     (hw' : w' ∈ (iteratedBarycentricSubdivision k j (Finsupp.single (idVerts k) 1)).support) :
     Metric.diam (Set.range (wt ∘ w')) ≤ (k / (k + 1 : ℝ)) ^ j := by
   refine (diam_le_of_mem_support_iteratedBarycentricSubdivision k _ j w' hw').trans ?_
@@ -225,18 +225,18 @@ end AffChain
 
 open AffChain
 
-lemma continuous_wt (n : ℕ) : Continuous (wt (n := n)) :=
+private lemma continuous_wt (n : ℕ) : Continuous (wt (n := n)) :=
   (StdSimplex.isEmbedding_toFun_comp_weights ℝ _).continuous
 
-lemma isCompact_range_wt (n : ℕ) : IsCompact (Set.range (wt (n := n))) :=
+private lemma isCompact_range_wt (n : ℕ) : IsCompact (Set.range (wt (n := n))) :=
   isCompact_range (continuous_wt n)
 
-lemma image_affineSimplex_subset_hull {m n : ℕ} (w : Fin (m + 1) → Δ n) :
+private lemma image_affineSimplex_subset_hull {m n : ℕ} (w : Fin (m + 1) → Δ n) :
     wt '' Set.range (affineSimplex w) ⊆ hull w := by
   rintro _ ⟨_, ⟨t, rfl⟩, rfl⟩
   exact wt_affineSimplex_mem_convexHull w t
 
-lemma diam_image_range_affineSimplex_le {m n : ℕ} (w : Fin (m + 1) → Δ n) :
+private lemma diam_image_range_affineSimplex_le {m n : ℕ} (w : Fin (m + 1) → Δ n) :
     Metric.diam (wt '' Set.range (affineSimplex w)) ≤ Metric.diam (Set.range (wt ∘ w)) := by
   rw [← convexHull_diam (Set.range (wt ∘ w))]
   exact Metric.diam_mono (image_affineSimplex_subset_hull w)
@@ -244,7 +244,7 @@ lemma diam_image_range_affineSimplex_le {m n : ℕ} (w : Fin (m + 1) → Δ n) :
 
 variable {X : TopCat.{u}} {ι : Type*} (U : ι → Set X)
 
-def isSmall {m : ℕ} (σ : C(Δ m, X)) (k : ℕ) : Prop :=
+@[expose] def isSmall {m : ℕ} (σ : C(Δ m, X)) (k : ℕ) : Prop :=
   ∀ s : Set (Δ m), Metric.diam (wt '' s) ≤ (m / (m + 1 : ℝ)) ^ k → ∃ i, σ '' s ⊆ U i
 
 variable {U}
@@ -309,7 +309,7 @@ theorem exists_isSmall (hU : ⋃ i, interior (U i) = Set.univ) {m : ℕ} (σ : C
   rw [← Set.mem_preimage, hW] at this
   exact interior_subset this
 
-lemma isSmall.affSing_mem {m : ℕ} {σ : C(Δ m, X)} {k : ℕ} (h : isSmall U σ k) {k' : ℕ}
+private lemma isSmall.affSing_mem {m : ℕ} {σ : C(Δ m, X)} {k : ℕ} (h : isSmall U σ k) {k' : ℕ}
     {w : Fin (k' + 1) → Δ m}
     (hw : Metric.diam (Set.range (wt ∘ w)) ≤ (m / (m + 1 : ℝ)) ^ k) :
     ∃ i, affSing σ w ∈ (singSub X (U i)).obj _ := by
@@ -321,14 +321,14 @@ lemma isSmall.affSing_mem {m : ℕ} {σ : C(Δ m, X)} {k : ℕ} (h : isSmall U �
   rintro _ ⟨t, rfl⟩
   exact hi ⟨affineSimplex w t, ⟨t, rfl⟩, rfl⟩
 
-theorem isSmall.iteratedBarycentricSubdivision_mem {m : ℕ} {σ : C(Δ m, X)} {k : ℕ} (h : isSmall U σ k) {j : ℕ}
+private theorem isSmall.iteratedBarycentricSubdivision_mem {m : ℕ} {σ : C(Δ m, X)} {k : ℕ} (h : isSmall U σ k) {j : ℕ}
     (hj : k ≤ j) (w : Fin (m + 1) → Δ m)
     (hw : w ∈ (iteratedBarycentricSubdivision m j (Finsupp.single (idVerts m) 1)).support) :
     ∃ i, affSing σ w ∈ (singSub X (U i)).obj _ :=
   h.affSing_mem ((diam_le_of_mem_support_iteratedBarycentricSubdivision_idVerts m j w hw).trans
     (pow_le_pow_of_le_one (div_succ_nonneg m) (div_succ_lt_one m).le hj))
 
-theorem isSmall.subdivisionHomotopyMap_iteratedBarycentricSubdivision_mem {m : ℕ} {σ : C(Δ m, X)} {k : ℕ} (h : isSmall U σ k) {j : ℕ}
+private theorem isSmall.subdivisionHomotopyMap_iteratedBarycentricSubdivision_mem {m : ℕ} {σ : C(Δ m, X)} {k : ℕ} (h : isSmall U σ k) {j : ℕ}
     (hj : k ≤ j) (w : Fin (m + 2) → Δ m)
     (hw : w ∈ (subdivisionHomotopyMap m (iteratedBarycentricSubdivision m j (Finsupp.single (idVerts m) 1))).support) :
     ∃ i, affSing σ w ∈ (singSub X (U i)).obj _ := by

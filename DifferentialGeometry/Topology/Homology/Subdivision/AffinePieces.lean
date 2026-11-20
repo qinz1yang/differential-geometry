@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Homology.Subdivision.Barycentric
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -14,7 +14,7 @@ universe u
 
 namespace DifferentialGeometry.Homology
 
-def BarycentricFlag (n : ℕ) : Type :=
+@[expose] def BarycentricFlag (n : ℕ) : Type :=
   match n with
   | 0 => Unit
   | n + 1 => Fin (n + 2) × BarycentricFlag n
@@ -38,7 +38,7 @@ def barycentricFlagSign (n : ℕ) : BarycentricFlag n → ℤ :=
 
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-def barycentricPieceVertices (n : ℕ) :
+@[expose] def barycentricPieceVertices (n : ℕ) :
     (Fin (n + 1) → E) → BarycentricFlag n → Fin (n + 1) → E :=
   match n with
   | 0 => fun v _ ↦ v

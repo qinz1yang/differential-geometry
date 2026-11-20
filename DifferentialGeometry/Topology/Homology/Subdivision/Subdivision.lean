@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Homology.Subdivision.AffineChains
 
-@[expose] public section
+public section
 
 open CategoryTheory Limits AlgebraicTopology Convexity
 
@@ -15,7 +15,7 @@ namespace DifferentialGeometry.Topology.SingularPair
 open scoped Simplicial in
 abbrev Sing (X : TopCat.{u}) (k : ℕ) : Type u := (TopCat.toSSet.obj X) _⦋k⦌
 
-lemma bary_fin_one {n : ℕ} (w : Fin 1 → Δ n) : (fun _ : Fin 1 => bary w) = w := by
+private lemma bary_fin_one {n : ℕ} (w : Fin 1 → Δ n) : (fun _ : Fin 1 => bary w) = w := by
   have hw : w = fun _ => w 0 := by
     funext j
     obtain rfl : j = 0 := Fin.ext (Nat.lt_one_iff.mp j.isLt)
@@ -24,7 +24,7 @@ lemma bary_fin_one {n : ℕ} (w : Fin 1 → Δ n) : (fun _ : Fin 1 => bary w) = 
 
 namespace AffChain
 
-def barycentricSubdivision {n : ℕ} : (k : ℕ) → AffChain k n →ₗ[ℤ] AffChain k n
+@[expose] def barycentricSubdivision {n : ℕ} : (k : ℕ) → AffChain k n →ₗ[ℤ] AffChain k n
   | 0 => LinearMap.id
   | k + 1 => Finsupp.linearCombination ℤ
       (fun w => coneL (bary w) k (barycentricSubdivision k (bd k (Finsupp.single w 1))))
@@ -51,7 +51,7 @@ lemma subdivisionHomotopyMap_succ_single {n : ℕ} {k : ℕ} (w : Fin (k + 2) �
       z • coneL (bary w) (k + 1) (Finsupp.single w 1 - subdivisionHomotopyMap k (bd k (Finsupp.single w 1))) := by
   simp [subdivisionHomotopyMap, Finsupp.linearCombination_single]
 
-theorem bd_comp_barycentricSubdivision {n : ℕ} : ∀ k, (bd k).comp (barycentricSubdivision (k + 1) : AffChain (k + 1) n →ₗ[ℤ] _) =
+private theorem bd_comp_barycentricSubdivision {n : ℕ} : ∀ k, (bd k).comp (barycentricSubdivision (k + 1) : AffChain (k + 1) n →ₗ[ℤ] _) =
     (barycentricSubdivision k).comp (bd k)
   | 0 => by
     ext w : 2
@@ -69,7 +69,7 @@ theorem bd_comp_barycentricSubdivision {n : ℕ} : ∀ k, (bd k).comp (barycentr
       ← LinearMap.comp_apply (bd k) (bd (k + 1)), bd_comp_bd, LinearMap.zero_apply, map_zero,
       map_zero, sub_zero]
 
-lemma bd_barycentricSubdivision_succ {n : ℕ} (k : ℕ) (c : AffChain (k + 1) n) :
+private lemma bd_barycentricSubdivision_succ {n : ℕ} (k : ℕ) (c : AffChain (k + 1) n) :
     bd k (barycentricSubdivision (k + 1) c) = barycentricSubdivision k (bd k c) :=
   LinearMap.congr_fun (bd_comp_barycentricSubdivision k) c
 
@@ -89,7 +89,7 @@ theorem bd_comp_subdivisionHomotopyMap_succ_of {n : ℕ} (k : ℕ)
     LinearMap.id_apply, LinearMap.comp_apply, map_sub, h, sub_sub_cancel]
   abel
 
-theorem bd_comp_subdivisionHomotopyMap_succ {n : ℕ} : ∀ k,
+private theorem bd_comp_subdivisionHomotopyMap_succ {n : ℕ} : ∀ k,
     (bd (k + 1)).comp (subdivisionHomotopyMap (k + 1) : AffChain (k + 1) n →ₗ[ℤ] _) + (subdivisionHomotopyMap k).comp (bd k) =
       LinearMap.id - barycentricSubdivision (k + 1)
   | 0 => bd_comp_subdivisionHomotopyMap_succ_of 0 fun y => by
@@ -104,18 +104,18 @@ theorem bd_comp_subdivisionHomotopyMap_succ {n : ℕ} : ∀ k,
         map_zero, add_zero] at this
       exact this
 
-lemma bd_subdivisionHomotopyMap_zero {n : ℕ} (c : AffChain 0 n) : bd (n := n) 0 (subdivisionHomotopyMap 0 c) = 0 :=
+private lemma bd_subdivisionHomotopyMap_zero {n : ℕ} (c : AffChain 0 n) : bd (n := n) 0 (subdivisionHomotopyMap 0 c) = 0 :=
   LinearMap.congr_fun bd_comp_subdivisionHomotopyMap_zero c
 
-lemma bd_subdivisionHomotopyMap_succ_add_subdivisionHomotopyMap_bd {n : ℕ} (k : ℕ) (c : AffChain (k + 1) n) :
+private lemma bd_subdivisionHomotopyMap_succ_add_subdivisionHomotopyMap_bd {n : ℕ} (k : ℕ) (c : AffChain (k + 1) n) :
     bd (k + 1) (subdivisionHomotopyMap (k + 1) c) + subdivisionHomotopyMap k (bd k c) = c - barycentricSubdivision (k + 1) c :=
   LinearMap.congr_fun (bd_comp_subdivisionHomotopyMap_succ k) c
 
-lemma push_affineSimplex_comp_idVerts {m n : ℕ} (u : Fin (m + 1) → Δ n) :
+private lemma push_affineSimplex_comp_idVerts {m n : ℕ} (u : Fin (m + 1) → Δ n) :
     affineSimplex u ∘ idVerts m = u := by
   funext i; simp
 
-theorem push_comp_barycentricSubdivision {n n' : ℕ} (u : Fin (n + 1) → Δ n') : ∀ k,
+private theorem push_comp_barycentricSubdivision {n n' : ℕ} (u : Fin (n + 1) → Δ n') : ∀ k,
     (push (affineSimplex u) k).comp (barycentricSubdivision k) = (barycentricSubdivision k).comp (push (affineSimplex u) k)
   | 0 => by simp
   | k + 1 => by
@@ -126,7 +126,7 @@ theorem push_comp_barycentricSubdivision {n n' : ℕ} (u : Fin (n + 1) → Δ n'
       ← LinearMap.comp_apply (push _ _) (bd k), push_comp_bd, LinearMap.comp_apply, push_single,
       affineSimplex_bary]
 
-theorem push_comp_subdivisionHomotopyMap {n n' : ℕ} (u : Fin (n + 1) → Δ n') : ∀ k,
+private theorem push_comp_subdivisionHomotopyMap {n n' : ℕ} (u : Fin (n + 1) → Δ n') : ∀ k,
     (push (affineSimplex u) (k + 1)).comp (subdivisionHomotopyMap k) = (subdivisionHomotopyMap k).comp (push (affineSimplex u) k)
   | 0 => by
     ext w : 2
@@ -141,15 +141,15 @@ theorem push_comp_subdivisionHomotopyMap {n n' : ℕ} (u : Fin (n + 1) → Δ n'
       LinearMap.comp_apply, ← LinearMap.comp_apply (push _ _) (bd k), push_comp_bd,
       LinearMap.comp_apply, push_single, affineSimplex_bary]
 
-lemma push_barycentricSubdivision {n n' : ℕ} (u : Fin (n + 1) → Δ n') (k : ℕ) (c : AffChain k n) :
+private lemma push_barycentricSubdivision {n n' : ℕ} (u : Fin (n + 1) → Δ n') (k : ℕ) (c : AffChain k n) :
     push (affineSimplex u) k (barycentricSubdivision k c) = barycentricSubdivision k (push (affineSimplex u) k c) :=
   LinearMap.congr_fun (push_comp_barycentricSubdivision u k) c
 
-lemma push_subdivisionHomotopyMap {n n' : ℕ} (u : Fin (n + 1) → Δ n') (k : ℕ) (c : AffChain k n) :
+private lemma push_subdivisionHomotopyMap {n n' : ℕ} (u : Fin (n + 1) → Δ n') (k : ℕ) (c : AffChain k n) :
     push (affineSimplex u) (k + 1) (subdivisionHomotopyMap k c) = subdivisionHomotopyMap k (push (affineSimplex u) k c) :=
   LinearMap.congr_fun (push_comp_subdivisionHomotopyMap u k) c
 
-def iteratedBarycentricSubdivision {n : ℕ} (k : ℕ) : ℕ → AffChain k n →ₗ[ℤ] AffChain k n
+@[expose] def iteratedBarycentricSubdivision {n : ℕ} (k : ℕ) : ℕ → AffChain k n →ₗ[ℤ] AffChain k n
   | 0 => LinearMap.id
   | j + 1 => (barycentricSubdivision k).comp (iteratedBarycentricSubdivision k j)
 
@@ -185,7 +185,7 @@ variable (R : ModuleCat.{u} ℤ)
 
 open AffChain
 
-lemma toSSetObjEquiv_toSSet_map_app {X Y : TopCat.{u}} (f : X ⟶ Y) {k : ℕ}
+private lemma toSSetObjEquiv_toSSet_map_app {X Y : TopCat.{u}} (f : X ⟶ Y) {k : ℕ}
     (τ : Sing X k) :
     Y.toSSetObjEquiv _ ((TopCat.toSSet.map f).app _ τ) = f.hom.comp (X.toSSetObjEquiv _ τ) :=
   rfl
@@ -210,7 +210,7 @@ lemma ι_barycentricSubdivisionComponent (X : TopCat.{u}) (k : ℕ) (τ : Sing X
       toChain R (X.toSSetObjEquiv _ τ) k (barycentricSubdivision k (Finsupp.single (idVerts k) 1)) :=
   ι_ofUniversal R X _ k τ
 
-lemma toChain_barycentricSubdivisionComponent {X : TopCat.{u}} {m : ℕ} (σ : C(Δ m, X)) (k : ℕ) (c : AffChain k m) :
+private lemma toChain_barycentricSubdivisionComponent {X : TopCat.{u}} {m : ℕ} (σ : C(Δ m, X)) (k : ℕ) (c : AffChain k m) :
     toChain R σ k c ≫ barycentricSubdivisionComponent R X k = toChain R σ k (barycentricSubdivision k c) := by
   suffices (Preadditive.rightComp R (barycentricSubdivisionComponent R X k)).comp (toChain R σ k) =
       (toChain R σ k).comp (barycentricSubdivision k).toAddMonoidHom from DFunLike.congr_fun this c
@@ -240,12 +240,12 @@ lemma toChain_subdivisionHomotopyComponent {X : TopCat.{u}} {m : ℕ} (σ : C(Δ
   rw [← toChain_push, push_subdivisionHomotopyMap, push_single, push_affineSimplex_comp_idVerts]
   rfl
 
-lemma ι_eq_toChain {X : TopCat.{u}} {k : ℕ} (τ : Sing X k) :
+private lemma ι_eq_toChain {X : TopCat.{u}} {k : ℕ} (τ : Sing X k) :
     (TopCat.toSSet.obj X).ιChainComplex τ =
       toChain R (X.toSSetObjEquiv _ τ) k (Finsupp.single (idVerts k) 1) := by
   rw [toChain_single_idVerts, sing, Equiv.symm_apply_apply]
 
-def barycentricSubdivisionMap (X : TopCat.{u}) : simplicialChains R X ⟶ simplicialChains R X where
+@[expose] def barycentricSubdivisionMap (X : TopCat.{u}) : simplicialChains R X ⟶ simplicialChains R X where
   f k := barycentricSubdivisionComponent R X k
   comm' i j hij := by
     obtain rfl : j + 1 = i := hij
@@ -264,7 +264,7 @@ lemma toChain_barycentricSubdivisionMap_f {X : TopCat.{u}} {m : ℕ} (σ : C(Δ 
     toChain R σ k c ≫ (barycentricSubdivisionMap R X).f k = toChain R σ k (barycentricSubdivision k c) :=
   toChain_barycentricSubdivisionComponent R σ k c
 
-theorem barycentricSubdivisionMap_natural {X Y : TopCat.{u}} (f : X ⟶ Y) :
+private theorem barycentricSubdivisionMap_natural {X Y : TopCat.{u}} (f : X ⟶ Y) :
     SSet.chainComplexMap (TopCat.toSSet.map f) R ≫ barycentricSubdivisionMap R Y =
       barycentricSubdivisionMap R X ≫ SSet.chainComplexMap (TopCat.toSSet.map f) R := by
   refine HomologicalComplex.hom_ext _ _ fun k => SSet.chainComplex_hom_ext fun τ => ?_
@@ -278,7 +278,7 @@ theorem subdivisionHomotopyComponent_natural {X Y : TopCat.{u}} (f : X ⟶ Y) (k
   rw [SSet.ι_chainComplexMap_f_assoc, ι_subdivisionHomotopyComponent, ι_subdivisionHomotopyComponent_assoc, toChain_map,
     toSSetObjEquiv_toSSet_map_app]
 
-def homotopyIdBarycentricSubdivision (X : TopCat.{u}) : Homotopy (𝟙 (simplicialChains R X)) (barycentricSubdivisionMap R X) where
+@[expose] def homotopyIdBarycentricSubdivision (X : TopCat.{u}) : Homotopy (𝟙 (simplicialChains R X)) (barycentricSubdivisionMap R X) where
   hom i j := if h : i + 1 = j then subdivisionHomotopyComponent R X i ≫ ((simplicialChains R X).XIsoOfEq h).hom else 0
   zero i j hij := by
     have : ¬ i + 1 = j := hij
@@ -303,7 +303,7 @@ def homotopyIdBarycentricSubdivision (X : TopCat.{u}) : Homotopy (𝟙 (simplici
 def homotopyBarycentricSubdivisionId (X : TopCat.{u}) : Homotopy (barycentricSubdivisionMap R X) (𝟙 (simplicialChains R X)) :=
   (homotopyIdBarycentricSubdivision R X).symm
 
-def iteratedBarycentricSubdivisionMap (X : TopCat.{u}) : ℕ → (simplicialChains R X ⟶ simplicialChains R X)
+@[expose] def iteratedBarycentricSubdivisionMap (X : TopCat.{u}) : ℕ → (simplicialChains R X ⟶ simplicialChains R X)
   | 0 => 𝟙 _
   | j + 1 => iteratedBarycentricSubdivisionMap X j ≫ barycentricSubdivisionMap R X
 
@@ -311,7 +311,7 @@ def iteratedBarycentricSubdivisionMap (X : TopCat.{u}) : ℕ → (simplicialChai
 
 lemma iteratedBarycentricSubdivisionMap_succ (X : TopCat.{u}) (j : ℕ) : iteratedBarycentricSubdivisionMap R X (j + 1) = iteratedBarycentricSubdivisionMap R X j ≫ barycentricSubdivisionMap R X := rfl
 
-lemma toChain_iteratedBarycentricSubdivisionMap_f {X : TopCat.{u}} {m : ℕ} (σ : C(Δ m, X)) (k j : ℕ) (c : AffChain k m) :
+private lemma toChain_iteratedBarycentricSubdivisionMap_f {X : TopCat.{u}} {m : ℕ} (σ : C(Δ m, X)) (k j : ℕ) (c : AffChain k m) :
     toChain R σ k c ≫ (iteratedBarycentricSubdivisionMap R X j).f k = toChain R σ k (iteratedBarycentricSubdivision k j c) := by
   induction j generalizing c with
   | zero => simp

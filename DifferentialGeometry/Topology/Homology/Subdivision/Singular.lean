@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Homology.Subdivision.Universal
 import all DifferentialGeometry.Topology.Homology.Subdivision.Universal
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -17,7 +17,7 @@ namespace DifferentialGeometry.Homology
 
 variable {k : Type u} [Ring k] (R : ModuleCat.{u} k) (X : TopCat.{u})
 
-def singularSimplexMap {n : ℕ} (σ : TopCat.toSSet.obj X _⦋n⦌) :
+@[expose] def singularSimplexMap {n : ℕ} (σ : TopCat.toSSet.obj X _⦋n⦌) :
     SimplexCategory.toTop.obj ⦋n⦌ ⟶ X := σ.down
 
 local notation "K" => _root_.SSet.chainComplex (TopCat.toSSet.obj X) R
@@ -76,7 +76,7 @@ theorem singularSubdivisionMap_comm (n : ℕ) :
   simp only [HomologicalComplex.comp_f] at h
   rw [h]
 
-def singularSubdivision : (K) ⟶ (K) where
+@[expose] def singularSubdivision : (K) ⟶ (K) where
   f := singularSubdivisionMap R X
   comm' i j hij := by
     have h : j + 1 = i := hij
@@ -157,7 +157,7 @@ theorem singularSubdivisionHomotopy_hom (n : ℕ) :
 
 variable {Y : TopCat.{u}} (f : X ⟶ Y)
 
-theorem singularSimplexMap_naturality {n : ℕ} (σ : TopCat.toSSet.obj X _⦋n⦌) :
+private theorem singularSimplexMap_naturality {n : ℕ} (σ : TopCat.toSSet.obj X _⦋n⦌) :
     singularSimplexMap Y ((TopCat.toSSet.map f).app (op ⦋n⦌) σ) =
       singularSimplexMap X σ ≫ f := rfl
 
@@ -171,7 +171,7 @@ private theorem pushforward_postcomp {n : ℕ} (σ : TopCat.toSSet.obj X _⦋n�
     ((SSet.chainComplexFunctor _).obj R).map _
   rw [← Functor.map_comp, ← TopCat.toSSet.map_comp, singularSimplexMap_naturality]
 
-theorem singularSubdivisionMap_naturality (n : ℕ) :
+private theorem singularSubdivisionMap_naturality (n : ℕ) :
     singularSubdivisionMap R X n ≫ (SSet.chainComplexMap (TopCat.toSSet.map f) R).f n =
       (SSet.chainComplexMap (TopCat.toSSet.map f) R).f n ≫ singularSubdivisionMap R Y n := by
   apply SSet.chainComplex_hom_ext

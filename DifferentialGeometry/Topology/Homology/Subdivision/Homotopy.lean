@@ -4,7 +4,7 @@ public import Mathlib.Algebra.Homology.Homotopy
 public import Mathlib.Tactic.Abel
 public import DifferentialGeometry.Topology.Homology.Subdivision.Barycentric
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -42,14 +42,14 @@ private theorem difference_f_zero : (F).f 0 = 0 := by
   rw [HomologicalComplex.sub_f_apply, affineSubdivision_f, affineSubdivisionMap_zero,
     affineStraightening_f_zero, sub_self]
 
-theorem affineCone_fills_cycle (p : E) {n : ℕ} {T : ModuleCat.{u} k}
+private theorem affineCone_fills_cycle (p : E) {n : ℕ} {T : ModuleCat.{u} k}
     (z : T ⟶ (K).X (n + 1)) (hz : z ≫ (K).d (n + 1) n = 0)
     (haff : z ≫ (S).f (n + 1) = z) :
     z ≫ affineCone R p (n + 1) ≫ (K).d (n + 2) (n + 1) = z := by
   rw [eq_sub_of_add_eq (affineCone_boundary R p n), Preadditive.comp_sub, haff,
     ← Category.assoc, hz, zero_comp, sub_zero]
 
-def affineSubdivisionHomotopyMap (n : ℕ) : (K).X n ⟶ (K).X (n + 1) :=
+@[expose] def affineSubdivisionHomotopyMap (n : ℕ) : (K).X n ⟶ (K).X (n + 1) :=
   match n with
   | 0 => 0
   | n + 1 => Sigma.desc (fun σ ↦
@@ -71,7 +71,7 @@ theorem ι_affineSubdivisionHomotopyMap_succ (n : ℕ)
         affineCone R (singularSimplexBarycenter σ) (n + 1) :=
   Sigma.ι_comp_desc _ _
 
-theorem affineSubdivisionHomotopyMap_straightening (n : ℕ) :
+private theorem affineSubdivisionHomotopyMap_straightening (n : ℕ) :
     affineSubdivisionHomotopyMap (E := E) R n ≫ (S).f (n + 1) =
       affineSubdivisionHomotopyMap R n := by
   cases n with
