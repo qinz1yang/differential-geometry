@@ -43,6 +43,20 @@ theorem IsPLCirclePositive.conj {S : Set E} {S' : Set F} {u : E → E} {h : E �
   change h (u (Function.invFunOn h S (h (g θ)))) = h (g (circleConj g u θ))
   rw [circleConj_spec hgb hmu θ, hbij.invOn_invFunOn.1 (hgb.mapsTo (mem_univ θ))]
 
+theorem IsPLCirclePositive.conj_of_leftInvOn
+    {S : Set E} {T : Set F} {u : E → E} {h : E → F} {i : F → E}
+    (hu : IsPLCirclePositive S u) (hmu : MapsTo u S S)
+    (hh : ContinuousOn h S) (hbij : BijOn h S T) (hi : LeftInvOn i h S) :
+    IsPLCirclePositive T (h ∘ u ∘ i) := by
+  have hpos := hu.conj hmu hh hbij
+  apply hpos.of_eqOn
+  intro y hy
+  have hiy : i y = Function.invFunOn h S y := by
+    calc
+      i y = i (h (Function.invFunOn h S y)) := congrArg i (hbij.invOn_invFunOn.2 hy).symm
+      _ = Function.invFunOn h S y := hi (hbij.surjOn.mapsTo_invFunOn hy)
+  simp only [Function.comp_apply, hiy]
+
 end Positivity
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
