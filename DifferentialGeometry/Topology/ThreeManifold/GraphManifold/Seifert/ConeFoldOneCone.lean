@@ -294,7 +294,7 @@ theorem foldE_local_of_cuspZeroHeight_eq_foldH_and_seven_fiftieths_lt_sinhN {p :
       (by rw [σ.etaTwo_eq_of_cusp hθ, he, foldH_eq])
     linarith
   have hy : z.im < σ.foldY₁ :=
-    lt_of_le_of_lt (le_trans (im_le_cuspZeroHeight hz.1) he.le) σ.foldH_lt_foldY₁
+    lt_of_le_of_lt (le_trans (Geometry.Hyperbolic.im_le_cuspZeroHeight hz.1) he.le) σ.foldH_lt_foldY₁
   have hcz : σ.cornerZero σ.foldA₀ σ.foldB₀ =ᶠ[𝓝 z] σ.bridgeZero := by
     filter_upwards [_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeShape.isOpen_upper.mem_nhds hz.1,
       continuousAt_const.eventually_lt (contDiffAt_horoX hz.1).continuousAt hX] with w hw hwX

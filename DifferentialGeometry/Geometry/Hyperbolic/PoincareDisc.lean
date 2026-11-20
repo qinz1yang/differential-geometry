@@ -259,6 +259,11 @@ theorem cuspZeroHeight_sub_im {z : ℂ} (hz : 0 < z.im) :
   field_simp
   ring
 
+theorem im_le_cuspZeroHeight {z : ℂ} (hz : 0 < z.im) : z.im ≤ cuspZeroHeight z := by
+  have := cuspZeroHeight_sub_im hz
+  have : 0 ≤ z.re ^ 2 * (1 / z.im) := by positivity
+  linarith
+
 theorem coneHeight_pos {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) : 0 < coneHeight v z := by
   have h := norm_coneDisc_lt_one hv hz
   have h0 := norm_nonneg (coneDisc v z)

@@ -538,11 +538,6 @@ theorem discAngle_mem_of_mem_triangle {z : ℂ} (hz : z ∈ σ.triangle) (hzv : 
     (by linarith [hm.2])
   linarith
 
-theorem im_le_cuspZeroHeight {z : ℂ} (hz : 0 < z.im) : z.im ≤ Geometry.Hyperbolic.cuspZeroHeight z := by
-  have := Geometry.Hyperbolic.cuspZeroHeight_sub_im hz
-  have : 0 ≤ z.re ^ 2 * (1 / z.im) := by positivity
-  linarith
-
 theorem im_le_etaOne {z : ℂ} (hz : z ∈ σ.domOne) : z.im ≤ σ.etaOne z := by
   have h := σ.etaOne_sub_im hz
   have := σ.cofOne_pos hz

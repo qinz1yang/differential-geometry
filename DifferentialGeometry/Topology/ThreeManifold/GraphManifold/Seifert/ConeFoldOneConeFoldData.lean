@@ -316,7 +316,7 @@ theorem nonempty_foldData : Nonempty σ.FoldData := by
     have hHh := σ.foldH_lt_half
     have hd : z ∈ σ.domOne :=
       σ.mem_domOne_of_im_gt (by rw [vertexOne_im]; linarith [_root_.Real.sin_le_one σ.θ₁])
-    have h0 : σ.foldH ≤ Geometry.Hyperbolic.cuspZeroHeight z := by linarith [im_le_cuspZeroHeight hz]
+    have h0 : σ.foldH ≤ Geometry.Hyperbolic.cuspZeroHeight z := by linarith [Geometry.Hyperbolic.im_le_cuspZeroHeight hz]
     have h1 : σ.foldH ≤ σ.etaOne z := by linarith [σ.im_le_etaOne hd]
     have hL : 1 / 10 ≤ |σ.sinhN z| := by
       have hs : 1 / 10 ≤ σ.sinhN z := by

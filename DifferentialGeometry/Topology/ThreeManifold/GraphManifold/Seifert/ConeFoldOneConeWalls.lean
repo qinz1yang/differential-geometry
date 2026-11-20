@@ -408,7 +408,7 @@ theorem foldWall_subset_wallSet (i : Fin 3) : σ.foldWall i ⊆ σ.wallSet i := 
       · have := σ.one_le_blendFn_of_wallOne hz.1 hx.ge (by
           rw [σ.etaTwo_eq_of_cusp hθ]
           change σ.etaOne z ≤ Geometry.Hyperbolic.cuspZeroHeight z
-          rw [he]; exact im_le_cuspZeroHeight hz.1)
+          rw [he]; exact Geometry.Hyperbolic.im_le_cuspZeroHeight hz.1)
         linarith
   · change σ.wallSide 2 z = 0 at hw
     change z ∈ σ.wallSetTwo
@@ -571,7 +571,7 @@ theorem foldE_wall_one_re {p : ℕ} (hp : 1 ≤ p) {z : ℂ} (hz : z ∈ σ.tria
       have := σ.one_le_blendFn_of_wallOne hz.1 hx.ge (by
         rw [σ.etaTwo_eq_of_cusp hθ]
         change σ.etaOne z ≤ Geometry.Hyperbolic.cuspZeroHeight z
-        rw [he]; exact im_le_cuspZeroHeight hz.1)
+        rw [he]; exact Geometry.Hyperbolic.im_le_cuspZeroHeight hz.1)
       linarith
     rw [σ.foldE_of_inf hθ h₁ h0.le h1 hL, cornerInfW, angleInfW, σ.blendWeight_eq_one hb,
       angleOneInf, σ.bridgeOne_im_of_wallOne hwall, negHalfArg_zero]
