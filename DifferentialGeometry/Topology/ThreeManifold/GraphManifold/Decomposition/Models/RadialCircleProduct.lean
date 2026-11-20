@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopBundle
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopShellRound
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialTorusInterior
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
