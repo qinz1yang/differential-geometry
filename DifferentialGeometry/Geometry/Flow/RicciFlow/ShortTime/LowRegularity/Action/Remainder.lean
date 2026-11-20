@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder.Defs
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.Coefficient.RadiusFreeDifference
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.VectorBundle.Expansion
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalPath.Decomposition
@@ -27,7 +28,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorFiel
 public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.VectorField.L2JetBound
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.CovariantDerivativeTerm
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
@@ -224,7 +225,7 @@ private theorem connLowOp_app
       exact koszulOp_app (I := I) (M := M) g T hT]
   exact connLowerK (I := I) (M := M) g gm T htie
 
-def ricciConnectionDifferenceDerivativeFirstPairSwap : Equiv.Perm (Fin 4) :=
+@[expose] def ricciConnectionDifferenceDerivativeFirstPairSwap : Equiv.Perm (Fin 4) :=
   ⟨![1, 0, 2, 3], ![1, 0, 2, 3], by decide, by decide⟩
 private def gradRotate : Equiv.Perm (Fin 4) :=
   ⟨![0, 2, 3, 1], ![0, 3, 1, 2], by decide, by decide⟩
@@ -2178,7 +2179,7 @@ private theorem safeLow_joint
       (δ := δ) (δ' := δ) at hsymm
   exact hsymm
 
-def pathIntegrand
+@[expose] def pathIntegrand
     (g g_bg : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     {δ : ℝ}
     (hδ : gFibreOpBound (I := I) (M := M) g
@@ -2572,7 +2573,7 @@ private theorem rhs_self_decomposition
       module
     _ = 0 := by rw [hLie, sub_self]
 
-def selfLowInt
+@[expose] def selfLowInt
     (g g_bg : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : gFibreOpBound (I := I) (M := M) g
@@ -3237,26 +3238,7 @@ private theorem app_quad
         simpa only [C] using (Real.sq_sqrt hCa).symm]
       ring
 
-structure LowerScaleActionCoefficients
-    (g : SmoothRiemannianMetric I M) where
-  zeroOrderCoefficient : SmoothCcTensor g 2 2
-  firstOrderCoefficient : SmoothCcTensor g 3 2
-  secondOrderCoefficient : SmoothCcTensor g 4 2
-
-noncomputable def LowerScaleActionCoefficients.firstOrderAction
-    {g : SmoothRiemannianMetric I M} (A : LowerScaleActionCoefficients g)
-    (W : SmoothCcTensor g 0 2) : SmoothCcTensor g 0 2 :=
-  operatorFieldApply (I := I) (M := M) g 2 2 A.zeroOrderCoefficient W +
-    operatorFieldApply (I := I) (M := M) g 3 2 A.firstOrderCoefficient
-      (iteratedCovGrad (I := I) g 0 2 1 W)
-
-noncomputable def LowerScaleActionCoefficients.secondOrderAction
-    {g : SmoothRiemannianMetric I M} (A : LowerScaleActionCoefficients g)
-    (W : SmoothCcTensor g 0 2) : SmoothCcTensor g 0 2 :=
-  operatorFieldApply (I := I) (M := M) g 4 2 A.secondOrderCoefficient
-    (iteratedCovGrad (I := I) g 0 2 2 W)
-
-noncomputable def lowerScaleActionCoefficients
+@[expose] noncomputable def lowerScaleActionCoefficients
     (g g_bg : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : gFibreOpBound (I := I) (M := M) g
@@ -3276,10 +3258,10 @@ noncomputable def lowerScaleActionCoefficients
 
 namespace RicciDeTurckLowOrder
 
-def ricciConnectionDifferenceDerivativeFirstPairSwap : Equiv.Perm (Fin 4) :=
+@[expose] def ricciConnectionDifferenceDerivativeFirstPairSwap : Equiv.Perm (Fin 4) :=
   ⟨![1, 0, 2, 3], ![1, 0, 2, 3], by decide, by decide⟩
 
-noncomputable def connectionDifferenceLowOrderOperator
+@[expose] noncomputable def connectionDifferenceLowOrderOperator
     (g gm : SmoothRiemannianMetric I M) : SmoothCcTensor g 3 3 :=
   ccOperatorFieldComp (I := I) (M := M) g 3 3 3
     (permCoeff (I := I) (M := M) g connectionDifferenceLowOrderPermutation)
@@ -3323,28 +3305,28 @@ theorem connectionDifferenceLowOrderOperator_joint
   exact IntrinsicSpectral.connectionDifferenceLowOrderOperator_joint
     (I := I) (M := M) g T hδ hδZ
 
-noncomputable def ricciConnectionPrincipalCoefficient
+@[expose] noncomputable def ricciConnectionPrincipalCoefficient
     (g gm : SmoothRiemannianMetric I M) : SmoothCcTensor g 4 4 :=
   ccOperatorFieldComp (I := I) (M := M) g 4 4 4
     (permCoeff (I := I) (M := M) g ricciConnectionDifferenceDerivativeCyclicPermutation)
     (slotExtend (I := I) (M := M) g 3 3
       (connectionDifferenceLowOrderOperator (I := I) (M := M) g gm))
 
-noncomputable def ricciConnectionDerivativeCoefficient
+@[expose] noncomputable def ricciConnectionDerivativeCoefficient
     (g gm : SmoothRiemannianMetric I M) : SmoothCcTensor g 3 4 :=
   ccOperatorFieldComp (I := I) (M := M) g 3 4 4
     (permCoeff (I := I) (M := M) g ricciConnectionDifferenceDerivativeCyclicPermutation)
     (covGrad (I := I) (M := M) g 3 3
       (connectionDifferenceLowOrderOperator (I := I) (M := M) g gm))
 
-noncomputable def ricciConnectionDifferenceDerivativeMetricWeight
+@[expose] noncomputable def ricciConnectionDifferenceDerivativeMetricWeight
     (g gm : SmoothRiemannianMetric I M) (W : SmoothCcTensor g 0 2) :
     SmoothCcTensor g 0 2 :=
   operatorFieldApply (I := I) (M := M) g 2 2
     (slotInsertEndoCc (I := I) (M := M) g 1
       (metricComparisonEndomorphismField (I := I) (M := M) g gm)) W
 
-noncomputable def ricciConnectionDifferenceDerivativeContractionMonomial
+@[expose] noncomputable def ricciConnectionDifferenceDerivativeContractionMonomial
     (g gm : SmoothRiemannianMetric I M) (G : SmoothCcTensor g 0 4)
     (σ : Equiv.Perm (Fin 4)) : SmoothCcTensor g 2 2 :=
   ccOperatorFieldComp (I := I) (M := M) g 2 2 2
@@ -3358,7 +3340,7 @@ noncomputable def ricciConnectionDifferenceDerivativeContraction
   ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gm G ricciConnectionDifferenceDerivativeCyclicPermutation -
     ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gm G ricciConnectionDifferenceDerivativeFirstPairSwap
 
-noncomputable def ricciConnectionDifferenceDerivativeTransposedMonomial
+@[expose] noncomputable def ricciConnectionDifferenceDerivativeTransposedMonomial
     (g gm : SmoothRiemannianMetric I M) (W : SmoothCcTensor g 0 2)
     (σ : Equiv.Perm (Fin 4)) : SmoothCcTensor g 4 2 :=
   curvatureDecompositionMonomialCoeffField (I := I) (M := M) g g
@@ -3367,7 +3349,7 @@ noncomputable def ricciConnectionDifferenceDerivativeTransposedMonomial
     (ccTensorUnitValueSection_contMDiff (I := I) (M := M) g
       (ricciConnectionDifferenceDerivativeMetricWeight (I := I) (M := M) g gm W)) σ
 
-noncomputable def ricciConnectionDifferenceDerivativeTransposedCoefficient
+@[expose] noncomputable def ricciConnectionDifferenceDerivativeTransposedCoefficient
     (g gm : SmoothRiemannianMetric I M) (W : SmoothCcTensor g 0 2) :
     SmoothCcTensor g 4 2 :=
   ricciConnectionDifferenceDerivativeTransposedMonomial (I := I) (M := M) g gm W ricciConnectionDifferenceDerivativeCyclicPermutation -
@@ -3422,7 +3404,7 @@ private theorem daContr_swap
   rw [ricciConnectionDifferenceDerivativeContraction, ricciConnectionDifferenceDerivativeTransposedCoefficient, operatorFieldApplication_sub_left, operatorFieldApplication_sub_left,
     daMono_swap, daMono_swap]
 
-noncomputable def ricciConnectionDifferenceTopOrderCoefficient
+@[expose] noncomputable def ricciConnectionDifferenceTopOrderCoefficient
     (g gm : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2) :
     SmoothCcTensor g 4 2 :=
   ccOperatorFieldComp (I := I) (M := M) g 4 4 2
@@ -3437,7 +3419,7 @@ noncomputable def ricciCovariantDerivativeConnectionDifferenceLowOrder
       (ricciConnectionDerivativeCoefficient (I := I) (M := M) g gm)
       (covGrad (I := I) (M := M) g 0 2 T))
 
-noncomputable def ricciConnectionDerivativeTransposedCoefficient
+@[expose] noncomputable def ricciConnectionDerivativeTransposedCoefficient
     (g gm : SmoothRiemannianMetric I M) (W : SmoothCcTensor g 0 2) :
     SmoothCcTensor g 3 2 :=
   ccOperatorFieldComp (I := I) (M := M) g 3 4 2
@@ -3542,7 +3524,7 @@ noncomputable def reducedRicciConnectionDifferenceLowOrderCoefficient
         (I := I) (M := M) g gm -
       ricciConnectionDifferenceSecondDerivativeContraction (I := I) (M := M) g gm T)
 
-noncomputable def ricciDeTurckSelfTopOrderCoefficient
+@[expose] noncomputable def ricciDeTurckSelfTopOrderCoefficient
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     {δ : ℝ}
     (hδ : gFibreOpBound (I := I) (M := M) g
@@ -3555,7 +3537,7 @@ noncomputable def ricciDeTurckSelfTopOrderCoefficient
   (-2 * s : ℝ) • ricciConnectionDifferenceTopOrderCoefficient (I := I) (M := M) g gm T +
     (-1 : ℝ) • ricciDecomposition2 (I := I) (M := M) g T hδ hδZ s
 
-noncomputable def pathIntegrand
+@[expose] noncomputable def pathIntegrand
     (g g_bg : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     {δ : ℝ}
     (hδ : gFibreOpBound (I := I) (M := M) g
@@ -3648,7 +3630,7 @@ theorem selfLow_joint
   exact IntrinsicSpectral.selfLow_joint
     (I := I) (M := M) g g_bg T hδ hδZ
 
-noncomputable def selfTopInt
+@[expose] noncomputable def selfTopInt
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : gFibreOpBound (I := I) (M := M) g
@@ -3666,7 +3648,7 @@ noncomputable def selfTopInt
       exact Icc_subset_metricPerturbationPathDomain hδ_lt hδ_lt)
     (selfTop_joint (I := I) (M := M) g T hδ hδZ)
 
-noncomputable def selfLowInt
+@[expose] noncomputable def selfLowInt
     (g g_bg : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : gFibreOpBound (I := I) (M := M) g
@@ -8234,7 +8216,7 @@ private theorem lcvR4_eq
 
 namespace RicciDeTurckLowOrder
 
-def monoPerm (σ : Equiv.Perm (Fin 4)) : Equiv.Perm (Fin 6) :=
+@[expose] def monoPerm (σ : Equiv.Perm (Fin 4)) : Equiv.Perm (Fin 6) :=
   ((finSumFinEquiv (m := 4) (n := 2)).permCongr
     (Equiv.sumCongr σ (Equiv.refl (Fin 2)))).trans deTurckLieCovariantDerivativePairTracePermutation
 
