@@ -76,7 +76,7 @@ universe u
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
 
-theorem exists_metricScalarAt_upper_bound_of_compactSpace
+theorem _root_.DifferentialGeometry.Geometry.Curvature.CompactSectionalBound.exists_metricScalarAt_upper_bound_of_compactSpace
     (P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel) [CompactSpace P.M] :
     ∃ C : ℝ, ∀ x : P.M, metricScalarAt P.metric x ≤ C := by
   obtain ⟨x₀, -, hmax⟩ := isCompact_univ.exists_isMaxOn ⟨P.basepoint, Set.mem_univ _⟩

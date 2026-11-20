@@ -124,7 +124,7 @@ open DifferentialGeometry.Geometry.Connection
 variable {X : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ X] [T2Space X]
 
-theorem secLower_of_metricCovDerivClose
+theorem _root_.DifferentialGeometry.Geometry.Curvature.Bounds.PullbackSectionalPinching.secLower_of_metricCovDerivClose
     {g ĝ : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel X} {U : Set X} {δ R K c c' L : ℝ}
     (hδ : 0 ≤ δ) (hc' : 0 ≤ c') (hL : 0 ≤ L)
     (hmetric : ∀ y ∈ U, ∀ u v : TangentSpace Topology.Manifold.ThreeSpaceModel y,

@@ -189,7 +189,7 @@ theorem WindowedModelWitness.pullback_secLower_on_canonical_domain
       ring
     rw [heq]
     linarith
-  exact secLower_of_metricCovDerivClose (g := witnessModelMetric F h 0)
+  exact _root_.DifferentialGeometry.Geometry.Curvature.Bounds.PullbackSectionalPinching.secLower_of_metricCovDerivClose (g := witnessModelMetric F h 0)
     (ĝ := witnessPullbackMetric F ghat 0)
     (U := Subtype.val ⁻¹' K.domain.carrier) (R := witnessRiemannC delta)
     (K := C2) (c := C2⁻¹) (c' := (8 * C2)⁻¹) (L := 2)

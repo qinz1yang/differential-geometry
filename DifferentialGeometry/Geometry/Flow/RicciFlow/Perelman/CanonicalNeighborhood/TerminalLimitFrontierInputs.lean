@@ -152,7 +152,7 @@ theorem terminal_limit_scalar_bound_frontier_of_compact_limits {kappa sigma : �
     TerminalLimitScalarBoundFrontier.{u} kappa sigma Phi := by
   obtain ⟨e, he, hmain⟩ := h
   exact ⟨e, he, fun eps heps hle X hb hd P hcanon hconn hcap hpre hcd hnested hor hnc =>
-    @exists_metricScalarAt_upper_bound_of_compactSpace P.limit
+    @_root_.DifferentialGeometry.Geometry.Curvature.CompactSectionalBound.exists_metricScalarAt_upper_bound_of_compactSpace P.limit
       (hmain eps heps hle X hb hd P hcanon hconn hcap hpre hcd hnested hor hnc)⟩
 
 theorem terminal_limit_scalar_bound_frontier_of_noncompact {kappa sigma : ℝ} {Phi : ℝ → ℝ}
@@ -161,7 +161,7 @@ theorem terminal_limit_scalar_bound_frontier_of_noncompact {kappa sigma : ℝ} {
   obtain ⟨e, he, hmain⟩ := h
   refine ⟨e, he, fun eps heps hle X hb hd P hcanon hconn hcap hpre hcd hnested hor hnc => ?_⟩
   by_cases hcompact : CompactSpace P.limit.M
-  · exact @exists_metricScalarAt_upper_bound_of_compactSpace P.limit hcompact
+  · exact @_root_.DifferentialGeometry.Geometry.Curvature.CompactSectionalBound.exists_metricScalarAt_upper_bound_of_compactSpace P.limit hcompact
   · exact hmain eps heps hle X hb hd P hcanon hconn hcap hpre hcd hnested hor hnc hcompact
 
 theorem terminal_limit_global_bound_of_noncompact_frontier {kappa sigma : ℝ} {Phi : ℝ → ℝ}
