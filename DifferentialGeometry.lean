@@ -10458,6 +10458,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Stability
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.UniformDerivativeBound
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeComparison
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale.Defs
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRicciContraction
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRounding
 public import DifferentialGeometry.Geometry.Curvature.Curve
