@@ -8,6 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.FiberInterior
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightLocalization
 public import DifferentialGeometry.Topology.PiecewiseLinear.LevelConvexification
+public import DifferentialGeometry.Topology.PiecewiseLinear.PointedConvexification
 public import DifferentialGeometry.Topology.PiecewiseLinear.SingularHeightCut
 
 @[expose] public section
