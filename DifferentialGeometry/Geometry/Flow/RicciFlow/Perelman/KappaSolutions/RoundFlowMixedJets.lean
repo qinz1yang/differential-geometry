@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RoundFlowScalar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalDerivativeEstimates
 public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.Descent
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
@@ -149,23 +150,6 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 variable (F : PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval)
-
-theorem sphericalSpaceFormFlow_scalar_eq
-    (hround : IsShrinkingSphericalSpaceFormFlow (I := Topology.Manifold.ThreeSpaceModel) F)
-    {t : ℝ} (ht : t ≤ 0) (y z : F.M) :
-    F.S.scalar t y = F.S.scalar t z := by
-  obtain ⟨T, hT, Dq, e, hmetric⟩ := hround
-  obtain ⟨R, _, hR⟩ := DifferentialGeometry.Geometry.RoundSphereQuotient.exists_roundSphereQuotient_metricScalarAt_const Dq
-  have hpos : 0 < 4 * (T - t) := by
-    have : 0 < T - t := by linarith
-    linarith
-  have hm : F.S.base.metric t = scaleMetric (4 * (T - t)) hpos
-      (Diffeomorph.pullbackMetricCross Dq.gQuot e) := hmetric t ht
-  have key : ∀ w : F.M, F.S.scalar t w = (4 * (T - t))⁻¹ * R := by
-    intro w
-    have h0 : F.S.scalar t w = metricScalarAt (I := Topology.Manifold.ThreeSpaceModel) (F.S.base.metric t) w := rfl
-    rw [h0, hm, metricScalarAt_scaleMetric, metricScalar_cross, hR (e w)]
-  rw [key y, key z]
 
 theorem sphericalSpaceFormFlow_normalized_scalar_terminal_eq_one {kappa : ℝ}
     (hF : IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa F)
