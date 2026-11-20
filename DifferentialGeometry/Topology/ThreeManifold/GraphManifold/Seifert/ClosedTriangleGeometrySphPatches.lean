@@ -34,6 +34,8 @@ import all Mathlib.Topology.Algebra.Ring.Real
 import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import all Mathlib.Topology.Neighborhoods
 
+public import Mathlib.Topology.Order.OrderClosed
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -127,7 +129,7 @@ theorem ev_wedge {g g' : ℂ → ℂ} {z : ℂ} {r a : ℝ} (ha : a ≤ Real.pi)
     (hg' : ContinuousAt g' z) (h : r < ‖g z‖ ∨ g' z ∈ wedgeSet a) :
     ∀ᶠ y in 𝓝 z, r < ‖g y‖ ∨ g' y ∈ wedgeSet a := by
   rcases h with h | h
-  · filter_upwards [Geometry.Euclidean.EuclidShape.ev_lt hg.norm h] with y hy
+  · filter_upwards [continuousAt_const.eventually_lt hg.norm h] with y hy
     exact Or.inl hy
   · filter_upwards [hg'.tendsto.eventually ((isOpen_wedgeSet ha).mem_nhds h)] with y hy
     exact Or.inr hy
@@ -153,12 +155,12 @@ theorem ev_goodZero {z : ℂ} (hU : z ∈ K.D.U) (hz : goodZero K z) :
     continuous_re.continuousAt.comp (continuousAt_f K hU)
   have hi : ContinuousAt (fun y : ℂ => |y.im|) z := Complex.continuous_im.abs.continuousAt
   have hr := continuousAt_rotTwo K (Complex.ne_zero_of_re_pos h4)
-  exact (Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_wall K 1) h1).and
-    ((Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_wall K 2) h2).and
-      ((Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_reOne K) h3).and
-        ((Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_reTwo K) h4).and
-          ((Geometry.Euclidean.EuclidShape.ev_gt hf h5).and
-            ((Geometry.Euclidean.EuclidShape.ev_gt hi h6).and
+  exact (continuousAt_const.eventually_lt (continuousAt_wall K 1) h1).and
+    ((continuousAt_const.eventually_lt (continuousAt_wall K 2) h2).and
+      ((continuousAt_const.eventually_lt (continuousAt_reOne K) h3).and
+        ((continuousAt_const.eventually_lt (continuousAt_reTwo K) h4).and
+          ((hf.eventually_lt continuousAt_const h5).and
+            ((hi.eventually_lt continuousAt_const h6).and
               ((ev_wedge (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two K.σ.θ₂ K.σ.θ₂_pos K.σ.θ₂_le) hr
                   (continuousAt_const.mul hr) h7).and
                 (ev_wedge (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two K.σ.θ₃ K.σ.θ₃_pos K.σ.θ₃_le) continuousAt_id
@@ -170,11 +172,11 @@ theorem ev_goodOne {z : ℂ} (hU : z ∈ K.D.U) (hz : goodOne K z) :
   have hf : ContinuousAt (fun y => (K.D.f y).re) z :=
     continuous_re.continuousAt.comp (continuousAt_f K hU)
   have hr := continuousAt_rotOne K (Complex.ne_zero_of_re_pos h3)
-  exact (Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_wall K 0) h1).and
-    ((Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_wall K 2) h2).and
-      ((Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_reOne K) h3).and
-        ((Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_reTwo K) h4).and
-          ((Geometry.Euclidean.EuclidShape.ev_lt hf h5).and
+  exact (continuousAt_const.eventually_lt (continuousAt_wall K 0) h1).and
+    ((continuousAt_const.eventually_lt (continuousAt_wall K 2) h2).and
+      ((continuousAt_const.eventually_lt (continuousAt_reOne K) h3).and
+        ((continuousAt_const.eventually_lt (continuousAt_reTwo K) h4).and
+          ((continuousAt_const.eventually_lt hf h5).and
             ((ev_wedge (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two K.σ.θ₁ K.σ.θ₁_pos K.σ.θ₁_le) hr hr h6).and
               (ev_wedge (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two K.σ.θ₃ K.σ.θ₃_pos K.σ.θ₃_le) continuousAt_id
                 (continuousAt_const.mul continuousAt_id) h7))))))
@@ -188,13 +190,13 @@ theorem ev_goodTwo {z : ℂ} (hU : z ∈ K.D.U) (hz : goodTwo K z) :
     Complex.continuous_normSq.continuousAt.comp (continuousAt_f K hU)
   have hr1 := continuousAt_rotOne K (Complex.ne_zero_of_re_pos h3)
   have hr2 := continuousAt_rotTwo K (Complex.ne_zero_of_re_pos h4)
-  exact (Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_wall K 0) h1).and
-    ((Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_wall K 1) h2).and
-      ((Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_reOne K) h3).and
-        ((Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_reTwo K) h4).and
-          ((Geometry.Euclidean.EuclidShape.ev_lt hf h5).and
-            ((Geometry.Euclidean.EuclidShape.ev_gt hf h6).and
-              ((Geometry.Euclidean.EuclidShape.ev_gt hn h7).and
+  exact (continuousAt_const.eventually_lt (continuousAt_wall K 0) h1).and
+    ((continuousAt_const.eventually_lt (continuousAt_wall K 1) h2).and
+      ((continuousAt_const.eventually_lt (continuousAt_reOne K) h3).and
+        ((continuousAt_const.eventually_lt (continuousAt_reTwo K) h4).and
+          ((continuousAt_const.eventually_lt hf h5).and
+            ((hf.eventually_lt continuousAt_const h6).and
+              ((hn.eventually_lt continuousAt_const h7).and
                 ((ev_wedge (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two K.σ.θ₁ K.σ.θ₁_pos K.σ.θ₁_le) hr1
                     (continuousAt_const.mul hr1) h8).and
                   (ev_wedge (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two K.σ.θ₂ K.σ.θ₂_pos K.σ.θ₂_le) hr2 hr2 h9))))))))
@@ -243,7 +245,7 @@ theorem isOpen_patchTwo : IsOpen (patchTwo K) := by
   have hd : ContinuousAt (fun y => |defect K y - 2 * arg (1 + K.σ.vertexTwo * K.σ.vertexOne)|)
       z :=
     continuous_abs.continuousAt.comp ((continuousAt_defect K hc hg hg').sub continuousAt_const)
-  filter_upwards [(K.D.isOpen_V 2).mem_nhds hV, e1, e2, Geometry.Euclidean.EuclidShape.ev_gt hd hw] with y a b c d
+  filter_upwards [(K.D.isOpen_V 2).mem_nhds hV, e1, e2, hd.eventually_lt continuousAt_const hw] with y a b c d
   exact ⟨a, b, c, d⟩
 
 end Continuity

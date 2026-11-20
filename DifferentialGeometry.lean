@@ -22592,6 +22592,7 @@ public import DifferentialGeometry.Topology.ConnectedExhaustion
 public import DifferentialGeometry.Topology.ConnectedInterior
 public import DifferentialGeometry.Topology.ConnectedSum.FiniteFundamentalGroup
 public import DifferentialGeometry.Topology.Connectedness.Components
+public import DifferentialGeometry.Topology.Continuous.Eventually
 public import DifferentialGeometry.Topology.Continuous.EventuallySection
 public import DifferentialGeometry.Topology.Continuous.PiecewiseBoundary
 public import DifferentialGeometry.Topology.ContinuousMap.ClosedEmbeddingExtension

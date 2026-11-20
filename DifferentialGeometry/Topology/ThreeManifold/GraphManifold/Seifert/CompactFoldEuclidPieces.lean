@@ -11,6 +11,11 @@ public import DifferentialGeometry.Analysis.Complex.NormSq
 public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
 public import DifferentialGeometry.Analysis.Calculus.Derivative
 
+public import DifferentialGeometry.Topology.Continuous.Eventually
+public import DifferentialGeometry.Analysis.Complex.PolarJacobian
+public import Mathlib.Topology.Order.OrderClosed
+public import Mathlib.Analysis.Normed.Group.Continuity
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -22,26 +27,6 @@ open scoped ComplexConjugate ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-theorem halfArg_lt_negHalfArg_of_re {S R J R' J' : ℝ} (hS : 0 < S) (hR : 0 < R) (hR' : R' < 0)
-    (h : R ^ 2 + J ^ 2 = S ^ 2) (h' : R' ^ 2 + J' ^ 2 = S ^ 2) :
-    halfArg S R J < negHalfArg S R' J' := by
-  have hJ : J ^ 2 ≤ S ^ 2 := by nlinarith [sq_nonneg R]
-  have hJ' : J' ^ 2 ≤ S ^ 2 := by nlinarith [sq_nonneg R']
-  have hq : J / (S + R) < 1 := by
-    rw [div_lt_one (by linarith)]
-    nlinarith [sq_nonneg (J - S)]
-  have hq' : J' / (S - R') < 1 := by
-    rw [div_lt_one (by linarith)]
-    nlinarith [sq_nonneg (J' - S)]
-  have a1 : Real.arctan (J / (S + R)) < Real.pi / 4 := by
-    rw [← Real.arctan_one]
-    exact Real.arctan_strictMono hq
-  have a2 : Real.arctan (J' / (S - R')) < Real.pi / 4 := by
-    rw [← Real.arctan_one]
-    exact Real.arctan_strictMono hq'
-  unfold halfArg negHalfArg
-  linarith
-
 end DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace DifferentialGeometry.Geometry.Euclidean.EuclidShape
@@ -50,10 +35,6 @@ open DifferentialGeometry.Geometry.Euclidean
 open DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 variable (σ : Geometry.Euclidean.EuclidShape)
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.eventually_mem_and_pos {s : Set ℂ} (hs : IsOpen s) {z : ℂ} (hz : z ∈ s) {g : ℂ → ℝ}
-    (hg : ContinuousAt g z) (hpos : 0 < g z) : ∀ᶠ u in 𝓝 z, u ∈ s ∧ 0 < g u :=
-  Filter.Eventually.and (hs.mem_nhds hz) (hg.eventually (lt_mem_nhds hpos))
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.psiOne_pos_of_domOne {z : ℂ} (hz : z ∈ σ.domOne) :
     0 < ‖σ.rotOne z‖ + (σ.rotOne z).re := by
@@ -104,7 +85,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.det_fderiv_br
   have hev : σ.bridgeOne =ᶠ[𝓝 z] fun u => ((3 / 2 : ℝ) : ℂ) +
       ((3 / 2 + Geometry.Euclidean.EuclidShape.profileSlope * (‖u - σ.vertexOne‖ - σ.radOne) : ℝ) : ℂ) *
         exp ((σ.angleOneAtOne u : ℂ) * I) := by
-    filter_upwards [Geometry.Euclidean.EuclidShape.eventually_mem_and_pos σ.isOpen_domOne hz hcont hpos] with u hu
+    filter_upwards [DifferentialGeometry.Topology.eventually_mem_and_pos σ.isOpen_domOne hz hcont hpos] with u hu
     exact σ.bridgeOne_eq_polar_one hu.1 hu.2
   obtain ⟨D, hD, hΘγ⟩ := σ.exists_hasDerivAt_angleOneAtOne hz hpos (σ.psiOne_pos_of_domOne hz)
   exact Geometry.Euclidean.EuclidShape.det_polar_bridge h1 hev (σ.modOne_pos z)
@@ -120,7 +101,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.det_fderiv_br
   have hev : σ.bridgeTwo =ᶠ[𝓝 z] fun u => ((3 / 2 : ℝ) : ℂ) +
       ((3 / 2 + Geometry.Euclidean.EuclidShape.profileSlope * (‖u - σ.vertexOne‖ - σ.radOne) : ℝ) : ℂ) *
         exp ((σ.angleTwoAtOne u : ℂ) * I) := by
-    filter_upwards [Geometry.Euclidean.EuclidShape.eventually_mem_and_pos σ.isOpen_domTwo hz hcont hpos] with u hu
+    filter_upwards [DifferentialGeometry.Topology.eventually_mem_and_pos σ.isOpen_domTwo hz hcont hpos] with u hu
     exact σ.bridgeTwo_eq_polar_one hu.1 hu.2
   obtain ⟨D, hD, hΘγ⟩ := σ.exists_hasDerivAt_angleTwoAtOne hz hpos
   exact Geometry.Euclidean.EuclidShape.det_polar_bridge h1 hev (σ.modOne_pos z)
@@ -136,7 +117,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.det_fderiv_br
   have hev : σ.bridgeZero =ᶠ[𝓝 z] fun u => ((-(3 / 2) : ℝ) : ℂ) +
       ((3 / 2 + Geometry.Euclidean.EuclidShape.profileSlope * (‖u - σ.vertexTwo‖ - σ.radTwo) : ℝ) : ℂ) *
         exp ((σ.angleZeroAtTwo u : ℂ) * I) := by
-    filter_upwards [Geometry.Euclidean.EuclidShape.eventually_mem_and_pos σ.isOpen_domZero hz hcont hpos] with u hu
+    filter_upwards [DifferentialGeometry.Topology.eventually_mem_and_pos σ.isOpen_domZero hz hcont hpos] with u hu
     exact σ.bridgeZero_eq_polar_two hu.1 hu.2
   obtain ⟨D, hD, hΘγ⟩ := σ.exists_hasDerivAt_angleZeroAtTwo hz hpos
   exact Geometry.Euclidean.EuclidShape.det_polar_bridge h2 hev (σ.modTwo_pos z)
@@ -537,14 +518,6 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.good_cornerTh
   · exact Or.inr (Or.inl h)
   · exact Or.inr (Or.inr h)
 
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt {f : ℂ → ℝ} {z : ℂ} {a : ℝ} (hf : ContinuousAt f z) (h : a < f z) :
-    ∀ᶠ u in 𝓝 z, a < f u := hf.eventually (lt_mem_nhds h)
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_gt {f : ℂ → ℝ} {z : ℂ} {a : ℝ} (hf : ContinuousAt f z) (h : f z < a) :
-    ∀ᶠ u in 𝓝 z, f u < a := hf.eventually (gt_mem_nhds h)
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contAt_norm (z : ℂ) : ContinuousAt (fun u : ℂ => ‖u‖) z := continuous_norm.continuousAt
-
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contAt_reBridgeOne {z : ℂ} (hz : z ∈ σ.domOne) :
     ContinuousAt (fun u => (σ.bridgeOne u).re) z :=
   (Complex.contDiffAt_re_comp (σ.contDiffAt_bridgeOne hz)).continuousAt
@@ -576,12 +549,12 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.isOpen_pieceC
   have hl' : ∀ᶠ u in 𝓝 z, (σ.rotTwo u).re - Real.sin σ.θ₃ < 0 ∨
       σ.switchTop < σ.wallSide 2 u ∨ σ.wallSide 2 u < σ.lensWidth := by
     rcases hl with h | h | h
-    · exact (Geometry.Euclidean.EuclidShape.ev_gt ((σ.contAt_re_rotTwo z).sub continuousAt_const) h).mono fun u hu => Or.inl hu
-    · exact (Geometry.Euclidean.EuclidShape.ev_lt (σ.contAt_wallSide 2 z) h).mono fun u hu => Or.inr (Or.inl hu)
-    · exact (Geometry.Euclidean.EuclidShape.ev_gt (σ.contAt_wallSide 2 z) h).mono fun u hu => Or.inr (Or.inr hu)
-  filter_upwards [Geometry.Euclidean.EuclidShape.ev_lt (ContinuousAt.norm_sub σ.vertexOne z) a1, Geometry.Euclidean.EuclidShape.ev_gt (ContinuousAt.norm_sub σ.vertexOne z) a2,
+    · exact (((σ.contAt_re_rotTwo z).sub continuousAt_const).eventually_lt continuousAt_const h).mono fun u hu => Or.inl hu
+    · exact (continuousAt_const.eventually_lt (σ.contAt_wallSide 2 z) h).mono fun u hu => Or.inr (Or.inl hu)
+    · exact ((σ.contAt_wallSide 2 z).eventually_lt continuousAt_const h).mono fun u hu => Or.inr (Or.inr hu)
+  filter_upwards [continuousAt_const.eventually_lt (ContinuousAt.norm_sub σ.vertexOne z) a1, (ContinuousAt.norm_sub σ.vertexOne z).eventually_lt continuousAt_const a2,
     σ.isOpen_domOne.mem_nhds h1, σ.isOpen_domTwo.mem_nhds h2,
-    Geometry.Euclidean.EuclidShape.ev_lt (σ.contAt_reBridgeOne h1) b1, Geometry.Euclidean.EuclidShape.ev_gt (σ.contAt_reBridgeTwo h2) b2, hl'] with
+    continuousAt_const.eventually_lt (σ.contAt_reBridgeOne h1) b1, (σ.contAt_reBridgeTwo h2).eventually_lt continuousAt_const b2, hl'] with
     u c1 c2 c3 c4 c5 c6 c7
   exact ⟨⟨c1, c2⟩, c3, c4, c5, c6, c7⟩
 
@@ -591,21 +564,21 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.isOpen_pieceC
   have hl' : ∀ᶠ u in 𝓝 z, 0 < (σ.rotTwo u).re ∨
       σ.switchTop < σ.wallSide 2 u ∨ σ.wallSide 2 u < σ.lensWidth := by
     rcases hl with h | h | h
-    · exact (Geometry.Euclidean.EuclidShape.ev_lt (σ.contAt_re_rotTwo z) h).mono fun u hu => Or.inl hu
-    · exact (Geometry.Euclidean.EuclidShape.ev_lt (σ.contAt_wallSide 2 z) h).mono fun u hu => Or.inr (Or.inl hu)
-    · exact (Geometry.Euclidean.EuclidShape.ev_gt (σ.contAt_wallSide 2 z) h).mono fun u hu => Or.inr (Or.inr hu)
-  filter_upwards [Geometry.Euclidean.EuclidShape.ev_lt (ContinuousAt.norm_sub σ.vertexTwo z) a1, Geometry.Euclidean.EuclidShape.ev_gt (ContinuousAt.norm_sub σ.vertexTwo z) a2,
+    · exact (continuousAt_const.eventually_lt (σ.contAt_re_rotTwo z) h).mono fun u hu => Or.inl hu
+    · exact (continuousAt_const.eventually_lt (σ.contAt_wallSide 2 z) h).mono fun u hu => Or.inr (Or.inl hu)
+    · exact ((σ.contAt_wallSide 2 z).eventually_lt continuousAt_const h).mono fun u hu => Or.inr (Or.inr hu)
+  filter_upwards [continuousAt_const.eventually_lt (ContinuousAt.norm_sub σ.vertexTwo z) a1, (ContinuousAt.norm_sub σ.vertexTwo z).eventually_lt continuousAt_const a2,
     σ.isOpen_domTwo.mem_nhds h2, σ.isOpen_domZero.mem_nhds h0,
-    Geometry.Euclidean.EuclidShape.ev_lt (σ.contAt_reBridgeTwo h2) b1, Geometry.Euclidean.EuclidShape.ev_gt (σ.contAt_reBridgeZero h0) b2, hl'] with
+    continuousAt_const.eventually_lt (σ.contAt_reBridgeTwo h2) b1, (σ.contAt_reBridgeZero h0).eventually_lt continuousAt_const b2, hl'] with
     u c1 c2 c3 c4 c5 c6 c7
   exact ⟨⟨c1, c2⟩, c3, c4, c5, c6, c7⟩
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.isOpen_pieceLens : IsOpen σ.pieceLens := by
   refine isOpen_iff_mem_nhds.2 fun z hz => ?_
   obtain ⟨⟨a1, a2, a3⟩, h2, b1, b2⟩ := hz
-  filter_upwards [Geometry.Euclidean.EuclidShape.ev_lt (ContinuousAt.norm_sub σ.vertexOne z) a1, Geometry.Euclidean.EuclidShape.ev_lt (ContinuousAt.norm_sub σ.vertexTwo z) a2,
-    Geometry.Euclidean.EuclidShape.ev_gt (σ.contAt_abs_wallSide z) a3, σ.isOpen_domTwo.mem_nhds h2,
-    Geometry.Euclidean.EuclidShape.ev_lt (σ.contAt_reBridgeTwo h2) b1, Geometry.Euclidean.EuclidShape.ev_gt (σ.contAt_reBridgeTwo h2) b2] with
+  filter_upwards [continuousAt_const.eventually_lt (ContinuousAt.norm_sub σ.vertexOne z) a1, continuousAt_const.eventually_lt (ContinuousAt.norm_sub σ.vertexTwo z) a2,
+    (σ.contAt_abs_wallSide z).eventually_lt continuousAt_const a3, σ.isOpen_domTwo.mem_nhds h2,
+    continuousAt_const.eventually_lt (σ.contAt_reBridgeTwo h2) b1, (σ.contAt_reBridgeTwo h2).eventually_lt continuousAt_const b2] with
     u c1 c2 c3 c4 c5 c6
   exact ⟨⟨c1, c2, c3⟩, c4, c5, c6⟩
 
@@ -617,15 +590,15 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.isOpen_pieceC
   have hs' : ∀ᶠ u in 𝓝 z, (0 < σ.wallSide 0 u ∧ 0 < σ.wallSide 1 u) ∨ 1 < σ.foldBlend u ∨
       σ.foldBlend u < -1 := by
     rcases hs with ⟨p, q⟩ | h | h
-    · filter_upwards [Geometry.Euclidean.EuclidShape.ev_lt (σ.contAt_wallSide 0 z) p, Geometry.Euclidean.EuclidShape.ev_lt (σ.contAt_wallSide 1 z) q] with
+    · filter_upwards [continuousAt_const.eventually_lt (σ.contAt_wallSide 0 z) p, continuousAt_const.eventually_lt (σ.contAt_wallSide 1 z) q] with
         u hp hq
       exact Or.inl ⟨hp, hq⟩
-    · exact (Geometry.Euclidean.EuclidShape.ev_lt hb h).mono fun u hu => Or.inr (Or.inl hu)
-    · exact (Geometry.Euclidean.EuclidShape.ev_gt hb h).mono fun u hu => Or.inr (Or.inr hu)
-  filter_upwards [Geometry.Euclidean.EuclidShape.ev_lt (ContinuousAt.norm_sub σ.vertexOne z) a1, Geometry.Euclidean.EuclidShape.ev_lt (ContinuousAt.norm_sub σ.vertexTwo z) a2,
-    Geometry.Euclidean.EuclidShape.ev_lt (σ.contAt_abs_wallSide z) a3, Geometry.Euclidean.EuclidShape.ev_lt (Geometry.Euclidean.EuclidShape.contAt_norm z) a4,
+    · exact (continuousAt_const.eventually_lt hb h).mono fun u hu => Or.inr (Or.inl hu)
+    · exact (hb.eventually_lt continuousAt_const h).mono fun u hu => Or.inr (Or.inr hu)
+  filter_upwards [continuousAt_const.eventually_lt (ContinuousAt.norm_sub σ.vertexOne z) a1, continuousAt_const.eventually_lt (ContinuousAt.norm_sub σ.vertexTwo z) a2,
+    continuousAt_const.eventually_lt (σ.contAt_abs_wallSide z) a3, continuousAt_const.eventually_lt (continuous_norm.continuousAt) a4,
     σ.isOpen_domOne.mem_nhds h1, σ.isOpen_domZero.mem_nhds h0,
-    Geometry.Euclidean.EuclidShape.ev_lt (σ.contAt_reBridgeOne h1) b1, Geometry.Euclidean.EuclidShape.ev_gt (σ.contAt_reBridgeZero h0) b2, hs'] with
+    continuousAt_const.eventually_lt (σ.contAt_reBridgeOne h1) b1, (σ.contAt_reBridgeZero h0).eventually_lt continuousAt_const b2, hs'] with
     u c1 c2 c3 c4 c5 c6 c7 c8 c9
   exact ⟨⟨c1, c2, c3, c4⟩, c5, c6, c7, c8, c9⟩
 
@@ -638,10 +611,10 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.isOpen_pieceJ
     rw [sub_self, norm_zero] at a2
     linarith [hp.2.2.2.2.1, hp.2.2.1, hp.2.1, hp.2.2.2.2.2.2.2.2.2.2.2.2.1]
   have hb := σ.contAt_foldBlend hψ (σ.ne_vertexOne_of_mem_domOne h1) h2
-  filter_upwards [Geometry.Euclidean.EuclidShape.ev_lt (ContinuousAt.norm_sub σ.vertexOne z) a1, Geometry.Euclidean.EuclidShape.ev_lt (ContinuousAt.norm_sub σ.vertexTwo z) a2,
-    Geometry.Euclidean.EuclidShape.ev_lt (σ.contAt_wallSide 2 z) a3, Geometry.Euclidean.EuclidShape.ev_lt (Geometry.Euclidean.EuclidShape.contAt_norm z) a4, Geometry.Euclidean.EuclidShape.ev_lt hb a5,
-    σ.isOpen_domOne.mem_nhds h1, Geometry.Euclidean.EuclidShape.ev_lt (_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contAt_normAddRe z) hψ,
-    Geometry.Euclidean.EuclidShape.ev_lt (σ.contAt_reBridgeOne h1) b1] with u c1 c2 c3 c4 c5 c6 c7 c8
+  filter_upwards [continuousAt_const.eventually_lt (ContinuousAt.norm_sub σ.vertexOne z) a1, continuousAt_const.eventually_lt (ContinuousAt.norm_sub σ.vertexTwo z) a2,
+    continuousAt_const.eventually_lt (σ.contAt_wallSide 2 z) a3, continuousAt_const.eventually_lt (continuous_norm.continuousAt) a4, continuousAt_const.eventually_lt hb a5,
+    σ.isOpen_domOne.mem_nhds h1, continuousAt_const.eventually_lt (_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contAt_normAddRe z) hψ,
+    continuousAt_const.eventually_lt (σ.contAt_reBridgeOne h1) b1] with u c1 c2 c3 c4 c5 c6 c7 c8
   exact ⟨⟨c1, c2, c3, c4, c5⟩, c6, c7, c8⟩
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.isOpen_pieceJunctionTwo : IsOpen σ.pieceJunctionTwo := by
@@ -653,9 +626,9 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.isOpen_pieceJ
     rw [sub_self, norm_zero] at a2
     linarith [hp.2.2.2.1, hp.2.2.1, hp.2.1, hp.2.2.2.2.2.2.2.2.2.2.2.2.1]
   have hb := σ.contAt_foldBlend h0.1 h1 (σ.ne_vertexTwo_of_mem_domZero h0)
-  filter_upwards [Geometry.Euclidean.EuclidShape.ev_lt (ContinuousAt.norm_sub σ.vertexTwo z) a1, Geometry.Euclidean.EuclidShape.ev_lt (ContinuousAt.norm_sub σ.vertexOne z) a2,
-    Geometry.Euclidean.EuclidShape.ev_lt (σ.contAt_wallSide 2 z) a3, Geometry.Euclidean.EuclidShape.ev_lt (Geometry.Euclidean.EuclidShape.contAt_norm z) a4, Geometry.Euclidean.EuclidShape.ev_gt hb a5,
-    σ.isOpen_domZero.mem_nhds h0, Geometry.Euclidean.EuclidShape.ev_gt (σ.contAt_reBridgeZero h0) b1] with
+  filter_upwards [continuousAt_const.eventually_lt (ContinuousAt.norm_sub σ.vertexTwo z) a1, continuousAt_const.eventually_lt (ContinuousAt.norm_sub σ.vertexOne z) a2,
+    continuousAt_const.eventually_lt (σ.contAt_wallSide 2 z) a3, continuousAt_const.eventually_lt (continuous_norm.continuousAt) a4, hb.eventually_lt continuousAt_const a5,
+    σ.isOpen_domZero.mem_nhds h0, (σ.contAt_reBridgeZero h0).eventually_lt continuousAt_const b1] with
     u c1 c2 c3 c4 c5 c6 c7
   exact ⟨⟨c1, c2, c3, c4, c5⟩, c6, c7⟩
 

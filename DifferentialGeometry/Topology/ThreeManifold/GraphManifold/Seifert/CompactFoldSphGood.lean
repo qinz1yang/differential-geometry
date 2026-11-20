@@ -7,6 +7,10 @@ public import DifferentialGeometry.Analysis.Complex.NormSq
 public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
 public import DifferentialGeometry.Analysis.Calculus.Derivative
 
+public import DifferentialGeometry.Topology.Continuous.Eventually
+public import DifferentialGeometry.Analysis.Complex.PolarJacobian
+public import Mathlib.Topology.Order.OrderClosed
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -226,7 +230,7 @@ theorem det_fderiv_sphBridgeTwo_pos {z : ℂ} (hz : z ∈ σ.sphDomTwo)
   have hev : σ.sphBridgeTwo =ᶠ[𝓝 z] fun u => ((3 / 2 : ℝ) : ℂ) +
       ((3 / 2 + compactProfileSlope * sphCanonF (σ.sphTau 0) ‖sphMoeb σ.vertexOne u‖ : ℝ) : ℂ) *
         exp ((σ.sphAngleTwoAtOne u : ℂ) * I) := by
-    filter_upwards [Geometry.Euclidean.EuclidShape.eventually_mem_and_pos (isOpen_sphDomTwo hs) hz hcont hpos] with
+    filter_upwards [DifferentialGeometry.Topology.eventually_mem_and_pos (isOpen_sphDomTwo hs) hz hcont hpos] with
       u hu
     rw [sphBridgeTwo_eq_polar_one hs hu.1 hu.2, sphModOne, sphCanon_zero_eq_F hs]
   have hS : 0 < 3 / 2 + compactProfileSlope * sphCanonF (σ.sphTau 0) ‖sphMoeb σ.vertexOne z‖ := by
@@ -248,7 +252,7 @@ theorem det_fderiv_sphBridgeOne_pos {z : ℂ} (hz : z ∈ σ.sphDomOne)
   have hev : σ.sphBridgeOne =ᶠ[𝓝 z] fun u => ((3 / 2 : ℝ) : ℂ) +
       ((3 / 2 + compactProfileSlope * sphCanonF (σ.sphTau 0) ‖sphMoeb σ.vertexOne u‖ : ℝ) : ℂ) *
         exp ((σ.sphAngleOneAtOne u : ℂ) * I) := by
-    filter_upwards [Geometry.Euclidean.EuclidShape.eventually_mem_and_pos isOpen_sphDomOne hz hcont hpos] with u hu
+    filter_upwards [DifferentialGeometry.Topology.eventually_mem_and_pos isOpen_sphDomOne hz hcont hpos] with u hu
     rw [sphBridgeOne_eq_polar_one hs hu.1 hu.2, sphModOne, sphCanon_zero_eq_F hs]
   have hS : 0 < 3 / 2 + compactProfileSlope * sphCanonF (σ.sphTau 0) ‖sphMoeb σ.vertexOne z‖ := by
     have := sphModOne_pos hs z
@@ -269,7 +273,7 @@ theorem det_fderiv_sphBridgeZero_pos {z : ℂ} (hz : z ∈ σ.sphDomZero)
   have hev : σ.sphBridgeZero =ᶠ[𝓝 z] fun u => ((-(3 / 2) : ℝ) : ℂ) +
       ((3 / 2 + compactProfileSlope * sphCanonF (σ.sphTau 1) ‖sphMoeb σ.vertexTwo u‖ : ℝ) : ℂ) *
         exp ((σ.sphAngleZeroAtTwo u : ℂ) * I) := by
-    filter_upwards [Geometry.Euclidean.EuclidShape.eventually_mem_and_pos isOpen_sphDomZero hz hcont hpos] with u hu
+    filter_upwards [DifferentialGeometry.Topology.eventually_mem_and_pos isOpen_sphDomZero hz hcont hpos] with u hu
     rw [sphBridgeZero_eq_polar_two hs hu.1 hu.2, sphModTwo, sphCanon_one_eq_F hs]
   have hS : 0 < 3 / 2 + compactProfileSlope * sphCanonF (σ.sphTau 1) ‖sphMoeb σ.vertexTwo z‖ := by
     have := sphModTwo_pos hs z
@@ -449,7 +453,7 @@ theorem sphGood_cornerOne {z : ℂ} (hz : z ∈ σ.sphPieceCornerOne) :
   have hpos1 : 0 < σ.sphModOne z + ((σ.sphBridgeOne z).re - 3 / 2) := by linarith
   have hpos2 : 0 < σ.sphModOne z - ((σ.sphBridgeTwo z).re - 3 / 2) := by linarith
   have hord : σ.sphAngleOneAtOne z ≤ σ.sphAngleTwoAtOne z :=
-    (halfArg_lt_negHalfArg_of_re hm (by linarith) (by linarith) (sq_sphBridgeOne_one hs h1)
+    (DifferentialGeometry.Geometry.Euclidean.halfArg_lt_negHalfArg_of_re hm (by linarith) (by linarith) (sq_sphBridgeOne_one hs h1)
       (sq_sphBridgeTwo_one hs h2)).le
   exact ⟨contDiffAt_sphCornerOne hs _ _ _ _ h1 h2 hψ hpos1 hpos2,
     det_fderiv_sphCornerOne_pos hs hab hb1 hββ' h1 h2 hψ hpos1 hpos2 hord
@@ -463,7 +467,7 @@ theorem sphGood_cornerTwo {z : ℂ} (hz : z ∈ σ.sphPieceCornerTwo) :
   have hpos2 : 0 < σ.sphModTwo z + ((σ.sphBridgeTwo z).re + 3 / 2) := by linarith
   have hpos0 : 0 < σ.sphModTwo z - ((σ.sphBridgeZero z).re + 3 / 2) := by linarith
   have hord : σ.sphAngleTwoAtTwo z ≤ σ.sphAngleZeroAtTwo z :=
-    (halfArg_lt_negHalfArg_of_re hm (by linarith) (by linarith) (sq_sphBridgeTwo_two hs h2)
+    (DifferentialGeometry.Geometry.Euclidean.halfArg_lt_negHalfArg_of_re hm (by linarith) (by linarith) (sq_sphBridgeTwo_two hs h2)
       (sq_sphBridgeZero_two hs h0)).le
   exact ⟨contDiffAt_sphCornerTwo_sph hs _ _ _ _ h2 h0 hpos2 hpos0,
     det_fderiv_sphCornerTwo_pos hs hab hb1 hββ' h2 h0 hpos2 hpos0 hord
@@ -478,7 +482,7 @@ theorem sphGood_cornerThree {z : ℂ} (hz : z ∈ σ.sphPieceCornerThree) :
   have hpos1 : 0 < σ.sphModThree z + (σ.sphBridgeOne z).re := by linarith
   have hpos0 : 0 < σ.sphModThree z - (σ.sphBridgeZero z).re := by linarith
   have hord : σ.sphAngleOneAtThree z ≤ σ.sphAngleZeroAtThree z :=
-    (halfArg_lt_negHalfArg_of_re hm r1 r0 (sq_sphBridgeOne_three hs h1)
+    (DifferentialGeometry.Geometry.Euclidean.halfArg_lt_negHalfArg_of_re hm r1 r0 (sq_sphBridgeOne_three hs h1)
       (sq_sphBridgeZero_three hs h0)).le
   refine ⟨contDiffAt_sphCornerThree_sph hs _ _ _ _ h1 h0 hψ hpos1 hpos0,
     det_fderiv_sphCornerThree_pos hs hab3 hb3 one_pos hδ h1 h0 hψ hpos1 hpos0 hord ?_⟩
@@ -548,24 +552,24 @@ theorem sphContAt_blend {z : ℂ} (hψ : 0 < ‖z‖ + z.re) (hv1 : 1 + conj σ.
 theorem isOpen_sphPieceApexOne : IsOpen σ.sphPieceApexOne := by
   refine isOpen_iff_mem_nhds.2 fun z hz => ?_
   filter_upwards [ev_chartOne_sph hz.1,
-    Geometry.Euclidean.EuclidShape.ev_gt (continuousAt_normRotOne_sph hs hz.1) hz.2] with u c1 c2
+    (continuousAt_normRotOne_sph hs hz.1).eventually_lt continuousAt_const hz.2] with u c1 c2
   exact ⟨c1, c2⟩
 
 theorem isOpen_sphPieceApexTwo : IsOpen σ.sphPieceApexTwo := by
   refine isOpen_iff_mem_nhds.2 fun z hz => ?_
   obtain ⟨a1, a2, a3, a4⟩ := hz
-  filter_upwards [ev_chartTwo_sph a1, Geometry.Euclidean.EuclidShape.ev_gt (continuousAt_normRotTwo_sph hs a1) a2,
-    ev_chartOne_sph a3, Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_normRotOne_sph hs a3) a4] with
+  filter_upwards [ev_chartTwo_sph a1, (continuousAt_normRotTwo_sph hs a1).eventually_lt continuousAt_const a2,
+    ev_chartOne_sph a3, continuousAt_const.eventually_lt (continuousAt_normRotOne_sph hs a3) a4] with
     u c1 c2 c3 c4
   exact ⟨c1, c2, c3, c4⟩
 
 theorem isOpen_sphPieceOuter : IsOpen σ.sphPieceOuter := by
   refine isOpen_iff_mem_nhds.2 fun z hz => ?_
   obtain ⟨a0, a1, a2, a3, a4, a5⟩ := hz
-  filter_upwards [Geometry.Euclidean.EuclidShape.ev_lt continuous_norm.continuousAt a0,
-    Geometry.Euclidean.EuclidShape.ev_gt continuous_norm.continuousAt a1, ev_chartOne_sph a2,
-    Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_normRotOne_sph hs a2) a3, ev_chartTwo_sph a4,
-    Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_normRotTwo_sph hs a4) a5] with u c0 c1 c2 c3 c4 c5
+  filter_upwards [continuousAt_const.eventually_lt continuous_norm.continuousAt a0,
+    continuous_norm.continuousAt.eventually_lt continuousAt_const a1, ev_chartOne_sph a2,
+    continuousAt_const.eventually_lt (continuousAt_normRotOne_sph hs a2) a3, ev_chartTwo_sph a4,
+    continuousAt_const.eventually_lt (continuousAt_normRotTwo_sph hs a4) a5] with u c0 c1 c2 c3 c4 c5
   exact ⟨c0, c1, c2, c3, c4, c5⟩
 
 theorem isOpen_sphPieceCornerOne : IsOpen σ.sphPieceCornerOne := by
@@ -577,16 +581,16 @@ theorem isOpen_sphPieceCornerOne : IsOpen σ.sphPieceCornerOne := by
       (1 + σ.sphTOneTwo * σ.rotTwo u)).re < 0 ∨
       σ.sphSwitchTop < σ.sphSideTwo u ∨ σ.sphSideTwo u < σ.sphLensWidth := by
     rcases hl with h | h | h
-    · exact (Geometry.Euclidean.EuclidShape.ev_gt (sphContAt_hlam hs hv2) h).mono fun u hu => Or.inl hu
-    · exact (Geometry.Euclidean.EuclidShape.ev_lt (sphContAt_side hs hv2) h).mono fun u hu => Or.inr (Or.inl hu)
-    · exact (Geometry.Euclidean.EuclidShape.ev_gt (sphContAt_side hs hv2) h).mono fun u hu => Or.inr (Or.inr hu)
-  filter_upwards [Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_normRotOne_sph hs hv1) a1,
-    Geometry.Euclidean.EuclidShape.ev_gt (continuousAt_normRotOne_sph hs hv1) a2,
-    Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_normRotTwo_sph hs hv2) a3,
-    Geometry.Euclidean.EuclidShape.ev_lt continuous_norm.continuousAt a4, isOpen_sphDomOne.mem_nhds h1,
-    (isOpen_sphDomTwo hs).mem_nhds h2, Geometry.Euclidean.EuclidShape.ev_lt (sphContAt_psiOne hs hv1) hψ,
-    Geometry.Euclidean.EuclidShape.ev_lt (sphContAt_reBridgeOne hs h1) b1,
-    Geometry.Euclidean.EuclidShape.ev_gt (sphContAt_reBridgeTwo hs h2) b2, hl'] with
+    · exact ((sphContAt_hlam hs hv2).eventually_lt continuousAt_const h).mono fun u hu => Or.inl hu
+    · exact (continuousAt_const.eventually_lt (sphContAt_side hs hv2) h).mono fun u hu => Or.inr (Or.inl hu)
+    · exact ((sphContAt_side hs hv2).eventually_lt continuousAt_const h).mono fun u hu => Or.inr (Or.inr hu)
+  filter_upwards [continuousAt_const.eventually_lt (continuousAt_normRotOne_sph hs hv1) a1,
+    (continuousAt_normRotOne_sph hs hv1).eventually_lt continuousAt_const a2,
+    continuousAt_const.eventually_lt (continuousAt_normRotTwo_sph hs hv2) a3,
+    continuousAt_const.eventually_lt continuous_norm.continuousAt a4, isOpen_sphDomOne.mem_nhds h1,
+    (isOpen_sphDomTwo hs).mem_nhds h2, continuousAt_const.eventually_lt (sphContAt_psiOne hs hv1) hψ,
+    continuousAt_const.eventually_lt (sphContAt_reBridgeOne hs h1) b1,
+    (sphContAt_reBridgeTwo hs h2).eventually_lt continuousAt_const b2, hl'] with
     u c1 c2 c3 c4 c5 c6 c7 c8 c9 c10
   exact ⟨⟨c1, c2, c3, c4⟩, c5, c6, c7, c8, c9, c10⟩
 
@@ -598,15 +602,15 @@ theorem isOpen_sphPieceCornerTwo : IsOpen σ.sphPieceCornerTwo := by
   have hl' : ∀ᶠ u in 𝓝 z, 0 < (σ.rotTwo u).re ∨
       σ.sphSwitchTop < σ.sphSideTwo u ∨ σ.sphSideTwo u < σ.sphLensWidth := by
     rcases hl with h | h | h
-    · exact (Geometry.Euclidean.EuclidShape.ev_lt (sphContAt_reRotTwo hs hv2) h).mono fun u hu => Or.inl hu
-    · exact (Geometry.Euclidean.EuclidShape.ev_lt (sphContAt_side hs hv2) h).mono fun u hu => Or.inr (Or.inl hu)
-    · exact (Geometry.Euclidean.EuclidShape.ev_gt (sphContAt_side hs hv2) h).mono fun u hu => Or.inr (Or.inr hu)
-  filter_upwards [Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_normRotTwo_sph hs hv2) a1,
-    Geometry.Euclidean.EuclidShape.ev_gt (continuousAt_normRotTwo_sph hs hv2) a2,
-    Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_normRotOne_sph hs hv1) a3,
-    Geometry.Euclidean.EuclidShape.ev_lt continuous_norm.continuousAt a4, (isOpen_sphDomTwo hs).mem_nhds h2,
-    isOpen_sphDomZero.mem_nhds h0, Geometry.Euclidean.EuclidShape.ev_lt (sphContAt_reBridgeTwo hs h2) b1,
-    Geometry.Euclidean.EuclidShape.ev_gt (sphContAt_reBridgeZero hs h0) b2, hl'] with
+    · exact (continuousAt_const.eventually_lt (sphContAt_reRotTwo hs hv2) h).mono fun u hu => Or.inl hu
+    · exact (continuousAt_const.eventually_lt (sphContAt_side hs hv2) h).mono fun u hu => Or.inr (Or.inl hu)
+    · exact ((sphContAt_side hs hv2).eventually_lt continuousAt_const h).mono fun u hu => Or.inr (Or.inr hu)
+  filter_upwards [continuousAt_const.eventually_lt (continuousAt_normRotTwo_sph hs hv2) a1,
+    (continuousAt_normRotTwo_sph hs hv2).eventually_lt continuousAt_const a2,
+    continuousAt_const.eventually_lt (continuousAt_normRotOne_sph hs hv1) a3,
+    continuousAt_const.eventually_lt continuous_norm.continuousAt a4, (isOpen_sphDomTwo hs).mem_nhds h2,
+    isOpen_sphDomZero.mem_nhds h0, continuousAt_const.eventually_lt (sphContAt_reBridgeTwo hs h2) b1,
+    (sphContAt_reBridgeZero hs h0).eventually_lt continuousAt_const b2, hl'] with
     u c1 c2 c3 c4 c5 c6 c7 c8 c9
   exact ⟨⟨c1, c2, c3, c4⟩, c5, c6, c7, c8, c9⟩
 
@@ -615,12 +619,12 @@ theorem isOpen_sphPieceLens : IsOpen σ.sphPieceLens := by
   obtain ⟨⟨a1, a2, a3, a4⟩, h2, b1, b2⟩ := hz
   have hv1 : 1 + conj σ.vertexOne * z ≠ 0 := h2.2.1
   have hv2 : 1 + σ.vertexTwo * z ≠ 0 := h2.1
-  filter_upwards [Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_normRotOne_sph hs hv1) a1,
-    Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_normRotTwo_sph hs hv2) a2,
-    Geometry.Euclidean.EuclidShape.ev_gt (sphContAt_absSide hs hv2) a3,
-    Geometry.Euclidean.EuclidShape.ev_lt continuous_norm.continuousAt a4, (isOpen_sphDomTwo hs).mem_nhds h2,
-    Geometry.Euclidean.EuclidShape.ev_lt (sphContAt_reBridgeTwo hs h2) b1,
-    Geometry.Euclidean.EuclidShape.ev_gt (sphContAt_reBridgeTwo hs h2) b2] with u c1 c2 c3 c4 c5 c6 c7
+  filter_upwards [continuousAt_const.eventually_lt (continuousAt_normRotOne_sph hs hv1) a1,
+    continuousAt_const.eventually_lt (continuousAt_normRotTwo_sph hs hv2) a2,
+    (sphContAt_absSide hs hv2).eventually_lt continuousAt_const a3,
+    continuousAt_const.eventually_lt continuous_norm.continuousAt a4, (isOpen_sphDomTwo hs).mem_nhds h2,
+    continuousAt_const.eventually_lt (sphContAt_reBridgeTwo hs h2) b1,
+    (sphContAt_reBridgeTwo hs h2).eventually_lt continuousAt_const b2] with u c1 c2 c3 c4 c5 c6 c7
   exact ⟨⟨c1, c2, c3, c4⟩, c5, c6, c7⟩
 
 theorem isOpen_sphPieceCornerThree : IsOpen σ.sphPieceCornerThree := by
@@ -634,17 +638,17 @@ theorem isOpen_sphPieceCornerThree : IsOpen σ.sphPieceCornerThree := by
   have hside' : ∀ᶠ u in 𝓝 z, (0 < σ.wallSide 0 u ∧ 0 < σ.wallSide 1 u) ∨
       1 < σ.sphFoldBlend u ∨ σ.sphFoldBlend u < -1 := by
     rcases hside with ⟨p, q⟩ | h | h
-    · filter_upwards [Geometry.Euclidean.EuclidShape.ev_lt (continuous_wallSide_sph hs 0).continuousAt p,
-        Geometry.Euclidean.EuclidShape.ev_lt (continuous_wallSide_sph hs 1).continuousAt q] with u hp hq
+    · filter_upwards [continuousAt_const.eventually_lt (continuous_wallSide_sph hs 0).continuousAt p,
+        continuousAt_const.eventually_lt (continuous_wallSide_sph hs 1).continuousAt q] with u hp hq
       exact Or.inl ⟨hp, hq⟩
-    · exact (Geometry.Euclidean.EuclidShape.ev_lt hb h).mono fun u hu => Or.inr (Or.inl hu)
-    · exact (Geometry.Euclidean.EuclidShape.ev_gt hb h).mono fun u hu => Or.inr (Or.inr hu)
-  filter_upwards [Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_normRotOne_sph hs hv1) a1,
-    Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_normRotTwo_sph hs hv2) a2,
-    Geometry.Euclidean.EuclidShape.ev_lt (sphContAt_absSide hs hv2) a3,
-    Geometry.Euclidean.EuclidShape.ev_lt continuous_norm.continuousAt a4, isOpen_sphDomOne.mem_nhds h1,
-    isOpen_sphDomZero.mem_nhds h0, Geometry.Euclidean.EuclidShape.ev_lt (sphContAt_reBridgeOne hs h1) b1,
-    Geometry.Euclidean.EuclidShape.ev_gt (sphContAt_reBridgeZero hs h0) b2, hside'] with
+    · exact (continuousAt_const.eventually_lt hb h).mono fun u hu => Or.inr (Or.inl hu)
+    · exact (hb.eventually_lt continuousAt_const h).mono fun u hu => Or.inr (Or.inr hu)
+  filter_upwards [continuousAt_const.eventually_lt (continuousAt_normRotOne_sph hs hv1) a1,
+    continuousAt_const.eventually_lt (continuousAt_normRotTwo_sph hs hv2) a2,
+    continuousAt_const.eventually_lt (sphContAt_absSide hs hv2) a3,
+    continuousAt_const.eventually_lt continuous_norm.continuousAt a4, isOpen_sphDomOne.mem_nhds h1,
+    isOpen_sphDomZero.mem_nhds h0, continuousAt_const.eventually_lt (sphContAt_reBridgeOne hs h1) b1,
+    (sphContAt_reBridgeZero hs h0).eventually_lt continuousAt_const b2, hside'] with
     u c1 c2 c3 c4 c5 c6 c7 c8 c9
   exact ⟨⟨c1, c2, c3, c4⟩, c5, c6, c7, c8, c9⟩
 
@@ -652,13 +656,13 @@ theorem isOpen_sphPieceJunctionOne : IsOpen σ.sphPieceJunctionOne := by
   refine isOpen_iff_mem_nhds.2 fun z hz => ?_
   obtain ⟨⟨a1, a2, a3, a4, a5⟩, h1, hψ, hv2, b1⟩ := hz
   have hv1 : 1 + conj σ.vertexOne * z ≠ 0 := one_add_conj_vertexOne_ne_of_domOne h1
-  filter_upwards [Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_normRotOne_sph hs hv1) a1,
-    Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_normRotTwo_sph hs hv2) a2,
-    Geometry.Euclidean.EuclidShape.ev_lt (sphContAt_side hs hv2) a3,
-    Geometry.Euclidean.EuclidShape.ev_lt continuous_norm.continuousAt a4,
-    Geometry.Euclidean.EuclidShape.ev_lt (sphContAt_blend hs hψ hv1 hv2) a5, isOpen_sphDomOne.mem_nhds h1,
-    Geometry.Euclidean.EuclidShape.ev_lt (Geometry.Euclidean.EuclidShape.contAt_normAddRe z) hψ, ev_chartTwo_sph hv2,
-    Geometry.Euclidean.EuclidShape.ev_lt (sphContAt_reBridgeOne hs h1) b1] with u c1 c2 c3 c4 c5 c6 c7 c8 c9
+  filter_upwards [continuousAt_const.eventually_lt (continuousAt_normRotOne_sph hs hv1) a1,
+    continuousAt_const.eventually_lt (continuousAt_normRotTwo_sph hs hv2) a2,
+    continuousAt_const.eventually_lt (sphContAt_side hs hv2) a3,
+    continuousAt_const.eventually_lt continuous_norm.continuousAt a4,
+    continuousAt_const.eventually_lt (sphContAt_blend hs hψ hv1 hv2) a5, isOpen_sphDomOne.mem_nhds h1,
+    continuousAt_const.eventually_lt (Geometry.Euclidean.EuclidShape.contAt_normAddRe z) hψ, ev_chartTwo_sph hv2,
+    continuousAt_const.eventually_lt (sphContAt_reBridgeOne hs h1) b1] with u c1 c2 c3 c4 c5 c6 c7 c8 c9
   exact ⟨⟨c1, c2, c3, c4, c5⟩, c6, c7, c8, c9⟩
 
 theorem isOpen_sphPieceJunctionTwo : IsOpen σ.sphPieceJunctionTwo := by
@@ -667,12 +671,12 @@ theorem isOpen_sphPieceJunctionTwo : IsOpen σ.sphPieceJunctionTwo := by
   have hv2 : 1 + σ.vertexTwo * z ≠ 0 := by
     have := one_add_vertexTwo_ne_of_domZero h0
     rwa [conj_vertexTwo_sph] at this
-  filter_upwards [Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_normRotTwo_sph hs hv2) a1,
-    Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_normRotOne_sph hs hv1) a2,
-    Geometry.Euclidean.EuclidShape.ev_lt (sphContAt_side hs hv2) a3,
-    Geometry.Euclidean.EuclidShape.ev_lt continuous_norm.continuousAt a4,
-    Geometry.Euclidean.EuclidShape.ev_gt (sphContAt_blend hs h0.1 hv1 hv2) a5, isOpen_sphDomZero.mem_nhds h0,
-    ev_chartOne_sph hv1, Geometry.Euclidean.EuclidShape.ev_gt (sphContAt_reBridgeZero hs h0) b1] with
+  filter_upwards [continuousAt_const.eventually_lt (continuousAt_normRotTwo_sph hs hv2) a1,
+    continuousAt_const.eventually_lt (continuousAt_normRotOne_sph hs hv1) a2,
+    continuousAt_const.eventually_lt (sphContAt_side hs hv2) a3,
+    continuousAt_const.eventually_lt continuous_norm.continuousAt a4,
+    (sphContAt_blend hs h0.1 hv1 hv2).eventually_lt continuousAt_const a5, isOpen_sphDomZero.mem_nhds h0,
+    ev_chartOne_sph hv1, (sphContAt_reBridgeZero hs h0).eventually_lt continuousAt_const b1] with
     u c1 c2 c3 c4 c5 c6 c7 c8
   exact ⟨⟨c1, c2, c3, c4, c5⟩, c6, c7, c8⟩
 

@@ -171,4 +171,24 @@ theorem polar_of_norm_sub_negHalfArg {u : ℂ} {c S : ℝ} (hS : 0 < S) (hn : �
   rw [← negHalfArg_polar hS hpos hsq]
   apply Complex.ext <;> simp
 
+theorem halfArg_lt_negHalfArg_of_re {S R J R' J' : ℝ} (hS : 0 < S) (hR : 0 < R) (hR' : R' < 0)
+    (h : R ^ 2 + J ^ 2 = S ^ 2) (h' : R' ^ 2 + J' ^ 2 = S ^ 2) :
+    halfArg S R J < negHalfArg S R' J' := by
+  have hJ : J ^ 2 ≤ S ^ 2 := by nlinarith [sq_nonneg R]
+  have hJ' : J' ^ 2 ≤ S ^ 2 := by nlinarith [sq_nonneg R']
+  have hq : J / (S + R) < 1 := by
+    rw [div_lt_one (by linarith)]
+    nlinarith [sq_nonneg (J - S)]
+  have hq' : J' / (S - R') < 1 := by
+    rw [div_lt_one (by linarith)]
+    nlinarith [sq_nonneg (J' - S)]
+  have a1 : Real.arctan (J / (S + R)) < Real.pi / 4 := by
+    rw [← Real.arctan_one]
+    exact Real.arctan_strictMono hq
+  have a2 : Real.arctan (J' / (S - R')) < Real.pi / 4 := by
+    rw [← Real.arctan_one]
+    exact Real.arctan_strictMono hq'
+  unfold halfArg negHalfArg
+  linarith
+
 end DifferentialGeometry.Geometry.Euclidean

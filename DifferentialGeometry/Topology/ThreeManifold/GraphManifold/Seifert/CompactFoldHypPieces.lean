@@ -10,6 +10,8 @@ public import DifferentialGeometry.Analysis.Calculus.Determinant
 public import DifferentialGeometry.Analysis.Complex.NormSq
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Estimates
 
+public import Mathlib.Topology.Order.OrderClosed
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -302,9 +304,9 @@ theorem isOpen_smoothOne : IsOpen (smoothOne σ) := by
   obtain ⟨h1, h2, hψ, hp1, hp2⟩ := hz
   have hz1 := norm_lt_one_of_domOneThree h1
   filter_upwards [(isOpen_domOneThree h).mem_nhds h1, (isOpen_domOneTwo h).mem_nhds h2,
-    _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt (DifferentialGeometry.Analysis.Complex.continuousAt_norm_add_re_comp (contDiffAt_rotOne h hz1).continuousAt) hψ,
-    _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt ((contAt_modOne h hz1).add ((contAt_reBridgeOne h h1).sub continuousAt_const)) hp1,
-    _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt ((contAt_modOne h hz1).sub ((contAt_reBridgeTwo h h2).sub continuousAt_const)) hp2]
+    continuousAt_const.eventually_lt (DifferentialGeometry.Analysis.Complex.continuousAt_norm_add_re_comp (contDiffAt_rotOne h hz1).continuousAt) hψ,
+    continuousAt_const.eventually_lt ((contAt_modOne h hz1).add ((contAt_reBridgeOne h h1).sub continuousAt_const)) hp1,
+    continuousAt_const.eventually_lt ((contAt_modOne h hz1).sub ((contAt_reBridgeTwo h h2).sub continuousAt_const)) hp2]
     with u a b c d e
   exact ⟨a, b, c, d, e⟩
 
@@ -313,9 +315,9 @@ theorem isOpen_smoothTwo : IsOpen (smoothTwo σ) := by
   obtain ⟨h2, h0, hψ, hp2, hp0⟩ := hz
   have hz1 := norm_lt_one_of_domOneTwo h2
   filter_upwards [(isOpen_domOneTwo h).mem_nhds h2, (isOpen_domZeroThree h).mem_nhds h0,
-    _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt (DifferentialGeometry.Analysis.Complex.continuousAt_norm_add_re_comp (contDiffAt_rotTwo h hz1).continuousAt) hψ,
-    _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt ((contAt_modTwo h hz1).add ((contAt_reBridgeTwo h h2).add continuousAt_const)) hp2,
-    _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt ((contAt_modTwo h hz1).sub ((contAt_reBridgeZero h h0).add continuousAt_const)) hp0]
+    continuousAt_const.eventually_lt (DifferentialGeometry.Analysis.Complex.continuousAt_norm_add_re_comp (contDiffAt_rotTwo h hz1).continuousAt) hψ,
+    continuousAt_const.eventually_lt ((contAt_modTwo h hz1).add ((contAt_reBridgeTwo h h2).add continuousAt_const)) hp2,
+    continuousAt_const.eventually_lt ((contAt_modTwo h hz1).sub ((contAt_reBridgeZero h h0).add continuousAt_const)) hp0]
     with u a b c d e
   exact ⟨a, b, c, d, e⟩
 
@@ -324,9 +326,9 @@ theorem isOpen_smoothThree : IsOpen (smoothThree σ) := by
   obtain ⟨h1, h0, hψ, hp1, hp0⟩ := hz
   have hz1 := norm_lt_one_of_domOneThree h1
   filter_upwards [(isOpen_domOneThree h).mem_nhds h1, (isOpen_domZeroThree h).mem_nhds h0,
-    _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt (DifferentialGeometry.Analysis.Complex.continuousAt_norm_add_re_comp continuousAt_id) hψ,
-    _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt ((contAt_modThree h hz1).add (contAt_reBridgeOne h h1)) hp1,
-    _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt ((contAt_modThree h hz1).sub (contAt_reBridgeZero h h0)) hp0]
+    continuousAt_const.eventually_lt (DifferentialGeometry.Analysis.Complex.continuousAt_norm_add_re_comp continuousAt_id) hψ,
+    continuousAt_const.eventually_lt ((contAt_modThree h hz1).add (contAt_reBridgeOne h h1)) hp1,
+    continuousAt_const.eventually_lt ((contAt_modThree h hz1).sub (contAt_reBridgeZero h h0)) hp0]
     with u a b c d e
   exact ⟨a, b, c, d, e⟩
 
@@ -365,8 +367,8 @@ theorem isOpen_validLens : IsOpen (validLens σ) := by
   obtain ⟨h2, hp1, hp2, hd⟩ := hz
   have hz1 := norm_lt_one_of_domOneTwo h2
   filter_upwards [(isOpen_domOneTwo h).mem_nhds h2,
-    _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt ((contAt_modOne h hz1).sub ((contAt_reBridgeTwo h h2).sub continuousAt_const)) hp1,
-    _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt ((contAt_modTwo h hz1).add ((contAt_reBridgeTwo h h2).add continuousAt_const)) hp2,
+    continuousAt_const.eventually_lt ((contAt_modOne h hz1).sub ((contAt_reBridgeTwo h h2).sub continuousAt_const)) hp1,
+    continuousAt_const.eventually_lt ((contAt_modTwo h hz1).add ((contAt_reBridgeTwo h h2).add continuousAt_const)) hp2,
     Analysis.eventually_det_fderiv_pos (contDiffAt_bridgeTwo h h2) hd] with u a b c d
   exact ⟨a, b, c, d⟩
 
@@ -375,8 +377,8 @@ theorem isOpen_validJunctionOne : IsOpen (validJunctionOne σ) := by
   obtain ⟨h1, hp1, hp3, hd⟩ := hz
   have hz1 := norm_lt_one_of_domOneThree h1
   filter_upwards [(isOpen_domOneThree h).mem_nhds h1,
-    _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt ((contAt_modOne h hz1).add ((contAt_reBridgeOne h h1).sub continuousAt_const)) hp1,
-    _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt ((contAt_modThree h hz1).add (contAt_reBridgeOne h h1)) hp3,
+    continuousAt_const.eventually_lt ((contAt_modOne h hz1).add ((contAt_reBridgeOne h h1).sub continuousAt_const)) hp1,
+    continuousAt_const.eventually_lt ((contAt_modThree h hz1).add (contAt_reBridgeOne h h1)) hp3,
     Analysis.eventually_det_fderiv_pos (contDiffAt_bridgeOne h h1) hd] with u a b c d
   exact ⟨a, b, c, d⟩
 
@@ -385,21 +387,21 @@ theorem isOpen_validJunctionTwo : IsOpen (validJunctionTwo σ) := by
   obtain ⟨h0, hp0, hp3, hd⟩ := hz
   have hz1 := norm_lt_one_of_domZeroThree h0
   filter_upwards [(isOpen_domZeroThree h).mem_nhds h0,
-    _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt ((contAt_modTwo h hz1).sub ((contAt_reBridgeZero h h0).add continuousAt_const)) hp0,
-    _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt ((contAt_modThree h hz1).sub (contAt_reBridgeZero h h0)) hp3,
+    continuousAt_const.eventually_lt ((contAt_modTwo h hz1).sub ((contAt_reBridgeZero h h0).add continuousAt_const)) hp0,
+    continuousAt_const.eventually_lt ((contAt_modThree h hz1).sub (contAt_reBridgeZero h h0)) hp3,
     Analysis.eventually_det_fderiv_pos (contDiffAt_bridgeZero h h0) hd] with u a b c d
   exact ⟨a, b, c, d⟩
 
 theorem isOpen_pieceApexOne : IsOpen (pieceApexOne σ) := by
   refine isOpen_iff_mem_nhds.2 fun z hz => ?_
-  filter_upwards [_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_gt (_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contAt_norm z) hz.1,
-    _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_gt (continuousAt_hd_of_disc h 0 hz.1) hz.2] with u a b
+  filter_upwards [(continuous_norm.continuousAt).eventually_lt continuousAt_const hz.1,
+    (continuousAt_hd_of_disc h 0 hz.1).eventually_lt continuousAt_const hz.2] with u a b
   exact ⟨a, b⟩
 
 theorem isOpen_pieceApexTwo : IsOpen (pieceApexTwo σ) := by
   refine isOpen_iff_mem_nhds.2 fun z hz => ?_
-  filter_upwards [_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_gt (_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contAt_norm z) hz.1,
-    _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_gt (continuousAt_hd_of_disc h 1 hz.1) hz.2] with u a b
+  filter_upwards [(continuous_norm.continuousAt).eventually_lt continuousAt_const hz.1,
+    (continuousAt_hd_of_disc h 1 hz.1).eventually_lt continuousAt_const hz.2] with u a b
   exact ⟨a, b⟩
 
 omit h in
@@ -409,64 +411,64 @@ theorem isOpen_pieceOuter : IsOpen (pieceOuter σ) :=
 theorem isOpen_pieceCornerOne : IsOpen (pieceCornerOne σ) := by
   refine isOpen_iff_mem_nhds.2 fun z hz => ?_
   obtain ⟨hz1, a1, a2, a3, a4, a5⟩ := hz
-  filter_upwards [_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_gt (_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contAt_norm z) hz1,
-    _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_hd_of_disc h 0 hz1) a1, _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_gt (continuousAt_canon_of_disc h 0 hz1) a2,
-    _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_hd_of_disc h 1 hz1) a3, _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt (_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contAt_norm z) a4,
+  filter_upwards [(continuous_norm.continuousAt).eventually_lt continuousAt_const hz1,
+    continuousAt_const.eventually_lt (continuousAt_hd_of_disc h 0 hz1) a1, (continuousAt_canon_of_disc h 0 hz1).eventually_lt continuousAt_const a2,
+    continuousAt_const.eventually_lt (continuousAt_hd_of_disc h 1 hz1) a3, continuousAt_const.eventually_lt (continuous_norm.continuousAt) a4,
     (isOpen_validOne h).mem_nhds a5] with u b0 b1 b2 b3 b4 b5
   exact ⟨b0, b1, b2, b3, b4, b5⟩
 
 theorem isOpen_pieceCornerTwo : IsOpen (pieceCornerTwo σ) := by
   refine isOpen_iff_mem_nhds.2 fun z hz => ?_
   obtain ⟨hz1, a1, a2, a3, a4, a5, a6⟩ := hz
-  filter_upwards [_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_gt (_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contAt_norm z) hz1,
-    _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_hd_of_disc h 1 hz1) a1, _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_gt (continuousAt_canon_of_disc h 1 hz1) a2,
-    _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_hd_of_disc h 0 hz1) a3, _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt (_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contAt_norm z) a4,
-    _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_canon_of_disc h 0 hz1) a5, (isOpen_validTwo h).mem_nhds a6]
+  filter_upwards [(continuous_norm.continuousAt).eventually_lt continuousAt_const hz1,
+    continuousAt_const.eventually_lt (continuousAt_hd_of_disc h 1 hz1) a1, (continuousAt_canon_of_disc h 1 hz1).eventually_lt continuousAt_const a2,
+    continuousAt_const.eventually_lt (continuousAt_hd_of_disc h 0 hz1) a3, continuousAt_const.eventually_lt (continuous_norm.continuousAt) a4,
+    continuousAt_const.eventually_lt (continuousAt_canon_of_disc h 0 hz1) a5, (isOpen_validTwo h).mem_nhds a6]
     with u b0 b1 b2 b3 b4 b5 b6
   exact ⟨b0, b1, b2, b3, b4, b5, b6⟩
 
 theorem isOpen_pieceLens : IsOpen (pieceLens σ) := by
   refine isOpen_iff_mem_nhds.2 fun z hz => ?_
   obtain ⟨hz1, a1, a2, a3, a4, a5⟩ := hz
-  filter_upwards [_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_gt (_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contAt_norm z) hz1,
-    _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_hd_of_disc h 0 hz1) a1, _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_hd_of_disc h 1 hz1) a2,
-    _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_gt (contDiffAt_lensCoord h hz1).continuousAt.abs a3,
-    _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt (_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contAt_norm z) a4, (isOpen_validLens h).mem_nhds a5]
+  filter_upwards [(continuous_norm.continuousAt).eventually_lt continuousAt_const hz1,
+    continuousAt_const.eventually_lt (continuousAt_hd_of_disc h 0 hz1) a1, continuousAt_const.eventually_lt (continuousAt_hd_of_disc h 1 hz1) a2,
+    (contDiffAt_lensCoord h hz1).continuousAt.abs.eventually_lt continuousAt_const a3,
+    continuousAt_const.eventually_lt (continuous_norm.continuousAt) a4, (isOpen_validLens h).mem_nhds a5]
     with u b0 b1 b2 b3 b4 b5
   exact ⟨b0, b1, b2, b3, b4, b5⟩
 
 theorem isOpen_pieceCornerThree : IsOpen (pieceCornerThree σ) := by
   refine isOpen_iff_mem_nhds.2 fun z hz => ?_
   obtain ⟨hz1, a1, a2, a3, a4, a5, a6, a7⟩ := hz
-  filter_upwards [_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_gt (_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contAt_norm z) hz1,
-    _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_canon_of_disc h 0 hz1) a1, _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_canon_of_disc h 1 hz1) a2,
-    _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt (contDiffAt_lensCoord h hz1).continuousAt.abs a3,
-    _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt (_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contAt_norm z) a4, _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_hd_of_disc h 0 hz1) a5,
-    _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_hd_of_disc h 1 hz1) a6, (isOpen_validThree h).mem_nhds a7]
+  filter_upwards [(continuous_norm.continuousAt).eventually_lt continuousAt_const hz1,
+    continuousAt_const.eventually_lt (continuousAt_canon_of_disc h 0 hz1) a1, continuousAt_const.eventually_lt (continuousAt_canon_of_disc h 1 hz1) a2,
+    continuousAt_const.eventually_lt (contDiffAt_lensCoord h hz1).continuousAt.abs a3,
+    continuousAt_const.eventually_lt (continuous_norm.continuousAt) a4, continuousAt_const.eventually_lt (continuousAt_hd_of_disc h 0 hz1) a5,
+    continuousAt_const.eventually_lt (continuousAt_hd_of_disc h 1 hz1) a6, (isOpen_validThree h).mem_nhds a7]
     with u b0 b1 b2 b3 b4 b5 b6 b7
   exact ⟨b0, b1, b2, b3, b4, b5, b6, b7⟩
 
 theorem isOpen_pieceJunctionOne : IsOpen (pieceJunctionOne σ) := by
   refine isOpen_iff_mem_nhds.2 fun z hz => ?_
   obtain ⟨hz1, a1, a2, a3, a4, a5, a6, a7, a8⟩ := hz
-  filter_upwards [_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_gt (_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contAt_norm z) hz1,
-    _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_hd_of_disc h 0 hz1) a1, _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_canon_of_disc h 1 hz1) a2,
-    _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt (contDiffAt_lensCoord h hz1).continuousAt a3, _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt (_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contAt_norm z) a4,
-    _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt (DifferentialGeometry.Analysis.Complex.continuousAt_norm_add_re_comp continuousAt_id) a5,
-    _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_blendThree_of_disc h 1 _ hz1 a5) a6,
-    _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_hd_of_disc h 1 hz1) a7, (isOpen_validJunctionOne h).mem_nhds a8]
+  filter_upwards [(continuous_norm.continuousAt).eventually_lt continuousAt_const hz1,
+    continuousAt_const.eventually_lt (continuousAt_hd_of_disc h 0 hz1) a1, continuousAt_const.eventually_lt (continuousAt_canon_of_disc h 1 hz1) a2,
+    continuousAt_const.eventually_lt (contDiffAt_lensCoord h hz1).continuousAt a3, continuousAt_const.eventually_lt (continuous_norm.continuousAt) a4,
+    continuousAt_const.eventually_lt (DifferentialGeometry.Analysis.Complex.continuousAt_norm_add_re_comp continuousAt_id) a5,
+    continuousAt_const.eventually_lt (continuousAt_blendThree_of_disc h 1 _ hz1 a5) a6,
+    continuousAt_const.eventually_lt (continuousAt_hd_of_disc h 1 hz1) a7, (isOpen_validJunctionOne h).mem_nhds a8]
     with u b0 b1 b2 b3 b4 b5 b6 b7 b8
   exact ⟨b0, b1, b2, b3, b4, b5, b6, b7, b8⟩
 
 theorem isOpen_pieceJunctionTwo : IsOpen (pieceJunctionTwo σ) := by
   refine isOpen_iff_mem_nhds.2 fun z hz => ?_
   obtain ⟨hz1, a1, a2, a3, a4, a5, a6, a7, a8⟩ := hz
-  filter_upwards [_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_gt (_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contAt_norm z) hz1,
-    _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_hd_of_disc h 1 hz1) a1, _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_canon_of_disc h 0 hz1) a2,
-    _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt (contDiffAt_lensCoord h hz1).continuousAt a3, _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt (_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contAt_norm z) a4,
-    _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt (DifferentialGeometry.Analysis.Complex.continuousAt_norm_add_re_comp continuousAt_id) a5,
-    _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_gt (continuousAt_blendThree_of_disc h 1 _ hz1 a5) a6,
-    _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.ev_lt (continuousAt_hd_of_disc h 0 hz1) a7, (isOpen_validJunctionTwo h).mem_nhds a8]
+  filter_upwards [(continuous_norm.continuousAt).eventually_lt continuousAt_const hz1,
+    continuousAt_const.eventually_lt (continuousAt_hd_of_disc h 1 hz1) a1, continuousAt_const.eventually_lt (continuousAt_canon_of_disc h 0 hz1) a2,
+    continuousAt_const.eventually_lt (contDiffAt_lensCoord h hz1).continuousAt a3, continuousAt_const.eventually_lt (continuous_norm.continuousAt) a4,
+    continuousAt_const.eventually_lt (DifferentialGeometry.Analysis.Complex.continuousAt_norm_add_re_comp continuousAt_id) a5,
+    (continuousAt_blendThree_of_disc h 1 _ hz1 a5).eventually_lt continuousAt_const a6,
+    continuousAt_const.eventually_lt (continuousAt_hd_of_disc h 0 hz1) a7, (isOpen_validJunctionTwo h).mem_nhds a8]
     with u b0 b1 b2 b3 b4 b5 b6 b7 b8
   exact ⟨b0, b1, b2, b3, b4, b5, b6, b7, b8⟩
 

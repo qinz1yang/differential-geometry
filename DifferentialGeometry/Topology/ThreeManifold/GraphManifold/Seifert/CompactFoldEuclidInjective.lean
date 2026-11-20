@@ -12,6 +12,8 @@ public import DifferentialGeometry.Analysis.Calculus.CircularArc
 public import DifferentialGeometry.Analysis.Calculus.RadialProfile
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 
+public import DifferentialGeometry.Analysis.Complex.PolarJacobian
+
 @[expose] public section
 
 set_option autoImplicit false

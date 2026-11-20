@@ -55,6 +55,8 @@ public import DifferentialGeometry.Analysis.Complex.ConformalJacobian
 public import DifferentialGeometry.Analysis.Complex.Argument
 public import DifferentialGeometry.Topology.LoopSpace.RadialLoopExtension
 
+public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -70,20 +72,6 @@ open DifferentialGeometry.Geometry.Euclidean
 open DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 variable (σ : Geometry.Euclidean.EuclidShape)
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.hasDerivAt_rotOne (z : ℂ) : HasDerivAt σ.rotOne (-exp (-((σ.θ₃ : ℂ) * I))) z := by
-  have h : HasDerivAt (fun y : ℂ => -(exp (-((σ.θ₃ : ℂ) * I)) * (y - σ.vertexOne)))
-      (-(exp (-((σ.θ₃ : ℂ) * I)) * 1)) z :=
-    (((hasDerivAt_id' z).sub_const σ.vertexOne).const_mul _).neg
-  rw [mul_one] at h
-  exact h
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.hasDerivAt_rotTwo (z : ℂ) : HasDerivAt σ.rotTwo (-exp ((σ.θ₂ : ℂ) * I)) z := by
-  have h : HasDerivAt (fun y : ℂ => -(exp ((σ.θ₂ : ℂ) * I) * (y - σ.vertexTwo)))
-      (-(exp ((σ.θ₂ : ℂ) * I) * 1)) z :=
-    (((hasDerivAt_id' z).sub_const σ.vertexTwo).const_mul _).neg
-  rw [mul_one] at h
-  exact h
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.det_fderiv_apexOne_pos {z : ℂ} (hz : z ≠ σ.vertexOne) :
     0 < (fderiv ℝ σ.apexOne z).det := by
