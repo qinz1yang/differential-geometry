@@ -72,7 +72,6 @@ private theorem exists_tangentProjection_divergence {n ℓ : ℕ}
     exact hfv
   exact ⟨p, hp_meas, hp_plane, hp_proj, hp_div⟩
 
-
 private theorem conicalFirstVariation : ∀ {n ℓ : ℕ} (_hn : 1 ≤ n) {U : Set (Amb n ℓ)} (V : Varifold n U) (p : Amb n ℓ → (Amb n ℓ →L[ℝ] Amb n ℓ)) (H : Amb n ℓ → Amb n ℓ) (_hLoc : LocallyIntegrableOn H U V.weight) (_hdiv : HasTangentDivergence V p H) (_hT1 : AEStronglyMeasurable p V.weight) (_hT2 : ∀ᵐ x ∂V.weight, ∃ P : Submodule ℝ (Amb n ℓ), Module.finrank ℝ P = n ∧ p x = P.starProjection) (_hPx : ∀ x, ‖x - p x x‖ ≤ ‖x‖) (g : Amb n ℓ → ℝ) (β τ : ℝ) (_hg : ContDiff ℝ 1 g) (_hgs : tsupport g ⊆ closedBall 0 β) (_hβU : closedBall (0 : Amb n ℓ) β ⊆ U) (_hτ : 0 < τ) (_hτ1 : τ ≤ 1),
     ∫ x, ((τ ^ n)⁻¹ * g (τ⁻¹ • x) - g x) ∂V.weight =
           ∫ x, (∫ s in (1 : ℝ)..τ⁻¹, s ^ n * fderiv ℝ g (s • x) (x - p x x)) ∂V.weight -
@@ -1570,7 +1569,6 @@ private theorem conicalTestFunctionEstimate : ∀ {n ℓ : ℕ} (_hn : 1 ≤ n) 
     rw [integral_indicator hAm, integral_const_mul]
   rw [← Real.norm_eq_abs]
   exact (norm_sub_le _ _).trans (add_le_add hJint hFint)
-
 
 private theorem norm_sub_starProjection_le {n ℓ : ℕ}
     (p : Amb n ℓ → (Amb n ℓ →L[ℝ] Amb n ℓ))
