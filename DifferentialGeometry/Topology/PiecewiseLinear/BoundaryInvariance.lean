@@ -13,7 +13,8 @@ open Set
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F]
 
 open Classical in
 theorem isPLBall_geometricLink_iff_mem_boundaryComplex_of_isSubdivision [FiniteDimensional ℝ E]
@@ -147,5 +148,13 @@ theorem boundaryComplex_space_of_isPLHomeomorphOn {F : Type*}
   · rintro ⟨x, hx, rfl⟩
     exact (mem_boundaryComplex_space_iff_of_isPLHomeomorphOn K L hK hf
       (boundaryComplex_space_subset (n + 1) K hx)).mpr hx
+
+open Classical in
+theorem boundaryComplex_space_of_isPLHomeomorphOn_of_isPLBall [FiniteDimensional ℝ E]
+    [FiniteDimensional ℝ F] {n : ℕ} (K : Geometry.SimplicialComplex ℝ E)
+    (L : Geometry.SimplicialComplex ℝ F) [Finite K.faces] [Finite L.faces]
+    (hK : IsPLBall (n + 1) K.space) {f : E → F} (hf : IsPLHomeomorphOn f K.space L.space) :
+    (boundaryComplex (n + 1) L).space = f '' (boundaryComplex (n + 1) K).space := by
+  exact boundaryComplex_space_of_isPLHomeomorphOn K L hK.isCombinatorialManifoldWithBoundary hf
 
 end DifferentialGeometry.Topology.PiecewiseLinear

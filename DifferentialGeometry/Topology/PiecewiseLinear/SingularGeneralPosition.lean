@@ -2231,14 +2231,6 @@ theorem IsCombinatorialManifoldWithBoundary.mem_boundaryComplex_of_faces_subset 
   exact isPLBall_zero_iff.mpr hsingle
 
 open Classical in
-theorem boundaryComplex_space_of_isPLHomeomorphOn_of_isPLBall [FiniteDimensional ℝ E]
-    [FiniteDimensional ℝ F] {n : ℕ} (K : Geometry.SimplicialComplex ℝ E)
-    (L : Geometry.SimplicialComplex ℝ F) [Finite K.faces] [Finite L.faces]
-    (hK : IsPLBall (n + 1) K.space) {f : E → F} (hf : IsPLHomeomorphOn f K.space L.space) :
-    (boundaryComplex (n + 1) L).space = f '' (boundaryComplex (n + 1) K).space := by
-  exact boundaryComplex_space_of_isPLHomeomorphOn K L hK.isCombinatorialManifoldWithBoundary hf
-
-open Classical in
 theorem IsPLHomeomorphOn.mem_boundaryComplex_image [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
     {n : ℕ} (K : Geometry.SimplicialComplex ℝ E) (L : Geometry.SimplicialComplex ℝ F)
     [Finite K.faces] [Finite L.faces] (hK : IsPLBall (n + 1) K.space) (φ : E → F)
