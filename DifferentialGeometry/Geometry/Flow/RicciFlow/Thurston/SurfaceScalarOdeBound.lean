@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.FiniteTime.CurvatureBlowupRate
 public import DifferentialGeometry.Analysis.Calculus.Derivative.RiccatiBarrier
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.KappaSolutions.SurfaceEntropyDerivative
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.SurfaceEntropyDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.JointRegularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
 public import DifferentialGeometry.Topology.LocalHomeomorphism

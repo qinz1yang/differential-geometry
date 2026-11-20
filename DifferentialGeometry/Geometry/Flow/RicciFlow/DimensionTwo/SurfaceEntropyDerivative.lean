@@ -7,7 +7,11 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntrop
 public import DifferentialGeometry.Geometry.Neck.ModelWitness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.Parabolic
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropy
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.KappaSolutions.SurfaceEntropyDerivative
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.Identities
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceRicciAlgebra
+public import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
+public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.EntropyPoisson
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropyContinuity
 
@@ -63,6 +67,32 @@ theorem surfaceArea_hasDerivAt
 section SurfaceEvolution
 
 variable [I.Boundaryless]
+
+omit [CompactSpace M] in
+theorem surfaceScalar_hasDerivAt
+    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (hdim : Module.finrank Real E = 2) {t : Real} (ht : t ∈ D.regular) (x : M) :
+    HasDerivAt (fun s => S.scalar s x)
+      (ΔG (I := I) (S.family.metric t) ⟨S.scalar t, scalarSmoothOfSolution S t⟩ x +
+        (S.scalar t x) ^ 2) t := by
+  have he : HasDerivAt (fun s => S.scalar s x)
+      (laplacianAt (I := I) (flowG S) t (S.scalar t) x +
+        2 * normSq0S (I := I) (S.family.metric t) x 2 (S.ricci t x)) t :=
+    ((scalar_curvature_evolution S hS) (⟨t, ht⟩ : D.RegularTime) x).hasDerivAt
+      (D.regular_mem_nhds ht)
+  have hlap : laplacianAt (I := I) (flowG S) t (S.scalar t) x =
+      ΔG (I := I) (S.family.metric t) ⟨S.scalar t, scalarSmoothOfSolution S t⟩ x :=
+    laplacianAt_eq_delta (I := I) (flowG S) t (scalarSmoothOfSolution S t) rfl x
+  have hricci : S.ricci t x = metricRicciAt (I := I) (S.family.metric t) x := by
+    simpa only [SolutionOn.ricci, SolutionOn.family, SolutionFamily.ricciAt] using
+      SolutionFamily.ricci_apply S.base t x
+  have hreaction :
+      2 * normSq0S (I := I) (S.family.metric t) x 2 (S.ricci t x) =
+        (S.scalar t x) ^ 2 := by
+    rw [hricci]
+    exact two_mul_metricRicci_normSq_eq_scalar_sq_of_finrank_two
+      (S.family.metric t) hdim x
+  exact he.congr_deriv (congrArg₂ (fun a b : Real => a + b) hlap hreaction)
 
 theorem totalScalarCurvature_hasDerivAt_zero
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
