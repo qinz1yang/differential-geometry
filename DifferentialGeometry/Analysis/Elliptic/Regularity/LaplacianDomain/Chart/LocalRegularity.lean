@@ -4,7 +4,6 @@ public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.Un
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartHk.H2NonSmooth
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.ManifoldH2.NonSmooth
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Chart.VariationalData
-public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Chart.H2
 
 @[expose] public section
 
@@ -33,7 +32,6 @@ open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
 open DifferentialGeometry.Analysis.Laplacian.ChartH2NonSmooth
 open DifferentialGeometry.Analysis.Laplacian.LaplacianDomainChartData
 open DifferentialGeometry.Analysis.Laplacian.LaplacianDomainVariationalIdentityIntegralForm
-open DifferentialGeometry.Analysis.Laplacian.LaplacianDomainH2
 open DifferentialGeometry.Analysis.Laplacian.ManifoldH2NonSmooth
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Sobolev.Chart
