@@ -130,7 +130,7 @@ private theorem flux_jet_of_bdd
   let B : ℕ → ℝ := fun i => C i *
     Combinatorics.compositionGrid J i
   refine ⟨B, fun i => mul_nonneg (hC_nn i)
-    (DifferentialGeometry.Combinatorics.antidiagonalTupleGrid_nonneg J hJ_nn i), ?_⟩
+    (DifferentialGeometry.Combinatorics.compositionGrid_nonneg J hJ_nn i), ?_⟩
   intro i t ht x
   have hlocal := hC (h t) (P t) (htie t ht)
     (by norm_num : (1 / 4 : ℝ) ≤ 1 / 2) (by norm_num : (0 : ℝ) ≤ 1 / 4)
@@ -427,7 +427,7 @@ theorem lapCoeff_slab
       Combinatorics.compositionGrid J k
   have hBC_nn : ∀ j, 0 ≤ BC j := fun j =>
     mul_nonneg (hCA_nn j) (Finset.sum_nonneg fun k _ =>
-      DifferentialGeometry.Combinatorics.antidiagonalTupleGrid_nonneg J hJ_nn k)
+      DifferentialGeometry.Combinatorics.compositionGrid_nonneg J hJ_nn k)
   have hconn : ∀ j s, s ∈ A → ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) q 1 (2 + j) x
         ((iteratedCovGrad (I := I) q 1 2 j

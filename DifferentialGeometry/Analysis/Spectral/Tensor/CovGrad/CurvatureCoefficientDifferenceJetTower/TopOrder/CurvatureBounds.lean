@@ -2205,7 +2205,7 @@ theorem exists_ricciOrderZeroRiemannCoeff_sub_top_order_split
               refine mul_le_mul hDptjet hWjet
                 (riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 2 (6 + k) x _) ?_
               exact mul_nonneg (hCD_nn _) (Finset.sum_nonneg fun l _ =>
-                Combinatorics.antidiagonalTupleGrid_nonneg b hb l)
+                Combinatorics.compositionGrid_nonneg b hb l)
           _ ≤ (CD (i - k) * Combinatorics.boundedFactorGridWindow b (i + 1)
                 ((i - k) + 1)) *
               ((n * n) * ((2 * C1 k + 4 * CA k) *
@@ -2220,7 +2220,7 @@ theorem exists_ricciOrderZeroRiemannCoeff_sub_top_order_split
               · refine mul_nonneg (mul_nonneg hn_nn hn_nn) ?_
                 refine add_nonneg ?_ ?_
                 · refine mul_nonneg ?_ (Finset.sum_nonneg fun k' _ =>
-                    Combinatorics.antidiagonalTupleGrid_nonneg b hb k')
+                    Combinatorics.compositionGrid_nonneg b hb k')
                   exact add_nonneg (mul_nonneg (by norm_num) (hC1_nn k))
                     (mul_nonneg (by norm_num) (hCA_nn k))
                 · exact mul_nonneg (by norm_num) (hcfix_nn k)

@@ -640,7 +640,7 @@ theorem ObservedHistory.hasSpatialCanonicalTimeControl_of_guardedSelection {eps 
     have e := le_max_right (max 1 (6 * Cg)) (2 * Cg / localPropagationRadius C2' ^ 2)
     rw [← hCcdef, div_le_iff₀ (by positivity)] at e
     linarith only [e, mul_comm Cc (localPropagationRadius C2' ^ 2)]
-  have hbudP := pa_bud (Ct := Ctime') hCg0
+  have hbudP := shrunk_budget (Ct := Ctime') hCg0
   have hwseed2 : riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v)
       ((seedTrace n).point j'.castSucc h1 h2) w ≤
       riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))

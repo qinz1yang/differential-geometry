@@ -409,13 +409,13 @@ private def pJetGridWindow (b : ℕ → ℝ) (i : ℕ) : ℝ :=
 
 private lemma pJetGridWindow_nonneg (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (i : ℕ) :
     0 ≤ pJetGridWindow b i :=
-  Finset.sum_nonneg (fun k _ => Combinatorics.antidiagonalTupleGrid_nonneg b hb k)
+  Finset.sum_nonneg (fun k _ => Combinatorics.compositionGrid_nonneg b hb k)
 
 private lemma one_le_pJetGridWindow (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (i : ℕ) :
     1 ≤ pJetGridWindow b i := by
   rw [← Combinatorics.antidiagonalTupleGrid_zero b]
   exact Finset.single_le_sum
-    (fun k _ => Combinatorics.antidiagonalTupleGrid_nonneg b hb k)
+    (fun k _ => Combinatorics.compositionGrid_nonneg b hb k)
     (Finset.mem_range.mpr (by omega))
 
 private lemma pJetGridWindow_mono (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) {i i' : ℕ} (h : i ≤ i') :
@@ -423,7 +423,7 @@ private lemma pJetGridWindow_mono (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) {i i
   refine Finset.sum_le_sum_of_subset_of_nonneg
     (Finset.range_subset_range.mpr (show i + 3 ≤ i' + 3 by omega)) ?_
   intro k _ _
-  exact Combinatorics.antidiagonalTupleGrid_nonneg b hb k
+  exact Combinatorics.compositionGrid_nonneg b hb k
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in

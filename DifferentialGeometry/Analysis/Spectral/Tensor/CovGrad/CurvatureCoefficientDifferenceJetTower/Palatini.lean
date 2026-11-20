@@ -405,7 +405,7 @@ lemma gridSum_mul_gridSum_le (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (m1 m2 m3
     gridSumPairCount m1 m2 * ∑ k ∈ Finset.range m3, Combinatorics.compositionGrid b k := by
   classical
   have hG_nn : ∀ k, 0 ≤ Combinatorics.compositionGrid b k :=
-    fun k => Combinatorics.antidiagonalTupleGrid_nonneg b hb k
+    fun k => Combinatorics.compositionGrid_nonneg b hb k
   have hS3_nn : 0 ≤ ∑ k ∈ Finset.range m3, Combinatorics.compositionGrid b k :=
     Finset.sum_nonneg fun k _ => hG_nn k
   rw [Finset.sum_mul]
@@ -864,14 +864,14 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannLoweredBackgroundDifference
     with hWW_def
   have hWW_nn : 0 ≤ WW := by
     rw [hWW_def]
-    exact Finset.sum_nonneg fun k _ => Combinatorics.antidiagonalTupleGrid_nonneg b hb k
+    exact Finset.sum_nonneg fun k _ => Combinatorics.compositionGrid_nonneg b hb k
   have hgsum_le_WW : ∀ m : ℕ, m ≤ i + 3 →
       (∑ k ∈ Finset.range m, Combinatorics.compositionGrid b k) ≤ WW := by
     intro m hm
     rw [hWW_def]
     refine Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_subset_range.mpr hm) ?_
     intro k _ _
-    exact Combinatorics.antidiagonalTupleGrid_nonneg b hb k
+    exact Combinatorics.compositionGrid_nonneg b hb k
   clear_value WW
   have hstep1 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + i) x
       ((iteratedCovGrad (I := I) g₀ 0 4 i
@@ -981,7 +981,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannLoweredBackgroundDifference
     have hgsA_nn : 0 ≤ CA i' * ∑ k ∈ Finset.range (i' + 2),
         Combinatorics.compositionGrid b k :=
       mul_nonneg (hCA_nn i') (Finset.sum_nonneg fun k _ =>
-        Combinatorics.antidiagonalTupleGrid_nonneg b hb k)
+        Combinatorics.compositionGrid_nonneg b hb k)
     have hpairsum : ∀ l ∈ Finset.range (i + 1 - i'),
         (CA i' * ∑ k ∈ Finset.range (i' + 2), Combinatorics.compositionGrid b k) *
           (CA l * ∑ k ∈ Finset.range (l + 2), Combinatorics.compositionGrid b k) ≤

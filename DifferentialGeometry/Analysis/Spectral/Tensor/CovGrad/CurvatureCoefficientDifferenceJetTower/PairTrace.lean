@@ -726,10 +726,10 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannLoweringDifference_diagonal
     rw [hWW_def]
     refine Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_subset_range.mpr hm) ?_
     intro k _ _
-    exact Combinatorics.antidiagonalTupleGrid_nonneg b hb k
+    exact Combinatorics.compositionGrid_nonneg b hb k
   have hWW_nn : 0 ≤ WW := by
     rw [hWW_def]
-    exact Finset.sum_nonneg fun k _ => Combinatorics.antidiagonalTupleGrid_nonneg b hb k
+    exact Finset.sum_nonneg fun k _ => Combinatorics.compositionGrid_nonneg b hb k
   clear_value WW
   rw [riemannLoweringDifference_slotInsert_repr (I := I) (M := M) g₀ g₁ T htie]
   rw [riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection (I := I) (M := M) g₀
@@ -858,7 +858,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannLoweringDifference_diagonal
       riemannianFiberNormSq_iteratedCovGrad_slotInsert3_perturbationSharp_le (I := I) (M := M) g₀ T i' x
     have hgsA_nn : 0 ≤ ∑ k ∈ Finset.range (i' + 1),
         Combinatorics.compositionGrid b k :=
-      Finset.sum_nonneg fun k _ => Combinatorics.antidiagonalTupleGrid_nonneg b hb k
+      Finset.sum_nonneg fun k _ => Combinatorics.compositionGrid_nonneg b hb k
     have hfac : (1 : ℝ) ≤ (Module.finrank ℝ E : ℝ) ^ 2 * δ₀ ^ 2 + 1 :=
       le_add_of_nonneg_left (mul_nonneg (sq_nonneg _) (sq_nonneg _))
     have hsym_le : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + i') x
@@ -890,7 +890,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannLoweringDifference_diagonal
               ∑ k ∈ Finset.range ((i'' + 1) + 1), Combinatorics.compositionGrid b k :=
             Finset.single_le_sum
               (f := fun k => Combinatorics.compositionGrid b k)
-              (fun k _ => Combinatorics.antidiagonalTupleGrid_nonneg b hb k)
+              (fun k _ => Combinatorics.compositionGrid_nonneg b hb k)
               (Finset.mem_range.mpr (Nat.lt_succ_self _))
           refine le_trans
             (DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_le

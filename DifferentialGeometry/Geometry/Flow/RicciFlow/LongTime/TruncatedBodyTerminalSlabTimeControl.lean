@@ -293,7 +293,7 @@ theorem ObservedHistory.terminalSlabUniformVariationControl_of_guardedSelection 
     have e := le_max_right (max 1 (6 * Cg)) (2 * Cg / localPropagationRadius C2' ^ 2)
     rw [← hCcdef, div_le_iff₀ (pow_pos hρ 2)] at e
     linarith only [e, mul_comm Cc (localPropagationRadius C2' ^ 2)]
-  have hbudP := pa_bud (Ct := Ctime') hCg0
+  have hbudP := shrunk_budget (Ct := Ctime') hCg0
   have hwseed2 : riemannianEDistOf (F.flow.base.metric v)
       ((seedTrace n).point (Fin.last (K n).eventCount) h1 h2) w ≤
       riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n))

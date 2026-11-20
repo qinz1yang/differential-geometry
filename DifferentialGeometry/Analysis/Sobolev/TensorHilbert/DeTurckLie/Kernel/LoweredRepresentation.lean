@@ -742,7 +742,7 @@ theorem sharpFlatEndoCc_covariant_antidiagonal_bound
   have hb : ∀ j, 0 ≤ b j :=
     fun j => riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + j) x _
   have hgrid_nn : 0 ≤ Combinatorics.compositionGrid b l :=
-    Combinatorics.antidiagonalTupleGrid_nonneg b hb l
+    Combinatorics.compositionGrid_nonneg b hb l
   have hsplit : sharpFlatEndoCc (I := I) g₀ g₁ =
       endoSlotZeroCcTensor (I := I) (M := M) g₀ 0 (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁) +
         endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
@@ -784,7 +784,7 @@ theorem sharpFlatEndoCc_covariant_antidiagonal_bound
           rw [SmoothCcTensor.toSection_zero]; rfl]
         rw [riemannianFiberNormSq_zero (I := I) (M := M) g₀ 1 (1 + (m + 1)) x]
         exact mul_nonneg hcid_nn
-          (Combinatorics.antidiagonalTupleGrid_nonneg b hb (m + 1))
+          (Combinatorics.compositionGrid_nonneg b hb (m + 1))
   calc 2 * riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + l) x
           ((iteratedCovGrad (I := I) g₀ 1 1 l
             (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0

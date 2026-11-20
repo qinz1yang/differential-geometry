@@ -178,7 +178,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannCoeff_metricFactorTelescope
         omega
       have hlj : l + j ≤ i := by omega
       have hgrid_nn : 0 ≤ Combinatorics.compositionGrid b j :=
-        Combinatorics.antidiagonalTupleGrid_nonneg b hb j
+        Combinatorics.compositionGrid_nonneg b hb j
       have hgrid_le : Combinatorics.compositionGrid b j ≤ CurvatureCoefficientDifferenceJetTower.tWindow b i :=
         antidiagonalTupleGrid_le_tWindow b hb (by omega)
       have hsum_le : (riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + l) x

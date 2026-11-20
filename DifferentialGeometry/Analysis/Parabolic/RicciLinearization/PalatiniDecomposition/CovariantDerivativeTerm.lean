@@ -285,7 +285,7 @@ private theorem metricComparisonEndomorphismField_iteratedCovGrad_gridWindow (g�
   have hb : ∀ j, 0 ≤ b j :=
     fun j => riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + j) x _
   have hgrid_nn : 0 ≤ Combinatorics.compositionGrid b l :=
-    Combinatorics.antidiagonalTupleGrid_nonneg b hb l
+    Combinatorics.compositionGrid_nonneg b hb l
   have hsplit : endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
       (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁) =
       endoSlotZeroCcTensor (I := I) (M := M) g₀ 0 (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁) +
@@ -316,7 +316,7 @@ private theorem metricComparisonEndomorphismField_iteratedCovGrad_gridWindow (g�
         rw [iteratedCovGrad_slotInsert_self_eq_zero (I := I) (M := M) g₀ m]
         rw [palatiniRiemannianFiberNormSq_zero_toSection]
         exact mul_nonneg hcid_nn
-          (Combinatorics.antidiagonalTupleGrid_nonneg b hb (m + 1))
+          (Combinatorics.compositionGrid_nonneg b hb (m + 1))
   calc 2 * riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + l) x
           ((iteratedCovGrad (I := I) g₀ 1 1 l
             (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0

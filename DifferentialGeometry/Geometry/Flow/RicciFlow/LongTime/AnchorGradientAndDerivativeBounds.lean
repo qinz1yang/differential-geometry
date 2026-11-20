@@ -251,7 +251,7 @@ theorem hgradLStar_of_anchor {P : OrientedThreeStage.{u}} {g : P.Metric}
       (fun τ x => ObservedHistory.hpin_rescaled_of_records F recordsAll ind c hc k τ x)
       (y k) hRk0 (hgood k) (i k) h1 h2 ht.2 hRq hΛ0
       ((mul_le_mul_of_nonneg_right hΛ4 hRk0.le).trans (DifferentialGeometry.Analysis.mul_le_mul_max_div hΛ0))
-      (DifferentialGeometry.RicciFlow.Surgery.Topology.pa_bud (Ct := Ctime) hΛ0) hC1c hΛC hρC hRr' hLc hρL hav htσ hσL hlate z
+      (DifferentialGeometry.RicciFlow.Surgery.Topology.shrunk_budget (Ct := Ctime) hΛ0) hC1c hΛC hρC hRr' hLc hρL hav htσ hσL hlate z
       ((riemannianEDistOf_triangle _ _ _ _).trans hxG) (DifferentialGeometry.Analysis.le_mul_max_mul_div hΛ0) v' hwτ hv't hv'1
     exact ⟨⟨hav.trans hwτ, hσL.trans hwτ⟩, hd⟩
   intro z hz v' hv' hwin hRv' hg ξ
@@ -557,7 +557,7 @@ theorem hderivLStar_of_anchor_threeCase {P : OrientedThreeStage.{u}} {g : P.Metr
       (fun τ x => ObservedHistory.hpin_rescaled_of_records F recordsAll ind c hc k τ x)
       (y k) hRk0 (hgood k) (i k) h1 h2 ht.2 hRq hΛ0
       ((mul_le_mul_of_nonneg_right hΛ4 hRk0.le).trans (DifferentialGeometry.Analysis.mul_le_mul_max_div hΛ0))
-      (DifferentialGeometry.RicciFlow.Surgery.Topology.pa_bud (Ct := Ctime) hΛ0) hC1c hΛC hρC hRr' hLc hρL hav htσ hσL hlate z
+      (DifferentialGeometry.RicciFlow.Surgery.Topology.shrunk_budget (Ct := Ctime) hΛ0) hC1c hΛC hρC hRr' hLc hρL hav htσ hσL hlate z
       ((riemannianEDistOf_triangle _ _ _ _).trans hxG) (DifferentialGeometry.Analysis.le_mul_max_mul_div hΛ0) v' hwτ hv't hv'1
     exact ⟨⟨hav.trans hwτ, hσL.trans hwτ⟩, hd⟩
   have hΛCg : Λ = Cg := by rw [hΛdef]; exact max_eq_right hCg4

@@ -868,12 +868,12 @@ def tWindow (b : ℕ → ℝ) (i : ℕ) : ℝ :=
   ∑ k ∈ Finset.range (i + 3), Combinatorics.compositionGrid b k
 
 lemma tWindow_nonneg (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (i : ℕ) : 0 ≤ tWindow b i :=
-  Finset.sum_nonneg (fun k _ => Combinatorics.antidiagonalTupleGrid_nonneg b hb k)
+  Finset.sum_nonneg (fun k _ => Combinatorics.compositionGrid_nonneg b hb k)
 
 lemma antidiagonalTupleGrid_le_tWindow (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j)
     {k i : ℕ} (hk : k < i + 3) :
     Combinatorics.compositionGrid b k ≤ tWindow b i :=
-  Finset.single_le_sum (fun k' _ => Combinatorics.antidiagonalTupleGrid_nonneg b hb k')
+  Finset.single_le_sum (fun k' _ => Combinatorics.compositionGrid_nonneg b hb k')
     (Finset.mem_range.mpr hk)
 
 lemma tWindow_mono (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) {i i' : ℕ} (h : i ≤ i') :
@@ -881,7 +881,7 @@ lemma tWindow_mono (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) {i i' : ℕ} (h : i
   refine Finset.sum_le_sum_of_subset_of_nonneg
     (Finset.range_subset_range.mpr (show i + 3 ≤ i' + 3 by omega)) ?_
   intro k _ _
-  exact Combinatorics.antidiagonalTupleGrid_nonneg b hb k
+  exact Combinatorics.compositionGrid_nonneg b hb k
 
 lemma one_le_tWindow (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (i : ℕ) : 1 ≤ tWindow b i := by
   rw [← Combinatorics.antidiagonalTupleGrid_zero b]

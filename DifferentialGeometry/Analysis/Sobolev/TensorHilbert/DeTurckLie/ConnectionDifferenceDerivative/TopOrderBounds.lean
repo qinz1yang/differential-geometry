@@ -61,7 +61,7 @@ private lemma engineRem_le_deTurckLieConnectionDifferenceDerivativeGridWin (b : 
   refine Finset.sum_le_sum (fun k hk => ?_)
   rw [Finset.mem_range] at hk
   have hg_nn : 0 ≤ Combinatorics.compositionGrid b (k + 1) :=
-    Combinatorics.antidiagonalTupleGrid_nonneg b hb (k + 1)
+    Combinatorics.compositionGrid_nonneg b hb (k + 1)
   have h1 : b (j - k) ≤ Combinatorics.compositionGrid b (j - k) :=
     single_le_antidiagonalTupleGridPartialSum b hb (j - k) (by omega)
   have h2 : Combinatorics.compositionGrid b (j - k) *

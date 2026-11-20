@@ -23,11 +23,6 @@ local notation "general_consQ_injective" => consQ_injective
 
 local notation "general_consQ_mem" => consQ_mem
 
-lemma antidiagonalTupleGrid_nonneg (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (i : ℕ) :
-    0 ≤ compositionGrid b i :=
-  Finset.sum_nonneg (fun _ _ =>
-    Finset.sum_nonneg (fun _ _ => Finset.prod_nonneg (fun _ _ => hb _)))
-
 lemma antidiagonalTupleGrid_zero (b : ℕ → ℝ) :
     compositionGrid b 0 = 1 := by
   rw [compositionGrid, Finset.sum_range_one,
@@ -133,18 +128,18 @@ noncomputable def antidiagonalTupleGridWindow (b : ℕ → ℝ) (w : ℕ) : ℝ 
 
 lemma antidiagonalTupleGridWindow_nonneg (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (w : ℕ) :
     0 ≤ antidiagonalTupleGridWindow b w :=
-  Finset.sum_nonneg (fun k _ => antidiagonalTupleGrid_nonneg b hb k)
+  Finset.sum_nonneg (fun k _ => compositionGrid_nonneg b hb k)
 
 lemma antidiagonalTupleGridWindow_mono (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) {w w' : ℕ}
     (h : w ≤ w') :
     antidiagonalTupleGridWindow b w ≤ antidiagonalTupleGridWindow b w' :=
   Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_subset_range.mpr h)
-    (fun k _ _ => antidiagonalTupleGrid_nonneg b hb k)
+    (fun k _ _ => compositionGrid_nonneg b hb k)
 
 lemma antidiagonalTupleGrid_le_window (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) {k w : ℕ}
     (hk : k < w) :
     compositionGrid b k ≤ antidiagonalTupleGridWindow b w :=
-  Finset.single_le_sum (fun k' _ => antidiagonalTupleGrid_nonneg b hb k')
+  Finset.single_le_sum (fun k' _ => compositionGrid_nonneg b hb k')
     (Finset.mem_range.mpr hk)
 
 lemma one_le_antidiagonalTupleGridWindow (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) {w : ℕ}

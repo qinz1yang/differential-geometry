@@ -1267,7 +1267,7 @@ theorem invDiff_zero_uniform
     rw [hbridge]
     refine le_trans (hfullgrid (i' + 1)) ?_
     refine mul_le_mul_of_nonneg_right ?_
-      (DifferentialGeometry.Combinatorics.antidiagonalTupleGrid_nonneg
+      (DifferentialGeometry.Combinatorics.compositionGrid_nonneg
         (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
           ((iteratedCovGrad (I := I) g₀ 0 2 j T).toSection x))
         (fun j => riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + j) x _) (i' + 1))

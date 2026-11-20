@@ -479,7 +479,7 @@ theorem scalarFlux_slab
   refine ⟨tau, htau, htau_one, fun i =>
     C i * Combinatorics.compositionGrid J i,
     fun i => mul_nonneg (hC i)
-      (DifferentialGeometry.Combinatorics.antidiagonalTupleGrid_nonneg J hJ i), ?_⟩
+      (DifferentialGeometry.Combinatorics.compositionGrid_nonneg J hJ i), ?_⟩
   intro s hs i x
   have hsdata := hdata s hs
   have htie : ∀ y v w,

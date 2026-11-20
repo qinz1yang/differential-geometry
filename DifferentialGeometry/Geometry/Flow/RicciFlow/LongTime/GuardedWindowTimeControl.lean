@@ -43,13 +43,6 @@ theorem pa_L {Rn L σ X σ₁ : ℝ} (hRn : 0 < Rn) (hL : X - σ₁ + 1 ≤ L)
   have h := div_le_div_of_nonneg_right e hRn.le
   linarith only [h]
 
-theorem pa_bud {Ct Cg : ℝ} (hCg : 0 < Cg) :
-    Ct * Cg * (1 / (2 * max Ct 1) / Cg) ≤ 1 / 2 := by
-  have hm : 0 < max Ct 1 := lt_of_lt_of_le one_pos (le_max_right _ _)
-  have e : Ct * Cg * (1 / (2 * max Ct 1) / Cg) = Ct / (2 * max Ct 1) := by field_simp
-  rw [e, div_le_div_iff₀ (by positivity) (by norm_num)]
-  linarith only [le_max_left Ct 1]
-
 theorem ObservedHistory.has_spatial_canonical_time_control_of_guarded_window {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (hC2 : 0 ≤ C2')
     {κ Aκ : ℝ} (Kh : ℕ → ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
@@ -292,7 +285,7 @@ theorem ObservedHistory.has_spatial_canonical_time_control_of_guarded_window {ep
     have e := le_max_right (max 1 (6 * Cg)) (2 * Cg / localPropagationRadius C2' ^ 2)
     rw [← hCcdef, div_le_iff₀ (by positivity)] at e
     linarith only [e, mul_comm Cc (localPropagationRadius C2' ^ 2)]
-  have hbudP := pa_bud (Ct := Ctime') hCg0
+  have hbudP := shrunk_budget (Ct := Ctime') hCg0
   have hwseed2 : riemannianEDistOf (((Kh n).event j').incoming.flow.base.metric v)
       ((seedTrace n).point j'.castSucc h1 h2) w ≤
       riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))

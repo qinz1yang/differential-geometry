@@ -545,7 +545,7 @@ theorem connectionDifferenceSection_lowOrder_jetL2_radiusFree
           Kc0 q * ((q : ℝ) * Combinatorics.compositionGrid b (q + 1)) :=
         le_trans heng.2 (mul_le_mul_of_nonneg_left hrem_fold (hKc0_nn q))
       have hgrid_nn : 0 ≤ Combinatorics.compositionGrid b (q + 1) :=
-        Combinatorics.antidiagonalTupleGrid_nonneg b hb (q + 1)
+        Combinatorics.compositionGrid_nonneg b hb (q + 1)
       nlinarith only [h1, h2, hgrid_nn, hKc0_nn q, hKt0_nn]
     obtain ⟨hAGint, hAGbd⟩ := hAG (q + 1)
     have hFint := hAGint.const_mul (2 * Kt0 + 2 * Kc0 q * (q : ℝ))
@@ -853,7 +853,7 @@ lemma riemannianFiberNormSq_iteratedCovGrad_connectionDifferenceSection_antidiag
       Combinatorics.antidiagonalTupleGridWindow b (l + 2) :=
     Combinatorics.antidiagonalTupleGrid_le_window b hb (by omega)
   have hgrid_nn : 0 ≤ Combinatorics.compositionGrid b (l + 1) :=
-    Combinatorics.antidiagonalTupleGrid_nonneg b hb (l + 1)
+    Combinatorics.compositionGrid_nonneg b hb (l + 1)
   have hsplit_eq :
       (iteratedCovGrad (I := I) g₀ 1 2 l (connectionDifferenceSection (I := I) g₁ g₀)).toSection x =
         Hd.toSection x +
@@ -1193,7 +1193,7 @@ lemma exists_riemannianFiberNormSq_connectionDifferenceSection_le_iteratedCovGra
       Combinatorics.antidiagonalTupleGridWindow b (l + 2) :=
     Combinatorics.antidiagonalTupleGrid_le_window b hb (by omega)
   have hgrid_nn : 0 ≤ Combinatorics.compositionGrid b (l + 1) :=
-    Combinatorics.antidiagonalTupleGrid_nonneg b hb (l + 1)
+    Combinatorics.compositionGrid_nonneg b hb (l + 1)
   have hsplit_eq :
       (iteratedCovGrad (I := I) g₀ 1 2 l (connectionDifferenceSection (I := I) g₁ g₀)).toSection x =
         Hd.toSection x +

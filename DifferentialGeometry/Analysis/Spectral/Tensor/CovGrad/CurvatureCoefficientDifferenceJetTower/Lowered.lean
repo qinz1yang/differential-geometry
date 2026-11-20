@@ -570,7 +570,7 @@ theorem sharpFlat_grid_uniform
   have hb : ∀ j, 0 ≤ b j :=
     fun j => riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + j) x _
   have hgrid_nn : 0 ≤ Combinatorics.compositionGrid b l :=
-    Combinatorics.antidiagonalTupleGrid_nonneg b hb l
+    Combinatorics.compositionGrid_nonneg b hb l
   have hsplit : sharpFlatEndoCc (I := I) g₀ g₁ =
       slotInsertEndoCc (I := I) (M := M) g₀ 0 (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁) +
         slotInsertEndoCc (I := I) (M := M) g₀ 0
@@ -613,7 +613,7 @@ theorem sharpFlat_grid_uniform
           rw [SmoothCcTensor.toSection_zero]; rfl]
         rw [riemannianFiberNormSq_zero (I := I) (M := M) g₀ 1 (1 + (m + 1)) x]
         exact mul_nonneg hcid_nn
-          (Combinatorics.antidiagonalTupleGrid_nonneg b hb (m + 1))
+          (Combinatorics.compositionGrid_nonneg b hb (m + 1))
   calc 2 * riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + l) x
           ((iteratedCovGrad (I := I) g₀ 1 1 l
             (slotInsertEndoCc (I := I) (M := M) g₀ 0
@@ -760,7 +760,7 @@ private lemma topOrderSeparated_remainder_le
         S (k + 1) * Combinatorics.compositionGrid b (k + 1) :=
       hV (k + 1)
     have hgrid_nn : 0 ≤ Combinatorics.compositionGrid b (k + 1) :=
-      Combinatorics.antidiagonalTupleGrid_nonneg b hb (k + 1)
+      Combinatorics.compositionGrid_nonneg b hb (k + 1)
     have hSk_le : S (k + 1) ≤ ∑ l ∈ Finset.range (j + 1), S l :=
       Finset.single_le_sum (f := S) (fun l _ => hS_nn l)
         (Finset.mem_range.mpr (Nat.succ_lt_succ hk_lt))
@@ -1117,7 +1117,7 @@ theorem connectionDifference_grid_uniform
   clear_value G
   have hG_nn : 0 ≤ G := by
     rw [hG_def]
-    exact Finset.sum_nonneg fun k _ => Combinatorics.antidiagonalTupleGrid_nonneg b hb k
+    exact Finset.sum_nonneg fun k _ => Combinatorics.compositionGrid_nonneg b hb k
   have hcell : ∀ i ∈ Finset.range (j + 1), ∀ l ∈ Finset.range (j + 1 - i),
       riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + i) x
           ((iteratedCovGrad (I := I) g₀ 1 2 i (raisedKoszul (I := I) g₀ g₁)).toSection x) *
@@ -1138,7 +1138,7 @@ theorem connectionDifference_grid_uniform
       rw [hG_def]
       refine Finset.single_le_sum
         (f := fun k => Combinatorics.compositionGrid b k)
-        (fun k _ => Combinatorics.antidiagonalTupleGrid_nonneg b hb k) ?_
+        (fun k _ => Combinatorics.compositionGrid_nonneg b hb k) ?_
       rw [Finset.mem_range] at hi hl ⊢
       omega
     calc riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + i) x

@@ -96,13 +96,13 @@ private theorem trace_grid_of
   have hb : ∀ j, 0 ≤ b j := fun j =>
     riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + j) x _
   have hG_nn : 0 ≤ G := Finset.sum_nonneg fun k _ =>
-    Combinatorics.antidiagonalTupleGrid_nonneg b hb k
+    Combinatorics.compositionGrid_nonneg b hb k
   have hG_one : (1 : ℝ) ≤ G := by
     calc
       (1 : ℝ) = Combinatorics.compositionGrid b 0 :=
         (Combinatorics.antidiagonalTupleGrid_zero b).symm
       _ ≤ G := Finset.single_le_sum
-        (fun k _ => Combinatorics.antidiagonalTupleGrid_nonneg b hb k)
+        (fun k _ => Combinatorics.compositionGrid_nonneg b hb k)
         (Finset.mem_range.mpr (by omega))
   let W : SmoothCcTensor g₀ (p + 2) (p + 2) :=
     slotInsertEndoCc (I := I) (M := M) g₀ (p + 1)
