@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.LieCorrection.TraceOperator
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.FirstOrderTerm.BackgroundCoefficientBounds
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.MixedConnectionExpansion
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.TameLipschitz.LiePathDerivative
@@ -1803,34 +1804,6 @@ lemma lieCorrectionZero_kappa_fiber (g₀ g₁ gB : SmoothRiemannianMetric I M) 
     ContinuousMultilinearMap.constOfIsEmpty_apply, one_smul]
   rfl
 
-omit [NeZero (Module.finrank ℝ E)] in
-omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
-lemma lieCorrectionZero_traceStep_fiber (g₀ g₁ : SmoothRiemannianMetric I M) (p : ℕ)
-    (σ : Equiv.Perm (Fin (p + 2))) (x : M) :
-    (show Tensor0SSpace (p + 2) I x →L[ℝ] Tensor0SSpace p I x from
-      (reindexCoefficientInputSlots (I := I) (M := M) g₀ (p + 2) p
-        (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ p) σ).toSection x) =
-    lieCorrectionZeroTraceStep (I := I) g₁ p σ x := by
-  apply ContinuousLinearMap.ext
-  intro D
-  rw [show ((show Tensor0SSpace (p + 2) I x →L[ℝ] Tensor0SSpace p I x from
-      (reindexCoefficientInputSlots (I := I) (M := M) g₀ (p + 2) p
-        (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ p) σ).toSection x) D) =
-      reindexCoefficientInputSlotsFiber (I := I) (p + 2) p σ x
-        (show Tensor0SSpace (p + 2) I x →L[ℝ] Tensor0SSpace p I x from
-          (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ p).toSection x) D from rfl]
-  rw [reindexCoefficientInputSlotsFiber_apply (I := I) (p + 2) p σ x _ D]
-  rw [show ((show Tensor0SSpace (p + 2) I x →L[ℝ] Tensor0SSpace p I x from
-      (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ p).toSection x)
-      (Tensor0SSpace.ofModel (ContinuousMultilinearMap.domDomCongr σ
-        (Tensor0SSpace.toModel D)))) =
-      cometricDoubleTraceFib (I := I) g₁ p x
-        (Tensor0SSpace.ofModel (ContinuousMultilinearMap.domDomCongr σ
-          (Tensor0SSpace.toModel D))) from rfl]
-  rw [lieCorrectionZeroTraceStep, ContinuousLinearMap.comp_apply]
-  congr 1
-
 end LieCorrectionZeroBoundsE1
 
 end LieCorrectionZeroBoundsAll
@@ -2353,19 +2326,6 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Spectral.DeTurck (modelDoubleTrace_apply
   cometricLmodel)
 
-noncomputable def lieCorrectionZeroTr (g₀ g₁ : SmoothRiemannianMetric I M) (p : ℕ)
-    (σ : Equiv.Perm (Fin (p + 2))) : SmoothCcTensor g₀ (p + 2) p :=
-  reindexCoefficientInputSlots (I := I) (M := M) g₀ (p + 2) p (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ p) σ
-
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
-lemma lieCorrectionZeroTr_fiber_apply (g₀ g₁ : SmoothRiemannianMetric I M) (p : ℕ)
-    (σ : Equiv.Perm (Fin (p + 2))) (x : M) (D : Tensor0SSpace (p + 2) I x) :
-    (show Tensor0SSpace (p + 2) I x →L[ℝ] Tensor0SSpace p I x from
-      (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ p σ).toSection x) D =
-    lieCorrectionZeroTraceStep (I := I) g₁ p σ x D := by
-  exact congrFun (congrArg DFunLike.coe
-    (lieCorrectionZero_traceStep_fiber (I := I) (M := M) g₀ g₁ p σ x)) D
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
