@@ -27,21 +27,4 @@ theorem exists_primitive_meridian_top
   exists_prescribedCuspMeridianTop_of_loop_and_short_geodesic K L j hj C s x hcomp
     (hloop L j hj) (hshort L j hj) hpersist
 
-theorem exists_primitive_meridian_of_compressible_seam_via_top
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
-    (K : ℕ)
-    {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
-    (j : ℕ) (hj : L.first ≤ j) (C : ConnectedComponents (slices j).stage.Carrier)
-    (s : Fin (L.decomposition j C).boundary.count) (x : Torus)
-    (hcomp : ¬ Function.Injective (FundamentalGroup.map
-      ((L.decomposition j C).reconstructionAtlas.torusInPrime (L.decomposition j C).reconstruction s) x))
-    (hP2 : ∀ (M : PrescribedCuspMeridianTop L.cores) (t : ℝ) (ht : M.exterior.start ≤ t),
-      (∃ u : C(closedDisk, (postStage F.observation t).Carrier),
-        diskTrace u = M.transported t ht ∧ Set.range u ⊆ M.exterior.region t) →
-      ∃ u : C(closedDisk, (postStage F.observation t).Carrier),
-        isExteriorSpanningDisk (M.exterior.region t) (M.transported t ht) u) :
-    Nonempty (PrescribedCuspMeridian L.cores) := by
-  obtain ⟨M⟩ := exists_primitive_meridian_top K L j hj C s x hcomp
-  exact ⟨M.toPrescribedCuspMeridian (hP2 M)⟩
-
 end DifferentialGeometry.RicciFlow.LongTime

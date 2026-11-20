@@ -1,7 +1,9 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.DiskEmbedding
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CompressibleSeamPrimitiveMeridian
+public import DifferentialGeometry.Geometry.MinimalSurface.ConfinedExteriorSpanningDisk
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ConfinedMorreyDiskExistence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.PrescribedCuspMeridianTopExistence
 
 @[expose] public section
 
