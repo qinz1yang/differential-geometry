@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Backward
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurvivorChartMetric
+public import DifferentialGeometry.Topology.Compactness.FiniteIndexSelection
 import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Analysis.Normed.Group.Defs
@@ -88,6 +89,31 @@ def prepend (A : BackwardPointTrace H i.succ last hle endpoint)
   simp [prepend]
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+
+universe u
+
+theorem ObservedHistory.exists_uniform_backwardPointTrace_of_forall (K : ObservedHistory.{u})
+    (S : Set (K.stage (Fin.last K.eventCount)).Carrier) {c : ℝ} (hc : 0 ≤ c)
+    (hS : ∀ y ∈ S, ∃ f : Fin (K.eventCount + 1), K.time f ≤ c ∧
+      Nonempty (BackwardPointTrace K f (Fin.last K.eventCount) (Fin.le_last f) y)) :
+    ∃ first : Fin (K.eventCount + 1), K.time first ≤ c ∧
+      ∀ y ∈ S, Nonempty (BackwardPointTrace K first (Fin.last K.eventCount)
+        (Fin.le_last first) y) := by
+  let r : Fin (K.eventCount + 1) → (K.stage (Fin.last K.eventCount)).Carrier → Prop :=
+    fun f y => Nonempty (BackwardPointTrace K f (Fin.last K.eventCount) (Fin.le_last f) y)
+  have hmono : ∀ i j : Fin (K.eventCount + 1), i ≤ j → ∀ y, r i y → r j y := by
+    intro i j hij y ⟨A⟩
+    exact ⟨A.restrictFirst hij (Fin.le_last j)⟩
+  have h0 : K.time 0 ≤ c := by
+    rw [K.time_zero]
+    exact hc
+  simpa only [r] using
+    (DifferentialGeometry.Topology.Compactness.exists_uniform_index_of_forall
+      (r := r) hmono S K.time h0 hS)
+
+end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 set_option autoImplicit false
 noncomputable section
