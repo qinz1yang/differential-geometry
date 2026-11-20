@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.KoszulCovariantDerivative
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.KoszulCovGradCovec
 public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.InverseMetric
 public import DifferentialGeometry.Geometry.Connection.HomTensor.Defs
 public import DifferentialGeometry.Geometry.Connection.OperatorField.Calculus.Covariant
@@ -121,23 +122,6 @@ theorem connectionDifference_inner_eq_half_covGradKoszul
   exact connectionDifference_koszul_metricDiff (I := I) g₁ g₀
     X.mdifferentiableAt Y.mdifferentiableAt Z.mdifferentiableAt
 
-def koszulCovGradCovec (g₀ g₁ : SmoothRiemannianMetric I M)
-    (X Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
-    Tensor0SSpace 1 I x :=
-  dualToCotangent (I := I)
-    ((g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x) (X x))).toLinearMap)
-
-omit [CompactSpace M] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-omit [T2Space M] [SigmaCompactSpace M] in
-theorem koszulCovGradCovec_dual_apply
-    (g₀ g₁ : SmoothRiemannianMetric I M)
-    (X Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) (ζ : TangentSpace I x) :
-    cotangentToDual (I := I) (koszulCovGradCovec (I := I) (M := M) g₀ g₁ X Y x) ζ =
-      g₁.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x) (X x)) ζ := by
-  rw [koszulCovGradCovec, cotangentToDual_dualToCotangent]
-  rfl
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem koszulCovGradCovec_dual_apply_covGrad
     (g₀ g₁ : SmoothRiemannianMetric I M) (S : SmoothCcTensor g₀ 0 2)
@@ -153,21 +137,6 @@ theorem koszulCovGradCovec_dual_apply_covGrad
   rw [koszulCovGradCovec_dual_apply (I := I) (M := M) g₀ g₁ X Y x (Z x)]
   have h := connectionDifference_inner_eq_half_covGradKoszul (I := I) (M := M) g₀ g₁ S hbil X Y Z x
   linarith [h]
-
-omit [CompactSpace M] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-omit [T2Space M] [SigmaCompactSpace M] in
-theorem connectionDifference_eq_operatorFieldApplication_invGram_covGrad
-    (g₀ g₁ : SmoothRiemannianMetric I M)
-    (X Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
-    RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x) (X x) =
-      inverseMetricSharpFib (I := I) g₁ x
-        (koszulCovGradCovec (I := I) (M := M) g₀ g₁ X Y x) := by
-  refine (SmoothRiemannianMetric.eq_of_inner_eq g₁ (fun ζ => ?_)).symm
-  rw [inverseMetricSharpFib_inner (I := I) g₁ x
-        (koszulCovGradCovec (I := I) (M := M) g₀ g₁ X Y x) ζ,
-      cotangentToDualLinear_apply,
-      koszulCovGradCovec_dual_apply (I := I) (M := M) g₀ g₁ X Y x ζ]
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
