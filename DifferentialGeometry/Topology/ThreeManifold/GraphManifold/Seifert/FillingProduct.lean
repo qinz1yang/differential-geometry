@@ -147,7 +147,7 @@ theorem fillingHostPhase_smooth {r : ℕ} (B : PlanarBase.{u} r) (i : Fin r)
     intro he
     rw [he, norm_zero] at hnorm
     norm_num at hnorm
-  exact (DifferentialGeometry.Topology.ThreeManifold.Seifert.contMDiff_circle_zpow n).contMDiffAt.comp z
+  exact (Circle.contMDiff_zpow n).contMDiffAt.comp z
     ((contMDiffOn_unitOf.contMDiffAt (isOpen_ne.mem_nhds hne)).comp z
       ((B.isSmoothEmbedding.contMDiff.sub contMDiff_const).contMDiffAt))
 
@@ -196,10 +196,10 @@ def fillingSolidBasisChange (n : ℤ) :
     dsimp
     rw [discRotate_discRotate, ← zpow_add, add_neg_cancel, zpow_zero, discRotate_one]
   contMDiff_toFun := (contMDiff_discRotate.comp
-    (((DifferentialGeometry.Topology.ThreeManifold.Seifert.contMDiff_circle_zpow n).comp contMDiff_snd).prodMk contMDiff_fst)).prodMk
+    (((Circle.contMDiff_zpow n).comp contMDiff_snd).prodMk contMDiff_fst)).prodMk
       contMDiff_snd
   contMDiff_invFun := (contMDiff_discRotate.comp
-    (((DifferentialGeometry.Topology.ThreeManifold.Seifert.contMDiff_circle_zpow (-n)).comp contMDiff_snd).prodMk contMDiff_fst)).prodMk
+    (((Circle.contMDiff_zpow (-n)).comp contMDiff_snd).prodMk contMDiff_fst)).prodMk
       contMDiff_snd
 
 def fillingDiscBoundary (t : Circle) : UnitDisc.{0} :=
@@ -1002,7 +1002,7 @@ def cappingOuterPhasePath (q : ℤ) : C(unitInterval × Circle, Circle) where
         Real.norm_of_nonneg hp] at hh
       norm_num at hh
       linarith [p.1.property.2]
-    exact (DifferentialGeometry.Topology.ThreeManifold.Seifert.contMDiff_circle_zpow q).continuous.comp
+    exact (Circle.contMDiff_zpow q).continuous.comp
       (contMDiffOn_unitOf.continuousOn.comp_continuous hv hne)
 
 theorem cappingOuterPhasePath_zero (q : ℤ) (t : Circle) :
@@ -1037,7 +1037,7 @@ def cappingOtherPhasePath (q : ℤ) : C(unitInterval × Circle, Circle) where
         Real.norm_of_nonneg hp] at hh
       norm_num at hh
       linarith [p.1.property.2]
-    exact (DifferentialGeometry.Topology.ThreeManifold.Seifert.contMDiff_circle_zpow q).continuous.comp
+    exact (Circle.contMDiff_zpow q).continuous.comp
       (contMDiffOn_unitOf.continuousOn.comp_continuous hv hne)
 
 theorem cappingOtherPhasePath_zero (q : ℤ) (t : Circle) :
@@ -2034,7 +2034,7 @@ theorem outerCappingCapPhase_smooth (q : ℤ) :
   have ha : ContDiff ℝ ∞ (fun z : ℂ => 3 - (3 / 2 : ℂ) * z) :=
     contDiff_const.sub (contDiff_const.mul contDiff_id)
   intro x
-  exact (DifferentialGeometry.Topology.ThreeManifold.Seifert.contMDiff_circle_zpow (-q)).contMDiffAt.comp x
+  exact (Circle.contMDiff_zpow (-q)).contMDiffAt.comp x
     ((contMDiffOn_unitOf.contMDiffAt
       (isOpen_ne.mem_nhds (cappingOuterDisc_denominator x))).comp x
         (ha.contMDiff.comp contMDiff_disc_val).contMDiffAt)
@@ -2098,7 +2098,7 @@ theorem outerCappingHostPhase_smooth (q : ℤ) :
   have ha : ContDiff ℝ ∞ (fun z : ℂ => z - (3 / 2 : ℂ)) :=
     contDiff_id.sub contDiff_const
   intro x
-  exact (DifferentialGeometry.Topology.ThreeManifold.Seifert.contMDiff_circle_zpow (-q)).contMDiffAt.comp x
+  exact (Circle.contMDiff_zpow (-q)).contMDiffAt.comp x
     ((contMDiffOn_unitOf.contMDiffAt
       (isOpen_ne.mem_nhds (cappingOuterHost_denominator x))).comp x
         (ha.contMDiff.comp (contMDiff_planarSet_down 3)).contMDiffAt)

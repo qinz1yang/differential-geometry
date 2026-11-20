@@ -223,7 +223,7 @@ theorem contMDiffAt_unitOf_coneDisc_zpow (q : ℤ) {z : ℂ} (hz : 0 < z.im)
     ((Geometry.Hyperbolic.contDiffAt_coneDisc σ.vertexOne_im_pos hz).restrict_scalars ℝ).contMDiffAt
   have hu : ContMDiffAt 𝓘(ℝ, ℂ) (𝓡 1) ∞ (fun w => unitOf (Geometry.Hyperbolic.coneDisc σ.vertexOne w)) z :=
     (contMDiffOn_unitOf.contMDiffAt (isOpen_ne.mem_nhds hω)).comp z hd
-  exact (contMDiff_circle_zpow q).contMDiffAt.comp z hu
+  exact (Circle.contMDiff_zpow q).contMDiffAt.comp z hu
 
 theorem contMDiffAt_foldPhase (q : ℤ) {z : ℂ} (hz : 0 < z.im) (hv : z ≠ σ.vertexOne) :
     ContMDiffAt 𝓘(ℝ, ℂ) (𝓡 1) ∞ (σ.foldPhase q) z := by

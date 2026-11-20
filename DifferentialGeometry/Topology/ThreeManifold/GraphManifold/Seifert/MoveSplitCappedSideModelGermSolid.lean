@@ -28,11 +28,11 @@ def germHol (k e : ℤ) (he : e = 1 ∨ e = -1) : Torus ≃ₘ⟮torusModel, tor
     change p.1⁻¹ ^ k * ((p.2 * (p.1⁻¹ ^ k)⁻¹) ^ e) ^ e = p.2
     rw [DifferentialGeometry.Analysis.circle_zpow_involution_of_sign he, mul_comm p.2, mul_inv_cancel_left]
   contMDiff_toFun :=
-    (contMDiff_snd.inv).prodMk (((contMDiff_circle_zpow k).comp contMDiff_snd).mul
-      ((contMDiff_circle_zpow e).comp contMDiff_fst))
+    (contMDiff_snd.inv).prodMk (((Circle.contMDiff_zpow k).comp contMDiff_snd).mul
+      ((Circle.contMDiff_zpow e).comp contMDiff_fst))
   contMDiff_invFun :=
-    ((contMDiff_circle_zpow e).comp (contMDiff_snd.mul
-      (((contMDiff_circle_zpow k).comp contMDiff_fst.inv).inv))).prodMk contMDiff_fst.inv
+    ((Circle.contMDiff_zpow e).comp (contMDiff_snd.mul
+      (((Circle.contMDiff_zpow k).comp contMDiff_fst.inv).inv))).prodMk contMDiff_fst.inv
 
 theorem germHol_apply (k e : ℤ) (he : e = 1 ∨ e = -1) (p : Torus) :
     germHol k e he p = (p.2⁻¹, p.2 ^ k * p.1 ^ e) :=

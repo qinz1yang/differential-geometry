@@ -140,12 +140,12 @@ def solidBasisExtension (s t : Bool) (n : ℤ) :
   contMDiff_toFun :=
     (Analysis.Complex.contMDiff_mul_prod.comp
       (((contMDiff_chartPlaneFlip s).comp contMDiff_fst).prodMk_space
-        (contMDiff_circle_coe.comp ((DifferentialGeometry.Topology.ThreeManifold.Seifert.contMDiff_circle_zpow n).comp contMDiff_snd)))).prodMk
+        (contMDiff_circle_coe.comp ((Circle.contMDiff_zpow n).comp contMDiff_snd)))).prodMk
       ((contMDiff_chartCircleFlip t).comp contMDiff_snd)
   contMDiff_invFun :=
     ((contMDiff_chartPlaneFlip s).comp (Analysis.Complex.contMDiff_mul_prod.comp
       (contMDiff_fst.prodMk_space
-        (contMDiff_circle_coe.comp ((DifferentialGeometry.Topology.ThreeManifold.Seifert.contMDiff_circle_zpow (-n)).comp
+        (contMDiff_circle_coe.comp ((Circle.contMDiff_zpow (-n)).comp
           ((contMDiff_chartCircleFlip t).comp contMDiff_snd)))))).prodMk
           ((contMDiff_chartCircleFlip t).comp contMDiff_snd)
 

@@ -81,7 +81,7 @@ theorem contMDiffAt_twistDiscValue (e : ℤ) {x : LensSphere} (hx : sphereSecond
     ContMDiffAt (𝓡 3) 𝓘(ℝ, ℂ) ∞ (twistDiscValue e) x :=
   (contDiff_mul (𝕜 := ℝ)).contMDiff.contMDiffAt.comp x
     ((contMDiff_circle_coe.contMDiffAt.comp x
-      ((DifferentialGeometry.Topology.ThreeManifold.Seifert.contMDiff_circle_zpow (-e)).contMDiffAt.comp x
+      ((Circle.contMDiff_zpow (-e)).contMDiffAt.comp x
         (contMDiffAt_unitOf_sphereSecond hx))).prodMk_space
       ((contDiff_const_smul (√2 : ℝ)).contMDiff.contMDiffAt.comp x
         contMDiff_sphereFirst.contMDiffAt))
@@ -118,7 +118,7 @@ theorem contMDiff_sectionPoint (e : ℤ) :
     ContMDiff ((𝓡∂ 2).prod (𝓡 1)) (𝓡 3) ∞
       (fun y : UnitDisc.{0} × Circle => sectionPoint e y.1 y.2) :=
   contMDiff_solidTorus_val.comp (solidTorusDiscCircle.symm.contMDiff.comp
-    ((contMDiff_discRotate.comp (((DifferentialGeometry.Topology.ThreeManifold.Seifert.contMDiff_circle_zpow e).comp contMDiff_snd).prodMk
+    ((contMDiff_discRotate.comp (((Circle.contMDiff_zpow e).comp contMDiff_snd).prodMk
       contMDiff_fst)).prodMk contMDiff_snd))
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

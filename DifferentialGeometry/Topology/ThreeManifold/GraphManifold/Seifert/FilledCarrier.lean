@@ -182,7 +182,7 @@ theorem contMDiff_conePoint : ContMDiff PlaneCircleModel 𝓘(ℝ, ℂ) ∞ c.co
   have h1 : ContMDiff PlaneCircleModel 𝓘(ℝ, ℂ × ℂ) ∞
       (fun x : PlaneLift.{u} × Circle => (x.1.down, ((x.2 ^ (-c.a) : Circle) : ℂ))) :=
     (contMDiff_planeLift_down.comp contMDiff_fst).prodMk_space
-      (contMDiff_circle_coe.comp ((contMDiff_circle_zpow _).comp contMDiff_snd))
+      (contMDiff_circle_coe.comp ((Circle.contMDiff_zpow _).comp contMDiff_snd))
   have hf : ContDiff ℝ ∞ (fun y : ℂ × ℂ => y.1) := contDiff_fst
   have hs : ContDiff ℝ ∞ (fun y : ℂ × ℂ => y.2) := contDiff_snd
   have h2 : ContDiff ℝ ∞ (fun y : ℂ × ℂ => (y.1 / 3) ^ c.p) := (hf.div_const _).pow c.p

@@ -96,8 +96,8 @@ theorem contMDiffAt_twoHolePhase (n₁ n₂ : ℤ) {z : ℂ}
     intro he
     apply h₂
     linear_combination -he
-  exact ((contMDiff_circle_zpow n₁).contMDiffAt.comp z (contMDiffAt_holeShear h₁)).mul
-    ((contMDiff_circle_zpow n₂).contMDiffAt.comp z
+  exact ((Circle.contMDiff_zpow n₁).contMDiffAt.comp z (contMDiffAt_holeShear h₁)).mul
+    ((Circle.contMDiff_zpow n₂).contMDiffAt.comp z
       ((contMDiffAt_holeShear hn).comp z contDiffAt_id.neg.contMDiffAt))
 
 theorem contMDiff_twoHoleShearBy (n₁ n₂ : ℤ) :

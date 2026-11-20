@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Circle.ContMDiff
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation
 public import DifferentialGeometry.Topology.FundamentalGroup.TorusDiffeomorphMatrix
 
@@ -14,20 +15,14 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 universe u
 
-theorem contMDiff_circle_zpow (n : ℤ) :
-    ContMDiff (𝓡 1) (𝓡 1) ∞ (fun z : Circle => z ^ n) := by
-  cases n with
-  | ofNat k => simpa only [Int.ofNat_eq_natCast, zpow_natCast] using contMDiff_pow k
-  | negSucc k => simpa only [zpow_negSucc] using (contMDiff_pow (k + 1)).inv
-
 def linearTorusMap (A : Matrix (Fin 2) (Fin 2) ℤ) (x : Torus) : Torus :=
   (x.1 ^ A 0 0 * x.2 ^ A 0 1, x.1 ^ A 1 0 * x.2 ^ A 1 1)
 
 theorem contMDiff_linearTorusMap (A : Matrix (Fin 2) (Fin 2) ℤ) :
     ContMDiff torusModel torusModel ∞ (linearTorusMap A) :=
-  (((contMDiff_circle_zpow _).comp contMDiff_fst).mul ((contMDiff_circle_zpow _).comp
-    contMDiff_snd)).prodMk (((contMDiff_circle_zpow _).comp contMDiff_fst).mul
-    ((contMDiff_circle_zpow _).comp contMDiff_snd))
+  (((Circle.contMDiff_zpow _).comp contMDiff_fst).mul ((Circle.contMDiff_zpow _).comp
+    contMDiff_snd)).prodMk (((Circle.contMDiff_zpow _).comp contMDiff_fst).mul
+    ((Circle.contMDiff_zpow _).comp contMDiff_snd))
 
 theorem linearTorusMap_mul (A B : Matrix (Fin 2) (Fin 2) ℤ) (x : Torus) :
     linearTorusMap (A * B) x = linearTorusMap A (linearTorusMap B x) := by

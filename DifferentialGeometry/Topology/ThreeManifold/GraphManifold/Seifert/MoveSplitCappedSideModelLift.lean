@@ -60,12 +60,12 @@ def circleShear (k e : ℤ) (he : e = 1 ∨ e = -1) :
   contMDiff_toFun := by
     have hk : ContMDiff (((𝓡 1).prod 𝓘(ℝ, ℝ)).prod (𝓡 1)) (𝓡 1) ∞
         (fun q : (Circle × ℝ) × Circle => q.1.1 ^ k) :=
-      (contMDiff_circle_zpow k).comp (contMDiff_fst.comp contMDiff_fst)
+      (Circle.contMDiff_zpow k).comp (contMDiff_fst.comp contMDiff_fst)
     exact contMDiff_fst.prodMk (hk.mul ((Circle.contMDiff_zpow_of_abs_eq_one he).comp contMDiff_snd))
   contMDiff_invFun := by
     have hk : ContMDiff (((𝓡 1).prod 𝓘(ℝ, ℝ)).prod (𝓡 1)) (𝓡 1) ∞
         (fun q : (Circle × ℝ) × Circle => q.1.1 ^ k) :=
-      (contMDiff_circle_zpow k).comp (contMDiff_fst.comp contMDiff_fst)
+      (Circle.contMDiff_zpow k).comp (contMDiff_fst.comp contMDiff_fst)
     exact contMDiff_fst.prodMk ((Circle.contMDiff_zpow_of_abs_eq_one he).comp (contMDiff_snd.mul hk.inv))
 
 def polarSwap :

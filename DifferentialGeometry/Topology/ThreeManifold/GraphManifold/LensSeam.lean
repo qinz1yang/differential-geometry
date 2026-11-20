@@ -45,7 +45,7 @@ theorem contMDiffAt_twistSeamInv (p : ℕ) (e : ℤ) {x : LensSphere} (h₁ : sp
     (h₂ : sphereSecond x ≠ 0) :
     ContMDiffAt (𝓡 3) signedCollarModel ∞ (twistSeamInv p e) x :=
   (((contMDiffAt_unitOf_sphereFirst h₁).mul
-    ((DifferentialGeometry.Topology.ThreeManifold.Seifert.contMDiff_circle_zpow (-e)).contMDiffAt.comp x
+    ((Circle.contMDiff_zpow (-e)).contMDiffAt.comp x
       (contMDiffAt_unitOf_sphereSecond h₂))).prodMk
     ((contMDiff_pow p).contMDiffAt.comp x (contMDiffAt_unitOf_sphereSecond h₂))).prodMk
     contMDiff_cliffordHeight.contMDiffAt
@@ -57,7 +57,7 @@ theorem contMDiffAt_twistSeamPoint (e : ℤ) {y : Torus × ℝ} (hy : y ∈ sign
   have hg : ContMDiff (signedCollarModel.prod (𝓡 1)) signedCollarModel ∞
       (fun z : (Torus × ℝ) × Circle => ((z.1.1.1 * z.2 ^ e, z.2), z.1.2)) :=
     (((contMDiff_fst.comp (contMDiff_fst.comp contMDiff_fst)).mul
-      ((DifferentialGeometry.Topology.ThreeManifold.Seifert.contMDiff_circle_zpow e).comp contMDiff_snd)).prodMk contMDiff_snd).prodMk
+      ((Circle.contMDiff_zpow e).comp contMDiff_snd)).prodMk contMDiff_snd).prodMk
       (contMDiff_snd.comp contMDiff_fst)
   have hmem : ((y.1.1 * v ^ e, v), y.2) ∈ cliffordSeam.{0}.source := hy
   exact (cliffordSeam.{0}.contMDiffOn.contMDiffAt

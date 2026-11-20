@@ -110,7 +110,7 @@ theorem normalInnerPhase_smooth {k : ℕ} (j : Fin k) (hj : j.val ≠ 0) (q : �
     intro he
     rw [he, norm_zero] at hz
     norm_num at hz
-  exact (contMDiff_circle_zpow q).contMDiffAt.comp z
+  exact (Circle.contMDiff_zpow q).contMDiffAt.comp z
     ((contMDiffOn_unitOf.contMDiffAt (isOpen_ne.mem_nhds hne)).comp z
       ((contMDiff_subtype_val.sub contMDiff_const).contMDiffAt))
 
@@ -669,7 +669,7 @@ theorem normalOuterTubePhase_smooth (q : ℤ) :
       (normalOuterRadialDenominator ‖w‖ : ℂ) - (3 / 2 : ℂ) * w) z :=
     (Complex.ofRealCLM.contDiff.comp normalOuterRadialDenominator_smooth).contDiffAt.sub
       (contDiffAt_const.mul contDiffAt_id)
-  exact (contMDiff_circle_zpow (-q)).contMDiffAt.comp z
+  exact (Circle.contMDiff_zpow (-q)).contMDiffAt.comp z
     ((contMDiffOn_unitOf.contMDiffAt
       (isOpen_ne.mem_nhds (normalOuterRadialMap_denominator hz))).comp z hd.contMDiffAt)
 
@@ -1526,7 +1526,7 @@ theorem normalRetainedInnerPhase_smooth (q : ℤ) :
     rw [planarCollar_zero_val] at hf
     apply norm_pos_iff.mp
     exact lt_trans (by norm_num : (0 : ℝ) < 5 / 4) (by simpa using hf)
-  exact (contMDiff_circle_zpow q).comp
+  exact (Circle.contMDiff_zpow q).comp
     (contMDiffOn_unitOf.comp_contMDiff hs hne)
 
 def normalRetainedInnerTwist (q : ℤ) : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus where

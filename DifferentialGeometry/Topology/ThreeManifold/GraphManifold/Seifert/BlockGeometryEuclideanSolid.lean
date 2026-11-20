@@ -1559,7 +1559,7 @@ theorem retainedOuterFibrePhase_ne (t : Circle) :
 
 theorem retainedOuterFibrePhase_smooth (q : ℤ) :
     ContMDiff (𝓡 1) (𝓡 1) ∞ (retainedOuterFibrePhase q) := by
-  exact (DifferentialGeometry.Topology.ThreeManifold.Seifert.contMDiff_circle_zpow q).comp
+  exact (Circle.contMDiff_zpow q).comp
     (contMDiffOn_unitOf.comp_contMDiff
       (((contDiff_const.mul contDiff_id).contMDiff.comp contMDiff_circle_coe).sub
         contMDiff_const) retainedOuterFibrePhase_ne)

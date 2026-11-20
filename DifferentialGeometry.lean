@@ -22050,6 +22050,7 @@ public import DifferentialGeometry.Topology.Cellular.CellularLocalization
 public import DifferentialGeometry.Topology.Cellular.CellularShrinking
 public import DifferentialGeometry.Topology.Cellular.RestoreFiber
 public import DifferentialGeometry.Topology.ChartDeformation
+public import DifferentialGeometry.Topology.Circle.ContMDiff
 public import DifferentialGeometry.Topology.Circle.Extension
 public import DifferentialGeometry.Topology.Circle.GermExtension
 public import DifferentialGeometry.Topology.Circle.Height

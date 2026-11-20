@@ -179,8 +179,8 @@ theorem contMDiffOn_outerFwd :
   have hcoe : ContMDiffAt PlaneCircleModel 𝓘(ℝ, ℂ) ∞
       (fun y : ℂ × Circle => ((unitOf y.1 ^ (-p) * y.2 ^ a : Circle) : ℂ)) y :=
     contMDiff_circle_coe.contMDiffAt.comp y
-      ((((contMDiff_circle_zpow (-p)).contMDiffAt).comp y hU).mul
-        (((contMDiff_circle_zpow a).contMDiffAt).comp y contMDiff_snd.contMDiffAt))
+      ((((Circle.contMDiff_zpow (-p)).contMDiffAt).comp y hU).mul
+        (((Circle.contMDiff_zpow a).contMDiffAt).comp y contMDiff_snd.contMDiffAt))
   have hreal : ContMDiffAt PlaneCircleModel 𝓘(ℝ, ℂ) ∞
       (fun y : ℂ × Circle => ((7 / 2 - ‖y.1‖ ^ P / 2 : ℝ) : ℂ)) y :=
     Complex.ofRealCLM.contDiff.contMDiff.contMDiffAt.comp y hN
@@ -189,8 +189,8 @@ theorem contMDiffOn_outerFwd :
     Analysis.Complex.contMDiff_mul_prod.contMDiffAt.comp y (hreal.prodMk_space hcoe)
   have h2 : ContMDiffAt PlaneCircleModel (𝓡 1) ∞
       (fun y : ℂ × Circle => (outerFwd P p q a b y).2) y :=
-    (((contMDiff_circle_zpow (-q)).contMDiffAt).comp y hU).mul
-      (((contMDiff_circle_zpow b).contMDiffAt).comp y contMDiff_snd.contMDiffAt)
+    (((Circle.contMDiff_zpow (-q)).contMDiffAt).comp y hU).mul
+      (((Circle.contMDiff_zpow b).contMDiffAt).comp y contMDiff_snd.contMDiffAt)
   exact (h1.prodMk h2).contMDiffWithinAt
 
 theorem contMDiffOn_outerBwd :
@@ -211,8 +211,8 @@ theorem contMDiffOn_outerBwd :
   have hcoe : ContMDiffAt PlaneCircleModel 𝓘(ℝ, ℂ) ∞
       (fun y : ℂ × Circle => ((unitOf y.1 ^ (-b) * y.2 ^ a : Circle) : ℂ)) y :=
     contMDiff_circle_coe.contMDiffAt.comp y
-      ((((contMDiff_circle_zpow (-b)).contMDiffAt).comp y hU).mul
-        (((contMDiff_circle_zpow a).contMDiffAt).comp y contMDiff_snd.contMDiffAt))
+      ((((Circle.contMDiff_zpow (-b)).contMDiffAt).comp y hU).mul
+        (((Circle.contMDiff_zpow a).contMDiffAt).comp y contMDiff_snd.contMDiffAt))
   have hreal : ContMDiffAt PlaneCircleModel 𝓘(ℝ, ℂ) ∞
       (fun y : ℂ × Circle => (((7 - 2 * ‖y.1‖) ^ ((P : ℝ)⁻¹) : ℝ) : ℂ)) y :=
     Complex.ofRealCLM.contDiff.contMDiff.contMDiffAt.comp y hN
@@ -221,8 +221,8 @@ theorem contMDiffOn_outerBwd :
     Analysis.Complex.contMDiff_mul_prod.contMDiffAt.comp y (hreal.prodMk_space hcoe)
   have h2 : ContMDiffAt PlaneCircleModel (𝓡 1) ∞
       (fun y : ℂ × Circle => (outerBwd P p q a b y).2) y :=
-    (((contMDiff_circle_zpow (-q)).contMDiffAt).comp y hU).mul
-      (((contMDiff_circle_zpow p).contMDiffAt).comp y contMDiff_snd.contMDiffAt)
+    (((Circle.contMDiff_zpow (-q)).contMDiffAt).comp y hU).mul
+      (((Circle.contMDiff_zpow p).contMDiffAt).comp y contMDiff_snd.contMDiffAt)
   exact (h1.prodMk h2).contMDiffWithinAt
 
 theorem outerBwd_mem_target {y : ℂ × Circle} (hy : y.1 ≠ 0 ∧ ‖y.1‖ < 7 / 2) (hP : P ≠ 0) :
