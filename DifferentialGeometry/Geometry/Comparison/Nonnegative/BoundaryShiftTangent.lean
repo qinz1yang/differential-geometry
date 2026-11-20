@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.ConvexAcuteCone
 public import DifferentialGeometry.Geometry.Comparison.ConvexTangentCone
-public import DifferentialGeometry.Geometry.Comparison.ConvexTangentParallel
+public import DifferentialGeometry.Geometry.Comparison.SliceParallelTransport
 public import DifferentialGeometry.Geometry.Comparison.Nonnegative.BoundaryConcavityTangent
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulShaving
 

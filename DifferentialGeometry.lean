@@ -8487,7 +8487,6 @@ public import DifferentialGeometry.Geometry.Comparison.ConvexDisplacement
 public import DifferentialGeometry.Geometry.Comparison.ConvexProjection
 public import DifferentialGeometry.Geometry.Comparison.ConvexStratum
 public import DifferentialGeometry.Geometry.Comparison.ConvexTangentCone
-public import DifferentialGeometry.Geometry.Comparison.ConvexTangentParallel
 public import DifferentialGeometry.Geometry.Comparison.ConvexTangentSpace
 public import DifferentialGeometry.Geometry.Comparison.Convexity.Balls
 public import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
