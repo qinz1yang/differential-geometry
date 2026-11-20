@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metr
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.LocalCompact
 public import DifferentialGeometry.Geometry.Neck.StaticCap
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ReferenceChange
-public import DifferentialGeometry.Geometry.Neck.NormalizedDatum
+public import DifferentialGeometry.Geometry.Neck.NormalizedDatum.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Compactness.Bounds.Source.BackwardCurvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.ShrinkingCylinder
 import all Mathlib.Algebra.CharZero.Defs

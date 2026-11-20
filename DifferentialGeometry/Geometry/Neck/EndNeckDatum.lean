@@ -3,8 +3,9 @@ module
 public import DifferentialGeometry.Geometry.Metric.Polar
 public import DifferentialGeometry.Geometry.Neck.Scalar
 public import DifferentialGeometry.Geometry.Metric.CylinderAxial
-public import DifferentialGeometry.Geometry.Neck.NormalizedDatum
+public import DifferentialGeometry.Geometry.Neck.NormalizedDatum.Defs
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Geometry.Neck.NormalizedDatum
 
 @[expose] public section
 

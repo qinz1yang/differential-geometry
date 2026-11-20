@@ -21465,6 +21465,7 @@ public import DifferentialGeometry.Geometry.Neck.NeckTensorPullback
 public import DifferentialGeometry.Geometry.Neck.NormalizedConvergence
 public import DifferentialGeometry.Geometry.Neck.NormalizedCylindricalChart
 public import DifferentialGeometry.Geometry.Neck.NormalizedDatum
+public import DifferentialGeometry.Geometry.Neck.NormalizedDatum.Defs
 public import DifferentialGeometry.Geometry.Neck.NormalizedDatumPullback
 public import DifferentialGeometry.Geometry.Neck.NormalizedFootprint
 public import DifferentialGeometry.Geometry.Neck.NormalizedLift

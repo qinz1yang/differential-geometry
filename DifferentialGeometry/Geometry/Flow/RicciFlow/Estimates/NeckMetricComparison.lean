@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.MetricDifference
-public import DifferentialGeometry.Geometry.Neck.NormalizedDatum
+public import DifferentialGeometry.Geometry.Neck.NormalizedDatum.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.ShrinkingCylinder
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 import all Mathlib.Algebra.CharZero.Defs
@@ -40,6 +40,7 @@ import all Mathlib.Topology.Compactness.LocallyCompact
 import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.Metrizable.Basic
+public import DifferentialGeometry.Geometry.Neck.NormalizedDatum
 
 @[expose] public section
 

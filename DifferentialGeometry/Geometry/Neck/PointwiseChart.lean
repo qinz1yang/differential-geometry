@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.CylinderRotation
-public import DifferentialGeometry.Geometry.Neck.NormalizedDatum
+public import DifferentialGeometry.Geometry.Neck.NormalizedDatum.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.GroupWithZero.Defs
@@ -32,6 +32,7 @@ import all Mathlib.Tactic.Ring.Basic
 import all Mathlib.Tactic.Ring.Common
 import all Mathlib.Topology.Order.OrderClosed
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Geometry.Neck.NormalizedDatum
 
 @[expose] public section
 

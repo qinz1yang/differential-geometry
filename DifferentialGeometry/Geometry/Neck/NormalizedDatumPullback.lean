@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Neck.NormalizedDatum
+public import DifferentialGeometry.Geometry.Neck.NormalizedDatum.Defs
 public import DifferentialGeometry.Geometry.Metric.Pullback.LocalComposition
 public import DifferentialGeometry.Geometry.Metric.PullbackScaling
 
