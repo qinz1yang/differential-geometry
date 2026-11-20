@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.ConeSecantLift
 public import DifferentialGeometry.Geometry.Comparison.FourPoint
 public import DifferentialGeometry.Geometry.Comparison.SphericalFourPointComparison
+public import DifferentialGeometry.Geometry.Comparison.TangentComparison
 
 @[expose] public section
 
@@ -49,5 +50,15 @@ theorem fourPointSphericalComparison_ball_of_cone_comparison
   exact sphericalComparisonAngle_sum_le_of_cone_comparison hcone
     (dist_pos.mpr hpa.symm) (dist_pos.mpr hpb.symm) (dist_pos.mpr hpc.symm)
     (hsmall p a hp ha) (hsmall p b hp hb) (hsmall p c hp hc)
+
+theorem spherical_direction_comparison_of_local_fourPointComparison
+    {X : Type*} [MetricSpace X] {q : X} {κ : ℝ} (hκ : 0 ≤ κ) {Ω : Set X}
+    (hΩ : IsOpen Ω) (hcomp : fourPointComparison κ Ω) (hq : q ∈ Ω) :
+    letI : HasAnglesAt q := hasAnglesAt_of_local_fourPointComparison hκ hΩ hcomp hq
+    ∀ ξ : SpaceOfDirections q,
+      fourPointSphericalComparison (ball ξ (Real.pi / 4)) := by
+  let : HasAnglesAt q := hasAnglesAt_of_local_fourPointComparison hκ hΩ hcomp hq
+  have hcone := tangentCone_fourPointComparison_zero_of_local_fourPointComparison hκ hΩ hcomp hq
+  exact fun ξ => fourPointSphericalComparison_ball_of_cone_comparison hcone ξ
 
 end DifferentialGeometry.Geometry.Comparison.Toponogov

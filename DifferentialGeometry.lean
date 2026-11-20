@@ -8512,7 +8512,6 @@ public import DifferentialGeometry.Geometry.Comparison.DiameterCircleCoordinate
 public import DifferentialGeometry.Geometry.Comparison.DiameterCircleIsometry
 public import DifferentialGeometry.Geometry.Comparison.DiameterSegment
 public import DifferentialGeometry.Geometry.Comparison.DifferenceDensity
-public import DifferentialGeometry.Geometry.Comparison.DirectSphericalDirections
 public import DifferentialGeometry.Geometry.Comparison.DirectionAngleSum
 public import DifferentialGeometry.Geometry.Comparison.DirectionDimension
 public import DifferentialGeometry.Geometry.Comparison.DirectionPackingOpen
@@ -8611,7 +8610,6 @@ public import DifferentialGeometry.Geometry.Comparison.EuclideanAngularObstructi
 public import DifferentialGeometry.Geometry.Comparison.EuclideanFactorDimension
 public import DifferentialGeometry.Geometry.Comparison.EuclideanTangentChart
 public import DifferentialGeometry.Geometry.Comparison.EuclideanTangentDirections
-public import DifferentialGeometry.Geometry.Comparison.EuclideanTangentFrame
 public import DifferentialGeometry.Geometry.Comparison.ExactDirectionDimension
 public import DifferentialGeometry.Geometry.Comparison.ExactSplittingCompatibility
 public import DifferentialGeometry.Geometry.Comparison.ExpandedIntrinsicEightInterpolation
@@ -9542,7 +9540,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.CompactFamily
 public import DifferentialGeometry.Geometry.Comparison.Volume.CompactSmallBall
 public import DifferentialGeometry.Geometry.Comparison.Volume.CompleteSupportMeetingMultiplicitySol
 public import DifferentialGeometry.Geometry.Comparison.Volume.ConvexBoundaryPolarComparison
-public import DifferentialGeometry.Geometry.Comparison.Volume.ConvexBoundaryPolarComparisonApplications
 public import DifferentialGeometry.Geometry.Comparison.Volume.CrossModelNoncollapse
 public import DifferentialGeometry.Geometry.Comparison.Volume.CurvatureScale
 public import DifferentialGeometry.Geometry.Comparison.Volume.CutTime
