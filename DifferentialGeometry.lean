@@ -8417,7 +8417,6 @@ public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannBasi
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannDifferentiability
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannLine
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannSmooth
-public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannUniform
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannUnitGradient
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannUnitSupport
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannUpperSupport
@@ -8476,7 +8475,6 @@ public import DifferentialGeometry.Geometry.Comparison.CollarDiameter
 public import DifferentialGeometry.Geometry.Comparison.CommonOpposite
 public import DifferentialGeometry.Geometry.Comparison.CommonTangentDimension
 public import DifferentialGeometry.Geometry.Comparison.CompactGeodesicCarrier
-public import DifferentialGeometry.Geometry.Comparison.CompactRadialTarget
 public import DifferentialGeometry.Geometry.Comparison.CompactRecognition
 public import DifferentialGeometry.Geometry.Comparison.ComparisonRadius
 public import DifferentialGeometry.Geometry.Comparison.CompleteComparisonConsequences
@@ -8549,8 +8547,6 @@ public import DifferentialGeometry.Geometry.Comparison.DistanceGradient
 public import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
 public import DifferentialGeometry.Geometry.Comparison.DistanceHessianLowerBound
 public import DifferentialGeometry.Geometry.Comparison.DistanceIndex
-public import DifferentialGeometry.Geometry.Comparison.DistanceMatrixLimit
-public import DifferentialGeometry.Geometry.Comparison.DistanceMatrixRadial
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.BoundaryCompactSmoothing
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.BoundaryLipschitzDerivative
@@ -8591,7 +8587,6 @@ public import DifferentialGeometry.Geometry.Comparison.EightRadialComparison
 public import DifferentialGeometry.Geometry.Comparison.EightRadialContraction
 public import DifferentialGeometry.Geometry.Comparison.EightVaryingCurvatureCovering
 public import DifferentialGeometry.Geometry.Comparison.EndpointHingeComparison
-public import DifferentialGeometry.Geometry.Comparison.EndpointRecognition
 public import DifferentialGeometry.Geometry.Comparison.Ends.Collar
 public import DifferentialGeometry.Geometry.Comparison.Ends.EventuallyEqual
 public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn
@@ -8728,7 +8723,6 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.OutwardFieldTw
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.OutwardPatch
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.PlanarCone
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ProjectionSmoothing
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ProjectionSmoothingApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.QuantitativePatch
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RayExhaustionConvex
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeInteriorApplications
@@ -8990,7 +8984,6 @@ public import DifferentialGeometry.Geometry.Comparison.OrthogonalLineCoordinates
 public import DifferentialGeometry.Geometry.Comparison.OrthogonalLineFactor
 public import DifferentialGeometry.Geometry.Comparison.OrthogonalLineSplitting
 public import DifferentialGeometry.Geometry.Comparison.OutwardPrefixCalibration
-public import DifferentialGeometry.Geometry.Comparison.PackingTransport
 public import DifferentialGeometry.Geometry.Comparison.PairedAngleAnchors
 public import DifferentialGeometry.Geometry.Comparison.PairedAngleComparison
 public import DifferentialGeometry.Geometry.Comparison.PairedAngleDirections

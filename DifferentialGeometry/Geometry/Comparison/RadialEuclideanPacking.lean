@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Comparison.PackingTransport
+public import DifferentialGeometry.Geometry.Comparison.RadialTransport
 public import DifferentialGeometry.Topology.MetricSpace.EuclideanPacking
 
 @[expose] public section

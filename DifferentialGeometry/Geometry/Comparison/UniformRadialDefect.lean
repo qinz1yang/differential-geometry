@@ -2,8 +2,10 @@ module
 
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Tactic.FinCases
-public import DifferentialGeometry.Geometry.Comparison.DistanceMatrixLimit
-public import DifferentialGeometry.Geometry.Comparison.DistanceMatrixRadial
+public import Mathlib.Topology.Algebra.Order.Field
+public import Mathlib.Topology.MetricSpace.Basic
+public import DifferentialGeometry.Geometry.Comparison.FiniteRadialComparison
+public import DifferentialGeometry.Geometry.Comparison.ModelAngleContinuity
 public import DifferentialGeometry.Topology.MetricSpace.DistanceMatrixLimit
 
 @[expose] public section
@@ -16,6 +18,58 @@ open Set Filter Real Metric
 open scoped Topology
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+
+theorem fourPoint_distance_matrix_limit {I ι : Type*} {l : Filter I} [l.NeBot]
+    {d : I → ι → ι → ℝ} {d₀ : ι → ι → ℝ} {κ : ℝ} (hκ : 0 < κ)
+    (hd : ∀ i j, Tendsto (fun n => d n i j) l (𝓝 (d₀ i j)))
+    (hcomp : ∀ n q x y z, 0 < d n q x → 0 < d n q y → 0 < d n q z →
+      comparisonAngleNegCurvature κ (d n q x) (d n q y) (d n x y) +
+        comparisonAngleNegCurvature κ (d n q y) (d n q z) (d n y z) +
+        comparisonAngleNegCurvature κ (d n q z) (d n q x) (d n z x) ≤ 2 * Real.pi) :
+    ∀ q x y z, 0 < d₀ q x → 0 < d₀ q y → 0 < d₀ q z →
+      comparisonAngleNegCurvature κ (d₀ q x) (d₀ q y) (d₀ x y) +
+        comparisonAngleNegCurvature κ (d₀ q y) (d₀ q z) (d₀ y z) +
+        comparisonAngleNegCurvature κ (d₀ q z) (d₀ q x) (d₀ z x) ≤ 2 * Real.pi := by
+  intro q x y z hx hy hz
+  have hx' := (tendsto_order.mp (hd q x)).1 0 hx
+  have hy' := (tendsto_order.mp (hd q y)).1 0 hy
+  have hz' := (tendsto_order.mp (hd q z)).1 0 hz
+  have hxy := tendsto_comparisonAngleNegCurvature_of_pos hκ (hd q x) (hd q y) (hd x y) hx hy
+  have hyz := tendsto_comparisonAngleNegCurvature_of_pos hκ (hd q y) (hd q z) (hd y z) hy hz
+  have hzx := tendsto_comparisonAngleNegCurvature_of_pos hκ (hd q z) (hd q x) (hd z x) hz hx
+  apply le_of_tendsto ((hxy.add hyz).add hzx)
+  filter_upwards [hx', hy', hz'] with n hnx hny hnz
+  exact hcomp n q x y z hnx hny hnz
+
+theorem radial_lower_of_distance_matrix {ι : Type*} (d : ι → ι → ℝ)
+    (hself : ∀ i, d i i = 0) (hsymm : ∀ i j, d i j = d j i)
+    (htri : ∀ i j k, d i k ≤ d i j + d j k)
+    (hcomp : ∀ q x y z, 0 < d q x → 0 < d q y → 0 < d q z →
+      comparisonAngleNegCurvature 1 (d q x) (d q y) (d x y) +
+        comparisonAngleNegCurvature 1 (d q y) (d q z) (d y z) +
+        comparisonAngleNegCurvature 1 (d q z) (d q x) (d z x) ≤ 2 * Real.pi)
+    {q x y u v : ι} {D t : ℝ} (hr : 0 < d q x) (hs : 0 < d q y)
+    (hrD : d q x ≤ D) (hsD : d q y ≤ D) (ht : t ∈ Ioo 0 1)
+    (hqu : d q u = t * d q x) (hux : d u x = (1 - t) * d q x)
+    (hqv : d q v = t * d q y) (hvy : d v y = (1 - t) * d q y) :
+    (t * D / sinh D) * d x y ≤ d u v := by
+  let : PseudoMetricSpace (ι) := {
+    dist := d
+    dist_self := hself
+    dist_comm := hsymm
+    dist_triangle := htri }
+  let p : ι → SeparationQuotient (ι) := SeparationQuotient.mk
+  have hcomparison : fourPointComparison 1 (univ : Set (SeparationQuotient (ι))) := by
+    intro q _ x _ y _ z _ hx hy hz
+    obtain ⟨i, rfl⟩ := SeparationQuotient.surjective_mk q
+    obtain ⟨j, rfl⟩ := SeparationQuotient.surjective_mk x
+    obtain ⟨k, rfl⟩ := SeparationQuotient.surjective_mk y
+    obtain ⟨l, rfl⟩ := SeparationQuotient.surjective_mk z
+    exact hcomp i j k l (dist_pos.mpr hx.symm) (dist_pos.mpr hy.symm) (dist_pos.mpr hz.symm)
+  exact dist_radial_points_lower_of_fourPointComparison hcomparison
+    (q := p q) (x := p x) (y := p y) (u := p u) (v := p v)
+    (mem_univ _) (mem_univ _) (mem_univ _) (mem_univ _) (mem_univ _)
+    hr hs hrD hsD ht hqu hux hqv hvy
 
 theorem exists_uniform_radial_defect_distance_matrix {a D t ε : ℝ}
     (ha : 0 < a) (haD : a ≤ D) (ht : t ∈ Ioo 0 1) (hε : 0 < ε) :
