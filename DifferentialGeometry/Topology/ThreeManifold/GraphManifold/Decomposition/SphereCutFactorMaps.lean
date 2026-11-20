@@ -5,8 +5,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 
 @[expose] public section
 
-set_option autoImplicit false
-
 noncomputable section
 
 open Set Function
@@ -109,64 +107,5 @@ def sphereCutPuncturedFactorMap (i : Fin 2)
     (x : B.sphereCapPuncturedFactor (D) i) : W.Carrier :=
   sphereCutPieceFactorMap c hs hd A hconnected hopen hdisjoint hcover hgerm i
     ((B.sphereCapPuncturedFactorHomeomorph (D) i).symm x)
-
-def sphereCutPuncturedFactorZero (i : Fin 2) (z : ClosureSphere.{u}) :
-    B.sphereCapPuncturedFactor (D) i :=
-  B.sphereCapPuncturedFactorHomeomorph (D) i
-    (sphereCutPieceFactorZero c hs hd A hconnected hopen hdisjoint hcover hgerm i z)
-
-theorem sphereCutPuncturedFactorMap_continuous (i : Fin 2) :
-    Continuous
-      (sphereCutPuncturedFactorMap c hs hd A hconnected hopen hdisjoint hcover hgerm B i) :=
-  (sphereCutPieceFactorMap_continuous c hs hd A hconnected hopen hdisjoint hcover hgerm i).comp
-    (B.sphereCapPuncturedFactorHomeomorph (D) i).symm.continuous
-
-theorem sphereCutPuncturedFactorMap_injective (i : Fin 2) :
-    Injective
-      (sphereCutPuncturedFactorMap c hs hd A hconnected hopen hdisjoint hcover hgerm B i) :=
-  (sphereCutPieceFactorMap_injective c hs hd A hconnected hopen hdisjoint hcover hgerm i).comp
-    (B.sphereCapPuncturedFactorHomeomorph (D) i).symm.injective
-
-section PuncturedCross
-
-variable {c hs hd A hconnected hopen hdisjoint hcover hgerm B}
-
-theorem sphereCutPuncturedFactorMap_cross
-    {x : B.sphereCapPuncturedFactor (D) (0 : Fin 2)}
-    {y : B.sphereCapPuncturedFactor (D) (1 : Fin 2)} :
-    sphereCutPuncturedFactorMap c hs hd A hconnected hopen hdisjoint hcover hgerm B 0 x =
-      sphereCutPuncturedFactorMap c hs hd A hconnected hopen hdisjoint hcover hgerm B 1 y ↔
-    ∃ z,
-      x = sphereCutPuncturedFactorZero c hs hd A hconnected hopen hdisjoint hcover hgerm B 0 z ∧
-      y = sphereCutPuncturedFactorZero c hs hd A hconnected hopen hdisjoint hcover hgerm B 1 z := by
-  let e0 := B.sphereCapPuncturedFactorHomeomorph (D) (0 : Fin 2)
-  let e1 := B.sphereCapPuncturedFactorHomeomorph (D) (1 : Fin 2)
-  change sphereCutPieceFactorMap c hs hd A hconnected hopen hdisjoint hcover hgerm 0
-    (e0.symm x) = sphereCutPieceFactorMap c hs hd A hconnected hopen hdisjoint hcover hgerm 1
-      (e1.symm y) ↔ _
-  rw [sphereCutPieceFactorMap_cross]
-  apply exists_congr
-  intro z
-  constructor
-  · rintro ⟨hx, hy⟩
-    exact ⟨(e0.apply_symm_apply x).symm.trans (congrArg e0 hx),
-      (e1.apply_symm_apply y).symm.trans (congrArg e1 hy)⟩
-  · rintro ⟨hx, hy⟩
-    exact ⟨(congrArg e0.symm hx).trans (e0.symm_apply_apply _),
-      (congrArg e1.symm hy).trans (e1.symm_apply_apply _)⟩
-
-end PuncturedCross
-
-theorem sphereCutPuncturedFactorMap_covers (y : W.Carrier) :
-    (∃ x : B.sphereCapPuncturedFactor (D) (0 : Fin 2),
-      sphereCutPuncturedFactorMap c hs hd A hconnected hopen hdisjoint hcover hgerm B 0 x = y) ∨
-    ∃ x : B.sphereCapPuncturedFactor (D) (1 : Fin 2),
-      sphereCutPuncturedFactorMap c hs hd A hconnected hopen hdisjoint hcover hgerm B 1 x = y := by
-  rcases sphereCutPieceFactorMap_covers c hs hd A hconnected hopen hdisjoint hcover hgerm y with
-    ⟨x, hx⟩ | ⟨x, hx⟩
-  · refine Or.inl ⟨B.sphereCapPuncturedFactorHomeomorph (D) (0 : Fin 2) x, ?_⟩
-    simpa only [sphereCutPuncturedFactorMap, Homeomorph.symm_apply_apply] using hx
-  · refine Or.inr ⟨B.sphereCapPuncturedFactorHomeomorph (D) (1 : Fin 2) x, ?_⟩
-    simpa only [sphereCutPuncturedFactorMap, Homeomorph.symm_apply_apply] using hx
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
