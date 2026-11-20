@@ -7,6 +7,7 @@ public import Mathlib.CategoryTheory.ComposableArrows.Basic
 public import Mathlib.Data.Nat.Nth
 public import Mathlib.Topology.Subpath
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.QuotientTransport
+public import DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Collar
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 

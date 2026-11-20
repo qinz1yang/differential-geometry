@@ -1,9 +1,6 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SmoothStructure
-public import DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction
-public import DifferentialGeometry.Topology.Manifold.ClosedOriented
-public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Construction
 
 @[expose] public section
 

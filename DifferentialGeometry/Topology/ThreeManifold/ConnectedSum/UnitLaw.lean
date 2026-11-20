@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Construction
 public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere
-public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Finite
 
 @[expose] public section
 
