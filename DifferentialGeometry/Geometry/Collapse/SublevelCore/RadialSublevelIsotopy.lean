@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.InnerProductSpace.BilinearConormalStability
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CompactTransfer
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphCompactTarget
-public import DifferentialGeometry.Geometry.Comparison.Soul.DirectionMargin
+public import DifferentialGeometry.Geometry.Metric.Distance.DerivativeBound
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.GradientBand
 public import DifferentialGeometry.Topology.Morse.RegularLevel.BandGraphIsotopy
 public import DifferentialGeometry.Geometry.Metric.Comparison.BufferedEmbedding

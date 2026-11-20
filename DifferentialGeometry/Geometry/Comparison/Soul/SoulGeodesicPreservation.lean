@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Comparison.Soul.GeodesicGerms
+public import DifferentialGeometry.Geometry.Geodesic.Germs
 public import DifferentialGeometry.Geometry.Comparison.Soul.InducedSliceConnection
 public import DifferentialGeometry.Geometry.Submanifold.IsometricImmersion
 

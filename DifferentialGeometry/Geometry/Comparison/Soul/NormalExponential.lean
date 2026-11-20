@@ -3,7 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalBundle
 public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.ChartDerivative
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalSplitting
-public import DifferentialGeometry.Geometry.Comparison.Soul.SmoothLocalInverse
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.LocalDiffeomorph
 
 @[expose] public section
 

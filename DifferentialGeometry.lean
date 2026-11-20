@@ -8851,6 +8851,7 @@ public import DifferentialGeometry.Geometry.Comparison.Hessian.Concavity
 public import DifferentialGeometry.Geometry.Comparison.Hessian.CurvatureConvexity
 public import DifferentialGeometry.Geometry.Comparison.Hessian.HalfSquaredDistance
 public import DifferentialGeometry.Geometry.Comparison.Hessian.Radial
+public import DifferentialGeometry.Geometry.Comparison.Hessian.RadialMinimizing
 public import DifferentialGeometry.Geometry.Comparison.Hinge.NearestDirections
 public import DifferentialGeometry.Geometry.Comparison.HingeComparisonEnlargement
 public import DifferentialGeometry.Geometry.Comparison.HingeDirections
@@ -9072,7 +9073,6 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.CollarIsotopy
 public import DifferentialGeometry.Geometry.Comparison.Soul.CommonOutwardDirection
 public import DifferentialGeometry.Geometry.Comparison.Soul.ConeSlice
 public import DifferentialGeometry.Geometry.Comparison.Soul.Defs
-public import DifferentialGeometry.Geometry.Comparison.Soul.DirectionMargin
 public import DifferentialGeometry.Geometry.Comparison.Soul.DistanceEscape
 public import DifferentialGeometry.Geometry.Comparison.Soul.DistanceField
 public import DifferentialGeometry.Geometry.Comparison.Soul.DistanceGradient
@@ -9082,7 +9082,6 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.EmbeddedSlice
 public import DifferentialGeometry.Geometry.Comparison.Soul.EmbeddedSliceEmbedding
 public import DifferentialGeometry.Geometry.Comparison.Soul.EmbeddedSliceManifold
 public import DifferentialGeometry.Geometry.Comparison.Soul.Euclidean
-public import DifferentialGeometry.Geometry.Comparison.Soul.GeodesicGerms
 public import DifferentialGeometry.Geometry.Comparison.Soul.GeodesicInterior
 public import DifferentialGeometry.Geometry.Comparison.Soul.ImmersedSlice
 public import DifferentialGeometry.Geometry.Comparison.Soul.InducedSliceConnection
@@ -9138,7 +9137,6 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.SbrLocalStep
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrMaximalFlow
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrMetricVelocity
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrNearestStep
-public import DifferentialGeometry.Geometry.Comparison.Soul.SbrRadialHessian
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrRetraction
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrRetractionLaws
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrRetractionShift
@@ -9148,7 +9146,6 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.Separators
 public import DifferentialGeometry.Geometry.Comparison.Soul.ShavingChain
 public import DifferentialGeometry.Geometry.Comparison.Soul.SliceTangent
 public import DifferentialGeometry.Geometry.Comparison.Soul.SmoothFlowCrossing
-public import DifferentialGeometry.Geometry.Comparison.Soul.SmoothLocalInverse
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulConvexCore
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulDiffeomorph
@@ -18368,6 +18365,7 @@ public import DifferentialGeometry.Geometry.Geodesic.Flow.SpraySmoothness
 public import DifferentialGeometry.Geometry.Geodesic.Flow.Uniqueness
 public import DifferentialGeometry.Geometry.Geodesic.Flow.VectorField
 public import DifferentialGeometry.Geometry.Geodesic.Flow.VelocityLift
+public import DifferentialGeometry.Geometry.Geodesic.Germs
 public import DifferentialGeometry.Geometry.Geodesic.InjectivityRadius
 public import DifferentialGeometry.Geometry.Geodesic.Jacobi.FlowVariation
 public import DifferentialGeometry.Geometry.Geodesic.Jacobi.Naturality
@@ -24362,6 +24360,7 @@ public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basi
 public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.BijectiveDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.FiniteInteriorPatch
 public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.FiniteParameterGraph
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.LocalDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ManifoldDerivative
 public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Parametric
 public import DifferentialGeometry.Topology.Manifold.Involution.LocalLift

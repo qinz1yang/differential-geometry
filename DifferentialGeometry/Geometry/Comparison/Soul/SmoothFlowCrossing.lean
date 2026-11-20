@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Dynamics.Flow
 public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
-public import DifferentialGeometry.Geometry.Comparison.Soul.SmoothLocalInverse
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.LocalDiffeomorph
 
 @[expose] public section
 

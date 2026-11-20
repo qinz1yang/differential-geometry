@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.Morse.RegularLevel.OutwardFieldIsotopy
-public import DifferentialGeometry.Geometry.Comparison.Soul.DirectionMargin
+public import DifferentialGeometry.Geometry.Metric.Distance.DerivativeBound
 
 @[expose] public section
 
