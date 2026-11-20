@@ -12631,7 +12631,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.Uhlen
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.UhlenbeckTestJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.UhlenbeckTrace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.KappaSolutions.SurfaceEntropyDerivative
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.KappaSolutions.SurfaceEntropyFlow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LocalProduct
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AccuracyDecay
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AccuracyTower

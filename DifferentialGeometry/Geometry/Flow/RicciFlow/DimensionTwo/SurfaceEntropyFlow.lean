@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Elliptic.SurfaceEntropyPoisson
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropyContinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.SurfaceEntropyDerivative
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.Bochner
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.KappaSolutions.SurfaceEntropyFlow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ChartGramContinuity
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -109,7 +109,7 @@ theorem surfaceFlow_integrals_continuousOn_compact
         (fun p : Real × M => chartGramMatrix (I := I) (S.family.metric p.1) x₀ p.2 i j)
         (K ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
     intro x₀ i j
-    exact (surfaceFlow_chartGram_continuousOn S hS x₀ i j).mono
+    exact (S.continuousOn_chartGram hS x₀ i j).mono
       (Set.prod_mono hKD (Set.Subset.refl _))
   have hScalar : ContinuousOn
       (fun p : Real × M => metricScalarAt (I := I) (S.family.metric p.1) p.2)
