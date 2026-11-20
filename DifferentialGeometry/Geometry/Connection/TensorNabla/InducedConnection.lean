@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.ChartConstantTangent
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 public import DifferentialGeometry.Geometry.LieDerivative.Tensor
 
@@ -408,36 +409,6 @@ omit [FiniteDimensional 𝕜 E] [CompleteSpace 𝕜] in
     (X Y : (x : M) → TangentSpace I x) (x : M) :
     covariantDerivVectorField (I := I) cov X Y x = cov Y x (X x) := by
   rfl
-
-noncomputable def tangentConstInChart (x₀ : M) (v : E) (p : M) :
-    TangentSpace I p :=
-  (trivializationAt E (TangentSpace I) x₀).symmL 𝕜 p v
-
-omit [FiniteDimensional 𝕜 E] [CompleteSpace 𝕜] in
-@[simp] lemma tangentConstInChart_apply (x₀ : M) (v : E) (p : M) :
-    tangentConstInChart (𝕜 := 𝕜) (I := I) x₀ v p =
-      (trivializationAt E (TangentSpace I) x₀).symmL 𝕜 p v := by
-  rfl
-
-omit [FiniteDimensional 𝕜 E] [CompleteSpace 𝕜] in
-lemma tangentConstInChart_add (x₀ : M) (v w : E) :
-    (tangentConstInChart x₀ (v + w) : (p : M) → TangentSpace I p) =
-      (tangentConstInChart x₀ v : (p : M) → TangentSpace I p) +
-        tangentConstInChart x₀ w := by
-  funext p
-  change (trivializationAt E (TangentSpace I) x₀).symmL 𝕜 p (v + w) =
-    (trivializationAt E (TangentSpace I) x₀).symmL 𝕜 p v +
-      (trivializationAt E (TangentSpace I) x₀).symmL 𝕜 p w
-  exact map_add _ _ _
-
-omit [FiniteDimensional 𝕜 E] [CompleteSpace 𝕜] in
-lemma tangentConstInChart_smul (x₀ : M) (a : 𝕜) (v : E) :
-    (tangentConstInChart x₀ (a • v) : (p : M) → TangentSpace I p) =
-      a • (tangentConstInChart x₀ v : (p : M) → TangentSpace I p) := by
-  funext p
-  change (trivializationAt E (TangentSpace I) x₀).symmL 𝕜 p (a • v) =
-    a • (trivializationAt E (TangentSpace I) x₀).symmL 𝕜 p v
-  exact map_smul _ _ _
 
 section ConnectionEndomorphism
 

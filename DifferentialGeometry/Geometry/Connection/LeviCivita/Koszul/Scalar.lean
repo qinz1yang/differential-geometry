@@ -14,6 +14,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
 public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 public import Mathlib.Tactic
 public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Defs
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.ChartConstantTangent
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Tangent
 public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 public import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields

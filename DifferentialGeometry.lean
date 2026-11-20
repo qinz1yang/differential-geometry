@@ -10043,6 +10043,7 @@ public import DifferentialGeometry.Geometry.Connection.SubbundleRestriction
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.AlongCurve
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Alternating
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.AlternatingEndomorphismPullback
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.ChartConstantTangent
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Congruence
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Endomorphism
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.OneJet
