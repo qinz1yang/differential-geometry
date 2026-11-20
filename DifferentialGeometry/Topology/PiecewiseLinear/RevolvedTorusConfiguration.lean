@@ -113,28 +113,6 @@ private theorem pathConnectedSpace_of_isTopologicalSolidTorus
     isPathConnected_iff_pathConnectedSpace.mp (isPathConnected_sphere hrank 0 zero_le_one)
   exact φ.symm.surjective.pathConnectedSpace φ.symm.continuous
 
-theorem fundamentalGroup_map_inclusion_bijective_of_isSpine_of_subset_interior
-    {S T J : Set (EuclideanSpace ℝ (Fin 3))} (hS : IsTopologicalSolidTorus S)
-    (hT : IsTopologicalSolidTorus T) (hST : S ⊆ interior T) (hJ : IsSpine T J) (hJS : J ⊆ S)
-    (x : J) :
-    Function.Bijective (FundamentalGroup.map
-      (⟨Set.inclusion (hST.trans interior_subset),
-        continuous_inclusion (hST.trans interior_subset)⟩ : C(S, T)) (Set.inclusion hJS x)) := by
-  have hST' : S ⊆ T := hST.trans interior_subset
-  let iJS : C(J, S) := ⟨Set.inclusion hJS, continuous_inclusion hJS⟩
-  let iST : C(S, T) := ⟨Set.inclusion hST', continuous_inclusion hST'⟩
-  have hJT : Function.Bijective (FundamentalGroup.map (iST.comp iJS) x) := by
-    have hbij := fundamentalGroup_map_inclusion_bijective_of_isSpine hJ (hJS.trans hST') x
-    have heq : (⟨Set.inclusion (hJS.trans hST'), continuous_inclusion (hJS.trans hST')⟩ :
-        C(J, T)) = iST.comp iJS := ContinuousMap.ext fun _ => rfl
-    rw [heq] at hbij
-    exact hbij
-  have hJS' : Function.Bijective (FundamentalGroup.map iJS x) :=
-    fundamentalGroup_map_inclusion_bijective_of_isSpine_of_isTopologicalSolidTorus hS hT hST hJ
-      hJS x
-  rw [fundamentalGroup_map_comp, MonoidHom.coe_comp] at hJT
-  exact (Function.Bijective.of_comp_iff _ hJS').mp hJT
-
 theorem fundamentalGroup_map_inclusion_transfer {G S U : Set (EuclideanSpace ℝ (Fin 3))}
     (hGS : G ⊆ S) (hSU : S ⊆ U) (x : G)
     (hbij : Function.Bijective (FundamentalGroup.map

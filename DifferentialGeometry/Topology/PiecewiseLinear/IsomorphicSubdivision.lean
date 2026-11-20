@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
+public import DifferentialGeometry.Topology.PiecewiseLinear.LinkSubdivision
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubdivisionTransport
 
 @[expose] public section
@@ -108,5 +109,27 @@ theorem exists_isGlueIso_of_isPLHomeomorphOn [FiniteDimensional ℝ E] [FiniteDi
     rw [himg]
     rintro _ ⟨y, hy, rfl⟩
     exact (hsP (convexHull_mono (Finset.coe_subset.mpr hsubs) (hσσ₁ hy))).2
+
+variable [FiniteDimensional ℝ E]
+
+theorem exists_isSubdivision_singleton_mem_of_finset (K : Geometry.SimplicialComplex ℝ E)
+    [Finite K.faces] (t : Finset E) (hsub : (t : Set E) ⊆ K.space) :
+    ∃ K' : Geometry.SimplicialComplex ℝ E, IsSubdivision K' K ∧ K'.faces.Finite ∧
+      ∀ x ∈ t, ({x} : Finset E) ∈ K'.faces := by
+  classical
+  induction t using Finset.induction_on with
+  | empty => exact ⟨K, IsSubdivision.refl K, Set.toFinite _, by simp⟩
+  | insert a s ha ih =>
+      obtain ⟨K₁, hK₁sub, hK₁fin, hK₁vert⟩ := ih
+        (subset_trans (by simp) hsub)
+      have _ : Finite K₁.faces := hK₁fin.to_subtype
+      have haK₁ : a ∈ K₁.space := by
+        rw [hK₁sub.space_eq]
+        exact hsub (by simp)
+      obtain ⟨K₂, hK₂sub, hK₂fin, haK₂⟩ := exists_isSubdivision_singleton_mem K₁ haK₁
+      refine ⟨K₂, hK₂sub.trans hK₁sub, hK₂fin, fun x hx => ?_⟩
+      rcases Finset.mem_insert.mp hx with rfl | hxs
+      · exact haK₂
+      · exact hK₂sub.singleton_mem (hK₁vert x hxs)
 
 end DifferentialGeometry.Topology.PiecewiseLinear

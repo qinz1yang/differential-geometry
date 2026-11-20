@@ -17,53 +17,6 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-theorem restrict_closure_sdiff_space_of_restrict_space
-    (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces] {Q : Set E}
-    (hQ : (restrict K Q).space = Q) :
-    (restrict K (closure (K.space \ Q))).space = closure (K.space \ Q) := by
-  let C := subcomplexGeneratedBy K (restrict K Q).facesᶜ
-  have hC : closure (K.space \ Q) = C.space := by
-    rw [← hQ]
-    exact closure_space_sdiff_space_eq_subcomplexGeneratedBy K K (restrict K Q)
-      Subset.rfl (restrict_faces_subset K Q)
-  refine Subset.antisymm (restrict_space_subset K _) ?_
-  rw [hC]
-  intro x hx
-  obtain ⟨s, hs, hxs⟩ := C.mem_space_iff.mp hx
-  exact (restrict K C.space).convexHull_subset_space
-    ⟨subcomplexGeneratedBy_faces_subset K _ hs, C.convexHull_subset_space hs⟩ hxs
-
-open Classical in
-theorem exists_isSubdivision_restrict_space_preserving_subcomplex_of_mem_nhdsWithin
-    (K A : Geometry.SimplicialComplex ℝ E) [Finite K.faces] (hA : A.faces ⊆ K.faces)
-    {P : Set E} (hP : IsPolyhedron P)
-    (hregular : closure (K.space \ closure (K.space \ P)) = P)
-    (hnhds : ∀ x ∈ A.space, P ∈ 𝓝[K.space] x) :
-    ∃ R : Geometry.SimplicialComplex ℝ E, IsSubdivision R K ∧ R.faces.Finite ∧
-      A.faces ⊆ R.faces ∧ (restrict R P).space = P := by
-  let Q := closure (K.space \ P)
-  have hQ : IsPolyhedron Q := (isPolyhedron_space K).closure_sdiff hP
-  have hQK : Q ⊆ K.space := closure_minimal sdiff_subset (isPolyhedron_space K).isClosed
-  have hAQ : A.space ⊆ Qᶜ := by
-    intro x hx hxQ
-    obtain ⟨U, hU, hUP⟩ := mem_nhdsWithin_iff_exists_mem_nhds_inter.mp (hnhds x hx)
-    obtain ⟨y, hyU, hyK, hyP⟩ := mem_closure_iff_nhds.mp hxQ U hU
-    exact hyP (hUP ⟨hyU, hyK⟩)
-  obtain ⟨R₀, hR₀, hfin₀, hAR₀, hstar⟩ :=
-    exists_isSubdivision_regularNeighborhoodIn_subset_of_isOpen K A hA hQ.isClosed.isOpen_compl hAQ
-  let _ : Finite R₀.faces := hfin₀.to_subtype
-  have hQR₀ : Q ⊆ R₀.space := hR₀.space_eq.symm ▸ hQK
-  have hdis : Disjoint (regularNeighborhoodIn R₀ A.space).space Q :=
-    Set.disjoint_left.mpr fun _ hx hy => hstar hx hy
-  obtain ⟨R, hR, hfinR, hAR, hRQ⟩ :=
-    exists_isSubdivision_restrict_space_preserving_subcomplex R₀ A hAR₀ hQ hQR₀ hdis
-  let _ : Finite R.faces := hfinR.to_subtype
-  have hRK : IsSubdivision R K := hR.trans hR₀
-  have heq : closure (R.space \ Q) = P := by rw [hRK.space_eq]; exact hregular
-  refine ⟨R, hRK, hfinR, hAR, ?_⟩
-  have h := restrict_closure_sdiff_space_of_restrict_space R hRQ
-  rwa [heq] at h
-
 open Classical in
 theorem IsCombinatorialManifoldWithBoundary.exists_triangulation_derivedNeighborhood
     {n : ℕ} (K A : Geometry.SimplicialComplex ℝ E) [Finite K.faces]

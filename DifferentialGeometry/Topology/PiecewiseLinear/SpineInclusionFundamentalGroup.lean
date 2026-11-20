@@ -8,6 +8,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Topology.Piecewise
 public import DifferentialGeometry.Topology.FundamentalGroup.Circle
+public import DifferentialGeometry.Topology.FundamentalGroup.MarkedFundamentalGroup
 public import DifferentialGeometry.Topology.FundamentalGroup.Retraction
 public import DifferentialGeometry.Topology.Homotopy.ConvexProduct
 public import DifferentialGeometry.Topology.PiecewiseLinear.ToroidalShellInclusionHomotopyEquiv
@@ -157,19 +158,6 @@ theorem fundamentalGroup_map_inclusion_bijective_of_isSpine
   refine ⟨hi.injective, ?_⟩
   intro a
   exact ⟨FundamentalGroup.mapOfEq e.toFun (hri x) a, he.1 (hi _)⟩
-
-private theorem fundamentalGroup_map_comp
-    {X Y Z : Type} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
-    (f : C(X, Y)) (g : C(Y, Z)) (x : X) :
-    FundamentalGroup.map (g.comp f) x =
-      (FundamentalGroup.map g (f x)).comp (FundamentalGroup.map f x) := by
-  apply MonoidHom.ext
-  intro p
-  induction p using Path.Homotopic.Quotient.ind with
-  | mk p =>
-    change Path.Homotopic.Quotient.mk (p.map (g.comp f).continuous) =
-      Path.Homotopic.Quotient.mk ((p.map f.continuous).map g.continuous)
-    congr 1
 
 private theorem subset_of_isSpine
     {S J : Set (EuclideanSpace ℝ (Fin 3))} (hJ : IsSpine S J) : J ⊆ S := by
@@ -424,5 +412,27 @@ theorem fundamentalGroup_map_inclusion_bijective_of_isSpine_of_isTopologicalSoli
     rw [heq]
     exact hiJT
   exact hfg.1
+
+theorem fundamentalGroup_map_inclusion_bijective_of_isSpine_of_subset_interior
+    {S T J : Set (EuclideanSpace ℝ (Fin 3))} (hS : IsTopologicalSolidTorus S)
+    (hT : IsTopologicalSolidTorus T) (hST : S ⊆ interior T) (hJ : IsSpine T J) (hJS : J ⊆ S)
+    (x : J) :
+    Function.Bijective (FundamentalGroup.map
+      (⟨Set.inclusion (hST.trans interior_subset),
+        continuous_inclusion (hST.trans interior_subset)⟩ : C(S, T)) (Set.inclusion hJS x)) := by
+  have hST' : S ⊆ T := hST.trans interior_subset
+  let iJS : C(J, S) := ⟨Set.inclusion hJS, continuous_inclusion hJS⟩
+  let iST : C(S, T) := ⟨Set.inclusion hST', continuous_inclusion hST'⟩
+  have hJT : Function.Bijective (FundamentalGroup.map (iST.comp iJS) x) := by
+    have hbij := fundamentalGroup_map_inclusion_bijective_of_isSpine hJ (hJS.trans hST') x
+    have heq : (⟨Set.inclusion (hJS.trans hST'), continuous_inclusion (hJS.trans hST')⟩ :
+        C(J, T)) = iST.comp iJS := ContinuousMap.ext fun _ => rfl
+    rw [heq] at hbij
+    exact hbij
+  have hJS' : Function.Bijective (FundamentalGroup.map iJS x) :=
+    fundamentalGroup_map_inclusion_bijective_of_isSpine_of_isTopologicalSolidTorus hS hT hST hJ
+      hJS x
+  rw [fundamentalGroup_map_comp, MonoidHom.coe_comp] at hJT
+  exact (Function.Bijective.of_comp_iff _ hJS').mp hJT
 
 end DifferentialGeometry.Topology.PiecewiseLinear

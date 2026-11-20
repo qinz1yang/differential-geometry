@@ -7,6 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.BranchBoundarySweep
 public import DifferentialGeometry.Topology.PiecewiseLinear.PrismArc
+public import DifferentialGeometry.Topology.PiecewiseLinear.PrismHomotopy
 
 @[expose] public section
 
