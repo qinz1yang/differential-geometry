@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Complex.Circle
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import DifferentialGeometry.Topology.VectorBundle.Compactness
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -14,7 +14,7 @@ public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
 public import DifferentialGeometry.Topology.Ehresmann.WholeDiskTransport
 public import DifferentialGeometry.Topology.Maps.SaturatedFaces
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -81,7 +81,7 @@ theorem isCompact_edgeBase (O : Set Y) {proj : O → B} (hproj : Continuous proj
   exact hpre.image hproj
 
 omit [TopologicalSpace Y] [ChartedSpace H Y] [TopologicalSpace B] [ChartedSpace HB B] in
-theorem edgeBase_inter_eq_of_descent (O : Set Y) (proj : O → B) (height : O → ℝ) (L : ℝ)
+private theorem edgeBase_inter_eq_of_descent (O : Set Y) (proj : O → B) (height : O → ℝ) (L : ℝ)
     (M₂ : Set Y) (U : Set B) (b : B → ℝ)
     (hne : ∀ c ∈ U, 0 ≤ b c → (Subtype.val '' {x : O | proj x = c ∧ height x ≤ L}).Nonempty)
     (hdef : ∀ x : O, proj x ∈ U → height x ≤ L → ((x : Y) ∈ M₂ ↔ 0 ≤ b (proj x))) :
@@ -94,7 +94,7 @@ theorem edgeBase_inter_eq_of_descent (O : Set Y) (proj : O → B) (height : O �
     refine ⟨⟨x, ⟨(hdef x (hxc ▸ hU) hx).mpr (hxc ▸ hb), hx⟩, hxc⟩, hU⟩
 
 omit [ChartedSpace H Y] in
-theorem descent_zero_of_mem_frontier {C₂ : Set B} {U : Set B} (hU : IsOpen U) {b : B → ℝ}
+private theorem descent_zero_of_mem_frontier {C₂ : Set B} {U : Set B} (hU : IsOpen U) {b : B → ℝ}
     (hb : ContinuousOn b U) (heq : C₂ ∩ U = {c | c ∈ U ∧ 0 ≤ b c}) {c₀ : B} (hc₀U : c₀ ∈ U)
     (hc₀ : c₀ ∈ frontier C₂) : b c₀ = 0 := by
   have hcont : ContinuousAt b c₀ := hb.continuousAt (hU.mem_nhds hc₀U)

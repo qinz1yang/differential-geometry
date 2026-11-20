@@ -12,7 +12,7 @@ import all Mathlib.Data.Set.Image
 import all Mathlib.Order.Notation
 import all Mathlib.Topology.Neighborhoods
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 
@@ -52,7 +52,7 @@ theorem continuous_subtypeCongr_identity_open {U K : Set X}
   have hcont := hFU.union_of_isOpen hFK hU hK.isOpen_compl
   rwa [hcover, continuousOn_univ] at hcont
 
-noncomputable def extendHomeomorphOpen {U K : Set X}
+@[expose] noncomputable def extendHomeomorphOpen {U K : Set X}
     (hU : IsOpen U) (hK : IsClosed K) (hKU : K ⊆ U)
     (e : U ≃ₜ U) (hfix : ∀ x : U, (x : X) ∉ K → e x = x) : X ≃ₜ X := by
   classical
@@ -72,7 +72,7 @@ theorem extendHomeomorphOpen_apply {U K : Set X}
   classical
   exact Equiv.Perm.subtypeCongr.left_apply_subtype _ _ x
 
-theorem extendHomeomorphOpen_eq_self {U K : Set X}
+private theorem extendHomeomorphOpen_eq_self {U K : Set X}
     (hU : IsOpen U) (hK : IsClosed K) (hKU : K ⊆ U)
     (e : U ≃ₜ U) (hfix : ∀ x : U, (x : X) ∉ K → e x = x)
     {x : X} (hx : x ∉ K) : extendHomeomorphOpen hU hK hKU e hfix x = x := by
@@ -132,7 +132,7 @@ private theorem continuous_open_chart_extension_family {T : Type*} [TopologicalS
       continuous_snd).mem_nhds (show (t, x) ∈ Prod.snd ⁻¹' (j '' K)ᶜ from hxK)] with p hp
     exact hfix p.1 p.2 hp
 
-theorem exists_homeomorph_extension_family_of_isOpenEmbedding
+private theorem exists_homeomorph_extension_family_of_isOpenEmbedding
     {T : Type*} [TopologicalSpace T] [T2Space X] {j : Y → X}
     (hj : IsOpenEmbedding j) (e : T → Y ≃ₜ Y) {K : Set Y} (hK : IsCompact K)
     (hfix : ∀ t y, y ∉ K → e t y = y)

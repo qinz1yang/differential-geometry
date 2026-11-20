@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Ehresmann.SideBoundaryInterval
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -18,15 +18,15 @@ open DifferentialGeometry.Analysis.Calculus
 
 section Profile
 
-theorem sideProfile_monotone {r : ℝ} (hr : 0 < r) {u v : ℝ} (huv : u ≤ v) :
+private theorem sideProfile_monotone {r : ℝ} (hr : 0 < r) {u v : ℝ} (huv : u ≤ v) :
     sideProfile r u ≤ sideProfile r v :=
   smoothSign_monotone hr huv
 
-theorem sideProfile_strictMonoOn {r : ℝ} (hr : 0 < r) :
+private theorem sideProfile_strictMonoOn {r : ℝ} (hr : 0 < r) :
     StrictMonoOn (sideProfile r) (Icc (-(r / 2)) (r / 2)) :=
   smoothSign_strictMonoOn hr
 
-theorem eq_of_sideProfile_eq {r : ℝ} (hr : 0 < r) {u v : ℝ} (hu : |u| < r / 2)
+private theorem eq_of_sideProfile_eq {r : ℝ} (hr : 0 < r) {u v : ℝ} (hu : |u| < r / 2)
     (h : sideProfile r v = sideProfile r u) : v = u := by
   have hlt : sideProfile r u < 1 / 2 := by
     have hu' := abs_lt.mp hu
@@ -58,7 +58,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-theorem exists_sideBoundary_transport_preserving {P B : M → ℝ}
+private theorem exists_sideBoundary_transport_preserving {P B : M → ℝ}
     (hP : ContMDiff I 𝓘(ℝ, ℝ) ∞ P) (hB : ContMDiff I 𝓘(ℝ, ℝ) ∞ B)
     {a₁ a₀ b₀ b₁ r : ℝ} (ha : a₁ < a₀) (hab : a₀ ≤ b₀) (hb : b₀ < b₁) (hr : 0 < r)
     (hC : IsCompact {x | P x ∈ Icc a₁ b₁ ∧ -r ≤ B x})

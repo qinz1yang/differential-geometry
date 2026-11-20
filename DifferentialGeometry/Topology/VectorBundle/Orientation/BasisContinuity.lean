@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.VectorBundle.Orientation.Transport
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped Topology

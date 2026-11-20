@@ -36,7 +36,7 @@ import all Mathlib.Topology.Algebra.MulAction
 import all Mathlib.Topology.Algebra.Ring.Real
 import all Mathlib.Topology.UniformSpace.Pi
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -147,7 +147,7 @@ theorem band_definingFunction_regular
       linarith
   · exact hreg x hend hzero
 
-@[instance_reducible] def regularBandChartedSpace
+@[expose, instance_reducible] def regularBandChartedSpace
     (f : M → ℝ) (a b : ℝ) (hab : a < b) (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (hreg : ∀ x, f x = a ∨ f x = b → ¬ IsCriticalPointAt I f x) :
     ChartedSpace (MorseHalfSpace m) (f ⁻¹' Set.Icc a b) :=
@@ -253,7 +253,7 @@ variable [T2Space M]
     -1 ≤ (NormedSpace.fromTangentSpace (f x)) ((mfderiv I 𝓘(ℝ) f x) (v x)) ∧
     (NormedSpace.fromTangentSpace (f x)) ((mfderiv I 𝓘(ℝ) f x) (v x)) ≤ 0)
 
-def regularBandDiffeomorph :
+@[expose] def regularBandDiffeomorph :
     let _ : Fact (a < b) := ⟨hab⟩
     let _ := manifoldLevelSetChartedSpace I f a hf (fun x hx ↦ hreg x (Or.inl hx))
     let _ := regularBandChartedSpace f a b hab hf hreg
@@ -307,11 +307,11 @@ theorem regularBandDiffeomorph_apply (p : LevelSetSpace f a × Set.Icc a b) :
       curveAt v (exists_globalIntegralCurve_of_compactSupport v hv hsupp) p.1.1 (a - p.2.1) :=
   regularBandHomeomorph_apply f a b hf v hv hsupp hdfOn hrate p
 
-theorem regularBandDiffeomorph_height (p : LevelSetSpace f a × Set.Icc a b) :
+private theorem regularBandDiffeomorph_height (p : LevelSetSpace f a × Set.Icc a b) :
     f (regularBandDiffeomorph f a b hab hf hreg v hv hsupp hdfOn hrate p).1 = p.2.1 :=
   regularBandHomeomorph_height f a b hf v hv hsupp hdfOn hrate p
 
-theorem regularBandDiffeomorph_lower_endpoint (x : LevelSetSpace f a) :
+private theorem regularBandDiffeomorph_lower_endpoint (x : LevelSetSpace f a) :
     (regularBandDiffeomorph f a b hab hf hreg v hv hsupp hdfOn hrate
       (x, ⟨a, le_rfl, hab.le⟩)).1 = x.1 :=
   regularBandHomeomorph_lower_endpoint f a b hab hf v hv hsupp hdfOn hrate x

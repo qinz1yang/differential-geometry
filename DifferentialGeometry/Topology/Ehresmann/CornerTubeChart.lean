@@ -20,7 +20,7 @@ import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Neighborhoods
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -138,7 +138,7 @@ theorem exists_corner_chart_of_surjective_mfderiv (hEB : Module.finrank ℝ EB =
     exact hsign y hyN
 
 
-theorem relInterior_edge_iff_of_cornerTube {Y : Type*} [TopologicalSpace Y]
+private theorem relInterior_edge_iff_of_cornerTube {Y : Type*} [TopologicalSpace Y]
     {M₂ Medge U : Set Y} (hU : IsOpen U) {F : Y → ℝ × ℝ} (hF : ContinuousOn F U)
     (hopen : ∀ p ∈ U, ∀ W ∈ 𝓝 p, F '' W ∈ 𝓝 (F p))
     (hM₂ : ∀ p ∈ U, p ∈ M₂ ↔ 0 ≤ (F p).2)

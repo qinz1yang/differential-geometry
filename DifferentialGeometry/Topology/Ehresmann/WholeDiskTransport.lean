@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
 public import DifferentialGeometry.Topology.FiberBundle.DiskFibre
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -56,7 +56,7 @@ theorem mfderiv_restrict_opens (O : TopologicalSpace.Opens Y) (f : Y → F) (y :
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [IsManifold I ∞ Y] [I.Boundaryless]
   [T2Space Y] [SigmaCompactSpace Y] in
-theorem mdifferentiableAt_slice_opens (O : TopologicalSpace.Opens Y) {f : Y × ℝ → F}
+private theorem mdifferentiableAt_slice_opens (O : TopologicalSpace.Opens Y) {f : Y × ℝ → F}
     (hf : ContMDiffOn (I.prod 𝓘(ℝ)) 𝓘(ℝ, F) ∞ f ((O : Set Y) ×ˢ univ)) (τ : ℝ) {y : Y}
     (hy : y ∈ O) : MDifferentiableAt I 𝓘(ℝ, F) (fun z => f (z, τ)) y := by
   have hι : ContMDiff I (I.prod 𝓘(ℝ)) ∞ (fun z : Y => (z, τ)) :=
@@ -67,7 +67,7 @@ theorem mdifferentiableAt_slice_opens (O : TopologicalSpace.Opens Y) {f : Y × �
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [IsManifold I ∞ Y] [I.Boundaryless]
   [T2Space Y] [SigmaCompactSpace Y] in
-theorem contMDiff_restrict_opens_family (O : TopologicalSpace.Opens Y) {f : Y × ℝ → F}
+private theorem contMDiff_restrict_opens_family (O : TopologicalSpace.Opens Y) {f : Y × ℝ → F}
     (hf : ContMDiffOn (I.prod 𝓘(ℝ)) 𝓘(ℝ, F) ∞ f ((O : Set Y) ×ˢ univ)) :
     ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ, F) ∞ (fun x : O × ℝ => f (x.1, x.2)) := by
   have hι : ContMDiff (I.prod 𝓘(ℝ)) (I.prod 𝓘(ℝ)) ∞ (fun x : O × ℝ => ((x.1 : Y), x.2)) :=

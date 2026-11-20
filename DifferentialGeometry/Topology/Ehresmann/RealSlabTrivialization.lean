@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Ehresmann.DiskFibration
 public import DifferentialGeometry.Topology.ProperMap.Slab
 public import DifferentialGeometry.Topology.ProperMap.SigmaCompact
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -20,7 +20,7 @@ open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manif
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M] {I : ModelWithCorners ℝ E H}
 
-def realSlabOpens (W : Set M) (hW : IsOpen W) (η : M → ℝ) (hη : ContinuousOn η W) (r : ℝ) :
+@[expose] def realSlabOpens (W : Set M) (hW : IsOpen W) (η : M → ℝ) (hη : ContinuousOn η W) (r : ℝ) :
     TopologicalSpace.Opens M :=
   ⟨W ∩ η ⁻¹' ball 0 r, hη.isOpen_inter_preimage hW isOpen_ball⟩
 
@@ -29,7 +29,7 @@ theorem mem_realSlabOpens_iff {W : Set M} {hW : IsOpen W} {η : M → ℝ} {hη 
   change x ∈ W ∧ η x ∈ ball (0 : ℝ) r ↔ _
   rw [mem_ball, dist_zero_right, Real.norm_eq_abs]
 
-def realSlabMap (W : Set M) (hW : IsOpen W) (η : M → ℝ) (hη : ContinuousOn η W) (r : ℝ) :
+@[expose] def realSlabMap (W : Set M) (hW : IsOpen W) (η : M → ℝ) (hη : ContinuousOn η W) (r : ℝ) :
     realSlabOpens W hW η hη r → normedBallOpens (F := ℝ) r :=
   fun x => ⟨η x, mem_normedBallOpens_iff.mpr (by
     rw [Real.norm_eq_abs]
@@ -49,7 +49,7 @@ theorem contMDiff_realSlabMap {W : Set M} (hW : IsOpen W) {η : M → ℝ}
   apply (ContMDiff.subtypeVal_comp_iff (normedBallOpens (F := ℝ) r) _).mp
   exact hη.comp_contMDiff contMDiff_subtype_val (fun x => x.2.1)
 
-theorem mfderiv_realSlabMap {W : Set M} (hW : IsOpen W) {η : M → ℝ}
+private theorem mfderiv_realSlabMap {W : Set M} (hW : IsOpen W) {η : M → ℝ}
     (hη : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ η W) (r : ℝ) (x : realSlabOpens W hW η hη.continuousOn r) :
     mfderiv I 𝓘(ℝ, ℝ) (realSlabMap W hW η hη.continuousOn r) x = mfderiv I 𝓘(ℝ, ℝ) η x.1 := by
   set f := realSlabMap W hW η hη.continuousOn r
@@ -70,7 +70,7 @@ theorem mfderiv_realSlabMap {W : Set M} (hW : IsOpen W) {η : M → ℝ}
   ext v
   exact congrArg (fun L : E →L[ℝ] ℝ => L v) this
 
-theorem surjective_realLinear_of_apply_ne_zero {V : Type*} [AddCommGroup V] [Module ℝ V]
+private theorem surjective_realLinear_of_apply_ne_zero {V : Type*} [AddCommGroup V] [Module ℝ V]
     [TopologicalSpace V] {L : V →L[ℝ] ℝ} {w : V} (hw : L w ≠ 0) : Surjective L :=
   fun s => ⟨(s / L w) • w, by rw [map_smul, smul_eq_mul, div_mul_cancel₀ s hw]⟩
 
@@ -83,7 +83,7 @@ theorem surjective_mfderiv_realSlabMap {W : Set M} (hW : IsOpen W)
   obtain ⟨w, hw⟩ := hreg x.1 x.2.1 (mem_realSlabOpens_iff.mp x.2).2
   exact surjective_realLinear_of_apply_ne_zero hw
 
-theorem isProperMap_realSlabMap [T2Space M] {W : Set M} (hW : IsOpen W) {η : M → ℝ}
+private theorem isProperMap_realSlabMap [T2Space M] {W : Set M} (hW : IsOpen W) {η : M → ℝ}
     (hη : ContinuousOn η W) {r : ℝ} {K : Set M} (hK : IsCompact K) (hKW : K ⊆ W)
     (hencl : ∀ x ∈ W, |η x| < r → x ∈ K) : IsProperMap (realSlabMap W hW η hη r) := by
   refine DifferentialGeometry.Topology.isProperMap_slab_coord

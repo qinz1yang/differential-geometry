@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.VectorBundle.DiscCoreTransport
 
-@[expose] public section
+public section
 
 noncomputable section
 

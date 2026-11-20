@@ -6,7 +6,7 @@ public import Mathlib.Topology.Algebra.Support
 public import DifferentialGeometry.Topology.Ehresmann.RelatedFlows
 public import DifferentialGeometry.Geometry.Submersion.VectorFieldLift
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -20,7 +20,7 @@ theorem isCompact_fiber_of_isProperMap
     IsCompact (f ⁻¹' {y}) :=
   hf.isCompact_preimage isCompact_singleton
 
-theorem isCompact_tsupport_of_subset_preimage
+private theorem isCompact_tsupport_of_subset_preimage
     {X Y VX VY : Type*}
     [TopologicalSpace X] [TopologicalSpace Y] [Zero VX] [Zero VY]
     (f : X → Y) (Xfield : X → VX) (Yfield : Y → VY)
@@ -38,7 +38,7 @@ variable {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ E' H'}
 variable {M N : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [TopologicalSpace N] [ChartedSpace H' N]
 
-theorem exists_compactlySupported_smoothDerivativeLift_of_local
+private theorem exists_compactlySupported_smoothDerivativeLift_of_local
     [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
     (f : M → N) (hf : IsProperMap f)
     (Z : (y : N) → TangentSpace J y) (hZ : IsCompact (tsupport Z))

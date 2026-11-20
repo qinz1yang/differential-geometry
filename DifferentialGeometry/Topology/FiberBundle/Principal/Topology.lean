@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Algebra.Monoid
 public import DifferentialGeometry.Topology.FiberBundle.Principal.Defs
 
-@[expose] public section
+public section
 
 open Bundle Filter
 open scoped Topology

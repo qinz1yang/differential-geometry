@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.VectorBundle.Orientation.Basic
 public import DifferentialGeometry.Topology.VectorBundle.Orientation.Cover
 public import DifferentialGeometry.Topology.Covering.Sections
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Bundle

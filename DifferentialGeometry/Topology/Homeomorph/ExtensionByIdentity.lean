@@ -13,7 +13,7 @@ import all Mathlib.Data.FunLike.Equiv
 import all Mathlib.Data.Set.Image
 import all Mathlib.Order.Notation
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 
@@ -21,7 +21,7 @@ open Set _root_.Topology Metric
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-theorem continuous_subtypeCongr_identity {C : Set X} (hC : IsClosed C)
+private theorem continuous_subtypeCongr_identity {C : Set X} (hC : IsClosed C)
     (e : C ≃ₜ C) (hfix : ∀ x : C, (x : X) ∈ frontier C → e x = x) :
     Continuous (show X → X from by
       classical
@@ -73,7 +73,7 @@ theorem extendHomeomorphClosed_apply {C : Set X} (hC : IsClosed C)
   classical
   exact Equiv.Perm.subtypeCongr.left_apply_subtype _ _ x
 
-theorem extendHomeomorphClosed_eq_self {C : Set X} (hC : IsClosed C)
+private theorem extendHomeomorphClosed_eq_self {C : Set X} (hC : IsClosed C)
     (e : C ≃ₜ C) (hfix : ∀ x : C, (x : X) ∈ frontier C → e x = x)
     {x : X} (hx : x ∉ C) : extendHomeomorphClosed hC e hfix x = x := by
   classical
@@ -108,7 +108,7 @@ theorem exists_homeomorph_extension_of_isClosedEmbedding {f : Y → X}
   · exact fun x hx =>
       Homeomorph.extendById_eqOn_compl_interior e' hf.isClosed_range he' hx
 
-theorem frontier_range_subset_image_diskSphere {n : ℕ} {f : Disk n → X}
+private theorem frontier_range_subset_image_diskSphere {n : ℕ} {f : Disk n → X}
     (hf : IsClosedEmbedding f) (hopen : IsOpen (f '' diskInterior n)) :
     frontier (range f) ⊆ f '' diskSphere n := by
   intro x hx
@@ -121,7 +121,7 @@ theorem frontier_range_subset_image_diskSphere {n : ℕ} {f : Disk n → X}
   rw [mem_diskSphere]
   exact le_antisymm hnorm (not_lt.mp (mem_diskInterior.not.mp hy))
 
-theorem exists_homeomorph_extension_disk_supported {n : ℕ} {f : Disk n → X}
+private theorem exists_homeomorph_extension_disk_supported {n : ℕ} {f : Disk n → X}
     (hf : IsClosedEmbedding f) (hopen : IsOpen (f '' diskInterior n))
     (e : Disk n ≃ₜ Disk n) (hfix : ∀ y ∈ diskSphere n, e y = y) :
     ∃ H : X ≃ₜ X, (∀ y, H (f y) = f (e y)) ∧

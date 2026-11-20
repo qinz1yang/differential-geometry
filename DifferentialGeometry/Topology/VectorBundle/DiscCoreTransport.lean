@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.VectorBundle.ClosedDiscCompact
 public import DifferentialGeometry.Topology.VectorBundle.DiscRadiusDiffeomorph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -29,14 +29,14 @@ variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   {N : Type*} [TopologicalSpace N] [ChartedSpace HN N]
   (e : Diffeomorph (IB.prod 𝓘(ℝ, F)) IN (TotalSpace F V) N ∞)
 
-def discCoreHomeomorph (T : ℝ) :
+@[expose] def discCoreHomeomorph (T : ℝ) :
     {z : TotalSpace F V // ‖z.2‖ ≤ T} ≃ₜ {x : N // ‖(e.symm x).2‖ ≤ T} :=
   e.toHomeomorph.subtype (by
     intro z
     change ‖z.2‖ ≤ T ↔ ‖(e.symm (e z)).2‖ ≤ T
     rw [e.symm_apply_apply])
 
-@[instance_reducible]
+@[expose, instance_reducible]
 def discCoreChartedSpace {m : ℕ} (hd : Module.finrank ℝ (EB × F) = m + 1)
     (T : ℝ) (hT : 0 < T) :
     ChartedSpace (MorseHalfSpace m) {x : N // ‖(e.symm x).2‖ ≤ T} := by
@@ -44,7 +44,7 @@ def discCoreChartedSpace {m : ℕ} (hd : Module.finrank ℝ (EB × F) = m + 1)
   exact DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace
     (discCoreHomeomorph e T).symm
 
-def discCoreDiffeomorph {m : ℕ} (hd : Module.finrank ℝ (EB × F) = m + 1)
+@[expose] def discCoreDiffeomorph {m : ℕ} (hd : Module.finrank ℝ (EB × F) = m + 1)
     (T : ℝ) (hT : 0 < T) :
     let := normClosedDiscBundleChartedSpace (IB := IB) (V := V) hd T hT
     let := discCoreChartedSpace e hd T hT
@@ -56,7 +56,7 @@ def discCoreDiffeomorph {m : ℕ} (hd : Module.finrank ℝ (EB × F) = m + 1)
   exact (DifferentialGeometry.Manifold.Homeomorph.pullbackDiffeomorph
     (I := morseModelWithCornersHalfSpace m) (n := ∞) (discCoreHomeomorph e T).symm).symm
 
-theorem normClosedDisc_inclusion_contMDiff {m : ℕ}
+private theorem normClosedDisc_inclusion_contMDiff {m : ℕ}
     (hd : Module.finrank ℝ (EB × F) = m + 1) (T : ℝ) (hT : 0 < T) :
     let := normClosedDiscBundleChartedSpace (IB := IB) (V := V) hd T hT
     ContMDiff (morseModelWithCornersHalfSpace m) (IB.prod 𝓘(ℝ, F)) ∞

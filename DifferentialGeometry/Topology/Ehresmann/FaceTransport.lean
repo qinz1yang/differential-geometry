@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.FiniteOrder.CompactSupportFlow
 public import DifferentialGeometry.Geometry.Submersion.VectorFieldLift
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

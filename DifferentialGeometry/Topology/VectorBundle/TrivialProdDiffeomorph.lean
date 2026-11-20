@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.Diffeomorph
 public import Mathlib.Geometry.Manifold.VectorBundle.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -21,7 +21,7 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   (B : Type*) [TopologicalSpace B] [ChartedSpace HB B]
   (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-def trivialProdDiffeomorph :
+@[expose] def trivialProdDiffeomorph :
     Diffeomorph (IB.prod 𝓘(ℝ, E)) (IB.prod 𝓘(ℝ, E)) (B × E) (TotalSpace E (Trivial B E)) ∞ where
   toFun z := ⟨z.1, z.2⟩
   invFun z := (z.proj, z.2)

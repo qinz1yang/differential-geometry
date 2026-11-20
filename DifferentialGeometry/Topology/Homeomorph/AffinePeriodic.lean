@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Calculus.Periodic.Affine
 public import DifferentialGeometry.Analysis.Calculus.Homeomorphism.Quantitative
 public import DifferentialGeometry.Topology.LoopSpace.PeriodicExtension
 
-@[expose] public section
+public section
 
 noncomputable section
 

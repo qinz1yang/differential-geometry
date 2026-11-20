@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Normed.Module.Connected
 public import DifferentialGeometry.Topology.Ehresmann.BoundaryFiberTransport
 public import DifferentialGeometry.Topology.Ehresmann.Interval
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Topology Manifold

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.SublevelTransfer
 public import DifferentialGeometry.Topology.VectorBundle.DiscRadiusDiffeomorph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -34,7 +34,7 @@ variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   [FiberBundle F' V'] [VectorBundle ℝ F' V'] [ContMDiffVectorBundle ∞ F' V' IB']
   [IsContMDiffRiemannianBundle IB' ∞ F' V']
 
-theorem exists_closedDisc_diffeomorph_of_norm_eq {m : ℕ}
+private theorem exists_closedDisc_diffeomorph_of_norm_eq {m : ℕ}
     (hd : Module.finrank ℝ (EB × F) = m + 1) (hd' : Module.finrank ℝ (EB' × F') = m + 1)
     (Φ : Diffeomorph (IB.prod 𝓘(ℝ, F)) (IB'.prod 𝓘(ℝ, F')) (TotalSpace F V)
       (TotalSpace F' V') ∞)

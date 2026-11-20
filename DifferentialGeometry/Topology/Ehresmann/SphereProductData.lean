@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.SphereSeparation.StandardSphere
 public import DifferentialGeometry.Topology.Connected.ProductBoundary
 public import DifferentialGeometry.Topology.Ehresmann.ProductHeight
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Topology Manifold

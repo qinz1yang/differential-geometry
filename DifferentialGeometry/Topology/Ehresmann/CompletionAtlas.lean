@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Boundary.BoundaryLevelCollars
 public import DifferentialGeometry.Topology.Ehresmann.SmoothCompletionCharts
 public import DifferentialGeometry.Topology.Manifold.SmoothOpenCover
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Topology Manifold

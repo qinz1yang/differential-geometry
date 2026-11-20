@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.FiberBundle.Basic
 public import Mathlib.Topology.Compactness.LocallyCompact
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Bundle
@@ -13,7 +13,7 @@ namespace DifferentialGeometry.Topology.FiberBundle
 
 variable {J B F : Type*} [TopologicalSpace B] [TopologicalSpace F]
 
-theorem isCompact_preimage_of_subset_baseSet [CompactSpace F]
+private theorem isCompact_preimage_of_subset_baseSet [CompactSpace F]
     (Z : FiberBundleCore J B F) (i : J) {K : Set B} (hK : IsCompact K)
     (hsub : K ⊆ Z.baseSet i) : IsCompact (Z.proj ⁻¹' K) := by
   let t := Z.localTriv i

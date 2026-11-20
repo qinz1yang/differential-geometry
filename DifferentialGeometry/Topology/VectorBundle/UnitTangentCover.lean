@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.VectorBundle.ClosedDiscCompact
 public import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Basic
 public import DifferentialGeometry.Topology.VectorBundle.ZeroSectionSplit
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -115,7 +115,7 @@ theorem unitTangentOrientation_neg (h2 : finrank ℝ EB = 2) (h1 : finrank ℝ F
   rw [he]
   exact normalFirstOrientation_reflect_normal _ _ _
 
-def unitTangentCoverMap (h2 : finrank ℝ EB = 2) (h1 : finrank ℝ F = 1)
+@[expose] def unitTangentCoverMap (h2 : finrank ℝ EB = 2) (h1 : finrank ℝ F = 1)
     (o : ManifoldOrientation (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) (TotalSpace F V) 3)
     (z : {z : TotalSpace F V // ‖z.2‖ = 1}) : tangentOrientationCover (M := B) h2 :=
   ⟨z.val.proj, unitTangentOrientation (EB := EB) h2 h1 o z⟩
@@ -353,7 +353,7 @@ theorem unitTangentCoverMap_continuous (h2 : finrank ℝ EB = 2) (h1 : finrank �
 variable [baseCompact : CompactSpace B] [baseT2 : T2Space B] [continuousMetric :
     IsContinuousRiemannianBundle F V]
 
-def unitTangentCoverHomeomorph (h2 : finrank ℝ EB = 2) (h1 : finrank ℝ F = 1)
+@[expose] def unitTangentCoverHomeomorph (h2 : finrank ℝ EB = 2) (h1 : finrank ℝ F = 1)
     (o : ManifoldOrientation (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) (TotalSpace F V) 3) :
     {z : TotalSpace F V // ‖z.2‖ = 1} ≃ₜ tangentOrientationCover (M := B) h2 := by
   let sphereCompact : CompactSpace {z : TotalSpace F V // ‖z.2‖ = 1} :=

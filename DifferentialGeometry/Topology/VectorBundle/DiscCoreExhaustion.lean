@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.Manifold.TransportedCarrier
 public import DifferentialGeometry.Geometry.Operator.Gradient.RegularSublevel
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

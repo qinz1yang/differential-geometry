@@ -4,7 +4,7 @@ public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 public import Mathlib.Topology.Compactness.SigmaCompact
 public import DifferentialGeometry.Topology.Ehresmann.IntervalCompletionSpace
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Topology

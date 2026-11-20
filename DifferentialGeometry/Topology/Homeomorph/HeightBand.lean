@@ -4,7 +4,7 @@ public import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Tactic.FunProp
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

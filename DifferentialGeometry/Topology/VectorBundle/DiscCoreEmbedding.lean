@@ -25,7 +25,7 @@ import all Mathlib.Topology.Algebra.MulAction
 import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.Metrizable.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -60,7 +60,7 @@ variable {EB F : Type} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   {X : Type} [TopologicalSpace X] [ChartedSpace E3 X] [IsManifold I3 ∞ X]
   {N : Type} [TopologicalSpace N] [ChartedSpace E3 N]
 
-theorem discCore_symm_isSmoothEmbedding
+private theorem discCore_symm_isSmoothEmbedding
     (D : Diffeomorph (IB.prod 𝓘(ℝ, F)) I3 (TotalSpace F V) N ∞)
     (hd : Module.finrank ℝ (EB × F) = 2 + 1) (T : ℝ) (hT : 0 < T) :
     let := discCoreChartedSpace D hd T hT

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Ehresmann.CompletionCharts
 public import DifferentialGeometry.Topology.Ehresmann.IntervalCompletionInterior
 public import DifferentialGeometry.Topology.Manifold.HalfLine
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Topology Manifold

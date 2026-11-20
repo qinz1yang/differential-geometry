@@ -5,7 +5,7 @@ public import Mathlib.Topology.Compactness.LocallyCompact
 public import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.Topology.Separation.Hausdorff
 
-@[expose] public section
+public section
 
 noncomputable section
 

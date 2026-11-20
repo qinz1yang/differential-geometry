@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.BumpFunction.Basic
 public import DifferentialGeometry.Topology.Ehresmann.ProperSubmersion
 public import DifferentialGeometry.Topology.Ehresmann.OpenIntervalTransport
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Topology Manifold

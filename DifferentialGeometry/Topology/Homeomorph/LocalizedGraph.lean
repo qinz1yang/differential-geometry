@@ -8,7 +8,7 @@ module
 public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 public import DifferentialGeometry.Topology.Homeomorph.LipschitzFamily
 
-@[expose] public section
+public section
 
 open Set Metric
 open scoped ContDiff NNReal

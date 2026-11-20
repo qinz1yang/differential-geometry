@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -15,12 +15,12 @@ namespace DifferentialGeometry.Topology.VectorBundle
 
 variable {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
 
-def planeRot (θ : ℝ) (y : Fin 2 → W) : Fin 2 → W :=
+@[expose] def planeRot (θ : ℝ) (y : Fin 2 → W) : Fin 2 → W :=
   ![Real.cos θ • y 0 + Real.sin θ • y 1, -Real.sin θ • y 0 + Real.cos θ • y 1]
 
-def planeFlip (y : Fin 2 → W) : Fin 2 → W := ![y 0, -y 1]
+@[expose] def planeFlip (y : Fin 2 → W) : Fin 2 → W := ![y 0, -y 1]
 
-def planeDet (x y : Fin 2 → W) : ℝ :=
+@[expose] def planeDet (x y : Fin 2 → W) : ℝ :=
   ⟪x 0, y 0⟫_ℝ * ⟪x 1, y 1⟫_ℝ - ⟪x 0, y 1⟫_ℝ * ⟪x 1, y 0⟫_ℝ
 
 @[simp] theorem planeRot_zero' (θ : ℝ) (y : Fin 2 → W) :
@@ -35,7 +35,7 @@ omit [InnerProductSpace ℝ W] in
 omit [InnerProductSpace ℝ W] in
 @[simp] theorem planeFlip_one (y : Fin 2 → W) : planeFlip y 1 = -y 1 := rfl
 
-theorem orthonormal_fin_two_iff {y : Fin 2 → W} :
+private theorem orthonormal_fin_two_iff {y : Fin 2 → W} :
     Orthonormal ℝ y ↔ ‖y 0‖ = 1 ∧ ‖y 1‖ = 1 ∧ ⟪y 0, y 1⟫_ℝ = 0 := by
   constructor
   · intro h

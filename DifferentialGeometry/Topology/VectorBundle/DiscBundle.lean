@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Defs
 public import Mathlib.Topology.VectorBundle.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

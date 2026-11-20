@@ -5,7 +5,7 @@ public import Mathlib.Topology.OpenPartialHomeomorph.Basic
 public import Mathlib.Topology.Separation.Hausdorff
 public import DifferentialGeometry.Topology.ProperMap.CompactSupport
 
-@[expose] public section
+public section
 
 open Set Filter
 open scoped Topology

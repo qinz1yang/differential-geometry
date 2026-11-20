@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 public import Mathlib.Geometry.Manifold.Instances.Real
 public import DifferentialGeometry.Topology.Ehresmann.ArcEndSide
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

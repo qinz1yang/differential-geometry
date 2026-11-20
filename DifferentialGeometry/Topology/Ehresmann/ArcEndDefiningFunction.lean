@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Ehresmann.SurfaceIntervalProduct.Def
 public import DifferentialGeometry.Topology.Manifold.OneManifold.SmoothCompactOneDomain
 public import DifferentialGeometry.Topology.Ehresmann.ArcEndChart
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -28,7 +28,7 @@ section Regular
 variable {E HM : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace HM]
   {I : ModelWithCorners ℝ E HM} {M : Type*} [TopologicalSpace M] [ChartedSpace HM M]
 
-theorem surjective_mfderiv_scalar_comp {g : M → ℝ} {φ : ℝ → ℝ} {x : M}
+private theorem surjective_mfderiv_scalar_comp {g : M → ℝ} {φ : ℝ → ℝ} {x : M}
     (hg : MDifferentiableAt I 𝓘(ℝ, ℝ) g x) (hsg : Surjective (mfderiv I 𝓘(ℝ, ℝ) g x))
     (hφ : DifferentiableAt ℝ φ (g x)) (hd : deriv φ (g x) ≠ 0) :
     Surjective (mfderiv I 𝓘(ℝ, ℝ) (fun y => φ (g y)) x) := by
@@ -165,7 +165,7 @@ theorem exists_end_defining_function_factorization
       rw [hxb]
       exact (hside b hb).mpr (by nlinarith)
 
-theorem exists_end_defining_function
+private theorem exists_end_defining_function
     (P : ProperSmoothSurfaceSubmersion I M ι Bs) {γ : ℝ → H}
     (hγc : ContinuousOn γ (Icc 0 1)) (hinj : InjOn γ (Icc 0 1))
     {T : Set H} (hT : γ '' Icc 0 1 ⊆ T) (hTB : T ⊆ Bs)

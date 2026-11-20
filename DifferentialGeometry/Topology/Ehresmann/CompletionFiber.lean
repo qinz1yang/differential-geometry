@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Ehresmann.IntervalCompletionSpace
 public import DifferentialGeometry.Topology.Manifold.HomeomorphAtlas
 public import DifferentialGeometry.Topology.Manifold.SubmersionFiber
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Topology Manifold
@@ -61,7 +61,7 @@ theorem fiberAtlasData (hu : Continuous u) (hs : s ∈ Icc a b)
   let := regularFiberIsManifold (intervalCompletionHeight u a b) s hf hreg
   exact exists_smoothAtlas_of_homeomorph (intervalCompletionFiberHomeomorph hu hs).symm
 
-@[reducible]
+@[expose, reducible]
 def completionFiberChartedSpace (hu : Continuous u) (hs : s ∈ Icc a b)
     (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ (intervalCompletionHeight u a b))
     (hreg : ∀ q, intervalCompletionHeight u a b q = s →

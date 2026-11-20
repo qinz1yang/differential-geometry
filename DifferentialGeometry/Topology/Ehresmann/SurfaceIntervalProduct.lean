@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.Manifold.OneManifold.GraphAtlas
 public import DifferentialGeometry.Topology.Manifold.OneManifold.SmoothCompactOneDomain
 public import DifferentialGeometry.Topology.Ehresmann.SurfaceIntervalProduct.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -52,7 +52,7 @@ theorem injOn_Ico_of_periodic {α : Type*} {φ : ℝ → α} (hper : Periodic φ
 
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] {Bs : Set H}
 
-def _root_.DifferentialGeometry.Topology.SmoothCompactOneDomain.toRegularEmbeddedArc
+@[expose] def _root_.DifferentialGeometry.Topology.SmoothCompactOneDomain.toRegularEmbeddedArc
     (D : SmoothCompactOneDomain Bs) (k : Fin D.m) : SmoothEmbeddedBaseArc Bs where
   toFun := D.arc k
   smooth := D.arc_smooth k
@@ -170,11 +170,11 @@ theorem lam_zero {n k : ℕ} (hn : 0 < n) : lam n k 0 = 0 := by
     rw [← sub_div]; exact div_nonneg (by linarith) hn'.le
   · rfl
 
-theorem lam_self {n : ℕ} (hn : 0 < n) : lam n n = id := by
+private theorem lam_self {n : ℕ} (hn : 0 < n) : lam n n = id := by
   unfold lam
   simp [hn.ne']
 
-theorem lam_step {n k : ℕ} (hkn : k < n) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
+private theorem lam_step {n k : ℕ} (hkn : k < n) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
     lam n k t = lam n (k + 1) t ∨
       (lam n k t ∈ Icc (((k : ℝ) - 1) / n) (((k : ℝ) + 1) / n) ∩ Icc 0 1 ∧
         lam n (k + 1) t ∈ Icc (((k : ℝ) - 1) / n) (((k : ℝ) + 1) / n) ∩ Icc 0 1) := by
@@ -243,12 +243,12 @@ variable {E HM : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalS
 
 namespace ProperSmoothSurfaceSubmersion
 
-theorem isOpen_good (P : ProperSmoothSurfaceSubmersion I M ι Bs) (i : ι) :
+private theorem isOpen_good (P : ProperSmoothSurfaceSubmersion I M ι Bs) (i : ι) :
     IsOpen (P.atlas.dom i ∩ P.atlas.param i ⁻¹' P.region i) :=
   (P.atlas.param_smooth i).continuousOn.isOpen_inter_preimage (P.atlas.isOpen_dom i)
     (P.isOpen_region i)
 
-theorem arc_window (P : ProperSmoothSurfaceSubmersion I M ι Bs)
+private theorem arc_window (P : ProperSmoothSurfaceSubmersion I M ι Bs)
     (γ : SmoothEmbeddedBaseArc Bs) (i : ι) {W : Set ℝ} (hWc : IsCompact W)
     (hWp : IsPreconnected W) (hWne : W.Nonempty) (hW01 : W ⊆ Icc 0 1)
     (hreg : ∀ u ∈ W, γ.toFun u ∈ P.region i) :
@@ -323,7 +323,7 @@ theorem exists_subdivision (P : ProperSmoothSurfaceSubmersion I M ι Bs)
 variable [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
   [SecondCountableTopology M]
 
-theorem exists_chart_transport (P : ProperSmoothSurfaceSubmersion I M ι Bs) (i : ι)
+private theorem exists_chart_transport (P : ProperSmoothSurfaceSubmersion I M ι Bs) (i : ι)
     {α β : ℝ} (hαβ : α ≤ β) (hI : Icc α β ⊆ P.atlas.dom i ∩ P.atlas.param i ⁻¹' P.region i) :
     ∃ D : ℝ → M ≃ₘ⟮I, I⟯ M,
       ContMDiff (𝓘(ℝ).prod I) I ∞ (fun p : ℝ × M => D p.1 p.2) ∧
@@ -419,11 +419,11 @@ theorem contMDiff_Icc_of_contDiffOn {G : Type*} [NormedAddCommGroup G] [NormedSp
   intro z hz
   simp [projIcc_of_mem zero_le_one hz]
 
-theorem contMDiff_arc (γ : SmoothEmbeddedBaseArc Bs) :
+private theorem contMDiff_arc (γ : SmoothEmbeddedBaseArc Bs) :
     ContMDiff (𝓡∂ 1) 𝓘(ℝ, H) ∞ (fun s : Icc (0 : ℝ) 1 => γ.toFun s) :=
   contMDiff_Icc_of_contDiffOn γ.smooth
 
-theorem mfderiv_arc_one (γ : SmoothEmbeddedBaseArc Bs) (t : Icc (0 : ℝ) 1) :
+private theorem mfderiv_arc_one (γ : SmoothEmbeddedBaseArc Bs) (t : Icc (0 : ℝ) 1) :
     mfderiv (𝓡∂ 1) 𝓘(ℝ, H) (fun s : Icc (0 : ℝ) 1 => γ.toFun s) t 1 =
       derivWithin γ.toFun (Icc 0 1) t := by
   rw [← mfderivWithin_comp_projIcc_one]
@@ -437,7 +437,7 @@ theorem mfderiv_arc_one (γ : SmoothEmbeddedBaseArc Bs) (t : Icc (0 : ℝ) 1) :
   rw [A, mfderivWithin_eq_fderivWithin]
   rfl
 
-theorem mfderiv_arc_injective (γ : SmoothEmbeddedBaseArc Bs) (t : Icc (0 : ℝ) 1) :
+private theorem mfderiv_arc_injective (γ : SmoothEmbeddedBaseArc Bs) (t : Icc (0 : ℝ) 1) :
     Injective (mfderiv (𝓡∂ 1) 𝓘(ℝ, H) (fun s : Icc (0 : ℝ) 1 => γ.toFun s) t) := by
   rw [injective_iff_map_eq_zero]
   intro v hv
@@ -468,12 +468,12 @@ variable {E HM : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalS
 def stepShift (n : ℕ) (κ : ℕ → H →L[ℝ] ℝ) (γ : ℝ → H) (k : ℕ) (t : ℝ) : ℝ :=
   κ k (γ (lam n (k + 1) t)) - κ k (γ (lam n k t))
 
-def compTransport (n : ℕ) (κ : ℕ → H →L[ℝ] ℝ) (D : ℕ → ℝ → M ≃ₘ⟮I, I⟯ M) (γ : ℝ → H) :
+@[expose] def compTransport (n : ℕ) (κ : ℕ → H →L[ℝ] ℝ) (D : ℕ → ℝ → M ≃ₘ⟮I, I⟯ M) (γ : ℝ → H) :
     ℕ → ℝ → M ≃ₘ⟮I, I⟯ M
   | 0, _ => Diffeomorph.refl I M ∞
   | k + 1, t => (Ehresmann.compTransport n κ D γ k t).trans (D k (stepShift n κ γ k t))
 
-theorem compTransport_zero_apply (n : ℕ) (κ : ℕ → H →L[ℝ] ℝ) (D : ℕ → ℝ → M ≃ₘ⟮I, I⟯ M)
+private theorem compTransport_zero_apply (n : ℕ) (κ : ℕ → H →L[ℝ] ℝ) (D : ℕ → ℝ → M ≃ₘ⟮I, I⟯ M)
     (γ : ℝ → H) (t : ℝ) (y : M) : compTransport n κ D γ 0 t y = y :=
   rfl
 
@@ -483,26 +483,26 @@ theorem compTransport_succ_apply (n : ℕ) (κ : ℕ → H →L[ℝ] ℝ) (D : �
       D k (stepShift n κ γ k t) (compTransport n κ D γ k t y) :=
   rfl
 
-theorem contDiffOn_stepShift {n : ℕ} (hn : 0 < n) (κ : ℕ → H →L[ℝ] ℝ) {γ : ℝ → H}
+private theorem contDiffOn_stepShift {n : ℕ} (hn : 0 < n) (κ : ℕ → H →L[ℝ] ℝ) {γ : ℝ → H}
     (hγ : ContDiffOn ℝ ∞ γ (Icc 0 1)) (k : ℕ) :
     ContDiffOn ℝ ∞ (stepShift n κ γ k) (Icc 0 1) := by
   have hl : ∀ j, ContDiffOn ℝ ∞ (fun t => γ (lam n j t)) (Icc 0 1) := fun j =>
     hγ.comp (contDiff_lam n j).contDiffOn (fun t ht => lam_mem hn ht)
   exact ((κ k).contDiff.comp_contDiffOn (hl (k + 1))).sub ((κ k).contDiff.comp_contDiffOn (hl k))
 
-theorem stepShift_zero {n : ℕ} (hn : 0 < n) (κ : ℕ → H →L[ℝ] ℝ) (γ : ℝ → H) (k : ℕ) :
+private theorem stepShift_zero {n : ℕ} (hn : 0 < n) (κ : ℕ → H →L[ℝ] ℝ) (γ : ℝ → H) (k : ℕ) :
     stepShift n κ γ k 0 = 0 := by
   unfold stepShift
   rw [lam_zero hn, lam_zero hn, sub_self]
 
-theorem compTransport_at_zero {n : ℕ} (hn : 0 < n) (κ : ℕ → H →L[ℝ] ℝ)
+private theorem compTransport_at_zero {n : ℕ} (hn : 0 < n) (κ : ℕ → H →L[ℝ] ℝ)
     {D : ℕ → ℝ → M ≃ₘ⟮I, I⟯ M} (hD0 : ∀ k y, D k 0 y = y) (γ : ℝ → H) (k : ℕ) (y : M) :
     compTransport n κ D γ k 0 y = y := by
   induction k with
   | zero => rfl
   | succ k ih => rw [compTransport_succ_apply, stepShift_zero hn, hD0, ih]
 
-theorem contMDiff_compTransport {EF HF : Type*} [NormedAddCommGroup EF] [NormedSpace ℝ EF]
+private theorem contMDiff_compTransport {EF HF : Type*} [NormedAddCommGroup EF] [NormedSpace ℝ EF]
     [TopologicalSpace HF] {IF : ModelWithCorners ℝ EF HF} {F : Type*} [TopologicalSpace F]
     [ChartedSpace HF F] {n : ℕ} (hn : 0 < n) (κ : ℕ → H →L[ℝ] ℝ) {D : ℕ → ℝ → M ≃ₘ⟮I, I⟯ M}
     (hDj : ∀ k, ContMDiff (𝓘(ℝ).prod I) I ∞ (fun p : ℝ × M => D k p.1 p.2)) {γ : ℝ → H}
@@ -522,7 +522,7 @@ namespace ProperSmoothSurfaceSubmersion
 variable [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
   [SecondCountableTopology M]
 
-theorem exists_step_transports (P : ProperSmoothSurfaceSubmersion I M ι Bs)
+private theorem exists_step_transports (P : ProperSmoothSurfaceSubmersion I M ι Bs)
     (γ : SmoothEmbeddedBaseArc Bs) :
     ∃ n : ℕ, 0 < n ∧ ∃ (κ : ℕ → H →L[ℝ] ℝ) (D : ℕ → ℝ → M ≃ₘ⟮I, I⟯ M),
       (∀ k, ContMDiff (𝓘(ℝ).prod I) I ∞ (fun p : ℝ × M => D k p.1 p.2)) ∧

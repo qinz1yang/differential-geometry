@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.ODE.Uniqueness
 public import DifferentialGeometry.Topology.FiberBundle.BallTrivialization
 public import DifferentialGeometry.Topology.Ehresmann.SideBoundaryVectorFlow
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -108,7 +108,7 @@ open DifferentialGeometry.Analysis.ODE
 variable {F : Type*} [normF : NormedAddCommGroup F] [spaceF : NormedSpace ℝ F]
   [finiteF : FiniteDimensional ℝ F]
 
-theorem compactSupportFlowDiffeomorph_eq_line (V : F → F) (hV : ContDiff ℝ ∞ V)
+private theorem compactSupportFlowDiffeomorph_eq_line (V : F → F) (hV : ContDiff ℝ ∞ V)
     (hc : HasCompactSupport V) (x v : F) (t : ℝ)
     (hpath : ∀ s ∈ uIcc (0 : ℝ) t, V (x + s • v) = v) :
     compactSupportFlowDiffeomorph V (contMDiff_modelTangentSection_of_contDiff hV) hc t x =

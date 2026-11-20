@@ -5,13 +5,13 @@ public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.Connected.Clopen
 
-@[expose] public section
+public section
 
 open Set
 
 namespace DifferentialGeometry.Topology
 
-theorem level_sign_of_isotopy {M P : Type*} [TopologicalSpace M] [TopologicalSpace P]
+private theorem level_sign_of_isotopy {M P : Type*} [TopologicalSpace M] [TopologicalSpace P]
     [PreconnectedSpace P] {Ψ : P × M → ℝ} (p₀ : P) (hΨ : Continuous Ψ)
     {Φ : P → M → M} (hΦ : ∀ x, Continuous fun p : P => Φ p x)
     (hΦ0 : ∀ x, Φ p₀ x = x) (hinj : ∀ t, Function.Injective (Φ t))

@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.VectorBundle.Basic
 public import Mathlib.Topology.Homotopy.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

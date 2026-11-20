@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SolidTorus
 public import DifferentialGeometry.Topology.VectorBundle.NormPreservingDisc
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -57,7 +57,7 @@ private theorem contMDiff_trivial_mk {EM : Type*} [NormedAddCommGroup EM] [Norme
       (fun x => (⟨β x, γ x⟩ : TotalSpace E2 (Trivial S1 E2))) :=
   fun x₀ => Bundle.contMDiffAt_totalSpace.mpr ⟨hβ x₀, hγ x₀⟩
 
-theorem contMDiff_discCircleToSublevel :
+private theorem contMDiff_discCircleToSublevel :
     letI := closedDiscBundleChartedSpace (IB := 𝓘(ℝ, ℝ)) (V := Trivial S1 E2)
       finrank_circle_plane 1 one_pos
     ContMDiff ((𝓡∂ 2).prod (𝓡 1)) (morseModelWithCornersHalfSpace 2) ∞
@@ -74,7 +74,7 @@ theorem contMDiff_discCircleToSublevel :
   · exact (planeComplexIsometry.symm.toContinuousLinearEquiv.toContinuousLinearMap.contMDiff).comp
       (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.contMDiff_disc_val.comp contMDiff_fst)
 
-theorem contMDiff_sublevelToDiscCircle :
+private theorem contMDiff_sublevelToDiscCircle :
     letI := closedDiscBundleChartedSpace (IB := 𝓘(ℝ, ℝ)) (V := Trivial S1 E2)
       finrank_circle_plane 1 one_pos
     ContMDiff (morseModelWithCornersHalfSpace 2) ((𝓡∂ 2).prod (𝓡 1)) ∞
@@ -100,7 +100,7 @@ theorem contMDiff_sublevelToDiscCircle :
       DifferentialGeometry.Topology.ThreeManifold.GraphManifold.unitDiscSet).contMDiff.comp hdisc
   · exact AddCircle.diffeomorphCircle.contMDiff.comp ((Bundle.contMDiff_proj _).comp hval')
 
-def discCircleSublevelDiffeomorph :
+private def discCircleSublevelDiffeomorph :
     letI := closedDiscBundleChartedSpace (IB := 𝓘(ℝ, ℝ)) (V := Trivial S1 E2)
       finrank_circle_plane 1 one_pos
     Diffeomorph ((𝓡∂ 2).prod (𝓡 1)) (morseModelWithCornersHalfSpace 2)

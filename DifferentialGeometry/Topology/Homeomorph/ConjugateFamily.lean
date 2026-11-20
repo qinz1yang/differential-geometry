@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.Homeomorph.Conjugate
 
-@[expose] public section
+public section
 
 open Set Topology
 

@@ -4,7 +4,7 @@ public import Mathlib.Topology.Homeomorph.Defs
 public import Mathlib.Topology.Separation.Hausdorff
 public import Mathlib.Topology.Maps.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Prod
 public import DifferentialGeometry.Topology.Ehresmann.ProperSubmersion
 public import DifferentialGeometry.Topology.Manifold.ChartDisk.Construction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -27,7 +27,7 @@ theorem expNegInvGlue_lt_of_nonneg_of_lt {a b : ℝ} (ha : 0 ≤ a) (hab : a < b
   · simp only [expNegInvGlue, not_le.mpr ha', not_le.mpr hb, ite_false]
     exact Real.exp_lt_exp.mpr (neg_lt_neg ((inv_lt_inv₀ hb ha').mpr hab))
 
-theorem smoothTransition_lt_half {x : ℝ} (hx : x < 1 / 2) : Real.smoothTransition x < 1 / 2 := by
+private theorem smoothTransition_lt_half {x : ℝ} (hx : x < 1 / 2) : Real.smoothTransition x < 1 / 2 := by
   rcases le_or_gt x 0 with h0 | h0
   · rw [Real.smoothTransition.zero_of_nonpos h0]
     norm_num
@@ -35,7 +35,7 @@ theorem smoothTransition_lt_half {x : ℝ} (hx : x < 1 / 2) : Real.smoothTransit
     rw [Real.smoothTransition, div_lt_iff₀ (Real.smoothTransition.pos_denom x)]
     linarith
 
-theorem half_lt_smoothTransition {x : ℝ} (hx : 1 / 2 < x) : 1 / 2 < Real.smoothTransition x := by
+private theorem half_lt_smoothTransition {x : ℝ} (hx : 1 / 2 < x) : 1 / 2 < Real.smoothTransition x := by
   rcases le_or_gt 1 x with h1 | h1
   · rw [Real.smoothTransition.one_of_one_le h1]
     norm_num
@@ -44,7 +44,7 @@ theorem half_lt_smoothTransition {x : ℝ} (hx : 1 / 2 < x) : 1 / 2 < Real.smoot
     rw [Real.smoothTransition, lt_div_iff₀ (Real.smoothTransition.pos_denom x)]
     linarith
 
-theorem bandProfile_side {c ε s₁ s₂ : ℝ} (hε : 0 < ε)
+private theorem bandProfile_side {c ε s₁ s₂ : ℝ} (hε : 0 < ε)
     (h : Real.smoothTransition ((s₁ - c) / ε + 1 / 2) =
       Real.smoothTransition ((s₂ - c) / ε + 1 / 2)) :
     (s₁ < c ↔ s₂ < c) ∧ (s₁ = c ↔ s₂ = c) := by
@@ -129,7 +129,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
 
-theorem exists_diffeomorph_sublevel_of_band_transport
+private theorem exists_diffeomorph_sublevel_of_band_transport
     (g : M × ℝ → ℝ) (hg : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ) ∞ g) (c : ℝ) {ε : ℝ} (hε : 0 < ε)
     (hreg : ∀ τ ∈ Icc (0 : ℝ) 1, ∀ p, |g (p, τ) - c| < ε →
       Surjective (mfderiv I 𝓘(ℝ) (fun z => g (z, τ)) p)) :

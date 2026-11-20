@@ -36,7 +36,7 @@ import all Mathlib.Tactic.NormNum.Result
 import all Mathlib.Tactic.Ring.Basic
 import all Mathlib.Tactic.Ring.Common
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -57,7 +57,7 @@ variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
 
 variable (IB) in
 include IB in
-theorem continuous_fiberNorm : Continuous (fun z : TotalSpace F V => ‖z.2‖) := by
+private theorem continuous_fiberNorm : Continuous (fun z : TotalSpace F V => ‖z.2‖) := by
   have h := (contMDiff_fiberRadiusSquared (IB := IB) (F := F) (V := V)).continuous.sqrt
   simpa only [fiberRadiusSquared, ← norm_eq_sqrt_real_inner] using h
 

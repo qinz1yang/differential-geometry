@@ -13,7 +13,7 @@ public import DifferentialGeometry.Topology.Handle.Manifold
 public import DifferentialGeometry.Topology.Handle.Embedding
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundary
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -43,7 +43,7 @@ def diskProdCoordinates : (ℝ¹ × ℝ²) ≃L[ℝ] EuclideanSpace ℝ (Fin (2 
           (finSumFinEquiv (m := 2) (n := 1))).trans <|
           (EuclideanSpace.equiv (Fin (2 + 1)) ℝ).toLinearEquiv.symm
 
-theorem diskProdCoordinates_apply_zero (p : ℝ¹ × ℝ²) :
+private theorem diskProdCoordinates_apply_zero (p : ℝ¹ × ℝ²) :
     diskProdCoordinates p 0 = p.2 0 := by
   have h : diskProdCoordinates p 0 =
       (LinearEquiv.sumArrowLequivProdArrow (Fin 2) (Fin 1) ℝ ℝ).symm
@@ -58,7 +58,7 @@ theorem diskProdCoordinates_apply_zero (p : ℝ¹ × ℝ²) :
   rw [h, show (finSumFinEquiv (m := 2) (n := 1)).symm (0 : Fin (2 + 1)) = Sum.inl 0 from rfl,
     LinearEquiv.sumArrowLequivProdArrow_symm_apply_inl]
 
-theorem diskProdCoordinates_mem_range_iff {v : ℝ¹ × ℝ²} :
+private theorem diskProdCoordinates_mem_range_iff {v : ℝ¹ × ℝ²} :
     diskProdCoordinates v + 0 ∈ range (𝓡∂ (2 + 1)) ↔ v ∈ range ((𝓡 1).prod (𝓡∂ 2)) := by
   rw [add_zero, ModelWithCorners.range_prod, range_modelWithCornersEuclideanHalfSpace,
     range_modelWithCornersEuclideanHalfSpace]
@@ -76,7 +76,7 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ N] [T2Space N]
   [LocallyCompactSpace N] [SecondCountableTopology N] in
-theorem surjective_mfderiv_sub_const {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F]
+private theorem surjective_mfderiv_sub_const {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {M : Type} [TopologicalSpace M] [ChartedSpace HN M] {f : M → F} {x : M} (c : F)
     (hf : MDifferentiableAt I 𝓘(ℝ, F) f x) (hs : Surjective (mfderiv I 𝓘(ℝ, F) f x)) :
     Surjective (mfderiv I 𝓘(ℝ, F) (fun z => f z - c) x) := by
@@ -340,7 +340,7 @@ theorem exists_diskChart_of_sideBoundary_trivialization
 
 end Kernel
 
-theorem modelCylinder_pair_surjective (z : ℝ² × ℝ¹) (hz : 1 - ‖z.1‖ ^ 2 = 0) :
+private theorem modelCylinder_pair_surjective (z : ℝ² × ℝ¹) (hz : 1 - ‖z.1‖ ^ 2 = 0) :
     Surjective (mfderiv 𝓘(ℝ, ℝ² × ℝ¹) 𝓘(ℝ, ℝ¹ × ℝ)
       (fun y : ℝ² × ℝ¹ => (y.2, 1 - ‖y.1‖ ^ 2)) z) := by
   have hd : HasFDerivAt (fun y : ℝ² × ℝ¹ => (y.2, 1 - ‖y.1‖ ^ 2))

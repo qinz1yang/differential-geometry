@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Ehresmann.CircleBaseHalfChart
 public import DifferentialGeometry.Topology.Ehresmann.CircleBaseLabels
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

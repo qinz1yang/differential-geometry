@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Manifold.ClosedBall
 public import DifferentialGeometry.Topology.VectorBundle.DiscCoreTransport
 public import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Descend
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -51,7 +51,7 @@ theorem contMDiff_trivial_mk_const (b₀ : B) :
   simp only [Trivial.fiberBundle_trivializationAt', Trivial.trivialization_apply]
   exact contMDiffAt_id
 
-def trivialPointDiffeomorph [Subsingleton B] (b₀ : B) :
+@[expose] def trivialPointDiffeomorph [Subsingleton B] (b₀ : B) :
     Diffeomorph (IB.prod 𝓘(ℝ, E)) 𝓘(ℝ, E) (TotalSpace E (Trivial B E)) E ∞ where
   toFun z := z.2
   invFun x := ⟨b₀, x⟩
@@ -89,7 +89,7 @@ theorem exists_euclidean_diffeomorph_totalSpace_of_subsingleton [Subsingleton B]
   exact h.symm
 
 omit [FiniteDimensional ℝ F] in
-theorem exists_closedCell_diffeomorph_normClosedDisc_of_norm_eq [FiniteDimensional ℝ F] {m : ℕ}
+private theorem exists_closedCell_diffeomorph_normClosedDisc_of_norm_eq [FiniteDimensional ℝ F] {m : ℕ}
     (hd : finrank ℝ (EB × F) = m + 1)
     (Φ : Diffeomorph (IB.prod 𝓘(ℝ, F)) 𝓘(ℝ, EuclideanSpace ℝ (Fin (m + 1))) (TotalSpace F V)
       (EuclideanSpace ℝ (Fin (m + 1))) ∞)

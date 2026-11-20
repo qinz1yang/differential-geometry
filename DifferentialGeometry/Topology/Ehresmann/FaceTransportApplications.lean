@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Ehresmann.SublevelTransport
 public import DifferentialGeometry.Topology.Morse.FaceTransport
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

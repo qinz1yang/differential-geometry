@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Connected.Clopen
 public import DifferentialGeometry.Topology.Ehresmann.LocalTriviality
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped ContDiff Manifold Topology
@@ -69,7 +69,7 @@ private def fiberDiffeomorphOfTrivialization (y : N)
   · apply (contMDiff_regularFiber_iff f z.1 hf (fun x _ ↦ hreg x) _).mpr
     exact contMDiff_subtype_val.comp (Θ.contMDiff.comp (contMDiff_id.prodMk contMDiff_const))
 
-theorem eventually_nonempty_diffeomorph_regularFiber
+private theorem eventually_nonempty_diffeomorph_regularFiber
     [T2Space M] [SigmaCompactSpace M] [T2Space N]
     (hproper : IsProperMap f) (y : N) :
     let _ (w : N) := regularFiberChartedSpace f w hf (fun x _ ↦ hreg x)
@@ -82,7 +82,7 @@ theorem eventually_nonempty_diffeomorph_regularFiber
   filter_upwards [Q.isOpen.mem_nhds hy] with z hz
   exact ⟨fiberDiffeomorphOfTrivialization f hf hreg y Q ⟨z, hz⟩ Θ hover⟩
 
-theorem nonempty_diffeomorph_regularFiber_of_mem_connectedComponent
+private theorem nonempty_diffeomorph_regularFiber_of_mem_connectedComponent
     [T2Space M] [SigmaCompactSpace M] [T2Space N]
     (hproper : IsProperMap f) (y z : N) (hz : z ∈ connectedComponent y) :
     let _ (w : N) := regularFiberChartedSpace f w hf (fun x _ ↦ hreg x)

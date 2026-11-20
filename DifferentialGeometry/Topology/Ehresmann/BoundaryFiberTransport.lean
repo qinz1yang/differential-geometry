@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Ehresmann.BoundaryInterval
 public import DifferentialGeometry.Topology.Ehresmann.CompletionFiber
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Topology Manifold
@@ -69,7 +69,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [hI : HasSmoothBoundary E H I] [IsManifold I ∞ M]
 
 set_option backward.isDefEq.respectTransparency false in
-theorem exists_boundary_interval_fiber_transport_by_flow
+private theorem exists_boundary_interval_fiber_transport_by_flow
     {u : M → ℝ} {a b : ℝ} (hab : a < b) (hu : ContMDiff I 𝓘(ℝ) ∞ u)
     (hreg : ∀ x, mfderiv I 𝓘(ℝ) u x ≠ 0)
     (hboundary : ∀ x, I.IsBoundaryPoint x → u x = a ∨ u x = b)

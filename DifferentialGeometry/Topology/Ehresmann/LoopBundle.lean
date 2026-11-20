@@ -5,7 +5,7 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import DifferentialGeometry.Topology.Ehresmann.FibreProjectionOpen
 public import DifferentialGeometry.Topology.Connected.OpenMap
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

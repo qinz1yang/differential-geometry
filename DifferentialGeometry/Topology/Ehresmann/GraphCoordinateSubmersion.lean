@@ -43,7 +43,7 @@ public import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
 public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Composition
 public import DifferentialGeometry.Geometry.TensorField.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -105,7 +105,7 @@ theorem surjective_mfderiv_graphCoord (f : M → H) (hf : ContMDiff I 𝓘(ℝ, 
   rw [ContinuousLinearMap.comp_apply, hzero v, map_zero]
   rfl
 
-theorem clm_eq_zero_of_comp_surjective {E₁ F₁ G₁ : Type*} [TopologicalSpace E₁]
+private theorem clm_eq_zero_of_comp_surjective {E₁ F₁ G₁ : Type*} [TopologicalSpace E₁]
     [AddCommGroup E₁] [Module ℝ E₁] [TopologicalSpace F₁] [AddCommGroup F₁] [Module ℝ F₁]
     [TopologicalSpace G₁] [AddCommGroup G₁] [Module ℝ G₁] (L₁ : F₁ →L[ℝ] G₁) (L₂ : E₁ →L[ℝ] F₁)
     (hs : Surjective L₂) (h : L₁.comp L₂ = 0) : L₁ = 0 := by

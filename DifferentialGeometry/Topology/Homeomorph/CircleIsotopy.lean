@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.Homeomorph.AffinePeriodic
 public import DifferentialGeometry.Topology.LoopSpace.CircleLiftOrientation
 
-@[expose] public section
+public section
 
 open Set
 

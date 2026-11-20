@@ -4,7 +4,7 @@ public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -180,7 +180,7 @@ theorem pwAffine_of_ge (hρ : a < ρ) {u : ℝ} (hu : ρ ≤ u) :
   field_simp [(sub_pos.mpr hρ).ne']
   ring
 
-theorem pwAffine_inv (hρa : a < ρ) (hρb : ρ < b) (hka : a < k) (hkb : k < b) (u : ℝ) :
+private theorem pwAffine_inv (hρa : a < ρ) (hρb : ρ < b) (hka : a < k) (hkb : k < b) (u : ℝ) :
     pwAffine a b k ρ (pwAffine a b ρ k u) = u := by
   rcases le_total u ρ with hu | hu
   · have hP : pwAffine a b ρ k u ≤ k := by
@@ -229,12 +229,12 @@ theorem pwAffine_right (hρa : a < ρ) (hρb : ρ < b) : pwAffine a b ρ k b = b
   field_simp [(sub_pos.mpr hρb).ne']
   ring
 
-theorem pwAffine_center (hρa : a < ρ) : pwAffine a b ρ k ρ = k := by
+private theorem pwAffine_center (hρa : a < ρ) : pwAffine a b ρ k ρ = k := by
   rw [pwAffine_of_le le_rfl]
   field_simp [(sub_pos.mpr hρa).ne']
   ring
 
-theorem pwAffine_mem_Icc (hρa : a < ρ) (hρb : ρ < b) (hka : a < k) (hkb : k < b) {u : ℝ}
+private theorem pwAffine_mem_Icc (hρa : a < ρ) (hρb : ρ < b) (hka : a < k) (hkb : k < b) {u : ℝ}
     (hu : u ∈ Icc a b) : pwAffine a b ρ k u ∈ Icc a b := by
   have hm := (strictMono_pwAffine hρa hρb hka hkb).monotone
   constructor
@@ -243,7 +243,7 @@ theorem pwAffine_mem_Icc (hρa : a < ρ) (hρb : ρ < b) (hka : a < k) (hkb : k 
   · have h1 := hm hu.2
     rwa [pwAffine_right hρa hρb] at h1
 
-theorem abs_pwAffine_sub_le (hρa : a < ρ) (hρb : ρ < b) {u : ℝ} (hu : u ∈ Icc a b) :
+private theorem abs_pwAffine_sub_le (hρa : a < ρ) (hρb : ρ < b) {u : ℝ} (hu : u ∈ Icc a b) :
     |pwAffine a b ρ k u - u| ≤ |k - ρ| := by
   rcases le_total u ρ with h | h
   · rw [pwAffine_of_le h]

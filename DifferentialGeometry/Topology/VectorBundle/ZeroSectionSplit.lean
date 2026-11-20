@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.VectorBundle.Basic
 public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -110,7 +110,7 @@ theorem zeroSectionVerticalDerivative_chart (b y : B) (v : V y)
   exact hval.symm
 
 omit [FiniteDimensional ℝ F] [IB.Boundaryless] in
-theorem zeroSectionDerivative_chart (b y : B) (w : TangentSpace IB y)
+private theorem zeroSectionDerivative_chart (b y : B) (w : TangentSpace IB y)
     (he : y ∈ (trivializationAt F V b).baseSet) (hc : y ∈ (chartAt HB b).source) :
     mfderiv (IB.prod 𝓘(ℝ, F)) 𝓘(ℝ, EB × F)
       (extChartAt (IB.prod 𝓘(ℝ, F)) (zeroSection F V b)) (zeroSection F V y)
@@ -170,7 +170,7 @@ theorem zeroSectionTangentSplit_chart (b y : B) (v : V y) (w : TangentSpace IB y
   exact Prod.ext (zero_add _) (add_zero _)
 
 omit [FiniteDimensional ℝ F] [IB.Boundaryless] in
-theorem zeroSectionTangentSplit_apply (b : B) (v : V b) (w : TangentSpace IB b) :
+private theorem zeroSectionTangentSplit_apply (b : B) (v : V b) (w : TangentSpace IB b) :
     zeroSectionTangentSplit (F := F) (IB := IB) (V := V) b (v, w) =
       (w, (trivializationAt F V b).continuousLinearMapAt ℝ b v) := by
   have h := zeroSectionTangentSplit_chart b b v w

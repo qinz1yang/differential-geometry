@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.OpenSubtypeDifferential
 public import DifferentialGeometry.Topology.Manifold.OpenTarget
 public import DifferentialGeometry.Geometry.Submersion.VectorFieldLift
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -18,7 +18,7 @@ namespace DifferentialGeometry.Topology.Ehresmann
 
 open DifferentialGeometry.Analysis.ODE
 
-theorem exists_scalar_window_field {a' b' α β : ℝ} (hab : α ≤ β) (ha : a' < α)
+private theorem exists_scalar_window_field {a' b' α β : ℝ} (hab : α ≤ β) (ha : a' < α)
     (hb : β < b') :
     ∃ (Z : Cₛ^∞⟮𝓘(ℝ); ℝ, TangentSpace 𝓘(ℝ)⟯) (A B : ℝ),
       IsCompact (tsupport Z) ∧ tsupport Z ⊆ Ioo a' b' ∧ A < α ∧ β < B ∧

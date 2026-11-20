@@ -3,7 +3,7 @@ module
 public import Mathlib.LinearAlgebra.Orientation
 public import Mathlib.Basic.Real.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 namespace DifferentialGeometry.VectorBundle

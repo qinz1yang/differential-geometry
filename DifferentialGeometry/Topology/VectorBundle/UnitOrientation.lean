@@ -4,7 +4,7 @@ public import Mathlib.Topology.Homeomorph.Defs
 public import DifferentialGeometry.Topology.VectorBundle.Orientation.Transport
 public import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -29,7 +29,7 @@ def unitOrientation (hW : finrank ℝ W = 1) (u : {u : W // ‖u‖ = 1}) :
 
 variable {hW : finrank ℝ W = 1}
 
-theorem unitOrientation_neg (u : {u : W // ‖u‖ = 1}) :
+private theorem unitOrientation_neg (u : {u : W // ‖u‖ = 1}) :
     unitOrientation hW ⟨-u.val, by simpa using u.property⟩ = -unitOrientation hW u := by
   let b := basisSingleton (Fin 1) hW u.val (unit_nonzero u)
   have hb : basisSingleton (Fin 1) hW (-u.val)
@@ -43,7 +43,7 @@ theorem unitOrientation_neg (u : {u : W // ‖u‖ = 1}) :
   change (basisSingleton (Fin 1) hW (-u.val) _).orientation = -b.orientation
   rw [hb, Basis.orientation_neg_single]
 
-theorem unitOrientation_bijective (hW : finrank ℝ W = 1) :
+private theorem unitOrientation_bijective (hW : finrank ℝ W = 1) :
     Function.Bijective (unitOrientation hW) := by
   constructor
   · intro u v huv
@@ -61,7 +61,7 @@ theorem unitOrientation_bijective (hW : finrank ℝ W = 1) :
       rw [unitOrientation_neg (hW := hW) ⟨u, hu⟩]
       exact ho.symm
 
-def unitOrientationEquiv (hW : finrank ℝ W = 1) :
+private def unitOrientationEquiv (hW : finrank ℝ W = 1) :
     {u : W // ‖u‖ = 1} ≃ Orientation ℝ W (Fin 1) :=
   Equiv.ofBijective (unitOrientation hW) (unitOrientation_bijective hW)
 

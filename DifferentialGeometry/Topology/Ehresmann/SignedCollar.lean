@@ -4,7 +4,7 @@ public import Mathlib.Topology.OpenPartialHomeomorph.Basic
 public import Mathlib.Tactic.Linarith
 public import DifferentialGeometry.Topology.Ehresmann.IntervalCompletionSpace
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Topology

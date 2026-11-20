@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 public import DifferentialGeometry.Topology.Manifold.BoundaryExtrema
 public import DifferentialGeometry.Topology.Morse.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

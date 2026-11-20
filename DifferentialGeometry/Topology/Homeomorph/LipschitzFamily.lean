@@ -7,14 +7,14 @@ module
 
 public import DifferentialGeometry.Topology.Diffeomorph.Perturbation
 
-@[expose] public section
+public section
 
 open Filter Topology
 open scoped ContDiff NNReal
 
 namespace Homeomorph
 
-theorem continuous_symm_of_uniform_antilipschitz
+private theorem continuous_symm_of_uniform_antilipschitz
     {P X Y : Type*} [TopologicalSpace P] [PseudoMetricSpace X] [PseudoMetricSpace Y]
     (e : P → X ≃ₜ Y) (he : Continuous (fun z : P × X => e z.1 z.2))
     (C : ℝ≥0) (hC : ∀ p, AntilipschitzWith C (e p)) :

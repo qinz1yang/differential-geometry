@@ -7,7 +7,7 @@ public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import DifferentialGeometry.Topology.MetricSpace.CompactMargin
 public import DifferentialGeometry.Geometry.Submersion.Open
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

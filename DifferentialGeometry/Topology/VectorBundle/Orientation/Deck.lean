@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.VectorBundle.Orientation.Cover
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Bundle
@@ -14,7 +14,7 @@ variable {n : ℕ} {B F J : Type*} [TopologicalSpace B]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 attribute [local instance] orientationTopology
 
-def orientationDeck (Z : VectorBundleCore ℝ B F J) (hdim : Module.finrank ℝ F = n)
+@[expose] def orientationDeck (Z : VectorBundleCore ℝ B F J) (hdim : Module.finrank ℝ F = n)
     (z : (orientationCore Z hdim).TotalSpace) : (orientationCore Z hdim).TotalSpace :=
   ⟨z.proj, @Neg.neg (Orientation ℝ F (Fin n)) inferInstance z.snd⟩
 
@@ -33,7 +33,7 @@ theorem orientationDeck_ne_self (Z : VectorBundleCore ℝ B F J)
     (w.snd : Orientation ℝ F (Fin n))) h
   exact Module.Ray.ne_neg_self z.snd hh.symm
 
-theorem orientationDeck_chart (Z : VectorBundleCore ℝ B F J)
+private theorem orientationDeck_chart (Z : VectorBundleCore ℝ B F J)
     (hdim : Module.finrank ℝ F = n) (i : J) (z : (orientationCore Z hdim).TotalSpace) :
     ((orientationCore Z hdim).localTriv i (orientationDeck Z hdim z)).2 =
       -((orientationCore Z hdim).localTriv i z).2 := by

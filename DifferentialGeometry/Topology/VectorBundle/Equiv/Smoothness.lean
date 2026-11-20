@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Hom
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 
-@[expose] public section
+public section
 
 noncomputable section
 

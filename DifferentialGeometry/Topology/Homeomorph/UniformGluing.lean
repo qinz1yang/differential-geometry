@@ -9,7 +9,7 @@ public import Mathlib.Topology.UniformSpace.UniformApproximation
 public import Mathlib.Topology.MetricSpace.Bounded
 public import DifferentialGeometry.Topology.Homeomorph.DisjointGluing
 
-@[expose] public section
+public section
 
 open Set Filter Topology Uniformity
 

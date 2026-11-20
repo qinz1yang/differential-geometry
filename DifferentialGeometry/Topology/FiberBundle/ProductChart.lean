@@ -4,7 +4,7 @@ public import Mathlib.Topology.Basic
 public import Mathlib.Topology.Constructions.SumProd
 public import Mathlib.Topology.Defs.Induced
 
-@[expose] public section
+public section
 
 noncomputable section
 

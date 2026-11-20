@@ -4,7 +4,7 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import DifferentialGeometry.Topology.Ehresmann.BundleOverArc
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -25,7 +25,7 @@ section Arc
 variable {E Q Wt H : Type*} [TopologicalSpace E] [TopologicalSpace Q] [TopologicalSpace Wt]
   [TopologicalSpace H] {X : Set Wt} {f : Wt → H} {Bs : Set H} {a : ℝ → H}
 
-theorem exists_localTriv_over_arc (ha : ContinuousOn a (Icc 0 1)) (hai : InjOn a (Icc 0 1))
+private theorem exists_localTriv_over_arc (ha : ContinuousOn a (Icc 0 1)) (hai : InjOn a (Icc 0 1))
     (haB : a '' Icc 0 1 ⊆ Bs)
     (hchart : ∀ y ∈ a '' Icc 0 1, ∃ (σ : E → H) (φ : E × Q → Wt) (O : Set H) (x₀ : E),
       σ x₀ = y ∧ IsEmbedding σ ∧ IsOpen O ∧ range σ = Bs ∩ O ∧ Continuous φ ∧ Injective φ ∧

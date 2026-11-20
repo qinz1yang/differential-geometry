@@ -8,7 +8,7 @@ module
 public import Mathlib.Topology.UnitInterval
 public import DifferentialGeometry.Topology.Homeomorph.SphereExtension
 
-@[expose] public section
+public section
 
 open Set Metric Filter Topology
 
@@ -41,7 +41,7 @@ theorem continuous_sphereRadialHomeomorph_family {T : Type*} [TopologicalSpace T
       (continuous_snd.norm.continuousAt (x := p))
   · exact hc.continuousAt ((isOpen_ne_fun continuous_snd continuous_const).mem_nhds hp)
 
-noncomputable def sphereFamilyHomeomorph
+@[expose] noncomputable def sphereFamilyHomeomorph
     (H : ℝ → sphere (0 : E) 1 ≃ₜ sphere (0 : F) 1)
     (hH : Continuous (fun p : ℝ × sphere (0 : E) 1 => H p.1 p.2))
     (hHi : Continuous (fun p : ℝ × sphere (0 : F) 1 => (H p.1).symm p.2)) : E ≃ₜ F where
@@ -60,7 +60,7 @@ noncomputable def sphereFamilyHomeomorph
   continuous_invFun := (continuous_sphereRadialHomeomorph_family (fun r => (H r).symm) hHi).comp
     (continuous_norm.prodMk continuous_id)
 
-theorem sphereFamilyHomeomorph_apply
+private theorem sphereFamilyHomeomorph_apply
     (H : ℝ → sphere (0 : E) 1 ≃ₜ sphere (0 : F) 1)
     (hH : Continuous (fun p : ℝ × sphere (0 : E) 1 => H p.1 p.2))
     (hHi : Continuous (fun p : ℝ × sphere (0 : F) 1 => (H p.1).symm p.2)) (x : E) :

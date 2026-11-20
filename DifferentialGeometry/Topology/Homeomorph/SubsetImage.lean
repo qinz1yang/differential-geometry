@@ -8,7 +8,7 @@ module
 public import Mathlib.Topology.Separation.Hausdorff
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
 
-@[expose] public section
+public section
 
 open Set
 

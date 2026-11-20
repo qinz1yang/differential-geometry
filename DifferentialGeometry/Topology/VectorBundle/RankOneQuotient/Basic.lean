@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import DifferentialGeometry.Topology.VectorBundle.FrameTrivialization
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -58,7 +58,7 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [∀ b, NormedAddCommGroup (V b)] [∀ b, InnerProductSpace ℝ (V b)]
   [FiberBundle F V] [VectorBundle ℝ F V]
 
-def rankOneParam {S : Type*} (ν : S → TotalSpace F V) (q : S × ℝ) : TotalSpace F V :=
+@[expose] def rankOneParam {S : Type*} (ν : S → TotalSpace F V) (q : S × ℝ) : TotalSpace F V :=
   ⟨(ν q.1).proj, q.2 • (ν q.1).2⟩
 
 omit [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace B]

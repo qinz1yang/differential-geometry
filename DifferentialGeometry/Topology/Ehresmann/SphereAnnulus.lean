@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Ehresmann.BoundaryLevelTransport
 public import DifferentialGeometry.Topology.Ehresmann.SphereBoundaryDegree
 public import DifferentialGeometry.Topology.Ehresmann.SphereProductData
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Topology Manifold

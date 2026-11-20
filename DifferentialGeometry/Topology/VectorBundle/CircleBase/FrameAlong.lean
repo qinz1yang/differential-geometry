@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.Manifold.AddCircle
 public import DifferentialGeometry.Topology.VectorBundle.CircleBase.PlaneFrames
 public import DifferentialGeometry.Topology.VectorBundle.FrameTrivialization
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -85,7 +85,7 @@ theorem contMDiffAt_along_planeRot {u : Fin 2 → (t : ℝ) → V t} {θ : ℝ �
 
 omit [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℝ)]
   [IsContMDiffRiemannianBundle 𝓘(ℝ, ℝ) ∞ F V] in
-theorem contMDiffAt_along_planeFlip {u : Fin 2 → (t : ℝ) → V t} {t₀ : ℝ}
+private theorem contMDiffAt_along_planeFlip {u : Fin 2 → (t : ℝ) → V t} {t₀ : ℝ}
     (hu : ∀ i, ContMDiffAt 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, F)) ∞
       (fun t : ℝ => (⟨(t : AddCircle (1 : ℝ)), u i t⟩ : TotalSpace F V)) t₀) (j : Fin 2) :
     ContMDiffAt 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, F)) ∞
@@ -130,7 +130,7 @@ theorem finiteDimensional_fiber_of_two (hF : Module.finrank ℝ F = 2) (b : AddC
     FiniteDimensional ℝ (V b) :=
   Module.finite_of_finrank_eq_succ (finrank_fiber_eq_two hF b)
 
-theorem exists_orthonormal_along_near (hF : Module.finrank ℝ F = 2) (t₀ : ℝ) :
+private theorem exists_orthonormal_along_near (hF : Module.finrank ℝ F = 2) (t₀ : ℝ) :
     ∃ U : Set ℝ, IsOpen U ∧ t₀ ∈ U ∧ ∃ u : Fin 2 → (t : ℝ) → V t,
       (∀ i, ContMDiffOn 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, F)) ∞
         (fun t : ℝ => (⟨(t : AddCircle (1 : ℝ)), u i t⟩ : TotalSpace F V)) U) ∧
@@ -412,7 +412,7 @@ private theorem exists_align_along_of_pos (hF : Module.finrank ℝ F = 2) {U : S
 
 omit [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℝ)]
   [IsContMDiffRiemannianBundle 𝓘(ℝ, ℝ) ∞ F V] in
-theorem exists_align_along (hF : Module.finrank ℝ F = 2) {U : Set ℝ} (hU : IsOpen U)
+private theorem exists_align_along (hF : Module.finrank ℝ F = 2) {U : Set ℝ} (hU : IsOpen U)
     {v : Fin 2 → (t : ℝ) → V t}
     (hv : ∀ i, ContMDiffOn 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, F)) ∞
       (fun t : ℝ => (⟨(t : AddCircle (1 : ℝ)), v i t⟩ : TotalSpace F V)) U)

@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import Mathlib.Topology.Homeomorph.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -13,7 +13,7 @@ universe u
 
 open Set Metric
 
-theorem exists_homeomorph_extend_of_dist_lt_infDist {X : Type u} [MetricSpace X] {V : Set X}
+private theorem exists_homeomorph_extend_of_dist_lt_infDist {X : Type u} [MetricSpace X] {V : Set X}
     (g : V ≃ₜ V) (hg : ∀ x : V, dist (g x : X) x < Metric.infDist (x : X) Vᶜ) :
     ∃ G : X → X, Continuous G ∧ (∀ x : V, G x = g x) ∧ Set.EqOn G id Vᶜ := by
   classical

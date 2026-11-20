@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Constructions
 public import Mathlib.Topology.Maps.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -14,7 +14,7 @@ namespace DifferentialGeometry.Topology
 variable {E Q Wt H : Type*} [TopologicalSpace E] [TopologicalSpace Q] [TopologicalSpace Wt]
   [TopologicalSpace H]
 
-theorem exists_open_nbhd_image_fibreProj {X : Set Wt} {f : Wt → H} {Bs C : Set H}
+private theorem exists_open_nbhd_image_fibreProj {X : Set Wt} {f : Wt → H} {Bs C : Set H}
     (hCB : C ⊆ Bs)
     (hchart : ∀ y ∈ C, ∃ (σ : E → H) (φ : E × Q → Wt) (O : Set H) (x₀ : E), σ x₀ = y ∧
       IsEmbedding σ ∧ IsOpen O ∧ range σ = Bs ∩ O ∧ Continuous φ ∧

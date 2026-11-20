@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Compactness.LocallyCompact
 public import DifferentialGeometry.Topology.Ehresmann.BandMargin
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Submersion.BaseDifferential
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

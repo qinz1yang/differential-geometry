@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Topology.Homeomorph.Lemmas
 
-@[expose] public section
+public section
 
 open Set
 
@@ -11,7 +11,7 @@ namespace Homeomorph
 variable {N L X : Type*} [TopologicalSpace N] [TopologicalSpace L] [TopologicalSpace X]
   [PartialOrder L] {a : L} {S : Set X}
 
-noncomputable def restrictProdIoi (E : N × Ici a ≃ₜ S)
+@[expose] noncomputable def restrictProdIoi (E : N × Ici a ≃ₜ S)
     (hfront : frontier S = range (fun p => (E (p, ⟨a, le_rfl⟩) : X))) :
     N × Ioi a ≃ₜ interior S := by
   have hboundary (x : N × Ici a) : (E x : X) ∈ frontier S ↔ (x.2 : L) = a := by

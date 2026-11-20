@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.Diffeomorph
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 public import Mathlib.Geometry.Manifold.Instances.Icc
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -19,7 +19,7 @@ variable {HF : Type*} [TopologicalSpace HF]
 variable {F : Type*} [TopologicalSpace F] [ChartedSpace HF F]
 variable {IF : ModelWithCorners ℝ E HF}
 
-def isotopyTrackDiffeomorph
+@[expose] def isotopyTrackDiffeomorph
     (A Ainv : Set.Icc (0 : ℝ) 1 → F → F)
     (hleft : ∀ t x, Ainv t (A t x) = x)
     (hright : ∀ t x, A t (Ainv t x) = x)
@@ -73,7 +73,7 @@ theorem isotopyTrackDiffeomorph_symm_apply
       (Ainv p.2 p.1, p.2) :=
   rfl
 
-def endpointCorrectedProduct
+@[expose] def endpointCorrectedProduct
     {EW : Type*} [NormedAddCommGroup EW] [NormedSpace ℝ EW]
     {HW : Type*} [TopologicalSpace HW]
     {W : Type*} [TopologicalSpace W] [ChartedSpace HW W]

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Embedding.Diffeomorph
 public import DifferentialGeometry.Topology.Handle.Manifold
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.LevelInvariance
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -23,7 +23,7 @@ variable {E F H Y : Type*}
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace Y] [ChartedSpace H Y] [IsManifold I ∞ Y]
 
-theorem exists_compact_faceTrace_rankNeighborhoods_exact
+private theorem exists_compact_faceTrace_rankNeighborhoods_exact
     (h : Y × ℝ → F) (T : Y × ℝ → ℝ)
     (hh : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ, F) ∞ h)
     (hT : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ) ∞ T) (a : F) (c : ℝ)

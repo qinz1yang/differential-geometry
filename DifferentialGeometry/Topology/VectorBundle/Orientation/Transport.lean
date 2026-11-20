@@ -5,7 +5,7 @@ public import Mathlib.Topology.LocallyConstant.Basic
 public import Mathlib.Basic.Real.Sign
 public import DifferentialGeometry.Topology.VectorBundle.Orientation.Classes
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped Topology
@@ -16,7 +16,7 @@ variable {n : ℕ}
 variable {V X : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [FiniteDimensional ℝ V] [TopologicalSpace X]
 
-@[instance_reducible]
+@[expose, instance_reducible]
 def orientationTopology : TopologicalSpace (Orientation ℝ V (Fin n)) := ⊥
 
 attribute [local instance] orientationTopology

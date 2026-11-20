@@ -3,7 +3,7 @@ module
 public import Mathlib.RepresentationTheory.Continuous.Basic
 public import DifferentialGeometry.Topology.FiberBundle.Associated.FiberBundle
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -16,7 +16,7 @@ variable {k G B W : Type*} [NontriviallyNormedField k] [Group G]
   {P : B → Type*} [∀ x, Torsor G (P x)] [∀ x, TopologicalSpace (P x)]
   [TopologicalSpace (TotalSpace G P)] [FiberBundle G P] [IsPrincipalBundle P]
 
-def associatedVectorPrebundle (ρ : ContRepresentation k G W)
+@[expose] def associatedVectorPrebundle (ρ : ContRepresentation k G W)
     (hρ : Continuous (fun g => ρ g)) :
     VectorPrebundle k W (fun x => P x →ₑ[ρ.toRepresentation] W) where
   __ := ρ.toRepresentation.associatedFiberPrebundle

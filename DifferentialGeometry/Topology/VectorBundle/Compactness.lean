@@ -4,7 +4,7 @@ public import Mathlib.Topology.VectorBundle.Riemannian
 public import Mathlib.Topology.MetricSpace.ProperSpace
 public import Mathlib.Topology.Compactness.Compact
 
-@[expose] public section
+public section
 
 noncomputable section
 

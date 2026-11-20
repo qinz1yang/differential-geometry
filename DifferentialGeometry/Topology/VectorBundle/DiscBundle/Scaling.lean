@@ -4,7 +4,7 @@ public import Mathlib.Analysis.InnerProductSpace.Defs
 public import Mathlib.Topology.VectorBundle.Basic
 public import DifferentialGeometry.Topology.VectorBundle.Homotopy
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -49,7 +49,7 @@ variable {B : Type*} [TopologicalSpace B]
   [∀ b, NormedAddCommGroup (V b)] [∀ b, NormedSpace ℝ (V b)]
   [FiberBundle F V] [VectorBundle ℝ F V]
 
-def sphereBundleScaleHomeomorph (c : ℝ) (hc : 0 < c) :
+@[expose] def sphereBundleScaleHomeomorph (c : ℝ) (hc : 0 < c) :
     {z : TotalSpace F V // ‖z.2‖ = 1} ≃ₜ {z : TotalSpace F V // ‖z.2‖ = c} :=
   { toFun := fun z => ⟨⟨z.val.proj, c • z.val.2⟩, by
       change ‖c • z.val.2‖ = c
@@ -87,7 +87,7 @@ section Transported
 
 variable {N : Type*} [TopologicalSpace N]
 
-def sphereBundleTransportHomeomorph (e : TotalSpace F V ≃ₜ N) (c : ℝ) (hc : 0 < c) :
+@[expose] def sphereBundleTransportHomeomorph (e : TotalSpace F V ≃ₜ N) (c : ℝ) (hc : 0 < c) :
     {z : TotalSpace F V // ‖z.2‖ = 1} ≃ₜ {x : N // ‖(e.symm x).2‖ = c} :=
   (sphereBundleScaleHomeomorph c hc).trans
     { toFun := fun z => ⟨e z.val, by

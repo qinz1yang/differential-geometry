@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.Defs
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import Mathlib.Topology.Algebra.Support
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

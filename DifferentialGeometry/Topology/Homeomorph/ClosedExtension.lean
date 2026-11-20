@@ -11,7 +11,7 @@ import all Mathlib.Data.FunLike.Basic
 import all Mathlib.Data.FunLike.Equiv
 import all Mathlib.Order.Notation
 
-@[expose] public section
+public section
 
 open Set Topology
 
@@ -31,7 +31,7 @@ private theorem extendByIdMap_of_notMem (e : P ≃ₜ P) {x : X} (hx : x ∉ P) 
     extendByIdMap e x = x := by
   simp only [extendByIdMap, dite_eq_right hx]
 
-theorem continuous_extendByIdMap (e : P ≃ₜ P) (hP : IsClosed P)
+private theorem continuous_extendByIdMap (e : P ≃ₜ P) (hP : IsClosed P)
     (hfix : ∀ x : P, (x : X) ∈ frontier P → e x = x) : Continuous (extendByIdMap e) := by
   have hcontP : ContinuousOn (extendByIdMap e) P := by
     rw [continuousOn_iff_continuous_domRestrict]
@@ -57,7 +57,7 @@ theorem continuous_extendByIdMap (e : P ≃ₜ P) (hP : IsClosed P)
   have h := hcontP.union_of_isClosed hcontC hP isClosed_closure
   rwa [hcover, continuousOn_univ] at h
 
-theorem leftInverse_extendByIdMap (e : P ≃ₜ P) :
+private theorem leftInverse_extendByIdMap (e : P ≃ₜ P) :
     Function.LeftInverse (extendByIdMap e.symm) (extendByIdMap e) := by
   intro x
   by_cases hx : x ∈ P

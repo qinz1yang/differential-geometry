@@ -4,7 +4,7 @@ public import Mathlib.Topology.Algebra.Module.Equiv
 public import DifferentialGeometry.Topology.FiberBundle.Associated.Equivariant
 public import DifferentialGeometry.Topology.GroupAction.Hom
 
-@[expose] public section
+public section
 
 open Set
 
@@ -13,7 +13,7 @@ namespace MulActionHom
 variable {G N P W : Type*} [Group G] [Monoid N] [Torsor G P] [MulAction N W]
   [TopologicalSpace W]
 
-def evalHomeomorph (φ : G →* N) (hφ : ∀ g, Continuous (fun w : W => φ g • w)) (p : P) :
+@[expose] def evalHomeomorph (φ : G →* N) (hφ : ∀ g, Continuous (fun w : W => φ g • w)) (p : P) :
     (P →ₑ[φ] W) ≃ₜ W where
   __ := evalEquiv φ p
   continuous_toFun := continuous_eval p
@@ -60,7 +60,7 @@ section Group
 variable {k G P W : Type*} [Semiring k] [Group G] [Torsor G P]
   [AddCommMonoid W] [Module k W] [TopologicalSpace W]
 
-def evalContinuousLinearEquiv (ρ : Representation k G W) (hρ : ∀ g, Continuous (ρ g))
+@[expose] def evalContinuousLinearEquiv (ρ : Representation k G W) (hρ : ∀ g, Continuous (ρ g))
     (p : P) : (P →ₑ[ρ] W) ≃L[k] W where
   __ := ρ.evalLinearEquiv p
   continuous_toFun := MulActionHom.continuous_eval p

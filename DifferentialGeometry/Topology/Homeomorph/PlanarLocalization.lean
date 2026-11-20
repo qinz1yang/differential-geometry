@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.Homeomorph.JordanDiskMove
 public import DifferentialGeometry.Topology.Homeomorph.PlanarExtension
 public import DifferentialGeometry.Topology.Homeomorph.PlanarSphereExtension
 
-@[expose] public section
+public section
 
 open Set Metric Filter Topology Schoenflies
 open DifferentialGeometry.Topology
@@ -30,7 +30,7 @@ private theorem image_closedBall_zero_of_norm
     rw [g.apply_symm_apply] at h
     simpa only [mem_closedBall, dist_zero_right, ← h] using hy
 
-theorem exists_supported_eqOn_closedBall_or_reflection (f : Plane ≃ₜ Plane) :
+private theorem exists_supported_eqOn_closedBall_or_reflection (f : Plane ≃ₜ Plane) :
     ∃ L : Plane ≃ₗᵢ[ℝ] Plane,
       (L = LinearIsometryEquiv.refl ℝ _ ∨ L = planarReflection) ∧
       ∃ g : Plane ≃ₜ Plane, ∃ R > 0,

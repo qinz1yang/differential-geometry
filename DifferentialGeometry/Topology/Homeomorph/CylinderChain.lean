@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.ClosedCover
 public import DifferentialGeometry.Topology.LocallyFinite.Superlevel
 public import Mathlib.Analysis.Convolution
 
-@[expose] public section
+public section
 
 open Set Filter
 open scoped Topology

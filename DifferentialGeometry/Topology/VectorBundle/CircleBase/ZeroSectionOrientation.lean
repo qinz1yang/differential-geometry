@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.Manifold.SmoothOrientation
 public import DifferentialGeometry.Topology.VectorBundle.CircleBase.FrameAlong
 public import DifferentialGeometry.Topology.VectorBundle.CircleBase.OrientationSign
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -63,7 +63,7 @@ def verticalTangent (b : AddCircle (1 : ℝ)) (v : V b) : ℝ × F :=
   mfderiv 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, F)) (fun s : ℝ => (⟨b, s • v⟩ : TotalSpace F V)) 0 (1 : ℝ)
 
 omit [FiniteDimensional ℝ F] [IsContMDiffRiemannianBundle 𝓘(ℝ, ℝ) ∞ F V] in
-theorem mfderiv_extChartAt_circleZeroTangent (p : TotalSpace F V) (t : ℝ)
+private theorem mfderiv_extChartAt_circleZeroTangent (p : TotalSpace F V) (t : ℝ)
     (he : ((t : ℝ) : AddCircle (1 : ℝ)) ∈ (trivializationAt F V p.proj).baseSet)
     (hc : ((t : ℝ) : AddCircle (1 : ℝ)) ∈ (chartAt ℝ p.proj).source) :
     mfderiv (𝓘(ℝ, ℝ).prod 𝓘(ℝ, F)) 𝓘(ℝ, ℝ × F) (extChartAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, F)) p)
@@ -137,7 +137,7 @@ theorem mfderiv_extChartAt_verticalTangent (p : TotalSpace F V) {b : AddCircle (
 
 omit [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℝ)]
   [IsContMDiffRiemannianBundle 𝓘(ℝ, ℝ) ∞ F V] in
-theorem deriv_extChartAt_coe_ne_zero (b₀ : AddCircle (1 : ℝ)) {t : ℝ}
+private theorem deriv_extChartAt_coe_ne_zero (b₀ : AddCircle (1 : ℝ)) {t : ℝ}
     (hc : ((t : ℝ) : AddCircle (1 : ℝ)) ∈ (chartAt ℝ b₀).source) :
     deriv (fun s : ℝ => extChartAt 𝓘(ℝ, ℝ) b₀ ((s : ℝ) : AddCircle (1 : ℝ))) t ≠ 0 := by
   let ψ : ℝ → ℝ := fun s => extChartAt 𝓘(ℝ, ℝ) b₀ ((s : ℝ) : AddCircle (1 : ℝ))
@@ -166,7 +166,7 @@ theorem deriv_extChartAt_coe_ne_zero (b₀ : AddCircle (1 : ℝ)) {t : ℝ}
 
 omit [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℝ)]
   [IsContMDiffRiemannianBundle 𝓘(ℝ, ℝ) ∞ F V] in
-theorem continuousOn_deriv_extChartAt_coe (b₀ : AddCircle (1 : ℝ)) :
+private theorem continuousOn_deriv_extChartAt_coe (b₀ : AddCircle (1 : ℝ)) :
     ContinuousOn (deriv (fun s : ℝ => extChartAt 𝓘(ℝ, ℝ) b₀ ((s : ℝ) : AddCircle (1 : ℝ))))
       ((fun s : ℝ => ((s : ℝ) : AddCircle (1 : ℝ))) ⁻¹' (chartAt ℝ b₀).source) := by
   have hO : IsOpen ((fun s : ℝ => ((s : ℝ) : AddCircle (1 : ℝ))) ⁻¹' (chartAt ℝ b₀).source) :=
@@ -178,13 +178,13 @@ theorem continuousOn_deriv_extChartAt_coe (b₀ : AddCircle (1 : ℝ)) :
 
 omit [FiniteDimensional ℝ F] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℝ)]
   [IsContMDiffRiemannianBundle 𝓘(ℝ, ℝ) ∞ F V] in
-theorem verticalTangent_cast {b b' : AddCircle (1 : ℝ)} (h : b = b') (v : V b) :
+private theorem verticalTangent_cast {b b' : AddCircle (1 : ℝ)} (h : b = b') (v : V b) :
     verticalTangent F b' (cast (congrArg V h) v) = verticalTangent F b v := by
   subst h
   rfl
 
 omit [FiniteDimensional ℝ F] [IsContMDiffRiemannianBundle 𝓘(ℝ, ℝ) ∞ F V] in
-theorem verticalTangent_add_smul (b : AddCircle (1 : ℝ)) (a a' : ℝ) (v w : V b) :
+private theorem verticalTangent_add_smul (b : AddCircle (1 : ℝ)) (a a' : ℝ) (v w : V b) :
     verticalTangent F b (a • v + a' • w) =
       a • verticalTangent F b v + a' • verticalTangent F b w := by
   let p : TotalSpace F V := zeroSection F V b
@@ -205,7 +205,7 @@ theorem verticalTangent_add_smul (b : AddCircle (1 : ℝ)) (a a' : ℝ) (v w : V
 
 omit [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℝ)]
   [IsContMDiffRiemannianBundle 𝓘(ℝ, ℝ) ∞ F V] in
-theorem circleZeroTangent_add_one (t : ℝ) :
+private theorem circleZeroTangent_add_one (t : ℝ) :
     circleZeroTangent F V (t + 1) = circleZeroTangent F V t := by
   let γ : ℝ → TotalSpace F V := fun s => zeroSection F V ((s : ℝ) : AddCircle (1 : ℝ))
   have hper : γ ∘ (fun s : ℝ => s + 1) = γ := by
@@ -231,7 +231,7 @@ theorem circleZeroTangent_add_one (t : ℝ) :
 omit [∀ b, NormedAddCommGroup (V b)] [∀ b, InnerProductSpace ℝ (V b)]
   [TopologicalSpace (TotalSpace F V)] [FiberBundle F V] [VectorBundle ℝ F V]
   [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℝ)] [IsContMDiffRiemannianBundle 𝓘(ℝ, ℝ) ∞ F V] in
-theorem det_block_ne_zero (b3 : Module.Basis (Fin 3) ℝ (ℝ × F)) {c : ℝ} (hc : c ≠ 0)
+private theorem det_block_ne_zero (b3 : Module.Basis (Fin 3) ℝ (ℝ × F)) {c : ℝ} (hc : c ≠ 0)
     {f₀ f₁ : F} (hf : ∀ s₀ s₁ : ℝ, s₀ • f₀ + s₁ • f₁ = 0 → s₀ = 0 ∧ s₁ = 0) :
     b3.det ![((c, 0) : ℝ × F), (0, f₀), (0, f₁)] ≠ 0 := by
   have hli : LinearIndependent ℝ ![((c, 0) : ℝ × F), (0, f₀), (0, f₁)] := by
@@ -281,7 +281,7 @@ def zeroSectionFrame (u : Fin 2 → (t : ℝ) → V t) (t : ℝ) : Fin 3 → ℝ
     verticalTangent F (t : AddCircle (1 : ℝ)) (u 1 t)]
 
 omit [FiniteDimensional ℝ F] [IsContMDiffRiemannianBundle 𝓘(ℝ, ℝ) ∞ F V] in
-theorem mfderiv_extChartAt_comp_zeroSectionFrame (p : TotalSpace F V)
+private theorem mfderiv_extChartAt_comp_zeroSectionFrame (p : TotalSpace F V)
     (u : Fin 2 → (t : ℝ) → V t) {t : ℝ}
     (he : ((t : ℝ) : AddCircle (1 : ℝ)) ∈ (trivializationAt F V p.proj).baseSet)
     (hc : ((t : ℝ) : AddCircle (1 : ℝ)) ∈ (chartAt ℝ p.proj).source) :
@@ -300,7 +300,7 @@ theorem mfderiv_extChartAt_comp_zeroSectionFrame (p : TotalSpace F V)
 
 omit [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℝ)]
   [IsContMDiffRiemannianBundle 𝓘(ℝ, ℝ) ∞ F V] in
-theorem trivialization_pair_independent (b' : AddCircle (1 : ℝ)) {b : AddCircle (1 : ℝ)}
+private theorem trivialization_pair_independent (b' : AddCircle (1 : ℝ)) {b : AddCircle (1 : ℝ)}
     (hb : b ∈ (trivializationAt F V b').baseSet) {y : Fin 2 → V b} (hy : Orthonormal ℝ y) :
     ∀ s₀ s₁ : ℝ, s₀ • ((trivializationAt F V b') ⟨b, y 0⟩).2 +
       s₁ • ((trivializationAt F V b') ⟨b, y 1⟩).2 = 0 → s₀ = 0 ∧ s₁ = 0 := by
@@ -320,7 +320,7 @@ theorem trivialization_pair_independent (b' : AddCircle (1 : ℝ)) {b : AddCircl
   exact LinearIndependent.pair_iff.mp hli s₀ s₁ h0
 
 omit [IsContMDiffRiemannianBundle 𝓘(ℝ, ℝ) ∞ F V] in
-theorem eventually_orientation_sign_iff
+private theorem eventually_orientation_sign_iff
     (oV : DifferentialGeometry.Topology.Manifold.SmoothOrientation (𝓘(ℝ, ℝ).prod 𝓘(ℝ, F))
       (TotalSpace F V))
     (β₀ : Module.Basis (Fin (Module.finrank ℝ (ℝ × F))) ℝ (ℝ × F))
@@ -424,7 +424,7 @@ theorem coe_sub_one_eq (t : ℝ) :
   rw [AddCircle.coe_sub, AddCircle.coe_period, sub_zero]
 
 variable (V) in
-def frameShift (u : Fin 2 → (t : ℝ) → V t) : Fin 2 → (t : ℝ) → V t :=
+@[expose] def frameShift (u : Fin 2 → (t : ℝ) → V t) : Fin 2 → (t : ℝ) → V t :=
   fun i t => cast (congrArg V (coe_sub_one_eq t)) (u i (t - 1))
 
 omit [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
@@ -459,7 +459,7 @@ theorem frameShift_smooth {U : Set ℝ} {u : Fin 2 → (t : ℝ) → V t}
 
 omit [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℝ)]
   [IsContMDiffRiemannianBundle 𝓘(ℝ, ℝ) ∞ F V] in
-theorem zeroSectionFrame_frameShift (u : Fin 2 → (t : ℝ) → V t) (t : ℝ) :
+private theorem zeroSectionFrame_frameShift (u : Fin 2 → (t : ℝ) → V t) (t : ℝ) :
     zeroSectionFrame (F := F) (frameShift V u) (t + 1) = zeroSectionFrame (F := F) u t := by
   have key : ∀ (j : Fin 2) (r : ℝ), r = t →
       ∀ h : ((r : ℝ) : AddCircle (1 : ℝ)) = ((t + 1 : ℝ) : AddCircle (1 : ℝ)),
@@ -479,7 +479,7 @@ theorem zeroSectionFrame_frameShift (u : Fin 2 → (t : ℝ) → V t) (t : ℝ) 
     exact key 1 (t + 1 - 1) (by ring) (coe_sub_one_eq (t + 1))
 
 omit [FiniteDimensional ℝ F] [IsContMDiffRiemannianBundle 𝓘(ℝ, ℝ) ∞ F V] in
-theorem planeDet_pos_of_sign_iff (hF : Module.finrank ℝ F = 2)
+private theorem planeDet_pos_of_sign_iff (hF : Module.finrank ℝ F = 2)
     {ι : Type*} [Fintype ι] [DecidableEq ι] (β₀ : Module.Basis ι ℝ (ℝ × F))
     (b3 : Module.Basis (Fin 3) ℝ (ℝ × F)) (o : Orientation ℝ (ℝ × F) ι)
     {u v : Fin 2 → (t : ℝ) → V t} {t : ℝ} (hu : Orthonormal ℝ (fun i => u i t))

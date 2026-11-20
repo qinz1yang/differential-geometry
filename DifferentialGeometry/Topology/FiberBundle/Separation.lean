@@ -4,7 +4,7 @@ public import Mathlib.Topology.FiberBundle.Basic
 public import Mathlib.Topology.Separation.Hausdorff
 public import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
 
-@[expose] public section
+public section
 
 open Bundle Filter
 open scoped Topology

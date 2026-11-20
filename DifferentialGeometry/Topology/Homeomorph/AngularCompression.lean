@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.LoopSpace.AffineLift
 public import DifferentialGeometry.Topology.LoopSpace.RadialHomeomorphism
 public import DifferentialGeometry.Topology.LoopSpace.RadialHomeomorphism.Plane
 
-@[expose] public section
+public section
 
 section
 

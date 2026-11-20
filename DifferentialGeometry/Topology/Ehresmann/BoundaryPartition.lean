@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Ehresmann.BoundaryCompletion
 public import DifferentialGeometry.Topology.Manifold.BoundaryOrder
 public import DifferentialGeometry.Topology.PartitionOfUnity.Locality
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Topology
@@ -13,7 +13,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology.Ehresmann
 
-theorem regularIntervalDatum_partition_sum_of_boundary_pieces
+private theorem regularIntervalDatum_partition_sum_of_boundary_pieces
     {ι : Type*} {E H W : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     [TopologicalSpace W] [ChartedSpace H W] [CompactSpace W] [PreconnectedSpace W]

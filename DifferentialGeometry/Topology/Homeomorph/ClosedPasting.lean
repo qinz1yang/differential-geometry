@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.Homeomorph.ClosedExtension
 
-@[expose] public section
+public section
 
 open Set
 

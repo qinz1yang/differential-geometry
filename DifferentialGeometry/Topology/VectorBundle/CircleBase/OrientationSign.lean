@@ -7,7 +7,7 @@ public import Mathlib.Tactic.FinCases
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -60,7 +60,7 @@ theorem alternatingMap_vec3_combo (φ : E [⋀^Fin 3]→ₗ[ℝ] ℝ) (h x y : E
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-theorem orientation_map_eq_basis_iff
+private theorem orientation_map_eq_basis_iff
     {β₀ : Module.Basis ι ℝ E} {D : E ≃ₗ[ℝ] E} {o : Orientation ℝ E ι} :
     Orientation.map ι D o = β₀.orientation ↔
       (o = β₀.orientation ↔ 0 < LinearMap.det (D : E →ₗ[ℝ] E)) := by

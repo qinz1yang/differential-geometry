@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.Ehresmann.CompletionAtlas
 public import DifferentialGeometry.Topology.Ehresmann.CompletionProper
 public import DifferentialGeometry.Topology.Ehresmann.SmoothIntervalFlow
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Topology Manifold

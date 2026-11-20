@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.SigmaCompactOpen
 public import DifferentialGeometry.Analysis.Calculus.SmoothSign
 public import DifferentialGeometry.Topology.Ehresmann.HorizontalLift
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -26,7 +26,7 @@ open DifferentialGeometry.Analysis.Calculus
 
 section Profile
 
-def sideProfile (r u : ℝ) : ℝ := smoothSign r u
+@[expose] def sideProfile (r u : ℝ) : ℝ := smoothSign r u
 
 theorem contDiff_sideProfile (r : ℝ) : ContDiff ℝ ∞ (sideProfile r) :=
   smoothSign_contDiff r
@@ -141,7 +141,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-theorem exists_sideBoundary_transport {P B : M → ℝ}
+private theorem exists_sideBoundary_transport {P B : M → ℝ}
     (hP : ContMDiff I 𝓘(ℝ, ℝ) ∞ P) (hB : ContMDiff I 𝓘(ℝ, ℝ) ∞ B)
     {a₁ a₀ b₀ b₁ r : ℝ} (ha : a₁ < a₀) (hab : a₀ ≤ b₀) (hb : b₀ < b₁) (hr : 0 < r)
     (hC : IsCompact {x | P x ∈ Icc a₁ b₁ ∧ -r ≤ B x})

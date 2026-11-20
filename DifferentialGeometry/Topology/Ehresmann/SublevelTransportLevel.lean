@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 public import DifferentialGeometry.Topology.Ehresmann.SublevelTransport
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -34,7 +34,7 @@ theorem surjective_of_ne_zero {p : M} {y : ℝ}
   change (a / b) * b = a
   field_simp
 
-theorem eventually_surjective_slice (g : M × ℝ → ℝ) (hg : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ) ∞ g)
+private theorem eventually_surjective_slice (g : M × ℝ → ℝ) (hg : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ) ∞ g)
     (x₀ : M × ℝ) (h₀ : Surjective (mfderiv I 𝓘(ℝ) (fun z => g (z, x₀.2)) x₀.1)) :
     ∀ᶠ x in 𝓝 x₀, Surjective (mfderiv I 𝓘(ℝ) (fun z => g (z, x.2)) x.1) := by
   let f : M × ℝ → M → ℝ := fun x z => g (z, x.2)
@@ -88,7 +88,7 @@ section Closed
 variable [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] [CompactSpace M]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] in
-theorem exists_band_of_level_transversal (g : M × ℝ → ℝ)
+private theorem exists_band_of_level_transversal (g : M × ℝ → ℝ)
     (hg : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ) ∞ g) (c : ℝ)
     (hlev : ∀ τ ∈ Icc (0 : ℝ) 1, ∀ p, g (p, τ) = c →
       Surjective (mfderiv I 𝓘(ℝ) (fun z => g (z, τ)) p)) :
@@ -125,7 +125,7 @@ theorem exists_band_of_level_transversal (g : M × ℝ → ℝ)
       linarith
     exact interior_subset this
 
-theorem exists_diffeomorph_image_sublevel_of_level_transport (g : M × ℝ → ℝ)
+private theorem exists_diffeomorph_image_sublevel_of_level_transport (g : M × ℝ → ℝ)
     (hg : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ) ∞ g) (c : ℝ)
     (hlev : ∀ τ ∈ Icc (0 : ℝ) 1, ∀ p, g (p, τ) = c →
       Surjective (mfderiv I 𝓘(ℝ) (fun z => g (z, τ)) p)) :

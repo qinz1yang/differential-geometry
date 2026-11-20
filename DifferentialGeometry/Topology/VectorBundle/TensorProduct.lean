@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.TensorField.Product.Bundle
 
-@[expose] public section
+public section
 
 open scoped Topology
 open scoped TensorProduct
@@ -107,7 +107,7 @@ variable [∀ x, TopologicalSpace (E₁ x)] [FiberBundle F₁ E₁] [VectorBundl
 variable [∀ x, TopologicalSpace (E₂ x)] [FiberBundle F₂ E₂]
     [VectorBundle 𝕜 F₂ E₂] [∀ (x : B), ContinuousAdd (E₂ x)] [∀ x, ContinuousSMul 𝕜 (E₂ x)]
 
-@[reducible]
+@[expose, reducible]
 noncomputable def totalSpaceTopology :
     TopologicalSpace
       (TotalSpace (F₁ ⊗[𝕜] F₂) (fun x ↦ E₁ x ⊗[𝕜] E₂ x)) := by

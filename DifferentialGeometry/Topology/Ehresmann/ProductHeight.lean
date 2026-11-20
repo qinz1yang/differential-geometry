@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.Instances.Icc
 public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 public import DifferentialGeometry.Topology.Ehresmann.BoundaryCompletion
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Topology Manifold
@@ -42,7 +42,7 @@ theorem preimage_heightOfIntervalProduct_singleton
   · rintro ⟨p, rfl⟩
     exact heightOfIntervalProduct_apply D (p, t)
 
-theorem isBoundaryPoint_iff_heightOfIntervalProduct
+private theorem isBoundaryPoint_iff_heightOfIntervalProduct
     [BoundarylessManifold J B]
     (D : Diffeomorph (J.prod (𝓡∂ 1)) I (B × unitInterval) W ∞) (w : W) :
     I.IsBoundaryPoint w ↔ heightOfIntervalProduct D w = 0 ∨ heightOfIntervalProduct D w = 1 := by

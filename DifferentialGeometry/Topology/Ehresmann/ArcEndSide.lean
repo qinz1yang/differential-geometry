@@ -8,7 +8,7 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Analysis.Normed.Module.HahnBanach
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -30,7 +30,7 @@ theorem exists_strictMonoOn_of_deriv_pos {h : ℝ → ℝ} (hh : ContDiff ℝ 1 
   rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_lt]
   exact hx
 
-theorem exists_side_of_arcEnd {H : Type*} [TopologicalSpace H] [T2Space H] {B O : Set H}
+private theorem exists_side_of_arcEnd {H : Type*} [TopologicalSpace H] [T2Space H] {B O : Set H}
     {s : ℝ → H}
     (hs : IsEmbedding s) (hO : IsOpen O) (hsr : range s = B ∩ O) {χ : H → ℝ} {δ : ℝ}
     (hδ : 0 < δ) (hmono : StrictMonoOn (χ ∘ s) (Ioo (-δ) δ)) (hχ0 : χ (s 0) = 0) {γ : ℝ → H}

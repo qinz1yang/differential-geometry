@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Bundle.OrthonormalFrame
 public import DifferentialGeometry.Topology.VectorBundle.UnitTangentCover
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -20,7 +20,7 @@ section Involution
 
 variable {F : Type*} {B : Type*} {V : B → Type*} [∀ b, NormedAddCommGroup (V b)]
 
-def unitSphereNeg (z : {z : TotalSpace F V // ‖z.2‖ = 1}) : {z : TotalSpace F V // ‖z.2‖ = 1} :=
+@[expose] def unitSphereNeg (z : {z : TotalSpace F V // ‖z.2‖ = 1}) : {z : TotalSpace F V // ‖z.2‖ = 1} :=
   ⟨⟨z.val.proj, -z.val.2⟩, by simpa using z.property⟩
 
 @[simp] theorem unitSphereNeg_val_proj (z : {z : TotalSpace F V // ‖z.2‖ = 1}) :
@@ -83,7 +83,7 @@ theorem unitSphere_connectedSpace [Nonempty B] (h1 : finrank ℝ F = 1)
     ((finrank_fiber_eq (F := F) (V := V) x).trans h1)
   exact { toPreconnectedSpace := unitPreconnected, toNonempty := ⟨⟨⟨x, u⟩, hu⟩⟩ }
 
-theorem continuous_unitSphereNeg : Continuous (unitSphereNeg (F := F) (V := V)) := by
+private theorem continuous_unitSphereNeg : Continuous (unitSphereNeg (F := F) (V := V)) := by
   refine Continuous.subtype_mk (continuous_iff_continuousAt.mpr fun z => ?_) _
   rw [FiberBundle.continuousAt_totalSpace]
   refine ⟨((FiberBundle.continuous_proj F V).comp continuous_subtype_val).continuousAt, ?_⟩
@@ -137,7 +137,7 @@ theorem unitSphere_extChartAt_eq (z : {z : TotalSpace F V // ‖z.2‖ = 1}) :
   change 𝓘(ℝ, EB) (coveringChart hp z w) = 𝓘(ℝ, EB) (chartAt EB z.val.proj w.val.proj)
   rw [coveringChart_apply]
 
-theorem unitSphere_writtenInExtChartAt_eq_of_proj
+private theorem unitSphere_writtenInExtChartAt_eq_of_proj
     {f : {z : TotalSpace F V // ‖z.2‖ = 1} → {z : TotalSpace F V // ‖z.2‖ = 1}}
     (hf : ∀ z, (f z).val.proj = z.val.proj) (z : {z : TotalSpace F V // ‖z.2‖ = 1}) :
     letI := coveringChartedSpace (H := EB) hp
@@ -150,7 +150,7 @@ theorem unitSphere_writtenInExtChartAt_eq_of_proj
   rw [unitSphere_extChartAt_eq (EB := EB) hp (f z)]
   simp only [hf]
 
-theorem unitSphere_writtenInExtChartAt_proj_eventuallyEq
+private theorem unitSphere_writtenInExtChartAt_proj_eventuallyEq
     (z : {z : TotalSpace F V // ‖z.2‖ = 1}) :
     letI := coveringChartedSpace (H := EB) hp
     writtenInExtChartAt 𝓘(ℝ, EB) 𝓘(ℝ, EB) z
@@ -191,7 +191,7 @@ theorem mfderiv_unitSphere_proj (z : {z : TotalSpace F V // ‖z.2‖ = 1}) :
   rw [hd.mfderiv_abuse, modelWithCornersSelf_coe, range_id, fderivWithin_univ,
     (unitSphere_writtenInExtChartAt_proj_eventuallyEq (EB := EB) hp z).fderiv_eq, fderiv_id]
 
-theorem mfderiv_unitSphere_eq_id_of_proj
+private theorem mfderiv_unitSphere_eq_id_of_proj
     {f : {z : TotalSpace F V // ‖z.2‖ = 1} → {z : TotalSpace F V // ‖z.2‖ = 1}}
     (hf : ∀ z, (f z).val.proj = z.val.proj) (z : {z : TotalSpace F V // ‖z.2‖ = 1})
     (hfd : letI := coveringChartedSpace (H := EB) hp
@@ -230,7 +230,7 @@ theorem mfderiv_unitSphereNeg (z : {z : TotalSpace F V // ‖z.2‖ = 1}) :
 
 variable [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, EB)] [IsContMDiffRiemannianBundle 𝓘(ℝ, EB) ∞ F V]
 
-theorem contMDiff_unitSphere_val (h1 : finrank ℝ F = 1) :
+private theorem contMDiff_unitSphere_val (h1 : finrank ℝ F = 1) :
     letI := coveringChartedSpace (H := EB) hp
     ContMDiff 𝓘(ℝ, EB) (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) ∞
       (Subtype.val : {z : TotalSpace F V // ‖z.2‖ = 1} → TotalSpace F V) := by

@@ -9,14 +9,14 @@ public import DifferentialGeometry.Topology.Homeomorph.ConjugateFamily
 public import DifferentialGeometry.Topology.Homeomorph.PlanarLocalization
 public import DifferentialGeometry.Topology.Homeomorph.RadialCompactification
 
-@[expose] public section
+public section
 
 open Set Metric Filter Topology Schoenflies
 open DifferentialGeometry.Topology
 
 namespace OpenPartialHomeomorph
 
-theorem exists_supported_isotopy_linearizing_germ (e : OpenPartialHomeomorph Plane Plane)
+private theorem exists_supported_isotopy_linearizing_germ (e : OpenPartialHomeomorph Plane Plane)
     (h0 : (0 : Plane) ∈ e.source) (he0 : e 0 = 0) :
     ∃ L : Plane ≃ₗᵢ[ℝ] Plane,
       (L = LinearIsometryEquiv.refl ℝ _ ∨ L = planarReflection) ∧

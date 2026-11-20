@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.Homeomorph.CircleIsotopy
 public import DifferentialGeometry.Topology.Homeomorph.JordanDiskMove
 public import DifferentialGeometry.Topology.PlanarJordan.AmbientExtension
 
-@[expose] public section
+public section
 
 open Set Metric Schoenflies
 open DifferentialGeometry.Topology
@@ -18,7 +18,7 @@ open DifferentialGeometry.Topology.PlanarJordan
 
 namespace Homeomorph
 
-theorem exists_image_nested_jordan_pair {C D C' D' : Set Plane}
+private theorem exists_image_nested_jordan_pair {C D C' D' : Set Plane}
     (hC : IsJordanCurve C) (hD : IsJordanCurve D)
     (hC' : IsJordanCurve C') (hD' : IsJordanCurve D')
     (hnest : closure (inside C) ⊆ inside D)

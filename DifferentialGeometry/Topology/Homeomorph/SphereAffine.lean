@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -10,7 +10,7 @@ open Set Metric
 namespace DifferentialGeometry.Topology
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-def sphereAffineHomeomorph (a : E) (r : ℝ) (hr : 0 < r) :
+@[expose] def sphereAffineHomeomorph (a : E) (r : ℝ) (hr : 0 < r) :
     sphere (0 : E) 1 ≃ₜ sphere a r :=
   ((Homeomorph.smulOfNeZero r hr.ne' : E ≃ₜ E).trans (Homeomorph.addLeft a)).subtype
     (fun v => by

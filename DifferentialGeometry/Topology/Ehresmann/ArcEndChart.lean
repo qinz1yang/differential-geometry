@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.LocalExtrema
 public import DifferentialGeometry.Topology.Order.LocalExtrema
 public import DifferentialGeometry.Topology.Manifold.OneManifold.GraphAtlas
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

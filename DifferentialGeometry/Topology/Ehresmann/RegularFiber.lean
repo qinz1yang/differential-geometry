@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.Diffeomorph
 public import DifferentialGeometry.Topology.Morse.RegularLevel.NoCriticalValues
 public import DifferentialGeometry.Topology.Morse.RegularLevel.Sublevel
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -22,7 +22,7 @@ variable {H : Type} [TopologicalSpace H]
 variable {M : Type} [TopologicalSpace M] [ChartedSpace H M]
 variable {I : ModelWithCorners ℝ (MorseModel (m + 1)) H}
 
-noncomputable def levelSetDiffeomorphOfAmbient
+@[expose] noncomputable def levelSetDiffeomorphOfAmbient
     [I.Boundaryless] [IsManifold I (⊤ : WithTop ℕ∞) M]
     (f : M → ℝ) (a b : ℝ)
     (hf : ContMDiff I (modelWithCornersSelf ℝ ℝ)
@@ -154,7 +154,7 @@ theorem nonempty_levelSetDiffeomorph_of_compact_regular_band
     ⟨v, Φ, hv, hsupp, hdfOn, hrate, hflow, hmap, hstrict, hmap_symm, hstrict_symm⟩
   exact ⟨levelSetDiffeomorphOfAmbient f a b hf hregA hregB Φ hmap hmap_symm⟩
 
-noncomputable def regularLevelFlowDiffeomorph
+@[expose] noncomputable def regularLevelFlowDiffeomorph
     [I.Boundaryless] [IsManifold I (⊤ : WithTop ℕ∞) M] [T2Space M]
     (f : M → ℝ) (a b : ℝ)
     (hf : ContMDiff I (modelWithCornersSelf ℝ ℝ)

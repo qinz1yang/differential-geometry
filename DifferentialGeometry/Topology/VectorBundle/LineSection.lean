@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Bundle.OrthonormalFrame
 public import DifferentialGeometry.Topology.VectorBundle.ClosedDiscCompact
 public import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -136,7 +136,7 @@ variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   [ContMDiffVectorBundle ∞ F V IB] [IsContMDiffRiemannianBundle IB ∞ F V]
 
 omit [FiniteDimensional ℝ F] in
-theorem contMDiff_unit_section (hF : finrank ℝ F = 1) (s : ∀ b, V b)
+private theorem contMDiff_unit_section (hF : finrank ℝ F = 1) (s : ∀ b, V b)
     (hs : Continuous (fun b => (⟨b, s b⟩ : TotalSpace F V))) (hu : ∀ b, ‖s b‖ = 1) :
     ContMDiff IB (IB.prod 𝓘(ℝ, F)) ∞ (fun b => (⟨b, s b⟩ : TotalSpace F V)) := by
   let bundleContinuousMetric : IsContinuousRiemannianBundle F V := by

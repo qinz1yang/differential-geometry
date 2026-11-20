@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.VectorBundle.DiscCoreTransport
 public import DifferentialGeometry.Topology.VectorBundle.FrameTrivialization
 public import DifferentialGeometry.Topology.VectorBundle.NormPreservingDisc
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -31,7 +31,7 @@ theorem finrank_prod_euclidean_eq {m k : ℕ} (hk : Module.finrank ℝ F = k)
     Module.finrank ℝ (EB × EuclideanSpace ℝ (Fin k)) = m + 1 := by
   rw [← hd, Module.finrank_prod, Module.finrank_prod, finrank_euclideanSpace_fin, hk]
 
-theorem exists_normClosedDisc_diffeomorph_trivial_of_subsingleton [Subsingleton B] {m k : ℕ}
+private theorem exists_normClosedDisc_diffeomorph_trivial_of_subsingleton [Subsingleton B] {m k : ℕ}
     (hk : Module.finrank ℝ F = k) (hd : Module.finrank ℝ (EB × F) = m + 1) :
     letI := normClosedDiscBundleChartedSpace (IB := IB)
       (V := Trivial B (EuclideanSpace ℝ (Fin k))) (finrank_prod_euclidean_eq hk hd) 1 one_pos

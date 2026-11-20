@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Topology.VectorBundle.Riemannian
 
-@[expose] public section
+public section
 
 noncomputable section
 

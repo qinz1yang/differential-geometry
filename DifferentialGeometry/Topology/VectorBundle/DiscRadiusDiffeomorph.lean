@@ -58,7 +58,7 @@ import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.VectorBundle.Constructions
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -83,7 +83,7 @@ variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
 omit [FiniteDimensional ℝ EB] [FiniteDimensional ℝ F] [IB.Boundaryless]
   [IsManifold IB ∞ B] [ContMDiffVectorBundle ∞ F V IB]
   [IsContMDiffRiemannianBundle IB ∞ F V] in
-def fiberRadiusSquared (z : TotalSpace F V) : ℝ := inner ℝ z.2 z.2
+@[expose] def fiberRadiusSquared (z : TotalSpace F V) : ℝ := inner ℝ z.2 z.2
 
 theorem fiberRadiusSquared_eq_norm_sq {F : Type*} {B : Type*} {V : B → Type*}
     [∀ b, NormedAddCommGroup (V b)] [∀ b, InnerProductSpace ℝ (V b)] (z : TotalSpace F V) :
@@ -146,7 +146,7 @@ theorem radiusSquared_regular {m : ℕ} (hd : Module.finrank ℝ (EB × F) = m +
   exact (isCriticalPointAt_transContinuousLinearEquiv_iff (IB.prod 𝓘(ℝ, F))
     (bundleRadiusBoundaryEquiv hd) (fiberRadiusSquared (F := F) (V := V)) z).mp hzero
 
-@[instance_reducible]
+@[expose, instance_reducible]
 def closedDiscBundleChartedSpace {m : ℕ} (hd : Module.finrank ℝ (EB × F) = m + 1)
     (R : ℝ) (hR : 0 < R) :
     ChartedSpace (MorseHalfSpace m) {z : TotalSpace F V // fiberRadiusSquared z ≤ R ^ 2} :=
@@ -164,7 +164,7 @@ theorem closedDiscBundle_isManifold {m : ℕ} (hd : Module.finrank ℝ (EB × F)
     (radiusSquared_smooth (IB := IB) (V := V) hd)
     (radiusSquared_regular (IB := IB) (V := V) hd R hR)
 
-theorem closedDiscBundle_boundary_iff {m : ℕ} (hd : Module.finrank ℝ (EB × F) = m + 1)
+private theorem closedDiscBundle_boundary_iff {m : ℕ} (hd : Module.finrank ℝ (EB × F) = m + 1)
     (R : ℝ) (hR : 0 < R) (z : {z : TotalSpace F V // fiberRadiusSquared z ≤ R ^ 2}) :
     let := closedDiscBundleChartedSpace (IB := IB) (V := V) hd R hR
     (morseModelWithCornersHalfSpace m).IsBoundaryPoint z ↔ ‖z.val.2‖ = R := by
@@ -205,7 +205,7 @@ theorem fiberScale_smooth (c : ℝ) :
   DifferentialGeometry.VectorBundle.contMDiff_totalSpace_smul.comp
     (contMDiff_const.prodMk contMDiff_id)
 
-def discRadiusDiffeomorph {m : ℕ} (hd : Module.finrank ℝ (EB × F) = m + 1)
+@[expose] def discRadiusDiffeomorph {m : ℕ} (hd : Module.finrank ℝ (EB × F) = m + 1)
     (S T : ℝ) (hS : 0 < S) (hT : 0 < T) :
     let := closedDiscBundleChartedSpace (IB := IB) (V := V) hd S hS
     let := closedDiscBundleChartedSpace (IB := IB) (V := V) hd T hT
@@ -264,7 +264,7 @@ theorem discRadiusDiffeomorph_apply {m : ℕ} (hd : Module.finrank ℝ (EB × F)
 omit [FiniteDimensional ℝ EB] [FiniteDimensional ℝ F] [IB.Boundaryless]
   [IsManifold IB ∞ B] [ContMDiffVectorBundle ∞ F V IB]
   [IsContMDiffRiemannianBundle IB ∞ F V] [ChartedSpace HB B] in
-def normClosedDiscSublevelHomeomorph (R : ℝ) (hR : 0 < R) :
+@[expose] def normClosedDiscSublevelHomeomorph (R : ℝ) (hR : 0 < R) :
     {z : TotalSpace F V // ‖z.2‖ ≤ R} ≃ₜ
       {z : TotalSpace F V // fiberRadiusSquared z ≤ R ^ 2} :=
   Homeomorph.setCongr (by
@@ -273,7 +273,7 @@ def normClosedDiscSublevelHomeomorph (R : ℝ) (hR : 0 < R) :
     rw [fiberRadiusSquared, real_inner_self_eq_norm_sq]
     exact (sq_le_sq₀ (norm_nonneg _) hR.le).symm)
 
-@[instance_reducible]
+@[expose, instance_reducible]
 def normClosedDiscBundleChartedSpace {m : ℕ} (hd : Module.finrank ℝ (EB × F) = m + 1)
     (R : ℝ) (hR : 0 < R) :
     ChartedSpace (MorseHalfSpace m) {z : TotalSpace F V // ‖z.2‖ ≤ R} := by
@@ -305,7 +305,7 @@ theorem normClosedDiscBundle_boundary_iff {m : ℕ} (hd : Module.finrank ℝ (EB
   exact ((D.isLocalDiffeomorph z).isBoundaryPoint_iff (by simp)).trans
     (closedDiscBundle_boundary_iff (IB := IB) hd R hR (e z))
 
-def normDiscRadiusDiffeomorph {m : ℕ} (hd : Module.finrank ℝ (EB × F) = m + 1)
+@[expose] def normDiscRadiusDiffeomorph {m : ℕ} (hd : Module.finrank ℝ (EB × F) = m + 1)
     (S T : ℝ) (hS : 0 < S) (hT : 0 < T) :
     let := normClosedDiscBundleChartedSpace (IB := IB) (V := V) hd S hS
     let := normClosedDiscBundleChartedSpace (IB := IB) (V := V) hd T hT
@@ -327,7 +327,7 @@ def normDiscRadiusDiffeomorph {m : ℕ} (hd : Module.finrank ℝ (EB × F) = m +
     (I := morseModelWithCornersHalfSpace m) (n := ∞) eT
   exact (DS.trans (discRadiusDiffeomorph (IB := IB) (V := V) hd S T hS hT)).trans DT.symm
 
-theorem normDiscRadiusDiffeomorph_apply {m : ℕ} (hd : Module.finrank ℝ (EB × F) = m + 1)
+private theorem normDiscRadiusDiffeomorph_apply {m : ℕ} (hd : Module.finrank ℝ (EB × F) = m + 1)
     (S T : ℝ) (hS : 0 < S) (hT : 0 < T)
     (z : {z : TotalSpace F V // ‖z.2‖ ≤ S}) :
     let := normClosedDiscBundleChartedSpace (IB := IB) (V := V) hd S hS

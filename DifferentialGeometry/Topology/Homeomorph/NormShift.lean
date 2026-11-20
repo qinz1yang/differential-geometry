@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Calculus.SmoothTransition
 public import DifferentialGeometry.Topology.Diffeomorph.Perturbation
 public import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
 
-@[expose] public section
+public section
 
 open Set
 open scoped ContDiff Manifold NNReal
@@ -41,7 +41,7 @@ theorem lipschitz_smoothAbs_norm_shift
   change |(Real.smoothAbs ε ‖x‖ - ‖x‖) - (Real.smoothAbs ε ‖y‖ - ‖y‖)| * ‖v‖ ≤ ‖v‖ * dist x y
   simpa only [mul_comm] using mul_le_mul_of_nonneg_right hb (norm_nonneg v)
 
-noncomputable def Homeomorph.smoothAbsNormShift
+@[expose] noncomputable def Homeomorph.smoothAbsNormShift
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
     {ε : ℝ} (hε : 0 < ε) (v : E) (hv : ‖v‖ < 1) : E ≃ₜ E :=
   (Diffeomorph.addLipschitz (𝕜 := ℝ) (n := 0)

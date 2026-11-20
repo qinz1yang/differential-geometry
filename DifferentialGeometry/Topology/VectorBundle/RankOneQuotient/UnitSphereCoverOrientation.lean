@@ -13,7 +13,7 @@ import all Mathlib.LinearAlgebra.Ray
 import all Mathlib.Order.Notation
 import all Mathlib.RingTheory.Finiteness.Prod
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -121,7 +121,7 @@ theorem unitTangentOrientation_chart_isLocallyConstant (h2 : finrank ℝ EB = 2)
   rw [← heq]
   exact (IsLocallyConstant.iff_continuous _).mpr hcont
 
-def unitSphereSmoothOrientation (h2 : finrank ℝ EB = 2) (h1 : finrank ℝ F = 1)
+@[expose] def unitSphereSmoothOrientation (h2 : finrank ℝ EB = 2) (h1 : finrank ℝ F = 1)
     (o : ManifoldOrientation (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) (TotalSpace F V) 3) :
     letI := coveringChartedSpace (H := EB) hp
     letI : IsManifold 𝓘(ℝ, EB) ∞ {z : TotalSpace F V // ‖z.2‖ = 1} := unitSphere_isManifold hp
@@ -140,7 +140,7 @@ def unitSphereSmoothOrientation (h2 : finrank ℝ EB = 2) (h1 : finrank ℝ F = 
   rw [unitSphere_preferredChartTangentEquiv hp p z.val z.property,
     orientation_map_reindex_comm]
 
-theorem unitSphereSmoothOrientation_apply (h2 : finrank ℝ EB = 2) (h1 : finrank ℝ F = 1)
+private theorem unitSphereSmoothOrientation_apply (h2 : finrank ℝ EB = 2) (h1 : finrank ℝ F = 1)
     (o : ManifoldOrientation (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) (TotalSpace F V) 3)
     (z : {z : TotalSpace F V // ‖z.2‖ = 1}) :
     (unitSphereSmoothOrientation hp h2 h1 o).val z =

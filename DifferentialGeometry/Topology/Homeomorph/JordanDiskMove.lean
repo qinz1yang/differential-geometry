@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarDiskMove
 public import DifferentialGeometry.Topology.PlanarJordan.GraphApproximation
 
-@[expose] public section
+public section
 
 open Set Schoenflies
 open DifferentialGeometry.Topology.PlanarJordan

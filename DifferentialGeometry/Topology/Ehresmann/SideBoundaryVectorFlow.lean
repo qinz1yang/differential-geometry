@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.Submersion
 public import Mathlib.Geometry.Manifold.VectorField.Pullback
 public import DifferentialGeometry.Topology.Ehresmann.SideBoundaryInterval
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -32,7 +32,7 @@ variable {E G H M : Type*}
 def sideBoundaryProfileBump : ContDiffBump (1 / 4 : ℝ) :=
   ⟨3 / 8, 1 / 2, by norm_num, by norm_num⟩
 
-def sideBoundaryProfileField (V : G → G) (y : G × ℝ) : G × ℝ :=
+@[expose] def sideBoundaryProfileField (V : G → G) (y : G × ℝ) : G × ℝ :=
   (sideBoundaryProfileBump y.2 • V y.1, 0)
 
 omit finiteE finiteG topH boundaryI topM chartsM smoothM hausdorffM sigmaM in
@@ -65,7 +65,7 @@ theorem sideBoundaryProfileField_compact {V : G → G} (hV : HasCompactSupport V
     (isClosed_tsupport (sideBoundaryProfileField V)) (sideBoundaryProfileField_support V)
 
 omit finiteE normG spaceG finiteG topH boundaryI topM chartsM smoothM hausdorffM sigmaM in
-theorem sideBoundaryProfileBump_lower {u : ℝ} (hu : u ∈ tsupport sideBoundaryProfileBump) :
+private theorem sideBoundaryProfileBump_lower {u : ℝ} (hu : u ∈ tsupport sideBoundaryProfileBump) :
     -(1 / 4 : ℝ) ≤ u := by
   rw [sideBoundaryProfileBump.tsupport_eq, Metric.mem_closedBall, Real.dist_eq, abs_le] at hu
   change -(1 / 2 : ℝ) ≤ u - 1 / 4 ∧ u - 1 / 4 ≤ 1 / 2 at hu
@@ -105,7 +105,7 @@ private theorem sideProfile_derivative_pair {P : M → G} {B : M → ℝ}
     (((contDiff_sideProfile r).differentiable (by simp)) (B x)) v
 
 omit boundaryI in
-theorem exists_sideBoundary_profileLift {P : M → G} {B : M → ℝ}
+private theorem exists_sideBoundary_profileLift {P : M → G} {B : M → ℝ}
     (hP : ContMDiff I 𝓘(ℝ, G) ∞ P) (hB : ContMDiff I 𝓘(ℝ, ℝ) ∞ B)
     (V : G → G) (hV : ContDiff ℝ ∞ V)
     (r : ℝ) (hr : 0 < r)

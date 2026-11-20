@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Convolution
 import all Mathlib.Data.FunLike.Basic
 import all Mathlib.Data.FunLike.Equiv
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -14,7 +14,7 @@ namespace Homeomorph
 
 variable {ι : Type*} (X : ι → Type*) [∀ i, TopologicalSpace (X i)]
 
-noncomputable def sigmaSplitPair (i j : ι) (hij : i ≠ j) :
+@[expose] noncomputable def sigmaSplitPair (i j : ι) (hij : i ≠ j) :
     (Σ k, X k) ≃ₜ (X i ⊕ X j) ⊕ (Σ k : {k // k ≠ i ∧ k ≠ j}, X k.val) := by
   classical
   refine
@@ -197,7 +197,7 @@ def sigmaAdjunction (i j : V) (hij : i ≠ j) (l : A → X i) (r : A → X j) :
 
 variable {V : Type*} (X : Option V → Type*) [∀ v, TopologicalSpace (X v)]
 
-def sigmaOption : (Σ v, X v) ≃ₜ X none ⊕ (Σ v, X (some v)) where
+@[expose] def sigmaOption : (Σ v, X v) ≃ₜ X none ⊕ (Σ v, X (some v)) where
   toFun p := match p with
     | ⟨none, x⟩ => Sum.inl x
     | ⟨some v, x⟩ => Sum.inr ⟨v, x⟩
@@ -227,7 +227,7 @@ def sigmaOption : (Σ v, X v) ≃ₜ X none ⊕ (Σ v, X (some v)) where
 variable {I : Type*} {Y Z : I → Type*}
   [∀ i, TopologicalSpace (Y i)] [∀ i, TopologicalSpace (Z i)]
 
-def sigmaCongrRight (h : ∀ i, Y i ≃ₜ Z i) : (Σ i, Y i) ≃ₜ (Σ i, Z i) where
+@[expose] def sigmaCongrRight (h : ∀ i, Y i ≃ₜ Z i) : (Σ i, Y i) ≃ₜ (Σ i, Z i) where
   toEquiv := Equiv.sigmaCongrRight fun i => (h i).toEquiv
   continuous_toFun := Continuous.sigma_map fun i => (h i).continuous
   continuous_invFun := Continuous.sigma_map fun i => (h i).symm.continuous
@@ -246,7 +246,7 @@ universe u v
 
 variable {V : Type u} (X : V → Type v) [∀ i, TopologicalSpace (X i)]
 
-def sigmaSplit (i : V) :
+@[expose] def sigmaSplit (i : V) :
     (Σ v, X v) ≃ₜ X i ⊕ (Σ v : {v // v ≠ i}, X v.val) := by
   classical
   refine

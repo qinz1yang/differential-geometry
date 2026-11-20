@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.VectorBundle.CircleBase.SolidTorusDi
 public import DifferentialGeometry.Topology.VectorBundle.DiscCoreTransport
 public import DifferentialGeometry.Topology.VectorBundle.FrameTrivialization
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

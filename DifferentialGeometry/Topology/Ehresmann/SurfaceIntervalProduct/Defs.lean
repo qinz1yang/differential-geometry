@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.Instances.Icc
 public import Mathlib.Geometry.Manifold.SmoothEmbedding
 public import DifferentialGeometry.Topology.Manifold.OneManifold.GraphAtlas
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

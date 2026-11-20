@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.Diffeomorph
 public import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
 public import DifferentialGeometry.Topology.Diffeomorph.Flow
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -59,7 +59,7 @@ section TargetFlow
 
 variable [J.Boundaryless] [IsManifold J ∞ N] [T2Space N]
 
-theorem curveAt_map_of_mfderiv_eq
+private theorem curveAt_map_of_mfderiv_eq
     (hf : ContMDiff I J 1 f)
     (hX : ∀ x, ∃ γ, γ 0 = x ∧ IsMIntegralCurve γ X)
     (hZ : ∀ y, ∃ γ, γ 0 = y ∧ IsMIntegralCurve γ Z)
@@ -84,7 +84,7 @@ section CompactSupportFlow
 variable [FiniteDimensional ℝ E] [CompleteSpace E]
   [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
 
-noncomputable def compactSupportFlowDiffeomorph
+@[expose] noncomputable def compactSupportFlowDiffeomorph
     (V : (x : M) → TangentSpace I x)
     (hV : ContMDiff I I.tangent ∞
       (fun x : M ↦ (⟨x, V x⟩ : TangentBundle I M)))

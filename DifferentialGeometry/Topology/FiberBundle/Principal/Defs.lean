@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.FiberBundle.Constructions
 public import Mathlib.Algebra.Torsor.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -31,14 +31,14 @@ section LocalSection
 variable {G B : Type*} [One G] [TopologicalSpace G] [TopologicalSpace B]
   {P : B → Type*} [∀ x, Nonempty (P x)] [TopologicalSpace (TotalSpace G P)]
 
-def principalSection (e : Trivialization G (π G P)) (x : B) : P x := e.symm x 1
+@[expose] def principalSection (e : Trivialization G (π G P)) (x : B) : P x := e.symm x 1
 
 @[simp]
 theorem principalSection_apply (e : Trivialization G (π G P)) {x : B} (hx : x ∈ e.baseSet) :
     e ⟨x, e.principalSection x⟩ = (x, 1) :=
   e.apply_mk_symm hx 1
 
-theorem continuousOn_principalSection (e : Trivialization G (π G P)) :
+private theorem continuousOn_principalSection (e : Trivialization G (π G P)) :
     ContinuousOn (fun x => (⟨x, e.principalSection x⟩ : TotalSpace G P)) e.baseSet := by
   have h := e.continuousOn_symm.comp
     (continuousOn_id.prodMk (continuousOn_const (c := (1 : G))))
@@ -51,7 +51,7 @@ variable {G B : Type*} [Group G] [TopologicalSpace G] [TopologicalSpace B]
   {P : B → Type*} [∀ x, Torsor G (P x)] [∀ x, TopologicalSpace (P x)]
   [TopologicalSpace (TotalSpace G P)] [FiberBundle G P] [IsPrincipalBundle P]
 
-theorem apply_sdiv (e : Trivialization G (π G P)) [MemTrivializationAtlas e]
+private theorem apply_sdiv (e : Trivialization G (π G P)) [MemTrivializationAtlas e]
     {x : B} (hx : x ∈ e.baseSet) (p q : P x) :
     p /ₛ q = (e ⟨x, p⟩).2 / (e ⟨x, q⟩).2 := by
   have h := IsPrincipalBundle.trivialization_smul' e inferInstance x hx (p /ₛ q) q

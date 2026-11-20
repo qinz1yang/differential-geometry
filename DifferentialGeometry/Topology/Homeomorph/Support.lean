@@ -4,7 +4,7 @@ public import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.Topology.NhdsWithin
 public import Mathlib.Topology.Separation.Hausdorff
 
-@[expose] public section
+public section
 
 open Set
 

@@ -9,7 +9,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.Calculus.Deriv.Comp
 public import Mathlib.Analysis.Calculus.Deriv.Slope
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -18,7 +18,7 @@ open scoped Real
 
 namespace DifferentialGeometry.Topology
 
-theorem arc_point_classification_core {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
+private theorem arc_point_classification_core {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
     {s : ℝ → H} {B O : Set H} (hs : IsEmbedding s) (hO : IsOpen O) (hsr : range s = B ∩ O)
     {γ : ℝ → H} (hγi : InjOn γ (Icc 0 1)) (hγc : ContinuousOn γ (Icc 0 1))
     {t₀ : ℝ} (ht₀ : t₀ ∈ Icc (0 : ℝ) 1) (hs0 : s 0 = γ t₀)

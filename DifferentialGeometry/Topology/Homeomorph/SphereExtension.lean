@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.LocalDegree.SphereSuspension.RadialExtension
 
-@[expose] public section
+public section
 
 open Metric Set
 
@@ -44,7 +44,7 @@ theorem sphereRadialExtension_inverse
     homeomorphUnitSphereProd_apply_fst_coe]
   simp only [smul_smul, mul_inv_cancel₀ (norm_ne_zero_iff.mpr hx), one_smul]
 
-noncomputable def sphereRadialHomeomorph
+@[expose] noncomputable def sphereRadialHomeomorph
     (f : sphere (0 : E) 1 ≃ₜ sphere (0 : F) 1) : E ≃ₜ F where
   toFun := LocalDegree.sphereRadialExtension (toContinuousMap f)
   invFun := LocalDegree.sphereRadialExtension (toContinuousMap f.symm)
@@ -70,7 +70,7 @@ theorem sphereRadialHomeomorph_apply_sphere
     (f : sphere (0 : E) 1 ≃ₜ sphere (0 : F) 1) (x : sphere (0 : E) 1) :
     sphereRadialHomeomorph f x = f x := LocalDegree.sphereRadialExtension_sphere _ _
 
-noncomputable def closedBallHomeomorphExtension
+@[expose] noncomputable def closedBallHomeomorphExtension
     (f : sphere (0 : E) 1 ≃ₜ sphere (0 : F) 1) :
     closedBall (0 : E) 1 ≃ₜ closedBall (0 : F) 1 :=
   (sphereRadialHomeomorph f).subtype fun x => by

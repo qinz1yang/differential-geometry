@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.OpenPartialHomeomorph.Basic
 public import Mathlib.Topology.Compactness.SigmaCompact
 
-@[expose] public section
+public section
 
 section
 

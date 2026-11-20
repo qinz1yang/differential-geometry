@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Topology.Homeomorph.Lemmas
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -14,7 +14,7 @@ universe u v
 
 variable {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
 
-def quotientHomeomorphOfRelations
+@[expose] def quotientHomeomorphOfRelations
     (F : X → Y) (hF : _root_.Topology.IsQuotientMap F)
     (r : X → X → Prop) (s : Y → Y → Prop)
     (hforward : ∀ x x', r x x' → Relation.EqvGen s (F x) (F x'))
@@ -72,7 +72,7 @@ namespace Homeomorph.Quot
 
 variable {X Y I : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-def indexedRelationStep (r : I → X → X → Prop) (i : I) (H : Quot (r i) ≃ₜ Y) :
+@[expose] def indexedRelationStep (r : I → X → X → Prop) (i : I) (H : Quot (r i) ≃ₜ Y) :
     Quot (fun x y => ∃ j, r j x y) ≃ₜ
       Quot (fun y y' => ∃ j : {j // j ≠ i},
         Relation.Map (r j.val) (H ∘ Quot.mk (r i)) (H ∘ Quot.mk (r i)) y y') := by
@@ -115,7 +115,7 @@ namespace Homeomorph.Quot
 
 variable {X : Type*} [TopologicalSpace X]
 
-def emptyRelation (r : X → X → Prop) (hr : ∀ x y, ¬ r x y) : Quot r ≃ₜ X where
+@[expose] def emptyRelation (r : X → X → Prop) (hr : ∀ x y, ¬ r x y) : Quot r ≃ₜ X where
   toFun := Quot.lift id (fun x y h => (hr x y h).elim)
   invFun := Quot.mk r
   left_inv q := Quot.inductionOn q fun _ => rfl

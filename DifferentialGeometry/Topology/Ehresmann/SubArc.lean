@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Add
 public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import DifferentialGeometry.Topology.Ehresmann.SurfaceIntervalProduct.Defs
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -17,7 +17,7 @@ namespace DifferentialGeometry.Topology.Ehresmann
 
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] {Bs : Set H}
 
-def subArc (γ : SmoothEmbeddedBaseArc Bs) (s e : ℝ) (hs : 0 ≤ s) (hse : s < e)
+@[expose] def subArc (γ : SmoothEmbeddedBaseArc Bs) (s e : ℝ) (hs : 0 ≤ s) (hse : s < e)
     (he : e ≤ 1) : SmoothEmbeddedBaseArc Bs where
   toFun u := γ.toFun (s + (e - s) * u)
   smooth := by

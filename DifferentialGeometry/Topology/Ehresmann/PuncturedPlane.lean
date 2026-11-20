@@ -4,7 +4,7 @@ public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Topology.Maps.Proper.Basic
 public import DifferentialGeometry.Topology.Manifold.OpenSubtype
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Topology Manifold
@@ -27,7 +27,7 @@ theorem surjective_puncturedPlaneProjection : Function.Surjective puncturedPlane
   intro x
   exact ⟨⟨(x, 1), by simp [puncturedPlane]⟩, rfl⟩
 
-theorem mfderiv_puncturedPlaneProjection (p : puncturedPlane) :
+private theorem mfderiv_puncturedPlaneProjection (p : puncturedPlane) :
     mfderiv 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ) puncturedPlaneProjection p =
       ContinuousLinearMap.fst ℝ ℝ ℝ := by
   have h := (ContinuousLinearMap.fst ℝ ℝ ℝ).hasMFDerivAt.comp p
@@ -54,7 +54,7 @@ def puncturedPlaneFiberHomeomorphReal (x : ℝ) (hx : x ≠ 0) :
   continuous_toFun := continuous_snd.comp (continuous_subtype_val.comp continuous_subtype_val)
   continuous_invFun := (continuous_const.prodMk continuous_id).subtype_mk _ |>.subtype_mk _
 
-theorem connectedSpace_puncturedPlaneFiber_of_ne_zero (x : ℝ) (hx : x ≠ 0) :
+private theorem connectedSpace_puncturedPlaneFiber_of_ne_zero (x : ℝ) (hx : x ≠ 0) :
     ConnectedSpace (puncturedPlaneFiber x) :=
   (puncturedPlaneFiberHomeomorphReal x hx).symm.surjective.connectedSpace
     (puncturedPlaneFiberHomeomorphReal x hx).symm.continuous
@@ -72,7 +72,7 @@ private theorem zeroFiberPoint_snd (p : puncturedPlaneFiber 0) :
   apply Subtype.ext
   exact Prod.ext p.2.symm rfl
 
-theorem isConnected_puncturedPlaneFiber_zero_neg :
+private theorem isConnected_puncturedPlaneFiber_zero_neg :
     IsConnected {p : puncturedPlaneFiber 0 | p.1.1.2 < 0} := by
   let : ConnectedSpace (Iio (0 : ℝ)) := isConnected_iff_connectedSpace.mp isConnected_Iio
   let f : Iio (0 : ℝ) → puncturedPlaneFiber 0 := fun y ↦ zeroFiberPoint y (ne_of_lt y.2)
@@ -88,7 +88,7 @@ theorem isConnected_puncturedPlaneFiber_zero_neg :
   rw [← hrange]
   exact isConnected_range hf
 
-theorem isConnected_puncturedPlaneFiber_zero_pos :
+private theorem isConnected_puncturedPlaneFiber_zero_pos :
     IsConnected {p : puncturedPlaneFiber 0 | 0 < p.1.1.2} := by
   let : ConnectedSpace (Ioi (0 : ℝ)) := isConnected_iff_connectedSpace.mp isConnected_Ioi
   let f : Ioi (0 : ℝ) → puncturedPlaneFiber 0 := fun y ↦ zeroFiberPoint y (ne_of_gt y.2)
@@ -104,7 +104,7 @@ theorem isConnected_puncturedPlaneFiber_zero_pos :
   rw [← hrange]
   exact isConnected_range hf
 
-theorem connectedComponent_puncturedPlaneFiber_zero_of_neg
+private theorem connectedComponent_puncturedPlaneFiber_zero_of_neg
     (p : puncturedPlaneFiber 0) (hp : p.1.1.2 < 0) :
     connectedComponent p = {q : puncturedPlaneFiber 0 | q.1.1.2 < 0} := by
   apply Subset.antisymm
@@ -114,7 +114,7 @@ theorem connectedComponent_puncturedPlaneFiber_zero_of_neg
       (fun r _ ↦ zeroFiber_snd_ne r) ⟨p, mem_connectedComponent, hp⟩ hq
   · exact isConnected_puncturedPlaneFiber_zero_neg.isPreconnected.subset_connectedComponent hp
 
-theorem connectedComponent_puncturedPlaneFiber_zero_of_pos
+private theorem connectedComponent_puncturedPlaneFiber_zero_of_pos
     (p : puncturedPlaneFiber 0) (hp : 0 < p.1.1.2) :
     connectedComponent p = {q : puncturedPlaneFiber 0 | 0 < q.1.1.2} := by
   apply Subset.antisymm
@@ -140,7 +140,7 @@ theorem connectedComponents_puncturedPlaneFiber_zero :
     · exact ⟨zeroFiberPoint 1 one_ne_zero,
         connectedComponent_puncturedPlaneFiber_zero_of_pos _ (by norm_num [zeroFiberPoint])⟩
 
-theorem not_connectedSpace_puncturedPlaneFiber_zero :
+private theorem not_connectedSpace_puncturedPlaneFiber_zero :
     ¬ ConnectedSpace (puncturedPlaneFiber 0) := by
   intro h
   let : ConnectedSpace (puncturedPlaneFiber 0) := h
@@ -151,7 +151,7 @@ theorem not_connectedSpace_puncturedPlaneFiber_zero :
     (mem_univ (zeroFiberPoint 1 one_ne_zero))
   norm_num [zeroFiberPoint] at hsign
 
-theorem not_homeomorphic_puncturedPlaneFiber_zero (x : ℝ) (hx : x ≠ 0) :
+private theorem not_homeomorphic_puncturedPlaneFiber_zero (x : ℝ) (hx : x ≠ 0) :
     ¬ Nonempty (puncturedPlaneFiber 0 ≃ₜ puncturedPlaneFiber x) := by
   rintro ⟨e⟩
   exact not_connectedSpace_puncturedPlaneFiber_zero

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Ehresmann.SignedCollar
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.OfHomeomorph
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Topology

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Ehresmann.LocalTriviality
 public import DifferentialGeometry.Topology.Manifold.OneManifold.CircleConsequences
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

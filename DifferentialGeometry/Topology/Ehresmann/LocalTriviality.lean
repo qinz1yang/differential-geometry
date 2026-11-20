@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.DiffeomorphFamily
 public import DifferentialGeometry.Topology.Manifold.SubmersionFiber
 public import DifferentialGeometry.Topology.Manifold.VectorField
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped ContDiff Manifold Topology

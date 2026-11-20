@@ -13,7 +13,7 @@ public import DifferentialGeometry.Topology.Ehresmann.Interval
 public import DifferentialGeometry.Topology.Ehresmann.SphereBoundary
 public import DifferentialGeometry.Topology.Homotopy.Cylinder
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Filter Topology Manifold

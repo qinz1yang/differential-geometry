@@ -7,7 +7,7 @@ public import Mathlib.Topology.Connected.LocallyPathConnected
 public import Mathlib.Topology.Maps.Basic
 public import Mathlib.Topology.MetricSpace.PartitionOfUnity
 
-@[expose] public section
+public section
 
 open Set Topology
 
@@ -40,7 +40,7 @@ theorem locallyFinite_frontier {X : Type*} [TopologicalSpace X]
 
 end CompactExhaustion
 
-theorem exists_continuous_pos_closedBall_subset_connectedComponent {X : Type*} [MetricSpace X]
+private theorem exists_continuous_pos_closedBall_subset_connectedComponent {X : Type*} [MetricSpace X]
     [LocallyConnectedSpace X] :
     ∃ δ : C(X, ℝ), (∀ x, 0 < δ x) ∧
       ∀ x, Metric.closedBall x (δ x) ⊆ connectedComponent x := by
@@ -61,7 +61,7 @@ theorem exists_continuous_pos_closedBall_subset_connectedComponent {X : Type*} [
   refine ⟨δ, hδpos, fun x => ?_⟩
   simpa only [C, connectedComponents_preimage_singleton] using hδ (ConnectedComponents.mk x) x rfl
 
-theorem surjective_of_exhaustion_frontier_disjoint {X : Type*} [TopologicalSpace X]
+private theorem surjective_of_exhaustion_frontier_disjoint {X : Type*} [TopologicalSpace X]
     [T2Space X] (K : CompactExhaustion X) {g : X → X} (hg : Continuous g)
     (hinj : Function.Injective g) (hopen : IsOpenMap g)
     (hjoined : ∀ x, Joined x (g x))

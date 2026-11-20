@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.Instances.Icc
 public import Mathlib.LinearAlgebra.QuadraticForm.Signature
 public import DifferentialGeometry.Geometry.Boundary.SmoothFactorization
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Topology Manifold

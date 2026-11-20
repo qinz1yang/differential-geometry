@@ -5,7 +5,7 @@ public import Mathlib.Topology.Separation.Hausdorff
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.Order.Compact
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -41,7 +41,7 @@ theorem image_slice {A : Set ℝ} {F : Q × ℝ → Wt} (ha : InjOn a (Icc 0 1))
     have : s = b := ha (hA hs) (hA hb) hsb
     exact ⟨(z, s), ⟨mem_univ _, this⟩, rfl⟩
 
-theorem image_restrict {A S : Set ℝ} {F : Q × ℝ → Wt} (ha : InjOn a (Icc 0 1))
+private theorem image_restrict {A S : Set ℝ} {F : Q × ℝ → Wt} (ha : InjOn a (Icc 0 1))
     (hA : A ⊆ Icc 0 1) (hS : S ⊆ A) (hFπ : ∀ z, ∀ s ∈ A, π (F (z, s)) = a s)
     (hFim : F '' (univ ×ˢ A) = P ∩ π ⁻¹' (a '' A)) :
     F '' (univ ×ˢ S) = P ∩ π ⁻¹' (a '' S) := by
@@ -65,7 +65,7 @@ theorem image_restrict {A S : Set ℝ} {F : Q × ℝ → Wt} (ha : InjOn a (Icc 
 
 variable [TopologicalSpace Q] [TopologicalSpace Wt] [CompactSpace Q] [Nonempty Q] [T2Space Wt]
 
-theorem glue_step (ha : InjOn a (Icc 0 1)) {b c : ℝ} (hb : 0 ≤ b) (hbc : b ≤ c) (hc : c ≤ 1)
+private theorem glue_step (ha : InjOn a (Icc 0 1)) {b c : ℝ} (hb : 0 ≤ b) (hbc : b ≤ c) (hc : c ≤ 1)
     {E : Q × ℝ → Wt} (hEc : ContinuousOn E (univ ×ˢ Icc 0 b)) (hEi : InjOn E (univ ×ˢ Icc 0 b))
     (hEπ : ∀ z, ∀ s ∈ Icc (0 : ℝ) b, π (E (z, s)) = a s)
     (hEim : E '' (univ ×ˢ Icc 0 b) = P ∩ π ⁻¹' (a '' Icc 0 b))

@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.Instances.Quotient
 public import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
 public import DifferentialGeometry.Topology.VectorBundle.CircleBase.ZeroSectionOrientation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -23,7 +23,7 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
 
 omit [FiniteDimensional ℝ F] [∀ b, InnerProductSpace ℝ (V b)] [VectorBundle ℝ F V]
   [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℝ)] [IsContMDiffRiemannianBundle 𝓘(ℝ, ℝ) ∞ F V] in
-theorem contMDiffAt_of_comp_coe {g : AddCircle (1 : ℝ) → TotalSpace F V} {t : ℝ}
+private theorem contMDiffAt_of_comp_coe {g : AddCircle (1 : ℝ) → TotalSpace F V} {t : ℝ}
     (h : ContMDiffAt 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, F)) ∞
       (fun s : ℝ => g ((s : ℝ) : AddCircle (1 : ℝ))) t) :
     ContMDiffAt 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, F)) ∞ g ((t : ℝ) : AddCircle (1 : ℝ)) := by
@@ -45,7 +45,7 @@ theorem contMDiffAt_of_comp_coe {g : AddCircle (1 : ℝ) → TotalSpace F V} {t 
 
 omit [FiniteDimensional ℝ F] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℝ)]
   [IsContMDiffRiemannianBundle 𝓘(ℝ, ℝ) ∞ F V] in
-theorem exists_orthonormal_frame_of_periodic_along {D : Set ℝ} (hD : IsOpen D) {c₀ : ℝ}
+private theorem exists_orthonormal_frame_of_periodic_along {D : Set ℝ} (hD : IsOpen D) {c₀ : ℝ}
     (hIcc : Icc c₀ (c₀ + 1) ⊆ D) {w : Fin 2 → (t : ℝ) → V t}
     (hw : ∀ i, ContMDiffOn 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, F)) ∞
       (fun t : ℝ => (⟨(t : AddCircle (1 : ℝ)), w i t⟩ : TotalSpace F V)) D)

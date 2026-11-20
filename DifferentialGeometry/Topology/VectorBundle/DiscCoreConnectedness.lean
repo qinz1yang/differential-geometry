@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.VectorBundle.DiscCoreTransport
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -19,7 +19,7 @@ variable {B : Type*} [TopologicalSpace B] [ConnectedSpace B]
   [∀ b, NormedAddCommGroup (V b)] [∀ b, NormedSpace ℝ (V b)]
   [FiberBundle F V] [VectorBundle ℝ F V]
 
-theorem isPreconnected_closedDiscBundle (T : ℝ) :
+private theorem isPreconnected_closedDiscBundle (T : ℝ) :
     IsPreconnected {z : TotalSpace F V | ‖z.2‖ ≤ T} := by
   obtain ⟨b₀⟩ := (inferInstance : Nonempty B)
   rcases lt_or_ge T 0 with hT | hT

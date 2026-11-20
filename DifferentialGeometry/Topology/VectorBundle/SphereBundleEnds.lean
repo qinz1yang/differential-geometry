@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.VectorBundle.Homotopy
 public import DifferentialGeometry.Topology.VectorBundle.ClosedDiscCompact
 public import DifferentialGeometry.Geometry.Bundle.TotalSpaceSmul
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -110,7 +110,7 @@ private theorem norm_smul_unit {u : TotalSpace F V} (hu : ‖u.2‖ = 1) {t : �
   rw [norm_smul, hu, mul_one, Real.norm_eq_abs, abs_of_nonneg ht]
 
 omit [FiniteDimensional ℝ F] [IsContinuousRiemannianBundle F V] in
-theorem isPreconnected_outside_of_isPreconnected_sphereBundle
+private theorem isPreconnected_outside_of_isPreconnected_sphereBundle
     (hS : IsPreconnected {z : TotalSpace F V | ‖z.2‖ = 1}) {T : ℝ} (hT : 0 ≤ T) :
     IsPreconnected {z : TotalSpace F V | T < ‖z.2‖} := by
   have himage : {z : TotalSpace F V | T < ‖z.2‖} =
@@ -137,7 +137,7 @@ theorem isPreconnected_outside_of_isPreconnected_sphereBundle
       (continuous_snd.prodMk continuous_fst)).continuousOn
 
 omit [FiniteDimensional ℝ F] in
-theorem not_isBounded_of_forall_exists_norm_gt (e : TotalSpace F V ≃ₜ N) {A : Set N}
+private theorem not_isBounded_of_forall_exists_norm_gt (e : TotalSpace F V ≃ₜ N) {A : Set N}
     (hA : ∀ M : ℝ, ∃ x ∈ A, M < ‖(e.symm x).2‖) : ¬ Bornology.IsBounded A := by
   intro hbdd
   have hc : IsCompact (closure A) := hbdd.isCompact_closure
@@ -424,7 +424,7 @@ theorem isConnected_sphereBundle_of_one_lt_finrank [ConnectedSpace B]
   exact isConnected_iff_connectedSpace.mpr this
 
 omit [CompactSpace B] [FiniteDimensional ℝ F] in
-theorem exists_unbounded_component_of_nonempty_sphereBundle
+private theorem exists_unbounded_component_of_nonempty_sphereBundle
     (e : TotalSpace F V ≃ₜ N) (hne : {z : TotalSpace F V | ‖z.2‖ = 1}.Nonempty) (K : Set N) (hK : IsCompact K) :
     ∃ a : N, ¬ Bornology.IsBounded (connectedComponentIn Kᶜ a) := by
   obtain ⟨u, hu⟩ := hne
@@ -449,7 +449,7 @@ theorem exists_unbounded_component_of_nonempty_sphereBundle
 
 omit [CompactSpace B] [FiniteDimensional ℝ F] [IsContinuousRiemannianBundle F V]
   [ProperSpace N] in
-theorem isPreconnected_radialImage {P : Set (TotalSpace F V)} (hP : IsPreconnected P) (T : ℝ) :
+private theorem isPreconnected_radialImage {P : Set (TotalSpace F V)} (hP : IsPreconnected P) (T : ℝ) :
     IsPreconnected ((fun p : TotalSpace F V × ℝ => (⟨p.1.proj, p.2 • p.1.2⟩ : TotalSpace F V)) ''
       (P ×ˢ Ioi T)) :=
   (hP.prod isPreconnected_Ioi).image _
@@ -457,7 +457,7 @@ theorem isPreconnected_radialImage {P : Set (TotalSpace F V)} (hP : IsPreconnect
       (continuous_snd.prodMk continuous_fst)).continuousOn
 
 omit [ProperSpace N] in
-theorem exists_mem_component_radius_gt (e : TotalSpace F V ≃ₜ N) (K : Set N) (T : ℝ) (c : N)
+private theorem exists_mem_component_radius_gt (e : TotalSpace F V ≃ₜ N) (K : Set N) (T : ℝ) (c : N)
     (hc : ¬ Bornology.IsBounded (connectedComponentIn Kᶜ c)) :
     ∃ x ∈ connectedComponentIn Kᶜ c, T < ‖(e.symm x).2‖ := by
   have hD : Bornology.IsBounded (e '' {z : TotalSpace F V | ‖z.2‖ ≤ T}) :=
@@ -470,7 +470,7 @@ theorem exists_mem_component_radius_gt (e : TotalSpace F V ≃ₜ N) (K : Set N)
   exact hxD ⟨e.symm x, not_lt.mp hle, e.apply_symm_apply x⟩
 
 omit [ProperSpace N] in
-theorem unbounded_components_two_of_sphereBundle_subset_union (e : TotalSpace F V ≃ₜ N)
+private theorem unbounded_components_two_of_sphereBundle_subset_union (e : TotalSpace F V ≃ₜ N)
     {P Q : Set (TotalSpace F V)} (hP : IsPreconnected P) (hQ : IsPreconnected Q)
     (hPS : P ⊆ {z : TotalSpace F V | ‖z.2‖ = 1}) (hQS : Q ⊆ {z : TotalSpace F V | ‖z.2‖ = 1})
     (hS : {z : TotalSpace F V | ‖z.2‖ = 1} ⊆ P ∪ Q) (K : Set N) (hK : IsCompact K) (a b c : N)
@@ -546,7 +546,7 @@ theorem exactly_one_end_of_isConnected_sphereBundle (e : TotalSpace F V ≃ₜ N
     fun a b ha hb => unbounded_components_eq_of_isPreconnected_sphereBundle e hS.isPreconnected K hK
       a b ha hb⟩
 
-theorem exactly_two_ends_of_sphereBundle_eq_union (e : TotalSpace F V ≃ₜ N)
+private theorem exactly_two_ends_of_sphereBundle_eq_union (e : TotalSpace F V ≃ₜ N)
     {P Q : Set (TotalSpace F V)} (hP : IsPreconnected P) (hQ : IsPreconnected Q)
     (hPQ : {z : TotalSpace F V | ‖z.2‖ = 1} = P ∪ Q)
     (hnc : ¬ IsPreconnected {z : TotalSpace F V | ‖z.2‖ = 1}) :
@@ -565,7 +565,7 @@ theorem exactly_two_ends_of_sphereBundle_eq_union (e : TotalSpace F V ≃ₜ N)
     fun K hK a b c ha hb hc => unbounded_components_two_of_sphereBundle_subset_union e hP hQ
       (hPQ ▸ subset_union_left) (hPQ ▸ subset_union_right) hPQ.subset K hK a b c ha hb hc⟩
 
-theorem eq_single_or_eq_neg_single_of_norm_eq_one {w : EuclideanSpace ℝ (Fin 1)}
+private theorem eq_single_or_eq_neg_single_of_norm_eq_one {w : EuclideanSpace ℝ (Fin 1)}
     (hw : ‖w‖ = 1) :
     w = EuclideanSpace.single 0 1 ∨ w = -EuclideanSpace.single 0 1 := by
   have hn : ‖w‖ = |w 0| := by

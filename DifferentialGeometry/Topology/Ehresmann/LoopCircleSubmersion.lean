@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import DifferentialGeometry.Topology.Ehresmann.SurfaceIntervalProduct
 public import Mathlib.Analysis.CStarAlgebra.Classes
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -18,7 +18,7 @@ namespace DifferentialGeometry.Topology.Ehresmann
 
 section Analysis
 
-theorem periodic_eq_int {α : Type*} {φ : ℝ → α} (hper : Periodic φ 1)
+private theorem periodic_eq_int {α : Type*} {φ : ℝ → α} (hper : Periodic φ 1)
     (hinj : InjOn φ (Ico 0 1)) {t t' : ℝ} (h : φ t = φ t') : ∃ n : ℤ, t = t' + n := by
   refine ⟨⌊t - t'⌋, ?_⟩
   have hs : φ (t' + ⌊t - t'⌋) = φ t' := by
@@ -33,7 +33,7 @@ theorem periodic_eq_int {α : Type*} {φ : ℝ → α} (hper : Periodic φ 1)
   have := injOn_Ico_of_periodic hper hinj (t' + ⌊t - t'⌋) h1 h2 (h.trans hs.symm)
   linarith
 
-theorem circleExp_eq_iff_exists_int {t t' : ℝ} :
+private theorem circleExp_eq_iff_exists_int {t t' : ℝ} :
     Circle.exp (2 * Real.pi * t) = Circle.exp (2 * Real.pi * t') ↔ ∃ n : ℤ, t = t' + n := by
   rw [Circle.exp_eq_exp]
   constructor
@@ -187,7 +187,7 @@ section Differential
 variable {E HM : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace HM]
   {I : ModelWithCorners ℝ E HM} {M : Type*} [TopologicalSpace M] [ChartedSpace HM M]
 
-theorem surjective_mfderiv_exp_comp {g : M → ℝ} {e : ℝ → ℝ} {x : M}
+private theorem surjective_mfderiv_exp_comp {g : M → ℝ} {e : ℝ → ℝ} {x : M}
     (hg : MDifferentiableAt I 𝓘(ℝ, ℝ) g x) (hsg : Surjective (mfderiv I 𝓘(ℝ, ℝ) g x))
     (he : DifferentiableAt ℝ e (g x)) (hde : deriv e (g x) ≠ 0) :
     Surjective (mfderiv I (𝓡 1) (fun y => Circle.exp (2 * Real.pi * e (g y))) x) := by

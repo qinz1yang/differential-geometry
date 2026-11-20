@@ -5,7 +5,7 @@ public import Mathlib.Topology.Separation.Hausdorff
 public import Mathlib.Topology.Maps.OpenQuotient
 public import DifferentialGeometry.Topology.Homeomorph.OpenEmbeddingExtension
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 open Set Function Topology
@@ -17,13 +17,13 @@ variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 def extendAlong (ι : X → Y) (e : X → X) : Y → Y := Function.extend ι (ι ∘ e) id
 
 omit [TopologicalSpace X] [TopologicalSpace Y] in
-theorem extendAlong_apply {ι : X → Y} (hι : Function.Injective ι) (e : X → X) (x : X) :
+private theorem extendAlong_apply {ι : X → Y} (hι : Function.Injective ι) (e : X → X) (x : X) :
     extendAlong ι e (ι x) = ι (e x) := by
   unfold extendAlong
   rw [hι.extend_apply]; rfl
 
 omit [TopologicalSpace X] [TopologicalSpace Y] in
-theorem extendAlong_apply_of_notMem (ι : X → Y) (e : X → X) {y : Y} (hy : y ∉ range ι) :
+private theorem extendAlong_apply_of_notMem (ι : X → Y) (e : X → X) {y : Y} (hy : y ∉ range ι) :
     extendAlong ι e y = y := by
   unfold extendAlong
   rw [Function.extend_apply' _ _ _ (by simpa using hy)]; rfl

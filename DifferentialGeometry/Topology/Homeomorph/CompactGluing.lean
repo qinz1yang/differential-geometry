@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Topology.Homeomorph.Lemmas
 
-@[expose] public section
+public section
 
 open Set
 

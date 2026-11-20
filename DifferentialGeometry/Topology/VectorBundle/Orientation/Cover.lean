@@ -4,7 +4,7 @@ public import Mathlib.Topology.VectorBundle.Basic
 public import Mathlib.Topology.Covering.Basic
 public import DifferentialGeometry.Topology.VectorBundle.Orientation.Transport
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Bundle
@@ -25,11 +25,11 @@ theorem map_orientation_trans (A B : F ≃ₗ[ℝ] F) (o : Orientation ℝ F (Fi
   induction o using Module.Ray.ind with
   | h v hv => rfl
 
-def orientationChange (Z : VectorBundleCore ℝ B F J) (i j : J) (x : B) :
+@[expose] def orientationChange (Z : VectorBundleCore ℝ B F J) (i j : J) (x : B) :
     Orientation ℝ F (Fin n) ≃ Orientation ℝ F (Fin n) :=
   Orientation.map (Fin n) ((Z.localTriv i).coordChangeL ℝ (Z.localTriv j) x).toLinearEquiv
 
-def orientationCore (Z : VectorBundleCore ℝ B F J) (hdim : Module.finrank ℝ F = n) :
+@[expose] def orientationCore (Z : VectorBundleCore ℝ B F J) (hdim : Module.finrank ℝ F = n) :
     FiberBundleCore J B (Orientation ℝ F (Fin n)) where
   baseSet := Z.baseSet
   isOpen_baseSet := Z.isOpen_baseSet

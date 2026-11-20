@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.OneManifold.PlaneHalfChart
 public import DifferentialGeometry.Geometry.Submersion.BaseDifferential
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -92,7 +92,7 @@ variable {EM HM M : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] [FiniteD
   [TopologicalSpace HM] {I : ModelWithCorners ℝ EM HM} [TopologicalSpace M] [ChartedSpace HM M]
   {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] {ι : Type*}
 
-theorem injective_pair_rot (A : E2 →L[ℝ] ℝ) (x₁ : E2) (h1 : A x₁ = 1) :
+private theorem injective_pair_rot (A : E2 →L[ℝ] ℝ) (x₁ : E2) (h1 : A x₁ = 1) :
     ∃ w : E2 →L[ℝ] ℝ, Injective fun x : E2 => (A x, w x) := by
   let e₀ : E2 := EuclideanSpace.single 0 1
   let e₁ : E2 := EuclideanSpace.single 1 1

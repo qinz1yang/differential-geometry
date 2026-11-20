@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.Manifold.DiffeomorphFamily
 public import DifferentialGeometry.Topology.Manifold.SubmersionFiber
 public import DifferentialGeometry.Topology.VectorField.OpenRestriction
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -34,7 +34,7 @@ theorem contMDiff_modelTangentSection_of_contDiff {v : F → F} (hv : ContDiff �
   filter_upwards with y
   rw [trivializationAt_model_space_apply]
 
-theorem compactSupportFlowDiffeomorph_eq_add_smul {v : F → F} (hv : ContDiff ℝ ∞ v)
+private theorem compactSupportFlowDiffeomorph_eq_add_smul {v : F → F} (hv : ContDiff ℝ ∞ v)
     (hc : HasCompactSupport v) {S : Set F} (hS : IsOpen S) (hSc : Convex ℝ S) {e : F}
     (hvS : ∀ w ∈ S, v w = e) {w : F} {t : ℝ} (hw : w ∈ S) (hwt : w + t • e ∈ S) :
     compactSupportFlowDiffeomorph (I := 𝓘(ℝ, F)) v
@@ -138,7 +138,7 @@ variable {E F H H' M N : Type*}
   {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F H'}
   [I.Boundaryless] [J.Boundaryless] [IsManifold I ∞ M] [IsManifold J ∞ N]
 
-theorem exists_trivialization_of_related_family_of_section
+private theorem exists_trivialization_of_related_family_of_section
     {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
     (f : M → N) (hf : ContMDiff I J ∞ f) (hreg : ∀ x, Surjective (mfderiv I J f x)) (y : N)
     (D : P → M ≃ₘ⟮I, I⟯ M) (d : P → N ≃ₘ⟮J, J⟯ N)
@@ -214,7 +214,7 @@ section Ball
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-def normedBallOpens (r : ℝ) : TopologicalSpace.Opens F := ⟨ball 0 r, isOpen_ball⟩
+@[expose] def normedBallOpens (r : ℝ) : TopologicalSpace.Opens F := ⟨ball 0 r, isOpen_ball⟩
 
 omit [NormedSpace ℝ F] in
 theorem mem_normedBallOpens_iff {r : ℝ} {w : F} :

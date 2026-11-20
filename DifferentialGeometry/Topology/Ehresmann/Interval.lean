@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.Instances.Icc
 public import DifferentialGeometry.Topology.Morse.RegularLevel.NoCriticalValues
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -34,7 +34,7 @@ def intervalTranslationHomeomorph (a b : ℝ) :
   continuous_toFun := by fun_prop
   continuous_invFun := by fun_prop
 
-noncomputable def regularBandHomeomorph
+@[expose] noncomputable def regularBandHomeomorph
     [I.Boundaryless] [IsManifold I (⊤ : WithTop ℕ∞) M] [T2Space M]
     (f : M → ℝ) (a b : ℝ)
     (hf : ContMDiff I (modelWithCornersSelf ℝ ℝ)
@@ -232,7 +232,7 @@ theorem nonempty_regularBandHomeomorph
     ⟨v, hv, hsupp, hdfOn, hrate⟩
   exact ⟨regularBandHomeomorph f a b hf v hv hsupp hdfOn hrate⟩
 
-def affineIntervalDiffeomorph (a b : ℝ) [h : Fact (a < b)] :
+@[expose] def affineIntervalDiffeomorph (a b : ℝ) [h : Fact (a < b)] :
     Diffeomorph (𝓡∂ 1) (𝓡∂ 1) (Set.Icc (0 : ℝ) 1) (Set.Icc a b)
       (↑(⊤ : ℕ∞) : WithTop ℕ∞) := by
   let e := (iccHomeoI a b h.out).symm
@@ -268,7 +268,7 @@ variable {HW : Type*} [TopologicalSpace HW]
 variable {W : Type*} [TopologicalSpace W] [ChartedSpace HW W]
 variable {IW : ModelWithCorners ℝ EW HW}
 
-def unitCylinderDiffeomorphOfProduct
+@[expose] def unitCylinderDiffeomorphOfProduct
     (a b : ℝ) [Fact (a < b)]
     (sphereToFiber : S ≃ₘ⟮IS, IF⟯ F)
     (productTrivialization :
@@ -334,7 +334,7 @@ variable {HF : Type*} [TopologicalSpace HF]
 variable {F : Type*} [TopologicalSpace F] [ChartedSpace HF F]
 variable (IF : ModelWithCorners ℝ EF HF)
 
-def standardCylinderTrivialization (a b : ℝ) [Fact (a < b)] :
+@[expose] def standardCylinderTrivialization (a b : ℝ) [Fact (a < b)] :
     Diffeomorph (IF.prod (𝓡∂ 1)) (IF.prod (𝓡∂ 1))
       (F × Set.Icc a b) (F × Set.Icc a b)
       (↑(⊤ : ℕ∞) : WithTop ℕ∞) :=

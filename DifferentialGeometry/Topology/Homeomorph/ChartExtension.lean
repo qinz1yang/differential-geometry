@@ -4,7 +4,7 @@ public import Mathlib.Topology.OpenPartialHomeomorph.Composition
 public import Mathlib.Topology.Order
 public import DifferentialGeometry.Topology.Homeomorph.ConjugateFamily
 
-@[expose] public section
+public section
 
 open Set
 

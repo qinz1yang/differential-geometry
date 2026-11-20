@@ -4,7 +4,7 @@ public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 public import DifferentialGeometry.Topology.Morse.FaceTransport
 public import DifferentialGeometry.Topology.Manifold.SubmersionFiber
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Ehresmann.SurfaceIntervalProduct
 public import DifferentialGeometry.Topology.Embedding.Graph
 public import DifferentialGeometry.Topology.Embedding.LinearEquiv
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -34,7 +34,7 @@ def lineSubmersion : ProperSmoothSurfaceSubmersion 𝓘(ℝ) ℝ Unit (univ : Se
     rw [mfderiv_id]
     exact fun v => ⟨v, rfl⟩
 
-def unitArc : SmoothEmbeddedBaseArc (univ : Set ℝ) where
+@[expose] def unitArc : SmoothEmbeddedBaseArc (univ : Set ℝ) where
   toFun := id
   smooth := contDiffOn_id
   injOn := injOn_id _
@@ -46,7 +46,7 @@ def unitArc : SmoothEmbeddedBaseArc (univ : Set ℝ) where
 def pointProdEquiv : (F0 × ℝ) ≃L[ℝ] ℝ :=
   ContinuousLinearEquiv.ofFinrankEq (by simp)
 
-theorem pointProdEquiv_zero (x : F0) : pointProdEquiv (x, 0) = 0 := by
+private theorem pointProdEquiv_zero (x : F0) : pointProdEquiv (x, 0) = 0 := by
   have hx : x = 0 := Subsingleton.elim _ _
   rw [hx, ← Prod.zero_eq_mk, map_zero]
 

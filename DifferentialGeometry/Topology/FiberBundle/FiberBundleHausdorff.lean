@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.FiberBundle.Basic
 public import Mathlib.Topology.Separation.Hausdorff
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

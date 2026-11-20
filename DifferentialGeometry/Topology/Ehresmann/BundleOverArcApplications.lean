@@ -7,7 +7,7 @@ public import Mathlib.Geometry.Manifold.Instances.Quotient
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import DifferentialGeometry.Topology.Ehresmann.BundleOverArc
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

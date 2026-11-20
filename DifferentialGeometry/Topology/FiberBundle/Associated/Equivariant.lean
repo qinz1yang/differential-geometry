@@ -5,7 +5,7 @@ public import Mathlib.GroupTheory.GroupAction.Hom
 public import Mathlib.RepresentationTheory.Basic
 public import Mathlib.Analysis.Convex.Basic
 
-@[expose] public section
+public section
 
 open Set
 
@@ -13,7 +13,7 @@ namespace MulActionHom
 
 variable {G N P W : Type*} [Group G] [Monoid N] [Torsor G P] [MulAction N W]
 
-def evalEquiv (φ : G →* N) (p : P) : (P →ₑ[φ] W) ≃ W where
+@[expose] def evalEquiv (φ : G →* N) (p : P) : (P →ₑ[φ] W) ≃ W where
   toFun f := f p
   invFun w :=
     { toFun := fun q => φ (q /ₛ p) • w
@@ -38,7 +38,7 @@ theorem evalEquiv_symm_smul (φ : G →* N) (p : P) (g : G) (w : W) :
   apply (evalEquiv φ (g • p)).injective
   simp
 
-theorem evalEquiv_symm_eq_iff (φ : G →* N) (p q : P) (w z : W) :
+private theorem evalEquiv_symm_eq_iff (φ : G →* N) (p q : P) (w z : W) :
     (evalEquiv φ p).symm w = (evalEquiv φ q).symm z ↔ z = φ (q /ₛ p) • w := by
   rw [← (evalEquiv φ q).injective.eq_iff]
   simp only [Equiv.apply_symm_apply, evalEquiv_apply, evalEquiv_symm_apply, eq_comm]
@@ -62,12 +62,12 @@ section Monoid
 variable {k G P W : Type*} [Semiring k] [Monoid G] [SMul G P]
   [AddCommMonoid W] [Module k W]
 
-def associatedSet (ρ : Representation k G W) (P : Type*) [SMul G P] (C : Set W) :
+@[expose] def associatedSet (ρ : Representation k G W) (P : Type*) [SMul G P] (C : Set W) :
     Set (P →ₑ[ρ] W) := {f | ∀ p, f p ∈ C}
 
 variable {W' : Type*} [AddCommMonoid W'] [Module k W']
 
-def associatedMap (ρ : Representation k G W) (σ : Representation k G W')
+@[expose] def associatedMap (ρ : Representation k G W) (σ : Representation k G W')
     (f : W → W') (hf : ∀ g w, f (ρ g w) = σ g (f w)) :
     (P →ₑ[ρ] W) → (P →ₑ[σ] W') :=
   fun z =>
@@ -118,7 +118,7 @@ section Group
 variable {k G P W : Type*} [Semiring k] [Group G] [Torsor G P]
   [AddCommMonoid W] [Module k W]
 
-def evalLinearEquiv (ρ : Representation k G W) (p : P) : (P →ₑ[ρ] W) ≃ₗ[k] W where
+@[expose] def evalLinearEquiv (ρ : Representation k G W) (p : P) : (P →ₑ[ρ] W) ≃ₗ[k] W where
   __ := MulActionHom.evalEquiv ρ p
   map_add' _ _ := rfl
   map_smul' _ _ := rfl

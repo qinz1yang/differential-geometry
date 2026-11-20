@@ -11,7 +11,7 @@ public import Mathlib.Algebra.Group.Pointwise.Set.Basic
 public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Analysis.Normed.Group.Bounded
 
-@[expose] public section
+public section
 
 open Set Filter Topology
 open scoped Pointwise
@@ -103,7 +103,7 @@ theorem exists_isotopy_of_bounded_displacement (f : E ≃ₜ E) {C : ℝ}
     rw [rescale_symm]
     exact f.symm.norm_rescale_sub_le hi t x
 
-theorem rescale_eq_self_of_le_norm (f : E ≃ₜ E) {R : ℝ}
+private theorem rescale_eq_self_of_le_norm (f : E ≃ₜ E) {R : ℝ}
     (hf : ∀ x, R ≤ ‖x‖ → f x = x) (t : ℝ) {x : E} (hx : |t| * R ≤ ‖x‖) :
     f.rescale t x = x := by
   by_cases ht : t = 0

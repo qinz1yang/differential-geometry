@@ -5,7 +5,7 @@ public import Mathlib.Topology.Constructions.SumProd
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.Homeomorph.Lemmas
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Topology
@@ -17,13 +17,13 @@ variable {M : Type*} [TopologicalSpace M]
 abbrev IntervalCompletionSpace (u : M → ℝ) (a b : ℝ) :=
   {q : M × ℝ // q.2 = u q.1 ∨ (u q.1 = a ∧ q.2 ≤ a) ∨ (u q.1 = b ∧ b ≤ q.2)}
 
-def intervalCompletionInclusion (u : M → ℝ) (a b : ℝ) (x : M) : IntervalCompletionSpace u a b :=
+@[expose] def intervalCompletionInclusion (u : M → ℝ) (a b : ℝ) (x : M) : IntervalCompletionSpace u a b :=
   ⟨(x, u x), Or.inl rfl⟩
 
-def intervalCompletionHeight (u : M → ℝ) (a b : ℝ) : IntervalCompletionSpace u a b → ℝ :=
+@[expose] def intervalCompletionHeight (u : M → ℝ) (a b : ℝ) : IntervalCompletionSpace u a b → ℝ :=
   fun q ↦ q.1.2
 
-def intervalCompletionReflect (u : M → ℝ) (a b : ℝ) :
+@[expose] def intervalCompletionReflect (u : M → ℝ) (a b : ℝ) :
     IntervalCompletionSpace u a b ≃ₜ IntervalCompletionSpace (fun x ↦ -u x) (-b) (-a) := by
   let f : IntervalCompletionSpace u a b → IntervalCompletionSpace (fun x ↦ -u x) (-b) (-a) :=
     fun q ↦ ⟨(q.1.1, -q.1.2), by

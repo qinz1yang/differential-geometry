@@ -3,7 +3,7 @@ module
 public import Mathlib.Data.Bundle
 public import Mathlib.Algebra.Group.Action.Defs
 
-@[expose] public section
+public section
 
 namespace Bundle.TotalSpace
 

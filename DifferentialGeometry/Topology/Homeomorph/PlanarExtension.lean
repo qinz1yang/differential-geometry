@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.Homeomorph.SubsetImage
 public import DifferentialGeometry.Topology.PlanarJordan.AmbientExtension
 public import DifferentialGeometry.Topology.PlanarJordan.CompactRegion
 
-@[expose] public section
+public section
 
 open Set Metric Topology
 

@@ -5,7 +5,7 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Topology.Maps.Proper.Basic
 public import DifferentialGeometry.Topology.ProperMap.SigmaCompact
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -24,11 +24,11 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
 variable {M : Type*} [TopologicalSpace M]
 
-def diskPreimageOpens (W : Set M) (hW : IsOpen W) (η : M → F) (hη : ContinuousOn η W)
+@[expose] def diskPreimageOpens (W : Set M) (hW : IsOpen W) (η : M → F) (hη : ContinuousOn η W)
     (r : ℝ) : TopologicalSpace.Opens M :=
   ⟨W ∩ η ⁻¹' ball 0 r, hη.isOpen_inter_preimage hW isOpen_ball⟩
 
-def diskPreimageMap (W : Set M) (hW : IsOpen W) (η : M → F) (hη : ContinuousOn η W) (r : ℝ) :
+@[expose] def diskPreimageMap (W : Set M) (hW : IsOpen W) (η : M → F) (hη : ContinuousOn η W) (r : ℝ) :
     diskPreimageOpens W hW η hη r → normedBallOpens (F := F) r :=
   fun x => ⟨η x, mem_normedBallOpens_iff.mpr (by
     have h := x.2.2
@@ -47,7 +47,7 @@ theorem continuous_diskPreimageMap {W : Set M} (hW : IsOpen W) {η : M → F}
   (hη.comp_continuous continuous_subtype_val (fun x => x.2.1)).subtype_mk _
 
 omit [NormedSpace ℝ F] in
-theorem isProperMap_diskPreimageMap [T2Space M] {W : Set M} (hW : IsOpen W) {η : M → F}
+private theorem isProperMap_diskPreimageMap [T2Space M] {W : Set M} (hW : IsOpen W) {η : M → F}
     (hη : ContinuousOn η W) {r : ℝ} {K : Set M} (hK : IsCompact K) (hKW : K ⊆ W)
     (hencl : ∀ x ∈ W, ‖η x‖ < r → x ∈ K) : IsProperMap (diskPreimageMap W hW η hη r) := by
   rw [_root_.isProperMap_iff_isCompact_preimage]
@@ -84,7 +84,7 @@ theorem contMDiff_diskPreimageMap [ChartedSpace H M] {W : Set M} (hW : IsOpen W)
   apply (ContMDiff.subtypeVal_comp_iff (normedBallOpens (F := F) r) _).mp
   exact hη.comp_contMDiff contMDiff_subtype_val (fun x => x.2.1)
 
-theorem mfderiv_diskPreimageMap {W : Set M} [ChartedSpace H M]
+private theorem mfderiv_diskPreimageMap {W : Set M} [ChartedSpace H M]
     (hW : IsOpen W) {η : M → F} (hη : ContMDiffOn I 𝓘(ℝ, F) ∞ η W) (r : ℝ)
     (x : diskPreimageOpens W hW η hη.continuousOn r) :
     mfderiv I 𝓘(ℝ, F) (diskPreimageMap W hW η hη.continuousOn r) x =
@@ -247,4 +247,3 @@ theorem exists_trivialization_of_proper_submersion {E H M : Type*}
   exact ⟨u, hu⟩
 
 end DifferentialGeometry.Topology.Ehresmann
-

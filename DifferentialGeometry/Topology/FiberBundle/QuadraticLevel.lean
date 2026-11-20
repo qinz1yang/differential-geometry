@@ -7,7 +7,7 @@ public import Mathlib.Topology.GDelta.MetrizableSpace
 public import Mathlib.Topology.Separation.CompletelyRegular
 public import Mathlib.Topology.VectorBundle.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

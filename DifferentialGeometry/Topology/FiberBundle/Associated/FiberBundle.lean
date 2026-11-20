@@ -4,7 +4,7 @@ public import Mathlib.Topology.VectorBundle.Basic
 public import DifferentialGeometry.Topology.FiberBundle.Associated.Topology
 public import DifferentialGeometry.Topology.FiberBundle.Principal.Defs
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -18,7 +18,7 @@ variable {k G B W : Type*} [Semiring k] [Group G]
   [AddCommMonoid W] [Module k W]
   {P : B → Type*} [∀ x, Torsor G (P x)] [TopologicalSpace (TotalSpace G P)]
 
-def associated (ρ : Representation k G W) (e : Trivialization G (π G P)) :
+@[expose] def associated (ρ : Representation k G W) (e : Trivialization G (π G P)) :
     Pretrivialization W (π W (fun x => P x →ₑ[ρ] W)) where
   toFun z := (z.1, z.2 (e.principalSection z.1))
   invFun z := ⟨z.1, (ρ.evalLinearEquiv (e.principalSection z.1)).symm z.2⟩
@@ -61,7 +61,7 @@ theorem associated_coordChange (ρ : Representation k G W)
     associated ρ e ((associated ρ e').toPartialEquiv.symm z) =
       (z.1, ρ (e.principalSection z.1 /ₛ e'.principalSection z.1) z.2) := rfl
 
-theorem associatedSet_iff (ρ : Representation k G W)
+private theorem associatedSet_iff (ρ : Representation k G W)
     (e : Trivialization G (π G P)) {C : Set W}
     (hC : ∀ g : G, MapsTo (ρ g) C C)
     (z : TotalSpace W (fun x => P x →ₑ[ρ] W)) :
@@ -96,7 +96,7 @@ variable {k G B W : Type*} [Semiring k] [Group G]
   {P : B → Type*} [∀ x, Torsor G (P x)] [∀ x, TopologicalSpace (P x)]
   [TopologicalSpace (TotalSpace G P)] [FiberBundle G P] [IsPrincipalBundle P]
 
-def associatedFiberPrebundle (ρ : Representation k G W)
+@[expose] def associatedFiberPrebundle (ρ : Representation k G W)
     (hρ : Continuous (fun z : G × W => ρ z.1 z.2)) :
     FiberPrebundle W (fun x => P x →ₑ[ρ] W) where
   pretrivializationAtlas :=
@@ -125,7 +125,7 @@ def associatedFiberPrebundle (ρ : Representation k G W)
       ((trivializationAt G P x).principalSection x)
     exact Topology.isInducing_const_prod.mpr e.toHomeomorph.isInducing
 
-def associatedTrivialization (ρ : Representation k G W)
+@[expose] def associatedTrivialization (ρ : Representation k G W)
     (hρ : Continuous (fun z : G × W => ρ z.1 z.2))
     (e : Trivialization G (π G P)) [MemTrivializationAtlas e] :
     @Trivialization B W _ _ _ (ρ.associatedFiberPrebundle (P := P) hρ).totalSpaceTopology

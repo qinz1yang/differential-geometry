@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.FiberBundle.Basic
 public import Mathlib.Topology.Maps.Basic
 
-@[expose] public section
+public section
 
 noncomputable section
 open Bundle Set Filter

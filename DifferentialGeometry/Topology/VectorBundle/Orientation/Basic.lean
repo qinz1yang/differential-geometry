@@ -4,7 +4,7 @@ public import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
 public import Mathlib.Topology.VectorBundle.Constructions
 public import Mathlib.LinearAlgebra.Orientation
 
-@[expose] public section
+public section
 
 open Set Bundle
 open scoped Topology
@@ -18,7 +18,7 @@ variable {m : ℕ} {B F : Type*} [TopologicalSpace B]
   [∀ x, TopologicalSpace (V x)] [TopologicalSpace (TotalSpace F V)]
   [FiberBundle F V] [VectorBundle ℝ F V]
 
-def IsCompatibleOrientation (o : ∀ x, Orientation ℝ (V x) (Fin m)) : Prop :=
+@[expose] def IsCompatibleOrientation (o : ∀ x, Orientation ℝ (V x) (Fin m)) : Prop :=
   ∀ x : B, ∃ t : Trivialization F (π F V), ∃ _ht : MemTrivializationAtlas t,
     ∃ U ∈ 𝓝 x, ∃ hU : U ⊆ t.baseSet, ∃ p : Orientation ℝ F (Fin m),
       ∀ y (hy : y ∈ U),

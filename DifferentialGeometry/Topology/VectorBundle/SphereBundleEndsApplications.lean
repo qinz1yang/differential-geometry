@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.VectorBundle.SphereBundleEnds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -26,7 +26,7 @@ theorem unbounded_components_eq_of_one_lt_finrank {B : Type*} [TopologicalSpace 
   unbounded_components_eq_of_isPreconnected_sphereBundle e
     (isConnected_sphereBundle_of_one_lt_finrank hF).isPreconnected K hK a b ha hb
 
-theorem not_isPreconnected_sphereBundle_trivial_real {B : Type*} [TopologicalSpace B]
+private theorem not_isPreconnected_sphereBundle_trivial_real {B : Type*} [TopologicalSpace B]
     [Nonempty B] : ¬ IsPreconnected {z : TotalSpace ℝ (Bundle.Trivial B ℝ) | ‖z.2‖ = 1} := by
   intro hS
   obtain ⟨b⟩ := (inferInstance : Nonempty B)

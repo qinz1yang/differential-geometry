@@ -7,7 +7,7 @@ public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 
-@[expose] public section
+public section
 
 open Set
 
@@ -82,7 +82,7 @@ private theorem intervalShift_right_mem {a c b d t : ℝ}
   · exact sub_le_self _ (div_nonneg (mul_nonneg (sub_nonneg.mpr ht.2)
       (sub_pos.mpr hdb).le) hbc.le)
 
-theorem intervalShift_left_inv {a c b d : ℝ}
+private theorem intervalShift_left_inv {a c b d : ℝ}
     (hac : a < c) (hcb : c < b) (had : a < d) (hdb : d < b) (t : ℝ) :
     intervalShift a d b c (intervalShift a c b d t) = t := by
   rcases le_total t a with ht | hat
@@ -144,7 +144,7 @@ theorem graphShift_eq_self_of_eq_zero {X : Type*} [TopologicalSpace X] {f : X �
   change intervalShift a 0 b (f p.1) p.2 = p.2
   simp [intervalShift, hp]
 
-theorem graphShift_eq_self_of_notMem_Ioo {X : Type*} [TopologicalSpace X] {f : X → ℝ}
+private theorem graphShift_eq_self_of_notMem_Ioo {X : Type*} [TopologicalSpace X] {f : X → ℝ}
     (hf : Continuous f) {a b : ℝ} (ha : a < 0) (hb : 0 < b)
     (hab : ∀ x, f x ∈ Ioo a b) {p : X × ℝ} (hp : p.2 ∉ Ioo a b) :
     graphShift hf ha hb hab p = p := by

@@ -42,7 +42,7 @@ public import Mathlib.RingTheory.Derivation.Lie
 public import Mathlib.Tactic
 public import Mathlib.Topology.UniformSpace.Dini
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -69,7 +69,7 @@ theorem finrank_fiber_eq (b : B) : Module.finrank ℝ (V b) = Module.finrank ℝ
     (FiberBundle.mem_baseSet_trivializationAt' b)).toLinearEquiv.finrank_eq
 
 omit [ContMDiffVectorBundle ∞ F V IB] [IsContMDiffRiemannianBundle IB ∞ F V] in
-theorem sum_inner_smul_eq_of_orthonormal {k : ℕ} (hk : Module.finrank ℝ F = k) {b : B}
+private theorem sum_inner_smul_eq_of_orthonormal {k : ℕ} (hk : Module.finrank ℝ F = k) {b : B}
     {s : Fin k → V b} (hon : Orthonormal ℝ s) (v : V b) :
     ∑ i, ⟪s i, v⟫_ℝ • s i = v := by
   have : FiniteDimensional ℝ (V b) :=
@@ -84,7 +84,7 @@ theorem sum_inner_smul_eq_of_orthonormal {k : ℕ} (hk : Module.finrank ℝ F = 
 
 omit [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V IB]
   [IsContMDiffRiemannianBundle IB ∞ F V] in
-theorem contMDiff_sum_smul_along {EM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM]
+private theorem contMDiff_sum_smul_along {EM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM]
     {HM : Type*} [TopologicalSpace HM] {IM : ModelWithCorners ℝ EM HM}
     {M : Type*} [TopologicalSpace M] [ChartedSpace HM M] {k : ℕ} {β : M → B}
     (hβ : ContMDiff IM IB ∞ β) (σ : Fin k → (x : M) → V (β x))
