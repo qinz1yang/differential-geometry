@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Calculus.Inverse.Determinant
 public import DifferentialGeometry.Analysis.Order.SmallParameter
+public import DifferentialGeometry.Geometry.Euclidean.EuclidShapeFold
 public import DifferentialGeometry.Geometry.Hyperbolic.UpperHalfPlane
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGenericShape
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldTopology
@@ -127,33 +128,6 @@ open Complex Filter Set
 open scoped ComplexConjugate ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
-
-theorem outerGerm_ray {p : ℕ} {θ : ℝ} (hθ : θ * p = Real.pi) {a : ℝ} (ha : 0 < a) :
-    compactOuterGerm p ((a : ℂ) * exp ((θ : ℂ) * I)) = ((7 / 2 - a ^ p / 2 : ℝ) : ℂ) := by
-  have hn : ‖(a : ℂ) * exp ((θ : ℂ) * I)‖ = a := by
-    rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos ha,
-      _root_.Complex.norm_exp_ofReal_mul_I, mul_one]
-  have hc : conj (exp ((θ : ℂ) * I)) = exp (-((θ : ℂ) * I)) := by
-    rw [← Complex.exp_conj]
-    simp only [map_mul, Complex.conj_ofReal, Complex.conj_I, mul_neg]
-  have hq : conj ((a : ℂ) * exp ((θ : ℂ) * I)) / ((a : ℝ) : ℂ) = exp (-((θ : ℂ) * I)) := by
-    rw [map_mul, Complex.conj_ofReal, hc, mul_div_right_comm, div_self (ofReal_ne_zero.2 ha.ne'),
-      one_mul]
-  have hp : exp (-((θ : ℂ) * I)) ^ p = -1 := by
-    rw [← Complex.exp_nat_mul, show (p : ℂ) * -((θ : ℂ) * I) =
-      -(((θ * p : ℝ) : ℂ) * I) by push_cast; ring, hθ, Complex.exp_neg, Complex.exp_pi_mul_I]
-    norm_num
-  rw [compactOuterGerm, hn, hq, hp]
-  ring
-
-theorem outerGerm_real (p : ℕ) {a : ℝ} (ha : 0 < a) :
-    compactOuterGerm p (a : ℂ) = ((-(7 / 2 - a ^ p / 2) : ℝ) : ℂ) := by
-  have hn : ‖(a : ℂ)‖ = a := by rw [Complex.norm_real, Real.norm_eq_abs, abs_of_pos ha]
-  have hq : conj (a : ℂ) / ((a : ℝ) : ℂ) = 1 := by
-    rw [Complex.conj_ofReal, div_self (ofReal_ne_zero.2 ha.ne')]
-  rw [compactOuterGerm, hn, hq, one_pow, mul_one]
-  push_cast
-  ring
 
 namespace CompactShape
 
