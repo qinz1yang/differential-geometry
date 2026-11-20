@@ -3241,6 +3241,49 @@ theorem connectionDifferenceQuadraticPairedTensor_sub_eq
   rw [ccOperatorFieldComp_sub_right, operatorFieldComposition_sub_left]
   module
 
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+  (fourTraceArgPerm0231 fourTraceArgPerm0321 fourTraceArgumentDoubleTransposition) in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
+theorem covariantJetNormSq_two_fourTrace_le
+    (g : SmoothRiemannianMetric I M) (F : SmoothCcTensor g 4 2) :
+    covariantJetNormSq (I := I) (M := M) g 2
+        (((1 : ℝ) / 2) •
+          (reindexCoefficientInputSlots (I := I) (M := M) g 4 2 F fourTraceArgPerm0231
+              + reindexCoefficientInputSlots (I := I) (M := M) g 4 2 F fourTraceArgPerm0321
+              - F
+              - reindexCoefficientInputSlots (I := I) (M := M) g 4 2 F
+                  fourTraceArgumentDoubleTransposition)) ≤
+      22 * covariantJetNormSq (I := I) (M := M) g 2 F := by
+  have hJ0 : 0 ≤ covariantJetNormSq (I := I) (M := M) g 2 F :=
+    covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g F
+  have hr1 : covariantJetNormSq (I := I) (M := M) g 2
+      (reindexCoefficientInputSlots (I := I) (M := M) g 4 2 F fourTraceArgPerm0231) =
+      covariantJetNormSq (I := I) (M := M) g 2 F :=
+    covariantJetNormSq_reindexCoefficientInputSlots (I := I) (M := M) g F fourTraceArgPerm0231
+  have hr2 : covariantJetNormSq (I := I) (M := M) g 2
+      (reindexCoefficientInputSlots (I := I) (M := M) g 4 2 F fourTraceArgPerm0321) =
+      covariantJetNormSq (I := I) (M := M) g 2 F :=
+    covariantJetNormSq_reindexCoefficientInputSlots (I := I) (M := M) g F fourTraceArgPerm0321
+  have hr3 : covariantJetNormSq (I := I) (M := M) g 2
+      (reindexCoefficientInputSlots (I := I) (M := M) g 4 2 F fourTraceArgumentDoubleTransposition) =
+      covariantJetNormSq (I := I) (M := M) g 2 F :=
+    covariantJetNormSq_reindexCoefficientInputSlots (I := I) (M := M) g F fourTraceArgumentDoubleTransposition
+  have e1 := covariantJetNormSq_add_le (I := I) (M := M) g 2
+    (reindexCoefficientInputSlots (I := I) (M := M) g 4 2 F fourTraceArgPerm0231)
+    (reindexCoefficientInputSlots (I := I) (M := M) g 4 2 F fourTraceArgPerm0321)
+  have e2 := DifferentialGeometry.Analysis.Sobolev.covariantJetNormSq_sub_le (I := I) (M := M) g 2
+    (reindexCoefficientInputSlots (I := I) (M := M) g 4 2 F fourTraceArgPerm0231 +
+      reindexCoefficientInputSlots (I := I) (M := M) g 4 2 F fourTraceArgPerm0321) F
+  have e3 := DifferentialGeometry.Analysis.Sobolev.covariantJetNormSq_sub_le (I := I) (M := M) g 2
+    (reindexCoefficientInputSlots (I := I) (M := M) g 4 2 F fourTraceArgPerm0231 +
+        reindexCoefficientInputSlots (I := I) (M := M) g 4 2 F fourTraceArgPerm0321 - F)
+    (reindexCoefficientInputSlots (I := I) (M := M) g 4 2 F fourTraceArgumentDoubleTransposition)
+  rw [covariantJetNormSq_smul]
+  rw [hr1, hr2] at e1
+  rw [hr3] at e3
+  linarith [e1, e2, e3, hJ0]
+
+
 end DifferentialGeometry.Analysis.Spectral
 
 end

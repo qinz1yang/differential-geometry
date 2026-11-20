@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.MetricDifference
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.BackgroundDifferenceFirstDerivativePairingBounds
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.TameLipschitz.Basic
 
 @[expose] public section
 
@@ -481,7 +482,8 @@ theorem exists_ricciCometricFourTraceCoefficient_pairing_secondOrder_bound
       reindexCoefficientInputSlots_sub, reindexCoefficientInputSlots_sub, reindexCoefficientInputSlots_sub]
     module
   rw [heq]
-  refine (fourtrace_jet_le (I := I) (M := M) g _).trans ?_
+  refine (DifferentialGeometry.Analysis.Spectral.covariantJetNormSq_two_fourTrace_le
+    (I := I) (M := M) g _).trans ?_
   calc
     22 * covariantJetNormSq (I := I) (M := M) g 2
         (cometricDoubleTraceCoefficient (I := I) (M := M) g gT -

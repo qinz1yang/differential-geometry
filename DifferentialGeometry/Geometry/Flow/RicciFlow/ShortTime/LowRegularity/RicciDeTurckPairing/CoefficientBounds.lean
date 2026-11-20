@@ -13,6 +13,7 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.S
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.SymmetrizedSlotInsertion
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.PathIntegral
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.CoefficientBounds
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.TameLipschitz.Basic
 
 @[expose] public section
 
@@ -3646,7 +3647,8 @@ theorem exists_ricciCometricFourTraceCoefficient_covariantJetNormSq_two_bound
     exact hbdd P gm htie hPn
   rw [ricciCometricFourTraceCoefficient_eq_reindex_combination
     (I := I) (M := M) g gm]
-  refine (fourtrace_jet_le (I := I) (M := M) g _).trans ?_
+  refine (DifferentialGeometry.Analysis.Spectral.covariantJetNormSq_two_fourTrace_le
+    (I := I) (M := M) g _).trans ?_
   rw [show B ^ 2 = L by simpa only [B] using Real.sq_sqrt hL]
   simp only [L]
   exact mul_le_mul_of_nonneg_left hF (by norm_num)

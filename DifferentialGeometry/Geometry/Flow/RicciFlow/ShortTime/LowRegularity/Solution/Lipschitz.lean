@@ -6548,46 +6548,6 @@ private theorem connInn_pair_h1
   exact (covariantJetNormSq_slotExtend_le (I := I) (M := M) g 1 2 _).trans
     (mul_le_mul_of_nonneg_left hp hfr)
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-theorem fourtrace_jet_le
-    (g : SmoothRiemannianMetric I M) (F : SmoothCcTensor g 4 2) :
-    covariantJetNormSq (I := I) (M := M) g 2
-        (((1 : ℝ) / 2) •
-          (reindexCoefficientInputSlots (I := I) (M := M) g 4 2 F fourTraceArgPerm0231
-              + reindexCoefficientInputSlots (I := I) (M := M) g 4 2 F fourTraceArgPerm0321
-              - F
-              - reindexCoefficientInputSlots (I := I) (M := M) g 4 2 F
-                  fourTraceArgumentDoubleTransposition)) ≤
-      22 * covariantJetNormSq (I := I) (M := M) g 2 F := by
-  have hJ0 : 0 ≤ covariantJetNormSq (I := I) (M := M) g 2 F :=
-    covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g F
-  have hr1 : covariantJetNormSq (I := I) (M := M) g 2
-      (reindexCoefficientInputSlots (I := I) (M := M) g 4 2 F fourTraceArgPerm0231) =
-      covariantJetNormSq (I := I) (M := M) g 2 F :=
-    covariantJetNormSq_reindexCoefficientInputSlots (I := I) (M := M) g F fourTraceArgPerm0231
-  have hr2 : covariantJetNormSq (I := I) (M := M) g 2
-      (reindexCoefficientInputSlots (I := I) (M := M) g 4 2 F fourTraceArgPerm0321) =
-      covariantJetNormSq (I := I) (M := M) g 2 F :=
-    covariantJetNormSq_reindexCoefficientInputSlots (I := I) (M := M) g F fourTraceArgPerm0321
-  have hr3 : covariantJetNormSq (I := I) (M := M) g 2
-      (reindexCoefficientInputSlots (I := I) (M := M) g 4 2 F fourTraceArgumentDoubleTransposition) =
-      covariantJetNormSq (I := I) (M := M) g 2 F :=
-    covariantJetNormSq_reindexCoefficientInputSlots (I := I) (M := M) g F fourTraceArgumentDoubleTransposition
-  have e1 := covariantJetNormSq_add_le (I := I) (M := M) g 2
-    (reindexCoefficientInputSlots (I := I) (M := M) g 4 2 F fourTraceArgPerm0231)
-    (reindexCoefficientInputSlots (I := I) (M := M) g 4 2 F fourTraceArgPerm0321)
-  have e2 := DifferentialGeometry.Analysis.Sobolev.covariantJetNormSq_sub_le (I := I) (M := M) g 2
-    (reindexCoefficientInputSlots (I := I) (M := M) g 4 2 F fourTraceArgPerm0231 +
-      reindexCoefficientInputSlots (I := I) (M := M) g 4 2 F fourTraceArgPerm0321) F
-  have e3 := DifferentialGeometry.Analysis.Sobolev.covariantJetNormSq_sub_le (I := I) (M := M) g 2
-    (reindexCoefficientInputSlots (I := I) (M := M) g 4 2 F fourTraceArgPerm0231 +
-        reindexCoefficientInputSlots (I := I) (M := M) g 4 2 F fourTraceArgPerm0321 - F)
-    (reindexCoefficientInputSlots (I := I) (M := M) g 4 2 F fourTraceArgumentDoubleTransposition)
-  rw [covariantJetNormSq_smul]
-  rw [hr1, hr2] at e1
-  rw [hr3] at e3
-  linarith [e1, e2, e3, hJ0]
-
 private theorem fourtrace_bdd_h2
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :
@@ -6609,7 +6569,7 @@ private theorem fourtrace_bdd_h2
     rw [pure_eq]
     exact hbdd T gT htie hTn
   rw [ricciCometricFourTraceCoefficient_eq_reindex_combination (I := I) (M := M) g gT]
-  refine (fourtrace_jet_le (I := I) (M := M) g _).trans ?_
+  refine (covariantJetNormSq_two_fourTrace_le (I := I) (M := M) g _).trans ?_
   linarith [hF]
 
 private theorem fourtrace_pair_h2
@@ -6666,7 +6626,7 @@ private theorem fourtrace_pair_h2
       reindexCoefficientInputSlots_sub, reindexCoefficientInputSlots_sub, reindexCoefficientInputSlots_sub]
     module
   rw [hsub]
-  refine (fourtrace_jet_le (I := I) (M := M) g _).trans ?_
+  refine (covariantJetNormSq_two_fourTrace_le (I := I) (M := M) g _).trans ?_
   linarith [hF]
 
 private theorem decomposition_sobolev_one_lipschitz_bound
