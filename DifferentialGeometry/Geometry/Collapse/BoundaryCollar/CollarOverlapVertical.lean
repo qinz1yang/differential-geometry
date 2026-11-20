@@ -183,7 +183,7 @@ theorem NearlyCuspidalBoundary.vertical_drop (B : NearlyCuspidalBoundary W g K �
   have hp''eq : p'' = (p''.1, halfSpaceOneLift H) := by
     refine Prod.ext rfl ?_
     change p''.2 = halfSpaceOneLift H
-    rw [← hp''H', halfSpaceOneLift_val_zero_self]
+    rw [← hp''H', DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self]
   have hzs : 229 / 100 ≤ z' - σs := by
     have hxs : ei.toFun (p''.1, halfSpaceOneLift H) =
         ej.toFun (t', halfSpaceOneLift (z' - σs)) := by

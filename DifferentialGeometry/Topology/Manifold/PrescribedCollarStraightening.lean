@@ -260,7 +260,7 @@ noncomputable def halfLineTransport (ε : ℝ) (hε : 0 < ε) (s : ℝ) :
         change halfSpaceOneLift (prescribedFlow ε hε (-s)
           ((halfSpaceOneLift (prescribedFlow ε hε s (t.1 0))).1 0)) = t
         rw [hcoord, hsymm]
-        exact Geometry.Collapse.halfSpaceOneLift_val_zero_self t
+        exact DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self t
       right_inv := by
         intro t
         have hsymm : prescribedFlow ε hε s (prescribedFlow ε hε (-s) (t.1 0)) = t.1 0 := by
@@ -272,7 +272,7 @@ noncomputable def halfLineTransport (ε : ℝ) (hε : 0 < ε) (s : ℝ) :
         change halfSpaceOneLift (prescribedFlow ε hε s
           ((halfSpaceOneLift (prescribedFlow ε hε (-s) (t.1 0))).1 0)) = t
         rw [hcoord, hsymm]
-        exact Geometry.Collapse.halfSpaceOneLift_val_zero_self t }
+        exact DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self t }
   contMDiff_toFun := transportContMDiff ε hε s
   contMDiff_invFun := transportContMDiff ε hε (-s)
 
@@ -329,12 +329,12 @@ private theorem halfLineTransport_eqOn_ge (ε : ℝ) (hε : 0 < ε) (s : ℝ) :
   · intro t ht
     rw [halfLineTransport_apply]
     rw [(prescribedFlow_eqOn_compl ε hε s).1 (hmem_of ht), id_eq,
-      Geometry.Collapse.halfSpaceOneLift_val_zero_self t]
+      DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self t]
     rfl
   · intro t ht
     rw [halfLineTransport_symm_apply]
     rw [(prescribedFlow_eqOn_compl ε hε (-s)).1 (hmem_of ht), id_eq,
-      Geometry.Collapse.halfSpaceOneLift_val_zero_self t]
+      DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self t]
     rfl
 
 theorem exists_supported_halfLine_diffeomorphism (ε : ℝ) (hε : 0 < ε) :
@@ -348,7 +348,7 @@ theorem exists_supported_halfLine_diffeomorphism (ε : ℝ) (hε : 0 < ε) :
     (halfLineTransport_eqOn_ge ε hε s).1, (halfLineTransport_eqOn_ge ε hε s).2⟩
   intro t ht
   rw [halfLineTransport_apply]
-  rw [prescribedFlow_eq_self_of_le hε s ht, Geometry.Collapse.halfSpaceOneLift_val_zero_self t]
+  rw [prescribedFlow_eq_self_of_le hε s ht, DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self t]
   rfl
 
 noncomputable def listTransDiffeomorph {M : Type*} [TopologicalSpace M]
@@ -521,7 +521,7 @@ private theorem halfLineTransport_zero {ε : ℝ} (hε : 0 < ε) (s : ℝ) :
     halfLineTransport ε hε s (0 : EuclideanHalfSpace 1) = 0 := by
   rw [halfLineTransport_apply, show ((0 : EuclideanHalfSpace 1).1 0) = 0 from rfl,
     prescribedFlow_eq_self_of_le hε s (le_of_lt (div_pos hε (by norm_num1 : (0 : ℝ) < 4)))]
-  exact Geometry.Collapse.halfSpaceOneLift_val_zero_self 0
+  exact DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self 0
 
 private theorem modelStraighteningDiffeomorph_eqOn (ε : ℝ) (hε : 0 < ε) (s : ℝ) :
     Set.EqOn (modelStraighteningDiffeomorph ε hε s) id

@@ -32,7 +32,7 @@ theorem isPreconnected_cuspDomain : IsPreconnected cuspDomain := by
   constructor
   · intro hp
     refine ⟨(p.1, p.2.1 0), ⟨mem_univ _, p.2.2, hp⟩, ?_⟩
-    exact Prod.ext rfl (DifferentialGeometry.Geometry.Collapse.halfSpaceOneLift_val_zero_self p.2)
+    exact Prod.ext rfl (DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self p.2)
   · rintro ⟨q, ⟨-, hq0, hq1⟩, rfl⟩
     change max q.2 0 < 100
     exact max_lt hq1 (by norm_num)

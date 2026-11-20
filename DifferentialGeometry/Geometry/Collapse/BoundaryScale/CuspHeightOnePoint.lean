@@ -59,7 +59,7 @@ theorem CuspEmbedding.riemannianEDistOf_height_zero_one_le (e : CuspEmbedding W 
     (e.contMDiffOn.of_le (by exact_mod_cast Nat.le_add_left 1 K)).comp hc hcd
   have hc0 : c 0 = (x, halfZero) := by
     refine Prod.ext rfl ?_
-    have h := halfSpaceOneLift_val_zero_self halfZero
+    have h := DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self halfZero
     rwa [show (halfZero : EuclideanHalfSpace 1).val 0 = 0 from rfl] at h
   have hd := riemannianEDist_le_pathELength (I := W.model) hγ (x := e.toFun (x, halfZero))
     (y := e.toFun (x, halfSpaceOneLift 1)) (by simp only [comp_apply, hc0]) rfl zero_le_one

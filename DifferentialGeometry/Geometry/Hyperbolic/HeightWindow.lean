@@ -142,7 +142,7 @@ theorem isCompact_image_band (α β : ℝ) :
     constructor
     · rintro ⟨h1, h2⟩
       refine ⟨(q.1, q.2.1 0), ⟨mem_univ _, max_le h1 q.2.2, h2⟩, ?_⟩
-      exact Prod.ext rfl (halfSpaceOneLift_val_zero_self q.2)
+      exact Prod.ext rfl (DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self q.2)
     · rintro ⟨p, ⟨-, hp1, hp2⟩, rfl⟩
       have h0 : (halfSpaceOneLift p.2).1 0 = p.2 := by
         rw [halfSpaceOneLift_val_zero, max_eq_left ((le_max_right α 0).trans hp1)]

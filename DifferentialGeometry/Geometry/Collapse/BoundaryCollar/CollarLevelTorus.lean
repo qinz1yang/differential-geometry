@@ -22,14 +22,6 @@ universe u
 
 theorem halfSpaceOneLift_val_zero (t : ℝ) : (halfSpaceOneLift t).1 0 = max t 0 := rfl
 
-theorem halfSpaceOneLift_val_zero_self (y : EuclideanHalfSpace 1) :
-    halfSpaceOneLift (y.1 0) = y := by
-  rw [halfSpaceOneLift_eq]
-  have heq : (⟨max 0 (y.1 0), le_max_left 0 (y.1 0)⟩ : Ici (0 : ℝ)) =
-      halfSpaceOneHomeomorph y := Subtype.ext (max_eq_right y.2)
-  rw [heq]
-  exact halfSpaceOneHomeomorph.symm_apply_apply y
-
 theorem contMDiffOn_cuspVertical :
     ContMDiffOn (torusModel.prod 𝓘(ℝ, ℝ)) halfCollarModel ∞
       (fun p : Topology.Torus × ℝ => (p.1, halfSpaceOneLift p.2)) (univ ×ˢ Ici 0) :=
@@ -106,7 +98,7 @@ theorem CuspEmbedding.isCompact_image_band (e : CuspEmbedding W g K δ X) {a b :
     constructor
     · rintro ⟨h1, h2⟩
       refine ⟨(q.1, q.2.1 0), ⟨mem_univ _, max_le h1 q.2.2, h2⟩, ?_⟩
-      exact Prod.ext rfl (halfSpaceOneLift_val_zero_self q.2)
+      exact Prod.ext rfl (DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self q.2)
     · rintro ⟨p, ⟨-, hp1, hp2⟩, rfl⟩
       have h0 : (halfSpaceOneLift p.2).1 0 = p.2 := by
         rw [halfSpaceOneLift_val_zero, max_eq_left ((le_max_right a 0).trans hp1)]

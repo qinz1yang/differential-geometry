@@ -35,7 +35,7 @@ theorem cusp_mem_cuspDomain_of_le {p : CuspHalfSpace} {b : ℝ} (hb : b < cuspDe
 theorem cusp_eq_halfZero_of_height_eq_zero {p : CuspHalfSpace} (hp : p.2.val 0 = 0) :
     p = (p.1, halfZero) := by
   refine Prod.ext rfl ?_
-  rw [← halfSpaceOneLift_val_zero_self p.2, hp]
+  rw [← DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self p.2, hp]
   apply Subtype.ext
   ext i
   fin_cases i

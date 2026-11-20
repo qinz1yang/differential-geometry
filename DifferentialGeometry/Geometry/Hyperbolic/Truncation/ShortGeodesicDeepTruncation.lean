@@ -40,7 +40,7 @@ theorem deepCarrier_model_boundary_eq_image_deepBoundary :
     refine Prod.ext rfl ?_
     change halfSpaceOneLift b = q.2
     rw [← hqb]
-    exact Geometry.Collapse.halfSpaceOneLift_val_zero_self q.2
+    exact DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self q.2
   · intro hx
     obtain ⟨i, t, rfl⟩ := mem_iUnion.mp hx
     exact collar_zero_isBoundaryPoint T hclosed hb i t

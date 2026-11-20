@@ -50,7 +50,7 @@ theorem exists_left_interior_pt (i : Fin F.count) (t : Torus)
     intro y hy
     change max y 0 < 1
     exact max_lt hy one_pos
-  have hzero : halfSpaceOneLift 0 = halfZero := Geometry.Collapse.halfSpaceOneLift_val_zero_self halfZero
+  have hzero : halfSpaceOneLift 0 = halfZero := DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self halfZero
   have hg0 : smoothSideCollar F i neg_one_eq_one_or_eq_neg_one (t, halfSpaceOneLift 0) ∈ U := by
     rw [hzero, smoothSideCollar_zero]; exact hx
   have hca : ContinuousAt (fun y : ℝ => smoothSideCollar F i neg_one_eq_one_or_eq_neg_one (t, halfSpaceOneLift y)) 0 :=

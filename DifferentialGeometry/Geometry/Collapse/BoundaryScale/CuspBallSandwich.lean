@@ -231,7 +231,7 @@ theorem NearlyCuspidalBoundary.ball_sandwich (B : NearlyCuspidalBoundary W g K Î
       have := (Real.sqrt_lt' (by positivity)).mp hQ
       exact this
     Â· change (p'.1, halfSpaceOneLift (p'.2.val 0)) = p'
-      rw [halfSpaceOneLift_val_zero_self]
+      rw [DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self]
   have hfin : IsFiniteMeasure (riemannianVolumeMeasure W.model W.Carrier g) :=
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := W.model) (M := W.Carrier) g
   have hV : ballVolume g q r = riemannianVolumeMeasure W.model W.Carrier g

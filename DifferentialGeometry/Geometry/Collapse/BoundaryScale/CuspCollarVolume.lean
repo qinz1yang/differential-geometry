@@ -52,7 +52,7 @@ theorem CuspEmbedding.ballVolume_le_of_volume_transfer {W : CompactCarrier.{u}}
     refine (e.riemannianBallOf_subset_image_window_of_le_hundredth hδ hp hr).trans ?_
     rintro _ ⟨q, ⟨hq1, hq2⟩, rfl⟩
     refine ⟨q, ⟨(q.1, q.2.val 0), ⟨q.2.2, hq1, hq2⟩, ?_⟩, rfl⟩
-    exact Prod.ext rfl (halfSpaceOneLift_val_zero_self q.2)
+    exact Prod.ext rfl (DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self q.2)
   have hSm : MeasurableSet[borel (Topology.Torus × ℝ)] S := by
     have hA' : MeasurableSet {s : ℝ | 0 ≤ s ∧ |s - z| < c ∧ s < 98} :=
       measurableSet_Ici.inter ((measurableSet_lt

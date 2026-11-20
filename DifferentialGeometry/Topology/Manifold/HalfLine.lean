@@ -45,6 +45,14 @@ theorem halfSpaceOneLift_eq (t : ℝ) :
   change max t 0 = max 0 t
   exact max_comm _ _
 
+theorem halfSpaceOneLift_val_zero_self (y : EuclideanHalfSpace 1) :
+    halfSpaceOneLift (y.1 0) = y := by
+  rw [halfSpaceOneLift_eq]
+  have heq : (⟨max 0 (y.1 0), le_max_left 0 (y.1 0)⟩ : Ici (0 : ℝ)) =
+      halfSpaceOneHomeomorph y := Subtype.ext (max_eq_right y.2)
+  rw [heq]
+  exact halfSpaceOneHomeomorph.symm_apply_apply y
+
 theorem halfSpaceOneLift_coord_pos {t : ℝ} (ht : 0 < t) : 0 < (halfSpaceOneLift t).1 0 := by
   change 0 < max t 0
   exact lt_max_of_lt_left ht

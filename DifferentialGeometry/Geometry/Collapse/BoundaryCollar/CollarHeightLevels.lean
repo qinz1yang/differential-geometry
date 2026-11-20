@@ -306,7 +306,7 @@ theorem CuspEmbedding.levels_of_height {W : CompactCarrier.{0}}
     intro y h3 h97
     obtain ⟨p, -, h1, h2, rfl, -⟩ := hin y h3 h97
     refine ⟨p.1, p.2.val 0, ⟨h1, h2⟩, ?_⟩
-    rw [DifferentialGeometry.Geometry.Collapse.halfSpaceOneLift_val_zero_self p.2]
+    rw [DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self p.2]
   refine ⟨η', hη', heq, hin, fun t ht3 ht97 => ?_, fun a b hab ha3 hb97 => ?_⟩
   · exact e.exists_diffeomorph_level_torus hη' (by norm_num) (by norm_num [cuspDepth]) hvert'
       (hcross t ht3 ht97) (fun y hy => hband y (hy ▸ ht3) (hy ▸ ht97))

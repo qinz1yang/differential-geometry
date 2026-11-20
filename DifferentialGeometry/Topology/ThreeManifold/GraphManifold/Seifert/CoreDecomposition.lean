@@ -1581,7 +1581,7 @@ def halfCollar (hcs : c.source = {p | -1 < p.2 ∧ p.2 < 1}) (hε : ε = 1 ∨ �
         DifferentialGeometry.Topology.Manifold.halfSpaceOneLift
           (ε * (c.symm (opensVal _ (halfCollarFun hf hab hreg x₀ c σ ε hin q).val)).2)) = q
       rw [hval q hq, hl]
-      simp only [Diffeomorph.symm_apply_apply, eps_mul_eps hε, Geometry.Collapse.halfSpaceOneLift_val_zero_self]
+      simp only [Diffeomorph.symm_apply_apply, eps_mul_eps hε, DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self]
     right_inv' := fun y hy => by
       have hs := hside y hy
       have hr : c (c.symm (opensVal _ y.val)) = opensVal _ y.val := c.right_inv hy

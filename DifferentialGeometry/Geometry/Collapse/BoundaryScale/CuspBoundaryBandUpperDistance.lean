@@ -173,13 +173,13 @@ theorem CuspEmbedding.riemannianEDistOf_le_of_min_height {W : CompactCarrier.{u}
     refine Prod.ext hγ0 ?_
     change halfSpaceOneLift (z + 0 * m) = p.2
     rw [zero_mul, add_zero, hz]
-    exact halfSpaceOneLift_val_zero_self p.2
+    exact DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self p.2
   have hσL : σ L = p' := by
     refine Prod.ext hγL ?_
     change halfSpaceOneLift (z + L * m) = p'.2
     have hLm : z + L * m = z' := by rw [hm]; field_simp; ring
     rw [hLm, hz']
-    exact halfSpaceOneLift_val_zero_self p'.2
+    exact DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self p'.2
   simp only [Function.comp_apply, hσ0, hσL, sub_zero] at hd
   refine hd.trans (le_of_eq ?_)
   rw [← ENNReal.ofReal_mul (Real.sqrt_nonneg _)]

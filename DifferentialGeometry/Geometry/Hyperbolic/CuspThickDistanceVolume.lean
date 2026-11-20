@@ -148,7 +148,7 @@ theorem cusp_window_volume_le : ∃ A : ℝ, 0 ≤ A ∧ ∀ a b : ℝ, 0 ≤ a 
       T.cuspMap i '' ((fun p : Topology.Torus × ℝ => (p.1, halfSpaceOneLift p.2)) '' S) := by
     rintro _ ⟨q, ⟨hq1, hq2⟩, rfl⟩
     refine ⟨q, ⟨(q.1, q.2.val 0), ⟨hq1, hq2⟩, ?_⟩, rfl⟩
-    exact Prod.ext rfl (halfSpaceOneLift_val_zero_self q.2)
+    exact Prod.ext rfl (DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self q.2)
   have hvol := volume_cuspMap_image_le T i hSm fun p hp => lt_of_le_of_lt ha hp.1
   have hμ := cusp_measure_le_torusArea_exp_mul (T.cusp i) (S := S) (a := a) (b := b)
     fun q hq => hq

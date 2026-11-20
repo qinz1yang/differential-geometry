@@ -197,8 +197,8 @@ private theorem edist_le_abs_height_sub_of_le (g : SmoothRiemannianMetric I M) (
     rw [radial_speed_eq_one g κ p ht0, Real.sqrt_one]
   have hdist := riemannianEDistOf_le_of_curve_speed_bound
     (g.exponentialWarpedEnd κ) hab hγ hspeed
-  have ha : Topology.Manifold.halfSpaceOneLift (a.val 0) = a := Collapse.halfSpaceOneLift_val_zero_self a
-  have hb : Topology.Manifold.halfSpaceOneLift (b.val 0) = b := Collapse.halfSpaceOneLift_val_zero_self b
+  have ha : Topology.Manifold.halfSpaceOneLift (a.val 0) = a := DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self a
+  have hb : Topology.Manifold.halfSpaceOneLift (b.val 0) = b := DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self b
   simpa only [ha, hb, _root_.ENNReal.ofReal_one, one_mul,
     abs_of_nonpos (sub_nonpos.mpr hab), neg_sub] using hdist
 

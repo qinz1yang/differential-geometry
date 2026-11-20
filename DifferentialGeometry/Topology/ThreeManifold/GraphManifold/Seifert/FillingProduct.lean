@@ -262,7 +262,7 @@ theorem exists_collarExtension_of_isotopic_identity {C : CompactCarrier}
       by_contra h
       apply hz
       exact ⟨mem_univ z.1, z.2.val 0,
-        ⟨z.2.property, (not_le.mp h).le⟩, Geometry.Collapse.halfSpaceOneLift_val_zero_self z.2⟩
+        ⟨z.2.property, (not_le.mp h).le⟩, DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self z.2⟩
     change (F (seamCut (z.2.val 0)) z.1, z.2) = z
     rw [seamCut_of_ge hle, hF1]
     rfl

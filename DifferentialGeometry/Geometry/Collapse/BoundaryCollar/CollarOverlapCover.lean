@@ -23,7 +23,7 @@ variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
 theorem cusp_eq_lift (q : CuspHalfSpace) : q = (q.1, halfSpaceOneLift (q.2.val 0)) := by
   refine Prod.ext rfl ?_
   change q.2 = halfSpaceOneLift (q.2.1 0)
-  rw [halfSpaceOneLift_val_zero_self]
+  rw [DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self]
 
 theorem NearlyCuspidalBoundary.vertical_antitone (B : NearlyCuspidalBoundary W g K δ)
     {i j : Fin B.count} (hij : i ≠ j) (hK : 1 ≤ K) (hδ : δ ≤ 1 / 1000) {η : W.Carrier → ℝ}

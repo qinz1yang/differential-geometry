@@ -101,7 +101,7 @@ theorem exists_edist_cusp_le (x : H.Carrier) (i : Fin T.count) :
   have hz : 0 ≤ q.2.val 0 := q.2.2
   have hq : q = (q.1, halfSpaceOneLift (q.2.val 0)) := by
     refine Prod.ext rfl ?_
-    exact (halfSpaceOneLift_val_zero_self q.2).symm
+    exact (DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self q.2).symm
   have h0 : T.cuspMap i (q.1, halfSpaceOneLift 0) = T.inclusion (T.boundary.torusMap i q.1) := by
     have := T.cusp_zero i q.1
     rw [← this]

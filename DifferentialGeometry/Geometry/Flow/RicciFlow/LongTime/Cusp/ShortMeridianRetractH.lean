@@ -36,7 +36,7 @@ theorem cutoff_eq_self {b : ℝ} (q : CuspHalfSpace) (h : b ≤ q.2.val 0) :
   refine Prod.ext rfl ?_
   change halfSpaceOneLift (max (q.2.val 0) b) = q.2
   rw [max_eq_left h]
-  exact Geometry.Collapse.halfSpaceOneLift_val_zero_self q.2
+  exact DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self q.2
 
 variable {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H)
 

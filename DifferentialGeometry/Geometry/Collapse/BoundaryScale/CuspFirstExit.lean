@@ -68,7 +68,7 @@ theorem CuspEmbedding.frontier_image_height_lt {W : CompactCarrier.{u}}
         refine Prod.ext rfl ?_
         change halfSpaceOneLift h = q.2
         rw [← hq']
-        exact halfSpaceOneLift_val_zero_self q.2
+        exact DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self q.2
       have hcont : ContinuousAt (e.toFun ∘ c) h := by
         refine ContinuousAt.comp ?_ hc.continuousAt
         rw [hcq]
@@ -293,7 +293,7 @@ theorem NearlyCuspidalBoundary.exists_collar_coordinate {W : CompactCarrier.{u}}
         by_contra hle
         push Not at hle
         refine H i p.1 (p.2.val 0) p.2.2 hle ?_
-        rw [halfSpaceOneLift_val_zero_self]
+        rw [DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self]
         exact hpq
       refine ⟨min (p.2.val 0) ((h₀ + cuspDepth) / 2), lt_min hpz hmid.1,
         lt_of_le_of_lt (min_le_right _ _) hmid.2, ?_⟩

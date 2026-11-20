@@ -134,7 +134,7 @@ theorem collarInv_collarPoint (i : Fin T.count) {q : Torus × EuclideanHalfSpace
   · change DifferentialGeometry.Topology.Manifold.halfSpaceOneLift
       (b - cuspHeight T i (T.cuspMap i (reflect b q))) = q.2
     rw [hheight, sub_sub_cancel]
-    exact DifferentialGeometry.Geometry.Collapse.halfSpaceOneLift_val_zero_self q.2
+    exact DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self q.2
 
 include hb in
 theorem collarPoint_collarInv (i : Fin T.count) {p : deepSet T b}
@@ -153,7 +153,7 @@ theorem collarPoint_collarInv (i : Fin T.count) {p : deepSet T b}
   · change DifferentialGeometry.Topology.Manifold.halfSpaceOneLift
         (max (b - (collarInv T i p).2.val 0) (b - 1)) = ((cuspChartOfTruncation T i).symm p.val).2
     rw [collarInv_apply T hb i hp, sub_sub_cancel, max_eq_left (le_of_lt hp.2)]
-    exact DifferentialGeometry.Geometry.Collapse.halfSpaceOneLift_val_zero_self _
+    exact DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self _
 
 include hclosed hb in
 theorem contMDiffOn_collarPoint (i : Fin T.count) :

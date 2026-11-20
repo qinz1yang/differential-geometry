@@ -83,7 +83,7 @@ theorem CuspEmbedding.exists_collar_subset (e : CuspEmbedding W g K δ X) {O : S
     hφc (mapsTo_univ _ _) hX0 hO'
   refine ⟨s₀, hs₀, hs₀1, fun p hp => ?_⟩
   have hpEq : ((p.1, halfSpaceOneLift (p.2.val 0)) : CuspHalfSpace) = p :=
-    Prod.ext rfl (halfSpaceOneLift_val_zero_self p.2)
+    Prod.ext rfl (DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self p.2)
   have hmemc : (p.1, p.2.val 0) ∈ (univ : Set Topology.Torus) ×ˢ Icc (0 : ℝ) s₀ :=
     ⟨mem_univ _, p.2.2, hp⟩
   have hthis := hsub (mem_image_of_mem _ hmemc)

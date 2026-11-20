@@ -224,7 +224,7 @@ def alongLeftAmbientHomeomorph {W : CompactCarrier.{u}}
     change T.leftCrossInv k (T.seam k (p.val.1, -(p.val.2.val 0))) = p.val
     have he := congrArg (fun z : Torus × ℝ => (z.1, Manifold.halfSpaceOneLift (-z.2)))
       ((T.seam k).left_inv hs)
-    exact he.trans (by simp only [neg_neg, Geometry.Collapse.halfSpaceOneLift_val_zero_self])
+    exact he.trans (by simp only [neg_neg, DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self])
   right_inv y := by
     apply Subtype.ext
     change T.seam k ((T.leftCrossInv k y.val).1,
@@ -276,7 +276,7 @@ def alongRightAmbientHomeomorph {W : CompactCarrier.{u}}
       (T.seam k ((T.pairing.matching k).symm p.val.1, p.val.2.val 0)) = p.val
     have he := congrArg (fun z : Torus × ℝ =>
       (T.pairing.matching k z.1, Manifold.halfSpaceOneLift z.2)) ((T.seam k).left_inv hs)
-    exact he.trans (by simp only [Diffeomorph.apply_symm_apply, Geometry.Collapse.halfSpaceOneLift_val_zero_self])
+    exact he.trans (by simp only [Diffeomorph.apply_symm_apply, DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self])
   right_inv y := by
     apply Subtype.ext
     change T.seam k ((T.pairing.matching k).symm ((T.rightCrossInv k y.val).1),
