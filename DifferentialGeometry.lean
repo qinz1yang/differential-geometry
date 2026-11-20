@@ -11275,6 +11275,7 @@ public import DifferentialGeometry.Geometry.Fibration.EdgeCollarCircleApplicatio
 public import DifferentialGeometry.Geometry.Fibration.EdgeCollarCircleTolerances
 public import DifferentialGeometry.Geometry.Fibration.EdgeCompactDomainComponents
 public import DifferentialGeometry.Geometry.Fibration.EdgeComparisonList
+public import DifferentialGeometry.Geometry.Fibration.EdgeComparisonList.Defs
 public import DifferentialGeometry.Geometry.Fibration.EdgeComparisonListApplications
 public import DifferentialGeometry.Geometry.Fibration.EdgeConstantComparison
 public import DifferentialGeometry.Geometry.Fibration.EdgeConstantComparisonApplications
