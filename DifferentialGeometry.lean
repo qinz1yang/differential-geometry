@@ -30839,6 +30839,8 @@ public import DifferentialGeometry.Topology.ThreeManifold.StandardFactors.Defs
 public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere
 public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.Clifford
 public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.CliffordCoordinates
+public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.CliffordCoordinates.Basic
+public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.CliffordCoordinates.Defs
 public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.CliffordHeightRegularity
 public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.TwoCellRecognition
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.BallDiffeomorph
