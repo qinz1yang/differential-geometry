@@ -44,7 +44,7 @@ theorem linearTorusDiffeomorph_eq_matrixDiffeomorph (A : GL (Fin 2) ℤ) :
 
 theorem torusMatrix_linearTorusDiffeomorph (A : GL (Fin 2) ℤ) :
     torusMatrix (linearTorusDiffeomorph A) = A := by
-  rw [torusMatrix_eq_torusHomeomorphMatrix, linearTorusDiffeomorph_eq_matrixDiffeomorph,
+  rw [DifferentialGeometry.Geometry.Torus.torusMatrix_eq_torusHomeomorphMatrix, linearTorusDiffeomorph_eq_matrixDiffeomorph,
     DifferentialGeometry.Topology.torusHomeomorphMatrix_matrixDiffeomorph]
 
 theorem torusUnit_linearTorusDiffeomorph (A : GL (Fin 2) ℤ) :
@@ -65,8 +65,8 @@ theorem torusMapMatrix_matrixContinuousMap (A : Matrix (Fin 2) (Fin 2) ℤ) :
     torusMapMatrix (Circle.matrixContinuousMap A) = A := by
   refine Matrix.ext_iff_mulVec.2 fun v => ?_
   obtain ⟨g, rfl⟩ := exists_toAdd_torusCoordinates v
-  rw [torusMapMatrix_mulVec, torusAut_eq_mapOfEq _ (Circle.matrixContinuousMap_one A),
-    toAdd_torusCoordinates_eq, toAdd_torusCoordinates_eq,
+  rw [torusMapMatrix_mulVec, DifferentialGeometry.Geometry.Torus.torusAut_eq_mapOfEq _ (Circle.matrixContinuousMap_one A),
+    DifferentialGeometry.Geometry.Torus.toAdd_torusCoordinates_eq, DifferentialGeometry.Geometry.Torus.toAdd_torusCoordinates_eq,
     DifferentialGeometry.Topology.torusFundamentalGroup_map_matrix]
   ext i
   fin_cases i <;> rfl
@@ -95,7 +95,7 @@ theorem fundamentalGroupCircleEquivInt_mapOfEq (u : C(Circle, Circle)) (hu : u 1
     induction a using Path.Homotopic.Quotient.ind
     rfl
   have h := congrFun (torusMapMatrix_mulVec (circleMapTorus u) g) 0
-  rw [torusMapMatrix_circleMapTorus, torusAut_eq_mapOfEq _ hf, toAdd_torusCoordinates,
+  rw [torusMapMatrix_circleMapTorus, DifferentialGeometry.Geometry.Torus.torusAut_eq_mapOfEq _ hf, toAdd_torusCoordinates,
     toAdd_torusCoordinates, map_fst_mapOfEq_circleMapTorus u hu, h1] at h
   have h' : circleDegree u * toAdd (fundamentalGroupCircleEquivInt a) =
       toAdd (fundamentalGroupCircleEquivInt (FundamentalGroup.mapOfEq u hu a)) := by
@@ -169,7 +169,7 @@ theorem primitiveSlopeEquiv_torusUnit_smul (φ : Torus ≃ₘ⟮torusModel, toru
     primitiveSlopeEquiv (torusUnit φ • s) =
       Int.PrimitiveSlope.map (DifferentialGeometry.Topology.torusHomeomorphMatrix φ.toHomeomorph)
         (primitiveSlopeEquiv s) := by
-  rw [primitiveSlopeEquiv_smul, torusUnit_eq_torusHomeomorphMatrix]
+  rw [primitiveSlopeEquiv_smul, DifferentialGeometry.Geometry.Torus.torusUnit_eq_torusHomeomorphMatrix]
 
 theorem slopeSet_primitiveSlopeEquiv_mk {p q : ℤ} (h : IsPrimitive (p, q)) :
     Circle.slopeSet (primitiveSlopeEquiv (PrimitiveSlope.mk (p, q) h)) =

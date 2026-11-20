@@ -25,13 +25,6 @@ def torusCoordinates : FundamentalGroup Torus torusBase ≃* Multiplicative (Fin
   DifferentialGeometry.Topology.torusFundamentalGroup.trans ((MulEquiv.prodMultiplicative ℤ ℤ).symm.trans
     (AddEquiv.toMultiplicative (LinearEquiv.finTwoArrow ℤ ℤ).toAddEquiv.symm))
 
-theorem toAdd_torusCoordinates_eq (g : FundamentalGroup Torus torusBase) :
-    toAdd (torusCoordinates g) =
-      ![toAdd (DifferentialGeometry.Topology.torusFundamentalGroup g).1,
-        toAdd (DifferentialGeometry.Topology.torusFundamentalGroup g).2] :=
-  rfl
-
-
 theorem torus_mul_comm (a b : FundamentalGroup Torus torusBase) : a * b = b * a :=
   torusCoordinates.injective (by rw [map_mul, map_mul, mul_comm])
 
@@ -78,10 +71,6 @@ theorem torusAut_eq (f : C(Torus, Torus)) (γ : Path torusBase (f torusBase)) :
     torusAut f = DifferentialGeometry.Topology.markedMap f torusBase γ :=
   markedMap_torus_eq f _ γ
 
-theorem torusAut_eq_mapOfEq (f : C(Torus, Torus)) (h : f torusBase = torusBase) :
-    torusAut f = FundamentalGroup.mapOfEq f h := by
-  rw [torusAut_eq f ((Path.refl torusBase).cast rfl h), markedMap_refl_cast_eq_mapOfEq]
-
 theorem torusAut_comp (f g : C(Torus, Torus)) :
     torusAut (g.comp f) = (torusAut g).comp (torusAut f) := by
   rw [torusAut_eq (g.comp f) ((PathConnectedSpace.somePath torusBase (g torusBase)).trans
@@ -119,6 +108,16 @@ open DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.ThreeManifold.Seifert
 open scoped Manifold ContDiff
 
+theorem toAdd_torusCoordinates_eq (g : FundamentalGroup Torus torusBase) :
+    toAdd (torusCoordinates g) =
+      ![toAdd (DifferentialGeometry.Topology.torusFundamentalGroup g).1,
+        toAdd (DifferentialGeometry.Topology.torusFundamentalGroup g).2] :=
+  rfl
+
+theorem torusAut_eq_mapOfEq (f : C(Torus, Torus)) (h : f torusBase = torusBase) :
+    torusAut f = FundamentalGroup.mapOfEq f h := by
+  rw [torusAut_eq f ((Path.refl torusBase).cast rfl h), markedMap_refl_cast_eq_mapOfEq]
+
 theorem toAdd_torusCoordinates_slope (v : Fin 2 → ℤ) (a : FundamentalGroup Circle 1) :
     toAdd (torusCoordinates (FundamentalGroup.mapOfEq (Circle.slopeContinuousMap v)
       (Circle.slopeContinuousMap_one v) a)) = toAdd (fundamentalGroupCircleEquivInt a) • v := by
@@ -146,9 +145,22 @@ def torusMatrix (φ : Torus ≃ₘ⟮(𝓡 1).prod (𝓡 1), (𝓡 1).prod (𝓡
     Matrix (Fin 2) (Fin 2) ℤ :=
   torusMapMatrix ⟨φ, φ.continuous⟩
 
+end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+namespace DifferentialGeometry.Geometry.Torus
+
+open Multiplicative
+open DifferentialGeometry.Topology
+open DifferentialGeometry.Topology.ThreeManifold.Seifert
+open scoped Manifold ContDiff
+
 theorem torusMatrix_eq_torusHomeomorphMatrix (φ : Torus ≃ₘ⟮(𝓡 1).prod (𝓡 1), (𝓡 1).prod (𝓡 1)⟯ Torus) :
     torusMatrix φ = (DifferentialGeometry.Topology.torusHomeomorphMatrix φ.toHomeomorph).val :=
   DifferentialGeometry.Geometry.Torus.torusMapMatrix_eq_torusHomeomorphMatrix φ.toHomeomorph
+
+end DifferentialGeometry.Geometry.Torus
+
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem torusMatrix_trans (φ ψ : Torus ≃ₘ⟮(𝓡 1).prod (𝓡 1), (𝓡 1).prod (𝓡 1)⟯ Torus) :
     torusMatrix (φ.trans ψ) = torusMatrix ψ * torusMatrix φ :=
@@ -162,9 +174,22 @@ def torusUnit (φ : Torus ≃ₘ⟮(𝓡 1).prod (𝓡 1), (𝓡 1).prod (𝓡 1
     by rw [← torusMatrix_trans, Diffeomorph.symm_trans_self, torusMatrix_refl],
     by rw [← torusMatrix_trans, Diffeomorph.self_trans_symm, torusMatrix_refl]⟩
 
+end DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+namespace DifferentialGeometry.Geometry.Torus
+
+open Multiplicative
+open DifferentialGeometry.Topology
+open DifferentialGeometry.Topology.ThreeManifold.Seifert
+open scoped Manifold ContDiff
+
 theorem torusUnit_eq_torusHomeomorphMatrix (φ : Torus ≃ₘ⟮(𝓡 1).prod (𝓡 1), (𝓡 1).prod (𝓡 1)⟯ Torus) :
     torusUnit φ = DifferentialGeometry.Topology.torusHomeomorphMatrix φ.toHomeomorph :=
   Units.ext (torusMatrix_eq_torusHomeomorphMatrix φ)
+
+end DifferentialGeometry.Geometry.Torus
+
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ElementaryPresentation
 
