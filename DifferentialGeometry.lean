@@ -1874,6 +1874,7 @@ public import DifferentialGeometry.Analysis.FunctionalAnalysis.TensorField.Symme
 public import DifferentialGeometry.Analysis.GeometricMeasure.Allard.AffineApproximation
 public import DifferentialGeometry.Analysis.GeometricMeasure.Allard.AnyRadiusCone
 public import DifferentialGeometry.Analysis.GeometricMeasure.Allard.Basic
+public import DifferentialGeometry.Analysis.GeometricMeasure.Allard.ConicalApproximation
 public import DifferentialGeometry.Analysis.GeometricMeasure.Allard.GraphTangentialEstimate
 public import DifferentialGeometry.Analysis.GeometricMeasure.Allard.LipschitzApproximation
 public import DifferentialGeometry.Analysis.GeometricMeasure.Allard.LipschitzGraph
