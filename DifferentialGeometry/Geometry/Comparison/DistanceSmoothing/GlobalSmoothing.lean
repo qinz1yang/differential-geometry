@@ -1,6 +1,9 @@
 module
 
-public import DifferentialGeometry.Geometry.Comparison.Soul.PositiveSoulDiffeomorph
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.LocalToGlobal
+public import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
+public import DifferentialGeometry.Geometry.Metric.CompletenessOfMetricNorm
+public import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
 public import DifferentialGeometry.Geometry.Operator.Gradient.LipschitzBound
 
 @[expose] public section

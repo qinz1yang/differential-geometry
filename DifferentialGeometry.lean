@@ -19596,6 +19596,7 @@ public import DifferentialGeometry.Geometry.Metric.Completeness.PositiveDomain
 public import DifferentialGeometry.Geometry.Metric.Completeness.ProperMap
 public import DifferentialGeometry.Geometry.Metric.Completeness.PseudoEMetric
 public import DifferentialGeometry.Geometry.Metric.Completeness.Transport
+public import DifferentialGeometry.Geometry.Metric.CompletenessOfMetricNorm
 public import DifferentialGeometry.Geometry.Metric.CompletenessPullback
 public import DifferentialGeometry.Geometry.Metric.Cone.AnnularRepresentatives
 public import DifferentialGeometry.Geometry.Metric.Cone.LocalHomeomorphism
