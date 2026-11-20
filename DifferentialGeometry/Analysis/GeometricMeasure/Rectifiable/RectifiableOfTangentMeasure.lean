@@ -19,7 +19,7 @@ open scoped CompactlySupported ENNReal NNReal Topology
 namespace DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable
 
 def HasApproxTangentPlaneWithMultiplicity {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
+    [InnerProductSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
     (n : ℕ) (μ : Measure E) (x : E) (P : Submodule ℝ E) (θ : ℝ) : Prop :=
   finrank ℝ P = n ∧
     ∀ f : C_c(E, ℝ), Tendsto (fun r : ℝ ↦ (r ^ n)⁻¹ * ∫ y, f (blowUp x r y) ∂μ) (𝓝[>] 0)

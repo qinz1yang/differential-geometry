@@ -1079,7 +1079,7 @@ theorem density_lower_bound_of_isVarifoldTangent :
   rwa [hcinv] at h
 
 private theorem exists_subseq_tendsto_integral {X : Type*} [TopologicalSpace X] [T2Space X]
-    [LocallyCompactSpace X] [SecondCountableTopology X] [WeaklyLocallyCompactSpace X]
+    [SecondCountableTopology X] [WeaklyLocallyCompactSpace X]
     [SigmaCompactSpace X] [MeasurableSpace X] [BorelSpace X] (μ : ℕ → Measure X)
     (hμ : ∀ K : Set X, IsCompact K → ∃ C : ℝ≥0∞, C ≠ ∞ ∧ ∀ᶠ j in atTop, μ j K ≤ C) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ f : C_c(X, ℝ), ∃ L : ℝ,
