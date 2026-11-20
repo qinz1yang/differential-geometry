@@ -7610,6 +7610,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.StaticInterface
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.StaticInterfaceBoundaryApplications
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.StaticInterfaceDisj
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall.Defs
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBallApplications
 public import DifferentialGeometry.Geometry.Collapse.LocalVolumeRescaledCubes
 public import DifferentialGeometry.Geometry.Collapse.Locality
