@@ -5694,7 +5694,6 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorFi
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.LpProduct
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.OperatorFieldApplicationSobolevBound
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.OperatorFieldCompositionSobolevBounds
-public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.PathLowerBounds
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.SplitEnvelope
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Principal.OperatorFieldApplicationSecondOrderEstimates
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Principal.OperatorFieldApplicationSobolevEstimates
