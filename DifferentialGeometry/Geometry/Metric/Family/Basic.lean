@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Family.MetricConnection
 public import Mathlib.Tactic
 public import Mathlib.Analysis.Calculus.ContDiff.Basic
 public import Mathlib.Geometry.Manifold.MFDeriv.Basic
@@ -11,7 +12,7 @@ public import DifferentialGeometry.Geometry.Metric.QuadraticBounds.TimeSlab
 public import DifferentialGeometry.Geometry.Curvature.Riemann.Tensor
 public import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -28,29 +29,7 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable {Time : Type*}
 
-structure MetricConnectionFamily (Time : Type*) where
-  metric : Time -> SmoothRiemannianMetric I M
-  connection : Time -> CovariantDerivative I E (TangentSpace I : M -> Type _)
-  metricCompatible : forall t : Time,
-    DifferentialGeometry.Geometry.Connection.IsMetricCompatible (I := I) (connection t)
-      (metric t)
-
-structure MetricConnectionFamilyOn (D : RealTimeInterval) where
-  metric : Real -> SmoothRiemannianMetric I M
-  connection : Real -> CovariantDerivative I E (TangentSpace I : M -> Type _)
-  metricCompatible : forall t : RealTimeInterval.FlowTime D,
-    DifferentialGeometry.Geometry.Connection.IsMetricCompatible (I := I)
-      (connection (t : Real)) (metric (t : Real))
-
 namespace MetricConnectionFamily
-
-def restrict
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
-    (D : RealTimeInterval) :
-    MetricConnectionFamilyOn (I := I) (M := M) D where
-  metric := G.metric
-  connection := G.connection
-  metricCompatible := fun t => G.metricCompatible (t : Real)
 
 @[simp] theorem restrict_metric
     (G : MetricConnectionFamily (I := I) (M := M) Real)
@@ -67,36 +46,6 @@ def restrict
 end MetricConnectionFamily
 
 namespace MetricConnectionFamilyOn
-
-def toFlowTimeFamily
-    {D : RealTimeInterval}
-    (G : MetricConnectionFamilyOn (I := I) (M := M) D) :
-    MetricConnectionFamily (I := I) (M := M) (RealTimeInterval.FlowTime D) where
-  metric := fun t => G.metric (t : Real)
-  connection := fun t => G.connection (t : Real)
-  metricCompatible := fun t => G.metricCompatible t
-
-def toRegularTimeFamily
-    {D : RealTimeInterval}
-    (G : MetricConnectionFamilyOn (I := I) (M := M) D) :
-    MetricConnectionFamily (I := I) (M := M) (RealTimeInterval.RegularTime D) where
-  metric := fun t => G.metric (t : Real)
-  connection := fun t => G.connection (t : Real)
-  metricCompatible := fun t => G.metricCompatible (RealTimeInterval.regularToFlow t)
-
-def metricAt
-    {D : RealTimeInterval}
-    (G : MetricConnectionFamilyOn (I := I) (M := M) D)
-    (t : RealTimeInterval.FlowTime D) :
-    SmoothRiemannianMetric I M :=
-  G.metric (t : Real)
-
-def connectionAt
-    {D : RealTimeInterval}
-    (G : MetricConnectionFamilyOn (I := I) (M := M) D)
-    (t : RealTimeInterval.FlowTime D) :
-    CovariantDerivative I E (TangentSpace I : M -> Type _) :=
-  G.connection (t : Real)
 
 @[simp] theorem metricAt_eq
     {D : RealTimeInterval}
@@ -133,29 +82,6 @@ end MetricConnectionFamilyOn
 section IntervalSmoothness
 
 variable [FiniteDimensional Real E]
-
-def tensor0SFamilyContinuousOnSet
-    (s : Nat) (K : Set Real)
-    (A : (t : Real) -> (x : M) ->
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s x) :
-    Prop :=
-  Continuous (fun q : {t : Real // t ∈ K} × M =>
-    TotalSpace.mk' (Tensor0SModel s Real E)
-      (E := fun x : M => Tensor0SSpace s I x) q.2 (A q.1.1 q.2))
-
-abbrev SmoothTwoTensorFamily : Type _ :=
-  Real -> Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-    (n := (∞ : WithTop ℕ∞)) 2
-
-structure SmoothTwoTensorFamilyOnSet
-    (K : Set Real) (A : SmoothTwoTensorFamily (I := I) (M := M)) : Prop where
-  coeff :
-    ∀ (x : M) (X Y : TangentSpace I x),
-      ContDiffOn Real ⊤
-        (fun t : Real => A t x (fun i : Fin 2 => if i = 0 then X else Y)) K
-  tensor_cont :
-    tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 K
-      (fun t x => A t x)
 
 namespace tensor0SFamilyContinuousOnSet
 
@@ -460,31 +386,6 @@ theorem tensor0SFamily_quadCont
       tensorQuadraticForm (I := I) (M := M) (A q.1.1 q.2.proj) q.2.2) := hEval
   exact h
 
-structure MetricFamilySmoothOn
-    (D : RealTimeInterval)
-    (g_fam : ℝ → SmoothRiemannianMetric I M) : Prop where
-  coeff :
-    forall (x : M) (X Y : TangentSpace I x),
-    ContDiffOn Real ∞ (fun t : Real => (g_fam t).inner x X Y) D.regular
-  coeff_cont :
-    forall (x : M) (X Y : TangentSpace I x),
-    ContinuousOn (fun t : Real => (g_fam t).inner x X Y) D.carrier
-  metricTensor_cont :
-    tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 D.carrier
-      (fun t x => metricTensorField (I := I) (g_fam t) x)
-  frameCompSmooth :
-    forall {Idx : Type} [Fintype Idx]
-      (frame : Idx -> (x : M) -> TangentSpace I x) {u : Set M},
-      IsLocalFrameOn I E (∞ : WithTop ℕ∞) frame u ->
-      forall i j : Idx,
-        ContMDiffOn (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
-          (fun p : Real × M =>
-            (g_fam p.1).inner p.2 (frame i p.2) (frame j p.2))
-          (D.regular ×ˢ u)
-
-
-
-
 theorem metricTensor_cont_restrict_of_metricFamilySmoothOn
     {D : RealTimeInterval} {K : Set Real}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
@@ -522,11 +423,6 @@ theorem metricTimeBundleQuad_cont_of_metricFamilySmoothOn
   let h : Continuous
       (metricTimeBundleQuad (I := I) (M := M) g_fam K) := hquad
   exact h
-
-noncomputable def metricCoeff
-    (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (x : M) (X Y : TangentSpace I x) : Real -> Real :=
-  fun t => (g_fam t).inner x X Y
 
 omit [FiniteDimensional ℝ E] in
 @[simp] theorem metricCoeff_eq

@@ -20029,6 +20029,7 @@ public import DifferentialGeometry.Geometry.Metric.Distance.Component
 public import DifferentialGeometry.Geometry.Metric.Distance.ConnectedLevel
 public import DifferentialGeometry.Geometry.Metric.Distance.Convergence
 public import DifferentialGeometry.Geometry.Metric.Distance.Cutoff
+public import DifferentialGeometry.Geometry.Metric.Distance.Defs
 public import DifferentialGeometry.Geometry.Metric.Distance.DerivativeBound
 public import DifferentialGeometry.Geometry.Metric.Distance.Differential
 public import DifferentialGeometry.Geometry.Metric.Distance.DiskDistanceScaling
@@ -20155,6 +20156,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
 public import DifferentialGeometry.Geometry.Metric.Family.LeftLimit
 public import DifferentialGeometry.Geometry.Metric.Family.LocalEquivalence
 public import DifferentialGeometry.Geometry.Metric.Family.Measurable
+public import DifferentialGeometry.Geometry.Metric.Family.MetricConnection
 public import DifferentialGeometry.Geometry.Metric.Family.MetricDifference
 public import DifferentialGeometry.Geometry.Metric.Family.MovingEndpoints
 public import DifferentialGeometry.Geometry.Metric.Family.MovingPairing
@@ -20682,6 +20684,7 @@ public import DifferentialGeometry.Geometry.Metric.ScaleDistance
 public import DifferentialGeometry.Geometry.Metric.Scaling
 public import DifferentialGeometry.Geometry.Metric.Scaling.CarrierRescale
 public import DifferentialGeometry.Geometry.Metric.Scaling.CarrierRescaleApplications
+public import DifferentialGeometry.Geometry.Metric.Scaling.Defs
 public import DifferentialGeometry.Geometry.Metric.Scaling.EuclideanBalls
 public import DifferentialGeometry.Geometry.Metric.Scaling.LipschitzScale
 public import DifferentialGeometry.Geometry.Metric.Scaling.Parabolic

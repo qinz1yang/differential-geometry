@@ -1,12 +1,13 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Distance.Defs
 public import Mathlib.Geometry.Manifold.Riemannian.PathELength
 public import Mathlib.Topology.Connected.PathConnected
 public import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
 public import DifferentialGeometry.Topology.EMetricSpace.ChainBall
 public import DifferentialGeometry.Topology.EMetricSpace.LocalBallProperty
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -19,12 +20,6 @@ namespace DifferentialGeometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-def riemannianClosedBallOf (g : SmoothRiemannianMetric I M) (x : M) (r : ℝ) : Set M :=
-  {y | riemannianEDistOf (I := I) g x y ≤ ENNReal.ofReal r}
-
-def riemannianBallOf (g : SmoothRiemannianMetric I M) (x : M) (r : ℝ) : Set M :=
-  {y | riemannianEDistOf (I := I) g x y < ENNReal.ofReal r}
 
 theorem riemannianClosedBallOf_mono (g : SmoothRiemannianMetric I M) (x : M) {r r' : ℝ}
     (h : r ≤ r') :

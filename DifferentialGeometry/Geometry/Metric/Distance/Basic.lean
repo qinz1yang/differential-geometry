@@ -1,10 +1,11 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Distance.Defs
 public import Mathlib.Geometry.Manifold.Riemannian.PathELength
 public import DifferentialGeometry.Geometry.Metric.Basic
 public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -18,12 +19,6 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M]
-
-noncomputable def riemannianEDistOf
-    (g : SmoothRiemannianMetric I M) (x y : M) : ℝ≥0∞ :=
-  letI : Bundle.RiemannianBundle (TangentSpace I : M → Type _) :=
-    ⟨g.toRiemannianMetric⟩
-  Manifold.riemannianEDist I x y
 
 theorem riemannianEDistOf_self
     (g : SmoothRiemannianMetric I M) (x : M) :
