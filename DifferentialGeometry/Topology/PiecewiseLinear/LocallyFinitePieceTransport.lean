@@ -181,40 +181,4 @@ theorem IsGlueIso.image_derivedNeighborhood_linearEquiv
     exact derivedNeighborhood_space_subset K L
   exact (heq.mono hsub).image_eq.symm.trans (hK.image_derivedNeighborhood hL hLK hL'K')
 
-open Classical in
-theorem LocallyFinitePLPieceIn.isPLDerivedNeighborhoodExhaustion_secondDerived_of_finiteDimensional
-    [FiniteDimensional ℝ E] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X] {U : Set X}
-    (T : LocallyFinitePLPieceIn E 3 X U)
-    (hT : IsCombinatorialManifoldWithBoundary 3 T.complex)
-    (L : Geometry.SimplicialComplex ℝ E) (hL : L.faces ⊆ (secondDerived T.complex).faces)
-    (hcard : ∀ s ∈ L.faces, s.card ≤ 2) :
-    IsPLDerivedNeighborhoodExhaustion (n := 3)
-      (T.map '' (derivedNeighborhood (secondDerived T.complex) L).space)
-      (T.map '' L.space) U := by
-  let _ : DecidableEq (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) := Classical.decEq _
-  let e : E ≃ₗ[ℝ] EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) :=
-    (Module.finBasis ℝ E).equivFun.trans (WithLp.linearEquiv 2 ℝ _).symm
-  obtain ⟨T', hiso, hmap⟩ := T.exists_linearEquiv_transport e
-  have hT' := T.isCombinatorialManifoldWithBoundary_of_isGlueIso T' hiso hT
-  have hisoJ := hiso.secondDerived_linearEquiv e
-  obtain ⟨L', hL', hisoL⟩ := hisoJ.exists_subcomplex L hL
-  have hcard' : ∀ s ∈ L'.faces, s.card ≤ 2 := by
-    intro s hs
-    obtain ⟨t, ht, rfl⟩ := hisoL.faces_eq_simplicialImageFaces.subset hs
-    rw [Finset.card_image_of_injective _ e.injective]
-    exact hcard t ht
-  have hPL := T'.isPLDerivedNeighborhoodExhaustion_secondDerived hT' L' hL' hcard'
-  have hD := hisoJ.image_derivedNeighborhood_linearEquiv e hisoL hL hL'
-  have hCore : e '' L.space = L'.space :=
-    (simplicialMap_eq_of_forall_affineOn L e fun _ _ =>
-      ⟨e.toLinearMap.toAffineMap, fun _ _ => rfl⟩).image_eq.symm.trans hisoL.image_left
-  have hNimage : T'.map '' (derivedNeighborhood (secondDerived T'.complex) L').space =
-      T.map '' (derivedNeighborhood (secondDerived T.complex) L).space := by
-    rw [← hD, hmap, image_image]
-    simp only [Function.comp_def, e.symm_apply_apply]
-  have hCoreImage : T'.map '' L'.space = T.map '' L.space := by
-    rw [← hCore, hmap, image_image]
-    simp only [Function.comp_def, e.symm_apply_apply]
-  rwa [hNimage, hCoreImage] at hPL
-
 end DifferentialGeometry.Topology.PiecewiseLinear

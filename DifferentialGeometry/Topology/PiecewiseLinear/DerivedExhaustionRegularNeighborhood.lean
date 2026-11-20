@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
+public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteGraphExhaustion
 public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFinitePieceRestriction
 public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFinitePieceTransport
 

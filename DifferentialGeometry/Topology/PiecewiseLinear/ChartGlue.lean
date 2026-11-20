@@ -51,6 +51,19 @@ theorem PLPieceIn.isPolyhedron_inter_preimage_chart [FiniteDimensional ℝ E] [T
   rw [← heq] at hcomp ⊢
   exact isPolyhedron_inter_preimage_of_isCompact (T.isPiecewiseAffineOn_chart e he) hC hcomp
 
+theorem PLPieceIn.isPolyhedron_inter_preimage_chart_of_isPolyhedron [FiniteDimensional ℝ E]
+    [T2Space X]
+    {Y : Set X} (T : PLPieceIn E n X Y)
+    (e : OpenPartialHomeomorph X (EuclideanSpace ℝ (Fin n)))
+    (he : e ∈ atlas (EuclideanSpace ℝ (Fin n)) X) {C : Set (EuclideanSpace ℝ (Fin n))}
+    (hC : IsPolyhedron C) (hCe : C ⊆ e.target) :
+    IsPolyhedron (T.complex.space ∩ T.map ⁻¹' (e.symm '' C)) := by
+  obtain ⟨ι, hι, D, hD, rfl⟩ := hC
+  let _ := hι
+  rw [image_iUnion, preimage_iUnion, inter_iUnion]
+  exact IsPolyhedron.iUnion fun i => T.isPolyhedron_inter_preimage_chart e he (hD i)
+    ((subset_iUnion D i).trans hCe)
+
 open Classical in
 theorem PLPieceIn.exists_glue_chart_with_regularNeighborhood [FiniteDimensional ℝ E] [DecidableEq E]
     [T2Space X]

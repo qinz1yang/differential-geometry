@@ -21,18 +21,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {n : ℕ} {X : Type u} [TopologicalSpace X] [T2Space X]
   [ChartedSpace (EuclideanSpace ℝ (Fin n)) X]
 
-theorem PLPieceIn.isPolyhedron_inter_preimage_chart_of_isPolyhedron
-    {Y : Set X} (T : PLPieceIn E n X Y)
-    (e : OpenPartialHomeomorph X (EuclideanSpace ℝ (Fin n)))
-    (he : e ∈ atlas (EuclideanSpace ℝ (Fin n)) X) {C : Set (EuclideanSpace ℝ (Fin n))}
-    (hC : IsPolyhedron C) (hCe : C ⊆ e.target) :
-    IsPolyhedron (T.complex.space ∩ T.map ⁻¹' (e.symm '' C)) := by
-  obtain ⟨ι, hι, D, hD, rfl⟩ := hC
-  let _ := hι
-  rw [image_iUnion, preimage_iUnion, inter_iUnion]
-  exact IsPolyhedron.iUnion fun i => T.isPolyhedron_inter_preimage_chart e he (hD i)
-    ((subset_iUnion D i).trans hCe)
-
 theorem PLPieceIn.isPolyhedron_inter_preimage_chart_symm
     {Y : Set X} (T : PLPieceIn E n X Y)
     (e : OpenPartialHomeomorph X (EuclideanSpace ℝ (Fin n)))
