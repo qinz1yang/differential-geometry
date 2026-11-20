@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.Surgery
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeLateHist
 public import DifferentialGeometry.Geometry.Metric.QuadraticComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LiftBridge
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryStageMetric
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction.Basic
 
 @[expose] public section
 
