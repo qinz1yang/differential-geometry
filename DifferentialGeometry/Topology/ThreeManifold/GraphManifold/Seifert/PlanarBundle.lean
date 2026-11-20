@@ -1160,7 +1160,9 @@ private theorem fibreGood_loc (F : CircleFibration C U)
     (o : ManifoldOrientation (SurfaceModel.model F.base.kind) F.base.Carrier 2)
     (b : F.base.Carrier) : ∃ V, IsOpen V ∧ b ∈ V ∧ FibreGood F o V := by
   have : LocallyPathConnectedSpace (SurfaceModel.Space F.base.kind) :=
-    locallyPathConnectedSpace_surfaceModel F.base.kind
+    match F.base.kind with
+    | .closed => inferInstanceAs (LocallyPathConnectedSpace (EuclideanSpace ℝ (Fin 2)))
+    | .withBoundary => inferInstanceAs (LocallyPathConnectedSpace (EuclideanHalfSpace 2))
   have : LocallyPathConnectedSpace F.base.Carrier :=
     ChartedSpace.locallyPathConnectedSpace (SurfaceModel.Space F.base.kind) F.base.Carrier
   let N : TopologicalSpace.Opens F.base.Carrier := F.neighborhood b

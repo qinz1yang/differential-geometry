@@ -494,16 +494,12 @@ theorem circleCocycleTrivialOn_univ [CompactSpace M] [LocallyPathConnectedSpace 
 
 end Disc
 
-theorem locallyPathConnectedSpace_surfaceModel (k : SurfaceModel) :
-    LocallyPathConnectedSpace (SurfaceModel.Space k) := by
-  cases k
-  · exact inferInstanceAs (LocallyPathConnectedSpace (EuclideanSpace ℝ (Fin 2)))
-  · exact inferInstanceAs (LocallyPathConnectedSpace (EuclideanHalfSpace 2))
-
 theorem discCircleCocycleTrivial : DiscCircleCocycleTrivial.{u} := by
   intro B P ⟨e⟩ n V hcov g hsm hcoc
   have : LocallyPathConnectedSpace (SurfaceModel.Space B.kind) :=
-    locallyPathConnectedSpace_surfaceModel B.kind
+    match B.kind with
+    | .closed => inferInstanceAs (LocallyPathConnectedSpace (EuclideanSpace ℝ (Fin 2)))
+    | .withBoundary => inferInstanceAs (LocallyPathConnectedSpace (EuclideanHalfSpace 2))
   have : LocallyPathConnectedSpace B.Carrier :=
     ChartedSpace.locallyPathConnectedSpace (SurfaceModel.Space B.kind) B.Carrier
   let ε : B.Carrier → ℂ := fun y => P.embedding (e y)

@@ -1379,7 +1379,9 @@ theorem exists_transition_lift {O' : TopologicalSpace.Opens F.base.Carrier}
   have : SimplyConnectedSpace O' := hsc.simplyConnectedSpace
   have : SimplyConnectedSpace (O' × ℝ) := SimplyConnectedSpace.prod O' ℝ
   have : LocallyPathConnectedSpace (SurfaceModel.Space F.base.kind) :=
-    locallyPathConnectedSpace_surfaceModel F.base.kind
+    match F.base.kind with
+    | .closed => inferInstanceAs (LocallyPathConnectedSpace (EuclideanSpace ℝ (Fin 2)))
+    | .withBoundary => inferInstanceAs (LocallyPathConnectedSpace (EuclideanHalfSpace 2))
   have : LocallyPathConnectedSpace O' :=
     ChartedSpace.locallyPathConnectedSpace (SurfaceModel.Space F.base.kind) O'
   have hf : ContMDiff ((SurfaceModel.model F.base.kind).prod 𝓘(ℝ, ℝ)) (𝓡 1) ∞
