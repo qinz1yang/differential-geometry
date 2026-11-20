@@ -119,4 +119,12 @@ theorem diskArea_le_of_lipschitzDisk_of_constantLoops
 
 end ConstantLoops
 
+theorem diskTrace_not_mem_of_weakTrace {Y : Type*} [TopologicalSpace Y] {γ : freeLoop Y}
+    {v : C(closedDisk, Y)} (htr : DiskWeakJordanTrace γ v) {B : Set Y} (hγ : ∀ θ, γ θ ∉ B)
+    (θ : loopCircle) : diskTrace v θ ∉ B := by
+  obtain ⟨σ, -, hσ⟩ := htr
+  have h : diskTrace v θ = γ (σ θ) := congrArg (fun c : freeLoop Y => c θ) hσ
+  rw [h]
+  exact hγ _
+
 end DifferentialGeometry.Geometry

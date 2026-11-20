@@ -2,7 +2,9 @@ module
 
 public import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinateOrthogonalGraph
 public import DifferentialGeometry.Analysis.InnerProductSpace.Projection.Basic
+public import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionPerturbation
 public import DifferentialGeometry.Geometry.Metric.CloudManifold
+public import DifferentialGeometry.Geometry.Fibration.StageSmooth
 
 @[expose] public section
 
@@ -143,6 +145,102 @@ theorem range_fderiv_ambient {H : Type*} [NormedAddCommGroup H] [InnerProductSpa
       O.embedding.isImmersion.mfderiv_injective (by simp) (O.p ⟨y, hy⟩)
     calc _ = Module.finrank ℝ (Fin k → ℝ) := LinearMap.finrank_range_of_inj hAinj
       _ = k := by simp
+
+theorem range_eq_tangent_space_of_bounded_below {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
+    {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] {G : Type*} [TopologicalSpace G]
+    {I : ModelWithCorners ℝ E' G} {M : Type*} [TopologicalSpace M] [ChartedSpace G M]
+    (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] {k K : ℕ} {ε cw : ℝ}
+    {S T : Set H} (sel : H → M) (ρ : M → ℝ) {sg : ℝ} {plane : H → Submodule ℝ H}
+    (O : CloudManifold k K ε cw S T (fun x => sg * ρ (sel x)) plane)
+    (F f : M → H) {p : M} {E L₀ H₀ μ : ℝ} (hsg : 0 < sg) (hE : E ≤ 3 * sg / 10) (hρp : 0 < ρ p)
+    (hxS : Q.starProjection (F p) ∈ S)
+    (hratio : ∀ x ∈ S, ∀ q, Q.starProjection (F q) = x →
+      3 / 5 * ρ q ≤ ρ (sel x) ∧ ρ (sel x) ≤ 5 / 3 * ρ q)
+    (hprior : ‖f p - F p‖ ≤ E * ρ p) (hf : MDifferentiableAt I 𝓘(ℝ, H) f p)
+    (Nw : TangentSpace I p → ℝ)
+    (hfirst : ∀ w, ‖mvfderiv I F p w‖ ≤ L₀ * Nw w)
+    (hpriorD : ∀ w, ‖mvfderiv I f p w - mvfderiv I F p w‖ ≤ H₀ * Nw w)
+    (V : Submodule ℝ (TangentSpace I p)) (hV : Module.finrank ℝ V = k)
+    (hVpos : ∀ v ∈ V, v ≠ 0 → 0 < Nw v)
+    (hVlow : ∀ v ∈ V, μ * Nw v ≤
+      ‖(plane (Q.starProjection (F p))).starProjection (Q.starProjection (mvfderiv I F p v))‖)
+    (hgap : ε * (L₀ + H₀) + H₀ < μ) :
+    ∃ hy : Q.starProjection (f p) ∈ cloudDomain S (fun x => sg * ρ (sel x)),
+      let _ := O.cs
+      LinearMap.range (mvfderiv I (fun q => O.ambient (Q.starProjection (f q))) p).toLinearMap =
+          actualZeroSetTangentSpace k O.zeroSet (O.p ⟨Q.starProjection (f p), hy⟩) ∧
+        Module.finrank ℝ (actualZeroSetTangentSpace k O.zeroSet (O.p ⟨Q.starProjection (f p), hy⟩)) = k := by
+  have hyball := DifferentialGeometry.Geometry.Collapse.stage_step_mem_ball Q S sel ρ hsg hE F f hρp hxS hratio hprior
+  have hyΩ := mem_cloudDomain_of_mem (r := fun x => sg * ρ (sel x)) hxS hyball
+  refine ⟨hyΩ, ?_⟩
+  let _ := O.cs
+  obtain ⟨hTS, hfin⟩ := O.range_fderiv_ambient hyΩ
+  have hvd := O.ambient_value_deriv hxS hyball
+  have hε := O.eps_pos
+  have hΨd : DifferentiableAt ℝ (fun z => O.ambient (Q.starProjection z)) (f p) :=
+    hvd.2.1.comp (f p) Q.starProjection.differentiableAt
+  have hDΨ : fderiv ℝ (fun z => O.ambient (Q.starProjection z)) (f p) =
+      (fderiv ℝ O.ambient (Q.starProjection (f p))).comp Q.starProjection :=
+    (hvd.2.1.hasFDerivAt.comp (f p) Q.starProjection.hasFDerivAt).fderiv
+  have hchain : ∀ w, mvfderiv I (fun q => O.ambient (Q.starProjection (f q))) p w =
+      fderiv ℝ O.ambient (Q.starProjection (f p)) (Q.starProjection (mvfderiv I f p w)) := by
+    intro w
+    have h := mvfderiv_comp_apply_of_differentiableAt (I := I) (f := f)
+      (Ψ := fun z => O.ambient (Q.starProjection z)) hf hΨd w
+    rw [hDΨ] at h
+    exact h
+  set Bm := mvfderiv I (fun q => O.ambient (Q.starProjection (f q))) p with hBm
+  set Da := fderiv ℝ O.ambient (Q.starProjection (f p)) with hDa
+  set Pxp := (plane (Q.starProjection (F p))).starProjection with hPxp
+  have hle : LinearMap.range Bm.toLinearMap ≤ LinearMap.range Da.toLinearMap := by
+    rintro _ ⟨w, rfl⟩
+    exact ⟨Q.starProjection (mvfderiv I f p w), (hchain w).symm⟩
+  let C : TangentSpace I p →L[ℝ] H :=
+    Pxp.comp (Q.starProjection.comp (mvfderiv I F p))
+  have hC : ∀ v ∈ V, μ * Nw v ≤ ‖C v‖ := by
+    intro v hv
+    simpa only [C, ContinuousLinearMap.comp_apply] using hVlow v hv
+  have hclose : ∀ v ∈ V, ‖Bm v - C v‖ ≤ (ε * (L₀ + H₀) + H₀) * Nw v := by
+    intro v hv
+    have hdiff : Bm v - C v =
+        (Da - Pxp) (Q.starProjection (mvfderiv I f p v)) +
+          Pxp (Q.starProjection (mvfderiv I f p v - mvfderiv I F p v)) := by
+      change Bm v - Pxp (Q.starProjection (mvfderiv I F p v)) =
+        (Da - Pxp) (Q.starProjection (mvfderiv I f p v)) +
+          Pxp (Q.starProjection (mvfderiv I f p v - mvfderiv I F p v))
+      rw [hchain v]
+      simp only [sub_apply, map_sub]
+      abel
+    have h1 : ‖(Da - Pxp) (Q.starProjection (mvfderiv I f p v))‖ ≤
+        ε * ‖mvfderiv I f p v‖ :=
+      ((Da - Pxp).le_opNorm _).trans (mul_le_mul hvd.2.2
+        (Q.norm_starProjection_apply_le _) (norm_nonneg _) hε.le)
+    have h2 : ‖Pxp (Q.starProjection (mvfderiv I f p v - mvfderiv I F p v))‖ ≤ H₀ * Nw v :=
+      ((plane (Q.starProjection (F p))).norm_starProjection_apply_le _).trans
+        ((Q.norm_starProjection_apply_le _).trans (hpriorD v))
+    have h3 : ‖mvfderiv I f p v‖ ≤ (L₀ + H₀) * Nw v := by
+      have h0 := norm_le_insert' (mvfderiv I f p v) (mvfderiv I F p v)
+      have h4 := hfirst v
+      have h5 := hpriorD v
+      rw [add_mul]
+      linarith
+    calc
+      ‖Bm v - C v‖ ≤
+          ‖(Da - Pxp) (Q.starProjection (mvfderiv I f p v))‖ +
+            ‖Pxp (Q.starProjection (mvfderiv I f p v - mvfderiv I F p v))‖ := by
+            rw [hdiff]
+            exact norm_add_le _ _
+      _ ≤ ε * ‖mvfderiv I f p v‖ + H₀ * Nw v := add_le_add h1 h2
+      _ ≤ ε * ((L₀ + H₀) * Nw v) + H₀ * Nw v := by
+            exact add_le_add (mul_le_mul_of_nonneg_left h3 hε.le) le_rfl
+      _ = (ε * (L₀ + H₀) + H₀) * Nw v := by ring
+  have hAfin : Module.finrank ℝ (LinearMap.range Da.toLinearMap) = k := by
+    rw [hTS, hfin]
+  have heq : LinearMap.range Bm.toLinearMap = LinearMap.range Da.toLinearMap :=
+    ContinuousLinearMap.range_eq_of_le_of_bounded_below_of_close_of_close_to_comparison
+      Da Bm C Nw V hAfin hV hVpos hC hclose hle hgap
+  exact ⟨heq.trans hTS, hfin⟩
 
 theorem ambient_injOn_tangent {H E : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] [FiniteDimensional ℝ H] [NormedAddCommGroup E] [NormedSpace ℝ E]

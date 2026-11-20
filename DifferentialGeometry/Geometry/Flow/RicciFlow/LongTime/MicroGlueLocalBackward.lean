@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Distance.Ball
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Balls
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueLocalCone
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceBoundedThreshold
+public import DifferentialGeometry.Geometry.Curvature.SectionalLowerBound
 public import DifferentialGeometry.Topology.EMetricSpace.LocalBallProperty
 public import DifferentialGeometry.Geometry.Metric.Scaling
 public import DifferentialGeometry.Topology.MetricSpace.Completion

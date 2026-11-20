@@ -2,18 +2,20 @@ module
 
 public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 public import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Nonnegative
 
 @[expose] public section
 
 set_option autoImplicit false
 noncomputable section
+open Set
 open scoped Topology Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.Manifold (ThreeSpaceModel)
-open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
+open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace ThreeModel)
 
 universe u
 
@@ -50,5 +52,19 @@ theorem SecLower.mono {g : SmoothRiemannianMetric ThreeSpaceModel M} {a b : ℝ}
     (h : SecLower g b U) (hab : a ≤ b) : SecLower g a U := by
   intro y hy v w
   exact (mul_le_mul_of_nonneg_right hab (sectional_area_nonneg g y v w)).trans (h y hy v w)
+
+theorem secLower_zero_of_nonnegative_curvatureOperator
+    {Z : Type*} [TopologicalSpace Z] [ChartedSpace ThreeSpace Z]
+    [IsManifold ThreeModel ∞ Z] [T2Space Z] (g : SmoothRiemannianMetric ThreeModel Z)
+    (hnonneg : ∀ z, metricAlgebraicCurvatureTensorAt g z ∈
+      algebraicCurvatureOperatorNonnegativeCone (I := ThreeModel)) :
+    SecLower g 0 univ := by
+  intro z _ v w
+  have h := (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff_sectional
+    g z (by simp [ThreeSpace])).mp (hnonneg z) v w
+  have hslots : (fun i => ![v, w, w, v] i) = vec4 (I := ThreeModel) v w w v := by
+    funext i
+    fin_cases i <;> rfl
+  simpa only [zero_mul, metricRm04StandardAt_apply, hslots] using h
 
 end DifferentialGeometry.Geometry.Curvature

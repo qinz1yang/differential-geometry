@@ -1,6 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.HtLeftCriterion
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
+public import DifferentialGeometry.Geometry.MinimalSurface.SurvivorConfinement
+public import DifferentialGeometry.Geometry.MinimalSurface.NeckExclusion
 public import DifferentialGeometry.Geometry.Metric.Distance.DiskDistanceScaling
 
 @[expose] public section
@@ -40,7 +42,7 @@ private theorem confined_of_neck_bands_of_intrinsic_radius_bound (g' : SmoothRie
     (hγ : ∀ θ, γ θ ∈ Us) : range v ⊆ K₀ :=
   MinimalSurface.confined_in_survivor_of_neck_exclusion v N Z hUs hV hUV hsep hUK hγ htr fun b =>
     MinimalSurface.not_mem_middle_sphere_of_stability_bound g' hv (hN b) (hZ b) (hcl b) (hdz b) (hR b)
-      (DifferentialGeometry.RicciFlow.LongTime.diskTrace_not_mem_of_weakTrace htr (hγband b)) hIMS05
+      (DifferentialGeometry.Geometry.diskTrace_not_mem_of_weakTrace htr (hγband b)) hIMS05
 
 theorem confined_of_neck_bands_of_scaled_metric_and_intrinsic_radius_bound (g : SmoothRiemannianMetric 𝓘(ℝ, E) X) (c : ℝ) (hc : 0 < c)
     {v : C(closedDisk, X)} (hv : DiskSmoothInterior (E := E) v)

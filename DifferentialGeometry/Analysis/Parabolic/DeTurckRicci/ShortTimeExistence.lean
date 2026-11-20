@@ -180,4 +180,18 @@ theorem deturck_ricci_flow_parabolic_short_time_existence
     deTurckRicci_chartRegularity_of_jointChartGramSmooth (I := I) g_bg T g_DT hJ
   exact ⟨T, g_DT, hsol, h2, h3, h4, h5, h6, h7⟩
 
+theorem deTurckRicci_shortTime_existence_of_closed
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] [T2Space M]
+    (g₀ g_bg : SmoothRiemannianMetric I M) :
+    ∃ T : ℝ, ∃ g_DT : ℝ → SmoothRiemannianMetric I M,
+      Analysis.Parabolic.QuasiLinear.IsQuasilinearMetricParabolicSolution (I := I)
+        (deTurckRicciRHS (I := I) g_bg) g₀ T g_DT := by
+  obtain ⟨T, g_DT, hbundle⟩ :=
+    deturck_ricci_flow_parabolic_short_time_existence (I := I) g₀ g_bg
+  exact ⟨T, g_DT, hbundle.1⟩
+
 end DifferentialGeometry.RicciFlow

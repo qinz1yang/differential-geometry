@@ -7828,7 +7828,6 @@ public import DifferentialGeometry.Geometry.Collapse.SublevelCore.GradientBand
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.JointWitnessCompact
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.JointWitnessCompactApplications
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.JointWitnessConeRadial
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.JointWitnessConeRadialApplications
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.ModelCoreTransfer
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallBundleType
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallBundleTypeApplications
@@ -12613,7 +12612,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphM
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.Seifert.TwoSolidTori
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.Seifert.UnionGeometryDispatch
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.SphereInstances
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.SphereSplitting
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.SphereSummandConditional
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.SphereSummandOccurrence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.PrimeDecomposition.Existence
@@ -13292,7 +13290,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.GluingI
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.HconfCutSphere
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.HgammaScalar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.Horoball
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.HtLeftCriterion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.HtLeftEvent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.InteriorImmersion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.LateSequenceTestsOfThickThinAndObstruction
@@ -17062,7 +17059,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.Parabolic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.ScalarDerivativeTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.Compact
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.ConjugatingFlow.Properties
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.DeTurck.Existence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.Existence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.GaugeRecovery.EvalFormChainRule
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.GaugeRecovery.FlatInteriorRicciFlowPde
@@ -19279,6 +19275,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.CommonCoordinat
 public import DifferentialGeometry.Geometry.Metric.Approximation.CommonLongChordEstimates
 public import DifferentialGeometry.Geometry.Metric.Approximation.CommonSourceControl
 public import DifferentialGeometry.Geometry.Metric.Approximation.CompactComparison
+public import DifferentialGeometry.Geometry.Metric.Approximation.CompactConeRadialWitness
 public import DifferentialGeometry.Geometry.Metric.Approximation.CompactManifoldConeScale
 public import DifferentialGeometry.Geometry.Metric.Approximation.CompactParameterMaps
 public import DifferentialGeometry.Geometry.Metric.Approximation.ComparisonLimit

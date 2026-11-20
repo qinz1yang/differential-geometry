@@ -148,6 +148,16 @@ theorem boundary_eq_zero_of_trace {M : Type*} [TopologicalSpace M] (ρ : M → �
 
 end DiskWeakJordanTrace
 
+theorem interior_disjoint_trace_of_negative {M : Type*} [TopologicalSpace M] (ρ : M → ℝ)
+    {γ : freeLoop M} {q : C(closedDisk, M)} (htr : DiskWeakJordanTrace γ q)
+    (hbd : ∀ θ : loopCircle, ρ (q (diskBoundary θ)) = 0)
+    (hneg : ∀ z : closedDisk, ‖(z : ℂ)‖ < 1 → ρ (q z) < 0) :
+    ∀ z : closedDisk, ‖(z : ℂ)‖ < 1 → ∀ θ : loopCircle, q z ≠ γ θ := by
+  intro z hz θ h
+  have h1 : ρ (q z) < 0 := hneg z hz
+  rw [h, DifferentialGeometry.Geometry.DiskWeakJordanTrace.boundary_eq_zero_of_trace ρ htr hbd θ] at h1
+  exact lt_irrefl 0 h1
+
 end DifferentialGeometry.Geometry
 
 end

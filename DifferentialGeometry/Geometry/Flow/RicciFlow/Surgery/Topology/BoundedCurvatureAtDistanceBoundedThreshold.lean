@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Boun
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceNecks
 public import DifferentialGeometry.Geometry.Metric.Scaling
+public import DifferentialGeometry.Geometry.Curvature.SectionalLowerBound
 public import DifferentialGeometry.Topology.MetricSpace.Completion
 
 @[expose] public section
@@ -455,20 +456,6 @@ private theorem punctured_cone_rescaled_distance_bounds {c Q A d B : ℝ}
       have hmul := mul_le_mul_of_nonneg_right hcmp.2 (sq_nonneg d)
       exact (by nlinarith only [hupper, hmul] : A * d ^ 2 ≤ 2 * B).trans (le_max_right _ _)
     exact ((Real.le_sqrt_of_sq_le hup).trans_lt (lt_add_one _)).le
-
-theorem secLower_zero_of_nonnegative_curvatureOperator
-    {Z : Type*} [TopologicalSpace Z] [ChartedSpace ThreeSpace Z]
-    [IsManifold ThreeModel ∞ Z] [T2Space Z] (g : SmoothRiemannianMetric ThreeModel Z)
-    (hnonneg : ∀ z, metricAlgebraicCurvatureTensorAt g z ∈
-      algebraicCurvatureOperatorNonnegativeCone (I := ThreeModel)) :
-    SecLower g 0 univ := by
-  intro z _ v w
-  have h := (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff_sectional
-    g z (by simp [ThreeSpace])).mp (hnonneg z) v w
-  have hslots : (fun i => ![v, w, w, v] i) = vec4 (I := ThreeModel) v w w v := by
-    funext i
-    fin_cases i <;> rfl
-  simpa only [zero_mul, metricRm04StandardAt_apply, hslots] using h
 
 theorem RetainedCoreHistory.slab_punctured_cone_end_exclusion_of_bounded_threshold
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
