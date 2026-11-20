@@ -5,8 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCircleBicollar
-public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchNestedDescent
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchCaseOneCollar.Defs
 
 @[expose] public section
 
@@ -89,6 +88,31 @@ def IsTwoSidedBranchCollar (hD : NormalSingularCellData D BdM B) (c : hD.singula
           IsPLHomeomorphOn ρ (J ×ˢ Icc (0 : ℝ) 1) (C ∩ Q) ∧
             IsPLHomeomorphOn ρ (J ×ˢ Icc (-1 : ℝ) 0) (C \ interior Q) ∧
               D '' (C ∩ Q) ∩ doublePointSet D D.domain = D '' J
+
+namespace TwoSidedBranchCollarData
+
+theorem toIsTwoSidedBranchCollar {hD : NormalSingularCellData D BdM B} {c : hD.singularSet.Branch}
+    (d : TwoSidedBranchCollarData) (hpre : d.branchPreimage hD c) (hpoly : d.isPolyhedron)
+    (hint : d.subsetInterior D) (hsub : d.subsetCollar) (hnhds : d.mem_nhds)
+    (hpl : d.isPLHomeomorphOn) (hzero : d.fixesZero) (hdpp : d.doublePointPreimageInter D)
+    (hup : d.upperImage) (hlo : d.lowerImage) (hplup : d.isPLHomeomorphOnUpper)
+    (hpllo : d.isPLHomeomorphOnLower) (himg : d.branchImage D) :
+    hD.IsTwoSidedBranchCollar c d.J d.Q d.C d.ρ :=
+  ⟨hpre, hpoly, hint, hsub, hnhds, hpl, hzero, hdpp, hup, hlo, hplup, hpllo, himg⟩
+
+end TwoSidedBranchCollarData
+
+theorem isTwoSidedBranchCollar_iff_components
+    (hD : NormalSingularCellData D BdM B) (c : hD.singularSet.Branch)
+    (J Q C : Set (EuclideanSpace ℝ (Fin 2)))
+    (ρ : EuclideanSpace ℝ (Fin 2) × ℝ → EuclideanSpace ℝ (Fin 2)) :
+    hD.IsTwoSidedBranchCollar c J Q C ρ ↔
+      let d : TwoSidedBranchCollarData := ⟨J, Q, C, ρ⟩
+      d.branchPreimage hD c ∧ d.isPolyhedron ∧ d.subsetInterior D ∧ d.subsetCollar ∧
+        d.mem_nhds ∧ d.isPLHomeomorphOn ∧ d.fixesZero ∧ d.doublePointPreimageInter D ∧
+          d.upperImage ∧ d.lowerImage ∧ d.isPLHomeomorphOnUpper ∧ d.isPLHomeomorphOnLower ∧
+            d.branchImage D :=
+  Iff.rfl
 
 open Classical in
 theorem exists_isTwoSidedBranchCollar_of_branchPreimage_eq [T2Space M]
