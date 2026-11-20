@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.MixedNorm
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2.Basic
 
 @[expose] public section
 

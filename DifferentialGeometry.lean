@@ -4187,6 +4187,8 @@ public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.Affine
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.ContinuousInterior
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.FiniteCover
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2.Basic
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2.Defs
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.LocalSmallness
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.MixedNorm
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.PairedSmallness

@@ -2,7 +2,8 @@ module
 
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
-public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2.Basic
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2.Defs
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Defs
 
 @[expose] public section

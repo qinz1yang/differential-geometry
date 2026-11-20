@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2.Defs
 
 @[expose] public section
 

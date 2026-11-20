@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Normed.Lp.ProdLp
 public import Mathlib.MeasureTheory.Measure.SeparableMeasure
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSeparability
 public import DifferentialGeometry.Analysis.InnerProductSpace.WeakCompactness
-public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2.Defs
 
 @[expose] public section
 

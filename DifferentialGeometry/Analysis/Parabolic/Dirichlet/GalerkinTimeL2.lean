@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GalerkinSequence
-public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2.Basic
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2.Defs
 public import DifferentialGeometry.Geometry.Metric.Family.UniformEquivalence
 
 @[expose] public section
