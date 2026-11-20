@@ -47,14 +47,14 @@ theorem capComplementFold_retained (i : Fin n) {p : Torus × EuclideanHalfSpace 
   rw [X.capping.retained_collar _ p hp, X.capComplementFold_core]
   exact X.tori i p hp
 
-theorem capComplementFold_sphere (j : Fin 2) (z : ClosureSphere.{u}) (s : ℝ) (hs0 : 0 ≤ s)
+private theorem capComplementFold_sphere (j : Fin 2) (z : ClosureSphere.{u}) (s : ℝ) (hs0 : 0 ≤ s)
     (hs1 : s < 1) :
     X.capComplementFold (X.capping.core (X.B.sphere (Fin.cast X.h2.symm j) (z, halfSpacePoint s hs0))) =
       S.collar (z, if j.val = 0 then s else -s) := by
   rw [X.capComplementFold_core]
   exact X.spheres j z s hs0 hs1
 
-theorem capComplementFold_mfderiv_bijective {x : X.Q.Carrier}
+private theorem capComplementFold_mfderiv_bijective {x : X.Q.Carrier}
     (hx : x ∈ X.capComplementFold.source) :
     Bijective (mfderiv X.Q.model W.model X.capComplementFold x) := by
   have h := X.isLocalDiffeomorphAt_capFold hx

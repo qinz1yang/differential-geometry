@@ -5,12 +5,6 @@ public import DifferentialGeometry.Analysis.Normed.Sphere
 public import DifferentialGeometry.Geometry.Collapse.CutPieceBalls
 public import DifferentialGeometry.Topology.Manifold.ClosedBall.InteriorChart
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutShellCollar
-public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
-public import DifferentialGeometry.Topology.Diffeomorph.SphereGermExtension
-public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
-public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
-public import DifferentialGeometry.Topology.ThreeManifold.SmoothSchoenflies
-public import DifferentialGeometry.Topology.Ball.Frontier
 public import DifferentialGeometry.Topology.Schoenflies.BallFilling
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
@@ -38,9 +32,6 @@ def shellAffine (a b : ℝ) (hb : 0 < b) : ℝ ≃ₘ⟮𝓘(ℝ, ℝ), 𝓘(ℝ
     (contDiff_const.add (contDiff_const.mul (contDiff_id.sub contDiff_const))).contMDiff
   contMDiff_invFun := ((contDiff_id.sub contDiff_const).div_const b |>.add contDiff_const).contMDiff
 
-theorem shellAffine_apply (a b : ℝ) (hb : 0 < b) (t : ℝ) :
-    shellAffine a b hb t = a + b * (t - 1) := rfl
-
 def shellPolar : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ((𝓡 2).prod 𝓘(ℝ, ℝ))
     (EuclideanSpace ℝ (Fin 3)) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ) ∞ :=
   (DifferentialGeometry.Geometry.Riemannian.euclideanPolarDiffeomorph (n := 2)).symm
@@ -54,7 +45,7 @@ theorem shellPolar_smul (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) {
 theorem mem_shellPolar_source {x : EuclideanSpace ℝ (Fin 3)} (hx : x ≠ 0) :
     x ∈ shellPolar.source := hx
 
-def shellLiftPD : PartialDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) sphereHalfCollarModel
+private def shellLiftPD : PartialDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) sphereHalfCollarModel
     (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ)
     (ClosureSphere.{u} × EuclideanHalfSpace 1) ∞ :=
   DifferentialGeometry.Topology.PartialDiffeomorph.prod
@@ -65,14 +56,14 @@ def shellLiftPD : PartialDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) sphereHalfCo
 variable {C Q : CompactCarrier.{u}} {B : MixedBoundaryCertificate C}
   (K : RelativeSphereCapping C Q B) (i : Fin B.sphereCount)
 
-def shellPD (a b : ℝ) (hb : 0 < b) :
+private def shellPD (a b : ℝ) (hb : 0 < b) :
     PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) C.model
       (EuclideanSpace ℝ (Fin 3)) C.Carrier ∞ :=
   shellPolar.trans ((((Diffeomorph.refl (𝓡 2) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
     ∞).prodCongr (shellAffine a b hb)).toPartialDiffeomorph).trans
       (shellLiftPD.{u}.trans (B.sphere i)))
 
-theorem shellPD_smul (a b : ℝ) (hb : 0 < b) (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
+private theorem shellPD_smul (a b : ℝ) (hb : 0 < b) (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
     {r : ℝ} (hr : 0 < r) :
     shellPD i a b hb (r • (z : EuclideanSpace ℝ (Fin 3))) =
       B.sphere i (ULift.up z, halfSpaceOneLift (a + b * (r - 1))) := by
@@ -82,7 +73,7 @@ theorem shellPD_smul (a b : ℝ) (hb : 0 < b) (z : Metric.sphere (0 : EuclideanS
   rw [shellPolar_smul z hr]
   rfl
 
-theorem mem_shellPD_source (a b : ℝ) (hb : 0 < b) (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
+private theorem mem_shellPD_source (a b : ℝ) (hb : 0 < b) (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
     {r : ℝ} (hr : 0 < r) (h0 : 0 < a + b * (r - 1)) (h1 : a + b * (r - 1) < 1) :
     r • (z : EuclideanSpace ℝ (Fin 3)) ∈ (shellPD i a b hb).source := by
   have hx : r • (z : EuclideanSpace ℝ (Fin 3)) ≠ 0 := by
@@ -115,7 +106,7 @@ theorem shellDir_smul {x : EuclideanSpace ℝ (Fin 3)} (hx : x ≠ 0) :
   change ‖x‖ • (‖x‖⁻¹ • x) = x
   rw [smul_smul, mul_inv_cancel₀ (norm_ne_zero_iff.mpr hx), one_smul]
 
-theorem exists_capCollar_height_mem {T : Set Q.Carrier} (hT : IsOpen T)
+private theorem exists_capCollar_height_mem {T : Set Q.Carrier} (hT : IsOpen T)
     (hcap : range (K.cap i) ⊆ T) :
     ∃ h : ℝ, 0 < h ∧ h < 1 ∧
       ∀ p : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ, 0 ≤ p.2 → p.2 ≤ h →
@@ -141,11 +132,11 @@ theorem exists_capCollar_height_mem {T : Set Q.Carrier} (hT : IsOpen T)
     exact lt_of_le_of_lt hph (lt_of_le_of_lt (min_le_left _ _) (by linarith)))⟩
   exact hm.2
 
-def shellCoord (φ : PartialDiffeomorph (𝓡 3) Q.model (EuclideanSpace ℝ (Fin 3)) Q.Carrier ∞)
+private def shellCoord (φ : PartialDiffeomorph (𝓡 3) Q.model (EuclideanSpace ℝ (Fin 3)) Q.Carrier ∞)
     (a b : ℝ) (hb : 0 < b) (x : EuclideanSpace ℝ (Fin 3)) : EuclideanSpace ℝ (Fin 3) :=
   φ.symm (K.core (shellPD i a b hb x))
 
-theorem shellCoord_smul (φ : PartialDiffeomorph (𝓡 3) Q.model (EuclideanSpace ℝ (Fin 3))
+private theorem shellCoord_smul (φ : PartialDiffeomorph (𝓡 3) Q.model (EuclideanSpace ℝ (Fin 3))
       Q.Carrier ∞) (a b : ℝ) (hb : 0 < b)
     (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) {r : ℝ} (hr : 0 < r) :
     shellCoord K i φ a b hb (r • (z : EuclideanSpace ℝ (Fin 3))) =
@@ -165,7 +156,7 @@ variable (φ : PartialDiffeomorph (𝓡 3) Q.model (EuclideanSpace ℝ (Fin 3)) 
     p.2 ≤ a + 2 * b → capCollar K i p ∈ φ.target)
 
 include ha0 ha1 in
-theorem shellSet_mem_source {x : EuclideanSpace ℝ (Fin 3)} (hx : x ∈ shellSet) :
+private theorem shellSet_mem_source {x : EuclideanSpace ℝ (Fin 3)} (hx : x ∈ shellSet) :
     x ∈ (shellPD i a b hb).source := by
   have hx0 : x ≠ 0 := norm_pos_iff.mp (lt_trans (by norm_num) hx.1)
   have h := mem_shellPD_source i a b hb (shellDir hx0) (r := ‖x‖) (norm_pos_iff.mpr hx0)
@@ -173,7 +164,7 @@ theorem shellSet_mem_source {x : EuclideanSpace ℝ (Fin 3)} (hx : x ∈ shellSe
   rwa [shellDir_smul hx0] at h
 
 include hT in
-theorem shellSet_core_mem_target {x : EuclideanSpace ℝ (Fin 3)} (hx : x ∈ shellSet) :
+private theorem shellSet_core_mem_target {x : EuclideanSpace ℝ (Fin 3)} (hx : x ∈ shellSet) :
     K.core (shellPD i a b hb x) ∈ φ.target := by
   have hx0 : x ≠ 0 := norm_pos_iff.mp (lt_trans (by norm_num) hx.1)
   rw [← shellDir_smul hx0, shellPD_smul i a b hb _ (norm_pos_iff.mpr hx0)]
@@ -181,7 +172,7 @@ theorem shellSet_core_mem_target {x : EuclideanSpace ℝ (Fin 3)} (hx : x ∈ sh
     (by nlinarith [hx.1, hx.2, hb])
 
 include ha0 ha1 hT in
-theorem contMDiffOn_shellCoord :
+private theorem contMDiffOn_shellCoord :
     ContMDiffOn (𝓡 3) (𝓡 3) ∞ (shellCoord K i φ a b hb) shellSet := by
   have h1 : ContMDiffOn (𝓡 3) C.model ∞ (shellPD i a b hb) shellSet :=
     (shellPD i a b hb).contMDiffOn.mono fun x hx => shellSet_mem_source i hb ha0 ha1 hx
@@ -191,7 +182,7 @@ theorem contMDiffOn_shellCoord :
     shellSet_core_mem_target K i φ hb hT hx
 
 include ha0 ha1 hT in
-theorem isLocalDiffeomorphAt_shellCoord {x : EuclideanSpace ℝ (Fin 3)} (hx : x ∈ shellSet) :
+private theorem isLocalDiffeomorphAt_shellCoord {x : EuclideanSpace ℝ (Fin 3)} (hx : x ∈ shellSet) :
     IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ (shellCoord K i φ a b hb) x := by
   have hxs := shellSet_mem_source i hb ha0 ha1 hx
   have hyt := shellSet_core_mem_target K i φ hb hT hx
@@ -217,7 +208,7 @@ theorem isLocalDiffeomorphAt_shellCoord {x : EuclideanSpace ℝ (Fin 3)} (hx : x
     shellSet.isOpen hx (contMDiffOn_shellCoord K i φ hb ha0 ha1 hT) hinv
 
 include ha0 ha1 hT in
-theorem injOn_shellCoord : InjOn (shellCoord K i φ a b hb) shellSet := by
+private theorem injOn_shellCoord : InjOn (shellCoord K i φ a b hb) shellSet := by
   intro x hx y hy h
   have hxs := shellSet_mem_source i hb ha0 ha1 hx
   have hys := shellSet_mem_source i hb ha0 ha1 hy
@@ -225,7 +216,7 @@ theorem injOn_shellCoord : InjOn (shellCoord K i φ a b hb) shellSet := by
     (shellSet_core_mem_target K i φ hb hT hy) h
   exact (shellPD i a b hb).injOn hxs hys (core_injective K hc)
 
-def shellPartialDiffeomorph :
+private def shellPartialDiffeomorph :
     PartialDiffeomorph (𝓡 3) (𝓡 3) (EuclideanSpace ℝ (Fin 3)) (EuclideanSpace ℝ (Fin 3)) ∞ :=
   DifferentialGeometry.Geometry.Collapse.partialDiffeomorphOfInjOn (shellCoord K i φ a b hb)
     shellSet (contMDiffOn_shellCoord K i φ hb ha0 ha1 hT)
@@ -235,13 +226,13 @@ def shellPartialDiffeomorph :
 
 end Shell
 
-theorem shellCoord_eq (φ : PartialDiffeomorph (𝓡 3) Q.model (EuclideanSpace ℝ (Fin 3))
+private theorem shellCoord_eq (φ : PartialDiffeomorph (𝓡 3) Q.model (EuclideanSpace ℝ (Fin 3))
       Q.Carrier ∞) (a b : ℝ) (hb : 0 < b) {x : EuclideanSpace ℝ (Fin 3)} (hx : x ≠ 0) :
     shellCoord K i φ a b hb x = φ.symm (capCollar K i (shellDir hx, a + b * (‖x‖ - 1))) := by
   conv_lhs => rw [← shellDir_smul hx]
   exact shellCoord_smul K i φ a b hb _ (norm_pos_iff.mpr hx)
 
-theorem capCollar_image_eq (s₀ : ℝ) :
+private theorem capCollar_image_eq (s₀ : ℝ) :
     capCollar K i '' {p | 0 ≤ p.2 ∧ p.2 < s₀} = K.core '' (B.sphere i '' {p | p.2.val 0 < s₀}) := by
   ext y
   constructor

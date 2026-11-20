@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.ClosedModel
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutShellChart
-public import DifferentialGeometry.Topology.Attachment.Basic
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -127,14 +126,14 @@ def shellCore (j : Fin 2) : Set (EuclideanSpace ℝ (Fin 3)) :=
 theorem isOpen_shellCore (j : Fin 2) : IsOpen (X.shellCore j) :=
   (X.shellChart j).open_source.connectedComponentIn
 
-theorem shellCore_subset_source (j : Fin 2) : X.shellCore j ⊆ (X.shellChart j).source :=
+private theorem shellCore_subset_source (j : Fin 2) : X.shellCore j ⊆ (X.shellChart j).source :=
   connectedComponentIn_subset _ _
 
 theorem closedBall_subset_shellCore (j : Fin 2) : Metric.closedBall 0 2 ⊆ X.shellCore j :=
   (convex_closedBall (0 : EuclideanSpace ℝ (Fin 3)) 2).isPreconnected.subset_connectedComponentIn
     (Metric.mem_closedBall_self (by norm_num)) (X.closedBall_subset_shellChart_source j)
 
-theorem shellChart_image_shellCore_subset (j : Fin 2) :
+private theorem shellChart_image_shellCore_subset (j : Fin 2) :
     X.shellChart j '' X.shellCore j ⊆ DQ.piece (X.spherePiece DQ (Fin.cast X.h2.symm j)) := by
   have h0 : (0 : EuclideanSpace ℝ (Fin 3)) ∈ Metric.closedBall 0 2 :=
     Metric.mem_closedBall_self (by norm_num)
@@ -150,7 +149,7 @@ def shellChartCore (j : Fin 2) :
   DifferentialGeometry.Topology.PartialDiffeomorph.restrict (X.shellChart j) (X.shellCore j)
     (X.isOpen_shellCore j)
 
-theorem shellChartCore_source (j : Fin 2) : (X.shellChartCore j).source = X.shellCore j :=
+private theorem shellChartCore_source (j : Fin 2) : (X.shellChartCore j).source = X.shellCore j :=
   inter_eq_right.mpr (X.shellCore_subset_source j)
 
 theorem shellChartCore_target_subset (j : Fin 2) :

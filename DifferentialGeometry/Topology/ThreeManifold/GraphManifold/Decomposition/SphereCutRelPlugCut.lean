@@ -76,10 +76,6 @@ def boundedSphereCutCapped : SphereCutCapped W (boundedSphereSeam d hs hI) A whe
   Q := (boundedPlugCutBoundary d hs hI A hA hav).sphereCapCarrier
   capping := (boundedPlugCutBoundary d hs hI A hA hav).sphereCapRelativeCapping
 
-theorem boundedSphereCutCapped_fold (x : (boundedSphereCutCapped d hs hI A hA hav).C.Carrier) :
-    (boundedSphereCutCapped d hs hI A hA hav).fold x =
-      sphereCutFold (boundedPlugCutCollars d) x := rfl
-
 end Bounded
 
 theorem exists_pieceFold_of_carrier {W : CompactCarrier.{u}} (C : CompactCarrier.{u})

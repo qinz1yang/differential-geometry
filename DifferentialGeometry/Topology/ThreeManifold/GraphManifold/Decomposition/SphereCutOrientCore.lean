@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutShellCollar
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.EmbeddedPieces
-public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingBoundary
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -36,7 +35,7 @@ theorem coreFold_core (y : X.C.Carrier) : X.coreFold (X.capping.core y) = X.fold
   rw [dite_eq_left h]
   exact congrArg X.fold (core_injective X.capping h.choose_spec)
 
-theorem coreFold_comp_core : X.coreFold ∘ X.capping.core = X.fold :=
+private theorem coreFold_comp_core : X.coreFold ∘ X.capping.core = X.fold :=
   funext X.coreFold_core
 
 theorem bijective_mfderiv_fold (x : X.C.Carrier) :

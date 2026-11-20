@@ -22,7 +22,7 @@ namespace SphereCutCapped
 variable {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n}
   (X : SphereCutCapped W S E)
 
-theorem capComplementFold_retained_zero
+private theorem capComplementFold_retained_zero
     (F : PartialDiffeomorph X.Q.model W.model X.Q.Carrier W.Carrier ∞)
     (hF : ∀ y, X.capping.core y ∈ F.source → F (X.capping.core y) = X.fold y)
     (j : Fin X.B.torusCount) (τ : Torus)

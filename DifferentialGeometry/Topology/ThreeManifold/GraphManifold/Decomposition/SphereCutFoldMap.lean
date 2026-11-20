@@ -1,7 +1,6 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.SmoothStretch
-public import DifferentialGeometry.Analysis.Normed.Sphere
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutOrientCharts
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutOrientCore
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
@@ -25,7 +24,7 @@ def foldShell : Set (EuclideanSpace ℝ (Fin 3)) := {y | 1 ≤ ‖y‖ ∧ ‖y�
 
 def sideSign (j : Fin 2) : ℝ := if j.val = 0 then 1 else -1
 
-theorem sideSign_ne_zero (j : Fin 2) : sideSign j ≠ 0 := by
+private theorem sideSign_ne_zero (j : Fin 2) : sideSign j ≠ 0 := by
   unfold sideSign
   split_ifs <;> norm_num
 
@@ -33,21 +32,21 @@ theorem sideSign_mul (j : Fin 2) (h : ℝ) : sideSign j * h = if j.val = 0 then 
   unfold sideSign
   split_ifs <;> ring
 
-theorem foldShell_subset_closedBall : foldShell ⊆ Metric.closedBall 0 2 := fun _ hy =>
+private theorem foldShell_subset_closedBall : foldShell ⊆ Metric.closedBall 0 2 := fun _ hy =>
   mem_closedBall_zero_iff.mpr hy.2
 
-theorem smul_mem_foldShell (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) {r : ℝ}
+private theorem smul_mem_foldShell (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) {r : ℝ}
     (hr : 1 ≤ r) (hr2 : r ≤ 2) : r • (z : EuclideanSpace ℝ (Fin 3)) ∈ foldShell := by
   change 1 ≤ ‖r • (z : EuclideanSpace ℝ (Fin 3))‖ ∧ ‖r • (z : EuclideanSpace ℝ (Fin 3))‖ ≤ 2
   rw [DifferentialGeometry.Analysis.norm_smul_of_mem_unitSphere z (by linarith)]
   exact ⟨hr, hr2⟩
 
-theorem shellPolar_of_ne {y : EuclideanSpace ℝ (Fin 3)} (hy : y ≠ 0) :
+private theorem shellPolar_of_ne {y : EuclideanSpace ℝ (Fin 3)} (hy : y ≠ 0) :
     shellPolar y = (shellDir hy, ‖y‖) := by
   have h := shellPolar_smul (shellDir hy) (norm_pos_iff.mpr hy)
   rwa [shellDir_smul] at h
 
-theorem exists_smul_of_mem_foldShell {y : EuclideanSpace ℝ (Fin 3)} (hy : y ∈ foldShell) :
+private theorem exists_smul_of_mem_foldShell {y : EuclideanSpace ℝ (Fin 3)} (hy : y ∈ foldShell) :
     ∃ (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) (r : ℝ), 1 ≤ r ∧ r ≤ 2 ∧
       y = r • (z : EuclideanSpace ℝ (Fin 3)) := by
   have hy0 : y ≠ 0 := norm_pos_iff.mp (lt_of_lt_of_le one_pos hy.1)
@@ -63,26 +62,26 @@ def coreInv (x : X.Q.Carrier) : X.C.Carrier :=
   if h : ∃ y, X.capping.core y = x then h.choose
   else X.B.sphere (Fin.cast X.h2.symm 0) (ULift.up ⟨EuclideanSpace.single 0 1, by simp⟩, halfZero)
 
-theorem coreInv_core (y : X.C.Carrier) : X.coreInv (X.capping.core y) = y := by
+private theorem coreInv_core (y : X.C.Carrier) : X.coreInv (X.capping.core y) = y := by
   have h : ∃ y', X.capping.core y' = X.capping.core y := ⟨y, rfl⟩
   unfold coreInv
   rw [dite_eq_left h]
   exact core_injective X.capping h.choose_spec
 
-theorem core_coreInv {x : X.Q.Carrier} (hx : x ∈ range X.capping.core) :
+private theorem core_coreInv {x : X.Q.Carrier} (hx : x ∈ range X.capping.core) :
     X.capping.core (X.coreInv x) = x := by
   obtain ⟨y, rfl⟩ := hx
   rw [coreInv_core]
 
-theorem fold_coreInv (x : X.Q.Carrier) : X.fold (X.coreInv x) = X.coreFold x := by
+private theorem fold_coreInv (x : X.Q.Carrier) : X.fold (X.coreInv x) = X.coreFold x := by
   unfold coreInv coreFold
   split_ifs <;> rfl
 
-theorem shellChart_symm_apply (j : Fin 2) {y : EuclideanSpace ℝ (Fin 3)}
+private theorem shellChart_symm_apply (j : Fin 2) {y : EuclideanSpace ℝ (Fin 3)}
     (hy : y ∈ Metric.closedBall 0 2) : (X.shellChart j).symm (X.shellChart j y) = y :=
   (X.shellChart j).left_inv (X.closedBall_subset_shellChart_source j hy)
 
-theorem shellChart_injOn (j : Fin 2) : InjOn (X.shellChart j) (Metric.closedBall 0 2) :=
+private theorem shellChart_injOn (j : Fin 2) : InjOn (X.shellChart j) (Metric.closedBall 0 2) :=
   (X.shellChart j).injOn.mono (X.closedBall_subset_shellChart_source j)
 
 def foldLift (j : Fin 2) (a : ℝ) (x : X.Q.Carrier) : X.C.Carrier :=
@@ -96,7 +95,7 @@ def foldLift (j : Fin 2) (a : ℝ) (x : X.Q.Carrier) : X.C.Carrier :=
 
 def foldMap (j : Fin 2) (a : ℝ) (x : X.Q.Carrier) : W.Carrier := X.fold (X.foldLift j a x)
 
-theorem foldLift_smul (j : Fin 2) (a : ℝ) (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
+private theorem foldLift_smul (j : Fin 2) (a : ℝ) (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
     {r : ℝ} (hr : 1 ≤ r) (hr2 : r ≤ 2) :
     X.foldLift j a (X.shellChart j (r • (z : EuclideanSpace ℝ (Fin 3)))) =
       X.B.sphere (Fin.cast X.h2.symm j) (ULift.up z,
@@ -107,12 +106,12 @@ theorem foldLift_smul (j : Fin 2) (a : ℝ) (z : Metric.sphere (0 : EuclideanSpa
   rw [ite_eq_left hm, X.shellChart_symm_apply j (foldShell_subset_closedBall
     (smul_mem_foldShell z hr hr2)), shellPolar_smul z (by linarith)]
 
-theorem foldLift_of_notMem (j : Fin 2) (a : ℝ) {x : X.Q.Carrier}
+private theorem foldLift_of_notMem (j : Fin 2) (a : ℝ) {x : X.Q.Carrier}
     (hx : x ∉ X.shellChart j '' foldShell) : X.foldLift j a x = X.coreInv x := by
   unfold foldLift
   rw [ite_eq_right hx]
 
-theorem core_sphere_mem_shellChart (j : Fin 2) (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
+private theorem core_sphere_mem_shellChart (j : Fin 2) (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
     {h : ℝ} (h0 : 0 ≤ h) (h1 : h ≤ X.shellBase j + X.shellSlope j) :
     (h < X.shellBase j ∧ X.capping.core (X.B.sphere (Fin.cast X.h2.symm j)
         (ULift.up z, halfSpaceOneLift h)) ∈ X.shellChart j '' Metric.ball 0 1) ∨
@@ -142,7 +141,7 @@ theorem core_sphere_mem_shellChart (j : Fin 2) (z : Metric.sphere (0 : Euclidean
     field_simp
     ring
 
-theorem core_sphere_mem_closedBall (j : Fin 2) (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
+private theorem core_sphere_mem_closedBall (j : Fin 2) (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
     {h : ℝ} (h0 : 0 ≤ h) (h1 : h ≤ X.shellBase j + X.shellSlope j) :
     X.capping.core (X.B.sphere (Fin.cast X.h2.symm j) (ULift.up z, halfSpaceOneLift h)) ∈
       X.shellChart j '' Metric.closedBall 0 2 := by
@@ -160,7 +159,7 @@ theorem core_sphere_mem_closedBall (j : Fin 2) (z : Metric.sphere (0 : Euclidean
       linarith
     exact ⟨_, foldShell_subset_closedBall (smul_mem_foldShell z hr1 hr2), he.symm⟩
 
-theorem core_sphere_zero_mem_ball (j : Fin 2) (w : ClosureSphere.{u}) :
+private theorem core_sphere_zero_mem_ball (j : Fin 2) (w : ClosureSphere.{u}) :
     X.capping.core (X.B.sphere (Fin.cast X.h2.symm j) (w, halfZero)) ∈
       X.shellChart j '' Metric.ball 0 1 := by
   rw [X.shellChart_image_ball j]
@@ -168,7 +167,7 @@ theorem core_sphere_zero_mem_ball (j : Fin 2) (w : ClosureSphere.{u}) :
   change (0 : ℝ) < X.shellBase j
   exact X.shellBase_pos j
 
-theorem isInteriorPoint_of_ne_sphere {y : X.C.Carrier}
+private theorem isInteriorPoint_of_ne_sphere {y : X.C.Carrier}
     (h : ∀ i w, y ≠ X.B.sphere i (w, halfZero)) : X.C.model.IsInteriorPoint y := by
   by_contra hy
   have hb : y ∈ X.C.model.boundary X.C.Carrier :=
@@ -180,7 +179,7 @@ theorem isInteriorPoint_of_ne_sphere {y : X.C.Carrier}
   · obtain ⟨i, w, rfl⟩ := mem_iUnion.mp hs
     exact h i w rfl
 
-theorem isInteriorPoint_sphere (i : Fin X.B.sphereCount) (w : ClosureSphere.{u})
+private theorem isInteriorPoint_sphere (i : Fin X.B.sphereCount) (w : ClosureSphere.{u})
     {h : EuclideanHalfSpace 1} (h0 : 0 < h.val 0) (h1 : h.val 0 < 1) :
     X.C.model.IsInteriorPoint (X.B.sphere i (w, h)) := by
   refine X.isInteriorPoint_of_ne_sphere fun i' w' he => ?_
@@ -207,12 +206,12 @@ section Pieces
 variable [ConnectedSpace W.Carrier] (DQ : X.Q.Components) (h2 : DQ.count = 2)
 include h2
 
-theorem spherePiece_injective : Injective (X.spherePiece DQ) := by
+private theorem spherePiece_injective : Injective (X.spherePiece DQ) := by
   have hb := (Fintype.bijective_iff_surjective_and_card (X.spherePiece DQ)).mpr
     ⟨X.spherePiece_surjective DQ, by simp [X.h2, h2]⟩
   exact hb.1
 
-theorem mem_range_core_of_mem_spherePiece (j : Fin 2) {x : X.Q.Carrier}
+private theorem mem_range_core_of_mem_spherePiece (j : Fin 2) {x : X.Q.Carrier}
     (hx : x ∈ DQ.piece (X.spherePiece DQ (Fin.cast X.h2.symm j)))
     (hcap : x ∉ range (X.capping.cap (Fin.cast X.h2.symm j))) : x ∈ range X.capping.core := by
   rcases X.capping.every_point x with ⟨y, rfl⟩ | ⟨i, y, rfl⟩
@@ -226,7 +225,7 @@ theorem mem_range_core_of_mem_spherePiece (j : Fin 2) {x : X.Q.Carrier}
 
 end Pieces
 
-theorem shellChart_mem_image_ball_iff (j : Fin 2) {y : EuclideanSpace ℝ (Fin 3)}
+private theorem shellChart_mem_image_ball_iff (j : Fin 2) {y : EuclideanSpace ℝ (Fin 3)}
     (hy : y ∈ Metric.closedBall 0 2) {r : ℝ} (hr : r ≤ 2) :
     X.shellChart j y ∈ X.shellChart j '' Metric.ball 0 r ↔ ‖y‖ < r := by
   constructor
@@ -237,7 +236,7 @@ theorem shellChart_mem_image_ball_iff (j : Fin 2) {y : EuclideanSpace ℝ (Fin 3
   · intro h
     exact ⟨y, mem_ball_zero_iff.mpr h, rfl⟩
 
-theorem shellChart_mem_image_closedBall_iff (j : Fin 2) {y : EuclideanSpace ℝ (Fin 3)}
+private theorem shellChart_mem_image_closedBall_iff (j : Fin 2) {y : EuclideanSpace ℝ (Fin 3)}
     (hy : y ∈ Metric.closedBall 0 2) {r : ℝ} (hr : r ≤ 2) :
     X.shellChart j y ∈ X.shellChart j '' Metric.closedBall 0 r ↔ ‖y‖ ≤ r := by
   constructor
@@ -247,12 +246,12 @@ theorem shellChart_mem_image_closedBall_iff (j : Fin 2) {y : EuclideanSpace ℝ 
   · intro h
     exact ⟨y, mem_closedBall_zero_iff.mpr h, rfl⟩
 
-theorem range_cap_subset_shellChart_ball (j : Fin 2) :
+private theorem range_cap_subset_shellChart_ball (j : Fin 2) :
     range (X.capping.cap (Fin.cast X.h2.symm j)) ⊆ X.shellChart j '' Metric.ball 0 1 := by
   rw [X.shellChart_image_ball j]
   exact subset_union_left
 
-theorem sphere_mem_source (i : Fin X.B.sphereCount) (z : ClosureSphere.{u}) {h : ℝ} (h1 : h < 1) :
+private theorem sphere_mem_source (i : Fin X.B.sphereCount) (z : ClosureSphere.{u}) {h : ℝ} (h1 : h < 1) :
     (z, halfSpaceOneLift h) ∈ (X.B.sphere i).source := by
   rw [X.B.sphere_source]
   exact shellLift_mem_source z h1
@@ -262,21 +261,21 @@ section Fibres
 variable (j : Fin 2) {a : ℝ} (ha : 0 < a) (haμ : a ≤ X.shellSlope j)
 
 include ha haμ in
-theorem foldStretch_bounds {r : ℝ} (hr : 1 ≤ r) (hr2 : r ≤ 2) :
+private theorem foldStretch_bounds {r : ℝ} (hr : 1 ≤ r) (hr2 : r ≤ 2) :
     0 ≤ smoothStretch a (X.shellBase j) (X.shellSlope j) (r - 1) ∧
       smoothStretch a (X.shellBase j) (X.shellSlope j) (r - 1) ≤ X.shellBase j + X.shellSlope j :=
   ⟨smoothStretch_nonneg ha haμ (X.shellBase_pos j) (by linarith),
     smoothStretch_le ha haμ (X.shellBase_pos j) (by linarith) (by linarith)⟩
 
 include ha haμ in
-theorem foldStretch_lt_one {r : ℝ} (hr : 1 ≤ r) (hr2 : r ≤ 2) :
+private theorem foldStretch_lt_one {r : ℝ} (hr : 1 ≤ r) (hr2 : r ≤ 2) :
     smoothStretch a (X.shellBase j) (X.shellSlope j) (r - 1) < 1 :=
   lt_of_le_of_lt (X.foldStretch_bounds j ha haμ hr hr2).2 (X.shellBase_add_slope_lt_one j)
 
 variable [ConnectedSpace W.Carrier] (DQ : X.Q.Components) (h2 : DQ.count = 2)
 
 include h2 ha haμ in
-theorem core_foldLift_mem {x : X.Q.Carrier}
+private theorem core_foldLift_mem {x : X.Q.Carrier}
     (hx : x ∈ DQ.piece (X.spherePiece DQ (Fin.cast X.h2.symm j)))
     (hxb : x ∉ X.shellChart j '' Metric.ball 0 1) :
     X.capping.core (X.foldLift j a x) ∈ DQ.piece (X.spherePiece DQ (Fin.cast X.h2.symm j)) := by
@@ -291,7 +290,7 @@ theorem core_foldLift_mem {x : X.Q.Carrier}
     exact hx
 
 include h2 ha haμ in
-theorem foldLift_injOn :
+private theorem foldLift_injOn :
     InjOn (X.foldLift j a) {x | x ∈ DQ.piece (X.spherePiece DQ (Fin.cast X.h2.symm j)) ∧
       x ∉ X.shellChart j '' Metric.ball 0 1} := by
   have hshell : ∀ x x', x ∈ X.shellChart j '' foldShell → x' ∉ X.shellChart j '' foldShell →
@@ -351,7 +350,7 @@ theorem foldLift_injOn :
 
 omit [ConnectedSpace W.Carrier] in
 include ha haμ in
-theorem exists_foldLift_eq {y : X.C.Carrier}
+private theorem exists_foldLift_eq {y : X.C.Carrier}
     (hy : X.capping.core y ∈ DQ.piece (X.spherePiece DQ (Fin.cast X.h2.symm j))) :
     ∃ x, (x ∈ DQ.piece (X.spherePiece DQ (Fin.cast X.h2.symm j)) ∧
       x ∉ X.shellChart j '' Metric.ball 0 1) ∧ X.foldLift j a x = y := by
@@ -395,7 +394,7 @@ theorem exists_foldLift_eq {y : X.C.Carrier}
       rw [X.foldLift_of_notMem j a hs, X.coreInv_core]
 
 include h2 ha haμ in
-theorem foldLift_eq_sphere_zero {x : X.Q.Carrier}
+private theorem foldLift_eq_sphere_zero {x : X.Q.Carrier}
     (hx : x ∈ DQ.piece (X.spherePiece DQ (Fin.cast X.h2.symm j)))
     (hxb : x ∉ X.shellChart j '' Metric.ball 0 1) {w : ClosureSphere.{u}}
     (he : X.foldLift j a x = X.B.sphere (Fin.cast X.h2.symm j) (w, halfZero)) :
@@ -465,7 +464,7 @@ theorem foldMap_eq_coreFold {x : X.Q.Carrier}
     rw [X.foldLift_of_notMem j a hs, X.fold_coreInv]
 
 omit [ConnectedSpace W.Carrier] in
-theorem spherePiece_eq_of_mem {i : Fin X.B.sphereCount} {w : ClosureSphere.{u}}
+private theorem spherePiece_eq_of_mem {i : Fin X.B.sphereCount} {w : ClosureSphere.{u}}
     {k : Fin DQ.count} (h : X.capping.core (X.B.sphere i (w, halfZero)) ∈ DQ.piece k) :
     X.spherePiece DQ i = k := by
   by_contra hne
@@ -493,7 +492,7 @@ theorem foldMap_injOn :
     exact (X.spherePiece_ne DQ h2 (k0.trans k1.symm)).elim
 
 include h2 in
-theorem isInteriorPoint_of_core_mem {y : X.C.Carrier}
+private theorem isInteriorPoint_of_core_mem {y : X.C.Carrier}
     (hy : X.capping.core y ∈ DQ.piece (X.spherePiece DQ (Fin.cast X.h2.symm j)))
     (hyb : X.capping.core y ∉ X.shellChart j '' Metric.ball 0 1) :
     X.C.model.IsInteriorPoint y := by

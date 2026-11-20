@@ -46,7 +46,7 @@ theorem exists_drilledPiece {W Q : CompactCarrier.{u}}
     (F.toPartialEquiv.injOn (hsrc _) (hsrc _) hab))
   rw [← e.apply_symm_apply a, ← e.apply_symm_apply b, h]
 
-theorem tubeBand_subset_le (κ : ℝ) :
+private theorem tubeBand_subset_le (κ : ℝ) :
     tubeBand.{u} κ ⊆ {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 1 + κ} :=
   fun _ hp => hp.2.le
 
@@ -57,7 +57,7 @@ variable {W Q : CompactCarrier.{u}}
   (Ψ : Q.Carrier ≃ₘ⟮Q.model, Q.model⟯ Q.Carrier) {k : ℕ}
   (φ : Fin k → PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) Q.model (PlaneLift.{u} × Circle) Q.Carrier ∞)
 
-theorem tubeBand_subset_source (h3 : ∀ t, {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 3} ⊆ (φ t).source)
+private theorem tubeBand_subset_source (h3 : ∀ t, {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 3} ⊆ (φ t).source)
     {κ : ℝ} (hκ : κ ≤ 2) (t : Fin k) : tubeBand κ ⊆ (φ t).source := fun p hp =>
   h3 t (show ‖p.1.down‖ ≤ 3 by linarith [hp.2])
 
@@ -71,7 +71,7 @@ theorem symm_mem_source_of_not_mem_tubes {ν : ℝ} (hν : 0 < ν)
   exact hy (mem_iUnion.mpr ⟨t, p, show ‖p.1.down‖ < 1 by linarith [show ‖p.1.down‖ < 1 - ν from hp],
     rfl⟩)
 
-theorem tubeBand_mem_source (h3 : ∀ t, {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 3} ⊆ (φ t).source)
+private theorem tubeBand_mem_source (h3 : ∀ t, {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 3} ⊆ (φ t).source)
     {ν κ : ℝ} (hν : 0 < ν) (hκ : 0 < κ) (hκν : κ ≤ ν) (hκ2 : κ ≤ 2)
     (hw : Pairwise fun t t' =>
       Disjoint (φ t '' {p | ‖p.1.down‖ ≤ 1 + κ}) (φ t' '' {p | ‖p.1.down‖ ≤ 1 + κ}))
@@ -94,7 +94,7 @@ theorem tubeBand_mem_source (h3 : ∀ t, {p : PlaneLift.{u} × Circle | ‖p.1.d
 
 variable {κ : ℝ} (hκ : 0 < κ)
 
-theorem tubeSeamCollar_target_disjoint (hκ1 : κ < 1)
+private theorem tubeSeamCollar_target_disjoint (hκ1 : κ < 1)
     (hw : Pairwise fun t t' =>
       Disjoint (φ t '' {p | ‖p.1.down‖ ≤ 1 + κ}) (φ t' '' {p | ‖p.1.down‖ ≤ 1 + κ}))
     {t t' : Fin k} (htt : t ≠ t') :

@@ -1,12 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.CutPieceBalls
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCapped
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutOrientCore
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecTransport
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringComponent
-public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
-public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingBoundary
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -36,12 +31,12 @@ def capFold (x : X.Q.Carrier) : W.Carrier :=
   let := X.nonempty_C
   X.fold (Function.invFun X.capping.core x)
 
-theorem capFold_core (y : X.C.Carrier) : X.capFold (X.capping.core y) = X.fold y := by
+private theorem capFold_core (y : X.C.Carrier) : X.capFold (X.capping.core y) = X.fold y := by
   let := X.nonempty_C
   change X.fold (Function.invFun X.capping.core (X.capping.core y)) = X.fold y
   rw [Function.leftInverse_invFun X.core_injective y]
 
-theorem capFold_comp_core : X.capFold ∘ X.capping.core = X.fold :=
+private theorem capFold_comp_core : X.capFold ∘ X.capping.core = X.fold :=
   funext X.capFold_core
 
 def capComplement : Set X.Q.Carrier := (⋃ j, range (X.capping.cap j))ᶜ
@@ -122,7 +117,7 @@ theorem fold_sphere_zero (j : Fin X.B.sphereCount) (z : ClosureSphere.{u}) :
     X.spheres (Fin.cast X.h2 j) z 0 le_rfl zero_lt_one]
   simp
 
-theorem capFold_image :
+private theorem capFold_image :
     X.capFold '' X.capComplement = (range fun z => S.collar (z, 0))ᶜ := by
   ext w
   constructor
@@ -155,8 +150,6 @@ def capComplementFold : PartialDiffeomorph X.Q.model W.model X.Q.Carrier W.Carri
     (DifferentialGeometry.isLocalDiffeomorph_restrict_open X.capComplementOpens
       fun x => X.isLocalDiffeomorphAt_capFold x.property)
     X.capFold_injOn
-
-theorem capComplementFold_apply (x : X.Q.Carrier) : X.capComplementFold x = X.capFold x := rfl
 
 theorem capComplementFold_source :
     X.capComplementFold.source = (⋃ j, range (X.capping.cap j))ᶜ := rfl

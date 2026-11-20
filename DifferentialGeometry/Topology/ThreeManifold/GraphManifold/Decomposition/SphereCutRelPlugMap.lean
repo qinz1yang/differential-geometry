@@ -1,9 +1,7 @@
 module
 
-public import DifferentialGeometry.Topology.Manifold.MFDeriv.Invertibility
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelPlaceBox
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelPlugData
-public import DifferentialGeometry.Topology.ThreeManifold.CutCapTopology
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -28,7 +26,7 @@ variable {H M : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E3 H}
   [TopologicalSpace M] [ChartedSpace H M]
   (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) I (PlaneLift.{u} × Circle) M ∞)
 
-theorem solidTubeFill_eq :
+private theorem solidTubeFill_eq :
     solidTubeFill φ = φ ∘ planeCircleThird.{u} ∘ (Subtype.val : solidSet.{u} → _) := by
   funext x
   change φ (ULift.up (x.val.1.down / 3), x.val.2) =
@@ -40,7 +38,7 @@ theorem solidTubeFill_eq :
 
 variable {φ}
 
-theorem planeCircleThird_mem_source
+private theorem planeCircleThird_mem_source
     (h3 : {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 3} ⊆ φ.source) (x : solidSet.{u}) :
     planeCircleThird x.val ∈ φ.source := by
   apply h3
@@ -52,7 +50,7 @@ theorem planeCircleThird_mem_source
   rw [h']
   linarith
 
-theorem contMDiff_solidTubeFill
+private theorem contMDiff_solidTubeFill
     (h3 : {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 3} ⊆ φ.source) :
     ContMDiff (𝓡∂ 3) I ∞ (solidTubeFill φ) := by
   rw [solidTubeFill_eq]
@@ -60,7 +58,7 @@ theorem contMDiff_solidTubeFill
     (planeCircleThird.contMDiff.comp solidAtlas.contMDiff_subtype_val)
     (planeCircleThird_mem_source h3)
 
-theorem injective_solidTubeFill
+private theorem injective_solidTubeFill
     (h3 : {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 3} ⊆ φ.source) :
     Injective (solidTubeFill φ) := by
   intro x y hxy
@@ -68,7 +66,7 @@ theorem injective_solidTubeFill
   exact Subtype.ext (planeCircleThird.injective
     (φ.injOn (planeCircleThird_mem_source h3 x) (planeCircleThird_mem_source h3 y) hxy))
 
-theorem bijective_mfderiv_solidTubeFill
+private theorem bijective_mfderiv_solidTubeFill
     (h3 : {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 3} ⊆ φ.source) (x : solidSet.{u}) :
     Bijective (mfderiv (𝓡∂ 3) I (solidTubeFill φ) x) := by
   rw [solidTubeFill_eq]
@@ -85,7 +83,7 @@ theorem bijective_mfderiv_solidTubeFill
       (Diffeomorph.bijective_mfderiv planeCircleThird _)
   · exact PartialDiffeomorph.bijective_mfderiv_of_mem_source φ (planeCircleThird_mem_source h3 x)
 
-theorem range_solidTubeFill :
+private theorem range_solidTubeFill :
     range (solidTubeFill φ) = φ '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 1} := by
   ext y
   constructor
@@ -111,7 +109,7 @@ theorem range_solidTubeFill :
         change 3 * p.1.down / 3 = p.1.down
         ring
 
-theorem solidTubeFill_val_norm (x : solidSet.{u}) {r : ℝ} (hr : ‖x.val.1.down‖ ≤ r) :
+private theorem solidTubeFill_val_norm (x : solidSet.{u}) {r : ℝ} (hr : ‖x.val.1.down‖ ≤ r) :
     solidTubeFill φ x ∈ φ '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ r / 3} := by
   refine ⟨(ULift.up (x.val.1.down / 3), x.val.2), ?_, rfl⟩
   change ‖x.val.1.down / 3‖ ≤ r / 3
@@ -133,19 +131,19 @@ theorem exists_mem_piece (x : Y.cut.Q.Carrier) : ∃ t, x ∈ Y.piece t := by
   · exact ⟨0, hx⟩
   · exact ⟨1, Y.mem_piece_one hx⟩
 
-theorem not_mem_piece_one {x : Y.cut.Q.Carrier} (hx : x ∈ Y.piece 0) : x ∉ Y.piece 1 :=
+private theorem not_mem_piece_one {x : Y.cut.Q.Carrier} (hx : x ∈ Y.piece 0) : x ∉ Y.piece 1 :=
   fun h => Set.disjoint_left.mp Y.piece_disjoint hx h
 
-def pieceInv (t : Fin 2) :
+private def pieceInv (t : Fin 2) :
     PartialDiffeomorph Y.cut.Q.model Y.cut.Q.model Y.cut.Q.Carrier ↥(Y.piece t) ∞ :=
   (DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph Y.cut.Q.model (Y.piece t)
     inferInstance).symm
 
-theorem pieceInv_source (t : Fin 2) : (Y.pieceInv t).source = Y.piece t :=
+private theorem pieceInv_source (t : Fin 2) : (Y.pieceInv t).source = Y.piece t :=
   DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph_target Y.cut.Q.model (Y.piece t)
     inferInstance
 
-theorem pieceInv_apply (t : Fin 2) {x : Y.cut.Q.Carrier} (hx : x ∈ Y.piece t) :
+private theorem pieceInv_apply (t : Fin 2) {x : Y.cut.Q.Carrier} (hx : x ∈ Y.piece t) :
     Y.pieceInv t x = ⟨x, hx⟩ :=
   DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph_symm_apply Y.cut.Q.model (Y.piece t)
     inferInstance hx
@@ -177,20 +175,20 @@ theorem placedMap_of_mem (t : Fin 2) {x : Y.cut.Q.Carrier} (hx : x ∈ Y.piece t
     · exact (Y.not_mem_piece_one h hx).elim
     · rfl
 
-theorem placedMap_eventuallyEq (t : Fin 2) {x : Y.cut.Q.Carrier} (hx : x ∈ Y.piece t) :
+private theorem placedMap_eventuallyEq (t : Fin 2) {x : Y.cut.Q.Carrier} (hx : x ∈ Y.piece t) :
     Y.placedMap Ψ φ Θ =ᶠ[𝓝 x] Y.placedSide Ψ φ Θ t ∘ Y.pieceInv t := by
   filter_upwards [(Y.piece t).isOpen.mem_nhds hx] with y hy
   rw [Function.comp_apply, Y.pieceInv_apply t hy, Y.placedMap_of_mem Ψ φ Θ t hy]
 
 variable {Ψ φ Θ}
 
-theorem contMDiff_placedSide
+private theorem contMDiff_placedSide
     (h3 : ∀ t, {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 3} ⊆ (φ t).source) (t : Fin 2) :
     ContMDiff Y.cut.Q.model X.Q.model ∞ (Y.placedSide Ψ φ Θ t) :=
   Ψ.symm.contMDiff.comp ((contMDiff_solidTubeFill (h3 t)).comp
     ((Θ t).contMDiff.comp (Y.solid t).symm.contMDiff))
 
-theorem bijective_mfderiv_placedSide
+private theorem bijective_mfderiv_placedSide
     (h3 : ∀ t, {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 3} ⊆ (φ t).source) (t : Fin 2)
     (x : Y.piece t) :
     Bijective (mfderiv Y.cut.Q.model X.Q.model (Y.placedSide Ψ φ Θ t) x) := by
@@ -243,13 +241,13 @@ theorem bijective_mfderiv_placedMap
   exact bijective_mfderiv_comp_of_mdifferentiableAt hi hs (PartialDiffeomorph.bijective_mfderiv_of_mem_source _ hxs)
     (Y.bijective_mfderiv_placedSide h3 t _)
 
-theorem placedSide_mem (t : Fin 2) (x : Y.piece t) :
+private theorem placedSide_mem (t : Fin 2) (x : Y.piece t) :
     Y.placedSide Ψ φ Θ t x ∈ Ψ.symm '' (φ t '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 1}) := by
   refine ⟨solidTubeFill (φ t) (Θ t ((Y.solid t).symm x)), ?_, rfl⟩
   rw [← range_solidTubeFill]
   exact mem_range_self _
 
-theorem placedMap_image_piece (t : Fin 2) :
+private theorem placedMap_image_piece (t : Fin 2) :
     Y.placedMap Ψ φ Θ '' (Y.piece t) =
       Ψ.symm '' (φ t '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 1}) := by
   ext w

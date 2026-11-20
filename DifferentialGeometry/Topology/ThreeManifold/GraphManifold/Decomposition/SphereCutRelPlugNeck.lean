@@ -23,7 +23,7 @@ namespace SphereCutCapped
 variable {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : BoundaryTori W n}
   (X : SphereCutCapped W S E)
 
-theorem capCore_sphere_not_mem_caps (j : Fin X.B.sphereCount) (z : ClosureSphere.{u}) {τ : ℝ}
+private theorem capCore_sphere_not_mem_caps (j : Fin X.B.sphereCount) (z : ClosureSphere.{u}) {τ : ℝ}
     (hτ0 : 0 < τ) (hτ1 : τ < 1) :
     X.capping.core (X.B.sphere j (z, halfSpacePoint τ hτ0.le)) ∉ ⋃ i, range (X.capping.cap i) := by
   intro hcap
@@ -197,7 +197,7 @@ theorem plugFold_source :
     Y.cut.capComplementFold.source = (⋃ j, range (Y.cut.capping.cap j))ᶜ :=
   Y.cut.capComplementFold_source
 
-theorem plugFold_core (y : Y.cut.C.Carrier) (_ : Y.cut.capping.core y ∈ Y.cut.capComplementFold.source) :
+private theorem plugFold_core (y : Y.cut.C.Carrier) :
     Y.cut.capComplementFold (Y.cut.capping.core y) = Y.cut.fold y :=
   Y.cut.capComplementFold_core y
 
@@ -210,7 +210,7 @@ theorem capChart_neck (t : Fin 2) (z : sphere (0 : E3) 1) {r : ℝ} (hr1 : 1 < r
   have hτ1 : 2 * r - 2 < 1 := by linarith [Y.germ_le]
   rw [Y.capChart_germ t z r hr1.le hr]
   exact ⟨Y.cut.capCore_sphere_mem_source Y.plugFold_source _ _ hτ0 hτ1,
-    Y.cut.F_capCore_sphere Y.plugFold_source Y.plugFold_core t _ hτ0 hτ1⟩
+    Y.cut.F_capCore_sphere Y.plugFold_source (fun y _ => Y.plugFold_core y) t _ hτ0 hτ1⟩
 
 def neckSet : Set P.Carrier := Y.seam.collar '' (univ ×ˢ Ioo (-(2 * Y.germ)) (2 * Y.germ))
 
