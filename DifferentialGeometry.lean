@@ -6786,6 +6786,7 @@ public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleCoverApplicat
 public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleCoverSelection
 public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleMaximalSelection
 public import DifferentialGeometry.Geometry.Collapse.CuspBoundary
+public import DifferentialGeometry.Geometry.Collapse.CuspBoundary.Defs
 public import DifferentialGeometry.Geometry.Collapse.CuspBoundaryDerivativeBounds
 public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingBallContainment
 public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingCurvature
@@ -17953,6 +17954,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Reta
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreMetricEvent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCorePresentation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreTower
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreTower.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreUniformRecords
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCrossingJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedDiscardedLabels
@@ -18497,6 +18499,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.EndCountCkStability
 public import DifferentialGeometry.Geometry.Hyperbolic.EndCountMetricApproximation
 public import DifferentialGeometry.Geometry.Hyperbolic.Ends
 public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
+public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel.Defs
 public import DifferentialGeometry.Geometry.Hyperbolic.Geodesic.Displacement
 public import DifferentialGeometry.Geometry.Hyperbolic.GroupAction.Elementary
 public import DifferentialGeometry.Geometry.Hyperbolic.GroupAction.FixedPoint
