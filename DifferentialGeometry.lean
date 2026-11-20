@@ -14932,7 +14932,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNeckFu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNeckFullCrossing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNeckFullDefs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNeckFullLeafDefs
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNeckFullTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNeckTrace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNeckTracedRegion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongStep

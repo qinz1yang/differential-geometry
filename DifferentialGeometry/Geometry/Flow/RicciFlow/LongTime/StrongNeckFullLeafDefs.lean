@@ -1,6 +1,24 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNeckFullCrossing
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNeckFull
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNeckFullCanonical
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNeckFullDefs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitScalarBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionTimeZeroScalarBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingMaximalWindow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceConstants
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodContinuationLeaves
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryHorizonExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryExtendAt
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreTower
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PinchingDatum
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
+public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
@@ -18,6 +36,41 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 namespace RetainedCoreHistory
+
+section Canonical
+
+variable {H : RetainedCoreHistory.{u}} {k : Fin (H.eventCount + 1)} {s : ℝ}
+  {G : (H.stage k).IncomingSlab (H.time k) s}
+
+theorem stronglyCanonicalBeforeFull_mono {ε ε₁ C1 C2 C1' C2' q q' t₀ : ℝ}
+    (hC1 : C1 ≤ C1') (hC2 : C2 ≤ C2') (hq : q ≤ q')
+    (h : H.StronglyCanonicalBeforeFull k G ε ε₁ C1 C2 q t₀) :
+    H.StronglyCanonicalBeforeFull k G ε ε₁ C1' C2' q' t₀ := by
+  intro y t ht hR
+  obtain ⟨W, hW, hn⟩ := h y t ht (hq.trans_lt hR)
+  refine ⟨W.enlargeConstants hC1 hC2, hW.enlarge_constants hC1 hC2, fun ⟨n, hn'⟩ => hn ?_⟩
+  change W.alternative.monoConstant (zero_lt_one.trans_le W.one_le_comparison_constant) hC2
+    W.Q_pos.le = Geometry.Neck.SpatialCanonicalAlternative.neck n at hn'
+  cases halt : W.alternative with
+  | neck data => exact ⟨data, rfl⟩
+  | cap data deep =>
+    rw [halt] at hn'
+    cases hn'
+  | positive whole data sec =>
+    rw [halt] at hn'
+    cases hn'
+  | round whole data =>
+    rw [halt] at hn'
+    cases hn'
+
+theorem stronglyCanonicalBeforeFull_of_prefixAt {ε ε₁ C1 C2 q t₀ : ℝ}
+    (h : (H.prefixAt k).StronglyCanonicalBeforeFull (Fin.last (H.prefixAt k).eventCount) G
+      ε ε₁ C1 C2 q t₀) :
+    H.StronglyCanonicalBeforeFull k G ε ε₁ C1 C2 q t₀ :=
+  fun y t ht hR => (h y t ht hR).imp fun _ hW =>
+    ⟨hW.1, fun hn => H.historyStrongNeckFull_of_prefixAt k G (hW.2 hn)⟩
+
+end Canonical
 
 theorem strong_clause_full_of_extendAt (H : RetainedCoreHistory.{u})
     (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
