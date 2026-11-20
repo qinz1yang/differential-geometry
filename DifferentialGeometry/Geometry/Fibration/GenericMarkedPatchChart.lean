@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.ImplicitFunction
 public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalSections
 public import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinateOrthogonalGraph
 public import DifferentialGeometry.Geometry.Collapse.OneSheetBudget
+public import DifferentialGeometry.Geometry.Fibration.GenericMarkedPatchChart.Defs
 public import DifferentialGeometry.Topology.FixedPoint.NearIdentityHitsCenter
 public import DifferentialGeometry.Topology.Maps.BijOn
 public import DifferentialGeometry.Topology.Maps.Injective
@@ -23,12 +24,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Analysis
 
 section Patch
-
-def markedPatch {H E : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] [NormedAddCommGroup E] [NormedSpace ℝ E] (Z : Set H) (u : H →L[ℝ] E) (v : H →L[ℝ] ℝ) (R ℓ : ℝ) : Set H :=
-  {w | w ∈ Z ∧ 9 / 10 * R < v w ∧ ‖u w‖ < 11 / 2 * ℓ * R}
-
-def markedCondition {H E : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] [NormedAddCommGroup E] [NormedSpace ℝ E] (u : H →L[ℝ] E) (v : H →L[ℝ] ℝ) (R ℓ : ℝ) : Set H :=
-  {w | 9 / 10 * R < v w ∧ ‖u w‖ < 11 / 2 * ℓ * R}
 
 theorem markedPatch_eq_inter {H E : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] [NormedAddCommGroup E] [NormedSpace ℝ E] (Z : Set H) (u : H →L[ℝ] E) (v : H →L[ℝ] ℝ) (R ℓ : ℝ) :
     markedPatch Z u v R ℓ = Z ∩ markedCondition u v R ℓ := by
