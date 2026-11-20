@@ -1,6 +1,9 @@
 module
 
 public import DifferentialGeometry.Analysis.Complex.Ray
+public import DifferentialGeometry.Analysis.Complex.StereographicRotation
+public import DifferentialGeometry.Analysis.Complex.Polar
+public import DifferentialGeometry.Analysis.Complex.CircleRotation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypCore
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphInjective
 public import DifferentialGeometry.Analysis.Complex.ConformalJacobian
@@ -102,25 +105,6 @@ theorem sphOuterRadial_lt_sph {p : ℕ} {a b τ x : ℝ} (hτ0 : 0 ≤ τ) (hτ1
   unfold sphOuterRadial
   linarith only [this]
 
-theorem re_sphMoeb_real_sph (s : ℝ) {w : ℂ} (h0 : 1 + (s : ℂ) * w ≠ 0) :
-    (sphMoeb s w).re * Complex.normSq (1 + s * w) = w.re + s * ‖w‖ ^ 2 - s - s ^ 2 * w.re := by
-  rw [sphMoeb, Complex.conj_ofReal]
-  have hN : Complex.normSq (1 + (s : ℂ) * w) ≠ 0 := (Complex.normSq_pos.2 h0).ne'
-  rw [Complex.div_re, add_mul, div_mul_cancel₀ _ hN, div_mul_cancel₀ _ hN,
-    _root_.DifferentialGeometry.Geometry.sq_norm_complex]
-  simp only [sub_re, sub_im, add_re, add_im, mul_re, mul_im, ofReal_re, ofReal_im, one_re,
-    one_im]
-  ring
-
-theorem im_rot_sphMoeb_real_sph (θ t : ℝ) {ζ : ℂ} (h : 1 + (t : ℂ) * ζ ≠ 0) :
-    (-(exp ((θ : ℂ) * I) * sphMoeb t ζ)).im * Complex.normSq (1 + t * ζ) =
-      Real.sin θ * t * (1 - ‖ζ‖ ^ 2) - Real.sin θ * (1 - t ^ 2) * ζ.re -
-        Real.cos θ * (1 + t ^ 2) * ζ.im := by
-  have e1 := CompactShape.im_sphMoeb_real t ζ
-  have e2 := re_sphMoeb_real_sph t h
-  rw [neg_im, mul_im, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im]
-  linear_combination (-Real.cos θ) * e1 - Real.sin θ * e2
-
 namespace CompactShape
 
 variable {σ : CompactShape}
@@ -144,7 +128,7 @@ theorem sphChartSideZero_segment (a b : ℂ) (s : ℝ) :
     σ.sphChartSideZero (a + (s : ℂ) * (b - a)) =
       (1 - s) * σ.sphChartSideZero a + s * σ.sphChartSideZero b := by
   simp only [sphChartSideZero]
-  rw [im_exp_mul_conj_sph, im_exp_mul_conj_sph, im_exp_mul_conj_sph]
+  rw [Complex.im_exp_ofReal_mul_I_mul_conj, Complex.im_exp_ofReal_mul_I_mul_conj, Complex.im_exp_ofReal_mul_I_mul_conj]
   simp only [add_re, add_im, mul_re, mul_im, ofReal_re, ofReal_im, sub_re, sub_im, zero_mul,
     sub_zero, add_zero]
   ring
@@ -199,13 +183,19 @@ include hs
 theorem sector_rotOne_sph {z : ℂ} (hz : z ∈ σ.triangle) :
     0 ≤ (σ.rotOne z).im ∧ 0 ≤ -(exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z).im := by
   obtain ⟨s1, s2⟩ := sector_one_sph hs hz
-  rw [im_exp_mul_conj_eq_neg_sph] at s2
+  have hneg : (exp ((σ.θ₁ : ℂ) * I) * conj (σ.rotOne z)).im =
+      -(exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z).im := by
+    simpa using Complex.im_exp_neg_ofReal_mul_I_mul (-σ.θ₁) (conj (σ.rotOne z))
+  rw [hneg] at s2
   exact ⟨s1, s2⟩
 
 theorem sector_rotTwo_sph {z : ℂ} (hz : z ∈ σ.triangle) :
     0 ≤ (σ.rotTwo z).im ∧ 0 ≤ -(exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo z).im := by
   obtain ⟨s1, s2⟩ := sector_two_sph hs hz
-  rw [im_exp_mul_conj_eq_neg_sph] at s2
+  have hneg : (exp ((σ.θ₂ : ℂ) * I) * conj (σ.rotTwo z)).im =
+      -(exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo z).im := by
+    simpa using Complex.im_exp_neg_ofReal_mul_I_mul (-σ.θ₂) (conj (σ.rotTwo z))
+  rw [hneg] at s2
   exact ⟨s1, s2⟩
 
 theorem sector_three_sph {z : ℂ} (hz : z ∈ σ.triangle) :
@@ -226,7 +216,10 @@ theorem sector_rotOne_pos_sph {z : ℂ} (hz : z ∈ σ.triangle) (hpos : ∀ i, 
     rw [e] at this
     exact (mul_pos_iff_of_pos_right (Complex.normSq_pos.2 hv1)).1 this
   · have e := wallSide_two_eq_rotOne_sph hs hv1 hv2'
-    rw [im_exp_mul_conj_eq_neg_sph] at e
+    have hneg : (exp ((σ.θ₁ : ℂ) * I) * conj (σ.rotOne z)).im =
+        -(exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z).im := by
+      simpa using Complex.im_exp_neg_ofReal_mul_I_mul (-σ.θ₁) (conj (σ.rotOne z))
+    rw [hneg] at e
     have hY : 0 < (σ.rotTwo z).im := by
       have := hpos 2
       rw [wallSide_two_eq_sph hs] at this
@@ -246,7 +239,10 @@ theorem sector_rotTwo_pos_sph {z : ℂ} (hz : z ∈ σ.triangle) (hpos : ∀ i, 
     rw [wallSide_two_eq_sph hs] at this
     exact (mul_pos_iff_of_pos_right hN).1 this
   · have e := wallSide_zero_eq_rotTwo_sph hs z
-    rw [im_exp_mul_conj_eq_neg_sph] at e
+    have hneg : (exp ((σ.θ₂ : ℂ) * I) * conj (σ.rotTwo z)).im =
+        -(exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo z).im := by
+      simpa using Complex.im_exp_neg_ofReal_mul_I_mul (-σ.θ₂) (conj (σ.rotTwo z))
+    rw [hneg] at e
     have : 0 < σ.wallSide 0 z * (1 + σ.sideTanTwo ^ 2) :=
       mul_pos (hpos 0) (add_pos_of_pos_of_nonneg one_pos (sq_nonneg _))
     rw [e] at this
@@ -262,9 +258,12 @@ theorem discAngle_mem_Icc_sph {w : ℂ} {θ : ℝ} (hθ0 : 0 < θ) (hθ1 : θ �
     (h : 0 ≤ w.im ∧ 0 ≤ -(exp (-((θ : ℂ) * I)) * w).im) :
     0 < ‖w‖ + w.re ∧ 0 ≤ discAngle w ∧ discAngle w ≤ θ := by
   have h2 := h.2
-  rw [← im_exp_mul_conj_eq_neg_sph] at h2
-  have hψ := DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.norm_add_re_pos_of_re hw (re_nonneg_of_sector_sph hθ0 hθ1 h.1 h2)
-  obtain ⟨d0, d1, -⟩ := discAngle_sector hθ0 hθ1 hψ h.1 (by rwa [im_exp_mul_conj_eq_neg_sph] at h2)
+  have hneg : (exp ((θ : ℂ) * I) * conj w).im =
+      -(exp (-((θ : ℂ) * I)) * w).im := by
+    simpa using Complex.im_exp_neg_ofReal_mul_I_mul (-θ) (conj w)
+  rw [← hneg] at h2
+  have hψ := DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.norm_add_re_pos_of_re hw (Complex.re_nonneg_of_im_exp_mul_conj_nonneg hθ0 hθ1 h.1 h2)
+  obtain ⟨d0, d1, -⟩ := discAngle_sector hθ0 hθ1 hψ h.1 (by rwa [hneg] at h2)
   exact ⟨hψ, d0, d1⟩
 
 omit hs in
@@ -504,7 +503,7 @@ theorem sphCornerOne_bounds (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.triangle
   have hS0 := sphInnerRadial_pos (p := σ.p₁) (a := a) (b := b) (sphTau_pos hs 0).le
     (sphTau_lt_one hs 0) (norm_pos_iff.2 (rotOne_ne_zero_sph hs hv1 h1))
   have hΘ := sphAngleCornerOne_mem_Icc hs a b β β' hz h0 h1 h2
-  have hn := HypFold.norm_real_add_polar_le (3 / 2) _ (σ.sphAngleCornerOne a b β β' z) hS0.le
+  have hn := Complex.norm_real_add_polar_le (3 / 2) _ (σ.sphAngleCornerOne a b β β' z) hS0.le
   rw [abs_of_pos (by norm_num1 : (0 : ℝ) < 3 / 2)] at hn
   rw [sphCornerOne]
   exact ⟨Geometry.Euclidean.im_ofReal_add_ofReal_mul_exp_nonneg hS0.le hΘ, by linarith only [hn, hS2]⟩
@@ -527,7 +526,7 @@ theorem sphCornerTwo_bounds (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.triangle
   have hS0 := sphInnerRadial_pos (p := σ.p₂) (a := a) (b := b) (sphTau_pos hs 1).le
     (sphTau_lt_one hs 1) (norm_pos_iff.2 (rotTwo_ne_zero_sph hs hv2 h2))
   have hΘ := sphAngleCornerTwo_mem_Icc hs a b β β' hz h0 h1 h2
-  have hn := HypFold.norm_real_add_polar_le (-(3 / 2)) _ (σ.sphAngleCornerTwo a b β β' z) hS0.le
+  have hn := Complex.norm_real_add_polar_le (-(3 / 2)) _ (σ.sphAngleCornerTwo a b β β' z) hS0.le
   rw [abs_of_neg (by norm_num1 : (-(3 / 2) : ℝ) < 0)] at hn
   rw [sphCornerTwo]
   exact ⟨Geometry.Euclidean.im_ofReal_add_ofReal_mul_exp_nonneg hS0.le hΘ, by linarith only [hn, hS2]⟩
@@ -550,7 +549,7 @@ theorem sphCornerThree_bounds {a b : ℝ} (hab : a < b) (hb : b ≤ 1 / 5) (w δ
   have hS7 := sphOuterRadial_lt_sph (p := σ.p₃) (a := a) (b := b) (sphTau_pos hs 2).le
     (sphTau_lt_one hs 2) (norm_pos_iff.2 h0)
   have hΘ := sphAngleCornerThree_mem_Icc hs a b w δ hz h0 h1 h2
-  have hn := HypFold.norm_real_add_polar_le 0 _ (σ.sphAngleCornerThree a b w δ z) hS0.le
+  have hn := Complex.norm_real_add_polar_le 0 _ (σ.sphAngleCornerThree a b w δ z) hS0.le
   rw [abs_zero, zero_add] at hn
   rw [sphCornerThree]
   exact ⟨Geometry.Euclidean.im_ofReal_add_ofReal_mul_exp_nonneg hS0.le hΘ, by linarith only [hn, hS7]⟩
@@ -772,7 +771,7 @@ theorem wallSide_one_chart_sph {z : ℂ} (hv1 : 1 + conj σ.vertexOne * z ≠ 0)
     σ.wallSide 1 z * (1 + σ.sideTanOne ^ 2) * Complex.normSq (1 + σ.sphTOneTwo * σ.rotTwo z) =
       σ.sphChartSideOne (σ.rotTwo z) * Complex.normSq (1 + conj σ.vertexOne * z) := by
   have e := wallSide_one_eq_rotOne_sph hs z
-  have e2 := im_rot_sphMoeb_real_sph σ.θ₁ σ.sphTOneTwo ht
+  have e2 := Complex.im_neg_exp_mul_sphMoeb_ofReal σ.θ₁ σ.sphTOneTwo ht
   rw [e, rotOne_eq_rotTwo_sph hs hv1 (by rwa [conj_vertexTwo_sph]), sphChartSideOne, ← e2]
   ring
 
@@ -783,7 +782,7 @@ theorem wallSide_zero_chart_sph (z : ℂ) :
 
 omit hs in
 theorem re_nonneg_of_chartRegion_sph {ζ : ℂ} (h : ζ ∈ σ.sphChartRegion) : 0 ≤ ζ.re :=
-  re_nonneg_of_sector_sph σ.θ₂_pos σ.θ₂_le h.1 h.2.1
+  Complex.re_nonneg_of_im_exp_mul_conj_nonneg σ.θ₂_pos σ.θ₂_le h.1 h.2.1
 
 theorem chartRegion_of_mem_triangle_sph {z : ℂ} (hz : z ∈ σ.triangle) :
     σ.rotTwo z ∈ σ.sphChartRegion := by

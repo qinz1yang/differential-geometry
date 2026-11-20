@@ -11,6 +11,7 @@ public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.LinearCombination
 public import DifferentialGeometry.Analysis.Complex.Circle
 
 @[expose] public section
@@ -380,5 +381,41 @@ theorem norm_sphMoeb_le_one {a z : ℂ} (ha : ‖a‖ ≤ 1) (hz : ‖z‖ ≤ 1
       nlinarith [norm_nonneg z]
     nlinarith [mul_nonneg (sub_nonneg.2 ha') (sub_nonneg.2 hz')]
   exact (pow_le_pow_iff_left₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).1 key
+
+theorem re_sphMoeb_ofReal_mul (s : ℝ) {w : ℂ} (h0 : 1 + (s : ℂ) * w ≠ 0) :
+    (sphMoeb s w).re * Complex.normSq (1 + s * w) = w.re + s * ‖w‖ ^ 2 - s - s ^ 2 * w.re := by
+  rw [sphMoeb, Complex.conj_ofReal]
+  have hN : Complex.normSq (1 + (s : ℂ) * w) ≠ 0 := (Complex.normSq_pos.2 h0).ne'
+  rw [Complex.div_re, add_mul, div_mul_cancel₀ _ hN, div_mul_cancel₀ _ hN,
+    Complex.sq_norm, Complex.normSq_apply]
+  simp only [sub_re, sub_im, add_re, add_im, mul_re, mul_im, ofReal_re, ofReal_im, one_re,
+    one_im]
+  ring
+
+theorem im_neg_exp_mul_sphMoeb_ofReal (θ t : ℝ) {ζ : ℂ} (h : 1 + (t : ℂ) * ζ ≠ 0) :
+    (-(exp ((θ : ℂ) * I) * sphMoeb t ζ)).im * Complex.normSq (1 + t * ζ) =
+      Real.sin θ * t * (1 - ‖ζ‖ ^ 2) - Real.sin θ * (1 - t ^ 2) * ζ.re -
+        Real.cos θ * (1 + t ^ 2) * ζ.im := by
+  have e1 : (sphMoeb t ζ).im * Complex.normSq (1 + t * ζ) = (1 + t ^ 2) * ζ.im := by
+    rw [sphMoeb, Complex.conj_ofReal]
+    by_cases hz : 1 + (t : ℂ) * ζ = 0
+    · rw [hz]
+      have hζ : ζ.im = 0 := by
+        have := congrArg Complex.im hz
+        simp only [add_im, one_im, mul_im, ofReal_re, ofReal_im, zero_mul, add_zero,
+          zero_im, zero_add] at this
+        rcases mul_eq_zero.1 this with h' | h'
+        · rw [h'] at hz
+          simp at hz
+        · exact h'
+      simp [hζ]
+    · have hN : Complex.normSq (1 + (t : ℂ) * ζ) ≠ 0 := (Complex.normSq_pos.2 hz).ne'
+      rw [Complex.div_im, sub_mul, div_mul_cancel₀ _ hN, div_mul_cancel₀ _ hN]
+      simp only [sub_re, sub_im, add_re, add_im, mul_re, mul_im, ofReal_re, ofReal_im, one_re,
+        one_im]
+      ring
+  have e2 := re_sphMoeb_ofReal_mul t h
+  rw [neg_im, mul_im, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im]
+  linear_combination (-Real.cos θ) * e1 - Real.sin θ * e2
 
 end Complex

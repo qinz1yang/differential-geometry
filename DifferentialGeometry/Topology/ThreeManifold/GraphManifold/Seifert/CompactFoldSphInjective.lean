@@ -290,7 +290,10 @@ theorem sphPsiOne_mem_sphInj {z : ℂ} (hz : z ∈ σ.triangle) (h1 : z ≠ σ.v
   have hv1 := one_add_conj_vertexOne_ne_sph hs hz
   have hψ := HypFold.norm_add_re_pos_of_re (rotOne_ne_zero_sph hs hv1 h1) (re_rotOne_nonneg_sph hs hz)
   obtain ⟨a, b⟩ := sector_one_sph hs hz
-  rw [im_exp_mul_conj_eq_neg_sph] at b
+  have hneg : (exp ((σ.θ₁ : ℂ) * I) * conj (σ.rotOne z)).im =
+      -(exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z).im := by
+    simpa using Complex.im_exp_neg_ofReal_mul_I_mul (-σ.θ₁) (conj (σ.rotOne z))
+  rw [hneg] at b
   obtain ⟨c, d, -⟩ := discAngle_sector σ.θ₁_pos σ.θ₁_le hψ a b
   exact ⟨hψ, c, d⟩
 
@@ -299,7 +302,10 @@ theorem sphPsiTwo_mem_sphInj {z : ℂ} (hz : z ∈ σ.triangle) (h2 : z ≠ σ.v
   have hv2 := one_add_vertexTwo_ne_sph hs hz
   have hψ := HypFold.norm_add_re_pos_of_re (rotTwo_ne_zero_sph hs hv2 h2) (re_rotTwo_nonneg_sph hs hz)
   obtain ⟨a, b⟩ := sector_two_sph hs hz
-  rw [im_exp_mul_conj_eq_neg_sph] at b
+  have hneg : (exp ((σ.θ₂ : ℂ) * I) * conj (σ.rotTwo z)).im =
+      -(exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo z).im := by
+    simpa using Complex.im_exp_neg_ofReal_mul_I_mul (-σ.θ₂) (conj (σ.rotTwo z))
+  rw [hneg] at b
   obtain ⟨c, d, -⟩ := discAngle_sector σ.θ₂_pos σ.θ₂_le hψ a b
   exact ⟨hψ, c, d⟩
 
@@ -381,7 +387,7 @@ theorem sphInjArcOne_walls {ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1) {φ : �
   obtain ⟨s1, s2⟩ := Real.sin_nonneg_and_sin_sub_nonneg hφ0 hφ1 σ.θ₁_le
   constructor
   · have e := wallSide_one_eq_rotOne_sph hs (σ.sphInjArcOne ρ φ)
-    rw [hr, HypFold.hyp_im_polar] at e
+    rw [hr, Complex.ofReal_mul_exp_mul_I_im] at e
     exact nonneg_of_mul_nonneg_left
       (e.symm ▸ mul_nonneg (mul_nonneg hρ0 s1) (Complex.normSq_nonneg _)) (by positivity)
   · by_cases h2 : 1 + σ.vertexTwo * σ.sphInjArcOne ρ φ = 0
@@ -408,7 +414,7 @@ theorem sphInjArcTwo_walls {ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1) {φ : �
     rw [hr, Complex.im_exp_mul_conj_ofReal_mul_exp] at e
     exact nonneg_of_mul_nonneg_left
       (e.symm ▸ mul_nonneg (mul_nonneg hρ0 s2) (Complex.normSq_nonneg _)) (by positivity)
-  · rw [wallSide_two_eq_sph hs, hr, HypFold.hyp_im_polar]
+  · rw [wallSide_two_eq_sph hs, hr, Complex.ofReal_mul_exp_mul_I_im]
     exact mul_nonneg (mul_nonneg hρ0 s1) (Complex.normSq_nonneg _)
 
 theorem sphInjArcOne_mem {z : ℂ} (hz : z ∈ σ.triangle) (h1 : z ≠ σ.vertexOne)
@@ -1169,12 +1175,12 @@ theorem sphValidSector_sphInj {z : ℂ} (hn : ‖z‖ ≤ 1) (hw0 : 0 < σ.wallS
   have hθ0 := σ.θ₃_pos
   have hθ1 := σ.θ₃_le
   have hY : 0 < z.im := hw0
-  have hX : 0 ≤ z.re := re_nonneg_of_sector_sph hθ0 hθ1 hY.le hw1.le
+  have hX : 0 ≤ z.re := Complex.re_nonneg_of_im_exp_mul_conj_nonneg hθ0 hθ1 hY.le hw1.le
   have hY1 : (exp (-((σ.θ₃ : ℂ) * I)) * z).im < 0 := by
     have := HypFold.wallSide_one_eq_neg_im (σ := σ) z
     linarith
   have hX1 : 0 ≤ (exp (-((σ.θ₃ : ℂ) * I)) * z).re := by
-    have := re_nonneg_of_sector_sph hθ0 hθ1 (w := conj (exp (-((σ.θ₃ : ℂ) * I)) * z))
+    have := Complex.re_nonneg_of_im_exp_mul_conj_nonneg hθ0 hθ1 (w := conj (exp (-((σ.θ₃ : ℂ) * I)) * z))
       (by rw [conj_im]; linarith) (by
         rw [Complex.conj_conj, ← mul_assoc, EuclidShape.exp_mul_I_mul_exp_neg, one_mul]
         exact hY.le)
@@ -1231,7 +1237,7 @@ theorem sphArcThree_facts_sphInj {r φ : ℝ} (hr0 : 0 < r) (hr1 : r ≤ 1) (hφ
   rw [sphInjArc_zero_one]
   refine ⟨by rw [norm_ofReal_mul_exp_sphInj hr0.le]; exact hr1, ?_, ?_⟩
   · change 0 < ((r : ℂ) * exp ((φ : ℂ) * I)).im
-    rw [HypFold.hyp_im_polar]
+    rw [Complex.ofReal_mul_exp_mul_I_im]
     exact mul_pos hr0 (Real.sin_pos_of_pos_of_lt_pi hφ0 (by linarith))
   · change 0 < (exp ((σ.θ₃ : ℂ) * I) * conj ((r : ℂ) * exp ((φ : ℂ) * I))).im
     rw [Complex.im_exp_mul_conj_ofReal_mul_exp]

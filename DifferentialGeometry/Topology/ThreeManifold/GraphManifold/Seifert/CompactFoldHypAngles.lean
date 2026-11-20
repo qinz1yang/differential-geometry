@@ -500,7 +500,7 @@ theorem exists_hasDerivAt_angleOneAtOne {z : ℂ} (hz : z ∈ domOneThree σ)
   have hP0 : 0 < cofBridgeOne σ z * gOne σ z ^ 2 :=
     mul_pos (cofBridgeOne_pos h hz) (pow_pos (gOne_pos h hz1) 2)
   obtain ⟨c, hc0, hc⟩ := exists_hasDerivAt_canon_hcirc h 2 (u := -exp (-((σ.θ₃ : ℂ) * I)))
-    (norm_neg_exp_neg σ.θ₃) hv1 hz1 hv.1 (sideOneThree_pos h) (α := 0) (by
+    (Complex.norm_neg_exp_neg_ofReal_mul_I σ.θ₃) hv1 hz1 hv.1 (sideOneThree_pos h) (α := 0) (by
       rw [ofReal_zero, zero_mul, Complex.exp_zero, mul_one, ← rotOne_eq_mul_mob h]
       exact rotOne_zero_eq)
   have hB' : HasDerivAt (fun t => modThree σ (hcirc σ.vertexOne z t))
@@ -656,7 +656,7 @@ theorem exists_hasDerivAt_angleTwoAtOne {z : ℂ} (hz : z ∈ domOneTwo σ)
   have hP0 : 0 < cofBridgeTwo σ z * gTwo σ z ^ 2 :=
     mul_pos (cofBridgeTwo_pos h hz) (pow_pos (gTwo_pos h hz1) 2)
   obtain ⟨c, hc0, hc⟩ := exists_hasDerivAt_canon_hcirc h 1 (u := -exp (-((σ.θ₃ : ℂ) * I)))
-    (norm_neg_exp_neg σ.θ₃) hv1 hz1 hv.1 (sideOneTwo_pos h) (α := σ.θ₁) (by
+    (Complex.norm_neg_exp_neg_ofReal_mul_I σ.θ₃) hv1 hz1 hv.1 (sideOneTwo_pos h) (α := σ.θ₁) (by
       rw [← rotOne_eq_mul_mob h]
       exact rotOne_vertexTwo h)
   have hB' : HasDerivAt (fun t => modTwo σ (hcirc σ.vertexOne z t))

@@ -131,4 +131,51 @@ theorem im_exp_mul_conj_ofReal_mul_exp (θ ρ φ : ℝ) :
     Complex.exp_ofReal_mul_I_im, Real.sin_sub]
   ring
 
+theorem norm_neg_exp_neg_ofReal_mul_I (x : ℝ) : ‖-exp (-((x : ℂ) * I))‖ = 1 := by
+  rw [norm_neg, show -((x : ℂ) * I) = ((-x : ℝ) : ℂ) * I by push_cast; ring,
+    _root_.Complex.norm_exp_ofReal_mul_I]
+
+theorem re_nonneg_of_im_exp_neg_mul_nonpos {θ : ℝ} (hθ : 0 < θ) (hθ' : θ ≤ Real.pi / 2)
+    {W : ℂ} (h1 : 0 ≤ W.im) (h2 : (exp (-((θ : ℂ) * I)) * W).im ≤ 0) : 0 ≤ W.re := by
+  have him : (exp (-((θ : ℂ) * I)) * W).im =
+      Real.cos θ * W.im - Real.sin θ * W.re := by
+    rw [show -((θ : ℂ) * I) = ((-θ : ℝ) : ℂ) * I by push_cast; ring,
+      mul_im, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im, Real.cos_neg,
+      Real.sin_neg]
+    ring
+  rw [him] at h2
+  have hs : 0 < Real.sin θ := Real.sin_pos_of_pos_of_lt_pi hθ (by linarith)
+  have hc : 0 ≤ Real.cos θ := Real.cos_nonneg_of_mem_Icc ⟨by linarith, hθ'⟩
+  nlinarith [mul_nonneg hc h1]
+
+theorem re_exp_neg_mul_nonneg {θ : ℝ} (hθ : 0 < θ) (hθ' : θ ≤ Real.pi / 2) {w : ℂ}
+    (h1 : 0 ≤ w.im) (h2 : (exp (-((θ : ℂ) * I)) * w).im ≤ 0) :
+    0 ≤ (exp (-((θ : ℂ) * I)) * w).re := by
+  have him : (exp (-((θ : ℂ) * I)) * w).im =
+      Real.cos θ * w.im - Real.sin θ * w.re := by
+    rw [show -((θ : ℂ) * I) = ((-θ : ℝ) : ℂ) * I by push_cast; ring,
+      mul_im, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im, Real.cos_neg,
+      Real.sin_neg]
+    ring
+  rw [him] at h2
+  have hs : 0 < Real.sin θ := Real.sin_pos_of_pos_of_lt_pi hθ (by linarith)
+  have hc : 0 ≤ Real.cos θ := Real.cos_nonneg_of_mem_Icc ⟨by linarith, hθ'⟩
+  have hx : 0 ≤ w.re := by nlinarith [mul_nonneg hc h1]
+  rw [DifferentialGeometry.Analysis.re_exp_neg_mul]
+  nlinarith [mul_nonneg hc hx, mul_nonneg hs.le h1]
+
+theorem im_exp_ofReal_mul_I_mul_conj (θ : ℝ) (w : ℂ) :
+    (exp ((θ : ℂ) * I) * conj w).im = Real.sin θ * w.re - Real.cos θ * w.im := by
+  rw [Complex.mul_im, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im,
+    Complex.conj_re, Complex.conj_im]
+  ring
+
+theorem re_nonneg_of_im_exp_mul_conj_nonneg {θ : ℝ} (h0 : 0 < θ) (hθ : θ ≤ Real.pi / 2)
+    {w : ℂ} (h1 : 0 ≤ w.im) (h2 : 0 ≤ (exp ((θ : ℂ) * I) * conj w).im) : 0 ≤ w.re := by
+  rw [im_exp_ofReal_mul_I_mul_conj] at h2
+  have hs : 0 < Real.sin θ := Real.sin_pos_of_pos_of_lt_pi h0 (by linarith)
+  have hc : 0 ≤ Real.cos θ := Real.cos_nonneg_of_mem_Icc ⟨by linarith, hθ⟩
+  have := mul_nonneg hc h1
+  nlinarith
+
 end Complex

@@ -33,22 +33,6 @@ theorem wallSide_one_vertexOne_sph : σ.wallSide 1 σ.vertexOne = 0 := by
     Complex.exp_ofReal_mul_I_im, zero_mul, sub_zero, add_zero]
   ring
 
-theorem im_exp_mul_conj_sph (θ : ℝ) (w : ℂ) :
-    (exp ((θ : ℂ) * I) * conj w).im = Real.sin θ * w.re - Real.cos θ * w.im := by
-  rw [Complex.mul_im, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im,
-    Complex.conj_re, Complex.conj_im]
-  ring
-
-theorem re_nonneg_of_sector_sph {θ : ℝ} (h0 : 0 < θ) (hθ : θ ≤ Real.pi / 2) {w : ℂ}
-    (h1 : 0 ≤ w.im) (h2 : 0 ≤ (exp ((θ : ℂ) * I) * conj w).im) : 0 ≤ w.re := by
-  rw [im_exp_mul_conj_sph] at h2
-  have hs := _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.sin_pos_aux h0 hθ
-  have hc := Geometry.Euclidean.EuclidShape.cos_nonneg_aux h0 hθ
-  have := mul_nonneg hc h1
-  by_contra h
-  push Not at h
-  nlinarith [mul_neg_of_pos_of_neg hs h]
-
 theorem exp_two_mul_eq_sph (θ : ℝ) :
     exp (2 * (θ : ℂ) * I) = exp ((θ : ℂ) * I) * exp ((θ : ℂ) * I) := by
   rw [← Complex.exp_add]
@@ -416,7 +400,7 @@ theorem sector_two_sph {z : ℂ} (hz : z ∈ σ.triangle) :
     exact nonneg_of_mul_nonneg_left this hN
 
 theorem re_rotTwo_nonneg_sph {z : ℂ} (hz : z ∈ σ.triangle) : 0 ≤ (σ.rotTwo z).re :=
-  re_nonneg_of_sector_sph σ.θ₂_pos σ.θ₂_le (sector_two_sph hs hz).1 (sector_two_sph hs hz).2
+  Complex.re_nonneg_of_im_exp_mul_conj_nonneg σ.θ₂_pos σ.θ₂_le (sector_two_sph hs hz).1 (sector_two_sph hs hz).2
 
 theorem sector_one_sph {z : ℂ} (hz : z ∈ σ.triangle) :
     0 ≤ (σ.rotOne z).im ∧ 0 ≤ (exp ((σ.θ₁ : ℂ) * I) * conj (σ.rotOne z)).im := by
@@ -442,7 +426,7 @@ theorem sector_one_sph {z : ℂ} (hz : z ∈ σ.triangle) :
     exact nonneg_of_mul_nonneg_left this hN
 
 theorem re_rotOne_nonneg_sph {z : ℂ} (hz : z ∈ σ.triangle) : 0 ≤ (σ.rotOne z).re :=
-  re_nonneg_of_sector_sph σ.θ₁_pos σ.θ₁_le (sector_one_sph hs hz).1 (sector_one_sph hs hz).2
+  Complex.re_nonneg_of_im_exp_mul_conj_nonneg σ.θ₁_pos σ.θ₁_le (sector_one_sph hs hz).1 (sector_one_sph hs hz).2
 
 theorem reflTwoAux_sph (z : ℂ) :
     σ.reflTwoAux z = exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (sphMoeb σ.vertexTwo z) := by

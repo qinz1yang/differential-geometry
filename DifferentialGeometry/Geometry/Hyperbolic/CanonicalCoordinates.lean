@@ -361,6 +361,13 @@ theorem canonForm_neg {τ ϖ : ℝ} (hτ1 : τ < 1) (hϖ0 : 0 ≤ ϖ) (hϖ : ϖ 
   rw [canonForm]
   exact div_neg_of_neg_of_pos (by linarith) hD
 
+theorem canonForm_lt_canonForm {τ x y : ℝ} (hτ0 : 0 < τ) (hτ1 : τ < 1)
+    (hxy : x < y) (hy : y < 1) : canonForm τ x < canonForm τ y := by
+  have hdx : 0 < 1 - x * τ := by nlinarith
+  have hdy : 0 < 1 - y * τ := by nlinarith
+  rw [canonForm, canonForm, div_lt_div_iff₀ hdx hdy]
+  nlinarith [mul_pos (sub_pos.2 hxy) (by nlinarith : (0 : ℝ) < 1 - τ ^ 2)]
+
 theorem strictMonoOn_canonForm {τ : ℝ} (hτ0 : 0 < τ) (hτ1 : τ < 1) :
     StrictMonoOn (canonForm τ) (Set.Ico 0 1) := by
   intro x hx y hy hxy

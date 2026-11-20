@@ -62,6 +62,12 @@ theorem norm_real_add_polar (c S Θ : ℝ) (hS : 0 ≤ S) :
   rw [add_sub_cancel_left, norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, mul_one, Complex.norm_real,
     Real.norm_eq_abs, abs_of_nonneg hS]
 
+theorem norm_real_add_polar_le (c S Θ : ℝ) (hS : 0 ≤ S) :
+    ‖((c : ℝ) : ℂ) + (S : ℂ) * exp ((Θ : ℂ) * I)‖ ≤ |c| + S := by
+  refine (norm_add_le _ _).trans (le_of_eq ?_)
+  rw [Complex.norm_real, Real.norm_eq_abs, norm_mul, Complex.norm_real, Real.norm_eq_abs,
+    abs_of_nonneg hS, _root_.Complex.norm_exp_ofReal_mul_I, mul_one]
+
 theorem conj_polar (c S Θ : ℝ) :
     conj ((c : ℂ) + (S : ℂ) * exp ((Θ : ℂ) * I)) =
       (c : ℂ) + (S : ℂ) * exp (((-Θ : ℝ) : ℂ) * I) := by
@@ -70,6 +76,26 @@ theorem conj_polar (c S Θ : ℝ) :
   simp only [map_mul, Complex.conj_ofReal, Complex.conj_I]
   push_cast
   ring
+
+theorem ofReal_mul_exp_mul_I_im (r φ : ℝ) :
+    ((r : ℂ) * exp ((φ : ℂ) * I)).im = r * Real.sin φ := by
+  rw [im_ofReal_mul, Complex.exp_ofReal_mul_I_im]
+
+theorem exp_neg_mul_ofReal_mul_exp_im (r θ φ : ℝ) :
+    (exp (-((θ : ℂ) * I)) * ((r : ℂ) * exp ((φ : ℂ) * I))).im = r * Real.sin (φ - θ) := by
+  rw [show exp (-((θ : ℂ) * I)) * ((r : ℂ) * exp ((φ : ℂ) * I)) =
+      (r : ℂ) * exp (((φ - θ : ℝ) : ℂ) * I) by
+    rw [mul_left_comm, ← Complex.exp_add]; push_cast; ring_nf,
+    im_ofReal_mul, Complex.exp_ofReal_mul_I_im]
+
+theorem im_pos_and_exp_neg_mul_im_neg_of_angle {r φ θ : ℝ} (hr : 0 < r) (hφ0 : 0 < φ)
+    (hφ1 : φ < θ) (hθ : θ ≤ Real.pi / 2) :
+    0 < ((r : ℂ) * exp ((φ : ℂ) * I)).im ∧
+      (exp (-((θ : ℂ) * I)) * ((r : ℂ) * exp ((φ : ℂ) * I))).im < 0 := by
+  have hpi := Real.pi_pos
+  rw [ofReal_mul_exp_mul_I_im, exp_neg_mul_ofReal_mul_exp_im]
+  exact ⟨mul_pos hr (Real.sin_pos_of_pos_of_lt_pi hφ0 (by linarith)),
+    mul_neg_of_pos_of_neg hr (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith) (by linarith))⟩
 
 end Complex
 

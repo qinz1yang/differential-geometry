@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
+public import DifferentialGeometry.Analysis.Complex.CircleRotation
 public import DifferentialGeometry.Geometry.Hyperbolic.TriangleTrig
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypDisc
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypTrig
@@ -234,11 +235,6 @@ omit h in
 theorem norm_neg_exp (x : ℝ) : ‖-exp ((x : ℂ) * I)‖ = 1 := by
   rw [norm_neg, _root_.Complex.norm_exp_ofReal_mul_I]
 
-omit h in
-theorem norm_neg_exp_neg (x : ℝ) : ‖-exp (-((x : ℂ) * I))‖ = 1 := by
-  rw [norm_neg, show -((x : ℂ) * I) = ((-x : ℝ) : ℂ) * I by push_cast; ring,
-    _root_.Complex.norm_exp_ofReal_mul_I]
-
 theorem normSq_vertexTwo_ne_one : normSq σ.vertexTwo ≠ 1 := by
   have h1 := Geometry.Hyperbolic.normSq_lt_one_of_norm_lt (norm_vertexTwo_lt_one h)
   exact h1.ne
@@ -359,23 +355,14 @@ theorem norm_rotTwo_lt_one {z : ℂ} (hz : ‖z‖ < 1) : ‖σ.rotTwo z‖ < 1 
   exact Complex.norm_diskMoebius_lt_one (norm_vertexTwo_lt_one h) hz
 
 theorem norm_rotOne_lt_one {z : ℂ} (hz : ‖z‖ < 1) : ‖σ.rotOne z‖ < 1 := by
-  rw [rotOne_eq_mul_mob h, norm_mul, norm_neg_exp_neg, one_mul]
+  rw [rotOne_eq_mul_mob h, norm_mul, Complex.norm_neg_exp_neg_ofReal_mul_I, one_mul]
   exact Complex.norm_diskMoebius_lt_one (norm_vertexOne_lt_one h) hz
 
 theorem norm_rotTwo (z : ℂ) : ‖σ.rotTwo z‖ = ‖diskMoebius σ.vertexTwo z‖ := by
   rw [rotTwo_eq_mul_mob h, norm_mul, norm_neg_exp, one_mul]
 
 theorem norm_rotOne (z : ℂ) : ‖σ.rotOne z‖ = ‖diskMoebius σ.vertexOne z‖ := by
-  rw [rotOne_eq_mul_mob h, norm_mul, norm_neg_exp_neg, one_mul]
-
-omit h in
-theorem re_nonneg_of_sector {θ : ℝ} (hθ : 0 < θ) (hθ' : θ ≤ Real.pi / 2) {W : ℂ}
-    (h1 : 0 ≤ W.im) (h2 : (exp (-((θ : ℂ) * I)) * W).im ≤ 0) : 0 ≤ W.re := by
-  rw [exp_neg_ofReal_mul_I_eq] at h2
-  simp only [mul_im, sub_re, sub_im, ofReal_re, ofReal_im, mul_re, I_re, I_im] at h2
-  have hs := Geometry.Euclidean.EuclidShape.sin_pos_aux hθ hθ'
-  have hc := Geometry.Euclidean.EuclidShape.cos_nonneg_aux hθ hθ'
-  nlinarith
+  rw [rotOne_eq_mul_mob h, norm_mul, Complex.norm_neg_exp_neg_ofReal_mul_I, one_mul]
 
 omit h in
 theorem sector_three {z : ℂ} (hz : z ∈ σ.triangle) :

@@ -20,7 +20,7 @@ namespace HypFold
 theorem discAngle_mem_sector {θ : ℝ} (hθ : 0 < θ) (hθ' : θ ≤ Real.pi / 2) {w : ℂ} (hw : w ≠ 0)
     (h1 : 0 ≤ w.im) (h2 : (exp (-((θ : ℂ) * I)) * w).im ≤ 0) :
     0 ≤ discAngle w ∧ discAngle w ≤ θ := by
-  have hre : 0 ≤ w.re := re_nonneg_of_sector hθ hθ' h1 h2
+  have hre : 0 ≤ w.re := Complex.re_nonneg_of_im_exp_neg_mul_nonpos hθ hθ' h1 h2
   have hpos : 0 < ‖w‖ + w.re := DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.norm_add_re_pos_of_re hw hre
   have hm := halfArg_mem ‖w‖ w.re w.im
   have hn : 0 < ‖w‖ := norm_pos_iff.2 hw

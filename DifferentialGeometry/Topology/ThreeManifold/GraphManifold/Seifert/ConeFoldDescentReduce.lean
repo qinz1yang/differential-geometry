@@ -50,7 +50,7 @@ theorem mem_triangle_of_disc_sector {z : ℂ} (hz : z ∈ D.patchDisc c hθ) {r 
   fin_cases i
   · exact (D.re_pos_of_mem_patchDisc c hθ hz).le
   · have h := σ.im_coneDisc_vertexOne_mul z
-    rw [hω, DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.hyp_im_polar] at h
+    rw [hω, Complex.ofReal_mul_exp_mul_I_im] at h
     have hs : 0 ≤ Real.sin ψ := Real.sin_nonneg_of_nonneg_of_le_pi h0 (by linarith)
     have : 2 * σ.vertexOne.im * 0 ≤ 2 * σ.vertexOne.im * σ.wallSide 1 z := by
       rw [mul_zero, ← h]
@@ -63,7 +63,7 @@ theorem mem_triangle_of_disc_sector {z : ℂ} (hz : z ∈ D.patchDisc c hθ) {r 
       congr 2
       push_cast
       ring
-    rw [hω, he, DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.hyp_im_polar] at h
+    rw [hω, he, Complex.ofReal_mul_exp_mul_I_im] at h
     have hs : Real.sin (ψ - σ.θ₁) ≤ 0 :=
       Real.sin_nonpos_of_nonpos_of_neg_pi_le (by linarith) (by linarith)
     have hsθ := σ.sin_θ₁_pos

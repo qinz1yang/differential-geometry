@@ -528,7 +528,7 @@ theorem re_mob_tauOne_pChart_nonpos {z : ℂ} (hz : z ∈ σ.triangle) :
     (Complex.diskMoebius (tauOne σ : ℂ) (pChart σ z)).re ≤ 0 := by
   have hz1 := norm_lt_one_of_mem h hz
   have hs := sector_one h hz
-  have hr := re_rot_nonneg (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ) hs.1 hs.2
+  have hr := Complex.re_exp_neg_mul_nonneg (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ) hs.1 hs.2
   rw [exp_neg_mul_rotOne h hz1, mob_sideOneTwo_rotTwo h hz1, neg_re] at hr
   linarith only [hr]
 
@@ -537,7 +537,7 @@ theorem re_mob_neg_tauTwo_pChart_nonneg {z : ℂ} (hz : z ∈ σ.triangle) :
   have hz1 := norm_lt_one_of_mem h hz
   have hs := sector_two h hz
   rw [← rotTwo_eq_mob_pChart h hz1]
-  exact re_nonneg_of_sector (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ) hs.1 hs.2
+  exact Complex.re_nonneg_of_im_exp_neg_mul_nonpos (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ) hs.1 hs.2
 
 theorem im_pChart_nonneg {z : ℂ} (hz : z ∈ σ.triangle) : 0 ≤ (pChart σ z).im := by
   have hz1 := norm_lt_one_of_mem h hz

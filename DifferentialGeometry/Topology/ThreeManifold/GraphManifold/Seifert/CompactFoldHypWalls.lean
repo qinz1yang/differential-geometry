@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Hyperbolic.TriangleTrig
+public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypBlend
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypPreFold
 public import DifferentialGeometry.Topology.GroupAction.Involution
@@ -210,7 +211,7 @@ theorem discAngle_of_wallOne {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
     (hw : σ.wallSide 1 z = 0) : discAngle z = σ.θ₃ := by
   have hs := sector_three hz
   refine discAngle_eq_of_ray (by linarith [CompactShape.θ₃_pos σ, Real.pi_pos])
-    (by linarith [CompactShape.θ₃_le σ, Real.pi_pos]) h0 ?_ (re_rot_nonneg (CompactShape.θ₃_pos σ) (CompactShape.θ₃_le σ) hs.1 hs.2)
+    (by linarith [CompactShape.θ₃_le σ, Real.pi_pos]) h0 ?_ (Complex.re_exp_neg_mul_nonneg (CompactShape.θ₃_pos σ) (CompactShape.θ₃_le σ) hs.1 hs.2)
   have := DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.wallSide_one_eq_neg_im (σ := σ) z
   linarith
 
@@ -224,7 +225,7 @@ theorem psiTwo_of_wallZero {z : ℂ} (hz : z ∈ σ.triangle) (h2 : z ≠ σ.ver
     rw [h0, norm_zero, zero_re, add_zero] at hv
     exact lt_irrefl 0 hv
   refine discAngle_eq_of_ray (by linarith [CompactShape.θ₂_pos σ, Real.pi_pos])
-    (by linarith [CompactShape.θ₂_le σ, Real.pi_pos]) hne ?_ (re_rot_nonneg (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ) hs.1 hs.2)
+    (by linarith [CompactShape.θ₂_le σ, Real.pi_pos]) hne ?_ (Complex.re_exp_neg_mul_nonneg (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ) hs.1 hs.2)
   have e := rotTwo_rot_im_mul_normSq h z
   rw [hw, mul_zero, neg_zero] at e
   exact (mul_eq_zero.1 e).resolve_right
@@ -267,7 +268,7 @@ theorem lensCoord_of_wallZero {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSi
     rw [hw, mul_zero, neg_zero] at e
     exact (mul_eq_zero.1 e).resolve_right
       (Complex.normSq_pos.2 (one_sub_vertexTwo_mul_ne_zero h hz1)).ne'
-  have hre : 0 ≤ u.re := re_rot_nonneg (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ) hs.1 hs.2
+  have hre : 0 ≤ u.re := Complex.re_exp_neg_mul_nonneg (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ) hs.1 hs.2
   have hW : σ.rotTwo z = exp ((σ.θ₂ : ℂ) * I) * u := by
     rw [hu, ← mul_assoc, Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg, one_mul]
   have hn : ‖σ.rotTwo z‖ = u.re := by
@@ -291,7 +292,7 @@ theorem lensCoord_of_wallOne {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSid
     rw [hw, mul_zero] at e
     exact (mul_eq_zero.1 e).resolve_right
       (Complex.normSq_pos.2 (one_sub_conj_vertexOne_mul_ne_zero h hz1)).ne'
-  have hre : 0 ≤ (σ.rotOne z).re := re_nonneg_of_sector (CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ) hs.1 hs.2
+  have hre : 0 ≤ (σ.rotOne z).re := Complex.re_nonneg_of_im_exp_neg_mul_nonpos (CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ) hs.1 hs.2
   have hn : ‖σ.rotOne z‖ = (σ.rotOne z).re := by
     rw [eq_ofReal_re_of_im_sph him, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hre, ofReal_re]
   have hd0 : hd σ 0 z = (σ.rotOne z).re := by
@@ -420,13 +421,6 @@ def hypWallNbhd (L : HypLayout) : Fin 3 → Set ℂ
   | 2 => reflNbhd σ 2 (hypWallSetTwo σ L)
 
 variable {σ}
-
-theorem canonForm_lt_canonForm {τ x y : ℝ} (hτ0 : 0 < τ) (hτ1 : τ < 1)
-    (hxy : x < y) (hy : y < 1) : canonForm τ x < canonForm τ y := by
-  have hdx : 0 < 1 - x * τ := by nlinarith
-  have hdy : 0 < 1 - y * τ := by nlinarith
-  rw [canonForm, canonForm, div_lt_div_iff₀ hdx hdy]
-  nlinarith [mul_pos (sub_pos.2 hxy) (by nlinarith : (0 : ℝ) < 1 - τ ^ 2)]
 
 theorem hypWallNbhd_zero_subset (L : HypLayout) :
     hypWallNbhd σ L 0 ⊆ {z | hd σ 1 z < L.a ∨ 2 * L.β' < lensCoord σ z} :=

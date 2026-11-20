@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Complex.Ray
 public import DifferentialGeometry.Analysis.Complex.Argument
+public import DifferentialGeometry.Analysis.Complex.Polar
 public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidCore
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypLayout
@@ -231,12 +232,6 @@ theorem isPreconnected_hypCoreOut {p : ℂ} {t m : ℝ} (hp : ‖p‖ < 1) (hm :
 
 end CoreOut
 
-theorem norm_real_add_polar_le (c S Θ : ℝ) (hS : 0 ≤ S) :
-    ‖((c : ℝ) : ℂ) + (S : ℂ) * exp ((Θ : ℂ) * I)‖ ≤ |c| + S := by
-  refine (norm_add_le _ _).trans (le_of_eq ?_)
-  rw [Complex.norm_real, Real.norm_eq_abs, norm_mul, Complex.norm_real, Real.norm_eq_abs,
-    abs_of_nonneg hS, _root_.Complex.norm_exp_ofReal_mul_I, mul_one]
-
 theorem discAngle_mem_sector_open {θ : ℝ} (hθ : 0 < θ) (hθ' : θ ≤ Real.pi / 2) {w : ℂ}
     (h1 : 0 < w.im) (h2 : (exp (-((θ : ℂ) * I)) * w).im < 0) :
     0 < discAngle w ∧ discAngle w < θ := by
@@ -246,7 +241,7 @@ theorem discAngle_mem_sector_open {θ : ℝ} (hθ : 0 < θ) (hθ' : θ ≤ Real.
     exact lt_irrefl 0 h1
   obtain ⟨a, b⟩ := discAngle_mem_sector hθ hθ' hw h1.le h2.le
   have hp := halfArg_polar_self hw
-    (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.norm_add_re_pos_of_re hw (re_nonneg_of_sector hθ hθ' h1.le h2.le))
+    (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.norm_add_re_pos_of_re hw (Complex.re_nonneg_of_im_exp_neg_mul_nonpos hθ hθ' h1.le h2.le))
   refine ⟨lt_of_le_of_ne a fun e => ?_, lt_of_le_of_ne b fun e => ?_⟩
   · change (0 : ℝ) = discAngle w at e
     rw [← e, ofReal_zero, zero_mul, Complex.exp_zero, mul_one] at hp

@@ -38,7 +38,7 @@ theorem re_sphMoeb_nonpos_of_mem {z : ℂ} (hz : z ∈ σ.triangle) :
   rw [hq, neg_re, exp_neg_ofReal_mul_I_sph]
   simp only [mul_re, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im, Real.cos_neg,
     Real.sin_neg]
-  rw [im_exp_mul_conj_sph] at b
+  rw [Complex.im_exp_ofReal_mul_I_mul_conj] at b
   have hc := σ.cos_θ₁_nonneg
   have hsn := σ.sin_θ₁_pos
   nlinarith [mul_nonneg hc (re_rotOne_nonneg_sph hs hz), mul_nonneg hsn.le a]

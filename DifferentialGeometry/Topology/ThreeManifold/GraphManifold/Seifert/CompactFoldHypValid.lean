@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypCornerWalls
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
 public import DifferentialGeometry.Analysis.Complex.PolarJacobian
+public import DifferentialGeometry.Analysis.Complex.CircleRotation
 public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
 public import DifferentialGeometry.Geometry.Hyperbolic.TriangleTrig
 public import DifferentialGeometry.Analysis.Calculus.Derivative
@@ -23,15 +24,6 @@ namespace HypFold
 theorem norm_add_re_pos_of_re {w : ℂ} (hw : w ≠ 0) (hre : 0 ≤ w.re) : 0 < ‖w‖ + w.re := by
   have := norm_pos_iff.2 hw
   linarith
-
-theorem re_rot_nonneg {θ : ℝ} (hθ : 0 < θ) (hθ' : θ ≤ Real.pi / 2) {w : ℂ} (h1 : 0 ≤ w.im)
-    (h2 : (exp (-((θ : ℂ) * I)) * w).im ≤ 0) : 0 ≤ (exp (-((θ : ℂ) * I)) * w).re := by
-  rw [DifferentialGeometry.Geometry.Hyperbolic.exp_neg_ofReal_mul_I_eq] at h2 ⊢
-  simp only [mul_im, mul_re, sub_re, sub_im, ofReal_re, ofReal_im, I_re, I_im] at h2 ⊢
-  have hs := Geometry.Euclidean.EuclidShape.sin_pos_aux hθ hθ'
-  have hc := Geometry.Euclidean.EuclidShape.cos_nonneg_aux hθ hθ'
-  have hx : 0 ≤ w.re := by nlinarith
-  nlinarith
 
 variable {σ : CompactShape}
 
@@ -271,8 +263,8 @@ theorem valid_one {z : ℂ} (hz : z ∈ σ.triangle) (h1 : z ≠ σ.vertexOne) :
   have hz1 := norm_lt_one_of_mem h hz
   have hs := sector_one h hz
   have hne := rotOne_ne_zero h hz1 h1
-  have hr := re_nonneg_of_sector (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ) hs.1 hs.2
-  have hr' := re_rot_nonneg (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ) hs.1 hs.2
+  have hr := Complex.re_nonneg_of_im_exp_neg_mul_nonpos (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ) hs.1 hs.2
+  have hr' := Complex.re_exp_neg_mul_nonneg (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ) hs.1 hs.2
   refine ⟨DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.norm_add_re_pos_of_re hne hr, DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.norm_add_re_pos_of_re ?_ hr', hr'⟩
   exact mul_ne_zero (Complex.exp_ne_zero _) hne
 
@@ -285,8 +277,8 @@ theorem valid_two {z : ℂ} (hz : z ∈ σ.triangle) (h2 : z ≠ σ.vertexTwo) :
   have hne : σ.rotTwo z ≠ 0 := by
     intro h0
     exact h2 (rotTwo_injOn h hz1 (norm_vertexTwo_lt_one h) (by rw [h0, DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.rotTwo_vertexTwo h]))
-  have hr := re_nonneg_of_sector (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ) hs.1 hs.2
-  have hr' := re_rot_nonneg (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ) hs.1 hs.2
+  have hr := Complex.re_nonneg_of_im_exp_neg_mul_nonpos (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ) hs.1 hs.2
+  have hr' := Complex.re_exp_neg_mul_nonneg (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ) hs.1 hs.2
   refine ⟨DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.norm_add_re_pos_of_re hne hr, DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.norm_add_re_pos_of_re ?_ hr', hr⟩
   exact mul_ne_zero (Complex.exp_ne_zero _) hne
 

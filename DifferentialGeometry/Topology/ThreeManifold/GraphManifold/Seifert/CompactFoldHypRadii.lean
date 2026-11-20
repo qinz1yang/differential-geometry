@@ -280,7 +280,7 @@ theorem cofOneTwo_pos {z : ℂ} (hz : z ∈ domOneTwo σ) : 0 < cofOneTwo σ z :
 
 omit h in
 theorem re_nonneg_of_mem {z : ℂ} (hz : z ∈ σ.triangle) : 0 ≤ z.re :=
-  re_nonneg_of_sector (CompactShape.θ₃_pos σ) (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_le σ) (sector_three hz).1 (sector_three hz).2
+  Complex.re_nonneg_of_im_exp_neg_mul_nonpos (CompactShape.θ₃_pos σ) (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_le σ) (sector_three hz).1 (sector_three hz).2
 
 theorem mem_domZeroThree {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) (h2 : z ≠ σ.vertexTwo) :
     z ∈ domZeroThree σ := by
@@ -331,7 +331,7 @@ theorem mem_domOneThree {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) (h1 : 
         ring_nf
         rw [Complex.exp_zero, one_mul]
       rw [this, Complex.conj_im]
-    have := re_nonneg_of_sector (CompactShape.θ₃_pos σ) (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_le σ) (W := conj W) (by rw [e1]; exact hz.2 1)
+    have := Complex.re_nonneg_of_im_exp_neg_mul_nonpos (CompactShape.θ₃_pos σ) (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_le σ) (W := conj W) (by rw [e1]; exact hz.2 1)
       (by rw [e2]; have h00 : 0 ≤ z.im := hz.2 0; linarith)
     rwa [Complex.conj_re] at this
   have t0 := sideOneThree_pos h
@@ -380,7 +380,7 @@ theorem mem_domOneTwo {z : ℂ} (hz : z ∈ σ.triangle) (h1 : z ≠ σ.vertexOn
   set W := σ.rotTwo z with hW
   have hW1 : ‖W‖ < 1 := norm_rotTwo_lt_one h hz1
   have hs := sector_two h hz
-  have hre : 0 ≤ W.re := re_nonneg_of_sector (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ) hs.1 hs.2
+  have hre : 0 ≤ W.re := Complex.re_nonneg_of_im_exp_neg_mul_nonpos (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ) hs.1 hs.2
   have t0 := sideOneTwo_pos h
   have t1 := sideOneTwo_lt_one h
   refine ⟨hz1, mem_pairDom t0 t1 hW1 ?_ ?_⟩

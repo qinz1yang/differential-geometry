@@ -5,6 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphPieces
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypWalls
 public import DifferentialGeometry.Analysis.Complex.Circle
+public import DifferentialGeometry.Analysis.Complex.CircleRotation
 public import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
 public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
 
@@ -19,10 +20,6 @@ open scoped ComplexConjugate ContDiff Topology
 open DifferentialGeometry.Analysis.Parabolic.Energy (timeCutoff_switch_cases)
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
-
-theorem im_exp_mul_conj_eq_neg_sph (θ : ℝ) (w : ℂ) :
-    (exp ((θ : ℂ) * I) * conj w).im = -(exp (-((θ : ℂ) * I)) * w).im := by
-  rw [← CompactShape.conj_exp_neg_sph θ, ← map_mul, Complex.conj_im]
 
 namespace CompactShape
 
@@ -343,7 +340,10 @@ theorem discAngle_of_wallOne_sph {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 
 theorem im_rot_rotTwo_of_wallZero_sph {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSide 0 z = 0) :
     (exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo z).im = 0 := by
   have e := wallSide_zero_eq_rotTwo_sph hs z
-  rw [hw, zero_mul, im_exp_mul_conj_eq_neg_sph] at e
+  have hneg : (exp ((σ.θ₂ : ℂ) * I) * conj (σ.rotTwo z)).im =
+      -(exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo z).im := by
+    simpa using Complex.im_exp_neg_ofReal_mul_I_mul (-σ.θ₂) (conj (σ.rotTwo z))
+  rw [hw, zero_mul, hneg] at e
   have hN := Complex.normSq_pos.2 (one_add_vertexTwo_ne_sph hs hz)
   have := (mul_eq_zero.1 e.symm).resolve_right hN.ne'
   linarith
@@ -353,7 +353,10 @@ theorem sphPsiTwo_of_wallZero {z : ℂ} (hz : z ∈ σ.triangle) (h2 : z ≠ σ.
   have hne := rotTwo_ne_zero_sph hs (one_add_vertexTwo_ne_sph hs hz) h2
   have hpos := HypFold.norm_add_re_pos_of_re hne (re_rotTwo_nonneg_sph hs hz)
   obtain ⟨s1, s2⟩ := sector_two_sph hs hz
-  rw [im_exp_mul_conj_eq_neg_sph] at s2
+  have hneg : (exp ((σ.θ₂ : ℂ) * I) * conj (σ.rotTwo z)).im =
+      -(exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo z).im := by
+    simpa using Complex.im_exp_neg_ofReal_mul_I_mul (-σ.θ₂) (conj (σ.rotTwo z))
+  rw [hneg] at s2
   exact (discAngle_sector σ.θ₂_pos σ.θ₂_le hpos s1 s2).2.2.2.2.2
     (by rw [im_rot_rotTwo_of_wallZero_sph hs hz hw, neg_zero])
 
@@ -384,7 +387,10 @@ theorem sphPsiOne_of_wallTwo {z : ℂ} (hz : z ∈ σ.triangle) (h1 : z ≠ σ.v
   rw [hY, mul_zero] at e
   have hN := lt_of_lt_of_le one_pos (one_le_normSq_rotTwo_sph hs hz)
   have hX := (mul_eq_zero.1 e).resolve_right hN.ne'
-  rw [im_exp_mul_conj_eq_neg_sph] at s2 hX
+  have hneg : (exp ((σ.θ₁ : ℂ) * I) * conj (σ.rotOne z)).im =
+      -(exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z).im := by
+    simpa using Complex.im_exp_neg_ofReal_mul_I_mul (-σ.θ₁) (conj (σ.rotOne z))
+  rw [hneg] at s2 hX
   exact (discAngle_sector σ.θ₁_pos σ.θ₁_le hpos s1 s2).2.2.2.2.2 hX
 
 theorem sphBlendThree_lt_of_wallZero {w δ : ℝ} (hw : 0 < w) (hδ : 0 < δ) {z : ℂ}
@@ -438,7 +444,7 @@ theorem sphSideTwo_ge_of_wallOne {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wal
     rw [conj_vertexTwo_sph]
     exact one_add_vertexTwo_ne_sph hs hz
   have e := wallSide_two_eq_rotOne_sph hs hv1 hv2
-  rw [im_exp_mul_conj_sph, him, mul_zero, sub_zero] at e
+  rw [Complex.im_exp_ofReal_mul_I_mul_conj, him, mul_zero, sub_zero] at e
   have hN := one_le_normSq_rotTwo_sph hs hz
   have ht := tOneTwo_le_one_sph hs
   have ht0 := tOneTwo_pos_sph hs

@@ -33,7 +33,7 @@ theorem b_lt_hd_of_canon {j : Fin 3} {z : ℂ} {b e : ℝ} (hb1 : b < 1)
   by_contra hn
   push Not at hn
   rcases hn.lt_or_eq with hlt | heq
-  · have := canonForm_lt_canonForm (tau_mem h j).1 (tau_mem h j).2 hlt hb1
+  · have := DifferentialGeometry.Geometry.Hyperbolic.canonForm_lt_canonForm (tau_mem h j).1 (tau_mem h j).2 hlt hb1
     change -e ≤ Geometry.Hyperbolic.canonForm (tau σ j) (hd σ j z) at hc
     linarith
   · change -e ≤ Geometry.Hyperbolic.canonForm (tau σ j) (hd σ j z) at hc
