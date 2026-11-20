@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Fibration.StageChainPatches
+public import DifferentialGeometry.Geometry.Fibration.StageChainLater.Defs
 public import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentMapLocality
 public import DifferentialGeometry.Geometry.Metric.UniformCutoff
 
@@ -108,14 +109,6 @@ variable {P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s'
     T V}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-def Ψ₃₂ (C : StageChain P Kj Ξ Γ S eg c cw) :
-    BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
-      BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) :=
-  adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 2)
-    (fun y => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection ((C.slot 2).map y))
-    (gafStageThreeCutoff P.toLocalChartFamily P.zero ∘
-      (gafStageQ P.toLocalChartFamily P.zero 1).starProjection)
-
 theorem Ψ₃₂_eq_Ψ₃ (C : StageChain P Kj Ξ Γ S eg c cw) : C.Ψ₃₂ = C.Ψ₃ := by
   have h : gafStageThreeCutoff P.toLocalChartFamily P.zero ∘
       (gafStageQ P.toLocalChartFamily P.zero 1).starProjection =
@@ -144,11 +137,6 @@ theorem third_stage_factors_through (C : StageChain P Kj Ξ Γ S eg c cw) :
     funext fun z => (gafStageThreeCutoff_starProjection P z).symm
   rw [← hfun] at h
   exact h
-
-def laterTransport (C : StageChain P Kj Ξ Γ S eg c cw) (st : Fin 3) :
-    BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
-      BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) :=
-  ![C.Ψ₃ ∘ C.Ψ₂, C.Ψ₃₂, id] st
 
 theorem factor (C : StageChain P Kj Ξ Γ S eg c cw) (st : Fin 3) (p : X) :
     (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E p) =
@@ -266,14 +254,6 @@ theorem contDiffAt_theta (C : StageChain P Kj Ξ Γ S eg c cw) (st : Fin 3) (p :
       (gafStageQ P.toLocalChartFamily P.zero 2) (gafStageQ_two_le_one P) _
       (gafStageThreeCutoff_starProjection P) (C.contDiffAt_Ψ₃ p)
   · exact contDiffAt_id
-
-def markedBase (C : StageChain P Kj Ξ Γ S eg c cw) (st : Fin 3) :
-    Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
-  ![⋃ j, C.circlePatch j, ⋃ j, C.edgePatch j, ⋃ j, C.slimPatch j] st
-
-def finalBase (C : StageChain P Kj Ξ Γ S eg c cw) (st : Fin 3) :
-    Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
-  C.laterTransport st '' C.markedBase st
 
 theorem finalBase_inter_circle (C : StageChain P Kj Ξ Γ S eg c cw)
     (j : P.toLocalChartFamily.circle.finite_centres.toFinset) :

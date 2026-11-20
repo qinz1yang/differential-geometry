@@ -11517,6 +11517,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageChainFourPieceCover
 public import DifferentialGeometry.Geometry.Fibration.StageChainHorizontalDisks
 public import DifferentialGeometry.Geometry.Fibration.StageChainInhabitant
 public import DifferentialGeometry.Geometry.Fibration.StageChainLater
+public import DifferentialGeometry.Geometry.Fibration.StageChainLater.Defs
 public import DifferentialGeometry.Geometry.Fibration.StageChainMarkerPlateaus
 public import DifferentialGeometry.Geometry.Fibration.StageChainParameterRow
 public import DifferentialGeometry.Geometry.Fibration.StageChainPatches
