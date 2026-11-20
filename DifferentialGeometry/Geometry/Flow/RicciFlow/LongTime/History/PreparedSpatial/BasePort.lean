@@ -147,25 +147,4 @@ theorem exists_prepared_spatial_base_with_small_test_margin
   exact ⟨S, rfl, HEq.rfl, rfl, HEq.rfl, rfl, HEq.rfl, rfl, hprepared,
     rfl, rfl, hrone, hfitS, rfl, fun _ => rfl⟩
 
-theorem exists_prepared_spatial_base
-    (pBase : CutoffParameters) (C : ClosedBirthConstants)
-    (P : OrientedThreeStage.{u}) (g : P.Metric)
-    (prepared : ClosedBirthPreparedClass pBase C P g 1)
-    (hbase : prepared.parameters = pBase) :
-    ∃ S : PreparedSpatialState pBase C P g 0 1,
-      S.history = RetainedCoreHistory.atZero P g ∧
-      HEq S.initial (InitialIdentification.atZero P g) ∧
-      S.nativeStage = P ∧ HEq S.nativeMetric g ∧
-      S.native = RetainedCoreHistory.atZero P g ∧
-      HEq S.nativeInitial (InitialIdentification.atZero P g) ∧
-      S.nativeParameters = prepared.parameters ∧ HEq S.prepared prepared ∧
-      S.shift = 0 ∧ S.offset = 0 ∧ S.radius ≤ 1 ∧
-      S.parameters.delta = (fun _ => (1 : ℝ) / 2) ∧
-      (∀ t : ℝ, S.parameters.neckRadius t = S.radius) := by
-  obtain ⟨S, hHistory, hInitial, hStage, hMetric, hNative, hNativeInitial,
-    hParameters, hPrepared, hShift, hOffset, hRadius, _, hDelta, hNeck⟩ :=
-    exists_prepared_spatial_base_with_small_test_margin 1 one_pos pBase C P g prepared hbase
-  exact ⟨S, hHistory, hInitial, hStage, hMetric, hNative, hNativeInitial,
-    hParameters, hPrepared, hShift, hOffset, hRadius, hDelta, hNeck⟩
-
 end DifferentialGeometry.RicciFlow.Surgery

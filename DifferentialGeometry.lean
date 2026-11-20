@@ -13728,9 +13728,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HimproveEven
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.BasePort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.BirthBlockLookupPort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.BirthPhysicalRequestsPort
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.BirthQueryBase
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.BirthVolumeOrReserve
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.ClosedEventRestart
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.Decay
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.DiagonalDerivativePort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.DistanceBase
@@ -13739,12 +13737,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.Prep
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.ExistencePort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.FullClockPhysicalRequestsPort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.LargerBallAccuracyPort
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.ObservationReserveBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.OwnThresholdDerivatives
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.PhysicalRequestsPort
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.PhysicalVolumeEvent
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.PhysicalVolumeOrReserve
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.ProvidersPort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.QualityExistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.QualitySurgeryPort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.QueryReserve
@@ -13763,7 +13757,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.Prep
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.UniformPinchingPort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.UniformReserveBallPort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialPhysicalPolicy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialPhysicalPolicyReserveQuality
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialQualityTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialRecentCutoff
@@ -13780,10 +13773,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryPathI
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryPathState
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryPathStep
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryPinching
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistorySeedTailNeck
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistorySlicePinching
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistorySliceScalarBarrier
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryThinApplications
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryTransition
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HliftBridge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HlimEvent

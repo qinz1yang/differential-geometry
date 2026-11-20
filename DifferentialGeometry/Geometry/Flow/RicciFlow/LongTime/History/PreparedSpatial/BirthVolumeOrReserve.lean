@@ -1,11 +1,13 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.BirthPhysicalRequestsPort
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.PhysicalVolumeOrReserve
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialPhysicalPolicyReserveQuality
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.HistoryParabolicBallPrefixTransport
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.PhysicalVolumeOrReserve
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.ReserveQualityData
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallTestReserveVolume
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.QueryReserve
 
 @[expose] public section
 
@@ -26,7 +28,32 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology (cast_point cast_point_heq ball_mem_iff_of_metric_heq ball_volume_eq_of_metric_heq restricted_controlled_ball)
 
-open DifferentialGeometry.RicciFlow.Surgery (restricted_small_parabolic_curvature)
+private theorem restricted_small_parabolic_curvature
+    (H : ObservedHistory.{u}) (a : Icc (0 : ℝ) H.horizon)
+    (t : Icc (0 : ℝ) (H.restrict a).horizon)
+    (p : ((H.restrict a).stageAt t).Carrier)
+    (p' : (H.stageAt (lift_restricted_time H a t)).Carrier) (hp : HEq p p')
+    {r : ℝ}
+    (hseed : DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature H
+      (lift_restricted_time H a t) p' r) :
+    DifferentialGeometry.RicciFlow.LongTime.hasSmallParabolicCurvature (H.restrict a) t p r := by
+  obtain ⟨hr, s, hst, hleft, htraces⟩ := hseed
+  let s' : Icc (0 : ℝ) (H.restrict a).horizon :=
+    ⟨s.1, s.2.1, hst.trans t.2.2⟩
+  have hs't : s' ≤ t := hst
+  refine ⟨hr, s', hs't, hleft, ?_⟩
+  intro x hx
+  let x' := cast_point (H.restrict_stageAt a t) x
+  have hxx' : HEq x x' := (cast_point_heq (H.restrict_stageAt a t) x).symm
+  have hx' : x' ∈ riemannianBallOf
+      (H.stageMetric (H.activeStage (lift_restricted_time H a t)) t) p' r :=
+    (ball_mem_iff_of_metric_heq (H.restrict_stageAt a t)
+      ((H.restrict a).stageMetric ((H.restrict a).activeStage t) t)
+      (H.stageMetric (H.activeStage (lift_restricted_time H a t)) t)
+      (H.restrict_sliceMetric a t) hp hxx' r).mp hx
+  obtain ⟨A, hA⟩ := htraces x' hx'
+  exact ⟨restrict_trace H a s' t hs't hxx' A,
+    restrict_trace_controlled H a s' t hs't hxx' A hA⟩
 
 private theorem closed_pole_volume_or_reserve_with_saved_window_scale_bound
     (Dstar : ℝ) (hDstar : StandardCap.transitionEnd < Dstar) :
