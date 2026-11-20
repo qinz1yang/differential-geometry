@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
-public import DifferentialGeometry.Geometry.Comparison.Soul.SbrDini
+public import DifferentialGeometry.Analysis.Calculus.UpperRightSlope
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.PrescribedDistanceSupport
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.LocalToGlobal
 

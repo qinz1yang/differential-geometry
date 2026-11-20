@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrFiniteFlow
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrFlowUniqueness
-public import DifferentialGeometry.Geometry.Comparison.Soul.SbrMaxLevelLimit
+public import DifferentialGeometry.Analysis.Calculus.AntitoneLevelLimit
 
 @[expose] public section
 

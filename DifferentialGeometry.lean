@@ -62,6 +62,7 @@ public import DifferentialGeometry.Analysis.Calculus.AffineTimeReparametrization
 public import DifferentialGeometry.Analysis.Calculus.AnalyticTransfer
 public import DifferentialGeometry.Analysis.Calculus.AncientLimit
 public import DifferentialGeometry.Analysis.Calculus.AnnularCutoff
+public import DifferentialGeometry.Analysis.Calculus.AntitoneLevelLimit
 public import DifferentialGeometry.Analysis.Calculus.ApproximateIsometry
 public import DifferentialGeometry.Analysis.Calculus.ApproximatesLinearOn
 public import DifferentialGeometry.Analysis.Calculus.Approximation.SmoothC2
@@ -1009,6 +1010,7 @@ public import DifferentialGeometry.Analysis.Calculus.UniformRelativeContinuity
 public import DifferentialGeometry.Analysis.Calculus.UniformSeedWindowConstants
 public import DifferentialGeometry.Analysis.Calculus.UniformSmoothLimit
 public import DifferentialGeometry.Analysis.Calculus.UniformThreshold
+public import DifferentialGeometry.Analysis.Calculus.UpperRightSlope
 public import DifferentialGeometry.Analysis.Calculus.UpperSupport.AffineComparison
 public import DifferentialGeometry.Analysis.Calculus.UpperSupport.Barrier
 public import DifferentialGeometry.Analysis.Calculus.UpperSupport.ClockBarrier
@@ -1230,6 +1232,7 @@ public import DifferentialGeometry.Analysis.Convex.SpacetimeUpperContact
 public import DifferentialGeometry.Analysis.Convex.SpacetimeWeightedDistribution
 public import DifferentialGeometry.Analysis.Convex.SpectralRegion
 public import DifferentialGeometry.Analysis.Convex.SupConvolution
+public import DifferentialGeometry.Analysis.Convex.SuperadditiveGradient
 public import DifferentialGeometry.Analysis.Convex.SupportFunction
 public import DifferentialGeometry.Analysis.Convex.SupportFunctionDerivative
 public import DifferentialGeometry.Analysis.Convex.SupportGradient
@@ -9090,7 +9093,6 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.NoncriticalDistance
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalBundle
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalBundleCompactness
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalBundleRiemannian
-public import DifferentialGeometry.Geometry.Comparison.Soul.NormalExpDerivative
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalExponential
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalFlowGluing
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalFlowOpenCore
@@ -9117,7 +9119,6 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.SbrBusemannLevelMap
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrBusemannPairData
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrCorayAscent
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrCorayDirection
-public import DifferentialGeometry.Geometry.Comparison.Soul.SbrDini
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrDirectional
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrDirectionalConcavity
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrDistanceContraction
@@ -9129,13 +9130,11 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.SbrFiniteFlow
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrFlowCalibration
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrFlowUniqueness
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrGradient
-public import DifferentialGeometry.Geometry.Comparison.Soul.SbrGradientAlgebra
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrGradientContraction
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrGradientShift
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrGradientSpeed
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrGradientVelocity
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrLocalStep
-public import DifferentialGeometry.Geometry.Comparison.Soul.SbrMaxLevelLimit
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrMaximalFlow
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrMetricVelocity
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrNearestStep
@@ -10967,6 +10966,7 @@ public import DifferentialGeometry.Geometry.Exponential.ConjugatePoint.Curvature
 public import DifferentialGeometry.Geometry.Exponential.ConjugatePoint.MinimizingGeodesic
 public import DifferentialGeometry.Geometry.Exponential.ConjugatePoint.Nonsingularity
 public import DifferentialGeometry.Geometry.Exponential.Defs
+public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.ChartDerivative
 public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.FiberComparison
 public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.FixedBasePartialDiffeomorph
 public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.InverseBranch

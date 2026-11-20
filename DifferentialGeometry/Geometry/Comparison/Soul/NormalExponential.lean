@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalBundle
-public import DifferentialGeometry.Geometry.Comparison.Soul.NormalExpDerivative
+public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.ChartDerivative
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalSplitting
 public import DifferentialGeometry.Geometry.Comparison.Soul.SmoothLocalInverse
 

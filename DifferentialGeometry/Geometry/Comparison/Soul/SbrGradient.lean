@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrDirectionalConcavity
-public import DifferentialGeometry.Geometry.Comparison.Soul.SbrGradientAlgebra
+public import DifferentialGeometry.Analysis.Convex.SuperadditiveGradient
 
 @[expose] public section
 

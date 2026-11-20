@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Comparison.Soul.NormalExpDerivative
+public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.ChartDerivative
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrRightTangent
 
 @[expose] public section
