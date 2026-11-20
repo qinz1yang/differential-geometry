@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalParabolicBallBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalParabolicBallBounds.ScalarBallBaseScale
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.UniformJets
 public import DifferentialGeometry.Analysis.Pinching.Admissible
 
