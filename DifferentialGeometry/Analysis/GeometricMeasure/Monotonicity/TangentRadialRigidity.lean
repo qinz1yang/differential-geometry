@@ -25,14 +25,14 @@ namespace Varifold
 
 omit [MeasurableSpace E] [BorelSpace E] in
 private theorem ratio_nonneg {n : ℕ} {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
+    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     (S : Grassmannian n E) (ξ y : E) :
     0 ≤ ‖S.normalProjection (y - ξ)‖ ^ 2 / ‖y - ξ‖ ^ 2 :=
   div_nonneg (sq_nonneg _) (sq_nonneg _)
 
 omit [MeasurableSpace E] [BorelSpace E] in
 private theorem starProjection_sq_sub {n : ℕ} {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
+    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     (S : Grassmannian n E) (ξ y : E) :
     ‖S.starProjection (y - ξ)‖ ^ 2 = ‖y - ξ‖ ^ 2 - ‖S.normalProjection (y - ξ)‖ ^ 2 := by
   have h := S.toSubmodule.norm_sq_eq_add_norm_sq_starProjection (y - ξ)
@@ -42,7 +42,7 @@ private theorem starProjection_sq_sub {n : ℕ} {E : Type*} [NormedAddCommGroup 
 
 omit [MeasurableSpace E] [BorelSpace E] in
 private theorem ratio_le_one {n : ℕ} {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
+    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     (S : Grassmannian n E) (ξ y : E) :
     ‖S.normalProjection (y - ξ)‖ ^ 2 / ‖y - ξ‖ ^ 2 ≤ 1 := by
   by_cases hy : y = ξ
@@ -55,7 +55,7 @@ private theorem ratio_le_one {n : ℕ} {E : Type*} [NormedAddCommGroup E]
 
 omit [MeasurableSpace E] [BorelSpace E] in
 private theorem norm_projection_eq_sq_mul_ratio {n : ℕ} {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
+    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     (S : Grassmannian n E) (ξ y : E) :
     ‖S.normalProjection (y - ξ)‖ ^ 2 =
       ‖y - ξ‖ ^ 2 * (‖S.normalProjection (y - ξ)‖ ^ 2 / ‖y - ξ‖ ^ 2) := by
@@ -65,7 +65,7 @@ private theorem norm_projection_eq_sq_mul_ratio {n : ℕ} {E : Type*} [NormedAdd
 
 omit [MeasurableSpace E] [BorelSpace E] in
 private theorem norm_project_eq_sq_mul_ratio {n : ℕ} {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
+    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     (S : Grassmannian n E) (ξ y : E) :
     ‖S.starProjection (y - ξ)‖ ^ 2 =
       ‖y - ξ‖ ^ 2 * (1 - ‖S.normalProjection (y - ξ)‖ ^ 2 / ‖y - ξ‖ ^ 2) := by

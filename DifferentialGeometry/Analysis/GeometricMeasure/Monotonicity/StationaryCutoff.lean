@@ -25,14 +25,14 @@ namespace Varifold
 
 omit [MeasurableSpace E] [BorelSpace E] in
 private theorem ratio_nonneg {n : ℕ} {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
+    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     (S : Grassmannian n E) (ξ y : E) :
     0 ≤ ‖S.normalProjection (y - ξ)‖ ^ 2 / ‖y - ξ‖ ^ 2 :=
   div_nonneg (sq_nonneg _) (sq_nonneg _)
 
 omit [MeasurableSpace E] [BorelSpace E] in
 private theorem starProjection_sq_sub {n : ℕ} {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
+    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     (S : Grassmannian n E) (ξ y : E) :
     ‖S.starProjection (y - ξ)‖ ^ 2 = ‖y - ξ‖ ^ 2 - ‖S.normalProjection (y - ξ)‖ ^ 2 := by
   have h := S.toSubmodule.norm_sq_eq_add_norm_sq_starProjection (y - ξ)
@@ -42,7 +42,7 @@ private theorem starProjection_sq_sub {n : ℕ} {E : Type*} [NormedAddCommGroup 
 
 omit [MeasurableSpace E] [BorelSpace E] in
 private theorem ratio_le_one {n : ℕ} {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
+    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     (S : Grassmannian n E) (ξ y : E) :
     ‖S.normalProjection (y - ξ)‖ ^ 2 / ‖y - ξ‖ ^ 2 ≤ 1 := by
   by_cases hy : y = ξ
@@ -55,7 +55,7 @@ private theorem ratio_le_one {n : ℕ} {E : Type*} [NormedAddCommGroup E]
 
 omit [MeasurableSpace E] [BorelSpace E] in
 private theorem norm_projection_eq_sq_mul_ratio {n : ℕ} {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
+    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     (S : Grassmannian n E) (ξ y : E) :
     ‖S.normalProjection (y - ξ)‖ ^ 2 =
       ‖y - ξ‖ ^ 2 * (‖S.normalProjection (y - ξ)‖ ^ 2 / ‖y - ξ‖ ^ 2) := by
@@ -65,7 +65,7 @@ private theorem norm_projection_eq_sq_mul_ratio {n : ℕ} {E : Type*} [NormedAdd
 
 omit [MeasurableSpace E] [BorelSpace E] in
 private theorem norm_project_eq_sq_mul_ratio {n : ℕ} {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
+    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     (S : Grassmannian n E) (ξ y : E) :
     ‖S.starProjection (y - ξ)‖ ^ 2 =
       ‖y - ξ‖ ^ 2 * (1 - ‖S.normalProjection (y - ξ)‖ ^ 2 / ‖y - ξ‖ ^ 2) := by
@@ -196,6 +196,7 @@ theorem measurable_truncatedRadialDefect (ξ : E) (c : ℝ) :
     Measurable (truncatedRadialDefect (n := n) ξ c) :=
   (measurable_ratio ξ).div (by fun_prop)
 
+omit [MeasurableSpace E] [BorelSpace E] in
 theorem norm_truncatedRadialDefect_le (ξ : E) {c : ℝ} (hc : 0 < c)
     (z : E × Grassmannian n E) :
     ‖truncatedRadialDefect ξ c z‖ ≤ (c ^ n)⁻¹ := by
@@ -208,6 +209,7 @@ theorem norm_truncatedRadialDefect_le (ξ : E) {c : ℝ} (hc : 0 < c)
       mul_le_mul_of_nonneg_right (ratio_le_one z.2 ξ z.1) (pow_pos hc n).le
     _ ≤ 1 * max c ‖z.1 - ξ‖ ^ n := by gcongr; exact le_max_left _ _
 
+omit [MeasurableSpace E] [BorelSpace E] in
 theorem scaledRadialCutoffDeriv_defect_bounds (ξ : E)
     (z : E × Grassmannian n E) {ε c ρ : ℝ}
     (hε : 0 < ε) (hc : 0 < c) (hcρ : c ≤ ρ) :
