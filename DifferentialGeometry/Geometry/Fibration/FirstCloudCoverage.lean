@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Fibration.FirstCloudRank
 public import DifferentialGeometry.Geometry.Metric.L2Product
 public import DifferentialGeometry.Geometry.Fibration.FirstGraphTagsScalar
 public import DifferentialGeometry.Geometry.Fibration.InnerSections
-public import DifferentialGeometry.Geometry.Fibration.SlimCloud
+public import DifferentialGeometry.Analysis.Calculus.GraphCoverageAdapters
 public import DifferentialGeometry.Geometry.Metric.Approximation.GraphCoverage
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Comp
@@ -385,10 +385,10 @@ theorem firstCloud_point
       rw [scaleRadius, cgpGlobalMap_scale]
     rw [hrad]
     obtain ⟨hs1, hs2⟩ := scale_mem_of_dist_lt P.lipschitz_scale hΛ hri (mem_ball.mp hp) hΛ200
-    have hrad2 := radius hsg.le hri hΓ (by linarith only [hs1] : 3 * ρ i / 4 ≤ ρ p)
+    have hrad2 := scaled_radius_bounds hsg.le hri hΓ (by linarith only [hs1] : 3 * ρ i / 4 ≤ ρ p)
       (by linarith only [hs2] : ρ p ≤ 5 * ρ i / 4)
     obtain ⟨hrlo, hrhi, hr, hd⟩ := hrad2
-    have hpar := parameters hΓ hΓ1 hsg hsgΓ hCd hsgC hegΓ hrlo hrhi
+    have hpar := scaled_parameter_bounds hΓ hΓ1 hsg hsgΓ hCd hsgC hegΓ hrlo hrhi
     obtain ⟨hRh0, hRh, ht0, ht1, htR0, htR, hbud, hbudt, hslack⟩ := hpar
     have hcovR := firstCloud_scaled_coverage P hi j hji Φ hΦ hown hCd.le heg.le hD2 hTG hp hη
       hRh0 hRh

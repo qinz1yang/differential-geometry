@@ -39,7 +39,7 @@ theorem cloud_test_of_graph_coverage (F : M → H) (η : M → E) (D : Set M) (�
       ((AffineSubspace.mk' x (fderiv ℝ Φ (P (c⁻¹ • x))).range : Set H) ∩ ball x (r / Γ)) ≤
         ENNReal.ofReal (Γ * r) := by
   obtain ⟨hRh0, -, ht0, ht1, htR0, -, hbud, hbudt, hslack⟩ :=
-    parameters hΓ hΓ1 hsg hsgΓ hC hsgC heΓ hrlo hrhi
+    scaled_parameter_bounds hΓ hΓ1 hsg hsgΓ hC hsgC heΓ hrlo hrhi
   have hxh : c⁻¹ • x ∈ (fun z => c⁻¹ • z) '' T := ⟨x, hx, rfl⟩
   have hsub : (1 - Γ ^ 2 / 2) * (r / c / Γ) ≤ r / c / Γ := by
     exact mul_le_of_le_one_left hRh0.le

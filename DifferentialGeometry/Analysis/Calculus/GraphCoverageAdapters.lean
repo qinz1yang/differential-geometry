@@ -42,4 +42,45 @@ theorem coverage_budget_lt_half {σ Γ C e r : ℝ} (hΓ : 0 < Γ) (hS : 0 < σ)
     nlinarith
   nlinarith
 
+theorem scaled_radius_bounds {sg ri rs Γ : ℝ} (hsg : 0 ≤ sg) (hri : 0 < ri) (hΓ : 0 < Γ)
+    (h1 : 3 * ri / 4 ≤ rs) (h2 : rs ≤ 5 * ri / 4) :
+    3 * sg / 4 ≤ sg * rs / ri ∧ sg * rs / ri ≤ 5 * sg / 4 ∧
+      ri * (sg * rs / ri / Γ) = sg * rs / Γ ∧ ri * (Γ * (sg * rs / ri)) = Γ * (sg * rs) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · rw [le_div_iff₀ hri]
+    nlinarith
+  · rw [div_le_iff₀ hri]
+    nlinarith
+  · field_simp
+  · field_simp
+
+theorem scaled_parameter_bounds {Γ sg eg C rh : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg)
+    (hsgΓ : sg < Γ / 200) (hC : 0 < C) (hsgC : sg < Γ ^ 3 / (100 * C))
+    (hegΓ : eg < Γ * sg / 100) (hrlo : 3 * sg / 4 ≤ rh) (hrhi : rh ≤ 5 * sg / 4) :
+    0 < rh / Γ ∧ rh / Γ < 1 / 100 ∧ 0 < 1 - Γ ^ 2 / 2 ∧ 1 - Γ ^ 2 / 2 < 1 ∧
+      0 < (1 - Γ ^ 2 / 2) * (rh / Γ) ∧ (1 - Γ ^ 2 / 2) * (rh / Γ) < 1 / 100 ∧
+      3 * (2 * eg + C * (rh / Γ) ^ 2 / 2) < Γ * rh / 2 ∧
+      3 * (2 * eg + C * ((1 - Γ ^ 2 / 2) * (rh / Γ)) ^ 2 / 2) < Γ * rh / 2 ∧
+      (1 - (1 - Γ ^ 2 / 2)) * (rh / Γ) ≤ Γ * rh / 2 := by
+  have hRh : rh / Γ < 1 / 100 := test_radius_lt_of_parameters hΓ hsgΓ hrhi
+  have hRh0 : 0 < rh / Γ := div_pos (by linarith only [hsg, hrlo]) hΓ
+  have hSC : C * sg < Γ ^ 3 / 100 := by
+    rw [lt_div_iff₀ (by positivity)] at hsgC
+    nlinarith only [hsgC]
+  have hbud := coverage_budget_lt_half hΓ hsg hC hSC hegΓ (by linarith) (by linarith) (r := rh)
+  have ht0 : 0 < 1 - Γ ^ 2 / 2 := by nlinarith only [hΓ, hΓ1]
+  have ht1 : 1 - Γ ^ 2 / 2 < 1 := by nlinarith only [hΓ]
+  have hsq : ((1 - Γ ^ 2 / 2) * (rh / Γ)) ^ 2 ≤ (rh / Γ) ^ 2 := by
+    rw [mul_pow]
+    have h1 : (1 - Γ ^ 2 / 2) ^ 2 ≤ 1 := by nlinarith only [ht0, ht1]
+    have h2 := sq_nonneg (rh / Γ)
+    simpa only [one_mul] using mul_le_mul_of_nonneg_right h1 h2
+  have hslack : Γ ^ 2 / 2 * (rh / Γ) = Γ * rh / 2 := by field_simp
+  refine ⟨hRh0, hRh, ht0, ht1, mul_pos ht0 hRh0, ?_, by linarith only [hbud], ?_, ?_⟩
+  · exact (mul_lt_mul_of_pos_right ht1 hRh0).trans (by simpa only [one_mul] using hRh)
+  · have hsqC := mul_le_mul_of_nonneg_left hsq hC.le
+    linarith only [hbud, hsqC]
+  · rw [sub_sub_cancel]
+    exact hslack.le
+
 end DifferentialGeometry.MetricGeometry
