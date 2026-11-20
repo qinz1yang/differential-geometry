@@ -34,7 +34,7 @@ private theorem sectionalThree_euclidean_norm :
   rw [enorm_tangentSpace_vectorSpace, ← ofReal_norm, norm_eq_sqrt_real_inner]
   rfl
 
-private theorem sectionalThree_euclidean_sec (x : EuclideanSpace ℝ (Fin 3)) :
+theorem sectionalThree_euclidean_sec (x : EuclideanSpace ℝ (Fin 3)) :
     SectionalBoundedBelowAt (euclideanMetric (E := EuclideanSpace ℝ (Fin 3))) x 0 := by
   intro v w
   simp only [zero_mul, metricRm04StandardAt_apply, euclideanMetric_metricRm04At_eq_zero,

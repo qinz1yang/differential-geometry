@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.UpperHalfPlane
 public import DifferentialGeometry.Analysis.Complex.Circle
 
 public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
+public import DifferentialGeometry.Geometry.Hyperbolic.ConeCoordinates
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
 
 @[expose] public section
@@ -19,84 +20,6 @@ open DifferentialGeometry.Geometry.Hyperbolic.UpperHalfPlane
 open scoped ComplexConjugate ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
-
-theorem discInv_im_pos {a w : ℂ} (ha : 0 < a.im) (hw : ‖w‖ < 1) : 0 < (discInv a w).im := by
-  rw [cayleyTransformInv_im a hw]
-  have h1 : normSq w < 1 := by
-    rw [← Complex.sq_norm]; nlinarith [norm_nonneg w]
-  have h2 : 0 < normSq (1 - w) := normSq_pos.2 (Complex.one_sub_ne_zero_of_norm_lt_one hw)
-  apply div_pos _ h2
-  nlinarith
-
-theorem discInv_coneDisc {a ζ : ℂ} (ha : 0 < a.im) (hζ : 0 < ζ.im) :
-    discInv a (Geometry.Hyperbolic.coneDisc a ζ) = ζ := by
-  have e := Geometry.Hyperbolic.mul_one_sub_coneDisc ha hζ
-  have h1 : 1 - Geometry.Hyperbolic.coneDisc a ζ ≠ 0 := Complex.one_sub_ne_zero_of_norm_lt_one (Geometry.Hyperbolic.norm_coneDisc_lt_one ha hζ)
-  rw [discInv, ← e, mul_div_cancel_right₀ _ h1]
-
-theorem hasDerivAt_discInv (a : ℂ) {w : ℂ} (hw : ‖w‖ < 1) :
-    HasDerivAt (discInv a) ((a - conj a) / (1 - w) ^ 2) w := by
-  have h1 := Complex.one_sub_ne_zero_of_norm_lt_one hw
-  have hn : HasDerivAt (fun x : ℂ => a - conj a * x) (0 - conj a * 1) w :=
-    (hasDerivAt_const w a).sub ((hasDerivAt_id' w).const_mul (conj a))
-  have hd : HasDerivAt (fun x : ℂ => 1 - x) (0 - 1) w :=
-    (hasDerivAt_const w (1 : ℂ)).sub (hasDerivAt_id' w)
-  have h := hn.div hd h1
-  unfold discInv
-  convert h using 1
-  field_simp
-  ring
-
-theorem wall_discInv (A B C : ℝ) (a : ℂ) {w : ℂ} (hw : w ≠ 1) :
-    (A * normSq (discInv a w) + B * (discInv a w).re + C) * normSq (1 - w) =
-      (A * normSq a + B * a.re + C) * (1 + normSq w) -
-        2 * (conj w * (A * a ^ 2 + B * a + C)).re := by
-  have h1 : 1 - w ≠ 0 := sub_ne_zero.2 (Ne.symm hw)
-  have hn : normSq (1 - w) ≠ 0 := normSq_eq_zero.not.2 h1
-  rw [discInv, normSq_div, div_re]
-  field_simp
-  simp only [normSq_apply, sub_re, sub_im, mul_re, mul_im, conj_re, conj_im, one_re, one_im,
-    add_re, add_im, ofReal_re, ofReal_im]
-  ring
-
-theorem star_quadratic {s₀ m R t : ℝ} (hs : 0 < s₀) (hm0 : 0 ≤ m) (hm : m < 1)
-    (h1 : 0 ≤ s₀ * (1 + m) - 2 * R) (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
-    0 ≤ s₀ * (1 + t ^ 2 * m) - 2 * (t * R) := by
-  have e : s₀ * (1 + t ^ 2 * m) - 2 * (t * R) =
-      t * (s₀ * (1 + m) - 2 * R) + (1 - t) * s₀ * (1 - m * t) := by ring
-  rw [e]
-  have : 0 ≤ (1 - t) * s₀ * (1 - m * t) := by
-    apply mul_nonneg (mul_nonneg (by linarith) hs.le)
-    nlinarith
-  nlinarith [mul_nonneg ht0 h1]
-
-theorem wall_discInv_smul_nonneg {A B C : ℝ} {a w : ℂ}
-    (hpos : 0 < A * normSq a + B * a.re + C) (hw : ‖w‖ < 1)
-    (h : 0 ≤ A * normSq (discInv a w) + B * (discInv a w).re + C) {t : ℝ} (ht0 : 0 ≤ t)
-    (ht1 : t ≤ 1) :
-    0 ≤ A * normSq (discInv a ((t : ℂ) * w)) + B * (discInv a ((t : ℂ) * w)).re + C := by
-  have hw1 : w ≠ 1 := fun h' => by rw [h'] at hw; simp at hw
-  have htw : ‖(t : ℂ) * w‖ < 1 := by
-    rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg ht0]
-    nlinarith [norm_nonneg w]
-  have htw1 : (t : ℂ) * w ≠ 1 := fun h' => by rw [h'] at htw; simp at htw
-  have e1 := wall_discInv A B C a hw1
-  have e2 := wall_discInv A B C a htw1
-  have hn1 : 0 < normSq (1 - w) := normSq_pos.2 (sub_ne_zero.2 (Ne.symm hw1))
-  have hn2 : 0 < normSq (1 - (t : ℂ) * w) := normSq_pos.2 (sub_ne_zero.2 (Ne.symm htw1))
-  have hm : normSq w < 1 := by rw [← Complex.sq_norm]; nlinarith [norm_nonneg w]
-  have key : 0 ≤ (A * normSq (discInv a ((t : ℂ) * w)) + B * (discInv a ((t : ℂ) * w)).re + C) *
-      normSq (1 - (t : ℂ) * w) := by
-    rw [e2]
-    have hconj : conj ((t : ℂ) * w) = (t : ℂ) * conj w := by simp
-    have hnorm : normSq ((t : ℂ) * w) = t ^ 2 * normSq w := by
-      rw [normSq_mul, normSq_ofReal]; ring
-    rw [hconj, hnorm, mul_assoc, re_ofReal_mul]
-    have h1' : 0 ≤ (A * normSq a + B * a.re + C) * (1 + normSq w) -
-        2 * (conj w * (A * a ^ 2 + B * a + C)).re := by
-      rw [← e1]; exact mul_nonneg h hn1.le
-    exact star_quadratic hpos (normSq_nonneg w) hm h1' ht0 ht1
-  exact nonneg_of_mul_nonneg_left key hn2
 
 namespace ConeShape
 
@@ -213,14 +136,14 @@ theorem norm_coreMap_lt_one {z : ℂ} (hz : 0 < z.im) : ‖σ.coreMap z‖ < 1 :
   Geometry.Hyperbolic.norm_coneDisc_lt_one coreHyp_im_pos (σ.fermiChart_im_pos hz)
 
 theorem coreInv_im_pos {w : ℂ} (hw : ‖w‖ < 1) : 0 < (σ.coreInv w).im :=
-  σ.chartInv_im_pos (discInv_im_pos coreHyp_im_pos hw)
+  σ.chartInv_im_pos (DifferentialGeometry.Geometry.Hyperbolic.discInv_im_pos coreHyp_im_pos hw)
 
 theorem coreMap_coreInv {w : ℂ} (hw : ‖w‖ < 1) : σ.coreMap (σ.coreInv w) = w := by
-  rw [coreMap, coreInv, σ.fermiChart_chartInv (discInv_im_pos coreHyp_im_pos hw),
+  rw [coreMap, coreInv, σ.fermiChart_chartInv (DifferentialGeometry.Geometry.Hyperbolic.discInv_im_pos coreHyp_im_pos hw),
     cayleyTransform_circleMap coreHyp_im_pos hw]
 
 theorem coreInv_coreMap {z : ℂ} (hz : 0 < z.im) : σ.coreInv (σ.coreMap z) = z := by
-  rw [coreMap, coreInv, discInv_coneDisc coreHyp_im_pos (σ.fermiChart_im_pos hz),
+  rw [coreMap, coreInv, DifferentialGeometry.Geometry.Hyperbolic.discInv_coneDisc coreHyp_im_pos (σ.fermiChart_im_pos hz),
     σ.chartInv_fermiChart hz]
 
 theorem hasDerivAt_coreMap {z : ℂ} (hz : 0 < z.im) :
@@ -239,8 +162,8 @@ theorem hasDerivAt_coreMap {z : ℂ} (hz : 0 < z.im) :
 
 theorem hasDerivAt_coreInv {w : ℂ} (hw : ‖w‖ < 1) :
     ∃ d : ℂ, d ≠ 0 ∧ HasDerivAt σ.coreInv d w := by
-  have hζ := discInv_im_pos coreHyp_im_pos hw
-  have h1 := hasDerivAt_discInv coreHyp hw
+  have hζ := DifferentialGeometry.Geometry.Hyperbolic.discInv_im_pos coreHyp_im_pos hw
+  have h1 := DifferentialGeometry.Geometry.Hyperbolic.hasDerivAt_discInv coreHyp hw
   have h2 := σ.hasDerivAt_chartInv hζ
   refine ⟨_, ?_, h2.comp w h1⟩
   have hk : (σ.chartScale : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 σ.chartScale_pos.ne'
@@ -261,7 +184,7 @@ theorem contDiffAt_coreMap {z : ℂ} (hz : 0 < z.im) : ContDiffAt ℝ ∞ σ.cor
   exact ((Geometry.Hyperbolic.contDiffAt_coneDisc coreHyp_im_pos hY).comp z h1).restrict_scalars ℝ
 
 theorem contDiffAt_coreInv {w : ℂ} (hw : ‖w‖ < 1) : ContDiffAt ℝ ∞ σ.coreInv w := by
-  have hζ := discInv_im_pos coreHyp_im_pos hw
+  have hζ := DifferentialGeometry.Geometry.Hyperbolic.discInv_im_pos coreHyp_im_pos hw
   have h1 : ContDiffAt ℂ ∞ (discInv coreHyp) w := by
     unfold discInv
     exact (contDiffAt_const.sub (contDiffAt_const.mul contDiffAt_id)).div

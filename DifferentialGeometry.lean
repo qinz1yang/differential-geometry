@@ -18636,6 +18636,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.CkError
 public import DifferentialGeometry.Geometry.Hyperbolic.CkMetricError
 public import DifferentialGeometry.Geometry.Hyperbolic.CkMetricImmersion
 public import DifferentialGeometry.Geometry.Hyperbolic.CkMetricLocalDiffeomorph
+public import DifferentialGeometry.Geometry.Hyperbolic.ConeCoordinates
 public import DifferentialGeometry.Geometry.Hyperbolic.CoordinateIsometries
 public import DifferentialGeometry.Geometry.Hyperbolic.CoreInterior
 public import DifferentialGeometry.Geometry.Hyperbolic.CovariantDerivativeErrorEstimates

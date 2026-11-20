@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeWalls
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeCorner
+public import DifferentialGeometry.Analysis.Calculus.CircularArc
+public import DifferentialGeometry.Geometry.Hyperbolic.ConeCoordinates
 public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 
 @[expose] public section
@@ -260,21 +262,21 @@ theorem cornerConeC_injective {p : ℕ} (hp : 1 ≤ p) (hpθ : σ.θ₁ * p = Re
   by_cases hzv : z = σ.vertexOne
   · subst hzv
     by_contra hne
-    have := coneHeight_gt hv hz'.1 (Ne.symm hne)
+    have := DifferentialGeometry.Geometry.Hyperbolic.coneHeight_gt hv hz'.1 (Ne.symm hne)
     change σ.vertexOne.im < σ.etaOne z' at this
     rw [← hη, σ.etaOne_vertexOne] at this
     linarith
   have hzv' : z' ≠ σ.vertexOne := by
     intro h'
     apply hzv
-    have := coneHeight_gt hv hz.1 hzv
+    have := DifferentialGeometry.Geometry.Hyperbolic.coneHeight_gt hv hz.1 hzv
     change σ.vertexOne.im < σ.etaOne z at this
     rw [hη, h', σ.etaOne_vertexOne] at this
     linarith
   obtain ⟨hz1, hz2⟩ := σ.mem_doms_of_etaOne_le hθ h₁ h₂ hz hzv h1.le
   obtain ⟨hz1', hz2'⟩ := σ.mem_doms_of_etaOne_le hθ h₁ h₂ hz' hzv' h1'.le
   have hSpos : 0 < S (σ.etaOne z) := by
-    have hlt : σ.vertexOne.im < σ.etaOne z := coneHeight_gt hv hz.1 hzv
+    have hlt : σ.vertexOne.im < σ.etaOne z := DifferentialGeometry.Geometry.Hyperbolic.coneHeight_gt hv hz.1 hzv
     have := hmono (Set.mem_Ici.2 le_rfl) hge hlt
     rw [σ.coneRadial_vertex h₁ h₂ hp] at this
     exact this
@@ -306,7 +308,7 @@ theorem cornerConeC_injective {p : ℕ} (hp : 1 ≤ p) (hpθ : σ.θ₁ * p = Re
   rw [hnorm] at hpol'
   set t := φ' - φ with ht
   have hz't : z' = circleCurve σ.vertexOne w₁ t := by
-    apply coneDisc_injOn hv hz'.1 (circleCurve_im_pos hv hr1 t)
+    apply DifferentialGeometry.Geometry.Hyperbolic.coneDisc_injOn hv hz'.1 (circleCurve_im_pos hv hr1 t)
     change σ.discOne z' = _
     rw [coneDisc_circleCurve hv hr1 t, hpol', ← hφ'def]
     conv_rhs => rw [hω, hpol, ← hω, ← hr, ← hφdef]
@@ -336,7 +338,7 @@ theorem cornerConeC_injective {p : ℕ} (hp : 1 ≤ p) (hpθ : σ.θ₁ * p = Re
       (by linarith [le_min hφm.1 hφm'.1]) (by linarith [max_le hφm.2 hφm'.2]) hrt
     obtain ⟨D, hD, hDd⟩ := σ.exists_hasDerivAt_angleConeC hθ hp σ.foldA₁ σ.foldB₁ hφ hw1 hw2
       (σ.angleTwoConeC_le_angleOneCone hθ hw1 hw2 hwo hwt)
-    refine ⟨D, hD, hasDerivAt_of_shift ?_⟩
+    refine ⟨D, hD, DifferentialGeometry.Analysis.hasDerivAt_of_shift ?_⟩
     refine hDd.congr_of_eventuallyEq (Eventually.of_forall fun u => ?_)
     rw [hwdef, coneDisc_circleCurve hv hr1 s]
     simp only [circleCurve_add]

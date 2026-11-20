@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Complex.PolarJacobian
 public import DifferentialGeometry.Geometry.Euclidean.CircleAngle
 public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
+public import DifferentialGeometry.Geometry.Hyperbolic.ConeCoordinates
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldConeAngles
 public import DifferentialGeometry.Analysis.Complex.Circle
@@ -96,13 +97,6 @@ theorem exists_hasDerivAt_coneRadial {p : ℕ} (hp : 1 ≤ p) {a b y₁ K η : �
     mul_nonneg hτ' (sub_nonneg.mpr (hpow.le.trans hGh.le))
   have h2 := Analysis.Real.convex_comb_pos hτ0 hτ1 hpw hG'
   exact add_pos_of_nonneg_of_pos h1 h2
-
-theorem coneHeight_gt {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) (hzv : z ≠ v) :
-    v.im < Geometry.Hyperbolic.coneHeight v z := by
-  have hr1 := Geometry.Hyperbolic.norm_coneDisc_lt_one hv hz
-  have hr0 : 0 < ‖Geometry.Hyperbolic.coneDisc v z‖ := norm_pos_iff.2 (Geometry.Hyperbolic.coneDisc_ne_zero hv hz hzv)
-  rw [Geometry.Hyperbolic.coneHeight, lt_div_iff₀ (by linarith)]
-  nlinarith
 
 namespace ConeShape
 
@@ -316,7 +310,7 @@ theorem det_fderiv_cornerCone_ne_zero (hθ : σ.θ₂ = 0) {p : ℕ} (hp : 1 ≤
   have hK := σ.constK_pos
   have hv := σ.vertexOne_im_pos
   have hzv := σ.vertexOne_ne_of_domOne hz1
-  have hηgt := coneHeight_gt hv hz1.1 hzv
+  have hηgt := DifferentialGeometry.Geometry.Hyperbolic.coneHeight_gt hv hz1.1 hzv
   obtain ⟨S', hS', hSd⟩ := exists_hasDerivAt_coneRadial hp hab hv hK hηgt
   obtain ⟨D, hD, hDd⟩ := σ.exists_hasDerivAt_angleCone hθ hp a b hφ hz1 hz2 hord
   have hρd : DifferentiableAt ℝ σ.etaOne z := (σ.contDiffAt_etaOne hz1).differentiableAt (by simp)
@@ -331,7 +325,7 @@ theorem det_fderiv_cornerCone_ne_zero (hθ : σ.θ₂ = 0) {p : ℕ} (hp : 1 ≤
   have hWne : Wv ≠ 0 := Geometry.Hyperbolic.radial_coneVector_ne_zero hv hz1.1 hzv
   have hl : HasDerivAt (fun t : ℝ => z + (t : ℂ) * Wv) Wv 0 := by
     simpa using ((Complex.ofRealCLM.hasDerivAt (x := (0 : ℝ))).mul_const Wv).const_add z
-  have hρN0 := hasDerivAt_coneHeight_curve hv hl (by simpa using hz1.1) (by simpa using hzv)
+  have hρN0 := DifferentialGeometry.Geometry.Hyperbolic.hasDerivAt_coneHeight_curve hv hl (by simpa using hz1.1) (by simpa using hzv)
   simp only [ofReal_zero, zero_mul, add_zero] at hρN0
   have hN := Geometry.Hyperbolic.normSq_sub_conj_pos hv hz1.1
   have hr1 := Geometry.Hyperbolic.norm_coneDisc_lt_one hv hz1.1

@@ -5,6 +5,8 @@ public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 
 public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
+public import DifferentialGeometry.Analysis.Calculus.CircularArc
+public import DifferentialGeometry.Geometry.Hyperbolic.ConeCoordinates
 
 @[expose] public section
 
@@ -34,13 +36,6 @@ theorem eq_of_exp_eq_of_mem {a b : ℝ} (h : exp ((a : ℂ) * I) = exp ((b : ℂ
       nlinarith
   rw [hn0] at hre
   simpa using hre
-
-theorem hasDerivAt_of_shift {g : ℝ → ℝ} {D s : ℝ} (h : HasDerivAt (fun u => g (s + u)) D 0) :
-    HasDerivAt g D s := by
-  have h' :=
-    (show HasDerivAt (fun u => g (s + u)) D (s - s) by rw [sub_self]; exact h).comp_sub_const s s
-  refine h'.congr_of_eventuallyEq (Eventually.of_forall fun v => ?_)
-  simp
 
 theorem horoCurve_add {z : ℂ} (hz : 0 < z.im) (s u : ℝ) :
     horoCurve (horoCurve z s) u = horoCurve z (s + u) := by
@@ -109,14 +104,6 @@ theorem circleCurve_add (v ω₀ : ℂ) (s u : ℝ) :
   rw [mul_assoc, ← Complex.exp_add]
   push_cast
   ring_nf
-
-theorem coneDisc_injOn {v z z' : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) (hz' : 0 < z'.im)
-    (h : Geometry.Hyperbolic.coneDisc v z = Geometry.Hyperbolic.coneDisc v z') : z = z' := by
-  have e := Geometry.Hyperbolic.mul_one_sub_coneDisc hv hz
-  have e' := Geometry.Hyperbolic.mul_one_sub_coneDisc hv hz'
-  rw [h] at e
-  have h1 : 1 - Geometry.Hyperbolic.coneDisc v z' ≠ 0 := Complex.one_sub_ne_zero_of_norm_lt_one (Geometry.Hyperbolic.norm_coneDisc_lt_one hv hz')
-  exact mul_right_cancel₀ h1 (e.trans e'.symm)
 
 theorem strictMonoOn_coneRadial {p : ℕ} (hp : 1 ≤ p) {a b y₁ K : ℝ} (hab : a < b) (hy₁ : 0 < y₁)
     (hK : 0 < K) : StrictMonoOn (coneRadial p a b y₁ K) (Ici y₁) := by
@@ -203,14 +190,14 @@ theorem cornerCone_injective (hθ : σ.θ₂ = 0) (h₁ : Real.cos σ.θ₁ = 0 
   by_cases hzv : z = σ.vertexOne
   · subst hzv
     by_contra hne
-    have := coneHeight_gt hv hz'.1 (Ne.symm hne)
+    have := DifferentialGeometry.Geometry.Hyperbolic.coneHeight_gt hv hz'.1 (Ne.symm hne)
     change σ.vertexOne.im < σ.etaOne z' at this
     rw [← hη, σ.etaOne_vertexOne] at this
     linarith
   have hzv' : z' ≠ σ.vertexOne := by
     intro h'
     apply hzv
-    have := coneHeight_gt hv hz.1 hzv
+    have := DifferentialGeometry.Geometry.Hyperbolic.coneHeight_gt hv hz.1 hzv
     change σ.vertexOne.im < σ.etaOne z at this
     rw [hη, h', σ.etaOne_vertexOne] at this
     linarith
@@ -219,7 +206,7 @@ theorem cornerCone_injective (hθ : σ.θ₂ = 0) (h₁ : Real.cos σ.θ₁ = 0 
   have hz1' := σ.mem_domOne_of_mem_triangle hz' hzv'
   have hz2' := σ.mem_domTwo_of_mem_triangle hz' hzv'
   have hSpos : 0 < S (σ.etaOne z) := by
-    have hlt : σ.vertexOne.im < σ.etaOne z := coneHeight_gt hv hz.1 hzv
+    have hlt : σ.vertexOne.im < σ.etaOne z := DifferentialGeometry.Geometry.Hyperbolic.coneHeight_gt hv hz.1 hzv
     have := hmono (Set.mem_Ici.2 le_rfl) hge hlt
     rw [σ.coneRadial_vertex h₁ h₂ hp] at this
     exact this
@@ -250,7 +237,7 @@ theorem cornerCone_injective (hθ : σ.θ₂ = 0) (h₁ : Real.cos σ.θ₁ = 0 
   rw [hnorm] at hpol'
   set t := φ' - φ with ht
   have hz't : z' = circleCurve σ.vertexOne w₁ t := by
-    apply coneDisc_injOn hv hz'.1 (circleCurve_im_pos hv hr1 t)
+    apply DifferentialGeometry.Geometry.Hyperbolic.coneDisc_injOn hv hz'.1 (circleCurve_im_pos hv hr1 t)
     change σ.discOne z' = _
     rw [coneDisc_circleCurve hv hr1 t, hpol', ← hφ'def]
     conv_rhs => rw [hω, hpol, ← hω, ← hr, ← hφdef]
@@ -280,7 +267,7 @@ theorem cornerCone_injective (hθ : σ.θ₂ = 0) (h₁ : Real.cos σ.θ₁ = 0 
       (by linarith [le_min hφm.1 hφm'.1]) (by linarith [max_le hφm.2 hφm'.2])
     obtain ⟨D, hD, hDd⟩ := σ.exists_hasDerivAt_angleCone hθ hp σ.foldA₁ σ.foldB₁ hφ hw1 hw2
       (σ.angleTwoCone_le_angleOneCone hθ hw1 hw2 hwo hwt)
-    refine ⟨D, hD, hasDerivAt_of_shift ?_⟩
+    refine ⟨D, hD, DifferentialGeometry.Analysis.hasDerivAt_of_shift ?_⟩
     refine hDd.congr_of_eventuallyEq (Eventually.of_forall fun u => ?_)
     rw [hwdef, coneDisc_circleCurve hv hr1 s]
     simp only [circleCurve_add]
@@ -490,7 +477,7 @@ theorem cornerInfW_injective (hθ : σ.θ₂ = 0) {z z' : ℂ} (hz : z ∈ σ.tr
     obtain ⟨d, hd, hdd⟩ := σ.exists_hasDerivAt_blendWeight hw1.1 hwv (fun h => absurd hθ h) hx0 hxW
     obtain ⟨D, hD, hDd⟩ := σ.exists_hasDerivAt_angleInfW hw1 hdd hd (σ.blendWeight_nonneg w)
       (σ.blendWeight_le_one w)
-    refine ⟨D, hD, hasDerivAt_of_shift ?_⟩
+    refine ⟨D, hD, DifferentialGeometry.Analysis.hasDerivAt_of_shift ?_⟩
     refine hDd.congr_of_eventuallyEq (Eventually.of_forall fun u => ?_)
     simp only [hwdef]
     push_cast
@@ -610,7 +597,7 @@ theorem cornerZero_injective (hθ : σ.θ₂ = 0) (h₁ : Real.cos σ.θ₁ = 0 
     obtain ⟨D, hD, hDd⟩ := σ.exists_hasDerivAt_angleHole hθ σ.foldA₀_lt_foldB₀ hw2
       (σ.angleZeroHole_le_angleTwoHole hθ hw2 (σ.re_nonneg_of_triangle hwT)
         (σ.wallTwo_nonneg_of_mem_triangle hwT))
-    refine ⟨D, hD, hasDerivAt_of_shift ?_⟩
+    refine ⟨D, hD, DifferentialGeometry.Analysis.hasDerivAt_of_shift ?_⟩
     refine hDd.congr_of_eventuallyEq (Eventually.of_forall fun u => ?_)
     simp only [hwdef, horoCurve_add hz.1]
   have ht0 : t = 0 := by

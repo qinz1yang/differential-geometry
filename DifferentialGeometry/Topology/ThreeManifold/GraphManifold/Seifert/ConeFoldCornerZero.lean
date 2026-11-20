@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Complex.PolarJacobian
 public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
+public import DifferentialGeometry.Geometry.Hyperbolic.ConeCoordinates
 public import DifferentialGeometry.Geometry.Euclidean.CircleAngle
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldCornerBlend
@@ -103,41 +104,6 @@ theorem hasDerivAt_normSq_curve {γ : ℝ → ℂ} {V : ℂ} (hγ : HasDerivAt �
     HasDerivAt (fun t => normSq (γ t - c))
       (2 * ((γ 0 - c).re * V.re + (γ 0 - c).im * V.im)) 0 := by
   simpa only using HasDerivAt.normSq (hγ.sub_const c)
-
-theorem hasDerivAt_coneHeight_curve {v : ℂ} {γ : ℝ → ℂ} {V : ℂ} (hv : 0 < v.im)
-    (hγ : HasDerivAt γ V 0) (hz : 0 < (γ 0).im) (hzv : γ 0 ≠ v) :
-    HasDerivAt (fun t => Geometry.Hyperbolic.coneHeight v (γ t))
-      (v.im / ((1 - ‖Geometry.Hyperbolic.coneDisc v (γ 0)‖) ^ 2 * ‖Geometry.Hyperbolic.coneDisc v (γ 0)‖) *
-        ((2 * ((γ 0 - v).re * V.re + (γ 0 - v).im * V.im) * normSq (γ 0 - conj v) -
-          normSq (γ 0 - v) * (2 * ((γ 0 - conj v).re * V.re + (γ 0 - conj v).im * V.im))) /
-            normSq (γ 0 - conj v) ^ 2)) 0 := by
-  have hN := Geometry.Hyperbolic.normSq_sub_conj_pos hv hz
-  have hr1 := Geometry.Hyperbolic.norm_coneDisc_lt_one hv hz
-  have hr0 : 0 < ‖Geometry.Hyperbolic.coneDisc v (γ 0)‖ := norm_pos_iff.2 (Geometry.Hyperbolic.coneDisc_ne_zero hv hz hzv)
-  have hq := (hasDerivAt_normSq_curve hγ v).div (hasDerivAt_normSq_curve hγ (conj v)) hN.ne'
-  have hq0 : normSq (γ 0 - v) / normSq (γ 0 - conj v) ≠ 0 := by
-    have : 0 < normSq (γ 0 - v) := normSq_pos.2 (sub_ne_zero.2 hzv)
-    positivity
-  have hs := hq.sqrt hq0
-  have e : (fun t => ‖Geometry.Hyperbolic.coneDisc v (γ t)‖) =
-      fun t => Real.sqrt (normSq (γ t - v) / normSq (γ t - conj v)) :=
-    funext fun t => norm_coneDisc_eq_sqrt v (γ t)
-  have hsq : Real.sqrt (normSq (γ 0 - v) / normSq (γ 0 - conj v)) = ‖Geometry.Hyperbolic.coneDisc v (γ 0)‖ :=
-    (norm_coneDisc_eq_sqrt v (γ 0)).symm
-  have hs' : HasDerivAt (fun t => ‖Geometry.Hyperbolic.coneDisc v (γ t)‖)
-      ((2 * ((γ 0 - v).re * V.re + (γ 0 - v).im * V.im) * normSq (γ 0 - conj v) -
-          normSq (γ 0 - v) * (2 * ((γ 0 - conj v).re * V.re + (γ 0 - conj v).im * V.im))) /
-            normSq (γ 0 - conj v) ^ 2 / (2 * ‖Geometry.Hyperbolic.coneDisc v (γ 0)‖)) 0 := by
-    rw [e, ← hsq]
-    exact hs
-  have hne : (fun t => 1 - ‖Geometry.Hyperbolic.coneDisc v (γ t)‖) 0 ≠ 0 := by
-    dsimp only
-    linarith
-  have h := ((hs'.const_add 1).const_mul v.im).div (hs'.const_sub 1) hne
-  refine h.congr_deriv ?_
-  have h1 : 1 - ‖Geometry.Hyperbolic.coneDisc v (γ 0)‖ ≠ 0 := by linarith
-  field_simp
-  ring
 
 namespace ConeShape
 
@@ -341,7 +307,7 @@ theorem exists_hasDerivAt_etaOne_horo (hθ : σ.θ₂ = 0) {z : ℂ} (hz : z ∈
     rw [discOne, h, Geometry.Hyperbolic.coneDisc_self])
   have hγ := hasDerivAt_horoCurve hz.1
   have h0 : horoCurve z 0 = z := horoCurve_zero z
-  have h := hasDerivAt_coneHeight_curve hv hγ (by rw [h0]; exact hz.1) (by rw [h0]; exact hzv)
+  have h := DifferentialGeometry.Geometry.Hyperbolic.hasDerivAt_coneHeight_curve hv hγ (by rw [h0]; exact hz.1) (by rw [h0]; exact hzv)
   rw [h0] at h
   have hN := Geometry.Hyperbolic.normSq_sub_conj_pos hv hz.1
   have hr1 := Geometry.Hyperbolic.norm_coneDisc_lt_one hv hz.1

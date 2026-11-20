@@ -14,7 +14,7 @@ open Complex
 
 namespace DifferentialGeometry.Analysis
 
-private theorem hasDerivAt_of_shift {g : ℝ → ℝ} {x D : ℝ}
+theorem hasDerivAt_of_shift {g : ℝ → ℝ} {x D : ℝ}
     (h : HasDerivAt (fun t => g (x + t)) D 0) : HasDerivAt g D x := by
   have h' : HasDerivAt (fun t => g (x + t)) D (x - x) := by rwa [sub_self]
   have := h'.comp_sub_const x x

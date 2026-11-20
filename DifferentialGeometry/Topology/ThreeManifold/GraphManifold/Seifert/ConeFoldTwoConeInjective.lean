@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoCone
 public import DifferentialGeometry.Analysis.Calculus.RealInequalities
+public import DifferentialGeometry.Analysis.Calculus.CircularArc
 
 @[expose] public section
 
@@ -313,7 +314,7 @@ theorem cornerInfC_injective {z z' : ℂ} (hz : z ∈ σ.triangle) (hz' : z' ∈
     obtain ⟨d, hd, hdd⟩ := σ.exists_hasDerivAt_blendWeight hw1.1 hwv (fun _ => hwv2) hx0 hxW
     obtain ⟨D, hD, hDd⟩ := σ.exists_hasDerivAt_angleInfC hθ hw1 hw0 hdd hd
       (σ.blendWeight_nonneg w) (σ.blendWeight_le_one w)
-    refine ⟨D, hD, hasDerivAt_of_shift ?_⟩
+    refine ⟨D, hD, DifferentialGeometry.Analysis.hasDerivAt_of_shift ?_⟩
     refine hDd.congr_of_eventuallyEq (Eventually.of_forall fun u => ?_)
     simp only [hwdef]
     push_cast
