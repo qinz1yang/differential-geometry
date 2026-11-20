@@ -19571,6 +19571,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivati
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Basic
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.Defs
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ChartConvergence
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Components
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ConnectionChange

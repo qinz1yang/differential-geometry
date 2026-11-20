@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds.Defs
 public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
 public import Mathlib.Analysis.Calculus.Rademacher
 public import Mathlib.Geometry.Manifold.DerivationBundle
@@ -25,7 +26,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Scaling
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
 public import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Geometry.Curvature
@@ -76,16 +77,6 @@ theorem localFrameOneOfInf
   contMDiffOn := fun i =>
     (hframe.contMDiffOn i).of_le (by decide : (1 : WithTop ℕ∞) <= ∞)
 
-def MetricUniformEquivalentOn
-    (K : Set M)
-    (gRef h : SmoothRiemannianMetric I M)
-    (C : Real) : Prop :=
-  1 <= C /\
-    forall x : M, x ∈ K ->
-      forall v : TangentSpace I x,
-        C⁻¹ * gRef.inner x v v <= h.inner x v v /\
-          h.inner x v v <= C * gRef.inner x v v
-
 omit [FiniteDimensional Real E] [CompleteSpace E] [T2Space M]
     [SigmaCompactSpace M] in
 protected theorem MetricUniformEquivalentOn.trans
@@ -113,14 +104,6 @@ protected theorem MetricUniformEquivalentOn.trans
       f.inner x v v ≤ C₂ * h.inner x v v := hh₂
       _ ≤ C₂ * (C₁ * g.inner x v v) := mul_le_mul_of_nonneg_left hg₂ hC₂0.le
       _ = (C₁ * C₂) * g.inner x v v := by ring
-
-def MetricUniformEquivalentOnWindow
-    (K : Set M) (β ψ : Real)
-    (gRef : SmoothRiemannianMetric I M)
-    (gSeq : Nat -> Real -> SmoothRiemannianMetric I M)
-    (B : Real -> Real) : Prop :=
-  forall i : Nat, forall t : Real, t ∈ Set.Icc β ψ ->
-    MetricUniformEquivalentOn (I := I) K gRef (gSeq i t) (B t)
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] in
 theorem metricUniformEquivalentOn_of_le
@@ -166,54 +149,6 @@ theorem metricUniformEquivalentOnWindow_mono
     MetricUniformEquivalentOnWindow (I := I) K' β ψ gRef gSeq B :=
   fun i t ht => ⟨(h i t ht).1, fun x hx v => (h i t ht).2 x (hKK hx) v⟩
 
-def metricEquivalenceFactor (C A t t0 : Real) : Real :=
-  C * Real.exp (2 * A * |t - t0|)
-
-noncomputable def metricCovDerivNorm
-    (a : Nat) (h gRef : SmoothRiemannianMetric I M) (x : M) : Real :=
-  Real.sqrt
-    (Tensor0SBundle.normSq0S (I := I) gRef x (a + 2)
-      (metricCovDeriv (I := I) h gRef a x))
-
-noncomputable def metricCovDerivNormWith
-    (a : Nat) (h cov norm : SmoothRiemannianMetric I M) (x : M) : Real :=
-  Real.sqrt
-    (Tensor0SBundle.normSq0S (I := I) norm x (a + 2)
-      (metricCovDeriv (I := I) h cov a x))
-
-noncomputable def tensor02CovDeriv
-    (A :
-      Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
-        (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
-    (gRef : SmoothRiemannianMetric I M) :
-    (a : Nat) ->
-      Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
-        (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (a + 2) :=
-  Nat.rec
-    (motive := fun a : Nat =>
-      Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
-        (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) (a + 2))
-    A
-    (fun a Aprev => metricCovDerivStep (I := I) gRef a Aprev)
-
-noncomputable def tensor02CovDerivNormWith
-    (a : Nat)
-    (A :
-      Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
-        (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
-    (cov norm : SmoothRiemannianMetric I M) (x : M) : Real :=
-  Real.sqrt
-    (Tensor0SBundle.normSq0S (I := I) norm x (a + 2)
-      (tensor02CovDeriv (I := I) A cov a x))
-
-noncomputable def metricCovDerivNormSupOn
-    (K : Set M) (p : Nat)
-    (h gRef : SmoothRiemannianMetric I M) : Real :=
-  sSup {r : Real |
-    exists a : Nat, a <= p ∧
-      exists x : M, x ∈ K ∧
-        metricCovDerivNorm (I := I) a h gRef x = r}
-
 omit [SigmaCompactSpace M] in
 theorem covNorm_le_add
     (a : Nat) (g h gRef : SmoothRiemannianMetric I M) (x : M) :
@@ -228,18 +163,6 @@ theorem covNorm_le_add
     sub_add_cancel _ _
   rw [hcancel] at htri
   linarith [htri]
-
-def MetricCovDerivBoundOn
-    (K : Set M) (p : Nat)
-    (h gRef : SmoothRiemannianMetric I M)
-    (C : Real) : Prop :=
-  metricCovDerivNormSupOn (I := I) K p h gRef <= C
-
-def MetricCovDerivOrderBoundOn
-    (K : Set M) (a : Nat)
-    (h gRef : SmoothRiemannianMetric I M)
-    (C : Real) : Prop :=
-  forall x : M, x ∈ K -> metricCovDerivNorm (I := I) a h gRef x <= C
 
 omit [SigmaCompactSpace M] in
 theorem metricCovBound_of_pointwise
@@ -270,14 +193,6 @@ theorem metricCovBoundOne_of_orders
   · exact h0 x hx
   · exact h1 x hx
 
-def MetricCovDerivBoundsAtTimeOn
-    (K : Set M) (t0 : Real)
-    (gSeq : Nat -> Real -> SmoothRiemannianMetric I M)
-    (gRef : SmoothRiemannianMetric I M)
-    (C : Nat -> Real) : Prop :=
-  forall i p : Nat, 0 < p ->
-    MetricCovDerivBoundOn (I := I) K p (gSeq i t0) gRef (C p)
-
 omit [SigmaCompactSpace M] in
 theorem metricCovAtTime_of_pointwise
     (K : Set M) (t0 : Real)
@@ -295,22 +210,6 @@ theorem metricCovAtTime_of_pointwise
   exact
     metricCovBound_of_pointwise (I := I) K p (gSeq i t0) gRef (C p)
       (hC p) (hpoint i p hp)
-
-def MetricCovDerivBoundsOnWindow
-    (K : Set M) (β ψ : Real)
-    (gSeq : Nat -> Real -> SmoothRiemannianMetric I M)
-    (gRef : SmoothRiemannianMetric I M)
-    (C : Nat -> Real) : Prop :=
-  forall i : Nat, forall t : Real, t ∈ Set.Icc β ψ ->
-    forall p : Nat, MetricCovDerivBoundOn (I := I) K p (gSeq i t) gRef (C p)
-
-def MetricCovDerivOrderBoundOnWindow
-    (K : Set M) (β ψ : Real)
-    (gSeq : Nat -> Real -> SmoothRiemannianMetric I M)
-    (gRef : SmoothRiemannianMetric I M)
-    (a : Nat) (C : Real) : Prop :=
-  forall i : Nat, forall t : Real, t ∈ Set.Icc β ψ ->
-    MetricCovDerivOrderBoundOn (I := I) K a (gSeq i t) gRef C
 
 omit [SigmaCompactSpace M] in
 theorem metricCovOrderWindow_mono
@@ -370,12 +269,6 @@ theorem metricCovWindow_of_pointwise
   exact
     metricCovBound_of_pointwise (I := I) K p (gSeq i t) gRef (C p)
       (hC p) (hpoint i t ht p)
-
-noncomputable def metricCovCumulativeConstant
-    (C : Nat -> Real) (p : Nat) : Real :=
-  (Finset.range (p + 1)).sup' (by
-    refine ⟨0, ?_⟩
-    simp) C
 
 omit [SigmaCompactSpace M] in
 theorem metricCovBoundsWindow_of_orderBounds
@@ -1308,16 +1201,6 @@ theorem metricCov3_coord
   unfold DifferentialGeometry.Tensor.Coordinates.metricCovDeriv3ForMetricCompInFrame
   simp [slot, Function.update, cov]
   ring
-
-noncomputable def lcMetricFamily
-    (g : Real -> SmoothRiemannianMetric I M) :
-    DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real where
-  metric := g
-  connection := fun t : Real =>
-    DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) (g t)
-  metricCompatible := fun t : Real =>
-    DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isMetricCompatible
-      (I := I) (g t)
 
 omit [SigmaCompactSpace M] in
 theorem metricCovDeriv_one_component_eq_metricCovAtBase
@@ -2849,7 +2732,6 @@ theorem metricInvBasisId
   · simpa [Tensor0SBundle.identityInvMetric, Tensor0SBundle.diagonalInvMetric,
       IsLocalFrameOn.toBasisAt_coe, hinv_id] using (hinv x i j).2
 
-
 omit [SigmaCompactSpace M] in
 private theorem tensor02CovDeriv_eq_covDerivOfField_local
     (A : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
@@ -2866,8 +2748,6 @@ private theorem tensor02CovDeriv_eq_covDerivOfField_local
           (tensor02CovDeriv (I := I) A gRef a) =
         CheegerGromovCompactness.covDerivOfField (I := I) gRef A (a + 1)
       rw [ih, CheegerGromovCompactness.covDerivOfField_succ]
-
-
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Topology.Manifold
