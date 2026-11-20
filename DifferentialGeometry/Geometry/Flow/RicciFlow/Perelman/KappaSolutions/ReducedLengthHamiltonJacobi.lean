@@ -5,6 +5,7 @@ public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import Mathlib.Topology.Order.IsLUB
 public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
+public import DifferentialGeometry.Analysis.Calculus.IntervalIntegral
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientMinimizerInterior
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientTerminalBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.DynamicProgramming
@@ -83,25 +84,6 @@ local instance ReducedLengthHamiltonJacobi.instIsManifoldRealSomeENatTopM : IsMa
 private local instance : T2Space F.M := F.t2
 private local instance : SigmaCompactSpace F.M := F.sigmaCompact
 
-private theorem deriv_le_of_eventually_integral_upper_bound
-    {f L : ℝ → ℝ} {b d : ℝ} (hf : HasDerivAt f d b)
-    (hL : Continuous L)
-    (hbound : ∀ᶠ a in 𝓝[<] b, f b ≤ f a + ∫ s in a..b, L s) :
-    d ≤ L b := by
-  have hI : HasDerivAt (fun a ↦ ∫ s in a..b, L s) (-L b) b :=
-    intervalIntegral.integral_hasDerivAt_left
-      (by simp) hL.stronglyMeasurable.stronglyMeasurableAtFilter hL.continuousAt
-  have hG := hf.add hI
-  have hlim := hG.tendsto_slope.mono_left (nhdsLT_le_nhdsNE b)
-  have hnonpos : d + -L b ≤ 0 := by
-    apply le_of_tendsto hlim
-    filter_upwards [hbound, self_mem_nhdsWithin] with a ha hab
-    rw [slope_def_field]
-    apply div_nonpos_of_nonneg_of_nonpos
-    · simpa only [Pi.add_apply, intervalIntegral.integral_same, add_zero, sub_nonneg] using ha
-    · exact sub_nonpos.mpr hab.le
-  linarith
-
 theorem ancient_lCost_terminal_le_add_lRegularizedAction
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     {a b : ℝ} (ha : 0 < a) (hab : a < b)
@@ -130,7 +112,7 @@ private theorem ancient_lCost_terminal_upper_test_deriv_le
     have h := lRegularizedLagrangian_continuousOn_carrier F.S F.isSolution alpha halpha
     exact h.comp_continuous (continuous_const.prodMk continuous_id)
       (fun a ↦ by change 0 - a ^ 2 ≤ 0; nlinarith [sq_nonneg a])
-  apply deriv_le_of_eventually_integral_upper_bound hphi hlag
+  apply DifferentialGeometry.Analysis.Calculus.hasDerivAt_le_of_eventually_le_add_intervalIntegral hphi hlag
   filter_upwards [hupper.filter_mono nhdsWithin_le_nhds,
     (eventually_gt_nhds hb).filter_mono nhdsWithin_le_nhds,
     self_mem_nhdsWithin] with a haupper ha hab

@@ -2,6 +2,7 @@ module
 
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+public import DifferentialGeometry.Analysis.Integration.UniformConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointScalarContinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointScalarConvergence
 
@@ -101,50 +102,6 @@ theorem integrableOn_poleEndpoint_scalar_limit_chart
     F hcar hreg b hbmem tau q hsigma Phi R co (c := c) ha x hK hKt
   exact (hw.mul hcont).integrableOn_compact (hK.prod isCompact_Icc)
 
-omit [NeZero (Module.finrank ℝ E)] in
-private theorem tendsto_integral_mul_of_tendstoUniformlyOn_compact
-    (C : Set (E × ℝ)) (hC : IsCompact C)
-    (w : E × ℝ → ℝ) (hw : ContinuousOn w C)
-    (f : ℕ → E × ℝ → ℝ) (f₀ : E × ℝ → ℝ)
-    (hu : TendstoUniformlyOn f f₀ atTop C)
-    (hcontinuous : ∀ᶠ k in atTop, ContinuousOn (f k) C) :
-    let ν := (DifferentialGeometry.Integral.Measure.modelHaar (E := E)).prod
-      (volume : Measure ℝ)
-    Tendsto (fun k => ∫ z in C, w z * f k z ∂ν) atTop
-      (𝓝 (∫ z in C, w z * f₀ z ∂ν)) := by
-  let ν := (DifferentialGeometry.Integral.Measure.modelHaar (E := E)).prod
-    (volume : Measure ℝ)
-  have hlimCont : ContinuousOn f₀ C := hu.continuousOn hcontinuous.frequently
-  have hsourceInt : ∀ᶠ k in atTop, Integrable (fun z => w z * f k z) (ν.restrict C) :=
-    hcontinuous.mono fun _ hk => (hw.mul hk).integrableOn_compact hC
-  obtain ⟨B, hB⟩ := hC.exists_bound_of_continuousOn hlimCont
-  have hbound : ∀ᶠ k in atTop, ∀ᵐ z ∂ν.restrict C,
-      ‖w z * f k z‖ ≤ ‖w z‖ * (B + 1) := by
-    filter_upwards [Metric.tendstoUniformlyOn_iff.mp hu 1 zero_lt_one] with k hk
-    filter_upwards [ae_restrict_mem hC.measurableSet] with z hz
-    have hclose : ‖f k z - f₀ z‖ < 1 := by
-      simpa only [dist_eq_norm, norm_sub_rev] using hk z hz
-    have htriangle : ‖f k z‖ ≤ ‖f k z - f₀ z‖ + ‖f₀ z‖ := by
-      calc
-        ‖f k z‖ = ‖(f k z - f₀ z) + f₀ z‖ := by rw [sub_add_cancel]
-        _ ≤ ‖f k z - f₀ z‖ + ‖f₀ z‖ := norm_add_le _ _
-    have hfbound : ‖f k z‖ ≤ B + 1 := by
-      calc
-        ‖f k z‖ ≤ ‖f k z - f₀ z‖ + ‖f₀ z‖ := htriangle
-        _ ≤ 1 + B := add_le_add (le_of_lt hclose) (hB z hz)
-        _ = B + 1 := add_comm _ _
-    rw [norm_mul]
-    exact mul_le_mul_of_nonneg_left hfbound (norm_nonneg _)
-  have hintegrable : Integrable (fun z => ‖w z‖ * (B + 1)) (ν.restrict C) :=
-    (hw.norm.mul continuousOn_const).integrableOn_compact hC
-  have hlimit : ∀ᵐ z ∂ν.restrict C,
-      Tendsto (fun k => w z * f k z) atTop (𝓝 (w z * f₀ z)) := by
-    filter_upwards [ae_restrict_mem hC.measurableSet] with z hz
-    exact tendsto_const_nhds.mul (hu.tendsto_at hz)
-  exact tendsto_integral_filter_of_dominated_convergence
-    (fun z => ‖w z‖ * (B + 1))
-    (hsourceInt.mono fun _ hk => hk.aestronglyMeasurable) hbound hintegrable hlimit
-
 theorem tendsto_integral_poleEndpoint_scalar_chart
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
     {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
@@ -174,7 +131,14 @@ theorem tendsto_integral_poleEndpoint_scalar_chart
     PointedCGHMaps.eventually_continuousOn_poleEndpoint_scalar_in_chart
       F hcar hreg b hbmem tau q hsigma Phi (co.φ ∘ rho)
       (co.strictMono.tendsto_atTop.comp hrho) x hK hKt (c := c) ha
-  exact tendsto_integral_mul_of_tendstoUniformlyOn_compact C hC w hw f f₀ hu hcontinuous
+  let ν := (DifferentialGeometry.Integral.Measure.modelHaar (E := E)).prod
+    (volume : Measure ℝ)
+  have hmain := DifferentialGeometry.Analysis.tendsto_integral_mul_of_tendstoUniformlyOn
+    (μ := ν) (s := C) (w := w) (f := f₀) (g := fun _ => (1 : ℝ))
+    (f_k := f) (g_k := fun _ _ => (1 : ℝ)) hC hw hu
+    (tendsto_const_nhds.tendstoUniformlyOn_const C) hcontinuous
+    (Eventually.of_forall fun _ => continuousOn_const (c := (1 : ℝ)) (s := C))
+  simpa only [mul_one] using hmain.2.2
 
 end HalfLineMetricConvergenceData
 

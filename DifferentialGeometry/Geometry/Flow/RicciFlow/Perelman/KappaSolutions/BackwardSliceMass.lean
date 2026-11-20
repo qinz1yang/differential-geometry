@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Topology.Order.MonotoneConvergence
+public import DifferentialGeometry.Analysis.Order.AntitoneLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardSliceSequence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedVolumeNormalization
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ShrinkerMass
@@ -31,21 +32,6 @@ import all Mathlib.Topology.Order.Real
 open Filter Set
 open scoped Topology ENNReal
 
-private theorem tendsto_antitoneOn_mul_atTop {V : ℝ → ℝ≥0∞}
-    (hV : AntitoneOn V (Ioi 0)) {tau : ℕ → ℝ}
-    (htau : ∀ i, 0 < tau i) (hescape : Tendsto tau atTop atTop)
-    {a : ℝ} (ha : 0 < a) :
-    Tendsto (fun i => V (tau i * a)) atTop (𝓝 (⨅ t : Ioi (0 : ℝ), V t)) := by
-  have hm : Antitone (fun t : Ioi (0 : ℝ) => V t) :=
-    fun x y hxy => hV x.property y.property hxy
-  have hesc : Tendsto (fun i => (⟨tau i * a, mul_pos (htau i) ha⟩ : Ioi (0 : ℝ)))
-      atTop atTop := by
-    apply tendsto_atTop.mpr
-    intro b
-    filter_upwards [(hescape.atTop_mul_const ha).eventually_ge_atTop (b : ℝ)] with i hi
-    exact hi
-  exact (tendsto_atTop_iInf hm).comp hesc
-
 private theorem eventually_antitoneOn_mul_le {V : ℝ → ℝ≥0∞}
     (hV : AntitoneOn V (Ioi 0)) {tau : ℕ → ℝ}
     (htau : ∀ i, 0 < tau i) (hescape : Tendsto tau atTop atTop)
@@ -53,7 +39,7 @@ private theorem eventually_antitoneOn_mul_le {V : ℝ → ℝ≥0∞}
     (hb : (⨅ t : Ioi (0 : ℝ), V t) < b) :
     ∀ᶠ i in atTop, ∀ θ ∈ Ici a,
       (⨅ t : Ioi (0 : ℝ), V t) ≤ V (tau i * θ) ∧ V (tau i * θ) < b := by
-  have hlim := tendsto_antitoneOn_mul_atTop hV htau hescape ha
+  have hlim := DifferentialGeometry.Analysis.Order.tendsto_antitoneOn_mul_atTop hV htau hescape ha
   filter_upwards [hlim.eventually (gt_mem_nhds hb)] with i hi
   intro θ hθ
   have hp : 0 < tau i * θ := mul_pos (htau i) (ha.trans_le hθ)
@@ -113,7 +99,7 @@ theorem intrinsicReducedVolume_tendsto_mul_atTop_of_antitone
     {a : ℝ} (ha : 0 < a) :
     Tendsto (fun i => intrinsicReducedVolume S T p (tau i * a))
       atTop (𝓝 (asymptoticReducedVolume S T p)) :=
-  tendsto_antitoneOn_mul_atTop hmono htau hescape ha
+  DifferentialGeometry.Analysis.Order.tendsto_antitoneOn_mul_atTop hmono htau hescape ha
 
 theorem eventually_intrinsicReducedVolume_mul_lt_of_antitone
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (p : M)

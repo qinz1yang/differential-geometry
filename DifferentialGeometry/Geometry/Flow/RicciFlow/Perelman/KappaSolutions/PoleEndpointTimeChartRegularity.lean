@@ -110,17 +110,6 @@ theorem ae_locallyLipschitzOn_poleEndpoint_redLength_limit_time_slice
   exact hlip.restrict.comp
     ((LipschitzWith.prodMk_right y).lipschitzOnWith.mapsToRestrict hmap).locallyLipschitz
 
-private theorem ae_differentiableAt_slices_of_locallyLipschitzOn
-    {f : ℝ × E → ℝ} {W : Set E} {a c a' c' : ℝ}
-    (hW : IsOpen W) (haa : a < a') (hcc : c' < c)
-    (hlip : LocallyLipschitzOn (Icc a c ×ˢ W) f) :
-    ∀ᵐ z ∂(volume.restrict (Ioc a' c')).prod
-        ((DifferentialGeometry.Integral.Measure.modelHaar (E := E)).restrict W),
-      DifferentiableAt ℝ (fun t : ℝ => f (t, z.2)) z.1 ∧
-      DifferentiableAt ℝ (fun y : E => f (z.1, y)) z.2 := by
-  exact DifferentialGeometry.Analysis.ae_differentiableAt_slices_of_locallyLipschitzOn
-    (f := f) hW haa hcc hlip
-
 theorem ae_differentiableAt_poleEndpoint_redLength_limit_slices
     [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
@@ -144,7 +133,7 @@ theorem ae_differentiableAt_poleEndpoint_redLength_limit_slices
         ((DifferentialGeometry.Integral.Measure.modelHaar (E := E)).restrict W),
       DifferentiableAt ℝ (fun t : ℝ => ell ((extChartAt I x).symm z.2, t)) z.1 ∧
       DifferentiableAt ℝ (fun y : E => ell ((extChartAt I x).symm y, z.1)) z.2 := by
-  exact ae_differentiableAt_slices_of_locallyLipschitzOn
+  exact DifferentialGeometry.Analysis.ae_differentiableAt_slices_of_locallyLipschitzOn
     (f := fun v : ℝ × E => ell ((extChartAt I x).symm v.2, v.1)) hW haa hcc
     (locallyLipschitzOn_poleEndpoint_redLength_limit_time_chart
       F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ ha hbase
