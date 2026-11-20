@@ -11238,7 +11238,6 @@ public import DifferentialGeometry.Geometry.Fibration.BorderWitness
 public import DifferentialGeometry.Geometry.Fibration.BorderWitnessApplications
 public import DifferentialGeometry.Geometry.Fibration.CenteredComparison
 public import DifferentialGeometry.Geometry.Fibration.ChainConstruction
-public import DifferentialGeometry.Geometry.Fibration.CircleBaseFibreCharts
 public import DifferentialGeometry.Geometry.Fibration.CircleFibreSaturation
 public import DifferentialGeometry.Geometry.Fibration.CircleFibreType
 public import DifferentialGeometry.Geometry.Fibration.CircleGram

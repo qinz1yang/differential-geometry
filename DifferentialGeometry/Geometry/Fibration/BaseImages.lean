@@ -332,6 +332,24 @@ theorem restricted_fiber_eq_stage_fiber (C : StageChain P.toLocalChartAtlas Kj �
     (C.markedBase st) (gafStagePlateau P.toLocalChartAtlas st) (C.theta_injOn R st)
     (fun p _ _ => C.factor st p) hw₀
 
+theorem finalBase_circle_point_chart (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
+    (R : RoughStratumCharts C) {y : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
+    (hy : y ∈ C.finalBase 0) :
+    ∃ (j : P.toLocalChartFamily.circle.finite_centres.toFinset)
+      (ψ : ℝ² → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
+      ContDiffOn ℝ ∞ ψ (ball 0 (11 / 2 * 1)) ∧ ∃ b ∈ ball (0 : ℝ²) (11 / 2 * 1),
+        ψ b = y ∧ ((ρ j.1)⁻¹ • gafCircleVector P.toLocalChartAtlas j) y = b := by
+  obtain ⟨j, hj⟩ := mem_iUnion.mp (C.finalBase_circle_cover hy)
+  obtain ⟨ψ, hψ, -, hout⟩ := C.finalBase_circle_chart R j
+  exact ⟨j, ψ, hψ, _, (hout y ⟨hy, hj⟩).1, (hout y ⟨hy, hj⟩).2, rfl⟩
+
+theorem rf_circle_stage_point (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
+    (R : RoughStratumCharts C) {p : X} (hp : p ∈ C.carrier 0) :
+    {q | q ∈ C.carrier 0 ∧ (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.E q) =
+        C.laterTransport 0 (C.stageMap 0 p)} =
+      {q | q ∈ C.carrier 0 ∧ C.stageMap 0 q = C.stageMap 0 p} :=
+  C.restricted_fiber_eq_stage_fiber R 0 hp.2
+
 end StageChain
 
 end DifferentialGeometry.Geometry.Collapse
