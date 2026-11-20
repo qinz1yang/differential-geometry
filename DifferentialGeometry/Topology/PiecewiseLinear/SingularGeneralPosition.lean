@@ -573,6 +573,11 @@ theorem exists_small_simplicialMap_self_transverse_of_fiber_encard_le_two
 def doublePointSet {X Y : Type*} (f : X → Y) (P : Set X) : Set Y :=
   {y | ∃ x ∈ P, ∃ z ∈ P, x ≠ z ∧ f x = y ∧ f z = y}
 
+theorem doublePointSet_mono {X Y : Type*} {f : X → Y} {P Q : Set X} (hQ : Q ⊆ P) :
+    doublePointSet f Q ⊆ doublePointSet f P := by
+  rintro y ⟨x, hx, z, hz, hxz, hxy, hzy⟩
+  exact ⟨x, hQ hx, z, hQ hz, hxz, hxy, hzy⟩
+
 theorem isCompact_doublePointSet_of_isLocallyInjective
     {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] [T2Space Y]
     {P : Set X} (hP : IsCompact P) {f : X → Y} (hf : ContinuousOn f P)

@@ -7,6 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceTwistedSingularSet
 public import DifferentialGeometry.Topology.PiecewiseLinear.NormalCrossingTransport
+public import DifferentialGeometry.Topology.PiecewiseLinear.SingularNormalForm.Defs
 
 @[expose] public section
 

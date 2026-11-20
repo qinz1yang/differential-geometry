@@ -6,7 +6,7 @@ Authors: DifferentialGeometry contributors
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Matching
-public import DifferentialGeometry.Topology.PiecewiseLinear.SingularNormalForm
+public import DifferentialGeometry.Topology.PiecewiseLinear.SingularNormalForm.Defs
 public import DifferentialGeometry.Topology.PiecewiseLinear.OneManifold
 
 @[expose] public section
@@ -232,16 +232,21 @@ variable {M : Type u} [TopologicalSpace M]
   {D : SingularTwoCell M} {BdM B : Set M}
 
 open Classical in
-theorem IsNormalSingularCell.exists_normalSingularCellData
-    (h : IsNormalSingularCell D BdM B) :
+theorem exists_normalSingularCellData
+    (hlocallyInjective : ∀ x ∈ D.domain, ∃ U ∈ 𝓝[D.domain] x, Set.InjOn D U)
+    (hfiber_le_two : ∀ y, (D.domain ∩ D ⁻¹' {y}).encard ≤ 2)
+    (hboundary_image_subset : Set.range D.boundary ⊆ B)
+    (himage_inter_boundary : D '' D.domain ∩ BdM = Set.range D.boundary)
+    (hdoublePointSet_triangulated : D.HasTriangulatedDoublePointSet BdM)
+    (hcrossing : D.HasNormalDoubleCrossings BdM) :
     Nonempty (NormalSingularCellData D BdM B) := by
-  obtain ⟨P, T, G, hfinite, hfaces, hmanifold, hspace, hboundary⟩ :=
-    h.doublePointSet_triangulated
+  obtain ⟨P, T, G, hfinite, hfaces, hmanifold, hspace, hmapBoundary⟩ :=
+    hdoublePointSet_triangulated
   exact ⟨{
-    locallyInjective := h.locallyInjective
-    fiber_le_two := h.fiber_le_two
-    boundary_image_subset := h.boundary_image_subset
-    image_inter_boundary := h.image_inter_boundary
+    locallyInjective := hlocallyInjective
+    fiber_le_two := hfiber_le_two
+    boundary_image_subset := hboundary_image_subset
+    image_inter_boundary := himage_inter_boundary
     singularSet := {
       carrier := P
       piece := T
@@ -250,8 +255,8 @@ theorem IsNormalSingularCell.exists_normalSingularCellData
       faces_subset := hfaces
       isManifoldWithBoundary := hmanifold
       map_space := hspace
-      map_boundary := hboundary }
-    crossing := h.crossing }⟩
+      map_boundary := hmapBoundary }
+    crossing := hcrossing }⟩
 
 namespace NormalSingularCellData
 

@@ -22,6 +22,20 @@ def HasPLNormalDoubleCrossingAt {E F : Type*} [NormedAddCommGroup E] [NormedSpac
   (y ∈ B ∧ ∃ M : Set F, HasPLBoundaryDoubleCrossingAt f P M y) ∨
     (y ∉ B ∧ HasPLDoubleCrossingAt f P y)
 
+theorem HasPLNormalDoubleCrossingAt.postcomp_openPartialHomeomorph
+    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ E]
+    [FiniteDimensional ℝ F] {f : E → F} {P : Set E} {B : Set F} {y : F}
+    (h : HasPLNormalDoubleCrossingAt f P B y) (e : OpenPartialHomeomorph F F)
+    (he : IsPiecewiseAffineOn e e.source) (hf : MapsTo f P e.source) (hy : y ∈ e.source) :
+    HasPLNormalDoubleCrossingAt (e ∘ f) P (e '' (e.source ∩ B)) (e y) := by
+  rcases h with ⟨hyB, M, hcross⟩ | ⟨hyB, hcross⟩
+  · refine Or.inl ⟨⟨y, ⟨hy, hyB⟩, rfl⟩, e '' (e.source ∩ M), ?_⟩
+    exact hcross.postcomp_openPartialHomeomorph e he hf
+  · refine Or.inr ⟨?_, hcross.postcomp_openPartialHomeomorph e he hf⟩
+    rintro ⟨z, ⟨hz, hzB⟩, hzy⟩
+    exact hyB ((e.injOn hz hy hzy) ▸ hzB)
+
 namespace SingularTwoCell
 
 variable {M : Type u} [TopologicalSpace M]
