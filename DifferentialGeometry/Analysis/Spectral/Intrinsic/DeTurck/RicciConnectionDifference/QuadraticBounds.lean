@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.LowOrderDecomposition
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.FibreBounds.SectionComparison
 
 @[expose] public section
 
