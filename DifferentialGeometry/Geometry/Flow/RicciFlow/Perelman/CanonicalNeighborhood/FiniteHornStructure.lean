@@ -1687,7 +1687,7 @@ theorem bounded_curvature_at_distance {kappa sigma : ℝ} {Phi : ℝ → ℝ}
       ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
         BoundedAtDistance X ∧ TerminalDerivativeBounds X := by
   obtain ⟨epsBound, hepsBound, hbound⟩ := exists_boundedAtDistance.{u} hkappa
-  obtain ⟨epsDeriv, hepsDeriv, hderiv⟩ := exists_terminalDerivativeBounds_of_boundedAtDistance.{u} hkappa
+  obtain ⟨epsDeriv, hepsDeriv, hderiv⟩ := exists_terminalDerivativeBounds_of_boundedAtDistance.{u}
   refine ⟨min epsBound epsDeriv, lt_min hepsBound hepsDeriv, ?_⟩
   intro eps heps hle X
   have hb := hbound eps heps (hle.trans (min_le_left _ _)) sigma hsigma Phi hPhi X

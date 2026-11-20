@@ -22,7 +22,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 private theorem exists_eventually_curvDerivNorm_le_on_scalar_sublevel
-    {kappa : ℝ} (hkappa : 0 < kappa) :
+    {kappa : ℝ} :
     ∃ epsStar : ℝ, 0 < epsStar ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
         ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
@@ -31,7 +31,7 @@ private theorem exists_eventually_curvDerivNorm_le_on_scalar_sublevel
               (X.term i).S.scalar 0 p ≤ A →
                 curvDerivNorm (I := Topology.Manifold.ThreeSpaceModel) m ((X.term i).S.base.metric 0) p ≤ B := by
   obtain ⟨epsStar, hepsStar, B, hB, hmain⟩ :=
-    exists_curvDerivNorm_bound_at_terminal_scalar_scale.{u} hkappa
+    exists_curvDerivNorm_bound_at_terminal_scalar_scale.{u}
   refine ⟨epsStar, hepsStar, ?_⟩
   intro eps heps hle sigma hsigma Phi hPhi X A m
   refine ⟨B m * max A 1 * Real.sqrt (max A 1) ^ m,
@@ -88,7 +88,7 @@ private theorem exists_prefix_curvDerivNorm_bound {eps kappa sigma : ℝ} {Phi :
     · subst i
       exact (hc p).trans (le_max_right _ _)
 
-theorem exists_curvDerivNorm_le_on_scalar_sublevel {kappa : ℝ} (hkappa : 0 < kappa) :
+theorem exists_curvDerivNorm_le_on_scalar_sublevel {kappa : ℝ} :
     ∃ epsStar : ℝ, 0 < epsStar ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
         ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
@@ -97,7 +97,7 @@ theorem exists_curvDerivNorm_le_on_scalar_sublevel {kappa : ℝ} (hkappa : 0 < k
               (X.term i).S.scalar 0 p ≤ A →
                 curvDerivNorm (I := Topology.Manifold.ThreeSpaceModel) m ((X.term i).S.base.metric 0) p ≤ B := by
   obtain ⟨epsStar, hepsStar, htail⟩ :=
-    exists_eventually_curvDerivNorm_le_on_scalar_sublevel hkappa
+    exists_eventually_curvDerivNorm_le_on_scalar_sublevel
   refine ⟨epsStar, hepsStar, ?_⟩
   intro eps heps hle sigma hsigma Phi hPhi X A m
   obtain ⟨B, hB, hb⟩ := htail eps heps hle sigma hsigma Phi hPhi X A m
@@ -108,20 +108,20 @@ theorem exists_curvDerivNorm_le_on_scalar_sublevel {kappa : ℝ} (hkappa : 0 < k
   · exact (hc i hi p).trans (le_max_right _ _)
   · exact (hN i (le_of_not_gt hi) p hp).trans (le_max_left _ _)
 
-theorem exists_terminalDerivativeBounds_of_boundedAtDistance {kappa : ℝ} (hkappa : 0 < kappa) :
+theorem exists_terminalDerivativeBounds_of_boundedAtDistance {kappa : ℝ} :
     ∃ epsStar : ℝ, 0 < epsStar ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
         ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
             BoundedAtDistance X → TerminalDerivativeBounds X := by
-  obtain ⟨epsStar, hepsStar, hbound⟩ := exists_curvDerivNorm_le_on_scalar_sublevel hkappa
+  obtain ⟨epsStar, hepsStar, hbound⟩ := exists_curvDerivNorm_le_on_scalar_sublevel
   refine ⟨epsStar, hepsStar, ?_⟩
   intro eps heps hle sigma hsigma Phi hPhi X hb rho hrho m
   obtain ⟨A, hA⟩ := hb rho hrho
   obtain ⟨B, _, hB⟩ := hbound eps heps hle sigma hsigma Phi hPhi X A m
   exact ⟨B, fun i p hp => hB i p (hA i p hp)⟩
 
-theorem exists_curvDerivNorm_bound_on_terminal_ball {kappa : ℝ} (hkappa : 0 < kappa) :
+theorem exists_curvDerivNorm_bound_on_terminal_ball {kappa : ℝ} :
     ∃ epsStar rho : ℝ, 0 < epsStar ∧ 0 < rho ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
         ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
@@ -129,8 +129,8 @@ theorem exists_curvDerivNorm_bound_on_terminal_ball {kappa : ℝ} (hkappa : 0 < 
             ∃ B : ℝ, 0 ≤ B ∧ ∀ i, ∀ y : (X.term i).M,
               Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y ≤ rho →
                 curvDerivNorm (I := Topology.Manifold.ThreeSpaceModel) m ((X.term i).S.base.metric 0) y ≤ B := by
-  obtain ⟨e₁, he₁, hsublevel⟩ := exists_curvDerivNorm_le_on_scalar_sublevel hkappa
-  obtain ⟨e₂, c, _, he₂, hc, _, hprop⟩ := canonical_neighborhood_local_propagation hkappa
+  obtain ⟨e₁, he₁, hsublevel⟩ := exists_curvDerivNorm_le_on_scalar_sublevel
+  obtain ⟨e₂, c, _, he₂, hc, _, hprop⟩ := canonical_neighborhood_local_propagation
   refine ⟨min e₁ e₂, c / Real.sqrt 2, lt_min he₁ he₂, by positivity, ?_⟩
   intro eps heps hle sigma hsigma Phi hPhi X m
   obtain ⟨B, hB, hb⟩ := hsublevel eps heps (hle.trans (min_le_left _ _))

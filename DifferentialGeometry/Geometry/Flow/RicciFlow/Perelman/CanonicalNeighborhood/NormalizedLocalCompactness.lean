@@ -114,7 +114,7 @@ theorem exists_terminal_bidirectional_pairwise_metric_approximation_within_radiu
                           (X.term (f l)).basepoint r)
                         eta p Ψ.symm ((X.term (f l)).S.base.metric 0)
                           ((X.term (f k)).S.base.metric 0)) := by
-  obtain ⟨epsSub, hepsSub, hsublevel⟩ := exists_curvDerivNorm_le_on_scalar_sublevel hkappa
+  obtain ⟨epsSub, hepsSub, hsublevel⟩ := exists_curvDerivNorm_le_on_scalar_sublevel
   obtain ⟨epsNC, hepsNC, hnc⟩ := exists_terminalSliceNoncollapsed.{u} hkappa
   refine ⟨min epsSub epsNC, lt_min hepsSub hepsNC, ?_⟩
   intro eps heps hle' sigma hsigma Phi hPhi X rho hrho hinner
@@ -194,7 +194,7 @@ theorem exists_terminal_pairwise_metric_approximation_of_not_boundedAtDistance
                         eta p Ψ ((X.term (f k)).S.base.metric 0)
                           ((X.term (f l)).S.base.metric 0)) := by
   obtain ⟨e₁, he₁, hpairs⟩ := exists_terminal_pairwise_metric_approximation_within_radius hkappa
-  obtain ⟨e₂, r₀, he₂, hr₀, hsmall⟩ := exists_curvDerivNorm_bound_on_terminal_ball hkappa
+  obtain ⟨e₂, r₀, he₂, hr₀, hsmall⟩ := exists_curvDerivNorm_bound_on_terminal_ball
   refine ⟨min e₁ e₂, lt_min he₁ he₂, ?_⟩
   intro eps heps hle sigma hsigma Phi hPhi X hnot
   obtain ⟨C, _, hc⟩ := hsmall eps heps (hle.trans (min_le_right _ _))

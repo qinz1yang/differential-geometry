@@ -132,7 +132,6 @@ theorem exists_jetLocalBound_of_seedCollapse (a b : ℕ)
       (I := Topology.Manifold.ThreeSpaceModel) Topology.Manifold.finrank_threeSpace_eq_three hseed hcollapse) hgap heta hpb
 
 theorem highCurvatureDerivativePullback_of_scalar_nonpositive (a b : ℕ) {eta : ℝ}
-    (heta : 0 < eta)
     (hneg : ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
       [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
       [T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel M)] (T : ℝ) (hT : 0 < T)
@@ -140,7 +139,7 @@ theorem highCurvatureDerivativePullback_of_scalar_nonpositive (a b : ℕ) {eta :
       ∀ t ∈ Set.Ioo 0 T, ∀ x : M, S.scalar t x ≤ 0) :
     HighCurvatureDerivativePullback.{u} a b eta := by
   intro M _ _ _ _ _ _ _ T hT S _ _
-  obtain ⟨Q0, hQ0, hmain⟩ := derivativePullback_inner_of_nonpositive_scalar heta S
+  obtain ⟨Q0, hQ0, hmain⟩ := derivativePullback_inner_of_nonpositive_scalar S
     (hneg M T hT S)
   exact ⟨Q0, hQ0, fun x t ht hQ y hy => by
     obtain ⟨hpos, kappa, P, hP, hbase, hle⟩ := hmain x t ht hQ y hy

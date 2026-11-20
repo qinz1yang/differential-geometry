@@ -22,14 +22,14 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
 theorem exists_eventually_curvDerivNorm_le_of_terminal_scalar_le
-    {kappa : ℝ} (hkappa : 0 < kappa) :
+    {kappa : ℝ} :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
       ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
         ∀ A : ℝ, ∀ m : ℕ, ∃ C : ℝ,
           ∀ X : NormalizedSequence.{u} eps kappa sigma Phi, ∀ᶠ i in atTop,
             ∀ y : (X.term i).M, (X.term i).S.scalar 0 y ≤ A →
               curvDerivNorm (I := Topology.Manifold.ThreeSpaceModel) m ((X.term i).S.base.metric 0) y ≤ C := by
-  obtain ⟨epsStar, hepsStar, hprop⟩ := exists_uniform_recentered_backward_curvature_bound hkappa
+  obtain ⟨epsStar, hepsStar, hprop⟩ := exists_uniform_recentered_backward_curvature_bound
   refine ⟨epsStar, hepsStar, ?_⟩
   intro eps heps hle sigma hsigma Phi hPhi A m
   obtain ⟨r, delta, K, hr, hdelta, hK, hbound⟩ := hprop eps heps hle sigma hsigma Phi hPhi A

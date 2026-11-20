@@ -102,13 +102,13 @@ theorem exists_closedOpenLocalPropagation_of_modelBound [I.Boundaryless]
         hbnd hHd hJ hgood hsbar hL hmem
 
 theorem exists_closedOpenLocalPropagation [I.Boundaryless]
-    (hdim : Module.finrank ℝ E = 3) {kappa : ℝ} (hkappa : 0 < kappa) :
+    (hdim : Module.finrank ℝ E = 3) {kappa : ℝ} :
     ∃ CStar : ℝ, 0 ≤ CStar ∧ 0 < localPropagationRadius CStar ∧
       localPropagationRadius CStar ≤ 1 / 20 ∧
       ClosedOpenLocalPropagation.{u, uE, uH} I kappa
         (localPropagationRadius CStar) (4 * Real.sqrt 3) :=
   exists_closedOpenLocalPropagation_of_modelBound hdim
-    (KappaSolutions.ancientKappa_modelCurvatureBoundNearBase hdim hkappa)
+    (KappaSolutions.ancientKappa_modelCurvatureBoundNearBase hdim)
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

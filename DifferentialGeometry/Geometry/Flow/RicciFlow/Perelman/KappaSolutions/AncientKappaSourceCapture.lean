@@ -83,7 +83,6 @@ theorem metricSourceCapture_of_convergesOn
   exact ⟨z, hsrc hz, hzy⟩
 
 theorem exists_ancientKappa_fixed_kappa_compactness_captured {kappa : ℝ}
-    (hkappa : 0 < kappa)
     (X : ℕ → PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval)
     (hX : ∀ i, IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa (X i))
     (hbase : ∀ i, PointedFlowScalarAtBase (I := Topology.Manifold.ThreeSpaceModel) (X i) 1) :
@@ -92,7 +91,7 @@ theorem exists_ancientKappa_fixed_kappa_compactness_captured {kappa : ℝ}
         PointedFlowScalarAtBase (I := Topology.Manifold.ThreeSpaceModel) L 1 ∧
         ∃ F : PointedRiemannianConvergenceMaps (I := Topology.Manifold.ThreeSpaceModel) ((ancientFlowSequence X).atTime 0)
           (L.atTime (I := Topology.Manifold.ThreeSpaceModel) 0) f, MetricSourceCapture F ∧ ConvergesOn F L.S := by
-  refine ancientKappa_fixed_kappa_compactness_of_capture hkappa X hX hbase ?_
+  refine ancientKappa_fixed_kappa_compactness_of_capture X hX hbase ?_
   intro L f F hL hconv
   have h0 : (0 : ℝ) ∈ ancientTimeInterval.carrier := by
     rw [ancientTimeInterval_carrier]

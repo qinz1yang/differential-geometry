@@ -26,7 +26,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 theorem ancientKappa_modelCurvatureBoundNearBase (hdim : Module.finrank ℝ E = 3)
-    {kappa : ℝ} (_hkappa : 0 < kappa) :
+    {kappa : ℝ} :
     ModelCurvatureBoundNearBase.{u, uE, uH} I kappa := by
   obtain ⟨C, hC, hbound⟩ :=
     exists_normalized_klim_local_curvature_constants.{u, uE, uH} (I := I) hdim kappa

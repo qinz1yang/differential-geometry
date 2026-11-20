@@ -21,8 +21,7 @@ universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
-theorem exists_parabolic_curvature_bound_at_terminal_scalar_scale {kappa : ℝ}
-    (hkappa : 0 < kappa) :
+theorem exists_parabolic_curvature_bound_at_terminal_scalar_scale {kappa : ℝ} :
     ∃ epsStar c C : ℝ, 0 < epsStar ∧ 0 < c ∧ 0 < C ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
         ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
@@ -33,7 +32,7 @@ theorem exists_parabolic_curvature_bound_at_terminal_scalar_scale {kappa : ℝ}
                   ∀ y ∈ riemannianClosedBallOf ((X.term i).S.base.metric 0) p (c / Real.sqrt Q),
                     Real.sqrt (FlowMetricBall.rmNormSq (X.term i).S t y) ≤ C * Q := by
   obtain ⟨epsStar, c, C, hepsStar, hc, hC, hprop⟩ :=
-    canonical_neighborhood_local_propagation.{u} hkappa
+    canonical_neighborhood_local_propagation.{u}
   refine ⟨epsStar, c / 3, 4 * C, hepsStar, by positivity, by positivity, ?_⟩
   intro eps heps hle sigma hsigma Phi hPhi X
   obtain ⟨S0, hS0, hsmall⟩ :=
@@ -103,8 +102,7 @@ theorem exists_parabolic_curvature_bound_at_terminal_scalar_scale {kappa : ℝ}
   exact hb.trans (by linarith only [mul_le_mul_of_nonneg_left hLQ hC.le,
     mul_le_mul_of_nonneg_left herror hC.le])
 
-theorem exists_curvDerivNorm_bound_at_terminal_scalar_scale {kappa : ℝ}
-    (hkappa : 0 < kappa) :
+theorem exists_curvDerivNorm_bound_at_terminal_scalar_scale {kappa : ℝ} :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∃ B : ℕ → ℝ, (∀ m, 0 ≤ B m) ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
         ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
@@ -113,7 +111,7 @@ theorem exists_curvDerivNorm_bound_at_terminal_scalar_scale {kappa : ℝ}
               ∀ m : ℕ, curvDerivNorm (I := Topology.Manifold.ThreeSpaceModel) m ((X.term i).S.base.metric 0) p ≤
                 B m * Q * Real.sqrt Q ^ m := by
   obtain ⟨epsStar, c, C, hepsStar, hc, hC, hprop⟩ :=
-    exists_parabolic_curvature_bound_at_terminal_scalar_scale.{u} hkappa
+    exists_parabolic_curvature_bound_at_terminal_scalar_scale.{u}
   let B : ℕ → ℝ := fun m =>
     shiLocalUniformBound 3 m (C * c) (c * Real.sqrt C / (4 * Real.exp (9 * C * c))) *
       C / Real.sqrt c ^ m
@@ -160,7 +158,7 @@ theorem exists_curvDerivNorm_bound_at_terminal_scalar_scale {kappa : ℝ}
   rw [div_pow]
   field_simp
 
-theorem exists_curvDerivNorm_bound_on_terminal_cylinder {kappa : ℝ} (hkappa : 0 < kappa) :
+theorem exists_curvDerivNorm_bound_on_terminal_cylinder {kappa : ℝ} :
     ∃ epsStar tau r : ℝ, 0 < epsStar ∧ 0 < tau ∧ 0 < r ∧
       ∃ B : ℕ → ℝ, (∀ m, 0 ≤ B m) ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
@@ -172,7 +170,7 @@ theorem exists_curvDerivNorm_bound_on_terminal_cylinder {kappa : ℝ} (hkappa : 
               ∀ y ∈ riemannianClosedBallOf ((X.term i).S.base.metric 0) (X.term i).basepoint r,
                 curvDerivNorm m ((X.term i).S.base.metric t) y ≤ B m := by
   obtain ⟨epsStar, c, C, hepsStar, hc, hC, hprop⟩ :=
-    exists_parabolic_curvature_bound_at_terminal_scalar_scale.{u} hkappa
+    exists_parabolic_curvature_bound_at_terminal_scalar_scale.{u}
   let B : ℕ → ℝ := fun m =>
     shiLocalUniformBound 3 m (C * (c / 4))
       ((c / (4 * Real.exp (9 * C * c))) * Real.sqrt C /

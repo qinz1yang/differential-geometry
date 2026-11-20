@@ -145,7 +145,7 @@ theorem local_propagation_of_modelBound
     simpa only [mul_assoc] using hh
   exact X.local_propagation_of_bounds hPhi i hCStar.le hi hbnd hs z
 
-theorem canonical_neighborhood_local_propagation {kappa : ℝ} (hkappa : 0 < kappa) :
+theorem canonical_neighborhood_local_propagation {kappa : ℝ} :
     ∃ epsStar c C : ℝ, 0 < epsStar ∧ 0 < c ∧ 0 < C ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
         ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
@@ -160,9 +160,9 @@ theorem canonical_neighborhood_local_propagation {kappa : ℝ} (hkappa : 0 < kap
                     C * (L + (Phi (4 * X.scale i * L) + Phi 0) / X.scale i) := by
   exact local_propagation_of_modelBound
     (KappaSolutions.ancientKappa_modelCurvatureBoundNearBase
-      (I := Topology.Manifold.ThreeSpaceModel) (by simp [ThreeSpace]) hkappa)
+      (I := Topology.Manifold.ThreeSpaceModel) (by simp [ThreeSpace]))
 
-theorem eventually_scalar_le_of_edist_tendsto_zero {kappa : ℝ} (hkappa : 0 < kappa) :
+theorem eventually_scalar_le_of_edist_tendsto_zero {kappa : ℝ} :
     ∃ epsStar : ℝ, 0 < epsStar ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
         ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
@@ -173,7 +173,7 @@ theorem eventually_scalar_le_of_edist_tendsto_zero {kappa : ℝ} (hkappa : 0 < k
               Tendsto (fun i => riemannianEDistOf ((X.term i).S.base.metric (s i))
                 (z i) (y i)) atTop (𝓝 0) →
               ∀ᶠ i in atTop, (X.term i).S.scalar (s i) (y i) ≤ 4 * (1 + A) := by
-  obtain ⟨epsStar, c, C, hepsStar, hc, _, hprop⟩ := canonical_neighborhood_local_propagation hkappa
+  obtain ⟨epsStar, c, C, hepsStar, hc, _, hprop⟩ := canonical_neighborhood_local_propagation
   refine ⟨epsStar, hepsStar, ?_⟩
   intro eps heps hle sigma hsigma Phi hPhi X s z y A hs hA hd
   have hAnonneg : 0 ≤ A := by
@@ -194,7 +194,7 @@ theorem eventually_scalar_le_of_edist_tendsto_zero {kappa : ℝ} (hkappa : 0 < k
       ⟨by linarith [div_pos hc hL], le_rfl⟩⟩
   exact ((hi (s i) hsi (z i)).2 (y i) (s i) hmem).2.1.trans (by linarith)
 
-theorem eventually_edist_gt_of_scalar_tendsto_atTop {kappa : ℝ} (hkappa : 0 < kappa) :
+theorem eventually_edist_gt_of_scalar_tendsto_atTop {kappa : ℝ} :
     ∃ epsStar c : ℝ, 0 < epsStar ∧ 0 < c ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
         ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
@@ -206,7 +206,7 @@ theorem eventually_edist_gt_of_scalar_tendsto_atTop {kappa : ℝ} (hkappa : 0 < 
               ∀ᶠ i in atTop,
                 ENNReal.ofReal (c / Real.sqrt (1 + A)) <
                   riemannianEDistOf ((X.term i).S.base.metric (s i)) (z i) (y i) := by
-  obtain ⟨epsStar, c, C, hepsStar, hc, _, hprop⟩ := canonical_neighborhood_local_propagation hkappa
+  obtain ⟨epsStar, c, C, hepsStar, hc, _, hprop⟩ := canonical_neighborhood_local_propagation
   refine ⟨epsStar, c, hepsStar, hc, ?_⟩
   intro eps heps hle sigma hsigma Phi hPhi X s z y A hs hA hy
   filter_upwards [hprop eps heps hle sigma hsigma Phi hPhi X, hs, hA,

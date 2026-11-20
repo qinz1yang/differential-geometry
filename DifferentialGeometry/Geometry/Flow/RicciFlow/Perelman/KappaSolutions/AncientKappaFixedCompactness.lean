@@ -93,7 +93,6 @@ theorem exists_ancientKappa_fixed_kappa_convergesOn {kappa : ℝ}
   exact ⟨hsub, hk0 i hik, hi⟩
 
 theorem ancientKappa_fixed_kappa_compactness_of_capture {kappa : ℝ}
-    (_hkappa : 0 < kappa)
     (X : ℕ → PointedFlowData.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel) ancientTimeInterval)
     (hX : ∀ i, IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa (X i))
     (hbase : ∀ i, PointedFlowScalarAtBase (I := Topology.Manifold.ThreeSpaceModel) (X i) 1)
@@ -111,7 +110,7 @@ theorem ancientKappa_fixed_kappa_compactness_of_capture {kappa : ℝ}
     exists_ancientKappa_fixed_kappa_convergesOn X hX hbase
   exact ⟨L, f, hf, hanc, hbaseL, F, hcapture L f F hanc hconv, hconv⟩
 
-private theorem chapter25_fixed_kappa_compactness_slot {kappa : ℝ} (hkappa : 0 < kappa)
+private theorem chapter25_fixed_kappa_compactness_slot {kappa : ℝ}
     (X : ℕ → PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
     (hX : ∀ i, IsAncientKappaSolution kappa (X i))
     (hbase : ∀ i, PointedFlowScalarAtBase (X i) 1)
@@ -126,7 +125,7 @@ private theorem chapter25_fixed_kappa_compactness_slot {kappa : ℝ} (hkappa : 0
         ∃ F : PointedRiemannianConvergenceMaps
           (({ interval := fun _ => ancientTimeInterval, term := X } : FlowSequence).atTime 0)
           (L.atTime 0) f, MetricSourceCapture F ∧ ConvergesOn F L.S :=
-  ancientKappa_fixed_kappa_compactness_of_capture hkappa X hX hbase hcapture
+  ancientKappa_fixed_kappa_compactness_of_capture X hX hbase hcapture
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 

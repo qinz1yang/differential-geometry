@@ -20,7 +20,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
   PointedFlowData.t2TangentBundle
 
-theorem exists_high_curvature_geodesic_tail {kappa : ℝ} (hkappa : 0 < kappa) :
+theorem exists_high_curvature_geodesic_tail {kappa : ℝ} :
     ∃ epsStar c : ℝ, 0 < epsStar ∧ 0 < c ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
         ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
@@ -37,7 +37,7 @@ theorem exists_high_curvature_geodesic_tail {kappa : ℝ} (hkappa : 0 < kappa) :
                   Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) (γ t) (γ v) = |t - v|) ∧
                 (X.term i).S.scalar 0 (γ s) = 2 ∧
                 (∀ t ∈ Ioc s L, 2 < (X.term i).S.scalar 0 (γ t)) ∧ c < L - s := by
-  obtain ⟨epsStar, c, C, hepsStar, hc, _, hprop⟩ := canonical_neighborhood_local_propagation hkappa
+  obtain ⟨epsStar, c, C, hepsStar, hc, _, hprop⟩ := canonical_neighborhood_local_propagation
   refine ⟨epsStar, c / Real.sqrt 3, hepsStar, by positivity, ?_⟩
   intro eps heps hle sigma hsigma Phi hPhi X
   filter_upwards [hprop eps heps hle sigma hsigma Phi hPhi X] with i hi

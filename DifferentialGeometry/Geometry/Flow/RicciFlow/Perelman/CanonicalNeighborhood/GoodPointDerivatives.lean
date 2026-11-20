@@ -475,8 +475,8 @@ def goodPointConst (n : ℕ) (clap C1 C2 K : ℝ) : ℝ :=
     (clap * (C2 * sourceCurvatureBound n K) +
       2 * (n : ℝ) ^ 4 * sourceCurvatureBound n K ^ 2)
 
-theorem goodPointConst_nonneg {n : ℕ} {clap C1 C2 K : ℝ} (_hclap : 0 ≤ clap) (hC1 : 0 ≤ C1)
-    (_hC2 : 0 ≤ C2) (hK : 0 ≤ K) : 0 ≤ goodPointConst n clap C1 C2 K := by
+theorem goodPointConst_nonneg {n : ℕ} {clap C1 C2 K : ℝ} (hC1 : 0 ≤ C1)
+    (hK : 0 ≤ K) : 0 ≤ goodPointConst n clap C1 C2 K := by
   have hK0 : 0 ≤ sourceCurvatureBound n K := (sourceCurvatureBound_pos n hK).le
   have h1 : (0 : ℝ) ≤ (n : ℝ) ^ 2 * (C1 * sourceCurvatureBound n K) := by positivity
   exact le_trans h1 (le_max_left _ _)
@@ -509,7 +509,7 @@ theorem goodPointBoundsOn_of_modelCurvatureBound
   obtain ⟨C2, hC20, hC2⟩ := hshi 2 2 K0 (Real.sqrt K0) (by norm_num) hK0pos hsqrtK0
   set CStar := goodPointConst (Module.finrank ℝ E) clap C1 C2 K with hCStardef
   have hCStar_nonneg : 0 ≤ CStar :=
-    goodPointConst_nonneg hclap hC10 hC20 hK0
+    goodPointConst_nonneg hC10 hK0
   refine ⟨CStar, hCStar_nonneg, ?_⟩
   intro M _ _ _ _ _ _ _ _ T hT S hS x t eps heps0 heps4 hgood
   obtain ⟨W⟩ := isGoodPoint_mono (I := I) heps4 (by norm_num) hgood

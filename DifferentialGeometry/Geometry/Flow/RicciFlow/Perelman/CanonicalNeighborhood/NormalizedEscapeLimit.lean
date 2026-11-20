@@ -30,7 +30,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
-private theorem abs_scalar_tendsto_atTop_of_escaping_curves {kappa : ℝ} (hkappa : 0 < kappa) :
+private theorem abs_scalar_tendsto_atTop_of_escaping_curves {kappa : ℝ} :
     ∃ epsStar : ℝ, 0 < epsStar ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
         ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
@@ -52,7 +52,7 @@ private theorem abs_scalar_tendsto_atTop_of_escaping_curves {kappa : ℝ} (hkapp
                       (fun n => (maps.partialDiffeomorph n).symm (γ n t)) atTop (𝓝 (g t))) →
                     Tendsto (fun t => |metricScalarAt L.metric (g t)|)
                       (comap (Subtype.val : Ico 0 rho → ℝ) (𝓝 rho)) atTop := by
-  obtain ⟨epsStar, c, hepsStar, hc, hsep⟩ := eventually_edist_gt_of_scalar_tendsto_atTop hkappa
+  obtain ⟨epsStar, c, hepsStar, hc, hsep⟩ := eventually_edist_gt_of_scalar_tendsto_atTop
   refine ⟨epsStar, hepsStar, ?_⟩
   intro eps heps hle sigma hsigma Phi hPhi X f hf p hp rho ell hell γ hdist L maps C hcanonical
     g hstay hconv
@@ -92,7 +92,7 @@ private theorem abs_scalar_tendsto_atTop_of_escaping_curves {kappa : ℝ} (hkapp
   have hreal : d ≤ rho - t := (ENNReal.ofReal_le_ofReal_iff (sub_nonneg.mpr t.property.2.le)).mp hle'
   exact (not_le.mpr ht) hreal
 
-theorem not_tendsto_edist_zero_of_scalar_tendsto_atTop {kappa : ℝ} (hkappa : 0 < kappa) :
+theorem not_tendsto_edist_zero_of_scalar_tendsto_atTop {kappa : ℝ} :
     ∃ epsStar : ℝ, 0 < epsStar ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
         ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
@@ -106,7 +106,7 @@ theorem not_tendsto_edist_zero_of_scalar_tendsto_atTop {kappa : ℝ} (hkappa : 0
                 ∀ x : L.M, ¬ Tendsto (fun n => riemannianEDistOf
                   ((X.term (f n)).S.base.metric 0) (p n) (maps.partialDiffeomorph n x))
                     atTop (𝓝 0) := by
-  obtain ⟨epsStar, hepsStar, hbound⟩ := eventually_scalar_le_of_edist_tendsto_zero hkappa
+  obtain ⟨epsStar, hepsStar, hbound⟩ := eventually_scalar_le_of_edist_tendsto_zero
   refine ⟨epsStar, hepsStar, ?_⟩
   intro eps heps hle sigma hsigma Phi hPhi X f hf p hp L maps C hcanonical x hd
   have hc := DifferentialGeometry.CheegerGromovCompactness.pointedScalar_tendsto_of_metricCG_canonical_domains C hcanonical x
@@ -201,7 +201,7 @@ private theorem scalar_remaining_length_lower_bound_of_escaping_curves {r : ℝ}
   rw [mul_pow, Real.sq_sqrt hRpos.le] at hsq
   simpa only [mul_comm] using hsq
 
-theorem exists_isometric_curve_with_missing_endpoint {kappa : ℝ} (hkappa : 0 < kappa)
+theorem exists_isometric_curve_with_missing_endpoint {kappa : ℝ}
     {A : ℝ} (hA : 0 ≤ A) :
     ∃ epsStar c : ℝ, 0 < epsStar ∧ 0 < c ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
@@ -255,8 +255,8 @@ theorem exists_isometric_curve_with_missing_endpoint {kappa : ℝ} (hkappa : 0 <
                         (comap (Subtype.val : Ico 0 rho → ℝ) (𝓝 rho)) atTop ∧
                       ∀ t : Ico 0 rho, 2 < metricScalarAt L.metric (g t) →
                         A ^ 2 ≤ metricScalarAt L.metric (g t) * (rho - t) ^ 2 := by
-  obtain ⟨epsGeo, c, hepsGeo, hc, hgeo⟩ := exists_high_curvature_geodesic_tail hkappa
-  obtain ⟨epsScalar, hepsScalar, hescape⟩ := abs_scalar_tendsto_atTop_of_escaping_curves hkappa
+  obtain ⟨epsGeo, c, hepsGeo, hc, hgeo⟩ := exists_high_curvature_geodesic_tail
+  obtain ⟨epsScalar, hepsScalar, hescape⟩ := abs_scalar_tendsto_atTop_of_escaping_curves
   obtain ⟨epsDistance, hepsDistance, hlength⟩ :=
     scalar_remaining_length_lower_bound_of_escaping_curves hA
   refine ⟨min epsGeo (min epsScalar epsDistance), c,
@@ -441,7 +441,7 @@ theorem exists_terminal_pointed_limit_with_missing_endpoint_of_not_boundedAtDist
                             dist q (g t : UniformSpace.Completion L.M) ^ 2 := by
   obtain ⟨epsLocal, hepsLocal, hlocal⟩ :=
     exists_terminal_pointed_convergence_of_not_boundedAtDistance hkappa
-  obtain ⟨epsCurve, c, hepsCurve, hc, hcurve⟩ := exists_isometric_curve_with_missing_endpoint hkappa hA
+  obtain ⟨epsCurve, c, hepsCurve, hc, hcurve⟩ := exists_isometric_curve_with_missing_endpoint hA
   refine ⟨min epsLocal epsCurve, c, lt_min hepsLocal hepsCurve, hc, ?_⟩
   intro eps heps hle sigma hsigma Phi hPhi X hnot
   obtain ⟨f, hf, F, r, hr, hrT, L, maps, C, hcanonical, htargets, hmetrics,

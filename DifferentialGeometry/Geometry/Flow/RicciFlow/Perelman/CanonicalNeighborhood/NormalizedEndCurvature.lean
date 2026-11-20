@@ -194,7 +194,7 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.normalized_end_curvatu
   nlinarith only [mul_le_mul_of_nonneg_left hsqrt (by positivity : 0 ≤ 2 * a),
     mul_le_mul_of_nonneg_right hac hs.le]
 
-theorem exists_parabolic_curvature_bound_on_normalized_end {kappa : ℝ} (hkappa : 0 < kappa) :
+theorem exists_parabolic_curvature_bound_on_normalized_end {kappa : ℝ} :
     ∃ epsStar a tau C : ℝ, 0 < epsStar ∧ 0 < a ∧ a ≤ 1 / 2 ∧ 0 < tau ∧ 0 < C ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
         ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
@@ -247,7 +247,7 @@ theorem exists_parabolic_curvature_bound_on_normalized_end {kappa : ℝ} (hkappa
                     (maps.partialDiffeomorph i (x n : L.M)) (2 * a / Real.sqrt (Q n)),
                     Real.sqrt (FlowMetricBall.rmNormSq (X.term (f i)).S t y) ≤ C * Q n := by
   obtain ⟨epsStar, c, C, hepsStar, hc, hC, hprop⟩ :=
-    exists_parabolic_curvature_bound_at_terminal_scalar_scale.{u} hkappa
+    exists_parabolic_curvature_bound_at_terminal_scalar_scale.{u}
   let a : ℝ := min (1 / 2) (c / 4)
   have ha : 0 < a := lt_min (by norm_num) (by positivity)
   have ha1 : a ≤ 1 / 2 := min_le_left _ _

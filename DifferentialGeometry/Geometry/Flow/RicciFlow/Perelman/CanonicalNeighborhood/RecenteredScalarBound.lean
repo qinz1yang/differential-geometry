@@ -42,7 +42,7 @@ theorem recentered_source_bound {kappa sigma : ℝ} {Phi : ℝ → ℝ}
   have hshell : BoundedAtDistanceShell.{u} kappa sigma Phi :=
     ⟨epsBound, hBound, fun eps heps hle X => hbounded eps heps hle sigma hsigma Phi hPhi X⟩
   obtain ⟨epsLocal, c, C, hLocal, hc, _, hprop⟩ :=
-    canonical_neighborhood_local_propagation.{u} hkappa
+    canonical_neighborhood_local_propagation.{u}
   have hlocal : TerminalLocalPropagationBound.{u} kappa c := by
     refine ⟨epsLocal, hLocal, ?_⟩
     intro eps heps hle sigma hsigma Phi hPhi X

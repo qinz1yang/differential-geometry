@@ -148,7 +148,7 @@ theorem exists_nonnegative_local_backward_limit {kappa : ℝ} (hkappa : 0 < kapp
                   metricDerivNormSupOn K p ((S (rho i)).base.metric t) (g t)
                     (L.metric.restrictOpen V) < eta := by
   obtain ⟨epsCyl, tau, r, hepsCyl, htau, hr, B, hB, hprop⟩ :=
-    exists_curvDerivNorm_bound_on_terminal_cylinder.{u} hkappa
+    exists_curvDerivNorm_bound_on_terminal_cylinder.{u}
   obtain ⟨epsNC, hepsNC, hnc⟩ := exists_terminalSliceNoncollapsed.{u} hkappa
   refine ⟨min epsCyl epsNC, tau, r, lt_min hepsCyl hepsNC, htau, hr, ?_⟩
   intro eps heps hle sigma hsigma Phi hPhi X

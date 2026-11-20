@@ -250,7 +250,7 @@ theorem exists_terminalCurvatureRescaledSequence_metric_limit_of_not_boundedAtDi
                   0 ≤ metricRm04StandardAt P.limit.metric y v w w v) ∧
                 ∃ kappa' : ℝ, 0 < kappa' ∧ MetricNoncollapsed P.limit kappa' univ := by
   obtain ⟨epsJet, hepsJet, B, hB, hjet⟩ :=
-    exists_curvDerivNorm_bound_at_terminal_scalar_scale.{u} hkappa
+    exists_curvDerivNorm_bound_at_terminal_scalar_scale.{u}
   obtain ⟨epsNC, hepsNC, hncAll⟩ := exists_terminalSliceNoncollapsed.{u} hkappa
   refine ⟨min epsJet epsNC, lt_min hepsJet hepsNC, ?_⟩
   intro eps heps hle' sigma hsigma Phi hPhi X hfail
@@ -394,7 +394,7 @@ theorem exists_terminalCurvatureRescaledSequence_noncompact_metric_limit_of_not_
   obtain ⟨e₀, he₀, hlimit⟩ :=
     exists_terminalCurvatureRescaledSequence_metric_limit_of_not_boundedAtDistance.{u} hkappa
   obtain ⟨e₁, c, C, he₁, hc, _, hprop⟩ :=
-    exists_parabolic_curvature_bound_at_terminal_scalar_scale.{u} hkappa
+    exists_parabolic_curvature_bound_at_terminal_scalar_scale.{u}
   refine ⟨min e₀ e₁, lt_min he₀ he₁, ?_⟩
   intro eps heps hle sigma hsigma Phi hPhi X hfail
   obtain ⟨D, hD, f, hf, x, r, hQ, hQone, hr, hlarge, hQr, hcontrol,

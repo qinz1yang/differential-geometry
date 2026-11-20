@@ -343,7 +343,7 @@ theorem exists_local_backward_limit_on_normalized_end {kappa : ℝ} (hkappa : 0 
                 |Geometry.Metric.metricDistance (H n) (C n a) (C n b) - Geometry.Metric.metricDistance P.metric a b| < eta := by
   obtain ⟨epsFlow, hepsFlow, hflow⟩ := exists_terminal_rescaled_local_backward_limit.{u} hkappa
   obtain ⟨epsEnd, a, tau0, C0, hepsEnd, ha, _, _, _, hend⟩ :=
-    exists_parabolic_curvature_bound_on_normalized_end.{u} hkappa
+    exists_parabolic_curvature_bound_on_normalized_end.{u}
   refine ⟨min epsFlow epsEnd, lt_min hepsFlow hepsEnd, ?_⟩
   intro eps heps hle sigma hsigma Phi hPhi X f hf L maps conv hcanonical hcomp W hW
   let _ : PathConnectedSpace W := hW

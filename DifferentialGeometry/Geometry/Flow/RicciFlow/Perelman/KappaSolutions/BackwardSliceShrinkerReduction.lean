@@ -40,8 +40,7 @@ local instance backwardSliceShrinkerReductionTangentT2 :
 
 theorem exists_backward_slice_asymptotic_shrinker_of_antitone_compactness_rigidity
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
-    (_hdim : 2 ≤ Module.finrank ℝ E)
-    (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (_hescape : Tendsto tau atTop atTop)
+    (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i)
     (h : ∃ (q : ℕ → F.M) (p : F.M),
       AntitoneOn (intrinsicReducedVolume F.S 0 p) (Set.Ioi 0) ∧
       backwardSliceApproximateMetricCompactness F hF tau htau q ∧

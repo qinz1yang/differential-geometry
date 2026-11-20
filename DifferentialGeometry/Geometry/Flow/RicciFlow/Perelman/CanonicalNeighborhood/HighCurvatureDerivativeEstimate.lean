@@ -104,7 +104,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   {D : RealTimeInterval}
 
 theorem derivativePullback_inner_of_nonpositive_scalar {a b : ℕ} {eta : ℝ}
-    (_heta : 0 < eta)
     (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D)
     (hneg : ∀ t ∈ D.regular, ∀ x : M, S.scalar t x ≤ 0) :
     ∃ Q0 : ℝ, 0 < Q0 ∧ ∀ x t, t ∈ D.regular → Q0 ≤ S.scalar t x →

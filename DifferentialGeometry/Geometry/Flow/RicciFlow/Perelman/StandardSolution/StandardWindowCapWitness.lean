@@ -67,7 +67,7 @@ theorem exists_window_cap_spatialCanonicalWitness_of_standard_close {ε Θ r : �
   have hρ0 : 0 ≤ max ρ 0 := le_max_right _ _
   intro Q T hT g hclose z hz C2 hC2 hgrad
   have hTp : T ∈ Icc 0 Θp := ⟨hT.1, hT.2.trans (le_max_left _ _)⟩
-  obtain ⟨W0, hW0, hM0, c0, d0, hcd0⟩ := hstd Q z.val T hTp hz.le
+  obtain ⟨W0, hW0, hM0, c0, _, _⟩ := hstd Q z.val T hTp hz.le
   have hR1 : 1 ≤ metricScalarAt (Q.val.metric T) z.val :=
     Q.val.one_le_scalar T (Q.mem_domain_of_mem_Icc hΘp1 hTp) z.val
   have hsR : 1 ≤ Real.sqrt (metricScalarAt (Q.val.metric T) z.val) := Real.one_le_sqrt.mpr hR1
@@ -139,7 +139,7 @@ theorem exists_window_cap_spatialCanonicalWitness_of_standard_close {ε Θ r : �
   have hfr : IsPreconnected (frontier W'.domain.carrier) := by
     rw [hdom, ← Geometry.Operator.partialDiffeomorph_image_frontier_of_subset_source F
       W0.domain.compact.isClosed hdomsrc himg]
-    exact (W0.isPreconnected_frontier_of_alternative_eq_cap hcd0).image _
+    exact (Geometry.Neck.SpatialLocalCap.isPreconnected_frontier c0).image _
       (F.contMDiffOn_toFun.continuousOn.mono ((frontier_subset_closure).trans
         (W0.domain.compact.isClosed.closure_subset.trans hdomsrc)))
   have hCw : 2 * Cs ≤ 1000 * Cs := by linarith

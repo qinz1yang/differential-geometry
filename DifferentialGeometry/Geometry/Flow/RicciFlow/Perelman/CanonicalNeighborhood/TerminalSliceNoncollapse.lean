@@ -41,7 +41,7 @@ theorem exists_terminalSliceNoncollapsed {kappa : ℝ} (hkappa : 0 < kappa) :
   obtain ⟨epsStar, hepsStar, hcyl⟩ :=
     exists_isParabolicallyRmControlled_of_isSpatiallyRmControlled_at_base
       (KappaSolutions.ancientKappa_modelCurvatureBoundNearBase.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel)
-        (by simp [ThreeSpace]) hkappa)
+        (by simp [ThreeSpace]))
   refine ⟨epsStar, hepsStar, fun Phi hPhi => ?_⟩
   obtain ⟨lam, hlam, hlam1, hshrink⟩ := hcyl Phi hPhi
   have hK : 0 < modelNoncollapseFactor * kappa := mul_pos modelNoncollapseFactor_pos hkappa

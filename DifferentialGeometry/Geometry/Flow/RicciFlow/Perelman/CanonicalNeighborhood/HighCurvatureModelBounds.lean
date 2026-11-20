@@ -210,7 +210,7 @@ theorem no_selected_countersequence {kappa sigma : ℝ} {Phi : ℝ → ℝ}
       ¬ Nonempty (SelectedCountersequence.{u} eps kappa sigma Phi) := by
   obtain ⟨e1, he1, h1⟩ := bounded_curvature_at_distance.{u} hkappa hsigma hPhi
   obtain ⟨e2, he2, h2⟩ := terminal_limit_global_bound.{u} hkappa hsigma hPhi
-  obtain ⟨e3, he3, h3⟩ := first_backward_slab.{u} hkappa hsigma hPhi
+  obtain ⟨e3, he3, h3⟩ := first_backward_slab.{u} hsigma hPhi
   obtain ⟨e4, he4, h4⟩ := ancient_extension.{u} hkappa hsigma hPhi
   refine ⟨min (min e1 e2) (min e3 e4), lt_min (lt_min he1 he2) (lt_min he3 he4), ?_⟩
   intro eps hp hp1 he ⟨X⟩
@@ -545,7 +545,7 @@ theorem smooth_canonical_neighborhood :
   simpa only [RealTimeInterval.closedOpen, interior_Icc, interior_Ico] using
     interior_mono W.window_mem
 
-theorem fixed_kappa_compactness {kappa : ℝ} (hkappa : 0 < kappa)
+theorem fixed_kappa_compactness {kappa : ℝ}
     (X : ℕ → PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
     (hX : ∀ i, IsAncientKappaSolution kappa (X i))
     (hbase : ∀ i, PointedFlowScalarAtBase (X i) 1) :
@@ -556,7 +556,7 @@ theorem fixed_kappa_compactness {kappa : ℝ} (hkappa : 0 < kappa)
           (({ interval := fun _ => ancientTimeInterval, term := X } : FlowSequence).atTime 0)
           (L.atTime 0) f, MetricSourceCapture F ∧ ConvergesOn F L.S := by
   exact DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.exists_ancientKappa_fixed_kappa_compactness_captured
-    hkappa X hX hbase
+    X hX hbase
 
 theorem high_curvature_derivatives (a b : ℕ) :
     ∃ C eta : ℝ, 0 < C ∧ 0 < eta ∧

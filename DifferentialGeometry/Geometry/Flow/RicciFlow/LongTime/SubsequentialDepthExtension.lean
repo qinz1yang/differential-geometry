@@ -24,8 +24,8 @@ namespace ObservedHistory
 def subsequentialDepthExtensionResidualWithFineRecords
     {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (ε C1 C2 : ℝ)
-    (Ctime _Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ)
-    (_Cb _Rn _ζ _δ₀ : ℝ≥0 → ℕ → ℝ) (_m₀ : ℝ≥0 → ℕ → ℕ) (a₀ : ℝ) : Prop :=
+    (Ctime : ℝ≥0) (T₀ Qt : ℕ → ℝ)
+    (a₀ : ℝ) : Prop :=
   (SurgeryParamCompat q 2) ∧
   ∀ records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q,
     (∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : CutoffParameters,
@@ -63,7 +63,7 @@ theorem driver_and_depth_residual_of_subsequential_depth_extension_residual {P :
     (hHI0 : ∀ n x, InFixedHamiltonIveyRegion ((F.tower.history n).initialMetric 0) a₀ x ∧
       -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x)
     (hT₀δ : ∀ (n : ℕ) (s : ℝ), T₀ n ≤ s → q.delta s ≤ 1 / ((n : ℝ) + 1))
-    (h : subsequentialDepthExtensionResidualWithFineRecords F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀) :
+    (h : subsequentialDepthExtensionResidualWithFineRecords F q ε C1 C2 Ctime T₀ Qt a₀) :
     HgwResE4 F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀ :=
   ⟨h.1, hDrvJ_of_drvRes2 hε hεX hεN hεle hC2 hanti hder hfresh records hfine ha₀ hHI0 hT₀δ
       (h.2 records hfine ha₀ hHI0 hT₀δ),

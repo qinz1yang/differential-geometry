@@ -43,7 +43,7 @@ theorem exists_noncompact_backwardExtension_of_not_boundedAtDistance
   obtain ⟨e₀, he₀, hterminal⟩ := exists_noncompact_terminalLimit_of_not_boundedAtDistance.{u} hkappa
   obtain ⟨e₁, he₁, hbackward⟩ := exists_backward_extension_of_model_curvature_bound
     (KappaSolutions.ancientKappa_modelCurvatureBoundNearBase
-      (I := Topology.Manifold.ThreeSpaceModel) (by simp [ThreeSpace]) hkappa) hsigma hPhi
+      (I := Topology.Manifold.ThreeSpaceModel) (by simp [ThreeSpace])) hsigma hPhi
   refine ⟨min e₀ e₁, lt_min he₀ he₁, fun eps heps hle X hfail => ?_⟩
   obtain ⟨D, hD, f, hf, x, r, hQ, hr, hlarge, hQr, hcontrol, L, hnoncompact, hupper⟩ :=
     hterminal eps heps (hle.trans (min_le_left _ _)) sigma hsigma Phi hPhi X hfail

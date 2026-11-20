@@ -22,7 +22,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
 theorem exists_uniform_recentered_backward_curvature_bound
-    {kappa : ℝ} (hkappa : 0 < kappa) :
+    {kappa : ℝ} :
     ∃ epsStar : ℝ, 0 < epsStar ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
         ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
@@ -36,7 +36,7 @@ theorem exists_uniform_recentered_backward_curvature_bound
                   (X.term i).S.scalar v y ≤ C ∧
                     Real.sqrt (FlowMetricBall.rmNormSq (X.term i).S v y) ≤ C := by
   obtain ⟨epsStar, c, K, hepsStar, hc, hK, hprop⟩ :=
-    canonical_neighborhood_local_propagation.{u} hkappa
+    canonical_neighborhood_local_propagation.{u}
   refine ⟨epsStar, hepsStar, ?_⟩
   intro eps heps hle sigma hsigma Phi hPhi A
   let L0 := 1 + max A (6 * Phi 0)

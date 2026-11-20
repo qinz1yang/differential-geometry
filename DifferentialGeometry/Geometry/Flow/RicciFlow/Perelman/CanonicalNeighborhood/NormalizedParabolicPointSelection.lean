@@ -22,8 +22,7 @@ universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
-theorem exists_parabolic_point_selection_of_not_boundedAtDistance {kappa : ℝ}
-    (hkappa : 0 < kappa) :
+theorem exists_parabolic_point_selection_of_not_boundedAtDistance {kappa : ℝ} :
     ∃ epsStar tau C : ℝ, 0 < epsStar ∧ 0 < tau ∧ 0 < C ∧
       ∀ eps : ℝ, 0 < eps → eps ≤ epsStar → ∀ sigma : ℝ, 0 < sigma →
         ∀ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
@@ -40,7 +39,7 @@ theorem exists_parabolic_point_selection_of_not_boundedAtDistance {kappa : ℝ}
                     Geometry.Metric.metricDistance ((X.term (f i)).S.base.metric 0) (x i) y ≤ r i →
                       Real.sqrt (FlowMetricBall.rmNormSq (X.term (f i)).S t y) ≤ C * Q i := by
   obtain ⟨epsStar, c, C, hepsStar, hc, hC, hprop⟩ :=
-    exists_parabolic_curvature_bound_at_terminal_scalar_scale.{u} hkappa
+    exists_parabolic_curvature_bound_at_terminal_scalar_scale.{u}
   refine ⟨epsStar, c / 2, 2 * C, hepsStar, by positivity, by positivity, ?_⟩
   intro eps heps hle sigma hsigma Phi hPhi X hfail
   obtain ⟨D, hD, f, hf, x, r, hr, hQ, hQr, hcontrol⟩ :=
