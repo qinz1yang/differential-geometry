@@ -23,7 +23,7 @@ theorem halfSpaceScale_comp {δ δ' : ℝ} (hδ : 0 < δ) (hδ' : 0 < δ') (s : 
     DifferentialGeometry.Topology.Manifold.halfSpaceOneLift ((δ * δ') * s.1 0)
   rw [halfSpaceScale_coord, mul_assoc]
 
-theorem shrinkHalfCollar_apply_of_le {N : Type*} [TopologicalSpace N] {H : Type*}
+private theorem shrinkHalfCollar_apply_of_le {N : Type*} [TopologicalSpace N] {H : Type*}
     [TopologicalSpace H] {J : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin 3)) H} [ChartedSpace H N]
     {δ δ' : ℝ} (hδ : 0 < δ) (hδ' : 0 < δ')
     (c : PartialDiffeomorph halfCollarModel J (Torus × EuclideanHalfSpace 1) N ∞)
@@ -57,7 +57,7 @@ theorem isCompact_image_closedRadius {N : Type*} [TopologicalSpace N] {H : Type*
   exact hp.image_of_continuousOn (ψ.contMDiffOn.continuousOn.mono
     (fun p hp => h3 (by change ‖p.1.down‖ ≤ 2 at hp; change ‖p.1.down‖ ≤ 3; linarith)))
 
-theorem shrinkHalfCollar_notMem_of_le {N : Type*} [TopologicalSpace N] {H : Type*}
+private theorem shrinkHalfCollar_notMem_of_le {N : Type*} [TopologicalSpace N] {H : Type*}
     [TopologicalSpace H] {J : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin 3)) H} [ChartedSpace H N]
     {δ δ' : ℝ} (hδ : 0 < δ) (hδ' : 0 < δ') (hδδ' : δ' ≤ δ)
     (c : PartialDiffeomorph halfCollarModel J (Torus × EuclideanHalfSpace 1) N ∞) {K : Set N}
@@ -158,5 +158,30 @@ theorem exists_fibreRelativeWidth {W : CompactCarrier.{u}} (G : RawGraphPresenta
     fun j => hcut (Sum.inr j), fun j => ?_⟩
   exact shrinkHalfCollar_target_subset_compl hδ hδ1 (G.external.source_eq j)
     (shrinkHalfCollar_notMem_of_le hδ₂ hδ hδδ₂ (G.external.collar j) (hav₂ j))
+
+theorem exists_regularFibreTube_relativeWidth {W : CompactCarrier.{u}}
+    (G : RawGraphPresentation W) (i : Fin G.components.count) :
+    ∃ (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) G.cutCarrier.model
+        (PlaneLift.{u} × Circle) G.cutCarrier.Carrier ∞)
+      (h3 : {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 3} ⊆ φ.source)
+      (hI : φ.target ⊆ G.cutCarrier.interior),
+      φ.target ⊆ G.components.piece i ∧
+      ∃ (δ : ℝ) (hδ : 0 < δ), δ ≤ 1 ∧
+        (∀ j, (shrinkHalfCollar hδ (G.pairing.leftCollar j)).target ⊆
+          (φ '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 2})ᶜ) ∧
+        (∀ j, (shrinkHalfCollar hδ (G.pairing.rightCollar j)).target ⊆
+          (φ '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 2})ᶜ) ∧
+        (∀ j, (shrinkHalfCollar hδ (G.cutExternal.collar j)).target ⊆
+          (φ '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 2})ᶜ) ∧
+        (∀ j, (shrinkHalfCollar hδ (G.external.collar j)).target ⊆
+          (G.transportRegularFibreTube φ h3 hI ''
+            {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 2})ᶜ) := by
+  obtain ⟨β, φ, hβ, hsource, htarget, -⟩ := (G.fibration i).exists_openSaturatedRegularFibreTube
+  have h3 : {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 3} ⊆ φ.source := by
+    intro p hp
+    rw [hsource]
+    exact ⟨hβ hp, mem_univ p.2⟩
+  have hI : φ.target ⊆ G.cutCarrier.interior := fun x hx => (htarget hx).2
+  exact ⟨φ, h3, hI, fun x hx => (htarget hx).1, exists_fibreRelativeWidth G φ h3 hI⟩
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
