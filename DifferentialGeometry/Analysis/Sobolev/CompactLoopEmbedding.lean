@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.PiLp
-public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleParameterNorm
+public import DifferentialGeometry.Analysis.Sobolev.AddCircle.SupNorm
 public import DifferentialGeometry.Topology.LoopSpace.Loops
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 import all Mathlib.Algebra.CharZero.Defs
