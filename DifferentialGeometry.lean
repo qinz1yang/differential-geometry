@@ -27157,6 +27157,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.GeneralP
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.GeneralPositionInDoubleRelativeHalfSpaceCollar
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.InnermostDisk
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.InteriorTwoSided
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.InteriorTwoSided.Defs
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.LemmaThree
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.LemmaTwo
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.LemmaTwoBuffered

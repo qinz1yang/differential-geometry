@@ -5,7 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryCrossingChart
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.InteriorTwoSided.Defs
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.NormalCell
 
 @[expose] public section
@@ -18,19 +18,30 @@ universe u
 
 def HasPLTwoSidedDoubleCrossingAt {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] (f : E → F) (P : Set E) (y : F) : Prop :=
-  ∃ (a b : E) (A B : Set E), a ∈ A ∧ b ∈ B ∧ f a = y ∧ f b = y ∧
-    A ⊆ P ∧ B ⊆ P ∧ Disjoint A B ∧ A ∈ 𝓝[P] a ∧ B ∈ 𝓝[P] b ∧
-      IsPLHomeomorphOn f A (f '' A) ∧ IsPLHomeomorphOn f B (f '' B) ∧
-        HasPLTwoSidedCrossingAt (f '' A) (f '' B) y ∧ ∀ᶠ z in 𝓝 y, P ∩ f ⁻¹' {z} ⊆ A ∪ B
+  ∃ (a b : E) (A B : Set E), (PLTwoSidedDoubleCrossingData.mk a b A B).properties f P y
+
+theorem hasPLTwoSidedDoubleCrossingAt_iff_exists_properties {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {f : E → F} {P : Set E} {y : F} :
+    HasPLTwoSidedDoubleCrossingAt f P y ↔
+      ∃ d : PLTwoSidedDoubleCrossingData E, d.properties f P y := by
+  constructor
+  · rintro ⟨a, b, A, B, h⟩
+    exact ⟨PLTwoSidedDoubleCrossingData.mk a b A B, h⟩
+  · rintro ⟨⟨a, b, A, B⟩, h⟩
+    exact ⟨a, b, A, B, h⟩
 
 theorem HasPLTwoSidedDoubleCrossingAt.hasPLDoubleCrossingAt {E F : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
     {f : E → F} {P : Set E} {y : F} (hc : HasPLTwoSidedDoubleCrossingAt f P y) :
     HasPLDoubleCrossingAt f P y := by
-  obtain ⟨a, b, A, B, haA, hbB, hfa, hfb, hAP, hBP, hdisj, hAnhds, hBnhds, hfA, hfB,
-    hcross, hfiber⟩ := hc
-  exact ⟨a, b, A, B, haA, hbB, hfa, hfb, hAP, hBP, hdisj, hAnhds, hBnhds, hfA, hfB,
-    hcross.hasPLCrossingAt, hfiber⟩
+  obtain ⟨d, hd⟩ := (hasPLTwoSidedDoubleCrossingAt_iff_exists_properties).mp hc
+  exact ⟨d.first, d.second, d.firstSheet, d.secondSheet,
+    d.first_mem_firstSheet hd, d.second_mem_secondSheet hd, d.first_apply_eq hd,
+    d.second_apply_eq hd, d.firstSheet_subset hd, d.secondSheet_subset hd,
+    d.disjoint_sheets hd, d.firstSheet_mem_nhdsWithin hd, d.secondSheet_mem_nhdsWithin hd,
+    d.isPLHomeomorphOn_firstSheet hd, d.isPLHomeomorphOn_secondSheet hd,
+    (d.hasPLTwoSidedCrossingAt_images hd).hasPLCrossingAt, d.eventually_fiber_subset_union hd⟩
 
 theorem mem_frontier_of_halfPlane_sheet_model {E F : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
@@ -165,14 +176,17 @@ theorem HasPLDoubleCrossingAt.hasPLTwoSidedDoubleCrossingAt {E F : Type*}
     · exact hβ0
     · exact absurd (mem_frontier_of_halfPlane_sheet_model hEdim hbB hBP hBnhds hfb hfB hU
         hyU hh hhy hSdim hvRS.2 hβv hlocalB) (hnotfront b (hBP hbB) hfb)
-  refine ⟨a, b, A, B, haA, hbB, hfa, hfb, hAP, hBP, hdisj, hAnhds, hBnhds, hfA, hfB,
-    ⟨U, V, h, R, S, hU, hV, hyU, hh, hhy, hRdim, hSdim, hIdim, hsup, ?_⟩, hfiber⟩
-  filter_upwards [hlocal] with z hz
-  refine ⟨?_, ?_⟩
-  · rw [hz.1, hαzero]
-    simp
-  · rw [hz.2, hβzero]
-    simp
+  have hcrossTwo : HasPLTwoSidedCrossingAt (f '' A) (f '' B) y := by
+    refine ⟨U, V, h, R, S, hU, hV, hyU, hh, hhy, hRdim, hSdim, hIdim, hsup, ?_⟩
+    filter_upwards [hlocal] with z hz
+    refine ⟨?_, ?_⟩
+    · rw [hz.1, hαzero]
+      simp
+    · rw [hz.2, hβzero]
+      simp
+  refine (hasPLTwoSidedDoubleCrossingAt_iff_exists_properties).mpr
+    ⟨PLTwoSidedDoubleCrossingData.mk a b A B, ?_⟩
+  exact ⟨haA, hbB, hfa, hfb, hAP, hBP, hdisj, hAnhds, hBnhds, hfA, hfB, hcrossTwo, hfiber⟩
 
 theorem NormalSingularCellData.mem_interior_domain_of_notMem_boundary {M : Type u}
     [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] {D : SingularTwoCell M}
