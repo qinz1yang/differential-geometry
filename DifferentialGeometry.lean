@@ -9216,12 +9216,11 @@ public import DifferentialGeometry.Geometry.Comparison.Toponogov.BoundedCrossAng
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.BufferedNeckNumerics
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.BufferedRiemannianHinge
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.CalabiTail
-public import DifferentialGeometry.Geometry.Comparison.Toponogov.CompactBallCompletion
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.CompactLensAngle
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngleLimits
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngleOrder
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngleStability
-public import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonTriangleLimit
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteHinge
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteMetricSegment
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteShortening
@@ -9258,8 +9257,6 @@ public import DifferentialGeometry.Geometry.Comparison.Toponogov.PrescribedDista
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.ProductAnchorInnerRadius
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.PuncturedConeApproximation
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.PuncturedConeConvergence
-public import DifferentialGeometry.Geometry.Comparison.Toponogov.PuncturedConeMetric
-public import DifferentialGeometry.Geometry.Comparison.Toponogov.RadialConeApproximation
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.RadialDistance
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.RadialNets
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.RankTwoProductAnchors
@@ -9273,10 +9270,8 @@ public import DifferentialGeometry.Geometry.Comparison.Toponogov.RiemannianDista
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.RiemannianProductAnchors
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.RiemannianShortening
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.ScaledRiemannianProductAnchors
-public import DifferentialGeometry.Geometry.Comparison.Toponogov.SequentialTriangleLimit
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.SharpDistanceSupport
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.SharpRadialHessian
-public import DifferentialGeometry.Geometry.Comparison.Toponogov.SmallAngle
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.SmoothRankTwoReference
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.SquaredDistanceConvexity
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.SquaredDistanceDefectConvexity

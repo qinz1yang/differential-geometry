@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonTriangleLimit
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngleLimits
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteShortening
 
 @[expose] public section
