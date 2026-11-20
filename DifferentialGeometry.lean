@@ -10546,7 +10546,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciNullit
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciPinching
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciReaction
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RiemannRicciNorm
-public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RoundSphereRmNorm
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RoundSphereRmNormBounds
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ScalarCurvature
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ScalarNonnegativeOfRicciNonnegative
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ScalarPositivity

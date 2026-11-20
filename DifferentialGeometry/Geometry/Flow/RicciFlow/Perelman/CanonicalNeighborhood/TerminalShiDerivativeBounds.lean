@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.Bounds.NonnegativeCurvatureScalarNorm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalParabolicBallBounds
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciNotDeterminedByScalarAndRmNormBounds
-public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RoundSphereRmNorm
+
 public import DifferentialGeometry.Analysis.Calculus.Limits.Basic
 
 @[expose] public section
