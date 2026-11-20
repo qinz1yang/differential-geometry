@@ -1,17 +1,691 @@
 module
 
+public import Mathlib.Topology.Order.Compact
 public import DifferentialGeometry.Analysis.SpecialFunctions.SqrtTailBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.SourceIndexCoefficientBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.SourceReferenceMetricBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReferenceSupportBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSpeed
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientTerminalBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientTerminalMinimizer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RegularPoleRescalings
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.NormalizedSecondVariation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.ReferenceFieldSecondDerivative
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.UpperSupport.TerminalUpperSupport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.IntervalVariationBounds
+public import DifferentialGeometry.Geometry.Geodesic.Local
 public import DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry.Germ
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Neighborhoods
 
 @[expose] public section
 
 noncomputable section
+
+section AncientTailSpeed
+
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood Set MeasureTheory
+open scoped _root_.Manifold ContDiff
+
+universe u uE uH
+
+variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E]
+  {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+
+local instance tailSpeedTopology : TopologicalSpace F.M := F.topology
+local instance tailSpeedCharted : ChartedSpace H F.M := F.charted
+local instance tailSpeedSmooth : IsManifold I ∞ F.M := F.smooth
+local instance tailSpeedT2 : T2Space F.M := F.t2
+local instance tailSpeedSigma : SigmaCompactSpace F.M := F.sigmaCompact
+
+private theorem lRegularizedSpeedSq_le_six_action_div_on_tail_of_ancient
+    {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
+    (alpha : ℝ → F.M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha)
+    {c s b : ℝ} (hc : 0 < c) (hcs : c ≤ s) (hsb : s ≤ b)
+    (hgeo : IsLRegularizedGeodesicOn F.S 0 alpha (Ioo 0 b)) :
+    lRegularizedSpeedSq F.S 0 alpha s ≤
+      6 * lRegularizedAction F.S 0 alpha 0 b / c := by
+  have hs : 0 < s := hc.trans_le hcs
+  have hspeed := lRegularizedSpeedSq_le_six_action_div_of_ancient F hF alpha halpha hs
+    (fun r hr ↦ hgeo r ⟨hr.1, hr.2.trans_le hsb⟩)
+  have hscalar (r : ℝ) : 0 ≤ F.S.scalar (0 - r ^ 2) (alpha r) := by
+    obtain ⟨C, hC⟩ := hF.globalScalarBound
+    exact (hC (0 - r ^ 2) (by
+      simpa only [ancientTimeInterval_carrier, mem_Iic, zero_sub] using
+        neg_nonpos.mpr (sq_nonneg r)) (alpha r)).1
+  have hlag (r : ℝ) : 0 ≤ lRegularizedLagrangian F.S 0 alpha r := by
+    change 0 ≤ (1 / 2 : ℝ) * lRegularizedSpeedSq F.S 0 alpha r +
+      2 * r ^ 2 * F.S.scalar (0 - r ^ 2) (alpha r)
+    exact add_nonneg (mul_nonneg (by norm_num) (lRegularizedSpeedSq_nonneg F.S 0 alpha r))
+      (mul_nonneg (mul_nonneg (by norm_num) (sq_nonneg r)) (hscalar r))
+  have hcont : ContinuousOn (lRegularizedLagrangian F.S 0 alpha) (Icc 0 b) := by
+    apply (lRegularizedLagrangian_continuousOn_carrier F.S F.isSolution alpha halpha).comp
+      (continuous_const.prodMk continuous_id).continuousOn
+    intro r _hr
+    change (0 : ℝ) - r ^ 2 ∈ ancientTimeInterval.carrier
+    simpa only [ancientTimeInterval_carrier, mem_Iic, zero_sub] using
+      neg_nonpos.mpr (sq_nonneg r)
+  have hint : IntervalIntegrable (lRegularizedLagrangian F.S 0 alpha) volume 0 b :=
+    hcont.intervalIntegrable_of_Icc (hs.le.trans hsb)
+  have haction : lRegularizedAction F.S 0 alpha 0 s ≤
+      lRegularizedAction F.S 0 alpha 0 b :=
+    intervalIntegral.integral_mono_interval le_rfl hs.le hsb
+      (Filter.Eventually.of_forall hlag) hint
+  have hkin := (le_div_iff₀ hs).mp hspeed
+  have hnonneg := lRegularizedSpeedSq_nonneg F.S 0 alpha s
+  apply (le_div_iff₀ hc).mpr
+  calc
+    lRegularizedSpeedSq F.S 0 alpha s * c ≤
+        lRegularizedSpeedSq F.S 0 alpha s * s := mul_le_mul_of_nonneg_left hcs hnonneg
+    _ ≤ 6 * lRegularizedAction F.S 0 alpha 0 s := hkin
+    _ ≤ 6 * lRegularizedAction F.S 0 alpha 0 b :=
+      mul_le_mul_of_nonneg_left haction (by norm_num)
+
+private theorem lRegularizedSpeedSq_le_twenty_four_mul_redLength_on_half_tail_of_ancient
+    {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
+    (alpha : ℝ → F.M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha)
+    (p : F.M) {tau s : ℝ} (htau : 0 < tau)
+    (hs : s ∈ Icc (Real.sqrt tau / 2) (Real.sqrt tau))
+    (hgeo : IsLRegularizedGeodesicOn F.S 0 alpha (Ioo 0 (Real.sqrt tau)))
+    (hcost : lRegularizedAction F.S 0 alpha 0 (Real.sqrt tau) =
+      lCost F.S 0 p (alpha (Real.sqrt tau)) tau) :
+    lRegularizedSpeedSq F.S 0 alpha s ≤
+      24 * redLength F.S 0 p (alpha (Real.sqrt tau)) tau := by
+  have hb : 0 < Real.sqrt tau := Real.sqrt_pos.mpr htau
+  have h := lRegularizedSpeedSq_le_six_action_div_on_tail_of_ancient F hF alpha halpha
+    (half_pos hb) hs.1 hs.2 hgeo
+  rw [hcost] at h
+  convert h using 1
+  unfold redLength
+  field_simp
+  ring
+
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+end AncientTailSpeed
+
+section AncientReferenceSpeed
+
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+open Set
+open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Curvature
+open scoped _root_.Manifold ContDiff
+universe u uE uH
+variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {H : Type uH} [TopologicalSpace H]
+  {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+local instance topology : TopologicalSpace F.M := F.topology
+local instance charted : ChartedSpace H F.M := F.charted
+local instance smooth : IsManifold I ∞ F.M := F.smooth
+local instance t2 : T2Space F.M := F.t2
+local instance sigma : SigmaCompactSpace F.M := F.sigmaCompact
+
+private theorem lVelocity_norm_le_on_half_tail_of_ancient
+    {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
+    (g : SmoothRiemannianMetric I F.M)
+    (alpha : ℝ → F.M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha)
+    (p : F.M) {tau s mu A : ℝ} (htau : 0 < tau)
+    (hs : s ∈ Icc (Real.sqrt tau / 2) (Real.sqrt tau))
+    (hgeo : IsLRegularizedGeodesicOn F.S 0 alpha (Ioo 0 (Real.sqrt tau)))
+    (hcost : lRegularizedAction F.S 0 alpha 0 (Real.sqrt tau) =
+      lCost F.S 0 p (alpha (Real.sqrt tau)) tau)
+    (hmu : 0 ≤ mu)
+    (hmetric : ∀ v : TangentSpace I (alpha s),
+      g.inner (alpha s) v v ≤ mu * (F.S.base.metric (-s ^ 2)).inner (alpha s) v v)
+    (hA : redLength F.S 0 p (alpha (Real.sqrt tau)) tau ≤ A) :
+    Real.sqrt (g.inner (alpha s) (lVelocity (I := I) alpha s)
+      (lVelocity (I := I) alpha s)) ≤ Real.sqrt mu * Real.sqrt (24 * A) := by
+  have hspeed := lRegularizedSpeedSq_le_twenty_four_mul_redLength_on_half_tail_of_ancient
+    F hF alpha halpha p htau hs hgeo hcost
+  have hspeedA : lRegularizedSpeedSq F.S 0 alpha s ≤ 24 * A :=
+    hspeed.trans (mul_le_mul_of_nonneg_left hA (by norm_num))
+  have hm := hmetric (lVelocity (I := I) alpha s)
+  have hbound : g.inner (alpha s) (lVelocity (I := I) alpha s)
+      (lVelocity (I := I) alpha s) ≤ mu * (24 * A) := by
+    apply hm.trans
+    apply mul_le_mul_of_nonneg_left _ hmu
+    simpa only [lRegularizedSpeedSq, zero_sub] using hspeedA
+  calc
+    _ ≤ Real.sqrt (mu * (24 * A)) := Real.sqrt_le_sqrt hbound
+    _ = _ := Real.sqrt_mul hmu _
+
+theorem lVelocity_terminal_norm_le_on_half_tail_of_ancient
+    {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
+    (alpha : ℝ → F.M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha)
+    (p : F.M) {tau s A : ℝ} (htau : 0 < tau)
+    (hs : s ∈ Icc (Real.sqrt tau / 2) (Real.sqrt tau))
+    (hgeo : IsLRegularizedGeodesicOn F.S 0 alpha (Ioo 0 (Real.sqrt tau)))
+    (hcost : lRegularizedAction F.S 0 alpha 0 (Real.sqrt tau) =
+      lCost F.S 0 p (alpha (Real.sqrt tau)) tau)
+    (hA : redLength F.S 0 p (alpha (Real.sqrt tau)) tau ≤ A) :
+    Real.sqrt ((F.S.base.metric 0).inner (alpha s) (lVelocity (I := I) alpha s)
+      (lVelocity (I := I) alpha s)) ≤ Real.sqrt (24 * A) := by
+  have hmetric : ∀ v : TangentSpace I (alpha s),
+      (F.S.base.metric 0).inner (alpha s) v v ≤
+        1 * (F.S.base.metric (-s ^ 2)).inner (alpha s) v v := by
+    intro v
+    simpa only [one_mul] using ancientModel_metric_zero_le F hF
+      (neg_nonpos.mpr (sq_nonneg s)) (alpha s) v
+  simpa only [Real.sqrt_one, one_mul] using
+    lVelocity_norm_le_on_half_tail_of_ancient F hF (F.S.base.metric 0)
+      alpha halpha p htau hs hgeo hcost (by norm_num : (0 : ℝ) ≤ 1) hmetric hA
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+end AncientReferenceSpeed
+
+section AncientReferenceSupport
+
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+open Filter Set
+open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Riemannian.Variation
+open CanonicalNeighborhood
+open scoped _root_.Manifold ContDiff _root_.Topology
+
+universe u uE uH
+
+variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E]
+  {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+
+local instance ancientReferenceSupportTopology : TopologicalSpace F.M := F.topology
+local instance ancientReferenceSupportCharted : ChartedSpace H F.M := F.charted
+local instance ancientReferenceSupportSmooth : IsManifold I ∞ F.M := F.smooth
+local instance ancientReferenceSupportT2 : T2Space F.M := F.t2
+local instance ancientReferenceSupportSigma : SigmaCompactSpace F.M := F.sigmaCompact
+
+private theorem exists_uniform_redLength_upper_support_norm_bounds_of_ancient :
+    ∃ C : ℝ, 0 < C ∧
+      ∀ {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
+      [FiniteDimensional ℝ E] {H : Type uH} [TopologicalSpace H]
+      {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+      (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+      {kappa : ℝ}, IsAncientKappaSolution kappa F →
+      ∀ (g : SmoothRiemannianMetric I F.M) (p : F.M)
+      (tau c : ℝ), 0 < tau → 0 < c → c < Real.sqrt tau →
+      ∀ (beta : ℝ → F.M), IsGeodesicAt (I := I) g beta 0 →
+      ∃ alpha : ℝ → F.M,
+        ContMDiff 𝓘(ℝ, ℝ) I 1 alpha ∧
+        alpha 0 = p ∧ alpha (Real.sqrt tau) = beta 0 ∧
+        IsLRegularizedGeodesicOn F.S 0 alpha (Ioc 0 (Real.sqrt tau)) ∧
+        lRegularizedAction F.S 0 alpha 0 (Real.sqrt tau) =
+          lCost F.S 0 p (alpha (Real.sqrt tau)) tau ∧
+        ∃ f : ℝ → ℝ → F.M,
+          IsSmoothVariation (I := I) f ∧
+          EqOn (f 0) alpha (Icc c (Real.sqrt tau)) ∧
+          IsLRegularizedGeodesicOn F.S 0 (f 0) (Icc c (Real.sqrt tau)) ∧
+          (∀ r, f r =ᶠ[𝓝 c] alpha) ∧
+          (fun r ↦ f r (Real.sqrt tau)) =ᶠ[𝓝 (0 : ℝ)] beta ∧
+          lVelocity (I := I) (f 0) (Real.sqrt tau) =
+            lVelocity (I := I) alpha (Real.sqrt tau) ∧
+          let Y : ∀ s, TangentSpace I (f 0 s) :=
+            fun s ↦ lVelocity (I := I) (fun r ↦ f r s) 0
+          (∀ s ∈ Icc c (Real.sqrt tau),
+            Real.sqrt (g.inner (f 0 s) (Y s) (Y s)) ≤
+              Real.sqrt (g.inner (beta 0)
+                (lVelocity (I := I) beta 0) (lVelocity (I := I) beta 0))) ∧
+          (∀ s ∈ Icc c (Real.sqrt tau),
+            Real.sqrt (g.inner (f 0 s)
+              (covDerivAlong g (f 0) Y s) (covDerivAlong g (f 0) Y s)) ≤
+              C / (Real.sqrt tau - c) * Real.sqrt (g.inner (beta 0)
+                (lVelocity (I := I) beta 0) (lVelocity (I := I) beta 0))) ∧
+          let phi : ℝ → ℝ := fun r ↦
+            (lRegularizedAction F.S 0 alpha 0 c +
+              lRegularizedAction F.S 0 (f r) c (Real.sqrt tau)) / (2 * Real.sqrt tau)
+          ContDiff ℝ 2 phi ∧
+          phi 0 = redLength F.S 0 p (beta 0) tau ∧
+          (fun r ↦ redLength F.S 0 p (beta r) tau) ≤ᶠ[𝓝 (0 : ℝ)] phi ∧
+          HasDerivAt (fun r ↦ deriv phi r)
+            (lRegularizedIndex F.S 0 (f 0) Y Y c (Real.sqrt tau) / Real.sqrt tau +
+              (F.S.base.metric (-tau)).inner (beta 0)
+                (covDerivAlong (F.S.base.metric (-tau)) beta
+                  (fun r ↦ lVelocity (I := I) beta r) 0)
+                (lVelocity (I := I) (f 0) (Real.sqrt tau)) / (2 * Real.sqrt tau)) 0 := by
+  obtain ⟨C, hC, hproducer⟩ :=
+    exists_uniform_lRegularizedGeodesic_interval_variation_norm_bounds
+  refine ⟨C, hC, ?_⟩
+  intro E _ _ _ H _ I _ F kappa hF g p tau c htau hc hcb beta hbeta
+  obtain ⟨alpha, halpha, hstart, hend, hgeo, hcost⟩ :=
+    exists_lRegularized_minimizer_of_ancient F hF p (beta 0) htau
+  obtain ⟨f, hf, hcenter, hcenterGeo, hfixed, hterminal, hvelocity,
+      chi, _hchi, _hchiGerm, _hchiEnd, _hchiRange, V, _hVtotal, _hVpar,
+      _hVterminal, _hVnorm, _hY, _hDY, hYbound, hDYbound⟩ :=
+    hproducer F.S F.isSolution g 0 alpha beta c (Real.sqrt tau) hc hcb
+      hgeo hbeta hend.symm
+  have hback : ∀ s ∈ Icc (0 : ℝ) (Real.sqrt tau),
+      0 - s ^ 2 ∈ ancientTimeInterval.carrier := by
+    intro s _hs
+    simpa only [ancientTimeInterval_carrier, mem_Iic, zero_sub] using
+      neg_nonpos.mpr (sq_nonneg s)
+  obtain ⟨B, hB⟩ := ancientKappa_rmNormSqBounded_finrank F hF
+  have hRm : ∃ B : ℝ, ∀ t ∈ Icc (0 - (Real.sqrt tau) ^ 2) 0, ∀ y : F.M,
+      Tensor0SBundle.normSq0S (I := I) (F.S.base.metric t) y 4 (F.S.base.rm04 t y) ≤ B := by
+    refine ⟨B, fun t ht y ↦ hB t ?_ y⟩
+    simpa only [ancientTimeInterval_carrier, mem_Iic] using ht.2
+  have hmin : lRegularizedAction F.S 0 alpha 0 (Real.sqrt tau) =
+      lCost F.S 0 (alpha 0) (alpha (Real.sqrt tau)) ((Real.sqrt tau) ^ 2) := by
+    simpa only [hstart, Real.sq_sqrt htau.le] using hcost
+  obtain ⟨hC2, htouch, hupper, _hderiv⟩ :=
+    redLength_upper_support_of_fixed_germ_variation F.S F.isSolution 0 (Real.sqrt tau)
+      hc hcb alpha halpha hmin f hf hcenter hcenterGeo hfixed hback hRm
+  have hsecond := hasDerivAt_deriv_lRegularizedAction_div_of_initial_germ
+    F.S F.isSolution 0 f hf c (Real.sqrt tau)
+    (by simpa only [uIcc_of_le hcb.le] using hcenterGeo)
+    (Filter.Eventually.of_forall fun r ↦ (hfixed r).self_of_nhds) hterminal
+    (lRegularizedAction F.S 0 alpha 0 c)
+  refine ⟨alpha, halpha, hstart, hend, hgeo, hcost, f, hf, hcenter,
+    hcenterGeo, hfixed, hterminal, hvelocity, hYbound, hDYbound, hC2, ?_, ?_, ?_⟩
+  · simpa only [hstart, hend, Real.sq_sqrt htau.le] using htouch
+  · filter_upwards [hterminal] with r hr
+    simpa only [hstart, Real.sq_sqrt htau.le, hr] using hupper r
+  · simpa only [Real.sq_sqrt htau.le, zero_sub, lVelocity] using hsecond
+
+theorem exists_redLength_upper_support_norm_bounds_of_ancient
+    {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) :
+    ∃ C : ℝ, 0 < C ∧ ∀ (g : SmoothRiemannianMetric I F.M) (p : F.M)
+      (tau c : ℝ), 0 < tau → 0 < c → c < Real.sqrt tau →
+      ∀ (beta : ℝ → F.M), IsGeodesicAt (I := I) g beta 0 →
+      ∃ alpha : ℝ → F.M,
+        ContMDiff 𝓘(ℝ, ℝ) I 1 alpha ∧
+        alpha 0 = p ∧ alpha (Real.sqrt tau) = beta 0 ∧
+        IsLRegularizedGeodesicOn F.S 0 alpha (Ioc 0 (Real.sqrt tau)) ∧
+        lRegularizedAction F.S 0 alpha 0 (Real.sqrt tau) =
+          lCost F.S 0 p (alpha (Real.sqrt tau)) tau ∧
+        ∃ f : ℝ → ℝ → F.M,
+          IsSmoothVariation (I := I) f ∧
+          EqOn (f 0) alpha (Icc c (Real.sqrt tau)) ∧
+          IsLRegularizedGeodesicOn F.S 0 (f 0) (Icc c (Real.sqrt tau)) ∧
+          (∀ r, f r =ᶠ[𝓝 c] alpha) ∧
+          (fun r ↦ f r (Real.sqrt tau)) =ᶠ[𝓝 (0 : ℝ)] beta ∧
+          lVelocity (I := I) (f 0) (Real.sqrt tau) =
+            lVelocity (I := I) alpha (Real.sqrt tau) ∧
+          let Y : ∀ s, TangentSpace I (f 0 s) :=
+            fun s ↦ lVelocity (I := I) (fun r ↦ f r s) 0
+          (∀ s ∈ Icc c (Real.sqrt tau),
+            Real.sqrt (g.inner (f 0 s) (Y s) (Y s)) ≤
+              Real.sqrt (g.inner (beta 0)
+                (lVelocity (I := I) beta 0) (lVelocity (I := I) beta 0))) ∧
+          (∀ s ∈ Icc c (Real.sqrt tau),
+            Real.sqrt (g.inner (f 0 s)
+              (covDerivAlong g (f 0) Y s) (covDerivAlong g (f 0) Y s)) ≤
+              C / (Real.sqrt tau - c) * Real.sqrt (g.inner (beta 0)
+                (lVelocity (I := I) beta 0) (lVelocity (I := I) beta 0))) ∧
+          let phi : ℝ → ℝ := fun r ↦
+            (lRegularizedAction F.S 0 alpha 0 c +
+              lRegularizedAction F.S 0 (f r) c (Real.sqrt tau)) / (2 * Real.sqrt tau)
+          ContDiff ℝ 2 phi ∧
+          phi 0 = redLength F.S 0 p (beta 0) tau ∧
+          (fun r ↦ redLength F.S 0 p (beta r) tau) ≤ᶠ[𝓝 (0 : ℝ)] phi ∧
+          HasDerivAt (fun r ↦ deriv phi r)
+            (lRegularizedIndex F.S 0 (f 0) Y Y c (Real.sqrt tau) / Real.sqrt tau +
+              (F.S.base.metric (-tau)).inner (beta 0)
+                (covDerivAlong (F.S.base.metric (-tau)) beta
+                  (fun r ↦ lVelocity (I := I) beta r) 0)
+                (lVelocity (I := I) (f 0) (Real.sqrt tau)) / (2 * Real.sqrt tau)) 0 := by
+  obtain ⟨C, hC, hproducer⟩ :=
+    exists_uniform_redLength_upper_support_norm_bounds_of_ancient
+  exact ⟨C, hC, hproducer F hF⟩
+
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+end AncientReferenceSupport
+
+section AncientReferenceSupportBounds
+
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+open Filter Set
+open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Tensor0SBundle
+open CanonicalNeighborhood
+open scoped _root_.Manifold ContDiff _root_.Topology
+
+universe u uE uH
+
+variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E]
+  {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+
+local instance supportBoundTopology : TopologicalSpace F.M := F.topology
+local instance supportBoundCharted : ChartedSpace H F.M := F.charted
+local instance supportBoundSmooth : IsManifold I ∞ F.M := F.smooth
+local instance supportBoundT2 : T2Space F.M := F.t2
+private local instance supportBoundSigma : SigmaCompactSpace F.M := F.sigmaCompact
+
+private theorem exists_uniform_redLength_upper_support_second_derivative_bound_on_tails
+    {δ T a₀ μ Λ A B K₀ C N U : ℝ} (hδ : 0 < δ)
+    (ha₀ : a₀ < Real.sqrt δ)
+    (hμ : 0 ≤ μ) (hΛ : 0 ≤ Λ) (hA : 0 ≤ A) :
+    ∃ D : ℝ, 0 ≤ D ∧ ∀ tau ∈ Icc δ T,
+      ∀ {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
+      [FiniteDimensional ℝ E] {H : Type uH} [TopologicalSpace H]
+      {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+      (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+      {kappa : ℝ}, IsAncientKappaSolution kappa F →
+      ∀ (g : SmoothRiemannianMetric I F.M) (p : F.M) (K L : Set F.M),
+    ( ∀ (y : F.M), y ∈ K → ∀ alpha : ℝ → F.M,
+      ContMDiff 𝓘(ℝ, ℝ) I 1 alpha →
+      IsLRegularizedGeodesicOn F.S 0 alpha (Ioc 0 (Real.sqrt tau)) → alpha 0 = p →
+      alpha (Real.sqrt tau) = y →
+      lRegularizedAction F.S 0 alpha 0 (Real.sqrt tau) = lCost F.S 0 p y tau →
+      alpha '' Icc (max a₀ (Real.sqrt tau / 2)) (Real.sqrt tau) ⊆ L) →
+    ( ∀ y ∈ K, redLength F.S 0 p y tau ≤ U) →
+    ( ∀ s ∈ Icc (max a₀ (Real.sqrt tau / 2)) (Real.sqrt tau),
+      ∀ x ∈ L, ∀ z : TangentSpace I x,
+      g.inner x z z ≤ μ * (F.S.base.metric (0 - s ^ 2)).inner x z z) →
+    ( ∀ s ∈ Icc (max a₀ (Real.sqrt tau / 2)) (Real.sqrt tau),
+      ∀ x ∈ L, ∀ z : TangentSpace I x,
+      (F.S.base.metric (0 - s ^ 2)).inner x z z ≤
+        Λ * g.inner x z z) →
+    ( ∀ s ∈ Icc (max a₀ (Real.sqrt tau / 2)) (Real.sqrt tau),
+      ∀ x ∈ L, ∀ u w : TangentSpace I x,
+      Real.sqrt (g.inner x
+        (CovariantDerivative.difference (metricCov (F.S.base.metric (0 - s ^ 2)))
+          (metricCov g) x u w)
+        (CovariantDerivative.difference (metricCov (F.S.base.metric (0 - s ^ 2)))
+          (metricCov g) x u w)) ≤
+        A * Real.sqrt (g.inner x u u) *
+          Real.sqrt (g.inner x w w)) →
+    ( ∀ s ∈ Icc (max a₀ (Real.sqrt tau / 2)) (Real.sqrt tau), ∀ x ∈ L,
+      Real.sqrt (normSq0S (F.S.base.metric (0 - s ^ 2)) x 4
+        (F.S.base.rm04 (0 - s ^ 2) x)) ≤ K₀) →
+    ( ∀ s ∈ Icc (max a₀ (Real.sqrt tau / 2)) (Real.sqrt tau), ∀ x ∈ L,
+      Real.sqrt (normSq0S (F.S.base.metric (0 - s ^ 2)) x 2
+        (hessianSec (I := I) (F.S.base.connection (0 - s ^ 2))
+          (metricCov_smooth (I := I) (F.S.base.metric (0 - s ^ 2)))
+          (F.S.scalar (0 - s ^ 2)) (scalarSmoothOfSolution F.S (0 - s ^ 2)) x)) ≤ C) →
+    ( ∀ s ∈ Icc (max a₀ (Real.sqrt tau / 2)) (Real.sqrt tau), ∀ x ∈ L,
+      Real.sqrt (normSq0S (F.S.base.metric (0 - s ^ 2)) x 3
+        (totalNabla0SFun (𝕜 := ℝ) (I := I) 2 (F.S.base.connection (0 - s ^ 2))
+          (F.S.ricci (0 - s ^ 2)) x)) ≤ N) →
+    ∀ beta : ℝ → F.M,
+      IsGeodesicAt (I := I) g beta 0 → beta 0 ∈ K →
+      Real.sqrt (g.inner (beta 0)
+        (lVelocity (I := I) beta 0) (lVelocity (I := I) beta 0)) ≤ B →
+      ∃ phi : ℝ → ℝ, ContDiff ℝ 2 phi ∧
+        phi 0 = redLength F.S 0 p (beta 0) tau ∧
+        (fun r ↦ redLength F.S 0 p (beta r) tau) ≤ᶠ[𝓝 (0 : ℝ)] phi ∧
+        deriv (deriv phi) 0 ≤ D := by
+  obtain ⟨C₀, hC₀, hproducer⟩ :=
+    exists_uniform_redLength_upper_support_norm_bounds_of_ancient
+  let V := Real.sqrt μ * Real.sqrt (24 * U)
+  let W : ℝ → ℝ := fun tau ↦ C₀ / (Real.sqrt tau - max a₀ (Real.sqrt tau / 2)) * B
+  let Vh := Real.sqrt Λ * V
+  let Qh := Real.sqrt Λ * B
+  let Wh : ℝ → ℝ := fun tau ↦ Real.sqrt Λ * (W tau + A * B * V)
+  let D₀ : ℝ → ℝ := fun tau ↦ ((Real.sqrt tau - max a₀ (Real.sqrt tau / 2)) *
+    ((1 / 2 : ℝ) * ((Wh tau) ^ 2 + K₀ * Qh ^ 2 * Vh ^ 2) +
+      (Real.sqrt tau) ^ 2 * C * Qh ^ 2 + 3 * Real.sqrt tau * N * Vh * Qh ^ 2)) /
+      Real.sqrt tau + (Real.sqrt Λ * (0 + A * B ^ 2) * Vh) / (2 * Real.sqrt tau)
+  have hsqrt : ContinuousOn Real.sqrt (Icc δ T) := Real.continuous_sqrt.continuousOn
+  have hsqrt_ne : ∀ tau ∈ Icc δ T, Real.sqrt tau ≠ 0 := by
+    intro tau htau
+    exact (Real.sqrt_pos.mpr (hδ.trans_le htau.1)).ne'
+  have hcut : ContinuousOn (fun tau ↦ max a₀ (Real.sqrt tau / 2)) (Icc δ T) :=
+    (continuous_const.max (Real.continuous_sqrt.div_const 2)).continuousOn
+  have hgap_ne : ∀ tau ∈ Icc δ T, Real.sqrt tau - max a₀ (Real.sqrt tau / 2) ≠ 0 := by
+    intro tau htau
+    have hpos : 0 < Real.sqrt tau := Real.sqrt_pos.mpr (hδ.trans_le htau.1)
+    have hleft : a₀ < Real.sqrt tau := ha₀.trans_le (Real.sqrt_le_sqrt htau.1)
+    have hright : Real.sqrt tau / 2 < Real.sqrt tau := half_lt_self hpos
+    have hgap : 0 < Real.sqrt tau - max a₀ (Real.sqrt tau / 2) :=
+      sub_pos.mpr (max_lt hleft hright)
+    exact hgap.ne'
+  have hW : ContinuousOn W (Icc δ T) :=
+    (continuousOn_const.div (hsqrt.sub hcut) hgap_ne).mul
+      continuousOn_const
+  have hWh : ContinuousOn Wh (Icc δ T) :=
+    continuousOn_const.mul (hW.add continuousOn_const)
+  have hcore : ContinuousOn
+      (fun tau ↦ (1 / 2 : ℝ) * ((Wh tau) ^ 2 + K₀ * Qh ^ 2 * Vh ^ 2) +
+        (Real.sqrt tau) ^ 2 * C * Qh ^ 2 + 3 * Real.sqrt tau * N * Vh * Qh ^ 2)
+      (Icc δ T) :=
+    ((continuousOn_const.mul ((hWh.pow 2).add continuousOn_const)).add
+      (((hsqrt.pow 2).mul continuousOn_const).mul continuousOn_const)).add
+        ((((continuousOn_const.mul hsqrt).mul continuousOn_const).mul
+          continuousOn_const).mul continuousOn_const)
+  have hD₀ : ContinuousOn D₀ (Icc δ T) :=
+    (((hsqrt.sub hcut).mul hcore).div hsqrt hsqrt_ne).add
+      (continuousOn_const.div (continuousOn_const.mul hsqrt) (by
+        intro tau htau
+        exact mul_ne_zero (by norm_num) (hsqrt_ne tau htau)))
+  obtain ⟨D, hD⟩ := (isCompact_Icc : IsCompact (Icc δ T)).bddAbove_image hD₀
+  refine ⟨max D 0, le_max_right _ _, ?_⟩
+  intro tau htauInterval E _ _ _ H _ I _ F kappa hF g p K L hcapture hcost
+    hreference hmetric hconnection hRm hHess hRic beta hbeta hbetaK hB
+  have htau : 0 < tau := hδ.trans_le htauInterval.1
+  have hb : 0 < Real.sqrt tau := Real.sqrt_pos.mpr htau
+  have hc : 0 < max a₀ (Real.sqrt tau / 2) :=
+    (half_pos hb).trans_le (le_max_right _ _)
+  have hcb : max a₀ (Real.sqrt tau / 2) < Real.sqrt tau :=
+    max_lt (ha₀.trans_le (Real.sqrt_le_sqrt htauInterval.1)) (half_lt_self hb)
+  obtain ⟨alpha, halpha, hstart, hend, hgeo, haction, f, hf, hcenter,
+      hcenterGeo, hfixed, hterminal, _hvelocity, hY, hDY, hC2, htouch,
+      hupper, _hsecond⟩ :=
+    hproducer F hF g p tau (max a₀ (Real.sqrt tau / 2)) htau hc hcb beta hbeta
+  have hL (s : ℝ) (hs : s ∈ Icc (max a₀ (Real.sqrt tau / 2)) (Real.sqrt tau)) :
+      f 0 s ∈ L := by
+    rw [hcenter hs]
+    exact hcapture (beta 0) hbetaK alpha halpha hgeo hstart hend
+      (by simpa only [hend] using haction) ⟨s, hs, rfl⟩
+  have hAvel : ∀ s ∈ Icc (max a₀ (Real.sqrt tau / 2)) (Real.sqrt tau),
+      Real.sqrt (g.inner (f 0 s)
+        (lVelocity (I := I) (f 0) s) (lVelocity (I := I) (f 0) s)) ≤ V := by
+    have hcentral : ContMDiff 𝓘(ℝ, ℝ) I 8 (f 0) :=
+      hf.comp (contMDiff_const.prodMk contMDiff_id)
+    intro s hs
+    have hu := (uniqueDiffOn_Icc hcb s hs).uniqueMDiffWithinAt
+    have hderiv := mfderivWithin_congr_of_mem
+      (I := 𝓘(ℝ, ℝ)) (I' := I) hcenter hs
+    rw [mfderivWithin_eq_mfderiv hu (hcentral.mdifferentiableAt (by norm_num)),
+      mfderivWithin_eq_mfderiv hu (halpha.mdifferentiableAt (by norm_num))] at hderiv
+    have hvel : lVelocity (I := I) (f 0) s = lVelocity (I := I) alpha s :=
+      congrArg (fun D ↦ D (1 : ℝ)) hderiv
+    have hbound := lVelocity_norm_le_on_half_tail_of_ancient
+      F hF g alpha halpha p htau
+      ⟨(le_max_right _ _).trans hs.1, hs.2⟩
+      (fun r hr ↦ hgeo r ⟨hr.1, hr.2.le⟩) haction hμ
+      (fun z ↦ by
+        have hαL : alpha s ∈ L := by rw [← hcenter hs]; exact hL s hs
+        simpa only [zero_sub] using hreference s hs (alpha s) hαL z)
+      (by simpa only [hend] using hcost (beta 0) hbetaK)
+    rw [hcenter hs, hvel]
+    exact hbound
+  have hbetaC2 : ContMDiffAt 𝓘(ℝ, ℝ) I 2 beta 0 :=
+    (DifferentialGeometry.Geometry.contMDiffAt_of_isGeodesicAt hbeta).of_le
+      (WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ (⊤ : ℕ∞)))
+  have hacc := covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two
+    g beta 0 hbetaC2
+      (IsGeodesicAt.hasGeodesicEquationAt (I := I) g hbeta)
+  have haccBound : Real.sqrt (g.inner (beta 0)
+      (covDerivAlong g beta
+        (fun s ↦ mfderiv 𝓘(ℝ, ℝ) I beta s (1 : ℝ)) 0)
+      (covDerivAlong g beta
+        (fun s ↦ mfderiv 𝓘(ℝ, ℝ) I beta s (1 : ℝ)) 0)) ≤ 0 := by
+    rw [hacc]
+    simp
+  have hcoeff : 0 ≤ C₀ / (Real.sqrt tau - max a₀ (Real.sqrt tau / 2)) :=
+    div_nonneg hC₀.le (sub_nonneg.mpr hcb.le)
+  have hbound := deriv_deriv_lRegularizedAction_div_le_of_reference_field_norm_bounds
+    F.S F.isSolution 0 f hf (max a₀ (Real.sqrt tau / 2)) (Real.sqrt tau) hcb.le
+    (by simpa only [uIcc_of_le hcb.le] using hcenterGeo)
+    (Filter.Eventually.of_forall fun r ↦ (hfixed r).self_of_nhds)
+    hterminal (lRegularizedAction F.S 0 alpha 0 (max a₀ (Real.sqrt tau / 2)))
+    g hb hΛ hA
+    (fun s hs z ↦ hmetric s hs (f 0 s) (hL s hs) z)
+    (fun s hs u w ↦ hconnection s hs (f 0 s) (hL s hs) u w)
+    hB haccBound
+    (fun s hs ↦ hRm s hs (f 0 s) (hL s hs))
+    (fun s hs ↦ hHess s hs (f 0 s) (hL s hs))
+    (fun s hs ↦ hRic s hs (f 0 s) (hL s hs)) hAvel
+    (fun s hs ↦ (hY s hs).trans hB)
+    (fun s hs ↦ (hDY s hs).trans (mul_le_mul_of_nonneg_left hB hcoeff))
+    (fun s hs ↦ by rw [abs_of_nonneg (hc.le.trans hs.1)]; exact hs.2)
+  refine ⟨_, hC2, htouch, hupper, ?_⟩
+  exact hbound.trans ((hD ⟨tau, htauInterval, rfl⟩).trans (le_max_left D 0))
+
+private theorem exists_uniform_redLength_upper_support_second_derivative_bound_on_time_interval
+    {δ T μ Λ A B K₀ C N U : ℝ} (hδ : 0 < δ)
+    (hμ : 0 ≤ μ) (hΛ : 0 ≤ Λ) (hA : 0 ≤ A) :
+    ∃ D : ℝ, 0 ≤ D ∧ ∀ tau ∈ Icc δ T,
+      ∀ {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
+      [FiniteDimensional ℝ E] {H : Type uH} [TopologicalSpace H]
+      {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+      (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+      {kappa : ℝ}, IsAncientKappaSolution kappa F →
+      ∀ (g : SmoothRiemannianMetric I F.M) (p : F.M) (K L : Set F.M),
+    ( ∀ (y : F.M), y ∈ K → ∀ alpha : ℝ → F.M,
+      ContMDiff 𝓘(ℝ, ℝ) I 1 alpha →
+      IsLRegularizedGeodesicOn F.S 0 alpha (Ioc 0 (Real.sqrt tau)) → alpha 0 = p →
+      alpha (Real.sqrt tau) = y →
+      lRegularizedAction F.S 0 alpha 0 (Real.sqrt tau) = lCost F.S 0 p y tau →
+      alpha '' Icc (Real.sqrt tau / 2) (Real.sqrt tau) ⊆ L) →
+    ( ∀ y ∈ K, redLength F.S 0 p y tau ≤ U) →
+    ( ∀ s ∈ Icc (Real.sqrt tau / 2) (Real.sqrt tau),
+      ∀ x ∈ L, ∀ z : TangentSpace I x,
+      g.inner x z z ≤ μ * (F.S.base.metric (0 - s ^ 2)).inner x z z) →
+    ( ∀ s ∈ Icc (Real.sqrt tau / 2) (Real.sqrt tau),
+      ∀ x ∈ L, ∀ z : TangentSpace I x,
+      (F.S.base.metric (0 - s ^ 2)).inner x z z ≤
+        Λ * g.inner x z z) →
+    ( ∀ s ∈ Icc (Real.sqrt tau / 2) (Real.sqrt tau),
+      ∀ x ∈ L, ∀ u w : TangentSpace I x,
+      Real.sqrt (g.inner x
+        (CovariantDerivative.difference (metricCov (F.S.base.metric (0 - s ^ 2)))
+          (metricCov g) x u w)
+        (CovariantDerivative.difference (metricCov (F.S.base.metric (0 - s ^ 2)))
+          (metricCov g) x u w)) ≤
+        A * Real.sqrt (g.inner x u u) *
+          Real.sqrt (g.inner x w w)) →
+    ( ∀ s ∈ Icc (Real.sqrt tau / 2) (Real.sqrt tau), ∀ x ∈ L,
+      Real.sqrt (normSq0S (F.S.base.metric (0 - s ^ 2)) x 4
+        (F.S.base.rm04 (0 - s ^ 2) x)) ≤ K₀) →
+    ( ∀ s ∈ Icc (Real.sqrt tau / 2) (Real.sqrt tau), ∀ x ∈ L,
+      Real.sqrt (normSq0S (F.S.base.metric (0 - s ^ 2)) x 2
+        (hessianSec (I := I) (F.S.base.connection (0 - s ^ 2))
+          (metricCov_smooth (I := I) (F.S.base.metric (0 - s ^ 2)))
+          (F.S.scalar (0 - s ^ 2)) (scalarSmoothOfSolution F.S (0 - s ^ 2)) x)) ≤ C) →
+    ( ∀ s ∈ Icc (Real.sqrt tau / 2) (Real.sqrt tau), ∀ x ∈ L,
+      Real.sqrt (normSq0S (F.S.base.metric (0 - s ^ 2)) x 3
+        (totalNabla0SFun (𝕜 := ℝ) (I := I) 2 (F.S.base.connection (0 - s ^ 2))
+          (F.S.ricci (0 - s ^ 2)) x)) ≤ N) →
+    ∀ beta : ℝ → F.M,
+      IsGeodesicAt (I := I) g beta 0 → beta 0 ∈ K →
+      Real.sqrt (g.inner (beta 0)
+        (lVelocity (I := I) beta 0) (lVelocity (I := I) beta 0)) ≤ B →
+      ∃ phi : ℝ → ℝ, ContDiff ℝ 2 phi ∧
+        phi 0 = redLength F.S 0 p (beta 0) tau ∧
+        (fun r ↦ redLength F.S 0 p (beta r) tau) ≤ᶠ[𝓝 (0 : ℝ)] phi ∧
+        deriv (deriv phi) 0 ≤ D := by
+  obtain ⟨D, hD, hsupport⟩ :=
+    exists_uniform_redLength_upper_support_second_derivative_bound_on_tails
+      (δ := δ) (T := T) (a₀ := 0) (B := B) (K₀ := K₀) (C := C) (N := N) (U := U)
+      hδ (Real.sqrt_pos.mpr hδ) hμ hΛ hA
+  refine ⟨D, hD, ?_⟩
+  intro tau htau E _ _ _ H _ I _ F kappa hF g p K L
+  have hhalf : 0 ≤ Real.sqrt tau / 2 := by positivity
+  simpa only [max_eq_right hhalf] using
+    hsupport tau htau F hF g p K L
+
+theorem exists_uniform_redLength_upper_support_second_derivative_bound_of_reference_norm_bounds
+    {tau μ Λ A B K₀ C N U : ℝ} (htau : 0 < tau)
+    (hμ : 0 ≤ μ) (hΛ : 0 ≤ Λ) (hA : 0 ≤ A) :
+    ∃ D : ℝ, 0 ≤ D ∧
+      ∀ {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
+      [FiniteDimensional ℝ E] {H : Type uH} [TopologicalSpace H]
+      {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+      (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+      {kappa : ℝ}, IsAncientKappaSolution kappa F →
+      ∀ (g : SmoothRiemannianMetric I F.M) (p : F.M) (K L : Set F.M),
+    ( ∀ (y : F.M), y ∈ K → ∀ alpha : ℝ → F.M,
+      ContMDiff 𝓘(ℝ, ℝ) I 1 alpha →
+      IsLRegularizedGeodesicOn F.S 0 alpha (Ioc 0 (Real.sqrt tau)) → alpha 0 = p →
+      alpha (Real.sqrt tau) = y →
+      lRegularizedAction F.S 0 alpha 0 (Real.sqrt tau) = lCost F.S 0 p y tau →
+      alpha '' Icc (Real.sqrt tau / 2) (Real.sqrt tau) ⊆ L) →
+    ( ∀ y ∈ K, redLength F.S 0 p y tau ≤ U) →
+    ( ∀ s ∈ Icc (Real.sqrt tau / 2) (Real.sqrt tau),
+      ∀ x ∈ L, ∀ z : TangentSpace I x,
+      g.inner x z z ≤ μ * (F.S.base.metric (0 - s ^ 2)).inner x z z) →
+    ( ∀ s ∈ Icc (Real.sqrt tau / 2) (Real.sqrt tau),
+      ∀ x ∈ L, ∀ z : TangentSpace I x,
+      (F.S.base.metric (0 - s ^ 2)).inner x z z ≤
+        Λ * g.inner x z z) →
+    ( ∀ s ∈ Icc (Real.sqrt tau / 2) (Real.sqrt tau),
+      ∀ x ∈ L, ∀ u w : TangentSpace I x,
+      Real.sqrt (g.inner x
+        (CovariantDerivative.difference (metricCov (F.S.base.metric (0 - s ^ 2)))
+          (metricCov g) x u w)
+        (CovariantDerivative.difference (metricCov (F.S.base.metric (0 - s ^ 2)))
+          (metricCov g) x u w)) ≤
+        A * Real.sqrt (g.inner x u u) *
+          Real.sqrt (g.inner x w w)) →
+    ( ∀ s ∈ Icc (Real.sqrt tau / 2) (Real.sqrt tau), ∀ x ∈ L,
+      Real.sqrt (normSq0S (F.S.base.metric (0 - s ^ 2)) x 4
+        (F.S.base.rm04 (0 - s ^ 2) x)) ≤ K₀) →
+    ( ∀ s ∈ Icc (Real.sqrt tau / 2) (Real.sqrt tau), ∀ x ∈ L,
+      Real.sqrt (normSq0S (F.S.base.metric (0 - s ^ 2)) x 2
+        (hessianSec (I := I) (F.S.base.connection (0 - s ^ 2))
+          (metricCov_smooth (I := I) (F.S.base.metric (0 - s ^ 2)))
+          (F.S.scalar (0 - s ^ 2)) (scalarSmoothOfSolution F.S (0 - s ^ 2)) x)) ≤ C) →
+    ( ∀ s ∈ Icc (Real.sqrt tau / 2) (Real.sqrt tau), ∀ x ∈ L,
+      Real.sqrt (normSq0S (F.S.base.metric (0 - s ^ 2)) x 3
+        (totalNabla0SFun (𝕜 := ℝ) (I := I) 2 (F.S.base.connection (0 - s ^ 2))
+          (F.S.ricci (0 - s ^ 2)) x)) ≤ N) →
+    ∀ beta : ℝ → F.M,
+      IsGeodesicAt (I := I) g beta 0 → beta 0 ∈ K →
+      Real.sqrt (g.inner (beta 0)
+        (lVelocity (I := I) beta 0) (lVelocity (I := I) beta 0)) ≤ B →
+      ∃ phi : ℝ → ℝ, ContDiff ℝ 2 phi ∧
+        phi 0 = redLength F.S 0 p (beta 0) tau ∧
+        (fun r ↦ redLength F.S 0 p (beta r) tau) ≤ᶠ[𝓝 (0 : ℝ)] phi ∧
+        deriv (deriv phi) 0 ≤ D := by
+  obtain ⟨D, hD, hsupport⟩ :=
+    exists_uniform_redLength_upper_support_second_derivative_bound_on_time_interval
+      (δ := tau) (T := tau) (B := B) (K₀ := K₀) (C := C) (N := N) (U := U)
+      htau hμ hΛ hA
+  exact ⟨D, hD, hsupport tau ⟨le_rfl, le_rfl⟩⟩
+
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+end AncientReferenceSupportBounds
+
+section PoleEndpointUpperSupport
 
 namespace DifferentialGeometry.CheegerGromovCompactness
 
@@ -249,3 +923,6 @@ theorem exists_eventually_poleEndpoint_redLength_upper_support_on_time_interval_
 end FlowMetricConvergenceData
 
 end DifferentialGeometry.CheegerGromovCompactness
+
+end PoleEndpointUpperSupport
+
