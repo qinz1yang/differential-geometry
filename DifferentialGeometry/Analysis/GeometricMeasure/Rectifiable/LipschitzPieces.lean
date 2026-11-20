@@ -105,7 +105,7 @@ private theorem regular_set_lower_lipschitz_cover
   exact ⟨hmeas, hbdd, fun w hw ↦ hsub hw, hlower⟩
 
 theorem exists_compact_continuousOn_exhaustion {Y : Type*} [NormedAddCommGroup Y]
-    [NormedSpace ℝ Y] [FiniteDimensional ℝ Y] [MeasurableSpace Y] [BorelSpace Y] [SecondCountableTopology Y]
+    [MeasurableSpace Y] [BorelSpace Y] [SecondCountableTopology Y]
     (n : ℕ) (μ : Measure (EuclideanSpace ℝ (Fin n)))
     (A : Set (EuclideanSpace ℝ (Fin n))) (g : EuclideanSpace ℝ (Fin n) → Y)
     (hA : NullMeasurableSet A μ) (hAfin : μ A ≠ ⊤)
