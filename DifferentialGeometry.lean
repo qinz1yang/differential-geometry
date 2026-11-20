@@ -14402,7 +14402,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MorreyAreaFl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MorreyAreaSemicontinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MorreyDiskBarrier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MovingGoodControls
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MovingGoodFirstExit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MovingSpatialGradient
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NativeCanonicalReceiver
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NearIso
@@ -14546,7 +14545,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PhysicalMapI
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PhysicalMapImageBallOfUniformDistanceBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallAnchorInputs
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallFixed
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallKappa
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallKappaBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallKappaSeed
@@ -14555,12 +14553,9 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallSe
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallSeedLocalFirstExit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallWindowSeed
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedCenterBoundedCurvature
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedCenterNeighborhood
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedCenterNeighborhoodBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedCenterOfRescaledHistory
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedCenterSeed
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedCenterSelection
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedCenterSelectionFromHgood
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PinchedBackwardParabolicSeedBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PinchingClosure
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PinchingDriverGate
@@ -14740,7 +14735,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SecondScaleS
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SecondaryBallBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SecondaryTraceDepth
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SectionalLowerComparison
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedBackwardTraceFirstExit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedBadTimes
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedDistance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedGeom
@@ -14987,7 +14981,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryPath
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryRestrictionContradiction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryScalarControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgerySupplies
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryTowerIncomingSlabScalarComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryWithDecayingAccuracy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurvInduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Survival
@@ -15009,8 +15002,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalFoot
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalKappaLowerBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalMetricComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalPath
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalPickedCenter
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalPickedCenterBoundedCurvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalPickedCenterScalarBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalPickedCenterSliceDichotomy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalPrefixRecords
@@ -15032,7 +15023,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabContradiction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabDataTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabDerivativeScalarControl
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabFineRecordScalarBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabGuardedTimeControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabGuardedTimeControlWithCutoffRecords

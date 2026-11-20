@@ -1,6 +1,9 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallFixed
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FixedWindowCanonicalNeighborhood
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaScalarWindowShallowSlice
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBall
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
 
@@ -113,6 +116,163 @@ theorem pickedBallGrad_of_hgood {Cg β : ℝ} {Cgrad : ℝ≥0} (K : ℕ → Ret
   have hR0 : 0 ≤ ((K n).toHistory.event j).incoming.flow.scalar v' x := W.Q_pos.le
   exact (W.gradient ξ).trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_right hC2 hR0) (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _))
+
+theorem ObservedHistory.shallow_slice_of_picked_ball
+    {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ₀ ≤ 1 / 2)
+    {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
+    {phi : ℝ → ℝ} (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi)
+    {Cg : ℝ} (hCg : 1 ≤ Cg) {η₃ Lc : ℝ}
+    (hη₃ : 0 < η₃) (hLc : 0 < Lc)
+    {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
+    (htj : ∀ n, t n < (K n).time (j n).succ)
+    {Q T₀ : ℕ → ℝ} {p pF : ℕ → CutoffParameters}
+    {recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
+      GeometricCutoffRecord (K n).toHistory i (p n)}
+    (recordsF : ∀ n i, GeometricCutoffRecord (K n).toHistory i (pF n))
+    {a₀ : ℕ → ℝ}
+    (hHI : ∀ n x, InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a₀ n) x ∧
+      -3 / a₀ n ≤ metricScalarAt ((K n).initialMetric 0) x)
+    (hcanK : ∀ n i hi b, ((recordsK n i hi).static b).hasCanonicalWindow)
+    (hδF : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
+      (pF n).delta ((K n).time i.succ) ≤ 1 / ((n : ℝ) + 1))
+    (hacc : ∀ n : ℕ, (p n).modelAccuracy ≤ 1 / ((n : ℝ) + 1))
+    (hrad : ∀ n : ℕ, (n : ℝ) + 1 ≤ (p n).modelRadius)
+    (hord : ∀ n : ℕ, n + 2 ≤ (p n).modelOrder)
+    (hscaleK : ∀ (n : ℕ) i hi b, ((n : ℝ) + 1) * max ((n : ℝ) + 1) (Q n) ≤
+      ((recordsK n i hi).static b).neck.scale)
+    (hbirthA : ∀ᶠ n in atTop, ∀ i hi b,
+      1 ≤ a₀ n * ((recordsK n i hi).static b).neck.scale)
+    (hpinchK0 : ∀ n (i : Fin (K n).eventCount), Perelman.PhiAlmostNonnegative
+      ((K n).toHistory.event i).incoming.flow
+      (Ico ((K n).time i.castSucc) ((K n).time i.succ) ∩ Ici (T₀ n)) phi)
+    (hslabK : ∀ n, (K n).EventSlabsDerivative Ctime (Q n) (Fin.last (K n).eventCount))
+    (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon) (y : ∀ n, ((K n).toHistory.stageAt
+        (σ n)).Carrier)
+    (R : ℕ → ℝ) (hσ : ∀ n, (σ n : ℝ) = t n) (hRpos : ∀ n, 0 < R n)
+    (hqR : ∀ n : ℕ, max ((n : ℝ) + 1) (Q n) ≤ R n)
+    (hT₀ : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ (σ n : ℝ) - B / R n)
+    (Tn aSeed : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon) (haT : ∀ n, aSeed n ≤ Tn n)
+    (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
+    (pT : ∀ n, ((K n).toHistory.stageAt (Tn n)).Carrier)
+    (seedTrace : ∀ n, BackwardPointTrace (K n).toHistory ((K n).toHistory.activeStage (aSeed n))
+      ((K n).toHistory.activeStage (Tn n)) ((K n).toHistory.activeStage_mono (haT n)) (pT n))
+    (L : ℕ → ℝ) (hL : Tendsto L atTop atTop)
+    (hwin : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop, (aSeed n : ℝ) ≤ σ n - T / R n)
+    (ρV : ℕ → ℝ) (hρV : Tendsto (fun n => ρV n * Real.sqrt (R n)) atTop atTop)
+    (hdistQC : ∀ φ : ℕ → ℕ, StrictMono φ → ∀ D T Kc : ℝ, 0 < D → 0 < T → 0 ≤ Kc →
+      (∀ᶠ n in map φ atTop, (K n).toHistory.isTracedRegion (σ n) (y n) (2 * D / Real.sqrt (R n))
+        (T / R n) (Kc * R n)) → ∀ᶠ n in map φ atTop,
+      ∀ x ∈ riemannianBallOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n))
+          (σ n)) (y n)
+          (D / Real.sqrt (R n)),
+      ∀ (v : Icc (0 : ℝ) (K n).toHistory.horizon) (hav : aSeed n ≤ v) (hvs : v ≤ σ n),
+        (σ n : ℝ) - T / R n ≤ v →
+      ∀ tr : BackwardPointTrace (K n).toHistory ((K n).toHistory.activeStage v)
+          ((K n).toHistory.activeStage (σ n))
+          ((K n).toHistory.activeStage_mono hvs) x,
+        riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage v) v)
+            ((seedTrace n).point ((K n).toHistory.activeStage v)
+                ((K n).toHistory.activeStage_mono hav)
+              ((K n).toHistory.activeStage_mono (hvs.trans (hsT n))))
+            (tr.point ((K n).toHistory.activeStage v) le_rfl
+                ((K n).toHistory.activeStage_mono hvs)) ≤
+          riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n))
+              ((seedTrace n).point ((K n).toHistory.activeStage (σ n))
+                  ((K n).toHistory.activeStage_mono (has n))
+                ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
+            ENNReal.ofReal (L n / 4 / Real.sqrt (R n)))
+    {Ctg : ℝ≥0}
+    (hgood : Topology.ObservedHistory.HgoodCg Cg (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT
+      seedTrace y R L ε C1 C2 Ctg)
+    (hgradPB : ∀ Rad σ₁ σ₂ : ℝ, σ₁ ≤ σ₂ → σ₂ < 0 → ∀ φ : ℕ → ℕ, StrictMono φ →
+      ∀ Dw Dd T Kc : ℝ, 0 < Dw → 0 < Dd → -σ₁ < T → 0 ≤ Kc →
+      (∀ᶠ n in map φ atTop, (K n).toHistory.isTracedRegion (σ n) (y n) (2 * Dw / Real.sqrt (R n))
+        (T / R n) (Kc * R n)) → ∀ᶠ n in map φ atTop,
+      ∀ (j' : Fin (K n).toHistory.eventCount) (v : ℝ), (K n).toHistory.time j'.castSucc < v →
+        v < (K n).toHistory.time j'.succ → (σ n : ℝ) + σ₁ / R n ≤ v → v ≤ σ n + σ₂ / R n →
+      ∀ x₁ ∈ riemannianBallOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n))
+          (σ n)) (y n)
+          (Dw / Real.sqrt (R n)),
+      ∀ (hjσ : j'.castSucc ≤ (K n).toHistory.activeStage (σ n))
+        (tr : BackwardPointTrace (K n).toHistory j'.castSucc ((K n).toHistory.activeStage
+            (σ n)) hjσ x₁),
+      ∀ (h1 : (K n).toHistory.activeStage (aSeed n) ≤ j'.castSucc)
+        (h2 : j'.castSucc ≤ (K n).toHistory.activeStage (Tn n)) (w :
+            ((K n).toHistory.stage j'.castSucc).Carrier),
+        riemannianEDistOf (((K n).toHistory.event j').incoming.flow.base.metric v)
+            ((seedTrace n).point j'.castSucc h1 h2) w ≤
+          riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n))
+              ((seedTrace n).point ((K n).toHistory.activeStage (σ n))
+                  ((K n).toHistory.activeStage_mono (has n))
+                ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
+            ENNReal.ofReal (L n / 2 / Real.sqrt (R n)) →
+        riemannianEDistOf (((K n).toHistory.event j').incoming.flow.base.metric v)
+            (tr.point j'.castSucc le_rfl hjσ) w < ENNReal.ofReal (Dd / Real.sqrt (R n)) →
+        R n ≤ ((K n).toHistory.event j').incoming.flow.scalar v w →
+          PickedBallGrad θ₀ Rad (Cg * R n) Cgrad (K n) j' v w)
+    (hκPB : ∀ Rad σ₁ σ₂ : ℝ, σ₁ ≤ σ₂ → σ₂ < 0 → ∀ φ : ℕ → ℕ, StrictMono φ →
+      ∀ Dw Dd T Kc : ℝ, 0 < Dw → 0 < Dd → -σ₁ < T → 0 ≤ Kc →
+      (∀ᶠ n in map φ atTop, (K n).toHistory.isTracedRegion (σ n) (y n) (2 * Dw / Real.sqrt (R n))
+        (T / R n) (Kc * R n)) → ∀ᶠ n in map φ atTop,
+      ∀ (j' : Fin (K n).toHistory.eventCount) (v : ℝ), (K n).toHistory.time j'.castSucc < v →
+        v < (K n).toHistory.time j'.succ → (σ n : ℝ) + σ₁ / R n ≤ v → v ≤ σ n + σ₂ / R n →
+      ∀ x₁ ∈ riemannianBallOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n))
+          (σ n)) (y n)
+          (Dw / Real.sqrt (R n)),
+      ∀ (hjσ : j'.castSucc ≤ (K n).toHistory.activeStage (σ n))
+        (tr : BackwardPointTrace (K n).toHistory j'.castSucc ((K n).toHistory.activeStage
+            (σ n)) hjσ x₁),
+      ∀ (h1 : (K n).toHistory.activeStage (aSeed n) ≤ j'.castSucc)
+        (h2 : j'.castSucc ≤ (K n).toHistory.activeStage (Tn n)) (w :
+            ((K n).toHistory.stage j'.castSucc).Carrier),
+        riemannianEDistOf (((K n).toHistory.event j').incoming.flow.base.metric v)
+            ((seedTrace n).point j'.castSucc h1 h2) w ≤
+          riemannianEDistOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n))
+              ((seedTrace n).point ((K n).toHistory.activeStage (σ n))
+                  ((K n).toHistory.activeStage_mono (has n))
+                ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
+            ENNReal.ofReal (L n / 2 / Real.sqrt (R n)) →
+        riemannianEDistOf (((K n).toHistory.event j').incoming.flow.base.metric v)
+            (tr.point j'.castSucc le_rfl hjσ) w < ENNReal.ofReal (Dd / Real.sqrt (R n)) →
+        R n ≤ ((K n).toHistory.event j').incoming.flow.scalar v w →
+          PickedBallKappa θ₀ Rad (ρV n) κ (K n) j' v w) :
+    Topology.ObservedHistory.shallowSliceCurvatureDichotomy η₃ Lc (fun n => (K n).toHistory) σ y R := by
+  refine Topology.ObservedHistory.shallow_slice_rc_of_kappa_scalar_window (C1 := C1) (C2 := C2) (Cgrad := Cgrad)
+    (ksw hθ₀ hθ₀2) hεle hκ hphi hCg hη₃ hLc htj recordsF hHI hcanK hδF hacc hrad hord hscaleK
+    hbirthA hpinchK0 hslabK
+    (fun n => (K n).toHistory) rfl σ y R hσ hRpos hqR hT₀ Tn aSeed haT hsT has pT seedTrace L hL
+    hwin ρV hρV hdistQC ?_
+  intro Rad σ₁ σ₂ h12 hσ₂ φ hφ Dw Dd T Kc hDw hDd hT hKc htr
+  have hσ₁ : 0 < -σ₁ := by linarith
+  filter_upwards [hgradPB Rad σ₁ σ₂ h12 hσ₂ φ hφ Dw Dd T Kc hDw hDd hT hKc htr,
+    hκPB Rad σ₁ σ₂ h12 hσ₂ φ hφ Dw Dd T Kc hDw hDd hT hKc htr,
+    hφ.tendsto_atTop (hL.eventually_ge_atTop (max (2 * Rad) (max 1 (-σ₁)))),
+    hφ.tendsto_atTop (hwin (-σ₁) hσ₁)] with n hg hk hLn hwn
+  intro j' v hv1 hv2 hvσ1 hvσ2 x₁ hx₁ hjσ tr h1 h2 w hw hzw hRw
+  refine ⟨?_, hg j' v hv1 hv2 hvσ1 hvσ2 x₁ hx₁ hjσ tr h1 h2 w hw hzw hRw,
+    hk j' v hv1 hv2 hvσ1 hvσ2 x₁ hx₁ hjσ tr h1 h2 w hw hzw hRw⟩
+  rcases le_or_gt 0 Rad with hRad0 | hRad0
+  · have hRn := hRpos n
+    have hL1 : 1 ≤ L n := (le_max_left _ _).trans ((le_max_right _ _).trans hLn)
+    have hLσ : -σ₁ ≤ L n := (le_max_right _ _).trans ((le_max_right _ _).trans hLn)
+    have hLR : 2 * Rad ≤ L n := (le_max_left _ _).trans hLn
+    have hv0 : 0 ≤ v := ((K n).toHistory.time_nonneg _).trans hv1.le
+    have hvh : v ≤ (K n).toHistory.horizon :=
+      hv2.le.trans ((K n).toHistory.time_le_horizon_at _)
+    have hσR : σ₁ / R n = -(-σ₁ / R n) := by rw [neg_div, neg_neg]
+    have hσ2R : σ₂ / R n < 0 := div_neg_of_neg_of_pos hσ₂ hRn
+    have hLsq : -σ₁ / R n ≤ L n ^ 2 / R n :=
+      div_le_div_of_nonneg_right (by nlinarith) hRn.le
+    exact pickedBallWitness_of_hgood K hgood n j' ⟨v, hv0, hvh⟩ hv1 hv2
+      (show (aSeed n : ℝ) ≤ v by linarith) (show v ≤ (σ n : ℝ) by linarith)
+      (show (σ n : ℝ) - L n ^ 2 / R n ≤ v by linarith) h1 h2 w hRn hRw hRad0 (by linarith) hw
+  · intro x hx _
+    exfalso
+    have hneg : Rad / Real.sqrt (((K n).toHistory.event j').incoming.flow.scalar v w) ≤ 0 :=
+      div_nonpos_of_nonpos_of_nonneg hRad0.le (Real.sqrt_nonneg _)
+    have hx' := lt_of_lt_of_le hx (ENNReal.ofReal_le_ofReal hneg)
+    rw [ENNReal.ofReal_zero] at hx'
+    exact ENNReal.not_lt_zero hx'
 
 theorem ObservedHistory.shallowSliceCurvatureBound_of_pickedBall_seed
     {θ₀ : ℝ} (hθ₀ : 0 < θ₀) (hθ₀2 : θ₀ ≤ 1 / 2)
