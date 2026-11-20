@@ -240,7 +240,7 @@ theorem eigenvectorChartComponent_memWkp_m_plus_two_of_iterated
     rw [← h_bridge m idx]
     exact h_top_memWkp_two idx
   exact memWkp_add_two_of_iterated_partials (d := Module.finrank ℝ E)
-    hΩ_open h1' h2'
+    h1' h2'
 
 end TensorSpectral
 end Parabolic

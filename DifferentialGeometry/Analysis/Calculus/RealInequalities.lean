@@ -18,7 +18,6 @@ namespace DifferentialGeometry.Analysis.Calculus
 
 theorem sub_div_max_le_of_two_mul_mul_max_mul_sub_le_one
     {a b Λ C θ t τ : ℝ} (ha : 0 < a) (hΛ : 0 < Λ) (hC : 0 < C)
-    (_hθ : 0 ≤ θ)
     (hguard : 2 * C * Λ * max a (b / Λ) * (t - τ) ≤ 1)
     (hbud : 1 ≤ 2 * C * Λ * θ) :
     t - θ / max a (b / Λ) ≤ τ := by
@@ -34,7 +33,7 @@ theorem sub_div_max_le_of_two_mul_mul_max_mul_sub_le_one
   linarith
 
 theorem mul_le_half_iff_of_le_quarter
-    {f : ℝ → ℝ} {d₀ Λ : ℝ} (_hd₀ : 0 < d₀) (hf0 : f 0 = d₀)
+    {f : ℝ → ℝ} {d₀ Λ : ℝ} (hf0 : f 0 = d₀)
     (hq : ∀ t, 0 < t → f t ≤ d₀ / 4) (hΛ : 0 ≤ Λ) :
     (∀ t, 0 ≤ t → Λ * f t ≤ 1 / 2) ↔ Λ * d₀ ≤ 1 / 2 := by
   constructor

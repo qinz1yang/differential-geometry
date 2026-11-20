@@ -528,7 +528,7 @@ theorem pickedBallWindowSeedGuarded_top {Cg β Rad : ℝ} {Ct : ℝ≥0}
     have h := DifferentialGeometry.Analysis.Calculus.sub_div_max_le_of_two_mul_mul_max_mul_sub_le_one
       (a := R n) (b := ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) x)
       (Λ := Cg) (C := (Ct : ℝ)) (θ := θ) (t := t n) (τ := v')
-      hR hCg hCt hθ hguard hθ2
+      hR hCg hCt hguard hθ2
     rwa [hm] at h
   have hlate' : 1 ≤ R n * (t n - θ / (M / Cg)) := by
     have := mul_le_mul_of_nonneg_left (sub_le_sub_left hθq (t n)) hR.le

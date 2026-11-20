@@ -204,7 +204,6 @@ theorem ricci_gauge_of_dt
         ((hcont.continuousWithinAt h0mem).mono_of_mem_nhdsWithin (Ico_mem_nhdsGE hT))
         (((hric.const_mul (-2 : ℝ)).continuousWithinAt h0mem).mono_of_mem_nhdsWithin
           (Ico_mem_nhdsGE hT))
-        ((hric.mono Set.Ioo_subset_Ico_self).const_mul (-2 : ℝ))
         (fun s hs => (hinterior s hs x v w).mono (fun y hy => le_of_lt hy.1))
     · exact hinterior t ⟨hpos, ht.2⟩ x v w
 

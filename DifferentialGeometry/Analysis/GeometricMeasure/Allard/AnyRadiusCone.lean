@@ -1062,7 +1062,7 @@ private theorem key : ∀ (n : ℕ), 1 ≤ n → ∀ (p : ℝ), (n : ℝ) < p �
           ENNReal.ofReal_le_ofReal hBT
 
 theorem monotonicity_bounds_of_allardBounds {n ℓ : ℕ} (hn : 1 ≤ n) {p : ℝ}
-    (hp : (n : ℝ) < p) {U : Set (EuclideanSpace ℝ (Fin (n + ℓ)))} (_hU : IsOpen U)
+    (hp : (n : ℝ) < p) {U : Set (EuclideanSpace ℝ (Fin (n + ℓ)))}
     (V : Varifold n U)
     (H : EuclideanSpace ℝ (Fin (n + ℓ)) → EuclideanSpace ℝ (Fin (n + ℓ)))
     (δ ρ : ℝ) (hδ : 0 < δ) (hδκ : δ ≤ (p - n) / (4 * p))
@@ -1294,7 +1294,7 @@ theorem conical_height_bound_of_allardBounds
         _ ≤ p - n := by linarith only [hpn]
     obtain ⟨hM1, hM2, -⟩ :=
       monotonicity_bounds_of_allardBounds (n := n) (ℓ := ℓ) hn (p := p) hp
-        (U := U) hU V H δ ρ hδ hδm hA
+        V H δ ρ hδ hδm hA
     obtain ⟨-, -, -, h0V, -, hmass, hLp⟩ := hA
     set Λ : ℝ := 4 * p * δ / (p - n) with hΛ_def
     have hΛb : Λ = b * δ := by rw [hΛ_def, hb_def]; ring

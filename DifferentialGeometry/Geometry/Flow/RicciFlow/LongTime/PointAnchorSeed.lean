@@ -258,7 +258,7 @@ theorem hseedG_top {Cg β Rad : ℝ} {Ct : ℝ≥0}
       have h := DifferentialGeometry.Analysis.Calculus.sub_div_max_le_of_two_mul_mul_max_mul_sub_le_one
         (a := R n) (b := metricScalarAt ((((K n).finalSlab hfin).restrictIncoming le_rfl hfin
           le_rfl).flow.base.metric (σ n)) x') (Λ := Cg) (C := (Ct : ℝ)) (θ := θ)
-        (t := (σ n : ℝ)) (τ := s) hR hCg hCt hθ hguard hθ2
+        (t := (σ n : ℝ)) (τ := s) hR hCg hCt hguard hθ2
       rwa [hm] at h
     have hlate' : 1 ≤ R n * ((σ n : ℝ) - θ / (M / Cg)) := by
       have := mul_le_mul_of_nonneg_left (sub_le_sub_left hθq (σ n : ℝ)) hR.le

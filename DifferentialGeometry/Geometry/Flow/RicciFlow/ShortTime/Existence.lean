@@ -141,7 +141,6 @@ theorem ricci_flow_short_time_existence
         exact DifferentialGeometry.Analysis.hasDerivWithinAt_Ici_of_continuousWithinAt hT0
           ((h_cont.continuousWithinAt ⟨le_rfl, hT0⟩).mono_of_mem_nhdsWithin (Ico_mem_nhdsGE hT0))
           (continuousWithinAt_Ioi_iff_Ici.mp h_ric_cont)
-          ((hric.mono Set.Ioo_subset_Ico_self).const_mul (-2 : ℝ))
           (fun s hs => (h_interior s hs x v w).mono (fun y hy => le_of_lt hy.1))
       · exact h_interior t ⟨h0, ht.2⟩ x v w
   exact h_construct

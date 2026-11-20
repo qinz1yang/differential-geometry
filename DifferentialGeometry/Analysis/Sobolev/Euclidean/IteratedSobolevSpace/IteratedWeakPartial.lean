@@ -131,7 +131,7 @@ theorem chosenWeakPartialOrZero_ae_zero_off_of_ae_zero
   · rw [chosenWeakPartialOrZero_of_not_mem hW]
 
 theorem memWkp_add_two_of_iterated_partials
-    {m : ℕ} {Ω : Set E} (_hΩ : IsOpen Ω) {u : E → ℝ}
+    {m : ℕ} {Ω : Set E} {u : E → ℝ}
     (h1 : ∀ j : ℕ, j ≤ m → ∀ α : Fin j → Fin d,
       MemWkp 1 2 (iterWeakPartial 2 j α u Ω) Ω)
     (h2 : ∀ α : Fin m → Fin d,

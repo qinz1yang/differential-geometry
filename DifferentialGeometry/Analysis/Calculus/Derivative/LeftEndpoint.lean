@@ -15,7 +15,6 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
 theorem hasDerivWithinAt_Ici_of_continuousWithinAt {f F : ℝ → ℝ} {a s : ℝ} (has : a < s)
     (hfa : ContinuousWithinAt f (Ici a) a) (hF : ContinuousWithinAt F (Ici a) a)
-    (_hFco : ContinuousOn F (Ioo a s))
     (hderiv : ∀ t ∈ Ioo a s, HasDerivWithinAt f (F t) (Ioo a s) t) :
     HasDerivWithinAt f (F a) (Ici a) a := by
   have hdiff : DifferentiableOn ℝ f (Ioo a s) := by

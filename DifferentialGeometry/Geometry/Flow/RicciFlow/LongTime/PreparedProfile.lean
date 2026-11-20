@@ -74,7 +74,7 @@ theorem recenter_global_iff_base {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
     rw [hq t ht.le, hn]
     exact tower_accuracy_le_base T n
   exact DifferentialGeometry.Analysis.Calculus.mul_le_half_iff_of_le_quarter
-    hbase h0 hquarter hΛ
+    h0 hquarter hΛ
 
 theorem not_recenter_global_of_half {Cdist : ℝ≥0} {cMax Dstar εReserve : ℝ}
     (T : BlockTower pBase C P g Cdist cMax Dstar εReserve) (q : CutoffParameters)

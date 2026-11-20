@@ -245,7 +245,6 @@ private theorem hasDerivWithinAt_of_continuousOn_Ico
   exact DifferentialGeometry.Analysis.hasDerivWithinAt_Ici_of_continuousWithinAt has
     ((hf.continuousWithinAt ⟨le_rfl, has⟩).mono_of_mem_nhdsWithin hmem)
     ((hF.continuousWithinAt ⟨le_rfl, has⟩).mono_of_mem_nhdsWithin hmem)
-    (hF.mono Ioo_subset_Ico_self)
     (fun t ht => (hderiv t ht).mono Ioo_subset_Ico_self)
 
 namespace IncomingSlab

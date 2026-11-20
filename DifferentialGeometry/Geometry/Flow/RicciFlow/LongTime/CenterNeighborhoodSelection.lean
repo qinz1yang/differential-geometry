@@ -163,7 +163,7 @@ theorem pickedCenterFootprintGuarded
         τ :=
       DifferentialGeometry.Analysis.Calculus.sub_div_max_le_of_two_mul_mul_max_mul_sub_le_one
         (a := R n) (b := ((K n).toHistory.event j').incoming.flow.scalar v x) (Λ := Λ)
-        (C := (Ct : ℝ)) (θ := θw) (t := v) (τ := τ) hRn hΛ hCt1 hθw hguard hbudCt
+        (C := (Ct : ℝ)) (θ := θw) (t := v) (τ := τ) hRn hΛ hCt1 hguard hbudCt
     have hf := pickedCenterFootprint_twoScale hC20 (K n) (haT n) (hsT n) (has n) hsmall
       hclock (seedTrace n) ha₀ hpin (y n) hRn (hgood n) hDc hθw hDcL hTLw haSw hlatew hΛ hCgΛ
       hbud hC1 hΛC hρC hRr hLw hρL hdl O hO hdσ j' v hv1 hv2 hvT hvσ x₁ hx₁ hjσ tr x hx τ
