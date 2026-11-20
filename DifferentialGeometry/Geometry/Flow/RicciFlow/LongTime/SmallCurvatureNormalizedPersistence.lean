@@ -322,7 +322,7 @@ theorem canonicalLateCore_of_normalizedS_hclos :
       hgood hwin hdistQ (Aκ := Aκ) (κ := κ) hκ r ρV hρV hroomκ hdistσ hκR hclosG hsel
     obtain ⟨i, hi, hl, A, b, x, hA, hx, ht⟩ := hcw
     have hi' : T₀ n ≤ (F.tower.history (ind n)).time i.succ :=
-      RetainedCoreHistory.le_time_of_rescale (hc n)
+      DifferentialGeometry.Analysis.le_of_max_one_div_le_div (hc n)
         (t := (F.tower.history (ind n)).time i.succ) hi
     refine hcwpL n j' yG' hy ⟨i, hi', hl,
       (F.tower.history (ind n)).traceOfRescale (c n) (hc n) A, b, x, ?_, hx, ?_⟩

@@ -49,7 +49,7 @@ theorem recordsKRescale_factor (K : RetainedCoreHistory.{u}) {c : ℝ} (hc : 0 <
       c * ((recs i).neck α).scale) ∧
     (∀ b, ((K.recordsKRescale hc recordsK i hi).static b).neck.scale =
       c * ((recs i).static b).neck.scale) := by
-  have hi0 : T₀ ≤ K.time i.succ := le_time_of_rescale hc (t := K.time i.succ) hi
+  have hi0 : T₀ ≤ K.time i.succ := DifferentialGeometry.Analysis.le_of_max_one_div_le_div hc (t := K.time i.succ) hi
   obtain ⟨hnom, hdel, hord, -, hsc, -⟩ := hrp i hi0
   refine ⟨fun h => ?_, hdel, hord, fun α => ?_, fun b => ?_⟩
   · exact congrArg (fun z => z / Real.sqrt c) (congrFun hnom h)

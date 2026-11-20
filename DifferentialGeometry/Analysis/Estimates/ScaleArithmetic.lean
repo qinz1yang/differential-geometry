@@ -94,4 +94,8 @@ theorem div_le_of_le_mul_of_pos (T₀ c a : ℕ → ℝ) (hc : ∀ n, 0 < c n)
   rw [div_le_iff₀ (hc n)]
   linarith [h n]
 
+theorem le_of_max_one_div_le_div {c : ℝ} (hc : 0 < c) {T₀ t : ℝ}
+    (h : max 1 (T₀ / c) ≤ t / c) : T₀ ≤ t :=
+  (div_le_div_iff_of_pos_right hc).mp ((le_max_right _ _).trans h)
+
 end DifferentialGeometry.Analysis

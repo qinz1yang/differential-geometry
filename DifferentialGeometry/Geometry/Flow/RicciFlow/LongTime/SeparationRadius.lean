@@ -391,7 +391,7 @@ theorem recent_rescale {K : RetainedCoreHistory.{u}} {c : ℝ} (hc : 0 < c)
     ∀ h, (K.recordsKRescale hc recs i hi).nominalRadius h ≤
       η * (q.rescale c hc).neckRadius t := by
   intro h
-  have hi0 : T₀ ≤ K.time i.succ := RetainedCoreHistory.le_time_of_rescale hc
+  have hi0 : T₀ ≤ K.time i.succ := DifferentialGeometry.Analysis.le_of_max_one_div_le_div hc
     (t := K.time i.succ) hi
   have hs : 0 < Real.sqrt c := Real.sqrt_pos.mpr hc
   have htm : (K.rescale c hc).time i.succ = K.time i.succ / c := rfl

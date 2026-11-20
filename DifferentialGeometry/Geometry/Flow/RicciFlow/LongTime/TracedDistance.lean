@@ -234,7 +234,7 @@ theorem hdistC_rescaled {Ho : ℕ → RetainedCoreHistory.{u}} {c : ℕ → ℝ}
       · calc (Ho n).time i.succ ≤ (Tn n : ℝ) * c n := h2
           _ = c n * (Tn n : ℝ) := by ring
     have key := hTsm _ hn n i hti
-      (RetainedCoreHistory.le_time_of_rescale (hc n) (t := (Ho n).time i.succ) hi') h
+      (DifferentialGeometry.Analysis.le_of_max_one_div_le_div (hc n) (t := (Ho n).time i.succ) hi') h
     change (recordsK n i _).nominalRadius h / Real.sqrt (c n) ≤
       ε * (q.neckRadius (c n * (Tn n : ℝ)) / Real.sqrt (c n))
     rw [← mul_div_assoc]

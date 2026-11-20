@@ -551,7 +551,7 @@ theorem canonical_late_time_core_of_kernel :
       (fun n => div_pos (ha₀ n) (hc n)) h1 hRQ hsel
     obtain ⟨i, hi, hl, A', b, x, hA', hx, ht⟩ := hcw
     have hi' : T₀g n ≤ (Ho n).time i.succ :=
-      RetainedCoreHistory.le_time_of_rescale (hc n) (t := (Ho n).time i.succ) hi
+      DifferentialGeometry.Analysis.le_of_max_one_div_le_div (hc n) (t := (Ho n).time i.succ) hi
     refine hcwpL n j' yG' hy hjt' htj' ⟨i, hi', hl, (Ho n).traceOfRescale (c n) (hc n) A', b, x,
       ?_, hx,
       ?_⟩

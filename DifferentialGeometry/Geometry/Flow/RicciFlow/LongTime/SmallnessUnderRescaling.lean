@@ -35,7 +35,7 @@ theorem smallAtTn_rescale {Ko : ℕ → RetainedCoreHistory.{u}} {c : ℕ → �
   filter_upwards [hcT.eventually_ge_atTop T] with n hn i hti hi h
   have hcn : 0 < c n := hc n
   have hi0 : T₀ n ≤ (Ko n).time i.succ :=
-    RetainedCoreHistory.le_time_of_rescale (hc n) (t := (Ko n).time i.succ) hi
+    DifferentialGeometry.Analysis.le_of_max_one_div_le_div (hc n) (t := (Ko n).time i.succ) hi
   have hlo : c n * Tn n / 2 ≤ (Ko n).time i.succ := by
     have h0 : Tn n / 2 ≤ (Ko n).time i.succ / c n := hti.1
     have h1 := (le_div_iff₀ hcn).mp h0

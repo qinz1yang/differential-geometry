@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Estimates.ScaleArithmetic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PinchingRescale
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
 
@@ -91,17 +92,13 @@ namespace RetainedCoreHistory
 
 variable (K : RetainedCoreHistory.{u}) {c : ℝ} (hc : 0 < c)
 
-include hc in
-theorem le_time_of_rescale {T₀ t : ℝ} (h : max 1 (T₀ / c) ≤ t / c) : T₀ ≤ t :=
-  (div_le_div_iff_of_pos_right hc).mp ((le_max_right _ _).trans h)
-
 def recordsKRescale {p : CutoffParameters} {T₀ : ℝ}
     (recordsK : ∀ i : Fin K.eventCount, T₀ ≤ K.time i.succ →
       GeometricCutoffRecord K.toHistory i p)
     (i : Fin (K.rescale c hc).eventCount)
     (hi : max 1 (T₀ / c) ≤ (K.rescale c hc).time i.succ) :
     GeometricCutoffRecord (K.rescale c hc).toHistory i (p.rescale c hc) :=
-  (recordsK i (le_time_of_rescale hc (t := K.time i.succ) hi)).rescale c hc
+  (recordsK i (DifferentialGeometry.Analysis.le_of_max_one_div_le_div hc (t := K.time i.succ) hi)).rescale c hc
 
 theorem inFixedHamiltonIveyRegion_rescale {a₀ : ℝ}
     (hHI : ∀ x, InFixedHamiltonIveyRegion (K.initialMetric 0) a₀ x ∧
@@ -134,7 +131,7 @@ theorem hδF_rescale {pF : CutoffParameters} {T₀ δ : ℝ}
       max 1 (T₀ / c) ≤ (K.rescale c hc).time i.succ →
       (pF.rescale c hc).delta ((K.rescale c hc).time i.succ) ≤ δ :=
   fun i hi => ((pF.rescale_eval c hc (K.time i.succ)).1).trans_le
-    (hδF i (le_time_of_rescale hc (t := K.time i.succ) hi))
+    (hδF i (DifferentialGeometry.Analysis.le_of_max_one_div_le_div hc (t := K.time i.succ) hi))
 
 theorem hscaleK_rescale {p : CutoffParameters} {T₀ A B Q : ℝ}
     (recordsK : ∀ i : Fin K.eventCount, T₀ ≤ K.time i.succ →
@@ -145,9 +142,9 @@ theorem hscaleK_rescale {p : CutoffParameters} {T₀ A B Q : ℝ}
   intro i hi b
   have hmax : c * max (B / c) Q = max B (c * Q) := by
     rw [mul_max_of_nonneg _ _ hc.le, mul_div_cancel₀ B hc.ne']
-  have h := mul_le_mul_of_nonneg_left (hscaleK i (le_time_of_rescale hc
+  have h := mul_le_mul_of_nonneg_left (hscaleK i (DifferentialGeometry.Analysis.le_of_max_one_div_le_div hc
     (t := K.time i.succ) hi) b) hc.le
-  have h' : A * max B (c * Q) ≤ c * ((recordsK i (le_time_of_rescale hc
+  have h' : A * max B (c * Q) ≤ c * ((recordsK i (DifferentialGeometry.Analysis.le_of_max_one_div_le_div hc
       (t := K.time i.succ) hi)).static b).neck.scale := by
     calc A * max B (c * Q) = c * (A * max (B / c) Q) := by rw [mul_left_comm, hmax]
       _ ≤ _ := h
@@ -159,10 +156,10 @@ theorem hbirthA_rescale {p : CutoffParameters} {T₀ a₀ : ℝ}
     (hbirthA : ∀ i hi b, 1 ≤ a₀ * ((recordsK i hi).static b).neck.scale) :
     ∀ i hi b, 1 ≤ a₀ / c * ((K.recordsKRescale hc recordsK i hi).static b).neck.scale := by
   intro i hi b
-  have h := hbirthA i (le_time_of_rescale hc (t := K.time i.succ) hi) b
-  have he : a₀ / c * (c * ((recordsK i (le_time_of_rescale hc
+  have h := hbirthA i (DifferentialGeometry.Analysis.le_of_max_one_div_le_div hc (t := K.time i.succ) hi) b
+  have he : a₀ / c * (c * ((recordsK i (DifferentialGeometry.Analysis.le_of_max_one_div_le_div hc
       (t := K.time i.succ) hi)).static b).neck.scale) =
-      a₀ * ((recordsK i (le_time_of_rescale hc
+      a₀ * ((recordsK i (DifferentialGeometry.Analysis.le_of_max_one_div_le_div hc
         (t := K.time i.succ) hi)).static b).neck.scale := by
     field_simp
   refine h.trans_eq (he.symm.trans ?_)
