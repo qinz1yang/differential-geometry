@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basic
+public import DifferentialGeometry.Geometry.TensorField.Coordinates.Field
 
 @[expose] public section
 

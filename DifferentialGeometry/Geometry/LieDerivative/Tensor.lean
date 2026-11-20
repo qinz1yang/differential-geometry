@@ -2,7 +2,9 @@ module
 
 public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 public import Mathlib.Geometry.Manifold.VectorField.Pullback
-public import DifferentialGeometry.Geometry.TensorField.Coordinates.Field
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.TensorProduct
+public import DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Defs
+public import DifferentialGeometry.Geometry.TensorField.Coordinates.BundleBasis
 
 @[expose] public section
 

@@ -4,6 +4,7 @@ Modified by: Ziyang Qin
 -/
 module
 
+public import DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Defs
 public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.DomainPermutation
 public import DifferentialGeometry.Geometry.TensorField.Coordinates.BundleBasis
 import all DifferentialGeometry.Geometry.TensorField.Defs
@@ -27,20 +28,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I 1 M]
 variable (n : WithTop ℕ∞) [IsManifold I (n + 1) M]
-
-abbrev TensorRSField (r s : ℕ) :=
-  letI := tensorRSBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r s
-  ContMDiffSection I
-    (TensorRSModel r s 𝕜 E)
-    n
-    (fun x : M => TensorRSSpace r s I x)
-
-abbrev Tensor0SField (s : ℕ) :=
-  letI := tensor0SBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) s
-  ContMDiffSection I
-    (Tensor0SModel s 𝕜 E)
-    n
-    (fun x : M => Tensor0SSpace s I x)
 
 section SmulByFun
 

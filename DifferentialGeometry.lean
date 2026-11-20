@@ -21817,6 +21817,7 @@ public import DifferentialGeometry.Geometry.TensorField.Coordinates.CoordinateBa
 public import DifferentialGeometry.Geometry.TensorField.Coordinates.Derivative
 public import DifferentialGeometry.Geometry.TensorField.Coordinates.Expansion
 public import DifferentialGeometry.Geometry.TensorField.Coordinates.Field
+public import DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Defs
 public import DifferentialGeometry.Geometry.TensorField.Coordinates.FieldComponents
 public import DifferentialGeometry.Geometry.TensorField.Coordinates.Norm
 public import DifferentialGeometry.Geometry.TensorField.Coordinates.PolynomialPerturbation

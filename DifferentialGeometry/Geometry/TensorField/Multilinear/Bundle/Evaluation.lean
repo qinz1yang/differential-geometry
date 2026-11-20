@@ -5,7 +5,9 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 public import Mathlib.Topology.VectorBundle.Hom
 public import Mathlib.Topology.VectorBundle.Basic
 public import Mathlib.Analysis.Normed.Module.Multilinear.Curry
-public import DifferentialGeometry.Geometry.TensorField.Coordinates.Field
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.DomainPermutation
+public import DifferentialGeometry.Geometry.TensorField.Coordinates.BundleBasis
+public import DifferentialGeometry.Geometry.TensorField.Coordinates.Field.Defs
 import all DifferentialGeometry.Geometry.TensorField.Defs
 
 @[expose] public section
