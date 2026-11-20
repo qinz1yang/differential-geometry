@@ -3,8 +3,10 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsBridgeZero
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsCornerMaps
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.SymmetricCutoff
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOuterProfile
-public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import Mathlib.Analysis.Complex.Trigonometric
+public import DifferentialGeometry.Analysis.Real.Convex
+public import DifferentialGeometry.Analysis.LinearAlgebra.ComplexDeterminant
 
 @[expose] public section
 
@@ -21,7 +23,7 @@ private def foldG (y : ℝ) : ℝ := 3 - 1 / (50 * (1 + 4 * y ^ 2))
 private theorem foldRho_eq_foldG (y : ℝ) :
     foldRho y = (1 - foldTau y) * bridgeRho y + foldTau y * foldG y := rfl
 
-theorem foldTau_eq_zero {y : ℝ} (hy : y ≤ 12 / 25) : foldTau y = 0 :=
+private theorem foldTau_eq_zero {y : ℝ} (hy : y ≤ 12 / 25) : foldTau y = 0 :=
   Real.smoothTransition.zero_of_nonpos (div_nonpos_of_nonpos_of_nonneg (by linarith) (by norm_num))
 
 private theorem foldTau_eq_one {y : ℝ} (hy : 49 / 100 ≤ y) : foldTau y = 1 :=
@@ -53,7 +55,7 @@ private theorem contDiff_foldG : ContDiff ℝ ∞ foldG := by
   unfold foldG
   exact contDiff_const.sub (contDiff_const.div (by fun_prop) (fun x => by positivity))
 
-theorem contDiff_foldRho : ContDiff ℝ ∞ foldRho := by
+private theorem contDiff_foldRho : ContDiff ℝ ∞ foldRho := by
   have h1 := contDiff_foldTau
   have h2 := contDiff_bridgeRho
   have h3 := contDiff_foldG
@@ -107,7 +109,7 @@ private theorem hasDerivAt_foldG (s : ℝ) :
   field_simp
   ring
 
-theorem exists_hasDerivAt_foldRho {y : ℝ} (hy : 0 < y) :
+private theorem exists_hasDerivAt_foldRho {y : ℝ} (hy : 0 < y) :
     ∃ D : ℝ, 0 < D ∧ HasDerivAt foldRho D y := by
   rcases le_or_gt y (247 / 500) with h | h
   · have hτ : HasDerivAt foldTau (deriv foldTau y) y :=
@@ -175,17 +177,17 @@ theorem exists_foldRho_eq {s : ℝ} (h1 : 2 < s) (h2 : s < 3) : ∃ y : ℝ, 0 <
     ⟨hfa.le, hfb.le⟩
   exact ⟨y, lt_of_lt_of_le ha hy.1, hys⟩
 
-theorem foldNu_eq_zero {x : ℝ} (hx : x ≤ 23 / 100) : foldNu x = 0 :=
+private theorem foldNu_eq_zero {x : ℝ} (hx : x ≤ 23 / 100) : foldNu x = 0 :=
   Real.smoothTransition.zero_of_nonpos (div_nonpos_of_nonpos_of_nonneg (by linarith) (by norm_num))
 
-theorem foldNu_eq_one {x : ℝ} (hx : 27 / 100 ≤ x) : foldNu x = 1 :=
+private theorem foldNu_eq_one {x : ℝ} (hx : 27 / 100 ≤ x) : foldNu x = 1 :=
   Real.smoothTransition.one_of_one_le (by rw [le_div_iff₀ (by norm_num)]; linarith)
 
-theorem foldNu_mirror (x : ℝ) : foldNu (1 / 2 - x) = 1 - foldNu x := by
+private theorem foldNu_mirror (x : ℝ) : foldNu (1 / 2 - x) = 1 - foldNu x := by
   have h : (1 / 2 - x - 23 / 100) / (1 / 25) = 1 - (x - 23 / 100) / (1 / 25) := by ring
   rw [foldNu, foldNu, h, Analysis.smoothTransition_one_sub]
 
-theorem contDiff_foldNu : ContDiff ℝ ∞ foldNu :=
+private theorem contDiff_foldNu : ContDiff ℝ ∞ foldNu :=
   Real.smoothTransition.contDiff.comp (by fun_prop)
 
 private theorem foldNu_nonneg (x : ℝ) : 0 ≤ foldNu x := Real.smoothTransition.nonneg _
@@ -195,7 +197,7 @@ private theorem foldNu_le_one (x : ℝ) : foldNu x ≤ 1 := Real.smoothTransitio
 private theorem monotone_foldNu : Monotone foldNu := fun a b hab =>
   Real.smoothTransition.monotone (by gcongr)
 
-theorem exists_hasDerivAt_foldNu (x : ℝ) : ∃ D : ℝ, 0 ≤ D ∧ HasDerivAt foldNu D x :=
+private theorem exists_hasDerivAt_foldNu (x : ℝ) : ∃ D : ℝ, 0 ≤ D ∧ HasDerivAt foldNu D x :=
   ⟨deriv foldNu x, monotone_foldNu.deriv_nonneg,
     (contDiff_foldNu.differentiable (by simp) x).hasDerivAt⟩
 
@@ -240,26 +242,26 @@ theorem exists_hasDerivAt_angleInf {x y : ℝ} (hy : 0 < y) :
   simp only [Pi.sub_apply]
   nlinarith
 
-theorem strictMono_angleInf {y : ℝ} (hy : 0 < y) : StrictMono (fun t => angleInf t y) := by
+private theorem strictMono_angleInf {y : ℝ} (hy : 0 < y) : StrictMono (fun t => angleInf t y) := by
   refine strictMono_of_deriv_pos fun x => ?_
   obtain ⟨D, hD, h⟩ := exists_hasDerivAt_angleInf (x := x) hy
   rw [h.deriv]
   exact hD
 
-theorem angleInf_zero (y : ℝ) : angleInf 0 y = 0 := by
+private theorem angleInf_zero (y : ℝ) : angleInf 0 y = 0 := by
   rw [angleInf, foldNu_eq_zero (by norm_num), angleZero_zero]
   ring
 
-theorem angleInf_half (y : ℝ) : angleInf (1 / 2) y = Real.pi := by
+private theorem angleInf_half (y : ℝ) : angleInf (1 / 2) y = Real.pi := by
   have h : (1 : ℝ) / 2 - 1 / 2 = 0 := by norm_num
   rw [angleInf, foldNu_eq_one (by norm_num), h, angleZero_zero]
   ring
 
-theorem angleInf_mirror (x y : ℝ) : angleInf (1 / 2 - x) y = Real.pi - angleInf x y := by
+private theorem angleInf_mirror (x y : ℝ) : angleInf (1 / 2 - x) y = Real.pi - angleInf x y := by
   rw [angleInf, angleInf, foldNu_mirror, sub_sub_cancel (1 / 2 : ℝ) x]
   ring
 
-theorem angleInf_neg {x y : ℝ} (hx : |x| ≤ 23 / 100) : angleInf (-x) y = -angleInf x y := by
+private theorem angleInf_neg {x y : ℝ} (hx : |x| ≤ 23 / 100) : angleInf (-x) y = -angleInf x y := by
   have h1 : x ≤ 23 / 100 := le_trans (le_abs_self x) hx
   have h2 : -x ≤ 23 / 100 := le_trans (neg_le_abs x) hx
   rw [angleInf, angleInf, foldNu_eq_zero h1, foldNu_eq_zero h2, angleZero_neg]

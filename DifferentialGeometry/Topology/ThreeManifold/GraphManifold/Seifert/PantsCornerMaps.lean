@@ -1,12 +1,8 @@
 module
 
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-public import DifferentialGeometry.Analysis.Calculus.Derivative.Directional
-public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-public import DifferentialGeometry.Analysis.LinearAlgebra.ComplexDeterminant
+public import Mathlib.Analysis.Complex.Trigonometric
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsBridges
-public import Mathlib.Analysis.InnerProductSpace.NormDet
-public import Mathlib.Analysis.CStarAlgebra.Classes
 
 @[expose] public section
 

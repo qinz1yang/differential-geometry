@@ -3,7 +3,9 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsBridgeTwo
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsBridgeZero
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsCornerMaps
-public import Mathlib.Analysis.InnerProductSpace.NormDet
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import Mathlib.Analysis.Complex.Trigonometric
+public import DifferentialGeometry.Analysis.LinearAlgebra.ComplexDeterminant
 
 @[expose] public section
 
@@ -13,18 +15,18 @@ open scoped ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-theorem foldMu_eq_one {t : ℝ} (ht : t ≤ -(35 / 100)) : foldMu t = 1 := by
+private theorem foldMu_eq_one {t : ℝ} (ht : t ≤ -(35 / 100)) : foldMu t = 1 := by
   unfold foldMu
   apply Real.smoothTransition.one_of_one_le
   rw [le_div_iff₀ (by norm_num)]
   linarith
 
-theorem foldMu_eq_zero {t : ℝ} (ht : -(31 / 100) ≤ t) : foldMu t = 0 := by
+private theorem foldMu_eq_zero {t : ℝ} (ht : -(31 / 100) ≤ t) : foldMu t = 0 := by
   unfold foldMu
   apply Real.smoothTransition.zero_of_nonpos
   exact div_nonpos_of_nonpos_of_nonneg (by linarith) (by norm_num)
 
-theorem exists_hasDerivAt_foldMu (t : ℝ) : ∃ D : ℝ, D ≤ 0 ∧ HasDerivAt foldMu D t := by
+private theorem exists_hasDerivAt_foldMu (t : ℝ) : ∃ D : ℝ, D ≤ 0 ∧ HasDerivAt foldMu D t := by
   have hd : DifferentiableAt ℝ Real.smoothTransition ((-(31 / 100) - t) / (1 / 25)) :=
     (Real.smoothTransition.contDiffAt (n := 1)).differentiableAt (by simp)
   have hl : HasDerivAt (fun s : ℝ => (-(31 / 100) - s) / (1 / 25)) (-1 / (1 / 25)) t :=
@@ -35,7 +37,7 @@ theorem exists_hasDerivAt_foldMu (t : ℝ) : ∃ D : ℝ, D ≤ 0 ∧ HasDerivAt
     (x := (-(31 / 100) - t) / (1 / 25))
   nlinarith
 
-theorem three_halves_lt_bridgeRe0 {x y : ℝ} (hy : 0 < y) (h : 599 / 1000 < heightOne x y) :
+private theorem three_halves_lt_bridgeRe0 {x y : ℝ} (hy : 0 < y) (h : 599 / 1000 < heightOne x y) :
     3 / 2 < bridgeRe0 x y := by
   have hρ := two_le_bridgeRho y
   have hp := heightOne_pos (x := x) hy
@@ -62,10 +64,10 @@ private theorem neg_inv_four_mul_re_im {z : ℂ} (hz : 0 < z.im) :
     simp
     field_simp
 
-theorem coe_neg_inv_four_mul_re {z : ℂ} (hz : 0 < z.im) : (-1 / (4 * z)).re = holeX z.re z.im :=
+private theorem coe_neg_inv_four_mul_re {z : ℂ} (hz : 0 < z.im) : (-1 / (4 * z)).re = holeX z.re z.im :=
   (neg_inv_four_mul_re_im hz).1
 
-theorem coe_neg_inv_four_mul_im {z : ℂ} (hz : 0 < z.im) : (-1 / (4 * z)).im = heightOne z.re z.im :=
+private theorem coe_neg_inv_four_mul_im {z : ℂ} (hz : 0 < z.im) : (-1 / (4 * z)).im = heightOne z.re z.im :=
   (neg_inv_four_mul_re_im hz).2
 
 section Smooth
@@ -370,7 +372,7 @@ private theorem norm_polar_sub (c : ℂ) {r : ℝ} (A : ℝ) (hr : 0 < r) :
 theorem norm_cornerZero_sub (z : ℂ) : ‖cornerZero z - 3 / 2‖ = bridgeSigma (heightOne z.re z.im) :=
   norm_polar_sub _ _ (by linarith [half_lt_bridgeSigma (heightOne z.re z.im)])
 
-theorem angleHole_holeInv_zero {Y : ℝ} (hY : 599 / 1000 < Y) :
+private theorem angleHole_holeInv_zero {Y : ℝ} (hY : 599 / 1000 < Y) :
     angleHole (holeInvRe 0 Y) (holeInvIm 0 Y) = 0 := by
   have hY0 : 0 < Y := by linarith
   rw [angleHole, holeX_holeInv hY0, foldMu_eq_zero (by norm_num)]
@@ -384,7 +386,7 @@ private theorem wallTwo_holeInv {t Y : ℝ} (hY : 0 < Y) :
   field_simp
   ring
 
-theorem angleHole_holeInv_neg_half {Y : ℝ} (hY : 0 < Y) :
+private theorem angleHole_holeInv_neg_half {Y : ℝ} (hY : 0 < Y) :
     angleHole (holeInvRe (-(1 / 2)) Y) (holeInvIm (-(1 / 2)) Y) = Real.pi := by
   rw [angleHole, holeX_holeInv hY, foldMu_eq_one (by norm_num)]
   have hw : wallTwo (holeInvRe (-(1 / 2)) Y) (holeInvIm (-(1 / 2)) Y) = 0 := by
@@ -401,7 +403,7 @@ private theorem strictAnti_angleHole {Y : ℝ} (hY : 599 / 1000 < Y) :
   rw [hd.deriv]
   exact hD
 
-theorem angleHole_mem_Icc {X Y : ℝ} (hY : 599 / 1000 < Y) (h0 : -(1 / 2) ≤ X) (h1 : X ≤ 0) :
+private theorem angleHole_mem_Icc {X Y : ℝ} (hY : 599 / 1000 < Y) (h0 : -(1 / 2) ≤ X) (h1 : X ≤ 0) :
     angleHole (holeInvRe X Y) (holeInvIm X Y) ∈ Set.Icc 0 Real.pi := by
   have hA := (strictAnti_angleHole hY).antitone
   constructor
@@ -412,7 +414,7 @@ theorem angleHole_mem_Icc {X Y : ℝ} (hY : 599 / 1000 < Y) (h0 : -(1 / 2) ≤ X
     simp only at this
     rwa [angleHole_holeInv_neg_half (by linarith)] at this
 
-theorem angleHole_mem_Ioo {X Y : ℝ} (hY : 599 / 1000 < Y) (h0 : -(1 / 2) < X) (h1 : X < 0) :
+private theorem angleHole_mem_Ioo {X Y : ℝ} (hY : 599 / 1000 < Y) (h0 : -(1 / 2) < X) (h1 : X < 0) :
     angleHole (holeInvRe X Y) (holeInvIm X Y) ∈ Set.Ioo 0 Real.pi := by
   have hA := strictAnti_angleHole hY
   constructor
