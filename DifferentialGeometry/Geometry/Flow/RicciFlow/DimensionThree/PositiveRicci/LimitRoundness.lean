@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.BonnetMyers
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.PointedGlobal
@@ -127,7 +128,7 @@ theorem limit_einstein_of_tracefree_ricci_zero
     rw [show Module.finrank Real (TangentSpace I x) = Module.finrank Real E from rfl]
     exact hdim
   have hsym : DifferentialGeometry.Geometry.Curvature.RicciSymAt (I := I) (M := L.N) Ric :=
-    DifferentialGeometry.RicciFlow.ricci_is_symmetric (I := I) (M := L.N) L.S t0 x
+    DifferentialGeometry.RicciFlow.SolutionOn.ricciAt_symm (I := I) (M := L.N) L.S t0 x
   rcases DifferentialGeometry.Geometry.Curvature.ricciEigen3 (I := I) (M := L.N) g Ric hdimT
     hsym with
     ⟨basis, l1, l2, l3, horth, hdiag⟩
@@ -230,7 +231,7 @@ theorem limit_round_base
       exact hdim
     have hsym : DifferentialGeometry.Geometry.Curvature.RicciSymAt (I := I)
         (L.S.ricciAt t0 x) :=
-      DifferentialGeometry.RicciFlow.ricci_is_symmetric (I := I) (M := L.N) L.S t0 x
+      DifferentialGeometry.RicciFlow.SolutionOn.ricciAt_symm (I := I) (M := L.N) L.S t0 x
     rcases DifferentialGeometry.Geometry.Curvature.ricciEigen3 (I := I) (M := L.N) g
         (L.S.ricciAt t0 x) hdimT hsym with
       ⟨basis, _l1, _l2, _l3, horth, _hdiag⟩

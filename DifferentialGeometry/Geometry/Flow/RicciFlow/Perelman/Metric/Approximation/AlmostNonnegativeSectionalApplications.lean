@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompactCommonExistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Maximal.FlowToBounds
@@ -53,12 +54,12 @@ theorem metric_curvature_operator_nonnegative_preserved_of_shifted_barrier
       simp)
     (by
       intro x v
-      have hb := ricci_upper_bound_of_metric_curvature_operator_nonnegative (I := I) S (hdim x)
+      have hb := SolutionOn.ricciAt_le_half_scalar_of_curvatureOperatorNonnegative (I := I) S (hdim x)
         (t := 0) (x := x) (hinit x) v
       rw [ricci_upper_bound_sec_apply (I := I) S 0 x v v]
       linarith)
   intro t ht x
-  exact metric_curvature_operator_nonnegative_of_ricci_upper_bound_at (I := I) S (hdim x)
+  exact SolutionOn.curvatureOperatorNonnegative_of_ricciAt_le_half_scalar (I := I) S (hdim x)
     (t := t) (x := x) (by
       intro v
       have h := hpres t ht x v
@@ -89,7 +90,7 @@ theorem metric_curvature_operator_nonnegative_preserved_of_exp_bound
     intro x
     refine (sectionalBoundedBelowAt_iff_ricciUpperBoundSec_add_nonneg (hdim x)).mpr ?_
     intro v
-    have hb := ricci_upper_bound_of_metric_curvature_operator_nonnegative (I := I) S (hdim x)
+    have hb := SolutionOn.ricciAt_le_half_scalar_of_curvatureOperatorNonnegative (I := I) S (hdim x)
       (t := 0) (x := x) (hinit x) v
     rw [ricci_upper_bound_sec_apply (I := I) S 0 x v v]
     linarith
@@ -101,7 +102,7 @@ theorem metric_curvature_operator_nonnegative_preserved_of_exp_bound
     rw [neg_zero]
     exact h
   have hup := (sectionalBoundedBelowAt_iff_ricciUpperBoundSec_add_nonneg (hdim x)).mp hx
-  exact metric_curvature_operator_nonnegative_of_ricci_upper_bound_at (I := I) S (hdim x)
+  exact SolutionOn.curvatureOperatorNonnegative_of_ricciAt_le_half_scalar (I := I) S (hdim x)
     (t := t) (x := x) (by
       intro v
       have h := hup v

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 public import DifferentialGeometry.Geometry.Curvature.RicciRayleigh
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardSolutionRealization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.NonnegativeCurvatureOperator
@@ -87,7 +88,7 @@ theorem PartialStandardSolution.leastUpperRicciAt_zero_nonneg
       algebraicCurvatureOperatorNonnegativeCone
     rw [S.initial]
     exact DifferentialGeometry.Geometry.Neck.metric_curvatureOperator_nonnegative x
-  have hupper := ricci_upper_bound_of_metric_curvature_operator_nonnegative
+  have hupper := SolutionOn.ricciAt_le_half_scalar_of_curvatureOperatorNonnegative
     S.toSolutionOn (t := 0) (x := x) hdim hcone
   apply leastUpperRicciAt_nonneg_of_ricci_upper
   intro v
@@ -103,7 +104,7 @@ theorem PartialStandardSolution.curvatureOperator_nonneg_of_leastUpperRicciAt_no
       algebraicCurvatureOperatorNonnegativeCone := by
   have hdim : Module.finrank ℝ (TangentSpace (𝓡 3) x) = 3 :=
     finrank_euclideanSpace_fin
-  apply metric_curvature_operator_nonnegative_of_ricci_upper_bound_at
+  apply SolutionOn.curvatureOperatorNonnegative_of_ricciAt_le_half_scalar
     S.toSolutionOn (t := t) (x := x) hdim
   intro v
   change metricRicciAt (S.metric t) x (vec2 (I := 𝓡 3) v v) ≤

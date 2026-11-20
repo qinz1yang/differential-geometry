@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RoundBackwardSpaceForm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CurvatureNormalization
 
@@ -66,8 +67,8 @@ private theorem ancient_sphericalSpaceFormFlow_of_backward_pinching
     intro x X Y
     let g := F.S.family.metric 0
     obtain ⟨basis, _l1, _l2, _l3, horth, _hdiag⟩ :=
-      ricciEigen3 g (F.S.ricciAt 0 x) hdim (ricci_is_symmetric F.S 0 x)
-    have htrace := riemann_from_ricci_trace F.S (t := 0) (x := x) (basis := basis) horth
+      ricciEigen3 g (F.S.ricciAt 0 x) hdim (SolutionOn.ricciAt_symm F.S 0 x)
+    have htrace := SolutionOn.riemannFromRicci3DTraceDataAt F.S (t := 0) (x := x) (basis := basis) horth
     have hneg (i j : Fin 3) : ricciCompAt basis (-(F.S.ricciAt 0 x)) i j =
         ((-F.S.scalar 0 x) / 3) * delta3 i j := by
       rw [ricciCompAt_apply]

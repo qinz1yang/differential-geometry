@@ -500,7 +500,7 @@ theorem rm04BaseEvolution_at
   have hsym : forall i j : Fin 3, R (t : Real) i j = R (t : Real) j i := by
     intro i j
     rw [hR, hR]
-    exact ricci_is_symmetric (I := I) S (t : Real) x (e i) (e j)
+    exact SolutionOn.ricciAt_symm (I := I) S (t : Real) x (e i) (e j)
   have horthk : forall i j : Fin 3,
       (S.base.metric (t : Real)).inner x (e i) (e j) = kd i j := horth
   have hXZ := (hRicDot a c).congr (fun s _ => (hR s a c).symm) ((hR (t : Real) a c).symm)
@@ -528,7 +528,7 @@ theorem ricci_symmetric_in_frame
     (S : SolutionOn (I := I) (M := M) D)
     {Idx : Type*} (frame : Idx -> (x : M) -> TangentSpace I x) :
     RicciSymmetricInFrameOn (I := I) S frame :=
-  fun t x i j => ricci_is_symmetric (I := I) S t x (frame i x) (frame j x)
+  fun t x i j => SolutionOn.ricciAt_symm (I := I) S t x (frame i x) (frame j x)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
@@ -1594,7 +1594,7 @@ theorem solutionCurvatureComponents_hasDerivWithinAt_of_lichnerowiczEquation
   have hsym : forall i j : Fin 3, R (t : Real) i j = R (t : Real) j i := by
     intro i j
     rw [hRdef, hRdef]
-    exact ricci_is_symmetric (I := I) S (t : Real) x₀ (frame i x₀) (frame j x₀)
+    exact SolutionOn.ricciAt_symm (I := I) S (t : Real) x₀ (frame i x₀) (frame j x₀)
   have hRdefB : forall i j : Fin 3,
       R (t : Real) i j = S.ricciAt (t : Real) x₀
         (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (basis i) (basis j)) := by

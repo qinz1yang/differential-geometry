@@ -1,5 +1,9 @@
 module
 
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RiemannFromRicci
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.ReactionPreservation
 public import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.ContractedBianchi
 public import DifferentialGeometry.Geometry.Metric.Family.Defs
@@ -782,3 +786,228 @@ theorem hasDerivWithinAt_metric_inner_right_of_continuousOn_of_hasDerivAt_Ioo
   exact (hRF t ht x v w).deriv.symm
 
 end DifferentialGeometry.Geometry.Curvature
+
+namespace DifferentialGeometry.RicciFlow
+
+open Bundle DifferentialGeometry.Tensor0SBundle
+open scoped Manifold ContDiff BigOperators
+
+noncomputable section
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
+variable [FiniteDimensional Real E]
+variable {H : Type*} [TopologicalSpace H]
+variable {I : ModelWithCorners Real E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+variable [IsManifold I ∞ M] [IsManifold I 1 M]
+
+namespace SolutionOn
+
+omit [Module.Finite ℝ E] in
+theorem ricciAt_symm
+    [FiniteDimensional Real E]
+    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    [T2Space M]
+    (S : SolutionOn (I := I) (M := M) D)
+    (t : Real) (x : M) :
+    DifferentialGeometry.Geometry.Curvature.RicciSymAt (I := I) (S.ricciAt t x) := by
+  classical
+  let basis : Module.Basis (DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E)
+      Real (TangentSpace I x) :=
+    DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x
+  let gInv :
+      DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E ->
+        DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E -> Real := fun k l =>
+    DifferentialGeometry.Tensor.Coordinates.inverseMetricFlatModelInChartComponent
+      (I := I) (S.base.metric t) x k l (extChartAt I x x)
+  have hinv :
+      MetricInverseInBasis (I := I) (S.base.metric t) x basis gInv := by
+    simpa [basis, gInv] using
+      Tensor.Coordinates.inverseMetricFlatModelInChart_metricInverseInBasis_center
+        (I := I) (S.base.metric t) x
+  exact DifferentialGeometry.Geometry.Curvature.ricciSym_of_basis
+    (I := I) basis (S.ricciAt t x)
+    (fun i j => by
+      simpa [SolutionOn.ricciAt, SolutionFamily.ricciAt, basis, gInv] using
+        DifferentialGeometry.Geometry.Curvature.metricRicciSymm (I := I) (M := M) (S.base.metric t)
+          basis gInv hinv i j)
+
+omit [Module.Finite ℝ E] in
+theorem riemannFromRicci3DTraceDataAt
+    [FiniteDimensional Real E]
+    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    [T2Space M]
+    (S : SolutionOn (I := I) (M := M) D)
+    {t : Real} {x : M}
+    {basis : Module.Basis (Fin 3) Real (TangentSpace I x)}
+    (horth : DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt
+      (I := I) (S.base.metric t) x basis) :
+    DifferentialGeometry.Geometry.Curvature.RiemannFromRicci3DTraceDataAt
+      (I := I) (S.base.metric t) (-(S.ricciAt t x))
+      (-(S.scalar t x)) (S.base.rm04 t x) basis := by
+  have hcov :
+      CovariantDerivative.ContMDiffCovariantDerivativeLocally
+        (I := I) (E := E) (M := M)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
+          (S.base.metric t)) (1 : WithTop ℕ∞) :=
+    DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivativeLocally_one
+      (I := I) (M := M) (S.base.metric t)
+  have hRm13 :
+      DifferentialGeometry.Geometry.Curvature.rm13RealizesConnection (I := I)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
+        (S.base.metric t)) (S.base.rm13 t) := by
+    change DifferentialGeometry.Geometry.Curvature.rm13RealizesConnection (I := I)
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
+        (S.base.metric t)) (metricRm13 (I := I) (M := M) (S.base.metric t))
+    rw [show metricRm13 (I := I) (M := M) (S.base.metric t) =
+        (metricCurvatureSections (I := I) (M := M) (S.base.metric t)).rm13 by rfl]
+    exact (metricCurvatureSections (I := I) (M := M) (S.base.metric t)).rm13Realizes
+  have hRm04 :
+      DifferentialGeometry.Geometry.Curvature.rm04RealizesConnection (I := I) (S.base.metric t)
+        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
+          (S.base.metric t)) (S.base.rm04 t) := by
+    change DifferentialGeometry.Geometry.Curvature.rm04RealizesConnection (I := I)
+      (S.base.metric t)
+      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
+        (S.base.metric t)) (metricRm04 (I := I) (M := M) (S.base.metric t))
+    rw [show metricRm04 (I := I) (M := M) (S.base.metric t) =
+        (metricCurvatureSections (I := I) (M := M) (S.base.metric t)).rm04 by rfl]
+    exact (metricCurvatureSections (I := I) (M := M) (S.base.metric t)).rm04Realizes
+  have hRic13 :
+      S.ricciAt t x =
+        DifferentialGeometry.Geometry.Curvature.ricciFromRm13At (I := I) (M := M)
+          (S.base.rm13 t x) := by
+    change metricRicciAt (I := I) (M := M) (S.base.metric t) x =
+      DifferentialGeometry.Geometry.Curvature.ricciFromRm13At (I := I) (M := M)
+        (metricRm13 (I := I) (M := M) (S.base.metric t) x)
+    rw [metricRm13_apply]
+    exact metricRicciAt_eq_trace (I := I) (M := M) (S.base.metric t) x
+  have hLowerAt :
+      DifferentialGeometry.Geometry.Curvature.Rm04LowersRm13At (I := I) (S.base.metric t) x
+        (S.base.rm13 t x) (S.base.rm04 t x) :=
+    DifferentialGeometry.Geometry.Curvature.rm04LowersRm13At_of_realizes
+      (I := I) (g := S.base.metric t)
+      (cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
+        (S.base.metric t))
+      (Rm13 := S.base.rm13 t) (Rm04 := S.base.rm04 t)
+      hRm13 hRm04 x
+  have hcurv :
+      DifferentialGeometry.Geometry.Curvature.AlgebraicCurvatureSymmetries3
+        (DifferentialGeometry.Geometry.Curvature.standardRmCompAt (I := I) basis
+          (S.base.rm04 t x)) :=
+    DifferentialGeometry.Geometry.Curvature.algebraicCurvatureSymmetries3_standardRmCompAt_of_leviCivita_realizes
+      (I := I) (g := S.base.metric t)
+      (Rm04 := S.base.rm04 t) (hRm04 := hRm04) basis
+  have hRicFirst :
+      DifferentialGeometry.Geometry.Curvature.RicciRealizesRm04FirstTraceAt (I := I)
+        (S.ricciAt t x)
+        (S.base.rm04 t x) DifferentialGeometry.Geometry.Curvature.delta3 basis :=
+    ricciRealizesRm04FirstTraceAt_delta3 (I := I) (S.base.metric t) horth
+      (S.ricciAt t x) (S.base.rm13 t x) (S.base.rm04 t x)
+      hRic13 hLowerAt
+  have hScalarTrace :
+      DifferentialGeometry.Geometry.Curvature.ScalarRealizesRicciTraceAt (I := I) (S.scalar t x)
+        (S.ricciAt t x) DifferentialGeometry.Geometry.Curvature.delta3 basis := by
+    have htr := scalarRealizesRicciTraceAt_delta3 (I := I) (S.base.metric t)
+      (S.ricciAt t x) horth
+    simpa [SolutionOn.scalar_eq_metricTrace] using htr
+  exact DifferentialGeometry.Geometry.Curvature.traceDataOfFirst (I := I) (M := M) horth
+    hcurv hRicFirst hScalarTrace
+
+end SolutionOn
+
+namespace SolutionOn
+
+theorem ricciAt_le_half_scalar_of_curvatureOperatorNonnegative
+    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    [T2Space M]
+    (S : SolutionOn (I := I) (M := M) D)
+    {t : Real} {x : M}
+    (hdim : Module.finrank Real (TangentSpace I x) = 3)
+    (hcone : DifferentialGeometry.Geometry.Curvature.metricAlgebraicCurvatureTensorAt
+        (I := I) (M := M) (S.base.metric t) x ∈
+      DifferentialGeometry.Geometry.Curvature.algebraicCurvatureOperatorNonnegativeCone) :
+    ∀ v : TangentSpace I x,
+      S.ricciAt t x (vec2 (I := I) v v) ≤
+        (S.scalar t x / 2) * (S.base.metric t).inner x v v := by
+  have hsymm : DifferentialGeometry.Geometry.Curvature.RicciSymAt (I := I) (S.ricciAt t x) :=
+    ricciAt_symm (I := I) S t x
+  have htrace : ∀ basis : Module.Basis (Fin 3) Real (TangentSpace I x),
+      OrthonormalBasisAt (I := I) (S.base.metric t) x basis →
+        RiemannFromRicci3DTraceDataAt (I := I) (S.base.metric t) (-(S.ricciAt t x))
+          (-(S.scalar t x))
+          (DifferentialGeometry.Geometry.Curvature.metricAlgebraicCurvatureTensorAt
+            (I := I) (M := M) (S.base.metric t) x :
+              DifferentialGeometry.Geometry.Curvature.Tensor04At (I := I) (M := M) x) basis := by
+    intro basis horth
+    have htd := riemannFromRicci3DTraceDataAt (I := I) (M := M) S
+      (t := t) (x := x) (basis := basis) horth
+    have hrm : S.base.rm04 t x =
+        DifferentialGeometry.Geometry.Curvature.metricRm04At (I := I) (M := M)
+          (S.base.metric t) x := by
+      rfl
+    rw [hrm] at htd
+    simpa using htd
+  intro v
+  exact (DifferentialGeometry.Geometry.Curvature.algebraicCurvatureOperatorNonnegative_iff_ricci_upper_bound3
+    (I := I) (M := M) (g := S.base.metric t) (Ric := S.ricciAt t x) (scalar := S.scalar t x)
+    (A := DifferentialGeometry.Geometry.Curvature.metricAlgebraicCurvatureTensorAt
+      (I := I) (M := M) (S.base.metric t) x)
+    (hdim := hdim) (hsymm := hsymm) (htrace := htrace)).mp hcone v
+
+theorem curvatureOperatorNonnegative_of_ricciAt_le_half_scalar
+    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    [T2Space M]
+    (S : SolutionOn (I := I) (M := M) D)
+    {t : Real} {x : M}
+    (hdim : Module.finrank Real (TangentSpace I x) = 3)
+    (hUpper : ∀ v : TangentSpace I x,
+      S.ricciAt t x (vec2 (I := I) v v) ≤
+        (S.scalar t x / 2) * (S.base.metric t).inner x v v) :
+    DifferentialGeometry.Geometry.Curvature.metricAlgebraicCurvatureTensorAt
+        (I := I) (M := M) (S.base.metric t) x ∈
+      DifferentialGeometry.Geometry.Curvature.algebraicCurvatureOperatorNonnegativeCone := by
+  have hsymm : DifferentialGeometry.Geometry.Curvature.RicciSymAt (I := I) (S.ricciAt t x) :=
+    ricciAt_symm (I := I) S t x
+  have htrace : ∀ basis : Module.Basis (Fin 3) Real (TangentSpace I x),
+      OrthonormalBasisAt (I := I) (S.base.metric t) x basis →
+        RiemannFromRicci3DTraceDataAt (I := I) (S.base.metric t) (-(S.ricciAt t x))
+          (-(S.scalar t x))
+          (DifferentialGeometry.Geometry.Curvature.metricAlgebraicCurvatureTensorAt
+            (I := I) (M := M) (S.base.metric t) x :
+              DifferentialGeometry.Geometry.Curvature.Tensor04At (I := I) (M := M) x) basis := by
+    intro basis horth
+    have htd := riemannFromRicci3DTraceDataAt (I := I) (M := M) S
+      (t := t) (x := x) (basis := basis) horth
+    have hrm : S.base.rm04 t x =
+        DifferentialGeometry.Geometry.Curvature.metricRm04At (I := I) (M := M)
+          (S.base.metric t) x := by
+      rfl
+    rw [hrm] at htd
+    simpa using htd
+  exact (DifferentialGeometry.Geometry.Curvature.algebraicCurvatureOperatorNonnegative_iff_ricci_upper_bound3
+    (I := I) (M := M) (g := S.base.metric t) (Ric := S.ricciAt t x) (scalar := S.scalar t x)
+    (A := DifferentialGeometry.Geometry.Curvature.metricAlgebraicCurvatureTensorAt
+      (I := I) (M := M) (S.base.metric t) x)
+    (hdim := hdim) (hsymm := hsymm) (htrace := htrace)).mpr hUpper
+
+theorem curvatureOperatorNonnegative_of_ricciAt_le_half_scalar_all
+    [T2Space M] {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
+    (S : SolutionOn (I := I) (M := M) D)
+    (hdim : ∀ x : M, Module.finrank ℝ (TangentSpace I x) = 3)
+    (hUpper : ∀ (t : ℝ) (x : M) (v : TangentSpace I x),
+      S.ricciAt t x (vec2 (I := I) v v) ≤
+        (S.scalar t x / 2) * (S.base.metric t).inner x v v) :
+    ∀ (t : ℝ) (x : M),
+      DifferentialGeometry.Geometry.Curvature.metricAlgebraicCurvatureTensorAt
+        (I := I) (M := M) (S.base.metric t) x ∈
+          DifferentialGeometry.Geometry.Curvature.algebraicCurvatureOperatorNonnegativeCone :=
+  fun t x =>
+    curvatureOperatorNonnegative_of_ricciAt_le_half_scalar (I := I) S (hdim x)
+      (t := t) (x := x) (fun v => hUpper t x v)
+
+end SolutionOn
+
+end
+
+end DifferentialGeometry.RicciFlow

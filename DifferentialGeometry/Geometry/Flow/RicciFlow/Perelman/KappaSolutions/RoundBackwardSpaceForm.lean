@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.RicciPinching
 public import DifferentialGeometry.Geometry.Neck.ModelWitness
 public import DifferentialGeometry.Geometry.Curvature.EinsteinRigidity
@@ -181,7 +182,7 @@ private theorem ricci_einstein_of_sharp_lower_bound
     rw [← hg (T u) v, ← hg u (T v)]
     change g.inner x (ricciEndAt g Ric u) v = g.inner x u (ricciEndAt g Ric v)
     rw [ricciEnd_inner, g.symm x u (ricciEndAt g Ric v), ricciEnd_inner]
-    exact ricci_is_symmetric S b x u v
+    exact SolutionOn.ricciAt_symm S b x u v
   have hhyp : ∀ v : TangentSpace I x,
       (Module.finrank ℝ (TangentSpace I x) : ℝ)⁻¹ *
         LinearMap.trace ℝ (TangentSpace I x) T * Inner.inner ℝ v v ≤
@@ -241,7 +242,7 @@ theorem ancient_scalar_constant_of_backward_pinching [ConnectedSpace M]
   apply metricScalar_const_of_dScalar_zero g
   intro x X
   obtain ⟨basis, _l1, _l2, _l3, horth, _hdiag⟩ :=
-    ricciEigen3 g (S.ricciAt b x) hdim (ricci_is_symmetric S b x)
+    ricciEigen3 g (S.ricciAt b x) hdim (SolutionOn.ricciAt_symm S b x)
   exact dScalar_zero_ein3_at g basis delta3 (orthonormal_invBasis3 g basis horth) hEinStatic X
 
 private theorem ancient_constant_sectional_of_backward_pinching [ConnectedSpace M]
@@ -262,8 +263,8 @@ private theorem ancient_constant_sectional_of_backward_pinching [ConnectedSpace 
   refine ⟨R / 6, fun x X Y => ?_⟩
   let g := S.family.metric b
   obtain ⟨basis, _l1, _l2, _l3, horth, _hdiag⟩ :=
-    ricciEigen3 g (S.ricciAt b x) hdim (ricci_is_symmetric S b x)
-  have htrace := riemann_from_ricci_trace S (t := b) (x := x) (basis := basis) horth
+    ricciEigen3 g (S.ricciAt b x) hdim (SolutionOn.ricciAt_symm S b x)
+  have htrace := SolutionOn.riemannFromRicci3DTraceDataAt S (t := b) (x := x) (basis := basis) horth
   have hneg (i j : Fin 3) : ricciCompAt basis (-(S.ricciAt b x)) i j =
       ((-S.scalar b x) / 3) * delta3 i j := by
     rw [ricciCompAt_apply]
@@ -483,8 +484,8 @@ private theorem ancient_positive_constant_sectional_of_round_backward_convergenc
   refine ⟨Rb / 6, div_pos hRbPos (by norm_num), fun x X Y => ?_⟩
   let g := F.S.family.metric b
   obtain ⟨basis, _l1, _l2, _l3, horth, _hdiag⟩ :=
-    ricciEigen3 g (F.S.ricciAt b x) hdim (ricci_is_symmetric F.S b x)
-  have htrace := riemann_from_ricci_trace F.S (t := b) (x := x) (basis := basis) horth
+    ricciEigen3 g (F.S.ricciAt b x) hdim (SolutionOn.ricciAt_symm F.S b x)
+  have htrace := SolutionOn.riemannFromRicci3DTraceDataAt F.S (t := b) (x := x) (basis := basis) horth
   have hneg (i j : Fin 3) : ricciCompAt basis (-(F.S.ricciAt b x)) i j =
       ((-F.S.scalar b x) / 3) * delta3 i j := by
     rw [ricciCompAt_apply]
@@ -704,8 +705,8 @@ private theorem ancient_roundScaling_of_round_backward_convergence
   refine ⟨hT, hprofile, hmetric, fun t ht x X Y => ?_⟩
   let g := F.S.family.metric t
   obtain ⟨basis, _l1, _l2, _l3, horth, _hdiag⟩ :=
-    ricciEigen3 g (F.S.ricciAt t x) hdim (ricci_is_symmetric F.S t x)
-  have htrace := riemann_from_ricci_trace F.S (t := t) (x := x) (basis := basis) horth
+    ricciEigen3 g (F.S.ricciAt t x) hdim (SolutionOn.ricciAt_symm F.S t x)
+  have htrace := SolutionOn.riemannFromRicci3DTraceDataAt F.S (t := t) (x := x) (basis := basis) horth
   have hneg (i j : Fin 3) : ricciCompAt basis (-(F.S.ricciAt t x)) i j =
       ((-F.S.scalar t x) / 3) * delta3 i j := by
     rw [ricciCompAt_apply]

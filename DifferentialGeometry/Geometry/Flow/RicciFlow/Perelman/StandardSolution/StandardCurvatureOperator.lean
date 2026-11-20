@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 public import DifferentialGeometry.Analysis.Elliptic.Barrier.CompleteLocalSupport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Cutoff.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.RayleighSupport
@@ -233,7 +234,7 @@ theorem PartialStandardSolution.leastUpperRicciAt_nonneg
       S.curvatureOperator_nonnegative_of_initial t hp htime.2 t ⟨hp.le, le_rfl⟩ x
     have hdim : Module.finrank ℝ (TangentSpace (𝓡 3) x) = 3 :=
       finrank_euclideanSpace_fin
-    have hupper := ricci_upper_bound_of_metric_curvature_operator_nonnegative
+    have hupper := SolutionOn.ricciAt_le_half_scalar_of_curvatureOperatorNonnegative
       S.toSolutionOn (t := t) (x := x) hdim hcone
     apply leastUpperRicciAt_nonneg_of_ricci_upper
     intro v

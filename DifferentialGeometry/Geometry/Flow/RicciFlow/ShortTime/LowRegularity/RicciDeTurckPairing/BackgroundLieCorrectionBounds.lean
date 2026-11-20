@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.LieCorrection.BackgroundDifferenceFirstOrderPairingBounds
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.LieCorrection.TameBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.DeTurckLieInsertionCorrection
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.LieCorrection.BackgroundDifference.SecondOrder
@@ -1059,7 +1060,7 @@ private theorem reindexedThirdSlot_secondOrder_bound
   have hpair : covariantJetNormSq (I := I) (M := M) g 2 (A - A0) ≤
       fr ^ 3 * covariantJetNormSq (I := I) (M := M) g 2 P := by
     simpa only [A, A0, fr, sub_zero] using
-      metricComparisonEndomorphism_third_slot_difference_covariantJetNormSq_two_le (I := I) (M := M) g gm g P
+      DifferentialGeometry.Analysis.Spectral.metricComparisonEndomorphism_third_slot_difference_covariantJetNormSq_two_le (I := I) (M := M) g gm g P
         (0 : SmoothCcTensor g 0 2) hP hzero htie hzeroTie
   have hpairR : covariantJetNormSq (I := I) (M := M) g 2 (A - A0) ≤
       fr ^ 3 * R ^ 2 :=
@@ -1174,7 +1175,7 @@ private theorem deTurckLieBackgroundDifferenceCoefficient_pairing_secondOrder_bo
           (mul_nonneg (hP1 R hR) hD2))
         (mul_nonneg (mul_nonneg (hP1 R hR) hA) hD2)
     have hSD : covariantJetNormSq (I := I) (M := M) g 2 (ST - SU) ≤ FD ^ 2 := by
-      refine (metricComparisonEndomorphism_third_slot_difference_covariantJetNormSq_two_le (I := I) (M := M) g gT gU T U
+      refine (DifferentialGeometry.Analysis.Spectral.metricComparisonEndomorphism_third_slot_difference_covariantJetNormSq_two_le (I := I) (M := M) g gT gU T U
         hT hU hTtie hUtie).trans ?_
       calc
         fr ^ 3 * covariantJetNormSq (I := I) (M := M) g 2 (T - U) ≤
@@ -1802,7 +1803,7 @@ theorem exists_deTurckLieCoefficient_backgroundDifference_covariantJetNormSq_two
       exact hAMix gT gU T U hTtie hUtie hTHsm hUHsm
         A D3 hA hD3 hT3 hTU3
     have hsplit :=
-      deTurckLieCoefficient_backgroundDifference_decomposition (I := I) (M := M) g gT gU gB
+      DifferentialGeometry.Analysis.Spectral.deTurckLieCoefficient_backgroundDifference_decomposition (I := I) (M := M) g gT gU gB
     have hmain := hcomb gT gU X Y Z SX SY SZ hSX hSY hSZ hsplit hX hY hZ
     calc
       covariantJetNormSq (I := I) (M := M) g 2

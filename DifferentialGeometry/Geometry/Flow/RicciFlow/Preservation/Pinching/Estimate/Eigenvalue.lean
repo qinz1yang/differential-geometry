@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.Evolution.Solution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.PositiveRicci
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciPinching
@@ -92,7 +93,7 @@ theorem cubic_reaction_sub_pinching_term_nonneg_at
           traceFreeRicciNormSq S.scalar (ricciNorm (I := I) S) t x := by
   classical
   rcases DifferentialGeometry.Geometry.Curvature.ricciEigen3 (I := I) (S.base.metric t)
-      (S.ricciAt t x) hdim (ricci_is_symmetric (I := I) S t x) with
+      (S.ricciAt t x) hdim (SolutionOn.ricciAt_symm (I := I) S t x) with
     ⟨basis, l1, l2, l3, horth, hdiag0⟩
   have hScalarTrace :
       DifferentialGeometry.Geometry.Curvature.ScalarRealizesRicciTraceAt (I := I)

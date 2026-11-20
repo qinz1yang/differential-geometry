@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.PositiveRicci.Extinction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.Estimate.Pinching
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.RicciPinching
@@ -313,7 +314,7 @@ private theorem hamilton_rm_scalar_ctl
       hricOn t ⟨ht0, le_rfl⟩ x v
   have hricSym :
       DifferentialGeometry.Geometry.Curvature.RicciSymAt (I := I) (P.S.ricciAt t x) :=
-    DifferentialGeometry.RicciFlow.ricci_is_symmetric (I := I) (M := M) P.S t x
+    DifferentialGeometry.RicciFlow.SolutionOn.ricciAt_symm (I := I) (M := M) P.S t x
   have hRmScalar :
       hamiltonRiemannNormSq (I := I) (M := M) P t x <=
         (100 : Real) ^ 2 * (hamiltonScalar (I := I) P t x) ^ 2 := by
@@ -323,7 +324,7 @@ private theorem hamilton_rm_scalar_ctl
         (Ric := P.S.ricciAt t x) (scalar := P.S.scalar t x)
         (Rm04 := P.S.base.rm04 t x) hdimT hricSym hricNonneg
         (fun basis horth =>
-          DifferentialGeometry.RicciFlow.riemann_from_ricci_trace (I := I) (M := M) P.S horth)
+          DifferentialGeometry.RicciFlow.SolutionOn.riemannFromRicci3DTraceDataAt (I := I) (M := M) P.S horth)
     simpa [hamiltonRiemannNormSq, hamiltonScalar, hamiltonSolution] using hpoint
   have hscalarNonneg : 0 <= hamiltonScalar (I := I) P t x := by
     rcases DifferentialGeometry.Geometry.Curvature.ricciEigenBasis3
@@ -938,7 +939,7 @@ theorem hamilton_rescaled_curvature_bound
       hric i s x v hsleft hsright
   have hricSym :
       DifferentialGeometry.Geometry.Curvature.RicciSymAt (I := I) (P.S.ricciAt τ x) :=
-    DifferentialGeometry.RicciFlow.ricci_is_symmetric (I := I) (M := M) P.S τ x
+    DifferentialGeometry.RicciFlow.SolutionOn.ricciAt_symm (I := I) (M := M) P.S τ x
   have hRmScalar :
       hamiltonRiemannNormSq (I := I) (M := M) P τ x <=
         (100 : Real) ^ 2 * (hamiltonScalar (I := I) P τ x) ^ 2 := by
@@ -948,7 +949,7 @@ theorem hamilton_rescaled_curvature_bound
         (Ric := P.S.ricciAt τ x) (scalar := P.S.scalar τ x)
         (Rm04 := P.S.base.rm04 τ x) hdimT hricSym hricNonneg
         (fun basis horth =>
-          DifferentialGeometry.RicciFlow.riemann_from_ricci_trace (I := I) (M := M) P.S horth)
+          DifferentialGeometry.RicciFlow.SolutionOn.riemannFromRicci3DTraceDataAt (I := I) (M := M) P.S horth)
     simpa [hamiltonRiemannNormSq, hamiltonScalar, hamiltonSolution, τ] using hpoint
   have hscalarNonneg : 0 <= hamiltonScalar (I := I) P τ x := by
     rcases DifferentialGeometry.Geometry.Curvature.ricciEigenBasis3

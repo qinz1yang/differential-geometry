@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SlabScalarLimit
 
 @[expose] public section
@@ -48,7 +49,7 @@ private theorem slabRm04_formula
   rw [hdim] at hb
   obtain ⟨basis, hON⟩ := hb
   have horth : OrthonormalBasisAt (I := Topology.Manifold.ThreeSpaceModel) (g t) x basis := hON
-  have hdata := riemann_from_ricci_trace (I := Topology.Manifold.ThreeSpaceModel)
+  have hdata := SolutionOn.riemannFromRicci3DTraceDataAt (I := Topology.Manifold.ThreeSpaceModel)
     (flowOn (X.interval 0) g) (t := t) horth
   have h := kn_gform hdata V W Y Z
   dsimp only [flowOn, SolutionOn.ricciAt, SolutionFamily.ricciAt,

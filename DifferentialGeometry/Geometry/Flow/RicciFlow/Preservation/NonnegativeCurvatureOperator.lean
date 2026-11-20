@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.ReactionPreservation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.RicciPinching
 public import DifferentialGeometry.Analysis.InnerProductSpace.PositiveSemidefinite
+public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 
 @[expose] public section
 
@@ -110,7 +111,7 @@ theorem ricci_upper_bound_sec_symm
     TwoTensorFamilySymmetricOn (I := I) (M := M)
       (twoTensorSecToFamily (I := I) (M := M) (ricciUpperBoundSec S)) U := by
   intro t _ht x v w
-  have hRic := ricciAt_symm (I := I) S t x v w
+  have hRic := SolutionOn.ricciAt_symm (I := I) S t x v w
   have hg := (S.base.metric t).symm x v w
   change (ricciUpperBoundSec S) t x (vec2 (I := I) v w) =
     (ricciUpperBoundSec S) t x (vec2 (I := I) w v)
@@ -987,100 +988,6 @@ theorem ricci_upper_bound_preserved
       metricCompatible := fun t => ricciMetricComp (I := I) S t
       spatial := ricciUpperBoundSec_tensorSpatialDerivs (I := I) S }
 
-theorem ricci_upper_bound_of_metric_curvature_operator_nonnegative
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D)
-    {t : Real} {x : M}
-    (hdim : Module.finrank Real (TangentSpace I x) = 3)
-    (hcone : DifferentialGeometry.Geometry.Curvature.metricAlgebraicCurvatureTensorAt
-        (I := I) (M := M) (S.base.metric t) x ∈
-      DifferentialGeometry.Geometry.Curvature.algebraicCurvatureOperatorNonnegativeCone) :
-    ∀ v : TangentSpace I x,
-      S.ricciAt t x (vec2 (I := I) v v) ≤
-        (S.scalar t x / 2) * (S.base.metric t).inner x v v := by
-  have hsymm : DifferentialGeometry.Geometry.Curvature.RicciSymAt (I := I) (S.ricciAt t x) :=
-    ricciAt_symm (I := I) S t x
-  have htrace : ∀ basis : Module.Basis (Fin 3) Real (TangentSpace I x),
-      OrthonormalBasisAt (I := I) (S.base.metric t) x basis →
-        RiemannFromRicci3DTraceDataAt (I := I) (S.base.metric t) (-(S.ricciAt t x))
-          (-(S.scalar t x))
-          (DifferentialGeometry.Geometry.Curvature.metricAlgebraicCurvatureTensorAt
-            (I := I) (M := M) (S.base.metric t) x :
-              DifferentialGeometry.Geometry.Curvature.Tensor04At (I := I) (M := M) x) basis := by
-    intro basis horth
-    have htd := traceData_metricTrace (I := I) (M := M) S (t := t) (x := x) horth
-    have hsc : S.scalar t x =
-        DifferentialGeometry.Geometry.Operator.metricTracePair0SAt (I := I)
-          (S.base.metric t) (S.ricciAt t x) := by
-      simp
-    have hrm : S.base.rm04 t x =
-        DifferentialGeometry.Geometry.Curvature.metricRm04At (I := I) (M := M)
-          (S.base.metric t) x := by
-      rfl
-    rw [hrm] at htd
-    simpa [hsc] using htd
-  intro v
-  exact (DifferentialGeometry.Geometry.Curvature.algebraicCurvatureOperatorNonnegative_iff_ricci_upper_bound3
-    (I := I) (M := M) (g := S.base.metric t) (Ric := S.ricciAt t x) (scalar := S.scalar t x)
-    (A := DifferentialGeometry.Geometry.Curvature.metricAlgebraicCurvatureTensorAt
-      (I := I) (M := M) (S.base.metric t) x)
-    (hdim := hdim) (hsymm := hsymm) (htrace := htrace)).mp hcone v
-
-theorem metric_curvature_operator_nonnegative_of_ricci_upper_bound_at
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D)
-    {t : Real} {x : M}
-    (hdim : Module.finrank Real (TangentSpace I x) = 3)
-    (hUpper : ∀ v : TangentSpace I x,
-      S.ricciAt t x (vec2 (I := I) v v) ≤
-        (S.scalar t x / 2) * (S.base.metric t).inner x v v) :
-    DifferentialGeometry.Geometry.Curvature.metricAlgebraicCurvatureTensorAt
-        (I := I) (M := M) (S.base.metric t) x ∈
-      DifferentialGeometry.Geometry.Curvature.algebraicCurvatureOperatorNonnegativeCone := by
-  have hsymm : DifferentialGeometry.Geometry.Curvature.RicciSymAt (I := I) (S.ricciAt t x) :=
-    ricciAt_symm (I := I) S t x
-  have htrace : ∀ basis : Module.Basis (Fin 3) Real (TangentSpace I x),
-      OrthonormalBasisAt (I := I) (S.base.metric t) x basis →
-        RiemannFromRicci3DTraceDataAt (I := I) (S.base.metric t) (-(S.ricciAt t x))
-          (-(S.scalar t x))
-          (DifferentialGeometry.Geometry.Curvature.metricAlgebraicCurvatureTensorAt
-            (I := I) (M := M) (S.base.metric t) x :
-              DifferentialGeometry.Geometry.Curvature.Tensor04At (I := I) (M := M) x) basis := by
-    intro basis horth
-    have htd := traceData_metricTrace (I := I) (M := M) S (t := t) (x := x) horth
-    have hsc : S.scalar t x =
-        DifferentialGeometry.Geometry.Operator.metricTracePair0SAt (I := I)
-          (S.base.metric t) (S.ricciAt t x) := by
-      simp
-    have hrm : S.base.rm04 t x =
-        DifferentialGeometry.Geometry.Curvature.metricRm04At (I := I) (M := M)
-          (S.base.metric t) x := by
-      rfl
-    rw [hrm] at htd
-    simpa [hsc] using htd
-  exact (DifferentialGeometry.Geometry.Curvature.algebraicCurvatureOperatorNonnegative_iff_ricci_upper_bound3
-    (I := I) (M := M) (g := S.base.metric t) (Ric := S.ricciAt t x) (scalar := S.scalar t x)
-    (A := DifferentialGeometry.Geometry.Curvature.metricAlgebraicCurvatureTensorAt
-      (I := I) (M := M) (S.base.metric t) x)
-    (hdim := hdim) (hsymm := hsymm) (htrace := htrace)).mpr hUpper
-
-theorem metric_curvature_operator_nonnegative_of_ricci_upper_bound
-    [T2Space M] {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hdim : ∀ x : M, Module.finrank ℝ (TangentSpace I x) = 3)
-    (hUpper : ∀ (t : ℝ) (x : M) (v : TangentSpace I x),
-      S.ricciAt t x (vec2 (I := I) v v) ≤
-        (S.scalar t x / 2) * (S.base.metric t).inner x v v) :
-    ∀ (t : ℝ) (x : M),
-      DifferentialGeometry.Geometry.Curvature.metricAlgebraicCurvatureTensorAt
-        (I := I) (M := M) (S.base.metric t) x ∈
-          DifferentialGeometry.Geometry.Curvature.algebraicCurvatureOperatorNonnegativeCone :=
-  fun t x =>
-    metric_curvature_operator_nonnegative_of_ricci_upper_bound_at (I := I) S (hdim x)
-      (t := t) (x := x) (fun v => hUpper t x v)
-
 theorem metric_curvature_operator_nonnegative_preserved
     [I.Boundaryless] [T2Space M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
@@ -1107,12 +1014,12 @@ theorem metric_curvature_operator_nonnegative_preserved
         (twoTensorSecToFamily (I := I) (M := M) (ricciUpperBoundSec S)) 0 := by
     intro x v
     rw [twoTensorSecToFamily_apply, ricci_upper_bound_sec_apply (I := I) S 0 x v v]
-    have hb := ricci_upper_bound_of_metric_curvature_operator_nonnegative (I := I) S (hdim x)
+    have hb := SolutionOn.ricciAt_le_half_scalar_of_curvatureOperatorNonnegative (I := I) S (hdim x)
       (t := 0) (x := x) (hinit x) v
     linarith
   have hnonneg := ricci_upper_bound_preserved (I := I) hS (T := T) hdim hT hTsub hTreg hinitUpper
   intro t ht x
-  exact metric_curvature_operator_nonnegative_of_ricci_upper_bound_at (I := I) S (hdim x)
+  exact SolutionOn.curvatureOperatorNonnegative_of_ricciAt_le_half_scalar (I := I) S (hdim x)
     (t := t) (x := x) (by
       intro v
       have hTv := hnonneg t ht x v
