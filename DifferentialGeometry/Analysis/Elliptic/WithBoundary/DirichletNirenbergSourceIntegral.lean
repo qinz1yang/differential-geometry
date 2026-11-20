@@ -105,7 +105,7 @@ theorem abs_integral_mul_smoothMul_dirichletNirenbergTest_le
     |∫ z in Ω, f z * H1ComplDirichletToLp q (smoothMulH1ComplDirichlet q φ
         (dirichletNirenbergTest q α hΩ hΩc hΩs hη hηc k h hroom v)) (x z)| ≤
       ε * (∫ z, (η z * diffQuot k h (dirichletLocalWeakPartialLp q α hΩ hΩc hΩs k v) z)^2) +
-      (2 * ε)⁻¹ * (phiSupBound q φ)^2 * (∫ z in Ω, (f z)^2) +
+      (2 * ε)⁻¹ * (phiSupBound φ)^2 * (∫ z in Ω, (f z)^2) +
       4 * ε * N^2 * (∫ z in tsupport η, (diffQuot k h U z)^2) := by
   intro x U
   let P := fun z => φ (x z)
@@ -117,14 +117,14 @@ theorem abs_integral_mul_smoothMul_dirichletNirenbergTest_le
     rw [← hyz, ContinuousLinearEquiv.symm_apply_apply]
     exact interior_subset hy
   have hfP : MemLp (fun z => f z * P z) 2 (volume.restrict Ω) := by
-    apply hf.of_le_mul (c := phiSupBound q φ)
+    apply hf.of_le_mul (c := phiSupBound φ)
       (hf.aestronglyMeasurable.mul (hP.aestronglyMeasurable hΩ.measurableSet))
     filter_upwards with z
-    change ‖f z * P z‖ ≤ phiSupBound q φ * ‖f z‖
+    change ‖f z * P z‖ ≤ phiSupBound φ * ‖f z‖
     rw [norm_mul, mul_comm, Real.norm_eq_abs (P z)]
-    exact mul_le_mul_of_nonneg_right (abs_phi_le_phiSupBound q φ (x z)) (norm_nonneg _)
+    exact mul_le_mul_of_nonneg_right (abs_phi_le_phiSupBound φ (x z)) (norm_nonneg _)
   have hsquare : (∫ z in Ω, (f z * P z)^2) ≤
-      (phiSupBound q φ)^2 * ∫ z in Ω, (f z)^2 := by
+      (phiSupBound φ)^2 * ∫ z in Ω, (f z)^2 := by
     rw [← integral_const_mul]
     apply integral_mono_ae hfP.integrable_sq (hf.integrable_sq.const_mul _)
     filter_upwards with z
@@ -132,8 +132,8 @@ theorem abs_integral_mul_smoothMul_dirichletNirenbergTest_le
     apply mul_le_mul_of_nonneg_right ?_ (sq_nonneg _)
     calc
       (P z)^2 = |P z|^2 := (sq_abs _).symm
-      _ ≤ (phiSupBound q φ)^2 :=
-        pow_le_pow_left₀ (abs_nonneg _) (abs_phi_le_phiSupBound q φ (x z)) 2
+      _ ≤ (phiSupBound φ)^2 :=
+        pow_le_pow_left₀ (abs_nonneg _) (abs_phi_le_phiSupBound φ (x z)) 2
   have heq : (∫ z in Ω, f z * H1ComplDirichletToLp q (smoothMulH1ComplDirichlet q φ
         (dirichletNirenbergTest q α hΩ hΩc hΩs hη hηc k h hroom v)) (x z)) =
       ∫ z in Ω, (f z * P z) * H1ComplDirichletToLp q
@@ -236,7 +236,7 @@ theorem abs_integral_mul_integral_mul_smoothMul_dirichletNirenbergTest_le
           (dirichletNirenbergTest q α hΩ hΩc hΩs hη hηc k h hroom (v t))) (x z)) ∂μ| ≤
       ε * (∫ t, ζ t * (∫ z, (η z * diffQuot k h
         (dirichletLocalWeakPartialLp q α hΩ hΩc hΩs k (v t)) z)^2) ∂μ) +
-      (2 * ε)⁻¹ * (phiSupBound q φ)^2 * (∫ t, ζ t * (∫ z in Ω, (f (t, z))^2) ∂μ) +
+      (2 * ε)⁻¹ * (phiSupBound φ)^2 * (∫ t, ζ t * (∫ z in Ω, (f (t, z))^2) ∂μ) +
       4 * ε * N^2 * (∫ t, ζ t * (∫ z in tsupport η, (diffQuot k h (U t) z)^2) ∂μ) := by
   intro x U
   let L := (smoothMulH1ComplDirichlet q φ).comp
@@ -249,7 +249,7 @@ theorem abs_integral_mul_integral_mul_smoothMul_dirichletNirenbergTest_le
   have hB := integrable_integral_sq_diffQuot_chartInverse_on q α hΩ hΩc hΩs
     (isClosed_tsupport η).measurableSet k h hroom (Lp.memLp v)
   apply (integrable_mul_and_abs_integral_le_of_bound ε
-    ((2 * ε)⁻¹ * (phiSupBound q φ)^2) (4 * ε * N^2)
+    ((2 * ε)⁻¹ * (phiSupBound φ)^2) (4 * ε * N^2)
     hS.aestronglyMeasurable hA hF hB ?_ hζ hζpos).2
   filter_upwards [(Lp.memLp f).prodMk_left (by norm_num)] with t ht
   exact abs_integral_mul_smoothMul_dirichletNirenbergTest_le q α hΩ hΩc hΩs

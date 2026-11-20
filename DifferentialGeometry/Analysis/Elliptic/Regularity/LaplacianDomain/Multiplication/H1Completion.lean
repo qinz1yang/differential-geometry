@@ -84,11 +84,11 @@ omit [FiniteDimensional ℝ E] in
     smoothScalarMulLin (I := I) (M := M) g φ v =
       DifferentialGeometry.Analysis.Sobolev.H1.smoothMulH1Fun (I := I) (M := M) g φ v := rfl
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] in
 private lemma phi_sq_le_phiSupBound_sq
-    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (x : M) :
-    ((φ : M → ℝ) x) ^ 2 ≤ phiSupBound (I := I) (M := M) g φ ^ 2 := by
-  have h_abs := abs_phi_le_phiSupBound (I := I) (M := M) g φ x
+    (φ : C^∞⟮I, M; ℝ⟯) (x : M) :
+    ((φ : M → ℝ) x) ^ 2 ≤ phiSupBound (I := I) (M := M) φ ^ 2 := by
+  have h_abs := abs_phi_le_phiSupBound (I := I) (M := M) φ x
   have h_abs_nn : 0 ≤ |((φ : M → ℝ) x)| := abs_nonneg _
   have h_sq : ((φ : M → ℝ) x) ^ 2 = |((φ : M → ℝ) x)| ^ 2 := (sq_abs _).symm
   rw [h_sq]
@@ -115,7 +115,7 @@ private lemma grad_inner_le_gradSupBound_sq
 
 noncomputable def smoothMulH1ComplConst
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) : ℝ :=
-  Real.sqrt (2 * (phiSupBound (I := I) (M := M) g φ ^ 2 +
+  Real.sqrt (2 * (phiSupBound (I := I) (M := M) φ ^ 2 +
     gradSupBound (I := I) (M := M) g φ ^ 2))
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] in
@@ -128,11 +128,11 @@ omit [NeZero (Module.finrank ℝ E)] [T2Space M] in
 lemma smoothMulH1ComplConst_sq
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) :
     smoothMulH1ComplConst (I := I) (M := M) g φ ^ 2 =
-      2 * (phiSupBound (I := I) (M := M) g φ ^ 2 +
+      2 * (phiSupBound (I := I) (M := M) φ ^ 2 +
         gradSupBound (I := I) (M := M) g φ ^ 2) := by
   unfold smoothMulH1ComplConst
   rw [Real.sq_sqrt]
-  have h_phi_nn := sq_nonneg (phiSupBound (I := I) (M := M) g φ)
+  have h_phi_nn := sq_nonneg (phiSupBound (I := I) (M := M) φ)
   have h_grad_nn := sq_nonneg (gradSupBound (I := I) (M := M) g φ)
   linarith
 
@@ -142,10 +142,10 @@ theorem norm_smoothScalarMulFun_sq_le
     ‖DifferentialGeometry.Analysis.Sobolev.H1.smoothMulH1Fun (I := I) (M := M) g φ v‖ ^ 2 ≤
       smoothMulH1ComplConst (I := I) (M := M) g φ ^ 2 * ‖v‖ ^ 2 := by
   have h := DifferentialGeometry.Analysis.Sobolev.H1.norm_smoothMulH1Fun_sq_le
-    (I := I) (M := M) g φ (C₀ := phiSupBound (I := I) (M := M) g φ ^ 2)
+    (I := I) (M := M) g φ (C₀ := phiSupBound (I := I) (M := M) φ ^ 2)
     (C₁ := gradSupBound (I := I) (M := M) g φ ^ 2)
     (sq_nonneg _) (sq_nonneg _)
-    (phi_sq_le_phiSupBound_sq (I := I) (M := M) g φ)
+    (phi_sq_le_phiSupBound_sq (I := I) (M := M) φ)
     (grad_inner_le_gradSupBound_sq (I := I) (M := M) g φ) v
   simpa only [smoothMulH1ComplConst_sq] using h
 
@@ -155,10 +155,10 @@ theorem norm_smoothScalarMulFun_le
     ‖DifferentialGeometry.Analysis.Sobolev.H1.smoothMulH1Fun (I := I) (M := M) g φ v‖ ≤
       smoothMulH1ComplConst (I := I) (M := M) g φ * ‖v‖ := by
   have h := DifferentialGeometry.Analysis.Sobolev.H1.norm_smoothMulH1Fun_le
-    (I := I) (M := M) g φ (C₀ := phiSupBound (I := I) (M := M) g φ ^ 2)
+    (I := I) (M := M) g φ (C₀ := phiSupBound (I := I) (M := M) φ ^ 2)
     (C₁ := gradSupBound (I := I) (M := M) g φ ^ 2)
     (sq_nonneg _) (sq_nonneg _)
-    (phi_sq_le_phiSupBound_sq (I := I) (M := M) g φ)
+    (phi_sq_le_phiSupBound_sq (I := I) (M := M) φ)
     (grad_inner_le_gradSupBound_sq (I := I) (M := M) g φ) v
   simpa only [smoothMulH1ComplConst] using h
 

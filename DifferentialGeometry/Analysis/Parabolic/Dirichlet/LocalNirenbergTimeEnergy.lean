@@ -190,7 +190,7 @@ private theorem abs_integral_mul_chart_source_dual_dirichletNirenbergTest_le
       (dirichletNirenbergTest q α hΩ hΩc hΩs hη hηc k h hroom (v t))) ∂μ| ≤
       ε * (∫ t, ζ t * (∫ z, (η z * DifferentialGeometry.Analysis.Sobolev.diffQuot k h
         (dirichletLocalWeakPartialLp q α hΩ hΩc hΩs k (v t)) z)^2) ∂μ) +
-      (2 * ε)⁻¹ * (phiSupBound q φ)^2 * (∫ t, ζ t * (∫ z in Ω, (f (t, z))^2) ∂μ) +
+      (2 * ε)⁻¹ * (phiSupBound φ)^2 * (∫ t, ζ t * (∫ z in Ω, (f (t, z))^2) ∂μ) +
       4 * ε * N ^ 2 * (∫ t, ζ t * (∫ z in tsupport η, (DifferentialGeometry.Analysis.Sobolev.diffQuot k h (U t) z)^2) ∂μ) := by
   intro x U
   let L := (smoothMulH1ComplDirichlet q φ).comp
@@ -224,7 +224,7 @@ private theorem exists_abs_integral_mul_chart_source_dual_dirichletNirenbergTest
         (dirichletNirenbergTest q α hΩ hΩc hΩs hη hηc k h hroom (v t))) ∂μ| ≤
         lam / 4 * (∫ t, ζ t * (∑ i, ∫ z, (η z * DifferentialGeometry.Analysis.Sobolev.diffQuot k h
           (dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i (v t)) z)^2) ∂μ) +
-        (2 / lam) * (phiSupBound q φ)^2 * (∫ t, ζ t * (∫ z in Ω, (f (t, z))^2) ∂μ) +
+        (2 / lam) * (phiSupBound φ)^2 * (∫ t, ζ t * (∫ z in Ω, (f (t, z))^2) ∂μ) +
         lam * N ^ 2 * C * (∫ t, ζ t * ‖v t‖^2 ∂μ) := by
   obtain ⟨δ, hδ, C, hC, hroom, hbound⟩ :=
     exists_integral_sq_weakPartial_diffQuot_chartInverse_le q α hΩ hΩc hΩs hηc hηs
@@ -361,7 +361,7 @@ theorem exists_local_dirichlet_nirenberg_time_energy_bound
     (μ := μ) q α hΩ hΩc hΩs φ hη hηc hηb hηs hNbound hlam
   obtain ⟨δ₂, C₂, hδ₂, hC₂, hroom₂, hc₂⟩ := he₂
   let δ := min δ₀ (min δ₁ δ₂)
-  let Cf := (2 / lam) * (Laplacian.phiSupBound q φ)^2
+  let Cf := (2 / lam) * (Laplacian.phiSupBound φ)^2
   let Cr := lam * N ^ 2 * C₂
   let C := (4 / lam) * max (3 / 2 * C₁) (max (C₀ + Cr) Cf)
   have hCr : 0 ≤ Cr := by dsimp only [Cr]; positivity

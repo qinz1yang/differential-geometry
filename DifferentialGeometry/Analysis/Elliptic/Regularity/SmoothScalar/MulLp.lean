@@ -55,9 +55,9 @@ local instance isFiniteMeasureRiemannianVolumeMeasure
     IsFiniteMeasure (riemannianVolumeMeasure (I := I) (M := M) g) :=
   riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) g
 
-omit [Module.Finite ℝ E] [T2Space M] in
+omit [Module.Finite ℝ E] [IsManifold I ∞ M] [T2Space M] in
 lemma exists_phiSupBound
-    (_g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) :
+    (φ : C^∞⟮I, M; ℝ⟯) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ x : M, |((φ : M → ℝ) x)| ≤ C := by
   classical
   have hcont : Continuous (fun x : M => |((φ : M → ℝ) x)|) :=
@@ -69,22 +69,22 @@ lemma exists_phiSupBound
   exact hxC.trans (le_max_left _ _)
 
 noncomputable def phiSupBound
-    (_g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) : ℝ :=
-  Classical.choose (exists_phiSupBound (I := I) (M := M) _g φ)
+    (φ : C^∞⟮I, M; ℝ⟯) : ℝ :=
+  Classical.choose (exists_phiSupBound (I := I) (M := M) φ)
 
-omit [Module.Finite ℝ E] [T2Space M] in
+omit [Module.Finite ℝ E] [IsManifold I ∞ M] [T2Space M] in
 lemma phiSupBound_nonneg
-    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) :
-    0 ≤ phiSupBound (I := I) (M := M) g φ :=
+    (φ : C^∞⟮I, M; ℝ⟯) :
+    0 ≤ phiSupBound (I := I) (M := M) φ :=
   (Classical.choose_spec
-    (exists_phiSupBound (I := I) (M := M) g φ)).1
+    (exists_phiSupBound (I := I) (M := M) φ)).1
 
-omit [Module.Finite ℝ E] [T2Space M] in
+omit [Module.Finite ℝ E] [IsManifold I ∞ M] [T2Space M] in
 lemma abs_phi_le_phiSupBound
-    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (x : M) :
-    |((φ : M → ℝ) x)| ≤ phiSupBound (I := I) (M := M) g φ :=
+    (φ : C^∞⟮I, M; ℝ⟯) (x : M) :
+    |((φ : M → ℝ) x)| ≤ phiSupBound (I := I) (M := M) φ :=
   (Classical.choose_spec
-    (exists_phiSupBound (I := I) (M := M) g φ)).2 x
+    (exists_phiSupBound (I := I) (M := M) φ)).2 x
 
 lemma memLp_phi_mul_lp
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯)
@@ -182,21 +182,21 @@ theorem norm_smoothMulLpFun_le
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯)
     (f : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) :
     ‖smoothMulLpFun (I := I) (M := M) g φ f‖ ≤
-      phiSupBound (I := I) (M := M) g φ * ‖f‖ := by
+      phiSupBound (I := I) (M := M) φ * ‖f‖ := by
   rw [smoothMulLpFun_eq_continuousMapMulLp (I := I) (M := M) g φ f]
   exact MeasureTheory.norm_continuousMapMulLp_apply_le_of_bound
     (riemannianVolumeMeasure (I := I) (M := M) g)
     ⟨φ, φ.contMDiff.continuous⟩
-    (abs_phi_le_phiSupBound (I := I) (M := M) g φ) f
+    (abs_phi_le_phiSupBound (I := I) (M := M) φ) f
 
 theorem smoothMulLpFun_norm_le
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) :
     ∃ C : ℝ, 0 ≤ C ∧ (∀ x : M, |((φ : M → ℝ) x)| ≤ C) ∧
       ∀ (f : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)),
         ‖smoothMulLpFun (I := I) (M := M) g φ f‖ ≤ C * ‖f‖ :=
-  ⟨phiSupBound (I := I) (M := M) g φ,
-    phiSupBound_nonneg (I := I) (M := M) g φ,
-    abs_phi_le_phiSupBound (I := I) (M := M) g φ,
+  ⟨phiSupBound (I := I) (M := M) φ,
+    phiSupBound_nonneg (I := I) (M := M) φ,
+    abs_phi_le_phiSupBound (I := I) (M := M) φ,
     norm_smoothMulLpFun_le (I := I) (M := M) g φ⟩
 
 noncomputable def smoothMulLp
@@ -204,7 +204,7 @@ noncomputable def smoothMulLp
     Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) →L[ℝ]
       Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) :=
   (smoothMulLpLin (I := I) (M := M) g φ).mkContinuous
-    (phiSupBound (I := I) (M := M) g φ)
+    (phiSupBound (I := I) (M := M) φ)
     (fun f => norm_smoothMulLpFun_le (I := I) (M := M) g φ f)
 
 @[simp] lemma smoothMulLp_apply
@@ -228,15 +228,15 @@ theorem smoothMulLp_norm_le
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) :
     ∃ C : ℝ, 0 ≤ C ∧ (∀ x : M, |((φ : M → ℝ) x)| ≤ C) ∧
       ‖smoothMulLp (I := I) (M := M) g φ‖ ≤ C := by
-  refine ⟨phiSupBound (I := I) (M := M) g φ,
-    phiSupBound_nonneg (I := I) (M := M) g φ,
-    abs_phi_le_phiSupBound (I := I) (M := M) g φ, ?_⟩
+  refine ⟨phiSupBound (I := I) (M := M) φ,
+    phiSupBound_nonneg (I := I) (M := M) φ,
+    abs_phi_le_phiSupBound (I := I) (M := M) φ, ?_⟩
   rw [smoothMulLp_eq_continuousMapMulLp (I := I) (M := M) g φ]
   exact MeasureTheory.norm_continuousMapMulLp_le_of_bound
     (riemannianVolumeMeasure (I := I) (M := M) g)
     ⟨φ, φ.contMDiff.continuous⟩
-    (phiSupBound_nonneg (I := I) (M := M) g φ)
-    (abs_phi_le_phiSupBound (I := I) (M := M) g φ)
+    (phiSupBound_nonneg (I := I) (M := M) φ)
+    (abs_phi_le_phiSupBound (I := I) (M := M) φ)
 
 theorem smoothMulLp_apply_coeFn
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯)
