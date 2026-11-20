@@ -8398,7 +8398,6 @@ public import DifferentialGeometry.Geometry.Comparison.Busemann.Line.Harmonic
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Line.HigherSobolev
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Line.Laplacian
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Line.MetricSplit
-public import DifferentialGeometry.Geometry.Comparison.Busemann.Line.Parallel
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Line.Product
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Line.Regularity
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Line.Sobolev
@@ -8923,7 +8922,6 @@ public import DifferentialGeometry.Geometry.Comparison.LocalUniformStrutCharts
 public import DifferentialGeometry.Geometry.Comparison.LocalUnitComparisonClassification
 public import DifferentialGeometry.Geometry.Comparison.LocalVolumeRescaledApplications
 public import DifferentialGeometry.Geometry.Comparison.LongShortMidpoint
-public import DifferentialGeometry.Geometry.Comparison.LowDimensionalProducts
 public import DifferentialGeometry.Geometry.Comparison.MaximalLowDimensionalProducts
 public import DifferentialGeometry.Geometry.Comparison.MaximalPairedChart
 public import DifferentialGeometry.Geometry.Comparison.MaximalPairedRank
@@ -8952,7 +8950,6 @@ public import DifferentialGeometry.Geometry.Comparison.NearbyPairedChart
 public import DifferentialGeometry.Geometry.Comparison.Noncollapse.Pointed
 public import DifferentialGeometry.Geometry.Comparison.NoncollapsedAlmostEuclideanSubball
 public import DifferentialGeometry.Geometry.Comparison.Noncollapsing
-public import DifferentialGeometry.Geometry.Comparison.NoncompactRecognition
 public import DifferentialGeometry.Geometry.Comparison.Nonnegative.BoundaryConcavity
 public import DifferentialGeometry.Geometry.Comparison.Nonnegative.BoundaryConcavityTangent
 public import DifferentialGeometry.Geometry.Comparison.Nonnegative.BoundaryShift
@@ -9190,7 +9187,6 @@ public import DifferentialGeometry.Geometry.Comparison.StrutVertexStability
 public import DifferentialGeometry.Geometry.Comparison.SurfaceCurvatureDecay
 public import DifferentialGeometry.Geometry.Comparison.SurfaceFlatOrPositiveApplications
 public import DifferentialGeometry.Geometry.Comparison.Synge.Even
-public import DifferentialGeometry.Geometry.Comparison.Synge.Odd
 public import DifferentialGeometry.Geometry.Comparison.Synge.Weinstein
 public import DifferentialGeometry.Geometry.Comparison.TangentComparison
 public import DifferentialGeometry.Geometry.Comparison.TangentCone
@@ -9439,7 +9435,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryDefiningHe
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryFlowExitDomain
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryFlowJacobi
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryFlowJacobiDerivative
-public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryFlowJacobiRegularity
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryGeodesicConcavity
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryGeodesicContact
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryGeodesicRegularity

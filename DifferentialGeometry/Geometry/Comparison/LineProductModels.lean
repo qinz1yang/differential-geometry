@@ -1,7 +1,9 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.LineSplitting
-public import DifferentialGeometry.Geometry.Comparison.LowDimensionalProducts
+public import DifferentialGeometry.Geometry.Comparison.EuclideanFactorDimension
+public import DifferentialGeometry.Geometry.Comparison.FactorGlobalModels
+public import DifferentialGeometry.Geometry.Comparison.GlobalPolynomialCovering
 import all DifferentialGeometry.Geometry.Comparison.LineSplitting
 
 @[expose] public section
