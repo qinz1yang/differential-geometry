@@ -14032,11 +14032,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaGuarded
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaGuardedLastSlabRingsBody
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaLastSlabAnchorBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaLastSlabContradiction
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaLastSlabControlContradiction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaLastSlabControlledBall
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaLastSlabRingsBody
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaLastSlabRingsBodyCoarse
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaLastSlabRingsContradiction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaNoncollapsedHamiltonIvey
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaNoncollapsedLateSelection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaNoncollapsing

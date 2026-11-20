@@ -2,7 +2,11 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedTermCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaLastSlabContradiction
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaLastSlabRingsContradiction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaNoncollapsedLateSelection
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FullLateHamiltonIveyExclusion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HamiltonIveyPropagation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaLastSlabControlledBall
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedShift
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedBirthAccuracyReserve
 
 @[expose] public section
