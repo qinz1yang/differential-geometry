@@ -193,13 +193,6 @@ theorem contMDiff_kleinTheta :
     refine h.congr fun q => ?_
     exact kleinTheta_coe q
 
-theorem toCircle_half :
-    AddCircle.toCircle ((1 / 2 : ℝ) : AddCircle (1 : ℝ)) = -1 := by
-  apply Circle.ext
-  rw [AddCircle.coe_toCircle_coe, Circle.coe_exp, Circle.coe_neg, Circle.coe_one]
-  rw [show (2 * π * (1 / 2 : ℝ) : ℝ) = π by ring]
-  exact Complex.exp_pi_mul_I
-
 theorem kleinTheta_deck (p : T2) (t : ℝ) :
     kleinTheta.{u} ((p.1 + ((1 / 2 : ℝ) : AddCircle (1 : ℝ)), -p.2), -t) = kleinTheta.{u} (p, t) := by
   rw [kleinTheta, kleinTheta]
@@ -208,7 +201,12 @@ theorem kleinTheta_deck (p : T2) (t : ℝ) :
   right
   rw [modelPoint_kleinRepSphere, modelPoint_kleinRepSphere, modelDeck]
   dsimp only
-  rw [AddCircle.toCircle_add, toCircle_half, mul_neg_one, AddCircle.toCircle_neg,
+  have hhalf : AddCircle.toCircle ((1 / 2 : ℝ) : AddCircle (1 : ℝ)) = -1 := by
+    apply Circle.ext
+    rw [AddCircle.coe_toCircle_coe, Circle.coe_exp, Circle.coe_neg, Circle.coe_one]
+    rw [show (2 * π * (1 / 2 : ℝ) : ℝ) = π by ring]
+    exact Complex.exp_pi_mul_I
+  rw [AddCircle.toCircle_add, hhalf, mul_neg_one, AddCircle.toCircle_neg,
     Circle.coe_inv_eq_conj, kleinU_conj_neg (Circle.norm_coe _), Circle.coe_neg, neg_neg,
     inv_inv]
 

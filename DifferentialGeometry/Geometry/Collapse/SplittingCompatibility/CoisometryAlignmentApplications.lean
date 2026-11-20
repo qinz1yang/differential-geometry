@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.SplittingCompatibility.RiemannianOverlapAlignment
+public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingOverlapComparison
 public import DifferentialGeometry.Geometry.Metric.Approximation.TwoStratumKernelModels
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution

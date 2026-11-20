@@ -25,25 +25,6 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology (ObservedHistory.scaleMetri
 
 universe u
 
-theorem closedBall_one_subset_of_ball_eq {M : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
-    (g : SmoothRiemannianMetric ThreeModel M) (b : M) (W : TopologicalSpace.Opens M) (k : ℕ)
-    (hW : (W : Set M) = riemannianBallOf g b ((k + 3 : ℕ) : ℝ)) (z : M)
-    (hz : z ∈ riemannianClosedBallOf g b ((k + 1 : ℕ) : ℝ)) :
-    riemannianClosedBallOf g z 1 ⊆ W := by
-  intro w hw
-  rw [hW]
-  have hz' : riemannianEDistOf g b z ≤ ENNReal.ofReal ((k + 1 : ℕ) : ℝ) := hz
-  have hw' : riemannianEDistOf g z w ≤ ENNReal.ofReal 1 := hw
-  change riemannianEDistOf g b w < ENNReal.ofReal ((k + 3 : ℕ) : ℝ)
-  calc riemannianEDistOf g b w ≤ riemannianEDistOf g b z + riemannianEDistOf g z w :=
-        riemannianEDistOf_triangle _ _ _ _
-    _ ≤ ENNReal.ofReal ((k + 1 : ℕ) : ℝ) + ENNReal.ofReal 1 := add_le_add hz' hw'
-    _ = ENNReal.ofReal (((k + 1 : ℕ) : ℝ) + 1) :=
-        (ENNReal.ofReal_add (by positivity) (by norm_num)).symm
-    _ < ENNReal.ofReal ((k + 3 : ℕ) : ℝ) :=
-        (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by push_cast; linarith)
-
 open DifferentialGeometry.Geometry.Neck (neckModelTolerance) in
 open DifferentialGeometry.Geometry.Neck (exists_scalar_bound_of_curvatureOperator_nonnegative_of_neck_alternatives) in
 def crossingNeckAccuracy : ℝ :=
@@ -65,37 +46,6 @@ open TopologicalSpace CheegerGromovCompactness
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
-
-theorem eventually_scalar_le_on_ball_of_limit_scalar_le
-    {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
-    {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel} {f : ℕ → ℕ}
-    (F : PointedRiemannianConvergenceMaps X P f) (Cd : MetricConvergenceData F)
-    (hcan : ∀ n, Cd.domain n = CanonicalMetricCompactness.canonicalSourceData F n)
-    (hPc : MetricComplete P) {C' : ℝ} (hC' : ∀ w : P.M, metricScalarAt P.metric w ≤ C')
-    {A : ℝ} (hA : 0 < A) :
-    ∀ᶠ i in atTop, ∀ x ∈ riemannianBallOf (X.obj (f i)).metric (X.obj (f i)).basepoint A,
-      metricScalarAt (X.obj (f i)).metric x ≤ C' + 1 := by
-  have href : ∀ i, (Cd.domain i).referenceMetric = (Cd.domain i).limitMetric := by
-    intro i
-    rw [hcan i]
-    rfl
-  have hcompl : RiemannianMetricComplete P.metric := ⟨MetricComplete.complete P hPc⟩
-  have hKc : IsCompact (riemannianClosedBallOf P.metric P.basepoint (2 * A)) :=
-    hcompl.closedEBall_isCompact P.basepoint (2 * A)
-  have hballI := F.eventually_ball_subset_image_closed_ball Cd href hPc P.basepoint (A := A)
-    (R := 2 * A) (L := 3 / 2) (by norm_num) (by linarith)
-  obtain ⟨k0, hk0⟩ :=
-    DifferentialGeometry.CheegerGromovCompactness.pointedScalar_uniform_on_compact_of_canonical_domains Cd hcan _ hKc 1
-      one_pos
-  filter_upwards [hballI, eventually_ge_atTop k0] with i hi hik
-  intro x hx
-  have hx' : x ∈ riemannianBallOf (X.obj (f i)).metric (F.map i P.basepoint) A := by
-    convert hx using 2
-    exact F.basepoint_map i
-  obtain ⟨w, hw, hwx⟩ := hi.2 hx'
-  have hsc := (hk0 i hik).2 w hw
-  rw [hwx] at hsc
-  linarith [(abs_lt.mp hsc).2, hC' w]
 
 end LimitPullback
 
@@ -296,7 +246,7 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule
     · exact Or.inr (Or.inr fun y' hy => (h5 y' hy).trans
         (mul_le_mul_of_nonneg_right hC0 hzpos.le)))
   refine ⟨f, hf, max (C' + 1) 1, le_max_right _ _, fun A hA => ?_⟩
-  filter_upwards [eventually_scalar_le_on_ball_of_limit_scalar_le F Cd hcan hPc hC' hA]
+  filter_upwards [DifferentialGeometry.CheegerGromovCompactness.eventually_scalar_le_on_ball_of_limit_scalar_le F Cd hcan hPc hC' hA]
     with i hi
   intro x hx
   have hR0 := hR (f i)

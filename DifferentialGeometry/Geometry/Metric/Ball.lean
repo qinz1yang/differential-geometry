@@ -180,4 +180,26 @@ theorem exists_ball_eq_univ_of_compact (g : SmoothRiemannianMetric Topology.Mani
 
 end CompactBall
 
+
+theorem closedBall_one_subset_of_ball_eq {M : Type*} [TopologicalSpace M]
+    [ChartedSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace M]
+    [IsManifold DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel ∞ M]
+    (g : SmoothRiemannianMetric DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeModel M)
+    (b : M) (W : TopologicalSpace.Opens M) (k : ℕ)
+    (hW : (W : Set M) = riemannianBallOf g b ((k + 3 : ℕ) : ℝ)) (z : M)
+    (hz : z ∈ riemannianClosedBallOf g b ((k + 1 : ℕ) : ℝ)) :
+    riemannianClosedBallOf g z 1 ⊆ W := by
+  intro w hw
+  rw [hW]
+  have hz' : riemannianEDistOf g b z ≤ ENNReal.ofReal ((k + 1 : ℕ) : ℝ) := hz
+  have hw' : riemannianEDistOf g z w ≤ ENNReal.ofReal 1 := hw
+  change riemannianEDistOf g b w < ENNReal.ofReal ((k + 3 : ℕ) : ℝ)
+  calc riemannianEDistOf g b w ≤ riemannianEDistOf g b z + riemannianEDistOf g z w :=
+        riemannianEDistOf_triangle _ _ _ _
+    _ ≤ ENNReal.ofReal ((k + 1 : ℕ) : ℝ) + ENNReal.ofReal 1 := add_le_add hz' hw'
+    _ = ENNReal.ofReal (((k + 1 : ℕ) : ℝ) + 1) :=
+        (ENNReal.ofReal_add (by positivity) (by norm_num)).symm
+    _ < ENNReal.ofReal ((k + 3 : ℕ) : ℝ) :=
+        (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by push_cast; linarith)
+
 end DifferentialGeometry.Geometry.Metric

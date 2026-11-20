@@ -4,6 +4,10 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metr
 public import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.ChartGramRegularity
 public import DifferentialGeometry.Geometry.Metric.Family.Continuity
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Maps
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Construction
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.BallImage
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Defs
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Scalar
 public import DifferentialGeometry.Geometry.Metric.Distance.Ball
 public import DifferentialGeometry.Geometry.Metric.Pullback.Local
 public import DifferentialGeometry.Topology.Manifold.Background
@@ -429,5 +433,49 @@ theorem metricScalarAt_basepoint_eq_of_local_flow_limit
     (c := fun k => ((k + 1 : ℕ) : ℝ)) (by norm_num) hG0 hψ hconv (hW0 0) hbase
 
 end LocalFlowLimitBaseScalar
+
+
+section BallScalarLimit
+
+universe u
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeModel)
+
+attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
+  PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
+  PointedRiemannianManifold.sigmaCompact
+
+theorem eventually_scalar_le_on_ball_of_limit_scalar_le
+    {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
+    {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel} {f : ℕ → ℕ}
+    (F : PointedRiemannianConvergenceMaps X P f) (Cd : MetricConvergenceData F)
+    (hcan : ∀ n, Cd.domain n = CanonicalMetricCompactness.canonicalSourceData F n)
+    (hPc : MetricComplete P) {C' : ℝ} (hC' : ∀ w : P.M, metricScalarAt P.metric w ≤ C')
+    {A : ℝ} (hA : 0 < A) :
+    ∀ᶠ i in atTop, ∀ x ∈ riemannianBallOf (X.obj (f i)).metric (X.obj (f i)).basepoint A,
+      metricScalarAt (X.obj (f i)).metric x ≤ C' + 1 := by
+  have href : ∀ i, (Cd.domain i).referenceMetric = (Cd.domain i).limitMetric := by
+    intro i
+    rw [hcan i]
+    rfl
+  have hcompl : RiemannianMetricComplete P.metric := ⟨MetricComplete.complete P hPc⟩
+  have hKc : IsCompact (riemannianClosedBallOf P.metric P.basepoint (2 * A)) :=
+    hcompl.closedEBall_isCompact P.basepoint (2 * A)
+  have hballI := F.eventually_ball_subset_image_closed_ball Cd href hPc P.basepoint (A := A)
+    (R := 2 * A) (L := 3 / 2) (by norm_num) (by linarith)
+  obtain ⟨k0, hk0⟩ :=
+    DifferentialGeometry.CheegerGromovCompactness.pointedScalar_uniform_on_compact_of_canonical_domains Cd hcan _ hKc 1
+      one_pos
+  filter_upwards [hballI, eventually_ge_atTop k0] with i hi hik
+  intro x hx
+  have hx' : x ∈ riemannianBallOf (X.obj (f i)).metric (F.map i P.basepoint) A := by
+    convert hx using 2
+    exact F.basepoint_map i
+  obtain ⟨w, hw, hwx⟩ := hi.2 hx'
+  have hsc := (hk0 i hik).2 w hw
+  rw [hwx] at hsc
+  linarith [(abs_lt.mp hsc).2, hC' w]
+
+end BallScalarLimit
 
 end DifferentialGeometry.CheegerGromovCompactness

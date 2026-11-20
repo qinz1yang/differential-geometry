@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
-public import DifferentialGeometry.Geometry.Collapse.SplittingCompatibility.ScaledRawAlignment
+public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingOverlapComparison
 public import DifferentialGeometry.Geometry.Fibration.ActiveSupportBound
 
 @[expose] public section

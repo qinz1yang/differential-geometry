@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsom
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyQuantitative
 public import DifferentialGeometry.Geometry.Collapse.SlimGraphComparison
 public import DifferentialGeometry.Geometry.Metric.SupportComparisonLists
-public import DifferentialGeometry.Geometry.Collapse.SplittingCompatibility.ScaledRawAlignment
+public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingOverlapComparison
 public import DifferentialGeometry.Geometry.Fibration.SupportRows
 
 @[expose] public section

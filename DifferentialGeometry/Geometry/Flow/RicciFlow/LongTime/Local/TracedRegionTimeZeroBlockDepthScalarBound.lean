@@ -299,7 +299,7 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_block_depth_schedule
     · exact Or.inr (Or.inr fun y' hy => (h5 y' hy).trans
         (mul_le_mul_of_nonneg_right hC0 hzpos.le)))
   refine ⟨f, hf, max (C' + 1) 1, le_max_right _ _, fun A hA => ?_⟩
-  filter_upwards [eventually_scalar_le_on_ball_of_limit_scalar_le F Cd hcan hPc hC' hA]
+  filter_upwards [DifferentialGeometry.CheegerGromovCompactness.eventually_scalar_le_on_ball_of_limit_scalar_le F Cd hcan hPc hC' hA]
     with i hi
   intro x hx
   have hR0 := hR (f i)
