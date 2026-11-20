@@ -10,7 +10,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Differentiability.Cotangent
-public import DifferentialGeometry.Geometry.Connection.Hessian
+public import DifferentialGeometry.Geometry.Connection.Hessian.SecondCovariantDerivative
 
 @[expose] public section
 

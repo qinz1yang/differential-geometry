@@ -9777,6 +9777,7 @@ public import DifferentialGeometry.Geometry.Connection.Hessian.Metric
 public import DifferentialGeometry.Geometry.Connection.Hessian.PullbackTensor
 public import DifferentialGeometry.Geometry.Connection.Hessian.Restriction
 public import DifferentialGeometry.Geometry.Connection.Hessian.Scalar
+public import DifferentialGeometry.Geometry.Connection.Hessian.SecondCovariantDerivative
 public import DifferentialGeometry.Geometry.Connection.HomBundle.Basic
 public import DifferentialGeometry.Geometry.Connection.HomBundle.Conjugation
 public import DifferentialGeometry.Geometry.Connection.HomBundle.General
