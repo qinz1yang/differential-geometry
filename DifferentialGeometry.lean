@@ -10220,6 +10220,7 @@ public import DifferentialGeometry.Geometry.Curvature.Algebraic.SlotContraction
 public import DifferentialGeometry.Geometry.Curvature.Algebraic.SplitPlane
 public import DifferentialGeometry.Geometry.Curvature.Algebraic.Tensor
 public import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric.Defs
 public import DifferentialGeometry.Geometry.Curvature.AmbientNeckChartLeastRicci
 public import DifferentialGeometry.Geometry.Curvature.AncientSplitting
 public import DifferentialGeometry.Geometry.Curvature.ArcLengthEnergy
