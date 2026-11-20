@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.Rank
 public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollar
 public import DifferentialGeometry.Topology.Manifold.DiskModelChartExtension
 public import DifferentialGeometry.Topology.Manifold.SubmersionFiber

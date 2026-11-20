@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.Rank
 public import DifferentialGeometry.Geometry.Collapse.EdgeCylinderVectorsApplications
 public import DifferentialGeometry.Geometry.Collapse.EdgeSourceSlabDiskBundle
 
@@ -83,7 +84,7 @@ theorem edgeRowSlab_disk_bundle_of_estimates
       (hregb : ∀ y : O, f y = 0 → 4 * Δ - H y = 0 →
         Surjective (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ × ℝ)
           (fun y : O => ((f y, 4 * Δ - H y) : ℝ × ℝ)) y)),
-      letI := regularSublevelChartedSpace finrank_real_prod_euclideanTwo hΨ hB hreg hregb
+      letI := regularSublevelChartedSpace DifferentialGeometry.Analysis.finrank_real_prod_euclideanTwo hΨ hB hreg hregb
       let Q₀ : TopologicalSpace.Opens ℝ := ⟨Ioo a₀ b₀, isOpen_Ioo⟩
       Nonempty (ClosedCell 2 ≃ₘ⟮𝓡∂ (1 + 1), 𝓡∂ (1 + 1)⟯
         {y : O // f y = 0 ∧ 0 ≤ 4 * Δ - H y}) ∧

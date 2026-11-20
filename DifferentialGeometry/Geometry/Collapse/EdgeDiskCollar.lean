@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.Rank
 public import DifferentialGeometry.Geometry.Collapse.EdgeSourceCutoff
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeChart
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.Rank
 public import DifferentialGeometry.Topology.Manifold.ProductSourceChart
 public import DifferentialGeometry.Geometry.Collapse.EdgeModelFibreDisk
 
@@ -89,7 +90,7 @@ theorem edgeSourceSlab_disk_bundle_of_model
       (hregb : ∀ y : O, f y = 0 → 4 * Δ - H y = 0 →
         Surjective (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ × ℝ)
           (fun y : O => ((f y, 4 * Δ - H y) : ℝ × ℝ)) y)),
-      letI := regularSublevelChartedSpace finrank_real_prod_euclideanTwo hΨ hB hreg hregb
+      letI := regularSublevelChartedSpace DifferentialGeometry.Analysis.finrank_real_prod_euclideanTwo hΨ hB hreg hregb
       let Q₀ : TopologicalSpace.Opens ℝ := ⟨Ioo a₀ b₀, isOpen_Ioo⟩
       Nonempty (ClosedCell 2 ≃ₘ⟮𝓡∂ (1 + 1), 𝓡∂ (1 + 1)⟯
         {y : O // f y = 0 ∧ 0 ≤ 4 * Δ - H y}) ∧
@@ -159,13 +160,13 @@ theorem edgeSourceSlab_disk_bundle_of_model
     contDiff_fst.contMDiff.comp hu
   have hB : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ) ∞ (fun y : O => 4 * Δ - H y) :=
     (contDiff_const.sub contDiff_snd).contMDiff.comp hu
-  let _ := regularSublevelChartedSpace finrank_real_prod_euclideanTwo hΨ hB hreg hregb
-  let _ := regularSublevelChartedSpace finrank_real_prod_euclideanTwo
+  let _ := regularSublevelChartedSpace DifferentialGeometry.Analysis.finrank_real_prod_euclideanTwo hΨ hB hreg hregb
+  let _ := regularSublevelChartedSpace DifferentialGeometry.Analysis.finrank_real_prod_euclideanTwo
     (edgeModelCylinder_contMDiff_time (𝓡 2) z₀ Δ h)
     (edgeModelCylinder_contMDiff_height hW hW9 hh Δ (4 * Δ))
     (edgeModelCylinder_regular (𝓡 2) z₀ Δ (4 * Δ) h)
     (edgeModelCylinder_regular_boundary hW hW9 hh h4 hΔ)
-  obtain ⟨⟨φ⟩, hc, hconn, hΘ', hbd⟩ := edgeModelCylinder_disk_bundle finrank_real_prod_euclideanTwo
+  obtain ⟨⟨φ⟩, hc, hconn, hΘ', hbd⟩ := edgeModelCylinder_disk_bundle DifferentialGeometry.Analysis.finrank_real_prod_euclideanTwo
     hW hW9 hh h4 hb hrange hΔ hr J hJs hu hval' hrow' hpair' hQ hQw henc' hprop ha₀ h0 hb₀
   exact ⟨hΨ, hB, hreg, hregb, ⟨φ⟩, hc, hconn, hΘ', hbd⟩
 

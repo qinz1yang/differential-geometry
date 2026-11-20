@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.Rank
 public import DifferentialGeometry.Geometry.Collapse.EdgeModelFibreDisk
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.EdgeCoreBinding
 
@@ -87,7 +88,7 @@ theorem finiteSurface_edge_model_fibre_closedCell (o : ManifoldOrientation (𝓡
           ∀ v ∈ k.finiteMinimizingDirectionsTo ({z₀} : Set Z) x, ∀ w : TangentSpace (𝓡 2) x,
             |mvfderiv (𝓡 2) h x w + k.inner x v w| ≤ ε / 25 * Real.sqrt (k.inner x w w)) ∧
         ∀ (Δ : ℝ) (hΔ : 0 < Δ),
-          letI := regularSublevelChartedSpace finrank_real_prod_euclideanTwo
+          letI := regularSublevelChartedSpace DifferentialGeometry.Analysis.finrank_real_prod_euclideanTwo
             (edgeModelCylinder_contMDiff_time (𝓡 2) z₀ Δ h)
             (edgeModelCylinder_contMDiff_height hW hW9 hh Δ (4 * Δ))
             (edgeModelCylinder_regular (𝓡 2) z₀ Δ (4 * Δ) h)
@@ -112,7 +113,7 @@ theorem finiteSurface_edge_model_fibre_closedCell (o : ManifoldOrientation (𝓡
     hrow z₀ q δ hδ hδ0 hq0 hqnn hdist hdense μ hμ hμ1
   obtain ⟨-, -, -, b, hb, hrange, -⟩ := hdisks 4 ⟨by norm_num, by norm_num⟩
   exact ⟨h, W, hW, hW9, hh, h4, hcollar, fun Δ hΔ =>
-    edgeModelCylinder_fibre_closedCell finrank_real_prod_euclideanTwo hW hW9 hh h4 hb hrange hΔ⟩
+    edgeModelCylinder_fibre_closedCell DifferentialGeometry.Analysis.finrank_real_prod_euclideanTwo hW hW9 hh h4 hb hrange hΔ⟩
 
 end LFR24
 

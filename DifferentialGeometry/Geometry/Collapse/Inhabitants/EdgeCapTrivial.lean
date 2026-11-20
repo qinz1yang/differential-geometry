@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.Rank
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapSlab
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.SublevelDiffeomorph
 
@@ -145,17 +146,17 @@ abbrev actualFibre : Type := {x : sourceSlab // sourceCoord x = 0 ∧ 0 ≤ capB
 
 local instance actualFibreChart : ChartedSpace (EuclideanHalfSpace 2) actualFibre :=
   DifferentialGeometry.Manifold.RegularLevel.regularSublevelChartedSpace
-    finrank_real_prod_euclideanTwo sourceCoord_smooth capBoundary_smooth
+    DifferentialGeometry.Analysis.finrank_real_prod_euclideanTwo sourceCoord_smooth capBoundary_smooth
     (fun x _ _ => sourceCoord_regular x) (fun x _ hb => capBoundary_regular x hb)
 
 local instance actualFibreManifold : IsManifold (𝓡∂ 2) ∞ actualFibre :=
   DifferentialGeometry.Manifold.RegularLevel.regularSublevel_isManifold
-    finrank_real_prod_euclideanTwo sourceCoord_smooth capBoundary_smooth
+    DifferentialGeometry.Analysis.finrank_real_prod_euclideanTwo sourceCoord_smooth capBoundary_smooth
     (fun x _ _ => sourceCoord_regular x) (fun x _ hb => capBoundary_regular x hb)
 
 theorem actualFibre_disk : Nonempty (ClosedCell 2 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ actualFibre) := by
   exact DifferentialGeometry.Manifold.RegularLevel.nonempty_diffeomorph_regular_sublevel_of_lift
-    finrank_real_prod_euclideanTwo sourceCoord_smooth capBoundary_smooth
+    DifferentialGeometry.Analysis.finrank_real_prod_euclideanTwo sourceCoord_smooth capBoundary_smooth
     (fun x _ _ => sourceCoord_regular x) (fun x _ hb => capBoundary_regular x hb)
     diskEmbedding_smoothEmbedding sourceRadialProjection_smooth sourceDiskLift_smooth
     (fun c => ⟨sourceDiskLift_coord c, by
@@ -166,13 +167,13 @@ theorem actualFibre_disk : Nonempty (ClosedCell 2 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2�
 theorem actualFibre_boundary {x : actualFibre} :
     (𝓡∂ 2).IsBoundaryPoint x ↔ capBoundary (x : sourceSlab) = 0 :=
   DifferentialGeometry.Manifold.RegularLevel.regularSublevel_isBoundaryPoint_iff
-    finrank_real_prod_euclideanTwo sourceCoord_smooth capBoundary_smooth
+    DifferentialGeometry.Analysis.finrank_real_prod_euclideanTwo sourceCoord_smooth capBoundary_smooth
     (fun x _ _ => sourceCoord_regular x) (fun x _ hb => capBoundary_regular x hb)
 
 theorem actualFibre_val_smooth :
     ContMDiff (𝓡∂ 2) (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ (Subtype.val : actualFibre → sourceSlab) :=
   DifferentialGeometry.Manifold.RegularLevel.regularSublevel_contMDiff_val
-    finrank_real_prod_euclideanTwo sourceCoord_smooth capBoundary_smooth
+    DifferentialGeometry.Analysis.finrank_real_prod_euclideanTwo sourceCoord_smooth capBoundary_smooth
     (fun x _ _ => sourceCoord_regular x) (fun x _ hb => capBoundary_regular x hb)
 
 def timeInterval (a b : ℝ) : TopologicalSpace.Opens ℝ := ⟨Ioo a b, isOpen_Ioo⟩

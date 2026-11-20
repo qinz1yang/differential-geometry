@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.Rank
 public import DifferentialGeometry.Geometry.Geodesic.Convergence.CoarseBorderQuotientDerivatives
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowModelSurface
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowSlab

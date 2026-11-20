@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.Rank
 public import DifferentialGeometry.Geometry.Collapse.EdgeSourceSlabDiskBundle
 public import DifferentialGeometry.Topology.Ehresmann.SideBoundaryIntervalPreserving
 
@@ -90,7 +91,7 @@ theorem edgeSourceSlab_disk_bundle_of_model_Hpreserving
       (hregb : ∀ y : O, f y = 0 → 4 * Δ - H y = 0 →
         Surjective (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ × ℝ)
           (fun y : O => ((f y, 4 * Δ - H y) : ℝ × ℝ)) y)),
-      letI := regularSublevelChartedSpace finrank_real_prod_euclideanTwo hΨ hB hreg hregb
+      letI := regularSublevelChartedSpace DifferentialGeometry.Analysis.finrank_real_prod_euclideanTwo hΨ hB hreg hregb
       let Q₀ : TopologicalSpace.Opens ℝ := ⟨Ioo a₀ b₀, isOpen_Ioo⟩
       Nonempty (ClosedCell 2 ≃ₘ⟮𝓡∂ (1 + 1), 𝓡∂ (1 + 1)⟯
         {y : O // f y = 0 ∧ 0 ≤ 4 * Δ - H y}) ∧
@@ -181,11 +182,11 @@ theorem edgeSourceSlab_disk_bundle_of_model_Hpreserving
       exact ⟨by linarith [h0.1, h0.2], by linarith [h0.1, h0.2]⟩) hB
   obtain ⟨hΨ', hB', hreg', hregb', hrest⟩ := edgeSourceSlab_disk_bundle_of_model hW hW9 hh h4
     hb hrange hΔ hr Θ jN O hU hf hH hval hrow hpair hQ hQw henc hprop ha₀ h0 hb₀
-  let _ := regularSublevelChartedSpace finrank_real_prod_euclideanTwo hΨ' hB' hreg' hregb'
+  let _ := regularSublevelChartedSpace DifferentialGeometry.Analysis.finrank_real_prod_euclideanTwo hΨ' hB' hreg' hregb'
   obtain ⟨hdisk, hc, hconn, -, hbd⟩ := hrest
   obtain ⟨Θ', hΘs, hΘP, hΘ0, hΘinj, ⟨r', hr', hΘB, U, hUo, D, hDs, hD0, hDtr, hΘD, hDP, hDB⟩, O',
       hO'o, hO', R, hRs, hR⟩ :=
-    exists_sideBoundary_interval_trivialization_preserving finrank_real_prod_euclideanTwo hΨ hB
+    exists_sideBoundary_interval_trivialization_preserving DifferentialGeometry.Analysis.finrank_real_prod_euclideanTwo hΨ hB
       hregI hregbI hprop ha₀ h0 hb₀
   refine ⟨hΨ, hB, hreg, hregb, hdisk, hc, hconn,
     ⟨Θ', hΘs, hΘP, hΘ0, hΘinj, ⟨r', hr', fun p hp => ?_, U, hUo, D, hDs, hD0, hDtr, hΘD, hDP,

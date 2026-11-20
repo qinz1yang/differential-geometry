@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.Rank
 public import DifferentialGeometry.Geometry.Collapse.EdgeModelFibreDisk
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.EdgeCoreGlobalSmoothing
 
@@ -57,12 +58,12 @@ theorem finiteSurface_edge_model_global_profile (o : ManifoldOrientation (𝓡 2
   · rw [mul_div_cancel_left₀ _ hΔ.ne']
     rfl
   · rw [← hEq]
-    let _ := regularSublevelChartedSpace finrank_real_prod_euclideanTwo
+    let _ := regularSublevelChartedSpace DifferentialGeometry.Analysis.finrank_real_prod_euclideanTwo
       (edgeModelCylinder_contMDiff_time (𝓡 2) z₀ Δ h)
       (edgeModelCylinder_contMDiff_height hW hW9 hh Δ (4 * Δ))
       (edgeModelCylinder_regular (𝓡 2) z₀ Δ (4 * Δ) h)
       (edgeModelCylinder_regular_boundary hW hW9 hh h4 hΔ)
-    obtain ⟨φ⟩ := (edgeModelCylinder_fibre_closedCell finrank_real_prod_euclideanTwo
+    obtain ⟨φ⟩ := (edgeModelCylinder_fibre_closedCell DifferentialGeometry.Analysis.finrank_real_prod_euclideanTwo
       hW hW9 hh h4 hb hrange hΔ).1
     exact ⟨φ.toHomeomorph⟩
 

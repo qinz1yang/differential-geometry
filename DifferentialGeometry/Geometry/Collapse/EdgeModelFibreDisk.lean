@@ -389,22 +389,4 @@ theorem edgeModelCylinder_disk_bundle
 
 end DiskBundle
 
-section LFR24
-
-open _root_.Bundle
-open scoped ENNReal
-
-local notation "E2" => EuclideanSpace ℝ (Fin 2)
-
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
-
-attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
-
-theorem finrank_real_prod_euclideanTwo :
-    Module.finrank ℝ (ℝ × E2) = 1 + 1 + Module.finrank ℝ ℝ := by
-  simp
-
-end LFR24
-
 end DifferentialGeometry.Geometry.Collapse
