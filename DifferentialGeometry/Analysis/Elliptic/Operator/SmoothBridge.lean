@@ -4,7 +4,6 @@ public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
 public import DifferentialGeometry.Analysis.Elliptic.Operator.Variational
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.Identities
 public import DifferentialGeometry.Analysis.Sobolev.H1.Multiplication
-public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.H1
 
 @[expose] public section
 
@@ -27,7 +26,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
-open DifferentialGeometry.Analysis.Sobolev.IntrinsicH1Lp
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
