@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.ComparisonRadius
-public import DifferentialGeometry.Geometry.Comparison.EndpointEnlargement
+public import DifferentialGeometry.Geometry.Comparison.CradleEnlargementThreeFifths
 public import DifferentialGeometry.Topology.MetricSpace.BudgetAlmostMinimum
 public import DifferentialGeometry.Topology.MetricSpace.IsometricBufferSegment
 

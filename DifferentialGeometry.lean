@@ -8584,7 +8584,6 @@ public import DifferentialGeometry.Geometry.Comparison.EightPointOnSide
 public import DifferentialGeometry.Geometry.Comparison.EightRadialComparison
 public import DifferentialGeometry.Geometry.Comparison.EightRadialContraction
 public import DifferentialGeometry.Geometry.Comparison.EightVaryingCurvatureCovering
-public import DifferentialGeometry.Geometry.Comparison.EndpointEnlargement
 public import DifferentialGeometry.Geometry.Comparison.EndpointHingeComparison
 public import DifferentialGeometry.Geometry.Comparison.EndpointRecognition
 public import DifferentialGeometry.Geometry.Comparison.Ends.Collar
@@ -8828,7 +8827,6 @@ public import DifferentialGeometry.Geometry.Comparison.GermAngle
 public import DifferentialGeometry.Geometry.Comparison.GermAngleTriangle
 public import DifferentialGeometry.Geometry.Comparison.GermCurvatureIndependence
 public import DifferentialGeometry.Geometry.Comparison.GermDistanceAsymptotic
-public import DifferentialGeometry.Geometry.Comparison.GlobalIntegerDimension
 public import DifferentialGeometry.Geometry.Comparison.GlobalOneDimensionalModels
 public import DifferentialGeometry.Geometry.Comparison.GlobalPolynomialCovering
 public import DifferentialGeometry.Geometry.Comparison.GlobalSphericalComparison
@@ -8852,7 +8850,6 @@ public import DifferentialGeometry.Geometry.Comparison.Hessian.HalfSquaredDistan
 public import DifferentialGeometry.Geometry.Comparison.Hessian.Radial
 public import DifferentialGeometry.Geometry.Comparison.Hessian.RadialMinimizing
 public import DifferentialGeometry.Geometry.Comparison.Hinge.NearestDirections
-public import DifferentialGeometry.Geometry.Comparison.HingeComparisonEnlargement
 public import DifferentialGeometry.Geometry.Comparison.HingeDirections
 public import DifferentialGeometry.Geometry.Comparison.HingeLinearEstimate
 public import DifferentialGeometry.Geometry.Comparison.HingeModel

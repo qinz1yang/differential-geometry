@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Comparison.GlobalIntegerDimension
+public import DifferentialGeometry.Geometry.Comparison.ExactDirectionDimension
 
 @[expose] public section
 
