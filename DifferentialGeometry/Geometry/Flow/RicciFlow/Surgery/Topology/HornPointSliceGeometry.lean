@@ -53,9 +53,11 @@ theorem quarter_scalar_le_on_closedBall_of_gradientBoundBefore {Cgrad : ℝ≥0}
     linarith
   by_contra hlt
   have hkey :=
-    Perelman.CanonicalNeighborhood.inv_sqrt_sub_inv_sqrt_scalar_le_of_threshold_gradient_bound
-    G.flow Cgrad.coe_nonneg hq (fun z hz v => hgrad z τ hτ hz v)
-    (div_le_self hR.le (by nlinarith)) (not_le.mp hlt).le (by positivity) hw
+    DifferentialGeometry.inv_sqrt_sub_inv_sqrt_le_of_gradient_bound
+      (g := G.flow.base.metric τ) (f := G.flow.scalar τ)
+      ((scalarSmoothOfSolution G.flow τ).of_le (by simp))
+      Cgrad.coe_nonneg hq (fun z hz v => hgrad z τ hτ hz v)
+      (div_le_self hR.le (by nlinarith)) (not_le.mp hlt).le (by positivity) hw
   exact false_of_inv_sqrt_quarter_bound hR Cgrad.coe_nonneg hρ hkey
 
 theorem TerminalLimitMetric.quarter_scalar_le_on_ball_of_gradientBoundBefore
