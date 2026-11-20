@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFineNodes
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaNoncollapsingData
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.RawCapsPort
 
 @[expose] public section
 

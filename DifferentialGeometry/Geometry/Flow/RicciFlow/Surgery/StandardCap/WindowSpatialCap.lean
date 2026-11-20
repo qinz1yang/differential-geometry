@@ -9,6 +9,7 @@ public import DifferentialGeometry.Geometry.Neck.VolumeComparison
 public import DifferentialGeometry.Geometry.Neck.EndNeckDatum
 public import DifferentialGeometry.Geometry.Neck.NeckMarkSideBridge
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Geometry.Neck.NormalizedDatum
 
 @[expose] public section
 

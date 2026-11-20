@@ -3,7 +3,13 @@ module
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
 public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.LocalBallRatio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
-public import DifferentialGeometry.Topology.ThreeManifold.EventData
+public import DifferentialGeometry.Topology.ThreeManifold.EventData.Defs
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+public import Mathlib.Analysis.Normed.Module.Connected
+public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitData

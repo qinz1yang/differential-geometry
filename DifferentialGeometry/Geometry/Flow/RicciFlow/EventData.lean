@@ -8,7 +8,10 @@ public import Mathlib.Geometry.Manifold.SmoothEmbedding
 public import DifferentialGeometry.Analysis.Calculus.ConformalCoordinate
 public import DifferentialGeometry.Geometry.Neck.CapCoordinates
 public import DifferentialGeometry.Topology.ThreeManifold.CutCapTopology
-public import DifferentialGeometry.Topology.ThreeManifold.EventData
+public import DifferentialGeometry.Topology.ThreeManifold.EventData.Defs
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+public import Mathlib.Analysis.Normed.Module.Connected
+public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
 
 public section
 

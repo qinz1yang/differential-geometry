@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Neck.EndNeckPerturbation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardInitialSpatialCanonical
 public import DifferentialGeometry.Geometry.Neck.EndNeckDatum
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Geometry.Neck.NormalizedDatum
 
 @[expose] public section
 

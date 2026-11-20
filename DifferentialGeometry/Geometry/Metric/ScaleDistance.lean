@@ -4,7 +4,13 @@ public import DifferentialGeometry.Geometry.Metric.Scaling
 public import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
 public import DifferentialGeometry.Geometry.Metric.Distance.Ball
 public import DifferentialGeometry.Topology.Manifold.Background
-public import DifferentialGeometry.Topology.ThreeManifold.EventData
+public import DifferentialGeometry.Topology.ThreeManifold.EventData.Defs
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+public import Mathlib.Analysis.Normed.Module.Connected
+public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
 
 @[expose] public section
 

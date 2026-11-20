@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Measure.RoundCylinderVolume
 public import DifferentialGeometry.Geometry.Neck.VolumeComparison
 public import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Geometry.Neck.NormalizedDatum
 
 @[expose] public section
 

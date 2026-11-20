@@ -1,7 +1,13 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
-public import DifferentialGeometry.Topology.ThreeManifold.EventData
+public import DifferentialGeometry.Topology.ThreeManifold.EventData.Defs
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+public import Mathlib.Analysis.Normed.Module.Connected
+public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
 public import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 public import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
 

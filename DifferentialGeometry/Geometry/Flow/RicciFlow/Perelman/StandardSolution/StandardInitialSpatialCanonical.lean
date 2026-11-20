@@ -8,6 +8,7 @@ public import DifferentialGeometry.Geometry.Neck.CylinderFrontier
 public import DifferentialGeometry.Geometry.Neck.EndNeckDatum
 public import DifferentialGeometry.Geometry.Neck.EndNeckPerturbation
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Geometry.Neck.NormalizedDatum
 
 @[expose] public section
 

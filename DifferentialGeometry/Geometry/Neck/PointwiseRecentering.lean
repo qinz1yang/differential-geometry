@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
 public import DifferentialGeometry.Geometry.Neck.PointwiseMetric
 public import DifferentialGeometry.Geometry.Neck.ScalarControl
+public import DifferentialGeometry.Geometry.Neck.NormalizedDatum
 
 @[expose] public section
 

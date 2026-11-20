@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.Descent
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
 import all Mathlib.Algebra.MonoidAlgebra.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.JetPolynomialBounds
 
 @[expose] public section
 

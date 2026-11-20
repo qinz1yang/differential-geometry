@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Topology.Separation.Hausdorff
 public import DifferentialGeometry.Geometry.Neck.RecenteringChart
+public import DifferentialGeometry.Geometry.Neck.NormalizedDatum
 
 @[expose] public section
 

@@ -6,6 +6,7 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.ComponentPartitionEquivalence
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldWithBoundary
 
 @[expose] public section
 

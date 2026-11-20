@@ -8,6 +8,7 @@ module
 public import DifferentialGeometry.Topology.Connected.BicollarComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.ComponentComplex
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldWithBoundary
 
 @[expose] public section
 

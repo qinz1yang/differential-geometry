@@ -5,6 +5,7 @@ public import DifferentialGeometry.Analysis.Calculus.DiagonalSelection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularCrossingScalar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalWitnessStability
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CenterHistoryDistance
+public import DifferentialGeometry.Topology.Sequences.UniformEventually
 
 @[expose] public section
 

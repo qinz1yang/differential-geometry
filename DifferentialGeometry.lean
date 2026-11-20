@@ -26264,7 +26264,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ConeComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeComplex
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeComponents
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeDeletion
-public import DifferentialGeometry.Topology.PiecewiseLinear.ConeDiskPairExtension
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeEuler
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeExtension
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeFan
@@ -28293,7 +28292,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.TriangleCapPair
 public import DifferentialGeometry.Topology.PiecewiseLinear.TriangleCapPerturbation
 public import DifferentialGeometry.Topology.PiecewiseLinear.TriangleCapSideSymmetry
 public import DifferentialGeometry.Topology.PiecewiseLinear.TriangleCapSingularComparison
-public import DifferentialGeometry.Topology.PiecewiseLinear.TriangleCapSingularComparisonSymmetry
 public import DifferentialGeometry.Topology.PiecewiseLinear.TriangleComplexBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.TriangleConvexification
 public import DifferentialGeometry.Topology.PiecewiseLinear.TriangleCoordinates
@@ -29167,7 +29165,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.CutCapUncutComponentRe
 public import DifferentialGeometry.Topology.ThreeManifold.CutCapWithoutCuts
 public import DifferentialGeometry.Topology.ThreeManifold.CylindricalCoreCapping
 public import DifferentialGeometry.Topology.ThreeManifold.DisjointUnionInitialRealization
-public import DifferentialGeometry.Topology.ThreeManifold.EventData
 public import DifferentialGeometry.Topology.ThreeManifold.EventData.Defs
 public import DifferentialGeometry.Topology.ThreeManifold.FiniteSphereFrontier
 public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassDisconnectedObstruction

@@ -6,6 +6,7 @@ public import DifferentialGeometry.Analysis.Real.PowBandIndex
 public import DifferentialGeometry.Analysis.Asymptotics.ExponentialBounds
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import all Mathlib.Data.Nat.Find
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialRecentCutoff
 
 @[expose] public section
 

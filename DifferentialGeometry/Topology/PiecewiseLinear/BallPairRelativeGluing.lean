@@ -7,7 +7,6 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallPair
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallPairCutConfig
-public import DifferentialGeometry.Topology.PiecewiseLinear.ConeDiskPairExtension
 
 @[expose] public section
 

@@ -8,7 +8,10 @@ public import DifferentialGeometry.Analysis.Calculus.ConformalCoordinate
 public import DifferentialGeometry.Geometry.Neck.StandardCapMetric
 public import DifferentialGeometry.Geometry.Metric.Convergence.Defs
 public import DifferentialGeometry.Topology.SigmaCompactOpen
-public import DifferentialGeometry.Topology.ThreeManifold.EventData
+public import DifferentialGeometry.Topology.ThreeManifold.EventData.Defs
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+public import Mathlib.Analysis.Normed.Module.Connected
+public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
 
 @[expose] public section
 
