@@ -113,6 +113,66 @@ theorem shrinkTime_eq_self_of_le_neg_one {s t : ℝ} (hs : 0 ≤ s) (h : t ≤ -
   rw [shrinkTime_of_nonpos (not_lt.mpr (by linarith)), min_eq_left]
   nlinarith
 
+theorem shrinkTime_le_one_of_le_one (s : I) {t : ℝ} (ht : t ≤ 1) :
+    shrinkTime s t ≤ 1 := by
+  rcases lt_or_ge 0 t with h | h
+  · rw [shrinkTime_of_pos h]
+    refine max_le ht ?_
+    nlinarith [s.2.1, s.2.2, h, ht]
+  · rw [shrinkTime_of_nonpos (not_lt.mpr h)]
+    exact le_trans (min_le_left t ((1 - (s : ℝ)) * t - s)) ht
+
+theorem neg_one_le_shrinkTime_of_neg_one_le (s : I) {t : ℝ} (ht : -1 ≤ t) :
+    -1 ≤ shrinkTime s t := by
+  rcases lt_or_ge 0 t with h | h
+  · rw [shrinkTime_of_pos h]
+    exact le_trans (by linarith) (le_max_left _ _)
+  · rw [shrinkTime_of_nonpos (not_lt.mpr h)]
+    refine le_min ht ?_
+    have hs : (0 : ℝ) ≤ 1 - (s : ℝ) := by linarith [s.2.2]
+    have h1 : (1 - (s : ℝ)) * (-1) ≤ (1 - (s : ℝ)) * t :=
+      mul_le_mul_of_nonneg_left ht hs
+    nlinarith
+
+theorem shrinkTime_one_eq_neg_one_of_nonpos {u : ℝ} (h₁ : u ≤ 0) (h₂ : -1 ≤ u) :
+    shrinkTime 1 u = -1 := by
+  rw [shrinkTime_of_nonpos (not_lt.mpr h₁)]
+  simp only [sub_self, zero_mul, zero_sub]
+  exact min_eq_right h₂
+
+theorem shrinkTime_one_eq_one_of_pos_of_le_one {u : ℝ} (h₁ : 0 < u) (h₂ : u ≤ 1) :
+    shrinkTime 1 u = 1 := by
+  rw [shrinkTime_of_pos h₁]
+  simp only [sub_self, zero_mul, zero_add]
+  exact max_eq_right h₂
+
+theorem shrinkTime_one_comp_shrinkTime (s : I) (t : ℝ) :
+    shrinkTime 1 (shrinkTime s t) = shrinkTime 1 t := by
+  rcases lt_trichotomy t 0 with h | h | h
+  · rcases lt_or_ge (-1 : ℝ) t with h₁ | h₁
+    · have hle : shrinkTime s t ≤ 0 := by
+        rw [shrinkTime_of_nonpos (not_lt.mpr h.le)]
+        exact le_trans (min_le_left t ((1 - (s : ℝ)) * t - s)) h.le
+      have hge : -1 ≤ shrinkTime s t := neg_one_le_shrinkTime_of_neg_one_le s (le_of_lt h₁)
+      rw [shrinkTime_one_eq_neg_one_of_nonpos hle hge,
+        shrinkTime_one_eq_neg_one_of_nonpos h.le (le_of_lt h₁)]
+    · rw [shrinkTime_eq_self_of_le_neg_one s.2.1 h₁]
+  · subst h
+    have hle : shrinkTime s 0 ≤ 0 := by
+      rw [shrinkTime_of_nonpos (not_lt.mpr le_rfl)]
+      exact le_trans (min_le_left 0 ((1 - (s : ℝ)) * 0 - s)) le_rfl
+    have hge : -1 ≤ shrinkTime s 0 := neg_one_le_shrinkTime_of_neg_one_le s (by norm_num)
+    rw [shrinkTime_one_eq_neg_one_of_nonpos hle hge,
+      shrinkTime_one_eq_neg_one_of_nonpos le_rfl (by norm_num)]
+  · rcases lt_or_ge t 1 with h₁ | h₁
+    · have hge : 0 < shrinkTime s t := by
+        rw [shrinkTime_of_pos h]
+        exact lt_of_lt_of_le h (le_max_left _ _)
+      have hle : shrinkTime s t ≤ 1 := shrinkTime_le_one_of_le_one s (le_of_lt h₁)
+      rw [shrinkTime_one_eq_one_of_pos_of_le_one hge hle,
+        shrinkTime_one_eq_one_of_pos_of_le_one h (le_of_lt h₁)]
+    · rw [shrinkTime_eq_self_of_one_le s.2.1 h₁]
+
 theorem shrinkTime_mem_Icc {s t : ℝ} (hs₀ : 0 ≤ s) (hs₁ : s ≤ 1)
     (ht : t ∈ Icc (-2 : ℝ) 2) : shrinkTime s t ∈ Icc (-2 : ℝ) 2 := by
   have hs' : 0 ≤ 1 - s := by linarith
@@ -145,6 +205,11 @@ theorem shrinkTube_snd_val (s : I) (z : TubeDomain) :
 theorem shrinkTube_zero (z : TubeDomain) : shrinkTube (0 : I) z = z := by
   refine Prod.ext rfl (Subtype.ext ?_)
   exact shrinkTime_zero z.2.1
+
+theorem shrinkTube_one_comp_shrinkTube (s : I) (z : TubeDomain) :
+    shrinkTube 1 (shrinkTube s z) = shrinkTube 1 z := by
+  refine Prod.ext rfl (Subtype.ext ?_)
+  exact shrinkTime_one_comp_shrinkTime s z.2.1
 
 def expandCoord (s : I) (z : Icc (-2 : ℝ) 2) : Icc (-2 : ℝ) 2 :=
   ⟨max z.1 ((1 - (s : ℝ)) * z.1 + s), by
@@ -382,6 +447,53 @@ theorem coreFun_eq_self_of_not_mem_iUnion {p : I × M}
     (h : p.2 ∉ ⋃ a, range (T.tube a)) : T.coreFun p = p.2 := by
   refine T.coreFun_eq_self_of_not_mem fun a ha =>
     h (mem_iUnion.mpr ⟨a, Set.image_subset_range (T.tube a) _ ha⟩)
+
+theorem coreFun_tube_one (a : T.Index) (z : TubeDomain) :
+    T.coreFun ((1 : I), T.tube a z) = T.tube a (shrinkTube 1 z) := by
+  classical
+  by_cases hz : (-1 : ℝ) < z.2.1 ∧ z.2.1 < 1
+  · rw [T.coreFun_eq_of_mem_removedBand (p := ((1 : I), T.tube a z)) ⟨z, hz, rfl⟩,
+      T.tubeCoord_eq_of_eq_tube (x := T.tube a z) (mem_range_self z) rfl]
+  · have hnotmem : ∀ a', T.tube a z ∉ T.removedBand a' := by
+      intro a' ha'
+      by_cases h : a' = a
+      · subst a'
+        obtain ⟨z', hz', hz'x⟩ := ha'
+        have hzz : z' = z := (T.embedding a).injective hz'x
+        exact hz (hzz ▸ hz')
+      · exact (Set.disjoint_left.mp (T.disjoint h))
+          (Set.image_subset_range (T.tube a') _ ha') (Set.mem_range_self z)
+    have hself : shrinkTube 1 z = z := by
+      refine Prod.ext rfl (Subtype.ext ?_)
+      have hle : z.2.1 ≤ -1 ∨ 1 ≤ z.2.1 := by
+        by_cases h₁ : z.2.1 ≤ -1
+        · exact Or.inl h₁
+        · refine Or.inr ?_
+          by_contra h₂
+          exact hz ⟨not_le.mp h₁, not_le.mp h₂⟩
+      rcases hle with h | h
+      · exact shrinkTime_eq_self_of_le_neg_one (s := (1 : ℝ)) (by norm_num) h
+      · exact shrinkTime_eq_self_of_one_le (s := (1 : ℝ)) (by norm_num) h
+    rw [T.coreFun_eq_self_of_not_mem hnotmem, hself]
+
+theorem coreFun_one_comp_coreFun (s : I) (x : M) :
+    T.coreFun ((1 : I), T.coreFun (s, x)) = T.coreFun ((1 : I), x) := by
+  classical
+  by_cases h : ∃ a, x ∈ T.removedBand a
+  · obtain ⟨a, ha⟩ := h
+    set z := T.tubeCoord a x (Set.image_subset_range (T.tube a) _ ha) with hzdef
+    have hxz : T.tube a z = x := T.tube_tubeCoord a x (Set.image_subset_range (T.tube a) _ ha)
+    rw [← hxz]
+    rw [T.coreFun_eq_of_mem_removedBand (p := (s, T.tube a z)) (by rw [hxz]; exact ha),
+      T.tubeCoord_eq_of_eq_tube (x := T.tube a z) (mem_range_self z) rfl,
+      T.coreFun_tube_one a (shrinkTube s z), T.coreFun_tube_one a z,
+      shrinkTube_one_comp_shrinkTube]
+  · rw [T.coreFun_eq_self_of_not_mem (p := (s, x)) fun a ha' => h ⟨a, ha'⟩]
+
+theorem coreFun_one_comp_coreFun_of_mem_puncturedCore {x : M} (hx : x ∈ T.puncturedCore)
+    (s : I) : T.coreFun ((1 : I), T.coreFun (s, x)) = T.coreFun ((1 : I), x) := by
+  let _ := hx
+  exact T.coreFun_one_comp_coreFun s x
 
 theorem continuous_tubeTime : Continuous fun z : TubeDomain => z.2.1 :=
   continuous_subtype_val.comp continuous_snd
