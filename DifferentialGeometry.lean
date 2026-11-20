@@ -13671,6 +13671,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitRic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitRicciUpperBoundLastSlab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitScalarCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitStayEstimate
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitStayNumerics
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitTerminalSlabDistance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitTrace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitTraceDistance
@@ -14907,8 +14908,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StandardCent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StandardSolutionComparisonAndNonResurgeryPair
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StaticCapCoreExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StaticCapSeparation
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StayEstimateFirstExit
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StayPrefixFirstExit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StaySequenceFirstExit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StepCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StepCoreDisp
