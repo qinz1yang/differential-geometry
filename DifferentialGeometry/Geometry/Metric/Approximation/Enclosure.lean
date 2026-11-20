@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.Defs
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 
 @[expose] public section

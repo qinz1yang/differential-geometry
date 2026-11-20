@@ -4,6 +4,7 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Data.Nat.Find
 public import Mathlib.Tactic.Positivity
 public import DifferentialGeometry.Geometry.Metric.Approximation.IsometricKleinerLottApproximation
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 @[expose] public section
 

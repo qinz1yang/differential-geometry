@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.Defs
 public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 
 @[expose] public section

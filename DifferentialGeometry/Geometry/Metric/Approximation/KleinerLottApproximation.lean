@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.Defs
 public import DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApproximation
 public import DifferentialGeometry.Geometry.Metric.L2Product
 public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
@@ -15,16 +16,6 @@ namespace DifferentialGeometry.MetricGeometry
 
 universe u v
 variable {X : Type u} {Y : Type v} [MetricSpace X] [MetricSpace Y]
-
-structure KleinerLottApprox (p : X) (q : Y) (δ : ℝ) where
-  error_pos : 0 < δ
-  error_lt_one : δ < 1
-  toFun : X → Y
-  basepoint : toFun p = q
-  distortion : ∀ x ∈ Metric.ball p δ⁻¹, ∀ x' ∈ Metric.ball p δ⁻¹,
-    |dist (toFun x) (toFun x') - dist x x'| ≤ δ
-  coverage : ∀ y : Y, dist y q < δ⁻¹ - δ →
-    Metric.infDist y (toFun '' Metric.ball p δ⁻¹) ≤ δ
 
 theorem kleinerLott_of_scaled_surjective {M T : Type*} [m : MetricSpace M] [MetricSpace T]
     {c : ℝ} (hc : 0 < c) (e : M → T) (he : ∀ x y, dist (e x) (e y) = c * dist x y)
@@ -45,16 +36,6 @@ theorem kleinerLott_of_scaled_surjective {M T : Type*} [m : MetricSpace M] [Metr
 namespace KleinerLottApprox
 
 variable {p : X} {q : Y} {δ R : ℝ}
-
-theorem image_nonempty (f : KleinerLottApprox p q δ) :
-    (f.toFun '' Metric.ball p δ⁻¹).Nonempty := by
-  exact ⟨q, ⟨p, Metric.mem_ball_self (inv_pos.mpr f.error_pos), f.basepoint⟩⟩
-
-theorem radial_error (f : KleinerLottApprox p q δ)
-    (x : X) (hx : x ∈ Metric.ball p δ⁻¹) :
-    |dist (f.toFun x) q - dist x p| ≤ δ := by
-  simpa only [f.basepoint] using
-    f.distortion x hx p (Metric.mem_ball_self (inv_pos.mpr f.error_pos))
 
 theorem abs_fst_le_of_rescale {X Y : Type} [mX : MetricSpace X] [MetricSpace Y] {r : ℝ}
     (hr : 0 < r) {p : X} {q : Y} {ε H : ℝ}
@@ -82,14 +63,6 @@ theorem abs_fst_le_of_rescale {X Y : Type} [mX : MetricSpace X] [MetricSpace Y] 
     ≤ _ at hfst
   rw [sub_zero] at hfst
   linarith [(abs_le.mp hdist).2]
-
-theorem coverage_witness (f : KleinerLottApprox p q δ)
-    (y : Y) (hy : dist y q < δ⁻¹ - δ) :
-    ∃ x ∈ Metric.ball p δ⁻¹, dist y (f.toFun x) < 2 * δ := by
-  have h : Metric.infDist y (f.toFun '' Metric.ball p δ⁻¹) < 2 * δ := by
-    linarith [f.coverage y hy, f.error_pos]
-  obtain ⟨z, ⟨x, hx, rfl⟩, hz⟩ := (Metric.infDist_lt_iff f.image_nonempty).mp h
-  exact ⟨x, hx, hz⟩
 
 theorem nonempty_of_le {X Y : Type*} [MetricSpace X] [MetricSpace Y]
     {p : X} {q : Y} {δ δ' : ℝ} (f : KleinerLottApprox p q δ) (h3 : 3 * δ ≤ δ') (h1 : δ' < 1) :

@@ -19103,6 +19103,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.IsometryTranspo
 public import DifferentialGeometry.Geometry.Metric.Approximation.JointCutoffEstimates
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLott
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.Defs
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottBallTransport
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottConvergence
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottCriterion

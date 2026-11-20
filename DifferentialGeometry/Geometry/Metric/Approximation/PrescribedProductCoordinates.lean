@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.Defs
 public import DifferentialGeometry.Geometry.Metric.Approximation.PerturbApproximation
 public import DifferentialGeometry.Geometry.Metric.L2Product
 

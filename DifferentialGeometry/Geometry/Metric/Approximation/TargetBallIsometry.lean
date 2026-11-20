@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Topology.MetricSpace.Isometry
-public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.Defs
 
 @[expose] public section
 

@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Tactic.FieldSimp
-public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation.Defs
 public import DifferentialGeometry.Geometry.Metric.RadialConeIdentities
 public import DifferentialGeometry.Topology.MetricSpace.SegmentConcatenation
 
