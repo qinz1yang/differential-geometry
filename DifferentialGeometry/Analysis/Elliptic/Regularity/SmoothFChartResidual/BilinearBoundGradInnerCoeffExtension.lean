@@ -1,7 +1,6 @@
 module
 
 public import DifferentialGeometry.Analysis.Elliptic.MetricExtension
-public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity.BilinearH1ComplResidualChain
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.CLM.ChartFormula
 public import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.SmoothMul
 public import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.StrictCutoff
@@ -33,7 +32,6 @@ open DifferentialGeometry.Analysis.Laplacian.MetricExtension
   hiding chartTargetEuclid chartTargetEuclid_isOpen
 open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
 open DifferentialGeometry.Analysis.Laplacian.LaplacianDomainChartData
-open DifferentialGeometry.Analysis.Laplacian.DiffChartBilinearH1ComplResidual
 open DifferentialGeometry.Analysis.Laplacian.GradInnerCLMChartFormula
 open DifferentialGeometry.Analysis.Sobolev.Chart
 

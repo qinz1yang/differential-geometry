@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.RaisedKoszul.ParallelRaiseJetBounds
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.CometricRaiseCovariantDerivative
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.Bilinear
+public import DifferentialGeometry.Analysis.FunctionalAnalysis.TensorField.FlatEvaluation
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Nat.Defs
 import all Mathlib.Algebra.Group.Semigroup

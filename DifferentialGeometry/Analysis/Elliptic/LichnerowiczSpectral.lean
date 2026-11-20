@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Heat.Smoothing.Regularity.ClosedManifold
+public import DifferentialGeometry.Analysis.Elliptic.Lichnerowicz
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic

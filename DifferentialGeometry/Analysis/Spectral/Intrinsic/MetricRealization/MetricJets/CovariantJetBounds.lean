@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.MetricJets.ChartBounds
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 import all DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.MetricJets.ChartBounds
 import all DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 import all DifferentialGeometry.Geometry.TensorField.Defs

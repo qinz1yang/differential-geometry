@@ -40,6 +40,7 @@ import all Mathlib.Topology.Algebra.Ring.Real
 import all Mathlib.Topology.Algebra.UniformMulAction
 import all Mathlib.Topology.VectorBundle.Constructions
 public import DifferentialGeometry.Geometry.TensorField.Mixed.CovariantTwoTensor
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.CcTensorBilinForm
 
 @[expose] public section
 
@@ -78,29 +79,10 @@ local instance TensorHilbertSobolev.tensorRSRiemannianNormedAddCommGroup_local
   (h.g.toCore b).toNormedAddCommGroupOfTopology
     (h.g.continuousAt b) (h.g.isVonNBounded b)
 
-def ccTensorModel (g : SmoothRiemannianMetric I M)
-    (T : SmoothCcTensor g 0 2) (x : M) :
-    ContinuousMultilinearMap ℝ (fun _ : Fin 2 => E) ℝ :=
-  Tensor0SSpace.toModel
-    (ccTensorMultilinear (I := I) g T x : Tensor0SSpace 2 I x)
-
-def smoothCcTensorBilinForm (g : SmoothRiemannianMetric I M)
-    (T : SmoothCcTensor g 0 2) (x : M) :
-    TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
-  (DifferentialGeometry.Tensor.Multilinear.biForm₂ToModel E).symm (ccTensorModel (I := I) g T x)
-
 abbrev ccTensorBilin (g : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g 0 2) (x : M) :
     TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
   smoothCcTensorBilinForm (I := I) g T x
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-theorem ccTensorBilin_apply (g : SmoothRiemannianMetric I M)
-    (T : SmoothCcTensor g 0 2) (x : M) (v w : TangentSpace I x) :
-    smoothCcTensorBilinForm (I := I) g T x v w =
-      ccTensorModel (I := I) g T x ![v, w] :=
-  DifferentialGeometry.Tensor.Multilinear.biForm₂ToModel_symm_apply E (ccTensorModel (I := I) g T x) v w
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in

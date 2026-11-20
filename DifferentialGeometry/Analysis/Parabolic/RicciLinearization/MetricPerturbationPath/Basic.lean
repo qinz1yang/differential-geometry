@@ -9,6 +9,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.TensorAc
 public import DifferentialGeometry.Geometry.Metric.Family.InverseMetric.Regularity
 public import DifferentialGeometry.Geometry.TensorField.Smoothness.Parametric
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath.RicciIntegral
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 import all DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
