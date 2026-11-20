@@ -1,10 +1,11 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong.Defs
 public import DifferentialGeometry.Geometry.Bundle.VelocityLift
 public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Chart.Transition
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.MFDerivAlongCurve
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -25,14 +26,6 @@ open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Geometry.Riemannian.AlongCurve
 
 namespace CovariantDerivativeAlong
-
-def chartRepAt (γ : ℝ → M) (V : ∀ t, TangentSpace I (γ t)) (t : ℝ) : ℝ → E :=
-  fun s => (trivializationAt E (TangentSpace I) (γ t)).continuousLinearMapAt ℝ (γ s) (V s)
-
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
-@[simp] lemma chartRepAt_apply (γ : ℝ → M) (V : ∀ t, TangentSpace I (γ t)) (t s : ℝ) :
-    chartRepAt (I := I) γ V t s =
-      (trivializationAt E (TangentSpace I) (γ t)).continuousLinearMapAt ℝ (γ s) (V s) := rfl
 
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
 private theorem trivialization_eventuallyEq_chartRepAt
@@ -179,18 +172,6 @@ theorem sectionAlongCurve_continuousOn_totalSpace_of_contMDiffOn
     ContinuousOn
       (fun t => (TotalSpace.mk' E (γ t) (V t) : TangentBundle I M)) s :=
   sectionAlongCurve_continuousOn_totalSpace (I := I) γ V hγ.continuousOn hV
-
-def covDerivAlong (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
-    (V : ∀ t, TangentSpace I (γ t)) (t : ℝ) : TangentSpace I (γ t) :=
-  (trivializationAt E (TangentSpace I) (γ t)).symmL ℝ (γ t)
-    (chartCovDerivAlong (I := I) g (γ t) γ (chartRepAt (I := I) γ V t) t)
-
-omit [NeZero (Module.finrank ℝ E)] in
-@[simp] lemma covDerivAlong_def (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
-    (V : ∀ t, TangentSpace I (γ t)) (t : ℝ) :
-    covDerivAlong (I := I) g γ V t =
-      (trivializationAt E (TangentSpace I) (γ t)).symmL ℝ (γ t)
-        (chartCovDerivAlong (I := I) g (γ t) γ (chartRepAt (I := I) γ V t) t) := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma covDerivAlong_chartCoord (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
@@ -663,15 +644,6 @@ theorem covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_t
     exact this.deriv.symm ▸ rfl
   rw [← hv_eq, ← ha_eq]
   exact hid
-
-def chartRepAtBase (β : M) (γ : ℝ → M) (V : ∀ t, TangentSpace I (γ t)) : ℝ → E :=
-  fun s => (trivializationAt E (TangentSpace I) β).continuousLinearMapAt ℝ (γ s) (V s)
-
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
-@[simp] lemma chartRepAtBase_apply (β : M) (γ : ℝ → M)
-    (V : ∀ t, TangentSpace I (γ t)) (s : ℝ) :
-    chartRepAtBase (I := I) β γ V s =
-      (trivializationAt E (TangentSpace I) β).continuousLinearMapAt ℝ (γ s) (V s) := rfl
 
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
 theorem contDiffAt_chartRepAtBase {n : ℕ∞} {γ : ℝ → M}

@@ -9966,6 +9966,7 @@ public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivat
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.AlongCurveKato
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.ChainRule
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong.Defs
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeDifference
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeScaling
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.Euclidean
@@ -20959,6 +20960,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskCovariant
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskCovariantCommutation
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskCovariantCoordinates
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential.Defs
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskLipschitz
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskLocality
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricCoefficient
