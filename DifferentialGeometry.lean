@@ -10847,7 +10847,6 @@ public import DifferentialGeometry.Geometry.Curvature.SmoothRoundCylinderLeastRi
 public import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
 public import DifferentialGeometry.Geometry.Curvature.SphericalCover
 public import DifferentialGeometry.Geometry.Curvature.SplittingFactorCurvature
-public import DifferentialGeometry.Geometry.Curvature.SplittingFactorSectionalCurvature
 public import DifferentialGeometry.Geometry.Curvature.Stability.SectionalLowerBound
 public import DifferentialGeometry.Geometry.Curvature.StabilityConformal
 public import DifferentialGeometry.Geometry.Curvature.SumRangeInvSqrtPow
@@ -19340,7 +19339,6 @@ public import DifferentialGeometry.Geometry.Metric.CloudManifold
 public import DifferentialGeometry.Geometry.Metric.CloudManifoldAdjustment
 public import DifferentialGeometry.Geometry.Metric.CloudManifoldAdjustmentChain
 public import DifferentialGeometry.Geometry.Metric.CloudManifoldFlat
-public import DifferentialGeometry.Geometry.Metric.CloudManifoldGraph
 public import DifferentialGeometry.Geometry.Metric.CloudManifoldKernel
 public import DifferentialGeometry.Geometry.Metric.CloudManifoldLocality
 public import DifferentialGeometry.Geometry.Metric.CloudManifoldLocalityFlat
@@ -20611,6 +20609,7 @@ public import DifferentialGeometry.Geometry.Metric.Splitting.RealLineSplitting
 public import DifferentialGeometry.Geometry.Metric.Splitting.SplittingCoordinateRegularity
 public import DifferentialGeometry.Geometry.Metric.Splitting.SplittingFactor
 public import DifferentialGeometry.Geometry.Metric.Splitting.SplittingFactorDistance
+public import DifferentialGeometry.Geometry.Metric.Splitting.SplittingFactorSectionalCurvature
 public import DifferentialGeometry.Geometry.Metric.Splitting.SplittingFrame
 public import DifferentialGeometry.Geometry.Metric.Splitting.SplittingFrameLinear
 public import DifferentialGeometry.Geometry.Metric.Splitting.SplittingFrameRegularity

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.SplittingFactorCurvature
 public import DifferentialGeometry.Geometry.Metric.Splitting.SplittingFactor
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
