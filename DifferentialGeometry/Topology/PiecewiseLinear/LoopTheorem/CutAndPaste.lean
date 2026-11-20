@@ -9,6 +9,7 @@ public import Mathlib.Tactic.Group
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryBranchCrosscut
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryWordElimination
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CellGluing
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CutAndPaste.Defs
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexNhdsWithin
 
 @[expose] public section
@@ -1254,6 +1255,46 @@ def IsBoundaryBranchCut {M : Type u} [TopologicalSpace M]
     (D₁.domain ∩ frontier D.domain) ∧
   Schoenflies.IsCutPair (frontier D₃.domain) r s C
     (D₃.domain ∩ frontier D.domain)
+
+theorem BoundaryBranchCutData.toIsBoundaryBranchCut
+    {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
+    {D : SingularTwoCell M} {BdM B : Set M}
+    {hD : NormalSingularCellData D BdM B} {c : hD.singularSet.Branch}
+    (S : BoundaryBranchCutData hD c)
+    (hA : IsPLBall 1 S.A) (hC : IsPLBall 1 S.C) (hAC : Disjoint S.A S.C)
+    (hcover : hD.branchPreimage c = S.A ∪ S.C)
+    (hAcoordinate : IsPLHomeomorphOn (hD.branchCoordinate c) S.A
+      (hD.singularSet.branchComplex c).space)
+    (hCcoordinate : IsPLHomeomorphOn (hD.branchCoordinate c) S.C
+      (hD.singularSet.branchComplex c).space)
+    (hg : IsPLHomeomorphOn S.g S.A S.C) (hcompat : EqOn D (D ∘ S.g) S.A)
+    (hdomains : S.D₁.domain ∪ S.D₂.domain ∪ S.D₃.domain = D.domain)
+    (hinter₁₂ : S.D₁.domain ∩ S.D₂.domain = S.A)
+    (hinter₂₃ : S.D₂.domain ∩ S.D₃.domain = S.C)
+    (hA₁ : S.A ⊆ frontier S.D₁.domain) (hA₂ : S.A ⊆ frontier S.D₂.domain)
+    (hC₂ : S.C ⊆ frontier S.D₂.domain) (hC₃ : S.C ⊆ frontier S.D₃.domain)
+    (hdisjoint₁₃ : Disjoint S.D₁.domain S.D₃.domain)
+    (hfun₁ : S.D₁.toFun = D.toFun) (hfun₂ : S.D₂.toFun = D.toFun)
+    (hfun₃ : S.D₃.toFun = D.toFun)
+    (htrace₁ : IsPLBall 1 (S.D₁.domain ∩ frontier D.domain))
+    (htrace₃ : IsPLBall 1 (S.D₃.domain ∩ frontier D.domain))
+    (hcut₁ : Schoenflies.IsCutPair (frontier S.D₁.domain) S.p S.q S.A
+      (S.D₁.domain ∩ frontier D.domain))
+    (hcut₃ : Schoenflies.IsCutPair (frontier S.D₃.domain) S.r S.s S.C
+      (S.D₃.domain ∩ frontier D.domain)) :
+    hD.IsBoundaryBranchCut c S.A S.C S.p S.q S.r S.s S.g S.D₁ S.D₂ S.D₃ :=
+  ⟨hA, hC, hAC, hcover, hAcoordinate, hCcoordinate, hg, hcompat,
+    hdomains, hinter₁₂, hinter₂₃, hA₁, hA₂, hC₂, hC₃, hdisjoint₁₃,
+    hfun₁, hfun₂, hfun₃, htrace₁, htrace₃, hcut₁, hcut₃⟩
+
+theorem BoundaryBranchCutData.isBoundaryBranchCut_iff_properties
+    {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
+    {D : SingularTwoCell M} {BdM B : Set M}
+    {hD : NormalSingularCellData D BdM B} {c : hD.singularSet.Branch}
+    (S : BoundaryBranchCutData hD c) :
+    hD.IsBoundaryBranchCut c S.A S.C S.p S.q S.r S.s S.g S.D₁ S.D₂ S.D₃ ↔
+      S.properties :=
+  Iff.rfl
 
 theorem exists_isBoundaryBranchCut_of_boundaryBranch
     {M : Type u} [TopologicalSpace M]

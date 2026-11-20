@@ -27134,6 +27134,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSea
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamTubeReading
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamTubeTransverse
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CutAndPaste
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CutAndPaste.Defs
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.DescentStepOrientable
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.DiskPushOff
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.DoubleBoundaryPush
