@@ -1,31 +1,606 @@
 module
 
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.TerminalPositivity
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.LeastEigenvalueNullPlane
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalLeastEigenvalue
+public import DifferentialGeometry.Geometry.Curvature.OperatorNaturality
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureUpperSupport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.Continuity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientLocalCoefficientBounds
+public import DifferentialGeometry.Geometry.Operator.Gradient.Radial
+public import DifferentialGeometry.Topology.Manifold.SmallDiffeomorph
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Normed.Module.Normalize
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
 import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Notation.Defs
 import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
 import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Order.ZeroLEOne
 import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Continuity
 import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Real.Star
 import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
 import all Mathlib.Order.Notation
 import all Mathlib.Tactic.Linarith.Lemmas
 import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
 import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
 import all Mathlib.Tactic.Ring.Basic
 import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.MulAction
 import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.Compact
+import all Mathlib.Topology.Order.OrderClosed
 
 @[expose] public section
 
 noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+section
+
+open _root_.Bundle Filter Set
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
+open scoped _root_.Manifold ContDiff _root_.Topology BigOperators _root_.Matrix
+
+private theorem exists_uniform_quadratic_lower_bound
+    {Y V : Type*} [TopologicalSpace Y] [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [ProperSpace V] (K : Set Y) (hK : IsCompact K) (Q : Y → V → ℝ)
+    (hcont : ContinuousOn (fun p : Y × V => Q p.1 p.2) (K ×ˢ univ))
+    (hpos : ∀ y ∈ K, ∀ v : V, v ≠ 0 → 0 < Q y v)
+    (hscale : ∀ y v c, Q y (c • v) = c ^ 2 * Q y v) :
+    ∃ ℓ : ℝ, 0 < ℓ ∧ ∀ y ∈ K, ∀ v : V, ℓ * ‖v‖ ^ 2 ≤ Q y v := by
+  let B := K ×ˢ Metric.sphere (0 : V) 1
+  have hB : IsCompact B := hK.prod (isCompact_sphere (0 : V) 1)
+  have hnorm {v : V} (hv : v ∈ Metric.sphere (0 : V) 1) : ‖v‖ = 1 := by
+    simpa only [Metric.mem_sphere, dist_zero_right] using hv
+  have hunit {v : V} (hv : v ∈ Metric.sphere (0 : V) 1) : v ≠ 0 := by
+    intro hv0
+    simpa [hv0] using hnorm hv
+  by_cases hne : B.Nonempty
+  · obtain ⟨p, hp, hmin⟩ := hB.exists_isMinOn hne
+      (hcont.mono (fun q hq => ⟨hq.1, mem_univ _⟩))
+    refine ⟨Q p.1 p.2, hpos p.1 hp.1 p.2 (hunit hp.2), ?_⟩
+    intro y hy v
+    by_cases hv : v = 0
+    · have hz : Q y (0 : V) = 0 := by simpa using hscale y (0 : V) 0
+      simp [hv, hz]
+    · have hnormalize : NormedSpace.normalize v ∈ Metric.sphere (0 : V) 1 := by
+        simpa only [Metric.mem_sphere, dist_zero_right] using NormedSpace.norm_normalize hv
+      have hb := hmin (a := (y, NormedSpace.normalize v)) ⟨hy, hnormalize⟩
+      have hscaled := mul_le_mul_of_nonneg_left hb (sq_nonneg ‖v‖)
+      have heq := hscale y (NormedSpace.normalize v) ‖v‖
+      rw [NormedSpace.norm_smul_normalize] at heq
+      calc
+        _ = ‖v‖ ^ 2 * Q p.1 p.2 := mul_comm _ _
+        _ ≤ ‖v‖ ^ 2 * Q y (NormedSpace.normalize v) := hscaled
+        _ = Q y v := heq.symm
+  · refine ⟨1, zero_lt_one, ?_⟩
+    intro y hy v
+    by_cases hv : v = 0
+    · have hz : Q y (0 : V) = 0 := by simpa using hscale y (0 : V) 0
+      simp [hv, hz]
+    · have hnormalize : NormedSpace.normalize v ∈ Metric.sphere (0 : V) 1 := by
+        simpa only [Metric.mem_sphere, dist_zero_right] using NormedSpace.norm_normalize hv
+      exact (hne ⟨(y, NormedSpace.normalize v), hy, hnormalize⟩).elim
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M]
+
+theorem exists_uniform_ancient_chart_ellipticity
+    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {a b : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
+    (p : M) (K : Set E) (hK : IsCompact K) (hKW : K ⊆ (extChartAt I p).target) :
+    ∃ ℓ : ℝ, 0 < ℓ ∧ ∀ t ∈ Icc a b, ∀ y ∈ K,
+      ∀ ξ : Fin (Module.finrank ℝ E) → ℝ,
+        ℓ * (∑ i, ξ i ^ 2) ≤ ∑ i, ∑ j,
+          chartInvGramOnE (I := I) (S.base.metric t) p i j y * ξ i * ξ j := by
+  classical
+  let N := Fin (Module.finrank ℝ E)
+  let Q := fun q : ℝ × E => fun ξ : EuclideanSpace ℝ N =>
+    ∑ i : N, ∑ j : N, chartInvGramOnE (I := I) (S.base.metric q.1) p i j q.2 * ξ i * ξ j
+  have hentry (i j : N) : ContinuousOn
+      (fun q : ℝ × E => chartInvGramOnE (I := I) (S.base.metric q.1) p i j q.2)
+      (Icc a b ×ˢ K) := by
+    have h := (continuous_eval_const (fun z : Fin 0 => Fin.elim0 z)).comp_continuousOn
+      (solution_chartInvGram_jets_continuousOn_carrier S hS hcarrier hregular p i j 0)
+    have hsubset : Icc a b ×ˢ K ⊆ Iic b ×ˢ (extChartAt I p).target :=
+      fun q hq => ⟨hq.1.2, hKW hq.2⟩
+    simpa only [Function.comp_def, iteratedFDeriv_zero_apply] using h.mono hsubset
+  have hcont : ContinuousOn (fun q : (ℝ × E) × EuclideanSpace ℝ N => Q q.1 q.2)
+      ((Icc a b ×ˢ K) ×ˢ univ) := by
+    refine continuousOn_finsetSum _ fun i _ => continuousOn_finsetSum _ fun j _ => ?_
+    exact (((hentry i j).comp continuous_fst.continuousOn (fun q hq => hq.1)).mul
+      ((PiLp.continuous_apply (p := 2) (β := fun _ : N => ℝ) i).comp
+        continuous_snd).continuousOn).mul
+        ((PiLp.continuous_apply (p := 2) (β := fun _ : N => ℝ) j).comp
+          continuous_snd).continuousOn
+  have hpos : ∀ q ∈ Icc a b ×ˢ K, ∀ ξ : EuclideanSpace ℝ N, ξ ≠ 0 → 0 < Q q ξ := by
+    intro q hq ξ hξ
+    have hξfun : (fun i : N => ξ i) ≠ 0 := by
+      intro heq
+      apply hξ
+      ext i
+      exact congrFun heq i
+    have hpd := chartInvGramOnE_posDef (I := I) (S.base.metric q.1) p (hKW hq.2)
+    have hdot := hpd.dotProduct_mulVec_pos hξfun
+    have heq : star (fun i : N => ξ i) ⬝ᵥ
+        (Matrix.of fun i j : N => chartInvGramOnE (I := I) (S.base.metric q.1) p i j q.2)
+          *ᵥ (fun i : N => ξ i) = Q q ξ := by
+      simp only [dotProduct, Matrix.mulVec, Pi.star_apply, star_trivial, Matrix.of_apply, Q]
+      refine Finset.sum_congr rfl fun i _ => ?_
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun j _ => ?_
+      ring
+    exact heq ▸ hdot
+  have hscale : ∀ q ξ c, Q q (c • ξ) = c ^ 2 * Q q ξ := by
+    intro q ξ c
+    dsimp [Q]
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    change _ * (c * ξ i) * (c * ξ j) = _
+    ring
+  obtain ⟨ℓ, hℓ, hbound⟩ := exists_uniform_quadratic_lower_bound
+    (Icc a b ×ˢ K) (isCompact_Icc.prod hK) Q hcont hpos hscale
+  refine ⟨ℓ, hℓ, ?_⟩
+  intro t ht y hy ξ
+  have hh := hbound (t, y) ⟨ht, hy⟩ (WithLp.toLp 2 ξ)
+  simpa only [EuclideanSpace.real_norm_sq_eq, PiLp.toLp_apply, Q] using hh
+
+end
+
+section
+
+open DifferentialGeometry.Tensor.Coordinates
+open _root_.Bundle Filter Set
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.DivergenceTheorem
+open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M]
+
+omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
+private theorem partialDeriv_smoothOn
+    {f : E → ℝ} {U : Set E} (hU : IsOpen U) (hf : ContDiffOn ℝ ∞ f U)
+    (i : Fin (Module.finrank ℝ E)) : ContDiffOn ℝ ∞ (partialDeriv (E := E) i f) U := by
+  exact (hf.fderiv_of_isOpen hU (m := ∞) (by simp)).clm_apply contDiffOn_const
+
+private theorem inverse_coeff_continuous
+    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {b : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
+    (p : M) (i j : Fin (Module.finrank ℝ E)) :
+    ContinuousOn (fun q : ℝ × E => chartInvGramOnE (I := I) (S.base.metric q.1) p i j q.2)
+      (Iic b ×ˢ (extChartAt I p).target) := by
+  have h := (continuous_eval_const (fun z : Fin 0 => Fin.elim0 z)).comp_continuousOn
+    (solution_chartInvGram_jets_continuousOn_carrier S hS hcarrier hregular p i j 0)
+  simpa only [Function.comp_def, iteratedFDeriv_zero_apply] using h
+
+private theorem connection_coeff_continuous
+    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {b : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
+    (p : M) (i j k : Fin (Module.finrank ℝ E)) :
+    ContinuousOn (fun q : ℝ × E => chartChristoffel (I := I) (S.base.metric q.1) p i j k q.2)
+      (Iic b ×ˢ (extChartAt I p).target) := by
+  have h := (continuous_eval_const (fun z : Fin 0 => Fin.elim0 z)).comp_continuousOn
+    (solution_chartChristoffel_jets_continuousOn_carrier S hS hcarrier hregular p i j k 0)
+  simpa only [Function.comp_def, iteratedFDeriv_zero_apply] using h
+
+private theorem chart_laplacian_continuous
+    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {b : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
+    (p : M) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) :
+    ContinuousOn (fun q : ℝ × E =>
+      ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
+        chartInvGramOnE (I := I) (S.base.metric q.1) p i j q.2 *
+          (partialDeriv (E := E) i (partialDeriv (E := E) j (scalarOnE (I := I) p f)) q.2 -
+            ∑ k : Fin (Module.finrank ℝ E),
+              chartChristoffel (I := I) (S.base.metric q.1) p i j k q.2 *
+                partialDeriv (E := E) k (scalarOnE (I := I) p f) q.2))
+      (Iic b ×ˢ (extChartAt I p).target) := by
+  have hW := isOpen_extChartAt_target (I := I) p
+  have hfirst (i : Fin (Module.finrank ℝ E)) :=
+    partialDeriv_smoothOn hW (scalarOnE_contDiffOn (I := I) p hf) i
+  refine continuousOn_finsetSum _ fun i _ => continuousOn_finsetSum _ fun j _ => ?_
+  refine (inverse_coeff_continuous S hS hcarrier hregular p i j).mul ?_
+  refine ((partialDeriv_smoothOn hW (hfirst j) i).continuousOn.comp
+    continuousOn_snd (fun q hq => hq.2)).sub ?_
+  refine continuousOn_finsetSum _ fun k _ => ?_
+  exact (connection_coeff_continuous S hS hcarrier hregular p i j k).mul
+    ((hfirst k).continuousOn.comp continuousOn_snd (fun q hq => hq.2))
+
+theorem solution_laplacian_continuousOn_carrier
+    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {b : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
+    {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) :
+    ContinuousOn (fun q : ℝ × M => laplacianAt (flowG S) q.1 f q.2)
+      (Iic b ×ˢ (univ : Set M)) := by
+  classical
+  refine continuousOn_of_locally_continuousOn ?_
+  intro q hq
+  let p := q.2
+  let U : Set (ℝ × M) := univ ×ˢ chartLeviCivitaGoodSet (I := I) p
+  refine ⟨U, isOpen_univ.prod (chartLeviCivitaGoodSet_isOpen (I := I) p),
+    ⟨mem_univ _, self_mem_chartLeviCivitaGoodSet (I := I) (α := p)⟩, ?_⟩
+  let V : Set (ℝ × M) := Iic b ×ˢ chartLeviCivitaGoodSet (I := I) p
+  have hψ : ContinuousOn (fun z : ℝ × M => (z.1, extChartAt I p z.2)) V :=
+    continuous_fst.continuousOn.prodMk
+      ((continuousOn_extChartAt (I := I) p).comp continuous_snd.continuousOn
+        (fun z hz => chartLeviCivitaGoodSet_mem_extChartAt_source (I := I) hz.2))
+  have hmap : MapsTo (fun z : ℝ × M => (z.1, extChartAt I p z.2)) V
+      (Iic b ×ˢ (extChartAt I p).target) := fun z hz =>
+    ⟨hz.1, interior_subset (chartLeviCivitaGoodSet_extChartAt_mem_interior (I := I) hz.2)⟩
+  have hlocal := (chart_laplacian_continuous S hS hcarrier hregular p hf).comp hψ hmap
+  refine (hlocal.congr ?_).mono ?_
+  · intro z hz
+    simp only [Function.comp_apply]
+    change laplacian (leviCivitaConnection (I := I) (S.base.metric z.1)) (S.base.metric z.1) f z.2 = _
+    rw [laplacian_eq_chart_hessian_trace (I := I) (S.base.metric z.1) p hf
+      (chartLeviCivitaGoodSet_mem_chartAt_source (I := I) hz.2)]
+    simp only [chartHessianTensor_def, chartIteratedPartialDeriv_def, chartInvGramOnE_def]
+    rw [(extChartAt I p).left_inv
+      (chartLeviCivitaGoodSet_mem_extChartAt_source (I := I) hz.2)]
+  · intro z hz
+    exact ⟨hz.1.1, hz.2.2⟩
+
+theorem exists_uniform_solution_laplacian_bound
+    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {a b : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
+    {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (K : Set M) (hK : IsCompact K) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Icc a b, ∀ x ∈ K,
+      |laplacianAt (flowG S) t f x| ≤ C := by
+  have hsubset : Icc a b ×ˢ K ⊆ Iic b ×ˢ (univ : Set M) :=
+    fun q hq => ⟨hq.1.2, mem_univ _⟩
+  have h := (solution_laplacian_continuousOn_carrier S hS hcarrier hregular hf).mono hsubset
+  obtain ⟨C, hC⟩ := (isCompact_Icc.prod hK).bddAbove_image h.norm
+  refine ⟨max C 0, le_max_right _ _, ?_⟩
+  intro t ht x hx
+  exact (hC ⟨(t, x), ⟨ht, hx⟩, rfl⟩).trans (le_max_left _ _)
+
+end
+
+section
+
+open DifferentialGeometry.Tensor.Coordinates
+open _root_.Bundle Filter Set
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.DivergenceTheorem
+open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M]
+
+private def chartRadiusSq (c x : M) : ℝ :=
+  ‖toEuclidean (E := E) (extChartAt I c x - extChartAt I c c)‖ ^ 2
+
+omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
+  [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M] in
+private theorem chartRadiusSq_smoothOn (c : M) :
+    ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (chartRadiusSq (I := I) c) (chartAt H c).source := by
+  have hq : ContDiff ℝ ∞ (fun z : E =>
+      ‖toEuclidean (E := E) (z - extChartAt I c c)‖ ^ 2) :=
+    ((toEuclidean (E := E)).contDiff.comp (contDiff_id.sub contDiff_const)).norm_sq ℝ
+  exact hq.contMDiff.comp_contMDiffOn (contMDiffOn_extChartAt (I := I) (x := c))
+
+omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
+  [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M] in
+private theorem radial_gradient_formula
+    (g : SmoothRiemannianMetric I M) {f : M → ℝ}
+    (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (c x : M)
+    (hx : x ∈ (chartAt H c).source) (ρ : ℝ)
+    (hfeq : f =ᶠ[𝓝 x] fun y => ρ ^ 2 - chartRadiusSq (I := I) c y) :
+    g.inner x (gradientFun (I := I) g f x) (gradientFun (I := I) g f x) =
+      4 * ∑ i, ∑ j,
+        chartInvGramOnE (I := I) g c i j (extChartAt I c x) *
+          (toEuclidean (E := E) (extChartAt I c x - extChartAt I c c)) i *
+          (toEuclidean (E := E) (extChartAt I c x - extChartAt I c c)) j := by
+  exact gradient_norm_sq_eq_four_mul_chartInvGram_radial (I := I) g hf c x hx ρ
+    (by simpa only [chartRadiusSq] using hfeq)
+
+theorem exists_ancient_local_cubic_cutoff
+    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {a b : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
+    (c : M) {U : Set M} (hU : U ∈ 𝓝 c) :
+    ∃ K : Set M, IsCompact K ∧ K ⊆ U ∧ c ∈ K ∧
+      ∃ f : M → ℝ, ContMDiff I 𝓘(ℝ, ℝ) ∞ f ∧ 0 < f c ∧
+        (∀ x ∉ K, f x ≤ 0) ∧ ∃ C ℓ ρ : ℝ, 0 ≤ C ∧ 0 < ℓ ∧ 0 < ρ ∧
+          ∀ t ∈ Icc a b, ∀ x, 0 < f x →
+            -C ≤ heatOperatorWithDrift (flowG S) t (fun _ => 0) f x ∧
+              4 * ℓ * (ρ ^ 2 - f x) ≤ (S.base.metric t).inner x
+                (gradientAt (flowG S) t f x) (gradientAt (flowG S) t f x) := by
+  classical
+  obtain ⟨β, _, hβU⟩ := (SmoothBumpFunction.nhds_basis_tsupport (I := I) c).mem_iff.mp hU
+  let L : ℝ := ‖(toEuclidean (E := E)).symm.toContinuousLinearMap‖
+  let ρ : ℝ := β.rIn / (2 * (L + 1))
+  have hL : 0 ≤ L := norm_nonneg _
+  have hρ : 0 < ρ := div_pos β.rIn_pos (by positivity)
+  have hρeq : 2 * (L + 1) * ρ = β.rIn := mul_div_cancel₀ _ (by positivity)
+  have hsmall : L * ρ < β.rIn := by nlinarith
+  let f : M → ℝ := fun x => β x * (ρ ^ 2 - chartRadiusSq (I := I) c x)
+  have hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f := by
+    simpa only [smul_eq_mul] using
+      β.contMDiff_smul (contMDiffOn_const.sub (chartRadiusSq_smoothOn (I := I) c))
+  have hK : IsCompact (tsupport β) := β.hasCompactSupport
+  have hcK : c ∈ tsupport β := by
+    apply subset_closure
+    change β c ≠ 0
+    rw [β.eq_one]
+    exact one_ne_zero
+  have hfout : ∀ x ∉ tsupport β, f x ≤ 0 := by
+    intro x hx
+    have hβx : β x = 0 := by
+      by_contra hne
+      exact hx (subset_closure (hne : x ∈ Function.support β))
+    simp only [f, hβx, zero_mul, le_refl]
+  have hpositive (x : M) (hfx : 0 < f x) :
+      x ∈ tsupport β ∧ x ∈ (chartAt H c).source ∧
+        f =ᶠ[𝓝 x] fun y => ρ ^ 2 - chartRadiusSq (I := I) c y := by
+    have hpair : 0 < β x ∧ 0 < ρ ^ 2 - chartRadiusSq (I := I) c x :=
+      (mul_pos_iff.mp hfx).resolve_right (fun h => (not_lt_of_ge β.nonneg h.1).elim)
+    have hs : x ∈ Function.support β := ne_of_gt hpair.1
+    have hxsource := β.support_subset_source hs
+    have hnorm : ‖toEuclidean (E := E) (extChartAt I c x - extChartAt I c c)‖ < ρ := by
+      have hr : 0 < ρ ^ 2 -
+          ‖toEuclidean (E := E) (extChartAt I c x - extChartAt I c c)‖ ^ 2 := hpair.2
+      nlinarith [norm_nonneg (toEuclidean (E := E) (extChartAt I c x - extChartAt I c c))]
+    have hdist : dist (extChartAt I c x) (extChartAt I c c) < β.rIn := by
+      have hh := (toEuclidean (E := E)).symm.toContinuousLinearMap.le_opNorm
+        (toEuclidean (E := E) (extChartAt I c x - extChartAt I c c))
+      simp only [ContinuousLinearEquiv.coe_coe, ContinuousLinearEquiv.symm_apply_apply] at hh
+      rw [dist_eq_norm]
+      exact hh.trans_lt ((mul_le_mul_of_nonneg_left hnorm.le hL).trans_lt hsmall)
+    refine ⟨subset_closure hs, hxsource, ?_⟩
+    filter_upwards [β.eventuallyEq_one_of_dist_lt hxsource hdist] with y hy
+    simp only [f, hy, Pi.one_apply, one_mul]
+  let W : Set E := extChartAt I c '' tsupport β
+  have hW : IsCompact W := hK.image_of_continuousOn
+    ((continuousOn_extChartAt (I := I) c).mono β.tsupport_subset_extChartAt_source)
+  have hWt : W ⊆ (extChartAt I c).target := by
+    rintro _ ⟨x, hx, rfl⟩
+    exact (extChartAt I c).map_source (β.tsupport_subset_extChartAt_source hx)
+  obtain ⟨ℓ, hℓ, hell⟩ := exists_uniform_ancient_chart_ellipticity (a := a)
+    S hS hcarrier hregular c W hW hWt
+  obtain ⟨C, hC, hbound⟩ := exists_uniform_solution_laplacian_bound (a := a)
+    S hS hcarrier hregular hf (tsupport β) hK
+  refine ⟨tsupport β, hK, hβU, hcK, f, hf, ?_, hfout, C, ℓ, ρ, hC, hℓ, hρ, ?_⟩
+  · simpa only [f, β.eq_one, chartRadiusSq, sub_self, map_zero, norm_zero,
+      zero_pow (by decide : 2 ≠ 0), sub_zero, one_mul] using sq_pos_of_pos hρ
+  · intro t ht x hfx
+    obtain ⟨hxK, hxsource, heq⟩ := hpositive x hfx
+    constructor
+    · simpa only [heatOperatorWithDrift_zero_drift, heatOperator_eq_laplacianAt] using
+        (abs_le.mp (hbound t ht x hxK)).1
+    · have hgrad := radial_gradient_formula (S.base.metric t) hf c x hxsource ρ heq
+      have he := hell t ht (extChartAt I c x) ⟨x, hxK, rfl⟩
+        (fun i => (toEuclidean (E := E) (extChartAt I c x - extChartAt I c c)) i)
+      have hsum : ρ ^ 2 - f x =
+          ∑ i, (toEuclidean (E := E) (extChartAt I c x - extChartAt I c c)) i ^ 2 := by
+        rw [heq.self_of_nhds, sub_sub_cancel]
+        exact EuclideanSpace.real_norm_sq_eq _
+      change 4 * ℓ * (ρ ^ 2 - f x) ≤ (S.base.metric t).inner x
+        (gradientFun (I := I) (S.base.metric t) f x) (gradientFun (I := I) (S.base.metric t) f x)
+      rw [hgrad, hsum]
+      nlinarith
+
+end
+
+section
+
+open _root_.Bundle Filter Set
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Curvature.DimensionThree
+open DifferentialGeometry.Geometry.Operator
+open scoped _root_.Manifold ContDiff _root_.Topology
+
+section InnerProductModel
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [CompleteSpace E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M]
+
+private theorem positive_at_terminal_of_upperSupport
+    [NeZero (Module.finrank ℝ E)]
+    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    {T : ℝ} (hT : 0 < T)
+    (hcarrier : D.carrier = Iic T) (hregular : D.regular = Iio T)
+    {u : ℝ → M → ℝ}
+    (hu : ContinuousOn (fun p : ℝ × M => u p.1 p.2) (Icc 0 T ×ˢ (univ : Set M)))
+    (hunonneg : ∀ t ∈ Icc 0 T, ∀ y, 0 ≤ u t y)
+    (hsupport : ∀ B ∈ Ioo 0 T, ∀ t ∈ Ioc 0 B, ∀ y,
+      Nonempty (DifferentialGeometry.Analysis.Parabolic.ParabolicUpperSupportAt
+        (flowG S) B (fun _ _ => 0) u t y))
+    (x : M) (hux : 0 < u 0 x) : 0 < u T x := by
+  have hcut : ∃ (K : Set M) (f : M → ℝ) (D ℓ ρ : ℝ),
+      IsCompact K ∧ x ∈ K ∧ (∀ y, y ∈ K → y ≠ x → 0 < u 0 y) ∧
+      ContMDiff I 𝓘(ℝ, ℝ) ∞ f ∧ 0 < f x ∧
+      (∀ y, y ∉ K → f y ≤ 0) ∧ 0 < ℓ ∧ 0 < ρ ∧
+      (∀ t ∈ Ioo 0 T, ∀ y, 0 < f y →
+        -D ≤ heatOperatorWithDrift (flowG S) t (fun _ => 0) f y) ∧
+      (∀ t ∈ Ioo 0 T, ∀ y, 0 < f y →
+        4 * ℓ * (ρ ^ 2 - f y) ≤
+          (S.base.metric t).inner y (gradientAt (flowG S) t f y)
+            (gradientAt (flowG S) t f y)) := by
+    have hu0 : Continuous (u 0) := by
+      apply continuousOn_univ.mp
+      exact hu.comp (continuous_const.prodMk continuous_id).continuousOn
+        (fun y _ => ⟨⟨le_rfl, hT.le⟩, mem_univ y⟩)
+    obtain ⟨K, hK, hKU, hxK, f, hf, hfx, hfout, C, ℓ, ρ, hC, hℓ, hρ, hbound⟩ :=
+      exists_ancient_local_cubic_cutoff (a := 0) S hS hcarrier hregular x
+        (hu0.continuousAt.eventually (Ioi_mem_nhds hux))
+    refine ⟨K, f, C, ℓ, ρ, hK, hxK, ?_, hf, hfx, hfout, hℓ, hρ, ?_, ?_⟩
+    · intro y hy hyx
+      exact hKU hy
+    · intro t ht y hfy
+      exact (hbound t ⟨ht.1.le, ht.2.le⟩ y hfy).1
+    · intro t ht y hfy
+      exact (hbound t ⟨ht.1.le, ht.2.le⟩ y hfy).2
+  exact DifferentialGeometry.Analysis.Parabolic.pos_at_right_of_nonneg_of_parabolicUpperSupport
+    (flowG S) hT hu hunonneg hsupport x hux hcut
+
+private theorem least_eigenvalue_pos_at_terminal_inner
+    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (hdim : Module.finrank ℝ E = 3) {T : ℝ} (hT : 0 < T)
+    (hcarrier : D.carrier = Iic T) (hregular : D.regular = Iio T)
+    (hR : ∀ t ∈ Icc 0 T, ∀ x,
+      (⟨metricRm04At (S.base.metric t) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.base.metric t) x⟩ :
+          algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
+            algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
+    (x : M)
+    (hpos : 0 < leastCurvatureOperatorEigenvalueAt (S.base.metric 0) x
+      ⟨S.base.rm04 0 x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.base.metric 0) x⟩) :
+    0 < leastCurvatureOperatorEigenvalueAt (S.base.metric T) x
+      ⟨S.base.rm04 T x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.base.metric T) x⟩ := by
+  let _ : NeZero (Module.finrank ℝ E) := ⟨by rw [hdim]; norm_num⟩
+  let u : ℝ → M → ℝ := fun t y =>
+    2 * leastCurvatureOperatorEigenvalueAt (S.base.metric t) y
+      ⟨S.base.rm04 t y,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.base.metric t) y⟩
+  have hslab : Icc 0 T ⊆ D.carrier := by
+    rw [hcarrier]
+    exact fun _ ht => ht.2
+  have hreg : Ioo 0 T ⊆ D.regular := by
+    rw [hregular]
+    exact fun _ ht => ht.2
+  have hclosed : IsSolutionOn (S.timeRestrict (RealTimeInterval.closed 0 T hT.le)) :=
+    isSolutionOn_timeRestrict hS hslab hreg
+  have hu : ContinuousOn (fun p : ℝ × M => u p.1 p.2)
+      (Icc 0 T ×ˢ (univ : Set M)) :=
+    (continuousOn_leastCurvatureOperatorEigenvalueAt_rm04 hT
+      (S.timeRestrict (RealTimeInterval.closed 0 T hT.le)) hclosed
+      (fun y => (VectorBundle.finrank_eq ℝ E (TangentSpace I) y).trans hdim)).const_mul 2
+  have hunonneg : ∀ t ∈ Icc 0 T, ∀ y, 0 ≤ u t y := by
+    intro t ht y
+    apply mul_nonneg (by norm_num)
+    exact (zero_le_leastCurvatureOperatorEigenvalueAt_iff_mem_curvatureOperatorNonnegativeCone
+      (S.base.metric t) ((VectorBundle.finrank_eq ℝ E (TangentSpace I) y).trans hdim)).mpr
+      (hR t ht y)
+  have hsupport : ∀ B ∈ Ioo 0 T, ∀ t ∈ Ioc 0 B, ∀ y,
+      Nonempty (DifferentialGeometry.Analysis.Parabolic.ParabolicUpperSupportAt
+        (flowG S) B (fun _ _ => 0) u t y) := by
+    intro B hB t ht y
+    exact nonempty_parabolicUpperSupportAt_twice_leastCurvatureOperatorEigenvalueAt
+      S hS hdim hB.1 ⟨ht.1.le, ht.2⟩
+      (by rw [hregular]; exact ht.2.trans_lt hB.2) y
+      (hR t ⟨ht.1.le, ht.2.trans hB.2.le⟩ y)
+  have hterminal := positive_at_terminal_of_upperSupport S hS hT hcarrier hregular
+    hu hunonneg hsupport x (mul_pos (by norm_num) hpos)
+  exact pos_of_mul_pos_right hterminal (by norm_num : (0 : ℝ) ≤ 2)
+
+end InnerProductModel
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [T2Space M] [SigmaCompactSpace M]
+
+theorem leastCurvatureOperatorEigenvalueAt_pos_at_terminal
+    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (hdim : Module.finrank ℝ E = 3) {T : ℝ} (hT : 0 < T)
+    (hcarrier : D.carrier = Iic T) (hregular : D.regular = Iio T)
+    (hR : ∀ t ∈ Icc 0 T, ∀ x,
+      (⟨metricRm04At (S.base.metric t) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.base.metric t) x⟩ :
+          algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
+            algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
+    (x : M)
+    (hpos : 0 < leastCurvatureOperatorEigenvalueAt (S.base.metric 0) x
+      (metricAlgebraicCurvatureTensorAt (S.base.metric 0) x)) :
+    0 < leastCurvatureOperatorEigenvalueAt (S.base.metric T) x
+      (metricAlgebraicCurvatureTensorAt (S.base.metric T) x) := by
+  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let L : E ≃L[ℝ] EuclideanSpace ℝ (Fin 3) := ContinuousLinearEquiv.ofFinrankEq (by
+    simpa only [finrank_euclideanSpace, Fintype.card_fin] using hdim)
+  obtain ⟨P, htop, hcs, hman, ⟨e⟩⟩ :=
+    DifferentialGeometry.Manifold.exists_small_diffeomorph (M := M) (I := I) L
+  let _ := htop
+  let _ := hcs
+  let _ := hman
+  let _ : T2Space P := e.toHomeomorph.isEmbedding.t2Space
+  let _ : SigmaCompactSpace P := e.toHomeomorph.isClosedEmbedding.sigmaCompactSpace
+  let U := S.pullback e
+  have hU : IsSolutionOn U := hS.pullback S e
+  have hdimP : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 := by simp
+  have heigen (t : ℝ) (y : P) :
+      leastCurvatureOperatorEigenvalueAt (U.base.metric t) y
+        (metricAlgebraicCurvatureTensorAt (U.base.metric t) y) =
+      leastCurvatureOperatorEigenvalueAt (S.base.metric t) (e y)
+        (metricAlgebraicCurvatureTensorAt (S.base.metric t) (e y)) :=
+    leastCurvatureOperatorEigenvalueAt_pullbackMetricCross (S.base.metric t) e y
+  have hRU : ∀ t ∈ Icc 0 T, ∀ y : P,
+      (⟨metricRm04At (U.base.metric t) y,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (U.base.metric t) y⟩ :
+          algebraicCurvatureTensorSubmodule (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))
+            (M := P) y) ∈ algebraicCurvatureOperatorNonnegativeCone := by
+    intro t ht y
+    change metricAlgebraicCurvatureTensorAt (U.base.metric t) y ∈
+      algebraicCurvatureOperatorNonnegativeCone
+    apply (zero_le_leastCurvatureOperatorEigenvalueAt_iff_mem_curvatureOperatorNonnegativeCone
+      (U.base.metric t) hdimP).mp
+    rw [heigen]
+    exact (zero_le_leastCurvatureOperatorEigenvalueAt_iff_mem_curvatureOperatorNonnegativeCone
+      (S.base.metric t) hdim).mpr (hR t ht (e y))
+  have hposU : 0 < leastCurvatureOperatorEigenvalueAt (U.base.metric 0) (e.symm x)
+      (metricAlgebraicCurvatureTensorAt (U.base.metric 0) (e.symm x)) := by
+    rw [heigen, e.apply_symm_apply]
+    exact hpos
+  have hp := least_eigenvalue_pos_at_terminal_inner U hU hdimP hT hcarrier hregular
+    hRU (e.symm x) hposU
+  change 0 < leastCurvatureOperatorEigenvalueAt (U.base.metric T) (e.symm x)
+    (metricAlgebraicCurvatureTensorAt (U.base.metric T) (e.symm x)) at hp
+  rw [heigen, e.apply_symm_apply] at hp
+  exact hp
+
+end
+
+section
 
 open Set
 open DifferentialGeometry.Geometry.Curvature
@@ -101,5 +676,7 @@ theorem exists_negative_time_null_plane_of_terminal_least_eigenvalue_eq_zero
     (S.base.metric s) x hdim
     (leastCurvatureOperatorEigenvalueAt_eq_zero_of_terminal_eq_zero
       S hS hdim hcarrier hregular hR x hzero hs)
+
+end
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
