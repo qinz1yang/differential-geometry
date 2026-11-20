@@ -2,11 +2,12 @@ module
 
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Garding.ChartSobolevBound
 public import DifferentialGeometry.Analysis.Integration.L2.Basic
+public import DifferentialGeometry.Analysis.Integration.L2.Parametric.PathIntegralJet
 public import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiniteProductHolder
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.CoefficientFields
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalTerm.SpectralGarding
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.PrincipalTerm.CoefficientFieldSobolevEnvelope
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.PrincipalTerm.CometricCoefficientFibreSupremum
-public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.PrincipalTerm.PathIntegralJetL2
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.TameLipschitz.Basic
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.LpProduct
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.TameComparison
@@ -4043,6 +4044,39 @@ private lemma phiTot_jet_bound_of_coefficient_bounds
           ‖iteratedCovGrad (I := I) g₀ 2 2 j
             (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁)‖ ^ 2) := by
         exact six_twelve_mul_le hth hr
+
+section
+
+open DifferentialGeometry.Tensor0SBundle
+
+omit [NeZero (Module.finrank ℝ E)] in
+theorem termField_pathIntegral_jetL2_perOrder_le
+    (g₀ : SmoothRiemannianMetric I M) (r : ℕ)
+    (Φ : ℝ → SmoothCcTensor g₀ r 2) {δ δ' : ℝ}
+    (hSI : Set.uIcc (0 : ℝ) 1 ⊆ DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.metricPerturbationPathDomain
+      (δ := δ) (δ' := δ'))
+    (hSopen : IsOpen (DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.metricPerturbationPathDomain (δ := δ)
+      (δ' := δ')))
+    (hjoint : linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ r Φ (δ := δ) (δ' := δ'))
+    (i : ℕ) {B : ℝ}
+    (hΦjet : ∀ s ∈ Set.Icc (0 : ℝ) 1,
+      ‖iteratedCovGrad (I := I) g₀ r 2 i (Φ s)‖ ^ 2 ≤ B ^ 2) :
+    ‖iteratedCovGrad (I := I) g₀ r 2 i
+        (pathIntegralCoeffField (I := I) (M := M) g₀ r 2 Φ
+          (DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.metricPerturbationPathDomain (δ := δ) (δ' := δ'))
+            hSopen hSI hjoint)‖ ^ 2 ≤ B ^ 2 := by
+  classical
+  set S : Set ℝ :=
+    DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.metricPerturbationPathDomain
+      (δ := δ) (δ' := δ')
+  have hjointC : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, TensorRSModel r 2 ℝ E)) ∞
+      (fun q : M × ℝ => TotalSpace.mk' (TensorRSModel r 2 ℝ E)
+        (E := fun z : M => TensorRSSpace r 2 I z) q.1 ((Φ q.2).toSection q.1))
+      ((Set.univ : Set M) ×ˢ S) := hjoint
+  exact DifferentialGeometry.Integral.L2.norm_iteratedCovGrad_pathIntegralCoeffField_sq_le_of_forall_sq_le
+    (I := I) (M := M) g₀ r 2 i Φ hSopen hSI hjointC hΦjet
+
+end
 
 open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization in
 open DifferentialGeometry.Integral.Measure in
