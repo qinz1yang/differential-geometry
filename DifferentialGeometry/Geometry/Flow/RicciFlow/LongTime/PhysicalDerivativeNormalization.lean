@@ -2,7 +2,9 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBoundScaling
 public import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormScaling
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSlice
+public import DifferentialGeometry.Geometry.Measure.BallComparison
+public import DifferentialGeometry.Geometry.Measure.RiemannianBallVolume
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSlice.Defs
 
 @[expose] public section
 

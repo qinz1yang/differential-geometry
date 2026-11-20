@@ -14564,6 +14564,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularCross
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularEventTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularInterchange
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSlice
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSlice.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSliceMetric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSlicePinching
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSliceSupply
