@@ -22,6 +22,12 @@ theorem monotoneOn_inv_sq_of_antitoneOn {k : Type*} [Field k] [LinearOrder k] [I
     pow_le_pow_left₀ (hpos b hb).le hle 2
   exact inv_anti₀ (pow_pos (hpos b hb) 2) hsq
 
+theorem inv_sq_le_of_antitoneOn {ρ : ℝ → ℝ} (hρ : AntitoneOn ρ (Ici 0))
+    (hpos : ∀ t, 0 ≤ t → 0 < ρ t) {H Q : ℝ} (hQ : (ρ H ^ 2)⁻¹ ≤ Q) {t : ℝ} (ht0 : 0 ≤ t)
+    (htH : t ≤ H) : (ρ t ^ 2)⁻¹ ≤ Q := by
+  exact (monotoneOn_inv_sq_of_antitoneOn hρ hpos (mem_Ici.mpr ht0)
+    (mem_Ici.mpr (ht0.trans htH)) htH).trans hQ
+
 theorem succ_mul_max_mono {n m : ℕ} (h : n ≤ m) (Q : ℝ) :
     ((n : ℝ) + 1) * max ((n : ℝ) + 1) Q ≤ ((m : ℝ) + 1) * max ((m : ℝ) + 1) Q := by
   have h1 : (n : ℝ) + 1 ≤ (m : ℝ) + 1 := by exact_mod_cast Nat.add_le_add_right h 1

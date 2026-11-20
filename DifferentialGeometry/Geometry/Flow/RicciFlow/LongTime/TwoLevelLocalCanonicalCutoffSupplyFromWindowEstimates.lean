@@ -494,7 +494,7 @@ theorem localGap_of_windowEstimates {η₁ : ℝ} (hη : 0 < η₁) (hη' : η�
   have hfinalT := fun n hK => (Ho n).derivativeBoundBefore_finalSlab_min_rescale (hc n)
     (tK := (Tno n : ℝ))
     (fun hK' => DifferentialGeometry.RicciFlow.LongTime.finalSlabDerivT_of_supply hTD le_rfl (ind n)
-      (fun _ ht0 htK => DifferentialGeometry.RicciFlow.LongTime.ceil_of_antitone hanti
+      (fun _ ht0 htK => DifferentialGeometry.Analysis.Order.inv_sq_le_of_antitoneOn hanti
         (fun t ht => q.neckRadius_pos t ht)
         (le_max_right (((n : ℝ) + 1) / c n) (q.neckRadius (Tno n) ^ 2)⁻¹) ht0 htK.le) hK') hK
   have hbirthK : ∀ n i hi b, c n * max (((n : ℝ) + 1) / c n) (q.neckRadius (Tno n) ^ 2)⁻¹ ≤

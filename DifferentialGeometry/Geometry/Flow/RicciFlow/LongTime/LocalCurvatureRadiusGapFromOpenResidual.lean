@@ -683,7 +683,7 @@ theorem local_curvature_radius_gap_of_canonical_depth_crossing_residual {P : Ori
     fun n hK => (Ho n).derivativeBoundBefore_finalSlab_min_rescale (hc n)
       (tK := (Tno n : ℝ))
       (fun hK' => DifferentialGeometry.RicciFlow.LongTime.finalSlabDerivT_of_supply hTD le_rfl (ind n)
-        (fun _ ht0 htK => DifferentialGeometry.RicciFlow.LongTime.ceil_of_antitone hanti
+        (fun _ ht0 htK => DifferentialGeometry.Analysis.Order.inv_sq_le_of_antitoneOn hanti
           (fun t ht => q.neckRadius_pos t ht) (le_max_right _ _) ht0 htK.le) hK') hK,
     fun n => max_le (h1 n) (by rw [div_le_iff₀ (hc n)]; linarith [hT₀l n]),
     hCWS, ⟨κd, hκd, hvolK_of_orig (Ho := Ho) (c := c) hc σ y R hRpos hvolO⟩,
@@ -1101,7 +1101,7 @@ theorem local_curvature_radius_gap_with_spatial_ceilings_of_canonical_depth_cros
     fun n hK => (Ho n).derivativeBoundBefore_finalSlab_min_rescale (hc n)
       (tK := (Tno n : ℝ))
       (fun hK' => DifferentialGeometry.RicciFlow.LongTime.finalSlabDerivT_of_supply hTD le_rfl (ind n)
-        (fun _ ht0 htK => DifferentialGeometry.RicciFlow.LongTime.ceil_of_antitone hanti
+        (fun _ ht0 htK => DifferentialGeometry.Analysis.Order.inv_sq_le_of_antitoneOn hanti
           (fun t ht => q.neckRadius_pos t ht) (le_max_right _ _) ht0 htK.le) hK') hK,
     fun n => max_le (h1 n) (by rw [div_le_iff₀ (hc n)]; exact le_of_eq (mul_comm _ _)),
     hK p recordsK hcan hδT haccT hradT hordT hJ8 hwit hJ6N,

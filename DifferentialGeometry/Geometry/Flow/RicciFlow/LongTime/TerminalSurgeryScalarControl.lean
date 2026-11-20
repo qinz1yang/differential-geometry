@@ -462,7 +462,7 @@ theorem localCanonicalCutoffFourfoldGap_of_cutoffRecords {P : OrientedThreeStage
     fun n hK => (Ho n).derivativeBoundBefore_finalSlab_min_rescale (hc n)
       (tK := (Tno n : ℝ))
       (fun hK' => DifferentialGeometry.RicciFlow.LongTime.finalSlabDerivT_of_supply hTD le_rfl (ind n)
-        (fun _ ht0 htK => DifferentialGeometry.RicciFlow.LongTime.ceil_of_antitone hanti
+        (fun _ ht0 htK => DifferentialGeometry.Analysis.Order.inv_sq_le_of_antitoneOn hanti
           (fun t ht => q.neckRadius_pos t ht) (le_max_right _ _) ht0 htK.le) hK') hK,
     hT₀K,
     hCWS, ⟨κd, hκd, hvolK_of_orig (Ho := Ho) (c := c) hc σ y R hRpos hvolO⟩,
@@ -912,7 +912,7 @@ theorem localCanonicalCutoffEightfoldGap_of_cutoffRecords {P : OrientedThreeStag
     fun n hK => (Ho n).derivativeBoundBefore_finalSlab_min_rescale (hc n)
       (tK := (Tno n : ℝ))
       (fun hK' => DifferentialGeometry.RicciFlow.LongTime.finalSlabDerivT_of_supply hTD le_rfl (ind n)
-        (fun _ ht0 htK => DifferentialGeometry.RicciFlow.LongTime.ceil_of_antitone hanti
+        (fun _ ht0 htK => DifferentialGeometry.Analysis.Order.inv_sq_le_of_antitoneOn hanti
           (fun t ht => q.neckRadius_pos t ht) (le_max_right _ _) ht0 htK.le) hK') hK,
     hT₀K,
     hCWS, ⟨κd, hκd, hvolK_of_orig (Ho := Ho) (c := c) hc σ y R hRpos hvolO⟩,

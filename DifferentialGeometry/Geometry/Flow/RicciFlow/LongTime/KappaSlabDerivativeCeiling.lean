@@ -47,7 +47,7 @@ theorem hslabK_of_supply_last {P : OrientedThreeStage.{u}} {g : P.Metric}
     ∀ n, (F.tower.history (ind n)).EventSlabsDerivative Ctime₀ (Qs n)
       (Fin.last (F.tower.history (ind n)).eventCount) := fun n =>
   eventSlabsDerivative_of_supply_last hTD hC (ind n) fun _ ht0 htL =>
-    ceil_of_antitone hρ hpos (hQs n) ht0 htL.le
+    DifferentialGeometry.Analysis.Order.inv_sq_le_of_antitoneOn hρ hpos (hQs n) ht0 htL.le
 
 theorem event_slabs_derivative_last_of_time_derivative_supply {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ρ : ℝ → ℝ} {Ctime Ctime₀ : ℝ≥0}

@@ -63,7 +63,7 @@ theorem incoming_slab_derivative_bound_of_time_derivative_supply {P : OrientedTh
       ((F.tower.history (ind n)).toHistory.event j).incoming.DerivativeBoundBefore Ctime₀ (Qs n)
         (min ((F.tower.history (ind n)).time j.succ) (tKo n)) := fun n =>
   eventSlabsDerivT_of_supply hTD hC (ind n) fun _ ht0 htK =>
-    DifferentialGeometry.RicciFlow.LongTime.ceil_of_antitone hρ hpos (hQs n) ht0 htK.le
+    DifferentialGeometry.Analysis.Order.inv_sq_le_of_antitoneOn hρ hpos (hQs n) ht0 htK.le
 
 theorem hkernelDtT_of_supply {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ρ : ℝ → ℝ} {Ctime Ctime₀ : ℝ≥0}
@@ -80,7 +80,7 @@ theorem hkernelDtT_of_supply {P : OrientedThreeStage.{u}} {g : P.Metric}
           Ctime₀ (c n * Qo n) (min (K n).horizon (tKo n / c n))) := by
   intro K
   have hQ : ∀ n, ∀ t : ℝ, 0 ≤ t → t < tKo n → (ρ t ^ 2)⁻¹ ≤ Qo n :=
-    fun n _ ht0 htK => DifferentialGeometry.RicciFlow.LongTime.ceil_of_antitone hρ hpos (hQo n) ht0 htK.le
+    fun n _ ht0 htK => DifferentialGeometry.Analysis.Order.inv_sq_le_of_antitoneOn hρ hpos (hQo n) ht0 htK.le
   refine ⟨fun n => ?_, fun n hfin => ?_⟩
   · exact (F.tower.history (ind n)).eventSlabsDerivT_rescale (hc n)
       (eventSlabsDerivT_of_supply hTD hC (ind n) (hQ n))

@@ -18,12 +18,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem ceil_of_antitone {ρ : ℝ → ℝ} (hρ : AntitoneOn ρ (Ici 0))
-    (hpos : ∀ t, 0 ≤ t → 0 < ρ t) {H Q : ℝ} (hQ : (ρ H ^ 2)⁻¹ ≤ Q) {t : ℝ} (ht0 : 0 ≤ t)
-    (htH : t ≤ H) : (ρ t ^ 2)⁻¹ ≤ Q := by
-  exact (DifferentialGeometry.Analysis.Order.monotoneOn_inv_sq_of_antitoneOn hρ hpos
-    (mem_Ici.mpr ht0) (mem_Ici.mpr (ht0.trans htH)) htH).trans hQ
-
 theorem eventSlabsDerivative_of_supply {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ρ : ℝ → ℝ} {Ctime Ctime₀ : ℝ≥0}
     (hTD : TimeDerivativeSupply F ρ Ctime) (hC : Ctime ≤ Ctime₀) (n : ℕ) {Q : ℝ}
@@ -68,7 +62,7 @@ theorem hslabK_of_supply {P : OrientedThreeStage.{u}} {g : P.Metric}
     ∀ n, (F.tower.history (ind n)).EventSlabsDerivative Ctime₀ (Qs n)
       (Fin.last (F.tower.history (ind n)).eventCount) := fun n =>
   eventSlabsDerivative_of_supply hTD hC (ind n) fun _ ht0 htH =>
-    ceil_of_antitone hρ hpos (hQs n) ht0 htH.le
+    DifferentialGeometry.Analysis.Order.inv_sq_le_of_antitoneOn hρ hpos (hQs n) ht0 htH.le
 
 theorem hfinalDt_of_supply {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ρ : ℝ → ℝ} {Ctime Ctime₀ : ℝ≥0}
@@ -84,7 +78,7 @@ theorem hfinalDt_of_supply {P : OrientedThreeStage.{u}} {g : P.Metric}
           Ctime₀ (c n * Qo n) (K n).horizon) := by
   intro K
   have hQ : ∀ n, ∀ t : ℝ, 0 ≤ t → t < (F.tower.history (ind n)).horizon →
-      (ρ t ^ 2)⁻¹ ≤ Qo n := fun n _ ht0 htH => ceil_of_antitone hρ hpos (hQo n) ht0 htH.le
+      (ρ t ^ 2)⁻¹ ≤ Qo n := fun n _ ht0 htH => DifferentialGeometry.Analysis.Order.inv_sq_le_of_antitoneOn hρ hpos (hQo n) ht0 htH.le
   refine ⟨fun n => ?_, fun n hfin => ?_⟩
   · exact (F.tower.history (ind n)).eventSlabsDerivative_rescale (hc n)
       (eventSlabsDerivative_of_supply hTD hC (ind n) (hQ n))
