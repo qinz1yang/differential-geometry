@@ -30846,6 +30846,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormProj
 public import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormTrivial
 public import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormTriviality
 public import DifferentialGeometry.Topology.ThreeManifold.StandardFactors
+public import DifferentialGeometry.Topology.ThreeManifold.StandardFactors.Defs
 public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere
 public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.Clifford
 public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.CliffordCoordinates
