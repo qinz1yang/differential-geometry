@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Commutation.OperatorFieldApplication
-public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Spectrum.IteratedConnLapLinearity
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Spectrum.SobolevScaleSummability
 
 @[expose] public section
 

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Inclusion
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.ConnectionLaplacian.OrderDropping
 public import DifferentialGeometry.Analysis.InnerProductSpace.FiniteParseval
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.CovariantTwoTensor.Basic
 
@@ -77,6 +78,22 @@ omit [BoundarylessManifold I M] in
     oneMinusConnLapSmoothIter (I := I) g r s (k + 1) T =
       oneMinusConnLapSmooth (I := I) g r s
         (oneMinusConnLapSmoothIter (I := I) g r s k T) := rfl
+
+omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
+theorem oneMinusConnLapSmoothIter_sub
+    (g : SmoothRiemannianMetric I M) (r s : ℕ) (q : ℕ)
+    (A B : SmoothCcTensor g r s) :
+    oneMinusConnLapSmoothIter (I := I) g r s q (A - B) =
+      oneMinusConnLapSmoothIter (I := I) g r s q A -
+        oneMinusConnLapSmoothIter (I := I) g r s q B := by
+  induction q with
+  | zero => simp only [oneMinusConnLapSmoothIter_zero]
+  | succ k ih =>
+    rw [oneMinusConnLapSmoothIter_succ, oneMinusConnLapSmoothIter_succ,
+      oneMinusConnLapSmoothIter_succ, ih]
+    unfold oneMinusConnLapSmooth
+    rw [DifferentialGeometry.Analysis.Sobolev.rawTensorConnLapSmooth_sub]
+    abel
 
 omit [BoundarylessManifold I M] in
 theorem oneMinusConnLapSmooth_toL2_inner_eq_h1_two

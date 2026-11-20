@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Estimates.WindowSums
 public import DifferentialGeometry.Analysis.InnerProductSpace.SelfAdjoint
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.LinearMap
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalTerm.EnergyPairing
-public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Spectrum.IteratedConnLapLinearity
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Spectrum.SobolevScaleSummability
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Pairing.BalancedPairingBounds
 
 @[expose] public section

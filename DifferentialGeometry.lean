@@ -5343,7 +5343,6 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Scalar.Po
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Scalar.RankZeroRealization
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Spectrum.EigenCombination
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Spectrum.GardingReduction
-public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Spectrum.IteratedConnLapLinearity
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Spectrum.SobolevScaleSummability
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Spectrum.TailSummability
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Basic
