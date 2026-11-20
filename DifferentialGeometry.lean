@@ -5830,6 +5830,7 @@ public import DifferentialGeometry.Analysis.TensorProduct.BaseChange
 public import DifferentialGeometry.Analysis.TensorProduct.Fiber
 public import DifferentialGeometry.Analysis.TensorProduct.HomEquiv
 public import DifferentialGeometry.Analysis.TimeInterval
+public import DifferentialGeometry.Analysis.TimeInterval.Defs
 public import DifferentialGeometry.Analysis.Viscosity.ColeHopf
 public import DifferentialGeometry.Analysis.Viscosity.Comparison
 public import DifferentialGeometry.Analysis.Viscosity.Differentiability
@@ -12088,6 +12089,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.T
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.UniformMetricTimeLipschitz
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.VolumeComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.Christoffel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.ChristoffelConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.Components
@@ -21712,6 +21714,7 @@ public import DifferentialGeometry.Geometry.Neck.StandardCapVolumeMargin
 public import DifferentialGeometry.Geometry.Neck.StandardCapWindowRadius
 public import DifferentialGeometry.Geometry.Neck.StandardCapWindowScalarBounds
 public import DifferentialGeometry.Geometry.Neck.StaticCap
+public import DifferentialGeometry.Geometry.Neck.StaticCap.Defs
 public import DifferentialGeometry.Geometry.Neck.StaticCapDistance
 public import DifferentialGeometry.Geometry.Neck.StaticQuarterBand
 public import DifferentialGeometry.Geometry.Neck.StaticSlabCapture
