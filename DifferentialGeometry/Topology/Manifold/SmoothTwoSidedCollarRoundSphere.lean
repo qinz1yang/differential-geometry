@@ -1,10 +1,11 @@
 module
 
-public import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollar
 public import DifferentialGeometry.Topology.Manifold.SmoothBicollar
 public import DifferentialGeometry.Topology.Embedding.Sphere
 
-@[expose] public section
+public section
+
+set_option autoImplicit false
 
 noncomputable section
 

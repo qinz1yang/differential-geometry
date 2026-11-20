@@ -24777,7 +24777,7 @@ public import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollarAmbient
 public import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollarHalf
 public import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollarRescaling
 public import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollarRestriction
-public import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollarSphere
+public import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollarRoundSphere
 public import DifferentialGeometry.Topology.Manifold.SmoothUniformInverse
 public import DifferentialGeometry.Topology.Manifold.SpatialJets
 public import DifferentialGeometry.Topology.Manifold.Sphere.Hemisphere
@@ -29182,6 +29182,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Boundar
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.BoundaryTori
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.CarrierCircleCut
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.CarrierComponentOwner
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.CarrierComponents
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.CarrierInteriorChart
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.CarrierModelRange
