@@ -4,6 +4,8 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Bounds.Class
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.MorreySecondDerivative
+public import DifferentialGeometry.Geometry.Curvature.Bounds.JetDifference
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Curvature.ActionZero
 
 @[expose] public section
 

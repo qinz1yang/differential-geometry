@@ -5,6 +5,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.MetricConvergenc
 public import DifferentialGeometry.Analysis.Integration.Measure.Pullback
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Surface
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.Bochner
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.ConstantScalarRigidity
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.SurfaceGaugeLimit
 public import DifferentialGeometry.Geometry.Metric.Convergence.Bounds
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
@@ -127,28 +128,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 private local instance a5LimMeasurable : MeasurableSpace M := borel M
 private local instance a5LimBorel : BorelSpace M := ⟨rfl⟩
-
-omit [NeZero (Module.finrank ℝ E)] in
-theorem scalar_eq_two_of_tracelessHess_eq_zero (hdim : Module.finrank ℝ E = 2)
-    (k : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; ℝ⟯)
-    (hf : ∀ x, ΔG k f x = metricScalarAt k x - 2)
-    (hM : ∀ x, tracelessHessAt k f x = 0) (hpos : ∃ x, metricScalarAt k x ≠ 0) :
-    ∀ x, metricScalarAt k x = 2 := by
-  have hsol : gradientRicciSoliton (I := I) k (-f) 2 := by
-    intro x v w
-    have h1 := congrArg (fun A => A (vec2 v w)) (hM x)
-    simp only [tracelessHessAt_vec2] at h1
-    have hneg : hessFun (I := I) k (⇑(-f)) x v w = -hessFun (I := I) k f x v w := by
-      have h2 : (⇑(-f) : M → ℝ) = (-1 : ℝ) • (⇑f : M → ℝ) := by
-        funext y; simp
-      rw [h2, hessFun_smul]
-      simp
-    rw [ricciTensor_eq_half_metricScalarAt_mul_inner_of_finrank_eq_two k hdim x v w, hneg]
-    rw [hf x] at h1
-    change hessFun (I := I) k f x v w - (metricScalarAt k x - 2) / 2 * k.inner x v w = 0 at h1
-    linarith
-  exact (complete_surface_shrinker_compact_constant_scalar k (-f) two_pos hdim
-    (RiemannianMetricComplete.of_compact k) hsol hpos).2
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [ConnectedSpace M] in
 theorem normalizedFlowMetric_eq
@@ -411,6 +390,6 @@ theorem gauge_limit_round_scalar (hdim : Module.finrank ℝ E = 2)
     intro h0
     rw [h0, sub_zero] at h3
     exact (not_le_of_gt (half_lt_self hc)) (h2.trans h3)
-  exact scalar_eq_two_of_tracelessHess_eq_zero hdim kInf fInf hfInf'.2 hMinf ⟨x₀, hpos⟩
+  exact DifferentialGeometry.Geometry.Curvature.scalar_eq_two_of_tracelessHess_eq_zero hdim kInf fInf hfInf'.2 hMinf ⟨x₀, hpos⟩
 
 end DifferentialGeometry.Geometry

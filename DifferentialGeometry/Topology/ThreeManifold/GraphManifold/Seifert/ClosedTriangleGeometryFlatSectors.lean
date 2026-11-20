@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatPatches
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidTriangle
+public import DifferentialGeometry.Analysis.Complex.Argument
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Algebra.AddConstMap.Basic
 public import Mathlib.Algebra.Category.ModuleCat.Biproducts
@@ -133,24 +134,6 @@ open TwoConeFold
 
 variable {σ : Geometry.Euclidean.EuclidShape} (D : σ.toCompactShape.FoldData)
 
-theorem arg_mem_of_sides {w : ℂ} {θ : ℝ} (hθ0 : 0 < θ) (hθ : θ ≤ Real.pi / 2)
-    (h1 : 0 < w.im) (h2 : (exp (-((θ : ℂ) * I)) * w).im < 0) :
-    w ≠ 0 ∧ 0 < arg w ∧ arg w < θ := by
-  have hne : w ≠ 0 := fun h => by rw [h] at h1; simp at h1
-  have ha0 : 0 < arg w := lt_of_le_of_ne (arg_nonneg_iff.mpr h1.le) (fun h => by
-    have := (arg_eq_zero_iff.mp h.symm).2
-    linarith only [this, h1])
-  have haπ : arg w < Real.pi := arg_lt_pi_iff.mpr (Or.inr h1.ne')
-  have heq : arg (exp ((-θ : ℝ) * I) * w) = -θ + arg w :=
-    arg_exp_mul_of_mem hne (by linarith only [ha0, hθ, Real.pi_pos])
-      (by linarith only [haπ, hθ0])
-  have hexp : exp (((-θ : ℝ) : ℂ) * I) = exp (-((θ : ℂ) * I)) := by
-    congr 1; push_cast; ring
-  have hneg := arg_neg_iff.mpr (show (exp (((-θ : ℝ) : ℂ) * I) * w).im < 0 by
-    rw [hexp]; exact h2)
-  rw [heq] at hneg
-  exact ⟨hne, ha0, by linarith only [hneg]⟩
-
 theorem arg_of_rot_wedge {w : ℂ} {θ : ℝ} (hθ0 : 0 < θ) (hθ : θ ≤ Real.pi / 2)
     (h : exp (-((θ : ℂ) * I)) * w ∈ wedgeSet (θ / 2)) :
     w ≠ 0 ∧ θ / 2 < arg w ∧ arg w < 3 * θ / 2 := by
@@ -222,7 +205,7 @@ theorem sector_one {z : ℂ} (hm : z ∈ mainSet D) (hd : z ∈ discOne D) :
       have := h 2
       rw [σ.wallSide_two_eq_rotOne] at this
       linarith only [this]
-    obtain ⟨hne, a, b⟩ := arg_mem_of_sides σ.θ₁_pos σ.θ₁_le h1 h2
+    obtain ⟨hne, a, b⟩ := Complex.arg_mem_of_sides σ.θ₁_pos σ.θ₁_le h1 h2
     exact ⟨hne, by linarith only [a, hθ], by linarith only [b, hθ]⟩
   · exfalso
     have := re_f_of_mem_discOne D hd
@@ -246,7 +229,7 @@ theorem sector_two {z : ℂ} (hm : z ∈ mainSet D) (hd : z ∈ discTwo D) :
       have := h 0
       rw [σ.wallSide_zero_eq_rotTwo] at this
       linarith only [this]
-    obtain ⟨hne, a, b⟩ := arg_mem_of_sides σ.θ₂_pos σ.θ₂_le h1 h2
+    obtain ⟨hne, a, b⟩ := Complex.arg_mem_of_sides σ.θ₂_pos σ.θ₂_le h1 h2
     exact ⟨hne, by linarith only [a, hθ], by linarith only [b, hθ]⟩
   · rcases h.2.2.2.2.2.2.1 with h' | h'
     · exact absurd h' hnd
@@ -270,7 +253,7 @@ theorem sector_three {z : ℂ} (hm : z ∈ mainSet D) (hd : z ∈ discThree D) :
       have := h 1
       rw [σ.wallSide_one_eq_rotThree] at this
       linarith only [this]
-    obtain ⟨hne, a, b⟩ := arg_mem_of_sides σ.θ₃_pos σ.θ₃_le h1 h2
+    obtain ⟨hne, a, b⟩ := Complex.arg_mem_of_sides σ.θ₃_pos σ.θ₃_le h1 h2
     exact ⟨hne, by linarith only [a, hθ], by linarith only [b, hθ]⟩
   · rcases h.2.2.2.2.2.2.2 with h' | h'
     · exact absurd h' hnd

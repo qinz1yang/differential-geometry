@@ -10588,6 +10588,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionThree.TensorNorm
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.UniversalCover
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.Bochner
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.ConstantScalar
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.ConstantScalarRigidity
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.CovariantScalarDerivative
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.EntropyPoisson
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.LineRigidity
@@ -17126,7 +17127,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegulari
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Lifting.StaticForcing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Regularity.AllOrders
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Regularity.DirectJets
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Remainder.FirstOrderBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Remainder.MoserTameBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Remainder.PrincipalResidual
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Remainder.SobolevBounds

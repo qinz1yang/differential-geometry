@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Remainder.FirstOrderBounds
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.FirstOrderBound
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.ForcingFirstOrderBounds
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.SobolevNonlinearity.DenseCore
 
@@ -124,7 +124,7 @@ theorem ricciDeTurckRemainderDifference_h1_tame_bound
   obtain ⟨Z0, Z1, hZ0, hZ1, hzero⟩ :=
     ricciDeTurckRemainderZeroOrderPathIntegral_h1_tame_bound (I := I) (M := M) hDim g₀ g_bg hδ₀_nonneg hδ₀_lt
   obtain ⟨O0, O1, hO0, hO1, hone⟩ :=
-    ricciDeTurckRemainderFirstOrderPathIntegral_h2_tame_bound (E := E) (H := H) (I := I) (M := M)
+    DifferentialGeometry.Analysis.Spectral.ricciDeTurckRemainderFirstOrderPathIntegral_h2_tame_bound (E := E) (H := H) (I := I) (M := M)
       hDim g₀ g_bg hδ₀_nonneg hδ₀_lt
   let B0 : ℝ → ℝ := fun R => Clow + Ccoef * (Z0 R + O0 R)
   let B1 : ℝ → ℝ := fun R => Ccoef * (Z1 R + O1 R)

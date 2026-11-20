@@ -327,6 +327,32 @@ theorem arg_window_of_sector {w : ℂ} {θ : ℝ} (hθ : 0 < θ) (h : 0 ≤ arg 
     exact lt_add_of_pos_right θ hθ2
   exact ⟨lt_of_lt_of_le (neg_lt_zero.mpr hθ2) h.1, lt_of_le_of_lt h.2 hθ3⟩
 
+theorem arg_mem_of_sides {w : ℂ} {θ : ℝ} (hθ0 : 0 < θ) (hθ : θ ≤ Real.pi / 2)
+    (h1 : 0 < w.im) (h2 : (exp (-((θ : ℂ) * I)) * w).im < 0) :
+    w ≠ 0 ∧ 0 < arg w ∧ arg w < θ := by
+  have hne : w ≠ 0 := fun h => by rw [h] at h1; simp at h1
+  have ha0 : 0 < arg w := lt_of_le_of_ne (arg_nonneg_iff.mpr h1.le) (fun h => by
+    have := (arg_eq_zero_iff.mp h.symm).2
+    linarith only [this, h1])
+  have haπ : arg w < Real.pi := arg_lt_pi_iff.mpr (Or.inr h1.ne')
+  have heq : arg (exp ((-θ : ℝ) * I) * w) = -θ + arg w := by
+    have hw' := norm_mul_exp_arg_mul_I w
+    have e : exp (((-θ : ℝ) : ℂ) * I) * w =
+        (‖w‖ : ℂ) * exp (((-θ + arg w : ℝ) : ℂ) * I) := by
+      conv_lhs => rw [← hw']
+      push_cast
+      rw [add_mul, exp_add]
+      ring
+    rw [e, arg_real_mul _ (norm_pos_iff.mpr hne), exp_mul_I,
+      arg_cos_add_sin_mul_I ⟨by linarith only [ha0, hθ, Real.pi_pos],
+        by linarith only [haπ, hθ0]⟩]
+  have hexp : exp (((-θ : ℝ) : ℂ) * I) = exp (-((θ : ℂ) * I)) := by
+    congr 1; push_cast; ring
+  have hneg := arg_neg_iff.mpr (show (exp (((-θ : ℝ) : ℂ) * I) * w).im < 0 by
+    rw [hexp]; exact h2)
+  rw [heq] at hneg
+  exact ⟨hne, ha0, by linarith only [hneg]⟩
+
 theorem mul_arg_bounds {θ : ℝ} {p : ℕ} (hθ : θ * p = Real.pi) {w : ℂ}
     (h1 : -(θ / 2) < arg w) (h2 : arg w < 3 * θ / 2) :
     -(Real.pi / 2) < p * arg w ∧ p * arg w < 3 * Real.pi / 2 := by

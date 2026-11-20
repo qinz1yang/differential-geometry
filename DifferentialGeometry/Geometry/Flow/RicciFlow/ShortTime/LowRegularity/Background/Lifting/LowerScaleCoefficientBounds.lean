@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Remainder.FirstOrderBounds
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.FirstOrderBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.MixedConnectionFirstOrderBounds
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.RicciConnectionDifference.BackgroundDifferenceTame
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.LieCorrection.TameBounds
@@ -889,7 +889,7 @@ theorem exists_lowerScaleOneCoefficient_covariantJetNormSq_two_bound
           (B A) ^ 2 := by
   obtain ⟨D, hD, hhs3⟩ := hs3_of_jet3 (I := I) (M := M) g₀
   obtain ⟨B0, B1, hB0, hB1, hpath⟩ :=
-    ricciDeTurckRemainderFirstOrderPathIntegral_h2_tame_bound (I := I) (M := M) hDim g₀ gB
+    DifferentialGeometry.Analysis.Spectral.ricciDeTurckRemainderFirstOrderPathIntegral_h2_tame_bound (I := I) (M := M) hDim g₀ gB
       (δ₀ := (1 : ℝ) / 3) (by norm_num) (by norm_num)
   let B : ℝ → ℝ := fun A =>
     B0 (D * A) + B1 (D * A) * (D * A)

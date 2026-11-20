@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Time.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Time.LowOrderCoefficientRegularity
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.FirstOrderBound
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertRealizationBounds
 
 @[expose] public section
@@ -135,7 +136,7 @@ theorem firstOrderBackgroundCoefficient_affine_bound
               hδlt hδT hδZ).firstOrderCoefficient ≤
           (B0 R + B1 R * A) ^ 2 := by
   obtain ⟨B0, B1, hB0, hB1, hpath⟩ :=
-    ricciDeTurckRemainderFirstOrderPathIntegral_h2_tame_bound (I := I) (M := M) hDim g gB hδ0 hδlt
+    DifferentialGeometry.Analysis.Spectral.ricciDeTurckRemainderFirstOrderPathIntegral_h2_tame_bound (I := I) (M := M) hDim g gB hδ0 hδlt
   refine ⟨B0, B1, hB0, hB1, ?_⟩
   intro T hδT hδZ R A hR hA hT2 hT3
   have hZ2 :

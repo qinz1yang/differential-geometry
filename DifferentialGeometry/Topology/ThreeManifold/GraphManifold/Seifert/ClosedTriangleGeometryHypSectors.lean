@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Real.UnitInterval
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatSectors
+public import DifferentialGeometry.Analysis.Complex.Argument
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypPatches
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Algebra.AddConstMap.Basic
@@ -231,7 +232,7 @@ theorem sector_one {z : ℂ} (hm : z ∈ mainSet D) (hd : z ∈ discOne D) :
   have hnd : ¬ radOne D < ‖σ.rotOne z‖ := not_lt.mpr (le_of_lt hd.2)
   have hθ := σ.θ₁_pos
   rcases hm with ((h | h) | h) | h
-  · obtain ⟨hne, a, b⟩ := arg_mem_of_sides σ.θ₁_pos σ.θ₁_le (im_rotOne_pos hσ hd.1 (h.2 1))
+  · obtain ⟨hne, a, b⟩ := Complex.arg_mem_of_sides σ.θ₁_pos σ.θ₁_le (im_rotOne_pos hσ hd.1 (h.2 1))
       (im_rot_rotOne_neg hσ hd.1 (h.2 2))
     exact ⟨hne, by linarith, by linarith⟩
   · exfalso
@@ -251,7 +252,7 @@ theorem sector_two {z : ℂ} (hm : z ∈ mainSet D) (hd : z ∈ discTwo D) :
   have hnd : ¬ radTwo D < ‖σ.rotTwo z‖ := not_lt.mpr (le_of_lt hd.2)
   have hθ := σ.θ₂_pos
   rcases hm with ((h | h) | h) | h
-  · obtain ⟨hne, a, b⟩ := arg_mem_of_sides σ.θ₂_pos σ.θ₂_le (im_rotTwo_pos hσ hd.1 (h.2 2))
+  · obtain ⟨hne, a, b⟩ := Complex.arg_mem_of_sides σ.θ₂_pos σ.θ₂_le (im_rotTwo_pos hσ hd.1 (h.2 2))
       (im_rot_rotTwo_neg hσ hd.1 (h.2 0))
     exact ⟨hne, by linarith, by linarith⟩
   · rcases h.2.2.2.2.2.2.1 with h' | h'
@@ -271,7 +272,7 @@ theorem sector_three {z : ℂ} (hm : z ∈ mainSet D) (hd : z ∈ discThree D) :
   have hnd : ¬ radThree D < ‖z‖ := not_lt.mpr (le_of_lt hd)
   have hθ := σ.θ₃_pos
   rcases hm with ((h | h) | h) | h
-  · obtain ⟨hne, a, b⟩ := arg_mem_of_sides σ.θ₃_pos σ.θ₃_le (h.2 0) (im_rot_three_neg (h.2 1))
+  · obtain ⟨hne, a, b⟩ := Complex.arg_mem_of_sides σ.θ₃_pos σ.θ₃_le (h.2 0) (im_rot_three_neg (h.2 1))
     exact ⟨hne, by linarith, by linarith⟩
   · rcases h.2.2.2.2.2.2.2 with h' | h'
     · exact absurd h' hnd

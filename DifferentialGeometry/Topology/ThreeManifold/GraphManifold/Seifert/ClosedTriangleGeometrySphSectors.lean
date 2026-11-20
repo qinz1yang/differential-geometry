@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphPatches
+public import DifferentialGeometry.Analysis.Complex.Argument
 public import DifferentialGeometry.Analysis.Complex.CircleRotation
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
@@ -189,7 +190,7 @@ theorem main_window_one : ∀ z ∈ mainSet K, z ∈ discOneR K (radOne K) →
   have hnd : ¬ radOne K < ‖K.σ.rotOne z‖ := not_lt.mpr (le_of_lt hd.2)
   rcases hm with ((h | h) | h) | h
   · have hre := (re_pos_of_triangle K (K.σ.openTriangle_subset h)).2
-    obtain ⟨-, a, b⟩ := arg_mem_of_sides K.σ.θ₁_pos K.σ.θ₁_le (im_rotOne_pos K hd.1 (h.2 1))
+    obtain ⟨-, a, b⟩ := Complex.arg_mem_of_sides K.σ.θ₁_pos K.σ.θ₁_le (im_rotOne_pos K hd.1 (h.2 1))
       (im_rot_rotOne_neg K hd.1 hre (h.2 2))
     exact ⟨by linarith only [a, K.σ.θ₁_pos], by linarith only [b, K.σ.θ₁_pos]⟩
   · exfalso
@@ -213,7 +214,7 @@ theorem main_window_two : ∀ z ∈ mainSet K, z ∈ discTwoR K (radTwo K) →
   have hnd : ¬ radTwo K < ‖K.σ.rotTwo z‖ := not_lt.mpr (le_of_lt hd.2)
   rcases hm with ((h | h) | h) | h
   · have hre := (re_pos_of_triangle K (K.σ.openTriangle_subset h)).2
-    obtain ⟨-, a, b⟩ := arg_mem_of_sides K.σ.θ₂_pos K.σ.θ₂_le (im_rotTwo_pos K hre (h.2 2))
+    obtain ⟨-, a, b⟩ := Complex.arg_mem_of_sides K.σ.θ₂_pos K.σ.θ₂_le (im_rotTwo_pos K hre (h.2 2))
       (im_rot_rotTwo_neg K hre (h.2 0))
     exact ⟨by linarith only [a, K.σ.θ₂_pos], by linarith only [b, K.σ.θ₂_pos]⟩
   · obtain ⟨-, ⟨-, -, -, -, -, -, hw, -⟩, -⟩ := h
@@ -236,7 +237,7 @@ theorem main_window_three : ∀ z ∈ mainSet K, z ∈ discThreeR (radThree K) �
   intro z hm hd
   have hnd : ¬ radThree K < ‖z‖ := not_lt.mpr (le_of_lt hd)
   rcases hm with ((h | h) | h) | h
-  · obtain ⟨-, a, b⟩ := arg_mem_of_sides (w := z) K.σ.θ₃_pos K.σ.θ₃_le (h.2 0)
+  · obtain ⟨-, a, b⟩ := Complex.arg_mem_of_sides (w := z) K.σ.θ₃_pos K.σ.θ₃_le (h.2 0)
       (im_rot_three_neg K (h.2 1))
     exact ⟨by linarith only [a, K.σ.θ₃_pos], by linarith only [b, K.σ.θ₃_pos]⟩
   · obtain ⟨-, ⟨-, -, -, -, -, -, -, hw⟩, -⟩ := h
