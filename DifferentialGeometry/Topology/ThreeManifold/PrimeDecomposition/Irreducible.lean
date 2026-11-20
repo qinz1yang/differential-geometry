@@ -154,7 +154,8 @@ def SphereBoundsBall {X : Type*} [TopologicalSpace X]
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-theorem sphereBoundsBall_euclidean (e : sphere (0 : E3) 1 → E3)
+theorem _root_.DifferentialGeometry.Topology.sphereBoundsBall_euclidean
+    (e : sphere (0 : E3) 1 → E3)
     (he : Manifold.IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ e) : SphereBoundsBall e := by
   obtain ⟨Φ, hΦ⟩ := ThreeManifold.smooth_schoenflies_three e he
   exact ⟨Φ.toPartialDiffeomorph, subset_univ _, hΦ⟩
