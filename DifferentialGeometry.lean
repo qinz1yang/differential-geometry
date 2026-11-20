@@ -25162,6 +25162,8 @@ public import DifferentialGeometry.Topology.MonotoneStratification
 public import DifferentialGeometry.Topology.Morse.Affine
 public import DifferentialGeometry.Topology.Morse.Attachment.ManifoldHandle
 public import DifferentialGeometry.Topology.Morse.Attachment.ModelCell
+public import DifferentialGeometry.Topology.Morse.Attachment.ModelCell.Basic
+public import DifferentialGeometry.Topology.Morse.Attachment.ModelCell.Defs
 public import DifferentialGeometry.Topology.Morse.Attachment.ModelHandle
 public import DifferentialGeometry.Topology.Morse.Attachment.ModifiedSublevel
 public import DifferentialGeometry.Topology.Morse.Attachment.SmoothHandle
