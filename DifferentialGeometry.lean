@@ -18215,6 +18215,7 @@ public import DifferentialGeometry.Geometry.Geodesic.Convergence.VerticalDirecti
 public import DifferentialGeometry.Geometry.Geodesic.Convex
 public import DifferentialGeometry.Geometry.Geodesic.Curvature
 public import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
+public import DifferentialGeometry.Geometry.Geodesic.Equation.Defs
 public import DifferentialGeometry.Geometry.Geodesic.Equation.FiniteMetric
 public import DifferentialGeometry.Geometry.Geodesic.Equation.FromIntegralCurve
 public import DifferentialGeometry.Geometry.Geodesic.Equation.Koszul
