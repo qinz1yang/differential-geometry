@@ -176,6 +176,30 @@ theorem subset_of_image_centroid_subset {D D' : Finset (Finset E)}
 
 end Neighborhood
 
+open Classical in
+theorem mem_derivedNeighborhood_faces_iff_of_mem_secondDerived_subcomplex
+    (K A B : Geometry.SimplicialComplex ℝ E) (hBK : B.faces ⊆ K.faces)
+    {u : Finset E} (hu : u ∈ (secondDerived B).faces) :
+    u ∈ (derivedNeighborhood K A).faces ↔ u ∈ (derivedNeighborhood B A).faces := by
+  classical
+  obtain ⟨D, hD, hDne, rfl⟩ := hu
+  have hDBK : IsFlag (barycentricSubdivision K) D :=
+    hD.of_le (barycentricSubdivision_faces_subset hBK)
+  constructor
+  · intro hu
+    apply (mem_derivedNeighborhood_faces_iff B A).mpr
+    refine ⟨D, hD, hDne, ?_, rfl⟩
+    intro e he
+    have heK : e ∈ (barycentricSubdivision K).faces := hDBK.mem_faces he
+    have hvK : {e.centroid ℝ id} ∈ (derivedNeighborhood K A).faces :=
+      (derivedNeighborhood K A).down_closed hu
+        (Finset.singleton_subset_iff.mpr (Finset.mem_image_of_mem _ he))
+        (Finset.singleton_nonempty _)
+    exact (singleton_centroid_mem_derivedNeighborhood_iff K A heK).mp hvK
+  · rintro ⟨D', hD', hD'ne, hD'A, hD'u⟩
+    exact ⟨D', hD'.of_le (barycentricSubdivision_faces_subset hBK), hD'ne,
+      hD'A, hD'u⟩
+
 section Nhds
 
 variable [DecidableEq E] {K L : Geometry.SimplicialComplex ℝ E} (hL : L.faces ⊆ K.faces)
