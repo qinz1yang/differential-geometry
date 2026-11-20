@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.ControlledCellDecomposition
+public import DifferentialGeometry.Topology.PiecewiseLinear.Terminal
 
 @[expose] public section
 
