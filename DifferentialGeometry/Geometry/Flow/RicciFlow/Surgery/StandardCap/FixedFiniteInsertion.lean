@@ -48,9 +48,8 @@ open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric Dif
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.StandardCap
 universe u v w z
-abbrev FixedFiniteInsertion.UniformE3 := EuclideanSpace ℝ (Fin 3)
 abbrev FixedFiniteInsertion.CylinderModel := (𝓡 2).prod 𝓘(ℝ)
-local instance FixedFiniteInsertion.instChartedSpaceUniformE3InsertionQuotient {B : ℝ} {hB : 0 < B} : ChartedSpace FixedFiniteInsertion.UniformE3 (InsertionQuotient hB) :=
+local instance FixedFiniteInsertion.instChartedSpaceUniformE3InsertionQuotient {B : ℝ} {hB : 0 < B} : ChartedSpace StaticWitness.E3 (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
 local instance instIsManifoldInsertionQuotientFixedFiniteInsertion {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
@@ -67,8 +66,6 @@ theorem FixedFiniteInsertion.actualNeck_local
   rw [neckAmbientMap_mfderiv]
   exact d.immersion x
 
-abbrev FixedFiniteInsertion.UniformS2 := Metric.sphere (0 : FixedFiniteInsertion.UniformE3) 1
-abbrev FixedFiniteInsertion.UniformCap := {x : FixedFiniteInsertion.UniformE3 // ‖x‖ ≤ transitionEnd}
 section OriginalMaps
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [Fact (Module.finrank ℝ E = 3)] [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
@@ -87,12 +84,12 @@ variable {A D ε : ℝ} {hA : 0 < A} {m : ℕ} (w : CanonicalStaticInsertionWitn
 
 private theorem placedCap :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace FixedFiniteInsertion.UniformE3 OriginalQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
-    ∀ x : FixedFiniteInsertion.UniformCap,
+    let : ChartedSpace StaticWitness.E3 OriginalQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+    ∀ x : StaticWitness.Cap,
       finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b (w.data.capMap x) =
         (⟨finiteCapInclusion transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj ⟨b.val, x⟩, b.property⟩ : finiteCapRetained transitionEnd_pos hδ f hf hdisj R) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace FixedFiniteInsertion.UniformE3 OriginalQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+  let : ChartedSpace StaticWitness.E3 OriginalQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   dsimp only
   intro x
   rw [w.properties.capMap_eq, w.properties.capInclusion_eq]
@@ -103,14 +100,14 @@ private theorem placedCap :
 
 private theorem placedCollar :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace FixedFiniteInsertion.UniformE3 OriginalQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
-    ∀ q : FixedFiniteInsertion.UniformS2 × Ico (0 : ℝ) (c * precision b.val.1)⁻¹,
+    let : ChartedSpace StaticWitness.E3 OriginalQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+    ∀ q : StaticWitness.S2 × Ico (0 : ℝ) (c * precision b.val.1)⁻¹,
       finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b (w.data.retainedInclusion q) =
         finiteRetainedCoreInclusion transitionEnd_pos hδ f hf hdisj R
           (finiteRetainedCollarCoreMap transitionEnd_pos hδ f hf hdisj R b
             (preparedFullCapWidth_bounds c (precision b.val.1) hc (hδ b.val.1)).2.le q) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace FixedFiniteInsertion.UniformE3 OriginalQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+  let : ChartedSpace StaticWitness.E3 OriginalQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   dsimp only
   intro q
   rw [w.properties.retainedInclusion_eq]
@@ -165,7 +162,7 @@ theorem exists_fixed_finite_insertion :
       let B := {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}
       let Q := FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj
       let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-      let : ChartedSpace FixedFiniteInsertion.UniformE3 Q := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+      let : ChartedSpace StaticWitness.E3 Q := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
       let : IsManifold (𝓡 3) ∞ Q := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
       let : T2Space Q := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
       ∃ hrec : ∀ b : B, (c * precision b.val.1)⁻¹ + 1 ≤ (precision b.val.1)⁻¹,
@@ -202,10 +199,10 @@ theorem exists_fixed_finite_insertion :
             (fun i => (d₀ i).precision_lt_one) R o ∧
           FullMetricConclusions I hδ f hf hdisj hs U g R hRet c hc
             x₀ (fun _ => k) d₀ (fun b => (d b).lowerOrder hk) w C gRet ∧
-          (∀ (b : B) (x : FixedFiniteInsertion.UniformCap),
+          (∀ (b : B) (x : StaticWitness.Cap),
             finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b ((w b).data.capMap x) =
               (⟨finiteCapInclusion transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj ⟨b.val, x⟩, b.property⟩ : finiteCapRetained transitionEnd_pos hδ f hf hdisj R)) ∧
-          (∀ (b : B) (q : FixedFiniteInsertion.UniformS2 × Ico (0 : ℝ) (c * precision b.val.1)⁻¹),
+          (∀ (b : B) (q : StaticWitness.S2 × Ico (0 : ℝ) (c * precision b.val.1)⁻¹),
             finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b ((w b).data.retainedInclusion q) =
               finiteRetainedCoreInclusion transitionEnd_pos hδ f hf hdisj R
                 (finiteRetainedCollarCoreMap transitionEnd_pos hδ f hf hdisj R b
@@ -242,7 +239,7 @@ theorem exists_fixed_finite_insertion :
   let B := {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}
   let Q := FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace FixedFiniteInsertion.UniformE3 Q := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+  let : ChartedSpace StaticWitness.E3 Q := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ Q := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
   let : T2Space Q := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
   have hp (b : B) := hrecenter E H I U g (x₀ b.val.1) (precision b.val.1) k (d₀ b.val.1)
