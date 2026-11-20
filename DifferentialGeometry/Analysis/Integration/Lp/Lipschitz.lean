@@ -4,6 +4,8 @@ public import Mathlib.Analysis.Calculus.LineDeriv.Measurable
 public import Mathlib.MeasureTheory.Function.LocallyIntegrable
 public import DifferentialGeometry.Analysis.Calculus.Rademacher
 public import DifferentialGeometry.Analysis.Integration.Lp.FiniteCover
+public import DifferentialGeometry.Analysis.Integration.Lp.BoundedLinearPairing
+public import DifferentialGeometry.Analysis.Calculus.Derivative.WeakIdentification
 public import DifferentialGeometry.Topology.LocallyLipschitzOperations
 public import DifferentialGeometry.Topology.MetricSpace.Lipschitz
 
@@ -107,3 +109,84 @@ theorem MeasureTheory.LocallyIntegrableOn.integrable_mul_fderiv_of_hasCompactSup
   filter_upwards [] with x
   exact ((fderiv ℝ φ x).le_opNorm v).trans
     (mul_le_mul_of_nonneg_right (norm_fderiv_le_of_lipschitz ℝ hC) (norm_nonneg _))
+
+namespace LocallyLipschitzOn
+
+theorem integrable_clm_fderiv_of_tsupport_subset
+    {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [FiniteDimensional ℝ X] [MeasurableSpace X] [BorelSpace X]
+    {μ : Measure X} [IsFiniteMeasureOnCompacts μ]
+    {Ω : Set X} (hΩ : IsOpen Ω) {f : X → ℝ} (hf : LocallyLipschitzOn Ω f)
+    {A : X → (X →L[ℝ] ℝ) →L[ℝ] ℝ}
+    (hA : ContinuousOn A Ω) (hAc : HasCompactSupport A) (hAs : tsupport A ⊆ Ω) :
+    Integrable (fun z => A z (fderiv ℝ f z)) μ := by
+  let covectorNormedAddCommGroup : NormedAddCommGroup (X →L[ℝ] ℝ) :=
+    ContinuousLinearMap.toNormedAddCommGroup
+  let covectorNormedSpace : NormedSpace ℝ (X →L[ℝ] ℝ) := ContinuousLinearMap.toNormedSpace
+  let covectorDualNormedAddCommGroup : NormedAddCommGroup ((X →L[ℝ] ℝ) →L[ℝ] ℝ) :=
+    ContinuousLinearMap.toNormedAddCommGroup
+  let covectorDualNormedSpace : NormedSpace ℝ ((X →L[ℝ] ℝ) →L[ℝ] ℝ) :=
+    ContinuousLinearMap.toNormedSpace
+  have hd := (hf.locallyIntegrableOn_fderiv (μ := μ) hΩ).integrableOn_compact_subset hAs hAc
+  have hAK := hA.mono hAs
+  obtain ⟨M, hM⟩ := hAc.exists_bound_of_continuousOn hAK
+  have hint : IntegrableOn (fun z => A z (fderiv ℝ f z)) (tsupport A) μ := by
+    apply integrable_clm_apply_of_ae_norm_le A
+    · intro v
+      exact (hAK.clm_apply continuousOn_const).aestronglyMeasurable
+        (isClosed_tsupport A).measurableSet
+    · filter_upwards [ae_restrict_mem (isClosed_tsupport A).measurableSet] with z hz
+      exact hM z hz
+    · exact hd
+  apply hint.integrable_of_forall_notMem_eq_zero
+  intro z hz
+  rw [image_eq_zero_of_notMem_tsupport hz]
+  rfl
+
+theorem integrable_weighted_fderiv_bilinear_test
+    {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [FiniteDimensional ℝ X] [MeasurableSpace X] [BorelSpace X]
+    {μ : Measure X} [IsFiniteMeasureOnCompacts μ]
+    {Ω : Set X} (hΩ : IsOpen Ω) {f : X → ℝ} (hf : LocallyLipschitzOn Ω f)
+    {rho : X → ℝ} (hrho : ContinuousOn rho Ω)
+    {B : X → (X →L[ℝ] ℝ) →L[ℝ] (X →L[ℝ] ℝ) →L[ℝ] ℝ}
+    (hB : ContinuousOn B Ω)
+    {ψ : X → ℝ} (hψ : ContDiff ℝ 1 ψ) (hψc : HasCompactSupport ψ)
+    (hψs : tsupport ψ ⊆ Ω) :
+    Integrable (fun z => rho z * B z (fderiv ℝ f z) (fderiv ℝ ψ z)) μ := by
+  let A := fun z => rho z • ((B z).flip (fderiv ℝ ψ z))
+  have hflip : ContinuousOn (fun z => (B z).flip) Ω :=
+    (ContinuousLinearMap.flipₗᵢ ℝ (X →L[ℝ] ℝ) (X →L[ℝ] ℝ) ℝ).continuous.comp_continuousOn hB
+  have hA : ContinuousOn A Ω :=
+    hrho.smul (hflip.clm_apply (hψ.continuous_fderiv (by norm_num)).continuousOn)
+  have hAs : tsupport A ⊆ tsupport ψ := by
+    apply closure_minimal _ (isClosed_tsupport ψ)
+    intro z hz
+    by_contra hn
+    have hdz := fderiv_of_notMem_tsupport ℝ hn
+    exact hz (by simp only [A, hdz, map_zero, smul_zero])
+  have hAc : HasCompactSupport A := hψc.of_isClosed_subset (isClosed_tsupport A) hAs
+  have h := integrable_clm_fderiv_of_tsupport_subset (μ := μ) hΩ hf hA hAc (hAs.trans hψs)
+  simpa only [A, smul_apply, ContinuousLinearMap.flip_apply, smul_eq_mul] using h
+
+theorem integrable_weighted_fderiv_apply_test
+    {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [FiniteDimensional ℝ X] [MeasurableSpace X] [BorelSpace X]
+    {μ : Measure X} [IsFiniteMeasureOnCompacts μ]
+    {Ω : Set X} (hΩ : IsOpen Ω) {f : X → ℝ} (hf : LocallyLipschitzOn Ω f)
+    {rho ψ : X → ℝ} (hrho : ContinuousOn rho Ω) (hψ : ContinuousOn ψ Ω)
+    (hψc : HasCompactSupport ψ) (hψs : tsupport ψ ⊆ Ω) (v : X) :
+    Integrable (fun z => rho z * ψ z * fderiv ℝ f z v) μ := by
+  let ev : (X →L[ℝ] ℝ) →L[ℝ] ℝ := ContinuousLinearMap.apply ℝ ℝ v
+  let A := fun z => (rho z * ψ z) • ev
+  have hA : ContinuousOn A Ω := (hrho.mul hψ).smul continuousOn_const
+  have hAs : tsupport A ⊆ tsupport ψ := by
+    apply closure_minimal _ (isClosed_tsupport ψ)
+    intro z hz
+    by_contra hn
+    exact hz (by simp only [A, image_eq_zero_of_notMem_tsupport hn, mul_zero, zero_smul])
+  have hAc : HasCompactSupport A := hψc.of_isClosed_subset (isClosed_tsupport A) hAs
+  have h := integrable_clm_fderiv_of_tsupport_subset (μ := μ) hΩ hf hA hAc (hAs.trans hψs)
+  simpa only [A, ev, smul_apply, ContinuousLinearMap.apply_apply, smul_eq_mul] using h
+
+end LocallyLipschitzOn

@@ -2789,6 +2789,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.PolarComparison
 public import DifferentialGeometry.Analysis.Integration.Measure.PolarNorm
 public import DifferentialGeometry.Analysis.Integration.Measure.PositiveWeight
 public import DifferentialGeometry.Analysis.Integration.Measure.ProductComparison
+public import DifferentialGeometry.Analysis.Integration.Measure.ProductHaarSlice
 public import DifferentialGeometry.Analysis.Integration.Measure.Pullback
 public import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
 public import DifferentialGeometry.Analysis.Integration.Measure.PullbackGradient
