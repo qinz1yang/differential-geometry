@@ -99,4 +99,24 @@ theorem comparisonAngle_le_arccos_of_points_finite
   rw [hyu, hzv] at h
   exact ⟨u, v, hu, hv, hyu, hzv, h⟩
 
+theorem inner_le_cos_comparisonAngle_of_points_of_three_le
+    (g : ContMDiffRiemannianMetric I 3 E (TangentSpace I : M → Type _))
+    (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
+    (hsec : ∀ y : M, ∀ w₁ w₂ : TangentSpace I y, 0 ≤ g.sectionalCurvature y w₁ w₂)
+    {o y z : M} (hy : y ≠ o) (hz : z ≠ o) :
+    ∃ u v : E, g.inner o u u = 1 ∧ g.inner o v v = 1 ∧
+      g.expMap (⟨o, dist o y • u⟩ : TangentBundle I M) = y ∧
+      g.expMap (⟨o, dist o z • v⟩ : TangentBundle I M) = z ∧
+      g.inner o u v ≤ Real.cos (comparisonAngle (dist o y) (dist o z) (dist y z)) := by
+  obtain ⟨u, v, hu, hv, hyu, hzv, h⟩ :=
+    comparisonAngle_le_arccos_of_points_finite (r := 2) g le_rfl hnorm hsec hy hz
+  refine ⟨u, v, hu, hv, hyu, hzv, ?_⟩
+  have hcs := DifferentialGeometry.Geometry.Collapse.abs_finite_inner_le g o u v
+  rw [hu, hv, Real.sqrt_one, mul_one] at hcs
+  obtain ⟨hlo, hhi⟩ := abs_le.mp hcs
+  calc g.inner o u v = Real.cos (Real.arccos (g.inner o u v)) := (Real.cos_arccos hlo hhi).symm
+    _ ≤ Real.cos (comparisonAngle (dist o y) (dist o z) (dist y z)) :=
+      Real.cos_le_cos_of_nonneg_of_le_pi (comparisonAngle_mem_Icc _ _ _).1
+        (Real.arccos_le_pi _) h
+
 end DifferentialGeometry.Geometry.FiniteComparison

@@ -1,7 +1,6 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.EightNestedRadial
-import all DifferentialGeometry.Geometry.Comparison.ExpandedIntrinsicEightRadialComparison
 
 @[expose] public section
 

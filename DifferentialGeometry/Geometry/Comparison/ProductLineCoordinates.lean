@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Comparison.AlignedEuclideanCoordinates
+public import DifferentialGeometry.Geometry.Comparison.LineDistance
 public import DifferentialGeometry.Geometry.Comparison.CrossingLineCoordinates
 
 @[expose] public section

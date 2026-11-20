@@ -8355,7 +8355,6 @@ public import DifferentialGeometry.Geometry.Compactness.SegmentTail
 public import DifferentialGeometry.Geometry.Compactness.TerminalCurvatureTrichotomy
 public import DifferentialGeometry.Geometry.Comparison.AdaptedCoordinateTransfer
 public import DifferentialGeometry.Geometry.Comparison.AdaptedStabilityRiemannian
-public import DifferentialGeometry.Geometry.Comparison.AlignedEuclideanCoordinates
 public import DifferentialGeometry.Geometry.Comparison.AlmostEuclideanRegularity
 public import DifferentialGeometry.Geometry.Comparison.AlmostEuclideanSubball
 public import DifferentialGeometry.Geometry.Comparison.AlmostEuclideanSubballReduction
@@ -8617,7 +8616,6 @@ public import DifferentialGeometry.Geometry.Comparison.Ends.Shortcut
 public import DifferentialGeometry.Geometry.Comparison.EqualLegAngleDefect
 public import DifferentialGeometry.Geometry.Comparison.EqualRadiusStrainerMargin
 public import DifferentialGeometry.Geometry.Comparison.EqualSideHalfAngle
-public import DifferentialGeometry.Geometry.Comparison.EuclideanAngularObstruction
 public import DifferentialGeometry.Geometry.Comparison.EuclideanFactorDimension
 public import DifferentialGeometry.Geometry.Comparison.EuclideanTangentChart
 public import DifferentialGeometry.Geometry.Comparison.EuclideanTangentDirections
@@ -8625,7 +8623,6 @@ public import DifferentialGeometry.Geometry.Comparison.ExactDirectionDimension
 public import DifferentialGeometry.Geometry.Comparison.ExactSplittingCompatibility
 public import DifferentialGeometry.Geometry.Comparison.ExpandedIntrinsicEightInterpolation
 public import DifferentialGeometry.Geometry.Comparison.ExpandedIntrinsicEightMidpoint
-public import DifferentialGeometry.Geometry.Comparison.ExpandedIntrinsicEightRadialComparison
 public import DifferentialGeometry.Geometry.Comparison.FactorEndpointRecognition
 public import DifferentialGeometry.Geometry.Comparison.FactorGeometry
 public import DifferentialGeometry.Geometry.Comparison.FactorGlobalModels
@@ -8656,7 +8653,6 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDi
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirectionsSingleton
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.RiemannianHinge
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.RiemannianHingeSegments
-public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.RiemannianHingeSegmentsApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.RiemannianHingeSmooth
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.ScaledMinimizingDirections
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.SquaredDistance
@@ -8752,9 +8748,7 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShapeLocal
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShapeTwo
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShapeTwoApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveConcavity
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveConcavityEstimates
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveFootPoint
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveGeneralApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveGeneralConcavity
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveGeneralShift
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveGeneralShiftApplications
@@ -8805,7 +8799,6 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShif
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftFrame
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftGauss
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftGeneral
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftGeneralApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftInitial
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftJacobi
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftJacobiField
