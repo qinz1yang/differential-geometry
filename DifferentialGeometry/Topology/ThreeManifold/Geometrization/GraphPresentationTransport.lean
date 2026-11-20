@@ -27,4 +27,11 @@ theorem exists_rawGraphPresentation_of_carrierDiffeomorph {W W' : CompactCarrier
   · exact ⟨G.transport e he, rfl, rfl, rfl, fun _ _ => rfl⟩
   · exact ⟨G.opposite.transport (W := W.opposite) e he, rfl, rfl, rfl, fun _ _ => rfl⟩
 
+theorem nonempty_rawGraphPresentation_of_carrierDiffeomorph {W W' : CompactCarrier.{u}}
+    [PreconnectedSpace W.Carrier] (G : RawGraphPresentation W)
+    (e : W.Carrier ≃ₘ⟮W.model, W'.model⟯ W'.Carrier) :
+    Nonempty (RawGraphPresentation W') := by
+  obtain ⟨G', -⟩ := exists_rawGraphPresentation_of_carrierDiffeomorph G e
+  exact ⟨G'⟩
+
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

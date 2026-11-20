@@ -29,13 +29,6 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-theorem nonempty_rawGraphPresentation_of_carrierDiffeomorph {W W' : CompactCarrier.{u}}
-    [PreconnectedSpace W.Carrier] (G : RawGraphPresentation W)
-    (e : W.Carrier ≃ₘ⟮W.model, W'.model⟯ W'.Carrier) :
-    Nonempty (RawGraphPresentation W') := by
-  obtain ⟨G', -⟩ := exists_rawGraphPresentation_of_carrierDiffeomorph G e
-  exact ⟨G'⟩
-
 theorem mobiusBundleCarrier_connectedSpace : ConnectedSpace mobiusBundleCarrier.{u}.Carrier :=
   mobiusRegularTotalCover_surjective.connectedSpace contMDiff_mobiusRegularTotalCover.continuous
 
