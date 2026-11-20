@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.AdapterGood
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialCanonicalConstants
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedDepthExtension
 
 @[expose] public section

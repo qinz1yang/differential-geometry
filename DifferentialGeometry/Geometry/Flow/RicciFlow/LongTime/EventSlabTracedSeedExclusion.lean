@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.AdapterGood
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialCanonicalConstants
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaDiagonalExtraction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixHistory

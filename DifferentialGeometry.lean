@@ -14066,7 +14066,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.Adapte
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.AdapterAgeObject
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.AdapterAgeRecord
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.AdapterAgeStatic
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.AdapterGood
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BackwardTraceChainCapture
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BackwardTraceChainCaptureLateRecords
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BackwardTraceChainCaptureTimeWindow
@@ -15115,8 +15114,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionScalar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionScaleRelaxation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionSectionalBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionSeedRegional
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionSeedUniformContracts
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionSeparationCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionSupplyOfDriverGate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionSupplyOfDriverGateNoCapWindow
@@ -15127,8 +15124,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionVolumeBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionWitness
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionsOfModelProfile
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionsOfRegularModelProfile
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedScalarBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedSecondaryJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedSetVolume
@@ -15203,7 +15198,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformNorma
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformRegularMinimizerBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformScalarLowerBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformTracedRegionPersistence
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformTracedRegions
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformTracedScalarControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformWindowJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UnprotectedIncomingSlabScalarComparison
