@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.BlockStepDefs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.BlockState
 
 @[expose] public section
 

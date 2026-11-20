@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.Prep
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.ReserveQualityData
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.StepRetention
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.BlockState
 
 @[expose] public section
 
@@ -19,10 +20,6 @@ open scoped NNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
-
-abbrev BlockState (pBase : CutoffParameters) (C : ClosedBirthConstants)
-    (P : OrientedThreeStage.{u}) (g : P.Metric) (j : ℕ) : Type _ :=
-  PreparedSpatialState pBase C P g (preparedSpatialHorizon j) ((3 : ℝ) ^ j)
 
 variable {pBase : CutoffParameters} {C : ClosedBirthConstants}
   {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -40,13 +37,6 @@ structure BlockRequest where
   accuracyCap : ℝ
 
 def BlockRequest.unit : BlockRequest := ⟨1, 1, 0, 1⟩
-
-def TimeDerivativeControl {j : ℕ} (X : BlockState pBase C P g j) : Prop :=
-  ∀ (k : Fin (X.history.eventCount + 1)) (y : (X.history.stage k).Carrier) (s : ℝ),
-    s ∈ Ioo (X.history.time k) (X.history.toHistory.stageEndTime k) →
-    (X.radius ^ 2)⁻¹ < metricScalarAt (X.history.toHistory.stageMetric k s) y →
-    |derivWithin (fun v => metricScalarAt (X.history.toHistory.stageMetric k v) y)
-      (Iic s) s| ≤ C.Ctime * metricScalarAt (X.history.toHistory.stageMetric k s) y ^ 2
 
 structure Inv (Cdist : ℝ≥0) (cMax Dstar εReserve : ℝ) {j : ℕ}
     (X : BlockState pBase C P g j) : Prop where

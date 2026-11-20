@@ -14387,6 +14387,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OpenCoreNeig
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OpenImage
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OpenStep
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.ActivationAdapter
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.BlockState
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.BlockStepConstruction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.BlockStepDefs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.BlockStepOfAstra
