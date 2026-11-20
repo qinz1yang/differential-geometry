@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Comparison.Toponogov.AngleKernel
+public import DifferentialGeometry.Topology.MetricSpace.AngleKernel
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.Completion
 public import DifferentialGeometry.Geometry.Neck.SpatialRegionBall
 public import DifferentialGeometry.Geometry.Neck.Spatial

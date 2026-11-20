@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Comparison.Toponogov.AngleKernel
+public import DifferentialGeometry.Topology.MetricSpace.AngleKernel
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.LimitingRadialAngle
 
 @[expose] public section

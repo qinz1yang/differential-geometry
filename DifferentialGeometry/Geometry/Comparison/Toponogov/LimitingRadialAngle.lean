@@ -5,8 +5,8 @@ public import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
 public import Mathlib.Geometry.Euclidean.Triangle
 public import Mathlib.Order.Filter.Prod
 public import Mathlib.Topology.Order.Monotone
+public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanSector
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngleOrder
-public import DifferentialGeometry.Geometry.Comparison.Toponogov.EuclideanSector
 
 @[expose] public section
 

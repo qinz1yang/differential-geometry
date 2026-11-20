@@ -2176,6 +2176,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.EllipsoidNeighborh
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanOne
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProductCoordinates
+public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanSector
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanSplit
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanThree
 public import DifferentialGeometry.Analysis.InnerProductSpace.FibrationGraphApplicationsSol
@@ -9204,8 +9205,6 @@ public import DifferentialGeometry.Geometry.Comparison.TangentComparison
 public import DifferentialGeometry.Geometry.Comparison.TangentCone
 public import DifferentialGeometry.Geometry.Comparison.TangentDimension
 public import DifferentialGeometry.Geometry.Comparison.TangentPolynomialNets
-public import DifferentialGeometry.Geometry.Comparison.Toponogov.AngleKernel
-public import DifferentialGeometry.Geometry.Comparison.Toponogov.AngleKernelCompactness
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.AngleShortening
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.AsymptoticOppositeArms
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.BoundedCrossAngle
@@ -9228,7 +9227,6 @@ public import DifferentialGeometry.Geometry.Comparison.Toponogov.Convexity
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.ConvexityBridge
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.EscapingOppositeArms
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.EscapingRadialArms
-public import DifferentialGeometry.Geometry.Comparison.Toponogov.EuclideanSector
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.FarTriangleAngles
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.HingeAlgebra
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.HingeComparison
@@ -25057,6 +25055,7 @@ public import DifferentialGeometry.Topology.Metric.SeparationMargins
 public import DifferentialGeometry.Topology.Metric.UniformMargin
 public import DifferentialGeometry.Topology.MetricSpace.AlmostMinimum
 public import DifferentialGeometry.Topology.MetricSpace.AlmostRadialPoint
+public import DifferentialGeometry.Topology.MetricSpace.AngleKernel
 public import DifferentialGeometry.Topology.MetricSpace.Annulus
 public import DifferentialGeometry.Topology.MetricSpace.AnnulusContainment
 public import DifferentialGeometry.Topology.MetricSpace.ApproximateMidpoint
