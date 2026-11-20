@@ -1,10 +1,6 @@
 module
 
-public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
-public import Mathlib.Topology.Sequences
-public import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteHinge
-public import DifferentialGeometry.Analysis.Calculus.UpperSupport.Growth
-public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
+public import DifferentialGeometry.Geometry.Exponential.ProperBalls
 
 @[expose] public section
 
@@ -63,43 +59,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [IsManifold I ∞ M] [SigmaCompactSpace M] [ConnectedSpace M] [CompleteSpace M]
-  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
-private theorem soul_riemannian_toReal (p q : M) :
-    (riemannianEDist I p q).toReal = dist p q := by
-  rw [← IsRiemannianManifold.out (I := I), edist_dist,
-    ENNReal.toReal_ofReal dist_nonneg]
-
-omit [ConnectedSpace M] in
-theorem soul_unit_minimizing_initial
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    (p q : M) (hd : 0 < dist p q) :
-    ∃ u : TangentSpace I p, g.inner p u u = 1 ∧
-      intrinsicGeodesic (I := I) g hEnorm p u (dist p q) = q := by
-  have hfin : riemannianEDist I p q ≠ ⊤ := by
-    rw [← IsRiemannianManifold.out (I := I)]
-    exact edist_ne_top p q
-  obtain ⟨v, hv, hlen⟩ := minExp_of_ne_top (I := I) g hEnorm p q hfin
-  rw [soul_riemannian_toReal (I := I)] at hlen
-  let d : ℝ := dist p q
-  let u : TangentSpace I p := d⁻¹ • v
-  have hsq : g.inner p v v = d ^ 2 := by
-    rw [← Real.sq_sqrt (gInner_self_nonneg (I := I) g p v), hlen]
-  have hu : g.inner p u u = 1 := by
-    dsimp only [u]
-    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p d⁻¹ v, hsq, ← mul_pow,
-      inv_mul_cancel₀ hd.ne', one_pow]
-  have hsmul : d • u = v := by
-    dsimp only [u]
-    rw [smul_smul, mul_inv_cancel₀ hd.ne', one_smul]
-  refine ⟨u, hu, ?_⟩
-  calc
-    _ = expMapIntrinsic (I := I) g hEnorm p (d • u) := by
-      rw [expMapIntrinsic_def]
-      exact (intrinsicGeodesic_smul (I := I) g hEnorm p u d).symm
-    _ = q := by rw [hsmul, hv]
-
 private theorem directions_close_of_remote_hinge
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hsec : ∀ y : M, metricRm04At (I := I) g y ∈
@@ -130,10 +89,10 @@ private theorem directions_close_of_remote_hinge
   obtain ⟨w, hw, hwr⟩ := soul_unit_minimizing_initial (I := I) g hEnorm q r hd
   have hminU : (riemannianEDist I p
       (intrinsicGeodesic (I := I) g hEnorm p U (dist p q))).toReal = dist p q := by
-    rw [hUq, soul_riemannian_toReal (I := I)]
+    rw [hUq, riemannianEDist_toReal_eq_dist (I := I)]
   have hfirst := complete_hinge_sq (I := I) g hEnorm hsec p U V
     (dist p q) (dist p r) ha hb hU hV hminU
-  rw [hUq, hVr, soul_riemannian_toReal (I := I)] at hfirst
+  rw [hUq, hVr, riemannianEDist_toReal_eq_dist (I := I)] at hfirst
   have htri : dist q r ≤ dist p q + dist p r := by
     simpa only [dist_comm q p] using dist_triangle q p r
   have hinner (z : TangentSpace I q) (hz : g.inner q z z = 1)
@@ -141,10 +100,10 @@ private theorem directions_close_of_remote_hinge
       g.inner q z w < -1 + 2 * eta := by
     have hminz : (riemannianEDist I q
         (intrinsicGeodesic (I := I) g hEnorm q z (dist p q))).toReal = dist p q := by
-      rw [hzp, soul_riemannian_toReal (I := I), dist_comm]
+      rw [hzp, riemannianEDist_toReal_eq_dist (I := I), dist_comm]
     have hsecond := complete_hinge_sq (I := I) g hEnorm hsec q z w
       (dist p q) (dist q r) ha hd hz hw hminz
-    rw [hzp, hwr, soul_riemannian_toReal (I := I)] at hsecond
+    rw [hzp, hwr, riemannianEDist_toReal_eq_dist (I := I)] at hsecond
     exact two_hinge_inner_lt ha hb hd heta heta1 hfar hclose htri hfirst hsecond
   have huw := hinner u hu hup
   have hvw := hinner v hv hvp
@@ -403,27 +362,6 @@ theorem exists_smooth_outward_field_at_infinity
     fun q => (hX q).2.1, fun q => (hX q).2.2⟩
 
 omit [ConnectedSpace M] in
-theorem soul_isCompact_closedBall
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    (p : M) (R : ℝ) : IsCompact (Metric.closedBall p R) := by
-  have : FiniteDimensional ℝ (TangentSpace I p) := inferInstanceAs (FiniteDimensional ℝ E)
-  have : ProperSpace (TangentSpace I p) := FiniteDimensional.proper_real _
-  have hcompact := (isCompact_closedBall (0 : TangentSpace I p) R).image
-    (expMapIntrinsic_continuous (I := I) g hEnorm p)
-  apply hcompact.of_isClosed_subset Metric.isClosed_closedBall
-  intro q hq
-  have hfin : riemannianEDist I p q ≠ ⊤ := by
-    rw [← IsRiemannianManifold.out (I := I)]
-    exact edist_ne_top p q
-  obtain ⟨v, hv, hlen⟩ := minExp_of_ne_top (I := I) g hEnorm p q hfin
-  refine ⟨v, ?_, hv⟩
-  have hn := hEnorm p v
-  rw [← ofReal_norm] at hn
-  have hn' := (ENNReal.ofReal_eq_ofReal_iff (norm_nonneg v) (Real.sqrt_nonneg _)).mp hn
-  rw [Metric.mem_closedBall, dist_zero_right, hn', hlen, soul_riemannian_toReal (I := I)]
-  simpa only [Metric.mem_closedBall, dist_comm] using hq
-
-omit [ConnectedSpace M] in
 theorem exists_globalIntegralCurve_of_bounded
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (V : Cₛ^∞⟮I; E, TangentSpace I⟯) (C : ℝ) (hC : 0 ≤ C)
@@ -512,7 +450,7 @@ theorem exists_smooth_distance_upper_support_of_dist_pos
   obtain ⟨v, hv, hlen⟩ := minExp_of_ne_top (I := I) g hEnorm p q hfin
   change intrinsicGeodesic (I := I) g hEnorm p v 1 = q at hv
   have hlen' : Real.sqrt (g.inner p v v) = dist p q := by
-    simpa only [soul_riemannian_toReal (I := I)] using hlen
+    simpa only [riemannianEDist_toReal_eq_dist (I := I)] using hlen
   have hvpos : 0 < g.inner p v v := Real.sqrt_pos.mp (hlen'.symm ▸ hpq)
   have hs := smooth_distance_upper_support_of_minimizing_exp (I := I) g hEnorm p v hvpos
     (by rw [hv]; exact hlen)
@@ -528,7 +466,7 @@ theorem exists_smooth_distance_upper_support_of_dist_pos
   obtain ⟨ρ, hρ, hval, hupper, hgrad⟩ := hs
   let u : TangentSpace I q := -(dist p q)⁻¹ • w
   refine ⟨ρ, u, hρ, hval, ?_, ?_, ?_, ?_⟩
-  · simpa only [soul_riemannian_toReal (I := I)] using hupper
+  · simpa only [riemannianEDist_toReal_eq_dist (I := I)] using hupper
   · dsimp only [u]
     rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I), hspeed, neg_sq, ← mul_pow,
       inv_mul_cancel₀ hpq.ne', one_pow]

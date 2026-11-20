@@ -11153,6 +11153,7 @@ public import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.Pullba
 public import DifferentialGeometry.Geometry.Exponential.NormalGeodesicVariation
 public import DifferentialGeometry.Geometry.Exponential.NormalTube
 public import DifferentialGeometry.Geometry.Exponential.PathLifting
+public import DifferentialGeometry.Geometry.Exponential.ProperBalls
 public import DifferentialGeometry.Geometry.Exponential.QuasiIsometry
 public import DifferentialGeometry.Geometry.Exponential.Radial
 public import DifferentialGeometry.Geometry.Exponential.RadialFlat

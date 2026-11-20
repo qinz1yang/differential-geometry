@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.FarTriangleAngles
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.MinimizingRay
+public import DifferentialGeometry.Geometry.Exponential.ProperBalls
 
 @[expose] public section
 
