@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Complex.Circle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelPoints
+public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.CliffordCoordinates
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.GroupWithZero.Defs
@@ -46,10 +47,6 @@ open scoped Manifold ContDiff Topology
 universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
-
-theorem eq_of_norm_eq_of_unitOf_eq {z z' : ℂ} (hn : ‖z‖ = ‖z'‖) (hu : unitOf z = unitOf z') :
-    z = z' := by
-  rw [← norm_smul_unitOf z, ← norm_smul_unitOf z', hn, hu]
 
 namespace ElementaryPresentation
 

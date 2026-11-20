@@ -186,6 +186,10 @@ theorem norm_smul_unitOf (z : ℂ) : (‖z‖ : ℝ) • (unitOf z : ℂ) = z :=
   · simp [hz]
   · rw [coe_unitOf hz, smul_smul, mul_inv_cancel₀ (norm_ne_zero_iff.mpr hz), one_smul]
 
+theorem eq_of_norm_eq_of_unitOf_eq {z z' : ℂ} (hn : ‖z‖ = ‖z'‖) (hu : unitOf z = unitOf z') :
+    z = z' := by
+  rw [← norm_smul_unitOf z, ← norm_smul_unitOf z', hn, hu]
+
 theorem unitOf_smul {r : ℝ} (hr : 0 < r) (v : Circle) : unitOf (r • (v : ℂ)) = v := by
   have hne : r • (v : ℂ) ≠ 0 := smul_ne_zero hr.ne' (Circle.coe_ne_zero v)
   apply Circle.ext
