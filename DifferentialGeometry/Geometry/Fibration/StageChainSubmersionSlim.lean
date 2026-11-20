@@ -4,7 +4,9 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.StageRankCompariso
 public import DifferentialGeometry.Geometry.Fibration.StageChainChartSlim
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdpBlocks
 public import DifferentialGeometry.Geometry.Fibration.StageChainLater
-public import DifferentialGeometry.Geometry.Fibration.StageChainSubmersionInputsApplications
+public import DifferentialGeometry.Geometry.Metric.CloudManifoldTangent
+public import DifferentialGeometry.Geometry.Fibration.StageChainSubmersionInputs
+public import DifferentialGeometry.Analysis.LinearAlgebra.Rank
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 public import DifferentialGeometry.Analysis.Calculus.Manifold.ChainRule
