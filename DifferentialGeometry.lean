@@ -20618,6 +20618,7 @@ public import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
 public import DifferentialGeometry.Geometry.Metric.SmoothSubbundle
 public import DifferentialGeometry.Geometry.Metric.SmoothTangentScaling
 public import DifferentialGeometry.Geometry.Metric.SolutionBasic
+public import DifferentialGeometry.Geometry.Metric.SolutionBasic.Defs
 public import DifferentialGeometry.Geometry.Metric.SourceCoefficients
 public import DifferentialGeometry.Geometry.Metric.SourcePartialCoordinates
 public import DifferentialGeometry.Geometry.Metric.SourceTangent
@@ -29332,6 +29333,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BallNeckReparameterizationApplications
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BallReplacement
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base.Defs
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BasicModels
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryCappingCapAvoidance
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryCappingCommutation

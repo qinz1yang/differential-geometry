@@ -1,13 +1,13 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.SolutionBasic.Defs
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
-public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 public import DifferentialGeometry.Geometry.Metric.Path.Composition
 public import DifferentialGeometry.Topology.Metric.CompactUniformity
 public import DifferentialGeometry.Geometry.Metric.Family.Defs
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -29,12 +29,6 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M]
 
-abbrev RicciSectionFamily : Type _ :=
-  Real -> DifferentialGeometry.Geometry.Curvature.Tensor02Section (I := I) (M := M)
-
-abbrev RicciAtFamily : Type _ :=
-  Real -> (x : M) -> DifferentialGeometry.Geometry.Curvature.Tensor02At (I := I) (M := M) x
-
 namespace RicciAtFamily
 
 end RicciAtFamily
@@ -45,36 +39,7 @@ end RicciSectionFamily
 
 variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 
-structure SolutionFamily where
-  metric : Real -> SmoothRiemannianMetric I M
-
 namespace SolutionFamily
-
-noncomputable def connection
-    (G : SolutionFamily (I := I) (M := M)) :
-    Real -> CovariantDerivative I E (TangentSpace I : M -> Type _) :=
-  fun t => DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
-             (G.metric t)
-
-noncomputable def ricciAt
-    (G : SolutionFamily (I := I) (M := M)) :
-    RicciAtFamily (I := I) (M := M) :=
-  fun t x => metricRicciAt (I := I) (M := M) (G.metric t) x
-
-noncomputable def scalar
-    (G : SolutionFamily (I := I) (M := M)) :
-    Real -> M -> Real :=
-  fun t x => metricScalarAt (I := I) (M := M) (G.metric t) x
-
-noncomputable def rm04
-    (G : SolutionFamily (I := I) (M := M)) :
-    Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M) :=
-  fun t => metricRm04 (I := I) (M := M) (G.metric t)
-
-noncomputable def ricci
-    (G : SolutionFamily (I := I) (M := M)) :
-    RicciSectionFamily (I := I) (M := M) :=
-  fun t => metricRicci (I := I) (M := M) (G.metric t)
 
 omit [SigmaCompactSpace M] in
 @[simp] theorem ricci_apply
