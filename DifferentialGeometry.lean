@@ -5735,6 +5735,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic.G
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic.Interpolation
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Defs
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Inclusion
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.InclusionSmooth
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Product
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.ScalarContinuous
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.ScalarContinuousInjective

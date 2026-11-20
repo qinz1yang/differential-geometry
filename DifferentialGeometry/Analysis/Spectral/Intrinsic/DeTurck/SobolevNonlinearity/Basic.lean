@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nemytskii.LocallyLipschitzTruncation
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.SobolevNonlinearity.RemainderDifferenceBounds
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Equivalence.Norm
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.InclusionSmooth
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.SlotSwapEquivariance
 public import DifferentialGeometry.Analysis.Calculus.Retraction.DenseLipschitz
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.TameLipschitz.CoefficientDifference
@@ -520,16 +521,6 @@ theorem smoothRemainderDiff_ballLipschitz_sobolev_dataWeighted_of_symm
     _ ≤ Ca * (((a : ℝ) + 1) * (Ccol * rhs)) :=
         mul_le_mul_of_nonneg_left hDsum_le hCa_nn
     _ = Ca * (((a : ℝ) + 1) * Ccol) * rhs := by ring
-
-omit [BoundarylessManifold I M] in
-theorem tensorHsInclusion_smoothCcToTensorHs (g₀ : SmoothRiemannianMetric I M)
-    {τ σ : ℝ} (hτσ : τ ≤ σ) (T : SmoothCcTensor g₀ 0 2) :
-    tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2) hτσ
-        (smoothCcToTensorHs (I := I) (M := M) g₀ σ T) =
-      smoothCcToTensorHs (I := I) (M := M) g₀ τ T := by
-  refine TensorHs.ext ?_
-  funext i
-  rw [tensorHsInclusion_coeff_apply, smoothCcToTensorHs_coeff, smoothCcToTensorHs_coeff]
 
 omit [BoundarylessManifold I M] in
 theorem tensorHsInclusion_deTurckSmoothN (g₀ g_bg : SmoothRiemannianMetric I M)
