@@ -73,12 +73,6 @@ theorem isLocalDiffeomorphAt_prodMap_id {g : ℝ → ℝ} {y : S2} {s : ℝ}
     IsLocalDiffeomorphAt CM CM ∞ (Prod.map id g) (y, s) :=
   ((Diffeomorph.refl (𝓡 2) S2 ∞).isLocalDiffeomorph y).prodMap hg
 
-theorem isLocalDiffeomorphAt_affine_line (a b : ℝ) (ha : a ≠ 0) (s : ℝ) :
-    IsLocalDiffeomorphAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ (fun t : ℝ => a * t + b) s := by
-  refine DifferentialGeometry.Analysis.isLocalDiffeomorphAt_real isOpen_univ
-    ((contDiff_const.mul contDiff_id).add contDiff_const).contDiffOn (mem_univ s) ha ?_
-  simpa using ((hasDerivAt_id s).const_mul a).add_const b
-
 def dihedralReflectionZero : CylinderIsometry :=
   (LinearIsometryEquiv.neg ℝ, AffineIsometryEquiv.pointReflection ℝ (0 : ℝ))
 
@@ -384,7 +378,7 @@ theorem isLocalDiffeomorphAt_projection_right {y : S2} {s : ℝ}
   have hd := Icc_subset_dihedralDomain (Ioo_subset_Icc_self hs₀)
   have hshift : IsLocalDiffeomorphAt CM CM ∞ (Prod.map id (fun t : ℝ => 1 * t + -(1 / 2)))
       (y, s) :=
-    isLocalDiffeomorphAt_prodMap_id (isLocalDiffeomorphAt_affine_line 1 _ one_ne_zero s)
+    isLocalDiffeomorphAt_prodMap_id (DifferentialGeometry.Analysis.isLocalDiffeomorphAt_affine 1 _ one_ne_zero s)
   have hcore : IsLocalDiffeomorphAt CM (𝓡 3) ∞ (fun p : SpatialNeckCylinder => D.core p.1 p.2)
       (Prod.map id (fun t : ℝ => 1 * t + -(1 / 2)) (y, s)) := by
     have e : Prod.map id (fun t : ℝ => 1 * t + -(1 / 2)) (y, s) = (y, s - 1 / 2) :=
@@ -513,7 +507,7 @@ theorem isLocalDiffeomorphAt_projection_fundamental {y : S2} {s : ℝ}
           (Prod.map (DifferentialGeometry.Geometry.sphereDiffeo (n := 2)
             (LinearIsometryEquiv.neg ℝ)) (fun t : ℝ => -1 * t + 0)) (y, -(1 / 4)) :=
         isLocalDiffeomorphAt_cylinder_reparam _
-          (isLocalDiffeomorphAt_affine_line (-1) 0 (by norm_num) _)
+          (DifferentialGeometry.Analysis.isLocalDiffeomorphAt_affine (-1) 0 (by norm_num) _)
       refine isLocalDiffeomorphAt_of_invariant hN (fun p => ?_) ?_
       · have hp : Prod.map (DifferentialGeometry.Geometry.sphereDiffeo (n := 2)
             (LinearIsometryEquiv.neg ℝ)) (fun t : ℝ => -1 * t + 0) p = (-p.1, -p.2) :=
@@ -535,7 +529,7 @@ theorem isLocalDiffeomorph_projection : IsLocalDiffeomorph CM (𝓡 3) ∞ D.pro
   have h1 := Int.floor_le (s + 1 / 4)
   have h2 := Int.lt_floor_add_one (s + 1 / 4)
   have hT : IsLocalDiffeomorphAt CM CM ∞ (Prod.map id (fun t : ℝ => 1 * t + -(n : ℝ))) (y, s) :=
-    isLocalDiffeomorphAt_prodMap_id (isLocalDiffeomorphAt_affine_line 1 _ one_ne_zero s)
+    isLocalDiffeomorphAt_prodMap_id (DifferentialGeometry.Analysis.isLocalDiffeomorphAt_affine 1 _ one_ne_zero s)
   have hTp : ∀ p : SpatialNeckCylinder, Prod.map id (fun t : ℝ => 1 * t + -(n : ℝ)) p =
       (p.1, p.2 + ((-n : ℤ) : ℝ)) := by
     intro p

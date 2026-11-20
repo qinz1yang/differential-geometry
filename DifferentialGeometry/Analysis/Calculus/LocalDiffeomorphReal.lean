@@ -29,4 +29,10 @@ theorem isLocalDiffeomorphAt_real {f : ℝ → ℝ} {U : Set ℝ} (hU : IsOpen U
   rw [hL]
   exact hD.hasFDerivAt.hasMFDerivAt
 
+theorem isLocalDiffeomorphAt_affine (a b : ℝ) (ha : a ≠ 0) (s : ℝ) :
+    IsLocalDiffeomorphAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ (fun t : ℝ => a * t + b) s := by
+  refine isLocalDiffeomorphAt_real isOpen_univ
+    ((contDiff_const.mul contDiff_id).add contDiff_const).contDiffOn (mem_univ s) ha ?_
+  simpa using ((hasDerivAt_id s).const_mul a).add_const b
+
 end DifferentialGeometry.Analysis

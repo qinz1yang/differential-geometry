@@ -27,17 +27,3 @@ theorem exists_owner {M : Type v} [TopologicalSpace M] [ConnectedSpace M]
   (D.exists_unique_owner f hf).exists
 
 end DifferentialGeometry.Topology.ThreeManifold.CompactCarrier.Components
-
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.BoundaryTori
-
-variable {C : CompactCarrier.{u}} {n : ℕ} (T : BoundaryTori C n)
-
-theorem exists_unique_owner (D : C.Components) (j : Fin n) :
-    ∃! i : Fin D.count, range (T.torusMap j) ⊆ D.piece i :=
-  D.exists_unique_owner (T.torusMap j) (T.torusMap_smooth j).continuous
-
-theorem exists_owner (D : C.Components) (j : Fin n) :
-    ∃ i : Fin D.count, range (T.torusMap j) ⊆ D.piece i :=
-  (T.exists_unique_owner D j).exists
-
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.BoundaryTori

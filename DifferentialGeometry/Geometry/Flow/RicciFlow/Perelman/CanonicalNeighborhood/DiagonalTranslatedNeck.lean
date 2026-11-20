@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Cylinder.CenteredCylinderMetric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderScalarFromConnection
+public import DifferentialGeometry.Geometry.Metric.Cylinder.CylinderAxialNormalization
 public import DifferentialGeometry.Geometry.Metric.Pullback.LocalComposition
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 public import DifferentialGeometry.Topology.ProjectiveSpace.SphereHalfTurnFrame
@@ -109,7 +109,7 @@ theorem exists_strongNeck_diagonal_projection_translate
   have hscalar : S.scalar 0 (d (cylinderDiagonalQuotientMap (p, a))) = 1 := by
     have hh := metricScalarAt_localPull (S.base.metric 0) j hj (p, 0)
     rw [hlocal 0 le_rfl, Metric.Cylinder.scalarOneShrinkingCylinderMetric_zero,
-      doubleSphereCylinderMetric_scalar_native] at hh
+      DifferentialGeometry.Geometry.Metric.Cylinder.doubleSphereCylinderMetric_scalar] at hh
     change metricScalarAt (S.base.metric 0) (d (cylinderDiagonalQuotientMap (p, a))) = 1
     simpa only [j, Function.comp_apply, Metric.Cylinder.cylinderLineTranslation_apply, zero_add] using hh.symm
   have hQ : 0 < S.scalar 0 (d (cylinderDiagonalQuotientMap (p, a))) := by rw [hscalar]; norm_num

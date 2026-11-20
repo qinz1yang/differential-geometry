@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Co
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StrongNeckModel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardForwardNeck
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ComparisonTimeJets
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderScalarFromConnection
+public import DifferentialGeometry.Geometry.Metric.Cylinder.CylinderAxialNormalization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderTimeErrorJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylindricalComparisonRestriction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.StrongNeck
@@ -779,7 +779,7 @@ private theorem asymptoticCylinder_eventually_isStrongNeckCenter
       hmetric 1 (by norm_num)
   have hscalar : metricScalarAt L.metric L.basepoint = 1 := by
     have hcross := metricScalar_cross L.metric e (yStar, 0)
-    rw [hzero, hmarked, doubleSphereCylinderMetric_scalar_native] at hcross
+    rw [hzero, hmarked, DifferentialGeometry.Geometry.Metric.Cylinder.doubleSphereCylinderMetric_scalar] at hcross
     exact hcross.symm
   filter_upwards [backwardCylinderLimit_eventually_strongNeckWitness F tau htau q Phi C
     hcanonical hscalar h hconvergence e yStar hmarked hmetric epsilon hepsilon hepsilon_one]
@@ -907,7 +907,7 @@ theorem backwardCylinderLimit_eventually_strongNeck_with_map
     simpa only [hzero, Geometry.Metric.Cylinder.scalarOneShrinkingCylinderMetric_zero] using hemetric 0 le_rfl
   have hscalar : metricScalarAt L.metric L.basepoint = 1 := by
     have hh := metricScalar_cross L.metric e (z.1, 0)
-    rw [hterminal, hmarked, doubleSphereCylinderMetric_scalar_native] at hh
+    rw [hterminal, hmarked, DifferentialGeometry.Geometry.Metric.Cylinder.doubleSphereCylinderMetric_scalar] at hh
     exact hh.symm
   refine ⟨hmarked, hmap, ?_⟩
   intro eps heps hsmall

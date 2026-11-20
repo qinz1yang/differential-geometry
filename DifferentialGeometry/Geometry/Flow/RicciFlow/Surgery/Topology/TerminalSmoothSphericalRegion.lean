@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Smoo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalSphericalRegion
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
 public import DifferentialGeometry.Topology.ThreeManifold.SphericalRegion
+public import DifferentialGeometry.Topology.ThreeManifold.OpenSphericalRegion
 
 @[expose] public section
 
@@ -109,34 +110,6 @@ end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
-
-theorem exists_smoothSphericalRegion_of_isOpen_isCompact_isConnected
-    {P : OrientedThreeStage.{u}} {R : Set P.Carrier}
-    (hRopen : IsOpen R) (hRcompact : IsCompact R) (hRconn : IsConnected R) :
-    ∃ S : SmoothSphericalRegion P,
-      S.region = R ∧ IsEmpty S.Boundary ∧ S.interiorImage = R := by
-  let _ : ChartedSpace (EuclideanHalfSpace 3) R := subsetChartedSpace R hRopen
-  let _ : IsManifold (𝓡∂ 3) ∞ R := subsetIsManifold R hRopen
-  have hRinduced : IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞
-      (Subtype.val : R → P.Carrier) := subset_inclusion_isSmoothEmbedding R hRopen
-  have hRboundary : (𝓡∂ 3).boundary R = ∅ := subset_boundary_eq_empty R hRopen
-  have hRinterior : (𝓡∂ 3).interior R = (univ : Set R) := by
-    have h := ModelWithCorners.interior_union_boundary_eq_univ (I := 𝓡∂ 3) (M := R)
-    simpa only [hRboundary, union_empty] using h
-  have hRimage : (Subtype.val : R → P.Carrier) '' (𝓡∂ 3).interior R = R := by
-    rw [hRinterior, image_univ, Subtype.range_coe]
-  let S : SmoothSphericalRegion P :=
-    { region := R
-      compact := hRcompact
-      connected := hRconn
-      induced := hRinduced
-      interior_connected := hRimage.symm ▸ hRconn
-      Boundary := Empty
-      sphere := fun b => isEmptyElim b
-      sphere_smooth := fun b => isEmptyElim b
-      sphere_disjoint := fun b => isEmptyElim b
-      boundary_eq := by simp only [hRboundary, iUnion_of_empty] }
-  exact ⟨S, rfl, inferInstance, hRimage⟩
 
 namespace OrientedThreeStage.IncomingSlab
 

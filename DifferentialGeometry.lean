@@ -16085,7 +16085,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderCoverEvolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderCoverScalarNormalization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderDeckRepresentation
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderScalarFromConnection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderScalarNormalization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderTimeErrorJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderTimeJetStability
@@ -30812,6 +30811,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.NestedBallRecapping
 public import DifferentialGeometry.Topology.ThreeManifold.NoncompactVanishingFrontier
 public import DifferentialGeometry.Topology.ThreeManifold.NoncompactVanishingNucleus
 public import DifferentialGeometry.Topology.ThreeManifold.NormalizedUncapping
+public import DifferentialGeometry.Topology.ThreeManifold.OpenSphericalRegion
 public import DifferentialGeometry.Topology.ThreeManifold.OrientationDegree
 public import DifferentialGeometry.Topology.ThreeManifold.OrientationParity
 public import DifferentialGeometry.Topology.ThreeManifold.OrientedChartNeighborhood
