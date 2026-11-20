@@ -2,8 +2,8 @@ module
 
 public import Mathlib.Data.Nat.Find
 public import DifferentialGeometry.Geometry.Comparison.PairedChartQuality
-public import DifferentialGeometry.Geometry.Comparison.PairedAngleDimension
-public import DifferentialGeometry.Geometry.Comparison.PairedAngleReindex
+public import DifferentialGeometry.Geometry.Comparison.PairedDistanceLocalOpenness
+public import DifferentialGeometry.Geometry.Comparison.PairedAngleComparison
 public import DifferentialGeometry.Geometry.Comparison.RankOneComparison
 
 @[expose] public section

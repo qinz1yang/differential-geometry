@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.CurvatureWeakening
-public import DifferentialGeometry.Geometry.Comparison.PairedAngleDimension
+public import DifferentialGeometry.Geometry.Comparison.PairedDistanceLocalOpenness
 
 @[expose] public section
 

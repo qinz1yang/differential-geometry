@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Comparison.PairedAngleDimension
+public import DifferentialGeometry.Geometry.Comparison.PairedDistanceLocalOpenness
 public import DifferentialGeometry.Geometry.Comparison.RankExclusionChart
 public import DifferentialGeometry.Topology.MetricSpace.SegmentNeighborhood
 
