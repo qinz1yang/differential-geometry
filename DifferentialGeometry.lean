@@ -29582,7 +29582,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopRawRim
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopRawSublevel
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopRegion
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopRegionCore
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopRegionInteriors
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopRimProduct
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopShell

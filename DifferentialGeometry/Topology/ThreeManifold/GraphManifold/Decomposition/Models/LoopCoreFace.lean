@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateParts
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BasicModels
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopComplement
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopRegion
 public import DifferentialGeometry.Topology.Sublevel
 public import DifferentialGeometry.Geometry.Boundary.EmbeddingFrontier
 public import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
@@ -53,15 +54,15 @@ theorem loopComplementFaceMap_range : range loopComplementFaceMap = loopCompleme
     obtain ⟨t, rfl⟩ := hq
     exact ⟨t, rfl⟩
 
-theorem loopComplementFaceMap_embedding : Topology.IsEmbedding loopComplementFaceMap :=
+private theorem loopComplementFaceMap_embedding : Topology.IsEmbedding loopComplementFaceMap :=
   loopComplementVertex.isClosedEmbedding_map.isEmbedding.comp
     (solidTorusBoundary.{0}.torusMap_isEmbedding 0)
 
-def loopComplementFaceModel : loopComplementFace ≃ₜ Circle × Circle :=
+@[no_expose] def loopComplementFaceModel : loopComplementFace ≃ₜ Circle × Circle :=
   (Homeomorph.setCongr loopComplementFaceMap_range.symm).trans
     loopComplementFaceMap_embedding.toHomeomorph.symm
 
-theorem loopComplementFace_frontier :
+private theorem loopComplementFace_frontier :
     loopComplementFace = frontier (range loopComplementVertex.map) := by
   exact image_boundary_eq_frontier_of_fullRank_closedEmbedding
     loopComplementVertex.map loopComplementVertex.smooth
@@ -149,5 +150,39 @@ theorem loopComplementFace_height :
   rw [hsub, hlev] at hfr
   rw [loopComplementFace_frontier, loopComplementVertex_range]
   exact hfr
+
+theorem loopCircleRegion_core_inter :
+    loopCircleRegion ∩ Set.range loopComplementVertex.map = loopComplementFace := by
+  ext p
+  rw [loopComplementFace_height]
+  constructor
+  · rintro ⟨hr, hc⟩
+    rw [loopCircleRegion_shell_fills] at hr
+    rcases hr with hs | hf
+    · rw [loopComplementVertex_range] at hc
+      exact le_antisymm hs.2 hc
+    · obtain ⟨b, q, hq, rfl⟩ := mem_iUnion.mp hf
+      have hsource : q ∈ (standardLoopBallHandleCycle.rimChart
+          ⟨0, standardLoopBallHandleCycle.len_pos⟩ b).source :=
+        (standardLoopBallHandleCycle.rim_source _ b).mpr (loopCornerFill_source hq.2)
+      exact False.elim (Set.disjoint_left.mp (loopRim_core_disjoint b)
+        ((standardLoopBallHandleCycle.rimChart
+          ⟨0, standardLoopBallHandleCycle.len_pos⟩ b).map_source hsource) hc)
+  · intro hp
+    constructor
+    · rw [loopCircleRegion_shell_fills]
+      exact Or.inl ⟨by rw [hp]; norm_num, le_of_eq hp⟩
+    · rw [loopComplementVertex_range]
+      exact hp.ge
+
+theorem loopCircleRegion_core_disjoint :
+    Disjoint (interior loopCircleRegion) (interior (Set.range loopComplementVertex.map)) := by
+  apply Set.disjoint_left.mpr
+  intro p hr hc
+  have hf : p ∈ loopComplementFace := by
+    rw [← loopCircleRegion_core_inter]
+    exact ⟨interior_subset hr, interior_subset hc⟩
+  rw [loopComplementFace_frontier] at hf
+  exact hf.2 hc
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
