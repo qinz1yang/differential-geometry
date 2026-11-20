@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelChartApplications
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelChart
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelSlice
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelTransportApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftBound

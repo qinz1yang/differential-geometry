@@ -8682,7 +8682,6 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ExhaustionAppl
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteJacobiChart
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteNormalChart
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelChart
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelChartApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelDefs
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelSlice
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelSliceApplications
