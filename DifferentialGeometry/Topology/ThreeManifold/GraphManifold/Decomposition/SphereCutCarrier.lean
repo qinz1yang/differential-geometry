@@ -48,7 +48,7 @@ def sphereCutSet (c : Fin 1 → PartialDiffeomorph sphereSignedCollarModel W.mod
 abbrev SphereCutSpace (c : Fin 1 → PartialDiffeomorph sphereSignedCollarModel W.model
     (ClosureSphere.{u} × ℝ) W.Carrier ∞) := sphereCutSet c
 
-theorem sphereCutOutside_closed (c : Fin 1 → PartialDiffeomorph sphereSignedCollarModel W.model
+private theorem sphereCutOutside_closed (c : Fin 1 → PartialDiffeomorph sphereSignedCollarModel W.model
     (ClosureSphere.{u} × ℝ) W.Carrier ∞) (hs : ∀ j, (c j).source = sphereSignedCollarSource) :
     IsClosed (sphereCutOutside c) := by
   apply IsOpen.isClosed_compl
@@ -63,7 +63,7 @@ theorem sphereCutOutside_closed (c : Fin 1 → PartialDiffeomorph sphereSignedCo
   change -1 < p.2 ∧ p.2 < 1
   constructor <;> linarith [hp.2.1, hp.2.2]
 
-theorem sphereCutBand_continuousOn
+private theorem sphereCutBand_continuousOn
     (c : Fin 1 → PartialDiffeomorph sphereSignedCollarModel W.model
       (ClosureSphere.{u} × ℝ) W.Carrier ∞)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource) (j : Fin 1) (b : Bool) :
@@ -93,7 +93,7 @@ theorem sphereCutBand_continuousOn
   exact ((c j).contMDiffOn.continuousOn.comp hp.continuousOn hmap).prodMk
     htag.continuousOn
 
-theorem sphereCutSet_compact (c : Fin 1 → PartialDiffeomorph sphereSignedCollarModel W.model
+private theorem sphereCutSet_compact (c : Fin 1 → PartialDiffeomorph sphereSignedCollarModel W.model
     (ClosureSphere.{u} × ℝ) W.Carrier ∞) (hs : ∀ j, (c j).source = sphereSignedCollarSource) :
     IsCompact (sphereCutSet c) := by
   apply IsCompact.union
@@ -145,15 +145,6 @@ theorem sphereCutFold_continuous
       (ClosureSphere.{u} × ℝ) W.Carrier ∞) :
     Continuous (sphereCutFold c) := continuous_subtype_val.fst
 
-theorem sphereCutFold_isQuotientMap
-    (c : Fin 1 → PartialDiffeomorph sphereSignedCollarModel W.model
-      (ClosureSphere.{u} × ℝ) W.Carrier ∞)
-    (hs : ∀ j, (c j).source = sphereSignedCollarSource) :
-    _root_.Topology.IsQuotientMap (sphereCutFold c) := by
-  let : CompactSpace (SphereCutSpace c) := sphereCutCompactSpace c hs
-  exact (sphereCutFold_continuous c).isClosedMap.isQuotientMap
-    (sphereCutFold_continuous c) (sphereCut_projection_surjective c)
-
 def sphereCutZero
     (c : Fin 1 → PartialDiffeomorph sphereSignedCollarModel W.model
       (ClosureSphere.{u} × ℝ) W.Carrier ∞)
@@ -179,7 +170,7 @@ theorem sphereCutZero_ne
   simp [sphereCutZero, sphereCutBand, sphereCutTag, sphereCutSign, hc] at he
   norm_num at he
 
-theorem sphereCutOutside_coordinate
+private theorem sphereCutOutside_coordinate
     (c : Fin 1 → PartialDiffeomorph sphereSignedCollarModel W.model
       (ClosureSphere.{u} × ℝ) W.Carrier ∞)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
@@ -208,7 +199,7 @@ theorem sphereCutOutside_coordinate
       exact mem_iUnion.mpr ⟨j, p, ⟨mem_univ _, h⟩, rfl⟩
   exact not_congr hi
 
-theorem sphereCutTag_zero_of_ge (j : Fin 1) (b : Bool) {s : ℝ} (hs : 1 / 2 ≤ s) :
+private theorem sphereCutTag_zero_of_ge (j : Fin 1) (b : Bool) {s : ℝ} (hs : 1 / 2 ≤ s) :
     sphereCutTag j b s = 0 := by
   ext i
   simp [sphereCutTag, sphereCutSign, seamCut_of_ge hs]
@@ -245,16 +236,7 @@ def sphereCutHalfLift
   ⟨sphereCutBand c j b (p.val.1, p.val.2.val 0),
     sphereCutBand_mem_of_height c hs hd j b _ (p.val.2.property) p.property⟩
 
-theorem sphereCutHalfLift_fold
-    (c : Fin 1 → PartialDiffeomorph sphereSignedCollarModel W.model
-      (ClosureSphere.{u} × ℝ) W.Carrier ∞)
-    (hs : ∀ j, (c j).source = sphereSignedCollarSource)
-    (hd : Pairwise fun i j => Disjoint (c i).target (c j).target)
-    (j : Fin 1) (b : Bool) (p : sphereHalfCollarSource) :
-    sphereCutFold c (sphereCutHalfLift c hs hd j b p) =
-      c j (p.val.1, sphereCutSign b (p.val.2.val 0)) := rfl
-
-theorem sphereCutZero_continuous
+private theorem sphereCutZero_continuous
     (c : Fin 1 → PartialDiffeomorph sphereSignedCollarModel W.model
       (ClosureSphere.{u} × ℝ) W.Carrier ∞)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource) (j : Fin 1) (b : Bool) :
@@ -265,7 +247,7 @@ theorem sphereCutZero_continuous
   intro t
   exact ⟨mem_univ _, le_rfl, by norm_num1⟩
 
-theorem sphereCutZero_injective
+private theorem sphereCutZero_injective
     (c : Fin 1 → PartialDiffeomorph sphereSignedCollarModel W.model
       (ClosureSphere.{u} × ℝ) W.Carrier ∞)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource) (j : Fin 1) (b : Bool) :
@@ -280,18 +262,11 @@ theorem sphereCutZero_injective
     norm_num
   exact congrArg Prod.fst ((c j).toOpenPartialHomeomorph.injOn (hz t) (hz t') hh)
 
-theorem sphereCutZero_isClosedEmbedding
-    (c : Fin 1 → PartialDiffeomorph sphereSignedCollarModel W.model
-      (ClosureSphere.{u} × ℝ) W.Carrier ∞)
-    (hs : ∀ j, (c j).source = sphereSignedCollarSource) (j : Fin 1) (b : Bool) :
-    _root_.Topology.IsClosedEmbedding (sphereCutZero c j b) :=
-  (sphereCutZero_continuous c hs j b).isClosedEmbedding (sphereCutZero_injective c hs j b)
-
 abbrev SphereCutSignedCollars (W : CompactCarrier.{u}) :=
   Fin 1 → PartialDiffeomorph sphereSignedCollarModel W.model
     (ClosureSphere.{u} × ℝ) W.Carrier ∞
 
-theorem sphereCutBand_source (c : SphereCutSignedCollars W)
+private theorem sphereCutBand_source (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource) (j : Fin 1) (b : Bool)
     (p : ClosureSphere.{u} × ℝ) (hp : p ∈ (univ : Set ClosureSphere.{u}) ×ˢ Icc (0 : ℝ) (1 / 2)) :
     (p.1, sphereCutSign b p.2) ∈ (c j).source := by
@@ -301,7 +276,7 @@ theorem sphereCutBand_source (c : SphereCutSignedCollars W)
   cases b <;> simp only [sphereCutSign, Bool.false_eq_true, ↓reduceIte] <;>
     constructor <;> linarith [hp.2.1, hp.2.2]
 
-theorem sphereCutBand_injOn (c : SphereCutSignedCollars W)
+private theorem sphereCutBand_injOn (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource) (j : Fin 1) (b : Bool) :
     InjOn (sphereCutBand c j b) ((univ : Set ClosureSphere.{u}) ×ˢ Icc (0 : ℝ) (1 / 2)) := by
   intro p hp q hq h
@@ -313,17 +288,11 @@ theorem sphereCutBand_injOn (c : SphereCutSignedCollars W)
   have hz := congrArg Prod.snd hc
   cases b <;> simpa only [sphereCutSign, Bool.false_eq_true, ↓reduceIte, neg_inj] using hz
 
-def sphereCutCompactBand (c : SphereCutSignedCollars W) (a : Fin 1 × Bool) :
+private def sphereCutCompactBand (c : SphereCutSignedCollars W) (a : Fin 1 × Bool) :
     Set (W.Carrier × (Fin 1 → ℝ)) :=
   sphereCutBand c a.1 a.2 '' ((univ : Set ClosureSphere.{u}) ×ˢ Icc (0 : ℝ) (1 / 2))
 
-theorem sphereCutCompactBand_compact (c : SphereCutSignedCollars W)
-    (hs : ∀ j, (c j).source = sphereSignedCollarSource) (a : Fin 1 × Bool) :
-    IsCompact (sphereCutCompactBand c a) :=
-  (isCompact_univ.prod isCompact_Icc).image_of_continuousOn
-    (sphereCutBand_continuousOn c hs a.1 a.2)
-
-theorem sphereCutCompactBand_disjoint (c : SphereCutSignedCollars W)
+private theorem sphereCutCompactBand_disjoint (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target) :
     Pairwise fun a a' : Fin 1 × Bool =>
@@ -361,7 +330,7 @@ theorem sphereCutCompactBand_disjoint (c : SphereCutSignedCollars W)
       by rw [hbase]; exact (c a'.1).map_source hqS
     exact disjoint_left.mp (hd hj) ((c a.1).map_source hpS) ht
 
-theorem sphereCutBand_exterior_height (c : SphereCutSignedCollars W)
+private theorem sphereCutBand_exterior_height (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target)
     (j : Fin 1) (b : Bool) (p : ClosureSphere.{u} × ℝ)
@@ -376,14 +345,14 @@ theorem sphereCutBand_exterior_height (c : SphereCutSignedCollars W)
     apply hn
     constructor <;> linarith [hp.2.1, hlt]
 
-def sphereCutBandRest (c : SphereCutSignedCollars W) (a : Fin 1 × Bool) :
+private def sphereCutBandRest (c : SphereCutSignedCollars W) (a : Fin 1 × Bool) :
     Set (W.Carrier × (Fin 1 → ℝ)) :=
   (fun x : W.Carrier => (x, (0 : Fin 1 → ℝ))) '' sphereCutOutside c ∪
     ⋃ a' : Fin 1 × Bool, sphereCutBand c a'.1 a'.2 ''
       ((univ : Set ClosureSphere.{u}) ×ˢ if a' = a then Icc (1 / 4 : ℝ) (1 / 2)
         else Icc (0 : ℝ) (1 / 2))
 
-theorem sphereCutBandRest_compact (c : SphereCutSignedCollars W)
+private theorem sphereCutBandRest_compact (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource) (a : Fin 1 × Bool) :
     IsCompact (sphereCutBandRest c a) := by
   apply IsCompact.union
@@ -401,7 +370,7 @@ theorem sphereCutBandRest_compact (c : SphereCutSignedCollars W)
       exact (isCompact_univ.prod isCompact_Icc).image_of_continuousOn
         (sphereCutBand_continuousOn c hs a'.1 a'.2)
 
-theorem sphereCutSmallBand_disjoint_rest (c : SphereCutSignedCollars W)
+private theorem sphereCutSmallBand_disjoint_rest (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target) (a : Fin 1 × Bool) :
     Disjoint (sphereCutBand c a.1 a.2 ''
@@ -430,7 +399,7 @@ theorem sphereCutSmallBand_disjoint_rest (c : SphereCutSignedCollars W)
       exact disjoint_left.mp (sphereCutCompactBand_disjoint c hs hd (Ne.symm ha))
         ⟨p, hpB, hpx⟩ ⟨q, hq, hqx⟩
 
-theorem sphereCutSet_diff_rest (c : SphereCutSignedCollars W)
+private theorem sphereCutSet_diff_rest (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target) (a : Fin 1 × Bool) :
     sphereCutSet c \ sphereCutBandRest c a = sphereCutBand c a.1 a.2 ''
@@ -462,7 +431,7 @@ theorem sphereCutSet_diff_rest (c : SphereCutSignedCollars W)
     exact Or.inr (mem_iUnion.mpr ⟨a.1, mem_iUnion.mpr ⟨a.2, p,
       ⟨mem_univ _, hp.2.1, by linarith [hp.2.2]⟩, hpx⟩⟩)
 
-theorem sphereCutSmallBand_open (c : SphereCutSignedCollars W)
+private theorem sphereCutSmallBand_open (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target) (a : Fin 1 × Bool) :
     IsOpen ((Subtype.val : SphereCutSpace c → W.Carrier × (Fin 1 → ℝ)) ⁻¹'
@@ -486,7 +455,7 @@ def sphereCutClosedHalf (c : SphereCutSignedCollars W) (j : Fin 1) (b : Bool)
   ⟨sphereCutBand c j b (p.1, p.2.val), Or.inr (mem_iUnion.mpr ⟨j,
     mem_iUnion.mpr ⟨b, (p.1, p.2.val), ⟨mem_univ _, p.2.property⟩, rfl⟩⟩)⟩
 
-theorem sphereCutClosedHalf_continuous (c : SphereCutSignedCollars W)
+private theorem sphereCutClosedHalf_continuous (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource) (j : Fin 1) (b : Bool) :
     Continuous (sphereCutClosedHalf c j b) := by
   apply Continuous.subtype_mk
@@ -495,7 +464,7 @@ theorem sphereCutClosedHalf_continuous (c : SphereCutSignedCollars W)
   intro p
   exact ⟨mem_univ _, p.2.property⟩
 
-theorem sphereCutClosedHalf_injective (c : SphereCutSignedCollars W)
+private theorem sphereCutClosedHalf_injective (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource) (j : Fin 1) (b : Bool) :
     Function.Injective (sphereCutClosedHalf c j b) := by
   intro p q h
@@ -508,7 +477,7 @@ theorem sphereCutClosedHalf_injective (c : SphereCutSignedCollars W)
   have hr := congrArg Prod.snd hh
   exact Prod.ext ht (Subtype.ext hr)
 
-theorem sphereCutClosedHalf_isClosedEmbedding (c : SphereCutSignedCollars W)
+private theorem sphereCutClosedHalf_isClosedEmbedding (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource) (j : Fin 1) (b : Bool) :
     _root_.Topology.IsClosedEmbedding (sphereCutClosedHalf c j b) :=
   (sphereCutClosedHalf_continuous c hs j b).isClosedEmbedding
@@ -516,10 +485,7 @@ theorem sphereCutClosedHalf_isClosedEmbedding (c : SphereCutSignedCollars W)
 
 def sphereCutSmallHalf : Set SphereCutHalfBand := {p | p.2.val < 1 / 4}
 
-theorem sphereCutSmallHalf_open : IsOpen sphereCutSmallHalf :=
-  isOpen_lt continuous_snd.subtype_val continuous_const
-
-theorem sphereCutClosedHalf_image_small (c : SphereCutSignedCollars W)
+private theorem sphereCutClosedHalf_image_small (c : SphereCutSignedCollars W)
     (j : Fin 1) (b : Bool) :
     sphereCutClosedHalf c j b '' sphereCutSmallHalf =
       (Subtype.val : SphereCutSpace c → W.Carrier × (Fin 1 → ℝ)) ⁻¹'
@@ -535,7 +501,7 @@ theorem sphereCutClosedHalf_image_small (c : SphereCutSignedCollars W)
 def sphereCutSmallHalfMap (c : SphereCutSignedCollars W) (j : Fin 1) (b : Bool) :
     sphereCutSmallHalf → SphereCutSpace c := fun p => sphereCutClosedHalf c j b p.val
 
-theorem sphereCutSmallHalfMap_openEmbedding (c : SphereCutSignedCollars W)
+private theorem sphereCutSmallHalfMap_openEmbedding (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target) (j : Fin 1) (b : Bool) :
     _root_.Topology.IsOpenEmbedding (sphereCutSmallHalfMap c j b) := by
@@ -567,11 +533,11 @@ theorem sphereCutAmbientZero_closed (c : SphereCutSignedCollars W)
 def sphereCutOffZero (c : SphereCutSignedCollars W) : Set (SphereCutSpace c) :=
   sphereCutFold c ⁻¹' (sphereCutAmbientZero c)ᶜ
 
-theorem sphereCutOffZero_open (c : SphereCutSignedCollars W)
+private theorem sphereCutOffZero_open (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource) : IsOpen (sphereCutOffZero c) :=
   (sphereCutAmbientZero_closed c hs).isOpen_compl.preimage (sphereCutFold_continuous c)
 
-theorem sphereCutBand_eq_of_fold_eq_offZero (c : SphereCutSignedCollars W)
+private theorem sphereCutBand_eq_of_fold_eq_offZero (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target)
     (j k : Fin 1) (b d : Bool) (p q : ClosureSphere.{u} × ℝ)
@@ -723,13 +689,13 @@ def sphereCutHalfPatch (c : SphereCutSignedCollars W)
     ((sphereCutHalfPatchMap_openEmbedding c hs hd j b).toOpenPartialHomeomorph
       (sphereCutHalfPatchMap c j b))
 
-theorem sphereCutHalfPatch_source (c : SphereCutSignedCollars W)
+private theorem sphereCutHalfPatch_source (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target) (j : Fin 1) (b : Bool) :
     (sphereCutHalfPatch c hs hd j b).source = sphereCutHalfPatchSource := by
   simp [sphereCutHalfPatch]
 
-theorem sphereCutHalfPatch_apply (c : SphereCutSignedCollars W)
+private theorem sphereCutHalfPatch_apply (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target) (j : Fin 1) (b : Bool)
     (p : ClosureSphere.{u} × EuclideanHalfSpace 1) (hp : p ∈ sphereCutHalfPatchSource) :
@@ -745,7 +711,7 @@ theorem sphereCutHalfPatch_apply (c : SphereCutSignedCollars W)
   rw [hg]
   rfl
 
-theorem sphereCutHalfPatch_target (c : SphereCutSignedCollars W)
+private theorem sphereCutHalfPatch_target (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target) (j : Fin 1) (b : Bool) :
     (sphereCutHalfPatch c hs hd j b).target =
@@ -773,7 +739,7 @@ theorem sphereCutHalfPatch_target (c : SphereCutSignedCollars W)
       exact hpx
     exact he ▸ e.map_source hq
 
-theorem sphereCutSignedPoint_not_zero (c : SphereCutSignedCollars W)
+private theorem sphereCutSignedPoint_not_zero (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target)
     (j : Fin 1) (p : ClosureSphere.{u} × ℝ) (hp : p ∈ (c j).source) (hp0 : p.2 ≠ 0) :
@@ -830,7 +796,7 @@ def sphereCutAmbientPatch (c : SphereCutSignedCollars W)
     ((sphereCutAmbientPatchMap_openEmbedding c hs hd).toOpenPartialHomeomorph
       (sphereCutAmbientPatchMap c hs hd))
 
-theorem sphereCutAmbientPatch_source (c : SphereCutSignedCollars W)
+private theorem sphereCutAmbientPatch_source (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target) :
     (sphereCutAmbientPatch c hs hd).source = (sphereCutAmbientZero c)ᶜ := by
@@ -843,14 +809,14 @@ theorem sphereCutAmbientPatch_target (c : SphereCutSignedCollars W)
     (sphereCutAmbientPatch c hs hd).target = sphereCutOffZero c := by
   simp [sphereCutAmbientPatch, sphereCutAmbientPatchMap, range_comp]
 
-theorem sphereCutAmbientPatchMap_fold (c : SphereCutSignedCollars W)
+private theorem sphereCutAmbientPatchMap_fold (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target)
     (p : {x : W.Carrier // x ∉ sphereCutAmbientZero c}) :
     sphereCutFold c (sphereCutAmbientPatchMap c hs hd p) = p.val :=
   congrArg Subtype.val ((sphereCutOffZeroHomeomorph c hs hd).apply_symm_apply p)
 
-theorem sphereCutAmbientPatch_fold (c : SphereCutSignedCollars W)
+private theorem sphereCutAmbientPatch_fold (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target)
     (p : W.Carrier) (hp : p ∉ sphereCutAmbientZero c) :
@@ -866,7 +832,7 @@ theorem sphereCutAmbientPatch_fold (c : SphereCutSignedCollars W)
   rw [hg]
   exact sphereCutAmbientPatchMap_fold c hs hd _
 
-theorem sphereCutPatches_cover (c : SphereCutSignedCollars W)
+private theorem sphereCutPatches_cover (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target) (x : SphereCutSpace c) :
     x ∈ (sphereCutAmbientPatch c hs hd).target ∨
@@ -911,15 +877,15 @@ def sphereCutHalfSigned (b : Bool) (p :
     ClosureSphere.{u} × EuclideanHalfSpace 1) : ClosureSphere.{u} × ℝ :=
   (p.1, sphereCutSign b (p.2.val 0))
 
-def sphereCutSignedHalf (b : Bool) (p :
+private def sphereCutSignedHalf (b : Bool) (p :
     ClosureSphere.{u} × ℝ) : ClosureSphere.{u} × EuclideanHalfSpace 1 :=
   (p.1, halfSpaceOneLift (sphereCutSign b p.2))
 
-theorem sphereCutSign_involutive (b : Bool) (s : ℝ) :
+private theorem sphereCutSign_involutive (b : Bool) (s : ℝ) :
     sphereCutSign b (sphereCutSign b s) = s := by
   cases b <;> simp [sphereCutSign]
 
-theorem sphereCutHalfSigned_smooth (b : Bool) :
+private theorem sphereCutHalfSigned_smooth (b : Bool) :
     ContMDiff sphereHalfCollarModel sphereSignedCollarModel ∞ (sphereCutHalfSigned.{u} b) := by
   have h : ContMDiff sphereHalfCollarModel 𝓘(ℝ) ∞
       (fun p : ClosureSphere.{u} × EuclideanHalfSpace 1 => p.2.val 0) :=
@@ -928,7 +894,7 @@ theorem sphereCutHalfSigned_smooth (b : Bool) :
   · exact contMDiff_fst.prodMk h
   · exact contMDiff_fst.prodMk h.neg
 
-theorem sphereCutHalfSigned_source (c : SphereCutSignedCollars W)
+private theorem sphereCutHalfSigned_source (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource) (j : Fin 1) (b : Bool)
     (p : ClosureSphere.{u} × EuclideanHalfSpace 1) (hp : p ∈ sphereCutHalfPatchSource) :
     sphereCutHalfSigned b p ∈ (c j).source :=
@@ -949,7 +915,7 @@ theorem sphereCutAmbientPatch_symm (c : SphereCutSignedCollars W)
   rw [e.right_inv hx] at he
   exact he.symm
 
-theorem sphereCutHalfPatch_symm_signed (c : SphereCutSignedCollars W)
+private theorem sphereCutHalfPatch_symm_signed (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target) (j : Fin 1) (b : Bool)
     (x : SphereCutSpace c) (hx : x ∈ (sphereCutHalfPatch c hs hd j b).target) :
@@ -966,12 +932,12 @@ theorem sphereCutHalfPatch_symm_signed (c : SphereCutSignedCollars W)
   rw [he]
   exact (c j).left_inv (sphereCutHalfSigned_source c hs j b p hp)
 
-theorem sphereCutSignedHalf_halfSigned (b : Bool) (p : ClosureSphere.{u} × EuclideanHalfSpace 1) :
+private theorem sphereCutSignedHalf_halfSigned (b : Bool) (p : ClosureSphere.{u} × EuclideanHalfSpace 1) :
     sphereCutSignedHalf b (sphereCutHalfSigned b p) = p := by
   change (p.1, halfSpaceOneLift (sphereCutSign b (sphereCutSign b (p.2.val 0)))) = p
   rw [sphereCutSign_involutive, DifferentialGeometry.Topology.ThreeManifold.Seifert.halfSpaceOneLift_coord]
 
-theorem sphereCutHalfPatch_symm (c : SphereCutSignedCollars W)
+private theorem sphereCutHalfPatch_symm (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target) (j : Fin 1) (b : Bool)
     (x : SphereCutSpace c) (hx : x ∈ (sphereCutHalfPatch c hs hd j b).target) :
@@ -979,7 +945,7 @@ theorem sphereCutHalfPatch_symm (c : SphereCutSignedCollars W)
       sphereCutSignedHalf b ((c j).symm (sphereCutFold c x)) := by
   rw [sphereCutHalfPatch_symm_signed c hs hd j b x hx, sphereCutSignedHalf_halfSigned]
 
-theorem sphereCutHalf_to_ambient_smooth (c : SphereCutSignedCollars W)
+private theorem sphereCutHalf_to_ambient_smooth (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target) (j : Fin 1) (b : Bool) :
     ContMDiffOn sphereHalfCollarModel W.model ∞
@@ -1003,7 +969,7 @@ theorem sphereCutHalf_to_ambient_smooth (c : SphereCutSignedCollars W)
   · intro p hp
     exact (sphereCutHalfPatch_source c hs hd j b).subset hp.1
 
-theorem sphereCutHalfInverse_height_pos (c : SphereCutSignedCollars W)
+private theorem sphereCutHalfInverse_height_pos (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target) (j : Fin 1) (b : Bool)
     (x : SphereCutSpace c) (hx : x ∈ (sphereCutHalfPatch c hs hd j b).target)
@@ -1028,7 +994,7 @@ theorem sphereCutHalfInverse_height_pos (c : SphereCutSignedCollars W)
   rw [hf]
   cases b <;> simp [sphereCutHalfSigned, sphereCutSign, ← hq0]
 
-theorem sphereCutHalfPatch_fold_mem_target (c : SphereCutSignedCollars W)
+private theorem sphereCutHalfPatch_fold_mem_target (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target) (j : Fin 1) (b : Bool)
     (x : SphereCutSpace c) (hx : x ∈ (sphereCutHalfPatch c hs hd j b).target) :
@@ -1043,7 +1009,7 @@ theorem sphereCutHalfPatch_fold_mem_target (c : SphereCutSignedCollars W)
   rw [hf]
   exact (c j).map_source (sphereCutHalfSigned_source c hs j b q hq)
 
-theorem sphereCutAmbient_to_half_smooth (c : SphereCutSignedCollars W)
+private theorem sphereCutAmbient_to_half_smooth (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target) (j : Fin 1) (b : Bool) :
     ContMDiffOn W.model sphereHalfCollarModel ∞
@@ -1084,7 +1050,7 @@ theorem sphereCutAmbient_to_half_smooth (c : SphereCutSignedCollars W)
   rw [sphereCutHalfPatch_symm c hs hd j b _ hyt, sphereCutAmbientPatch_fold c hs hd y hys]
   rfl
 
-theorem sphereCutHalfPatch_disjoint (c : SphereCutSignedCollars W)
+private theorem sphereCutHalfPatch_disjoint (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target) :
     Pairwise fun a a' : Fin 1 × Bool =>
@@ -1100,7 +1066,7 @@ theorem sphereCutHalfPatch_disjoint (c : SphereCutSignedCollars W)
     ⟨p, ⟨mem_univ _, hp.2.1, by linarith [hp.2.2]⟩, hpx⟩
     ⟨q, ⟨mem_univ _, hq.2.1, by linarith [hq.2.2]⟩, hqx⟩
 
-theorem sphereCutHalf_to_half_smooth (c : SphereCutSignedCollars W)
+private theorem sphereCutHalf_to_half_smooth (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target)
     (a a' : Fin 1 × Bool) :
@@ -1191,7 +1157,7 @@ def sphereCutPatch (c : SphereCutSignedCollars W)
         (ClosureSphere.{u} × EuclideanHalfSpace 1)).symm
       exact l.toHomeomorph.toOpenPartialHomeomorph.trans (sphereCutHalfPatch c hs hd a.1 a.2)
 
-theorem sphereCutPatch_compatible (c : SphereCutSignedCollars W)
+private theorem sphereCutPatch_compatible (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target)
     (i j : SphereCutPatchIndex) :
@@ -1235,7 +1201,7 @@ theorem sphereCutPatch_compatible (c : SphereCutSignedCollars W)
             (sphereCutHalf_to_half_smooth c hs hd a a')
             (sphereCutHalf_to_half_smooth c hs hd a' a)
 
-theorem sphereCutPatch_cover (c : SphereCutSignedCollars W)
+private theorem sphereCutPatch_cover (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target) (x : SphereCutSpace c) :
     ∃ i, x ∈ (sphereCutPatch c hs hd i).target := by
@@ -1244,7 +1210,7 @@ theorem sphereCutPatch_cover (c : SphereCutSignedCollars W)
   · refine ⟨some (j, b), ?_⟩
     simpa [sphereCutPatch] using hx
 
-theorem sphereCutPatch_half_coordinates (c : SphereCutSignedCollars W)
+private theorem sphereCutPatch_half_coordinates (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target)
     (i : SphereCutPatchIndex) (x : SphereCutPatchSpace W i)
@@ -1301,7 +1267,7 @@ theorem sphereCutPatch_smooth (c : SphereCutSignedCollars W)
         (sphereCutPatch c hs hd i).symm (sphereCutPatch c hs hd i).target :=
   (exists_sphereCutAtlas c hs hd).choose_spec.2
 
-theorem sphereCutFold_comp_patch_smooth (c : SphereCutSignedCollars W)
+private theorem sphereCutFold_comp_patch_smooth (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target)
     (i : SphereCutPatchIndex) :
@@ -1351,7 +1317,7 @@ theorem sphereCutFold_smooth (c : SphereCutSignedCollars W)
   filter_upwards [e.open_target.mem_nhds hx] with y hy
   exact congrArg (sphereCutFold c) (e.right_inv hy).symm
 
-theorem sphereCutHalfSigned_mfderiv_injective (b : Bool)
+private theorem sphereCutHalfSigned_mfderiv_injective (b : Bool)
     (p : ClosureSphere.{u} × EuclideanHalfSpace 1) :
     Function.Injective (mfderiv sphereHalfCollarModel sphereSignedCollarModel
       (sphereCutHalfSigned b) p) := by
@@ -1373,7 +1339,7 @@ theorem sphereCutHalfSigned_mfderiv_injective (b : Bool)
     rw [he] at h
     exact h
 
-theorem sphereCutCollarHalf_mfderiv_injective (c : SphereCutSignedCollars W)
+private theorem sphereCutCollarHalf_mfderiv_injective (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource) (j : Fin 1) (b : Bool)
     (p : ClosureSphere.{u} × EuclideanHalfSpace 1) (hp : p ∈ sphereCutHalfPatchSource) :
     Function.Injective (mfderiv sphereHalfCollarModel W.model (c j ∘ sphereCutHalfSigned b) p) := by
@@ -1384,7 +1350,7 @@ theorem sphereCutCollarHalf_mfderiv_injective (c : SphereCutSignedCollars W)
   exact (hc.mfderivToContinuousLinearEquiv (by simp)).injective.comp
     (sphereCutHalfSigned_mfderiv_injective b p)
 
-theorem sphereCutFold_comp_patch_mfderiv_injective (c : SphereCutSignedCollars W)
+private theorem sphereCutFold_comp_patch_mfderiv_injective (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target)
     (i : SphereCutPatchIndex) (p : SphereCutPatchSpace W i)
@@ -1492,7 +1458,7 @@ private theorem sphereCut_openMap_of_local_patches (s : Set M) (hs : IsOpen s)
 
 end LocalOpenMap
 
-def sphereCutSignedReflection :
+private def sphereCutSignedReflection :
     (ClosureSphere.{u} × ℝ) ≃ₘ⟮sphereSignedCollarModel, sphereSignedCollarModel⟯
     ClosureSphere.{u} × ℝ :=
   { toFun := fun p => (p.1, -p.2)
@@ -1502,35 +1468,35 @@ def sphereCutSignedReflection :
     contMDiff_toFun := contMDiff_fst.prodMk contMDiff_snd.neg
     contMDiff_invFun := contMDiff_fst.prodMk contMDiff_snd.neg }
 
-def sphereCutHalfHeight : PartialDiffeomorph sphereHalfCollarModel sphereSignedCollarModel
+private def sphereCutHalfHeight : PartialDiffeomorph sphereHalfCollarModel sphereSignedCollarModel
     (ClosureSphere.{u} × EuclideanHalfSpace 1) (ClosureSphere.{u} × ℝ) ∞ :=
   PartialDiffeomorph.prod (Diffeomorph.refl (𝓡 2) ClosureSphere.{u} ∞).toPartialDiffeomorph
     halfSpaceOneInteriorDiffeomorph.symm
 
-def sphereCutPositiveHeight (b : Bool) :
+private def sphereCutPositiveHeight (b : Bool) :
     PartialDiffeomorph sphereHalfCollarModel sphereSignedCollarModel
     (ClosureSphere.{u} × EuclideanHalfSpace 1) (ClosureSphere.{u} × ℝ) ∞ :=
   if b then sphereCutHalfHeight.trans sphereCutSignedReflection.toPartialDiffeomorph
   else sphereCutHalfHeight
 
-theorem sphereCutPositiveHeight_source (b : Bool) :
+private theorem sphereCutPositiveHeight_source (b : Bool) :
     (sphereCutPositiveHeight b).source =
       {p : ClosureSphere.{u} × EuclideanHalfSpace 1 | 0 < p.2.val 0} := by
   cases b <;> ext p <;> simp [sphereCutPositiveHeight, sphereCutHalfHeight,
     PartialDiffeomorph.prod, halfSpaceOneInteriorDiffeomorph, Diffeomorph.toPartialDiffeomorph]
 
-theorem sphereCutPositiveHeight_apply (b : Bool) (p : ClosureSphere.{u} × EuclideanHalfSpace 1) :
+private theorem sphereCutPositiveHeight_apply (b : Bool) (p : ClosureSphere.{u} × EuclideanHalfSpace 1) :
     sphereCutPositiveHeight b p = sphereCutHalfSigned b p := by
   cases b <;> rfl
 
-def sphereCutPositiveHalfPatch (c : SphereCutSignedCollars W)
+private def sphereCutPositiveHalfPatch (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target) (j : Fin 1) (b : Bool) :
     OpenPartialHomeomorph (ClosureSphere.{u} × EuclideanHalfSpace 1) (SphereCutSpace c) :=
   ((sphereCutPositiveHeight b).toOpenPartialHomeomorph.trans
     (c j).toOpenPartialHomeomorph).trans (sphereCutAmbientPatch c hs hd)
 
-theorem sphereCutFullHalfSigned_source (c : SphereCutSignedCollars W)
+private theorem sphereCutFullHalfSigned_source (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource) (j : Fin 1) (b : Bool)
     (p : ClosureSphere.{u} × EuclideanHalfSpace 1) (hp : p ∈ sphereHalfCollarSource) :
     sphereCutHalfSigned b p ∈ (c j).source := by
@@ -1542,7 +1508,7 @@ theorem sphereCutFullHalfSigned_source (c : SphereCutSignedCollars W)
   cases b <;> simp only [sphereCutSign, Bool.false_eq_true, ↓reduceIte] <;>
     constructor <;> linarith [h0, h1]
 
-theorem sphereCutPositiveHalfPatch_source (c : SphereCutSignedCollars W)
+private theorem sphereCutPositiveHalfPatch_source (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target) (j : Fin 1) (b : Bool) :
     (sphereCutPositiveHalfPatch c hs hd j b).source =
@@ -1578,7 +1544,7 @@ theorem sphereCutPositiveHalfPatch_source (c : SphereCutSignedCollars W)
       rw [sphereCutPositiveHeight_apply, sphereCutAmbientPatch_source]
       exact hz
 
-theorem sphereCutPositiveHalfPatch_fold (c : SphereCutSignedCollars W)
+private theorem sphereCutPositiveHalfPatch_fold (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target) (j : Fin 1) (b : Bool)
     (p : ClosureSphere.{u} × EuclideanHalfSpace 1)
@@ -1592,7 +1558,7 @@ theorem sphereCutPositiveHalfPatch_fold (c : SphereCutSignedCollars W)
   rw [sphereCutPositiveHeight_apply]
   exact sphereCutAmbientPatch_fold c hs hd _ hzero
 
-theorem sphereCutHalfLift_continuous (c : SphereCutSignedCollars W)
+private theorem sphereCutHalfLift_continuous (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target) (j : Fin 1) (b : Bool) :
     Continuous (sphereCutHalfLift c hs hd j b) := by
@@ -1616,7 +1582,7 @@ theorem sphereCutHalfLift_continuous (c : SphereCutSignedCollars W)
   · simp only [sphereCutTag, hi, ↓reduceIte]
     exact continuous_const
 
-theorem sphereCutHalfLift_injective (c : SphereCutSignedCollars W)
+private theorem sphereCutHalfLift_injective (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target) (j : Fin 1) (b : Bool) :
     Function.Injective (sphereCutHalfLift c hs hd j b) := by
@@ -1635,7 +1601,7 @@ theorem sphereCutHalfLift_injective (c : SphereCutSignedCollars W)
     halfSpaceOneHomeomorph.injective (Subtype.ext hr')
   exact Prod.ext ht hh
 
-theorem sphereCutPositiveHalfPatch_eq_lift (c : SphereCutSignedCollars W)
+private theorem sphereCutPositiveHalfPatch_eq_lift (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target) (j : Fin 1) (b : Bool)
     (p : ClosureSphere.{u} × EuclideanHalfSpace 1)
@@ -1653,7 +1619,7 @@ theorem sphereCutPositiveHalfPatch_eq_lift (c : SphereCutSignedCollars W)
   · exact hz
   · exact hf
 
-theorem sphereCutSmallHalfPatch_eq_lift (c : SphereCutSignedCollars W)
+private theorem sphereCutSmallHalfPatch_eq_lift (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target) (j : Fin 1) (b : Bool)
     (p : ClosureSphere.{u} × EuclideanHalfSpace 1) (hp : p ∈ sphereCutHalfPatchSource) :
@@ -1665,7 +1631,7 @@ theorem sphereCutSmallHalfPatch_eq_lift (c : SphereCutSignedCollars W)
   apply Subtype.ext
   exact sphereCutHalfPatch_apply c hs hd j b p hp
 
-theorem sphereCutHalfLift_isOpenMap (c : SphereCutSignedCollars W)
+private theorem sphereCutHalfLift_isOpenMap (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target) (j : Fin 1) (b : Bool) :
     IsOpenMap (sphereCutHalfLift c hs hd j b) := by
@@ -1705,19 +1671,19 @@ def sphereCutFullHalfPatch (c : SphereCutSignedCollars W)
     ((sphereCutHalfLift_openEmbedding c hs hd j b).toOpenPartialHomeomorph
       (sphereCutHalfLift c hs hd j b))
 
-theorem sphereCutFullHalfPatch_source (c : SphereCutSignedCollars W)
+private theorem sphereCutFullHalfPatch_source (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target) (j : Fin 1) (b : Bool) :
     (sphereCutFullHalfPatch c hs hd j b).source = sphereHalfCollarSource := by
   simp [sphereCutFullHalfPatch]
 
-theorem sphereCutFullHalfPatch_target (c : SphereCutSignedCollars W)
+private theorem sphereCutFullHalfPatch_target (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target) (j : Fin 1) (b : Bool) :
     (sphereCutFullHalfPatch c hs hd j b).target = range (sphereCutHalfLift c hs hd j b) := by
   simp [sphereCutFullHalfPatch]
 
-theorem sphereCutFullHalfPatch_apply (c : SphereCutSignedCollars W)
+private theorem sphereCutFullHalfPatch_apply (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target) (j : Fin 1) (b : Bool)
     (p : ClosureSphere.{u} × EuclideanHalfSpace 1) (hp : p ∈ sphereHalfCollarSource) :
@@ -1734,7 +1700,7 @@ theorem sphereCutFullHalfPatch_apply (c : SphereCutSignedCollars W)
   change sphereCutHalfLift c hs hd j b (G.symm p) = _
   rw [hg]
 
-theorem sphereCutFullHalfPatch_fold (c : SphereCutSignedCollars W)
+private theorem sphereCutFullHalfPatch_fold (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target) (j : Fin 1) (b : Bool)
     (p : ClosureSphere.{u} × EuclideanHalfSpace 1) (hp : p ∈ sphereHalfCollarSource) :
@@ -1743,7 +1709,7 @@ theorem sphereCutFullHalfPatch_fold (c : SphereCutSignedCollars W)
   rw [sphereCutFullHalfPatch_apply c hs hd j b p hp]
   rfl
 
-theorem sphereCutFullHalfPatch_zero (c : SphereCutSignedCollars W)
+private theorem sphereCutFullHalfPatch_zero (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target) (j : Fin 1) (b : Bool)
     (t : ClosureSphere.{u}) : sphereCutFullHalfPatch c hs hd j b (t, halfZero) =
@@ -1777,7 +1743,7 @@ def sphereCutAmbientPartialDiffeomorph (c : SphereCutSignedCollars W)
   contMDiffOn_toFun := (sphereCutPatch_smooth c hs hd none).1
   contMDiffOn_invFun := (sphereCutPatch_smooth c hs hd none).2
 
-def sphereCutSmallHalfPartialDiffeomorph (c : SphereCutSignedCollars W)
+private def sphereCutSmallHalfPartialDiffeomorph (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target) (j : Fin 1) (b : Bool) :
     PartialDiffeomorph sphereHalfCollarModel (sphereCutCarrier c hs hd).model
@@ -1802,18 +1768,6 @@ def sphereCutSmallHalfPartialDiffeomorph (c : SphereCutSignedCollars W)
     have h := l.symm.contMDiff.comp_contMDiffOn
       ((sphereCutPatch_smooth c hs hd (some (j, b))).2)
     exact h.mono (fun p hp => ⟨hp, mem_univ _⟩)
-
-theorem sphereCutAmbientPartialDiffeomorph_toOpenPartialHomeomorph
-    (c : SphereCutSignedCollars W) (hs : ∀ j, (c j).source = sphereSignedCollarSource)
-    (hd : Pairwise fun i j => Disjoint (c i).target (c j).target) :
-    (sphereCutAmbientPartialDiffeomorph c hs hd).toOpenPartialHomeomorph =
-      sphereCutAmbientPatch c hs hd := rfl
-
-theorem sphereCutSmallHalfPartialDiffeomorph_toOpenPartialHomeomorph
-    (c : SphereCutSignedCollars W) (hs : ∀ j, (c j).source = sphereSignedCollarSource)
-    (hd : Pairwise fun i j => Disjoint (c i).target (c j).target) (j : Fin 1) (b : Bool) :
-    (sphereCutSmallHalfPartialDiffeomorph c hs hd j b).toOpenPartialHomeomorph =
-      sphereCutHalfPatch c hs hd j b := rfl
 
 section LocalSmooth
 
@@ -1853,19 +1807,13 @@ private theorem sphereCut_smooth_of_local_diffeomorphisms
 
 end LocalSmooth
 
-def sphereCutPositiveHalfPartialDiffeomorph (c : SphereCutSignedCollars W)
+private def sphereCutPositiveHalfPartialDiffeomorph (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target) (j : Fin 1) (b : Bool) :
     PartialDiffeomorph sphereHalfCollarModel (sphereCutCarrier c hs hd).model
       (ClosureSphere.{u} × EuclideanHalfSpace 1) (sphereCutCarrier c hs hd).Carrier ∞ :=
   ((sphereCutPositiveHeight b).trans (c j)).trans
     (sphereCutAmbientPartialDiffeomorph c hs hd)
-
-theorem sphereCutPositiveHalfPartialDiffeomorph_toOpenPartialHomeomorph
-    (c : SphereCutSignedCollars W) (hs : ∀ j, (c j).source = sphereSignedCollarSource)
-    (hd : Pairwise fun i j => Disjoint (c i).target (c j).target) (j : Fin 1) (b : Bool) :
-    (sphereCutPositiveHalfPartialDiffeomorph c hs hd j b).toOpenPartialHomeomorph =
-      sphereCutPositiveHalfPatch c hs hd j b := rfl
 
 theorem sphereCutFullHalfPatch_smooth (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
@@ -1919,30 +1867,11 @@ def sphereCutFullCollar (c : SphereCutSignedCollars W)
   contMDiffOn_toFun := (sphereCutFullHalfPatch_smooth c hs hd j b).1
   contMDiffOn_invFun := (sphereCutFullHalfPatch_smooth c hs hd j b).2
 
-theorem sphereCutFullCollar_toOpenPartialHomeomorph (c : SphereCutSignedCollars W)
-    (hs : ∀ j, (c j).source = sphereSignedCollarSource)
-    (hd : Pairwise fun i j => Disjoint (c i).target (c j).target) (j : Fin 1) (b : Bool) :
-    (sphereCutFullCollar c hs hd j b).toOpenPartialHomeomorph =
-      sphereCutFullHalfPatch c hs hd j b := rfl
-
 theorem sphereCutFullCollar_source (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target) (j : Fin 1) (b : Bool) :
     (sphereCutFullCollar c hs hd j b).source = sphereHalfCollarSource :=
   sphereCutFullHalfPatch_source c hs hd j b
-
-theorem sphereCutFullCollar_target (c : SphereCutSignedCollars W)
-    (hs : ∀ j, (c j).source = sphereSignedCollarSource)
-    (hd : Pairwise fun i j => Disjoint (c i).target (c j).target) (j : Fin 1) (b : Bool) :
-    (sphereCutFullCollar c hs hd j b).target = range (sphereCutHalfLift c hs hd j b) :=
-  sphereCutFullHalfPatch_target c hs hd j b
-
-theorem sphereCutFullCollar_apply (c : SphereCutSignedCollars W)
-    (hs : ∀ j, (c j).source = sphereSignedCollarSource)
-    (hd : Pairwise fun i j => Disjoint (c i).target (c j).target) (j : Fin 1) (b : Bool)
-    (p : ClosureSphere.{u} × EuclideanHalfSpace 1) (hp : p ∈ sphereHalfCollarSource) :
-    sphereCutFullCollar c hs hd j b p = sphereCutHalfLift c hs hd j b ⟨p, hp⟩ :=
-  sphereCutFullHalfPatch_apply c hs hd j b p hp
 
 theorem sphereCutFullCollar_fold (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
@@ -2021,7 +1950,7 @@ theorem sphereCutFold_fiber_zero (c : SphereCutSignedCollars W)
     rw [← hpx]
     exact congrArg (sphereCutBand c j b) (Prod.ext ht hr)
 
-theorem sphereCutHalf_isBoundaryPoint_iff (p : ClosureSphere.{u} × EuclideanHalfSpace 1) :
+private theorem sphereCutHalf_isBoundaryPoint_iff (p : ClosureSphere.{u} × EuclideanHalfSpace 1) :
     sphereHalfCollarModel.IsBoundaryPoint p ↔ p.2.val 0 = 0 := by
   have hi : sphereHalfCollarModel.IsInteriorPoint p ↔ 0 < p.2.val 0 := by
     change p ∈ sphereHalfCollarModel.interior (ClosureSphere.{u} × EuclideanHalfSpace 1) ↔
@@ -2042,7 +1971,7 @@ theorem sphereCutHalf_isBoundaryPoint_iff (p : ClosureSphere.{u} × EuclideanHal
   rw [ModelWithCorners.isBoundaryPoint_iff_not_isInteriorPoint, hi, not_lt]
   exact ⟨fun hp => le_antisymm hp p.2.property, fun hp => hp.le⟩
 
-theorem sphereCutZero_union_eq_preimage (c : SphereCutSignedCollars W)
+private theorem sphereCutZero_union_eq_preimage (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target) :
     (⋃ j, ⋃ b, range (sphereCutZero c j b)) =
@@ -2076,14 +2005,14 @@ theorem sphereCutZero_union_eq_preimage (c : SphereCutSignedCollars W)
       rw [← hpx]
       exact congrArg (sphereCutBand c j b) (Prod.ext rfl h0.symm)
 
-theorem sphereCutOffZero_eq_compl_zero (c : SphereCutSignedCollars W)
+private theorem sphereCutOffZero_eq_compl_zero (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target) :
     sphereCutOffZero c = (⋃ j, ⋃ b, range (sphereCutZero c j b))ᶜ := by
   rw [sphereCutZero_union_eq_preimage c hs hd]
   rfl
 
-theorem sphereCutZero_isBoundaryPoint (c : SphereCutSignedCollars W)
+private theorem sphereCutZero_isBoundaryPoint (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target) (j : Fin 1) (b : Bool)
     (t : ClosureSphere.{u}) :
@@ -2118,7 +2047,7 @@ theorem sphereCutAmbientPartialDiffeomorph_fold (c : SphereCutSignedCollars W)
     sphereCutFold c (sphereCutAmbientPartialDiffeomorph c hs hd x) = x :=
   sphereCutAmbientPatch_fold c hs hd x hx
 
-theorem sphereCutCarrier_boundary_iff (c : SphereCutSignedCollars W)
+private theorem sphereCutCarrier_boundary_iff (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target)
     (x : (sphereCutCarrier c hs hd).Carrier) :
@@ -2174,7 +2103,7 @@ theorem sphereCutFold_fibre_relation (c : SphereCutSignedCollars W)
     · rw [h.1, h.2, sphereCutZero_fold, sphereCutZero_fold]
     · rw [h.1, h.2, sphereCutZero_fold, sphereCutZero_fold]
 
-def sphereCutKernelQuotientHomeomorph (c : SphereCutSignedCollars W)
+private def sphereCutKernelQuotientHomeomorph (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource) :
     Quotient (Setoid.ker (sphereCutFold c)) ≃ₜ W.Carrier := by
   letI := sphereCutCompactSpace c hs
@@ -2191,10 +2120,6 @@ def sphereCutKernelQuotientHomeomorph (c : SphereCutSignedCollars W)
     exact ⟨Quotient.mk'' y, hy⟩
   have hc : Continuous f := (sphereCutFold_continuous c).quotient_lift _
   exact (Equiv.ofBijective f ⟨hi, hj⟩).toHomeomorphOfContinuousClosed hc hc.isClosedMap
-
-theorem sphereCutKernelQuotientHomeomorph_apply (c : SphereCutSignedCollars W)
-    (hs : ∀ j, (c j).source = sphereSignedCollarSource) (x : SphereCutSpace c) :
-    sphereCutKernelQuotientHomeomorph c hs (Quotient.mk'' x) = sphereCutFold c x := rfl
 
 def sphereCutRetainedCollar (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
@@ -2277,7 +2202,7 @@ def sphereCutRetainedTori (c : SphereCutSignedCollars W)
       (hei ▸ (E.collar i).map_source ((E.source_eq i).symm.subset hi))
       (hej ▸ (E.collar j).map_source ((E.source_eq j).symm.subset hj))
 
-theorem sphereCutFullCollar_opposite_disjoint (c : SphereCutSignedCollars W)
+private theorem sphereCutFullCollar_opposite_disjoint (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)
     (hd : Pairwise fun i j => Disjoint (c i).target (c j).target) (j : Fin 1) :
     Disjoint (sphereCutFullCollar c hs hd j false).target

@@ -46,7 +46,7 @@ private theorem sphereCutZero_fold_mem (b : Bool) (z : ClosureSphere.{u}) :
 
 include hs hd hcover in
 set_option backward.isDefEq.respectTransparency false in
-theorem sphereCutSideCore_image (b : Bool) :
+private theorem sphereCutSideCore_image (b : Bool) :
     sphereCutSideCore c A b = sphereCutAmbientPartialDiffeomorph c hs hd '' A b := by
   let e := sphereCutAmbientPartialDiffeomorph c hs hd
   ext x
@@ -66,7 +66,7 @@ theorem sphereCutSideCore_image (b : Bool) :
 
 include hs hd hconnected hcover in
 set_option backward.isDefEq.respectTransparency false in
-theorem sphereCutSideCore_connected (b : Bool) : IsConnected (sphereCutSideCore c A b) := by
+private theorem sphereCutSideCore_connected (b : Bool) : IsConnected (sphereCutSideCore c A b) := by
   rw [sphereCutSideCore_image c hs hd A hcover b]
   exact (hconnected b).image _
     ((sphereCutAmbientPartialDiffeomorph c hs hd).toOpenPartialHomeomorph.continuousOn.mono
@@ -76,7 +76,7 @@ theorem sphereCutSideCore_connected (b : Bool) : IsConnected (sphereCutSideCore 
 
 include hs hd hgerm in
 set_option backward.isDefEq.respectTransparency false in
-theorem sphereCutZero_mem_closure_sideCore (b : Bool) (z : ClosureSphere.{u}) :
+private theorem sphereCutZero_mem_closure_sideCore (b : Bool) (z : ClosureSphere.{u}) :
     sphereCutZero c 0 b z ∈ closure (sphereCutSideCore c A b) := by
   obtain ⟨η, hη, hη1, hsign⟩ := hgerm
   let e := sphereCutFullCollar c hs hd 0 b
@@ -112,7 +112,7 @@ theorem sphereCutZero_mem_closure_sideCore (b : Bool) (z : ClosureSphere.{u}) :
     exact hsign b z s hsη.1 hsη.2
 
 include hs hd hgerm in
-theorem sphereCutSideSet_subset_closure (b : Bool) :
+private theorem sphereCutSideSet_subset_closure (b : Bool) :
     sphereCutSideSet c A b ⊆ closure (sphereCutSideCore c A b) := by
   rintro x (hx | ⟨z, rfl⟩)
   · exact subset_closure hx
@@ -132,7 +132,7 @@ theorem sphereCutSideSet_offZero (b : Bool) (x : SphereCutSpace c)
   · exact Or.inl
 
 include hdisjoint hcover in
-theorem sphereCutSideSet_disjoint : Disjoint (sphereCutSideSet c A false)
+private theorem sphereCutSideSet_disjoint : Disjoint (sphereCutSideSet c A false)
     (sphereCutSideSet c A true) := by
   apply disjoint_left.mpr
   rintro x (hx | ⟨z, rfl⟩) (hy | ⟨w, hw⟩)
@@ -143,7 +143,7 @@ theorem sphereCutSideSet_disjoint : Disjoint (sphereCutSideSet c A false)
   · exact sphereCutZero_ne c 0 w z hw
 
 include hs hd hcover in
-theorem sphereCutSideSet_cover : sphereCutSideSet c A false ∪ sphereCutSideSet c A true =
+private theorem sphereCutSideSet_cover : sphereCutSideSet c A false ∪ sphereCutSideSet c A true =
     univ := by
   apply eq_univ_of_forall
   intro x
@@ -199,7 +199,7 @@ theorem sphereCutSideSet_open (b : Bool) : IsOpen (sphereCutSideSet c A b) := by
       ((e.toOpenPartialHomeomorph.isOpen_image_of_subset_source hV hVs).mem_nhds hz) himage
 
 include hs hd hcover hdisjoint in
-theorem sphereCutSideSet_compl (b : Bool) :
+private theorem sphereCutSideSet_compl (b : Bool) :
     (sphereCutSideSet c A b)ᶜ = sphereCutSideSet c A (!b) := by
   have hcov := sphereCutSideSet_cover c hs hd A hcover
   have hdis := sphereCutSideSet_disjoint c A hdisjoint hcover
@@ -221,16 +221,8 @@ theorem sphereCutSideSet_closed (b : Bool) : IsClosed (sphereCutSideSet c A b) :
   rw [← isOpen_compl_iff, sphereCutSideSet_compl c hs hd A hdisjoint hcover b]
   exact sphereCutSideSet_open c hs hd A hopen hgerm (!b)
 
-include hs hd hopen hdisjoint hcover hgerm in
-theorem sphereCutSideSet_closure (b : Bool) :
-    closure (sphereCutSideCore c A b) = sphereCutSideSet c A b :=
-  subset_antisymm
-    ((sphereCutSideSet_closed c hs hd A hopen hdisjoint hcover hgerm b).closure_subset_iff.mpr
-      subset_union_left)
-    (sphereCutSideSet_subset_closure c hs hd A hgerm b)
-
 include hcover in
-theorem sphereCutSideSet_zero_mem (b d : Bool) (z : ClosureSphere.{u}) :
+private theorem sphereCutSideSet_zero_mem (b d : Bool) (z : ClosureSphere.{u}) :
     sphereCutZero c 0 d z ∈ sphereCutSideSet c A b ↔ d = b := by
   constructor
   · rintro (hx | ⟨w, hw⟩)
@@ -308,18 +300,10 @@ theorem sphereCutComponents_count :
 
 include hs hd hconnected hopen hdisjoint hcover hgerm in
 set_option backward.isDefEq.respectTransparency false in
-theorem sphereCutComponents_piece (i : Fin 2) :
+private theorem sphereCutComponents_piece (i : Fin 2) :
     ((sphereCutComponents c hs hd A hconnected hopen hdisjoint hcover hgerm).piece i :
       Set (sphereCutCarrier c hs hd).Carrier) = sphereCutFold c ⁻¹' A (sphereCutBoundarySide i) ∪
         range (sphereCutZero c 0 (sphereCutBoundarySide i)) := rfl
-
-include hs hd hconnected hopen hdisjoint hcover hgerm in
-set_option backward.isDefEq.respectTransparency false in
-theorem sphereCutComponents_offZero_mem (i : Fin 2) (x : SphereCutSpace c)
-    (hx : x ∈ sphereCutOffZero c) :
-    x ∈ (sphereCutComponents c hs hd A hconnected hopen hdisjoint hcover hgerm).piece i ↔
-      sphereCutFold c x ∈ A (sphereCutBoundarySide i) :=
-  sphereCutSideSet_offZero c A (sphereCutBoundarySide i) x hx
 
 include hs hd hconnected hopen hdisjoint hcover hgerm in
 set_option backward.isDefEq.respectTransparency false in
@@ -383,7 +367,7 @@ theorem sphereCutComponents_fullCollar_owned (i : Fin 2) :
 
 include hs hd hconnected hopen hdisjoint hcover hgerm in
 set_option backward.isDefEq.respectTransparency false in
-theorem sphereCutComponents_retained_owned {n : ℕ} (E : BoundaryTori W n)
+private theorem sphereCutComponents_retained_owned {n : ℕ} (E : BoundaryTori W n)
     (havoid : ∀ i j, Disjoint (E.collar i).target (c j).target) (i : Fin n) (k : Fin 2)
     (howner : ∀ t : Torus, E.torusMap i t ∈ A (sphereCutBoundarySide k)) (t : Torus) :
     sphereCutRetainedCollar c hs hd E i (t, halfZero) ∈
@@ -423,21 +407,5 @@ theorem sphereCutComponents_retained_full_owned {n : ℕ} (E : BoundaryTori W n)
     exact zero_mem_halfCollarSource t
   · exact sphereCutComponents_retained_owned c hs hd A hconnected hopen hdisjoint hcover
       hgerm E havoid i k howner t
-
-include hs hd hconnected hopen hdisjoint hcover hgerm in
-set_option backward.isDefEq.respectTransparency false in
-theorem exists_sphereCutComponents :
-    ∃ D : (sphereCutCarrier c hs hd).Components, ∃ hc : D.count = 2,
-      (∀ i : Fin 2, (D.piece (Fin.cast hc.symm i) : Set (sphereCutCarrier c hs hd).Carrier) =
-        sphereCutFold c ⁻¹' A (sphereCutBoundarySide i) ∪
-          range (sphereCutZero c 0 (sphereCutBoundarySide i))) ∧
-      (∀ i : Fin 2, ∀ b : Bool, ∀ z : ClosureSphere.{u},
-        sphereCutZero c 0 b z ∈ D.piece (Fin.cast hc.symm i) ↔ b = sphereCutBoundarySide i) ∧
-      (∀ i : Fin 2, (sphereCutFullCollar c hs hd 0 (sphereCutBoundarySide i)).target ⊆
-        D.piece (Fin.cast hc.symm i)) :=
-  ⟨sphereCutComponents c hs hd A hconnected hopen hdisjoint hcover hgerm, rfl,
-    sphereCutComponents_piece c hs hd A hconnected hopen hdisjoint hcover hgerm,
-    sphereCutComponents_zero_mem c hs hd A hconnected hopen hdisjoint hcover hgerm,
-    sphereCutComponents_fullCollar_owned c hs hd A hconnected hopen hdisjoint hcover hgerm⟩
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

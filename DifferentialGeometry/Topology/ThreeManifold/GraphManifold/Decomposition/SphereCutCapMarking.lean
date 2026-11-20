@@ -220,7 +220,7 @@ private theorem sphereCutMarkingAction_zero_derivative (p : ClosureSphere.{u} ×
   rfl
 
 set_option backward.isDefEq.respectTransparency false in
-theorem sphereCutCapMarking_signed_opposite :
+private theorem sphereCutCapMarking_signed_opposite :
     let B := sphereCutMixedBoundary c hs hd hI E hE havoid
     B.sphereCapOrientationData.signed (1 : Fin 2) =
       (B.sphereCapOrientationData.signed (0 : Fin 2)).opposite := by
@@ -256,7 +256,7 @@ theorem sphereCutCapMarking_signed_opposite :
       (hsign.trans hneg.symm)
 
 set_option backward.isDefEq.respectTransparency false in
-theorem sphereCutCapMarking_ball_opposite :
+private theorem sphereCutCapMarking_ball_opposite :
     let B := sphereCutMixedBoundary c hs hd hI E hE havoid
     B.sphereCapOrientationData.ball (1 : Fin 2) =
       (B.sphereCapOrientationData.ball (0 : Fin 2)).opposite := by
