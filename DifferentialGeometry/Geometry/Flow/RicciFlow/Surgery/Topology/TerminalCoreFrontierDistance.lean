@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.InverseSqrtScalarDistance
+public import DifferentialGeometry.Geometry.Metric.InverseSqrtGradientBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Terminal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarBall
@@ -44,8 +45,10 @@ theorem TerminalLimitMetric.inv_sqrt_sub_inv_sqrt_scalar_le_of_gradientBoundBefo
   filter_upwards [Ioo_mem_nhdsLT G.lt, (L.tendsto_metricScalarAt x).eventually (lt_mem_nhds hx),
     (L.tendsto_metricScalarAt y).eventually (gt_mem_nhds hy),
     L.eventually_riemannianEDistOf_lt x y hxy] with t ht hxt hyt hd
-  exact Perelman.CanonicalNeighborhood.inv_sqrt_sub_inv_sqrt_scalar_le_of_threshold_gradient_bound
-    G.flow Cgrad.coe_nonneg hqm (fun z hz v => hgrad z t ht hz v) hxt.le hyt.le hr
+  exact DifferentialGeometry.inv_sqrt_sub_inv_sqrt_le_of_gradient_bound
+    (g := G.flow.base.metric t) (f := G.flow.scalar t)
+    ((scalarSmoothOfSolution G.flow t).of_le (by simp))
+    Cgrad.coe_nonneg hqm (fun z hz v => hgrad z t ht hz v) hxt.le hyt.le hr
     (show riemannianEDistOf (G.flow.base.metric t) x.1 y.1 ≤ ENNReal.ofReal r from hd.le)
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab

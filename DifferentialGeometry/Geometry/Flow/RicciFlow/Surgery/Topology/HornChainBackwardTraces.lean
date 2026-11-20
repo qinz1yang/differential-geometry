@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.InverseSqrtScalarDistance
+public import DifferentialGeometry.Geometry.Metric.InverseSqrtGradientBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryStrongNeckUniform
 public import DifferentialGeometry.Topology.EMetricSpace.BallChain
 public import DifferentialGeometry.Geometry.Metric.Distance.Chain
@@ -173,8 +174,10 @@ private theorem lt_scalar_of_mem_closedBall_of_gradientBoundBefore {P : Oriented
   have hmx : G.flow.scalar τ x / (2 * κ ^ 2) ≤ G.flow.scalar τ x :=
     div_le_self hx.le (by nlinarith)
   have key :=
-    Perelman.CanonicalNeighborhood.inv_sqrt_sub_inv_sqrt_scalar_le_of_threshold_gradient_bound
-      G.flow Cgrad.coe_nonneg hqm (fun z hz v => hgrad z τ hτ hz v) hmx hle
+    DifferentialGeometry.inv_sqrt_sub_inv_sqrt_le_of_gradient_bound
+      (g := G.flow.base.metric τ) (f := G.flow.scalar τ)
+      ((scalarSmoothOfSolution G.flow τ).of_le (by simp))
+      Cgrad.coe_nonneg hqm (fun z hz v => hgrad z τ hτ hz v) hmx hle
       (div_nonneg hDr hsx.le) hw
   have hsq : Real.sqrt (G.flow.scalar τ x / (2 * κ ^ 2)) =
       Real.sqrt (G.flow.scalar τ x) / (Real.sqrt 2 * κ) := by

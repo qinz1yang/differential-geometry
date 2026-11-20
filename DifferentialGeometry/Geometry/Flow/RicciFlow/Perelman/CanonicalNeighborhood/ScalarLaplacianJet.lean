@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarLaplacian
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ShiUniformConstant
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.LaplacianInputRegularWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessBallCapture
 
 @[expose] public section
@@ -52,6 +52,8 @@ theorem goodPointBoundsOn_of_modelBound [I.Boundaryless] {kappa : ℝ}
                     Real.sqrt ((S.base.metric t).inner x v v)) ∧
               |deriv (fun tau : ℝ => S.scalar tau x) t| ≤ CStar * S.scalar t x ^ 2 :=
   goodPointBoundsOn_of_modelCurvatureBound I (by positivity) hmod
-    witnessSourceBallCapture (localShiUniformConstant I) scalarLaplacianCurvatureJetBound
+    witnessSourceBallCapture
+      (fun m T K R hT hK hR => shi_local_all_orders_uniform_constant I m hT hK hR)
+      scalarLaplacianCurvatureJetBound
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
