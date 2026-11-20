@@ -54,7 +54,7 @@ end DifferentialGeometry.Geometry.Riemannian
 namespace DifferentialGeometry.Geometry.Riemannian
 
 open _root_.Set
-open scoped Manifold ContDiff _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 open _root_.DifferentialGeometry.RicciFlow.Surgery.Topology
 open _root_.DifferentialGeometry.Tensor0SBundle
 
@@ -116,7 +116,7 @@ end DifferentialGeometry.Geometry.Riemannian
 namespace DifferentialGeometry.Geometry.Curvature.LocalIsometry
 
 open _root_.Set
-open scoped Manifold ContDiff _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 open _root_.DifferentialGeometry.RicciFlow.Surgery.Topology
 open _root_.DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Riemannian
