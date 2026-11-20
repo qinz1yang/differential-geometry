@@ -15,6 +15,24 @@ namespace DifferentialGeometry.Topology
 
 universe u v
 
+theorem finiteConnectedSum_singleton_unit (M : ConnectedClosedOrientedManifold.{u} 3) :
+    Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
+      (finiteConnectedSum [M]).toClosedOrientedManifold M.toClosedOrientedManifold) :=
+  ⟨ClosedOrientedManifold.OrientedDiffeomorph.refl M.toClosedOrientedManifold⟩
+
+theorem finiteConnectedSum_nil_unit :
+    Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
+      (finiteConnectedSum ([] : List (ConnectedClosedOrientedManifold.{u} 3))).toClosedOrientedManifold
+      standardThreeSphereLift.{u}.toClosedOrientedManifold) :=
+  ⟨ClosedOrientedManifold.OrientedDiffeomorph.refl standardThreeSphereLift.{u}.toClosedOrientedManifold⟩
+
+theorem finiteConnectedSum_append_nil
+    (L : List (ConnectedClosedOrientedManifold.{u} 3)) :
+    finiteConnectedSum (L ++ []) = finiteConnectedSum L := by
+  induction L using List.reverseRecOn with
+  | nil => rfl
+  | append_singleton L M _ => rw [List.append_assoc, List.append_nil]
+
 abbrev FiniteLaws.E3 := EuclideanSpace ℝ (Fin 3)
 
 def connectedBallChartTransport : Prop :=

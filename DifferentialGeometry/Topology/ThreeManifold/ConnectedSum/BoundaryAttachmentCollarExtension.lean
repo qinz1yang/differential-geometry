@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BoundaryAttachmentIsotopy
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Construction
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.QuotientTransport
 
 @[expose] public section

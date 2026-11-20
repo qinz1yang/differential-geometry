@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Construction
+public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Finite
 
 @[expose] public section
@@ -18,24 +20,6 @@ universe u
 abbrev csE3 : Type := EuclideanSpace ℝ (Fin 3)
 
 abbrev csS2 : Type := Metric.sphere (0 : csE3) 1
-
-theorem finiteConnectedSum_singleton_unit (M : ConnectedClosedOrientedManifold.{u} 3) :
-    Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
-      (finiteConnectedSum [M]).toClosedOrientedManifold M.toClosedOrientedManifold) :=
-  ⟨ClosedOrientedManifold.OrientedDiffeomorph.refl M.toClosedOrientedManifold⟩
-
-theorem finiteConnectedSum_nil_unit :
-    Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
-      (finiteConnectedSum ([] : List (ConnectedClosedOrientedManifold.{u} 3))).toClosedOrientedManifold
-      standardThreeSphereLift.{u}.toClosedOrientedManifold) :=
-  ⟨ClosedOrientedManifold.OrientedDiffeomorph.refl standardThreeSphereLift.{u}.toClosedOrientedManifold⟩
-
-theorem finiteConnectedSum_append_nil
-    (L : List (ConnectedClosedOrientedManifold.{u} 3)) :
-    finiteConnectedSum (L ++ []) = finiteConnectedSum L := by
-  induction L using List.reverseRecOn with
-  | nil => rfl
-  | append_singleton L M _ => rw [List.append_assoc, List.append_nil]
 
 namespace ConnectedSumUnit
 
