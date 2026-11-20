@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Comparison.IntrinsicGeodesicDirections
+public import DifferentialGeometry.Geometry.Comparison.IntrinsicLocalComparison
 public import DifferentialGeometry.Geometry.Comparison.UniformSmallScaleNets
 public import DifferentialGeometry.Geometry.Metric.CompactDirections
 public import DifferentialGeometry.Geometry.Metric.EuclideanConeProper

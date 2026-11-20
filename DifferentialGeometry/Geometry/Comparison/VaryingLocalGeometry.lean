@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.CurvatureWeakening
-public import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalLocalCompactness
+public import DifferentialGeometry.Geometry.Comparison.IntrinsicLocalComparison
 public import DifferentialGeometry.Geometry.Comparison.LocalBufferComparison
 public import DifferentialGeometry.Geometry.Comparison.RescaleComparison
 public import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalLocalCompactness
+public import DifferentialGeometry.Geometry.Comparison.IntrinsicLocalComparison
 public import DifferentialGeometry.Geometry.Comparison.LocalDimensionPropagation
 public import DifferentialGeometry.Geometry.Comparison.NearbyIntegerDimension
 import all DifferentialGeometry.Geometry.Comparison.LocalDimensionPropagation

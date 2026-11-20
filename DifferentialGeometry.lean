@@ -8631,7 +8631,6 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalAntipoda
 public import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalCovering
 public import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalDirectionDichotomy
 public import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalDirections
-public import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalLocalCompactness
 public import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalPiDirections
 public import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalProperness
 public import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalTangentGeometry
@@ -8890,7 +8889,6 @@ public import DifferentialGeometry.Geometry.Comparison.IntrinsicEightHingeCompar
 public import DifferentialGeometry.Geometry.Comparison.IntrinsicEightInterpolation
 public import DifferentialGeometry.Geometry.Comparison.IntrinsicEightMidpoint
 public import DifferentialGeometry.Geometry.Comparison.IntrinsicEightRadialComparison
-public import DifferentialGeometry.Geometry.Comparison.IntrinsicGeodesicDirections
 public import DifferentialGeometry.Geometry.Comparison.IntrinsicLocalComparison
 public import DifferentialGeometry.Geometry.Comparison.IntrinsicLogDimension
 public import DifferentialGeometry.Geometry.Comparison.IntrinsicRadialComparison
@@ -8912,7 +8910,6 @@ public import DifferentialGeometry.Geometry.Comparison.LineTranslation
 public import DifferentialGeometry.Geometry.Comparison.LinearDimensionIdentity
 public import DifferentialGeometry.Geometry.Comparison.LocalBufferComparison
 public import DifferentialGeometry.Geometry.Comparison.LocalChartCovering
-public import DifferentialGeometry.Geometry.Comparison.LocalCompactness
 public import DifferentialGeometry.Geometry.Comparison.LocalDenseEuclideanTangents
 public import DifferentialGeometry.Geometry.Comparison.LocalDimensionPropagation
 public import DifferentialGeometry.Geometry.Comparison.LocalDistanceComparison
@@ -8920,7 +8917,6 @@ public import DifferentialGeometry.Geometry.Comparison.LocalEuclideanStrut
 public import DifferentialGeometry.Geometry.Comparison.LocalGeodesicDirections
 public import DifferentialGeometry.Geometry.Comparison.LocalGermAngle
 public import DifferentialGeometry.Geometry.Comparison.LocalIntegerDimension
-public import DifferentialGeometry.Geometry.Comparison.LocalMetricComparison
 public import DifferentialGeometry.Geometry.Comparison.LocalOneDimensionalClassification
 public import DifferentialGeometry.Geometry.Comparison.LocalPairedQualities
 public import DifferentialGeometry.Geometry.Comparison.LocalPolynomialPacking
@@ -9047,7 +9043,6 @@ public import DifferentialGeometry.Geometry.Comparison.RiemannianFourPoint
 public import DifferentialGeometry.Geometry.Comparison.RiemannianFourPointApplications
 public import DifferentialGeometry.Geometry.Comparison.RiemannianOutwardPoint
 public import DifferentialGeometry.Geometry.Comparison.RiemannianSegmentComparison
-public import DifferentialGeometry.Geometry.Comparison.RoughLocalCompactness
 public import DifferentialGeometry.Geometry.Comparison.ScalarComparison
 public import DifferentialGeometry.Geometry.Comparison.ScalarGradient
 public import DifferentialGeometry.Geometry.Comparison.ScalarGradientBallBound

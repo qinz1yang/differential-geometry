@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.EightChartCovering
-public import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalLocalCompactness
+public import DifferentialGeometry.Geometry.Comparison.IntrinsicLocalComparison
 public import DifferentialGeometry.Geometry.Comparison.NearbyPairedChart
 public import DifferentialGeometry.Topology.MetricSpace.ChartNetBound
 

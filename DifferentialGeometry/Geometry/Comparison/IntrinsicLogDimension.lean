@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Topology.MetricSpace.HausdorffDimension
 public import DifferentialGeometry.Geometry.Comparison.EightRadialContraction
-public import DifferentialGeometry.Geometry.Comparison.IntrinsicGeodesicDirections
+public import DifferentialGeometry.Geometry.Comparison.IntrinsicLocalComparison
 public import DifferentialGeometry.Geometry.Metric.SegmentLog
 import all DifferentialGeometry.Geometry.Comparison.EightRadialContraction
 

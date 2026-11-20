@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.ConsistentEndpointDirections
 public import DifferentialGeometry.Geometry.Comparison.IntrinsicEightHingeComparison
-public import DifferentialGeometry.Geometry.Comparison.IntrinsicGeodesicDirections
+public import DifferentialGeometry.Geometry.Comparison.IntrinsicLocalComparison
 import all DifferentialGeometry.Geometry.Comparison.IntrinsicEightHingeComparison
 
 @[expose] public section
