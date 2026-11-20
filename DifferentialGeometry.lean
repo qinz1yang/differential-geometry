@@ -1884,6 +1884,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Allard.LipschitzGra
 public import DifferentialGeometry.Analysis.GeometricMeasure.Allard.LocalMultiplicityOne
 public import DifferentialGeometry.Analysis.GeometricMeasure.Allard.Rectifiability
 public import DifferentialGeometry.Analysis.GeometricMeasure.Allard.RegularPointsDense
+public import DifferentialGeometry.Analysis.GeometricMeasure.Allard.Regularity
 public import DifferentialGeometry.Analysis.GeometricMeasure.Allard.TiltExcessDecay
 public import DifferentialGeometry.Analysis.GeometricMeasure.Allard.TiltExcessHeightEstimate
 public import DifferentialGeometry.Analysis.GeometricMeasure.Allard.TiltIteration
