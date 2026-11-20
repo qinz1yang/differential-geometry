@@ -104,7 +104,7 @@ theorem step_core_disp
   have hcb : ∀ r : ℝ, IsCompact (riemannianClosedBallOf H.metric H.basepoint r) :=
     fun r => FiniteVolumeHyperbolicModel.isCompact_closedBall H r
   have hbo : ∀ r : ℝ, IsOpen (riemannianBallOf H.metric H.basepoint r) :=
-    isOpen_riemannianBallOf H
+    Geometry.Metric.isOpen_riemannianBallOf H.metric H.basepoint
   have hsub : ∀ r r' : ℝ, 0 ≤ r → r < r' → riemannianClosedBallOf H.metric H.basepoint r ⊆
       riemannianBallOf H.metric H.basepoint r' := fun r r' hr h y hy =>
     lt_of_le_of_lt hy ((ENNReal.ofReal_lt_ofReal_iff_of_nonneg hr).2 h)

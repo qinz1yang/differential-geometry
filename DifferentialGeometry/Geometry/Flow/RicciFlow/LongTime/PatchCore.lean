@@ -17,12 +17,6 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem isOpen_riemannianBallOf (H : FiniteVolumeHyperbolicModel.{u}) (r : ℝ) :
-    IsOpen (riemannianBallOf H.metric H.basepoint r) :=
-  isOpen_lt (by
-    unfold riemannianEDistOf
-    exact Geometry.Riemannian.continuous_riemannianEDist _ _) continuous_const
-
 theorem hmetric_pt {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (n : ℕ)
     (first last : Fin ((F.tower.history n).eventCount + 1)) (ordered : first ≤ last)

@@ -56,7 +56,7 @@ theorem mem_image_ball_of_lower_metric_bound {P : OrientedThreeStage.{u}} {g : P
     linarith
   have hrpos : 0 < r := hstart.trans_le hr
   let U : TopologicalSpace.Opens Hold.Carrier :=
-    ⟨riemannianBallOf Hold.metric Hold.basepoint (2 * (α r)⁻¹), isOpen_riemannianBallOf Hold _⟩
+    ⟨riemannianBallOf Hold.metric Hold.basepoint (2 * (α r)⁻¹), Geometry.Metric.isOpen_riemannianBallOf Hold.metric Hold.basepoint (2 * (α r)⁻¹)⟩
   have hUs : (U : Set Hold.Carrier) ⊆ sourceSlice Ω r := hball r hr
   have hf : ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mold r hr) (U : Set Hold.Carrier) := (hsm r hr).mono hUs
   have hinj : Set.InjOn (mold r hr) (U : Set Hold.Carrier) := by

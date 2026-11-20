@@ -91,7 +91,7 @@ theorem patch_core {P : OrientedThreeStage.{u}} {g : P.Metric} (F : Differential
     · exact (h k h1 h2).elim
     · exact h k h1 h2
   let A : ℕ → TopologicalSpace.Opens H.Carrier := fun k =>
-    ⟨riemannianBallOf H.metric H.basepoint (4 * ρ k), isOpen_riemannianBallOf H _⟩
+    ⟨riemannianBallOf H.metric H.basepoint (4 * ρ k), Geometry.Metric.isOpen_riemannianBallOf H.metric H.basepoint (4 * ρ k)⟩
   let φ : ℕ → H.Carrier → (F.tower.history n).toHistory.backwardSurvivorDomain first last ordered :=
     fun k => if k = j + 1 then φ₂ else φ₁
   have hφj : φ j = φ₁ := by simp [φ]

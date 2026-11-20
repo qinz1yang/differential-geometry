@@ -53,7 +53,7 @@ theorem hreg (H : FiniteVolumeHyperbolicModel.{u}) (K : ObservedHistory.{u})
       WeakAt K j0 J (riemannianBallOf H.metric H.basepoint (2 * R)) (η / 2) s := by
   intro s hs hreg hW
   have hBopen : IsOpen (riemannianBallOf H.metric H.basepoint (2 * R)) :=
-    isOpen_riemannianBallOf H _
+    Geometry.Metric.isOpen_riemannianBallOf H.metric H.basepoint (2 * R)
   have hs0 : 0 < s := ht0.trans_le hs.1
   have hsh : s ≤ K.horizon := hs.2.trans h2t
   have hnon : (riemannianBallOf H.metric H.basepoint (2 * R)).Nonempty := by

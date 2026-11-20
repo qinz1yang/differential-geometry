@@ -91,7 +91,7 @@ theorem exists_local_hyperbolic_presentation_of_weak_noncollapsing {P : Oriented
   refine ⟨δ', max T0 Trc, hδ', lt_of_lt_of_le hT0 (le_max_left _ _), ?_⟩
   intro t ht0 htT U f hU hf hemb hck s hs
   have hBopen : IsOpen (riemannianBallOf H.metric H.basepoint (2 * R)) :=
-    isOpen_riemannianBallOf H _
+    Geometry.Metric.isOpen_riemannianBallOf H.metric H.basepoint (2 * R)
   have hBne : (riemannianBallOf H.metric H.basepoint (2 * R)).Nonempty := by
     refine ⟨H.basepoint, ?_⟩
     change riemannianEDistOf H.metric H.basepoint H.basepoint < _

@@ -111,7 +111,7 @@ theorem disjoint_fixed_radius {P : OrientedThreeStage.{u}} {g : P.Metric}
     (riemannianClosedBallOf_subset_ballOf _ hρpos.le hρ2).trans (hba i t hi)
   have hAopen : IsOpen (map i t hi '' riemannianBallOf (model i).metric (model i).basepoint ρ) :=
     DifferentialGeometry.Topology.Manifold.isOpen_image_of_isSmoothEmbedding_opens _ (map i t hi)
-      rfl (hem i t hi) (isOpen_riemannianBallOf _ _)
+      rfl (hem i t hi) (Geometry.Metric.isOpen_riemannianBallOf (model i).metric (model i).basepoint ρ)
       (hBC.trans hCU)
   have htr : ∀ (v : ℝ), 0 < v → v ≤ w0 i → ∀ q ∈ riemannianClosedBallOf (model i).metric
       (model i).basepoint ρ, ∀ r : ℝ, 0 < r →

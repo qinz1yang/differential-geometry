@@ -212,10 +212,10 @@ theorem hstepW {P : OrientedThreeStage.{u}} {g : P.Metric}
     (fun p _ => by
       rw [ckErr_eq_zero_of_eq_id H id ⊤ (fun x _ => rfl) 0 p (Set.mem_univ p)]; exact one_pos)
     hqs hqi (fun p hp => (hqe 0 (Nat.zero_le _) p hp).trans_le hε'one)
-    ⟨riemannianBallOf H.metric H.basepoint R', isOpen_riemannianBallOf H R'⟩ subset_rfl
+    ⟨riemannianBallOf H.metric H.basepoint R', Geometry.Metric.isOpen_riemannianBallOf H.metric H.basepoint R'⟩ subset_rfl
   obtain ⟨E, e, he, he', hiso, hey, hEs, hsl, hE0, hsupp, hspeed, hck, hend⟩ :=
     hcore (scaleMetric t₂⁻¹ hpos (postMetric F.observation t₂))
-      ⟨riemannianBallOf H.metric H.basepoint R', isOpen_riemannianBallOf H R'⟩ U' (f t₂ h1) φ y₀
+      ⟨riemannianBallOf H.metric H.basepoint R', Geometry.Metric.isOpen_riemannianBallOf H.metric H.basepoint R'⟩ U' (f t₂ h1) φ y₀
       (riemannianBallOf_mono _ _ hR₂R')
       ((riemannianBallOf_mono _ _ (by linarith only [h2Rβ])).trans hU'b)
       hqsU hqemb hφs hφe hφy.symm

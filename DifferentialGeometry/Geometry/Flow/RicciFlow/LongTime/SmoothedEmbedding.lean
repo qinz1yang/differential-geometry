@@ -41,7 +41,7 @@ theorem smoothedMap_embedding (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
   have hmaps := ball_mapsTo_of_supp H ρ e hbij.1 hsupp
   have hsub : riemannianBallOf H.metric H.basepoint ρ ⊆ riemannianBallOf H.metric H.basepoint (4 * ρ) :=
     riemannianBallOf_mono _ _ (by linarith)
-  have hopen : IsOpen (riemannianBallOf H.metric H.basepoint (4 * ρ)) := isOpen_riemannianBallOf H _
+  have hopen : IsOpen (riemannianBallOf H.metric H.basepoint (4 * ρ)) := Geometry.Metric.isOpen_riemannianBallOf H.metric H.basepoint (4 * ρ)
   have hUe : ∀ x ∈ (U : Set H.Carrier), e x ∈ riemannianBallOf H.metric H.basepoint (4 * ρ) :=
     fun x hx => hsub (hmaps x (hU hx))
   have hsm : ContMDiffOn (𝓡 3) (𝓡 3) ∞ (fun x => f (e x)) U :=
@@ -94,7 +94,7 @@ theorem isSmoothEmbedding_comp_of_support (H : FiniteVolumeHyperbolicModel.{u}) 
   have hmaps := ball_mapsTo_of_supp H (4 * ρ) e hbij.1 hsupp
   have hsub : riemannianBallOf H.metric H.basepoint ρ ⊆ riemannianBallOf H.metric H.basepoint (4 * ρ) :=
     riemannianBallOf_mono _ _ (by linarith)
-  have hopen : IsOpen (riemannianBallOf H.metric H.basepoint (4 * ρ)) := isOpen_riemannianBallOf H _
+  have hopen : IsOpen (riemannianBallOf H.metric H.basepoint (4 * ρ)) := Geometry.Metric.isOpen_riemannianBallOf H.metric H.basepoint (4 * ρ)
   have hUe : ∀ x ∈ (U : Set H.Carrier), e x ∈ riemannianBallOf H.metric H.basepoint (4 * ρ) :=
     fun x hx => hmaps x (hsub (hU hx))
   have hsm : ContMDiffOn (𝓡 3) (𝓡 3) ∞ (fun x => f (e x)) U :=

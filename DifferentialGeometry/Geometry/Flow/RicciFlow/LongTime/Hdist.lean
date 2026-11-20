@@ -294,7 +294,7 @@ theorem hdist {P : OrientedThreeStage.{u}} {g : P.Metric}
       (hB : ∀ s ∈ Icc (0 : ℝ) 1, γ s ∈ riemannianBallOf H.metric H.basepoint (4 * ρ j))
       (hs : ∀ s ∈ Ioo (0 : ℝ) 1, H.metric.inner (γ s) (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) γ s 1)
         (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) γ s 1) ≤ (3 * (η j + η (j + 1))) ^ 2) => edist_image_curve H (postMetric F.observation r) (inv_pos.mpr hr0)
-    (f j r hmem) (riemannianBallOf H.metric H.basepoint (4 * ρ j)) (isOpen_riemannianBallOf H _) hfs
+    (f j r hmem) (riemannianBallOf H.metric H.basepoint (4 * ρ j)) (Geometry.Metric.isOpen_riemannianBallOf H.metric H.basepoint (4 * ρ j)) hfs
     (δ := η j) (σ := 3 * (η j + η (j + 1))) (by linarith only [hηj, hε1]) hσN
     (fun p hp => hfck 0 (Nat.zero_le _) p hp) γ hγ hB hs
   have hn1 := hnewc γ₁ hγ₁ (fun s hs => (hγB s hs).1) (fun s hs => (hγs s hs).1)
@@ -311,7 +311,7 @@ theorem hdist {P : OrientedThreeStage.{u}} {g : P.Metric}
       (hs : ∀ s ∈ Ioo (0 : ℝ) 1, (Hold i').metric.inner (γ s) (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) γ s 1)
         (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) γ s 1) ≤ (L i' / 20) ^ 2) => edist_image_curve (Hold i') (postMetric F.observation r)
     (inv_pos.mpr hr0) (mold i' r hri) (riemannianBallOf (Hold i').metric (Hold i').basepoint (2 * (α i' r)⁻¹))
-    (isOpen_riemannianBallOf _ _) ((hsm i' r hri).mono (hball i' r hri)) (δ := α i' r) (σ := L i' / 20) hα1
+    (Geometry.Metric.isOpen_riemannianBallOf (Hold i').metric (Hold i').basepoint (2 * (α i' r)⁻¹)) ((hsm i' r hri).mono (hball i' r hri)) (δ := α i' r) (σ := L i' / 20) hα1
     (div_nonneg hLi.le (by norm_num))
     (fun p hp => hck i' r hri 0 (Nat.zero_le _) p hp) γ hγ (fun s hs => hball' (hB s hs)) hs
   have ho1 := holdc γ'₁ hγ'₁ (fun s hs => (hγ'B s hs).1) (fun s hs => (hγ's s hs).1)

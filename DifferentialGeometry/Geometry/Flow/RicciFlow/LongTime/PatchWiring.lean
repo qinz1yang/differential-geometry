@@ -94,7 +94,7 @@ theorem persistentModelPatch_of_windows {P : OrientedThreeStage.{u}} {g : P.Metr
   obtain ⟨J, hJ⟩ : ∃ J : ℕ, ∀ j, J ≤ j → η j ≤ 1 :=
     eventually_atTop.1 (hηt.eventually (eventually_le_nhds (by norm_num : (0 : ℝ) < 1)))
   let Ub : ℕ → TopologicalSpace.Opens H.Carrier := fun m =>
-    ⟨riemannianBallOf H.metric H.basepoint m, isOpen_riemannianBallOf H _⟩
+    ⟨riemannianBallOf H.metric H.basepoint m, Geometry.Metric.isOpen_riemannianBallOf H.metric H.basepoint m⟩
   have hmono := dyadicTime_strictMono hT
   refine ⟨exhaustionSpaceTime Ub (fun m => dyadicTime T (max (N₀ m) J)),
     fun m => ⟨dyadicTime T (max (N₀ m) J), fun t ht p hp =>
@@ -129,7 +129,7 @@ theorem persistentModelPatch_of_windows {P : OrientedThreeStage.{u}} {g : P.Metr
     exact patch_core F H hT hTs α θ B hB hθ hθrange hθ0 hθ1 hθderiv f E η ρ ν hη hE hbij hE0
       hsupp hispeed hend hacc hbudget Ω' t x j m n first last ordered a b hTa hat htb
       (hbb.trans (hb₁.trans hbL))
-      ⟨(U : Set H.Carrier) ∩ Um, U.isOpen.inter (isOpen_riemannianBallOf H _)⟩ ⟨hxU, hm.2⟩
+      ⟨(U : Set H.Carrier) ∩ Um, U.isOpen.inter (Geometry.Metric.isOpen_riemannianBallOf H.metric H.basepoint m)⟩ ⟨hxU, hm.2⟩
       (fun s hs => Set.inter_subset_left.trans
         (hbox s ⟨ha₁a.trans_lt hs.1, hs.2.trans_le (hbb)⟩))
       Set.inter_subset_right
@@ -182,7 +182,7 @@ theorem persistentModelPatch_of_windows {P : OrientedThreeStage.{u}} {g : P.Metr
     exact patch_core F H hT hTs α θ B hB hθ hθrange hθ0 hθ1 hθderiv f E η ρ ν hη hE hbij hE0
       hsupp hispeed hend hacc hbudget Ω' t x j m (max n₁ n₂) (max first₁ first₂)
       (min last₁ last₂) o a b hTa hat htb hbN
-      ⟨(U : Set H.Carrier) ∩ Um, U.isOpen.inter (isOpen_riemannianBallOf H _)⟩ ⟨hxU, hm.2⟩
+      ⟨(U : Set H.Carrier) ∩ Um, U.isOpen.inter (Geometry.Metric.isOpen_riemannianBallOf H.metric H.basepoint m)⟩ ⟨hxU, hm.2⟩
       (fun s hs => Set.inter_subset_left.trans
         (hbox s ⟨ha₃a.trans_lt hs.1, hs.2.trans_le hbb⟩))
       Set.inter_subset_right

@@ -139,7 +139,7 @@ theorem open_step {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialG
     ⟨hσ2ab, p.mem_neighborhood⟩ hinj
   have hcont : ContinuousAt c σ2 := (hc σ2 ⟨by linarith, by linarith⟩).2.2.continuousAt
   have hev : ∀ᶠ σ in nhds σ2, c σ ∈ riemannianBallOf Hold.metric Hold.basepoint R :=
-    hcont.eventually_mem ((isOpen_riemannianBallOf Hold R).mem_nhds (hc0 ▸ hx2))
+    hcont.eventually_mem ((Geometry.Metric.isOpen_riemannianBallOf Hold.metric Hold.basepoint R).mem_nhds (hc0 ▸ hx2))
   obtain ⟨δ2, hδ2, hδ2'⟩ := Metric.eventually_nhds_iff.1 hev
   refine ⟨min δ1 δ2, lt_min hδ1 hδ2, ?_⟩
   intro σ hσ hrσ

@@ -165,7 +165,7 @@ theorem hflow {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hrpos : 0 < r := lt_of_lt_of_le hT hr
   have hgm := hf16 j r hrj
   have hnew := edist_image_curve H (postMetric F.observation r) (inv_pos.mpr hrpos) (f j r hrj)
-    (riemannianBallOf H.metric H.basepoint (4 * ρ j)) (isOpen_riemannianBallOf H _) hgm.1
+    (riemannianBallOf H.metric H.basepoint (4 * ρ j)) (Geometry.Metric.isOpen_riemannianBallOf H.metric H.basepoint (4 * ρ j)) hgm.1
     ((hηε j).trans hε₁) (hη0 j) (fun p hp => hgm.2.2 0 (Nat.zero_le _) p hp) γ₁ hγ₁
     (fun s hs => (hB s hs).1) (fun s hs => (hspd s hs).1)
   rw [h10, h11] at hnew

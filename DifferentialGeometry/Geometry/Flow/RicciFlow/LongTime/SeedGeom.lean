@@ -72,7 +72,7 @@ theorem seed_geom (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     exact hcov.trans (Set.image_mono hclo)
   · have ha2 : riemannianBallOf H.metric H.basepoint (a / 2) ⊆ riemannianBallOf H.metric H.basepoint (2 * R) :=
       riemannianBallOf_mono _ _ (by linarith)
-    have hv := volume_lower H gb f U hf hinj hlow (isOpen_riemannianBallOf H (a / 2))
+    have hv := volume_lower H gb f U hf hinj hlow (Geometry.Metric.isOpen_riemannianBallOf H.metric H.basepoint (a / 2))
       (ha2.trans hRU)
     refine hv.trans (MeasureTheory.measure_mono ?_)
     rintro _ ⟨y, hy, rfl⟩

@@ -70,7 +70,7 @@ theorem nearIso {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeo
     scaleMetric s⁻¹ (inv_pos.mpr hspos) (postMetric F.observation s)
   refine ⟨hαhalf, ?_⟩
   let U : TopologicalSpace.Opens Hold.Carrier :=
-    ⟨riemannianBallOf Hold.metric Hold.basepoint (2 * (α s)⁻¹), isOpen_riemannianBallOf Hold _⟩
+    ⟨riemannianBallOf Hold.metric Hold.basepoint (2 * (α s)⁻¹), Geometry.Metric.isOpen_riemannianBallOf Hold.metric Hold.basepoint (2 * (α s)⁻¹)⟩
   have hUs : (U : Set Hold.Carrier) ⊆ sourceSlice Ω s := hball s hs
   have hf : ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mold s hs) (U : Set Hold.Carrier) := (hsm s hs).mono hUs
   have hinj : Set.InjOn (mold s hs) (U : Set Hold.Carrier) := by

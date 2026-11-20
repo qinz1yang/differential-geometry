@@ -89,7 +89,7 @@ theorem eventually_ball_image_subset_ball_add_one_of_persistent_model_patch {P :
       ⟨p.before, p.after⟩ hi p.mem_neighborhood hα1
       (fun w => hlow F H₀ s₀ m₀ α hck0 hi hzB w)
     exact patch_rr p hi hinj
-      ((isOpen_riemannianBallOf H₀ (ρ + 1)).mem_nhds (hKB z₀ hz₀))
+      ((Geometry.Metric.isOpen_riemannianBallOf H₀.metric H₀.basepoint (ρ + 1)).mem_nhds (hKB z₀ hz₀))
   have hall := hKc.eventually_forall_of_forall_eventually
     (P := fun s z => t ≤ s → ∀ (hs : s₀ ≤ s) (x : (postStage F.observation t).Carrier),
       HEq x (m₀ s hs z) → x ∈ m₀ t hi '' riemannianBallOf H₀.metric H₀.basepoint (ρ + 1)) hev

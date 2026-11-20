@@ -82,7 +82,7 @@ theorem wbN (H : FiniteVolumeHyperbolicModel.{u}) {R ε : ℝ} (k : ℕ) (hR : 0
     rw [himg]
     exact FiniteVolumeHyperbolicModel.isCompact_closedBall H (2 * R - ℓ)
   let V : Set U := {x | (x : H.Carrier) ∈ riemannianBallOf H.metric H.basepoint (2 * R - ℓ / 2)}
-  have hV : IsOpen V := (DifferentialGeometry.RicciFlow.LongTime.isOpen_riemannianBallOf H (2 * R - ℓ / 2)).preimage continuous_subtype_val
+  have hV : IsOpen V := (DifferentialGeometry.Geometry.Metric.isOpen_riemannianBallOf H.metric H.basepoint (2 * R - ℓ / 2)).preimage continuous_subtype_val
   have hKV : Kc ⊆ V := by
     intro x hx
     exact lt_of_le_of_lt hx (ENNReal.ofReal_lt_ofReal_iff

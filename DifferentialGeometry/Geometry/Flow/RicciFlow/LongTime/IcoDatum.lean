@@ -50,7 +50,7 @@ theorem ckErr_and_defect_at_stage (H : FiniteVolumeHyperbolicModel.{u}) (K : Obs
           η₀ * (K.stageMetric j r).inner (K.backwardSurvivorMap j0 last ordered j hj1 hj2 (φ p)) V V) := by
   subst hj
   have hBopen : IsOpen (riemannianBallOf H.metric H.basepoint (2 * R)) :=
-    isOpen_riemannianBallOf H _
+    Geometry.Metric.isOpen_riemannianBallOf H.metric H.basepoint (2 * R)
   have hWr := hboot r hrI
   obtain ⟨hle, φr, hφr, hφrall⟩ := exists_lift_of_surv H K j0 J
     ⟨riemannianBallOf H.metric H.basepoint (2 * R), hBopen⟩ hJ hBne hWr.1
@@ -109,7 +109,7 @@ theorem ico_datum (H : FiniteVolumeHyperbolicModel.{u}) (K : ObservedHistory.{u}
         metricScalarAt (K.initialMetric j0)
           (K.backwardSurvivorMap j0 last ordered j0 le_rfl ordered (φ p)) ≤ 0) := by
   have hBopen : IsOpen (riemannianBallOf H.metric H.basepoint (2 * R)) :=
-    isOpen_riemannianBallOf H _
+    Geometry.Metric.isOpen_riemannianBallOf H.metric H.basepoint (2 * R)
   have h2 : (2 * t) ∈ Icc t (2 * t) := ⟨by linarith, le_rfl⟩
   obtain ⟨hlast, φ, hφ, hφall⟩ := exists_lift_of_surv H K j0 J
     ⟨riemannianBallOf H.metric H.basepoint (2 * R), hBopen⟩ hJ hBne (hboot (2 * t) h2).1

@@ -64,7 +64,7 @@ theorem exists_slow_radius (H : FiniteVolumeHyperbolicModel.{u}) {sH : ℝ} (hsH
     Nat.findGreatest_spec (P := fun k => τ k < t) (Nat.zero_le _) (hτ0 t ht)
   have hle : ∀ k t, τ k < t → k ≤ κ t := fun k t h => Nat.le_findGreatest (hN k t h) h
   refine ⟨fun t => Lk (κ t), ⋃ k, Ioi (τ k) ×ˢ riemannianBallOf H.metric H.basepoint (Lk k),
-    isOpen_iUnion fun k => isOpen_Ioi.prod (isOpen_riemannianBallOf H _), ?_,
+    isOpen_iUnion fun k => isOpen_Ioi.prod (Geometry.Metric.isOpen_riemannianBallOf H.metric H.basepoint (Lk k)), ?_,
     fun t => hLk _, ?_, ?_, ?_, ?_⟩
   · intro t ht x
     simp only [mem_iUnion, mem_prod, mem_Ioi]
@@ -235,7 +235,7 @@ theorem hstep {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain ⟨L, U, hU, hUt, hLpos, hLmono, hLinf, hLa, Td, hTd⟩ :=
     DifferentialGeometry.Analysis.ParameterSelection.exists_slow_radius
       (fun R => riemannianBallOf H.metric H.basepoint R)
-      (fun R => isOpen_riemannianBallOf H R)
+      (fun R => Geometry.Metric.isOpen_riemannianBallOf H.metric H.basepoint R)
       (fun R R' hRR' => riemannianBallOf_mono H.metric H.basepoint hRR')
       hsH αH c1 c2 c3
       (fun R t => ∀ (i : Fin count) (hi : start i ≤ t) (hn : sH ≤ t),

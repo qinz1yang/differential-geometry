@@ -58,7 +58,7 @@ theorem hconvS {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hK : IsCompact (riemannianClosedBallOf H.metric H.basepoint r) :=
     H.complete.closedEBall_isCompact _ _
   let U : TopologicalSpace.Opens H.Carrier :=
-    ⟨riemannianBallOf H.metric H.basepoint r, isOpen_riemannianBallOf H r⟩
+    ⟨riemannianBallOf H.metric H.basepoint r, Geometry.Metric.isOpen_riemannianBallOf H.metric H.basepoint r⟩
   have hUK : (U : Set H.Carrier) ⊆ riemannianClosedBallOf H.metric H.basepoint r :=
     fun q hq => show riemannianEDistOf (I := 𝓡 3) H.metric H.basepoint q ≤ ENNReal.ofReal r from
       le_of_lt hq
