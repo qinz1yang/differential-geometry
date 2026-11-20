@@ -21,19 +21,6 @@ universe u
 open DifferentialGeometry.RicciFlow.Surgery (TerminalStaticPresentation)
 open DifferentialGeometry.RicciFlow.Surgery.TerminalStaticPresentation (ofPresented toPresented Canonical delta order neck witness inclusion)
 
-private theorem metric_cast_open_heq
-    {P : OrientedThreeStage.{u}} {U V : TopologicalSpace.Opens P.Carrier}
-    (hUV : U = V) (g : SmoothRiemannianMetric ThreeModel U) :
-    HEq (hUV ▸ g) g := by
-  cases hUV
-  exact HEq.rfl
-
-theorem translated_terminal_metric_heq
-    {P Q : OrientedThreeStage.{u}} {a s : ℝ}
-    (E : RetainedCoreEvent P Q a s) (c : ℝ) :
-    HEq (translate_retained_event E c).terminal.metric E.terminal.metric :=
-  metric_cast_open_heq (translated_terminal_open E.incoming c).symm E.terminal.metric
-
 private theorem terminal_cap_family_transport
     {P Q D₀ N₀ P' Q' D₁ N₁ : OrientedThreeStage.{u}}
     {X : SmoothCutCapTransition P Q D₀ N₀}
