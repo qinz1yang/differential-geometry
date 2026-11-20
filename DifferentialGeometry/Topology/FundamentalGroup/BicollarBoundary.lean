@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.FundamentalGroup.BicollarKernel
 public import DifferentialGeometry.Topology.FundamentalGroup.Retraction
 public import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarRetraction
 
-@[expose] public section
+public section
 
 open Set
 open scoped ContinuousMap
@@ -33,16 +33,16 @@ theorem collarMiddleInclusion_coe (s : S) : (c.collarMiddleInclusion s).val = e 
   change c.toFun (s, 0) = e s
   exact c.zero_eq s
 
-noncomputable def collarMiddleProjection : C(↑(c.negativeCover ∩ c.positiveCover), S) :=
+private noncomputable def collarMiddleProjection : C(↑(c.negativeCover ∩ c.positiveCover), S) :=
   ⟨fun x => (c.collarMiddleHomeomorph.symm x).1,
     continuous_fst.comp c.collarMiddleHomeomorph.symm.continuous⟩
 
-theorem collarMiddleProjection_comp_inclusion :
+private theorem collarMiddleProjection_comp_inclusion :
     c.collarMiddleProjection.comp c.collarMiddleInclusion = ContinuousMap.id S := by
   ext s
   exact congrArg Prod.fst (c.collarMiddleHomeomorph.symm_apply_apply (s, ⟨0, by norm_num⟩))
 
-theorem fundamentalGroup_map_collarMiddleInclusion_bijective (s : S) :
+private theorem fundamentalGroup_map_collarMiddleInclusion_bijective (s : S) :
     Function.Bijective (FundamentalGroup.map c.collarMiddleInclusion s) := by
   let _ : ContractibleSpace (Ioo (-1 : ℝ) 1) :=
     (convex_Ioo (-1 : ℝ) 1).contractibleSpace ⟨0, by norm_num⟩
@@ -64,7 +64,7 @@ def positiveBoundaryInclusion : C(S, closure c.positiveSide) :=
   ⟨fun s => ⟨e s, c.range_e_subset_closure_positiveSide ⟨s, rfl⟩⟩,
     c.continuous_e.subtype_mk _⟩
 
-theorem negativeRetraction_comp_collarMiddleInclusion :
+private theorem negativeRetraction_comp_collarMiddleInclusion :
     c.negativeRetraction.comp
         ((interToLeft c.negativeCover c.positiveCover).comp c.collarMiddleInclusion) =
       c.negativeBoundaryInclusion := by
@@ -73,7 +73,7 @@ theorem negativeRetraction_comp_collarMiddleInclusion :
   exact (c.negativeRetractionValue_eq_of_mem_zeroSlice _
     ⟨s, (c.collarMiddleInclusion_coe s).symm⟩).trans (c.collarMiddleInclusion_coe s)
 
-theorem positiveRetraction_comp_collarMiddleInclusion :
+private theorem positiveRetraction_comp_collarMiddleInclusion :
     c.positiveRetraction.comp
         ((interToRight c.negativeCover c.positiveCover).comp c.collarMiddleInclusion) =
       c.positiveBoundaryInclusion := by

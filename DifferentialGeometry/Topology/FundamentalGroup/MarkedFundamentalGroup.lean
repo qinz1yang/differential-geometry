@@ -4,7 +4,7 @@ public import Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
 public import Mathlib.Tactic.Group
 public import DifferentialGeometry.Topology.FundamentalGroup.BasepointChange
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 open DifferentialGeometry.Topology CategoryTheory
@@ -14,7 +14,7 @@ universe u v w
 variable {X : Type u} {Y : Type v} {Z : Type w}
 variable [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
 
-def markedMap (f : C(X, Y)) (x : X) {y : Y} (β : Path y (f x)) :
+@[expose] def markedMap (f : C(X, Y)) (x : X) {y : Y} (β : Path y (f x)) :
     FundamentalGroup X x →* FundamentalGroup Y y :=
   (fundamentalGroupChangeBasepoint β).toMonoidHom.comp (FundamentalGroup.map f x)
 

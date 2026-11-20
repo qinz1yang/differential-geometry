@@ -40,7 +40,7 @@ public import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
 public import DifferentialGeometry.Topology.LoopSpace.CircleDegree
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -80,7 +80,7 @@ def coprimeNormalizer (p q a b : ℤ) (hab : a * p + b * q = 1) :
       simp only [Prod.mk_mul_mk, toAdd_mul, Prod.mk.injEq]
       constructor <;> (apply congrArg Multiplicative.ofAdd; simp only [toAdd_ofAdd]; ring) }
 
-theorem coprimeNormalizer_apply (p q a b : ℤ) (hab : a * p + b * q = 1) :
+private theorem coprimeNormalizer_apply (p q a b : ℤ) (hab : a * p + b * q = 1) :
     coprimeNormalizer p q a b hab (Multiplicative.ofAdd p, Multiplicative.ofAdd q) =
       (Multiplicative.ofAdd 1, 1) := by
   simp only [coprimeNormalizer, MulEquiv.coe_mk, Equiv.coe_fn_mk, toAdd_ofAdd, Prod.mk.injEq]

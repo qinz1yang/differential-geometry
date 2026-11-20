@@ -5,7 +5,7 @@ public import Mathlib.Topology.Instances.ENNReal.Lemmas
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Tactic.Linarith
 
-@[expose] public section
+public section
 
 open Set
 
@@ -28,7 +28,7 @@ theorem IsCompact.exists_pos_sublevel_subset {M : Type*} [TopologicalSpace M]
     by_contra hxU
     exact hne ⟨x, hx, hxU⟩
 
-theorem IsCompact.exists_pos_superlevel_subset {M : Type*} [TopologicalSpace M]
+private theorem IsCompact.exists_pos_superlevel_subset {M : Type*} [TopologicalSpace M]
     {K U : Set M} (hK : IsCompact K) {f : M → ℝ} (hf : ContinuousOn f K)
     (hU : IsOpen U) {a : ℝ} (hsub : K ∩ f ⁻¹' Ici a ⊆ U) :
     ∃ ε : ℝ, 0 < ε ∧ K ∩ f ⁻¹' Ici (a - ε) ⊆ U := by
@@ -93,7 +93,7 @@ theorem Continuous.exists_pos_sublevel_subset_of_unique_zero
 end
 
 open scoped ENNReal in
-theorem IsCompact.exists_lt_lt_sublevel_subset
+private theorem IsCompact.exists_lt_lt_sublevel_subset
     {X L : Type*} [TopologicalSpace X] [LinearOrder L] [DenselyOrdered L]
     [TopologicalSpace L] [ClosedIicTopology L] {f : X → L} {r R : L} {U : Set X}
     (hK : IsCompact {x | f x ≤ R}) (hf : ContinuousOn f {x | f x ≤ R})

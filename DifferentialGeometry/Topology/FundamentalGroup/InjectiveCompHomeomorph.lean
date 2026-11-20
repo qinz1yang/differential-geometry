@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.FundamentalGroup.MarkedFundamentalGr
 public import DifferentialGeometry.Topology.FundamentalGroup.Retraction
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
 
-@[expose] public section
+public section
 
 noncomputable section
 

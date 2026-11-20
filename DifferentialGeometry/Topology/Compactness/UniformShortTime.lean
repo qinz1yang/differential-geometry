@@ -6,7 +6,7 @@ public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Topology.Order.Compact
 public import Mathlib.Topology.Semicontinuity.Basic
 
-@[expose] public section
+public section
 
 open Filter Set Topology
 open scoped ENNReal

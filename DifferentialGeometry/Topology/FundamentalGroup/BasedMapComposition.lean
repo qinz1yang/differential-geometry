@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.FundamentalGroup.Product
 public import DifferentialGeometry.Topology.FundamentalGroup.MarkedFundamentalGroup
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

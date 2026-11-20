@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.VanKampen.AmalgamatedProduct
 
-@[expose] public section
+public section
 
 open Set
 

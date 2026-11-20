@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Embedding.Lift
 public import DifferentialGeometry.Topology.Manifold.AddCircle
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
 
-@[expose] public section
+public section
 
 open Set Metric TopologicalSpace
 open scoped ContDiff Manifold

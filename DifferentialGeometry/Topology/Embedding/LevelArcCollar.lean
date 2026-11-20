@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
 public import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 
-@[expose] public section
+public section
 
 open Set Filter
 open scoped ContDiff Manifold Topology
@@ -352,7 +352,7 @@ private theorem exists_transverse_band_eq_corner_chart
     filter_upwards [hgerm] with p hp
     simp only [F, hp, Pi.one_apply, sub_self, zero_smul, one_smul, zero_add]
 
-theorem exists_partialDiffeomorph_regular_level_arc_eq_corner_chart
+private theorem exists_partialDiffeomorph_regular_level_arc_eq_corner_chart
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     (hdim : Module.finrank ℝ E = 2)
     {f : E → ℝ} {O : Set E} (hO : IsOpen O) (hf : ContDiffOn ℝ ∞ f O)

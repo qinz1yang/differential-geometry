@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Normed.Group.Real
 public import Mathlib.Tactic.Linarith
 public import DifferentialGeometry.Topology.Compactness.Nonvanishing
 
-@[expose] public section
+public section
 
 open Set Metric
 
@@ -15,7 +15,7 @@ namespace Topology.IsInducing
 variable {X M F : Type*} [TopologicalSpace X] [TopologicalSpace M]
   [PseudoMetricSpace F] {e : M → F}
 
-theorem exists_uniform_dist_mem_of_isCompact (he : IsInducing e)
+private theorem exists_uniform_dist_mem_of_isCompact (he : IsInducing e)
     {K V : Set M} (hK : IsCompact K) (hV : IsOpen V) (hKV : K ⊆ V) :
     ∃ δ > 0, ∀ x ∈ K, ∀ y, dist (e y) (e x) < δ → y ∈ V := by
   obtain ⟨U, hU, hUV⟩ := he.isOpen_iff.mp hV
@@ -28,7 +28,7 @@ theorem exists_uniform_dist_mem_of_isCompact (he : IsInducing e)
   rw [← hUV]
   exact hδU (mem_thickening_iff.mpr ⟨e x, ⟨x, hx, rfl⟩, hxy⟩)
 
-theorem exists_uniform_dist_mem_of_continuousOn (he : IsInducing e)
+private theorem exists_uniform_dist_mem_of_continuousOn (he : IsInducing e)
     {f : X → M} {K : Set X} {V : Set M} (hK : IsCompact K)
     (hf : ContinuousOn f K) (hV : IsOpen V) (hfV : MapsTo f K V) :
     ∃ δ > 0, ∀ x ∈ K, ∀ y, dist (e y) (e (f x)) < δ → y ∈ V := by
@@ -53,7 +53,7 @@ open Set
 
 namespace DifferentialGeometry.Topology
 
-theorem exists_pos_coincidence_subset_of_isCompact
+private theorem exists_pos_coincidence_subset_of_isCompact
     {X Y : Type*} [TopologicalSpace X] [MetricSpace Y]
     {K W : Set X} {f g : X → Y} (hK : IsCompact K)
     (hf : ContinuousOn f K) (hg : ContinuousOn g K) (hW : IsOpen W)
@@ -81,7 +81,7 @@ theorem exists_pos_coincidence_subset_of_isCompact
         rw [dist_comm (f x) (f' x), heq]
   linarith [hf' x hx, hg' x hx]
 
-theorem exists_pos_coincidence_subset_of_norm_sub_lt
+private theorem exists_pos_coincidence_subset_of_norm_sub_lt
     {X E : Type*} [TopologicalSpace X] [NormedAddCommGroup E]
     {K W : Set X} {f g : X → E} (hK : IsCompact K)
     (hf : ContinuousOn f K) (hg : ContinuousOn g K) (hW : IsOpen W)

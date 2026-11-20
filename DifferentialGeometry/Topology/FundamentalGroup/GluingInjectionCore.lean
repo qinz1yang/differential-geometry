@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.FundamentalGroup.BasedMapComposition
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MultiSeamInjective
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -20,7 +20,7 @@ open DifferentialGeometry.Topology.ThreeManifold.Seifert
 section Basic
 variable {M : Type u} [TopologicalSpace M]
 
-def inclusionInjective {S S' : Set M} (h : S ⊆ S') : Prop :=
+@[expose] def inclusionInjective {S S' : Set M} (h : S ⊆ S') : Prop :=
   ∀ x : S, Function.Injective (FundamentalGroup.map (inclusionMap h) x)
 
 theorem inclusionMap_comp {S S' S'' : Set M} (h1 : S ⊆ S') (h2 : S' ⊆ S'') :

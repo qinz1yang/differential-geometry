@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.FundamentalGroup.FiniteGeneration.Co
 public import DifferentialGeometry.Topology.VanKampen.TorsionFreeCover
 import all DifferentialGeometry.Topology.VanKampen.TorsionFreeCover
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -38,7 +38,7 @@ noncomputable def generator (i j : ι) : FundamentalGroup X x₀ := by
   classical
   exact if h : (V i ∩ V j).Nonempty then C.switch i j ⟨h.choose, h.choose_spec⟩ else 1
 
-theorem switch_mem_closure (i j : ι) (x : ↥(V i ∩ V j)) :
+private theorem switch_mem_closure (i j : ι) (x : ↥(V i ∩ V j)) :
     C.switch i j x ∈ Subgroup.closure (range (fun k : ι × ι => C.generator k.1 k.2)) := by
   classical
   have h : (V i ∩ V j).Nonempty := ⟨x.val, x.property⟩
@@ -70,7 +70,7 @@ theorem local_difference_mem (hcover : (⋃ i, V i) = univ) (i : ι) (x : V i) :
   C.switch_mem_closure i (pointIndex hcover x.val)
     ⟨x.val, x.property, mem_pointIndex hcover x.val⟩
 
-theorem local_path_mem (hcover : (⋃ i, V i) = univ) (i : ι)
+private theorem local_path_mem (hcover : (⋃ i, V i) = univ) (i : ι)
     {a b : X} (p : _root_.Path a b) (hp : range p ⊆ V i) :
     (C.loopFunctor hcover).map (show FundamentalGroupoid.mk a ⟶ FundamentalGroupoid.mk b
       from ⟦p⟧) ∈ Subgroup.closure (range (fun k : ι × ι => C.generator k.1 k.2)) := by

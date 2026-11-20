@@ -49,7 +49,7 @@ import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import all Mathlib.Topology.Order.OrderClosed
 import all Mathlib.Topology.Separation.GDelta
 
-@[expose] public section
+public section
 
 open Set Metric TopologicalSpace
 open scoped ContDiff Manifold

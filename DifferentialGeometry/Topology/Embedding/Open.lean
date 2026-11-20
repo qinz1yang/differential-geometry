@@ -4,7 +4,7 @@ public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Topology.Connected.Basic
 public import Mathlib.Topology.Maps.Basic
 
-@[expose] public section
+public section
 
 open Set
 

@@ -8,7 +8,7 @@ module
 public import Mathlib.Topology.NhdsSet
 public import Mathlib.Topology.Compactness.Compact
 
-@[expose] public section
+public section
 
 open Set Topology
 

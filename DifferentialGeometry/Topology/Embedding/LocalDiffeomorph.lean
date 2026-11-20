@@ -28,7 +28,7 @@ import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Neighborhoods
 
-@[expose] public section
+public section
 
 open Set
 open scoped ContDiff Topology

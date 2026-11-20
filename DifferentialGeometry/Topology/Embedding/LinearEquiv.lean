@@ -10,7 +10,7 @@ import all Mathlib.Data.FunLike.Basic
 import all Mathlib.Data.FunLike.Equiv
 import all Mathlib.Geometry.Manifold.Immersion
 
-@[expose] public section
+public section
 
 open scoped ContDiff
 

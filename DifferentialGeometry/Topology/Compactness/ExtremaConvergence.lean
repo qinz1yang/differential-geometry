@@ -8,7 +8,7 @@ public import Mathlib.Topology.MetricSpace.UniformConvergence
 public import Mathlib.Topology.Order.Real
 public import Mathlib.Tactic.Linarith
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

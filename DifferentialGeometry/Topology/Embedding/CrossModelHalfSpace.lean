@@ -35,7 +35,7 @@ import all Mathlib.Tactic.NormNum.Result
 import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.Order.OrderClosed
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -51,7 +51,7 @@ section Affine
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup W]
   [NormedSpace ℝ W]
 
-def affineDiffeomorph (L : V ≃L[ℝ] W) (t : W) : Diffeomorph 𝓘(ℝ, V) 𝓘(ℝ, W) V W ∞ where
+@[expose] def affineDiffeomorph (L : V ≃L[ℝ] W) (t : W) : Diffeomorph 𝓘(ℝ, V) 𝓘(ℝ, W) V W ∞ where
   toFun v := L v + t
   invFun w := L.symm (w - t)
   left_inv v := by simp
@@ -99,18 +99,18 @@ def halfSpaceReflection (w : EuclideanSpace ℝ (Fin n)) :
 
 variable {n}
 
-theorem halfSpaceReflection_self (w : EuclideanSpace ℝ (Fin n)) :
+private theorem halfSpaceReflection_self (w : EuclideanSpace ℝ (Fin n)) :
     halfSpaceReflection n w w = ‖w‖ • EuclideanSpace.single 0 1 := by
   apply Submodule.reflection_sub
   rw [norm_smul, norm_norm]
   simp
 
-theorem halfSpaceReflection_self_pos {w : EuclideanSpace ℝ (Fin n)} (hw : w ≠ 0) :
+private theorem halfSpaceReflection_self_pos {w : EuclideanSpace ℝ (Fin n)} (hw : w ≠ 0) :
     0 < halfSpaceReflection n w w 0 := by
   rw [halfSpaceReflection_self]
   simpa using norm_pos_iff.mpr hw
 
-theorem chart_pos_of_isInteriorPoint {N : Type*} [TopologicalSpace N]
+private theorem chart_pos_of_isInteriorPoint {N : Type*} [TopologicalSpace N]
     [ChartedSpace (EuclideanHalfSpace n) N]
     {B : OpenPartialHomeomorph N (EuclideanHalfSpace n)}
     (hB : B ∈ IsManifold.maximalAtlas (𝓡∂ n) ∞ N) {y : N} (hy : y ∈ B.source)
@@ -133,7 +133,7 @@ variable {n : ℕ} [NeZero n]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {N : Type*} [TopologicalSpace N] [ChartedSpace (EuclideanHalfSpace n) N]
 
-theorem isImmersionAtOfComplement_halfSpace_of_vectorChart
+private theorem isImmersionAtOfComplement_halfSpace_of_vectorChart
     [IsManifold (𝓡∂ n) ∞ N] {f : M → N} {x : M}
     (φ : OpenPartialHomeomorph M H) (hφ : φ ∈ IsManifold.maximalAtlas I ∞ M)
     (hx : x ∈ φ.source)

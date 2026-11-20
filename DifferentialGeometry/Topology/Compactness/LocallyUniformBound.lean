@@ -5,7 +5,7 @@ public import Mathlib.Data.Finset.Max
 public import Mathlib.Topology.Basic
 public import Mathlib.Topology.Compactness.Compact
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.CutCapTopology
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.Product
 public import Mathlib.Topology.Connected.TotallyDisconnected
 
-@[expose] public section
+public section
 
 open scoped ContinuousMap
 

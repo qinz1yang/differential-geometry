@@ -4,7 +4,7 @@ public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Topology.Closure
 public import Mathlib.Data.Set.Subset
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

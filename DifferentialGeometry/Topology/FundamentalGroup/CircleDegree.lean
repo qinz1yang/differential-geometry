@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.FundamentalGroup.CircleLoopGenerator
 public import DifferentialGeometry.Topology.FundamentalGroup.MarkedFundamentalGroup
 public import DifferentialGeometry.Topology.LoopSpace.RadialLoopExtension
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -24,7 +24,7 @@ def circleDegreePath (k : ℤ) : Path (0 : loopCircle) 0 where
 def circleFiberInteger (k : ℤ) : ((↑) : ℝ → loopCircle) ⁻¹' {(0 : loopCircle)} :=
   ⟨k, loopCircle_coe_intCast k⟩
 
-theorem monodromy_circleDegreePath (k : ℤ) :
+private theorem monodromy_circleDegreePath (k : ℤ) :
     (AddCircle.isAddQuotientCoveringMap_coe (1 : ℝ)).isCoveringMap.monodromy
       (Path.Homotopic.Quotient.mk (circleDegreePath k)) circleFiberZero =
         circleFiberInteger k := by
@@ -36,7 +36,7 @@ theorem monodromy_circleDegreePath (k : ℤ) :
         (((k : ℝ) * (t : ℝ) : ℝ) : loopCircle)
       simp only [AffineMap.lineMap_apply_ring, zero_mul, zero_add, mul_comm])
 
-theorem fundamentalGroupToMulOpposite_circleDegreePath (k : ℤ) :
+private theorem fundamentalGroupToMulOpposite_circleDegreePath (k : ℤ) :
     (AddCircle.isAddQuotientCoveringMap_coe (1 : ℝ)).fundamentalGroupToMulOpposite circleFiberZero
       (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (circleDegreePath k))) =
         MulOpposite.op (Multiplicative.ofAdd
@@ -59,7 +59,7 @@ theorem fundamentalGroupUnitAddCircleEquivInt_circleDegreePath (k : ℤ) :
   rw [MulEquiv.apply_symm_apply, fundamentalGroupToMulOpposite_circleDegreePath]
   rfl
 
-theorem circleDegreePath_one : circleDegreePath 1 = circleGeneratorPath := by
+private theorem circleDegreePath_one : circleDegreePath 1 = circleGeneratorPath := by
   ext t
   change (((((1 : ℤ) : ℝ) * (t : ℝ)) : ℝ) : loopCircle) = ((t : ℝ) : loopCircle)
   rw [Int.cast_one, one_mul]
@@ -71,13 +71,13 @@ theorem fundamentalGroupUnitAddCircleEquivInt_generator :
   rw [← circleDegreePath_one]
   exact fundamentalGroupUnitAddCircleEquivInt_circleDegreePath 1
 
-def unitAddCircleMultiply (k : ℤ) : C(loopCircle, loopCircle) :=
+@[expose] def unitAddCircleMultiply (k : ℤ) : C(loopCircle, loopCircle) :=
   ⟨fun z => k • z, by fun_prop⟩
 
 @[simp] theorem unitAddCircleMultiply_zero (k : ℤ) : unitAddCircleMultiply k 0 = 0 := by
   simp [unitAddCircleMultiply]
 
-theorem unitAddCircleMultiply_map_generator (k : ℤ) :
+private theorem unitAddCircleMultiply_map_generator (k : ℤ) :
     FundamentalGroup.mapOfEq (unitAddCircleMultiply k) (unitAddCircleMultiply_zero k)
       (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk circleGeneratorPath)) =
         FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (circleDegreePath k)) := by

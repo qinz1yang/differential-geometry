@@ -5,7 +5,7 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.Sets.Opens
 public import Mathlib.Topology.Order.ProjIcc
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Topology

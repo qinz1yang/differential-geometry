@@ -7,7 +7,7 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Topology.Compactness.Compact
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

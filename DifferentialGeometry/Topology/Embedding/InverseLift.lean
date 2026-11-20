@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
 public import DifferentialGeometry.Topology.Embedding.Lift
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

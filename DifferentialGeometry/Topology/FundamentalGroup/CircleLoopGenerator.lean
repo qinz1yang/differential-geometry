@@ -13,13 +13,13 @@ public import Mathlib.Topology.Instances.ZMultiples
 public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
 public import DifferentialGeometry.Topology.FundamentalGroup.LoopPower
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 
 open AddSubgroup Set
 
-noncomputable def circleGeneratorPath : Path (0 : loopCircle) (0 : loopCircle) where
+@[expose] noncomputable def circleGeneratorPath : Path (0 : loopCircle) (0 : loopCircle) where
   toFun t := ((t : ℝ) : loopCircle)
   continuous_toFun := (AddCircle.continuous_mk' (1 : ℝ)).comp continuous_subtype_val
   source' := rfl
@@ -28,25 +28,25 @@ noncomputable def circleGeneratorPath : Path (0 : loopCircle) (0 : loopCircle) w
 theorem circleGeneratorPath_apply (t : unitInterval) :
     circleGeneratorPath t = ((t : ℝ) : loopCircle) := rfl
 
-noncomputable def unitRealPath : Path (0 : ℝ) (1 : ℝ) where
+@[expose] noncomputable def unitRealPath : Path (0 : ℝ) (1 : ℝ) where
   toFun t := (t : ℝ)
   continuous_toFun := continuous_subtype_val
   source' := rfl
   target' := rfl
 
-def circleFiberZero : ((↑) : ℝ → loopCircle) ⁻¹' {(0 : loopCircle)} := ⟨0, rfl⟩
+@[expose] def circleFiberZero : ((↑) : ℝ → loopCircle) ⁻¹' {(0 : loopCircle)} := ⟨0, rfl⟩
 
 def circleFiberOne : ((↑) : ℝ → loopCircle) ⁻¹' {(0 : loopCircle)} :=
   ⟨1, AddCircle.coe_period (1 : ℝ)⟩
 
-theorem monodromy_circleGeneratorPath :
+private theorem monodromy_circleGeneratorPath :
     (AddCircle.isAddQuotientCoveringMap_coe (1 : ℝ)).isCoveringMap.monodromy
         (Path.Homotopic.Quotient.mk circleGeneratorPath) circleFiberZero = circleFiberOne := by
   refine (AddCircle.isAddQuotientCoveringMap_coe (1 : ℝ)).isCoveringMap.monodromy_eq_of_map_eq
     (Path.Homotopic.Quotient.mk unitRealPath) ?_
   rfl
 
-theorem fundamentalGroupToMulOpposite_circleGeneratorPath :
+private theorem fundamentalGroupToMulOpposite_circleGeneratorPath :
     (AddCircle.isAddQuotientCoveringMap_coe (1 : ℝ)).fundamentalGroupToMulOpposite circleFiberZero
         (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk circleGeneratorPath)) =
       MulOpposite.op (Multiplicative.ofAdd (⟨1, mem_zmultiples (1 : ℝ)⟩ : zmultiples (1 : ℝ))) := by
@@ -73,7 +73,7 @@ theorem exists_zpow_fundamentalGroup_loopCircle (a : FundamentalGroup loopCircle
   rw [← hx]
   simp
 
-theorem exists_homotopic_loopZPow_circleGeneratorPath (m : Path (0 : loopCircle) 0) :
+private theorem exists_homotopic_loopZPow_circleGeneratorPath (m : Path (0 : loopCircle) 0) :
     ∃ k : ℤ, m.Homotopic (loopZPow circleGeneratorPath k) :=
   exists_homotopic_loopZPow_of_forall_exists_zpow exists_zpow_fundamentalGroup_loopCircle m
 

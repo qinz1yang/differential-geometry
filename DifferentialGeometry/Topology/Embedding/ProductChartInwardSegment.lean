@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Order.Compact
 public import DifferentialGeometry.Topology.Embedding.ProductChartTerminalStrip
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Topology

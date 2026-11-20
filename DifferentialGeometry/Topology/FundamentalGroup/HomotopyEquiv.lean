@@ -8,7 +8,7 @@ module
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -35,7 +35,7 @@ theorem fundamentalGroup_mapOfEq_bijective_of_homotopyEquiv
     (eqToIso (congrArg FundamentalGroupoid.mk h)).conj.bijective
   exact hconj.comp hmap
 
-noncomputable def fundamentalGroupMulEquivOfHomotopyEquiv
+@[expose] noncomputable def fundamentalGroupMulEquivOfHomotopyEquiv
     {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
     (e : X ≃ₕ Y) (x : X) (y : Y) (h : e x = y) :
     FundamentalGroup X x ≃* FundamentalGroup Y y :=

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Embedding.FiniteDimension
 public import DifferentialGeometry.Topology.Embedding.LocalDiffeomorph
 public import DifferentialGeometry.Topology.Embedding.ParametricGraph
 
-@[expose] public section
+public section
 
 open scoped ContDiff Manifold Topology
 
@@ -147,7 +147,7 @@ variable {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [CompleteSpace P
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {e : P × M → V}
 
-theorem isImmersionOfComplement_parametric_graph_of_finrank_eq
+private theorem isImmersionOfComplement_parametric_graph_of_finrank_eq
     {C : Type*} [NormedAddCommGroup C] [NormedSpace ℝ C] [FiniteDimensional ℝ C]
     (hdim : Module.finrank ℝ C = Module.finrank ℝ V - Module.finrank ℝ E)
     (he : ContMDiff (𝓘(ℝ, P).prod I) 𝓘(ℝ, V) ∞ e)
@@ -215,7 +215,7 @@ private theorem isImmersionOfComplement_parametric_graph_halfspace_of_finrank_eq
     isImmersionAtOfComplement_parametric_graph_halfspace (hi x) he
   exact hg.trans_F (ContinuousLinearEquiv.uniqueProd ℝ C PUnit.{1})
 
-theorem isImmersion_parametric_graph_halfspace
+private theorem isImmersion_parametric_graph_halfspace
     {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
     {d : ℕ} {M : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanHalfSpace (d + 1)) M] [IsManifold (𝓡∂ (d + 1)) ∞ M]

@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Topology.Sequences
 
-@[expose] public section
+public section
 
 section
 

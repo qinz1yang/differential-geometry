@@ -13,7 +13,7 @@ public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Closed
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.HalfSpace
 public import DifferentialGeometry.Topology.Embedding.Retraction
 
-@[expose] public section
+public section
 
 section
 open scoped ContDiff Manifold Topology
@@ -51,7 +51,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {n : ℕ∞} {f : M → V} {g : M → F} {K : Set M}
 
-theorem IsSmoothEmbedding.exists_contDiff_extension_of_isClosed_image
+private theorem IsSmoothEmbedding.exists_contDiff_extension_of_isClosed_image
     (hf : IsSmoothEmbedding I 𝓘(ℝ, V) n f) (hg : ContMDiff I 𝓘(ℝ, F) n g)
     (hK : IsClosed (f '' K)) :
     ∃ G : V → F, ContDiff ℝ n G ∧ EqOn (G ∘ f) g K := by
@@ -323,7 +323,7 @@ theorem IsSmoothEmbedding.exists_contDiff_extension_halfspace_of_isClosed_image
   obtain ⟨U, hU, hxU, G, hG, hGf⟩ := hf.exists_contDiffOn_local_extension_halfspace hg x
   exact ⟨U, hU.mem_nhds hxU, G, hG, fun y _ hy => hGf y hy⟩
 
-theorem IsSmoothEmbedding.exists_contDiff_compact_extension_halfspace_of_tsupport_image_subset
+private theorem IsSmoothEmbedding.exists_contDiff_compact_extension_halfspace_of_tsupport_image_subset
     (hf : IsSmoothEmbedding (𝓡∂ (d + 1)) 𝓘(ℝ, V) ∞ f)
     (hg : ContMDiff (𝓡∂ (d + 1)) 𝓘(ℝ, F) ∞ g)
     (hK : IsCompact K) {O : Set V} (hO : IsOpen O)

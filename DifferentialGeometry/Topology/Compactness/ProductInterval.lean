@@ -4,7 +4,7 @@ public import Mathlib.Topology.Order.Compact
 public import Mathlib.Topology.Algebra.Ring.Real
 public import Mathlib.Topology.Constructions.SumProd
 
-@[expose] public section
+public section
 
 open Set
 

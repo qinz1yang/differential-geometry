@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.Inverse.IntervalInverseDerivative
 public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalDiffeomorphStraightening
 
-@[expose] public section
+public section
 
 open Set Filter
 open scoped ContDiff Manifold Topology

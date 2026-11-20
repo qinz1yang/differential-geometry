@@ -5,7 +5,7 @@ public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Order.Filter.AtTopBot.Basic
 public import Mathlib.Topology.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Calculus.CurveSubdivision
 
-@[expose] public section
+public section
 
 open Set Metric
 

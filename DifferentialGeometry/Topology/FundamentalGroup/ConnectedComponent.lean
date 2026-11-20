@@ -4,7 +4,7 @@ public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import Mathlib.Topology.Connected.Clopen
 public import DifferentialGeometry.Topology.Connected.ComponentIn
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -21,7 +21,7 @@ theorem simplyConnectedSpace_connectedComponentIn_iff
   (ContinuousMap.HomotopyEquiv.simplyConnectedSpace_iff
     (connectedComponentHomeomorphConnectedComponentIn hx).toHomotopyEquiv).symm
 
-theorem surjective_fundamentalGroup_connectedComponent
+private theorem surjective_fundamentalGroup_connectedComponent
     {X : Type u} [TopologicalSpace X] (x : X) :
     Function.Surjective (FundamentalGroup.map
       (⟨Subtype.val, continuous_subtype_val⟩ : C(connectedComponent x, X))

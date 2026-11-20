@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Topology.Separation.Regular
 
-@[expose] public section
+public section
 
 section
 

@@ -4,7 +4,7 @@ public import Mathlib.Topology.OpenPartialHomeomorph.Basic
 public import Mathlib.Topology.MetricSpace.Pseudo.Constructions
 public import Mathlib.Tactic.Linarith
 
-@[expose] public section
+public section
 
 open Set Topology
 

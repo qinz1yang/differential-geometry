@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.FundamentalGroup.CirclePowerDegree
 public import DifferentialGeometry.Topology.FundamentalGroup.TorusSlope
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -18,7 +18,7 @@ namespace Circle
     slopeContinuousMap v 1 = (1, 1) := by
   simp [slopeContinuousMap, slopeMap]
 
-def matrixContinuousMap (A : Matrix (Fin 2) (Fin 2) ℤ) :
+@[expose] def matrixContinuousMap (A : Matrix (Fin 2) (Fin 2) ℤ) :
     C(Circle × Circle, Circle × Circle) :=
   ⟨matrixMap A, (matrixMap_contMDiff A).continuous⟩
 
@@ -26,7 +26,7 @@ def matrixContinuousMap (A : Matrix (Fin 2) (Fin 2) ℤ) :
     matrixContinuousMap A (1, 1) = (1, 1) := by
   simp [matrixContinuousMap, matrixMap]
 
-theorem matrixContinuousMap_comp_slope (A : Matrix (Fin 2) (Fin 2) ℤ)
+private theorem matrixContinuousMap_comp_slope (A : Matrix (Fin 2) (Fin 2) ℤ)
     (v : Fin 2 → ℤ) :
     (matrixContinuousMap A).comp (slopeContinuousMap v) =
       slopeContinuousMap (A *ᵥ v) := by

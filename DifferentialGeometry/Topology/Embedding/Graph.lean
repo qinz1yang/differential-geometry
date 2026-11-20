@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Diffeomorph.Graph
 public import DifferentialGeometry.Topology.Embedding.Diffeomorph
 
-@[expose] public section
+public section
 
 open scoped ContDiff Manifold
 

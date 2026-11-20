@@ -4,7 +4,7 @@ public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Tactic.Linarith
 
-@[expose] public section
+public section
 
 open Filter Set
 open scoped Topology

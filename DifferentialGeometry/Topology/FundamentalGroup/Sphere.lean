@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.FundamentalGroup.BasepointChange
 public import DifferentialGeometry.Topology.FundamentalGroup.Circle
 public import DifferentialGeometry.Topology.VanKampen.SimplyConnectedUnion
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -25,7 +25,7 @@ namespace DifferentialGeometry.Topology
 
 variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-noncomputable def sphereComplPointHomeomorph (v : E) (hv : ‖v‖ = 1) :
+private noncomputable def sphereComplPointHomeomorph (v : E) (hv : ‖v‖ = 1) :
     ({⟨v, by simp [hv]⟩}ᶜ : Set (sphere (0 : E) 1)) ≃ₜ (ℝ ∙ v)ᗮ := by
   rw [← stereographic_source hv]
   exact (stereographic hv).toHomeomorphSourceTarget.trans (Homeomorph.Set.univ _)
@@ -34,7 +34,7 @@ theorem simplyConnectedSpace_sphere_compl_point (v : E) (hv : ‖v‖ = 1) :
     SimplyConnectedSpace ({⟨v, by simp [hv]⟩}ᶜ : Set (sphere (0 : E) 1)) := by
   exact (sphereComplPointHomeomorph v hv).toHomotopyEquiv.simplyConnectedSpace
 
-noncomputable def sphereComplAntipodesHomeomorph (v : E) (hv : ‖v‖ = 1) :
+private noncomputable def sphereComplAntipodesHomeomorph (v : E) (hv : ‖v‖ = 1) :
     (({⟨v, by simp [hv]⟩}ᶜ ∩ {⟨-v, by simp [hv]⟩}ᶜ) :
       Set (sphere (0 : E) 1)) ≃ₜ ({0}ᶜ : Set ((ℝ ∙ v)ᗮ)) :=
   (stereographic hv).homeomorphOfImageSubsetSource (fun _ hx ↦ hx.1) <| by
@@ -134,7 +134,7 @@ noncomputable abbrev sphereTwoNorthVector : EuclideanSpace ℝ (Fin 3) :=
 theorem norm_sphereTwoNorthVector : ‖sphereTwoNorthVector‖ = 1 := by
   simp [sphereTwoNorthVector]
 
-theorem one_lt_rank_sphereTwoNorthOrthogonal :
+private theorem one_lt_rank_sphereTwoNorthOrthogonal :
     1 < Module.rank ℝ ((ℝ ∙ sphereTwoNorthVector)ᗮ) := by
   let _ : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
   have hnonzero : sphereTwoNorthVector ≠ 0 := by
@@ -148,14 +148,14 @@ instance sphereTwoSimplyConnectedSpace : SimplyConnectedSpace SphereTwo :=
   simplyConnectedSpace_sphere_of_orthogonal_rank_gt_one sphereTwoNorthVector
     norm_sphereTwoNorthVector one_lt_rank_sphereTwoNorthOrthogonal
 
-noncomputable def sphereTwoNorth : SphereTwo :=
+@[expose] noncomputable def sphereTwoNorth : SphereTwo :=
   ⟨sphereTwoNorthVector, by simp⟩
 
 noncomputable def fundamentalGroupSphereTwoProdCircleEquivInt :
     FundamentalGroup (SphereTwo × Circle) (sphereTwoNorth, 1) ≃* Multiplicative ℤ :=
   fundamentalGroupProdCircleEquivIntOfSimplyConnected sphereTwoNorth
 
-noncomputable def circleSphereOneHomeomorph :
+@[expose] noncomputable def circleSphereOneHomeomorph :
     Circle ≃ₜ sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 :=
   (Complex.orthonormalBasisOneI.repr.toHomeomorph).subtype (fun z => by
     change z ∈ (sphere (0 : ℂ) 1 : Set ℂ) ↔
@@ -164,7 +164,7 @@ noncomputable def circleSphereOneHomeomorph :
     rw [LinearIsometryEquiv.coe_toHomeomorph, mem_sphere_zero_iff_norm,
       mem_sphere_zero_iff_norm, Complex.orthonormalBasisOneI.repr.norm_map])
 
-noncomputable def fundamentalGroupSphereOneEquivInt
+private noncomputable def fundamentalGroupSphereOneEquivInt
     (y : sphere (0 : EuclideanSpace ℝ (Fin 2)) 1) :
     FundamentalGroup (sphere (0 : EuclideanSpace ℝ (Fin 2)) 1) y ≃* Multiplicative ℤ :=
   (fundamentalGroupMulEquivOfHomotopyEquiv circleSphereOneHomeomorph.toHomotopyEquiv
@@ -187,10 +187,10 @@ abbrev SphereThree := sphere (0 : EuclideanSpace ℝ (Fin 4)) 1
 noncomputable abbrev sphereThreeNorthVector : EuclideanSpace ℝ (Fin 4) :=
   EuclideanSpace.single 0 1
 
-theorem norm_sphereThreeNorthVector : ‖sphereThreeNorthVector‖ = 1 := by
+private theorem norm_sphereThreeNorthVector : ‖sphereThreeNorthVector‖ = 1 := by
   simp [sphereThreeNorthVector]
 
-theorem one_lt_rank_sphereThreeNorthOrthogonal :
+private theorem one_lt_rank_sphereThreeNorthOrthogonal :
     1 < Module.rank ℝ ((ℝ ∙ sphereThreeNorthVector)ᗮ) := by
   let _ : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) := ⟨by simp⟩
   have hnonzero : sphereThreeNorthVector ≠ 0 := by

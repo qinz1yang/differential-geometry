@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Topology.Instances.Real.Lemmas
 
-@[expose] public section
+public section
 
 open Set Function Topology Filter
 set_option autoImplicit false

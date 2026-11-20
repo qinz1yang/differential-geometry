@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
 
-@[expose] public section
+public section
 
 open scoped Manifold ContDiff RealInnerProductSpace
 

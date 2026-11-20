@@ -6,7 +6,7 @@ public import Mathlib.Topology.Semicontinuity.Basic
 public import Mathlib.Topology.Order.Compact
 public import Mathlib.Topology.Instances.Real.Lemmas
 
-@[expose] public section
+public section
 
 open Set
 
@@ -30,14 +30,14 @@ section
 
 variable {T X Y : Type*} [TopologicalSpace T] [TopologicalSpace X]
 
-theorem IsOpen.setOf_forall_mem_of_compactSpace [CompactSpace T]
+private theorem IsOpen.setOf_forall_mem_of_compactSpace [CompactSpace T]
     {U : Set (T × X)} (hU : IsOpen U) :
     IsOpen {x : X | ∀ t : T, (t, x) ∈ U} := by
   simpa only [kernImage, Prod.forall, forall_eq] using
     (isClosedMap_iff_kernImage.mp
       (isClosedMap_snd_of_compactSpace : IsClosedMap (Prod.snd : T × X → X)) hU)
 
-theorem UpperSemicontinuous.isOpen_setOf_forall_lt [CompactSpace T] [Preorder Y]
+private theorem UpperSemicontinuous.isOpen_setOf_forall_lt [CompactSpace T] [Preorder Y]
     {f : T × X → Y} (hf : UpperSemicontinuous f) (C : Y) :
     IsOpen {x : X | ∀ t : T, f (t, x) < C} :=
   (hf.isOpen_preimage C).setOf_forall_mem_of_compactSpace

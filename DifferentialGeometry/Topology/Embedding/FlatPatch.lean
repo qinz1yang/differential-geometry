@@ -13,7 +13,7 @@ import all Mathlib.Data.FunLike.Equiv
 import all Mathlib.Geometry.Manifold.Immersion
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 open Set
 open scoped ContDiff Manifold

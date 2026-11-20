@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Embedding.CylinderCapLift
 public import DifferentialGeometry.Topology.Embedding.CylinderCapReplacement
 public import DifferentialGeometry.Topology.Manifold.DiskChart
 
-@[expose] public section
+public section
 
 open Set Metric TopologicalSpace
 open scoped ContDiff Manifold Topology

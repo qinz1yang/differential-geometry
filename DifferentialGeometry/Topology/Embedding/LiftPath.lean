@@ -4,7 +4,7 @@ public import Mathlib.Topology.Path
 public import Mathlib.Topology.Maps.Basic
 public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
 
-@[expose] public section
+public section
 
 open Set Topology
 open DifferentialGeometry.Topology
@@ -17,7 +17,7 @@ universe u v
 
 variable {X : Type u} [TopologicalSpace X] {M : Type v} [TopologicalSpace M] {ρ : X → M}
 
-noncomputable def liftPath (hρ : IsEmbedding ρ) {a b : X} (γ : Path (ρ a) (ρ b))
+@[expose] noncomputable def liftPath (hρ : IsEmbedding ρ) {a b : X} (γ : Path (ρ a) (ρ b))
     (hγ : ∀ t, γ t ∈ range ρ) : Path a b where
   toFun t := Classical.choose (mem_range.mp (hγ t))
   continuous_toFun := hρ.isInducing.continuous_iff.mpr <| by
@@ -40,7 +40,7 @@ theorem range_liftPath (hρ : IsEmbedding ρ) {a b : X} (γ : Path (ρ a) (ρ b)
     exact congrArg range (funext fun t => liftPath_apply hρ γ hγ t)
   rw [← h, hρ.injective.preimage_image]
 
-noncomputable def liftFreeLoop (hρ : IsEmbedding ρ) (w : freeLoop M)
+@[expose] noncomputable def liftFreeLoop (hρ : IsEmbedding ρ) (w : freeLoop M)
     (hw : ∀ θ, w θ ∈ range ρ) : freeLoop X :=
   ⟨fun θ => Classical.choose (mem_range.mp (hw θ)),
     hρ.isInducing.continuous_iff.mpr <| by

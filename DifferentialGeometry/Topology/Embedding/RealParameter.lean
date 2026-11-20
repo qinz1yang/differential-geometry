@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Topology.TietzeExtension
 
-@[expose] public section
+public section
 
 open Set Topology
 

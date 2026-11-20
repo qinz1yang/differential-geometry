@@ -9,7 +9,7 @@ public import Mathlib.Analysis.Normed.Module.Ball.Action
 public import DifferentialGeometry.Topology.Algebra.Group.TwoElementFreeProduct
 public import DifferentialGeometry.Topology.FundamentalGroup.SphericalQuotient
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -19,7 +19,7 @@ namespace DifferentialGeometry.Topology
 
 open DifferentialGeometry.Algebra.Group
 
-noncomputable def antipodalScalar : sphere (0 : ℝ) 1 :=
+@[expose] noncomputable def antipodalScalar : sphere (0 : ℝ) 1 :=
   ⟨-1, by simp⟩
 
 @[simp]
@@ -44,7 +44,7 @@ theorem twoElementAntipodalScalarHom_generator :
     ZMod.lift_castAddHom]
   simp [zmultiplesHom_apply]
 
-theorem twoElementAntipodalScalarHom_injective :
+private theorem twoElementAntipodalScalarHom_injective :
     Function.Injective twoElementAntipodalScalarHom := by
   have hzmod : ∀ z : ZMod 2, z = 0 ∨ z = 1 := by
     intro z

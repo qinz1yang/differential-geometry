@@ -8,7 +8,7 @@ module
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
 public import DifferentialGeometry.Topology.Homotopy.FreeLoopNullhomotopy
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Embedding.LevelFamily
 public import DifferentialGeometry.Topology.Morse.RegularLevel.Family
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.LevelAtlas
 
-@[expose] public section
+public section
 
 open Set Manifold
 open scoped ContDiff Manifold Topology
@@ -24,7 +24,7 @@ instance RegularLevelStraightening.instBoundarylessTransEuclidean
     Set.image_univ]
   exact Set.range_eq_univ.mpr (EuclideanSpace.equiv (Fin (n + 1)) ℝ).surjective⟩
 
-theorem exists_regular_level_charted_space
+private theorem exists_regular_level_charted_space
     {f : M → ℝ} (hf : ContMDiff (𝓡 (n + 1)) 𝓘(ℝ, ℝ) ∞ f) {a : ℝ}
     (hr : ∀ x, f x = a → mfderiv (𝓡 (n + 1)) 𝓘(ℝ, ℝ) f x ≠ 0) :
     ∃ C : ChartedSpace (MorseModel n) {x : M // f x = a},
@@ -65,7 +65,7 @@ theorem exists_regular_level_charted_space
     hD.comp hinc (by simp)
   exact ⟨C, S, hinc'⟩
 
-def heightLift {E : Type*} (t : ℝ) (z : E × ℝ) : E × ℝ := (z.1, t)
+@[expose] def heightLift {E : Type*} (t : ℝ) (z : E × ℝ) : E × ℝ := (z.1, t)
 
 @[simp] theorem heightLift_fst {E : Type*} (t : ℝ) (z : E × ℝ) :
     (heightLift t z).1 = z.1 := rfl

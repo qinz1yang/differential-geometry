@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Topology.Maps.Proper.Basic
 
-@[expose] public section
+public section
 
 open scoped Topology
 
@@ -11,7 +11,7 @@ namespace Topology
 variable {T X Y : Type*} [TopologicalSpace T] [TopologicalSpace X] [TopologicalSpace Y]
   [CompactSpace X] [T2Space Y] {e : T × X → Y}
 
-theorem isProperMap_parametric_graph (he : Continuous e) :
+private theorem isProperMap_parametric_graph (he : Continuous e) :
     IsProperMap (fun q : T × X => (q.1, e q)) := by
   rw [isProperMap_iff_ultrafilter]
   refine ⟨continuous_fst.prodMk he, ?_⟩

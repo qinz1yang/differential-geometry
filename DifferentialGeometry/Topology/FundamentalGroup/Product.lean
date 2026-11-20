@@ -10,7 +10,7 @@ public import Mathlib.AlgebraicTopology.FundamentalGroupoid.Product
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import DifferentialGeometry.Topology.FundamentalGroup.SimplyConnected
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -18,7 +18,7 @@ universe u v
 
 namespace DifferentialGeometry.Topology
 
-noncomputable def fundamentalGroupProdEquiv
+@[expose] noncomputable def fundamentalGroupProdEquiv
     {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
     (x : X) (y : Y) :
     FundamentalGroup (X × Y) (x, y) ≃*

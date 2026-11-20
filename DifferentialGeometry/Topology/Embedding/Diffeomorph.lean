@@ -12,7 +12,7 @@ import all Mathlib.Data.FunLike.Equiv
 import all Mathlib.Geometry.Manifold.Immersion
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 open scoped ContDiff
 
@@ -89,7 +89,7 @@ lemma _root_.Diffeomorph.isSmoothEmbedding [IsManifold J n N] [IsManifold J n N'
   simpa only [Function.comp_id] using
     (IsSmoothEmbedding.id (I := J) (M := N) (n := n)).diffeomorph_comp Φ
 
-noncomputable def IsSmoothEmbedding.diffeomorphOfSurjective
+@[expose] noncomputable def IsSmoothEmbedding.diffeomorphOfSurjective
     (hf : IsSmoothEmbedding I J n f) (hs : Function.Surjective f) :
     Diffeomorph I J M N n := by
   let e := hf.isEmbedding.toHomeomorphOfSurjective hs

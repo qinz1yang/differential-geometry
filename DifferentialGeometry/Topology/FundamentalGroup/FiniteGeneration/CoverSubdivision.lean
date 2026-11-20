@@ -10,7 +10,7 @@ public import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
 public import Mathlib.Topology.Homotopy.LocallyContractible
 public import DifferentialGeometry.Topology.VanKampen.CoveredPath
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -21,7 +21,7 @@ open DifferentialGeometry.Topology.VanKampen
 namespace DifferentialGeometry.Topology
 universe u v w
 
-theorem exists_indexed_covered_subdivision {X : Type u} [TopologicalSpace X]
+private theorem exists_indexed_covered_subdivision {X : Type u} [TopologicalSpace X]
     {ι : Type v} (V : ι → Set X) (hopen : ∀ i, IsOpen (V i))
     (hcover : (⋃ i, V i) = univ) {a b : X} (p : _root_.Path a b) :
     ∃ n : ℕ, 0 < n ∧ ∀ j : Fin n, ∃ i, range (standardSubpath p j) ⊆ V i := by
@@ -47,7 +47,7 @@ theorem exists_indexed_covered_subdivision {X : Type u} [TopologicalSpace X]
   rw [mem_ball]
   simpa [dist_comm] using (Path.dist_standardTime_le hn j t ht).trans_lt hmesh
 
-theorem functor_concat_mem {X : Type u} [TopologicalSpace X] {G : Type w} [Group G]
+private theorem functor_concat_mem {X : Type u} [TopologicalSpace X] {G : Type w} [Group G]
     (F : FundamentalGroupoid X ⥤ SingleObj G) (S : Subgroup G)
     {n : ℕ} (x : Fin (n + 1) → X)
     (p : ∀ i : Fin n, _root_.Path (x i.castSucc) (x i.succ))
@@ -71,7 +71,7 @@ theorem functor_concat_mem {X : Type u} [TopologicalSpace X] {G : Type w} [Group
     exact S.mul_mem (hp (Fin.last n))
       (ih (x ∘ Fin.castSucc) (fun i => p i.castSucc) (fun i => hp i.castSucc))
 
-theorem functor_map_pathCast {X : Type u} [TopologicalSpace X] {G : Type w} [Group G]
+private theorem functor_map_pathCast {X : Type u} [TopologicalSpace X] {G : Type w} [Group G]
     (F : FundamentalGroupoid X ⥤ SingleObj G) {a b a' b' : X}
     (p : _root_.Path a b) (ha : a' = a) (hb : b' = b) :
     F.map (show FundamentalGroupoid.mk a' ⟶ FundamentalGroupoid.mk b'

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.FamilyIsotopyMain
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Topology
 
@@ -39,7 +39,7 @@ theorem transfer_ambient_isotopy
   have := hF' 0 h0 t ht x hx
   rwa [hstart x hx] at this
 
-def transferDiffeo (Ψ : ℝ → ℝ → M → M)
+@[expose] def transferDiffeo (Ψ : ℝ → ℝ → M → M)
     (hsm : ContMDiff ((𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)).prod I) I ∞
       (fun q : (ℝ × ℝ) × M => Ψ q.1.1 q.1.2 q.2))
     (hself : ∀ s y, Ψ s s y = y) (hcoc : ∀ s t u y, Ψ t u (Ψ s t y) = Ψ s u y) (s t : ℝ) :

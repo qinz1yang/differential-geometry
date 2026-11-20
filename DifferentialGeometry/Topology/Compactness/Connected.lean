@@ -5,7 +5,7 @@ public import Mathlib.Topology.Compactness.SigmaCompact
 public import Mathlib.Topology.Connected.Basic
 public import DifferentialGeometry.Topology.Manifold.ConnectedComponent
 
-@[expose] public section
+public section
 
 section
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Embedding.AmbientIsotopy
 public import DifferentialGeometry.Topology.Manifold.AddCircle.Descent
 public import DifferentialGeometry.Topology.Manifold.AddCircle.SmoothEmbedding
 
-@[expose] public section
+public section
 
 open Set
 open scoped Manifold ContDiff

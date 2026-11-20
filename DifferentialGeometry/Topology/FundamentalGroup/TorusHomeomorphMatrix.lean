@@ -4,7 +4,7 @@ public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import Mathlib.LinearAlgebra.Pi
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -49,7 +49,7 @@ private theorem torusMarkedHomeomorph_path_independent (e : DifferentialGeometry
     map_mul, map_mul, map_inv]
   simp [mul_comm]
 
-def torusHomeomorphLinear (e : DifferentialGeometry.Topology.Torus ≃ₜ DifferentialGeometry.Topology.Torus)
+private def torusHomeomorphLinear (e : DifferentialGeometry.Topology.Torus ≃ₜ DifferentialGeometry.Topology.Torus)
     (β : Path (1, 1) (e (1, 1))) : (Fin 2 → ℤ) ≃ₗ[ℤ] (Fin 2 → ℤ) :=
   (AddEquiv.toMultiplicative.symm
     ((torusVectorEquiv.symm.trans (torusMarkedHomeomorph e β)).trans

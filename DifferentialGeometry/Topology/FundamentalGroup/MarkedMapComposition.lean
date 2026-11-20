@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.FundamentalGroup.Basic
 public import DifferentialGeometry.Topology.FundamentalGroup.MarkedFundamentalGroup
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -123,7 +123,7 @@ theorem markedMap_homotopy_track (f g : C(X, Y)) (H : f.Homotopy g)
   exact congrArg (fundamentalGroupChangeBasepoint α)
     (congrArg (fun k => k p) (homotopy_track f g H x))
 
-theorem markedMap_ker (f : C(X, Y)) (x : X) {y : Y} (α : Path y (f x)) :
+private theorem markedMap_ker (f : C(X, Y)) (x : X) {y : Y} (α : Path y (f x)) :
     (markedMap f x α).ker = (FundamentalGroup.map f x).ker := by
   ext p
   change fundamentalGroupChangeBasepoint α (FundamentalGroup.map f x p) = 1 ↔ _

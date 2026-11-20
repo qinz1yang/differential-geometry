@@ -9,7 +9,7 @@ public import Mathlib.Algebra.Group.Equiv.TypeTags
 public import DifferentialGeometry.Topology.FundamentalGroup.Nullhomotopy
 public import DifferentialGeometry.Topology.FundamentalGroup.Product
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 

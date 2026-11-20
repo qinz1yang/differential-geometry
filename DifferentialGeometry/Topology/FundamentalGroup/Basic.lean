@@ -2,7 +2,7 @@ module
 
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
 
-@[expose] public section
+public section
 
 noncomputable section
 

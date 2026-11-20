@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Compactness.TimeInterval
 
-@[expose] public section
+public section
 
 open Set Filter Topology
 

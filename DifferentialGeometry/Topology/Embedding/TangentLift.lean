@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Embedding.Retraction
 public import DifferentialGeometry.Topology.VectorField.PartialDiffeomorphLinearization
 
-@[expose] public section
+public section
 
 open Set Filter Bundle
 open scoped Manifold ContDiff Topology
@@ -18,7 +18,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
   {f : M → N}
 
-theorem contMDiff_tangentSection_iff
+private theorem contMDiff_tangentSection_iff
     (hf : IsSmoothEmbedding I J ∞ f) (V : (x : M) → TangentSpace I x) :
     ContMDiff I I.tangent ∞ (fun x => (⟨x, V x⟩ : TangentBundle I M)) ↔
       ContMDiff I J.tangent ∞

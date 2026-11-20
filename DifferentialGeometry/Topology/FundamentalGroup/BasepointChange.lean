@@ -7,7 +7,7 @@ module
 
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -17,7 +17,7 @@ universe u v
 
 namespace DifferentialGeometry.Topology
 
-noncomputable def fundamentalGroupChangeBasepoint
+@[expose] noncomputable def fundamentalGroupChangeBasepoint
     {X : Type u} [TopologicalSpace X] {z m : X} (β : Path z m) :
     FundamentalGroup X m ≃* FundamentalGroup X z where
   toFun g := (Path.Homotopic.Quotient.trans ⟦β⟧ g).trans
@@ -87,13 +87,13 @@ theorem fundamentalGroupChangeBasepoint_connector
       Groupoid.inv (CategoryTheory.End.asHom h)
   exact hcat
 
-noncomputable def transportedFundamentalGroupHom
+@[expose] noncomputable def transportedFundamentalGroupHom
     {X : Type u} [TopologicalSpace X] {z m : X} {G : Type v} [Group G]
     (φ : FundamentalGroup X z →* G) (β : Path z m) :
     FundamentalGroup X m →* G :=
   φ.comp (fundamentalGroupChangeBasepoint β).toMonoidHom
 
-theorem transportedFundamentalGroupHom_apply
+private theorem transportedFundamentalGroupHom_apply
     {X : Type u} [TopologicalSpace X] {z m : X} {G : Type v} [Group G]
     (φ : FundamentalGroup X z →* G) (β : Path z m)
     (g : FundamentalGroup X m) :

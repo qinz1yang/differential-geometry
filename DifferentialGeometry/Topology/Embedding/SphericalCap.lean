@@ -4,7 +4,7 @@ public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import DifferentialGeometry.Topology.Diffeomorph.Fiberwise
 public import DifferentialGeometry.Topology.Embedding.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 open scoped ContDiff Manifold
 
@@ -14,10 +14,10 @@ section
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-noncomputable def sphericalCapHeight (a : ℝ) (x : E) : ℝ :=
+@[expose] noncomputable def sphericalCapHeight (a : ℝ) (x : E) : ℝ :=
   a * (1 - ‖x‖ ^ 2) / (1 + a ^ 2 * ‖x‖ ^ 2)
 
-noncomputable def sphericalCap (a : ℝ) (x : E) : E × ℝ :=
+@[expose] noncomputable def sphericalCap (a : ℝ) (x : E) : E × ℝ :=
   ((1 + a * sphericalCapHeight a x) • x, sphericalCapHeight a x)
 
 omit [NormedSpace ℝ E] in
@@ -43,7 +43,7 @@ theorem one_add_mul_sphericalCapHeight_pos (a : ℝ) (x : E) :
 theorem sphericalCap_of_norm_eq_one (a : ℝ) {x : E} (hx : ‖x‖ = 1) :
     sphericalCap a x = (x, 0) := by simp [sphericalCap, sphericalCapHeight, hx]
 
-theorem sphericalCap_neg (a : ℝ) (x : E) :
+private theorem sphericalCap_neg (a : ℝ) (x : E) :
     sphericalCap (-a) x = ((sphericalCap a x).1, -(sphericalCap a x).2) := by
   have h : sphericalCapHeight (-a) x = -sphericalCapHeight a x := by
     simp [sphericalCapHeight, neg_div]
@@ -67,7 +67,7 @@ theorem sphericalCap_norm_sq_add_sq_le_one {a : ℝ} (ha : |a| ≤ 1)
   have hx' : ‖x‖ ^ 2 ≤ 1 := by nlinarith [norm_nonneg x]
   nlinarith [mul_nonneg (sub_nonneg.mpr ha') (sub_nonneg.mpr hx')]
 
-theorem sphericalCap_one_image_closedBall_of_nonneg {r : ℝ} (hr : 0 ≤ r) :
+private theorem sphericalCap_one_image_closedBall_of_nonneg {r : ℝ} (hr : 0 ≤ r) :
     sphericalCap (E := E) 1 '' Metric.closedBall 0 r =
       {p : E × ℝ | ‖p.1‖ ^ 2 + p.2 ^ 2 = 1 ∧ (1 - r ^ 2) / (1 + r ^ 2) ≤ p.2} := by
   ext p
@@ -105,7 +105,7 @@ theorem sphericalCap_one_image_closedBall_of_nonneg {r : ℝ} (hr : 0 ≤ r) :
     refine ⟨x, mem_closedBall_zero_iff.mpr hxn, ?_⟩
     simp only [sphericalCap, hq, one_mul, x, smul_smul, mul_inv_cancel₀ hz.ne', one_smul]
 
-theorem sphericalCap_one_image_closedBall :
+private theorem sphericalCap_one_image_closedBall :
     sphericalCap (E := E) 1 '' Metric.closedBall 0 1 =
       {p : E × ℝ | ‖p.1‖ ^ 2 + p.2 ^ 2 = 1 ∧ 0 ≤ p.2} := by
   simpa using sphericalCap_one_image_closedBall_of_nonneg (E := E) (r := 1) (by norm_num)

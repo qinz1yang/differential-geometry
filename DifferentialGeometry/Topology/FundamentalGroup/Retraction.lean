@@ -10,7 +10,7 @@ public import Mathlib.Analysis.Complex.Basic
 public import DifferentialGeometry.Topology.FundamentalGroup.HomotopyEquiv
 public import DifferentialGeometry.Topology.VanKampen.FullGroupoid
 
-@[expose] public section
+public section
 
 open Set
 open scoped ContinuousMap

@@ -8,7 +8,7 @@ public import Mathlib.SetTheory.Cardinal.Finite
 public import DifferentialGeometry.External.TauCeti.Geometry.Manifold.LocallyFlat.Smooth
 public import DifferentialGeometry.Topology.Embedding.FiniteDimension
 
-@[expose] public section
+public section
 
 open Set Metric Topology
 open scoped ContDiff Manifold
@@ -158,7 +158,7 @@ theorem Manifold.IsSmoothEmbedding.exists_isOpen_isConnected_compl_sides
     exists_compl_sides_of_slice_chart Φ hΦ ⟨hx, mem_range_self x⟩
   exact ⟨U, P, Q, hU, hxU, hP, hQ, hPc, hQc, hd, hu, hf⟩
 
-theorem Manifold.IsSmoothEmbedding.isOpen_preimage_frontier_connectedComponentIn_compl
+private theorem Manifold.IsSmoothEmbedding.isOpen_preimage_frontier_connectedComponentIn_compl
     {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
     {H G : Type*} [TopologicalSpace H] [TopologicalSpace G]
@@ -280,7 +280,7 @@ theorem IsSmoothEmbedding.frontier_connectedComponentIn_compl_range_of_compact
   hf.frontier_connectedComponentIn_compl_range_of_isClosed hdim
     (isCompact_range hf.isEmbedding.continuous).isClosed hy
 
-theorem IsSmoothEmbedding.card_connectedComponents_compl_le_two_of_isClosed
+private theorem IsSmoothEmbedding.card_connectedComponents_compl_le_two_of_isClosed
     (hf : IsSmoothEmbedding I J n f)
     (hdim : Module.finrank ℝ E + 1 = Module.finrank ℝ V)
     (hclosed : IsClosed (range f)) :

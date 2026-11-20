@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Connected.ComponentIn
 public import DifferentialGeometry.Topology.Connected.Clopen
 public import DifferentialGeometry.Topology.FundamentalGroup.GluingInjectionStep
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

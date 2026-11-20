@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Connected.SeparatingCollarStrip
 public import DifferentialGeometry.Topology.GraphBandChart
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Topology

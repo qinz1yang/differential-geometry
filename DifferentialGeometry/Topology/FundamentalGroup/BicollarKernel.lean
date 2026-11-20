@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.FundamentalGroup.OpenCoverKernel
 public import DifferentialGeometry.Topology.FundamentalGroup.SimplyConnected
 public import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarCover
 
-@[expose] public section
+public section
 
 open Set
 open scoped ContinuousMap

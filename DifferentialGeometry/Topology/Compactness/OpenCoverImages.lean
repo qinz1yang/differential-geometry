@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Compactness.LocallyCompact
 public import DifferentialGeometry.Topology.Compactness.EventualLocality
 
-@[expose] public section
+public section
 
 open Set Filter
 

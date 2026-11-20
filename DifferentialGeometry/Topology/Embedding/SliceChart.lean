@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.External.TauCeti.Geometry.Manifold.LocallyFlat.Smooth
 
-@[expose] public section
+public section
 
 open scoped ContDiff Manifold
 

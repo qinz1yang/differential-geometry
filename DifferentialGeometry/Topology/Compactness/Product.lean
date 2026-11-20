@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Topology.Algebra.Support
 
-@[expose] public section
+public section
 
 open Set
 

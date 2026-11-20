@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.FundamentalGroup.MarkedMapCompositio
 public import DifferentialGeometry.Topology.FundamentalGroup.TorusHomeomorphMatrix
 public import DifferentialGeometry.Topology.FundamentalGroup.TorusMapDegree
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

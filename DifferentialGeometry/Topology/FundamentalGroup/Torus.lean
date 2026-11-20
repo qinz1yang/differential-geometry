@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.Surface.Recognition.DiskFaceCountRow
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 

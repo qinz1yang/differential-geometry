@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Embedding.CompactReplacement
 public import DifferentialGeometry.Topology.Embedding.CylinderCap
 
-@[expose] public section
+public section
 
 open Set Metric
 
@@ -42,7 +42,7 @@ variable {X Y E : Type*} [TopologicalSpace X] [CompactSpace X]
   [TopologicalSpace Y] [T2Space Y] [NormedAddCommGroup E] [NormedSpace ℝ E]
   [ProperSpace E]
 
-theorem exists_flat_cap_replacement
+private theorem exists_flat_cap_replacement
     {e : X → Y} (he : IsEmbedding e) {Ψ : E × ℝ → Y} (hΨ : IsEmbedding Ψ)
     (χ : OpenPartialHomeomorph E X) (hχ : closedBall (0 : E) 1 ⊆ χ.source)
     {a : ℝ} {f : X → Y} (hf : Continuous f)
@@ -88,7 +88,7 @@ theorem exists_flat_cap_replacement
     hboundary (himage.symm ▸ hdisj)
   exact ⟨g, hg, hformula, hgfix, himage ▸ hgrange⟩
 
-theorem exists_flat_cap_replacement_of_cylinder_side
+private theorem exists_flat_cap_replacement_of_cylinder_side
     {e : X → Y} (he : IsEmbedding e) {Ψ : E × ℝ → Y} (hΨ : IsEmbedding Ψ)
     (χ : OpenPartialHomeomorph E X) (hχ : closedBall (0 : E) 1 ⊆ χ.source)
     {a R ε σ : ℝ} (hR : 1 < R) (hε : 0 < ε) {f : X → Y} (hf : Continuous f)

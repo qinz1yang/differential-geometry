@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.SmoothEmbedding
 public import Mathlib.Topology.Separation.Hausdorff
 public import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
 
-@[expose] public section
+public section
 
 open Set
 open scoped ContDiff Manifold Topology

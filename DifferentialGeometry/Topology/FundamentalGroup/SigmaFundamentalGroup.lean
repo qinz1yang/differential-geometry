@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.FundamentalGroup.Sigma
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -10,7 +10,7 @@ open Set
 namespace DifferentialGeometry.Topology
 universe u v
 
-theorem surjective_fundamentalGroup_sigmaMk {ι : Type u} (X : ι → Type v)
+private theorem surjective_fundamentalGroup_sigmaMk {ι : Type u} (X : ι → Type v)
     [∀ i, TopologicalSpace (X i)] (i : ι) (x₀ : X i) :
     Function.Surjective (FundamentalGroup.map
       (⟨Sigma.mk i, continuous_sigmaMk⟩ : C(X i, Σ j, X j)) x₀) := by

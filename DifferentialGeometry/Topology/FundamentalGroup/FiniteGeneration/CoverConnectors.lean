@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.FundamentalGroup.FiniteGeneration.FiniteCoverGroups
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -22,7 +22,7 @@ theorem map_inclusion_toAmbient {A W : Set X} (hAW : A ⊆ W) {x y : A}
   intro p
   rfl
 
-theorem inclusion_paths_eq_of_simplyConnected {A W : Set X} (hAW : A ⊆ W)
+private theorem inclusion_paths_eq_of_simplyConnected {A W : Set X} (hAW : A ⊆ W)
     [SimplyConnectedSpace W] {x y : A}
     (p q : FundamentalGroupoid.mk x ⟶ FundamentalGroupoid.mk y) :
     (FundamentalGroupoid.map (subsetToAmbient A)).map p =
@@ -57,7 +57,7 @@ variable (hpair : ∀ i j, (V i ∩ V j).Nonempty →
   ∃ W : Set X, SimplyConnectedSpace W ∧ V i ∪ V j ⊆ W)
 
 include hpair in
-theorem actualCoverPath_coherent (i : ι) (x y : V i)
+private theorem actualCoverPath_coherent (i : ι) (x y : V i)
     (p : FundamentalGroupoid.mk x ⟶ FundamentalGroupoid.mk y) :
     actualCoverPath V x₀ i x ≫ (FundamentalGroupoid.map (subsetToAmbient (V i))).map p =
       actualCoverPath V x₀ i y := by
@@ -71,7 +71,7 @@ theorem actualCoverPath_coherent (i : ι) (x y : V i)
   rw [Category.assoc, ← CategoryTheory.Functor.map_comp, he]
 
 include hpair in
-theorem actualCoverPath_overlap (i j : ι) (x y : ↥(V i ∩ V j)) :
+private theorem actualCoverPath_overlap (i j : ι) (x y : ↥(V i ∩ V j)) :
     (actualCoverPath V x₀ i ⟨x.val, x.property.1⟩ ≫
       Groupoid.inv (actualCoverPath V x₀ j ⟨x.val, x.property.2⟩) : FundamentalGroup X x₀) =
     (actualCoverPath V x₀ i ⟨y.val, y.property.1⟩ ≫
@@ -100,7 +100,7 @@ theorem actualCoverPath_overlap (i j : ι) (x y : ↥(V i ∩ V j)) :
   have hh := congrArg (fun f => coverAnchor V x₀ i ≫ f ≫ Groupoid.inv (coverAnchor V x₀ j)) hm
   simpa [actualCoverPath, Groupoid.inv_eq_inv, Category.assoc] using hh
 
-def actualCoverConnectors : CoverConnectors V x₀ where
+private def actualCoverConnectors : CoverConnectors V x₀ where
   path := actualCoverPath V x₀
   coherent := actualCoverPath_coherent V x₀ hpair
   overlap := actualCoverPath_overlap V x₀ hpair

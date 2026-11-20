@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Embedding.CylinderCapRounding
 
-@[expose] public section
+public section
 
 open Set Metric
 open scoped ContDiff Manifold
@@ -167,7 +167,7 @@ private theorem exists_replacement_rounding_of_pos
     change Ψ (H.symm (Ψ.symm y)) = y
     rw [hHifix hc, id_eq, Ψ.apply_symm_apply]
 
-theorem exists_cylinderCap_replacement_rounding
+private theorem exists_cylinderCap_replacement_rounding
     {X E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
     {e f : X → F} (Ψ : (E × ℝ) ≃ₘ[ℝ] F) (χ : E → X)

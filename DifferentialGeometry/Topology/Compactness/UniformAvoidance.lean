@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 
-@[expose] public section
+public section
 
 open Set
 

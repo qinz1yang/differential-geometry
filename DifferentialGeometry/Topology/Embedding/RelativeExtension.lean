@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Embedding.Extension
 
-@[expose] public section
+public section
 
 open Set Filter
 open scoped ContDiff Manifold Topology

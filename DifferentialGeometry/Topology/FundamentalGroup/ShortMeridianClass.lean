@@ -74,7 +74,7 @@ public import DifferentialGeometry.External.ClassificationOfSurfaces.Topology.In
 public import DifferentialGeometry.Geometry.Metric.Path.Composition
 public import DifferentialGeometry.Topology.ThreeManifold.Closed
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

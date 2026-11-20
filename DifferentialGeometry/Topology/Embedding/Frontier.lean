@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Embedding.CompactFrontier
 
-@[expose] public section
+public section
 
 open Set Filter Topology
 
@@ -14,7 +14,7 @@ theorem interior_image_of_isOpenEmbedding
     interior (f '' A) = f '' interior A :=
   (image_interior_of_isOpenEmbedding hf A).symm
 
-theorem frontier_image_of_isEmbedding
+private theorem frontier_image_of_isEmbedding
     {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     {f : X → Y} (hf : _root_.Topology.IsEmbedding f) (A : Set X) :
     frontier (f '' A) = f '' frontier A ∪ (frontier (range f) ∩ closure (f '' A)) := by

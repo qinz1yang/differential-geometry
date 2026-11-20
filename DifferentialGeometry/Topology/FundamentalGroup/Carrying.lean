@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.FundamentalGroup.MarkedFundamentalGr
 public import DifferentialGeometry.Topology.FundamentalGroup.Retraction
 public import Mathlib.Tactic.Inclusion.Core.Elab
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -15,7 +15,7 @@ namespace DifferentialGeometry.Topology
 
 namespace PiecewiseLinear
 
-def CarriesFundamentalGroupOnto {Y : Type*} [TopologicalSpace Y] (J T : Set Y) : Prop :=
+@[expose] def CarriesFundamentalGroupOnto {Y : Type*} [TopologicalSpace Y] (J T : Set Y) : Prop :=
   J ⊆ T ∧ ∀ (hJT : J ⊆ T) (b : J),
     Function.Surjective
       (FundamentalGroup.map (⟨inclusion hJT, continuous_inclusion hJT⟩ : C(J, T)) b)

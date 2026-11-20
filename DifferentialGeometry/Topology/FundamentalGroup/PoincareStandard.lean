@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.Algebra.Group.PoincareStandard
 public import DifferentialGeometry.Topology.FundamentalGroup.SphericalQuotient
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -144,7 +144,7 @@ theorem poincareStandardFactorFreeProductEquivOfIsometric_comp_of
         (poincareStandardFactorEquivOfIsometric Gamma b i).toMonoidHom := by
   exact poincareStandardFactorFreeProductEquiv_comp_of Gamma b i
 
-noncomputable def poincareStandardFundamentalGroupEquiv
+private noncomputable def poincareStandardFundamentalGroupEquiv
     {a : ℕ} (Gamma : Fin a → Type u)
     [∀ j, Group (Gamma j)] [∀ j, Finite (Gamma j)]
     [∀ j, MulAction (Gamma j) SphereThree]
@@ -157,7 +157,7 @@ noncomputable def poincareStandardFundamentalGroupEquiv
     FundamentalGroup M m ≃* poincareStandardFreeProduct Gamma b :=
   connectedSumEquiv.trans (poincareStandardFactorFreeProductEquiv Gamma b)
 
-noncomputable def poincareStandardFundamentalGroupEquivOfIsometric
+@[expose] noncomputable def poincareStandardFundamentalGroupEquivOfIsometric
     {a : ℕ} (Gamma : Fin a → Type u)
     [∀ j, Group (Gamma j)] [∀ j, Finite (Gamma j)]
     [∀ j, MulAction (Gamma j) SphereThree]
@@ -170,7 +170,7 @@ noncomputable def poincareStandardFundamentalGroupEquivOfIsometric
     FundamentalGroup M m ≃* poincareStandardFreeProduct Gamma b :=
   connectedSumEquiv.trans (poincareStandardFactorFreeProductEquivOfIsometric Gamma b)
 
-theorem poincareStandard_factors_trivial_of_fundamentalGroupEquiv
+private theorem poincareStandard_factors_trivial_of_fundamentalGroupEquiv
     {a : ℕ} (Gamma : Fin a → Type u)
     [∀ j, Group (Gamma j)] [∀ j, Finite (Gamma j)]
     [∀ j, MulAction (Gamma j) SphereThree]

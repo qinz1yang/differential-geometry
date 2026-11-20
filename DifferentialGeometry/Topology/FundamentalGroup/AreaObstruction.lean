@@ -4,7 +4,7 @@ public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
 public import DifferentialGeometry.Analysis.ODE.AreaUpperBarrier
 public import DifferentialGeometry.Analysis.ODE.AreaUpperBarrierOffCountable
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

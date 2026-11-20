@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Maps.Basic
 public import Mathlib.Topology.Separation.Hausdorff
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Embedding
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Diffeomorph.Radial
 public import DifferentialGeometry.Topology.Handle.Embedding
 
-@[expose] public section
+public section
 
 open scoped ContDiff Manifold
 

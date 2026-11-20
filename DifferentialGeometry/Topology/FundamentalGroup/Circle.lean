@@ -17,7 +17,7 @@ public import Mathlib.Topology.Instances.ZMultiples
 public import DifferentialGeometry.Topology.FundamentalGroup.HomotopyEquiv
 public import DifferentialGeometry.Topology.FundamentalGroup.Product
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -27,7 +27,7 @@ universe u
 
 namespace DifferentialGeometry.Topology
 
-noncomputable def intEquivZMultiplesOne : ℤ ≃+ zmultiples (1 : ℝ) :=
+@[expose] noncomputable def intEquivZMultiplesOne : ℤ ≃+ zmultiples (1 : ℝ) :=
   AddEquiv.ofBijective
     ((Int.castAddHom ℝ).codRestrict (zmultiples (1 : ℝ))
       (fun n ↦ intCast_mem_zmultiples_one (R := ℝ) n)) <| by
@@ -42,13 +42,13 @@ noncomputable def intEquivZMultiplesOne : ℤ ≃+ zmultiples (1 : ℝ) :=
       change (n : ℝ) = x
       simpa using hn
 
-noncomputable def fundamentalGroupUnitAddCircleEquivInt :
+@[expose] noncomputable def fundamentalGroupUnitAddCircleEquivInt :
     FundamentalGroup (AddCircle (1 : ℝ)) 0 ≃* Multiplicative ℤ :=
   ((AddCircle.isAddQuotientCoveringMap_coe (1 : ℝ)).fundamentalGroupEquiv
       (⟨0, rfl⟩ : ((↑) : ℝ → AddCircle (1 : ℝ)) ⁻¹' {0})).trans
     (MulOpposite.opMulEquiv.symm.trans intEquivZMultiplesOne.toMultiplicative.symm)
 
-noncomputable def fundamentalGroupCircleEquivInt :
+@[expose] noncomputable def fundamentalGroupCircleEquivInt :
     FundamentalGroup Circle (1 : Circle) ≃* Multiplicative ℤ :=
   (fundamentalGroupMulEquivOfHomotopyEquiv
       (AddCircle.homeomorphCircle one_ne_zero).toHomotopyEquiv

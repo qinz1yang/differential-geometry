@@ -11,7 +11,7 @@ public import Mathlib.Topology.MetricSpace.Bounded
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Positivity
 
-@[expose] public section
+public section
 
 open Filter Set
 open scoped Topology Pointwise
@@ -32,7 +32,7 @@ theorem mem_closure_image
   rw [← hxy]
   exact hsymm.symm _ _ (hi x hx)
 
-theorem mem_image_of_isClosed_image
+private theorem mem_image_of_isClosed_image
     (hF : TendstoUniformlyOn F f l K) (hK : IsClosed (f '' K))
     (hy : ∃ᶠ i in l, y ∈ F i '' K) : y ∈ f '' K := by
   rw [← hK.closure_eq]

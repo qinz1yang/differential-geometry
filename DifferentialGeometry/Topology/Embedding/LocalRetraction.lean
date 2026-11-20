@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import Mathlib.Geometry.Manifold.SmoothEmbedding
 public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 
-@[expose] public section
+public section
 
 open Function Set
 open scoped ContDiff Manifold Topology
@@ -24,7 +24,7 @@ variable {E E' F H G M N : Type*}
 
 namespace IsImmersionAtOfComplement
 
-noncomputable def localRetraction (h : IsImmersionAtOfComplement F I J ∞ f x) : N → M :=
+@[expose] noncomputable def localRetraction (h : IsImmersionAtOfComplement F I J ∞ f x) : N → M :=
   fun y => (h.domChart.extend I).symm ((h.equiv.symm ((h.codChart.extend J) y)).1)
 
 theorem contMDiffAt_localRetraction [I.Boundaryless]
@@ -94,7 +94,7 @@ theorem injective_mfderiv_localRetraction [I.Boundaryless]
   simp only [ContinuousLinearMap.id_apply] at hv hw
   exact hv.symm.trans ((congrArg _ hvw).trans hw)
 
-theorem finrank_range_mfderiv_localRetraction [I.Boundaryless]
+private theorem finrank_range_mfderiv_localRetraction [I.Boundaryless]
     (h : IsImmersionAtOfComplement F I J ∞ f x) :
     Module.finrank ℝ (LinearMap.range (mfderiv I J f x).toLinearMap) =
       Module.finrank ℝ E := by
@@ -141,7 +141,7 @@ theorem IsImmersionAtOfComplement.exists_localRetraction_and_finrank_mfderiv
     h.localRetraction_comp_eventuallyEq⟩,
     h.injective_mfderiv_localRetraction, h.finrank_range_mfderiv_localRetraction⟩
 
-theorem IsSmoothEmbedding.exists_localRetraction_and_finrank_mfderiv
+private theorem IsSmoothEmbedding.exists_localRetraction_and_finrank_mfderiv
     {E F H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
     [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]

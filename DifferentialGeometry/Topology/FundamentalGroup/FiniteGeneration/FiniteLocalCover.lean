@@ -7,7 +7,7 @@ public import Mathlib.Geometry.Manifold.ChartedSpace
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import Mathlib.Topology.Subpath
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

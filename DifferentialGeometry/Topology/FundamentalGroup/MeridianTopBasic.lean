@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.ContinuousFilling
 public import DifferentialGeometry.Topology.LoopSpace.CircleDegree
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

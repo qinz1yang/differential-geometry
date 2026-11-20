@@ -2,7 +2,7 @@ module
 
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology
 
@@ -10,11 +10,11 @@ open Path
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {x : X}
 
-noncomputable def loopPow (p : Path x x) : ℕ → Path x x
+@[expose] noncomputable def loopPow (p : Path x x) : ℕ → Path x x
   | 0 => Path.refl x
   | k + 1 => p.trans (loopPow p k)
 
-noncomputable def loopZPow (p : Path x x) : ℤ → Path x x
+@[expose] noncomputable def loopZPow (p : Path x x) : ℤ → Path x x
   | Int.ofNat k => loopPow p k
   | Int.negSucc k => loopPow p.symm (k + 1)
 
@@ -23,7 +23,7 @@ theorem loopPow_zero (p : Path x x) : loopPow p 0 = Path.refl x := rfl
 theorem loopPow_succ (p : Path x x) (k : ℕ) :
     loopPow p (k + 1) = p.trans (loopPow p k) := rfl
 
-theorem loopZPow_natCast (p : Path x x) (k : ℕ) : loopZPow p (k : ℤ) = loopPow p k := rfl
+private theorem loopZPow_natCast (p : Path x x) (k : ℕ) : loopZPow p (k : ℤ) = loopPow p k := rfl
 
 theorem loopZPow_negSucc (p : Path x x) (k : ℕ) :
     loopZPow p (Int.negSucc k) = loopPow p.symm (k + 1) := rfl
@@ -75,7 +75,7 @@ theorem fromPath_loopPow (p : Path x x) (k : ℕ) :
       change (Path.Homotopic.Quotient.mk (p.trans (loopPow p k)) : FundamentalGroup X x) = _
       rw [Path.Homotopic.Quotient.mk_trans, pow_succ, ← ih, FundamentalGroup.mul_def]
 
-theorem fromPath_symm (p : Path x x) :
+private theorem fromPath_symm (p : Path x x) :
     (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p.symm) : FundamentalGroup X x) =
       (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p))⁻¹ :=
   (FundamentalGroup.inv_def (p := FundamentalGroup.fromPath

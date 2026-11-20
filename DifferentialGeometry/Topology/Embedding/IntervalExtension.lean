@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.ConvexOpen
 public import DifferentialGeometry.Topology.Embedding.Stability
 public import DifferentialGeometry.Topology.Manifold.IntervalExtension
 
-@[expose] public section
+public section
 
 open scoped ContDiff Manifold Topology
 

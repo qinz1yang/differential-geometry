@@ -7,7 +7,7 @@ public import Mathlib.Topology.Algebra.Ring.Real
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
-@[expose] public section
+public section
 
 open Set Filter
 open scoped Topology

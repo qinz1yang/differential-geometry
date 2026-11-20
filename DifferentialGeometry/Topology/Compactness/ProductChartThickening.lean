@@ -6,7 +6,7 @@ public import Mathlib.Topology.OpenPartialHomeomorph.Basic
 public import DifferentialGeometry.Topology.Compactness.FiniteSeparation
 public import DifferentialGeometry.Topology.Compactness.TimeInterval
 
-@[expose] public section
+public section
 
 noncomputable section
 

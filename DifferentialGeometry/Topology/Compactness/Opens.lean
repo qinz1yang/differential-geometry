@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Topology.Sets.Opens
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

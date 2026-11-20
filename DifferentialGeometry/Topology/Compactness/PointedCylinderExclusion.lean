@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.CompactEmbedding
 public import DifferentialGeometry.Topology.ProjectiveSpace.CylinderProjectiveSlice
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -29,7 +29,7 @@ local instance pointedExclusionApproxTopology (k : ℕ) :
 
 include Phi
 
-theorem pointedLimit_not_projectiveEmbedding
+private theorem pointedLimit_not_projectiveEmbedding
     (hEuclidean : ∀ k : ℕ, Nonempty ((X.obj k).M ≃ₜ EuclideanSpace ℝ (Fin 3)))
     (hnoEmbedding : ∀ f : SphereAntipodalQuotient → EuclideanSpace ℝ (Fin 3),
       ¬ IsEmbedding f) :

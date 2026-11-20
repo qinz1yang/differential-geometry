@@ -5,7 +5,7 @@ public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Topology.MetricSpace.Bounded
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

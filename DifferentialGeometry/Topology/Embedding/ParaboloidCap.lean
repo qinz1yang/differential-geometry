@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Diffeomorph.QuadraticCapProjection
 public import DifferentialGeometry.Topology.Embedding.Diffeomorph
 public import DifferentialGeometry.Topology.Embedding.GraphChartNeighborhood
 
-@[expose] public section
+public section
 
 open Set Manifold Metric
 open scoped Manifold ContDiff

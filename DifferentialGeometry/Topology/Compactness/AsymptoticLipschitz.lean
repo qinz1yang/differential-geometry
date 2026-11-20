@@ -7,7 +7,7 @@ public import Mathlib.Topology.Sequences
 public import Mathlib.Topology.UniformSpace.UniformEmbedding
 public import Mathlib.Topology.UniformSpace.UniformConvergence
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

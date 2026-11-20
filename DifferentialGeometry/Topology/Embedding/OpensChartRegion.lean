@@ -5,7 +5,7 @@ public import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.Topology.Connected.Basic
 public import DifferentialGeometry.Topology.Embedding.CompactFrontier
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Embedding
 

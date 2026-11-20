@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Sequences
 public import Mathlib.Logic.Encodable.Basic
 
-@[expose] public section
+public section
 
 section
 

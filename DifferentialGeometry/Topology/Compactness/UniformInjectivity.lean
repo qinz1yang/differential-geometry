@@ -5,7 +5,7 @@ public import Mathlib.Topology.Order.Compact
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 public import DifferentialGeometry.Topology.Embedding.OpenStrip
 
-@[expose] public section
+public section
 
 open Set Filter Topology
 

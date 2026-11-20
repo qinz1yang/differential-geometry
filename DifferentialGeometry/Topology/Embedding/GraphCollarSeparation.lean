@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Connected.TerminalCollarStrip
 public import DifferentialGeometry.Topology.Embedding.GraphCollarCover
 public import DifferentialGeometry.Topology.Embedding.ProductChartInwardSegment
 
-@[expose] public section
+public section
 
 noncomputable section
 open Set Topology

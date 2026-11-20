@@ -4,7 +4,7 @@ public import Mathlib.Order.Filter.AtTopBot.Archimedean
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import DifferentialGeometry.Topology.Compactness.SubsequenceUniformBound
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

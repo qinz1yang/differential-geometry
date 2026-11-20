@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.VanKampen.OpenCover
 public import Mathlib.GroupTheory.SpecificGroups.ZGroup
 public import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarCover
 
-@[expose] public section
+public section
 
 universe u
 
@@ -20,7 +20,7 @@ namespace DifferentialGeometry.Topology
 
 open Set VanKampen
 
-theorem simplyConnectedSpace_or_of_open_cover_of_isMulCommutative
+private theorem simplyConnectedSpace_or_of_open_cover_of_isMulCommutative
     {X : Type*} [TopologicalSpace X] (U V : Set X)
     (hU : IsOpen U) (hV : IsOpen V) (hcover : U ∪ V = univ)
     [PathConnectedSpace U] [PathConnectedSpace V] [SimplyConnectedSpace (↑(U ∩ V))]

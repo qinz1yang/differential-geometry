@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Calculus.SmoothMax
 public import DifferentialGeometry.Topology.Diffeomorph.Fiberwise
 public import DifferentialGeometry.Topology.Embedding.Graph
 
-@[expose] public section
+public section
 
 open Set Metric
 open scoped ContDiff Manifold
@@ -17,7 +17,7 @@ section
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-noncomputable def cylinderCap (a : ℝ) (x : E) : E × ℝ :=
+@[expose] noncomputable def cylinderCap (a : ℝ) (x : E) : E × ℝ :=
   ((Real.sqrt (Real.smoothMax (1 / 4) (1 / 2) (‖x‖ ^ 2)))⁻¹ • x,
     a * (‖x‖ ^ 2 - 1))
 

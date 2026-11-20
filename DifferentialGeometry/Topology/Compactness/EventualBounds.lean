@@ -5,7 +5,7 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Topology.Algebra.Ring.Real
 public import Mathlib.Topology.Order.Compact
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

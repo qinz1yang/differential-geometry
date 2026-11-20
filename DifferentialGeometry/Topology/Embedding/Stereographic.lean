@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.SmoothEmbedding
 public import DifferentialGeometry.Topology.Embedding.LocalDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.StereographicChart
 
-@[expose] public section
+public section
 
 open Set
 open scoped ContDiff Manifold

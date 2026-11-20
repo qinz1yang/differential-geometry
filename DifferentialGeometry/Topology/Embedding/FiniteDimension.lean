@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.Immersion
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import DifferentialGeometry.Topology.Embedding.Diffeomorph
 
-@[expose] public section
+public section
 
 namespace Manifold
 

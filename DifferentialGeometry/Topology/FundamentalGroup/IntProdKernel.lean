@@ -5,7 +5,7 @@ public import Mathlib.GroupTheory.FreeGroup.Basic
 public import Mathlib.Data.Int.Basic
 public import Mathlib.Tactic.Ring
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

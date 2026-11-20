@@ -53,7 +53,7 @@ import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Order.IntermediateValue
 
-@[expose] public section
+public section
 
 open Set Metric
 open scoped ContDiff Manifold Topology
@@ -92,7 +92,7 @@ theorem cylinderCapCoordinates_apply_zero {a : ℝ} (ha : a ≠ 0) (x : E) :
   rw [h, zero_add]
   rfl
 
-theorem cylinderCapCoordinates_symm_apply (a : ℝ) (p : E × ℝ) :
+private theorem cylinderCapCoordinates_symm_apply (a : ℝ) (p : E × ℝ) :
     (cylinderCapCoordinates a).symm p =
       (Real.sqrt (Real.smoothMax (1 / 4) (1 / 2) (1 + p.2 / a)) • p.1,
         p.2 - a * (‖Real.sqrt (Real.smoothMax (1 / 4) (1 / 2) (1 + p.2 / a)) • p.1‖ ^ 2 - 1)) := by
@@ -184,7 +184,7 @@ theorem deriv_roundedCapRadiusSq_neg {a ε : ℝ} (ha : 0 < a) (hε : 0 < ε)
     convert! (div_neg_of_neg_of_pos (neg_neg_of_pos hpos) (by norm_num : (0 : ℝ) < 2)) using 1
     ring
 
-theorem bijective_roundedCapRadiusSq {a ε : ℝ} (ha : 0 < a) (hε : 0 < ε)
+private theorem bijective_roundedCapRadiusSq {a ε : ℝ} (ha : 0 < a) (hε : 0 < ε)
     (hε1 : ε < 1) : Function.Bijective (roundedCapRadiusSq a ε) := by
   refine ⟨(strictAnti_of_deriv_neg (deriv_roundedCapRadiusSq_neg ha hε hε1)).injective, ?_⟩
   intro y
@@ -231,7 +231,7 @@ noncomputable def roundedCylinderCapGraph {a ε : ℝ} (ha : 0 < a) (hε : 0 < �
   let w := (roundedCapRadiusDiffeomorph ha hε hε1).symm (‖x‖ ^ 2)
   (a + (Real.smoothAbs ε w - w) / 2) * ((w + Real.smoothAbs ε w) / 2)
 
-theorem contDiff_roundedCylinderCapGraph [InnerProductSpace ℝ E] {a ε : ℝ} (ha : 0 < a) (hε : 0 < ε)
+private theorem contDiff_roundedCylinderCapGraph [InnerProductSpace ℝ E] {a ε : ℝ} (ha : 0 < a) (hε : 0 < ε)
     (hε1 : ε < 1) : ContDiff ℝ ∞ (roundedCylinderCapGraph (E := E) ha hε hε1) := by
   have hw := (roundedCapRadiusDiffeomorph ha hε hε1).symm.contMDiff.contDiff.comp
     (contDiff_norm_sq ℝ : ContDiff ℝ ∞ (fun x : E => ‖x‖ ^ 2))
@@ -247,7 +247,7 @@ private theorem roundedCapRadiusDiffeomorph_apply {a ε : ℝ} (ha : 0 < a) (hε
     (hε1 : ε < 1) (w : ℝ) :
     roundedCapRadiusDiffeomorph ha hε hε1 w = roundedCapRadiusSq a ε w := rfl
 
-theorem roundedCylinderCapGraph_eq_zero_of_le {a ε : ℝ} (ha : 0 < a) (hε : 0 < ε)
+private theorem roundedCylinderCapGraph_eq_zero_of_le {a ε : ℝ} (ha : 0 < a) (hε : 0 < ε)
     (hε1 : ε < 1) {x : E} (hx : 1 + ε / a ≤ ‖x‖ ^ 2) :
     roundedCylinderCapGraph ha hε hε1 x = 0 := by
   let B := roundedCapRadiusDiffeomorph ha hε hε1
@@ -292,7 +292,7 @@ private theorem cylinderCapCoordinates_apply_rounded_graph [InnerProductSpace �
       roundedCylinderCapGraph ha hε hε1 x + a * (‖x‖ ^ 2 - 1)) = _
   rw [hsecond, hmax]
 
-theorem cylinderCapCoordinates_image_graph_roundedCylinderCapGraph [InnerProductSpace ℝ E]
+private theorem cylinderCapCoordinates_image_graph_roundedCylinderCapGraph [InnerProductSpace ℝ E]
     {a ε : ℝ} (ha : 0 < a) (hε : 0 < ε) (hε1 : ε < 1) :
     Diffeomorph.cylinderCapCoordinates a '' graphOn (roundedCylinderCapGraph ha hε hε1) univ =
       {p : E × ℝ | Real.smoothAbs ε (1 - ‖p.1‖ ^ 2 - p.2) = 1 - ‖p.1‖ ^ 2 + p.2} := by
@@ -347,13 +347,13 @@ theorem cylinderCapCoordinates_image_graph_roundedCylinderCapGraph [InnerProduct
     refine ⟨q, ⟨q.1, mem_univ _, ?_⟩, (Diffeomorph.cylinderCapCoordinates a).apply_symm_apply p⟩
     exact Prod.ext rfl hgraph
 
-theorem roundedCylinderCapGraph_nonneg {a ε : ℝ} (ha : 0 < a) (hε : 0 < ε)
+private theorem roundedCylinderCapGraph_nonneg {a ε : ℝ} (ha : 0 < a) (hε : 0 < ε)
     (hε1 : ε < 1) (x : E) : 0 ≤ roundedCylinderCapGraph ha hε hε1 x := by
   let w := (roundedCapRadiusDiffeomorph ha hε hε1).symm (‖x‖ ^ 2)
   exact mul_nonneg (add_nonneg ha.le (smoothAbs_sector_nonneg hε w).2)
     (smoothAbs_sector_nonneg hε w).1
 
-theorem roundedCylinderCapGraph_trace_mem_slab [InnerProductSpace ℝ E]
+private theorem roundedCylinderCapGraph_trace_mem_slab [InnerProductSpace ℝ E]
     {a ε : ℝ} (ha : 0 < a) (hε : 0 < ε) (hε1 : ε < 1)
     {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) {x : E} (hx : ‖x‖ ^ 2 ≤ 1 + ε / a) :
     Diffeomorph.cylinderCapCoordinates a (x, t * roundedCylinderCapGraph ha hε hε1 x) ∈

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.FundamentalGroup.Retraction
 public import DifferentialGeometry.Topology.Homotopy.ConvexProduct
 
-@[expose] public section
+public section
 
 noncomputable section
 

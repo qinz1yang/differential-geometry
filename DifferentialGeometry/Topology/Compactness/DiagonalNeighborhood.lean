@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.EMetricSpace.Basic
 public import Mathlib.Topology.UniformSpace.Compact
 
-@[expose] public section
+public section
 
 open Set Filter Uniformity UniformSpace
 open scoped Topology NNReal ENNReal

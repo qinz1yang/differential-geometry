@@ -5,7 +5,7 @@ public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 public import Mathlib.Topology.Order.Compact
 public import Mathlib.Topology.MetricSpace.Thickening
 
-@[expose] public section
+public section
 
 open Set
 

@@ -7,7 +7,7 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 public import DifferentialGeometry.Topology.Compactness.ProductChartBand
 public import Mathlib.Topology.OpenPartialHomeomorph.Constructions
 
-@[expose] public section
+public section
 
 namespace DifferentialGeometry.Topology.Compactness
 

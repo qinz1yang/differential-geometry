@@ -5,7 +5,7 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Tactic.Choose
 public import Mathlib.Tactic.Linarith
 
-@[expose] public section
+public section
 
 noncomputable section
 open scoped Topology

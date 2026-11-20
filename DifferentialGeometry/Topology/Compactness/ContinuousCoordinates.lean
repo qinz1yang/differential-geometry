@@ -6,7 +6,7 @@ public import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.Topology.LocalAtTarget
 public import Mathlib.Topology.Compactness.Compact
 
-@[expose] public section
+public section
 
 open Set
 

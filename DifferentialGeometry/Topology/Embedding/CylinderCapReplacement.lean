@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Embedding.CylinderCap
 public import DifferentialGeometry.Topology.Embedding.LocalDiffeomorph
 public import DifferentialGeometry.Topology.Embedding.Replacement
 
-@[expose] public section
+public section
 
 open Set Metric TopologicalSpace
 open scoped ContDiff Manifold Topology

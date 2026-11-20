@@ -4,7 +4,7 @@ public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 public import Mathlib.Topology.Instances.Real.Lemmas
 
-@[expose] public section
+public section
 
 open Set Filter
 open scoped Topology
@@ -50,7 +50,7 @@ theorem IsCompact.exists_disjoint_interior_prod_Icc_of_boundary_collar
   rintro ⟨x, t⟩ hs ⟨hx, ht⟩
   exact (hεS ⟨⟨interior_subset hx, ht⟩, hs⟩).1 hx
 
-theorem Continuous.disjoint_range_prod_singleton_of_not_isLocalMax
+private theorem Continuous.disjoint_range_prod_singleton_of_not_isLocalMax
     {X M : Type*} [TopologicalSpace X] [TopologicalSpace M]
     {e : M → X × ℝ} (he : Continuous e) {U : Set X} (hU : IsOpen U)
     {a b : ℝ} (hab : a < b)
@@ -71,7 +71,7 @@ theorem Continuous.disjoint_range_prod_singleton_of_not_isLocalMax
   by_contra hn
   exact Set.disjoint_left.mp hupper (mem_range_self y) ⟨hy, lt_of_not_ge hn, hyt.le⟩
 
-theorem Continuous.exists_disjoint_interior_prod_Icc_of_boundary_collar
+private theorem Continuous.exists_disjoint_interior_prod_Icc_of_boundary_collar
     {X M : Type*} [TopologicalSpace X] [TopologicalSpace M]
     {e : M → X × ℝ} (he : Continuous e) (hclosed : IsClosed (range e))
     {K : Set X} (hK : IsCompact K) {a b : ℝ} (hab : a < b)

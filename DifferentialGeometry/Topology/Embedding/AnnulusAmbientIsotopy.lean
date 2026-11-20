@@ -3,7 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.Instances.Icc
 public import DifferentialGeometry.Topology.Embedding.AmbientIsotopy
 
-@[expose] public section
+public section
 
 open Set Manifold
 open scoped ContDiff Manifold Topology

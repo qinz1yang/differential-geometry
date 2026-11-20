@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Separation.Hausdorff
 public import Mathlib.Topology.Connected.Basic
 
-@[expose] public section
+public section
 
 open Set
 

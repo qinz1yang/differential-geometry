@@ -6,7 +6,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.TransverseIntersection
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -5,7 +5,7 @@ public import Mathlib.Topology.Constructions.SumProd
 public import Mathlib.Topology.Connected.Clopen
 public import Mathlib.Topology.Connected.PathConnected
 
-@[expose] public section
+public section
 
 open Set
 

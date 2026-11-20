@@ -13,7 +13,7 @@ import all Mathlib.Geometry.Manifold.Immersion
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Notation
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -80,7 +80,7 @@ section Charts
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-def chartPartialDiffeomorph (φ : OpenPartialHomeomorph M H)
+@[expose] def chartPartialDiffeomorph (φ : OpenPartialHomeomorph M H)
     (hφ : φ ∈ IsManifold.maximalAtlas I ∞ M) : PartialDiffeomorph I I M H ∞ where
   toPartialEquiv := φ.toPartialEquiv
   open_source := φ.open_source

@@ -7,14 +7,14 @@ public import Mathlib.Topology.Connected.Clopen
 public import DifferentialGeometry.Topology.Embedding.Diffeomorph
 public import DifferentialGeometry.Topology.Embedding.GraphChartNeighborhood
 
-@[expose] public section
+public section
 
 open Set Manifold Metric
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology
 
-theorem exists_cthickening_height_cap_graph_neighborhood
+private theorem exists_cthickening_height_cap_graph_neighborhood
     {E P H M : Type*}
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]

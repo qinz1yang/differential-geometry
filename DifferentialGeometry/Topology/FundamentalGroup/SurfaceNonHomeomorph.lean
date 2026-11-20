@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.FundamentalGroup.Sphere
 public import DifferentialGeometry.Topology.FundamentalGroup.Torus
 
-@[expose] public section
+public section
 
 noncomputable section
 

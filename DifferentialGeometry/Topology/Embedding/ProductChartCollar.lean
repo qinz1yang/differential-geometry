@@ -4,7 +4,7 @@ public import Mathlib.Topology.Sets.Opens
 public import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.Topology.UniformSpace.Real
 
-@[expose] public section
+public section
 
 open Set
 

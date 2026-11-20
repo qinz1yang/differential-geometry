@@ -6,7 +6,7 @@ public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Order.Fin.Basic
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

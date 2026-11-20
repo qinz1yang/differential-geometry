@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
 public import DifferentialGeometry.Geometry.Torus.DehnFilling
 public import Mathlib.LinearAlgebra.Matrix.Nondegenerate
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -35,19 +35,19 @@ theorem torusMatrix_det (φ : Torus ≃ₘ⟮(𝓡 1).prod (𝓡 1), (𝓡 1).pr
     (torusMatrix φ).det = 1 ∨ (torusMatrix φ).det = -1 :=
   Int.isUnit_iff.mp (Matrix.isUnits_det_units (torusUnit φ))
 
-def slopeDet (v w : ℤ × ℤ) : ℤ := v.1 * w.2 - v.2 * w.1
+@[expose] def slopeDet (v w : ℤ × ℤ) : ℤ := v.1 * w.2 - v.2 * w.1
 
 theorem smulVec_eq_mulVec (A : Matrix (Fin 2) (Fin 2) ℤ) (v : ℤ × ℤ) :
     smulVec A v = LinearEquiv.finTwoArrow ℤ ℤ (A.mulVec ![v.1, v.2]) := by
   simp [smulVec]
 
-theorem slopeDet_smulVec (A : Matrix (Fin 2) (Fin 2) ℤ) (v w : ℤ × ℤ) :
+private theorem slopeDet_smulVec (A : Matrix (Fin 2) (Fin 2) ℤ) (v w : ℤ × ℤ) :
     slopeDet (smulVec A v) (smulVec A w) = A.det * slopeDet v w := by
   rw [Matrix.det_fin_two]
   simp only [slopeDet, smulVec]
   ring
 
-theorem eq_or_eq_neg_of_slopeDet_eq_zero {v w : ℤ × ℤ} (hv : IsPrimitive v) (hw : IsPrimitive w)
+private theorem eq_or_eq_neg_of_slopeDet_eq_zero {v w : ℤ × ℤ} (hv : IsPrimitive v) (hw : IsPrimitive w)
     (h : slopeDet v w = 0) : w = v ∨ w = -v := by
   rw [IsPrimitive, ← Int.isCoprime_iff_gcd_eq_one] at hv hw
   obtain ⟨u, u', hu⟩ := hv
@@ -71,7 +71,7 @@ private theorem slopeDet_neg_left (v w : ℤ × ℤ) : slopeDet (-v) w = -slopeD
 private theorem slopeDet_neg_right (v w : ℤ × ℤ) : slopeDet v (-w) = -slopeDet v w := by
   simp only [slopeDet, Prod.fst_neg, Prod.snd_neg]; ring
 
-def delta (a b : PrimitiveSlope) : ℕ :=
+@[expose] def delta (a b : PrimitiveSlope) : ℕ :=
   Quotient.lift₂ (s₁ := slopeSetoid) (s₂ := slopeSetoid)
     (fun v w => (slopeDet v.1 w.1).natAbs) (by
       rintro v w v' w' (h | h) (h' | h') <;>
@@ -108,7 +108,7 @@ theorem delta_smul (A : GL (Fin 2) ℤ) (a b : PrimitiveSlope) :
   rw [smul_mk, smul_mk, delta_mk, delta_mk, slopeDet_smulVec, Int.natAbs_mul,
     Int.isUnit_iff_natAbs_eq.mp (Matrix.isUnits_det_units A), one_mul]
 
-def unitOfDet (A : Matrix (Fin 2) (Fin 2) ℤ) (hA : A.det = 1 ∨ A.det = -1) : GL (Fin 2) ℤ :=
+@[expose] def unitOfDet (A : Matrix (Fin 2) (Fin 2) ℤ) (hA : A.det = 1 ∨ A.det = -1) : GL (Fin 2) ℤ :=
   Matrix.nonsingInvUnit A (Int.isUnit_iff.mpr hA)
 
 theorem val_unitOfDet (A : Matrix (Fin 2) (Fin 2) ℤ) (hA : A.det = 1 ∨ A.det = -1) :
@@ -177,7 +177,7 @@ theorem torusAut_eq_of_torusMapMatrix_eq {f g : C(Torus, Torus)}
   refine MonoidHom.ext fun a => torusCoordinates.injective (Multiplicative.toAdd.injective ?_)
   rw [← torusMapMatrix_mulVec, ← torusMapMatrix_mulVec, h]
 
-theorem injective_torusAut_of_det_ne_zero {f : C(Torus, Torus)}
+private theorem injective_torusAut_of_det_ne_zero {f : C(Torus, Torus)}
     (h : (torusMapMatrix f).det ≠ 0) : Function.Injective (torusAut f) := by
   have hmul (g : FundamentalGroup Torus torusBase) :
       (torusMapMatrix f).mulVec (Multiplicative.toAdd (torusCoordinates g)) =
@@ -288,7 +288,7 @@ private theorem fundamentalGroup_map_mul_aux (F G : C(Torus, Torus)) (y : Torus)
         (γF.map (mulRightMapAux (G y)).continuous))
     exact Path.Homotopic.Quotient.eq.2 h2
 
-theorem torusAut_mul_apply (F G : C(Torus, Torus))
+private theorem torusAut_mul_apply (F G : C(Torus, Torus))
     (a : FundamentalGroup Torus torusBase) :
     torusAut (F * G) a = torusAut F a * torusAut G a := by
   let β := PathConnectedSpace.somePath torusBase ((F * G) torusBase)

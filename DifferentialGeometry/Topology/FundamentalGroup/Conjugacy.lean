@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
 public import DifferentialGeometry.Topology.FundamentalGroup.MarkedMapComposition
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -21,7 +21,7 @@ public import Mathlib.Topology.Metrizable.ContinuousMap
 public import Mathlib.Topology.Order.IsLocallyClosed
 public import Mathlib.Topology.UniformSpace.Ascoli
 
-@[expose] public section
+public section
 
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 
@@ -40,13 +40,13 @@ theorem quotient_map_trans {A : Type*} {C : Type*} [TopologicalSpace A] [Topolog
   induction p, q using Path.Homotopic.Quotient.ind₂ with
   | mk p q => exact congrArg Path.Homotopic.Quotient.mk (Path.map_trans p q f.continuous)
 
-theorem quotient_map_symm {A : Type*} {C : Type*} [TopologicalSpace A] [TopologicalSpace C]
+private theorem quotient_map_symm {A : Type*} {C : Type*} [TopologicalSpace A] [TopologicalSpace C]
     {a₀ a₁ : A} (p : Path.Homotopic.Quotient a₀ a₁) (f : C(A, C)) :
     Path.Homotopic.Quotient.map p.symm f = (Path.Homotopic.Quotient.map p f).symm := by
   induction p using Path.Homotopic.Quotient.ind with
   | mk p => rfl
 
-theorem changeBasepoint_map {A : Type*} {C : Type*} [TopologicalSpace A] [TopologicalSpace C]
+private theorem changeBasepoint_map {A : Type*} {C : Type*} [TopologicalSpace A] [TopologicalSpace C]
     {a₀ a₁ : A} (f : C(A, C)) (q : Path a₀ a₁) (g : FundamentalGroup A a₁) :
     fundamentalGroupChangeBasepoint (q.map f.continuous) (FundamentalGroup.map f a₁ g) =
       FundamentalGroup.map f a₀ (fundamentalGroupChangeBasepoint q g) := by

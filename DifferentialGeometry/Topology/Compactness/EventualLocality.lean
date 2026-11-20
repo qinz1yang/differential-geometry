@@ -4,7 +4,7 @@ public import Mathlib.Topology.Compactness.LocallyCompact
 public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Order.Filter.Finite
 
-@[expose] public section
+public section
 
 section
 

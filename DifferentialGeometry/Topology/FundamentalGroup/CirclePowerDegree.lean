@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.FundamentalGroup.CircleDegree
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -30,7 +30,7 @@ theorem fundamentalGroupCircleEquivInt_map_addCircle
         addCircleHomeomorph_zero) a)) = _
   rw [MulEquiv.symm_apply_apply]
 
-def circlePowerMap (k : ℤ) : C(Circle, Circle) :=
+@[expose] def circlePowerMap (k : ℤ) : C(Circle, Circle) :=
   ⟨fun z => z ^ k, continuous_zpow k⟩
 
 @[simp] theorem circlePowerMap_one (k : ℤ) : circlePowerMap k 1 = 1 := one_zpow k

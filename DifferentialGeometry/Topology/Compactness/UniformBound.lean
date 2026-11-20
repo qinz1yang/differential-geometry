@@ -5,7 +5,7 @@ public import Mathlib.Data.Finset.Lattice.Fold
 public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Topology.Compactness.Compact
 
-@[expose] public section
+public section
 
 noncomputable section
 

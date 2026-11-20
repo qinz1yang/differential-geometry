@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Diffeomorph.TimeDependentFlow
 public import DifferentialGeometry.Topology.Embedding.IntervalExtension
 public import DifferentialGeometry.Topology.Embedding.RelativeParametricVelocity
 
-@[expose] public section
+public section
 
 open Set Filter
 open scoped ContDiff Manifold Topology
@@ -65,7 +65,7 @@ private theorem exists_contDiff_compact_ambient_isotopy_eqOn_integralCurve_of_ve
   · rintro _ ⟨q, hq, rfl⟩
     exact (hXO hq).2
 
-theorem exists_contDiff_compact_ambient_isotopy_eqOn_integralCurve
+private theorem exists_contDiff_compact_ambient_isotopy_eqOn_integralCurve
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [CompactSpace M]

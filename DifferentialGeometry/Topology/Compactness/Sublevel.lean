@@ -5,7 +5,7 @@ public import Mathlib.Topology.Sets.Opens
 public import Mathlib.Topology.Order.Compact
 public import Mathlib.Topology.Instances.Real.Lemmas
 
-@[expose] public section
+public section
 
 open Set
 

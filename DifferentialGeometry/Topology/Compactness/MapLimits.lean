@@ -7,7 +7,7 @@ public import Mathlib.Topology.ContinuousMap.Basic
 public import Mathlib.Topology.MetricSpace.Pseudo.Constructions
 public import Mathlib.Topology.Algebra.Order.LiminfLimsup
 
-@[expose] public section
+public section
 
 section
 

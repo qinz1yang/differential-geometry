@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Embedding.CrossModelHalfSpace
 public import DifferentialGeometry.Topology.Manifold.InteriorAtlas
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -14,7 +14,7 @@ open scoped Manifold ContDiff Topology
 
 namespace Manifold
 
-def halfCollarLinearEquiv :
+@[expose] def halfCollarLinearEquiv :
     ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × EuclideanSpace ℝ (Fin 1)) ≃L[ℝ]
       EuclideanSpace ℝ (Fin 3) :=
   LinearEquiv.toContinuousLinearEquiv
@@ -36,7 +36,7 @@ def halfCollarLinearEquiv :
         ext i
         fin_cases i <;> simp }
 
-theorem halfCollarLinearEquiv_apply_zero
+private theorem halfCollarLinearEquiv_apply_zero
     (v : (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × EuclideanSpace ℝ (Fin 1)) :
     halfCollarLinearEquiv v 0 = v.2 0 := rfl
 

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.Connected.RelativeClosedCover
 public import DifferentialGeometry.Topology.FundamentalGroup.CommutativeCover
 public import DifferentialGeometry.Topology.VanKampen.BoundaryCollarRestriction
 
-@[expose] public section
+public section
 
 open Set
 

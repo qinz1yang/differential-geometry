@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.Connected.CollaredCover
 public import DifferentialGeometry.Topology.FundamentalGroup.OpenCoverKernel
 
-@[expose] public section
+public section
 
 open Set
 open scoped ContinuousMap
@@ -24,7 +24,7 @@ noncomputable def zeroSection : C(S, c.range) :=
   ⟨fun s => c.homeomorphRange (s, 0),
     c.homeomorphRange.continuous.comp (continuous_id.prodMk continuous_const)⟩
 
-theorem zeroSection_coe (s : S) : (c.zeroSection s).val = e s := c.zero_eq s
+private theorem zeroSection_coe (s : S) : (c.zeroSection s).val = e s := c.zero_eq s
 
 noncomputable def rangeHomotopyEquiv : c.range ≃ₕ S :=
   c.homeomorphRange.symm.toHomotopyEquiv.trans
@@ -40,7 +40,7 @@ theorem bijective_fundamentalGroup_map_zeroSection (s : S) :
   bijective_fundamentalGroup_map_of_homotopyEquiv_leftInverse c.rangeHomotopyEquiv
     c.zeroSection c.rangeHomotopyEquiv_zeroSection s
 
-def domainBoundaryInclusion {P : Set X} (hP : Set.range e ⊆ P) : C(S, P) :=
+@[expose] def domainBoundaryInclusion {P : Set X} (hP : Set.range e ⊆ P) : C(S, P) :=
   ⟨fun s => ⟨e s, hP ⟨s, rfl⟩⟩, c.continuous_e.subtype_mk _⟩
 
 theorem exists_nontrivial_fundamentalGroup_kernel_of_closed_cover

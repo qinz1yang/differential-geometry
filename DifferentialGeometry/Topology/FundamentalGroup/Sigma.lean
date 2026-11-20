@@ -4,7 +4,7 @@ public import Mathlib.Topology.Constructions
 public import DifferentialGeometry.Topology.FundamentalGroup.Retraction
 public import DifferentialGeometry.Topology.FundamentalGroup.SimplyConnected
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

@@ -7,7 +7,7 @@ public import Mathlib.Topology.Compactness.LocallyCompact
 public import Mathlib.Topology.Order.Compact
 public import Mathlib.Topology.Order.LeftRightNhds
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

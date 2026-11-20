@@ -8,7 +8,7 @@ module
 public import Mathlib.Topology.MetricSpace.Thickening
 public import Mathlib.Topology.Separation.Hausdorff
 
-@[expose] public section
+public section
 
 open Set
 
