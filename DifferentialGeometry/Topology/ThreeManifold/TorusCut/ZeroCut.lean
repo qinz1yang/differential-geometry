@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Decomposition
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -41,7 +41,7 @@ theorem mem_interiorImage_of_count_eq_zero (h : D.boundary.count = 0)
     rw [← hx]
     exact (D.reconstructionAtlas.interiorDiffeomorph _).property
 
-def interiorDiffeomorphOfCountEqZero (h : D.boundary.count = 0) :
+@[expose] def interiorDiffeomorphOfCountEqZero (h : D.boundary.count = 0) :
     D.carrier.interior ≃ₘ⟮D.carrier.model, 𝓡 3⟯ M.Carrier := by
   letI := D.reconstructionAtlas.charts
   letI := D.reconstructionAtlas.smooth
@@ -49,7 +49,7 @@ def interiorDiffeomorphOfCountEqZero (h : D.boundary.count = 0) :
     (Diffeomorph.opensOfForallMem D.reconstructionAtlas.interiorImage
       (D.mem_interiorImage_of_count_eq_zero h))).trans D.reconstruction.val
 
-def carrierDiffeomorphOfCountEqZero (h : D.boundary.count = 0) :
+@[expose] def carrierDiffeomorphOfCountEqZero (h : D.boundary.count = 0) :
     D.carrier.Carrier ≃ₘ⟮D.carrier.model, 𝓡 3⟯ M.Carrier :=
   (Diffeomorph.opensOfForallMem D.carrier.interior (D.mem_interior_of_count_eq_zero h)).symm.trans
     (D.interiorDiffeomorphOfCountEqZero h)

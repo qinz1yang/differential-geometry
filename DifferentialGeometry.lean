@@ -10655,7 +10655,6 @@ public import DifferentialGeometry.Geometry.Curvature.MetricPairing
 public import DifferentialGeometry.Geometry.Curvature.ModelChange
 public import DifferentialGeometry.Geometry.Curvature.ModelExamples
 public import DifferentialGeometry.Geometry.Curvature.MorreyOpenTarget
-public import DifferentialGeometry.Geometry.Curvature.Naturality
 public import DifferentialGeometry.Geometry.Curvature.Naturality.FlatCover
 public import DifferentialGeometry.Geometry.Curvature.Naturality.MetricLocality
 public import DifferentialGeometry.Geometry.Curvature.Naturality.OpenRestriction
@@ -30965,7 +30964,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.TorusCurve
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.ComponentInterior
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Compression
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.CompressionTransport
-public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.CountEqZero
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Coverage
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.CylinderIncompressibility
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Decomposition
@@ -30982,6 +30980,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Taming
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCollarStraightening
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusFacts
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.ZeroCut
 public import DifferentialGeometry.Topology.ThreeManifold.TorusPresentation
 public import DifferentialGeometry.Topology.ThreeManifold.TracedRegionShiWholeBall
 public import DifferentialGeometry.Topology.ThreeManifold.TransverseCrossing

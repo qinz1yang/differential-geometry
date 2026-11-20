@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Tower
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
-public import DifferentialGeometry.Geometry.Curvature.Naturality
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 

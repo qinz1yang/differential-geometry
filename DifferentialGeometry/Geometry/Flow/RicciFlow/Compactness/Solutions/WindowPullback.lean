@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.Bounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Pullback
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
-public import DifferentialGeometry.Geometry.Curvature.Naturality
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
 
 @[expose] public section
 

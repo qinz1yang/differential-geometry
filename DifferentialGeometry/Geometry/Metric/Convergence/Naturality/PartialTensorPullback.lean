@@ -4,7 +4,8 @@ public import DifferentialGeometry.Geometry.Metric.Construction.TensorBumpTimeJe
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.CrossTensorPullback
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.OpenTensorJets
 
-public import DifferentialGeometry.Geometry.Curvature.Naturality
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Restriction
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 public import DifferentialGeometry.Topology.SigmaCompactOpen
 public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
