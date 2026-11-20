@@ -5,7 +5,8 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldWithBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldWithBoundary.Defs
+public import DifferentialGeometry.Topology.PiecewiseLinear.Gluing
 
 @[expose] public section
 

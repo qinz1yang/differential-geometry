@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 public import DifferentialGeometry.Topology.Attachment.Defs
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldWithBoundary.Defs
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorph
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldWithBoundary
 
 @[expose] public section

@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
-public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldWithBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldWithBoundary.Defs
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialMap
 
 @[expose] public section
 

@@ -27337,6 +27337,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubcomplexBo
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubdivision
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubspace
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldWithBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldWithBoundary.Defs
 public import DifferentialGeometry.Topology.PiecewiseLinear.MapApproximation
 public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedAnnulusRecognition
 public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedBridgePrism
