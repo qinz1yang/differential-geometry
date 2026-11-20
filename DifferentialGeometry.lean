@@ -21294,6 +21294,7 @@ public import DifferentialGeometry.Geometry.Neck.CapCore
 public import DifferentialGeometry.Geometry.Neck.CapProfile
 public import DifferentialGeometry.Geometry.Neck.CapSeparation
 public import DifferentialGeometry.Geometry.Neck.Chart
+public import DifferentialGeometry.Geometry.Neck.Chart.Defs
 public import DifferentialGeometry.Geometry.Neck.ChartAxis
 public import DifferentialGeometry.Geometry.Neck.ChartHeight
 public import DifferentialGeometry.Geometry.Neck.CollarBallSubsetImage
