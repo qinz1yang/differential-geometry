@@ -26225,6 +26225,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CompactVertexLink
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactVertexOperations
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactVertexTrace
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactVocabulary
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactVocabulary.Defs
 public import DifferentialGeometry.Topology.PiecewiseLinear.ComplementComponents
 public import DifferentialGeometry.Topology.PiecewiseLinear.ComplexUnion
 public import DifferentialGeometry.Topology.PiecewiseLinear.ComponentCollaredTrace

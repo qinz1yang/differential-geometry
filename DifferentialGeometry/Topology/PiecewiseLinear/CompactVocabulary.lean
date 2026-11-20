@@ -5,13 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import Mathlib.Combinatorics.SimpleGraph.Acyclic
-public import Mathlib.Geometry.Euclidean.Inversion.Basic
-public import DifferentialGeometry.Topology.PiecewiseLinear.CellMapTriangulation
-public import DifferentialGeometry.Topology.PiecewiseLinear.Frame
-public import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallVocabulary
-public import DifferentialGeometry.Topology.Embedding
-public import DifferentialGeometry.Topology.PiecewiseLinear.InwardPush
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactVocabulary.Defs
 
 @[expose] public section
 
@@ -21,256 +15,13 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 universe v
 
-section Label
-
-inductive BoundedLabel (Vx Tt Ed Fc Pa Ar Eg Mk Ov Oe : Type v) : Type v
-  | vertexBall (v : Vx)
-  | tetraBall (t : Tt)
-  | splitDisk (e : Ed)
-  | faceDisk (s : Fc)
-  | patch (x : Pa)
-  | faceArc (a : Ar)
-  | edgeArc (i : Eg)
-  | markedPoint (p : Mk)
-  | outerFace (o : Ov)
-  | outerArc (q : Oe)
-
-variable {Vx Tt Ed Fc Pa Ar Eg Mk Ov Oe : Type v}
-
-def boundedDim : BoundedLabel Vx Tt Ed Fc Pa Ar Eg Mk Ov Oe → ℕ
-  | .vertexBall _ => 3
-  | .tetraBall _ => 3
-  | .splitDisk _ => 2
-  | .faceDisk _ => 2
-  | .patch _ => 2
-  | .faceArc _ => 1
-  | .edgeArc _ => 1
-  | .markedPoint _ => 0
-  | .outerFace _ => 2
-  | .outerArc _ => 1
-
-def boundedCell {M : Type*} (cV : Vx → Set M) (cT : Tt → Set M) (cE : Ed → Set M)
-    (cF : Fc → Set M) (cP : Pa → Set M) (cA : Ar → Set M) (cG : Eg → Set M) (cM : Mk → Set M)
-    (cO : Ov → Set M) (cQ : Oe → Set M) :
-    BoundedLabel Vx Tt Ed Fc Pa Ar Eg Mk Ov Oe → Set M
-  | .vertexBall v => cV v
-  | .tetraBall t => cT t
-  | .splitDisk e => cE e
-  | .faceDisk s => cF s
-  | .patch x => cP x
-  | .faceArc a => cA a
-  | .edgeArc i => cG i
-  | .markedPoint p => cM p
-  | .outerFace o => cO o
-  | .outerArc q => cQ q
-
-theorem boundedDim_le_three (l : BoundedLabel Vx Tt Ed Fc Pa Ar Eg Mk Ov Oe) :
-    boundedDim l ≤ 3 := by
-  cases l <;> simp [boundedDim]
-
-theorem boundedDim_eq_three {l : BoundedLabel Vx Tt Ed Fc Pa Ar Eg Mk Ov Oe}
-    (hl : boundedDim l = 3) : (∃ v, l = .vertexBall v) ∨ ∃ t, l = .tetraBall t := by
-  cases l <;> first
-    | exact Or.inl ⟨_, rfl⟩
-    | exact Or.inr ⟨_, rfl⟩
-    | simp [boundedDim] at hl
-
-def boundedEncode : BoundedLabel Vx Tt Ed Fc Pa Ar Eg Mk Ov Oe →
-    Option Vx × Option Tt × Option Ed × Option Fc × Option Pa × Option Ar × Option Eg ×
-      Option Mk × Option Ov × Option Oe
-  | .vertexBall v => (some v, none, none, none, none, none, none, none, none, none)
-  | .tetraBall t => (none, some t, none, none, none, none, none, none, none, none)
-  | .splitDisk e => (none, none, some e, none, none, none, none, none, none, none)
-  | .faceDisk s => (none, none, none, some s, none, none, none, none, none, none)
-  | .patch x => (none, none, none, none, some x, none, none, none, none, none)
-  | .faceArc a => (none, none, none, none, none, some a, none, none, none, none)
-  | .edgeArc i => (none, none, none, none, none, none, some i, none, none, none)
-  | .markedPoint p => (none, none, none, none, none, none, none, some p, none, none)
-  | .outerFace o => (none, none, none, none, none, none, none, none, some o, none)
-  | .outerArc q => (none, none, none, none, none, none, none, none, none, some q)
-
-theorem boundedEncode_injective :
-    Function.Injective (boundedEncode (Vx := Vx) (Tt := Tt) (Ed := Ed) (Fc := Fc)
-      (Pa := Pa) (Ar := Ar) (Eg := Eg) (Mk := Mk) (Ov := Ov) (Oe := Oe)) := by
-  intro l m hlm
-  cases l <;> cases m <;>
-    simp only [boundedEncode, Prod.mk.injEq, Option.some.injEq, reduceCtorEq,
-      and_true, true_and, and_false] at hlm <;>
-    rw [hlm]
-
-instance [Finite Vx] [Finite Tt] [Finite Ed] [Finite Fc] [Finite Pa] [Finite Ar] [Finite Eg]
-    [Finite Mk] [Finite Ov] [Finite Oe] :
-    Finite (BoundedLabel Vx Tt Ed Fc Pa Ar Eg Mk Ov Oe) :=
-  Finite.of_injective _ boundedEncode_injective
-
-end Label
-
 section Vocabulary
 
 variable {K K' : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))}
-
-def compactGraphSkeleton (K : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))) :
-    Set (EuclideanSpace ℝ (Fin 3)) :=
-  ⋃ t ∈ {t : Finset (EuclideanSpace ℝ (Fin 3)) | t ∈ K.faces ∧ t.card ≤ 2},
-    convexHull ℝ (t : Set (EuclideanSpace ℝ (Fin 3)))
-
-def compactSimplexRim (t : Finset (EuclideanSpace ℝ (Fin 3))) :
-    Set (EuclideanSpace ℝ (Fin 3)) :=
-  ⋃ s ∈ {s : Finset (EuclideanSpace ℝ (Fin 3)) | s ⊂ t},
-    convexHull ℝ (s : Set (EuclideanSpace ℝ (Fin 3)))
-
-def compactCarrierSupport (K : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3)))
-    (t : Finset (EuclideanSpace ℝ (Fin 3))) : Set (EuclideanSpace ℝ (Fin 3)) :=
-  ⋃ w ∈ (t : Set (EuclideanSpace ℝ (Fin 3))),
-    ⋃ s ∈ {s : Finset (EuclideanSpace ℝ (Fin 3)) | s ∈ K.faces ∧ w ∈ s},
-      convexHull ℝ (s : Set (EuclideanSpace ℝ (Fin 3)))
-
-theorem compactSimplexRim_subset (t : Finset (EuclideanSpace ℝ (Fin 3))) :
-    compactSimplexRim t ⊆ convexHull ℝ (t : Set (EuclideanSpace ℝ (Fin 3))) :=
-  iUnion₂_subset fun _ hs => convexHull_mono (Finset.coe_subset.mpr hs.subset)
-
-abbrev CompactSimplexIndex
-    (K : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))) (k : ℕ) :=
-  {t : Finset (EuclideanSpace ℝ (Fin 3)) // t ∈ K.faces ∧ t.card = k}
-
-abbrev CompactGraphIndex
-    (K' : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3)))
-    (Γ : Set (EuclideanSpace ℝ (Fin 3))) (k : ℕ) :=
-  {t : Finset (EuclideanSpace ℝ (Fin 3)) //
-    t ∈ K'.faces ∧ t.card = k ∧ convexHull ℝ (t : Set (EuclideanSpace ℝ (Fin 3))) ⊆ Γ}
-
-abbrev CompactVertexIndex
-    (K K' : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))) :=
-  CompactGraphIndex K' (compactGraphSkeleton K) 1
-
-abbrev CompactEdgeIndex
-    (K K' : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))) :=
-  CompactGraphIndex K' (compactGraphSkeleton K) 2
-
-abbrev CompactPatchIndex
-    (K K' : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))) :=
-  {p : CompactSimplexIndex K 4 × CompactVertexIndex K K' //
-    Incident p.2.1 p.1.1}
-
-abbrev CompactArcIndex
-    (K K' : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))) :=
-  {p : CompactSimplexIndex K 3 × CompactVertexIndex K K' //
-    Incident p.2.1 p.1.1}
-
-abbrev CompactEdgeArcIndex
-    (K K' : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))) :=
-  {p : CompactSimplexIndex K 4 × CompactEdgeIndex K K' //
-    Incident p.2.1 p.1.1}
-
-abbrev CompactMarkIndex
-    (K K' : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))) :=
-  {p : CompactSimplexIndex K 3 × CompactEdgeIndex K K' //
-    Incident p.2.1 p.1.1}
-
-abbrev CompactOuterVertexIndex
-    (K K' : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))) :=
-  {w : CompactVertexIndex K K' //
-    (w.1 : Set (EuclideanSpace ℝ (Fin 3))) ⊆ frontier K.space}
-
-abbrev CompactOuterEdgeIndex
-    (K K' : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))) :=
-  {e : CompactEdgeIndex K K' //
-    convexHull ℝ (e.1 : Set (EuclideanSpace ℝ (Fin 3))) ⊆ frontier K.space}
-
-abbrev CompactLabelOf
-    (K K' : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))) :=
-  BoundedLabel (CompactVertexIndex K K') (CompactSimplexIndex K 4)
-    (CompactEdgeIndex K K') (CompactSimplexIndex K 3)
-    (CompactPatchIndex K K') (CompactArcIndex K K')
-    (CompactEdgeArcIndex K K') (CompactMarkIndex K K')
-    (CompactOuterVertexIndex K K') (CompactOuterEdgeIndex K K')
-
-theorem finite_compactSimplexIndex (hK : K.faces.Finite) (k : ℕ) :
-    Finite (CompactSimplexIndex K k) :=
-  (hK.subset fun _ ht => ht.1).to_subtype
-
-theorem finite_compactGraphIndex (hK' : K'.faces.Finite)
-    (Γ : Set (EuclideanSpace ℝ (Fin 3))) (k : ℕ) :
-    Finite (CompactGraphIndex K' Γ k) :=
-  (hK'.subset fun _ ht => ht.1).to_subtype
-
-theorem finite_compactLabelOf (hK : K.faces.Finite) (hK' : K'.faces.Finite) :
-    Finite (CompactLabelOf K K') := by
-  have h3 := finite_compactSimplexIndex hK 3
-  have h4 := finite_compactSimplexIndex hK 4
-  have hv := finite_compactGraphIndex hK' (compactGraphSkeleton K) 1
-  have he := finite_compactGraphIndex hK' (compactGraphSkeleton K) 2
-  infer_instance
-
-theorem exists_face_of_compactVertexIndex (w : CompactVertexIndex K K') :
-    ∃ t ∈ K.faces, (w.1 : Set (EuclideanSpace ℝ (Fin 3))) ⊆
-      convexHull ℝ (t : Set (EuclideanSpace ℝ (Fin 3))) := by
-  obtain ⟨v, hv⟩ := Finset.card_eq_one.mp w.2.2.1
-  have hvΓ : v ∈ compactGraphSkeleton K :=
-    w.2.2.2 (subset_convexHull ℝ _ (by rw [hv]; simp))
-  simp only [compactGraphSkeleton, mem_iUnion, mem_ofPred_eq, exists_prop] at hvΓ
-  obtain ⟨t, ⟨ht, -⟩, hvt⟩ := hvΓ
-  refine ⟨t, ht, ?_⟩
-  rw [hv, Finset.coe_singleton, singleton_subset_iff]
-  exact hvt
-
-def CompactCutStep :
-    CompactLabelOf K K' → CompactLabelOf K K' → Prop
-  | .splitDisk e, .vertexBall w => w.1 ⊆ e.1
-  | .patch x, .vertexBall w => x.1.2 = w
-  | .outerFace o, .vertexBall w => o.1 = w
-  | .faceDisk s, .tetraBall t => Incident s.1 t.1
-  | .patch x, .tetraBall t => x.1.1 = t
-  | .edgeArc i, .splitDisk e => i.1.2 = e
-  | .outerArc q, .splitDisk e => q.1 = e
-  | .faceArc a, .faceDisk s => a.1.1 = s
-  | .faceArc a, .patch x => a.1.2 = x.1.2 ∧ Incident a.1.1.1 x.1.1.1
-  | .edgeArc i, .patch x => i.1.1 = x.1.1 ∧ x.1.2.1 ⊆ i.1.2.1
-  | .faceArc a, .outerFace o =>
-    a.1.2 = o.1 ∧ convexHull ℝ (a.1.1.1 : Set (EuclideanSpace ℝ (Fin 3))) ⊆ frontier K.space
-  | .outerArc q, .outerFace o => o.1.1 ⊆ q.1.1
-  | .markedPoint p, .faceArc a => p.1.1 = a.1.1 ∧ a.1.2.1 ⊆ p.1.2.1
-  | .markedPoint p, .edgeArc i => p.1.2 = i.1.2 ∧ Incident p.1.1.1 i.1.1.1
-  | .markedPoint p, .outerArc q =>
-    p.1.2 = q.1 ∧ convexHull ℝ (p.1.1.1 : Set (EuclideanSpace ℝ (Fin 3))) ⊆ frontier K.space
-  | _, _ => False
-
-def CompactCutLe :
-    CompactLabelOf K K' → CompactLabelOf K K' → Prop :=
-  Relation.ReflTransGen CompactCutStep
-
-def compactCutNeighborhood
-    (src : CompactLabelOf K K' → Set (EuclideanSpace ℝ (Fin 3))) :
-    Set (EuclideanSpace ℝ (Fin 3)) :=
-  ⋃ w : CompactVertexIndex K K', src (.vertexBall w)
-
-def compactFaceTorus
-    (V : CompactVertexIndex K K' → Set (EuclideanSpace ℝ (Fin 3)))
-    (s : CompactSimplexIndex K 3) : Set (EuclideanSpace ℝ (Fin 3)) :=
-  ⋃ (a : CompactArcIndex K K') (_ : a.1.1 = s), V a.1.2
-
-def compactVertexBallImage
-    (c : CompactLabelOf K K' → Set (EuclideanSpace ℝ (Fin 3)))
-    (g : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3))
-    (w : CompactVertexIndex K K') : Set (EuclideanSpace ℝ (Fin 3)) :=
-  g '' c (.vertexBall w)
-
-def compactSplitDiskImage
-    (c : CompactLabelOf K K' → Set (EuclideanSpace ℝ (Fin 3)))
-    (g : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3))
-    (e : CompactEdgeIndex K K') : Set (EuclideanSpace ℝ (Fin 3)) :=
-  g '' c (.splitDisk e)
-
-open Classical in
-def CompactLinkCondition
-    (K : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))) : Prop :=
-  ∀ v : EuclideanSpace ℝ (Fin 3), {v} ∈ K.faces →
-    ∀ e ∈ (SimplicialComplex.geometricLink K {v}).faces, e.card = 2 →
-    ∀ a b : EuclideanSpace ℝ (Fin 3), {a} ∈ (SimplicialComplex.geometricLink K {v}).faces →
-      {b} ∈ (SimplicialComplex.geometricLink K {v}).faces →
-      b ∈ connectedComponentIn ((SimplicialComplex.geometricLink K {v}).space \
-        (convexHull ℝ (e : Set (EuclideanSpace ℝ (Fin 3))) \ (e : Set (EuclideanSpace ℝ (Fin 3)))))
-        a
+  {C V : Set (EuclideanSpace ℝ (Fin 3))}
+  {h f₁ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)} {ε : ℝ}
+  {src srcBd : CompactLabelOf K K' → Set (EuclideanSpace ℝ (Fin 3))}
+  {H : Finset (EuclideanSpace ℝ (Fin 3)) → Set (EuclideanSpace ℝ (Fin 3))}
 
 def CompactCutFrame (C : Set (EuclideanSpace ℝ (Fin 3)))
     (K K' : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3)))
@@ -327,43 +78,81 @@ def CompactCutFrame (C : Set (EuclideanSpace ℝ (Fin 3)))
   ∀ s : CompactSimplexIndex K 3, ∃ t : CompactSimplexIndex K 4,
     Incident s.1 t.1
 
-def CompactCarrierControl
-    (K : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3)))
-    (h : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) (ε : ℝ)
-    (H : Finset (EuclideanSpace ℝ (Fin 3)) → Set (EuclideanSpace ℝ (Fin 3))) : Prop :=
-  (∀ t ∈ K.faces, h '' compactCarrierSupport K t ⊆ interior (H t)) ∧
-  (∀ t ∈ K.faces, ∀ y ∈ H t, ∀ z ∈ H t, dist y z < ε) ∧
-  ∀ t ∈ K.faces, IsPLCellOn 3 (H t) (frontier (H t))
+namespace CompactCutFrameData
 
-def compactTetraObstacle
-    (tgtV : CompactVertexIndex K K' → Set (EuclideanSpace ℝ (Fin 3)))
-    (fbl : CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3)))
-    (t : CompactSimplexIndex K 4) : Set (EuclideanSpace ℝ (Fin 3)) :=
-  (⋃ (x : CompactPatchIndex K K') (_ : x.1.1 = t), tgtV x.1.2) ∪
-    ⋃ (s : CompactSimplexIndex K 3) (_ : Incident s.1 t.1), fbl s
+theorem ofCompactCutFrame
+    (hframe : CompactCutFrame C K K' src srcBd) :
+    CompactCutFrameData C K K' src srcBd :=
+  ⟨hframe.1,
+    hframe.2.1,
+    hframe.2.2.1,
+    hframe.2.2.2.1,
+    hframe.2.2.2.2.1,
+    hframe.2.2.2.2.2.1,
+    hframe.2.2.2.2.2.2.1,
+    hframe.2.2.2.2.2.2.2.1,
+    hframe.2.2.2.2.2.2.2.2.1,
+    hframe.2.2.2.2.2.2.2.2.2.1,
+    hframe.2.2.2.2.2.2.2.2.2.2.1,
+    hframe.2.2.2.2.2.2.2.2.2.2.2.1,
+    hframe.2.2.2.2.2.2.2.2.2.2.2.2.1,
+    hframe.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
+    hframe.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
+    hframe.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
+    hframe.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
+    hframe.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
+    hframe.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
+    hframe.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
+    hframe.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
+    hframe.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
+    hframe.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
+    hframe.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
+    hframe.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
+    hframe.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
+    hframe.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
+    hframe.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
+    hframe.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2⟩
 
-def CompactExterior
-    (K K' : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3)))
-    (h : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3))
-    (tgtV : CompactVertexIndex K K' → Set (EuclideanSpace ℝ (Fin 3)))
-    (fbl : CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3))) : Prop :=
-  ∀ (t : CompactSimplexIndex K 4) (w : CompactVertexIndex K K'),
-    ¬ Incident w.1 t.1 → ∀ y ∈ h '' (w.1 : Set (EuclideanSpace ℝ (Fin 3))),
-      ¬ Bornology.IsBounded
-        (connectedComponentIn (compactTetraObstacle tgtV fbl t)ᶜ y)
+theorem toCompactCutFrame
+    (d : CompactCutFrameData C K K' src srcBd) :
+    CompactCutFrame C K K' src srcBd :=
+  ⟨d.carrierEq,
+    d.facesFinite,
+    d.targetFacesFinite,
+    d.isCombinatorialManifoldWithBoundary,
+    d.isSubdivision,
+    d.linkCondition,
+    d.isPLCellOn,
+    d.boundaryEq,
+    d.interEq,
+    d.subsetImpEqOrLt,
+    d.iUnionEq,
+    d.faceArcEq,
+    d.markedPointEq,
+    d.patchEq,
+    d.edgeArcEq,
+    d.outerFaceEq,
+    d.outerArcEq,
+    d.faceDiskEq,
+    d.tetraBallEq,
+    d.faceDiskInterVertexBallEqEmpty,
+    d.faceDiskInterSplitDiskEqEmpty,
+    d.tetraBallInterVertexBallEqEmpty,
+    d.tetraBallInterSplitDiskEqEmpty,
+    d.existsDimThreeSuperset,
+    d.vertexBallSubset,
+    d.vertexBallInterSplitDiskNonemptyImpSubset,
+    d.splitDiskEqVertexBallInter,
+    d.faceDiskSubsetTetraBall,
+    d.existsIncidentTetraBall⟩
 
-theorem compactExterior_mono
-    {h : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)}
-    {tgtV : CompactVertexIndex K K' → Set (EuclideanSpace ℝ (Fin 3))}
-    {fbl fbl' : CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3))}
-    (hsub : ∀ s, fbl s ⊆ fbl' s) (hext : CompactExterior K K' h tgtV fbl') :
-    CompactExterior K K' h tgtV fbl := by
-  intro t w hw y hy hb
-  have hobs : compactTetraObstacle tgtV fbl t ⊆
-      compactTetraObstacle tgtV fbl' t :=
-    union_subset_union Subset.rfl (iUnion₂_mono fun s _ => hsub s)
-  exact hext t w hw y hy
-    (hb.subset (connectedComponentIn_mono y (compl_subset_compl.mpr hobs)))
+end CompactCutFrameData
+
+theorem compactCutFrame_iff_data :
+    CompactCutFrame C K K' src srcBd ↔
+      CompactCutFrameData C K K' src srcBd :=
+  ⟨CompactCutFrameData.ofCompactCutFrame,
+    CompactCutFrameData.toCompactCutFrame⟩
 
 def CompactGraphFrame (V : Set (EuclideanSpace ℝ (Fin 3)))
     (h : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) (ε : ℝ)
@@ -418,92 +207,56 @@ theorem CompactGraphFrame.carriesFundamentalGroupOnto
   exact carriesFundamentalGroupOnto_of_nestedSolidTorus hsub (Homeomorph.refl _)
     (fun _ => Iff.rfl) hS₁ hS₂ hT h₁T hT₂ hshell hspine hsub
 
+namespace CompactGraphFrameData
+
+theorem ofCompactGraphFrame
+    (hframe : CompactGraphFrame V h ε K K' src H f₁) :
+    CompactGraphFrameData V h ε K K' src H f₁ :=
+  ⟨hframe.1,
+    hframe.2.1,
+    hframe.2.2.1,
+    hframe.2.2.2.1,
+    hframe.2.2.2.2.1,
+    hframe.2.2.2.2.2.1,
+    hframe.2.2.2.2.2.2.1,
+    hframe.2.2.2.2.2.2.2.1,
+    hframe.2.2.2.2.2.2.2.2.1,
+    hframe.2.2.2.2.2.2.2.2.2.1,
+    hframe.2.2.2.2.2.2.2.2.2.2⟩
+
+theorem toCompactGraphFrame
+    (d : CompactGraphFrameData V h ε K K' src H f₁) :
+    CompactGraphFrame V h ε K K' src H f₁ :=
+  ⟨d.cutNeighborhoodSubset,
+    d.isPLHomeomorphOn,
+    d.imageMemNhdsSet,
+    d.distLt,
+    d.vertexBallImageSubset,
+    d.splitDiskImageInterFaceNonemptyImpIncident,
+    d.vertexBallImageInterFaceNonemptyImpIncident,
+    d.rimImageSubsetFaceTorus,
+    d.nestedSolidTorus,
+    d.vertexBallUnionSubset,
+    d.exterior⟩
+
+end CompactGraphFrameData
+
+theorem compactGraphFrame_iff_data :
+    CompactGraphFrame V h ε K K' src H f₁ ↔
+      CompactGraphFrameData V h ε K K' src H f₁ :=
+  ⟨CompactGraphFrameData.ofCompactGraphFrame,
+    CompactGraphFrameData.toCompactGraphFrame⟩
+
 end Vocabulary
-
-section FirstHomology
-
-variable {Y : Type} [TopologicalSpace Y]
-
-def CarriesIntegralFirstHomologyOnto (J T : Set Y) : Prop :=
-  J ⊆ T ∧ ∀ hJT : J ⊆ T,
-    Function.Surjective
-      (integralSingularHomologyMap 1 (⟨inclusion hJT, continuous_inclusion hJT⟩ : C(J, T)))
-
-theorem carriesIntegralFirstHomologyOnto_self (T : Set Y) :
-    CarriesIntegralFirstHomologyOnto T T := by
-  refine ⟨Subset.rfl, fun hJT => ?_⟩
-  have hid : (⟨inclusion hJT, continuous_inclusion hJT⟩ : C(T, T)) = ContinuousMap.id T :=
-    ContinuousMap.ext fun _ => rfl
-  rw [hid, integralSingularHomologyMap_id]
-  exact fun x => ⟨x, rfl⟩
-
-end FirstHomology
 
 section Invariants
 
 variable {K K' : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))}
-
-def compactTraceComponents
-    (tgtV : CompactVertexIndex K K' → Set (EuclideanSpace ℝ (Fin 3)))
-    (fblBd : CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3)))
-    (s : CompactSimplexIndex K 3) : Set (Set (EuclideanSpace ℝ (Fin 3))) :=
-  (fun y => connectedComponentIn (fblBd s ∩ frontier (⋃ w, tgtV w)) y) ''
-    (fblBd s ∩ frontier (⋃ w, tgtV w))
-
-noncomputable def compactTraceCount
-    (tgtV : CompactVertexIndex K K' → Set (EuclideanSpace ℝ (Fin 3)))
-    (fblBd : CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3)))
-    (s : CompactSimplexIndex K 3) : ℕ :=
-  (compactTraceComponents tgtV fblBd s).ncard
-
-noncomputable def compactCrossingCount
-    (tgtEBd : CompactEdgeIndex K K' → Set (EuclideanSpace ℝ (Fin 3)))
-    (fblBd : CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3)))
-    (s : CompactSimplexIndex K 3) : ℕ :=
-  (fblBd s ∩ ⋃ e : CompactEdgeIndex K K', tgtEBd e).ncard
-
-noncomputable def compactFaceBallRank
-    (tgtV : CompactVertexIndex K K' → Set (EuclideanSpace ℝ (Fin 3)))
-    (tgtEBd : CompactEdgeIndex K K' → Set (EuclideanSpace ℝ (Fin 3)))
-    (fblBd : CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3)))
-    (s : CompactSimplexIndex K 3) : ℕ :=
-  compactTraceCount tgtV fblBd s + compactCrossingCount tgtEBd fblBd s
-
-theorem compactFaceBallRank_congr
-    {tgtV : CompactVertexIndex K K' → Set (EuclideanSpace ℝ (Fin 3))}
-    {tgtEBd : CompactEdgeIndex K K' → Set (EuclideanSpace ℝ (Fin 3))}
-    {fblBd fblBd' : CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3))}
-    {s : CompactSimplexIndex K 3} (hs : fblBd s = fblBd' s) :
-    compactFaceBallRank tgtV tgtEBd fblBd s =
-      compactFaceBallRank tgtV tgtEBd fblBd' s := by
-  simp only [compactFaceBallRank, compactTraceCount,
-    compactCrossingCount, compactTraceComponents, hs]
-
-theorem compactFaceBallRank_lt_of_compression
-    {tgtV : CompactVertexIndex K K' → Set (EuclideanSpace ℝ (Fin 3))}
-    {tgtEBd : CompactEdgeIndex K K' → Set (EuclideanSpace ℝ (Fin 3))}
-    {fblBd fblBd' : CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3))}
-    {s : CompactSimplexIndex K 3}
-    (hc : compactTraceCount tgtV fblBd' s + 1 ≤ compactTraceCount tgtV fblBd s)
-    (hp : compactCrossingCount tgtEBd fblBd' s ≤
-      compactCrossingCount tgtEBd fblBd s) :
-    compactFaceBallRank tgtV tgtEBd fblBd' s <
-      compactFaceBallRank tgtV tgtEBd fblBd s := by
-  simp only [compactFaceBallRank]
-  omega
-
-theorem compactFaceBallRank_lt_of_bigonSlide
-    {tgtV : CompactVertexIndex K K' → Set (EuclideanSpace ℝ (Fin 3))}
-    {tgtEBd : CompactEdgeIndex K K' → Set (EuclideanSpace ℝ (Fin 3))}
-    {fblBd fblBd' : CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3))}
-    {s : CompactSimplexIndex K 3}
-    (hc : compactTraceCount tgtV fblBd' s = compactTraceCount tgtV fblBd s)
-    (hp : compactCrossingCount tgtEBd fblBd' s + 2 =
-      compactCrossingCount tgtEBd fblBd s) :
-    compactFaceBallRank tgtV tgtEBd fblBd' s <
-      compactFaceBallRank tgtV tgtEBd fblBd s := by
-  simp only [compactFaceBallRank]
-  omega
+  {h : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)}
+  {H : Finset (EuclideanSpace ℝ (Fin 3)) → Set (EuclideanSpace ℝ (Fin 3))}
+  {tgtV : CompactVertexIndex K K' → Set (EuclideanSpace ℝ (Fin 3))}
+  {tgtEBd : CompactEdgeIndex K K' → Set (EuclideanSpace ℝ (Fin 3))}
+  {fbl fblBd : CompactSimplexIndex K 3 → Set (EuclideanSpace ℝ (Fin 3))}
 
 def CompactFaceBallInvariants
     (K K' : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3)))
@@ -531,6 +284,46 @@ def CompactFaceBallInvariants
   (∀ (s : CompactSimplexIndex K 3) (t : CompactSimplexIndex K 4),
     Incident s.1 t.1 → fbl s ⊆ interior (H t.1)) ∧
   CompactExterior K K' h tgtV fbl
+
+namespace CompactFaceBallInvariantsData
+
+theorem ofCompactFaceBallInvariants
+    (hframe : CompactFaceBallInvariants K K' h H tgtV tgtEBd fbl fblBd) :
+    CompactFaceBallInvariantsData K K' h H tgtV tgtEBd fbl fblBd :=
+  ⟨hframe.1,
+    hframe.2.1,
+    hframe.2.2.1,
+    hframe.2.2.2.1,
+    hframe.2.2.2.2.1,
+    hframe.2.2.2.2.2.1,
+    hframe.2.2.2.2.2.2.1,
+    hframe.2.2.2.2.2.2.2.1,
+    hframe.2.2.2.2.2.2.2.2.1,
+    hframe.2.2.2.2.2.2.2.2.2.1,
+    hframe.2.2.2.2.2.2.2.2.2.2⟩
+
+theorem toCompactFaceBallInvariants
+    (d : CompactFaceBallInvariantsData K K' h H tgtV tgtEBd fbl fblBd) :
+    CompactFaceBallInvariants K K' h H tgtV tgtEBd fbl fblBd :=
+  ⟨d.isPLCellOn,
+    d.rimImageSubset,
+    d.vertexBallInterEqEmpty,
+    d.overlap,
+    d.traceCrossing,
+    d.edgeCrossing,
+    d.traceCarrying,
+    d.edgeCrossingsFinite,
+    d.traceComponentsFinite,
+    d.faceBallSubsetEnvelope,
+    d.exterior⟩
+
+end CompactFaceBallInvariantsData
+
+theorem compactFaceBallInvariants_iff_data :
+    CompactFaceBallInvariants K K' h H tgtV tgtEBd fbl fblBd ↔
+      CompactFaceBallInvariantsData K K' h H tgtV tgtEBd fbl fblBd :=
+  ⟨CompactFaceBallInvariantsData.ofCompactFaceBallInvariants,
+    CompactFaceBallInvariantsData.toCompactFaceBallInvariants⟩
 
 def CompactFaceEnvelopes
     (K K' : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3)))
