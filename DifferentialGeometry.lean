@@ -15166,7 +15166,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TrackedRestr
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TrackedTopology
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TransitionMargin
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TransportMapAreaBarrier
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TransverseEstimateSeedVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TriangularMappedJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncatedBodyTerminalSlabTimeControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncatedCanonicalLateCore
