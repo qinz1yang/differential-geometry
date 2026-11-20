@@ -186,14 +186,21 @@ theorem exists_descendingSurgery_of_isNestedDiskReplacementCell [T2Space M]
     ∃ Sg : hD.DescendingSurgery, MapsTo (⇑Sg.cell) Sg.cell.domain C ∧
       (∀ z ∈ Set.range Sg.cell.boundary, B ∈ 𝓝[BdM] z) ∧
         ∃ e' : Θ ≃ₜ frontier Sg.cell.domain, ∀ θ, ρ (⇑Sg.cell (e' θ)) = γ θ := by
-  obtain ⟨hG⟩ := hD.nonempty_normalSingularCellData_of_isNestedDiskReplacementCell hGc
-  obtain ⟨origin, hinj, hmiss⟩ := hD.exists_branchOrigin_of_isNestedDiskReplacementCell hGc hG
-  obtain ⟨E, hE, hEint, hoff⟩ := hD.exists_isPLBall_eqOn_of_isNestedDiskReplacementCell hGc
-  have hdom : G.domain = D.domain := hD.domain_eq_of_isNestedDiskReplacementCell hGc
+  have hGc' := hGc
+  unfold IsNestedDiskReplacementCell at hGc
+  obtain ⟨J, T, Q, E, k, hnot, hJ, hT, hJT, hpre, hQ, hfrontQ, hclean, hinj,
+    hE, hEint, hfrontE, hnest, hk, hkT, hkcompat, hdom, hoff, himage, hrange,
+    hinterBd, hrangeB, hB, hloc, hfib, hdps, hdsub, hnonempty⟩ := hGc
+  let d : NestedDiskReplacementCellData hD c G := ⟨J, T, Q, E, k⟩
+  obtain ⟨hG⟩ := hnonempty
+  obtain ⟨origin, hinj, hmiss⟩ := hD.exists_branchOrigin_of_isNestedDiskReplacementCell hGc' hG
+  obtain ⟨E, hE, hEint, hoff⟩ :=
+    exists_isPLBall_eqOn_of_isNestedDiskReplacementCell hD d hE hEint hoff
+  have hdom : G.domain = D.domain := domain_eq_of_isNestedDiskReplacementCell hdom
   have hrange : Set.range G.boundary = Set.range D.boundary :=
-    hD.range_boundary_eq_of_isNestedDiskReplacementCell hGc
+    range_boundary_eq_of_isNestedDiskReplacementCell hrange
   have himage : ⇑G '' G.domain ⊆ ⇑D '' D.domain :=
-    hD.image_subset_of_isNestedDiskReplacementCell hGc
+    image_subset_of_isNestedDiskReplacementCell himage
   have hfrontsub : frontier D.domain ⊆ D.domain \ E := by
     intro x hx
     have hxD : x ∈ D.domain := D.frontier_subset_domain hx

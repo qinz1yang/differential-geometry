@@ -6,6 +6,7 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchCaseOneTransport
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchCaseOneCollar.Defs
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamTubePages
 
 @[expose] public section
@@ -21,34 +22,33 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fi
 
 theorem exists_compact_source_sheets_of_markedCrossingChart
     (hD : NormalSingularCellData D BdM B)
-    {c : hD.singularSet.Branch} {J Q C : Set (EuclideanSpace ℝ (Fin 2))}
+    {c : hD.singularSet.Branch} (d : TwoSidedBranchCollarData)
     {τ : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2)}
-    {ρ : EuclideanSpace ℝ (Fin 2) × ℝ → EuclideanSpace ℝ (Fin 2)}
-    (hτ : hD.IsBranchDeckInvolution c J τ) (hρ : hD.IsTwoSidedBranchCollar c J Q C ρ)
+    (hτ : hD.IsBranchDeckInvolution c d.J τ) (hnhds : d.mem_nhds)
     {a : EuclideanSpace ℝ (Fin 2)} {e : OpenPartialHomeomorph M (ℝ × ℝ × ℝ)}
-    (he : hD.IsMarkedCrossingChartAt c J τ ρ a e) :
+    (he : hD.IsMarkedCrossingChartAt c d.J τ d.ρ a e) :
     ∃ (A₀ A₁ : Set (EuclideanSpace ℝ (Fin 2))) (U : Set M),
-      IsCompact A₀ ∧ IsCompact A₁ ∧ A₀ ⊆ C ∧ A₁ ⊆ C ∧ Disjoint A₀ A₁ ∧
+      IsCompact A₀ ∧ IsCompact A₁ ∧ A₀ ⊆ d.C ∧ A₁ ⊆ d.C ∧ Disjoint A₀ A₁ ∧
       a ∈ interior A₀ ∧ τ a ∈ interior A₁ ∧ InjOn D A₀ ∧ InjOn D A₁ ∧
       IsOpen U ∧ D a ∈ U ∧ U ⊆ e.source ∧
       (∀ x ∈ D.domain, D x ∈ U → x ∈ interior A₀ ∪ interior A₁) ∧
       (∀ y ∈ U, y ∈ D '' A₀ ↔ (e y).2.2 = 0) ∧
       (∀ y ∈ U, y ∈ D '' A₁ ↔ (e y).2.1 = 0) ∧
       (∀ y ∈ U, y ∈ hD.singularSet.branchCarrier c ↔ (e y).2 = 0) ∧
-      (∀ x ∈ A₀, 0 < (e (D x)).2.1 ↔ ∃ s ∈ Ioc (0 : ℝ) 1, ∃ w ∈ J, x = ρ (w, s)) ∧
-      ∀ x ∈ A₁, 0 < (e (D x)).2.2 ↔ ∃ s ∈ Ioc (0 : ℝ) 1, ∃ w ∈ J, x = ρ (w, s) := by
+      (∀ x ∈ A₀, 0 < (e (D x)).2.1 ↔ ∃ s ∈ Ioc (0 : ℝ) 1, ∃ w ∈ d.J, x = d.ρ (w, s)) ∧
+      ∀ x ∈ A₁, 0 < (e (D x)).2.2 ↔ ∃ s ∈ Ioc (0 : ℝ) 1, ∃ w ∈ d.J, x = d.ρ (w, s) := by
   obtain ⟨ha, hae, -, P₀, P₁, -, -, hPP, hP₀D, hP₁D, hP₀n, hP₁n,
     hP₀inj, hP₁inj, -, -, hP₀read, hP₁read, hΓread, hpos₀, hpos₁⟩ := he
-  have hτa : τ a ∈ J := hτ.2.2.2.1 ha
+  have hτa : τ a ∈ d.J := hτ.2.2.2.1 ha
   obtain ⟨r₀, hr₀, hball₀⟩ := Metric.mem_nhds_iff.mp
-    (Filter.inter_mem hP₀n (hρ.2.2.2.2.1 a ha))
+    (Filter.inter_mem hP₀n (hnhds a ha))
   obtain ⟨r₁, hr₁, hball₁⟩ := Metric.mem_nhds_iff.mp
-    (Filter.inter_mem hP₁n (hρ.2.2.2.2.1 (τ a) hτa))
+    (Filter.inter_mem hP₁n (hnhds (τ a) hτa))
   let A₀ := closedBall a (r₀ / 2)
   let A₁ := closedBall (τ a) (r₁ / 2)
-  have hA₀sub : A₀ ⊆ P₀ ∩ C :=
+  have hA₀sub : A₀ ⊆ P₀ ∩ d.C :=
     (closedBall_subset_ball (half_lt_self hr₀)).trans hball₀
-  have hA₁sub : A₁ ⊆ P₁ ∩ C :=
+  have hA₁sub : A₁ ⊆ P₁ ∩ d.C :=
     (closedBall_subset_ball (half_lt_self hr₁)).trans hball₁
   have haA : a ∈ interior A₀ :=
     mem_interior_iff_mem_nhds.mpr (closedBall_mem_nhds _ (half_pos hr₀))
@@ -61,7 +61,7 @@ theorem exists_compact_source_sheets_of_markedCrossingChart
     have hxpre : x ∈ hD.branchPreimage c := ⟨hx, by
       change D x ∈ hD.singularSet.branchCarrier c
       rwa [hxa]⟩
-    have hxJ : x ∈ J := hτ.1 ▸ hxpre
+    have hxJ : x ∈ d.J := hτ.1 ▸ hxpre
     rcases (hτ.2.2.2.2.2.2.2.2 a ha x hxJ).mp hxa.symm with rfl | rfl
     · exact Or.inl haA
     · exact Or.inr hτaA

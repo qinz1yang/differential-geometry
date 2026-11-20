@@ -427,76 +427,53 @@ theorem exists_isNestedDiskReplacementCell [T2Space M] (hD : NormalSingularCellD
     hloc, hfibre, hdps, hdsub, hmiss, hnormal⟩
 
 theorem nonempty_normalSingularCellData_of_isNestedDiskReplacementCell
-    (hD : NormalSingularCellData D BdM B) {c : hD.singularSet.Branch} {G : SingularTwoCell M}
-    (hG : hD.IsNestedDiskReplacementCell c G) :
-    Nonempty (NormalSingularCellData G BdM B) := by
-  obtain ⟨-, -, -, -, -, -, -, -, -, -,
-    -, -, -, -, -, -, -, -, -, -,
-    -, -, -, -, -, -, -, -, -, -,
-    -, -, hN⟩ := hG
-  exact hN
+    {G : SingularTwoCell M} {BdM B : Set M}
+    (h : NestedDiskReplacementCellData.nonemptyNormalSingularCellData G BdM B) :
+    Nonempty (NormalSingularCellData G BdM B) :=
+  h
 
-theorem domain_eq_of_isNestedDiskReplacementCell (hD : NormalSingularCellData D BdM B)
-    {c : hD.singularSet.Branch} {G : SingularTwoCell M}
-    (hG : hD.IsNestedDiskReplacementCell c G) : G.domain = D.domain := by
-  obtain ⟨-, -, -, -, -, -, -, -, -, -,
-    -, -, -, -, -, -, -, -, -, -,
-    -, hdom, -⟩ := hG
-  exact hdom
+theorem domain_eq_of_isNestedDiskReplacementCell {D G : SingularTwoCell M}
+    (h : NestedDiskReplacementCellData.domainEq D G) : G.domain = D.domain :=
+  h
 
-theorem image_subset_of_isNestedDiskReplacementCell (hD : NormalSingularCellData D BdM B)
-    {c : hD.singularSet.Branch} {G : SingularTwoCell M}
-    (hG : hD.IsNestedDiskReplacementCell c G) : ⇑G '' G.domain ⊆ ⇑D '' D.domain := by
-  obtain ⟨-, -, -, -, -, -, -, -, -, -,
-    -, -, -, -, -, -, -, -, -, -,
-    -, -, -, him, -⟩ := hG
-  exact him
+theorem image_subset_of_isNestedDiskReplacementCell {D G : SingularTwoCell M}
+    (h : NestedDiskReplacementCellData.imageSubset D G) :
+    ⇑G '' G.domain ⊆ ⇑D '' D.domain :=
+  h
 
-theorem range_boundary_eq_of_isNestedDiskReplacementCell (hD : NormalSingularCellData D BdM B)
-    {c : hD.singularSet.Branch} {G : SingularTwoCell M}
-    (hG : hD.IsNestedDiskReplacementCell c G) :
-    Set.range G.boundary = Set.range D.boundary := by
-  obtain ⟨-, -, -, -, -, -, -, -, -, -,
-    -, -, -, -, -, -, -, -, -, -,
-    -, -, -, -, hrange, -⟩ := hG
-  exact hrange
+theorem range_boundary_eq_of_isNestedDiskReplacementCell {D G : SingularTwoCell M}
+    (h : NestedDiskReplacementCellData.rangeBoundaryEq D G) :
+    Set.range G.boundary = Set.range D.boundary :=
+  h
 
-theorem doublePointSet_subset_of_isNestedDiskReplacementCell
-    (hD : NormalSingularCellData D BdM B) {c : hD.singularSet.Branch} {G : SingularTwoCell M}
-    (hG : hD.IsNestedDiskReplacementCell c G) :
-    doublePointSet (⇑G) G.domain ⊆ doublePointSet (⇑D) D.domain := by
-  obtain ⟨-, -, -, -, -, -, -, -, -, -,
-    -, -, -, -, -, -, -, -, -, -,
-    -, -, -, -, -, -, -, -, -, -,
-    hsub, -⟩ := hG
-  exact hsub
+theorem doublePointSet_subset_of_isNestedDiskReplacementCell {D G : SingularTwoCell M}
+    (h : NestedDiskReplacementCellData.doublePointSetSubset D G) :
+    doublePointSet (⇑G) G.domain ⊆ doublePointSet (⇑D) D.domain :=
+  h
 
 theorem disjoint_doublePointSet_branchCarrier_of_isNestedDiskReplacementCell
     (hD : NormalSingularCellData D BdM B) {c : hD.singularSet.Branch} {G : SingularTwoCell M}
-    (hG : hD.IsNestedDiskReplacementCell c G) :
-    Disjoint (doublePointSet (⇑G) G.domain) (hD.singularSet.branchCarrier c) := by
-  obtain ⟨-, -, -, -, -, -, -, -, -, -,
-    -, -, -, -, -, -, -, -, -, -,
-    -, -, -, -, -, -, -, -, -, -,
-    -, hmiss, -⟩ := hG
-  exact hmiss
+    (h : NestedDiskReplacementCellData.disjointDoublePointSetBranchCarrier hD c G) :
+    Disjoint (doublePointSet (⇑G) G.domain) (hD.singularSet.branchCarrier c) :=
+  h
 
 theorem exists_isPLBall_eqOn_of_isNestedDiskReplacementCell
     (hD : NormalSingularCellData D BdM B) {c : hD.singularSet.Branch} {G : SingularTwoCell M}
-    (hG : hD.IsNestedDiskReplacementCell c G) :
+    (d : NestedDiskReplacementCellData hD c G) (hE : d.ballE)
+    (hEint : d.subsetInteriorE) (hoff : d.eqOnOutsideE) :
     ∃ E : Set (EuclideanSpace ℝ (Fin 2)), IsPLBall 2 E ∧ E ⊆ interior D.domain ∧
-      EqOn (⇑G) (⇑D) (D.domain \ E) := by
-  obtain ⟨-, -, -, E, -, -, -, -, -, -,
-    -, -, -, -, hE, hEint, -, -, -, -,
-    -, -, hoff, -⟩ := hG
-  exact ⟨E, hE, hEint, hoff⟩
+      EqOn (⇑G) (⇑D) (D.domain \ E) :=
+  ⟨d.E, hE, hEint, hoff⟩
 
 theorem not_isNestedDiskReplacementCell_self (hD : NormalSingularCellData D BdM B)
     (c : hD.singularSet.Branch) : ¬ hD.IsNestedDiskReplacementCell c D := by
   intro hG
+  obtain ⟨-, -, -, -, -, -, -, -, -, -,
+    -, -, -, -, -, -, -, -, -, -,
+    -, -, -, -, -, -, -, -, -, -,
+    -, hmiss, -⟩ := hG
   obtain ⟨z, hz⟩ := (hD.singularSet.branchCarrier_isConnected c).nonempty
-  exact Set.disjoint_right.mp
-    (hD.disjoint_doublePointSet_branchCarrier_of_isNestedDiskReplacementCell hG) hz
+  exact Set.disjoint_right.mp hmiss hz
     (hD.singularSet.branchCarrier_subset_doublePointSet c hz)
 
 end NormalSingularCellData

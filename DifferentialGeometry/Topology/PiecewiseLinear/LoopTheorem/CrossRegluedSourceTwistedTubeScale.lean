@@ -6,6 +6,7 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceTwistedBranch
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceTubeRestriction
 
 @[expose] public section
 
@@ -23,7 +24,14 @@ theorem crossSeamTubeCore_twistedScaledTubeChart {r : ℝ} (hr : 0 < r) (hr1 : r
       (doublePointSet (⇑twistedStripCell) twistedStripCell.domain)
       (doublePointSet (⇑twistedStripCell) twistedStripCell.domain)
       (halfTurnSlabChart 0).source :=
-  crossSeamTubeCore_twistedStripCell.precomp
+  crossSeamTubeCore_precomp
+    crossSeamTubeCore_twistedStripCell.isOpen_tube
+    crossSeamTubeCore_twistedStripCell.continuousOn_chart
+    crossSeamTubeCore_twistedStripCell.injOn_chart
+    crossSeamTubeCore_twistedStripCell.image_subset_tube
+    crossSeamTubeCore_twistedStripCell.image_spliceCore
+    crossSeamTubeCore_twistedStripCell.image_crossingFigure
+    crossSeamTubeCore_twistedStripCell.double_inter_tube
     (crossingProductTubeScale r hr.ne').continuous.continuousOn
     (crossingProductTubeScale r hr.ne').injective.injOn
     (crossingProductTubeScale_mapsTo_cylinder hr hr1)

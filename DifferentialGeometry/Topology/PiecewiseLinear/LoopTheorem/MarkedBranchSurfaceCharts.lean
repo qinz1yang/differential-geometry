@@ -57,6 +57,8 @@ theorem exists_marked_branchSurface_disks
                 x ∈ Subtype.val '' hD.singularSet.branchCarrier c := by
   let _ := combinatorialChartedSpace L hL
   intro D BdM B hD c hc J Q C τ ρ hτ hρ a ha
+  let d : TwoSidedBranchCollarData := ⟨J, Q, C, ρ⟩
+  have hnhds : d.mem_nhds := hρ.2.2.2.2.1
   obtain ⟨e, he, e₀, he₀, g, hg, heq⟩ :=
     hD.exists_markedCrossingChartAt_with_pl_transition hc hτ hρ ha
   obtain ⟨Ω₀, hΩ₀, hΩ₀eq, hφ⟩ :=
@@ -64,7 +66,7 @@ theorem exists_marked_branchSurface_disks
   rw [← heq] at hΩ₀eq hφ
   obtain ⟨A₀, A₁, U, hA₀, hA₁, hA₀C, hA₁C, hAA, haA₀, hτaA₁, hinj₀, hinj₁,
     hU, haU, hUe, hpre, hread₀, hread₁, hreadΓ, hpos₀, hpos₁⟩ :=
-      hD.exists_compact_source_sheets_of_markedCrossingChart hτ hρ he
+      hD.exists_compact_source_sheets_of_markedCrossingChart d hτ hnhds he
   obtain ⟨O, hO, hOU⟩ := isOpen_induced_iff.mp hU
   let A : Bool → Set (EuclideanSpace ℝ (Fin 2)) := fun b => if b then A₁ else A₀
   have hAC : ∀ b, A b ⊆ C := by intro b; cases b <;> assumption

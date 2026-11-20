@@ -7,6 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedIntervalLink
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCollarFibers
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchCaseOneCollar.Defs
 
 @[expose] public section
 
@@ -20,29 +21,114 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fi
   {D : SingularTwoCell M} {BdM B : Set M}
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
+omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] in
+private theorem mem_branchCarrier_collarFiber_iff_of_components
+    (hD : NormalSingularCellData D BdM B) {c : hD.singularSet.Branch}
+    (d : TwoSidedBranchCollarData) (hpre : d.branchPreimage hD c)
+    (hCint : d.subsetInterior D) (hpl : d.isPLHomeomorphOn)
+    (hfix : d.fixesZero) (hdpp : d.doublePointPreimageInter D)
+    {a : EuclideanSpace ℝ (Fin 2)} (ha : a ∈ d.J) {t : ℝ} (ht : t ∈ Icc (-1 : ℝ) 1) :
+    D (d.ρ (a, t)) ∈ hD.singularSet.branchCarrier c ↔ t = 0 := by
+  constructor
+  · intro hmem
+    have hxC : d.ρ (a, t) ∈ d.C := hpl.bijOn.mapsTo ⟨ha, ht⟩
+    have hxD : d.ρ (a, t) ∈ D.domain := interior_subset (hCint hxC)
+    have hxJ : d.ρ (a, t) ∈ d.J := hdpp.subset
+      ⟨⟨hxD, hD.singularSet.branchCarrier_subset_doublePointSet c hmem⟩, hxC⟩
+    have heq : (d.ρ (a, t), (0 : ℝ)) = (a, t) :=
+      hpl.bijOn.injOn ⟨hxJ, by constructor <;> norm_num⟩ ⟨ha, ht⟩ (hfix _ hxJ)
+    exact (congrArg Prod.snd heq).symm
+  · rintro rfl
+    rw [hfix a ha]
+    exact (hpre.symm ▸ ha).2
+
+omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] in
+private theorem eq_of_apply_eq_of_components
+    (d : TwoSidedBranchCollarData) (hCint : d.subsetInterior D)
+    (hpl : d.isPLHomeomorphOn) (hfix : d.fixesZero)
+    (hdpp : d.doublePointPreimageInter D)
+    {w w' : EuclideanSpace ℝ (Fin 2)} {v v' : ℝ}
+    (hw : w ∈ d.J) (hv : v ∈ Icc (-1 : ℝ) 1) (hv0 : v ≠ 0) (hw' : w' ∈ d.J)
+    (hv' : v' ∈ Icc (-1 : ℝ) 1) (heq : D (d.ρ (w, v)) = D (d.ρ (w', v'))) :
+    w = w' ∧ v = v' := by
+  have hx : d.ρ (w, v) ∈ d.C := hpl.bijOn.mapsTo ⟨hw, hv⟩
+  have hy : d.ρ (w', v') ∈ d.C := hpl.bijOn.mapsTo ⟨hw', hv'⟩
+  have hxd : d.ρ (w, v) ∈ D.domain := interior_subset (hCint hx)
+  have hyd : d.ρ (w', v') ∈ D.domain := interior_subset (hCint hy)
+  have hsame : d.ρ (w, v) = d.ρ (w', v') := by
+    by_contra hne
+    have hmem : d.ρ (w, v) ∈ doublePointPreimage (⇑D) D.domain :=
+      ⟨hxd, d.ρ (w, v), hxd, d.ρ (w', v'), hyd, hne, rfl, heq.symm⟩
+    have hJmem : d.ρ (w, v) ∈ d.J := hdpp.subset ⟨hmem, hx⟩
+    have hpair : ((d.ρ (w, v), (0 : ℝ)) : EuclideanSpace ℝ (Fin 2) × ℝ) = (w, v) :=
+      hpl.bijOn.injOn ⟨hJmem, by constructor <;> norm_num⟩ ⟨hw, hv⟩ (hfix _ hJmem)
+    exact hv0 (congrArg Prod.snd hpair).symm
+  have hpair : ((w, v) : EuclideanSpace ℝ (Fin 2) × ℝ) = (w', v') :=
+    hpl.bijOn.injOn ⟨hw, hv⟩ ⟨hw', hv'⟩ hsame
+  exact ⟨congrArg Prod.fst hpair, congrArg Prod.snd hpair⟩
+
+private theorem isPLHomeomorphOn_collarFiber_of_components
+    (hD : NormalSingularCellData D BdM B) {c : hD.singularSet.Branch}
+    (d : TwoSidedBranchCollarData) {ι : M → E} (hι : Function.Injective ι)
+    (hPL : IsPiecewiseAffineOn (ι ∘ D) D.domain)
+    (hpre : d.branchPreimage hD c) (hCint : d.subsetInterior D)
+    (hpl : d.isPLHomeomorphOn) (hfix : d.fixesZero)
+    (hdpp : d.doublePointPreimageInter D)
+    {a : EuclideanSpace ℝ (Fin 2)} (ha : a ∈ d.J) :
+    IsPLHomeomorphOn (fun t : ℝ => ι (D (d.ρ (a, t)))) (Icc (-1 : ℝ) 1)
+      ((fun t : ℝ => ι (D (d.ρ (a, t)))) '' Icc (-1 : ℝ) 1) := by
+  let A : ℝ →ᵃ[ℝ] EuclideanSpace ℝ (Fin 2) × ℝ :=
+    (AffineMap.const ℝ ℝ a).prod (AffineMap.id ℝ ℝ)
+  have hA : IsPiecewiseAffineOn A (Icc (-1 : ℝ) 1) :=
+    isPiecewiseAffineOn_of_affine_of_isHPolytope A isHPolytope_Icc
+  have hAmaps : MapsTo A (Icc (-1 : ℝ) 1) (d.J ×ˢ Icc (-1 : ℝ) 1) :=
+    fun t ht => ⟨ha, ht⟩
+  have hρA : IsPiecewiseAffineOn (fun t => d.ρ (a, t)) (Icc (-1 : ℝ) 1) := by
+    exact (hpl.isPiecewiseAffineOn.comp hA).mono_of_isPolyhedron
+      isHPolytope_Icc.isPolyhedron (fun t ht => ⟨ht, hAmaps ht⟩)
+  have hmaps : MapsTo (fun t => d.ρ (a, t)) (Icc (-1 : ℝ) 1) D.domain :=
+    fun t ht => interior_subset (hCint (hpl.bijOn.mapsTo ⟨ha, ht⟩))
+  have hf : IsPiecewiseAffineOn (fun t => ι (D (d.ρ (a, t)))) (Icc (-1 : ℝ) 1) := by
+    exact (hPL.comp hρA).mono_of_isPolyhedron
+      isHPolytope_Icc.isPolyhedron (fun t ht => ⟨ht, hmaps ht⟩)
+  have hinj : InjOn (fun t => ι (D (d.ρ (a, t)))) (Icc (-1 : ℝ) 1) := by
+    intro t ht s hs heq
+    have hDeq : D (d.ρ (a, t)) = D (d.ρ (a, s)) := hι heq
+    by_cases ht0 : t = 0
+    · have hmem : D (d.ρ (a, s)) ∈ hD.singularSet.branchCarrier c := by
+        rw [← hDeq, ht0, hfix a ha]
+        exact (hpre.symm ▸ ha).2
+      have hs0 : s = 0 :=
+        (mem_branchCarrier_collarFiber_iff_of_components hD d hpre hCint hpl hfix hdpp ha hs).mp hmem
+      exact ht0.trans hs0.symm
+    · exact (eq_of_apply_eq_of_components d hCint hpl hfix hdpp ha ht ht0 ha hs hDeq).2
+  exact isPLHomeomorphOn_of_isPiecewiseAffineOn_of_bijOn isHPolytope_Icc.isPolyhedron hf
+    hinj.bijOn_image
+
 open Classical in
 theorem exists_derived_collar_arm_parameters (hD : NormalSingularCellData D BdM B)
     {ι : M → E} (hι : Function.Injective ι) (hPL : IsPiecewiseAffineOn (ι ∘ D) D.domain)
-    {c : hD.singularSet.Branch} {J Q C : Set (EuclideanSpace ℝ (Fin 2))}
-    {ρ : EuclideanSpace ℝ (Fin 2) × ℝ → EuclideanSpace ℝ (Fin 2)}
-    (hρ : hD.IsTwoSidedBranchCollar c J Q C ρ)
-    {a : EuclideanSpace ℝ (Fin 2)} (ha : a ∈ J)
+    {c : hD.singularSet.Branch} (d : TwoSidedBranchCollarData)
+    (hpre : d.branchPreimage hD c) (hCint : d.subsetInterior D)
+    (hpl : d.isPLHomeomorphOn) (hfix : d.fixesZero)
+    (hdpp : d.doublePointPreimageInter D)
+    {a : EuclideanSpace ℝ (Fin 2)} (ha : a ∈ d.J)
     (R : Geometry.SimplicialComplex ℝ E) [Finite R.faces]
     (haR : {ι (D a)} ∈ R.faces)
     (hpos : (PiecewiseLinear.restrict R
-      ((fun t : ℝ => ι (D (ρ (a, t)))) '' Icc 0 1)).space =
-        (fun t : ℝ => ι (D (ρ (a, t)))) '' Icc 0 1)
+      ((fun t : ℝ => ι (D (d.ρ (a, t)))) '' Icc 0 1)).space =
+        (fun t : ℝ => ι (D (d.ρ (a, t)))) '' Icc 0 1)
     (hneg : (PiecewiseLinear.restrict R
-      ((fun t : ℝ => ι (D (ρ (a, t)))) '' Icc (-1) 0)).space =
-        (fun t : ℝ => ι (D (ρ (a, t)))) '' Icc (-1) 0) :
+      ((fun t : ℝ => ι (D (d.ρ (a, t)))) '' Icc (-1) 0)).space =
+        (fun t : ℝ => ι (D (d.ρ (a, t)))) '' Icc (-1) 0) :
     ∃ vP ∈ Ioc (0 : ℝ) 1, ∃ vM ∈ Ico (-1 : ℝ) 0,
       (derivedNeighborhoodCellBase R {ι (D a)}).space ∩
-        ((fun t : ℝ => ι (D (ρ (a, t)))) '' Icc 0 1) = {ι (D (ρ (a, vP)))} ∧
+        ((fun t : ℝ => ι (D (d.ρ (a, t)))) '' Icc 0 1) = {ι (D (d.ρ (a, vP)))} ∧
       (derivedNeighborhoodCellBase R {ι (D a)}).space ∩
-        ((fun t : ℝ => ι (D (ρ (a, t)))) '' Icc (-1) 0) = {ι (D (ρ (a, vM)))} := by
-  let F : ℝ → E := fun t => ι (D (ρ (a, t)))
-  have hF := hD.isPLHomeomorphOn_collarFiber hι hPL hρ ha
-  have hF0 : F 0 = ι (D a) := congrArg (ι ∘ D) (hρ.2.2.2.2.2.2.1 a ha)
+        ((fun t : ℝ => ι (D (d.ρ (a, t)))) '' Icc (-1) 0) = {ι (D (d.ρ (a, vM)))} := by
+  let F : ℝ → E := fun t => ι (D (d.ρ (a, t)))
+  have hF := isPLHomeomorphOn_collarFiber_of_components hD d hι hPL hpre hCint hpl hfix hdpp ha
+  have hF0 : F 0 = ι (D a) := congrArg (ι ∘ D) (hfix a ha)
   let AP := PiecewiseLinear.restrict R (F '' Icc 0 1)
   let AM := PiecewiseLinear.restrict R (F '' Icc (-1) 0)
   let _ : Finite AP.faces := (restrict_faces_finite R _).to_subtype
@@ -66,23 +152,24 @@ theorem exists_derived_collar_arm_parameters (hD : NormalSingularCellData D BdM 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] in
 theorem collar_arm_inter_branchCarrier (hD : NormalSingularCellData D BdM B)
     {ι : M → E} (hι : Function.Injective ι)
-    {c : hD.singularSet.Branch} {J Q C : Set (EuclideanSpace ℝ (Fin 2))}
-    {ρ : EuclideanSpace ℝ (Fin 2) × ℝ → EuclideanSpace ℝ (Fin 2)}
-    (hρ : hD.IsTwoSidedBranchCollar c J Q C ρ)
-    {a : EuclideanSpace ℝ (Fin 2)} (ha : a ∈ J) {I : Set ℝ}
+    {c : hD.singularSet.Branch} (d : TwoSidedBranchCollarData)
+    (hpre : d.branchPreimage hD c) (hCint : d.subsetInterior D)
+    (hpl : d.isPLHomeomorphOn) (hfix : d.fixesZero)
+    (hdpp : d.doublePointPreimageInter D)
+    {a : EuclideanSpace ℝ (Fin 2)} (ha : a ∈ d.J) {I : Set ℝ}
     (hI : I ⊆ Icc (-1 : ℝ) 1) (h0 : (0 : ℝ) ∈ I) :
-    ((fun t : ℝ => ι (D (ρ (a, t)))) '' I) ∩ ι '' hD.singularSet.branchCarrier c =
+    ((fun t : ℝ => ι (D (d.ρ (a, t)))) '' I) ∩ ι '' hD.singularSet.branchCarrier c =
       {ι (D a)} := by
-  have hρ0 : ρ (a, 0) = a := hρ.2.2.2.2.2.2.1 a ha
+  have hρ0 : d.ρ (a, 0) = a := hfix a ha
   ext y
   constructor
   · rintro ⟨⟨t, ht, rfl⟩, z, hz, hzy⟩
-    have heq : z = D (ρ (a, t)) := hι hzy
-    have ht0 : t = 0 := (hD.mem_branchCarrier_collarFiber_iff hρ ha (hI ht)).mp (heq ▸ hz)
-    change ι (D (ρ (a, t))) = ι (D a)
+    have heq : z = D (d.ρ (a, t)) := hι hzy
+    have ht0 : t = 0 := (mem_branchCarrier_collarFiber_iff_of_components hD d hpre hCint hpl hfix hdpp ha (hI ht)).mp (heq ▸ hz)
+    change ι (D (d.ρ (a, t))) = ι (D a)
     rw [ht0, hρ0]
   · rintro rfl
     refine ⟨⟨0, h0, congrArg (ι ∘ D) hρ0⟩, D a, ?_, rfl⟩
-    exact (show a ∈ hD.branchPreimage c from hρ.1.symm ▸ ha).2
+    exact (show a ∈ hD.branchPreimage c from hpre.symm ▸ ha).2
 
 end DifferentialGeometry.Topology.PiecewiseLinear.NormalSingularCellData

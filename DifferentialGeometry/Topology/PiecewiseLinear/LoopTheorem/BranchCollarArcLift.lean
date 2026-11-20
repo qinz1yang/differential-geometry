@@ -6,6 +6,7 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCollarFibers
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchCaseOneCollar.Defs
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamTubePages
 
 @[expose] public section
@@ -22,24 +23,42 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fi
 
 theorem exists_collar_lift_arc_in_source_sheet (hD : NormalSingularCellData D BdM B)
     {ι : M → E} (hιc : Continuous ι) (hι : Function.Injective ι)
-    {c : hD.singularSet.Branch} {J Q C A₀ A₁ : Set (EuclideanSpace ℝ (Fin 2))}
-    {ρ : EuclideanSpace ℝ (Fin 2) × ℝ → EuclideanSpace ℝ (Fin 2)}
-    (hρ : hD.IsTwoSidedBranchCollar c J Q C ρ)
-    (hA₀ : IsCompact A₀) (hA₁ : IsCompact A₁) (hA₀C : A₀ ⊆ C) (hA₁C : A₁ ⊆ C)
+    {c : hD.singularSet.Branch} (d : TwoSidedBranchCollarData)
+    (hpre : d.branchPreimage hD c) (hCint : d.subsetInterior D)
+    (hpl : d.isPLHomeomorphOn) (hfix : d.fixesZero)
+    (hdpp : d.doublePointPreimageInter D)
+    {A₀ A₁ : Set (EuclideanSpace ℝ (Fin 2))}
+    (hA₀ : IsCompact A₀) (hA₁ : IsCompact A₁) (hA₀C : A₀ ⊆ d.C) (hA₁C : A₁ ⊆ d.C)
     (hAA : Disjoint A₀ A₁) (hinj₀ : InjOn D A₀) (hinj₁ : InjOn D A₁)
     {γ : ℝ → E} (hγ : ContinuousOn γ (Icc 0 1))
     (hcover : γ '' Icc 0 1 ⊆ (ι ∘ D) '' A₀ ∪ (ι ∘ D) '' A₁)
     (hcore : ∀ t ∈ Icc (0 : ℝ) 1,
       γ t ∈ ι '' hD.singularSet.branchCarrier c ↔ t = 0 ∨ t = 1) :
     ∃ (b : Bool) (ℓ : ℝ → EuclideanSpace ℝ (Fin 2) × ℝ),
-      ContinuousOn ℓ (Icc 0 1) ∧ MapsTo ℓ (Icc 0 1) (J ×ˢ Icc (-1 : ℝ) 1) ∧
-      (∀ t ∈ Icc (0 : ℝ) 1, ρ (ℓ t) ∈ (if b then A₁ else A₀) ∧
-        ι (D (ρ (ℓ t))) = γ t) ∧
+      ContinuousOn ℓ (Icc 0 1) ∧ MapsTo ℓ (Icc 0 1) (d.J ×ˢ Icc (-1 : ℝ) 1) ∧
+      (∀ t ∈ Icc (0 : ℝ) 1, d.ρ (ℓ t) ∈ (if b then A₁ else A₀) ∧
+        ι (D (d.ρ (ℓ t))) = γ t) ∧
       (ℓ 0).2 = 0 ∧ (ℓ 1).2 = 0 ∧
       ((∀ t ∈ Ioo (0 : ℝ) 1, 0 < (ℓ t).2) ∨
         ∀ t ∈ Ioo (0 : ℝ) 1, (ℓ t).2 < 0) := by
   let f := ι ∘ D
-  have hCdom : C ⊆ D.domain := hρ.2.2.1.trans interior_subset
+  have hCdom : d.C ⊆ D.domain := hCint.trans interior_subset
+  have hmem_branch : ∀ {a : EuclideanSpace ℝ (Fin 2)} (ha : a ∈ d.J) {t : ℝ}
+      (ht : t ∈ Icc (-1 : ℝ) 1),
+      D (d.ρ (a, t)) ∈ hD.singularSet.branchCarrier c ↔ t = 0 := by
+    intro a ha t ht
+    constructor
+    · intro hmem
+      have hxC : d.ρ (a, t) ∈ d.C := hpl.bijOn.mapsTo ⟨ha, ht⟩
+      have hxD : d.ρ (a, t) ∈ D.domain := interior_subset (hCint hxC)
+      have hxJ : d.ρ (a, t) ∈ d.J := hdpp.subset
+        ⟨⟨hxD, hD.singularSet.branchCarrier_subset_doublePointSet c hmem⟩, hxC⟩
+      have heq : (d.ρ (a, t), (0 : ℝ)) = (a, t) :=
+        hpl.bijOn.injOn ⟨hxJ, by constructor <;> norm_num⟩ ⟨ha, ht⟩ (hfix _ hxJ)
+      exact (congrArg Prod.snd heq).symm
+    · rintro rfl
+      rw [hfix a ha]
+      exact (hpre.symm ▸ ha).2
   have hf : ContinuousOn f D.domain := hιc.comp_continuousOn D.continuousOn
   have hclosed₀ : IsClosed (f '' A₀) :=
     (hA₀.image_of_continuousOn (hf.mono (hA₀C.trans hCdom))).isClosed
@@ -51,9 +70,9 @@ theorem exists_collar_lift_arc_in_source_sheet (hD : NormalSingularCellData D Bd
     have hxD : x ∈ D.domain := hCdom (hA₀C hx)
     have hzD : z ∈ D.domain := hCdom (hA₁C hz)
     have hxz : x ≠ z := fun h => disjoint_left.mp hAA hx (h.symm ▸ hz)
-    have hxJ : x ∈ J := hρ.2.2.2.2.2.2.2.1.subset
+    have hxJ : x ∈ d.J := hdpp.subset
       ⟨⟨hxD, x, hxD, z, hzD, hxz, rfl, hDxz.symm⟩, hA₀C hx⟩
-    exact ⟨D x, (show x ∈ hD.branchPreimage c from hρ.1.symm ▸ hxJ).2, hxy⟩
+    exact ⟨D x, (show x ∈ hD.branchPreimage c from hpre.symm ▸ hxJ).2, hxy⟩
   let U := γ '' Ioo (0 : ℝ) 1
   have hUcover : U ⊆ f '' A₀ ∪ f '' A₁ :=
     (image_mono Ioo_subset_Icc_self).trans hcover
@@ -79,7 +98,7 @@ theorem exists_collar_lift_arc_in_source_sheet (hD : NormalSingularCellData D Bd
   obtain ⟨b, hb⟩ := hsheet
   let A := if b then A₁ else A₀
   have hAc : IsCompact A := by cases b <;> assumption
-  have hAC : A ⊆ C := by cases b <;> assumption
+  have hAC : A ⊆ d.C := by cases b <;> assumption
   have hfinj : InjOn f A := by
     intro x hx y hy hxy
     cases b
@@ -101,23 +120,22 @@ theorem exists_collar_lift_arc_in_source_sheet (hD : NormalSingularCellData D Bd
     (continuousOn_invFunOn_of_isCompact_of_forall_eq hAc hfA (Subset.refl _)
       (fun x hx y hy hxy _ => hfinj hx hy hxy)).comp hγ
         (fun t ht => hγfull ⟨t, ht, rfl⟩)
-  let ℓ := Function.invFunOn ρ (J ×ˢ Icc (-1 : ℝ) 1) ∘ v
-  have hρpl := hρ.2.2.2.2.2.1
+  let ℓ := Function.invFunOn d.ρ (d.J ×ˢ Icc (-1 : ℝ) 1) ∘ v
   have hℓc : ContinuousOn ℓ (Icc 0 1) :=
-    hρpl.symm.isPiecewiseAffineOn.continuousOn.comp hvc (fun t ht => hAC (hvmem t ht))
-  have hℓmem : MapsTo ℓ (Icc 0 1) (J ×ˢ Icc (-1 : ℝ) 1) :=
-    fun t ht => hρpl.symm.bijOn.mapsTo (hAC (hvmem t ht))
-  have hρℓ : ∀ t ∈ Icc (0 : ℝ) 1, ρ (ℓ t) = v t :=
-    fun t ht => hρpl.bijOn.invOn_invFunOn.2 (hAC (hvmem t ht))
-  have hmap : ∀ t ∈ Icc (0 : ℝ) 1, ι (D (ρ (ℓ t))) = γ t := by
+    hpl.symm.isPiecewiseAffineOn.continuousOn.comp hvc (fun t ht => hAC (hvmem t ht))
+  have hℓmem : MapsTo ℓ (Icc 0 1) (d.J ×ˢ Icc (-1 : ℝ) 1) :=
+    fun t ht => hpl.symm.bijOn.mapsTo (hAC (hvmem t ht))
+  have hrho : ∀ t ∈ Icc (0 : ℝ) 1, d.ρ (ℓ t) = v t :=
+    fun t ht => hpl.bijOn.invOn_invFunOn.2 (hAC (hvmem t ht))
+  have hmap : ∀ t ∈ Icc (0 : ℝ) 1, ι (D (d.ρ (ℓ t))) = γ t := by
     intro t ht
-    rw [hρℓ t ht]
+    rw [hrho t ht]
     exact hvmap t ht
   have hzero : ∀ t ∈ Icc (0 : ℝ) 1, (ℓ t).2 = 0 ↔ t = 0 ∨ t = 1 := by
     intro t ht
     have hmem := hℓmem ht
     rw [← hcore t ht, ← hmap t ht, hι.mem_set_image]
-    exact (hD.mem_branchCarrier_collarFiber_iff hρ hmem.1 hmem.2).symm
+    exact (hmem_branch hmem.1 hmem.2).symm
   have hne : ∀ t ∈ Ioo (0 : ℝ) 1, (ℓ t).2 ≠ 0 := by
     intro t ht hz
     rcases (hzero t (Ioo_subset_Icc_self ht)).mp hz with h | h
@@ -126,7 +144,7 @@ theorem exists_collar_lift_arc_in_source_sheet (hD : NormalSingularCellData D Bd
   refine ⟨b, ℓ, hℓc, hℓmem, fun t ht => ⟨?_, hmap t ht⟩,
     (hzero 0 ⟨le_rfl, zero_le_one⟩).mpr (Or.inl rfl),
     (hzero 1 ⟨zero_le_one, le_rfl⟩).mpr (Or.inr rfl), ?_⟩
-  · rw [hρℓ t ht]
+  · rw [hrho t ht]
     exact hvmem t ht
   · have hmid : (1 / 2 : ℝ) ∈ Ioo 0 1 := by constructor <;> norm_num
     rcases lt_or_gt_of_ne (hne _ hmid) with hneg | hpos

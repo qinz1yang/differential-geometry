@@ -39,6 +39,15 @@ theorem exists_isSourceTrackedBranchTube_of_sourceCollar
           IsSourceTrackedBranchTube hD c Subtype.val L J ρ N Pc φ u fourSpokeModelLeaf := by
   let _ := combinatorialChartedSpace L hL
   intro D BdM B hD c hc J Q C τ ρ hJ hτ hρ
+  let d : TwoSidedBranchCollarData := ⟨J, Q, C, ρ⟩
+  have hcomp : d.branchPreimage hD c ∧ d.isPolyhedron ∧ d.subsetInterior D ∧
+      d.subsetCollar ∧ d.mem_nhds ∧ d.isPLHomeomorphOn ∧ d.fixesZero ∧
+      d.doublePointPreimageInter D ∧ d.upperImage ∧ d.lowerImage ∧
+      d.isPLHomeomorphOnUpper ∧ d.isPLHomeomorphOnLower ∧ d.branchImage D := by
+    simpa only [d] using
+      (NormalSingularCellData.isTwoSidedBranchCollar_iff_components hD c J Q C ρ).mp hρ
+  obtain ⟨hpreC, hpolyC, hCintC, hsubC, hnhdsC, hplC, hfixC, hdppC,
+    hupC, hloC, hplupC, hplloC, himgC⟩ := hcomp
   obtain ⟨hpreJ, hJne, -, hτJ, -, hτne, -, hDτ, hfiber⟩ := id hτ
   obtain ⟨a₀, ha₀⟩ := hJne
   let a₀' : Bool → EuclideanSpace ℝ (Fin 2) := fun b => if b then τ a₀ else a₀
@@ -48,7 +57,7 @@ theorem exists_isSourceTrackedBranchTube_of_sourceCollar
     · exact ha₀
     · exact hτJ ha₀
   obtain ⟨R₀, hR₀L, hR₀fin, hpR₀, -, -, -, -, harms₀⟩ :=
-    exists_subdivision_branchCarrier_collarArms L hL hD hc hρ a₀' ha₀'
+    exists_subdivision_branchCarrier_collarArms L hL hD hc d hpreC hpolyC hCintC hsubC hnhdsC hplC hfixC hdppC hupC hloC hplupC hplloC himgC a₀' ha₀'
   let _ : Finite R₀.faces := hR₀fin.to_subtype
   obtain ⟨t, R, ψ, V, Ω, W, A, P, q, hRR₀, hRfin, hΓsp, hcharts, hcells⟩ :=
     exists_subdivision_marked_branchSurface_disks L hL hD hc hτ hρ R₀ inferInstance hR₀L
@@ -233,7 +242,7 @@ theorem exists_isSourceTrackedBranchTube_of_sourceCollar
     isPiecewiseAffineOn_val_comp_of_isPLOn L hL D.domain D.toFun D.isPLOn
   obtain ⟨v, hv, hv0, hv1, hv2, hv3, hray⟩ := hD.exists_four_derived_collar_marks_outside_caps
     (D₀ := D₀ 0) (D₁ := D₁ 0)
-    Subtype.val_injective hPL hρ R Γ hΓR hΓsp ha'
+    Subtype.val_injective hPL d hpreC hCintC hplC hfixC hdppC R Γ hΓR hΓsp ha'
     (by rw [hDa' false]; exact hpR) (fun b => (hDa' b).trans (hDa' false).symm)
     (fun b => harms (a' b) (ha' b) (hDa' b)) (fun b => (hA 0 b).1.isClosed) (hAA 0) ha'A
     (by rw [← hs0']; exact hpre 0) hz₀ hz₁ (hs0' ▸ hne₀.symm) (hs0' ▸ hne₁.symm)
@@ -276,7 +285,7 @@ theorem exists_isSourceTrackedBranchTube_of_sourceCollar
         rw [hν k hk]
       _ = _ := hcore.trans hΓsp
   obtain ⟨Pc, hPcfin, φ, u, htube⟩ := exists_isSourceTrackedBranchTube_of_sourceCells hD
-    continuous_subtype_val Subtype.val_injective hL hJ hτ hρ hRfin hRL hm
+    continuous_subtype_val Subtype.val_injective hL d hCintC hfixC hJ hτ hRfin hRL hm
     (fun k => hKfin (ν k)) (fun k => hK (ν k)) (fun k => hS (ν k))
     (fun k => hγ (ν k)) (fun k => hγ0 (ν k)) (fun k => hγ1 (ν k))
     (fun k => hTT (ν k)) (fun k => hsep (ν k))

@@ -86,7 +86,14 @@ theorem crossSeamTubeCore_crossingProductTubeChart {r : ℝ} (hr : 0 < r) (hr1 :
       (crossingProductCell '' crossingProductCell.domain)
       (doublePointSet crossingProductCell crossingProductCell.domain)
       (spliceEmbedding '' spliceCore) (spliceEmbedding '' tubeWitnessTube) := by
-  exact crossSeamTubeCore_crossingProductCell.precomp
+  exact crossSeamTubeCore_precomp
+    crossSeamTubeCore_crossingProductCell.isOpen_tube
+    crossSeamTubeCore_crossingProductCell.continuousOn_chart
+    crossSeamTubeCore_crossingProductCell.injOn_chart
+    crossSeamTubeCore_crossingProductCell.image_subset_tube
+    crossSeamTubeCore_crossingProductCell.image_spliceCore
+    crossSeamTubeCore_crossingProductCell.image_crossingFigure
+    crossSeamTubeCore_crossingProductCell.double_inter_tube
     (crossingProductTubeScale r hr.ne').continuous.continuousOn
     (crossingProductTubeScale r hr.ne').injective.injOn
     (crossingProductTubeScale_mapsTo_cylinder hr hr1)

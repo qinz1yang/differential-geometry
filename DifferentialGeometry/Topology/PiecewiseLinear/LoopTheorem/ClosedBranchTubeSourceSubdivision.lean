@@ -6,6 +6,7 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCollarFibers
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchCaseOneCollar
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchCaseOneTubeCarrier
 
 @[expose] public section
@@ -24,10 +25,11 @@ theorem exists_subdivision_branchCarrier_collarArms
     ∀ {D : SingularTwoCell L.space} {BdM B : Set L.space}
       (hD : NormalSingularCellData D BdM B) {c : hD.singularSet.Branch},
       ¬hD.singularSet.IsBoundaryBranch c →
-      ∀ {J Q C : Set (EuclideanSpace ℝ (Fin 2))}
-        {ρ : EuclideanSpace ℝ (Fin 2) × ℝ → EuclideanSpace ℝ (Fin 2)},
-        hD.IsTwoSidedBranchCollar c J Q C ρ →
-        ∀ (a : Bool → EuclideanSpace ℝ (Fin 2)), (∀ b, a b ∈ J) →
+      ∀ (d : TwoSidedBranchCollarData), d.branchPreimage hD c → d.isPolyhedron →
+        d.subsetInterior D → d.subsetCollar → d.mem_nhds → d.isPLHomeomorphOn →
+        d.fixesZero → d.doublePointPreimageInter D → d.upperImage → d.lowerImage →
+        d.isPLHomeomorphOnUpper → d.isPLHomeomorphOnLower → d.branchImage D →
+        ∀ (a : Bool → EuclideanSpace ℝ (Fin 2)), (∀ b, a b ∈ d.J) →
           ∃ R : Geometry.SimplicialComplex ℝ E, IsSubdivision R L ∧ R.faces.Finite ∧
             ({((D (a false) : L.space) : E)} : Finset E) ∈ R.faces ∧
             (PiecewiseLinear.restrict R (Subtype.val '' hD.singularSet.branchCarrier c)).space =
@@ -40,13 +42,15 @@ theorem exists_subdivision_branchCarrier_collarArms
               Subtype.val '' (D '' D.domain) ∧
             ∀ b σ : Bool,
               (PiecewiseLinear.restrict R
-                ((fun t : ℝ => ((D (ρ (a b, t)) : L.space) : E)) ''
+                ((fun t : ℝ => ((D (d.ρ (a b, t)) : L.space) : E)) ''
                   (if σ then Icc (0 : ℝ) 1 else Icc (-1 : ℝ) 0))).space =
-                (fun t : ℝ => ((D (ρ (a b, t)) : L.space) : E)) ''
+                (fun t : ℝ => ((D (d.ρ (a b, t)) : L.space) : E)) ''
                   (if σ then Icc (0 : ℝ) 1 else Icc (-1 : ℝ) 0) := by
   let _ := combinatorialChartedSpace L hL
-  intro D BdM B hD c hc J Q C ρ hρ a ha
-  let F : Bool → ℝ → E := fun b t => ((D (ρ (a b, t)) : L.space) : E)
+  intro D BdM B hD c hc d hpre hpoly hCint hsub hnhds hpl hfix hdpp hup hlo hplup hpllo himg a ha
+  have hρ : hD.IsTwoSidedBranchCollar c d.J d.Q d.C d.ρ :=
+    NormalSingularCellData.TwoSidedBranchCollarData.toIsTwoSidedBranchCollar d hpre hpoly hCint hsub hnhds hpl hfix hdpp hup hlo hplup hpllo himg
+  let F : Bool → ℝ → E := fun b t => ((D (d.ρ (a b, t)) : L.space) : E)
   let I : Bool → Set ℝ := fun σ => if σ then Icc 0 1 else Icc (-1) 0
   have hPL : IsPiecewiseAffineOn (Subtype.val ∘ D) D.domain :=
     isPiecewiseAffineOn_val_comp_of_isPLOn L hL D.domain D.toFun D.isPLOn
@@ -80,7 +84,7 @@ theorem exists_subdivision_branchCarrier_collarArms
     rcases i with b | ⟨b, σ⟩
     · cases b <;> rintro x ⟨y, -, rfl⟩ <;> exact y.2
     · rintro x ⟨t, -, rfl⟩
-      exact (D (ρ (a b, t))).2
+      exact (D (d.ρ (a b, t))).2
   obtain ⟨R₀, hR₀L, hR₀fin, hyR₀⟩ :=
     exists_isSubdivision_singleton_mem L (D (a false)).2
   let _ : Finite R₀.faces := hR₀fin.to_subtype

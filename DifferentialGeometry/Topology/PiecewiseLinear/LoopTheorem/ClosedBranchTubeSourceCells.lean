@@ -9,6 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ArcCapParameters
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellCore
 public import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeSheetPermutation
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCapMatching
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchCaseOneCollar.Defs
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCellSheetLabels
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchTube
 
@@ -28,10 +29,10 @@ theorem exists_isSourceTrackedBranchTube_of_sourceCells
     {D : SingularTwoCell M} {BdM B : Set M} (hD : NormalSingularCellData D BdM B)
     {c : hD.singularSet.Branch} {ι : M → E} (hιc : Continuous ι) (hι : Function.Injective ι)
     {L : Geometry.SimplicialComplex ℝ E} [Finite L.faces] (hL : IsCombinatorialManifold 3 L)
-    {J Q C : Set (EuclideanSpace ℝ (Fin 2))} (hJ : IsPLSphere 1 J)
+    (d : TwoSidedBranchCollarData) (hCint : d.subsetInterior D) (hfix : d.fixesZero)
+    (hJ : IsPLSphere 1 d.J)
     {τ : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2)}
-    {ρ : EuclideanSpace ℝ (Fin 2) × ℝ → EuclideanSpace ℝ (Fin 2)}
-    (hτ : hD.IsBranchDeckInvolution c J τ) (hρ : hD.IsTwoSidedBranchCollar c J Q C ρ)
+    (hτ : hD.IsBranchDeckInvolution c d.J τ)
     {R Γ : Geometry.SimplicialComplex ℝ E} (hRfin : R.faces.Finite) (hRL : IsSubdivision R L)
     {m : ℕ} (hm : 2 ≤ m) {cc : ℕ → E} {K : ℕ → Geometry.SimplicialComplex ℝ E}
     (hKfin : ∀ k, (K k).faces.Finite) (hK : ∀ k, IsConeBase (cc k) (K k))
@@ -57,26 +58,26 @@ theorem exists_isSourceTrackedBranchTube_of_sourceCells
     (hcore : ⋃ k ≤ m, coneSet (cc k) {y₀ k, y₁ k} = ι '' hD.singularSet.branchCarrier c)
     (hpoles : ∀ k, (ι '' hD.singularSet.branchCarrier c) ∩ (K k).space = {y₀ k, y₁ k})
     {A : ℕ → Bool → Set (EuclideanSpace ℝ (Fin 2))}
-    (hA : ∀ k b, IsCompact (A k b) ∧ A k b ⊆ C ∧ InjOn D (A k b))
+    (hA : ∀ k b, IsCompact (A k b) ∧ A k b ⊆ d.C ∧ InjOn D (A k b))
     (hAA : ∀ k, Disjoint (A k false) (A k true))
     (hpre : ∀ k, ∀ x ∈ D.domain, ι (D x) ∈ coneSet (cc k) (K k).space →
       x ∈ A k false ∪ A k true)
     (hAc : ∀ k b, ∀ y ∈ hD.singularSet.branchCarrier c,
-      ι y ∈ coneSet (cc k) (K k).space → y ∈ D '' (A k b ∩ J))
+      ι y ∈ coneSet (cc k) (K k).space → y ∈ D '' (A k b ∩ d.J))
     (hread : ∀ k i, T k i = (K k).space ∩
-      (ι ∘ D) '' (A k (fourSpokeLabel i).1 ∩ collarHalf J ρ (fourSpokeLabel i).2))
+      (ι ∘ D) '' (A k (fourSpokeLabel i).1 ∩ collarHalf d.J d.ρ (fourSpokeLabel i).2))
     (htrace₀ : ∀ k i, ∃ x, q₀ k '' stdSimplexBoundary 2 ∩ T k i = {x} ∧
       T k i ∩ D₀ k = segment ℝ (y₀ k) x ∧ y₀ k ≠ x)
     (htrace₁ : ∀ k i, ∃ x, q₁ k '' stdSimplexBoundary 2 ∩ T k i = {x} ∧
       T k i ∩ D₁ k = segment ℝ (y₁ k) x ∧ y₁ k ≠ x)
     {α : Fin 4 → EuclideanSpace ℝ (Fin 2)} {v : Fin 4 → ℝ}
-    (hαJ : ∀ i, α i ∈ J) (hv : ∀ i, v i ∈ Icc (-1 : ℝ) 1)
-    (hray : ∀ i, ι (D (ρ (α i, v i))) ∈ T 0 i \ (D₀ 0 ∪ D₁ 0))
+    (hαJ : ∀ i, α i ∈ d.J) (hv : ∀ i, v i ∈ Icc (-1 : ℝ) 1)
+    (hray : ∀ i, ι (D (d.ρ (α i, v i))) ∈ T 0 i \ (D₀ 0 ∪ D₁ 0))
     (hbase : cc 0 = ι (D (α 0))) (hα2 : α 2 = α 0) (hα1 : α 1 = τ (α 0))
     (hα3 : α 3 = α 1) (hv0 : 0 < v 0) (hv1 : 0 < v 1) (hv2 : v 2 < 0) (hv3 : v 3 < 0) :
     ∃ (Pc : Geometry.SimplicialComplex ℝ (ℝ × ℝ)) (_ : Finite Pc.faces)
       (φ : (ℝ × ℝ) × ℝ → E) (u : ℝ × ℝ → ℝ × ℝ),
-      IsSourceTrackedBranchTube hD c ι L J ρ (derivedNeighborhood R Γ) Pc φ u
+      IsSourceTrackedBranchTube hD c ι L d.J d.ρ (derivedNeighborhood R Γ) Pc φ u
         fourSpokeModelLeaf := by
   let H : ℕ → Set E := fun k => coneSet (cc k) (K k).space
   have hHclosed : ∀ k, IsClosed (H k) := by
@@ -86,7 +87,7 @@ theorem exists_isSourceTrackedBranchTube_of_sourceCells
     rw [← coneComplex_space_eq_coneSet (hK k)]
     exact ((hK k).isPLBall_of_isPLSphere (hS k)).isPolyhedron.isClosed
   have hAdom : ∀ k b, A k b ⊆ D.domain :=
-    fun k b => (hA k b).2.1.trans (hρ.2.2.1.trans interior_subset)
+    fun k b => (hA k b).2.1.trans (hCint.trans interior_subset)
   have hΓcap : ∀ k, (ι '' hD.singularSet.branchCarrier c) ∩ D₀ k = {y₀ k} ∧
       (ι '' hD.singularSet.branchCarrier c) ∩ D₁ k = {y₁ k} :=
     fun k => inter_cap_eq_singleton_of_pair_inter (hpoles k) (hD₀S k) (hD₁S k)
@@ -125,7 +126,7 @@ theorem exists_isSourceTrackedBranchTube_of_sourceCells
   let T' : ℕ → Fin 4 → Set E := fun k i => T k (π k i)
   have hcapread {Z : Set E} {k : ℕ} (hZ : Z ⊆ (K k).space) (i : Fin 4) :
       T k i ∩ Z = Z ∩ (ι ∘ D) ''
-        (A k (fourSpokeLabel i).1 ∩ collarHalf J ρ (fourSpokeLabel i).2) := by
+        (A k (fourSpokeLabel i).1 ∩ collarHalf d.J d.ρ (fourSpokeLabel i).2) := by
     rw [hread]
     ext x
     exact ⟨fun h => ⟨h.2, h.1.2⟩, fun h => ⟨⟨hZ h.1, h.2⟩, h.1⟩⟩
@@ -133,14 +134,14 @@ theorem exists_isSourceTrackedBranchTube_of_sourceCells
       (hZ₁ : Z ⊆ (K j).space) (hZ₂ : Z ⊆ (K k).space)
       (hconn₁ : IsPreconnected (T j i ∩ Z)) (hconn₂ : IsPreconnected (T k l ∩ Z))
       (hside : (fourSpokeLabel i).2 = (fourSpokeLabel l).2)
-      {a : EuclideanSpace ℝ (Fin 2)} (haJ : a ∈ J)
+      {a : EuclideanSpace ℝ (Fin 2)} (haJ : a ∈ d.J)
       (ha₁ : a ∈ A j (fourSpokeLabel i).1) (ha₂ : a ∈ A k (fourSpokeLabel l).1)
       (haZ : ι (D a) ∈ Z) : T j i ∩ Z = T k l ∩ Z := by
     rw [hcapread hZ₁ i, hcapread hZ₂ l]
     rw [hcapread hZ₁ i] at hconn₁
     rw [hcapread hZ₂ l] at hconn₂
     rw [← hside] at hconn₂ ⊢
-    exact hD.source_quarter_cap_eq_of_common_source_point hιc hι hρ
+    exact NormalSingularCellData.source_quarter_cap_eq_of_common_source_point hιc hι d hfix
       (fun u => (hA j u).1) (fun u => (hA k u).1) (hAdom j) (hAdom k)
       (fun u => (hA j u).2.2) (fun u => (hA k u).2.2) (hAA j) (hAA k)
       (fun x hx hxZ => hpre j x hx (subset_coneSet _ _ (hZ₁ hxZ)))
@@ -184,7 +185,7 @@ theorem exists_isSourceTrackedBranchTube_of_sourceCells
       δ 0 = y₀ k ∧ δ 1 = y₁ k ∧
       q₀ k '' stdSimplexBoundary 2 ∩ T' k i = {δ (1 / 4)} ∧
       q₁ k '' stdSimplexBoundary 2 ∩ T' k i = {δ (3 / 4)} ∧
-      (k = 0 → δ (1 / 2) = ι (D (ρ (α i, v i)))) := by
+      (k = 0 → δ (1 / 2) = ι (D (d.ρ (α i, v i)))) := by
     intro k i
     obtain ⟨x₀, hbd₀, hseg₀, hne₀⟩ := htrace₀ k (π k i)
     obtain ⟨x₁, hbd₁, hseg₁, hne₁⟩ := htrace₁ k (π k i)
@@ -192,7 +193,7 @@ theorem exists_isSourceTrackedBranchTube_of_sourceCells
     rw [← hγone k (π k i)] at hseg₁ hne₁
     by_cases hk : k = 0
     · subst k
-      have hmid : ι (D (ρ (α i, v i))) ∈ T 0 (π 0 i) \ (D₀ 0 ∪ D₁ 0) := by
+      have hmid : ι (D (d.ρ (α i, v i))) ∈ T 0 (π 0 i) \ (D₀ 0 ∪ D₁ 0) := by
         rw [hπ0]
         exact hray i
       obtain ⟨δ, hδ, hδ0, hδa, hδb, hδc, hδ1⟩ :=
