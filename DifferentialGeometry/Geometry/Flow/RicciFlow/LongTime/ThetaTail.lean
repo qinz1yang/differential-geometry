@@ -41,7 +41,7 @@ theorem theta_bound_of_uniform_cutoff_residual_estimate {P : OrientedThreeStage.
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ}
     {Ctime Ctime₀ : ℝ≥0} {T₀ Qt : ℕ → ℝ} {Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ} {m₀ : ℝ≥0 → ℕ → ℕ} {a₀ : ℝ}
     (h : localGapDerivativeResidual F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀) :
-    driverResidualWithEventTimeNeckSeparation F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀ :=
+    driverResidualWithEventTimeNeckSeparation F q ε C1 C2 Ctime T₀ Qt a₀ :=
   ⟨h.1, fun records hfine _ _ _ => theta_bound_of_driver_residual (h.2 records hfine)⟩
 
 theorem driverResidualAndDepthExtension_of_eventTimeNeckResidual {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -72,7 +72,7 @@ theorem driverResidualAndDepthExtension_of_eventTimeNeckResidual {P : OrientedTh
       -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x)
     (hT₀δ : ∀ (n : ℕ) (s : ℝ), T₀ n ≤ s → q.delta s ≤ 1 / ((n : ℝ) + 1))
     (hT : ∀ n, thetaJ.{u} records hrcs hanti hδq hfine ha₀ hHI0 hε hε' Ctime n ≤ T₀ n)
-    (h : driverResidualWithEventTimeNeckSeparation F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀) :
+    (h : driverResidualWithEventTimeNeckSeparation F q ε C1 C2 Ctime T₀ Qt a₀) :
     HgwResE4 F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀ := by
   have hE4 := extendedDriverResidualEstimate_of_eventTimeNeckSeparation hε hε' hC1 hC2' hCt hC2 hanti hder hrcs hδq hfine ha₀ hHI0 hT
     (h.2 records hfine ha₀ hHI0 hT₀δ)
@@ -112,7 +112,7 @@ theorem localGapDepthExtensionResidualAtEightRadiusWithRefinedCeiling_of_eventTi
       -3 / a₀ ≤ metricScalarAt ((F.tower.history n).initialMetric 0) x)
     (hT₀δ : ∀ (n : ℕ) (s : ℝ), T₀ n ≤ s → q.delta s ≤ 1 / ((n : ℝ) + 1))
     (hT : ∀ n, thetaJ.{u} records hrcs hanti hδq hfine ha₀ hHI0 hη hη' Ctime n ≤ T₀ n)
-    (h : eightRadiusDriverResidualWithEventTimeNeckSeparation F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀) :
+    (h : eightRadiusDriverResidualWithEventTimeNeckSeparation F q ε C1 C2 Ctime T₀ Qt a₀) :
     localGapDepthExtensionResidualAtEightRadiusWithRefinedCeiling F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀ := by
   have hE4 : truncatedDriverResidualWithScalarLowerBoundAndRescaledHighScalarCapWindow F q records 8 ε C1 C2 Ctime (LongTime.p6FineEta ε)
       (LongTime.p6Coarse.{u} (LongTime.p6FineEta ε)) (LongTime.p6Coarse.{u} (LongTime.p6FineEta ε))

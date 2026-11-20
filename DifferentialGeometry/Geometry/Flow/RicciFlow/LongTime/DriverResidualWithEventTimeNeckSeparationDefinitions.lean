@@ -23,8 +23,7 @@ namespace ObservedHistory
 def driverResidualWithEventTimeNeckSeparation
     {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (ε C1 C2 : ℝ)
-    (Ctime _Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ)
-    (_Cb _Rn _ζ _δ₀ : ℝ≥0 → ℕ → ℝ) (_m₀ : ℝ≥0 → ℕ → ℕ) (a₀ : ℝ) : Prop :=
+    (Ctime : ℝ≥0) (T₀ Qt : ℕ → ℝ) (a₀ : ℝ) : Prop :=
   (SurgeryParamCompat q 2) ∧
   ∀ records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q,
     (∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : CutoffParameters,
@@ -42,8 +41,7 @@ def driverResidualWithEventTimeNeckSeparation
 def eightRadiusDriverResidualWithEventTimeNeckSeparation
     {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (ε C1 C2 : ℝ)
-    (Ctime _Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ)
-    (_Cb _Rn _ζ _δ₀ : ℝ≥0 → ℕ → ℝ) (_m₀ : ℝ≥0 → ℕ → ℕ) (a₀ : ℝ) : Prop :=
+    (Ctime : ℝ≥0) (T₀ Qt : ℕ → ℝ) (a₀ : ℝ) : Prop :=
   (SurgeryParamCompat q 2) ∧
   ∀ records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q,
     (∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T₀ : ℝ, ∀ n, ∃ p : CutoffParameters,
