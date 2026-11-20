@@ -1,7 +1,6 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FactorBallPairMembership
-public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.InteriorComposition
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.LocalMaps
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.ConnectedSumCommutation
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.CoreExtension
