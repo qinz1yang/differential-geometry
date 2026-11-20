@@ -1,14 +1,144 @@
 module
 
 public import Mathlib.Topology.MetricSpace.Equicontinuity
+public import DifferentialGeometry.Analysis.Real.SqrtDifference
+public import DifferentialGeometry.Analysis.Real.TimeRatio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.LocalDistanceBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedLengthSpatialDifference
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedLengthTimeModulus
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedLengthTimeRatio
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSqrtLipschitz
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointReducedLengthBounds
 
 @[expose] public section
 
 noncomputable section
+
+section AncientReducedLengthSpatialDifference
+
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
+open DifferentialGeometry.Geometry.Curvature
+
+universe u uE uH
+
+variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E]
+  {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+
+attribute [local instance] PointedFlowData.topology PointedFlowData.charted
+  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
+
+theorem abs_redLength_sub_le_of_ancient
+    {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
+    (p x y : F.M) {tau U : ℝ} (htau : 0 < tau)
+    (hx : redLength F.S 0 p x tau ≤ U) (hy : redLength F.S 0 p y tau ≤ U) :
+    |redLength F.S 0 p x tau - redLength F.S 0 p y tau| ≤
+      (Real.sqrt 3 / Real.sqrt tau * Real.sqrt U) *
+        (riemannianEDistOf (F.S.base.metric (-tau)) x y).toReal := by
+  let _ : NeZero (Module.finrank ℝ E) := by
+    obtain ⟨t, _ht, z, hz⟩ := hF.notFlat
+    exact ⟨Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
+      (F.S.base.metric t) z (by norm_num : 0 < 4) _ hz⟩
+  have hnonneg (z : F.M) : 0 ≤ redLength F.S 0 p z tau := by
+    obtain ⟨C, hC⟩ := hF.globalScalarBound
+    apply div_nonneg _ (by positivity)
+    apply lCost_nonneg_of_scalar_nonneg F.S 0 htau.le
+    intro s hs w
+    simpa only [zero_sub] using (hC (-s) (by
+      rw [ancientTimeInterval_carrier]
+      exact neg_nonpos.mpr hs.1) w).1
+  have hcont := continuous_redLength_of_ancient F hF p htau
+  have hmin := fun z ↦ exists_lRegularized_minimizer_of_ancient F hF p z htau
+  have hxy := sqrt_redLength_sub_le_distance_of_continuous_and_minimizers
+    F hF p x y htau hcont hmin
+  have hyx := sqrt_redLength_sub_le_distance_of_continuous_and_minimizers
+    F hF p y x htau hcont hmin
+  rw [riemannianEDistOf_comm (F.S.base.metric (-tau)) y x] at hyx
+  have hdiff :
+      |Real.sqrt (redLength F.S 0 p x tau) - Real.sqrt (redLength F.S 0 p y tau)| ≤
+        Real.sqrt 3 / (2 * Real.sqrt tau) *
+          (riemannianEDistOf (F.S.base.metric (-tau)) x y).toReal := by
+    exact abs_le.mpr ⟨by linarith, by linarith⟩
+  have hU : 0 ≤ U := (hnonneg x).trans hx
+  have hmain :=
+    DifferentialGeometry.Analysis.Real.abs_sub_le_two_mul_sqrt_mul_of_abs_sqrt_sub_le
+      (x := redLength F.S 0 p x tau) (y := redLength F.S 0 p y tau)
+      (U := U)
+      (C := Real.sqrt 3 / (2 * Real.sqrt tau) *
+        (riemannianEDistOf (F.S.base.metric (-tau)) x y).toReal)
+      (hnonneg x) (hnonneg y) hU hx hy hdiff
+  calc
+    |redLength F.S 0 p x tau - redLength F.S 0 p y tau| ≤
+        2 * Real.sqrt U *
+          (Real.sqrt 3 / (2 * Real.sqrt tau) *
+            (riemannianEDistOf (F.S.base.metric (-tau)) x y).toReal) := hmain
+    _ = (Real.sqrt 3 / Real.sqrt tau * Real.sqrt U) *
+        (riemannianEDistOf (F.S.base.metric (-tau)) x y).toReal := by ring
+
+theorem abs_redLength_sub_le_of_time_lower_bound
+    {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
+    (p x y : F.M) {a tau U D : ℝ} (ha : 0 < a) (hat : a ≤ tau)
+    (hx : redLength F.S 0 p x tau ≤ U) (hy : redLength F.S 0 p y tau ≤ U)
+    (hdist : (riemannianEDistOf (F.S.base.metric (-tau)) x y).toReal ≤ D) :
+    |redLength F.S 0 p x tau - redLength F.S 0 p y tau| ≤
+      (Real.sqrt 3 / Real.sqrt a * Real.sqrt U) * D := by
+  have hcoefficient : Real.sqrt 3 / Real.sqrt tau ≤ Real.sqrt 3 / Real.sqrt a :=
+    div_le_div_of_nonneg_left (Real.sqrt_nonneg _) (Real.sqrt_pos.mpr ha)
+      (Real.sqrt_le_sqrt hat)
+  calc
+    |redLength F.S 0 p x tau - redLength F.S 0 p y tau| ≤
+        (Real.sqrt 3 / Real.sqrt tau * Real.sqrt U) *
+          (riemannianEDistOf (F.S.base.metric (-tau)) x y).toReal :=
+      abs_redLength_sub_le_of_ancient F hF p x y (ha.trans_le hat) hx hy
+    _ ≤ (Real.sqrt 3 / Real.sqrt a * Real.sqrt U) *
+          (riemannianEDistOf (F.S.base.metric (-tau)) x y).toReal :=
+      mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_right hcoefficient (Real.sqrt_nonneg _)) ENNReal.toReal_nonneg
+    _ ≤ _ := mul_le_mul_of_nonneg_left hdist (by positivity)
+
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+end AncientReducedLengthSpatialDifference
+
+section AncientReducedLengthTimeModulus
+
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+open Filter Set
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
+open scoped _root_.Manifold ContDiff _root_.Topology
+
+universe u uE uH
+
+variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E]
+  {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
+
+attribute [local instance] PointedFlowData.topology PointedFlowData.charted
+  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
+
+theorem ancient_abs_redLength_sub_le_mul_abs_sub_of_le
+    {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (p q : F.M)
+    {a b s t U : ℝ} (ha : 0 < a) (hs : s ∈ Icc a b) (ht : t ∈ Icc a b)
+    (hU : 0 ≤ U) (hsbound : redLength F.S 0 p q s ≤ U)
+    (htbound : redLength F.S 0 p q t ≤ U) :
+    |redLength F.S 0 p q s - redLength F.S 0 p q t| ≤
+      ((2 * max b 0 / a ^ 2) * U) * |s - t| := by
+  apply Analysis.Real.abs_sub_le_of_max_sq_div_sq ha hs ht hU hsbound htbound
+  · exact ancient_redLength_le_mul_time_ratio F hF p q
+      (ha.trans_le ht.1) (ha.trans_le hs.1)
+  · have h := ancient_redLength_le_mul_time_ratio F hF p q
+      (ha.trans_le hs.1) (ha.trans_le ht.1)
+    simpa only [max_comm ((t / s) ^ 2) ((s / t) ^ 2)] using h
+
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+end AncientReducedLengthTimeModulus
+
+section PoleEndpointReducedLengthEquicontinuity
 
 namespace DifferentialGeometry.CheegerGromovCompactness
 
@@ -244,3 +374,5 @@ theorem exists_equicontinuous_poleEndpoint_redLength_tail_on_compact_time_interv
 end HalfLineMetricConvergenceData
 
 end DifferentialGeometry.CheegerGromovCompactness
+
+end PoleEndpointReducedLengthEquicontinuity
