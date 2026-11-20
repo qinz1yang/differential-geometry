@@ -101,7 +101,7 @@ variable {m : ℕ}
     [CompactSpace S] [ConnectedSpace S] [T2Space M]
     [ConnectedSpace M] [LocallyPathConnectedSpace M]
     [J.Boundaryless] [IsManifold J ∞ M]
-    (hsep : ¬ IsConnected h.toTwoSidedCollar.complement)
+    (hsep : ¬ IsConnected ((Set.range e)ᶜ : Set M))
 
 @[reducible]
 def negativeClosureChartedSpace :

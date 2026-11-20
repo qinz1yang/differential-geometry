@@ -51,12 +51,12 @@ theorem exists_boundaryAtlas_closure_component_of_smoothSphereEmbedding
   let h := c.toTwoSidedCollar
   rcases h.component_eq_negative_or_positive p with hp | hp
   · have hside : Subtype.val '' connectedComponent p = h.negativeSide :=
-      congrArg (fun s : Set h.complement ↦ Subtype.val '' s)
+      congrArg (fun s : Set ((Set.range e)ᶜ : Set M) ↦ Subtype.val '' s)
         (ConnectedComponents.coe_eq_coe.mp hp)
     rw [hside]
     exact c.exists_boundaryAtlas_closure_negativeSide
   · have hside : Subtype.val '' connectedComponent p = h.positiveSide :=
-      congrArg (fun s : Set h.complement ↦ Subtype.val '' s)
+      congrArg (fun s : Set ((Set.range e)ᶜ : Set M) ↦ Subtype.val '' s)
         (ConnectedComponents.coe_eq_coe.mp hp)
     rw [hside]
     exact c.exists_boundaryAtlas_closure_positiveSide
@@ -115,12 +115,12 @@ theorem simplyConnectedSpace_closure_component_of_smoothSphereEmbedding
   let h := c.toTwoSidedCollar
   rcases h.component_eq_negative_or_positive p with hp | hp
   · have hside : Subtype.val '' connectedComponent p = h.negativeSide :=
-      congrArg (fun s : Set h.complement ↦ Subtype.val '' s)
+      congrArg (fun s : Set ((Set.range e)ᶜ : Set M) ↦ Subtype.val '' s)
         (ConnectedComponents.coe_eq_coe.mp hp)
     rw [hside]
     exact h.simplyConnectedSpace_closure_sides.1
   · have hside : Subtype.val '' connectedComponent p = h.positiveSide :=
-      congrArg (fun s : Set h.complement ↦ Subtype.val '' s)
+      congrArg (fun s : Set ((Set.range e)ᶜ : Set M) ↦ Subtype.val '' s)
         (ConnectedComponents.coe_eq_coe.mp hp)
     rw [hside]
     exact h.simplyConnectedSpace_closure_sides.2
@@ -140,8 +140,8 @@ theorem exists_twoSided_side_data_of_smoothSphereEmbedding
     ChartedSpace.locallyPathConnectedSpace (EuclideanSpace ℝ (Fin 3)) M
   obtain ⟨c⟩ := exists_smoothTwoSidedCollar_of_smoothSphereEmbedding e he
   let h := c.toTwoSidedCollar
-  have hconn : ∀ y : h.complement, IsConnected (Subtype.val '' connectedComponent y) :=
-    fun y => isConnected_connectedComponent.image (Subtype.val : h.complement → M)
+  have hconn : ∀ y : ((Set.range e)ᶜ : Set M), IsConnected (Subtype.val '' connectedComponent y) :=
+    fun y => isConnected_connectedComponent.image (Subtype.val : ((Set.range e)ᶜ : Set M) → M)
       continuous_subtype_val.continuousOn
   exact ⟨h.negativeSide, h.positiveSide, h.isOpen_negativeSide, h.isOpen_positiveSide,
     hconn h.negativePoint, hconn h.positivePoint,

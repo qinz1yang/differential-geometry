@@ -114,9 +114,10 @@ theorem simplyConnectedSpace_positiveSide
     h.positiveSide V h.isOpen_positiveSide hV hc (h.toFun (s, 1))
     ⟨h.toFun_mem_positiveSide_of_pos s one_pos, Or.inr ⟨(s, 1), rfl⟩⟩).1
 
+include h in
 theorem simplyConnectedSpace_connectedComponent_complement
     [CompactSpace S] [T2Space X] [LocallyPathConnectedSpace X]
-    [SimplyConnectedSpace X] [SimplyConnectedSpace S] (x : h.complement) :
+    [SimplyConnectedSpace X] [SimplyConnectedSpace S] (x : ((Set.range e)ᶜ : Set X)) :
     SimplyConnectedSpace ↥(connectedComponent x) := by
   rcases h.component_eq_negative_or_positive x with hx | hx
   · rw [ConnectedComponents.coe_eq_coe.mp hx]
@@ -204,8 +205,7 @@ private theorem simplyConnectedSpace_connectedComponentIn_compl_zeroSlices_finse
         rw [← connectedComponentIn_eq hzC] at hsub
         exact hsub
       let d := (c i).codRestrict C hrC
-      have hd : d.complement = (Subtype.val ⁻¹' B : Set C) := by
-        dsimp [d]
+      have hd : ((Set.range (C.codRestrict (e i) (fun s => hrC ⟨(s, 0), (c i).zero_eq s⟩)))ᶜ : Set C) = (Subtype.val ⁻¹' B : Set C) := by
         rw [(c i).codRestrict_complement C hrC]
         ext y
         change y.1 ∉ Set.range (e i) ↔ y.1 ∈ B
@@ -214,8 +214,8 @@ private theorem simplyConnectedSpace_connectedComponentIn_compl_zeroSlices_finse
         rw [zeroSlices_compl_insert]
         exact ⟨fun hy => ⟨connectedComponentIn_subset A x y.2, hy⟩, fun hy => hy.2⟩
       let y : C := ⟨x, hxC⟩
-      have hy : y ∈ d.complement := by rw [hd]; exact hx
-      have hsc : SimplyConnectedSpace ↥(connectedComponentIn d.complement y) :=
+      have hy : y ∈ ((Set.range (C.codRestrict (e i) (fun s => hrC ⟨(s, 0), (c i).zero_eq s⟩)))ᶜ : Set C) := by rw [hd]; exact hx
+      have hsc : SimplyConnectedSpace ↥(connectedComponentIn ((Set.range (C.codRestrict (e i) (fun s => hrC ⟨(s, 0), (c i).zero_eq s⟩)))ᶜ : Set C) y) :=
         (DifferentialGeometry.Topology.simplyConnectedSpace_connectedComponentIn_iff hy).mpr
           (d.simplyConnectedSpace_connectedComponent_complement ⟨y, hy⟩)
       have heq := image_connectedComponentIn_preimage_connectedComponentIn hBA hx

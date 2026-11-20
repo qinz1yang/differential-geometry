@@ -92,7 +92,7 @@ theorem simplyConnectedSpace_positive_overlap [SimplyConnectedSpace S]
 
 theorem pathConnectedSpace_negativeSide [CompactSpace S] [Nonempty S]
     [T2Space X] [LocallyPathConnectedSpace X] : PathConnectedSpace c.negativeSide := by
-  let : LocallyPathConnectedSpace c.complement := c.isOpen_complement.locallyPathConnectedSpace
+  let : LocallyPathConnectedSpace ((Set.range e)ᶜ : Set X) := c.isOpen_complement.locallyPathConnectedSpace
   have h : IsPathConnected (connectedComponent c.negativePoint) := by
     rw [← pathComponent_eq_connectedComponent]
     exact isPathConnected_pathComponent
@@ -101,7 +101,7 @@ theorem pathConnectedSpace_negativeSide [CompactSpace S] [Nonempty S]
 
 theorem pathConnectedSpace_positiveSide [CompactSpace S] [Nonempty S]
     [T2Space X] [LocallyPathConnectedSpace X] : PathConnectedSpace c.positiveSide := by
-  let : LocallyPathConnectedSpace c.complement := c.isOpen_complement.locallyPathConnectedSpace
+  let : LocallyPathConnectedSpace ((Set.range e)ᶜ : Set X) := c.isOpen_complement.locallyPathConnectedSpace
   have h : IsPathConnected (connectedComponent c.positivePoint) := by
     rw [← pathComponent_eq_connectedComponent]
     exact isPathConnected_pathComponent
@@ -137,12 +137,13 @@ theorem isFreeFactor_positiveSide [CompactSpace S] [SimplyConnectedSpace S]
     (by rw [union_comm c.positiveSide, ← c.complement_eq_negativeSide_union_positiveSide];
         exact c.complement_union_range) x
 
+include c in
 theorem pathConnectedSpace_complement_of_same_sides [CompactSpace S] [ConnectedSpace S]
     [T2Space X] [ConnectedSpace X] [LocallyPathConnectedSpace X]
     (heq : ConnectedComponents.mk c.negativePoint = ConnectedComponents.mk c.positivePoint) :
-    PathConnectedSpace c.complement := by
-  let : Nonempty c.complement := ⟨c.negativePoint⟩
-  let : PreconnectedSpace c.complement := preconnectedSpace_iff_connectedComponent.mpr (by
+    PathConnectedSpace ((Set.range e)ᶜ : Set X) := by
+  let : Nonempty ((Set.range e)ᶜ : Set X) := ⟨c.negativePoint⟩
+  let : PreconnectedSpace ((Set.range e)ᶜ : Set X) := preconnectedSpace_iff_connectedComponent.mpr (by
     intro y
     apply eq_univ_of_forall
     intro z
@@ -156,9 +157,9 @@ theorem pathConnectedSpace_complement_of_same_sides [CompactSpace S] [ConnectedS
       · exact hz.trans hy.symm
     rw [← ConnectedComponents.coe_eq_coe.mp hzy]
     exact mem_connectedComponent)
-  let : ConnectedSpace c.complement :=
+  let : ConnectedSpace ((Set.range e)ᶜ : Set X) :=
     { toPreconnectedSpace := inferInstance, toNonempty := inferInstance }
-  let : LocallyPathConnectedSpace c.complement := c.isOpen_complement.locallyPathConnectedSpace
+  let : LocallyPathConnectedSpace ((Set.range e)ᶜ : Set X) := c.isOpen_complement.locallyPathConnectedSpace
   exact PathConnectedSpace.of_locallyPathConnectedSpace
 
 theorem component_freeFactor_of_image {Y : Set X} (x : Y) (A : Set X)
@@ -174,8 +175,9 @@ theorem component_freeFactor_of_image {Y : Set X} (x : Y) (A : Set X)
   let e := fundamentalGroupMulEquivOfHomotopyEquiv E.toHomotopyEquiv z (E z) rfl
   exact h.congr e.symm (MulEquiv.refl _)
 
+include c in
 theorem isFreeFactor_collar_component [CompactSpace S] [SimplyConnectedSpace S]
-    [T2Space X] [ConnectedSpace X] [LocallyPathConnectedSpace X] (x : c.complement) :
+    [T2Space X] [ConnectedSpace X] [LocallyPathConnectedSpace X] (x : ((Set.range e)ᶜ : Set X)) :
     DifferentialGeometry.GroupTheory.IsFreeFactor (FundamentalGroup (connectedComponent x) ⟨x, mem_connectedComponent⟩)
       (FundamentalGroup X x.val) := by
   classical
@@ -187,9 +189,10 @@ theorem isFreeFactor_collar_component [CompactSpace S] [SimplyConnectedSpace S]
     · apply component_freeFactor_of_image x c.positiveSide ?_ (isFreeFactor_positiveSide c hsep)
       change Subtype.val '' connectedComponent x = Subtype.val '' connectedComponent c.positivePoint
       rw [ConnectedComponents.coe_eq_coe.mp hx]
-  · let : PathConnectedSpace c.complement := pathConnectedSpace_complement_of_same_sides c (not_ne_iff.mp hsep)
-    apply component_freeFactor_of_image x c.complement ?_ (isFreeFactor_collar_complement c)
+  · let : PathConnectedSpace ((Set.range e)ᶜ : Set X) := pathConnectedSpace_complement_of_same_sides c (not_ne_iff.mp hsep)
+    apply component_freeFactor_of_image x ((Set.range e)ᶜ : Set X) ?_ (isFreeFactor_collar_complement c)
     rw [PreconnectedSpace.connectedComponent_eq_univ]
-    simp
+    ext y
+    simp [Set.mem_compl_iff, eq_comm]
 
 end DifferentialGeometry.Topology

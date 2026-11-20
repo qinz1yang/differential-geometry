@@ -318,7 +318,7 @@ theorem sideDefiningFunction_pos_iff (x : M) :
     · have hxnotpos : x ∉ h.toTwoSidedCollar.positiveSide := fun hxpos =>
         Set.disjoint_left.mp h.toTwoSidedCollar.disjoint_negativeSide_positiveSide hxneg hxpos
       simp [hxneg, hxnotpos]
-    · have hxcomp : x ∈ h.toTwoSidedCollar.complement := by
+    · have hxcomp : x ∈ ((Set.range e)ᶜ : Set M) := by
         intro hxrange
         have hxneigh : x ∈ h.neighborhood := by
           rcases hxrange with ⟨s, rfl⟩
@@ -336,7 +336,7 @@ theorem sideDefiningFunction_eq_zero_iff (x : M) :
   constructor
   · intro hxzero
     by_contra hxrange
-    have hxcomp : x ∈ h.toTwoSidedCollar.complement := hxrange
+    have hxcomp : x ∈ ((Set.range e)ᶜ : Set M) := hxrange
     rw [h.toTwoSidedCollar.complement_eq_negativeSide_union_positiveSide] at hxcomp
     rcases hxcomp with hxneg | hxpos
     · have := (h.sideDefiningFunction_neg_iff x).mpr hxneg
@@ -635,7 +635,7 @@ theorem neighborhood_union_constantSides :
   · exact Or.inl (Or.inl hxN)
   · have hxrange : x ∉ Set.range e := fun hxzero =>
       hxN (h.zeroSlice_subset_neighborhood hxzero)
-    have hxcomp : x ∈ h.toTwoSidedCollar.complement := hxrange
+    have hxcomp : x ∈ ((Set.range e)ᶜ : Set M) := hxrange
     rw [h.toTwoSidedCollar.complement_eq_negativeSide_union_positiveSide] at hxcomp
     have hxcore : x ∉ h.centralCore := fun hxcore =>
       hxN (h.centralCore_subset_neighborhood hxcore)

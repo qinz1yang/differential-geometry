@@ -81,7 +81,7 @@ theorem sideDefiningFunction_eq_zero_iff_mem_range [Nonempty S] (x : M) :
 section Separating
 variable [CompactSpace S] [ConnectedSpace S] [T2Space M]
   [ConnectedSpace M] [LocallyPathConnectedSpace M]
-  (hsep : ¬ IsConnected h.toTwoSidedCollar.complement)
+  (hsep : ¬ IsConnected ((Set.range e)ᶜ : Set M))
 
 include hsep
 
@@ -131,7 +131,7 @@ theorem sideDefiningFunction_pos_iff_of_disconnected (x : M) :
           (DifferentialGeometry.Topology.Collar.TwoSidedCollar.disjoint_negativeSide_positiveSide_of_disconnected
             h.toTwoSidedCollar hsep) hxneg hxpos
       simp [hxneg, hxnotpos]
-    · have hxcomp : x ∈ h.toTwoSidedCollar.complement := by
+    · have hxcomp : x ∈ ((Set.range e)ᶜ : Set M) := by
         intro hxrange
         have hxneigh : x ∈ h.neighborhood := by
           rcases hxrange with ⟨s, rfl⟩

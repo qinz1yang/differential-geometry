@@ -22,7 +22,7 @@ universe u v
 variable {S : Type v} [TopologicalSpace S] {X : Type u} [TopologicalSpace X]
   {e : S → X} (c : TwoSidedCollar e)
 
-theorem collar_overlap_image : c.complement ∩ c.range =
+theorem collar_overlap_image : ((Set.range e)ᶜ : Set X) ∩ c.range =
     c.toFun '' ((univ : Set S) ×ˢ ({0}ᶜ : Set ℝ)) := by
   ext x
   constructor
@@ -36,7 +36,7 @@ theorem collar_overlap_image : c.complement ∩ c.range =
     exact ⟨c.toFun_mem_complement_of_ne_zero p.1 hp.2, ⟨p, rfl⟩⟩
 
 noncomputable def collarOverlapHomeomorph :
-    ↥(c.complement ∩ c.range) ≃ₜ S × ({0}ᶜ : Set ℝ) :=
+    ↥(((Set.range e)ᶜ : Set X) ∩ c.range) ≃ₜ S × ({0}ᶜ : Set ℝ) :=
   (Homeomorph.setCongr (collar_overlap_image c)).trans
     ((c.isOpenEmbedding_toFun.toIsEmbedding.homeomorphImage
       ((univ : Set S) ×ˢ ({0}ᶜ : Set ℝ))).symm.trans
@@ -44,7 +44,7 @@ noncomputable def collarOverlapHomeomorph :
         ((Homeomorph.Set.univ S).prodCongr (Homeomorph.refl _))))
 
 theorem collar_overlap_paths_thin [SimplyConnectedSpace S]
-    (x y : ↥(c.complement ∩ c.range)) :
+    (x y : ↥(((Set.range e)ᶜ : Set X) ∩ c.range)) :
     Subsingleton (Path.Homotopic.Quotient x y) :=
   subsingleton_pathHomotopicQuotient_of_homotopyEquiv
     (collarOverlapHomeomorph c).toHomotopyEquiv
@@ -58,17 +58,18 @@ theorem simplyConnectedSpace_collar_range [SimplyConnectedSpace S] :
         (Homeomorph.prodUnique S Unit).toHomotopyEquiv
   exact (c.homeomorphRange.symm.toHomotopyEquiv.trans e).simplyConnectedSpace
 
+include c in
 theorem isFreeFactor_collar_complement [CompactSpace S] [SimplyConnectedSpace S]
-    [T2Space X] [PathConnectedSpace c.complement] (x : c.complement) :
-    DifferentialGeometry.GroupTheory.IsFreeFactor (FundamentalGroup c.complement x)
+    [T2Space X] [PathConnectedSpace ((Set.range e)ᶜ : Set X)] (x : ((Set.range e)ᶜ : Set X)) :
+    DifferentialGeometry.GroupTheory.IsFreeFactor (FundamentalGroup ((Set.range e)ᶜ : Set X) x)
       (FundamentalGroup X x.val) := by
   let : SimplyConnectedSpace c.range := simplyConnectedSpace_collar_range c
   let s : S := Classical.choice inferInstance
-  let z : ↥(c.complement ∩ c.range) :=
+  let z : ↥(((Set.range e)ᶜ : Set X) ∩ c.range) :=
     ⟨c.toFun (s, -1), c.toFun_mem_complement_of_ne_zero s (by norm_num), ⟨(s, -1), rfl⟩⟩
-  have h := isFreeFactor_fundamentalGroup_thinOverlap c.complement c.range z
+  have h := isFreeFactor_fundamentalGroup_thinOverlap ((Set.range e)ᶜ : Set X) c.range z
     c.isOpen_complement c.isOpen_range c.complement_union_range (collar_overlap_paths_thin c)
-  let p : Path (coreBase c.complement c.range z) x := PathConnectedSpace.somePath _ _
+  let p : Path (coreBase ((Set.range e)ᶜ : Set X) c.range z) x := PathConnectedSpace.somePath _ _
   exact h.congr (FundamentalGroup.fundamentalGroupMulEquivOfPath p)
     (FundamentalGroup.fundamentalGroupMulEquivOfPath (p.map continuous_subtype_val))
 

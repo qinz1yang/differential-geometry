@@ -21,7 +21,7 @@ theorem isConnected_positiveSide [Nonempty S] : IsConnected h.positiveSide :=
 
 section Separated
 variable [CompactSpace S] [T2Space X] [ConnectedSpace S] [ConnectedSpace X]
-  [LocallyPathConnectedSpace X] (hsep : ¬ IsConnected h.complement)
+  [LocallyPathConnectedSpace X] (hsep : ¬ IsConnected ((Set.range e)ᶜ : Set X))
 
 include hsep
 
@@ -45,7 +45,7 @@ theorem closure_negativeSide_union_closure_positiveSide :
     closure h.negativeSide ∪ closure h.positiveSide = Set.univ := by
   rw [DifferentialGeometry.Topology.Collar.TwoSidedCollar.closure_negativeSide_of_disconnected h hsep,
     DifferentialGeometry.Topology.Collar.TwoSidedCollar.closure_positiveSide_of_disconnected h hsep]
-  have := h.complement_union_zeroSlice
+  have := complement_union_zeroSlice (e := e)
   rw [h.complement_eq_negativeSide_union_positiveSide] at this
   convert this using 1
   ext x

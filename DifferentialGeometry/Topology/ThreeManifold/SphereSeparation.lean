@@ -28,8 +28,8 @@ theorem exists_twoSidedSeparation_of_smoothSphere {M : Type u} [TopologicalSpace
     ChartedSpace.locallyPathConnectedSpace (EuclideanSpace ℝ (Fin 3)) M
   obtain ⟨c⟩ := exists_smoothTwoSidedCollar_of_smoothSphereEmbedding e he
   let h := c.toTwoSidedCollar
-  have hconn : ∀ y : h.complement, IsConnected (Subtype.val '' connectedComponent y) :=
-    fun y => isConnected_connectedComponent.image (Subtype.val : h.complement → M)
+  have hconn : ∀ y : ((Set.range e)ᶜ : Set M), IsConnected (Subtype.val '' connectedComponent y) :=
+    fun y => isConnected_connectedComponent.image (Subtype.val : ((Set.range e)ᶜ : Set M) → M)
       continuous_subtype_val.continuousOn
   exact ⟨h.negativeSide, h.positiveSide, h.isOpen_negativeSide, h.isOpen_positiveSide,
     hconn h.negativePoint, hconn h.positivePoint,

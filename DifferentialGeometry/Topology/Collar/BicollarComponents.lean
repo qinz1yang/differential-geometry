@@ -15,13 +15,13 @@ variable {S X : Type*} [TopologicalSpace S] [TopologicalSpace X]
 
 theorem negative_component_ne_positive_of_disconnected
     [CompactSpace S] [Nonempty S] [T2Space X] [ConnectedSpace S] [ConnectedSpace X]
-    [LocallyPathConnectedSpace X] (hsep : ¬ IsConnected h.complement) :
+    [LocallyPathConnectedSpace X] (hsep : ¬ IsConnected ((Set.range e)ᶜ : Set X)) :
     ConnectedComponents.mk h.negativePoint ≠ ConnectedComponents.mk h.positivePoint := by
   intro hnp
   apply hsep
   rw [isConnected_iff_connectedSpace]
-  let _ : Nonempty h.complement := ⟨h.negativePoint⟩
-  let _ : PreconnectedSpace h.complement := preconnectedSpace_iff_connectedComponent.mpr (by
+  let _ : Nonempty ((Set.range e)ᶜ : Set X) := ⟨h.negativePoint⟩
+  let _ : PreconnectedSpace ((Set.range e)ᶜ : Set X) := preconnectedSpace_iff_connectedComponent.mpr (by
     intro y
     apply Set.eq_univ_of_forall
     intro z
@@ -39,7 +39,7 @@ theorem negative_component_ne_positive_of_disconnected
 
 theorem disjoint_negativeSide_positiveSide_of_disconnected
     [CompactSpace S] [Nonempty S] [T2Space X] [ConnectedSpace S] [ConnectedSpace X]
-    [LocallyPathConnectedSpace X] (hsep : ¬ IsConnected h.complement) :
+    [LocallyPathConnectedSpace X] (hsep : ¬ IsConnected ((Set.range e)ᶜ : Set X)) :
     Disjoint h.negativeSide h.positiveSide := by
   rw [Set.disjoint_left]
   rintro x ⟨a, ha, rfl⟩ ⟨b, hb, hab⟩
@@ -51,13 +51,13 @@ theorem disjoint_negativeSide_positiveSide_of_disconnected
 
 theorem compl_negativeSide_union_zeroSlice_of_disconnected
     [CompactSpace S] [Nonempty S] [T2Space X] [ConnectedSpace S] [ConnectedSpace X]
-    [LocallyPathConnectedSpace X] (hsep : ¬ IsConnected h.complement) :
+    [LocallyPathConnectedSpace X] (hsep : ¬ IsConnected ((Set.range e)ᶜ : Set X)) :
     (h.negativeSide ∪ Set.range e)ᶜ = h.positiveSide := by
   ext x
   constructor
   · intro hx
     have hxZ : x ∉ Set.range e := fun hxe => hx (Or.inr hxe)
-    have hxU : x ∈ h.complement := hxZ
+    have hxU : x ∈ ((Set.range e)ᶜ : Set X) := hxZ
     rw [h.complement_eq_negativeSide_union_positiveSide] at hxU
     exact hxU.resolve_left (fun hxn => hx (Or.inl hxn))
   · intro hxp hx
@@ -67,13 +67,13 @@ theorem compl_negativeSide_union_zeroSlice_of_disconnected
 
 theorem compl_positiveSide_union_zeroSlice_of_disconnected
     [CompactSpace S] [Nonempty S] [T2Space X] [ConnectedSpace S] [ConnectedSpace X]
-    [LocallyPathConnectedSpace X] (hsep : ¬ IsConnected h.complement) :
+    [LocallyPathConnectedSpace X] (hsep : ¬ IsConnected ((Set.range e)ᶜ : Set X)) :
     (h.positiveSide ∪ Set.range e)ᶜ = h.negativeSide := by
   ext x
   constructor
   · intro hx
     have hxZ : x ∉ Set.range e := fun hxe => hx (Or.inr hxe)
-    have hxU : x ∈ h.complement := hxZ
+    have hxU : x ∈ ((Set.range e)ᶜ : Set X) := hxZ
     rw [h.complement_eq_negativeSide_union_positiveSide] at hxU
     exact hxU.resolve_right (fun hxp => hx (Or.inl hxp))
   · intro hxn hx
@@ -83,7 +83,7 @@ theorem compl_positiveSide_union_zeroSlice_of_disconnected
 
 theorem closure_negativeSide_of_disconnected
     [CompactSpace S] [Nonempty S] [T2Space X] [ConnectedSpace S] [ConnectedSpace X]
-    [LocallyPathConnectedSpace X] (hsep : ¬ IsConnected h.complement) :
+    [LocallyPathConnectedSpace X] (hsep : ¬ IsConnected ((Set.range e)ᶜ : Set X)) :
     closure h.negativeSide = h.negativeSide ∪ Set.range e := by
   apply Set.Subset.antisymm
   · apply closure_minimal Set.subset_union_left
@@ -93,7 +93,7 @@ theorem closure_negativeSide_of_disconnected
 
 theorem closure_positiveSide_of_disconnected
     [CompactSpace S] [Nonempty S] [T2Space X] [ConnectedSpace S] [ConnectedSpace X]
-    [LocallyPathConnectedSpace X] (hsep : ¬ IsConnected h.complement) :
+    [LocallyPathConnectedSpace X] (hsep : ¬ IsConnected ((Set.range e)ᶜ : Set X)) :
     closure h.positiveSide = h.positiveSide ∪ Set.range e := by
   apply Set.Subset.antisymm
   · apply closure_minimal Set.subset_union_left
@@ -103,7 +103,7 @@ theorem closure_positiveSide_of_disconnected
 
 theorem frontier_negativeSide_of_disconnected
     [CompactSpace S] [Nonempty S] [T2Space X] [ConnectedSpace S] [ConnectedSpace X]
-    [LocallyPathConnectedSpace X] (hsep : ¬ IsConnected h.complement) :
+    [LocallyPathConnectedSpace X] (hsep : ¬ IsConnected ((Set.range e)ᶜ : Set X)) :
     frontier h.negativeSide = Set.range e := by
   rw [h.isOpen_negativeSide.frontier_eq, ((closure_negativeSide_of_disconnected h) hsep)]
   ext x
@@ -117,7 +117,7 @@ theorem frontier_negativeSide_of_disconnected
 
 theorem frontier_positiveSide_of_disconnected
     [CompactSpace S] [Nonempty S] [T2Space X] [ConnectedSpace S] [ConnectedSpace X]
-    [LocallyPathConnectedSpace X] (hsep : ¬ IsConnected h.complement) :
+    [LocallyPathConnectedSpace X] (hsep : ¬ IsConnected ((Set.range e)ᶜ : Set X)) :
     frontier h.positiveSide = Set.range e := by
   rw [h.isOpen_positiveSide.frontier_eq, ((closure_positiveSide_of_disconnected h) hsep)]
   ext x
@@ -131,7 +131,7 @@ theorem frontier_positiveSide_of_disconnected
 
 section Separated
 variable [CompactSpace S] [T2Space X] [ConnectedSpace S] [ConnectedSpace X]
-  [LocallyPathConnectedSpace X] (hsep : ¬ IsConnected h.complement)
+  [LocallyPathConnectedSpace X] (hsep : ¬ IsConnected ((Set.range e)ᶜ : Set X))
 
 include hsep
 

@@ -214,9 +214,8 @@ namespace TubeSystem
 
 variable {M : Type*} [TopologicalSpace M] (T : TubeSystem M)
 
-theorem middleSphereCollar_complement (a : T.Index) (hopen : IsOpen (T.removedBand a)) :
-    (T.middleSphereCollar a hopen).complement = (T.middleSphere a)ᶜ := by
-  change (Set.range (fun y : Sphere 2 => T.tube a (y, middleLevel)))ᶜ = _
+theorem middleSphereCollar_complement (a : T.Index) :
+    ((Set.range (fun y : Sphere 2 => T.tube a (y, middleLevel)))ᶜ : Set M) = (T.middleSphere a)ᶜ := by
   rw [show (fun y : Sphere 2 => T.tube a (y, middleLevel)) =
     (fun y : Sphere 2 => T.tube a (middleSphereSlice y)) from rfl,
     T.range_tube_middleSphereSlice]
@@ -238,10 +237,11 @@ def middleSphereSides [T2Space M] [LocallyPathConnectedSpace M] [SimplyConnected
       positiveTube_subset := ?_
       negativeTube_subset := ?_ }
   · rw [Set.union_comm, ← h.complement_eq_negativeSide_union_positiveSide]
-    exact T.middleSphereCollar_complement a hopen
+    exact T.middleSphereCollar_complement a
   · have hsub : T.positiveTube a ⊆ h.positiveSide ∪ h.negativeSide := by
-      rw [Set.union_comm, ← h.complement_eq_negativeSide_union_positiveSide,
-        T.middleSphereCollar_complement]
+      rw [Set.union_comm, ← h.complement_eq_negativeSide_union_positiveSide]
+      change T.positiveTube a ⊆ ((Set.range (fun y : Sphere 2 => T.tube a (y, middleLevel)))ᶜ : Set M)
+      rw [T.middleSphereCollar_complement a]
       intro x hx hm
       exact (T.mem_puncturedCore_iff x).mp
         (T.positiveTube_subset_puncturedCore a hx) a hm
@@ -250,8 +250,9 @@ def middleSphereSides [T2Space M] [LocallyPathConnectedSpace M] [SimplyConnected
       hsub ⟨h.toFun (y, 1), T.middleSphereCollar_mem_positiveTube a hopen y (by norm_num),
         h.toFun_mem_positiveSide_of_pos y (by norm_num)⟩
   · have hsub : T.negativeTube a ⊆ h.positiveSide ∪ h.negativeSide := by
-      rw [Set.union_comm, ← h.complement_eq_negativeSide_union_positiveSide,
-        T.middleSphereCollar_complement]
+      rw [Set.union_comm, ← h.complement_eq_negativeSide_union_positiveSide]
+      change T.negativeTube a ⊆ ((Set.range (fun y : Sphere 2 => T.tube a (y, middleLevel)))ᶜ : Set M)
+      rw [T.middleSphereCollar_complement a]
       intro x hx hm
       exact (T.mem_puncturedCore_iff x).mp
         (T.negativeTube_subset_puncturedCore a hx) a hm

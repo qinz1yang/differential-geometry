@@ -52,17 +52,15 @@ theorem injective_e : Function.Injective e := by
     simpa only [h.zero_eq] using hst
   exact congrArg Prod.fst hpairs
 
-def complement (_h : TwoSidedCollar e) : Set X := (Set.range e)ᶜ
-
 def range : Set X := Set.range h.toFun
 
 theorem isOpen_range : IsOpen h.range :=
   h.isOpenEmbedding_toFun.isOpen_range
 
-theorem isOpen_complement [CompactSpace S] [T2Space X] : IsOpen h.complement :=
+theorem isOpen_complement [CompactSpace S] [T2Space X] : IsOpen ((Set.range e)ᶜ : Set X) :=
   (isCompact_range h.continuous_e).isClosed.isOpen_compl
 
-theorem complement_union_range : h.complement ∪ h.range = Set.univ := by
+theorem complement_union_range : ((Set.range e)ᶜ : Set X) ∪ h.range = Set.univ := by
   apply Set.eq_univ_of_forall
   intro x
   by_cases hx : x ∈ Set.range e
@@ -100,13 +98,13 @@ theorem mem_range_e_of_time_eq_zero (x : h.range) (hx : h.time x = 0) :
     _ = h.toFun p := congrArg h.toFun (Prod.ext rfl hp2.symm)
     _ = x.1 := hxp
 
-theorem time_ne_zero_of_mem_complement (x : h.range) (hx : x.1 ∈ h.complement) :
+theorem time_ne_zero_of_mem_complement (x : h.range) (hx : x.1 ∈ ((Set.range e)ᶜ : Set X)) :
     h.time x ≠ 0 := by
   intro ht
   exact hx (h.mem_range_e_of_time_eq_zero x ht)
 
 theorem toFun_mem_complement_of_ne_zero (s : S) {t : ℝ} (ht : t ≠ 0) :
-    h.toFun (s, t) ∈ h.complement := by
+    h.toFun (s, t) ∈ ((Set.range e)ᶜ : Set X) := by
   intro hs
   rcases hs with ⟨s', hs'⟩
   have hpairs : (s, t) = (s', 0) := by
@@ -142,7 +140,7 @@ noncomputable def sideLabel (x : h.range) : Multiplicative (ZMod 2) :=
   Multiplicative.ofAdd (if 0 < h.time x then 1 else 0)
 
 theorem sideLabel_constant_on_overlap_path
-    (x y : ↑(h.complement ∩ h.range)) (p : Path x y) :
+    (x y : ↑(((Set.range e)ᶜ : Set X) ∩ h.range)) (p : Path x y) :
     h.sideLabel ⟨x.1, x.2.2⟩ = h.sideLabel ⟨y.1, y.2.2⟩ := by
   let pV : unitInterval → h.range := fun t => ⟨(p t).1, (p t).2.2⟩
   have hpV : Continuous pV :=
@@ -162,19 +160,19 @@ theorem sideLabel_constant_on_overlap_path
 theorem not_isConnected_complement
     [CompactSpace S] [Nonempty S] [T2Space X] [LocallyPathConnectedSpace X]
     [SimplyConnectedSpace X] :
-    ¬ IsConnected h.complement := by
+    ¬ IsConnected ((Set.range e)ᶜ : Set X) := by
   intro hconnected
-  let _ : ConnectedSpace h.complement := isConnected_iff_connectedSpace.mp hconnected
-  let _ : LocallyPathConnectedSpace h.complement := h.isOpen_complement.locallyPathConnectedSpace
-  let _ : PathConnectedSpace h.complement := PathConnectedSpace.of_locallyPathConnectedSpace
+  let _ : ConnectedSpace ((Set.range e)ᶜ : Set X) := isConnected_iff_connectedSpace.mp hconnected
+  let _ : LocallyPathConnectedSpace ((Set.range e)ᶜ : Set X) := h.isOpen_complement.locallyPathConnectedSpace
+  let _ : PathConnectedSpace ((Set.range e)ᶜ : Set X) := PathConnectedSpace.of_locallyPathConnectedSpace
   let s : S := Classical.choice inferInstance
   let x₀ : X := h.toFun (s, -1)
   let x₁ : X := h.toFun (s, 1)
-  have hx₀U : x₀ ∈ h.complement := h.toFun_mem_complement_of_ne_zero s (by norm_num)
-  have hx₁U : x₁ ∈ h.complement := h.toFun_mem_complement_of_ne_zero s (by norm_num)
+  have hx₀U : x₀ ∈ ((Set.range e)ᶜ : Set X) := h.toFun_mem_complement_of_ne_zero s (by norm_num)
+  have hx₁U : x₁ ∈ ((Set.range e)ᶜ : Set X) := h.toFun_mem_complement_of_ne_zero s (by norm_num)
   have hx₀V : x₀ ∈ h.range := ⟨(s, -1), rfl⟩
   have hx₁V : x₁ ∈ h.range := ⟨(s, 1), rfl⟩
-  let pU : Path (⟨x₀, hx₀U⟩ : h.complement) ⟨x₁, hx₁U⟩ :=
+  let pU : Path (⟨x₀, hx₀U⟩ : ((Set.range e)ᶜ : Set X)) ⟨x₁, hx₁U⟩ :=
     PathConnectedSpace.somePath _ _
   let pV : Path (⟨x₀, hx₀V⟩ : h.range) ⟨x₁, hx₁V⟩ := h.verticalPath s
   have htime₀ : h.time ⟨x₀, hx₀V⟩ = -1 := by
@@ -184,28 +182,28 @@ theorem not_isConnected_complement
     change h.time ⟨h.toFun (s, 1), _⟩ = 1
     exact h.time_mk (s, 1)
   exact (not_simplyConnectedSpace_of_cover_cycle
-    h.complement h.range h.isOpen_complement h.isOpen_range h.complement_union_range
+    ((Set.range e)ᶜ : Set X) h.range h.isOpen_complement h.isOpen_range h.complement_union_range
     x₀ x₁ hx₀U hx₁U hx₀V hx₁V pU pV h.sideLabel
     h.sideLabel_constant_on_overlap_path (by
       simp only [sideLabel, htime₀, htime₁, zero_lt_one, ↓reduceIte]
       norm_num)) inferInstance
 
-noncomputable def negativePoint [Nonempty S] : h.complement :=
+noncomputable def negativePoint [Nonempty S] : ((Set.range e)ᶜ : Set X) :=
   let s : S := Classical.choice inferInstance
   ⟨h.toFun (s, -1), h.toFun_mem_complement_of_ne_zero s (by norm_num)⟩
 
-noncomputable def positivePoint [Nonempty S] : h.complement :=
+noncomputable def positivePoint [Nonempty S] : ((Set.range e)ᶜ : Set X) :=
   let s : S := Classical.choice inferInstance
   ⟨h.toFun (s, 1), h.toFun_mem_complement_of_ne_zero s (by norm_num)⟩
 
 theorem connectedComponent_meets_range
     [CompactSpace S] [Nonempty S] [T2Space X] [ConnectedSpace X]
-    [LocallyPathConnectedSpace X] (y : h.complement) :
+    [LocallyPathConnectedSpace X] (y : ((Set.range e)ᶜ : Set X)) :
     ∃ z ∈ connectedComponent y, z.1 ∈ h.range := by
-  let _ : LocallyPathConnectedSpace h.complement :=
+  let _ : LocallyPathConnectedSpace ((Set.range e)ᶜ : Set X) :=
     h.isOpen_complement.locallyPathConnectedSpace
-  let _ : LocallyConnectedSpace h.complement := inferInstance
-  let C : Set h.complement := connectedComponent y
+  let _ : LocallyConnectedSpace ((Set.range e)ᶜ : Set X) := inferInstance
+  let C : Set ((Set.range e)ᶜ : Set X) := connectedComponent y
   by_contra hn
   push Not at hn
   let A : Set X := Subtype.val '' C
@@ -218,7 +216,7 @@ theorem connectedComponent_meets_range
     ext x
     constructor
     · intro hx
-      have hxcover : x ∈ h.complement ∪ h.range := by
+      have hxcover : x ∈ ((Set.range e)ᶜ : Set X) ∪ h.range := by
         rw [h.complement_union_range]
         trivial
       rcases hxcover with hxU | hxV
@@ -249,7 +247,7 @@ theorem connectedComponent_meets_range
 
 theorem component_eq_negative_or_positive
     [CompactSpace S] [Nonempty S] [T2Space X] [ConnectedSpace S] [ConnectedSpace X]
-    [LocallyPathConnectedSpace X] (y : h.complement) :
+    [LocallyPathConnectedSpace X] (y : ((Set.range e)ᶜ : Set X)) :
     ConnectedComponents.mk y = ConnectedComponents.mk h.negativePoint ∨
       ConnectedComponents.mk y = ConnectedComponents.mk h.positivePoint := by
   rcases h.connectedComponent_meets_range y with ⟨z, hzC, hzV⟩
@@ -265,7 +263,7 @@ theorem component_eq_negative_or_positive
   · left
     let _ : ConnectedSpace (Set.Iio (0 : ℝ)) :=
       isConnected_iff_connectedSpace.mp isConnected_Iio
-    let f : S × Set.Iio (0 : ℝ) → h.complement := fun q =>
+    let f : S × Set.Iio (0 : ℝ) → ((Set.range e)ᶜ : Set X) := fun q =>
       ⟨h.toFun (q.1, q.2.1), h.toFun_mem_complement_of_ne_zero q.1 (ne_of_lt q.2.2)⟩
     have hf : Continuous f := by
       apply Continuous.subtype_mk
@@ -285,7 +283,7 @@ theorem component_eq_negative_or_positive
   · right
     let _ : ConnectedSpace (Set.Ioi (0 : ℝ)) :=
       isConnected_iff_connectedSpace.mp isConnected_Ioi
-    let f : S × Set.Ioi (0 : ℝ) → h.complement := fun q =>
+    let f : S × Set.Ioi (0 : ℝ) → ((Set.range e)ᶜ : Set X) := fun q =>
       ⟨h.toFun (q.1, q.2.1), h.toFun_mem_complement_of_ne_zero q.1 (ne_of_gt q.2.2)⟩
     have hf : Continuous f := by
       apply Continuous.subtype_mk
@@ -310,8 +308,8 @@ theorem negative_component_ne_positive
   intro hnp
   apply h.not_isConnected_complement
   rw [isConnected_iff_connectedSpace]
-  let _ : Nonempty h.complement := ⟨h.negativePoint⟩
-  let _ : PreconnectedSpace h.complement := preconnectedSpace_iff_connectedComponent.mpr (by
+  let _ : Nonempty ((Set.range e)ᶜ : Set X) := ⟨h.negativePoint⟩
+  let _ : PreconnectedSpace ((Set.range e)ᶜ : Set X) := preconnectedSpace_iff_connectedComponent.mpr (by
     intro y
     apply Set.eq_univ_of_forall
     intro z
@@ -330,7 +328,7 @@ theorem negative_component_ne_positive
 noncomputable def connectedComponentsComplementEquivBool
     [CompactSpace S] [Nonempty S] [T2Space X] [ConnectedSpace S] [ConnectedSpace X]
     [LocallyPathConnectedSpace X] [SimplyConnectedSpace X] :
-    ConnectedComponents h.complement ≃ Bool :=
+    ConnectedComponents ((Set.range e)ᶜ : Set X) ≃ Bool :=
   (Equiv.ofBijective
     (fun b : Bool => if b then ConnectedComponents.mk h.positivePoint
       else ConnectedComponents.mk h.negativePoint)
@@ -360,7 +358,7 @@ theorem toFun_mem_negativeSide_of_neg [ConnectedSpace S] (s : S) {t : ℝ} (ht :
     h.toFun (s, t) ∈ h.negativeSide := by
   let _ : ConnectedSpace (Set.Iio (0 : ℝ)) :=
     isConnected_iff_connectedSpace.mp isConnected_Iio
-  let f : S × Set.Iio (0 : ℝ) → h.complement := fun q =>
+  let f : S × Set.Iio (0 : ℝ) → ((Set.range e)ᶜ : Set X) := fun q =>
     ⟨h.toFun (q.1, q.2.1), h.toFun_mem_complement_of_ne_zero q.1 (ne_of_lt q.2.2)⟩
   have hf : Continuous f := by
     apply Continuous.subtype_mk
@@ -377,7 +375,7 @@ theorem toFun_mem_positiveSide_of_pos [ConnectedSpace S] (s : S) {t : ℝ} (ht :
     h.toFun (s, t) ∈ h.positiveSide := by
   let _ : ConnectedSpace (Set.Ioi (0 : ℝ)) :=
     isConnected_iff_connectedSpace.mp isConnected_Ioi
-  let f : S × Set.Ioi (0 : ℝ) → h.complement := fun q =>
+  let f : S × Set.Ioi (0 : ℝ) → ((Set.range e)ᶜ : Set X) := fun q =>
     ⟨h.toFun (q.1, q.2.1), h.toFun_mem_complement_of_ne_zero q.1 (ne_of_gt q.2.2)⟩
   have hf : Continuous f := by
     apply Continuous.subtype_mk
@@ -412,36 +410,36 @@ theorem range_e_subset_closure_positiveSide [ConnectedSpace S] :
   · filter_upwards [self_mem_nhdsWithin] with t ht
     exact h.toFun_mem_positiveSide_of_pos s ht
 
-theorem negativeSide_subset_complement [Nonempty S] : h.negativeSide ⊆ h.complement := by
+theorem negativeSide_subset_complement [Nonempty S] : h.negativeSide ⊆ ((Set.range e)ᶜ : Set X) := by
   rintro _ ⟨z, _, rfl⟩
   exact z.2
 
-theorem positiveSide_subset_complement [Nonempty S] : h.positiveSide ⊆ h.complement := by
+theorem positiveSide_subset_complement [Nonempty S] : h.positiveSide ⊆ ((Set.range e)ᶜ : Set X) := by
   rintro _ ⟨z, _, rfl⟩
   exact z.2
 
 theorem isOpen_negativeSide [CompactSpace S] [Nonempty S] [T2Space X]
     [LocallyPathConnectedSpace X] : IsOpen h.negativeSide := by
-  let _ : LocallyPathConnectedSpace h.complement :=
+  let _ : LocallyPathConnectedSpace ((Set.range e)ᶜ : Set X) :=
     h.isOpen_complement.locallyPathConnectedSpace
-  let _ : LocallyConnectedSpace h.complement := inferInstance
+  let _ : LocallyConnectedSpace ((Set.range e)ᶜ : Set X) := inferInstance
   exact h.isOpen_complement.isOpenMap_subtype_val _ isOpen_connectedComponent
 
 theorem isOpen_positiveSide [CompactSpace S] [Nonempty S] [T2Space X]
     [LocallyPathConnectedSpace X] : IsOpen h.positiveSide := by
-  let _ : LocallyPathConnectedSpace h.complement :=
+  let _ : LocallyPathConnectedSpace ((Set.range e)ᶜ : Set X) :=
     h.isOpen_complement.locallyPathConnectedSpace
-  let _ : LocallyConnectedSpace h.complement := inferInstance
+  let _ : LocallyConnectedSpace ((Set.range e)ᶜ : Set X) := inferInstance
   exact h.isOpen_complement.isOpenMap_subtype_val _ isOpen_connectedComponent
 
 theorem complement_eq_negativeSide_union_positiveSide
     [CompactSpace S] [Nonempty S] [T2Space X] [ConnectedSpace S] [ConnectedSpace X]
     [LocallyPathConnectedSpace X] :
-    h.complement = h.negativeSide ∪ h.positiveSide := by
+    ((Set.range e)ᶜ : Set X) = h.negativeSide ∪ h.positiveSide := by
   ext x
   constructor
   · intro hx
-    let y : h.complement := ⟨x, hx⟩
+    let y : ((Set.range e)ᶜ : Set X) := ⟨x, hx⟩
     rcases h.component_eq_negative_or_positive y with hy | hy
     · exact Or.inl ⟨y, ConnectedComponents.coe_eq_coe'.mp hy, rfl⟩
     · exact Or.inr ⟨y, ConnectedComponents.coe_eq_coe'.mp hy, rfl⟩
@@ -461,7 +459,8 @@ theorem disjoint_negativeSide_positiveSide
     ConnectedComponents.coe_ne_coe.mp h.negative_component_ne_positive
   exact Set.disjoint_left.mp (connectedComponent_disjoint hccne) ha hb
 
-theorem complement_union_zeroSlice : h.complement ∪ Set.range e = Set.univ := by
+omit [TopologicalSpace S] [TopologicalSpace X] h in
+theorem complement_union_zeroSlice : ((Set.range e)ᶜ : Set X) ∪ Set.range e = Set.univ := by
   exact compl_union_self (Set.range e)
 
 theorem zeroSlice_disjoint_negativeSide [Nonempty S] :
@@ -484,7 +483,7 @@ theorem compl_negativeSide_union_zeroSlice
   constructor
   · intro hx
     have hxZ : x ∉ Set.range e := fun hxe => hx (Or.inr hxe)
-    have hxU : x ∈ h.complement := hxZ
+    have hxU : x ∈ ((Set.range e)ᶜ : Set X) := hxZ
     rw [h.complement_eq_negativeSide_union_positiveSide] at hxU
     exact hxU.resolve_left (fun hxn => hx (Or.inl hxn))
   · intro hxp hx
@@ -500,7 +499,7 @@ theorem compl_positiveSide_union_zeroSlice
   constructor
   · intro hx
     have hxZ : x ∉ Set.range e := fun hxe => hx (Or.inr hxe)
-    have hxU : x ∈ h.complement := hxZ
+    have hxU : x ∈ ((Set.range e)ᶜ : Set X) := hxZ
     rw [h.complement_eq_negativeSide_union_positiveSide] at hxU
     exact hxU.resolve_right (fun hxp => hx (Or.inl hxp))
   · intro hxn hx

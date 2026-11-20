@@ -60,8 +60,8 @@ theorem closure_collar_component_eq_of_manifold_pair
     (hcover : A.space ∪ B.space = K.space) (hmeet : A.space ∩ B.space = L.space)
     (hAbd : L.space ⊆ (boundaryComplex 3 A).space)
     (hBbd : L.space ⊆ (boundaryComplex 3 B).space)
-    (hLK : L.space ⊆ K.space) (c : ThreeManifold.TwoSidedCollar (Set.inclusion hLK))
-    (y : c.complement) :
+    (hLK : L.space ⊆ K.space)
+    (y : ((Set.range (Set.inclusion hLK))ᶜ : Set K.space)) :
     closure (Subtype.val '' connectedComponent y) = ((↑) : K.space → E) ⁻¹' A.space ∨
       closure (Subtype.val '' connectedComponent y) = ((↑) : K.space → E) ⁻¹' B.space := by
   let P : Set K.space := ((↑) : K.space → E) ⁻¹' A.space
@@ -72,7 +72,7 @@ theorem closure_collar_component_eq_of_manifold_pair
     hA hAc (hmeet.subset.trans hAbd) hAK
   obtain ⟨hQc, hQcl⟩ := isConnected_preimage_sdiff_and_closure_eq_of_inter_subset_boundary
     hB hBc ((inter_comm B.space A.space).trans hmeet |>.subset.trans hBbd) hBK
-  have hPQ : c.complement = (P ∪ Q) \ (P ∩ Q) := by
+  have hPQ : ((Set.range (Set.inclusion hLK))ᶜ : Set K.space) = (P ∪ Q) \ (P ∩ Q) := by
     change (Set.range (Set.inclusion hLK))ᶜ =
       (((↑) : K.space → E) ⁻¹' A.space ∪ ((↑) : K.space → E) ⁻¹' B.space) \
         (((↑) : K.space → E) ⁻¹' A.space ∩ ((↑) : K.space → E) ⁻¹' B.space)

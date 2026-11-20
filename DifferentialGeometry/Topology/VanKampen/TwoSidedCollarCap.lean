@@ -29,17 +29,17 @@ private theorem closure_negativeSide_subset {n : ℕ} {M : Type*} [TopologicalSp
     closure h.negativeSide ⊆
       h.negativeSide ∪ range (fun z : Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1 => C (z, 0)) := by
   intro x hx
-  by_cases hxU : x ∈ h.complement
+  by_cases hxU : x ∈ ((Set.range (fun z : Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1 => C (z, 0)))ᶜ : Set M)
   · left
-    have hxK : (⟨x, hxU⟩ : h.complement) ∈ closure (connectedComponent h.negativePoint) := by
+    have hxK : (⟨x, hxU⟩ : ((Set.range (fun z : Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1 => C (z, 0)))ᶜ : Set M)) ∈ closure (connectedComponent h.negativePoint) := by
       rw [closure_subtype]
       exact hx
-    have hxK' : (⟨x, hxU⟩ : h.complement) ∈ connectedComponent h.negativePoint := by
+    have hxK' : (⟨x, hxU⟩ : ((Set.range (fun z : Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1 => C (z, 0)))ᶜ : Set M)) ∈ connectedComponent h.negativePoint := by
       rwa [isClosed_connectedComponent.closure_eq] at hxK
     exact ⟨_, hxK', rfl⟩
   · right
     have hxrange : x ∈ range (fun z : Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1 => C (z, 0)) := by
-      simpa [TwoSidedCollar.complement] using hxU
+      simpa using hxU
     obtain ⟨z, rfl⟩ := hxrange
     exact ⟨z, rfl⟩
 

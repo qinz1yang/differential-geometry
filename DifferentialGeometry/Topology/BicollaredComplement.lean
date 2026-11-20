@@ -51,8 +51,7 @@ theorem compl_eq_negativeSide_or_positiveSide_of_isBicollared_frontier
     Cᶜ = h.negativeSide ∨ Cᶜ = h.positiveSide := by
   have _ : CompactSpace ↥(frontier C) := isCompact_iff_compactSpace.mp hfrcompact
   have _ : ConnectedSpace ↥(frontier C) := isConnected_iff_connectedSpace.mp hfrconn
-  have hcomplement : h.complement = (frontier C)ᶜ := by
-    change (Set.range (Subtype.val : frontier C → X))ᶜ = (frontier C)ᶜ
+  have hcomplement : ((Set.range (Subtype.val : frontier C → X))ᶜ : Set X) = (frontier C)ᶜ := by
     rw [Subtype.range_coe]
   have hkey : (frontier C)ᶜ = h.negativeSide ∪ h.positiveSide := by
     rw [← hcomplement]
