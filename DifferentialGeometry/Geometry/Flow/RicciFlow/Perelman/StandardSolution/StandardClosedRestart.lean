@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ClosedGluing
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.GluedFamilyRegularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardSolution
 public import DifferentialGeometry.Geometry.Metric.Family.Cartesian
 

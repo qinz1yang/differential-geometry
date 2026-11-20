@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.Tensor.Scaling
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ShorterMetricTimeBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Metric.UniformMetricTimeBounds
 public import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
 public import DifferentialGeometry.Geometry.Curvature.Bounds.Tower
 

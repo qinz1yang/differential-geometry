@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompactCommonExistence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.CompactFlowExistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Maximal.FlowToBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.AlmostNonnegativeSectional
 

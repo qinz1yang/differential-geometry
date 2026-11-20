@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivati
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Maximal.Scaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.CompactCurvatureControl
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -168,4 +168,27 @@ theorem exists_compact_flow_scaled_curvature_bound
     rw [hmetric, sqrt_normSq0S_metricRm04_scale, div_inv_eq_mul]
     exact mul_le_mul_of_nonneg_right hb hQ.le
 
+theorem exists_flowTo_beyond_compactCurvatureControlTime (g₀ : SmoothRiemannianMetric I M)
+    (hdim : Module.finrank ℝ E = 3) (B : ℝ)
+    (hinit : ∀ x : M, Real.sqrt (normSq0S g₀ x 4 (metricRm04 g₀ x)) ≤ B) :
+    ∃ τ : ℝ, compactCurvatureControlTime 3 B < τ ∧
+      ∃ F : FlowTo g₀ τ,
+        ∀ t ∈ Icc 0 (compactCurvatureControlTime 3 B), ∀ x : M,
+          Real.sqrt (normSq0S (F.S.base.metric t) x 4 (metricRm04 (F.S.base.metric t) x)) ≤
+            Real.sqrt (2 * B ^ 2 + 1) := by
+  obtain ⟨τ, hτ, F, hF⟩ := exists_compact_flow_scaled_curvature_bound g₀ hdim B one_pos
+    (fun x => by rw [mul_one]; exact hinit x)
+  rw [div_one] at hτ hF
+  exact ⟨τ, hτ, F, fun t ht x => by simpa only [mul_one] using hF t ht x⟩
+
+theorem exists_common_compact_flows_of_initial_rm_bound (hdim : Module.finrank ℝ E = 3) (B : ℝ)
+    (gSeq : ℕ → SmoothRiemannianMetric I M)
+    (hinit : ∀ n x, Real.sqrt (normSq0S (gSeq n) x 4 (metricRm04 (gSeq n) x)) ≤ B) :
+    ∃ T : ℝ, 0 < T ∧ ∀ n : ℕ,
+      ∃ τ : ℝ, T < τ ∧ ∃ F : FlowTo (gSeq n) τ,
+        ∀ t ∈ Icc 0 T, ∀ x : M,
+          Real.sqrt (normSq0S (F.S.base.metric t) x 4 (metricRm04 (F.S.base.metric t) x)) ≤
+            Real.sqrt (2 * B ^ 2 + 1) :=
+  ⟨compactCurvatureControlTime 3 B, compactCurvatureControlTime_pos 3 B, fun n =>
+    exists_flowTo_beyond_compactCurvatureControlTime (gSeq n) hdim B (hinit n)⟩
 end DifferentialGeometry.RicciFlow

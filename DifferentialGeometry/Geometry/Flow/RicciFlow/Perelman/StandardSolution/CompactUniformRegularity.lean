@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompactUniformExistence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.CompactFlowExistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MixedCurvatureBounds
 
 @[expose] public section
