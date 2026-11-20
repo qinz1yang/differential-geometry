@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Plateau.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.AreaTransport
 public import DifferentialGeometry.Geometry.Metric.Distance.PathLength
 public import DifferentialGeometry.Geometry.MinimalSurface.Approximation
@@ -27,18 +28,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
 
-structure DiskLocalExtension (u : Disk → Q) (z : Disk) where
-  map : ℂ → Q
-  domain : Set ℂ
-  isOpen_domain : IsOpen domain
-  mem_domain : (z : ℂ) ∈ domain
-  smooth : ContMDiffOn 𝓘(ℝ, ℂ) I ∞ map domain
-  agrees : EqOn map (diskExtension u) (domain ∩ Metric.closedBall (0 : ℂ) 1)
-
-structure SmoothDisk where
-  map : C(Disk, Q)
-  smooth : ∀ z : Disk, Nonempty (DiskLocalExtension (I := I) map z)
-
 omit [IsManifold I ∞ Q] in
 theorem SmoothDisk.contMDiffOn_extension (u : SmoothDisk (I := I) (Q := Q)) :
     ContMDiffOn 𝓘(ℝ, ℂ) I ∞ (diskExtension u.map) (Metric.closedBall (0 : ℂ) 1) := by
@@ -52,19 +41,6 @@ theorem SmoothDisk.contMDiffOn_extension (u : SmoothDisk (I := I) (Q := Q)) :
   apply hF.contMDiffWithinAt.congr_of_eventuallyEq_of_mem _ hz
   filter_upwards [self_mem_nhdsWithin, hdomainWithin] with w hw hdomainw
   exact (F.agrees ⟨hdomainw, hw⟩).symm
-
-def SmoothDisk.differential (u : SmoothDisk (I := I) (Q := Q)) (z : Disk)
-    (v : ℂ) : TangentSpace I (u.map z) := by
-  simpa only [diskExtension_coe] using
-    mfderivWithin 𝓘(ℝ, ℂ) I (diskExtension u.map)
-      (Metric.closedBall (0 : ℂ) 1) (z : ℂ) v
-
-def SmoothDisk.IsConformal (u : SmoothDisk (I := I) (Q := Q))
-    (g : SmoothRiemannianMetric I Q) : Prop :=
-  ∀ z : Disk,
-    g.inner (u.map z) (u.differential z 1) (u.differential z Complex.I) = 0 ∧
-    g.inner (u.map z) (u.differential z 1) (u.differential z 1) =
-      g.inner (u.map z) (u.differential z Complex.I) (u.differential z Complex.I)
 
 theorem disk_within_speed_bound (g : SmoothRiemannianMetric I Q)
     (u : SmoothDisk (I := I) (Q := Q)) :
@@ -200,28 +176,6 @@ theorem smooth_disk_edist_bound (g : SmoothRiemannianMetric I Q)
 
 variable [FiniteDimensional ℝ E]
 
-def diskLocalTension (g : SmoothRiemannianMetric I Q) (F : ℂ → Q) (z : ℂ) :
-    TangentSpace I (F z) := by
-  have v₁ : TangentSpace I (F z) := by
-    simpa only [zero_smul, add_zero] using
-      covDerivAlong g (fun t : ℝ => F (z + t • (1 : ℂ)))
-        (fun t => mfderiv 𝓘(ℝ, ℂ) I F (z + t • (1 : ℂ)) (1 : ℂ)) 0
-  have v₂ : TangentSpace I (F z) := by
-    simpa only [zero_smul, add_zero] using
-      covDerivAlong g (fun t : ℝ => F (z + t • Complex.I))
-        (fun t => mfderiv 𝓘(ℝ, ℂ) I F (z + t • Complex.I) Complex.I) 0
-  exact v₁ + v₂
-
-def SmoothDisk.IsHarmonic (u : SmoothDisk (I := I) (Q := Q))
-    (g : SmoothRiemannianMetric I Q) : Prop :=
-  ∀ z : Disk, ∀ F : DiskLocalExtension (I := I) u.map z,
-    diskLocalTension g F.map (z : ℂ) = 0
-
-def DiskLocalTensionClosureLocality (g : SmoothRiemannianMetric I Q) : Prop :=
-  ∀ {F G : ℂ → Q} {U : Set ℂ}, IsOpen U → EqOn F G U → ∀ {z : ℂ}, z ∈ closure U →
-    ContMDiffAt 𝓘(ℝ, ℂ) I ∞ F z → ContMDiffAt 𝓘(ℝ, ℂ) I ∞ G z →
-    (diskLocalTension g F z : E) = (diskLocalTension g G z : E)
-
 theorem diskLocalTension_congr_of_eqOn_of_mem_closure (g : SmoothRiemannianMetric I Q)
     (hloc : DiskLocalTensionClosureLocality (I := I) (Q := Q) g)
     {F G : ℂ → Q} {U : Set ℂ} (hU : IsOpen U) (hFG : EqOn F G U) {z : ℂ}
@@ -265,14 +219,6 @@ theorem SmoothDisk.isHarmonic_of_localExtension (g : SmoothRiemannianMetric I Q)
     (hsm (z : ℂ) (hDN z.property)).contMDiffAt hNmem
   rw [hloc hVopen heq hzcl hFsm hUsm]
   exact hharm (z : ℂ) z.property
-
-structure SmoothWeaklyMonotoneCircleMap where
-  map : C(Surgery.Topology.Circle, Surgery.Topology.Circle)
-  lift : ℝ → ℝ
-  smooth_lift : ContDiff ℝ ∞ lift
-  monotone_lift : Monotone lift
-  increment : ∀ t, lift (t + 1) = lift t + 1
-  lift_eq : ∀ t : ℝ, map (t : Surgery.Topology.Circle) = (lift t : Surgery.Topology.Circle)
 
 theorem SmoothWeaklyMonotoneCircleMap.isWeaklyMonotone
     (σ : SmoothWeaklyMonotoneCircleMap) : Area.FreeLoop.IsWeaklyMonotoneCircleMap σ.map :=
@@ -571,12 +517,6 @@ theorem smooth_exact_disk_density (g : SmoothRiemannianMetric I Q)
   · have hw j : diskArea g (w j).map = Geometry.riemannianDiskArea g' (vj j) :=
       harea (vj j)
     simpa only [hw, hlim] using htend
-
-def IsSignedWeaklyMonotoneTrace (u : Disk → Q) (γ : Surgery.Topology.ContinuousFreeLoop Q) : Prop :=
-  ∃ φ : ℝ → ℝ, Continuous φ ∧
-    ((Monotone φ ∧ ∀ t, φ (t + 1) = φ t + 1) ∨
-      (Antitone φ ∧ ∀ t, φ (t + 1) = φ t - 1)) ∧
-    ∀ t : ℝ, u (diskBoundary (t : Surgery.Topology.Circle)) = γ (φ t : Surgery.Topology.Circle)
 
 omit boundarylessI t2Q compactQ in
 def diskReflection (z : Disk) : Disk :=

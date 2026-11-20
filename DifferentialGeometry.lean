@@ -12487,6 +12487,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Inte
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.MinimizingDiskTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.MorreyDiskHomogeneousCoordinates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Plateau
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Plateau.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauAreaVariationBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauBoundaryRegularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauBridge
