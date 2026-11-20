@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalNonnegativeCurvature
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PullbackSectionalLowerLimit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalCompatibleBackwardFlow
 public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
