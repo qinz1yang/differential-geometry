@@ -21683,6 +21683,7 @@ public import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
 public import DifferentialGeometry.Geometry.Operator.Laplacian.OneDimensional
 public import DifferentialGeometry.Geometry.Operator.Laplacian.Pullback
 public import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
+public import DifferentialGeometry.Geometry.Operator.Laplacian.Rough.Defs
 public import DifferentialGeometry.Geometry.Operator.Laplacian.RoughBound
 public import DifferentialGeometry.Geometry.Operator.Laplacian.TensorInner
 public import DifferentialGeometry.Geometry.Operator.Laplacian.TimeDerivative
