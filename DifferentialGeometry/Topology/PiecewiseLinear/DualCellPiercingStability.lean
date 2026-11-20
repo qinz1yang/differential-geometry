@@ -8,6 +8,7 @@ module
 public import Mathlib.Topology.EMetricSpace.Paracompact
 public import Mathlib.Topology.ShrinkingLemma
 public import DifferentialGeometry.Topology.PiecewiseLinear.CommonCircleNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.DualCellPiercingStability.Defs
 
 @[expose] public section
 
@@ -23,12 +24,49 @@ open Classical in
 def HasImageDerivedNeighborhoodSurfaceTraces
     (K : Geometry.SimplicialComplex ℝ E) (h : E → E) (N J S₀ S₁ : Set E) : Prop :=
   ∃ R L P₀ P₁ : Geometry.SimplicialComplex ℝ E,
-    R.faces.Finite ∧ L.faces.Finite ∧ P₀.faces.Finite ∧ P₁.faces.Finite ∧
-    IsSubdivision R K ∧ L.space = J ∧ P₀.space = S₀ ∧ P₁.space = S₁ ∧
-    P₀.faces ⊆ R.faces ∧ P₁.faces ⊆ R.faces ∧
-    L.faces ⊆ P₀.faces ∧ L.faces ⊆ P₁.faces ∧
-    h '' N ∩ h '' S₀ = h '' (derivedNeighborhood P₀ L).space ∧
-    h '' N ∩ h '' S₁ = h '' (derivedNeighborhood P₁ L).space
+    let d : ImageDerivedNeighborhoodSurfaceTracesData E := ⟨R, L, P₀, P₁⟩
+    d.subdivisionFinite ∧ d.circleFinite ∧ d.surfaceFinite₀ ∧ d.surfaceFinite₁ ∧
+    d.isSubdivision K ∧ d.circleSpaceEq J ∧ d.surfaceSpaceEq₀ S₀ ∧ d.surfaceSpaceEq₁ S₁ ∧
+    d.surfaceSubcomplex₀ ∧ d.surfaceSubcomplex₁ ∧
+    d.circleSubcomplex₀ ∧ d.circleSubcomplex₁ ∧
+    d.surfaceTraceEq₀ h N S₀ ∧ d.surfaceTraceEq₁ h N S₁
+
+namespace ImageDerivedNeighborhoodSurfaceTracesData
+
+theorem to_hasImageDerivedNeighborhoodSurfaceTraces
+    (d : ImageDerivedNeighborhoodSurfaceTracesData E)
+    (K : Geometry.SimplicialComplex ℝ E) (h : E → E) (N J S₀ S₁ : Set E)
+    (hsubdivisionFinite : d.subdivisionFinite) (hcircleFinite : d.circleFinite)
+    (hsurfaceFinite₀ : d.surfaceFinite₀) (hsurfaceFinite₁ : d.surfaceFinite₁)
+    (hisSubdivision : d.isSubdivision K) (hcircleSpaceEq : d.circleSpaceEq J)
+    (hsurfaceSpaceEq₀ : d.surfaceSpaceEq₀ S₀) (hsurfaceSpaceEq₁ : d.surfaceSpaceEq₁ S₁)
+    (hsurfaceSubcomplex₀ : d.surfaceSubcomplex₀)
+    (hsurfaceSubcomplex₁ : d.surfaceSubcomplex₁)
+    (hcircleSubcomplex₀ : d.circleSubcomplex₀) (hcircleSubcomplex₁ : d.circleSubcomplex₁)
+    (hsurfaceTraceEq₀ : d.surfaceTraceEq₀ h N S₀)
+    (hsurfaceTraceEq₁ : d.surfaceTraceEq₁ h N S₁) :
+    HasImageDerivedNeighborhoodSurfaceTraces K h N J S₀ S₁ :=
+  ⟨d.R, d.L, d.P₀, d.P₁, hsubdivisionFinite, hcircleFinite, hsurfaceFinite₀,
+    hsurfaceFinite₁, hisSubdivision, hcircleSpaceEq, hsurfaceSpaceEq₀, hsurfaceSpaceEq₁,
+    hsurfaceSubcomplex₀, hsurfaceSubcomplex₁, hcircleSubcomplex₀, hcircleSubcomplex₁,
+    hsurfaceTraceEq₀, hsurfaceTraceEq₁⟩
+
+end ImageDerivedNeighborhoodSurfaceTracesData
+
+theorem hasImageDerivedNeighborhoodSurfaceTraces_iff_exists_data
+    {K : Geometry.SimplicialComplex ℝ E} {h : E → E} {N J S₀ S₁ : Set E} :
+    HasImageDerivedNeighborhoodSurfaceTraces K h N J S₀ S₁ ↔
+      ∃ d : ImageDerivedNeighborhoodSurfaceTracesData E,
+        d.subdivisionFinite ∧ d.circleFinite ∧ d.surfaceFinite₀ ∧ d.surfaceFinite₁ ∧
+        d.isSubdivision K ∧ d.circleSpaceEq J ∧ d.surfaceSpaceEq₀ S₀ ∧
+        d.surfaceSpaceEq₁ S₁ ∧ d.surfaceSubcomplex₀ ∧ d.surfaceSubcomplex₁ ∧
+        d.circleSubcomplex₀ ∧ d.circleSubcomplex₁ ∧ d.surfaceTraceEq₀ h N S₀ ∧
+        d.surfaceTraceEq₁ h N S₁ := by
+  constructor
+  · rintro ⟨R, L, P₀, P₁, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14⟩
+    exact ⟨⟨R, L, P₀, P₁⟩, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14⟩
+  · rintro ⟨⟨R, L, P₀, P₁⟩, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14⟩
+    exact ⟨R, L, P₀, P₁, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14⟩
 
 open Classical in
 theorem IsCommonAnnularDerivedNeighborhood.hasImageDerivedNeighborhoodSurfaceTraces
@@ -40,8 +78,10 @@ theorem IsCommonAnnularDerivedNeighborhood.hasImageDerivedNeighborhoodSurfaceTra
     htrace₁, -, -⟩ := hN
   refine ⟨R, L, P₀, P₁, hRfin, hLfin, hP₀fin, hP₁fin, hRK, hLspace,
     hP₀space, hP₁space, hP₀R, hP₁R, hLP₀, hLP₁, ?_, ?_⟩
-  · rw [← Set.image_inter h.injective, htrace₀]
-  · rw [← Set.image_inter h.injective, htrace₁]
+  · change h '' N ∩ h '' S₀ = h '' (derivedNeighborhood P₀ L).space
+    rw [← Set.image_inter h.injective, htrace₀]
+  · change h '' N ∩ h '' S₁ = h '' (derivedNeighborhood P₁ L).space
+    rw [← Set.image_inter h.injective, htrace₁]
 
 theorem IsNestedCommonAnnularDerivedNeighborhood.exists_image_open_nesting
     {K : Geometry.SimplicialComplex ℝ E} {A B J S₀ S₁ : Set E}
