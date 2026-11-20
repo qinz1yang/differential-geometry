@@ -8,6 +8,7 @@ module
 public import Mathlib.Topology.Connected.PathConnected
 public import DifferentialGeometry.Topology.PiecewiseLinear.LevelPolygons
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalCycles
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphereSchoenflies
 
 @[expose] public section
