@@ -13144,7 +13144,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossingLeft
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossingTraceWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossingTracedHamiltonIveyCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureBallBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureDerivativeReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureOperatorSectionalBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureOperatorVolumeComparison
