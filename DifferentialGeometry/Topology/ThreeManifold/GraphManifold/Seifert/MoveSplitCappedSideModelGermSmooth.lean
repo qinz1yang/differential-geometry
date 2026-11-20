@@ -63,7 +63,7 @@ theorem embedding_eq_of_mem_target {x : (discPlanarBase.{u} 1).surface.Carrier}
     ((discPlanarBase.{u} 1).collar 0).right_inv hx
   have h1 : σ.2.val 0 < 1 := hsrc
   conv_lhs => rw [← hxe, show σ = (σ.1, halfSpacePoint (σ.2.val 0) σ.2.2) by
-    rw [halfPoint_coord_eq]]
+    rw [halfSpacePoint_coord_eq]]
   exact embedding_collar.{u} σ.1 σ.2.2 h1
 
 section Chart
@@ -115,7 +115,7 @@ theorem liftMap_eq_collarY (t : Bool) {q : (discPlanarBase.{u} 1).surface.Carrie
       E.toTorus.cutMap (E.collarY h hlin t q) := by
   set σ := ((discPlanarBase.{u} 1).collar 0).symm q.1 with hσ
   rw [embedding_eq_of_mem_target hq, E.liftMap_eq_sideCollar h hlin t σ.1 q.2 σ.2.2
-    (lt_of_lt_of_le hε (min_le_left _ _)) (lt_of_lt_of_le hε (min_le_right _ _)), halfPoint_coord_eq]
+    (lt_of_lt_of_le hε (min_le_left _ _)) (lt_of_lt_of_le hε (min_le_right _ _)), halfSpacePoint_coord_eq]
   rfl
 
 theorem norm_embedding_of_mem_target {x : (discPlanarBase.{u} 1).surface.Carrier}

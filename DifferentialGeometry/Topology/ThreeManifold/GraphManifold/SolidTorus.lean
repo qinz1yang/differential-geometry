@@ -6,6 +6,7 @@ public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Orienta
 public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.CliffordCoordinates
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HalfSpacePoint
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HalfSpacePointCoord
 public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.RegularSublevel
 
 @[expose] public section
@@ -131,12 +132,6 @@ theorem halfPoint_eq_halfSpaceOneLift (s : ℝ) (hs : 0 ≤ s) :
   change s = max s 0
   exact (max_eq_left hs).symm
 
-theorem halfPoint_coord_eq (h : EuclideanHalfSpace 1) : halfSpacePoint (h.val 0) h.2 = h := by
-  apply Subtype.ext
-  ext i
-  rw [Subsingleton.elim i 0]
-  rfl
-
 def solidTorusCollar :
     PartialDiffeomorph halfCollarModel (𝓡∂ 3) (Torus × EuclideanHalfSpace 1)
       solidTorusSet.{u} ∞ where
@@ -168,7 +163,7 @@ def solidTorusCollar :
       simp only [cliffordHeight_cliffordSeamMap,
         seamClamp_of_mem (by linarith : (-1 : ℝ) ≤ -h.val 0) (by linarith : -h.val 0 ≤ 1),
         neg_neg]
-      exact halfPoint_coord_eq h
+      exact halfSpacePoint_coord_eq h
   right_inv' := by
     intro p hp
     have hmem : p.val ∈ cliffordSeamTarget := ⟨hp, sphereSecond_ne_zero_of_mem p.2⟩

@@ -556,7 +556,7 @@ theorem portBump_eq_zero_of_not_mem {a M : ℝ} (ha : 0 < a) {x : U}
     refine ⟨((e.symm x).1, ⟨s, h1.le, h2.le⟩), ?_⟩
     change e ((e.symm x).1, halfSpacePoint s _) = x
     rw [show ((e.symm x).1, halfSpacePoint s ((by positivity : (0 : ℝ) ≤ a / 2).trans h1.le)) =
-      e.symm x from Prod.ext rfl (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfPoint_coord_eq _)]
+      e.symm x from Prod.ext rfl (DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint_coord_eq _)]
     exact e.right_inv hxt
   · rfl
 
@@ -1105,7 +1105,7 @@ theorem exists_of_portBump_ne_zero {a M : ℝ} (ha : 0 < a) {x : U} (hx : portBu
     have h3 : ((e.symm x).1, Manifold.halfSpaceOneLift s) = e.symm x := by
       refine Prod.ext rfl ?_
       rw [← DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfPoint_eq_halfSpaceOneLift s (by linarith)]
-      exact DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfPoint_coord_eq _
+      exact DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint_coord_eq _
     rw [h3]
     exact (e.right_inv hxt).symm
   · exact absurd rfl hx
@@ -2000,7 +2000,7 @@ theorem exists_open_portPieceMap_low (hsrc : e.source = halfCollarSource) (ha₁
     have h1 : (r.1, Manifold.halfSpaceOneLift (r.2.val 0)) = r := by
       refine Prod.ext rfl ?_
       rw [← DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfPoint_eq_halfSpaceOneLift _ hr0]
-      exact DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfPoint_coord_eq _
+      exact DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint_coord_eq _
     rw [h1]
 
 theorem exists_open_portPieceMap_high {a : ℝ} (ha : 0 < a)

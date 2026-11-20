@@ -478,7 +478,7 @@ theorem collar_collarT {q : Q.surface.Carrier} (hq : q ∈ (Q.collar l).target) 
     Q.collar l (collarT Q l q, halfSpacePoint (collarS Q l q) (collarS_nonneg Q l q)) = q := by
   have h : ((collarT Q l q, halfSpacePoint (collarS Q l q) (collarS_nonneg Q l q)) :
       Circle × EuclideanHalfSpace 1) = (Q.collar l).symm q :=
-    Prod.ext rfl (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfPoint_coord_eq _)
+    Prod.ext rfl (DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint_coord_eq _)
   rw [h]
   exact (Q.collar l).right_inv hq
 

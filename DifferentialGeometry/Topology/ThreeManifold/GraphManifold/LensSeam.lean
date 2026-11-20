@@ -206,7 +206,7 @@ def collar :
     refine Prod.ext h1 ?_
     change halfSpacePoint (-T.height (T.seamMap (y.1, -y.2.val 0))) _ = y.2
     exact (halfPoint_congr _ y.2.2 (by rw [T.height_seamMap_of_mem hs, neg_neg])).trans
-      (halfPoint_coord_eq y.2)
+      (halfSpacePoint_coord_eq y.2)
   right_inv' w hw := by
     apply Subtype.ext
     change T.seamMap ((T.seamInv w.val).1, -(halfSpacePoint (-T.height w.val) _).val 0) = w.val

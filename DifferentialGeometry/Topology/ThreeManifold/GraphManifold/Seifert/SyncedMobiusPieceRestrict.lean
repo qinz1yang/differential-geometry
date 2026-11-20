@@ -278,7 +278,7 @@ theorem exists_side_mobius :
     rw [M.source_eq] at hp
     exact hp
   have h1 := hcol t' (h.val 0) h.2 hp1
-  rw [halfPoint_coord_eq, hpq, hq] at h1
+  rw [halfSpacePoint_coord_eq, hpq, hq] at h1
   have hsrc : (σ t', if b then h.val 0 else -h.val 0) ∈ c.source := by
     rw [hc]
     have h0 : 0 ≤ h.val 0 := h.2

@@ -79,7 +79,7 @@ theorem phi_col
       stageCollar D ht ((cidxEquiv D ht C).symm i).1 (p.1, p.2.val 0) :=
     restrictCollar_apply _ _ _ (cidx_target_subset D ht _) (p.1, p.2.val 0) hsrc
   rw [h1, stageCollar_pos D ht _ p.1 (p.2.val 0) hp0 hp]
-  have h2 : halfSpacePoint (p.2.val 0) hp0 = p.2 := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfPoint_coord_eq p.2
+  have h2 : halfSpacePoint (p.2.val 0) hp0 = p.2 := DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint_coord_eq p.2
   rw [h2]
 
 theorem stageCusp_mem_domain (x : SliceIdx D) {p : CuspHalfSpace} (hp : p ∈ cuspDomain) :

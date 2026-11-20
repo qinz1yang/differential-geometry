@@ -644,7 +644,7 @@ theorem planarCollarFormula_mem {k : ℕ} (hk : k = 2 ∨ k = 3) (j : Fin k) (t 
 theorem halfSpaceOneLift_coord (h : EuclideanHalfSpace 1) :
     Manifold.halfSpaceOneLift (h.val 0) = h := by
   rw [← halfPoint_eq_halfSpaceOneLift _ h.2]
-  exact halfPoint_coord_eq h
+  exact halfSpacePoint_coord_eq h
 
 def planarCollarMap (k : ℕ) (hk : k = 2 ∨ k = 3) (j : Fin k)
     (p : Circle × EuclideanHalfSpace 1) : planarSet.{u} k :=
