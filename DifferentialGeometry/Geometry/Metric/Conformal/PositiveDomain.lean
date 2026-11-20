@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.Completeness.PositiveDomain
+public import DifferentialGeometry.Geometry.Metric.Completeness.PseudoEMetric
 public import DifferentialGeometry.Geometry.Metric.Conformal.PositiveDomainCharts
 public import DifferentialGeometry.Geometry.Metric.Conformal.CutoffProfileMetric
 public import DifferentialGeometry.Geometry.Measure.Area.OpenTarget
@@ -139,11 +140,12 @@ theorem canonicalPositiveDomainMetric_complete_homogeneous
       HomogeneouslyRegularMetric (canonicalPositiveDomainMetric g hδ U hU) := by
   have : LocallyCompactSpace M :=
     Manifold.locallyCompact_of_finiteDimensional (M := M) 𝓘(ℝ, E)
+  let : LocallyCompactSpace U := U.isOpen.locallyCompactSpace
   have : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace 𝓘(ℝ, E) M
   let G := canonicalPositiveDomainMetric g hδ U hU
   have hG := canonicalPositiveDomainMetric_inner g hδ U hU
-  exact ⟨DifferentialGeometry.Geometry.riemannianMetricComplete_positive_domain
-      g hδ U hU hK G hG,
+  exact ⟨(DifferentialGeometry.Geometry.riemannianMetricComplete_positive_domain
+      g hδ U hU hK G hG).complete,
     DifferentialGeometry.Geometry.Metric.PositiveDomainCharts.homogeneouslyRegularMetric_positive_domain
       g hδ U hU hK G hG hdim⟩
 

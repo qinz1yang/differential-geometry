@@ -55,8 +55,9 @@ theorem riemannianMetricComplete_positive_domain
       G.inner x v w = (δ (x : M))⁻¹ ^ 2 * (g.restrictOpen U).inner x v w) :
     let : LocallyCompactSpace M :=
       Manifold.locallyCompact_of_finiteDimensional (M := M) 𝓘(ℝ, E)
+    let : LocallyCompactSpace U := U.isOpen.locallyCompactSpace
     let : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace 𝓘(ℝ, E) M
-    DifferentialGeometry.Geometry.RiemannianMetricComplete G := by
+    DifferentialGeometry.RiemannianMetricComplete G := by
   let : LocallyCompactSpace M :=
     Manifold.locallyCompact_of_finiteDimensional (M := M) 𝓘(ℝ, E)
   let : LocallyCompactSpace U := U.isOpen.locallyCompactSpace
@@ -124,6 +125,6 @@ theorem riemannianMetricComplete_positive_domain
   have hcomplete : DifferentialGeometry.RiemannianMetricComplete G :=
     DifferentialGeometry.RiemannianMetricComplete.of_properFun hproper
       (ofReal_abs_sub_le_riemannianEDistOf G f hf hbound)
-  exact hcomplete.complete
+  exact hcomplete
 
 end DifferentialGeometry.Geometry
