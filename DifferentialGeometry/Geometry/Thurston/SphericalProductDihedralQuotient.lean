@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Thurston.SphericalProductCyclicQuotient
+public import DifferentialGeometry.Geometry.Thurston.SphericalProductQuotient
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Quotient
 
 @[expose] public section
@@ -150,27 +150,5 @@ def CylinderQuotientPresentation.normalizeDihedral {Z : Type*} [TopologicalSpace
     · rintro ⟨γ', hγ', rfl⟩
       obtain ⟨γ, hγ, hint⟩ := exists_affineIntertwines_of_mem_closure' h₁ h₂ hγ'
       exact ⟨γ, hγ, hint a⟩
-
-def ProjectiveSumStandardDihedralPresentation : Prop :=
-  Nonempty (CylinderQuotientPresentation (dihedralGroup 0 (1 / 2))
-    (connectedSum projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u}).Carrier)
-
-theorem dihedralCylinderQuotientIsProjectiveSum_of_standard
-    (h : ProjectiveSumStandardDihedralPresentation.{u}) :
-    DihedralCylinderQuotientIsProjectiveSum.{u} := by
-  intro Z _ _ _ c₁ c₂ hne pr
-  obtain ⟨pr₀⟩ := h
-  let pr' := CylinderQuotientPresentation.normalizeDihedral hne pr
-  exact DifferentialGeometry.Topology.Manifold.nonempty_diffeomorph_of_same_fibres pr'.proj
-    pr'.isLocalDiffeomorph pr'.surjective
-    pr₀.proj pr₀.isLocalDiffeomorph pr₀.surjective
-    (fun a b => (pr'.fibres a b).trans (pr₀.fibres a b).symm)
-
-theorem sphericalProductStandardConnectedSum_of_universalCover_of_projectiveSum
-    (hU : SphericalProductUniversalCover.{u})
-    (hP : ProjectiveSumStandardDihedralPresentation.{u}) :
-    DifferentialGeometry.Topology.ThreeManifold.SphericalProductStandardConnectedSum.{u} :=
-  sphericalProductStandardConnectedSum_of_universalCover_of_dihedral hU
-    (dihedralCylinderQuotientIsProjectiveSum_of_standard hP)
 
 end DifferentialGeometry.Geometry.SphericalProduct

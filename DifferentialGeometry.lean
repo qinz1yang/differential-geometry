@@ -12584,9 +12584,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Thurst
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Thurston.HyperbolicPrime
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Thurston.NonnegativeClassificationProof
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Thurston.NonnegativeGeometrizes
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Thurston.SphericalProductCyclicQuotient
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Thurston.SphericalProductDihedralQuotient
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Thurston.SphericalProductQuotient
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Thurston.SphericalStructureStandard
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Thurston.ZeroCutHyperbolic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.BlockInterface

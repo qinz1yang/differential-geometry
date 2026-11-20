@@ -322,16 +322,13 @@ theorem nonempty_diffeomorph_of_cyclic_presentation
   exact DifferentialGeometry.Topology.Manifold.nonempty_diffeomorph_of_same_fibres
     pr.proj pr.isLocalDiffeomorph pr.surjective v hv (cylinderUntwist_surjective hc) hfib
 
-theorem cyclicCylinderQuotientIsSphereTwoTimesCircle :
-    CyclicCylinderQuotientIsSphereTwoTimesCircle.{u} := by
-  intro Z _ _ _ A c hA hc pr
-  exact nonempty_diffeomorph_of_cyclic_presentation A c hA hc pr
-
-theorem sphericalProductStandardConnectedSum_of_universalCover_of_dihedral
-    (hU : SphericalProductUniversalCover.{u})
-    (hD : DihedralCylinderQuotientIsProjectiveSum.{u}) :
-    DifferentialGeometry.Topology.ThreeManifold.SphericalProductStandardConnectedSum.{u} :=
-  sphericalProductStandardConnectedSum_of_universalCover hU
-    cyclicCylinderQuotientIsSphereTwoTimesCircle hD
+theorem cyclicCylinderQuotientIsSphereTwoTimesCircle
+    (Z : Type u) [TopologicalSpace Z] [ChartedSpace E3 Z] [IsManifold (𝓡 3) ∞ Z]
+    (A : E3 ≃ₗᵢ[ℝ] E3) (c : ℝ)
+    (hA : LinearMap.det (A.toLinearEquiv : E3 →ₗ[ℝ] E3) = 1) (hc : c ≠ 0)
+    (pr : CylinderQuotientPresentation (Subgroup.zpowers (A, AffineIsometryEquiv.vaddConst ℝ c))
+      Z) :
+    Nonempty (Z ≃ₘ⟮𝓡 3, (𝓡 2).prod (𝓡 1)⟯ SphereTwoTimesCircle) :=
+  nonempty_diffeomorph_of_cyclic_presentation A c hA hc pr
 
 end DifferentialGeometry.Geometry.SphericalProduct

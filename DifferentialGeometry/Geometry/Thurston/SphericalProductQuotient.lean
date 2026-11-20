@@ -172,21 +172,6 @@ def SphericalProductUniversalCover : Prop :=
       (∀ γ ∈ G, LinearMap.det (γ.1.toLinearEquiv : E3 →ₗ[ℝ] E3) = lineSign γ.2) ∧
       Nonempty (CylinderQuotientPresentation G P.Carrier)
 
-def CyclicCylinderQuotientIsSphereTwoTimesCircle : Prop :=
-  ∀ (Z : Type u) [TopologicalSpace Z] [ChartedSpace E3 Z] [IsManifold (𝓡 3) ∞ Z]
-    (A : E3 ≃ₗᵢ[ℝ] E3) (c : ℝ), LinearMap.det (A.toLinearEquiv : E3 →ₗ[ℝ] E3) = 1 → c ≠ 0 →
-    CylinderQuotientPresentation (Subgroup.zpowers (A, AffineIsometryEquiv.vaddConst ℝ c)) Z →
-    Nonempty (Z ≃ₘ⟮𝓡 3, (𝓡 2).prod (𝓡 1)⟯ SphereTwoTimesCircle)
-
-def DihedralCylinderQuotientIsProjectiveSum : Prop :=
-  ∀ (Z : Type u) [TopologicalSpace Z] [ChartedSpace E3 Z] [IsManifold (𝓡 3) ∞ Z]
-    (c₁ c₂ : ℝ), c₁ ≠ c₂ →
-    CylinderQuotientPresentation (Subgroup.closure
-      {(LinearIsometryEquiv.neg ℝ, AffineIsometryEquiv.pointReflection ℝ c₁),
-        (LinearIsometryEquiv.neg ℝ, AffineIsometryEquiv.pointReflection ℝ c₂)}) Z →
-    Nonempty (Z ≃ₘ⟮𝓡 3, 𝓡 3⟯
-      (connectedSum projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u}).Carrier)
-
 theorem exists_classified_presentation_of_universalCover
     (hU : SphericalProductUniversalCover.{u}) (P : ConnectedClosedOrientedManifold.{u} 3)
     (g : GeometricStructure (𝓡 3) P.Carrier) (hg : g.model = .sphericalProduct) :
@@ -198,20 +183,5 @@ theorem exists_classified_presentation_of_universalCover
           (LinearIsometryEquiv.neg ℝ, AffineIsometryEquiv.pointReflection ℝ c₂)}) := by
   obtain ⟨G, hfree, horient, ⟨pr⟩⟩ := hU P g hg
   exact ⟨G, ⟨pr⟩, pr.classification hfree horient⟩
-
-theorem sphericalProductStandardConnectedSum_of_universalCover
-    (hU : SphericalProductUniversalCover.{u})
-    (hC : CyclicCylinderQuotientIsSphereTwoTimesCircle.{u})
-    (hD : DihedralCylinderQuotientIsProjectiveSum.{u}) :
-    DifferentialGeometry.Topology.ThreeManifold.SphericalProductStandardConnectedSum.{u} := by
-  intro P g hg
-  obtain ⟨G, ⟨pr⟩, hcls⟩ := exists_classified_presentation_of_universalCover hU P g hg
-  rcases hcls with ⟨A, c, hA, hc, rfl⟩ | ⟨c₁, c₂, hne, rfl⟩
-  · obtain ⟨f⟩ := hC P.Carrier A c hA hc pr
-    exact isStandardConnectedSum_of_standard_factor P
-      (isStandardFactor_of_diffeomorph_sphereTwoTimesCircle P f)
-  · obtain ⟨f⟩ := hD P.Carrier c₁ c₂ hne pr
-    exact isStandardConnectedSum_of_diffeomorph f
-      isStandardConnectedSum_connectedSum_projectiveThreeSpaceLift
 
 end DifferentialGeometry.Geometry.SphericalProduct

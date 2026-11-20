@@ -1,7 +1,9 @@
 module
 
 public import DifferentialGeometry.Geometry.Thurston.ProjectiveSumDihedralChart
+public import DifferentialGeometry.Geometry.Thurston.SphericalProductCyclicQuotient
 public import DifferentialGeometry.Geometry.Thurston.SphericalProductDihedralQuotient
+public import DifferentialGeometry.Geometry.Thurston.SphericalProductUniversalCover
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Composition
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 public import DifferentialGeometry.Topology.Order.Interval
@@ -595,18 +597,35 @@ def projectiveThreeSpaceAntipodalPresentation :
     (SphericalSpaceFormGroup.antipodal_projection_eq_iff x y)
 
 theorem projectiveSumStandardDihedralPresentation :
-    ProjectiveSumStandardDihedralPresentation.{u} :=
+    Nonempty (CylinderQuotientPresentation (dihedralGroup 0 (1 / 2))
+      (connectedSum projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u}).Carrier) :=
   DifferentialGeometry.Topology.ThreeManifold.nonempty_connectedSum_dihedralPresentation
     projectiveThreeSpaceLift.{u} projectiveThreeSpaceAntipodalPresentation
 
-theorem dihedralCylinderQuotientIsProjectiveSum :
-    DihedralCylinderQuotientIsProjectiveSum.{u} :=
-  dihedralCylinderQuotientIsProjectiveSum_of_standard projectiveSumStandardDihedralPresentation
+theorem dihedralCylinderQuotientIsProjectiveSum
+    (Z : Type u) [TopologicalSpace Z] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) Z] [IsManifold (𝓡 3) ∞ Z]
+    (c₁ c₂ : ℝ) (hne : c₁ ≠ c₂)
+    (pr : CylinderQuotientPresentation (dihedralGroup c₁ c₂) Z) :
+    Nonempty (Z ≃ₘ⟮𝓡 3, 𝓡 3⟯
+      (connectedSum projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u}).Carrier) := by
+  obtain ⟨pr₀⟩ := projectiveSumStandardDihedralPresentation.{u}
+  let pr' := CylinderQuotientPresentation.normalizeDihedral hne pr
+  exact DifferentialGeometry.Topology.Manifold.nonempty_diffeomorph_of_same_fibres pr'.proj
+    pr'.isLocalDiffeomorph pr'.surjective
+    pr₀.proj pr₀.isLocalDiffeomorph pr₀.surjective
+    (fun a b => (pr'.fibres a b).trans (pr₀.fibres a b).symm)
 
-theorem sphericalProductStandardConnectedSum_of_universalCover_only
-    (hU : SphericalProductUniversalCover.{u}) :
-    DifferentialGeometry.Topology.ThreeManifold.SphericalProductStandardConnectedSum.{u} :=
-  sphericalProductStandardConnectedSum_of_universalCover_of_projectiveSum hU
-    projectiveSumStandardDihedralPresentation
+theorem sphericalProductStandardConnectedSum :
+    DifferentialGeometry.Topology.ThreeManifold.SphericalProductStandardConnectedSum.{u} := by
+  intro P g hg
+  obtain ⟨G, ⟨pr⟩, hcls⟩ :=
+    exists_classified_presentation_of_universalCover sphericalProductUniversalCover P g hg
+  rcases hcls with ⟨A, c, hA, hc, rfl⟩ | ⟨c₁, c₂, hne, rfl⟩
+  · obtain ⟨f⟩ := cyclicCylinderQuotientIsSphereTwoTimesCircle P.Carrier A c hA hc pr
+    exact isStandardConnectedSum_of_standard_factor P
+      (isStandardFactor_of_diffeomorph_sphereTwoTimesCircle P f)
+  · obtain ⟨f⟩ := dihedralCylinderQuotientIsProjectiveSum P.Carrier c₁ c₂ hne pr
+    exact isStandardConnectedSum_of_diffeomorph f
+      isStandardConnectedSum_connectedSum_projectiveThreeSpaceLift
 
 end DifferentialGeometry.Geometry.SphericalProduct

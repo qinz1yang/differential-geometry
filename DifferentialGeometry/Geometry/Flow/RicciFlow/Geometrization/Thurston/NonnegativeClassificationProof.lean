@@ -37,7 +37,7 @@ theorem geometrizes_of_sectional_nonneg
     DifferentialGeometry.Topology.ThreeManifold.Geometrizes P :=
   DifferentialGeometry.Topology.ThreeManifold.geometrizes_of_nonnegative_of_classification DifferentialGeometry.Geometry.closedNonnegativeClassification
     DifferentialGeometry.Topology.ThreeManifold.flatStructurePrime
-    (sphericalProductStandardConnectedSum_of_universalCover_only sphericalProductUniversalCover)
+    sphericalProductStandardConnectedSum
     P g hsec
 
 end DifferentialGeometry.Geometry

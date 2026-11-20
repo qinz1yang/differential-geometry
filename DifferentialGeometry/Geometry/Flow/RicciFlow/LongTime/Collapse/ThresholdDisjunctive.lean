@@ -117,8 +117,7 @@ theorem geometrizes_of_closedGeometric_cut_piece (M : ConnectedClosedOrientedMan
   rcases hG with hG | hG | hG
   · exact geometrizes_of_sphericalStructure M (G.pullback e.symm) (hmodel.trans hG)
   · exact geometrizes_of_sphericalProductStructure
-      (DifferentialGeometry.Geometry.SphericalProduct.sphericalProductStandardConnectedSum_of_universalCover_only
-        DifferentialGeometry.Geometry.SphericalProduct.sphericalProductUniversalCover)
+      DifferentialGeometry.Geometry.SphericalProduct.sphericalProductStandardConnectedSum
       M (G.pullback e.symm) (hmodel.trans hG)
   · exact geometrizes_of_euclideanStructure flatStructurePrime M (G.pullback e.symm)
       (hmodel.trans hG)
