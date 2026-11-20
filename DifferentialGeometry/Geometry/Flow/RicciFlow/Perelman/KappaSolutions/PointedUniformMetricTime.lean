@@ -1,13 +1,165 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.WeightedCompactTime
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedMetricTimeControl
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Metric.TimeDifference
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.NormalizedKLimMetricControl
 
 @[expose] public section
 
 noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+section KLimMetricTimeControl
+
+open _root_.Bundle Set
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.CheegerGromovCompactness
+open scoped _root_.Manifold ContDiff
+
+universe u uE uH
+
+section Metric
+
+variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [CompleteSpace E]
+  {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [T2Space M] {D : RealTimeInterval}
+
+end Metric
+
+section Pointed
+
+variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [CompleteSpace E]
+  {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {D : RealTimeInterval}
+
+local instance timeControlTopology (F : PointedFlowData.{u, uE, uH} (I := I) D) :
+    TopologicalSpace F.M := F.topology
+local instance timeControlCharted (F : PointedFlowData.{u, uE, uH} (I := I) D) :
+    ChartedSpace H F.M := F.charted
+local instance timeControlSmooth (F : PointedFlowData.{u, uE, uH} (I := I) D) :
+    IsManifold I ∞ F.M := F.smooth
+private local instance timeControlT2 (F : PointedFlowData.{u, uE, uH} (I := I) D) :
+    T2Space F.M := F.t2
+
+private theorem KLim.metric_inner_time_difference_le
+    {F : PointedFlowData.{u, uE, uH} (I := I) D} {kappa C a s t : ℝ}
+    (hK : KLim kappa F) (hs : s ∈ Icc a 0) (ht : t ∈ Icc a 0)
+    (x : F.M) (hC : F.S.scalar 0 x ≤ C) (v : TangentSpace I x) :
+    |(F.S.base.metric t).inner x v v - (F.S.base.metric s).inner x v v| ≤
+      ((C * Real.exp (C * (-a))) * (F.S.base.metric 0).inner x v v) * |t - s| := by
+  have hslab : Icc a 0 ⊆ D.carrier := by
+    intro q hq
+    simpa only [hK.carrier_eq, mem_Iic] using hq.2
+  have hreg : Ioo a 0 ⊆ D.regular := by
+    intro q hq
+    simpa only [hK.regular_eq, mem_Iio] using hq.2
+  have hRic (q : ℝ) (hq : q ∈ Ioo a 0) :
+      ‖F.S.ricciAt q x (vec2 v v)‖ ≤
+        ((C / 2) * Real.exp (C * (-a))) * (F.S.base.metric 0).inner x v v :=
+    hK.ricci_energy_bound_on_backward_slab ⟨hq.1.le, hq.2.le⟩ x hC v le_rfl
+  have h := DifferentialGeometry.RicciFlow.Estimates.abs_metric_inner_time_sub_le_of_ricci_bound
+    F.S F.isSolution hslab hreg x v hRic hs ht
+  convert h using 1
+  ring
+
+end Pointed
+
+end KLimMetricTimeControl
+
+section PointedMetricTimeControl
+
+open _root_.Bundle Filter Set
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.CheegerGromovCompactness
+open scoped _root_.Manifold ContDiff _root_.Topology
+
+universe u uE uH
+
+variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [CompleteSpace E]
+  {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+
+local instance pointedTimeTopology {D : RealTimeInterval}
+    (F : PointedFlowData.{u, uE, uH} (I := I) D) : TopologicalSpace F.M := F.topology
+local instance pointedTimeCharted {D : RealTimeInterval}
+    (F : PointedFlowData.{u, uE, uH} (I := I) D) : ChartedSpace H F.M := F.charted
+local instance pointedTimeSmooth {D : RealTimeInterval}
+    (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I ∞ F.M := F.smooth
+private local instance pointedTimeC1 {D : RealTimeInterval}
+    (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I 1 F.M :=
+  IsManifold.of_le (n := ∞) (by decide)
+private local instance pointedTimeT2 {D : RealTimeInterval}
+    (F : PointedFlowData.{u, uE, uH} (I := I) D) : T2Space F.M := F.t2
+
+local instance pointedTimeMetricTopology
+    (F : PointedRiemannianManifold.{u, uE, uH} (I := I)) : TopologicalSpace F.M := F.topology
+local instance pointedTimeMetricCharted
+    (F : PointedRiemannianManifold.{u, uE, uH} (I := I)) : ChartedSpace H F.M := F.charted
+private local instance pointedTimeMetricSmooth
+    (F : PointedRiemannianManifold.{u, uE, uH} (I := I)) : IsManifold I ∞ F.M := F.smooth
+private local instance pointedTimeMetricC1
+    (F : PointedRiemannianManifold.{u, uE, uH} (I := I)) : IsManifold I 1 F.M :=
+  IsManifold.of_le (n := ∞) (by decide)
+private local instance pointedTimeMetricT2
+    (F : PointedRiemannianManifold.{u, uE, uH} (I := I)) : T2Space F.M := F.t2
+
+private theorem exists_pointed_metric_time_modulus_on_compact
+    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
+    {L : PointedFlowData.{u, uE, uH} (I := I) X.D} {phi : ℕ → ℕ}
+    (Phi : PointedCGHMaps (I := I) X (L.atTime (I := I) 0) phi)
+    {kappa : ℝ} (hsource : ∀ i, KLim (I := I) kappa (X.term i))
+    (C : MetricConvergenceData (I := I) (Phi.atTime (L := L) 0))
+    (hcanonical : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData
+      (I := I) (Phi.atTime (L := L) 0) k)
+    (K : Set L.M) (hK : IsCompact K) (a : ℝ) :
+    ∃ B : ℝ, 0 < B ∧ ∀ᶠ i in atTop, K ⊆ Phi.source i ∧
+      ∀ s ∈ Icc a 0, ∀ t ∈ Icc a 0, ∀ x ∈ K, ∀ v : TangentSpace I x,
+        |((X.term (phi i)).S.base.metric t).inner (Phi.map i x)
+            (mfderiv I I (Phi.map i) x v) (mfderiv I I (Phi.map i) x v) -
+          ((X.term (phi i)).S.base.metric s).inner (Phi.map i x)
+            (mfderiv I I (Phi.map i) x v) (mfderiv I I (Phi.map i) x v)| ≤
+          B * (L.S.base.metric 0).inner x v v * |t - s| := by
+  classical
+  let _ : NeZero (Module.finrank ℝ E) := ⟨by
+    have hdim := (hsource 0).dimension_ge_two
+    omega⟩
+  obtain ⟨C0, hC0, hscalar⟩ := exists_pointed_scalar_bound_on_compact C hcanonical K hK
+  have href : ∀ k, (C.domain k).referenceMetric = (C.domain k).limitMetric := by
+    intro k
+    rw [hcanonical k]
+    rfl
+  obtain ⟨k0, hk0⟩ := exists_pointed_full_ambient_quadratic_control
+    C href K hK 1 zero_lt_one
+  refine ⟨2 * C0 * Real.exp (C0 * (-a)), by positivity, ?_⟩
+  filter_upwards [hscalar, Filter.eventually_ge_atTop k0] with i hi hik
+  refine ⟨hi.1, fun s hs t ht x hx v => ?_⟩
+  have hquad := (hk0 i hik).2 x hx v
+  have hterminal : ((X.term (phi i)).S.base.metric 0).inner (Phi.map i x)
+      (mfderiv I I (Phi.map i) x v) (mfderiv I I (Phi.map i) x v) ≤
+        2 * (L.S.base.metric 0).inner x v v := by
+    have hupper := (abs_le.mp hquad).2
+    change ((X.term (phi i)).S.base.metric 0).inner (Phi.map i x)
+        (mfderiv I I (Phi.map i) x v) (mfderiv I I (Phi.map i) x v) -
+      (L.S.base.metric 0).inner x v v ≤ (1 : ℝ) * (L.S.base.metric 0).inner x v v at hupper
+    linarith
+  have hscalarSource : (X.term (phi i)).S.scalar 0 (Phi.map i x) ≤ C0 :=
+    (le_abs_self _).trans (hi.2 x hx)
+  have htime := (hsource (phi i)).metric_inner_time_difference_le
+    hs ht (Phi.map i x) hscalarSource (mfderiv I I (Phi.map i) x v)
+  apply htime.trans
+  have hmul := mul_le_mul_of_nonneg_right
+    (mul_le_mul_of_nonneg_left hterminal
+      (by positivity : 0 ≤ C0 * Real.exp (C0 * (-a)))) (abs_nonneg (t - s))
+  convert hmul using 1
+  ring
+
+end PointedMetricTimeControl
+
+section PointedUniformMetricTime
 
 open _root_.Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
@@ -124,6 +276,8 @@ theorem pointed_metric_quadratic_uniform_on_closed_time
     Q Q0 w hw isCompact_Icc hB.le hLip hslice ε hε
   filter_upwards [huniform, hmod] with i hi hmi
   exact ⟨hmi.1, fun t ht x hx v => hi t ht ⟨⟨x, hx⟩, v⟩⟩
+
+end PointedUniformMetricTime
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
