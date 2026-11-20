@@ -5533,6 +5533,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.PrincipalEndomorphismTrace
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ReindexingTermDecomposition
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.RiemannFixedFrameBicontraction
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.SymmetrizedCovariantTwoTensor
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.SymmetrizedReindexedCoefficient
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ScalarEvaluation
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.SlotExtension.IteratedInsertion
