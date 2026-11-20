@@ -1,6 +1,7 @@
 module
 
 public import Batteries.Tactic.Alias
+public import Mathlib.LinearAlgebra.Projection
 public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
 public import DifferentialGeometry.Geometry.Submanifold.NormalBundle.Defs
@@ -563,25 +564,63 @@ theorem secondFundamentalFormAmbientAt_mem_normalSpaceAt
     {gM : SmoothRiemannianMetric I M} {iota : N → M}
     (h : IsRiemannianIsometricImmersion gN gM iota) (x : N)
     (u v : TangentSpace IN x) :
-    secondFundamentalFormAmbientAt gN gM iota x u v ∈ h.normalSpaceAt x := by
-  rw [h.mem_normalSpaceAt_iff]
+    secondFundamentalFormAmbientAt gN gM iota x u v ∈
+      Submanifold.normalSpaceAt IN gM iota x := by
+  rw [mem_normalSpaceAt_iff]
   exact h.secondFundamentalFormAmbientAt_inner_mfderiv_eq_zero x u v
 
 def normalProjectionAt
     {gN : SmoothRiemannianMetric IN N}
     {gM : SmoothRiemannianMetric I M} {iota : N → M}
     (h : IsRiemannianIsometricImmersion gN gM iota) (x : N) :
-    TangentSpace I (iota x) →L[ℝ] h.normalSpaceAt x :=
-  LinearMap.toContinuousLinearMap
-    ((Tensor0SBundle.tangentMetricData (I := I) gM (iota x)).metric.submoduleProjection
-      (h.normalSpaceAt x))
+    TangentSpace I (iota x) →L[ℝ] Submanifold.normalSpaceAt IN gM iota x := by
+  let B : LinearMap.BilinForm ℝ (TangentSpace I (iota x)) := (gM.inner (iota x)).toBilinForm
+  let T : Submodule ℝ (TangentSpace I (iota x)) := (mfderiv IN I iota x).range
+  have hB : B.IsRefl := fun v w hvw ↦ by
+    change gM.inner (iota x) w v = 0
+    rw [gM.symm]
+    exact hvw
+  have hnd : (B.restrict T).Nondegenerate := by
+    constructor
+    · intro v hv
+      rcases v with ⟨v, hvT⟩
+      obtain ⟨u, rfl⟩ := hvT
+      have hself : B (mfderiv IN I iota x u) (mfderiv IN I iota x u) = 0 :=
+        hv ⟨mfderiv IN I iota x u, ⟨u, rfl⟩⟩
+      have hsource : gN.inner x u u = 0 := by
+        rw [← h.inner_map x u u]
+        exact hself
+      have hu : u = 0 := by
+        by_contra hu
+        exact (gN.pos x u hu).ne' hsource
+      simp [hu]
+    · intro v hv
+      rcases v with ⟨v, hvT⟩
+      obtain ⟨u, rfl⟩ := hvT
+      have hself : B (mfderiv IN I iota x u) (mfderiv IN I iota x u) = 0 := by
+        change gM.inner (iota x) (mfderiv IN I iota x u) (mfderiv IN I iota x u) = 0
+        rw [gM.symm]
+        exact hv ⟨mfderiv IN I iota x u, ⟨u, rfl⟩⟩
+      have hsource : gN.inner x u u = 0 := by
+        rw [← h.inner_map x u u]
+        exact hself
+      have hu : u = 0 := by
+        by_contra hu
+        exact (gN.pos x u hu).ne' hsource
+      simp [hu]
+  have hcompl : IsCompl T (B.orthogonal T) :=
+    LinearMap.BilinForm.isCompl_orthogonal_of_restrict_nondegenerate hB hnd
+  have hcompl' : IsCompl (Submanifold.normalSpaceAt IN gM iota x) T := by
+    simpa [Submanifold.normalSpaceAt, B, T] using hcompl.symm
+  exact LinearMap.toContinuousLinearMap
+    ((Submanifold.normalSpaceAt IN gM iota x).projectionOnto T hcompl')
 
 def secondFundamentalFormAt
     {gN : SmoothRiemannianMetric IN N}
     {gM : SmoothRiemannianMetric I M} {iota : N → M}
     (h : IsRiemannianIsometricImmersion gN gM iota) (x : N) :
     TangentSpace IN x →L[ℝ]
-      TangentSpace IN x →L[ℝ] h.normalSpaceAt x :=
+      TangentSpace IN x →L[ℝ] Submanifold.normalSpaceAt IN gM iota x :=
   LinearMap.toContinuousLinearMap
     { toFun := fun u ↦ h.normalProjectionAt x ∘L
         secondFundamentalFormAmbientAt gN gM iota x u
@@ -614,11 +653,10 @@ theorem normalProjectionAt_coe
     {gN : SmoothRiemannianMetric IN N}
     {gM : SmoothRiemannianMetric I M} {iota : N → M}
     (h : IsRiemannianIsometricImmersion gN gM iota) (x : N)
-    (v : h.normalSpaceAt x) :
+    (v : Submanifold.normalSpaceAt IN gM iota x) :
     h.normalProjectionAt x (v : TangentSpace I (iota x)) = v := by
-  exact Tensor0SBundle.MetricFiberData.submoduleProjection_eq_self
-    (Tensor0SBundle.tangentMetricData (I := I) gM (iota x)).metric
-    (h.normalSpaceAt x) v v.property
+  unfold normalProjectionAt
+  exact Submodule.projectionOnto_apply_left _ v
 
 omit [NeZero (Module.finrank ℝ EN)] [NeZero (Module.finrank ℝ E)] in
 theorem normalProjectionAt_gauss_defect
@@ -775,15 +813,15 @@ theorem hasVanishingSecondFundamentalForm_id
   intro u
   apply ContinuousLinearMap.ext
   intro v
-  have hbot : h.normalSpaceAt x = ⊥ :=
-    h.normalSpaceAt_eq_bot_of_surjective_derivative x (by
+  have hbot : Submanifold.normalSpaceAt I g (id : M → M) x = ⊥ :=
+    DifferentialGeometry.Geometry.IsRiemannianIsometricImmersion.normalSpaceAt_eq_bot_of_surjective_derivative x (by
       intro w
       exact ⟨w, by simp⟩)
   apply Subtype.ext
   change (h.secondFundamentalFormAt x u v : TangentSpace I (id x)) = 0
   have hmem : (h.secondFundamentalFormAt x u v : TangentSpace I (id x)) ∈
-      h.normalSpaceAt x := Subtype.property _
-  exact (Submodule.eq_bot_iff (h.normalSpaceAt x)).mp hbot _ hmem
+      Submanifold.normalSpaceAt I g (id : M → M) x := Subtype.property _
+  exact (Submodule.eq_bot_iff (Submanifold.normalSpaceAt I g (id : M → M) x)).mp hbot _ hmem
 
 omit [NeZero (Module.finrank ℝ EN)] [NeZero (Module.finrank ℝ E)]
     [I.Boundaryless] in

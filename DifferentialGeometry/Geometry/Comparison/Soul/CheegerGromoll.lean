@@ -37,22 +37,22 @@ def cheegerGromollSoulTheorem {E H M : Type*}
       let IS := 𝓘(ℝ, EuclideanSpace ℝ (Fin d))
       ∃ (m : IsManifold IS ∞ S),
         letI := m
-        ∃ (gS : SmoothRiemannianMetric IS S)
-          (soul : Soul gS g (Subtype.val : S → M)),
-          let F := EuclideanSpace ℝ (Fin (Module.finrank ℝ E - d))
-          let ν : S → Type _ := fun x ↦ soul.isometricImmersion.normalSpaceAt x
-          ∃ (t : TopologicalSpace (TotalSpace F ν)),
-            letI := t
-            ∃ (b : FiberBundle F ν),
-              letI := b
-              ∃ (v : VectorBundle ℝ F ν),
-                letI := v
-                ContMDiffVectorBundle ∞ F ν IS ∧
-                  IsSmoothEmbedding (IS.prod 𝓘(ℝ, F)) I.tangent ∞
-                    (fun z : TotalSpace F ν ↦
-                      (⟨(z.proj : M), z.snd.val⟩ : TangentBundle I M)) ∧
-                  ∃ Phi : TotalSpace F ν ≃ₘ⟮IS.prod 𝓘(ℝ, F), I⟯ M,
-                    ∀ x : S, Phi (Bundle.zeroSection F ν x) = (x : M)
+        ∃ (gS : SmoothRiemannianMetric IS S),
+          Nonempty (Soul gS g (Subtype.val : S → M)) ∧
+          (let F := EuclideanSpace ℝ (Fin (Module.finrank ℝ E - d))
+           let ν : S → Type _ := fun x ↦ Submanifold.normalSpaceAt IS g (Subtype.val : S → M) x
+           ∃ (t : TopologicalSpace (TotalSpace F ν)),
+             letI := t
+             ∃ (b : FiberBundle F ν),
+               letI := b
+               ∃ (v : VectorBundle ℝ F ν),
+                 letI := v
+                 ContMDiffVectorBundle ∞ F ν IS ∧
+                   IsSmoothEmbedding (IS.prod 𝓘(ℝ, F)) I.tangent ∞
+                     (fun z : TotalSpace F ν ↦
+                       (⟨(z.proj : M), z.snd.val⟩ : TangentBundle I M)) ∧
+                   ∃ Phi : TotalSpace F ν ≃ₘ⟮IS.prod 𝓘(ℝ, F), I⟯ M,
+                     ∀ x : S, Phi (Bundle.zeroSection F ν x) = (x : M))
 
 
 section SoulNormalFlow

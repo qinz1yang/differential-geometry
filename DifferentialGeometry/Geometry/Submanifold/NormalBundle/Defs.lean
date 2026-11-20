@@ -14,7 +14,6 @@ open Bundle Function Manifold Set
 open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Geometry
-namespace IsRiemannianIsometricImmersion
 
 variable {EN HN N E H M : Type*}
   [NormedAddCommGroup EN] [NormedSpace ℝ EN] [FiniteDimensional ℝ EN]
@@ -24,24 +23,27 @@ variable {EN HN N E H M : Type*}
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
+namespace Submanifold
+
 def normalSpaceAt
-    {gN : SmoothRiemannianMetric IN N}
-    {gM : SmoothRiemannianMetric I M} {iota : N → M}
-    (_h : IsRiemannianIsometricImmersion gN gM iota) (x : N) :
+    (IN : ModelWithCorners ℝ EN HN)
+    (gM : SmoothRiemannianMetric I M) (iota : N → M) (x : N) :
     Submodule ℝ (TangentSpace I (iota x)) :=
   (gM.inner (iota x)).toBilinForm.orthogonal
     (mfderiv IN I iota x).range
 
-omit [FiniteDimensional ℝ EN] [FiniteDimensional ℝ E] in
+end Submanifold
+
+namespace IsRiemannianIsometricImmersion
+
+omit [FiniteDimensional ℝ EN] [FiniteDimensional ℝ E] [IsManifold IN ∞ N] in
 theorem mem_normalSpaceAt_iff
-    {gN : SmoothRiemannianMetric IN N}
     {gM : SmoothRiemannianMetric I M} {iota : N → M}
-    (h : IsRiemannianIsometricImmersion gN gM iota) (x : N)
-    (v : TangentSpace I (iota x)) :
-    v ∈ h.normalSpaceAt x ↔
+    (x : N) (v : TangentSpace I (iota x)) :
+    v ∈ Submanifold.normalSpaceAt IN gM iota x ↔
       ∀ u : TangentSpace IN x,
         gM.inner (iota x) v (mfderiv IN I iota x u) = 0 := by
-  rw [normalSpaceAt, LinearMap.BilinForm.mem_orthogonal_iff]
+  rw [Submanifold.normalSpaceAt, LinearMap.BilinForm.mem_orthogonal_iff]
   constructor
   · intro hv u
     rw [gM.symm]
@@ -53,101 +55,89 @@ theorem mem_normalSpaceAt_iff
     exact hv u
 
 abbrev NormalBundleTotalSpace
-    {gN : SmoothRiemannianMetric IN N}
-    {gM : SmoothRiemannianMetric I M} {iota : N → M}
-    (h : IsRiemannianIsometricImmersion gN gM iota) :=
-  Σ x : N, h.normalSpaceAt x
+    (IN : ModelWithCorners ℝ EN HN)
+    (gM : SmoothRiemannianMetric I M) (iota : N → M) : Type _ :=
+  Σ x : N, Submanifold.normalSpaceAt IN gM iota x
 
 def normalBundleProjection
-    {gN : SmoothRiemannianMetric IN N}
-    {gM : SmoothRiemannianMetric I M} {iota : N → M}
-    (h : IsRiemannianIsometricImmersion gN gM iota) :
-    h.NormalBundleTotalSpace → N :=
+    (IN : ModelWithCorners ℝ EN HN)
+    (gM : SmoothRiemannianMetric I M) (iota : N → M) :
+    NormalBundleTotalSpace IN gM iota → N :=
   Sigma.fst
 
 def normalZeroSection
-    {gN : SmoothRiemannianMetric IN N}
-    {gM : SmoothRiemannianMetric I M} {iota : N → M}
-    (h : IsRiemannianIsometricImmersion gN gM iota) :
-    N → h.NormalBundleTotalSpace :=
+    (IN : ModelWithCorners ℝ EN HN)
+    (gM : SmoothRiemannianMetric I M) (iota : N → M) :
+    N → NormalBundleTotalSpace IN gM iota :=
   fun x ↦ ⟨x, 0⟩
 
 omit [FiniteDimensional ℝ EN] [FiniteDimensional ℝ E] in
 @[simp]
 theorem normalBundleProjection_normalZeroSection
-    {gN : SmoothRiemannianMetric IN N}
-    {gM : SmoothRiemannianMetric I M} {iota : N → M}
-    (h : IsRiemannianIsometricImmersion gN gM iota) (x : N) :
-    h.normalBundleProjection (h.normalZeroSection x) = x :=
+    (IN : ModelWithCorners ℝ EN HN)
+    (gM : SmoothRiemannianMetric I M) (iota : N → M) (x : N) :
+    normalBundleProjection IN gM iota (normalZeroSection IN gM iota x) = x :=
   rfl
 
 omit [FiniteDimensional ℝ EN] [FiniteDimensional ℝ E] in
 theorem normalZeroSection_injective
-    {gN : SmoothRiemannianMetric IN N}
-    {gM : SmoothRiemannianMetric I M} {iota : N → M}
-    (h : IsRiemannianIsometricImmersion gN gM iota) :
-    Function.Injective h.normalZeroSection :=
-  Function.LeftInverse.injective (h.normalBundleProjection_normalZeroSection)
+    (IN : ModelWithCorners ℝ EN HN)
+    (gM : SmoothRiemannianMetric I M) (iota : N → M) :
+    Function.Injective (normalZeroSection IN gM iota) :=
+  Function.LeftInverse.injective (normalBundleProjection_normalZeroSection IN gM iota)
 
-omit [FiniteDimensional ℝ EN] [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ EN] [FiniteDimensional ℝ E] [IsManifold IN ∞ N] in
 theorem nonempty_normalBundleTotalSpace_iff
-    {gN : SmoothRiemannianMetric IN N}
-    {gM : SmoothRiemannianMetric I M} {iota : N → M}
-    (h : IsRiemannianIsometricImmersion gN gM iota) :
-    Nonempty h.NormalBundleTotalSpace ↔ Nonempty N := by
+    (IN : ModelWithCorners ℝ EN HN)
+    (gM : SmoothRiemannianMetric I M) (iota : N → M) :
+    Nonempty (NormalBundleTotalSpace IN gM iota) ↔ Nonempty N := by
   constructor
   · rintro ⟨p⟩
     exact ⟨p.1⟩
   · rintro ⟨x⟩
-    exact ⟨h.normalZeroSection x⟩
+    exact ⟨normalZeroSection IN gM iota x⟩
 
-omit [FiniteDimensional ℝ EN] [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ EN] [FiniteDimensional ℝ E] [IsManifold IN ∞ N] in
 theorem normalSpaceAt_eq_top_of_derivative_eq_zero
-    {gN : SmoothRiemannianMetric IN N}
     {gM : SmoothRiemannianMetric I M} {iota : N → M}
-    (h : IsRiemannianIsometricImmersion gN gM iota) (x : N)
-    (hzero : mfderiv IN I iota x = 0) :
-    h.normalSpaceAt x = ⊤ := by
+    (x : N) (hzero : mfderiv IN I iota x = 0) :
+    Submanifold.normalSpaceAt IN gM iota x = ⊤ := by
   ext v
   constructor
   · intro _
     exact Submodule.mem_top
   · intro _
-    rw [h.mem_normalSpaceAt_iff]
+    rw [mem_normalSpaceAt_iff]
     intro u
     rw [hzero]
     simp
 
-omit [FiniteDimensional ℝ EN] [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ EN] [FiniteDimensional ℝ E] [IsManifold IN ∞ N] in
 theorem range_inf_normalSpaceAt_eq_bot
-    {gN : SmoothRiemannianMetric IN N}
-    {gM : SmoothRiemannianMetric I M} {iota : N → M}
-    (h : IsRiemannianIsometricImmersion gN gM iota) (x : N) :
-    (mfderiv IN I iota x).range ⊓ h.normalSpaceAt x = ⊥ := by
+    {gM : SmoothRiemannianMetric I M} {iota : N → M} (x : N) :
+    (mfderiv IN I iota x).range ⊓ Submanifold.normalSpaceAt IN gM iota x = ⊥ := by
   apply le_antisymm
   · intro v hv
     rw [Submodule.mem_bot]
     obtain ⟨hvRange, hvNormal⟩ := hv
     obtain ⟨u, rfl⟩ := hvRange
-    have huOrth := (h.mem_normalSpaceAt_iff x _).mp hvNormal u
+    have huOrth := (mem_normalSpaceAt_iff x _).mp hvNormal u
     by_contra hv0
     have hpos := gM.pos (iota x) (mfderiv IN I iota x u) hv0
     exact hpos.ne' huOrth
   · exact bot_le
 
-omit [FiniteDimensional ℝ EN] [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ EN] [FiniteDimensional ℝ E] [IsManifold IN ∞ N] in
 theorem normalSpaceAt_eq_bot_of_surjective_derivative
-    {gN : SmoothRiemannianMetric IN N}
-    {gM : SmoothRiemannianMetric I M} {iota : N → M}
-    (h : IsRiemannianIsometricImmersion gN gM iota) (x : N)
+    {gM : SmoothRiemannianMetric I M} {iota : N → M} (x : N)
     (hsurj : Function.Surjective (mfderiv IN I iota x)) :
-    h.normalSpaceAt x = ⊥ := by
+    Submanifold.normalSpaceAt IN gM iota x = ⊥ := by
   ext v
   constructor
   · intro hv
     rw [Submodule.mem_bot]
     obtain ⟨u, hu⟩ := hsurj v
-    have hvv := (h.mem_normalSpaceAt_iff x v).mp hv u
+    have hvv := (mem_normalSpaceAt_iff x v).mp hv u
     rw [hu] at hvv
     by_contra hv0
     exact (gM.pos (iota x) v hv0).ne' hvv
@@ -170,31 +160,27 @@ theorem mfderiv_eq_zero_of_finrank_eq_zero
   rw [hu]
   exact ContinuousLinearMap.map_zero _
 
-omit [FiniteDimensional ℝ EN] [FiniteDimensional ℝ E] in
+omit [FiniteDimensional ℝ EN] [FiniteDimensional ℝ E] [IsManifold IN ∞ N] in
 def normalSpaceAtEquivTangentSpaceOfEqTop
-    {gN : SmoothRiemannianMetric IN N}
-    {gM : SmoothRiemannianMetric I M} {iota : N → M}
-    (h : IsRiemannianIsometricImmersion gN gM iota) (x : N)
-    (htop : h.normalSpaceAt x = ⊤) :
-    h.normalSpaceAt x ≃ TangentSpace I (iota x) where
+    {gM : SmoothRiemannianMetric I M} {iota : N → M} (x : N)
+    (htop : Submanifold.normalSpaceAt IN gM iota x = ⊤) :
+    Submanifold.normalSpaceAt IN gM iota x ≃ TangentSpace I (iota x) where
   toFun v := v.1
   invFun v := ⟨v, by rw [htop]; exact Submodule.mem_top⟩
   left_inv v := Subtype.ext rfl
   right_inv _ := rfl
 
 def normalBundleTotalSpaceEquivTangentSpaceAt
-    [Subsingleton N]
-    {gN : SmoothRiemannianMetric IN N}
-    {gM : SmoothRiemannianMetric I M} {iota : N → M}
-    (h : IsRiemannianIsometricImmersion gN gM iota)
-    (x0 : N) (hdim : Module.finrank ℝ EN = 0) :
-    h.NormalBundleTotalSpace ≃ TangentSpace I (iota x0) := by
+    (IN : ModelWithCorners ℝ EN HN)
+    (gM : SmoothRiemannianMetric I M) (iota : N → M)
+    [Subsingleton N] (x0 : N) (hdim : Module.finrank ℝ EN = 0) :
+    NormalBundleTotalSpace IN gM iota ≃ TangentSpace I (iota x0) := by
   letI : Unique N :=
     { default := x0
       uniq := fun x ↦ Subsingleton.elim x x0 }
-  refine (Equiv.uniqueSigma (fun x ↦ h.normalSpaceAt x)).trans ?_
-  apply normalSpaceAtEquivTangentSpaceOfEqTop h x0
-  exact h.normalSpaceAt_eq_top_of_derivative_eq_zero x0
+  refine (Equiv.uniqueSigma (fun x ↦ Submanifold.normalSpaceAt IN gM iota x)).trans ?_
+  apply normalSpaceAtEquivTangentSpaceOfEqTop (IN := IN) (gM := gM) (iota := iota) x0
+  exact normalSpaceAt_eq_top_of_derivative_eq_zero (IN := IN) (gM := gM) (iota := iota) x0
     (mfderiv_eq_zero_of_finrank_eq_zero hdim x0)
 
 end IsRiemannianIsometricImmersion
