@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Manifold.BallChart.NonemptyInterior
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OrientationComposition
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.ConnectedSumLocalMaps
 import all Mathlib.Algebra.Group.Basic
@@ -125,7 +126,7 @@ theorem selfAttachmentConnectedSumHomeomorph_core_orientation :
     have h := selfAttachmentConnectedSumHomeomorph_first m e c d a hec hed hcd c' d' hc' hd' hcd' b.val.toHomeomorph e'.toBallChart he'
       (m.toBallChart.interiorToPunctured x)
     exact h
-  obtain ⟨x₀⟩ := ConnectedSumUnit.nonempty_chart_interior m
+  obtain ⟨x₀⟩ := BallChart.nonempty_interior m.toBallChart
   have hp := Manifold.local_orientation_of_comp_eq_at f g
     (ConnectedSumQuotient.interiorLeft m.toBallChart e'.toBallChart a.val) hf hg t.interiorLeft_localDiffeomorph heq
     (M.orientation.restrictOpen m.interior)

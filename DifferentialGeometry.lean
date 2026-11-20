@@ -23862,6 +23862,7 @@ public import DifferentialGeometry.Topology.Manifold.Attachment.RadialWitness
 public import DifferentialGeometry.Topology.Manifold.Background
 public import DifferentialGeometry.Topology.Manifold.BallBoundaryCoordinates
 public import DifferentialGeometry.Topology.Manifold.BallChart.Defs
+public import DifferentialGeometry.Topology.Manifold.BallChart.NonemptyInterior
 public import DifferentialGeometry.Topology.Manifold.BallChart.UnitBall
 public import DifferentialGeometry.Topology.Manifold.BallChartAffine
 public import DifferentialGeometry.Topology.Manifold.BallChartCenterAlignment

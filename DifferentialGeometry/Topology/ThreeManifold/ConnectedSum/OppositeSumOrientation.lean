@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Manifold.BallChart.NonemptyInterior
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OppositeSum
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedFactorBallChart
 import all Mathlib.Algebra.Group.Basic
@@ -85,7 +86,7 @@ theorem reflectDiffeomorph_preservesOrientation :
       (reflectHomeomorph X Y).bijective
   let _ := S'.connected
   change F.preservesOrientation S.orientation.opposite S'.orientation
-  obtain ⟨x⟩ := ConnectedSumUnit.nonempty_chart_interior c
+  obtain ⟨x⟩ := BallChart.nonempty_interior c.toBallChart
   let IL := ConnectedSumQuotient.interiorLeft c.toBallChart d.toBallChart a.1
   let IL' := ConnectedSumQuotient.interiorLeft (orientedReflectChart X).toBallChart
     (orientedReflectChart Y).toBallChart a.1

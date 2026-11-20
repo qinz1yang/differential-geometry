@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
+public import DifferentialGeometry.Topology.Manifold.BallChart.NonemptyInterior
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Associative
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic
@@ -1437,7 +1438,7 @@ theorem connectedSumFlatteningIsoCanonical_holds : ConnectedSumFlatteningIsoCano
       (connectedSumFlatteningMap_bijective M N P δm dNm h1m h2m)
   refine ⟨⟨F, ?_⟩⟩
   change F.preservesOrientation S.orientation S'.orientation
-  obtain ⟨v⟩ := ConnectedSumUnit.nonempty_chart_interior (orientedBallChart P)
+  obtain ⟨v⟩ := BallChart.nonempty_interior (orientedBallChart P).toBallChart
   let IRL := interiorRight (factorChartInr M N δm dNm h1m).toBallChart
     (orientedBallChart P).toBallChart boundaryAttachment.1
   let ψ : (orientedBallChart P).toBallChart.interior → (gChart N P δm dNm h2m).interior :=

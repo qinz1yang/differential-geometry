@@ -1,8 +1,10 @@
 module
 
+public import DifferentialGeometry.Topology.Manifold.BallChart.NonemptyInterior
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Commutative
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedTransport
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereCapFillingIsometry
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.UnitFillingSmooth
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.Module.Defs
@@ -66,7 +68,7 @@ theorem connectedSumCommDiffeomorph_preservesOrientation
     IsLocalDiffeomorph.diffeomorphOfBijective (commHomeomorph_isLocalDiffeomorph M N)
       (ConnectedSumQuotient.commHomeomorph c d a.1.toHomeomorph).bijective
   change F.preservesOrientation O O'
-  obtain ⟨x⟩ := ConnectedSumUnit.nonempty_chart_interior (orientedBallChart M)
+  obtain ⟨x⟩ := BallChart.nonempty_interior (orientedBallChart M).toBallChart
   let IL := ConnectedSumQuotient.interiorLeft c d a.1
   let IR := ConnectedSumQuotient.interiorRight d c a.1
   have hcomp : (F ∘ IL) = IR := by
@@ -165,7 +167,7 @@ theorem quotientMap_preservesOrientation (F : UnitFilling c d a) (hcollar : Ball
     IsLocalDiffeomorph.diffeomorphOfBijective (isLocalDiffeomorph_quotientMap F hcollar hS)
       (quotientMap_bijective F)
   change Φ.preservesOrientation O M.orientation
-  obtain ⟨x⟩ := ConnectedSumUnit.nonempty_chart_interior c
+  obtain ⟨x⟩ := BallChart.nonempty_interior c.toBallChart
   let IL := ConnectedSumQuotient.interiorLeft c.toBallChart d.toBallChart a.1
   have hcomp : (Φ ∘ IL) = (Subtype.val : c.toBallChart.interior → M.Carrier) := by
     funext y

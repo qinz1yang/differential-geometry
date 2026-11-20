@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Manifold.BallChart.NonemptyInterior
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallChartTransportConnected
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Module.Pi
@@ -58,7 +59,7 @@ theorem csTransport_diffeomorph_preservesOrientation
       (isLocalDiffeomorph_csTransport c c' d d' a Φd Ψd hΦ hΨ)
       (csTransport c.toBallChart c'.toBallChart d.toBallChart d'.toBallChart a.1
         Φd.toHomeomorph Ψd.toHomeomorph hΦ hΨ).bijective
-  obtain ⟨x⟩ := ConnectedSumUnit.nonempty_chart_interior c
+  obtain ⟨x⟩ := BallChart.nonempty_interior c.toBallChart
   let IL := ConnectedSumQuotient.interiorLeft c.toBallChart d.toBallChart a.1
   let IL' := ConnectedSumQuotient.interiorLeft c'.toBallChart d'.toBallChart a.1
   let Φloc : c.toBallChart.interior → c'.toBallChart.interior := fun y =>
