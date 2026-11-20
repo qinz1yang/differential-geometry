@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Basic
 public import DifferentialGeometry.Geometry.TensorField.Defs
+public import DifferentialGeometry.Analysis.InnerProductSpace.OneAddInner
 
 @[expose] public section
 
@@ -57,6 +58,24 @@ lemma abs_metric_inner_le_sqrt_metric_quadratic
     exact Real.sqrt_le_sqrt h_abs_sq
   rw [hsqrt_mul] at h_le_sqrt
   exact h_le_sqrt
+
+lemma sqrt_inner_sub_lt_of_one_add_inner_lt_finite {n : ℕ∞ω}
+    (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
+    (x : M) {v v' w : TangentSpace I x} {c : ℝ}
+    (hv : g.inner x v v = 1) (hv' : g.inner x v' v' = 1) (hw : g.inner x w w = 1)
+    (h : 1 + g.inner x v w < c) (h' : 1 + g.inner x v' w < c) :
+    Real.sqrt (g.inner x (v - v') (v - v')) < 2 * Real.sqrt (2 * c) := by
+  let : Bundle.RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
+  let : NormedAddCommGroup (TangentSpace I x) :=
+    Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal
+      (E := fun y : M => TangentSpace I y) x
+  let : InnerProductSpace ℝ (TangentSpace I x) :=
+    Bundle.instInnerProductSpaceReal (E := fun y : M => TangentSpace I y) x
+  have hn (z : TangentSpace I x) (hz : g.inner x z z = 1) : ‖z‖ = 1 := by
+    rw [norm_eq_sqrt_real_inner]
+    exact (congrArg Real.sqrt hz).trans Real.sqrt_one
+  have hk := Analysis.norm_sub_lt_of_one_add_inner_lt (hn v hv) (hn v' hv') (hn w hw) h h'
+  rwa [norm_eq_sqrt_real_inner] at hk
 
 lemma gNorm_add_le
     (g : SmoothRiemannianMetric I M) (x : M) (v w : TangentSpace I x) :

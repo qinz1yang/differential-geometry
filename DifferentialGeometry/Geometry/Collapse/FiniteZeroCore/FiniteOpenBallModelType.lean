@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.PulledCoreType
+public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.UniformCollarTransfer
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FiniteCollarMargins
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.JointWitnessConeRadial
@@ -30,11 +31,6 @@ open DifferentialGeometry.Geometry.Comparison.FiniteMetric
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
-
-theorem properSpace_rescale_of_properSpace {X : Type*} (m : MetricSpace X) (c : ℝ) (hc : 0 < c)
-    (h : @ProperSpace X m.toPseudoMetricSpace) :
-    @ProperSpace X (m.rescale c hc).toPseudoMetricSpace := by
-  exact (_root_.MetricSpace.properSpace_rescale_iff m c hc).mpr h
 
 private theorem sqrt_scale_le_four {a c : ℝ} (hc : 0 ≤ c) (ha : a ≤ 16) :
     Real.sqrt (c ^ 2 * a) ≤ 4 * c := by
@@ -158,7 +154,7 @@ theorem exists_scale_eventually_open_ball_model_type_finite {mdim : ℕ}
     (rmM := fun i => radialScaledManifold (m := mM i) (gSeq i) (hmetricM i) R⁻¹ hRi)
     (cM := fun i => ((mM i).rescale_completeSpace_iff R⁻¹ hRi).mpr (hMc i))
     (crM := fun i => Bundle.instIsContinuousRiemannianBundle ((scaleMetric (R⁻¹ ^ 2) (pow_pos hRi 2) (gSeq i)).toContinuousRiemannianMetric))
-    (mN := mN.rescale R⁻¹ hRi) (pN := properSpace_rescale_of_properSpace mN R⁻¹ hRi pN)
+    (mN := mN.rescale R⁻¹ hRi) (pN := (_root_.MetricSpace.properSpace_rescale_iff mN R⁻¹ hRi).mpr pN)
     hdim (fun i => scaleMetric (R⁻¹ ^ 2) (pow_pos hRi 2) (gSeq i))
     (fun i => isMetricNorm_of_riemannianBundle _) n j ?hsrc ?hdist ?hcov V
     (α := 1 / 8 * R⁻¹) (B := 4 * R⁻¹) (ε := (1 / 64 : ℝ≥0)) ?hε ?hεB ?hpair hu hucpt

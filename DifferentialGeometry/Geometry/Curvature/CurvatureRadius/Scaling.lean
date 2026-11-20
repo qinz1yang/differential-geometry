@@ -70,6 +70,24 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [m : MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
+theorem radialScaled_sectional_bound (g : SmoothRiemannianMetric I M) {p : M} {R κ r : ℝ}
+    (hR : 0 < R)
+    (hsec : ∀ z ∈ Metric.ball p (r * R), SectionalBoundedBelowAt g z (-(κ / R) ^ 2)) :
+    letI := m.rescale R⁻¹ (inv_pos.mpr hR)
+    ∀ z ∈ Metric.ball p r,
+      SectionalBoundedBelowAt (scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g) z
+        (-κ ^ 2) := by
+  intro z hz
+  have hRi : 0 < R⁻¹ := inv_pos.mpr hR
+  have hz' : R⁻¹ * dist z p < r := hz
+  rw [sectionalBoundedBelowAt_scaleMetric_iff]
+  have he : -κ ^ 2 * R⁻¹ ^ 2 = -(κ / R) ^ 2 := by ring
+  rw [he]
+  apply hsec z
+  change dist z p < r * R
+  rw [← div_eq_inv_mul, div_lt_iff₀ hR] at hz'
+  exact hz'
+
 theorem sectionalBoundedBelowAt_rescaled_ball (g : SmoothRiemannianMetric I M)
     (hmetric : ∀ a b, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
     (p : M) {ρ L : ℝ} (hρ : 0 < ρ)

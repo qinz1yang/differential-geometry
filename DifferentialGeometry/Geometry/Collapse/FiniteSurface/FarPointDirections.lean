@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.MetricDistortion
 public import DifferentialGeometry.Analysis.InnerProductSpace.OneAddInner
+public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.RiemannianHinge
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.ImplicitContDiff
@@ -41,17 +42,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {n : ℕ∞ω} (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
-
-theorem sqrt_inner_sub_lt_of_one_add_inner_lt_finite (x : M) {v v' w : TangentSpace I x} {c : ℝ}
-    (hv : g.inner x v v = 1) (hv' : g.inner x v' v' = 1) (hw : g.inner x w w = 1)
-    (h : 1 + g.inner x v w < c) (h' : 1 + g.inner x v' w < c) :
-    Real.sqrt (g.inner x (v - v') (v - v')) < 2 * Real.sqrt (2 * c) := by
-  let : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
-  have hn (z : TangentSpace I x) (hz : g.inner x z z = 1) : ‖z‖ = 1 := by
-    rw [norm_eq_sqrt_real_inner]
-    exact (congrArg Real.sqrt hz).trans Real.sqrt_one
-  have hk := Analysis.norm_sub_lt_of_one_add_inner_lt (hn v hv) (hn v' hv') (hn w hw) h h'
-  rwa [norm_eq_sqrt_real_inner] at hk
 
 theorem inner_neg_lt_of_one_add_inner_lt_finite (x : M) {v v' w : TangentSpace I x} {c : ℝ}
     (hc : c ≤ 1 / 32) (hv : g.inner x v v = 1) (hv' : g.inner x v' v' = 1)
@@ -152,7 +142,7 @@ theorem sqrt_inner_sub_lt_of_farPoint_comparison (hr : 1 ≤ r)
     hv hw hvz hwx
   have h' := one_add_inner_lt_of_farPoint_comparison g hr hnorm hsec hδ hδ' hq0 hqnn hdist hx' hx₁ hx₂
     hv' hw hv'z hwx
-  have hk := sqrt_inner_sub_lt_of_one_add_inner_lt_finite g x hv hv' hw h h'
+  have hk := SmoothRiemannianMetric.sqrt_inner_sub_lt_of_one_add_inner_lt_finite g x hv hv' hw h h'
   rwa [← mul_assoc, show (2 : ℝ) * 300 = 600 by norm_num] at hk
 
 theorem inner_neg_lt_of_farPoint_comparison (hr : 1 ≤ r)

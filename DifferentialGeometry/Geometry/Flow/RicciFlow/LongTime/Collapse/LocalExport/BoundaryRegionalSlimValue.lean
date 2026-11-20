@@ -181,7 +181,7 @@ theorem exists_regional_slimFamily_vs {Δ σs vs : ℝ} (hΔ1 : 1 ≤ Δ) (hσs 
       rw [hmeq, curvatureDerivativeNorm_eq_curvDerivNorm] at hd
       exact hd
     have instPR : ProperSpace X :=
-      properSpace_rescale_of_properSpace mX (ρ j)⁻¹ (inv_pos.mpr (hρpos j)) ‹_›
+      (_root_.MetricSpace.properSpace_rescale_iff mX (ρ j)⁻¹ (inv_pos.mpr (hρpos j))).mpr ‹_›
     let c' := c.withFormulaCutoffProper hΔpos
     obtain ⟨-, hP⟩ := hfib (β 1) hβ1 hβf1 X gR hnR o j hvol hcurv hsecR Z z αs hD
     have hM := hmod (β 1) hβ1 hβm1 X gR hnR o j hvol hcurv hsecR Z z αs hD c'

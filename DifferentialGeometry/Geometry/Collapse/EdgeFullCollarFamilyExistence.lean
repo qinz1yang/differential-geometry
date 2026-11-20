@@ -80,7 +80,7 @@ theorem normalized_low_collar_clauses (g : SmoothRiemannianMetric I M)
   have hr : 0 < ρ p := hρpos p
   have hri : 0 < (ρ p)⁻¹ := inv_pos.mpr hr
   have hCOR := radialScaled_collar_subset hr hCO
-  have hFLR := radialScaled_div_lipschitzWith hFL hr
+  have hFLR := MetricSpace.radialScaled_div_lipschitzWith hFL hr
   have hρR := lipschitzWith_normalized_scale hρ hr
   have hCC := radialScaled_collar_subset (A := A) (p := p) (Δ := Δ)
     (O := closedBall p (20 * (Δ * ρ p)) ∩ {x | Δ * ρ p / 25 ≤ infDist x A ∧
@@ -304,7 +304,7 @@ theorem exists_edge_full_collar_family_with_low_collar_smoothing {β γ : ℝ} (
     (fun z hz => hsec p hp z (by rwa [mul_assoc] at hz))
   have hvalR := radialScaled_value_clause (A := A) hr (hcent p hp).1
   have hCOR := radialScaled_collar_subset hr hCO
-  have hFLR := radialScaled_div_lipschitzWith hFL hr
+  have hFLR := MetricSpace.radialScaled_div_lipschitzWith hFL hr
   have hρR := lipschitzWith_normalized_scale hρ hr
   have hgradR (y : M) (hy : y ∈ closedBall p (20 * (Δ * ρ p)) ∩ {x | Δ * ρ p / 25 ≤
       infDist x A ∧ infDist x A ≤ 21 / 2 * (Δ * ρ p)}) :=

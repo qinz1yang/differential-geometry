@@ -71,6 +71,21 @@ theorem lipschitzWith_id_rescale (m : MetricSpace X) (c : ℝ) (hc : 0 < c) :
   change @dist X m.toDist x y ≤ c⁻¹ * (c * @dist X m.toDist x y)
   rw [← mul_assoc, inv_mul_cancel₀ hc.ne', one_mul]
 
+theorem radialScaled_div_lipschitzWith [m : MetricSpace X] {F : X → ℝ} {K : NNReal}
+    (hF : LipschitzWith K F) {R : ℝ} (hR : 0 < R) :
+    letI := m.rescale R⁻¹ (inv_pos.mpr hR)
+    LipschitzWith K (fun x => F x / R) := by
+  let := m.rescale R⁻¹ (inv_pos.mpr hR)
+  apply LipschitzWith.of_dist_le_mul
+  intro x y
+  have h := @LipschitzWith.dist_le_mul X ℝ m.toPseudoMetricSpace _ K F hF x y
+  change dist (F x / R) (F y / R) ≤ K * (R⁻¹ * @dist X m.toDist x y)
+  rw [Real.dist_eq, ← sub_div, abs_div, abs_of_pos hR]
+  rw [Real.dist_eq] at h
+  calc |F x - F y| / R ≤ (K * @dist X m.toDist x y) / R :=
+      div_le_div_of_nonneg_right h hR.le
+    _ = K * (R⁻¹ * @dist X m.toDist x y) := by field_simp
+
 theorem rescale_compactSpace (m : MetricSpace X) (c : ℝ) (hc : 0 < c)
     [h : @CompactSpace X m.toUniformSpace.toTopologicalSpace] :
     @CompactSpace X (m.rescale c hc).toUniformSpace.toTopologicalSpace := h

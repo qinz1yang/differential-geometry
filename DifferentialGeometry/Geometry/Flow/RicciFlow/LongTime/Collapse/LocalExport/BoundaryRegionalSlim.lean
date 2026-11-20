@@ -182,7 +182,7 @@ theorem exists_regional_slimFamily {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ) (hσs : 0 < 
       rw [hmeq, curvatureDerivativeNorm_eq_curvDerivNorm] at hd
       exact hd
     have instPR : ProperSpace X :=
-      properSpace_rescale_of_properSpace mX (ρ j)⁻¹ (inv_pos.mpr (hρpos j)) instProper
+      (_root_.MetricSpace.properSpace_rescale_iff mX (ρ j)⁻¹ (inv_pos.mpr (hρpos j))).mpr instProper
     let c' := c.withFormulaCutoffProper hΔpos
     obtain ⟨-, hP⟩ := hfib (β 1) hβ1 hβf1 X gR hnR o j hvol hcurv hsecR Z z αs hD
     obtain ⟨P, hPc⟩ := hP c'

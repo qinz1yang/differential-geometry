@@ -110,7 +110,7 @@ theorem exists_scale_eventually_closed_core_type_finite
     (rmM := fun i => radialScaledManifold (m := mM i) (gSeq i) (hmetricM i) R⁻¹ hRi)
     (cM := fun i => ((mM i).rescale_completeSpace_iff R⁻¹ hRi).mpr (hMc i))
     (crM := fun i => Bundle.instIsContinuousRiemannianBundle ((scaleMetric (R⁻¹ ^ 2) (pow_pos hRi 2) (gSeq i)).toContinuousRiemannianMetric))
-    (mN := mN.rescale R⁻¹ hRi) (pN := properSpace_rescale_of_properSpace mN R⁻¹ hRi pN)
+    (mN := mN.rescale R⁻¹ hRi) (pN := (_root_.MetricSpace.properSpace_rescale_iff mN R⁻¹ hRi).mpr pN)
     (fun i => scaleMetric (R⁻¹ ^ 2) (pow_pos hRi 2) (gSeq i))
     (fun i => isMetricNorm_of_riemannianBundle _) n j ?hsrc ?hdist ?hcov V
     (α := 1 / 8 * R⁻¹) (B := 4 * R⁻¹) (ε := (1 / 64 : ℝ≥0)) ?hεB ?hpair hu hucpt

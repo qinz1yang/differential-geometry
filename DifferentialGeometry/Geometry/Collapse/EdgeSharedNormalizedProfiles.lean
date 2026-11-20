@@ -187,7 +187,7 @@ theorem exists_shared_edge_smoothing_normalized (g : SmoothRiemannianMetric I M)
     div_div_div_cancel_right₀ hr.ne' (F y) (ρ y)
   have hηf : (fun y => F y / ρ p / (ρ y / ρ p)) = fun y => F y / ρ y := funext hη
   have hCOR := radialScaled_profile_collar_subset hr hCO
-  have hFLR := radialScaled_div_lipschitzWith hFL hr
+  have hFLR := MetricSpace.radialScaled_div_lipschitzWith hFL hr
   have hρR := lipschitzWith_normalized_scale hρ hr
   let K : Set M := closedBall p (20 * (Δ * ρ p)) ∩ {x | 3 / 4 * (Δ * ρ p) ≤ infDist x A ∧
       infDist x A ≤ 21 / 2 * (Δ * ρ p)}

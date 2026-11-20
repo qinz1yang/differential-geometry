@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeSharedColla
 public import DifferentialGeometry.Geometry.Collapse.StrongEdgeDiskCover
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirections
 public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Scaling
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
 public import Mathlib.Order.CompletePartialOrder
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
@@ -46,21 +47,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
-
-theorem radialScaled_div_lipschitzWith {X : Type*} [m : MetricSpace X] {F : X → ℝ} {K : ℝ≥0}
-    (hF : LipschitzWith K F) {R : ℝ} (hR : 0 < R) :
-    letI := m.rescale R⁻¹ (inv_pos.mpr hR)
-    LipschitzWith K (fun x => F x / R) := by
-  let := m.rescale R⁻¹ (inv_pos.mpr hR)
-  apply LipschitzWith.of_dist_le_mul
-  intro x y
-  have h := @LipschitzWith.dist_le_mul X ℝ m.toPseudoMetricSpace _ K F hF x y
-  change dist (F x / R) (F y / R) ≤ K * (R⁻¹ * @dist X m.toDist x y)
-  rw [Real.dist_eq, ← sub_div, abs_div, abs_of_pos hR]
-  rw [Real.dist_eq] at h
-  calc |F x - F y| / R ≤ (K * @dist X m.toDist x y) / R :=
-      div_le_div_of_nonneg_right h hR.le
-    _ = K * (R⁻¹ * @dist X m.toDist x y) := by field_simp
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -159,28 +145,6 @@ theorem radialScaled_collar_subset {X : Type*} [m : MetricSpace X] {A O : Set X}
     linarith
   · rw [← div_eq_inv_mul, div_le_iff₀ hR] at hy3
     linarith
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [SigmaCompactSpace M] [RiemannianBundle (fun x : M => TangentSpace I x)]
-  [IsRiemannianManifold I M] hM
-  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
-theorem radialScaled_sectional_bound (g : SmoothRiemannianMetric I M) {p : M} {R κ r : ℝ}
-    (hR : 0 < R)
-    (hsec : ∀ z ∈ ball p (r * R), SectionalBoundedBelowAt g z (-(κ / R) ^ 2)) :
-    letI := m.rescale R⁻¹ (inv_pos.mpr hR)
-    ∀ z ∈ ball p r,
-      SectionalBoundedBelowAt (scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g) z
-        (-κ ^ 2) := by
-  intro z hz
-  have hRi : 0 < R⁻¹ := inv_pos.mpr hR
-  have hz' : R⁻¹ * dist z p < r := hz
-  rw [sectionalBoundedBelowAt_scaleMetric_iff]
-  have he : -κ ^ 2 * R⁻¹ ^ 2 = -(κ / R) ^ 2 := by ring
-  rw [he]
-  apply hsec z
-  change dist z p < r * R
-  rw [← div_eq_inv_mul, div_lt_iff₀ hR] at hz'
-  exact hz'
 
 end DifferentialGeometry.Geometry.Collapse
 
@@ -304,7 +268,7 @@ theorem exists_edge_full_collar_family {β γ : ℝ} (hβ : 0 < β) (hβγ : β 
     (fun z hz => hsec p hp z (by rwa [mul_assoc] at hz))
   have hvalR := radialScaled_value_clause (A := A) hr (hcent p hp).1
   have hCOR := radialScaled_collar_subset hr hCO
-  have hFLR := radialScaled_div_lipschitzWith hFL hr
+  have hFLR := MetricSpace.radialScaled_div_lipschitzWith hFL hr
   have hρR := lipschitzWith_normalized_scale hρ hr
   have hgradR (y : M) (hy : y ∈ closedBall p (20 * (Δ * ρ p)) ∩ {x | Δ * ρ p / 25 ≤
       infDist x A ∧ infDist x A ≤ 21 / 2 * (Δ * ρ p)}) :=
