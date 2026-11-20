@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SlabMetricTensorLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SlabRicciCoefficientLimit
+public import DifferentialGeometry.Geometry.Comparison.ScalarComparison
 public import DifferentialGeometry.Analysis.Calculus.Bilinear.Polarization
 
 @[expose] public section
