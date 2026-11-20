@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeFromGuardAndNativeExclusions
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeFromGuardAndNativeExclusions.SpineFromGuardAndNativeExclusions
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegimeGlue
 
 @[expose] public section
