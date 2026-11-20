@@ -17685,6 +17685,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapW
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowSliceComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowSpatialCanonicalWitness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowStandardComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowTerminalLimits
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapturedCapClassification
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChartPointPushing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChartTailHornBridge

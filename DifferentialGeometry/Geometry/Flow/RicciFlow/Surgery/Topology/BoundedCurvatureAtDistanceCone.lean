@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Metric.Pullback.LocalRestriction
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.LocalEndComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapScalar
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncomingPinching
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedTerminalCompactness
 public import DifferentialGeometry.Geometry.Metric.Scaling
 public import DifferentialGeometry.Topology.MetricSpace.Completion

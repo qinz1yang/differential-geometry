@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalPinching
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.MinimizingSegment
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindow.UniformBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarRay
 public import DifferentialGeometry.Geometry.Neck.SpatialMinimizer
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.BallScalarBound

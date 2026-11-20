@@ -2,9 +2,10 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ParabolicTerminalBallFlow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalBackwardFlow
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalCapVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncoming
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapWindows
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalCapVolume
 
 @[expose] public section
 
@@ -222,125 +223,5 @@ theorem exists_uniform_parabolically_controlled_ball_or_recent_cap_of_spatial_rm
   have h := htest H first last hle G L x hQ hinit (half_pos hr) hcompact hq hqQ
     hbound hfinal hpinch hpinchFinal hscalar hcrossTime parameters records hcap hc hbudget hradius
   simpa only [Q, hrad] using h
-
-theorem exists_uniform_parabolic_ball_or_volume_lower_of_spatial_rm_bound
-    (D rcap eps R₁ : ℝ) (C : ℝ≥0)
-    (heps : 0 < eps) (hepssmall : eps ≤ 1 / 1000)
-    (hrcap : StandardCap.transitionEnd + eps⁻¹ + 1 < rcap)
-    (hfit : 64 * (rcap + eps⁻¹) < D)
-    (hR₁ : 0 < R₁) (hRmargin : R₁ + 1 < D)
-    (hreserve : 2 * StandardCap.transitionEnd + 4 < R₁ / 2) :
-    ∃ C₀ η ε₀ δ₀ κ : ℝ, 0 < C₀ ∧ 0 < κ ∧ 0 < η ∧ 0 < ε₀ ∧ ε₀ ≤ 1 / 2 ∧ 0 < δ₀ ∧
-    ∀ (Phi : ℝ → ℝ), DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi →
-    ∀ (θ : ℝ) (hθ : 0 < θ), θ ≤ 1 / 4 → 4 * θ ≤ η →
-    ∃ α : ℝ, 0 < α ∧ α ≤ 1 ∧ α ^ 2 ≤ θ ∧
-    ∀ (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
-      {s : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
-      (x : G.terminalRegularOpen) {r q : ℝ} (hr : 0 < r),
-    r ≤ 1 → let Q := 16 / r ^ 2;
-    G.flow.base.metric (H.time last) = H.initialMetric last →
-    IsCompact (riemannianClosedBallOf L.metric x (r / 2)) →
-    0 < q → q ≤ Q →
-    (∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
-      ∀ y : (H.stage j.castSucc).Carrier, ∀ t ∈ Ioo (H.time j.castSucc) (H.time j.succ),
-      q < (H.event j).incoming.flow.scalar t y →
-      |derivWithin (fun v => (H.event j).incoming.flow.scalar v y) (Iic t) t| ≤
-        C * (H.event j).incoming.flow.scalar t y ^ 2) →
-    (∀ y : (H.stage last).Carrier, ∀ t ∈ Ioo (H.time last) s, q < G.flow.scalar t y →
-      |derivWithin (fun v => G.flow.scalar v y) (Iic t) t| ≤ C * G.flow.scalar t y ^ 2) →
-    (∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
-      Perelman.PhiAlmostNonnegative (H.event j).incoming.flow
-        (Ico (H.time j.castSucc) (H.time j.succ)) Phi) →
-    (Perelman.PhiAlmostNonnegative G.flow (Ico (H.time last) s) Phi) →
-    (∀ y ∈ riemannianBallOf L.metric x r,
-      r ^ 4 * normSq0S L.metric y 4 (metricRm04At L.metric y) ≤ 1) →
-    (∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
-      s - θ / Q < H.time j.succ) →
-    ∀ (parameters : CutoffParameters) (records : ∀ j : Fin H.eventCount, GeometricCutoffRecord H j parameters),
-    (∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
-      ∀ (b : (H.event j).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
-        ((records j).static b).neck.scale / 2 ≤
-          metricScalarAt ((records j).static b).witness.metric (((records j).static b).witness.cap z)) →
-    D + 1 ≤ parameters.modelRadius → ⌈eps⁻¹⌉₊ + 2 ≤ parameters.modelOrder →
-    parameters.modelAccuracy ≤ ε₀ →
-    (∀ k : Fin H.eventCount, first ≤ k.castSucc → k.succ ≤ last →
-      ∀ b : (H.event k).RetainedBoundaryIndex, ((records k).static b).hasCanonicalWindow) →
-    (∀ k : Fin H.eventCount, first ≤ k.castSucc → k.succ ≤ last → ∀ b, (records k).delta b ≤ δ₀) →
-    ∀ a₀ : ℝ,
-    (∀ y, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
-    (∀ y, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) y) →
-    (∀ k : Fin H.eventCount, first ≤ k.castSucc → k.succ ≤ last →
-      ∀ b : (H.event k).RetainedBoundaryIndex,
-        q ≤ C₀ * ((records k).static b).neck.scale ∧ 1 ≤ a₀ * ((records k).static b).neck.scale) →
-    H.time first ≤ s - θ / Q →
-    6 * C * θ ≤ 1 →
-    let K := riemannianClosedBallOf L.metric x (r / 2)
-    (∃ (p : H.backwardSurvivorIncomingFootprint first last hle G K)
-      (S : SolutionOn (I := ThreeModel)
-        (M := H.backwardSurvivorIncomingFootprint first last hle G K)
-        (RealTimeInterval.closed (s - θ / Q) s (sub_le_self s (div_nonneg hθ.le (by positivity : 0 ≤ Q))))),
-      H.backwardSurvivorIncomingFootprintMap first last hle G K p = x ∧
-      range (H.backwardSurvivorIncomingFootprintMap first last hle G K) = interior K ∧
-      IsSolutionOn S ∧
-      S.base.metric s = localPullMetric L.metric
-        (H.backwardSurvivorIncomingFootprintMap first last hle G K)
-        (H.backwardSurvivorIncomingFootprintMap_isLocalDiffeomorph first last hle G K) ∧
-      (∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ last),
-        ∀ t ∈ Icc (H.time j.castSucc) (H.time j.succ),
-          S.base.metric t = ((H.backwardSurvivorSlabMetric first last hle j hf hl t).restrictOpen
-            (H.backwardSurvivorIncomingDomain first last hle G)).restrictOpen
-              (H.backwardSurvivorIncomingFootprint first last hle G K)) ∧
-      (∀ t ∈ Icc (H.time last) s,
-        S.base.metric t = (H.backwardSurvivorIncomingMetric first last hle G L t).restrictOpen
-          (H.backwardSurvivorIncomingFootprint first last hle G K)) ∧
-      ∃ B : Perelman.FlowMetricBall S ⟨s, sub_le_self s (div_nonneg hθ.le (by positivity : 0 ≤ Q)), le_rfl⟩,
-        B.center = p ∧ B.radius = α * r / 4 ∧ B.IsParabolicallyRmControlled ∧
-        B.set = riemannianBallOf (S.base.metric s) p (α * r / 4) ∧
-        H.backwardSurvivorIncomingFootprintMap first last hle G K '' B.set =
-          riemannianBallOf L.metric x (α * r / 4) ∧
-        B.volume = riemannianVolumeMeasure ThreeModel G.terminalRegularOpen L.metric
-          (riemannianBallOf L.metric x (α * r / 4)) ∧
-        IsCompact (riemannianClosedBallOf (S.base.metric s) p (α * r / 4))) ∨
-      ENNReal.ofReal κ * ENNReal.ofReal (α * r / 4) ^ 3 ≤
-        riemannianVolumeMeasure ThreeModel G.terminalRegularOpen L.metric
-          (riemannianBallOf L.metric x (α * r / 4)) := by
-  obtain ⟨C₀,η,ε₀,δ₀,κ,hC₀,hκ,hη,hε₀,hεhalf,hδ₀,hvolume⟩ :=
-    exists_uniform_canonical_cap_nearby_ball_volume_lower D rcap eps R₁ C heps hepssmall
-      hrcap hfit hR₁ hRmargin
-  refine ⟨C₀,η,ε₀,δ₀,κ,hC₀,hκ,hη,hε₀,hεhalf,hδ₀,?_⟩
-  intro Phi hPhi θ hθ hθsmall hηθ
-  obtain ⟨α,hα,hα1,hαθ,hball⟩ :=
-    exists_uniform_parabolically_controlled_ball_or_recent_cap_of_spatial_rm_bound hPhi hθ hθsmall
-  refine ⟨α,hα,hα1,hαθ,?_⟩
-  intro H first last hle s G L x r q hr hr1 Q hinit hcompact hq hqQ hderiv hfinal hpinch hpinchFinal hRm hcrossTime parameters records hcap hmargin hm haccuracy hcanonical hδ a₀ hfixed hlower hscalePremises hroom hbudget
-  rcases hball H first last hle G L x hr hr1 hinit hcompact hq hqQ
-    hderiv (fun y _ => hfinal y.val) hpinch hpinchFinal hRm hcrossTime parameters records hcap
-    hroom hbudget with htested | hrecent
-  · exact Or.inl htested
-  · right
-    obtain ⟨y,hy,j,hf,hl,A,b,z,_,_,hbirth,_,hscale,_,hage,_⟩ := hrecent
-    have hQ : 0 < Q := div_pos (by norm_num) (sq_pos_of_pos hr)
-    have hroot : Real.sqrt Q = 4 / r := by
-      dsimp [Q]
-      rw [Real.sqrt_div (by norm_num : (0 : ℝ) ≤ 16), Real.sqrt_sq hr.le]
-      norm_num
-    have hhalf : 2 / Real.sqrt Q = r / 2 := by rw [hroot]; field_simp; norm_num
-    have hnear : riemannianEDistOf L.metric y x ≤ ENNReal.ofReal (2 / Real.sqrt Q) := by
-      rw [riemannianEDistOf_comm,hhalf]
-      exact hy
-    have hsmall : α * Real.sqrt (4 : ℝ) ≤ 1 := by
-      norm_num
-      nlinarith only [hα, hαθ, hθsmall]
-    have hv := hvolume H j last hl s G L hinit parameters records b
-      (hcanonical j hf hl b) hmargin hm haccuracy q a₀ hq (hscalePremises j hf hl b).1
-      (hscalePremises j hf hl b).2 hfixed hlower
-      (fun k hk hkl => hδ k ((hf.trans j.castSucc_lt_succ.le).trans hk) hkl)
-      (fun k hk hkl => hderiv k ((hf.trans j.castSucc_lt_succ.le).trans hk) hkl)
-      hfinal (hage.le.trans hηθ) z y A hbirth Q 4 2 hQ hscale.le (by norm_num) x hnear
-      (by linarith only [hreserve]) α hα hsmall
-    have hrad : α / Real.sqrt Q = α * r / 4 := by
-      rw [hroot]
-      exact div_div_eq_mul_div α 4 r
-    simpa only [hrad] using hv
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
