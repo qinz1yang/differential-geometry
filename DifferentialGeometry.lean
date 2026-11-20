@@ -11530,6 +11530,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageChainRowDihedralInhab
 public import DifferentialGeometry.Geometry.Fibration.StageChainRowIndependentOfBeta
 public import DifferentialGeometry.Geometry.Fibration.StageChainRowsInhabitant
 public import DifferentialGeometry.Geometry.Fibration.StageChainSlimAtlas
+public import DifferentialGeometry.Geometry.Fibration.StageChainSlimAtlas.Defs
 public import DifferentialGeometry.Geometry.Fibration.StageChainSlimBaseDomain
 public import DifferentialGeometry.Geometry.Fibration.StageChainSlimClosedComponent
 public import DifferentialGeometry.Geometry.Fibration.StageChainSlimCutChoice
@@ -11537,9 +11538,11 @@ public import DifferentialGeometry.Geometry.Fibration.StageChainSlimEndFace
 public import DifferentialGeometry.Geometry.Fibration.StageChainSlimFibres
 public import DifferentialGeometry.Geometry.Fibration.StageChainSlimFullRow
 public import DifferentialGeometry.Geometry.Fibration.StageChainSlimImage
+public import DifferentialGeometry.Geometry.Fibration.StageChainSlimImage.Defs
 public import DifferentialGeometry.Geometry.Fibration.StageChainSlimPiece
 public import DifferentialGeometry.Geometry.Fibration.StageChainSlimPieceFaces
 public import DifferentialGeometry.Geometry.Fibration.StageChainSlimZeroFaces
+public import DifferentialGeometry.Geometry.Fibration.StageChainSlimZeroFaces.Defs
 public import DifferentialGeometry.Geometry.Fibration.StageChainSmoothBases
 public import DifferentialGeometry.Geometry.Fibration.StageChainSmoothBasesEuclid
 public import DifferentialGeometry.Geometry.Fibration.StageChainSmoothBasesFibres

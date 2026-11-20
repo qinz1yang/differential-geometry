@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageChainSlimFibres
 public import DifferentialGeometry.Geometry.Fibration.StageChainConnectedFibres
 public import DifferentialGeometry.Geometry.Fibration.StageChainSlimImage
 public import DifferentialGeometry.Topology.Manifold.OneManifold.GraphAtlas
+public import DifferentialGeometry.Geometry.Fibration.StageChainSlimAtlas.Defs
 
 @[expose] public section
 
@@ -37,14 +38,6 @@ namespace StageChainWithPlanes
 
 variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
-
-def slimBs (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw) :
-    Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
-  C.toChain.finalBase 2 ∩ slimRatio P.toLocalChartAtlas
-
-def slimParam (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw) (j : P.slim.finite_centres.toFinset) :
-    ℝ → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) :=
-  Classical.choose (C.toChain.finalBase_slim_chart C.rough j)
 
 theorem slimParam_spec (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
     (j : P.slim.finite_centres.toFinset) :
