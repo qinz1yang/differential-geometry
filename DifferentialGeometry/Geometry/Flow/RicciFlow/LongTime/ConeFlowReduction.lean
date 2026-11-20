@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeFromRegularSlices
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeFromRegularSlices.NeckRadiusRegime
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledConeFlow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PuncturedConeRay
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoScalarCurvatureBlowupSequence
