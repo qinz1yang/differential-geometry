@@ -324,18 +324,6 @@ theorem IsCombinatorialManifoldWithBoundary.space_subset_interior_iUnion_graphDu
     hUsub)
 
 open Classical in
-theorem graphDualCell_space_inter_of_mem (K L : Geometry.SimplicialComplex ℝ E)
-    (hL : L.faces ⊆ K.faces) (hcard : ∀ s ∈ L.faces, s.card ≤ 2) {e : Finset E}
-    (he : e ∈ L.faces) {v w : E} (hv : v ∈ e) (hw : w ∈ e) (hvw : v ≠ w) :
-    (graphDualCell K L v).space ∩ (graphDualCell K L w).space =
-      (splittingDisk K e (hL he)).space := by
-  have hpair : ({v, w} : Finset E) = e := Finset.eq_of_subset_of_card_le
-    (Finset.insert_subset_iff.mpr ⟨hv, Finset.singleton_subset_iff.mpr hw⟩)
-    (by rw [Finset.card_pair hvw]; exact hcard e he)
-  subst hpair
-  exact graphDualCell_space_inter K L hL hcard hvw he
-
-open Classical in
 theorem IsCombinatorialManifoldWithBoundary.exists_isPLHomeomorphOn_splittingDisk_inter_frontier
     [FiniteDimensional ℝ E] {n k : ℕ} (hn : Module.finrank ℝ E = n + 1)
     {A L : Geometry.SimplicialComplex ℝ E} [Finite A.faces]

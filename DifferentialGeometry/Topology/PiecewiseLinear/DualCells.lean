@@ -584,6 +584,18 @@ theorem graphDualCell_space_inter (K L : Geometry.SimplicialComplex ℝ E)
       (graphDualCell K L w).convexHull_subset_space huC.2 hxu⟩
 
 open Classical in
+theorem graphDualCell_space_inter_of_mem (K L : Geometry.SimplicialComplex ℝ E)
+    (hL : L.faces ⊆ K.faces) (hcard : ∀ s ∈ L.faces, s.card ≤ 2) {e : Finset E}
+    (he : e ∈ L.faces) {v w : E} (hv : v ∈ e) (hw : w ∈ e) (hvw : v ≠ w) :
+    (graphDualCell K L v).space ∩ (graphDualCell K L w).space =
+      (splittingDisk K e (hL he)).space := by
+  have hpair : ({v, w} : Finset E) = e := Finset.eq_of_subset_of_card_le
+    (Finset.insert_subset_iff.mpr ⟨hv, Finset.singleton_subset_iff.mpr hw⟩)
+    (by rw [Finset.card_pair hvw]; exact hcard e he)
+  subst hpair
+  exact graphDualCell_space_inter K L hL hcard hvw he
+
+open Classical in
 theorem pair_mem_of_mem_graphDualCell_faces (K L : Geometry.SimplicialComplex ℝ E)
     (hL : L.faces ⊆ K.faces) (hcard : ∀ s ∈ L.faces, s.card ≤ 2) {v w : E}
     (hv : {v} ∈ L.faces) (hw : {w} ∈ L.faces) (hvw : v ≠ w) {u : Finset E}

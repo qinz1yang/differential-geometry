@@ -31,6 +31,7 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuo
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
 public import Mathlib.Topology.Homotopy.Lifting
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryMonotonicity
+public import DifferentialGeometry.Topology.PiecewiseLinear.DualCells
 public import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellRestriction
 public import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellSurface
 public import DifferentialGeometry.Topology.PiecewiseLinear.SplittingDiskRim

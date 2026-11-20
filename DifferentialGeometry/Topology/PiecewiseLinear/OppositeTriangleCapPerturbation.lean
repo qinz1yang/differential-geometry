@@ -8,6 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightPerturbationSymmetry
 public import DifferentialGeometry.Topology.PiecewiseLinear.ParametricTriangleHeightSides
 public import DifferentialGeometry.Topology.PiecewiseLinear.RelativeHeightDeletion
+public import DifferentialGeometry.Topology.PiecewiseLinear.TriangleCapSingularComparison
 public import DifferentialGeometry.Topology.PiecewiseLinear.TriangleCapSingularComparisonSymmetry
 
 @[expose] public section

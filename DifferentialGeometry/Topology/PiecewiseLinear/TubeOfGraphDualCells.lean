@@ -5,6 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
+public import DifferentialGeometry.Topology.PiecewiseLinear.DualCells
 public import DifferentialGeometry.Topology.PiecewiseLinear.HandleDecompositionOfEdgeCollars
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchDeletion
 public import DifferentialGeometry.Topology.PiecewiseLinear.SplittingDiskRim
