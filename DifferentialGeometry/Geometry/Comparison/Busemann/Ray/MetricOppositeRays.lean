@@ -10,8 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Filter Set
-open scoped Topology
+open Set
 
 namespace DifferentialGeometry.Geometry.Topology
 
@@ -110,18 +109,5 @@ theorem exists_isometry_of_opposite_minimizing_rays {alpha beta : ℝ → X} {p 
     exact oppositeRayLine_of_nonneg alpha beta ht
   · intro t ht
     exact oppositeRayLine_neg_of_nonneg hcenter ht
-
-theorem isometry_oppositeRayLine_of_pointwise_limits {ι : Type*} {l : Filter ι} [l.NeBot]
-    {alpha beta : ℝ → X} {a b : ι → ℝ → X}
-    (halpha : ∀ s t, 0 ≤ s → 0 ≤ t → dist (alpha s) (alpha t) = |s - t|)
-    (hbeta : ∀ s t, 0 ≤ s → 0 ≤ t → dist (beta s) (beta t) = |s - t|)
-    (hcenter : alpha 0 = beta 0)
-    (ha : ∀ r, 0 ≤ r → Tendsto (fun i => a i r) l (𝓝 (alpha r)))
-    (hb : ∀ r, 0 ≤ r → Tendsto (fun i => b i r) l (𝓝 (beta r)))
-    (hdist : ∀ r, 0 ≤ r → Tendsto (fun i => dist (a i r) (b i r)) l (𝓝 (2 * r))) :
-    Isometry (oppositeRayLine alpha beta) := by
-  apply isometry_oppositeRayLine halpha hbeta hcenter
-  intro r hr
-  exact tendsto_nhds_unique ((ha r hr).dist (hb r hr)) (hdist r hr)
 
 end DifferentialGeometry.Geometry.Topology

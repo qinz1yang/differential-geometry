@@ -194,41 +194,4 @@ theorem antitoneOn_comparisonAngleNegCurvature {a b : ℝ} (ha : 0 < a) (hb : 0 
     AntitoneOn (fun κ => comparisonAngleNegCurvature κ a b c) (Ici 0) :=
   fun _ hκ _ _ hκκ' => comparisonAngleNegCurvature_le_of_le hκ hκκ' ha hb
 
-private theorem comparisonAngleNegCurvature_zero_left (κ b c : ℝ) :
-    comparisonAngleNegCurvature κ 0 b c = Real.pi / 2 := by
-  unfold comparisonAngleNegCurvature
-  split
-  · simp [comparisonAngle, comparisonCosine, Real.arccos_zero]
-  · simp [Real.arccos_zero]
-
-private theorem comparisonAngleNegCurvature_neg_neg (κ a b c : ℝ) :
-    comparisonAngleNegCurvature κ (-a) (-b) c = comparisonAngleNegCurvature κ a b c := by
-  unfold comparisonAngleNegCurvature
-  split
-  · simp only [comparisonAngle, comparisonCosine]
-    congr 1
-    ring
-  · simp only [mul_neg, neg_mul, neg_neg, Real.cosh_neg, Real.sinh_neg]
-
-theorem comparisonAngleNegCurvature_le_of_le_of_mul_nonneg {κ κ' a b c : ℝ} (hκ : 0 ≤ κ)
-    (hκκ' : κ ≤ κ') (hab : 0 ≤ a * b) :
-    comparisonAngleNegCurvature κ' a b c ≤ comparisonAngleNegCurvature κ a b c := by
-  rcases eq_or_ne a 0 with rfl | ha
-  · rw [comparisonAngleNegCurvature_zero_left, comparisonAngleNegCurvature_zero_left]
-  rcases eq_or_ne b 0 with rfl | hb
-  · rw [comparisonAngleNegCurvature_comm κ', comparisonAngleNegCurvature_comm κ,
-      comparisonAngleNegCurvature_zero_left, comparisonAngleNegCurvature_zero_left]
-  rcases lt_or_gt_of_ne ha with ha | ha
-  · have hb' : b < 0 := by
-      rcases lt_or_gt_of_ne hb with hb | hb
-      · exact hb
-      · nlinarith [mul_neg_of_neg_of_pos ha hb]
-    rw [← comparisonAngleNegCurvature_neg_neg κ', ← comparisonAngleNegCurvature_neg_neg κ]
-    exact comparisonAngleNegCurvature_le_of_le hκ hκκ' (neg_pos.2 ha) (neg_pos.2 hb')
-  · have hb' : 0 < b := by
-      rcases lt_or_gt_of_ne hb with hb | hb
-      · nlinarith [mul_neg_of_pos_of_neg ha hb]
-      · exact hb
-    exact comparisonAngleNegCurvature_le_of_le hκ hκκ' ha hb'
-
 end DifferentialGeometry.Geometry.Comparison.Toponogov

@@ -536,13 +536,12 @@ theorem isOpen_cutTime_superlevel_of_isOpen_segInt
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem cutTime_lowerSemicontinuous_of_isOpen_segInt
+theorem cutTime_lowerSemicontinuous [ConnectedSpace M]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M]
     [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y)]
     (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g) (x : M)
-    (hOpen : IsOpen (SegmentInt (I := I) g hEnorm x)) :
+    (hEnorm : IsMetricNorm (I := I) (M := M) g) (x : M) :
     LowerSemicontinuous (cutTime (I := I) g hEnorm x) := by
   rw [lowerSemicontinuous_iff_isOpen_preimage]
   intro a
@@ -561,19 +560,7 @@ theorem cutTime_lowerSemicontinuous_of_isOpen_segInt
     ⟨bot_lt_iff_ne_bot.2 ha0, lt_top_iff_ne_top.mpr hatop⟩
   rw [← ENNReal.ofReal_toReal hatop]
   exact isOpen_cutTime_superlevel_of_isOpen_segInt
-    (I := I) g hEnorm x hOpen hapos
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem cutTime_lowerSemicontinuous [ConnectedSpace M]
-    [PseudoEMetricSpace M] [IsRiemannianManifold I M]
-    [CompleteSpace M]
-    [IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y)]
-    (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g) (x : M) :
-    LowerSemicontinuous (cutTime (I := I) g hEnorm x) :=
-  cutTime_lowerSemicontinuous_of_isOpen_segInt (I := I) g hEnorm x
-    (isOpen_segInt (I := I) g hEnorm x)
+    (I := I) g hEnorm x (isOpen_segInt (I := I) g hEnorm x) hapos
 
 end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 

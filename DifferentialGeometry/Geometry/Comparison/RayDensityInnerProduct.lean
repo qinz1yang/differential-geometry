@@ -1,8 +1,6 @@
 module
 
-public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import DifferentialGeometry.Geometry.Comparison.RayChordInnerProduct
-public import DifferentialGeometry.Geometry.Comparison.RayDensity
 
 @[expose] public section
 
@@ -10,8 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Filter Metric
-open scoped NNReal Topology
+open Set
 
 namespace DifferentialGeometry.MetricGeometry
 
@@ -39,35 +36,5 @@ theorem segments_of_convex {C : Set V} (hC : Convex ℝ C) (a b : C) :
     rw [Subtype.dist_eq, Subtype.dist_eq, Subtype.dist_eq, dist_add_left, dist_eq_norm,
       ← sub_smul, norm_smul, Real.norm_eq_abs, dist_eq_norm, norm_sub_rev, Real.dist_eq,
       mul_comm]
-
-variable [FiniteDimensional ℝ V]
-
-theorem exists_ray_near_of_convex {C : Set V} (hC : Convex ℝ C) (hCc : IsClosed C) (q : C)
-    {η : ℝ} (hη : 0 < η) :
-    ∃ r₀ : ℝ, ∀ x : C, r₀ ≤ dist q x → ∃ γ : ℝ≥0 → C, (Isometry γ ∧ γ 0 = q) ∧
-      dist x (γ ⟨dist q x, dist_nonneg⟩) ≤ η * dist q x := by
-  have : ProperSpace C := ProperSpace.of_isClosed hCc
-  exact exists_ray_near (fourPointComparison_zero_subtype C) (segments_of_convex hC) q hη
-
-theorem exists_uniform_rayChord_of_isClosed {C : Set V} (hCc : IsClosed C) (q : C) {η : ℝ}
-    (hη : 0 < η) :
-    ∃ T : ℝ≥0, 0 < T ∧ ∀ t : ℝ≥0, T ≤ t → ∀ γ σ : ℝ≥0 → C, (Isometry γ ∧ γ 0 = q) →
-      (Isometry σ ∧ σ 0 = q) → dist (γ t) (σ t) / (t : ℝ) ≤ rayChordLimit γ σ + η := by
-  have : ProperSpace C := ProperSpace.of_isClosed hCc
-  exact exists_uniform_rayChord (fourPointComparison_zero_subtype C) q hη
-
-theorem exists_uniform_dist_le_of_ray_of_isClosed {C : Set V} (hCc : IsClosed C) (q : C)
-    {ω : ℝ} (hω : 0 < ω) (S : ℝ) :
-    ∃ R₀ : ℝ, 0 < R₀ ∧ ∀ R : ℝ, R₀ ≤ R → ∀ γ σ : ℝ≥0 → C, (Isometry γ ∧ γ 0 = q) →
-      (Isometry σ ∧ σ 0 = q) → ∀ s u : ℝ≥0, (s : ℝ) ≤ S * R → (u : ℝ) ≤ S * R →
-        dist (γ s) (σ u) ≤
-          Real.sqrt (((s : ℝ) - u) ^ 2 + s * u * rayChordLimit γ σ ^ 2) + ω * R := by
-  have : ProperSpace C := ProperSpace.of_isClosed hCc
-  exact exists_uniform_dist_le_of_ray (fourPointComparison_zero_subtype C) q hω S
-
-theorem isClosed_rayUnion_of_isClosed {C : Set V} (hCc : IsClosed C) (q : C) :
-    IsClosed {x : C | ∃ γ : ℝ≥0 → C, (Isometry γ ∧ γ 0 = q) ∧ x ∈ range γ} := by
-  have : ProperSpace C := ProperSpace.of_isClosed hCc
-  exact isClosed_rayUnion q
 
 end DifferentialGeometry.MetricGeometry
