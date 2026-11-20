@@ -9,6 +9,7 @@ public import DifferentialGeometry.Geometry.Manifold.Diffeomorphism
 public import DifferentialGeometry.Geometry.Manifold.Immersion
 public import DifferentialGeometry.Topology.Manifold.Immersion
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbedding
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 
 @[expose] public section
 
@@ -32,23 +33,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
-
-section Generic
-
-variable {E E' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup E']
-  [NormedSpace ℝ E']
-  {H H' : Type*} [TopologicalSpace H] [TopologicalSpace H']
-  {I : ModelWithCorners ℝ E H} {I' : ModelWithCorners ℝ E' H'}
-  {X Y : Type*} [TopologicalSpace X] [ChartedSpace H X] [TopologicalSpace Y] [ChartedSpace H' Y]
-
-theorem partialDiffeomorph_mfderiv_injective (φ : PartialDiffeomorph I I' X Y ∞) {x : X}
-    (hx : x ∈ φ.source) : Injective (mfderiv I I' φ x) := by
-  have hmd : φ.toOpenPartialHomeomorph.MDifferentiable I I' :=
-    ⟨φ.contMDiffOn_toFun.mdifferentiableOn (by decide),
-      φ.contMDiffOn_invFun.mdifferentiableOn (by decide)⟩
-  exact hmd.mfderiv_injective hx
-
-end Generic
 
 section DiscCore
 
@@ -174,7 +158,7 @@ theorem collar_boundary_param {X : Type*} [TopologicalSpace X]
     (f := fun t : Torus => (t, halfZero)) (g := κ)
     (hι.mdifferentiableAt (by simp))
     ((κ.contMDiffOn_toFun.contMDiffAt (κ.open_source.mem_nhds (hmem t))).mdifferentiableAt
-      (by simp)) hιi (partialDiffeomorph_mfderiv_injective κ (hmem t))
+      (by simp)) hιi (DifferentialGeometry.Topology.PartialDiffeomorph.partialDiffeomorph_mfderiv_injective κ (hmem t))
 
 end Collar
 
@@ -328,7 +312,7 @@ theorem ProjectiveSoulCoreSublevel.frontier_standard_param (hA : IsClosed A)
       ((cb.chart.contMDiffOn_toFun.contMDiffAt
         (cb.chart.open_source.mem_nhds (hsph x.2))).mdifferentiableAt (by simp))
       (sphereTwo_val_mfderiv_injective x)
-      (partialDiffeomorph_mfderiv_injective cb.chart (hsph x.2))
+      (DifferentialGeometry.Topology.PartialDiffeomorph.partialDiffeomorph_mfderiv_injective cb.chart (hsph x.2))
   have hcr : ∀ x, c x ∈ range f := fun x => by
     rw [hrange]
     rintro ⟨y, hy, hyx⟩

@@ -93,41 +93,4 @@ theorem splittingCarrierOrientation_eq_iff
         oM.val (φ s).val :=
   ambientSplitSmoothOrientation_eq_iff _ _
 
-omit [FiniteDimensional ℝ V] [IsManifold IS ∞ S] in
-theorem splittingCarrierFrame_eq_mfderiv_product
-    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
-    (hr : 2 ≤ r)
-    (hnorm : ∀ (x : M) (v : TangentSpace I x),
-      ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
-    (e : M ≃ᵢ WithLp 2 (F × Y)) (φ : S → {x : M // (e x).fst = 0})
-    (hφ : letI := splittingFactorChartedSpace g hr hnorm e; ContMDiff IS IZ 1 φ) (s : S) :
-    letI := splittingFactorChartedSpace g hr hnorm e
-    letI := splittingFactor_isManifold_one g hr hnorm e
-    ambientSplitFrame I IS (Subtype.val ∘ φ) (fun s => splittingFrame g e (φ s).val) s =
-      (mfderiv IP I (splittingProductDiffeomorph g hr hnorm e) ((0 : F), φ s) :
-        (F × P) →L[ℝ] E).comp
-        ((ContinuousLinearMap.id ℝ F).prodMap (mfderiv IS IZ φ s : V →L[ℝ] P)) := by
-  let _ := splittingFactorChartedSpace g hr hnorm e
-  let _ := splittingFactor_isManifold_one g hr hnorm e
-  refine ContinuousLinearMap.prod_ext_iff.mpr ⟨?_, ?_⟩
-  · apply ContinuousLinearMap.ext
-    intro u
-    change ambientSplitFrame I IS (Subtype.val ∘ φ) (fun s => splittingFrame g e (φ s).val) s
-        (u, 0) = mfderiv IP I (splittingProductDiffeomorph g hr hnorm e) ((0 : F), φ s)
-          ((u, mfderiv IS IZ φ s 0) : F × P)
-    have e2 : ((u, mfderiv IS IZ φ s 0) : F × P) = ((u, 0) : F × P) :=
-      Prod.ext rfl (map_zero (mfderiv IS IZ φ s))
-    rw [ambientSplitFrame_inl, e2, mfderiv_splittingProductDiffeomorph_fst g hr hnorm e]
-    exact congrArg (fun x => (splittingFrame g e x u : E))
-      (splittingProductDiffeomorph_zero g hr hnorm e (φ s)).symm
-  · apply ContinuousLinearMap.ext
-    intro v
-    change ambientSplitFrame I IS (Subtype.val ∘ φ) (fun s => splittingFrame g e (φ s).val) s
-        (0, v) = mfderiv IP I (splittingProductDiffeomorph g hr hnorm e) ((0 : F), φ s)
-          (((0 : F), mfderiv IS IZ φ s v) : F × P)
-    exact (ambientSplitFrame_inr I IS (Subtype.val ∘ φ) (fun s => splittingFrame g e (φ s).val) s
-      v).trans ((mfderiv_val_comp_carrier g hr hnorm e φ hφ s v).trans
-        (mfderiv_splittingProductDiffeomorph_zero g hr hnorm e (φ s)
-          (mfderiv IS IZ φ s v)).symm)
-
 end DifferentialGeometry.Geometry.ExactSplitting

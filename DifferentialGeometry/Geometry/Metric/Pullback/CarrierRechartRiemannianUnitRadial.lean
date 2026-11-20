@@ -1,7 +1,13 @@
 module
 
-public import DifferentialGeometry.Geometry.Metric.Pullback.CarrierComparison
 public import DifferentialGeometry.Geometry.Metric.Pullback.CarrierRechartRiemannian
+public import DifferentialGeometry.Geometry.Metric.Pullback.CarrierComparison
+public import DifferentialGeometry.Geometry.Metric.Distance.Basic
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
+public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+public import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
+public import DifferentialGeometry.Topology.Manifold.TransportedCarrier
 
 @[expose] public section
 
@@ -10,22 +16,23 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Filter Bundle Metric Function
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff Topology ENNReal
 
-namespace DifferentialGeometry.Geometry.Collapse
+namespace DifferentialGeometry.Geometry.Metric
 
 open DifferentialGeometry.Topology (TransportedCarrier)
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.MetricSmoothing
-open DifferentialGeometry.MetricGeometry
 
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace
+
+section UnitRadialField
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 
-section Package
+open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.MetricSmoothing
+open DifferentialGeometry.Topology.TransportedCarrier
 
 variable {X : ℕ → Type} [∀ i, MetricSpace (X i)] [∀ i, ChartedSpace E3 (X i)]
   [∀ i, IsManifold I3 ∞ (X i)] [∀ i, SigmaCompactSpace (X i)] [∀ i, CompleteSpace (X i)]
@@ -146,6 +153,6 @@ theorem exists_carrierRechart_with_unitRadialField
     have h := Metric.mvfderiv_pushField hinf Ψ W _ ⟨y.point⟩ hu
     exact h.trans h1'
 
-end Package
+end UnitRadialField
 
-end DifferentialGeometry.Geometry.Collapse
+end DifferentialGeometry.Geometry.Metric

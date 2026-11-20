@@ -58,6 +58,23 @@ theorem exists_partial_diffeomorph_image_eq_sublevel_of_diffeomorph_comp
 
 end Moved
 
+section MfderivInjective
+
+variable {E E' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup E']
+  [NormedSpace ℝ E']
+  {H H' : Type*} [TopologicalSpace H] [TopologicalSpace H']
+  {I : ModelWithCorners ℝ E H} {I' : ModelWithCorners ℝ E' H'}
+  {X Y : Type*} [TopologicalSpace X] [ChartedSpace H X] [TopologicalSpace Y] [ChartedSpace H' Y]
+
+theorem partialDiffeomorph_mfderiv_injective (φ : _root_.PartialDiffeomorph I I' X Y ∞) {x : X}
+    (hx : x ∈ φ.source) : Function.Injective (mfderiv I I' φ x) := by
+  have hmd : φ.toOpenPartialHomeomorph.MDifferentiable I I' :=
+    ⟨φ.contMDiffOn_toFun.mdifferentiableOn (by decide),
+      φ.contMDiffOn_invFun.mdifferentiableOn (by decide)⟩
+  exact hmd.mfderiv_injective hx
+
+end MfderivInjective
+
 section Transport
 
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.CloudManifoldTangent
+public import DifferentialGeometry.Analysis.LinearAlgebra.FiniteDimensional.RankContinuity
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesSubmersion
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageSubmersionSlim
 public import DifferentialGeometry.Geometry.Fibration.StageChainSubmersionInputs
@@ -36,17 +37,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier] {g : SmoothRiemannianMetric W.model W.Carrier}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
-
-omit [ConnectedSpace W.Carrier] in
-theorem finrank_le_finrank_range_of_comp_surjective {V H E : Type*} [AddCommGroup V]
-    [Module ℝ V] [FiniteDimensional ℝ V] [AddCommGroup H] [Module ℝ H] [AddCommGroup E]
-    [Module ℝ E] (L : V →ₗ[ℝ] H) (κ : H →ₗ[ℝ] E) (hs : Function.Surjective (κ ∘ₗ L)) :
-    Module.finrank ℝ E ≤ Module.finrank ℝ (LinearMap.range L) := by
-  have h1 : LinearMap.range (κ ∘ₗ L) = ⊤ := LinearMap.range_eq_top.mpr hs
-  have h2 : Module.finrank ℝ E = Module.finrank ℝ (LinearMap.range (κ ∘ₗ L)) := by
-    rw [h1, finrank_top]
-  rw [h2, LinearMap.range_comp]
-  exact Submodule.finrank_map_le κ (LinearMap.range L)
 
 namespace BoundaryStageChainWithBounds
 
@@ -240,7 +230,7 @@ theorem stage_rank_ge (st : Fin 3) {F : Type*} [NormedAddCommGroup F] [NormedSpa
     DifferentiableAt.comp_mdifferentiableAt (g := (actualSlots S).stageProj st)
       (f := C.toChain.stage 3) ((actualSlots S).stageProj st).differentiableAt
       (((C.stage_smooth 3) p).mdifferentiableAt (by simp))
-  refine finrank_le_finrank_range_of_comp_surjective _ (κ : _ →ₗ[ℝ] F) ?_
+  refine LinearMap.finrank_le_finrank_range_of_comp_surjective _ (κ : _ →ₗ[ℝ] F) ?_
   intro y
   obtain ⟨v, hv⟩ := hs y
   exact ⟨v, (DifferentialGeometry.Analysis.mvfderiv_clm_comp κ hmd v).symm.trans hv⟩

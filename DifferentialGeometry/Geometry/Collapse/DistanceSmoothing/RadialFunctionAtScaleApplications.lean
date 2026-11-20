@@ -20,7 +20,6 @@ public import Mathlib.Topology.Algebra.Order.LiminfLimsup
 public import Mathlib.Topology.Metrizable.ContinuousMap
 public import Mathlib.Topology.Order.IsLocallyClosed
 public import Mathlib.Topology.UniformSpace.Ascoli
-public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.RadialFunctionAtScale
 
 @[expose] public section
 
@@ -59,7 +58,7 @@ theorem exists_point_distance_core_function_at_scale (g : SmoothRiemannianMetric
       ∃ W : Set M, IsOpen W ∧ (∀ x, 3 / 4 < dist p x → dist p x < 5 / 4 → x ∈ W) ∧
         ContMDiffOn I 𝓘(ℝ, ℝ) ∞ ζ W := by
   obtain ⟨F, -, ⟨O, hO, hshell, hFO⟩, hclose, -, hlip, -⟩ :=
-    exists_radialFunction_of_kleinerLottApprox_at_scale g hmetric hR φ H hsec
+    DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.exists_radialFunction_of_kleinerLottApprox_at_scale g hmetric hR φ H hsec
       (by norm_num : (0 : ℝ) < 1 / 64) (by norm_num) hδ (by norm_num : (0 : ℝ) < 1 / 80)
       (by norm_num)
   let := m.rescale R⁻¹ (inv_pos.mpr hR)

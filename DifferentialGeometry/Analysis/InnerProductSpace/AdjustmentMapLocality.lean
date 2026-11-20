@@ -124,4 +124,15 @@ theorem segment_norm_sub_le (J : H →L[ℝ] F) {u w : H} :
   rw [hq, map_smul, norm_smul, Real.norm_eq_abs, abs_of_nonneg ht]
   exact mul_le_of_le_one_left (norm_nonneg _) ht1
 
+theorem adjustmentMap_marker {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+    [FiniteDimensional ℝ H] (Q : Submodule ℝ H) (P : H → H) (hP : ∀ y, Q.starProjection y = P y)
+    (a : H → H) (ψ : H → ℝ) (ℓ : H →L[ℝ] ℝ) (hJQ : ∀ y, ℓ (P y) = ℓ y) {y : H} {c : ℝ}
+    (hy : ℓ (P (a (P y))) = c) (hψ : ψ y = 1) :
+    ℓ (adjustmentMap Q (fun z => Q.starProjection (a z)) ψ y) = c := by
+  refine adjustmentMap_apply_eq Q (fun z => Q.starProjection (a z)) ψ ℓ
+    (fun z => (congrArg ℓ (hP z)).trans (hJQ z)) ?_ (Or.inl hψ)
+  change ℓ (Q.starProjection (a (Q.starProjection y))) = c
+  rw [hP, hP]
+  exact hy
+
 end DifferentialGeometry.Analysis

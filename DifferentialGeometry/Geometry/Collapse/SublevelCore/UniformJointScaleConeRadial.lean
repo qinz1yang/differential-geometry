@@ -21,7 +21,7 @@ public import Mathlib.Topology.Metrizable.ContinuousMap
 public import Mathlib.Topology.Order.IsLocallyClosed
 public import Mathlib.Topology.UniformSpace.Ascoli
 public import DifferentialGeometry.Analysis.Calculus.UniformParameter
-public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.RadialFunctionAtScale
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RadialFunctionAtScale
 
 @[expose] public section
 
@@ -157,7 +157,7 @@ theorem exists_scale_eventually_normalized_cone_radial_witnesses
     nlinarith
   obtain ⟨F, hFlip, hFO, hclose, hout, hdiff, hnn, hp0, hgrad, hrng, hsub, O', hO', hband, hFO',
       hne⟩ :=
-    exists_radialFunction_of_kleinerLottApprox_at_scale (g i) (hmetric i) hRr φ Hc hsecR hε hε1
+    DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.exists_radialFunction_of_kleinerLottApprox_at_scale (g i) (hmetric i) hRr φ Hc hsecR hε hε1
       hδ₂r he he1
   let := (mM i).rescale (R * r i)⁻¹ (inv_pos.mpr hRr)
   obtain ⟨L, hL0, hL, hc1, hc2, hc3, hc4, hc5⟩ :=

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentFactorization
+public import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentMapLocality
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesLocalizationCircle
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgePieceCompact
 public import DifferentialGeometry.Geometry.Collapse.BoundaryReplacementClosedApplications
@@ -36,17 +37,6 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-theorem adjustmentMap_marker {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
-    [FiniteDimensional ℝ H] (Q : Submodule ℝ H) (P : H → H) (hP : ∀ y, Q.starProjection y = P y)
-    (a : H → H) (ψ : H → ℝ) (ℓ : H →L[ℝ] ℝ) (hJQ : ∀ y, ℓ (P y) = ℓ y) {y : H} {c : ℝ}
-    (hy : ℓ (P (a (P y))) = c) (hψ : ψ y = 1) :
-    ℓ (adjustmentMap Q (fun z => Q.starProjection (a z)) ψ y) = c := by
-  refine adjustmentMap_apply_eq Q (fun z => Q.starProjection (a z)) ψ ℓ
-    (fun z => (congrArg ℓ (hP z)).trans (hJQ z)) ?_ (Or.inl hψ)
-  change ℓ (Q.starProjection (a (Q.starProjection y))) = c
-  rw [hP, hP]
-  exact hy
-
 section Adjust
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
@@ -60,7 +50,7 @@ theorem adjust_marker_eq (Φ : BoundaryInteriorSlots S) (st : Fin 3)
     {y : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)} {c : ℝ}
     (hy : ℓ (Φ.stageProj st (a (Φ.stageProj st y))) = c) (hψ : Φ.cutoff st y = 1) :
     ℓ (Φ.adjust st a y) = c :=
-  adjustmentMap_marker (Φ.stageQ st) (Φ.stageProj st)
+  DifferentialGeometry.Analysis.adjustmentMap_marker (Φ.stageQ st) (Φ.stageProj st)
     (fun z => by rw [BoundaryInteriorSlots.starProjection_stageQ]) a (Φ.cutoff st) ℓ hJQ hy hψ
 
 end Adjust

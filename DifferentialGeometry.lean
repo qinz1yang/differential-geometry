@@ -6808,7 +6808,6 @@ public import DifferentialGeometry.Geometry.Collapse.DihedralZeroSublevelSelecte
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.BufferedRadialFunctionAtScale
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.BufferedRadialFunctionAtScaleApplications
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.Applications
-public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.RadialFunctionAtScale
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.RadialFunctionAtScaleApplications
 public import DifferentialGeometry.Geometry.Collapse.EdgeAdaptedStability
 public import DifferentialGeometry.Geometry.Collapse.EdgeChart
@@ -6914,7 +6913,6 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.TranslationEx
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalDerivativeBridgeApplications
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.Applications
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CarrierMetricSelectedZeroFamilies
-public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CarrierPackage
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CompactClassification
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CompactNonnegativeTypeMetric
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.DiscCoreSurfaceSoulTypes
@@ -20570,6 +20568,7 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.CarrierComparison
 public import DifferentialGeometry.Geometry.Metric.Pullback.CarrierRechart
 public import DifferentialGeometry.Geometry.Metric.Pullback.CarrierRechartConvergence
 public import DifferentialGeometry.Geometry.Metric.Pullback.CarrierRechartRiemannian
+public import DifferentialGeometry.Geometry.Metric.Pullback.CarrierRechartRiemannianUnitRadial
 public import DifferentialGeometry.Geometry.Metric.Pullback.Chart
 public import DifferentialGeometry.Geometry.Metric.Pullback.ChartError
 public import DifferentialGeometry.Geometry.Metric.Pullback.ChartJet

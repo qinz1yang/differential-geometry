@@ -134,4 +134,14 @@ theorem not_forall_lt_ker_le_of_continuousWithinAt_countermodel :
   · rw [hzero, LinearMap.range_zero]
     exact Submodule.finrank_eq_zero.mpr rfl
 
+theorem finrank_le_finrank_range_of_comp_surjective {V H E : Type*} [AddCommGroup V]
+    [Module ℝ V] [FiniteDimensional ℝ V] [AddCommGroup H] [Module ℝ H] [AddCommGroup E]
+    [Module ℝ E] (L : V →ₗ[ℝ] H) (κ : H →ₗ[ℝ] E) (hs : Function.Surjective (κ ∘ₗ L)) :
+    Module.finrank ℝ E ≤ Module.finrank ℝ (LinearMap.range L) := by
+  have h1 : LinearMap.range (κ ∘ₗ L) = ⊤ := LinearMap.range_eq_top.mpr hs
+  have h2 : Module.finrank ℝ E = Module.finrank ℝ (LinearMap.range (κ ∘ₗ L)) := by
+    rw [h1, finrank_top]
+  rw [h2, LinearMap.range_comp]
+  exact Submodule.finrank_map_le κ (LinearMap.range L)
+
 end LinearMap
