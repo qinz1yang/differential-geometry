@@ -8,6 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.ClosedBranchOrientability
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchCaseOneCollar
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchCaseOneSource
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchCaseOneTransport.Defs
 
 @[expose] public section
 
@@ -29,14 +30,22 @@ def IsMarkedCrossingChartAt (hD : NormalSingularCellData D BdM B) (c : hD.singul
     (a : EuclideanSpace ℝ (Fin 2)) (e : OpenPartialHomeomorph M (ℝ × ℝ × ℝ)) : Prop :=
   a ∈ J ∧ ⇑D a ∈ e.source ∧ e (⇑D a) = 0 ∧
     ∃ Pa Pb : Set (EuclideanSpace ℝ (Fin 2)),
-      a ∈ Pa ∧ τ a ∈ Pb ∧ Disjoint Pa Pb ∧ Pa ⊆ D.domain ∧ Pb ⊆ D.domain ∧
-      Pa ∈ 𝓝 a ∧ Pb ∈ 𝓝 (τ a) ∧ InjOn (⇑D) Pa ∧ InjOn (⇑D) Pb ∧
-      MapsTo (⇑D) Pa e.source ∧ MapsTo (⇑D) Pb e.source ∧
-      (∀ᶠ z in 𝓝 (⇑D a), z ∈ ⇑D '' Pa ↔ (e z).2.2 = 0) ∧
-      (∀ᶠ z in 𝓝 (⇑D a), z ∈ ⇑D '' Pb ↔ (e z).2.1 = 0) ∧
-      (∀ᶠ z in 𝓝 (⇑D a), z ∈ hD.singularSet.branchCarrier c ↔ (e z).2 = 0) ∧
-      (∀ x ∈ Pa, 0 < (e (⇑D x)).2.1 ↔ ∃ s ∈ Ioc (0 : ℝ) 1, ∃ w ∈ J, x = ρ (w, s)) ∧
-      ∀ x ∈ Pb, 0 < (e (⇑D x)).2.2 ↔ ∃ s ∈ Ioc (0 : ℝ) 1, ∃ w ∈ J, x = ρ (w, s)
+      (⟨Pa, Pb⟩ : MarkedCrossingChartData hD c J τ ρ a e).properties
+
+theorem isMarkedCrossingChartAt_iff_exists_properties
+    (hD : NormalSingularCellData D BdM B) {c : hD.singularSet.Branch}
+    {J : Set (EuclideanSpace ℝ (Fin 2))}
+    {τ : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2)}
+    {ρ : EuclideanSpace ℝ (Fin 2) × ℝ → EuclideanSpace ℝ (Fin 2)}
+    {a : EuclideanSpace ℝ (Fin 2)} {e : OpenPartialHomeomorph M (ℝ × ℝ × ℝ)} :
+    hD.IsMarkedCrossingChartAt c J τ ρ a e ↔
+      a ∈ J ∧ ⇑D a ∈ e.source ∧ e (⇑D a) = 0 ∧
+        ∃ d : MarkedCrossingChartData hD c J τ ρ a e, d.properties := by
+  constructor
+  · rintro ⟨ha, hae, hzero, Pa, Pb, hprops⟩
+    exact ⟨ha, hae, hzero, ⟨Pa, Pb⟩, hprops⟩
+  · rintro ⟨ha, hae, hzero, ⟨Pa, Pb⟩, hprops⟩
+    exact ⟨ha, hae, hzero, Pa, Pb, hprops⟩
 
 def IsMarkedBranchCollar (hD : NormalSingularCellData D BdM B) (c : hD.singularSet.Branch)
     (J Q C : Set (EuclideanSpace ℝ (Fin 2)))
@@ -224,6 +233,79 @@ structure IsSourceTrackedBranchTube {M : Type u} [TopologicalSpace M]
         φ (r i, (t : ℝ)) = ι (⇑D (ρ (a i t, s i t)))) ∧
       (∀ i j : Fin 4, a i 0 = a j 0 → (0 < s i 0 ↔ 0 < s j 0) → i = j) ∧
       a 0 0 = a 2 0 ∧ a 1 0 = a 3 0 ∧ a 0 0 ≠ a 1 0
+
+namespace SourceTrackedBranchTubeData
+
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
+  {D : SingularTwoCell M} {BdM B : Set M} {hD : NormalSingularCellData D BdM B}
+  {c : hD.singularSet.Branch} {ι : M → E} {L : Geometry.SimplicialComplex ℝ E}
+  {J : Set (EuclideanSpace ℝ (Fin 2))}
+  {ρ : EuclideanSpace ℝ (Fin 2) × ℝ → EuclideanSpace ℝ (Fin 2)}
+
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ V] in
+theorem toIsSourceTrackedBranchTube
+    (d : SourceTrackedBranchTubeData (E := E) (V := V) hD c ι L J ρ)
+    (hisPLBall : d.isPLBall) (hisManifold : d.isManifold)
+    (hisCylindrical : d.isCylindrical) (hisEndMap : d.isEndMap) (hseam : d.seam)
+    (hmapsTo : d.mapsTo) (hderived : d.derived) (hcyclic : d.cyclic)
+    (hrealisation : d.realisation) :
+    IsSourceTrackedBranchTube hD c ι L J ρ d.N d.Pc d.φ d.u d.r := by
+  exact ⟨hisPLBall, hisManifold, hisCylindrical, hisEndMap, hseam, hmapsTo,
+    ⟨d.R, d.Lc, hderived⟩, ⟨d.g, d.v, hcyclic⟩, ⟨d.e, d.a, d.s, hrealisation⟩⟩
+
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ V] in
+theorem toIsSourceTrackedBranchTube_of_properties
+    (d : SourceTrackedBranchTubeData (E := E) (V := V) hD c ι L J ρ)
+    (h : d.properties) :
+    IsSourceTrackedBranchTube hD c ι L J ρ d.N d.Pc d.φ d.u d.r :=
+  d.toIsSourceTrackedBranchTube h.1 h.2.1 h.2.2.1 h.2.2.2.1 h.2.2.2.2.1 h.2.2.2.2.2.1
+    h.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2.2
+
+end SourceTrackedBranchTubeData
+
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ V] in
+theorem isSourceTrackedBranchTube_iff_exists_data
+    {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
+    {D : SingularTwoCell M} {BdM B : Set M} {hD : NormalSingularCellData D BdM B}
+    {c : hD.singularSet.Branch} {ι : M → E} {L : Geometry.SimplicialComplex ℝ E}
+    {J : Set (EuclideanSpace ℝ (Fin 2))}
+    {ρ : EuclideanSpace ℝ (Fin 2) × ℝ → EuclideanSpace ℝ (Fin 2)}
+    {N : Geometry.SimplicialComplex ℝ E} {Pc : Geometry.SimplicialComplex ℝ V}
+    {φ : V × ℝ → E} {u : V → V} {r : Fin 4 → V} :
+    IsSourceTrackedBranchTube hD c ι L J ρ N Pc φ u r ↔
+      ∃ d : SourceTrackedBranchTubeData (E := E) (V := V) hD c ι L J ρ,
+        d.N = N ∧ d.Pc = Pc ∧ d.φ = φ ∧ d.u = u ∧ d.r = r ∧
+        d.isPLBall ∧ d.isManifold ∧ d.isCylindrical ∧ d.isEndMap ∧ d.seam ∧ d.mapsTo ∧
+        d.derived ∧ d.cyclic ∧ d.realisation := by
+  constructor
+  · intro h
+    obtain ⟨hball, hman, hcyl, hend, hseam, hmaps, hder, hcyc, hreal⟩ := h
+    obtain ⟨R, Lc, hR, hRL, hNeq⟩ := hder
+    obtain ⟨g, v, hgc, hgb, hv01, hv12, hv23, hv30, hr⟩ := hcyc
+    obtain ⟨e, a, s, hJ, hI, hne, hbase, hrend, hlab, h02, h13, h01⟩ := hreal
+    exact ⟨⟨N, Pc, φ, u, r, R, Lc, g, v, e, a, s⟩,
+      rfl, rfl, rfl, rfl, rfl, hball, hman, hcyl, hend, hseam, hmaps,
+      ⟨hR, hRL, hNeq⟩, ⟨hgc, hgb, hv01, hv12, hv23, hv30, hr⟩,
+      ⟨hJ, hI, hne, hbase, hrend, hlab, h02, h13, h01⟩⟩
+  · rintro ⟨d, hN, hPc, hφ, hu, hr, hball, hman, hcyl, hend, hseam, hmaps, hder, hcyc, hreal⟩
+    rw [← hN, ← hPc, ← hφ, ← hu, ← hr]
+    exact d.toIsSourceTrackedBranchTube hball hman hcyl hend hseam hmaps hder hcyc hreal
+
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ V] in
+theorem IsSourceTrackedBranchTube.exists_data
+    {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
+    {D : SingularTwoCell M} {BdM B : Set M} {hD : NormalSingularCellData D BdM B}
+    {c : hD.singularSet.Branch} {ι : M → E} {L : Geometry.SimplicialComplex ℝ E}
+    {J : Set (EuclideanSpace ℝ (Fin 2))}
+    {ρ : EuclideanSpace ℝ (Fin 2) × ℝ → EuclideanSpace ℝ (Fin 2)}
+    {N : Geometry.SimplicialComplex ℝ E} {Pc : Geometry.SimplicialComplex ℝ V}
+    {φ : V × ℝ → E} {u : V → V} {r : Fin 4 → V}
+    (h : IsSourceTrackedBranchTube hD c ι L J ρ N Pc φ u r) :
+    ∃ d : SourceTrackedBranchTubeData (E := E) (V := V) hD c ι L J ρ,
+      d.N = N ∧ d.Pc = Pc ∧ d.φ = φ ∧ d.u = u ∧ d.r = r ∧
+      d.isPLBall ∧ d.isManifold ∧ d.isCylindrical ∧ d.isEndMap ∧ d.seam ∧ d.mapsTo ∧
+      d.derived ∧ d.cyclic ∧ d.realisation :=
+  isSourceTrackedBranchTube_iff_exists_data.mp h
 
 namespace NormalSingularCellData
 
