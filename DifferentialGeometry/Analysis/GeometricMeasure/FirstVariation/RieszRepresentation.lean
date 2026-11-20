@@ -85,9 +85,9 @@ theorem exists_stronglyMeasurable_domainPolarField (V : Varifold n U)
   let L : C_c(U, EuclideanSpace ℝ (Fin N)) →ₗ[ℝ] ℝ := -V.domainContinuousFirstVariation hV
   let hL := V.isLocallyBoundedCcFunctional_neg_domainContinuousFirstVariation hV
   let μ : Measure U := MeasureTheory.vectorFunctionalEnvelopeMeasure L hL
-  let μcar := (MeasureTheory.isRadonOuterMeasure_toOuterMeasure μ).toCaratheodoryMeasure
+  let μcar := μ.toOuterMeasure.toCaratheodoryMeasure
   have hμcar_apply : ∀ A : Set U, μcar A = μ A := fun A => by
-    rw [MeasureTheory.IsRadonOuterMeasure.toCaratheodoryMeasure_apply_all,
+    rw [(MeasureTheory.isRadonOuterMeasure_toOuterMeasure μ).toCaratheodoryMeasure_apply_all,
       Measure.toOuterMeasure_apply]
   have hae : ∀ {P : U → Prop}, (∀ᵐ x ∂μcar, P x) ↔ ∀ᵐ x ∂μ, P x := fun {P} => by
     simp only [ae_iff, hμcar_apply]

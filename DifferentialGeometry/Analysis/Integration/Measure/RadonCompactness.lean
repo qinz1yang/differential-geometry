@@ -209,7 +209,7 @@ theorem radon_compactness
   refine ⟨φ, hφ, ν.toOuterMeasure, isRadonOuterMeasure_toOuterMeasure ν, fun f => ?_⟩
   have hrep : F f = ∫ x, f x
       ∂(@OuterMeasure.toMeasure X ν.toOuterMeasure.caratheodory ν.toOuterMeasure le_rfl) := by
-    change F f = ∫ x, f x ∂(isRadonOuterMeasure_toOuterMeasure ν).toCaratheodoryMeasure
+    change F f = ∫ x, f x ∂(ν).toOuterMeasure.toCaratheodoryMeasure
     rw [integral_radonCaratheodoryMeasure ν (map_continuous f).stronglyMeasurable,
       RealRMK.integral_rieszMeasure]
   rw [← hrep]

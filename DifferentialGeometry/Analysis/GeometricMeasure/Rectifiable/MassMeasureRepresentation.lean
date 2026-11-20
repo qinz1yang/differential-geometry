@@ -23,7 +23,7 @@ noncomputable section
 
 private theorem ae_toOuterMeasure_caratheodory_iff {X : Type*} [TopologicalSpace X]
     [MeasurableSpace X] [BorelSpace X] [T2Space X] (μ : Measure X) [μ.Regular] {P : X → Prop} :
-    (∀ᵐ x ∂(isRadonOuterMeasure_toOuterMeasure μ).toCaratheodoryMeasure, P x) ↔ ∀ᵐ x ∂μ, P x := by
+    (∀ᵐ x ∂μ.toOuterMeasure.toCaratheodoryMeasure, P x) ↔ ∀ᵐ x ∂μ, P x := by
   simp only [ae_iff, (isRadonOuterMeasure_toOuterMeasure μ).toCaratheodoryMeasure_apply_all,
     Measure.toOuterMeasure_apply]
 
@@ -1524,7 +1524,7 @@ theorem mass_measure_representation : ∀ (P k : ℕ) (U : Set (EuclideanSpace �
     have hrepU : ∀ f : C_c(U, EuclideanSpace ℝ ι), Λ f = ∫ y, inner ℝ (f y) (ν₂ y) ∂μU := by
       intro f
       rw [hrep f]
-      have hae : (fun y => inner ℝ (f y) (ν₀ y)) =ᵐ[(isRadonOuterMeasure_toOuterMeasure μU).toCaratheodoryMeasure]
+      have hae : (fun y => inner ℝ (f y) (ν₀ y)) =ᵐ[μU.toOuterMeasure.toCaratheodoryMeasure]
           (fun y => inner ℝ (f y) (ν₂ y)) := by
         refine (ae_toOuterMeasure_caratheodory_iff μU).2 ?_
         filter_upwards [hν₀₂] with y hy

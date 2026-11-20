@@ -201,28 +201,27 @@ theorem isRadonOuterMeasure_of_openSigmaCompact [T2Space X] [LocallyCompactSpace
   intro U hU
   simpa only [hμ.toBorelMeasure_apply_all] using hinner.measure_eq_iSup hU
 
-noncomputable abbrev IsRadonOuterMeasure.toCaratheodoryMeasure
-    {μ : OuterMeasure X} (_hμ : IsRadonOuterMeasure μ) :
+noncomputable def OuterMeasure.toCaratheodoryMeasure (μ : OuterMeasure X) :
     @Measure X μ.caratheodory :=
   @OuterMeasure.toMeasure X μ.caratheodory μ le_rfl
 
 theorem IsRadonOuterMeasure.toCaratheodoryMeasure_apply_all
     {μ : OuterMeasure X} (hμ : IsRadonOuterMeasure μ) (A : Set X) :
-    hμ.toCaratheodoryMeasure A = μ A := by
+    μ.toCaratheodoryMeasure A = μ A := by
   let _ : MeasurableSpace X := μ.caratheodory
   obtain ⟨B, hAB, hB, hμB⟩ := hμ.borel_regular.exists_borel_superset A
   apply le_antisymm
   · calc
-      hμ.toCaratheodoryMeasure A ≤ hμ.toCaratheodoryMeasure B := measure_mono hAB
+      μ.toCaratheodoryMeasure A ≤ μ.toCaratheodoryMeasure B := measure_mono hAB
       _ = μ B := toMeasure_apply μ le_rfl (hμ.borel_regular.borel_le_caratheodory B hB)
       _ = μ A := hμB
   · exact le_toMeasure_apply μ le_rfl A
 
 theorem IsRadonOuterMeasure.toCaratheodoryMeasure_regular
     {μ : OuterMeasure X} (hμ : IsRadonOuterMeasure μ) :
-    @Measure.Regular X μ.caratheodory _ hμ.toCaratheodoryMeasure := by
+    @Measure.Regular X μ.caratheodory _ μ.toCaratheodoryMeasure := by
   let _ : MeasurableSpace X := μ.caratheodory
-  let ν := hμ.toCaratheodoryMeasure
+  let ν := μ.toCaratheodoryMeasure
   have hν : ∀ A : Set X, ν A = μ A := hμ.toCaratheodoryMeasure_apply_all
   let _ : IsFiniteMeasureOnCompacts ν := ⟨fun K hK => by
     rw [hν]

@@ -28,7 +28,7 @@ theorem opensMeasurableSpace_radonCaratheodoryMeasure :
     (le_toOuterMeasure_caratheodory μ)
 
 private theorem radonCaratheodoryMeasure_trim :
-    ((isRadonOuterMeasure_toOuterMeasure μ).toCaratheodoryMeasure).trim
+    (μ.toOuterMeasure.toCaratheodoryMeasure).trim
       (le_toOuterMeasure_caratheodory μ) = μ := by
   ext A hA
   rw [trim_measurableSet_eq _ hA,
@@ -36,21 +36,21 @@ private theorem radonCaratheodoryMeasure_trim :
     Measure.toOuterMeasure_apply]
 
 private theorem ae_radonCaratheodoryMeasure_iff {P : X → Prop} :
-    (∀ᵐ x ∂(isRadonOuterMeasure_toOuterMeasure μ).toCaratheodoryMeasure, P x) ↔
+    (∀ᵐ x ∂μ.toOuterMeasure.toCaratheodoryMeasure, P x) ↔
       ∀ᵐ x ∂μ, P x := by
   simp only [ae_iff, (isRadonOuterMeasure_toOuterMeasure μ).toCaratheodoryMeasure_apply_all,
     Measure.toOuterMeasure_apply]
 
 private theorem ae_restrict_radonCaratheodoryMeasure_iff {A : Set X} (hA : MeasurableSet A)
     {P : X → Prop} :
-    (∀ᵐ x ∂((isRadonOuterMeasure_toOuterMeasure μ).toCaratheodoryMeasure).restrict A, P x) ↔
+    (∀ᵐ x ∂(μ.toOuterMeasure.toCaratheodoryMeasure).restrict A, P x) ↔
       ∀ᵐ x ∂μ.restrict A, P x := by
   rw [ae_restrict_iff' (le_toOuterMeasure_caratheodory μ A hA),
     ae_restrict_iff' hA, ae_radonCaratheodoryMeasure_iff]
 
 theorem integral_radonCaratheodoryMeasure {E : Type v} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {f : X → E} (hf : StronglyMeasurable f) :
-    (∫ x, f x ∂(isRadonOuterMeasure_toOuterMeasure μ).toCaratheodoryMeasure) =
+    (∫ x, f x ∂μ.toOuterMeasure.toCaratheodoryMeasure) =
       ∫ x, f x ∂μ := by
   rw [integral_trim (le_toOuterMeasure_caratheodory μ) hf,
     radonCaratheodoryMeasure_trim]
@@ -58,7 +58,7 @@ theorem integral_radonCaratheodoryMeasure {E : Type v} [NormedAddCommGroup E]
 private theorem setIntegral_radonCaratheodoryMeasure {E : Type v} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {f : X → E} (hf : StronglyMeasurable f)
     {A : Set X} (hA : MeasurableSet A) :
-    (∫ x in A, f x ∂(isRadonOuterMeasure_toOuterMeasure μ).toCaratheodoryMeasure) =
+    (∫ x in A, f x ∂μ.toOuterMeasure.toCaratheodoryMeasure) =
       ∫ x in A, f x ∂μ := by
   rw [setIntegral_trim (le_toOuterMeasure_caratheodory μ) hf hA,
     radonCaratheodoryMeasure_trim]
@@ -101,7 +101,7 @@ private theorem radon_local_L1_dual_represents_test
     (f : C_c(X, H)) :
     T (compactlySupportedToL1 μ f) =
       ∫ x, inner ℝ (f x) (ν x)
-        ∂(isRadonOuterMeasure_toOuterMeasure μ).toCaratheodoryMeasure := by
+        ∂μ.toOuterMeasure.toCaratheodoryMeasure := by
   rw [compactL1DualField_represents_test μ T hT f]
   have hstrong : StronglyMeasurable (fun x => inner ℝ (f x)
       (compactL1DualField μ (tsupport f) f.hasCompactSupport T hT x)) :=
@@ -110,7 +110,7 @@ private theorem radon_local_L1_dual_represents_test
   rw [← setIntegral_radonCaratheodoryMeasure μ hstrong f.hasCompactSupport.measurableSet]
   calc
     _ = ∫ x in tsupport f, inner ℝ (f x) (ν x)
-        ∂(isRadonOuterMeasure_toOuterMeasure μ).toCaratheodoryMeasure := by
+        ∂μ.toOuterMeasure.toCaratheodoryMeasure := by
       apply integral_congr_ae
       have hae := (ae_restrict_radonCaratheodoryMeasure_iff μ
         f.hasCompactSupport.measurableSet).mpr (hν (tsupport f) f.hasCompactSupport)
@@ -127,7 +127,7 @@ theorem exists_radon_caratheodory_L1_dual_field [MeasurableSpace H] [BorelSpace 
         ν =ᵐ[μ.restrict C] compactL1DualField μ C hC T hT) ∧
       ∀ f : C_c(X, H), T (compactlySupportedToL1 μ f) =
         ∫ x, inner ℝ (f x) (ν x)
-          ∂(isRadonOuterMeasure_toOuterMeasure μ).toCaratheodoryMeasure := by
+          ∂μ.toOuterMeasure.toCaratheodoryMeasure := by
   obtain ⟨ν, hν, hνle, hνlocal⟩ := exists_radon_local_L1_dual_field μ T hT
   exact ⟨ν, hν, hνle, hνlocal, radon_local_L1_dual_represents_test μ T hT ν hνlocal⟩
 

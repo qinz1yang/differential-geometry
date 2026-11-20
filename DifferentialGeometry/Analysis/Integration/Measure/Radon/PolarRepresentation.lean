@@ -125,8 +125,7 @@ theorem riesz_representation_bounded_caratheodory [MeasurableSpace H] [BorelSpac
       @Measurable X H (vectorFunctionalEnvelopeMeasure L hL).toOuterMeasure.caratheodory _ ν ∧
       (∀ x, ‖ν x‖ ≤ 1) ∧
       ∀ f : C_c(X, H), L f = ∫ x, inner ℝ (f x) (ν x)
-        ∂(isRadonOuterMeasure_toOuterMeasure
-          (vectorFunctionalEnvelopeMeasure L hL)).toCaratheodoryMeasure := by
+        ∂(vectorFunctionalEnvelopeMeasure L hL).toOuterMeasure.toCaratheodoryMeasure := by
   obtain ⟨T, hT, hText⟩ := riesz_representation_l1_extension L hL
   obtain ⟨ν, hν, hνle, _, hrep⟩ :=
     exists_radon_caratheodory_L1_dual_field (vectorFunctionalEnvelopeMeasure L hL) T hT
@@ -136,18 +135,16 @@ theorem riesz_representation_caratheodory [SecondCountableTopology H]
     (L : C_c(X, H) →ₗ[ℝ] ℝ) (hL : IsLocallyBoundedCcFunctional L) :
     ∃ ν : X → H,
       StronglyMeasurable[(vectorFunctionalEnvelopeMeasure L hL).toOuterMeasure.caratheodory] ν ∧
-      (∀ᵐ x ∂(isRadonOuterMeasure_toOuterMeasure
-        (vectorFunctionalEnvelopeMeasure L hL)).toCaratheodoryMeasure, ‖ν x‖ = 1) ∧
+      (∀ᵐ x ∂(vectorFunctionalEnvelopeMeasure L hL).toOuterMeasure.toCaratheodoryMeasure, ‖ν x‖ = 1) ∧
       ∀ f : C_c(X, H), L f = ∫ x, inner ℝ (f x) (ν x)
-        ∂(isRadonOuterMeasure_toOuterMeasure
-          (vectorFunctionalEnvelopeMeasure L hL)).toCaratheodoryMeasure := by
+        ∂(vectorFunctionalEnvelopeMeasure L hL).toOuterMeasure.toCaratheodoryMeasure := by
   borelize H
   let μ₀ := vectorFunctionalEnvelopeMeasure L hL
   obtain ⟨ν, hνmeas, hνle, hrep⟩ := riesz_representation_bounded_caratheodory L hL
   have hν : StronglyMeasurable[μ₀.toOuterMeasure.caratheodory] ν :=
     hνmeas.stronglyMeasurable
   have henv : ∀ f : C_c(X, ℝ≥0), vectorFunctionalEnvelope L f =
-      ∫ x, (f x : ℝ) ∂(isRadonOuterMeasure_toOuterMeasure μ₀).toCaratheodoryMeasure := by
+      ∫ x, (f x : ℝ) ∂μ₀.toOuterMeasure.toCaratheodoryMeasure := by
     intro f
     have hf : StronglyMeasurable (fun x => (f x : ℝ)) :=
       (NNReal.continuous_coe.comp f.continuous).stronglyMeasurable_of_hasCompactSupport
@@ -155,7 +152,7 @@ theorem riesz_representation_caratheodory [SecondCountableTopology H]
     rw [integral_radonCaratheodoryMeasure μ₀ hf]
     exact riesz_representation_positive_envelope L hL f
   let μ : @Measure X μ₀.toOuterMeasure.caratheodory :=
-    (isRadonOuterMeasure_toOuterMeasure μ₀).toCaratheodoryMeasure
+    μ₀.toOuterMeasure.toCaratheodoryMeasure
   have hμregular : @Measure.Regular X μ₀.toOuterMeasure.caratheodory _ μ :=
     (isRadonOuterMeasure_toOuterMeasure μ₀).toCaratheodoryMeasure_regular
   have hopen : @OpensMeasurableSpace X _ μ₀.toOuterMeasure.caratheodory :=
@@ -192,10 +189,10 @@ theorem riesz_representation
     {X : Type u} [TopologicalSpace X] [T2Space X] [LocallyCompactSpace X]
     {H : Type v} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
     (L : C_c(X, H) →ₗ[ℝ] ℝ) (hL : IsLocallyBoundedCcFunctional L) :
-    ∃ (μ : OuterMeasure X) (hμ : IsRadonOuterMeasure μ) (ν : X → H),
+    ∃ (μ : OuterMeasure X), IsRadonOuterMeasure μ ∧ ∃ ν : X → H,
       @Measurable X H μ.caratheodory (borel H) ν ∧
-      (∀ᵐ x ∂hμ.toCaratheodoryMeasure, ‖ν x‖ = 1) ∧
-      ∀ f : C_c(X, H), L f = ∫ x, inner ℝ (f x) (ν x) ∂hμ.toCaratheodoryMeasure := by
+      (∀ᵐ x ∂μ.toCaratheodoryMeasure, ‖ν x‖ = 1) ∧
+      ∀ f : C_c(X, H), L f = ∫ x, inner ℝ (f x) (ν x) ∂μ.toCaratheodoryMeasure := by
   let _ : MeasurableSpace X := borel X
   let _ : BorelSpace X := ⟨rfl⟩
   borelize H

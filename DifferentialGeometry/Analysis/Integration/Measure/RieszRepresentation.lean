@@ -28,8 +28,7 @@ theorem riesz_representation_nnreal
   have hf : StronglyMeasurable (fun x => (f x : ℝ)) :=
     (NNReal.continuous_coe.comp f.continuous).stronglyMeasurable
   change (Λ f : ℝ) =
-    ∫ x, (f x : ℝ) ∂(isRadonOuterMeasure_toOuterMeasure
-      (NNRealRMK.rieszMeasure Λ)).toCaratheodoryMeasure
+    ∫ x, (f x : ℝ) ∂(NNRealRMK.rieszMeasure Λ).toOuterMeasure.toCaratheodoryMeasure
   rw [integral_radonCaratheodoryMeasure _ hf, NNRealRMK.integral_rieszMeasure]
 
 end DifferentialGeometry.Analysis.Measure

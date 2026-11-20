@@ -148,7 +148,7 @@ theorem exists_radonConverges_of_uniform_mass (hU : IsOpen U) (Vi : ℕ → Vari
   have hmeas : @Measurable ↥X (EuclideanSpace ℝ (Fin N) × G) μlim.caratheodory _
       (Subtype.val : ↥X → EuclideanSpace ℝ (Fin N) × G) :=
     Measurable.mono measurable_subtype_coe (BorelSpace.measurable_eq (α := ↥X) ▸ hborel) le_rfl
-  let νcar := hμlim.toCaratheodoryMeasure
+  let νcar := μlim.toCaratheodoryMeasure
   let ν : Measure (EuclideanSpace ℝ (Fin N) × G) :=
     @Measure.map ↥X (EuclideanSpace ℝ (Fin N) × G) μlim.caratheodory _ Subtype.val νcar
   have hν : ∀ s : Set (EuclideanSpace ℝ (Fin N) × G), MeasurableSet s →

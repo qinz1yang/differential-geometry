@@ -100,14 +100,14 @@ end MeasureDensity
 theorem IsRadonOuterMeasure.compactlySupportedContinuous_dense_Lp
     {μ : OuterMeasure X} (hμ : IsRadonOuterMeasure μ)
     {p : ℝ≥0∞} (hpfin : p < ∞) {f : X → ℝ}
-    (hf : @MemLp X ℝ μ.caratheodory _ _ f p hμ.toCaratheodoryMeasure)
+    (hf : @MemLp X ℝ μ.caratheodory _ _ f p μ.toCaratheodoryMeasure)
     {ε : ℝ≥0∞} (hε : 0 < ε) :
     ∃ g : C_c(X, ℝ),
       @eLpNorm X ℝ _ _ μ.caratheodory (f - (g : X → ℝ)) p
-        hμ.toCaratheodoryMeasure < ε := by
+        μ.toCaratheodoryMeasure < ε := by
   let _ : MeasurableSpace X := μ.caratheodory
   let _ : OpensMeasurableSpace X := ⟨hμ.borel_regular.borel_le_caratheodory⟩
-  let _ : Measure.Regular hμ.toCaratheodoryMeasure := hμ.toCaratheodoryMeasure_regular
+  let _ : Measure.Regular μ.toCaratheodoryMeasure := hμ.toCaratheodoryMeasure_regular
   exact MeasureTheory.compactlySupportedContinuous_dense_Lp hpfin hf hε
 
 theorem compactlySupportedContinuous_dense_L1_and_isRadon

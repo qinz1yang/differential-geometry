@@ -398,7 +398,7 @@ private theorem exists_riesz_measure_sigmaCompact : ∀ (X : Type) [TopologicalS
   have hle : mX ≤ μ.caratheodory :=
     (BorelSpace.measurable_eq (α := X)).le.trans hμ.borel_regular.borel_le_caratheodory
   have hν' : Measurable[μ.caratheodory] ν := hν.mono le_rfl (BorelSpace.measurable_eq).le
-  set μc := hμ.toCaratheodoryMeasure
+  set μc := μ.toCaratheodoryMeasure
   have hopen := isOpenSigmaFinite_of_finite_compacts hμ.finite_compacts
   have hnull : NullMeasurable ν (μc.trim hle) := fun T hT ↦ by
     obtain ⟨B, hBA, hB, hAB, -⟩ := hμ.borel_regular.exists_borel_subset_mod_null hopen (hν' hT)
