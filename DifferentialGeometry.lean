@@ -5217,6 +5217,7 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Bound
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.AtZero
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.CovariantJet
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.Field
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.LowOrderPathIntegral
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.PathIntegral
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.Remainder
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.SecondOrderTameBounds
@@ -18911,6 +18912,7 @@ public import DifferentialGeometry.Geometry.Measure.Area.SmoothFamilyApproximati
 public import DifferentialGeometry.Geometry.Measure.Area.SpanningArea
 public import DifferentialGeometry.Geometry.Measure.Area.SpanningCompetitors
 public import DifferentialGeometry.Geometry.Measure.Area.SpanningComponent
+public import DifferentialGeometry.Geometry.Measure.Area.TransportMap
 public import DifferentialGeometry.Geometry.Measure.Area.TwoJacobian
 public import DifferentialGeometry.Geometry.Measure.Area.UniformMetricConvergence
 public import DifferentialGeometry.Geometry.Measure.Area.WeakBoundaryCompetitors
