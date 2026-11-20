@@ -747,21 +747,13 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.hornRadialPosition_
     rwa [htube]
 
 omit [SigmaCompactSpace W] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.nonempty_hornBarriers_of_hornRadialPosition (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W)
-    (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.EndRay H.endpoint) (d : ℕ → ℝ)
-    (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
-    (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
-    (hpos : HornRadialPosition g H ray d) : Nonempty (Geometry.Neck.FiniteHorn.HornBarriers H ray d) := by
-  obtain ⟨b⟩ := neckSectionBarrier_of_hornRadialPosition g H ray d hd hzero hpos
-  exact nonempty_hornBarriers_of_neckSectionBarrier H ray d b
-
-omit [SigmaCompactSpace W] in
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finite_horn_barriers_of_hornRadialPosition {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W}
     (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.EndRay H.endpoint)
     (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
     (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
-    (hpos : HornRadialPosition g H ray d) : Nonempty (Geometry.Neck.FiniteHorn.HornBarriers H ray d) :=
-  nonempty_hornBarriers_of_hornRadialPosition g H ray d hd hzero hpos
+    (hpos : HornRadialPosition g H ray d) : Nonempty (Geometry.Neck.FiniteHorn.HornBarriers H ray d) := by
+  obtain ⟨b⟩ := neckSectionBarrier_of_hornRadialPosition g H ray d hd hzero hpos
+  exact nonempty_hornBarriers_of_neckSectionBarrier H ray d b
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.endChart_height_lt_half_of_dist_lt {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} (H : Geometry.Neck.FiniteHorn g)
     (ray : Geometry.EndRay H.endpoint) (d : ℕ → ℝ)

@@ -62,8 +62,9 @@ theorem isCellular.mapHomeomorph {Y : Type*} [TopologicalSpace Y]
   · simpa only [EmbeddedClosedCell.mapHomeomorph_carrier] using image_iInter e.bijective
       (fun i => (c i).carrier)
 
-theorem isCellular.subtype_of_subset_interior {K D : Set X} (hK : isCellular n K)
-    (hKD : K ⊆ interior D) : isCellular n (Subtype.val ⁻¹' K : Set D) := by
+theorem isCellular.subtype {K D : Set X} (hK : isCellular n K)
+    (hKD : K ⊆ interior D) :
+    isCellular n (Subtype.val ⁻¹' K : Set D) := by
   obtain ⟨c, hc, hK⟩ := hK
   have hanti : Antitone (fun i => (c i).carrier) :=
     antitone_nat_of_succ_le (fun i => (hc i).trans (c i).interiorSet_subset_carrier)
@@ -100,11 +101,6 @@ theorem isCellular.subtype_of_subset_interior {K D : Set X} (hK : isCellular n K
         have hi := mem_iInter.mp hx i
         rwa [hd] at hi
       exact hanti (Nat.le_add_left i N) hi
-
-theorem isCellular.subtype {K D : Set X} (hK : isCellular n K)
-    (hKD : K ⊆ interior D) :
-    isCellular n (Subtype.val ⁻¹' K : Set D) :=
-  hK.subtype_of_subset_interior hKD
 
 theorem isCellular.exists_collapse_supported {Z : Type*} [MetricSpace Z] [CompactSpace Z]
     {K : Set Z} (hK : isCellular n K) (U : Set Z) (hU : IsOpen U) (hKU : K ⊆ U) :

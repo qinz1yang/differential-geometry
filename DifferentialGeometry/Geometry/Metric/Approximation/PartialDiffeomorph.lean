@@ -67,22 +67,4 @@ theorem exists_partial_diffeomorph_metric_approximation_of_subset
   exact ⟨Φ, hKsub, hEq,
     ⟨{ source_sub := hKsub, forward := fwdΦ, reverse := revΦ }⟩⟩
 
-theorem exists_partial_diffeomorph_metric_approximation_on_compact
-    [Nonempty M]
-    (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric I N)
-    (U : Set M) (hU : IsOpen U) (K : Set M) (hKU : K ⊆ U)
-    (F : M → N)
-    (hloc : IsLocalDiffeomorphOn I I (∞ : WithTop ℕ∞) F U)
-    (hinj : Set.InjOn F U)
-    (eps : ℝ) (p : ℕ)
-    (hfwd : MapMetricApproximationOn (I := I) K eps p F g h)
-    (hrev : MapMetricApproximationOn (I := I) (F '' K) eps p
-      (Function.invFunOn F U) h g) :
-    ∃ Phi : PartialDiffeomorph I I M N (∞ : WithTop ℕ∞),
-      K ⊆ Phi.source ∧
-      Set.EqOn (Phi : M → N) F U ∧
-      Nonempty (PartialDiffeomorphMetricApproximation (I := I) K eps p Phi g h) :=
-  exists_partial_diffeomorph_metric_approximation_of_subset
-    g h U hU K hKU F hloc hinj eps p hfwd hrev
-
 end DifferentialGeometry.CheegerGromovCompactness

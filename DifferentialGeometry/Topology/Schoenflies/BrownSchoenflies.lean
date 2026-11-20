@@ -131,7 +131,7 @@ theorem exists_side_disks_of_sphere_collapse (t : X → ℝ) (ht : Continuous t)
         · exact Or.inr (Or.inl ha)
     apply exists_disk_embedding_of_cellular_quotient hD
       (fun x hx => by change t x = 0 at hx; exact hx.le)
-      (hA.subtype_of_subset_interior hAD) f
+      (hA.subtype hAD) f
       ((lowerClosedHemisphereHomeomorph m).continuous.comp hf₀)
       ((lowerClosedHemisphereHomeomorph m).surjective.comp hfs₀) hffiber
     · intro x
@@ -173,7 +173,7 @@ theorem exists_side_disks_of_sphere_collapse (t : X → ℝ) (ht : Continuous t)
         · exact Or.inr (Or.inr hb)
     apply exists_disk_embedding_of_cellular_quotient hD
       (fun x hx => by change t x = 0 at hx; exact hx.ge)
-      (hB.subtype_of_subset_interior hBD) f
+      (hB.subtype hBD) f
       ((upperClosedHemisphereHomeomorph m).continuous.comp hf₀)
       ((upperClosedHemisphereHomeomorph m).surjective.comp hfs₀) hffiber
     · intro x

@@ -103,28 +103,7 @@ theorem w2_of_g2 :
   exact slice_seed_tracedRegion Hp s hτ hr hK hΛ hKΛ hexp (a := l) rfl hlt hlow.1.le
     hy Y (fun v hlv _ => hY v hlv) (hδ s.time hsδ) hrec
 
-theorem w2_of_g1_g2 :
-    ∀ w : ℝ, 0 < w → ∃ T Λ b τ C : ℝ, 0 < T ∧ 1 ≤ Λ ∧ 0 < b ∧ 0 < τ ∧ 0 < C ∧
-      τ * b ^ 2 < 1 / 2 ∧
-      ∀ s : RegularSlice F.observation, T ≤ s.time →
-      ∀ (p : (s.history.stageAt (sliceTop s)).Carrier) (r : ℝ), 0 < r →
-        r ≤ b * Real.sqrt s.time →
-        (∀ q ∈ riemannianBallOf (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time) p r,
-          SectionalBoundedBelowAt (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time)
-            q (-(r ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * r ^ 3) ≤ ballVolume
-          (s.history.stageMetric (s.history.activeStage (sliceTop s)) s.time) p r →
-        (∀ n (i : Fin (F.tower.history n).eventCount),
-          (F.tower.history n).time i.succ ∈ Icc (s.time / 2) s.time →
-          ∀ h, Λ * (Hp.records n i).nominalRadius h ≤ r) →
-        s.history.isTracedRegion (sliceTop s) p (2 * r) (τ * r ^ 2) (C / r ^ 2) :=
-  w2_of_g2 Hp hdec hG2
-
 theorem macro_whole_ball_of_g2 : MacroWholeBall Hp :=
   macroWholeBall_of_bufferedTrace Hp (w2_of_g2 Hp hdec hG2)
-
-theorem macro_whole_ball_of_g1_g2 :
-    MacroWholeBall Hp :=
-  macroWholeBall_of_bufferedTrace Hp (w2_of_g1_g2 Hp hdec hG2)
 
 end DifferentialGeometry.RicciFlow.LongTime

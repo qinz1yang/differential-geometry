@@ -26,7 +26,7 @@ theorem exists_isPLHomeomorphInto_dist_lt_of_isOpen_three
   · have : Nonempty M₂ := ⟨h (Classical.arbitrary M₁)⟩
     obtain ⟨Λ, dim, face, P, Q, r, s, u, v, sourceCell, targetCell, carrier, hdim, hr, hs, hu,
       hv, hsourceCell, htargetCell, hfaceDim, hsourceBoundary, htargetBoundary, hsourceInter,
-      htargetInter, hLFs, hLFt, hcover, hcarrier, hsmall⟩ := exists_controlled_cell_decomposition hU hh η hηc hηpos
+      htargetInter, hLFs, hLFt, hcover, hcarrier, hsmall⟩ := cellDiagram hU hh η hηc hηpos
     exact exists_isPLHomeomorphInto_dist_lt_of_cellDiagram dim face P Q r s u v sourceCell
       targetCell carrier U h η hdim hr hs hu hv hsourceCell htargetCell hfaceDim
       hsourceBoundary htargetBoundary hsourceInter htargetInter hLFs hLFt hcover hcarrier hsmall

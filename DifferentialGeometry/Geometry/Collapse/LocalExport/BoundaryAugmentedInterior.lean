@@ -111,6 +111,13 @@ def boundaryOriginalMap (y : W.Carrier) :
     BlockSpace (fun _ : S.IntTag ⊕ Fin S.boundaryCollar.cusp.count => ℝ²) :=
   Collapse.boundaryOriginalMap S.boundaryCollar.toBoundaryCollar S.interiorMapW y
 
+theorem baseConstant_le_augmentedConstant (hΔ : 0 < Δ) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b) :
+    2010000 + 2000000 * Δ ≤ 2010000 + 2000000 * Δ + 400 * V + (β 1)⁻¹ + b⁻¹ := by
+  have h1 := inv_pos.mpr hβ1
+  have h2 := inv_pos.mpr hb
+  have := hΔ.le
+  nlinarith
+
 end BoundarySupplyCore
 
 namespace BoundaryMap
@@ -243,13 +250,6 @@ theorem boundaryOriginalMap_edgePrime_formula (x : W.pieceInterior ⊤) :
   rw [interiorMapW_val M Bscale F x]
   rfl
 
-theorem baseConstant_le_augmentedConstant (hΔ : 0 < Δ) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b) :
-    2010000 + 2000000 * Δ ≤ 2010000 + 2000000 * Δ + 400 * V + (β 1)⁻¹ + b⁻¹ := by
-  have h1 := inv_pos.mpr hβ1
-  have h2 := inv_pos.mpr hb
-  have := hΔ.le
-  nlinarith
-
 theorem contMDiff_interiorMapW
     (htransportBall : boundaryTransportBall M Bscale β Δ V b)
     (htransportZero : boundaryTransportZeroBallMetrics M F)
@@ -263,7 +263,7 @@ theorem contMDiff_interiorMapW
   let _ := F.instMetricN
   let _ := F.instChartedN
   let _ := F.instMetricC
-  have hK0 := baseConstant_le_augmentedConstant hΔ hV hβ1 hb
+  have hK0 := DifferentialGeometry.Geometry.Collapse.BoundarySupplyCore.baseConstant_le_augmentedConstant hΔ hV hβ1 hb
   have hplane : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ²) ∞ planeAxis := planeAxis.contMDiff
   refine ((PiLp.continuousLinearEquiv 2 ℝ fun _ : IntTag M Bscale F => WithLp 2 (ℝ² × ℝ)).symm :
     (∀ _ : IntTag M Bscale F, WithLp 2 (ℝ² × ℝ)) →L[ℝ]
@@ -525,10 +525,6 @@ theorem boundaryOriginalMap_edgePrime_formula (x : W.pieceInterior ⊤) :
         S.rho x * S.family.edgeBMarker x) :=
   BoundaryMap.boundaryOriginalMap_edgePrime_formula S.boundaryCollar.toBoundaryCollar
     S.boundaryCompletion S.scale S.charts x
-
-theorem baseConstant_le_augmentedConstant (hΔ : 0 < Δ) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b) :
-    2010000 + 2000000 * Δ ≤ 2010000 + 2000000 * Δ + 400 * V + (β 1)⁻¹ + b⁻¹ :=
-  BoundaryMap.baseConstant_le_augmentedConstant hΔ hV hβ1 hb
 
 theorem contMDiff_interiorMapW (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100)
     (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b)

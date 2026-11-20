@@ -42,37 +42,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 variable (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (hEnorm : IsMetricNorm g)
 
-theorem exists_compactly_supported_isotopy_of_ck_close_in_open [ConnectedSpace M] (A : CkAtlas 𝓘(ℝ, E) M)
-    {D D1 D2 V : Set M} (hD1 : IsCompact D1) (hD2 : IsCompact D2)
-    (hDD1 : D ⊆ D1) (hD12 : D1 ⊆ interior D2) (hD2A : D2 ⊆ A.cover) (hV : IsOpen V)
-    (hD2V : D2 ⊆ V) (k : ℕ) (hk : 1 ≤ k) :
-    ∃ O : Set M, IsOpen O ∧ D2 ⊆ O ∧ O ⊆ V ∧ ∃ ρ : ℝ, 0 < ρ ∧
-      ∀ ε : ℝ, 0 < ε → ∃ ε' : ℝ, 0 < ε' ∧
-        ∀ Φ : M → M, ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ Φ O →
-          (∀ p ∈ O, riemannianEDistOf g p (Φ p) < ENNReal.ofReal ρ) →
-          CkCloseInAtlas A D2 k ε' Φ →
-          ∃ (X : ∀ p : M, TangentSpace 𝓘(ℝ, E) p) (Ψ : ℝ → ℝ → M → M) (C : Set M),
-            ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E).tangent ∞ (secBundle X) ∧ CkSmall g A X k ε ∧
-            (∀ p, p ∉ D2 → X p = 0) ∧ (∀ p ∈ D1, expMapIntrinsic g hEnorm p (X p) = Φ p) ∧
-            IsCompact C ∧ ContMDiff ((𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) ∞
-              (fun q : (ℝ × ℝ) × M => Ψ q.1.1 q.1.2 q.2) ∧
-            (∀ s y, Ψ s s y = y) ∧ (∀ s t u y, Ψ t u (Ψ s t y) = Ψ s u y) ∧
-            (∀ s t y, y ∉ C → Ψ s t y = y) ∧
-            (∀ t ∈ Icc (0 : ℝ) 1, ∀ x ∈ D, Ψ 0 t x = scaledExp g hEnorm X t x) ∧
-            (∀ x ∈ D, Ψ 0 1 x = Φ x) ∧
-            C ⊆ V ∧
-            (∀ t ∈ Icc (0 : ℝ) 1, ∀ x : M, Ψ 0 t x = scaledExp g hEnorm X t x) ∧
-            (∀ t ∈ Icc (0 : ℝ) 1, CkCloseInAtlas A D2 k ε (scaledExp g hEnorm X t)) ∧
-            (∀ μ ∈ Icc (0 : ℝ) 1, ∀ p : M,
-              let v := mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun r => Ψ r 0 p) μ
-                ((NormedSpace.fromTangentSpace (𝕜 := ℝ) μ).symm (1 : ℝ));
-              g.inner (Ψ μ 0 p) v v ≤ ε ^ 2) ∧
-            (∀ μ ∈ Icc (0 : ℝ) 1, ∀ p : M,
-              riemannianEDistOf g p (Ψ μ 0 p) ≤ ENNReal.ofReal ε) := by
-  exact DifferentialGeometry.Geometry.Riemannian.Isotopy.exists_compactly_supported_isotopy_of_ck_close_in_open
-    g hEnorm A hD1 hD2 hDD1 hD12 hD2A hV hD2V k hk
-
-
 end Generic2
 
 universe u

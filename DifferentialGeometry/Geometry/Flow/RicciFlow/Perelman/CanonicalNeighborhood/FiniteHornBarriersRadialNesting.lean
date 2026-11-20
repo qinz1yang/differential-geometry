@@ -180,7 +180,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finite_horn_barrier
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
       Filter.atTop Filter.atTop)
     (hnest : SubendRadialNesting g H d) : Nonempty (Geometry.Neck.FiniteHorn.HornBarriers H ray d) :=
-  nonempty_hornBarriers_of_hornRadialPosition g H ray d hd hzero
+  finite_horn_barriers_of_hornRadialPosition H ray d hd hzero
     (hornRadialPosition_of_subendRadialNesting H ray d hd hzero hlarge hnest)
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finite_horn_barriers_of_hornRadialOuterPosition {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W}
@@ -190,7 +190,7 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finite_horn_barrier
     (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
       Filter.atTop Filter.atTop)
     (hout : HornRadialOuterPosition g H ray d) : Nonempty (Geometry.Neck.FiniteHorn.HornBarriers H ray d) :=
-  nonempty_hornBarriers_of_hornRadialPosition g H ray d hd hzero
+  finite_horn_barriers_of_hornRadialPosition H ray d hd hzero
     ((hornRadialPosition_iff_hornRadialOuterPosition H ray d hd hzero hlarge).mpr hout)
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

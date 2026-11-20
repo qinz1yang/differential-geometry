@@ -21,7 +21,7 @@ variable {X : Type*} [MetricSpace X]
 section Borel
 
 attribute [local instance] borel
-local instance : BorelSpace X := ⟨rfl⟩
+attribute [local instance] MeasureTheory.instBorelSpace_differentialGeometry
 
 private theorem measurable_closedBall_mass_of_sFinite
     (μ : Measure X) [SFinite μ] (r : ℝ) :

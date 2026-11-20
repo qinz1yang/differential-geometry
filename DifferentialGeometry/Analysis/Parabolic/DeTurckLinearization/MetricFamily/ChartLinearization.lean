@@ -574,8 +574,9 @@ private lemma hasDerivAt_chartChristoffelBracket_of_hasDerivAt
 
 omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
-theorem hasDerivAt_chartChristoffel_of_hasDerivAt
-    {gfam : ℝ → SmoothRiemannianMetric I M} {α : M} {f : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → E → ℝ} {s₀ : ℝ}
+theorem hasDerivAt_chartChristoffel
+    (gfam : ℝ → SmoothRiemannianMetric I M) (α : M)
+    (f : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → E → ℝ) (s₀ : ℝ)
     (hderiv : ∀ (i j : Fin (Module.finrank ℝ E)) (y : E),
       y ∈ interior (extChartAt I α).target →
       HasDerivAt (fun s : ℝ => chartGramOnE (I := I) (gfam s) α i j y) (f i j y) s₀)
@@ -697,7 +698,7 @@ theorem hasDerivAt_chartDeTurckVFComp_of_hasDerivAt
     refine HasDerivAt.fun_sum (fun a _ => ?_)
     refine HasDerivAt.fun_sum (fun b _ => ?_)
     have hG := hasDerivAt_chartInvGramOnE_of_hasDerivAt (I := I) hderiv a b hy
-    have hΓ := hasDerivAt_chartChristoffel_of_hasDerivAt (I := I) hderiv hjoint a b k hy
+    have hΓ := hasDerivAt_chartChristoffel (I := I) gfam α f s₀ hderiv hjoint a b k hy
     have hΓbg : HasDerivAt (fun _ : ℝ => chartChristoffel (I := I) g_bg α a b k y) 0 s₀ :=
       hasDerivAt_const s₀ _
     have hprod := hG.mul (hΓ.sub hΓbg)
@@ -723,8 +724,8 @@ private lemma hasDerivAt_chartChristoffel_family
     HasDerivAt (fun s : ℝ => chartChristoffel (I := I) (gfam s) α i j k y)
       (chartLinearizedChristoffelPrincipal (I := I) g₀ α h i j k y +
         christoffelFirstOrderCorrection (I := I) g₀ α h i j k y) 0 := by
-  simpa [hfam.1, chartLinearizedChristoffelPrincipal_def, christoffelFirstOrderCorrection] using hasDerivAt_chartChristoffel_of_hasDerivAt (I := I)
-    (gfam := gfam) (α := α) (f := h) (s₀ := 0) hfam.2.1 hfam.2.2.1 i j k hy
+  simpa [hfam.1, chartLinearizedChristoffelPrincipal_def, christoffelFirstOrderCorrection] using hasDerivAt_chartChristoffel (I := I) gfam α h 0
+    hfam.2.1 hfam.2.2.1 i j k hy
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
     [I.Boundaryless] in
@@ -1838,33 +1839,6 @@ private lemma isMetricPerturbationFamily_shift
       rw [hev.fderiv_eq]
     rw [hpd] at hcomm
     exact hcomm
-
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
-  [I.Boundaryless] in
-theorem hasDerivAt_chartChristoffel
-    (gfam : ℝ → SmoothRiemannianMetric I M) (α : M)
-    (f : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → E → ℝ) (s₀ : ℝ)
-    (hderiv : ∀ (i j : Fin (Module.finrank ℝ E)) (y : E),
-      y ∈ interior (extChartAt I α).target →
-      HasDerivAt (fun s : ℝ => chartGramOnE (I := I) (gfam s) α i j y) (f i j y) s₀)
-    (hjoint : ∀ (i j : Fin (Module.finrank ℝ E)) (y : E),
-      y ∈ interior (extChartAt I α).target →
-      ContDiffAt ℝ ∞ (fun p : ℝ × E => chartGramOnE (I := I) (gfam p.1) α i j p.2) (s₀, y))
-    (i j k : Fin (Module.finrank ℝ E)) {y : E}
-    (hy : y ∈ interior (extChartAt I α).target) :
-    HasDerivAt (fun s : ℝ => chartChristoffel (I := I) (gfam s) α i j k y)
-      ((1 / 2 : ℝ) * ∑ l : Fin (Module.finrank ℝ E),
-          chartInvGramOnE (I := I) (gfam s₀) α k l y *
-            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (f l j) y +
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (f l i) y -
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (f i j) y) +
-        (1 / 2 : ℝ) * ∑ l : Fin (Module.finrank ℝ E),
-          (-(∑ q : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E),
-              chartInvGramOnE (I := I) (gfam s₀) α k p y * f p q y *
-                chartInvGramOnE (I := I) (gfam s₀) α q l y)) *
-            chartChristoffelBracket (I := I) (gfam s₀) α i j l y) s₀ :=
-  DifferentialGeometry.RicciFlow.DeTurck.DeTurckLinearization.hasDerivAt_chartChristoffel_of_hasDerivAt
-    (I := I) (gfam := gfam) (α := α) (f := f) hderiv hjoint i j k hy
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
   [I.Boundaryless] in
