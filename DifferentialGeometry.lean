@@ -20334,6 +20334,7 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.Continuity
 public import DifferentialGeometry.Geometry.Metric.Pullback.ConvexBounds
 public import DifferentialGeometry.Geometry.Metric.Pullback.CovariantDerivative
 public import DifferentialGeometry.Geometry.Metric.Pullback.Cross
+public import DifferentialGeometry.Geometry.Metric.Pullback.Cross.Defs
 public import DifferentialGeometry.Geometry.Metric.Pullback.CrossBall
 public import DifferentialGeometry.Geometry.Metric.Pullback.CrossDifferential
 public import DifferentialGeometry.Geometry.Metric.Pullback.CrossSymmetry
