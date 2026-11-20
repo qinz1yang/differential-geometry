@@ -3,7 +3,7 @@ module
 public import Batteries.Tactic.OpenPrivate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.FineCutNeckSupplyStrongLeaf
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.UniformDebitSurgeryStepOfFactory
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Neck.Cutoff
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Cutoff.UniformDebit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Pinching.ThroughSurgery
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.UniformFineCutoffScaffoldPort
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.UniformDebitSurgeryStepOfFactory

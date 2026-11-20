@@ -17298,7 +17298,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Pol
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Realization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.VariationalStrip
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Window
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Neck.Cutoff
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.AffineJoinNoncollapsePort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.CommonScaffoldExtensionPort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.CommonScaffoldObservationPort
