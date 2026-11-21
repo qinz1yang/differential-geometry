@@ -4428,6 +4428,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.Measur
 public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.QuasiMeasurePreserving
 public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.Transition
 public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.TransitionDiffeo
+public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.TransitionDiffeo.Defs
 public import DifferentialGeometry.Analysis.Sobolev.Chart.CompactSupport
 public import DifferentialGeometry.Analysis.Sobolev.Chart.CovariantDerivativePeeling
 public import DifferentialGeometry.Analysis.Sobolev.Chart.CovariantJetComparison
