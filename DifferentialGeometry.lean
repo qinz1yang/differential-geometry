@@ -7728,7 +7728,6 @@ public import DifferentialGeometry.Geometry.Collapse.StaticRegisterRawDelta
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterRealization
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterRowOuts
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterRows
-public import DifferentialGeometry.Geometry.Collapse.StaticRegisterRowsCircle
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterRowsStrategy
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterSharedModulus
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterStageOutput
