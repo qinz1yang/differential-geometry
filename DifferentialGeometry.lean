@@ -18646,7 +18646,6 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits.Ove
 public import DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits.OverlapPieces
 public import DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits.Radial
 public import DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits.Transition
-public import DifferentialGeometry.Geometry.Metric.Approximation.ClosedBall
 public import DifferentialGeometry.Geometry.Metric.Approximation.ClosedBallConvergence
 public import DifferentialGeometry.Geometry.Metric.Approximation.CoarseBorderDistance
 public import DifferentialGeometry.Geometry.Metric.Approximation.CoarseBorderEnclosure
@@ -18768,7 +18767,6 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.Maps
 public import DifferentialGeometry.Geometry.Metric.Approximation.MarkedIntervalTargetRescaling
 public import DifferentialGeometry.Geometry.Metric.Approximation.MarkedModelHeight
 public import DifferentialGeometry.Geometry.Metric.Approximation.MarkedPointEvaluation
-public import DifferentialGeometry.Geometry.Metric.Approximation.MetricApproximationLocality
 public import DifferentialGeometry.Geometry.Metric.Approximation.MetricComparison
 public import DifferentialGeometry.Geometry.Metric.Approximation.MidpointTransfer
 public import DifferentialGeometry.Geometry.Metric.Approximation.MovingPointedLimit
