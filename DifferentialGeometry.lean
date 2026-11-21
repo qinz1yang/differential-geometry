@@ -8370,7 +8370,6 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.InducedMetric
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.InducedMetricGauss
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.InducedMetricPullback
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.LevelSetHomeomorph
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.LipschitzHittingTime
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.LipschitzHittingTimeBinding
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowField
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowGluing
