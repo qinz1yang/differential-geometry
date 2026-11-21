@@ -12602,7 +12602,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallGrad
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallGradientBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallRetentionAcrossSeam
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallVolume
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BarrierEvent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BarrierEventPropagation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BarrierFromWindows
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BaseTimePosition

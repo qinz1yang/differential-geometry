@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HAbs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HBirthPt
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BarrierEvent
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowTransfer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Location
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroWholeBallShi
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurvInduction
