@@ -93,7 +93,7 @@ theorem toIsStableCrossingBlock (d : StableCrossingBlockData M)
     (hsheetBMemNhds : d.sheetBMemNhds) (hsheetALipschitz : d.sheetALipschitz)
     (hsheetBLipschitz : d.sheetBLipschitz) (hsheetAPiecewiseAffine : d.sheetAPiecewiseAffine)
     (hsheetBPiecewiseAffine : d.sheetBPiecewiseAffine) :
-    IsStableCrossingBlock d.f d.S d.ec d.ℓ d.BdM d.A d.r d.tlo d.SA d.SB d.a d.b d.La d.Lb d.η :=
+    IsStableCrossingBlock d.f d.S d.ec d.ℓ d.BdM d.A d.r d.tlo d.sheetA d.sheetB d.a d.b d.La d.Lb d.η :=
   ⟨hradiusPositive, hmarginPositive, hlipschitzConstantANonneg, hlipschitzConstantBNonneg,
     hlipschitzProductLe, hisCompactClosureChartBlock, hclosureChartBlockSubsetSource,
     hboundaryCase, hinterPreimageChartBlock, hdisjointSheets, hsheetAGraph, hsheetBGraph,

@@ -53,8 +53,8 @@ structure StableCrossingBlockData (M : Type u) [TopologicalSpace M] where
   A : EuclideanSpace ℝ (Fin 3) ≃ᵃ[ℝ] ℝ × ℝ × ℝ
   r : ℝ
   tlo : ℝ
-  SA : Set (EuclideanSpace ℝ (Fin 2))
-  SB : Set (EuclideanSpace ℝ (Fin 2))
+  sheetA : Set (EuclideanSpace ℝ (Fin 2))
+  sheetB : Set (EuclideanSpace ℝ (Fin 2))
   a : ℝ × ℝ → ℝ
   b : ℝ × ℝ → ℝ
   La : ℝ
@@ -84,32 +84,32 @@ def closureChartBlockSubsetSource (d : StableCrossingBlockData M) : Prop :=
 def boundaryCase (d : StableCrossingBlockData M) : Prop :=
   (d.tlo = -d.r ∧ Disjoint (chartBlock d.ec d.A d.r d.tlo) d.BdM) ∨
     (d.tlo = 0 ∧ (∀ z, (d.A z).2.2 = d.ℓ z) ∧
-      ∀ x ∈ d.SA ∪ d.SB, (x ∈ frontier d.S ↔ (d.A (d.ec (d.f x))).2.2 = 0))
+      ∀ x ∈ d.sheetA ∪ d.sheetB, (x ∈ frontier d.S ↔ (d.A (d.ec (d.f x))).2.2 = 0))
 
 def interPreimageChartBlock (d : StableCrossingBlockData M) : Prop :=
-  d.S ∩ d.f ⁻¹' chartBlock d.ec d.A d.r d.tlo = d.SA ∪ d.SB
+  d.S ∩ d.f ⁻¹' chartBlock d.ec d.A d.r d.tlo = d.sheetA ∪ d.sheetB
 
-def disjointSheets (d : StableCrossingBlockData M) : Prop := Disjoint d.SA d.SB
+def disjointSheets (d : StableCrossingBlockData M) : Prop := Disjoint d.sheetA d.sheetB
 
 def sheetAGraph (d : StableCrossingBlockData M) : Prop :=
-  ∀ x ∈ d.SA, (d.A (d.ec (d.f x))).1 = d.a ((d.A (d.ec (d.f x))).2.1, (d.A (d.ec (d.f x))).2.2)
+  ∀ x ∈ d.sheetA, (d.A (d.ec (d.f x))).1 = d.a ((d.A (d.ec (d.f x))).2.1, (d.A (d.ec (d.f x))).2.2)
 
 def sheetBGraph (d : StableCrossingBlockData M) : Prop :=
-  ∀ x ∈ d.SB, (d.A (d.ec (d.f x))).2.1 = d.b ((d.A (d.ec (d.f x))).1, (d.A (d.ec (d.f x))).2.2)
+  ∀ x ∈ d.sheetB, (d.A (d.ec (d.f x))).2.1 = d.b ((d.A (d.ec (d.f x))).1, (d.A (d.ec (d.f x))).2.2)
 
 def sheetAIsPLHomeomorphOn (d : StableCrossingBlockData M) : Prop :=
-  IsPLHomeomorphOn (blockSheetProjA d.ec d.A d.f) d.SA (blockSheetProjA d.ec d.A d.f '' d.SA)
+  IsPLHomeomorphOn (blockSheetProjA d.ec d.A d.f) d.sheetA (blockSheetProjA d.ec d.A d.f '' d.sheetA)
 
 def sheetBIsPLHomeomorphOn (d : StableCrossingBlockData M) : Prop :=
-  IsPLHomeomorphOn (blockSheetProjB d.ec d.A d.f) d.SB (blockSheetProjB d.ec d.A d.f '' d.SB)
+  IsPLHomeomorphOn (blockSheetProjB d.ec d.A d.f) d.sheetB (blockSheetProjB d.ec d.A d.f '' d.sheetB)
 
 def sheetAMemNhds (d : StableCrossingBlockData M) : Prop :=
-  ∀ x ∈ d.SA, d.f x ∈ innerChartBlock d.ec d.A d.r d.tlo → d.SA ∈ 𝓝[d.S] x ∧
-    blockSheetProjA d.ec d.A d.f '' d.SA ∈ 𝓝[blockHalfPlane d.tlo] (blockSheetProjA d.ec d.A d.f x)
+  ∀ x ∈ d.sheetA, d.f x ∈ innerChartBlock d.ec d.A d.r d.tlo → d.sheetA ∈ 𝓝[d.S] x ∧
+    blockSheetProjA d.ec d.A d.f '' d.sheetA ∈ 𝓝[blockHalfPlane d.tlo] (blockSheetProjA d.ec d.A d.f x)
 
 def sheetBMemNhds (d : StableCrossingBlockData M) : Prop :=
-  ∀ x ∈ d.SB, d.f x ∈ innerChartBlock d.ec d.A d.r d.tlo → d.SB ∈ 𝓝[d.S] x ∧
-    blockSheetProjB d.ec d.A d.f '' d.SB ∈ 𝓝[blockHalfPlane d.tlo] (blockSheetProjB d.ec d.A d.f x)
+  ∀ x ∈ d.sheetB, d.f x ∈ innerChartBlock d.ec d.A d.r d.tlo → d.sheetB ∈ 𝓝[d.S] x ∧
+    blockSheetProjB d.ec d.A d.f '' d.sheetB ∈ 𝓝[blockHalfPlane d.tlo] (blockSheetProjB d.ec d.A d.f x)
 
 def sheetALipschitz (d : StableCrossingBlockData M) : Prop :=
   ∀ v v' t : ℝ, |d.a (v, t) - d.a (v', t)| ≤ d.La * |v - v'|
