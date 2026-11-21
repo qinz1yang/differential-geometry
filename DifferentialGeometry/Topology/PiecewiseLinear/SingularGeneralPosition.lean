@@ -9,6 +9,7 @@ public import Mathlib.Topology.SeparatedMap
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphOpen
 public import DifferentialGeometry.Analysis.Convex.FiniteGeneralPosition
 public import DifferentialGeometry.Topology.DoublePointSet
+public import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition.Defs
 
 @[expose] public section
 
@@ -570,9 +571,6 @@ theorem exists_small_simplicialMap_self_transverse_of_fiber_encard_le_two
     exact vectorSpan_sup_eq_top_of_affineIndependent_subsets V φ hgeneral
       (hfaces s hs) (hfaces t ht) hdisj hinter
 
-def doublePointSet {X Y : Type*} (f : X → Y) (P : Set X) : Set Y :=
-  {y | ∃ x ∈ P, ∃ z ∈ P, x ≠ z ∧ f x = y ∧ f z = y}
-
 theorem doublePointSet_mono {X Y : Type*} {f : X → Y} {P Q : Set X} (hQ : Q ⊆ P) :
     doublePointSet f Q ⊆ doublePointSet f P := by
   rintro y ⟨x, hx, z, hz, hxz, hxy, hzy⟩
@@ -748,25 +746,6 @@ theorem exists_triangulation_doublePointSet_card_le_two [FiniteDimensional ℝ F
   · intro u hu
     obtain ⟨s, hs, t, ht, hdisj, hsub, _⟩ := hcarrier u hu
     exact ⟨s, hs, t, ht, hdisj, hsub⟩
-
-open Classical in
-def faceStarComplex (K : Geometry.SimplicialComplex ℝ E) (s : Finset E) :
-    Geometry.SimplicialComplex ℝ E where
-  faces := {t | t ∈ K.faces ∧ t ∪ s ∈ K.faces}
-  isRelLowerSet_faces := by
-    rintro t ⟨ht, hts⟩
-    refine ⟨K.nonempty_of_mem_faces ht, fun u hut hu => ⟨K.down_closed ht hut hu, ?_⟩⟩
-    exact K.down_closed hts (Finset.union_subset_union_left hut) (hu.mono Finset.subset_union_left)
-  indep ht := K.indep ht.1
-  inter_subset_convexHull ht hu := K.inter_subset_convexHull ht.1 hu.1
-
-theorem faceStarComplex_faces_subset (K : Geometry.SimplicialComplex ℝ E) (s : Finset E) :
-    (faceStarComplex K s).faces ⊆ K.faces := fun _ ht => ht.1
-
-theorem faceStarComplex_faces_finite (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces] (s :
-  Finset E) :
-    (faceStarComplex K s).faces.Finite := (Set.toFinite K.faces).subset
-      (faceStarComplex_faces_subset K s)
 
 open Classical in
 theorem faceStarComplex_space (K : Geometry.SimplicialComplex ℝ E) {s : Finset E} (hs : s ∈ K.faces)
@@ -1028,12 +1007,6 @@ theorem exists_simplicialImage_of_faces_subset [FiniteDimensional ℝ E] [Finite
     (isPLHomeomorphOn_simplicialImage S φ hindS hinjS).congr heq, fun t ht => ht⟩
   rw [simplicialImage_space]
   exact heq.symm.image_eq
-
-def HasPLDoubleCrossingAt (f : E → F) (P : Set E) (y : F) : Prop :=
-  ∃ (a b : E) (A B : Set E), a ∈ A ∧ b ∈ B ∧ f a = y ∧ f b = y ∧
-    A ⊆ P ∧ B ⊆ P ∧ Disjoint A B ∧ A ∈ 𝓝[P] a ∧ B ∈ 𝓝[P] b ∧
-      IsPLHomeomorphOn f A (f '' A) ∧ IsPLHomeomorphOn f B (f '' B) ∧
-        HasPLCrossingAt (f '' A) (f '' B) y ∧ ∀ᶠ z in 𝓝 y, P ∩ f ⁻¹' {z} ⊆ A ∪ B
 
 open Classical in
 theorem hasPLDoubleCrossingAt_and_exists_local_intersection [FiniteDimensional ℝ E]
@@ -1627,15 +1600,6 @@ theorem exists_common_inward_vector_of_sup_eq_ker {V : Type*} [AddCommGroup V] [
         v))))
       (Submodule.mem_sup_left ht)
   · rw [map_sub, ha, hs0, sub_zero]
-
-def HasPLBoundaryCrossingAt (M A B : Set E) (x : E) : Prop :=
-  ∃ (U V : Set E) (h : E → E) (P Q : Submodule ℝ E) (ℓ : E →ₗ[ℝ] ℝ),
-    IsOpen U ∧ IsOpen V ∧ x ∈ U ∧ IsPLHomeomorphOn h U V ∧ h x = 0 ∧
-      Module.finrank ℝ P = 2 ∧ Module.finrank ℝ Q = 2 ∧
-        Module.finrank ℝ (P ⊓ Q : Submodule ℝ E) = 1 ∧ P ⊔ Q = ⊤ ∧
-          (∃ u ∈ P ⊓ Q, ℓ u = 1) ∧ ∀ᶠ y in 𝓝 x,
-            (y ∈ M ↔ 0 ≤ ℓ (h y)) ∧ (y ∈ A ↔ h y ∈ P ∧ 0 ≤ ℓ (h y)) ∧
-              (y ∈ B ↔ h y ∈ Q ∧ 0 ≤ ℓ (h y))
 
 theorem hasPLBoundaryCrossingAt_of_halfSpace_cones [FiniteDimensional ℝ E]
     (hdim : Module.finrank ℝ E = 3) (S T : Submodule ℝ E)
@@ -2333,12 +2297,6 @@ theorem hasPLCrossingAt_or_hasPLBoundaryCrossingAt_of_transverse_faces [FiniteDi
       exact heq ▸ h
     exact Or.inr ⟨lt_of_le_of_ne hxnonneg (Ne.symm hx0),
       hasPLCrossingAt_of_transverse_face K L hK hL hdim hs ht hxs hxt hst⟩
-
-def HasPLBoundaryDoubleCrossingAt (f : E → F) (P : Set E) (M : Set F) (y : F) : Prop :=
-  ∃ (a b : E) (A B : Set E), a ∈ A ∧ b ∈ B ∧ f a = y ∧ f b = y ∧
-    A ⊆ P ∧ B ⊆ P ∧ Disjoint A B ∧ A ∈ 𝓝[P] a ∧ B ∈ 𝓝[P] b ∧
-      IsPLHomeomorphOn f A (f '' A) ∧ IsPLHomeomorphOn f B (f '' B) ∧
-        HasPLBoundaryCrossingAt M (f '' A) (f '' B) y ∧ ∀ᶠ z in 𝓝 y, P ∩ f ⁻¹' {z} ⊆ A ∪ B
 
 open Classical in
 theorem neighbors_eq_pair_of_inter_in_halfSpace_of_notMem_boundary [FiniteDimensional ℝ E]
@@ -3549,15 +3507,3 @@ theorem HasPLBoundaryDoubleCrossingAt.congr_target {f : E → F} {P : Set E} {M 
     (Filter.Eventually.of_forall fun _ => Iff.rfl)
 
 end DifferentialGeometry.Topology.PiecewiseLinear
-
-namespace Geometry.SimplicialComplex
-
-open DifferentialGeometry.Topology.PiecewiseLinear
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-
-instance instFiniteFaceStarComplexFaces
-    (M : Geometry.SimplicialComplex ℝ E) [Finite M.faces] (s : Finset E) :
-    Finite (faceStarComplex M s).faces := (faceStarComplex_faces_finite M s).to_subtype
-
-end Geometry.SimplicialComplex
