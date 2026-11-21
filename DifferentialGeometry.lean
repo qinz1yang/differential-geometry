@@ -22680,6 +22680,7 @@ public import DifferentialGeometry.Topology.Engulfing.MapEngulfingSequence
 public import DifferentialGeometry.Topology.Engulfing.Newman.Data.NewmanChartRefinement
 public import DifferentialGeometry.Topology.Engulfing.Newman.Data.NewmanGlobalData
 public import DifferentialGeometry.Topology.Engulfing.Newman.Data.NewmanLocalData
+public import DifferentialGeometry.Topology.Engulfing.Newman.Data.NewmanLocalData.Defs
 public import DifferentialGeometry.Topology.Engulfing.Newman.Induction.CoreProtectedNewman
 public import DifferentialGeometry.Topology.Engulfing.Newman.Induction.NewmanDimensionInduction
 public import DifferentialGeometry.Topology.Engulfing.Newman.Induction.NewmanInduction

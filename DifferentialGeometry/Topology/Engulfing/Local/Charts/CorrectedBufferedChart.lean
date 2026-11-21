@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.Engulfing.Local.Charts.ChartCorrection
-public import DifferentialGeometry.Topology.Engulfing.Newman.Data.NewmanLocalData
+public import DifferentialGeometry.Topology.Engulfing.Newman.Data.NewmanLocalData.Defs
 
 @[expose] public section
 

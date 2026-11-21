@@ -8,7 +8,7 @@ public import Mathlib.Analysis.Normed.Module.Connected
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
 public import Mathlib.Topology.MetricSpace.HausdorffDimension
-public import DifferentialGeometry.Topology.Engulfing.Newman.Data.NewmanLocalData
+public import DifferentialGeometry.Topology.Engulfing.Newman.Data.NewmanLocalData.Defs
 public import DifferentialGeometry.Topology.Engulfing.Newman.Inner.NewmanInnerGeneralPosition
 
 @[expose] public section

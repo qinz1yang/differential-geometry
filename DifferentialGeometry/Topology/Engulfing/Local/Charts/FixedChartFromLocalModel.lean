@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.Engulfing.Newman.Data.NewmanLocalData
+public import DifferentialGeometry.Topology.Engulfing.Newman.Data.NewmanLocalData.Defs
 public import DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.SubcomplexInterior
 
 @[expose] public section
