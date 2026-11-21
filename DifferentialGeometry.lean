@@ -8594,7 +8594,6 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierEul
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierFlow
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierFlowApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulFlag
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulFlagApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulNormalLineBundle
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulPlaneCylinder
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulStrictOutward
