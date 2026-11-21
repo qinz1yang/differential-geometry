@@ -30115,7 +30115,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.SmoothSchoenfliesTwoSi
 public import DifferentialGeometry.Topology.ThreeManifold.SmoothUncapping
 public import DifferentialGeometry.Topology.ThreeManifold.SolidTorus.CliffordModel
 public import DifferentialGeometry.Topology.ThreeManifold.SphereBallAvoidingPoint
-public import DifferentialGeometry.Topology.ThreeManifold.SphereCut
 public import DifferentialGeometry.Topology.ThreeManifold.SphereFilling
 public import DifferentialGeometry.Topology.ThreeManifold.SphereFundamentalClass
 public import DifferentialGeometry.Topology.ThreeManifold.SphereInsideBall
