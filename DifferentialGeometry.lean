@@ -3734,7 +3734,6 @@ public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.OpenInter
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.ParallelConvex
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.PeriodicComparison
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.PeriodicMaximum
-public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.PeriodicReaction
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.PositiveSystem
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.RankOneSupport
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.RankSpreading
