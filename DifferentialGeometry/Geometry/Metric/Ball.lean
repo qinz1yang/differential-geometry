@@ -20,6 +20,20 @@ open Bundle
 open DifferentialGeometry
 open DifferentialGeometry.Geometry.Riemannian
 
+namespace DifferentialGeometry
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+theorem mem_riemannianBallOf_self (g : SmoothRiemannianMetric I M) (p : M) {r : ℝ} (hr : 0 < r) :
+    p ∈ riemannianBallOf g p r := by
+  change riemannianEDistOf g p p < ENNReal.ofReal r
+  rw [riemannianEDistOf_self]
+  exact ENNReal.ofReal_pos.mpr hr
+
+end DifferentialGeometry
+
 namespace DifferentialGeometry.Geometry
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
