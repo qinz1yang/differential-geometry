@@ -96,13 +96,9 @@ lemma mem_small_iff {ι : Type*} (U : ι → Set X) {n : SimplexCategoryᵒᵖ}
 lemma singSub_le_small {ι : Type*} (U : ι → Set X) (i : ι) : singSub X (U i) ≤ small X U :=
   le_iSup (fun i ↦ singSub X (U i)) i
 
-lemma small_le_iff {ι : Type*} (U : ι → Set X) (S : (TopCat.toSSet.obj X).Subcomplex) :
-    small X U ≤ S ↔ ∀ i, singSub X (U i) ≤ S :=
-  iSup_le_iff
-
 lemma small_le_singSub_iUnion {ι : Type*} (U : ι → Set X) :
     small X U ≤ singSub X (⋃ i, U i) :=
-  (small_le_iff U _).2 fun i ↦ singSub_mono X (Set.subset_iUnion U i)
+  iSup_le_iff.2 fun i ↦ singSub_mono X (Set.subset_iUnion U i)
 
 lemma small_mono {ι : Type*} {U V : ι → Set X} (h : ∀ i, U i ⊆ V i) :
     small X U ≤ small X V :=
@@ -110,7 +106,7 @@ lemma small_mono {ι : Type*} {U V : ι → Set X} (h : ∀ i, U i ⊆ V i) :
 
 lemma small_mono_of_forall_exists {ι κ : Type*} {U : ι → Set X} {V : κ → Set X}
     (h : ∀ i, ∃ j, U i ⊆ V j) : small X U ≤ small X V := by
-  rw [small_le_iff]
+  rw [small, iSup_le_iff]
   intro i
   obtain ⟨j, hj⟩ := h i
   exact (singSub_mono X hj).trans (singSub_le_small V j)
@@ -299,16 +295,11 @@ lemma inclOfLE_refl (A : Set X) : inclOfLE (le_refl A) = 𝟙 _ := rfl
 
 instance {A B : Set X} (h : A ⊆ B) : Mono (inclOfLE h) := mono_of_mono_fac (inclOfLE_incl h)
 
-lemma isEmbedding_incl (A : Set X) : _root_.Topology.IsEmbedding (incl X A) :=
-  _root_.Topology.IsEmbedding.subtypeVal
-
-lemma range_incl (A : Set X) : Set.range (incl X A) = A := Subtype.range_val
-
 abbrev inclRestrict (A B : Set X) : TopCat.of (Subtype.val ⁻¹' B : Set (TopCat.of A)) ⟶ X :=
   incl (TopCat.of A) (Subtype.val ⁻¹' B) ≫ incl X A
 
 lemma isEmbedding_inclRestrict (A B : Set X) : _root_.Topology.IsEmbedding (inclRestrict A B) :=
-  (isEmbedding_incl A).comp (isEmbedding_incl (X := TopCat.of A) _)
+  _root_.Topology.IsEmbedding.subtypeVal.comp _root_.Topology.IsEmbedding.subtypeVal
 
 lemma range_inclRestrict (A B : Set X) : Set.range (inclRestrict A B) = A ∩ B := by
   change Set.range (Subtype.val ∘ Subtype.val) = A ∩ B
