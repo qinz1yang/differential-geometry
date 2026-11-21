@@ -12331,7 +12331,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BornJetsCurv
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BornPatch
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Bound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundaryTimeControl
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundaryWiring
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundaryWiringG2
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundaryWiringT1
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundedBackwardTrace
@@ -13507,7 +13506,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCapWindo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateComparisonSliceDichotomy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCut
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutBoundaryDerivativeBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutDerivativeBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutDerivativeBoundsOfEnhanced
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutFamilyEventualDerivativeBounds
