@@ -5060,7 +5060,6 @@ public import DifferentialGeometry.Analysis.Spectral.HilbertScale.Continuity
 public import DifferentialGeometry.Analysis.Spectral.HilbertScale.Defs
 public import DifferentialGeometry.Analysis.Spectral.HilbertScale.Diagonal
 public import DifferentialGeometry.Analysis.Spectral.HilbertScale.Inclusion
-public import DifferentialGeometry.Analysis.Spectral.HilbertScale.NormGrowth
 public import DifferentialGeometry.Analysis.Spectral.HilbertScale.SpectralComparison
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.CompactResolvent
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.ConnectionLaplacianMaximalRegularity
