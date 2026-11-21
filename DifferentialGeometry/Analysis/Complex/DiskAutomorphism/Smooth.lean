@@ -35,19 +35,14 @@ theorem det_fderiv_diskMoebius_pos {a z : ℂ} (ha : normSq a ≠ 1) (h : 1 - co
     linarith
   · exact pow_ne_zero 2 h
 
-theorem contMDiff_circle_coe : ContMDiff (𝓡 1) 𝓘(ℝ, ℂ) ∞ (fun v : Circle => (v : ℂ)) :=
-  contMDiff_coe_sphere
-
-
-
 
 theorem contMDiff_diskAutomorphismCircle (a η : ℂ) (ha : ‖a‖ < 1) (hη : ‖η‖ = 1) :
     ContMDiff (𝓡 1) (𝓡 1) ∞ (diskAutomorphismCircle a η ha hη) := by
   have hden : ∀ t : Circle, 1 - conj a * (t : ℂ) ≠ 0 := fun t =>
     diskMoebius_denominator_ne_zero ha (Circle.norm_coe t).le
   have hd : ContMDiff (𝓡 1) 𝓘(ℝ, ℂ) ∞ (fun t : Circle => diskMoebius a t) :=
-    (contMDiff_circle_coe.sub contMDiff_const).div₀
-      (contMDiff_const.sub (contMDiff_const.mul contMDiff_circle_coe)) hden
+    (contMDiff_coe_sphere.sub contMDiff_const).div₀
+      (contMDiff_const.sub (contMDiff_const.mul contMDiff_coe_sphere)) hden
   have hg : ContMDiff (𝓡 1) 𝓘(ℝ, ℂ) ∞ (fun t : Circle => η * diskMoebius a t) :=
     contMDiff_const.mul hd
   have hres := hg.codRestrict_sphere (n := 1) (fun t => by
@@ -65,9 +60,9 @@ theorem contMDiff_diskAutomorphismCircle_symm (a η : ℂ) (ha : ‖a‖ < 1) (h
     exact diskMoebius_denominator_ne_zero (by simpa using ha) (by
       rw [norm_mul, norm_conj, hη, Circle.norm_coe, one_mul])
   have hd : ContMDiff (𝓡 1) 𝓘(ℝ, ℂ) ∞ (fun t : Circle => diskMoebius (-a) (conj η * t)) :=
-    ((contMDiff_const.mul contMDiff_circle_coe).sub contMDiff_const).div₀
+    ((contMDiff_const.mul contMDiff_coe_sphere).sub contMDiff_const).div₀
       (contMDiff_const.sub (contMDiff_const.mul
-        (contMDiff_const.mul contMDiff_circle_coe))) hden
+        (contMDiff_const.mul contMDiff_coe_sphere))) hden
   have hres := hd.codRestrict_sphere (n := 1) (fun t => by
     rw [mem_sphere_zero_iff_norm]
     exact norm_diskMoebius_eq_one (by simpa using ha) (by
@@ -100,12 +95,12 @@ theorem contMDiff_diskAutomorphismCircle_family (a : ℝ → ℂ) (η : ℝ → 
       diskAutomorphismCircleDiffeomorph (a q.1) (η q.1) (ha q.1) (Circle.norm_coe _) q.2) := by
   have ht : ContMDiff (𝓘(ℝ).prod (𝓡 1)) 𝓘(ℝ, ℂ) ∞
       (fun q : ℝ × Circle => (q.2 : ℂ)) :=
-    (contMDiff_circle_coe.comp contMDiff_snd)
+    (contMDiff_coe_sphere.comp contMDiff_snd)
   have hA : ContMDiff (𝓘(ℝ).prod (𝓡 1)) 𝓘(ℝ, ℂ) ∞
       (fun q : ℝ × Circle => a q.1) := haSmooth.comp contMDiff_fst
   have hE : ContMDiff (𝓘(ℝ).prod (𝓡 1)) 𝓘(ℝ, ℂ) ∞
       (fun q : ℝ × Circle => (η q.1 : ℂ)) :=
-    contMDiff_circle_coe.comp (hη.comp contMDiff_fst)
+    contMDiff_coe_sphere.comp (hη.comp contMDiff_fst)
   have hden : ∀ q : ℝ × Circle, 1 - conj (a q.1) * (q.2 : ℂ) ≠ 0 := fun q =>
     diskMoebius_denominator_ne_zero (ha q.1) (Circle.norm_coe q.2).le
   have hd : ContMDiff (𝓘(ℝ).prod (𝓡 1)) 𝓘(ℝ, ℂ) ∞
@@ -130,12 +125,12 @@ theorem contMDiff_diskAutomorphismCircle_symm_family (a : ℝ → ℂ) (η : ℝ
       (diskAutomorphismCircleDiffeomorph (a q.1) (η q.1) (ha q.1) (Circle.norm_coe _)).symm q.2) := by
   have ht : ContMDiff (𝓘(ℝ).prod (𝓡 1)) 𝓘(ℝ, ℂ) ∞
       (fun q : ℝ × Circle => (q.2 : ℂ)) :=
-    (contMDiff_circle_coe.comp contMDiff_snd)
+    (contMDiff_coe_sphere.comp contMDiff_snd)
   have hA : ContMDiff (𝓘(ℝ).prod (𝓡 1)) 𝓘(ℝ, ℂ) ∞
       (fun q : ℝ × Circle => -a q.1) := (haSmooth.comp contMDiff_fst).neg
   have hE : ContMDiff (𝓘(ℝ).prod (𝓡 1)) 𝓘(ℝ, ℂ) ∞
       (fun q : ℝ × Circle => (η q.1 : ℂ)) :=
-    contMDiff_circle_coe.comp (hη.comp contMDiff_fst)
+    contMDiff_coe_sphere.comp (hη.comp contMDiff_fst)
   have hconj : ContMDiff (𝓘(ℝ).prod (𝓡 1)) 𝓘(ℝ, ℂ) ∞
       (fun q : ℝ × Circle => conj (η q.1 : ℂ)) :=
     Complex.conjCLE.contDiff.contMDiff.comp hE
