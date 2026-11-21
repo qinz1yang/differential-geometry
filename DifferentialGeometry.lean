@@ -8083,7 +8083,6 @@ public import DifferentialGeometry.Geometry.Comparison.AlmostEuclideanSubball
 public import DifferentialGeometry.Geometry.Comparison.AlmostEuclideanSubballReduction
 public import DifferentialGeometry.Geometry.Comparison.AlmostOppositeAngle
 public import DifferentialGeometry.Geometry.Comparison.AlmostOppositeAngleRadius
-public import DifferentialGeometry.Geometry.Comparison.AmbientBufferComparison
 public import DifferentialGeometry.Geometry.Comparison.AngleReversal
 public import DifferentialGeometry.Geometry.Comparison.AngleShortening
 public import DifferentialGeometry.Geometry.Comparison.AngularObstruction
