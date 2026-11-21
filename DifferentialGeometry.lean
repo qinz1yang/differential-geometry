@@ -11340,7 +11340,6 @@ public import DifferentialGeometry.Geometry.Fibration.StageChainBasesManifold
 public import DifferentialGeometry.Geometry.Fibration.StageChainBasesManifoldApplications
 public import DifferentialGeometry.Geometry.Fibration.StageChainBasesRow
 public import DifferentialGeometry.Geometry.Fibration.StageChainCentresEmpty
-public import DifferentialGeometry.Geometry.Fibration.StageChainCentresEmptyApplications
 public import DifferentialGeometry.Geometry.Fibration.StageChainChartCircle
 public import DifferentialGeometry.Geometry.Fibration.StageChainChartEdge
 public import DifferentialGeometry.Geometry.Fibration.StageChainChartSlim
