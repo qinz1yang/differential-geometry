@@ -16736,7 +16736,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Even
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.ExtinctionContractReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.FineCutNeckSupplyStrong
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.FineCutNeckSupplyStrongLeaf
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.FineCutNeckSupplyTolerances
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.FullNeckHornCapture
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.GlobalStepObstruction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.GraphSumGluingReduction
@@ -17416,7 +17415,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Horn
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HornPointSliceGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HornSeparationFrontierScalar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HornSeparationSliceTransfer
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HornSliceSeparatedSides
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HornTerminalScalarBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IdentifiedHistoryPinching
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingBackwardNeckAppend
@@ -17621,7 +17619,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Term
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalHornCanonicalNeck
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalHornCanonicalNeckUniform
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalHornExtendAtTransports
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalHornSliceSelection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalMetricCauchy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalMetricCompactComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalMetricEquivalence
