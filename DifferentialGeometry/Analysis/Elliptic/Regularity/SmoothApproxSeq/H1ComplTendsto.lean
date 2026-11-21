@@ -632,13 +632,13 @@ lemma inner_h1Compl_smoothToH1Compl_eq_lpInner
         H1ComplToLp (I := I) (M := M) g u_h⟫_ℝ := by
   rw [real_inner_comm]
   have h_bilin :
-      H1ComplBilin (I := I) (M := M) g
+      (innerSL ℝ : H1Compl g →L[ℝ] H1Compl g →L[ℝ] ℝ)
           (smoothToH1Compl (I := I) (M := M) g f) u_h =
         lpFunctionalCLM (I := I) (M := M) g
           (smoothToLp (I := I) (M := M) g f.oneSubLapClassical) u_h :=
     smoothToH1Compl_bilin_eq_lpFunctional f u_h
   have h_LHS : ⟪smoothToH1Compl (I := I) (M := M) g f, u_h⟫_ℝ =
-      H1ComplBilin (I := I) (M := M) g
+      (innerSL ℝ : H1Compl g →L[ℝ] H1Compl g →L[ℝ] ℝ)
         (smoothToH1Compl (I := I) (M := M) g f) u_h := rfl
   rw [h_LHS, h_bilin]
   rw [lpFunctionalCLM_apply]

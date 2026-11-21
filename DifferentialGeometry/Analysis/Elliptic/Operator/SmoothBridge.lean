@@ -167,25 +167,25 @@ lemma inner_smoothToH1Compl_smoothToH1Compl
   rw [UniformSpace.Completion.inner_coe (𝕜 := ℝ) u v]
   rfl
 
-lemma H1ComplBilin_smoothToH1Compl_smoothToH1Compl
+lemma innerSL_smoothToH1Compl_smoothToH1Compl
     {g : SmoothRiemannianMetric I M} (u v : SmoothScalar g) :
-    H1ComplBilin (I := I) (M := M) g
+    (innerSL ℝ : H1Compl g →L[ℝ] H1Compl g →L[ℝ] ℝ)
         (smoothToH1Compl (I := I) (M := M) g u)
         (smoothToH1Compl (I := I) (M := M) g v) =
       smoothScalarH1Inner (I := I) (M := M) u v := by
-  rw [H1ComplBilin_apply]
+  rw [innerSL_apply_apply]
   exact inner_smoothToH1Compl_smoothToH1Compl u v
 
 theorem smoothScalar_bilin_eq_lpFunctional_smooth
     {g : SmoothRiemannianMetric I M}
     (u v : SmoothScalar g) :
-    H1ComplBilin (I := I) (M := M) g
+    (innerSL ℝ : H1Compl g →L[ℝ] H1Compl g →L[ℝ] ℝ)
         (smoothToH1Compl (I := I) (M := M) g u)
         (smoothToH1Compl (I := I) (M := M) g v) =
       lpFunctionalCLM (I := I) (M := M) g
         (smoothToLp (I := I) (M := M) g u.oneSubLapClassical)
         (smoothToH1Compl (I := I) (M := M) g v) := by
-  rw [H1ComplBilin_smoothToH1Compl_smoothToH1Compl,
+  rw [innerSL_smoothToH1Compl_smoothToH1Compl,
     smoothScalarH1Inner_eq_lpInner_oneSubLap]
   rw [lpFunctionalCLM_apply, H1ComplToLp_smoothToH1Compl]
   exact real_inner_comm _ _
@@ -198,18 +198,19 @@ theorem denseRange_smoothToH1Compl (g : SmoothRiemannianMetric I M) :
 theorem smoothToH1Compl_bilin_eq_lpFunctional
     {g : SmoothRiemannianMetric I M}
     (u : SmoothScalar g) (w : H1Compl g) :
-    H1ComplBilin (I := I) (M := M) g
+    (innerSL ℝ : H1Compl g →L[ℝ] H1Compl g →L[ℝ] ℝ)
         (smoothToH1Compl (I := I) (M := M) g u) w =
       lpFunctionalCLM (I := I) (M := M) g
         (smoothToLp (I := I) (M := M) g u.oneSubLapClassical) w := by
   let L : H1Compl g → ℝ := fun w =>
-    H1ComplBilin (I := I) (M := M) g (smoothToH1Compl (I := I) (M := M) g u) w
+    (innerSL ℝ : H1Compl g →L[ℝ] H1Compl g →L[ℝ] ℝ)
+      (smoothToH1Compl (I := I) (M := M) g u) w
   let R : H1Compl g → ℝ := fun w =>
     lpFunctionalCLM (I := I) (M := M) g
       (smoothToLp (I := I) (M := M) g u.oneSubLapClassical) w
   change L w = R w
   have hL_cont : Continuous L :=
-    (H1ComplBilin (I := I) (M := M) g
+    ((innerSL ℝ : H1Compl g →L[ℝ] H1Compl g →L[ℝ] ℝ)
       (smoothToH1Compl (I := I) (M := M) g u)).continuous
   have hR_cont : Continuous R :=
     (lpFunctionalCLM (I := I) (M := M) g
@@ -232,7 +233,7 @@ theorem smoothToH1Compl_eq_resolvent_oneSubLap
   apply ext_inner_right ℝ
   intro w
   rw [show ⟪smoothToH1Compl (I := I) (M := M) g u, w⟫_ℝ =
-        H1ComplBilin (I := I) (M := M) g
+        (innerSL ℝ : H1Compl g →L[ℝ] H1Compl g →L[ℝ] ℝ)
           (smoothToH1Compl (I := I) (M := M) g u) w from rfl]
   rw [smoothToH1Compl_bilin_eq_lpFunctional u w]
   rw [resolvent_inner_eq_lpFunctional]

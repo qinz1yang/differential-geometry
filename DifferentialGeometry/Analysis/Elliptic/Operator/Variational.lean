@@ -30,20 +30,12 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 variable [I.Boundaryless] [T2Space M] [CompactSpace M]
 
-noncomputable def H1ComplBilin (g : SmoothRiemannianMetric I M) :
-    H1Compl g →L[ℝ] H1Compl g →L[ℝ] ℝ :=
-  innerSL ℝ
-
-@[simp] lemma H1ComplBilin_apply (g : SmoothRiemannianMetric I M)
-    (u v : H1Compl g) :
-    H1ComplBilin (I := I) (M := M) g u v = ⟪u, v⟫_ℝ := rfl
-
-lemma H1ComplBilin_isCoercive (g : SmoothRiemannianMetric I M) :
-    IsCoercive (H1ComplBilin (I := I) (M := M) g) := by
+lemma innerSL_H1Compl_isCoercive (g : SmoothRiemannianMetric I M) :
+    IsCoercive (innerSL ℝ : H1Compl g →L[ℝ] H1Compl g →L[ℝ] ℝ) := by
   refine ⟨1, zero_lt_one, ?_⟩
   intro u
   rw [one_mul]
-  rw [show H1ComplBilin (I := I) (M := M) g u u = ⟪u, u⟫_ℝ from rfl]
+  rw [show (innerSL ℝ : H1Compl g →L[ℝ] H1Compl g →L[ℝ] ℝ) u u = ⟪u, u⟫_ℝ from rfl]
   rw [real_inner_self_eq_norm_sq]
   ring_nf
   exact le_refl _
@@ -74,12 +66,7 @@ noncomputable def lpFunctionalCLM (g : SmoothRiemannianMetric I M) :
 noncomputable def H1ComplLaxMilgramEquiv (g : SmoothRiemannianMetric I M) :
     H1Compl g ≃L[ℝ] H1Compl g :=
   IsCoercive.continuousLinearEquivOfBilin
-    (H1ComplBilin_isCoercive (I := I) (M := M) g)
-
-@[simp] lemma H1ComplLaxMilgramEquiv_apply
-    (g : SmoothRiemannianMetric I M) (u w : H1Compl g) :
-    ⟪H1ComplLaxMilgramEquiv (I := I) (M := M) g u, w⟫_ℝ = ⟪u, w⟫_ℝ :=
-  IsCoercive.continuousLinearEquivOfBilin_apply _ u w
+    (innerSL_H1Compl_isCoercive (I := I) (M := M) g)
 
 noncomputable def H1ComplRieszRepr (g : SmoothRiemannianMetric I M) :
     (H1Compl g →L[ℝ] ℝ) →L[ℝ] H1Compl g :=
@@ -123,10 +110,10 @@ theorem resolvent_bilin_eq_lpFunctional
     (g : SmoothRiemannianMetric I M)
     (f : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
     (v : H1Compl g) :
-    H1ComplBilin (I := I) (M := M) g
+    (innerSL ℝ : H1Compl g →L[ℝ] H1Compl g →L[ℝ] ℝ)
         (Laplacian.resolvent (I := I) (M := M) g f) v =
       ⟪H1ComplToLp (I := I) (M := M) g v, f⟫_ℝ := by
-  rw [H1ComplBilin_apply]
+  rw [innerSL_apply_apply]
   exact resolvent_inner_eq_lpFunctional (I := I) (M := M) g f v
 
 end Laplacian
