@@ -8371,7 +8371,6 @@ public import DifferentialGeometry.Geometry.Comparison.CommonTangentDimension
 public import DifferentialGeometry.Geometry.Comparison.CompactGeodesicCarrier
 public import DifferentialGeometry.Geometry.Comparison.CompactRecognition
 public import DifferentialGeometry.Geometry.Comparison.ComparisonRadius
-public import DifferentialGeometry.Geometry.Comparison.CompleteComparisonConsequences
 public import DifferentialGeometry.Geometry.Comparison.CompleteFourPointComparison
 public import DifferentialGeometry.Geometry.Comparison.CompleteHingeComparison
 public import DifferentialGeometry.Geometry.Comparison.ConeAntipodalGeodesic
@@ -15016,7 +15015,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ConeConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ConeExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ConeTerminalExclusion
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CrossedCapFrontier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CurvatureEscape
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CutComponent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CylinderArmSides
@@ -21004,7 +21002,6 @@ public import DifferentialGeometry.Geometry.Neck.SpatialFiniteFrontier
 public import DifferentialGeometry.Geometry.Neck.SpatialFixedRecentering
 public import DifferentialGeometry.Geometry.Neck.SpatialFreshBand
 public import DifferentialGeometry.Geometry.Neck.SpatialFrontierOrientation
-public import DifferentialGeometry.Geometry.Neck.SpatialFrontierRecentering
 public import DifferentialGeometry.Geometry.Neck.SpatialFrontierStep
 public import DifferentialGeometry.Geometry.Neck.SpatialHalfCollarSeparation
 public import DifferentialGeometry.Geometry.Neck.SpatialImageRadius
