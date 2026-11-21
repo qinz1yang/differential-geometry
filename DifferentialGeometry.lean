@@ -13256,7 +13256,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaNoncoll
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaNoncollapsedLateSelection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaNoncollapsing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaNoncollapsingDriver
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaOnly
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaOnlyClosedness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaParabolicRescaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaRescaledCurvatureFrame
@@ -13347,7 +13346,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutoffRe
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutoffRecordsOfVanishingRadius
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateDecomposition
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateEventInteriorBlowupExclusion
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateEventInteriorHamiltonIveyBlowupExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateEventInteriorHamiltonIveyBlowupExclusionWithInitialBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateEventSlabCurvatureCoefficient
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateHamiltonIveyEventSelection
