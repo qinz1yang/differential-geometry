@@ -38,11 +38,6 @@ noncomputable def extendedNormalParity (q : e.source) : Bool :=
       exact q.property⟩
   else Bool.xor (realNormalSide q.val.2) (realNormalSide (e q.val).2)
 
-theorem extendedNormalParity_of_ne_zero (q : e.source) (ht : q.val.2 ≠ 0) :
-    extendedNormalParity e hzero q =
-      Bool.xor (realNormalSide q.val.2) (realNormalSide (e q.val).2) := by
-  simp only [extendedNormalParity, dite_eq_right ht]
-
 theorem extendedNormalParity_zero (x : X) (hx : (x, 0) ∈ e.source) :
     extendedNormalParity e hzero ⟨(x, 0), hx⟩ =
       normalSideFlipAt e hzero ⟨x, hx⟩ := by
@@ -73,7 +68,7 @@ private theorem continuousAt_extendedNormalParity_zero (x : X) (hx : (x, 0) ∈ 
       have hqsub : q = ⟨(q.val.1, 0), hqsource⟩ := Subtype.ext hqeq.symm
       rw [hqsub, extendedNormalParity_zero]
       exact hparity
-    · rw [extendedNormalParity_of_ne_zero e hzero q ht]
+    · rw [extendedNormalParity, dite_eq_right ht]
       have hside := (hUsub hqU ht).2
       rw [hside, ← Bool.xor_assoc, Bool.xor_self, Bool.false_xor]
   exact continuousAt_const.congr_of_eventuallyEq heq
@@ -103,7 +98,7 @@ theorem continuous_extendedNormalParity : Continuous (extendedNormalParity e hze
     have hnear : ∀ᶠ p : e.source in 𝓝 q, p.val.2 ≠ 0 :=
       (continuous_snd.comp continuous_subtype_val).continuousAt.eventually_ne ht
     filter_upwards [hnear] with p hp
-    exact extendedNormalParity_of_ne_zero e hzero p hp
+    exact by rw [extendedNormalParity, dite_eq_right hp]; rfl
 
 end OpenPartialHomeomorph
 

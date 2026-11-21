@@ -200,7 +200,9 @@ private theorem extendedNormalParity_ambientTransitionPoint
       apply hfrange
       have hr := (C.range_iff_zero i _ ((C.chart i).map_target hi.1)).mpr hzero
       rwa [(C.chart i).right_inv hi.1] at hr
-    rw [OpenPartialHomeomorph.extendedNormalParity_of_ne_zero _ _ _ hn,
+    have hn' : ((C.ambientTransitionPoint i j ⟨a, ha⟩)).val.2 ≠ 0 := by
+      simpa [ambientTransitionPoint] using hn
+    rw [OpenPartialHomeomorph.extendedNormalParity, dite_eq_right hn',
       C.ambientParity_of_not_mem_range (some i) (some j) hfrange]
     change Bool.xor (realNormalSide ((C.chart i).symm a).2)
         (realNormalSide ((C.chart j).symm (C.chart i ((C.chart i).symm a))).2) =
