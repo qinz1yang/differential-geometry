@@ -30,6 +30,7 @@ public import Mathlib.RingTheory.Derivation.Lie
 public import Mathlib.Tactic
 public import DifferentialGeometry.Geometry.Metric.Basic
 public import DifferentialGeometry.Geometry.TensorField.Defs
+public import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus.Defs
 
 @[expose] public section
 
@@ -46,10 +47,6 @@ namespace DifferentialGeometry.Geometry
 variable {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup V] [NormedSpace ℝ V]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
-
-def riemannianCurveSpeed (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (γ : ℝ → M) (t : ℝ) : ℝ :=
-  Real.sqrt (g.inner (γ t) (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) γ t (1 : ℝ))
-    (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) γ t (1 : ℝ)))
 
 theorem riemannianCurveSpeed_nonneg (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (γ : ℝ → M) (t : ℝ) : 0 ≤ riemannianCurveSpeed g γ t := Real.sqrt_nonneg _
@@ -72,10 +69,6 @@ theorem riemannianCurveSpeed_comp (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (mfderiv 𝓘(ℝ, V) 𝓘(ℝ, E) r (v t) (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, V) v t (1 : ℝ)))
     (mfderiv 𝓘(ℝ, V) 𝓘(ℝ, E) r (v t) (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, V) v t (1 : ℝ)))) = _
   rw [hDv]
-
-def riemannianCurveELength (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
-    (γ : ℝ → M) (a b : ℝ) : ℝ≥0∞ :=
-  ∫⁻ t in Icc a b, ENNReal.ofReal (riemannianCurveSpeed g γ t)
 
 theorem riemannianCurveELength_le (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {γ : ℝ → M} {C : ℝ≥0} {a b : ℝ}

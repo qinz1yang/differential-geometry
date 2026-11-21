@@ -19534,6 +19534,7 @@ public import DifferentialGeometry.Geometry.Metric.CurveLengthReparametrization
 public import DifferentialGeometry.Geometry.Metric.CurveScaling
 public import DifferentialGeometry.Geometry.Metric.CurveSpeed
 public import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
+public import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus.Defs
 public import DifferentialGeometry.Geometry.Metric.CurveUnitReparametrization
 public import DifferentialGeometry.Geometry.Metric.CurveUnitTangent
 public import DifferentialGeometry.Geometry.Metric.CurveVariation
