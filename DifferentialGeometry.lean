@@ -22592,7 +22592,6 @@ public import DifferentialGeometry.Topology.Engulfing.Newman.Inner.NewmanInnerGe
 public import DifferentialGeometry.Topology.Engulfing.Newman.Inner.NewmanInnerIteration
 public import DifferentialGeometry.Topology.Engulfing.Newman.Inner.NewmanInnerModel
 public import DifferentialGeometry.Topology.Engulfing.Newman.Inner.NewmanInnerPreparation
-public import DifferentialGeometry.Topology.Engulfing.Newman.Inner.NewmanInnerStep
 public import DifferentialGeometry.Topology.Engulfing.Newman.Membrane.NewmanAssignedCharts
 public import DifferentialGeometry.Topology.Engulfing.Newman.Membrane.NewmanExpansion
 public import DifferentialGeometry.Topology.Engulfing.Newman.Membrane.NewmanLocalAttachment
@@ -22603,8 +22602,6 @@ public import DifferentialGeometry.Topology.Engulfing.Newman.Membrane.NewmanMemb
 public import DifferentialGeometry.Topology.Engulfing.Newman.Membrane.NewmanRefinementTransport
 public import DifferentialGeometry.Topology.Engulfing.Newman.Protected.NewmanLocalSaturation
 public import DifferentialGeometry.Topology.Engulfing.Newman.Protected.NewmanProtectedComplex
-public import DifferentialGeometry.Topology.Engulfing.Newman.Protected.NewmanProtectedModel
-public import DifferentialGeometry.Topology.Engulfing.Newman.Protected.NewmanProtectedStep
 public import DifferentialGeometry.Topology.Engulfing.Newman.Protected.NewmanQuotient
 public import DifferentialGeometry.Topology.Engulfing.Newman.Protected.NewmanQuotientData
 public import DifferentialGeometry.Topology.Engulfing.Newman.Protected.NewmanSaturatedProblem
