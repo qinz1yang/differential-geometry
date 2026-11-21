@@ -26583,7 +26583,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.Relative
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ReplacementDisk
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ResolvedCellNormal
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
-public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularSetChartGerm
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularSetLocalModel
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularSetOfCell
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularSetOfCrossing
