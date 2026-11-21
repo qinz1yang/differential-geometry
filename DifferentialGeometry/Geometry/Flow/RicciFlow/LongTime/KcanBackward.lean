@@ -106,7 +106,7 @@ theorem exists_local_backward_limit_at_slab_end_of_trace_chains_kcan
           (F.map n (xW m : Pl.M)).val))⁻¹,
         Nonempty (BackwardPointTrace (H (f n)).toHistory first (Fin.last (H (f n)).eventCount)
           (Fin.le_last first) z))
-    {D : ℝ} (_hD : 0 ≤ D)
+    {D : ℝ}
     (hnear : ∀ m n : ℕ, m ≤ n →
       riemannianEDistOf (scaleMetric ((A (f n)).flow.scalar (time (f n)) (x (f n)).val)
           (zero_lt_one.trans_le (hQ (f n)))
@@ -341,7 +341,7 @@ theorem exists_local_backward_limit_at_slab_end_of_eventual_traces_kcan
           (F.map n (xW m : Pl.M)).val))⁻¹,
         Nonempty (BackwardPointTrace (H (f n)).toHistory first (Fin.last (H (f n)).eventCount)
           (Fin.le_last first) z))
-    {D : ℝ} (hD : 0 ≤ D)
+    {D : ℝ}
     (hnear : ∀ m, ∀ᶠ n in atTop,
       riemannianEDistOf (scaleMetric ((A (f n)).flow.scalar (time (f n)) (x (f n)).val)
           (zero_lt_one.trans_le (hQ (f n)))
@@ -390,7 +390,7 @@ theorem exists_local_backward_limit_at_slab_end_of_eventual_traces_kcan
   exact exists_local_backward_limit_at_slab_end_of_trace_chains_kcan
     H time A hinit hs Ctime q hq hderiv hfinal x hQ hqQ hPhi hpinch hpinchFinal hκ ha₀ hKv
     hvw hW (hf.comp hψ) Pl (F.compSubseq ψ hψ) (M.compSubseq ψ hψ) hcan' W xW hR₀ hQW
-    hQWlim hcompactW hθ₂ (fun m n hmn => (hN m (ψ n) (hNψ m n hmn)).1) hD
+    hQWlim hcompactW hθ₂ (fun m n hmn => (hN m (ψ n) (hNψ m n hmn)).1)
     (fun m n hmn => (hN m (ψ n) (hNψ m n hmn)).2)
 
 end DifferentialGeometry.RicciFlow.LongTime

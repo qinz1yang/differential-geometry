@@ -219,7 +219,7 @@ theorem slab_punctured_cone_end_exclusion_of_trace_chains_kcan
       hinit hs Ctime q hq hderiv hfinal x hQ hqQ hPhi hpinch hpinchFinal hκ ha₀
       hKv hvw hW (eps := eps) (C1 := C1) (C2 := C2) hf Pl F M hcanonical W xW' hR₀
       (fun n => (hN' n).1) hQW' hcompactW
-      hθ₂ (fun m => htrace (m + N)) (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hrhoP)
+      hθ₂ (fun m => htrace (m + N))
       (fun m => eventually_atTop.mpr ⟨φ m, fun n hn => hφnear m n hn⟩)
   have : IsManifold ThreeModel 1 P₂.M := IsManifold.of_le (n := ∞) (by decide)
   have : IsManifold ThreeModel 1 ↥V := IsManifold.of_le (n := ∞) (by decide)
