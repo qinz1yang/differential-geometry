@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformLocalCurvatureDerivativeBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckRayLimit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeFromRegularSlices
 
 @[expose] public section
 
