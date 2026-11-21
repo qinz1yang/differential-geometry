@@ -68,6 +68,29 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
+theorem continuousAt
+    [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
+    {g : SmoothRiemannianMetric I M} {p : M} {gamma : ℝ → M}
+    (hgamma : IsMinimizingRay (I := I) g p gamma)
+    {t : ℝ} (ht : 0 ≤ t) :
+    ContinuousAt gamma t :=
+  (hgamma.isGeodesicOn.hasGeodesicEquationAt ht).continuousAt
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
+    [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
+theorem continuousOn
+    [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
+    {g : SmoothRiemannianMetric I M} {p : M} {gamma : ℝ → M}
+    (hgamma : IsMinimizingRay (I := I) g p gamma) :
+    ContinuousOn gamma (Set.Ici 0) :=
+  hgamma.isGeodesicOn.continuousOn
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
+    [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
 theorem edist_eq
     [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
     {g : SmoothRiemannianMetric I M} {p : M} {gamma : ℝ → M}
