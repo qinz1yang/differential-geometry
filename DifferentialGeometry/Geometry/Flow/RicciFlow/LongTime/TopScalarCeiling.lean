@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.Protection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitTrace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RicciLowerBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
 
 @[expose] public section
 
