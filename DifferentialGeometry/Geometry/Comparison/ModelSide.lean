@@ -2,6 +2,10 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Arcosh
 public import DifferentialGeometry.Geometry.Comparison.ModelAngle
+public import Mathlib.Topology.UniformSpace.HeineCantor
+public import Mathlib.Topology.MetricSpace.Pseudo.Constructions
+public import DifferentialGeometry.Geometry.Comparison.AngleShortening
+public import Mathlib.Topology.Bases
 
 @[expose] public section
 
@@ -194,3 +198,184 @@ theorem tendsto_modelSideNegCurvature {I : Type*} {l : Filter I}
       hlog.div_const (sqrt κ)
 
 end DifferentialGeometry.Geometry.Comparison.Toponogov
+
+section
+
+set_option autoImplicit false
+
+open Set Filter Real Metric Topology
+
+namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+
+theorem exists_uniform_modelSideNegCurvature_near_sum
+    {κ L η : ℝ} (hκ : 0 ≤ κ) (hη : 0 < η) :
+    ∃ δ : ℝ, 0 < δ ∧ ∀ a b θ : ℝ,
+      a ∈ Icc (0 : ℝ) L → b ∈ Icc (0 : ℝ) L → θ ∈ Icc (0 : ℝ) Real.pi →
+      |θ - Real.pi| < δ → |modelSideNegCurvature κ a b θ - (a + b)| < η := by
+  let K : Set (ℝ × ℝ × ℝ) := Icc (0 : ℝ) L ×ˢ (Icc (0 : ℝ) L ×ˢ Icc (0 : ℝ) Real.pi)
+  let f : ℝ × ℝ × ℝ → ℝ := fun z => modelSideNegCurvature κ z.1 z.2.1 z.2.2
+  have hK : IsCompact K := isCompact_Icc.prod (isCompact_Icc.prod isCompact_Icc)
+  have hf : ContinuousOn f K := by
+    intro z hz
+    have hcont : ContinuousAt f z :=
+      tendsto_modelSideNegCurvature hκ continuous_fst.continuousAt.tendsto
+        (continuous_fst.comp continuous_snd).continuousAt.tendsto
+        (continuous_snd.comp continuous_snd).continuousAt.tendsto hz.1.1 hz.2.1.1
+    exact hcont.continuousWithinAt
+  obtain ⟨δ, hδ, hd⟩ := Metric.uniformContinuousOn_iff.mp
+    (hK.uniformContinuousOn_of_continuous hf) η hη
+  refine ⟨δ, hδ, ?_⟩
+  intro a b θ ha hb hθ hclose
+  have hdist : dist (a, b, θ) (a, b, Real.pi) < δ := by
+    simp only [Prod.dist_eq, dist_self, Real.dist_eq, max_lt_iff]
+    exact ⟨hδ, hδ, hclose⟩
+  have h := hd (a, b, θ) ⟨ha, hb, hθ⟩ (a, b, Real.pi)
+    ⟨ha, hb, pi_nonneg, le_rfl⟩ hdist
+  change |modelSideNegCurvature κ a b θ - modelSideNegCurvature κ a b Real.pi| < η at h
+  rwa [modelSideNegCurvature_pi hκ ha.1 hb.1] at h
+
+theorem tendsto_modelSideNegCurvature_deficit_of_angle_pi
+    {I : Type*} {l : Filter I} {a b θ : I → ℝ} {κ L : ℝ} (hκ : 0 ≤ κ)
+    (hbound : ∀ᶠ i in l, a i ∈ Icc (0 : ℝ) L ∧ b i ∈ Icc (0 : ℝ) L ∧
+      θ i ∈ Icc (0 : ℝ) Real.pi) (hθ : Tendsto θ l (𝓝 Real.pi)) :
+    Tendsto (fun i => a i + b i - modelSideNegCurvature κ (a i) (b i) (θ i)) l (𝓝 0) := by
+  apply Metric.tendsto_nhds.mpr
+  intro η hη
+  obtain ⟨δ, hδ, hd⟩ := exists_uniform_modelSideNegCurvature_near_sum (L := L) hκ hη
+  have hsmall := Metric.tendsto_nhds.mp hθ δ hδ
+  filter_upwards [hbound, hsmall] with i hi hclose
+  rw [Real.dist_eq, sub_zero, abs_sub_comm]
+  apply hd (a i) (b i) (θ i) hi.1 hi.2.1 hi.2.2
+  simpa only [Real.dist_eq] using hclose
+
+end DifferentialGeometry.Geometry.Comparison.Toponogov
+end
+
+section
+
+set_option autoImplicit false
+
+open Set Metric
+
+namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+
+theorem modelSideNegCurvature_point_on_side_le_dist
+    {X : Type*} [MetricSpace X] {κ : ℝ} (hκ : 0 ≤ κ) {Ω : Set X}
+    (hcomp : fourPointComparison κ Ω) {q u x z : X}
+    (hq : q ∈ Ω) (hu : u ∈ Ω) (hx : x ∈ Ω) (hz : z ∈ Ω)
+    (hparts : dist q x = dist q u + dist u x) :
+    modelSideNegCurvature κ (dist q u) (dist q z)
+      (comparisonAngleNegCurvature κ (dist q x) (dist q z) (dist x z)) ≤ dist u z := by
+  by_cases huq : u = q
+  · subst u
+    rw [dist_self, modelSideNegCurvature_zero_left hκ dist_nonneg]
+  by_cases hzq : z = q
+  · subst z
+    rw [dist_self, modelSideNegCurvature_zero_right hκ dist_nonneg, dist_comm u q]
+  have ha : 0 < dist q u := dist_pos.mpr (Ne.symm huq)
+  have hb : 0 < dist q z := dist_pos.mpr (Ne.symm hzq)
+  have hangle := comparisonAngleNegCurvature_le_of_shortening_left hκ hcomp hq hu hx hz ha hzq hparts
+  have hlo := abs_dist_sub_le u z q
+  rw [dist_comm u q, dist_comm z q] at hlo
+  have hhi := dist_triangle u q z
+  rw [dist_comm u q] at hhi
+  calc
+    modelSideNegCurvature κ (dist q u) (dist q z)
+        (comparisonAngleNegCurvature κ (dist q x) (dist q z) (dist x z)) ≤
+      modelSideNegCurvature κ (dist q u) (dist q z)
+        (comparisonAngleNegCurvature κ (dist q u) (dist q z) (dist u z)) :=
+      modelSideNegCurvature_mono_angle hκ ha.le hb.le
+        (comparisonAngleNegCurvature_mem_Icc _ _ _ _).1
+        (comparisonAngleNegCurvature_mem_Icc _ _ _ _).2 hangle
+    _ = dist u z := modelSideNegCurvature_comparisonAngle hκ ha hb hlo hhi
+
+end DifferentialGeometry.Geometry.Comparison.Toponogov
+end
+
+section
+
+set_option autoImplicit false
+
+open Set Filter Topology
+
+namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+
+theorem comparisonAngleNegCurvature_mul_scale {κ t : ℝ} (hκ : 0 ≤ κ)
+    (ht : 0 < t) (a b c : ℝ) :
+    comparisonAngleNegCurvature κ (a * t) (b * t) c =
+      comparisonAngleNegCurvature (κ * t ^ 2) a b (c / t) := by
+  by_cases hk : κ = 0
+  · subst κ
+    simp only [zero_mul, comparisonAngleNegCurvature_zero]
+    have hcancel : t * (c / t) = c := by field_simp
+    simpa only [mul_comm t a, mul_comm t b, hcancel] using
+      comparisonAngle_scale a b (c / t) ht
+  · have hkt : κ * t ^ 2 ≠ 0 := mul_ne_zero hk (pow_ne_zero _ ht.ne')
+    have hs : Real.sqrt (κ * t ^ 2) = Real.sqrt κ * t := by
+      rw [Real.sqrt_mul hκ, Real.sqrt_sq ht.le]
+    have hcancel : Real.sqrt κ * t * (c / t) = Real.sqrt κ * c := by
+      field_simp
+    simp only [comparisonAngleNegCurvature, ite_eq_right hk, ite_eq_right hkt, hs,
+      hcancel]
+    simp only [mul_assoc, mul_left_comm, mul_comm]
+
+theorem dist_div_tendsto_of_joint_comparisonAngle
+    {X : Type*} [MetricSpace X] {κ R S α : ℝ}
+    (hκ : 0 ≤ κ) (hR : 0 < R) (hS : 0 < S)
+    (p : X) (γ β : ℝ → X)
+    (hγrad : ∀ s ∈ Ioc 0 R, dist p (γ s) = s)
+    (hβrad : ∀ s ∈ Ioc 0 S, dist p (β s) = s)
+    (hangle : Tendsto (fun z : ℝ × ℝ =>
+      comparisonAngleNegCurvature κ z.1 z.2 (dist (γ z.1) (β z.2)))
+      (𝓝[>] (0 : ℝ) ×ˢ 𝓝[>] (0 : ℝ)) (𝓝 α))
+    {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
+    Tendsto (fun t : ℝ => dist (γ (a * t)) (β (b * t)) / t)
+      (𝓝[>] (0 : ℝ))
+      (𝓝 (Real.sqrt (a ^ 2 + b ^ 2 - 2 * a * b * Real.cos α))) := by
+  have htpos : ∀ᶠ t : ℝ in 𝓝[>] (0 : ℝ), 0 < t := self_mem_nhdsWithin
+  have htzero : Tendsto (fun t : ℝ => t) (𝓝[>] (0 : ℝ)) (𝓝 (0 : ℝ)) :=
+    tendsto_nhdsWithin_of_tendsto_nhds tendsto_id
+  have hatzero : Tendsto (fun t : ℝ => a * t) (𝓝[>] (0 : ℝ)) (𝓝 (0 : ℝ)) := by
+    simpa using tendsto_const_nhds.mul htzero
+  have hbtzero : Tendsto (fun t : ℝ => b * t) (𝓝[>] (0 : ℝ)) (𝓝 (0 : ℝ)) := by
+    simpa using tendsto_const_nhds.mul htzero
+  have hat : Tendsto (fun t : ℝ => a * t) (𝓝[>] (0 : ℝ)) (𝓝[>] (0 : ℝ)) :=
+    tendsto_nhdsWithin_iff.mpr ⟨hatzero, htpos.mono (fun _ ht => mul_pos ha ht)⟩
+  have hbt : Tendsto (fun t : ℝ => b * t) (𝓝[>] (0 : ℝ)) (𝓝[>] (0 : ℝ)) :=
+    tendsto_nhdsWithin_iff.mpr ⟨hbtzero, htpos.mono (fun _ ht => mul_pos hb ht)⟩
+  have hsmall : ∀ᶠ t : ℝ in 𝓝[>] (0 : ℝ), a * t ∈ Ioc 0 R ∧ b * t ∈ Ioc 0 S := by
+    filter_upwards [htpos, hatzero.eventually (gt_mem_nhds hR),
+      hbtzero.eventually (gt_mem_nhds hS)] with t ht haR hbS
+    exact ⟨⟨mul_pos ha ht, haR.le⟩, ⟨mul_pos hb ht, hbS.le⟩⟩
+  let d : ℝ → ℝ := fun t => dist (γ (a * t)) (β (b * t)) / t
+  have hbound : ∀ᶠ t : ℝ in 𝓝[>] (0 : ℝ), d t ∈ Icc |a - b| (a + b) := by
+    filter_upwards [htpos, hsmall] with t ht hsmallt
+    have hg := hγrad _ hsmallt.1
+    have hb' := hβrad _ hsmallt.2
+    have hlo := abs_dist_sub_le (γ (a * t)) (β (b * t)) p
+    rw [dist_comm _ p, dist_comm _ p, hg, hb', ← sub_mul, abs_mul,
+      abs_of_pos ht] at hlo
+    have hup := dist_triangle (γ (a * t)) p (β (b * t))
+    rw [dist_comm _ p, hg, hb', ← add_mul] at hup
+    exact ⟨(le_div_iff₀ ht).mpr hlo, (div_le_iff₀ ht).mpr hup⟩
+  apply isCompact_Icc.tendsto_nhds_of_unique_mapClusterPt hbound
+  intro c hc hcluster
+  obtain ⟨τ, hdτ, hτ⟩ := hcluster.exists_seq_tendsto
+  have hτzero := htzero.comp hτ
+  have hkτ : Tendsto (fun i => κ * (τ i) ^ 2) atTop (𝓝 (0 : ℝ)) := by
+    simpa using tendsto_const_nhds.mul (hτzero.pow 2)
+  have hmodel := tendsto_comparisonAngleNegCurvature_zero hkτ tendsto_const_nhds
+    tendsto_const_nhds hdτ (Filter.Eventually.of_forall (fun i => mul_nonneg hκ (sq_nonneg _))) ha hb
+  have hactual := (hangle.comp (hat.prodMk hbt)).comp hτ
+  have hscaled : Tendsto (fun i => comparisonAngleNegCurvature (κ * (τ i) ^ 2) a b
+      (dist (γ (a * τ i)) (β (b * τ i)) / τ i)) atTop (𝓝 α) := by
+    apply hactual.congr'
+    filter_upwards [hτ.eventually htpos] with i hi
+    exact comparisonAngleNegCurvature_mul_scale hκ hi a b _
+  have heq : comparisonAngle a b c = α := tendsto_nhds_unique hmodel hscaled
+  have hinv := modelSideNegCurvature_comparisonAngle (κ := 0) (by rfl : (0 : ℝ) ≤ 0)
+    ha hb hc.1 hc.2
+  simpa only [comparisonAngleNegCurvature_zero, heq, modelSideNegCurvature, ite_true] using hinv.symm
+
+end DifferentialGeometry.Geometry.Comparison.Toponogov
+end
