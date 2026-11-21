@@ -8626,7 +8626,6 @@ public import DifferentialGeometry.Geometry.Comparison.FactorRecognition
 public import DifferentialGeometry.Geometry.Comparison.FarPoint
 public import DifferentialGeometry.Geometry.Comparison.FiniteAnglePattern
 public import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalAntipodalDirections
-public import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalCovering
 public import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalDirectionDichotomy
 public import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalDirections
 public import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalPiDirections
@@ -8700,7 +8699,6 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowMarg
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowMonotone
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalLineBundle
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalParam
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalParamApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalParamBundle
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalParamBundleApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalParamFrame
@@ -8743,14 +8741,12 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveFootPoint
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveGeneralConcavity
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveGeneralShift
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveHinge
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveInteriorRays
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveMaximalSet
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveOpenCore
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveOrthogonalShift
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveRayExhaustion
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveSteps
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrder
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrderApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrderImage
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrderManifold
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrderManifoldApplications
@@ -8761,7 +8757,6 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulBaseSheet
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulBaseSurface
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulBaseTube
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulBaseUnitNormal
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrier
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierBase
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierBaseApplications
@@ -8799,7 +8794,6 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShif
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftRegularity
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftRiccati
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftRiccatiApplications
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftStartBound
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TubeHalfBandGluing
 public import DifferentialGeometry.Geometry.Comparison.FiniteSubgroupFixedPoint
 public import DifferentialGeometry.Geometry.Comparison.FourPoint
