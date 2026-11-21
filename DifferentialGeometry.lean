@@ -14624,8 +14624,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionDistanceControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionDriver
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionDriverResidualDefinitions
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionDriverResidualFromRecentCutoff
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionDriverResidualReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionDriverWithKappaSeedSupply
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionExistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionExtension
