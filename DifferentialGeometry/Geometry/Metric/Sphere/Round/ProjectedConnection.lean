@@ -70,20 +70,6 @@ omit [FiniteDimensional ℝ E] in
   simp only [dInclEquiv, LinearEquiv.coe_toContinuousLinearEquiv']
   rfl
 
-omit [FiniteDimensional ℝ E] in
-theorem dInclField_add (Y Y' : ∀ x : sphere (0 : E) 1, TangentSpace (𝓡 n) x) :
-    dInclField (n := n) (Y + Y') = dInclField (n := n) Y + dInclField (n := n) Y' := by
-  funext y
-  simp only [dInclField, Pi.add_apply, map_add]
-
-omit [FiniteDimensional ℝ E] in
-theorem dInclField_smul (g : sphere (0 : E) 1 → ℝ)
-    (Y : ∀ x : sphere (0 : E) 1, TangentSpace (𝓡 n) x) :
-    dInclField (n := n) (g • Y) = g • dInclField (n := n) Y := by
-  funext y
-  change dIncl (n := n) y (g y • Y y) = g y • dIncl (n := n) y (Y y)
-  exact map_smul _ _ _
-
 noncomputable def ambDeriv (Y : ∀ x : sphere (0 : E) 1, TangentSpace (𝓡 n) x)
     (x : sphere (0 : E) 1) : TangentSpace (𝓡 n) x →L[ℝ] E :=
   mvfderiv (𝓡 n) (dInclField (n := n) Y) x
@@ -105,7 +91,11 @@ theorem ambDeriv_add {Y Y' : ∀ x : sphere (0 : E) 1, TangentSpace (𝓡 n) x} 
   have h : ambDeriv (n := n) (Y + Y') x = ambDeriv (n := n) Y x + ambDeriv (n := n) Y' x := by
     have h0 := mvfderiv_add (dInclField_mdifferentiableAt (n := n) hY)
       (dInclField_mdifferentiableAt (n := n) hY')
-    rw [← dInclField_add] at h0
+    have hd : dInclField (n := n) (Y + Y') =
+        dInclField (n := n) Y + dInclField (n := n) Y' := by
+      funext y
+      simp only [dInclField, Pi.add_apply, map_add]
+    rw [← hd] at h0
     exact h0
   rw [h, add_apply]
 
@@ -120,7 +110,11 @@ theorem ambDeriv_smul {Y : ∀ x : sphere (0 : E) 1, TangentSpace (𝓡 n) x}
           (mvfderiv (𝓡 n) g x v) • dInclField (n := n) Y x := by
   have key := DFunLike.congr_fun
     (mvfderiv_smul hg (dInclField_mdifferentiableAt (n := n) hY)) v
-  rw [← dInclField_smul] at key
+  have hd : dInclField (n := n) (g • Y) = g • dInclField (n := n) Y := by
+    funext y
+    change dIncl (n := n) y (g y • Y y) = g y • dIncl (n := n) y (Y y)
+    exact map_smul _ _ _
+  rw [← hd] at key
   change mvfderiv (𝓡 n) (dInclField (n := n) (g • Y)) x v =
     g x • mvfderiv (𝓡 n) (dInclField (n := n) Y) x v +
       mvfderiv (𝓡 n) g x v • dInclField (n := n) Y x
