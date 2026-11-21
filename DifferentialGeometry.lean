@@ -14270,7 +14270,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitVo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitVolumeLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitWithCkCloseEmbedding
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickPartModelFamily
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickPartModelFamilyOfRefinedCharts
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickPartModelFamilyOfThickening
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickPartModelFamilyWithStableThickness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickPreimage
