@@ -8333,7 +8333,6 @@ public import DifferentialGeometry.Geometry.Comparison.ConeComparisonAngle
 public import DifferentialGeometry.Geometry.Comparison.ConeExclusion
 public import DifferentialGeometry.Geometry.Comparison.ConeLineCoordinate
 public import DifferentialGeometry.Geometry.Comparison.ConeSecantLift
-public import DifferentialGeometry.Geometry.Comparison.ConeSineInterpolation
 public import DifferentialGeometry.Geometry.Comparison.ConeSphericalComparison
 public import DifferentialGeometry.Geometry.Comparison.ConjugateRadius
 public import DifferentialGeometry.Geometry.Comparison.ConsistentEndpointDirections
@@ -8643,7 +8642,6 @@ public import DifferentialGeometry.Geometry.Comparison.GermCurvatureIndependence
 public import DifferentialGeometry.Geometry.Comparison.GermDistanceAsymptotic
 public import DifferentialGeometry.Geometry.Comparison.GlobalOneDimensionalModels
 public import DifferentialGeometry.Geometry.Comparison.GlobalPolynomialCovering
-public import DifferentialGeometry.Geometry.Comparison.GlobalSphericalComparison
 public import DifferentialGeometry.Geometry.Comparison.GlobalSphericalDirections
 public import DifferentialGeometry.Geometry.Comparison.GoodAnnulusConeScaleRiemannianApplications
 public import DifferentialGeometry.Geometry.Comparison.GradientLipschitz
@@ -8942,7 +8940,6 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.SpatialNeckAmbientTo
 public import DifferentialGeometry.Geometry.Comparison.Soul.TubeDistance
 public import DifferentialGeometry.Geometry.Comparison.Soul.UniformCollarDirections
 public import DifferentialGeometry.Geometry.Comparison.SpatialNeckSeparation
-public import DifferentialGeometry.Geometry.Comparison.SphericalAngleShortening
 public import DifferentialGeometry.Geometry.Comparison.SphericalFourPointComparison
 public import DifferentialGeometry.Geometry.Comparison.SphericalModelAngle
 public import DifferentialGeometry.Geometry.Comparison.Splitting.AffineFlowIsometry
