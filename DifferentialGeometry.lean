@@ -19123,7 +19123,6 @@ public import DifferentialGeometry.Geometry.Metric.CloudCutoffSequence
 public import DifferentialGeometry.Geometry.Metric.CloudDisplacementJets
 public import DifferentialGeometry.Geometry.Metric.CloudGateApplications
 public import DifferentialGeometry.Geometry.Metric.CloudGateTubeRow
-public import DifferentialGeometry.Geometry.Metric.CloudGateTubeRowApplications
 public import DifferentialGeometry.Geometry.Metric.CloudManifold
 public import DifferentialGeometry.Geometry.Metric.CloudManifoldAdjustment
 public import DifferentialGeometry.Geometry.Metric.CloudManifoldAdjustmentChain
@@ -19143,11 +19142,9 @@ public import DifferentialGeometry.Geometry.Metric.CloudPrunedPlanes
 public import DifferentialGeometry.Geometry.Metric.CloudRows
 public import DifferentialGeometry.Geometry.Metric.CloudSmoothInterpolant
 public import DifferentialGeometry.Geometry.Metric.CloudSmoothingModulusRow
-public import DifferentialGeometry.Geometry.Metric.CloudSmoothingModulusRowApplications
 public import DifferentialGeometry.Geometry.Metric.CloudSpectralJets
 public import DifferentialGeometry.Geometry.Metric.CloudSpectralOrthogonalSpan
 public import DifferentialGeometry.Geometry.Metric.CloudSpectralRow
-public import DifferentialGeometry.Geometry.Metric.CloudSpectralRowApplications
 public import DifferentialGeometry.Geometry.Metric.CloudStageApplications
 public import DifferentialGeometry.Geometry.Metric.CloudStageBinding
 public import DifferentialGeometry.Geometry.Metric.CloudStagePreservation
