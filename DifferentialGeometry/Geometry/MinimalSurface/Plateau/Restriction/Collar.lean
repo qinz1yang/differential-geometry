@@ -12,7 +12,7 @@ open Set Filter Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Topology DifferentialGeometry.Geometry
 open scoped Topology ContDiff Manifold NNReal ENNReal
 
-namespace IMS03Embeddedness
+namespace DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness
 
 theorem morrey_exists_concentric_restrictions_surrounding_collisions
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -93,4 +93,4 @@ theorem morrey_exists_concentric_restrictions_surrounding_collisions
         (show ‖(diskBoundary θ : ℂ)‖ = 1 from Circle.norm_coe _), mul_one]
     exact (ne_of_lt hw) hnorm
 
-end IMS03Embeddedness
+end DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness

@@ -33,7 +33,7 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
-theorem IMS03Embeddedness.morrey_seam_projection_and_split
+theorem DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.morrey_seam_projection_and_split
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
     {u : C(closedDisk, M)} (hu : IsMorreyDisk g γ u)
     (QOriginal : ℂ → M) (hQ : SmoothDiskExtension (E := E) u QOriginal)

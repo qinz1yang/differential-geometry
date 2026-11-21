@@ -290,7 +290,7 @@ theorem morrey_image_germs_eq_of_regular_interior_collision_limit
 
 end CuspIncompressibility
 
-namespace IMS03Embeddedness
+namespace DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness
 
 theorem morrey_coincident_germ_pairs_isClosed
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -385,4 +385,4 @@ theorem morrey_coincident_germ_pairs_isClosed
       (hrankInterior _ ha) (hrankInterior _ hb) hα hβ hgerms
   exact (hdisk _ ha).trans (hgerm.trans (hdisk _ hb).symm)
 
-end IMS03Embeddedness
+end DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness

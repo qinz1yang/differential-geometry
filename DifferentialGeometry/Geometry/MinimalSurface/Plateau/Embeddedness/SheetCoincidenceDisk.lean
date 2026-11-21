@@ -124,7 +124,7 @@ theorem coincidentGermPairs_eq_empty [T2Space M]
     (fun z hz => hrank z (Metric.sphere_subset_closedBall hz)) hseparate
   exact coincidentGermPairs_eq_empty_of_isClosed hQ hrank
     ⟨diskBoundary 0, hboundary 0⟩
-    (IMS03Embeddedness.morrey_coincident_germ_pairs_isClosed hq hγ hd3 hQ hrank hseparate)
+    (MinimalSurface.Plateau.Embeddedness.morrey_coincident_germ_pairs_isClosed hq hγ hd3 hQ hrank hseparate)
 
 theorem no_open_sheet_coincidence_morrey [T2Space M]
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
