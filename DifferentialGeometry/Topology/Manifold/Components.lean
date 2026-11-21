@@ -61,10 +61,6 @@ theorem finite_components : Finite (ConnectedComponents M.Carrier) := by
   let := ChartedSpace.locallyConnectedSpace (EuclideanSpace ℝ (Fin n)) M.Carrier
   infer_instance
 
-theorem isEmpty_components_iff :
-    IsEmpty (ConnectedComponents M.Carrier) ↔ IsEmpty M.Carrier :=
-  ConnectedComponents.isEmpty_iff_isEmpty
-
 def componentOpen (C : ConnectedComponents M.Carrier) : Opens M.Carrier :=
   ⟨componentSet M C, isOpen_componentSet M C⟩
 
@@ -74,10 +70,6 @@ theorem componentOpen_coe (C : ConnectedComponents M.Carrier) :
 
 def componentInclusion (C : ConnectedComponents M.Carrier) : componentOpen M C → M.Carrier :=
   Subtype.val
-
-theorem componentInclusion_contMDiff (C : ConnectedComponents M.Carrier) :
-    ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ (componentInclusion M C) :=
-  contMDiff_subtype_val
 
 theorem componentInclusion_mfderiv_bijective (C : ConnectedComponents M.Carrier)
     (x : componentOpen M C) :
