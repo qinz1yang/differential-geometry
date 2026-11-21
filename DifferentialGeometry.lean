@@ -27172,6 +27172,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ModelSlideLong
 public import DifferentialGeometry.Topology.PiecewiseLinear.ModelTorusTraceCarrying
 public import DifferentialGeometry.Topology.PiecewiseLinear.ModelTraceTransport
 public import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain
+public import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain.Defs
 public import DifferentialGeometry.Topology.PiecewiseLinear.MouthConnectivity
 public import DifferentialGeometry.Topology.PiecewiseLinear.NeighborhoodContractiblePolygon
 public import DifferentialGeometry.Topology.PiecewiseLinear.NeighborhoodCycle

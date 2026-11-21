@@ -12,6 +12,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ComponentComplex
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalDiagram
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.LemmaThree
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldApproximation
+public import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain.Defs
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralGraph
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialApproximation
 
@@ -143,19 +144,7 @@ def PLGraphEmbeddingApproximation : Prop :=
       Topology.IsEmbedding (U.domRestrict h) →
     ∀ ε : ℝ, 0 < ε →
       ∃ (T L' : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))),
-        T.faces.Finite ∧
-        IsSubdivision L' L ∧
-        L'.faces ⊆ T.faces ∧
-        IsCombinatorialManifoldWithBoundary 3 T ∧
-        T.space ∈ nhdsSet L.space ∧
-        IsCombinatorialManifoldWithBoundary 3 (derivedNeighborhood T L') ∧
-        (derivedNeighborhood T L').space ∈ nhdsSet L.space ∧
-        (derivedNeighborhood T L').space ⊆ U ∧
-        ∃ f : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3),
-          IsPLHomeomorphOn f (derivedNeighborhood T L').space
-            (f '' (derivedNeighborhood T L').space) ∧
-          f '' (derivedNeighborhood T L').space ∈ nhdsSet (h '' L.space) ∧
-          ∀ x ∈ (derivedNeighborhood T L').space, dist (f x) (h x) < ε
+        PLGraphEmbeddingApproximation.conclusion L U h ε T L'
 
 open Classical in
 theorem PLGraphEmbeddingApproximation.applies_to_tetrahedron_oneSkeleton (h331 : PLGraphEmbeddingApproximation) :
@@ -265,11 +254,6 @@ open _root_.Topology
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-def IsPLAnnulusWithEnds (X J₀ J₁ : Set E3) : Prop :=
-  ∃ (J : Set E3) (ρ : E3 × ℝ → E3), IsPLSphere 1 J ∧
-    IsPLHomeomorphOn ρ (J ×ˢ Icc (0 : ℝ) 1) X ∧
-    J₀ = ρ '' (J ×ˢ {(0 : ℝ)}) ∧ J₁ = ρ '' (J ×ˢ {(1 : ℝ)})
-
 def SeparationPreservingAnnularSplit : Prop :=
   ∀ (M H K C Δ D₁ D₂ Ω : Set E3) (r r₁ r₂ : (Fin 3 → ℝ) → E3),
     IsOpen M → IsConnected M → H ⊆ M → K ⊆ M → Disjoint H K →
@@ -283,14 +267,7 @@ def SeparationPreservingAnnularSplit : Prop :=
     Δ ⊆ D₁ \ r₁ '' stdSimplexBoundary 2 → Δ ⊆ D₂ \ r₂ '' stdSimplexBoundary 2 →
     IsOpen Ω → Δ ⊆ Ω → Ω ⊆ M → Disjoint Ω (H ∪ K) →
     ∃ (C' A₁ Δ₁ J₁ : Set E3) (r' : (Fin 3 → ℝ) → E3),
-      IsClosed (((↑) : M → E3) ⁻¹' C') ∧ C' ⊆ M ∧
-      Separates (((↑) : M → E3) ⁻¹' C') (((↑) : M → E3) ⁻¹' H) (((↑) : M → E3) ⁻¹' K) ∧
-      C' \ Ω = C \ Ω ∧ D₂ ⊆ C' ∧
-      IsPLAnnulusWithEnds A₁ (r '' stdSimplexBoundary 2) J₁ ∧ A₁ ⊆ D₁ ∩ Ω ∧
-      A₁ ∩ Δ = r '' stdSimplexBoundary 2 ∧
-      IsPLHomeomorphOn r' (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) Δ₁ ∧ J₁ = r' '' stdSimplexBoundary 2 ∧
-      Δ₁ ⊆ Ω ∧ Δ₁ ∩ C = J₁ ∧
-      C' = (C \ (A₁ \ (r '' stdSimplexBoundary 2 ∪ J₁))) ∪ Δ₁
+      SeparationPreservingAnnularSplit.conclusion M H K C Δ D₁ D₂ Ω r C' A₁ Δ₁ J₁ r'
 
 open Classical in
 def AnnularComponentBetweenPLSpheres : Prop :=
