@@ -18226,10 +18226,8 @@ public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CoreBo
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CoreHomotopy
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CoreOpening
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Correspondence
-public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Count
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CrossSections
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Cylinder
-public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Embedding
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Ends
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.EquivariantGluing
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.GraphExtension
