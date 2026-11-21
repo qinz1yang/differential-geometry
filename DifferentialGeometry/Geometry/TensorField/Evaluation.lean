@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.TensorField.Defs
+public import DifferentialGeometry.Geometry.TensorField.Evaluation.Defs
 
 @[expose] public section
 
@@ -21,18 +22,6 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M]
-
-def tensorQuadraticForm
-    {x : M}
-    (A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
-    (v : TangentSpace I x) : Real :=
-  A (fun _ : Fin 2 => v)
-
-def tensorBilinearEval
-    {x : M}
-    (A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
-    (v w : TangentSpace I x) : Real :=
-  A (fun i : Fin 2 => if i = 0 then v else w)
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 @[simp] theorem self
@@ -75,38 +64,17 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I 1 M]
 
-noncomputable def tensor0SEvalCLM {s : ℕ} {x : M}
-    (v : Fin s → TangentSpace I x) :
-    Tensor0SSpace s I x →L[Real] Real :=
-  LinearMap.toContinuousLinearMap {
-    toFun := fun A ↦ A v
-    map_add' := by
-      intro A B
-      rfl
-    map_smul' := by
-      intro c A
-      rfl }
-
 @[simp]
 theorem tensor0SEvalCLM_apply {s : ℕ} {x : M}
     (v : Fin s → TangentSpace I x) (A : Tensor0SSpace s I x) :
     tensor0SEvalCLM (I := I) (M := M) v A = A v :=
   rfl
 
-noncomputable def tensor02EvalCLM {x : M} (v w : TangentSpace I x) :
-    Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x →L[Real] Real :=
-  tensor0SEvalCLM (I := I) (M := M) (fun i ↦ if i = 0 then v else w)
-
 @[simp]
 theorem tensor02EvalCLM_apply {x : M} (v w : TangentSpace I x)
     (A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x) :
     tensor02EvalCLM (I := I) (M := M) v w A = tensorBilinearEval (I := I) (M := M) A v w :=
   rfl
-
-noncomputable def tensor02EvalSelfCLM {x : M} (v : TangentSpace I x) :
-    StrongDual Real
-      (Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x) :=
-  tensor0SEvalCLM (I := I) (M := M) (fun _ ↦ v)
 
 @[simp]
 theorem tensor02EvalSelfCLM_apply {x : M} (v : TangentSpace I x)
