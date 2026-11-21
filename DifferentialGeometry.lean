@@ -16597,7 +16597,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.Prepa
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialStatePort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.RawPrefixFineRecordsPort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.RawSurgery
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.RawSurgery.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.ScaffoldData
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.SlabCompatibility
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.SurgeryEventControl
