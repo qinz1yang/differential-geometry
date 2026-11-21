@@ -141,9 +141,6 @@ theorem euclideanHalfSpaceProdHomeomorph_zero :
   change euclideanHalfSpaceProdCoordinates (((𝓡 2).prod (𝓡∂ 1)) (0, 0)) = 0
   rw [show ((𝓡 2).prod (𝓡∂ 1)) (0, 0) = 0 from rfl, map_zero]
 
-private instance instIsManifoldProdModel :
-    IsManifold ((𝓡 2).prod (𝓡∂ 1)) ∞ ProdModel := inferInstance
-
 theorem euclideanHalfSpaceProd_isManifold_self :
     letI := euclideanHalfSpaceProdChartedSpace ProdModel
     IsManifold (𝓡∂ 3) ∞ ProdModel :=
