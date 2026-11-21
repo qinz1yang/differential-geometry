@@ -14491,7 +14491,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalAlte
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalCurvatureBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalDefect
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalDepthExtension
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalDistanceComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalDistanceEstimate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalEventSlabDerivativeBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalFootprintSlots
