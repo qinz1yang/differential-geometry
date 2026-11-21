@@ -4939,7 +4939,6 @@ public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Basic
 public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Kernel
 public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.LinearEquivApproximation
 public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Local
-public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Lp
 public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Support
 public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.WeakDerivative
 public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.WeakPDE
