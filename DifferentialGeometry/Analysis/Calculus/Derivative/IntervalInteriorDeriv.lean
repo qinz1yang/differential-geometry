@@ -14,10 +14,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry
 
-theorem derivWithin_Icc_eq_deriv_of_mem_Ioo {f : ℝ → ℝ} {a b t : ℝ} (ht : t ∈ Ioo a b) :
-    derivWithin f (Icc a b) t = deriv f t :=
-  derivWithin_of_mem_nhds (Icc_mem_nhds ht.1 ht.2)
-
 theorem uniqueDiffWithinAt_Icc_zero_one : UniqueDiffWithinAt ℝ (Icc (0 : ℝ) 1) 0 :=
   uniqueDiffWithinAt_convex (convex_Icc 0 1)
     (by rw [interior_Icc]; exact ⟨1 / 2, by norm_num, by norm_num⟩)
