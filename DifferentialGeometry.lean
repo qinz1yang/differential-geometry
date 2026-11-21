@@ -12124,7 +12124,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnchorGradie
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnchorScalarBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnchorScalarBoundFromFineRecords
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnchorScalarBoundWithVariableThreshold
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnchorSurvivor
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnchorWindowSelection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnchoredScalarEscape
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnchoredScalarEscapeWithModelBounds
