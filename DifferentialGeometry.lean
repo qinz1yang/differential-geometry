@@ -1536,6 +1536,7 @@ public import DifferentialGeometry.Analysis.Elliptic.Regularity.Bochner.Polarise
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.Bochner.PolarisedLpSmooth
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.CauchyJets
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl.Defs
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1ComplFromDom
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.LowerOrderBounds
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.Smooth

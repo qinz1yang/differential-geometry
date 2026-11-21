@@ -2,7 +2,7 @@ module
 
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import Mathlib.MeasureTheory.Function.LpSpace.Complete
-public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl.Defs
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1ComplFromDom
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.Defs
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.ToLpChartBridge
