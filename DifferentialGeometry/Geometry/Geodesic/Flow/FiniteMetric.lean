@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Geodesic.Flow.FiniteMetric.Defs
 public import DifferentialGeometry.Geometry.Manifold.IntegralCurve.Flow
 public import DifferentialGeometry.Geometry.Geodesic.Equation.FiniteMetric
 public import DifferentialGeometry.External.TauCeti.Geometry.Manifold.MFDeriv.Curve
@@ -46,16 +47,6 @@ namespace Bundle.ContMDiffRiemannianMetric
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-def geodesicFlow {n : ℕ∞ω}
-    (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
-    (p : TangentBundle I M) (t : ℝ) : TangentBundle I M :=
-  maximalIntegralCurve g.geodesicSpray p t
-
-def geodesicFlowDomain {n : ℕ∞ω}
-    (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) :
-    Set (TangentBundle I M × ℝ) :=
-  TauCeti.maximalIntegralCurveFlowDomain g.geodesicSpray
 
 omit [I.Boundaryless] in
 theorem mem_geodesicFlowDomain_zeroSection {n : ℕ∞ω}
@@ -133,9 +124,6 @@ theorem hasMFDerivAt_geodesicFlow_proj (hr : 1 ≤ r) {p : TangentBundle I M} {t
       ContinuousLinearMap.smulRight_one_eq_toSpanSingleton,
       ContinuousLinearMap.comp_toSpanSingleton, g.mfderiv_proj_geodesicSpray]
   exact hproj.congr_mfderiv hder
-
-local instance : DifferentialGeometry.ContinuousDualEquiv E :=
-  IsCoercive.continuousDualEquivOfFiniteDimensional
 
 theorem hasDerivAt_geodesicFlow_chart
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))

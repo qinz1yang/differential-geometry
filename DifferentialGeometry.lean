@@ -18070,6 +18070,7 @@ public import DifferentialGeometry.Geometry.Geodesic.Flow.ChartPhase
 public import DifferentialGeometry.Geometry.Geodesic.Flow.CrossVectorFieldReduction
 public import DifferentialGeometry.Geometry.Geodesic.Flow.Existence
 public import DifferentialGeometry.Geometry.Geodesic.Flow.FiniteMetric
+public import DifferentialGeometry.Geometry.Geodesic.Flow.FiniteMetric.Defs
 public import DifferentialGeometry.Geometry.Geodesic.Flow.FlatPhase
 public import DifferentialGeometry.Geometry.Geodesic.Flow.ParallelField
 public import DifferentialGeometry.Geometry.Geodesic.Flow.Phase
