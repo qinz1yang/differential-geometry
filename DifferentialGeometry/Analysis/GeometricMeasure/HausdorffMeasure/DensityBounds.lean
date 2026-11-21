@@ -93,7 +93,7 @@ theorem hausdorffOuterMeasure_upperDensity_bounds
   have hfin : ∀ δ : ℝ, 0 < δ → hausdorffContentOuter n hn (ENNReal.ofReal δ) A < ∞ :=
     fun δ hδ => (hausdorffContentOuter_le_hausdorffMeasure n hn (ENNReal.ofReal_pos.mpr hδ) A).trans_lt hAfin
   filter_upwards [ae_hausdorff_dimensionalUpperDensity_le_one hn hA hAfin,
-    ae_hausdorff_content_dimensionalUpperDensity_ge_two_neg hn hA hfin] with x hxupper hxlower hxA
+    ae_hausdorff_content_dimensionalUpperDensity_ge_two_neg hn hfin] with x hxupper hxlower hxA
   exact ⟨(hxlower hxA).trans (limsup_le_limsup (Eventually.of_forall fun r =>
     ENNReal.div_le_div_right (hausdorffContentOuter_le_hausdorffMeasure n hn (by simp) _) _)),
     hxupper hxA⟩
@@ -118,13 +118,12 @@ theorem ae_dimensionalUpperDensity_hausdorff_le_one
 
 theorem ae_two_rpow_neg_le_dimensionalUpperDensity_hausdorffContent
     {X : Type*} [MetricSpace X] {n : ℝ} (hn : 0 ≤ n) {A : Set X}
-    (hA : (hausdorffOuterMeasure n hn).IsCaratheodory A)
     (hfin : ∀ δ : ℝ, 0 < δ → hausdorffContent n hn (ENNReal.ofReal δ) A < ∞) :
     ∀ᵐ x ∂hausdorffOuterMeasure (X := X) n hn,
       x ∈ A → (2 : ℝ≥0∞) ^ (-n) ≤
         dimensionalUpperDensity (hausdorffContentOuter n hn ∞) n hn A x := by
   rw [ae_iff]
   simpa only [not_imp, not_le] using
-    hausdorffOuterMeasure_upperDensity_lt_two_neg_eq_zero hn hA hfin
+    hausdorffOuterMeasure_upperDensity_lt_two_neg_eq_zero hn hfin
 
 end DifferentialGeometry.Analysis.GeometricMeasure.HausdorffMeasure

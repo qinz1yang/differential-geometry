@@ -236,7 +236,6 @@ private theorem hausdorff_eq_zero_of_uniform_content_ball_bound
 
 theorem hausdorffOuterMeasure_upperDensity_lt_two_neg_eq_zero
     {n : ℝ} (hn : 0 ≤ n) {A : Set X}
-    (_hA : (hausdorffOuterMeasure n hn).IsCaratheodory A)
     (hfin : ∀ δ : ℝ, 0 < δ → hausdorffContentOuter n hn (ENNReal.ofReal δ) A < ∞) :
     hausdorffOuterMeasure n hn {x | x ∈ A ∧
       dimensionalUpperDensity (hausdorffContentOuter n hn ∞) n hn A x < (2 : ℝ≥0∞) ^ (-n)} = 0 := by
@@ -278,11 +277,10 @@ theorem hausdorffOuterMeasure_upperDensity_lt_two_neg_eq_zero
 
 theorem hausdorffOuterMeasure_upperDensity_lt_two_neg_eq_zero_of_totallyBounded
     {n : ℝ} (hn : 0 ≤ n) {A : Set X}
-    (hA : (hausdorffOuterMeasure n hn).IsCaratheodory A)
     (hbounded : TotallyBounded A) :
     hausdorffOuterMeasure n hn {x | x ∈ A ∧
       dimensionalUpperDensity (hausdorffContentOuter n hn ∞) n hn A x < (2 : ℝ≥0∞) ^ (-n)} = 0 := by
-  apply hausdorffOuterMeasure_upperDensity_lt_two_neg_eq_zero hn hA
+  apply hausdorffOuterMeasure_upperDensity_lt_two_neg_eq_zero hn
   intro δ hδ
   exact hausdorffContent_lt_top_of_totallyBounded hn (ENNReal.ofReal_pos.mpr hδ) hbounded
 
@@ -292,7 +290,6 @@ variable [MeasurableSpace X] [BorelSpace X]
 
 theorem ae_hausdorff_content_dimensionalUpperDensity_ge_two_neg
     {n : ℝ} (hn : 0 ≤ n) {A : Set X}
-    (hA : (hausdorffOuterMeasure n hn).IsCaratheodory A)
     (hfin : ∀ δ : ℝ, 0 < δ → hausdorffContentOuter n hn (ENNReal.ofReal δ) A < ∞) :
     ∀ᵐ x ∂normalizedHausdorffMeasureReal n hn,
       x ∈ A → (2 : ℝ≥0∞) ^ (-n) ≤
@@ -300,7 +297,7 @@ theorem ae_hausdorff_content_dimensionalUpperDensity_ge_two_neg
   rw [ae_iff]
   change (normalizedHausdorffMeasureReal n hn).toOuterMeasure _ = 0
   rw [normalizedHausdorffMeasureReal_toOuterMeasure hn]
-  simpa only [not_imp, not_le] using hausdorffOuterMeasure_upperDensity_lt_two_neg_eq_zero hn hA hfin
+  simpa only [not_imp, not_le] using hausdorffOuterMeasure_upperDensity_lt_two_neg_eq_zero hn hfin
 
 end Borel
 
