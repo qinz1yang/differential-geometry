@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric.Defs
 public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.SectionalPlane
@@ -54,13 +55,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
   {n : ℕ∞ω}
-
-def pullbackCoefficients
-    (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
-    (f : E → M) (x : E) : E →L[ℝ] E →L[ℝ] ℝ :=
-  let D : E →L[ℝ] E := mfderiv 𝓘(ℝ, E) I f x
-  let B : E →L[ℝ] E →L[ℝ] ℝ := g.inner (f x)
-  B.bilinearComp D D
 
 private theorem source_mfderiv_contMDiffAt {f : E → M} {x : E}
     (hf : ContMDiffAt 𝓘(ℝ, E) I 3 f x) :
@@ -285,14 +279,6 @@ private theorem chartSectional_eq [FiniteDimensional ℝ E]
   exact h.trans (congr (congr (congrArg
     (DifferentialGeometry.Analysis.coefficientSectional (pullbackCoefficients g f.symm)) hr)
     hv) hw)
-
-def sectionalCurvature [FiniteDimensional ℝ E]
-    (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
-    (p : M) (v w : TangentSpace I p) : ℝ :=
-  DifferentialGeometry.Analysis.coefficientSectional
-    (pullbackCoefficients g (extChartAt I p).symm) (extChartAt I p p)
-    (mfderiv I 𝓘(ℝ, E) (extChartAt I p) p v)
-    (mfderiv I 𝓘(ℝ, E) (extChartAt I p) p w)
 
 @[simp]
 theorem sectionalCurvature_zero_left [FiniteDimensional ℝ E]

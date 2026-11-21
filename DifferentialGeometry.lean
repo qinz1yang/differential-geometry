@@ -10698,6 +10698,7 @@ public import DifferentialGeometry.Geometry.Curvature.Riemann.Conventions
 public import DifferentialGeometry.Geometry.Curvature.Riemann.Defs
 public import DifferentialGeometry.Geometry.Curvature.Riemann.DiskVariationCurvature
 public import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
+public import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric.Defs
 public import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetricBounded
 public import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetricSmooth
 public import DifferentialGeometry.Geometry.Curvature.Riemann.HigherOrder
