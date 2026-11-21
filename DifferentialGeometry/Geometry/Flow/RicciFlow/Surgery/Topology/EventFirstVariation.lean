@@ -1,19 +1,26 @@
 module
 
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Defs
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.VariationPairing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurvivorChartMetric
 public import DifferentialGeometry.Geometry.Metric.Defs
 public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
 
 noncomputable section
-open Filter
+open Set Filter Manifold
 open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
-universe u
+universe u v
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
+variable {A : Type v} [NormedAddCommGroup A] [NormedSpace ℝ A]
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
@@ -59,6 +66,74 @@ theorem lVelocity_pair_eq_of_eventually_regularCrossing
         (mfderiv 𝓘(ℝ, ℝ) ThreeModel (φ t) r) 1) at hh
   simp only [map_zero, add_zero, zero_add] at hh
   convert hh using 1 <;> rfl
+
+theorem paramGramMatrix_eq_of_regularCrossing
+    {φ : ThreeSpace → E.incoming.terminalRegularOpen} {ψ : ThreeSpace → Q.Carrier}
+    {x : ThreeSpace} (hφ : MDifferentiableAt 𝓘(ℝ, ThreeSpace) ThreeModel φ x)
+    (hcross : ∀ᶠ y in 𝓝 x, E.RegularCrossing (φ y).val (ψ y)) :
+    paramGramMatrix E.outputMetric ψ x = paramGramMatrix E.terminal.metric φ x := by
+  obtain ⟨F, _, hx, _, _, hFcross, hmetric⟩ :=
+    (hcross.self_of_nhds).exists_survivor_partialDiffeomorph E
+  have hstay : ∀ᶠ y in 𝓝 x, φ y ∈ F.source :=
+    hφ.continuousAt.preimage_mem_nhds (F.open_source.mem_nhds hx)
+  have heq : ψ =ᶠ[𝓝 x]
+      (F : E.incoming.terminalRegularOpen → Q.Carrier) ∘ φ := by
+    filter_upwards [hcross, hstay] with y hy hys
+    exact E.regularCrossing_right_unique hy (hFcross _ hys)
+  ext i j
+  exact DifferentialGeometry.mfderiv_inner_eq_of_eventually_isometry
+    E.terminal.metric E.outputMetric F hmetric hφ hx heq _ _
+
+theorem paramDensity_eq_of_regularCrossing
+    {φ : ThreeSpace → E.incoming.terminalRegularOpen} {ψ : ThreeSpace → Q.Carrier}
+    {x : ThreeSpace} (hφ : MDifferentiableAt 𝓘(ℝ, ThreeSpace) ThreeModel φ x)
+    (hcross : ∀ᶠ y in 𝓝 x, E.RegularCrossing (φ y).val (ψ y)) :
+    paramDensity E.outputMetric ψ x = paramDensity E.terminal.metric φ x := by
+  rw [paramDensity_apply, paramDensity_apply, E.paramGramMatrix_eq_of_regularCrossing hφ hcross]
+
+theorem covDerivAlong_parameter_derivative_inner_of_regularCrossing
+    (W : TopologicalSpace.Opens E.incoming.terminalRegularOpen)
+    (F : PartialDiffeomorph ThreeModel ThreeModel
+      E.incoming.terminalRegularOpen Q.Carrier ∞)
+    (hsource : F.source = W)
+    (hcross : ∀ x : W, E.RegularCrossing x.val.val (F x.val))
+    {η : A × ℝ → W} {z : A} {t : ℝ}
+    (hη : ContMDiffAt (𝓘(ℝ, A).prod 𝓘(ℝ, ℝ)) ThreeModel ∞ η (z, t))
+    (v w : A) :
+    E.outputMetric.inner (F (η (z, t)).val)
+      (covDerivAlong E.outputMetric (fun r => F (η (z, r)).val)
+        (fun r => mfderiv 𝓘(ℝ, A) ThreeModel (fun q => F (η (q, r)).val) z v) t)
+      (mfderiv 𝓘(ℝ, A) ThreeModel (fun q => F (η (q, t)).val) z w) =
+      E.terminal.metric.inner (η (z, t)).val
+        (covDerivAlong E.terminal.metric (fun r => (η (z, r)).val)
+          (fun r => mfderiv 𝓘(ℝ, A) ThreeModel (fun q => (η (q, r)).val) z v) t)
+        (mfderiv 𝓘(ℝ, A) ThreeModel (fun q => (η (q, t)).val) z w) := by
+  let f : W → Q.Carrier := fun x => F x.val
+  have hf : IsLocalDiffeomorph ThreeModel ThreeModel ∞ f := by
+    intro x
+    have hFx : IsLocalDiffeomorphAt ThreeModel ThreeModel ∞ F x.val :=
+      ⟨F, (hsource ▸ x.property), fun _ _ => rfl⟩
+    exact (isLocalDiffeomorph_subtype_val W x).comp ThreeModel _ hFx
+  have hinc : IsSmoothEmbedding ThreeModel ThreeModel ∞
+      (Subtype.val : W → E.incoming.terminalRegularOpen) :=
+    DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_of_isLocalDiffeomorph_of_injective
+      (isLocalDiffeomorph_subtype_val W) Subtype.val_injective
+  have hmetric (x : W) (v w : TangentSpace ThreeModel x) :
+      (E.terminal.metric.restrictOpen W).inner x v w =
+        E.outputMetric.inner (f x) (mfderiv ThreeModel ThreeModel f x v)
+          (mfderiv ThreeModel ThreeModel f x w) := by
+    have h := E.regularCrossing_chart_metric_inner
+      (Subtype.val : W → E.incoming.terminalRegularOpen) f hinc rfl hcross x v w
+    rw [mfderiv_subtype_val] at h
+    exact h.symm
+  have hnew := inner_covDerivAlong_parameter_derivative_map_of_local_isometry_on
+    (E.terminal.metric.restrictOpen W) E.outputMetric isOpen_univ
+    (fun x => hf x.val) (fun x _ v w => hmetric x v w) hη (mem_univ _) v w
+  have hold := inner_covDerivAlong_parameter_derivative_map_of_local_isometry_on
+    (E.terminal.metric.restrictOpen W) E.terminal.metric isOpen_univ
+    (fun x => isLocalDiffeomorph_subtype_val W x.val)
+    (fun x _ v w => by rw [mfderiv_subtype_val]; rfl) hη (mem_univ _) v w
+  exact hnew.trans hold.symm
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 

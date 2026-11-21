@@ -17387,7 +17387,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Even
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventDistanceScalarTransportPort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventFirstVariation
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventParametricDensity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventProtectedBalls
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventReducedDensity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventRescaling
@@ -17703,7 +17702,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Surg
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurvivorBlockStrongNeck
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurvivorChartMetric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurvivorGeodesicFamily
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurvivorIndexBoundary
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurvivorLocalFlow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurvivorMetricSeam
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalAction
