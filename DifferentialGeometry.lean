@@ -27678,7 +27678,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ChoiceInd
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Collar
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Commutative
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ConnectedSumChoiceIndependence
-public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ConnectedSumLaws
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ConnectingCylinder
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ConnectingCylinderRealization
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Construction

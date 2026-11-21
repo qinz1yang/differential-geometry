@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ConnectedSumLaws
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteLawInstances
 
 @[expose] public section
 

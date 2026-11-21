@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ChoiceIndependence
-public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ConnectedSumLaws
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteLawInstances
 public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardModels
 public import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormOrientationClosure
 
