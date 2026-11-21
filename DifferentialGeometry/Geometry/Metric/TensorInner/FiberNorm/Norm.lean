@@ -38,13 +38,6 @@ noncomputable def riemannianFiberNorm
     riemannianFiberNormedAddCommGroup g r s b
   ‖T‖
 
-theorem riemannianFiberNorm_nonneg (g : SmoothRiemannianMetric I M) (r s : ℕ) (b : M)
-    (T : TensorRSSpace r s I b) :
-    0 ≤ riemannianFiberNorm g r s b T := by
-  let : NormedAddCommGroup (TensorRSSpace r s I b) :=
-    riemannianFiberNormedAddCommGroup g r s b
-  exact norm_nonneg T
-
 theorem riemannianFiberNorm_eq_sqrt (g : SmoothRiemannianMetric I M) (r s : ℕ) (b : M)
     (T : TensorRSSpace r s I b) :
     riemannianFiberNorm g r s b T =
@@ -61,21 +54,6 @@ theorem riemannianFiberNorm_sq (g : SmoothRiemannianMetric I M) (r s : ℕ) (b :
     riemannianFiberNorm g r s b T ^ 2 = riemannianFiberNormSq (I := I) (M := M) g r s b T := by
   rw [riemannianFiberNorm_eq_sqrt]
   exact Real.sq_sqrt (riemannianFiberNormSq_nonneg (I := I) (M := M) g r s b T)
-
-theorem riemannianFiberNorm_eq_zero (g : SmoothRiemannianMetric I M) (r s : ℕ) (b : M)
-    (T : TensorRSSpace r s I b) :
-    riemannianFiberNorm g r s b T = 0 ↔ T = 0 := by
-  let : NormedAddCommGroup (TensorRSSpace r s I b) :=
-    riemannianFiberNormedAddCommGroup g r s b
-  exact norm_eq_zero
-
-theorem riemannianFiberNorm_add_le (g : SmoothRiemannianMetric I M) (r s : ℕ) (b : M)
-    (S T : TensorRSSpace r s I b) :
-    riemannianFiberNorm g r s b (S + T) ≤
-      riemannianFiberNorm g r s b S + riemannianFiberNorm g r s b T := by
-  let : NormedAddCommGroup (TensorRSSpace r s I b) :=
-    riemannianFiberNormedAddCommGroup g r s b
-  exact norm_add_le S T
 
 theorem riemannianFiberNorm_smul (g : SmoothRiemannianMetric I M) (r s : ℕ) (b : M)
     (c : ℝ) (T : TensorRSSpace r s I b) :
