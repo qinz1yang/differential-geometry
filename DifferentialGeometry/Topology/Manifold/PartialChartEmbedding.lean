@@ -20,12 +20,6 @@ variable {E F H H' W M N : Type*}
   [TopologicalSpace N] [ChartedSpace H' N]
   {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F H'}
 
-theorem contMDiff_comp_partialDiffeomorph
-    (φ : PartialDiffeomorph J J M N ∞) {f : W → M}
-    (hf : ContMDiff I J ∞ f) (hsub : range f ⊆ φ.source) :
-    ContMDiff I J ∞ (φ ∘ f) :=
-  contMDiffOn_univ.mp (φ.contMDiffOn_toFun.comp hf.contMDiffOn (fun x _ ↦ hsub (mem_range_self x)))
-
 theorem isEmbedding_comp_partialDiffeomorph
     (φ : PartialDiffeomorph J J M N ∞) {f : W → M}
     (hf : IsEmbedding f) (hsub : range f ⊆ φ.source) : IsEmbedding (φ ∘ f) := by
@@ -42,7 +36,7 @@ theorem isSmoothEmbedding_comp_partialDiffeomorph [IsManifold J ∞ N]
     exact φ.symm.isLocalDiffeomorphAt J J ∞ (φ.map_source (hsub (mem_range_self x)))
   exact ⟨(isImmersionOfComplement_of_lift_through_localDiffeomorphOn hlocal
     hf.isImmersion.isImmersionOfComplement_complement
-    (contMDiff_comp_partialDiffeomorph φ hf.contMDiff hsub).continuous
+    (contMDiffOn_univ.mp (φ.contMDiffOn_toFun.comp hf.contMDiff.contMDiffOn (fun x _ ↦ hsub (mem_range_self x)))).continuous
     (fun x ↦ φ.left_inv (hsub (mem_range_self x)))).isImmersion,
     isEmbedding_comp_partialDiffeomorph φ hf.isEmbedding hsub⟩
 

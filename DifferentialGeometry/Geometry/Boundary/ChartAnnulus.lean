@@ -47,7 +47,7 @@ theorem exists_diffeomorph_sphere_prod_interval_of_range_subset_chart
     have hab := φ.injOn (h₀ (mem_range_self a)) (h₁ (mem_range_self b)) (ha.trans hb.symm)
     exact hd.le_bot ⟨mem_range_self a, ⟨b, hab.symm⟩⟩
   exact exists_diffeomorph_sphere_prod_interval_of_two_spherical_boundaries hSch (φ ∘ ι)
-    (contMDiff_comp_partialDiffeomorph φ hι hsub)
+    (contMDiffOn_univ.mp (φ.contMDiffOn_toFun.comp hι.contMDiffOn (fun x _ ↦ hsub (mem_range_self x))))
     (isEmbedding_comp_partialDiffeomorph φ hemb hsub)
     (injective_mfderiv_comp_partialDiffeomorph φ hι hinj hsub) hdim
     (φ ∘ e₀) (φ ∘ e₁) (isSmoothEmbedding_comp_partialDiffeomorph φ he₀ h₀)

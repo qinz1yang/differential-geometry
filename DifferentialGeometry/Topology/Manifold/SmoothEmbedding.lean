@@ -59,7 +59,7 @@ theorem exists_isSmoothEmbedding_frontier_of_level
     rw [hrange, PartialDiffeomorph.symm_source]
     exact hcl.frontier_subset.trans (fun y ⟨x, hx, hxy⟩ => hxy ▸ Ψ.map_source (hAs hx))
   have he : ContMDiff IS 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞ (Ψ.symm ∘ j) :=
-    contMDiff_comp_partialDiffeomorph Ψ.symm hj hsub
+    contMDiffOn_univ.mp (Ψ.symm.contMDiffOn_toFun.comp hj.contMDiffOn (fun x _ ↦ hsub (mem_range_self x)))
   have heinj : Injective (Ψ.symm ∘ j) := fun x y hxy =>
     hinj (Ψ.symm.toOpenPartialHomeomorph.injOn (hsub (mem_range_self x)) (hsub (mem_range_self y))
       hxy)
