@@ -24931,9 +24931,6 @@ public import DifferentialGeometry.Topology.Morse.Attachment.SublevelTransport
 public import DifferentialGeometry.Topology.Morse.BoundaryChart
 public import DifferentialGeometry.Topology.Morse.BoundaryCollar
 public import DifferentialGeometry.Topology.Morse.BoundaryExcellent
-public import DifferentialGeometry.Topology.Morse.BoundaryExcellentDiffeomorph
-public import DifferentialGeometry.Topology.Morse.BoundaryExcellentHomeomorph
-public import DifferentialGeometry.Topology.Morse.BoundaryExcellentSublevels
 public import DifferentialGeometry.Topology.Morse.BoundaryGraph
 public import DifferentialGeometry.Topology.Morse.BoundaryHandle
 public import DifferentialGeometry.Topology.Morse.BoundaryIsotopy

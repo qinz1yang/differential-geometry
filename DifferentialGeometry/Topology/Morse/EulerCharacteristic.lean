@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.Morse.BoundaryExcellentHomeomorph
+public import DifferentialGeometry.Topology.Morse.BoundaryExcellent
 public import DifferentialGeometry.Topology.Morse.FiniteBandEuler
 
 @[expose] public section
