@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Unit.Defs
 public import Mathlib.Analysis.Calculus.ContDiff.CPolynomial
 public import Mathlib.Analysis.Calculus.ContDiff.Basic
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
@@ -37,24 +38,7 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M]
 
-def MetricUnitTangent (g : SmoothRiemannianMetric I M) : Type _ :=
-  {p : TangentBundle I M // g.inner p.proj p.2 p.2 = 1}
-
-instance metricUnitTop (g : SmoothRiemannianMetric I M) :
-    TopologicalSpace (MetricUnitTangent (I := I) (M := M) g) :=
-  inferInstanceAs (TopologicalSpace
-    {p : TangentBundle I M // g.inner p.proj p.2 p.2 = 1})
-
 namespace MetricUnitTangent
-
-def base {g : SmoothRiemannianMetric I M}
-    (p : MetricUnitTangent (I := I) (M := M) g) : M :=
-  (p.1).proj
-
-def vec {g : SmoothRiemannianMetric I M}
-    (p : MetricUnitTangent (I := I) (M := M) g) :
-    TangentSpace I (base (I := I) (M := M) p) :=
-  (p.1).2
 
 omit [FiniteDimensional ℝ E] [IsManifold I 1 M] in
 @[simp]
@@ -84,38 +68,7 @@ theorem vec_mk {g : SmoothRiemannianMetric I M} {x : M}
 
 end MetricUnitTangent
 
-def MetricUnitTangentSlab
-    (G : Real -> SmoothRiemannianMetric I M) (t0 t1 : Real) : Type _ :=
-  Σ t : {t : Real // t ∈ Set.Icc t0 t1}, MetricUnitTangent (I := I) (M := M) (G t.1)
-
-instance metricUnitTangentSlabTop
-    (G : Real -> SmoothRiemannianMetric I M) (t0 t1 : Real) :
-    TopologicalSpace (MetricUnitTangentSlab (I := I) (M := M) G t0 t1) :=
-  inferInstanceAs (TopologicalSpace
-    (Σ t : {t : Real // t ∈ Set.Icc t0 t1},
-      MetricUnitTangent (I := I) (M := M) (G t.1)))
-
-def MetricUnitTangentTimeSlab
-    (G : Real -> SmoothRiemannianMetric I M) (K : Set Real) : Type _ :=
-  {q : ({t : Real // t ∈ K} × TangentBundle I M) //
-    (G q.1.1).inner q.2.proj q.2.2 q.2.2 = 1}
-
-instance metricUnitTangentTimeSlabTop
-    (G : Real -> SmoothRiemannianMetric I M) (K : Set Real) :
-    TopologicalSpace (MetricUnitTangentTimeSlab (I := I) (M := M) G K) :=
-  inferInstanceAs (TopologicalSpace
-    {q : ({t : Real // t ∈ K} × TangentBundle I M) //
-      (G q.1.1).inner q.2.proj q.2.2 q.2.2 = 1})
-
-abbrev MetricUnitTangentIccSlab
-    (G : Real -> SmoothRiemannianMetric I M) (t0 t1 : Real) : Type _ :=
-  MetricUnitTangentTimeSlab (I := I) (M := M) G (Set.Icc t0 t1)
-
 namespace MetricUnitTangentTimeSlab
-
-def time {G : Real -> SmoothRiemannianMetric I M} {K : Set Real}
-    (q : MetricUnitTangentTimeSlab (I := I) (M := M) G K) : Real :=
-  q.1.1.1
 
 omit [FiniteDimensional ℝ E] [IsManifold I 1 M] in
 @[simp]
@@ -123,20 +76,6 @@ theorem time_mem {G : Real -> SmoothRiemannianMetric I M} {K : Set Real}
     (q : MetricUnitTangentTimeSlab (I := I) (M := M) G K) :
     time (I := I) (M := M) q ∈ K :=
   q.1.1.2
-
-def bundlePoint {G : Real -> SmoothRiemannianMetric I M} {K : Set Real}
-    (q : MetricUnitTangentTimeSlab (I := I) (M := M) G K) :
-    TangentBundle I M :=
-  q.1.2
-
-def base {G : Real -> SmoothRiemannianMetric I M} {K : Set Real}
-    (q : MetricUnitTangentTimeSlab (I := I) (M := M) G K) : M :=
-  (bundlePoint (I := I) (M := M) q).proj
-
-def vec {G : Real -> SmoothRiemannianMetric I M} {K : Set Real}
-    (q : MetricUnitTangentTimeSlab (I := I) (M := M) G K) :
-    TangentSpace I (base (I := I) (M := M) q) :=
-  (bundlePoint (I := I) (M := M) q).2
 
 omit [FiniteDimensional ℝ E] [IsManifold I 1 M] in
 @[simp]

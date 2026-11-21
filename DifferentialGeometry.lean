@@ -20134,6 +20134,7 @@ public import DifferentialGeometry.Geometry.Metric.QuadraticBounds.FiniteArrayNo
 public import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Nullspace
 public import DifferentialGeometry.Geometry.Metric.QuadraticBounds.TimeSlab
 public import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Unit
+public import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Unit.Defs
 public import DifferentialGeometry.Geometry.Metric.QuadraticComparison
 public import DifferentialGeometry.Geometry.Metric.QuasiIsometry
 public import DifferentialGeometry.Geometry.Metric.Quotient
