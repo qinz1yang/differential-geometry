@@ -29,14 +29,6 @@ theorem eq_starProjection_range_of_comp_self {P : F →L[ℝ] F} (hidem : P ∘L
 def spectralProjNearOne (A : F →L[ℝ] F) : F →L[ℝ] F :=
   (⨆ μ ∈ ball (1 : ℝ) (1 / 2), Module.End.eigenspace A.toLinearMap μ).starProjection
 
-theorem spectralProjNearOne_comp_self (A : F →L[ℝ] F) :
-    spectralProjNearOne A ∘L spectralProjNearOne A = spectralProjNearOne A :=
-  Submodule.isIdempotentElem_starProjection _
-
-theorem adjoint_spectralProjNearOne (A : F →L[ℝ] F) :
-    (spectralProjNearOne A).adjoint = spectralProjNearOne A :=
-  ContinuousLinearMap.isSelfAdjoint_iff'.mp (isSelfAdjoint_starProjection _)
-
 theorem norm_spectralProjNearOne_sub_le {A P : F →L[ℝ] F} (hA : A.adjoint = A)
     (hidem : P ∘L P = P) (hsymm : P.adjoint = P) (hclose : ‖A - P‖ ≤ 1 / 4) :
     ‖spectralProjNearOne A - P‖ ≤ 4 * ‖A - P‖ := by
@@ -134,8 +126,8 @@ theorem exists_smooth_projection_and_orthogonal_intertwiner [FiniteDimensional �
     lt_of_lt_of_le (hclose s) ((min_le_left _ _).trans (min_le_right _ _))
   have hηs : ∀ s, ‖Phat s - P s‖ ^ 2 < sqrtRadius (F →L[ℝ] F) := fun s =>
     (Real.lt_sqrt (norm_nonneg _)).mp (lt_of_lt_of_le (hclose s) (min_le_right _ _))
-  have hPi : ∀ s, Phat s ∘L Phat s = Phat s := fun s => spectralProjNearOne_comp_self (A s)
-  have hPs : ∀ s, (Phat s).adjoint = Phat s := fun s => adjoint_spectralProjNearOne (A s)
+  have hPi : ∀ s, Phat s ∘L Phat s = Phat s := fun s => Submodule.isIdempotentElem_starProjection _
+  have hPs : ∀ s, (Phat s).adjoint = Phat s := fun s => ContinuousLinearMap.isSelfAdjoint_iff'.mp (isSelfAdjoint_starProjection _)
   have hspec := fun s =>
     projIntertwiner_spec (hidem s) (hsymm s) (hPi s) (hPs s) (h1s s) (hηs s)
   refine ⟨Phat, fun s => projIntertwiner (P s) (Phat s), hPhat, ?_, hδs, hPi, hPs,
