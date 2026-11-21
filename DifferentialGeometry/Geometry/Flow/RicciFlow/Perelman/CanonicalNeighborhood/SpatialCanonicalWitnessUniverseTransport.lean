@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessTransport
 public import DifferentialGeometry.Geometry.Metric.BallComparison
 public import DifferentialGeometry.Geometry.Curvature.LocalIsometry
+public import DifferentialGeometry.Geometry.Metric.LocalIsometry
 public import DifferentialGeometry.Geometry.Measure.LocalIsometry
 public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 public import DifferentialGeometry.Geometry.Neck.SpatialTransport
@@ -49,53 +50,6 @@ open DifferentialGeometry.Geometry.Metric.Convergence (pullbackTensor02FieldCros
 universe u v
 
 attribute [local instance] uliftChartedSpace
-
-section IsometricBalls
-
-open DifferentialGeometry.Geometry.Riemannian
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {M : Type*} {N : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T2Space N]
-
-private theorem image_riemannianClosedBall_eq_of_isometric_on_compact_ball_lift
-    (h : SmoothRiemannianMetric I N) (g : SmoothRiemannianMetric I M)
-    (F : PartialDiffeomorph I I N M ∞) (p : N)
-    {R r : ℝ} (hr : 0 ≤ r) (hbuffer : r < R)
-    (hcpt : IsCompact (riemannianClosedBallOf h p R))
-    (hsource : riemannianClosedBallOf h p R ⊆ F.source)
-    (hmetric : ∀ x ∈ riemannianClosedBallOf h p R, ∀ v : TangentSpace I x,
-      g.inner (F x) (mfderiv I I (F : N → M) x v)
-        (mfderiv I I (F : N → M) x v) = h.inner x v v) :
-    (F : N → M) '' riemannianClosedBallOf h p r = riemannianClosedBallOf g (F p) r := by
-  have hR : 0 < R := hr.trans_lt hbuffer
-  have hlower : ∀ x ∈ riemannianClosedBallOf h p R, ∀ v : TangentSpace I x,
-      h.inner x v v ≤ (1 : ℝ) ^ 2 *
-        g.inner (F x) (mfderiv I I (F : N → M) x v)
-          (mfderiv I I (F : N → M) x v) := by
-    intro x hx v
-    rw [one_pow, one_mul, hmetric x hx v]
-  apply Set.Subset.antisymm
-  · rintro y ⟨x, hx, rfl⟩
-    have hxR : riemannianEDistOf h p x < ENNReal.ofReal R :=
-      lt_of_le_of_lt hx ((ENNReal.ofReal_lt_ofReal_iff hR).mpr hbuffer)
-    have hle :=
-      Geometry.Metric.Comparison.edistOf_map_le_of_metric_upper_on_ball
-        h g F p x hR (show (0 : ℝ) < 1 by norm_num) hsource
-        (fun z hz v => by rw [one_pow, one_mul, hmetric z hz v]) hxR
-    change riemannianEDistOf g (F p) (F x) ≤ ENNReal.ofReal r
-    have hle' : riemannianEDistOf g (F p) (F x) ≤ riemannianEDistOf h p x := by
-      simpa only [_root_.ENNReal.ofReal_one, one_mul] using hle
-    exact hle'.trans hx
-  · intro y hy
-    obtain ⟨hyt, hx⟩ := DifferentialGeometry.PartialDiffeomorph.symm_mem_riemannianClosedBall_of_metric_lower h g F p hr
-      (show (0 : ℝ) < 1 by norm_num) (by simpa using hbuffer) hcpt hsource hlower y hy
-    exact ⟨F.symm y, by simpa only [one_mul] using hx, F.right_inv' hyt⟩
-
-end IsometricBalls
-
-
 
 section ULiftModels
 
@@ -713,30 +667,6 @@ variable {N : Type v} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifo
   [T2Space N] [SigmaCompactSpace N] {h : SmoothRiemannianMetric ThreeSpaceModel N}
 
 omit [SigmaCompactSpace M] [SigmaCompactSpace N] in
-theorem metricDistance_le_of_isometryOn_lift (e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞)
-    (hiso : ∀ z ∈ e.source, ∀ v w : TangentSpace ThreeSpaceModel z,
-      g.inner (e z) (mfderiv ThreeSpaceModel ThreeSpaceModel e z v) (mfderiv ThreeSpaceModel ThreeSpaceModel e z w) = h.inner z v w)
-    {x : N} {R : ℝ} (hcpt : IsCompact (riemannianClosedBallOf h x R))
-    (hsrc : riemannianClosedBallOf h x R ⊆ e.source) {y : N} (hy : y ∈ e.source)
-    (hyR : e y ∈ riemannianBallOf g (e x) R) :
-    metricDistance h x y ≤ metricDistance g (e x) (e y) := by
-  have hlt : riemannianEDistOf g (e x) (e y) < ENNReal.ofReal R := hyR
-  have hfin : riemannianEDistOf g (e x) (e y) ≠ ⊤ := ne_top_of_lt hlt
-  have hd : 0 ≤ metricDistance g (e x) (e y) := ENNReal.toReal_nonneg
-  have hdR : metricDistance g (e x) (e y) < R := ENNReal.toReal_lt_of_lt_ofReal hlt
-  have hmem : e y ∈ riemannianClosedBallOf g (e x) (metricDistance g (e x) (e y)) := by
-    change riemannianEDistOf g (e x) (e y) ≤ ENNReal.ofReal (metricDistance g (e x) (e y))
-    rw [metricDistance, ENNReal.ofReal_toReal hfin]
-  rw [← image_riemannianClosedBall_eq_of_isometric_on_compact_ball_lift
-    h g e x hd hdR hcpt hsrc (fun z hz v => hiso z (hsrc hz) v v)] at hmem
-  obtain ⟨y', hy', hyy⟩ := hmem
-  have hy's : y' ∈ e.source := hsrc (riemannianClosedBallOf_mono h x hdR.le hy')
-  have hyy' : y' = y :=
-    partialDiffeomorph_injOn_of_subset_source_lift e (subset_refl e.source) hy's hy hyy
-  subst hyy'
-  exact ENNReal.toReal_le_of_le_ofReal hd hy'
-
-omit [SigmaCompactSpace M] [SigmaCompactSpace N] in
 @[simp] theorem SpatialCanonicalAlternative.pushforwardLift_requiresVolume {x : N} {V : Set N}
     (A : SpatialCanonicalAlternative h eps C x V) (e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞)
     (hiso : ∀ z ∈ e.source, ∀ v w : TangentSpace ThreeSpaceModel z,
@@ -788,7 +718,7 @@ private theorem SpatialCanonicalWitness.metricDistance_le_image {x : N}
   have hB2 := image_riemannianBall_eq_of_isometric_on_compact_ball_lift
     h g e x (by linarith : 0 < 2 * W.radius) hR hcpt hsrc (fun z hz v => hiso z (hsrc hz) v v)
   intro y hy
-  apply metricDistance_le_of_isometryOn_lift e hiso hcpt hsrc (hdom hy)
+  apply DifferentialGeometry.Geometry.Metric.LocalIsometry.metricDistance_le_of_isometryOn_lift e hiso hcpt hsrc (hdom hy)
   have hy2 : e y ∈ riemannianBallOf g (e x) (2 * W.radius) := by
     rw [← hB2]
     exact ⟨y, W.inside_ball hy, rfl⟩
@@ -820,7 +750,7 @@ def SpatialCanonicalWitness.pushforwardLift {x : N} (W : SpatialCanonicalWitness
   have hdist : ∀ y ∈ W.domain.carrier,
       metricDistance h x y ≤ metricDistance g (e x) (e y) := by
     intro y hy
-    apply metricDistance_le_of_isometryOn_lift e hiso hcpt hsrc (hdom hy)
+    apply DifferentialGeometry.Geometry.Metric.LocalIsometry.metricDistance_le_of_isometryOn_lift e hiso hcpt hsrc (hdom hy)
     have hy2 : e y ∈ riemannianBallOf g (e x) (2 * W.radius) := by
       rw [← hB2]
       exact ⟨y, W.inside_ball hy, rfl⟩

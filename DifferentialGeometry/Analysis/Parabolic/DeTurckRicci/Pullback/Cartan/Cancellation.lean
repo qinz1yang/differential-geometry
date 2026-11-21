@@ -2,8 +2,10 @@ module
 
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.Calculus.Deriv.Add
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Naturality
 public import DifferentialGeometry.Geometry.Metric.DeTurck.VectorField
 public import DifferentialGeometry.Geometry.Metric.LieDerivative.Cartan
+public import DifferentialGeometry.Geometry.Metric.Pullback.Evaluation.Derivative
 
 @[expose] public section
 
@@ -166,6 +168,61 @@ theorem deTurck_pullback_cartan_cancellation
     (mfderiv I I (Φ_fam t : M → M) x v)
     (mfderiv I I (Φ_fam t : M → M) x w)
     A' B' Lpush h_A_value h_B_value h_sum
+
+
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+theorem pullbackMetric_hasDerivWithinAt_ricciFlow_interior
+    (g_bg : SmoothRiemannianMetric I M)
+    (g_DT : ℝ → SmoothRiemannianMetric I M) (T : ℝ)
+    (Φ_fam : ℝ → (M ≃ₘ⟮I, I⟯ M))
+    (h_total_eval : ∀ t ∈ Set.Ioo (0 : ℝ) T, ∀ x : M, ∀ v w : TangentSpace I x,
+      HasDerivWithinAt
+        (fun s : ℝ => (g_DT s).inner (Φ_fam s x)
+          (mfderiv I I (Φ_fam s : M → M) x v)
+          (mfderiv I I (Φ_fam s : M → M) x w))
+        (((-2 : ℝ) * DifferentialGeometry.Geometry.Curvature.ricciTensor (I := I) (g_DT t) (Φ_fam t x)
+              (mfderiv I I (Φ_fam t : M → M) x v)
+              (mfderiv I I (Φ_fam t : M → M) x w)
+            + lieDerivMetric (I := I) (g_DT t)
+                (deTurckVF (I := I) (g_DT t) g_bg) (Φ_fam t x)
+                (mfderiv I I (Φ_fam t : M → M) x v)
+                (mfderiv I I (Φ_fam t : M → M) x w))
+          + (- lieDerivMetric (I := I) (g_DT t)
+                (deTurckVF (I := I) (g_DT t) g_bg) (Φ_fam t x)
+                (mfderiv I I (Φ_fam t : M → M) x v)
+                (mfderiv I I (Φ_fam t : M → M) x w))) (Set.Ici 0) t) :
+    ∀ t ∈ Set.Ioo (0 : ℝ) T, ∀ x : M, ∀ v w : TangentSpace I x,
+      HasDerivWithinAt
+        (fun s : ℝ =>
+          (Diffeomorph.pullbackMetric (g_DT s) (Φ_fam s)).inner x v w)
+        ((-2) * DifferentialGeometry.Geometry.Curvature.ricciTensor (I := I)
+          (Diffeomorph.pullbackMetric (g_DT t) (Φ_fam t)) x v w) (Set.Ici 0) t := by
+  intro t ht x v w
+  set L : ℝ := lieDerivMetric (I := I) (g_DT t)
+      (deTurckVF (I := I) (g_DT t) g_bg) (Φ_fam t x)
+      (mfderiv I I (Φ_fam t : M → M) x v)
+      (mfderiv I I (Φ_fam t : M → M) x w) with hL_def
+  set R_DT : ℝ := DifferentialGeometry.Geometry.Curvature.ricciTensor (I := I) (g_DT t) (Φ_fam t x)
+      (mfderiv I I (Φ_fam t : M → M) x v)
+      (mfderiv I I (Φ_fam t : M → M) x w) with hR_DT_def
+  set R_fam : ℝ := DifferentialGeometry.Geometry.Curvature.ricciTensor (I := I)
+      (Diffeomorph.pullbackMetric (g_DT t) (Φ_fam t)) x v w with hR_fam_def
+  have h_cancel : (((-2 : ℝ) * R_DT + L) + (-L)) = (-2 : ℝ) * R_DT := by ring
+  have h_ric_nat : R_DT = R_fam := by
+    rw [hR_fam_def, hR_DT_def]
+    exact (DifferentialGeometry.Geometry.Curvature.ricciTensor_pullback (I := I) (g_DT t) (Φ_fam t) x v
+      w).symm
+  have h_value : (((-2 : ℝ) * R_DT + L) + (-L)) = (-2 : ℝ) * R_fam := by
+    rw [h_cancel, h_ric_nat]
+  have h_eval' : HasDerivWithinAt
+      (fun s : ℝ => (g_DT s).inner (Φ_fam s x)
+        (mfderiv I I (Φ_fam s : M → M) x v)
+        (mfderiv I I (Φ_fam s : M → M) x w))
+      ((-2 : ℝ) * R_fam) (Set.Ici 0) t := by
+    convert h_total_eval t ht x v w using 1
+    exact h_value.symm
+  exact Geometry.Metric.Pullback.pullbackMetric_inner_hasDerivWithinAt_of_eval (I := I)
+    g_DT Φ_fam x v w h_eval'
 
 end Pullback
 end RicciFlow

@@ -16,6 +16,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordina
 public import DifferentialGeometry.Geometry.Operator.Laplacian.TensorInner
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
 public import DifferentialGeometry.Geometry.Metric.Defs
+public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.ScalarSupConvergence
 
 @[expose] public section
 
@@ -27,8 +28,8 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle DifferentialGeometry.Tensor0SBundle
-open scoped Manifold ContDiff BigOperators
+open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
@@ -607,9 +608,9 @@ end DifferentialGeometry.RicciFlow
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Operator
-open scoped Manifold ContDiff BigOperators
+open scoped _root_.Manifold ContDiff BigOperators
 
 noncomputable section
 
@@ -676,9 +677,9 @@ end DifferentialGeometry.RicciFlow
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Connection
-open scoped Manifold ContDiff BigOperators
+open scoped _root_.Manifold ContDiff BigOperators
 
 noncomputable section
 
@@ -754,7 +755,7 @@ end DifferentialGeometry.RicciFlow
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open Set Filter Manifold DifferentialGeometry
+open Set Filter _root_.Manifold DifferentialGeometry
 
 open scoped _root_.Manifold ContDiff _root_.Topology
 
@@ -789,8 +790,8 @@ end DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle DifferentialGeometry.Tensor0SBundle
-open scoped Manifold ContDiff BigOperators
+open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open scoped _root_.Manifold ContDiff BigOperators
 
 noncomputable section
 
@@ -1007,6 +1008,25 @@ theorem curvatureOperatorNonnegative_of_ricciAt_le_half_scalar_all
       (t := t) (x := x) (fun v => hUpper t x v)
 
 end SolutionOn
+
+section SolutionScalar
+
+open Filter
+
+variable [CompleteSpace E] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
+variable {D : RealTimeInterval}
+  {S₀ : SolutionOn (I := I) (M := M) D} {S : ℕ → SolutionOn (I := I) (M := M) D}
+
+theorem SolutionOn.tendsto_scalar_of_metricDerivNormSupOn
+    (R : SmoothRiemannianMetric I M)
+    (hconv : ∀ K : Set M, IsCompact K → ∀ p : ℕ, ∀ e : ℝ, 0 < e → ∀ᶠ n in atTop,
+      ∀ τ ∈ D.carrier, DifferentialGeometry.CheegerGromovCompactness.metricDerivNormSupOn K p ((S n).base.metric τ) (S₀.base.metric τ) R < e)
+    {t : ℝ} (ht : t ∈ D.carrier) {x' : ℕ → M} {x : M} (hx' : Tendsto x' atTop (nhds x)) :
+    Tendsto (fun n => (S n).scalar t (x' n)) atTop (nhds (S₀.scalar t x)) :=
+  tendsto_metricScalarAt_of_metricDerivNormSupOn
+    (fun K hK e he => (hconv K hK 2 e he).mono fun _ hn => hn t ht) hx'
+
+end SolutionScalar
 
 end
 

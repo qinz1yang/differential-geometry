@@ -97,7 +97,7 @@ theorem circle_block_derivative_bound
   have hl : |mvfderiv 𝓘(ℝ, E3) (fun _ : X => ρ j) x v| ≤ 0 * Real.sqrt (g.inner x v v) := by
     rw [mvfderiv_const]
     simp
-  have h := norm_mvfderiv_block_apply_le (R := fun _ : X => ρ j) (ζ := L.circle.cutoff j)
+  have h := DifferentialGeometry.Geometry.Metric.norm_mvfderiv_block_le (R := fun _ : X => ρ j) (ζ := L.circle.cutoff j)
     (η := η) mdifferentiableAt_const hζd hηd v hrj.le (L.circle.cutoff_mem_Icc j hj x) hC ha hb hl
   have he : (2 + (9 + 1) * (2 * cgpProfileBound + 0)) * Real.sqrt (g.inner x v v) =
       (2 + 20 * cgpProfileBound) * Real.sqrt (g.inner x v v) := by ring
@@ -165,7 +165,7 @@ theorem slim_block_derivative_bound
   have hl : |mvfderiv 𝓘(ℝ, E3) (fun _ : X => ρ j) x v| ≤ 0 * ν := by
     rw [mvfderiv_const]
     simp
-  have h := norm_mvfderiv_block_apply_le (R := fun _ : X => ρ j) (ζ := L.slim.cutoff j)
+  have h := DifferentialGeometry.Geometry.Metric.norm_mvfderiv_block_le (R := fun _ : X => ρ j) (ζ := L.slim.cutoff j)
     (η := fun y => planeAxis (u y)) mdifferentiableAt_const hζd hηd v hrj.le
     ((slimFamilyOn_cutoff_eq L hj) ▸ (L.slim.centre j hj).cutoff_mem_Icc x)
     hC ha hb hl
@@ -237,7 +237,7 @@ theorem zero_block_derivative_bound {N' C' : X → Type} [∀ a, MetricSpace (N'
     simp
   have hz : Calculus.annularCutoff Calculus.cutoffProfile (u x) ∈ Icc (0 : ℝ) 1 :=
     Calculus.annularCutoff_mem_Icc Calculus.cutoffProfile_mem_Icc _
-  have h := norm_mvfderiv_block_apply_le (R := fun _ : X => Zb.radius)
+  have h := DifferentialGeometry.Geometry.Metric.norm_mvfderiv_block_le (R := fun _ : X => Zb.radius)
     (ζ := fun y => Calculus.annularCutoff Calculus.cutoffProfile (u y))
     (η := fun y => planeAxis (u y)) mdifferentiableAt_const hζd hηd v hr.le hz hC ha hb hl
   rw [add_zero] at h
@@ -436,7 +436,7 @@ theorem edgeFamilyOn_block_budget {β : ℕ → ℝ}
   have hl : |mvfderiv 𝓘(ℝ, E3) (fun _ : X => ρ j) x v| ≤ 0 * ν := by
     rw [mvfderiv_const]
     simp
-  have h := norm_mvfderiv_block_apply_le (R := fun _ : X => ρ j) (ζ := F.cutoff j)
+  have h := DifferentialGeometry.Geometry.Metric.norm_mvfderiv_block_le (R := fun _ : X => ρ j) (ζ := F.cutoff j)
     (η := fun y => planeAxis (F.coord j y)) mdifferentiableAt_const hζd hηd v hrj.le
     (F.cutoff_mem_Icc hΔ j x) hC ha hb hl
   rw [add_zero] at h
@@ -608,7 +608,7 @@ theorem edgeMarker_block_derivative_bound
   have hC : ‖planeAxis (edgeHeight L x)‖ ≤ 10 * Δ := by
     rw [norm_planeAxis, abs_of_nonneg (edgeHeight_nonneg L x)]
     exact hk2.le
-  have h := norm_mvfderiv_block_apply_le (R := ρ) (ζ := edgeMarker L)
+  have h := DifferentialGeometry.Geometry.Metric.norm_mvfderiv_block_le (R := ρ) (ζ := edgeMarker L)
     (η := fun y => planeAxis (edgeHeight L y)) hρd hzd hηd v hrx.le (edgeMarker_mem_Icc L x)
     hC ha hb hρv
   exact h

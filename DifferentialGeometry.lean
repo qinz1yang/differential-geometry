@@ -16780,7 +16780,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.Compact
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.ConjugatingFlow.Properties
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.Existence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.GaugeRecovery.EvalFormChainRule
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.GaugeRecovery.FlatInteriorRicciFlowPde
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.CenteredTopOrderCommutator
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.CrossScaleCompatibility
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.FirstOrderCommutator
@@ -19609,7 +19608,6 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.ScalarPerturbation
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.ScalarSupConvergence
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.SectionalLimit
-public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.SolutionScalarConvergence
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.TensorConvergence
 public import DifferentialGeometry.Geometry.Metric.Convergence.CurvatureLimit
 public import DifferentialGeometry.Geometry.Metric.Convergence.Defs

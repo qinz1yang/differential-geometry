@@ -252,48 +252,6 @@ theorem hasMFDerivAt_block {R ζ : M → ℝ} {η : M → W} {x : M} {dR dζ : E
       simp only [Pi.mul_apply, Function.comp_apply, hx]
       rfl
 
-theorem norm_mvfderiv_block_apply_le {R ζ : M → ℝ} {η : M → W} {x : M}
-    (hR : MDifferentiableAt I 𝓘(ℝ, ℝ) R x) (hζ : MDifferentiableAt I 𝓘(ℝ, ℝ) ζ x)
-    (hη : MDifferentiableAt I 𝓘(ℝ, W) η x) (v : TangentSpace I x) {ν a b C l : ℝ}
-    (hr : 0 ≤ R x) (hz : ζ x ∈ Icc (0 : ℝ) 1) (hC : ‖η x‖ ≤ C)
-    (ha : R x * ‖mvfderiv I η x v‖ ≤ a * ν) (hb : R x * |mvfderiv I ζ x v| ≤ b * ν)
-    (hl : |mvfderiv I R x v| ≤ l * ν) :
-    ‖mvfderiv I (fun y => WithLp.toLp 2 ((R y * ζ y) • η y, R y * ζ y)) x v‖ ≤
-      (a + (C + 1) * (b + l)) * ν := by
-  have hD := (hasMFDerivAt_block hR.hasMFDerivAt hζ.hasMFDerivAt hη.hasMFDerivAt).mfderiv
-  have hval : mvfderiv I (fun y => WithLp.toLp 2 ((R y * ζ y) • η y, R y * ζ y)) x v =
-      WithLp.toLp 2 ((R x * ζ x) • mvfderiv I η x v +
-        (R x * mvfderiv I ζ x v + ζ x * mvfderiv I R x v) • η x,
-        R x * mvfderiv I ζ x v + ζ x * mvfderiv I R x v) := by
-    rw [DifferentialGeometry.Analysis.mvfderiv_apply, hD]
-    rfl
-  rw [hval]
-  set p : W := mvfderiv I η x v with hp
-  set s : ℝ := mvfderiv I ζ x v with hs
-  set t : ℝ := mvfderiv I R x v with ht
-  have hC0 : 0 ≤ C := (norm_nonneg _).trans hC
-  have hm : |R x * s + ζ x * t| ≤ b * ν + l * ν := by
-    have h1 : |R x * s| ≤ b * ν := by rw [abs_mul, abs_of_nonneg hr]; exact hb
-    have h2 : |ζ x * t| ≤ l * ν := by
-      rw [abs_mul, abs_of_nonneg hz.1]
-      calc ζ x * |t| ≤ 1 * |t| := mul_le_mul_of_nonneg_right hz.2 (abs_nonneg t)
-        _ ≤ l * ν := by rw [one_mul]; exact hl
-    exact (abs_add_le _ _).trans (add_le_add h1 h2)
-  have hfirst : ‖(R x * ζ x) • p + (R x * s + ζ x * t) • η x‖ ≤ a * ν + C * (b * ν + l * ν) := by
-    refine (norm_add_le _ _).trans (add_le_add ?_ ?_)
-    · rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (mul_nonneg hr hz.1)]
-      calc R x * ζ x * ‖p‖ ≤ R x * 1 * ‖p‖ :=
-            mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hz.2 hr) (norm_nonneg p)
-        _ ≤ a * ν := by rw [mul_one]; exact ha
-    · rw [norm_smul, Real.norm_eq_abs, mul_comm]
-      exact mul_le_mul hC hm (abs_nonneg _) hC0
-  calc ‖(WithLp.toLp 2 ((R x * ζ x) • p + (R x * s + ζ x * t) • η x, R x * s + ζ x * t) :
-          WithLp 2 (W × ℝ))‖
-      ≤ ‖(R x * ζ x) • p + (R x * s + ζ x * t) • η x‖ + |R x * s + ζ x * t| :=
-        WithLp.norm_toLp_prod_le _ _
-    _ ≤ a * ν + C * (b * ν + l * ν) + (b * ν + l * ν) := add_le_add hfirst hm
-    _ = (a + (C + 1) * (b + l)) * ν := by ring
-
 end BlockMFDeriv
 
 noncomputable def scaleBlockMap (ρ : E → ℝ) : E → BlockSpace (fun _ : Fin 2 => ℝ) :=
@@ -354,6 +312,48 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
+
+theorem norm_mvfderiv_block_le {R ζ : M → ℝ} {η : M → W} {x : M}
+    (hR : MDifferentiableAt I 𝓘(ℝ, ℝ) R x) (hζ : MDifferentiableAt I 𝓘(ℝ, ℝ) ζ x)
+    (hη : MDifferentiableAt I 𝓘(ℝ, W) η x) (v : TangentSpace I x) {ν a b C l : ℝ}
+    (hr : 0 ≤ R x) (hz : ζ x ∈ Icc (0 : ℝ) 1) (hC : ‖η x‖ ≤ C)
+    (ha : R x * ‖mvfderiv I η x v‖ ≤ a * ν) (hb : R x * |mvfderiv I ζ x v| ≤ b * ν)
+    (hl : |mvfderiv I R x v| ≤ l * ν) :
+    ‖mvfderiv I (fun y => WithLp.toLp 2 ((R y * ζ y) • η y, R y * ζ y)) x v‖ ≤
+      (a + (C + 1) * (b + l)) * ν := by
+  have hD := (hasMFDerivAt_block hR.hasMFDerivAt hζ.hasMFDerivAt hη.hasMFDerivAt).mfderiv
+  have hval : mvfderiv I (fun y => WithLp.toLp 2 ((R y * ζ y) • η y, R y * ζ y)) x v =
+      WithLp.toLp 2 ((R x * ζ x) • mvfderiv I η x v +
+        (R x * mvfderiv I ζ x v + ζ x * mvfderiv I R x v) • η x,
+        R x * mvfderiv I ζ x v + ζ x * mvfderiv I R x v) := by
+    rw [DifferentialGeometry.Analysis.mvfderiv_apply, hD]
+    rfl
+  rw [hval]
+  set p : W := mvfderiv I η x v with hp
+  set s : ℝ := mvfderiv I ζ x v with hs
+  set t : ℝ := mvfderiv I R x v with ht
+  have hC0 : 0 ≤ C := (norm_nonneg _).trans hC
+  have hm : |R x * s + ζ x * t| ≤ b * ν + l * ν := by
+    have h1 : |R x * s| ≤ b * ν := by rw [abs_mul, abs_of_nonneg hr]; exact hb
+    have h2 : |ζ x * t| ≤ l * ν := by
+      rw [abs_mul, abs_of_nonneg hz.1]
+      calc ζ x * |t| ≤ 1 * |t| := mul_le_mul_of_nonneg_right hz.2 (abs_nonneg t)
+        _ ≤ l * ν := by rw [one_mul]; exact hl
+    exact (abs_add_le _ _).trans (add_le_add h1 h2)
+  have hfirst : ‖(R x * ζ x) • p + (R x * s + ζ x * t) • η x‖ ≤ a * ν + C * (b * ν + l * ν) := by
+    refine (norm_add_le _ _).trans (add_le_add ?_ ?_)
+    · rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (mul_nonneg hr hz.1)]
+      calc R x * ζ x * ‖p‖ ≤ R x * 1 * ‖p‖ :=
+            mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hz.2 hr) (norm_nonneg p)
+        _ ≤ a * ν := by rw [mul_one]; exact ha
+    · rw [norm_smul, Real.norm_eq_abs, mul_comm]
+      exact mul_le_mul hC hm (abs_nonneg _) hC0
+  calc ‖(WithLp.toLp 2 ((R x * ζ x) • p + (R x * s + ζ x * t) • η x, R x * s + ζ x * t) :
+          WithLp 2 (W × ℝ))‖
+      ≤ ‖(R x * ζ x) • p + (R x * s + ζ x * t) • η x‖ + |R x * s + ζ x * t| :=
+        WithLp.norm_toLp_prod_le _ _
+    _ ≤ a * ν + C * (b * ν + l * ν) + (b * ν + l * ν) := add_le_add hfirst hm
+    _ = (a + (C + 1) * (b + l)) * ν := by ring
 
 section Assembly
 
@@ -489,7 +489,7 @@ theorem norm_mvfderiv_scaleBlock_le {ρ : M → ℝ} {x : M} (hρ : MDifferentia
   have h1 : mvfderiv I (fun _ : M => (1 : ℝ)) x v = 0 := by
     rw [mvfderiv_const]
     rfl
-  have h := norm_mvfderiv_block_apply_le (R := ρ) (ζ := fun _ => (1 : ℝ))
+  have h := norm_mvfderiv_block_le (R := ρ) (ζ := fun _ => (1 : ℝ))
     (η := fun _ => (0 : W)) hρ mdifferentiableAt_const mdifferentiableAt_const v (ν := ν)
     (a := 0) (b := 0) (C := 0) (l := Λ) hρ0 (by norm_num) (by simp)
     (by rw [h0, norm_zero, mul_zero, zero_mul]) (by rw [h1, abs_zero, mul_zero, zero_mul]) hl
