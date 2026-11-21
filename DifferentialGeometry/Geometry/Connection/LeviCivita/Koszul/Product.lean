@@ -15,23 +15,6 @@ namespace DifferentialGeometry.Geometry.Connection
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-local instance productHorizontalOneNormedGroup : NormedAddCommGroup (E →L[ℝ] ℝ) :=
-  inferInstance
-local instance productHorizontalOneNormedSpace : NormedSpace ℝ (E →L[ℝ] ℝ) :=
-  inferInstance
-local instance productHorizontalTwoNormedGroup : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) :=
-  inferInstance
-local instance productHorizontalTwoNormedSpace : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
-  inferInstance
-local instance productOneNormedGroup : NormedAddCommGroup ((E × ℝ) →L[ℝ] ℝ) :=
-  inferInstance
-local instance productOneNormedSpace : NormedSpace ℝ ((E × ℝ) →L[ℝ] ℝ) :=
-  inferInstance
-local instance productTwoNormedGroup : NormedAddCommGroup ((E × ℝ) →L[ℝ] (E × ℝ) →L[ℝ] ℝ) :=
-  inferInstance
-local instance productTwoNormedSpace : NormedSpace ℝ ((E × ℝ) →L[ℝ] (E × ℝ) →L[ℝ] ℝ) :=
-  inferInstance
-
 def lineProductMetricForm (B : E →L[ℝ] E →L[ℝ] ℝ) (c : ℝ) :
     (E × ℝ) →L[ℝ] (E × ℝ) →L[ℝ] ℝ :=
   c • B.bilinearComp (ContinuousLinearMap.fst ℝ E ℝ) (ContinuousLinearMap.fst ℝ E ℝ) +
