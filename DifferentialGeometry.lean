@@ -1739,7 +1739,6 @@ public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocal
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalNirenbergCoercivity
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalSecondDerivative
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalSobolev
-public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalSobolevNorm
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalWeakForm
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletMildData
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletNirenbergCoercivity
@@ -1750,7 +1749,6 @@ public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletNiren
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletNirenbergOperator
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletNirenbergSource
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletNirenbergSourceIntegral
-public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletNirenbergTest
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSemilinear
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSeparability
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSmoothBasis
