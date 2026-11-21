@@ -1931,6 +1931,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.Completene
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.Constancy
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.Deformation
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.DeformationSkeleton
+public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.Defs
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.FiniteMassBoundary
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.Forms
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.FormsDuality
