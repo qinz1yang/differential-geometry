@@ -82,7 +82,7 @@ theorem not_nonnegative_of_C1_upper_barriers_div_time
 
 theorem not_nonnegative_of_C1_majorants_shift
     (A : ℝ → ℝ) (T c D : ℝ) (hT : 0 < T + c)
-    (_hD : 0 < D) (hDpi : D < 2 * Real.pi)
+    (hDpi : D < 2 * Real.pi)
     (hcontinuous : ContinuousOn A (Ici T))
     (hnonnegative : ∀ t ∈ Ici T, 0 ≤ A t)
     (hmaj : ∀ t ∈ Ici T, ∃ (U : Set ℝ) (B : ℝ → ℝ) (d : ℝ),
