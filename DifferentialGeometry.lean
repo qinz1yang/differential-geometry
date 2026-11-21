@@ -14711,7 +14711,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBoundary
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThresholdSeedDriverResidualSupply
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TimeCoreTrace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TimeDerivative
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TimeDerivativeClauses
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TimeDerivativeCurvatureRetainedEventWindowDriverResidualRates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TimeDerivativeEventWindowDriverResidual
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TimeDerivativeRetainedEventWindowDriverResidual
