@@ -14170,7 +14170,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TailShift
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalAlternativeGapExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalCurvatureBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalDefect
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalDepthExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalDistanceEstimate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalEventSlabDerivativeBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalFootprintSlots
@@ -14179,7 +14178,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalMetr
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalPath
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalPickedCenterScalarBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalPickedCenterSliceDichotomy
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalPrefixRecords
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalPuncturedConeExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalRadiusSeparatedIncomingSlabScalarComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalScalarGate
