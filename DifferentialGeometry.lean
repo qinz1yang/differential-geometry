@@ -8399,7 +8399,6 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalLineBund
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalParam
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalParamBundle
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalParamBundleApplications
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalParamFrame
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalParamGlobal
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalParamRemodel
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalTube
