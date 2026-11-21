@@ -154,18 +154,12 @@ noncomputable def chosenPreimage
     {f : M → N} (hsurj : Function.Surjective f) (y : N) : M :=
   Classical.choose (hsurj y)
 
-omit [TopologicalSpace M] [TopologicalSpace N] in
-theorem chosenPreimage_spec
-    {f : M → N} (hsurj : Function.Surjective f) (y : N) :
-    f (chosenPreimage hsurj y) = y :=
-  Classical.choose_spec (hsurj y)
-
 noncomputable def descendedInner
     (g : SmoothRiemannianMetric I M) (f : M → N)
     (hf : IsLocalDiffeomorph I I ∞ f)
     (hsurj : Function.Surjective f) (y : N) :
     TangentSpace I y →L[Real] TangentSpace I y →L[Real] Real :=
-  chosenPreimage_spec hsurj y ▸
+  Classical.choose_spec (hsurj y) ▸
     localPushInner g f hf (chosenPreimage hsurj y)
 
 omit [FiniteDimensional Real E] [IsManifold I ∞ N] in
@@ -176,7 +170,7 @@ theorem descendedInner_eq_localPushInner
     (hcompat : metricFiberCompatible g f hf) (x : M) :
     descendedInner g f hf hsurj (f x) = localPushInner g f hf x := by
   exact hcompat (chosenPreimage hsurj (f x)) x
-    (chosenPreimage_spec hsurj (f x))
+    (Classical.choose_spec (hsurj (f x)))
 
 omit [FiniteDimensional Real E] [IsManifold I ∞ N] in
 theorem descendedInner_eq_localPushInner_of_eq
@@ -309,7 +303,7 @@ theorem descendedInner_symm
     descendedInner g f hf hsurj y v w =
       descendedInner g f hf hsurj y w v := by
   let x := chosenPreimage hsurj y
-  let hxy : f x = y := chosenPreimage_spec hsurj y
+  let hxy : f x = y := Classical.choose_spec (hsurj y)
   change (hxy ▸ localPushInner g f hf x) v w =
     (hxy ▸ localPushInner g f hf x) w v
   apply cast_bilinear_symm hxy
@@ -325,7 +319,7 @@ theorem descendedInner_pos
     (v : TangentSpace I y) (hv : v ≠ 0) :
     0 < descendedInner g f hf hsurj y v v := by
   let x := chosenPreimage hsurj y
-  let hxy : f x = y := chosenPreimage_spec hsurj y
+  let hxy : f x = y := Classical.choose_spec (hsurj y)
   change 0 < (hxy ▸ localPushInner g f hf x) v v
   apply cast_bilinear_pos hxy _ _ v hv
   intro a ha
@@ -365,7 +359,7 @@ noncomputable def LocalSection.ofLocal
     (f : M → N) (hf : IsLocalDiffeomorph I I ∞ f)
     (hsurj : Function.Surjective f) (y : N) : LocalSection I f y := by
   let x := chosenPreimage hsurj y
-  have hxy : f x = y := chosenPreimage_spec hsurj y
+  have hxy : f x = y := Classical.choose_spec (hsurj y)
   let hex : ∃ Φ : PartialDiffeomorph I I M N ∞, x ∈ Φ.source ∧ Set.EqOn f Φ Φ.source := by
     show ∃ Φ : PartialDiffeomorph I I M N ∞, x ∈ Φ.source ∧ Set.EqOn f Φ Φ.source
     exact hf x
