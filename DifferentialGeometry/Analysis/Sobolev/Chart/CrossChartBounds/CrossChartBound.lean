@@ -37,11 +37,6 @@ def crossChartCompact
     ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) :
       M → ℝ)
 
-lemma crossChartCompact_isClosed
-    [T2Space M] [SigmaCompactSpace M] (γ α : M) :
-    IsClosed (crossChartCompact (I := I) (M := M) γ α) :=
-  IsClosed.inter (isClosed_tsupport _) (isClosed_tsupport _)
-
 lemma crossChartCompact_subset_chartAt_source_γ
     [T2Space M] [SigmaCompactSpace M] (γ α : M) :
     crossChartCompact (I := I) (M := M) γ α ⊆ (chartAt H γ).source := by
@@ -57,7 +52,7 @@ lemma crossChartCompact_subset_chartAt_source_α
 lemma crossChartCompact_isCompact
     [CompactSpace M] [T2Space M] [SigmaCompactSpace M] (γ α : M) :
     IsCompact (crossChartCompact (I := I) (M := M) γ α) :=
-  (crossChartCompact_isClosed (I := I) (M := M) γ α).isCompact
+  (IsClosed.inter (isClosed_tsupport _) (isClosed_tsupport _)).isCompact
 
 
 lemma chartTransitionEuclid_det_fderiv_ne_zero_of_mem
