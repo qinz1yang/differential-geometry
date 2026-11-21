@@ -10145,6 +10145,7 @@ public import DifferentialGeometry.Geometry.Curvature.AffineRicciFamily
 public import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureBlock
 public import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorCone
 public import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorConeMetric
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorConeMetric.Defs
 public import DifferentialGeometry.Geometry.Curvature.Algebraic.Derivative
 public import DifferentialGeometry.Geometry.Curvature.Algebraic.Form
 public import DifferentialGeometry.Geometry.Curvature.Algebraic.HessianComm
