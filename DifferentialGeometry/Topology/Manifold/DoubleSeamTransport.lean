@@ -323,60 +323,6 @@ private theorem comp_inverse_apply_eq
   change (mfderiv I₂ I₃ g (f x)) ((mfderiv I₁ I₂ f x) (u x)) = _
   rw [hu, hinv.self_apply_inverse]
 
-theorem exists_doubleSeam_transport
-    {M E H F G : Type} [TopologicalSpace M] [CompactSpace M] [T2Space M]
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H] [ChartedSpace H M]
-    (I : ModelWithCorners ℝ E H) [IsManifold I ∞ M]
-    (B : Set M) [NormedAddCommGroup F] [NormedSpace ℝ F]
-    [TopologicalSpace G] [ChartedSpace G B] (J : ModelWithCorners ℝ F G)
-    [IsManifold J ∞ B] [BoundarylessManifold J B]
-    (L : (F × ℝ) ≃L[ℝ] E)
-    (r : C(M, ℝ)) (hr : ∀ b : B, r b.val = 0)
-    (hrsmooth : ContMDiff I 𝓘(ℝ, ℝ) ∞ r)
-    (hz : ∀ x, r x = 0 → x ∈ B) (hn : ∀ x, 0 ≤ r x)
-    (hI : ∀ x, 0 < r x → I.IsInteriorPoint x)
-    {a : ℝ} (c : C(B × Icc (0 : ℝ) a, M))
-    (hheight : ∀ q, r (c q) = q.2.val)
-    (hsmall : ∀ x, r x ≤ a → x ∈ range c) (hc : IsEmbedding c) (ha : 0 < a)
-    (d : Diffeomorph (J.prod 𝓘(ℝ, ℝ)) I
-      (doublePositiveStrip B (a := a)) (doublePositiveBand r (a := a)) ∞)
-    (hd : ∀ q, (d q).val = c (q.val.1, ⟨q.val.2, q.property.1.le, q.property.2.le⟩))
-    (b₀ : B)
-    (V : ∀ x : M, TangentSpace I x)
-    (hV : ContMDiff I I.tangent ∞ (fun x => (⟨x, V x⟩ : TangentBundle I M)))
-    (hsupp : IsCompact (tsupport V))
-    (W : ∀ q : B × ℝ, TangentSpace (J.prod 𝓘(ℝ, ℝ)) q)
-    (hW : ContMDiff (J.prod 𝓘(ℝ, ℝ)) (J.prod 𝓘(ℝ, ℝ)).tangent ∞
-      (fun q => (⟨q, W q⟩ : TangentBundle (J.prod 𝓘(ℝ, ℝ)) (B × ℝ))))
-    (hWsupp : IsCompact (tsupport W))
-    (hWtan : ∀ q : B × ℝ, q.2 = 0 → (W q).2 = 0)
-    (hWdatum : ∀ q : B × ℝ, q ∈ doublePositiveStrip B (a := a) →
-      W q = (mfderiv (J.prod 𝓘(ℝ, ℝ)) I
-        (fun q' : B × ℝ => doubleFold B
-          (doubleSeamPatch B r hr hz hn c hheight hsmall hc ha b₀ q')) q).inverse
-        (V (doubleFold B (doubleSeamPatch B r hr hz hn c hheight hsmall hc ha b₀ q)))) :
-    ∃ (A : ChartedSpace E (Double B)) (hA : IsManifold 𝓘(ℝ, E) ∞ (Double B))
-      (hT : T2Space (Double B)),
-      let _ := A
-      let _ := hA
-      let _ := hT
-      ∃ X : (z : Double B) → TangentSpace 𝓘(ℝ, E) z,
-        ContMDiff 𝓘(ℝ, E) (𝓘(ℝ, E)).tangent ∞
-          (fun z => (⟨z, X z⟩ : TangentBundle 𝓘(ℝ, E) (Double B))) ∧
-        IsCompact (tsupport X) ∧
-        (∀ x : M, 0 < r x →
-          X (doublePositive B x) = mfderiv I 𝓘(ℝ, E) (doublePositive B) x (V x)) ∧
-        (∀ q : B × ℝ, q.2 = 0 →
-          X (doubleSeamPatch B r hr hz hn c hheight hsmall hc ha b₀ q) =
-            mfderiv (J.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, E)
-              (doubleSeamPatch B r hr hz hn c hheight hsmall hc ha b₀) q (W q)) ∧
-        (∀ q : B × ℝ, q.2 = 0 →
-          ((mfderiv (J.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, E)
-              (doubleSeamPatch B r hr hz hn c hheight hsmall hc ha b₀) q).inverse
-            (X (doubleSeamPatch B r hr hz hn c hheight hsmall hc ha b₀ q))).2 = 0) := by
-  exact DifferentialGeometry.Geometry.VectorField.exists_contMDiff_vectorField_extension_of_double
-    I B J L r hr hrsmooth hz hn hI c hheight hsmall hc ha d hd b₀ V hV hsupp W hW hWsupp hWtan hWdatum
-
 theorem exists_doubleSeam_transport_of_eq_zero_on_collar
     {M E H F G : Type} [TopologicalSpace M] [CompactSpace M] [T2Space M]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H] [ChartedSpace H M]
