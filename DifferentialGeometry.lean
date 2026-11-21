@@ -12930,9 +12930,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabAnc
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabCutoffSupply
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabCutoffSupplyContradiction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabDataTransport
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabDepthExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabDerivativeBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabGapWithDerivativeTruncation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabHamiltonIveyDepthExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabHamiltonIveyParabolicRmControl
@@ -13334,7 +13332,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeTrigger
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeTriggerRicci
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeTriggerTransfer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeVolumeTriggerVanishes
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeWindowCollarAdmissibilityDistance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeWindowCollarAdmissibilityDistanceWithExtendedCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeWindowDistanceWithKappaSeedSupply
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeWindowDistortion
@@ -13345,7 +13342,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabAnch
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabCanonicalWitness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabClosure
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabClosure.Defs
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabDepthExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabHamiltonIveyDepthExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabHamiltonIveyParabolicRmControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabPickedBallWindow
@@ -13386,7 +13382,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateLinked
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateLinkedCanonicalWindows
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateLinkedWitness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateMain
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LatePinchingClosure
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateRecenterNeckScale
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateRecordPrefixReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateRecordScaleSeparation
@@ -14229,7 +14224,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabGuardedTimeControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabGuardedTimeControlWithCutoffRecords
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabLateHamiltonIvey
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabLateHamiltonIveyExtended
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabMetricTransfer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabPersistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabScalarComparison
