@@ -50,10 +50,6 @@ theorem nonneg_extinctionTime (T : ObservationTower P g) : 0 ≤ T.extinctionTim
     obtain ⟨b, hb, hbB, _⟩ := hB
     exact (lt_of_lt_of_le hb hbB).le
 
-theorem extinctionTime_le_of_extinctBy (T : ObservationTower P g) {B : ℝ}
-    (h : T.ExtinctBy B) : T.extinctionTime ≤ B :=
-  csInf_le (bddBelow_extinctBySet T) h
-
 theorem extinctBy_of_extinctionTime_lt (T : ObservationTower P g) {B : ℝ}
     (hne : ∃ B' : ℝ, T.ExtinctBy B') (h : T.extinctionTime < B) : T.ExtinctBy B := by
   obtain ⟨B', hB', hB'B⟩ :=

@@ -220,10 +220,4 @@ theorem exists_cutoff_records_of_seed_threshold {P : OrientedThreeStage.{u}} {g 
   · intro n x
     exact (F.tower.history (ind n)).inFixedHamiltonIveyRegion_rescale (hc n) (fun x' => hHI (ind n) x') x
 
-theorem seedStartTime_le_slabTime_sub_oneHundredthSq_eventually {c a Tn σ L R : ℕ → ℝ} (hc : ∀ n, 0 < c n) (hR : ∀ n, 0 < R n)
-    (hclock : ∀ n, a n = Tn n - 1 ^ 2) (h1 : ∀ n, 1 ≤ a n)
-    (hroom : ∀ n, Tn n - 1 ^ 2 / 2 ≤ σ n - L n ^ 2 / R n) :
-    ∀ᶠ n in atTop, max 1 (c n * a n / c n) ≤ σ n - (1 / 100 : ℝ) ^ 2 :=
-  Filter.Eventually.of_forall (seedStartTime_le_slabTime_sub_oneHundredthSq hc hR hclock h1 hroom)
-
 end DifferentialGeometry.RicciFlow.Surgery.Topology
