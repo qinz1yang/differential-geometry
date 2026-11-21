@@ -12723,8 +12723,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.Sli
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.SmallEdgeThreshold
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.SphereLoopModel.SphereLoopChainRegister
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.SphereLoopModel.SphereLoopChartFamily
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.SphereLoopModel.SphereLoopFamily
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.SphereLoopModel.SphereLoopSlimCentre
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.SphereLoopModel.SphereLoopSlimPieces
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StageRowAndCutCover
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StageRowFacts
