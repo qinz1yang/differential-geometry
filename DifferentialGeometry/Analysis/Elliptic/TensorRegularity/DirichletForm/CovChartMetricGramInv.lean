@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.ChartForm
 public import DifferentialGeometry.Analysis.Calculus.Inverse.MatrixSmoothness
+public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.DirichletForm.CovChartMetricGramInv.Defs
 
 @[expose] public section
 
@@ -29,16 +30,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
-
-abbrev CompIdx (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
-    (r s : ℕ) : Type _ :=
-  (Fin r → Fin (Module.finrank ℝ E)) × (Fin s → Fin (Module.finrank ℝ E))
-
-noncomputable def covChartMetricGramMatrix
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :
-    Matrix (CompIdx E r s) (CompIdx E r s) ℝ :=
-  Matrix.of (fun P Q => covChartMetricGram (I := I) (M := M) g r s α P Q y)
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
@@ -255,12 +246,6 @@ theorem covChartMetricGramMatrix_posDef
   rw [← hquad, ← hb_def]
   exact chartTensorInnerPointwise_rs_model_pos_of_ne_zero (I := I) (M := M)
     g r s α hb_base (gramCoeffTensor_ne_zero (E := E) r s hv)
-
-noncomputable def covChartMetricGramInv
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :
-    Matrix (CompIdx E r s) (CompIdx E r s) ℝ :=
-  (covChartMetricGramMatrix (I := I) (M := M) g r s α y)⁻¹
 
 omit [CompleteSpace E] [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
