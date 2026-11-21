@@ -55,7 +55,11 @@ theorem riemannianEDistOf_pullback_zero
       intro t
       apply hStar.segment_subset z.property
       have hm : modelPath.extend t ∈ range modelPath.extend := mem_range_self t
-      rwa [Path.extend_range, Path.range_withSittingInstants, Path.range_segment] at hm
+      have hRange : range modelPath = range (Path.segment (0 : E) (z : E)) := by
+        dsimp only [modelPath]
+        unfold Path.withSittingInstants
+        exact Path.range_reparam _ _ _ _
+      rwa [Path.extend_range, hRange, Path.range_segment] at hm
     let ρ : ℝ → U := fun t => ⟨modelPath.extend t, hModelMem t⟩
     have hModelSmooth : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ modelPath.extend :=
       ((Path.segment (0 : E) (z : E)).isContMDiffWithSittingInstants_withSittingInstants
