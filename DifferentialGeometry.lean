@@ -13448,7 +13448,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.Canoni
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CanonicalTimeControlSlabScaled
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CapWindowAgeBoundLate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CapWindowStdCompLate
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CrossingDepthExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CrossingDepthExtension2
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CrossingDepthExtension2C
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CrossingDepthHamiltonIvey
@@ -13511,7 +13510,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.Traced
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedRegionAncientLimitTimeControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedRegionLocalLimitDepthSchedule
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedRegionTimeZeroBlockDepthScalarBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedRegionTimeZeroScalarBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedTerminalCompactness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedTerminalCompactness2
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedTerminalCompactness2Window
