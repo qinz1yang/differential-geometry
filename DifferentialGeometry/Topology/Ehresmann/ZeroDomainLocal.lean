@@ -55,7 +55,7 @@ theorem zero_not_mem_interior (hcl : ∀ i, IsClosed (Zs i))
     rw [← hle i]
     exact hx.le
   have hxU := mem_others hdisj hxZ
-  have hcl' := mem_closure_pos_of_mfderiv_ne_zero (I := I) (hreg i x hx)
+  have hcl' := mem_closure_pos_of_nonzero_mfderiv (I := I) (hreg i x hx)
   rw [mem_closure_iff_nhds] at hcl'
   obtain ⟨y, hyt, hyp⟩ := hcl' (interior (⋃ j, Zs j) ∩ ⋂ j ∈ ({i}ᶜ : Set ι), (Zs j)ᶜ)
     (inter_mem (isOpen_interior.mem_nhds hint) ((isOpen_others hcl i).mem_nhds hxU))

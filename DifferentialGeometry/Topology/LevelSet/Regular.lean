@@ -216,7 +216,7 @@ theorem mem_closure_Ioo_of_mfderiv_ne_zero {E H M : Type*} [NormedAddCommGroup E
       DifferentialGeometry.Topology.Manifold.mfderiv_mul_of_eq_zero hG hb hGx]
     exact smul_ne_zero (sub_ne_zero.mpr (Ne.symm hc)) hGd
   have hcl (hc : f x ≠ c) : x ∈ closure {y | g x < g y} :=
-    DifferentialGeometry.Topology.Ehresmann.mem_closure_pos_of_mfderiv_ne_zero
+    DifferentialGeometry.Topology.mem_closure_pos_of_nonzero_mfderiv
       (I := I) (hgd hc)
   have above (hc : f x < c) :
       x ∈ closure {y | f x < f y ∧ f y < c} := by

@@ -46,10 +46,6 @@ private theorem surjective_mfderiv_scalar_comp {g : M → ℝ} {φ : ℝ → ℝ
   rw [h2]
   exact hEe.comp hsg
 
-theorem mem_closure_pos_of_mfderiv_ne_zero [I.Boundaryless] {h : M → ℝ} {x : M}
-    (hh : mfderiv I 𝓘(ℝ, ℝ) h x ≠ 0) : x ∈ closure {y | h x < h y} :=
-  DifferentialGeometry.Topology.mem_closure_pos_of_nonzero_mfderiv hh
-
 end Regular
 
 section DefiningFunction

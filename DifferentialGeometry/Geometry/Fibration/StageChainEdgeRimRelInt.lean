@@ -127,7 +127,7 @@ theorem edge_rim_not_relInt
           mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) C.edgeHeightGlobal x v := rfl
       rw [h2, h0] at hv
       exact zero_ne_one (α := ℝ) hv
-    have hcl := mem_closure_pos_of_mfderiv_ne_zero (I := 𝓘(ℝ, E3)) hne
+    have hcl := mem_closure_pos_of_nonzero_mfderiv (I := 𝓘(ℝ, E3)) hne
     refine not_mem_relInt_of_exists fun O hO hxO => ?_
     obtain ⟨p, ⟨hpO, hpI⟩, hpT⟩ := mem_closure_iff.mp hcl (O ∩ interior (edgeCarrier C K₃))
       (hO.inter isOpen_interior) ⟨hxO, hint⟩
