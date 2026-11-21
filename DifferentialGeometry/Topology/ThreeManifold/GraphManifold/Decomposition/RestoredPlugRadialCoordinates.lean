@@ -35,7 +35,6 @@ local notation "Cᵢ" => E.plugComponentCutCarrier h hlin d hs heq hc hn i
 local notation "Sᵢ" => E.plugComponentCapCarrier h hlin d hs hI heq hc hn hρ hρ1 havρ i
 local notation "Bᵢ" => E.plugSideBoundary h hlin d hs hI heq hc hn hρ hρ1 havρ i
 local notation "Kᵢ" => E.plugSideCapping h hlin d hs hI heq hc hn hρ hρ1 havρ i
-local notation "pᵢ" => E.plugComponentCapBallChart h hlin d hs hI heq hc hn hρ hρ1 havρ i
 
 variable (C1 : CompactCarrier.{u}) (hC1 : C1.kind = .withBoundary)
   [Nonempty C1.Carrier] [Nonempty (E.plugComponentCutCarrier h hlin d hs heq hc hn i).Carrier]
@@ -60,22 +59,10 @@ variable (C1 : CompactCarrier.{u}) (hC1 : C1.kind = .withBoundary)
 
 local notation "P0" => boundaryCappingUncappedPairing C1 (E.plugComponentCutCarrier h hlin d hs
   heq hc hn i) hC1 rfl (E.plugSideBoundary h hlin d hs hI heq hc hn hρ hρ1 havρ i) rfl E1 f hr0
-local notation "P1" => boundaryCappingCappedPairing C1 (E.plugComponentCutCarrier h hlin d hs heq
-  hc hn i) (E.plugComponentCapCarrier h hlin d hs hI heq hc hn hρ hρ1 havρ i) hC1 rfl
-  (E.plugSideBoundary h hlin d hs hI heq hc hn hρ hρ1 havρ i) rfl (E.plugSideCapping h hlin d hs
-  hI heq hc hn hρ hρ1 havρ i) E1 f hr1
 local notation "core" => boundaryCappingCore C1 (E.plugComponentCutCarrier h hlin d hs heq hc hn
   i) (E.plugComponentCapCarrier h hlin d hs hI heq hc hn hρ hρ1 havρ i) hC1 rfl rfl
   (E.plugSideBoundary h hlin d hs hI heq hc hn hρ hρ1 havρ i) rfl (E.plugSideCapping h hlin d hs
   hI heq hc hn hρ hρ1 havρ i) E1 f hr0 hr1
-local notation "qcap" => boundaryCappingCap C1 (E.plugComponentCutCarrier h hlin d hs heq hc hn i)
-  (E.plugComponentCapCarrier h hlin d hs hI heq hc hn hρ hρ1 havρ i) hC1 rfl (E.plugSideBoundary h
-  hlin d hs hI heq hc hn hρ hρ1 havρ i) rfl (E.plugSideCapping h hlin d hs hI heq hc hn hρ hρ1
-  havρ i) E1 f hr1
-local notation "qopen" => boundaryCappingOpenCaps C1 (E.plugComponentCutCarrier h hlin d hs heq hc
-  hn i) (E.plugComponentCapCarrier h hlin d hs hI heq hc hn hρ hρ1 havρ i) hC1 rfl
-  (E.plugSideBoundary h hlin d hs hI heq hc hn hρ hρ1 havρ i) rfl (E.plugSideCapping h hlin d hs
-  hI heq hc hn hρ hρ1 havρ i) E1 f hr1
 
 variable (M : ConnectedClosedOrientedManifold.{u} 3)
   (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) (𝓡 3)
