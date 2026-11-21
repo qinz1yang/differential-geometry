@@ -26217,7 +26217,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLBall
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallImageComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallPairCenteredPrism
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallPairNormalForm
-public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallProduct
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallThickening
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCell.SphereComplement
