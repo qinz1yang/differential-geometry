@@ -13416,7 +13416,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEvt
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEvtLate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HFlow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HFrontSlice
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HLift
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HLiftMain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HLowMain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HPRrev
