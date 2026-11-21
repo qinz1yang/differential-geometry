@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.SecondDifference
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarCrossEventBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.TracedRegion
 
 @[expose] public section
@@ -18,22 +19,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 namespace ObservedHistory
-
-private theorem scalar_le_of_normSq_le_P6M {M : Type*} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
-    (g : SmoothRiemannianMetric ThreeModel M) (x : M) {C : ℝ}
-    (h : normSq0S g x 4 (metricRm04At g x) ≤ C ^ 2) : metricScalarAt g x ≤ 9 * |C| := by
-  have hfin : Module.finrank ℝ (TangentSpace ThreeModel x) = 3 := by
-    change Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3
-    simp
-  have h1 := scalar_abs_le_rm g x
-  rw [hfin] at h1
-  have h2 : Real.sqrt (normSq0S g x 4 (metricRm04At g x)) ≤ |C| := by
-    rw [← Real.sqrt_sq_eq_abs]
-    exact Real.sqrt_le_sqrt h
-  have h3 := le_abs_self (metricScalarAt g x)
-  push_cast at h1
-  nlinarith [Real.sqrt_nonneg (normSq0S g x 4 (metricRm04At g x))]
 
 private theorem normSq_congr_P6M (H : ObservedHistory.{u}) {m m' : Fin (H.eventCount + 1)}
     (hm : m = m') (v C : ℝ) (p : (H.stage m).Carrier) (p' : (H.stage m').Carrier)
@@ -81,7 +66,7 @@ theorem scalar_le_of_isTracedRegion_trace (H : ObservedHistory.{u})
       rw [← hrest]
       rfl
     exact key e.castSucc hact h3 _
-  exact scalar_le_of_normSq_le_P6M _ _
+  exact scalar_le_of_normSq_le _ _
     (normSq_congr_P6M H hact t' C _ _ hpt hb)
 
 theorem scalar_le_of_isTracedRegion_window (H : ObservedHistory.{u})
@@ -109,7 +94,7 @@ theorem scalar_le_of_isTracedRegion_window (H : ObservedHistory.{u})
       rfl
     refine (key _ hact le_rfl rfl).trans ?_
     exact heq_of_eq A.endpoint_eq
-  exact scalar_le_of_normSq_le_P6M _ _
+  exact scalar_le_of_normSq_le _ _
     (normSq_congr_P6M H hact τ C _ _ hpt hb)
 
 end ObservedHistory
