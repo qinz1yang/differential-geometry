@@ -28,7 +28,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorFiel
 public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.VectorField.L2JetBound
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.CovariantDerivativeTerm
 
-public section
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
