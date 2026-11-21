@@ -25600,11 +25600,9 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ConeIntersection
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeIsotopy
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeLayerMap
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeLayers
-public import DifferentialGeometry.Topology.PiecewiseLinear.ConeManifold
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeMarkedPrism
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConePairExtension
-public import DifferentialGeometry.Topology.PiecewiseLinear.ConeSlab
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeSphereBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeStarCover
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConfinedOrderedBands
