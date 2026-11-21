@@ -91,31 +91,6 @@ def toRowsSource (S : ClosedChainERowsSource K R M δ εr Λz) :
   chain := S.chain.toChain
   chain_sel := rfl
 
-theorem adj_eq (S : ClosedChainERowsSource K R M δ εr Λz) :
-    S.toRowsSource.adj = S.chain.toChain.E :=
-  rfl
-
-theorem scale_eq (S : ClosedChainERowsSource K R M δ εr Λz) :
-    S.toRowsSource.scale = S.chain.toChain.scale :=
-  rfl
-
-theorem sel_eq (S : ClosedChainERowsSource K R M δ εr Λz) :
-    S.toRowsSource.sel 0 = S.chain.planes₀.rsel S.chain.x₀ ∧
-      S.toRowsSource.sel 1 = S.chain.planes₁.rsel S.chain.x₀ ∧
-      S.toRowsSource.sel 2 = S.chain.planes₂.rsel S.chain.x₀ :=
-  S.chain.sel_eq
-
-theorem plane_eq (S : ClosedChainERowsSource K R M δ εr Λz) :
-    S.chain.toChain.plane 0 = S.chain.planes₀.plane ∧
-      S.chain.toChain.plane 1 = S.chain.planes₁.plane ∧
-      S.chain.toChain.plane 2 = S.chain.planes₂.plane :=
-  S.chain.plane_eq
-
-theorem adj_close (S : ClosedChainERowsSource K R M δ εr Λz) (p : M.X) :
-    ‖S.chain.toChain.E p - cgpGlobalMap S.F.family.toLocalChartFamily S.F.family.zero p‖ <
-      R.stage.c 2 * S.F.ρ p :=
-  S.chain.toChain.stage_error_lt.2.2 p
-
 theorem eps_lt_one (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared
     K)))
     (S : ClosedChainERowsSource K R M δ εr Λz) : R.later.err.co.ε < 1 := by
@@ -141,30 +116,6 @@ theorem height_fun (S : ClosedChainERowsSource K R M δ εr Λz) :
     unfold ClosedChainRowsSource.height ClosedChainERowsSource.toRowsSource
       StageChain.rowsHeight StageChain.rowsAxis
     simp only [gafHeightVector, blockVectorCLM_apply, cgpEdgeTag]
-
-theorem edge_height
-    (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
-    (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
-    (S : ClosedChainERowsSource K R M δ εr Λz) {j : M.X} (hj : j ∈ S.F.family.edge.centres) :
-    R.heightTol < 1 / 1000 ∧
-    (∀ p ∈ ball j (100 * R.later.excl.Δ * S.F.ρ j), |S.F.family.edge.coord j p| <
-        5 * R.later.excl.Δ → 3 / 10 * R.later.excl.Δ ≤ S.F.family.edge.smoothing p / S.F.ρ p →
-      S.F.family.edge.smoothing p / S.F.ρ p < 5 * R.later.excl.Δ →
-        |S.toRowsSource.height p - S.F.family.edge.smoothing p / S.F.ρ p| <
-          R.heightTol) ∧
-    ∀ p ∈ ball j (100 * R.later.excl.Δ * S.F.ρ j), |S.F.family.edge.coord j p| <
-        5 * R.later.excl.Δ → 3 / 10 * R.later.excl.Δ < S.F.family.edge.smoothing p / S.F.ρ p →
-      S.F.family.edge.smoothing p / S.F.ρ p < 5 * R.later.excl.Δ →
-      ∀ W : TangentSpace 𝓘(ℝ, E3) p, (S.F.ρ j)⁻¹ ^ 2 * M.gX.inner p W W = 1 →
-        |mvfderiv 𝓘(ℝ, E3) S.toRowsSource.height p W -
-            mvfderiv 𝓘(ℝ, E3) (fun z => S.F.family.edge.smoothing z / S.F.ρ z) p W| <
-          R.heightTol :=
-by
-  have hEH := S.chain.toChain.edge_height (L := S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections)
-    (stageCwAt_nonneg R.stage 0) R.stage.sig_zero_le R.stage.c_two_bounds.2.2.1
-    (R.chain_scale_small hNb hcw) R.later.ε_pos.le (S.eps_lt_one hT) hj
-  rw [R.heightTol_eq, S.height_fun]
-  exact hEH
 
 end ClosedChainERowsSource
 
