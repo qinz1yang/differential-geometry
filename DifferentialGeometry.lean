@@ -8301,7 +8301,6 @@ public import DifferentialGeometry.Geometry.Comparison.AnnularStrainers
 public import DifferentialGeometry.Geometry.Comparison.ArbitraryQualityPairedAngles
 public import DifferentialGeometry.Geometry.Comparison.BairePairedComparisons
 public import DifferentialGeometry.Geometry.Comparison.BalancedAngleDifference
-public import DifferentialGeometry.Geometry.Comparison.BalancedCrossAngles
 public import DifferentialGeometry.Geometry.Comparison.BalancedMidpoint
 public import DifferentialGeometry.Geometry.Comparison.BallCapture
 public import DifferentialGeometry.Geometry.Comparison.BallCurvatureScale
@@ -8441,7 +8440,6 @@ public import DifferentialGeometry.Geometry.Comparison.CradleSequenceThreeFifths
 public import DifferentialGeometry.Geometry.Comparison.CradleSideLimit
 public import DifferentialGeometry.Geometry.Comparison.CradleSideLimitThreeFifths
 public import DifferentialGeometry.Geometry.Comparison.CradleSmallHinges
-public import DifferentialGeometry.Geometry.Comparison.CrossAngleArithmetic
 public import DifferentialGeometry.Geometry.Comparison.CrossingLineCoordinates
 public import DifferentialGeometry.Geometry.Comparison.CurvatureRadius
 public import DifferentialGeometry.Geometry.Comparison.CurvatureRescaling
@@ -8897,7 +8895,6 @@ public import DifferentialGeometry.Geometry.Comparison.PairedCorrection
 public import DifferentialGeometry.Geometry.Comparison.PairedDistanceLocalOpenness
 public import DifferentialGeometry.Geometry.Comparison.PairedDistanceOpenness
 public import DifferentialGeometry.Geometry.Comparison.PairedDistanceResidual
-public import DifferentialGeometry.Geometry.Comparison.PairedRankIncrease
 public import DifferentialGeometry.Geometry.Comparison.ParallelLines
 public import DifferentialGeometry.Geometry.Comparison.PathLength
 public import DifferentialGeometry.Geometry.Comparison.PerimeterBudgetInteriorComparison
@@ -8912,7 +8909,6 @@ public import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
 public import DifferentialGeometry.Geometry.Comparison.RadialLength
 public import DifferentialGeometry.Geometry.Comparison.RadialTransport
 public import DifferentialGeometry.Geometry.Comparison.RankExclusionChart
-public import DifferentialGeometry.Geometry.Comparison.RankExclusionLower
 public import DifferentialGeometry.Geometry.Comparison.RankOneComparison
 public import DifferentialGeometry.Geometry.Comparison.RankThreeComparison
 public import DifferentialGeometry.Geometry.Comparison.RayAngle
