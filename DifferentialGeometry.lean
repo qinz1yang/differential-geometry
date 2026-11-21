@@ -26167,7 +26167,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellChartBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellChartCircleRuns
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellChartGluing
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellChartLocalSide
-public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellDiskExtension
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellEnlargement
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellInterior
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellInteriorImage
