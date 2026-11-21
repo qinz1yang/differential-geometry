@@ -54,7 +54,10 @@ theorem exists_smooth_ellipsoidShell_parametrization
       ContMDiffOn 𝓘(ℝ, E) ((𝓡 n).prod (𝓡∂ 1)) ∞ e.symm e.target := by
   let a := ellipsoidRadialFunction A r
   let b := fun u : sphere (0 : E) 1 ↦ DifferentialGeometry.Analysis.ballRadialFunction p R (u : E)
-  have ha : ∀ u, 0 < a u := ellipsoidRadialFunction_pos A hr
+  have ha : ∀ u, 0 < a u := fun u =>
+    div_pos hr (norm_pos_iff.mpr (by
+      intro h
+      exact ne_zero_of_mem_unit_sphere u (A.symm.injective (by simpa only [map_zero] using h))))
   have hab : ∀ u, a u < b u := ellipsoidRadialFunction_lt_ballRadialFunction A p hr hp hsub
   have has : ContMDiff (𝓡 n) 𝓘(ℝ) ∞ a := contMDiff_ellipsoidRadialFunction A r
   have hbs : ContMDiff (𝓡 n) 𝓘(ℝ) ∞ b :=

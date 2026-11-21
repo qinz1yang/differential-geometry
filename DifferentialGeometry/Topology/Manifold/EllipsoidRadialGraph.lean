@@ -25,10 +25,6 @@ private theorem norm_symm_unit_pos (A : E ≃L[ℝ] E) (u : sphere (0 : E) 1) :
   apply ne_zero_of_mem_unit_sphere u
   simpa only [A.apply_symm_apply, map_zero] using congrArg A h
 
-theorem ellipsoidRadialFunction_pos (A : E ≃L[ℝ] E) {r : ℝ} (hr : 0 < r)
-    (u : sphere (0 : E) 1) : 0 < ellipsoidRadialFunction A r u :=
-  div_pos hr (norm_symm_unit_pos A u)
-
 theorem contMDiff_ellipsoidRadialFunction {n : ℕ} [Fact (finrank ℝ E = n + 1)]
     (A : E ≃L[ℝ] E) (r : ℝ) :
     ContMDiff (𝓡 n) 𝓘(ℝ) ∞ (ellipsoidRadialFunction A r) := by
@@ -88,7 +84,7 @@ theorem ellipsoidRadialFunction_lt_ballRadialFunction
     (hsub : (fun x ↦ A x + p) '' closedBall 0 r ⊆ ball 0 R)
     (u : sphere (0 : E) 1) :
     ellipsoidRadialFunction A r u < DifferentialGeometry.Analysis.ballRadialFunction p R (u : E) := by
-  have ha := ellipsoidRadialFunction_pos A hr u
+  have ha := div_pos hr (norm_symm_unit_pos A u)
   have hi := (smul_add_mem_closedEllipsoid_iff A p r u ha.le).mpr le_rfl
   exact (DifferentialGeometry.Analysis.smul_add_mem_ball_iff hp (norm_eq_of_mem_sphere u) ha.le).mp (hsub hi)
 
