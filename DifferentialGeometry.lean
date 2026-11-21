@@ -19107,7 +19107,6 @@ public import DifferentialGeometry.Geometry.Metric.CkCloseness
 public import DifferentialGeometry.Geometry.Metric.CloudAdjustmentApplications
 public import DifferentialGeometry.Geometry.Metric.CloudBoundaryEstimates
 public import DifferentialGeometry.Geometry.Metric.CloudBoundaryFlat
-public import DifferentialGeometry.Geometry.Metric.CloudContributorApplications
 public import DifferentialGeometry.Geometry.Metric.CloudContributorLocality
 public import DifferentialGeometry.Geometry.Metric.CloudCoordinateLocalityBindings
 public import DifferentialGeometry.Geometry.Metric.CloudCoverBindings
@@ -19143,12 +19142,10 @@ public import DifferentialGeometry.Geometry.Metric.CloudSmoothingModulusRow
 public import DifferentialGeometry.Geometry.Metric.CloudSpectralJets
 public import DifferentialGeometry.Geometry.Metric.CloudSpectralOrthogonalSpan
 public import DifferentialGeometry.Geometry.Metric.CloudSpectralRow
-public import DifferentialGeometry.Geometry.Metric.CloudStageApplications
 public import DifferentialGeometry.Geometry.Metric.CloudStageBinding
 public import DifferentialGeometry.Geometry.Metric.CloudStagePreservation
 public import DifferentialGeometry.Geometry.Metric.CloudSubmersion
 public import DifferentialGeometry.Geometry.Metric.CloudSupportScale
-public import DifferentialGeometry.Geometry.Metric.CloudZeroMarkerApplications
 public import DifferentialGeometry.Geometry.Metric.CloudZeroMarkerBound
 public import DifferentialGeometry.Geometry.Metric.CloudZeroSetManifold
 public import DifferentialGeometry.Geometry.Metric.CoarseBorder
