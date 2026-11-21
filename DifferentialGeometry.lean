@@ -507,7 +507,6 @@ public import DifferentialGeometry.Analysis.Calculus.Inverse.RectangleInjectivit
 public import DifferentialGeometry.Analysis.Calculus.Inverse.RingBounds
 public import DifferentialGeometry.Analysis.Calculus.Inverse.ScaledContractionGraphJets
 public import DifferentialGeometry.Analysis.Calculus.Inverse.SliceInjectivity
-public import DifferentialGeometry.Analysis.Calculus.Inverse.SmallNormalGraphDerivative
 public import DifferentialGeometry.Analysis.Calculus.Inverse.SmoothLocalInverse
 public import DifferentialGeometry.Analysis.Calculus.Inverse.SmoothRightInverse
 public import DifferentialGeometry.Analysis.Calculus.Inverse.SmoothUniformInverse
