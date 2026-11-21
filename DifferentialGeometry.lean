@@ -23485,9 +23485,7 @@ public import DifferentialGeometry.Topology.LoopSpace.Rotation
 public import DifferentialGeometry.Topology.LoopSpace.ShortFamilies
 public import DifferentialGeometry.Topology.LoopSpace.ShortSphereFamilies
 public import DifferentialGeometry.Topology.LoopSpace.SmoothRepresentatives
-public import DifferentialGeometry.Topology.LoopSpace.SmoothingC1
 public import DifferentialGeometry.Topology.LoopSpace.SmoothingCoherence
-public import DifferentialGeometry.Topology.LoopSpace.SmoothingDerivatives
 public import DifferentialGeometry.Topology.LoopSpace.SmoothingLipschitz
 public import DifferentialGeometry.Topology.LoopSpace.SmoothingSuperposition
 public import DifferentialGeometry.Topology.LoopSpace.SpanningDisk.Reparametrization
