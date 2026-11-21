@@ -142,13 +142,12 @@ open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Topology.Manifold.Attachment DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow.StandardCap
-abbrev WideStaticRequests.E3 := EuclideanSpace ℝ (Fin 3)
-local instance instChartedSpaceE3InsertionQuotientWideStaticRequests {B : ℝ} {hB : 0 < B} : ChartedSpace WideStaticRequests.E3 (InsertionQuotient hB) :=
+local instance instChartedSpaceE3InsertionQuotientWideStaticRequests {B : ℝ} {hB : 0 < B} : ChartedSpace WideModelChart.E3 (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
 local instance instIsManifoldRealEuclideanSpaceFin3InsertionQuotientWideStaticRequests {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
 
-def WideStaticRequests.capTip : {x : WideStaticRequests.E3 // ‖x‖ ≤ transitionEnd} := ⟨0, by simpa using transitionEnd_pos.le⟩
+def WideStaticRequests.capTip : {x : WideModelChart.E3 // ‖x‖ ≤ transitionEnd} := ⟨0, by simpa using transitionEnd_pos.le⟩
 
 theorem exists_wideModel_request_threshold (A : ℝ) (hA : 0 < A) (P : StaticRequest) :
     ∃ δ₀ : ℝ, 0 < δ₀ ∧ δ₀ < 1 / 2 ∧ ∀ δ : ℝ, 0 < δ → δ ≤ δ₀ →
