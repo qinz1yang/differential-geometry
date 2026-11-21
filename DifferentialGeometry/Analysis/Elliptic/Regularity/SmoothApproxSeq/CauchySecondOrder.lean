@@ -44,19 +44,6 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 variable [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-private noncomputable def smoothScalarSub
-    {g : SmoothRiemannianMetric I M}
-    (v₁ v₂ : SmoothScalar g) : SmoothScalar g :=
-  { toFun := fun x => v₁.toFun x - v₂.toFun x
-    smooth := v₁.smooth.sub v₂.smooth }
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma smoothScalarSub_toFun
-    {g : SmoothRiemannianMetric I M}
-    (v₁ v₂ : SmoothScalar g) :
-    (smoothScalarSub v₁ v₂).toFun = fun x => v₁.toFun x - v₂.toFun x := rfl
-
 theorem H1ComplToLp_memWkpChart_three_two
     (g : SmoothRiemannianMetric I M)
     {u_h : H1Compl (I := I) (M := M) g}
@@ -215,10 +202,10 @@ theorem smoothApproxSeq_smoothFChartResidual_wkpNorm_cauchy_w22
     with hvm_def
   set vn : SmoothScalar g := smoothApproxSeqWkpThree (I := I) (M := M) g hu_h n
     with hvn_def
-  set vdiff : SmoothScalar g := smoothScalarSub vm vn with hvdiff_def
+  set vdiff : SmoothScalar g := vm - vn with hvdiff_def
   have hvdiff_toFun :
       vdiff.toFun = fun x => vm.toFun x - vn.toFun x :=
-    smoothScalarSub_toFun vm vn
+    SmoothScalar.toFun_sub vm vn
   have h_ae_sub :=
     smoothFChartResidual_ae_sub (I := I) (M := M) g α vm vn vdiff hvdiff_toFun
   have h_wkp_eq :
