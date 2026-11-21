@@ -14568,7 +14568,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSurviveMetric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWire
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SubArith
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SubConsts
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SubMain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SubPoint
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SubWindow
