@@ -41,7 +41,7 @@ theorem IsConformalMinimizingDisk.nonconstant
       simp
     rw [hz] at he
     exact abs_eq_zero.mp ((mul_eq_zero.mp he.symm).resolve_right
-      (ne_of_gt (riemannianCurveSpeed_pos g (hγ.immersed (φ θ)))))
+      (ne_of_gt (Real.sqrt_pos.mpr (g.pos _ _ (hγ.immersed (φ θ))))))
   have he := is_const_of_deriv_eq_zero (hφ.differentiable (by simp)) hder (2 * Real.pi) 0
   have hh := hp 0
   rw [zero_add, he] at hh

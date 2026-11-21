@@ -31,7 +31,7 @@ theorem contMDiff_riemannianCurveCurvature (g : SmoothRiemannianMetric 𝓘(ℝ,
       (fun t => TotalSpace.mk' E (γ t) (riemannianCurveCurvature g γ t)) := by
   have hD := contMDiff_covDerivAlong g (contMDiff_riemannianCurveUnitTangent g hγ hi)
   have hs := (contDiff_riemannianCurveSpeed g hγ hi).inv
-    (fun t => ne_of_gt (riemannianCurveSpeed_pos g (hi t)))
+    (fun t => ne_of_gt (Real.sqrt_pos.mpr (g.pos _ _ (hi t))))
   intro t
   exact contMDiffAt_tangent_smul hs.contMDiff.contMDiffAt hD.contMDiffAt
 
@@ -68,7 +68,7 @@ theorem riemannianCurveCurvature_inner_normal (g : SmoothRiemannianMetric 𝓘(�
   have hr := (contDiffAt_chartRepAt_of_section (hV.contMDiffAt (x := t))).differentiableAt
     (by simp : (∞ : WithTop ℕ∞) ≠ 0)
   have hs := (contDiffAt_riemannianCurveSpeed g hγ ht).inv
-    (ne_of_gt (riemannianCurveSpeed_pos g ht))
+    (ne_of_gt (Real.sqrt_pos.mpr (g.pos _ _ ht)))
   unfold riemannianCurveCurvature riemannianCurveUnitTangent
   erw [covDerivAlong_smulFun g γ (fun s => (riemannianCurveSpeed g γ s)⁻¹)
     (fun s => mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) γ s 1) t (hs.differentiableAt (by simp)) hr]

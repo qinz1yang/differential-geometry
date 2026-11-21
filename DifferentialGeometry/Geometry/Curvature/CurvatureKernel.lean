@@ -76,7 +76,7 @@ theorem sqrt_curvature_le_acceleration [FiniteDimensional ℝ E]
         (covDerivAlong g γ (fun s => mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) γ s 1) t)
         (covDerivAlong g γ (fun s => mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) γ s 1) t)) /
         riemannianCurveSpeed g γ t ^ 2 := by
-  have hs : 0 < riemannianCurveSpeed g γ t := riemannianCurveSpeed_pos g (hi t)
+  have hs : 0 < riemannianCurveSpeed g γ t := Real.sqrt_pos.mpr (g.pos _ _ (hi t))
   set κ := riemannianCurveCurvature g γ t with hκ
   set A := covDerivAlong g γ (fun s => mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) γ s 1) t with hA
   have hT : riemannianCurveUnitTangent g γ t =
@@ -137,7 +137,7 @@ theorem sqrt_curvature_perturbation [FiniteDimensional ℝ E] [T2Space M]
     (fun s => mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) γ s 1) t hγd hΛ hA hmetric hconnection hvelocity
     hvelocity hderivative
   refine (sqrt_curvature_le_acceleration ĝ hγ hi t).trans ?_
-  have hs := riemannianCurveSpeed_pos ĝ (hi t)
+  have hs : 0 < riemannianCurveSpeed ĝ γ t := Real.sqrt_pos.mpr (ĝ.pos _ _ (hi t))
   exact div_le_div_of_nonneg_right hacc (pow_pos hs 2).le
 
 theorem sqrt_curvature_scaled_perturbation [FiniteDimensional ℝ E] [T2Space M]

@@ -21,10 +21,6 @@ def riemannianCurveUnitTangent (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (γ : ℝ → M) (t : ℝ) : TangentSpace 𝓘(ℝ, E) (γ t) :=
   (riemannianCurveSpeed g γ t)⁻¹ • mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) γ t 1
 
-theorem riemannianCurveSpeed_pos (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
-    {γ : ℝ → M} {t : ℝ} (ht : mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) γ t 1 ≠ 0) :
-    0 < riemannianCurveSpeed g γ t := Real.sqrt_pos.mpr (g.pos _ _ ht)
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 set_option backward.isDefEq.respectTransparency false in
@@ -59,7 +55,7 @@ theorem contMDiff_riemannianCurveUnitTangent (g : SmoothRiemannianMetric 𝓘(�
   have hV := contMDiffOn_univ.mp
     (contMDiffOn_source_partial isOpen_univ hγ.contMDiffOn (m := ∞) (by simp) 1)
   have hs := (contDiff_riemannianCurveSpeed g hγ hi).inv
-    (fun t => ne_of_gt (riemannianCurveSpeed_pos g (hi t)))
+    (fun t => ne_of_gt (Real.sqrt_pos.mpr (g.pos _ _ (hi t))))
   intro t
   exact contMDiffAt_tangent_smul hs.contMDiff.contMDiffAt hV.contMDiffAt
 
