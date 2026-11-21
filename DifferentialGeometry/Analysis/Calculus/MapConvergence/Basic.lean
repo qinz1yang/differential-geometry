@@ -11,6 +11,7 @@ public import Mathlib.Topology.Algebra.Module.FiniteDimension
 public import Mathlib.Topology.MetricSpace.Equicontinuity
 public import Mathlib.Topology.MetricSpace.Pseudo.Basic
 public import DifferentialGeometry.Analysis.Calculus.Inequalities
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Defs
 public import DifferentialGeometry.Topology.Sequences.Subsequence
 
 @[expose] public section
@@ -29,19 +30,9 @@ variable {E F : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-noncomputable def mapDerivNorm (r : ℕ) (Φk Φinf : E → F) (x : E) : ℝ :=
-  ‖iteratedFDeriv ℝ r (fun y => Φk y - Φinf y) x‖
-
 theorem mapDerivNorm_nonneg (r : ℕ) (Φk Φinf : E → F) (x : E) :
     0 ≤ mapDerivNorm r Φk Φinf x :=
   norm_nonneg _
-
-def MapCPConvergenceOn (K : Set E) (p : ℕ) (Φ : ℕ → E → F) (Φinf : E → F) : Prop :=
-  ∀ ε : ℝ, 0 < ε → ∃ k0 : ℕ, ∀ k : ℕ, k0 ≤ k →
-    ∀ r : ℕ, r ≤ p → ∀ x ∈ K, mapDerivNorm r (Φ k) Φinf x ≤ ε
-
-def MapCInfConvergenceOnCompacts (U : Set E) (Φ : ℕ → E → F) (Φinf : E → F) : Prop :=
-  ∀ K : Set E, IsCompact K → K ⊆ U → ∀ p : ℕ, MapCPConvergenceOn K p Φ Φinf
 
 theorem MapCPConvergenceOn.mono_order {K : Set E} {p p' : ℕ} (hp : p' ≤ p)
     {Φ : ℕ → E → F} {Φinf : E → F} (h : MapCPConvergenceOn K p Φ Φinf) :

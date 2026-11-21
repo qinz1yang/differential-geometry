@@ -670,6 +670,7 @@ public import DifferentialGeometry.Analysis.Calculus.MapConvergence.CompactLocal
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Configuration
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.CutoffInterpolation
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Defs
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.DerivativeBounds
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.DeterminantSign
