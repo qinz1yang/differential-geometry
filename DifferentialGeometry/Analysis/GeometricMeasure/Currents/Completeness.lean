@@ -863,7 +863,7 @@ theorem weightedTangent_iff_approxTangent : ∀ (N k : ℕ) (E : Set (EuclideanS
         hθ₀ (hθ x hxE) hw hr hθx (hx₂ i hxS))
       ⟨1, one_pos, hCr⟩ (hx₁ i hxS) h₀
   · intro hu
-    exact DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula.weighted_tangent_transfer N k E (C i) θ x Q hE (hCm i) (hCE i) hi hθ₀
+    exact DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula.weighted_tangent_transfer N k E (C i) θ x Q hE (hCm i) (hCE i) hθ₀
       (DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula.tangent_transfer N k (C i) E x Q (hCm i) hE hu
         ⟨1, one_pos, hEfin _ (isCompact_closedBall x 1)⟩ h₀ (hx₁ i hxS))
       hr hθx (hx₂ i hxS)

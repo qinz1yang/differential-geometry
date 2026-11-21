@@ -2291,7 +2291,7 @@ theorem weighted_tangent_on_c1_chart :
     (by simpa only [setLIntegral_one] using hy₂ (mem_univ _) fun h => h.2 hyk)
   obtain ⟨ε, hε, hεV⟩ := Metric.isOpen_iff.1 hV _ (hMV hyMN.1)
   exact weighted_tangent_transfer Q n M (C k) θ (Φ w) _ hM
-    (hCm k).nullMeasurableSet (hCM k) hyk (fun x hx => (hθ x hx).le) hCT
+    (hCm k).nullMeasurableSet (hCM k) (fun x hx => (hθ x hx).le) hCT
     ⟨ε / 2, half_pos hε, (measure_mono inter_subset_left).trans_lt (hCfin k),
       hθK _ (isCompact_closedBall _ _) ((closedBall_subset_ball (half_lt_self hε)).trans hεV)⟩
     ((hθC k).continuousWithinAt hyk) (hy₃ (hMV hyMN.1) fun h => h.2 hyk)

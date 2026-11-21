@@ -2295,7 +2295,7 @@ theorem weighted_tangent_transfer
     (T : Submodule ℝ (EuclideanSpace ℝ (Fin Q)))
     (hM : NullMeasurableSet M (μHE[n] : Measure (EuclideanSpace ℝ (Fin Q))))
     (hC : NullMeasurableSet C (μHE[n] : Measure (EuclideanSpace ℝ (Fin Q))))
-    (hCM : C ⊆ M) (_hyC : y ∈ C) (htheta : ∀ x ∈ M, 0 ≤ theta x)
+    (hCM : C ⊆ M) (htheta : ∀ x ∈ M, 0 ≤ theta x)
     (hT : HasApproximateTangentSpaceAt n C y T)
     (hr : ∃ r : ℝ, 0 < r ∧ (μHE[n] : Measure (EuclideanSpace ℝ (Fin Q))) (C ∩ closedBall y r) < ∞ ∧
       IntegrableOn theta (M ∩ closedBall y r) (μHE[n] : Measure (EuclideanSpace ℝ (Fin Q))))
@@ -2478,7 +2478,7 @@ private theorem slicing_im_coarea_chart_tangent
       (hy1 (mem_univ _) fun h ↦ h.2 hyN) (hy2 (mem_univ _) fun h ↦ h.2 hyC)
     obtain ⟨eps, heps, hepsV⟩ := Metric.isOpen_iff.1 hV _ hyV
     exact weighted_tangent_transfer Q n M (C k) theta (Phi w) _ hM
-      hCm.nullMeasurableSet (hCM k) hyC (fun x hx ↦ (htheta x hx).le) hCT
+      hCm.nullMeasurableSet (hCM k) (fun x hx ↦ (htheta x hx).le) hCT
       ⟨eps / 2, half_pos heps, (measure_mono inter_subset_left).trans_lt (hCfin k),
         hint _ (isCompact_closedBall _ _)
           ((closedBall_subset_ball (half_lt_self heps)).trans hepsV)⟩
