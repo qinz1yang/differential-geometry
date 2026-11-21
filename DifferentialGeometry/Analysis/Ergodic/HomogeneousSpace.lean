@@ -44,24 +44,17 @@ theorem smul_set_eq_preimage_right (Γ : Subgroup G) (g : G) (U : Set (FrameQuot
 
 variable [TopologicalSpace G] [IsTopologicalGroup G]
 
-omit [IsTopologicalGroup G] in
-theorem continuous_projection (Γ : Subgroup G) : Continuous (projection Γ) :=
-  continuous_quotient_mk'
-
-theorem isOpenQuotientMap_projection (Γ : Subgroup G) : IsOpenQuotientMap (projection Γ) :=
-  MulAction.isOpenQuotientMap_quotientMk
-
 instance continuous_inverseRightAction (Γ : Subgroup G) :
     ContinuousSMul G (FrameQuotient Γ) := by
   constructor
-  have hp := (IsOpenQuotientMap.id (X := G)).prodMap (isOpenQuotientMap_projection Γ)
+  have hp := (IsOpenQuotientMap.id (X := G)).prodMap (show IsOpenQuotientMap (projection Γ) from MulAction.isOpenQuotientMap_quotientMk)
   rw [← hp.continuous_comp_iff]
   change Continuous (fun p : G × G => projection Γ (p.2 * p.1⁻¹))
-  exact (continuous_projection Γ).comp (continuous_snd.mul continuous_fst.inv)
+  exact (show Continuous (projection Γ) from continuous_quotient_mk').comp (continuous_snd.mul continuous_fst.inv)
 
 theorem quotient_locallyCompact (Γ : Subgroup G) [LocallyCompactSpace G] :
     LocallyCompactSpace (FrameQuotient Γ) :=
-  (isOpenQuotientMap_projection Γ).locallyCompactSpace
+  (show IsOpenQuotientMap (projection Γ) from MulAction.isOpenQuotientMap_quotientMk).locallyCompactSpace
 
 variable [MeasurableSpace G] [BorelSpace G]
 
@@ -90,7 +83,7 @@ theorem null_or_conull_of_all_right (Γ : Subgroup G) (μ : Measure G)
     {U : Set (FrameQuotient Γ)} (hU : MeasurableSet U)
     (h : ∀ g : G, right Γ g ⁻¹' U =ᵐ[ν] U) :
     ν U = 0 ∨ ν Uᶜ = 0 := by
-  have hA : MeasurableSet (projection Γ ⁻¹' U) := (measurable_projection Γ) hU
+  have hA : MeasurableSet (projection Γ ⁻¹' U) := (show Measurable (projection Γ) from measurable_quotient_mk'') hU
   have hconst := aeconst_of_forall_preimage_smul_ae_eq Gᵐᵒᵖ hA.nullMeasurableSet
     (fun g => lift_ae_eq Γ μ ν hn ((measurable_right Γ g.unop) hU) hU (h g.unop))
   rcases eventuallyEmptyOrUniv_iff'.mp hconst with hzero | hone
@@ -125,7 +118,7 @@ theorem po_quotient_borel : BorelSpace (FrameQuotient Γ) := by
   have hqs : Function.Surjective q := QuotientGroup.mk'_surjective _
   have he := hq.map_eq_borel hqs
   have hs : Function.Surjective (projection Γ) := Quotient.mk''_surjective
-  have hp := ((continuous_projection Γ).comp hq).map_eq_borel (hs.comp hqs)
+  have hp := ((show Continuous (projection Γ) from continuous_quotient_mk').comp hq).map_eq_borel (hs.comp hqs)
   constructor
   change MeasurableSpace.map (projection Γ) (borel (PO n 1)) = borel (FrameQuotient Γ)
   rw [← he, MeasurableSpace.map_comp]

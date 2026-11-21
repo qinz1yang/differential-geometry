@@ -55,13 +55,9 @@ def rightEquiv (Γ : Subgroup G) (g : G) : FrameQuotient Γ ≃ FrameQuotient Γ
 variable [TopologicalSpace G] [IsTopologicalGroup G]
 variable [MeasurableSpace G] [BorelSpace G]
 
-omit [TopologicalSpace G] [IsTopologicalGroup G] [BorelSpace G] in
-theorem measurable_projection (Γ : Subgroup G) : Measurable (projection Γ) :=
-  measurable_quotient_mk''
-
 theorem measurable_right (Γ : Subgroup G) (g : G) : Measurable (right Γ g) := by
   apply measurable_from_quotient.mpr
-  exact (measurable_projection Γ).comp (continuous_mul_const g).measurable
+  exact (show Measurable (projection Γ) from measurable_quotient_mk'').comp (continuous_mul_const g).measurable
 
 def rightMeasurableEquiv (Γ : Subgroup G) (g : G) : FrameQuotient Γ ≃ᵐ FrameQuotient Γ where
   toEquiv := rightEquiv Γ g
@@ -83,8 +79,10 @@ theorem quotientMeasure_eq {D : Set G} (hD : IsFundamentalDomain Γ D μ) :
 theorem quotientMeasure_apply {D : Set G} (hD : IsFundamentalDomain Γ D μ)
     {U : Set (FrameQuotient Γ)} (hU : MeasurableSet U) :
     quotientMeasure μ Γ U = μ (projection Γ ⁻¹' U ∩ D) := by
-  rw [quotientMeasure_eq μ Γ hD, Measure.map_apply (measurable_projection Γ) hU,
-    Measure.restrict_apply ((measurable_projection Γ) hU)]
+  rw [quotientMeasure_eq μ Γ hD,
+    Measure.map_apply (show Measurable (projection Γ) from measurable_quotient_mk'') hU,
+    Measure.restrict_apply
+      ((show Measurable (projection Γ) from measurable_quotient_mk'') hU)]
 
 theorem quotientMeasure_univ : quotientMeasure μ Γ univ = covolume Γ G μ := by
   obtain ⟨D, hD⟩ := hfd.ExistsIsFundamentalDomain
