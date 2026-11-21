@@ -23416,6 +23416,7 @@ public import DifferentialGeometry.Topology.LoopSpace.BasedSwap
 public import DifferentialGeometry.Topology.LoopSpace.CircleCurry
 public import DifferentialGeometry.Topology.LoopSpace.CircleCurryFamilies
 public import DifferentialGeometry.Topology.LoopSpace.CircleDegree
+public import DifferentialGeometry.Topology.LoopSpace.CircleDegree.Defs
 public import DifferentialGeometry.Topology.LoopSpace.CircleLiftOrientation
 public import DifferentialGeometry.Topology.LoopSpace.CircleMetric
 public import DifferentialGeometry.Topology.LoopSpace.CircleParameter

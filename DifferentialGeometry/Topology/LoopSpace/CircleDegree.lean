@@ -8,6 +8,7 @@ module
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import Mathlib.Topology.Covering.AddCircle
 public import Mathlib.Topology.Homotopy.Lifting
+public import DifferentialGeometry.Topology.LoopSpace.CircleDegree.Defs
 public import DifferentialGeometry.Topology.LoopSpace.PeriodicDescent
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
 public import DifferentialGeometry.Geometry.VectorField.VelocityExtension
@@ -22,22 +23,9 @@ universe u
 
 variable {X : Type u} [TopologicalSpace X]
 
-def intShiftCircleMap (f : ℝ → ℝ) (hc : Continuous f) (n : ℤ)
-    (hp : ∀ t, f (t + 1) = f t + (n : ℝ)) : C(loopCircle, loopCircle) :=
-  periodicLoop (fun t => ((f t : ℝ) : loopCircle))
-    (by
-      intro t
-      change ((f (t + 1) : ℝ) : loopCircle) = ((f t : ℝ) : loopCircle)
-      rw [hp, Geometry.VectorField.coe_add_intCast_period])
-    ((AddCircle.continuous_mk' (1 : ℝ)).comp hc)
-
 @[simp] theorem intShiftCircleMap_coe (f : ℝ → ℝ) (hc : Continuous f) (n : ℤ)
     (hp : ∀ t, f (t + 1) = f t + (n : ℝ)) (t : ℝ) :
     intShiftCircleMap f hc n hp (t : loopCircle) = ((f t : ℝ) : loopCircle) := rfl
-
-def circlePow (n : ℤ) : C(loopCircle, loopCircle) :=
-  intShiftCircleMap (fun t => (n : ℝ) * t) (continuous_const.mul continuous_id) n
-    (by intro t; ring)
 
 @[simp] theorem circlePow_coe (n : ℤ) (t : ℝ) :
     circlePow n (t : loopCircle) = (((n : ℝ) * t : ℝ) : loopCircle) := rfl
@@ -101,39 +89,6 @@ theorem freeLoop_comp_homotopic_circlePow (γ : freeLoop X) (ρ : C(loopCircle, 
   rw [hρ]
   exact freeLoop_comp_intShiftCircleMap_homotopic γ f hc n hp
 
-def loopLift (γ : freeLoop X) : C(ℝ, X) :=
-  γ.comp ⟨fun t : ℝ => (t : loopCircle), AddCircle.continuous_mk' (1 : ℝ)⟩
-
-theorem loopLift_apply (γ : freeLoop X) (t : ℝ) :
-    loopLift γ t = γ ((t : ℝ) : loopCircle) := rfl
-
-theorem loopLift_zero (γ : freeLoop X) : loopLift γ 0 = γ 0 := rfl
-
-theorem loopLift_add_intCast (γ : freeLoop X) (t : ℝ) (n : ℤ) :
-    loopLift γ (t + (n : ℝ)) = loopLift γ t := by
-  rw [loopLift_apply, loopLift_apply, Geometry.VectorField.coe_add_intCast_period]
-
-theorem loopLift_intCast (γ : freeLoop X) (n : ℤ) : loopLift γ ((n : ℝ)) = γ 0 := by
-  have h := loopLift_add_intCast γ 0 n
-  rw [zero_add] at h
-  rw [h, loopLift_zero]
-
-def realRay (c : ℝ) : Path (0 : ℝ) c where
-  toFun t := c * (t : ℝ)
-  continuous_toFun := continuous_const.mul continuous_subtype_val
-  source' := by simp
-  target' := by simp
-
-def shiftedRay (k c : ℝ) : Path k (k + c) where
-  toFun t := c * (t : ℝ) + k
-  continuous_toFun := (continuous_const.mul continuous_subtype_val).add continuous_const
-  source' := by simp
-  target' := by simp [add_comm]
-
-def loopAlong (γ : freeLoop X) {a c : ℝ} (u : Path a c) {x y : X}
-    (hx : loopLift γ a = x) (hy : loopLift γ c = y) : Path x y :=
-  (u.map (loopLift γ).continuous).cast hx.symm hy.symm
-
 theorem loopAlong_apply (γ : freeLoop X) {a c : ℝ} (u : Path a c) {x y : X}
     (hx : loopLift γ a = x) (hy : loopLift γ c = y) (t : unitInterval) :
     loopAlong γ u hx hy t = loopLift γ (u t) := rfl
@@ -153,9 +108,6 @@ theorem loopAlong_trans (γ : freeLoop X) {a c d : ℝ} (u : Path a c) (v : Path
   change ((u.trans v).map (loopLift γ).continuous).cast hx.symm hz.symm = _
   rw [Path.map_trans]
   exact Path.cast_trans _ _ hx.symm hy.symm hz.symm
-
-def intLoop (γ : freeLoop X) (n : ℤ) : Path (γ 0) (γ 0) :=
-  loopAlong γ (realRay ((n : ℝ))) (loopLift_zero γ) (loopLift_intCast γ n)
 
 theorem loopAlong_realRay_intCast (γ : freeLoop X) (n : ℤ) (hx : loopLift γ 0 = γ 0)
     (hy : loopLift γ ((n : ℝ)) = γ 0) : loopAlong γ (realRay ((n : ℝ))) hx hy = intLoop γ n := rfl
@@ -182,9 +134,6 @@ theorem intLoop_eq_circleToPath_comp_circlePow (γ : freeLoop X) (n : ℤ) :
         basedCircleLoop (γ 0)) := by
   ext t
   rfl
-
-def loopDegreeClass (γ : freeLoop X) (n : ℤ) : FundamentalGroup X (γ 0) :=
-  Path.Homotopic.Quotient.mk (intLoop γ n)
 
 theorem loopDegreeClass_zero (γ : freeLoop X) : loopDegreeClass γ 0 = 1 := by
   have h : loopDegreeClass γ 0 = Path.Homotopic.Quotient.mk (Path.refl (γ 0)) := by
