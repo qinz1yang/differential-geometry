@@ -7252,7 +7252,6 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimBase
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimCornerSection
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimFacePartition
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimInterior
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimSourceZero
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimVertical
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsCertificate
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsLanding
