@@ -21,11 +21,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-omit [T3Space M] in
-private theorem isClosed_riemannianClosedBallOf' (h : SmoothRiemannianMetric I N) (n : N)
-    (r : ℝ) : IsClosed (riemannianClosedBallOf h n r) :=
-  isClosed_le (Geometry.Riemannian.continuous_riemannianEDist (I := I) h n) continuous_const
-
 omit [FiniteDimensional ℝ E] [T3Space M] [T3Space N] in
 private theorem ball_subset_closedBall' (h : SmoothRiemannianMetric I N) (n : N) (r : ℝ) :
     riemannianBallOf h n r ⊆ riemannianClosedBallOf h n r :=
@@ -73,7 +68,7 @@ theorem riemannianBallOf_subset_image_ball_of_buffered (h : SmoothRiemannianMetr
   have hsub' : riemannianClosedBallOf h n R' ⊆ riemannianClosedBallOf h n L :=
     riemannianClosedBallOf_mono h n hR'L.le
   have hcpt' : IsCompact (riemannianClosedBallOf h n R') :=
-    hcpt.of_isClosed_subset (isClosed_riemannianClosedBallOf' h n R') hsub'
+    hcpt.of_isClosed_subset (isClosed_le (Geometry.Riemannian.continuous_riemannianEDist (I := I) h n) continuous_const) hsub'
   have hlowerC : ∀ z ∈ riemannianClosedBallOf h n R', ∀ v : TangentSpace I z,
       h.inner z v v ≤ C ^ 2 * g.inner (j z) (mfderiv I I (j : N → M) z v)
         (mfderiv I I (j : N → M) z v) := by
