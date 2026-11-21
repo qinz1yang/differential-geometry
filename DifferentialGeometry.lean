@@ -16782,7 +16782,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Fa
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.WidthDeformation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Width.HistoryWidthJump
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Width.HistoryWidthJumpComparison
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Width.InitialWidthDataFrontier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Width.SurgeryWidthEvolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Width.WidthEvolutionReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Geometrization.ObservedHistory
