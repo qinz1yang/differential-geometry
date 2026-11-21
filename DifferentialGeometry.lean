@@ -13584,7 +13584,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateSliceAnc
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateSliceBoundedCurvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateSliceBoundedCurvatureComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateSliceDichotomy
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateSliceDichotomyHamiltonIvey
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateSliceDichotomyHamiltonIveyLocal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateSliceDichotomyHamiltonIveyTwoSlab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateSliceDichotomyHamiltonIveyTwoSlabLocal
