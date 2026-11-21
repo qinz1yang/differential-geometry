@@ -12940,7 +12940,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutAlongTori
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutAlongToriCarrier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutAlongToriGluing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutMetric
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutPresentationCollar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutPresentationMain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutPresentationMap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutPresentationMapOrient
