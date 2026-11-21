@@ -309,7 +309,6 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.UniformLimit
 public import DifferentialGeometry.Analysis.Calculus.Derivative.UpperContact
 public import DifferentialGeometry.Analysis.Calculus.Derivative.UpperSupport
 public import DifferentialGeometry.Analysis.Calculus.Derivative.VanishingInner
-public import DifferentialGeometry.Analysis.Calculus.Derivative.VanishingProduct
 public import DifferentialGeometry.Analysis.Calculus.Derivative.VariableEndpointIntegral
 public import DifferentialGeometry.Analysis.Calculus.Derivative.WeakIdentification
 public import DifferentialGeometry.Analysis.Calculus.Derivative.WeightedChainRule
