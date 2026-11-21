@@ -27,22 +27,15 @@ theorem aestronglyMeasurable_of_continuousOn_Ioo
   rw [hrestrict]
   exact hf.aestronglyMeasurable measurableSet_Ioo
 
-omit [NormedSpace ℝ X] [CompleteSpace X] in
-theorem memLp_of_continuousOn_Ioo
-    (hf : ContinuousOn f (Set.Ioo (0 : ℝ) T)) {M : ℝ}
-    (hM : ∀ᵐ t ∂(timeMeasure T), ‖f t‖ ≤ M) :
-    MemLp f 2 (timeMeasure T) :=
-  MemLp.of_bound (aestronglyMeasurable_of_continuousOn_Ioo hf) M hM
-
 def ofContinuousOnIoo (hf : ContinuousOn f (Set.Ioo (0 : ℝ) T)) {M : ℝ}
     (hM : ∀ᵐ t ∂(timeMeasure T), ‖f t‖ ≤ M) : timeL2 X T :=
-  (memLp_of_continuousOn_Ioo hf hM).toLp f
+  (MemLp.of_bound (aestronglyMeasurable_of_continuousOn_Ioo hf) M hM).toLp f
 
 omit [NormedSpace ℝ X] [CompleteSpace X] in
 theorem coeFn_ofContinuousOnIoo (hf : ContinuousOn f (Set.Ioo (0 : ℝ) T)) {M : ℝ}
     (hM : ∀ᵐ t ∂(timeMeasure T), ‖f t‖ ≤ M) :
     ofContinuousOnIoo hf hM =ᵐ[timeMeasure T] f :=
-  (memLp_of_continuousOn_Ioo hf hM).coeFn_toLp
+  (MemLp.of_bound (aestronglyMeasurable_of_continuousOn_Ioo hf) M hM).coeFn_toLp
 
 omit [NormedSpace ℝ X] [CompleteSpace X] in
 theorem exists_timeL2_of_continuousOn_Ioo
