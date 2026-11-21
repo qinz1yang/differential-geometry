@@ -112,4 +112,17 @@ theorem CylinderReference.axial_edist_le (C : CylinderReference) (p : Sphere 2) 
   · rw [riemannianEDistOf_comm]
     simpa only [abs_of_nonneg (sub_nonneg.mpr hba)] using hforward b a hba
 
+universe u
+
+theorem frontier_image_univ_prod_Icc_eq_image_endpoints {M : Type u} [TopologicalSpace M]
+    [ChartedSpace ThreeSpace M] {a b : ℝ} (hab : a ≤ b)
+    (Φ : PartialDiffeomorph CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞)
+    (hsub : Set.univ ×ˢ Set.Icc a b ⊆ Φ.source)
+    (hci : IsClosed (Φ '' (Set.univ ×ˢ Set.Icc a b))) :
+    frontier (Φ '' (Set.univ ×ˢ Set.Icc a b)) = Φ '' (Set.univ ×ˢ ({a, b} : Set ℝ)) := by
+  have h := Φ.toOpenPartialHomeomorph.image_frontier_of_subset_source hsub
+    (isClosed_univ.prod isClosed_Icc) hci
+  simpa only [PartialDiffeomorph.toFun'_toOpenPartialHomeomorph, frontier_univ_prod_eq,
+    frontier_Icc hab] using h.symm
+
 end DifferentialGeometry.Geometry.Neck

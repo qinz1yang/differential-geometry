@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.BallVolume
 public import DifferentialGeometry.Geometry.Neck.BallVolume
 public import DifferentialGeometry.Geometry.Neck.CompactDomain
-public import DifferentialGeometry.Geometry.Neck.CylinderFrontier
+public import DifferentialGeometry.Geometry.Neck.CylinderReference
 public import DifferentialGeometry.Geometry.Neck.EndNeckDatum
 public import DifferentialGeometry.Geometry.Neck.EndNeckPerturbation
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
@@ -380,7 +380,7 @@ theorem exists_uniform_tip_spatialCanonicalWitness_of_metric_close
       inner_boundary := hsph0.trans hfront0.symm
       outer_boundary := hsph1.trans hfront1.symm
       boundary_eq := by
-        rw [frontier_image_univ_prod_Icc zero_le_one nk1.map hdomain hclosedTube, hfront0,
+        rw [frontier_image_univ_prod_Icc_eq_image_endpoints zero_le_one nk1.map hdomain hclosedTube, hfront0,
           hfront1, ← hsph0, ← hsph1, ← image_union, ← prod_union]
         rfl
       boundaries_disjoint := by

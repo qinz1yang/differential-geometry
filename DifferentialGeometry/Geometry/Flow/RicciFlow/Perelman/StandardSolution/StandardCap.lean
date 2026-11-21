@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessMargins
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardSliceSpatialCanonical
 public import DifferentialGeometry.Geometry.Neck.BallVolume
-public import DifferentialGeometry.Geometry.Neck.CylinderFrontier
+public import DifferentialGeometry.Geometry.Neck.CylinderReference
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardSliceSpatialCanonical
 
 @[expose] public section
@@ -183,7 +183,7 @@ theorem exists_cap_canonical_witness_of_curvature_and_radial_bounds
       inner_boundary := hsph0.trans hfront0.symm
       outer_boundary := hsph1.trans hfront1.symm
       boundary_eq := by
-        rw [Neck.frontier_image_univ_prod_Icc zero_le_one nk.map hdomain hclosedTube, hfront0,
+        rw [Neck.frontier_image_univ_prod_Icc_eq_image_endpoints zero_le_one nk.map hdomain hclosedTube, hfront0,
           hfront1, ← hsph0, ← hsph1, ← image_union, ← prod_union]
         rfl
       boundaries_disjoint := by

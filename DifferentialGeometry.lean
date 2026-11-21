@@ -21290,7 +21290,6 @@ public import DifferentialGeometry.Geometry.Neck.CylinderAxialDistance
 public import DifferentialGeometry.Geometry.Neck.CylinderBallCapture
 public import DifferentialGeometry.Geometry.Neck.CylinderCoOrientation
 public import DifferentialGeometry.Geometry.Neck.CylinderExhaustion
-public import DifferentialGeometry.Geometry.Neck.CylinderFrontier
 public import DifferentialGeometry.Geometry.Neck.CylinderReference
 public import DifferentialGeometry.Geometry.Neck.CylinderReferenceCurvature
 public import DifferentialGeometry.Geometry.Neck.CylinderReferenceMetric
