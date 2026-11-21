@@ -16439,7 +16439,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Exti
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.FineCutNeckSupplyStrong
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.FineCutNeckSupplyStrongLeaf
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.FullNeckHornCapture
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.GlobalStepObstruction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.GraphSumGluingReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornBaseCoordinates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornBaseDistance
