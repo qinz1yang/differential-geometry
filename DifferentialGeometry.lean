@@ -8909,7 +8909,6 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.SbrDistanceContracti
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrEulerLimit
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrEulerPolygons
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrEulerSpeed
-public import DifferentialGeometry.Geometry.Comparison.Soul.SbrExponentialSecants
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrFiniteFlow
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrFlowCalibration
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrFlowUniqueness
