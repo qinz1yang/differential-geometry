@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Comparison.FactorGlobalModels
+public import DifferentialGeometry.Geometry.Comparison.FactorGeometry
+public import DifferentialGeometry.Geometry.Comparison.GlobalOneDimensionalModels
 public import DifferentialGeometry.Geometry.Metric.Approximation.FactorSplitting
 public import DifferentialGeometry.Geometry.Metric.Approximation.GrowingPolynomialCovering
 

@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.FourPointMonotone
-public import DifferentialGeometry.Geometry.Comparison.GermDistanceAsymptotic
+public import Mathlib.Topology.Bases
+public import DifferentialGeometry.Geometry.Comparison.ModelSide
 public import DifferentialGeometry.Geometry.Metric.Approximation.AnnularExactStrainer
 public import DifferentialGeometry.Geometry.Metric.Approximation.OppositeLineLifts
 public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank

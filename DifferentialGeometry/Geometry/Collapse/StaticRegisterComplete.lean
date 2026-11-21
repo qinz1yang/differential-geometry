@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.StaticRegisterEdgeModel
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterEdgeStrip
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterGram
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterRawDelta
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterStaged

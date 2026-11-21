@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Analysis.InnerProductSpace.AlmostAntipodal
-public import DifferentialGeometry.Geometry.Comparison.Toponogov.BufferedRiemannianHinge
+public import DifferentialGeometry.Geometry.Comparison.ModelAngle
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureHinge
 public import DifferentialGeometry.Geometry.Exponential.ProperBalls
 
 @[expose] public section

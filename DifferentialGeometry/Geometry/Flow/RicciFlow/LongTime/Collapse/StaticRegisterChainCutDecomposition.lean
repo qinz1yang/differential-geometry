@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCutDecompositionCaps
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterPartialRowsStrategy
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsNumericsOfRegister
 public import DifferentialGeometry.Geometry.Fibration.StageChainSlimCutChoice
 public import DifferentialGeometry.Geometry.Fibration.ZeroExclusionFourPieceCover

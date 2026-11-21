@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.ClosedDensityFamilyRealization
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterRealization
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartFamilyWeakEdgeDensity
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyParameterRefinement
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterProvenance

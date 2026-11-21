@@ -1,9 +1,11 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainLocalFacesHoriz
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsFromJunctionSaturated
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.SlimEndFreeCircleFibre
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCornerDescent
-public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainFaceRemoval
+public import DifferentialGeometry.Geometry.Collapse.ClosedCutCover
+public import DifferentialGeometry.Geometry.Collapse.EdgeCutSublevel
+public import DifferentialGeometry.Topology.RelativeInterior
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageLocalFacesHoriz
 
 @[expose] public section

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWeakEdgeDensityApplications
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
 public import DifferentialGeometry.Geometry.Fibration.BorderWitness
 public import DifferentialGeometry.Geometry.Fibration.ReplacementIndex
 

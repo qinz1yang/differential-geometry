@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.IntrinsicBufferComparison
-public import DifferentialGeometry.Geometry.Comparison.RadialContractionEstimate
+public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.RadialModel
+public import DifferentialGeometry.Geometry.Comparison.HyperbolicSideComparison
 public import DifferentialGeometry.Topology.MetricSpace.RadialBall
 
 @[expose] public section

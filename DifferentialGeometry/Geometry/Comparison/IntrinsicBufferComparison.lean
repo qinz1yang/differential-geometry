@@ -3,7 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Comparison.InteriorBallComparison
 public import DifferentialGeometry.Geometry.Comparison.IntrinsicLocalComparison
 public import DifferentialGeometry.Geometry.Comparison.MetricTransfer
-public import DifferentialGeometry.Geometry.Comparison.PointOnSideModel
+public import DifferentialGeometry.Geometry.Comparison.AngleShortening
+public import DifferentialGeometry.Geometry.Comparison.ModelSide
 public import DifferentialGeometry.Topology.MetricSpace.IntrinsicBallCompleteness
 public import DifferentialGeometry.Topology.MetricSpace.IntrinsicBallGeometry
 public import DifferentialGeometry.Topology.MetricSpace.IntrinsicBallLength

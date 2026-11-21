@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainFacesZero
+public import DifferentialGeometry.Geometry.Collapse.ClosedStageExports
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainExports
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.SlimArcEndExistence
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSlimKey
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.SlimEndFacePointCriterion

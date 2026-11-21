@@ -4,7 +4,8 @@ public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Tactic.FinCases
 public import Mathlib.Topology.Algebra.Order.Field
 public import Mathlib.Topology.MetricSpace.Basic
-public import DifferentialGeometry.Geometry.Comparison.FiniteRadialComparison
+public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.RadialModel
+public import DifferentialGeometry.Geometry.Comparison.HyperbolicSideComparison
 public import DifferentialGeometry.Geometry.Comparison.ModelAngleContinuity
 public import DifferentialGeometry.Topology.MetricSpace.DistanceMatrixLimit
 public import DifferentialGeometry.Topology.MetricSpace.AlmostRadialPoint

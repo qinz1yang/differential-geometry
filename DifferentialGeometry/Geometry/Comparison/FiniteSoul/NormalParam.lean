@@ -3,7 +3,9 @@ module
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalParamGlobal
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ProjectionSmoothing
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulBaseUnitNormal
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierBaseApplications
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicSlice
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierBase
+public import Mathlib.Order.CompletePartialOrder
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
 public import Mathlib.Topology.Algebra.ProperAction.Basic
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom

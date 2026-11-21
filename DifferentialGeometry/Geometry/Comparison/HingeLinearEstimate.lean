@@ -2,7 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.ModelAngleFiniteDifference
 public import DifferentialGeometry.Geometry.Comparison.PairedAngleComparison
-public import DifferentialGeometry.Geometry.Comparison.Toponogov.BufferedRiemannianHinge
+public import DifferentialGeometry.Geometry.Comparison.ModelAngle
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureHinge
 
 @[expose] public section
 

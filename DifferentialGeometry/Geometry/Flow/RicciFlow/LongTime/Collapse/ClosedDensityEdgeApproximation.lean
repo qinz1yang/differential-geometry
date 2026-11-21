@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.StaticRegisterEdgeModel
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterEdgeStrip
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedDensityRealization
 
 @[expose] public section

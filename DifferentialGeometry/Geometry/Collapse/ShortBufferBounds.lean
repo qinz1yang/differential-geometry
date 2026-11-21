@@ -1,6 +1,0 @@
-module
-
-public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCollarScaleTolerances
-public import DifferentialGeometry.Geometry.Collapse.ClosedStaticRegisterConstruction
-
-@[expose] public section

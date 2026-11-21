@@ -4,7 +4,8 @@ public import Mathlib.Analysis.Normed.Lp.ProdLp
 public import Mathlib.Topology.MetricSpace.HausdorffDimension
 public import DifferentialGeometry.Geometry.Comparison.LineTranslation
 public import DifferentialGeometry.Geometry.Comparison.EuclideanFactorDimension
-public import DifferentialGeometry.Geometry.Comparison.FactorGlobalModels
+public import DifferentialGeometry.Geometry.Comparison.FactorGeometry
+public import DifferentialGeometry.Geometry.Comparison.GlobalOneDimensionalModels
 public import DifferentialGeometry.Geometry.Comparison.GlobalPolynomialCovering
 import all DifferentialGeometry.Geometry.Comparison.LineTranslation
 

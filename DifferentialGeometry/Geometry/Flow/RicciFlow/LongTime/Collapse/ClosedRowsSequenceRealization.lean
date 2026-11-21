@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterChainCutDecompositionValidity
-public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsFromJunctionResiduals
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsFromJunctionSaturated
 
 @[expose] public section
 

@@ -1,7 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Comparison.AngleReversal
-public import DifferentialGeometry.Geometry.Comparison.BalancedAngleDifference
+public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.CosineInverseEstimate
+public import DifferentialGeometry.Geometry.Comparison.FourPoint
+public import DifferentialGeometry.Geometry.Comparison.ModelAngleFiniteDifference
 public import DifferentialGeometry.Geometry.Comparison.BalancedMidpoint
 public import DifferentialGeometry.Geometry.Comparison.PairedAngleExtension
 public import DifferentialGeometry.Geometry.Comparison.PairedDistanceOpenness

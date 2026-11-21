@@ -5,7 +5,9 @@ public import DifferentialGeometry.Geometry.Comparison.CradleSmallHinges
 public import DifferentialGeometry.Geometry.Comparison.HingeModel
 public import DifferentialGeometry.Geometry.Comparison.HingeSuccessor
 public import DifferentialGeometry.Geometry.Comparison.ModelAngleStability
-public import DifferentialGeometry.Geometry.Comparison.ModelSideStability
+public import Mathlib.Topology.UniformSpace.HeineCantor
+public import Mathlib.Topology.MetricSpace.Pseudo.Constructions
+public import DifferentialGeometry.Geometry.Comparison.ModelSide
 public import DifferentialGeometry.Topology.MetricSpace.CradleStepThreeFifths
 public import DifferentialGeometry.Topology.MetricSpace.GermSegment
 public import Mathlib.Topology.Order.MonotoneConvergence

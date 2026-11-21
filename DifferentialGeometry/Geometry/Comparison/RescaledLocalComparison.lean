@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.FourPoint
-public import DifferentialGeometry.Geometry.Comparison.GermDistanceAsymptotic
+public import Mathlib.Topology.Bases
+public import DifferentialGeometry.Geometry.Comparison.ModelSide
 public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 
 @[expose] public section

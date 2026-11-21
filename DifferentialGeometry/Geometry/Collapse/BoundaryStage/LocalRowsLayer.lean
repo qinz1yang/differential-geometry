@@ -5,7 +5,10 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspFro
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreProductEmbedding
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspPiece
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCollarExits
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRimKernel
+public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.HeightQuotient
+public import DifferentialGeometry.Analysis.Calculus.Derivative.QuotientDifference
+public import DifferentialGeometry.Analysis.LinearAlgebra.Conorm
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeConormalPerturbation
 public import DifferentialGeometry.Topology.Maps.SaturatedFaces
 public import DifferentialGeometry.Topology.Surface.Recognition.TorusComponentNoDisk
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryToriOfPieces

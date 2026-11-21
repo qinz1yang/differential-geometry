@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterThresholdValidity
-public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWeakEdgeDensity
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
 
 @[expose] public section
 

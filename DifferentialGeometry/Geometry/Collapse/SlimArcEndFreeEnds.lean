@@ -1,7 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.SlimArcFreeEnds
-public import DifferentialGeometry.Geometry.Collapse.SlimArcEndsWithNeighbourFaces
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimPieceExit
+public import DifferentialGeometry.Geometry.Boundary.DefiningFunction.RegularLevelSet
 public import DifferentialGeometry.Geometry.Collapse.SlimArcEnds
 public import DifferentialGeometry.Geometry.Collapse.SmoothCompactOneDomainComponents
 public import DifferentialGeometry.Geometry.Fibration.EdgeSlimDescent

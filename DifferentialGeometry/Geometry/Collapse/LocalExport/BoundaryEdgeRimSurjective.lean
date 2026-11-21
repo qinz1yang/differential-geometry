@@ -4,7 +4,10 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainES
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCollarConormOn
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParent
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRimBlocks
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRimKernel
+public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.HeightQuotient
+public import DifferentialGeometry.Analysis.Calculus.Derivative.QuotientDifference
+public import DifferentialGeometry.Analysis.LinearAlgebra.Conorm
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeConormalPerturbation
 public import DifferentialGeometry.Geometry.Metric.Rank.PlanarObstruction
 
 @[expose] public section

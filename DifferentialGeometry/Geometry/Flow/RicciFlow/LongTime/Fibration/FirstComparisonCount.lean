@@ -1,7 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.ShortBufferBounds
-public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWeakEdgeDensity
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCollarScaleTolerances
+public import DifferentialGeometry.Geometry.Collapse.ClosedStaticRegisterConstruction
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
 public import DifferentialGeometry.Geometry.Fibration.FirstComparisonList
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartFamilyCollarRatioParameters
 

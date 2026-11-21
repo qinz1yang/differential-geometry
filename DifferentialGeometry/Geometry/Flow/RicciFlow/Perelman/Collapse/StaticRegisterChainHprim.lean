@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.StaticRegisterChainRowsCertificate
-public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainHprimSlim
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainHprimCore
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsFromJunctionSaturated
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainHprimZero
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.StaticRegisterChainSlimFaceLabels
 

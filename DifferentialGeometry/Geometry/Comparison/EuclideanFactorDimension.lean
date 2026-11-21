@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.FactorGeometry
-public import DifferentialGeometry.Geometry.Comparison.FactorGlobalModels
+public import DifferentialGeometry.Geometry.Comparison.GlobalOneDimensionalModels
 public import DifferentialGeometry.Geometry.Comparison.GlobalPolynomialCovering
 public import DifferentialGeometry.Geometry.Metric.EuclideanFactorCovering
 public import DifferentialGeometry.Topology.MetricSpace.GeodesicDimension

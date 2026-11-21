@@ -2,7 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.CompleteHingeComparison
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FourPoint
-public import DifferentialGeometry.Geometry.Comparison.GermDistanceAsymptotic
+public import Mathlib.Topology.Bases
+public import DifferentialGeometry.Geometry.Comparison.ModelSide
 public import DifferentialGeometry.Geometry.Comparison.HopfRinow.MetricSegment
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.ImplicitContDiff

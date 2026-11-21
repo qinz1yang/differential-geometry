@@ -1,6 +1,0 @@
-module
-
-public import DifferentialGeometry.Geometry.Collapse.ClosedGeometricExportsOfRows
-public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsNumericsOfRegister
-
-@[expose] public section

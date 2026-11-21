@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.PointOutwardNormalFl
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalBundleRiemannian
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalFlowOpenCore
 public import DifferentialGeometry.Topology.VectorBundle.DiscCoreTransport
-public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWeakEdgeDensity
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
 
 @[expose] public section
 
