@@ -191,11 +191,11 @@ theorem continuous_inner_self
     (I := I) (M := M) g r s
     (fun b : M => S.toSection b) (fun b : M => S.toSection b)
     (fun α : M =>
-      TensorMetricLowering.continuous_loweredCompose
-        (I := I) (M := M) g r s S.toSection α)
+      (TensorMetricLowering.contMDiffOn_loweredCompose
+        (I := I) (M := M) g r s S.toSection α).continuousOn)
     (fun α : M =>
-      TensorMetricLowering.continuous_loweredCompose
-        (I := I) (M := M) g r s S.toSection α)
+      (TensorMetricLowering.contMDiffOn_loweredCompose
+        (I := I) (M := M) g r s S.toSection α).continuousOn)
 
 theorem continuous_inner_cross
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
@@ -207,11 +207,11 @@ theorem continuous_inner_cross
     (I := I) (M := M) g r s
     (fun b : M => S.toSection b) (fun b : M => T.toSection b)
     (fun α : M =>
-      TensorMetricLowering.continuous_loweredCompose
-        (I := I) (M := M) g r s S.toSection α)
+      (TensorMetricLowering.contMDiffOn_loweredCompose
+        (I := I) (M := M) g r s S.toSection α).continuousOn)
     (fun α : M =>
-      TensorMetricLowering.continuous_loweredCompose
-        (I := I) (M := M) g r s T.toSection α)
+      (TensorMetricLowering.contMDiffOn_loweredCompose
+        (I := I) (M := M) g r s T.toSection α).continuousOn)
 
 theorem aestronglyMeasurable_inner_self
     [T2Space M] [SigmaCompactSpace M]

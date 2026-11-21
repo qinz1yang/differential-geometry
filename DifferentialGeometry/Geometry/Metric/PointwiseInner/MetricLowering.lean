@@ -356,17 +356,6 @@ theorem contMDiffOn_loweredCompose_of_section_contMDiffOn
       (TensorRSSpace.toModel (S b)) φ).symm)
   exact contMDiffOn_lower_at_chartBasis_aux (I := I) (M := M) r s g α S hS φ
 
-theorem continuous_loweredCompose
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : Cₛ^∞⟮I; TensorRSModel r s ℝ E,
-      (fun x : M => TensorRSSpace r s I x)⟯)
-    (α : M) :
-    ContinuousOn
-      (fun b : M => loweredCompose (I := I) (M := M) g r s α b
-        (TensorRSSpace.toModel (S b)))
-      (trivializationAt E (TangentSpace I) α).baseSet :=
-  (contMDiffOn_loweredCompose (I := I) (M := M) g r s S α).continuousOn
-
 theorem contMDiff_lifted_section
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : Cₛ^∞⟮I; TensorRSModel r s ℝ E,
@@ -386,17 +375,6 @@ theorem contMDiff_lifted_section
     (mem_baseSet_trivializationAt _ _ _)] with b _
   exact (trivializationAt_lowered_section_eq (I := I) (M := M) g r s x₀ b
     (TensorRSSpace.toModel (S b))).symm
-
-theorem continuous_lifted_section
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : Cₛ^∞⟮I; TensorRSModel r s ℝ E,
-      (fun x : M => TensorRSSpace r s I x)⟯) :
-    Continuous (fun b : M => TotalSpace.mk' (Tensor0SModel (r + s) ℝ E)
-        (E := fun y : M => Tensor0SSpace (r + s) I y) b
-        (Tensor0SSpace.ofModel
-          (lowerAllUpperIndices (I := I) (M := M) g r s b
-            (TensorRSSpace.toModel (S b))))) :=
-  (contMDiff_lifted_section (I := I) (M := M) g r s S).continuous
 
 end TensorMetricLowering
 
