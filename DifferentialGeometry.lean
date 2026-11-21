@@ -8211,7 +8211,6 @@ public import DifferentialGeometry.Geometry.Comparison.AngleExcess
 public import DifferentialGeometry.Geometry.Comparison.AngleMonotonicity
 public import DifferentialGeometry.Geometry.Comparison.AngleReversal
 public import DifferentialGeometry.Geometry.Comparison.AngleShortening
-public import DifferentialGeometry.Geometry.Comparison.AngularDistanceEmbedding
 public import DifferentialGeometry.Geometry.Comparison.AngularObstruction
 public import DifferentialGeometry.Geometry.Comparison.AnnularDirections
 public import DifferentialGeometry.Geometry.Comparison.AnnularStrainers
@@ -8442,7 +8441,6 @@ public import DifferentialGeometry.Geometry.Comparison.EqualLegAngleDefect
 public import DifferentialGeometry.Geometry.Comparison.EqualRadiusStrainerMargin
 public import DifferentialGeometry.Geometry.Comparison.EqualSideHalfAngle
 public import DifferentialGeometry.Geometry.Comparison.EuclideanFactorDimension
-public import DifferentialGeometry.Geometry.Comparison.EuclideanTangentChart
 public import DifferentialGeometry.Geometry.Comparison.EuclideanTangentDirections
 public import DifferentialGeometry.Geometry.Comparison.ExactDirectionDimension
 public import DifferentialGeometry.Geometry.Comparison.ExactSplittingCompatibility
@@ -8688,7 +8686,6 @@ public import DifferentialGeometry.Geometry.Comparison.IntrinsicLocalComparison
 public import DifferentialGeometry.Geometry.Comparison.IntrinsicLogDimension
 public import DifferentialGeometry.Geometry.Comparison.IntrinsicSixteenBufferComparison
 public import DifferentialGeometry.Geometry.Comparison.IntrinsicStrutDirections
-public import DifferentialGeometry.Geometry.Comparison.IntrinsicUniformStrutChart
 public import DifferentialGeometry.Geometry.Comparison.InwardBallBuffer
 public import DifferentialGeometry.Geometry.Comparison.Jacobi.FrameBounds
 public import DifferentialGeometry.Geometry.Comparison.Jacobi.LocalDiffeomorphism
@@ -8824,7 +8821,6 @@ public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBoundPointw
 public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBoundScaling
 public import DifferentialGeometry.Geometry.Comparison.SectionalZeroScale
 public import DifferentialGeometry.Geometry.Comparison.SegmentGermAngle
-public import DifferentialGeometry.Geometry.Comparison.ShortHingeEstimate
 public import DifferentialGeometry.Geometry.Comparison.ShorteningAngleLimit
 public import DifferentialGeometry.Geometry.Comparison.SimplexStrutNeighborhood
 public import DifferentialGeometry.Geometry.Comparison.SimplexStrutShortening
@@ -9040,7 +9036,6 @@ public import DifferentialGeometry.Geometry.Comparison.UniformPairedPerturbation
 public import DifferentialGeometry.Geometry.Comparison.UniformRadialDefect
 public import DifferentialGeometry.Geometry.Comparison.UniformRayComparison
 public import DifferentialGeometry.Geometry.Comparison.UniformSmallScaleNets
-public import DifferentialGeometry.Geometry.Comparison.UniformStrutChart
 public import DifferentialGeometry.Geometry.Comparison.UnitComparisonSegments
 public import DifferentialGeometry.Geometry.Comparison.UnitVolumeNoncollapsing
 public import DifferentialGeometry.Geometry.Comparison.VariablePairedRank
