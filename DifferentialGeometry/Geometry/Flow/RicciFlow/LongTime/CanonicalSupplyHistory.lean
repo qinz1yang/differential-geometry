@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgerySupplies
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PostStageGeneral
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowMetricExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LiftBridge
 
 @[expose] public section
 

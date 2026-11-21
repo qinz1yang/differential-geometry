@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionThree.SectionalSc
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BlowupCoreLocal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BlowupDatum
 
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -21,7 +22,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem claim_R :
+private theorem claim_R :
     ∀ w : ℝ, 0 < w → ∃ τc C₀ B₀ : ℝ, 0 < τc ∧ 0 ≤ C₀ ∧ 0 ≤ B₀ ∧
           ∀ (H : ObservedHistory.{u}) (top : Icc (0 : ℝ) H.horizon) (x0 : (H.stageAt top).Carrier)
             (r0 τ K : ℝ) (a : Icc (0 : ℝ) H.horizon) (hat : a ≤ top)
@@ -169,62 +170,5 @@ theorem quarter_ball_scalar_and_volume_bound_of_regional_input :
   calc metricScalarAt (H.stageMetric (H.activeStage v) v) q
       ≤ (C₀ + 4 * B₀) * τ⁻¹ * (r0 ^ 2)⁻¹ := h1
     _ ≤ (C₀ + 4 * B₀ + 1) * τ⁻¹ * (r0 ^ 2)⁻¹ := by nlinarith
-
-theorem improved_rm_R :
-  ∀ w : ℝ, 0 < w → ∃ τ₈₂ K₈₂ M : ℝ, 0 < τ₈₂ ∧ τ₈₂ ≤ 1 ∧ 0 < K₈₂ ∧
-    M = 2 * Real.sqrt 3 * (K₈₂ / τ₈₂ + 2) ∧
-    ∀ (H : ObservedHistory.{u}) (top : Icc (0 : ℝ) H.horizon) (x0 : (H.stageAt top).Carrier)
-      (r0 K : ℝ) (a : Icc (0 : ℝ) H.horizon) (hat : a ≤ top)
-      (X : BackwardPointTrace H (H.activeStage a) (H.activeStage top)
-        (H.activeStage_mono hat) x0),
-      0 < r0 → (a : ℝ) = top - τ₈₂ / 2 * r0 ^ 2 →
-      (∀ (i : Fin H.eventCount) (hai : H.activeStage a ≤ i.castSucc)
-          (hit : i.succ ≤ H.activeStage top),
-        riemannianBallOf (H.initialMetric i.succ)
-            (X.point i.succ (hai.trans i.castSucc_lt_succ.le) hit) r0 ⊆
-          H.backwardSurvivorDomain i.castSucc i.succ i.castSucc_lt_succ.le) →
-      (∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ top),
-        ∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
-            (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) r0,
-          metricScalarAt (H.stageMetric (H.activeStage v) v) q ≤ K) →
-      (∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ top),
-        ∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
-            (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) r0,
-          SectionalBoundedBelowAt (H.stageMetric (H.activeStage v) v) q (-(r0 ^ 2)⁻¹)) →
-      ENNReal.ofReal (w * r0 ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage top) top) x0 r0 →
-      (∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ top),
-        (top : ℝ) - τ₈₂ / 2 * r0 ^ 2 / 2 ≤ v →
-        ∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
-            (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt))
-            (r0 / 4),
-          Real.sqrt (normSq0S (H.stageMetric (H.activeStage v) v) q 4
-              (metricRm04At (H.stageMetric (H.activeStage v) v) q)) ≤ M / r0 ^ 2) ∧
-      ENNReal.ofReal (w * (r0 / 4) ^ 3 / 10) ≤
-        ballVolume (H.stageMetric (H.activeStage a) a)
-          (X.point (H.activeStage a) le_rfl (H.activeStage_mono hat)) (r0 / 4) := by
-  intro w hw
-  obtain ⟨τ₀, K₀, hτ₀, hτ₀1, hK₀, hmain⟩ := quarter_ball_scalar_and_volume_bound_of_regional_input.{u} w hw
-  refine ⟨τ₀, K₀, 2 * Real.sqrt 3 * (K₀ / τ₀ + 2), hτ₀, hτ₀1, hK₀, rfl, ?_⟩
-  intro H top x0 r0 K a hat X hr0 ha hEvt hRfin hsec hvol
-  have hD : 0 < τ₀ / 2 := by positivity
-  obtain ⟨h1, h2⟩ := hmain H top x0 r0 (τ₀ / 2) K a hat X hr0 hD (by linarith) ha hEvt hRfin
-    hsec hvol
-  refine ⟨?_, h2⟩
-  intro v hav hvt hv q hq
-  have hp : 0 ≤ τ₀ * r0 ^ 2 := by positivity
-  have hv' : (top : ℝ) - 3 / 4 * (τ₀ / 2) * r0 ^ 2 ≤ v := by nlinarith
-  have hR := h1 v hav hvt hv' q hq
-  have hqr0 : q ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
-      (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) r0 :=
-    riemannianBallOf_mono _ _ (by linarith) hq
-  have hRm := DimensionThree.normSq0S_metricRm04At_le_of_sectional_lower_scalar_upper _ q (κ := (r0 ^ 2)⁻¹)
-    (Λ := K₀ * (τ₀ / 2)⁻¹ * (r0 ^ 2)⁻¹) (by positivity) (by positivity) (hsec v hav hvt q hqr0) hR
-  have hc : 0 ≤ 2 * Real.sqrt 3 * (K₀ * (τ₀ / 2)⁻¹ * (r0 ^ 2)⁻¹ / 2 + 2 * (r0 ^ 2)⁻¹) := by
-    positivity
-  refine (Real.sqrt_le_sqrt hRm).trans (le_of_eq ?_)
-  rw [Real.sqrt_sq hc]
-  have hτ₀' : τ₀ ≠ 0 := hτ₀.ne'
-  have hr0' : r0 ≠ 0 := hr0.ne'
-  field_simp
 
 end DifferentialGeometry.RicciFlow.LongTime

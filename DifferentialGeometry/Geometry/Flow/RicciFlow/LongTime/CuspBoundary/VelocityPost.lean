@@ -2,7 +2,8 @@ module
 
 public import DifferentialGeometry.Analysis.Estimates.ScaleArithmetic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.Velocity
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PostStageGeneral
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowMetricExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LiftBridge
 
 @[expose] public section
 

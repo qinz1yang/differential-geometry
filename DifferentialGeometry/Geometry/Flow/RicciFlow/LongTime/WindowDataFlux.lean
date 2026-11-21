@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExteriorRegion
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PostStageGeneral
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LiftBridge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowMetricExtension
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
