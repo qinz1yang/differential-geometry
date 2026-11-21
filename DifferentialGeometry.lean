@@ -2051,6 +2051,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Varifold.Defs
 public import DifferentialGeometry.Analysis.GeometricMeasure.Varifold.Density
 public import DifferentialGeometry.Analysis.GeometricMeasure.Varifold.FirstVariation
 public import DifferentialGeometry.Analysis.GeometricMeasure.Varifold.General
+public import DifferentialGeometry.Analysis.GeometricMeasure.Varifold.General.Defs
 public import DifferentialGeometry.Analysis.GeometricMeasure.Varifold.Monotonicity
 public import DifferentialGeometry.Analysis.GeometricMeasure.Varifold.PieceWeightedBlowup
 public import DifferentialGeometry.Analysis.GeometricMeasure.Varifold.RadonConvergence
