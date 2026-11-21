@@ -3682,7 +3682,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.Ta
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.Value
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Germs
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.HarmonicMapFlow
-public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.AbsoluteBounds
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Bounds
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Cover
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Kernel
