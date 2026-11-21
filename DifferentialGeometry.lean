@@ -8732,6 +8732,7 @@ public import DifferentialGeometry.Geometry.Comparison.FourPointMonotone
 public import DifferentialGeometry.Geometry.Comparison.FreezeScale
 public import DifferentialGeometry.Geometry.Comparison.Geodesic.DistanceBound
 public import DifferentialGeometry.Geometry.Comparison.GeodesicAngle
+public import DifferentialGeometry.Geometry.Comparison.GeodesicAngle.Defs
 public import DifferentialGeometry.Geometry.Comparison.GeometricCradleStep
 public import DifferentialGeometry.Geometry.Comparison.GeometricCradleStepThreeFifths
 public import DifferentialGeometry.Geometry.Comparison.GeometricLimitNoncollapsing

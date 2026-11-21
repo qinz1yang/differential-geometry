@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Comparison.GeodesicAngle.Defs
 public import DifferentialGeometry.Geometry.Comparison.GermAngleTriangle
 public import DifferentialGeometry.Geometry.Metric.GeodesicRepresentative
 
@@ -13,15 +14,6 @@ open DifferentialGeometry.Geometry.Comparison.Toponogov
 namespace Metric
 
 variable {X : Type*} [MetricSpace X] {p : X}
-
-noncomputable def GeodesicRepresentative.angle (σ τ : GeodesicRepresentative p) : ℝ :=
-  germComparisonAngle 0 σ.path τ.path
-
-class HasAnglesAt (p : X) : Prop where
-  tendsto_angle : ∀ σ τ : GeodesicRepresentative p,
-    Tendsto (fun z : ℝ × ℝ => comparisonAngleNegCurvature 0 z.1 z.2
-      (dist (σ.path z.1) (τ.path z.2)))
-      (𝓝[>] (0 : ℝ) ×ˢ 𝓝[>] (0 : ℝ)) (𝓝 (σ.angle τ))
 
 theorem hasAnglesAt_of_local_fourPointComparison_zero {Ω : Set X}
     (hΩ : IsOpen Ω) (hcomp : fourPointComparison 0 Ω) (hp : p ∈ Ω) : HasAnglesAt p := by
