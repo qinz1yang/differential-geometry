@@ -2869,21 +2869,6 @@ theorem riemannianEDistOf_le_sqrt_sum_stage_curveEnergy
   exact (riemannianEDistOf_le_sum_stage_energy_sqrt H g T v last first hle u hu huv hupper hlower β hβ hnode).trans
     (ENNReal.ofReal_le_ofReal hcauchy)
 
-theorem riemannianEDistOf_ne_top_of_stage_curve_chain
-    (g : SmoothRiemannianMetric I X) {first last : Fin (H.eventCount + 1)} (hle : first ≤ last)
-    {T u v : ℝ} (hu : 0 ≤ u) (huv : u ≤ v)
-    (hupper : T - u ^ 2 ∈ Icc (H.time last) (H.stageEndTime last))
-    (hlower : T - v ^ 2 ∈ H.stageDomain first)
-    (β : H.StageInterval first last → ℝ → X)
-    (hβ : ∀ j, ContMDiffOn 𝓘(ℝ, ℝ) I 1 (β j)
-      (Icc (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val)))
-    (hnode : ∀ (i : Fin H.eventCount) (hf : first ≤ i.castSucc) (hl : i.succ ≤ last),
-      β ⟨i.castSucc, hf, i.castSucc_le_succ.trans hl⟩ (Real.sqrt (T - H.time i.succ)) =
-      β ⟨i.succ, hf.trans i.castSucc_le_succ, hl⟩ (Real.sqrt (T - H.time i.succ))) :
-    riemannianEDistOf g (β ⟨last, hle, le_rfl⟩ u) (β ⟨first, le_rfl, hle⟩ v) ≠ ⊤ :=
-  ne_top_of_le_ne_top ENNReal.ofReal_ne_top
-    (H.riemannianEDistOf_le_sqrt_sum_stage_curveEnergy g hle hu huv hupper hlower β hβ hnode)
-
 theorem riemannianEDistOf_toReal_sq_le_sum_stage_curveEnergy
     (g : SmoothRiemannianMetric I X) {first last : Fin (H.eventCount + 1)} (hle : first ≤ last)
     {T u v : ℝ} (hu : 0 ≤ u) (huv : u ≤ v)
@@ -3028,7 +3013,9 @@ theorem sum_lRegularizedAction_ge_of_stage_curve_separation
     μ * r ^ 2 / (2 * (v - u)) - (2 * B / 3) * (v ^ 3 - u ^ 3) ≤
       ∑ j : H.StageInterval first last, lRegularizedAction S T (β j)
         (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val) := by
-  have hfinite := H.riemannianEDistOf_ne_top_of_stage_curve_chain g hle hu huv.le hupper hlower β hβ hnode
+  have hfinite : riemannianEDistOf g (β ⟨last, hle, le_rfl⟩ u) (β ⟨first, le_rfl, hle⟩ v) ≠ ⊤ :=
+    ne_top_of_le_ne_top ENNReal.ofReal_ne_top
+      (H.riemannianEDistOf_le_sqrt_sum_stage_curveEnergy g hle hu huv.le hupper hlower β hβ hnode)
   have hdist : r ≤ (riemannianEDistOf g (β ⟨last, hle, le_rfl⟩ u) (β ⟨first, le_rfl, hle⟩ v)).toReal :=
     (ENNReal.ofReal_le_iff_le_toReal hfinite).mp hsep
   have henergy := (pow_le_pow_left₀ hr hdist 2).trans
@@ -3126,8 +3113,10 @@ theorem sum_stageRegularizedAction_ge_of_leaves_common_compact_set
       (ht : t ∈ Ioo (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T w j.val)) :
       S.base.metric (T - t ^ 2) = localPullMetric (H.stageMetric j.val (T - t ^ 2)) (f (inc j)) (hf (inc j)) :=
     hmetric (inc j) t (hsub j ht)
-  have hfinite := H.riemannianEDistOf_ne_top_of_stage_curve_chain g k.property.2 hu hw.1 hupper hkw β
-    (fun j => (hβ j).contMDiffOn) (fun i hi hl => (hmatch i hi hl).symm)
+  have hfinite : riemannianEDistOf g (β ⟨last, k.property.2, le_rfl⟩ u) (β ⟨k.val, le_rfl, k.property.2⟩ w) ≠ ⊤ :=
+    ne_top_of_le_ne_top ENNReal.ofReal_ne_top
+      (H.riemannianEDistOf_le_sqrt_sum_stage_curveEnergy g k.property.2 hu hw.1 hupper hkw β
+        (fun j => (hβ j).contMDiffOn) (fun i hi hl => (hmatch i hi hl).symm))
   have hsep : ENNReal.ofReal r ≤ riemannianEDistOf g
       (β ⟨last, k.property.2, le_rfl⟩ u) (β ⟨k.val, le_rfl, k.property.2⟩ w) := by
     rw [hstart]
