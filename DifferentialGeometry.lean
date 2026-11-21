@@ -8557,7 +8557,6 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierFlo
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulFlag
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulPlaneCylinder
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulStrictOutward
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulStrictOutwardExistence
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulSurface
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulTube
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulTubeBundle
