@@ -11170,7 +11170,6 @@ public import DifferentialGeometry.Geometry.Fibration.BorderWitness
 public import DifferentialGeometry.Geometry.Fibration.BorderWitnessApplications
 public import DifferentialGeometry.Geometry.Fibration.CenteredComparison
 public import DifferentialGeometry.Geometry.Fibration.ChainConstruction
-public import DifferentialGeometry.Geometry.Fibration.CircleFibreSaturation
 public import DifferentialGeometry.Geometry.Fibration.CircleFibreType
 public import DifferentialGeometry.Geometry.Fibration.CircleGram
 public import DifferentialGeometry.Geometry.Fibration.CircleGramExternal
@@ -11181,7 +11180,6 @@ public import DifferentialGeometry.Geometry.Fibration.CircleRemainderBundle
 public import DifferentialGeometry.Geometry.Fibration.CircleRemainderFibreConstancy
 public import DifferentialGeometry.Geometry.Fibration.CircleRemainderHalfSaturation
 public import DifferentialGeometry.Geometry.Fibration.CircleRemainderSaturation
-public import DifferentialGeometry.Geometry.Fibration.CircleSaturationDomains
 public import DifferentialGeometry.Geometry.Fibration.CircleSaturationOnDomains
 public import DifferentialGeometry.Geometry.Fibration.CircleSlimDerivativeBounds
 public import DifferentialGeometry.Geometry.Fibration.CircleSlimEdgeMarkerBounds
@@ -11202,10 +11200,8 @@ public import DifferentialGeometry.Geometry.Fibration.CloudSpectralJets
 public import DifferentialGeometry.Geometry.Fibration.CompactCircleRemainder
 public import DifferentialGeometry.Geometry.Fibration.ConstantComparison
 public import DifferentialGeometry.Geometry.Fibration.ConstantComparisonApplications
-public import DifferentialGeometry.Geometry.Fibration.CutoffRegularity
 public import DifferentialGeometry.Geometry.Fibration.CutoffSmoothness
 public import DifferentialGeometry.Geometry.Fibration.DihedralTinyCharts
-public import DifferentialGeometry.Geometry.Fibration.DihedralTinyEmbeddedBases
 public import DifferentialGeometry.Geometry.Fibration.DihedralZeroExclusion
 public import DifferentialGeometry.Geometry.Fibration.EdgeAffineComparison
 public import DifferentialGeometry.Geometry.Fibration.EdgeAffineComparisonApplications
@@ -11260,7 +11256,6 @@ public import DifferentialGeometry.Geometry.Fibration.EdgeRawAlignment
 public import DifferentialGeometry.Geometry.Fibration.EdgeRawAlignmentApplications
 public import DifferentialGeometry.Geometry.Fibration.EdgeRimFibre
 public import DifferentialGeometry.Geometry.Fibration.EdgeRimStructure
-public import DifferentialGeometry.Geometry.Fibration.EdgeRimWholeFibre
 public import DifferentialGeometry.Geometry.Fibration.EdgeScaleBounds
 public import DifferentialGeometry.Geometry.Fibration.EdgeSection
 public import DifferentialGeometry.Geometry.Fibration.EdgeSlimAffineComparison
@@ -11277,7 +11272,6 @@ public import DifferentialGeometry.Geometry.Fibration.EdgeZeroComparisonApplicat
 public import DifferentialGeometry.Geometry.Fibration.EdgeZeroFaceDescent
 public import DifferentialGeometry.Geometry.Fibration.EdgeZeroFaceLocal
 public import DifferentialGeometry.Geometry.Fibration.EdgeZeroFaceLocalDefiningFunction
-public import DifferentialGeometry.Geometry.Fibration.EdgeZeroFaceLocalFibre
 public import DifferentialGeometry.Geometry.Fibration.EmbeddedStratumBases
 public import DifferentialGeometry.Geometry.Fibration.EventuallyCircleFibreSaturation
 public import DifferentialGeometry.Geometry.Fibration.EventuallyCircleRemainderBundle
@@ -11327,7 +11321,6 @@ public import DifferentialGeometry.Geometry.Fibration.InnerSectionsPackage
 public import DifferentialGeometry.Geometry.Fibration.MarkerCutoffCoordinateBounds
 public import DifferentialGeometry.Geometry.Fibration.MarkerKernelLocality
 public import DifferentialGeometry.Geometry.Fibration.MarkerPlateau
-public import DifferentialGeometry.Geometry.Fibration.MarkerPreservation
 public import DifferentialGeometry.Geometry.Fibration.MarkerProjectionLocality
 public import DifferentialGeometry.Geometry.Fibration.MarkerScaleComparison
 public import DifferentialGeometry.Geometry.Fibration.MarkerTubeExactness
