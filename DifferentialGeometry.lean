@@ -2679,7 +2679,6 @@ public import DifferentialGeometry.Analysis.Integration.Measure.MovingLevelSet
 public import DifferentialGeometry.Analysis.Integration.Measure.Nonexpanding
 public import DifferentialGeometry.Analysis.Integration.Measure.NormalizedHausdorffMeasure
 public import DifferentialGeometry.Analysis.Integration.Measure.NullImage
-public import DifferentialGeometry.Analysis.Integration.Measure.OpenCover
 public import DifferentialGeometry.Analysis.Integration.Measure.OpenPartialHomeomorph
 public import DifferentialGeometry.Analysis.Integration.Measure.OpenPos
 public import DifferentialGeometry.Analysis.Integration.Measure.OpenSubtype
@@ -4692,7 +4691,6 @@ public import DifferentialGeometry.Analysis.Sobolev.Manifold.Algebra.SmoothExten
 public import DifferentialGeometry.Analysis.Sobolev.Manifold.Algebra.SmoothMultiplierWkpBound
 public import DifferentialGeometry.Analysis.Sobolev.Manifold.ChartEnergy.Density
 public import DifferentialGeometry.Analysis.Sobolev.Manifold.ChartEnergy.Identification
-public import DifferentialGeometry.Analysis.Sobolev.Manifold.ChartEnergy.Transition
 public import DifferentialGeometry.Analysis.Sobolev.Manifold.ChartEnergy.WeightedLowerSemicontinuity
 public import DifferentialGeometry.Analysis.Sobolev.Manifold.ChartExtension
 public import DifferentialGeometry.Analysis.Sobolev.Manifold.DirectionalDerivative
