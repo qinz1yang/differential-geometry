@@ -24744,7 +24744,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularFillingTorus
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularFillingTrace
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularGenerators
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularNoncrossing
-public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularRegionFilling
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularRegionGerms
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularRegionSecondTrace
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularSameSideObstruction
@@ -24772,7 +24771,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusPairModel
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusPatchDeletion
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusTamingSteps
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusTripleExterior
-public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusUnionTorus
 public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation
 public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.Homeomorph
 public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.Manifold
