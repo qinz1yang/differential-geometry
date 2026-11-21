@@ -1444,7 +1444,6 @@ public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.LocalDi
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.Noncritical
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.NoncriticalPerturbation
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.NoncriticalSolution
-public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.PrescribedFrozenReplacement
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.StreamFunction
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.UniformEnergyExcess
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.Univalent
