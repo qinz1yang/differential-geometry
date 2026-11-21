@@ -14755,7 +14755,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickPreimag
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickRadiusTransfer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickScaleCurvatureRadiusLowerBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickScaleLowerBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickScaleScalarLowerBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickSeedBridge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickVolumeNoncollapsingFamily
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickVolumeNoncollapsingSmallParameter
