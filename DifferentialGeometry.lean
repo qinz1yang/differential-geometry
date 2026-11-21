@@ -2379,7 +2379,6 @@ public import DifferentialGeometry.Analysis.Integration.Integral.Circle
 public import DifferentialGeometry.Analysis.Integration.Integral.CompactPlaneEnergy
 public import DifferentialGeometry.Analysis.Integration.Integral.CompactSupport
 public import DifferentialGeometry.Analysis.Integration.Integral.CompactSupportDerivative
-public import DifferentialGeometry.Analysis.Integration.Integral.CompactSupportParametric
 public import DifferentialGeometry.Analysis.Integration.Integral.Comparison
 public import DifferentialGeometry.Analysis.Integration.Integral.ComplexDerivative
 public import DifferentialGeometry.Analysis.Integration.Integral.ComplexSquare
