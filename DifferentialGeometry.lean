@@ -13668,7 +13668,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NearlyCuspid
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckBandMembership
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckCurvatureDerivativeBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckCurvaturePinching
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckRadiusTimeBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckRayFromLocalCurvatureBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckRayFromMinimizingSegment
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckRayFromSegmentSlices
