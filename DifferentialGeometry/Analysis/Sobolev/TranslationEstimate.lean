@@ -25,7 +25,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [μ.IsAddHaarMeasure] in
-private theorem sub_translate_eq_integral_fderiv
+theorem sub_translate_eq_integral_fderiv
     {φ : E → ℝ} (hφ : ContDiff ℝ 1 φ) (x h : E) :
     φ x - φ (x - h) =
       ∫ s in Set.Ioc (0 : ℝ) 1, (fderiv ℝ φ (x - h + s • h)) h := by
@@ -70,7 +70,7 @@ private theorem sub_translate_eq_integral_fderiv
     _ = ∫ s in Set.Ioc (0 : ℝ) 1, (fderiv ℝ φ (γ s)) h := hint
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [μ.IsAddHaarMeasure] in
-private theorem rpow_abs_sub_translate_le
+theorem rpow_abs_sub_translate_le
     {φ : E → ℝ} (hφ : ContDiff ℝ 1 φ)
     {p : ℝ} (hp_one : 1 ≤ p) (x h : E) :
     |φ x - φ (x - h)| ^ p ≤
