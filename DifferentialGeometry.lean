@@ -25205,7 +25205,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.Bicollar
 public import DifferentialGeometry.Topology.PiecewiseLinear.BicollarBands
 public import DifferentialGeometry.Topology.PiecewiseLinear.BicollarBoundaryLoop
 public import DifferentialGeometry.Topology.PiecewiseLinear.BicollarComplementCollars
-public import DifferentialGeometry.Topology.PiecewiseLinear.BicollarDiskPair
 public import DifferentialGeometry.Topology.PiecewiseLinear.BicollarEmbedding
 public import DifferentialGeometry.Topology.PiecewiseLinear.BicollarGluing
 public import DifferentialGeometry.Topology.PiecewiseLinear.BicollarInwardMove
@@ -27458,7 +27457,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCappingSepara
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCircleBicollar
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCircleBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCircleCollar
-public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCircleComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCircleNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCoincidentPush
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCollar
