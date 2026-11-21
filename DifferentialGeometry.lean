@@ -13294,7 +13294,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabSca
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabSelectionContradiction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabTracedSeedExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabWindowSelection
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventStepGood
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventThickPersist
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventTimeAndHorizonSequenceExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventTimeOrHorizonSequenceExclusion
