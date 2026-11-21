@@ -12,12 +12,8 @@ open Set Function TopologicalSpace Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-abbrev CollarE3 := EuclideanSpace ℝ (Fin 3)
-abbrev CollarE2 := EuclideanSpace ℝ (Fin 2)
-abbrev CollarS2 := Metric.sphere (0 : CollarE3) 1
 abbrev CollarBoundaryModel := (𝓡 2).prod (𝓡∂ 1)
 abbrev CollarModel := (𝓡 2).prod 𝓘(ℝ)
-abbrev CollarHalfSpace := ModelProd CollarE2 (EuclideanHalfSpace 1)
 
 theorem cuttingCollarCylinderMap_contMDiff {δ : ℝ} (hδ : 0 < δ) (b : Bool) :
     let : ChartedSpace (EuclideanHalfSpace 1) (Ico (0 : ℝ) (cuttingCollarWidth δ)) :=
@@ -28,10 +24,10 @@ theorem cuttingCollarCylinderMap_contMDiff {δ : ℝ} (hδ : 0 < δ) (b : Bool) 
   let : IsManifold (𝓡∂ 1) ∞ (Ico (0 : ℝ) (cuttingCollarWidth δ)) :=
     halfClosedInterval_isManifold (cuttingCollarWidth_pos hδ)
   have ht : ContMDiff CollarBoundaryModel 𝓘(ℝ) ∞
-      (fun q : CollarS2 × Ico (0 : ℝ) (cuttingCollarWidth δ) => q.2.val) :=
+      (fun q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × Ico (0 : ℝ) (cuttingCollarWidth δ) => q.2.val) :=
     (isSmoothEmbedding_halfClosedInterval_inclusion (cuttingCollarWidth_pos hδ)).contMDiff.comp contMDiff_snd
   have hr : ContMDiff CollarBoundaryModel CollarModel ∞
-      (fun q : CollarS2 × Ico (0 : ℝ) (cuttingCollarWidth δ) =>
+      (fun q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × Ico (0 : ℝ) (cuttingCollarWidth δ) =>
         (q.1, Topology.boolSign b + Topology.boolSign b * q.2.val)) :=
     contMDiff_fst.prodMk (contMDiff_const.add (contMDiff_const.mul ht))
   dsimp only
@@ -45,8 +41,8 @@ theorem cutCoreCollarHalfChart_contMDiff_transition
     (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
     (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
     (b c : ι × Bool)
-    (q : CollarS2 × Ico (0 : ℝ) (cuttingCollarWidth (precision b.1)))
-    (r : CollarS2 × Ico (0 : ℝ) (cuttingCollarWidth (precision c.1))) :
+    (q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × Ico (0 : ℝ) (cuttingCollarWidth (precision b.1)))
+    (r : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × Ico (0 : ℝ) (cuttingCollarWidth (precision c.1))) :
     ContMDiffOn CollarBoundaryModel CollarBoundaryModel ∞
       ((cutCoreCollarHalfChart hδ f hf hdisj b q).symm.trans (cutCoreCollarHalfChart hδ f hf hdisj c r))
       ((cutCoreCollarHalfChart hδ f hf hdisj b q).symm.trans (cutCoreCollarHalfChart hδ f hf hdisj c r)).source := by
@@ -86,9 +82,9 @@ theorem cuttingCollarAmbient_contMDiff (b : ι × Bool) :
 include hs in
 theorem cutCoreCollarHalfChart_symm_ambient_contMDiffOn
     (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i)) (b : ι × Bool)
-    (q : CollarS2 × Ico (0 : ℝ) (cuttingCollarWidth (precision b.1))) :
+    (q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × Ico (0 : ℝ) (cuttingCollarWidth (precision b.1))) :
     ContMDiffOn CollarBoundaryModel I ∞
-      (fun z : CollarHalfSpace => ((cutCoreCollarHalfChart hδ f hf hdisj b q).symm z).val)
+      (fun z : (ModelProd (EuclideanSpace ℝ (Fin 2)) (EuclideanHalfSpace 1)) => ((cutCoreCollarHalfChart hδ f hf hdisj b q).symm z).val)
       (cutCoreCollarHalfChart hδ f hf hdisj b q).target := by
   let : ChartedSpace (EuclideanHalfSpace 1) (Ico (0 : ℝ) (cuttingCollarWidth (precision b.1))) :=
     halfClosedIntervalChartedSpace (cuttingCollarWidth_pos (hδ b.1))
