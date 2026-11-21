@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyThresholds
+public import DifferentialGeometry.Geometry.Collapse.BoundaryParameterThresholds
+public import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyStaged
 public import DifferentialGeometry.Analysis.Logic.Dite
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryCollapseZeroSublevelThresholds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryCollapseAugmented

@@ -6432,7 +6432,6 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryCollarResidual
 public import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyBetaBounds
 public import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyOver
 public import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyStaged
-public import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyThresholds
 public import DifferentialGeometry.Geometry.Collapse.BoundaryEdgeCollarRegister
 public import DifferentialGeometry.Geometry.Collapse.BoundaryEdgeModelTags
 public import DifferentialGeometry.Geometry.Collapse.BoundaryEdgePlaneModelExistence

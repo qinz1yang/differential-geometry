@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterExt
 public import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyStaged
-public import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyThresholds
+public import DifferentialGeometry.Geometry.Collapse.BoundaryParameterThresholds
 
 @[expose] public section
 
