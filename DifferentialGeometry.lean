@@ -8330,7 +8330,6 @@ public import DifferentialGeometry.Geometry.Comparison.ConeExclusion
 public import DifferentialGeometry.Geometry.Comparison.ConeLineCoordinate
 public import DifferentialGeometry.Geometry.Comparison.ConeSecantLift
 public import DifferentialGeometry.Geometry.Comparison.ConeSphericalComparison
-public import DifferentialGeometry.Geometry.Comparison.ConjugateRadius
 public import DifferentialGeometry.Geometry.Comparison.ConsistentEndpointDirections
 public import DifferentialGeometry.Geometry.Comparison.ConstantCurvature.SphericalSpaceForm
 public import DifferentialGeometry.Geometry.Comparison.ConvexAcuteCone
