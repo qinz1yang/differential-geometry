@@ -3746,13 +3746,11 @@ public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Ba
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Basic
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Defs
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.FirstNull.Basic
-public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.FirstNull.Compactness
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.FirstNull.Signs
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.ParallelNullDistribution
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Reaction.PositiveRicciReaction
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Reaction.Realization
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Reaction.RicciUpperReaction
-public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Regularity
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Strong
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Weak
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.TerminalKernel
