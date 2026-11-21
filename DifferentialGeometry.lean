@@ -25310,7 +25310,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularCollarExtensi
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularCollarExtensionSupport
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularContactControl
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularCrossingGerms
-public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularFillingCylinder
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularFillingGenerators
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularFillingInTubeModel
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularFillingTorus
@@ -27859,7 +27858,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceComponents
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCompression
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCompressionSeparation
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCurveTriangulation
-public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCutDescent
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCutKernel
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCutting
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceDiskCancellation
@@ -28057,7 +28055,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.TubeCenteredPrismCoo
 public import DifferentialGeometry.Topology.PiecewiseLinear.TubeChain
 public import DifferentialGeometry.Topology.PiecewiseLinear.TubeCrossing
 public import DifferentialGeometry.Topology.PiecewiseLinear.TubeEdgePairOverlap
-public import DifferentialGeometry.Topology.PiecewiseLinear.TubeFillingCylinder
 public import DifferentialGeometry.Topology.PiecewiseLinear.TubeFrame
 public import DifferentialGeometry.Topology.PiecewiseLinear.TubeFreeFaceStrips
 public import DifferentialGeometry.Topology.PiecewiseLinear.TubeFrontierConnected
@@ -28070,7 +28067,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.TubePairSimplyConnec
 public import DifferentialGeometry.Topology.PiecewiseLinear.TubePrism
 public import DifferentialGeometry.Topology.PiecewiseLinear.TubeRayChart
 public import DifferentialGeometry.Topology.PiecewiseLinear.TubeSplitDiskComponents
-public import DifferentialGeometry.Topology.PiecewiseLinear.TubeSurfaceDisk
 public import DifferentialGeometry.Topology.PiecewiseLinear.TubeSurfaceTransfer
 public import DifferentialGeometry.Topology.PiecewiseLinear.TwoBallPocket
 public import DifferentialGeometry.Topology.PiecewiseLinear.TwoComponentsOfPseudoCell
