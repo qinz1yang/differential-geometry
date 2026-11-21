@@ -27921,7 +27921,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.CoreCapOppositeSides
 public import DifferentialGeometry.Topology.ThreeManifold.CoreComponentBoundary
 public import DifferentialGeometry.Topology.ThreeManifold.CoreComponentGeometry
 public import DifferentialGeometry.Topology.ThreeManifold.CoreInteriorComparison
-public import DifferentialGeometry.Topology.ThreeManifold.CoreInteriorPoint
 public import DifferentialGeometry.Topology.ThreeManifold.CutBandFrontier
 public import DifferentialGeometry.Topology.ThreeManifold.CutCap
 public import DifferentialGeometry.Topology.ThreeManifold.CutCapCappedPresentationRealization
