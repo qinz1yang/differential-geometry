@@ -1367,10 +1367,8 @@ public import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighMinimizer
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighStab
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.CoefficientDerivative
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.DifferenceQuotient
-public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.Differentiation
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.Harmonic
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.HigherOrder
-public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.SecondOrder
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.SmoothRepresentative
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Restriction
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.ScalarOperator.Basic
