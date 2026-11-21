@@ -1,11 +1,86 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterSmallParameterBounds
 public import DifferentialGeometry.Analysis.Logic.Dite
+public import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyStaged
 public import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterStd
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransfer
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPairData
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageChainExistence
 
 @[expose] public section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function Metric Bundle Manifold Filter
+open scoped ContDiff Manifold Topology ENNReal
+open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace
+
+attribute [local instance] interiorCharted interiorManifold
+
+attribute [local instance] BoundaryStandingSequence.conn
+
+namespace BoundaryEarlyOver
+
+variable {Θ : BoundaryParameterThresholds} (E : BoundaryEarlyOver Θ)
+
+theorem a4_numerics {P : LocalChartFamilyParameters}
+    (hEP : E.toBoundaryEarlyParams = P.toBdryParams) :
+    E.β 2 ≤ 1 / 10000000 ∧ E.γ ≤ 1 / 2 ∧ E.γ + E.β 2 < 1 / 10 ∧ E.σc ≤ 1 / 4 ∧
+      E.b ≤ 1 / (1000 * E.Δ) := by
+  have eβ₂ : E.β₂ = P.β₂ := congrArg (fun q : BoundaryEarlyParams => q.β₂) hEP
+  have eγ : E.γ = P.γ := congrArg (fun q : BoundaryEarlyParams => q.γ) hEP
+  have eσc : E.σc = P.σc := congrArg (fun q : BoundaryEarlyParams => q.σc) hEP
+  have hβ : E.β 2 ≤ 1 / 10000000 := by
+    rw [E.β_two, eβ₂]
+    exact P.β₂_le7
+  have hγ : E.γ ≤ 1 / 20 := by
+    rw [eγ]
+    linarith [P.γ_le_γT, P.γT_le]
+  have hΔ := E.Δ_pos
+  have hb : E.b ≤ 1 / (1000 * E.Δ) := by
+    have h3 := E.b'_lt
+    rw [lt_div_iff₀ (by positivity)] at h3
+    rw [le_div_iff₀ (by positivity)]
+    have h12 : E.b ≤ E.b' / 10000000000 := by linarith [E.b_lt_s, E.s_lt_b']
+    have hb0 := E.b_pos
+    nlinarith [mul_le_mul_of_nonneg_right h12 (by positivity : (0 : ℝ) ≤ 1000 * E.Δ)]
+  exact ⟨hβ, by linarith, by linarith, by rw [eσc]; linarith [P.sigma_c_le_one_over_ten_pow_ten], hb⟩
+
+end BoundaryEarlyOver
+
+theorem r1_of_theta_le {ϑ₀ θ : ℝ} {eg : Fin 3 → ℝ}
+    (hϑ : ϑ₀ ≤ min (eg 0) (min (eg 1) (eg 2)) / (16 * bmConst)) (hθ : θ ≤ ϑ₀) :
+    ∀ j, 16 * bmConst * θ ≤ eg j := by
+  have hP0 : 0 < 16 * bmConst := by linarith [one_le_bmConst]
+  intro j
+  have h1 : θ * (16 * bmConst) ≤ min (eg 0) (min (eg 1) (eg 2)) :=
+    (le_div_iff₀ hP0).1 (hθ.trans hϑ)
+  have hj : min (eg 0) (min (eg 1) (eg 2)) ≤ eg j := by
+    fin_cases j
+    · exact min_le_left _ _
+    · exact (min_le_right _ _).trans (min_le_left _ _)
+    · exact (min_le_right _ _).trans (min_le_right _ _)
+  linarith
+
+namespace BoundaryStageChainWithBounds
+
+end BoundaryStageChainWithBounds
+
+end DifferentialGeometry.Geometry.Collapse
+
+end
 
 set_option autoImplicit false
 
