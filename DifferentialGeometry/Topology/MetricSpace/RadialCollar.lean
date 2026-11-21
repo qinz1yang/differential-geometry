@@ -101,12 +101,12 @@ noncomputable def puncturedUnitBallHomeomorph (E : Type*) [NormedAddCommGroup E]
           exact hne hnorm.symm)
 
 theorem puncturedClosedBall_invFun_mem {E : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] (c : E) {r : ℝ} (_hr : 0 < r)
+    [NormedSpace ℝ E] (c : E) {r : ℝ}
     (z : Metric.sphere (0 : E) 1 × Set.Ico (0 : ℝ) r) :
     c + (r - (z.2 : ℝ)) • (z.1 : E) ∈ Metric.closedBall c r ∧
       c + (r - (z.2 : ℝ)) • (z.1 : E) ≠ c := by
   have hz0 : 0 ≤ r - (z.2 : ℝ) := by linarith [z.2.2.2]
-  have hzr : r - (z.2 : ℝ) ≤ r := by linarith [z.2.2.1, _hr]
+  have hzr : r - (z.2 : ℝ) ≤ r := by linarith [z.2.2.1]
   have hun : ‖(z.1 : E)‖ = 1 := by simp
   have hne : r - (z.2 : ℝ) ≠ 0 := by linarith [z.2.2.2]
   constructor
@@ -125,7 +125,7 @@ theorem puncturedClosedBall_invFun_mem {E : Type*} [NormedAddCommGroup E]
     exact hne hnorm.symm
 
 noncomputable def puncturedClosedBallHomeomorph {E : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] (c : E) {r : ℝ} (hr : 0 < r) :
+    [NormedSpace ℝ E] (c : E) {r : ℝ} :
     {p : E // p ∈ Metric.closedBall c r ∧ p ≠ c} ≃ₜ
       Metric.sphere (0 : E) 1 × Set.Ico (0 : ℝ) r where
   toFun p :=
@@ -139,7 +139,7 @@ noncomputable def puncturedClosedBallHomeomorph {E : Type*} [NormedAddCommGroup 
         have hp0 : 0 < ‖(p : E) - c‖ := norm_pos_iff.mpr (sub_ne_zero.mpr p.2.2)
         exact ⟨by linarith, by linarith⟩⟩)
   invFun z := ⟨c + (r - (z.2 : ℝ)) • (z.1 : E),
-    puncturedClosedBall_invFun_mem c hr z⟩
+    puncturedClosedBall_invFun_mem c z⟩
   left_inv p := by
     apply Subtype.ext
     change c + (r - (r - ‖(p : E) - c‖)) • (‖(p : E) - c‖⁻¹ • ((p : E) - c)) =
@@ -193,30 +193,30 @@ noncomputable def puncturedClosedBallHomeomorph {E : Type*} [NormedAddCommGroup 
       (continuous_const.add
         ((continuous_const.sub (continuous_subtype_val.comp continuous_snd)).smul
           (continuous_subtype_val.comp continuous_fst)))
-      (fun z => puncturedClosedBall_invFun_mem c hr z)
+      (fun z => puncturedClosedBall_invFun_mem c z)
 
 theorem puncturedClosedBallHomeomorph_fst {E : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] (c : E) {r : ℝ} (hr : 0 < r)
+    [NormedSpace ℝ E] (c : E) {r : ℝ}
     (p : {p : E // p ∈ Metric.closedBall c r ∧ p ≠ c}) :
-    ((puncturedClosedBallHomeomorph c hr p).1 : E) =
+    ((puncturedClosedBallHomeomorph c p).1 : E) =
       ‖(p : E) - c‖⁻¹ • ((p : E) - c) := rfl
 
 theorem puncturedClosedBallHomeomorph_snd {E : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] (c : E) {r : ℝ} (hr : 0 < r)
+    [NormedSpace ℝ E] (c : E) {r : ℝ}
     (p : {p : E // p ∈ Metric.closedBall c r ∧ p ≠ c}) :
-    ((puncturedClosedBallHomeomorph c hr p).2 : ℝ) =
+    ((puncturedClosedBallHomeomorph c p).2 : ℝ) =
       r - ‖(p : E) - c‖ := rfl
 
 theorem exists_homeomorph_closedBall_sdiff_center {E : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] (c : E) {r : ℝ} (hr : 0 < r) :
+    [NormedSpace ℝ E] (c : E) {r : ℝ} :
     ∃ e : {p : E // p ∈ Metric.closedBall c r ∧ p ≠ c} ≃ₜ
       Metric.sphere (0 : E) 1 × Set.Ico (0 : ℝ) r,
       (∀ p, (e p).1 = (‖(p : E) - c‖)⁻¹ • ((p : E) - c)) ∧
       (∀ p, (e p).2 = r - ‖(p : E) - c‖) := by
-  refine ⟨puncturedClosedBallHomeomorph c hr, ?_, ?_⟩
+  refine ⟨puncturedClosedBallHomeomorph c, ?_, ?_⟩
   · intro p
-    exact puncturedClosedBallHomeomorph_fst (E := E) c hr p
+    exact puncturedClosedBallHomeomorph_fst (E := E) c p
   · intro p
-    exact puncturedClosedBallHomeomorph_snd (E := E) c hr p
+    exact puncturedClosedBallHomeomorph_snd (E := E) c p
 
 end Metric
