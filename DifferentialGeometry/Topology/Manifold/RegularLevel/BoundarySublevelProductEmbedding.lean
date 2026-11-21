@@ -82,7 +82,9 @@ theorem boundarySublevel_diffeomorphic_prod_Icc_of_boundary_param [T2Space M] [C
   have hιL : ContMDiff (HasSmoothBoundary.boundaryModel (𝓡∂ (m + 1))) (𝓡∂ (m + 1)) ∞ ιL :=
     hval.comp ((contMDiff_boundaryLevelInclusion _ a r har.ne _ _))
   have hφ : ContMDiff J (HasSmoothBoundary.boundaryModel (𝓡∂ (m + 1))) k φ := by
-    rw [← contMDiff_opens_iff (U := L)]
+    rw [← show ContMDiff J (HasSmoothBoundary.boundaryModel (𝓡∂ (m + 1))) k (Subtype.val ∘ φ) ↔
+      ContMDiff J (HasSmoothBoundary.boundaryModel (𝓡∂ (m + 1))) k φ from
+      forall_congr' fun x => ChartedSpace.liftPropWithinAt_subtypeVal_comp_iff (U := L) φ univ x]
     rw [DifferentialGeometry.Manifold.Boundary.contMDiff_boundary_iff
       (by exact_mod_cast le_top)]
     have h := (boundarySublevel_contMDiff_iff hf hreg' hint (n := (k : ℕ∞))

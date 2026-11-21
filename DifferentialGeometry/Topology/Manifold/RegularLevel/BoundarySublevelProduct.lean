@@ -140,15 +140,6 @@ theorem exists_mem_boundarySublevelBottom_iff {f : M → ℝ} {a r : ℝ} (har :
       (boundarySublevel_isBoundaryPoint_iff hf hreg' hint).mpr (Or.inl hb)
     exact ⟨⟨⟨⟨x, hle⟩, hyb⟩, hfa⟩, rfl⟩
 
-omit [IsManifold (𝓡∂ (m + 1)) ∞ M] in
-theorem contMDiff_opens_iff {E' H' X : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
-    [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace X]
-    [ChartedSpace H' X] {E'' H'' : Type*} [NormedAddCommGroup E''] [NormedSpace ℝ E'']
-    [TopologicalSpace H''] {I'' : ModelWithCorners ℝ E'' H''} {Y : Type*} [TopologicalSpace Y]
-    [ChartedSpace H'' Y] {U : TopologicalSpace.Opens Y} {n : ℕ∞ω} {g : X → U} :
-    ContMDiff I' I'' n (Subtype.val ∘ g) ↔ ContMDiff I' I'' n g :=
-  forall_congr' fun x => ChartedSpace.liftPropWithinAt_subtypeVal_comp_iff (U := U) g univ x
-
 variable {F G T : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [TopologicalSpace G] {J : ModelWithCorners ℝ F G} [J.Boundaryless]
   [TopologicalSpace T] [ChartedSpace G T] [IsManifold J ∞ T]
@@ -198,7 +189,9 @@ theorem exists_boundarySublevel_diffeomorph_of_boundary_param [T2Space M] [Compa
   have hιL : ContMDiff (HasSmoothBoundary.boundaryModel (𝓡∂ (m + 1))) (𝓡∂ (m + 1)) ∞ ιL :=
     hval.comp ((contMDiff_boundaryLevelInclusion _ a r har.ne _ _))
   have hφ : ContMDiff J (HasSmoothBoundary.boundaryModel (𝓡∂ (m + 1))) k φ := by
-    rw [← contMDiff_opens_iff (U := L)]
+    rw [← show ContMDiff J (HasSmoothBoundary.boundaryModel (𝓡∂ (m + 1))) k (Subtype.val ∘ φ) ↔
+      ContMDiff J (HasSmoothBoundary.boundaryModel (𝓡∂ (m + 1))) k φ from
+      forall_congr' fun x => ChartedSpace.liftPropWithinAt_subtypeVal_comp_iff (U := L) φ univ x]
     rw [DifferentialGeometry.Manifold.Boundary.contMDiff_boundary_iff
       (by exact_mod_cast le_top)]
     have h := (boundarySublevel_contMDiff_iff hf hreg' hint (n := (k : ℕ∞))
