@@ -45,7 +45,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology
 
 universe u
-abbrev BallPairTransport.E3 := EuclideanSpace ℝ (Fin 3)
 
 section BallPairTransportContent
 
@@ -57,14 +56,14 @@ theorem exists_oriented_diffeomorph_ballPair
     (hcd' : Disjoint (c'.chart '' Metric.closedBall 0 2) (d'.chart '' Metric.closedBall 0 2)) :
     ∃ F : M.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ M.Carrier,
       F.preservesOrientation M.orientation M.orientation ∧
-      (∀ x ∈ Metric.closedBall (0 : BallPairTransport.E3) 2, F (c.chart x) = c'.chart x) ∧
-      ∀ x ∈ Metric.closedBall (0 : BallPairTransport.E3) 2, F (d.chart x) = d'.chart x := by
+      (∀ x ∈ Metric.closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2, F (c.chart x) = c'.chart x) ∧
+      ∀ x ∈ Metric.closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2, F (d.chart x) = d'.chart x := by
   obtain ⟨F, hFo, hFc, _, _, _, _⟩ := c.exists_compact_diffeomorph_of_isPreconnected c' univ
     isOpen_univ isPreconnected_univ (subset_univ _) (subset_univ _)
   let d₀ := d.pushforward F hFo
   let U : Set M.Carrier := (c'.chart '' Metric.closedBall 0 2)ᶜ
   have hcompact : IsCompact (c'.chart '' Metric.closedBall 0 2) :=
-    (isCompact_closedBall (0 : BallPairTransport.E3) 2).image_of_continuousOn
+    (isCompact_closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2).image_of_continuousOn
       (c'.chart.contMDiffOn_toFun.continuousOn.mono c'.closedBall_subset_source)
   have hU : IsOpen U := hcompact.isClosed.isOpen_compl
   have hUc : IsPreconnected U := (c'.toBallChart.isPathConnected_compl_image_closedBall_two).isConnected.isPreconnected
@@ -93,8 +92,8 @@ theorem exists_oriented_diffeomorph_ballPair_retaining_charts
     (hcd' : Disjoint (c'.chart '' Metric.closedBall 0 2) (d'.chart '' Metric.closedBall 0 2)) :
     ∃ F : M.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ M.Carrier,
       F.preservesOrientation M.orientation M.orientation ∧
-      (∀ x ∈ Metric.closedBall (0 : BallPairTransport.E3) 2, F (c.chart x) = c'.chart x) ∧
-      (∀ x ∈ Metric.closedBall (0 : BallPairTransport.E3) 2, F (d.chart x) = d'.chart x) ∧
+      (∀ x ∈ Metric.closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2, F (c.chart x) = c'.chart x) ∧
+      (∀ x ∈ Metric.closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2, F (d.chart x) = d'.chart x) ∧
       ∀ e : OrientedBallChart M.toClosedOrientedManifold, ∃ e' : OrientedBallChart M.toClosedOrientedManifold,
         (∀ x, e'.chart x = F (e.chart x)) ∧
         (∀ r : ℝ, e'.chart '' Metric.ball 0 r = F '' (e.chart '' Metric.ball 0 r)) ∧
@@ -102,8 +101,8 @@ theorem exists_oriented_diffeomorph_ballPair_retaining_charts
   obtain ⟨F, hF, hc, hd⟩ := exists_oriented_diffeomorph_ballPair c d c' d' hcd hcd'
   refine ⟨F, hF, hc, hd, ?_⟩
   intro e
-  exact ⟨e.pushforward F hF, fun _ => rfl, fun r => Set.image_comp (F : M.Carrier → M.Carrier) (e.chart : BallPairTransport.E3 → M.Carrier) _,
-    fun r => Set.image_comp (F : M.Carrier → M.Carrier) (e.chart : BallPairTransport.E3 → M.Carrier) _⟩
+  exact ⟨e.pushforward F hF, fun _ => rfl, fun r => Set.image_comp (F : M.Carrier → M.Carrier) (e.chart : (EuclideanSpace ℝ (Fin 3)) → M.Carrier) _,
+    fun r => Set.image_comp (F : M.Carrier → M.Carrier) (e.chart : (EuclideanSpace ℝ (Fin 3)) → M.Carrier) _⟩
 
 end BallPairTransportContent
 
@@ -115,19 +114,19 @@ theorem exists_disjoint_ballCharts_in_chart_ball {M : ClosedOrientedManifold.{u}
       Disjoint (c.chart '' Metric.closedBall 0 2) (d.chart '' Metric.closedBall 0 2) ∧
       c.chart '' Metric.closedBall 0 2 ⊆ e.chart '' Metric.ball 0 1 ∧
       d.chart '' Metric.closedBall 0 2 ⊆ e.chart '' Metric.ball 0 1 := by
-  let s : BallPairTransport.E3 := (1 / 2 : ℝ) • EuclideanSpace.single 0 1
+  let s : (EuclideanSpace ℝ (Fin 3)) := (1 / 2 : ℝ) • EuclideanSpace.single 0 1
   have hs : ‖s‖ = 1 / 2 := by simp [s, norm_smul]
-  have hzero : ‖(0 : BallPairTransport.E3)‖ + 2 * (1 / 16 : ℝ) ≤ 2 := by norm_num
+  have hzero : ‖(0 : (EuclideanSpace ℝ (Fin 3)))‖ + 2 * (1 / 16 : ℝ) ≤ 2 := by norm_num
   have hshift : ‖s‖ + 2 * (1 / 16 : ℝ) ≤ 2 := by rw [hs]; norm_num
   let c := e.affine 0 (1 / 16) (by norm_num) hzero
   let d := e.affine s (1 / 16) (by norm_num) hshift
-  have hnorm (x : BallPairTransport.E3) : ‖(1 / 16 : ℝ) • x‖ = (1 / 16) * ‖x‖ := by
+  have hnorm (x : (EuclideanSpace ℝ (Fin 3))) : ‖(1 / 16 : ℝ) • x‖ = (1 / 16) * ‖x‖ := by
     rw [norm_smul, Real.norm_of_nonneg (by norm_num)]
-  have hc (x : BallPairTransport.E3) (hx : x ∈ Metric.closedBall 0 2) : (1 / 16 : ℝ) • x ∈ Metric.ball (0 : BallPairTransport.E3) 1 := by
+  have hc (x : (EuclideanSpace ℝ (Fin 3))) (hx : x ∈ Metric.closedBall 0 2) : (1 / 16 : ℝ) • x ∈ Metric.ball (0 : (EuclideanSpace ℝ (Fin 3))) 1 := by
     have hx' : ‖x‖ ≤ 2 := by simpa only [Metric.mem_closedBall, dist_zero_right] using hx
     rw [Metric.mem_ball, dist_zero_right, hnorm]
     linarith
-  have hd (x : BallPairTransport.E3) (hx : x ∈ Metric.closedBall 0 2) : s + (1 / 16 : ℝ) • x ∈ Metric.ball (0 : BallPairTransport.E3) 1 := by
+  have hd (x : (EuclideanSpace ℝ (Fin 3))) (hx : x ∈ Metric.closedBall 0 2) : s + (1 / 16 : ℝ) • x ∈ Metric.ball (0 : (EuclideanSpace ℝ (Fin 3))) 1 := by
     have hx' : ‖x‖ ≤ 2 := by simpa only [Metric.mem_closedBall, dist_zero_right] using hx
     rw [Metric.mem_ball, dist_zero_right]
     have h := norm_add_le s ((1 / 16 : ℝ) • x)
@@ -163,8 +162,8 @@ theorem exists_oriented_diffeomorph_ballPair_into_chart
     ∃ (F : M.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ M.Carrier)
       (c' d' : OrientedBallChart M.toClosedOrientedManifold),
       F.preservesOrientation M.orientation M.orientation ∧
-      (∀ x ∈ Metric.closedBall (0 : BallPairTransport.E3) 2, F (c.chart x) = c'.chart x) ∧
-      (∀ x ∈ Metric.closedBall (0 : BallPairTransport.E3) 2, F (d.chart x) = d'.chart x) ∧
+      (∀ x ∈ Metric.closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2, F (c.chart x) = c'.chart x) ∧
+      (∀ x ∈ Metric.closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2, F (d.chart x) = d'.chart x) ∧
       Disjoint (c'.chart '' Metric.closedBall 0 2) (d'.chart '' Metric.closedBall 0 2) ∧
       c'.chart '' Metric.closedBall 0 2 ⊆ e.chart '' Metric.ball 0 1 ∧
       d'.chart '' Metric.closedBall 0 2 ⊆ e.chart '' Metric.ball 0 1 := by

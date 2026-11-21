@@ -72,16 +72,15 @@ namespace DifferentialGeometry.Topology
 
 universe u
 
-abbrev BallChartTransportConnected.E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem exists_preservesOrientation_diffeomorph_apply_eq_of_mem_nhds {M : Type*}
-    [TopologicalSpace M] [ChartedSpace BallChartTransportConnected.E3 M] [IsManifold (𝓡 3) ∞ M] [T2Space M]
+    [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M] [T2Space M]
     [PreconnectedSpace M] (o : ManifoldOrientation (𝓡 3) M 3) (x : M) :
     ∃ t ∈ 𝓝 x, ∀ z ∈ t, ∃ Φ : Diffeomorph (𝓡 3) (𝓡 3) M M ∞,
       Φ.preservesOrientation o o ∧ Φ x = z := by
-  let φ : PartialDiffeomorph (𝓡 3) 𝓘(ℝ, BallChartTransportConnected.E3) M BallChartTransportConnected.E3 ∞ :=
+  let φ : PartialDiffeomorph (𝓡 3) 𝓘(ℝ, (EuclideanSpace ℝ (Fin 3))) M (EuclideanSpace ℝ (Fin 3)) ∞ :=
     DifferentialGeometry.PartialDiffeomorph.extChartAt (𝓡 3) ∞ x
-  let e : OpenPartialHomeomorph M BallChartTransportConnected.E3 := φ.toOpenPartialHomeomorph
+  let e : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin 3)) := φ.toOpenPartialHomeomorph
   have hxsrc : x ∈ e.source := by
     dsimp only [e, φ, DifferentialGeometry.PartialDiffeomorph.extChartAt]
     exact mem_extChartAt_source x
@@ -91,9 +90,9 @@ theorem exists_preservesOrientation_diffeomorph_apply_eq_of_mem_nhds {M : Type*}
     exact ⟨ρ / 2, by linarith,
       fun y hy => hρsub (Metric.closedBall_subset_ball (by linarith) hy)⟩
   have hroom : ∃ y₀ ∈ e.target, y₀ ∉ Metric.closedBall (e x) R := by
-    obtain ⟨v, hv⟩ : ∃ v : BallChartTransportConnected.E3, v ≠ 0 := ⟨EuclideanSpace.single 0 1, by simp⟩
+    obtain ⟨v, hv⟩ : ∃ v : (EuclideanSpace ℝ (Fin 3)), v ≠ 0 := ⟨EuclideanSpace.single 0 1, by simp⟩
     have hvn : 0 < ‖v‖ := norm_pos_iff.mpr hv
-    let w : BallChartTransportConnected.E3 := (‖v‖)⁻¹ • v
+    let w : (EuclideanSpace ℝ (Fin 3)) := (‖v‖)⁻¹ • v
     have hwn : ‖w‖ = 1 := by
       rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hvn),
         inv_mul_cancel₀ (ne_of_gt hvn)]
@@ -152,7 +151,7 @@ theorem exists_preservesOrientation_diffeomorph_apply_eq_of_mem_nhds {M : Type*}
   exact ⟨J 1, Diffeomorph.preservesOrientation_of_eventuallyEq_id (J 1) hJeq, hJx⟩
 
 theorem exists_preservesOrientation_diffeomorph_apply_eq {M : Type*} [TopologicalSpace M]
-    [ChartedSpace BallChartTransportConnected.E3 M] [IsManifold (𝓡 3) ∞ M] [T2Space M] [ConnectedSpace M]
+    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M] [T2Space M] [ConnectedSpace M]
     (o : ManifoldOrientation (𝓡 3) M 3) (a b : M) :
     ∃ Φ : Diffeomorph (𝓡 3) (𝓡 3) M M ∞, Φ.preservesOrientation o o ∧ Φ a = b := by
   let S : Set M := {y | ∃ Φ : Diffeomorph (𝓡 3) (𝓡 3) M M ∞,
@@ -195,12 +194,12 @@ theorem ballChartTransport_of_orientedBallCharts (M : ConnectedClosedOrientedMan
     (c c' : OrientedBallChart M.toClosedOrientedManifold) :
     Manifold.BallChartTransport c.toBallChart c'.toBallChart := by
   obtain ⟨Φ₀, hΦ₀o, hΦ₀⟩ := exists_preservesOrientation_diffeomorph_apply_eq
-    M.toClosedOrientedManifold.orientation (c.chart (0 : BallChartTransportConnected.E3)) (c'.chart (0 : BallChartTransportConnected.E3))
+    M.toClosedOrientedManifold.orientation (c.chart (0 : (EuclideanSpace ℝ (Fin 3)))) (c'.chart (0 : (EuclideanSpace ℝ (Fin 3))))
   obtain ⟨c'', hc''⟩ :=
     exists_orientedBallChart_pullback_of_preservesOrientation c' Φ₀ hΦ₀o
-  have hcenter : c''.chart (0 : BallChartTransportConnected.E3) = c.chart (0 : BallChartTransportConnected.E3) := by
+  have hcenter : c''.chart (0 : (EuclideanSpace ℝ (Fin 3))) = c.chart (0 : (EuclideanSpace ℝ (Fin 3))) := by
     have h1 := hc'' 0 (Metric.mem_closedBall_self (by norm_num))
-    have h2 : c''.chart (0 : BallChartTransportConnected.E3) = Φ₀.symm (c'.chart (0 : BallChartTransportConnected.E3)) := by
+    have h2 : c''.chart (0 : (EuclideanSpace ℝ (Fin 3))) = Φ₀.symm (c'.chart (0 : (EuclideanSpace ℝ (Fin 3)))) := by
       rw [← h1, Diffeomorph.symm_apply_apply]
     rw [h2, ← hΦ₀, Diffeomorph.symm_apply_apply]
   exact (ballChartTransport_of_center_eq c c'' hcenter.symm).trans ⟨Φ₀, hc''⟩
