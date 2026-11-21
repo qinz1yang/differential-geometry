@@ -8567,7 +8567,6 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeShaveB
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeShaveConcavity
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeShaveConcavityApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeShaveDrop
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeShaveDropApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeShaveExit
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeShaveFoot
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeShaveSteps
