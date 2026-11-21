@@ -13754,8 +13754,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchMono
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchPieces
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchSpeed
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchWindows
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchWiring
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchWiringTail
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PathLengthFlow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistMain
