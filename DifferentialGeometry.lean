@@ -11062,7 +11062,6 @@ public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeInterior
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeInteriorInhabitant
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeLimit
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeMarkerConvention
-public import DifferentialGeometry.Geometry.Fibration.StageChainEdgePieces
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRatio
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRemainder
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRimCircle
