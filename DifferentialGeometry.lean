@@ -8280,7 +8280,6 @@ public import DifferentialGeometry.Geometry.Comparison.EightFiniteDimensionalCov
 public import DifferentialGeometry.Geometry.Comparison.EightNestedRadial
 public import DifferentialGeometry.Geometry.Comparison.EightPointOnSide
 public import DifferentialGeometry.Geometry.Comparison.EightRadialContraction
-public import DifferentialGeometry.Geometry.Comparison.EightVaryingCurvatureCovering
 public import DifferentialGeometry.Geometry.Comparison.EndpointHingeComparison
 public import DifferentialGeometry.Geometry.Comparison.Ends.Collar
 public import DifferentialGeometry.Geometry.Comparison.Ends.EventuallyEqual
