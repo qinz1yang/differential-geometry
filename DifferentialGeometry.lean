@@ -14440,15 +14440,11 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinAlternat
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBarrier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBarrierTransferA
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBarrierTransferB
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBoundaryBoundary
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBoundaryCuspLift
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBoundaryErrDiam
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBoundaryMetricTransfer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBoundaryOut
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBoundaryReal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBoundaryRightLift
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBoundaryStage
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBoundaryTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThresholdSeedDriverResidualSupply
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TimeCoreTrace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TimeDerivative
