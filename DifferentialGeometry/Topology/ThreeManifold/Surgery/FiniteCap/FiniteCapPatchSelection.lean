@@ -11,7 +11,6 @@ noncomputable section
 open Set Function TopologicalSpace
 open DifferentialGeometry.Geometry.Neck
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-private abbrev LabelE3 := EuclideanSpace ℝ (Fin 3)
 variable {ι M : Type*} [Finite ι] [TopologicalSpace M] [T2Space M] [LocallyPathConnectedSpace M]
 variable {precision : ι → ℝ} {L : ℝ}
 variable (hL : 0 < L) (hδ : ∀ i, 0 < precision i)
@@ -24,10 +23,10 @@ theorem finiteCapComponentLabel_neighborhood (b : ι × Bool) (q : LabelQ)
     (hq : q ∈ finiteCapNeighborhood hL hδ f (fun i => (hf i).injective) hdisj b) :
     finiteCapComponentLabel hL hδ f hf hdisj q = cuttingSphereComponent hδ f hf hdisj b := by
   let N := finiteCapNeighborhood hL hδ f (fun i => (hf i).injective) hdisj b
-  let B := {x : LabelE3 | ‖x‖ < L + cuttingCollarWidth (precision b.1)}
+  let B := {x : (EuclideanSpace ℝ (Fin 3)) | ‖x‖ < L + cuttingCollarWidth (precision b.1)}
   have hB : IsConnected B := by
     simpa only [Metric.ball, dist_zero_right] using
-      (Metric.isConnected_ball (x := (0 : LabelE3)) (add_pos hL (cuttingCollarWidth_pos (hδ b.1))))
+      (Metric.isConnected_ball (x := (0 : (EuclideanSpace ℝ (Fin 3)))) (add_pos hL (cuttingCollarWidth_pos (hδ b.1))))
   let : ConnectedSpace N := (finiteCapNeighborhoodHomeomorph hL hδ f hf hdisj b).connectedSpace_iff.mpr (isConnected_iff_connectedSpace.mp hB)
   let : LocallyPathConnectedSpace (cutCore f) := cutCore_locallyPathConnectedSpace hδ f hf hdisj
   let p : N := ⟨finiteCapInclusion hL hδ f (fun i => (hf i).injective) hdisj

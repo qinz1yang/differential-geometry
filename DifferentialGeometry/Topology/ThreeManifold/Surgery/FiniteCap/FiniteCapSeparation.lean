@@ -10,18 +10,16 @@ noncomputable section
 open Set Function TopologicalSpace DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.Manifold.Attachment DifferentialGeometry.Geometry.Neck
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-private abbrev FiniteCapSeparation.E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev S2 := Metric.sphere (0 : FiniteCapSeparation.E3) 1
 
 theorem continuous_indexedCapBoundary {ι : Type*} {L : ℝ} (hL : 0 < L) :
     Continuous (indexedCapBoundary (ι := ι) hL) := by
   apply continuous_sigma
   intro b
-  change Continuous (fun y : S2 => (⟨b, radialCapBoundary hL y⟩ : IndexedCaps ι L))
+  change Continuous (fun y : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) => (⟨b, radialCapBoundary hL y⟩ : IndexedCaps ι L))
   have hr : Continuous (radialCapBoundary hL) :=
-    (show Continuous (fun y : S2 => L • y.val) from
-      (continuous_const : Continuous (fun _ : S2 => L)).fun_smul
-        (continuous_subtype_val : Continuous (fun y : S2 => y.val))).subtype_mk _
+    (show Continuous (fun y : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) => L • y.val) from
+      (continuous_const : Continuous (fun _ : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) => L)).fun_smul
+        (continuous_subtype_val : Continuous (fun y : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) => y.val))).subtype_mk _
   exact continuous_sigmaMk.comp hr
 
 theorem isClosedEmbedding_indexedCapBoundary {ι : Type*} [Finite ι] {L : ℝ} (hL : 0 < L) :

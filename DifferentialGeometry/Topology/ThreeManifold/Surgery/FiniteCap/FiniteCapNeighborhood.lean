@@ -10,10 +10,8 @@ noncomputable section
 open Set Function TopologicalSpace DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.Manifold.Attachment DifferentialGeometry.Geometry.Neck
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-abbrev FiniteCapNeighborhood.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev FiniteCapNeighborhood.S2 := Metric.sphere (0 : FiniteCapNeighborhood.E3) 1
-abbrev FiniteCapNeighborhood.Cap (L : ℝ) := {x : FiniteCapNeighborhood.E3 // ‖x‖ ≤ L}
-abbrev FiniteCapNeighborhood.Collar (δ : ℝ) := FiniteCapNeighborhood.S2 × Ico (0 : ℝ) (cuttingCollarWidth δ)
+abbrev FiniteCapNeighborhood.Cap (L : ℝ) := {x : (EuclideanSpace ℝ (Fin 3)) // ‖x‖ ≤ L}
+abbrev FiniteCapNeighborhood.Collar (δ : ℝ) := (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × Ico (0 : ℝ) (cuttingCollarWidth δ)
 variable {ι M : Type*} {precision : ι → ℝ} {L : ℝ}
 
 theorem cuttingSphereAttachment_mem_collar_iff (hδ : ∀ i, 0 < precision i)
