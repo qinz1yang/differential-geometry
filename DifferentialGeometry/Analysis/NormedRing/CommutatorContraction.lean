@@ -28,12 +28,6 @@ def size (ρ : G →* Rˣ) (a : G) : ℝ :=
 theorem size_nonneg (ρ : G →* Rˣ) (a : G) : 0 ≤ size ρ a :=
   (norm_nonneg _).trans (le_max_left _ _)
 
-theorem norm_sub_one_le_size (ρ : G →* Rˣ) (a : G) :
-    ‖(ρ a).val - 1‖ ≤ size ρ a := le_max_left _ _
-
-theorem norm_inv_sub_one_le_size (ρ : G →* Rˣ) (a : G) :
-    ‖(ρ a⁻¹).val - 1‖ ≤ size ρ a := le_max_right _ _
-
 @[simp] theorem size_one (ρ : G →* Rˣ) : size ρ 1 = 0 := by
   simp [size]
 
@@ -46,7 +40,7 @@ theorem norm_inv_le_two (ρ : G →* Rˣ) {a : G} (ha : size ρ a ≤ 1 / 16) :
     ‖(ρ a⁻¹).val‖ ≤ 2 := by
   have h := norm_add_le ((ρ a⁻¹).val - 1) (1 : R)
   rw [sub_add_cancel, norm_one] at h
-  linarith [norm_inv_sub_one_le_size ρ a]
+  linarith [show ‖(ρ a⁻¹).val - 1‖ ≤ size ρ a from le_max_right _ _]
 
 theorem norm_commutator_le (ρ : G →* Rˣ) {a b : G}
     (ha : size ρ a ≤ 1 / 16) (hb : size ρ b ≤ 1 / 16) :
@@ -62,8 +56,8 @@ theorem norm_commutator_le (ρ : G →* Rˣ) {a b : G}
       gcongr
       · exact norm_inv_le_two ρ ha
       · exact norm_inv_le_two ρ hb
-      · exact norm_sub_one_le_size ρ a
-      · exact norm_sub_one_le_size ρ b
+      · exact show ‖(ρ a).val - 1‖ ≤ size ρ a from le_max_left _ _
+      · exact show ‖(ρ b).val - 1‖ ≤ size ρ b from le_max_left _ _
     _ = 8 * size ρ a * size ρ b := by ring
 
 theorem size_commutator_le (ρ : G →* Rˣ) {a b : G}

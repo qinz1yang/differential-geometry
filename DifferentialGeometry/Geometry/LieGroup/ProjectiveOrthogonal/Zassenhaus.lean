@@ -69,7 +69,7 @@ theorem exists_size_gap (H : Subgroup (LorGrp n)) (hH : IsDiscrete (SetLike.coe 
   obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.mp hV
   refine ⟨ε, hε, fun A hA => ?_⟩
   have hn : ‖matOf (A : LorGrp n) - 1‖ < ε :=
-    (norm_sub_one_le_size (lorentzUnits.comp H.subtype) A).trans_lt hA
+    (show ‖((lorentzUnits.comp H.subtype) A).val - 1‖ ≤ size (lorentzUnits.comp H.subtype) A from le_max_left _ _).trans_lt hA
   exact hsub (hball (by simpa only [Metric.mem_ball, dist_eq_norm] using hn))
 
 theorem isNilpotent_lorentz_closure {S : Set (LorGrp n)}
