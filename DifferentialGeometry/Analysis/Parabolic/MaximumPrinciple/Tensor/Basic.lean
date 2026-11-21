@@ -13,6 +13,7 @@ public import Mathlib.Tactic
 public import DifferentialGeometry.Geometry.Curvature.Riemann.Tensor
 public import DifferentialGeometry.Geometry.Metric.QuadraticBounds.TimeSlab
 public import DifferentialGeometry.Analysis.InnerProductSpace.QuadraticForm
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Defs
 
 @[expose] public section
 
@@ -37,69 +38,6 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M] [IsManifold I 2 M]
 
-abbrev TwoTensorFamily : Type _ :=
-  Real -> RawTwoTensorField (I := I) (M := M)
-
-abbrev TimeDependentVectorField : Type _ :=
-  Real -> (x : M) -> TangentSpace I x
-
-abbrev TensorQuadraticFormFamily : Type _ :=
-  Real -> (x : M) -> TangentSpace I x -> Real
-
-abbrev TensorNabla1Family : Type _ :=
-  Real -> (x : M) ->
-    Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x
-
-abbrev TensorNabla2Family : Type _ :=
-  Real -> (x : M) ->
-    Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x
-
-abbrev TwoTensorReaction : Type _ :=
-  Real -> SmoothRiemannianMetric I M -> RawTwoTensorField (I := I) (M := M) ->
-    RawTwoTensorField (I := I) (M := M)
-
-def TwoTensorSymmetricAt (A : RawTwoTensorField (I := I) (M := M)) (x : M) : Prop :=
-  ∀ X Y : TangentSpace I x, A x X Y = A x Y X
-
-structure TwoTensorBilinearAt (A : RawTwoTensorField (I := I) (M := M)) (x : M) :
-    Prop where
-  add_left : ∀ X Y Z : TangentSpace I x,
-    A x (X + Y) Z = A x X Z + A x Y Z
-  smul_left : ∀ (c : Real) (X Z : TangentSpace I x),
-    A x (c • X) Z = c * A x X Z
-  add_right : ∀ X Y Z : TangentSpace I x,
-    A x X (Y + Z) = A x X Y + A x X Z
-  smul_right : ∀ (c : Real) (X Z : TangentSpace I x),
-    A x X (c • Z) = c * A x X Z
-
-def TwoTensorNonnegativeAt (A : RawTwoTensorField (I := I) (M := M)) (x : M) : Prop :=
-  ∀ v : TangentSpace I x, 0 ≤ A x v v
-
-def TwoTensorPositiveDefiniteAt (A : RawTwoTensorField (I := I) (M := M)) (x : M) : Prop :=
-  ∀ v : TangentSpace I x, v ≠ 0 -> 0 < A x v v
-
-def TwoTensorFamilySymmetricOn (S : TwoTensorFamily (I := I) (M := M))
-    (U : Set Real) : Prop :=
-  ∀ t, t ∈ U -> ∀ x, TwoTensorSymmetricAt (I := I) (M := M) (S t) x
-
-def TwoTensorFamilyNonnegativeOn (S : TwoTensorFamily (I := I) (M := M))
-    (U : Set Real) : Prop :=
-  ∀ t, t ∈ U -> ∀ x, TwoTensorNonnegativeAt (I := I) (M := M) (S t) x
-
-def TwoTensorFamilyPositiveDefiniteOn (S : TwoTensorFamily (I := I) (M := M))
-    (U : Set Real) : Prop :=
-  ∀ t, t ∈ U -> ∀ x, TwoTensorPositiveDefiniteAt (I := I) (M := M) (S t) x
-
-def TwoTensorFamilyNonnegativeAtTime (S : TwoTensorFamily (I := I) (M := M))
-    (t : Real) : Prop :=
-  ∀ x, TwoTensorNonnegativeAt (I := I) (M := M) (S t) x
-
-def tensorBarrierFamily
-    (G : Real -> SmoothRiemannianMetric I M)
-    (S : TwoTensorFamily (I := I) (M := M))
-    (epsilon delta t0 : Real) : TwoTensorFamily (I := I) (M := M) :=
-  fun t x v w => S t x v w + epsilon * (delta + t - t0) * (G t).inner x v w
-
 omit [FiniteDimensional ℝ E] [IsManifold I 1 M] [IsManifold I 2 M] in
 @[simp] theorem tensorBarrierFamily_apply
     (G : Real -> SmoothRiemannianMetric I M)
@@ -108,23 +46,6 @@ omit [FiniteDimensional ℝ E] [IsManifold I 1 M] [IsManifold I 2 M] in
     tensorBarrierFamily (I := I) (M := M) G S epsilon delta t0 t x v w =
       S t x v w + epsilon * (delta + t - t0) * (G t).inner x v w := by
   rfl
-
-abbrev TwoTensorSecFamily : Type _ :=
-  Real -> Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-    (n := (∞ : WithTop ℕ∞)) 2
-
-abbrev TensorNabla1SecFamily : Type _ :=
-  Real -> Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-    (n := (∞ : WithTop ℕ∞)) 3
-
-abbrev TensorNabla2SecFamily : Type _ :=
-  Real -> Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-    (n := (∞ : WithTop ℕ∞)) 4
-
-def twoTensorSecToFamily
-    (S : TwoTensorSecFamily (I := I) (M := M)) :
-    TwoTensorFamily (I := I) (M := M) :=
-  fun t x v w => S t x (vec2 (I := I) v w)
 
 omit [IsManifold I ∞ M] [IsManifold I 2 M] in
 @[simp]
@@ -196,16 +117,6 @@ theorem twoTensorSecToFamily_bilin
       funext i
       fin_cases i <;> simp [m, vec2, DifferentialGeometry.Geometry.Curvature.vec2, Function.update]
     simpa [twoTensorSecToFamily, hleft, hZ, smul_eq_mul] using hmap
-
-noncomputable def tensorBarrierSecFamily
-    (G : Real -> SmoothRiemannianMetric I M)
-    (S : TwoTensorSecFamily (I := I) (M := M))
-    (epsilon delta t0 : Real) :
-    TwoTensorSecFamily (I := I) (M := M) :=
-  fun t =>
-    letI := tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2
-    S t + (epsilon * (delta + t - t0)) •
-      Tensor0SBundle.metricTensorField (I := I) (G t)
 
 omit [IsManifold I 2 M] in
 theorem tensorBarrierSec_apply
@@ -373,16 +284,6 @@ theorem negBarrier_unit
     DifferentialGeometry.Analysis.InnerProductSpace.exists_quadraticForm_eq_one_of_quadratic_neg (Q := fun w => B t x w w) (b := fun w => (G t).inner x w w) hQ hb hbpos hneg
   exact ⟨u, hunit, by simpa [B] using hnegu⟩
 
-def barrierUnitQuad
-    (G : Real -> SmoothRiemannianMetric I M)
-    (S : TwoTensorFamily (I := I) (M := M))
-    (epsilon delta t0 tA tB : Real)
-    (p : MetricUnitTangentSlab (I := I) (M := M) G tA tB) : Real :=
-  tensorBarrierFamily (I := I) (M := M) G S epsilon delta t0 p.1.1
-    (MetricUnitTangent.base (I := I) (M := M) p.2)
-    (MetricUnitTangent.vec (I := I) (M := M) p.2)
-    (MetricUnitTangent.vec (I := I) (M := M) p.2)
-
 omit [FiniteDimensional ℝ E] [IsManifold I 1 M] [IsManifold I 2 M] in
 @[simp]
 theorem barrierUnitQuad_mk
@@ -467,16 +368,6 @@ theorem metricUnitSlab_timeVal_cont
   continuous_subtype_val.comp
     (metricUnitSlab_time_cont (I := I) (M := M) G tA tB)
 
-def metricBundleQuad
-    (G : Real -> SmoothRiemannianMetric I M) (K : Set Real)
-    (q : {t : Real // t ∈ K} × TangentBundle I M) : Real :=
-  metricTimeBundleQuad (I := I) (M := M) G K q
-
-def tensorSecBundleQuad
-    (S : TwoTensorSecFamily (I := I) (M := M)) (K : Set Real)
-    (q : {t : Real // t ∈ K} × TangentBundle I M) : Real :=
-  S q.1.1 q.2.proj (fun _ : Fin 2 => q.2.2)
-
 omit [IsManifold I 2 M] in
 theorem metricFamQuadCont
     (G : Real -> SmoothRiemannianMetric I M) (K : Set Real)
@@ -553,14 +444,6 @@ theorem tensorQuadCont
   let h : Continuous (tensorSecBundleQuad (I := I) (M := M) S K) := hEval
   exact h
 
-def barrierBundleQuad
-    (G : Real -> SmoothRiemannianMetric I M)
-    (S : TwoTensorFamily (I := I) (M := M))
-    (epsilon delta t0 : Real) (K : Set Real)
-    (q : {t : Real // t ∈ K} × TangentBundle I M) : Real :=
-  tensorBarrierFamily (I := I) (M := M) G S epsilon delta t0
-    q.1.1 q.2.proj q.2.2 q.2.2
-
 omit [IsManifold I 2 M] in
 omit [IsManifold I 2 M] in
 theorem barrierBundleCont
@@ -590,17 +473,6 @@ theorem barrierBundleCont
   simp [barrierBundleQuad, tensorSecBundleQuad, metricBundleQuad,
     metricTimeBundleQuad, tensorBarrierFamily, twoTensorSecToFamily,
     vec2_self_eq_const, mul_assoc]
-
-def barrierTimeSlabQuad
-    (G : Real -> SmoothRiemannianMetric I M)
-    (S : TwoTensorFamily (I := I) (M := M))
-    (epsilon delta t0 : Real) (K : Set Real)
-    (p : MetricUnitTangentTimeSlab (I := I) (M := M) G K) : Real :=
-  tensorBarrierFamily (I := I) (M := M) G S epsilon delta t0
-    (MetricUnitTangentTimeSlab.time (I := I) (M := M) p)
-    (MetricUnitTangentTimeSlab.base (I := I) (M := M) p)
-    (MetricUnitTangentTimeSlab.vec (I := I) (M := M) p)
-    (MetricUnitTangentTimeSlab.vec (I := I) (M := M) p)
 
 omit [FiniteDimensional ℝ E] [IsManifold I 1 M] [IsManifold I 2 M] in
 theorem barrierTimeSlabQuad_apply

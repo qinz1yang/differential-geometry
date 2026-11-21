@@ -3867,6 +3867,7 @@ public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Ba
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Barrier.Continuation
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Barrier.MetricGainControl
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Basic
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Defs
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.FirstNull.Basic
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.FirstNull.Compactness
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.FirstNull.Signs
