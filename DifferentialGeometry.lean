@@ -861,9 +861,6 @@ public import DifferentialGeometry.Analysis.Calculus.SliceSmoothness
 public import DifferentialGeometry.Analysis.Calculus.SlopeLimits
 public import DifferentialGeometry.Analysis.Calculus.SlopeObstruction
 public import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.Bilinear
-public import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.ChartApproximation
-public import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.ChartPiece
-public import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.ChartTransport
 public import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.ChartUnion
 public import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.FineChart
 public import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.FiniteSupported
