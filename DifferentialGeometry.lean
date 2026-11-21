@@ -13934,7 +13934,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterSupplyE
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterSupplyOfRetention
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterSupplyStandardCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterThinAmbient
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterThinAmbientCurvatureScale
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterThinAmbientTransfer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterThinCase1
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterTransfer
