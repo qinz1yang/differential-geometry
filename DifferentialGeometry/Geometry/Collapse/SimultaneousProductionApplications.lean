@@ -9,7 +9,8 @@ public import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormBridg
 public import DifferentialGeometry.Geometry.Metric.Scaling.Volume
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousComparisonData
 public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovSectionalThree
-public import DifferentialGeometry.Geometry.Comparison.Volume.RicciScaleMultiplicity
+public import DifferentialGeometry.Geometry.Comparison.Volume.ScaledBallComparison
+public import DifferentialGeometry.Geometry.Metric.LipschitzScaleMultiplicity
 public import DifferentialGeometry.Geometry.Metric.Approximation.TestedResidualParameter
 
 @[expose] public section

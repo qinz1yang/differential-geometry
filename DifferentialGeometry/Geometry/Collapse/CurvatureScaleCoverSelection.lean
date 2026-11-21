@@ -2,7 +2,9 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleCoverApplications
 public import DifferentialGeometry.Geometry.Metric.Covering.SupportPacking
-public import DifferentialGeometry.Geometry.Comparison.Volume.RicciBoundedFiniteScaleCover
+public import DifferentialGeometry.Geometry.Comparison.Volume.RicciScaleMultiplicityFamily
+public import DifferentialGeometry.Geometry.Metric.LipschitzScaleFiniteFamily
+public import DifferentialGeometry.Geometry.Comparison.Volume.ScaledBallComparison
 public import Mathlib.Order.CompletePartialOrder
 public import Mathlib.Topology.Separation.CompletelyRegular
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom

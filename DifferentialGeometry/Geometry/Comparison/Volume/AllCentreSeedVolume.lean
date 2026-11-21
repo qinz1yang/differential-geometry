@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovBoundaryBuffer
-public import DifferentialGeometry.Geometry.Comparison.Volume.AllCentreVolume
+public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromov
 public import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
 public import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
 public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace

@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Comparison.Volume.RicciScaleMultiplicity
+public import DifferentialGeometry.Geometry.Comparison.Volume.ScaledBallComparison
+public import DifferentialGeometry.Geometry.Metric.LipschitzScaleMultiplicity
 public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 
 @[expose] public section

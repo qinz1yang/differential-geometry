@@ -3,7 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Collapse.SharedInteriorAssignment
 public import DifferentialGeometry.Geometry.Collapse.StrongEdgeRiemannian
 public import DifferentialGeometry.Geometry.Collapse.ZeroStratumCutoffFamily
-public import DifferentialGeometry.Geometry.Comparison.Volume.SupportMeetingMultiplicity
+public import DifferentialGeometry.Geometry.Comparison.Volume.ScaledBallComparison
+public import DifferentialGeometry.Geometry.Metric.SupportComparisonLists
 
 @[expose] public section
 

@@ -8946,7 +8946,6 @@ public import DifferentialGeometry.Geometry.Comparison.VaryingLocalGeometry
 public import DifferentialGeometry.Geometry.Comparison.VectorAdaptedStability
 public import DifferentialGeometry.Geometry.Comparison.Volume.AllCentreSeedVolume
 public import DifferentialGeometry.Geometry.Comparison.Volume.AllCentreSeedVolumeApplications
-public import DifferentialGeometry.Geometry.Comparison.Volume.AllCentreVolume
 public import DifferentialGeometry.Geometry.Comparison.Volume.AsymptoticVolumeRatio
 public import DifferentialGeometry.Geometry.Comparison.Volume.Ball.Basic
 public import DifferentialGeometry.Geometry.Comparison.Volume.Ball.GlobalBounds
@@ -9177,9 +9176,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.RecenteredBall
 public import DifferentialGeometry.Geometry.Comparison.Volume.RelativeBallVolume
 public import DifferentialGeometry.Geometry.Comparison.Volume.RescaledVolumeNoncollapse
 public import DifferentialGeometry.Geometry.Comparison.Volume.RescaledVolumeNoncollapseLower
-public import DifferentialGeometry.Geometry.Comparison.Volume.RicciBoundedFiniteScaleCover
-public import DifferentialGeometry.Geometry.Comparison.Volume.RicciScaleMultiplicity
-public import DifferentialGeometry.Geometry.Comparison.Volume.RicciScaleMultiplicityFamily
 public import DifferentialGeometry.Geometry.Comparison.Volume.RiemannianBallVolumeComparison
 public import DifferentialGeometry.Geometry.Comparison.Volume.ScaledBallComparison
 public import DifferentialGeometry.Geometry.Comparison.Volume.ScaledVolumeLowerBound
@@ -9206,7 +9202,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.SmallBall
 public import DifferentialGeometry.Geometry.Comparison.Volume.SmallBallBounds
 public import DifferentialGeometry.Geometry.Comparison.Volume.SmallBallRatio
 public import DifferentialGeometry.Geometry.Comparison.Volume.SmallRadius
-public import DifferentialGeometry.Geometry.Comparison.Volume.SupportMeetingMultiplicity
 public import DifferentialGeometry.Geometry.Comparison.Volume.UniversalCoverBall
 public import DifferentialGeometry.Geometry.Comparison.Volume.UniversalCoverNoncollapse
 public import DifferentialGeometry.Geometry.Comparison.Volume.VolumeNaturality
