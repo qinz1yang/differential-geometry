@@ -15,7 +15,7 @@ namespace DifferentialGeometry.Topology.SphereSeparation
 open Set
 open Metric
 
-private theorem outside_closedBall_connected (R : ℝ) (_hR : 0 < R) :
+private theorem outside_closedBall_connected (R : ℝ) :
     IsConnected ((closedBall (0 : EuclideanThree) R)ᶜ) := by
   have hrank : 1 < Module.rank ℝ EuclideanThree := by
     rw [← Module.finrank_eq_rank]
@@ -77,7 +77,7 @@ theorem sphereSidesOfComplementPair_nonempty {S : Set EuclideanThree}
     intro x hxOutside hxS
     exact hxOutside (hSBall hxS)
   rcases p.subset_left_or_subset_right
-      (outside_closedBall_connected R hR).isPreconnected hOutsideS with
+      (outside_closedBall_connected R).isPreconnected hOutsideS with
     hOutsideLeft | hOutsideRight
   · have hRightBall : p.right ⊆ closedBall (0 : EuclideanThree) R :=
       subset_closedBall_of_outside_subset_other p.disjoint hOutsideLeft

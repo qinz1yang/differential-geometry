@@ -589,7 +589,7 @@ private lemma integrable_of_memLp_compactSupport
 
 omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] [BorelSpace E] [μ.IsAddHaarMeasure] in
 private lemma convolution_support_subset_cthickening
-    {ε : ℝ} (_hε : 0 ≤ ε)
+    {ε : ℝ}
     {K : Set E} {u η : E → ℝ}
     (hu_support : ∀ x, x ∉ K → u x = 0)
     (hη_support : Function.support η ⊆ Metric.closedBall (0 : E) ε) (x : E)
@@ -862,7 +862,7 @@ theorem exists_strictMono_tendsto_eLpNorm_of_uniform_translation
   have hfConvergence_support : ∀ k n, ∀ x, x ∉ K' → (fConvergence k n) x = 0 := by
     intro k n x hx
     rw [hfConvergence_alt k n]
-    refine convolution_support_subset_cthickening (zero_le_one) (hv_support n)
+    refine convolution_support_subset_cthickening (hv_support n)
       (hη_support_subset_one_ball k) x hx
   have hConvergenceSub_bnd : ∀ ε : ℝ, 0 < ε → ∃ K0 : ℕ, ∀ k ≥ K0, ∀ n,
       eLpNorm (fun x => (fConvergence k n) x - vFn n x) p μ ≤

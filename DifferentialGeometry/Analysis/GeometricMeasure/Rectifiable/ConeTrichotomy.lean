@@ -1514,7 +1514,7 @@ private theorem coneTrichotomy_of_slabCone_trichotomy : ∀ (n ℓ : ℕ), 0 < n
     exact ⟨b, hbA, hba, hbδ, (hq j (b - a)).symm.trans hb⟩
 
 private theorem forAlmostAllProjections_haar_measure_exceptional_eq_zero
-    (n ℓ : ℕ) (hn : 0 < n) (_hℓ : 0 < ℓ) (μ : Measure (EuclideanSpace ℝ (Fin (n + ℓ))))
+    (n ℓ : ℕ) (hn : 0 < n) (μ : Measure (EuclideanSpace ℝ (Fin (n + ℓ))))
     (hμ : IsFiniteMeasure μ)
     (Exc : Set (EuclideanSpace ℝ (Fin (n + ℓ)) ×
       (EuclideanSpace ℝ (Fin (n + ℓ)) →L[ℝ] EuclideanSpace ℝ (Fin (n + ℓ)))))
@@ -1789,7 +1789,7 @@ theorem ae_coneTrichotomy_forAlmostAllProjections :
     exact hcon j ⟨haW.1, hng⟩
   have hfin : IsFiniteMeasure ((μHE[n] : Measure (EuclideanSpace ℝ (Fin (n + ℓ)))).restrict A) :=
     ⟨by rw [Measure.restrict_apply_univ]; exact hAfin⟩
-  have key := forAlmostAllProjections_haar_measure_exceptional_eq_zero n ℓ hn hℓ
+  have key := forAlmostAllProjections_haar_measure_exceptional_eq_zero n ℓ hn
     ((μHE[n] : Measure (EuclideanSpace ℝ (Fin (n + ℓ)))).restrict A) hfin Exc Bad hExc hBad hsph hslab
     (haarOrthogonal (n + ℓ)) (haarOrthogonal_isProbabilityMeasure _)
     (haarOrthogonal_ae_adjoint_mul _) (fun k hk ↦ haarOrthogonal_map_mul_right (n + ℓ) k hk)
