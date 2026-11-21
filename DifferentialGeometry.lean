@@ -14105,7 +14105,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedEarl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedProfile
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedRecords
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedSeedFirstExit
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedSpatialFirstExit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedTimeBoundedBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedTimeFirstExit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedTimeTraceWindow
