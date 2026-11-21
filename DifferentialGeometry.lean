@@ -16583,7 +16583,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.Conca
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.CutoffRecordConcatenation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.EventGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.EventTimeTranslation
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.FiniteConcatenation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.FiniteObservationContinuation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.FinitePrefix
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.GeneralPrefixExtension
