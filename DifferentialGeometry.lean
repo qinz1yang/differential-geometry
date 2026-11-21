@@ -10809,7 +10809,6 @@ public import DifferentialGeometry.Geometry.Exponential.Variation.Radial
 public import DifferentialGeometry.Geometry.Exponential.Variation.Smoothness
 public import DifferentialGeometry.Geometry.Exponential.VolumeDensity
 public import DifferentialGeometry.Geometry.Fibration.ActiveSupportBound
-public import DifferentialGeometry.Geometry.Fibration.AdjustedMapApproximation
 public import DifferentialGeometry.Geometry.Fibration.AdjustedScaleInputs
 public import DifferentialGeometry.Geometry.Fibration.AdjustedScaleStageOne
 public import DifferentialGeometry.Geometry.Fibration.AdjustmentApproximation
