@@ -16662,7 +16662,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.JointCutoffProfiles
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.NativeObservationCertificates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.NativeObservationDerivativeBoundsPort
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.NoncollapsedGeometricObservationPort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedClassProvider
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedDistanceDataPort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedNativeCertificateDataPort
