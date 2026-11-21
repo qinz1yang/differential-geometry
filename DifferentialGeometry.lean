@@ -30106,6 +30106,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CoreDecompositionOrientable
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CutCapPortInjective
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Data
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Data.Defs
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Decomposition
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeInstances
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeProof
