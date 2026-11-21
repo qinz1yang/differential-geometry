@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
+public import DifferentialGeometry.Geometry.Exponential.NormalBall.Defs
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Tangent
 
 @[expose] public section

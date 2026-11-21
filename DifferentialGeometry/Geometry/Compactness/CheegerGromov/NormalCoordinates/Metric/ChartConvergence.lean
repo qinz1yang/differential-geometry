@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.DerivativeBounds
 public import DifferentialGeometry.Geometry.Exponential.NormalBall.Recenter
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.BilinearForm
+public import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
 
 @[expose] public section
 

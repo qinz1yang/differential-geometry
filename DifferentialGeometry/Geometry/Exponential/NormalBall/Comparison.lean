@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
+public import DifferentialGeometry.Geometry.Exponential.NormalBall.Defs
+public import DifferentialGeometry.Geometry.TensorField.Defs
 public import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
 
 @[expose] public section

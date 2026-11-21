@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Coordinates
-public import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
+public import DifferentialGeometry.Geometry.Exponential.NormalBall.Defs
+public import DifferentialGeometry.Geometry.TensorField.Defs
 
 @[expose] public section
 

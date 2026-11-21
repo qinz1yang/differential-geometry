@@ -11106,6 +11106,7 @@ public import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 public import DifferentialGeometry.Geometry.Exponential.MinimizingVector
 public import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
 public import DifferentialGeometry.Geometry.Exponential.NormalBall.Comparison
+public import DifferentialGeometry.Geometry.Exponential.NormalBall.Defs
 public import DifferentialGeometry.Geometry.Exponential.NormalBall.DiagonalInverseBranch
 public import DifferentialGeometry.Geometry.Exponential.NormalBall.Geodesic
 public import DifferentialGeometry.Geometry.Exponential.NormalBall.Homeomorphism

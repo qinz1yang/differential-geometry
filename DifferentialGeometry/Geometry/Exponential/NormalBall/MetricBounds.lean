@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Exponential.NormalBall.Identity
+public import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
 
 @[expose] public section
 

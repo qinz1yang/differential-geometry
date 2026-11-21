@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeo
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.Intrinsic
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.IntrinsicGeometry
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.JetBounds
+public import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
 
 @[expose] public section
 

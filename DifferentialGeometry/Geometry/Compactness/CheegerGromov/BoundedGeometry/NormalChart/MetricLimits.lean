@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.Compactness.BilinearForm
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.Defs
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
+public import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
 
 @[expose] public section
 

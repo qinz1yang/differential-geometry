@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.Compactness.EventuallyBound
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.SmoothInverseOn
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.BallBounds
 public import DifferentialGeometry.Analysis.Calculus.ContDiff.Bounds
+public import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
 
 @[expose] public section
 

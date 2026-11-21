@@ -4,7 +4,8 @@ public import Mathlib.Algebra.Order.Field.Pi
 public import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.ExponentialBallPartialDiffeomorph
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Coordinates
 public import DifferentialGeometry.Geometry.Exponential.Inverse.Branch
-public import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
+public import DifferentialGeometry.Geometry.Exponential.NormalBall.Defs
+public import DifferentialGeometry.Geometry.TensorField.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.GroupWithZero.Defs
 import all Mathlib.Algebra.GroupWithZero.Nat

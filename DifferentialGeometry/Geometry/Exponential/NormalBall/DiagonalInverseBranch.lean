@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.InverseBranch
 public import DifferentialGeometry.Geometry.Exponential.NormalBall.Recenter
 public import DifferentialGeometry.Geometry.Exponential.NormalBall.TangentCoordinates
+public import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
 
 @[expose] public section
 
