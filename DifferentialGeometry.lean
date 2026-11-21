@@ -14530,7 +14530,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformLocal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformRegularMinimizerBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformScalarLowerBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformWindowJets
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UnprotectedIncomingSlabScalarComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VectorThresholdBridge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeAlign
