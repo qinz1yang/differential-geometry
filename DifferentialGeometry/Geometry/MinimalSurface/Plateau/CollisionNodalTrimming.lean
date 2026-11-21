@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularity
-public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.TrimmedSeed
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.AffineSubdiskExtension
 
 @[expose] public section
 

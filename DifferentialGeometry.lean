@@ -20938,6 +20938,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TraceReparame
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Transport
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TransverseHalfDisk
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TrimCollar
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.AffineSubdiskExtension
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.BranchArea
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.DegreeOneRigidity
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.DiskAutomorphism
