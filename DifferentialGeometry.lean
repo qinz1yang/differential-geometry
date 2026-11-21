@@ -6915,7 +6915,6 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.ParamDiffeom
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.PulledCoreClosed
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.PulledCoreType
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SelectedCoreBoundary
-public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SelectedCoreCompact
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SoulCarrierRechart
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SublevelFaceTypes
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SublevelTypeCompactness
