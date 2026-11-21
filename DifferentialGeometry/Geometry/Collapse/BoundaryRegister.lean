@@ -128,53 +128,97 @@ theorem natCast_gt_of_ceil_add_one_le {M : ℝ} {n : ℕ} (h : ⌈M⌉₊ + 1 �
   push_cast at h2
   linarith
 
-theorem exists_boundaryRegister (D : BoundaryEarlyData) (T : BoundaryThresholds D) :
-    Nonempty (BoundaryRegister D T) := by
+structure BoundaryRegisterPrefix (D : BoundaryEarlyData)
+    (ϑUp : ClosedStage D.toClosedEarlyData → ℝ)
+    (shortUp : ClosedStage D.toClosedEarlyData → (Fin 3 → ℝ) → ℝ)
+    (bcgUp : ClosedStage D.toClosedEarlyData → (Fin 3 → ℝ) → ℝ) where
+  stage : ClosedStage D.toClosedEarlyData
+  theta : Fin 3 → ℝ
+  shortErr : ℝ
+  bcgErr : ℝ
+  theta_pos : ∀ j, 0 < theta j
+  theta_lt : ∀ j, theta j < min (1 / 100) (ϑUp stage)
+  theta_e : ∀ j, 3 * D.P * theta j < stage.e j / 4
+  shortErr_pos : 0 < shortErr
+  shortErr_lt : shortErr < min (theta 0 ^ 2 / 10 ^ 8) (shortUp stage theta)
+  bcgErr_pos : 0 < bcgErr
+  bcgErr_lt : bcgErr < min (min (theta 1 ^ 2 / 10 ^ 8) (theta 2 ^ 2 / 10 ^ 8)) (bcgUp stage theta)
+
+theorem exists_boundaryRegisterPrefix (D : BoundaryEarlyData)
+    (ϑUp : ClosedStage D.toClosedEarlyData → ℝ) (ϑUp_pos : ∀ st, 0 < ϑUp st)
+    (shortUp : ClosedStage D.toClosedEarlyData → (Fin 3 → ℝ) → ℝ)
+    (shortUp_pos : ∀ st ϑ, 0 < shortUp st ϑ)
+    (bcgUp : ClosedStage D.toClosedEarlyData → (Fin 3 → ℝ) → ℝ)
+    (bcgUp_pos : ∀ st ϑ, 0 < bcgUp st ϑ) :
+    Nonempty (BoundaryRegisterPrefix D ϑUp shortUp bcgUp) := by
   obtain ⟨st⟩ := exists_closedStage D.toClosedEarlyData
   have hP : 0 < D.P := D.toClosedEarlyData.P_pos
-  let ϑ : Fin 3 → ℝ := fun j => min (min (1 / 100) (T.ϑUp st)) (st.e j / (12 * D.P)) / 2
-  have hϑb : ∀ j, 0 < min (min (1 / 100) (T.ϑUp st)) (st.e j / (12 * D.P)) := fun j => by
+  let ϑ : Fin 3 → ℝ := fun j => min (min (1 / 100) (ϑUp st)) (st.e j / (12 * D.P)) / 2
+  have hϑb : ∀ j, 0 < min (min (1 / 100) (ϑUp st)) (st.e j / (12 * D.P)) := fun j => by
     have := st.e_pos j
-    exact lt_min (lt_min (by norm_num) (T.ϑUp_pos st)) (by positivity)
+    exact lt_min (lt_min (by norm_num) (ϑUp_pos st)) (by positivity)
   have hϑ : ∀ j, 0 < ϑ j := fun j => half_pos (hϑb j)
-  have hϑl : ∀ j, ϑ j < min (min (1 / 100) (T.ϑUp st)) (st.e j / (12 * D.P)) :=
+  have hϑl : ∀ j, ϑ j < min (min (1 / 100) (ϑUp st)) (st.e j / (12 * D.P)) :=
     fun j => half_lt_self (hϑb j)
-  have hshb : 0 < min (ϑ 0 ^ 2 / 10 ^ 8) (T.shortUp st ϑ) :=
-    lt_min (by have := hϑ 0; positivity) (T.shortUp_pos st ϑ)
-  have hbcb : 0 < min (min (ϑ 1 ^ 2 / 10 ^ 8) (ϑ 2 ^ 2 / 10 ^ 8)) (T.bcgUp st ϑ) :=
+  have hshb : 0 < min (ϑ 0 ^ 2 / 10 ^ 8) (shortUp st ϑ) :=
+    lt_min (by have := hϑ 0; positivity) (shortUp_pos st ϑ)
+  have hbcb : 0 < min (min (ϑ 1 ^ 2 / 10 ^ 8) (ϑ 2 ^ 2 / 10 ^ 8)) (bcgUp st ϑ) :=
     lt_min (lt_min (by have := hϑ 1; positivity) (by have := hϑ 2; positivity))
-      (T.bcgUp_pos st ϑ)
-  set sh := min (ϑ 0 ^ 2 / 10 ^ 8) (T.shortUp st ϑ) / 2 with hsh
-  set bc := min (min (ϑ 1 ^ 2 / 10 ^ 8) (ϑ 2 ^ 2 / 10 ^ 8)) (T.bcgUp st ϑ) / 2 with hbc
-  obtain ⟨la⟩ := exists_closedLater D.toClosedEarlyData (T.toClosed ϑ sh bc) st
-  have hqb : 0 < min (T.cuspUp st ϑ sh bc la.values) la.split.β₁ :=
-    lt_min (T.cuspUp_pos st ϑ sh bc la.values) la.β₁_pos
-  set q := min (T.cuspUp st ϑ sh bc la.values) la.split.β₁ / 2 with hq
-  set H := max 1 (T.cuspRadii st ϑ sh bc la.values q) with hH
+      (bcgUp_pos st ϑ)
+  set sh := min (ϑ 0 ^ 2 / 10 ^ 8) (shortUp st ϑ) / 2 with hsh
+  set bc := min (min (ϑ 1 ^ 2 / 10 ^ 8) (ϑ 2 ^ 2 / 10 ^ 8)) (bcgUp st ϑ) / 2 with hbc
+  refine ⟨{
+    stage := st
+    theta := ϑ
+    shortErr := sh
+    bcgErr := bc
+    theta_pos := hϑ
+    theta_lt := fun j => (hϑl j).trans_le (min_le_left _ _)
+    theta_e := ?_
+    shortErr_pos := half_pos hshb
+    shortErr_lt := half_lt_self hshb
+    bcgErr_pos := half_pos hbcb
+    bcgErr_lt := half_lt_self hbcb }⟩
+  intro j
+  have h := (hϑl j).trans_le (min_le_right _ _)
+  rw [lt_div_iff₀ (by positivity)] at h
+  linarith
+
+theorem exists_boundaryRegister (D : BoundaryEarlyData) (T : BoundaryThresholds D) :
+    Nonempty (BoundaryRegister D T) := by
+  obtain ⟨p⟩ := exists_boundaryRegisterPrefix D T.ϑUp T.ϑUp_pos T.shortUp T.shortUp_pos
+    T.bcgUp T.bcgUp_pos
+  obtain ⟨la⟩ := exists_closedLater D.toClosedEarlyData (T.toClosed p.theta p.shortErr p.bcgErr)
+    p.stage
+  have hqb : 0 < min (T.cuspUp p.stage p.theta p.shortErr p.bcgErr la.values) la.split.β₁ :=
+    lt_min (T.cuspUp_pos p.stage p.theta p.shortErr p.bcgErr la.values) la.β₁_pos
+  set q := min (T.cuspUp p.stage p.theta p.shortErr p.bcgErr la.values) la.split.β₁ / 2 with hq
+  set H := max 1 (T.cuspRadii p.stage p.theta p.shortErr p.bcgErr la.values q) with hH
   have hHpos : 0 < H := zero_lt_one.trans_le (le_max_left _ _)
   have hLpos : 0 < closedLongLength la.excl := by
     have := la.Δ_pos
     unfold closedLongLength
     positivity
-  have hrb : 0 < min (boundaryPhysicalBound (closedLongLength la.excl) (st.c 2) H ϑ)
-      (T.productUp st ϑ sh bc la.values q H) :=
-    lt_min (boundaryPhysicalBound_pos hLpos (st.c_pos 2) hHpos hϑ)
-      (T.productUp_pos st ϑ sh bc la.values q H)
-  set r := min (boundaryPhysicalBound (closedLongLength la.excl) (st.c 2) H ϑ)
-      (T.productUp st ϑ sh bc la.values q H) / 2 with hr
+  have hrb : 0 < min (boundaryPhysicalBound (closedLongLength la.excl) (p.stage.c 2) H p.theta)
+      (T.productUp p.stage p.theta p.shortErr p.bcgErr la.values q H) :=
+    lt_min (boundaryPhysicalBound_pos hLpos (p.stage.c_pos 2) hHpos p.theta_pos)
+      (T.productUp_pos p.stage p.theta p.shortErr p.bcgErr la.values q H)
+  set r := min (boundaryPhysicalBound (closedLongLength la.excl) (p.stage.c 2) H p.theta)
+      (T.productUp p.stage p.theta p.shortErr p.bcgErr la.values q H) / 2 with hr
   obtain ⟨x, hx⟩ := Finset.exists_gt_bounds T.fixedConstants (fun C => 16 * C / 5)
   set M : ℝ := max ((closedWPrime la.scale)⁻¹) (max (1600 * la.split.V)
     (max x (max (16 * (100 * la.excl.Δ) / 5) (48 * la.excl.Δ)))) with hM
   have hw' := la.wPrime_pos
   refine ⟨{
-    stage := st, ϑ := ϑ, shortErr := sh, bcgErr := bc, later := la
+    stage := p.stage, ϑ := p.theta, shortErr := p.shortErr, bcgErr := p.bcgErr, later := la
     cuspQuality := q, cuspRadius := H, physicalScale := r
-    tail := max (max la.tail (T.tailLow st ϑ sh bc la.values q H r)) (⌈M⌉₊ + 1)
-    ϑ_pos := hϑ
-    ϑ_lt := fun j => (hϑl j).trans_le (min_le_left _ _)
-    ϑ_e := ?_
-    shortErr_pos := half_pos hshb, shortErr_lt := half_lt_self hshb
-    bcgErr_pos := half_pos hbcb, bcgErr_lt := half_lt_self hbcb
+    tail := max (max la.tail (T.tailLow p.stage p.theta p.shortErr p.bcgErr la.values q H r))
+      (⌈M⌉₊ + 1)
+    ϑ_pos := p.theta_pos
+    ϑ_lt := p.theta_lt
+    ϑ_e := p.theta_e
+    shortErr_pos := p.shortErr_pos, shortErr_lt := p.shortErr_lt
+    bcgErr_pos := p.bcgErr_pos, bcgErr_lt := p.bcgErr_lt
     cuspQuality_pos := half_pos hqb, cuspQuality_lt := half_lt_self hqb
     cuspRadius_ge := le_rfl
     physicalScale_pos := half_pos hrb, physicalScale_lt := half_lt_self hrb
@@ -182,10 +226,6 @@ theorem exists_boundaryRegister (D : BoundaryEarlyData) (T : BoundaryThresholds 
     tail_ge := (le_max_right _ _).trans (le_max_left _ _)
     tail_wPrime := ?_, tail_testRadius := ?_, tail_fixed := ?_
     tail_edgeCollar := ?_, tail_Δ := ?_ }⟩
-  · intro j
-    have h := (hϑl j).trans_le (min_le_right _ _)
-    rw [lt_div_iff₀ (by positivity)] at h
-    linarith
   all_goals intro n hn
   all_goals have hMn : M < n := natCast_gt_of_ceil_add_one_le ((le_max_right _ _).trans hn)
   · have h1 : (closedWPrime la.scale)⁻¹ < n := (le_max_left _ _).trans_lt hMn
