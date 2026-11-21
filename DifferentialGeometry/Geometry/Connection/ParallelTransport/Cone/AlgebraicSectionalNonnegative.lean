@@ -35,24 +35,6 @@ local instance parallelAlgebraicTensor04NormedSpace (x : M) :
     NormedSpace Real (Tensor04At (I := I) (M := M) x) :=
   Tensor0SBundle.tensor0SSpaceNormedSpace 4 x
 
-local instance parallelAlgebraicTensor04AddCommGroup (x : M) :
-    AddCommGroup (Tensor04At (I := I) (M := M) x) :=
-  @NormedAddCommGroup.toAddCommGroup _
-    (parallelAlgebraicTensor04NormedAddCommGroup (I := I) x)
-
-local instance parallelAlgebraicTensor04Module (x : M) :
-    Module Real (Tensor04At (I := I) (M := M) x) :=
-  @NormedSpace.toModule _ _ _ _
-    (parallelAlgebraicTensor04NormedSpace (I := I) x)
-
-local instance parallelAlgebraicTensor04TopologicalSpace (x : M) :
-    TopologicalSpace (Tensor04At (I := I) (M := M) x) :=
-  @UniformSpace.toTopologicalSpace _
-    (@PseudoMetricSpace.toUniformSpace _
-      (@MetricSpace.toPseudoMetricSpace _
-        (@NormedAddCommGroup.toMetricSpace _
-          (parallelAlgebraicTensor04NormedAddCommGroup (I := I) x))))
-
 noncomputable def parallelTransportAlgebraicCurvatureTensorCLEOnIcc
     [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (gamma : Real → M)
