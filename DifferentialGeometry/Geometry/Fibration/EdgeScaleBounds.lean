@@ -1,6 +1,9 @@
 module
 
-public import DifferentialGeometry.Geometry.Fibration.AdjustedScaleStageOneApplications
+public import DifferentialGeometry.Analysis.Calculus.Manifold.WeightedBlendBounds
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
+public import DifferentialGeometry.Geometry.Fibration.AdjustedScaleInputs
+public import DifferentialGeometry.Geometry.Fibration.AdjustedScaleStageOne
 public import DifferentialGeometry.Geometry.Fibration.StageChainRow
 
 @[expose] public section
@@ -13,6 +16,222 @@ open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometr
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
+
+section
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace
+
+variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
+  [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
+  {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
+  {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
+  {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
+
+local instance instMetricNASB
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (a : X) : MetricSpace (P.N a) :=
+  P.instMetricN a
+
+local instance instChartedNASB
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (a : X) : ChartedSpace E3 (P.N a) :=
+  P.instChartedN a
+
+local instance instMetricCASB
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (a : X) : MetricSpace (P.C a) :=
+  P.instMetricC a
+
+theorem abs_mvfderiv_scale_le
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (hΛ : 0 ≤ Λ) (x : X) (v : TangentSpace 𝓘(ℝ, E3) x) :
+    |mvfderiv 𝓘(ℝ, E3) ρ x v| ≤ Λ * Real.sqrt (g.inner x v v) :=
+  Geodesic.abs_mvfderiv_le_of_lipschitzWith_riemannianEDistOf g hmetric hΛ P.lipschitz_scale
+    ((P.contMDiff_scale x).mdifferentiableAt (by simp)) v
+
+theorem blend_scale_derivative_bound
+    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
+    (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
+    (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
+    (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100)
+    (hσc : σc ∈ Icc (0 : ℝ) 1) (hγc : γc ∈ Icc (0 : ℝ) 1) (hεr : εr ∈ Icc (0 : ℝ) 1)
+    {z : X → ℝ} {K₁ K₂ : ℝ} (hK₁ : 0 ≤ K₁) (hK₂ : 0 ≤ K₂) :
+    let χ : X → ℝ := fun p => markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1)
+      (gafCircleVector P) (gafCircleMarker P) (cgpGlobalMap P.toLocalChartFamily P.zero p)
+    (∀ p ∈ tsupport χ, MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) z p ∧ |z p - ρ p| ≤ K₁ * Λ * ρ p ∧
+        ∀ v : TangentSpace 𝓘(ℝ, E3) p,
+          |mvfderiv 𝓘(ℝ, E3) z p v| ≤ K₂ * Λ * Real.sqrt (g.inner p v v)) →
+      ∀ p, MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun y => (1 - χ y) * ρ y + χ y * z y) p ∧
+        |(1 - χ p) * ρ p + χ p * z p - ρ p| ≤ K₁ * Λ * ρ p ∧
+        ∀ v : TangentSpace 𝓘(ℝ, E3) p,
+          |mvfderiv 𝓘(ℝ, E3) (fun y => (1 - χ y) * ρ y + χ y * z y) p v| ≤
+            (1 + K₂ + K₁ * (gafCutoffConstant * gafDerivativeBound)) * Λ *
+              Real.sqrt (g.inner p v v) := by
+  intro χ hz
+  obtain ⟨hχs, hχ01, -, -, hχd⟩ := source_cutoff_derivative_bound P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 hσc
+    hγc hεr
+  have hK₃ : 0 ≤ gafCutoffConstant * gafDerivativeBound :=
+    mul_nonneg gafCutoffConstant_nonneg (le_trans zero_le_one one_le_gafDerivativeBound)
+  refine Calculus.adjustedScale_slow_mfd (fun x v => Real.sqrt (g.inner x v v)) hΛ hK₁
+    (add_nonneg hK₂ (mul_nonneg hK₁ hK₃))
+    (fun x => (P.contMDiff_scale x).mdifferentiableAt (by simp)) hρ
+    (abs_mvfderiv_scale_le P hΛ) (fun x => hχ01 x) fun x hx => ?_
+  obtain ⟨hzd, hzv, hz'⟩ := hz x hx
+  exact ⟨hzd, (hχs x).mdifferentiableAt (by simp), hzv, hz', hχd x⟩
+
+end
+
+section
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace
+
+variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
+  [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
+  {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
+  {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
+  {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
+
+attribute [local instance] LocalChartAtlas.instMetricN
+
+local instance instCharted
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+      V vs ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
+  P.instChartedN a
+
+local instance instMetric
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+      V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
+  P.instMetricC a
+
+theorem blend_scale_derivative_bound_numerical
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+      V vs ζ Λz)
+    (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
+    (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
+    (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100)
+    (hσc : σc ∈ Icc (0 : ℝ) 1) (hγc : γc ∈ Icc (0 : ℝ) 1) (hεr : εr ∈ Icc (0 : ℝ) 1)
+    {Nb cw S : ℝ} (hN : 0 ≤ Nb) (hc : 0 ≤ cw) (hS : 0 < S) {z : X → ℝ} :
+    let χ : X → ℝ := fun p => markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1)
+      (gafCircleVector P.toLocalChartAtlas) (gafCircleMarker P.toLocalChartAtlas)
+      (cgpGlobalMap P.toLocalChartFamily P.zero p)
+    let Cρ : ℝ := 100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + Nb * cw / S)
+    (∀ p ∈ tsupport χ, MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) z p ∧
+        |z p - ρ p| ≤ 80 / 3 * Λ * ρ p ∧
+        ∀ v : TangentSpace 𝓘(ℝ, E3) p, |mvfderiv 𝓘(ℝ, E3) z p v| ≤
+          80 * Nb * cw * gafDerivativeBound / (3 * S) * Λ * Real.sqrt (g.inner p v v)) →
+      ∀ p, MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun y => (1 - χ y) * ρ y + χ y * z y) p ∧
+        |(1 - χ p) * ρ p + χ p * z p - ρ p| ≤ Cρ * Λ * ρ p ∧
+        (∀ v : TangentSpace 𝓘(ℝ, E3) p,
+          |mvfderiv 𝓘(ℝ, E3) (fun y => (1 - χ y) * ρ y + χ y * z y) p v| ≤
+            Cρ * Λ * Real.sqrt (g.inner p v v)) ∧
+        (Cρ * Λ < 1 → 0 < (1 - χ p) * ρ p + χ p * z p) := by
+  intro χ Cρ hz p
+  have hL0 : 0 ≤ gafDerivativeBound := le_trans zero_le_one one_le_gafDerivativeBound
+  have hK₂ : 0 ≤ 80 * Nb * cw * gafDerivativeBound / (3 * S) := by positivity
+  obtain ⟨hC1, hC2⟩ := EdgeDisk.adjustedScale_constant_le hL0 gafCutoffConstant_nonneg hN hc hS
+  obtain ⟨hd, hv, hD⟩ := blend_scale_derivative_bound P.toLocalChartAtlas hΛ hΔ hμ hτ hLΛ hLmax he hT hσs
+    hσs1 hσc hγc hεr (by norm_num : (0 : ℝ) ≤ 80 / 3) hK₂ hz p
+  have hρp := hρ p
+  have hval : |(1 - χ p) * ρ p + χ p * z p - ρ p| ≤ Cρ * Λ * ρ p := by
+    refine hv.trans ?_
+    have hΛρ : 0 ≤ Λ * ρ p := mul_nonneg hΛ hρp.le
+    have h := mul_le_mul_of_nonneg_right hC1 hΛρ
+    calc 80 / 3 * Λ * ρ p = 80 / 3 * (Λ * ρ p) := by ring
+      _ ≤ Cρ * (Λ * ρ p) := h
+      _ = Cρ * Λ * ρ p := by ring
+  refine ⟨hd, hval, fun v => ?_, fun hCΛ => Calculus.adjustedScale_pos hρp ?_ hCΛ⟩
+  · refine (hD v).trans ?_
+    have hn : 0 ≤ Λ * Real.sqrt (g.inner p v v) := mul_nonneg hΛ (Real.sqrt_nonneg _)
+    have h := mul_le_mul_of_nonneg_right hC2 hn
+    calc (1 + 80 * Nb * cw * gafDerivativeBound / (3 * S) +
+          80 / 3 * (gafCutoffConstant * gafDerivativeBound)) * Λ * Real.sqrt (g.inner p v v)
+        = (1 + 80 * Nb * cw * gafDerivativeBound / (3 * S) +
+          80 / 3 * (gafCutoffConstant * gafDerivativeBound)) *
+            (Λ * Real.sqrt (g.inner p v v)) := by ring
+      _ ≤ Cρ * (Λ * Real.sqrt (g.inner p v v)) := h
+      _ = Cρ * Λ * Real.sqrt (g.inner p v v) := by ring
+  · exact hval
+
+end
+
+section
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace
+
+variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
+  [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
+  {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
+  {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
+  {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
+
+attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN LocalChartAtlas.instMetricC
+
+theorem stage_one_blend_step
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+      V vs ζ Λz)
+    (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
+    (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
+    (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100)
+    (hσc : σc ∈ Icc (0 : ℝ) 1) (hγc : γc ∈ Icc (0 : ℝ) 1) (hεr : εr ∈ Icc (0 : ℝ) 1)
+    {εc sg cw : ℝ} (hεc : 0 < εc) (hsg : 0 < sg) (hsgε : sg ≤ εc / 10000) (hcw : 0 ≤ cw)
+    (sel : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X)
+    (hsel : ∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero 0,
+      cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 0)
+        (sel x) = x)
+    (plane : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+      Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))
+    (hscale : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 0,
+      plane x ≤ LinearMap.ker ((blockMarkerCLM (cgpScaleTag P.toLocalChartFamily P.zero) :
+        BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
+          BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ))
+    (a : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+      BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))
+    (hda : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 0, ∀ z ∈ ball x (sg * ρ (sel x)),
+      DifferentiableAt ℝ a z)
+    (hmean : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 0, ∀ z ∈ ball x (sg * ρ (sel x)),
+      ∀ ℓ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ,
+        (∀ i ∈ gafCloud P.toLocalChartFamily P.zero 0,
+          (closedBall i (80 * εc⁻¹ * (sg * ρ (sel i))) ∩
+            ball x (8 * εc⁻¹ * (sg * ρ (sel x)))).Nonempty →
+          plane i ≤ LinearMap.ker
+            (ℓ : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ)) →
+        ∀ R₀ β : ℝ,
+        (∀ i ∈ gafCloud P.toLocalChartFamily P.zero 0,
+          (closedBall i (80 * εc⁻¹ * (sg * ρ (sel i))) ∩
+            ball x (8 * εc⁻¹ * (sg * ρ (sel x)))).Nonempty → |ℓ i - R₀| ≤ β) →
+        |ℓ (a z) - R₀| ≤ β ∧ ‖ℓ.comp (fderiv ℝ a z)‖ ≤ 2 * cw * β / (sg * ρ (sel x))) :
+    let χ : X → ℝ := fun p => markerLocalitySourceCutoff edgeTransition (fun j => ρ j.1)
+      (gafCircleVector P.toLocalChartAtlas) (gafCircleMarker P.toLocalChartAtlas)
+      (cgpGlobalMap P.toLocalChartFamily P.zero p)
+    let zρ : X → ℝ := fun p =>
+      blockMarkerCLM (cgpScaleTag P.toLocalChartFamily P.zero)
+        (a (cgpGlobalMap P.toLocalChartFamily P.zero p))
+    let Cρ : ℝ := 100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + 1 * cw / sg)
+    ∀ p, MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun y => (1 - χ y) * ρ y + χ y * zρ y) p ∧
+      |(1 - χ p) * ρ p + χ p * zρ p - ρ p| ≤ Cρ * Λ * ρ p ∧
+      (∀ v : TangentSpace 𝓘(ℝ, E3) p,
+        |mvfderiv 𝓘(ℝ, E3) (fun y => (1 - χ y) * ρ y + χ y * zρ y) p v| ≤
+          Cρ * Λ * Real.sqrt (g.inner p v v)) ∧
+      (Cρ * Λ < 1 → 0 < (1 - χ p) * ρ p + χ p * zρ p) := by
+  intro χ zρ Cρ
+  have hz := stage_one_zrho_step P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 hσc hγc hεr
+    hεc hsg hsgε hcw sel hsel plane hscale a hda hmean
+  exact blend_scale_derivative_bound_numerical P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 hσc hγc hεr zero_le_one hcw hsg
+    (fun p hp => ⟨(hz p hp).1, (hz p hp).2.1, fun v => by rw [mul_one]; exact (hz p hp).2.2 v⟩)
+
+end
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
@@ -132,5 +351,6 @@ theorem scale_bounds_row (Kj : ℕ) {ν β₂ cadj : ℝ} (hν : 0 < ν) (hν1 :
     m1 m2 m3 m4 m5 m6 m7 m8 hεr0 sel hsel
   obtain ⟨-, -, -, -, -, -, hSΞ, -, -, -, hcw⟩ := hj 0
   exact ⟨C, hC, C.scale_bounds hcw hSΞ.le⟩
+
 
 end DifferentialGeometry.Geometry.Collapse
