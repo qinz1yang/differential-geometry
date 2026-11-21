@@ -12769,7 +12769,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Comparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Comparison.Volume.BishopGromovBoundaryBufferApplications
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompatibleCaps
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ComponentRicciDistance
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompositionGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Conditional
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ConditionalDistanceBridge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ConditionalKappaOnlyClosedness
