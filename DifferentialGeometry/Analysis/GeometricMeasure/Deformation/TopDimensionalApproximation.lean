@@ -5,6 +5,7 @@ Authors: Zhengyang Zhang
 -/
 module
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.Deformation
+public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.MassCompactness
 public import DifferentialGeometry.Analysis.GeometricMeasure.Integrality.CycleReduction
 
 @[expose] public section
@@ -19,18 +20,6 @@ open CurrentOn
 open DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable
 
 local notation "Eucl " n:max => EuclideanSpace ℝ (Fin n)
-
-private theorem abs_apply_le_mul_mass :
-    ∀ (P n : ℕ) (U : Set (Eucl P)) (Y : CurrentOn U n) (ω : TestFormOn U n) (C : ℝ),
-      0 < C → (∀ x : Eucl P, euclideanCovectorNorm ((ω : EuclideanForm (Eucl P) n) x) ≤ C) →
-      Y.mass ≠ ∞ → |Y ω| ≤ C * Y.mass.toReal := by
-  intro P n U Y ω C hC hω hY
-  have hmb : Y.massOn U ≤ ENNReal.ofReal Y.mass.toReal := by
-    rw [ENNReal.ofReal_toReal hY]
-    exact le_rfl
-  have h := abs_apply_le_of_massOn_le P n U U Y ω Y.mass.toReal C
-    ENNReal.toReal_nonneg hmb (by simpa using ω.property.2) hω
-  simpa [mul_comm] using h
 
 private theorem ps_ball_volume_le : ∀ (n : ℕ) (r : ℝ), 0 ≤ r → volume (closedBall (0 : Eucl n) r) ≤ ENNReal.ofReal ((2 * r) ^ n) := by
   intro n r hr
@@ -1287,12 +1276,19 @@ private theorem translation_estimate :
       rw [CurrentOn.boundary_apply, hX]
       exact integral_congr_ae (ae_of_all _ fun x => congrArg (u x * ·) (hdω x))
     rw [← hval]
-    refine abs_apply_le_mul_mass (m + 1) m univ X.boundary ω ‖h‖ hpos
-      (fun x => ?_) hM
-    calc euclideanCovectorNorm ((ω : EuclideanForm (Eucl (m + 1)) m) x)
-        ≤ ‖h‖ * |φ x| := hω x
-      _ ≤ ‖h‖ * 1 := by gcongr; exact hφ1 x
-      _ = ‖h‖ := mul_one _
+    have hb : ∀ x, euclideanCovectorNorm ((ω : EuclideanForm (Eucl (m + 1)) m) x) ≤ ‖h‖ := by
+      intro x
+      calc euclideanCovectorNorm ((ω : EuclideanForm (Eucl (m + 1)) m) x)
+          ≤ ‖h‖ * |φ x| := hω x
+        _ ≤ ‖h‖ * 1 := by gcongr; exact hφ1 x
+        _ = ‖h‖ := mul_one _
+    have hmb : X.boundary.massOn univ ≤ ENNReal.ofReal X.boundary.mass.toReal := by
+      rw [ENNReal.ofReal_toReal hM]
+      exact le_rfl
+    rw [mul_comm]
+    exact abs_apply_le_of_massOn_le (m + 1) m univ univ X.boundary ω
+      X.boundary.mass.toReal ‖h‖ ENNReal.toReal_nonneg hmb
+      (by simp) hb
   have hweak := translation_dual (m + 1) u h _ hu hdiv
   have hw : Integrable (fun x => u (x + h) - u x) := (hu.comp_add_right h).sub hu
   have hL1 : ∫ x, |u (x + h) - u x| ≤ ‖h‖ * X.boundary.mass.toReal :=

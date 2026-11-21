@@ -5,6 +5,7 @@ Authors: Zhengyang Zhang
 -/
 module
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.Deformation
+public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.MassCompactness
 public import DifferentialGeometry.Analysis.GeometricMeasure.Slicing.Slicing
 
 @[expose] public section
@@ -88,18 +89,6 @@ private theorem boundary_mass_le_massOn_of_eq_on_open : ∀ (P m : ℕ) (U₁ U�
     exact hXA _ _ hloc
   calc ENNReal.ofReal (X.boundary ψ) = ENNReal.ofReal (A.boundary ψ') := by rw [key]
     _ ≤ A.boundary.massOn W := A.boundary.le_massOn hψ'adm
-
-private theorem abs_apply_le_mul_mass :
-    ∀ (P n : ℕ) (U : Set (Eucl P)) (Y : CurrentOn U n) (ω : TestFormOn U n) (C : ℝ),
-      0 < C → (∀ x : Eucl P, euclideanCovectorNorm ((ω : EuclideanForm (Eucl P) n) x) ≤ C) →
-      Y.mass ≠ ∞ → |Y ω| ≤ C * Y.mass.toReal := by
-  intro P n U Y ω C hC hω hY
-  have hmb : Y.massOn U ≤ ENNReal.ofReal Y.mass.toReal := by
-    rw [ENNReal.ofReal_toReal hY]
-    exact le_rfl
-  have h := abs_apply_le_of_massOn_le P n U U Y ω Y.mass.toReal C
-    ENNReal.toReal_nonneg hmb (by simpa using ω.property.2) hω
-  simpa [mul_comm] using h
 
 private theorem exhaustion_function : ∀ (P : ℕ) (U : Set (Eucl P)), IsOpen U → ∃ φ : Eucl P → ℝ, LipschitzWith 1 φ ∧ (∀ t : ℝ, 0 < t → IsCompact {x | t ≤ φ x} ∧ {x | t ≤ φ x} ⊆ U) ∧ ∀ K : Set (Eucl P), IsCompact K → K ⊆ U → ∃ δ : ℝ, 0 < δ ∧ ∀ x ∈ K, δ ≤ φ x := by
   intro P U hU
@@ -610,10 +599,22 @@ private theorem flat_seq_tendsto :
   refine squeeze_zero_norm' ?_ hbound
   filter_upwards [hRfin, hSfin] with k hRk hSk
   rw [Real.norm_eq_abs, abs_sub_comm, hXPc k ω, CurrentOn.boundary_apply]
+  have hRmb : (R k).massOn U ≤ ENNReal.ofReal (R k).mass.toReal := by
+    rw [ENNReal.ofReal_toReal hRk]
+    exact le_rfl
+  have hSmb : (S k).massOn U ≤ ENNReal.ofReal (S k).mass.toReal := by
+    rw [ENNReal.ofReal_toReal hSk]
+    exact le_rfl
   exact (abs_add_le _ _).trans (add_le_add
-    (abs_apply_le_mul_mass P (n + 1) U (R k) (extDerivTestOn U n ω)
-      C₁ hC₁ hdω hRk)
-    (abs_apply_le_mul_mass P n U (S k) ω C₀ hC₀ hω hSk))
+    (by
+      simpa [mul_comm] using
+        abs_apply_le_of_massOn_le P (n + 1) U U (R k) (extDerivTestOn U n ω)
+          (R k).mass.toReal C₁ ENNReal.toReal_nonneg hRmb
+          (by simpa using (extDerivTestOn U n ω).property.2) hdω)
+    (by
+      simpa [mul_comm] using
+        abs_apply_le_of_massOn_le P n U U (S k) ω (S k).mass.toReal C₀
+          ENNReal.toReal_nonneg hSmb (by simpa using ω.property.2) hω))
 
 private theorem finite_mass_seq : ∀ m ℓ : ℕ, 1 ≤ ℓ → ∀ X : ℕ → CurrentOn (univ : Set (Eucl (m + 1 + ℓ))) (m + 1), (∀ k, CurrentOn.IsIntegerMultiplicity (X k)) → (∀ k, (X k).mass + (X k).boundary.mass < ∞) → ∃ (ρ : ℕ → ℝ) (β : ℕ → LatticeFaceIndex (m + 1) (m + 1 + ℓ) → ℤ) (Pc : ℕ → CurrentOn (univ : Set (Eucl (m + 1 + ℓ))) (m + 1)), (∀ k, 0 < ρ k) ∧ Antitone ρ ∧ Tendsto ρ atTop (𝓝 0) ∧ (∀ k, CurrentOn.IsLatticeChain (ρ k) (fun F => (β k F : ℝ)) (Pc k)) ∧ ∀ ω : TestFormOn (univ : Set (Eucl (m + 1 + ℓ))) (m + 1), Tendsto (fun k => Pc k ω - X k ω) atTop (𝓝 0) := by
   have hDT := deformation_of_finite_mass

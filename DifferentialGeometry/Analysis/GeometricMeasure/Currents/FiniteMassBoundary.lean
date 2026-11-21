@@ -5,6 +5,7 @@ Authors: Zhengyang Zhang
 -/
 module
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.BoundaryLocalization
+public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.MassCompactness
 public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.MassMeasureRepresentation
 
 @[expose] public section
@@ -19,18 +20,6 @@ open CurrentOn
 open AreaFormula Rectifiable
 
 noncomputable section
-
-private theorem abs_apply_le_mul_mass :
-    ∀ (P n : ℕ) (U : Set (EuclideanSpace ℝ (Fin P))) (Y : CurrentOn U n) (ω : TestFormOn U n) (C : ℝ),
-      0 < C → (∀ x : EuclideanSpace ℝ (Fin P), euclideanCovectorNorm ((ω : EuclideanForm (EuclideanSpace ℝ (Fin P)) n) x) ≤ C) →
-      Y.mass ≠ ∞ → |Y ω| ≤ C * Y.mass.toReal := by
-  intro P n U Y ω C hC hω hY
-  have hmb : Y.massOn U ≤ ENNReal.ofReal Y.mass.toReal := by
-    rw [ENNReal.ofReal_toReal hY]
-    exact le_rfl
-  have h := abs_apply_le_of_massOn_le P n U U Y ω Y.mass.toReal C
-    ENNReal.toReal_nonneg hmb (by simpa using ω.property.2) hω
-  simpa [mul_comm] using h
 
 theorem CurrentOn.IsIntegerMultiplicity.zero_dim_dirac_repr :
     ∀ (P : ℕ) (U : Set (EuclideanSpace ℝ (Fin P))) (Y : CurrentOn U 0), CurrentOn.IsIntegerMultiplicity Y → ∃ (N : Set (EuclideanSpace ℝ (Fin P))) (c : EuclideanSpace ℝ (Fin P) → ℤ), N ⊆ U ∧ (∀ K : Set (EuclideanSpace ℝ (Fin P)), IsCompact K → K ⊆ U → (N ∩ K).Finite) ∧ (∀ x ∈ N, c x ≠ 0) ∧ ∀ ω : TestFormOn U 0, Y ω = ∑ᶠ x ∈ N, (c x : ℝ) * (ω : EuclideanForm (EuclideanSpace ℝ (Fin P)) 0) x ![] := by
@@ -1057,10 +1046,23 @@ theorem weaklyConvergesOn_of_flat_decomposition_tendsto_zero : ∀ (P m : ℕ) (
       ‖X ω - Pk k ω‖ ≤ C₂ * (R k).mass.toReal + C₁ * (S k).mass.toReal := by
     filter_upwards [hRfin, hSfin] with k hRk hSk
     rw [hdec k ω, CurrentOn.boundary_apply, Real.norm_eq_abs]
+    have hRmb : (R k).massOn U ≤ ENNReal.ofReal (R k).mass.toReal := by
+      rw [ENNReal.ofReal_toReal hRk]
+      exact le_rfl
+    have hSmb : (S k).massOn U ≤ ENNReal.ofReal (S k).mass.toReal := by
+      rw [ENNReal.ofReal_toReal hSk]
+      exact le_rfl
     exact (abs_add_le _ _).trans (add_le_add
-      (abs_apply_le_mul_mass P (m + 2) U (R k)
-        (extDerivTestOn U (m + 1) ω) C₂ hC₂ hdω hRk)
-      (abs_apply_le_mul_mass P (m + 1) U (S k) ω C₁ hC₁ hω hSk))
+      (by
+        simpa [mul_comm] using
+          abs_apply_le_of_massOn_le P (m + 2) U U (R k)
+            (extDerivTestOn U (m + 1) ω) (R k).mass.toReal C₂ ENNReal.toReal_nonneg hRmb
+            (by simpa using (extDerivTestOn U (m + 1) ω).property.2) hdω)
+      (by
+        simpa [mul_comm] using
+          abs_apply_le_of_massOn_le P (m + 1) U U (S k) ω
+            (S k).mass.toReal C₁ ENNReal.toReal_nonneg hSmb
+            (by simpa using ω.property.2) hω))
   have hlim : Tendsto (fun k => C₂ * (R k).mass.toReal + C₁ * (S k).mass.toReal) atTop
       (𝓝 0) := by
     simpa using (hRreal.const_mul C₂).add (hSreal.const_mul C₁)

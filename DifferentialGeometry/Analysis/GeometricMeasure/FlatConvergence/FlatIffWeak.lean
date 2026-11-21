@@ -5,6 +5,7 @@ Authors: Zhengyang Zhang
 -/
 module
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.BoundaryRectifiability
+public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.MassCompactness
 public import DifferentialGeometry.Analysis.GeometricMeasure.Deformation.TopDimensionalApproximation
 
 @[expose] public section
@@ -51,18 +52,6 @@ private theorem euclideanCovectorNorm_smul : ∀ (P q : ℕ) (c : ℝ) (α : Cov
   split_ifs
   · simp only [ContinuousAlternatingMap.smul_apply, smul_eq_mul, mul_pow]
   · simp
-
-private theorem abs_apply_le_mul_mass :
-    ∀ (P n : ℕ) (U : Set (Eucl P)) (Y : CurrentOn U n) (ω : TestFormOn U n) (C : ℝ),
-      0 < C → (∀ x : Eucl P, euclideanCovectorNorm ((ω : EuclideanForm (Eucl P) n) x) ≤ C) →
-      Y.mass ≠ ∞ → |Y ω| ≤ C * Y.mass.toReal := by
-  intro P n U Y ω C hC hω hY
-  have hmb : Y.massOn U ≤ ENNReal.ofReal Y.mass.toReal := by
-    rw [ENNReal.ofReal_toReal hY]
-    exact le_rfl
-  have h := abs_apply_le_of_massOn_le P n U U Y ω Y.mass.toReal C
-    ENNReal.toReal_nonneg hmb (by simpa using ω.property.2) hω
-  simpa [mul_comm] using h
 
 private theorem cutoff :
     ∀ (P : ℕ) (U K : Set (Eucl P)), IsOpen U → IsCompact K → K ⊆ U →
@@ -194,7 +183,14 @@ private theorem cutoff_current : ∀ (P q : ℕ) (U : Set (Eucl P)) (χ : Eucl P
           ≤ 1 * (ε / (μX + 1)) :=
             mul_le_mul (hχ1 x) (hj₀ j hj x) (euclideanCovectorNorm_nonneg _) zero_le_one
         _ = ε / (μX + 1) := one_mul _
-    have hY := abs_apply_le_mul_mass P q U X (L (ωs j)) _ hδ hbound hX
+    have hmb : X.massOn U ≤ ENNReal.ofReal X.mass.toReal := by
+      rw [ENNReal.ofReal_toReal hX]
+      exact le_rfl
+    have hY : |X (L (ωs j))| ≤ ε / (μX + 1) * μX := by
+      simpa [mul_comm] using
+        abs_apply_le_of_massOn_le P q U U X (L (ωs j)) μX
+          (ε / (μX + 1)) ENNReal.toReal_nonneg hmb
+          (by simpa using (L (ωs j)).property.2) hbound
     change |X (L (ωs j))| < ε
     calc |X (L (ωs j))| ≤ ε / (μX + 1) * μX := hY
       _ < ε := by
