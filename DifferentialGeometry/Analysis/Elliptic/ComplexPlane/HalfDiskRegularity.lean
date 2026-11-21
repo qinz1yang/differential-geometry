@@ -222,12 +222,6 @@ theorem exists_contDiff_two_extension_halfDisk_of_dirichlet
   rw [show χ z = 1 from ballCutoff_eq_one_of_mem_closedBall hr.le (by linarith)
     (by simpa only [mem_closedBall, dist_zero_right] using hz.1), one_smul]
 
-private theorem upper_unique_diff : UniqueDiffOn ℝ {z : ℂ | 0 ≤ z.im} := by
-  apply uniqueDiffOn_convex (convex_halfSpace_im_ge 0)
-  refine ⟨Complex.I, mem_interior_iff_mem_nhds.mpr ?_⟩
-  exact mem_of_superset ((isOpen_lt continuous_const Complex.continuous_im).mem_nhds
-    (by simp : (0 : ℝ) < Complex.I.im)) (fun z hz => (show 0 < z.im from hz).le)
-
 private theorem fderivWithin_normal_ballCutoff_smul_eq_zero
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {f : ℂ → F} {r R : ℝ} (hr : 0 < r) (hrR : r < R)
@@ -254,7 +248,7 @@ private theorem fderivWithin_normal_ballCutoff_smul_eq_zero
     have hχd := hasFDerivAt_ballCutoff (0 : ℂ) r ((r + R) / 2) (x : ℂ)
     have hh := hχd.hasFDerivWithinAt.smul hfd
     change fderivWithin ℝ (ballCutoff (0 : ℂ) r ((r + R) / 2) • f) Q (x : ℂ) Complex.I = 0
-    rw [hh.fderivWithin (upper_unique_diff _ (by simp))]
+    rw [hh.fderivWithin (uniqueDiffOn_nonneg_im _ (by simp))]
     have hn : ballCutoffFDeriv (0 : ℂ) r ((r + R) / 2) (x : ℂ) Complex.I = 0 := by
       simp [ballCutoffFDeriv, ballCutoffArgumentFDeriv_apply, Complex.inner]
     have hnf : fderivWithin ℝ f S (x : ℂ) Complex.I = 0 := hN x hxr.le

@@ -666,7 +666,7 @@ private theorem quadraticBoundaryLiftingHessian_real
     integral_sq_mul_deriv_deriv_compact_kernel hρ hc, neg_zero, zero_smul, smul_zero,
     ContinuousLinearMap.smulRight_zero, zero_add, add_zero, smul_smul, he]
 
-private theorem uniqueDiffOn_nonneg_im : UniqueDiffOn ℝ {z : ℂ | 0 ≤ z.im} := by
+theorem uniqueDiffOn_nonneg_im : UniqueDiffOn ℝ {z : ℂ | 0 ≤ z.im} := by
   apply uniqueDiffOn_convex (convex_halfSpace_im_ge 0)
   refine ⟨Complex.I, mem_interior_iff_mem_nhds.mpr ?_⟩
   have hH : {z : ℂ | 0 < z.im} ∈ 𝓝 Complex.I :=
