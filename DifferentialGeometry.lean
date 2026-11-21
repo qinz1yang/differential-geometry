@@ -528,7 +528,6 @@ public import DifferentialGeometry.Analysis.Calculus.IteratedDeriv.Composition
 public import DifferentialGeometry.Analysis.Calculus.IteratedDeriv.Power
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.BasisRepresentationBounds
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.BinomialBounds
-public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.BumpMul
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.CompactBounds
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.CompositionBounds
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.DirectionalJets
