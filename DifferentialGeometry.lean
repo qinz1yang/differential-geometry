@@ -8427,7 +8427,6 @@ public import DifferentialGeometry.Geometry.Comparison.FactorRecognition
 public import DifferentialGeometry.Geometry.Comparison.FarPoint
 public import DifferentialGeometry.Geometry.Comparison.FiniteAnglePattern
 public import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalAntipodalDirections
-public import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalDirections
 public import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalPiDirections
 public import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalProperness
 public import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalTangentGeometry
@@ -8999,7 +8998,6 @@ public import DifferentialGeometry.Geometry.Comparison.UniformLocalVolumeCubes
 public import DifferentialGeometry.Geometry.Comparison.UniformPairedLift
 public import DifferentialGeometry.Geometry.Comparison.UniformPairedPerturbation
 public import DifferentialGeometry.Geometry.Comparison.UniformRayComparison
-public import DifferentialGeometry.Geometry.Comparison.UniformSmallScaleNets
 public import DifferentialGeometry.Geometry.Comparison.UnitComparisonSegments
 public import DifferentialGeometry.Geometry.Comparison.UnitVolumeNoncollapsing
 public import DifferentialGeometry.Geometry.Comparison.VariablePairedRank
