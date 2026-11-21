@@ -5,6 +5,7 @@ public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.GaussianInteg
 public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.CompactTestExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineTimeReversal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointSourceResidual
+public import DifferentialGeometry.Topology.LocallyLipschitzOperations
 
 @[expose] public section
 
@@ -68,15 +69,6 @@ local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 local instance instMeasurableSpacePoleEndpointChartSourceResidual4 : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ E)) → ℝ)
-
-private theorem locallyLipschitzOn_comp_lipschitzWith
-    {X₁ X₂ X₃ : Type*} [PseudoEMetricSpace X₁] [PseudoEMetricSpace X₂]
-    [PseudoEMetricSpace X₃]
-    {S : Set X₁} {T : Set X₂} {f : X₂ → X₃} {g : X₁ → X₂} {C : NNReal}
-    (hf : LocallyLipschitzOn T f) (hg : LipschitzWith C g) (hmap : MapsTo g S T) :
-    LocallyLipschitzOn S (f ∘ g) := by
-  apply locallyLipschitzOn_iff_restrict.mpr
-  exact hf.restrict.comp (hg.lipschitzOnWith.mapsToRestrict hmap).locallyLipschitz
 
 theorem integral_poleEndpoint_redDensity_limit_chart_residual_eq_zero_of_ancient
     [ConnectedSpace P.M]
@@ -158,9 +150,11 @@ theorem integral_poleEndpoint_redDensity_limit_chart_residual_eq_zero_of_ancient
           (LipschitzWith.prod_snd : LipschitzWith 1 (Prod.snd : ℝ × EuStd → EuStd)))
   have hfV : LocallyLipschitzOn (Icc a' c' ×ˢ closure Ω)
       (fun v : ℝ × EuStd => f (v.1, e.symm v.2)) := by
-    apply locallyLipschitzOn_comp_lipschitzWith hfChart hT
-    intro v hv
-    exact ⟨⟨haa.le.trans hv.1.1, hv.1.2.trans hcc.le⟩, ⟨v.2, hv.2, rfl⟩⟩
+    simpa only [Function.comp_def, T] using
+      LocallyLipschitzOn.comp hfChart hT.locallyLipschitz.locallyLipschitzOn
+        (by
+          intro v hv
+          exact ⟨⟨haa.le.trans hv.1.1, hv.1.2.trans hcc.le⟩, ⟨v.2, hv.2, rfl⟩⟩)
   have huV : LocallyLipschitzOn (Icc a' c' ×ˢ closure Ω)
       (fun v : ℝ × EuStd => u (v.1, e.symm v.2)) :=
     locallyLipschitzOn_exp_gaussian_normalization (zero_lt_one.trans (ha.trans haa))

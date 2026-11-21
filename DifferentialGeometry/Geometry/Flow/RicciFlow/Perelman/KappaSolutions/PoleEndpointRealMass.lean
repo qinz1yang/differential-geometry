@@ -51,16 +51,6 @@ attribute [local instance] MeasureTheory.Measure.Subtype.measureSpace
 
 namespace HalfLineMetricConvergenceData
 
-private theorem real_integral_eq_toReal_of_lintegral_eq
-    {M : Type*} [MeasurableSpace M] {f : M → ℝ} {μ : Measure M} {L : ℝ≥0∞}
-    (hfi : Integrable f μ) (hpos : 0 ≤ᵐ[μ] f)
-    (hL : ∫⁻ x, ENNReal.ofReal (f x) ∂μ = L) :
-    (∫ x, f x ∂μ) = L.toReal := by
-  have hbridge := ofReal_integral_eq_lintegral_ofReal hfi hpos
-  have heq := hbridge.trans hL
-  have hreal := congrArg ENNReal.toReal heq
-  simpa only [ENNReal.toReal_ofReal (integral_nonneg_of_ae hpos)] using hreal
-
 theorem poleEndpoint_real_mass_of_asymptotic_source_limit
     (Phi : PointedCGHMaps Y P phi) {R : SmoothRiemannianMetric I P.M}
     {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
@@ -108,9 +98,14 @@ theorem poleEndpoint_real_mass_of_asymptotic_source_limit
     F hcar hreg b hbmem tau q hsigma Phi kappa hancient p hbase hmono
     hescape hphi psi hpsi ell hconv (t := 1 - s) (by linarith)
     (hcomplete s hs)
-  apply real_integral_eq_toReal_of_lintegral_eq hfi
-    (Eventually.of_forall (fun y => Real.exp_nonneg _))
-  simpa only [htime] using hL
+  have hlin : (∫⁻ y, ENNReal.ofReal (Real.exp (-ell (y, (⟨s, hsone⟩ : Ici (1 : ℝ))) -
+      ((Module.finrank ℝ E : ℝ) / 2) * Real.log s -
+      ((Module.finrank ℝ E : ℝ) / 2) * Real.log (4 * Real.pi)))
+      ∂riemannianVolumeMeasure (I := I) (M := P.M) (co.gInf (1 - s))) =
+      asymptoticReducedVolume F.S b p := by
+    simpa only [htime] using hL
+  rw [integral_eq_lintegral_of_nonneg_ae
+    (Eventually.of_forall (fun y => Real.exp_nonneg _)) hfi.aestronglyMeasurable, hlin]
 
 end HalfLineMetricConvergenceData
 
