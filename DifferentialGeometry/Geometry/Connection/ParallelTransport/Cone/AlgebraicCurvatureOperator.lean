@@ -35,24 +35,6 @@ local instance parallelCurvatureOperatorTensor04NormedSpace (x : M) :
     NormedSpace Real (Tensor04At (I := I) (M := M) x) :=
   Tensor0SBundle.tensor0SSpaceNormedSpace 4 x
 
-local instance parallelCurvatureOperatorTensor04AddCommGroup (x : M) :
-    AddCommGroup (Tensor04At (I := I) (M := M) x) :=
-  @NormedAddCommGroup.toAddCommGroup _
-    (parallelCurvatureOperatorTensor04NormedAddCommGroup (I := I) x)
-
-local instance parallelCurvatureOperatorTensor04Module (x : M) :
-    Module Real (Tensor04At (I := I) (M := M) x) :=
-  @NormedSpace.toModule _ _ _ _
-    (parallelCurvatureOperatorTensor04NormedSpace (I := I) x)
-
-private local instance parallelCurvatureOperatorTensor04TopologicalSpace (x : M) :
-    TopologicalSpace (Tensor04At (I := I) (M := M) x) :=
-  @UniformSpace.toTopologicalSpace _
-    (@PseudoMetricSpace.toUniformSpace _
-      (@MetricSpace.toPseudoMetricSpace _
-        (@NormedAddCommGroup.toMetricSpace _
-          (parallelCurvatureOperatorTensor04NormedAddCommGroup (I := I) x))))
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem parallelTransportAlgebraicCurvatureTensorCLEOnIcc_curvatureOperatorQuadraticEval
     [I.Boundaryless]
