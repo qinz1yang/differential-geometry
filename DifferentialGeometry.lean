@@ -13630,9 +13630,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaF
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaNoEventWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaNodeLookahead
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaNodeSupply
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaNoncollapsingBarrier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaNoncollapsingData
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaNoncollapsingDataFineCap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaNrDoubling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaReducedLength
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaRegional
