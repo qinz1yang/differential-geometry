@@ -22,7 +22,7 @@ section Radial
 variable {C K : CompactCarrier.{u}}
   (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) C.model (PlaneLift.{u} × Circle) C.Carrier ∞)
 
-theorem closedRadius_one_subset_two :
+private theorem closedRadius_one_subset_two :
     φ '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 1} ⊆
       φ '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 2} := by
   apply image_mono
@@ -165,7 +165,7 @@ theorem drilledBoundaryTori_last (E : BoundaryTori C n) {ι : K.Carrier → C.Ca
     (drilledBoundaryTori E hι hbK O hO hδ hδ1 hsO Γ hΓs hΓb hΓd).collar (Fin.last n) = Γ := by
   simp only [drilledBoundaryTori, appendBoundaryTori, Fin.lastCases_last]
 
-theorem drilledBoundaryTori_image (E : BoundaryTori C n) {ι : K.Carrier → C.Carrier}
+private theorem drilledBoundaryTori_image (E : BoundaryTori C n) {ι : K.Carrier → C.Carrier}
     (hι : Injective ι) {S : Set C.Carrier}
     (hbK : ι '' K.model.boundary K.Carrier = C.model.boundary C.Carrier ∪ S)
     (O : PartialDiffeomorph C.model K.model C.Carrier K.Carrier ∞)
