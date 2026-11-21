@@ -22,17 +22,17 @@ section SameCap
 
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p q : CutoffParameters}
 
-theorem s17_sign_mem (c : Bool) : (if c then (1 : ℝ) else -1) ∈ Icc (-2 : ℝ) 2 := by
+theorem sign_mem_Icc (c : Bool) : (if c then (1 : ℝ) else -1) ∈ Icc (-2 : ℝ) 2 := by
   cases c <;> norm_num
 
-theorem s17_static_center_eq (R : GeometricCutoffRecord H i p)
+theorem static_neck_center_eq (R : GeometricCutoffRecord H i p)
     (Q : GeometricCutoffRecord H i q) (b : (H.event i).RetainedBoundaryIndex) :
     (R.static b).neck.center = (Q.neck b.1.1).chart
       ⟨((R.static b).neck.sphereMark, if b.1.2 then (1 : ℝ) else -1),
-        Q.tube_in_buffer b.1.1 ((R.static b).neck.sphereMark, ⟨_, s17_sign_mem b.1.2⟩)⟩ := by
-  have hR := R.tube_eq b.1.1 ((R.static b).neck.sphereMark, ⟨_, s17_sign_mem b.1.2⟩)
+        Q.tube_in_buffer b.1.1 ((R.static b).neck.sphereMark, ⟨_, sign_mem_Icc b.1.2⟩)⟩ := by
+  have hR := R.tube_eq b.1.1 ((R.static b).neck.sphereMark, ⟨_, sign_mem_Icc b.1.2⟩)
     (R.tube_in_buffer _ _)
-  have hQ := Q.tube_eq b.1.1 ((R.static b).neck.sphereMark, ⟨_, s17_sign_mem b.1.2⟩)
+  have hQ := Q.tube_eq b.1.1 ((R.static b).neck.sphereMark, ⟨_, sign_mem_Icc b.1.2⟩)
     (Q.tube_in_buffer _ _)
   calc (R.static b).neck.center
       = (R.static b).neck.chart ⟨((R.static b).neck.sphereMark, 0), _⟩ :=
@@ -41,11 +41,11 @@ theorem s17_static_center_eq (R : GeometricCutoffRecord H i p)
           (if b.1.2 then (1 : ℝ) else -1) * (1 + 0)), _⟩ :=
         R.recenter_chart b _ (R.recenter_in_buffer b _)
     _ = (R.neck b.1.1).chart ⟨((R.static b).neck.sphereMark, if b.1.2 then (1 : ℝ) else -1),
-          R.tube_in_buffer b.1.1 ((R.static b).neck.sphereMark, ⟨_, s17_sign_mem b.1.2⟩)⟩ :=
+          R.tube_in_buffer b.1.1 ((R.static b).neck.sphereMark, ⟨_, sign_mem_Icc b.1.2⟩)⟩ :=
         congrArg _ (Subtype.ext (by simp))
     _ = _ := Subtype.ext (hR.symm.trans hQ)
 
-theorem s17_neck_scale_le_two_static (R : GeometricCutoffRecord H i p)
+theorem neck_scale_le_two_mul_static (R : GeometricCutoffRecord H i p)
     (Q : GeometricCutoffRecord H i q) (b : (H.event i).RetainedBoundaryIndex)
     (hδ : Q.delta b.1.1 ≤ 1 / 8646) :
     (Q.neck b.1.1).scale ≤ 2 * (R.static b).neck.scale := by
@@ -54,7 +54,7 @@ theorem s17_neck_scale_le_two_static (R : GeometricCutoffRecord H i p)
   have hδpos := Q.delta_pos b.1.1
   have hinv : 1 ≤ (Q.delta b.1.1)⁻¹ := (one_le_inv₀ hδpos).2 (by linarith)
   have hx : (⟨((R.static b).neck.sphereMark, if b.1.2 then (1 : ℝ) else -1),
-      Q.tube_in_buffer b.1.1 ((R.static b).neck.sphereMark, ⟨_, s17_sign_mem b.1.2⟩)⟩ :
+      Q.tube_in_buffer b.1.1 ((R.static b).neck.sphereMark, ⟨_, sign_mem_Icc b.1.2⟩)⟩ :
         neckBuffer (Q.delta b.1.1)) ∈ neckClosedTest (Q.delta b.1.1) := by
     change -(Q.delta b.1.1)⁻¹ ≤ (if b.1.2 then (1 : ℝ) else -1) ∧
       (if b.1.2 then (1 : ℝ) else -1) ≤ (Q.delta b.1.1)⁻¹
@@ -63,8 +63,8 @@ theorem s17_neck_scale_le_two_static (R : GeometricCutoffRecord H i p)
   have hlow := (Q.neck b.1.1).scalar_lower hk hδ hx
   have hchart := (Q.neck b.1.1).metricScalarAt_chart
     ⟨((R.static b).neck.sphereMark, if b.1.2 then (1 : ℝ) else -1),
-      Q.tube_in_buffer b.1.1 ((R.static b).neck.sphereMark, ⟨_, s17_sign_mem b.1.2⟩)⟩
-  rw [metricScalarAt_scaleMetric, ← s17_static_center_eq R Q b,
+      Q.tube_in_buffer b.1.1 ((R.static b).neck.sphereMark, ⟨_, sign_mem_Icc b.1.2⟩)⟩
+  rw [metricScalarAt_scaleMetric, ← static_neck_center_eq R Q b,
     ← (R.static b).neck.scale_scalar] at hchart
   have hpos := (Q.neck b.1.1).scale_pos
   have hS : (R.static b).neck.scale =
@@ -85,7 +85,7 @@ theorem compatibleCapsSupply_of_eventDelta {P : OrientedThreeStage.{u}} {g : P.M
   let i : Fin (F.tower.history (sliceIndexR F s)).eventCount :=
     Fin.castLE (Nat.le_of_lt_succ k.isLt) j
   refine ⟨sliceIndexR F s, i, b, rfl, ?_⟩
-  have hQ := s17_neck_scale_le_two_static R
+  have hQ := neck_scale_le_two_mul_static R
     ((F.tower.history (sliceIndexR F s)).geometricCutoffRecordOfPrefix k (i := j)
       (records _ i)) b (((records _ i).delta_le b.1.1).trans (hδ _ i))
   exact ((records _ i).scale_eq b.1.1).symm.trans_le hQ
