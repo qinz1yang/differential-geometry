@@ -8011,7 +8011,6 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.Eve
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.EventualCurvatureBounds
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.FiniteCheegerGromovLimitExistence
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.LConsMergeNoncompact
-public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.LConsMergeNoncompactApplications
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.LimitChartData
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.LimitChartGlue
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.LocalDiffeomorph
@@ -8021,7 +8020,6 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.Ori
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.OrientedSplittingLimitMerge
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.QuasiInverse
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.SmoothComparisonMaps
-public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.SmoothComparisonMapsApplications
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.SplittingLimitMerge
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.StageComparison
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.ApproximateIsometries
