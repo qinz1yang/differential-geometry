@@ -6419,7 +6419,6 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplitt
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingProductCoordinates
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingTaylor
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarVerticalAcceleration
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarEmbedding
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarHeight
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarProduct
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarSublevel

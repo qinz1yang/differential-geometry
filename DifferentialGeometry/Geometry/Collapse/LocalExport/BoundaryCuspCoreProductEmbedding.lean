@@ -1,6 +1,10 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarEmbedding
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarProduct
+public import DifferentialGeometry.Topology.Ehresmann.Interval
+public import DifferentialGeometry.Topology.Embedding.CrossModelInstances
+public import DifferentialGeometry.Topology.Embedding.Diffeomorph
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.BoundarySublevelProductEmbedding
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreOnChain
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateParts
 
