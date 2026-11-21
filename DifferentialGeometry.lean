@@ -17658,6 +17658,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Neck
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NontrivialCutSelection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NormalizedNeckDatumOrder
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ObservationTower
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ObservationTower.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.OpenCoreSubmanifold
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ParabolicTerminalBallAlternative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ParabolicTerminalBallFlow
