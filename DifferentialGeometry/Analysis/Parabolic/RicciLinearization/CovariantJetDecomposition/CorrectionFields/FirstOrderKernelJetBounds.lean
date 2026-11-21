@@ -171,25 +171,4 @@ theorem firstOrderKernel_jet_bound_background
             ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) := by
         rw [Finset.sum_mul]
 
-theorem firstOrderKernel_jet_bound
-    (g : SmoothRiemannianMetric I M) :
-    ∃ Kk : ℕ → ℝ, (∀ i, 0 ≤ Kk i) ∧
-      ∀ (T : SmoothCcTensor g 0 2)
-        (_hT : ∀ (x : M) (u v : TangentSpace I x),
-          ccTensorBilin (I := I) g T x u v =
-            ccTensorBilin (I := I) g T x v u)
-        {δ : ℝ} (_hδ0 : 0 ≤ δ) (_hδ_le : δ ≤ 1 / 3)
-        (hδg : gFibreOpBound (I := I) (M := M) g
-          (ccTensorBilinSymm (I := I) g T) δ)
-        (hδZ : gFibreOpBound (I := I) (M := M) g
-          (ccTensorBilinSymm (I := I) g
-            (0 : SmoothCcTensor g 0 2)) δ)
-        (i : ℕ) (s : ℝ), s ∈ Set.Icc (0 : ℝ) 1 →
-        covariantJetNormSq (I := I) (M := M) g i
-            (ricciDeTurckRemainderFirstOrderCoefficient (I := I) (M := M) g g T
-              (0 : SmoothCcTensor g 0 2) hδg hδZ s) ≤
-          Kk i * (1 + ∑ j ∈ Finset.range (i + 2),
-            ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) :=
-  firstOrderKernel_jet_bound_background (I := I) (M := M) g g
-
 end DifferentialGeometry.Analysis.Parabolic.TensorSpectral
