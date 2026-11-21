@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Curvature.ContractionCovariantLeibnizBounds
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Curvature.ContractionLeibnizGrid
 
 @[expose] public section
 
@@ -30,6 +30,24 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 variable [CompleteSpace E]
+
+theorem exists_riemannianFiberNormSq_iteratedCovGrad_curvatureContraction_kappaGrid_le
+    (g : SmoothRiemannianMetric I M) (s : ℕ)
+    {X Y : Π b : M, TangentSpace I b}
+    (hX : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% X))
+    (hY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Y)) :
+    ∃ kappa : ℕ → ℕ → ℝ, (∀ p r, 0 ≤ kappa p r) ∧
+      ∀ (Z : SmoothCcTensor g 0 s) (j : ℕ) (x : M),
+        riemannianFiberNormSq (I := I) (M := M) g 0 (s + j) x
+            ((iteratedCovGrad g 0 s j
+              (curvatureContraction (I := I) (M := M) g s Z hX hY)).toSection
+              x) ≤
+          (4 : ℝ) ^ j * gridWindowSum kappa 0 s j *
+            ∑ q ∈ Finset.range (j + 1),
+              riemannianFiberNormSq (I := I) (M := M) g 0 (s + q) x
+                ((iteratedCovGrad g 0 s q Z).toSection x) :=
+  exists_riemannianFiberNormSq_iteratedCovGrad_curvatureContraction_kappaGrid_le_of_construction
+    (I := I) (M := M) g hX hY s
 
 theorem exists_riemannianFiberNormSq_iteratedCovGrad_curvatureContraction_grid_le
     (g : SmoothRiemannianMetric I M) (s : ℕ)
