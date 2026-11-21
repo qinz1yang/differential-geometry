@@ -33,11 +33,6 @@ section CompactBound
 
 variable [CompactSpace M]
 
-private lemma tsupport_chartAtlasPOU_isCompact (α : M) :
-    IsCompact (tsupport (fun x : M =>
-      ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)) :=
-  isClosed_tsupport _ |>.isCompact
-
 theorem exists_chartInvGramMatrix_l1Sum_sup_on_pouTsupport
     (g : SmoothRiemannianMetric I M) (α : M) :
     ∃ M_Ginv : ℝ, 0 ≤ M_Ginv ∧
@@ -48,7 +43,7 @@ theorem exists_chartInvGramMatrix_l1Sum_sup_on_pouTsupport
   set K : Set M := tsupport (fun x : M =>
       ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) with hK
   have hK_compact : IsCompact K :=
-    tsupport_chartAtlasPOU_isCompact (I := I) (M := M) α
+    (isClosed_tsupport _).isCompact
   have hK_subset : K ⊆ (chartAt H α).source :=
     Sobolev.HebeyBlock.tsupport_chartAtlasPOU_subset_chartAt_source (I := I) (M := M) α
   have h_cont : ContinuousOn
@@ -400,7 +395,7 @@ theorem exists_sum_sq_partialDeriv_scalarOnE_chartAtlasPOU_sup
   set K : Set M := tsupport (fun x : M =>
       ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) with hK_def
   have hK_compact : IsCompact K :=
-    tsupport_chartAtlasPOU_isCompact (I := I) (M := M) α
+    (isClosed_tsupport _).isCompact
   have hK_subset_chartSource : K ⊆ (chartAt H α).source :=
     Sobolev.HebeyBlock.tsupport_chartAtlasPOU_subset_chartAt_source (I := I) (M := M) α
   have hK_subset_extSource : K ⊆ (extChartAt I α).source := by
