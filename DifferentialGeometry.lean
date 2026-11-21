@@ -29876,7 +29876,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.SeamPairing
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.AngularTransport
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Collar
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.CollarAbsorption
-public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Connected
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.ConnectedSum
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.ConnectedSumCommutation
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.ConnectedSumLocalMaps
