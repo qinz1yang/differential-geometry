@@ -35,10 +35,6 @@ local notation "Cylinder" => SphereTwo × ℝ
 local notation "CI" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
 local notation "gS" => roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)
 
-private local instance lineCylinderSpherePathConnected : PathConnectedSpace SphereTwo := by
-  exact isPathConnected_iff_pathConnectedSpace.mp
-    (isPathConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp)) 0 (by norm_num))
-
 universe u uE uH
 
 section General
