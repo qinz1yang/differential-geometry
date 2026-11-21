@@ -511,7 +511,6 @@ public import DifferentialGeometry.Analysis.Calculus.Inverse.TransverseImmersion
 public import DifferentialGeometry.Analysis.Calculus.Inverse.TransversePlanes
 public import DifferentialGeometry.Analysis.Calculus.Inverse.TwoMapCommonProjection
 public import DifferentialGeometry.Analysis.Calculus.Inverse.UniformCovering
-public import DifferentialGeometry.Analysis.Calculus.Inverse.UniformCurveInjectivity
 public import DifferentialGeometry.Analysis.Calculus.Inverse.UniformInverse
 public import DifferentialGeometry.Analysis.Calculus.Inverse.Univalent
 public import DifferentialGeometry.Analysis.Calculus.Inverse.VectorParameterizedInverse
@@ -3078,7 +3077,6 @@ public import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantOutsideCompa
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantSegmentFlow
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.FlowSupport
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.IdentityTangentGerm
-public import DifferentialGeometry.Analysis.ODE.Flow.Planar.InvariantDiskFlow
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.LeftEdgeCoordinates
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.LineCoverScaleEstimate
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.LinearGermRealization
