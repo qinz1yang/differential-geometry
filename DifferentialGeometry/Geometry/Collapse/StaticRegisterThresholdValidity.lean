@@ -143,21 +143,6 @@ theorem standing_on_model (hv : PartialClosedStaticThresholdValidity K A Wseq gs
   rw [M.curvatureDerivativeNorm_eq, M.firstVolumeScale_eq]
   exact h2 v hv0 hvc hvH C hC hCH k hk (M.ψ y) hy
 
-theorem β_three_le (hv : PartialClosedStaticThresholdValidity K A Wseq gseq D T)
-    (R : ClosedStaticRegister D T) : R.β 3 ≤ threeSplittingExclusionThreshold.{0, 0} := by
-  rw [ClosedStaticRegister.β_three]
-  exact (R.later.β₃_lt.trans_le hv.threshold_le_threeSplittingExclusionThreshold).le
-
-theorem Ξ_dyadic (hv : PartialClosedStaticThresholdValidity K A Wseq gseq D T)
-    (st : ClosedStage D) (j : Fin 3) : ∃ n : ℕ, D.Ξ j (st.Γ j) = (1 / 2 : ℝ) ^ (n + 4) :=
-  (hv.Ξ_range st j).1
-
-theorem vStar_eq (hv : PartialClosedStaticThresholdValidity K A Wseq gseq D T)
-    (R : ClosedStaticRegister D T) :
-    closedStaticVStar T R.later.scale = R.later.scale.w / (2 * (1 + 2 * R.later.scale.Λ⁻¹) ^ 3) /
-      (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) := by
-  rw [closedStaticVStar, hv.I₁_eq, closedWPrime]
-
 end PartialClosedStaticThresholdValidity
 
 end DifferentialGeometry.Geometry.Collapse
