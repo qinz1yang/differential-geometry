@@ -12751,7 +12751,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoverRegular
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossSlab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossSlabCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossSlabProtection
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Crossing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossingDepthExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossingDepthTracedRegion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossingEventTimeSequenceExclusion
@@ -12945,7 +12944,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensi
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionHalfDepth
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionLocal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionLocalSeparation
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionNoShortcut
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionResiduals
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionTowerGuarded
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionTowerGuardedConditional

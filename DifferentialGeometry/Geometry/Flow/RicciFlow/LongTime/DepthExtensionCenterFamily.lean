@@ -1,11 +1,347 @@
 module
 
 public import DifferentialGeometry.Analysis.Estimates.FilterBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Crossing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitStayEstimate
 public import DifferentialGeometry.Analysis.Calculus.FiniteMonotone
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.SurgeryNoShortcut
+public import DifferentialGeometry.Analysis.Calculus.Asymptotics
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.Protection
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstFailingSlab
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CenterHistoryDistance
 
 @[expose] public section
+
+section
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Filter
+open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open scoped NNReal Topology Manifold ContDiff ENNReal
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+
+universe u
+
+namespace ObservedHistory
+
+theorem hgood_center_transport {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
+    (H : ObservedHistory.{u}) (Tn aSeed s t : Icc (0 : ℝ) H.horizon)
+    (haT : aSeed ≤ Tn) (hsT : s ≤ Tn) (has : aSeed ≤ s) (hat : aSeed ≤ t) (hts : t ≤ s)
+    (p : (H.stageAt Tn).Carrier)
+    (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage Tn)
+      (H.activeStage_mono haT) p)
+    (w : (H.stageAt s).Carrier) (y : (H.stageAt t).Carrier) {R Λ L δ : ℝ}
+    (hδ : 0 ≤ δ) (hL : 0 ≤ L)
+    (hgood : ∀ (v : Icc (0 : ℝ) H.horizon) (hav : aSeed ≤ v) (hvs : v ≤ s),
+      (s : ℝ) - Λ ^ 2 / R ≤ (v : ℝ) →
+      ∀ z : (H.stageAt v).Carrier,
+        riemannianEDistOf (H.stageMetric (H.activeStage v) v)
+            (seedTrace.point (H.activeStage v) (H.activeStage_mono hav)
+              (H.activeStage_mono (hvs.trans hsT))) z ≤
+          riemannianEDistOf (H.stageMetric (H.activeStage s) s)
+              (seedTrace.point (H.activeStage s) (H.activeStage_mono has)
+                (H.activeStage_mono hsT)) w +
+            ENNReal.ofReal (Λ / Real.sqrt R) →
+        4 * R ≤ metricScalarAt (H.stageMetric (H.activeStage v) v) z →
+        H.HasSpatialCanonicalTimeControl eps C1' C2' Ctime' v z)
+    (hcomp : riemannianEDistOf (H.stageMetric (H.activeStage t) t)
+        (seedTrace.point (H.activeStage t) (H.activeStage_mono hat)
+          (H.activeStage_mono (hts.trans hsT))) y ≤
+      riemannianEDistOf (H.stageMetric (H.activeStage s) s)
+          (seedTrace.point (H.activeStage s) (H.activeStage_mono has)
+            (H.activeStage_mono hsT)) w +
+        ENNReal.ofReal (δ / Real.sqrt R))
+    (hwinL : (s : ℝ) - Λ ^ 2 / R ≤ (t : ℝ) - L ^ 2 / R) (hLδ : L + δ ≤ Λ) :
+    ∀ (v : Icc (0 : ℝ) H.horizon) (hav : aSeed ≤ v) (hvt : v ≤ t),
+      (t : ℝ) - L ^ 2 / R ≤ (v : ℝ) →
+      ∀ z : (H.stageAt v).Carrier,
+        riemannianEDistOf (H.stageMetric (H.activeStage v) v)
+            (seedTrace.point (H.activeStage v) (H.activeStage_mono hav)
+              (H.activeStage_mono (hvt.trans (hts.trans hsT)))) z ≤
+          riemannianEDistOf (H.stageMetric (H.activeStage t) t)
+              (seedTrace.point (H.activeStage t) (H.activeStage_mono hat)
+                (H.activeStage_mono (hts.trans hsT))) y +
+            ENNReal.ofReal (L / Real.sqrt R) →
+        4 * R ≤ metricScalarAt (H.stageMetric (H.activeStage v) v) z →
+        H.HasSpatialCanonicalTimeControl eps C1' C2' Ctime' v z := by
+  intro v hav hvt hvw z hd hz
+  refine hgood v hav (hvt.trans hts) (by linarith) z ?_ hz
+  have hsum : ENNReal.ofReal (δ / Real.sqrt R) + ENNReal.ofReal (L / Real.sqrt R) ≤
+      ENNReal.ofReal (Λ / Real.sqrt R) := by
+    rw [← ENNReal.ofReal_add (div_nonneg hδ (Real.sqrt_nonneg R))
+      (div_nonneg hL (Real.sqrt_nonneg R)), ← add_div]
+    apply ENNReal.ofReal_le_ofReal
+    exact div_le_div_of_nonneg_right (by linarith) (Real.sqrt_nonneg R)
+  calc _ ≤ _ := hd
+    _ ≤ (riemannianEDistOf (H.stageMetric (H.activeStage s) s)
+          (seedTrace.point (H.activeStage s) (H.activeStage_mono has)
+            (H.activeStage_mono hsT)) w + ENNReal.ofReal (δ / Real.sqrt R)) +
+          ENNReal.ofReal (L / Real.sqrt R) := add_le_add hcomp le_rfl
+    _ = riemannianEDistOf (H.stageMetric (H.activeStage s) s)
+          (seedTrace.point (H.activeStage s) (H.activeStage_mono has)
+            (H.activeStage_mono hsT)) w +
+          (ENNReal.ofReal (δ / Real.sqrt R) + ENNReal.ofReal (L / Real.sqrt R)) := add_assoc _ _ _
+    _ ≤ _ := add_le_add le_rfl hsum
+
+theorem hgood_center_transport_seq {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
+    (H : ℕ → ObservedHistory.{u}) (Tn aSeed s t : ∀ n, Icc (0 : ℝ) (H n).horizon)
+    (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, s n ≤ Tn n) (has : ∀ n, aSeed n ≤ s n)
+    (hat : ∀ n, aSeed n ≤ t n) (hts : ∀ n, t n ≤ s n)
+    (p : ∀ n, ((H n).stageAt (Tn n)).Carrier)
+    (seedTrace : ∀ n, BackwardPointTrace (H n) ((H n).activeStage (aSeed n))
+      ((H n).activeStage (Tn n)) ((H n).activeStage_mono (haT n)) (p n))
+    (w : ∀ n, ((H n).stageAt (s n)).Carrier) (y : ∀ n, ((H n).stageAt (t n)).Carrier)
+    {R Λ : ℕ → ℝ} (hR : ∀ n, 0 < R n) (hΛ : ∀ n, 2 ≤ Λ n)
+    (hclose : ∀ n, (s n : ℝ) - t n ≤ 1 / R n)
+    (hgood : ∀ n, ∀ (v : Icc (0 : ℝ) (H n).horizon) (hav : aSeed n ≤ v) (hvs : v ≤ s n),
+      (s n : ℝ) - Λ n ^ 2 / R n ≤ (v : ℝ) →
+      ∀ z : ((H n).stageAt v).Carrier,
+        riemannianEDistOf ((H n).stageMetric ((H n).activeStage v) v)
+            ((seedTrace n).point ((H n).activeStage v) ((H n).activeStage_mono hav)
+              ((H n).activeStage_mono (hvs.trans (hsT n)))) z ≤
+          riemannianEDistOf ((H n).stageMetric ((H n).activeStage (s n)) (s n))
+              ((seedTrace n).point ((H n).activeStage (s n)) ((H n).activeStage_mono (has n))
+                ((H n).activeStage_mono (hsT n))) (w n) +
+            ENNReal.ofReal (Λ n / Real.sqrt (R n)) →
+        4 * R n ≤ metricScalarAt ((H n).stageMetric ((H n).activeStage v) v) z →
+        (H n).HasSpatialCanonicalTimeControl eps C1' C2' Ctime' v z)
+    (hcomp : ∀ n, riemannianEDistOf ((H n).stageMetric ((H n).activeStage (t n)) (t n))
+        ((seedTrace n).point ((H n).activeStage (t n)) ((H n).activeStage_mono (hat n))
+          ((H n).activeStage_mono ((hts n).trans (hsT n)))) (y n) ≤
+      riemannianEDistOf ((H n).stageMetric ((H n).activeStage (s n)) (s n))
+          ((seedTrace n).point ((H n).activeStage (s n)) ((H n).activeStage_mono (has n))
+            ((H n).activeStage_mono (hsT n))) (w n) +
+        ENNReal.ofReal (1 / Real.sqrt (R n))) :
+    ∀ n, ∀ (v : Icc (0 : ℝ) (H n).horizon) (hav : aSeed n ≤ v) (hvt : v ≤ t n),
+      (t n : ℝ) - (Λ n - 2) ^ 2 / R n ≤ (v : ℝ) →
+      ∀ z : ((H n).stageAt v).Carrier,
+        riemannianEDistOf ((H n).stageMetric ((H n).activeStage v) v)
+            ((seedTrace n).point ((H n).activeStage v) ((H n).activeStage_mono hav)
+              ((H n).activeStage_mono (hvt.trans ((hts n).trans (hsT n))))) z ≤
+          riemannianEDistOf ((H n).stageMetric ((H n).activeStage (t n)) (t n))
+              ((seedTrace n).point ((H n).activeStage (t n)) ((H n).activeStage_mono (hat n))
+                ((H n).activeStage_mono ((hts n).trans (hsT n)))) (y n) +
+            ENNReal.ofReal ((Λ n - 2) / Real.sqrt (R n)) →
+        4 * R n ≤ metricScalarAt ((H n).stageMetric ((H n).activeStage v) v) z →
+        (H n).HasSpatialCanonicalTimeControl eps C1' C2' Ctime' v z := by
+  intro n
+  have hΛn := hΛ n
+  have hRn := hR n
+  have hwinL : (s n : ℝ) - Λ n ^ 2 / R n ≤ (t n : ℝ) - (Λ n - 2) ^ 2 / R n := by
+    have h1 : (Λ n - 2) ^ 2 / R n + 1 / R n ≤ Λ n ^ 2 / R n := by
+      rw [← add_div]
+      apply div_le_div_of_nonneg_right _ hRn.le
+      nlinarith
+    linarith [hclose n]
+  exact hgood_center_transport (H n) (Tn n) (aSeed n) (s n) (t n) (haT n) (hsT n) (has n)
+    (hat n) (hts n) (p n) (seedTrace n) (w n) (y n) zero_le_one (by linarith) (hgood n)
+    (hcomp n) hwinL (by linarith)
+
+theorem hcomp_event_of_noShortcut (H : ObservedHistory.{u}) (e : Fin H.eventCount)
+    {first last : Fin (H.eventCount + 1)} {hle : first ≤ last} {endpoint : (H.stage last).Carrier}
+    (A : BackwardPointTrace H first last hle endpoint)
+    (hf : first ≤ e.castSucc) (hl : e.succ ≤ last)
+    {fixed : StaticCapScaffold} {Dc εc : ℝ} {mc : ℕ}
+    (S : ∀ b : (H.event e).RetainedBoundaryIndex,
+      (H.event e).PresentedStaticCap fixed Dc mc εc b)
+    (hOld : (H.event e).old = (H.event e).transition.trace.retainedCore)
+    (hcanonical : ∀ b, (S b).hasCanonicalWindow) (hε : εc ≤ 1 / 2)
+    (hD : StandardCap.transitionEnd + 10 < Dc)
+    {ym : (H.stage e.castSucc).Carrier} {yp : (H.stage e.succ).Carrier}
+    (hy : (H.event e).RegularCrossing ym yp)
+    (hseedprot : ∀ b, A.point e.succ (hf.trans (Fin.castSucc_lt_succ (i := e)).le) hl ∉
+      (S b).window '' {x : standardCapWindow Dc | ‖x.val‖ ≤ StandardCap.transitionEnd + 10})
+    (hyprot : ∀ b, yp ∉ (S b).window ''
+      {x : standardCapWindow Dc | ‖x.val‖ ≤ StandardCap.transitionEnd + 10})
+    {δ : ℝ} (hδ : 0 < δ) :
+    ∀ᶠ t in 𝓝[<] H.time e.succ,
+      riemannianEDistOf (H.stageMetric e.castSucc t)
+          (A.point e.castSucc hf ((Fin.castSucc_lt_succ (i := e)).le.trans hl)) ym ≤
+        riemannianEDistOf (H.stageMetric e.succ (H.time e.succ))
+            (A.point e.succ (hf.trans (Fin.castSucc_lt_succ (i := e)).le) hl) yp +
+          ENNReal.ofReal δ :=
+  H.surgery_no_shortcut e S hOld hcanonical hε hD (A.crossing e hf hl) hy hseedprot hyprot hδ
+
+end ObservedHistory
+
+end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end
+end
+
+section
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Filter
+open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open scoped NNReal Topology Manifold ContDiff ENNReal
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+
+universe u
+
+theorem edist_activeStage_eq (H : ObservedHistory.{u})
+    {first last : Fin (H.eventCount + 1)} {hle : first ≤ last} {endpoint : (H.stage last).Carrier}
+    (A : BackwardPointTrace H first last hle endpoint) (t : Icc (0 : ℝ) H.horizon)
+    (k : Fin (H.eventCount + 1)) (hk : H.activeStage t = k)
+    (h1 : first ≤ H.activeStage t) (h2 : H.activeStage t ≤ last) (h1' : first ≤ k) (h2' : k ≤ last)
+    (y : (H.stageAt t).Carrier) (y' : (H.stage k).Carrier) (hy : HEq y y') :
+    riemannianEDistOf (H.stageMetric (H.activeStage t) t) (A.point (H.activeStage t) h1 h2) y =
+      riemannianEDistOf (H.stageMetric k t) (A.point k h1' h2') y' := by
+  suffices key : ∀ (j : Fin (H.eventCount + 1)) (hj : j = k) (g1 : first ≤ j) (g2 : j ≤ last)
+      (z : (H.stage j).Carrier), HEq z y' →
+      riemannianEDistOf (H.stageMetric j t) (A.point j g1 g2) z =
+        riemannianEDistOf (H.stageMetric k t) (A.point k h1' h2') y' from
+    key (H.activeStage t) hk h1 h2 y hy
+  intro j hj g1 g2 z hz
+  subst hj
+  obtain rfl := eq_of_heq hz
+  rfl
+
+theorem prot_of_scalar_lt :
+    ∃ ε₀ : ℝ, 0 < ε₀ ∧
+      ∀ {H : ObservedHistory.{u}} {e : Fin H.eventCount} {q : CutoffParameters}
+        (R : GeometricCutoffRecord H e q), q.modelAccuracy ≤ ε₀ → 2 ≤ q.modelOrder →
+        (∀ b, (R.static b).hasCanonicalWindow) →
+        StandardCap.transitionEnd + 10 < q.modelRadius →
+        ∀ z : (H.stage e.succ).Carrier,
+          (∀ b, metricScalarAt (H.event e).outputMetric z < (R.static b).neck.scale / 2) →
+          ∀ b, z ∉ (R.static b).window ''
+            {x : standardCapWindow q.modelRadius | ‖x.val‖ ≤ StandardCap.transitionEnd + 10} := by
+  obtain ⟨ε₀, hε₀, h⟩ := exists_not_ageZeroCapPoint_of_scalar_lt.{u}
+  refine ⟨ε₀, hε₀, ?_⟩
+  intro H e q R hacc hm hcan hDm z hz b
+  have hD : StandardCap.transitionEnd + 9 < q.modelRadius - 1 := by linarith
+  have hD1 : q.modelRadius - 1 + 1 ≤ q.modelRadius := by linarith
+  exact not_mem_capWindow_inner_of_not_ageZero R hD (h R hacc hm hcan hD1 z hz) b
+
+theorem scalar_lt_half_scale_of_sep {a C R scal S : ℝ}
+    (hsep : 2 * max a (C * R) < S) (hz : scal ≤ C * R) : scal < S / 2 := by
+  have := le_max_right a (C * R)
+  linarith
+
+theorem scalar_lt_half_scale_of_sep_seed {a C R scal S : ℝ}
+    (hsep : 2 * max a (C * R) < S) (hz : scal ≤ a) : scal < S / 2 := by
+  have := le_max_left a (C * R)
+  linarith
+
+theorem hcomp_event_of_records :
+    ∃ ε₀ : ℝ, 0 < ε₀ ∧
+    ∀ (H : ObservedHistory.{u}) (e : Fin H.eventCount) {q : CutoffParameters}
+      (R : GeometricCutoffRecord H e q)
+      {first last : Fin (H.eventCount + 1)} {hle : first ≤ last}
+      {endpoint : (H.stage last).Carrier}
+      (A : BackwardPointTrace H first last hle endpoint)
+      (hf : first ≤ e.castSucc) (hl : e.succ ≤ last),
+      (H.event e).old = (H.event e).transition.trace.retainedCore →
+      (∀ b, (R.static b).hasCanonicalWindow) →
+      q.modelAccuracy ≤ ε₀ → 2 ≤ q.modelOrder → StandardCap.transitionEnd + 10 < q.modelRadius →
+      ∀ {ym : (H.stage e.castSucc).Carrier} {yp : (H.stage e.succ).Carrier},
+      (H.event e).RegularCrossing ym yp →
+      (∀ b, metricScalarAt (H.event e).outputMetric
+          (A.point e.succ (hf.trans (Fin.castSucc_lt_succ (i := e)).le) hl) <
+        (R.static b).neck.scale / 2) →
+      (∀ b, metricScalarAt (H.event e).outputMetric yp < (R.static b).neck.scale / 2) →
+      ∀ {δ : ℝ}, 0 < δ →
+      ∀ᶠ t in 𝓝[<] H.time e.succ,
+        riemannianEDistOf (H.stageMetric e.castSucc t)
+            (A.point e.castSucc hf ((Fin.castSucc_lt_succ (i := e)).le.trans hl)) ym ≤
+          riemannianEDistOf (H.stageMetric e.succ (H.time e.succ))
+              (A.point e.succ (hf.trans (Fin.castSucc_lt_succ (i := e)).le) hl) yp +
+            ENNReal.ofReal δ := by
+  obtain ⟨ε₁, hε₁, hprot⟩ := prot_of_scalar_lt.{u}
+  refine ⟨min ε₁ (1 / 2), lt_min hε₁ (by norm_num), ?_⟩
+  intro H e q R first last hle endpoint A hf hl hOld hcan hacc hm hDm ym yp hy hseed hyp δ hδ
+  have hacc₁ : q.modelAccuracy ≤ ε₁ := hacc.trans (min_le_left _ _)
+  have hacc₂ : q.modelAccuracy ≤ 1 / 2 := hacc.trans (min_le_right _ _)
+  exact ObservedHistory.hcomp_event_of_noShortcut H e A hf hl R.static hOld hcan hacc₂ hDm hy
+    (hprot R hacc₁ hm hcan hDm _ hseed) (hprot R hacc₁ hm hcan hDm _ hyp) hδ
+
+theorem hcomp_activeStage_of_event (K : RetainedCoreHistory.{u}) (e : Fin K.eventCount)
+    {Tn aSeed : Icc (0 : ℝ) K.toHistory.horizon} (haT : aSeed ≤ Tn)
+    {p : (K.toHistory.stageAt Tn).Carrier}
+    (seedTrace : BackwardPointTrace K.toHistory (K.toHistory.activeStage aSeed)
+      (K.toHistory.activeStage Tn) (K.toHistory.activeStage_mono haT) p)
+    (s t : Icc (0 : ℝ) K.toHistory.horizon) (hs : (s : ℝ) = K.time e.succ)
+    (ht : (t : ℝ) ∈ Ioo (K.time e.castSucc) (K.time e.succ))
+    (hat : aSeed ≤ t) (hts : t ≤ s) (hsT : s ≤ Tn) (has : aSeed ≤ s)
+    (hf : K.toHistory.activeStage aSeed ≤ e.castSucc) (hl : e.succ ≤ K.toHistory.activeStage Tn)
+    (w : (K.toHistory.stageAt s).Carrier) (y : (K.toHistory.stageAt t).Carrier)
+    (wp : (K.toHistory.stage e.succ).Carrier) (ym : (K.toHistory.stage e.castSucc).Carrier)
+    (hw : HEq w wp) (hy : HEq y ym) {d : ENNReal}
+    (hev : riemannianEDistOf (K.toHistory.stageMetric e.castSucc t)
+        (seedTrace.point e.castSucc hf ((Fin.castSucc_lt_succ (i := e)).le.trans hl)) ym ≤
+      riemannianEDistOf (K.toHistory.stageMetric e.succ (K.time e.succ))
+          (seedTrace.point e.succ (hf.trans (Fin.castSucc_lt_succ (i := e)).le) hl) wp + d) :
+    riemannianEDistOf (K.toHistory.stageMetric (K.toHistory.activeStage t) t)
+        (seedTrace.point (K.toHistory.activeStage t) (K.toHistory.activeStage_mono hat)
+          (K.toHistory.activeStage_mono (hts.trans hsT))) y ≤
+      riemannianEDistOf (K.toHistory.stageMetric (K.toHistory.activeStage s) s)
+          (seedTrace.point (K.toHistory.activeStage s) (K.toHistory.activeStage_mono has)
+            (K.toHistory.activeStage_mono hsT)) w + d := by
+  rw [edist_activeStage_eq K.toHistory seedTrace t e.castSucc
+      (RetainedCoreHistory.activeStage_eq_castSucc_of_mem (H := K) e t ht) _ _ hf
+      ((Fin.castSucc_lt_succ (i := e)).le.trans hl) y ym hy,
+    edist_activeStage_eq K.toHistory seedTrace s e.succ
+      (ObservedHistory.activeStage_eq_succ_of_time K.toHistory e s hs) _ _ (hf.trans (Fin.castSucc_lt_succ (i := e)).le) hl
+      w wp hw, hs]
+  exact hev
+
+theorem hcomp_R4_eventually :
+    ∃ ε₀ : ℝ, 0 < ε₀ ∧
+    ∀ (K : RetainedCoreHistory.{u}) (e : Fin K.eventCount) {q : CutoffParameters}
+      (R : GeometricCutoffRecord K.toHistory e q)
+      {Tn aSeed : Icc (0 : ℝ) K.toHistory.horizon} (haT : aSeed ≤ Tn)
+      {p : (K.toHistory.stageAt Tn).Carrier}
+      (seedTrace : BackwardPointTrace K.toHistory (K.toHistory.activeStage aSeed)
+        (K.toHistory.activeStage Tn) (K.toHistory.activeStage_mono haT) p)
+      (hf : K.toHistory.activeStage aSeed ≤ e.castSucc)
+      (hl : e.succ ≤ K.toHistory.activeStage Tn),
+      (K.toHistory.event e).old = (K.toHistory.event e).transition.trace.retainedCore →
+      (∀ b, (R.static b).hasCanonicalWindow) →
+      q.modelAccuracy ≤ ε₀ → 2 ≤ q.modelOrder → StandardCap.transitionEnd + 10 < q.modelRadius →
+      ∀ {ym : (K.toHistory.stage e.castSucc).Carrier} {wp : (K.toHistory.stage e.succ).Carrier},
+      (K.toHistory.event e).RegularCrossing ym wp →
+      (∀ b, metricScalarAt (K.toHistory.event e).outputMetric
+          (seedTrace.point e.succ (hf.trans (Fin.castSucc_lt_succ (i := e)).le) hl) <
+        (R.static b).neck.scale / 2) →
+      (∀ b, metricScalarAt (K.toHistory.event e).outputMetric wp < (R.static b).neck.scale / 2) →
+      ∀ {δ : ℝ}, 0 < δ →
+      ∀ (s : Icc (0 : ℝ) K.toHistory.horizon), (s : ℝ) = K.time e.succ → ∀ (hsT : s ≤ Tn)
+        (has : aSeed ≤ s) (w : (K.toHistory.stageAt s).Carrier), HEq w wp →
+      ∀ᶠ t' in 𝓝[<] K.time e.succ, ∀ (t : Icc (0 : ℝ) K.toHistory.horizon), (t : ℝ) = t' →
+        ∀ (hat : aSeed ≤ t) (hts : t ≤ s) (y : (K.toHistory.stageAt t).Carrier), HEq y ym →
+        riemannianEDistOf (K.toHistory.stageMetric (K.toHistory.activeStage t) t)
+            (seedTrace.point (K.toHistory.activeStage t) (K.toHistory.activeStage_mono hat)
+              (K.toHistory.activeStage_mono (hts.trans hsT))) y ≤
+          riemannianEDistOf (K.toHistory.stageMetric (K.toHistory.activeStage s) s)
+              (seedTrace.point (K.toHistory.activeStage s) (K.toHistory.activeStage_mono has)
+                (K.toHistory.activeStage_mono hsT)) w + ENNReal.ofReal δ := by
+  obtain ⟨ε₀, hε₀, h2⟩ := hcomp_event_of_records.{u}
+  refine ⟨ε₀, hε₀, ?_⟩
+  intro K e q R Tn aSeed haT p seedTrace hf hl hOld hcan hacc hm hDm ym wp hy hseed hwp δ hδ s hs
+    hsT has w hw
+  have hev := h2 K.toHistory e R seedTrace hf hl hOld hcan hacc hm hDm hy hseed hwp hδ
+  filter_upwards [hev, Ioo_mem_nhdsLT (K.time_strictMono (Fin.castSucc_lt_succ (i := e)))]
+    with t' ht' hmem t htt hat hts y hyy
+  subst htt
+  exact hcomp_activeStage_of_event K e haT seedTrace s t hs hmem hat hts hsT has hf hl w y
+    wp ym hw hyy ht'
+
+end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end
+end
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
