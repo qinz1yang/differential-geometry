@@ -26015,7 +26015,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LuneCell
 public import DifferentialGeometry.Topology.PiecewiseLinear.Manifold
 public import DifferentialGeometry.Topology.PiecewiseLinear.Manifold.Supported
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldApproximation
-public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldBallInclusion
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldCapping
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldComplement
