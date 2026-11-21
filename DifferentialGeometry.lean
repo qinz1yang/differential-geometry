@@ -171,7 +171,6 @@ public import DifferentialGeometry.Analysis.Calculus.Coordinates
 public import DifferentialGeometry.Analysis.Calculus.CovariantDerivative.BilinearLeibniz
 public import DifferentialGeometry.Analysis.Calculus.CovariantDerivative.HomFieldAction
 public import DifferentialGeometry.Analysis.Calculus.CovariantDerivative.OperatorApplication
-public import DifferentialGeometry.Analysis.Calculus.CriticalHolder
 public import DifferentialGeometry.Analysis.Calculus.CriticalImageDimension
 public import DifferentialGeometry.Analysis.Calculus.CriticalPointPerturbation
 public import DifferentialGeometry.Analysis.Calculus.Crossing.CurveCrossing
