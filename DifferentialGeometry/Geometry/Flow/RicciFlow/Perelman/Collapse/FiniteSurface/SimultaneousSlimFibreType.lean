@@ -2,7 +2,9 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface.SlimFibreTypeThresholdApplications
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelEmbeddingThreshold
-public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeSlabsWithCurvatureModulusAndUniformScaleThresholds
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCoordinatesWithUniformScaleThresholds
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeSlabs
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCollarsWithUniformScaleThresholds
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section

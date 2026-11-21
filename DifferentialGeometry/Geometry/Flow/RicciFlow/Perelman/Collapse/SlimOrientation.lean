@@ -2,7 +2,9 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface.SlimOrientationThreshold
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.NormalizedSequence
-public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeSlabsWithCurvatureModulusAndUniformScaleThresholds
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCoordinatesWithUniformScaleThresholds
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeSlabs
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCollarsWithUniformScaleThresholds
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import Mathlib.Topology.VectorBundle.Riemannian
