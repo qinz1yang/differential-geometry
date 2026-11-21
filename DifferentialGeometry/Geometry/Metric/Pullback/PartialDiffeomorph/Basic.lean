@@ -312,24 +312,6 @@ theorem PartialDiffeomorph.pullbackMetricOn_congr
 
 end PullbackMetricOn
 
-section SymmSymm
-
-theorem PartialDiffeomorph.symm_symm
-    {E₁ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
-    {H₁ : Type*} [TopologicalSpace H₁] {J₁ : ModelWithCorners ℝ E₁ H₁}
-    {E₂ : Type*} [NormedAddCommGroup E₂] [NormedSpace ℝ E₂]
-    {H₂ : Type*} [TopologicalSpace H₂] {J₂ : ModelWithCorners ℝ E₂ H₂}
-    {A : Type*} [TopologicalSpace A] [ChartedSpace H₁ A]
-    {B : Type*} [TopologicalSpace B] [ChartedSpace H₂ B]
-    (Φ : PartialDiffeomorph J₁ J₂ A B ∞) :
-    Φ.symm.symm = Φ := by
-  refine (PartialDiffeomorph.mk.injEq Φ.symm.symm.toPartialEquiv _ _ _ _
-    Φ.toPartialEquiv _ _ _ _).mpr ?_
-  rw [PartialDiffeomorph.symm_toPartialEquiv, PartialDiffeomorph.symm_toPartialEquiv,
-    PartialEquiv.symm_symm]
-
-end SymmSymm
-
 end DifferentialGeometry
 
 namespace DifferentialGeometry.Geometry.Neck
