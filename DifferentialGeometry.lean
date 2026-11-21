@@ -26789,7 +26789,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SphereDiskNeighborho
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphereGluing
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphereInclusion
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphereInnermostDisk
-public import DifferentialGeometry.Topology.PiecewiseLinear.SphereNesting
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphereReturnDisk
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphereReturnDiskDescent
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphereSchoenflies
