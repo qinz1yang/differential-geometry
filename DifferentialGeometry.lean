@@ -8877,7 +8877,6 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.SpatialNeckAmbientTo
 public import DifferentialGeometry.Geometry.Comparison.Soul.TubeDistance
 public import DifferentialGeometry.Geometry.Comparison.Soul.UniformCollarDirections
 public import DifferentialGeometry.Geometry.Comparison.SpatialNeckSeparation
-public import DifferentialGeometry.Geometry.Comparison.SphericalFourPointComparison
 public import DifferentialGeometry.Geometry.Comparison.SphericalModelAngle
 public import DifferentialGeometry.Geometry.Comparison.Splitting.AffineFlowIsometry
 public import DifferentialGeometry.Geometry.Comparison.Splitting.AffineFlowRegularity
