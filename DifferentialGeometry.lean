@@ -28139,7 +28139,6 @@ public import DifferentialGeometry.Topology.Surface.Recognition.TorusComponentNo
 public import DifferentialGeometry.Topology.ThreeManifold.AntipodalPresentation
 public import DifferentialGeometry.Topology.ThreeManifold.AntipodalProjection
 public import DifferentialGeometry.Topology.ThreeManifold.AntipodalQuotientBall
-public import DifferentialGeometry.Topology.ThreeManifold.AntipodalSphereBall
 public import DifferentialGeometry.Topology.ThreeManifold.BallCapTrim
 public import DifferentialGeometry.Topology.ThreeManifold.BallEmbeddingFamilyStraightening
 public import DifferentialGeometry.Topology.ThreeManifold.BallEmbeddingIsotopy
