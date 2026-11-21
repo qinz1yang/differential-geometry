@@ -14047,14 +14047,12 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularCross
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularCrossingMarginExtendedCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularCrossingMarginWitnessCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularCrossingScalar
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularEventTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularInterchange
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSlice
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSlice.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSliceMetric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSlicePinching
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSliceSupply
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularTraceExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularTracedRegionDepthReach
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularizedBadSequence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaleTrace

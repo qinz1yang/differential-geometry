@@ -9,13 +9,286 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionMonotonicity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileDefs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TowerParabolicSeed
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularTraceExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularTracedRegionDepthReach
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnlargedRmOfTracedTower
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionOfImprovedRm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegionalScalarCurvatureBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTraceRegularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventProtectedBalls
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedTerminalCompactness
+public import DifferentialGeometry.Geometry.Metric.Ball
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTraceCurvatureBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedStripBig
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OfSupplies
 
 @[expose] public section
+
+section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Riemannian
+  DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow
+open scoped Manifold ContDiff ENNReal
+
+namespace DifferentialGeometry.RicciFlow.LongTime
+
+universe u
+
+section helper
+
+open Filter
+open scoped _root_.Topology
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
+
+end helper
+
+theorem regEvent_of_outgoing {P Q : OrientedThreeStage.{u}} {s₀ s₁ : ℝ}
+    (E : MetricCutCapEvent P Q s₀ s₁) {p : P.Carrier} {q : Q.Carrier}
+    (hcross : E.RegularCrossing p q) {r : ℝ}
+    (hball : riemannianBallOf E.outputMetric q r ⊆ interior (range E.oldOutput)) :
+    RegEvent E p q r := by
+  have hcross0 := hcross
+  obtain ⟨z, -, hzp, -⟩ := hcross0
+  set p' : E.incoming.terminalRegularOpen := E.oldTerminal z
+  have hp'val : p'.val = p := (E.oldTerminal_eq z).trans hzp
+  have hc' : E.RegularCrossing p'.val q := hp'val ▸ hcross
+  obtain ⟨F, hsource, hp, hpq, -, hFcross, hmetric⟩ := hc'.exists_survivor_partialDiffeomorph E
+  have htarget : riemannianBallOf E.outputMetric q r ⊆ F.target := by
+    intro y hy
+    obtain ⟨x, hx⟩ := E.exists_terminal_regularCrossing_of_mem_interior_oldOutput y (hball hy)
+    have hxs : x ∈ F.source := by
+      rw [hsource]
+      obtain ⟨G, hGsource, hxG, _, _, _, _⟩ := hx.exists_survivor_partialDiffeomorph E
+      rw [hGsource] at hxG
+      exact hxG
+    have heq : F x = y := E.regularCrossing_right_unique (hFcross x hxs) hx
+    exact heq ▸ F.map_source hxs
+  have hinverse (y : Q.Carrier) (hy : y ∈ F.target) (v w : TangentSpace ThreeModel y) :
+      E.outputMetric.inner y v w = E.terminal.metric.inner (F.symm y)
+        (mfderiv ThreeModel ThreeModel F.symm y v) (mfderiv ThreeModel ThreeModel F.symm y w) :=
+    PartialDiffeomorph.inner_symm_of_inner E.terminal.metric E.outputMetric F (fun x hx v w => (hmetric x hx v w).symm)
+      hy v w
+  have hcenter : F.symm q = p' := by
+    rw [← hpq]
+    exact F.left_inv' hp
+  have himage : ∀ ρ : ℝ, 0 < ρ → ρ < r →
+      (F.symm : Q.Carrier → E.incoming.terminalRegularOpen) '' riemannianBallOf E.outputMetric q ρ =
+        riemannianBallOf E.terminal.metric p' ρ := by
+    intro ρ hρ hρr
+    have hr : 0 < r := hρ.trans hρr
+    have hρR : ρ < (ρ + r) / 2 := by linarith
+    have hRr : (ρ + r) / 2 < r := by linarith
+    have hcpt : IsCompact (riemannianClosedBallOf E.outputMetric q ((ρ + r) / 2)) :=
+      (isClosed_le (continuous_riemannianEDist E.outputMetric q) continuous_const).isCompact
+    have hsub : riemannianClosedBallOf E.outputMetric q ((ρ + r) / 2) ⊆ F.target :=
+      (riemannianClosedBallOf_subset_riemannianBallOf_of_lt E.outputMetric q hRr hr).trans htarget
+    rw [← hcenter]
+    exact DifferentialGeometry.PartialDiffeomorph.image_riemannianBall_eq_of_isometric_on_compact_ball
+      E.outputMetric E.terminal.metric F.symm q hρ hρR hcpt hsub
+      (fun y hy v => (hinverse y (hsub hy) v v).symm)
+  have hcrossF : ∀ y ∈ F.target, E.RegularCrossing (F.symm y).val y := by
+    intro y hy
+    have hc := hFcross (F.symm y) (F.map_target hy)
+    have h2 : F (F.symm y) = y := F.right_inv' hy
+    exact (congrArg (fun w => E.RegularCrossing (F.symm y).val w) h2).mp hc
+  refine ⟨p', hp'val, hball, fun ρ hρ hρr => ⟨fun w hw => ?_, fun y hy => ?_⟩, fun ρ hρ0 hρr => ?_⟩
+  · obtain ⟨ρ', hρ'0, hρ'ρ, hwρ'⟩ := DifferentialGeometry.Geometry.Metric.exists_lt_radius_of_mem_riemannianBall E.terminal.metric p' w hw
+    rw [← himage ρ' hρ'0 (hρ'ρ.trans_le hρr)] at hwρ'
+    obtain ⟨y, hy, rfl⟩ := hwρ'
+    have hyt : y ∈ F.target :=
+      htarget (DifferentialGeometry.riemannianBallOf_mono E.outputMetric q (hρ'ρ.trans_le hρr).le hy)
+    have hws : F.symm y ∈ F.source := F.map_target hyt
+    rw [hsource] at hws
+    exact ⟨hws, y, DifferentialGeometry.riemannianBallOf_mono E.outputMetric q hρ'ρ.le hy, hcrossF y hyt⟩
+  · obtain ⟨ρ', hρ'0, hρ'ρ, hyρ'⟩ := DifferentialGeometry.Geometry.Metric.exists_lt_radius_of_mem_riemannianBall E.outputMetric q y hy
+    have hyt : y ∈ F.target :=
+      htarget (DifferentialGeometry.riemannianBallOf_mono E.outputMetric q (hρ'ρ.trans_le hρr).le hyρ')
+    have hmem : F.symm y ∈ riemannianBallOf E.terminal.metric p' ρ' := by
+      rw [← himage ρ' hρ'0 (hρ'ρ.trans_le hρr)]
+      exact ⟨y, hyρ', rfl⟩
+    exact ⟨F.symm y, DifferentialGeometry.riemannianBallOf_mono E.terminal.metric p' hρ'ρ.le hmem, hcrossF y hyt⟩
+  · have hr : 0 < r := lt_of_le_of_lt hρ0 hρr
+    have hρR : ρ < (ρ + r) / 2 := by linarith
+    have hRr : (ρ + r) / 2 < r := by linarith
+    exact E.isCompact_terminal_closedBall_of_regularCrossing_of_output_buffer p' q hc' hρ0 hρR
+      ((riemannianClosedBallOf_subset_riemannianBallOf_of_lt E.outputMetric q hRr hr).trans hball)
+
+theorem reg_of_outgoing (N : ObservedHistory.{u}) {a u : Icc (0 : ℝ) N.horizon} (hau : a ≤ u)
+    {x : (N.stageAt u).Carrier}
+    (X : BackwardPointTrace N (N.activeStage a) (N.activeStage u) (N.activeStage_mono hau) x)
+    {r : ℝ}
+    (hsec : ∀ (v : Icc (0 : ℝ) N.horizon) (hav : a ≤ v) (hvu : v ≤ u),
+      ∀ q ∈ riemannianBallOf (N.stageMetric (N.activeStage v) v)
+          (X.point (N.activeStage v) (N.activeStage_mono hav) (N.activeStage_mono hvu)) r,
+        SectionalBoundedBelowAt (N.stageMetric (N.activeStage v) v) q (-(r ^ 2)⁻¹))
+    (hfin : ∃ K : ℝ, ∀ (v : Icc (0 : ℝ) N.horizon) (hav : a ≤ v) (hvu : v ≤ u),
+      ∀ q ∈ riemannianBallOf (N.stageMetric (N.activeStage v) v)
+          (X.point (N.activeStage v) (N.activeStage_mono hav) (N.activeStage_mono hvu)) r,
+        metricScalarAt (N.stageMetric (N.activeStage v) v) q ≤ K)
+    (hout : ∀ (i : Fin N.eventCount) (hf : N.activeStage a ≤ i.castSucc)
+        (hl : i.succ ≤ N.activeStage u),
+      riemannianBallOf (N.event i).outputMetric
+          (X.point i.succ (hf.trans i.castSucc_lt_succ.le) hl) r ⊆
+        interior (range (N.event i).oldOutput)) :
+    Reg N hau X r :=
+  ⟨hsec, hfin, fun i hf hl =>
+    regEvent_of_outgoing (N.event i) (X.crossing i hf hl) (hout i hf hl)⟩
+
+theorem reg_outgoing {N : ObservedHistory.{u}} {a u : Icc (0 : ℝ) N.horizon} {hau : a ≤ u}
+    {x : (N.stageAt u).Carrier}
+    {X : BackwardPointTrace N (N.activeStage a) (N.activeStage u) (N.activeStage_mono hau) x}
+    {r : ℝ} (h : Reg N hau X r) {ρ : ℝ} (hρ : ρ ≤ r) :
+    ∀ (i : Fin N.eventCount) (hf : N.activeStage a ≤ i.castSucc) (hl : i.succ ≤ N.activeStage u),
+      riemannianBallOf (N.event i).outputMetric
+          (X.point i.succ (hf.trans i.castSucc_lt_succ.le) hl) ρ ⊆
+        interior (range (N.event i).oldOutput) := fun i hf hl =>
+  (DifferentialGeometry.riemannianBallOf_mono _ _ hρ).trans (h.2.2 i hf hl).choose_spec.2.1
+
+theorem regInput_of_reg (H : ObservedHistory.{u}) {a top : Icc (0 : ℝ) H.horizon}
+    (hat : a ≤ top) {x0 : (H.stageAt top).Carrier}
+    (X : BackwardPointTrace H (H.activeStage a) (H.activeStage top) (H.activeStage_mono hat) x0)
+    {r0 : ℝ} (h : Reg H hat X r0) :
+    (∀ ρ : ℝ, ρ ≤ r0 → ∀ (i : Fin H.eventCount) (hai : H.activeStage a ≤ i.castSucc)
+        (hit : i.succ ≤ H.activeStage top),
+      riemannianBallOf (H.initialMetric i.succ)
+          (X.point i.succ (hai.trans i.castSucc_lt_succ.le) hit) ρ ⊆
+        H.backwardSurvivorDomain i.castSucc i.succ i.castSucc_lt_succ.le) ∧
+    (∃ K : ℝ, ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ top),
+      ∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
+          (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) r0,
+        metricScalarAt (H.stageMetric (H.activeStage v) v) q ≤ K) ∧
+    (∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ top),
+      ∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
+          (X.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) r0,
+        SectionalBoundedBelowAt (H.stageMetric (H.activeStage v) v) q (-(r0 ^ 2)⁻¹)) := by
+  refine ⟨fun ρ hρ i hai hit y hy => ?_, h.2.1, h.1⟩
+  rw [← H.event_output i] at hy
+  obtain ⟨z, hz⟩ := (H.event i).exists_terminal_regularCrossing_of_mem_interior_oldOutput y
+    (reg_outgoing h hρ i hai hit hy)
+  exact ⟨(BackwardPointTrace.singleton H i.succ y).prepend z.val hz⟩
+
+end DifferentialGeometry.RicciFlow.LongTime
+
+end
+end
+
+section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Riemannian
+  DifferentialGeometry.Geometry.Riemannian.VolumeComparison DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.RicciFlow
+open scoped NNReal Manifold ContDiff
+
+namespace DifferentialGeometry.RicciFlow.LongTime
+
+universe u
+
+theorem regular_trace_extension_of_strip_seed {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
+    (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
+    (hprof : Hp.parameters.modelAccuracy ≤ (DifferentialGeometry.RicciFlow.LongTime.hscale_of_prof.{u}).choose ∧
+      2 ≤ Hp.parameters.modelOrder ∧ StandardCap.transitionEnd + 1 ≤ Hp.parameters.modelRadius) :
+    ∀ σ ℓ wst : ℝ, 0 < σ → σ ≤ 1 → 0 < ℓ → 0 < wst →
+      ∃ B c C₀ b₀ T₀ : ℝ, 0 < B ∧ 0 < c ∧ c ≤ ℓ ∧ 1 ≤ C₀ ∧ 0 < b₀ ∧ 0 < T₀ ∧
+      ∀ s : RegularSlice F.observation, let N := sliceTowerHistory s;
+      ∀ (u : Icc (0 : ℝ) N.horizon), T₀ ≤ (u : ℝ) → (u : ℝ) ≤ s.time →
+      ∀ (x : (N.stageAt u).Carrier) (r : ℝ), 0 < r → r ≤ b₀ * Real.sqrt u →
+      ∀ (a : Icc (0 : ℝ) N.horizon) (hau : a ≤ u)
+        (X : BackwardPointTrace N (N.activeStage a) (N.activeStage u) (N.activeStage_mono hau) x),
+        (u : ℝ) - r ^ 2 ≤ a →
+        (∀ m (i : Fin (F.tower.history m).eventCount),
+          (F.tower.history m).time i.succ ∈ Icc ((a : ℝ) - c * r ^ 2) a →
+          ∀ h, C₀ * (Hp.records m i).nominalRadius h ≤ r) →
+        Reg N hau X r →
+        ∀ y : (N.stageAt a).Carrier,
+        y ∈ riemannianBallOf (N.stageMetric (N.activeStage a) a)
+            (X.point (N.activeStage a) le_rfl (N.activeStage_mono hau)) (r / 2) →
+        (∃ (a' : Icc (0 : ℝ) N.horizon) (ha' : a' ≤ a)
+          (Y : BackwardPointTrace N (N.activeStage a') (N.activeStage a) (N.activeStage_mono ha') y),
+          (a' : ℝ) = a - ℓ * r ^ 2 ∧
+          ∀ (w : Icc (0 : ℝ) N.horizon) (haw : a' ≤ w) (hwa : w ≤ a),
+            hasSmallParabolicCurvature N w
+              (Y.point (N.activeStage w) (N.activeStage_mono haw) (N.activeStage_mono hwa))
+              (σ * r) ∧
+            ENNReal.ofReal (wst * (σ * r) ^ 3) ≤
+              ballVolume (N.stageMetric (N.activeStage w) w)
+                (Y.point (N.activeStage w) (N.activeStage_mono haw) (N.activeStage_mono hwa))
+                (σ * r)) →
+        ∃ (ae : Icc (0 : ℝ) N.horizon) (haa : ae ≤ a)
+          (Z : BackwardPointTrace N (N.activeStage ae) (N.activeStage a) (N.activeStage_mono haa)
+            (X.point (N.activeStage a) le_rfl (N.activeStage_mono hau))),
+          (ae : ℝ) = a - c * r ^ 2 ∧
+          Reg N (haa.trans hau) (X.concat Z) r ∧
+          ∀ (v : Icc (0 : ℝ) N.horizon) (hav : ae ≤ v) (hva : v ≤ a),
+            ∀ q ∈ riemannianBallOf (N.stageMetric (N.activeStage v) v)
+                ((X.concat Z).point (N.activeStage v) (N.activeStage_mono hav)
+                  (N.activeStage_mono (hva.trans hau))) r,
+              metricScalarAt (N.stageMetric (N.activeStage v) v) q ≤ B / r ^ 2 := by
+  intro σ ℓ wst hσ hσ1 hℓ hwst
+  obtain ⟨B, c, C₀, b₀, T₀, hB, hc, hcℓ, hC₀, hb₀, hT₀, hS⟩ :=
+    strip_R Hp (seedStrip_big Hp) ((DifferentialGeometry.RicciFlow.LongTime.hscale_of_prof.{u}).choose_spec.2 Hp hprof)
+      (DifferentialGeometry.RicciFlow.LongTime.hrc_of_decay Hp hdec) σ ℓ wst hσ hσ1 hℓ hwst
+  refine ⟨B, c, C₀, b₀, T₀, hB, hc, hcℓ, hC₀, hb₀, hT₀, ?_⟩
+  intro s N u hTu hus x r hr hrb a hau X hua hbud hReg y hy hseed
+  obtain ⟨ae, haa, Z, hae, hZ, hZout⟩ := hS s u hTu hus r hr hrb a hau hua
+    (X.point (N.activeStage a) le_rfl (N.activeStage_mono hau)) hbud y hy hseed
+  obtain ⟨hsecX, ⟨KX, hfinX⟩, hevX⟩ := hReg
+  have hr20 : r ≤ 20 * r := by linarith
+  have hZr : ∀ (v : Icc (0 : ℝ) N.horizon) (hav : ae ≤ v) (hva : v ≤ a),
+      ∀ q ∈ riemannianBallOf (N.stageMetric (N.activeStage v) v)
+          (Z.point (N.activeStage v) (N.activeStage_mono hav) (N.activeStage_mono hva)) r,
+        Real.sqrt (normSq0S (N.stageMetric (N.activeStage v) v) q 4
+            (metricRm04At (N.stageMetric (N.activeStage v) v) q)) ≤ B / r ^ 2 ∧
+          metricScalarAt (N.stageMetric (N.activeStage v) v) q ≤ B / r ^ 2 ∧
+          SectionalBoundedBelowAt (N.stageMetric (N.activeStage v) v) q (-(r ^ 2)⁻¹) :=
+    fun v hav hva q hq => hZ v hav hva q (riemannianBallOf_mono _ _ hr20 hq)
+  refine ⟨ae, haa, Z, hae, reg_of_outgoing N (haa.trans hau) (X.concat Z) ?_ ?_ ?_, ?_⟩
+  · intro v hav hvu q hq
+    rcases le_total v a with hva | hav'
+    · rw [BackwardPointTrace.concat_point_of_le X Z _ _ _ (N.activeStage_mono hva)] at hq
+      exact (hZr v hav hva q hq).2.2
+    · rw [BackwardPointTrace.concat_point_of_ge X Z _ _ _ (N.activeStage_mono hav')] at hq
+      exact hsecX v hav' hvu q hq
+  · refine ⟨max KX (B / r ^ 2), fun v hav hvu q hq => ?_⟩
+    rcases le_total v a with hva | hav'
+    · rw [BackwardPointTrace.concat_point_of_le X Z _ _ _ (N.activeStage_mono hva)] at hq
+      exact (hZr v hav hva q hq).2.1.trans (le_max_right _ _)
+    · rw [BackwardPointTrace.concat_point_of_ge X Z _ _ _ (N.activeStage_mono hav')] at hq
+      exact (hfinX v hav' hvu q hq).trans (le_max_left _ _)
+  · intro i hf hl
+    by_cases hia : i.succ ≤ N.activeStage a
+    · rw [BackwardPointTrace.concat_point_of_le X Z _ _ _ hia]
+      exact (riemannianBallOf_mono _ _ hr20).trans (hZout i hf hia)
+    · have hai : N.activeStage a ≤ i.castSucc := Fin.le_castSucc_iff.mpr (lt_of_not_ge hia)
+      rw [BackwardPointTrace.concat_point_of_ge X Z _ _ _ (hai.trans i.castSucc_lt_succ.le)]
+      obtain ⟨_, _, hball, _⟩ := hevX i hai hl
+      exact hball
+  · intro v hav hva q hq
+    rw [BackwardPointTrace.concat_point_of_le X Z _ _ _ (N.activeStage_mono hva)] at hq
+    exact (hZr v hav hva q hq).2.1
+
+end DifferentialGeometry.RicciFlow.LongTime
+
+end
+end
+
 
 set_option autoImplicit false
 
