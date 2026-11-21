@@ -8788,7 +8788,6 @@ public import DifferentialGeometry.Geometry.Comparison.OneDimensionalRecognition
 public import DifferentialGeometry.Geometry.Comparison.OneDimensionalSegments
 public import DifferentialGeometry.Geometry.Comparison.OpenEmbeddingBallCapture
 public import DifferentialGeometry.Geometry.Comparison.OpenEmbeddingBallCompactness
-public import DifferentialGeometry.Geometry.Comparison.OpenLinearDimension
 public import DifferentialGeometry.Geometry.Comparison.OppositeAngleExcess
 public import DifferentialGeometry.Geometry.Comparison.OppositeCrossAngles
 public import DifferentialGeometry.Geometry.Comparison.OppositeDiameterArc
