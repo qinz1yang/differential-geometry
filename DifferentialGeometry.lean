@@ -25091,6 +25091,7 @@ public import DifferentialGeometry.Topology.Morse.NormalCharts
 public import DifferentialGeometry.Topology.Morse.NormalForm.Derivative
 public import DifferentialGeometry.Topology.Morse.NormalForm.Euclidean
 public import DifferentialGeometry.Topology.Morse.NormalForm.Local
+public import DifferentialGeometry.Topology.Morse.NormalForm.Local.Defs
 public import DifferentialGeometry.Topology.Morse.NormalForm.Manifold
 public import DifferentialGeometry.Topology.Morse.NormalForm.Saddle
 public import DifferentialGeometry.Topology.Morse.NormalForm.SaddleCapDerivative
