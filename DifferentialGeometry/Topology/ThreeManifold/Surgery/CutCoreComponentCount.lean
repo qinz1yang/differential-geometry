@@ -16,10 +16,8 @@ namespace TubeSystem
 
 variable {M : Type*} [TopologicalSpace M] [T2Space M]
 
-private abbrev ClosedBand := Sphere 2 × Icc (-1 : ℝ) 1
-
 omit [T2Space M] in
-private def bandMap (T : TubeSystem M) (i : T.Index) : C(ClosedBand, M) where
+private def bandMap (T : TubeSystem M) (i : T.Index) : C(((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × Icc (-1 : ℝ) 1), M) where
   toFun z := T.tube i (z.1, ⟨z.2.1, by constructor <;> linarith [z.2.2.1, z.2.2.2]⟩)
   continuous_toFun := by
     apply (T.tube i).continuous.comp
@@ -53,7 +51,7 @@ theorem card_connectedComponents_core_le
   let b : T.Index → ConnectedComponents T.core :=
     fun i => ConnectedComponents.mk (T.coreBoundarySphere (i, true) p)
   have hcover : Surjective (Sum.elim (Subtype.val : T.core → M)
-      (fun z : Σ i : T.Index, ClosedBand => bandMap T z.1 z.2)) := by
+      (fun z : Σ i : T.Index, ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × Icc (-1 : ℝ) 1) => bandMap T z.1 z.2)) := by
     intro x
     by_cases hx : x ∈ T.core
     · exact ⟨Sum.inl ⟨x, hx⟩, rfl⟩
@@ -69,7 +67,7 @@ theorem card_connectedComponents_core_le
       exact ⟨_, rfl⟩
     · rintro x ⟨z, rfl⟩
       exact ⟨_, rfl⟩
-  have hattach (i : T.Index) (x : T.core) (z : ClosedBand)
+  have hattach (i : T.Index) (x : T.core) (z : ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × Icc (-1 : ℝ) 1))
       (hx : x.1 = bandMap T i z) : ConnectedComponents.mk x = a i ∨
         ConnectedComponents.mk x = b i := by
     have hnot : ¬ ((-1 : ℝ) < z.2.1 ∧ z.2.1 < 1) := by
@@ -103,9 +101,9 @@ theorem card_connectedComponents_core_le
       exact boundary_component_eq T i true z.1 p
   exact DifferentialGeometry.Topology.card_connectedComponents_le_of_compact_cover
     (K := T.core) (M := M) (I := T.Index)
-    (B := fun _ : T.Index => ClosedBand)
+    (B := fun _ : T.Index => ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × Icc (-1 : ℝ) 1))
     (Subtype.val : T.core → M) continuous_subtype_val Subtype.val_injective
-    (fun i => (bandMap T i : ClosedBand → M)) (fun i => (bandMap T i).continuous)
+    (fun i => (bandMap T i : ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × Icc (-1 : ℝ) 1) → M)) (fun i => (bandMap T i).continuous)
     a b hcover hdisj hattach
 
 end TubeSystem
