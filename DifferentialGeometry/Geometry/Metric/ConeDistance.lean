@@ -16,8 +16,6 @@ variable {Y : Type*} [PseudoMetricSpace Y]
 def coneDistance (x y : ℝ × Y) : ℝ :=
   Real.sqrt (x.1 ^ 2 + y.1 ^ 2 - 2 * x.1 * y.1 * Real.cos (min Real.pi (dist x.2 y.2)))
 
-theorem coneDistance_nonneg (x y : ℝ × Y) : 0 ≤ coneDistance x y := Real.sqrt_nonneg _
-
 theorem coneDistance_comm (x y : ℝ × Y) : coneDistance x y = coneDistance y x := by
   unfold coneDistance
   rw [dist_comm y.2 x.2]
@@ -108,7 +106,7 @@ theorem abs_radius_sub_le_coneDistance {Y : Type*} [PseudoMetricSpace Y]
   have hs := Metric.coneDistance_sq hx hy
   have hc := mul_le_mul_of_nonneg_left (Real.cos_le_one (min Real.pi (dist x.2 y.2)))
     (show 0 ≤ 2 * x.1 * y.1 by positivity)
-  have hn := Metric.coneDistance_nonneg x y
+  have hn : 0 ≤ Metric.coneDistance x y := Real.sqrt_nonneg _
   nlinarith only [hs, hc, hn, sq_abs (x.1 - y.1), abs_nonneg (x.1 - y.1)]
 
 theorem dist_snd_eq_zero_of_coneDistance_le_radius_sub {Y : Type*} [PseudoMetricSpace Y]

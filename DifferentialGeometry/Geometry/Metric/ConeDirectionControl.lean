@@ -28,7 +28,8 @@ theorem two_mul_radius_mul_min_dist_le_pi_mul_coneDistance
     rw [mul_div_cancel₀ _ (by norm_num : (2 : ℝ) ≠ 0)] at h
     linarith
   have hlower : 2 * ρ * Real.sin (θ / 2) ≤ coneDistance x y := by
-    apply (sq_le_sq₀ (by positivity) (coneDistance_nonneg _ _)).mp
+    have hn : 0 ≤ coneDistance x y := Real.sqrt_nonneg _
+    apply (sq_le_sq₀ (by positivity) hn).mp
     have hmul := mul_le_mul_of_nonneg_right hrad (sq_nonneg (Real.sin (θ / 2)))
     have hident : coneDistance x y ^ 2 =
         (x.1 - y.1) ^ 2 + 4 * (x.1 * y.1) * Real.sin (θ / 2) ^ 2 := by

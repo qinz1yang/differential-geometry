@@ -55,7 +55,9 @@ theorem dist_mk_one_secLift (p a : Y) (ha : dist p a < Real.pi / 2) :
   rw [he, ← ht] at hsq
   unfold secLift
   rw [dist_mk]
-  exact (sq_eq_sq₀ (coneDistance_nonneg _ _) htan).mp hsq
+  have hn : 0 ≤ coneDistance ((1 : ℝ), p) ((Real.cos (dist p a))⁻¹, a) :=
+    Real.sqrt_nonneg _
+  exact (sq_eq_sq₀ hn htan).mp hsq
 
 theorem dist_mk_one_secLift_pos {p a : Y} (hpa : 0 < dist p a)
     (ha : dist p a < Real.pi / 2) : 0 < dist (mk 1 p) (secLift p a ha) := by
