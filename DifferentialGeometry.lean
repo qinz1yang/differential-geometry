@@ -29882,7 +29882,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.Cutt
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CuttingSphereCollarSelection
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CuttingSphereTwoSidedCollar
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapBallSmooth
-public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapChart
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapChartOverlap
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapComponentIncidence
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapComponentLabel
