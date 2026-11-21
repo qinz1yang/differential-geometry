@@ -271,10 +271,6 @@ theorem circleOnePuncture_inter (p q : CircleOne) :
   ext x
   simp
 
-theorem isOpen_circleOnePuncture (p : CircleOne) :
-    IsOpen ({p}ᶜ : Set CircleOne) :=
-  isClosed_singleton.isOpen_compl
-
 noncomputable abbrev circleSingleZero : ChainComplex (ModuleCat ℤ) ℕ :=
   (HomologicalComplex.single (ModuleCat ℤ) (ComplexShape.down ℕ) 0).obj
     (ModuleCat.of ℤ ℤ)
@@ -725,7 +721,7 @@ noncomputable def circleArcSmallChainsHomotopyEquiv
       (integerSingularChains (TopCat.of CircleOne)) :=
   smallSingularChainsHomotopyEquivOfOpenCover
     (TopCat.of CircleOne) ({p}ᶜ : Set CircleOne) {q}ᶜ
-    (isOpen_circleOnePuncture p) (isOpen_circleOnePuncture q)
+    (isClosed_singleton.isOpen_compl) (isClosed_singleton.isOpen_compl)
     (circleOnePunctureCover hpq)
 
 noncomputable def homotopyEquivBiprod
