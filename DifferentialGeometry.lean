@@ -27402,7 +27402,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SplittingDiskBoundar
 public import DifferentialGeometry.Topology.PiecewiseLinear.SplittingDiskRim
 public import DifferentialGeometry.Topology.PiecewiseLinear.SquareChart
 public import DifferentialGeometry.Topology.PiecewiseLinear.SquareConcat
-public import DifferentialGeometry.Topology.PiecewiseLinear.SquareCrossingChain
 public import DifferentialGeometry.Topology.PiecewiseLinear.SquareHomotopyToSurface
 public import DifferentialGeometry.Topology.PiecewiseLinear.SquareShellArcs
 public import DifferentialGeometry.Topology.PiecewiseLinear.SquareShellCrosscutTools
