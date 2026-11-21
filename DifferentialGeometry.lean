@@ -25360,7 +25360,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CrossHalfPlaneCharts
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrossHalfPlaneRectangle
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrossHalfSpaceNormalForm
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrossQuarterLink
-public import DifferentialGeometry.Topology.PiecewiseLinear.CrosscutExitSides
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrosscutExtension
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingBallSeam
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingBlock
