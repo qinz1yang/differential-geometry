@@ -10833,7 +10833,6 @@ public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.ShortInterp
 public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothAgreement
 public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothDirections
 public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothDirectionsSingleton
-public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothGaussLemma
 public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothHopfRinow
 public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothUniformNormalCharts
 public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.TransverseSpeedKernel
