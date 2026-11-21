@@ -8892,7 +8892,6 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.SbrCorayAscent
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrCorayDirection
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrDirectional
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrDirectionalConcavity
-public import DifferentialGeometry.Geometry.Comparison.Soul.SbrDistanceContraction
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrEulerLimit
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrEulerPolygons
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrEulerSpeed
@@ -8900,7 +8899,6 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.SbrFiniteFlow
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrFlowCalibration
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrFlowUniqueness
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrGradient
-public import DifferentialGeometry.Geometry.Comparison.Soul.SbrGradientContraction
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrGradientShift
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrGradientSpeed
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrGradientVelocity
@@ -8911,7 +8909,6 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.SbrNearestStep
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrRetraction
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrRetractionLaws
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrRetractionShift
-public import DifferentialGeometry.Geometry.Comparison.Soul.SbrRightFirstVariation
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrRightTangent
 public import DifferentialGeometry.Geometry.Comparison.Soul.Separators
 public import DifferentialGeometry.Geometry.Comparison.Soul.ShavingChain
