@@ -11387,6 +11387,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageChainSlimPieceFaces
 public import DifferentialGeometry.Geometry.Fibration.StageChainSlimZeroFaces
 public import DifferentialGeometry.Geometry.Fibration.StageChainSlimZeroFaces.Defs
 public import DifferentialGeometry.Geometry.Fibration.StageChainSmoothBases
+public import DifferentialGeometry.Geometry.Fibration.StageChainSmoothBases.Defs
 public import DifferentialGeometry.Geometry.Fibration.StageChainSmoothBasesEuclid
 public import DifferentialGeometry.Geometry.Fibration.StageChainSmoothBasesFibres
 public import DifferentialGeometry.Geometry.Fibration.StageChainStageSubmersion
