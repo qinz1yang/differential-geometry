@@ -6769,7 +6769,6 @@ public import DifferentialGeometry.Geometry.Collapse.ClosedRowsScaleStrategy
 public import DifferentialGeometry.Geometry.Collapse.ClosedStageCut
 public import DifferentialGeometry.Geometry.Collapse.ClosedStageExits
 public import DifferentialGeometry.Geometry.Collapse.ClosedStageExports
-public import DifferentialGeometry.Geometry.Collapse.ClosedStages
 public import DifferentialGeometry.Geometry.Collapse.ClosedStaticRegisterConstruction
 public import DifferentialGeometry.Geometry.Collapse.ClosedZeroDomainExit
 public import DifferentialGeometry.Geometry.Collapse.ClosedZeroDomains
@@ -7637,7 +7636,6 @@ public import DifferentialGeometry.Geometry.Collapse.SlimExitOfPieces
 public import DifferentialGeometry.Geometry.Collapse.SlimFibreChart
 public import DifferentialGeometry.Geometry.Collapse.SlimFibreChartApplications
 public import DifferentialGeometry.Geometry.Collapse.SlimGraphComparison
-public import DifferentialGeometry.Geometry.Collapse.SlimStage
 public import DifferentialGeometry.Geometry.Collapse.SlimZeroEndFace
 public import DifferentialGeometry.Geometry.Collapse.SmallAdaptersApplications
 public import DifferentialGeometry.Geometry.Collapse.SmallEdgeThreshold
