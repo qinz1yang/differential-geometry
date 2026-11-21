@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata
 public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeHalfPlaneModel
 public import DifferentialGeometry.Geometry.Metric.HalfPlanePacking
+public import DifferentialGeometry.Geometry.Metric.Approximation.RealSplitting
 
 @[expose] public section
 
@@ -144,5 +145,13 @@ theorem scaledSplittingRank_ne_two_of_scaled_edge (ρ : X → ℝ) (hρ : ∀ x,
   intro hrank
   have h := (scaledSplittingRank_eq_iff.mp hrank).2.1 (by norm_num)
   exact not_scaled_two_splitting_of_scaled_edge.{u, v, w} ρ hρ hedge hb hs hβ h
+
+theorem plane_origin_not_isEdgePoint {Δ b s : ℝ} (hb : b < 1 / 1000000) (hs : s < 1 / 1000000) :
+    ¬ isEdgePoint.{0, v} (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) Δ b s := fun h =>
+  not_hasEuclideanSplitting_two_of_isEdgePoint.{0, v, 0} h hb hs
+    (by norm_num : (1 / 2000000 : ℝ) < 1 / 1000000)
+    (hasEuclideanSplitting_two_of_plane_approximation
+      ((IsometryEquiv.refl (WithLp 2 (ℝ × ℝ))).toKleinerLottApprox rfl
+        (by norm_num : (0 : ℝ) < 1 / 2000000) (by norm_num)))
 
 end DifferentialGeometry.MetricGeometry
