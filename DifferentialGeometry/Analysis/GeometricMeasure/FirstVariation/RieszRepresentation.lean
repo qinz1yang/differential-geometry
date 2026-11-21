@@ -267,12 +267,6 @@ theorem polarField_apply (V : Varifold n U) (hV : V.hasLocallyBoundedFirstVariat
     V.polarField hV x = V.domainPolarField hV x :=
   Subtype.val_injective.extend_apply _ _ x
 
-theorem totalVariationMeasure_comap (V : Varifold n U)
-    (hV : V.hasLocallyBoundedFirstVariation) :
-    (V.totalVariationMeasure hV).comap (Subtype.val : U → EuclideanSpace ℝ (Fin N)) =
-      V.domainTotalVariationMeasure hV :=
-  (MeasurableEmbedding.subtype_coe V.isOpen_domain.measurableSet).comap_map _
-
 theorem totalVariationMeasure_compl (V : Varifold n U)
     (hV : V.hasLocallyBoundedFirstVariation) : V.totalVariationMeasure hV Uᶜ = 0 := by
   rw [totalVariationMeasure, Measure.map_apply measurable_subtype_coe
@@ -405,7 +399,7 @@ theorem isFirstVariationMeasure_totalVariationMeasure (V : Varifold n U)
     (hV : V.hasLocallyBoundedFirstVariation) :
     V.isFirstVariationMeasure (V.totalVariationMeasure hV) := by
   refine ⟨?_, V.totalVariationMeasure_compl hV, V.totalVariationMeasure_eq_norm hV⟩
-  rw [V.totalVariationMeasure_comap hV]
+  rw [show (V.totalVariationMeasure hV).comap (Subtype.val : U → EuclideanSpace ℝ (Fin N)) = V.domainTotalVariationMeasure hV from (MeasurableEmbedding.subtype_coe V.isOpen_domain.measurableSet).comap_map _]
   infer_instance
 
 theorem exists_totalVariationMeasure_polarField (V : Varifold n U)
