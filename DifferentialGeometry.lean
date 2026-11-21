@@ -12876,7 +12876,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.Exterio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorAreaObstructionOfConformalBarrier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorAreaObstructionOfScalarRadiusBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorAreaObstructionOfSurvivorConfinement
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorIsotopy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorKernel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorWindowBasic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorWindowBuild
