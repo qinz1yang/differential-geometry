@@ -937,7 +937,6 @@ public import DifferentialGeometry.Analysis.Calculus.Subsequence
 public import DifferentialGeometry.Analysis.Calculus.SupportedMultiplication
 public import DifferentialGeometry.Analysis.Calculus.SurgeryParameterArithmetic
 public import DifferentialGeometry.Analysis.Calculus.Taylor
-public import DifferentialGeometry.Analysis.Calculus.Taylor.CubicJet
 public import DifferentialGeometry.Analysis.Calculus.Taylor.JetProd
 public import DifferentialGeometry.Analysis.Calculus.Taylor.QuadraticBound
 public import DifferentialGeometry.Analysis.Calculus.Taylor.TangentChord
