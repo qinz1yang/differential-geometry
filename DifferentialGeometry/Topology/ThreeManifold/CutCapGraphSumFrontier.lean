@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapGraphSumFrontier.Defs
 public import DifferentialGeometry.Topology.ThreeManifold.CutCapFactorNormalization
 public import DifferentialGeometry.Topology.ThreeManifold.CutCapNoTubeReduction
 
@@ -18,10 +19,6 @@ namespace SphericalCutCapTransition
 
 variable {M Q : ClosedOrientedManifold.{u} 3} (E : SphericalCutCapTransition M Q)
 
-noncomputable def canonicalEnumeration (C : ConnectedComponents M.Carrier) :
-    List (ConnectedClosedOrientedManifold.{u} 3) :=
-  Classical.choose (E.exists_completeEnumeration C)
-
 theorem completeEnumeration_canonicalEnumeration (C : ConnectedComponents M.Carrier) :
     E.CompleteEnumeration C (E.canonicalEnumeration C) :=
   Classical.choose_spec (E.exists_completeEnumeration C)
@@ -29,31 +26,6 @@ theorem completeEnumeration_canonicalEnumeration (C : ConnectedComponents M.Carr
 theorem length_canonicalEnumeration (C : ConnectedComponents M.Carrier) :
     (E.canonicalEnumeration C).length = (E.associatedFactors C).ncard :=
   (E.ncard_associatedFactors_eq_length (E.completeEnumeration_canonicalEnumeration C)).symm
-
-def graphSumRealization : Prop :=
-  ∀ C : ConnectedComponents M.Carrier,
-    ∃ K : List (ConnectedClosedOrientedManifold.{u} 3),
-      K.length = E.incidenceCycleRank C ∧
-        (∀ F ∈ K, isSphereTwoTimesCircleFactor F) ∧
-        Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
-          (M.component C).toClosedOrientedManifold
-          (finiteConnectedSum (E.canonicalEnumeration C ++ K)).toClosedOrientedManifold)
-
-def sphericalGraphSumRealization (S : ConnectedClosedOrientedManifold.{u} 3) : Prop :=
-  ∀ C : ConnectedComponents M.Carrier,
-    Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
-      (M.component C).toClosedOrientedManifold
-      (finiteConnectedSum (E.canonicalEnumeration C ++
-        List.replicate (E.incidenceCycleRank C) S)).toClosedOrientedManifold)
-
-def cutGraphSumRealization : Prop :=
-  ∀ C : ConnectedComponents M.Carrier, E.cutIndices C ≠ ∅ →
-    ∃ K : List (ConnectedClosedOrientedManifold.{u} 3),
-      K.length = E.incidenceCycleRank C ∧
-        (∀ F ∈ K, isSphereTwoTimesCircleFactor F) ∧
-        Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
-          (M.component C).toClosedOrientedManifold
-          (finiteConnectedSum (E.canonicalEnumeration C ++ K)).toClosedOrientedManifold)
 
 theorem graphSumRealization_of_componentConnectedSumDecomposition
     (h : E.componentConnectedSumDecomposition) : E.graphSumRealization :=
