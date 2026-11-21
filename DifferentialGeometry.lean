@@ -281,7 +281,6 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.LocallyLipschitz
 public import DifferentialGeometry.Analysis.Calculus.Derivative.MaximumPrincipleLimit
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Measurable
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Monotonicity
-public import DifferentialGeometry.Analysis.Calculus.Derivative.NormSq
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Normalize
 public import DifferentialGeometry.Analysis.Calculus.Derivative.OneSided
 public import DifferentialGeometry.Analysis.Calculus.Derivative.ParametricIntervalIntegral
