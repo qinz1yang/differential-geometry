@@ -12930,10 +12930,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompatibleCa
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ComponentRicciDistance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompositionGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Conditional
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ConditionalCanonicalCutoffSupply
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ConditionalDistanceBridge
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ConditionalHorizontalBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ConditionalJointPrefixExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ConditionalKappaOnlyClosedness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ConditionalLastSlabClosedness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ConditionalLateHamiltonIveyExclusion
