@@ -8382,7 +8382,6 @@ public import DifferentialGeometry.Geometry.Comparison.ConvexTangentSpace
 public import DifferentialGeometry.Geometry.Comparison.Convexity.Balls
 public import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
 public import DifferentialGeometry.Geometry.Comparison.CradleComparison
-public import DifferentialGeometry.Geometry.Comparison.CradleEnlargement
 public import DifferentialGeometry.Geometry.Comparison.CradleEnlargementThreeFifths
 public import DifferentialGeometry.Geometry.Comparison.CradleIteration
 public import DifferentialGeometry.Geometry.Comparison.CradleIterationThreeFifths
@@ -13770,7 +13769,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BcadSl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceAnchor
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceAnchorOpen
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceAnchorWindow
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceAnchorWindow2
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceBoundedThreshold
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceBoundedThresholdWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceChainBuffers
