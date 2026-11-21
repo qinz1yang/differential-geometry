@@ -8948,7 +8948,6 @@ public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBoundPointw
 public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBoundScaling
 public import DifferentialGeometry.Geometry.Comparison.SectionalZeroScale
 public import DifferentialGeometry.Geometry.Comparison.SegmentGermAngle
-public import DifferentialGeometry.Geometry.Comparison.SegmentRestrictionAngle
 public import DifferentialGeometry.Geometry.Comparison.ShortHingeEstimate
 public import DifferentialGeometry.Geometry.Comparison.ShorteningAngleLimit
 public import DifferentialGeometry.Geometry.Comparison.SimplexStrutNeighborhood
