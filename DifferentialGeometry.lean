@@ -17356,7 +17356,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Hist
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryMetricEvent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryMetricEventMetricAlignment
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryMetricMinimizer
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryMinimizerLocalization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryMinimizingDensity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNeckRebase
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
