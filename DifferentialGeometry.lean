@@ -16286,7 +16286,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Estimates.Sho
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Evolution.Scalar.InitialTime
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Existence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.ExtinctionTimeBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.ExtinctionTimeThreshold
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.InitialScalarBarrier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.ObservedComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.ObservedComparisonRecord
