@@ -4561,7 +4561,6 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.Energy
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.Harmonic
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.HoleFilling
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.WeakLimit
-public import DifferentialGeometry.Analysis.Sobolev.Euclidean.RieszKernel
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.SliceWkp
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.SmoothRepresentative
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.SpacetimeRegularity
