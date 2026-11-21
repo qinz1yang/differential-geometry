@@ -30,7 +30,7 @@ noncomputable def physicalWeightedCost
       (2 * v * L + 2 * r * v)) (H.regularizedCost first last hle T B 0 v p q)
   else ⊤
 
-private theorem lowerSemicontinuous_positive_affine_map
+theorem lowerSemicontinuous_positive_affine_map
     {X : Type*} [TopologicalSpace X]
     (f : X → WithTop ℝ) (hf : LowerSemicontinuous f)
     (w : X → ℝ) (hw : Continuous w) (hwpos : ∀ x, 0 < w x)

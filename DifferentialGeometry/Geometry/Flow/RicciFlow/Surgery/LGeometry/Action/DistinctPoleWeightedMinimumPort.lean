@@ -16,39 +16,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
-private theorem lowerSemicontinuous_positive_affine_map
-    {X : Type*} [TopologicalSpace X]
-    (f : X → WithTop ℝ) (hf : LowerSemicontinuous f)
-    (w : X → ℝ) (hw : Continuous w) (hwpos : ∀ x, 0 < w x)
-    (v r : ℝ) (hv : 0 < v) :
-    LowerSemicontinuous (fun x =>
-      WithTop.map (fun L : ℝ => w x * (2 * v * L + 2 * r * v)) (f x)) := by
-  rw [lowerSemicontinuous_iff_isClosed_preimage]
-  intro b
-  cases b using WithTop.recTopCoe with
-  | top => simpa only [Iic_top, preimage_univ] using isClosed_univ
-  | coe b =>
-    have hepi : IsClosed {z : X × WithTop ℝ | f z.1 ≤ z.2} :=
-      lowerSemicontinuous_iff_isClosed_epigraph.mp hf
-    have hden : ∀ x, 0 < 2 * v * w x := fun x => by
-      exact mul_pos (mul_pos (by norm_num) hv) (hwpos x)
-    have hbnd : Continuous (fun x => b / (2 * v * w x) - r) :=
-      (continuous_const.div (continuous_const.mul hw) (fun x => (hden x).ne')).sub
-        continuous_const
-    have hpair : Continuous (fun x : X =>
-        (x, ((b / (2 * v * w x) - r : ℝ) : WithTop ℝ))) :=
-      continuous_id.prodMk (WithTop.continuous_coe.comp hbnd)
-    convert hepi.preimage hpair using 1
-    ext x
-    change WithTop.map (fun L : ℝ => w x * (2 * v * L + 2 * r * v)) (f x) ≤
-      (b : WithTop ℝ) ↔ f x ≤ ((b / (2 * v * w x) - r : ℝ) : WithTop ℝ)
-    cases f x using WithTop.recTopCoe with
-    | top => simp only [WithTop.map_top, WithTop.not_top_le_coe]
-    | coe L =>
-      simp only [WithTop.map_coe, WithTop.coe_le_coe]
-      rw [le_sub_iff_add_le, le_div_iff₀ (hden x)]
-      constructor <;> intro h <;> nlinarith only [h]
-
 noncomputable def tracedPhysicalWeightedMinimum
     (H : ObservedHistory.{u}) (aSeed t : Icc (0 : ℝ) H.horizon) (hSeedTime : aSeed ≤ t)
     (p x : (H.stageAt t).Carrier)
