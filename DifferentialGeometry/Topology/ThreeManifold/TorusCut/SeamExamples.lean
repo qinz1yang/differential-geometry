@@ -21,12 +21,12 @@ def twoLoopSides : PairedSides ExampleSide where
 
 theorem two_descriptions_one_seam (i : Fin 2) :
     twoLoopSides.seam (i, false) = twoLoopSides.seam (i, true) :=
-  (twoLoopSides.seam_eq_iff _ _).2 (Or.inr rfl)
+  (Quotient.eq).2 (Or.inr rfl)
 
 theorem repeated_torus_types_keep_labels :
     twoLoopSides.seam (0, false) ≠ twoLoopSides.seam (1, false) := by
   intro h
-  rcases (twoLoopSides.seam_eq_iff _ _).1 h with h | h
+  rcases (Quotient.eq).1 h with h | h
   · exact (by decide : (0 : Fin 2) ≠ 1) (congrArg Prod.fst h)
   · exact (by decide : (0 : Fin 2) ≠ 1) (congrArg Prod.fst h)
 

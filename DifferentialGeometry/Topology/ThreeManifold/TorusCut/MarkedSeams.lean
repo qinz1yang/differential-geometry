@@ -42,15 +42,13 @@ def seam (s : S) : P.Seam := Quotient.mk P.sideSetoid s
 
 instance [Finite S] : Finite P.Seam := inferInstance
 
-theorem seam_eq_iff (s t : S) : P.seam s = P.seam t ↔ s = t ∨ P.mate s = t :=
-  Quotient.eq
-
 theorem seam_mate (s : S) : P.seam (P.mate s) = P.seam s :=
-  (P.seam_eq_iff _ _).2 (Or.inr (P.involutive s))
+  (Quotient.eq).2 (Or.inr (P.involutive s))
 
 theorem seam_fiber (s : S) : {t | P.seam t = P.seam s} = {s, P.mate s} := by
   ext t
-  rw [Set.mem_ofPred_eq, P.seam_eq_iff]
+  rw [Set.mem_ofPred_eq,
+    show P.seam t = P.seam s ↔ t = s ∨ P.mate t = s from Quotient.eq]
   constructor
   · rintro (h | h)
     · exact Set.mem_insert_iff.mpr (Or.inl h)
@@ -60,10 +58,6 @@ theorem seam_fiber (s : S) : {t | P.seam t = P.seam s} = {s, P.mate s} := by
     rcases Set.mem_insert_iff.mp h with h | h
     · exact Or.inl h
     · exact Or.inr (by rw [Set.mem_singleton_iff.mp h, P.involutive])
-
-theorem seam_pair_card [DecidableEq S] (s : S) :
-    ({s, P.mate s} : Finset S).card = 2 :=
-  Finset.card_pair ((P.no_fixed s).symm)
 
 theorem paired_range {T : Type v} {A : Type w}
     (e : S → T → A) (φ : S → T ≃ T)
