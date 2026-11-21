@@ -2429,7 +2429,6 @@ public import DifferentialGeometry.Analysis.Integration.EntropyUniform
 public import DifferentialGeometry.Analysis.Integration.Fatou
 public import DifferentialGeometry.Analysis.Integration.FiniteCover
 public import DifferentialGeometry.Analysis.Integration.FiniteSum
-public import DifferentialGeometry.Analysis.Integration.Gaussian.AnnularIntegral
 public import DifferentialGeometry.Analysis.Integration.Gaussian.DistanceCoercivity
 public import DifferentialGeometry.Analysis.Integration.Gaussian.Moment
 public import DifferentialGeometry.Analysis.Integration.Gaussian.PositiveDefinite
@@ -2677,7 +2676,6 @@ public import DifferentialGeometry.Analysis.Integration.Measure.DisjointUnion
 public import DifferentialGeometry.Analysis.Integration.Measure.ENNRealRatio
 public import DifferentialGeometry.Analysis.Integration.Measure.EmbeddedLimit
 public import DifferentialGeometry.Analysis.Integration.Measure.Entropy
-public import DifferentialGeometry.Analysis.Integration.Measure.Estimates.DistanceExponential
 public import DifferentialGeometry.Analysis.Integration.Measure.Estimates.ExponentialTail
 public import DifferentialGeometry.Analysis.Integration.Measure.Estimates.GaussianTail
 public import DifferentialGeometry.Analysis.Integration.Measure.Estimates.LevelSetDecay
