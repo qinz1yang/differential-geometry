@@ -13712,7 +13712,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.Restar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.TimeDerivativeMaintenance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterCurvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterCurvatureBridge
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterCurvatureLow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterSupplyCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterSupplyCompatibility
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterSupplyExtendedCeiling
@@ -13721,7 +13720,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterSupplyS
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterThinAmbient
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterThinAmbientTransfer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterThinCase1
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterTransfer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterTransferLocal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterTransferVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterTwoLevelTime
