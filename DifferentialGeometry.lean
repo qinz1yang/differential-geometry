@@ -4651,7 +4651,6 @@ public import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Intrinsic
 public import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Iterated
 public import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.IteratedSmooth
 public import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Manifold
-public import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.SmoothRepresentative
 public import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Subcritical
 public import DifferentialGeometry.Analysis.Sobolev.Manifold.GradientPairing
 public import DifferentialGeometry.Analysis.Sobolev.Manifold.H1NormComparison
