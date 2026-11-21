@@ -11014,7 +11014,6 @@ public import DifferentialGeometry.Geometry.Fibration.SlimPlaneField
 public import DifferentialGeometry.Geometry.Fibration.SlimRank
 public import DifferentialGeometry.Geometry.Fibration.SlimRankTiers
 public import DifferentialGeometry.Geometry.Fibration.SlimRawAlignment
-public import DifferentialGeometry.Geometry.Fibration.SlimRemainderDecomposition
 public import DifferentialGeometry.Geometry.Fibration.SlimRemainderDomain
 public import DifferentialGeometry.Geometry.Fibration.SlimRemainderExclusion
 public import DifferentialGeometry.Geometry.Fibration.SlimSlabs
