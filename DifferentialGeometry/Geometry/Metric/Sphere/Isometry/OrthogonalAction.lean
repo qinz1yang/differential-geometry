@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Geometry.Metric.Pullback.Basic
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
 public import DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction
@@ -78,8 +79,6 @@ theorem pullbackMetric_round_eq (e : E ≃ₗᵢ[ℝ] E) :
   congr 1
 
 namespace Metric
-
-local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 theorem exists_linearIsometry_sphereDiffeo_eq
     (x y : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
