@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.Topology.FiberBundle.BallTrivialization.Defs
 public import DifferentialGeometry.Topology.Ehresmann.ProperSubmersion
 public import DifferentialGeometry.Topology.Manifold.DiffeomorphFamily
 public import DifferentialGeometry.Topology.Manifold.SubmersionFiber
@@ -214,8 +215,6 @@ section Ball
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-@[expose] def normedBallOpens (r : ℝ) : TopologicalSpace.Opens F := ⟨ball 0 r, isOpen_ball⟩
-
 omit [NormedSpace ℝ F] in
 theorem mem_normedBallOpens_iff {r : ℝ} {w : F} :
     w ∈ normedBallOpens (F := F) r ↔ ‖w‖ < r := by
@@ -226,9 +225,6 @@ omit [NormedSpace ℝ F] in
 theorem zero_mem_normedBallOpens {r : ℝ} (hr : 0 < r) :
     (0 : F) ∈ normedBallOpens (F := F) r :=
   mem_normedBallOpens_iff.mpr (by simpa using hr)
-
-def normedBallInner (r R : ℝ) : TopologicalSpace.Opens (normedBallOpens (F := F) r) :=
-  ⟨Subtype.val ⁻¹' ball 0 R, isOpen_ball.preimage continuous_subtype_val⟩
 
 omit [NormedSpace ℝ F] in
 theorem mem_normedBallInner_iff {r R : ℝ} {z : normedBallOpens (F := F) r} :

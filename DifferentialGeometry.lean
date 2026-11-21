@@ -22538,6 +22538,7 @@ public import DifferentialGeometry.Topology.FiberBundle.Associated.FiberBundle
 public import DifferentialGeometry.Topology.FiberBundle.Associated.Topology
 public import DifferentialGeometry.Topology.FiberBundle.Associated.VectorBundle
 public import DifferentialGeometry.Topology.FiberBundle.BallTrivialization
+public import DifferentialGeometry.Topology.FiberBundle.BallTrivialization.Defs
 public import DifferentialGeometry.Topology.FiberBundle.Compact
 public import DifferentialGeometry.Topology.FiberBundle.DiskFibre
 public import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
