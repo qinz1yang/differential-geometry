@@ -8649,7 +8649,6 @@ public import DifferentialGeometry.Geometry.Comparison.InteriorBallComparison
 public import DifferentialGeometry.Geometry.Comparison.InteriorBufferComparison
 public import DifferentialGeometry.Geometry.Comparison.IntrinsicAngularObstruction
 public import DifferentialGeometry.Geometry.Comparison.IntrinsicBufferComparison
-public import DifferentialGeometry.Geometry.Comparison.IntrinsicEightDirections
 public import DifferentialGeometry.Geometry.Comparison.IntrinsicEightHingeComparison
 public import DifferentialGeometry.Geometry.Comparison.IntrinsicEightMidpoint
 public import DifferentialGeometry.Geometry.Comparison.IntrinsicEightRadialComparison
@@ -8672,9 +8671,7 @@ public import DifferentialGeometry.Geometry.Comparison.LinearDimensionIdentity
 public import DifferentialGeometry.Geometry.Comparison.LocalChartCovering
 public import DifferentialGeometry.Geometry.Comparison.LocalDenseEuclideanTangents
 public import DifferentialGeometry.Geometry.Comparison.LocalDistanceComparison
-public import DifferentialGeometry.Geometry.Comparison.LocalEuclideanStrut
 public import DifferentialGeometry.Geometry.Comparison.LocalGeodesicDirections
-public import DifferentialGeometry.Geometry.Comparison.LocalPairedQualities
 public import DifferentialGeometry.Geometry.Comparison.LocalSphericalDirections
 public import DifferentialGeometry.Geometry.Comparison.LocalUniformStrutCharts
 public import DifferentialGeometry.Geometry.Comparison.LocalUnitComparisonClassification
@@ -8786,7 +8783,6 @@ public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBoundScalin
 public import DifferentialGeometry.Geometry.Comparison.SectionalZeroScale
 public import DifferentialGeometry.Geometry.Comparison.SegmentGermAngle
 public import DifferentialGeometry.Geometry.Comparison.ShorteningAngleLimit
-public import DifferentialGeometry.Geometry.Comparison.SimplexStrutNeighborhood
 public import DifferentialGeometry.Geometry.Comparison.SimplexStrutShortening
 public import DifferentialGeometry.Geometry.Comparison.SliceParallelTransport
 public import DifferentialGeometry.Geometry.Comparison.SmallModelDirections
