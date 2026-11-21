@@ -5,9 +5,83 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.GeneralPositionInDoubleCover
+public import DifferentialGeometry.Topology.PiecewiseLinear.DoublePointFibreAgreement
+public import DifferentialGeometry.Topology.PiecewiseLinear.SingularNormalForm
 
 @[expose] public section
+
+section
+
+open Set
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+open Classical in
+theorem doublePointSet_subset_iUnion_of_buffered_steps
+    {X Y : Type*} {P : Set X} (n : ℕ) (f : ℕ → X → Y)
+    (W V : Fin n → Set Y)
+    (hstep : ∀ i : Fin n, ∀ z ∉ V i,
+      (f (i.1 + 1)) ⁻¹' {z} = (f i.1) ⁻¹' {z})
+    (hV : ∀ i : Fin n, V i ⊆ ⋃ j : Fin n, W j)
+    (hinit : doublePointSet (f 0) P ⊆ ⋃ j : Fin n, W j) :
+    ∀ k : Fin (n + 1), doublePointSet (f k.1) P ⊆ ⋃ j : Fin n, W j := by
+  have hnat : ∀ k : ℕ, k ≤ n →
+      doublePointSet (f k) P ⊆ ⋃ j : Fin n, W j := by
+    intro k hk
+    induction k with
+    | zero => exact hinit
+    | succ k ih =>
+        have hkn : k < n := Nat.lt_of_succ_le hk
+        exact doublePointSet_subset_of_preimage_singleton_eq_off P
+          (hstep ⟨k, hkn⟩) (ih (Nat.le_of_lt hkn)) (hV ⟨k, hkn⟩)
+  intro k
+  exact hnat k.1 (Nat.lt_succ_iff.mp (by simpa [Nat.succ_eq_add_one] using k.2))
+
+end DifferentialGeometry.Topology.PiecewiseLinear
+
+end
+
+section
+
+open Set Topology
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+def HasNormalSingularCrossingAt
+    {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
+    (D : SingularTwoCell M) (BdM : Set M) (y : M) : Prop :=
+  ∃ e ∈ atlas (EuclideanSpace ℝ (Fin 3)) M, y ∈ e.source ∧
+    HasPLNormalDoubleCrossingAt (e ∘ D) (D.domain ∩ D ⁻¹' e.source)
+      (e '' (e.source ∩ BdM)) (e y)
+
+theorem buffered_step_preserves_doublePoint_cover
+    {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
+    {G A : SingularTwoCell M} {C V : Set M}
+    (hdomain : A.domain = G.domain)
+    (hfibre : ∀ z ∉ V, (A : EuclideanSpace ℝ (Fin 2) → M) ⁻¹' {z} =
+      (G : EuclideanSpace ℝ (Fin 2) → M) ⁻¹' {z})
+    (hG : doublePointSet G G.domain ⊆ C) (hV : V ⊆ C) :
+    doublePointSet A A.domain ⊆ C := by
+  simpa [hdomain, Set.iUnion_const] using
+    doublePointSet_subset_iUnion_of_buffered_steps
+      (X := EuclideanSpace ℝ (Fin 2)) (Y := M) (P := G.domain) 1
+      (fun k => if k = 0 then (G : EuclideanSpace ℝ (Fin 2) → M) else
+        (A : EuclideanSpace ℝ (Fin 2) → M))
+      (fun _ => C) (fun _ => V)
+      (by
+        intro i z hz
+        fin_cases i
+        simpa using hfibre z hz)
+      (by
+        intro i
+        simpa only [Set.iUnion_const] using hV)
+      (by
+        simpa [Set.iUnion_const] using hG)
+      ⟨1, by norm_num⟩
+
+end DifferentialGeometry.Topology.PiecewiseLinear
+
+end
 
 open Set Topology
 
