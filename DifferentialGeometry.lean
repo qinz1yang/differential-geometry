@@ -12886,8 +12886,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvatur
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvature.ContinuousFillCurvatureBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvature.ContinuousFillWindowBoundaryFlux
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvature.ContinuousFillWindowBoundaryFluxComparison
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvature.CurvatureBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvature.HorocycleBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExterior
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExteriorCollars
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExteriorConvexity
