@@ -13602,7 +13602,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LiftDatum
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LiftFs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LiftFsIco
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LinkedBirthJets
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LinkedCanonicalWindowTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LinkedCanonicalWindows
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LinkedRecordRewindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LinkedRecordSupply
