@@ -14,8 +14,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.Manifold
 abbrev HypersurfaceOrientation.E2 := EuclideanSpace ℝ (Fin 2)
 abbrev HypersurfaceOrientation.E3 := EuclideanSpace ℝ (Fin 3)
-def surfaceBasis : Basis (Fin 2) ℝ HypersurfaceOrientation.E2 := (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis
-def surfaceIndex : Fin 2 ≃ Fin (Module.finrank ℝ HypersurfaceOrientation.E2) := finCongr (by simp)
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace HypersurfaceOrientation.E2 M] [IsManifold (𝓡 2) ∞ M]
 
 def surfaceDerivative (f : M → HypersurfaceOrientation.E3) (p : M) : HypersurfaceOrientation.E2 →L[ℝ] HypersurfaceOrientation.E3 :=
@@ -105,27 +103,27 @@ theorem normalFrameInChart_continuousAt (f N : M → HypersurfaceOrientation.E3)
 def hypersurfaceOrientationField (f N : M → HypersurfaceOrientation.E3)
     (h : ∀ p, Bijective (hypersurfaceNormalFrame f N p)) (o : Orientation ℝ HypersurfaceOrientation.E3 (Fin 3))
     (p : M) : Orientation ℝ HypersurfaceOrientation.E2 (Fin (Module.finrank ℝ HypersurfaceOrientation.E2)) :=
-  Orientation.reindex ℝ HypersurfaceOrientation.E2 surfaceIndex
-    (normalFirstOrientation (hypersurfaceNormalFrameEquiv f N h p).toLinearEquiv surfaceBasis o)
+  Orientation.reindex ℝ HypersurfaceOrientation.E2 (finCongr (by simp))
+    (normalFirstOrientation (hypersurfaceNormalFrameEquiv f N h p).toLinearEquiv (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis o)
 
 theorem hypersurface_chart_representation (f N : M → HypersurfaceOrientation.E3)
     (h : ∀ p, Bijective (hypersurfaceNormalFrame f N p)) (o : Orientation ℝ HypersurfaceOrientation.E3 (Fin 3))
     (p : M) (x : (chartAt HypersurfaceOrientation.E2 p).source) :
     Orientation.map _ (preferredChartTangentEquiv (𝓡 2) p x.val x.property).toLinearEquiv
       (hypersurfaceOrientationField f N h o x.val) =
-      Orientation.reindex ℝ HypersurfaceOrientation.E2 surfaceIndex
-        (normalFirstOrientation (normalFrameInChart f N h p x).toLinearEquiv surfaceBasis o) := by
+      Orientation.reindex ℝ HypersurfaceOrientation.E2 (finCongr (by simp))
+        (normalFirstOrientation (normalFrameInChart f N h p x).toLinearEquiv (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis o) := by
   have hchange := normalFirstOrientation_change_boundary
     (hypersurfaceNormalFrameEquiv f N h x.val).toLinearEquiv
-    (preferredChartTangentEquiv (𝓡 2) p x.val x.property).symm.toLinearEquiv surfaceBasis surfaceBasis o
+    (preferredChartTangentEquiv (𝓡 2) p x.val x.property).symm.toLinearEquiv (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis o
   have hm : ∀ (A : HypersurfaceOrientation.E2 ≃ₗ[ℝ] HypersurfaceOrientation.E2) (q : Orientation ℝ HypersurfaceOrientation.E2 (Fin 2)),
-      Orientation.map (Fin (Module.finrank ℝ HypersurfaceOrientation.E2)) A (Orientation.reindex ℝ HypersurfaceOrientation.E2 surfaceIndex q) =
-        Orientation.reindex ℝ HypersurfaceOrientation.E2 surfaceIndex (Orientation.map (Fin 2) A q) := by
+      Orientation.map (Fin (Module.finrank ℝ HypersurfaceOrientation.E2)) A (Orientation.reindex ℝ HypersurfaceOrientation.E2 (finCongr (by simp)) q) =
+        Orientation.reindex ℝ HypersurfaceOrientation.E2 (finCongr (by simp)) (Orientation.map (Fin 2) A q) := by
     intro A q
     induction q using Module.Ray.ind
     rfl
   rw [hypersurfaceOrientationField, hm]
-  exact congrArg (Orientation.reindex ℝ HypersurfaceOrientation.E2 surfaceIndex) hchange.symm
+  exact congrArg (Orientation.reindex ℝ HypersurfaceOrientation.E2 (finCongr (by simp))) hchange.symm
 
 def hypersurfaceSmoothOrientation (f N : M → HypersurfaceOrientation.E3)
     (hf : ContMDiff (𝓡 2) (𝓡 3) ∞ f) (hN : Continuous N)
@@ -139,11 +137,11 @@ def hypersurfaceSmoothOrientation (f N : M → HypersurfaceOrientation.E3)
     Orientation.map _ (preferredChartTangentEquiv (𝓡 2) p x.val x.property).toLinearEquiv
       (hypersurfaceOrientationField f N h o x.val)
   have hg : ∀ᶠ x in 𝓝 pS, g x = g pS := by
-    have he := normalFirstOrientation_eventually_eq (normalFrameInChart f N h p) surfaceBasis pS
+    have he := normalFirstOrientation_eventually_eq (normalFrameInChart f N h p) (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis pS
       (normalFrameInChart_continuousAt f N hf hN h p) o
     filter_upwards [he] with x hx
     exact (hypersurface_chart_representation f N h o p x).trans
-      ((congrArg (Orientation.reindex ℝ HypersurfaceOrientation.E2 surfaceIndex) hx).trans
+      ((congrArg (Orientation.reindex ℝ HypersurfaceOrientation.E2 (finCongr (by simp))) hx).trans
         (hypersurface_chart_representation f N h o p pS).symm)
   obtain ⟨U, hU, hp, hloc⟩ := locallyConstant_neighborhood_of_eventually_eq S pS g hg
   exact ⟨U, hU, hp, hloc⟩
@@ -152,6 +150,6 @@ theorem hypersurfaceSmoothOrientation_apply (f N : M → HypersurfaceOrientation
     (hf : ContMDiff (𝓡 2) (𝓡 3) ∞ f) (hN : Continuous N)
     (h : ∀ p, Bijective (hypersurfaceNormalFrame f N p)) (o : Orientation ℝ HypersurfaceOrientation.E3 (Fin 3)) (p : M) :
     (hypersurfaceSmoothOrientation f N hf hN h o).val p =
-      Orientation.reindex ℝ HypersurfaceOrientation.E2 surfaceIndex
-        (normalFirstOrientation (hypersurfaceNormalFrameEquiv f N h p).toLinearEquiv surfaceBasis o) := rfl
+      Orientation.reindex ℝ HypersurfaceOrientation.E2 (finCongr (by simp))
+        (normalFirstOrientation (hypersurfaceNormalFrameEquiv f N h p).toLinearEquiv (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis o) := rfl
 end DifferentialGeometry.Topology.Manifold
