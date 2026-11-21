@@ -31,38 +31,6 @@ namespace DifferentialGeometry.Analysis
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-private local instance covectorDualNormedAddCommGroup : NormedAddCommGroup ((E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance covectorDualNormedSpace : NormedSpace ℝ ((E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-private local instance covectorBilinNormedAddCommGroup :
-    NormedAddCommGroup ((E →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance covectorBilinNormedSpace :
-    NormedSpace ℝ ((E →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-private local instance timeCovectorNormedAddCommGroup : NormedAddCommGroup ((ℝ × E) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance projectionNormedAddCommGroup :
-    NormedAddCommGroup (((ℝ × E) →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ)) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance projectionNormedSpace :
-    NormedSpace ℝ (((ℝ × E) →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ)) :=
-  ContinuousLinearMap.toNormedSpace
-
-private local instance timeDualNormedAddCommGroup :
-    NormedAddCommGroup (((ℝ × E) →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance timeDualNormedSpace : NormedSpace ℝ (((ℝ × E) →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
 private theorem locallyIntegrableOn_weak_log_coefficient
     {Ω : Set (ℝ × E)} (hΩ : IsOpen Ω)
     {f : (ℝ × E) → ℝ} (hf : LocallyLipschitzOn Ω f)
@@ -115,47 +83,6 @@ attribute [local instance] PointedRiemannianManifold.topology
 
 local notation "U" => poleRescaledFlowSeq F hcar hreg b hbmem tau q hsigma
 local notation "Y" => poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma
-
-private local instance covectorNormedAddCommGroup : NormedAddCommGroup (E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance covectorNormedSpace : NormedSpace ℝ (E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-private local instance covectorDualNormedAddCommGroup : NormedAddCommGroup ((E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance covectorDualNormedSpace : NormedSpace ℝ ((E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-private local instance covectorBilinNormedAddCommGroup :
-    NormedAddCommGroup ((E →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance covectorBilinNormedSpace :
-    NormedSpace ℝ ((E →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-private local instance timeCovectorNormedAddCommGroup : NormedAddCommGroup ((ℝ × E) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance timeCovectorNormedSpace : NormedSpace ℝ ((ℝ × E) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-private local instance projectionNormedAddCommGroup :
-    NormedAddCommGroup (((ℝ × E) →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ)) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance projectionNormedSpace :
-    NormedSpace ℝ (((ℝ × E) →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ)) :=
-  ContinuousLinearMap.toNormedSpace
-
-private local instance timeDualNormedAddCommGroup :
-    NormedAddCommGroup (((ℝ × E) →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance timeDualNormedSpace : NormedSpace ℝ (((ℝ × E) →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
 
 omit [MeasurableSpace E] [BorelSpace E] [I.Boundaryless] in
 private theorem continuousOn_chartInvGramOnE_of_chartGradientBilin
