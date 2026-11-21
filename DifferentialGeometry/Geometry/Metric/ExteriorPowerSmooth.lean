@@ -35,10 +35,6 @@ def mapContinuousLinearMap (k : ℕ) (f : E →L[ℝ] F) : (⋀[ℝ]^k E) →L[�
 theorem mapContinuousLinearMap_apply (k : ℕ) (f : E →L[ℝ] F) (u : ⋀[ℝ]^k E) :
     mapContinuousLinearMap k f u = map k f.toLinearMap u := rfl
 
-theorem mapContinuousLinearMap_ιMulti (k : ℕ) (f : E →L[ℝ] F) (v : Fin k → E) :
-    mapContinuousLinearMap k f (ιMulti ℝ k v) = ιMulti ℝ k (fun i => f (v i)) :=
-  map_apply_ιMulti f.toLinearMap v
-
 @[simp]
 theorem mapContinuousLinearMap_id (k : ℕ) :
     mapContinuousLinearMap k (ContinuousLinearMap.id ℝ E) =
@@ -83,7 +79,7 @@ theorem contDiff_mapContinuousLinearMap (k : ℕ) (n : ℕ∞ω) :
   induction hu using Submodule.span_induction with
   | mem u hu =>
     obtain ⟨v, rfl⟩ := hu
-    simp_rw [mapContinuousLinearMap_ιMulti]
+    simp_rw [mapContinuousLinearMap_apply, map_apply_ιMulti]
     exact (contDiff_ιMulti k n).comp
       (contDiff_pi.mpr fun i => contDiff_id.clm_apply contDiff_const)
   | zero =>
