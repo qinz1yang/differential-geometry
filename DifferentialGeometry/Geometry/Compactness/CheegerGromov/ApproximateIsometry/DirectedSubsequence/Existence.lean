@@ -417,7 +417,7 @@ private theorem exists_directed_approximations_on_buffered_balls
         PartialDiffeomorphMetricApproximationBounds.transForward (I := I)
           (chainComp (I := I) (Mf := fun i => (X.obj (σ i)).M) Ψ s l) (Ψ (s + l))
           hU₁_source hK₂_source himg_mid hKcompactF hKU₁F hc0F2
-          hfeedF0 hqF1 (sepEnvelope_c0 c0F covF) (sepEnvelope_cov c0F covF)
+          hfeedF0 hqF1 (le_max_left _ _) (le_max_right _ _)
           hδF0 le_rfl le_rfl C hC0
           (by
             dsimp [c0Next, c0NF, sepNextC0]
@@ -520,7 +520,7 @@ private theorem exists_directed_approximations_on_buffered_balls
           (Ψ s) (chainCompOfAddEq (I := I) (Mf := fun i => (X.obj (σ i)).M) Ψ l (s + 1) (s + (l + 1))
             htail_index)
           DstepRopen.source_sub hKtail_source himg_step_mid hKcompactF hKU₁F hc0R2
-          hfeedR0 hqR1 (sepEnvelope_c0 c0R covR) (sepEnvelope_cov c0R covR)
+          hfeedR0 hqR1 (le_max_left _ _) (le_max_right _ _)
           hδR0 le_rfl le_rfl C hC0
           (by
             dsimp [c0Next, c0NR, sepNextC0]

@@ -39,21 +39,13 @@ theorem geomTailBudget : ∀ ε : ℝ, 0 < ε → ∃ j₀ : ℕ, ∀ j : ℕ, j
 def nextTol (a δ B : ℝ) : ℝ :=
   max (a / (1 - a) + δ * B) (δ / (1 - δ) + a * B)
 
-theorem nextTol_left (a δ B : ℝ) :
-    a / (1 - a) + δ * B ≤ nextTol a δ B :=
-  le_max_left _ _
-
-theorem nextTol_right (a δ B : ℝ) :
-    δ / (1 - δ) + a * B ≤ nextTol a δ B :=
-  le_max_right _ _
-
 theorem nextTol_pos {a δ B : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (hδ0 : 0 < δ)
     (hB0 : 0 ≤ B) :
     0 < nextTol a δ B := by
   have hden : 0 < 1 - a := by linarith
   have hfrac : 0 < a / (1 - a) := div_pos ha0 hden
   have hδB : 0 ≤ δ * B := mul_nonneg hδ0.le hB0
-  exact lt_of_lt_of_le (by linarith) (nextTol_left a δ B)
+  exact lt_of_lt_of_le (by linarith) (le_max_left _ _)
 
 def sepEnvelope (c0 cov : ℝ) : ℝ :=
   max (c0 / (1 - c0)) cov
@@ -64,18 +56,10 @@ def sepNextC0 (c0 cov δ : ℝ) : ℝ :=
 def sepNextCov (c0 cov δ B : ℝ) : ℝ :=
   sepEnvelope c0 cov + δ * B
 
-theorem sepEnvelope_c0 (c0 cov : ℝ) :
-    c0 / (1 - c0) ≤ sepEnvelope c0 cov :=
-  le_max_left _ _
-
-theorem sepEnvelope_cov (c0 cov : ℝ) :
-    cov ≤ sepEnvelope c0 cov :=
-  le_max_right _ _
-
 theorem sepEnvelope_nonneg {c0 cov : ℝ} (hc0 : 0 ≤ c0) (hc1 : c0 < 1) :
     0 ≤ sepEnvelope c0 cov := by
   have hden : 0 ≤ 1 - c0 := by linarith
-  exact le_trans (div_nonneg hc0 hden) (sepEnvelope_c0 c0 cov)
+  exact le_trans (div_nonneg hc0 hden) (le_max_left _ _)
 
 theorem sepEnvelope_le_one {c0 cov : ℝ} (hc0_half : c0 ≤ 1 / 2) (hcov : cov ≤ 1) :
     sepEnvelope c0 cov ≤ 1 := by
@@ -84,14 +68,6 @@ theorem sepEnvelope_le_one {c0 cov : ℝ} (hc0_half : c0 ≤ 1 / 2) (hcov : cov 
     rw [div_le_one hden]
     linarith
   exact max_le hc0frac hcov
-
-theorem sepNextC0_bound (c0 cov δ : ℝ) :
-    c0 + δ * (1 + sepEnvelope c0 cov) ≤ sepNextC0 c0 cov δ :=
-  le_rfl
-
-theorem sepNextCov_bound (c0 cov δ B : ℝ) :
-    sepEnvelope c0 cov + δ * B ≤ sepNextCov c0 cov δ B :=
-  le_rfl
 
 def sepTail (s l : ℕ) : ℝ :=
   ∑ i ∈ Finset.range l, (1 / 2 : ℝ) ^ (s + i + 1)
