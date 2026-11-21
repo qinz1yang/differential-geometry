@@ -8452,7 +8452,6 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteRadialComparison
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.BandProduct
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.BilinearSeparation
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.BoundedFlow
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.BusemannConvexity
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicCircle
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicCylinder
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicNormal
@@ -8534,7 +8533,6 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveHinge
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveMaximalSet
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveOpenCore
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveOrthogonalShift
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveRayExhaustion
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveSteps
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrder
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrderImage

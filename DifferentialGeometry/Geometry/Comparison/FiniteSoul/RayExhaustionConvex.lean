@@ -1,8 +1,9 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.SquaredDistanceGeodesic
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.BusemannConvexity
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveMaximalSet
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TotallyConvex
+public import DifferentialGeometry.Geometry.Comparison.Soul.BusemannLevels
 public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.HopfRinow
 public import Mathlib.Order.CompletePartialOrder
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
@@ -22,6 +23,76 @@ public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
 public import Mathlib.Topology.Algebra.Order.LiminfLimsup
 
 @[expose] public section
+
+section BusemannConvexity
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Filter
+open scoped Topology NNReal
+
+namespace DifferentialGeometry.Geometry.FiniteSoul
+
+open DifferentialGeometry.Geometry.Topology
+
+variable {X : Type*} [MetricSpace X]
+
+theorem convexOn_busemann_comp_of_convexOn_mul_sq_sub_sq {c : ℝ≥0 → X} (hc : Isometry c)
+    {σ : ℝ → X} {a : ℝ} {D : Set ℝ}
+    (hσ : ∀ s : ℝ≥0, ConvexOn ℝ D (fun t => a * t ^ 2 - dist (c s) (σ t) ^ 2)) :
+    ConvexOn ℝ D (fun t => busemann c (σ t)) := by
+  let F : ℝ≥0 → ℝ → ℝ := fun s t =>
+    (1 / 2 * (s : ℝ)⁻¹) * (a * t ^ 2 - dist (c s) (σ t) ^ 2 + (s : ℝ) ^ 2)
+  have hF (s : ℝ≥0) : ConvexOn ℝ D (F s) :=
+    ((hσ s).add_const ((s : ℝ) ^ 2)).smul (by positivity)
+  have hlim (t : ℝ) : Tendsto (fun s => F s t) atTop (𝓝 (busemann c (σ t))) := by
+    have hB := tendsto_busemannApprox hc (σ t)
+    have hinv : Tendsto (fun s : ℝ≥0 => (s : ℝ)⁻¹) atTop (𝓝 0) :=
+      tendsto_inv_atTop_zero.comp (NNReal.tendsto_coe_atTop.2 tendsto_id)
+    have hcorr := ((tendsto_const_nhds :
+      Tendsto (fun _ : ℝ≥0 => a * t ^ 2) atTop (𝓝 (a * t ^ 2))).sub (hB.pow 2)).mul
+      ((tendsto_const_nhds : Tendsto (fun _ : ℝ≥0 => (1 / 2 : ℝ)) atTop (𝓝 (1 / 2))).mul hinv)
+    have h := hB.add hcorr
+    simp only [mul_zero, add_zero] at h
+    apply h.congr'
+    filter_upwards [eventually_gt_atTop (0 : ℝ≥0)] with s hs
+    have hs' : (s : ℝ) ≠ 0 := ne_of_gt hs
+    dsimp only [F, busemannApprox]
+    rw [dist_comm (c s) (σ t)]
+    field_simp
+    ring
+  refine ⟨(hσ 0).1, ?_⟩
+  intro x hx y hy p q hp hq hpq
+  exact le_of_tendsto_of_tendsto (hlim (p • x + q • y))
+    (((hlim x).const_mul p).add ((hlim y).const_mul q))
+    (Eventually.of_forall fun s => (hF s).2 hx hy hp hq hpq)
+
+theorem convexOn_busemann_comp_of_convexOn_sq_sub_sq
+    {c : ℝ≥0 → X} (hc : Isometry c) {σ : ℝ → X}
+    (hσ : ∀ s : ℝ≥0, ConvexOn ℝ univ (fun t => t ^ 2 - dist (c s) (σ t) ^ 2)) :
+    ConvexOn ℝ univ (fun t => busemann c (σ t)) :=
+  convexOn_busemann_comp_of_convexOn_mul_sq_sub_sq hc (a := 1)
+    (fun s => (hσ s).congr fun t _ => by rw [one_mul])
+
+theorem convexOn_rayExhaustion_comp (o : X) {σ : ℝ → X} {D : Set ℝ} (hD : Convex ℝ D)
+    (h : ∀ c : ℝ≥0 → X, Isometry c → c 0 = o → ConvexOn ℝ D (fun t => busemann c (σ t))) :
+    ConvexOn ℝ D (fun t => rayExhaustion o (σ t)) := by
+  refine ⟨hD, fun x hx y hy a b ha hb hab => ?_⟩
+  have hR : 0 ≤ a • rayExhaustion o (σ x) + b • rayExhaustion o (σ y) :=
+    add_nonneg (smul_nonneg ha (rayExhaustion_nonneg o _))
+      (smul_nonneg hb (rayExhaustion_nonneg o _))
+  refine (rayExhaustion_le_iff hR).2 fun c hc hc0 => ?_
+  exact ((h c hc hc0).2 hx hy ha hb hab).trans
+    (add_le_add (smul_le_smul_of_nonneg_left (busemann_le_rayExhaustion hc hc0 _) ha)
+      (smul_le_smul_of_nonneg_left (busemann_le_rayExhaustion hc hc0 _) hb))
+
+end DifferentialGeometry.Geometry.FiniteSoul
+
+end
+
+end BusemannConvexity
 
 set_option autoImplicit false
 
@@ -187,3 +258,66 @@ theorem isCompact_isTotallyConvexFinite_rayExhaustion_sublevel
     isTotallyConvexFinite_rayExhaustion_sublevel g hr hnorm hsec o t⟩
 
 end DifferentialGeometry.Geometry.FiniteSoul
+
+section ShaveRayExhaustion
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Bundle Manifold Set Filter Metric
+open scoped Manifold ContDiff Topology
+
+namespace DifferentialGeometry.Geometry.FiniteSoul
+
+open DifferentialGeometry.Geometry.Topology (rayExhaustion)
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
+  [CompleteSpace M]
+
+attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+
+variable {r : ℕ∞}
+
+theorem shave_rayExhaustion_sublevel_dim_two [ConnectedSpace M] [NoncompactSpace M]
+    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
+    (hr : 3 ≤ r)
+    (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
+    (hsec : ∀ y : M, ∀ w₁ w₂ : TangentSpace I y, 0 ≤ g.sectionalCurvature y w₁ w₂)
+    (hdim : Module.finrank ℝ E = 2) (o : M) {t : ℝ}
+    (hne : {x : M | rayExhaustion o x ≤ t}.Nonempty) :
+    (frontier {x : M | rayExhaustion o x ≤ t}).Nonempty ∧
+      IsCompact {x ∈ {x : M | rayExhaustion o x ≤ t} | ∀ y ∈ {x : M | rayExhaustion o x ≤ t},
+        infDist y (frontier {x : M | rayExhaustion o x ≤ t}) ≤
+          infDist x (frontier {x : M | rayExhaustion o x ≤ t})} ∧
+      {x ∈ {x : M | rayExhaustion o x ≤ t} | ∀ y ∈ {x : M | rayExhaustion o x ≤ t},
+        infDist y (frontier {x : M | rayExhaustion o x ≤ t}) ≤
+          infDist x (frontier {x : M | rayExhaustion o x ≤ t})}.Nonempty ∧
+      IsTotallyConvexFinite g {x ∈ {x : M | rayExhaustion o x ≤ t} |
+        ∀ y ∈ {x : M | rayExhaustion o x ≤ t},
+          infDist y (frontier {x : M | rayExhaustion o x ≤ t}) ≤
+            infDist x (frontier {x : M | rayExhaustion o x ≤ t})} ∧
+      {x ∈ {x : M | rayExhaustion o x ≤ t} | ∀ y ∈ {x : M | rayExhaustion o x ≤ t},
+        infDist y (frontier {x : M | rayExhaustion o x ≤ t}) ≤
+          infDist x (frontier {x : M | rayExhaustion o x ≤ t})} ⊆ {x : M | rayExhaustion o x ≤ t} ∧
+      interior {x ∈ {x : M | rayExhaustion o x ≤ t} | ∀ y ∈ {x : M | rayExhaustion o x ≤ t},
+        infDist y (frontier {x : M | rayExhaustion o x ≤ t}) ≤
+          infDist x (frontier {x : M | rayExhaustion o x ≤ t})} = ∅ := by
+  have : NeZero (Module.finrank ℝ E) := ⟨by rw [hdim]; norm_num⟩
+  have : ProperSpace M := Manifold.properSpace_of_isRiemannianManifold I
+  have : SigmaCompactSpace M := inferInstance
+  obtain ⟨hCc, hconv⟩ :=
+    isCompact_isTotallyConvexFinite_rayExhaustion_sublevel g (le_trans (by norm_num) hr) hnorm hsec o t
+  have hB := nonempty_frontier_iff.2 ⟨hne, hCc.ne_univ⟩
+  exact ⟨hB, isCompact_isTotallyConvexFinite_argmax_infDist_frontier g hr hnorm hsec hdim hCc hne
+    hconv hB⟩
+
+end DifferentialGeometry.Geometry.FiniteSoul
+
+end
+
+end ShaveRayExhaustion
