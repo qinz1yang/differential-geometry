@@ -759,7 +759,6 @@ public import DifferentialGeometry.Analysis.Calculus.Periodic.Convergence
 public import DifferentialGeometry.Analysis.Calculus.Periodic.Derivative
 public import DifferentialGeometry.Analysis.Calculus.Periodic.Immersion
 public import DifferentialGeometry.Analysis.Calculus.Periodic.ImmersionLift
-public import DifferentialGeometry.Analysis.Calculus.Periodic.MonotoneConvolution
 public import DifferentialGeometry.Analysis.Calculus.Periodic.MonotoneLiftApproximation
 public import DifferentialGeometry.Analysis.Calculus.Periodic.Smoothing
 public import DifferentialGeometry.Analysis.Calculus.Periodic.SmoothingFamilies
