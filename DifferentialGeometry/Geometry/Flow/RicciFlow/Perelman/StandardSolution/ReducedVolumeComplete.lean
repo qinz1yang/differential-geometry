@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ExpDensity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MinNonconjugacy
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ReducedVolumeComplete.Defs
 
 @[expose] public section
 
@@ -38,14 +39,6 @@ private local instance : BorelSpace M := ⟨rfl⟩
 section VolumeDefinition
 
 variable [T2Space M] [SigmaCompactSpace M]
-
-noncomputable def redVolume
-    (S : SolutionOn (I := I) (M := M) D)
-    (T : ℝ) (x : M) (tau : ℝ) : ℝ≥0∞ :=
-  ∫⁻ y, ENNReal.ofReal
-    (DifferentialGeometry.RicciFlow.Perelman.redDensity S T x y tau)
-    ∂riemannianVolumeMeasure (I := I) (M := M)
-      (S.base.metric (T - tau))
 
 theorem redVolume_eq_upstream
     (S : SolutionOn (I := I) (M := M) D)
