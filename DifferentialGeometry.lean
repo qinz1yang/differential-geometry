@@ -25478,7 +25478,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.FaceArc
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallNeighborhoods
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallUpdate
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallVocabulary
-public import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallVocabulary.Defs
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceBalls
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceDiskIncidence
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceDisks
