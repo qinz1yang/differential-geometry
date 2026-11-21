@@ -14294,7 +14294,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SingleModelP
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SingleTimeCurv
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SingleTimeFam
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SingleTimeHLow
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SlabDistanceComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SlabForward
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SlabScalarWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SlabSeedFirstExit
