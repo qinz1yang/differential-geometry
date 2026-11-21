@@ -190,7 +190,7 @@ theorem HasStageSeed.exists_radius_diag
   let T := stageNested inp P L0 hseed
   obtain ⟨d, hd, hdf⟩ :=
     DifferentialGeometry.exists_strictMono_diagonal_of_nested T.sigma T.tau
-      T.sigma_strict T.tau_strict T.sigma_zero T.sigma_succ
+      T.sigma_strict T.tau_strict T.sigma_succ
   let psi := L0.φ ∘ d
   have hpsi : StrictMono psi := L0.φ_mono.comp hd
   refine ⟨psi, hpsi, ?_⟩
@@ -304,7 +304,7 @@ theorem HasStageSeedOn.exists_radius_diag
   let T := stageNestedOn inp P L0 chart hseed
   obtain ⟨d, hd, hdf⟩ :=
     DifferentialGeometry.exists_strictMono_diagonal_of_nested T.sigma T.tau
-      T.sigma_strict T.tau_strict T.sigma_zero T.sigma_succ
+      T.sigma_strict T.tau_strict T.sigma_succ
   let psi := L0.φ ∘ d
   have hpsi : StrictMono psi := L0.φ_mono.comp hd
   refine ⟨psi, hpsi, ?_⟩

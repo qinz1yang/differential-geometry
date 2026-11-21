@@ -147,7 +147,7 @@ private def nestedTailFactor (tau : ℕ → ℕ → ℕ) (q n : ℕ) : ℕ :=
 
 theorem exists_strictMono_diagonal_of_nested (sigma tau : ℕ → ℕ → ℕ)
     (hsigma : ∀ m, StrictMono (sigma m)) (htau : ∀ m, StrictMono (tau m))
-    (_hzero : sigma 0 = id) (hstep : ∀ m, sigma (m + 1) = sigma m ∘ tau m) :
+    (hstep : ∀ m, sigma (m + 1) = sigma m ∘ tau m) :
     ∃ d : ℕ → ℕ, StrictMono d ∧ ∀ q : ℕ, ∃ rho : ℕ → ℕ, StrictMono rho ∧
       ∀ n : ℕ, d (q + n) = sigma q (tau q (rho n)) := by
   classical
