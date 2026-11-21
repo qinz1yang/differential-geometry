@@ -16,7 +16,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 
-local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
