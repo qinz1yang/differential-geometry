@@ -5802,7 +5802,6 @@ public import DifferentialGeometry.Analysis.TimeInterval.Basic
 public import DifferentialGeometry.Analysis.TimeInterval.Defs
 public import DifferentialGeometry.Analysis.Viscosity.ColeHopf
 public import DifferentialGeometry.Analysis.Viscosity.Comparison
-public import DifferentialGeometry.Analysis.Viscosity.Differentiability
 public import DifferentialGeometry.Analysis.Viscosity.Distribution
 public import DifferentialGeometry.Analysis.Viscosity.FirstOrder
 public import DifferentialGeometry.Analysis.Viscosity.Parabolic
