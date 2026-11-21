@@ -1050,7 +1050,6 @@ public import DifferentialGeometry.Analysis.Complex.CauchyTransform.Disk
 public import DifferentialGeometry.Analysis.Complex.CauchyTransform.FixedPoint
 public import DifferentialGeometry.Analysis.Complex.CauchyTransform.FundamentalSolution
 public import DifferentialGeometry.Analysis.Complex.CauchyTransform.HolderRegularity
-public import DifferentialGeometry.Analysis.Complex.CauchyTransform.OffSupport
 public import DifferentialGeometry.Analysis.Complex.CauchyTransform.PointwiseEquation
 public import DifferentialGeometry.Analysis.Complex.CauchyTransform.WeakEquation
 public import DifferentialGeometry.Analysis.Complex.Cayley
