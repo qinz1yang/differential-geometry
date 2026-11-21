@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.CollarCompetitors
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.SmallPrefixTrace
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.SmoothCollarContact
 public import DifferentialGeometry.Analysis.Integration.WeightedActionPartition
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
@@ -123,32 +124,6 @@ private theorem sum_weighted_stage_action_eq_collar_action
         (∫ r in H.regularizedStageStart T a i.val.castSucc..lo (jo i), f (jo i) r) = _
       rw [ho, hn]
       exact (hseam i).symm
-
-private theorem weighted_integral_eq_stage_of_eqOn
-    (H : ObservedHistory) (j : Fin (H.eventCount + 1))
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := ThreeModel) (M := (H.stage j).Carrier) D)
-    (T a b : ℝ) (beta gamma : ℝ → (H.stage j).Carrier) (w : ℝ → ℝ)
-    (hmetric : ∀ r ∈ uIoo a b, S.base.metric (T - r ^ 2) = H.stageMetric j (T - r ^ 2))
-    (heq : EqOn beta gamma (uIoo a b)) :
-    (∫ r in a..b, w r * lRegularizedLagrangian S T beta r) =
-      ∫ r in a..b, w r * H.stageRegularizedLagrangian j T gamma r := by
-  apply intervalIntegral.integral_congr_uIoo
-  intro r hr
-  apply congrArg (fun z => w r * z)
-  have hev : beta =ᶠ[𝓝 r] gamma := heq.eventuallyEq_of_mem (isOpen_Ioo.mem_nhds hr)
-  have hvel : lVelocity (I := ThreeModel) beta r = lVelocity (I := ThreeModel) gamma r := by
-    unfold lVelocity
-    rw [hev.mfderiv_eq]
-    rfl
-  change ((1 / 2 : ℝ) *
-      (S.base.metric (T - r ^ 2)).inner (beta r)
-        (lVelocity (I := ThreeModel) beta r) (lVelocity (I := ThreeModel) beta r) +
-      2 * r ^ 2 * metricScalarAt (S.base.metric (T - r ^ 2)) (beta r)) =
-    ((1 / 2 : ℝ) * (H.stageMetric j (T - r ^ 2)).inner (gamma r)
-        (lVelocity (I := ThreeModel) gamma r) (lVelocity (I := ThreeModel) gamma r) +
-      2 * r ^ 2 * metricScalarAt (H.stageMetric j (T - r ^ 2)) (gamma r))
-  rw [hmetric r hr, hvel, hev.self_of_nhds]
 
 private theorem sum_weighted_stage_action_eq_smooth_collar_action
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)

@@ -18,7 +18,7 @@ open scoped _root_.Manifold ContDiff _root_.Topology BigOperators Interval
 
 universe u
 
-private theorem weighted_integral_eq_stage_of_eqOn
+theorem weighted_integral_eq_stage_of_eqOn
     (H : ObservedHistory) (j : Fin (H.eventCount + 1))
     {D : RealTimeInterval}
     (S : SolutionOn (I := ThreeModel) (M := (H.stage j).Carrier) D)
