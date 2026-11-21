@@ -13936,7 +13936,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckScaleAnd
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckScaleCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckScaleComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckScaleDistanceControl
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckScaleRatioDichotomy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckScaleSeparation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckSeparation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckSeparationConstants
