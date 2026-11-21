@@ -44,9 +44,7 @@ theorem boundary_graphPresentation_of_product (S : BoundarySupply K A β βd εN
 
 theorem BoundaryGeometricOutput.graphPresentation_of_product
     {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ
-      W g δn n B oM} {Φ : BoundaryInteriorSlots S} {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ}
-    {bcut bder κ : ℝ} {O : BoundaryGeometricOutput S Φ Kj Ξ Sg eg c cw bcut bder κ}
-    {cert : S.LabelledWholeProduct} (_hO : O = .product cert) :
+      W g δn n B oM} {cert : S.LabelledWholeProduct} :
     ∃ Et : BoundaryTori W S.boundaryCollar.cusp.count,
       Nonempty {D : DecompositionCertificate W Et // D.RimProduct} ∧
         ∀ i, range (Et.torusMap i) = S.boundaryCollar.cusp.component i :=
