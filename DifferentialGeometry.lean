@@ -13859,8 +13859,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Noncollapsed
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncorePoint
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncorePointBase
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NormalizedPersistence
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NormalizedRicciDefectUniform
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NormalizedRicciTensorThreshold
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NormalizedScalarEventBranch
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NormalizedVolumeBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ObservedHistoryCanonicalControl
