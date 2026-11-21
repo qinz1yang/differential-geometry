@@ -55,7 +55,7 @@ theorem exists_extendedGeodesicStrip_lipschitz_radius [Nonempty M] [Preconnected
   refine ⟨K * C, fun z w => ?_⟩
   have h := @DifferentialGeometry.Topology.lipschitzWith_comp_of_lipschitzOn_range
     ℂ ℂ M _ _ instM stripClamp unitStrip C hC
-    (fun z _ => stripClamp_mem z) (geodesicStrip g γ₀ γ₁) K
+    (fun z _ => (projIcc 0 1 zero_le_one z.re).property) (geodesicStrip g γ₀ γ₁) K
     (fun z hz w hw => hK z hz w hw)
   exact h z w
 
