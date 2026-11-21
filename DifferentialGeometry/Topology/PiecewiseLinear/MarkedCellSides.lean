@@ -2,20 +2,13 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeSquareWitness
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularSideAlternation
+public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedCellSides.Defs
 
 @[expose] public section
 
 open Set Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
-
-def markedRibbon (i : Fin 4) : Set ((ℝ × ℝ) × ℝ) :=
-  segment ℝ (0 : ℝ × ℝ) (fourSpokeModelLeaf i) ×ˢ Icc (0 : ℝ) 1
-
-def markedRibbonCore (i : Fin 4) : Set ((ℝ × ℝ) × ℝ) :=
-  (segment ℝ (0 : ℝ × ℝ) (fourSpokeModelLeaf i) \ {0}) ×ˢ Icc (0 : ℝ) 1
-
-def markedAxis : Set ((ℝ × ℝ) × ℝ) := {0} ×ˢ Icc (0 : ℝ) 1
 
 theorem marked_ribbon_subset_cylinder (i : Fin 4) :
     markedRibbon i ⊆ spliceCylinder :=

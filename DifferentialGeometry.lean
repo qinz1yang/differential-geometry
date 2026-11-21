@@ -26905,6 +26905,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedCellPositiveEx
 public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedCellReflection
 public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedCellSideAlignment
 public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedCellSides
+public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedCellSides.Defs
 public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedCircleNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedCircleSector
 public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedCircleTorus
