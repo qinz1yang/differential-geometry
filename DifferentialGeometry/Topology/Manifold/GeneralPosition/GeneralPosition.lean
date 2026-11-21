@@ -102,32 +102,28 @@ noncomputable def chartCutoff (φ : OpenPartialHomeomorph M (EuclideanSpace ℝ 
 variable {φ : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))} {c : EuclideanSpace ℝ (Fin n)}
   {a b : ℝ}
 
-theorem chartCutoff_of_mem {x : M} (hx : x ∈ φ.source) :
-    chartCutoff φ c a b x = clamp01 ((b - ‖φ x - c‖) / (b - a)) :=
-  Set.indicator_of_mem hx _
-
-theorem chartCutoff_of_notMem {x : M} (hx : x ∉ φ.source) : chartCutoff φ c a b x = 0 :=
-  Set.indicator_of_notMem hx _
-
 theorem chartCutoff_eq_one (hab : a < b) {x : M} (hx : x ∈ φ.source) (h : ‖φ x - c‖ ≤ a) :
     chartCutoff φ c a b x = 1 := by
-  rw [chartCutoff_of_mem hx, clamp01_of_one_le]
+  unfold chartCutoff
+  rw [Set.indicator_of_mem hx, clamp01_of_one_le]
   rw [le_div_iff₀ (by linarith)]; linarith
 
 theorem chartCutoff_eq_zero (hab : a < b) {x : M} (h : x ∉ φ.source ∨ b ≤ ‖φ x - c‖) :
     chartCutoff φ c a b x = 0 := by
+  unfold chartCutoff
   rcases h with h | h
-  · exact chartCutoff_of_notMem h
+  · rw [Set.indicator_of_notMem h]
   · by_cases hx : x ∈ φ.source
-    · rw [chartCutoff_of_mem hx, clamp01_of_nonpos]
+    · rw [Set.indicator_of_mem hx, clamp01_of_nonpos]
       exact div_nonpos_of_nonpos_of_nonneg (by linarith) (by linarith)
-    · exact chartCutoff_of_notMem hx
+    · rw [Set.indicator_of_notMem hx]
 
 theorem chartCutoff_mem_Icc (x : M) : chartCutoff φ c a b x ∈ Icc (0 : ℝ) 1 := by
+  unfold chartCutoff
   by_cases hx : x ∈ φ.source
-  · rw [chartCutoff_of_mem hx]
+  · rw [Set.indicator_of_mem hx]
     exact ⟨le_max_left _ _, max_le zero_le_one (min_le_right _ _)⟩
-  · rw [chartCutoff_of_notMem hx]; exact ⟨le_rfl, zero_le_one⟩
+  · rw [Set.indicator_of_notMem hx]; exact ⟨le_rfl, zero_le_one⟩
 
 theorem lt_of_chartCutoff_pos (hab : a < b) {x : M} (h : 0 < chartCutoff φ c a b x) :
     x ∈ φ.source ∧ ‖φ x - c‖ < b := by
@@ -161,7 +157,7 @@ theorem chartCutoff_continuous [T2Space M] (hab : a < b) (hsub : closedBall c b 
     | true =>
       simp only [ite_true]
       refine ContinuousOn.congr (f := fun x => clamp01 ((b - ‖φ x - c‖) / (b - a))) ?_
-        fun x hx => chartCutoff_of_mem hx
+        fun x hx => Set.indicator_of_mem hx _
       exact continuous_clamp01.comp_continuousOn
         ((continuousOn_const.sub ((φ.continuousOn.sub continuousOn_const).norm)).div_const _)
     | false =>
@@ -170,7 +166,7 @@ theorem chartCutoff_continuous [T2Space M] (hab : a < b) (hsub : closedBall c b 
       by_cases hs : x ∈ φ.source
       · refine chartCutoff_eq_zero hab (Or.inr (not_lt.1 fun hlt => hx ⟨φ x, ?_, φ.left_inv hs⟩))
         rw [mem_closedBall_iff_norm]; exact hlt.le
-      · exact chartCutoff_of_notMem hs
+      · exact Set.indicator_of_notMem hs _
 
 theorem continuous_chartCutoff_smul [T2Space M] (hab : a < b) (hsub : closedBall c b ⊆ φ.target) :
     Continuous fun x => chartCutoff φ c a b x • (φ x - c) := by
@@ -196,6 +192,7 @@ theorem continuous_chartCutoff_smul [T2Space M] (hab : a < b) (hsub : closedBall
       · rw [chartCutoff_eq_zero hab (Or.inr (not_lt.1 fun hlt => hx ⟨φ x, ?_, φ.left_inv hs⟩)),
           zero_smul]
         rw [mem_closedBall_iff_norm]; exact hlt.le
-      · rw [chartCutoff_of_notMem hs, zero_smul]
+      · unfold chartCutoff
+        rw [Set.indicator_of_notMem hs, zero_smul]
 
 end DifferentialGeometry.Topology
