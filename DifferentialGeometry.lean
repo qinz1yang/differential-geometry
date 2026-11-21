@@ -10710,6 +10710,7 @@ public import DifferentialGeometry.Geometry.Curvature.SectionalOrthonormalizatio
 public import DifferentialGeometry.Geometry.Curvature.SectionalPerturbation
 public import DifferentialGeometry.Geometry.Curvature.SectionalRicciBound
 public import DifferentialGeometry.Geometry.Curvature.Sections.Connection
+public import DifferentialGeometry.Geometry.Curvature.Sections.Connection.Defs
 public import DifferentialGeometry.Geometry.Curvature.Sections.IntrinsicLineNullPlane
 public import DifferentialGeometry.Geometry.Curvature.Sections.Trace
 public import DifferentialGeometry.Geometry.Curvature.SmoothRestrictedRoundCylinderLeastRicci
