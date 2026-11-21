@@ -106,8 +106,8 @@ end OrthonormalReduction
 
 section TowerHeatInequality
 
-open Bundle
-open scoped Manifold ContDiff
+open _root_.DifferentialGeometry.Bundle
+open scoped _root_.DifferentialGeometry.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
