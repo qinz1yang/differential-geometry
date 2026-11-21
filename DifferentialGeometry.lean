@@ -11226,7 +11226,6 @@ public import DifferentialGeometry.Geometry.Fibration.EdgeHeightFactors
 public import DifferentialGeometry.Geometry.Fibration.EdgeHeightFactorsApplications
 public import DifferentialGeometry.Geometry.Fibration.EdgeHeightProperties
 public import DifferentialGeometry.Geometry.Fibration.EdgeLevelDisk
-public import DifferentialGeometry.Geometry.Fibration.EdgeMarkedBaseTotal
 public import DifferentialGeometry.Geometry.Fibration.EdgePlaneApproximation
 public import DifferentialGeometry.Geometry.Fibration.EdgeRankTwoSubmersion
 public import DifferentialGeometry.Geometry.Fibration.EdgeRawAlignment
@@ -11251,11 +11250,8 @@ public import DifferentialGeometry.Geometry.Fibration.EdgeZeroFaceLocal
 public import DifferentialGeometry.Geometry.Fibration.EdgeZeroFaceLocalDefiningFunction
 public import DifferentialGeometry.Geometry.Fibration.EmbeddedStratumBases
 public import DifferentialGeometry.Geometry.Fibration.EventuallyCircleFibreSaturation
-public import DifferentialGeometry.Geometry.Fibration.EventuallyCircleRemainderBundle
-public import DifferentialGeometry.Geometry.Fibration.EventuallyEdgeCompactDomain
 public import DifferentialGeometry.Geometry.Fibration.EventuallyEdgeCompactDomainComponents
 public import DifferentialGeometry.Geometry.Fibration.EventuallyEdgeDiskBundle
-public import DifferentialGeometry.Geometry.Fibration.EventuallyEdgeFaceStructure
 public import DifferentialGeometry.Geometry.Fibration.FirstCloud
 public import DifferentialGeometry.Geometry.Fibration.FirstCloudCoverage
 public import DifferentialGeometry.Geometry.Fibration.FirstCloudPlaneField
@@ -11317,7 +11313,6 @@ public import DifferentialGeometry.Geometry.Fibration.RawAlignmentFullPackage
 public import DifferentialGeometry.Geometry.Fibration.RawAlignmentZero
 public import DifferentialGeometry.Geometry.Fibration.RawAlignmentZeroApplications
 public import DifferentialGeometry.Geometry.Fibration.RawCoveragePackage
-public import DifferentialGeometry.Geometry.Fibration.RemainderCircleFibres
 public import DifferentialGeometry.Geometry.Fibration.ReplacementCentreDecision
 public import DifferentialGeometry.Geometry.Fibration.ReplacementCentreDecisionApplications
 public import DifferentialGeometry.Geometry.Fibration.ReplacementEdgeBall
