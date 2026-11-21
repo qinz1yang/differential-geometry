@@ -7924,7 +7924,6 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Approximat
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.PairwiseApproximation.BoundedGeometry
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.PairwiseApproximation.CapturedSets
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.PairwiseApproximation.Diagonal
-public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.PairwiseApproximation.Existence
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.PairwiseApproximation.LocalCurvatureInjectivity
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.PairwiseApproximation.PartialDiffeomorphs
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.PairwiseApproximation.PrescribedRadii
@@ -8032,7 +8031,6 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Cen
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterOfMass
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.ChartBounds
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.ChartEngine
-public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.EngineBase
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MappingControl.Basic
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MappingControl.HigherRegularity
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MappingControl.Injectivity
@@ -8046,7 +8044,6 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Met
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Partition.Basic
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Partition.HatWeights
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Partition.NormalBump
-public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Partition.WeightCompatibility
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.PhaseBounds
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.RadiusProfile
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source.Buffer
@@ -8209,7 +8206,6 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Co
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.LocalCurvatureInjectivity
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.LocalJets
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.LocalMetricCompactness
-public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.LocalMetricCompactnessReduction
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.LocalMetricCompactnessSeed
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.LocalMetricCompactnessStaircase
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.LocalMetricExtension
