@@ -26444,7 +26444,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.MeridianProjection
 public import DifferentialGeometry.Topology.PiecewiseLinear.MeridianSeam
 public import DifferentialGeometry.Topology.PiecewiseLinear.MeridianSlideInvariants
 public import DifferentialGeometry.Topology.PiecewiseLinear.Mesh
-public import DifferentialGeometry.Topology.PiecewiseLinear.MidpointIndependence
 public import DifferentialGeometry.Topology.PiecewiseLinear.MobiusBand
 public import DifferentialGeometry.Topology.PiecewiseLinear.MobiusEmbedding
 public import DifferentialGeometry.Topology.PiecewiseLinear.MobiusManifold
