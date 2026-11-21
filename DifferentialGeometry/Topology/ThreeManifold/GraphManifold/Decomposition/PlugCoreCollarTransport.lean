@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryCollarReversalTransport
+public import DifferentialGeometry.Topology.Manifold.BoundaryOrientationNaturality
+public import DifferentialGeometry.Topology.ThreeManifold.CompactCarrier.Sum
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePairingOrientation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.PlugSideCapping
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
@@ -11,12 +12,196 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Manifold
+open Set Function Manifold Filter TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
-open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.MixedBoundaryCertificate DifferentialGeometry.Topology.ThreeManifold.CompactCarrier
+open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.MixedBoundaryCertificate DifferentialGeometry.Topology.ThreeManifold.CompactCarrier DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing
 open scoped Manifold ContDiff Topology
 
 universe u
+
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+
+private theorem reversalTrans_source {C D : CompactCarrier.{u}}
+    (r : PartialDiffeomorph halfCollarModel C.model
+      (Torus × EuclideanHalfSpace 1) C.Carrier ∞)
+    (τ : PartialDiffeomorph C.model D.model C.Carrier D.Carrier ∞)
+    (hr : r.source = halfCollarSource) (ht : r.target ⊆ τ.source) :
+    (r.trans τ).source = halfCollarSource := by
+  ext p
+  change (p ∈ r.source ∧ r p ∈ τ.source) ↔ p ∈ halfCollarSource
+  rw [hr]
+  exact ⟨And.left, fun hp => ⟨hp, ht (r.map_source' (hr.symm ▸ hp))⟩⟩
+
+private theorem reversalPullback_trans {C D : CompactCarrier.{u}}
+    (r : PartialDiffeomorph halfCollarModel C.model
+      (Torus × EuclideanHalfSpace 1) C.Carrier ∞)
+    (τ : PartialDiffeomorph C.model D.model C.Carrier D.Carrier ∞)
+    (hr : r.source = halfCollarSource) (ht : r.target ⊆ τ.source)
+    (p0 : surgeryHalfDomain)
+    (hpos : ∃ A : TangentSpace C.model (r p0.val) ≃ₗ[ℝ]
+        TangentSpace D.model (τ (r p0.val)),
+      (∀ v, A v = mfderiv C.model D.model τ (r p0.val) v) ∧
+        Orientation.map (Fin 3) A (C.orientation.orientation (r p0.val)) =
+          D.orientation.orientation (τ (r p0.val))) :
+    ∀ p (hp : p ∈ halfCollarSource),
+      Orientation.map (Fin 3) (Manifold.carrierSurgeryPatchTangentEquiv r (hr.symm ▸ hp)).symm
+        (C.orientation.orientation (r p)) =
+      Orientation.map (Fin 3) (Manifold.carrierSurgeryPatchTangentEquiv (r.trans τ)
+        ((reversalTrans_source r τ hr ht).symm ▸ hp)).symm
+        (D.orientation.orientation ((r.trans τ) p)) :=
+  DifferentialGeometry.Topology.Manifold.boundary_orientation_eq_of_orientation_preserving_comp
+    r (r.trans τ) hr (reversalTrans_source r τ hr ht) τ p0
+    (τ.mdifferentiableAt (by simp) (ht (r.map_source' (hr.symm ▸ p0.property))))
+    (fun _ _ => rfl) hpos
+
+private def reversalMatched {C : CompactCarrier.{u}}
+    (r : PartialDiffeomorph halfCollarModel C.model
+      (Torus × EuclideanHalfSpace 1) C.Carrier ∞)
+    (f : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) :
+    PartialDiffeomorph halfCollarModel C.model
+      (Torus × EuclideanHalfSpace 1) C.Carrier ∞ :=
+  (f.prodCongr (Diffeomorph.refl (𝓡∂ 1) (EuclideanHalfSpace 1) ∞)).toPartialDiffeomorph.trans r
+
+private theorem reversalMatched_source {C : CompactCarrier.{u}}
+    (r : PartialDiffeomorph halfCollarModel C.model
+      (Torus × EuclideanHalfSpace 1) C.Carrier ∞) (hr : r.source = halfCollarSource)
+    (f : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) :
+    (reversalMatched r f).source = halfCollarSource := by
+  ext p
+  change (p ∈ univ ∧ (f p.1, p.2) ∈ r.source) ↔ p ∈ halfCollarSource
+  rw [hr]
+  simp only [mem_univ, true_and]
+  rfl
+
+private def reversalPoint (t : Torus) : surgeryHalfDomain :=
+  ⟨(t, halfSpacePoint (1 / 2) (by norm_num)), by change (1 / 2 : ℝ) < 1; norm_num⟩
+
+private theorem reversal_iff {C : CompactCarrier.{u}}
+    {l r : PartialDiffeomorph halfCollarModel C.model
+      (Torus × EuclideanHalfSpace 1) C.Carrier ∞}
+    {hl : l.source = halfCollarSource} {hr : r.source = halfCollarSource} :
+    ReversesBoundaryOrientation C l r ↔ ∀ t : Torus,
+      Orientation.map (Fin 3)
+        (Manifold.carrierSurgeryPatchTangentEquiv l (hl.symm ▸ zero_mem_halfCollarSource t)).symm
+        (C.orientation.orientation (l (t, halfZero))) =
+      -Orientation.map (Fin 3)
+        (Manifold.carrierSurgeryPatchTangentEquiv r (hr.symm ▸ zero_mem_halfCollarSource t)).symm
+        (C.orientation.orientation (r (t, halfZero))) := by
+  constructor
+  · intro h t
+    obtain ⟨L, R, hL, hR, hO⟩ := h t
+    have heL : L = Manifold.carrierSurgeryPatchTangentEquiv l
+        (hl.symm ▸ zero_mem_halfCollarSource t) := LinearEquiv.ext hL
+    have heR : R = Manifold.carrierSurgeryPatchTangentEquiv r
+        (hr.symm ▸ zero_mem_halfCollarSource t) := LinearEquiv.ext hR
+    rw [heL, heR] at hO
+    exact hO
+  · intro h t
+    exact ⟨Manifold.carrierSurgeryPatchTangentEquiv l (hl.symm ▸ zero_mem_halfCollarSource t),
+      Manifold.carrierSurgeryPatchTangentEquiv r (hr.symm ▸ zero_mem_halfCollarSource t),
+      fun v => rfl, fun v => rfl, h t⟩
+
+theorem boundaryCollarReversalTransport
+    {C1 C2 D : CompactCarrier.{u}}
+    {hC1 : C1.kind = .withBoundary} {hC2 : C2.kind = .withBoundary}
+    {hD : D.kind = .withBoundary}
+    [Nonempty C1.Carrier] [Nonempty C2.Carrier] [Nonempty D.Carrier]
+    {l : PartialDiffeomorph halfCollarModel C1.model
+      (Torus × EuclideanHalfSpace 1) C1.Carrier ∞}
+    {r : PartialDiffeomorph halfCollarModel C2.model
+      (Torus × EuclideanHalfSpace 1) C2.Carrier ∞}
+    {hl : l.source = halfCollarSource} {hr : r.source = halfCollarSource}
+    {τ : PartialDiffeomorph C2.model D.model C2.Carrier D.Carrier ∞}
+    {ht : r.target ⊆ τ.source}
+    {f : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus}
+    {hpos : ∃ A : TangentSpace C2.model
+        (r (torusBase, halfSpacePoint (1 / 2) (by norm_num))) ≃ₗ[ℝ]
+        TangentSpace D.model (τ (r (torusBase, halfSpacePoint (1 / 2) (by norm_num)))),
+      (∀ v, A v = mfderiv C2.model D.model τ
+        (r (torusBase, halfSpacePoint (1 / 2) (by norm_num))) v) ∧
+        Orientation.map (Fin 3) A
+          (C2.orientation.orientation (r (torusBase, halfSpacePoint (1 / 2) (by norm_num)))) =
+        D.orientation.orientation (τ (r (torusBase, halfSpacePoint (1 / 2) (by norm_num))))} :
+    ReversesBoundaryOrientation (withBoundarySum C1 C2 hC1 hC2)
+      (l.trans (withBoundarySumLeft C1 C2 hC1 hC2))
+      (fun p => (r.trans (withBoundarySumRight C1 C2 hC1 hC2)) (f p.1, p.2)) ↔
+    ReversesBoundaryOrientation (withBoundarySum C1 D hC1 hD)
+      (l.trans (withBoundarySumLeft C1 D hC1 hD))
+      (fun p => ((r.trans τ).trans (withBoundarySumRight C1 D hC1 hD)) (f p.1, p.2)) := by
+  let L0 := l.trans (withBoundarySumLeft C1 C2 hC1 hC2)
+  let L1 := l.trans (withBoundarySumLeft C1 D hC1 hD)
+  let R := reversalMatched r f
+  let R0 := R.trans (withBoundarySumRight C1 C2 hC1 hC2)
+  let R1 := (R.trans τ).trans (withBoundarySumRight C1 D hC1 hD)
+  have hR := reversalMatched_source r hr f
+  have hL0 := reversalTrans_source l (withBoundarySumLeft C1 C2 hC1 hC2) hl
+    (by rw [withBoundarySumLeft_source]; exact subset_univ _)
+  have hL1 := reversalTrans_source l (withBoundarySumLeft C1 D hC1 hD) hl
+    (by rw [withBoundarySumLeft_source]; exact subset_univ _)
+  have hRt : R.target ⊆ τ.source := by
+    intro x hx
+    obtain ⟨p, hp, he⟩ := (reversalMatched r f).image_source_eq_target.symm ▸ hx
+    rw [← he]
+    exact ht (r.map_source' (by
+      change (f p.1, p.2) ∈ r.source
+      exact hp.2))
+  have hRT := reversalTrans_source R τ hR hRt
+  have hR0 := reversalTrans_source R (withBoundarySumRight C1 C2 hC1 hC2) hR
+    (by rw [withBoundarySumRight_source]; exact subset_univ _)
+  have hR1 := reversalTrans_source (R.trans τ) (withBoundarySumRight C1 D hC1 hD) hRT
+    (by rw [withBoundarySumRight_source]; exact subset_univ _)
+  have hposR : ∃ A : TangentSpace C2.model (R (reversalPoint (f.symm torusBase)).val) ≃ₗ[ℝ]
+        TangentSpace D.model (τ (R (reversalPoint (f.symm torusBase)).val)),
+      (∀ v, A v = mfderiv C2.model D.model τ
+        (R (reversalPoint (f.symm torusBase)).val) v) ∧
+        Orientation.map (Fin 3) A
+          (C2.orientation.orientation (R (reversalPoint (f.symm torusBase)).val)) =
+        D.orientation.orientation (τ (R (reversalPoint (f.symm torusBase)).val)) := by
+    change ∃ A : TangentSpace C2.model
+        (r (f (f.symm torusBase), halfSpacePoint (1 / 2) (by norm_num))) ≃ₗ[ℝ]
+        TangentSpace D.model (τ (r (f (f.symm torusBase),
+          halfSpacePoint (1 / 2) (by norm_num)))),
+      (∀ v, A v = mfderiv C2.model D.model τ
+        (r (f (f.symm torusBase), halfSpacePoint (1 / 2) (by norm_num))) v) ∧
+        Orientation.map (Fin 3) A (C2.orientation.orientation
+          (r (f (f.symm torusBase), halfSpacePoint (1 / 2) (by norm_num)))) =
+        D.orientation.orientation (τ (r (f (f.symm torusBase),
+          halfSpacePoint (1 / 2) (by norm_num))))
+    rw [f.apply_symm_apply]
+    exact hpos
+  change ReversesBoundaryOrientation (withBoundarySum C1 C2 hC1 hC2) L0 R0 ↔
+    ReversesBoundaryOrientation (withBoundarySum C1 D hC1 hD) L1 R1
+  rw [reversal_iff (hl := hL0) (hr := hR0), reversal_iff (hl := hL1) (hr := hR1)]
+  have heL : ∀ p (hp : p ∈ halfCollarSource),
+      Orientation.map (Fin 3) (Manifold.carrierSurgeryPatchTangentEquiv L0 (hL0.symm ▸ hp)).symm
+        ((withBoundarySum C1 C2 hC1 hC2).orientation.orientation (L0 p)) =
+      Orientation.map (Fin 3) (Manifold.carrierSurgeryPatchTangentEquiv L1 (hL1.symm ▸ hp)).symm
+        ((withBoundarySum C1 D hC1 hD).orientation.orientation (L1 p)) := by
+    intro p hp
+    exact (reversalPullback_trans l (withBoundarySumLeft C1 C2 hC1 hC2) hl
+      (by rw [withBoundarySumLeft_source]; exact subset_univ _) (reversalPoint torusBase)
+      (withBoundarySumLeft_positive C1 C2 hC1 hC2 _) p hp).symm.trans
+      (reversalPullback_trans l (withBoundarySumLeft C1 D hC1 hD) hl
+        (by rw [withBoundarySumLeft_source]; exact subset_univ _) (reversalPoint torusBase)
+        (withBoundarySumLeft_positive C1 D hC1 hD _) p hp)
+  have heR : ∀ p (hp : p ∈ halfCollarSource),
+      Orientation.map (Fin 3) (Manifold.carrierSurgeryPatchTangentEquiv R0 (hR0.symm ▸ hp)).symm
+        ((withBoundarySum C1 C2 hC1 hC2).orientation.orientation (R0 p)) =
+      Orientation.map (Fin 3) (Manifold.carrierSurgeryPatchTangentEquiv R1 (hR1.symm ▸ hp)).symm
+        ((withBoundarySum C1 D hC1 hD).orientation.orientation (R1 p)) := by
+    intro p hp
+    exact (reversalPullback_trans R (withBoundarySumRight C1 C2 hC1 hC2) hR
+      (by rw [withBoundarySumRight_source]; exact subset_univ _) (reversalPoint torusBase)
+      (withBoundarySumRight_positive C1 C2 hC1 hC2 _) p hp).symm.trans
+      ((reversalPullback_trans R τ hR hRt (reversalPoint (f.symm torusBase)) hposR p hp).trans
+        (reversalPullback_trans (R.trans τ) (withBoundarySumRight C1 D hC1 hD) hRT
+          (by rw [withBoundarySumRight_source]; exact subset_univ _) (reversalPoint torusBase)
+          (withBoundarySumRight_positive C1 D hC1 hD _) p hp))
+  exact forall_congr' fun t => by rw [heL (t, halfZero) (zero_mem_halfCollarSource t),
+    heR (t, halfZero) (zero_mem_halfCollarSource t)]
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation
 
 variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
