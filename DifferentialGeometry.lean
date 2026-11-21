@@ -12451,7 +12451,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapKcapMain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapMargins
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapRecordsCompat
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapScalarExclusion
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapScalarLower
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapScaleShift
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowAvoidanceResidual
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowBranch
