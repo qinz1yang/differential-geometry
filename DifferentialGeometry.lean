@@ -6972,7 +6972,6 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollaps
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollar
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarAlternative
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarAlternativeApplications
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarBlockEstimates
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarCutoffs
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCompactSlimBundle
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCompactSlimChoice
