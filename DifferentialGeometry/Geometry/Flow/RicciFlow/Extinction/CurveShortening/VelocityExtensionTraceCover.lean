@@ -191,20 +191,6 @@ private theorem hasMFDerivWithinAt_trace_of_chartReading {a b t₀ x₀ t y : �
   exact hb.mono_of_mem_nhdsWithin hTmem
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] in
-private theorem Icc_mem_nhdsWithin_Ici {a b t : ℝ} (ht : t ∈ Ico a b) :
-    Icc a b ∈ 𝓝[Ici t] t :=
-  mem_nhdsWithin.mpr
-    ⟨Iio b, isOpen_Iio, ht.2, fun x hx =>
-      show x ∈ Icc a b from ⟨le_trans ht.1 hx.2, le_of_lt hx.1⟩⟩
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] in
-private theorem Icc_mem_nhdsWithin_Iic {a b t : ℝ} (ht : t ∈ Ioc a b) :
-    Icc a b ∈ 𝓝[Iic t] t :=
-  mem_nhdsWithin.mpr
-    ⟨Ioi a, isOpen_Ioi, ht.1, fun x hx =>
-      show x ∈ Icc a b from ⟨le_of_lt hx.1, le_trans hx.2 ht.2⟩⟩
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] in
 private theorem trace_apply_leftInverse {t₀ x₀ t y : ℝ} {γ : ℝ → ContinuousFreeLoop M}
     {z : Surgery.Topology.Circle} {gE : ℝ → ℝ → E} {V : Set (ℝ × ℝ)}
     {r : ℝ × E → ℝ × ℝ}
@@ -309,7 +295,7 @@ theorem loopFamilyVelocityExtensionLocalAt_of_chartReading {a b t₀ x₀ : ℝ}
       have he : gE t y = extChartAt I α (γ t z) := by
         simpa only [hyz] using (hag (t, y) hyW htI).2
       have hgoal := hasMFDerivWithinAt_trace_of_chartReading (I := I) (S := Ici t)
-        hWo hsm hag htI hyW hyz (Icc_mem_nhdsWithin_Ici ht)
+        hWo hsm hag htI hyW hyz (Icc_mem_nhdsGE_of_mem ht)
       have hXval : X t (γ t z) = trivFromE (I := I) α (γ t z)
           (fderiv ℝ (fun p : ℝ × ℝ => gE p.1 p.2) (t, y) (1, 0)) :=
         traceVelocity_eq (I := I) hleft hyV he
@@ -322,7 +308,7 @@ theorem loopFamilyVelocityExtensionLocalAt_of_chartReading {a b t₀ x₀ : ℝ}
       have he : gE t y = extChartAt I α (γ t z) := by
         simpa only [hyz] using (hag (t, y) hyW htI).2
       have hgoal := hasMFDerivWithinAt_trace_of_chartReading (I := I) (S := Iic t)
-        hWo hsm hag htI hyW hyz (Icc_mem_nhdsWithin_Iic ht)
+        hWo hsm hag htI hyW hyz (Icc_mem_nhdsLE_of_mem ht)
       have hXval : X t (γ t z) = trivFromE (I := I) α (γ t z)
           (fderiv ℝ (fun p : ℝ × ℝ => gE p.1 p.2) (t, y) (1, 0)) :=
         traceVelocity_eq (I := I) hleft hyV he
