@@ -4811,7 +4811,6 @@ public import DifferentialGeometry.Analysis.Sobolev.MarkedTupleGrid
 public import DifferentialGeometry.Analysis.Sobolev.MetricTarget.Compactness
 public import DifferentialGeometry.Analysis.Sobolev.MetricTarget.WeakCompactness
 public import DifferentialGeometry.Analysis.Sobolev.Mollification.Commutation
-public import DifferentialGeometry.Analysis.Sobolev.Mollification.Holder
 public import DifferentialGeometry.Analysis.Sobolev.Mollification.Lp
 public import DifferentialGeometry.Analysis.Sobolev.MoserTameProduct
 public import DifferentialGeometry.Analysis.Sobolev.Multiplication
@@ -5051,13 +5050,10 @@ public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotientProd
 public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotientProductWeakLimitLocal
 public import DifferentialGeometry.Analysis.Sobolev.Tools.FrechetKolmogorov
 public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Basic
-public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Holder
 public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Kernel
 public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.LinearEquivApproximation
-public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.LipschitzApproximation
 public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Local
 public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Lp
-public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.NonnegativeApproximation
 public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Support
 public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.WeakDerivative
 public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.WeakPDE
