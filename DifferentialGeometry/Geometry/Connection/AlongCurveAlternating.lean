@@ -113,19 +113,6 @@ private theorem connectionForm_alternating_apply
   · simp only [Function.update_of_ne hj]
     rfl
 
-omit [FiniteDimensional ℝ F] in
-private theorem derivWithin_alternating_apply {k : ℕ}
-    {a : ℝ → F [⋀^Fin k]→L[ℝ] ℝ} {z : Fin k → ℝ → F}
-    {J : Set ℝ} {t : ℝ}
-    (ha : DifferentiableWithinAt ℝ a J t)
-    (hz : ∀ i, DifferentiableWithinAt ℝ (z i) J t)
-    (hJ : UniqueDiffWithinAt ℝ J t) :
-    derivWithin (fun s => a s (fun i => z i s)) J t =
-      derivWithin a J t (fun i => z i t) +
-        ∑ i, a t (Function.update (fun j => z j t) i (derivWithin (z i) J t)) := by
-  simpa only [derivWithin] using
-    fderivWithin_continuousAlternatingMap_apply_apply ha hz hJ (1 : ℝ)
-
 private theorem derivAlongWithin_alternating_apply_of_uniqueDiffWithinAt
     (cov : CovariantDerivative I F V) (k : ℕ)
     (γ : ℝ → M) (a : ∀ s, V (γ s) [⋀^Fin k]→L[ℝ] ℝ)
@@ -174,7 +161,12 @@ private theorem derivAlongWithin_alternating_apply_of_uniqueDiffWithinAt
       fun s => a s (fun i => Z i s) := by
     filter_upwards [hpre] with s hs
     exact hvalue s hs
-  have hd := derivWithin_alternating_apply hb hz hJ
+  have hd :
+      derivWithin (fun s => b s (fun i => z i s)) J t =
+        derivWithin b J t (fun i => z i t) +
+          ∑ i, b t (Function.update (fun j => z j t) i (derivWithin (z i) J t)) := by
+    simpa only [derivWithin] using
+      fderivWithin_continuousAlternatingMap_apply_apply hb hz hJ (1 : ℝ)
   rw [hscalar.derivWithin_eq (hvalue t he)] at hd
   have hda := (cov.alternating k).derivAlongWithin_coord ea hea ha
   have hdb := congrArg (fun c : F [⋀^Fin k]→L[ℝ] ℝ => c (fun i => z i t)) hda
