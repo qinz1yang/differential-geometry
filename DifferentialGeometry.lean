@@ -2962,7 +2962,6 @@ public import DifferentialGeometry.Analysis.Matrix.Spectrum
 public import DifferentialGeometry.Analysis.Matrix.SqrtDeterminantInverse
 public import DifferentialGeometry.Analysis.Matrix.SqrtDeterminantScaling
 public import DifferentialGeometry.Analysis.Matrix.ThreeByThreeReaction
-public import DifferentialGeometry.Analysis.Matrix.UniformEllipticInverse
 public import DifferentialGeometry.Analysis.Measure.Differentiation
 public import DifferentialGeometry.Analysis.Metric.WeightedDistance
 public import DifferentialGeometry.Analysis.Multilinear.Alternating.Block
