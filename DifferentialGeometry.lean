@@ -6813,7 +6813,6 @@ public import DifferentialGeometry.Geometry.Collapse.EdgeCutBaseDomain
 public import DifferentialGeometry.Geometry.Collapse.EdgeCutFacts
 public import DifferentialGeometry.Geometry.Collapse.EdgeCutSublevel
 public import DifferentialGeometry.Geometry.Collapse.EdgeCylinderProductChart
-public import DifferentialGeometry.Geometry.Collapse.EdgeCylinderVectors
 public import DifferentialGeometry.Geometry.Collapse.EdgeCylinderVectorsApplications
 public import DifferentialGeometry.Geometry.Collapse.EdgeCylinderVerticalDirection
 public import DifferentialGeometry.Geometry.Collapse.EdgeDensityTail
