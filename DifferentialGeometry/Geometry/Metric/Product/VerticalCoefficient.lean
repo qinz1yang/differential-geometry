@@ -50,9 +50,4 @@ theorem contMDiff_sqrt_vertical_inner
   exact (Real.contDiffAt_sqrt (g.vertical_inner_pos x t).ne').contMDiffAt.comp x
     (g.contMDiff_vertical_inner t).contMDiffAt
 
-theorem sqrt_vertical_inner_pos
-    (g : SmoothRiemannianMetric (I.prod 𝓘(ℝ, ℝ)) (M × ℝ)) (x : M) (t : ℝ) :
-    0 < Real.sqrt (g.inner (x, t) (0, 1) (0, 1)) :=
-  Real.sqrt_pos.mpr (g.vertical_inner_pos x t)
-
 end DifferentialGeometry.SmoothRiemannianMetric

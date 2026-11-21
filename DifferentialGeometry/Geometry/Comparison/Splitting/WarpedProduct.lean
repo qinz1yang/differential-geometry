@@ -99,7 +99,7 @@ theorem SmoothRiemannianMetric.eq_prod_scaled_real_of_complete_nonnegative_curva
         (euclideanMetric (E := ℝ))) := by
   let f : M → ℝ := fun x => Real.sqrt (G.inner (x, 0) (0, 1) (0, 1))
   have hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f := G.contMDiff_sqrt_vertical_inner 0
-  have hpos : ∀ x, 0 < f x := fun x => G.sqrt_vertical_inner_pos x 0
+  have hpos : ∀ x, 0 < f x := fun x => Real.sqrt_pos.mpr (G.vertical_inner_pos x 0)
   have hwarp : G = (G.sliceFst 0).warpedProduct (euclideanMetric (E := ℝ)) f hf hpos :=
     G.eq_warpedProduct_of_pullback_translation_reflection htranslate hreflect
   have hbase : RiemannianMetricComplete (G.sliceFst 0) :=

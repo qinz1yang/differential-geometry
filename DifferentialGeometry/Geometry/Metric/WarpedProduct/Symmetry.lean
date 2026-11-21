@@ -85,7 +85,7 @@ theorem SmoothRiemannianMetric.eq_warpedProduct_of_translation_reflection
       G.inner (x, -r) (v.1, -v.2) (w.1, -w.2) = G.inner (x, r) v w) :
     G = (G.sliceFst 0).warpedProduct (euclideanMetric (E := ℝ))
       (fun x => Real.sqrt (G.inner (x, 0) (0, 1) (0, 1)))
-      (G.contMDiff_sqrt_vertical_inner 0) (fun x => G.sqrt_vertical_inner_pos x 0) := by
+      (G.contMDiff_sqrt_vertical_inner 0) (fun x => Real.sqrt_pos.mpr (G.vertical_inner_pos x 0)) := by
   apply SmoothRiemannianMetric.ext_inner
   rintro ⟨x, r⟩ v w
   change E × ℝ at v w
@@ -169,7 +169,7 @@ theorem SmoothRiemannianMetric.eq_warpedProduct_of_pullback_translation_reflecti
         (LinearIsometryEquiv.neg ℝ : ℝ ≃ₗᵢ[ℝ] ℝ).toContinuousLinearEquiv.toDiffeomorph) = G) :
     G = (G.sliceFst 0).warpedProduct (euclideanMetric (E := ℝ))
       (fun x => Real.sqrt (G.inner (x, 0) (0, 1) (0, 1)))
-      (G.contMDiff_sqrt_vertical_inner 0) (fun x => G.sqrt_vertical_inner_pos x 0) := by
+      (G.contMDiff_sqrt_vertical_inner 0) (fun x => Real.sqrt_pos.mpr (G.vertical_inner_pos x 0)) := by
   apply G.eq_warpedProduct_of_translation_reflection
   · intro x r c v w
     have h := congrArg (fun g : SmoothRiemannianMetric (I.prod 𝓘(ℝ, ℝ)) (M × ℝ) =>
