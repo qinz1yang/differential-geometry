@@ -14293,7 +14293,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedEven
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedPrefixSelection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedSelection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedSelectionClosedSlab
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RicciJoint
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RicciLowerBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RicciNormDefect
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RicciSurvivor
