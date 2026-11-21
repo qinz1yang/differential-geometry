@@ -13439,8 +13439,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HDrift
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEndBetaLinked
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEndInitial
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEndParts
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEndSfam
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEndSfamSlack
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEndWired
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEvt
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEvtLate
@@ -13470,7 +13468,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HcofWire
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HdistSeam
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Hfam
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HfamPackaging
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HfamWrap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HighCurvatureVolumeBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HighScalarResidual
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HimproveEvent
@@ -14057,7 +14054,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroZeroOrd
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MiddleSphereSliceExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MinimalBadBackwardTrace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MinimizingScalarGapNeck
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ModelFamilyCover
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ModelResolutionEnhancedAdmissibility
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MonotoneIncomingSlabScalarComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MorreyAreaBarrier
@@ -14462,8 +14458,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SlabThreshol
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SlabWitnessTransfer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceApproxAmbientIsotopy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceApproximationFamily
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceApproximationFamilyOfAnchoredEmbeddings
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceApproximationFamilyOfCoherentSlices
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceApproximationFamilyOfCompactness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceApproximationFamilyOfScaledThickness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceApproximationFamilyOfUniformThickness
