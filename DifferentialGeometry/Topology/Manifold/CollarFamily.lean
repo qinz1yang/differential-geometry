@@ -16,10 +16,6 @@ namespace DifferentialGeometry.Topology.Collar
 
 universe u v
 
-theorem clusterPt_mem_closure_of_mem {X : Type*} [TopologicalSpace X] {x : X}
-    {f : Filter X} {s : Set X} (h : ClusterPt x f) (hs : s ∈ f) : x ∈ closure s :=
-  ClusterPt.mem_closure (h.mono (Filter.le_principal_iff.mpr hs))
-
 theorem clusterPt_mem_closure_image {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     {g : X → Y} (hg : Continuous g) {x : X} {f : Filter X} {s : Set Y}
     (h : ClusterPt x f) (hs : {q | g q ∈ s} ∈ f) : g x ∈ closure s := by
