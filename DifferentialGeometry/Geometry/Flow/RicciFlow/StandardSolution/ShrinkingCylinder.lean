@@ -38,9 +38,6 @@ section ShrinkingCylinder
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [Fact (Module.finrank ℝ E = 2 + 1)]
 
-private local instance : FiniteDimensional ℝ E :=
-  FiniteDimensional.of_fact_finrank_eq_succ 2
-
 def sphereScale (t : ℝ) : ℝ := if t < 1 then 2 * (1 - t) else 2
 
 theorem sphereScale_pos (t : ℝ) : 0 < sphereScale t := by
