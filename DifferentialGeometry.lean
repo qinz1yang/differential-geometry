@@ -13092,7 +13092,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedSurg
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedSurgeryProfileFullOfSpineAndCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedSurgeryProfileFullOfSpineAndFullNeck
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnlargedRmOfBackwardTrace
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnlargedRmOfTracedHistory
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnlargedRmOfTracedTower
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EscapeCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EscapeRay
@@ -14127,7 +14126,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RicciSurvivo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RiemannianEDistIsometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RightFamily
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RightWindowMetricExtension
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RmBoundOfScalarPrefix
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RmSurvivor
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RoundComponentTransfer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RoundPositive
@@ -14479,7 +14477,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitIn
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitInterfaceProps
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitRegularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitSectionalLowerBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitSeedLocal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitSeedReduce
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitSequence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitSequentialCompactness
@@ -14687,7 +14684,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformLocal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformNormalizedDerivativeBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformRegularMinimizerBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformScalarLowerBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformTracedRegionPersistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformTracedScalarControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformWindowJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UnprotectedIncomingSlabScalarComparison
