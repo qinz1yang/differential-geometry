@@ -4435,7 +4435,6 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.LocallyLipschitz.W
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.MetricEnergy.CoordinateVariation
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.MetricEnergy.FirstVariation
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.MetricEnergy.GradientRegularity
-public import DifferentialGeometry.Analysis.Sobolev.Euclidean.MetricEnergy.HarmonicComparison
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.MetricEnergy.HolderRegularity
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.MetricEnergy.WeakTests
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Mollification
