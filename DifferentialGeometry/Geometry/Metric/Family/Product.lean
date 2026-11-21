@@ -22,24 +22,6 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
   {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N] [T2Space N]
 
-set_option backward.isDefEq.respectTransparency false in
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M]
-    [FiniteDimensional ℝ F] [IsManifold J ∞ N] [T2Space N] in
-private theorem mfderiv_fst_apply
-    (x : M × N) (v : TangentSpace (I.prod J) x) :
-    mfderiv (I.prod J) I Prod.fst x v = v.1 := by
-  rw [mfderiv_fst]
-  rfl
-
-set_option backward.isDefEq.respectTransparency false in
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M]
-    [FiniteDimensional ℝ F] [IsManifold J ∞ N] [T2Space N] in
-private theorem mfderiv_snd_apply
-    (x : M × N) (v : TangentSpace (I.prod J) x) :
-    mfderiv (I.prod J) J Prod.snd x v = v.2 := by
-  rw [mfderiv_snd]
-  rfl
-
 private theorem prod_inner_mfderiv
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     (x : M × N) (v w : TangentSpace (I.prod J) x) :
@@ -51,9 +33,11 @@ private theorem prod_inner_mfderiv
   (SmoothRiemannianMetric.prod_inner g h x v w).trans <|
     congrArg₂ (· + ·)
       (congrArg₂ (fun a b => g.inner x.1 a b)
-        (mfderiv_fst_apply x v).symm (mfderiv_fst_apply x w).symm)
+        (show mfderiv (I.prod J) I Prod.fst x v = v.1 from by rw [mfderiv_fst]; rfl).symm
+        (show mfderiv (I.prod J) I Prod.fst x w = w.1 from by rw [mfderiv_fst]; rfl).symm)
       (congrArg₂ (fun a b => h.inner x.2 a b)
-        (mfderiv_snd_apply x v).symm (mfderiv_snd_apply x w).symm)
+        (show mfderiv (I.prod J) J Prod.snd x v = v.2 from by rw [mfderiv_snd]; rfl).symm
+        (show mfderiv (I.prod J) J Prod.snd x w = w.2 from by rw [mfderiv_snd]; rfl).symm)
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem prod_frame_contMDiffOn_of_joint
