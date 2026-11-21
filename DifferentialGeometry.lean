@@ -1,9 +1,6 @@
 module
 public import DifferentialGeometry.Analysis.Analytic.AnalyticTensorApproximation
 public import DifferentialGeometry.Analysis.Analytic.CompactlySupportedLaplaceTransform
-public import DifferentialGeometry.Analysis.Analytic.GaussianMollifier
-public import DifferentialGeometry.Analysis.Analytic.GaussianSmoothing
-public import DifferentialGeometry.Analysis.Analytic.GaussianTail
 public import DifferentialGeometry.Analysis.Asymptotics.AffineContraction
 public import DifferentialGeometry.Analysis.Asymptotics.AsymptoticRatio
 public import DifferentialGeometry.Analysis.Asymptotics.CoerciveProducts
