@@ -30883,6 +30883,7 @@ public import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarRescale
 public import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarRestriction
 public import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarRetraction
 public import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation
+public import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation.Defs
 public import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSimplyConnected
 public import DifferentialGeometry.Topology.VanKampen.VanKampen
 public import DifferentialGeometry.Topology.VectorBundle.CircleBase.FrameAlong
