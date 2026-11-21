@@ -7303,7 +7303,6 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimSta
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimSubArcs
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimSurfaceSubmersion
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlot
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySourceBuffered
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageChainExistence
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageChainFromPlaneModel
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageChainWithBounds
