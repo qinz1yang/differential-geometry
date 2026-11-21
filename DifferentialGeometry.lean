@@ -3473,7 +3473,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MixedTimeSpatial
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MixedWeakDerivative
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MovingMassTrace
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.NirenbergEstimate
-public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.PotentialCoefficientBounds
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.QuantitativeGradientSource
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.QuantitativeRegularity
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SmoothTimeMultiplier
@@ -3481,7 +3480,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SmoothTimeTest
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SpacetimeWeakDerivative
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SpatialCommutator
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SpatialGradientEquation
-public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SpatialLowerSource
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.Stability
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.ThirdOrderRegularity
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.ThirdOrderTimeNorm
