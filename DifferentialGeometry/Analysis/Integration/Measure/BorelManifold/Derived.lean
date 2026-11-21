@@ -10,6 +10,7 @@ public import Mathlib.MeasureTheory.Function.StronglyMeasurable.Basic
 public import Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasurable
 public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Defs
 public import DifferentialGeometry.Analysis.Integration.Measure.BorelManifold.Defs
+public import DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 
 @[expose] public section
 
@@ -140,20 +141,6 @@ theorem measurable_of_continuousOn_chart_source
     (fun _ _ _ => rfl) (fun n =>
       ((hf_φ n).isOpen_inter_preimage (hopen_source n) hU).measurableSet)
 
-lemma tensor_trivialization_baseSet_eq_chart_source (α : M) (r s : ℕ) :
-    (trivializationAt (TensorRSModel r s ℝ E)
-        (fun x : M => TensorRSSpace r s I x) α).baseSet =
-      (chartAt H α).source := by
-  change ((trivializationAt (Tensor0SModel r ℝ E)
-              (fun x : M => Tensor0SSpace r I x) α).baseSet) ∩
-      ((trivializationAt (Tensor0SModel s ℝ E)
-              (fun x : M => Tensor0SSpace s I x) α).baseSet) =
-        (chartAt H α).source
-  change (trivializationAt E (TangentSpace I) α).baseSet ∩
-        (trivializationAt E (TangentSpace I) α).baseSet = (chartAt H α).source
-  rw [Set.inter_self]
-  rfl
-
 lemma contMDiffOn_tensor_trivialization_section
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
     (S : SmoothCcTensor g r s) (α : M) :
@@ -166,7 +153,9 @@ lemma contMDiffOn_tensor_trivialization_section
     have : ((∞ : WithTop ℕ∞) + 1) = ∞ := by
       simp
     rw [this]; infer_instance
-  have hbase := tensor_trivialization_baseSet_eq_chart_source (I := I) (M := M) α r s
+  have hbase :=
+    DifferentialGeometry.Analysis.Parabolic.TensorSpectral.tensorRS_baseSet_eq_chart_source
+      (I := I) (M := M) α r s
   have hsmooth_total :
       ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
         (fun x : M => TotalSpace.mk' (TensorRSModel r s ℝ E) x (S.toSection x)) :=
