@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.Algebraic.SectionalCone
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorCone.Defs
 
 @[expose] public section
 
@@ -22,24 +23,6 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M]
 
-def algebraicCurvatureOperatorQuadraticEval {x : M} {n : Nat}
-    (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x)
-    (c : Fin n → Real)
-    (v w : Fin n → TangentSpace I x) : Real :=
-  ∑ i, ∑ j, c i * c j *
-    tensor04StandardAt (I := I) (M := M)
-      (A : Tensor04At (I := I) (M := M) x) (v i) (w i) (w j) (v j)
-
-noncomputable def algebraicCurvatureOperatorQuadraticEvalCLM {x : M} {n : Nat}
-    (c : Fin n → Real)
-    (v w : Fin n → TangentSpace I x) :
-    StrongDual Real
-      (algebraicCurvatureTensorSubmodule (I := I) (M := M) x) :=
-  ∑ i, ∑ j, (c i * c j) •
-    ((tensor0SEvalCLM (I := I) (M := M)
-      (vec4 (I := I) (v i) (w i) (w j) (v j))).comp
-        (algebraicCurvatureTensorSubmodule (I := I) (M := M) x).subtypeL)
-
 @[simp]
 theorem algebraicCurvatureOperatorQuadraticEvalCLM_apply {x : M} {n : Nat}
     (c : Fin n → Real)
@@ -51,15 +34,6 @@ theorem algebraicCurvatureOperatorQuadraticEvalCLM_apply {x : M} {n : Nat}
         (I := I) (M := M) A c v w := by
   simp [algebraicCurvatureOperatorQuadraticEvalCLM,
     algebraicCurvatureOperatorQuadraticEval, tensor04StandardAt]
-
-noncomputable def algebraicCurvatureOperatorNonnegativeCone {x : M} :
-    ProperCone Real
-      (algebraicCurvatureTensorSubmodule (I := I) (M := M) x) :=
-  ⨅ n : Nat, ⨅ c : Fin n → Real,
-    ⨅ v : Fin n → TangentSpace I x, ⨅ w : Fin n → TangentSpace I x,
-      (ProperCone.positive Real Real).comap
-        (algebraicCurvatureOperatorQuadraticEvalCLM
-          (I := I) (M := M) c v w)
 
 @[simp]
 theorem mem_algebraicCurvatureOperatorNonnegativeCone {x : M}
