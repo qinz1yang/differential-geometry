@@ -246,13 +246,6 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
     wtwokTwoNormReal (I := I) (M := M) g k T =
       (wtwokTwoNorm (I := I) (M := M) g k T).toReal := rfl
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-theorem wtwokTwoNormReal_nonneg
-    (g : SmoothRiemannianMetric I M) {r s : ℕ}
-    (k : ℕ) (T : SmoothCcTensor g r s) :
-    0 ≤ wtwokTwoNormReal (I := I) (M := M) g k T :=
-  ENNReal.toReal_nonneg
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 theorem wtwokTwoNormReal_zero_section
     (g : SmoothRiemannianMetric I M) {r s : ℕ} (k : ℕ) :

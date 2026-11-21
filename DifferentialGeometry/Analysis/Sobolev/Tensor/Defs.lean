@@ -185,13 +185,6 @@ theorem wtwokTwoNorm_eq_tsum
               (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx)
               (chartTargetEuclid (I := I) (M := M) α) := rfl
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-theorem wtwokTwoNorm_nonneg
-    (g : SmoothRiemannianMetric I M) {r s : ℕ}
-    (k : ℕ) (T : SmoothCcTensor g r s) :
-    0 ≤ wtwokTwoNorm (I := I) (M := M) g k T :=
-  zero_le
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 theorem wtwokTwoNorm_zero_section
     (g : SmoothRiemannianMetric I M) {r s : ℕ} (k : ℕ) :

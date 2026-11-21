@@ -80,13 +80,6 @@ theorem tensorPouSobolevHsNorm_eq
                   Measure (EuclideanSpace ℝ
                     (Fin (Module.finrank ℝ E))))) ^ (1 / 2 : ℝ) := rfl
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-theorem tensorPouSobolevHsNorm_nonneg
-    (g : SmoothRiemannianMetric I M) {r s : ℕ}
-    (k : ℕ) (T : SmoothCcTensor g r s) :
-    0 ≤ tensorPouSobolevHsNorm (I := I) (M := M) g k T :=
-  zero_le
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
 private lemma tensorChartComponentRaw_comp_euclid_zero_section

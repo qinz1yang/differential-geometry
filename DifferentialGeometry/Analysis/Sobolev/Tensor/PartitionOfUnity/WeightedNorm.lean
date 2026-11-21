@@ -68,13 +68,6 @@ theorem tensorPouSobolevNorm_eq
                   (Fin (Module.finrank ℝ E))))) ^ (1 / 2 : ℝ) := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-theorem tensorPouSobolevNorm_nonneg
-    (g : SmoothRiemannianMetric I M) {r s : ℕ}
-    (k : ℕ) (T : SmoothCcTensor g r s) :
-    0 ≤ tensorPouSobolevNorm (I := I) (M := M) g k T :=
-  zero_le
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 private lemma tensorChartComponentRaw_zero_section
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
