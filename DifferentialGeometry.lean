@@ -18965,7 +18965,6 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.ScaledProductCo
 public import DifferentialGeometry.Geometry.Metric.Approximation.ScaledSplittingRankBounds
 public import DifferentialGeometry.Geometry.Metric.Approximation.ScaledSplittingRankExclusions
 public import DifferentialGeometry.Geometry.Metric.Approximation.SelectedModelOneEnd
-public import DifferentialGeometry.Geometry.Metric.Approximation.SequentialPrescribedSplitting
 public import DifferentialGeometry.Geometry.Metric.Approximation.SharedEdgeSmoothing
 public import DifferentialGeometry.Geometry.Metric.Approximation.ShortTestAnchorCosines
 public import DifferentialGeometry.Geometry.Metric.Approximation.SlabCoordinateClauses
