@@ -174,21 +174,6 @@ theorem green_second_with_boundary_family
 
 end StokesGlobal
 
-theorem volumeVariation_hasDerivAt_with_boundary
-    [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
-    {g_fam : ℝ → SmoothRiemannianMetric I M}
-    {f : ℝ → M → ℝ} {t₀ : ℝ}
-    (hg : MetricFamilyRegularAt (I := I) g_fam t₀)
-    (hf : FunctionRegularAt f t₀) :
-    HasDerivAt
-      (fun s : ℝ => ∫ x, f s x ∂(riemannianMeasureFamily (I := I) (M := M) g_fam s))
-      (∫ x, (deriv (fun s : ℝ => f s x) t₀
-              + (1/2) * traceTimeDerivMetric (I := I) g_fam t₀ x * f t₀ x)
-          ∂(riemannianMeasureFamily (I := I) (M := M) g_fam t₀))
-      t₀ :=
-  first_variation_of_volume (I := I) (M := M) (g_fam := g_fam)
-    (f := f) (t₀ := t₀) hg hf
-
 end WithBoundary
 end DivergenceTheorem
 end Integral
