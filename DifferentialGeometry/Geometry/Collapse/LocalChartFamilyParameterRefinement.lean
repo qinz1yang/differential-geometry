@@ -569,12 +569,12 @@ theorem sqrt_lt_of_lt_sq_div {ε τ : ℝ} (hε : 0 < ε) (hτ0 : 0 ≤ τ) (hτ
     exact Real.sqrt_lt_sqrt hτ0 hτ
   linarith
 
-theorem c14_tau_delta {τ Δ β₂ : ℝ} (hΔ : 0 < Δ) (hβ₂ : 0 < β₂)
+theorem four_mul_mul_lt_of_le_div {τ Δ β₂ : ℝ} (hΔ : 0 < Δ) (hβ₂ : 0 < β₂)
     (hτ : τ ≤ β₂ / (8 * Δ)) : 4 * τ * Δ < β₂ := by
   have h := (le_div_iff₀ (by positivity)).mp hτ
   nlinarith only [h, hβ₂]
 
-theorem c14_half {x c : ℝ} (hc : 0 < c) (h : x ≤ c / 2) : x < c := by linarith
+theorem lt_of_le_half {x c : ℝ} (hc : 0 < c) (h : x ≤ c / 2) : x < c := by linarith
 
 theorem c14_stage_edge (p : LocalChartFamilyScaleParameters) {rσc rε rμ rτ rs rb' rs' : ℝ} (hrσc : 0 < rσc)
     (hrε : 0 < rε) (hrμ : 0 < rμ) (hrτ : 0 < rτ) (hrs : 0 < rs) (hrb' : 0 < rb') (hrs' : 0 < rs')
@@ -639,9 +639,9 @@ theorem c14_stage_edge (p : LocalChartFamilyScaleParameters) {rσc rε rμ rτ r
         exact (min_le_right _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
         ((min_le_right _ _).trans (min_le_left _ _))))
     have hK : 0 < (ε ^ 2 / 2800) ^ 2 := pow_pos (div_pos (pow_pos hε _) (by norm_num)) _
-    exact c14_half hK this
+    exact lt_of_le_half hK this
   have hτΔ : 4 * τ * p.Δ < p.β₂ := by
-    refine c14_tau_delta hΔ hβ₂ ?_
+    refine four_mul_mul_lt_of_le_div hΔ hβ₂ ?_
     exact (min_le_right _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
       ((min_le_right _ _).trans (min_le_right _ _))))
   have hθ := sqrt_lt_of_lt_sq_div hε hτ.le hτε
@@ -652,13 +652,13 @@ theorem c14_stage_edge (p : LocalChartFamilyScaleParameters) {rσc rε rμ rτ r
       (lt_min (div_pos (mul_pos hτ hΔ) (by norm_num)) (by norm_num)))
   have hb'R : b' ≤ rb' := by exact min_le_left _ _
   have hb'D : b' < 1 / (1000000 * p.Δ) := by
-    refine c14_half_lt one_pos (by positivity) ?_
+    refine lt_div_of_le_div_two_mul one_pos (by positivity) ?_
     exact (min_le_right _ _).trans (min_le_left _ _)
   have hb'E : b' < τ * p.Δ / 1000000000 := by
-    refine c14_half_lt (by positivity) (by norm_num) ?_
+    refine lt_div_of_le_div_two_mul (by positivity) (by norm_num) ?_
     exact (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _))
   have hb'8 : b' < 1 / 10 ^ 8 := by
-    refine c14_half_lt one_pos (by norm_num) ?_
+    refine lt_div_of_le_div_two_mul one_pos (by norm_num) ?_
     exact (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _))
   let s' : ℝ := min rs' (min (1 / (2 * (1000000 * p.Δ)))
     (min (τ * p.Δ / (2 * 1000000000)) (1 / (2 * 10 ^ 8))))
@@ -667,29 +667,29 @@ theorem c14_stage_edge (p : LocalChartFamilyScaleParameters) {rσc rε rμ rτ r
       (lt_min (div_pos (mul_pos hτ hΔ) (by norm_num)) (by norm_num)))
   have hs'R : s' ≤ rs' := by exact min_le_left _ _
   have hs'D : s' < 1 / (1000000 * p.Δ) := by
-    refine c14_half_lt one_pos (by positivity) ?_
+    refine lt_div_of_le_div_two_mul one_pos (by positivity) ?_
     exact (min_le_right _ _).trans (min_le_left _ _)
   have hs'E : s' < τ * p.Δ / 1000000000 := by
-    refine c14_half_lt (by positivity) (by norm_num) ?_
+    refine lt_div_of_le_div_two_mul (by positivity) (by norm_num) ?_
     exact (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _))
   have hs'8 : s' < 1 / 10 ^ 8 := by
-    refine c14_half_lt one_pos (by norm_num) ?_
+    refine lt_div_of_le_div_two_mul one_pos (by norm_num) ?_
     exact (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _))
   let s : ℝ := min rs (min (min b' s' / (2 * 100000)) (1 / (2 * 10 ^ 6)))
   have hs : 0 < s :=
     lt_min hrs (lt_min (div_pos (lt_min hb' hs') (by norm_num)) (by norm_num))
   have hsR : s ≤ rs := by exact min_le_left _ _
   have hs6 : s < 1 / 10 ^ 6 := by
-    refine c14_half_lt one_pos (by norm_num) ?_
+    refine lt_div_of_le_div_two_mul one_pos (by norm_num) ?_
     exact (min_le_right _ _).trans (min_le_right _ _)
   have hs1 : s < 1 / 100 := hs6.trans (by norm_num)
   have hsm : s ≤ min b' s' / (2 * 100000) := by
     exact (min_le_right _ _).trans (min_le_left _ _)
   have hsb' : s < b' / 100000 :=
-    c14_half_lt hb' (by norm_num) (hsm.trans (div_le_div_of_nonneg_right (min_le_left _ _)
+    lt_div_of_le_div_two_mul hb' (by norm_num) (hsm.trans (div_le_div_of_nonneg_right (min_le_left _ _)
       (by norm_num)))
   have hss' : s < s' / 100000 :=
-    c14_half_lt hs' (by norm_num) (hsm.trans (div_le_div_of_nonneg_right (min_le_right _ _)
+    lt_div_of_le_div_two_mul hs' (by norm_num) (hsm.trans (div_le_div_of_nonneg_right (min_le_right _ _)
       (by norm_num)))
   obtain ⟨a₀, b₁, ha₀, hb₁, hQ⟩ := h σc ε μ τ hσc hσcσ₀ hσc1 hε hε1 hμ hμ6 hτ hττ₀ hθ hε8 hμ8 s b'
     s' hs hs1 hsb' hss' hb'D hs'D hb'E hs'E
@@ -807,9 +807,9 @@ theorem c14_stage_lip (p : LocalChartFamilyEdgeParameters) {r : ℝ} (hr : 0 < r
   have hc2 : Λ < 1 / (1000000 * p.Δ) :=
     hΛ12.trans_lt (div_lt_div_of_pos_left one_pos (by positivity) (by nlinarith only [hΔ]))
   have hc3 : 100 * p.Δ * Λ ≤ 1 / 1000000 := by nlinarith only [hΔΛ]
-  have hroot : Λ < p.γc / (1200000 * p.Δ) := c14_half_lt hγc (by positivity) hΛγ
+  have hroot : Λ < p.γc / (1200000 * p.Δ) := lt_div_of_le_div_two_mul hγc (by positivity) hΛγ
   have hbudget := c14_staged_budget hγc p.ε_root p.Δ_root hroot p.τ_pos.le p.τ_root
-  have hc5 : Λ < p.s' / (100000000 * p.Δ ^ 2) := c14_half_lt hs'p (by positivity) hΛs
+  have hc5 : Λ < p.s' / (100000000 * p.Δ ^ 2) := lt_div_of_le_div_two_mul hs'p (by positivity) hΛs
   have hc6 : 100 * p.Δ * Λ ≤ 1 / 10 ^ 8 := by nlinarith only [hΔΛ]
   have hL : 1000000 * p.Δ * Λ < 1 / 100000 := by nlinarith only [hΔΛ]
   have h8 : 100 * p.Δ * Λ < 1 / 10 ^ 8 := by nlinarith only [hΔΛ]
@@ -875,28 +875,28 @@ theorem c14_stage_split (p : LocalChartFamilyVolumeParameters) {r : ℝ} (hr : 0
   have hb : 0 < b := by rw [hbd]; positivity
   have hbR : b ≤ r := by rw [hbd]; exact min_le_left _ _
   have hbs : b < p.s / 100000 := by
-    refine c14_half_lt hs (by norm_num) ?_
+    refine lt_div_of_le_div_two_mul hs (by norm_num) ?_
     rw [hbd]; exact (min_le_right _ _).trans (min_le_left _ _)
   have hbc : b < p.bc₀ := by
-    refine c14_half hbc₀ ?_
+    refine lt_of_le_half hbc₀ ?_
     rw [hbd]; exact (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _))
   have hbb₁ : b < p.b₁ := by
-    refine c14_half hb₁ ?_
+    refine lt_of_le_half hb₁ ?_
     rw [hbd]
     exact (min_le_right _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
       (min_le_left _ _)))
   have hbbd : b < p.bd₀ := by
-    refine c14_half hbd₀ ?_
+    refine lt_of_le_half hbd₀ ?_
     rw [hbd]
     exact (min_le_right _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
       ((min_le_right _ _).trans (min_le_left _ _))))
   have hinv : 100 * p.Δ < b⁻¹ := by
-    refine c14_b_inv hb hΔ ?_
+    refine lt_inv_of_le_one_div hb hΔ ?_
     rw [hbd]
     exact (min_le_right _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
       ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _)))))
   have hb6 : b < 1 / 10 ^ 6 := by
-    refine c14_half_lt one_pos (by norm_num) ?_
+    refine lt_div_of_le_div_two_mul one_pos (by norm_num) ?_
     rw [hbd]
     exact (min_le_right _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
       ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _)))))

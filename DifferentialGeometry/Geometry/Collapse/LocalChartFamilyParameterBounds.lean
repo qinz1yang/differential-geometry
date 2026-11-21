@@ -163,7 +163,7 @@ structure LocalChartFamilyParameterAssignment (Rq : LocalChartRequests) where
   e_pos : 0 < e
   e_lt : e < 1 / 40
 
-theorem c14_sqrt_budget {γc ε Δ Λ τ : ℝ} (hγc : 0 < γc) (hε : ε ≤ γc / 16000)
+theorem sqrt_budget_lt {γc ε Δ Λ τ : ℝ} (hγc : 0 < γc) (hε : ε ≤ γc / 16000)
     (hΔpos : 0 < Δ) (hΔ : 1008000 / (γc / 2000) ^ 2 ≤ Δ) (hΛ : 300 * Δ * Λ ≤ γc / 16000)
     (hτ0 : 0 ≤ τ) (hτ : τ ≤ (γc / 2000) ^ 2 / 10000) :
     2 * ε + 300 * Δ * Λ + Real.sqrt (504000 / Δ + 3780 * τ) < γc / 1000 := by
@@ -179,7 +179,7 @@ theorem c14_sqrt_budget {γc ε Δ Λ τ : ℝ} (hγc : 0 < γc) (hε : ε ≤ �
     exact Real.sqrt_lt_sqrt (by positivity) h2
   linarith
 
-theorem c14_lambda {γc Δ Λ s' : ℝ} (hΔ : 0 < Δ)
+theorem lambda_mul_bounds {γc Δ Λ s' : ℝ} (hΔ : 0 < Δ)
     (h1 : Λ ≤ 1 / (10 ^ 12 * Δ)) (h2 : Λ ≤ γc / (4800000 * Δ))
     (h3 : Λ ≤ s' / (200000000 * Δ ^ 2)) (hs' : 0 < s') :
     Δ * Λ * 2000000 ≤ 1 / 100 ∧ Λ < 1 / (1000000 * Δ) ∧ 100 * Δ * Λ ≤ 1 / 1000000 ∧
@@ -197,7 +197,7 @@ theorem c14_lambda {γc Δ Λ s' : ℝ} (hΔ : 0 < Δ)
   · have := (le_div_iff₀ (by positivity)).mp h2
     nlinarith
 
-theorem c14_tau_sqrt {ε τ : ℝ} (hε : 0 < ε) (hτ : τ ≤ (ε ^ 2 / 5600) ^ 2) :
+theorem tau_sqrt_lt {ε τ : ℝ} (hε : 0 < ε) (hτ : τ ≤ (ε ^ 2 / 5600) ^ 2) :
     140 * Real.sqrt τ < ε ^ 2 / 20 := by
   have h : Real.sqrt τ ≤ ε ^ 2 / 5600 := by
     rw [show ε ^ 2 / 5600 = Real.sqrt ((ε ^ 2 / 5600) ^ 2) by
@@ -206,13 +206,13 @@ theorem c14_tau_sqrt {ε τ : ℝ} (hε : 0 < ε) (hτ : τ ≤ (ε ^ 2 / 5600) 
   have hε2 : 0 < ε ^ 2 := by positivity
   linarith
 
-theorem c14_half_lt {x c d : ℝ} (hc : 0 < c) (hd : 0 < d) (h : x ≤ c / (2 * d)) :
+theorem lt_div_of_le_div_two_mul {x c d : ℝ} (hc : 0 < c) (hd : 0 < d) (h : x ≤ c / (2 * d)) :
     x < c / d := by
   refine h.trans_lt ?_
   rw [div_lt_div_iff_of_pos_left hc (by positivity) hd]
   linarith
 
-theorem c14_b_inv {b Δ : ℝ} (hb : 0 < b) (hΔ : 0 < Δ) (h : b ≤ 1 / (200 * Δ)) :
+theorem lt_inv_of_le_one_div {b Δ : ℝ} (hb : 0 < b) (hΔ : 0 < Δ) (h : b ≤ 1 / (200 * Δ)) :
     100 * Δ < b⁻¹ := by
   have h' : 200 * Δ ≤ b⁻¹ := by
     rw [le_inv_comm₀ (by positivity) hb]
