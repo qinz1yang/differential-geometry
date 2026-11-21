@@ -174,7 +174,7 @@ theorem tangentialDivergence_squaredRadialVectorField
 omit [MeasurableSpace E] [BorelSpace E] in
 theorem tangentialDivergence_squaredRadialVectorField_normal
     (ξ x : E) (S : Grassmannian n E) {η : ℝ → ℝ} {η' : ℝ}
-    (hη : HasDerivAt η η' (‖x - ξ‖ ^ 2)) (_hx : x ≠ ξ) :
+    (hη : HasDerivAt η η' (‖x - ξ‖ ^ 2)) :
     tangentialDivergence (squaredRadialVectorField ξ η) x S =
       n * η (‖x - ξ‖ ^ 2) +
         2 * η' * ‖x - ξ‖ ^ 2 *
