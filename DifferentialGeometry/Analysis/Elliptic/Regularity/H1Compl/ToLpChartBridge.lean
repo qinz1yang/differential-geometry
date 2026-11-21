@@ -39,12 +39,12 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 variable [I.Boundaryless] [T2Space M] [CompactSpace M]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma chartAtlasPOU_continuous (α : M) :
+lemma chartAtlasPOU_continuous (α : M) :
     Continuous fun x : M => (chartAtlasPOU I M α : M → ℝ) x :=
   (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯).contMDiff.continuous
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma chartAtlasPOU_measurable (α : M) :
+lemma chartAtlasPOU_measurable (α : M) :
     Measurable fun x : M => (chartAtlasPOU I M α : M → ℝ) x :=
   (chartAtlasPOU_continuous (I := I) (M := M) α).measurable
 

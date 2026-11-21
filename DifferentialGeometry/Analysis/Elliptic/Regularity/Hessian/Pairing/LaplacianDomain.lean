@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.ToLpChartBridge
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Lp.Basic
 public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.MeasurablePullback
 public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
@@ -664,16 +665,6 @@ private lemma chartContribSurrogate_def
         DifferentialGeometry.Analysis.Sobolev.Chart.pullbackToManifold (I := I) α
           (hessPairingChartLocalRep (I := I) (M := M) g α φ hu_h) x := rfl
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-private lemma chartAtlasPOU_continuous (α : M) :
-    Continuous fun x : M => (chartAtlasPOU I M α : M → ℝ) x :=
-  (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯).contMDiff.continuous
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-private lemma chartAtlasPOU_measurable (α : M) :
-    Measurable fun x : M => (chartAtlasPOU I M α : M → ℝ) x :=
-  (chartAtlasPOU_continuous (I := I) (M := M) α).measurable
-
 private lemma chartContribSurrogate_measurable
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
@@ -681,7 +672,7 @@ private lemma chartContribSurrogate_measurable
     Measurable (chartContribSurrogate (I := I) (M := M) g φ α hu_h) := by
   classical
   refine Measurable.mul ?_ ?_
-  · exact chartAtlasPOU_measurable (I := I) (M := M) α
+  · exact H1ComplToLpChartBridge.chartAtlasPOU_measurable (I := I) (M := M) α
   · exact DifferentialGeometry.Analysis.Sobolev.Chart.pullbackToManifold_measurable
       (I := I) α (hessPairingChartLocalRep_measurable (I := I) (M := M) g α φ hu_h)
 
