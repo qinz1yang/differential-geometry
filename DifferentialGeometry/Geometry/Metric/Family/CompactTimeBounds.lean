@@ -34,7 +34,7 @@ theorem exists_metricFamily_quadratic_deriv_bound_on_compact
       mem_of_superset (Metric.isOpen_ball.mem_nhds hq.1) haD
     have hmap : ContinuousAt (fun p : ℝ × MetricUnitTangent (G t₀) => (p.1, p.2.val)) q :=
       (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)).continuousAt
-    exact ((continuousAt_metricFamilyQuadratic_deriv hG hreg q.2.val).comp
+    exact (((contMDiffAt_deriv_fst (contMDiffAt_metricFamilyQuadratic hG hreg q.2.val)).continuousAt).comp
       (f := fun p : ℝ × MetricUnitTangent (G t₀) => (p.1, p.2.val)) hmap).continuousWithinAt
   have hcompact := (isCompact_closedBall t₀ (a / 2)).prod (metricUnitOn_compact (G t₀) hK)
   obtain ⟨B, hB⟩ := hcompact.exists_bound_of_continuousOn
