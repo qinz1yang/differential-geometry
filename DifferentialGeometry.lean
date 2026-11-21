@@ -564,7 +564,6 @@ public import DifferentialGeometry.Analysis.Calculus.JointCutoffNetwork
 public import DifferentialGeometry.Analysis.Calculus.KappaLoss
 public import DifferentialGeometry.Analysis.Calculus.LandauLower
 public import DifferentialGeometry.Analysis.Calculus.LandauUniform
-public import DifferentialGeometry.Analysis.Calculus.LeftAccumulation
 public import DifferentialGeometry.Analysis.Calculus.LeftBadLocalization
 public import DifferentialGeometry.Analysis.Calculus.LevelPreservation
 public import DifferentialGeometry.Analysis.Calculus.LimitInequalities
