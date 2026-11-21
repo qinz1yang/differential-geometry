@@ -64,11 +64,6 @@ theorem contractUpper_components_eq_component_applyInput
     deltaMulti L L = 1 := by
   simp [deltaMulti]
 
-theorem deltaMulti_eq_zero_of_ne {Idx : Type*} {r : ℕ} [DecidableEq Idx]
-    {L A : Fin r -> Idx} (h : A ≠ L) :
-    deltaMulti L A = 0 := by
-  simp [deltaMulti, h]
-
 @[simp] theorem contractUpper_deltaMulti {Idx : Type*}
     [Fintype Idx] [DecidableEq Idx] {r s : ℕ}
     (L : Fin r -> Idx)
