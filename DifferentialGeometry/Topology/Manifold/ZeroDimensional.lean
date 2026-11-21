@@ -110,11 +110,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 
-omit [FiniteDimensional ℝ E] in
-theorem eq_zero_of_subsingleton_model
-    (V : ∀ x : M, TangentSpace I x) (x : M) : V x = 0 :=
-  Subsingleton.elim (α := E) _ _
-
 theorem sum_one_zeroSet_eq_eulerChar_of_subsingleton_model [CompactSpace M]
     (k : Type u) [Field k] (V : ∀ x : M, TangentSpace I x) :
     ∑ᶠ _ : {x : M | V x = 0}, (1 : ℤ) =
@@ -122,7 +117,7 @@ theorem sum_one_zeroSet_eq_eulerChar_of_subsingleton_model [CompactSpace M]
   let _ : Finite M :=
     DifferentialGeometry.finite_of_compact_subsingleton_model I
   have he : {x : M | V x = 0} ≃ M :=
-    Equiv.subtypeUnivEquiv (fun x => eq_zero_of_subsingleton_model V x)
+    Equiv.subtypeUnivEquiv (fun x => Subsingleton.elim (α := E) _ _)
   rw [DifferentialGeometry.Homology.eulerChar_of_subsingleton_model k I M]
   classical
   let _ : Fintype {x : M | V x = 0} := Fintype.ofFinite _
