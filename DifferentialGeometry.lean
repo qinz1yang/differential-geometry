@@ -8210,8 +8210,6 @@ public import DifferentialGeometry.Geometry.Comparison.AlmostEuclideanSubball
 public import DifferentialGeometry.Geometry.Comparison.AlmostEuclideanSubballReduction
 public import DifferentialGeometry.Geometry.Comparison.AlmostOppositeAngle
 public import DifferentialGeometry.Geometry.Comparison.AlmostOppositeAngleRadius
-public import DifferentialGeometry.Geometry.Comparison.AlmostRadialPoint
-public import DifferentialGeometry.Geometry.Comparison.AlmostStraightTriangle
 public import DifferentialGeometry.Geometry.Comparison.AmbientBufferComparison
 public import DifferentialGeometry.Geometry.Comparison.AngleExcess
 public import DifferentialGeometry.Geometry.Comparison.AngleMonotonicity
@@ -8792,8 +8790,6 @@ public import DifferentialGeometry.Geometry.Comparison.PairedAnglePerturbation
 public import DifferentialGeometry.Geometry.Comparison.PairedChartDistortion
 public import DifferentialGeometry.Geometry.Comparison.PairedChartQuality
 public import DifferentialGeometry.Geometry.Comparison.PairedCompactPatch
-public import DifferentialGeometry.Geometry.Comparison.PairedCoordinateMove
-public import DifferentialGeometry.Geometry.Comparison.PairedCorrection
 public import DifferentialGeometry.Geometry.Comparison.PairedDistanceLocalOpenness
 public import DifferentialGeometry.Geometry.Comparison.PairedDistanceOpenness
 public import DifferentialGeometry.Geometry.Comparison.PairedDistanceResidual
