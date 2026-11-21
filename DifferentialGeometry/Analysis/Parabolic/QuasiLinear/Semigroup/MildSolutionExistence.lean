@@ -19,31 +19,27 @@ namespace QuasiLinear
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
   [CompleteSpace X]
 
-def pathOfCM {T : ℝ} (hT0 : (0 : ℝ) ≤ T)
-    (u : C(↑(Set.Icc (0 : ℝ) T), X)) : ℝ → X :=
-  Set.IccExtend hT0 u
-
 omit [NormedSpace ℝ X] [CompleteSpace X] in
-private theorem continuous_pathOfCM {T : ℝ} (hT0 : (0 : ℝ) ≤ T)
-    (u : C(↑(Set.Icc (0 : ℝ) T), X)) : Continuous (pathOfCM hT0 u) :=
+private theorem continuous_iccExtend {T : ℝ} (hT0 : (0 : ℝ) ≤ T)
+    (u : C(↑(Set.Icc (0 : ℝ) T), X)) : Continuous (Set.IccExtend hT0 u) :=
   Continuous.Icc_extend' u.continuous
 
 omit [NormedSpace ℝ X] [CompleteSpace X] in
-private theorem pathOfCM_apply_mem {T : ℝ} (hT0 : (0 : ℝ) ≤ T)
+private theorem iccExtend_apply_mem {T : ℝ} (hT0 : (0 : ℝ) ≤ T)
     (u : C(↑(Set.Icc (0 : ℝ) T), X)) {τ : ℝ}
     (hτ : τ ∈ Set.Icc (0 : ℝ) T) :
-    pathOfCM hT0 u τ = u ⟨τ, hτ⟩ :=
+    Set.IccExtend hT0 u τ = u ⟨τ, hτ⟩ :=
   Set.IccExtend_of_mem hT0 u hτ
 
 def duhamelContraction (S : BoundedC0Semigroup X) (u₀ : X) {N : X → X} {L : ℝ≥0}
     (hN : LipschitzWith L N) {T : ℝ} (hT0 : (0 : ℝ) ≤ T) :
     C(↑(Set.Icc (0 : ℝ) T), X) → C(↑(Set.Icc (0 : ℝ) T), X) :=
   fun u =>
-    ⟨fun t => nlDuhamel S u₀ N (pathOfCM hT0 u) t,
+    ⟨fun t => nlDuhamel S u₀ N (Set.IccExtend hT0 u) t,
       by
         have h_on : ContinuousOn
-            (nlDuhamel S u₀ N (pathOfCM hT0 u)) (Set.Ici 0) :=
-          nlDuhamel_continuousOn S u₀ hN (continuous_pathOfCM hT0 u)
+            (nlDuhamel S u₀ N (Set.IccExtend hT0 u)) (Set.Ici 0) :=
+          nlDuhamel_continuousOn S u₀ hN (continuous_iccExtend hT0 u)
         have h_sub : Set.Icc (0 : ℝ) T ⊆ Set.Ici (0 : ℝ) :=
           Set.Icc_subset_Ici_self
         exact (h_on.mono h_sub).domRestrict⟩
@@ -54,7 +50,7 @@ theorem duhamelContraction_apply (S : BoundedC0Semigroup X) (u₀ : X) {N : X �
     {L : ℝ≥0} (hN : LipschitzWith L N) {T : ℝ} (hT0 : (0 : ℝ) ≤ T)
     (u : C(↑(Set.Icc (0 : ℝ) T), X)) (t : ↑(Set.Icc (0 : ℝ) T)) :
     duhamelContraction S u₀ hN hT0 u t =
-      nlDuhamel S u₀ N (pathOfCM hT0 u) (t : ℝ) :=
+      nlDuhamel S u₀ N (Set.IccExtend hT0 u) (t : ℝ) :=
   rfl
 
 omit [CompleteSpace X] in
@@ -67,19 +63,19 @@ private theorem duhamelCM_dist_apply_le (S : BoundedC0Semigroup X)
   obtain ⟨t, ht⟩ := t
   obtain ⟨ht0, htT⟩ := ht
   have h_forcing_bound : ∀ τ ∈ Set.Icc (0 : ℝ) t,
-      ‖pathOfCM hT0 u τ - pathOfCM hT0 v τ‖ ≤ dist u v := by
+      ‖Set.IccExtend hT0 u τ - Set.IccExtend hT0 v τ‖ ≤ dist u v := by
     intro τ hτ
     have hτT : τ ∈ Set.Icc (0 : ℝ) T :=
       ⟨hτ.1, le_trans hτ.2 htT⟩
-    rw [pathOfCM_apply_mem hT0 u hτT, pathOfCM_apply_mem hT0 v hτT,
+    rw [iccExtend_apply_mem hT0 u hτT, iccExtend_apply_mem hT0 v hτT,
       ← dist_eq_norm]
     exact ContinuousMap.dist_apply_le_dist _
   have h_t_le :
-      ‖nlDuhamel S u₀ N (pathOfCM hT0 u) t -
-          nlDuhamel S u₀ N (pathOfCM hT0 v) t‖ ≤
+      ‖nlDuhamel S u₀ N (Set.IccExtend hT0 u) t -
+          nlDuhamel S u₀ N (Set.IccExtend hT0 v) t‖ ≤
         (L : ℝ) * t * dist u v :=
-    nlDuhamel_dist_le S u₀ hN (continuous_pathOfCM hT0 u)
-      (continuous_pathOfCM hT0 v) ht0 h_forcing_bound
+    nlDuhamel_dist_le S u₀ hN (continuous_iccExtend hT0 u)
+      (continuous_iccExtend hT0 v) ht0 h_forcing_bound
   have h_dist_nn : (0 : ℝ) ≤ dist u v := dist_nonneg
   have hL_nn : (0 : ℝ) ≤ (L : ℝ) := L.coe_nonneg
   have h_mono : (L : ℝ) * t * dist u v ≤ (L : ℝ) * T * dist u v := by
@@ -88,8 +84,8 @@ private theorem duhamelCM_dist_apply_le (S : BoundedC0Semigroup X)
     exact mul_le_mul_of_nonneg_right this h_dist_nn
   calc dist (duhamelContraction S u₀ hN hT0 u ⟨t, _⟩)
         (duhamelContraction S u₀ hN hT0 v ⟨t, _⟩)
-      = ‖nlDuhamel S u₀ N (pathOfCM hT0 u) t -
-          nlDuhamel S u₀ N (pathOfCM hT0 v) t‖ := by
+      = ‖nlDuhamel S u₀ N (Set.IccExtend hT0 u) t -
+          nlDuhamel S u₀ N (Set.IccExtend hT0 v) t‖ := by
         rw [duhamelContraction_apply, duhamelContraction_apply, dist_eq_norm]
     _ ≤ (L : ℝ) * t * dist u v := h_t_le
     _ ≤ (L : ℝ) * T * dist u v := h_mono
@@ -150,19 +146,19 @@ theorem semilinear_mild_solution_existence (S : BoundedC0Semigroup X)
       with huStar_def
   have huStar_fix : duhamelContraction S u₀ hN hT0 uStar = uStar :=
     (ContractingWith.fixedPoint_isFixedPt h_contr)
-  refine ⟨T, hT_pos, pathOfCM hT0 uStar, ?_, ?_, ?_⟩
-  · exact (continuous_pathOfCM hT0 uStar).continuousOn
+  refine ⟨T, hT_pos, Set.IccExtend hT0 uStar, ?_, ?_, ?_⟩
+  · exact (continuous_iccExtend hT0 uStar).continuousOn
   · have h0_mem : (0 : ℝ) ∈ Set.Icc (0 : ℝ) T :=
       Set.left_mem_Icc.mpr hT0
-    rw [pathOfCM_apply_mem hT0 uStar h0_mem]
+    rw [iccExtend_apply_mem hT0 uStar h0_mem]
     have h_fix0 :
         (duhamelContraction S u₀ hN hT0 uStar) ⟨0, h0_mem⟩ =
           uStar ⟨0, h0_mem⟩ := by
       rw [huStar_fix]
     rw [← h_fix0, duhamelContraction_apply]
-    exact nlDuhamel_zero S u₀ N (pathOfCM hT0 uStar)
+    exact nlDuhamel_zero S u₀ N (Set.IccExtend hT0 uStar)
   · intro t ht
-    rw [pathOfCM_apply_mem hT0 uStar ht]
+    rw [iccExtend_apply_mem hT0 uStar ht]
     have h_fixt :
         (duhamelContraction S u₀ hN hT0 uStar) ⟨t, ht⟩ = uStar ⟨t, ht⟩ := by
       rw [huStar_fix]
@@ -205,17 +201,17 @@ private theorem isFixedPt_of_duhamel_solution (S : BoundedC0Semigroup X)
   ext t
   obtain ⟨t, ht⟩ := t
   have h_eqOn : Set.EqOn
-      (pathOfCM hT0 (⟨_, hu.domRestrict⟩ : C(↑(Set.Icc (0 : ℝ) T), X)))
+      (Set.IccExtend hT0 (⟨_, hu.domRestrict⟩ : C(↑(Set.Icc (0 : ℝ) T), X)))
       u (Set.Icc 0 t) := by
     intro τ hτ
     have hτT : τ ∈ Set.Icc (0 : ℝ) T :=
       ⟨hτ.1, le_trans hτ.2 ht.2⟩
-    rw [pathOfCM_apply_mem hT0 _ hτT]
+    rw [iccExtend_apply_mem hT0 _ hτT]
     rfl
   rw [duhamelContraction_apply]
   have h_congr :
       nlDuhamel S u₀ N
-          (pathOfCM hT0 (⟨_, hu.domRestrict⟩ : C(↑(Set.Icc (0 : ℝ) T), X)))
+          (Set.IccExtend hT0 (⟨_, hu.domRestrict⟩ : C(↑(Set.Icc (0 : ℝ) T), X)))
           t =
         nlDuhamel S u₀ N u t :=
     nlDuhamel_congr S u₀ N ht.1 h_eqOn
