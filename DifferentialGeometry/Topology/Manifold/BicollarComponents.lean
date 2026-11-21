@@ -126,10 +126,4 @@ theorem positiveFrontierHomeomorph_coe (s : S) :
 
 end Separated
 
-theorem isCompact_closure_negativeSide [Nonempty S] [CompactSpace X] :
-    IsCompact (closure h.negativeSide) := isClosed_closure.isCompact
-
-theorem isCompact_closure_positiveSide [Nonempty S] [CompactSpace X] :
-    IsCompact (closure h.positiveSide) := isClosed_closure.isCompact
-
 end DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
