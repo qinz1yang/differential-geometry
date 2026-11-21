@@ -13290,7 +13290,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnlargedRmOf
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnlargedRmOfTracedHistory
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnlargedRmOfTracedTower
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EscapeCore
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EscapeLimitCone
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EscapeRay
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EscapeSectionalCurvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EscapingScalarExclusion
