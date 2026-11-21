@@ -6,6 +6,7 @@ Authors: Zhengyang Zhang
 module
 
 public import DifferentialGeometry.Analysis.GeometricMeasure.Monotonicity.Formula
+public import DifferentialGeometry.Analysis.GeometricMeasure.Density.Quotient
 
 @[expose] public section
 
@@ -24,13 +25,6 @@ private theorem starProjection_symm {N n : ℕ} (P : Grassmannian n (EuclideanSp
 private theorem starProjection_idem {N n : ℕ} (P : Grassmannian n (EuclideanSpace ℝ (Fin N)))
     (v : EuclideanSpace ℝ (Fin N)) : P.starProjection (P.starProjection v) = P.starProjection v :=
   P.toSubmodule.starProjection_eq_self_iff.2 (P.toSubmodule.orthogonalProjectionOnto v).2
-
-private theorem densityQuotient_eq {N : ℕ} (n : ℕ) (μ : Measure (EuclideanSpace ℝ (Fin N)))
-    (x : EuclideanSpace ℝ (Fin N)) (r : ℝ) :
-    dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x r =
-      μ (closedBall x r) / (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * ENNReal.ofReal r ^ n) := by
-  rw [dimensionalDensityQuotient, univ_inter, ENNReal.rpow_natCast]
-  rfl
 
 private theorem density_le_cylinder_ratio :
     ∀ (N n : ℕ) (μ : Measure (EuclideanSpace ℝ (Fin N))) (P : Grassmannian n (EuclideanSpace ℝ (Fin N))) (y : EuclideanSpace ℝ (Fin N)) (θ : ℝ≥0∞) (ε K : ℝ), 0 ≤ ε → Real.exp ε ≤ 2 → 0 ≤ K → (∀ σ : ℝ, 0 < σ → σ < 1 → θ ≤ ENNReal.ofReal (Real.exp (ε * σ)) * dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ y σ) → (∀ τ σ ρ : ℝ, 0 < τ → τ ≤ 1 → 0 < σ → σ ≤ ρ → ρ < 1 → μ (closedBall y σ ∩ {z | ‖(z - y) - P.starProjection (z - y)‖ < τ}) / ENNReal.ofReal σ ^ n ≤ μ (closedBall y ρ ∩ {z | ‖(z - y) - P.starProjection (z - y)‖ < 2 * τ}) / ENNReal.ofReal ρ ^ n + ENNReal.ofReal (K * ε * ρ / τ)) → ∀ τ σ : ℝ, 0 < τ → τ ≤ 1 / 4 → 0 < σ → σ < 1 → θ ≤ (ENNReal.ofReal (Real.exp ε) * (μ (closedBall y σ ∩ {z | ‖(z - y) - P.starProjection (z - y)‖ < 4 * τ}) / ENNReal.ofReal σ ^ n) + ENNReal.ofReal (K * ε * σ / τ)) / realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) := by

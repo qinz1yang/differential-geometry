@@ -8,6 +8,7 @@ module
 public import DifferentialGeometry.Analysis.GeometricMeasure.Compactness.Integral.FlatLimitInteger
 public import DifferentialGeometry.Analysis.GeometricMeasure.Compactness.Rectifiable
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.BoundaryLocalization
+public import DifferentialGeometry.Analysis.GeometricMeasure.Density.Quotient
 
 @[expose] public section
 
@@ -18,13 +19,6 @@ namespace DifferentialGeometry.Analysis.GeometricMeasure.Compactness
 
 open DifferentialGeometry.Analysis.GeometricMeasure.Varifold
 open DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable
-
-private theorem densityQuotient_eq {N : ℕ} (n : ℕ) (μ : Measure (EuclideanSpace ℝ (Fin N)))
-    (x : EuclideanSpace ℝ (Fin N)) (r : ℝ) :
-    dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x r =
-      μ (closedBall x r) / (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * ENNReal.ofReal r ^ n) := by
-  rw [dimensionalDensityQuotient, univ_inter, ENNReal.rpow_natCast]
-  rfl
 
 private theorem measure_le_of_ball_ratio_le :
     ∀ N : ℕ, ∃ C : ℕ, ∀ (μ ν : Measure (EuclideanSpace ℝ (Fin N))) (A : Set (EuclideanSpace ℝ (Fin N))) (ρ₀ : ℝ)

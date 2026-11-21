@@ -9,6 +9,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.FirstRe
 public import DifferentialGeometry.Analysis.GeometricMeasure.Varifold.TangentCone
 public import Mathlib.MeasureTheory.Covering.BesicovitchVectorSpace
 public import DifferentialGeometry.Analysis.GeometricMeasure.FirstVariation.Representation
+public import DifferentialGeometry.Analysis.GeometricMeasure.Density.Quotient
 
 @[expose] public section
 
@@ -19,14 +20,6 @@ namespace DifferentialGeometry.Analysis.GeometricMeasure.Allard
 
 open DifferentialGeometry.Analysis.GeometricMeasure.Varifold
 open DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable
-
-private theorem densityQuotient_eq {N : ℕ} (n : ℕ) (μ : Measure (EuclideanSpace ℝ (Fin N)))
-    (x : EuclideanSpace ℝ (Fin N)) (ρ : ℝ) :
-    dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x ρ =
-      μ (closedBall x ρ) /
-        (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * ENNReal.ofReal ρ ^ n) := by
-  rw [dimensionalDensityQuotient, univ_inter, ENNReal.rpow_natCast]
-  rfl
 
 private theorem sigmaFinite_restrict_of_countablyRectifiable :
     ∀ (N n : ℕ) (M : Set (EuclideanSpace ℝ (Fin N))), CountablyRectifiable n M → SigmaFinite ((μHE[n] : Measure (EuclideanSpace ℝ (Fin N))).restrict M) := by

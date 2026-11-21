@@ -7,6 +7,7 @@ module
 
 public import DifferentialGeometry.Analysis.GeometricMeasure.Compactness.Integral.FibreDensitySumBound
 public import DifferentialGeometry.Analysis.GeometricMeasure.Allard.Rectifiability
+public import DifferentialGeometry.Analysis.GeometricMeasure.Density.Quotient
 
 @[expose] public section
 
@@ -26,13 +27,6 @@ private theorem starProjection_symm {N n : ℕ} (P : Grassmannian n (EuclideanSp
 private theorem starProjection_idem {N n : ℕ} (P : Grassmannian n (EuclideanSpace ℝ (Fin N)))
     (v : EuclideanSpace ℝ (Fin N)) : P.starProjection (P.starProjection v) = P.starProjection v :=
   P.toSubmodule.starProjection_eq_self_iff.2 (P.toSubmodule.orthogonalProjectionOnto v).2
-
-private theorem densityQuotient_eq {N : ℕ} (n : ℕ) (μ : Measure (EuclideanSpace ℝ (Fin N)))
-    (x : EuclideanSpace ℝ (Fin N)) (r : ℝ) :
-    dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x r =
-      μ (closedBall x r) / (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * ENNReal.ofReal r ^ n) := by
-  rw [dimensionalDensityQuotient, univ_inter, ENNReal.rpow_natCast]
-  rfl
 
 private theorem hasDensity_of_ball_mass_bounds :
     ∀ (N n : ℕ) (μ : Measure (EuclideanSpace ℝ (Fin N))) (x : EuclideanSpace ℝ (Fin N)) (a : ℝ≥0∞), (∀ c : ℝ≥0∞, c < a * realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) → ∀ᶠ t in 𝓝[>] (0 : ℝ), c * ENNReal.ofReal t ^ n ≤ μ (closedBall x t)) → (∀ c : ℝ≥0∞, a * realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) < c → ∀ᶠ t in 𝓝[>] (0 : ℝ), μ (closedBall x t) ≤ c * ENNReal.ofReal t ^ n) → HasDimensionalDensityAt μ.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x a := by

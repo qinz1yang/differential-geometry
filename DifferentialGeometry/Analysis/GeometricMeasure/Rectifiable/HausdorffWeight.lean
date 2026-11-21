@@ -10,6 +10,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Monotonicity.Formul
 public import DifferentialGeometry.Analysis.GeometricMeasure.Density.HausdorffComparison
 public import DifferentialGeometry.Analysis.GeometricMeasure.HausdorffMeasure.AreaNormalization
 public import DifferentialGeometry.Analysis.GeometricMeasure.HausdorffMeasure.LipschitzImage
+public import DifferentialGeometry.Analysis.GeometricMeasure.Density.Quotient
 
 @[expose] public section
 
@@ -20,14 +21,6 @@ namespace DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable
 
 open DifferentialGeometry.Analysis.GeometricMeasure.Varifold
 open DifferentialGeometry.Analysis.GeometricMeasure.HausdorffMeasure
-
-private theorem densityQuotient_eq {N : ℕ} (n : ℕ) (μ : Measure (EuclideanSpace ℝ (Fin N)))
-    (x : EuclideanSpace ℝ (Fin N)) (ρ : ℝ) :
-    dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x ρ =
-      μ (closedBall x ρ) /
-        (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * ENNReal.ofReal ρ ^ n) := by
-  rw [dimensionalDensityQuotient, univ_inter, ENNReal.rpow_natCast]
-  rfl
 
 private theorem hasDimensionalDensityAt_iff_tendsto {N : ℕ} (n : ℕ)
     (μ : Measure (EuclideanSpace ℝ (Fin N))) (x : EuclideanSpace ℝ (Fin N)) (θ : ℝ≥0∞) :
