@@ -8629,6 +8629,7 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowMarg
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowMarginTransportApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowMonotone
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalLineBundle
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalLineBundle.Defs
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalParam
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalParamBundle
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalParamBundleApplications
