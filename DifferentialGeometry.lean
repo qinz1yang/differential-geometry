@@ -8892,7 +8892,6 @@ public import DifferentialGeometry.Geometry.Comparison.Laplacian.Radial
 public import DifferentialGeometry.Geometry.Comparison.LineBusemann
 public import DifferentialGeometry.Geometry.Comparison.LineCoordinate
 public import DifferentialGeometry.Geometry.Comparison.LineDistance
-public import DifferentialGeometry.Geometry.Comparison.LineProductModels
 public import DifferentialGeometry.Geometry.Comparison.LineSplitting
 public import DifferentialGeometry.Geometry.Comparison.LineTranslation
 public import DifferentialGeometry.Geometry.Comparison.LinearDimensionIdentity
@@ -8968,7 +8967,6 @@ public import DifferentialGeometry.Geometry.Comparison.OppositeAngleExcess
 public import DifferentialGeometry.Geometry.Comparison.OppositeCrossAngles
 public import DifferentialGeometry.Geometry.Comparison.OppositeDiameterArc
 public import DifferentialGeometry.Geometry.Comparison.OriginalFactorGeometry
-public import DifferentialGeometry.Geometry.Comparison.OriginalScale
 public import DifferentialGeometry.Geometry.Comparison.OrthogonalLineCoordinates
 public import DifferentialGeometry.Geometry.Comparison.OrthogonalLineFactor
 public import DifferentialGeometry.Geometry.Comparison.OrthogonalLineSplitting
