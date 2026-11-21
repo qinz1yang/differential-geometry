@@ -5773,6 +5773,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Paramet
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.AddCircleTimeTameComposition
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.AffineComposition
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.Application
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.Application.Defs
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.ApplicationInclusion
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.ContinuousMultiplication
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.LocalComposition

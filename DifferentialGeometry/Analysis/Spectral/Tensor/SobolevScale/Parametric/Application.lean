@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.Application.Defs
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.Parametric.ApplicationJetBound
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.SmoothCompactSupportDense
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.IteratedCovariantDerivative
@@ -64,8 +65,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
-
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 theorem app_hs_uniform
     (g : SmoothRiemannianMetric I M) (b c : ℕ) {α : Type*}
@@ -285,25 +284,6 @@ theorem app_hs_small
           ‖ccTensorToHs (I := I) (M := M) g b (n : ℝ) W‖ := by
   obtain ⟨C, hC, happ⟩ := app_hs_const (I := I) (M := M) g b c n
   exact ⟨C, hC, happ Φ B hB_nn hB⟩
-
-noncomputable def operatorFieldApplicationLin
-    (g : SmoothRiemannianMetric I M) (b c : ℕ)
-    (Φ : SmoothCcTensor g b c) :
-    SmoothCcTensor g 0 b →ₗ[ℝ] SmoothCcTensor g 0 c where
-  toFun := operatorFieldApply (I := I) (M := M) g b c Φ
-  map_add' := operatorFieldApplication_add_right (I := I) (M := M) g b c Φ
-  map_smul' := fun m W => by
-    simpa only [RingHom.id_apply] using
-      operatorFieldApplication_smul_right (I := I) (M := M) g b c m Φ W
-
-noncomputable def appHs
-    (g : SmoothRiemannianMetric I M) (b c n : ℕ)
-    (Φ : SmoothCcTensor g b c) :
-    TensorHs (I := I) (M := M) g 0 b (n : ℝ) →L[ℝ]
-      TensorHs (I := I) (M := M) g 0 c (n : ℝ) :=
-  ((ccToHsLin (I := I) (M := M) g c (n : ℝ)).comp
-      (operatorFieldApplicationLin g b c Φ)).extendOfNorm
-    (ccToHsLin (I := I) (M := M) g b (n : ℝ))
 
 theorem appHs_uniform
     (g : SmoothRiemannianMetric I M) (b c n : ℕ) :
