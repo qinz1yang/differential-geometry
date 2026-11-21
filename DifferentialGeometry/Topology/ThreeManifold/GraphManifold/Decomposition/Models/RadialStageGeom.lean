@@ -58,8 +58,7 @@ theorem radialCut_coverFacts : CutCoverFacts radialStage radialCut where
     linarith
   zero_cusp_disjoint i _ := Fin.elim0 i
 
-instance radialCutEdgeEndIsEmpty : IsEmpty radialCutRows.edge.EdgeEnd :=
-  radialCut_edgeEnd_isEmpty
+attribute [instance] radialCut_edgeEnd_isEmpty
 
 theorem radialCut_horizontalDisks : radialCutRows.edge.horizontalDisks = ∅ :=
   eq_empty_of_forall_notMem fun x hx => by
