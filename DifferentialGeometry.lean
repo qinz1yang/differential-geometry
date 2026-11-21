@@ -1266,8 +1266,6 @@ public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.GreenIdentity
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.HalfDiskBarrier
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.HalfDiskRegularity
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.HarmonicConformalOrientation
-public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.HarmonicDecay
-public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.HarmonicMeanValue
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LaplacianCalculus
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LaplacianConvolution
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LaplacianMinimum
