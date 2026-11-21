@@ -9504,6 +9504,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.LocalDoubling
 public import DifferentialGeometry.Geometry.Comparison.Volume.LocalRicci
 public import DifferentialGeometry.Geometry.Comparison.Volume.LocalVolume
 public import DifferentialGeometry.Geometry.Comparison.Volume.Model
+public import DifferentialGeometry.Geometry.Comparison.Volume.Model.Defs
 public import DifferentialGeometry.Geometry.Comparison.Volume.ModelRiccati
 public import DifferentialGeometry.Geometry.Comparison.Volume.ModelVolumeBounds
 public import DifferentialGeometry.Geometry.Comparison.Volume.ModifiedScale
