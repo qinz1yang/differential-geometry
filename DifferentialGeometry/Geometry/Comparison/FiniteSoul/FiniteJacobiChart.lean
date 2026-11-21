@@ -48,34 +48,6 @@ open DifferentialGeometry.MetricKoszul (raisedKoszulOp)
 open DifferentialGeometry.Analysis (coefficientRm04)
 open DifferentialGeometry.Geometry.Connection (connectionFormCurvature)
 
-section Algebra
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-
-theorem hasDerivAt_pairing_of_parallel {b : E → E →L[ℝ] E →L[ℝ] ℝ}
-    {Γ : E → E →L[ℝ] E →L[ℝ] E} {x Z W : ℝ → E} {h : ℝ} {u z₁ : E}
-    (hb : DifferentiableAt ℝ b (x h))
-    (hcompat : ∀ w p q : E, fderiv ℝ b (x h) w p q = b (x h) (Γ (x h) w p) q + b (x h) p (Γ (x h) w q))
-    (hx : HasDerivAt x u h) (hZ : HasDerivAt Z z₁ h) (hW : HasDerivAt W (-(Γ (x h) u (W h))) h) :
-    HasDerivAt (fun τ => b (x τ) (Z τ) (W τ)) (b (x h) (z₁ + Γ (x h) u (Z h)) (W h)) h := by
-  exact _root_.Jacobi.hasDerivAt_pairing_of_parallel hb hcompat hx hZ hW
-
-theorem hasDerivAt_chart_jacobi_of_geodesic_family {Γ : E → E →L[ℝ] E →L[ℝ] E}
-    {Y V : ℝ × ℝ → E} {t₀ h₀ : ℝ} (hY : ContDiffAt ℝ 2 Y (t₀, h₀)) (hV : ContDiffAt ℝ 2 V (t₀, h₀))
-    (hΓ : DifferentiableAt ℝ Γ (Y (t₀, h₀)))
-    (hsym : ∀ᶠ y in 𝓝 (Y (t₀, h₀)), ∀ u v : E, Γ y u v = Γ y v u)
-    (hgY : ∀ᶠ z in 𝓝 (t₀, h₀), HasDerivAt (fun s => Y (z.1, s)) (V z) z.2)
-    (hgV : ∀ᶠ z in 𝓝 (t₀, h₀), HasDerivAt (fun s => V (z.1, s)) (-(Γ (Y z) (V z) (V z))) z.2) :
-    HasDerivAt (fun s => fderiv ℝ Y (t₀, s) ((1 : ℝ), (0 : ℝ)))
-        (fderiv ℝ V (t₀, h₀) ((1 : ℝ), (0 : ℝ))) h₀ ∧
-      HasDerivAt (fun s => fderiv ℝ V (t₀, s) ((1 : ℝ), (0 : ℝ)))
-        (-(fderiv ℝ Γ (Y (t₀, h₀)) (fderiv ℝ Y (t₀, h₀) ((1 : ℝ), (0 : ℝ))) (V (t₀, h₀))
-            (V (t₀, h₀))) -
-          (2 : ℝ) • Γ (Y (t₀, h₀)) (fderiv ℝ V (t₀, h₀) ((1 : ℝ), (0 : ℝ))) (V (t₀, h₀))) h₀ := by
-  exact _root_.Jacobi.hasDerivAt_equation_of_geodesic_family hY hV hΓ hsym hgY hgV
-
-end Algebra
-
 section Koszul
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -122,11 +94,11 @@ private theorem hasDerivAt_jacobi_pairing {b : E → E →L[ℝ] E →L[ℝ] ℝ
         (-(coefficientRm04 b (x h) (J h) (U h) (U h) (W h))) h := by
   obtain ⟨hΓsym, hΓd, hcompat⟩ := koszul_christoffel_data hb hsymm hco
   have hbd : DifferentiableAt ℝ b (x h) := hb.differentiableAt (by simp)
-  refine ⟨hasDerivAt_pairing_of_parallel
+  refine ⟨Jacobi.hasDerivAt_pairing_of_parallel
     (Γ := fun y => (raisedKoszulOp (b y) (fderiv ℝ b y) : E →L[ℝ] E →L[ℝ] E)) hbd hcompat hx hJ hW, ?_⟩
   have hcov := Jacobi.hasDerivAt_jacobi_covariant
     (Γ := fun y => (raisedKoszulOp (b y) (fderiv ℝ b y) : E →L[ℝ] E →L[ℝ] E)) hΓd hΓsym hx hU hJ hK
-  have h2 := hasDerivAt_pairing_of_parallel
+  have h2 := Jacobi.hasDerivAt_pairing_of_parallel
     (Γ := fun y => (raisedKoszulOp (b y) (fderiv ℝ b y) : E →L[ℝ] E →L[ℝ] E)) hbd hcompat hx hcov hW
   refine h2.congr_deriv ?_
   rw [sub_add_cancel, map_neg, neg_apply,
@@ -193,7 +165,7 @@ theorem hasDerivAt_jacobi_pairing_of_geodesic_family {b : E → E →L[ℝ] E �
         (-(coefficientRm04 b (Y (t₀, h₀)) (fderiv ℝ Y (t₀, h₀) ((1 : ℝ), (0 : ℝ))) (V (t₀, h₀))
           (V (t₀, h₀)) (W h₀))) h₀ := by
   obtain ⟨hΓsym, hΓd, -⟩ := koszul_christoffel_data hb hsymm hco
-  obtain ⟨hJ, hK⟩ := hasDerivAt_chart_jacobi_of_geodesic_family
+  obtain ⟨hJ, hK⟩ := Jacobi.hasDerivAt_equation_of_geodesic_family
     (Γ := fun y => (raisedKoszulOp (b y) (fderiv ℝ b y) : E →L[ℝ] E →L[ℝ] E)) hY hV hΓd hΓsym hgY hgV
   exact hasDerivAt_jacobi_pairing (x := fun s => Y (t₀, s)) (U := fun s => V (t₀, s))
     (J := fun s => fderiv ℝ Y (t₀, s) ((1 : ℝ), (0 : ℝ)))
