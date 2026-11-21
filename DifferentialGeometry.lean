@@ -1441,13 +1441,11 @@ public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.AffineD
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.AlternatingCross
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.C1IsothermalPrincipal
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.C1PrincipalChart
-public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.CampanatoRegularity
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.Coefficients
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.FrozenComparison
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.FrozenExcess
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.FrozenReplacement
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.LevelSet
-public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.LocalCoefficient
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.LocalCoordinates
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.LocalDiffeomorphism
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.Noncritical
@@ -1456,7 +1454,6 @@ public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.Noncrit
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.PrescribedFrozenReplacement
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.StreamFunction
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.UniformEnergyExcess
-public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.UniformRescaling
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.Univalent
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.WeakEquation
 public import DifferentialGeometry.Analysis.Elliptic.Planar.CoordinateChange

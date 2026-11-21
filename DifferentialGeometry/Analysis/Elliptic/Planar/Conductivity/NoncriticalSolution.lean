@@ -1,13 +1,16 @@
 module
 
+public import DifferentialGeometry.Analysis.Elliptic.Coefficients
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.AffineDirichletPerturbation
-public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.CampanatoRegularity
-public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.LocalCoefficient
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.NoncriticalPerturbation
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.UniformEnergyExcess
-public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.UniformRescaling
+public import DifferentialGeometry.Analysis.Elliptic.Scaling
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.CampanatoGradient
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.UniformCampanatoGradient
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Divergence.Local
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import Mathlib.Analysis.Matrix.MeasurableSpace
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 
 @[expose] public section
 
@@ -23,6 +26,120 @@ namespace DifferentialGeometry.Analysis
 open DeGiorgi Laplacian.MetricExtension Parabolic.Euclidean
 
 local notation "V" => EuclideanSpace ℝ (Fin 2)
+
+section
+
+open scoped Matrix.Norms.Elementwise NNReal
+
+local notation "E" => EuclideanSpace ℝ (Fin 2)
+local notation "Mat" => Matrix (Fin 2) (Fin 2) ℝ
+
+theorem exists_uniform_rescaled_conductivity_bounds
+    {Ω : Set E} (hΩ : IsOpen Ω) (h0 : (0 : E) ∈ Ω)
+    (K : E → Mat)
+    (hK : ∀ i j, ContDiffOn ℝ 1 (fun x => K x i j) Ω)
+    (hpos : ∀ x ∈ Ω, (K x).PosDef)
+    (hdet : ∀ x ∈ Ω, (K x).det = 1) :
+    ∃ (ρ₀ lam Λ : ℝ) (L : ℝ≥0),
+      0 < ρ₀ ∧ ρ₀ ≤ 1 ∧ closedBall (0 : E) ρ₀ ⊆ Ω ∧
+      0 < lam ∧ lam ≤ Λ ∧ 1 ≤ Λ ∧
+      (∀ (ρ : ℝ), 0 < ρ → ρ ≤ ρ₀ → ∀ x ∈ closedBall (0 : E) 1,
+        ρ • x ∈ Ω ∧ (K (ρ • x)).PosDef ∧ (K (ρ • x)).det = 1 ∧
+        (∀ ξ : E, lam * ‖ξ‖ ^ 2 ≤ ⟪ξ, matMulE (K (ρ • x)) ξ⟫_ℝ) ∧
+        (∀ ξ : E, Λ⁻¹ * ‖ξ‖ ^ 2 ≤ ⟪ξ, matMulE ((K (ρ • x))⁻¹) ξ⟫_ℝ) ∧
+        ‖Matrix.toEuclideanCLM (n := Fin 2) (𝕜 := ℝ) (K (ρ • x))‖ ≤ Λ ∧
+        (∀ hp : (K (ρ • x)).PosDef,
+          ‖(spdSqrtEquiv (K (ρ • x)) hp : E →L[ℝ] E)‖ ≤ max 1 (Real.sqrt Λ) ∧
+          ‖((spdSqrtEquiv (K (ρ • x)) hp).symm : E →L[ℝ] E)‖ ≤
+            max 1 (Real.sqrt lam)⁻¹)) ∧
+      (∀ (ρ : ℝ), 0 < ρ → ρ ≤ ρ₀ →
+        ∀ x ∈ closedBall (0 : E) 1, ∀ y ∈ closedBall (0 : E) 1, ∀ ξ : E,
+          ‖matMulE (K (ρ • x)) ξ - matMulE (K (ρ • y)) ξ‖ ≤
+            ρ * (L : ℝ) * dist x y * ‖ξ‖) := by
+  have hKmat : ContDiffOn ℝ 1 K Ω :=
+    contDiffOn_pi.mpr (fun i => contDiffOn_pi.mpr (fun j => hK i j))
+  obtain ⟨ρ₀, lam, Λ, L, hρ₀, hρ₀1, hball, hlam, hlamΛ, hΛ1, hmain, hLip⟩ :=
+    exists_uniform_scaled_spd_bounds hΩ h0 K hKmat hpos
+  refine ⟨ρ₀, lam, Λ, L, hρ₀, hρ₀1, hball, hlam, hlamΛ, hΛ1, ?_, hLip⟩
+  intro ρ hρ hρle x hx
+  obtain ⟨hxΩ, hposx, hcoer, hinv, hnorm, hsqrt⟩ := hmain ρ hρ hρle x hx
+  exact ⟨hxΩ, hposx, hdet _ hxΩ, hcoer, hinv, hnorm, hsqrt⟩
+
+end
+
+theorem exists_contDiffOn_one_representative_of_linear_energy_cubic_excess
+    {u : V → ℝ} {a : V} {R E K : ℝ} (hR : 0 < R)
+    (hu : DeGiorgi.MemW1pWitness 2 u (ball a R)) (hE : 0 ≤ E) (hK : 0 ≤ K)
+    (henergy : ∀ b : DeGiorgi.CampanatoBall a R,
+      (∫ x in ball b.center b.radius, ‖hu.weakGrad x‖ ^ 2) ≤ E * b.radius)
+    (hexcess : ∀ b : DeGiorgi.CampanatoBall a R,
+      (∫ x in ball b.center b.radius,
+        ‖hu.weakGrad x - ⨍ y in ball b.center b.radius, hu.weakGrad y‖ ^ 2) ≤
+          K * b.radius ^ 3) :
+    ∃ (v : V → ℝ) (G : V → V) (C : ℝ)
+      (hv : DeGiorgi.MemW1pWitness 2 v (ball a R)),
+      0 ≤ C ∧ v =ᵐ[volume.restrict (ball a R)] u ∧
+      hv.weakGrad = hu.weakGrad ∧
+      G =ᵐ[volume.restrict (ball a R)] hu.weakGrad ∧
+      ContDiffOn ℝ 1 v (ball a (R / 2)) ∧ ContinuousOn G (ball a (R / 2)) ∧
+      (∀ x ∈ ball a (R / 2), HasFDerivAt v (innerSL ℝ (G x)) x) ∧
+      ∀ x ∈ ball a (R / 2), ∀ y ∈ ball a (R / 2),
+        ‖G x - G y‖ ≤ C * ‖x - y‖ ^ (1 / 2 : ℝ) := by
+  obtain ⟨v, G, C, hC, hvae, hGae, hdiff, hGc, hderiv, hholder⟩ :=
+    Sobolev.Euclidean.exists_contDiffOn_one_representative_of_campanato_gradient
+      (d := 2) hR hu hE hK
+      (by
+        intro b
+        have h := henergy b
+        simpa only [show ((2 : ℕ) : ℝ) - 1 = 1 by norm_num, Real.rpow_one] using h)
+      (by
+        intro b
+        have h := hexcess b
+        simpa only [show ((2 : ℕ) : ℝ) + 1 = 3 by norm_num, Real.rpow_ofNat] using h)
+  let hv : DeGiorgi.MemW1pWitness 2 v (ball a R) :=
+    { memLp := hu.memLp.ae_eq (Filter.EventuallyEq.symm hvae)
+      weakGrad := hu.weakGrad
+      weakGrad_component_memLp := hu.weakGrad_component_memLp
+      isWeakGrad := fun i =>
+        (hu.isWeakGrad i).congr_ae (Filter.EventuallyEq.symm hvae) EventuallyEq.rfl }
+  exact ⟨v, G, C, hv, hC, hvae, rfl, hGae, hdiff, hGc, hderiv, hholder⟩
+
+theorem exists_ellipticCoeff_of_closedBall_continuous
+    (K : V → Matrix (Fin 2) (Fin 2) ℝ)
+    (hK : ∀ i j, ContinuousOn (fun x => K x i j) (Metric.closedBall (0 : V) 1))
+    (lam capLam : ℝ) (hlam : 0 < lam) (hcap : lam ≤ capLam)
+    (hcoer : ∀ x ∈ Metric.closedBall (0 : V) 1, ∀ ξ : V,
+      lam * ‖ξ‖ ^ 2 ≤ ⟪ξ, DeGiorgi.matMulE (K x) ξ⟫_ℝ)
+    (hcoerInv : ∀ x ∈ Metric.closedBall (0 : V) 1, ∀ ξ : V,
+      capLam⁻¹ * ‖ξ‖ ^ 2 ≤ ⟪ξ, DeGiorgi.matMulE ((K x)⁻¹) ξ⟫_ℝ) :
+    ∃ A : DeGiorgi.EllipticCoeff 2 (Metric.ball (0 : V) 1),
+      A.lam = lam ∧ A.Λ = capLam ∧
+      (∀ x ∈ Metric.closedBall (0 : V) 1, A.a x = K x) ∧
+      (∀ x ∉ Metric.closedBall (0 : V) 1, A.a x = 1) := by
+  classical
+  let a : V → Matrix (Fin 2) (Fin 2) ℝ :=
+    (Metric.closedBall (0 : V) 1).piecewise K (fun _ => 1)
+  have ha (x : V) (hx : x ∈ Metric.closedBall (0 : V) 1) : a x = K x :=
+    Set.piecewise_eq_of_mem _ _ _ hx
+  have ha' (x : V) (hx : x ∉ Metric.closedBall (0 : V) 1) : a x = 1 :=
+    Set.piecewise_eq_of_notMem _ _ _ hx
+  have hcont : ContinuousOn K (Metric.closedBall (0 : V) 1) :=
+    continuousOn_pi.mpr fun i => continuousOn_pi.mpr fun j => hK i j
+  have hmeas : Measurable a :=
+    hcont.measurable_piecewise continuousOn_const Metric.isClosed_closedBall.measurableSet
+  have hentry : ∀ i j, Measurable (fun x => a x i j) := fun i j =>
+    (measurable_pi_apply j).comp ((measurable_pi_apply i).comp hmeas)
+  let A := ellipticCoeffOfPointwiseBounds Metric.isOpen_ball.measurableSet
+    a lam capLam hlam hcap hentry
+    (by
+      intro x hx ξ
+      rw [ha x (Metric.ball_subset_closedBall hx)]
+      exact hcoer x (Metric.ball_subset_closedBall hx) ξ)
+    (by
+      intro x hx ξ
+      rw [ha x (Metric.ball_subset_closedBall hx)]
+      exact hcoerInv x (Metric.ball_subset_closedBall hx) ξ)
+  exact ⟨A, rfl, rfl, ha, ha'⟩
 
 theorem exists_noncritical_rescaled_c1_weak_conductivity_solution
     {Ω : Set V} (hΩ : IsOpen Ω) (h0 : (0 : V) ∈ Ω)
