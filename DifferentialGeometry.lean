@@ -9813,6 +9813,7 @@ public import DifferentialGeometry.Geometry.Connection.ParallelLineSplitting
 public import DifferentialGeometry.Geometry.Connection.ParallelSectionPotential
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.AffineReparam
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve.Defs
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Associated
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Cone.AlgebraicCurvatureOperator

@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.ODE.ExistUnique
 public import Mathlib.Analysis.ODE.Gronwall
 public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Chart.GramChristoffel
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve.Defs
 public import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
 
 @[expose] public section
@@ -27,51 +28,28 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 
-@[ext] structure SectionAlongCurve (I : ModelWithCorners ℝ E H) (M : Type*)
-    [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    (_γ : ℝ → M) where
-  toFun : ℝ → E
-
 namespace SectionAlongCurve
 
 variable {γ : ℝ → M}
 
-def zero : SectionAlongCurve I M γ := ⟨fun _ => 0⟩
-
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma zero_toFun (t : ℝ) : (zero : SectionAlongCurve I M γ).toFun t = 0 := rfl
-
-def add (X Y : SectionAlongCurve I M γ) : SectionAlongCurve I M γ :=
-  ⟨fun t => X.toFun t + Y.toFun t⟩
 
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma add_toFun (X Y : SectionAlongCurve I M γ) (t : ℝ) :
     (add X Y).toFun t = X.toFun t + Y.toFun t := rfl
 
-def neg (X : SectionAlongCurve I M γ) : SectionAlongCurve I M γ :=
-  ⟨fun t => - X.toFun t⟩
-
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma neg_toFun (X : SectionAlongCurve I M γ) (t : ℝ) :
     (neg X).toFun t = - X.toFun t := rfl
-
-def sub (X Y : SectionAlongCurve I M γ) : SectionAlongCurve I M γ :=
-  ⟨fun t => X.toFun t - Y.toFun t⟩
 
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma sub_toFun (X Y : SectionAlongCurve I M γ) (t : ℝ) :
     (sub X Y).toFun t = X.toFun t - Y.toFun t := rfl
 
-def smul (a : ℝ) (X : SectionAlongCurve I M γ) : SectionAlongCurve I M γ :=
-  ⟨fun t => a • X.toFun t⟩
-
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma smul_toFun (a : ℝ) (X : SectionAlongCurve I M γ) (t : ℝ) :
     (smul a X).toFun t = a • X.toFun t := rfl
-
-omit [Module.Finite ℝ E] in
-def smulFun (f : ℝ → ℝ) (X : SectionAlongCurve I M γ) : SectionAlongCurve I M γ :=
-  ⟨fun t => f t • X.toFun t⟩
 
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma smulFun_toFun (f : ℝ → ℝ) (X : SectionAlongCurve I M γ) (t : ℝ) :
@@ -89,18 +67,6 @@ omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma coe_smul (a : ℝ) (X : SectionAlongCurve I M γ) :
     ((smul a X : SectionAlongCurve I M γ) : ℝ → E) = fun t => a • X.toFun t := rfl
-
-def ContMDiffOnInChart (n : WithTop ℕ∞) (X : SectionAlongCurve I M γ) (s : Set ℝ) : Prop :=
-  ContDiffOn ℝ n X.toFun s
-
-def ContMDiffAtInChart (n : WithTop ℕ∞) (X : SectionAlongCurve I M γ) (t : ℝ) : Prop :=
-  ContDiffAt ℝ n X.toFun t
-
-def DifferentiableOnAlong (X : SectionAlongCurve I M γ) (s : Set ℝ) : Prop :=
-  DifferentiableOn ℝ X.toFun s
-
-def DifferentiableAtAlong (X : SectionAlongCurve I M γ) (t : ℝ) : Prop :=
-  DifferentiableAt ℝ X.toFun t
 
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma contMDiffOnInChart_def (n : WithTop ℕ∞) (X : SectionAlongCurve I M γ) (s : Set ℝ) :
@@ -194,19 +160,9 @@ lemma smulFun_differentiableOnAlong {f : ℝ → ℝ} {X : SectionAlongCurve I M
 
 end SectionAlongCurve
 
-def chartCurve (α : M) (γ : ℝ → M) : ℝ → E :=
-  fun t => extChartAt I α (γ t)
-
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
 @[simp] lemma chartCurve_def (α : M) (γ : ℝ → M) (t : ℝ) :
     chartCurve (I := I) α γ t = extChartAt I α (γ t) := rfl
-
-def chartCovDerivAlong (g : SmoothRiemannianMetric I M) (α : M) (γ : ℝ → M)
-    (X : ℝ → E) (t : ℝ) : E :=
-  deriv X t +
-    chartChristoffelContraction (I := I) g α
-      (deriv (chartCurve (I := I) α γ) t) (X t)
-      (chartCurve (I := I) α γ t)
 
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma chartCovDerivAlong_def
@@ -304,13 +260,6 @@ lemma chartCovDerivAlong_eq_add_clm
         chartChristoffelContractionRightCLM (I := I) g α
           (deriv (chartCurve (I := I) α γ) t)
           (chartCurve (I := I) α γ t) (X t) := rfl
-
-def IsCovDerivAlongChart (g : SmoothRiemannianMetric I M) (α : M) (γ : ℝ → M)
-    (uPrime : ℝ → E) (Y W : ℝ → E) (s : Set ℝ) : Prop :=
-  (∀ t ∈ s, HasDerivAt (chartCurve (I := I) α γ) (uPrime t) t) ∧
-    ∀ t ∈ s, HasDerivAt Y
-      (W t - chartChristoffelContraction (I := I) g α (uPrime t) (Y t)
-          (chartCurve (I := I) α γ t)) t
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma IsCovDerivAlongChart.hasDerivAt_eq
@@ -417,10 +366,6 @@ theorem IsCovDerivAlongChart.smulFun
   convert hfY using 1
   rw [hΓsmul, smul_sub]
   module
-
-def IsParallelChart (g : SmoothRiemannianMetric I M) (α : M) (γ : ℝ → M)
-    (uPrime : ℝ → E) (Y : ℝ → E) (s : Set ℝ) : Prop :=
-  IsCovDerivAlongChart (I := I) g α γ uPrime Y (fun _ => (0 : E)) s
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma IsParallelChart.hasDerivAt
@@ -547,10 +492,6 @@ theorem IsParallelChart.unique_eventually
     simpa using ht
   exact ODE_solution_unique_of_eventually hLip hYY₁ hYY₂ hinit
 
-def HasParallelTransportChart (g : SmoothRiemannianMetric I M) (α : M) (γ : ℝ → M)
-    (uPrime : ℝ → E) (t₀ : ℝ) (v₀ : E) (Y : ℝ → E) (s : Set ℝ) : Prop :=
-  IsParallelChart (I := I) g α γ uPrime Y s ∧ Y t₀ = v₀
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem HasParallelTransportChart.unique_of_lipschitz
     {g : SmoothRiemannianMetric I M} {α : M} {γ : ℝ → M} {uPrime Y₁ Y₂ : ℝ → E}
@@ -592,18 +533,9 @@ open DifferentialGeometry.Integral.DivergenceTheorem
 
 variable {g : SmoothRiemannianMetric I M} {α : M} {γ : ℝ → M}
 
-def chartSectionCoord (X : ℝ → E) (i : Fin (Module.finrank ℝ E)) : ℝ → ℝ :=
-  fun t => chartCoord (E := E) i (X t)
-
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma chartSectionCoord_def (X : ℝ → E) (i : Fin (Module.finrank ℝ E)) (t : ℝ) :
     chartSectionCoord (E := E) X i t = chartCoord (E := E) i (X t) := rfl
-
-def chartGramAlongCurve (g : SmoothRiemannianMetric I M) (α : M) (γ : ℝ → M)
-    (V W : ℝ → E) (t : ℝ) : ℝ :=
-  ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-    chartGramOnE (I := I) g α i j (chartCurve (I := I) α γ t) *
-      chartCoord (E := E) i (V t) * chartCoord (E := E) j (W t)
 
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma chartGramAlongCurve_def
