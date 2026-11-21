@@ -382,7 +382,7 @@ theorem false_of_jointPrefix_exp :
     hκRF hclosGF hclock hsm (hhalf_of_room_one σ Tn R L hRpos hroom) ha₀K h1
     (fun n => (hQρ n).trans (hQρK n)) hsel
 
-theorem false_of_jointPrefixV_finalRerun8
+theorem false_of_jointPrefixV_terminalSlab
     {η₁ : ℝ}
     (hη : 0 < η₁ ∧ η₁ < 1 / 11) {ε : ℝ} (hε : 0 < ε)
     (hεW : ε ≤ Classical.choose ancientWitness_decoupled.{u})

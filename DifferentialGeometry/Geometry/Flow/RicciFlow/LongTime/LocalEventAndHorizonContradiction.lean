@@ -616,7 +616,7 @@ theorem false_of_joint_prefix_terminal_slab_and_local_canonical_cutoff_supply_wi
             (∀ k : ℕ, (k : ℝ) + 1 < R k) →
           False := by
   have h :=
-    @false_of_jointPrefixV_finalRerun8_loc.{u} hkerF8 (LongTime.p6FineEta ε)
+    @false_of_jointPrefixV_terminalSlab_localized.{u} hkerF8 (LongTime.p6FineEta ε)
       ⟨LongTime.p6FineEta_pos hε, (LongTime.p6FineEta_le ε).trans_lt ((half_lt_self hε).trans hsmall)⟩
       ε hε hεW hεX hεN hεcone
       (LongTime.p6Coarse.{u} (LongTime.p6FineEta ε))

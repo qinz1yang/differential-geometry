@@ -345,7 +345,7 @@ theorem not_exists_uncontrolledSequence_of_gap
               (σ k : ℝ) < (Kh k).horizon) →
             (∀ k : ℕ, (k : ℝ) + 1 < R k) →
           False := by
-  apply false_of_jointPrefixV_finalRerun8 (η₁ := LongTime.p6FineEta ε)
+  apply false_of_jointPrefixV_terminalSlab (η₁ := LongTime.p6FineEta ε)
     (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime) (P := P) (g := g) (F := F) (q := q)
     (C1₁ := LongTime.p6Coarse.{u} (LongTime.p6FineEta ε))
     (C2₁ := LongTime.p6Coarse.{u} (LongTime.p6FineEta ε))

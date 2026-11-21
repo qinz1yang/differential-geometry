@@ -27,7 +27,7 @@ open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6CoarseC_eq p6FineEta p
 
 namespace ObservedHistory
 
-theorem false_of_jointPrefix_finalRerun8_locC
+theorem false_of_jointPrefix_terminalSlab_localizedCanonicalControl
     (hkerF8 : KernelBodyWithLastSlabDecoupled.{u}) {ε : ℝ} (hε : 0 < ε) (hsmall : ε < 1 / 11)
     (hεW : ε ≤ Classical.choose ancientWitness_decoupled.{u})
     (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) (hεN : ε ≤ crossingNeckAccuracy.{u})
@@ -345,7 +345,7 @@ theorem false_of_jointPrefix_finalRerun8_locC
               (σ k : ℝ) < (Kh k).horizon) →
             (∀ k : ℕ, (k : ℝ) + 1 < R k) →
           False :=
-  false_of_jointPrefixV_finalRerun8_locC.{u} hkerF8 (η₁ := LongTime.p6FineEta ε)
+  false_of_jointPrefixV_terminalSlab_localizedCanonicalControl.{u} hkerF8 (η₁ := LongTime.p6FineEta ε)
     (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime) (P := P) (g := g) (F := F) (q := q)
     (C1₁ := LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε))
     (C2₁ := LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε))

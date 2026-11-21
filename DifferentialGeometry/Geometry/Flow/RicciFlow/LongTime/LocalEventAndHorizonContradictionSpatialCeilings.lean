@@ -620,7 +620,7 @@ theorem false_of_joint_prefix_terminal_slab_and_local_canonical_cutoff_supply_wi
   have hη : 0 < LongTime.p6FineEta ε ∧ LongTime.p6FineEta ε < 1 / 11 :=
     ⟨LongTime.p6FineEta_pos hε, (LongTime.p6FineEta_le ε).trans_lt ((half_lt_self hε).trans hsmall)⟩
   have hcoarse := LongTime.coarseCanonicalConstant_le_coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε)
-  exact false_of_jointPrefixV_finalRerun8_loc.{u}
+  exact false_of_jointPrefixV_terminalSlab_localized.{u}
     (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime)
     (P := P) (g := g) (F := F) (q := q)
     hkerF8 (η₁ := LongTime.p6FineEta ε)

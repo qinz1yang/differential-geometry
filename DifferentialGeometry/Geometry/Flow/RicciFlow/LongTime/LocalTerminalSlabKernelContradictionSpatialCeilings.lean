@@ -345,7 +345,7 @@ theorem false_of_joint_prefix_and_terminal_slab_kernel_event_with_spatial_ceilin
               (σ k : ℝ) < (Kh k).horizon) →
             (∀ k : ℕ, (k : ℝ) + 1 < R k) →
           False :=
-  false_of_jointPrefixV_finalRerun8 (η₁ := LongTime.p6FineEta ε)
+  false_of_jointPrefixV_terminalSlab (η₁ := LongTime.p6FineEta ε)
     (C1₁ := LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε))
     (C2₁ := LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε))
     (Ctime₁ := (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε)).toNNReal)

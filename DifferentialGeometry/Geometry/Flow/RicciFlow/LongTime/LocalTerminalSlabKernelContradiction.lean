@@ -349,7 +349,7 @@ theorem false_of_jointPrefix_finalRerun8
   intro A hA ind Ho Tno pTo r hr hclock hroom hcurv hvol c hc K Kh Tn pT
     aSeed haT hseed hseed1 hcurv1 hT₀ seedTrace σ y R hsT has L hR hRpos hRclock hQt
     hL hbad hlocal hseedTime hhalfTime hRtime hRroot hQρ hLroom hball hdist hfinal hRstrict
-  exact false_of_jointPrefixV_finalRerun8 (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime)
+  exact false_of_jointPrefixV_terminalSlab (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime)
     (P := P) (g := g) (F := F) (q := q) (η₁ := LongTime.p6FineEta ε)
     (C1₁ := LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε))
     (C2₁ := LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε))

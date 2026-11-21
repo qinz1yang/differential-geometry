@@ -619,7 +619,7 @@ theorem false_of_jointPrefix_finalRerun8_loc
               (σ k : ℝ) < (Kh k).horizon) →
             (∀ k : ℕ, (k : ℝ) + 1 < R k) →
           False :=
-  false_of_jointPrefixV_finalRerun8_loc hkerF8 (η₁ := LongTime.p6FineEta ε)
+  false_of_jointPrefixV_terminalSlab_localized hkerF8 (η₁ := LongTime.p6FineEta ε)
     (C1₁ := LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε))
     (C2₁ := LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε))
     (Ctime₁ := (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε)).toNNReal)

@@ -607,7 +607,7 @@ theorem false_of_jointPrefix_exp_locC :
     (by norm_num) hgood hwin hdistC (Aκ := A + 3) hκ (fun _ => 1) ρV hρV hroom hdistσ hκR hclosG
     hκRF hclosGF hsel
 
-theorem false_of_jointPrefixV_finalRerun8_locC
+theorem false_of_jointPrefixV_terminalSlab_localizedCanonicalControl
     (hkerF :
     ∀ {η₁ : ℝ}
     (_ : 0 < η₁ ∧ η₁ < 1 / 11)
