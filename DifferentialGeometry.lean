@@ -16927,7 +16927,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Act
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.AttainedPhysicalSupportPort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.C1Attainment
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.ClockTransferPort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.ClosedEventWeightedMinimumPort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.ClosedIntervalRegularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.ClosedIntervalStageActionSplice
