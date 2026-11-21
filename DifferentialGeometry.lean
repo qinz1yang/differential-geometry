@@ -14000,7 +14000,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PinchingDriv
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PinchingRescale
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PinchingTimeScale
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PointAnchorSeed
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PointPickSliceBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PointedScalarEscape
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PointwiseCurvatureDerivativeBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PointwiseCurvatureDerivativeBoundBeyondTransition
