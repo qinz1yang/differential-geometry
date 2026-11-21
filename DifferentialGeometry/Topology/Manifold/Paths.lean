@@ -16,8 +16,4 @@ theorem pathConnectedSpace_of_connected [ConnectedSpace M] : PathConnectedSpace 
   let : LocallyPathConnectedSpace M := ChartedSpace.locallyPathConnectedSpace E M
   exact pathConnectedSpace_iff_connectedSpace.mpr inferInstance
 
-theorem paths_homotopicRel [SimplyConnectedSpace M] {x y : M} (γ δ : Path x y) :
-    γ.toContinuousMap.HomotopicRel δ.toContinuousMap {0, 1} :=
-  SimplyConnectedSpace.paths_homotopic γ δ
-
 end DifferentialGeometry.Topology.Manifold
