@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauMorreyFrontier
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauMorreyFrontier.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauUpperComparison
 public import DifferentialGeometry.Analysis.Calculus.Derivative.IntervalInteriorDeriv
 public import DifferentialGeometry.Topology.StandardModel

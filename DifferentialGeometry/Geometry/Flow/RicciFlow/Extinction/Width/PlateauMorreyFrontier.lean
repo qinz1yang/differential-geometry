@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauMorreyFrontier.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauUpperComparisonVariation
 public import DifferentialGeometry.Analysis.Calculus.Derivative.UpperContact
 
@@ -24,31 +25,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [hT2 : T2Space Q] [hCompact : CompactSpace Q]
   [hBoundary : I.Boundaryless] [hSigma : SigmaCompactSpace Q]
 
-omit hT2 hCompact hBoundary hSigma in
-structure PlateauSpanningFrontier (g : SmoothRiemannianMetric I Q)
-    (gamma : ContinuousFreeLoop Q) where
-  disk : SmoothDisk (I := I) (Q := Q)
-  sigma : SmoothWeaklyMonotoneCircleMap
-  trace : ∀ theta, disk.map (diskBoundary theta) = gamma (sigma.map theta)
-  conformal : disk.IsConformal g
-  harmonic : disk.IsHarmonic g
-  minimizing : ∀ v : DiskCompetitor g gamma, diskArea g disk.map ≤ diskArea g v.1.map
-
 variable {D : RealTimeInterval} {a b : ℝ}
-
-omit hT2 hCompact hBoundary hSigma in
-structure TransportedAreaFirstVariation (W : SmoothMetricWindow (I := I) (M := Q) D a b)
-    (t₀ : ℝ) (ht₀ : t₀ ∈ Ico a b) (u : SmoothDisk (I := I) (Q := Q))
-    (Phi : ℝ → Diffeomorph I I Q Q ∞) (hid : ∀ q, Phi t₀ q = q) : Prop where
-  flux_integrable : IntervalIntegrable
-    (u.boundaryFluxDensity (W.family.metric t₀)
-      (u.isotopyVelocity Phi (Icc a b) t₀ hid)) volume 0 1
-  hasDerivWithinAt : HasDerivWithinAt (u.transportedArea W.family.metric Phi)
-    ((1 / 2 : ℝ) *
-      (∫ z in Metric.closedBall (0 : ℂ) 1,
-        DifferentialGeometry.Geometry.Measure.diskExtension (u.metricVariationDensity W.family.metric (Icc a b) t₀) z) -
-      u.boundaryFlux (W.family.metric t₀) (u.isotopyVelocity Phi (Icc a b) t₀ hid))
-    (Icc a b) t₀
 
 omit hSigma in
 theorem rfs_plateau_upper_comparison_of_frontiers
@@ -204,15 +181,6 @@ theorem density_family_at_constantDiskCompetitor (g : SmoothRiemannianMetric I Q
           (𝓝 (diskArea g (constantDiskCompetitor g q).1.map)) := by
   simpa only [constantDiskCompetitor] using
     exists_smoothDiskApproximation_of_constant (I := I) (Q := Q) g q
-
-omit [FiniteDimensional ℝ E] hT2 hCompact hBoundary hSigma in
-protected def SmoothWeaklyMonotoneCircleMap.id : SmoothWeaklyMonotoneCircleMap where
-  map := ContinuousMap.id Surgery.Topology.Circle
-  lift := fun t => t
-  smooth_lift := contDiff_id
-  monotone_lift := monotone_id
-  increment := fun _ => rfl
-  lift_eq := fun _ => rfl
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ Q] hT2 hCompact hBoundary hSigma in
 theorem SmoothDisk.const_trace (q : Q) (sigma : SmoothWeaklyMonotoneCircleMap) :
