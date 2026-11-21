@@ -950,7 +950,6 @@ public import DifferentialGeometry.Analysis.Calculus.TimeJet.SliceBootstrap
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.SliceDerivative
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.SliceSwap
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.SpatialDerivatives
-public import DifferentialGeometry.Analysis.Calculus.TimeJet.SpatialJetEvolution
 public import DifferentialGeometry.Analysis.Calculus.TimeShift
 public import DifferentialGeometry.Analysis.Calculus.TimeSmoothingGlue
 public import DifferentialGeometry.Analysis.Calculus.TimeSmoothingTheta
