@@ -1,6 +1,14 @@
 module
 
-public import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalAngular
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+public import Mathlib.Analysis.Analytic.IteratedFDeriv
+public import Mathlib.Analysis.Calculus.FDeriv.Analytic
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.DirectionalJets
 
 @[expose] public section
 
@@ -12,6 +20,403 @@ open Set Filter
 open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Analysis
+
+variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F]
+
+theorem contDiffAt_deriv {f : ℝ → ℝ} {m : ℕ} {x : ℝ}
+    (hf : ContDiffAt ℝ ((m + 1 : ℕ) : WithTop ℕ∞) f x) :
+    ContDiffAt ℝ (m : WithTop ℕ∞) (deriv f) x := by
+  have h := hf.fderiv_right (m := m) (by norm_cast)
+  have h2 := h.clm_apply (contDiffAt_const (c := (1 : ℝ)))
+  exact h2
+
+theorem iteratedDeriv_mul_of_vanishing :
+    ∀ (m : ℕ) {f g : ℝ → ℝ}, ContDiffAt ℝ (m : WithTop ℕ∞) f 0 →
+      ContDiffAt ℝ (m : WithTop ℕ∞) g 0 → (∀ l < m, iteratedDeriv l g 0 = 0) →
+      iteratedDeriv m (fun s => f s * g s) 0 = f 0 * iteratedDeriv m g 0 := by
+  intro m
+  induction m with
+  | zero => intro f g _ _ _; simp
+  | succ m ih =>
+    intro f g hf hg hz
+    have hf1 : ContDiffAt ℝ (1 : WithTop ℕ∞) f 0 := hf.of_le (by norm_cast; omega)
+    have hg1 : ContDiffAt ℝ (1 : WithTop ℕ∞) g 0 := hg.of_le (by norm_cast; omega)
+    have hev : ∀ᶠ y in nhds (0 : ℝ), ContDiffAt ℝ ((m + 1 : ℕ) : WithTop ℕ∞) f y ∧
+        ContDiffAt ℝ ((m + 1 : ℕ) : WithTop ℕ∞) g y :=
+      (hf.eventually (by simp)).and (hg.eventually (by simp))
+    have hder : deriv (fun s => f s * g s) =ᶠ[nhds 0]
+        fun s => deriv f s * g s + f s * deriv g s := by
+      filter_upwards [hev] with y hy
+      have h1 := (hy.1.differentiableAt (by norm_cast)).hasDerivAt
+      have h2 := (hy.2.differentiableAt (by norm_cast)).hasDerivAt
+      exact (h1.mul h2).deriv
+    rw [iteratedDeriv_succ', hder.iteratedDeriv_eq]
+    have hf' := contDiffAt_deriv hf
+    have hg' := contDiffAt_deriv hg
+    have hfm : ContDiffAt ℝ (m : WithTop ℕ∞) f 0 := hf.of_le (by norm_cast; omega)
+    have hgm : ContDiffAt ℝ (m : WithTop ℕ∞) g 0 := hg.of_le (by norm_cast; omega)
+    rw [iteratedDeriv_fun_add (hf'.mul hgm) (hfm.mul hg'),
+      ih hf' hgm (fun l hl => hz l (by omega)),
+      ih hfm hg' (fun l hl => by
+        rw [← iteratedDeriv_succ']
+        exact hz (l + 1) (by omega)),
+      ← iteratedDeriv_succ', hz m (by omega)]
+    simp
+
+theorem iteratedFDeriv_fderiv_apply {f : E → F} {x : E} (hf : ContDiffAt ℝ ∞ f x)
+    (j : ℕ) (u : E) (m : Fin j → E) :
+    iteratedFDeriv ℝ j (fun y => fderiv ℝ f y u) x m =
+      iteratedFDeriv ℝ (j + 1) f x (Fin.cons u m) := by
+  rw [← fderiv_iter_apply hf j u, iteratedFDeriv_succ_apply_left]
+  simp
+
+theorem iteratedFDeriv_fderiv_fderiv_apply {f : E → F} {x : E} (hf : ContDiffAt ℝ ∞ f x)
+    (j : ℕ) (ξ η : E) (m : Fin j → E) :
+    iteratedFDeriv ℝ j (fun y => fderiv ℝ (fderiv ℝ f) y ξ η) x m =
+      iteratedFDeriv ℝ (j + 2) f x (Fin.cons η (Fin.cons ξ m)) := by
+  have hd : ContDiffAt ℝ ∞ (fderiv ℝ f) x := hf.fderiv_right (by simp)
+  have hdd : ContDiffAt ℝ ∞ (fderiv ℝ (fderiv ℝ f)) x := hd.fderiv_right (by simp)
+  have h1 := iterFDeriv_clm_apply (c := fun y => fderiv ℝ (fderiv ℝ f) y ξ) (x := x)
+    (hdd.clm_apply contDiffAt_const) j η m
+  rw [h1]
+  have h2 := iteratedFDeriv_fderiv_apply hd j ξ m
+  rw [h2]
+  have h3 := iterFDeriv_clm_apply (c := fderiv ℝ f) (x := x) hd (j + 1) η (Fin.cons ξ m)
+  rw [← h3]
+  exact iteratedFDeriv_fderiv_apply hf (j + 1) η (Fin.cons ξ m)
+
+theorem analytic_finite_order {w : ℂ → ℝ} {p : ℂ} (hw : AnalyticAt ℝ w p) (hz : w p = 0)
+    (hnz : ¬ (w =ᶠ[𝓝 p] 0)) :
+    ∃ k : ℕ, 1 ≤ k ∧ (∀ j < k, iteratedFDeriv ℝ j w p = 0) ∧ iteratedFDeriv ℝ k w p ≠ 0 := by
+  have hex : ∃ n : ℕ, iteratedFDeriv ℝ n w p ≠ 0 := by
+    by_contra hcon
+    push Not at hcon
+    obtain ⟨pser, r, hr⟩ := hw
+    apply hnz
+    have hsum : ∀ y ∈ Metric.eball (0 : ℂ) r, w (p + y) = 0 := by
+      intro y hy
+      have h := hr.hasSum_iteratedFDeriv hy
+      have h0 : (fun n : ℕ => ((n.factorial : ℝ))⁻¹ • iteratedFDeriv ℝ n w p fun _ => y) =
+          fun _ => 0 := by
+        funext n
+        simp [hcon n]
+      rw [h0] at h
+      exact (hasSum_zero.unique h).symm
+    have hev : ∀ᶠ y in 𝓝 (0 : ℂ), w (p + y) = 0 := by
+      filter_upwards [Metric.isOpen_eball.mem_nhds (Metric.mem_eball_self hr.r_pos)] with y hy
+      exact hsum y hy
+    have hlim : Filter.Tendsto (fun z : ℂ => z - p) (𝓝 p) (𝓝 0) := by
+      have := ((continuous_id.sub (continuous_const : Continuous fun _ : ℂ => p)).tendsto p)
+      rw [show (0 : ℂ) = id p - p from by simp]
+      exact this
+    filter_upwards [hlim.eventually hev] with z hz'
+    simpa using hz'
+  classical
+  refine ⟨Nat.find hex, ?_, ?_, Nat.find_spec hex⟩
+  · by_contra hk
+    have h0 : Nat.find hex = 0 := by omega
+    apply Nat.find_spec hex
+    rw [h0]
+    ext m
+    simp [hz]
+  · intro j hj
+    have := Nat.find_min hex hj
+    push Not at this
+    exact this
+
+theorem multilinear_eq_zero_of_diag_zero {n : ℕ}
+    (S : ContinuousMultilinearMap ℝ (fun _ : Fin n => ℂ) ℝ)
+    (hS : ∀ (σ : Equiv.Perm (Fin n)) (v : Fin n → ℂ), S (v ∘ σ) = S v)
+    (h0 : ∀ y : ℂ, S (fun _ => y) = 0) : S = 0 := by
+  ext v
+  have key := S.iteratedFDeriv_comp_diagonal (0 : ℂ) v
+  have hfun : (fun x : ℂ => S (fun _ => x)) = fun _ => 0 := funext h0
+  rw [hfun] at key
+  have hz : iteratedFDeriv ℝ n (fun _ : ℂ => (0 : ℝ)) 0 v = 0 := by
+    simp
+  rw [hz] at key
+  have hsum : ∑ σ : Equiv.Perm (Fin n), S (fun i => v (σ i)) = (n.factorial : ℝ) * S v := by
+    have : ∀ σ : Equiv.Perm (Fin n), S (fun i => v (σ i)) = S v := fun σ => hS σ v
+    simp [this, Fintype.card_perm]
+  rw [hsum] at key
+  have hne : (n.factorial : ℝ) ≠ 0 := by exact_mod_cast Nat.factorial_ne_zero n
+  simpa [hne] using key.symm
+
+theorem multilinear_update_const {n : ℕ}
+    (S : ContinuousMultilinearMap ℝ (fun _ : Fin (n + 1) => ℂ) ℝ)
+    (hS : ∀ (σ : Equiv.Perm (Fin (n + 1))) (v : Fin (n + 1) → ℂ), S (v ∘ σ) = S v)
+    (a b : ℂ) (i : Fin (n + 1)) :
+    S (Function.update (fun _ => a) i b) = S (Fin.cons b (fun _ : Fin n => a)) := by
+  have hfun : Function.update (fun _ : Fin (n + 1) => a) i b =
+      (Fin.cons b (fun _ : Fin n => a) : Fin (n + 1) → ℂ) ∘ Equiv.swap 0 i := by
+    funext j
+    by_cases hj : j = i
+    · subst hj
+      simp
+    · by_cases hj0 : j = 0
+      · subst hj0
+        have hi0 : i ≠ 0 := fun h => hj h.symm
+        obtain ⟨i', rfl⟩ := Fin.exists_succ_eq.mpr hi0
+        simp [Function.update_of_ne hj]
+      · have hsw : Equiv.swap 0 i j = j := Equiv.swap_apply_of_ne_of_ne hj0 hj
+        obtain ⟨j', rfl⟩ := Fin.exists_succ_eq.mpr hj0
+        simp [Function.update_of_ne hj, hsw]
+  rw [hfun, hS]
+
+theorem hasDerivAt_diag {n : ℕ}
+    (S : ContinuousMultilinearMap ℝ (fun _ : Fin (n + 1) => ℂ) ℝ)
+    (hS : ∀ (σ : Equiv.Perm (Fin (n + 1))) (v : Fin (n + 1) → ℂ), S (v ∘ σ) = S v)
+    {g : ℝ → ℂ} {g' : ℂ} {t : ℝ} (hg : HasDerivAt g g' t) :
+    HasDerivAt (fun s => S (fun _ => g s))
+      (((n : ℝ) + 1) * S (Fin.cons g' (fun _ : Fin n => g t))) t := by
+  have hv : HasDerivAt (fun s => (fun _ : Fin (n + 1) => g s)) (fun _ => g') t :=
+    hasDerivAt_pi.mpr (fun _ => hg)
+  have hS' : HasFDerivAt S (S.linearDeriv (fun _ : Fin (n + 1) => g t))
+      (fun _ : Fin (n + 1) => g t) := S.hasFDerivAt _
+  have h := hS'.comp_hasDerivAt t hv
+  have hval : (S.linearDeriv (fun _ : Fin (n + 1) => g t)) (fun _ => g') =
+      ((n : ℝ) + 1) * S (Fin.cons g' (fun _ : Fin n => g t)) := by
+    rw [ContinuousMultilinearMap.linearDeriv_apply]
+    simp only [multilinear_update_const S hS (g t) g']
+    simp
+  rw [← hval]
+  exact h
+
+theorem update_cons_succ_eq_comp_swap {n : ℕ} (c a b : ℂ) (j : Fin (n + 1)) :
+    Function.update (Fin.cons c (fun _ : Fin (n + 1) => a) : Fin (n + 2) → ℂ) j.succ b =
+      (Fin.cons c (Fin.cons b (fun _ : Fin n => a)) : Fin (n + 2) → ℂ) ∘
+        Equiv.swap 1 j.succ := by
+  funext x
+  by_cases hx : x = j.succ
+  · subst hx
+    simp
+  · by_cases hx1 : x = 1
+    · subst hx1
+      have hj : j ≠ 0 := by
+        intro h
+        apply hx
+        rw [h]
+        rfl
+      obtain ⟨j', rfl⟩ := Fin.exists_succ_eq.mpr hj
+      simp [Function.update_of_ne hx]
+    · rw [Function.comp_apply, Equiv.swap_apply_of_ne_of_ne hx1 hx, Function.update_of_ne hx]
+      induction x using Fin.cases with
+      | zero => simp
+      | succ y =>
+        have hy : y ≠ 0 := by
+          intro h
+          apply hx1
+          rw [h]
+          rfl
+        obtain ⟨y', rfl⟩ := Fin.exists_succ_eq.mpr hy
+        simp
+
+theorem hasDerivAt_diag_cons {n : ℕ}
+    (S : ContinuousMultilinearMap ℝ (fun _ : Fin (n + 2) => ℂ) ℝ)
+    (hS : ∀ (σ : Equiv.Perm (Fin (n + 2))) (v : Fin (n + 2) → ℂ), S (v ∘ σ) = S v)
+    {g G : ℝ → ℂ} {G' : ℂ} {t : ℝ} (hg : HasDerivAt g (G t) t) (hG : HasDerivAt G G' t) :
+    HasDerivAt (fun s => S (Fin.cons (G s) (fun _ : Fin (n + 1) => g s)))
+      (S (Fin.cons G' (fun _ : Fin (n + 1) => g t)) +
+        ((n : ℝ) + 1) * S (Fin.cons (G t) (Fin.cons (G t) (fun _ : Fin n => g t)))) t := by
+  have hv : HasDerivAt (fun s => (Fin.cons (G s) (fun _ : Fin (n + 1) => g s) : Fin (n + 2) → ℂ))
+      (Fin.cons G' (fun _ : Fin (n + 1) => G t) : Fin (n + 2) → ℂ) t := by
+    rw [hasDerivAt_pi]
+    intro i
+    refine Fin.cases ?_ (fun j => ?_) i
+    · simpa using hG
+    · simpa using hg
+  have hS' : HasFDerivAt S (S.linearDeriv (Fin.cons (G t) (fun _ : Fin (n + 1) => g t)))
+      (Fin.cons (G t) (fun _ : Fin (n + 1) => g t)) := S.hasFDerivAt _
+  have h := hS'.comp_hasDerivAt t hv
+  have hval : (S.linearDeriv (Fin.cons (G t) (fun _ : Fin (n + 1) => g t) : Fin (n + 2) → ℂ))
+      (Fin.cons G' (fun _ : Fin (n + 1) => G t)) =
+      S (Fin.cons G' (fun _ : Fin (n + 1) => g t)) +
+        ((n : ℝ) + 1) * S (Fin.cons (G t) (Fin.cons (G t) (fun _ : Fin n => g t))) := by
+    rw [ContinuousMultilinearMap.linearDeriv_apply, Fin.sum_univ_succ]
+    congr 1
+    · simp
+    · have hj : ∀ j : Fin (n + 1),
+          S (Function.update (Fin.cons (G t) (fun _ : Fin (n + 1) => g t) : Fin (n + 2) → ℂ)
+            j.succ ((Fin.cons G' (fun _ : Fin (n + 1) => G t) : Fin (n + 2) → ℂ) j.succ)) =
+          S (Fin.cons (G t) (Fin.cons (G t) (fun _ : Fin n => g t))) := by
+        intro j
+        simp only [Fin.cons_succ]
+        rw [update_cons_succ_eq_comp_swap, hS]
+      simp only [hj, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+      push_cast
+      ring
+  rw [← hval]
+  exact h
+
+def circlePoint (ξ₀ ξ₁ : ℂ) (θ : ℝ) : ℂ := Real.cos θ • ξ₀ + Real.sin θ • ξ₁
+
+def circleVelocity (ξ₀ ξ₁ : ℂ) (θ : ℝ) : ℂ := -Real.sin θ • ξ₀ + Real.cos θ • ξ₁
+
+theorem hasDerivAt_circ (ξ₀ ξ₁ : ℂ) (θ : ℝ) :
+    HasDerivAt (circlePoint ξ₀ ξ₁) (circleVelocity ξ₀ ξ₁ θ) θ := by
+  have h := ((Real.hasDerivAt_cos θ).smul_const ξ₀).add ((Real.hasDerivAt_sin θ).smul_const ξ₁)
+  exact h
+
+theorem hasDerivAt_circVel (ξ₀ ξ₁ : ℂ) (θ : ℝ) :
+    HasDerivAt (circleVelocity ξ₀ ξ₁) (-circlePoint ξ₀ ξ₁ θ) θ := by
+  have h := (((Real.hasDerivAt_sin θ).neg).smul_const ξ₀).add
+    ((Real.hasDerivAt_cos θ).smul_const ξ₁)
+  have e : -circlePoint ξ₀ ξ₁ θ = -Real.cos θ • ξ₀ + -Real.sin θ • ξ₁ := by
+    simp only [circlePoint, neg_smul]
+    abel
+  rw [e]
+  exact h
+
+theorem trace_rotate {n : ℕ} (S : ContinuousMultilinearMap ℝ (fun _ : Fin (n + 2) => ℂ) ℝ)
+    (ξ₀ ξ₁ : ℂ) (r : Fin n → ℂ) (θ : ℝ) :
+    S (Fin.cons (circlePoint ξ₀ ξ₁ θ) (Fin.cons (circlePoint ξ₀ ξ₁ θ) r)) +
+      S (Fin.cons (circleVelocity ξ₀ ξ₁ θ) (Fin.cons (circleVelocity ξ₀ ξ₁ θ) r)) =
+    S (Fin.cons ξ₀ (Fin.cons ξ₀ r)) + S (Fin.cons ξ₁ (Fin.cons ξ₁ r)) := by
+  have B1 : ∀ (x y : ℂ) (a b : ℝ) (v : ℂ),
+      S (Fin.cons (a • x + b • y) (Fin.cons v r)) =
+        a * S (Fin.cons x (Fin.cons v r)) + b * S (Fin.cons y (Fin.cons v r)) := by
+    intro x y a b v
+    rw [S.cons_add, S.cons_smul, S.cons_smul]
+    simp
+  have B2 : ∀ (u x y : ℂ) (a b : ℝ),
+      S (Fin.cons u (Fin.cons (a • x + b • y) r)) =
+        a * S (Fin.cons u (Fin.cons x r)) + b * S (Fin.cons u (Fin.cons y r)) := by
+    intro u x y a b
+    have e : ∀ v : ℂ, S (Fin.cons u (Fin.cons v r)) = (S.curryLeft u) (Fin.cons v r) :=
+      fun v => (ContinuousMultilinearMap.curryLeft_apply _ _ _).symm
+    rw [e, e, e, (S.curryLeft u).cons_add, (S.curryLeft u).cons_smul,
+      (S.curryLeft u).cons_smul]
+    simp
+  simp only [circlePoint, circleVelocity, B1, B2]
+  have := Real.cos_sq_add_sin_sq θ
+  linear_combination (S (Fin.cons ξ₀ (Fin.cons ξ₀ r)) + S (Fin.cons ξ₁ (Fin.cons ξ₁ r))) * this
+
+theorem cons_cons_const {n : ℕ} (g : ℂ) :
+    (Fin.cons g (Fin.cons g (fun _ : Fin n => g)) : Fin (n + 2) → ℂ) = fun _ => g := by
+  funext i
+  induction i using Fin.cases with
+  | zero => simp
+  | succ j =>
+    induction j using Fin.cases with
+    | zero => simp
+    | succ l => simp
+
+theorem angular_ode {n : ℕ}
+    (S : ContinuousMultilinearMap ℝ (fun _ : Fin (n + 2) => ℂ) ℝ)
+    (hS : ∀ (σ : Equiv.Perm (Fin (n + 2))) (v : Fin (n + 2) → ℂ), S (v ∘ σ) = S v)
+    (ξ₀ ξ₁ : ℂ)
+    (hharm : ∀ h : ℂ, S (Fin.cons ξ₀ (Fin.cons ξ₀ (fun _ : Fin n => h))) +
+      S (Fin.cons ξ₁ (Fin.cons ξ₁ (fun _ : Fin n => h))) = 0) (θ : ℝ) :
+    HasDerivAt (fun s => S (fun _ => circlePoint ξ₀ ξ₁ s))
+      (((n : ℝ) + 2) * S (Fin.cons (circleVelocity ξ₀ ξ₁ θ)
+        (fun _ : Fin (n + 1) => circlePoint ξ₀ ξ₁ θ))) θ ∧
+    HasDerivAt (fun s => ((n : ℝ) + 2) * S (Fin.cons (circleVelocity ξ₀ ξ₁ s)
+        (fun _ : Fin (n + 1) => circlePoint ξ₀ ξ₁ s)))
+      (-(((n : ℝ) + 2) ^ 2) * S (fun _ => circlePoint ξ₀ ξ₁ θ)) θ := by
+  refine ⟨?_, ?_⟩
+  · have h := hasDerivAt_diag (n := n + 1) S hS (hasDerivAt_circ ξ₀ ξ₁ θ)
+    convert h using 2
+    push_cast
+    ring
+  · have h := (hasDerivAt_diag_cons (n := n) S hS (hasDerivAt_circ ξ₀ ξ₁ θ)
+      (hasDerivAt_circVel ξ₀ ξ₁ θ)).const_mul ((n : ℝ) + 2)
+    have h1 : S (Fin.cons (-circlePoint ξ₀ ξ₁ θ) (fun _ : Fin (n + 1) => circlePoint ξ₀ ξ₁ θ)) =
+        -S (fun _ => circlePoint ξ₀ ξ₁ θ) := by
+      have := S.cons_smul (fun _ : Fin (n + 1) => circlePoint ξ₀ ξ₁ θ) (-1 : ℝ) (circlePoint ξ₀ ξ₁ θ)
+      rw [neg_one_smul, neg_one_smul] at this
+      rw [this]
+      have h2 : (Fin.cons (circlePoint ξ₀ ξ₁ θ) (fun _ : Fin (n + 1) => circlePoint ξ₀ ξ₁ θ) :
+          Fin (n + 2) → ℂ) = fun _ => circlePoint ξ₀ ξ₁ θ := by
+        funext i
+        induction i using Fin.cases <;> simp
+      rw [h2]
+    have h3 := trace_rotate S ξ₀ ξ₁ (fun _ : Fin n => circlePoint ξ₀ ξ₁ θ) θ
+    rw [hharm ((circlePoint ξ₀ ξ₁ θ)), cons_cons_const] at h3
+    have h4 : S (Fin.cons (circleVelocity ξ₀ ξ₁ θ) (Fin.cons (circleVelocity ξ₀ ξ₁ θ)
+        (fun _ : Fin n => circlePoint ξ₀ ξ₁ θ))) = -S (fun _ => circlePoint ξ₀ ξ₁ θ) := by
+      linarith
+    convert h using 1
+    rw [h1, h4]
+    ring
+
+theorem hasDerivAt_cos_mul (k θ : ℝ) :
+    HasDerivAt (fun x : ℝ => Real.cos (k * x)) (-(Real.sin (k * θ)) * k) θ := by
+  have h := ((hasDerivAt_id θ).const_mul k).cos
+  simpa using h
+
+theorem hasDerivAt_sin_mul (k θ : ℝ) :
+    HasDerivAt (fun x : ℝ => Real.sin (k * x)) (Real.cos (k * θ) * k) θ := by
+  have h := ((hasDerivAt_id θ).const_mul k).sin
+  simpa using h
+
+theorem ode_solution {k : ℝ} (hk : 0 < k) {φ φ₁ : ℝ → ℝ}
+    (h1 : ∀ θ, HasDerivAt φ (φ₁ θ) θ) (h2 : ∀ θ, HasDerivAt φ₁ (-(k ^ 2) * φ θ) θ) (θ : ℝ) :
+    φ θ = φ 0 * Real.cos (k * θ) + φ₁ 0 / k * Real.sin (k * θ) := by
+  set a : ℝ := φ 0 with ha
+  set b : ℝ := φ₁ 0 / k with hb
+  have hbk : b * k = φ₁ 0 := by rw [hb]; field_simp
+  let E : ℝ → ℝ := fun x => φ x - (a * Real.cos (k * x) + b * Real.sin (k * x))
+  let E₁ : ℝ → ℝ := fun x => φ₁ x - (-(a * k) * Real.sin (k * x) + φ₁ 0 * Real.cos (k * x))
+  have hE : ∀ x, HasDerivAt E (E₁ x) x := by
+    intro x
+    have h := (h1 x).sub (((hasDerivAt_cos_mul k x).const_mul a).add
+      ((hasDerivAt_sin_mul k x).const_mul b))
+    convert h using 1
+    simp only [E₁]
+    rw [← hbk]
+    ring
+  have hE₁ : ∀ x, HasDerivAt E₁ (-(k ^ 2) * E x) x := by
+    intro x
+    have h := (h2 x).sub ((((hasDerivAt_sin_mul k x).const_mul (-(a * k))).add
+      ((hasDerivAt_cos_mul k x).const_mul (φ₁ 0))))
+    convert h using 1
+    simp only [E]
+    rw [← hbk]
+    ring
+  let Q : ℝ → ℝ := fun x => E₁ x ^ 2 + k ^ 2 * E x ^ 2
+  have hQ : ∀ x, HasDerivAt Q 0 x := by
+    intro x
+    have h := ((hE₁ x).pow 2).add (((hE x).pow 2).const_mul (k ^ 2))
+    convert h using 1
+    simp
+    ring
+  have hconst : Q θ = Q 0 := is_const_of_deriv_eq_zero (fun x => (hQ x).differentiableAt)
+    (fun x => (hQ x).deriv) θ 0
+  have hQ0 : Q 0 = 0 := by
+    simp only [Q, E, E₁]
+    simp [ha]
+  have hEθ : E θ = 0 := by
+    have h : k ^ 2 * E θ ^ 2 ≤ 0 := by
+      have := hconst
+      have hsq : 0 ≤ E₁ θ ^ 2 := sq_nonneg _
+      rw [hQ0] at this
+      simp only [Q] at this
+      linarith
+    have hk2 : 0 < k ^ 2 := by positivity
+    have : E θ ^ 2 ≤ 0 := by nlinarith
+    exact pow_eq_zero_iff (two_ne_zero) |>.mp (le_antisymm this (sq_nonneg _))
+  simp only [E] at hEθ
+  linarith
+
+theorem sin_form {a b k : ℝ} (hk : 0 < k) (hab : a ≠ 0 ∨ b ≠ 0) :
+    ∃ θ₀ A : ℝ, 0 < A ∧ ∀ t : ℝ,
+      a * Real.cos (k * (θ₀ + t)) + b * Real.sin (k * (θ₀ + t)) = A * Real.sin (k * t) := by
+  let z : ℂ := ⟨b, a⟩
+  have hz : z ≠ 0 := by
+    intro h
+    rcases hab with ha | hb
+    · exact ha (by simpa [z] using congrArg Complex.im h)
+    · exact hb (by simpa [z] using congrArg Complex.re h)
+  refine ⟨-(Complex.arg z) / k, ‖z‖, norm_pos_iff.mpr hz, fun t => ?_⟩
+  have hb : b = ‖z‖ * Real.cos (Complex.arg z) := (Complex.norm_mul_cos_arg z).symm
+  have ha : a = ‖z‖ * Real.sin (Complex.arg z) := (Complex.norm_mul_sin_arg z).symm
+  have hx : k * (-(Complex.arg z) / k + t) = k * t - Complex.arg z := by
+    field_simp
+    ring
+  rw [hx, ha, hb, Real.cos_sub, Real.sin_sub]
+  have := Real.sin_sq_add_cos_sq (Complex.arg z)
+  linear_combination (‖z‖ * Real.sin (k * t)) * this
 
 theorem principal_jets_harmonic {w : ℂ → ℝ} {p : ℂ} {n : ℕ} (e : Fin 2 → ℂ)
     (hw : ContDiffAt ℝ ∞ w p) {A : Fin 2 → Fin 2 → ℂ → ℝ} {β : Fin 2 → ℂ → ℝ} {c : ℂ → ℝ}

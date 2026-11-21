@@ -1466,10 +1466,8 @@ public import DifferentialGeometry.Analysis.Elliptic.Operator.SmoothBridge
 public import DifferentialGeometry.Analysis.Elliptic.Operator.SmoothDenseLp
 public import DifferentialGeometry.Analysis.Elliptic.Operator.Variational
 public import DifferentialGeometry.Analysis.Elliptic.Operator.VariationalLaplacian
-public import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalAngular
 public import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalArcPoint
 public import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalArcs
-public import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalJets
 public import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalPolar
 public import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalPrincipal
 public import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalRoot
