@@ -37,7 +37,7 @@ theorem halfSpaceThreeInteriorChart_height (a : ℝ) (x : EuclideanHalfSpaceInte
     (hx : a < (halfSpaceThreeSplit x).1) :
     (halfSpaceThreeInteriorChart a x).val 0 = (halfSpaceThreeSplit x).1 - a := by
   change (halfSpaceInteriorChart a (halfSpaceThreeSplit x).1).val 0 = _
-  exact halfSpaceInteriorChart_apply a _ hx
+  exact max_eq_left (sub_nonneg.mpr hx.le)
 
 def halfSpaceThreeInteriorOffset (R : ℝ) : ℝ := -‖halfSpaceThreeSplit.toContinuousLinearMap‖ * R - 1
 

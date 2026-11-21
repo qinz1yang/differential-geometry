@@ -58,7 +58,7 @@ theorem cutCoreInteriorHalfChart_base_height (x : coreInteriorDomain f) :
     ((cutCoreInteriorHalfChart I hdim f x (coreInteriorInclusion f x)).2).val 0 = 1 := by
   let t := (coreInteriorCoordinateChart I hdim f x (coreInteriorInclusion f x)).2
   change (halfSpaceInteriorChart (t - 1) t).val 0 = 1
-  rw [halfSpaceInteriorChart_apply _ _ (by dsimp only [t]; linarith)]
+  rw [show (halfSpaceInteriorChart (t - 1) t).val 0 = t - (t - 1) from max_eq_left (by linarith)]
   ring
 
 def cutCoreCollarHalfChart (b : ι × Bool) (q : CoreCollar (precision := precision) b) :

@@ -51,9 +51,6 @@ def halfSpaceInteriorChart (a : ℝ) : OpenPartialHomeomorph ℝ (EuclideanHalfS
     exact (ht.subtype_mk _).continuousOn
   continuousOn_invFun := ((PiLp.continuous_apply 2 (fun _ : Fin 1 => ℝ) 0).comp continuous_subtype_val).add continuous_const |>.continuousOn
 
-theorem halfSpaceInteriorChart_apply (a t : ℝ) (ht : a < t) :
-    (halfSpaceInteriorChart a t).val 0 = t - a := max_eq_left (sub_nonneg.mpr ht.le)
-
 theorem halfSpaceInteriorChart_symm_apply (a : ℝ) (y : EuclideanHalfSpace 1) :
     (halfSpaceInteriorChart a).symm y = y.val 0 + a := rfl
 
