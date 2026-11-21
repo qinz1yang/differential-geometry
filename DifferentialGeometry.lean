@@ -1162,7 +1162,6 @@ public import DifferentialGeometry.Analysis.Convex.Concavity
 public import DifferentialGeometry.Analysis.Convex.Connected
 public import DifferentialGeometry.Analysis.Convex.Convolution
 public import DifferentialGeometry.Analysis.Convex.CoordinateBox
-public import DifferentialGeometry.Analysis.Convex.DerivativeLimit
 public import DifferentialGeometry.Analysis.Convex.Differentiability
 public import DifferentialGeometry.Analysis.Convex.DirectionalLocalIntegrability
 public import DifferentialGeometry.Analysis.Convex.DirectionalSecondDerivative
