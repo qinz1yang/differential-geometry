@@ -30,14 +30,6 @@ variable {V : M → Type*} [TopologicalSpace (TotalSpace F V)]
   [∀ x, ContinuousSMul ℝ (V x)] [FiberBundle F V] [VectorBundle ℝ F V]
   [ContMDiffVectorBundle ∞ F V I]
 
-local instance endomorphismTopology :
-    TopologicalSpace (TotalSpace (F →L[ℝ] F) (fun x => V x →L[ℝ] V x)) :=
-  Bundle.ContinuousLinearMap.topologicalSpaceTotalSpace (RingHom.id ℝ) F V F V
-
-local instance endomorphismFiberBundle :
-    FiberBundle (F →L[ℝ] F) (fun x => V x →L[ℝ] V x) :=
-  Bundle.ContinuousLinearMap.fiberBundle (RingHom.id ℝ) F V F V
-
 private theorem continuousLinearMap_comp_hasDerivAt
     {G K : Type*} [AddCommGroup G] [Module ℝ G] [TopologicalSpace G]
     [ContinuousSMul ℝ G]
