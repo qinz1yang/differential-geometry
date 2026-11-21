@@ -3493,7 +3493,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CutoffWeakEquati
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.DriftSubPotential
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.DriftSubPotentialFamily
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.Energy
-public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.EnergyEstimate
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.EnergyTrace
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.EnergyVariation
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.FixedDensityCoefficientBounds
@@ -3621,7 +3620,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakGradientTime
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakLimit
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakSpatialDerivative
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakTimeDerivativeBound
-public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakUniqueness
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeightedEnergy
 public import DifferentialGeometry.Analysis.Parabolic.Energy.Bilinear
 public import DifferentialGeometry.Analysis.Parabolic.Energy.Caccioppoli

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.EnergyEstimate
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeightedEnergy
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.QuantitativeRegularity
 
 @[expose] public section
