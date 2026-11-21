@@ -1438,8 +1438,6 @@ public import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegular
 public import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularityChart
 public import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularityGradient
 public import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularityInduction
-public import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularityMajorant
-public import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularityTaylor
 public import DifferentialGeometry.Analysis.Elliptic.HarmonicRigidity
 public import DifferentialGeometry.Analysis.Elliptic.Hopf
 public import DifferentialGeometry.Analysis.Elliptic.LaplacianDifference.Continuity
