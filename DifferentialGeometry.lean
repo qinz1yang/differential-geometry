@@ -11048,7 +11048,6 @@ public import DifferentialGeometry.Geometry.Fibration.AdjustedScaleInputs
 public import DifferentialGeometry.Geometry.Fibration.AdjustedScaleStageOne
 public import DifferentialGeometry.Geometry.Fibration.AdjustedScaleStageOneApplications
 public import DifferentialGeometry.Geometry.Fibration.AdjustmentApproximation
-public import DifferentialGeometry.Geometry.Fibration.AdjustmentChain
 public import DifferentialGeometry.Geometry.Fibration.AdjustmentChoice
 public import DifferentialGeometry.Geometry.Fibration.AdjustmentChoiceApplications
 public import DifferentialGeometry.Geometry.Fibration.AdjustmentChoiceFull
