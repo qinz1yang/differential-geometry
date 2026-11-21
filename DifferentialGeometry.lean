@@ -16975,7 +16975,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Geom
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoffVolumeNonincrease
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GraphSumRealization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HamiltonIveyCurvatureBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HamiltonIveyCurvatureScale
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HamiltonIveyPinching
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoricalFlowCompactness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoricalFootprint.FlowLimit
