@@ -1470,7 +1470,6 @@ public import DifferentialGeometry.Analysis.Elliptic.Planar.HarmonicAngularMonom
 public import DifferentialGeometry.Analysis.Elliptic.Planar.IsothermalPrincipal
 public import DifferentialGeometry.Analysis.Elliptic.Planar.NodalArcs
 public import DifferentialGeometry.Analysis.Elliptic.Planar.PolarBlowup
-public import DifferentialGeometry.Analysis.Elliptic.Planar.PolarPhysicalArc
 public import DifferentialGeometry.Analysis.Elliptic.Planar.PolarRoot
 public import DifferentialGeometry.Analysis.Elliptic.Planar.PolarZeroLocalization
 public import DifferentialGeometry.Analysis.Elliptic.Planar.PowerPullback
