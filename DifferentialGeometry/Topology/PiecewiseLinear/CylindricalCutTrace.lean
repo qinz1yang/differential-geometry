@@ -1,11 +1,161 @@
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalMeridian
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallHomotopy
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalFrontier
+public import DifferentialGeometry.Topology.PiecewiseLinear.InnermostDisk
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphereSchoenflies
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalMeridianBarrier
-public import DifferentialGeometry.Topology.PiecewiseLinear.InnermostSubdisk
 public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusProduct
 
 @[expose] public section
+
+section
+
+open Set
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+variable {E F : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+
+open Classical in
+theorem IsCylindricalDiagram.exists_essential_slice_disk
+    (D : Geometry.SimplicialComplex ℝ E) (M : Geometry.SimplicialComplex ℝ F)
+    [Finite D.faces] [Finite M.faces] (hD : IsPLBall 2 D.space)
+    (hM : IsCombinatorialManifoldWithBoundary 3 M)
+    {f : E × ℝ → F} (hf : IsCylindricalDiagram f D.space M.space)
+    (hends : ∀ x ∈ (boundaryComplex 2 D).space, f (x, 0) = f (x, 1))
+    (hdim : Module.finrank ℝ F = 3) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
+    let C := f '' ((boundaryComplex 2 D).space ×ˢ {t})
+    let B := f '' (D.space ×ˢ {t})
+    ∃ r : (Fin 3 → ℝ) → F,
+      IsPLHomeomorphOn r (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) B ∧ r '' stdSimplexBoundary 2 = C ∧
+      IsPLSphere 1 C ∧ B ⊆ M.space ∧ frontier M.space ∩ B = C ∧
+      (B \ C).Nonempty ∧ B \ C ⊆ interior M.space ∧ IsConnected (frontier M.space \ C) ∧
+      ∃ (hCf : C ⊆ frontier M.space) (hCM : C ⊆ M.space),
+        ¬ (⟨Set.inclusion hCf, continuous_inclusion hCf⟩ : C(C, frontier M.space)).Nullhomotopic ∧
+        (⟨Set.inclusion hCM, continuous_inclusion hCM⟩ : C(C, M.space)).Nullhomotopic := by
+  let J := (boundaryComplex 2 D).space
+  let C := f '' (J ×ˢ {t})
+  let B := f '' (D.space ×ˢ {t})
+  have hJ : IsPLSphere 1 J := isPLSphere_boundaryComplex_space_of_isPLBall D hD
+  have hJD : J ⊆ D.space := boundaryComplex_space_subset 2 D
+  have hfront := hf.frontier_eq_image_side D M hD hM hdim
+  have hside := hf.boundary D hD.isCombinatorialManifoldWithBoundary
+  have hcore := hside.isPLHomeomorphOn_slice hJ.isPolyhedron ht
+  have hslice := hf.isPLHomeomorphOn_slice hD.isPolyhedron ht
+  have hD' := hD
+  obtain ⟨p, hp⟩ := hD'
+  have hcap : IsPLHomeomorphOn (fun x => f (p x, t)) (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) B :=
+    hp.trans hslice
+  have hJp : p '' stdSimplexBoundary 2 = J := by
+    rw [show J = (boundaryComplex 2 D).space from rfl,
+      boundaryComplex_space_of_isPLHomeomorphOn_stdSimplex D hp,
+      simplexBoundary_stdVertices_space]
+  have hbd : (fun x => f (p x, t)) '' stdSimplexBoundary 2 = C := by
+    dsimp [C]
+    rw [prod_singleton, ← hJp, image_image, image_image]
+  have hBsub : B ⊆ M.space := by
+    rw [← hf.image_eq]
+    exact image_mono (fun _ hx => ⟨hx.1, hx.2.symm ▸ ht⟩)
+  have hCD : C ⊆ B := image_mono (prod_mono hJD Subset.rfl)
+  have hCf : C ⊆ frontier M.space := by
+    rw [hfront]
+    exact image_mono (fun _ hx => ⟨hx.1, hx.2.symm ▸ ht⟩)
+  have hmeet : frontier M.space ∩ B = C := by
+    rw [hfront]
+    exact hf.image_subcylinder_inter_slice hJD hside.image_top_eq_bottom ht
+  have hBint : B \ C ⊆ interior M.space := by
+    intro x hx
+    by_contra hnot
+    exact hx.2 (hmeet.subset ⟨⟨subset_closure (hBsub hx.1), hnot⟩, hx.1⟩)
+  have hconn : IsConnected (frontier M.space \ C) := by
+    rw [hfront]
+    exact hside.isConnected_sdiff_slice hJ.isConnected ht
+  have hnon : ¬ (⟨Set.inclusion hCf, continuous_inclusion hCf⟩ :
+      C(C, frontier M.space)).Nullhomotopic := by
+    intro hn
+    let w : C(frontier M.space, f '' (J ×ˢ Icc (0 : ℝ) 1)) := Homeomorph.setCongr hfront
+    have hn' := (hn.comp_left (hcore.homeomorph : C(J, C))).comp_right w
+    apply hside.not_nullhomotopic_slice hJ hends ht
+    convert hn' using 1
+    apply ContinuousMap.ext
+    intro x
+    apply Subtype.ext
+    rfl
+  have hnull := (hD.of_isPLHomeomorphOn hslice).nullhomotopic_inclusion hCD hBsub
+  obtain ⟨x, hxB, hxnot⟩ := hcap.isConnected_sdiff_image_stdSimplexBoundary.nonempty
+  exact ⟨_, hcap, hbd, hJ.of_isPLHomeomorphOn hcore, hBsub, hmeet,
+    ⟨x, hxB, fun hxC => hxnot (hbd.symm.subset hxC)⟩,
+    hBint, hconn, hCf, hCD.trans hBsub, hnon, hnull⟩
+
+end DifferentialGeometry.Topology.PiecewiseLinear
+end
+
+section
+
+open Set
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+
+theorem IsPLSphere.exists_disk_in_disk_sdiff_boundary {S D J : Set E}
+    (hS : IsPLSphere 2 S) {r : (Fin 3 → ℝ) → E}
+    (hr : IsPLHomeomorphOn r (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) D) (hDS : D ⊆ S)
+    (hJ : IsPLSphere 1 J) (hJD : J ⊆ D \ r '' stdSimplexBoundary 2) :
+    ∃ (Q : Set E) (q : (Fin 3 → ℝ) → E),
+      IsPLHomeomorphOn q (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) Q ∧
+      Q ⊆ D \ r '' stdSimplexBoundary 2 ∧ q '' stdSimplexBoundary 2 = J := by
+  have hD : IsPLBall 2 D := ⟨r, hr⟩
+  have hbdD : r '' stdSimplexBoundary 2 ⊆ D := by
+    rw [← hr.image_eq]
+    exact image_mono fun _ hx => hx.1
+  have hbdJ : Disjoint (r '' stdSimplexBoundary 2) J :=
+    disjoint_left.mpr fun x hx hy => (hJD hy).2 hx
+  obtain ⟨Q, q, hq, hQS, hdis, hqJ⟩ :=
+    hS.exists_isPLBall_with_boundary_disjoint_of_isPreconnected
+      hr.isPLSphere_image_stdSimplexBoundary.isConnected.isPreconnected
+      (hbdD.trans hDS) hJ ((hJD.trans sdiff_subset).trans hDS) hbdJ
+  have hQ : IsPLBall 2 Q := ⟨q, hq⟩
+  have hJQ : J ⊆ Q := by
+    rw [← hqJ, ← hq.image_eq]
+    exact image_mono fun _ hx => hx.1
+  have hcover : Q ⊆ D ∪ closure (S \ D) := by
+    intro x hx
+    by_cases hxD : x ∈ D
+    · exact Or.inl hxD
+    · exact Or.inr (subset_closure ⟨hQS hx, hxD⟩)
+  have hinter : D ∩ closure (S \ D) = r '' stdSimplexBoundary 2 :=
+    hS.inter_closure_sdiff_eq_image_stdSimplexBoundary hr hDS
+  have havoid : Q ∩ (D ∩ closure (S \ D)) = ∅ := by
+    rw [hinter]
+    exact hdis.symm.inter_eq
+  have hQD : Q ⊆ D := by
+    rcases isPreconnected_iff_subset_of_disjoint_closed.mp hQ.isConnected.isPreconnected
+        D (closure (S \ D)) hD.isPolyhedron.isClosed isClosed_closure hcover havoid with h | h
+    · exact h
+    · obtain ⟨x, hx⟩ := hJ.nonempty
+      exact ((hJD hx).2 (hinter.subset ⟨(hJD hx).1, h (hJQ hx)⟩)).elim
+  exact ⟨Q, q, hq, fun x hx => ⟨hQD hx, fun hxB => disjoint_left.mp hdis hxB hx⟩, hqJ⟩
+
+theorem IsPLSphere.exists_innermost_subdisk {S D : Set E} (hS : IsPLSphere 2 S)
+    {r : (Fin 3 → ℝ) → E} (hr : IsPLHomeomorphOn r (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) D)
+    (hDS : D ⊆ S) {ι : Type*} [Finite ι] [Nonempty ι] {J : ι → Set E}
+    (hJ : ∀ i, IsPLSphere 1 (J i))
+    (hJD : ∀ i, J i ⊆ D \ r '' stdSimplexBoundary 2)
+    (hdisj : Pairwise fun i j => Disjoint (J i) (J j)) :
+    ∃ (i : ι) (Q : Set E) (q : (Fin 3 → ℝ) → E),
+      IsPLHomeomorphOn q (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) Q ∧
+      Q ⊆ D \ r '' stdSimplexBoundary 2 ∧ q '' stdSimplexBoundary 2 = J i ∧
+      ∀ j, j ≠ i → Disjoint Q (J j) := by
+  obtain ⟨i⟩ := ‹Nonempty ι›
+  obtain ⟨Q, q, hq, hQD, hqJ⟩ := hS.exists_disk_in_disk_sdiff_boundary hr hDS (hJ i) (hJD i)
+  exact hS.exists_innermost_disk_subset (sdiff_subset.trans hDS) hJ
+    (fun j => ((hJD j).trans sdiff_subset).trans hDS) hdisj ⟨i, Q, q, hq, hQD, hqJ⟩
+
+end DifferentialGeometry.Topology.PiecewiseLinear
+end
 
 open Set
 
