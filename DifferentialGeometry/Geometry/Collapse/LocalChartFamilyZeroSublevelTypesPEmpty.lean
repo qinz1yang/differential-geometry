@@ -46,13 +46,4 @@ theorem nonempty_localChartFamilyWithZeroSublevelTypes_pempty
            weak_edge_density := fun p => p.elim
            zero_sublevel_types := fun c => c.elim }⟩
 
-theorem nonempty_localChartFamilyWithWeakEdgeDensity_pempty
-    (Λ : ℝ) (β : ℕ → ℝ) (Δ σs : ℝ) (K : ℕ)
-    (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ) :
-    Nonempty (LocalChartFamilyWithWeakEdgeDensity PEmpty.{1} metricPEmpty (fun a => a.elim)
-      (fun a => a.elim) (fun a => a.elim) Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
-      vs ζ Λz) :=
-  (nonempty_localChartFamilyWithZeroSublevelTypes_pempty Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
-    T V vs ζ Λz manifoldOrientationPEmpty).map LocalChartFamilyWithZeroSublevelTypes.toLocalChartFamilyWithWeakEdgeDensity
-
 end DifferentialGeometry.Geometry.Collapse

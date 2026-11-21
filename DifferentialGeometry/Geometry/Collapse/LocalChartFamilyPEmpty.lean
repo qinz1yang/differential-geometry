@@ -77,36 +77,4 @@ theorem nonempty_localChartFamilyWithZeroCurvatureAndEdgeSections_pempty
     | (intro x; exact x.elim)
     | constructor)
 
-theorem nonempty_localChartFamilyWithSlimApproximationAndZeroShellSplitting_pempty
-    (Λ : ℝ) (β : ℕ → ℝ) (Δ σs : ℝ) (K : ℕ)
-    (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ) :
-    Nonempty (LocalChartAtlasWithSlimValueAndZeroShell PEmpty.{1} metricPEmpty (fun a => a.elim) (fun a => a.elim)
-      (fun a => a.elim) Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz) :=
-  (nonempty_localChartFamilyWithZeroCurvatureAndEdgeSections_pempty Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
-    vs ζ Λz).map LocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartAtlasWithSlimValueAndZeroShell
-
-theorem nonempty_localChartFamilyWithSlimApproximation_pempty
-    (Λ : ℝ) (β : ℕ → ℝ) (Δ σs : ℝ) (K : ℕ)
-    (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs : ℝ) :
-    Nonempty (LocalChartAtlasWithSlimValue PEmpty.{1} metricPEmpty (fun a => a.elim) (fun a => a.elim)
-      (fun a => a.elim) Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs) :=
-  (nonempty_localChartFamilyWithSlimApproximationAndZeroShellSplitting_pempty Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
-    vs 0 0).map LocalChartAtlasWithSlimValueAndZeroShell.toLocalChartAtlasWithSlimValue
-
-theorem nonempty_localChartFamilyWithZeroShellSplitting_pempty
-    (Λ : ℝ) (β : ℕ → ℝ) (Δ σs : ℝ) (K : ℕ)
-    (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V ζ Λz : ℝ) :
-    Nonempty (LocalChartAtlasWithZeroShell PEmpty.{1} metricPEmpty (fun a => a.elim) (fun a => a.elim)
-      (fun a => a.elim) Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V ζ Λz) :=
-  (nonempty_localChartFamilyWithSlimApproximationAndZeroShellSplitting_pempty Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
-    0 ζ Λz).map LocalChartAtlasWithSlimValueAndZeroShell.toLocalChartAtlasWithZeroShell
-
-theorem nonempty_localChartFamilyWithScaleComparison_pempty
-    (Λ : ℝ) (β : ℕ → ℝ) (Δ σs : ℝ) (K : ℕ)
-    (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ) :
-    Nonempty (LocalChartAtlasWithResidual PEmpty.{1} metricPEmpty (fun a => a.elim) (fun a => a.elim)
-      (fun a => a.elim) Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V) :=
-  (nonempty_localChartFamilyWithSlimApproximation_pempty Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
-    0).map LocalChartAtlasWithSlimValue.toLocalChartAtlasWithResidual
-
 end DifferentialGeometry.Geometry.Collapse
