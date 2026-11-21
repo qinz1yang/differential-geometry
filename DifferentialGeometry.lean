@@ -25082,7 +25082,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.Barycentric
 public import DifferentialGeometry.Topology.PiecewiseLinear.BettiPolyhedra
 public import DifferentialGeometry.Topology.PiecewiseLinear.Bicollar
 public import DifferentialGeometry.Topology.PiecewiseLinear.BicollarBands
-public import DifferentialGeometry.Topology.PiecewiseLinear.BicollarBoundaryLoop
 public import DifferentialGeometry.Topology.PiecewiseLinear.BicollarEmbedding
 public import DifferentialGeometry.Topology.PiecewiseLinear.BicollarGluing
 public import DifferentialGeometry.Topology.PiecewiseLinear.BicollarInwardMove
