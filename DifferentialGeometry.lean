@@ -9224,7 +9224,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.RicciScaleMultipli
 public import DifferentialGeometry.Geometry.Comparison.Volume.RiemannianBallVolumeComparison
 public import DifferentialGeometry.Geometry.Comparison.Volume.ScaledBallComparison
 public import DifferentialGeometry.Geometry.Comparison.Volume.ScaledVolumeLowerBound
-public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball.Continuity
 public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball.ContinuityAtPositiveRadius
 public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball.EuclideanStrict
 public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball.EuclideanUpper
