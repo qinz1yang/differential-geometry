@@ -8098,7 +8098,6 @@ public import DifferentialGeometry.Geometry.Comparison.BallGradientBound
 public import DifferentialGeometry.Geometry.Comparison.BallVolumeDiameterBound
 public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.Compactness
 public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.Diameter
-public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.FundamentalGroup
 public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.LengthBound
 public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBound
 public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciLower
