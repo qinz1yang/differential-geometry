@@ -7713,7 +7713,6 @@ public import DifferentialGeometry.Geometry.Collapse.StaticRegisterRowOuts
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterRows
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterRowsStrategy
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterSharedModulus
-public import DifferentialGeometry.Geometry.Collapse.StaticRegisterStageOutput
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterStaged
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterThresholdValidity
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterThresholdValidityRows
