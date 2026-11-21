@@ -26270,7 +26270,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellRelativeOrient
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellSphereCover
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCircleSurjectivity
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCompactModelEmbedding
-public import DifferentialGeometry.Topology.PiecewiseLinear.PLCrossing
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskArcGluing
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskCapRemoval
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskChartArcSplit
