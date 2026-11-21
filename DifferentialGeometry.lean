@@ -7567,8 +7567,6 @@ public import DifferentialGeometry.Geometry.Collapse.NormalizedVolumeConstants
 public import DifferentialGeometry.Geometry.Collapse.OneSheetBudget
 public import DifferentialGeometry.Geometry.Collapse.OriginalRadialSplitting
 public import DifferentialGeometry.Geometry.Collapse.Parameters
-public import DifferentialGeometry.Geometry.Collapse.PartialBoundaryFamilySequence
-public import DifferentialGeometry.Geometry.Collapse.PartialBoundaryFamilySequenceTied
 public import DifferentialGeometry.Geometry.Collapse.PartialBoundaryThresholdValidity
 public import DifferentialGeometry.Geometry.Collapse.PointSoulSphereOuter
 public import DifferentialGeometry.Geometry.Collapse.RadialAnnularCutoffApplications
