@@ -14006,15 +14006,12 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueLoc
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueLocalCone
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueLocalKernel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueLocalLimit
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueSliceKernel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueSliceTransfer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueTerminalLocal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueTracedLocal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroLevelSelect
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroLowPoint
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroPointwiseK
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroSliceKernelTheta
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroSliceKernelThetaL
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroWholeBallK
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroWholeBallShi
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroZeroOrder
