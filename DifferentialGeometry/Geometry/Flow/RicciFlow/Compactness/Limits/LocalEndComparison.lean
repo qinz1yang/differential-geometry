@@ -42,11 +42,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-private local instance pointedLimitRegular (P : PointedRiemannianManifold.{u, uE, uH} I) :
-    RegularSpace P.M := by
-  let _ : LocallyCompactSpace P.M := Manifold.locallyCompact_of_finiteDimensional I
-  infer_instance
-
 theorem exists_nonnegative_local_flow_with_end_comparison
     {X : PointedRiemannianSeq.{u, uE, uH} I} {P : PointedRiemannianManifold.{u, uE, uH} I}
     {f : ℕ → ℕ} (F : PointedRiemannianConvergenceMaps X P f) (C : MetricConvergenceData F)
@@ -105,6 +100,8 @@ theorem exists_nonnegative_local_flow_with_end_comparison
               |(riemannianEDistOf (Hn n) (comparison n y) (comparison n z)).toReal -
                 (riemannianEDistOf (g b) y z).toReal| < eta := by
   intro inc A comparison
+  let : LocallyCompactSpace P.M := Manifold.locallyCompact_of_finiteDimensional I
+  let : RegularSpace P.M := inferInstance
   let _ : PseudoMetricSpace V := (P.metric.restrictOpen V).toPseudoMetricSpace
   let _ : MetricSpace V := MetricSpace.ofT0PseudoMetricSpace V
   obtain ⟨rho, hrho, g, hgb, hsol, hnonneg, hconv⟩ :=
