@@ -11104,7 +11104,6 @@ public import DifferentialGeometry.Geometry.Fibration.HeightComparison
 public import DifferentialGeometry.Geometry.Fibration.HeightComparisonApplications
 public import DifferentialGeometry.Geometry.Fibration.InnerSections
 public import DifferentialGeometry.Geometry.Fibration.InnerSectionsApplications
-public import DifferentialGeometry.Geometry.Fibration.InnerSectionsPackage
 public import DifferentialGeometry.Geometry.Fibration.MarkerCutoffCoordinateBounds
 public import DifferentialGeometry.Geometry.Fibration.MarkerKernelLocality
 public import DifferentialGeometry.Geometry.Fibration.MarkerPlateau
@@ -11285,6 +11284,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageCloudInputsApplicatio
 public import DifferentialGeometry.Geometry.Fibration.StageCloudOrderParameters
 public import DifferentialGeometry.Geometry.Fibration.StageClouds
 public import DifferentialGeometry.Geometry.Fibration.StageCloudsApplications
+public import DifferentialGeometry.Geometry.Fibration.StageCoordinateSections
 public import DifferentialGeometry.Geometry.Fibration.StageCoreExports
 public import DifferentialGeometry.Geometry.Fibration.StageCoreKernel
 public import DifferentialGeometry.Geometry.Fibration.StageCutoffBounds
