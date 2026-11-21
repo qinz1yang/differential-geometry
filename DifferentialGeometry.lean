@@ -3032,7 +3032,6 @@ public import DifferentialGeometry.Analysis.ODE.Flow.Box
 public import DifferentialGeometry.Analysis.ODE.Flow.BundleLinearODE
 public import DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.ContDiffOnOne
 public import DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.FrechetDerivative
-public import DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.JointFrechetDerivative
 public import DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.VariationalSolutionOperator
 public import DifferentialGeometry.Analysis.ODE.Flow.ClosedInterval
 public import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
