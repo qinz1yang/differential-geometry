@@ -11920,7 +11920,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.M
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.MixedJetPolynomials
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.MixedJetPolynomialsTimeDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.MixedJetTimeDerivative
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.NonnegativeOperator
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.ParallelFrameJetDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.PolynomialField
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Raising
