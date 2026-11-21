@@ -57,22 +57,15 @@ def extendChartById (e : OpenPartialHomeomorph M E) (f : E → E) (x : M) : M :=
   classical
   exact if x ∈ e.source then e.symm (f (e x)) else x
 
-private theorem extendChartById_of_mem (e : OpenPartialHomeomorph M E) (f : E → E)
-    {x : M} (hx : x ∈ e.source) : extendChartById e f x = e.symm (f (e x)) :=
-  ite_eq_left hx
-
-private theorem extendChartById_of_notMem (e : OpenPartialHomeomorph M E) (f : E → E)
-    {x : M} (hx : x ∉ e.source) : extendChartById e f x = x := ite_eq_right hx
-
 theorem extendChartById_eq_of_notMem_image
     (e : OpenPartialHomeomorph M E) (f : E → E) {K : Set E}
     (hf : ∀ z, z ∉ K → f z = z) {x : M} (hx : x ∉ e.symm '' K) :
     extendChartById e f x = x := by
   by_cases hxs : x ∈ e.source
-  · rw [extendChartById_of_mem e f hxs]
+  · rw [show extendChartById e f x = e.symm (f (e x)) from ite_eq_left hxs]
     have hek : e x ∉ K := fun h ↦ hx ⟨e x, h, e.left_inv hxs⟩
     rw [hf _ hek, e.left_inv hxs]
-  · exact extendChartById_of_notMem e f hxs
+  · exact show extendChartById e f x = x from ite_eq_right hxs
 
 theorem extendChartById_mem_iff {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     (e : OpenPartialHomeomorph X Y) (f : Y → Y)
@@ -112,7 +105,7 @@ theorem contMDiff_extendChartById [T2Space M]
     apply hs.congr_of_eventuallyEq
     filter_upwards [continuous_snd.continuousAt.preimage_mem_nhds
       (e.open_source.mem_nhds hq)] with r hr
-    exact extendChartById_of_mem e _ hr
+    exact show extendChartById e (fun z => f (r.1, z)) r.2 = e.symm (f (r.1, e r.2)) from ite_eq_left hr
   · have hqK : q.2 ∉ e.symm '' K := by
       rintro ⟨z, _, hz⟩
       exact hq (hz ▸ e.map_target (htarget ▸ mem_univ z))
@@ -128,10 +121,12 @@ theorem leftInverse_extendChartById
     Function.LeftInverse (extendChartById e g) (extendChartById e f) := by
   intro x
   by_cases hx : x ∈ e.source
-  · rw [extendChartById_of_mem e f hx,
-      extendChartById_of_mem e g (e.map_target (htarget ▸ mem_univ (f (e x)))),
+  · rw [show extendChartById e f x = e.symm (f (e x)) from ite_eq_left hx,
+      show extendChartById e g (e.symm (f (e x))) = e.symm (g (e (e.symm (f (e x))))) from
+        ite_eq_left (e.map_target (htarget ▸ mem_univ (f (e x)))),
       e.right_inv (htarget ▸ mem_univ (f (e x))), hgf, e.left_inv hx]
-  · rw [extendChartById_of_notMem e f hx, extendChartById_of_notMem e g hx]
+  · rw [show extendChartById e f x = x from ite_eq_right hx,
+      show extendChartById e g x = x from ite_eq_right hx]
 
 theorem exists_diffeomorph_extension_of_chart_family [T2Space M]
     (e : OpenPartialHomeomorph M E) (htarget : e.target = univ)
