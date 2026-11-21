@@ -25951,7 +25951,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.HandlePieceChart
 public import DifferentialGeometry.Topology.PiecewiseLinear.HandlePieceEulerChar
 public import DifferentialGeometry.Topology.PiecewiseLinear.HandlePiecePushOff
 public import DifferentialGeometry.Topology.PiecewiseLinear.HandlePieceSubsetOfEdgeCollars
-public import DifferentialGeometry.Topology.PiecewiseLinear.HeightCapCone
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightCaps
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightCellDeletion
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightChange
