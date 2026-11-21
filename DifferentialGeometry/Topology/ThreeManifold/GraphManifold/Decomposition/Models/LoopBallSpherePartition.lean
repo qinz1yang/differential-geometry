@@ -50,23 +50,6 @@ private theorem sphere_middle_decomposition (x : ClosedCell 3) (hx : ‖x.val‖
     DifferentialGeometry.Geometry.eq_sqrt_one_sub_sq_smul_add_inner_smul_of_norm_eq_one
       (E := EuclideanSpace ℝ (Fin 3)) (e := northVec) (x := x.val) norm_northVec hx
 
-theorem loopBallWholeFace_chart : loopBallWholeFace = loopBallChart ''
-    {x : EuclideanSpace ℝ (Fin 3) | ‖x‖ = 1} := by
-  ext p
-  constructor
-  · rintro ⟨x,hx,rfl⟩
-    change x ∈ (𝓡∂ 3).boundary (ClosedCell 3) at hx
-    rw [DifferentialGeometry.Topology.Manifold.closedCell_boundary_eq_sphere 2] at hx
-    refine ⟨x.val,hx,?_⟩
-    exact loopBallChart_ball x
-  · rintro ⟨x,hx,rfl⟩
-    let xb : ClosedCell 3 := ⟨x,hx.le⟩
-    refine ⟨xb,?_,?_⟩
-    · change xb ∈ (𝓡∂ 3).boundary (ClosedCell 3)
-      rw [DifferentialGeometry.Topology.Manifold.closedCell_boundary_eq_sphere 2]
-      exact hx
-    · exact (loopBallChart_ball xb).symm
-
 private theorem spherePartition_capNorm (b : Bool) (x : ClosedCell 3) (hx : ‖x.val‖ = 1)
     (hs : if b then 3 / 5 ≤ (ballCoord x.val).2 else (ballCoord x.val).2 ≤ -3 / 5) :
     ‖(capMap b x.val).1‖ ≤ 1 := by

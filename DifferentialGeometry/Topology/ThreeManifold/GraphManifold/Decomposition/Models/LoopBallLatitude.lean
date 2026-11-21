@@ -11,8 +11,7 @@ open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance LoopBallLatitude.latitudeBallCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
-  DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
+attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc
 
 private local instance latitudeBallSmooth : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
@@ -43,7 +42,7 @@ def loopBallCoordinates : EuclideanSpace ℝ (Fin 3) ≃L[ℝ] ModelSpace :=
   (ballCoord.toLinearMap.linearEquivOfInjective ballCoord_injective
     (by simp)).toContinuousLinearEquiv
 
-theorem loopBallCoordinates_norm (x : EuclideanSpace ℝ (Fin 3)) :
+private theorem loopBallCoordinates_norm (x : EuclideanSpace ℝ (Fin 3)) :
     ‖(loopBallCoordinates x).1‖ ^ 2 + (loopBallCoordinates x).2 ^ 2 = ‖x‖ ^ 2 :=
   norm_sq_ballCoord x
 
@@ -77,7 +76,7 @@ theorem loopBallLatitudePoint_norm (θ : Circle) (t : Set.Icc (0 : ℝ) 1) :
     mul_one, latitudeRadius_sq] at hn
   nlinarith [norm_nonneg (loopBallLatitudePoint θ t).val]
 
-theorem loopBallLatitudePoint_continuous : Continuous
+private theorem loopBallLatitudePoint_continuous : Continuous
     (fun q : Circle × Set.Icc (0 : ℝ) 1 => loopBallLatitudePoint q.1 q.2) := by
   have hh : Continuous latitudeHeight := continuous_const.add
     (continuous_const.mul continuous_subtype_val)

@@ -23,7 +23,7 @@ private theorem orbitRadius_pos {z : EuclideanSpace ℝ (Fin 2)} (hz : ‖z‖ <
   apply Real.sqrt_pos.mpr
   nlinarith [norm_nonneg z]
 
-theorem orbitPair_norm {z : EuclideanSpace ℝ (Fin 2)}
+private theorem orbitPair_norm {z : EuclideanSpace ℝ (Fin 2)}
     (hz : ‖z‖ < 1) (t : Circle) :
     ‖orbitRadius z • (t : ℂ)‖ ^ 2 + ‖modelPlaneComplex z‖ ^ 2 = 1 := by
   rw [norm_smul, orbitRadius, Real.norm_of_nonneg (Real.sqrt_nonneg _),
@@ -34,7 +34,7 @@ theorem orbitPair_norm {z : EuclideanSpace ℝ (Fin 2)}
 def orbitMap (p : EuclideanSpace ℝ (Fin 2) × Circle) : SphereCarrier.{0} :=
   if hp : ‖p.1‖ < 1 then
     sphereOfPair (orbitRadius p.1 • (p.2 : ℂ)) (modelPlaneComplex p.1)
-      (orbitPair_norm hp p.2)
+      (by exact orbitPair_norm hp p.2)
   else sphereOfPair 1 0 (by simp)
 
 private theorem orbitMap_first {p : EuclideanSpace ℝ (Fin 2) × Circle}
@@ -48,7 +48,7 @@ private theorem orbitMap_second {p : EuclideanSpace ℝ (Fin 2) × Circle}
 def orbitInverse (p : SphereCarrier.{0}) : EuclideanSpace ℝ (Fin 2) × Circle :=
   (modelPlaneComplex.symm (sphereSecond p), unitOf (sphereFirst p))
 
-theorem orbitInverse_source {p : SphereCarrier.{0}} (hp : sphereFirst p ≠ 0) :
+private theorem orbitInverse_source {p : SphereCarrier.{0}} (hp : sphereFirst p ≠ 0) :
     ‖(orbitInverse p).1‖ < 1 := by
   rw [orbitInverse, modelPlaneComplex.symm.norm_map]
   have h := norm_sphereFirst_sq_add p
@@ -63,10 +63,10 @@ private theorem orbitRadius_inverse (p : SphereCarrier.{0}) :
   have he : 1 - ‖sphereSecond p‖ ^ 2 = ‖sphereFirst p‖ ^ 2 := by linarith
   rw [he, Real.sqrt_sq (norm_nonneg _)]
 
-theorem orbitTarget_open : IsOpen {p : SphereCarrier.{0} | sphereFirst p ≠ 0} :=
+private theorem orbitTarget_open : IsOpen {p : SphereCarrier.{0} | sphereFirst p ≠ 0} :=
   isOpen_ne.preimage contMDiff_sphereFirst.continuous
 
-theorem orbitMap_smooth : ContMDiffOn ((𝓡 2).prod (𝓡 1)) (𝓡 3) ∞ orbitMap
+private theorem orbitMap_smooth : ContMDiffOn ((𝓡 2).prod (𝓡 1)) (𝓡 3) ∞ orbitMap
     {p : EuclideanSpace ℝ (Fin 2) × Circle | ‖p.1‖ < 1} := by
   have hr : ContMDiffOn ((𝓡 2).prod (𝓡 1)) 𝓘(ℝ, ℝ) ∞
       (fun p : EuclideanSpace ℝ (Fin 2) × Circle => orbitRadius p.1)
@@ -88,7 +88,7 @@ theorem orbitMap_smooth : ContMDiffOn ((𝓡 2).prod (𝓡 1)) (𝓡 3) ∞ orbi
     intro p hp
     exact orbitMap_second hp
 
-theorem orbitInverse_smooth : ContMDiffOn (𝓡 3) ((𝓡 2).prod (𝓡 1)) ∞ orbitInverse
+private theorem orbitInverse_smooth : ContMDiffOn (𝓡 3) ((𝓡 2).prod (𝓡 1)) ∞ orbitInverse
     {p : SphereCarrier.{0} | sphereFirst p ≠ 0} := by
   refine ContMDiffOn.prodMk ?_ ?_
   · exact (modelPlaneComplex.symm.toContinuousLinearEquiv.contDiff.contMDiff.comp
@@ -106,7 +106,7 @@ def loopCircleCoordinates : PartialDiffeomorph ((𝓡 2).prod (𝓡 1)) (𝓡 3)
     change sphereFirst (orbitMap p) ≠ 0
     rw [orbitMap_first hp]
     exact smul_ne_zero (orbitRadius_pos hp).ne' (Circle.coe_ne_zero p.2)
-  map_target' := fun p hp => orbitInverse_source hp
+  map_target' := fun p hp => by exact orbitInverse_source hp
   left_inv' := by
     intro p hp
     refine Prod.ext ?_ ?_
@@ -123,23 +123,13 @@ def loopCircleCoordinates : PartialDiffeomorph ((𝓡 2).prod (𝓡 1)) (𝓡 3)
     · rw [orbitMap_second (orbitInverse_source hp)]
       exact modelPlaneComplex.apply_symm_apply (sphereSecond p)
   open_source := DifferentialGeometry.Topology.isOpen_setOf_norm_lt
-  open_target := orbitTarget_open
-  contMDiffOn_toFun := orbitMap_smooth
-  contMDiffOn_invFun := orbitInverse_smooth
-
-theorem loopCircleCoordinates_source : loopCircleCoordinates.source =
-    {p | ‖p.1‖ < 1} := rfl
-
-theorem loopCircleCoordinates_target : loopCircleCoordinates.target =
-    {p | sphereFirst p ≠ 0} := rfl
+  open_target := by exact orbitTarget_open
+  contMDiffOn_toFun := by exact orbitMap_smooth
+  contMDiffOn_invFun := by exact orbitInverse_smooth
 
 theorem loopCircleCoordinates_second {p : EuclideanSpace ℝ (Fin 2) × Circle}
     (hp : ‖p.1‖ < 1) : sphereSecond (loopCircleCoordinates p) = modelPlaneComplex p.1 :=
   orbitMap_second hp
-
-theorem loopCircleCoordinates_first {p : EuclideanSpace ℝ (Fin 2) × Circle}
-    (hp : ‖p.1‖ < 1) : sphereFirst (loopCircleCoordinates p) =
-      Real.sqrt (1 - ‖p.1‖ ^ 2) • (p.2 : ℂ) := orbitMap_first hp
 
 theorem loopCircleCoordinates_inverse (p : SphereCarrier.{0}) :
     loopCircleCoordinates.symm p =

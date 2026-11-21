@@ -138,7 +138,7 @@ theorem loopBallChart_rim (b : Bool) (θ : Circle) {v : ℝ × ℝ} (hv : v ∈ 
   rw [loopBallChart_source]
   exact rimCapPoint_source b θ hv
 
-theorem loopBallChart_inverse_rim (b : Bool) (θ : Circle) {v : ℝ × ℝ}
+private theorem loopBallChart_inverse_rim (b : Bool) (θ : Circle) {v : ℝ × ℝ}
     (hv : v ∈ rimBox 2) :
     loopBallChart.symm (standardLoopBallHandleCycle.rimChart
       ⟨0, standardLoopBallHandleCycle.len_pos⟩ b (θ, v)) =
@@ -154,14 +154,5 @@ theorem loopBallChart_inverse_rim_norm (b : Bool) (θ : Circle) {v : ℝ × ℝ}
       ⟨0, standardLoopBallHandleCycle.len_pos⟩ b (θ, v))‖ = 1 + (1 / 16) * v.2 := by
   rw [loopBallChart_inverse_rim b θ hv]
   exact rimCapPoint_norm b θ hv
-
-theorem loopBallChart_inverse_rim_height (b : Bool) (θ : Circle) {v : ℝ × ℝ}
-    (hv : v ∈ rimBox 2) :
-    (ballCoord (loopBallChart.symm (standardLoopBallHandleCycle.rimChart
-      ⟨0, standardLoopBallHandleCycle.len_pos⟩ b (θ, v)))).2 =
-      if b then (1 + (1 / 16) * v.2) * capCos (1 + (1 / 16) * v.1)
-        else -(1 + (1 / 16) * v.2) * capCos (1 + (1 / 16) * v.1) := by
-  rw [loopBallChart_inverse_rim b θ hv, capInv_height, rimCapNorm θ hv]
-  rfl
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

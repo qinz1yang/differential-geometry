@@ -57,7 +57,7 @@ private theorem loopRim_source (b : Bool) : (loopRim b).source = univ ×ˢ rimBo
     exact ⟨by change ‖(standardCycleRim p).1‖ < 1 + 2 * (1 / 16 : ℝ); linarith [ht.2.1],
       by change |(standardCycleRim p).2| < 2 * (1 / 16 : ℝ); linarith [ht.2.2]⟩
 
-theorem loopRim_disjoint : Disjoint (loopRim false).target (loopRim true).target :=
+private theorem loopRim_disjoint : Disjoint (loopRim false).target (loopRim true).target :=
   (loopForm.neck_disjoint 0 false 0 true (by decide)).mono
     (fun x hx => hx.1) (fun x hx => hx.1)
 
@@ -75,7 +75,7 @@ private theorem loopRim_coordinates {b : Bool} {p : Circle × (ℝ × ℝ)}
     rw [norm_smul, Real.norm_of_nonneg hpos, planeOfCircle,
       LinearIsometryEquiv.norm_map, Circle.norm_coe, mul_one]
 
-theorem loopRim_ball {b : Bool} {p : Circle × (ℝ × ℝ)}
+private theorem loopRim_ball {b : Bool} {p : Circle × (ℝ × ℝ)}
     (hp : p ∈ (loopRim b).source) : loopRim b p ∈ range loopBall.map ↔ p.2.2 ≤ 0 := by
   have hh := loopForm.neck_ball 0 b (loopRim_coordinates hp).1
   have he : rimBall 1 0 b = 0 := Subsingleton.elim _ _
@@ -85,7 +85,7 @@ theorem loopRim_ball {b : Bool} {p : Circle × (ℝ × ℝ)}
   change (1 / 16 : ℝ) * p.2.2 ≤ 0 ↔ p.2.2 ≤ 0
   constructor <;> intro h <;> linarith
 
-theorem loopRim_handle {b : Bool} {p : Circle × (ℝ × ℝ)}
+private theorem loopRim_handle {b : Bool} {p : Circle × (ℝ × ℝ)}
     (hp : p ∈ (loopRim b).source) : loopRim b p ∈ range loopHandle.map ↔
       0 ≤ p.2.2 ∧ p.2.1 ≤ 0 := by
   change loopForm.neck 0 b (standardCycleRim p) ∈ range (loopForm.handle 0) ↔ _
@@ -93,7 +93,7 @@ theorem loopRim_handle {b : Bool} {p : Circle × (ℝ × ℝ)}
   change (0 ≤ (1 / 16 : ℝ) * p.2.2 ∧ 1 + (1 / 16 : ℝ) * p.2.1 ≤ 1) ↔ _
   constructor <;> intro h <;> constructor <;> linarith [h.1, h.2]
 
-theorem loopEnd_boundary (b : Bool) : loopHandle.endDisk b ⊆
+private theorem loopEnd_boundary (b : Bool) : loopHandle.endDisk b ⊆
     loopBall.map '' (𝓡∂ 3).boundary loopBall.Piece := by
   intro z hz
   obtain ⟨w, rfl⟩ := hz
@@ -122,7 +122,7 @@ theorem loopEnd_boundary (b : Bool) : loopHandle.endDisk b ⊆
   congr 1
   cases b <;> simp [handleEnd, endCoord, iccEnd]
 
-theorem loopRim_label (b : Bool) : loopRim b '' {p | p.2 = (0, 0)} =
+private theorem loopRim_label (b : Bool) : loopRim b '' {p | p.2 = (0, 0)} =
     (fun w : ClosedCell 2 => loopHandle.map (w, iccEnd b)) '' diskRim := by
   have hθ (θ : Circle) : loopRim b (θ, (0, 0)) =
       loopHandle.map (circleRimPoint θ, iccEnd b) := by
@@ -160,7 +160,7 @@ private theorem loopRounding_pullback (b : Bool) (p : Circle × (ℝ × ℝ))
     exact congrArg (fun q : Circle × (ℝ × ℝ) => standardRimRounding q.2)
       ((loopRim true).left_inv hp)
 
-theorem loopRim_union {b : Bool} {p : Circle × (ℝ × ℝ)}
+private theorem loopRim_union {b : Bool} {p : Circle × (ℝ × ℝ)}
     (hp : p ∈ (loopRim b).source) :
     loopRim b p ∈ range cycleInstanceUnion.map ↔ standardRimRounding p.2 ≤ 0 := by
   rw [show range cycleInstanceUnion.map = solidTorusSet.{0} from Subtype.range_coe]
@@ -183,7 +183,7 @@ private theorem loop_singleton_union (f : Fin 1 → Set SphereCarrier.{0}) :
     exact he ▸ hk
   · exact fun hz => mem_iUnion.mpr ⟨0, hz⟩
 
-theorem loopUnion_away : range cycleInstanceUnion.map \ (⋃ b, (loopRim b).target) =
+private theorem loopUnion_away : range cycleInstanceUnion.map \ (⋃ b, (loopRim b).target) =
     (range loopBall.map ∪ range loopHandle.map) \ (⋃ b, (loopRim b).target) := by
   ext z
   constructor
@@ -229,7 +229,7 @@ theorem loopUnion_away : range cycleInstanceUnion.map \ (⋃ b, (loopRim b).targ
     rw [loop_singleton_union, loop_singleton_union]
     exact hu
 
-theorem loopHandle_inter : range loopHandle.map ∩ range loopBall.map =
+private theorem loopHandle_inter : range loopHandle.map ∩ range loopBall.map =
     loopHandle.endDisk false ∪ loopHandle.endDisk true := by
   have hends (b : Bool) : loopForm.handle 0 '' {q | q.2 = iccEnd b} = loopHandle.endDisk b := by
     ext z
@@ -246,16 +246,16 @@ theorem loopHandle_inter : range loopHandle.map ∩ range loopBall.map =
 
 def standardLoopBallHandleCycle : BallHandleCycle (NoCuts.carrier standardThreeSphereLift.{0}) :=
   BallHandleCycle.ofLoop loopBall (Diffeomorph.refl (𝓡∂ 3) (ClosedCell 3) ∞) loopHandle
-    (loopEnd_boundary false) (loopEnd_boundary true) loopHandle_inter loopRim
+    (by exact loopEnd_boundary false) (by exact loopEnd_boundary true) (by exact loopHandle_inter) loopRim
     (fun b p => by rw [loopRim_source]; simp only [mem_prod, mem_univ, true_and])
-    (fun _b _p hp => loopRim_ball hp) (fun _b _p hp => loopRim_handle hp)
-    loopRim_label loopRim_disjoint loopRounding (Function.const Bool 1)
+    (fun _b _p hp => by exact loopRim_ball hp) (fun _b _p hp => by exact loopRim_handle hp)
+    (by exact loopRim_label) (by exact loopRim_disjoint) loopRounding (Function.const Bool 1)
     (Function.const Bool zero_lt_one)
     (fun b p hp => by
       change loopRounding (loopRim b p) = 1 * standardRimRounding p.2
       rw [one_mul]
       exact loopRounding_pullback b p hp)
-    cycleInstanceUnion (fun _b _p hp => loopRim_union hp) loopUnion_away
+    cycleInstanceUnion (fun _b _p hp => by exact loopRim_union hp) (by exact loopUnion_away)
 
 theorem standardLoopBallHandleCycle_len : standardLoopBallHandleCycle.len = 1 := rfl
 

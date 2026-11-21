@@ -53,7 +53,7 @@ theorem loopBallProfile_smooth : ContDiff ℝ ∞ loopBallProfile := by
       (contDiff_const.mul (contDiff_const.sub contDiff_id))
   exact contDiff_const.add (hc.mul (contDiff_const.sub (contDiff_const.mul contDiff_id)))
 
-theorem loopBallProfile_nonpos {r : ℝ} : loopBallProfile r ≤ 0 ↔ 1 ≤ r := by
+private theorem loopBallProfile_nonpos {r : ℝ} : loopBallProfile r ≤ 0 ↔ 1 ≤ r := by
   by_cases hr : r ≤ 37 / 32
   · rw [loopBallProfile_small hr]
     constructor <;> intro h <;> linarith

@@ -13,15 +13,10 @@ open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeome
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance ballFaceCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
-  DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
+attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc
 
 private local instance ballFaceSmooth : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
-
-def loopBallModelVertex : Vertex (NoCuts.carrier standardThreeSphereLift.{0}) :=
-  .zero (standardLoopBallHandleCycle.ball ⟨0, standardLoopBallHandleCycle.len_pos⟩)
-    (.ball (standardLoopBallHandleCycle.ballModel ⟨0, standardLoopBallHandleCycle.len_pos⟩))
 
 def loopBallWholeFace : Set SphereCarrier.{0} :=
   (standardLoopBallHandleCycle.ball ⟨0, standardLoopBallHandleCycle.len_pos⟩).map ''

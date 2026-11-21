@@ -17,7 +17,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-def verticalRadius (t : Icc (0 : ℝ) 1) : ℝ :=
+private def verticalRadius (t : Icc (0 : ℝ) 1) : ℝ :=
   zoneRatio (1 / 16) 1 (zoneHeight 1 t)
 
 private theorem verticalRadius_pos (t : Icc (0 : ℝ) 1) : 0 < verticalRadius t := by
