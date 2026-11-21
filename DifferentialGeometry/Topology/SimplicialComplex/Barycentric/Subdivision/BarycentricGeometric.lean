@@ -12,10 +12,6 @@ variable {E : Type*} [DecidableEq E]
 
 def liftFace (V s : Finset E) : Finset V := s.subtype (· ∈ V)
 
-@[simp]
-theorem mem_liftFace (V s : Finset E) (x : V) : x ∈ liftFace V s ↔ x.1 ∈ s :=
-  Finset.mem_subtype
-
 theorem liftFace_map (V : Finset E) {s : Finset E} (hs : s ⊆ V) :
     (liftFace V s).map (Function.Embedding.subtype (· ∈ V)) = s :=
   Finset.subtype_map_of_mem hs
@@ -28,13 +24,15 @@ theorem liftFace_injective_on (V : Finset E) {s t : Finset E} (hs : s ⊆ V) (ht
 theorem liftFace_mono (V : Finset E) {s t : Finset E} (hst : s ⊆ t) :
     liftFace V s ⊆ liftFace V t := by
   intro x hx
-  exact (mem_liftFace V t x).mpr (hst ((mem_liftFace V s x).mp hx))
+  exact (Finset.mem_subtype (p := fun y => y ∈ V) (s := t) (a := x)).mpr
+    (hst ((Finset.mem_subtype (p := fun y => y ∈ V) (s := s) (a := x)).mp hx))
 
 theorem liftFace_subset_iff (V : Finset E) {s t : Finset E} (hs : s ⊆ V) :
     liftFace V s ⊆ liftFace V t ↔ s ⊆ t := by
   constructor
   · intro h x hx
-    exact (mem_liftFace V t ⟨x, hs hx⟩).mp (h ((mem_liftFace V s _).mpr hx))
+    exact (Finset.mem_subtype (p := fun y => y ∈ V) (s := t) (a := ⟨x, hs hx⟩)).mp
+      (h ((Finset.mem_subtype (p := fun y => y ∈ V) (s := s) (a := ⟨x, hs hx⟩)).mpr hx))
   · exact liftFace_mono V
 
 variable [AddCommGroup E] [Module ℝ E]
@@ -55,7 +53,8 @@ theorem isFaceChain.liftChain {C : Finset (Finset E)} (hC : isFaceChain C)
   · intro s hs
     obtain ⟨t, ht, rfl⟩ := Finset.mem_image.mp hs
     obtain ⟨x, hx⟩ := hC.1 t ht
-    exact ⟨⟨x, hV t ht hx⟩, (mem_liftFace _ _ _).mpr hx⟩
+    exact ⟨⟨x, hV t ht hx⟩,
+      (Finset.mem_subtype (p := fun y => y ∈ V) (s := t) (a := ⟨x, hV t ht hx⟩)).mpr hx⟩
   · intro s hs t ht
     obtain ⟨s₀, hs₀, rfl⟩ := Finset.mem_image.mp hs
     obtain ⟨t₀, ht₀, rfl⟩ := Finset.mem_image.mp ht
