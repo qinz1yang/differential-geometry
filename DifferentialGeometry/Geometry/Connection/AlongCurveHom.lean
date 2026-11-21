@@ -119,19 +119,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 omit [FiniteDimensional ℝ F₁] [FiniteDimensional ℝ F₂]
   [∀ x, IsTopologicalAddGroup (V₁ x)] [∀ x, ContinuousSMul ℝ (V₁ x)] [T2Space M] in
-private theorem hom_trivialization_coord_apply
-    (e₁ : Trivialization F₁ (TotalSpace.proj : TotalSpace F₁ V₁ → M))
-    (e₂ : Trivialization F₂ (TotalSpace.proj : TotalSpace F₂ V₂ → M))
-    [MemTrivializationAtlas e₁] [MemTrivializationAtlas e₂]
-    {x : M} (hx₁ : x ∈ e₁.baseSet) (hx₂ : x ∈ e₂.baseSet)
-    (A : V₁ x →L[ℝ] V₂ x) (v : F₁) :
-    (e₁.continuousLinearMap (RingHom.id ℝ) e₂).continuousLinearMapAt ℝ x A v =
-      e₂.continuousLinearMapAt ℝ x (A (e₁.symmL ℝ x v)) := by
-  rw [(e₁.continuousLinearMap (RingHom.id ℝ) e₂).continuousLinearMapAt_apply_of_mem ℝ ⟨hx₁, hx₂⟩]
-  rfl
-
-omit [FiniteDimensional ℝ F₁] [FiniteDimensional ℝ F₂]
-  [∀ x, IsTopologicalAddGroup (V₁ x)] [∀ x, ContinuousSMul ℝ (V₁ x)] [T2Space M] in
 private theorem hom_trivialization_symm_apply
     (e₁ : Trivialization F₁ (TotalSpace.proj : TotalSpace F₁ V₁ → M))
     (e₂ : Trivialization F₂ (TotalSpace.proj : TotalSpace F₂ V₂ → M))
@@ -142,7 +129,12 @@ private theorem hom_trivialization_symm_apply
       e₂.symmL ℝ x (A v) := by
   apply (e₂.continuousLinearEquivAt ℝ x hx₂).injective
   simp only [Trivialization.coe_continuousLinearEquivAt_eq]
-  rw [← hom_trivialization_coord_apply e₁ e₂ hx₁ hx₂,
+  have hcoord (A' : V₁ x →L[ℝ] V₂ x) (v' : F₁) :
+      (e₁.continuousLinearMap (RingHom.id ℝ) e₂).continuousLinearMapAt ℝ x A' v' =
+        e₂.continuousLinearMapAt ℝ x (A' (e₁.symmL ℝ x v')) := by
+    rw [(e₁.continuousLinearMap (RingHom.id ℝ) e₂).continuousLinearMapAt_apply_of_mem ℝ ⟨hx₁, hx₂⟩]
+    rfl
+  rw [← hcoord,
     (e₁.continuousLinearMap (RingHom.id ℝ) e₂).continuousLinearMapAt_symmL ⟨hx₁, hx₂⟩,
     e₂.continuousLinearMapAt_symmL hx₂]
 
@@ -159,6 +151,11 @@ private theorem connectionForm_hom_apply
       cov₂.connectionForm e₂ x X (A v) - A (cov₁.connectionForm e₁ x X v) := by
   let e := e₁.continuousLinearMap (RingHom.id ℝ) e₂
   have hx : x ∈ e.baseSet := ⟨hx₁, hx₂⟩
+  have hcoord (A' : V₁ x →L[ℝ] V₂ x) (v' : F₁) :
+      (e₁.continuousLinearMap (RingHom.id ℝ) e₂).continuousLinearMapAt ℝ x A' v' =
+        e₂.continuousLinearMapAt ℝ x (A' (e₁.symmL ℝ x v')) := by
+    rw [(e₁.continuousLinearMap (RingHom.id ℝ) e₂).continuousLinearMapAt_apply_of_mem ℝ ⟨hx₁, hx₂⟩]
+    rfl
   let τ := fun y => e.symmL ℝ y A
   let Y := fun y => e₁.symmL ℝ y v
   have hτ : MDifferentiableAt I (I.prod 𝓘(ℝ, F₁ →L[ℝ] F₂))
@@ -195,13 +192,13 @@ private theorem connectionForm_hom_apply
   change e.continuousLinearMapAt ℝ x
     (DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen
       I M F₁ V₁ F₂ V₂ cov₁ cov₂ τ x X) v = _
-  rw [hom_trivialization_coord_apply e₁ e₂ hx₁ hx₂, ← hW,
+  rw [hcoord, ← hW,
     DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen_apply_of_mdifferentiableAt
       I M F₁ V₁ F₂ V₂ cov₁ cov₂ τ hτ W.mdifferentiableAt hY,
     hcovEq, hW, map_sub]
   rw [connectionForm_apply cov₂ e₂ hx₂, connectionForm_apply cov₁ e₁ hx₁]
   congr 1
-  have h := hom_trivialization_coord_apply e₁ e₂ hx₁ hx₂ (τ x)
+  have h := hcoord (τ x)
     (e₁.continuousLinearMapAt ℝ x (cov₁ Y x X))
   rw [e₁.symmL_continuousLinearMapAt hx₁] at h
   rw [show e.continuousLinearMapAt ℝ x (τ x) = A from
@@ -254,7 +251,13 @@ theorem derivAlongWithin_clm_apply
       (w : V₁ (γ s)) :
       B s (e₁.continuousLinearMapAt ℝ (γ s) w) =
         e₂.continuousLinearMapAt ℝ (γ s) (A s w) := by
-    rw [← hBcoord s hs₁ hs₂, hom_trivialization_coord_apply e₁ e₂ hs₁ hs₂,
+    have hcoord (A' : V₁ (γ s) →L[ℝ] V₂ (γ s)) (v' : F₁) :
+        (e₁.continuousLinearMap (RingHom.id ℝ) e₂).continuousLinearMapAt ℝ (γ s) A' v' =
+          e₂.continuousLinearMapAt ℝ (γ s) (A' (e₁.symmL ℝ (γ s) v')) := by
+      rw [(e₁.continuousLinearMap (RingHom.id ℝ) e₂).continuousLinearMapAt_apply_of_mem ℝ ⟨hs₁, hs₂⟩]
+      rfl
+    rw [← hBcoord s hs₁ hs₂,
+      hcoord (A s) (e₁.continuousLinearMapAt ℝ (γ s) w),
       e₁.symmL_continuousLinearMapAt hs₁]
   have heq : az =ᶠ[𝓝[J] t] fun s => B s (z s) := by
     filter_upwards [hpre₁, hpre₂] with s hs₁ hs₂
@@ -276,8 +279,12 @@ theorem derivAlongWithin_clm_apply
       e₂.continuousLinearMapAt ℝ (γ t) ((cov.derivAlongWithin γ A J t) (Z t)) +
         e₂.continuousLinearMapAt ℝ (γ t) (A t (cov₁.derivAlongWithin γ Z J t))
   rw [hleft, ← hBvalue t he₁ he₂ (cov₁.derivAlongWithin γ Z J t)]
-  have hcoordDA := hom_trivialization_coord_apply e₁ e₂ he₁ he₂
-    (cov.derivAlongWithin γ A J t) (z t)
+  have hcoord (A' : V₁ (γ t) →L[ℝ] V₂ (γ t)) (v' : F₁) :
+      (e₁.continuousLinearMap (RingHom.id ℝ) e₂).continuousLinearMapAt ℝ (γ t) A' v' =
+        e₂.continuousLinearMapAt ℝ (γ t) (A' (e₁.symmL ℝ (γ t) v')) := by
+    rw [(e₁.continuousLinearMap (RingHom.id ℝ) e₂).continuousLinearMapAt_apply_of_mem ℝ ⟨he₁, he₂⟩]
+    rfl
+  have hcoordDA := hcoord (cov.derivAlongWithin γ A J t) (z t)
   rw [show e₁.symmL ℝ (γ t) (z t) = Z t from
     e₁.symmL_continuousLinearMapAt he₁ (Z t), hDA] at hcoordDA
   rw [← hcoordDA, hright]
