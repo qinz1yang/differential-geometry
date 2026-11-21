@@ -13608,7 +13608,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroWholeBa
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroWholeBallShi
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroZeroOrder
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroZeroOrderDoubled
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroZeroOrderKcan
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MiddleSphereSliceExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MinimalBadBackwardTrace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MinimizingScalarGapNeck
