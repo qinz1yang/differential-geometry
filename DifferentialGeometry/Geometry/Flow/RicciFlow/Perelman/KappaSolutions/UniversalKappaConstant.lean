@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.NoncompactShrinkerMassClassification
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.NormalizedKLimMetricControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RoundBackwardSpaceForm
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalKappaConstant.Defs
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ShrinkerMass
 public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 
@@ -389,17 +390,10 @@ open DifferentialGeometry.Integral.Measure
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff
 
-def universalKappaTheta : ℝ :=
-  Classical.choose (exists_collapsedVolumeTail_small (27 / 2))
-
 theorem universalKappaTheta_spec :
     0 < universalKappaTheta ∧ universalKappaTheta ≤ 1 ∧
       collapsedReducedVolumeTail (27 / 2) universalKappaTheta < Real.exp (-1) / 4 :=
   Classical.choose_spec (exists_collapsedVolumeTail_small (27 / 2))
-
-def universalKappaConstant : ℝ :=
-  (4 * Real.pi * universalKappaTheta) ^ (3 / 2 : ℝ) *
-    Real.exp (-((27 / 2 : ℝ) * universalKappaTheta)) * Real.exp (-1) / 4
 
 theorem universalKappaConstant_pos : 0 < universalKappaConstant := by
   have htheta := universalKappaTheta_spec.1
