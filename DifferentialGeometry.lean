@@ -24675,7 +24675,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.Relati
 public import DifferentialGeometry.Topology.PiecewiseLinear.ApproximationManifold
 public import DifferentialGeometry.Topology.PiecewiseLinear.ArcBoundaryCuts
 public import DifferentialGeometry.Topology.PiecewiseLinear.ArcCapParameters
-public import DifferentialGeometry.Topology.PiecewiseLinear.ArcCell.RegularNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.ArcCellBallPair
 public import DifferentialGeometry.Topology.PiecewiseLinear.ArcCellBoundaryExample
 public import DifferentialGeometry.Topology.PiecewiseLinear.ArcCellGluing
