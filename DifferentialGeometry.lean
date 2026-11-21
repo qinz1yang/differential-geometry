@@ -12604,7 +12604,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossingDept
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossingEventTimeSequenceExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossingLeftWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossingTraceWindow
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossingTracedHamiltonIveyCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureBallBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureDerivativeReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureOperatorSectionalBounds
@@ -14292,7 +14291,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceScalarR
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceSnoc
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceStayDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceStep
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceSurvivalCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceSurvivalFromCapBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceTube
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceWindowEstimate
