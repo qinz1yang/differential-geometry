@@ -60,10 +60,6 @@ theorem intrinsicEDist_triangle {X : Type*} [PseudoEMetricSpace X] (x y z : X) :
   intro η
   exact (intrinsicEDist_le_path_variation (γ.trans η)).trans_eq (γ.eVariationOn_trans η)
 
-theorem intrinsicEDist_lt_top_iff {X : Type*} [PseudoEMetricSpace X] (x y : X) :
-    intrinsicEDist x y < ⊤ ↔ ∃ γ : Path x y, eVariationOn γ univ < ⊤ :=
-  iInf_lt_iff
-
 theorem intrinsicEDist_eq_top_of_not_path {X : Type*} [PseudoEMetricSpace X]
     {x y : X} (h : ¬ Nonempty (Path x y)) : intrinsicEDist x y = ⊤ := by
   have : IsEmpty (Path x y) := not_nonempty_iff.mp h
