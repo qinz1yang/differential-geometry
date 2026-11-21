@@ -1,0 +1,44 @@
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierCoreCapCoverFrontier
+public import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation
+
+@[expose] public section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Topology Manifold
+open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+
+universe u
+
+namespace SmoothCutCapTransition
+
+variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
+
+noncomputable def childSeamSphere (c : ConnectedComponents Q.Carrier) (b : E.ChildCapBoundary c) :
+    C(Sphere 2, SmoothCutCapTransition.ChildCarrier c) :=
+  (E.childCoreInclusion c).comp (E.childCapSeam c b)
+
+def seamSphereSmoothlyEmbedded (c : ConnectedComponents Q.Carrier) (b : E.ChildCapBoundary c) :
+    Prop :=
+  letI : ChartedSpace ThreeSpace (SmoothCutCapTransition.ChildCarrier c) := (Q.component c).charts
+  letI : IsManifold ThreeModel ∞ (SmoothCutCapTransition.ChildCarrier c) := (Q.component c).smooth
+  IsSmoothEmbedding (𝓡 2) ThreeModel ∞ fun y : Sphere 2 => E.childSeamSphere c b y
+
+def childCoreCapCover : Prop :=
+  ∀ c : ConnectedComponents Q.Carrier,
+    SimplyConnectedSpace (P.component (E.childParent c)).Carrier →
+      (∀ b : E.ChildCapBoundary c,
+        Nonempty (DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+          fun y : Sphere 2 => E.childSeamSphere c b y)) →
+        Nonempty (E.ChildCarrierCoreCapCover c)
+
+end SmoothCutCapTransition
+
+end DifferentialGeometry.RicciFlow.Surgery.Topology

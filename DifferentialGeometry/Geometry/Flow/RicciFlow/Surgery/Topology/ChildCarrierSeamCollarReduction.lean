@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierCoreCapCoverFrontier
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierSeamCollarReduction.Defs
 public import DifferentialGeometry.Topology.Embedding.Factor
 public import DifferentialGeometry.Topology.Embedding.Sphere
 public import DifferentialGeometry.Topology.Manifold.SmoothBicollar
@@ -25,16 +26,6 @@ universe u
 namespace SmoothCutCapTransition
 
 variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
-
-noncomputable def childSeamSphere (c : ConnectedComponents Q.Carrier) (b : E.ChildCapBoundary c) :
-    C(Sphere 2, SmoothCutCapTransition.ChildCarrier c) :=
-  (E.childCoreInclusion c).comp (E.childCapSeam c b)
-
-def seamSphereSmoothlyEmbedded (c : ConnectedComponents Q.Carrier) (b : E.ChildCapBoundary c) :
-    Prop :=
-  letI : ChartedSpace ThreeSpace (SmoothCutCapTransition.ChildCarrier c) := (Q.component c).charts
-  letI : IsManifold ThreeModel ∞ (SmoothCutCapTransition.ChildCarrier c) := (Q.component c).smooth
-  IsSmoothEmbedding (𝓡 2) ThreeModel ∞ fun y : Sphere 2 => E.childSeamSphere c b y
 
 private theorem contMDiff_sphereToThreeBall :
     letI : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall := E.ballCharts
@@ -156,14 +147,6 @@ theorem simplyConnectedSpace_childCarrier_of_coreCapCover_V_eq_univ
     SimplyConnectedSpace (SmoothCutCapTransition.ChildCarrier c) := by
   obtain ⟨d, hd⟩ := h c inferInstance
   exact E.simplyConnectedSpace_childCarrier_of_cover_univ_V c d hd
-
-def childCoreCapCover : Prop :=
-  ∀ c : ConnectedComponents Q.Carrier,
-    SimplyConnectedSpace (P.component (E.childParent c)).Carrier →
-      (∀ b : E.ChildCapBoundary c,
-        Nonempty (DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
-          fun y : Sphere 2 => E.childSeamSphere c b y)) →
-        Nonempty (E.ChildCarrierCoreCapCover c)
 
 theorem childCoreCapCoverExists_of_childCoreCapCover_and_seamCollarFrontier
     (hfrontier : ∀ (c : ConnectedComponents Q.Carrier) (b : E.ChildCapBoundary c),
