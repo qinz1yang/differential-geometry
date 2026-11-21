@@ -14628,7 +14628,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceStep
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceSurvivalCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceSurvivalFromCapBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceTube
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceWindowEstimate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedBallPath
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedBallSeeds
