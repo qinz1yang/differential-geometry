@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedTermCeiling
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabClosure
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabClosure.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedNormalization
 
 @[expose] public section

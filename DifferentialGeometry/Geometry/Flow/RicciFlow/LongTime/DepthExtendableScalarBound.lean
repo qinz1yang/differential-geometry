@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BallContainmentSameSlab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CrossingDepthExtension2C
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabClosure
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabClosure.Defs
 public import DifferentialGeometry.Topology.Compactness.SubsequenceUniformBoundAtLeastOne
 
 @[expose] public section

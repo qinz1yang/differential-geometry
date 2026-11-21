@@ -13855,6 +13855,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargerBallCa
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabAnchorInputs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabCanonicalWitness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabClosure
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabClosure.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabDepthExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabHamiltonIveyDepthExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabHamiltonIveyParabolicRmControl
