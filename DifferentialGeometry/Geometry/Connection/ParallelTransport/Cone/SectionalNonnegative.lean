@@ -33,22 +33,6 @@ local instance parallelTensor04NormedSpace (x : M) :
     NormedSpace ℝ (Tensor0SSpace 4 I x) :=
   Tensor0SBundle.tensor0SSpaceNormedSpace 4 x
 
-local instance parallelTensor04AddCommGroup (x : M) :
-    AddCommGroup (Tensor0SSpace 4 I x) :=
-  @NormedAddCommGroup.toAddCommGroup _ (parallelTensor04NormedAddCommGroup (I := I) x)
-
-local instance parallelTensor04Module (x : M) :
-    Module ℝ (Tensor0SSpace 4 I x) :=
-  @NormedSpace.toModule _ _ _ _ (parallelTensor04NormedSpace (I := I) x)
-
-local instance parallelTensor04TopologicalSpace (x : M) :
-    TopologicalSpace (Tensor0SSpace 4 I x) :=
-  @UniformSpace.toTopologicalSpace _
-    (@PseudoMetricSpace.toUniformSpace _
-      (@MetricSpace.toPseudoMetricSpace _
-        (@NormedAddCommGroup.toMetricSpace _
-          (parallelTensor04NormedAddCommGroup (I := I) x))))
-
 noncomputable def parallelTransportTensor04CLEOnIcc [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (gamma : ℝ → M)
     (hgamma : ContMDiff 𝓘(ℝ, ℝ) I (2 : ℕ∞) gamma)
