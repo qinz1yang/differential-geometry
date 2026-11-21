@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.Normed.Operator.Bilinear
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.GramBounds
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Manifold
 public import DifferentialGeometry.Geometry.Metric.Basic
 
@@ -14,10 +15,8 @@ namespace DifferentialGeometry.Hyperboloid
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-def euclideanBilinear : E →L[ℝ] E →L[ℝ] ℝ := innerSL ℝ
-
 def coordinateBilinear (x : E) : E →L[ℝ] E →L[ℝ] ℝ :=
-  euclideanBilinear - (1 + ‖x‖ ^ 2)⁻¹ • (innerSL ℝ x).smulRight (innerSL ℝ x)
+  realInnerCLM (F := E) - (1 + ‖x‖ ^ 2)⁻¹ • (innerSL ℝ x).smulRight (innerSL ℝ x)
 
 private theorem coordinateBilinear_apply (x v w : E) :
     coordinateBilinear x v w = inner ℝ v w - inner ℝ x v * inner ℝ x w / (1 + ‖x‖ ^ 2) := by

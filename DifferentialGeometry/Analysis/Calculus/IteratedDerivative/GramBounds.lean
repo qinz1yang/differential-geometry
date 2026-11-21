@@ -12,6 +12,7 @@ set_option autoImplicit false
 namespace DifferentialGeometry
 
 open scoped ContDiff
+open scoped RealInnerProductSpace
 noncomputable section
 
 variable {D E F : Type*}
@@ -27,6 +28,8 @@ local instance formNormedSpace : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :
 
 noncomputable def realInnerCLM : F →L[ℝ] F →L[ℝ] ℝ :=
   (innerSL ℝ : F →L[ℝ] F →L[ℝ] ℝ)
+
+@[simp] lemma realInnerCLM_apply (v w : F) : realInnerCLM (F := F) v w = inner ℝ v w := rfl
 
 noncomputable def gramLinear :
     (E →L[ℝ] F) →ₗ[ℝ] (E →L[ℝ] F) →ₗ[ℝ] (E →L[ℝ] E →L[ℝ] ℝ) :=
