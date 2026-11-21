@@ -63,18 +63,15 @@ instance : LocallyConnectedSpace (EuclideanHalfSpace 1) := by
   exact convex_halfSpace_ge (f := fun z : EuclideanSpace ℝ (Fin 1) => z 0)
     ⟨fun _ _ => rfl, fun _ _ => rfl⟩ 0
 
-omit [IsManifold (𝓡∂ 1) ∞ M] [CompactSpace M] [T2Space M] in
-theorem isOpen_connectedComponent_of_oneManifold (x : M) : IsOpen (connectedComponent x) := by
-  have : LocallyConnectedSpace M := ChartedSpace.locallyConnectedSpace (EuclideanHalfSpace 1) M
-  exact isOpen_connectedComponent
-
 omit [IsManifold (𝓡∂ 1) ∞ M] [T2Space M] in
 theorem finite_connectedComponents_of_oneManifold : Finite (ConnectedComponents M) := by
   have : LocallyConnectedSpace M := ChartedSpace.locallyConnectedSpace (EuclideanHalfSpace 1) M
   infer_instance
 
 def componentOpens (x : M) : TopologicalSpace.Opens M :=
-  ⟨connectedComponent x, isOpen_connectedComponent_of_oneManifold x⟩
+  ⟨connectedComponent x, by
+    have : LocallyConnectedSpace M := ChartedSpace.locallyConnectedSpace (EuclideanHalfSpace 1) M
+    exact isOpen_connectedComponent⟩
 
 theorem finite_connectedComponents_and_Icc_or_circle :
     Finite (ConnectedComponents M) ∧ ∀ x : M,
