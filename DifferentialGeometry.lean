@@ -15228,7 +15228,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Curvature.Su
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.DimensionThree.AncientCover
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.DimensionThree.PositiveRicci.Blowup
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.DimensionThree.PositiveRicci.Classification
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.DimensionThree.PositiveRicci.Compactness.SmoothFlowLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.DimensionThree.PositiveRicci.Cover
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.DimensionThree.PositiveRicci.Hamilton
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Estimates.Distance.TerminalScalar
