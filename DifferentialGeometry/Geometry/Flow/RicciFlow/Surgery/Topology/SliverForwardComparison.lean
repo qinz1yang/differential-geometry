@@ -56,12 +56,6 @@ private theorem curvature_heat_subsolution_on {D : RealTimeInterval}
       (I := ThreeModel) G.equation hat1 (ht1t.trans ht'.2)
     simpa using h.equation_le t ⟨ht1t, ht'.2⟩ x
 
-private theorem riemannNorm_sq_eq (t : ℝ) (x : P.Carrier) :
-    G.riemannNorm t x ^ 2 = nablaKRm04NormSqIntrinsic G.flow 0 t x := by
-  simpa only [riemannNorm, nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero,
-    Nat.add_zero] using Real.sq_sqrt
-    (normSq0S_nonneg (G.flow.base.metric t) x 4 (G.flow.base.rm04 t x))
-
 theorem riemannNorm_le_two_mul_of_forall_riemannNorm_le {K t₀ t : ℝ} (hK : 0 < K)
     (ht₀ : a ≤ t₀) (ht₀t : t₀ ≤ t) (hts : t < s) (hη : 2592 * K * (t - t₀) ≤ 1)
     (h : ∀ x : P.Carrier, G.riemannNorm t₀ x ≤ K) (x : P.Carrier) :
@@ -82,12 +76,20 @@ theorem riemannNorm_le_two_mul_of_forall_riemannNorm_le {K t₀ t : ℝ} (hK : 0
       have := hr.2; simp only [add_sub_cancel] at this; exact this.trans hts⟩)
   have hQ : ∀ y : P.Carrier, nablaKRm04NormSqIntrinsic G.flow 0 t₀ y ≤ K ^ 2 := by
     intro y
-    rw [← riemannNorm_sq_eq]
+    have hsq : G.riemannNorm t₀ y ^ 2 = nablaKRm04NormSqIntrinsic G.flow 0 t₀ y := by
+      simpa only [riemannNorm, nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero,
+        Nat.add_zero] using Real.sq_sqrt
+        (normSq0S_nonneg (G.flow.base.metric t₀) y 4 (G.flow.base.rm04 t₀ y))
+    rw [← hsq]
     have hn : 0 ≤ G.riemannNorm t₀ y := Real.sqrt_nonneg _
     nlinarith [h y]
   have hd := curvature_norm_sq_doubling G.flow hc hK hT0 hspan hsub hQ t
     ⟨ht₀t, by linarith⟩ x
-  rw [← riemannNorm_sq_eq] at hd
+  have hsq : G.riemannNorm t x ^ 2 = nablaKRm04NormSqIntrinsic G.flow 0 t x := by
+    simpa only [riemannNorm, nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero,
+      Nat.add_zero] using Real.sq_sqrt
+      (normSq0S_nonneg (G.flow.base.metric t) x 4 (G.flow.base.rm04 t x))
+  rw [← hsq] at hd
   have hn : 0 ≤ G.riemannNorm t x := Real.sqrt_nonneg _
   nlinarith
 
