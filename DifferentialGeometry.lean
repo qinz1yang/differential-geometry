@@ -149,7 +149,6 @@ public import DifferentialGeometry.Analysis.Calculus.ContDiff.Lipschitz
 public import DifferentialGeometry.Analysis.Calculus.ContDiff.LocallyFiniteJetSum
 public import DifferentialGeometry.Analysis.Calculus.ContDiff.OrthonormalBasis
 public import DifferentialGeometry.Analysis.Calculus.ContDiff.PartialDerivative
-public import DifferentialGeometry.Analysis.Calculus.ContDiff.QuadraticJetZeroExtension
 public import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
 public import DifferentialGeometry.Analysis.Calculus.ContDiff.TransferIsotopyJets
 public import DifferentialGeometry.Analysis.Calculus.Continuity.Constancy
