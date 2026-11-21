@@ -14366,7 +14366,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSurg
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSurvivalExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalWindowScalarBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThetaTail
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickJetsDefect
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickJetsInj
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickJetsMain
@@ -14383,8 +14382,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCe
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCenterSurvivor
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCompactness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitConvergence
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCurvature
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitExtraction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitInterface
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitInterfaceProps
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitRegularity
