@@ -1098,7 +1098,6 @@ public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Rigidity
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Smooth
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Transitivity
 public import DifferentialGeometry.Analysis.Complex.DiskBoundaryChart
-public import DifferentialGeometry.Analysis.Complex.DiskPacking
 public import DifferentialGeometry.Analysis.Complex.Exponential
 public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.BoundaryUniqueness
 public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.BoundedCoefficient
