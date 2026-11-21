@@ -1526,7 +1526,6 @@ public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.Un
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.ZeroBoundaryH1
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartHk.H2NonSmooth
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartHk.H2NonSmoothQuant
-public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartHk.H3NonSmooth
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartHk.H4NonSmooth
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartPushed.MemWkpFour
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartPushed.MemWkpFourSmooth
