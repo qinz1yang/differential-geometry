@@ -38,11 +38,6 @@ lemma spectralWeight_nonneg {lam : ι → ℝ} (hlam : ∀ i, 0 ≤ lam i)
   unfold spectralWeight
   exact Real.rpow_zero _
 
-lemma sq_sqrt_spectralWeight {lam : ι → ℝ} (hlam : ∀ i, 0 ≤ lam i)
-    (σ : ℝ) (i : ι) :
-    Real.sqrt (spectralWeight lam σ i) ^ 2 = spectralWeight lam σ i :=
-  Real.sq_sqrt (spectralWeight_nonneg hlam σ i)
-
 lemma spectralWeight_add_one {lam : ι → ℝ} (hlam : ∀ i, 0 ≤ lam i)
     (i : ι) (σ : ℝ) :
     spectralWeight lam (σ + 1) i =
