@@ -12953,7 +12953,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossSlab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossSlabCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossSlabProtection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Crossing
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossingAlternative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossingDepthExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossingDepthTracedRegion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossingEventTimeSequenceExclusion
@@ -13201,14 +13200,10 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DistortionRe
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverCoreResidual
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverCoreResidualWithSpatialWitnessCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverCrossingKernel
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverCrossingKernelWithNeckCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverCrossingKernelWithSpatialWitnessCeiling
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverCrossingResidualAtHorizon
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverCrossingResidualAtHorizonWithDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverCrossingResidualAtHorizonWithNeckCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverCrossingResidualAtHorizonWithSpatialWitnessCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverCrossingResidualWithRecentCutoffSupply
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverInputResidual
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidual
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualAtHorizon
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualDepthExtendability
@@ -13307,9 +13302,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabCut
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabDataTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabDepthExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabDerivativeBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabDistance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabExclusion
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabGapFromFreshKappaWindows
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabGapWithDerivativeTruncation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabHamiltonIveyDepthExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabHamiltonIveyParabolicRmControl
@@ -13320,7 +13313,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabPre
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabScalarComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabScalarDerivativeBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabSelectionContradiction
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabStarAnchor
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabTracedSeedExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabWindowSelection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventStepGood
@@ -13774,7 +13766,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateHamilton
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateKdataDiagonal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateLinked
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateLinkedCanonicalWindows
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateLinkedRecordsCapWindowExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateLinkedWitness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateMain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LatePinchingClosure
@@ -13949,7 +13940,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalScalarControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalScalarControlWithVariableThreshold
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalWitness
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalWitnessCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCurvatureDerivativeBoundsFromRadialTrace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCurvatureRadiusGapFromCanonicalCutoffRecords
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCurvatureRadiusGapFromCutoffRecordsWithSpatialWitnessCeiling
@@ -13970,7 +13960,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapCuto
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapDerivativeResidual
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapEstimateDepthExtendableKernelDelta
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapEstimateDepthExtendableLateLambda
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapEstimateFreshSeed
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapEventualRecenter
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapFromFreshKappaWindows
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapFromUniformScalar
@@ -14610,7 +14599,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SubMain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SubPoint
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SubWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SubsequentialDepthExtendability
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SubsequentialDepthExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Supplies
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SuppliesNonempty
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SuppliesOfAstra
