@@ -25901,7 +25901,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCornerBicoll
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCornerCollarExteriorModel
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCornerCollarModel
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCornerCoreAlignment
-public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingFiber
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingFillingQuadrant
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingInModel
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingInteriorClosure
@@ -26318,7 +26317,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.HeightCut
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightExtension
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightFiber
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightFiberCircle
-public import DifferentialGeometry.Topology.PiecewiseLinear.HeightFiberClosure
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightFilling
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightFreeSlab
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightGermTransport
@@ -26332,7 +26330,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.HeightLocalization
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightPerturbation
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightPerturbationSymmetry
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightProjection
-public import DifferentialGeometry.Topology.PiecewiseLinear.HeightRegularity
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightRotation
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightSectionDecomposition
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightSides
@@ -26341,9 +26338,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.HeightSlabSurgery
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightStability
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightStarDecomposition
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightStarDeletion
-public import DifferentialGeometry.Topology.PiecewiseLinear.HeightSubcomplex
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightSubdivision
-public import DifferentialGeometry.Topology.PiecewiseLinear.HeightSublevelConnected
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightTriangleStability
 public import DifferentialGeometry.Topology.PiecewiseLinear.HoledDiskBoundaryExtension
 public import DifferentialGeometry.Topology.PiecewiseLinear.HoledSphereClosed
@@ -26460,7 +26455,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LinkDimension
 public import DifferentialGeometry.Topology.PiecewiseLinear.LinkEuclidean
 public import DifferentialGeometry.Topology.PiecewiseLinear.LinkGraphConnectivity
 public import DifferentialGeometry.Topology.PiecewiseLinear.LinkHalfSpace
-public import DifferentialGeometry.Topology.PiecewiseLinear.LinkHeightConnected
 public import DifferentialGeometry.Topology.PiecewiseLinear.LinkHeightSubdivision
 public import DifferentialGeometry.Topology.PiecewiseLinear.LinkPair
 public import DifferentialGeometry.Topology.PiecewiseLinear.LinkPropagation
