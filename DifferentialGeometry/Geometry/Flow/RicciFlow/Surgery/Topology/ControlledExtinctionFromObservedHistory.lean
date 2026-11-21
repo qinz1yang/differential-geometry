@@ -20,6 +20,7 @@ open Bundle Manifold Set Topology
 open scoped Manifold ContDiff Topology
 
 open DifferentialGeometry.Topology (mfderivToContinuousLinearEquiv_toLinearEquiv_eq_ofBijective)
+open DifferentialGeometry.Topology (preservesTangentOrientation_of_preservesManifoldOrientation)
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -64,6 +65,22 @@ theorem preservesOrientation_of_preservesTangentOrientation
   obtain ⟨hf, hfx⟩ := h.2 x
   rw [mfderivToContinuousLinearEquiv_toLinearEquiv_eq_ofBijective f x hf]
   exact hfx
+
+section
+
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+  [IsManifold ThreeModel ∞ M]
+
+nonrec
+theorem preservesTangentOrientation_of_preservesManifoldOrientation
+    {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N]
+    (oM : TangentOrientationSection M) (oN : TangentOrientationSection N)
+    (f : M ≃ₘ⟮ThreeModel, ThreeModel⟯ N)
+    (h : f.preservesOrientation oM.toManifoldOrientation oN.toManifoldOrientation) :
+    PreservesTangentOrientation oM oN f := by
+  exact preservesTangentOrientation_of_preservesManifoldOrientation oM oN f h
+
+end
 
 theorem OrientedThreeStage.preservesOrientation_toClosedOrientedManifold
     {P Q : OrientedThreeStage.{u}} {f : P.Carrier ≃ₘ⟮ThreeModel, ThreeModel⟯ Q.Carrier}
