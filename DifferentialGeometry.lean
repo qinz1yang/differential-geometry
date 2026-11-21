@@ -13403,7 +13403,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IdGerm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ImageVolumeLower
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IncomingSlabNoncollapsing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IncomingSlabRegularityBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IncomingSlabScalarBarrier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IncomingSlabScalarComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IncomingSlabScalarDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IncomingTerminalBallWindow
