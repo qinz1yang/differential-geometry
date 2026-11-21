@@ -1243,7 +1243,6 @@ public import DifferentialGeometry.Analysis.Elliptic.Coefficients.Extension
 public import DifferentialGeometry.Analysis.Elliptic.Coercivity
 public import DifferentialGeometry.Analysis.Elliptic.CompactPoisson
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.BoundaryGradient
-public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.BoundaryGrowth
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.BoundaryHopf
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.BoundaryLifting
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.BoundaryRegularity
@@ -1261,7 +1260,6 @@ public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.Regulariz
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.SupportMargin
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Gradient
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.GreenIdentity
-public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.HalfDiskBarrier
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.HalfDiskRegularity
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.HarmonicConformalOrientation
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LaplacianCalculus
@@ -1385,11 +1383,9 @@ public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic.Decay
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic.EnergyDecay
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic.GradientRegularity
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.HarmonicApproximation
-public import DifferentialGeometry.Analysis.Elliptic.Euclidean.HarmonicComparison
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.InteriorGradient
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.LaplaceCoefficient
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.MaximumPrinciple
-public import DifferentialGeometry.Analysis.Elliptic.Euclidean.QuadraticGrowth
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighAbs
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighBasics
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighEulerLagrange
