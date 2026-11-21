@@ -17,11 +17,6 @@ open DifferentialGeometry.CheegerGromovCompactness
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-noncomputable local instance sprayEstBilinNormedGroup : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] E) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-noncomputable local instance sprayEstBilinNormedSpace : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] E) :=
-  ContinuousLinearMap.toNormedSpace
-
 theorem spray_estimates {Γ : E → E →L[ℝ] E →L[ℝ] E} {γ v : ℝ → E} {τ G R : ℝ} (hτ : 0 ≤ τ)
     (hγ : ∀ t ∈ Icc 0 τ, HasDerivWithinAt γ (v t) (Icc 0 τ) t)
     (hv : ∀ t ∈ Icc 0 τ, HasDerivWithinAt v (-(Γ (γ t) (v t) (v t))) (Icc 0 τ) t)

@@ -18,16 +18,6 @@ open DifferentialGeometry.CheegerGromovCompactness
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-noncomputable local instance sprayConvBilinNormedGroup : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] E) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-noncomputable local instance sprayConvBilinNormedSpace : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] E) :=
-  ContinuousLinearMap.toNormedSpace
-noncomputable local instance sprayConvTriNormedGroup :
-    NormedAddCommGroup (E →L[ℝ] E →L[ℝ] E →L[ℝ] E) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-noncomputable local instance sprayConvTriNormedSpace : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] E →L[ℝ] E) :=
-  ContinuousLinearMap.toNormedSpace
-
 theorem exists_hasFDerivAt_quadratic {B : E → E →L[ℝ] E →L[ℝ] E} {q : E × E}
     (hB : DifferentiableAt ℝ B q.1) :
     ∃ L : E × E →L[ℝ] E, HasFDerivAt (fun p : E × E => B p.1 p.2 p.2) L q ∧
