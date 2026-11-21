@@ -19763,7 +19763,6 @@ public import DifferentialGeometry.Geometry.Metric.FiniteChartBounds
 public import DifferentialGeometry.Geometry.Metric.FiniteChartGluing
 public import DifferentialGeometry.Geometry.Metric.FiniteCoefficients
 public import DifferentialGeometry.Geometry.Metric.FiniteConstruction
-public import DifferentialGeometry.Geometry.Metric.FiniteGeodesicDirections
 public import DifferentialGeometry.Geometry.Metric.FiniteGluing
 public import DifferentialGeometry.Geometry.Metric.FiniteLedger.Chart
 public import DifferentialGeometry.Geometry.Metric.FiniteLedger.Coefficient
@@ -19810,7 +19809,6 @@ public import DifferentialGeometry.Geometry.Metric.InterpolationBounds
 public import DifferentialGeometry.Geometry.Metric.InterpolationNorm
 public import DifferentialGeometry.Geometry.Metric.InterpolationSpeed
 public import DifferentialGeometry.Geometry.Metric.IntrinsicInjectivityRadius
-public import DifferentialGeometry.Geometry.Metric.IntrinsicTangentBlowup
 public import DifferentialGeometry.Geometry.Metric.InverseSqrtGradientBound
 public import DifferentialGeometry.Geometry.Metric.InverseTimeDerivative
 public import DifferentialGeometry.Geometry.Metric.IsometricGeodesicDirections
@@ -20375,7 +20373,6 @@ public import DifferentialGeometry.Geometry.Metric.TangentConeDensity
 public import DifferentialGeometry.Geometry.Metric.TangentGeometry
 public import DifferentialGeometry.Geometry.Metric.TangentLinearDimension
 public import DifferentialGeometry.Geometry.Metric.TangentNorm
-public import DifferentialGeometry.Geometry.Metric.TangentPairedNets
 public import DifferentialGeometry.Geometry.Metric.TangentScaling
 public import DifferentialGeometry.Geometry.Metric.TangentTube
 public import DifferentialGeometry.Geometry.Metric.Tensor.CompactBounds
