@@ -13153,7 +13153,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExtendAtSpat
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExtendedCapWindowWitness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExtendedCenterSelectionCompatibility
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExtendedDriverResidual
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskBarrier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskC1Barrier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskComparisonTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskComparisons
@@ -13856,7 +13855,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MorreyAreaBa
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MorreyAreaBarrierDegree
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MorreyAreaFlow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MorreyAreaSemicontinuity
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MorreyDiskBarrier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MovingGoodControls
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MovingSpatialGradient
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NativeCanonicalReceiver
@@ -14190,7 +14188,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedRecordSc
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedRestrictionBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedScalarAnchor
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedScalarControl
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedScalarTail
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedShift
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedSpatialWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedStripBig
