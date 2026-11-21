@@ -26415,7 +26415,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.Boundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryWordElimination
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryWordWitness
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryWordWitnessOfCell
-public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCapMatching
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCarrier
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCarrier.Defs
