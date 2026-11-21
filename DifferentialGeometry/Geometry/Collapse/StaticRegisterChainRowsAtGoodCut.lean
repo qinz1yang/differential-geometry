@@ -88,47 +88,6 @@ theorem closed_link_values_goodCut {K : ℕ}
   obtain ⟨-, -, hcov, hM3⟩ := S.goodCut_facts B hT hεr
   exact closed_link_values_at_cut S B _ hcov hM3
 
-theorem exists_rows_link_with_values {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
-    {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
-    (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
-    (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
-    (hεr : εr < 1 / 2) (Htail : ClosedCutDecompositionFacts (S.goodCut B hT hεr))
-    (Hrows : RemainingRowExits S B (S.goodCut B hT hεr)) :
-    ∃ Rw : Rows W (BoundaryTori.empty W),
-      ClosedRowsLinkAt S B (S.goodCut B hT hεr) Rw ∧
-      (M.ψ '' (S.goodCut B hT hεr).edgeSet = M.ψ '' (S.goodCut B hT hεr).M₂ ∩
-          (S.stageProjW 1 ⁻¹' (S.chain.toChain.finalBase 1 ∩
-            edgeRatio S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections) ∩
-          {x | S.edgeHeightW x ≤ R.edgeLevel}) ∧
-        M.ψ '' (S.goodCut B hT hεr).M₃ ⊆ S.stageProjW 0 ⁻¹'
-          (S.chain.toChain.finalBase 0 ∩
-            circleRatio S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartAtlas) ∧
-        M.ψ '' S.chain.zeroUnion ∪ M.ψ '' (S.goodCut B hT hεr).slimSet ∪
-          M.ψ '' (S.goodCut B hT hεr).M₂ = univ ∧
-        ∀ j x, S.stageProjW j x =
-          S.chain.toChain.laterTransport j (S.chain.toChain.stageMap j (M.ψ.symm x))) ∧
-      (M.ψ '' (S.goodCut B hT hεr).M₃ = M.ψ '' (S.goodCut B hT hεr).M₂ \
-          Topology.relInterior (M.ψ '' (S.goodCut B hT hεr).M₂)
-            (M.ψ '' (S.goodCut B hT hεr).edgeSet) ∧
-        M.ψ '' frontier (S.goodCut B hT hεr).slimSet =
-          frontier (M.ψ '' (S.goodCut B hT hεr).slimSet) ∧
-        (∀ j (T' : Set (BlockSpace (fun _ : GlobalBlockIndex
-            S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartFamily
-            S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.zero => EuclideanSpace ℝ (Fin 2)))),
-          (S.chain.toStageChainWithPlanes.cutQ j ∘ M.ψ.symm) ⁻¹' T' =
-            M.ψ '' (S.chain.toStageChainWithPlanes.cutQ j ⁻¹' T')) ∧
-        M.ψ '' (S.goodCut B hT hεr).edgeSource =
-          (S.chain.toStageChainWithPlanes.cutQ 1 ∘ M.ψ.symm) ⁻¹'
-            (S.goodCut B hT hεr).edgeBaseOpen ∧
-        M.ψ '' (S.goodCut B hT hεr).circleSource =
-          (S.chain.toStageChainWithPlanes.cutQ 0 ∘ M.ψ.symm) ⁻¹'
-            (S.goodCut B hT hεr).circleBaseOpen) ∧
-      Nonempty (StrongCertificate W (BoundaryTori.empty W)) := by
-  obtain ⟨Rw, L⟩ := closed_rows_at_of_rows S B _ Htail Hrows
-  exact ⟨Rw, L, closed_link_values_goodCut S B hT hεr,
-    (S.goodCut B hT hεr).transport, exists_strongCertificate_of_rows Rw⟩
-
 theorem exists_rows_link_of_numerics {K : ℕ}
     {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
