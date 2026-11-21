@@ -53,10 +53,6 @@ variable (t : Trivialization ℝ (TotalSpace.proj : TotalSpace ℝ (normalSpace 
 def normalTrivializationSection (s : S) : normalSpace I J e s :=
   (t.linearEquivAt ℝ s (ht ▸ mem_univ s)).symm 1
 
-theorem normalTrivializationSection_coordinate (s : S) :
-    (t ⟨s, normalTrivializationSection I J e t ht s⟩).2 = 1 :=
-  (t.linearEquivAt ℝ s (ht ▸ mem_univ s)).apply_symm_apply 1
-
 theorem normalTrivializationSection_ne_zero (s : S) :
     normalTrivializationSection I J e t ht s ≠ 0 := by
   intro h
@@ -116,7 +112,8 @@ theorem normalTrivializationCovector_ne_zero (s : S) :
   obtain ⟨v, hv⟩ := (mfderiv I J e s).range.mkQ_surjective
     (normalTrivializationSection I J e t ht s)
   intro hz
-  have h := normalTrivializationSection_coordinate I J e t ht s
+  have h : (t ⟨s, normalTrivializationSection I J e t ht s⟩).2 = 1 :=
+    (t.linearEquivAt ℝ s (ht ▸ mem_univ s)).apply_symm_apply 1
   rw [← hv, ← normalTrivializationCovector_apply I J e t ht s v, hz] at h
   exact zero_ne_one h
 
