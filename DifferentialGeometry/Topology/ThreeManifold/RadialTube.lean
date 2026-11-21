@@ -26,60 +26,58 @@ local notation "Interval" => Icc (-2 : ℝ) 2
 local notation "CI" => ModelWithCorners.prod (𝓡 2) (𝓡∂ 1)
 local notation "PI" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
 
-def tubeProjection : ℝ → Interval := projIcc (-2) 2 (by norm_num)
-
-private theorem tubeProjection_val_eventually {t : ℝ} (ht : t ∈ Ioo (-2 : ℝ) 2) :
-    (Subtype.val : Interval → ℝ) ∘ tubeProjection =ᶠ[𝓝 t] id := by
+private theorem projIcc_val_eventually {t : ℝ} (ht : t ∈ Ioo (-2 : ℝ) 2) :
+    (Subtype.val : Interval → ℝ) ∘ (projIcc (-2 : ℝ) 2 (by norm_num)) =ᶠ[𝓝 t] id := by
   filter_upwards [isOpen_Ioo.mem_nhds ht] with s hs
   change (projIcc (-2 : ℝ) 2 (by norm_num) s).val = s
   rw [projIcc_of_mem _ ⟨hs.1.le, hs.2.le⟩]
 
-private theorem tubeProjection_contMDiffAt {t : ℝ} (ht : t ∈ Ioo (-2 : ℝ) 2) :
-    ContMDiffAt 𝓘(ℝ, ℝ) (𝓡∂ 1) ∞ tubeProjection t :=
+private theorem projIcc_contMDiffAt {t : ℝ} (ht : t ∈ Ioo (-2 : ℝ) 2) :
+    ContMDiffAt 𝓘(ℝ, ℝ) (𝓡∂ 1) ∞ (projIcc (-2 : ℝ) 2 (by norm_num)) t :=
   (contMDiffOn_projIcc (x := (-2 : ℝ)) (y := 2) (n := ∞)).contMDiffAt
     (Icc_mem_nhds ht.1 ht.2)
 
-private theorem tubeProjection_injective_mfderiv {t : ℝ} (ht : t ∈ Ioo (-2 : ℝ) 2) :
-    Injective (mfderiv 𝓘(ℝ, ℝ) (𝓡∂ 1) tubeProjection t) := by
+private theorem projIcc_injective_mfderiv {t : ℝ} (ht : t ∈ Ioo (-2 : ℝ) 2) :
+    Injective (mfderiv 𝓘(ℝ, ℝ) (𝓡∂ 1) (projIcc (-2 : ℝ) 2 (by norm_num)) t) := by
   have hchain := mfderiv_comp t
     ((contMDiff_subtypeVal_Icc (x := (-2 : ℝ)) (y := 2) (n := ∞)).mdifferentiableAt (by simp))
-    ((tubeProjection_contMDiffAt ht).mdifferentiableAt (by simp))
-  rw [(tubeProjection_val_eventually ht).mfderiv_eq, mfderiv_id] at hchain
+    ((projIcc_contMDiffAt ht).mdifferentiableAt (by simp))
+  rw [(projIcc_val_eventually ht).mfderiv_eq, mfderiv_id] at hchain
   replace hchain : ContinuousLinearMap.id ℝ (TangentSpace 𝓘(ℝ, ℝ) t) =
-      (mfderiv (𝓡∂ 1) 𝓘(ℝ, ℝ) (Subtype.val : Interval → ℝ) (tubeProjection t)).comp
-        (mfderiv 𝓘(ℝ, ℝ) (𝓡∂ 1) tubeProjection t) :=
+      (mfderiv (𝓡∂ 1) 𝓘(ℝ, ℝ) (Subtype.val : Interval → ℝ) ((projIcc (-2 : ℝ) 2 (by norm_num)) t)).comp
+        (mfderiv 𝓘(ℝ, ℝ) (𝓡∂ 1) (projIcc (-2 : ℝ) 2 (by norm_num)) t) :=
     (ContinuousLinearMap.ext fun _ => rfl).trans hchain
   have hinj : Injective (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) id t) := by
     rw [mfderiv_id]
     exact injective_id
   rw [mfderiv_id, hchain] at hinj
-  change Injective ((mfderiv (𝓡∂ 1) 𝓘(ℝ, ℝ) (Subtype.val : Interval → ℝ) (tubeProjection t)) ∘
-    mfderiv 𝓘(ℝ, ℝ) (𝓡∂ 1) tubeProjection t) at hinj
+  change Injective ((mfderiv (𝓡∂ 1) 𝓘(ℝ, ℝ) (Subtype.val : Interval → ℝ) ((projIcc (-2 : ℝ) 2 (by norm_num)) t)) ∘
+    mfderiv 𝓘(ℝ, ℝ) (𝓡∂ 1) (projIcc (-2 : ℝ) 2 (by norm_num)) t) at hinj
   exact hinj.of_comp
 
 variable {M : ClosedOrientedManifold.{u} 3} (T : SphericalTubeSystem M)
 
 private def clampedTube (a : T.Index) (p : Sphere × ℝ) : M.Carrier :=
-  T.tube a (p.1, tubeProjection p.2)
+  T.tube a (p.1, (projIcc (-2 : ℝ) 2 (by norm_num)) p.2)
 
 private theorem clampedTube_contMDiffAt (a : T.Index) {p : Sphere × ℝ}
     (hp : p.2 ∈ Ioo (-2 : ℝ) 2) :
     ContMDiffAt PI (𝓡 3) ∞ (T.clampedTube a) p :=
   (T.smooth a).contMDiff.contMDiffAt.comp p
-    (contMDiffAt_id.prodMap (tubeProjection_contMDiffAt hp))
+    (contMDiffAt_id.prodMap (projIcc_contMDiffAt hp))
 
 private theorem clampedTube_injective_mfderiv (a : T.Index) {p : Sphere × ℝ}
     (hp : p.2 ∈ Ioo (-2 : ℝ) 2) :
     Injective (mfderiv PI (𝓡 3) (T.clampedTube a) p) := by
-  have hj : ContMDiffAt PI CI ∞ (Prod.map (id : Sphere → Sphere) tubeProjection) p :=
-    contMDiffAt_id.prodMap (tubeProjection_contMDiffAt hp)
-  change Injective (mfderiv PI (𝓡 3) ((T.tube a) ∘ Prod.map id tubeProjection) p)
+  have hj : ContMDiffAt PI CI ∞ (Prod.map (id : Sphere → Sphere) (projIcc (-2 : ℝ) 2 (by norm_num))) p :=
+    contMDiffAt_id.prodMap (projIcc_contMDiffAt hp)
+  change Injective (mfderiv PI (𝓡 3) ((T.tube a) ∘ Prod.map id (projIcc (-2 : ℝ) 2 (by norm_num))) p)
   rw [mfderiv_comp p ((T.smooth a).contMDiff.mdifferentiableAt (by simp))
     (hj.mdifferentiableAt (by simp)),
-    mfderiv_prodMap mdifferentiableAt_id ((tubeProjection_contMDiffAt hp).mdifferentiableAt (by simp)),
+    mfderiv_prodMap mdifferentiableAt_id ((projIcc_contMDiffAt hp).mdifferentiableAt (by simp)),
     mfderiv_id]
   exact ((T.smooth a).isImmersion.isImmersionAt _ |>.mfderiv_injective (by simp)).comp
-    (injective_id.prodMap (tubeProjection_injective_mfderiv hp))
+    (injective_id.prodMap (projIcc_injective_mfderiv hp))
 
 private theorem isLocalDiffeomorphAt_clampedTube (a : T.Index) {p : Sphere × ℝ}
     (hp : p.2 ∈ Ioo (-2 : ℝ) 2) :
