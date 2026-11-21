@@ -4410,11 +4410,9 @@ public import DifferentialGeometry.Analysis.Sobolev.Chart.AtlasNorm.AtlasIndepen
 public import DifferentialGeometry.Analysis.Sobolev.Chart.AtlasNorm.HolderMonoExponent
 public import DifferentialGeometry.Analysis.Sobolev.Chart.AtlasNorm.L2
 public import DifferentialGeometry.Analysis.Sobolev.Chart.BanachCompleteness.Banach
-public import DifferentialGeometry.Analysis.Sobolev.Chart.BanachCompleteness.BanachManifold
 public import DifferentialGeometry.Analysis.Sobolev.Chart.BanachCompleteness.Completeness
 public import DifferentialGeometry.Analysis.Sobolev.Chart.BanachCompleteness.CompletenessLp
 public import DifferentialGeometry.Analysis.Sobolev.Chart.BanachCompleteness.ManifoldLimitConvergence
-public import DifferentialGeometry.Analysis.Sobolev.Chart.BanachCompleteness.ManifoldLimitRegularity
 public import DifferentialGeometry.Analysis.Sobolev.Chart.BanachCompleteness.WkpForcingBridge
 public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartDensityCutoff
 public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartPullbackLp
