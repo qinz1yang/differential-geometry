@@ -18232,7 +18232,6 @@ public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Cylind
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Embedding
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Ends
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.EquivariantGluing
-public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.GraphCylinder
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.GraphExtension
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.GraphRegion
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Horoballs
@@ -18256,7 +18255,6 @@ public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Smooth
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.SmoothEmbedding
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.SmoothGraphChart
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.SmoothInclusion
-public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.ThinRegionCover
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Torus
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.TranslationLattices
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Truncation
