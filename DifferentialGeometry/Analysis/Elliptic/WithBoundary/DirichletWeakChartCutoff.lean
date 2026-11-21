@@ -34,20 +34,6 @@ private local instance : BorelSpace M := ⟨rfl⟩
 private local instance : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
-theorem exists_norm_h1ComplDirichlet_lift_chartPullback_mul
-    (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
-    (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
-    (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
-    {η : EuStd → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η) (hηs : tsupport η ⊆ Ω)
-    (L : Lp ℝ 2 (volume.restrict Ω) →L[ℝ]
-      Lp ℝ 2 (riemannianVolumeMeasure (I := I_hs) (M := M) q))
-    (hL : ∀ f, (L f : M → ℝ) =ᵐ[riemannianVolumeMeasure (I := I_hs) (M := M) q]
-      chartPullback I_hs α (fun z => η z * f z)) :
-    ∃ A : ℝ, 0 ≤ A ∧ ∀ f : Lp ℝ 2 (volume.restrict Ω), MemWkp 1 2 f Ω →
-      ∃ e : H1ComplDirichlet q, H1ComplDirichletToLp q e = L f ∧
-        ‖e‖ ≤ A * (iteratedWeakSobolevNorm 1 2 f Ω).toReal := by
-  exact DifferentialGeometry.Analysis.Sobolev.Euclidean.exists_norm_h1ComplDirichlet_lift_chartPullback_mul q α hΩ hΩc hΩs hη hηs L hL
-
 private nonrec theorem exists_chartPullback_mul_lift
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
@@ -62,30 +48,6 @@ private nonrec theorem exists_chartPullback_mul_lift
         ∃ e : H1ComplDirichlet q, H1ComplDirichletToLp q e = L f ∧
           ‖e‖ ≤ A * (iteratedWeakSobolevNorm 1 2 f Ω).toReal := by
   exact exists_chartPullback_mul_lift q α hΩ hΩc hΩs hη hηc hηs
-
-theorem exists_lp_h1ComplDirichlet_chartPullback_mul_of_weak_partials
-    {Z : Type*} [MeasurableSpace Z] {μ : Measure Z}
-    (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
-    (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
-    (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
-    {η : EuStd → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η) (hηc : HasCompactSupport η)
-    (hηs : tsupport η ⊆ Ω)
-    (P : Lp (Lp ℝ 2 (volume.restrict Ω)) 2 μ)
-    (W : Fin (Module.finrank ℝ EuN) → Lp ℝ 2 (μ.prod (volume.restrict Ω)))
-    (hweak : ∀ i, ∀ᵐ t ∂μ, DeGiorgi.HasWeakPartialDeriv i (fun z => W i (t, z))
-      (P t : EuStd → ℝ) Ω) :
-    ∃ v : Lp (H1ComplDirichlet q) 2 μ, ∀ᵐ t ∂μ,
-      (H1ComplDirichletToLp q (v t) : M → ℝ) =ᵐ[
-        riemannianVolumeMeasure (I := I_hs) (M := M) q]
-        chartPullback I_hs α (fun z => η z * P t z) := by
-  obtain ⟨L, hL, A, hA⟩ := exists_chartPullback_mul_lift q α hΩ hΩc hΩs hη hηc hηs
-  obtain ⟨v, hv⟩ := exists_lp_lift_of_weak_partials hΩ (H1ComplDirichletToLp q).continuous
-    (H1ComplDirichletToLp_injective q) L A hA P W hweak
-  refine ⟨v, ?_⟩
-  filter_upwards [hv] with t ht
-  have he : (H1ComplDirichletToLp q (v t) : M → ℝ) = (L (P t) : M → ℝ) :=
-    congrArg (fun f : Lp ℝ 2 (riemannianVolumeMeasure (I := I_hs) (M := M) q) => (f : M → ℝ)) ht
-  exact Filter.EventuallyEq.trans (Filter.Eventually.of_forall fun x => congrFun he x) (hL (P t))
 
 theorem exists_lp_h1ComplDirichlet_chartPullback_mul_of_joint_weak_partials
     {Z : Type*} [MeasurableSpace Z] {μ : Measure Z}
@@ -109,7 +71,7 @@ theorem exists_lp_h1ComplDirichlet_chartPullback_mul_of_joint_weak_partials
     intro k
     filter_upwards [hweak k, hP] with t ht hp
     exact hasWeakPartialDeriv_congr_ae hΩ k hp.symm ht
-  obtain ⟨v, hv⟩ := exists_lp_h1ComplDirichlet_chartPullback_mul_of_weak_partials
+  obtain ⟨v, hv⟩ := exists_Lp_H1_chartPullback_mul_of_weak_partials
     q α hΩ hΩc hΩs hη hηc hηs P K hw
   refine ⟨v, ?_⟩
   filter_upwards [hv, hP] with t ht hp
