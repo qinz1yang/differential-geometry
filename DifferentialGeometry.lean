@@ -24855,7 +24855,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BettiPolyhedra
 public import DifferentialGeometry.Topology.PiecewiseLinear.Bicollar
 public import DifferentialGeometry.Topology.PiecewiseLinear.BicollarBands
 public import DifferentialGeometry.Topology.PiecewiseLinear.BicollarEmbedding
-public import DifferentialGeometry.Topology.PiecewiseLinear.BicollarGluing
 public import DifferentialGeometry.Topology.PiecewiseLinear.BicollarInwardMove
 public import DifferentialGeometry.Topology.PiecewiseLinear.BicollarLocalization
 public import DifferentialGeometry.Topology.PiecewiseLinear.BicollarManifold
@@ -25143,7 +25142,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CollarGluing
 public import DifferentialGeometry.Topology.PiecewiseLinear.CollarInwardMap
 public import DifferentialGeometry.Topology.PiecewiseLinear.CollarNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.CollarPush
-public import DifferentialGeometry.Topology.PiecewiseLinear.CollarRestriction
 public import DifferentialGeometry.Topology.PiecewiseLinear.CollarSectorPolyhedron
 public import DifferentialGeometry.Topology.PiecewiseLinear.CollarSheetLocalization
 public import DifferentialGeometry.Topology.PiecewiseLinear.CollarSide

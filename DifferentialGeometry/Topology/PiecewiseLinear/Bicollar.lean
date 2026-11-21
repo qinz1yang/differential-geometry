@@ -6,12 +6,159 @@ Authors: DifferentialGeometry contributors
 module
 
 public import Mathlib.Order.Filter.Finite
-public import DifferentialGeometry.Topology.PiecewiseLinear.BicollarGluing
-public import DifferentialGeometry.Topology.PiecewiseLinear.CollarRestriction
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphGluing
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPath
+public import DifferentialGeometry.Topology.PiecewiseLinear.Product
+public import DifferentialGeometry.Topology.PiecewiseLinear.CollarNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.DisjointGluing
 public import DifferentialGeometry.Topology.PiecewiseLinear.TwoSidedNeighborhood
 
 @[expose] public section
+
+section
+
+open Set
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+
+theorem exists_isPLHomeomorphOn_prod_Icc_of_collars {S A B : Set E} (hS : IsPolyhedron S)
+    {ρ₀ ρ₁ : E × ℝ → E}
+    (hρ₀ : IsPLHomeomorphOn ρ₀ (S ×ˢ Icc (0 : ℝ) 1) A)
+    (hρ₁ : IsPLHomeomorphOn ρ₁ (S ×ˢ Icc (0 : ℝ) 1) B)
+    (h₀ : ∀ x ∈ S, ρ₀ (x, 0) = x) (h₁ : ∀ x ∈ S, ρ₁ (x, 0) = x)
+    (hAB : A ∩ B = S) :
+    ∃ ρ : E × ℝ → E, IsPLHomeomorphOn ρ (S ×ˢ Icc (-1 : ℝ) 1) (A ∪ B) ∧
+      (∀ x ∈ S, ρ (x, 0) = x) ∧ MapsTo ρ (S ×ˢ Ico (-1 : ℝ) 0) (A \ S) ∧
+      MapsTo ρ (S ×ˢ Ioc (0 : ℝ) 1) (B \ S) := by
+  have hnegpoly : IsPolyhedron (Icc (-1 : ℝ) 0) :=
+    isHPolytope_Icc.isPolyhedron
+  have hpospoly : IsPolyhedron (Icc (0 : ℝ) 1) :=
+    isHPolytope_Icc.isPolyhedron
+  have hneg : IsPLHomeomorphOn (fun t : ℝ => -t) (Icc (-1 : ℝ) 0) (Icc (0 : ℝ) 1) := by
+    apply isPLHomeomorphOn_of_isPiecewiseAffineOn_of_bijOn hnegpoly
+      ((isPiecewiseAffineOn_of_affine ((-LinearMap.id : ℝ →ₗ[ℝ] ℝ).toAffineMap)
+        isOpen_univ).mono_of_isPolyhedron hnegpoly (subset_univ _))
+    refine ⟨?_, fun _ _ _ _ h => neg_injective h, ?_⟩
+    · intro t ht
+      change 0 ≤ -t ∧ -t ≤ 1
+      exact ⟨by linarith [ht.2], by linarith [ht.1]⟩
+    · intro t ht
+      exact ⟨-t, ⟨by linarith [ht.2], by linarith [ht.1]⟩, neg_neg t⟩
+  have hleft := (hS.isPLHomeomorphOn_id.prodMap hneg).trans hρ₀
+  have hagree : EqOn (ρ₀ ∘ Prod.map id (fun t : ℝ => -t)) ρ₁
+      ((S ×ˢ Icc (-1 : ℝ) 0) ∩ (S ×ˢ Icc (0 : ℝ) 1)) := by
+    rintro ⟨x, t⟩ ht
+    have ht0 : t = 0 := le_antisymm ht.1.2.2 ht.2.2.1
+    subst t
+    simpa using (h₀ x ht.1.1).trans (h₁ x ht.1.1).symm
+  have hsurj : SurjOn (ρ₀ ∘ Prod.map id (fun t : ℝ => -t))
+      ((S ×ˢ Icc (-1 : ℝ) 0) ∩ (S ×ˢ Icc (0 : ℝ) 1)) (A ∩ B) := by
+    intro x hx
+    have hxS := hAB.subset hx
+    exact ⟨(x, 0), ⟨⟨hxS, by norm_num, by norm_num⟩,
+      ⟨hxS, by norm_num, by norm_num⟩⟩, by simpa using h₀ x hxS⟩
+  obtain ⟨ρ, hρ, hρleft, hρright⟩ := exists_isPLHomeomorphOn_union
+    (hS.prod hnegpoly) (hS.prod hpospoly) hleft hρ₁ hagree hsurj
+  have hunion : (S ×ˢ Icc (-1 : ℝ) 0) ∪ (S ×ˢ Icc (0 : ℝ) 1) =
+      S ×ˢ Icc (-1 : ℝ) 1 := by
+    ext z
+    constructor
+    · rintro (⟨hx, ha, hb⟩ | ⟨hx, ha, hb⟩) <;> exact ⟨hx, by linarith, by linarith⟩
+    · rintro ⟨hx, ha, hb⟩
+      by_cases hz : z.2 ≤ 0
+      · exact Or.inl ⟨hx, ha, hz⟩
+      · exact Or.inr ⟨hx, by linarith, hb⟩
+  rw [hunion] at hρ
+  have hbottom : ∀ x ∈ S, ρ (x, 0) = x := fun x hx =>
+    (hρright ⟨hx, by norm_num, by norm_num⟩).trans (h₁ x hx)
+  have hnonS (z : E × ℝ) (hz : z ∈ S ×ˢ Icc (-1 : ℝ) 1) (ht : z.2 ≠ 0) : ρ z ∉ S := by
+    intro hzS
+    have heq := hρ.bijOn.injOn hz ⟨hzS, by norm_num, by norm_num⟩ (hbottom (ρ z) hzS).symm
+    exact ht (congrArg Prod.snd heq)
+  refine ⟨ρ, hρ, hbottom, ?_, ?_⟩
+  · intro z hz
+    have hzleft : z ∈ S ×ˢ Icc (-1 : ℝ) 0 := ⟨hz.1, hz.2.1, hz.2.2.le⟩
+    refine ⟨?_, hnonS z ⟨hz.1, hz.2.1, by linarith [hz.2.2]⟩ hz.2.2.ne⟩
+    rw [hρleft hzleft]
+    exact hleft.bijOn.mapsTo hzleft
+  · intro z hz
+    have hzright : z ∈ S ×ˢ Icc (0 : ℝ) 1 := ⟨hz.1, hz.2.1.le, hz.2.2⟩
+    refine ⟨?_, hnonS z ⟨hz.1, by linarith [hz.2.1], hz.2.2⟩ hz.2.1.ne'⟩
+    rw [hρright hzright]
+    exact hρ₁.bijOn.mapsTo hzright
+
+end DifferentialGeometry.Topology.PiecewiseLinear
+
+end
+
+section
+
+open Set Topology
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+
+open Classical in
+theorem IsCombinatorialManifoldWithBoundary.exists_collar_of_boundary_subset
+    (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces]
+    (hK : IsCombinatorialManifoldWithBoundary 3 K) {S : Set E}
+    (hS : IsPolyhedron S) (hSB : S ⊆ (boundaryComplex 3 K).space)
+    (hcompl : IsClosed ((boundaryComplex 3 K).space \ S)) :
+    ∃ (W : Set E) (ρ : E × ℝ → E), IsPolyhedron W ∧ W ⊆ K.space ∧
+      W ∈ 𝓝ˢ[K.space] S ∧ IsPLHomeomorphOn ρ (S ×ˢ Icc (0 : ℝ) 1) W ∧
+      (∀ x ∈ S, ρ (x, 0) = x) ∧ W ∩ (boundaryComplex 3 K).space = S ∧
+      MapsTo ρ (S ×ˢ Ioc (0 : ℝ) 1) (K.space \ (boundaryComplex 3 K).space) := by
+  obtain ⟨V, ρ, -, hVK, hVnhds, hρ, hbottom, -, hpositive⟩ := hK.exists_collar K
+  let B := boundaryComplex 3 K
+  let _ : Finite B.faces := (boundaryComplex_faces_finite 3 K).to_subtype
+  let W := ρ '' (S ×ˢ Icc (0 : ℝ) 1)
+  let T := ρ '' ((B.space \ S) ×ˢ Icc (0 : ℝ) 1)
+  have hprod : IsPolyhedron (S ×ˢ Icc (0 : ℝ) 1) :=
+    hS.prod (isPLBall_Icc (by norm_num : (0 : ℝ) < 1)).isPolyhedron
+  have hsub : S ×ˢ Icc (0 : ℝ) 1 ⊆ B.space ×ˢ Icc (0 : ℝ) 1 :=
+    prod_mono hSB Subset.rfl
+  have hρW : IsPLHomeomorphOn ρ (S ×ˢ Icc (0 : ℝ) 1) W := hρ.restrict hprod hsub
+  have hWV : W ⊆ V := (image_mono hsub).trans hρ.image_eq.subset
+  have hTclosed : IsClosed T := by
+    have hcompact : IsCompact (B.space \ S) :=
+      (isPolyhedron_space B).isCompact.of_isClosed_subset hcompl sdiff_subset
+    exact ((hcompact.prod isCompact_Icc).image_of_continuousOn
+      (hρ.isPiecewiseAffineOn.continuousOn.mono (prod_mono sdiff_subset Subset.rfl))).isClosed
+  have hST : Disjoint S T := by
+    apply disjoint_left.mpr
+    rintro x hx ⟨y, hy, hxy⟩
+    have heq : y = (x, 0) := hρ.bijOn.injOn ⟨hy.1.1, hy.2⟩
+      ⟨hSB hx, by norm_num, by norm_num⟩ (hxy.trans (hbottom x (hSB hx)).symm)
+    exact hy.1.2 ((congrArg Prod.fst heq).symm ▸ hx)
+  have hWnhds : W ∈ 𝓝ˢ[K.space] S := by
+    obtain ⟨O, hO, hBO, hOV⟩ := mem_nhdsSetWithin.mp hVnhds
+    refine mem_nhdsSetWithin.mpr ⟨O \ T, hO.sdiff hTclosed,
+      fun x hx => ⟨hBO (hSB hx), fun hxT => disjoint_left.mp hST hx hxT⟩, ?_⟩
+    rintro x ⟨hxO, hxK⟩
+    obtain ⟨y, hy, hxy⟩ := hρ.bijOn.surjOn (hOV ⟨hxO.1, hxK⟩)
+    have hyS : y.1 ∈ S := by
+      by_contra hyS
+      exact hxO.2 ⟨y, ⟨⟨hy.1, hyS⟩, hy.2⟩, hxy⟩
+    exact ⟨y, ⟨hyS, hy.2⟩, hxy⟩
+  refine ⟨W, ρ, hprod.image_of_isPiecewiseAffineOn hρW.isPiecewiseAffineOn hρW.bijOn.injOn,
+    hWV.trans hVK, hWnhds, hρW, fun x hx => hbottom x (hSB hx), ?_, ?_⟩
+  · apply Subset.antisymm
+    · rintro x ⟨⟨y, hy, hxy⟩, hxB⟩
+      have heq : y = (x, 0) := hρ.bijOn.injOn (hsub hy)
+        ⟨hxB, by norm_num, by norm_num⟩ (hxy.trans (hbottom x hxB).symm)
+      have hfst : y.1 = x := congrArg Prod.fst heq
+      exact hfst ▸ hy.1
+    · intro x hx
+      exact ⟨⟨(x, 0), ⟨hx, by norm_num, by norm_num⟩, hbottom x (hSB hx)⟩, hSB hx⟩
+  · intro x hx
+    exact hpositive ⟨hSB hx.1, hx.2⟩
+
+end DifferentialGeometry.Topology.PiecewiseLinear
+
+end
 
 open Set Topology
 
