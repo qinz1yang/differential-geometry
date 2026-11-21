@@ -8754,7 +8754,6 @@ public import DifferentialGeometry.Geometry.Comparison.RadialEuclideanPacking
 public import DifferentialGeometry.Geometry.Comparison.RadialHessian
 public import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
 public import DifferentialGeometry.Geometry.Comparison.RadialLength
-public import DifferentialGeometry.Geometry.Comparison.RadialTransport
 public import DifferentialGeometry.Geometry.Comparison.RankExclusionChart
 public import DifferentialGeometry.Geometry.Comparison.RankOneComparison
 public import DifferentialGeometry.Geometry.Comparison.RankThreeComparison
@@ -8999,7 +8998,6 @@ public import DifferentialGeometry.Geometry.Comparison.UniformImageCube
 public import DifferentialGeometry.Geometry.Comparison.UniformLocalVolumeCubes
 public import DifferentialGeometry.Geometry.Comparison.UniformPairedLift
 public import DifferentialGeometry.Geometry.Comparison.UniformPairedPerturbation
-public import DifferentialGeometry.Geometry.Comparison.UniformRadialDefect
 public import DifferentialGeometry.Geometry.Comparison.UniformRayComparison
 public import DifferentialGeometry.Geometry.Comparison.UniformSmallScaleNets
 public import DifferentialGeometry.Geometry.Comparison.UnitComparisonSegments
