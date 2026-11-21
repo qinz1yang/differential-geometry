@@ -8335,7 +8335,6 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalAntipoda
 public import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalPiDirections
 public import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalProperness
 public import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalTangentGeometry
-public import DifferentialGeometry.Geometry.Comparison.FiniteEuclideanComparison
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.ApproximatingHingeComparison
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.BufferedSmoothHinge
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FiniteCollarMargins
@@ -8606,7 +8605,6 @@ public import DifferentialGeometry.Geometry.Comparison.Nonnegative.ParallelVaria
 public import DifferentialGeometry.Geometry.Comparison.Nonnegative.RauchFocal
 public import DifferentialGeometry.Geometry.Comparison.Nonnegative.RauchParallel
 public import DifferentialGeometry.Geometry.Comparison.NonnegativeFiniteComparison
-public import DifferentialGeometry.Geometry.Comparison.NonnegativeSegmentLog
 public import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.BallBounds
 public import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.Basic
 public import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.CurvatureBounds
