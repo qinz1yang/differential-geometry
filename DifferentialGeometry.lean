@@ -11636,7 +11636,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.TerminalConstantRankFrontier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DeTurck.Pullback
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DeTurck.PullbackEvaluationChainRule
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.DeTurck.PullbackFlat
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.AncientCurvatureRank
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.AncientProduct
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.AncientRankOne
