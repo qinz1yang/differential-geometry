@@ -5,6 +5,7 @@ public import Mathlib.Algebra.Homology.Augment
 public import Mathlib.Algebra.Homology.EulerCharacteristic
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierCollaredStarCover
+public import DifferentialGeometry.Topology.Homology.CubeSphereGeneratorComputation
 public import DifferentialGeometry.Topology.Homology.LowDegreeHurewiczCubeBridge
 public import DifferentialGeometry.Topology.Homology.HurewiczLowDegreeFrontier
 
@@ -24,17 +25,9 @@ def RfsHurewiczFrontier (M : Type u) [TopologicalSpace M] : Prop :=
     DifferentialGeometry.Topology.SphereHurewiczTwoCanonical M ∧
       DifferentialGeometry.Topology.SphereHurewiczThreeCanonical M
 
-def cubeSphereCollapseClassIsUnit : Prop :=
-  DifferentialGeometry.Topology.IsSphereHomologyGenerator.{u} 2
-    DifferentialGeometry.Topology.cubeSphereFundamentalClass.{u}
-
-def squareSphereCollapseClassIsUnit : Prop :=
-  DifferentialGeometry.Topology.IsSphereHomologyGenerator.{u} 1
-    DifferentialGeometry.Topology.squareSphereFundamentalClass.{u}
-
 open DifferentialGeometry.Topology in
-theorem squareSphereCollapseClassIsUnit_iff_exists_relativeFunctional :
-    squareSphereCollapseClassIsUnit.{u} ↔
+theorem squareSphereCollapseIsGenerator_iff_exists_relativeFunctional :
+    SquareSphereCollapseIsGenerator.{u} ↔
       ∃ ψ : DifferentialGeometry.Topology.integralRelativeHomology 2
           DifferentialGeometry.Topology.liftedSphereBasepoint.{u} →ₗ[ℤ] ℤ,
         ψ (DifferentialGeometry.Topology.integralAbsoluteToRelative 2
@@ -52,19 +45,19 @@ theorem exists_isSphereHomologyGenerator_one_liftedHomotopySphere :
 variable {M : Type u} [TopologicalSpace M]
 
 theorem subsingleton_homotopyGroup_two_of_hurewiczFrontier (h : RfsHurewiczFrontier M)
-    (hdeg : cubeSphereCollapseClassIsUnit.{u}) :
+    (hdeg : DifferentialGeometry.Topology.CubeSphereCollapseIsGenerator.{u}) :
     ∀ q : M, Subsingleton (HomotopyGroup (Fin 2) M q) :=
   fun q => (DifferentialGeometry.Topology.rfs_homotopy_groups_of_sphereHurewiczCanonical
     q h.1 hdeg h.2.1 h.2.2).1
 
 theorem bijective_hurewiczThree_of_hurewiczFrontier (h : RfsHurewiczFrontier M)
-    (hdeg : cubeSphereCollapseClassIsUnit.{u}) (q : M) :
+    (hdeg : DifferentialGeometry.Topology.CubeSphereCollapseIsGenerator.{u}) (q : M) :
     Function.Bijective (Topology.hurewiczThree q) :=
   (DifferentialGeometry.Topology.rfs_homotopy_groups_of_sphereHurewiczCanonical
     q h.1 hdeg h.2.1 h.2.2).2
 
 theorem nonempty_mulEquiv_homotopyGroup_three_of_hurewiczFrontier (h : RfsHurewiczFrontier M)
-    (hdeg : cubeSphereCollapseClassIsUnit.{u}) (q : M) :
+    (hdeg : DifferentialGeometry.Topology.CubeSphereCollapseIsGenerator.{u}) (q : M) :
     Nonempty (HomotopyGroup (Fin 3) M q ≃* Multiplicative (Topology.IntegralHomology M 3)) :=
   ⟨MulEquiv.ofBijective (Topology.hurewiczThreeHom q)
     (bijective_hurewiczThree_of_hurewiczFrontier h hdeg q)⟩
@@ -85,7 +78,8 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M]
 
 theorem rfs_homotopy_groups_of_hurewiczFrontier (h : RfsHurewiczFrontier M)
-    (hdeg : cubeSphereCollapseClassIsUnit.{u}) (o : TangentOrientationSection M) (q : M) :
+    (hdeg : DifferentialGeometry.Topology.CubeSphereCollapseIsGenerator.{u})
+    (o : TangentOrientationSection M) (q : M) :
     Subsingleton (HomotopyGroup (Fin 2) M q) ∧ Function.Bijective (Topology.hurewiczThree q) := by
   let _ := o
   exact DifferentialGeometry.Topology.rfs_homotopy_groups_of_sphereHurewiczCanonical
