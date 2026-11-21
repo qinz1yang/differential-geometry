@@ -16941,7 +16941,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Metr
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MetricCutCapScalarLower
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MetricCutCapVolumeDebit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MetricEvent
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MetricEventOn
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MiddleSphereSliceEmbedding
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MiddleSphereSliceSmoothEmbedding
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckAlternativesLocalPullCompact
