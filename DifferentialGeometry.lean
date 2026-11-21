@@ -9806,7 +9806,6 @@ public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Exter
 public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Hom
 public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Mixed
 public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Multilinear
-public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Parallel
 public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.SelfAdjoint
 public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Subbundle
 public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.CovariantCompatibility
