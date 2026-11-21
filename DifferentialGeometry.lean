@@ -16139,7 +16139,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MetricCutCapEvent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MinNonconjugacy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MinPrefix
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MinUnique
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MinVector
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MinVectorCompact
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MinVectorCompactComplete
