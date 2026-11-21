@@ -7991,6 +7991,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.E
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Basic
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Ordered
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.Defs
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.VolumeComparison
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.VolumeOverlap
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CurvatureOperatorStability

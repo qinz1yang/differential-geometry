@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Calculus.Compactness.DiagonalSubsequence
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Ordered
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Sequence.Defs
 
 @[expose] public section
 
@@ -25,13 +26,6 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable [I.Boundaryless]
 variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-
-noncomputable def seqCenter (hd : InjectivityRadiusDecay (I := I) X) (D : Real)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k)) (k α : Nat) :
-    Option ((X.obj k).M) :=
-  letI : MetricSpace (X.obj k).M := (P k).ms
-  haveI : ProperSpace (X.obj k).M := (P k).proper
-  Metric.OrderedNet.netCenter (X.obj k).basepoint (hd.lambda D) (hd.lambda_continuous D) α
 
 @[simp] theorem seqCenter_zero (hd : InjectivityRadiusDecay (I := I) X) (D : Real)
     (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k)) (k : Nat) :
@@ -69,12 +63,6 @@ theorem seqCenter_edist_ge (hd : InjectivityRadiusDecay (I := I) X) {D : Real} (
   rw [(P k).realizes c (X.obj k).basepoint]
   exact ENNReal.ofReal_le_ofReal (seqCenter_dist_ge hd hD P k hα hc)
 
-noncomputable def seqRadius (hd : InjectivityRadiusDecay (I := I) X) (D : Real)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k)) (k α : Nat) : Real :=
-  letI : MetricSpace (X.obj k).M := (P k).ms
-  haveI : ProperSpace (X.obj k).M := (P k).proper
-  Metric.OrderedNet.netRadius (X.obj k).basepoint (hd.lambda D) (hd.lambda_continuous D) α
-
 theorem seqRadius_mem (hd : InjectivityRadiusDecay (I := I) X) {D : Real} (hD : 0 < D)
     (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k)) (k α : Nat) :
     seqRadius hd D P k α ∈ Set.Icc (0 : Real) (2 * hd.lambda D 0 * (α : Real)) := by
@@ -102,37 +90,7 @@ theorem seqCenter_mu_hasInj (hd : InjectivityRadiusDecay (I := I) X)
   rw [← hr]
   exact (seqRadius_mem hd hD P k α).2
 
-structure NetLimitData (hd : InjectivityRadiusDecay (I := I) X) (D : Real)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k)) where
-  φ : Nat → Nat
-  φ_mono : StrictMono φ
-  alive : Nat → Bool
-  alive_eventually : ∀ α : Nat,
-    ∀ᶠ k in atTop, (seqCenter hd D P (φ k) α).isSome = alive α
-  rInf : Nat → Real
-  rInf_mem : ∀ α : Nat, rInf α ∈ Set.Icc (0 : Real) (2 * hd.lambda D 0 * (α : Real))
-  tendsto : ∀ α : Nat,
-    Tendsto (fun k => seqRadius hd D P (φ k) α) atTop (𝓝 (rInf α))
-
 namespace NetLimitData
-
-def subseq {hd : InjectivityRadiusDecay (I := I) X} {D : Real}
-    {P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k)}
-    (L : NetLimitData hd D P) {ψ : Nat -> Nat} (hψ : StrictMono ψ) :
-    NetLimitData hd D P where
-  φ := L.φ ∘ ψ
-  φ_mono := L.φ_mono.comp hψ
-  alive := L.alive
-  alive_eventually := by
-    intro α
-    exact hψ.tendsto_atTop.eventually (L.alive_eventually α)
-  rInf := L.rInf
-  rInf_mem := L.rInf_mem
-  tendsto := by
-    intro α
-    change Tendsto ((fun k => seqRadius hd D P (L.φ k) α) ∘ ψ)
-      atTop (nhds (L.rInf α))
-    exact (L.tendsto α).comp hψ.tendsto_atTop
 
 @[simp] theorem subseq_phi {hd : InjectivityRadiusDecay (I := I) X} {D : Real}
     {P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k)}
@@ -173,11 +131,6 @@ theorem NetLimitData.lambda_window (hd : InjectivityRadiusDecay (I := I) X) {D :
     (Ioo_mem_nhds (by linarith : hd.lambda D (L.rInf α) / 2 < hd.lambda D (L.rInf α))
       (by linarith : hd.lambda D (L.rInf α) < 2 * hd.lambda D (L.rInf α)))
   exact hmem.mono fun k hk => ⟨hk.1.le, hk.2.le⟩
-
-noncomputable def NetLimitData.lamInf {hd : InjectivityRadiusDecay (I := I) X} {D : Real}
-    {P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k)} (L : NetLimitData hd D P)
-    (α : Nat) : Real :=
-  hd.lambda D (L.rInf α)
 
 @[simp] theorem NetLimitData.subseq_lamInf {hd : InjectivityRadiusDecay (I := I) X}
     {D : Real} {P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k)}
@@ -310,14 +263,6 @@ theorem NetLimitData.inner_cover (hd : InjectivityRadiusDecay (I := I) X) {D : R
           (letI : MetricSpace (X.obj (L.φ k)).M := (P (L.φ k)).ms
            dist p c < 3 * L.lamInf γ) :=
   L.scaled_cover hd hD P hre pb r 3 (by norm_num)
-
-def BInter (hd : InjectivityRadiusDecay (I := I) X) (D : Real)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k)) (lamInf : Nat → Real)
-    (α β k : Nat) : Prop :=
-  ∃ x y : (X.obj k).M,
-    seqCenter hd D P k α = some x ∧ seqCenter hd D P k β = some y ∧
-    (letI : MetricSpace (X.obj k).M := (P k).ms
-     ¬ Disjoint (Metric.ball x (5 * lamInf α)) (Metric.ball y (5 * lamInf β)))
 
 protected theorem BInter.symm (hd : InjectivityRadiusDecay (I := I) X) (D : Real)
     (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k)) (lamInf : Nat → Real)
