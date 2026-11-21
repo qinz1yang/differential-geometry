@@ -13,7 +13,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.BallChart
 
 theorem nonempty_interior {M : Type*} [TopologicalSpace M]
-    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M] [T2Space M]
+    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [T2Space M]
     (c : BallChart 3 (𝓡 3) M) :
     Nonempty c.interior := by
   classical

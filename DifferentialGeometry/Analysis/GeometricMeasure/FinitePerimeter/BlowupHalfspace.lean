@@ -758,7 +758,7 @@ private theorem density_estimates : ∀ (n : ℕ) (U E : Set (EuclideanSpace ℝ
   have hsub : Metric.ball x ρ ⊆ U := (Metric.ball_subset_ball hρ.2.le).trans hball
   rw [← inter_eq_right.2 hsub, ← sdiff_inter_right_comm]
   exact hlowC ρ hρ
-private theorem abs_indicator_one_sub_indicator_one {E : Type*} [MeasurableSpace E]
+private theorem abs_indicator_one_sub_indicator_one {E : Type*}
     (A F : Set E) (y : E) :
     |A.indicator (1 : E → ℝ) y - F.indicator (1 : E → ℝ) y| =
       (symmDiff A F).indicator (fun _ ↦ (1 : ℝ)) y := by
