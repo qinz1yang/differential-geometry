@@ -104,7 +104,7 @@ end Metric
 namespace DifferentialGeometry.Analysis.Convex
 
 theorem supportFunction_preimage_eq_mul_sq_supportFunction (L : E →ₗ[ℝ] F) {c : ℝ}
-    (_hc : 0 ≤ c) (hL : ∀ x, ‖x‖ = c * ‖L x‖) (C : Set F)
+    (hL : ∀ x, ‖x‖ = c * ‖L x‖) (C : Set F)
     (hsurj : ∀ z ∈ C, ∃ y : E, L y = z) (ν : E) (hCne : C.Nonempty)
     (hCbdd : BddAbove {r : ℝ | ∃ z ∈ C, r = inner ℝ (L ν) z}) :
     supportFunction (L ⁻¹' C) ν = c ^ 2 * supportFunction C (L ν) := by

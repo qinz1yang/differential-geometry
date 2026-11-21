@@ -619,7 +619,7 @@ theorem fiberHamiltonIveySupport_eq_sSup
     rw [hLa]
     exact hνm
   have hsup := supportFunction_preimage_eq_mul_sq_supportFunction L (c := 2)
-    (by norm_num) hL S hsurj a (nonempty_hamiltonIveyConvexMatrixRegionEuclidean hK hτ) hνL
+    hL S hsurj a (nonempty_hamiltonIveyConvexMatrixRegionEuclidean hK hτ) hνL
   have hEq := hamiltonIveyConvexMatrixRegionSupportEuclidean_eq_supportFunction_of_finiteSupportDirections
     hK hτ mν hνm
   have hsupp : fiberHamiltonIveySupport basisAt K τ x ν = 4 * supportFunction S mν := by
