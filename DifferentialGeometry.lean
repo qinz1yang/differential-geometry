@@ -192,6 +192,7 @@ public import DifferentialGeometry.Analysis.Calculus.CurveSubdivision
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.Adjustment
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.AnnularCutoffComp
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.Ball
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Ball.Defs
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.BallExhaustion
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.BallRadialFunction
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.Basic
