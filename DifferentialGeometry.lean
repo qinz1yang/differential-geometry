@@ -4361,8 +4361,6 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DifferentiatedEquation
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Composition
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Density
-public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.EulerLagrange
-public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Existence
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.HarmonicMinimizer
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.HarmonicRegularity
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Integrability
