@@ -20,10 +20,6 @@ def compL2Sq {r : ℕ} (T : (Fin r → Idx) → Real) : Real :=
   ∑ idx : Fin r → Idx, (T idx) ^ 2
 
 omit [DecidableEq Idx] in
-theorem compL2Sq_nonneg {r : ℕ} (T : (Fin r → Idx) → Real) : 0 ≤ compL2Sq T :=
-  Finset.sum_nonneg fun _ _ => sq_nonneg _
-
-omit [DecidableEq Idx] in
 private theorem sum_snoc_split {p : ℕ} (F : (Fin (p + 1) → Idx) → Real) :
     (∑ f : Fin (p + 1) → Idx, F f) =
       ∑ g : Fin p → Idx, ∑ c : Idx, F (Fin.snoc g c) := by
@@ -105,7 +101,7 @@ theorem compL2_nonneg {r : ℕ} (T : (Fin r → Idx) → Real) : 0 ≤ compL2 T 
 
 omit [DecidableEq Idx] in
 theorem compL2_sq {r : ℕ} (T : (Fin r → Idx) → Real) : compL2 T ^ 2 = compL2Sq T := by
-  rw [compL2, Real.sq_sqrt (compL2Sq_nonneg T)]
+  rw [compL2, Real.sq_sqrt (by simpa only [compL2Sq] using Finset.sum_nonneg (fun _ _ => sq_nonneg _))]
 
 omit [DecidableEq Idx] in
 theorem compL2Sq_comp_equiv {r r' : ℕ} (T : (Fin r → Idx) → Real) (e : Fin r ≃ Fin r') :
@@ -130,7 +126,7 @@ omit [DecidableEq Idx] in
 theorem compL2_contrTail_le {p q : ℕ}
     (A : (Fin (p + 1) → Idx) → Real) (B : (Fin (q + 1) → Idx) → Real) :
     compL2 (contrTail A B) ≤ compL2 A * compL2 B := by
-  rw [compL2, compL2, compL2, ← Real.sqrt_mul (compL2Sq_nonneg A)]
+  rw [compL2, compL2, compL2, ← Real.sqrt_mul (by simpa only [compL2Sq] using Finset.sum_nonneg (fun _ _ => sq_nonneg _))]
   exact Real.sqrt_le_sqrt (compL2Sq_contrTail_le A B)
 
 omit [DecidableEq Idx] in
@@ -145,7 +141,7 @@ theorem compL2_add_le {r : ℕ} (T U : (Fin r → Idx) → Real) :
       _ ≤ Real.sqrt (compL2Sq T * compL2Sq U) :=
             Real.sqrt_le_sqrt
               (Finset.sum_mul_sq_le_sq_mul_sq Finset.univ (fun idx => T idx) (fun idx => U idx))
-      _ = compL2 T * compL2 U := by rw [compL2, compL2, Real.sqrt_mul (compL2Sq_nonneg T)]
+      _ = compL2 T * compL2 U := by rw [compL2, compL2, Real.sqrt_mul (by simpa only [compL2Sq] using Finset.sum_nonneg (fun _ _ => sq_nonneg _))]
   have hsq : compL2Sq (fun idx => T idx + U idx) ≤ (compL2 T + compL2 U) ^ 2 := by
     have hexp : compL2Sq (fun idx => T idx + U idx)
         = compL2Sq T + 2 * (∑ idx : Fin r → Idx, T idx * U idx) + compL2Sq U := by
