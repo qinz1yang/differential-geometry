@@ -1,10 +1,14 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimFibreSmoothTypeApplications
-public import DifferentialGeometry.Geometry.Fibration.SlimSlabs
-public import DifferentialGeometry.Geometry.Fibration.CircleSlimRatioSets
 public import DifferentialGeometry.Analysis.NormedSpace.LinearPerturbation
-public import DifferentialGeometry.Geometry.Fibration.StageChainSlimImage.Defs
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithCircleAndZeroModel
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimFibreSmoothTypeApplications
+public import DifferentialGeometry.Geometry.Fibration.CircleSlimRatioSets
+public import DifferentialGeometry.Geometry.Fibration.GlobalBlockMap
+public import DifferentialGeometry.Geometry.Fibration.SlimSlabs
+public import DifferentialGeometry.Geometry.Fibration.StageChain
+public import DifferentialGeometry.Geometry.Fibration.StageTargets
+public import DifferentialGeometry.Geometry.Metric.BlockMap
 
 @[expose] public section
 
@@ -32,6 +36,29 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
+
+section
+
+def slimSlabCover (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
+    Lmax τ γ δ εr e T V) : Set X :=
+  ⋃ i : P.toLocalChartFamily.slim.finite_centres.toFinset,
+    {p | p ∈ ball i.1 (10 ^ 6 * Δ * ρ i.1) ∧
+      |(P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p| ≤ 35 / 10 * 10 ^ 5 * Δ}
+
+namespace StageChain
+
+variable {P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+    T V}
+  {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
+
+def slimSlabImage (C : StageChain P Kj Ξ Γ S eg c cw) :
+    Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :=
+  (fun p => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.E p)) ''
+    slimSlabCover P
+
+end StageChain
+
+end
 
 theorem isOpen_slimRatio (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b'
     s' ε γc βc Lmax τ γ δ εr e T V) : IsOpen (slimRatio P) := by

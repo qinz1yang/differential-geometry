@@ -11102,7 +11102,6 @@ public import DifferentialGeometry.Geometry.Fibration.StageChainSlimEndFace
 public import DifferentialGeometry.Geometry.Fibration.StageChainSlimFibres
 public import DifferentialGeometry.Geometry.Fibration.StageChainSlimFullRow
 public import DifferentialGeometry.Geometry.Fibration.StageChainSlimImage
-public import DifferentialGeometry.Geometry.Fibration.StageChainSlimImage.Defs
 public import DifferentialGeometry.Geometry.Fibration.StageChainSlimPiece
 public import DifferentialGeometry.Geometry.Fibration.StageChainSlimPieceFaces
 public import DifferentialGeometry.Geometry.Fibration.StageChainSlimZeroFaces
