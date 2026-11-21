@@ -8343,11 +8343,8 @@ public import DifferentialGeometry.Geometry.Comparison.Convexity.Balls
 public import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
 public import DifferentialGeometry.Geometry.Comparison.CradleComparison
 public import DifferentialGeometry.Geometry.Comparison.CradleEnlargementThreeFifths
-public import DifferentialGeometry.Geometry.Comparison.CradleIterationThreeFifths
 public import DifferentialGeometry.Geometry.Comparison.CradleSequence
-public import DifferentialGeometry.Geometry.Comparison.CradleSequenceThreeFifths
 public import DifferentialGeometry.Geometry.Comparison.CradleSideLimit
-public import DifferentialGeometry.Geometry.Comparison.CradleSideLimitThreeFifths
 public import DifferentialGeometry.Geometry.Comparison.CradleSmallHinges
 public import DifferentialGeometry.Geometry.Comparison.CrossingLineCoordinates
 public import DifferentialGeometry.Geometry.Comparison.CurvatureRadius
@@ -8628,7 +8625,6 @@ public import DifferentialGeometry.Geometry.Comparison.Geodesic.DistanceBound
 public import DifferentialGeometry.Geometry.Comparison.GeodesicAngle
 public import DifferentialGeometry.Geometry.Comparison.GeodesicAngle.Defs
 public import DifferentialGeometry.Geometry.Comparison.GeometricCradleStep
-public import DifferentialGeometry.Geometry.Comparison.GeometricCradleStepThreeFifths
 public import DifferentialGeometry.Geometry.Comparison.GeometricLimitNoncollapsing
 public import DifferentialGeometry.Geometry.Comparison.GermAngle
 public import DifferentialGeometry.Geometry.Comparison.GermAngleTriangle
@@ -8658,7 +8654,6 @@ public import DifferentialGeometry.Geometry.Comparison.Hinge.NearestDirections
 public import DifferentialGeometry.Geometry.Comparison.HingeDirections
 public import DifferentialGeometry.Geometry.Comparison.HingeLinearEstimate
 public import DifferentialGeometry.Geometry.Comparison.HingeModel
-public import DifferentialGeometry.Geometry.Comparison.HingeOfGerms
 public import DifferentialGeometry.Geometry.Comparison.HingeSuccessor
 public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Basic
 public import DifferentialGeometry.Geometry.Comparison.HopfRinow.ChartVelocityConvergence
