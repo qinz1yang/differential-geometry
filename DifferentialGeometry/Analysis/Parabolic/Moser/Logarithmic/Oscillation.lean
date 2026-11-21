@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Parabolic.Moser.Logarithmic.Oscillation.Defs
 public import DifferentialGeometry.Analysis.Parabolic.Moser.Logarithmic.Energy
 public import DifferentialGeometry.Analysis.Integration.Integral.WeightedVariance
 
@@ -26,37 +27,6 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 variable [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
-
-def cutoffMass {g : SmoothRiemannianMetric I M} (cutoff : SmoothScalar g) : ℝ :=
-  ∫ x, cutoff.toFun x ^ 2 ∂(riemannianVolumeMeasure (I := I) (M := M) g)
-
-def localizedAverage {g : SmoothRiemannianMetric I M}
-    (cutoff u : SmoothScalar g) : ℝ :=
-  localizedIntegral (I := I) (M := M) cutoff u /
-    cutoffMass (I := I) (M := M) cutoff
-
-def localizedL2Deviation {g : SmoothRiemannianMetric I M}
-    (cutoff u : SmoothScalar g) (center : ℝ) : ℝ :=
-  ∫ x, cutoff.toFun x ^ 2 * (u.toFun x - center) ^ 2
-    ∂(riemannianVolumeMeasure (I := I) (M := M) g)
-
-def localizedL2Oscillation {g : SmoothRiemannianMetric I M}
-    (cutoff u : SmoothScalar g) : ℝ :=
-  localizedL2Deviation (I := I) (M := M) cutoff u
-    (localizedAverage (I := I) (M := M) cutoff u)
-
-def HasLocalizedPoincare (g : SmoothRiemannianMetric I M)
-    (averagingCutoff energyCutoff : SmoothScalar g) (C : ℝ) : Prop :=
-  ∀ u : SmoothScalar g,
-    localizedL2Oscillation (I := I) (M := M) averagingCutoff u ≤
-      C * localizedDirichletEnergy (I := I) (M := M) energyCutoff u
-
-def HasLocalizedPoincareAtAverage (g : SmoothRiemannianMetric I M)
-    (deviationCutoff averagingCutoff : SmoothScalar g) (C : ℝ) : Prop :=
-  ∀ u : SmoothScalar g,
-    localizedL2Deviation (I := I) (M := M) deviationCutoff u
-        (localizedAverage (I := I) (M := M) averagingCutoff u) ≤
-      C * localizedDirichletEnergy (I := I) (M := M) averagingCutoff u
 
 omit [I.Boundaryless] [CompactSpace M] in
 theorem cutoff_mass_nonneg {g : SmoothRiemannianMetric I M}

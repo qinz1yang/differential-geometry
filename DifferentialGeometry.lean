@@ -3941,6 +3941,7 @@ public import DifferentialGeometry.Analysis.Parabolic.Moser.FixedMetric.WeakHarn
 public import DifferentialGeometry.Analysis.Parabolic.Moser.Logarithmic.Crossover
 public import DifferentialGeometry.Analysis.Parabolic.Moser.Logarithmic.Energy
 public import DifferentialGeometry.Analysis.Parabolic.Moser.Logarithmic.Oscillation
+public import DifferentialGeometry.Analysis.Parabolic.Moser.Logarithmic.Oscillation.Defs
 public import DifferentialGeometry.Analysis.Parabolic.Moser.Logarithmic.Tail
 public import DifferentialGeometry.Analysis.Parabolic.Moser.Spacetime.Measure
 public import DifferentialGeometry.Analysis.Parabolic.Moser.Spacetime.Supremum

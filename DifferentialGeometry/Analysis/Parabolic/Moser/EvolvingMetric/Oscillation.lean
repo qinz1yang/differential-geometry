@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Analysis.Parabolic.Energy.EvolvingCaccioppoli
-public import DifferentialGeometry.Analysis.Parabolic.Moser.Logarithmic.Oscillation
+public import DifferentialGeometry.Analysis.Parabolic.Moser.Logarithmic.Energy
+public import DifferentialGeometry.Analysis.Parabolic.Moser.Logarithmic.Oscillation.Defs
 public import DifferentialGeometry.Analysis.Integration.Measure.ParametricAverage
 public import DifferentialGeometry.Analysis.Integration.Measure.WeightedL2
 public import Mathlib.Algebra.Ring.IsFormallyReal
