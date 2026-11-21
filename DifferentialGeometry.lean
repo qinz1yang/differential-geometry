@@ -8361,7 +8361,6 @@ public import DifferentialGeometry.Geometry.Comparison.CrossingLineCoordinates
 public import DifferentialGeometry.Geometry.Comparison.CurvatureRadius
 public import DifferentialGeometry.Geometry.Comparison.CurvatureRescaling
 public import DifferentialGeometry.Geometry.Comparison.CurvatureWeakening
-public import DifferentialGeometry.Geometry.Comparison.DenseAngularFrames
 public import DifferentialGeometry.Geometry.Comparison.DenseEuclideanTangents
 public import DifferentialGeometry.Geometry.Comparison.DiameterCircleCoordinate
 public import DifferentialGeometry.Geometry.Comparison.DiameterCircleIsometry
@@ -8648,7 +8647,6 @@ public import DifferentialGeometry.Geometry.Comparison.GlobalOneDimensionalModel
 public import DifferentialGeometry.Geometry.Comparison.GlobalPolynomialCovering
 public import DifferentialGeometry.Geometry.Comparison.GlobalSphericalComparison
 public import DifferentialGeometry.Geometry.Comparison.GlobalSphericalDirections
-public import DifferentialGeometry.Geometry.Comparison.GlobalTangentDimension
 public import DifferentialGeometry.Geometry.Comparison.GoodAnnulusConeScaleRiemannianApplications
 public import DifferentialGeometry.Geometry.Comparison.GradientLipschitz
 public import DifferentialGeometry.Geometry.Comparison.GreatestTangentRank
@@ -8788,7 +8786,6 @@ public import DifferentialGeometry.Geometry.Comparison.OrthogonalLineSplitting
 public import DifferentialGeometry.Geometry.Comparison.OutwardPrefixCalibration
 public import DifferentialGeometry.Geometry.Comparison.PairedAngleAnchors
 public import DifferentialGeometry.Geometry.Comparison.PairedAngleComparison
-public import DifferentialGeometry.Geometry.Comparison.PairedAngleDirections
 public import DifferentialGeometry.Geometry.Comparison.PairedAngleExtension
 public import DifferentialGeometry.Geometry.Comparison.PairedAngleLocalization
 public import DifferentialGeometry.Geometry.Comparison.PairedAnglePerturbation
