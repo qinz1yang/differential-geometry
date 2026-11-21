@@ -16789,7 +16789,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Compactness.L
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Compactness.Limits.TracedRegionSeedVolumeLowerBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Compactness.Limits.TracedSeedVolumeLowerBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.BaseHornMetricEvent
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.CommonScaleHornNecks
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.CompactEventExtinction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.CompactTerminalCutoffRecord
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.CompactTerminalHistory
