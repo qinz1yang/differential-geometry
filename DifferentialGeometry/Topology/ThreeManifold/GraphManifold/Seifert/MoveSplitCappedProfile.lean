@@ -6,6 +6,7 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 public import DifferentialGeometry.Topology.Manifold.ChartDisk.Construction
 public import DifferentialGeometry.Analysis.Calculus.SmoothSign
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedProfile.Defs
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.RingTheory.Etale.Weakly
 public import Mathlib.RingTheory.Flat.TorsionFree
@@ -138,8 +139,6 @@ open DifferentialGeometry.Topology.Manifold
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
 
-def smoothSign (x : ℝ) : ℝ := 2 * Real.smoothTransition (x + 1 / 2) - 1
-
 theorem contDiff_smoothSign : ContDiff ℝ ∞ smoothSign :=
   (contDiff_const.mul (Real.smoothTransition.contDiff.comp
     (contDiff_id.add contDiff_const))).sub contDiff_const
@@ -196,8 +195,6 @@ theorem hasDerivAt_smoothSign (x : ℝ) :
     simp [smoothSign]
   · ring
 
-def latRadius (x : ℝ) : ℝ := Real.sqrt (1 - x ^ 2)
-
 theorem latRadius_pos {x : ℝ} (hx : |x| < 1) : 0 < latRadius x := by
   apply Real.sqrt_pos.mpr
   have : x ^ 2 < 1 := by
@@ -236,12 +233,6 @@ theorem contDiffAt_latRadius {x : ℝ} (hx : |x| < 1) : ContDiffAt ℝ ∞ latRa
     rw [latRadius, Real.sqrt_pos] at this
     exact this.ne'
   exact (contDiffAt_const.sub (contDiffAt_id.pow 2)).sqrt h
-
-def seamHeight (x : ℝ) : ℝ := 4 * latRadius x - 2
-
-def hostRadius (l : ℕ) (r : ℝ) : ℝ := if l = 0 then 3 - r / 4 else 4 / (2 + r)
-
-def hostRadiusDeriv (l : ℕ) (r : ℝ) : ℝ := if l = 0 then -(1 / 4) else -4 / (2 + r) ^ 2
 
 theorem hostRadius_pos (l : ℕ) {r : ℝ} (hr : -2 < r) (hr' : r < 12) : 0 < hostRadius l r := by
   unfold hostRadius
@@ -287,12 +278,6 @@ theorem seamHeight_le (x : ℝ) : seamHeight x ≤ 2 := by
   have := latRadius_le_one x
   unfold seamHeight
   linarith
-
-def bandHeight (l : ℕ) (x : ℝ) : ℝ := smoothSign x * hostRadius l (seamHeight x)
-
-def bandHeightDeriv (l : ℕ) (x : ℝ) : ℝ :=
-  2 * deriv Real.smoothTransition (x + 1 / 2) * hostRadius l (seamHeight x) +
-    smoothSign x * (hostRadiusDeriv l (seamHeight x) * (4 * (-x / latRadius x)))
 
 theorem hasDerivAt_bandHeight (l : ℕ) {x : ℝ} (hx : |x| < 1) :
     HasDerivAt (bandHeight l) (bandHeightDeriv l x) x := by
@@ -379,10 +364,6 @@ theorem isLocalDiffeomorphAt_bandHeight (l : ℕ) {x : ℝ} (hx : |x| < 1) :
     ext
     simp [A, ContinuousLinearEquiv.unitsEquivAut_apply]
 
-def tubeSlope : ℝ := 1 / 1000
-
-def angleScale (h : ℝ) : ℝ := Real.sqrt (1 + (tubeSlope * h) ^ 2)
-
 theorem angleScale_pos (h : ℝ) : 0 < angleScale h :=
   Real.sqrt_pos.mpr (by positivity)
 
@@ -400,8 +381,6 @@ theorem angleScale_le (h : ℝ) : angleScale h ≤ 1 + (tubeSlope * h) ^ 2 := by
 theorem abs_tubeSlope_mul_lt {h : ℝ} (hh : |h| < 3) : |tubeSlope * h| < 3 / 1000 := by
   rw [abs_mul, tubeSlope, abs_of_pos (by norm_num : (0 : ℝ) < 1 / 1000)]
   linarith
-
-def hostTheta (h : ℝ) : ℝ := Real.pi / 2 + Real.arctan (tubeSlope * h)
 
 theorem cos_hostTheta (h : ℝ) : Real.cos (hostTheta h) = -(tubeSlope * h) / angleScale h := by
   rw [hostTheta, add_comm, Real.cos_add_pi_div_two, Real.sin_arctan, angleScale, neg_div]
@@ -422,10 +401,6 @@ theorem exp_neg_hostTheta (h : ℝ) :
   rw [Complex.exp_mul_I, ← Complex.ofReal_cos, ← Complex.ofReal_sin, Real.cos_neg,
     Real.sin_neg, cos_hostTheta, sin_hostTheta]
   apply Complex.ext <;> simp
-
-def stripBump (Y : ℝ) : ℝ := 1 - Real.smoothTransition ((4 * Y ^ 2 - 1) / 3)
-
-def stripWidth (Y : ℝ) : ℝ := Real.sqrt (Y ^ 2 + stripBump Y)
 
 theorem stripBump_nonneg (Y : ℝ) : 0 ≤ stripBump Y := by
   have := Real.smoothTransition.le_one ((4 * Y ^ 2 - 1) / 3)
@@ -479,11 +454,6 @@ theorem contDiff_stripWidth : ContDiff ℝ ∞ stripWidth := by
   exact ((contDiffAt_id.pow 2).add contDiff_stripBump.contDiffAt).sqrt
     (stripWidth_sq_pos Y).ne'
 
-def stripCenter (l : Fin 3) : ℝ := if l.val = 1 then -(1 / 4) else if l.val = 2 then 1 / 4 else 0
-
-def strip (l : Fin 3) (q : ℝ × ℝ) : ℂ :=
-  ⟨-(tubeSlope * q.2) * stripWidth q.1 + stripCenter l * stripBump q.1, q.1⟩
-
 theorem strip_top (l : Fin 3) {R h : ℝ} (hR : angleScale h ≤ R) :
     strip l (R / angleScale h, h) = (R : ℂ) * Complex.exp ((hostTheta h : ℂ) * Complex.I) := by
   have hs := angleScale_pos h
@@ -515,9 +485,6 @@ theorem strip_bot (l : Fin 3) {R h : ℝ} (hR : angleScale h ≤ R) :
   · simp only [strip, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im]
     ring
 
-def hostChart (l : Fin 3) (w : ℂ) : ℂ :=
-  if l.val = 0 then w else (planarCenter 3 l : ℂ) + w⁻¹
-
 theorem hostChart_collar (l : Fin 3) (t : Circle) {r : ℝ} (hr : -2 < r) :
     hostChart l ((hostRadius l.val r : ℂ) * t) = planarCollarFormula 3 l ((t : ℂ), r) := by
   unfold hostChart hostRadius planarCollarFormula
@@ -537,9 +504,6 @@ theorem hostChart_collar (l : Fin 3) (t : Circle) {r : ℝ} (hr : -2 < r) :
     push_cast
     field_simp
     ring
-
-def pantsInterior : Set ℂ :=
-  {z | ‖z‖ < 3 ∧ 1 / 2 < ‖z - ((3 / 2 : ℝ) : ℂ)‖ ∧ 1 / 2 < ‖z + ((3 / 2 : ℝ) : ℂ)‖}
 
 theorem isOpen_pantsInterior : IsOpen pantsInterior :=
   (isOpen_lt continuous_norm continuous_const).inter
