@@ -21438,6 +21438,7 @@ public import DifferentialGeometry.Geometry.Operator.Laplacian.Trace
 public import DifferentialGeometry.Geometry.Operator.Laplacian.UpperSupportDrift
 public import DifferentialGeometry.Geometry.Operator.Laplacian.Viscosity
 public import DifferentialGeometry.Geometry.Operator.Laplacian.VossWeylFormula
+public import DifferentialGeometry.Geometry.Operator.Laplacian.VossWeylFormula.Defs
 public import DifferentialGeometry.Geometry.Operator.LaplacianExponential
 public import DifferentialGeometry.Geometry.Operator.LaplacianLinearity
 public import DifferentialGeometry.Geometry.Operator.LaplacianRegularity

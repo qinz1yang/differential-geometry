@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
+public import DifferentialGeometry.Geometry.Operator.Laplacian.VossWeylFormula.Defs
 
 @[expose] public section
 
@@ -20,10 +21,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 open DifferentialGeometry.Integral.Measure
-
-def chartInvGramOnE (g : SmoothRiemannianMetric I M) (α : M)
-    (i j : Fin (Module.finrank ℝ E)) : E → ℝ :=
-  fun y => chartInvGramMatrix (I := I) g α ((extChartAt I α).symm y) i j
 
 @[simp] lemma chartInvGramOnE_def
     (g : SmoothRiemannianMetric I M) (α : M)
@@ -46,13 +43,6 @@ lemma chartInvGramOnE_posDef
   change (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α ((extChartAt I α).symm y))⁻¹.PosDef
   exact hpos.inv
 
-def gradChartCoeffOnE (g : SmoothRiemannianMetric I M) (α : M) (f : M → ℝ)
-    (i : Fin (Module.finrank ℝ E)) : E → ℝ :=
-  fun y =>
-    ∑ j : Fin (Module.finrank ℝ E),
-      chartInvGramOnE (I := I) g α i j y *
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α f) y
-
 @[simp] lemma gradChartCoeffOnE_def
     (g : SmoothRiemannianMetric I M) (α : M) (f : M → ℝ)
     (i : Fin (Module.finrank ℝ E)) (y : E) :
@@ -61,25 +51,12 @@ def gradChartCoeffOnE (g : SmoothRiemannianMetric I M) (α : M) (f : M → ℝ)
         chartInvGramOnE (I := I) g α i j y *
           DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α f) y := rfl
 
-def chartVossWeylIntegrand (g : SmoothRiemannianMetric I M) (α : M) (f : M → ℝ)
-    (i : Fin (Module.finrank ℝ E)) : E → ℝ :=
-  fun y =>
-    gradChartCoeffOnE (I := I) g α f i y * chartDensityOnE (I := I) g α y
-
 @[simp] lemma chartVossWeylIntegrand_def
     (g : SmoothRiemannianMetric I M) (α : M) (f : M → ℝ)
     (i : Fin (Module.finrank ℝ E)) (y : E) :
     chartVossWeylIntegrand (I := I) g α f i y =
       gradChartCoeffOnE (I := I) g α f i y *
         chartDensityOnE (I := I) g α y := rfl
-
-def chartVossWeylLaplacian (g : SmoothRiemannianMetric I M) (α : M) (f : M → ℝ)
-    (x : M) : ℝ :=
-  (∑ i : Fin (Module.finrank ℝ E),
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
-        (chartVossWeylIntegrand (I := I) g α f i)
-        (extChartAt I α x))
-    / chartDensity (I := I) g α x
 
 @[simp] lemma chartVossWeylLaplacian_def
     (g : SmoothRiemannianMetric I M) (α : M) (f : M → ℝ) (x : M) :
