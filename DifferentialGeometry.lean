@@ -16482,7 +16482,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Compactness.L
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.BaseHornMetricEvent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.CompactEventExtinction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.CompactTerminalCutoffRecord
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.CompactTerminalHistory
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.CompactTerminalMetricEvent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.DiscardedSideCurvatureGap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.DiscardedSideGeometry
