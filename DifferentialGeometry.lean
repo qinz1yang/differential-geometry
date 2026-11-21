@@ -8421,7 +8421,6 @@ public import DifferentialGeometry.Geometry.Comparison.EuclideanTangentDirection
 public import DifferentialGeometry.Geometry.Comparison.ExactDirectionDimension
 public import DifferentialGeometry.Geometry.Comparison.ExactSplittingCompatibility
 public import DifferentialGeometry.Geometry.Comparison.ExpandedIntrinsicEightInterpolation
-public import DifferentialGeometry.Geometry.Comparison.ExpandedIntrinsicEightMidpoint
 public import DifferentialGeometry.Geometry.Comparison.FactorEndpointRecognition
 public import DifferentialGeometry.Geometry.Comparison.FactorGeometry
 public import DifferentialGeometry.Geometry.Comparison.FactorGlobalModels
@@ -8749,7 +8748,6 @@ public import DifferentialGeometry.Geometry.Comparison.PairedDistanceLocalOpenne
 public import DifferentialGeometry.Geometry.Comparison.PairedDistanceOpenness
 public import DifferentialGeometry.Geometry.Comparison.PairedDistanceResidual
 public import DifferentialGeometry.Geometry.Comparison.PathLength
-public import DifferentialGeometry.Geometry.Comparison.PerimeterBudgetInteriorComparison
 public import DifferentialGeometry.Geometry.Comparison.PointOnSideModel
 public import DifferentialGeometry.Geometry.Comparison.ProductLineCoordinates
 public import DifferentialGeometry.Geometry.Comparison.RadialAngleShortening
