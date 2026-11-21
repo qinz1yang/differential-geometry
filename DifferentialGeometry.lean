@@ -4651,7 +4651,6 @@ public import DifferentialGeometry.Analysis.Sobolev.Interpolation.BoundaryCap
 public import DifferentialGeometry.Analysis.Sobolev.Interpolation.BoundaryRecovery
 public import DifferentialGeometry.Analysis.Sobolev.Interpolation.ConvexAnnulus
 public import DifferentialGeometry.Analysis.Sobolev.Interpolation.Cylinder
-public import DifferentialGeometry.Analysis.Sobolev.Interpolation.MonotoneBoundary
 public import DifferentialGeometry.Analysis.Sobolev.Interpolation.MonotoneInterpolation
 public import DifferentialGeometry.Analysis.Sobolev.Interval.Anchor
 public import DifferentialGeometry.Analysis.Sobolev.Interval.ArcEnergy
