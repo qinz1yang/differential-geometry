@@ -264,10 +264,6 @@ theorem continuous_tangentMap_unitLift
     exact h_homeo.comp h_pair
   exact h_tan_cont.comp h_input_cont
 
-theorem mem_chartPullback_self {γ : ℝ → M} (t : ℝ) :
-    t ∈ γ ⁻¹' (chartAt H (γ t)).source := by
-  exact mem_chart_source H (γ t)
-
 omit [IsManifold I ∞ M] in
 theorem chartPullback_cover_compact
     {γ : ℝ → M} {s : Set ℝ} :
