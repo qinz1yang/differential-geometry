@@ -11039,7 +11039,6 @@ public import DifferentialGeometry.Geometry.Fibration.EdgeGraphModel
 public import DifferentialGeometry.Geometry.Fibration.EdgeGraphModelApplications
 public import DifferentialGeometry.Geometry.Fibration.EdgeGraphPoint
 public import DifferentialGeometry.Geometry.Fibration.EdgeHeightFactors
-public import DifferentialGeometry.Geometry.Fibration.EdgeHeightFactorsApplications
 public import DifferentialGeometry.Geometry.Fibration.EdgeHeightProperties
 public import DifferentialGeometry.Geometry.Fibration.EdgeLevelDisk
 public import DifferentialGeometry.Geometry.Fibration.EdgePlaneApproximation
@@ -11088,7 +11087,6 @@ public import DifferentialGeometry.Geometry.Fibration.FirstGraphTags
 public import DifferentialGeometry.Geometry.Fibration.FirstGraphTagsScalar
 public import DifferentialGeometry.Geometry.Fibration.FirstPlanes
 public import DifferentialGeometry.Geometry.Fibration.FoundationBufferedCutoffs
-public import DifferentialGeometry.Geometry.Fibration.FoundationBufferedCutoffsApplications
 public import DifferentialGeometry.Geometry.Fibration.FreezeScale
 public import DifferentialGeometry.Geometry.Fibration.FullMarkerContributors
 public import DifferentialGeometry.Geometry.Fibration.GenericLaterTransport
@@ -11289,6 +11287,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageClouds
 public import DifferentialGeometry.Geometry.Fibration.StageCloudsApplications
 public import DifferentialGeometry.Geometry.Fibration.StageCoreExports
 public import DifferentialGeometry.Geometry.Fibration.StageCoreKernel
+public import DifferentialGeometry.Geometry.Fibration.StageCutoffBounds
 public import DifferentialGeometry.Geometry.Fibration.StageCutoffs
 public import DifferentialGeometry.Geometry.Fibration.StageCutoffs.Defs
 public import DifferentialGeometry.Geometry.Fibration.StageEdgePlanes

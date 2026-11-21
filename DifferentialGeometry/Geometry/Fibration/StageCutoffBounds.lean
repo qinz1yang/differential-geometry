@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
+public import DifferentialGeometry.Geometry.Fibration.EdgeHeightFactors
 public import DifferentialGeometry.Geometry.Fibration.FoundationBufferedCutoffs
 
 @[expose] public section
@@ -23,6 +25,55 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
+
+section
+
+variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
+  [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
+  {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
+  {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
+  {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
+
+theorem cgpGlobalMap_edgeTag_fst_norm_bounds
+    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+      V vs ζ Λz) (hΔ : 0 < Δ) (i : P.edge.finite_centres.toFinset) {p : X}
+    (hp : p ∈ ball i.1 (100 * Δ * ρ i.1)) (hη : |P.edge.coord i.1 p| < 8 * Δ) {d : ℝ}
+    (hd : 0 ≤ d) (hdP : 2 * cgpProfileBound * d < 1) (hζ : 1 - d < P.edge.cutoff i.1 p)
+    (ht : 3 / 10 * Δ ≤ cgpHeight P.toLocalChartFamily p) :
+    ‖(cgpGlobalMap P.toLocalChartFamily P.zero p (cgpEdgeTag P.toLocalChartFamily P.zero)).fst‖ =
+        ρ p * cgpHeight P.toLocalChartFamily p *
+          ((1 - cfsRamp edgeTransition 8 9 (cgpHeight P.toLocalChartFamily p / Δ)) *
+            cfsRamp edgeTransition (1 / 2) 1 (cgpEdgeSum P.toLocalChartFamily p)) ∧
+      (1 - (1 + 2 * cgpProfileBound) * d) * (ρ p * cgpHeight P.toLocalChartFamily p) ≤
+        ‖(cgpGlobalMap P.toLocalChartFamily P.zero p
+          (cgpEdgeTag P.toLocalChartFamily P.zero)).fst‖ ∧
+      ‖(cgpGlobalMap P.toLocalChartFamily P.zero p (cgpEdgeTag P.toLocalChartFamily P.zero)).fst‖ ≤
+        ρ p * cgpHeight P.toLocalChartFamily p := by
+  obtain ⟨-, -, hEZ, hmk⟩ := edgeMarker_lower_bound_of_cutoff P.toLocalChartFamily hΔ i hp hη hd hdP hζ
+  have hnorm := norm_cgpGlobalMap_edgeCoord P.toLocalChartFamily P.zero p
+  rw [hmk ht] at hnorm
+  have hρt : 0 ≤ ρ p * cgpHeight P.toLocalChartFamily p :=
+    mul_nonneg (hρ p).le (cgpHeight_nonneg P.toLocalChartFamily p)
+  have hz := cgpEdgeMarker_mem_Icc P.toLocalChartFamily p
+  rw [hmk ht] at hz
+  refine ⟨hnorm, ?_, ?_⟩
+  · rw [hnorm]
+    calc (1 - (1 + 2 * cgpProfileBound) * d) * (ρ p * cgpHeight P.toLocalChartFamily p)
+        ≤ ((1 - cfsRamp edgeTransition 8 9 (cgpHeight P.toLocalChartFamily p / Δ)) *
+            cfsRamp edgeTransition (1 / 2) 1 (cgpEdgeSum P.toLocalChartFamily p)) *
+            (ρ p * cgpHeight P.toLocalChartFamily p) :=
+          mul_le_mul_of_nonneg_right hEZ.le hρt
+      _ = _ := by ring
+  · rw [hnorm]
+    calc ρ p * cgpHeight P.toLocalChartFamily p *
+          ((1 - cfsRamp edgeTransition 8 9 (cgpHeight P.toLocalChartFamily p / Δ)) *
+            cfsRamp edgeTransition (1 / 2) 1 (cgpEdgeSum P.toLocalChartFamily p))
+        ≤ ρ p * cgpHeight P.toLocalChartFamily p * 1 := mul_le_mul_of_nonneg_left hz.2 hρt
+      _ = _ := by ring
+
+end
+
+section
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -86,5 +137,7 @@ theorem stage_shift
   refine ⟨key _ _ (fun t ht => ?_) (fun t ht => (k5 p t ht).2) (hpert₁ p),
     key _ _ (fun t _ => (l1.differentiable (by simp)) _) (fun t ht => l5 p t ht) (hpert₂ p)⟩
   exact (k1.contDiffAt (hU.mem_nhds (k5 p t ht).1)).differentiableAt (by simp)
+
+end
 
 end DifferentialGeometry.Geometry.Collapse
