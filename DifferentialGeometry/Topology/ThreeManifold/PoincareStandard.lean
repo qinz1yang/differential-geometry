@@ -114,9 +114,6 @@ namespace DifferentialGeometry.Topology
 
 universe u
 
-abbrev StandardConnectedSumPresentation (M : Type u) [TopologicalSpace M]
-    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] :=
-  PoincareStandardPresentation M
 
 abbrev isStandardConnectedSum (M : Type u) [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] : Prop :=

@@ -15,7 +15,6 @@ open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 abbrev RetainedCoreEuclideanThreeSpace := EuclideanSpace ℝ (Fin 3)
-abbrev RetainedCoreEuclideanTwoSpace := EuclideanSpace ℝ (Fin 2)
 abbrev retainedCoreInteriorHalfSpaceProdModel := (𝓡 2).prod (𝓡∂ 1)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
