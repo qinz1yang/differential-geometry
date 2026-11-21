@@ -11059,7 +11059,6 @@ public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeMarkerConven
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRatio
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRemainder
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRimRelInt
-public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRimSmooth
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRimSmoothGen
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeSlimCharts
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeSublevel
