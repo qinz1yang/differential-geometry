@@ -9088,7 +9088,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.Ball.Basic
 public import DifferentialGeometry.Geometry.Comparison.Volume.Ball.GlobalBounds
 public import DifferentialGeometry.Geometry.Comparison.Volume.BallChainVolumeLowerBound
 public import DifferentialGeometry.Geometry.Comparison.Volume.BallGrowth
-public import DifferentialGeometry.Geometry.Comparison.Volume.BallVolumeLowerBoundOfSectionalCurvature
 public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Ball
 public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.ChainVolume
 public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.CompactBall
@@ -9099,7 +9098,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Jacobi
 public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.JacobiLocal
 public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.KcanVolumeChain
 public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.KcanVolumeLeaf
-public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.KcoreVolumeChainRev
 public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Local
 public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.LocalBallRatio
 public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.LocalDoubling

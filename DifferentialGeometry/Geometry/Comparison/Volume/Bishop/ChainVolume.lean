@@ -1,15 +1,222 @@
 module
 
-public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.KcoreVolumeChainRev
-public import DifferentialGeometry.Geometry.Comparison.Volume.BallVolumeLowerBoundOfSectionalCurvature
+public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.KcanVolumeChain
+public import DifferentialGeometry.Geometry.Comparison.Volume.ModelVolumeBounds
+public import DifferentialGeometry.Geometry.Comparison.Volume.RiemannianBallVolumeComparison
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Restriction
 public import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
 public import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
 public import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
 public import DifferentialGeometry.Topology.Manifold.ConnectedComponent
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+public import Mathlib.Topology.Metrizable.ContinuousMap
+public import Mathlib.Topology.Order.IsLocallyClosed
+public import Mathlib.Topology.UniformSpace.Ascoli
 
 @[expose] public section
 
+section BallVolumeLowerBoundOfSectionalCurvature
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set
+open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Collapse
+open scoped ENNReal Manifold ContDiff
+
+namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
+
+theorem ballVolume_small_of_sec (g : SmoothRiemannianMetric I M)
+    (hg : RiemannianMetricComplete (I := I) g) (hdim : Module.finrank ℝ E = 3) (p : M)
+    {q w s R : ℝ} (hq : 0 ≤ q) (hs : 0 < s) (hsR : s ≤ R)
+    (hsec : ∀ z ∈ riemannianBallOf g p R, SectionalBoundedBelowAt g z (-(q ^ 2)))
+    (hvol : ENNReal.ofReal (w * R ^ 3) ≤ DifferentialGeometry.Geometry.Collapse.ballVolume g p R) :
+    ENNReal.ofReal (w * s ^ 3 / Real.exp (2 * q * R)) ≤ DifferentialGeometry.Geometry.Collapse.ballVolume g p s := by
+  rcases le_or_gt w 0 with hw | hw
+  · have hle : w * s ^ 3 / Real.exp (2 * q * R) ≤ 0 :=
+      div_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonpos_of_nonneg hw (by positivity))
+        (Real.exp_pos _).le
+    rw [ENNReal.ofReal_of_nonpos hle]
+    exact bot_le
+  have hR : 0 < R := hs.trans_le hsR
+  have hcross := ballVolume_cross_endpoint_of_sectional_three g hg hdim p (sq_nonneg q) hs hsR
+    hsec
+  have heu := sectionalThree_euclidean_le_model (κ := q ^ 2) (sq_nonneg q) hs.le
+  have hup :=
+    DifferentialGeometry.Geometry.Comparison.modelVolume_neg_sq_le_euclidean_mul_exp
+      (n := 3) (by norm_num) hq hR.le
+  have hω := euclideanUnitBallVolume_pos 3
+  set A : ℝ := euclideanUnitBallVolume 3 * R ^ 3 * Real.exp (2 * q * R) with hA
+  have hApos : 0 < A := by positivity
+  have hexp : 0 < Real.exp (2 * q * R) := Real.exp_pos _
+  have heq : ENNReal.ofReal (w * s ^ 3 / Real.exp (2 * q * R)) * ENNReal.ofReal A =
+      ENNReal.ofReal (w * R ^ 3) * ENNReal.ofReal (euclideanUnitBallVolume 3 * s ^ 3) := by
+    rw [← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_mul (by positivity)]
+    congr 1
+    rw [hA]
+    field_simp
+  have hchain : ENNReal.ofReal A * ENNReal.ofReal (w * s ^ 3 / Real.exp (2 * q * R)) ≤
+      ENNReal.ofReal A * DifferentialGeometry.Geometry.Collapse.ballVolume g p s := by
+    rw [mul_comm, heq]
+    calc ENNReal.ofReal (w * R ^ 3) * ENNReal.ofReal (euclideanUnitBallVolume 3 * s ^ 3)
+        ≤ DifferentialGeometry.Geometry.Collapse.ballVolume g p R * ENNReal.ofReal (modelVolume (-(q ^ 2)) 3 s) :=
+          mul_le_mul' hvol (ENNReal.ofReal_le_ofReal heu)
+      _ ≤ ENNReal.ofReal (modelVolume (-(q ^ 2)) 3 R) * DifferentialGeometry.Geometry.Collapse.ballVolume g p s := hcross
+      _ ≤ ENNReal.ofReal A * DifferentialGeometry.Geometry.Collapse.ballVolume g p s :=
+          mul_le_mul' (ENNReal.ofReal_le_ofReal hup) le_rfl
+  exact (ENNReal.mul_le_mul_iff_right (ENNReal.ofReal_pos.mpr hApos).ne' ENNReal.ofReal_ne_top).mp
+    hchain
+
+end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+
+end
+
+end BallVolumeLowerBoundOfSectionalCurvature
+
+section KcoreVolumeChainRev
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Bundle Manifold MeasureTheory Set
+open scoped ContDiff ENNReal Manifold
+open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
+
+namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
+
+theorem ballVolume_chain_rev (g : SmoothRiemannianMetric I M) (x : M) {q h : ℝ}
+    (hq : 0 ≤ q) (hh : 0 < h) (N : ℕ)
+    (hcpt : IsCompact (riemannianClosedBallOf g x ((N + 4) * h)))
+    (hRic : ∀ z ∈ riemannianBallOf g x ((N + 4) * h), ∀ v : TangentSpace I z,
+      -(((Module.finrank ℝ E - 1 : ℕ) : ℝ) * q ^ 2) * g.inner z v v ≤
+        ricciTensor (I := I) g z v v) :
+    ∀ k : ℕ, k ≤ N → ∀ y : M, riemannianEDistOf g x y < ENNReal.ofReal ((k + 1) * h) →
+      ENNReal.ofReal (chainConst (Module.finrank ℝ E) q h ^ (k + 1)) *
+          riemannianVolumeMeasure I M g (riemannianBallOf g y h) ≤
+        riemannianVolumeMeasure I M g (riemannianBallOf g x h) := by
+  have hc0 := (chainConst_pos (Module.finrank ℝ E) q h).le
+  have hstep : ∀ u y : M, riemannianEDistOf g x y < ENNReal.ofReal ((N + 1) * h) →
+      riemannianEDistOf g u y < ENNReal.ofReal (2 * h) →
+      ENNReal.ofReal (chainConst (Module.finrank ℝ E) q h) *
+          riemannianVolumeMeasure I M g (riemannianBallOf g u h) ≤
+        riemannianVolumeMeasure I M g (riemannianBallOf g y h) := by
+    intro u y hxy huy
+    have hin : ∀ z, riemannianEDistOf g y z ≤ ENNReal.ofReal (3 * h) →
+        riemannianEDistOf g x z < ENNReal.ofReal ((N + 4) * h) := by
+      intro z hz
+      calc riemannianEDistOf g x z ≤ riemannianEDistOf g x y + riemannianEDistOf g y z :=
+            riemannianEDistOf_triangle _ _ _ _
+        _ < ENNReal.ofReal ((N + 1) * h) + ENNReal.ofReal (3 * h) :=
+            ENNReal.add_lt_add_of_lt_of_le (ne_top_of_le_ne_top ENNReal.ofReal_ne_top hz) hxy hz
+        _ = ENNReal.ofReal ((N + 4) * h) := by
+            rw [← ENNReal.ofReal_add (by positivity) (by linarith)]; ring_nf
+    refine ballVolume_step g hq hh huy ?_ ?_
+    · refine hcpt.of_isClosed_subset (DifferentialGeometry.Geometry.Metric.isClosed_riemannianClosedBallOf g y _) ?_
+      intro z hz
+      exact (hin z hz).le
+    · intro z hz v
+      exact hRic z (hin z (le_of_lt hz)) v
+  have hN0 : (0 : ℝ) ≤ N := Nat.cast_nonneg N
+  have hxx : riemannianEDistOf g x x < ENNReal.ofReal ((N + 1) * h) := by
+    rw [riemannianEDistOf_self]; exact ENNReal.ofReal_pos.mpr (by positivity)
+  intro k
+  induction k with
+  | zero =>
+    intro _ y hy
+    have hyx : riemannianEDistOf g y x < ENNReal.ofReal (2 * h) := by
+      rw [riemannianEDistOf_comm]
+      exact lt_of_lt_of_le hy (ENNReal.ofReal_le_ofReal (by push_cast; linarith))
+    simpa using hstep y x hxx hyx
+  | succ k ih =>
+    intro hk y hy
+    have hkN : k ≤ N := Nat.le_of_succ_le hk
+    have hkR : (0 : ℝ) ≤ k := Nat.cast_nonneg k
+    obtain ⟨z, hxz, hzy⟩ := exists_intermediate_point g (c := (k + 1 / 2) * h)
+      (D := ((k + 1 : ℕ) + 1) * h) (by positivity) (by push_cast; nlinarith) hy
+    have hxz' : riemannianEDistOf g x z < ENNReal.ofReal ((k + 1) * h) :=
+      lt_of_le_of_lt hxz ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by nlinarith))
+    have hyz : riemannianEDistOf g y z < ENNReal.ofReal (2 * h) := by
+      rw [riemannianEDistOf_comm]
+      exact lt_of_lt_of_le hzy (ENNReal.ofReal_le_ofReal (by push_cast; nlinarith))
+    have hNR : ((k + 1 : ℕ) : ℝ) ≤ N := by exact_mod_cast hk
+    have hz' : riemannianEDistOf g x z < ENNReal.ofReal ((N + 1) * h) :=
+      lt_of_lt_of_le hxz' (ENNReal.ofReal_le_ofReal (by push_cast at hNR; nlinarith))
+    have h1 := ih hkN z hxz'
+    have h2 := hstep y z hz' hyz
+    calc ENNReal.ofReal (chainConst (Module.finrank ℝ E) q h ^ (k + 1 + 1)) *
+          riemannianVolumeMeasure I M g (riemannianBallOf g y h)
+        = ENNReal.ofReal (chainConst (Module.finrank ℝ E) q h ^ (k + 1)) *
+          (ENNReal.ofReal (chainConst (Module.finrank ℝ E) q h) *
+            riemannianVolumeMeasure I M g (riemannianBallOf g y h)) := by
+          rw [← mul_assoc, ← ENNReal.ofReal_mul (pow_nonneg hc0 _), pow_succ _ (k + 1)]
+      _ ≤ ENNReal.ofReal (chainConst (Module.finrank ℝ E) q h ^ (k + 1)) *
+          riemannianVolumeMeasure I M g (riemannianBallOf g z h) := mul_le_mul' le_rfl h2
+      _ ≤ _ := h1
+
+theorem ballVolume_through_centre (g : SmoothRiemannianMetric I M) (x : M) {q h : ℝ}
+    (hq : 0 ≤ q) (hh : 0 < h) (N : ℕ)
+    (hcpt : IsCompact (riemannianClosedBallOf g x ((N + 4) * h)))
+    (hRic : ∀ z ∈ riemannianBallOf g x ((N + 4) * h), ∀ v : TangentSpace I z,
+      -(((Module.finrank ℝ E - 1 : ℕ) : ℝ) * q ^ 2) * g.inner z v v ≤
+        ricciTensor (I := I) g z v v)
+    {w p : M} (hw : riemannianEDistOf g x w < ENNReal.ofReal ((N + 1) * h))
+    (hp : riemannianEDistOf g x p < ENNReal.ofReal ((N + 1) * h)) :
+    ENNReal.ofReal (chainConst (Module.finrank ℝ E) q h ^ (2 * (N + 1))) *
+        riemannianVolumeMeasure I M g (riemannianBallOf g w h) ≤
+      riemannianVolumeMeasure I M g (riemannianBallOf g p h) := by
+  have hc0 := (chainConst_pos (Module.finrank ℝ E) q h).le
+  have h1 := ballVolume_chain_rev g x hq hh N hcpt hRic N le_rfl w hw
+  have h2 := ballVolume_chain g x hq hh N hcpt hRic N le_rfl p hp
+  calc ENNReal.ofReal (chainConst (Module.finrank ℝ E) q h ^ (2 * (N + 1))) *
+        riemannianVolumeMeasure I M g (riemannianBallOf g w h)
+      = ENNReal.ofReal (chainConst (Module.finrank ℝ E) q h ^ (N + 1)) *
+        (ENNReal.ofReal (chainConst (Module.finrank ℝ E) q h ^ (N + 1)) *
+          riemannianVolumeMeasure I M g (riemannianBallOf g w h)) := by
+        rw [← mul_assoc, ← ENNReal.ofReal_mul (pow_nonneg hc0 _), ← pow_add, two_mul]
+    _ ≤ ENNReal.ofReal (chainConst (Module.finrank ℝ E) q h ^ (N + 1)) *
+        riemannianVolumeMeasure I M g (riemannianBallOf g x h) := mul_le_mul' le_rfl h1
+    _ ≤ _ := h2
+
+end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+
+end
+
+end KcoreVolumeChainRev
 
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
