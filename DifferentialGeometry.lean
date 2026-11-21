@@ -17625,7 +17625,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Pros
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PuncturedCoreComponent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PuncturedCoreCutSystems
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PuncturedCoreTwoCover
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.QuantitativeStageWindowProtection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RecentCaptureScale
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RecentCutoffRadius
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ReconstructionSlots
