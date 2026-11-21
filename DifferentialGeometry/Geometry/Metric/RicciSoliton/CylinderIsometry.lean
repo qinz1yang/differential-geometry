@@ -525,13 +525,6 @@ private theorem mfderiv_realNegDiffeomorph_zero
     fderiv_neg, fderiv_id]
   rfl
 
-private theorem mfderiv_realReflDiffeomorph_zero
-    (a : TangentSpace 𝓘(Real, Real) (0 : Real)) :
-    mfderiv 𝓘(Real, Real) 𝓘(Real, Real)
-        (Diffeomorph.refl 𝓘(Real, Real) Real ∞) 0 a = a := by
-  rw [Diffeomorph.coe_refl, mfderiv_id]
-  rfl
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 private theorem roundThreeCylinderDiffeomorph_eq_of_point_mfderiv
