@@ -27,7 +27,6 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Geometry.Neck
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
-local instance endNeckPerturbationFactFinrankE3 : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3) := ⟨by simp⟩
 
 private theorem end_neck_raw_metric_eq_reference
     (r δ : ℝ) (hδ : 0 < δ) (hδ1 : δ < 1)
