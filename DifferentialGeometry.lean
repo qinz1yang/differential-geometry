@@ -3589,7 +3589,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Duham
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Duhamel.LowerOrder
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Duhamel.SpatialIntegrationByParts
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.EarlyTime.Flux
-public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.EarlyTime.FluxSeries
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.EarlyTime.Global
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.EarlyTime.Near
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.FirstDerivative.GaussianSplit
@@ -3620,7 +3619,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Carleso
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Carrier
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Defs
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Early.Basic
-public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Early.Flux
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Exponents
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.AbsoluteBounds
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.Bounds
