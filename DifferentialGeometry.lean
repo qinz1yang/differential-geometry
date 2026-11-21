@@ -2683,7 +2683,6 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.AreaF
 public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.AreaInequality
 public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Asymptotics
 public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.CompactIntegral
-public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Composition
 public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Defs
 public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Density
 public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.DensityComparison
