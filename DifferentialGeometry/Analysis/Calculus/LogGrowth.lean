@@ -19,7 +19,7 @@ theorem log_le_two_mul_sqrt {x : ℝ} (hx : 0 < x) :
   rw [Real.log_sqrt hx.le] at h
   nlinarith [Real.sqrt_nonneg x]
 
-theorem exists_pos_forall_add_mul_log_inv_lt_inv (C₀ C₁ : ℝ) (_h₀ : 0 ≤ C₀) (h₁ : 0 ≤ C₁) :
+theorem exists_pos_forall_add_mul_log_inv_lt_inv (C₀ C₁ : ℝ) (h₁ : 0 ≤ C₁) :
     ∃ w₀ > 0, ∀ w, 0 < w → w ≤ w₀ →
       C₀ + C₁ * Real.log (1 / (4 * w)) < 1 / (2 * w) := by
   let X : ℝ := max 1 (max (2 * C₀) (16 * C₁ ^ 2))

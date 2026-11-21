@@ -122,7 +122,7 @@ theorem matching_radius_gen (T : HyperbolicTruncation H) (x : H.Carrier) {ρ : �
       y ∈ riemannianBallOf H.metric x (1 / (2 * w)) := by
   obtain ⟨C₀, C₁, hC₀, hC₁, hmain⟩ := log_bound_gen T x hρ
   obtain ⟨w₀, hw₀, hineq⟩ :=
-    DifferentialGeometry.exists_pos_forall_add_mul_log_inv_lt_inv C₀ C₁ hC₀ hC₁
+    DifferentialGeometry.exists_pos_forall_add_mul_log_inv_lt_inv C₀ C₁ hC₁
   let w₁ : ℝ := min w₀ (1 / 4)
   have hw₁ : 0 < w₁ := lt_min hw₀ (by norm_num)
   have hw₁w₀ : w₁ ≤ w₀ := min_le_left _ _
