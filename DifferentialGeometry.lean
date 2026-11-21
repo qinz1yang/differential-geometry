@@ -17879,7 +17879,6 @@ public import DifferentialGeometry.Geometry.Geodesic.ScalarHighTail
 public import DifferentialGeometry.Geometry.Geodesic.SeedSegment
 public import DifferentialGeometry.Geometry.Geodesic.ShortGeodesicScale
 public import DifferentialGeometry.Geometry.Geodesic.SyngeReturnDeterminant
-public import DifferentialGeometry.Geometry.Geodesic.VerticalDirectionLimitApplications
 public import DifferentialGeometry.Geometry.Gradient.AffineCoordinate
 public import DifferentialGeometry.Geometry.Gradient.CylinderPerturbation
 public import DifferentialGeometry.Geometry.Gradient.Normalized
