@@ -17853,7 +17853,6 @@ public import DifferentialGeometry.Geometry.Hyperbolic.TruncationBall
 public import DifferentialGeometry.Geometry.Hyperbolic.TruncationDistance
 public import DifferentialGeometry.Geometry.Hyperbolic.TruncationEndCountCuspVolume
 public import DifferentialGeometry.Geometry.Hyperbolic.TruncationEnds
-public import DifferentialGeometry.Geometry.Hyperbolic.TruncationGeometryPort
 public import DifferentialGeometry.Geometry.Hyperbolic.TruncationHeight
 public import DifferentialGeometry.Geometry.Hyperbolic.TruncationInterior
 public import DifferentialGeometry.Geometry.Hyperbolic.TruncationScale
