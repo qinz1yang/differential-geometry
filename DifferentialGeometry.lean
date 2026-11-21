@@ -3115,7 +3115,6 @@ public import DifferentialGeometry.Analysis.ODE.Flow.Planar.PositivePlanarGerm
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.RelativeSquareFlow
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.SmoothGlobalFlow
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.SmoothLeftEdgeCoordinates
-public import DifferentialGeometry.Analysis.ODE.Flow.Planar.SquareBackwardCrossing
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.SquareExitTime
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.SquareFlowExit
 public import DifferentialGeometry.Analysis.ODE.Flow.RadialCompression
