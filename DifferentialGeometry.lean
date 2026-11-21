@@ -208,16 +208,13 @@ public import DifferentialGeometry.Analysis.Calculus.Cutoff.GraphModelProfiles
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.Interval
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.IntervalCutoffEstimate
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.IntervalProfiles
-public import DifferentialGeometry.Analysis.Calculus.Cutoff.IteratedBounds
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.Linear
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.LipschitzCutoff
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.LocalizedNormalizedBallCutoffs
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.MarkerLocalitySourceCutoff
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.NormalizedBallBounds
-public import DifferentialGeometry.Analysis.Calculus.Cutoff.NormalizedBallCutoffs
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.NormalizedBallPartition
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.NormalizedCutoffSpectral
-public import DifferentialGeometry.Analysis.Calculus.Cutoff.NormalizedWeights
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.Profile
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.Riemannian
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.RiemannianExhaustion
