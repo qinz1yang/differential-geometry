@@ -9608,6 +9608,7 @@ public import DifferentialGeometry.Geometry.Connection.AlongCurveHom
 public import DifferentialGeometry.Geometry.Connection.AlongCurveRegularity
 public import DifferentialGeometry.Geometry.Connection.Associated
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.Christoffel
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.Christoffel.Defs
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.ChristoffelBounds
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.ChristoffelDerivative
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.ChristoffelSecondDerivative
