@@ -4113,7 +4113,6 @@ public import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Semigro
 public import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Smoothing.Constants
 public import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Smoothing.Sobolev
 public import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Spectral.Bounds
-public import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Spectral.Calculus
 public import DifferentialGeometry.Analysis.Parabolic.TensorSpectral.TameLadder
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.AffineMajorant
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.ContinuousInterior
