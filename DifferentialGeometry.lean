@@ -16567,7 +16567,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Fa
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.TowerExtinctionHorizon
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.TowerExtinctionLevel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.TowerWidthExtinction
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.Width
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.WidthDeformation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Width.HistoryWidthJump
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Width.HistoryWidthJumpComparison
