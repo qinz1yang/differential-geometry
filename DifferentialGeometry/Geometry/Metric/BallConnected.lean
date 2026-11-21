@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.Geodesic.DistanceBound
-public import DifferentialGeometry.Geometry.Comparison.Toponogov.EscapingRadialArms
+public import DifferentialGeometry.Geometry.Exponential.ProperBalls
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.LocalToGlobal
 
 @[expose] public section

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.BallCapture
-public import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
+public import DifferentialGeometry.Geometry.Exponential.ProperBalls
 public import DifferentialGeometry.Geometry.Metric.Comparison.BufferedEmbedding
 public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
 

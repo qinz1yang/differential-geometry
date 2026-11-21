@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Ehresmann.DiskFibration
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.LocalToGlobal
-public import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
+public import DifferentialGeometry.Geometry.Exponential.ProperBalls
 
 @[expose] public section
 

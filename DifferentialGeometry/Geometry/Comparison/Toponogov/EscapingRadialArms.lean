@@ -50,36 +50,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] [ConnectedSpace M]
 
 omit [ConnectedSpace M] in
-theorem exists_unit_intrinsic_vector_of_pos_distance
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    (p q : M) (hd : 0 < (riemannianEDist I p q).toReal) :
-    ∃ w : TangentSpace I p, g.inner p w w = 1 ∧
-      intrinsicGeodesic (I := I) g hEnorm p w (riemannianEDist I p q).toReal = q := by
-  obtain ⟨v, hvend, hvlen⟩ := minExp_of_ne_top (I := I) g hEnorm p q
-    (by
-      intro htop
-      rw [htop, ENNReal.toReal_top] at hd
-      exact lt_irrefl 0 hd)
-  let d : ℝ := (riemannianEDist I p q).toReal
-  let w : TangentSpace I p := d⁻¹ • v
-  have hdpos : 0 < d := hd
-  have hvnorm : g.inner p v v = d ^ 2 := by
-    rw [← Real.sq_sqrt (gInner_self_nonneg (I := I) g p v), hvlen]
-  have hwunit : g.inner p w w = 1 := by
-    dsimp only [w]
-    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p d⁻¹ v, hvnorm, ← mul_pow,
-      inv_mul_cancel₀ hdpos.ne', one_pow]
-  have hsmul : d • w = v := by
-    dsimp only [w]
-    rw [smul_smul, mul_inv_cancel₀ hdpos.ne', one_smul]
-  refine ⟨w, hwunit, ?_⟩
-  calc
-    intrinsicGeodesic (I := I) g hEnorm p w d =
-        expMapIntrinsic (I := I) g hEnorm p (d • w) :=
-      (intrinsicGeodesic_smul (I := I) g hEnorm p w d).symm
-    _ = q := by rw [hsmul, hvend]
-
-omit [ConnectedSpace M] in
 theorem exists_convergent_fast_radial_arms
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (p : M) (x : ℕ → M) (lam : ℕ → ℝ)

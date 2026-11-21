@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.AsymptoticOppositeArms
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.EscapingRadialArms
+public import DifferentialGeometry.Geometry.Exponential.ProperBalls
 
 @[expose] public section
 

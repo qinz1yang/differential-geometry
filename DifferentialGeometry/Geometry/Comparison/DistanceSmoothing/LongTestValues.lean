@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalSaturat
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.DirectionTestIntegration
 public import DifferentialGeometry.Geometry.Metric.Approximation.LongTestValues
 public import DifferentialGeometry.Geometry.Metric.L2Product
-public import DifferentialGeometry.Geometry.Comparison.Toponogov.EscapingRadialArms
+public import DifferentialGeometry.Geometry.Exponential.ProperBalls
 
 @[expose] public section
 

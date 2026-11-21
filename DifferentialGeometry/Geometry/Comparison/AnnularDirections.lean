@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureH
 public import DifferentialGeometry.Analysis.InnerProductSpace.Angle
 public import DifferentialGeometry.Geometry.Metric.TangentNorm
 public import DifferentialGeometry.Geometry.Comparison.RiemannianOutwardPoint
-public import DifferentialGeometry.Geometry.Comparison.Toponogov.EscapingRadialArms
+public import DifferentialGeometry.Geometry.Exponential.ProperBalls
 public import DifferentialGeometry.Geometry.Metric.Approximation.ConeRadialExtension
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 public import DifferentialGeometry.Geometry.Metric.RadialConeData

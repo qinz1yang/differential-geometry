@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianConeScale
 public import DifferentialGeometry.Geometry.Comparison.FourPoint
 public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
-public import DifferentialGeometry.Geometry.Comparison.Toponogov.EscapingRadialArms
+public import DifferentialGeometry.Geometry.Exponential.ProperBalls
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureHinge
 
 @[expose] public section

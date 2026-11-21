@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.BasisPoints
 public import DifferentialGeometry.Topology.Order.Interval
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteShortening
 
 @[expose] public section
 

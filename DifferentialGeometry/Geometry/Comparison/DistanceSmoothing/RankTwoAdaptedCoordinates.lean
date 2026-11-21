@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.EuclideanPlane
 public import DifferentialGeometry.Geometry.Metric.Approximation.RankTwoCoordinateKernel
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.RankTwoProductAnchors
 public import DifferentialGeometry.Geometry.Comparison.Soul.NoncriticalDistance
-public import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
+public import DifferentialGeometry.Geometry.Exponential.ProperBalls
 public import DifferentialGeometry.Geometry.Metric.TangentNorm
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 

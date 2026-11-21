@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.InnerProductSpace.AlmostAntipodal
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.BufferedRiemannianHinge
-public import DifferentialGeometry.Geometry.Comparison.Toponogov.EscapingRadialArms
+public import DifferentialGeometry.Geometry.Exponential.ProperBalls
 
 @[expose] public section
 
