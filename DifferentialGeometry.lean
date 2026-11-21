@@ -6964,7 +6964,6 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.ZeroModelFam
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.ZeroModelFamilyWithLipschitzRadius
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.ZeroModelFamilyWitnesses
 public import DifferentialGeometry.Geometry.Collapse.GlobalBlockDerivative
-public import DifferentialGeometry.Geometry.Collapse.GoodAnnulusConeScale
 public import DifferentialGeometry.Geometry.Collapse.GoodAnnulusConeScaleFull
 public import DifferentialGeometry.Geometry.Collapse.GoodAnnulusConeScaleRiemannian
 public import DifferentialGeometry.Geometry.Collapse.GraphManifold
