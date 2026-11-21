@@ -10809,7 +10809,6 @@ public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.DerivativeA
 public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.GaussKernel
 public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.GaussLemma
 public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.HopfRinow
-public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.HopfRinowSmoothMetric
 public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.InteriorMinimizerUniqueness
 public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.NormalBall
 public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.RadialLength
@@ -10822,7 +10821,6 @@ public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothAgree
 public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothDirections
 public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothDirectionsSingleton
 public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothHopfRinow
-public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothUniformNormalCharts
 public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.TransverseSpeedKernel
 public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformInverse
 public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformNormalCharts
@@ -17781,7 +17779,6 @@ public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.FlowLemmas
 public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Homogeneity
 public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SegmentKernel
 public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.ShortSegment
-public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.ShortSegmentExponentialMap
 public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SmoothSpray
 public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Speed
 public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SpeedBound
