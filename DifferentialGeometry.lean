@@ -13167,7 +13167,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GlobalCanoni
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GlobalCanonicalScalarControlWithVariableThreshold
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GlobalSurgeryPath
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GoodSlabScalarDerivative
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GronwallStage
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardNeckedRay
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedBufferedFootprint
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedConeConstruction
@@ -13766,7 +13765,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LongDepthCur
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallFromBufferedTrace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallFromTracedRegion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MappedTimeJets
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricChain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricCompare
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricCutCapPresentationInvariants
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricLowerBoundBallImage
