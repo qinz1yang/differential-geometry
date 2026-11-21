@@ -484,10 +484,6 @@ public import DifferentialGeometry.Analysis.Calculus.Inverse.DerivativePerturbat
 public import DifferentialGeometry.Analysis.Calculus.Inverse.Determinant
 public import DifferentialGeometry.Analysis.Calculus.Inverse.FiniteFamilyBounds
 public import DifferentialGeometry.Analysis.Calculus.Inverse.GermClosure
-public import DifferentialGeometry.Analysis.Calculus.Inverse.GraphImplicitSuccessor
-public import DifferentialGeometry.Analysis.Calculus.Inverse.GraphJetBounds
-public import DifferentialGeometry.Analysis.Calculus.Inverse.GraphPartialDerivativeBounds
-public import DifferentialGeometry.Analysis.Calculus.Inverse.GraphQuantitativeSuccessor
 public import DifferentialGeometry.Analysis.Calculus.Inverse.GraphTransversality
 public import DifferentialGeometry.Analysis.Calculus.Inverse.HalfSpaceDerivative
 public import DifferentialGeometry.Analysis.Calculus.Inverse.HalfSpaceLocalOnto
