@@ -14497,7 +14497,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceCanonic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceCurvatureNormFromScalarBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceDefectQuad
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceDichotomy
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceDichotomyFromSliceData
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceDichotomyGuard
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceDichotomyLateWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceDichotomyLocal
