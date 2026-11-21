@@ -30298,7 +30298,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.TransverseGeometry
 public import DifferentialGeometry.Topology.ThreeManifold.TriangulationOrientable
 public import DifferentialGeometry.Topology.ThreeManifold.TubeAvoidance
 public import DifferentialGeometry.Topology.ThreeManifold.TubeFrameSign
-public import DifferentialGeometry.Topology.ThreeManifold.TubeReparametrization
 public import DifferentialGeometry.Topology.ThreeManifold.TwoBallCharts
 public import DifferentialGeometry.Topology.ThreeManifold.TwoBallCover
 public import DifferentialGeometry.Topology.ThreeManifold.UncappingCover
