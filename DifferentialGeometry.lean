@@ -28244,11 +28244,9 @@ public import DifferentialGeometry.Topology.PlanarJordan.CutPair
 public import DifferentialGeometry.Topology.PlanarJordan.DiskAlternatingCross
 public import DifferentialGeometry.Topology.PlanarJordan.DiskUnion
 public import DifferentialGeometry.Topology.PlanarJordan.EndpointCollarChain
-public import DifferentialGeometry.Topology.PlanarJordan.EndpointStraightening
 public import DifferentialGeometry.Topology.PlanarJordan.FiniteDiskReplacement
 public import DifferentialGeometry.Topology.PlanarJordan.FiniteFamily
 public import DifferentialGeometry.Topology.PlanarJordan.GraphApproximation
-public import DifferentialGeometry.Topology.PlanarJordan.GraphStraightening
 public import DifferentialGeometry.Topology.PlanarJordan.GraphSubdivision
 public import DifferentialGeometry.Topology.PlanarJordan.Homeomorph
 public import DifferentialGeometry.Topology.PlanarJordan.Innermost
@@ -28288,8 +28286,6 @@ public import DifferentialGeometry.Topology.PlanarJordan.SurfaceDiskReplacement
 public import DifferentialGeometry.Topology.PlanarJordan.Transport
 public import DifferentialGeometry.Topology.PlanarJordan.VertexArcs
 public import DifferentialGeometry.Topology.PlanarJordan.VertexFan
-public import DifferentialGeometry.Topology.PlanarJordan.VertexNeighborhood
-public import DifferentialGeometry.Topology.PlanarJordan.VertexStraightening
 public import DifferentialGeometry.Topology.Plane.Convex
 public import DifferentialGeometry.Topology.Plane.Jordan
 public import DifferentialGeometry.Topology.ProjectiveSpace.Affine
