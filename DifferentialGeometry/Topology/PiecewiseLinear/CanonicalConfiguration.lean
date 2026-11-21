@@ -6,6 +6,7 @@ Authors: DifferentialGeometry contributors
 module
 
 public import Mathlib.Analysis.Convex.GaugeRescale
+public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalConfiguration.Defs
 public import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain
 
 @[expose] public section
@@ -179,15 +180,6 @@ end PlanarModel
 
 section TopologicalCells
 
-def IsTopologicalCellWithInterior (n : ℕ) {X : Type*} [TopologicalSpace X] (C I : Set X) :
-    Prop :=
-  ∃ φ : Metric.closedBall (0 : EuclideanSpace ℝ (Fin n)) 1 ≃ₜ C,
-    I = Subtype.val '' (φ '' {q | ‖(q : EuclideanSpace ℝ (Fin n))‖ < 1})
-
-theorem IsTopologicalCellWithInterior.isTopologicalCell {n : ℕ} {X : Type*} [TopologicalSpace X]
-    {C I : Set X} (h : IsTopologicalCellWithInterior n C I) : IsTopologicalCell n C :=
-  ⟨h.choose.symm⟩
-
 variable {K : Set (EuclideanSpace ℝ (Fin 2))}
 
 theorem isTopologicalCellWithInterior_planarImage (hconv : Convex ℝ K) (hcl : IsClosed K)
@@ -248,9 +240,6 @@ end TopologicalCells
 
 section Configuration
 
-def revolutionOf (X : Set (EuclideanSpace ℝ (Fin 3))) : Set (EuclideanSpace ℝ (Fin 3)) :=
-  {p | ∃ q ∈ X, q 2 = 0 ∧ 0 ≤ q 0 ∧ q 1 = p 1 ∧ q 0 ^ 2 = p 0 ^ 2 + p 2 ^ 2}
-
 theorem revolutionOf_mono {X Y : Set (EuclideanSpace ℝ (Fin 3))} (h : X ⊆ Y) :
     revolutionOf X ⊆ revolutionOf Y := by
   rintro p ⟨q, hq, hrest⟩
@@ -266,6 +255,16 @@ structure IsPlanarCellChain (P : Fin 4 → EuclideanSpace ℝ (Fin 3))
   overlap : ∀ j : Fin 2, IsTopologicalCell 2 (D j.castSucc ∩ D j.succ)
   apart : D 0 ∩ D 2 = ∅
 
+namespace PlanarCellChainData
+
+theorem toIsPlanarCellChain (d : PlanarCellChainData) (hhalfPlane : d.halfPlane)
+    (hcell : d.cell) (hinteriorSubset : d.interiorSubset) (hsegmentSubset : d.segmentSubset)
+    (hconsecutiveNe : d.consecutiveNe) (hoverlap : d.overlap) (hapart : d.apart) :
+    IsPlanarCellChain d.P d.D d.Dint :=
+  ⟨hhalfPlane, hcell, hinteriorSubset, hsegmentSubset, hconsecutiveNe, hoverlap, hapart⟩
+
+end PlanarCellChainData
+
 structure IsRevolvedTorusChain (P : Fin 4 → EuclideanSpace ℝ (Fin 3))
     (D Dint : Fin 3 → Set (EuclideanSpace ℝ (Fin 3)))
     (J : Fin 4 → Set (EuclideanSpace ℝ (Fin 3)))
@@ -277,6 +276,23 @@ structure IsRevolvedTorusChain (P : Fin 4 → EuclideanSpace ℝ (Fin 3))
   isSolidTorus : ∀ j, IsTopologicalSolidTorus (S j)
   boundaryEq : ∀ j, T j = frontier (S j)
   annulusSubset : ∀ j, A j ⊆ interior (S j)
+
+namespace RevolvedTorusChainData
+
+theorem toIsRevolvedTorusChain (d : RevolvedTorusChainData)
+    (hchainHalfPlane : d.chain.halfPlane) (hchainCell : d.chain.cell)
+    (hchainInteriorSubset : d.chain.interiorSubset)
+    (hchainSegmentSubset : d.chain.segmentSubset)
+    (hchainConsecutiveNe : d.chain.consecutiveNe) (hchainOverlap : d.chain.overlap)
+    (hchainApart : d.chain.apart) (hcircleEq : d.circleEq) (hannulusEq : d.annulusEq)
+    (hsolidEq : d.solidEq) (hisSolidTorus : d.isSolidTorus)
+    (hbaseBoundaryEq : d.boundaryEq) (hannulusSubset : d.annulusSubset) :
+    IsRevolvedTorusChain d.chain.P d.chain.D d.chain.Dint d.J d.A d.S d.T :=
+  ⟨d.chain.toIsPlanarCellChain hchainHalfPlane hchainCell hchainInteriorSubset
+      hchainSegmentSubset hchainConsecutiveNe hchainOverlap hchainApart,
+    hcircleEq, hannulusEq, hsolidEq, hisSolidTorus, hbaseBoundaryEq, hannulusSubset⟩
+
+end RevolvedTorusChainData
 
 structure IsCanonicalConfiguration (P : Fin 4 → EuclideanSpace ℝ (Fin 3))
     (D Dint : Fin 3 → Set (EuclideanSpace ℝ (Fin 3)))
@@ -296,6 +312,31 @@ structure IsCanonicalConfiguration (P : Fin 4 → EuclideanSpace ℝ (Fin 3))
   polygons : ∀ j : Fin 2, ∃ (ι : Type) (_ : Finite ι) (G : ι → Set (EuclideanSpace ℝ (Fin 3))),
     (∀ i, IsPLSphere 1 (G i)) ∧ (Pairwise fun i i' => Disjoint (G i) (G i')) ∧
       T'' j.castSucc ∩ T'' j.succ = ⋃ i, G i
+
+namespace CanonicalConfigurationData
+
+theorem toIsCanonicalConfiguration (d : CanonicalConfigurationData)
+    (hchainHalfPlane : d.base.chain.halfPlane) (hchainCell : d.base.chain.cell)
+    (hchainInteriorSubset : d.base.chain.interiorSubset)
+    (hchainSegmentSubset : d.base.chain.segmentSubset)
+    (hchainConsecutiveNe : d.base.chain.consecutiveNe)
+    (hchainOverlap : d.base.chain.overlap) (hchainApart : d.base.chain.apart)
+    (hcircleEq : d.base.circleEq) (hannulusEq : d.base.annulusEq)
+    (hsolidEq : d.base.solidEq) (hisSolidTorus : d.base.isSolidTorus)
+    (hbaseBoundaryEq : d.base.boundaryEq) (hbaseAnnulusSubset : d.base.annulusSubset)
+    (hunionEq : d.unionEq) (hisEmbedding : d.isEmbedding)
+    (hisPolyhedralSolidTorus : d.isPolyhedralSolidTorus) (hboundaryEq : d.boundaryEq)
+    (hannulusImageSubset : d.annulusImageSubset) (hinnerSubset : d.innerSubset)
+    (hcrossing : d.crossing) (hpolygons : d.polygons) :
+    IsCanonicalConfiguration d.base.chain.P d.base.chain.D d.base.chain.Dint d.base.J d.base.A
+      d.base.S d.base.T d.N d.h d.S'' d.T'' :=
+  ⟨d.base.toIsRevolvedTorusChain hchainHalfPlane hchainCell hchainInteriorSubset
+      hchainSegmentSubset hchainConsecutiveNe hchainOverlap hchainApart hcircleEq hannulusEq
+      hsolidEq hisSolidTorus hbaseBoundaryEq hbaseAnnulusSubset,
+    hunionEq, hisEmbedding, hisPolyhedralSolidTorus, hboundaryEq, hannulusImageSubset,
+    hinnerSubset, hcrossing, hpolygons⟩
+
+end CanonicalConfigurationData
 
 theorem IsRevolvedTorusChain.circle_subset_annulus {P : Fin 4 → EuclideanSpace ℝ (Fin 3)}
     {D Dint : Fin 3 → Set (EuclideanSpace ℝ (Fin 3))}
