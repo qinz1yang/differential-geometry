@@ -14532,7 +14532,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongChainJ
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongChainMain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongChainRestrict
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongChainRestrictInv
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNeck
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNeckFull
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNeckFullCanonical
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNeckFullCrossing
