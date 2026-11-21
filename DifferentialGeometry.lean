@@ -11042,9 +11042,7 @@ public import DifferentialGeometry.Geometry.Exponential.ScaledFamily
 public import DifferentialGeometry.Geometry.Exponential.Smoothness
 public import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.Derivative
 public import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.IntrinsicDerivative
-public import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.Representation
 public import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.Smoothness
-public import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.VelocitySlice
 public import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.ZeroSectionConstancy
 public import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.ZeroSectionMatch
 public import DifferentialGeometry.Geometry.Exponential.Smoothness.AwayFromZero.ChartFlow
