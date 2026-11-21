@@ -4,6 +4,7 @@ public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.AlongCurve
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Differentiability.Tensor
 public import DifferentialGeometry.Geometry.Connection.Trivial.AlongCurve
+public import DifferentialGeometry.Geometry.Connection.Hessian
 
 @[expose] public section
 

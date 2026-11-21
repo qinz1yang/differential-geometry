@@ -4,6 +4,7 @@ public import Mathlib.Analysis.Convex.Topology
 public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 public import Mathlib.Geometry.Manifold.BumpFunction
 public import Mathlib.Tactic.Linarith
+public import Mathlib.Geometry.Manifold.Algebra.Structures
 public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 
 @[expose] public section

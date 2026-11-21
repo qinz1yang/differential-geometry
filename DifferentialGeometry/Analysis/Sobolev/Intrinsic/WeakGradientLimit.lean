@@ -7,6 +7,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invar
 public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
 public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
+public import DifferentialGeometry.Geometry.TensorField.Defs
 
 @[expose] public section
 
