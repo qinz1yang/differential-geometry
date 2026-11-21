@@ -690,15 +690,6 @@ noncomputable def qrep
   Quotient.out a
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
-theorem qmk_qrep
-    (r s k : ℕ)
-    (p : ℝ≥0∞) (hp : 1 ≤ p)
-    (a : WkpTensorQuot (I := I) (M := M) r s k p hp) :
-    Quotient.mk (tensorChartSetoid (I := I) (M := M) r s k p hp)
-        (qrep (I := I) (M := M) r s k p hp a) = a :=
-  Quotient.out_eq a
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 @[simp] theorem qadd_mk
     (r s k : ℕ)
     (p : ℝ≥0∞) (hp : 1 ≤ p)
@@ -1262,8 +1253,8 @@ theorem exists_tendsto_wkpTensorQNorm_sub_of_cauchy
     refine ⟨N, ?_⟩
     intro m n hm hn
     have hq := hN m n hm hn
-    rw [← qmk_qrep (I := I) (M := M) r s k p hp (u m),
-      ← qmk_qrep (I := I) (M := M) r s k p hp (u n)] at hq
+    rw [← Quotient.out_eq (u m),
+      ← Quotient.out_eq (u n)] at hq
     change wkpTensorNorm (I := I) (M := M) k p
       ((rep m).1 - (rep n).1) < ENNReal.ofReal ε at hq
     exact hq
@@ -1280,7 +1271,7 @@ theorem exists_tendsto_wkpTensorQNorm_sub_of_cauchy
         (fun n => wkpTensorNorm (I := I) (M := M) k p
           ((rep n).1 - v.1)) := by
     funext n
-    rw [← qmk_qrep (I := I) (M := M) r s k p hp (u n)]
+    rw [← Quotient.out_eq (u n)]
     rfl
   rw [heq]
   exact hv

@@ -155,7 +155,7 @@ theorem weakPartialCLM_apply (k : Fin d) (u : W1p (d := d) p Ω) :
       (chosenWeakPartialOrZero_memLp_of_mem (d := d) (Ω := Ω)
         (MemWkp.one_iff_memW1p.mp (Quotient.out u).2) k).toLp
         (chosenWeakPartialOrZero (d := d) p k (Quotient.out u).1 Ω) := by
-  conv_lhs => rw [← emk_erep (d := d) 1 p (Fact.out : 1 ≤ p) Ω u]
+  conv_lhs => rw [← Quotient.out_eq u]
   rfl
 
 end Euclidean

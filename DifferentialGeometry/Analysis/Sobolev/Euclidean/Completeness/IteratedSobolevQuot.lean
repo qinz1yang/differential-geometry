@@ -153,13 +153,6 @@ noncomputable def erep
     EuclidWkp (d := d) k p hp Ω :=
   Quotient.out a
 
-theorem emk_erep
-    (k : ℕ) (p : ℝ≥0∞) (hp : 1 ≤ p)
-    (Ω : Set (EuclideanSpace ℝ (Fin d))) [Fact (IsOpen Ω)]
-    (a : EuclidWkpQ (d := d) k p hp Ω) :
-    emk (d := d) k p hp Ω (erep (d := d) k p hp Ω a) = a :=
-  Quotient.out_eq a
-
 theorem eadd_zero
     (k : ℕ) {p : ℝ≥0∞} (hp : 1 ≤ p)
     {Ω : Set (EuclideanSpace ℝ (Fin d))} [Fact (IsOpen Ω)]
@@ -511,8 +504,8 @@ theorem ewkpComplete
     refine ⟨N, ?_⟩
     intro m n hm hn
     have hdist := hN m hm n hn
-    rw [← emk_erep (d := d) k p hp Ω (u m),
-      ← emk_erep (d := d) k p hp Ω (u n), dist_eq_norm] at hdist
+    rw [← Quotient.out_eq (u m),
+      ← Quotient.out_eq (u n), dist_eq_norm] at hdist
     have hreal :
         (iteratedWeakSobolevNorm (d := d) k p
           (fun x => (rep m (u m)).1 x - (rep n (u n)).1 x) Ω).toReal < ε := by
@@ -535,7 +528,7 @@ theorem ewkpComplete
       (fun n => (iteratedWeakSobolevNorm (d := d) k p
         (fun x => (rep n (u n)).1 x - v x) Ω).toReal) := by
     funext n
-    have hu := emk_erep (d := d) k p hp Ω (u n)
+    have hu := Quotient.out_eq (u n)
     let qrep : EuclidWkpQ (d := d) k p hp Ω :=
       emk (d := d) k p hp Ω (rep n (u n))
     rw [dist_eq_norm]
