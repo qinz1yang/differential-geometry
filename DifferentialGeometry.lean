@@ -14400,6 +14400,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterCurvatu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterSupplyCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterSupplyCompatibility
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterSupplyExtendedCeiling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterSupplyOfRetention
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterSupplyStandardCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterThinAmbient
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterThinAmbientCurvatureScale
