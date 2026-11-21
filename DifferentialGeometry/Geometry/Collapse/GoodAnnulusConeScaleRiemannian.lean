@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.RiemannianConeAtInfinityDimension
+public import DifferentialGeometry.Geometry.Collapse.RiemannianConeAtInfinity
+public import DifferentialGeometry.Geometry.Metric.Approximation.HausdorffDimensionBound
 public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianConeScale
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
@@ -41,6 +42,32 @@ universe u w z
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
+
+section
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+
+theorem exists_cone_at_infinity_package_of_sectional_nonneg_finrank {M : Type u}
+    [mM : MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
+    [CompleteSpace M] (g : SmoothRiemannianMetric I M)
+    (hmetric : ∀ a b, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
+    (hsec : ∀ y, SectionalBoundedBelowAt g y 0) (p : M) :
+    ∃ (C : Type u) (mC : MetricSpace C) (o : C), Nonempty (RadialConeData o) ∧
+      ProperSpace C ∧ CompleteSpace C ∧
+      (∀ a b : C, ∃ f : Icc (0 : ℝ) 1 → C, Continuous f ∧
+        f ⟨0, by norm_num⟩ = a ∧ f ⟨1, by norm_num⟩ = b ∧
+        ∀ s t, dist (f s) (f t) = dist a b * dist s t) ∧
+      fourPointComparison 0 (univ : Set C) ∧ dimH (univ : Set C) ≤ Module.finrank ℝ E ∧
+      ∀ ε : ℝ, 0 < ε → ε < 1 → ∃ R₀ : ℝ, ∀ R : ℝ, ∀ hR : 0 < R, R₀ ≤ R →
+        Nonempty (@KleinerLottApprox M C (mM.rescale R⁻¹ (inv_pos.mpr hR)) mC p o ε) := by
+  obtain ⟨C, mC, o, hH, hp, hc, hseg, hcompC, hdim, hK⟩ :=
+    exists_cone_at_infinity_package_of_sectional_nonneg g hmetric hsec p
+  exact ⟨C, mC, o, hH, hp, hc, hseg, hcompC,
+    hdim.trans (dimH_univ_le_finrank_of_riemannian_distance g hmetric), hK⟩
+
+end
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

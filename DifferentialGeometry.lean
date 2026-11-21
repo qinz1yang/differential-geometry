@@ -7602,7 +7602,6 @@ public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.RankExclusio
 public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.RankExclusionApplications
 public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.UniformMetricModel
 public import DifferentialGeometry.Geometry.Collapse.RiemannianConeAtInfinity
-public import DifferentialGeometry.Geometry.Collapse.RiemannianConeAtInfinityDimension
 public import DifferentialGeometry.Geometry.Collapse.ScaleComparisonBounds
 public import DifferentialGeometry.Geometry.Collapse.ScaleInvarianceApplications
 public import DifferentialGeometry.Geometry.Collapse.SelectedZeroModelBalls
