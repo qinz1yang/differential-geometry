@@ -21133,7 +21133,6 @@ public import DifferentialGeometry.Geometry.Neck.LeastRicciField
 public import DifferentialGeometry.Geometry.Neck.LineNeckSimplyConnected
 public import DifferentialGeometry.Geometry.Neck.LocalMetricComparison
 public import DifferentialGeometry.Geometry.Neck.MetricComparisonSingleton
-public import DifferentialGeometry.Geometry.Neck.MiddleSphereExclusion
 public import DifferentialGeometry.Geometry.Neck.ModelWitness
 public import DifferentialGeometry.Geometry.Neck.Naturality
 public import DifferentialGeometry.Geometry.Neck.NeckAnnulusControlPort
