@@ -1231,7 +1231,6 @@ public import DifferentialGeometry.Analysis.Elliptic.Barrier.ManifoldTouchingSup
 public import DifferentialGeometry.Analysis.Elliptic.Barrier.StrongMinimum
 public import DifferentialGeometry.Analysis.Elliptic.Barrier.StrongMinimumUpperSupport
 public import DifferentialGeometry.Analysis.Elliptic.Barrier.SupportComparison
-public import DifferentialGeometry.Analysis.Elliptic.Barrier.TouchingSupportsDifferentiability
 public import DifferentialGeometry.Analysis.Elliptic.BoundedCoefficientEstimate
 public import DifferentialGeometry.Analysis.Elliptic.Coefficients
 public import DifferentialGeometry.Analysis.Elliptic.Coefficients.Extension
