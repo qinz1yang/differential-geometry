@@ -20401,7 +20401,6 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNoda
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalLocalArcs
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalMetric
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalModel
-public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalTangent
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalTransversality
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalTrimming
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CompactConformalDisk
