@@ -3525,7 +3525,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.QuantitativeGrad
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.QuantitativeRegularity
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SmoothTimeMultiplier
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SmoothTimeTest
-public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SourceFormula
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SpacetimeWeakDerivative
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SpatialCommutator
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SpatialGradientEquation
