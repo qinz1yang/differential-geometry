@@ -21,10 +21,6 @@ def affineComparisonMap (rho : ℝ → ℝ) (s t z : ℝ) : ℝ :=
   (affineComparisonFactor rho s t)⁻¹ *
     (z - 2 * Real.pi * ∫ v in s..t, affineComparisonFactor rho s v)
 
-theorem affineComparisonFactor_pos (rho : ℝ → ℝ) (s t : ℝ) :
-    0 < affineComparisonFactor rho s t :=
-  Real.exp_pos _
-
 theorem affineComparisonFactor_continuousOn {rho : ℝ → ℝ} {a b s : ℝ}
     (hrho : ContinuousOn rho (Icc a b)) (hs : s ∈ Icc a b) :
     ContinuousOn (affineComparisonFactor rho s) (Icc a b) := by
@@ -74,8 +70,8 @@ theorem affineComparisonMap_cocycle {rho : ℝ → ℝ} {a b s u t : ℝ}
   unfold affineComparisonMap
   rw [affineComparisonFactor_cocycle hrho hs hu ht,
     affineComparisonPrimitive_cocycle hrho hs hu ht]
-  field_simp [(affineComparisonFactor_pos rho s u).ne',
-    (affineComparisonFactor_pos rho u t).ne']
+  field_simp [(show 0 < affineComparisonFactor rho s u from Real.exp_pos _).ne',
+    (show 0 < affineComparisonFactor rho u t from Real.exp_pos _).ne']
   ring
 
 theorem affineComparisonMap_hasDerivWithinAt {rho : ℝ → ℝ} {a b s t : ℝ}
@@ -83,13 +79,13 @@ theorem affineComparisonMap_hasDerivWithinAt {rho : ℝ → ℝ} {a b s t : ℝ}
     HasDerivWithinAt (fun v => affineComparisonMap rho s v z)
       (-2 * Real.pi - rho t * affineComparisonMap rho s t z) (Icc a b) t := by
   have hF := ((affineComparisonFactor_hasDerivWithinAt hrho hs ht).inv
-    (affineComparisonFactor_pos rho s t).ne').mul
+    (show 0 < affineComparisonFactor rho s t from Real.exp_pos _).ne').mul
     ((hasDerivWithinAt_const t (Icc a b) z).sub
       ((Analysis.intervalIntegral_hasDerivWithinAt
         (affineComparisonFactor_continuousOn hrho hs) hs ht).const_mul (2 * Real.pi)))
   convert! hF using 1
   simp only [affineComparisonMap, Pi.inv_apply, Pi.sub_apply]
-  field_simp [(affineComparisonFactor_pos rho s t).ne']
+  field_simp [(show 0 < affineComparisonFactor rho s t from Real.exp_pos _).ne']
   ring
 
 theorem affineComparisonMap_self (rho : ℝ → ℝ) (s z : ℝ) :
@@ -136,7 +132,7 @@ theorem affineComparisonMap_lipschitz {rho : ℝ → ℝ} {a b s t M : ℝ}
     have hlen : M * (t - s) ≤ M * (b - a) :=
       mul_le_mul_of_nonneg_left (by linarith [hs.1, ht.2]) hM
     linarith
-  rw [hsub, abs_mul, abs_of_pos (inv_pos.mpr (affineComparisonFactor_pos rho s t))]
+  rw [hsub, abs_mul, abs_of_pos (inv_pos.mpr (show 0 < affineComparisonFactor rho s t from Real.exp_pos _))]
   exact mul_le_mul_of_nonneg_right hi (abs_nonneg _)
 
 theorem affineComparison_cocycle_and_hasDerivWithinAt {rho : ℝ → ℝ} {a b : ℝ}
