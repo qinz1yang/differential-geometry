@@ -12488,7 +12488,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ChildBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkComposition
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrBridge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrCast
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrInverse
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrNaturalitySource
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkRigidity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkTransfer
