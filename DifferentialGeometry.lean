@@ -24846,8 +24846,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BettiPolyhedra
 public import DifferentialGeometry.Topology.PiecewiseLinear.Bicollar
 public import DifferentialGeometry.Topology.PiecewiseLinear.BicollarBands
 public import DifferentialGeometry.Topology.PiecewiseLinear.BicollarEmbedding
-public import DifferentialGeometry.Topology.PiecewiseLinear.BicollarInwardMove
-public import DifferentialGeometry.Topology.PiecewiseLinear.BicollarLocalization
 public import DifferentialGeometry.Topology.PiecewiseLinear.BicollarManifold
 public import DifferentialGeometry.Topology.PiecewiseLinear.BigonBall
 public import DifferentialGeometry.Topology.PiecewiseLinear.BigonBoundaryCrossing
@@ -27177,7 +27175,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.TubeFreeFaceStrips
 public import DifferentialGeometry.Topology.PiecewiseLinear.TubeFrontierConnected
 public import DifferentialGeometry.Topology.PiecewiseLinear.TubeGeneralPath
 public import DifferentialGeometry.Topology.PiecewiseLinear.TubeGeneralPosition
-public import DifferentialGeometry.Topology.PiecewiseLinear.TubeInwardMotion
 public import DifferentialGeometry.Topology.PiecewiseLinear.TubeOfGraphDualCells
 public import DifferentialGeometry.Topology.PiecewiseLinear.TubePairInterior
 public import DifferentialGeometry.Topology.PiecewiseLinear.TubePairSimplyConnected
