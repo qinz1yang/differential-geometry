@@ -9193,12 +9193,9 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.EndpointShape
 public import DifferentialGeometry.Geometry.Comparison.Variation.ExponentialEndpoint
 public import DifferentialGeometry.Geometry.Comparison.Variation.ExponentialTail
 public import DifferentialGeometry.Geometry.Comparison.Variation.Field.ChartConstruction
-public import DifferentialGeometry.Geometry.Comparison.Variation.Field.CompactExponential
 public import DifferentialGeometry.Geometry.Comparison.Variation.Field.FiniteJointFrames
 public import DifferentialGeometry.Geometry.Comparison.Variation.Field.FiniteJointRealization
 public import DifferentialGeometry.Geometry.Comparison.Variation.Field.FiniteRegularity
-public import DifferentialGeometry.Geometry.Comparison.Variation.Field.JointRealization
-public import DifferentialGeometry.Geometry.Comparison.Variation.Field.LocalJointRealization
 public import DifferentialGeometry.Geometry.Comparison.Variation.Field.PairRealization
 public import DifferentialGeometry.Geometry.Comparison.Variation.Field.ParameterVariationCorrection
 public import DifferentialGeometry.Geometry.Comparison.Variation.Field.PrescribedEndpoints
