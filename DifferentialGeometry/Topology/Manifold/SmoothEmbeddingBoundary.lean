@@ -25,13 +25,6 @@ variable {E F H H' M N : Type*}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
 
-omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [IsManifold I ∞ M] [IsManifold J ∞ N] in
-theorem fderiv_writtenInExtChartAt_of_isInteriorPoint {f : M → N} {x : M}
-    (hf : ContMDiffAt I J ∞ f x) (hx : I.IsInteriorPoint x) :
-    fderiv ℝ (writtenInExtChartAt I J x f) (extChartAt I x x) = mfderiv I J f x := by
-  rw [(hf.mdifferentiableAt (by simp)).mfderiv]
-  exact (fderivWithin_of_mem_nhds (mem_interior_iff_mem_nhds.mp hx)).symm
-
 omit [FiniteDimensional ℝ F] in
 private theorem eventually_isInvertible_fderiv {G : E → F} {V : Set E} {a : E}
     (hV : IsOpen V) (ha : a ∈ V) (hG : ContDiffOn ℝ ∞ G V)
@@ -71,7 +64,11 @@ theorem isLocalDiffeomorphAt_of_isInteriorPoint_of_bijective {f : M → N} {x : 
   have hinvK : (fderiv ℝ K (c x)).IsInvertible := by
     have hKdef : K = writtenInExtChartAt I J x f := rfl
     have hcz : c x = extChartAt I x x := rfl
-    rw [hKdef, hcz, fderiv_writtenInExtChartAt_of_isInteriorPoint hf.contMDiffAt hx]
+    have hfderiv :
+        fderiv ℝ (writtenInExtChartAt I J x f) (extChartAt I x x) = mfderiv I J f x := by
+      rw [(hf.contMDiffAt.mdifferentiableAt (by simp)).mfderiv]
+      exact (fderivWithin_of_mem_nhds (mem_interior_iff_mem_nhds.mp hx)).symm
+    rw [hKdef, hcz, hfderiv]
     exact ⟨(LinearEquiv.ofBijective (mfderiv I J f x).toLinearMap hb).toContinuousLinearEquiv,
       rfl⟩
   have hevent := eventually_isInvertible_fderiv hV hcxV hK hinvK
