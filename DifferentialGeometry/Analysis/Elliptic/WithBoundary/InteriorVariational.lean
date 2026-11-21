@@ -36,23 +36,14 @@ abbrev InteriorVariational.I_half (n : ℕ) [NeZero n] :
 
 variable [T2Space M] [CompactSpace M]
 
-noncomputable def H1ComplInteriorBilin
+lemma innerSL_H1ComplInterior_isCoercive
     (g : SmoothRiemannianMetric (InteriorVariational.I_half n) M) :
-    H1ComplInterior g →L[ℝ] H1ComplInterior g →L[ℝ] ℝ :=
-  innerSL ℝ
-
-@[simp] lemma H1ComplInteriorBilin_apply
-    (g : SmoothRiemannianMetric (InteriorVariational.I_half n) M)
-    (u v : H1ComplInterior g) :
-    H1ComplInteriorBilin g u v = ⟪u, v⟫_ℝ := rfl
-
-lemma H1ComplInteriorBilin_isCoercive
-    (g : SmoothRiemannianMetric (InteriorVariational.I_half n) M) :
-    IsCoercive (H1ComplInteriorBilin g) := by
+    IsCoercive (innerSL ℝ : H1ComplInterior g →L[ℝ] H1ComplInterior g →L[ℝ] ℝ) := by
   refine ⟨1, zero_lt_one, ?_⟩
   intro u
   rw [one_mul]
-  rw [show H1ComplInteriorBilin g u u = ⟪u, u⟫_ℝ from rfl]
+  rw [show (innerSL ℝ : H1ComplInterior g →L[ℝ] H1ComplInterior g →L[ℝ] ℝ) u u =
+    ⟪u, u⟫_ℝ from rfl]
   rw [real_inner_self_eq_norm_sq]
   ring_nf
   exact le_refl _
@@ -95,12 +86,7 @@ noncomputable def H1ComplInteriorLaxMilgramEquiv
     (g : SmoothRiemannianMetric (InteriorVariational.I_half n) M) :
     H1ComplInterior g ≃L[ℝ] H1ComplInterior g :=
   IsCoercive.continuousLinearEquivOfBilin
-    (H1ComplInteriorBilin_isCoercive g)
-
-@[simp] lemma H1ComplInteriorLaxMilgramEquiv_apply
-    (g : SmoothRiemannianMetric (InteriorVariational.I_half n) M) (u w : H1ComplInterior g) :
-    ⟪H1ComplInteriorLaxMilgramEquiv g u, w⟫_ℝ = ⟪u, w⟫_ℝ :=
-  IsCoercive.continuousLinearEquivOfBilin_apply _ u w
+    (innerSL_H1ComplInterior_isCoercive g)
 
 noncomputable def H1ComplInteriorRieszRepr
     (g : SmoothRiemannianMetric (InteriorVariational.I_half n) M) :

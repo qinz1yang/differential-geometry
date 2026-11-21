@@ -227,19 +227,21 @@ lemma inner_smoothToH1ComplInterior_smoothToH1ComplInterior
   rw [UniformSpace.Completion.inner_coe (𝕜 := ℝ) u v]
   rfl
 
-lemma H1ComplInteriorBilin_smoothToH1ComplInterior_smoothToH1ComplInterior
+lemma innerSL_smoothToH1ComplInterior_smoothToH1ComplInterior
     {g : SmoothRiemannianMetric (InteriorSmoothBridge.I_half n) M} (u v : InteriorSmoothScalar g) :
-    H1ComplInteriorBilin g (smoothToH1ComplInterior g u) (smoothToH1ComplInterior g v) =
+    (innerSL ℝ : H1ComplInterior g →L[ℝ] H1ComplInterior g →L[ℝ] ℝ)
+      (smoothToH1ComplInterior g u) (smoothToH1ComplInterior g v) =
       interiorSmoothScalarH1Inner u v := by
-  rw [H1ComplInteriorBilin_apply]
+  rw [innerSL_apply_apply]
   exact inner_smoothToH1ComplInterior_smoothToH1ComplInterior u v
 
 theorem interiorSmoothScalar_bilin_eq_lpFunctional_smooth
     {g : SmoothRiemannianMetric (InteriorSmoothBridge.I_half n) M}
     (u v : InteriorSmoothScalar g) :
-    H1ComplInteriorBilin g (smoothToH1ComplInterior g u) (smoothToH1ComplInterior g v) =
+    (innerSL ℝ : H1ComplInterior g →L[ℝ] H1ComplInterior g →L[ℝ] ℝ)
+      (smoothToH1ComplInterior g u) (smoothToH1ComplInterior g v) =
       lpFunctionalCLMInterior g u.oneSubLapClassicalLp (smoothToH1ComplInterior g v) := by
-  rw [H1ComplInteriorBilin_smoothToH1ComplInterior_smoothToH1ComplInterior,
+  rw [innerSL_smoothToH1ComplInterior_smoothToH1ComplInterior,
     interiorSmoothScalarH1Inner_eq_lpInner_oneSubLap]
   rw [lpFunctionalCLMInterior_apply, H1ComplInteriorToLp_smoothToH1ComplInterior]
   exact real_inner_comm _ _
@@ -258,15 +260,18 @@ theorem denseRange_smoothToH1ComplInterior
 theorem smoothToH1ComplInterior_bilin_eq_lpFunctional
     {g : SmoothRiemannianMetric (InteriorSmoothBridge.I_half n) M}
     (u : InteriorSmoothScalar g) (w : H1ComplInterior g) :
-    H1ComplInteriorBilin g (smoothToH1ComplInterior g u) w =
+    (innerSL ℝ : H1ComplInterior g →L[ℝ] H1ComplInterior g →L[ℝ] ℝ)
+      (smoothToH1ComplInterior g u) w =
       lpFunctionalCLMInterior g u.oneSubLapClassicalLp w := by
   let L : H1ComplInterior g → ℝ := fun w =>
-    H1ComplInteriorBilin g (smoothToH1ComplInterior g u) w
+    (innerSL ℝ : H1ComplInterior g →L[ℝ] H1ComplInterior g →L[ℝ] ℝ)
+      (smoothToH1ComplInterior g u) w
   let R : H1ComplInterior g → ℝ := fun w =>
     lpFunctionalCLMInterior g u.oneSubLapClassicalLp w
   change L w = R w
   have hL_cont : Continuous L :=
-    (H1ComplInteriorBilin g (smoothToH1ComplInterior g u)).continuous
+    ((innerSL ℝ : H1ComplInterior g →L[ℝ] H1ComplInterior g →L[ℝ] ℝ)
+      (smoothToH1ComplInterior g u)).continuous
   have hR_cont : Continuous R :=
     (lpFunctionalCLMInterior g u.oneSubLapClassicalLp).continuous
   have hLR_smooth :
@@ -284,7 +289,8 @@ theorem smoothToH1ComplInterior_eq_resolventInterior_oneSubLap
   apply ext_inner_right ℝ
   intro w
   rw [show ⟪smoothToH1ComplInterior g u, w⟫_ℝ =
-        H1ComplInteriorBilin g (smoothToH1ComplInterior g u) w from rfl]
+        (innerSL ℝ : H1ComplInterior g →L[ℝ] H1ComplInterior g →L[ℝ] ℝ)
+          (smoothToH1ComplInterior g u) w from rfl]
   rw [smoothToH1ComplInterior_bilin_eq_lpFunctional u w]
   rw [resolventInterior_inner_eq_lpFunctional]
   rw [lpFunctionalCLMInterior_apply]
