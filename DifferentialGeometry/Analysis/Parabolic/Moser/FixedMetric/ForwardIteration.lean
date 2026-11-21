@@ -1332,7 +1332,7 @@ theorem nestedForwardMoserNorm_interpolation_step_le_exp_of_supersolution
           htheta htheta_one (hq_eq)
           (hexponent_le.trans_lt hqbar_one)
           (moserCutoffLevelBetween_strictMono hlowerUpper)
-          (moserUpperTimeLevel_strictAnti hτb)
+          (strictAnti_nat_of_succ_lt (moserUpperTimeLevel_succ_lt hτb))
           (haτ.trans (moserUpperTimeLevel_lt hτb (k + 1)).le) hB hrho
           (fun t ht x => hpde t
             ⟨ht.1, ht.2.trans (moserUpperTimeLevel_le hτb k)⟩ x))

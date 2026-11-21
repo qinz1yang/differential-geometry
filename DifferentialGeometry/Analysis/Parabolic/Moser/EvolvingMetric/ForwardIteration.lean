@@ -1115,7 +1115,7 @@ theorem nestedForwardMoserNorm_interpolation_step_le_exp_of_evolving_supersoluti
   have hinnerOuter : innerNorm p ≤ outerNorm := by
     exact localizedSpacetimeRpowNorm_mono_measure
       (I := I) (M := M) u hu.continuous hpos hp le_rfl
-        ((moserUpperTimeLevel_strictAnti hτb).antitone (Nat.le_succ k))
+        ((strictAnti_nat_of_succ_lt (moserUpperTimeLevel_succ_lt hτb)).antitone (Nat.le_succ k))
         hinnerOuterCutoff
   have hgain : innerNorm r ≤ Real.exp cost * outerNorm := by
     simpa only [innerNorm, outerNorm, inner, outer, p, r, cost, level, upperTime,

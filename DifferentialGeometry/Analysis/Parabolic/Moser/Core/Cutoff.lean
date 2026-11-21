@@ -180,15 +180,11 @@ theorem moserUpperTimeLevel_succ_lt {τ b : ℝ} (hτb : τ < b) (k : ℕ) :
   rw [← sub_pos, moserUpperTimeLevel_sub_succ]
   exact moserUpperTimeWidth_pos hτb k
 
-theorem moserUpperTimeLevel_strictAnti {τ b : ℝ} (hτb : τ < b) :
-    StrictAnti (moserUpperTimeLevel τ b) := by
-  exact strictAnti_nat_of_succ_lt (moserUpperTimeLevel_succ_lt hτb)
-
 theorem moserUpperTimeLevel_le {τ b : ℝ} (hτb : τ < b) (k : ℕ) :
     moserUpperTimeLevel τ b k ≤ b := by
   calc
     moserUpperTimeLevel τ b k ≤ moserUpperTimeLevel τ b 0 :=
-      (moserUpperTimeLevel_strictAnti hτb).antitone (Nat.zero_le k)
+      (strictAnti_nat_of_succ_lt (moserUpperTimeLevel_succ_lt hτb)).antitone (Nat.zero_le k)
     _ = b := moserUpperTimeLevel_zero τ b
 
 theorem moserUpperTimeLevel_lt {τ b : ℝ} (hτb : τ < b) (k : ℕ) :
@@ -201,16 +197,12 @@ theorem moserTimeLevel_lt_succ {a τ : ℝ} (haτ : a < τ) (k : ℕ) :
   rw [← sub_pos, moserTimeLevel_succ_sub]
   exact moserTimeWidth_pos haτ k
 
-theorem moserTimeLevel_strictMono {a τ : ℝ} (haτ : a < τ) :
-    StrictMono (moserTimeLevel a τ) := by
-  exact strictMono_nat_of_lt_succ (moserTimeLevel_lt_succ haτ)
-
 theorem moserTimeLevel_le {a τ : ℝ} (haτ : a < τ) (k : ℕ) :
     a ≤ moserTimeLevel a τ k := by
   calc
     a = moserTimeLevel a τ 0 := (moserTimeLevel_zero a τ).symm
     _ ≤ moserTimeLevel a τ k :=
-      (moserTimeLevel_strictMono haτ).monotone (Nat.zero_le k)
+      (strictMono_nat_of_lt_succ (moserTimeLevel_lt_succ haτ)).monotone (Nat.zero_le k)
 
 theorem moserTimeLevel_lt {a τ : ℝ} (haτ : a < τ) (k : ℕ) :
     moserTimeLevel a τ k < τ := by
