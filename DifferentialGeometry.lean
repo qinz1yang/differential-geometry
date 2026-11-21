@@ -26182,7 +26182,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.FaceBalls
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceDiskIncidence
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceDisks
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceInterior
-public import DifferentialGeometry.Topology.PiecewiseLinear.FaceLevelPolygons
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceLink
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceNeighborhoodBall
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceNeighborhoodLink
@@ -26333,16 +26332,12 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.HeightCaps
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightCellDeletion
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightChange
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightChart
-public import DifferentialGeometry.Topology.PiecewiseLinear.HeightComplexStability
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightCone
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightCut
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightExtension
-public import DifferentialGeometry.Topology.PiecewiseLinear.HeightFaceStability
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightFiber
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightFiberCircle
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightFiberClosure
-public import DifferentialGeometry.Topology.PiecewiseLinear.HeightFiberGluing
-public import DifferentialGeometry.Topology.PiecewiseLinear.HeightFiberWitness
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightFilling
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightFreeSlab
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightGermTransport
