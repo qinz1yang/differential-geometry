@@ -4571,7 +4571,6 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Wea
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.WeakLimit
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.WeightedSpatialLp
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.ZeroExtension
-public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.ZeroTraceExtension
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.ZeroTraceRange
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivativeLift
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivativeProduct
