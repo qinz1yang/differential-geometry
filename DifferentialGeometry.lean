@@ -17279,7 +17279,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Fini
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteHorizonContinuation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteHorizonExtinction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteMetricCutCapCurvature
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteMetricCutCapJetBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteMetricEventDebit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteMetricEventDebitRecentering
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteMetricEventVolume
