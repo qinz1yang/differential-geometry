@@ -1104,11 +1104,9 @@ public import DifferentialGeometry.Analysis.Complex.RadialMoments
 public import DifferentialGeometry.Analysis.Complex.RadialSuspension
 public import DifferentialGeometry.Analysis.Complex.RadialVariation
 public import DifferentialGeometry.Analysis.Complex.Ray
-public import DifferentialGeometry.Analysis.Complex.RiemannMapping.BoundaryGrowth
 public import DifferentialGeometry.Analysis.Complex.RiemannMapping.BoundaryHomeomorphism
 public import DifferentialGeometry.Analysis.Complex.RiemannMapping.BoundaryModulus
 public import DifferentialGeometry.Analysis.Complex.RiemannMapping.DiskCoordinates
-public import DifferentialGeometry.Analysis.Complex.RiemannMapping.DiskImage
 public import DifferentialGeometry.Analysis.Complex.RiemannMapping.InverseBoundary
 public import DifferentialGeometry.Analysis.Complex.RiemannMapping.LipschitzExtension
 public import DifferentialGeometry.Analysis.Complex.RiemannMapping.Onto
