@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundedCurvatureAtDistanceTerminalEndpoints
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceChainBuffers
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TerminalCurvatureEscapeWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedTerminalCompactnessWindowStart
@@ -25,39 +26,6 @@ open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
-
-private theorem endpoint_scalar_eq_limit_P6WB {P : OrientedThreeStage.{u}} {a s : ℝ}
-    (A : P.ClosedSlab a s)
-    (x : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen) :
-    metricScalarAt (A.endpointTerminalLimitMetric P).metric x = A.flow.scalar s x.val :=
-  metricScalarAt_restrictOpen _ _ _
-
-private theorem endpoint_ball_subset_of_scaled_limit_ball_P6WB {P : OrientedThreeStage.{u}}
-    {a s : ℝ} (A : P.ClosedSlab a s) {Q : ℝ} (hQ : 0 < Q)
-    (x : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen) (U : Set P.Carrier)
-    {Rad r : ℝ} (hr : Real.sqrt Q * r ≤ Rad)
-    (hU : ∀ y ∈ riemannianBallOf (scaleMetric Q hQ (A.endpointTerminalLimitMetric P).metric) x
-      Rad, y.val ∈ U) :
-    riemannianBallOf (A.flow.base.metric s) x.val r ⊆ U := by
-  let U' : Set ((A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen) :=
-    {y | y.val ∈ U}
-  have hU' : riemannianBallOf (scaleMetric Q hQ
-      (A.endpointTerminalLimitMetric P).metric) x Rad ⊆ U' := by
-    intro y hy
-    exact hU y hy
-  have hsub : riemannianBallOf (A.endpointTerminalLimitMetric P).metric x r ⊆ U' :=
-    DifferentialGeometry.riemannianBallOf_subset_of_scaled_ball
-      (A.endpointTerminalLimitMetric P).metric hQ hr hU'
-  intro w hw
-  have hmem : w ∈ (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen := by
-    change w ∈ (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularRegion
-    rw [A.terminalRegularRegion_eq_univ P]
-    trivial
-  have hw' : riemannianEDistOf (A.endpointTerminalLimitMetric P).metric x ⟨w, hmem⟩ <
-      ENNReal.ofReal r := by
-    rw [A.riemannianEDistOf_endpointTerminalLimitMetric]
-    exact hw
-  exact hsub hw'
 
 private theorem scaled_propagation_radius_bounds_P6WB (Cgrad : ℝ≥0) {Q R₀ Rad : ℝ}
     (hQ : 0 < Q) (hR₀ : 0 < R₀) (hR₀Rad : R₀ + 2 ≤ Rad) :
@@ -214,13 +182,13 @@ theorem
     intro i
     obtain ⟨hρ, hrad⟩ := scaled_propagation_radius_bounds_P6WB Cgrad (hQpos i) hR₀ hR₀Rad
     exact (A i).eventually_moving_ball_subset_of_terminal_ball (U i) (x i).val hρ
-      (endpoint_ball_subset_of_scaled_limit_ball_P6WB (A i) (hQpos i) (x i) (U i) hrad (hU i))
+      (endpoint_ball_subset_of_scaled_limit_ball (A i) (hQpos i) (x i) (U i) hrad (hU i))
   obtain ⟨rho, ind, hrho, hind, hinner, z, hfinite, hdist, hscalarEscape⟩ :=
     exists_terminal_scalar_escape_radius_of_derivative_bounds_window
       (fun i => (H i).stage (Fin.last (H i).eventCount))
       (fun i => (H i).time (Fin.last (H i).eventCount)) time G L x
       (fun i => (A i).flow.scalar (time i) (x i).val) hQpos Cgrad q hqQ U a ha hgradient hUt
-      (fun i => (endpoint_scalar_eq_limit_P6WB (A i) (x i)).le) ⟨R₀, hR₀, hfail₀⟩
+      (fun i => (endpoint_scalar_eq_limit (A i) (x i)).le) ⟨R₀, hR₀, hfail₀⟩
   have hrhoR : rho ≤ R₀ := by
     by_contra hlt
     have hlt : R₀ < rho := lt_of_not_ge hlt
@@ -344,7 +312,7 @@ theorem
         change metricScalarAt (scaleMetric
           ((A (ind (f n))).flow.scalar (time (ind (f n))) (x (ind (f n))).val)
           (hQpos (ind (f n))) (L (ind (f n))).metric) (x (ind (f n))) = 1
-        rw [metricScalarAt_scaleMetric, endpoint_scalar_eq_limit_P6WB, inv_mul_cancel₀]
+        rw [metricScalarAt_scaleMetric, endpoint_scalar_eq_limit, inv_mul_cancel₀]
         exact (hQpos (ind (f n))).ne')
   exact ⟨f, hf, r, hr, hrlim, P, F, M, hscalarOne, hcanonicalDomain, hradial, hcompact,
     hcapture, hmetric, fun n => hfinite (f n), hdist.comp hf.tendsto_atTop,

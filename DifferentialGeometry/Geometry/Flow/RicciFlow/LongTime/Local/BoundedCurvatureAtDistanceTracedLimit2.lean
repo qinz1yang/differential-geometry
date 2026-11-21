@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundedCurvatureAtDistanceTerminalEndpoints
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceChainBuffers
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TerminalCurvatureEscape
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.NormalizedTerminalBallVolumeRegion
@@ -25,38 +26,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
-private theorem endpoint_scalar_eq_limit_P6L {P : OrientedThreeStage.{u}} {a s : ℝ}
-    (A : P.ClosedSlab a s)
-    (x : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen) :
-    metricScalarAt (A.endpointTerminalLimitMetric P).metric x = A.flow.scalar s x.val :=
-  metricScalarAt_restrictOpen _ _ _
-
-private theorem endpoint_ball_subset_of_scaled_limit_ball_P6L {P : OrientedThreeStage.{u}}
-    {a s : ℝ} (A : P.ClosedSlab a s) {Q : ℝ} (hQ : 0 < Q)
-    (x : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen) (U : Set P.Carrier)
-    {Rad r : ℝ} (hr : Real.sqrt Q * r ≤ Rad)
-    (hU : ∀ y ∈ riemannianBallOf (scaleMetric Q hQ (A.endpointTerminalLimitMetric P).metric) x
-      Rad, y.val ∈ U) :
-    riemannianBallOf (A.flow.base.metric s) x.val r ⊆ U := by
-  intro w hw
-  have hmem : w ∈ (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen := by
-    change w ∈ (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularRegion
-    rw [A.terminalRegularRegion_eq_univ _]
-    trivial
-  apply hU ⟨w, hmem⟩
-  change riemannianEDistOf (scaleMetric Q hQ (A.endpointTerminalLimitMetric P).metric) x
-    ⟨w, hmem⟩ < ENNReal.ofReal Rad
-  rw [DifferentialGeometry.edistOf_scale, A.riemannianEDistOf_endpointTerminalLimitMetric]
-  have hw' : riemannianEDistOf (A.flow.base.metric s) x.val w < ENNReal.ofReal r := hw
-  have hsq : ENNReal.ofReal (Real.sqrt Q) ≠ 0 :=
-    (ENNReal.ofReal_pos.mpr (Real.sqrt_pos.mpr hQ)).ne'
-  calc ENNReal.ofReal (Real.sqrt Q) * riemannianEDistOf (A.flow.base.metric s) x.val w
-      < ENNReal.ofReal (Real.sqrt Q) * ENNReal.ofReal r := by
-        have h := ENNReal.mul_lt_mul_left hsq ENNReal.ofReal_ne_top hw'
-        rwa [mul_comm, mul_comm (ENNReal.ofReal r)] at h
-    _ = ENNReal.ofReal (Real.sqrt Q * r) :=
-        (ENNReal.ofReal_mul (Real.sqrt_nonneg Q)).symm
-    _ ≤ ENNReal.ofReal Rad := ENNReal.ofReal_le_ofReal hr
 
 theorem RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_traced_buffer_rad
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
@@ -199,13 +168,13 @@ theorem RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_trace
         Real.sqrt (2 * (A i).flow.scalar (time i) (x i).val)) := by
       exact mul_pos (by norm_num) (div_pos hlpr (hsQ.trans_le hs2))
     exact (A i).eventually_moving_ball_subset_of_terminal_ball (U i) (x i).val hρ
-      (endpoint_ball_subset_of_scaled_limit_ball_P6L (A i) (hQpos i) (x i) (U i) hrad (hU i))
+      (endpoint_ball_subset_of_scaled_limit_ball (A i) (hQpos i) (x i) (U i) hrad (hU i))
   obtain ⟨rho, ind, hrho, hind, hinner, z, hfinite, hdist, hscalarEscape⟩ :=
     exists_terminal_scalar_escape_radius_of_gradient_bound_on_region
       (fun i => (H i).stage (Fin.last (H i).eventCount))
       (fun i => (H i).time (Fin.last (H i).eventCount)) time G L x
       (fun i => (A i).flow.scalar (time i) (x i).val) hQpos Cgrad q hqQ U hgradient hUt
-      (fun i => (endpoint_scalar_eq_limit_P6L (A i) (x i)).le) ⟨R₀, hR₀, hfail₀⟩
+      (fun i => (endpoint_scalar_eq_limit (A i) (x i)).le) ⟨R₀, hR₀, hfail₀⟩
   have hrhoR : rho ≤ R₀ := by
     by_contra hlt
     have hlt : R₀ < rho := lt_of_not_ge hlt
@@ -331,7 +300,7 @@ theorem RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_trace
         change metricScalarAt (scaleMetric
           ((A (ind (f n))).flow.scalar (time (ind (f n))) (x (ind (f n))).val)
           (hQpos (ind (f n))) (L (ind (f n))).metric) (x (ind (f n))) = 1
-        rw [metricScalarAt_scaleMetric, endpoint_scalar_eq_limit_P6L, inv_mul_cancel₀]
+        rw [metricScalarAt_scaleMetric, endpoint_scalar_eq_limit, inv_mul_cancel₀]
         exact (hQpos (ind (f n))).ne')
   exact ⟨f, hf, r, hr, hrlim, P, F, M, hscalarOne, hcanonicalDomain, hradial, hcompact,
     hcapture, hmetric, fun n => hfinite (f n), hdist.comp hf.tendsto_atTop,
