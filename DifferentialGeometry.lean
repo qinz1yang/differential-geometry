@@ -14284,7 +14284,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedTime
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedTimeFirstExit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedTimeTraceWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedTraceDistance
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedTraceSurvival
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedUniformTraceWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PrescribedAccuracyJoin
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreviousDerivativeCases
