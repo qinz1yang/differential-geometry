@@ -9019,7 +9019,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovSectio
 public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovSectionalThreeApplications
 public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovVolumeRatio
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryAlivePrefixMinimum
-public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryAmbientRay
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthAngularContinuation
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthCovariantPairing
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthDensityLimit
