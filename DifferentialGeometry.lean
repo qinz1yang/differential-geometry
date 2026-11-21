@@ -25736,7 +25736,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CirclePrismCompariso
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleReflection
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleRemovalDescent
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleSolidTorus
-public import DifferentialGeometry.Topology.PiecewiseLinear.CircleSubfamily
 public import DifferentialGeometry.Topology.PiecewiseLinear.ClawBall
 public import DifferentialGeometry.Topology.PiecewiseLinear.ClawHoles
 public import DifferentialGeometry.Topology.PiecewiseLinear.ClawIncidence
@@ -26128,7 +26127,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderSideExtensio
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderSpine
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderSplice
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalAnnuli
-public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalBigonCancellation
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalBoundaryMeridian
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCancellation
@@ -26279,7 +26277,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.EdgeGraphRegions
 public import DifferentialGeometry.Topology.PiecewiseLinear.EdgeMatchingLeaf
 public import DifferentialGeometry.Topology.PiecewiseLinear.EdgeSideCoordinates
 public import DifferentialGeometry.Topology.PiecewiseLinear.EdgeTargetPrism
-public import DifferentialGeometry.Topology.PiecewiseLinear.EmbeddedBallTransport
 public import DifferentialGeometry.Topology.PiecewiseLinear.EmptyAnnularRegion
 public import DifferentialGeometry.Topology.PiecewiseLinear.EmptyBoundaryManifold
 public import DifferentialGeometry.Topology.PiecewiseLinear.Endgame
@@ -27535,7 +27532,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SeamFillingTraceMoti
 public import DifferentialGeometry.Topology.PiecewiseLinear.SeamMarkedBandFilling
 public import DifferentialGeometry.Topology.PiecewiseLinear.SeamVolumeExtension
 public import DifferentialGeometry.Topology.PiecewiseLinear.SecondMotionCarriers
-public import DifferentialGeometry.Topology.PiecewiseLinear.SecondTraceTransport
 public import DifferentialGeometry.Topology.PiecewiseLinear.SecondVertexMotion
 public import DifferentialGeometry.Topology.PiecewiseLinear.SegmentSplit
 public import DifferentialGeometry.Topology.PiecewiseLinear.SeparatesOfLocallyEventuallyEq
@@ -27710,9 +27706,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SplittingDiskBoundar
 public import DifferentialGeometry.Topology.PiecewiseLinear.SplittingDiskRim
 public import DifferentialGeometry.Topology.PiecewiseLinear.SquareChart
 public import DifferentialGeometry.Topology.PiecewiseLinear.SquareConcat
-public import DifferentialGeometry.Topology.PiecewiseLinear.SquareCrosscutCancellation
 public import DifferentialGeometry.Topology.PiecewiseLinear.SquareCrossingChain
-public import DifferentialGeometry.Topology.PiecewiseLinear.SquareCylindricalCancellation
 public import DifferentialGeometry.Topology.PiecewiseLinear.SquareHomotopyToSurface
 public import DifferentialGeometry.Topology.PiecewiseLinear.SquareShellArcs
 public import DifferentialGeometry.Topology.PiecewiseLinear.SquareShellCrosscutTools
