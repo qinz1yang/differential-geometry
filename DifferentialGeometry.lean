@@ -12602,7 +12602,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapBirthSupp
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapCeilingLastSlab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapCollarWitness
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapExclude
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapInitScalar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapKcapMain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapMargins
