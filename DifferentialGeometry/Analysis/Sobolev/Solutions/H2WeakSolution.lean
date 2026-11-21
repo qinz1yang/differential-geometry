@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient
 public import DifferentialGeometry.External.DeGiorgi.PositivePart
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.Multiply
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.SmoothWeakSolutionH2
 
 @[expose] public section
 
@@ -10,6 +11,7 @@ noncomputable section
 
 open MeasureTheory Metric Filter Topology Set Function
 open DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBounds
 open scoped ENNReal NNReal Convolution Pointwise BigOperators InnerProductSpace
   RealInnerProductSpace
 
@@ -18,28 +20,6 @@ namespace DifferentialGeometry.Analysis.Sobolev.H2WeakSolution
 variable {d : ℕ} [NeZero d]
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
-
-omit [NeZero d] in
-private lemma contDiff_kdi_partial
-    {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u) (i k : Fin d) :
-    ContDiff ℝ (⊤ : ℕ∞) (fun y : E =>
-      (fderiv ℝ (fun z : E => (fderiv ℝ u z) (EuclideanSpace.single i 1)) y)
-        (EuclideanSpace.single k 1)) := by
-  have h_fderiv_smooth : ContDiff ℝ (⊤ : ℕ∞) (fderiv ℝ u) :=
-    hu.fderiv_right (m := (⊤ : ℕ∞)) (by simp)
-  have h_apply_i : ContDiff ℝ (⊤ : ℕ∞)
-      (fun T : E →L[ℝ] ℝ => T (EuclideanSpace.single i 1)) :=
-    (ContinuousLinearMap.apply ℝ ℝ (EuclideanSpace.single i (1 : ℝ))).contDiff
-  have h_partial : ContDiff ℝ (⊤ : ℕ∞)
-      (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single i 1)) :=
-    h_apply_i.comp h_fderiv_smooth
-  have h_fderiv_partial : ContDiff ℝ (⊤ : ℕ∞)
-      (fderiv ℝ (fun z : E => (fderiv ℝ u z) (EuclideanSpace.single i 1))) :=
-    h_partial.fderiv_right (m := (⊤ : ℕ∞)) (by simp)
-  have h_apply_k : ContDiff ℝ (⊤ : ℕ∞)
-      (fun T : E →L[ℝ] ℝ => T (EuclideanSpace.single k 1)) :=
-    (ContinuousLinearMap.apply ℝ ℝ (EuclideanSpace.single k (1 : ℝ))).contDiff
-  exact h_apply_k.comp h_fderiv_partial
 
 omit [NeZero d] in
 private lemma hasCompactSupport_partial_aux
@@ -65,27 +45,6 @@ private lemma memLp_two_continuous_compact_support_restrict
     (S : Set E) :
     MemLp f 2 (volume.restrict S) :=
   (hf_cont.memLp_of_hasCompactSupport hf_support).restrict S
-
-omit [NeZero d] in
-theorem hasWeakPartialDeriv_kdi_partial_of_smooth
-    {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u)
-    {Ω : Set E} (hΩ : IsOpen Ω) (i k : Fin d) :
-    DeGiorgi.HasWeakPartialDeriv (d := d) k
-      (fun y : E =>
-        (fderiv ℝ (fun z : E => (fderiv ℝ u z) (EuclideanSpace.single i 1)) y)
-          (EuclideanSpace.single k 1))
-      (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single i 1))
-      Ω := by
-  have h_partial : ContDiff ℝ (⊤ : ℕ∞)
-      (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single i 1)) :=
-    Euclidean.contDiff_partial_eta hu i
-  have h_partial_C1 : ContDiff ℝ 1
-      (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single i 1)) :=
-    h_partial.of_le (by norm_cast)
-  exact DeGiorgi.HasWeakPartialDeriv.of_contDiff (d := d) hΩ
-    (i := k)
-    (f := fun y : E => (fderiv ℝ u y) (EuclideanSpace.single i 1))
-    h_partial_C1
 
 omit [NeZero d] in
 theorem eLpNorm_kdi_partial_le_of_uniform_diffQuot
@@ -243,7 +202,7 @@ theorem hasWeakPartialDeriv_of_strong_L2_limit
     hw_i_l2 hg_l2 ?_ ?_ ?_ ?_ ?_
   · intro n
     simpa only [ψ, gψ] using
-      hasWeakPartialDeriv_kdi_partial_of_smooth (d := d)
+      hasWeakPartialDeriv_partialDeriv_of_contDiff (d := d)
         (hu_seq_smooth n) hΩ''_open i k
   · intro n
     convert (memLp_two_continuous_compact_support_restrict
@@ -252,7 +211,7 @@ theorem hasWeakPartialDeriv_of_strong_L2_limit
   · simpa only [ψ] using h_partial_converges_Ω''
   · intro n
     convert (memLp_two_continuous_compact_support_restrict
-        (contDiff_kdi_partial (hu_seq_smooth n) i k).continuous
+        (contDiff_secondPartialDeriv (hu_seq_smooth n) i k).continuous
         (hasCompactSupport_kdi_partial (hu_seq_support n) i k) Ω'').sub hg_l2 using 1
   · simpa only [gψ] using h_kdi_converges_Ω''
 

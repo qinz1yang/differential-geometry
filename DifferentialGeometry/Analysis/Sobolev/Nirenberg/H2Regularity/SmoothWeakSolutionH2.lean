@@ -105,7 +105,7 @@ lemma contDiff_secondPartialDeriv
   exact h_apply_k_smooth.comp h_fderiv_smooth_partial
 
 omit [NeZero d] in
-private lemma hasWeakPartialDeriv_partialDeriv_of_contDiff
+lemma hasWeakPartialDeriv_partialDeriv_of_contDiff
     {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u)
     {Ω : Set E} (hΩ : IsOpen Ω)
     (i k : Fin d) :
