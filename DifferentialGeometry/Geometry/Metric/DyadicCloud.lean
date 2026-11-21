@@ -34,12 +34,6 @@ theorem dyadicCloud_floor_pos (n : ℕ) : 0 < dyadicCloudFloor n := by
   unfold dyadicCloudFloor
   positivity
 
-private theorem dyadicCloud_power_le_one (i : ℕ) : (1 / 2 : ℝ) ^ i ≤ 1 :=
-  pow_le_one₀ (by norm_num) (by norm_num)
-
-private theorem dyadicCloud_power_anti : Antitone (fun i : ℕ => (1 / 2 : ℝ) ^ i) :=
-  pow_right_anti₀ (by norm_num) (by norm_num)
-
 theorem dyadicCloud_radius_pos (n : ℕ) (x : ℝ) : 0 < dyadicCloudRadius n x :=
   (dyadicCloud_floor_pos n).trans_le (le_max_left _ _)
 
@@ -51,7 +45,7 @@ theorem dyadicCloud_radius_power {n i : ℕ} (hi : i ≤ n) :
     dyadicCloudRadius n ((1 / 2 : ℝ) ^ i) = (1 / 2 : ℝ) ^ i / 4 := by
   classical
   have hp : 0 < (1 / 2 : ℝ) ^ i := by positivity
-  have hle := dyadicCloud_power_anti hi
+  have hle : (1 / 2 : ℝ) ^ n ≤ (1 / 2 : ℝ) ^ i := pow_right_anti₀ (by norm_num) (by norm_num) hi
   rw [dyadicCloudRadius, abs_of_pos hp, max_eq_right]
   unfold dyadicCloudFloor
   nlinarith
@@ -78,14 +72,14 @@ theorem dyadicCloud_center_bounds {n : ℕ} {x : ℝ} (hx : x ∈ dyadicCloudCen
   · norm_num
   · obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp hx
     exact ⟨(pow_pos (by norm_num : (0 : ℝ) < 1 / 2) i).le,
-      dyadicCloud_power_le_one i⟩
+      pow_le_one₀ (n := i) (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num : (1 / 2 : ℝ) ≤ 1)⟩
 
 theorem dyadicCloud_radius_bounds {n : ℕ} {x : ℝ} (hx : x ∈ dyadicCloudCenters n) :
     dyadicCloudFloor n ≤ dyadicCloudRadius n x ∧ dyadicCloudRadius n x ≤ 1 / 4 := by
   classical
   have hfloor : dyadicCloudFloor n ≤ 1 / 100 := by
     unfold dyadicCloudFloor
-    linarith [dyadicCloud_power_le_one n]
+    linarith [pow_le_one₀ (n := n) (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num : (1 / 2 : ℝ) ≤ 1)]
   obtain ⟨hx0, hx1⟩ := dyadicCloud_center_bounds hx
   refine ⟨le_max_left _ _, max_le (by linarith) ?_⟩
   rw [abs_of_nonneg hx0]
@@ -136,7 +130,7 @@ private theorem dyadicCloud_power_separation {n i j : ℕ} (hi : i < n) (hj : j 
   classical
   have hp : 0 < (1 / 2 : ℝ) ^ i := by positivity
   have hsmall : (1 / 2 : ℝ) ^ j ≤ (1 / 2 : ℝ) ^ i / 2 := by
-    have hh := dyadicCloud_power_anti (Nat.succ_le_of_lt hij)
+    have hh : (1 / 2 : ℝ) ^ j ≤ (1 / 2 : ℝ) ^ (i + 1) := pow_right_anti₀ (by norm_num) (by norm_num) (Nat.succ_le_of_lt hij)
     change (1 / 2 : ℝ) ^ j ≤ (1 / 2 : ℝ) ^ (i + 1) at hh
     rw [pow_succ] at hh
     nlinarith
@@ -149,7 +143,7 @@ private theorem dyadicCloud_zero_separation {n i : ℕ} (hi : i < n) :
       dist (0 : ℝ) ((1 / 2 : ℝ) ^ i) := by
   classical
   have hp : 0 < (1 / 2 : ℝ) ^ i := by positivity
-  have hh := dyadicCloud_power_anti hi.le
+  have hh : (1 / 2 : ℝ) ^ n ≤ (1 / 2 : ℝ) ^ i := pow_right_anti₀ (by norm_num) (by norm_num) hi.le
   rw [dyadicCloud_radius_zero, dyadicCloud_radius_power hi.le, Real.dist_eq,
     zero_sub, abs_neg, abs_of_pos hp]
   unfold dyadicCloudFloor
@@ -247,7 +241,7 @@ theorem dyadicCloud_radius_test_bound {n : ℕ} {δ x : ℝ} (hδ : 0 < δ)
   have ha : |x| ≤ 2 + δ⁻¹ := abs_le.mpr hx
   have hf : dyadicCloudFloor n ≤ 1 / 100 := by
     unfold dyadicCloudFloor
-    linarith [dyadicCloud_power_le_one n]
+    linarith [pow_le_one₀ (n := n) (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num : (1 / 2 : ℝ) ≤ 1)]
   apply max_le
   · linarith [inv_pos.mpr hδ]
   · linarith
