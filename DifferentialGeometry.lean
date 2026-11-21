@@ -3139,7 +3139,6 @@ public import DifferentialGeometry.Analysis.ODE.Flow.Planar.SmoothLeftEdgeCoordi
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.SquareBackwardCrossing
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.SquareExitTime
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.SquareFlowExit
-public import DifferentialGeometry.Analysis.ODE.Flow.Planar.TransverseHittingTime
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.TrappedPlanarOrbit
 public import DifferentialGeometry.Analysis.ODE.Flow.RadialCompression
 public import DifferentialGeometry.Analysis.ODE.Flow.Sublevel
