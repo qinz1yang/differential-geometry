@@ -21,6 +21,7 @@ public import Mathlib.Topology.Algebra.Order.LiminfLimsup
 public import Mathlib.Topology.Metrizable.ContinuousMap
 public import Mathlib.Topology.Order.IsLocallyClosed
 public import Mathlib.Topology.UniformSpace.Ascoli
+public import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
 
 @[expose] public section
 
@@ -39,6 +40,8 @@ open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
 namespace DifferentialGeometry.Geometry.Collapse
 
+export DifferentialGeometry (simultaneousMetricAlignment)
+
 universe u v
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -48,20 +51,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-section Alignment
-
-variable {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
-  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-theorem simultaneousMetricAlignment (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g) :
-    ∀ a b : M, riemannianEDistOf g a b = ENNReal.ofReal (dist a b) := by
-  intro a b
-  rw [riemannianEDistOf_eq_riemannianEDist g hEnorm,
-    ← IsRiemannianManifold.out (I := I), edist_dist]
-
-end Alignment
 
 theorem exists_simultaneous_annular_radial_production {β ζ : ℝ}
     (hβ : 0 < β) (hβζ : β < ζ) (hζone : ζ < 1) :

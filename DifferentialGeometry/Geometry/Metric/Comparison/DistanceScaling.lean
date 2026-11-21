@@ -196,6 +196,29 @@ theorem abs_mvfderiv_affineHeight_le (g : SmoothRiemannianMetric I M) {η : M �
         mul_le_mul_of_nonneg_left (hC u) hRi.le
     _ = C * (R⁻¹ * Real.sqrt (g.inner x u u)) := by ring
 
+section SimultaneousMetricAlignment
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace
+
+variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace Real E'] [FiniteDimensional ℝ E']
+variable {H' : Type*} [TopologicalSpace H'] {I' : ModelWithCorners Real E' H'}
+variable {M' : Type*} [MetricSpace M'] [ChartedSpace H' M'] [IsManifold I' ∞ M']
+  [Bundle.RiemannianBundle (fun x : M' => TangentSpace I' x)]
+  [IsRiemannianManifold I' M']
+  [IsContinuousRiemannianBundle E' (fun x : M' => TangentSpace I' x)]
+
+omit [FiniteDimensional ℝ E'] in
+theorem simultaneousMetricAlignment
+    (g : SmoothRiemannianMetric I' M')
+    (hEnorm : DifferentialGeometry.Geometry.Riemannian.IsMetricNorm g) :
+    ∀ a b : M', riemannianEDistOf g a b = ENNReal.ofReal (dist a b) := by
+  intro a b
+  rw [riemannianEDistOf_eq_riemannianEDist g hEnorm,
+    ← IsRiemannianManifold.out (I := I'), edist_dist]
+
+end SimultaneousMetricAlignment
+
 end DifferentialGeometry
 
 end
