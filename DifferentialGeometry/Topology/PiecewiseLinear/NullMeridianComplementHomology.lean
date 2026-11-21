@@ -6,12 +6,226 @@ Authors: DifferentialGeometry contributors
 module
 
 public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Homotopy
+public import DifferentialGeometry.Topology.Connected.CollaredCover
 public import DifferentialGeometry.Topology.Homology.Algebra.PrimitiveSummand
-public import DifferentialGeometry.Topology.PiecewiseLinear.CollaredHomologyGeneration
+public import DifferentialGeometry.Topology.Homology.MayerVietorisGeneration
+public import DifferentialGeometry.Topology.Manifold.Boundary.InteriorHomology
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryCollarHomotopy
 public import DifferentialGeometry.Topology.PiecewiseLinear.NonseparatingPolygonHomologySummand
-public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusBoundaryDeletionHomology
+public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusComplementHomology
 
 @[expose] public section
+
+section
+
+open Set
+
+namespace DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+
+variable {B X : Type*} [TopologicalSpace B] [TopologicalSpace X]
+  {e : B → X} (c : TwoSidedCollar e)
+
+theorem toFun_notMem_of_base_notMem {G : Set X} (hG : G ⊆ Set.range e)
+    (p : (e ⁻¹' Gᶜ) × ℝ) : c.toFun (p.1.val, p.2) ∉ G := by
+  intro hp
+  obtain ⟨b, hb⟩ := hG hp
+  have h := c.isOpenEmbedding_toFun.injective ((c.zero_eq b).trans hb)
+  have he : b = p.1.val := congrArg Prod.fst h
+  apply p.1.property
+  rw [← he]
+  exact hb.symm ▸ hp
+
+def complementRestriction {G : Set X} (hGc : IsClosed G) (hG : G ⊆ Set.range e) :
+    TwoSidedCollar (fun b : e ⁻¹' Gᶜ => (⟨e b.val, b.property⟩ : (Gᶜ : Set X))) where
+  toFun p := ⟨c.toFun (p.1.val, p.2), c.toFun_notMem_of_base_notMem hG p⟩
+  isOpenEmbedding_toFun := by
+    have hbase := (hGc.isOpen_compl.preimage c.continuous_e).isOpenEmbedding_subtypeVal
+    have hp := c.isOpenEmbedding_toFun.comp (hbase.prodMap .id)
+    exact .of_isEmbedding_isOpenMap
+      (hp.isEmbedding.codRestrict Gᶜ (c.toFun_notMem_of_base_notMem hG))
+      (hp.isOpenMap.codRestrict (c.toFun_notMem_of_base_notMem hG))
+  zero_eq b := Subtype.ext (c.zero_eq b.val)
+
+theorem complementRestriction_toFun {G : Set X} (hGc : IsClosed G)
+    (hG : G ⊆ Set.range e) (p : (e ⁻¹' Gᶜ) × ℝ) :
+    ((c.complementRestriction hGc hG).toFun p : X) = c.toFun (p.1.val, p.2) := rfl
+
+include c in
+theorem exists_open_cover_of_deleted_closed_cover {P Q G : Set X}
+    (hGc : IsClosed G) (hG : G ⊆ Set.range e) [ConnectedSpace (e ⁻¹' Gᶜ)]
+    (hcover : P ∪ Q = univ) (hmeet : P ∩ Q = Set.range e)
+    (hPcl : closure (P \ Q) = P) (hQcl : closure (Q \ P) = Q) :
+    ∃ d : TwoSidedCollar (fun b : e ⁻¹' Gᶜ =>
+      (⟨e b.val, b.property⟩ : (Gᶜ : Set X))),
+      (∀ p, d.toFun p ∈ Subtype.val ⁻¹' P ↔ p.2 ≤ 0) ∧
+      (∀ p, d.reverse.toFun p ∈ Subtype.val ⁻¹' Q ↔ p.2 ≤ 0) ∧
+      d.domainNeighborhood (Subtype.val ⁻¹' P) ∪
+        d.reverse.domainNeighborhood (Subtype.val ⁻¹' Q) = univ ∧
+      d.domainNeighborhood (Subtype.val ⁻¹' P) ∩
+        d.reverse.domainNeighborhood (Subtype.val ⁻¹' Q) = d.range := by
+  have hco := hGc.isOpen_compl.isOpenEmbedding_subtypeVal
+  have hcover' : ((↑) : (Gᶜ : Set X) → X) ⁻¹' P ∪ Subtype.val ⁻¹' Q = univ := by
+    rw [← preimage_union, hcover, preimage_univ]
+  have hmeet' : ((↑) : (Gᶜ : Set X) → X) ⁻¹' P ∩ Subtype.val ⁻¹' Q =
+      Set.range (fun b : e ⁻¹' Gᶜ => (⟨e b.val, b.property⟩ : (Gᶜ : Set X))) := by
+    rw [← preimage_inter, hmeet]
+    ext x
+    constructor
+    · rintro ⟨b, hb⟩
+      exact ⟨⟨b, show e b ∈ Gᶜ from hb.symm ▸ x.property⟩, Subtype.ext hb⟩
+    · rintro ⟨b, rfl⟩
+      exact ⟨b.val, rfl⟩
+  have hPcl' : closure (((↑) : (Gᶜ : Set X) → X) ⁻¹' P \ Subtype.val ⁻¹' Q) =
+      Subtype.val ⁻¹' P := by
+    rw [← preimage_sdiff, ← hco.isOpenMap.preimage_closure_eq_closure_preimage
+      continuous_subtype_val, hPcl]
+  have hQcl' : closure (((↑) : (Gᶜ : Set X) → X) ⁻¹' Q \ Subtype.val ⁻¹' P) =
+      Subtype.val ⁻¹' Q := by
+    rw [← preimage_sdiff, ← hco.isOpenMap.preimage_closure_eq_closure_preimage
+      continuous_subtype_val, hQcl]
+  obtain ⟨d, _, hdP, hdQ, hU, hI⟩ :=
+    (c.complementRestriction hGc hG).exists_open_cover_of_closed_cover
+      hcover' hmeet' hPcl' hQcl'
+  exact ⟨d, hdP, hdQ, hU, hI⟩
+
+end DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+
+end
+
+section
+
+open Set
+
+namespace DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+
+variable {B X : Type} [TopologicalSpace B] [TopologicalSpace X]
+  {e : B → X} (c : TwoSidedCollar e)
+
+include c in
+theorem exists_integralFirstHomology_sum_of_collared_closed_cover [PathConnectedSpace B]
+    {P Q : Set X} (hcover : P ∪ Q = univ) (hmeet : P ∩ Q = Set.range e)
+    (hPcl : closure (P \ Q) = P) (hQcl : closure (Q \ P) = Q)
+    (a : integralSingularHomology 1 X) :
+    ∃ p : integralSingularHomology 1 P, ∃ q : integralSingularHomology 1 Q,
+      integralSingularHomologyMap 1 (⟨Subtype.val, continuous_subtype_val⟩ : C(P, X)) p +
+        integralSingularHomologyMap 1 (⟨Subtype.val, continuous_subtype_val⟩ : C(Q, X)) q = a := by
+  have hP : IsClosed P := hPcl ▸ isClosed_closure
+  have hQ : IsClosed Q := hQcl ▸ isClosed_closure
+  have hPf : frontier P = Set.range e :=
+    (frontier_eq_inter_of_closure_sdiff_eq hcover hPcl hQcl).trans hmeet
+  have hQf : frontier Q = Set.range e :=
+    (frontier_eq_inter_of_closure_sdiff_eq ((union_comm Q P).trans hcover) hQcl hPcl).trans
+      ((inter_comm Q P).trans hmeet)
+  obtain ⟨d, _, hdP, hdQ, hU, hI⟩ :=
+    c.exists_open_cover_of_closed_cover hcover hmeet hPcl hQcl
+  let U := d.domainNeighborhood P
+  let V := d.reverse.domainNeighborhood Q
+  let h := d.homeomorphRange.trans (Homeomorph.setCongr hI.symm)
+  let _ : PathConnectedSpace (U ∩ V : Set X) :=
+    h.surjective.pathConnectedSpace h.continuous
+  obtain ⟨u, v, huv⟩ := exists_integralFirstHomology_sum_of_open_cover
+    (d.isOpen_domainNeighborhood P) (d.reverse.isOpen_domainNeighborhood Q) hU a
+  obtain ⟨p, hp⟩ :=
+    (integralSingularHomologyHomotopyEquiv 1 (d.domainHomotopyEquiv hP hPf.subset hdP)).surjective u
+  obtain ⟨q, hq⟩ :=
+    (integralSingularHomologyHomotopyEquiv 1
+      (d.reverse.domainHomotopyEquiv hQ hQf.subset hdQ)).surjective v
+  refine ⟨p, q, ?_⟩
+  have hp' : integralSingularHomologyMap 1 (d.domainInclusion hP hPf.subset) p = u := hp
+  have hq' : integralSingularHomologyMap 1 (d.reverse.domainInclusion hQ hQf.subset) q = v := hq
+  rw [← hp', ← hq'] at huv
+  have hPmap : (⟨Subtype.val, continuous_subtype_val⟩ : C(P, X)) =
+      (⟨Subtype.val, continuous_subtype_val⟩ : C(U, X)).comp
+        (d.domainInclusion hP hPf.subset) := rfl
+  have hQmap : (⟨Subtype.val, continuous_subtype_val⟩ : C(Q, X)) =
+      (⟨Subtype.val, continuous_subtype_val⟩ : C(V, X)).comp
+        (d.reverse.domainInclusion hQ hQf.subset) := rfl
+  simpa only [hPmap, hQmap, integralSingularHomologyMap_comp, LinearMap.comp_apply] using huv
+
+include c in
+theorem exists_integralFirstHomology_sum_of_deleted_collared_cover {P Q G : Set X}
+    (hGc : IsClosed G) (hG : G ⊆ Set.range e) [PathConnectedSpace (e ⁻¹' Gᶜ)]
+    (hcover : P ∪ Q = univ) (hmeet : P ∩ Q = Set.range e)
+    (hPcl : closure (P \ Q) = P) (hQcl : closure (Q \ P) = Q)
+    (a : integralSingularHomology 1 (Gᶜ : Set X)) :
+    ∃ p : integralSingularHomology 1 (((↑) : (Gᶜ : Set X) → X) ⁻¹' P),
+      ∃ q : integralSingularHomology 1 (((↑) : (Gᶜ : Set X) → X) ⁻¹' Q),
+        integralSingularHomologyMap 1 (⟨Subtype.val, continuous_subtype_val⟩ :
+          C(((↑) : (Gᶜ : Set X) → X) ⁻¹' P, (Gᶜ : Set X))) p +
+        integralSingularHomologyMap 1 (⟨Subtype.val, continuous_subtype_val⟩ :
+          C(((↑) : (Gᶜ : Set X) → X) ⁻¹' Q, (Gᶜ : Set X))) q = a := by
+  have hco := hGc.isOpen_compl.isOpenEmbedding_subtypeVal
+  have hcover' : ((↑) : (Gᶜ : Set X) → X) ⁻¹' P ∪ Subtype.val ⁻¹' Q = univ := by
+    rw [← preimage_union, hcover, preimage_univ]
+  have hmeet' : ((↑) : (Gᶜ : Set X) → X) ⁻¹' P ∩ Subtype.val ⁻¹' Q =
+      Set.range (fun b : e ⁻¹' Gᶜ => (⟨e b.val, b.property⟩ : (Gᶜ : Set X))) := by
+    rw [← preimage_inter, hmeet]
+    ext x
+    constructor
+    · rintro ⟨b, hb⟩
+      exact ⟨⟨b, show e b ∈ Gᶜ from hb.symm ▸ x.property⟩, Subtype.ext hb⟩
+    · rintro ⟨b, rfl⟩
+      exact ⟨b.val, rfl⟩
+  have hPcl' : closure (((↑) : (Gᶜ : Set X) → X) ⁻¹' P \ Subtype.val ⁻¹' Q) =
+      Subtype.val ⁻¹' P := by
+    rw [← preimage_sdiff, ← hco.isOpenMap.preimage_closure_eq_closure_preimage
+      continuous_subtype_val, hPcl]
+  have hQcl' : closure (((↑) : (Gᶜ : Set X) → X) ⁻¹' Q \ Subtype.val ⁻¹' P) =
+      Subtype.val ⁻¹' Q := by
+    rw [← preimage_sdiff, ← hco.isOpenMap.preimage_closure_eq_closure_preimage
+      continuous_subtype_val, hQcl]
+  exact (c.complementRestriction hGc hG).exists_integralFirstHomology_sum_of_collared_closed_cover
+    hcover' hmeet' hPcl' hQcl' a
+
+end DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
+
+end
+
+section
+
+open Set
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+
+theorem IsCombinatorialSolidTorus.bijective_integralSingularHomologyMap_of_interior_subset
+    {S A : Set E3} (hS : IsCombinatorialSolidTorus S) (n : ℕ)
+    (hAi : interior S ⊆ A) (hAS : A ⊆ S) :
+    Function.Bijective (integralSingularHomologyMap n
+      (⟨inclusion hAS, continuous_inclusion hAS⟩ : C(A, S))) := by
+  let _ : CompactSpace (frontier S) := isCompact_iff_compactSpace.mp
+    (hS.isPolyhedron.isCompact.of_isClosed_subset isClosed_frontier
+      hS.isPolyhedron.isClosed.frontier_subset)
+  obtain ⟨c, _, _, _, _, hside, _⟩ := hS.exists_collared_exterior_cover
+  have hfront : frontier S ⊆ Set.range (Subtype.val : frontier S → E3) := by
+    rw [Subtype.range_coe]
+  exact DifferentialGeometry.Topology.bijective_integralSingularHomologyMap_of_twoSidedCollar
+    c hfront hside hAi hAS n
+
+theorem IsCombinatorialSolidTorus.bijective_integralSingularHomologyMap_of_exterior_subset
+    {S A : Set E3} (hS : IsCombinatorialSolidTorus S) (n : ℕ)
+    (hAi : Sᶜ ⊆ A) (hAS : A ⊆ (interior S)ᶜ) :
+    Function.Bijective (integralSingularHomologyMap n
+      (⟨inclusion hAS, continuous_inclusion hAS⟩ : C(A, ((interior S)ᶜ : Set E3)))) := by
+  let _ : CompactSpace (frontier S) := isCompact_iff_compactSpace.mp
+    (hS.isPolyhedron.isCompact.of_isClosed_subset isClosed_frontier
+      hS.isPolyhedron.isClosed.frontier_subset)
+  obtain ⟨c, hcover, hmeet, hScl, hEcl, _, hside⟩ := hS.exists_collared_exterior_cover
+  have hcover' := (union_comm (interior S)ᶜ S).trans hcover
+  have hfront : frontier (interior S)ᶜ ⊆ Set.range (Subtype.val : frontier S → E3) := by
+    rw [Subtype.range_coe]
+    exact ((frontier_eq_inter_of_closure_sdiff_eq hcover' hEcl hScl).trans
+      ((inter_comm _ _).trans hmeet)).subset
+  have hint : interior (interior S)ᶜ = Sᶜ :=
+    interior_eq_compl_of_closure_sdiff_eq hcover' hScl
+  exact DifferentialGeometry.Topology.bijective_integralSingularHomologyMap_of_twoSidedCollar
+    c.reverse hfront hside (hint ▸ hAi) hAS n
+
+end DifferentialGeometry.Topology.PiecewiseLinear
+
+end
 
 open Set Topology
 open scoped ContinuousMap
