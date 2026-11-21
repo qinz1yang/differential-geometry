@@ -26788,7 +26788,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexSlab
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexSpace
 public import DifferentialGeometry.Topology.PiecewiseLinear.Subdivision
 public import DifferentialGeometry.Topology.PiecewiseLinear.Subdivision.Mesh
-public import DifferentialGeometry.Topology.PiecewiseLinear.Subdivision.Subordinate
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubdivisionCarriers
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubdivisionEdgeEnds
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubdivisionEdgePath
