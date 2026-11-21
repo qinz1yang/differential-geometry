@@ -14762,6 +14762,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCe
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCenterEinstein
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCenterExtraction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCenterGap
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCenterGap.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCenterMain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCenterRealized
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCenterSeed
