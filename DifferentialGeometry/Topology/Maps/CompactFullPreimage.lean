@@ -49,11 +49,6 @@ theorem compactFullPreimageMap_val {M H : Type*}
     ((((Subtype.val : W → H) '' B).restrictPreimage f) x)
   exact congrArg Subtype.val heq
 
-theorem compactFullPreimage_source {M H : Type*}
-    (f : M → H) (W : Set H) (B : Set W) :
-    range (Subtype.val : (f ⁻¹' ((Subtype.val : W → H) '' B)) → M) =
-      f ⁻¹' ((Subtype.val : W → H) '' B) := Subtype.range_coe
-
 theorem isProperMap_compactFullPreimageMap {M H : Type*}
     [TopologicalSpace M] [CompactSpace M] [TopologicalSpace H] [T2Space H]
     (f : M → H) (hf : Continuous f) (W : Set H) (B : Set W) :
