@@ -14817,7 +14817,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionVolumeBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionWitness
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedScalarBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedSecondaryJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedSetVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedVolumeTransfer
