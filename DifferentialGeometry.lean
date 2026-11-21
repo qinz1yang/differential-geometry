@@ -8438,8 +8438,6 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FirstVariati
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FourPoint
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FourPointApproximants
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.GlobalComparison
-public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.HingeInnerLimit
-public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.LocalHingeApproximants
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.LocalRiemannianHinge
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingArmConvergence
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
