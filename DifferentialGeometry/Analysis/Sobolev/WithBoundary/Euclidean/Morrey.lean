@@ -19,20 +19,6 @@ variable {d : ℕ} [NeZero d]
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
-theorem ball_inter_closedHalfSpace_subset_ball
-    {x₀ : E} {r : ℝ} :
-    Metric.ball x₀ r ∩
-        DifferentialGeometry.Analysis.Sobolev.Euclidean.closedHalfSpace ⊆
-      Metric.ball x₀ r :=
-  inter_subset_left
-
-theorem ball_inter_closedHalfSpace_subset_closedHalfSpace
-    {x₀ : E} {r : ℝ} :
-    Metric.ball x₀ r ∩
-        DifferentialGeometry.Analysis.Sobolev.Euclidean.closedHalfSpace ⊆
-      DifferentialGeometry.Analysis.Sobolev.Euclidean.closedHalfSpace :=
-  inter_subset_right
-
 theorem smooth_morrey_pair_bound_halfSpace
     {p : ℝ} (hp : (d : ℝ) < p)
     {x₀ : E} {R : ℝ} (hR : 0 < R)
@@ -49,8 +35,8 @@ theorem smooth_morrey_pair_bound_halfSpace
   obtain ⟨C, hC_nn, hbound⟩ := smooth_morrey_pair_bound (d := d) hp hR hu
   refine ⟨C, hC_nn, ?_⟩
   intro x y hx hy
-  exact hbound (ball_inter_closedHalfSpace_subset_ball hx)
-    (ball_inter_closedHalfSpace_subset_ball hy)
+  exact hbound (inter_subset_left hx)
+    (inter_subset_left hy)
 
 theorem smooth_morrey_sup_bound_halfSpace
     {p : ℝ} (hp : (d : ℝ) < p)
@@ -66,7 +52,7 @@ theorem smooth_morrey_sup_bound_halfSpace
   obtain ⟨C, hC_nn, hbound⟩ := smooth_morrey_sup_bound (d := d) hp hR hu
   refine ⟨C, hC_nn, ?_⟩
   intro x hx
-  exact hbound x (ball_inter_closedHalfSpace_subset_ball hx)
+  exact hbound x (inter_subset_left hx)
 
 theorem smooth_morrey_holder_modulus_halfSpace
     {p : ℝ} (hp : (d : ℝ) < p)
@@ -82,8 +68,8 @@ theorem smooth_morrey_holder_modulus_halfSpace
   obtain ⟨C, hC_nn, hbound⟩ := smooth_morrey_holder_modulus (d := d) hp hR hu
   refine ⟨C, hC_nn, ?_⟩
   intro x y hx hy
-  exact hbound (ball_inter_closedHalfSpace_subset_ball hx)
-    (ball_inter_closedHalfSpace_subset_ball hy)
+  exact hbound (inter_subset_left hx)
+    (inter_subset_left hy)
 
 theorem smooth_morrey_pair_bound_uniform_halfSpace
     {p : ℝ} (hp : (d : ℝ) < p)
@@ -101,8 +87,8 @@ theorem smooth_morrey_pair_bound_uniform_halfSpace
   obtain ⟨C, hC_nn, hbound⟩ := smooth_morrey_pair_bound_uniform (d := d) hp hR
   refine ⟨C, hC_nn, ?_⟩
   intro u hu x y hx hy
-  exact hbound hu (ball_inter_closedHalfSpace_subset_ball hx)
-    (ball_inter_closedHalfSpace_subset_ball hy)
+  exact hbound hu (inter_subset_left hx)
+    (inter_subset_left hy)
 
 theorem smooth_morrey_sup_bound_uniform_halfSpace
     {p : ℝ} (hp : (d : ℝ) < p)
@@ -119,7 +105,7 @@ theorem smooth_morrey_sup_bound_uniform_halfSpace
   obtain ⟨C, hC_nn, hbound⟩ := smooth_morrey_sup_bound_uniform (d := d) hp hR
   refine ⟨C, hC_nn, ?_⟩
   intro u hu x hx
-  exact hbound hu x (ball_inter_closedHalfSpace_subset_ball hx)
+  exact hbound hu x (inter_subset_left hx)
 
 theorem ball_subset_openHalfSpace_of_dist_pos
     {x₀ : E} {R : ℝ}
