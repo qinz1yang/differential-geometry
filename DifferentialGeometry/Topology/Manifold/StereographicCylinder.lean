@@ -44,14 +44,10 @@ abbrev StereographicCylinder.S3 := Metric.sphere (0 : StereographicCylinder.E4) 
 def stereographicCylinderMap (v : StereographicCylinder.S3) (q : StereographicCylinder.S2 × ℝ) : StereographicCylinder.S3 :=
   (stereographic' 3 v).symm (exponentialPolarMap q)
 
-theorem stereographicCylinderMap_coordinates (v : StereographicCylinder.S3) (q : StereographicCylinder.S2 × ℝ) :
-    stereographic' 3 v (stereographicCylinderMap v q) = Real.exp q.2 • (q.1 : StereographicCylinder.E3) :=
-  (stereographic' 3 v).right_inv (by simp)
-
 theorem stereographicCylinderMap_coordinate_norm (v : StereographicCylinder.S3) (q : StereographicCylinder.S2 × ℝ) :
     ‖stereographic' 3 v (stereographicCylinderMap v q)‖ = Real.exp q.2 := by
-  rw [stereographicCylinderMap_coordinates, norm_smul, Real.norm_eq_abs,
-    abs_of_pos (Real.exp_pos _), norm_eq_of_mem_sphere, mul_one]
+  rw [show stereographic' 3 v (stereographicCylinderMap v q) = Real.exp q.2 • (q.1 : StereographicCylinder.E3) from (stereographic' 3 v).right_inv (by simp),
+    norm_smul, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _), norm_eq_of_mem_sphere, mul_one]
 
 private theorem stereo_inverse_local (v : StereographicCylinder.S3) :
     IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (stereographic' 3 v).symm := by
