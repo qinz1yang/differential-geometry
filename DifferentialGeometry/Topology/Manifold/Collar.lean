@@ -24,11 +24,6 @@ universe u v
 private def shortHalfPoint (s : {r : ℝ // 0 ≤ r}) : EuclideanHalfSpace 1 :=
   halfSpaceOneLift (min (s : ℝ) (1 / 2))
 
-private theorem shortHalfPoint_coord (s : {r : ℝ // 0 ≤ r}) :
-    (shortHalfPoint s).1 0 = min (s : ℝ) (1 / 2) := by
-  change max (min (s : ℝ) (1 / 2)) 0 = min (s : ℝ) (1 / 2)
-  exact max_eq_left (le_min s.property (by norm_num))
-
 private theorem shortHalfPoint_continuous : Continuous shortHalfPoint :=
   continuous_lift.comp (continuous_subtype_val.min continuous_const)
 
@@ -36,7 +31,10 @@ private theorem shortHalfPoint_zero : shortHalfPoint 0 = halfZero := by
   refine Subtype.ext (PiLp.ext fun j => ?_)
   rw [Subsingleton.elim j 0]
   change (shortHalfPoint 0).1 0 = (halfZero : EuclideanHalfSpace 1).1 0
-  rw [shortHalfPoint_coord]
+  rw [shortHalfPoint,
+    show (halfSpaceOneLift (min ((0 : {r : ℝ // 0 ≤ r}) : ℝ) (1 / 2))).1 0 =
+      max (min ((0 : {r : ℝ // 0 ≤ r}) : ℝ) (1 / 2)) 0 from rfl,
+    max_eq_left (le_min (0 : {r : ℝ // 0 ≤ r}).property (by norm_num))]
   change min (0 : ℝ) (1 / 2) = 0
   norm_num
 
@@ -45,7 +43,11 @@ private theorem shortHalfPoint_eq_self {s : EuclideanHalfSpace 1}
   refine Subtype.ext (PiLp.ext fun j => ?_)
   rw [Subsingleton.elim j 0]
   change (shortHalfPoint ⟨s.1 0, s.2⟩).1 0 = s.1 0
-  rw [shortHalfPoint_coord, min_eq_left hs.le]
+  rw [shortHalfPoint,
+    show (halfSpaceOneLift (min ((⟨s.1 0, s.2⟩ : {r : ℝ // 0 ≤ r}) : ℝ) (1 / 2))).1 0 =
+      max (min ((⟨s.1 0, s.2⟩ : {r : ℝ // 0 ≤ r}) : ℝ) (1 / 2)) 0 from rfl,
+    max_eq_left (le_min (⟨s.1 0, s.2⟩ : {r : ℝ // 0 ≤ r}).property (by norm_num)),
+    min_eq_left hs.le]
 
 theorem exists_disjoint_shrunk_halfCollars
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -71,7 +73,10 @@ theorem exists_disjoint_shrunk_halfCollars
     change (p.1.down, shortHalfPoint p.2) ∈ (c i).source
     rw [hs i]
     change (shortHalfPoint p.2).1 0 < 1
-    rw [shortHalfPoint_coord]
+    rw [shortHalfPoint,
+      show (halfSpaceOneLift (min ((p.2 : {r : ℝ // 0 ≤ r}) : ℝ) (1 / 2))).1 0 =
+        max (min ((p.2 : {r : ℝ // 0 ≤ r}) : ℝ) (1 / 2)) 0 from rfl,
+      max_eq_left (le_min p.2.property (by norm_num))]
     exact (min_le_right p.2.val (1 / 2)).trans_lt (by norm_num)
   have hzero : ∀ i (t : ULift.{u} Torus), f i (t, 0) = c i (t.down, halfZero) := by
     intro i t
