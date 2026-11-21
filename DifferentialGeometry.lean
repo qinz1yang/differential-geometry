@@ -26242,7 +26242,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLLevelCircles
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLMap
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLMeridianGraph
-public import DifferentialGeometry.Topology.PiecewiseLinear.PLModelArcCuts
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLModelCellRestriction
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLModelCircleCrosscut
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLModelHomologyCarrying
