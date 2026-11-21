@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.CLM.ChartFormula
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.CLM.ChartFormula.Defs
+public import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
 public import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.StrictCutoff
 
 @[expose] public section

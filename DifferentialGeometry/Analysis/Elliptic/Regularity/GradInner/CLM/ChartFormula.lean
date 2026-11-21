@@ -2,6 +2,7 @@ module
 
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Chart.VariationalData
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.CLM.ChartFormula.Defs
 
 @[expose] public section
 
@@ -40,10 +41,6 @@ private local instance : BorelSpace M := ⟨rfl⟩
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 variable [I.Boundaryless] [T2Space M] [CompactSpace M]
-
-def partialDerivOnEuclid (α : M) (i : Fin (Module.finrank ℝ E)) (u : M → ℝ) :
-    EuclN → ℝ := fun y =>
-  DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α u) ((toEuclidean (E := E)).symm y)
 
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [I.Boundaryless] [T2Space M]
     [CompactSpace M] in
@@ -163,13 +160,6 @@ lemma partialDerivOnEuclid_continuousOn (α : M) (i : Fin (Module.finrank ℝ E)
       (chartTargetEuclid (I := I) (M := M) α) :=
   (partialDerivOnEuclid_contDiffOn (I := I) (M := M) α i hu).continuousOn
 
-def chartFormulaRhsSmooth (g : SmoothRiemannianMetric I M) (α : M)
-    (ρα : C^∞⟮I, M; ℝ⟯) (u : M → ℝ) : EuclN → ℝ := fun y =>
-  ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-    invGramOnEuclid (I := I) g α i j y *
-      partialDerivOnEuclid (I := I) (M := M) α i ρα y *
-      partialDerivOnEuclid (I := I) (M := M) α j u y
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [CompactSpace M] in
 @[simp] lemma chartFormulaRhsSmooth_def (g : SmoothRiemannianMetric I M) (α : M)
@@ -217,14 +207,6 @@ theorem chartPushedRaw_gradInner_eq_rhs_pointwise
   rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy]
   unfold chartFormulaRhsSmooth
   exact chartPushedRaw_gradInnerSmooth_pointwise (I := I) (M := M) g α ρα v hy
-
-noncomputable def chartFormulaRhsSmoothExt (g : SmoothRiemannianMetric I M) (α : M)
-    (ρα : C^∞⟮I, M; ℝ⟯) (u : M → ℝ) : EuclN → ℝ := by
-  classical
-  exact fun y =>
-    if y ∈ chartTargetEuclid (I := I) (M := M) α then
-      chartFormulaRhsSmooth (I := I) (M := M) g α ρα u y
-    else 0
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [CompactSpace M] in
