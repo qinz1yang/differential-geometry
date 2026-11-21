@@ -22489,13 +22489,10 @@ public import DifferentialGeometry.Topology.Engulfing.Local.Charts.CorrectedBuff
 public import DifferentialGeometry.Topology.Engulfing.Local.Charts.FixedChartFromLocalModel
 public import DifferentialGeometry.Topology.Engulfing.Local.Charts.LocalOptimalApproximation
 public import DifferentialGeometry.Topology.Engulfing.Local.Charts.LocalReplacement
-public import DifferentialGeometry.Topology.Engulfing.Local.Obstacle.LocalObstacleApproximation
 public import DifferentialGeometry.Topology.Engulfing.Local.Obstacle.LocalObstacleAttachmentPreparation
-public import DifferentialGeometry.Topology.Engulfing.Local.Obstacle.LocalObstacleChartSetup
 public import DifferentialGeometry.Topology.Engulfing.Local.Obstacle.LocalObstacleComparison
 public import DifferentialGeometry.Topology.Engulfing.Local.Obstacle.LocalObstacleInnerGeometry
 public import DifferentialGeometry.Topology.Engulfing.Local.Obstacle.LocalObstacleInnerModel
-public import DifferentialGeometry.Topology.Engulfing.Local.Obstacle.LocalObstaclePreparation
 public import DifferentialGeometry.Topology.Engulfing.Local.Obstacle.LocalObstaclePullbackSetup
 public import DifferentialGeometry.Topology.Engulfing.MapEngulfingSequence
 public import DifferentialGeometry.Topology.Engulfing.Newman.Data.NewmanChartRefinement
