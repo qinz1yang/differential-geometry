@@ -25850,7 +25850,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchDe
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchDescent
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchInjection
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchPreimage
-public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchSourceSections
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CellAttachmentKernel
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CellGluing
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchCaseOne
