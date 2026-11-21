@@ -25481,7 +25481,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.FaceRuns
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceStarBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceStarDeletion
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceStarTrace
-public import DifferentialGeometry.Topology.PiecewiseLinear.FaceStarTransport
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceTorusCycle
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceTorusFrontier
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceTorusHomology
