@@ -3181,9 +3181,7 @@ public import DifferentialGeometry.Analysis.ODE.GeodesicLimits.ShortGeodesicsMan
 public import DifferentialGeometry.Analysis.ODE.GeodesicLimits.ShortGeodesicsManifoldApplications
 public import DifferentialGeometry.Analysis.ODE.GeodesicLimits.SprayConvergence
 public import DifferentialGeometry.Analysis.ODE.GeodesicLimits.SprayEstimates
-public import DifferentialGeometry.Analysis.ODE.GeodesicLimits.TwoSidedGronwall
 public import DifferentialGeometry.Analysis.ODE.GeodesicLimits.UniformInverse
-public import DifferentialGeometry.Analysis.ODE.GeodesicLimits.UniformLocalFlows
 public import DifferentialGeometry.Analysis.ODE.GlobalExistence
 public import DifferentialGeometry.Analysis.ODE.Gluing
 public import DifferentialGeometry.Analysis.ODE.GradientFlow
