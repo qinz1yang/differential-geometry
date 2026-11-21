@@ -13345,7 +13345,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabLat
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabLateParabolicRmControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabPrefixCeilingContradiction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabPrefixDistanceContradiction
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabPrefixScalarBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabScalarComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabScalarDerivativeBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabSelectionContradiction
@@ -13669,14 +13668,12 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaS
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaSeedReducedVolumeWide
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaSeedWinBlock
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaSeedWinSelect
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaSeedWindowRetention
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaSeedWindowScale
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaWeightedMin
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaWire
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaWireConsts
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaWireSeed
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.LowActionRegularMinimizerBlock
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaBodyCoarseExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaBodyDecoupledExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaBodyExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaBodyExclusionFromCompactness
@@ -14553,7 +14550,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.Kap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.KappaNoncollapsingTowerSeedWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.KappaRegionalNoncollapsing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.KappaRegionalNoncollapsingTower
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.KappaRegionalSameConstant
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.ProfileAlign
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.SmallVolumeLargerBallScalarBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.WideAlign
@@ -14975,7 +14971,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformCapWi
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformCapWindowScalarLowerBoundTruncated
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformCapWindowWitness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformDepthExtensionDriverResidualOnTerminalSlab
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformDiagonalCapWindowExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformIncomingSlabScalarComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformLocalCurvatureDerivativeBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformLocalCurvatureDerivativeBoundsOfScaledTraceWindow
@@ -15013,7 +15008,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WholeCompone
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WholeComponentTube
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowBallScalarBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowConstants
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowCurvatureControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowDataFlux
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowHarnack
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowMarginScalarDivergence
