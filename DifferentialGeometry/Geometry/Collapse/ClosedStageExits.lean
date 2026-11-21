@@ -89,28 +89,6 @@ theorem closed_rows_of_stage_exits
   exists_rows_link_of_geometricExports S B
     (S.exitsAt B hT hεr A zero slim edge final faces rims).toExports
 
-theorem closed_rows_of_chain_outputs
-    (slim : SlimCutExitWithCharts (S.closedStagesAt B hT hεr A zero))
-    (edge : EdgeCutExitWithCharts (S.closedStagesAt B hT hεr A zero))
-    (final : CircleCutExitWithCharts (S.closedStagesAt B hT hεr A zero))
-    (faces : JunctionFaceExitWithCharts (S.closedStagesAt B hT hεr A zero) slim edge final)
-    (rims : JunctionRimExitWithCharts (S.closedStagesAt B hT hεr A zero) slim edge final
-      faces) :
-    ∃ Rw : Rows W (BoundaryTori.empty W), closedRowsLink S B Rw :=
-  Exists.elim (S.closed_rows_of_stage_exits B hT hεr A zero slim edge final faces rims)
-    (fun Rw L => ⟨Rw, S.goodCut B hT hεr, L⟩)
-
-theorem certificate_of_stage_exits
-    (slim : SlimCutExitWithCharts (S.closedStagesAt B hT hεr A zero))
-    (edge : EdgeCutExitWithCharts (S.closedStagesAt B hT hεr A zero))
-    (final : CircleCutExitWithCharts (S.closedStagesAt B hT hεr A zero))
-    (faces : JunctionFaceExitWithCharts (S.closedStagesAt B hT hεr A zero) slim edge final)
-    (rims : JunctionRimExitWithCharts (S.closedStagesAt B hT hεr A zero) slim edge final
-      faces) :
-    Nonempty (StrongCertificate W (BoundaryTori.empty W)) :=
-  Exists.elim (S.closed_rows_of_stage_exits B hT hεr A zero slim edge final faces rims)
-    (fun Rw _ => exists_strongCertificate_of_rows Rw)
-
 end At
 
 end ClosedChainOrientedRowsSource

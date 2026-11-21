@@ -69,19 +69,6 @@ theorem exists_rows_link_at_cut_of_geometric_exports_of_stageRowsLink {K : ℕ}
     circleLink_of_stage L.circle G.stages.circle_ident G.stages.cut_circleOpen
       G.stages.cut_C₁ hM3, hreg⟩⟩
 
-theorem closed_rows_of_chain_outputs_of_stageRowsLink {K : ℕ}
-    {T : ClosedStaticThresholds (earlyDataShared K)}
-    {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
-    (hJ1 : ∀ (A : SmoothDecompositionGeometry W (BoundaryTori.empty W)) (D : CutChoice A),
-      CutGeometry A D →
-      ∃ Rw : Rows W (BoundaryTori.empty W), RowsDecompositionLink A D Rw)
-    (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
-    (G : ClosedGeometricExports S B) :
-    ∃ Rw : Rows W (BoundaryTori.empty W), closedRowsLink S B Rw := by
-  obtain ⟨Rw, L⟩ := exists_rows_link_at_cut_of_geometric_exports_of_stageRowsLink hJ1 S B G
-  exact ⟨Rw, G.choice, L⟩
-
 theorem exists_rows_link_of_geometricExports {K : ℕ}
     {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
@@ -90,15 +77,6 @@ theorem exists_rows_link_of_geometricExports {K : ℕ}
     (G : ClosedGeometricExports S B) :
     ∃ Rw : Rows W (BoundaryTori.empty W), ClosedRowsLinkAt S B G.choice Rw :=
   exists_rows_link_at_cut_of_geometric_exports_of_stageRowsLink
-    (fun A D H => rows_of_smooth_stage_geometry74 A D H) S B G
-
-theorem closed_rows_of_chain_outputs {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
-    {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
-    (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
-    (G : ClosedGeometricExports S B) :
-    ∃ Rw : Rows W (BoundaryTori.empty W), closedRowsLink S B Rw :=
-  closed_rows_of_chain_outputs_of_stageRowsLink
     (fun A D H => rows_of_smooth_stage_geometry74 A D H) S B G
 
 theorem closed_strongCertificate_of_exports {K : ℕ}
@@ -138,26 +116,5 @@ structure RemainingRowExits {K : ℕ} {T : ClosedStaticThresholds (earlyDataShar
     (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
     (D : ClosedCutChoice S B) : Prop where
   exits : ClosedCutDecompositionFacts D → Nonempty (ClosedExitsOver D)
-
-theorem closed_geometric_exports_of_rows {K : ℕ}
-    {T : ClosedStaticThresholds (earlyDataShared K)}
-    {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
-    (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
-    (D : ClosedCutChoice S B) (Htail : ClosedCutDecompositionFacts D)
-    (Hrows : RemainingRowExits S B D) :
-    ∃ G : ClosedGeometricExports S B, G.choice = D := by
-  obtain ⟨O⟩ := Hrows.exits Htail
-  exact ⟨O.toExports, rfl⟩
-
-theorem closed_rows_of_rows {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
-    {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
-    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
-    (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
-    (D : ClosedCutChoice S B) (Htail : ClosedCutDecompositionFacts D)
-    (Hrows : RemainingRowExits S B D) :
-    ∃ Rw : Rows W (BoundaryTori.empty W), closedRowsLink S B Rw := by
-  obtain ⟨G, -⟩ := closed_geometric_exports_of_rows S B D Htail Hrows
-  exact closed_rows_of_chain_outputs S B G
 
 end DifferentialGeometry.Geometry.Collapse
