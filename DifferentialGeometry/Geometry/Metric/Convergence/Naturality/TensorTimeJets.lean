@@ -20,9 +20,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N] [T2Space N]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-private local instance : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
-
 private def tensor02PullbackEquiv (Φ : M ≃ₘ⟮I, J⟯ N) (x : M) :
     Tensor0SSpace 2 J (Φ x) ≃L[ℝ] Tensor0SSpace 2 I x :=
   (tensor0SSpaceFiberContinuousLinearEquiv (I := J) 2 (Φ x)).trans

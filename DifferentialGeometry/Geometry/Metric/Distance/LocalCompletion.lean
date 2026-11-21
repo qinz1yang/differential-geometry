@@ -17,8 +17,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
-
 omit [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M] in
 private theorem riemannianEDistOf_eq_on_inner_ball
     (g g' : SmoothRiemannianMetric I M) {p : M} {R r : ℝ} {U : Set M}
