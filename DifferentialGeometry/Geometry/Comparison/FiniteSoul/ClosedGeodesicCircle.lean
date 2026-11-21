@@ -146,4 +146,39 @@ theorem exists_homeomorph_addCircle_range_geodesicFlow
       exact ⟨(s : AddCircle ℓ), hP.lift_coe s⟩
   exact ⟨hemb.isEmbedding.toHomeomorph.trans (Homeomorph.setCongr hrange), fun t => rfl⟩
 
+theorem nonempty_homeomorph_addCircle_of_closedGeodesic
+    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
+    (hr : 2 ≤ r)
+    (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
+    {C : Set M} {p : TangentBundle I M} {ℓ : ℝ} (hℓ : 0 < ℓ)
+    (hunit : g.inner p.proj p.snd p.snd = 1) (hper : g.geodesicFlow p ℓ = p)
+    (hinj : InjOn (fun t => (g.geodesicFlow p t).proj) (Ico 0 ℓ))
+    (hC : C = range (fun t => (g.geodesicFlow p t).proj)) :
+    Nonempty (C ≃ₜ AddCircle ℓ) := by
+  have : Fact (0 < ℓ) := ⟨hℓ⟩
+  obtain ⟨e, -⟩ := exists_homeomorph_addCircle_range_geodesicFlow g hr hnorm hunit hper hinj
+  subst hC
+  exact ⟨e.symm⟩
+
+theorem geodesicFlow_ne_self_of_lt_period
+    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
+    (hr : 2 ≤ r)
+    (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
+    {p : TangentBundle I M} {ℓ : ℝ} (hℓ : 0 < ℓ) (hper : g.geodesicFlow p ℓ = p)
+    (hinj : InjOn (fun t => (g.geodesicFlow p t).proj) (Ico 0 ℓ)) {T : ℝ} (hT0 : 0 < T)
+    (hTℓ : T < ℓ) : g.geodesicFlow p T ≠ p := by
+  intro h
+  obtain ⟨k, hk⟩ := (geodesicFlow_eq_self_iff_of_closed g hr hnorm hℓ hper hinj).1 h
+  have h1 : (0 : ℝ) < k := by
+    by_contra hle
+    push Not at hle
+    nlinarith
+  have h2 : (k : ℝ) < 1 := by
+    by_contra hle
+    push Not at hle
+    nlinarith
+  have h3 : (0 : ℤ) < k := by exact_mod_cast h1
+  have h4 : k < (1 : ℤ) := by exact_mod_cast h2
+  omega
+
 end DifferentialGeometry.Geometry.FiniteSoul

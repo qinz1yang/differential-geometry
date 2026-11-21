@@ -8607,7 +8607,6 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.ScaledMinimi
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.SquaredDistance
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.SquaredDistanceBall
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.SquaredDistanceGeodesic
-public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.SquaredDistanceGeodesicApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.UniformCollar
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.UniformCollarTransfer
 public import DifferentialGeometry.Geometry.Comparison.FiniteRadialComparison
@@ -8616,12 +8615,10 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.BilinearSepara
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.BoundedFlow
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.BusemannConvexity
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicCircle
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicCircleApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicCylinder
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicNormal
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicOrientation
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicSlice
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicSliceApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicSubmanifold
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicTube
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicTubeApplications
@@ -8704,7 +8701,6 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveSteps
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrder
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrderImage
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrderManifold
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrderManifoldApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrderTangent
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulArc
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulBaseCover
@@ -8729,7 +8725,6 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulStrictOutw
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulSurface
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulSurfaceClassification
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulTube
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulTubeApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulTubeBundle
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SquaredDistanceChart
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.StrictConvexBall
@@ -9449,7 +9444,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.CylinderTranslatio
 public import DifferentialGeometry.Geometry.Comparison.Volume.DiffeomorphVolume
 public import DifferentialGeometry.Geometry.Comparison.Volume.DyadicBall
 public import DifferentialGeometry.Geometry.Comparison.Volume.EnlargedBallPackingRow
-public import DifferentialGeometry.Geometry.Comparison.Volume.EnlargedBallPackingRowApplications
 public import DifferentialGeometry.Geometry.Comparison.Volume.Entropy
 public import DifferentialGeometry.Geometry.Comparison.Volume.EuclideanBallVolume
 public import DifferentialGeometry.Geometry.Comparison.Volume.EuclideanUnitBall

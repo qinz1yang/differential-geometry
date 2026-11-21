@@ -34,6 +34,8 @@ namespace DifferentialGeometry.Geometry.FiniteComparison
 
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
+section SquaredDistanceGeodesicBase
+
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -194,4 +196,27 @@ theorem convexOn_inner_mul_sq_sub_sq_dist_geodesicFlow_finite [NeZero (Module.fi
   have hexp := g.expMap_smul_eq_proj_geodesicFlow hr1 P.proj P.snd t (by rw [hD]; exact mem_univ _)
   exact congrArg (fun z => g.inner P.proj P.snd P.snd * t ^ 2 - dist q z ^ 2) hexp
 
+end SquaredDistanceGeodesicBase
+
+section SquaredDistanceGeodesicWrapper
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  [NeZero (Module.finrank ℝ E)]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
+  [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
+  [CompleteSpace M]
+attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+
+theorem convexOn_inner_mul_sq_sub_sq_dist_expMap_of_three_le
+    (g : ContMDiffRiemannianMetric I 3 E (TangentSpace I : M → Type _))
+    (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
+    (hsec : ∀ y : M, ∀ w₁ w₂ : TangentSpace I y, 0 ≤ g.sectionalCurvature y w₁ w₂)
+    (o : M) (u : E) (q : M) {J : Set ℝ} (hJ : Convex ℝ J) :
+    ConvexOn ℝ J (fun t => g.inner o u u * t ^ 2 -
+      dist q (g.expMap (⟨o, t • u⟩ : TangentBundle I M)) ^ 2) :=
+  (convexOn_inner_mul_sq_sub_sq_dist_expMap_finite (r := 2) g le_rfl hnorm hsec o u q).subset
+    (subset_univ J) hJ
+
+end SquaredDistanceGeodesicWrapper
 end DifferentialGeometry.Geometry.FiniteComparison

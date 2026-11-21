@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteNormalChart
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicCircle
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrderImage
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulArc
 public import Mathlib.Order.CompletePartialOrder
@@ -482,5 +483,18 @@ theorem exists_closedGeodesic_of_slice_dim_one
   rcases lt_or_gt_of_ne hne with h | h
   · exact hno t₁ t₂ ht₁.1 h ht₂.2 heq
   · exact hno t₂ t₁ ht₂.1 h ht₁.2 heq.symm
+
+theorem exists_homeomorph_addCircle_of_slice_dim_one
+    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
+    (hr : 2 ≤ r)
+    (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
+    {S : Set M} (hSc : IsCompact S) (hconn : IsConnected S)
+    (hS : IsEmbeddedSliceOfOrder I (r : ℕ∞ω) 1 S) (htg : IsTotallyGeodesicFinite g S) :
+    ∃ ℓ : ℝ, 0 < ℓ ∧ Nonempty (AddCircle ℓ ≃ₜ S) := by
+  obtain ⟨p, ℓ, hℓ, hp, hper, hinj, hrange⟩ :=
+    exists_closedGeodesic_of_slice_dim_one g hr hnorm hSc hconn hS htg
+  have : Fact (0 < ℓ) := ⟨hℓ⟩
+  obtain ⟨e, -⟩ := exists_homeomorph_addCircle_range_geodesicFlow g hr hnorm hp hper hinj
+  exact ⟨ℓ, hℓ, ⟨e.trans (Homeomorph.setCongr hrange.symm)⟩⟩
 
 end DifferentialGeometry.Geometry.FiniteSoul
