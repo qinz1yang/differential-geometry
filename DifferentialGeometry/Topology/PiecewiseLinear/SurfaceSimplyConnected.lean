@@ -19,8 +19,6 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-local instance : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
-
 noncomputable def surfaceModTwoFundamentalChain
     (K : Geometry.SimplicialComplex ℝ E) :
     {s : Finset E // s ∈ K.faces ∧ s.card = 3} → ZMod 2 :=
