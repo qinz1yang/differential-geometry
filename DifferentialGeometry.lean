@@ -14296,7 +14296,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedDistan
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedDistanceLateSelection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedFamily
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedFamilyParabolicSeeds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedFromSeeds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedInnerJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedInteriorStay
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedKappaNoncollapse
