@@ -10862,7 +10862,6 @@ public import DifferentialGeometry.Geometry.Fibration.CircleGram
 public import DifferentialGeometry.Geometry.Fibration.CircleGramExternal
 public import DifferentialGeometry.Geometry.Fibration.CircleGramExternalApplications
 public import DifferentialGeometry.Geometry.Fibration.CircleLevelSet
-public import DifferentialGeometry.Geometry.Fibration.CircleRemainder
 public import DifferentialGeometry.Geometry.Fibration.CircleRemainderBundle
 public import DifferentialGeometry.Geometry.Fibration.CircleRemainderFibreConstancy
 public import DifferentialGeometry.Geometry.Fibration.CircleRemainderHalfSaturation
@@ -10870,7 +10869,6 @@ public import DifferentialGeometry.Geometry.Fibration.CircleRemainderSaturation
 public import DifferentialGeometry.Geometry.Fibration.CircleSaturationOnDomains
 public import DifferentialGeometry.Geometry.Fibration.CircleSlimDerivativeBounds
 public import DifferentialGeometry.Geometry.Fibration.CircleSlimEdgeMarkerBounds
-public import DifferentialGeometry.Geometry.Fibration.CircleSlimFibreIsotopy
 public import DifferentialGeometry.Geometry.Fibration.CircleSlimFibreProperties
 public import DifferentialGeometry.Geometry.Fibration.CircleSlimLocalTriviality
 public import DifferentialGeometry.Geometry.Fibration.CircleSlimRatioSets
@@ -11064,7 +11062,6 @@ public import DifferentialGeometry.Geometry.Fibration.StageChainChartCircle
 public import DifferentialGeometry.Geometry.Fibration.StageChainChartEdge
 public import DifferentialGeometry.Geometry.Fibration.StageChainChartSlim
 public import DifferentialGeometry.Geometry.Fibration.StageChainChartTools
-public import DifferentialGeometry.Geometry.Fibration.StageChainCircleBundle
 public import DifferentialGeometry.Geometry.Fibration.StageChainCircleBundleBase
 public import DifferentialGeometry.Geometry.Fibration.StageChainCircleCharts
 public import DifferentialGeometry.Geometry.Fibration.StageChainCircleCover
