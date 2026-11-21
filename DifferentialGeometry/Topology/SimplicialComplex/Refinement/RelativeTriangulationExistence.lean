@@ -45,14 +45,6 @@ def geometricComplexUnion (K L : SimplicialComplex ℝ E)
     · exact h.symm s hs t ht
     · exact L.inter_subset_convexHull hs ht
 
-theorem geometricComplexUnion_left (K L : SimplicialComplex ℝ E)
-    (h : geometricComplexesCompatible K L) :
-    K.faces ⊆ (geometricComplexUnion K L h).faces := subset_union_left
-
-theorem geometricComplexUnion_right (K L : SimplicialComplex ℝ E)
-    (h : geometricComplexesCompatible K L) :
-    L.faces ⊆ (geometricComplexUnion K L h).faces := subset_union_right
-
 theorem geometricComplexUnion_space (K L : SimplicialComplex ℝ E)
     (h : geometricComplexesCompatible K L) :
     (geometricComplexUnion K L h).space = K.space ∪ L.space := by

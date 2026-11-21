@@ -83,7 +83,7 @@ theorem exists_relative_refinement_of_boundary_filling
       rw [hRs, erasePrincipalSimplex_inter_simplex Q V hV]
     let T := geometricComplexUnion R C hcompat
     refine ⟨T, geometricComplexUnion_finite R C hcompat hR hC, ?_, ?_,
-      hJR.trans (geometricComplexUnion_left R C hcompat), ?_⟩
+      hJR.trans Set.subset_union_left, ?_⟩
     · rw [geometricComplexUnion_space, hRs, hCs,
         erasePrincipalSimplex_space_union Q V hV]
     · apply geometricComplexUnion_refines R C Q hcompat hRQ
