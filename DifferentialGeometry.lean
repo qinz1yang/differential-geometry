@@ -1460,7 +1460,6 @@ public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.Noncrit
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.NoncriticalPerturbation
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.NoncriticalSolution
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.PrescribedFrozenReplacement
-public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.RescaledPrincipalChart
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.StreamFunction
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.UniformEnergyExcess
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.UniformRescaling
