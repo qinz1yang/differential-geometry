@@ -116,17 +116,6 @@ theorem capInclusion_continuous {L B : ℝ} (hB : 0 < B) :
     Continuous (capInclusion (L := L) hB) :=
   continuous_subtype_val.subtype_mk _
 
-theorem shell_isClosed (L B : ℝ) :
-    IsClosed {x : RadialCap.Ball L B | L ≤ ‖x.val‖} :=
-  isClosed_le continuous_const (continuous_norm.comp continuous_subtype_val)
-
-theorem cap_isCompact (L : ℝ) : IsCompact {x : RadialCap.E3 | ‖x‖ ≤ L} := by
-  have he : {x : RadialCap.E3 | ‖x‖ ≤ L} = Metric.closedBall (0 : RadialCap.E3) L := by
-    ext x
-    simp only [mem_ofPred_eq, Metric.mem_closedBall, dist_zero_right]
-  rw [he]
-  exact isCompact_closedBall 0 L
-
 theorem capInclusion_boundary {L B : ℝ} (hL : 0 < L) (hB : 0 < B)
     (x : RadialCap.Cap L) (hx : L ≤ ‖(capInclusion hB x).val‖) :
     x ∈ range (radialCapBoundary hL) := by
@@ -164,7 +153,14 @@ theorem retainedBoundary_capInclusion {L B : ℝ} (hL : 0 < L) (hB : 0 < B)
 def radialCapAttachmentHomeomorph {L B : ℝ} (hL : 0 < L) (hB : 0 < B) :
     AdjunctionSpace (radialCapBoundary hL) (retainedBoundary hB) ≃ₜ
       {x : RadialCap.E3 // ‖x‖ < L + B} := by
-  letI : CompactSpace (RadialCap.Cap L) := isCompact_iff_compactSpace.mp (cap_isCompact L)
+  letI : CompactSpace (RadialCap.Cap L) :=
+    isCompact_iff_compactSpace.mp (by
+      change IsCompact {x : RadialCap.E3 | ‖x‖ ≤ L}
+      have he : {x : RadialCap.E3 | ‖x‖ ≤ L} = Metric.closedBall (0 : RadialCap.E3) L := by
+        ext x
+        simp only [mem_ofPred_eq, Metric.mem_closedBall, dist_zero_right]
+      rw [he]
+      exact isCompact_closedBall 0 L)
   let H := retainedCylinderHomeomorphShell (B := B) hL
   let i := radialCapBoundary hL
   let φ := retainedBoundary hB
@@ -172,7 +168,8 @@ def radialCapAttachmentHomeomorph {L B : ℝ} (hL : 0 < L) (hB : 0 < B) :
   let Q := adjunctionHomeomorphUnionImage i (H ∘ φ) c
     (retainedBoundary_capInclusion hL hB)
     (capInclusion_injective hB) (capInclusion_continuous hB)
-    (capInclusion_boundary hL hB) (shell_isClosed L B)
+    (capInclusion_boundary hL hB)
+      (isClosed_le continuous_const (continuous_norm.comp continuous_subtype_val))
   exact ((adjunctionHomeoOfLowerEquiv i φ H).symm.trans Q).trans
     ((Homeomorph.setCongr (shell_union_range_capInclusion (L := L) hB)).trans
       (Homeomorph.Set.univ (RadialCap.Ball L B)))
