@@ -8747,7 +8747,6 @@ public import DifferentialGeometry.Geometry.Comparison.RayChord
 public import DifferentialGeometry.Geometry.Comparison.RayChordInnerProduct
 public import DifferentialGeometry.Geometry.Comparison.RayCoordinate
 public import DifferentialGeometry.Geometry.Comparison.RayDensity
-public import DifferentialGeometry.Geometry.Comparison.RayDensityInnerProduct
 public import DifferentialGeometry.Geometry.Comparison.RayRecognition
 public import DifferentialGeometry.Geometry.Comparison.RefinedBudgetInteriorComparison
 public import DifferentialGeometry.Geometry.Comparison.RegionFourPoint
