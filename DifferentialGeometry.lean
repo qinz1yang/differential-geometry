@@ -9170,7 +9170,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.ProductNoncollapse
 public import DifferentialGeometry.Geometry.Comparison.Volume.PullbackBallVolume
 public import DifferentialGeometry.Geometry.Comparison.Volume.Radial.Gram
 public import DifferentialGeometry.Geometry.Comparison.Volume.Radial.Gronwall
-public import DifferentialGeometry.Geometry.Comparison.Volume.Radial.JacobiBounds
 public import DifferentialGeometry.Geometry.Comparison.Volume.Radial.JacobiScaling
 public import DifferentialGeometry.Geometry.Comparison.Volume.Radial.Radius
 public import DifferentialGeometry.Geometry.Comparison.Volume.RadialComparison
