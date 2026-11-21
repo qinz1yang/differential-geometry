@@ -1,6 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorAreaObstructionOfWindowAndSurvivorConfinement
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvature.ContinuousFillWindowBoundaryFluxComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorAreaObstructionOfConformalBarrier
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.EventWindowTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowDataFlux
 
 @[expose] public section
