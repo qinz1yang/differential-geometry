@@ -16828,10 +16828,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Compactness.L
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Compactness.Limits.TracedRegionSeedVolumeLowerBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Compactness.Limits.TracedSeedVolumeLowerBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.BaseHornMetricEvent
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.CommonScaleHornCollarMatching
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.CommonScaleHornNecks
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.CommonScaleHornReparametrization
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.CommonScaleOrientedHornNecks
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.CompactEventExtinction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.CompactTerminalCutoffRecord
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.CompactTerminalHistory
@@ -16863,11 +16860,10 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Horn
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornFirstScalarLevel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornMetricEvent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornMinimizingSegment
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornNeckCollarMatching
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornNeckCompatibility
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornNeckCoordinates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornNeckEssentiality
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornNeckRetention
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornNeckSupported
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornParameterRescaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornPointedLine
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornReparametrization
