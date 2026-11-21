@@ -29,10 +29,6 @@ abbrev SeamShell (n : ℕ) : Set (EuclideanSpace ℝ (Fin n)) :=
 
 abbrev Seam (n : ℕ) : Type := {x : EuclideanSpace ℝ (Fin n) // x ∈ SeamShell n}
 
-theorem isOpen_seamShell (n : ℕ) : IsOpen (SeamShell n) :=
-  (isOpen_lt continuous_const continuous_norm).inter
-    (isOpen_lt continuous_norm continuous_const)
-
 theorem seamShell_subset_shell_two {n : ℕ} : SeamShell n ⊆ shell (E := EuclideanSpace ℝ (Fin n)) 2 := by
   intro x hx
   exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
@@ -515,7 +511,7 @@ theorem one_le_norm_of_chart_eq (c : BallChart n I M)
 
 theorem isOpen_outerSeamImage (c : BallChart n I M) (W : Set (Seam n)) (hW : IsOpen W) :
     IsOpen (outerSeamImage c W) := by
-  have hWz : IsOpen (Subtype.val '' W) := (isOpen_seamShell n).isOpenMap_subtype_val W hW
+  have hWz : IsOpen (Subtype.val '' W) := ((isOpen_lt continuous_const continuous_norm).inter (isOpen_lt continuous_norm continuous_const)).isOpenMap_subtype_val W hW
   have hsub : Subtype.val '' W ⊆ c.chart.toOpenPartialHomeomorph.source := by
     rintro y ⟨x, -, rfl⟩
     exact mem_chart_source_of_norm_le_two c (by linarith [x.2.2])
@@ -528,14 +524,14 @@ theorem isOpen_shellReflect_image_seam
       Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1)
     {W : Set (Seam n)} (hW : IsOpen W) :
     IsOpen (shellReflect a 2 '' (Subtype.val '' W)) := by
-  have hWz : IsOpen (Subtype.val '' W) := (isOpen_seamShell n).isOpenMap_subtype_val W hW
+  have hWz : IsOpen (Subtype.val '' W) := ((isOpen_lt continuous_const continuous_norm).inter (isOpen_lt continuous_norm continuous_const)).isOpenMap_subtype_val W hW
   have hshell : Subtype.val '' W ⊆ SeamShell n := by
     rintro y ⟨x, -, rfl⟩
     exact x.2
   have hcont : ContinuousOn (shellReflect a.symm 2) (SeamShell n) :=
     (continuousOn_shellReflect a.symm 2).mono (fun x hx => seamShell_subset_shell_two hx)
   have hpre : IsOpen (SeamShell n ∩ (shellReflect a.symm 2) ⁻¹' (Subtype.val '' W)) :=
-    hcont.isOpen_inter_preimage (isOpen_seamShell n) hWz
+    hcont.isOpen_inter_preimage ((isOpen_lt continuous_const continuous_norm).inter (isOpen_lt continuous_norm continuous_const)) hWz
   have hset : shellReflect a 2 '' (Subtype.val '' W) =
       SeamShell n ∩ (shellReflect a.symm 2) ⁻¹' (Subtype.val '' W) := by
     ext y
