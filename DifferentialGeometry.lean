@@ -11062,6 +11062,7 @@ public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Velocity
 public import DifferentialGeometry.Geometry.Exponential.IntrinsicBallVolume
 public import DifferentialGeometry.Geometry.Exponential.IntrinsicMetricBounds
 public import DifferentialGeometry.Geometry.Exponential.Inverse.Branch
+public import DifferentialGeometry.Geometry.Exponential.Inverse.Branch.Defs
 public import DifferentialGeometry.Geometry.Exponential.Inverse.Radius
 public import DifferentialGeometry.Geometry.Exponential.Isometry
 public import DifferentialGeometry.Geometry.Exponential.IsometryEquivariance

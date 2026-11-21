@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Exponential.ConjugatePoint.Basic
+public import DifferentialGeometry.Geometry.Exponential.Inverse.Branch.Defs
 public import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.IntrinsicDerivative
 public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ManifoldDerivative
 import all Mathlib.Algebra.CharZero.Defs
@@ -45,11 +46,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M]
 
-def modelMFDerivAt (f : E → M) (u : E) : E →L[Real] E :=
-  (tangentSpaceModelContinuousLinearEquiv (I := I) (f u)).toContinuousLinearMap.comp
-    ((mfderiv 𝓘(Real, E) I f u).comp
-      (tangentSpaceModelContinuousLinearEquiv (I := 𝓘(Real, E)) u).symm.toContinuousLinearMap)
-
 theorem hasFDerivAt_chart
     {f : E → M} {u : E}
     (hf : MDifferentiableAt 𝓘(Real, E) I f u) :
@@ -93,32 +89,7 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-structure ExponentialInverseBranch
-    (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    (p : M) where
-  hom : PartialDiffeomorph 𝓘(Real, E) I E M ∞
-  hom_eq :
-    EqOn
-      (fun u : E =>
-        expMapIntrinsic (I := I) g hEnorm p
-          ((tangentSpaceModelContinuousLinearEquiv (I := I) p).symm u))
-      hom
-      hom.source
-
 namespace ExponentialInverseBranch
-
-def inv
-    {g : SmoothRiemannianMetric I M}
-    {hEnorm : IsMetricNorm (I := I) (M := M) g}
-    {p : M} (B : ExponentialInverseBranch (I := I) g hEnorm p) : M → E :=
-  B.hom.symm
-
-def dom
-    {g : SmoothRiemannianMetric I M}
-    {hEnorm : IsMetricNorm (I := I) (M := M) g}
-    {p : M} (B : ExponentialInverseBranch (I := I) g hEnorm p) : Set M :=
-  B.hom.target
 
 theorem right_inv
     {g : SmoothRiemannianMetric I M}
