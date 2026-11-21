@@ -29,7 +29,7 @@ theorem exists_closedDisc_regularSublevelAtlas_diffeomorph {m : ℕ}
     (hd : Module.finrank ℝ (EB × F) = m + 1) (R : ℝ) (hR : 0 < R) :
     letI := closedDiscBundleChartedSpace (IB := IB) (V := V) hd R hR
     letI := (DifferentialGeometry.Topology.SmoothBoundaryAtlas.regularSublevel
-      (bundleRadiusBoundaryModel (IB := IB) hd) (n := m) finrank_morseModel
+      (bundleRadiusBoundaryModel (IB := IB) hd) (n := m) (Module.finrank_fin_fun ℝ)
       (radiusSquared_smooth (V := V) hd) (R ^ 2)
       (fun z hz => DifferentialGeometry.Topology.VectorBundle.radiusSquared_regular hd R hR z hz)).toChartedSpace
     ∃ Φ : Diffeomorph (morseModelWithCornersHalfSpace m) (𝓡∂ (m + 1))

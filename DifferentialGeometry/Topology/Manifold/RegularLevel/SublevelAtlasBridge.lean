@@ -18,20 +18,17 @@ namespace DifferentialGeometry.Manifold.RegularLevel
 variable {m : ℕ} {H M : Type*} [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
   (I : ModelWithCorners ℝ (MorseModel (m + 1)) H) [IsManifold I ∞ M]
 
-theorem finrank_morseModel : Module.finrank ℝ (MorseModel (m + 1)) = m + 1 :=
-  Module.finrank_fin_fun ℝ
-
 theorem exists_sublevel_diffeomorph_regularSublevelAtlas [I.Boundaryless] {f : M → ℝ} {a : ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hr : ∀ x, f x = a → mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0) :
     letI := sublevelChartedSpace I hf hr
     letI := (DifferentialGeometry.Topology.SmoothBoundaryAtlas.regularSublevel I (n := m)
-      finrank_morseModel hf a hr).toChartedSpace
+      (Module.finrank_fin_fun ℝ) hf a hr).toChartedSpace
     ∃ Φ : Diffeomorph (morseModelWithCornersHalfSpace m) (𝓡∂ (m + 1))
       {x : M // f x ≤ a} ({x | f x ≤ a} : Set M) ∞, ∀ x, (Φ x).val = x.val := by
   let _ := sublevelChartedSpace I hf hr
   let _ := sublevelIsManifold I hf hr
   let C := DifferentialGeometry.Topology.SmoothBoundaryAtlas.regularSublevel I (n := m)
-    finrank_morseModel hf a hr
+    (Module.finrank_fin_fun ℝ) hf a hr
   let _ := C.toChartedSpace
   let _ := C.isManifold
   have hfwd : ContMDiff (morseModelWithCornersHalfSpace m) (𝓡∂ (m + 1)) ∞
@@ -62,13 +59,13 @@ theorem exists_regularSublevelAtlas_diffeomorph_of_contMDiffOn
     (hφψ : ∀ x, f₁ x ≤ a₁ → φ (ψ x) = x) (hψφ : ∀ y, f y ≤ a → ψ (φ y) = y) :
     letI := sublevelChartedSpace I₁ hf₁ hr₁
     letI := (DifferentialGeometry.Topology.SmoothBoundaryAtlas.regularSublevel I (n := m)
-      finrank_morseModel hf a hr).toChartedSpace
+      (Module.finrank_fin_fun ℝ) hf a hr).toChartedSpace
     ∃ Φ : Diffeomorph (morseModelWithCornersHalfSpace m) (𝓡∂ (m + 1))
       {x : M₁ // f₁ x ≤ a₁} ({y | f y ≤ a} : Set M) ∞, ∀ x, (Φ x).val = ψ x.val := by
   let _ := sublevelChartedSpace I₁ hf₁ hr₁
   let _ := sublevelChartedSpace I hf hr
   let C := DifferentialGeometry.Topology.SmoothBoundaryAtlas.regularSublevel I (n := m)
-    finrank_morseModel hf a hr
+    (Module.finrank_fin_fun ℝ) hf a hr
   let _ := C.toChartedSpace
   obtain ⟨Φ₁, hΦ₁⟩ := exists_sublevel_diffeomorph_of_contMDiffOn I₁ I hf₁ hr₁ hf hr hU₁ hU
     hS₁ hS hψ hφ hψS hφS hφψ hψφ

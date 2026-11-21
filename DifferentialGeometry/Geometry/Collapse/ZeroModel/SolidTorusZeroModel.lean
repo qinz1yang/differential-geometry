@@ -43,7 +43,7 @@ theorem exists_solidTorusCarrier_diffeomorph_regularSublevel_of_orientable
       (TotalSpace F V)) :
     letI := (DifferentialGeometry.Topology.SmoothBoundaryAtlas.regularSublevel
       (bundleRadiusBoundaryModel (IB := 𝓘(ℝ, ℝ)) (finrank_real_prod_eq_three hF)) (n := 2)
-      finrank_morseModel
+      (Module.finrank_fin_fun ℝ)
       (radiusSquared_smooth (V := V) (finrank_real_prod_eq_three hF))
       (1 ^ 2) (fun z hz => DifferentialGeometry.Topology.VectorBundle.radiusSquared_regular
         (finrank_real_prod_eq_three hF) 1 one_pos z hz)).toChartedSpace
@@ -58,7 +58,7 @@ theorem exists_solidTorusCarrier_diffeomorph_regularSublevel_of_orientable
   let csDisc_LFR54P1 := closedDiscBundleChartedSpace (IB := 𝓘(ℝ, ℝ)) (V := V) hd 1 one_pos
   let mfDisc_LFR54P1 := closedDiscBundle_isManifold (IB := 𝓘(ℝ, ℝ)) (V := V) hd 1 one_pos
   let csAtlas_LFR54P1 := (DifferentialGeometry.Topology.SmoothBoundaryAtlas.regularSublevel
-      (bundleRadiusBoundaryModel (IB := 𝓘(ℝ, ℝ)) hd) (n := 2) finrank_morseModel
+      (bundleRadiusBoundaryModel (IB := 𝓘(ℝ, ℝ)) hd) (n := 2) (Module.finrank_fin_fun ℝ)
       (radiusSquared_smooth (V := V) hd)
       (1 ^ 2) (fun z hz => DifferentialGeometry.Topology.VectorBundle.radiusSquared_regular
         hd 1 one_pos z hz)).toChartedSpace
