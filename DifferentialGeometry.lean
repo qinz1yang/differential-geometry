@@ -4898,7 +4898,6 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.C
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Convexity
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Equivalence
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.GridTameBound
-public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.GrowthBounds
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Interpolation
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Naturality
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.PointwiseBounds
