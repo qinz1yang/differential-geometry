@@ -10918,7 +10918,6 @@ public import DifferentialGeometry.Geometry.Fibration.CircleSlimFibreIsotopy
 public import DifferentialGeometry.Geometry.Fibration.CircleSlimFibreProperties
 public import DifferentialGeometry.Geometry.Fibration.CircleSlimLocalTriviality
 public import DifferentialGeometry.Geometry.Fibration.CircleSlimRatioSets
-public import DifferentialGeometry.Geometry.Fibration.CloudBudget
 public import DifferentialGeometry.Geometry.Fibration.CloudCores
 public import DifferentialGeometry.Geometry.Fibration.CloudLargeCover
 public import DifferentialGeometry.Geometry.Fibration.CloudLargeCoverApplications
