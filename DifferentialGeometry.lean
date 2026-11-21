@@ -10863,7 +10863,6 @@ public import DifferentialGeometry.Geometry.Fibration.EdgeAffineComparison
 public import DifferentialGeometry.Geometry.Fibration.EdgeAffineComparisonApplications
 public import DifferentialGeometry.Geometry.Fibration.EdgeBaseDiskBundle
 public import DifferentialGeometry.Geometry.Fibration.EdgeBaseTotal
-public import DifferentialGeometry.Geometry.Fibration.EdgeBlockProjection
 public import DifferentialGeometry.Geometry.Fibration.EdgeBuffer
 public import DifferentialGeometry.Geometry.Fibration.EdgeBufferApplications
 public import DifferentialGeometry.Geometry.Fibration.EdgeBufferCollar
@@ -10922,7 +10921,6 @@ public import DifferentialGeometry.Geometry.Fibration.EdgeZeroComparison
 public import DifferentialGeometry.Geometry.Fibration.EdgeZeroComparisonApplications
 public import DifferentialGeometry.Geometry.Fibration.EdgeZeroFaceDescent
 public import DifferentialGeometry.Geometry.Fibration.EdgeZeroFaceLocal
-public import DifferentialGeometry.Geometry.Fibration.EdgeZeroFaceLocalDefiningFunction
 public import DifferentialGeometry.Geometry.Fibration.EmbeddedStratumBases
 public import DifferentialGeometry.Geometry.Fibration.EventuallyCircleFibreSaturation
 public import DifferentialGeometry.Geometry.Fibration.EventuallyEdgeCompactDomainComponents
