@@ -32,9 +32,6 @@ def rayConeDist (q : Y) (z w : RayConeCarrier q) : ℝ :=
   Real.sqrt (((z.radius : ℝ) - w.radius) ^ 2 +
     z.radius * w.radius * rayChordLimit z.ray w.ray ^ 2)
 
-theorem rayConeDist_nonneg (q : Y) (z w : RayConeCarrier q) : 0 ≤ rayConeDist q z w :=
-  Real.sqrt_nonneg _
-
 theorem rayConeDist_sq (q : Y) (z w : RayConeCarrier q) :
     rayConeDist q z w ^ 2 = ((z.radius : ℝ) - w.radius) ^ 2 +
       z.radius * w.radius * rayChordLimit z.ray w.ray ^ 2 := by
@@ -128,7 +125,7 @@ theorem RayCone.mk_eq_mk_of_eq (hcomp : fourPointComparison 0 (univ : Set Y)) {q
     (h : γ s = σ s) :
     RayCone.mk hcomp ⟨γ, hγ, c * s⟩ = RayCone.mk hcomp ⟨σ, hσ, c * s⟩ := by
   rw [RayCone.mk_eq_mk_iff]
-  apply le_antisymm _ (rayConeDist_nonneg _ _ _)
+  apply le_antisymm _ (show 0 ≤ rayConeDist q ⟨γ, hγ, c * s⟩ ⟨σ, hσ, c * s⟩ from Real.sqrt_nonneg _)
   simpa only [h, dist_self, mul_zero] using rayConeDist_mk_mul_le hcomp hγ hσ c s s
 
 def rayConeApex (hcomp : fourPointComparison 0 (univ : Set Y)) {q : Y} {γ₀ : ℝ≥0 → Y}
