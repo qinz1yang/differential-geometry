@@ -23882,6 +23882,7 @@ public import DifferentialGeometry.Topology.Manifold.HalfClosedIntervalSmoothMap
 public import DifferentialGeometry.Topology.Manifold.HalfCollarExtension
 public import DifferentialGeometry.Topology.Manifold.HalfCylinderReparametrization
 public import DifferentialGeometry.Topology.Manifold.HalfLine
+public import DifferentialGeometry.Topology.Manifold.HalfLine.Defs
 public import DifferentialGeometry.Topology.Manifold.HalfLine.Immersion
 public import DifferentialGeometry.Topology.Manifold.HalfSpaceCenteredChart
 public import DifferentialGeometry.Topology.Manifold.HalfSpaceExtension
