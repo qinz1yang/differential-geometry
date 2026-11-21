@@ -10991,7 +10991,6 @@ public import DifferentialGeometry.Geometry.Fibration.RiemannianOverlapCompariso
 public import DifferentialGeometry.Geometry.Fibration.SegmentLocalization
 public import DifferentialGeometry.Geometry.Fibration.SelectionMeanBounds
 public import DifferentialGeometry.Geometry.Fibration.SelectionProjectionRegularity
-public import DifferentialGeometry.Geometry.Fibration.SharedAdjustmentModulus
 public import DifferentialGeometry.Geometry.Fibration.SlimCloud
 public import DifferentialGeometry.Geometry.Fibration.SlimComparisonList
 public import DifferentialGeometry.Geometry.Fibration.SlimConstantComparison
