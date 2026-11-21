@@ -587,8 +587,8 @@ private theorem stationary_meanCurvature_eq_zero_core : ∀ (n ℓ : ℕ) (M U :
     have hfinS : ∀ K', IsCompact K' → K' ⊆ U → μHE[n] (K' ∩ M) < ⊤ :=
       fun K' hK' hK'U ↦ by rw [inter_comm]; exact hS.1 K' hK' hK'U
     have harea := deformedArea_lt_top_of_isAdmissible hfinS hφ
-    have hfv := first_variation_deformedArea n ℓ M U (tsupport Y) (fun t x ↦ x + (c * t) • Y x) hM1 hU ⟨y, hy.2, hy.1⟩
-      hfinS hφ harea
+    have hfv := first_variation_deformedArea n ℓ M U (tsupport Y) (fun t x ↦ x + (c * t) • Y x) hM1
+      hfinS hφ
     rw [show initialVelocity (fun t x ↦ x + (c * t) • Y x) = fun x ↦ c • Y x from funext hvel]
       at hfv
     rw [integral_tangentialDivergence_subtype (IsEuclideanSubmanifold.measurableSet hM)
@@ -632,36 +632,29 @@ private theorem isStationaryIn_of_meanCurvature_eq_zero_core : ∀ (n ℓ : ℕ)
   refine ⟨hfin, fun K φ hφ harea ↦ ?_⟩
   have hK : IsCompact K := hφ.2.1
   have hKU : K ⊆ U := hφ.2.2.1
-  rcases (U ∩ M).eq_empty_or_nonempty with hUM₀ | hUMne
-  · have hMK₀ : M ∩ K = ∅ := eq_empty_iff_forall_notMem.2 fun y hy ↦
-      eq_empty_iff_forall_notMem.1 hUM₀ y ⟨hKU hy.2, hy.1⟩
-    have hconst : (fun t => (deformedArea n M K φ t).toReal) = fun _ ↦ 0 := funext fun t ↦ by
-      simp [deformedArea, hMK₀]
-    rw [hconst]
-    exact hasDerivAt_const _ _
-  · have hM₁ : IsEuclideanSubmanifold (E := EuclideanSpace ℝ (Fin n)) 1 M := by
-      refine ⟨le_rfl, fun y hy ↦ ?_⟩
-      obtain ⟨V, W, ψ, hyW, hV, hW, hψ, hrest⟩ := hM.2 y hy
-      exact ⟨V, W, ψ, hyW, hV, hW, hψ.of_le (by norm_num), hrest⟩
-    have hderiv := first_variation_deformedArea n ℓ M U K φ hM₁ hU hUMne
-      (fun K' hK' hK'U ↦ by rw [inter_comm]; exact hfin K' hK' hK'U) hφ harea
-    rw [integral_tangentialDivergence_subtype (IsEuclideanSubmanifold.measurableSet hM) (initialVelocity φ)]
-      at hderiv
-    obtain ⟨hX, hX₀⟩ :=
-      deformation_velocity_acceleration_regularity.1 (n + ℓ) U K φ hφ
-    obtain ⟨-, -, hdiv⟩ := submanifold_divergence_identity_compact n (n + ℓ) M K
-      (initialVelocity φ) hM hX hK.isClosed hX₀ (hMK K hK hKU)
-    have hdiv' : ∫ y in M, tangentialDivergenceOn M (initialVelocity φ) y ∂μHE[n] =
-        -∫ y in M, inner ℝ (initialVelocity φ y) (meanCurvatureOn M y) ∂μHE[n] := by
-      rw [← integral_tangentialDivergence_subtype (IsEuclideanSubmanifold.measurableSet hM) (initialVelocity φ),
-        ← integral_meanCurvature_subtype (IsEuclideanSubmanifold.measurableSet hM) (initialVelocity φ)]
-      exact hdiv
-    have hXH : ∫ y in M, inner ℝ (initialVelocity φ y) (meanCurvatureOn M y) ∂μHE[n] = 0 := by
-      refine setIntegral_eq_zero_of_forall_eq_zero fun y hy ↦ ?_
-      by_cases hyU : y ∈ U
-      · rw [hH y ⟨hy, hyU⟩, inner_zero_right]
-      · rw [hX₀ y fun hyK ↦ hyU (hKU hyK), inner_zero_left]
-    rwa [hdiv', hXH, neg_zero] at hderiv
+  have hM₁ : IsEuclideanSubmanifold (E := EuclideanSpace ℝ (Fin n)) 1 M := by
+    refine ⟨le_rfl, fun y hy ↦ ?_⟩
+    obtain ⟨V, W, ψ, hyW, hV, hW, hψ, hrest⟩ := hM.2 y hy
+    exact ⟨V, W, ψ, hyW, hV, hW, hψ.of_le (by norm_num), hrest⟩
+  have hderiv := first_variation_deformedArea n ℓ M U K φ hM₁
+    (fun K' hK' hK'U ↦ by rw [inter_comm]; exact hfin K' hK' hK'U) hφ
+  rw [integral_tangentialDivergence_subtype (IsEuclideanSubmanifold.measurableSet hM) (initialVelocity φ)]
+    at hderiv
+  obtain ⟨hX, hX₀⟩ :=
+    deformation_velocity_acceleration_regularity.1 (n + ℓ) U K φ hφ
+  obtain ⟨-, -, hdiv⟩ := submanifold_divergence_identity_compact n (n + ℓ) M K
+    (initialVelocity φ) hM hX hK.isClosed hX₀ (hMK K hK hKU)
+  have hdiv' : ∫ y in M, tangentialDivergenceOn M (initialVelocity φ) y ∂μHE[n] =
+      -∫ y in M, inner ℝ (initialVelocity φ y) (meanCurvatureOn M y) ∂μHE[n] := by
+    rw [← integral_tangentialDivergence_subtype (IsEuclideanSubmanifold.measurableSet hM) (initialVelocity φ),
+      ← integral_meanCurvature_subtype (IsEuclideanSubmanifold.measurableSet hM) (initialVelocity φ)]
+    exact hdiv
+  have hXH : ∫ y in M, inner ℝ (initialVelocity φ y) (meanCurvatureOn M y) ∂μHE[n] = 0 := by
+    refine setIntegral_eq_zero_of_forall_eq_zero fun y hy ↦ ?_
+    by_cases hyU : y ∈ U
+    · rw [hH y ⟨hy, hyU⟩, inner_zero_right]
+    · rw [hX₀ y fun hyK ↦ hyU (hKU hyK), inner_zero_left]
+  rwa [hdiv', hXH, neg_zero] at hderiv
 private theorem second_variation_eq_stable_core (n ℓ : ℕ) (M U K : Set (EuclideanSpace ℝ (Fin (n + ℓ))))
     (φ : ℝ → EuclideanSpace ℝ (Fin (n + ℓ)) → EuclideanSpace ℝ (Fin (n + ℓ)))
     (hM : IsEuclideanSubmanifold (E := EuclideanSpace ℝ (Fin n)) 2 M) (hU : IsOpen U)
@@ -754,12 +747,7 @@ private theorem second_variation_eq_stable_core (n ℓ : ℕ) (M U K : Set (Eucl
       intro K' hK' hK'U
       rw [inter_comm]
       exact hstat.1 K' hK' hK'U
-    have hφ2 : IsAdmissibleDeformation 2 U K φ := by
-      obtain ⟨h₁, h₂, h₃, h₄, h₅, h₆, h₇⟩ := hφ
-      exact ⟨h₁, h₂, h₃, h₄.of_le (by norm_num), h₅, h₆, h₇⟩
-    have harea : ∀ᶠ t in 𝓝 (0 : ℝ), deformedArea n M K φ t < ⊤ :=
-      deformedArea_lt_top_of_isAdmissible hfin' hφ2
-    obtain ⟨hdiff, hderiv⟩ := second_variation_deformedArea n ℓ M U K φ hM1 hU hUM hfin' hφ harea
+    obtain ⟨hdiff, hderiv⟩ := second_variation_deformedArea n ℓ M U K φ hM1 hfin' hφ
     rw [← hint, ← integral_secondVariationIntegrand_subtype hMm]
     exact ⟨hdiff, hderiv⟩
   · have hMK0 : M ∩ K = ∅ := eq_empty_of_subset_empty fun y hy ↦ hUM ⟨y, hKU hy.2, hy.1⟩

@@ -1411,10 +1411,9 @@ private theorem first_and_second_variation_core :
     hval2 ▸ hderiv2.congr_of_eventuallyEq (hev.mono fun t ht ↦ ht.deriv)⟩
 theorem first_variation_deformedArea (n ℓ : ℕ) (M U K : Set (EuclideanSpace ℝ (Fin (n + ℓ))))
     (φ : ℝ → EuclideanSpace ℝ (Fin (n + ℓ)) → EuclideanSpace ℝ (Fin (n + ℓ)))
-    (hM : IsEuclideanSubmanifold (E := EuclideanSpace ℝ (Fin n)) 1 M) (_hU : IsOpen U) (_hne : (U ∩ M).Nonempty)
+    (hM : IsEuclideanSubmanifold (E := EuclideanSpace ℝ (Fin n)) 1 M)
     (hfin : ∀ K', IsCompact K' → K' ⊆ U → μHE[n] (K' ∩ M) < ⊤)
-    (hφ : IsAdmissibleDeformation 2 U K φ)
-    (_harea : ∀ᶠ t in 𝓝 (0 : ℝ), deformedArea n M K φ t < ⊤) :
+    (hφ : IsAdmissibleDeformation 2 U K φ) :
     HasDerivAt (fun t => (deformedArea n M K φ t).toReal)
       (∫ y : M, tangentialDivergence M (initialVelocity φ) y.1 y.2
         ∂(μHE[n].comap Subtype.val)) 0 := by
@@ -1433,10 +1432,9 @@ theorem first_variation_deformedArea (n ℓ : ℕ) (M U K : Set (EuclideanSpace 
 
 theorem second_variation_deformedArea (n ℓ : ℕ) (M U K : Set (EuclideanSpace ℝ (Fin (n + ℓ))))
     (φ : ℝ → EuclideanSpace ℝ (Fin (n + ℓ)) → EuclideanSpace ℝ (Fin (n + ℓ)))
-    (hM : IsEuclideanSubmanifold (E := EuclideanSpace ℝ (Fin n)) 1 M) (_hU : IsOpen U) (_hne : (U ∩ M).Nonempty)
+    (hM : IsEuclideanSubmanifold (E := EuclideanSpace ℝ (Fin n)) 1 M)
     (hfin : ∀ K', IsCompact K' → K' ⊆ U → μHE[n] (K' ∩ M) < ⊤)
-    (hφ : IsAdmissibleDeformation 3 U K φ)
-    (_harea : ∀ᶠ t in 𝓝 (0 : ℝ), deformedArea n M K φ t < ⊤) :
+    (hφ : IsAdmissibleDeformation 3 U K φ) :
     (∀ᶠ t in 𝓝 0, DifferentiableAt ℝ (fun t => (deformedArea n M K φ t).toReal) t) ∧
       HasDerivAt (deriv (fun t => (deformedArea n M K φ t).toReal))
         (∫ y : M, secondVariationIntegrand M φ y.1 y.2 ∂(μHE[n].comap Subtype.val)) 0 := by
