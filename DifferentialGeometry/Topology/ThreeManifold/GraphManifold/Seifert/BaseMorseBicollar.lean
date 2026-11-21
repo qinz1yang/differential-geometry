@@ -53,13 +53,6 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-private theorem eq_affine_of_hasDerivAt {φ : ℝ → ℝ} {K : NNReal} (hφ : LipschitzWith K φ)
-    {ℓ r κ : ℝ} (hκ : 0 < κ) (hφ1 : ∀ y, |y - ℓ| < r → φ y = κ) {h : ℝ → ℝ}
-    (hh : ∀ s, HasDerivAt h (φ (h s)) s) (h0 : |h 0 - ℓ| < r) {s : ℝ}
-    (hs : |h 0 + κ * s - ℓ| < r) : h s = h 0 + κ * s :=
-  DifferentialGeometry.Analysis.ODE.eq_affine_of_hasDerivAt_of_eventually_eq
-    (φ := φ) (h := h) (K := K) (l := ℓ) (r := r) (κ := κ)
-    hφ hκ hφ1 hh h0 hs
 
 namespace BaseMorseData
 
@@ -74,11 +67,6 @@ private theorem mfderiv_ne_zero_of_near_level (D : BaseMorseData B) (i : Fin (D.
   have h01 : (0 : ℝ) = 1 := hu
   norm_num at h01
 
-private theorem isInteriorPoint_of_near_level (D : BaseMorseData B) (i : Fin (D.m + 1))
-    {x : B.Carrier} (hx : |D.f x - D.level i| < 2 * D.κ) :
-    (SurfaceModel.model B.kind).IsInteriorPoint x := by
-  have h0 : D.level 0 ≤ D.level i := D.level_strictMono.monotone (Fin.zero_le i)
-  exact D.isInteriorPoint_of_pos (by linarith [(abs_lt.mp hx).1, D.two_κ_lt_level])
 
 theorem exists_levelBicollar (D : BaseMorseData B) (i : Fin (D.m + 1)) {x₀ : B.Carrier}
     (hx₀ : D.f x₀ = D.level i) :
