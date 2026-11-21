@@ -8573,7 +8573,6 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeShaveS
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeShaveTopDimension
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SecondSlotDerivative
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.Separation
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SeparationApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShapeLocal
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShapeTwo
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShapeTwoApplications
