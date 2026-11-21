@@ -27,12 +27,6 @@ private local instance covectorDualNormedAddCommGroup : NormedAddCommGroup ((E �
 private local instance covectorDualNormedSpace : NormedSpace 𝕜 ((E →L[𝕜] 𝕜) →L[𝕜] 𝕜) :=
   ContinuousLinearMap.toNormedSpace
 
-local instance covectorBilinearNormedAddCommGroup : NormedAddCommGroup ((E →L[𝕜] 𝕜) →L[𝕜] (E →L[𝕜] 𝕜) →L[𝕜] 𝕜) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-local instance covectorBilinearNormedSpace : NormedSpace 𝕜 ((E →L[𝕜] 𝕜) →L[𝕜] (E →L[𝕜] 𝕜) →L[𝕜] 𝕜) :=
-  ContinuousLinearMap.toNormedSpace
-
 def covectorBilinEntry (b : ι → E) (i j : ι) :
     Matrix ι ι 𝕜 →L[𝕜] (E →L[𝕜] 𝕜) →L[𝕜] (E →L[𝕜] 𝕜) →L[𝕜] 𝕜 :=
   ((ContinuousLinearMap.proj j : (ι → 𝕜) →L[𝕜] 𝕜).comp
