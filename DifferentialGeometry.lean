@@ -13071,7 +13071,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualFromEventSlots
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualScalarLowerBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualScalarLowerBoundWithoutTerminalSlab
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualSequenceAndUniformRates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualSupply
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualTerminalSlab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualTerminalSlabScalarLowerBound
