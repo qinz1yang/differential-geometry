@@ -18894,6 +18894,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingEnclos
 public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingFactorCompactness
 public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingOverlapComparison
 public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank
+public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank.Defs
 public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankLocality
 public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata
 public import DifferentialGeometry.Geometry.Metric.Approximation.StripChart
