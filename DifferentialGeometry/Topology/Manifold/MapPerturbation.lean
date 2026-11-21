@@ -32,31 +32,23 @@ def patchMap (e : PartialDiffeomorph I J M N n) (f : P → M) (g : P → N) (x :
   classical
   exact if f x ∈ e.source then e.symm (g x) else f x
 
-theorem patchMap_of_mem (e : PartialDiffeomorph I J M N n) (f : P → M) (g : P → N)
-    {x : P} (hx : f x ∈ e.source) : patchMap e f g x = e.symm (g x) :=
-  ite_eq_left hx
-
-theorem patchMap_of_not_mem (e : PartialDiffeomorph I J M N n) (f : P → M) (g : P → N)
-    {x : P} (hx : f x ∉ e.source) : patchMap e f g x = f x :=
-  ite_eq_right hx
-
 theorem patchMap_eq_self (e : PartialDiffeomorph I J M N n) (f : P → M) (g : P → N)
     {x : P} (hx : g x = e (f x)) : patchMap e f g x = f x := by
   by_cases h : f x ∈ e.source
-  · rw [patchMap_of_mem e f g h, hx]
+  · rw [show patchMap e f g x = e.symm (g x) from ite_eq_left h, hx]
     exact e.left_inv h
-  · exact patchMap_of_not_mem e f g h
+  · exact ite_eq_right h
 
 theorem patchMap_mem_source (e : PartialDiffeomorph I J M N n) (f : P → M) (g : P → N)
     {x : P} (hx : f x ∈ e.source) (hg : g x ∈ e.target) :
     patchMap e f g x ∈ e.source := by
-  rw [patchMap_of_mem e f g hx]
+  rw [show patchMap e f g x = e.symm (g x) from ite_eq_left hx]
   exact e.map_target hg
 
 theorem apply_patchMap (e : PartialDiffeomorph I J M N n) (f : P → M) (g : P → N)
     {x : P} (hx : f x ∈ e.source) (hg : g x ∈ e.target) :
     e (patchMap e f g x) = g x := by
-  rw [patchMap_of_mem e f g hx]
+  rw [show patchMap e f g x = e.symm (g x) from ite_eq_left hx]
   exact e.right_inv hg
 
 theorem patchMap_eq_iff (e : PartialDiffeomorph I J M N n) (f : P → M) (g : P → N)
@@ -67,7 +59,8 @@ theorem patchMap_eq_iff (e : PartialDiffeomorph I J M N n) (f : P → M) (g : P 
   · intro h
     simpa only [apply_patchMap e f g hx hgx, apply_patchMap e f g hy hgy] using congrArg e h
   · intro h
-    rw [patchMap_of_mem e f g hx, patchMap_of_mem e f g hy, h]
+    rw [show patchMap e f g x = e.symm (g x) from ite_eq_left hx,
+      show patchMap e f g y = e.symm (g y) from ite_eq_left hy, h]
 
 variable [TopologicalSpace P] [ChartedSpace HP P]
 
@@ -88,7 +81,7 @@ theorem contMDiffOn_patchMap (e : PartialDiffeomorph I J M N n)
     have hi := e.symm.contMDiffOn.contMDiffAt (e.open_target.mem_nhds (hmap ⟨hx, hxs⟩))
     apply (hi.comp_contMDiffWithinAt x hgx).congr_of_eventuallyEq_of_mem _ hx
     filter_upwards [hnear] with y hy
-    exact patchMap_of_mem e f g hy
+    exact ite_eq_left hy
   · have hxK : x ∉ K := fun h => hxs (hKsource ⟨hx, h⟩)
     apply (hf x hx).congr_of_eventuallyEq_of_mem _ hx
     filter_upwards [self_mem_nhdsWithin,
