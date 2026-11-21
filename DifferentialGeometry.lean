@@ -2611,7 +2611,6 @@ public import DifferentialGeometry.Analysis.Integration.Measure.DisjointUnion
 public import DifferentialGeometry.Analysis.Integration.Measure.ENNRealRatio
 public import DifferentialGeometry.Analysis.Integration.Measure.EmbeddedLimit
 public import DifferentialGeometry.Analysis.Integration.Measure.Entropy
-public import DifferentialGeometry.Analysis.Integration.Measure.Estimates.ExponentialTail
 public import DifferentialGeometry.Analysis.Integration.Measure.Estimates.GaussianTail
 public import DifferentialGeometry.Analysis.Integration.Measure.Estimates.LevelSetDecay
 public import DifferentialGeometry.Analysis.Integration.Measure.Estimates.MomentCrossover
