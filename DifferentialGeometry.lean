@@ -25571,7 +25571,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscutMatching
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscutPair
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskDecomposition
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskDerivedNeighborhood
-public import DifferentialGeometry.Topology.PiecewiseLinear.DiskFilling
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskFillingForeignSupport
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskFillingTrace
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskFrontierPerturbation
@@ -25711,7 +25710,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.FreeDiskCell
 public import DifferentialGeometry.Topology.PiecewiseLinear.FreeFaceArc
 public import DifferentialGeometry.Topology.PiecewiseLinear.FreeFaceTransport
 public import DifferentialGeometry.Topology.PiecewiseLinear.FreeGermVocabulary
-public import DifferentialGeometry.Topology.PiecewiseLinear.FreeLoopFilling
 public import DifferentialGeometry.Topology.PiecewiseLinear.FreeTriangleFaces
 public import DifferentialGeometry.Topology.PiecewiseLinear.FreeTriangleNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.FrontierBoundary
@@ -26322,7 +26320,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.OneManifoldComponent
 public import DifferentialGeometry.Topology.PiecewiseLinear.OpenFaces
 public import DifferentialGeometry.Topology.PiecewiseLinear.OpenSourceReduction
 public import DifferentialGeometry.Topology.PiecewiseLinear.OpenStar
-public import DifferentialGeometry.Topology.PiecewiseLinear.OpenTargetApproximation
 public import DifferentialGeometry.Topology.PiecewiseLinear.OperationImages
 public import DifferentialGeometry.Topology.PiecewiseLinear.OppositeTriangleCapPerturbation
 public import DifferentialGeometry.Topology.PiecewiseLinear.OrderedAnnularBands
