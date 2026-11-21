@@ -2,9 +2,150 @@ module
 
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantHalfSpaceFlow
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantHyperplaneFlow
-public import DifferentialGeometry.Analysis.ODE.Flow.Planar.PlanarEscape
+public import DifferentialGeometry.Analysis.ODE.Flow.Planar.NonvanishingPlanarFlow
+public import DifferentialGeometry.Analysis.ODE.Flow.Planar.PlanarFlowBox
+public import DifferentialGeometry.Topology.Flow.FirstReturn
+public import DifferentialGeometry.Topology.Flow.TransverseReturns
+public import DifferentialGeometry.Topology.PlanarJordan.ReturnDisk
 
 @[expose] public section
+
+section
+
+open Set
+
+namespace DifferentialGeometry.Analysis
+
+theorem not_mem_transverse_segment_of_pos
+    (φ : _root_.Flow ℝ ℂ) {v : ℂ → ℂ} (hv : Continuous v)
+    (hnz : ∀ z, v z ≠ 0)
+    (hderiv : ∀ z t, HasDerivAt (fun s ↦ φ s z) (v (φ t z)) t)
+    (σ : ℝ →ᵃ[ℝ] ℂ) {ε a t : ℝ} (e : OpenPartialHomeomorph (ℝ × ℝ) ℂ)
+    (hsource : e.source = Ioo (-ε) ε ×ˢ Ioo (-ε) ε)
+    (he : ∀ p, e p = φ p.2 (σ p.1)) (ha : a ∈ Ioo (-ε) ε) (ht : 0 < t) :
+    φ t (σ a) ∉ σ '' Ioo (-ε) ε := by
+  rintro ⟨b, hb, hbe⟩
+  let r := max |a| |b|
+  have hr : r < ε := max_lt (abs_lt.mpr ha) (abs_lt.mpr hb)
+  have haK : a ∈ Icc (-r) r := abs_le.mp (le_max_left |a| |b|)
+  have hbK : b ∈ Icc (-r) r := abs_le.mp (le_max_right |a| |b|)
+  obtain ⟨T, hT, ⟨c, hc, hce⟩, havoid⟩ :=
+    DifferentialGeometry.Topology.Flow.exists_first_return_to_transverse_segment φ e hsource he hr haK
+      ⟨t, ht, b, hbK, hbe⟩
+  have hcε : c ∈ Ioo (-ε) ε := by constructor <;> linarith [hc.1, hc.2]
+  have havoid' (s : ℝ) (hs : s ∈ Ioo 0 T) : φ s (σ a) ∉ σ '' uIcc a c := by
+    intro hm
+    apply havoid s hs
+    apply image_mono (t := Icc (-r) r) ?_ hm
+    intro u hu
+    exact ⟨(le_min haK.1 hc.1).trans hu.1, hu.2.trans (max_le haK.2 hc.2)⟩
+  obtain ⟨U, _, _, _, ⟨d⟩, hforward | hbackward⟩ :=
+    DifferentialGeometry.Topology.PlanarJordan.exists_trapped_disk_of_transverse_return
+      φ σ e hsource he ha hcε hT hce.symm
+      (injective_orbit_of_nonvanishing φ hv hnz hderiv (σ a)).injOn havoid'
+  · obtain ⟨z, _, hz⟩ := exists_zero_of_forward_invariant_disk d φ hv.continuousOn
+      hforward (fun z _ s _ ↦ (hderiv z s).hasDerivWithinAt)
+    exact hnz z hz
+  · have hrev (z : ℂ) (s : ℝ) :
+        HasDerivAt (fun t ↦ φ.reverse t z) (-v (φ.reverse s z)) s := by
+      simpa only [Function.comp_def, neg_one_smul, φ.reverse_apply] using
+        (hderiv z (-s)).scomp s (hasDerivAt_neg s)
+    obtain ⟨z, _, hz⟩ := exists_zero_of_forward_invariant_disk d φ.reverse
+      (v := fun z ↦ -v z) hv.neg.continuousOn hbackward
+      (fun z _ s _ ↦ (hrev z s).hasDerivWithinAt)
+    exact hnz z (neg_eq_zero.mp hz)
+
+end DifferentialGeometry.Analysis
+end
+
+section
+
+open Set Filter
+open scoped ContDiff Topology
+
+namespace DifferentialGeometry.Analysis
+
+theorem exists_transverse_returns_of_frequent_visits
+    (φ : _root_.Flow ℝ ℂ) {v : ℂ → ℂ} (hv : ContDiff ℝ ∞ v)
+    (hderiv : ∀ x t, HasDerivAt (fun s ↦ φ s x) (v (φ t x)) t)
+    {K : Set ℂ} (hK : IsCompact K) (hnz : ∀ x ∈ K, v x ≠ 0)
+    {z : ℂ} (hfreq : ∃ᶠ t in atTop, φ t z ∈ K) :
+    ∃ x ∈ K, ∃ ε > 0, ∃ e : OpenPartialHomeomorph (ℝ × ℝ) ℂ,
+      e.source = Ioo (-ε) ε ×ˢ Ioo (-ε) ε ∧
+      ContDiffOn ℝ ∞ e e.source ∧ ContDiffOn ℝ ∞ e.symm e.target ∧
+      (∀ p, e p = φ p.2 (x + p.1 • (Complex.I * v x))) ∧
+      ∀ T : ℝ, ∃ t ≥ T, ∃ u ∈ Ioo (-ε) ε,
+        φ t z = x + u • (Complex.I * v x) := by
+  obtain ⟨x, hx, hcluster⟩ := hK.exists_mapClusterPt_of_frequently hfreq
+  obtain ⟨ε, hε, e, hsource, he, heinv, heq⟩ :=
+    exists_smooth_planar_flowBox φ hv hderiv (hnz x hx)
+  have hzero : e (0, 0) = x := by
+    rw [heq]
+    simp only [zero_smul, add_zero, φ.map_zero_apply]
+  have hxTarget : x ∈ e.target := hzero ▸ e.map_source (by
+    rw [hsource]
+    exact ⟨⟨neg_neg_of_pos hε, hε⟩, ⟨neg_neg_of_pos hε, hε⟩⟩)
+  have hvisits : ∀ T : ℝ, ∃ t ≥ T, φ t z ∈ e.target :=
+    frequently_atTop.mp (mapClusterPt_iff_frequently.mp hcluster e.target
+      (e.open_target.mem_nhds hxTarget))
+  exact ⟨x, hx, ε, hε, e, hsource, he, heinv, heq,
+    DifferentialGeometry.Topology.Flow.exists_transverse_hit_after φ e hsource heq hvisits⟩
+
+theorem exists_transverse_returns_of_trapped_orbit
+    (φ : _root_.Flow ℝ ℂ) {v : ℂ → ℂ} (hv : ContDiff ℝ ∞ v)
+    (hderiv : ∀ x t, HasDerivAt (fun s ↦ φ s x) (v (φ t x)) t)
+    {K : Set ℂ} (hK : IsCompact K) (hnz : ∀ x ∈ K, v x ≠ 0)
+    {z : ℂ} (hstay : ∀ t ≥ 0, φ t z ∈ K) :
+    ∃ x ∈ K, ∃ ε > 0, ∃ e : OpenPartialHomeomorph (ℝ × ℝ) ℂ,
+      e.source = Ioo (-ε) ε ×ˢ Ioo (-ε) ε ∧
+      ContDiffOn ℝ ∞ e e.source ∧ ContDiffOn ℝ ∞ e.symm e.target ∧
+      (∀ p, e p = φ p.2 (x + p.1 • (Complex.I * v x))) ∧
+      ∀ T : ℝ, ∃ t ≥ T, ∃ u ∈ Ioo (-ε) ε,
+        φ t z = x + u • (Complex.I * v x) := by
+  exact exists_transverse_returns_of_frequent_visits φ hv hderiv hK hnz
+    (((eventually_ge_atTop (0 : ℝ)).mono (fun t ht ↦ hstay t ht)).frequently)
+
+end DifferentialGeometry.Analysis
+end
+
+section
+
+open Set Filter
+open scoped ContDiff
+
+namespace DifferentialGeometry.Analysis
+
+theorem eventually_not_mem_isCompact
+    (φ : _root_.Flow ℝ ℂ) {v : ℂ → ℂ} (hv : ContDiff ℝ ∞ v)
+    (hnz : ∀ z, v z ≠ 0)
+    (hderiv : ∀ z t, HasDerivAt (fun s ↦ φ s z) (v (φ t z)) t)
+    {K : Set ℂ} (hK : IsCompact K) (z : ℂ) :
+    ∀ᶠ t in atTop, φ t z ∉ K := by
+  by_contra h
+  obtain ⟨x, _, ε, _, e, hsource, _, _, he, hreturns⟩ :=
+    exists_transverse_returns_of_frequent_visits φ hv hderiv hK (fun x _ ↦ hnz x) h
+  let σ : ℝ →ᵃ[ℝ] ℂ := AffineMap.const ℝ ℝ x +
+    (LinearMap.toSpanSingleton ℝ ℂ (Complex.I * v x)).toAffineMap
+  obtain ⟨s, _, a, ha, hsa⟩ := hreturns 0
+  obtain ⟨t, ht, b, hb, htb⟩ := hreturns (s + 1)
+  have hhit : φ (t - s) (σ a) = σ b := by
+    change φ (t - s) (x + a • (Complex.I * v x)) = x + b • (Complex.I * v x)
+    rw [← hsa, ← φ.map_add, sub_add_cancel]
+    exact htb
+  apply not_mem_transverse_segment_of_pos φ hv.continuous hnz hderiv σ e hsource he ha
+    (by linarith : 0 < t - s)
+  exact ⟨b, hb, hhit.symm⟩
+
+theorem exists_time_ge_not_mem_isCompact
+    (φ : _root_.Flow ℝ ℂ) {v : ℂ → ℂ} (hv : ContDiff ℝ ∞ v)
+    (hnz : ∀ z, v z ≠ 0)
+    (hderiv : ∀ z t, HasDerivAt (fun s ↦ φ s z) (v (φ t z)) t)
+    {K : Set ℂ} (hK : IsCompact K) (z : ℂ) (T : ℝ) :
+    ∃ t ≥ T, φ t z ∉ K :=
+  frequently_atTop.mp (eventually_not_mem_isCompact φ hv hnz hderiv hK z).frequently T
+
+end DifferentialGeometry.Analysis
+end
 
 open Set Metric
 open scoped ContDiff

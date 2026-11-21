@@ -3117,10 +3117,8 @@ public import DifferentialGeometry.Analysis.ODE.Flow.Planar.LineCoverScaleEstima
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.LinearGermRealization
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.NonvanishingPlanarFlow
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.ParameterizedConstantFlow
-public import DifferentialGeometry.Analysis.ODE.Flow.Planar.PlanarEscape
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.PlanarFlowBox
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.PlanarIsotopyJacobian
-public import DifferentialGeometry.Analysis.ODE.Flow.Planar.PlanarTransverseNonreturn
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.PositivePlanarGerm
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.RelativeSquareFlow
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.SmoothGlobalFlow
@@ -3128,7 +3126,6 @@ public import DifferentialGeometry.Analysis.ODE.Flow.Planar.SmoothLeftEdgeCoordi
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.SquareBackwardCrossing
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.SquareExitTime
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.SquareFlowExit
-public import DifferentialGeometry.Analysis.ODE.Flow.Planar.TrappedPlanarOrbit
 public import DifferentialGeometry.Analysis.ODE.Flow.RadialCompression
 public import DifferentialGeometry.Analysis.ODE.Flow.Sublevel
 public import DifferentialGeometry.Analysis.ODE.Flow.TimeChange
