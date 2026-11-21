@@ -22728,7 +22728,6 @@ public import DifferentialGeometry.Topology.Handle.AttachingDisk
 public import DifferentialGeometry.Topology.Handle.Attachment.Basic
 public import DifferentialGeometry.Topology.Handle.Attachment.Comparison
 public import DifferentialGeometry.Topology.Handle.BallIsotopy
-public import DifferentialGeometry.Topology.Handle.BallPairComparison
 public import DifferentialGeometry.Topology.Handle.BallPairExtension
 public import DifferentialGeometry.Topology.Handle.BallTwoDiskExtension
 public import DifferentialGeometry.Topology.Handle.BallTwoDiskExtensionApplications
@@ -22765,7 +22764,6 @@ public import DifferentialGeometry.Topology.Handle.QuadraticCapsule
 public import DifferentialGeometry.Topology.Handle.Rescaling
 public import DifferentialGeometry.Topology.Handle.Retraction
 public import DifferentialGeometry.Topology.Handle.RoundedHalfBall
-public import DifferentialGeometry.Topology.Handle.RoundedHalfBallComparison
 public import DifferentialGeometry.Topology.Handle.RoundedHalfBallDisk
 public import DifferentialGeometry.Topology.Handle.SimplyConnected
 public import DifferentialGeometry.Topology.Handle.SimplyConnectedInterface
