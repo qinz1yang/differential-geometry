@@ -14062,7 +14062,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageRescali
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageScalarEscapeRay
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageScalarRay
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageSeedVolume
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageVolumeFromJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StandardCapWindowWitness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StandardCenterSelectionCompatibility
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StandardSolutionComparisonAndNonResurgeryPair
