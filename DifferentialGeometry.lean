@@ -504,7 +504,6 @@ public import DifferentialGeometry.Analysis.Calculus.Inverse.PerturbationDetermi
 public import DifferentialGeometry.Analysis.Calculus.Inverse.PuncturedHessian
 public import DifferentialGeometry.Analysis.Calculus.Inverse.RadialProjection
 public import DifferentialGeometry.Analysis.Calculus.Inverse.RectangleInjectivity
-public import DifferentialGeometry.Analysis.Calculus.Inverse.RetainedCoordinate
 public import DifferentialGeometry.Analysis.Calculus.Inverse.RingBounds
 public import DifferentialGeometry.Analysis.Calculus.Inverse.ScaledContractionGraphJets
 public import DifferentialGeometry.Analysis.Calculus.Inverse.SliceInjectivity
@@ -2259,7 +2258,6 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.RealSpectralProjec
 public import DifferentialGeometry.Analysis.InnerProductSpace.RealSpectralProjectionRegularity
 public import DifferentialGeometry.Analysis.InnerProductSpace.ReferenceGraphProjectedRank
 public import DifferentialGeometry.Analysis.InnerProductSpace.RegularSimplexDirections
-public import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinateGraph
 public import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinateGraphRow
 public import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinateGraphRowApplications
 public import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinateInverse
