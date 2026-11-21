@@ -20519,9 +20519,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.BranchSlitReg
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ChartFoldShortening
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollarAreaInfimum
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollarCompletionMetric
-public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollarField
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollarFlow
-public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollarJacobian
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollarProjection
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollarRetraction
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollarTopology
