@@ -62,7 +62,6 @@ private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 theorem qCauchy_limit
     (r s k : ℕ)
