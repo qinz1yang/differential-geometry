@@ -4442,7 +4442,6 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Completeness.Itera
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Completeness.IteratedSobolevCauchy
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Completeness.IteratedSobolevQuot
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Composition
-public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Composition.OpenBall
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.CoordinateTransition
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.CoordinateTransition.LinearIsometry
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
