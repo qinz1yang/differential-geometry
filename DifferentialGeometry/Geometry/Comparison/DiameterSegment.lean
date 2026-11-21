@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Comparison.CommonOpposite
+public import DifferentialGeometry.Geometry.Comparison.FourPoint
+public import DifferentialGeometry.Geometry.Comparison.ModelSide
 public import DifferentialGeometry.Topology.MetricSpace.SegmentExteriorDistance
 
 @[expose] public section

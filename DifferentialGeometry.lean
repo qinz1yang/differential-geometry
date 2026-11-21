@@ -8196,7 +8196,6 @@ public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Paths
 public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Pullback.CompleteMetricExtension
 public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Pullback.Metric
 public import DifferentialGeometry.Geometry.Comparison.CollarDiameter
-public import DifferentialGeometry.Geometry.Comparison.CommonOpposite
 public import DifferentialGeometry.Geometry.Comparison.CommonTangentDimension
 public import DifferentialGeometry.Geometry.Comparison.CompactGeodesicCarrier
 public import DifferentialGeometry.Geometry.Comparison.ComparisonRadius
