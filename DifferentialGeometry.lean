@@ -107,9 +107,6 @@ public import DifferentialGeometry.Analysis.Calculus.Compactness.BilinearForm
 public import DifferentialGeometry.Analysis.Calculus.Compactness.BoundedOnBall
 public import DifferentialGeometry.Analysis.Calculus.Compactness.ChartCompactness
 public import DifferentialGeometry.Analysis.Calculus.Compactness.ClampedSubsequence
-public import DifferentialGeometry.Analysis.Calculus.Compactness.CountableFiniteJet
-public import DifferentialGeometry.Analysis.Calculus.Compactness.CountableFiniteJet.Eventual
-public import DifferentialGeometry.Analysis.Calculus.Compactness.CountableFiniteJet.Indexed
 public import DifferentialGeometry.Analysis.Calculus.Compactness.CountableFiniteJet.Mixed
 public import DifferentialGeometry.Analysis.Calculus.Compactness.DiagonalSubsequence
 public import DifferentialGeometry.Analysis.Calculus.Compactness.EventuallyBounded
