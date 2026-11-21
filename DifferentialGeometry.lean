@@ -9764,6 +9764,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterizati
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Uniqueness
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Koszul
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Local
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Local.Defs
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.LogDensity
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Metric
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Smoothness

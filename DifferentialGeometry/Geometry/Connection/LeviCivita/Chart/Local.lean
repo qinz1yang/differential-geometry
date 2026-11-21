@@ -6,6 +6,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Mul
 public import Mathlib.Algebra.Order.Chebyshev
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.Christoffel
 public import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartSection
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Local.Defs
 
 @[expose] public section
 
@@ -27,11 +28,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
-
-def chartLeviCivitaGoodSet (α : M) : Set M :=
-  (extChartAt I α).source ∩
-    (trivializationAt E (TangentSpace I) α).baseSet ∩
-    (extChartAt I α) ⁻¹' interior ((extChartAt I α).target : Set E)
 
 omit [FiniteDimensional ℝ E] in
 lemma chartLeviCivitaGoodSet_isOpen (α : M) :
@@ -129,18 +125,6 @@ theorem mem_chartLeviCivitaGoodSet_iff_mem_extChartAt_source
     x ∈ chartLeviCivitaGoodSet (I := I) α ↔ x ∈ (extChartAt I α).source := by
   rw [chartLeviCivitaGoodSet_eq_extChartAt_source (I := I) α]
 
-def christoffelCorrection (g : SmoothRiemannianMetric I M)
-    (α : M) (x : M) (Y : E) :
-    TangentSpace I x →L[ℝ] E :=
-  ∑ i : Fin (Module.finrank ℝ E),
-    ∑ j : Fin (Module.finrank ℝ E),
-      ∑ k : Fin (Module.finrank ℝ E),
-        (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap.comp
-            (trivToE (I := I) α x)).smulRight
-          (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr Y j *
-              chartChristoffel (I := I) g α i j k (extChartAt I α x)) •
-            (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)
-
 lemma christoffelCorrection_apply
     (g : SmoothRiemannianMetric I M) (α : M) (x : M) (Y : E)
     (v : TangentSpace I x) :
@@ -225,13 +209,6 @@ lemma christoffelCorrection_smul
           chartChristoffel (I := I) g α i j k (extChartAt I α x)) by ring]
   rw [← smul_smul]
 
-def chartLeviCivitaInnerCLM (g : SmoothRiemannianMetric I M)
-    (α : M) (σ : Π x : M, TangentSpace I x) (x : M) :
-    TangentSpace I x →L[ℝ] E :=
-  (fderiv ℝ (chartESectionRepr (I := I) α σ ∘ (extChartAt I α).symm)
-      (extChartAt I α x)).comp (trivToE (I := I) α x) +
-  christoffelCorrection (I := I) g α x (chartESectionRepr (I := I) α σ x)
-
 lemma chartLeviCivitaInnerCLM_apply
     (g : SmoothRiemannianMetric I M) (α : M)
     (σ : Π x : M, TangentSpace I x) (x : M) (v : TangentSpace I x) :
@@ -243,16 +220,6 @@ lemma chartLeviCivitaInnerCLM_apply
   classical
   unfold chartLeviCivitaInnerCLM
   rw [add_apply, ContinuousLinearMap.comp_apply]
-
-open scoped Classical in
-def chartLeviCivita (g : SmoothRiemannianMetric I M) (α : M) :
-    (Π x : M, TangentSpace I x) →
-      (Π x : M, TangentSpace I x →L[ℝ] TangentSpace I x) :=
-  fun σ x =>
-    if x ∈ chartLeviCivitaGoodSet (I := I) α then
-      (trivFromE (I := I) α x).comp
-        (chartLeviCivitaInnerCLM (I := I) g α σ x)
-    else 0
 
 lemma chartLeviCivita_eq_of_mem (g : SmoothRiemannianMetric I M) (α : M)
     (σ : Π x : M, TangentSpace I x) {x : M}
