@@ -2368,7 +2368,6 @@ public import DifferentialGeometry.Analysis.Integration.ImproperIntegral
 public import DifferentialGeometry.Analysis.Integration.Integral.AffineReciprocal
 public import DifferentialGeometry.Analysis.Integration.Integral.Asymptotics
 public import DifferentialGeometry.Analysis.Integration.Integral.AverageDifference
-public import DifferentialGeometry.Analysis.Integration.Integral.BallDecomposition
 public import DifferentialGeometry.Analysis.Integration.Integral.Circle
 public import DifferentialGeometry.Analysis.Integration.Integral.CompactPlaneEnergy
 public import DifferentialGeometry.Analysis.Integration.Integral.CompactSupport
