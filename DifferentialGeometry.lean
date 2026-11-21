@@ -203,6 +203,7 @@ public import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.RadialBump
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.Smooth
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.EdgeNetworkProfiles
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.EdgeNetworkProfiles.Defs
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.EdgeSublevelProfile
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.EnclosedSublevel
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.Enclosure

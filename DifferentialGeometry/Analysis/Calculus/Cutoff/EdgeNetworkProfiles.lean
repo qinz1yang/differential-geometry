@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.IntervalProfiles
 public import DifferentialGeometry.Analysis.Calculus.FlatTailDerivativeBounds
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.EdgeNetworkProfiles.Defs
 
 @[expose] public section
 
@@ -10,11 +11,6 @@ open Set
 open scoped ContDiff
 
 namespace DifferentialGeometry.Analysis
-
-noncomputable def edgeCoordinateProfile : ℝ → ℝ := intervalPlateauProfile (-9) (-8) 8 9
-noncomputable def edgeHeightProfile : ℝ → ℝ := descendingIntervalProfile 8 9
-noncomputable def jointHeightProfile : ℝ → ℝ := intervalPlateauProfile (1 / 5) (3 / 10) 8 9
-noncomputable def edgeSumProfile (x : ℝ) : ℝ := 1 - descendingIntervalProfile (1 / 2) 1 x
 
 theorem edgeProfiles_contDiff : ContDiff ℝ ∞ edgeCoordinateProfile ∧
     ContDiff ℝ ∞ edgeHeightProfile ∧ ContDiff ℝ ∞ jointHeightProfile ∧
