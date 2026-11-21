@@ -24,12 +24,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-local instance Cm.tensorRSRiemannianNormedAddCommGroup_local
-    (r s : ℕ) [h : Bundle.RiemannianBundle (fun b : M ↦ Tensor0SBundle.TensorRSSpace r s I b)]
-    (b : M) : NormedAddCommGroup (Tensor0SBundle.TensorRSSpace r s I b) :=
-  (h.g.toCore b).toNormedAddCommGroupOfTopology
-    (h.g.continuousAt b) (h.g.isVonNBounded b)
-
 noncomputable def iteratedCovGrad
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     ∀ j : ℕ, SmoothCcTensor g r s → SmoothCcTensor g r (s + j)
