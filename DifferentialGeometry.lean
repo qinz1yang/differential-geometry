@@ -29297,7 +29297,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopVertical
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopVerticalBase
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.PlugCases
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialAdaptedRims
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialCircleDefiners
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialCircleProduct
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialCircleRegion
@@ -29308,7 +29307,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialEdgeBundle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialEdgeBundleData
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialEdgeCircle
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialEdgeLink
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialEdgeRegistry
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialEmptyHandleLayers
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialFaceIndex
