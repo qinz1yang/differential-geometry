@@ -12657,10 +12657,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureDer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureOperatorSectionalBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureOperatorVolumeComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvaturePinching
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvaturePointwiseDriverResidual
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureRetainedEventWindowDriverResidual
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureTailShiftDriverResidual
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureThresholdDriverResidual
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ClosedDiskRadiusBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CollarScalarNegativityEventually
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CompactPatchDatum
@@ -12835,7 +12833,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensi
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionHalfDepth
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionLocal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionLocalSeparation
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionResiduals
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionTowerGuarded
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionTowerGuardedConditional
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionWitnessControl
@@ -13845,7 +13842,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PointAnchorS
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PointedScalarEscape
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PointwiseCurvatureDerivativeBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PointwiseCurvatureDerivativeBoundBeyondTransition
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PointwiseDriverResidual
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PointwiseGuardEventAnchor
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PointwiseGuardSlabAnchor
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PostCoverLeftShift
