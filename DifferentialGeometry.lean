@@ -23732,6 +23732,7 @@ public import DifferentialGeometry.Topology.Manifold.CylinderCollar.AttachedSlab
 public import DifferentialGeometry.Topology.Manifold.CylinderCollar.BoundaryNormal
 public import DifferentialGeometry.Topology.Manifold.CylinderCollar.Compression
 public import DifferentialGeometry.Topology.Manifold.CylinderCollar.Coordinates
+public import DifferentialGeometry.Topology.Manifold.CylinderCollar.Coordinates.Defs
 public import DifferentialGeometry.Topology.Manifold.CylinderCollar.CoorientedExtension
 public import DifferentialGeometry.Topology.Manifold.CylinderCollar.CoreAtlas
 public import DifferentialGeometry.Topology.Manifold.CylinderCollar.DoubleSlabMatching

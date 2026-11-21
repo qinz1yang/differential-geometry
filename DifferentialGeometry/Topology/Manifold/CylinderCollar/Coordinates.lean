@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.OpenSphereCylinder
 public import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.CylinderCollar.Coordinates.Defs
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.GroupWithZero.Defs
@@ -27,17 +28,6 @@ open Set Function Manifold Metric
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.Manifold
-
-abbrev SphereCylinder := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ
-abbrev SphereCylinderModel := (𝓡 2).prod 𝓘(ℝ)
-
-abbrev Coordinates.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev Coordinates.S2 := Metric.sphere (0 : Coordinates.E3) 1
-
-def cylinderExponentialChart (v : Coordinates.S2) : PartialDiffeomorph SphereCylinderModel (𝓡 3) SphereCylinder Coordinates.E3 ∞ :=
-  (sphereProdRealDiffeomorphPunctured (n := 2) v).toPartialDiffeomorph.trans
-    (DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph (𝓡 3) (puncturedSpace Coordinates.E3)
-      ⟨⟨v.val, ne_zero_of_mem_unit_sphere v⟩⟩)
 
 @[simp] theorem cylinderExponentialChart_apply (v : Coordinates.S2) (q : SphereCylinder) :
     cylinderExponentialChart v q = Real.exp q.2 • (q.1 : Coordinates.E3) := by
