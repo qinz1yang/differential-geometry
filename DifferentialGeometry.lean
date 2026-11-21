@@ -2531,7 +2531,6 @@ public import DifferentialGeometry.Analysis.Integration.Lp.EuclideanColumns
 public import DifferentialGeometry.Analysis.Integration.Lp.FiniteCover
 public import DifferentialGeometry.Analysis.Integration.Lp.FiniteSum
 public import DifferentialGeometry.Analysis.Integration.Lp.FrechetKolmogorov
-public import DifferentialGeometry.Analysis.Integration.Lp.Injective
 public import DifferentialGeometry.Analysis.Integration.Lp.Isometry
 public import DifferentialGeometry.Analysis.Integration.Lp.Lifting
 public import DifferentialGeometry.Analysis.Integration.Lp.Lipschitz
