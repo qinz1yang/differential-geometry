@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.AngleTriangle
-public import DifferentialGeometry.Geometry.Comparison.CanonicalLocalAngle
+public import DifferentialGeometry.Geometry.Comparison.EndpointHingeComparison
 public import DifferentialGeometry.Geometry.Comparison.GermDistanceAsymptotic
 
 @[expose] public section

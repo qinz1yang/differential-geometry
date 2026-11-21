@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Tactic.FinCases
 public import Mathlib.Data.Fin.VecNotation
-public import DifferentialGeometry.Geometry.Comparison.CanonicalLocalAngle
+public import DifferentialGeometry.Geometry.Comparison.EndpointHingeComparison
 public import DifferentialGeometry.Topology.MetricSpace.SegmentExtension
 
 @[expose] public section

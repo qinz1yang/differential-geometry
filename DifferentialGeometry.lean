@@ -8422,7 +8422,6 @@ public import DifferentialGeometry.Geometry.Comparison.CalabiDistanceSupport
 public import DifferentialGeometry.Geometry.Comparison.CalibratedLine
 public import DifferentialGeometry.Geometry.Comparison.CalibratedRay
 public import DifferentialGeometry.Geometry.Comparison.CanonicalGermAngle
-public import DifferentialGeometry.Geometry.Comparison.CanonicalLocalAngle
 public import DifferentialGeometry.Geometry.Comparison.CenteredPairedChart
 public import DifferentialGeometry.Geometry.Comparison.CheegerGromov.Limit.NonnegativeCurvatureLimit
 public import DifferentialGeometry.Geometry.Comparison.CheegerGromov.Limit.SmoothCompactness
@@ -8863,7 +8862,6 @@ public import DifferentialGeometry.Geometry.Comparison.LocalDimensionPropagation
 public import DifferentialGeometry.Geometry.Comparison.LocalDistanceComparison
 public import DifferentialGeometry.Geometry.Comparison.LocalEuclideanStrut
 public import DifferentialGeometry.Geometry.Comparison.LocalGeodesicDirections
-public import DifferentialGeometry.Geometry.Comparison.LocalGermAngle
 public import DifferentialGeometry.Geometry.Comparison.LocalIntegerDimension
 public import DifferentialGeometry.Geometry.Comparison.LocalPairedQualities
 public import DifferentialGeometry.Geometry.Comparison.LocalPolynomialPacking
