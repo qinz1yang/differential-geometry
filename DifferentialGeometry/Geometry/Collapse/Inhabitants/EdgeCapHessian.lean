@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapPlane
 public import DifferentialGeometry.Geometry.Connection.Cylinder
 public import DifferentialGeometry.Geometry.Operator.Restriction
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedModel
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic
@@ -71,12 +72,12 @@ open DifferentialGeometry.Geometry.Collapse.EdgeCapPlane
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.RicciFlow.StandardCap
+open DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube (PlaneModel)
 open scoped Manifold ContDiff Topology InnerProductSpace
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 attribute [local instance] capPlaneDimensionFact
 namespace DifferentialGeometry.Geometry.Collapse.EdgeCapHessian
-abbrev CircleIntervalModel := (𝓘(ℝ, ℝ)).prod (𝓘(ℝ, ℝ))
 abbrev capKappa := scaledCapMetric capExampleEpsilon capExampleEpsilon_pos
 abbrev polar := capPolarPartial capExampleEpsilon capExampleEpsilon_pos
 
@@ -92,16 +93,16 @@ theorem endDomain_source (q : endDomain) : (q : AddCircle (1 : ℝ) × ℝ) ∈ 
 
 def endProjection (q : endDomain) : E2 := polar q.val
 
-theorem endProjection_local : IsLocalDiffeomorph CircleIntervalModel (𝓡 2) ∞ endProjection := by
+theorem endProjection_local : IsLocalDiffeomorph PlaneModel (𝓡 2) ∞ endProjection := by
   intro q
-  have hp : IsLocalDiffeomorphAt CircleIntervalModel (𝓡 2) ∞
+  have hp : IsLocalDiffeomorphAt PlaneModel (𝓡 2) ∞
       (polar : (AddCircle (1 : ℝ) × ℝ) → E2) q.val :=
     ⟨polar, endDomain_source q, Set.eqOn_refl _ _⟩
-  exact (DifferentialGeometry.isLocalDiffeomorph_subtype_val (I := CircleIntervalModel) endDomain q).comp
+  exact (DifferentialGeometry.isLocalDiffeomorph_subtype_val (I := PlaneModel) endDomain q).comp
     (𝓡 2) E2 hp
 
-theorem endProjection_derivative (q : endDomain) (v : TangentSpace CircleIntervalModel q) :
-    mfderiv CircleIntervalModel (𝓡 2) endProjection q v = mfderiv CircleIntervalModel (𝓡 2) polar q.val v := by
+theorem endProjection_derivative (q : endDomain) (v : TangentSpace PlaneModel q) :
+    mfderiv PlaneModel (𝓡 2) endProjection q v = mfderiv PlaneModel (𝓡 2) polar q.val v := by
   have hp := polar.mdifferentiableAt (by simp : (∞ : WithTop ℕ∞) ≠ 0)
     (endDomain_source q)
   rw [show endProjection = (polar : (AddCircle (1 : ℝ) × ℝ) → E2) ∘ Subtype.val from rfl,
@@ -110,15 +111,15 @@ theorem endProjection_derivative (q : endDomain) (v : TangentSpace CircleInterva
 
 local instance endDomainSigmaCompact : SigmaCompactSpace endDomain :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
-    (isSigmaCompact_of_isOpen CircleIntervalModel endDomain.isOpen)
+    (isSigmaCompact_of_isOpen PlaneModel endDomain.isOpen)
 
-def endPullMetric : SmoothRiemannianMetric CircleIntervalModel endDomain :=
+def endPullMetric : SmoothRiemannianMetric PlaneModel endDomain :=
   localPullMetric capKappa endProjection endProjection_local
 
-def endFlatMetric : SmoothRiemannianMetric CircleIntervalModel endDomain :=
+def endFlatMetric : SmoothRiemannianMetric PlaneModel endDomain :=
   (smallFlatCircleMetric.prod (euclideanMetric (E := ℝ))).restrictOpen endDomain
 
-theorem endMetric_inner (q : endDomain) (v w : TangentSpace CircleIntervalModel q) :
+theorem endMetric_inner (q : endDomain) (v w : TangentSpace PlaneModel q) :
     endPullMetric.inner q v w = endFlatMetric.inner q v w := by
   rw [endPullMetric, localPullMetric_inner, endProjection_derivative,
     endProjection_derivative]
@@ -137,7 +138,7 @@ theorem endMetric_eq : endPullMetric = endFlatMetric := by
 theorem endFlatMetric_cylinder : endFlatMetric =
     (cylinderMetric smallFlatCircleMetric).restrictOpen endDomain := rfl
 
-theorem endFlat_hessian (q : endDomain) (v w : TangentSpace CircleIntervalModel q) :
+theorem endFlat_hessian (q : endDomain) (v w : TangentSpace PlaneModel q) :
     hessFun endFlatMetric (fun y : endDomain => y.val.2) q v w = 0 := by
   rw [endFlatMetric_cylinder]
   apply (hessFun_restrictOpen_of_contMDiff (cylinderMetric smallFlatCircleMetric)
@@ -159,10 +160,10 @@ theorem endHeight_literal (q : endDomain) : capHeightSmooth (endProjection q) = 
   rw [← he]
   simpa only [capExampleF, planeRay, Diffeomorph.symm_apply_apply] using h
 
-theorem endPull_height_hessian (q : endDomain) (v w : TangentSpace CircleIntervalModel q) :
+theorem endPull_height_hessian (q : endDomain) (v w : TangentSpace PlaneModel q) :
     hessFun capKappa capHeightSmooth (endProjection q)
-      (mfderiv CircleIntervalModel (𝓡 2) endProjection q v)
-      (mfderiv CircleIntervalModel (𝓡 2) endProjection q w) = 0 := by
+      (mfderiv PlaneModel (𝓡 2) endProjection q v)
+      (mfderiv PlaneModel (𝓡 2) endProjection q w) = 0 := by
   have hh := hessFun_localPull capKappa endProjection endProjection_local capHeightSmooth q v w
   have hf : (capHeightSmooth : E2 → ℝ) ∘ endProjection =
       fun y : endDomain => y.val.2 := funext endHeight_literal
