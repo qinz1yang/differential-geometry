@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension.Defs
 public import DifferentialGeometry.Geometry.Measure.Area.Reparametrization
 public import DifferentialGeometry.Geometry.Metric.CompactSourceDerivative
 public import DifferentialGeometry.Geometry.Metric.ConvexSourceLipschitz
@@ -20,10 +21,6 @@ namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
-
-def SmoothDiskExtension (u : C(closedDisk, M)) (U : ℂ → M) : Prop :=
-  (∀ z : closedDisk, U z = u z) ∧ ∃ N : Set ℂ, IsOpen N ∧
-    Metric.closedBall (0 : ℂ) 1 ⊆ N ∧ ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U N
 
 theorem SmoothDiskExtension.smoothUpToBoundary {u : C(closedDisk, M)} {U : ℂ → M}
     (h : SmoothDiskExtension (E := E) u U) : DiskSmoothUpToBoundary (E := E) u := by

@@ -20878,6 +20878,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDensity
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDiskAreaDensity
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDiskTrace
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension.Defs
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtensionAgreement
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothTraceLift
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SourceChartReplacement
