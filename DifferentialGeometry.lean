@@ -14359,7 +14359,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedKappaV
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionChildBalls
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionCollarAdmissibility
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionConcatenation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionConstants
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionCoreTrace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionCurvatureBound
