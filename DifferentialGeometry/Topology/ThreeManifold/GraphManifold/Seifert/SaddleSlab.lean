@@ -451,23 +451,20 @@ theorem sigNeg_chartHessianAt_pantsHeight_zero :
 def saddleModelEquiv : ℂ ≃L[ℝ] MorseModel 2 :=
   Complex.equivRealProdCLM.trans (ContinuousLinearEquiv.finTwoArrow ℝ ℝ).symm
 
-abbrev saddleModel : ModelWithCorners ℝ (MorseModel 2) ℂ :=
-  𝓘(ℝ, ℂ).transContinuousLinearEquiv saddleModelEquiv
-
 theorem isCriticalPointAt_saddleModel_pantsHeight_iff {z : ℂ} (hz : pantsHeight z ∈ Icc 0 1) :
-    IsCriticalPointAt saddleModel pantsHeight z ↔ z = 0 := by
+    IsCriticalPointAt (𝓘(ℝ, ℂ).transContinuousLinearEquiv saddleModelEquiv) pantsHeight z ↔ z = 0 := by
   rw [isCriticalPointAt_transContinuousLinearEquiv_iff]
   exact isCriticalPointAt_pantsHeight_iff hz
 
 theorem isNondegenerateCriticalPointAt_saddleModel_pantsHeight_zero :
-    IsNondegenerateCriticalPointAt saddleModel pantsHeight 0 :=
+    IsNondegenerateCriticalPointAt (𝓘(ℝ, ℂ).transContinuousLinearEquiv saddleModelEquiv) pantsHeight 0 :=
   (Morse.isNondegenerateCriticalPointAt_transContinuousLinearEquiv_iff 𝓘(ℝ, ℂ) saddleModelEquiv
     contDiff_pantsHeight.contMDiff BoundarylessManifold.isInteriorPoint).mpr
     isNondegenerateCriticalPointAt_pantsHeight_zero
 
 theorem sigNeg_chartHessianAt_saddleModel_pantsHeight_zero :
-    sigNeg (chartHessianAt (fun y => pantsHeight ((extChartAt saddleModel (0 : ℂ)).symm y))
-      (extChartAt saddleModel (0 : ℂ) 0)) = 1 := by
+    sigNeg (chartHessianAt (fun y => pantsHeight ((extChartAt (𝓘(ℝ, ℂ).transContinuousLinearEquiv saddleModelEquiv) (0 : ℂ)).symm y))
+      (extChartAt (𝓘(ℝ, ℂ).transContinuousLinearEquiv saddleModelEquiv) (0 : ℂ) 0)) = 1 := by
   rw [Morse.sigNeg_chartHessianAt_transContinuousLinearEquiv 𝓘(ℝ, ℂ) saddleModelEquiv
     contDiff_pantsHeight.contMDiff BoundarylessManifold.isInteriorPoint
     isNondegenerateCriticalPointAt_pantsHeight_zero.1]
