@@ -24726,7 +24726,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BallPair
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallPairArc
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallPairCutConfig
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallPairCutModel
-public import DifferentialGeometry.Topology.PiecewiseLinear.BallPairHalfSpaceChart
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallPairModel
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallPairRelativeGluing
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallPairSimplex
