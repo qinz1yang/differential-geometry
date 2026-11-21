@@ -18873,7 +18873,6 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.OppositeEndpoin
 public import DifferentialGeometry.Geometry.Metric.Approximation.OppositeEndpointLines
 public import DifferentialGeometry.Geometry.Metric.Approximation.OppositeLineLifts
 public import DifferentialGeometry.Geometry.Metric.Approximation.OriginalOrientedProduct
-public import DifferentialGeometry.Geometry.Metric.Approximation.OriginalOrthogonalLines
 public import DifferentialGeometry.Geometry.Metric.Approximation.OriginalRadialAnchors
 public import DifferentialGeometry.Geometry.Metric.Approximation.OriginalRadialCalibration
 public import DifferentialGeometry.Geometry.Metric.Approximation.OriginalRadialCompactness
@@ -18899,7 +18898,6 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.PointedEndpoint
 public import DifferentialGeometry.Geometry.Metric.Approximation.PointedFullProductLimits
 public import DifferentialGeometry.Geometry.Metric.Approximation.PointedIsometry
 public import DifferentialGeometry.Geometry.Metric.Approximation.PointedPrecompactness
-public import DifferentialGeometry.Geometry.Metric.Approximation.PointedRadialEndpointLines
 public import DifferentialGeometry.Geometry.Metric.Approximation.PrefixCoordinateConvergence
 public import DifferentialGeometry.Geometry.Metric.Approximation.PrefixCrossComparison
 public import DifferentialGeometry.Geometry.Metric.Approximation.PrefixLineLimit
@@ -18923,7 +18921,6 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.QuadraticBounds
 public import DifferentialGeometry.Geometry.Metric.Approximation.QuantitativeReverseStrainer
 public import DifferentialGeometry.Geometry.Metric.Approximation.QuasiInverse
 public import DifferentialGeometry.Geometry.Metric.Approximation.RadialConeLimit
-public import DifferentialGeometry.Geometry.Metric.Approximation.RadialEndpointLines
 public import DifferentialGeometry.Geometry.Metric.Approximation.RadialPrefixOrthogonality
 public import DifferentialGeometry.Geometry.Metric.Approximation.RankTwoAnchorMetric
 public import DifferentialGeometry.Geometry.Metric.Approximation.RankTwoCoordinateKernel
