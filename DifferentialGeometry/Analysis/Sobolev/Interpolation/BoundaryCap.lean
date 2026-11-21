@@ -73,17 +73,10 @@ variable {F : Type*}
 def attachBoundaryCap (u q : ℂ → F) (ρ : ℝ) (z : ℂ) : F :=
   if ‖z + 1‖ ≤ ρ then q z else u z
 
-theorem attachBoundaryCap_inner (u q : ℂ → F) (ρ : ℝ) {z : ℂ}
-    (hz : ‖z + 1‖ ≤ ρ) : attachBoundaryCap u q ρ z = q z := ite_eq_left hz
-
-theorem attachBoundaryCap_outside (u q : ℂ → F) (ρ : ℝ) {z : ℂ}
-    (hz : ρ < ‖z + 1‖) : attachBoundaryCap u q ρ z = u z :=
-  ite_eq_right (not_le.mpr hz)
-
 theorem attachBoundaryCap_on_lens (u q : ℂ → F) (ρ : ℝ) :
     EqOn (attachBoundaryCap u q ρ) q (boundaryLens ρ) := by
   intro z hz
-  exact attachBoundaryCap_inner u q ρ
+  exact ite_eq_left
     (by simpa only [mem_closedBall, dist_eq_norm, sub_neg_eq_add] using hz.1)
 
 theorem attachBoundaryCap_outer (u q : ℂ → F) (ρ : ℝ)
@@ -91,7 +84,7 @@ theorem attachBoundaryCap_outer (u q : ℂ → F) (ρ : ℝ)
     {z : ℂ} (hz : z ∈ closedBall (0 : ℂ) 1) (hρz : ρ ≤ ‖z + 1‖) :
     attachBoundaryCap u q ρ z = u z := by
   by_cases hi : ‖z + 1‖ ≤ ρ
-  · rw [attachBoundaryCap_inner u q ρ hi]
+  · rw [show attachBoundaryCap u q ρ z = q z from ite_eq_left hi]
     apply hglue
     refine ⟨hz, ?_⟩
     simpa only [mem_sphere, dist_eq_norm, sub_neg_eq_add] using le_antisymm hi hρz
@@ -147,7 +140,7 @@ theorem attachBoundaryCap_eventuallyEq_inner
     attachBoundaryCap u q ρ =ᶠ[𝓝 z] q := by
   have hc : Continuous (fun w : ℂ => ‖w + 1‖) := by fun_prop
   filter_upwards [(hc.tendsto z) (isOpen_Iio.mem_nhds hz)] with w hw
-  exact attachBoundaryCap_inner u q ρ hw.le
+  exact ite_eq_left hw.le
 
 omit [NormedAddCommGroup F] [NormedSpace ℝ F] in
 theorem attachBoundaryCap_eventuallyEq_outer
@@ -155,7 +148,7 @@ theorem attachBoundaryCap_eventuallyEq_outer
     attachBoundaryCap u q ρ =ᶠ[𝓝 z] u := by
   have hc : Continuous (fun w : ℂ => ‖w + 1‖) := by fun_prop
   filter_upwards [(hc.tendsto z) (isOpen_Ioi.mem_nhds hz)] with w hw
-  exact attachBoundaryCap_outside u q ρ hw
+  exact ite_eq_right (not_le.mpr hw)
 
 theorem integral_quadratic_fderiv_attachBoundaryCap
     (A : F → F →L[ℝ] F →L[ℝ] ℝ) (u q : ℂ → F) (ρ : ℝ)

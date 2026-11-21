@@ -116,9 +116,9 @@ theorem pullback_energy_boundaryLens_le_of_attachBoundaryCap
   have hwK : MapsTo w (Metric.closedBall (0 : ℂ) 1) (range Φ) := by
     intro z hz
     by_cases hi : ‖z + 1‖ ≤ ρ
-    · rw [show w z = q z from attachBoundaryCap_inner u q ρ hi]
+    · rw [show w z = q z from ite_eq_left hi]
       exact hqK ⟨by simpa only [Metric.mem_closedBall, dist_eq_norm, sub_neg_eq_add] using hi, hz⟩
-    · rw [show w z = u z from attachBoundaryCap_outside u q ρ (lt_of_not_ge hi)]
+    · rw [show w z = u z from ite_eq_right (not_le.mpr (lt_of_not_ge hi))]
       exact huK hz
   obtain ⟨hwi, hInf⟩ := integrable_pullback_energy_and_inf_le_of_lipschitzOn
     g hΦ hU hr hΦU hleft hτ hw hwK htrace

@@ -285,8 +285,8 @@ theorem boundary_cap_energy_bound_qm
       Complex.ofReal_one, one_mul, Γ] using hcaptrace t
   have hIn (θ : loopCircle) (hθ : dist (diskBoundary θ : ℂ) (-1) ≤ ρ) :
       r (q (diskBoundary θ)) = γ (τ θ) := by
-    have heq := attachBoundaryCap_inner f q ρ
-      (by simpa only [dist_eq_norm, sub_neg_eq_add] using hθ)
+    have heq : attachBoundaryCap f q ρ (diskBoundary θ) = q (diskBoundary θ) :=
+      ite_eq_left (by simpa only [dist_eq_norm, sub_neg_eq_add] using hθ)
     rw [← heq, hcap]
     exact hleft _ (hγN (mem_range_self _))
   have hOut (θ : loopCircle) (hθ : ρ ≤ dist (diskBoundary θ : ℂ) (-1)) :

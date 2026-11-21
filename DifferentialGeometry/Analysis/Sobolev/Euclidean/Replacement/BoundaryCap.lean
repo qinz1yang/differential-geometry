@@ -219,7 +219,7 @@ theorem exists_boundary_cap_of_short_lift_increment
         ring
       have hqt := hqOuter s hs
       rw [he] at hqt
-      rw [show attachBoundaryCap f q ρ x = q x from attachBoundaryCap_inner f q ρ
+      rw [show attachBoundaryCap f q ρ x = q x from ite_eq_left
         (by simpa only [mem_closedBall, dist_eq_norm, sub_neg_eq_add] using
           (ball_subset_closedBall hxin))]
       change q (circleMap 0 1 (2 * Real.pi * t)) = _
