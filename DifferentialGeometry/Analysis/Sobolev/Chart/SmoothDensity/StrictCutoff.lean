@@ -38,11 +38,6 @@ lemma isClosed_compl_chartAt_source (α : M) :
   (chartAt H α).open_source.isClosed_compl
 
 omit [I.Boundaryless] in
-lemma isClosed_tsupport_chartAtlasPOU (α : M) :
-    IsClosed (tsupport ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) :=
-  isClosed_tsupport _
-
-omit [I.Boundaryless] in
 private lemma tsupport_chartAtlasPOU_subset (α : M) :
     tsupport ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) ⊆
       (chartAt H α).source :=
@@ -60,7 +55,7 @@ def chartStrictCutoffBundled (α : M) : C^∞⟮I, M; ℝ⟯ :=
     (exists_contMDiffMap_zero_one_nhds_of_isClosed (I := I) (M := M)
       (n := (⊤ : ℕ∞))
       (isClosed_compl_chartAt_source (M := M) α)
-      (isClosed_tsupport_chartAtlasPOU (I := I) α)
+      (isClosed_tsupport _)
       (disjoint_complSource_tsupport_chartAtlasPOU (I := I) α))) :
         C^∞⟮I, M; ℝ⟯)
 
@@ -76,7 +71,7 @@ private lemma chartStrictCutoffBundled_spec (α : M) :
     (exists_contMDiffMap_zero_one_nhds_of_isClosed (I := I) (M := M)
       (n := (⊤ : ℕ∞))
       (isClosed_compl_chartAt_source (M := M) α)
-      (isClosed_tsupport_chartAtlasPOU (I := I) α)
+      (isClosed_tsupport _)
       (disjoint_complSource_tsupport_chartAtlasPOU (I := I) α))
 
 def chartStrictCutoff (α : M) : M → ℝ :=
