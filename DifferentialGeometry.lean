@@ -10661,6 +10661,7 @@ public import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
 public import DifferentialGeometry.Geometry.Curvature.Riemann.Ricci
 public import DifferentialGeometry.Geometry.Curvature.Riemann.Scaling
 public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
+public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature.Defs
 public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalRestriction
 public import DifferentialGeometry.Geometry.Curvature.Riemann.Tensor
 public import DifferentialGeometry.Geometry.Curvature.Riemann.Tensor.Defs

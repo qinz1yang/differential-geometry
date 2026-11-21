@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Basic
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
 public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature.Defs
 
 @[expose] public section
 
@@ -29,12 +30,6 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Geometry.Curvature
 
-def chartRiemannLower (g : SmoothRiemannianMetric I M) (α : M)
-    (i j k l : Fin (Module.finrank ℝ E)) (y : E) : ℝ :=
-  ∑ m : Fin (Module.finrank ℝ E),
-    chartGramOnE (I := I) g α l m y *
-      chartRiemannTensor (I := I) g α i j k m y
-
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma chartRiemannLower_def
     (g : SmoothRiemannianMetric I M) (α : M)
@@ -57,18 +52,6 @@ theorem chartRiemannLower_antisymm_jk
   rw [chartRiemannTensor_antisymm_jk]
   ring
 
-def sectionalCurvatureNumerator (g : SmoothRiemannianMetric I M) (p : M)
-    (v w : TangentSpace I p) : ℝ :=
-  ∑ i : Fin (Module.finrank ℝ E),
-    ∑ j : Fin (Module.finrank ℝ E),
-      ∑ k : Fin (Module.finrank ℝ E),
-        ∑ l : Fin (Module.finrank ℝ E),
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr v) l *
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr w) i *
-              ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr v) j *
-                ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr w) k *
-                  chartRiemannLower (I := I) g p i j k l (extChartAt I p p)
-
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma sectionalCurvatureNumerator_def
     (g : SmoothRiemannianMetric I M) (p : M)
@@ -85,21 +68,12 @@ omit [NeZero (Module.finrank ℝ E)] in
                       chartRiemannLower (I := I) g p i j k l
                         (extChartAt I p p) := rfl
 
-def sectionalCurvatureDenominator (g : SmoothRiemannianMetric I M) (p : M)
-    (v w : TangentSpace I p) : ℝ :=
-  g.inner p v v * g.inner p w w - (g.inner p v w) ^ 2
-
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma sectionalCurvatureDenominator_def
     (g : SmoothRiemannianMetric I M) (p : M)
     (v w : TangentSpace I p) :
     sectionalCurvatureDenominator (I := I) g p v w =
       g.inner p v v * g.inner p w w - (g.inner p v w) ^ 2 := rfl
-
-def sectionalCurvature (g : SmoothRiemannianMetric I M) (p : M)
-    (v w : TangentSpace I p) : ℝ :=
-  sectionalCurvatureNumerator (I := I) g p v w /
-    sectionalCurvatureDenominator (I := I) g p v w
 
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma sectionalCurvature_def
