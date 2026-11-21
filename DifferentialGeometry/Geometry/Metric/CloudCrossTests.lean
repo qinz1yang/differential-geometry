@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinateOrthogonalGraphApplications
 public import DifferentialGeometry.Geometry.Metric.CloudCrossData
 
 @[expose] public section
@@ -20,12 +21,13 @@ theorem dist_realPart (z : ℂ) : dist z (z.re : ℂ) = |z.im| := by
 
 theorem cross_horizontal_test {δ : ℝ} (hδ : 0 < δ) :
     hausdorffEDist (crossSet δ ∩ ball (0 : ℂ) δ⁻¹)
-      ((horizontalLine : Set ℂ) ∩ ball (0 : ℂ) δ⁻¹) ≤ ENNReal.ofReal (2 * crossHeight δ) := by
+      ((DifferentialGeometry.Analysis.realAxis : Set ℂ) ∩ ball (0 : ℂ) δ⁻¹) ≤
+        ENNReal.ofReal (2 * crossHeight δ) := by
   obtain ⟨hh, hhδ, hh1, hs, hs1, hratio, hR, hha, hRa⟩ := cross_parameters hδ
   apply hausdorffEDist_le_of_mem_edist
   · intro z hz
     refine ⟨(z.re : ℂ), ⟨?_, ?_⟩, ?_⟩
-    · exact (mem_horizontalLine).mpr (by simp)
+    · exact (mem_realAxis).mpr (by simp)
     · rw [mem_ball, dist_zero_right]
       have hzn : ‖z‖ < δ⁻¹ := by simpa only [dist_zero_right] using mem_ball.mp hz.2
       have hre : ‖(z.re : ℂ)‖ ≤ ‖z‖ := by
@@ -47,7 +49,7 @@ theorem cross_horizontal_test {δ : ℝ} (hδ : 0 < δ) :
             zero_add] using abs_le.mpr ht
       linarith
   · intro z hz
-    have hzim : z.im = 0 := (mem_horizontalLine (z := z)).mp hz.1
+    have hzim : z.im = 0 := (mem_realAxis (z := z)).mp hz.1
     have hzre : z = (z.re : ℂ) := by apply Complex.ext <;> simp [hzim]
     have hzT : |z.re| < δ⁻¹ := by
       have h := hz.2
@@ -128,11 +130,13 @@ theorem cross_cloud_tests {δ : ℝ} (hδ : 0 < δ) :
   have hx := x.property
   simp only [crossCentres, mem_insert_iff, mem_singleton_iff] at hx
   rcases hx with hx | hx
-  · have hline : (AffineSubspace.mk' (0 : ℂ) horizontalLine : Set ℂ) = horizontalLine := by
+  · have hline : (AffineSubspace.mk' (0 : ℂ) DifferentialGeometry.Analysis.realAxis :
+        Set ℂ) = DifferentialGeometry.Analysis.realAxis := by
       ext z
       simp only [AffineSubspace.mem_mk', vsub_eq_sub, sub_zero, SetLike.mem_coe]
     have hheight := (cross_parameters hδ).2.1
-    have hplane : crossPlane x = horizontalLine := by simp [crossPlane, hx]
+    have hplane : crossPlane x = DifferentialGeometry.Analysis.realAxis := by
+      simp [crossPlane, hx]
     rw [hplane, hx, crossRadius_zero hδ, one_div, mul_one, hline]
     exact (cross_horizontal_test hδ).trans
       (ENNReal.ofReal_le_ofReal (by linarith : 2 * crossHeight δ ≤ δ))

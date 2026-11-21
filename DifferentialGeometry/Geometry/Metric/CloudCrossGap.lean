@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinateOrthogonalGraphApplications
 public import DifferentialGeometry.Geometry.Metric.CloudCrossTests
 
 @[expose] public section
@@ -14,7 +15,7 @@ namespace DifferentialGeometry.MetricGeometry.CloudCounterexample
 
 theorem horizontalNormal_one : horizontalNormal 1 = 0 := by
   apply Submodule.starProjection_orthogonal_apply_eq_zero
-  exact (mem_horizontalLine (z := (1 : ℂ))).mpr (by simp)
+  exact (mem_realAxis (z := (1 : ℂ))).mpr (by simp)
 
 theorem verticalNormal_one : verticalNormal 1 = 1 := by
   apply Submodule.starProjection_eq_self_iff.mpr
