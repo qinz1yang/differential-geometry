@@ -53,11 +53,6 @@ theorem exists_component_of_contractibleLoop {X : Type*} [TopologicalSpace X]
       rfl
     · exact loopInComponent_nullhomotopic γ hγnull
 
-theorem subsingleton_of_pathConnectedSpace_of_totallyDisconnectedSpace {X : Type*}
-    [TopologicalSpace X] [PathConnectedSpace X] [TotallyDisconnectedSpace X] :
-    Subsingleton X :=
-  subsingleton_of_preconnected_totallyDisconnected
-
 theorem image_connectedComponentIn_of_isEmbedding {X Y : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] {e : X → Y} (he : Topology.IsEmbedding e) (S : Set X) (x : X) :
     e '' connectedComponentIn S x = connectedComponentIn (e '' S) (e x) := by
