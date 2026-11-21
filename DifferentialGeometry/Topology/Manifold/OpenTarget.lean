@@ -26,16 +26,11 @@ theorem contMDiff_subtypeVal_comp_iff {n : ℕ∞ω}
     ContMDiff I J n (Subtype.val ∘ f) ↔ ContMDiff I J n f := by
   simp only [ContMDiff, ContMDiffAt, contMDiffWithinAt_subtypeVal_comp_iff]
 
-theorem mdifferentiableWithinAt_subtypeVal_comp_iff
-    (U : TopologicalSpace.Opens N) (f : M → U) (s : Set M) (x : M) :
-    MDifferentiableWithinAt I J (Subtype.val ∘ f) s x ↔ MDifferentiableWithinAt I J f s x :=
-  ChartedSpace.liftPropWithinAt_subtypeVal_comp_iff ..
-
 theorem mdifferentiableAt_subtypeVal_comp_iff
     (U : TopologicalSpace.Opens N) (f : M → U) (x : M) :
     MDifferentiableAt I J (Subtype.val ∘ f) x ↔ MDifferentiableAt I J f x := by
-  simpa only [mdifferentiableWithinAt_univ] using
-    mdifferentiableWithinAt_subtypeVal_comp_iff (I := I) (J := J) U f Set.univ x
+  simpa only [MDifferentiableWithinAt, MDifferentiableAt, ChartedSpace.LiftPropAt] using
+    (ChartedSpace.liftPropWithinAt_subtypeVal_comp_iff (U := U) f Set.univ x)
 
 theorem mfderiv_subtypeVal_comp
     (U : TopologicalSpace.Opens N) (f : M → U) (x : M) :
