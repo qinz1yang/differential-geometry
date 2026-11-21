@@ -13869,7 +13869,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OpenCoreDiff
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OpenCoreEnd
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OpenCoreGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OpenCoreNeighborhood
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OpenImage
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OpenStep
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.ActivationAdapter
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.BlockState
@@ -13933,7 +13932,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistMain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistSame
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistTime
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistentHyperbolicCores
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistentModelPatchBallPersistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PhysicalDerivativeNormalization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PhysicalMapImageBallOfDistanceBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PhysicalMapImageBallOfPatch

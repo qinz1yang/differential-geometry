@@ -1,7 +1,12 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceApproximationFamilyOfCompactness
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistentModelPatchBallPersistence
+public import DifferentialGeometry.Analysis.Calculus.DyadicSmoothing
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorWindowStage
+public import DifferentialGeometry.Geometry.Manifold.SliceInverseFunction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowMetricExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OpenStep
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricPullbackErrorCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HoldGood
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HoneSlack
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickPartModelFamily
@@ -9,6 +14,181 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StepModelSla
 public import DifferentialGeometry.Analysis.Asymptotics.Thresholds
 
 @[expose] public section
+
+section
+
+open DifferentialGeometry.Analysis.Calculus
+
+set_option autoImplicit false
+
+noncomputable section
+open Set Filter Topology DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.Topology.Manifold
+open Manifold DifferentialGeometry.RicciFlow.LongTime DifferentialGeometry.RicciFlow.LongTime
+open TopologicalSpace
+open scoped Manifold ContDiff ENNReal
+
+namespace DifferentialGeometry.RicciFlow.LongTime
+universe u
+
+section Patch
+
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+  {Hold : FiniteVolumeHyperbolicModel.{u}} {start : ℝ} {α : ℝ → ℝ}
+  {Ω : TopologicalSpace.Opens (ℝ × Hold.Carrier)}
+  {mold : ∀ t : ℝ, start ≤ t → Hold.Carrier → (postStage F.observation t).Carrier}
+
+theorem patch_rr {t : ℝ} {z₀ : Hold.Carrier}
+    (p : PersistentModelPatch F Hold start α (sourceSlice Ω) mold t z₀) (hi : start ≤ t)
+    (hinj : Function.Injective (mfderiv (𝓡 3) (𝓡 3) (fun x' => p.map (t, x')) z₀))
+    {V : Set Hold.Carrier} (hV : V ∈ 𝓝 z₀) :
+    ∀ᶠ q : ℝ × Hold.Carrier in 𝓝 (t, z₀), t ≤ q.1 → ∀ (hs : start ≤ q.1)
+      (x : (postStage F.observation t).Carrier), HEq x (mold q.1 hs q.2) →
+        x ∈ mold t hi '' V := by
+  classical
+  have ht0 : 0 ≤ t := p.a_nonneg.trans p.before.le
+  have hth : t ≤ (F.tower.history p.n).horizon := p.after.le.trans p.horizon
+  let τt : Icc (0 : ℝ) (F.tower.history p.n).horizon := ⟨t, ht0, hth⟩
+  have hτt : (τt : ℝ) ∈ Ioo p.a p.b := ⟨p.before, p.after⟩
+  let U : Opens (ℝ × Hold.Carrier) := ⟨Ioo p.a p.b ×ˢ (p.neighborhood : Set Hold.Carrier),
+    isOpen_Ioo.prod p.neighborhood.isOpen⟩
+  have hU : ((t, z₀) : ℝ × Hold.Carrier) ∈ U := ⟨hτt, p.mem_neighborhood⟩
+  have hVN : V ∩ p.neighborhood ∈ 𝓝 z₀ :=
+    Filter.inter_mem hV (p.neighborhood.isOpen.mem_nhds p.mem_neighborhood)
+  obtain ⟨δr, hδr, hconst⟩ :=
+    exists_right_const_activeStage (F.tower.history p.n).toHistory ht0 hth
+  have himg := DifferentialGeometry.Geometry.exists_mem_slice_image_of_injective_mfderiv
+    (I := 𝓡 3) p.map U p.smooth hU hinj hVN
+  have hUn : (U : Set (ℝ × Hold.Carrier)) ∈ 𝓝 (t, z₀) := U.isOpen.mem_nhds hU
+  have hδn : {q : ℝ × Hold.Carrier | q.1 < t + δr} ∈ 𝓝 (t, z₀) :=
+    (isOpen_lt continuous_fst continuous_const).mem_nhds (show t < t + δr by linarith)
+  filter_upwards [himg, hUn, hδn] with q hq hqU hqδ
+  intro htq hs x hx
+  obtain ⟨x'', ⟨hx''V, hx''N⟩, -, hmap⟩ := hq
+  have hq0 : 0 ≤ q.1 := ht0.trans htq
+  have hqh : q.1 ≤ (F.tower.history p.n).horizon := hqU.1.2.le.trans p.horizon
+  let τs : Icc (0 : ℝ) (F.tower.history p.n).horizon := ⟨q.1, hq0, hqh⟩
+  have hτs : (τs : ℝ) ∈ Ioo p.a p.b := hqU.1
+  have hact : (F.tower.history p.n).toHistory.activeStage τs =
+      (F.tower.history p.n).toHistory.activeStage τt :=
+    hconst q.1 hq0 hqh htq hqδ
+  have h1 := p.agrees τs hτs hs q.2 hqU.2
+  have h2 := p.agrees τt hτt hi x'' hx''N
+  have h3 := DifferentialGeometry.RicciFlow.LongTime.survivorMap_heq_of_eq (F.tower.history p.n).toHistory p.first p.last p.ordered hact
+    (p.stages τs hτs).1 (p.stages τs hτs).2 (p.stages τt hτt).1 (p.stages τt hτt).2 (p.map q)
+  have hmap' : p.map ((τt : ℝ), x'') = p.map q := hmap
+  rw [hmap'] at h2
+  exact ⟨x'', hx''V, eq_of_heq (h2.symm.trans (h3.symm.trans (h1.trans hx.symm)))⟩
+
+end Patch
+
+end DifferentialGeometry.RicciFlow.LongTime
+end
+end
+
+section
+
+open DifferentialGeometry.Analysis.Calculus
+
+set_option autoImplicit false
+
+noncomputable section
+open Set Filter Topology DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Collapse
+open Manifold DifferentialGeometry.RicciFlow.LongTime
+open scoped Manifold ContDiff ENNReal
+
+namespace DifferentialGeometry.RicciFlow.LongTime
+universe u
+
+theorem eventually_ball_image_subset_ball_add_one_of_persistent_model_patch {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) :
+    ∀ (H₀ : FiniteVolumeHyperbolicModel.{u}) (s₀ : ℝ) (K : ℕ) (α : ℝ → ℝ)
+      (Ω : TopologicalSpace.Opens (ℝ × H₀.Carrier))
+      (m₀ : ∀ t : ℝ, s₀ ≤ t → H₀.Carrier → (postStage F.observation t).Carrier),
+      ((∀ t, s₀ ≤ t → 0 < α t) ∧ AntitoneOn α (Ici s₀) ∧
+      (∀ ε : ℝ, 0 < ε → ∃ T : ℝ, ∀ t, T ≤ t → α t < ε) ∧
+      (∀ t (ht : s₀ ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (m₀ t ht) (sourceSlice Ω t)) ∧
+      (∀ t (ht : s₀ ≤ t),
+        IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : sourceSlice Ω t => m₀ t ht x)) ∧
+      (∀ t, s₀ ≤ t →
+        riemannianBallOf H₀.metric H₀.basepoint (2 * (α t)⁻¹) ⊆ sourceSlice Ω t) ∧
+      (∀ t (ht : s₀ ≤ t), ∀ k : ℕ, k ≤ max K ⌈(α t)⁻¹⌉₊ →
+        ∀ p ∈ riemannianBallOf H₀.metric H₀.basepoint (2 * (α t)⁻¹),
+          Geometry.Hyperbolic.ckErr H₀ (postMetric F.observation t) t⁻¹ (m₀ t ht) k p < α t) ∧
+      (∀ t (_ht : s₀ ≤ t), ∀ x ∈ sourceSlice Ω t,
+        Nonempty (PersistentModelPatch F H₀ s₀ α (sourceSlice Ω) m₀ t x))) →
+      ∀ ρ : ℝ, ∃ T : ℝ, ∀ (t : ℝ) (hi : s₀ ≤ t), T ≤ t → ∃ δ : ℝ, 0 < δ ∧
+        ∀ (s : ℝ) (hs : s₀ ≤ s), t ≤ s → s < t + δ →
+        postStage F.observation t = postStage F.observation s →
+        ∀ (x : (postStage F.observation t).Carrier) (y : (postStage F.observation s).Carrier),
+          HEq x y →
+          y ∈ m₀ s hs '' riemannianBallOf H₀.metric H₀.basepoint ρ →
+          x ∈ m₀ t hi '' riemannianBallOf H₀.metric H₀.basepoint (ρ + 1) := by
+  intro H₀ s₀ K α Ω m₀ hb ρ
+  obtain ⟨hαpos, -, hαlim, -, -, hball, hck, hpat⟩ := hb
+  by_cases hρ : ρ ≤ 0
+  · refine ⟨0, fun t _ _ => ⟨1, one_pos, ?_⟩⟩
+    intro s hs _ _ _ x y _ hy
+    exfalso
+    obtain ⟨z, hz, -⟩ := hy
+    have hz' : riemannianEDistOf H₀.metric H₀.basepoint z < ENNReal.ofReal ρ := hz
+    rw [ENNReal.ofReal_of_nonpos hρ] at hz'
+    exact ENNReal.not_lt_zero hz'
+  push Not at hρ
+  obtain ⟨T, hT⟩ := hαlim (1 / (ρ + 2)) (by positivity)
+  refine ⟨T, fun t hi hTt => ?_⟩
+  have hαt := hT t hTt
+  have hαp := hαpos t hi
+  have hρ2 : 1 / (ρ + 2) < 1 := by
+    rw [div_lt_one (by linarith)]
+    linarith
+  have hα1 : α t < 1 := hαt.trans hρ2
+  have hinv : ρ + 2 < (α t)⁻¹ := by
+    rw [lt_inv_comm₀ (by linarith) hαp]
+    simpa [one_div] using hαt
+  have hrad : ρ + 1 ≤ 2 * (α t)⁻¹ := by linarith
+  have hck0 : ∀ t' (ht' : s₀ ≤ t'), ∀ q ∈ riemannianBallOf H₀.metric H₀.basepoint (2 * (α t')⁻¹),
+      Geometry.Hyperbolic.ckErr H₀ (postMetric F.observation t') t'⁻¹ (m₀ t' ht') 0 q < α t' :=
+    fun t' ht' q hq => hck t' ht' 0 (Nat.zero_le _) q hq
+  have hKc : IsCompact (riemannianClosedBallOf H₀.metric H₀.basepoint ρ) :=
+    H₀.complete.closedEBall_isCompact _ ρ
+  have hlt : ENNReal.ofReal ρ < ENNReal.ofReal (ρ + 1) :=
+    (ENNReal.ofReal_lt_ofReal_iff (by linarith)).mpr (by linarith)
+  have hKB : ∀ z ∈ riemannianClosedBallOf H₀.metric H₀.basepoint ρ,
+      z ∈ riemannianBallOf H₀.metric H₀.basepoint (ρ + 1) := fun z hz =>
+    lt_of_le_of_lt (show riemannianEDistOf H₀.metric H₀.basepoint z ≤ ENNReal.ofReal ρ from hz) hlt
+  have hB2 : riemannianBallOf H₀.metric H₀.basepoint (ρ + 1) ⊆
+      riemannianBallOf H₀.metric H₀.basepoint (2 * (α t)⁻¹) :=
+    riemannianBallOf_mono _ _ hrad
+  have hev : ∀ z₀ ∈ riemannianClosedBallOf H₀.metric H₀.basepoint ρ,
+      ∀ᶠ q : ℝ × H₀.Carrier in 𝓝 (t, z₀), t ≤ q.1 → ∀ (hs : s₀ ≤ q.1)
+        (x : (postStage F.observation t).Carrier), HEq x (m₀ q.1 hs q.2) →
+          x ∈ m₀ t hi '' riemannianBallOf H₀.metric H₀.basepoint (ρ + 1) := by
+    intro z₀ hz₀
+    have hzB : z₀ ∈ riemannianBallOf H₀.metric H₀.basepoint (2 * (α t)⁻¹) := hB2 (hKB z₀ hz₀)
+    obtain ⟨p⟩ := hpat t hi z₀ (hball t hi hzB)
+    have hinj := patch_inj p ⟨t, p.a_nonneg.trans p.before.le, p.after.le.trans p.horizon⟩
+      ⟨p.before, p.after⟩ hi p.mem_neighborhood hα1
+      (fun w => hlow F H₀ s₀ m₀ α hck0 hi hzB w)
+    exact patch_rr p hi hinj
+      ((Geometry.Metric.isOpen_riemannianBallOf H₀.metric H₀.basepoint (ρ + 1)).mem_nhds (hKB z₀ hz₀))
+  have hall := hKc.eventually_forall_of_forall_eventually
+    (P := fun s z => t ≤ s → ∀ (hs : s₀ ≤ s) (x : (postStage F.observation t).Carrier),
+      HEq x (m₀ s hs z) → x ∈ m₀ t hi '' riemannianBallOf H₀.metric H₀.basepoint (ρ + 1)) hev
+  obtain ⟨δ, hδ, hδall⟩ := Metric.eventually_nhds_iff.mp hall
+  refine ⟨δ, hδ, fun s hs hts hsδ _ x y hxy hy => ?_⟩
+  obtain ⟨z, hz, rfl⟩ := hy
+  have hds : dist s t < δ := by
+    rw [Real.dist_eq, abs_lt]
+    constructor <;> linarith
+  have hzK : z ∈ riemannianClosedBallOf H₀.metric H₀.basepoint ρ :=
+    le_of_lt (show riemannianEDistOf H₀.metric H₀.basepoint z < ENNReal.ofReal ρ from hz)
+  exact hδall hds z hzK hts hs x hxy
+
+end DifferentialGeometry.RicciFlow.LongTime
+end
+end
 
 open DifferentialGeometry.Analysis.Calculus DifferentialGeometry.Analysis.ParameterSelection
 
