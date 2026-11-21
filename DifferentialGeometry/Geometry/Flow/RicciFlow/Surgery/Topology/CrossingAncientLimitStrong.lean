@@ -97,7 +97,7 @@ theorem exists_eventually_strong_spatialCanonicalWitness_of_isTracedRegion :
             (H (ψ i)).HistoryStrongNeck ((H (ψ i)).activeStage (t (ψ i))) (Gs (ψ i)) ε₁ (y (ψ i))
               (t (ψ i))) := by
   obtain ⟨epsW, hepsW, hB13⟩ :=
-    exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before.{u}
+    exists_ancient_pointed_flow_limit_with_survivor_maps_time_lipschitz_and_scalar_bound_of_spatially_canonical_before.{u}
   refine ⟨epsW, hepsW, fun ε hε hsmall hεW => ?_⟩
   obtain ⟨C, hC, hB8⟩ :=
     eventually_exists_canonicalWitness_survivor_of_ancient_pointed_flow_limit.{u} hε hsmall

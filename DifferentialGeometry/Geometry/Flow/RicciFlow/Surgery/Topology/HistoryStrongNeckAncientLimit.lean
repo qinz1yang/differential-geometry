@@ -186,7 +186,7 @@ theorem exists_bounded_ancient_pointed_flow_limit_extendAt_of_forall_neckAlterna
                       (RealTimeInterval.infiniteClosed 0 0 le_rfl)) (κ / 250) ρ') ∧
                   ∃ C : ℝ, ∀ s ≤ 0, ∀ x : P.M, metricScalarAt (G s) x ≤ C := by
   obtain ⟨epsW, hepsW, hB13⟩ :=
-    ObservedHistory.exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before.{u}
+    ObservedHistory.exists_ancient_pointed_flow_limit_with_survivor_maps_time_lipschitz_and_scalar_bound_of_spatially_canonical_before.{u}
   refine ⟨epsW, hepsW, ?_⟩
   intro H Hext hend s τ G hG hat hτs hext t ht y R hR hRlim hRt κ ε ε₁ C1 C2 qcan Ctime phi hκ
     hε hεW hε₁ hqR hphi hpinch hpinchG hderiv hderivG hclass hcanG hnc hncG Qup hball hsupply

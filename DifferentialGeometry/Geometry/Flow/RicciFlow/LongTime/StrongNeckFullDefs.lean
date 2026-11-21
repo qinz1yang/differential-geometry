@@ -17,11 +17,11 @@ universe u
 namespace ObservedHistory
 
 def crossingStrongEpsW : ℝ :=
-  Classical.choose exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before.{u}
+  Classical.choose exists_ancient_pointed_flow_limit_with_survivor_maps_time_lipschitz_and_scalar_bound_of_spatially_canonical_before.{u}
 
 theorem boundedAncientPointedFlowLimitAccuracy_pos : 0 < crossingStrongEpsW.{u} :=
   (Classical.choose_spec
-    exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before.{u}).1
+    exists_ancient_pointed_flow_limit_with_survivor_maps_time_lipschitz_and_scalar_bound_of_spatially_canonical_before.{u}).1
 
 end ObservedHistory
 

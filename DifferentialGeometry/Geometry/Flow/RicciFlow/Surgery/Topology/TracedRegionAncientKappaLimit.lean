@@ -92,7 +92,7 @@ theorem exists_ancientKappa_pointed_limit_of_isTracedRegion :
             (flowOfMetric ancientTimeInterval P G hG) ∧
           PointedFlowScalarAtBase (flowOfMetric ancientTimeInterval P G hG) 1 := by
   obtain ⟨epsW, hepsW, hB13⟩ :=
-    exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before.{u}
+    exists_ancient_pointed_flow_limit_with_survivor_maps_time_lipschitz_and_scalar_bound_of_spatially_canonical_before.{u}
   refine ⟨epsW, hepsW, ?_⟩
   intro H t y R hR hscal hRlim htraced κ ρ hκ hρ t₀ hsliver hnc Phi hPhi hpinch eps C1 C2 Cs Cq
     Ctime qs qcan heps hepsW' hqs hqcan hwit hderiv X

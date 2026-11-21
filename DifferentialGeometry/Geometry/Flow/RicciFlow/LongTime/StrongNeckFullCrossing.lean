@@ -198,7 +198,7 @@ theorem exists_eventually_strong_spatialCanonicalWitnessFull_of_isTracedRegion :
               (y (ψ i)) (t (ψ i))) := by
   intro ε hε hsmall hεW
   have hB13 := (Classical.choose_spec
-    exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before.{u}).2
+    exists_ancient_pointed_flow_limit_with_survivor_maps_time_lipschitz_and_scalar_bound_of_spatially_canonical_before.{u}).2
   obtain ⟨C, hC, hB8⟩ :=
     eventually_exists_canonicalWitness_survivor_of_ancient_pointed_flow_limit.{u} hε hsmall
   refine ⟨C, hC, ?_⟩
