@@ -6738,7 +6738,6 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelFaceSta
 public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelForget
 public import DifferentialGeometry.Geometry.Collapse.Centres
 public import DifferentialGeometry.Geometry.Collapse.CircleChartExistence
-public import DifferentialGeometry.Geometry.Collapse.CircleCutFacts
 public import DifferentialGeometry.Geometry.Collapse.CircleCutTrivialization
 public import DifferentialGeometry.Geometry.Collapse.CircleFiberBundle
 public import DifferentialGeometry.Geometry.Collapse.CircleFiberBundleApplications
