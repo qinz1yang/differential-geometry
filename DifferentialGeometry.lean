@@ -8296,7 +8296,6 @@ public import DifferentialGeometry.Geometry.Comparison.CollarDiameter
 public import DifferentialGeometry.Geometry.Comparison.CommonOpposite
 public import DifferentialGeometry.Geometry.Comparison.CommonTangentDimension
 public import DifferentialGeometry.Geometry.Comparison.CompactGeodesicCarrier
-public import DifferentialGeometry.Geometry.Comparison.CompactRecognition
 public import DifferentialGeometry.Geometry.Comparison.ComparisonRadius
 public import DifferentialGeometry.Geometry.Comparison.CompleteFourPointComparison
 public import DifferentialGeometry.Geometry.Comparison.CompleteHingeComparison
@@ -8326,7 +8325,6 @@ public import DifferentialGeometry.Geometry.Comparison.CurvatureRadius
 public import DifferentialGeometry.Geometry.Comparison.CurvatureRescaling
 public import DifferentialGeometry.Geometry.Comparison.CurvatureWeakening
 public import DifferentialGeometry.Geometry.Comparison.DenseEuclideanTangents
-public import DifferentialGeometry.Geometry.Comparison.DiameterCircleCoordinate
 public import DifferentialGeometry.Geometry.Comparison.DiameterCircleIsometry
 public import DifferentialGeometry.Geometry.Comparison.DiameterSegment
 public import DifferentialGeometry.Geometry.Comparison.DifferenceDensity
@@ -8730,7 +8728,6 @@ public import DifferentialGeometry.Geometry.Comparison.OpenEmbeddingBallCapture
 public import DifferentialGeometry.Geometry.Comparison.OpenEmbeddingBallCompactness
 public import DifferentialGeometry.Geometry.Comparison.OppositeAngleExcess
 public import DifferentialGeometry.Geometry.Comparison.OppositeCrossAngles
-public import DifferentialGeometry.Geometry.Comparison.OppositeDiameterArc
 public import DifferentialGeometry.Geometry.Comparison.OriginalFactorGeometry
 public import DifferentialGeometry.Geometry.Comparison.OrthogonalLineCoordinates
 public import DifferentialGeometry.Geometry.Comparison.OrthogonalLineFactor
