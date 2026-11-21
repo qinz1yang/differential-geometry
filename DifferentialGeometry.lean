@@ -13845,7 +13845,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MorreyAreaBa
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MorreyAreaBarrierConfined
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MorreyAreaBarrierDegree
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MorreyAreaFlow
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MorreyAreaSemicontinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MovingGoodControls
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MovingSpatialGradient
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NativeCanonicalReceiver
