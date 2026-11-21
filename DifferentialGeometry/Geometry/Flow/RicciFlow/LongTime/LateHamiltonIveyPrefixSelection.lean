@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedTermCe
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialCanonicalConstants
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedDepthHamiltonIveyExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabHamiltonIveyParabolicRmControl
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabLateParabolicRmControl
 
 @[expose] public section
 
@@ -26,42 +28,6 @@ open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
 open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6CoarseC_eq one_le_p6CoarseC)
 
 namespace ObservedHistory
-
-private theorem scalar_eq_of_eventPrefix_P6R8H (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
-    {T : ℝ} (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
-    (τ : Icc (0 : ℝ) (K.eventPrefix j T hjT hTj).toHistory.horizon)
-    (τ' : Icc (0 : ℝ) K.toHistory.horizon) (hττ : (τ : ℝ) = τ')
-    (p : ((K.eventPrefix j T hjT hTj).toHistory.stageAt τ).Carrier)
-    (p' : (K.toHistory.stageAt τ').Carrier) (hp : HEq p p') :
-    metricScalarAt ((K.eventPrefix j T hjT hTj).toHistory.stageMetric
-        ((K.eventPrefix j T hjT hTj).toHistory.activeStage τ) τ) p =
-      metricScalarAt (K.toHistory.stageMetric (K.toHistory.activeStage τ') τ') p' := by
-  have hidx : Fin.castLE (Nat.succ_le_succ (Nat.le_of_lt_succ j.castSucc.isLt))
-      ((K.eventPrefix j T hjT hTj).toHistory.activeStage τ) = K.toHistory.activeStage τ' :=
-    Fin.ext (K.eventPrefix_activeStage_val j hjT hTj τ τ' hττ)
-  have hmet := K.eventPrefix_stageMetric j hjT hTj
-    ((K.eventPrefix j T hjT hTj).toHistory.activeStage τ) τ
-  rw [hττ] at hmet
-  rw [hττ]
-  exact RetainedCoreHistory.scalar_congr K.toHistory hidx τ' _ hmet p p' hp
-
-private theorem scalar_eq_final_P6R8H (K : RetainedCoreHistory.{u})
-    (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
-    (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon) :
-    let E := ((K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
-      ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.horizon_slab_initial_metric hfin) hT
-      hTs).toHistory
-    ∀ (τ : Icc (0 : ℝ) E.horizon) (τ' : Icc (0 : ℝ) K.toHistory.horizon), (τ : ℝ) = τ' →
-    ∀ (p : (E.stageAt τ).Carrier) (p' : (K.toHistory.stageAt τ').Carrier), HEq p p' →
-      metricScalarAt (E.stageMetric (E.activeStage τ) τ) p =
-        metricScalarAt (K.toHistory.stageMetric (K.toHistory.activeStage τ') τ') p' := by
-  intro E τ τ' hττ p p' hp
-  have hidx : @Eq (Fin (K.toHistory.eventCount + 1)) (E.activeStage τ)
-      (K.toHistory.activeStage τ') := K.activeStage hfin hT hTs τ τ' hττ
-  have hmet : E.stageMetric (E.activeStage τ) τ' =
-      K.toHistory.stageMetric (E.activeStage τ) τ' := K.stageMetric hfin hT hTs _ _
-  rw [hττ]
-  exact RetainedCoreHistory.scalar_congr K.toHistory hidx τ' _ hmet p p' hp
 
 theorem false_of_selection_event_slab_late_hamilton_ivey_prefix_decoupled {η₁ : ℝ}
     (hη : 0 < η₁ ∧ η₁ < 1 / 11) {ε : ℝ} (hε : 0 < ε)
@@ -266,7 +232,7 @@ theorem false_of_selection_event_slab_late_hamilton_ivey_prefix_decoupled {η₁
     Hs ts ys R rfl HEq.rfl hys hRn
   have hscal : ∀ n, metricScalarAt ((K n).toHistory.stageMetric
       ((K n).toHistory.activeStage (σ n)) (σ n)) (y n) = R n := fun n =>
-    (scalar_eq_of_eventPrefix_P6R8H (K n) (j n) (hjt n) (htj n) (ts n) (σ n) (hσ' n) (ys n) (y n)
+    (metricScalarAt_eventPrefix_eq (K n) (j n) (hjt n) (htj n) (ts n) (σ n) (hσ' n) (ys n) (y n)
       (hysK n)).symm.trans (hscalE n)
   obtain ⟨-, ψ', hψ', hev⟩ := hB' (fun m => (K (ψ m)).toHistory) (fun m => σ (ψ m))
     (fun m => y (ψ m)) (fun m => R (ψ m)) (fun m => hR (ψ m)) (fun m => hscal (ψ m))
@@ -501,7 +467,7 @@ theorem false_of_selection_terminal_slab_late_hamilton_ivey_prefix_decoupled {η
     (fun n => (K n).horizon_slab_initial_metric ((htl n).trans (htK n))) htl htK Hs ts ys R rfl HEq.rfl hys hRn
   have hscal : ∀ n, metricScalarAt ((K n).toHistory.stageMetric
       ((K n).toHistory.activeStage (σ n)) (σ n)) (y n) = R n := fun n =>
-    (scalar_eq_final_P6R8H (K n) ((htl n).trans (htK n)) (htl n) (htK n) (ts n) (σ n) (hσ' n)
+    (scalar_eq_on_lastSlab (K n) ((htl n).trans (htK n)) (htl n) (htK n) (ts n) (σ n) (hσ' n)
       (ys n) (y n) (hysK n)).symm.trans (hscalE n)
   obtain ⟨-, ψ', hψ', hev⟩ := hB' (fun m => (K (ψ m)).toHistory) (fun m => σ (ψ m))
     (fun m => y (ψ m)) (fun m => R (ψ m)) (fun m => hR (ψ m)) (fun m => hscal (ψ m))

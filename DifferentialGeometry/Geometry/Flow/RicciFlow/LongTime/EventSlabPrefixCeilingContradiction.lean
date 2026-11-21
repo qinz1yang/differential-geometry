@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabHamiltonIveyDepthExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabLateParabolicRmControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixBridge
 
 @[expose] public section
@@ -34,14 +35,7 @@ theorem scalar_eq_of_eventPrefix (K : RetainedCoreHistory.{u}) (j : Fin K.eventC
     metricScalarAt ((K.eventPrefix j T hjT hTj).toHistory.stageMetric
         ((K.eventPrefix j T hjT hTj).toHistory.activeStage τ) τ) p =
       metricScalarAt (K.toHistory.stageMetric (K.toHistory.activeStage τ') τ') p' := by
-  have hidx : Fin.castLE (Nat.succ_le_succ (Nat.le_of_lt_succ j.castSucc.isLt))
-      ((K.eventPrefix j T hjT hTj).toHistory.activeStage τ) = K.toHistory.activeStage τ' :=
-    Fin.ext (K.eventPrefix_activeStage_val j hjT hTj τ τ' hττ)
-  have hmet := K.eventPrefix_stageMetric j hjT hTj
-    ((K.eventPrefix j T hjT hTj).toHistory.activeStage τ) τ
-  rw [hττ] at hmet
-  rw [hττ]
-  exact RetainedCoreHistory.scalar_congr K.toHistory hidx τ' _ hmet p p' hp
+  exact metricScalarAt_eventPrefix_eq K j hjT hTj τ τ' hττ p p' hp
 
 theorem false_of_event_slab_selection_late_hamilton_ivey_prefix_ceiling :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →

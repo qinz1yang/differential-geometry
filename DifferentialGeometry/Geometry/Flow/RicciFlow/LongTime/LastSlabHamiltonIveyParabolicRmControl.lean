@@ -25,7 +25,7 @@ open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-private theorem scalar_eq_final_P6HFH (K : RetainedCoreHistory.{u})
+theorem scalar_eq_on_lastSlab (K : RetainedCoreHistory.{u})
     (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
     (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon) :
     let E := ((K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
@@ -394,7 +394,7 @@ theorem false_of_selection_terminal_slab_late_hamilton_ivey_prefix :
     (fun n => (K n).horizon_slab_initial_metric ((htl n).trans (htK n))) htl htK Hs ts ys R rfl HEq.rfl hys hRn
   have hscal : ∀ n, metricScalarAt ((K n).toHistory.stageMetric
       ((K n).toHistory.activeStage (σ n)) (σ n)) (y n) = R n := fun n =>
-    (scalar_eq_final_P6HFH (K n) ((htl n).trans (htK n)) (htl n) (htK n) (ts n) (σ n) (hσ' n)
+    (scalar_eq_on_lastSlab (K n) ((htl n).trans (htK n)) (htl n) (htK n) (ts n) (σ n) (hσ' n)
       (ys n) (y n) (hysK n)).symm.trans (hscalE n)
   obtain ⟨-, ψ', hψ', hev⟩ := hB' (fun m => (K (ψ m)).toHistory) (fun m => σ (ψ m))
     (fun m => y (ψ m)) (fun m => R (ψ m)) (fun m => hR (ψ m)) (fun m => hscal (ψ m))

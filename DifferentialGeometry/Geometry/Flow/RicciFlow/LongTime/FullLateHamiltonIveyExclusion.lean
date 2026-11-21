@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ConditionalLateHamiltonIveyExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossingDepthExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabHamiltonIveyParabolicRmControl
 
 @[expose] public section
 
@@ -35,13 +36,7 @@ theorem metricScalarAt_eq_of_finalExtension (K : RetainedCoreHistory.{u})
     ∀ (p : (E.stageAt τ).Carrier) (p' : (K.toHistory.stageAt τ').Carrier), HEq p p' →
       metricScalarAt (E.stageMetric (E.activeStage τ) τ) p =
         metricScalarAt (K.toHistory.stageMetric (K.toHistory.activeStage τ') τ') p' := by
-  intro E τ τ' hττ p p' hp
-  have hidx : @Eq (Fin (K.toHistory.eventCount + 1)) (E.activeStage τ)
-      (K.toHistory.activeStage τ') := K.activeStage hfin hT hTs τ τ' hττ
-  have hmet : E.stageMetric (E.activeStage τ) τ' =
-      K.toHistory.stageMetric (E.activeStage τ) τ' := K.stageMetric hfin hT hTs _ _
-  rw [hττ]
-  exact RetainedCoreHistory.scalar_congr K.toHistory hidx τ' _ hmet p p' hp
+  exact scalar_eq_on_lastSlab K hfin hT hTs
 
 theorem false_of_lateHamiltonIvey_terminalSlab_selection :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
