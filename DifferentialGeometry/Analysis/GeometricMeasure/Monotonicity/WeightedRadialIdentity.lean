@@ -20,13 +20,13 @@ variable {n : ℕ} {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 namespace Varifold
 
-private theorem ratio_nonneg {n : ℕ} {E : Type*} [NormedAddCommGroup E]
+theorem normalProjection_ratio_nonneg {n : ℕ} {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     (S : Grassmannian n E) (ξ y : E) :
     0 ≤ ‖S.normalProjection (y - ξ)‖ ^ 2 / ‖y - ξ‖ ^ 2 :=
   div_nonneg (sq_nonneg _) (sq_nonneg _)
 
-private theorem starProjection_sq_sub {n : ℕ} {E : Type*} [NormedAddCommGroup E]
+theorem starProjection_sq_eq_sub_normalProjection_sq {n : ℕ} {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     (S : Grassmannian n E) (ξ y : E) :
     ‖S.starProjection (y - ξ)‖ ^ 2 = ‖y - ξ‖ ^ 2 - ‖S.normalProjection (y - ξ)‖ ^ 2 := by
@@ -35,19 +35,19 @@ private theorem starProjection_sq_sub {n : ℕ} {E : Type*} [NormedAddCommGroup 
     ‖S.normalProjection (y - ξ)‖ ^ 2 at h
   linarith
 
-private theorem ratio_le_one {n : ℕ} {E : Type*} [NormedAddCommGroup E]
+theorem normalProjection_ratio_le_one {n : ℕ} {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     (S : Grassmannian n E) (ξ y : E) :
     ‖S.normalProjection (y - ξ)‖ ^ 2 / ‖y - ξ‖ ^ 2 ≤ 1 := by
   by_cases hy : y = ξ
   · simp [hy]
   have h : ‖S.starProjection (y - ξ)‖ ^ 2 =
-      ‖y - ξ‖ ^ 2 - ‖S.normalProjection (y - ξ)‖ ^ 2 := starProjection_sq_sub S ξ y
+      ‖y - ξ‖ ^ 2 - ‖S.normalProjection (y - ξ)‖ ^ 2 := starProjection_sq_eq_sub_normalProjection_sq S ξ y
   have hn : 0 < ‖y - ξ‖ ^ 2 := sq_pos_of_pos (norm_pos_iff.mpr (sub_ne_zero.mpr hy))
   rw [div_le_one hn]
   nlinarith [sq_nonneg ‖S.starProjection (y - ξ)‖]
 
-private theorem norm_projection_eq_sq_mul_ratio {n : ℕ} {E : Type*} [NormedAddCommGroup E]
+theorem normalProjection_sq_eq_norm_sq_mul_ratio {n : ℕ} {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     (S : Grassmannian n E) (ξ y : E) :
     ‖S.normalProjection (y - ξ)‖ ^ 2 =
@@ -56,18 +56,18 @@ private theorem norm_projection_eq_sq_mul_ratio {n : ℕ} {E : Type*} [NormedAdd
   · simp [hy]
   · field_simp [norm_ne_zero_iff.mpr (sub_ne_zero.mpr hy)]
 
-private theorem norm_project_eq_sq_mul_ratio {n : ℕ} {E : Type*} [NormedAddCommGroup E]
+theorem starProjection_sq_eq_norm_sq_mul_one_sub_ratio {n : ℕ} {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     (S : Grassmannian n E) (ξ y : E) :
     ‖S.starProjection (y - ξ)‖ ^ 2 =
       ‖y - ξ‖ ^ 2 * (1 - ‖S.normalProjection (y - ξ)‖ ^ 2 / ‖y - ξ‖ ^ 2) := by
-  rw [starProjection_sq_sub S ξ y, norm_projection_eq_sq_mul_ratio S ξ y]
+  rw [starProjection_sq_eq_sub_normalProjection_sq S ξ y, normalProjection_sq_eq_norm_sq_mul_ratio S ξ y]
   by_cases hy : y = ξ
   · simp [hy]
   · have h : ‖y - ξ‖ ≠ 0 := norm_ne_zero_iff.mpr (sub_ne_zero.mpr hy)
     field_simp [h]
 
-private theorem measurable_ratio {n : ℕ} {E : Type*} [NormedAddCommGroup E]
+theorem measurable_normalProjection_ratio {n : ℕ} {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
     (ξ : E) : Measurable (fun z : E × Grassmannian n E ↦
       ‖z.2.normalProjection (z.1 - ξ)‖ ^ 2 / ‖z.1 - ξ‖ ^ 2) := by
@@ -123,7 +123,7 @@ theorem tangentialDivergence_weightedRadialVectorField (ξ y : E)
   change tangentialDivergence (fun z ↦ h z • squaredRadialVectorField ξ η z) y S = _
   rw [tangentialDivergence_smul h _ y S hh.differentiable_one.differentiableAt
     (contDiff_squaredRadialVectorField ξ hη).differentiable_one.differentiableAt,
-    tangentialDivergence_squaredRadialVectorField ξ y S hdη, norm_project_eq_sq_mul_ratio S ξ y]
+    tangentialDivergence_squaredRadialVectorField ξ y S hdη, starProjection_sq_eq_norm_sq_mul_one_sub_ratio S ξ y]
   simp only [squaredRadialVectorField, Grassmannian.starProjection, map_smul, smul_eq_mul,
     η, scaledRadialCutoff, scaledRadialCutoffDeriv]
   by_cases hy : y = ξ
@@ -172,13 +172,13 @@ theorem hasDerivAt_weightedCutoffNormalMass (V : Varifold n U) (ξ : E)
         ((‖z.2.normalProjection (z.1 - ξ)‖ ^ 2 / ‖z.1 - ξ‖ ^ 2) * h z.1) ∂V.toMeasure) ρ := by
   obtain ⟨B, hB⟩ := (isCompact_closedBall ξ R).exists_bound_of_continuousOn hh.continuousOn
   apply V.hasDerivAt_integral_radialCutoff_of_radius ξ hφ hA hcutoff hρ hρR hball (B := B)
-    ((measurable_ratio ξ).aestronglyMeasurable.mul
+    ((measurable_normalProjection_ratio ξ).aestronglyMeasurable.mul
       (hh.comp continuous_fst).aestronglyMeasurable)
   intro z hz
   change ‖(‖z.2.normalProjection (z.1 - ξ)‖ ^ 2 / ‖z.1 - ξ‖ ^ 2) * h z.1‖ ≤ B
   rw [norm_mul, Real.norm_eq_abs,
-    abs_of_nonneg (ratio_nonneg z.2 ξ z.1)]
-  exact (mul_le_mul_of_nonneg_right (ratio_le_one z.2 ξ z.1) (norm_nonneg _)).trans
+    abs_of_nonneg (normalProjection_ratio_nonneg z.2 ξ z.1)]
+  exact (mul_le_mul_of_nonneg_right (normalProjection_ratio_le_one z.2 ξ z.1) (norm_nonneg _)).trans
     (by simpa only [one_mul] using hB z.1 hz)
 
 theorem integrable_weightedCutoff (V : Varifold n U) (ξ : E)

@@ -23,81 +23,6 @@ open scoped Topology ENNReal
 
 namespace Varifold
 
-omit [MeasurableSpace E] [BorelSpace E] in
-private theorem ratio_nonneg {n : ℕ} {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-    (S : Grassmannian n E) (ξ y : E) :
-    0 ≤ ‖S.normalProjection (y - ξ)‖ ^ 2 / ‖y - ξ‖ ^ 2 :=
-  div_nonneg (sq_nonneg _) (sq_nonneg _)
-
-omit [MeasurableSpace E] [BorelSpace E] in
-private theorem starProjection_sq_sub {n : ℕ} {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-    (S : Grassmannian n E) (ξ y : E) :
-    ‖S.starProjection (y - ξ)‖ ^ 2 = ‖y - ξ‖ ^ 2 - ‖S.normalProjection (y - ξ)‖ ^ 2 := by
-  have h := S.toSubmodule.norm_sq_eq_add_norm_sq_starProjection (y - ξ)
-  change ‖y - ξ‖ ^ 2 = ‖S.starProjection (y - ξ)‖ ^ 2 +
-    ‖S.normalProjection (y - ξ)‖ ^ 2 at h
-  linarith
-
-omit [MeasurableSpace E] [BorelSpace E] in
-private theorem ratio_le_one {n : ℕ} {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-    (S : Grassmannian n E) (ξ y : E) :
-    ‖S.normalProjection (y - ξ)‖ ^ 2 / ‖y - ξ‖ ^ 2 ≤ 1 := by
-  by_cases hy : y = ξ
-  · simp [hy]
-  have h : ‖S.starProjection (y - ξ)‖ ^ 2 =
-      ‖y - ξ‖ ^ 2 - ‖S.normalProjection (y - ξ)‖ ^ 2 := starProjection_sq_sub S ξ y
-  have hn : 0 < ‖y - ξ‖ ^ 2 := sq_pos_of_pos (norm_pos_iff.mpr (sub_ne_zero.mpr hy))
-  rw [div_le_one hn]
-  nlinarith [sq_nonneg ‖S.starProjection (y - ξ)‖]
-
-omit [MeasurableSpace E] [BorelSpace E] in
-private theorem norm_projection_eq_sq_mul_ratio {n : ℕ} {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-    (S : Grassmannian n E) (ξ y : E) :
-    ‖S.normalProjection (y - ξ)‖ ^ 2 =
-      ‖y - ξ‖ ^ 2 * (‖S.normalProjection (y - ξ)‖ ^ 2 / ‖y - ξ‖ ^ 2) := by
-  by_cases hy : y = ξ
-  · simp [hy]
-  · field_simp [norm_ne_zero_iff.mpr (sub_ne_zero.mpr hy)]
-
-omit [MeasurableSpace E] [BorelSpace E] in
-private theorem norm_project_eq_sq_mul_ratio {n : ℕ} {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-    (S : Grassmannian n E) (ξ y : E) :
-    ‖S.starProjection (y - ξ)‖ ^ 2 =
-      ‖y - ξ‖ ^ 2 * (1 - ‖S.normalProjection (y - ξ)‖ ^ 2 / ‖y - ξ‖ ^ 2) := by
-  rw [starProjection_sq_sub S ξ y, norm_projection_eq_sq_mul_ratio S ξ y]
-  by_cases hy : y = ξ
-  · simp [hy]
-  · have h : ‖y - ξ‖ ≠ 0 := norm_ne_zero_iff.mpr (sub_ne_zero.mpr hy)
-    field_simp [h]
-
-private theorem measurable_ratio {n : ℕ} {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
-    (ξ : E) : Measurable (fun z : E × Grassmannian n E ↦
-      ‖z.2.normalProjection (z.1 - ξ)‖ ^ 2 / ‖z.1 - ξ‖ ^ 2) := by
-  have hnp : Measurable (fun z : E × Grassmannian n E ↦ z.2.normalProjection) := by
-    have heq : (fun z : E × Grassmannian n E ↦ z.2.normalProjection) =
-        fun z ↦ ContinuousLinearMap.id ℝ E - z.2.starProjection := by
-      funext z
-      simp [Grassmannian.normalProjection, Grassmannian.starProjection,
-        Submodule.starProjection_orthogonal]
-    rw [heq]
-    exact measurable_const.sub (Grassmannian.measurable_starProjection.comp measurable_snd)
-  have happ : Measurable (fun p : (E →L[ℝ] E) × E ↦ p.1 p.2) :=
-    ContinuousLinearMap.measurable_apply₂
-  have hsub : Measurable (fun z : E × Grassmannian n E ↦ z.1 - ξ) :=
-    measurable_fst.sub_const ξ
-  have hnum : Measurable (fun z : E × Grassmannian n E ↦
-      ‖z.2.normalProjection (z.1 - ξ)‖ ^ 2) :=
-    ((happ.comp (hnp.prodMk hsub)).norm).pow_const 2
-  have hden : Measurable (fun z : E × Grassmannian n E ↦ ‖z.1 - ξ‖ ^ 2) :=
-    (hsub.norm).pow_const 2
-  exact hnum.div hden
-
 variable {n : ℕ} {C : Varifold n (univ : Set E)}
 
 theorem stationary.annularMonotonicityDefect_eq_zero_of_constant_mass_ratio
@@ -127,7 +52,7 @@ theorem stationary.ae_radialNormalDefect_eq_zero_on_annulus_of_constant_mass_rat
   have hz := stationary.annularMonotonicityDefect_eq_zero_of_constant_mass_ratio hC hmass hσ hσρ
   have hm : Measurable (fun z : E × Grassmannian n E ↦
       ENNReal.ofReal ((‖z.2.normalProjection (z.1 - 0)‖ ^ 2 / ‖z.1 - 0‖ ^ 2) / ‖z.1 - 0‖ ^ n)) :=
-    ((measurable_ratio 0).div
+    ((measurable_normalProjection_ratio 0).div
       ((measurable_fst.sub_const 0).norm.pow_const n)).ennreal_ofReal
   have hAE := (lintegral_eq_zero_iff hm).mp hz
   change ∀ᵐ z ∂C.toMeasure.restrict ((closedBall 0 ρ \ closedBall 0 σ) ×ˢ univ),
@@ -144,7 +69,7 @@ theorem stationary.ae_radialNormalDefect_eq_zero_on_annulus_of_constant_mass_rat
   have hle : (‖z.2.normalProjection (z.1 - 0)‖ ^ 2 / ‖z.1 - 0‖ ^ 2) ≤ 0 := by
     have := (div_le_iff₀ hpos).mp hn
     simpa only [zero_mul] using this
-  exact le_antisymm hle (ratio_nonneg z.2 0 z.1)
+  exact le_antisymm hle (normalProjection_ratio_nonneg z.2 0 z.1)
 
 theorem stationary.ae_radialNormalDefect_eq_zero_of_constant_mass_ratio
     (hC : C.isStationary) {c : ℝ≥0∞}
@@ -181,7 +106,7 @@ theorem stationary.ae_normalProjection_eq_zero_of_constant_mass_ratio
     (hmass : ∀ (R : ℝ), 0 < R → C.normalizedBallMass 0 R = c) :
     ∀ᵐ z ∂C.toMeasure, z.2.normalProjection z.1 = 0 := by
   filter_upwards [stationary.ae_radialNormalDefect_eq_zero_of_constant_mass_ratio hC hmass] with z hz
-  have he := norm_projection_eq_sq_mul_ratio z.2 0 z.1
+  have he := normalProjection_sq_eq_norm_sq_mul_ratio z.2 0 z.1
   rw [show ‖z.2.normalProjection (z.1 - 0)‖ ^ 2 / ‖z.1 - 0‖ ^ 2 = 0 from hz, mul_zero] at he
   exact norm_eq_zero.mp (sq_eq_zero_iff.mp (by simpa only [sub_zero] using he))
 
