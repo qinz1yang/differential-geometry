@@ -88,7 +88,6 @@ public import DifferentialGeometry.Analysis.Calculus.CalculusOfVariations.BlockM
 public import DifferentialGeometry.Analysis.Calculus.CalculusOfVariations.PathSplitting
 public import DifferentialGeometry.Analysis.Calculus.CalculusOfVariations.WeightedActionLowerBound
 public import DifferentialGeometry.Analysis.Calculus.CanonicalScale
-public import DifferentialGeometry.Analysis.Calculus.ChartConnection
 public import DifferentialGeometry.Analysis.Calculus.ChartContainment
 public import DifferentialGeometry.Analysis.Calculus.ChartEquation
 public import DifferentialGeometry.Analysis.Calculus.ChartPushforward
