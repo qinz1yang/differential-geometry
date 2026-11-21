@@ -1,11 +1,207 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.FDeriv.Fixed
+public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraphData
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraphModel
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortStageFirstPruning
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortRetainedMarkerCloud
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortStageSmallMarkers
+public import DifferentialGeometry.Geometry.Fibration.StageFirstPruning
+public import DifferentialGeometry.Geometry.Fibration.StageOneCutoff
 public import DifferentialGeometry.Geometry.Fibration.StagePlaneData
 
 @[expose] public section
+
+section SegmentLocalization
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function Metric Bundle Manifold Filter
+open scoped ContDiff Manifold Topology
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Analysis
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace
+
+section Generic
+
+variable {H V : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [NormedAddCommGroup V]
+  [NormedSpace ℝ V]
+
+end Generic
+
+variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
+  [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
+  {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
+  {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
+  {σc μ b s b' s' ε γc βc Lmax τ γ : ℝ}
+  {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
+  [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
+  {vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
+
+theorem globalBlockMap_marker_block
+    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
+        U₁ U₂ Ue₁ Ue₂)
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : MarkerIndex L)
+        (p : X) :
+    blockVectorCLM (V := fun _ : BlockTag L Z => ℝ²) (markerTag L Z i)
+        (globalBlockMap L Z p) =
+        (ρ (markerCentre L i) * markerCutoff L i p) • blockCoord L Z
+            (markerTag L Z i) p ∧
+      blockMarkerCLM (V := fun _ : BlockTag L Z => ℝ²) (markerTag L Z i)
+          (globalBlockMap L Z p) =
+        ρ (markerCentre L i) * markerCutoff L i p := by
+  rcases i with j | j | j <;> exact ⟨rfl, rfl⟩
+
+attribute [local instance] LocalChartFamilyWithZeroModelsOn.instMetricN
+  LocalChartFamilyWithZeroModelsOn.instChartedN LocalChartFamilyWithZeroModelsOn.instMetricC
+
+end DifferentialGeometry.Geometry.Collapse
+end
+end SegmentLocalization
+
+section StageFirstPruning
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function Metric Bundle Manifold Filter
+open scoped ContDiff Manifold Topology
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Analysis
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace
+
+section Generic
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+  {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+
+end Generic
+
+section Family
+
+variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
+  [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
+  {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
+  {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
+  {σc μ b s b' s' ε γc βc : ℝ}
+  {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
+  [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
+  {Lmax τ γ vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
+
+variable (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
+    V vs U₁ U₂ Ue₁ Ue₂)
+  (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
+
+open Classical in
+def firstStageKeepTags (r : ℝ) : Finset (BlockTag L Z) :=
+  Finset.univ.filter fun t => ∀ a : MarkerIndex L, markerTag L Z a = t →
+    r / 2 < ρ (markerCentre L a)
+
+open Classical in
+theorem first_keep_own (j : L.circle.finite_centres.toFinset) :
+    (.inl j : BlockTag L Z) ∈ firstStageKeepTags L Z (ρ j.1) := by
+  rw [firstStageKeepTags, Finset.mem_filter]
+  refine ⟨Finset.mem_univ _, fun a ha => ?_⟩
+  have hr := hρ j.1
+  rcases a with j' | j' | j'
+  · have hj : j' = j := Sum.inl_injective ha
+    subst hj
+    change ρ j'.1 / 2 < ρ j'.1
+    linarith only [hr]
+  · exact absurd ha (by simp [markerTag])
+  · exact absurd ha (by simp [markerTag])
+
+open Classical in
+theorem first_keep_marker {r : ℝ} (a : MarkerIndex L)
+    (ha : ρ (markerCentre L a) ≤ r / 2) : markerTag L Z a ∉
+        firstStageKeepTags L Z r := by
+  rw [firstStageKeepTags, Finset.mem_filter]
+  rintro ⟨-, h⟩
+  exact absurd (h a rfl) (not_lt.mpr ha)
+
+open Classical in
+theorem first_prune_marker {r : ℝ} (a : MarkerIndex L)
+    (ha : ρ (markerCentre L a) ≤ r / 2) (y : BlockSpace (fun _ : BlockTag L Z => ℝ²)) :
+    blockMarkerCLM (markerTag L Z a) (blockRestrict (firstStageKeepTags L Z r) y) =
+        0 := by
+  rw [blockMarkerCLM_apply, blockRestrict_apply, ite_eq_right (first_keep_marker L Z a
+      ha)]
+  rfl
+
+open Classical in
+theorem first_prune_global_map (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
+    (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (hΛ200 : Λ * 200 ≤ 1 / 4) {i x : X}
+    (hx : x ∈ ball i (200 * ρ i)) :
+    blockRestrict (firstStageKeepTags L Z (ρ i)) (globalBlockMap L Z x) =
+        globalBlockMap L Z x := by
+  refine PiLp.ext fun t => ?_
+  rw [blockRestrict_apply]
+  split_ifs with ht
+  · rfl
+  · rw [firstStageKeepTags, Finset.mem_filter] at ht
+    push Not at ht
+    obtain ⟨a, rfl, ha⟩ := ht (Finset.mem_univ _)
+    have hcut : markerCutoff L a x = 0 := by
+      by_contra hne
+      have h1 := ratio_bounds_of_cutoff_ne_zero L hΔ hΛ hsmall a x hne
+      have h2 := scale_mem_of_dist_lt L.lipschitz_scale hΛ (hρ i) (mem_ball.mp hx) hΛ200
+      have hri := hρ i
+      linarith only [hri, ha, h1.2, h2.1]
+    have hb := globalBlockMap_marker_block L Z a x
+    rw [hcut, mul_zero, zero_smul] at hb
+    rw [blockVectorCLM_apply] at hb
+    rw [blockMarkerCLM_apply] at hb
+    symm
+    apply WithLp.ofLp_injective
+    exact Prod.ext hb.1 hb.2
+
+open Classical in
+theorem first_prune_mvfderiv (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
+    (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (hΛ200 : Λ * 200 ≤ 1 / 4) {i x : X}
+    (hx : x ∈ ball i (200 * ρ i)) (w : TangentSpace 𝓘(ℝ, E3) x) :
+    blockRestrict (firstStageKeepTags L Z (ρ i)) (mvfderiv 𝓘(ℝ, E3) (globalBlockMap L Z)
+        x w) =
+      mvfderiv 𝓘(ℝ, E3) (globalBlockMap L Z) x w :=
+  clm_mvfderiv_eq_of_eventually_eq _
+    (Filter.eventually_of_mem (isOpen_ball.mem_nhds hx) fun _ hy =>
+      first_prune_global_map L Z hΔ hΛ hsmall hΛ200 hy) w
+
+end Family
+
+section Packets
+
+variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
+  [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
+  {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
+  {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
+  {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
+  {vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
+
+attribute [local instance] LocalChartFamilyWithZeroModelsOn.instMetricN
+  LocalChartFamilyWithZeroModelsOn.instChartedN LocalChartFamilyWithZeroModelsOn.instMetricC
+
+end Packets
+
+end DifferentialGeometry.Geometry.Collapse
+end
+end StageFirstPruning
 
 set_option autoImplicit false
 
