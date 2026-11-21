@@ -19861,12 +19861,8 @@ public import DifferentialGeometry.Geometry.Metric.L2ProductSegment
 public import DifferentialGeometry.Geometry.Metric.L2ProductSlice
 public import DifferentialGeometry.Geometry.Metric.L2ProductVerticalSegment
 public import DifferentialGeometry.Geometry.Metric.LargeCloudAffineMarkerLocality
-public import DifferentialGeometry.Geometry.Metric.LargeCloudBufferedGraphCoverage
-public import DifferentialGeometry.Geometry.Metric.LargeCloudBufferedGraphProximity
 public import DifferentialGeometry.Geometry.Metric.LargeCloudCover
 public import DifferentialGeometry.Geometry.Metric.LargeCloudCoverBindings
-public import DifferentialGeometry.Geometry.Metric.LargeCloudDisplacementJets
-public import DifferentialGeometry.Geometry.Metric.LargeCloudLocalNearestSubmersions
 public import DifferentialGeometry.Geometry.Metric.LargeCloudMarkerNearest
 public import DifferentialGeometry.Geometry.Metric.LargeCloudNearestAllJets
 public import DifferentialGeometry.Geometry.Metric.LargeCloudNearestBindings
@@ -19883,7 +19879,6 @@ public import DifferentialGeometry.Geometry.Metric.LargeCloudNormalSmoothExample
 public import DifferentialGeometry.Geometry.Metric.LargeCloudSmoothingRows
 public import DifferentialGeometry.Geometry.Metric.LargeCloudSpectralJets
 public import DifferentialGeometry.Geometry.Metric.LargeCloudStageMean
-public import DifferentialGeometry.Geometry.Metric.LargeCloudZeroSetManifold
 public import DifferentialGeometry.Geometry.Metric.LargeSupportPacking
 public import DifferentialGeometry.Geometry.Metric.LengthPerturbation
 public import DifferentialGeometry.Geometry.Metric.LevelSetChain
