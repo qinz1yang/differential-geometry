@@ -14066,9 +14066,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecentCutoff
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecentCutoffSupply
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecentProtection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecentSeparationSequence
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RefJetMain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RefJetScale
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RefJetWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RefJetsU
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RefinedDriverResidual
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegimeGlue
