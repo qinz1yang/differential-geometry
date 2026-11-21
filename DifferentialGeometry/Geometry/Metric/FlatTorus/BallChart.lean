@@ -101,14 +101,6 @@ def euclidBallChart (pt : E3) {R : ℝ} (hR : 0 < R) : PartialDiffeomorph I3 I3 
     exact OpenPartialHomeomorph.contDiffOn_univBall_symm.contMDiffOn
   contMDiffOn_invFun := OpenPartialHomeomorph.contDiff_univBall.contDiffOn.contMDiffOn
 
-theorem euclidBallChart_source (pt : E3) {R : ℝ} (hR : 0 < R) :
-    (euclidBallChart pt hR).source = ball pt R :=
-  OpenPartialHomeomorph.univBall_target pt hR
-
-theorem euclidBallChart_target (pt : E3) {R : ℝ} (hR : 0 < R) :
-    (euclidBallChart pt hR).target = univ :=
-  OpenPartialHomeomorph.univBall_source pt R
-
 include hf0 hf in
 theorem exists_ball_partialDiffeomorph (pt : E3) {R : ℝ} (hR : 0 < R) (hRf : R ≤ f / 2) :
     ∃ Ψ : PartialDiffeomorph I3 I3 (Tor Λ) E3 ∞,
@@ -124,7 +116,8 @@ theorem exists_ball_partialDiffeomorph (pt : E3) {R : ℝ} (hR : 0 < R) (hRf : R
     refine ⟨fun h => himg ▸ h.1, fun h => ⟨himg ▸ h, ?_⟩⟩
     have hx : x ∈ (torusChart Λ hf0 hf pt hRf).target := himg ▸ h
     have := (torusChart Λ hf0 hf pt hRf).map_target hx
-    rw [euclidBallChart_source pt hR]
+    rw [show (euclidBallChart pt hR).source = ball pt R from
+      OpenPartialHomeomorph.univBall_target pt hR]
     exact this
   · change ((torusChart Λ hf0 hf pt hRf).toPartialEquiv.symm.trans
       (euclidBallChart pt hR).toPartialEquiv).target = _
@@ -132,10 +125,13 @@ theorem exists_ball_partialDiffeomorph (pt : E3) {R : ℝ} (hR : 0 < R) (hRf : R
     ext z
     simp only [mem_inter_iff, mem_preimage]
     have hz : z ∈ (euclidBallChart pt hR).target := by
-      rw [euclidBallChart_target pt hR]; exact mem_univ z
+      rw [show (euclidBallChart pt hR).target = univ from
+        OpenPartialHomeomorph.univBall_source pt R]
+      exact mem_univ z
     refine ⟨fun _ => mem_univ z, fun _ => ⟨hz, ?_⟩⟩
     have := (euclidBallChart pt hR).map_target hz
-    rw [euclidBallChart_source pt hR] at this
+    rw [show (euclidBallChart pt hR).source = ball pt R from
+      OpenPartialHomeomorph.univBall_target pt hR] at this
     exact this
 
 include hf0 hf in
