@@ -54,10 +54,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [CompactSpace M]
 
-private local instance componentSigmaCompact (p : M) :
-    SigmaCompactSpace (connectedComponentOpen (I := I) p) :=
-  (isClosed_connectedComponent (x := p)).sigmaCompactSpace
-
 theorem no_local_collapsing_of_compactSpace {T : ℝ} (hT : 0 < T)
     (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn (I := I) S) {ρ : ℝ} (hρ : 0 < ρ) : NoLocalCollapsing S ρ := by
