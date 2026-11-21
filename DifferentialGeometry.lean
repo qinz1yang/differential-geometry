@@ -1527,7 +1527,6 @@ public import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplac
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian.IntegralForm
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian.LpIdentity
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian.Rhs.Pairings
-public import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian.Smooth
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian.Variational
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian.VariationalIdentity
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.GradientDecayTransfer
