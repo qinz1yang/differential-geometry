@@ -9937,6 +9937,7 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.HomTrace
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.InducedConnection
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basic
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.CoordinateJets
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Defs
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.FiniteJet
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.FiniteJetCongruence
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.FiniteJetLocality
