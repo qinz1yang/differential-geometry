@@ -8579,7 +8579,6 @@ public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RankOne
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RankTwoAdaptedCoordinates
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.TangentialGradientPinning
 public import DifferentialGeometry.Geometry.Comparison.Distortion
-public import DifferentialGeometry.Geometry.Comparison.EightChartCovering
 public import DifferentialGeometry.Geometry.Comparison.EightChartCovering.Rescale
 public import DifferentialGeometry.Geometry.Comparison.EightFiniteDimensionalCovering
 public import DifferentialGeometry.Geometry.Comparison.EightNestedRadial
@@ -8881,7 +8880,6 @@ public import DifferentialGeometry.Geometry.Comparison.IntrinsicEightMidpoint
 public import DifferentialGeometry.Geometry.Comparison.IntrinsicEightRadialComparison
 public import DifferentialGeometry.Geometry.Comparison.IntrinsicLocalComparison
 public import DifferentialGeometry.Geometry.Comparison.IntrinsicLogDimension
-public import DifferentialGeometry.Geometry.Comparison.IntrinsicRadialComparison
 public import DifferentialGeometry.Geometry.Comparison.IntrinsicSixteenBufferComparison
 public import DifferentialGeometry.Geometry.Comparison.IntrinsicStrutDirections
 public import DifferentialGeometry.Geometry.Comparison.IntrinsicUniformStrutChart
@@ -8898,7 +8896,6 @@ public import DifferentialGeometry.Geometry.Comparison.LineProductModels
 public import DifferentialGeometry.Geometry.Comparison.LineSplitting
 public import DifferentialGeometry.Geometry.Comparison.LineTranslation
 public import DifferentialGeometry.Geometry.Comparison.LinearDimensionIdentity
-public import DifferentialGeometry.Geometry.Comparison.LocalBufferComparison
 public import DifferentialGeometry.Geometry.Comparison.LocalChartCovering
 public import DifferentialGeometry.Geometry.Comparison.LocalDenseEuclideanTangents
 public import DifferentialGeometry.Geometry.Comparison.LocalDimensionPropagation

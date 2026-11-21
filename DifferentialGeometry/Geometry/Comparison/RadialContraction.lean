@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Comparison.LocalBufferComparison
+public import DifferentialGeometry.Geometry.Comparison.IntrinsicBufferComparison
 public import DifferentialGeometry.Geometry.Comparison.RadialContractionEstimate
 public import DifferentialGeometry.Topology.MetricSpace.RadialBall
 

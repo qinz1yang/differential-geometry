@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Comparison.EightChartCovering
+public import DifferentialGeometry.Geometry.Comparison.EightRadialContraction
 public import DifferentialGeometry.Geometry.Comparison.IntrinsicLocalComparison
 public import DifferentialGeometry.Geometry.Comparison.RescaleComparison
 public import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry

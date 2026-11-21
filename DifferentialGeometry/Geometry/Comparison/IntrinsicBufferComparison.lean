@@ -1,10 +1,13 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.InteriorBallComparison
+public import DifferentialGeometry.Geometry.Comparison.IntrinsicLocalComparison
 public import DifferentialGeometry.Geometry.Comparison.MetricTransfer
+public import DifferentialGeometry.Geometry.Comparison.PointOnSideModel
 public import DifferentialGeometry.Topology.MetricSpace.IntrinsicBallCompleteness
 public import DifferentialGeometry.Topology.MetricSpace.IntrinsicBallGeometry
 public import DifferentialGeometry.Topology.MetricSpace.IntrinsicBallLength
+public import DifferentialGeometry.Topology.MetricSpace.RadialBall
 
 @[expose] public section
 
@@ -13,6 +16,8 @@ set_option autoImplicit false
 open Set Metric Topology
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+
+section
 
 variable {X : Type*} [MetricSpace X] [CompleteSpace X]
 variable (hcurves : ∀ a b : X, ∀ ε : ℝ, 0 < ε →
@@ -91,5 +96,62 @@ theorem fourPointComparison_ambient_ball_of_intrinsic_256_buffer :
     fourPointComparison κ (ball o R) :=
   (fourPointComparison_ambient_two_ball_of_intrinsic_256_buffer hcurves o hκ hR hlocal).mono
     (ball_subset_ball (by linarith))
+
+theorem point_on_side_of_intrinsic_256_buffer
+    {q u x z : X} (hq : q ∈ ball o (2 * R)) (hu : u ∈ ball o (2 * R))
+    (hx : x ∈ ball o (2 * R)) (hz : z ∈ ball o (2 * R))
+    (hparts : dist q x = dist q u + dist u x) :
+    modelSideNegCurvature κ (dist q u) (dist q z)
+      (comparisonAngleNegCurvature κ (dist q x) (dist q z) (dist x z)) ≤ dist u z :=
+  modelSideNegCurvature_point_on_side_le_dist hκ
+    (fourPointComparison_ambient_two_ball_of_intrinsic_256_buffer hcurves o hκ hR hlocal)
+    hq hu hx hz hparts
+
+theorem radial_point_on_side_of_intrinsic_256_buffer
+    {q u x z : X} (hq : q ∈ ball o (R / 2))
+    (hx : x ∈ closedBall o R) (hz : z ∈ closedBall o R)
+    (hparts : dist q x = dist q u + dist u x) :
+    modelSideNegCurvature κ (dist q u) (dist q z)
+      (comparisonAngleNegCurvature κ (dist q x) (dist q z) (dist x z)) ≤ dist u z := by
+  exact point_on_side_of_intrinsic_256_buffer hcurves o hκ hR hlocal
+    ((show dist q o < R / 2 from hq).trans_le (by linarith))
+    (mem_two_ball_of_radial_between hq hx hparts)
+    ((show dist x o ≤ R from hx).trans_lt (by linarith))
+    ((show dist z o ≤ R from hz).trans_lt (by linarith)) hparts
+
+theorem independent_radial_monotonicity_of_intrinsic_256_buffer
+    {q : X} {A B : ℝ} {γ β : ℝ → X} (hq : q ∈ ball o (R / 2))
+    (hγend : γ A ∈ closedBall o R) (hβend : β B ∈ closedBall o R)
+    (hγrad : ∀ s ∈ Ioc (0 : ℝ) A, dist q (γ s) = s)
+    (hβrad : ∀ t ∈ Ioc (0 : ℝ) B, dist q (β t) = t)
+    (hγmin : ∀ s ∈ Ioc (0 : ℝ) A, ∀ t ∈ Ioc (0 : ℝ) A,
+      dist (γ s) (γ t) = |s - t|)
+    (hβmin : ∀ s ∈ Ioc (0 : ℝ) B, ∀ t ∈ Ioc (0 : ℝ) B,
+      dist (β s) (β t) = |s - t|) :
+    DifferentialGeometry.Toponogov.CoordinatewiseNonincreasingOn A B
+      (fun s t => comparisonAngleNegCurvature κ s t (dist (γ s) (β t))) :=
+  comparisonAngleNegCurvature_antitone_on_segments hκ
+    (fourPointComparison_ambient_two_ball_of_intrinsic_256_buffer hcurves o hκ hR hlocal)
+    ((show dist q o < R / 2 from hq).trans_le (by linarith))
+    hγrad hβrad hγmin hβmin
+    (radial_germ_mem_two_ball hq hγend hγrad hγmin)
+    (radial_germ_mem_two_ball hq hβend hβrad hβmin)
+
+end
+
+theorem fourPointComparison_two_ball_of_local_256_buffer
+    {X : Type*} [MetricSpace X] [CompleteSpace X]
+    (hcurves : ∀ a b : X, ∀ ε : ℝ, 0 < ε →
+      ∃ c : unitInterval → X, Continuous c ∧ c 0 = a ∧ c 1 = b ∧
+        eVariationOn c univ < ENNReal.ofReal (dist a b + ε))
+    (o : X) {κ R : ℝ} (hκ : 0 ≤ κ) (hR : 0 < R)
+    [LocallyCompactSpace (ball o (256 * R))]
+    (hlocal : ∀ z ∈ ball o (256 * R),
+      ∃ Ω : Set X, IsOpen Ω ∧ fourPointComparison κ Ω ∧ z ∈ Ω) :
+    fourPointComparison κ (ball o (2 * R)) := by
+  apply fourPointComparison_ambient_two_ball_of_intrinsic_256_buffer hcurves o hκ hR
+  intro z
+  exact (exists_local_fourPointComparison_intrinsicBall_iff hcurves o
+    (by positivity : 0 < 256 * R) z).mpr (hlocal z z.property)
 
 end DifferentialGeometry.Geometry.Comparison.Toponogov
