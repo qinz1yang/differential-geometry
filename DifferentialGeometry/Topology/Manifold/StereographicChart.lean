@@ -77,13 +77,11 @@ def stereographicDiffeomorph (north : StereographicChart.S3) : StereographicChar
 theorem stereographicDiffeomorph_apply (north : StereographicChart.S3) (x : StereographicChart.E3) :
     (stereographicDiffeomorph north x : StereographicChart.S3) = (stereographic' 3 north).symm x := rfl
 
-theorem stereographicDiffeomorph_coordinates (north : StereographicChart.S3) (x : StereographicChart.E3) :
-    stereographic' 3 north (stereographicDiffeomorph north x : StereographicChart.S3) = x :=
-  (stereographic' 3 north).right_inv (by simp)
-
 theorem stereographicDiffeomorph_symm_apply (north : StereographicChart.S3) (p : stereographicImage north) :
     (stereographicDiffeomorph north).symm p = stereographic' 3 north p.val := by
-  have h := stereographicDiffeomorph_coordinates north ((stereographicDiffeomorph north).symm p)
+  have h := (stereographic' 3 north).right_inv
+    (x := ((stereographicDiffeomorph north).symm p : StereographicChart.E3)) (by simp)
+  change stereographic' 3 north (stereographicDiffeomorph north ((stereographicDiffeomorph north).symm p)) = (stereographicDiffeomorph north).symm p at h
   rw [Diffeomorph.apply_symm_apply] at h
   exact h.symm
 end DifferentialGeometry.Topology.Manifold
