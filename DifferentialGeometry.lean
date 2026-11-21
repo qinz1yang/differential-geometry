@@ -1271,7 +1271,6 @@ public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Reflection
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Regularization.Boundary
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Regularization.Defs
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Regularization.Integrability
-public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Regularization.Limit
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Regularization.Vanishing
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Strip
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.TangentialRegularity
@@ -2369,7 +2368,6 @@ public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBo
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.POUReduction
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.PartialDerivWithin
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.GradientLaplacian.Green
-public import DifferentialGeometry.Analysis.Integration.DominatedConvergenceWeight
 public import DifferentialGeometry.Analysis.Integration.ENNRealBounds
 public import DifferentialGeometry.Analysis.Integration.Entropy.LogSobolev
 public import DifferentialGeometry.Analysis.Integration.Entropy.MulLogMinimum
