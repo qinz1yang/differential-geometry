@@ -248,62 +248,62 @@ theorem native_geodesic_test (p x y z : E3)
     sub_self, norm_zero]
   norm_num
 
-def actualSampleVector : TangentSpace (𝓡 3) realCollarPoint :=
+def sampleVector : TangentSpace (𝓡 3) realCollarPoint :=
   gradFun capExampleMetric capThreeCoord realCollarPoint
 
-theorem actualSampleVector_unit :
-    capExampleMetric.inner realCollarPoint actualSampleVector actualSampleVector = 1 :=
+theorem sampleVector_unit :
+    capExampleMetric.inner realCollarPoint sampleVector sampleVector = 1 :=
   capExample_coord_unit realCollarPoint
 
-theorem actualSampleVector_derivative :
-    mvfderiv (I := 𝓡 3) capThreeCoord realCollarPoint actualSampleVector = 1 := by
+theorem sampleVector_derivative :
+    mvfderiv (I := 𝓡 3) capThreeCoord realCollarPoint sampleVector = 1 := by
   rw [← DifferentialGeometry.Geometry.Connection.gradFun_metricDual_mvfderiv]
-  exact actualSampleVector_unit
+  exact sampleVector_unit
 
-def actualSampleEndpoint : E3 :=
-  intrinsicGeodesic capExampleMetric capExampleMetricNorm realCollarPoint actualSampleVector 2
+def sampleEndpoint : E3 :=
+  intrinsicGeodesic capExampleMetric capExampleMetricNorm realCollarPoint sampleVector 2
 
-theorem actualSampleEndpoint_distance : dist realCollarPoint actualSampleEndpoint = 2 := by
-  have hf := actualComponent_geodesic_affine 0 realCollarPoint actualSampleVector
-    actualSampleVector_unit 2 (by norm_num) (Or.inl rfl)
-  change capThreeCoord actualSampleEndpoint = capThreeCoord realCollarPoint +
-    2 * mvfderiv (I := 𝓡 3) capThreeCoord realCollarPoint actualSampleVector at hf
-  rw [actualSampleVector_derivative, mul_one] at hf
+theorem sampleEndpoint_distance : dist realCollarPoint sampleEndpoint = 2 := by
+  have hf := actualComponent_geodesic_affine 0 realCollarPoint sampleVector
+    sampleVector_unit 2 (by norm_num) (Or.inl rfl)
+  change capThreeCoord sampleEndpoint = capThreeCoord realCollarPoint +
+    2 * mvfderiv (I := 𝓡 3) capThreeCoord realCollarPoint sampleVector at hf
+  rw [sampleVector_derivative, mul_one] at hf
   have hl := (WithLp.dist_fst_le (physicalPlane realCollarPoint)
-    (physicalPlane actualSampleEndpoint)).trans
-      (physicalPlane_nonexpanding realCollarPoint actualSampleEndpoint)
-  change |capThreeCoord realCollarPoint - capThreeCoord actualSampleEndpoint| ≤
-    dist realCollarPoint actualSampleEndpoint at hl
-  have hs : capThreeCoord realCollarPoint - capThreeCoord actualSampleEndpoint = -2 := by
+    (physicalPlane sampleEndpoint)).trans
+      (physicalPlane_nonexpanding realCollarPoint sampleEndpoint)
+  change |capThreeCoord realCollarPoint - capThreeCoord sampleEndpoint| ≤
+    dist realCollarPoint sampleEndpoint at hl
+  have hs : capThreeCoord realCollarPoint - capThreeCoord sampleEndpoint = -2 := by
     linarith
   rw [hs] at hl
   norm_num at hl
   have hu := (lipschitzWith_one_intrinsicGeodesic capExampleMetric capExampleMetricNorm
-    realCollarPoint actualSampleVector actualSampleVector_unit).dist_le_mul 2 0
+    realCollarPoint sampleVector sampleVector_unit).dist_le_mul 2 0
   simp only [NNReal.coe_one, one_mul, intrinsicGeodesic_zero, Real.dist_eq, sub_zero] at hu
-  change dist actualSampleEndpoint realCollarPoint ≤ |(2 : ℝ)| at hu
+  change dist sampleEndpoint realCollarPoint ≤ |(2 : ℝ)| at hu
   rw [dist_comm, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)] at hu
   exact le_antisymm hu hl
 
-theorem actualSampleEndpoint_equation :
-    intrinsicGeodesic capExampleMetric capExampleMetricNorm realCollarPoint actualSampleVector
-      (dist realCollarPoint actualSampleEndpoint) = actualSampleEndpoint := by
-  rw [actualSampleEndpoint_distance]
+theorem sampleEndpoint_equation :
+    intrinsicGeodesic capExampleMetric capExampleMetricNorm realCollarPoint sampleVector
+      (dist realCollarPoint sampleEndpoint) = sampleEndpoint := by
+  rw [sampleEndpoint_distance]
   rfl
 
 theorem realCollarPoint_derivative_secant_lt_hundredth :
-    ‖mvfderiv (I := 𝓡 3) actualJ realCollarPoint actualSampleVector -
-      (dist realCollarPoint actualSampleEndpoint)⁻¹ •
+    ‖mvfderiv (I := 𝓡 3) actualJ realCollarPoint sampleVector -
+      (dist realCollarPoint sampleEndpoint)⁻¹ •
         (planeReferenceIsometry (planeComparisonMap physicalPlane realCollarPoint realCollarPoint
-            capExampleDelta 1 actualSampleEndpoint) -
+            capExampleDelta 1 sampleEndpoint) -
           planeReferenceIsometry (planeComparisonMap physicalPlane realCollarPoint realCollarPoint
             capExampleDelta 1 realCollarPoint))‖ < 1 / 100 := by
   have hδ : 0 < capExampleDelta := by linarith [capExampleDelta_large]
   exact native_geodesic_test realCollarPoint realCollarPoint realCollarPoint
-    actualSampleEndpoint (Metric.mem_ball_self (by positivity))
+    sampleEndpoint (Metric.mem_ball_self (by positivity))
     (by rw [realCollarPoint_height]; linarith) (Metric.mem_ball_self (by norm_num))
-    (by rw [Metric.mem_ball, dist_comm, actualSampleEndpoint_distance]; norm_num)
-    (by rw [actualSampleEndpoint_distance]; norm_num) actualSampleVector
-    actualSampleVector_unit actualSampleEndpoint_equation
+    (by rw [Metric.mem_ball, dist_comm, sampleEndpoint_distance]; norm_num)
+    (by rw [sampleEndpoint_distance]; norm_num) sampleVector
+    sampleVector_unit sampleEndpoint_equation
 
 end DifferentialGeometry.Geometry.Collapse.EdgeCapGeodesic
