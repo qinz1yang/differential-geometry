@@ -59,7 +59,7 @@ theorem exists_embedded_disk_weak_memW1p_subseq
         ∀ i (z : Lp (EuclideanSpace ℝ (Fin 2)) 2 (volume.restrict (Metric.ball 0 1))),
           Tendsto (fun n => inner ℝ (DeGiorgi.gradLpOfWitness (hs (φ n) i)) z) atTop
             (𝓝 (inner ℝ (DeGiorgi.gradLpOfWitness (hv i)) z)) := by
-  obtain ⟨m, Φ, hΦ, hΦemb, hΦimm⟩ := exists_compact_smooth_embedding (E := E) (M := M)
+  obtain ⟨m, Φ, hΦ, hΦemb, hΦimm⟩ := exists_embedding_euclidean_of_compact (I := 𝓘(ℝ, E)) (M := M)
   refine ⟨m, Φ, hΦ, hΦemb, hΦimm, ?_⟩
   choose K hK using hLip
   obtain ⟨C, _, hC⟩ := exists_integral_norm_fderiv_comp_diskExtension_sq_le g
