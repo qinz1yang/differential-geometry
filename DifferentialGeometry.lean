@@ -14354,7 +14354,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SecondScaleS
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SecondaryBallBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SecondaryTraceDepth
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SectionalLowerComparison
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedBadTimes
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedDistance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedGeom
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedGoodWindow
