@@ -9438,6 +9438,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.FlatNoncollapsed
 public import DifferentialGeometry.Geometry.Comparison.Volume.HalfEuclideanScale
 public import DifferentialGeometry.Geometry.Comparison.Volume.HyperbolicGrowth
 public import DifferentialGeometry.Geometry.Comparison.Volume.HyperbolicModel
+public import DifferentialGeometry.Geometry.Comparison.Volume.HyperbolicModel.Defs
 public import DifferentialGeometry.Geometry.Comparison.Volume.InducedVolumeComparison
 public import DifferentialGeometry.Geometry.Comparison.Volume.InfiniteVolume
 public import DifferentialGeometry.Geometry.Comparison.Volume.InteriorBallLowerBound

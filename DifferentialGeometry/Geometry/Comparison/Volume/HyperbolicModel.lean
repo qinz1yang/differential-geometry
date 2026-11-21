@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.Deriv.Pow
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 public import DifferentialGeometry.Analysis.Calculus.RatioMonotonicity
+public import DifferentialGeometry.Geometry.Comparison.Volume.HyperbolicModel.Defs
 
 @[expose] public section
 
@@ -17,12 +18,6 @@ namespace DifferentialGeometry
 namespace Geometry
 namespace Riemannian
 namespace VolumeComparison
-
-def hyperbolicSn (q r : ℝ) : ℝ :=
-  if q = 0 then r else Real.sinh (q * r) / q
-
-def hyperbolicSnDeriv (q r : ℝ) : ℝ :=
-  if q = 0 then 1 else Real.cosh (q * r)
 
 theorem hasDerivAt_hyperbolicSn (q r : ℝ) :
     HasDerivAt (hyperbolicSn q) (hyperbolicSnDeriv q r) r := by
@@ -86,12 +81,6 @@ theorem hyperbolicSn_pos {q r : ℝ} (hq : 0 ≤ q) (hr : 0 < r) :
     rw [hyperbolicSn, ite_eq_right hq0]
     exact div_pos (Real.sinh_pos_iff.mpr (mul_pos hqpos hr)) hqpos
 
-def hyperbolicDensity (q : ℝ) (d : ℕ) (r : ℝ) : ℝ :=
-  hyperbolicSn q r ^ d
-
-def hyperbolicDensityDeriv (q : ℝ) (d : ℕ) (r : ℝ) : ℝ :=
-  (d : ℝ) * hyperbolicSn q r ^ (d - 1) * hyperbolicSnDeriv q r
-
 theorem hasDerivAt_hyperbolicDen (q : ℝ) (d : ℕ) (r : ℝ) :
     HasDerivAt (hyperbolicDensity q d) (hyperbolicDensityDeriv q d r) r := by
   change HasDerivAt (hyperbolicSn q ^ d)
@@ -100,9 +89,6 @@ theorem hasDerivAt_hyperbolicDen (q : ℝ) (d : ℕ) (r : ℝ) :
 
 theorem hyperbolicDen_continuous (q : ℝ) (d : ℕ) : Continuous (hyperbolicDensity q d) :=
   continuous_iff_continuousAt.mpr fun r => (hasDerivAt_hyperbolicDen q d r).continuousAt
-
-def hyperbolicMeanCurv (q : ℝ) (d : ℕ) (r : ℝ) : ℝ :=
-  (d : ℝ) * hyperbolicSnDeriv q r / hyperbolicSn q r
 
 theorem hyperbolicMeanCurv_le
     {q r : ℝ} (d : ℕ) (hq : 0 ≤ q) (hr : 0 < r) :
