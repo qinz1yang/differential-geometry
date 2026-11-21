@@ -1,9 +1,159 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.StageTransportRaw
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryKernelStep
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryKernelParent
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MultiSeamInjective
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCapInterior
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildSimplicityFrontierReduction
+public import DifferentialGeometry.Topology.VanKampen.ConnectedSumNeckHomotopy
+public import DifferentialGeometry.Topology.FundamentalGroup.StageTransportBasic
 
 @[expose] public section
+
+section
+
+set_option autoImplicit false
+
+noncomputable section
+open Set Manifold DifferentialGeometry.Topology DifferentialGeometry.Topology.VanKampen
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology DifferentialGeometry.RicciFlow.Surgery
+
+namespace DifferentialGeometry.RicciFlow.LongTime
+
+universe u
+
+section Child
+
+variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
+
+def childCoreToQ (c : ConnectedComponents Q.Carrier) : C(E.ChildCore c, Q.Carrier) :=
+  ⟨fun y => (E.childCoreInclusion c y).1,
+    continuous_subtype_val.comp (E.childCoreInclusion c).continuous⟩
+
+theorem injective_childCoreInclusion (c : ConnectedComponents Q.Carrier)
+    (x : E.ChildCore c) :
+    Function.Injective (FundamentalGroup.map (E.childCoreInclusion c) x) := by
+  classical
+  let r : ℝ := 1 / 2
+  have hr : 0 ≤ r := by norm_num [r]
+  have hr1 : r < 1 := by norm_num [r]
+  let H := E.childCoreNeighborhoodHomotopyEquiv c hr hr1
+  let : PathConnectedSpace (E.ChildCore c) := SmoothCutCapTransition.pathConnectedSpace_childCore E c
+  let : PathConnectedSpace (E.childCoreNeighborhood c r) :=
+    ThreeManifold.pathConnectedSpace_of_homotopyEquiv H
+  have hsc : ∀ b : E.ChildCapBoundary c,
+      SimplyConnectedSpace ↥(E.childCoreNeighborhood c r ∩ E.childCapInterior c b) :=
+    fun b => E.simplyConnectedSpace_childCoreNeighborhood_inter_childCapInterior c b hr1
+  let j : C(E.ChildCore c, E.childCoreNeighborhood c r) :=
+    E.childCoreInclusionRestrict c (E.range_childCoreInclusion_subset_childCoreNeighborhood c hr1)
+  have hU : Function.Injective (FundamentalGroup.map
+      (subsetToAmbient (E.childCoreNeighborhood c r)) (j x)) :=
+    injective_of_thin_overlap (E.childCoreNeighborhood c r)
+      (⋃ b : E.ChildCapBoundary c, E.childCapInterior c b)
+      (E.isOpen_childCoreNeighborhood c r)
+      (isOpen_iUnion fun b => E.isOpen_childCapInterior c b)
+      (E.childCoreNeighborhood_union_iUnion_childCapInterior c hr1)
+      (fun b : E.ChildCapBoundary c => E.childCoreNeighborhood c r ∩ E.childCapInterior c b)
+      (fun b => (E.isOpen_childCoreNeighborhood c r).inter (E.isOpen_childCapInterior c b))
+      (fun b b' hbb => (E.pairwise_disjoint_childCapInterior c hbb).mono inter_subset_right
+        inter_subset_right)
+      hsc (by rw [inter_iUnion]) (j x)
+  have hH : Function.Injective (FundamentalGroup.map j x) :=
+    injective_fundamentalGroup_map_of_leftInverse _
+      (E.childCoreNeighborhoodRetraction c hr hr1)
+      (fun y => E.childCoreNeighborhoodRetraction_childCoreInclusion c hr hr1 y) x
+  exact fundamentalGroup_map_comp_injective j (subsetToAmbient (E.childCoreNeighborhood c r)) x hH hU
+
+theorem injective_childCoreToQ (c : ConnectedComponents Q.Carrier) (x : E.ChildCore c) :
+    Function.Injective (FundamentalGroup.map (childCoreToQ E c) x) := by
+  have h1 := injective_childCoreInclusion E c x
+  have hcl : IsClopen {y : Q.Carrier | ConnectedComponents.mk y = c} := by
+    have : LocallyConnectedSpace Q.Carrier :=
+      ChartedSpace.locallyConnectedSpace ThreeSpace Q.Carrier
+    obtain ⟨x₀, rfl⟩ := ConnectedComponents.surjective_coe c
+    have h : {y : Q.Carrier | ConnectedComponents.mk y = ConnectedComponents.mk x₀} =
+        connectedComponent x₀ := by
+      ext y
+      rw [Set.mem_ofPred_eq, ConnectedComponents.coe_eq_coe, connectedComponent_eq_iff_mem]
+    rw [h]
+    exact isClopen_connectedComponent
+  have h2 := injective_fundamentalGroup_map_subsetToAmbient_of_isClopen
+    {y : Q.Carrier | ConnectedComponents.mk y = c} hcl (E.childCoreInclusion c x)
+  exact fundamentalGroup_map_comp_injective (E.childCoreInclusion c)
+    (subsetToAmbient {y : Q.Carrier | ConnectedComponents.mk y = c}) x h1 h2
+
+end Child
+
+end DifferentialGeometry.RicciFlow.LongTime
+
+end
+end
+
+section
+
+set_option autoImplicit false
+
+noncomputable section
+open Set Manifold DifferentialGeometry.Topology DifferentialGeometry.Topology.VanKampen
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Topology DifferentialGeometry.RicciFlow.Surgery
+
+namespace DifferentialGeometry.RicciFlow.LongTime
+
+universe u v
+
+theorem kernel_eq_of_regularCrossing {P Q : OrientedThreeStage.{u}} {a s : ℝ}
+    (E : Topology.MetricCutCapEvent P Q a s) {X : Type v} [TopologicalSpace X] [PreconnectedSpace X]
+    (u : C(X, P.Carrier)) (v : C(X, Q.Carrier))
+    (hcross : ∀ y, E.RegularCrossing (u y) (v y)) (x : X) :
+    (FundamentalGroup.map u x).ker = (FundamentalGroup.map v x).ker := by
+  classical
+  let Etr := E.transition
+  have hz : ∀ y, ∃ w : E.old, (w.1.1 : P.Carrier) = u y ∧ E.oldOutput w = v y := by
+    intro y
+    obtain ⟨w, -, hw1, hw2⟩ := hcross y
+    exact ⟨w, hw1, hw2⟩
+  choose z hzu hzv using hz
+  have hacont : Continuous fun y => (z y).1 := by
+    apply continuous_induced_rng.2
+    exact u.continuous.congr fun y => (hzu y).symm
+  let a₀ : C(X, Etr.trace.tubes.core) := ⟨fun y => (z y).1, hacont⟩
+  let c : ConnectedComponents Q.Carrier := ConnectedComponents.mk (v x)
+  have hpres : ∀ y, Etr.trace.presentation (Etr.trace.capping.coreInclusion (a₀ y)) =
+      Sum.inl (v y) := fun y => (E.oldOutput_eq (z y)).trans (congrArg Sum.inl (hzv y))
+  have hc : Etr.childCoreComponent c = ConnectedComponents.mk (a₀ x) := by
+    unfold SmoothCutCapTransition.childCoreComponent CutCapTopology.childCore
+    rw [Equiv.symm_apply_eq]
+    change ConnectedComponents.mk _ = _
+    simp only [Capping.componentEquiv]
+    congr 1
+    exact (Etr.trace.presentation.symm_apply_eq).mpr (hpres x).symm
+  have hmem : ∀ y, ConnectedComponents.mk (a₀ y) = Etr.childCoreComponent c := by
+    intro y
+    rw [hc]
+    have hpc : IsPreconnected (Set.range a₀) := isPreconnected_range a₀.continuous
+    have := hpc.subset_connectedComponent (x := a₀ x) ⟨x, rfl⟩ ⟨y, rfl⟩
+    exact ConnectedComponents.coe_eq_coe'.mpr this
+  let a' : C(X, Etr.ChildCore c) := ⟨fun y => ⟨a₀ y, hmem y⟩, a₀.continuous.subtype_mk _⟩
+  have hm := injective_coreComponentToParent Etr (Etr.childCoreComponent c) (a' x)
+  have hp := injective_childCoreToQ Etr c (a' x)
+  obtain ⟨h1, h2⟩ := kernel_common_core a' (coreComponentToParent Etr
+    (Etr.childCoreComponent c)) (childCoreToQ Etr c) x hm hp
+  have eu : (coreComponentToParent Etr (Etr.childCoreComponent c)).comp a' = u := by
+    ext y; exact hzu y
+  have ev : (childCoreToQ Etr c).comp a' = v := by
+    ext y
+    have h := Etr.childCoreInclusionFun_eq c (a' y)
+    have h' := hpres y
+    change Etr.trace.presentation (Etr.trace.capping.coreInclusion (a₀ y)) = _ at h
+    rw [h'] at h
+    exact (Sum.inl.inj h).symm
+  rw [← eu, ← ev]
+  exact h1.trans h2
+
+end DifferentialGeometry.RicciFlow.LongTime
+
+end
+end
 
 set_option autoImplicit false
 
