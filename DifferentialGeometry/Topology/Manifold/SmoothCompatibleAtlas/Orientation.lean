@@ -14,13 +14,9 @@ open scoped ContDiff
 
 namespace DifferentialGeometry.Topology.Manifold
 
-theorem det_clm_comp {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (S T : E →L[ℝ] E) :
-    (S.comp T).det = S.det * T.det :=
-  LinearMap.det_comp (S : E →ₗ[ℝ] E) (T : E →ₗ[ℝ] E)
-
 theorem det_clm_comp_pos {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (S T : E →L[ℝ] E)
     (hS : 0 < S.det) (hT : 0 < T.det) : 0 < (S.comp T).det := by
-  rw [det_clm_comp S T]
+  rw [show (S.comp T).det = S.det * T.det from LinearMap.det_comp (S : E →ₗ[ℝ] E) (T : E →ₗ[ℝ] E)]
   exact mul_pos hS hT
 
 theorem det_fderiv_homeomorph_symm_pos {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -31,7 +27,7 @@ theorem det_fderiv_homeomorph_symm_pos {E : Type*} [NormedAddCommGroup E] [Norme
     rw [← fderiv_comp u (hg.differentiable hr0 (g.symm u)) (hgs.differentiable hr0 u),
       g.self_comp_symm, fderiv_id]
   have h2 : (fderiv ℝ g (g.symm u)).det * (fderiv ℝ g.symm u).det = 1 := by
-    rw [← det_clm_comp, h1]
+    rw [← show ((fderiv ℝ g (g.symm u)).comp (fderiv ℝ g.symm u)).det = (fderiv ℝ g (g.symm u)).det * (fderiv ℝ g.symm u).det from LinearMap.det_comp (fderiv ℝ g (g.symm u) : E →ₗ[ℝ] E) (fderiv ℝ g.symm u : E →ₗ[ℝ] E), h1]
     exact LinearMap.det_id
   have h3 : 0 < (fderiv ℝ g (g.symm u)).det * (fderiv ℝ g.symm u).det := by
     rw [h2]
