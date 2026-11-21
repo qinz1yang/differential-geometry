@@ -25231,7 +25231,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CompressionShell
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompressionTools
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompressionTraceCarry
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConcaveCornerChart
-public import DifferentialGeometry.Topology.PiecewiseLinear.ConcaveCornerMap
 public import DifferentialGeometry.Topology.PiecewiseLinear.Cone
 public import DifferentialGeometry.Topology.PiecewiseLinear.Cone.Deletion
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeAmbientExtension
