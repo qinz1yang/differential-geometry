@@ -36,10 +36,8 @@ noncomputable def diffeomorphOfContinuousLinearEquiv {F : Type*} [NormedAddCommG
 end ModelWithCorners
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-abbrev NormalE2 := EuclideanSpace ℝ (Fin 2)
-abbrev NormalC := NormalE2 × ℝ
+abbrev NormalC := (EuclideanSpace ℝ (Fin 2)) × ℝ
 abbrev NormalCollarModel := (𝓡 2).prod 𝓘(ℝ)
-abbrev NormalH := ModelProd NormalE2 ℝ
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 variable (hdim : Module.finrank ℝ E = 3)
@@ -47,8 +45,8 @@ variable (hdim : Module.finrank ℝ E = 3)
 def coreAmbientLinearEquiv : E ≃L[ℝ] NormalC :=
   (LinearEquiv.ofFinrankEq (R := ℝ) E NormalC (by simpa using hdim)).toContinuousLinearEquiv
 
-def coreBoundaryAmbientLinearEquiv : (NormalE2 × EuclideanSpace ℝ (Fin 1)) ≃L[ℝ] E :=
-  ((ContinuousLinearEquiv.refl ℝ NormalE2).prodCongr
+def coreBoundaryAmbientLinearEquiv : ((EuclideanSpace ℝ (Fin 2)) × EuclideanSpace ℝ (Fin 1)) ≃L[ℝ] E :=
+  ((ContinuousLinearEquiv.refl ℝ (EuclideanSpace ℝ (Fin 2))).prodCongr
     (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 => ℝ))).trans (coreAmbientLinearEquiv hdim).symm
 
 def coreAmbientCoordinateDiffeomorph : H ≃ₘ⟮I, 𝓘(ℝ, NormalC)⟯ NormalC where
@@ -59,9 +57,9 @@ def coreAmbientCoordinateDiffeomorph : H ≃ₘ⟮I, 𝓘(ℝ, NormalC)⟯ Norma
   contMDiff_invFun := (ModelWithCorners.diffeomorphOfContinuousLinearEquiv I
     (coreAmbientLinearEquiv hdim)).contMDiff_invFun
 
-def coreAmbientNormalizingHomeomorph (a σ : ℝ) (hσ : σ ^ 2 = 1) : NormalH ≃ₜ H :=
+def coreAmbientNormalizingHomeomorph (a σ : ℝ) (hσ : σ ^ 2 = 1) : (ModelProd (EuclideanSpace ℝ (Fin 2)) ℝ) ≃ₜ H :=
   (NormalCollarModel.toHomeomorph.trans
-    (cylinderAxialDiffeomorph (I := 𝓡 2) (M := NormalE2) a σ hσ).toHomeomorph).trans
+    (cylinderAxialDiffeomorph (I := 𝓡 2) (M := (EuclideanSpace ℝ (Fin 2))) a σ hσ).toHomeomorph).trans
       (coreAmbientCoordinateDiffeomorph I hdim).symm.toHomeomorph
 
 theorem coreAmbientNormalizingHomeomorph_contMDiff (a σ : ℝ) (hσ : σ ^ 2 = 1) :
@@ -78,7 +76,7 @@ theorem coreAmbientNormalizingHomeomorph_symm_contMDiff (a σ : ℝ) (hσ : σ ^
     exact NormalCollarModel.contMDiffOn_symm
   exact hIC.comp (hA.contMDiff.comp (coreAmbientCoordinateDiffeomorph I hdim).contMDiff)
 
-theorem coreAmbientNormalizingHomeomorph_extend (a σ : ℝ) (hσ : σ ^ 2 = 1) (z : NormalH) :
+theorem coreAmbientNormalizingHomeomorph_extend (a σ : ℝ) (hσ : σ ^ 2 = 1) (z : (ModelProd (EuclideanSpace ℝ (Fin 2)) ℝ)) :
     I (coreAmbientNormalizingHomeomorph I hdim a σ hσ z) =
       (coreAmbientLinearEquiv hdim).symm (z.1, a + σ * z.2) := by
   exact I.right_inv (by rw [I.range_eq_univ]; trivial)

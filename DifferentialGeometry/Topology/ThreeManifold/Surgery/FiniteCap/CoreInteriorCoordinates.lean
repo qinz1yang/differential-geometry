@@ -40,23 +40,21 @@ noncomputable def diffeomorphOfContinuousLinearEquivEuclideanProd
 end ModelWithCorners
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-abbrev InteriorE2 := EuclideanSpace ℝ (Fin 2)
 abbrev CoreInteriorBoundaryModel := (𝓡 2).prod (𝓡∂ 1)
 abbrev CoreInteriorCoordinates.CollarModel := (𝓡 2).prod 𝓘(ℝ)
-abbrev CoreInteriorHalfSpace := ModelProd InteriorE2 (EuclideanHalfSpace 1)
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 variable (hdim : Module.finrank ℝ E = 3)
 
-def coreInteriorModelDiffeomorph : H ≃ₘ⟮I, CoreInteriorCoordinates.CollarModel⟯ (InteriorE2 × ℝ) where
+def coreInteriorModelDiffeomorph : H ≃ₘ⟮I, CoreInteriorCoordinates.CollarModel⟯ ((EuclideanSpace ℝ (Fin 2)) × ℝ) where
   toEquiv := (ModelWithCorners.diffeomorphOfContinuousLinearEquivEuclideanProd I
-    (LinearEquiv.ofFinrankEq (R := ℝ) E (InteriorE2 × ℝ)
+    (LinearEquiv.ofFinrankEq (R := ℝ) E ((EuclideanSpace ℝ (Fin 2)) × ℝ)
       (by simpa using hdim)).toContinuousLinearEquiv).toEquiv
   contMDiff_toFun := (ModelWithCorners.diffeomorphOfContinuousLinearEquivEuclideanProd I
-    (LinearEquiv.ofFinrankEq (R := ℝ) E (InteriorE2 × ℝ)
+    (LinearEquiv.ofFinrankEq (R := ℝ) E ((EuclideanSpace ℝ (Fin 2)) × ℝ)
       (by simpa using hdim)).toContinuousLinearEquiv).contMDiff_toFun
   contMDiff_invFun := (ModelWithCorners.diffeomorphOfContinuousLinearEquivEuclideanProd I
-    (LinearEquiv.ofFinrankEq (R := ℝ) E (InteriorE2 × ℝ)
+    (LinearEquiv.ofFinrankEq (R := ℝ) E ((EuclideanSpace ℝ (Fin 2)) × ℝ)
       (by simpa using hdim)).toContinuousLinearEquiv).contMDiff_invFun
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
@@ -76,7 +74,7 @@ theorem cutCoreInteriorHalfChart_apply_original (x p : coreInteriorDomain f) :
   rw [OpenPartialHomeomorph.lift_openEmbedding_apply, OpenPartialHomeomorph.lift_openEmbedding_apply]
   rfl
 
-theorem cutCoreInteriorHalfChart_symm_original (x : coreInteriorDomain f) (z : CoreInteriorHalfSpace) :
+theorem cutCoreInteriorHalfChart_symm_original (x : coreInteriorDomain f) (z : (ModelProd (EuclideanSpace ℝ (Fin 2)) (EuclideanHalfSpace 1))) :
     (cutCoreInteriorHalfChart I hdim f x).symm z =
       coreInteriorInclusion f ((chartAt H x).symm
         ((coreInteriorModelDiffeomorph I hdim).symm
@@ -97,7 +95,7 @@ theorem cutCoreInteriorHalfChart_source_original (x : coreInteriorDomain f) :
   let D := coreInteriorModelDiffeomorph I hdim
   let e := ((chartAt H x).transHomeomorph D.toHomeomorph).lift_openEmbedding (isOpenEmbedding_coreInteriorInclusion f)
   ext z
-  change (z ∈ e.source ∧ e z ∈ ((OpenPartialHomeomorph.refl InteriorE2).prod
+  change (z ∈ e.source ∧ e z ∈ ((OpenPartialHomeomorph.refl (EuclideanSpace ℝ (Fin 2))).prod
     (halfSpaceInteriorChart ((e (coreInteriorInclusion f x)).2 - 1))).source) ↔ _
   constructor
   · rintro ⟨⟨p, hp, rfl⟩, hh⟩
@@ -117,7 +115,7 @@ theorem cutCoreInteriorHalfChart_source_original (x : coreInteriorDomain f) :
 
 theorem cutCoreInteriorHalfChart_target_original (x : coreInteriorDomain f) :
     (cutCoreInteriorHalfChart I hdim f x).target =
-      {z : CoreInteriorHalfSpace | 0 < z.2.val 0 ∧
+      {z : (ModelProd (EuclideanSpace ℝ (Fin 2)) (EuclideanHalfSpace 1)) | 0 < z.2.val 0 ∧
         (coreInteriorModelDiffeomorph I hdim).symm
           (z.1, z.2.val 0 + ((coreInteriorModelDiffeomorph I hdim (chartAt H x x)).2 - 1)) ∈
             (chartAt H x).target} := by
@@ -135,21 +133,21 @@ variable [IsManifold I ∞ M]
 
 theorem cutCoreInteriorHalfChart_symm_ambient_contMDiffOn (x : coreInteriorDomain f) :
     ContMDiffOn CoreInteriorBoundaryModel I ∞
-      (fun z : CoreInteriorHalfSpace => ((cutCoreInteriorHalfChart I hdim f x).symm z).val)
+      (fun z : (ModelProd (EuclideanSpace ℝ (Fin 2)) (EuclideanHalfSpace 1)) => ((cutCoreInteriorHalfChart I hdim f x).symm z).val)
       (cutCoreInteriorHalfChart I hdim f x).target := by
   let D := coreInteriorModelDiffeomorph I hdim
   let a := (D (chartAt H x x)).2 - 1
-  let ψ : CoreInteriorHalfSpace → H := fun z => D.symm (z.1, z.2.val 0 + a)
-  have hf : ContMDiff 𝓘(ℝ, InteriorE2 × EuclideanSpace ℝ (Fin 1)) (𝓡 2) ∞
-      (Prod.fst : InteriorE2 × EuclideanSpace ℝ (Fin 1) → InteriorE2) := contDiff_fst.contMDiff
-  have ht : ContMDiff 𝓘(ℝ, InteriorE2 × EuclideanSpace ℝ (Fin 1)) 𝓘(ℝ) ∞
-      (fun z : InteriorE2 × EuclideanSpace ℝ (Fin 1) => z.2 0) :=
+  let ψ : (ModelProd (EuclideanSpace ℝ (Fin 2)) (EuclideanHalfSpace 1)) → H := fun z => D.symm (z.1, z.2.val 0 + a)
+  have hf : ContMDiff 𝓘(ℝ, (EuclideanSpace ℝ (Fin 2)) × EuclideanSpace ℝ (Fin 1)) (𝓡 2) ∞
+      (Prod.fst : (EuclideanSpace ℝ (Fin 2)) × EuclideanSpace ℝ (Fin 1) → (EuclideanSpace ℝ (Fin 2))) := contDiff_fst.contMDiff
+  have ht : ContMDiff 𝓘(ℝ, (EuclideanSpace ℝ (Fin 2)) × EuclideanSpace ℝ (Fin 1)) 𝓘(ℝ) ∞
+      (fun z : (EuclideanSpace ℝ (Fin 2)) × EuclideanSpace ℝ (Fin 1) => z.2 0) :=
     ((PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 => ℝ)).contDiff.comp contDiff_snd).contMDiff
-  have hfst : ContMDiff CoreInteriorBoundaryModel (𝓡 2) ∞ (fun z : CoreInteriorHalfSpace => z.1) := hf.comp CoreInteriorBoundaryModel.contMDiff
-  have hheight : ContMDiff CoreInteriorBoundaryModel 𝓘(ℝ) ∞ (fun z : CoreInteriorHalfSpace => z.2.val 0) := ht.comp CoreInteriorBoundaryModel.contMDiff
+  have hfst : ContMDiff CoreInteriorBoundaryModel (𝓡 2) ∞ (fun z : (ModelProd (EuclideanSpace ℝ (Fin 2)) (EuclideanHalfSpace 1)) => z.1) := hf.comp CoreInteriorBoundaryModel.contMDiff
+  have hheight : ContMDiff CoreInteriorBoundaryModel 𝓘(ℝ) ∞ (fun z : (ModelProd (EuclideanSpace ℝ (Fin 2)) (EuclideanHalfSpace 1)) => z.2.val 0) := ht.comp CoreInteriorBoundaryModel.contMDiff
   have hψ : ContMDiff CoreInteriorBoundaryModel I ∞ ψ :=
     D.symm.contMDiff.comp (hfst.prodMk (hheight.add contMDiff_const))
-  have he : (fun z : CoreInteriorHalfSpace => ((cutCoreInteriorHalfChart I hdim f x).symm z).val) =
+  have he : (fun z : (ModelProd (EuclideanSpace ℝ (Fin 2)) (EuclideanHalfSpace 1)) => ((cutCoreInteriorHalfChart I hdim f x).symm z).val) =
       (fun z => ((chartAt H x).symm (ψ z)).val) := by
     funext z
     rw [cutCoreInteriorHalfChart_symm_original]
@@ -174,8 +172,8 @@ theorem cutCoreInteriorHalfChart_comp_contMDiffAt
     ContMDiffAt J CoreInteriorBoundaryModel ∞ (fun y => cutCoreInteriorHalfChart I hdim f x (F y)) p := by
   let D := coreInteriorModelDiffeomorph I hdim
   let a := (D (chartAt H x x)).2 - 1
-  let C : P → InteriorE2 × ℝ := fun y => D (chartAt H x.val (F y).val)
-  let G : P → CoreInteriorHalfSpace := fun y =>
+  let C : P → (EuclideanSpace ℝ (Fin 2)) × ℝ := fun y => D (chartAt H x.val (F y).val)
+  let G : P → (ModelProd (EuclideanSpace ℝ (Fin 2)) (EuclideanHalfSpace 1)) := fun y =>
     ((C y).1, halfSpaceInteriorChart a (C y).2)
   have hpin := hp
   rw [cutCoreInteriorHalfChart_source_original] at hpin
@@ -202,7 +200,7 @@ theorem cutCoreInteriorHalfChart_comp_contMDiffAt
   have hG : ContMDiffAt J CoreInteriorBoundaryModel ∞ G p := by
     apply contMDiffAt_iff_target.mpr
     refine ⟨hfst.continuousAt.prodMk hhalf.continuousAt, ?_⟩
-    change ContMDiffAt J 𝓘(ℝ, InteriorE2 × EuclideanSpace ℝ (Fin 1)) ∞
+    change ContMDiffAt J 𝓘(ℝ, (EuclideanSpace ℝ (Fin 2)) × EuclideanSpace ℝ (Fin 1)) ∞
       (fun y => ((C y).1,
         (halfSpaceInteriorChart a (C y).2).val)) p
     exact hfst.prodMk_space ((𝓡∂ 1).contMDiff.contMDiffAt.comp p hhalf)
