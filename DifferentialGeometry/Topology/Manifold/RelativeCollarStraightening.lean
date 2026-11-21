@@ -17,11 +17,6 @@ namespace DifferentialGeometry.Topology.Collar
 
 universe u
 
-private theorem halfSpaceOneLift_coordinate (t : ℝ) (ht : 0 ≤ t) :
-    (DifferentialGeometry.Topology.Manifold.halfSpaceOneLift t).1 0 = t := by
-  have h : (DifferentialGeometry.Topology.Manifold.halfSpaceOneLift t).1 0 = max t 0 := rfl
-  rw [h, max_eq_left ht]
-
 theorem collarImage_subset_of_supported_matching
     {S M : Type*} (c₀ c₁ : S × EuclideanHalfSpace 1 → M) (Φ : M → M) {δ : ℝ}
     (hinj : Function.Injective Φ)
@@ -49,7 +44,7 @@ theorem not_image_strip_subset_image_strip {S M : Type*}
       c '' {q : S × EuclideanHalfSpace 1 | q.2.1 0 < a}) := by
   intro hsub
   have hlift : (DifferentialGeometry.Topology.Manifold.halfSpaceOneLift a).1 0 < b := by
-    rw [halfSpaceOneLift_coordinate a ha.le]
+    rw [show (DifferentialGeometry.Topology.Manifold.halfSpaceOneLift a).1 0 = max a 0 from rfl, max_eq_left ha.le]
     exact hab
   have hmem : c (p, DifferentialGeometry.Topology.Manifold.halfSpaceOneLift a) ∈
       c '' {q : S × EuclideanHalfSpace 1 | q.2.1 0 < b} :=
@@ -60,7 +55,7 @@ theorem not_image_strip_subset_image_strip {S M : Type*}
     hinj hqb hlift hqeq
   have hcoord : q.2.1 0 = a := by
     rw [heq]
-    exact halfSpaceOneLift_coordinate a ha.le
+    exact by rw [show (DifferentialGeometry.Topology.Manifold.halfSpaceOneLift a).1 0 = max a 0 from rfl, max_eq_left ha.le]
   exact absurd hcoord (ne_of_lt hq)
 
 def BoundaryCollarStraightening (C : ℝ) : Prop :=
