@@ -128,33 +128,21 @@ private noncomputable def chartTwoCenterBump
     (g : EuclideanSpace ℝ (Fin n) → ℝ) : M → ℝ :=
   φ.source.indicator (g ∘ φ)
 
-private theorem chartTwoCenterBump_apply_of_mem
-    {φ : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))}
-    {g : EuclideanSpace ℝ (Fin n) → ℝ} {x : M} (hx : x ∈ φ.source) :
-    chartTwoCenterBump φ g x = g (φ x) :=
-  Set.indicator_of_mem hx _
-
-private theorem chartTwoCenterBump_apply_of_notMem
-    {φ : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))}
-    {g : EuclideanSpace ℝ (Fin n) → ℝ} {x : M} (hx : x ∉ φ.source) :
-    chartTwoCenterBump φ g x = 0 :=
-  Set.indicator_of_notMem hx _
-
 private theorem chartTwoCenterBump_symm_apply
     {φ : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))}
     {g : EuclideanSpace ℝ (Fin n) → ℝ} {y : EuclideanSpace ℝ (Fin n)}
     (hy : y ∈ φ.target) :
     chartTwoCenterBump φ g (φ.symm y) = g y := by
-  rw [chartTwoCenterBump_apply_of_mem (φ.map_target hy), φ.right_inv hy]
+  rw [chartTwoCenterBump, Set.indicator_of_mem (φ.map_target hy), Function.comp_apply, φ.right_inv hy]
 
 private theorem chartTwoCenterBump_pred_iff
     {φ : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))}
     {g : EuclideanSpace ℝ (Fin n) → ℝ} {P : ℝ → Prop} (hP : ¬ P 0) (x : M) :
     P (chartTwoCenterBump φ g x) ↔ x ∈ φ.source ∧ P (g (φ x)) := by
   by_cases hx : x ∈ φ.source
-  · rw [chartTwoCenterBump_apply_of_mem hx]
+  · rw [chartTwoCenterBump, Set.indicator_of_mem hx]
     exact ⟨fun h => ⟨hx, h⟩, fun h => h.2⟩
-  · rw [chartTwoCenterBump_apply_of_notMem hx]
+  · rw [chartTwoCenterBump, Set.indicator_of_notMem hx]
     exact ⟨fun h => absurd h hP, fun h => absurd h.1 hx⟩
 
 private theorem chartTwoCenterBump_support_subset
@@ -165,10 +153,10 @@ private theorem chartTwoCenterBump_support_subset
   intro x hx
   rw [Function.mem_support] at hx
   by_cases hxs : x ∈ φ.source
-  · rw [chartTwoCenterBump_apply_of_mem hxs] at hx
+  · rw [chartTwoCenterBump, Set.indicator_of_mem hxs] at hx
     by_contra hK
     exact hx (hzero _ fun hmem => hK ⟨φ x, hmem, φ.left_inv hxs⟩)
-  · exact absurd (chartTwoCenterBump_apply_of_notMem hxs) hx
+  · exact absurd (by rw [chartTwoCenterBump, Set.indicator_of_notMem hxs]) hx
 
 end NoChartedSpace
 
@@ -192,7 +180,7 @@ private theorem chartTwoCenterBump_contMDiff [T2Space M] [IsManifold (𝓡 n) �
   have hxs : x ∈ φ.source := hts hx
   have hev : chartTwoCenterBump φ g =ᶠ[𝓝 x] g ∘ φ := by
     filter_upwards [φ.open_source.mem_nhds hxs] with z hz
-    exact chartTwoCenterBump_apply_of_mem hz
+    exact Set.indicator_of_mem hz _
   refine ContMDiffAt.congr_of_eventuallyEq ?_ hev
   exact (hg.contMDiff.contMDiffAt.comp x
     ((contMDiffOn_of_mem_maximalAtlas (IsManifold.subset_maximalAtlas hφ)).contMDiffAt
@@ -369,9 +357,9 @@ theorem exists_chartDisks_and_separating_function (hn : 1 ≤ n) {U : Set M}
     linarith [hx₀.2, hx₁.2]
   · intro x
     by_cases hx : x ∈ φ.source
-    · rw [hf_def, chartTwoCenterBump_apply_of_mem hx]
+    · rw [hf_def, chartTwoCenterBump, Set.indicator_of_mem hx]
       exact hg_bounds (φ x)
-    · rw [hf_def, chartTwoCenterBump_apply_of_notMem hx]
+    · rw [hf_def, chartTwoCenterBump, Set.indicator_of_notMem hx]
       norm_num
   · ext x
     rw [mem_preimage, mem_Iic, hf_def,
