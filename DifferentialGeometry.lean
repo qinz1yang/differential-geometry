@@ -8353,8 +8353,6 @@ public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.LineSupp
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.SmoothDistanceLaplacian
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.SupportHessianOrder
 public import DifferentialGeometry.Geometry.Comparison.CalabiDistanceSupport
-public import DifferentialGeometry.Geometry.Comparison.CalibratedLine
-public import DifferentialGeometry.Geometry.Comparison.CalibratedRay
 public import DifferentialGeometry.Geometry.Comparison.CanonicalGermAngle
 public import DifferentialGeometry.Geometry.Comparison.CenteredPairedChart
 public import DifferentialGeometry.Geometry.Comparison.CheegerGromov.Limit.NonnegativeCurvatureLimit
@@ -8872,7 +8870,6 @@ public import DifferentialGeometry.Geometry.Comparison.PairedCorrection
 public import DifferentialGeometry.Geometry.Comparison.PairedDistanceLocalOpenness
 public import DifferentialGeometry.Geometry.Comparison.PairedDistanceOpenness
 public import DifferentialGeometry.Geometry.Comparison.PairedDistanceResidual
-public import DifferentialGeometry.Geometry.Comparison.ParallelLines
 public import DifferentialGeometry.Geometry.Comparison.PathLength
 public import DifferentialGeometry.Geometry.Comparison.PerimeterBudgetInteriorComparison
 public import DifferentialGeometry.Geometry.Comparison.PointOnSideModel
