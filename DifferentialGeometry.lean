@@ -1233,6 +1233,7 @@ public import DifferentialGeometry.Analysis.Convex.SupportGradient
 public import DifferentialGeometry.Analysis.Convex.SupportingHyperplane
 public import DifferentialGeometry.Analysis.Convex.Tensor02PositiveSemidefiniteCone
 public import DifferentialGeometry.Analysis.Convex.Tensor04SectionalNonnegativeCone
+public import DifferentialGeometry.Analysis.Convex.Tensor04SectionalNonnegativeCone.Defs
 public import DifferentialGeometry.Analysis.Convex.TriangleComplement
 public import DifferentialGeometry.Analysis.Convex.TwoSegmentGraph
 public import DifferentialGeometry.Analysis.Convex.UnitInterval
