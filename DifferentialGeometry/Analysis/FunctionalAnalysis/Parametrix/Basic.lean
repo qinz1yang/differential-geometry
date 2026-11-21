@@ -115,9 +115,6 @@ theorem lowerTime_pos {C K : ℝ} (hC : 0 ≤ C) (hK : 0 ≤ K) :
   rw [lowerTime]
   exact lt_min one_pos (pow_pos (one_div_pos.mpr hden) 2)
 
-theorem lowerTime_le_one (C K : ℝ) : lowerTime C K ≤ 1 :=
-  min_le_left _ _
-
 theorem lowerTime_small {C K τ : ℝ}
     (hC : 0 ≤ C) (hK : 0 ≤ K) (hτ : τ ≤ lowerTime C K) :
     C * (K * Real.sqrt τ) < (1 : ℝ) / 4 := by
