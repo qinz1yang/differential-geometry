@@ -1,0 +1,35 @@
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff.Defs
+import all Mathlib.Data.Nat.Find
+
+@[expose] public section
+
+noncomputable section
+
+open Set Filter
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+
+def SurgeryParamCompat (p : CutoffParameters) (θ : ℝ) : Prop :=
+  AntitoneOn p.neckRadius (Ici 0) ∧
+    ∀ x y : ℝ, 0 ≤ x → x ≤ y → y ≤ θ * x → p.delta x * p.neckRadius x ≤ p.neckRadius y
+
+def withRadii (p₀ : CutoffParameters) (δ ρ : ℝ → ℝ) (hδ0 : ∀ t, 0 < δ t)
+    (hδ1 : ∀ t, δ t < 1) (hρ : ∀ t, 0 < ρ t) : CutoffParameters :=
+  { p₀ with
+    delta := δ
+    neckRadius := ρ
+    delta_pos := fun t _ => hδ0 t
+    delta_lt_one := fun t _ => hδ1 t
+    neckRadius_pos := fun t _ => hρ t }
+
+def stepIndex (s : ℕ → ℝ) (hunb : ∀ t : ℝ, ∃ j, t ≤ s j) (t : ℝ) : ℕ :=
+  by classical exact Nat.find (hunb t)
+
+def CapBirthParamCompat (p : ℕ → CutoffParameters) (thr Qs Cb : ℕ → ℝ) : Prop :=
+  ∀ n, AntitoneOn (p n).delta (Ici 0) ∧ AntitoneOn (p n).neckRadius (Ici 0) ∧
+    (p n).recenterConstant * (p n).delta (max (thr n) 0) ≤ 1 / 2 ∧
+    2 * Qs n * ((p n).delta (max (thr n) 0) ^ 4 * (p n).neckRadius (max (thr n) 0) ^ 2) ≤ Cb n
+
+end DifferentialGeometry.RicciFlow.Surgery.Topology

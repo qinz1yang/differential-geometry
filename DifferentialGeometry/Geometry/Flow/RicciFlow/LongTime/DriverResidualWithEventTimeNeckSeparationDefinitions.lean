@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualEventTimeNeckDefinitions
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedCoreCeilings
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryParamCompat
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryParamCompat.Defs
 
 @[expose] public section
 

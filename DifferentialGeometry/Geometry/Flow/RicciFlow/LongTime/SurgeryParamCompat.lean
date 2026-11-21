@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryParamCompat.Defs
 public import DifferentialGeometry.Analysis.Asymptotics.EventualBounds
 public import DifferentialGeometry.Analysis.Real.Inequalities
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapBirthBudget
@@ -22,19 +23,6 @@ open scoped Manifold ContDiff Topology ENNReal NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-
-def SurgeryParamCompat (p : CutoffParameters) (θ : ℝ) : Prop :=
-  AntitoneOn p.neckRadius (Ici 0) ∧
-    ∀ x y : ℝ, 0 ≤ x → x ≤ y → y ≤ θ * x → p.delta x * p.neckRadius x ≤ p.neckRadius y
-
-def withRadii (p₀ : CutoffParameters) (δ ρ : ℝ → ℝ) (hδ0 : ∀ t, 0 < δ t)
-    (hδ1 : ∀ t, δ t < 1) (hρ : ∀ t, 0 < ρ t) : CutoffParameters :=
-  { p₀ with
-    delta := δ
-    neckRadius := ρ
-    delta_pos := fun t _ => hδ0 t
-    delta_lt_one := fun t _ => hδ1 t
-    neckRadius_pos := fun t _ => hρ t }
 
 theorem paramCompat_of_const (p : CutoffParameters) (θ : ℝ) {r : ℝ}
     (hρ : ∀ t, 0 ≤ t → p.neckRadius t = r) : SurgeryParamCompat p θ := by
@@ -69,9 +57,6 @@ theorem paramCompat_rescale {q : CutoffParameters} {θ : ℝ}
     have h := hq.2 (μ * x) (μ * y) (mul_nonneg hμ.le hx) (mul_le_mul_of_nonneg_left hxy hμ.le) hθx
     rw [← mul_div_assoc]
     exact div_le_div_of_nonneg_right h hs.le
-
-def stepIndex (s : ℕ → ℝ) (hunb : ∀ t : ℝ, ∃ j, t ≤ s j) (t : ℝ) : ℕ :=
-  by classical exact Nat.find (hunb t)
 
 theorem stepIndex_spec (s : ℕ → ℝ) (hunb : ∀ t : ℝ, ∃ j, t ≤ s j) (t : ℝ) :
     t ≤ s (stepIndex s hunb t) ∧ ∀ i < stepIndex s hunb t, s i < t := by
@@ -304,11 +289,6 @@ theorem not_windowDelta_without_ratio (p₀ : CutoffParameters) {d : ℝ} (hd0 :
     rw [h6, mul_inv, mul_assoc, inv_mul_cancel₀ hd2.ne', mul_one] at h
     have := (one_lt_inv₀ (pow_pos hd0 4)).mpr hd4
     linarith
-
-def CapBirthParamCompat (p : ℕ → CutoffParameters) (thr Qs Cb : ℕ → ℝ) : Prop :=
-  ∀ n, AntitoneOn (p n).delta (Ici 0) ∧ AntitoneOn (p n).neckRadius (Ici 0) ∧
-    (p n).recenterConstant * (p n).delta (max (thr n) 0) ≤ 1 / 2 ∧
-    2 * Qs n * ((p n).delta (max (thr n) 0) ^ 4 * (p n).neckRadius (max (thr n) 0) ^ 2) ≤ Cb n
 
 theorem exists_capBirthParamCompat (p₀ : CutoffParameters) {thr Qs Cb : ℕ → ℝ}
     (hQs : ∀ n, Qs n ≤ 0) (hCb : ∀ n, 0 ≤ Cb n) :

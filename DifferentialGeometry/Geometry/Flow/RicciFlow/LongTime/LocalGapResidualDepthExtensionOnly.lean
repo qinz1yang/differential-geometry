@@ -1,6 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryParamCompat
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryParamCompat.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaVolumeRescaling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedTermCeiling
 
 @[expose] public section
 

@@ -14746,6 +14746,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryGuard
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryNoShortcutBuffer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryNoShortcutDisjoint
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryParamCompat
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryParamCompat.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryParamCompatAccuracy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryParamCompatEstimates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryParameterObstructions
