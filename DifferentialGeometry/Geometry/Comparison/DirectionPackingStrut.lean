@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Comparison.GeodesicDirectionCurvature
+public import DifferentialGeometry.Geometry.Comparison.GermCurvatureIndependence
 public import DifferentialGeometry.Geometry.Comparison.StrutVertexStability
 
 @[expose] public section

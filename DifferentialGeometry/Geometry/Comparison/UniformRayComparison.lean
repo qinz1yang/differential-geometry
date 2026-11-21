@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 public import DifferentialGeometry.Analysis.Convex.HyperbolicSine
 public import DifferentialGeometry.Geometry.Comparison.EqualSideHalfAngle
-public import DifferentialGeometry.Geometry.Comparison.GeodesicDirectionCurvature
+public import DifferentialGeometry.Geometry.Comparison.GermCurvatureIndependence
 public import DifferentialGeometry.Geometry.Comparison.IntrinsicEightHingeComparison
 public import DifferentialGeometry.Geometry.Comparison.IntrinsicLocalComparison
 import all DifferentialGeometry.Geometry.Comparison.IntrinsicEightHingeComparison

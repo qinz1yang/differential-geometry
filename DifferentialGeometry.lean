@@ -8814,7 +8814,6 @@ public import DifferentialGeometry.Geometry.Comparison.FourPointMonotone
 public import DifferentialGeometry.Geometry.Comparison.FreezeScale
 public import DifferentialGeometry.Geometry.Comparison.Geodesic.DistanceBound
 public import DifferentialGeometry.Geometry.Comparison.GeodesicAngle
-public import DifferentialGeometry.Geometry.Comparison.GeodesicDirectionCurvature
 public import DifferentialGeometry.Geometry.Comparison.GeometricCradleStep
 public import DifferentialGeometry.Geometry.Comparison.GeometricCradleStepThreeFifths
 public import DifferentialGeometry.Geometry.Comparison.GeometricLimitNoncollapsing
@@ -8908,7 +8907,6 @@ public import DifferentialGeometry.Geometry.Comparison.LocalEuclideanStrut
 public import DifferentialGeometry.Geometry.Comparison.LocalGeodesicDirections
 public import DifferentialGeometry.Geometry.Comparison.LocalGermAngle
 public import DifferentialGeometry.Geometry.Comparison.LocalIntegerDimension
-public import DifferentialGeometry.Geometry.Comparison.LocalOneDimensionalClassification
 public import DifferentialGeometry.Geometry.Comparison.LocalPairedQualities
 public import DifferentialGeometry.Geometry.Comparison.LocalPolynomialPacking
 public import DifferentialGeometry.Geometry.Comparison.LocalRoughDimension
@@ -8963,7 +8961,6 @@ public import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.Curvatu
 public import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.ExponentialBallPartialDiffeomorph
 public import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.Intrinsic
 public import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.Smoothness
-public import DifferentialGeometry.Geometry.Comparison.OneDimensionalClassification
 public import DifferentialGeometry.Geometry.Comparison.OneDimensionalRank
 public import DifferentialGeometry.Geometry.Comparison.OneDimensionalRecognition
 public import DifferentialGeometry.Geometry.Comparison.OneDimensionalSegments
