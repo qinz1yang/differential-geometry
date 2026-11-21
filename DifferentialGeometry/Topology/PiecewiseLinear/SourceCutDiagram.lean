@@ -26,6 +26,7 @@ public import Mathlib.Topology.MetricSpace.Contracting
 public import Mathlib.Topology.NatEmbedding
 public import Mathlib.Topology.Separation.Connected
 public import DifferentialGeometry.Topology.PiecewiseLinear.DualCells
+public import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
 
 @[expose] public section
 
@@ -34,9 +35,6 @@ open Set Topology
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-
-abbrev SourceVertex (K : Geometry.SimplicialComplex ℝ E) :=
-  {v : E // ({v} : Finset E) ∈ K.faces}
 
 abbrev SourceEdge (K : Geometry.SimplicialComplex ℝ E) :=
   {e : Finset E // e ∈ K.faces ∧ e.card = 2}
@@ -48,15 +46,15 @@ abbrev SourceTetrahedron (K : Geometry.SimplicialComplex ℝ E) :=
   {t : Finset E // t ∈ K.faces ∧ t.card = 4}
 
 def sourceVertexOnEdge {K : Geometry.SimplicialComplex ℝ E}
-    (v : SourceVertex K) (e : SourceEdge K) : Prop :=
+    (v : SimplicialVertex K) (e : SourceEdge K) : Prop :=
   v.1 ∈ e.1
 
 def sourceVertexOnFace {K : Geometry.SimplicialComplex ℝ E}
-    (v : SourceVertex K) (s : SourceFace K) : Prop :=
+    (v : SimplicialVertex K) (s : SourceFace K) : Prop :=
   v.1 ∈ s.1
 
 def sourceVertexOnTetrahedron {K : Geometry.SimplicialComplex ℝ E}
-    (v : SourceVertex K) (t : SourceTetrahedron K) : Prop :=
+    (v : SimplicialVertex K) (t : SourceTetrahedron K) : Prop :=
   v.1 ∈ t.1
 
 def sourceEdgeOnFace {K : Geometry.SimplicialComplex ℝ E}
@@ -75,7 +73,7 @@ noncomputable def sourceNeighborhood
   (@derivedNeighborhood _ _ _ (Classical.decEq _) K L).space
 
 noncomputable def sourceDualCell
-    (K L : Geometry.SimplicialComplex ℝ E) (v : SourceVertex K) : Set E :=
+    (K L : Geometry.SimplicialComplex ℝ E) (v : SimplicialVertex K) : Set E :=
   (graphDualCell K L v.1).space
 
 noncomputable def sourceSplittingDisk
@@ -90,7 +88,7 @@ def sourceTetrahedronRemainder {K : Geometry.SimplicialComplex ℝ E} (N : Set E
   sourceFaceRemainder N t.1
 
 def sourcePatch (K L : Geometry.SimplicialComplex ℝ E) (N : Set E)
-    (t : SourceTetrahedron K) (v : SourceVertex K) : Set E :=
+    (t : SourceTetrahedron K) (v : SimplicialVertex K) : Set E :=
   sourceTetrahedronRemainder N t ∩ sourceDualCell K L v
 
 def sourceFaceEdgePoint {K : Geometry.SimplicialComplex ℝ E} (N : Set E)
@@ -98,7 +96,7 @@ def sourceFaceEdgePoint {K : Geometry.SimplicialComplex ℝ E} (N : Set E)
   frontier (sourceFaceRemainder N s.1) ∩ frontier (sourceSplittingDisk K e)
 
 def sourceVertexFaceTrace (K L : Geometry.SimplicialComplex ℝ E) (N : Set E)
-    (v : SourceVertex K) (s : SourceFace K) : Set E :=
+    (v : SimplicialVertex K) (s : SourceFace K) : Set E :=
   sourceDualCell K L v ∩ frontier (sourceFaceRemainder N s.1)
 
 def sourceTetrahedronEdgeTrace (K : Geometry.SimplicialComplex ℝ E) (N : Set E)
@@ -106,7 +104,7 @@ def sourceTetrahedronEdgeTrace (K : Geometry.SimplicialComplex ℝ E) (N : Set E
   sourceTetrahedronRemainder N t ∩ frontier (sourceSplittingDisk K e)
 
 def sourcePatchFrontier (K L : Geometry.SimplicialComplex ℝ E) (N : Set E)
-    (t : SourceTetrahedron K) (v : SourceVertex K) : Set E :=
+    (t : SourceTetrahedron K) (v : SimplicialVertex K) : Set E :=
   frontier (sourcePatch K L N t v)
 
 theorem sourceSimplexSpace_subset (s : Finset E) :
@@ -128,24 +126,24 @@ theorem sourceNeighborhood_subset (K L : Geometry.SimplicialComplex ℝ E) :
   @derivedNeighborhood_space_subset E _ _ (Classical.decEq _) K L
 
 theorem sourceDualCell_subset_neighborhood (K L : Geometry.SimplicialComplex ℝ E)
-    (v : SourceVertex K) :
+    (v : SimplicialVertex K) :
     sourceDualCell K L v ⊆ sourceNeighborhood K L :=
   graphDualCell_space_subset K L v.1
 
 theorem sourcePatch_subset_remainder (K L : Geometry.SimplicialComplex ℝ E) (N : Set E)
-    (t : SourceTetrahedron K) (v : SourceVertex K) :
+    (t : SourceTetrahedron K) (v : SimplicialVertex K) :
     sourcePatch K L N t v ⊆ sourceTetrahedronRemainder N t :=
   inter_subset_left
 
 theorem sourcePatch_subset_dualCell (K L : Geometry.SimplicialComplex ℝ E) (N : Set E)
-    (t : SourceTetrahedron K) (v : SourceVertex K) :
+    (t : SourceTetrahedron K) (v : SimplicialVertex K) :
     sourcePatch K L N t v ⊆ sourceDualCell K L v :=
   inter_subset_right
 
 open Classical in
 theorem sourceDualCell_inter_sourceDualCell
     (K L : Geometry.SimplicialComplex ℝ E) (hL : L.faces ⊆ K.faces)
-    (hcard : ∀ s ∈ L.faces, s.card ≤ 2) {v w : SourceVertex K}
+    (hcard : ∀ s ∈ L.faces, s.card ≤ 2) {v w : SimplicialVertex K}
     (hvw : v.1 ≠ w.1) (he : ({v.1, w.1} : Finset E) ∈ L.faces) :
     sourceDualCell K L ⟨v.1, v.2⟩ ∩ sourceDualCell K L ⟨w.1, w.2⟩ =
       sourceSplittingDisk K ⟨{v.1, w.1}, hL he, by simp [hvw]⟩ :=
@@ -154,7 +152,7 @@ theorem sourceDualCell_inter_sourceDualCell
 open Classical in
 theorem sourceDualCell_inter_sourceDualCell_eq_empty
     (K L : Geometry.SimplicialComplex ℝ E) (hL : L.faces ⊆ K.faces)
-    (hcard : ∀ s ∈ L.faces, s.card ≤ 2) {v w : SourceVertex K}
+    (hcard : ∀ s ∈ L.faces, s.card ≤ 2) {v w : SimplicialVertex K}
     (hvw : v.1 ≠ w.1) (hv : ({v.1} : Finset E) ∈ L.faces)
     (hw : ({w.1} : Finset E) ∈ L.faces)
     (he : ({v.1, w.1} : Finset E) ∉ L.faces) :
