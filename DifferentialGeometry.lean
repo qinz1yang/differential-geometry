@@ -20273,7 +20273,6 @@ public import DifferentialGeometry.Geometry.Metric.ScaleComparison
 public import DifferentialGeometry.Geometry.Metric.ScaleDistance
 public import DifferentialGeometry.Geometry.Metric.Scaling
 public import DifferentialGeometry.Geometry.Metric.Scaling.CarrierRescale
-public import DifferentialGeometry.Geometry.Metric.Scaling.CarrierRescaleApplications
 public import DifferentialGeometry.Geometry.Metric.Scaling.Defs
 public import DifferentialGeometry.Geometry.Metric.Scaling.EuclideanBalls
 public import DifferentialGeometry.Geometry.Metric.Scaling.LipschitzScale
@@ -20292,7 +20291,6 @@ public import DifferentialGeometry.Geometry.Metric.SectionalFromCurvatureBound
 public import DifferentialGeometry.Geometry.Metric.Segment
 public import DifferentialGeometry.Geometry.Metric.SegmentLog
 public import DifferentialGeometry.Geometry.Metric.SelectedZeroSupportRows
-public import DifferentialGeometry.Geometry.Metric.SelectedZeroSupportRowsApplications
 public import DifferentialGeometry.Geometry.Metric.SelfAdjointAssociated
 public import DifferentialGeometry.Geometry.Metric.SelfAdjointConjugate
 public import DifferentialGeometry.Geometry.Metric.SelfAdjointSubbundle
@@ -20399,7 +20397,6 @@ public import DifferentialGeometry.Geometry.Metric.StaticRequestTransport
 public import DifferentialGeometry.Geometry.Metric.StaticRequests
 public import DifferentialGeometry.Geometry.Metric.Subbundle
 public import DifferentialGeometry.Geometry.Metric.SupportComparisonLists
-public import DifferentialGeometry.Geometry.Metric.SupportComparisonListsApplications
 public import DifferentialGeometry.Geometry.Metric.SupportDomainBuffer
 public import DifferentialGeometry.Geometry.Metric.SupportScaleEstimates
 public import DifferentialGeometry.Geometry.Metric.SupportScalePacking
