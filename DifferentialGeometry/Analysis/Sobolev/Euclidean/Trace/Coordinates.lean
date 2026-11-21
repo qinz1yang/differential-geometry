@@ -158,13 +158,18 @@ theorem integral_weakGrad_snd_mul_add_eq_boundary_of_tendsto_disk
   let G' := fun p : ℝ × ℝ => hv.weakGrad (euclideanPlaneProdEquiv.symm p) 1
   have hfLip (n : ℕ) : LipschitzWith (K n * ‖euclideanPlaneProdEquiv.symm.toContinuousLinearMap‖₊)
       (f' n) := (hLip n).comp euclideanPlaneProdEquiv.symm.lipschitzWith
+  have hmp : MeasurePreserving euclideanPlaneProdEquiv.symm
+      (volume.restrict {p : ℝ × ℝ | p.1 ^ 2 + p.2 ^ 2 < 1})
+      (volume.restrict (Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) 1)) :=
+    MeasurePreserving.symm euclideanPlaneProdEquiv.toHomeomorph.toMeasurableEquiv
+      measurePreserving_euclideanPlaneProdEquiv_unit_ball
   have hv' : MemLp v' 2 (volume.restrict graphDisk) := by
     rw [graphDisk_eq_planarDisk]
-    exact hv.memLp.comp_measurePreserving measurePreserving_euclideanPlaneProdEquiv_symm_unit_disk
+    exact hv.memLp.comp_measurePreserving hmp
   have hG' : MemLp G' 2 (volume.restrict graphDisk) := by
     rw [graphDisk_eq_planarDisk]
     exact (hv.weakGrad_component_memLp 1).comp_measurePreserving
-      measurePreserving_euclideanPlaneProdEquiv_symm_unit_disk
+      hmp
   have hlim' : Tendsto (fun n => eLpNorm (fun p => f' n p - v' p) 2
       (volume.restrict graphDisk)) atTop (𝓝 0) := by
     rw [graphDisk_eq_planarDisk]
@@ -176,9 +181,9 @@ theorem integral_weakGrad_snd_mul_add_eq_boundary_of_tendsto_disk
       (volume.restrict graphDisk) := by
     rw [graphDisk_eq_planarDisk]
     have h := ((hf n).weakGrad_component_memLp 1).comp_measurePreserving
-      measurePreserving_euclideanPlaneProdEquiv_symm_unit_disk
+      hmp
     apply h.ae_eq
-    filter_upwards [measurePreserving_euclideanPlaneProdEquiv_symm_unit_disk.quasiMeasurePreserving.ae
+    filter_upwards [hmp.quasiMeasurePreserving.ae
       (hrep n)] with p hp
     exact hp.trans
       (fderiv_comp_euclideanPlaneProdEquiv_symm_snd (f n) p).symm

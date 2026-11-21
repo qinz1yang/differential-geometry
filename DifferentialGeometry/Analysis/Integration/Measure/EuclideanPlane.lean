@@ -63,13 +63,6 @@ theorem measurePreserving_euclideanPlaneProdEquiv_unit_ball :
   rw [euclideanPlaneProdEquiv_preimage_unit_disk] at h
   exact h
 
-theorem measurePreserving_euclideanPlaneProdEquiv_symm_unit_disk :
-    MeasurePreserving euclideanPlaneProdEquiv.symm
-      (volume.restrict {p : ℝ × ℝ | p.1 ^ 2 + p.2 ^ 2 < 1})
-      (volume.restrict (Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) 1)) :=
-  MeasurePreserving.symm euclideanPlaneProdEquiv.toHomeomorph.toMeasurableEquiv
-    measurePreserving_euclideanPlaneProdEquiv_unit_ball
-
 theorem fderiv_comp_euclideanPlaneProdEquiv_symm_snd
     (f : EuclideanSpace ℝ (Fin 2) → ℝ) (p : ℝ × ℝ) :
     fderiv ℝ (f ∘ euclideanPlaneProdEquiv.symm) p (0, 1) =
@@ -89,7 +82,9 @@ theorem eLpNorm_comp_euclideanPlaneProdEquiv_symm
     eLpNorm (f ∘ euclideanPlaneProdEquiv.symm) p
       (volume.restrict {q : ℝ × ℝ | q.1 ^ 2 + q.2 ^ 2 < 1}) =
       eLpNorm f p (volume.restrict (Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) 1)) :=
-  eLpNorm_comp_measurePreserving hf measurePreserving_euclideanPlaneProdEquiv_symm_unit_disk
+  eLpNorm_comp_measurePreserving hf
+    (MeasurePreserving.symm euclideanPlaneProdEquiv.toHomeomorph.toMeasurableEquiv
+      measurePreserving_euclideanPlaneProdEquiv_unit_ball)
 
 end DifferentialGeometry.Analysis
 
