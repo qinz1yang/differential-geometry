@@ -26365,7 +26365,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalArcBall
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalCircleCover
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalCircleEmbedding
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalCycles
-public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalJordan
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalSchoenflies
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalTorusSlope
 public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedra
