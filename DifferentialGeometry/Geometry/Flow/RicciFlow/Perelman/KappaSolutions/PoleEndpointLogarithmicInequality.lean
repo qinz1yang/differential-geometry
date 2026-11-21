@@ -855,26 +855,6 @@ local notation "Y" => poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsig
 local instance instMeasurableSpacePoleEndpointGradientBilinearConvergence : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 
-local instance PoleEndpointGradientBilinearConvergence.cotangentNormedAddCommGroup : NormedAddCommGroup (E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-local instance PoleEndpointGradientBilinearConvergence.cotangentNormedSpace : NormedSpace ℝ (E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-private local instance cotangentDualNormedAddCommGroupPoleEndpointGradientBilinearConvergence : NormedAddCommGroup ((E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance cotangentDualNormedSpacePoleEndpointGradientBilinearConvergence : NormedSpace ℝ ((E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-private local instance cotangentBilinearNormedAddCommGroupPoleEndpointGradientBilinearConvergence :
-    NormedAddCommGroup ((E →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance cotangentBilinearNormedSpacePoleEndpointGradientBilinearConvergence :
-    NormedSpace ℝ ((E →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
 namespace HalfLineMetricConvergenceData
 
 theorem integrable_and_tendsto_integral_poleEndpoint_redLength_gradient_bilinear
@@ -1084,26 +1064,6 @@ local notation "Y" => poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsig
 
 local instance instMeasurableSpacePoleEndpointLogarithmicResidualConvergence : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-
-private local instance cotangentNormedAddCommGroupPoleEndpointLogarithmicResidualConvergence : NormedAddCommGroup (E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance cotangentNormedSpacePoleEndpointLogarithmicResidualConvergence : NormedSpace ℝ (E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-private local instance cotangentDualNormedAddCommGroupPoleEndpointLogarithmicResidualConvergence : NormedAddCommGroup ((E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance cotangentDualNormedSpacePoleEndpointLogarithmicResidualConvergence : NormedSpace ℝ ((E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-private local instance cotangentBilinearNormedAddCommGroupPoleEndpointLogarithmicResidualConvergence :
-    NormedAddCommGroup ((E →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance cotangentBilinearNormedSpacePoleEndpointLogarithmicResidualConvergence :
-    NormedSpace ℝ ((E →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
 
 namespace HalfLineMetricConvergenceData
 
@@ -1428,33 +1388,6 @@ local notation "Y" => poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsig
 local instance instMeasurableSpacePoleEndpointLogarithmicLimit : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 
-private local instance cotangentNormedAddCommGroupPoleEndpointLogarithmicLimit : NormedAddCommGroup (E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance cotangentNormedSpacePoleEndpointLogarithmicLimit : NormedSpace ℝ (E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-private local instance cotangentDualNormedAddCommGroupPoleEndpointLogarithmicLimit : NormedAddCommGroup ((E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance cotangentDualNormedSpacePoleEndpointLogarithmicLimit : NormedSpace ℝ ((E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-private local instance cotangentBilinearNormedAddCommGroupPoleEndpointLogarithmicLimit :
-    NormedAddCommGroup ((E →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance cotangentBilinearNormedSpacePoleEndpointLogarithmicLimit :
-    NormedSpace ℝ ((E →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-private local instance spacetimeCotangentNormedAddCommGroupPoleEndpointLogarithmicLimit :
-    NormedAddCommGroup ((E × ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance spacetimeCotangentNormedSpacePoleEndpointLogarithmicLimit : NormedSpace ℝ ((E × ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
 namespace HalfLineMetricConvergenceData
 
 theorem integrable_and_integral_logarithmic_nonneg_of_eventually_nonneg_source_integral
@@ -1588,33 +1521,6 @@ local notation "Y" => poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsig
 
 local instance instMeasurableSpacePoleEndpointLogarithmicInequality : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-
-private local instance cotangentNormedAddCommGroupPoleEndpointLogarithmicInequality : NormedAddCommGroup (E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance cotangentNormedSpacePoleEndpointLogarithmicInequality : NormedSpace ℝ (E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-private local instance cotangentDualNormedAddCommGroupPoleEndpointLogarithmicInequality : NormedAddCommGroup ((E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance cotangentDualNormedSpacePoleEndpointLogarithmicInequality : NormedSpace ℝ ((E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-private local instance cotangentBilinearNormedAddCommGroupPoleEndpointLogarithmicInequality :
-    NormedAddCommGroup ((E →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance cotangentBilinearNormedSpacePoleEndpointLogarithmicInequality :
-    NormedSpace ℝ ((E →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-private local instance spacetimeCotangentNormedAddCommGroupPoleEndpointLogarithmicInequality :
-    NormedAddCommGroup ((E × ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance spacetimeCotangentNormedSpacePoleEndpointLogarithmicInequality : NormedSpace ℝ ((E × ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
 
 namespace HalfLineMetricConvergenceData
 
