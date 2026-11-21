@@ -13214,7 +13214,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HTraceBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HalfOpenIncomingSlabScalarBarrier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HamiltonIveyFirstExitExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HamiltonIveyInitialConsequences
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HamiltonIveyPinchingPropagation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HamiltonIveyPropagation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HamiltonIveyRescaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HamiltonIveySectionalPrefix
@@ -14520,7 +14519,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedInnerJ
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedInteriorStay
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedKappaNoncollapse
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedKappaVolumeBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedLocalSeeds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionChildBalls
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionCollarAdmissibility
@@ -16628,7 +16626,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jac
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.Derivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.EventBaseGaussianBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.GaussianBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.LocalRepresentation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.Monotonicity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.ReducedJacobianContinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.ShortTimeLimit
