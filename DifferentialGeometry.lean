@@ -11032,7 +11032,6 @@ public import DifferentialGeometry.Geometry.Fibration.StageChainDihedralInhabita
 public import DifferentialGeometry.Geometry.Fibration.StageChainE
 public import DifferentialGeometry.Geometry.Fibration.StageChainEReplacement
 public import DifferentialGeometry.Geometry.Fibration.StageChainERow
-public import DifferentialGeometry.Geometry.Fibration.StageChainERowInhabitant
 public import DifferentialGeometry.Geometry.Fibration.StageChainESmallBlock
 public import DifferentialGeometry.Geometry.Fibration.StageChainESmallBlockApplications
 public import DifferentialGeometry.Geometry.Fibration.StageChainEZeroBlock
