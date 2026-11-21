@@ -3075,12 +3075,9 @@ public import DifferentialGeometry.Analysis.ODE.Flow.Nonautonomous
 public import DifferentialGeometry.Analysis.ODE.Flow.ParamTangent
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.BoundaryFlow
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.CollarScaleEstimate
-public import DifferentialGeometry.Analysis.ODE.Flow.Planar.CompactComplexMultiplication
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.CompactFlowGerm
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.CompactLinearGerm
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.CompactPointMotion
-public import DifferentialGeometry.Analysis.ODE.Flow.Planar.CompactPositiveLinearGerm
-public import DifferentialGeometry.Analysis.ODE.Flow.Planar.CompactTriangularGerm
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantHalfSpaceExit
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantHalfSpaceFlow
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantHyperplaneFlow
