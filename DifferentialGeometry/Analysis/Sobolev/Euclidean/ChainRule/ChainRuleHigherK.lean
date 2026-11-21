@@ -36,11 +36,6 @@ lemma derivBoundMaxOne_ge_one {Ω Ω' : Set E}
     1 ≤ Φ.derivBoundMaxOne :=
   le_max_right _ _
 
-lemma deriv_bound_le_derivBoundMaxOne {Ω Ω' : Set E}
-    (Φ : SmoothDiffeoBounded d Ω Ω') :
-    Φ.derivBound ≤ Φ.derivBoundMaxOne :=
-  le_max_left _ _
-
 lemma norm_iteratedFDeriv_comp_toFun_le
     {Ω Ω' : Set E} (Φ : SmoothDiffeoBounded d Ω Ω')
     {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u)
@@ -66,7 +61,7 @@ lemma norm_iteratedFDeriv_comp_toFun_le
     intro i hi1 _hin
     have hbound := Φ.iter_deriv_bounded i x
     have hbnd' : ‖iteratedFDeriv ℝ i Φ.toFun x‖ ≤ D :=
-      hbound.trans Φ.deriv_bound_le_derivBoundMaxOne
+      hbound.trans (le_max_left _ _)
     rcases i with _ | i
     · exact (Nat.lt_irrefl 0 hi1).elim
     · have h_pow_mono : D ≤ D ^ (i + 1) := by
