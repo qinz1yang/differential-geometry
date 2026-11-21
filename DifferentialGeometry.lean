@@ -25918,8 +25918,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.Join
 public import DifferentialGeometry.Topology.PiecewiseLinear.JoinBall
 public import DifferentialGeometry.Topology.PiecewiseLinear.JoinInternal
 public import DifferentialGeometry.Topology.PiecewiseLinear.JoinInvariance
-public import DifferentialGeometry.Topology.PiecewiseLinear.JoinStandard
-public import DifferentialGeometry.Topology.PiecewiseLinear.JoinTransport
 public import DifferentialGeometry.Topology.PiecewiseLinear.JointCellMatching
 public import DifferentialGeometry.Topology.PiecewiseLinear.JordanDiskPasting
 public import DifferentialGeometry.Topology.PiecewiseLinear.JordanRelativeMatching
