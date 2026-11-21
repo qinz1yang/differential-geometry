@@ -6379,8 +6379,6 @@ public import DifferentialGeometry.Geometry.Collapse.Boundary.Dichotomy
 public import DifferentialGeometry.Geometry.Collapse.Boundary.HeightAlignment
 public import DifferentialGeometry.Geometry.Collapse.Boundary.Scale
 public import DifferentialGeometry.Geometry.Collapse.Boundary.Transport
-public import DifferentialGeometry.Geometry.Collapse.BoundaryAugmentedPlaneModelExistence
-public import DifferentialGeometry.Geometry.Collapse.BoundaryAugmentedPlaneModelExistenceFromCirclePlane
 public import DifferentialGeometry.Geometry.Collapse.BoundaryChainConditions
 public import DifferentialGeometry.Geometry.Collapse.BoundaryChainThresholdExistence
 public import DifferentialGeometry.Geometry.Collapse.BoundaryChainThresholdExistenceFromCirclePlane
