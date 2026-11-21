@@ -3183,11 +3183,7 @@ public import DifferentialGeometry.Analysis.ODE.Flow.Planar.SmoothGlobalFlow
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.SmoothLeftEdgeCoordinates
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.SquareBackwardCrossing
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.SquareExitTime
-public import DifferentialGeometry.Analysis.ODE.Flow.Planar.SquareFlowBoundary
-public import DifferentialGeometry.Analysis.ODE.Flow.Planar.SquareFlowBoundaryStrips
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.SquareFlowExit
-public import DifferentialGeometry.Analysis.ODE.Flow.Planar.SquareFlowReparametrization
-public import DifferentialGeometry.Analysis.ODE.Flow.Planar.SquareOrbitStrip
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.TransverseCoordinates
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.TransverseHittingTime
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.TrappedPlanarOrbit
