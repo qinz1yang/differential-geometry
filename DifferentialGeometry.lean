@@ -1374,7 +1374,6 @@ public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Restriction
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.ScalarOperator.Basic
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.ScalarOperator.Bernstein
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.ScalarOperator.CoefficientBounds
-public import DifferentialGeometry.Analysis.Elliptic.Euclidean.ScalarOperator.Gradient
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.SemilinearRegularity
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Supersolution
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.System.QuadraticRegularity
