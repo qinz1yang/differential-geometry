@@ -12,9 +12,9 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Collapse
-
 universe u
+
+namespace DifferentialGeometry.Geometry.Collapse
 
 theorem exists_graph_threshold_disj_of_closed_disj {K : ℕ} {A : ℝ → ℝ}
     (hclosed : ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < Riemannian.euclideanThreeUnitBallVolume ∧
@@ -50,5 +50,17 @@ theorem exists_graph_threshold_disj_of_closed_disj {K : ℕ} {A : ℝ → ℝ}
   · obtain ⟨⟨B⟩, hvol, hder⟩ := boundaryCollapseHypotheses_mono g K A (min_le_right wc wb) h
     obtain ⟨G, -, -⟩ := hb W g B hvol hder
     exact Or.inl ⟨G⟩
+
+end DifferentialGeometry.Geometry.Collapse
+
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+theorem closedCollapseHypotheses_mono_control {W : CompactCarrier.{u}}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {A A' : ℝ → ℝ} {w₀ : ℝ}
+    (hAA' : ∀ w, A w ≤ A' w) (h : closedCollapseHypotheses W g K A w₀) :
+    closedCollapseHypotheses W g K A' w₀ :=
+  ⟨h.1, h.2.1, Riemannian.curvatureDerivativesControlled_mono_control hAA' h.2.2⟩
 
 end DifferentialGeometry.Geometry.Collapse
