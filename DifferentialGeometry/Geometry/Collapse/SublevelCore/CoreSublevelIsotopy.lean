@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Boundary.SublevelMetric
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CollarCoreIsotopy
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointDistanceCoreApplications
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup

@@ -7719,7 +7719,6 @@ public import DifferentialGeometry.Geometry.Collapse.StrongEdgeFullCollarCoverAp
 public import DifferentialGeometry.Geometry.Collapse.StrongEdgeRiemannian
 public import DifferentialGeometry.Geometry.Collapse.StrongEdgeRiemannianApplications
 public import DifferentialGeometry.Geometry.Collapse.StrongEdgeTail
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CollarCoreIsotopy
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CoreSublevelIsotopy
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.DiscCoreRow
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.DiscCoreRowApplications
@@ -7728,7 +7727,6 @@ public import DifferentialGeometry.Geometry.Collapse.SublevelCore.FieldBandSmoot
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.FieldBandSmoothApplications
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.FieldBandVerticalChartApplications
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.FiniteCoreIsotopy
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.FiniteCoreIsotopyApplications
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.GradientBand
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.JointWitnessCompact
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.JointWitnessConeRadial
