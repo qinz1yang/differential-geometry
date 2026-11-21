@@ -8783,8 +8783,6 @@ public import DifferentialGeometry.Geometry.Comparison.LocalEuclideanStrut
 public import DifferentialGeometry.Geometry.Comparison.LocalGeodesicDirections
 public import DifferentialGeometry.Geometry.Comparison.LocalIntegerDimension
 public import DifferentialGeometry.Geometry.Comparison.LocalPairedQualities
-public import DifferentialGeometry.Geometry.Comparison.LocalPolynomialPacking
-public import DifferentialGeometry.Geometry.Comparison.LocalRoughDimension
 public import DifferentialGeometry.Geometry.Comparison.LocalSphericalDirections
 public import DifferentialGeometry.Geometry.Comparison.LocalTangentDimension
 public import DifferentialGeometry.Geometry.Comparison.LocalUniformStrutCharts
