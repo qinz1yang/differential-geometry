@@ -14987,7 +14987,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTime
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeFromSeparationAtRho
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeFromSlotsRecords
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeFromVanishingNeckRatio
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeOfCrossingEstimates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeSpine
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTraceWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformCapWindowScalarLowerBound
