@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.Terminal
+public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.Manifold
 
 @[expose] public section
 

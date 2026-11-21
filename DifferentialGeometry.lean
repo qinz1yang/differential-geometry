@@ -25543,6 +25543,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusTripleExterio
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusUnionTorus
 public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation
 public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.Homeomorph
+public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.Manifold
 public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.OpenEmbedding
 public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.OptimalMap
 public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.Perturbation.PiecewiseAffineLipschitz
@@ -25597,7 +25598,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.Arrangement
 public import DifferentialGeometry.Topology.PiecewiseLinear.ArrangementConstraints
 public import DifferentialGeometry.Topology.PiecewiseLinear.ArrangementGeneralPosition
 public import DifferentialGeometry.Topology.PiecewiseLinear.ArrangementGeneralPositionDimension
-public import DifferentialGeometry.Topology.PiecewiseLinear.Atlas.Compact
+public import DifferentialGeometry.Topology.PiecewiseLinear.Atlas.PL
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallChain
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallCyclePair
@@ -27322,7 +27323,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLAnnulusBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLAnnulusEnds
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLAnnulusReversal
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLApproximationInwardPush
-public import DifferentialGeometry.Topology.PiecewiseLinear.PLApproximationManifoldThree
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLApproximationOfOpen
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLArcChainUnion
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLBall
@@ -28144,7 +28144,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.TargetDiskCancellati
 public import DifferentialGeometry.Topology.PiecewiseLinear.TargetFirstDiskCancellation
 public import DifferentialGeometry.Topology.PiecewiseLinear.TargetRecognitionOfTiling
 public import DifferentialGeometry.Topology.PiecewiseLinear.TargetTubeMotion
-public import DifferentialGeometry.Topology.PiecewiseLinear.Terminal
 public import DifferentialGeometry.Topology.PiecewiseLinear.TerminalFaceBalls
 public import DifferentialGeometry.Topology.PiecewiseLinear.TetraCarriers
 public import DifferentialGeometry.Topology.PiecewiseLinear.TetraClaws
@@ -28160,7 +28159,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.TetrahedronDeletion
 public import DifferentialGeometry.Topology.PiecewiseLinear.TetrahedronPush
 public import DifferentialGeometry.Topology.PiecewiseLinear.TetrahedronStarComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.ThreeCrossingModel
-public import DifferentialGeometry.Topology.PiecewiseLinear.ThreeDimensionalChartGluing
 public import DifferentialGeometry.Topology.PiecewiseLinear.ThreeSurfaces
 public import DifferentialGeometry.Topology.PiecewiseLinear.ThroughTube
 public import DifferentialGeometry.Topology.PiecewiseLinear.ToleranceControl

@@ -1,9 +1,14 @@
+/-
+Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: DifferentialGeometry contributors
+-/
 module
 
 public import DifferentialGeometry.Topology.Manifold.PartialAtlas.Compact
-public import DifferentialGeometry.Topology.PiecewiseLinear.ThreeDimensionalChartGluing
+public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.Manifold
 
-@[expose] public section
+public section
 
 open Set Topology
 open scoped Manifold
@@ -26,7 +31,7 @@ theorem exists_atlasOn_univ_three :
   exact AtlasOn.nonempty_univ_of_chart_union (plGroupoid 3) (fun s x A => by
     have hU : IsOpen (⋃ y ∈ s, (chartAt (EuclideanSpace ℝ (Fin 3)) y).source) :=
       isOpen_biUnion fun y _ => (chartAt _ y).open_source
-    exact exists_atlasOn_union_three_of_metrizable hU
+    exact exists_atlasOn_union_of_plApproximation_of_metrizable plApproximation_three hU
       (chartAt (EuclideanSpace ℝ (Fin 3)) x).open_source A
       (AtlasOn.ofOpenPartialHomeomorph (chartAt (EuclideanSpace ℝ (Fin 3)) x)))
 

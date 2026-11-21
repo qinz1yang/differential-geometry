@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Existence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ExtinctionReconstruction
-public import DifferentialGeometry.Topology.PiecewiseLinear.PLApproximationManifoldThree
+public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.Manifold
 
 @[expose] public section
 

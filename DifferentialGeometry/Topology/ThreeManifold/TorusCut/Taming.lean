@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Homeomorph.ExtendNearIdentity
 public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.Homeomorph
-public import DifferentialGeometry.Topology.PiecewiseLinear.Atlas.Compact
+public import DifferentialGeometry.Topology.PiecewiseLinear.Atlas.PL
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTorusBicollar
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.CompressionTransport
 
