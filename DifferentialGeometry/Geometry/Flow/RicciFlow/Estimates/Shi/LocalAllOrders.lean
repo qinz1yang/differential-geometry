@@ -56,12 +56,6 @@ theorem shiAllOrdersBound_nonneg (d : ℕ) (T : Real) (eps : ℕ → Real) (m : 
     0 ≤ shiAllOrdersBound d T eps m :=
   le_trans zero_le_one (one_le_shiAllOrdersBound d T eps m)
 
-theorem shiAllOrdersBound_monotone (d : ℕ) (T : Real) (eps : ℕ → Real) :
-    Monotone (shiAllOrdersBound d T eps) := by
-  refine monotone_nat_of_le_succ fun m => ?_
-  rw [shiAllOrdersBound_succ]
-  exact le_max_left _ _
-
 def shiLocalFirstDerivativeConst (d : ℕ) (T R Clap Cconn : Real) : Real :=
   shiFirstDerivativeLocalConst d 32 T (3 * R / 4) R Clap Cconn (2 * Real.sqrt T)
 
