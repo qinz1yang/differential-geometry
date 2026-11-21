@@ -1527,7 +1527,6 @@ structure RadialComparisonBounds
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M] in
 lemma RadialVolumeComparisonBounds.radialC2
-    [RiemannianBundle (fun x : M => TangentSpace I x)]
     {g : SmoothRiemannianMetric I M} {p : M}
     {R b : ℝ}
     (domainRadius_le_expMapC2Radius : R ≤ expMapC2Radius (I := I) g p)
@@ -1539,7 +1538,6 @@ lemma RadialVolumeComparisonBounds.radialC2
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M] in
 lemma TwoSidedRadialVolumeComparisonBounds.radialC2
-    [RiemannianBundle (fun x : M => TangentSpace I x)]
     {g : SmoothRiemannianMetric I M} {p : M}
     {R b : ℝ}
     (domainRadius_le_expMapC2Radius : R ≤ expMapC2Radius (I := I) g p)
