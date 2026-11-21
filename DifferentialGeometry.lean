@@ -3570,7 +3570,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MaximalRegularit
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MixedTimeSpatialRegularity
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MixedWeakDerivative
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MovingMassTrace
-public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.NirenbergEnergy
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.NirenbergEstimate
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.PotentialCoefficientBounds
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.QuantitativeGradientSource
@@ -3603,7 +3602,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakDensityThird
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakDensityTimeDerivative
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakDensityTimeRegularity
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationChart
-public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationFixedMass
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationLocal
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationProduct
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationTimeTest
