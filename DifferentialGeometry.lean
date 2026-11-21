@@ -14399,17 +14399,14 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickJetsMai
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickJetsSeed
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitAtBasepoint
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitBasic
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCenterDefect
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCenterDeficit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCenterEinstein
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCenterExtraction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCenterGap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCenterGap.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCenterMain
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCenterRealized
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCenterSeed
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCenterSurvivor
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCenterTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCompactness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCurvature
