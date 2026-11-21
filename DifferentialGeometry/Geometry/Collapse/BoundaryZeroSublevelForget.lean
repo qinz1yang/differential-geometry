@@ -34,28 +34,4 @@ def BoundaryLocalChartFamilyWithZeroSublevelTypes.forgetZeroSublevelTypes
       Λz U₁ U₂ Ue₁ Ue₂ :=
   P.toLocalChartFamilyWithRankBoundOn
 
-theorem BoundaryLocalChartFamilyWithZeroSublevelTypes.forgetZeroSublevelTypes_eq
-    (P : BoundaryLocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
-      T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ oM) :
-    P.forgetZeroSublevelTypes = P.toLocalChartFamilyWithRankBoundOn :=
-  rfl
-
-theorem BoundaryLocalChartFamilyWithZeroSublevelTypes.forgetZeroSublevelTypes_zero
-    (P : BoundaryLocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
-      T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ oM) :
-    P.forgetZeroSublevelTypes.zero = P.zero :=
-  rfl
-
-theorem BoundaryLocalChartFamilyWithZeroSublevelTypes.forgetZeroSublevelTypes_edgeB
-    (P : BoundaryLocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
-      T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ oM) :
-    P.forgetZeroSublevelTypes.edgeB = P.edgeB :=
-  rfl
-
-theorem BoundaryLocalChartFamilyWithZeroSublevelTypes.forgetZeroSublevelTypes_edge
-    (P : BoundaryLocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
-      T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ oM) :
-    P.forgetZeroSublevelTypes.edge = P.edge :=
-  rfl
-
 end DifferentialGeometry.Geometry.Collapse
