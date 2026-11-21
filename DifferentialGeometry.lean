@@ -26380,7 +26380,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedra
 public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry.DisjointGeometricUnion
 public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry.EnclosingSimplex
 public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry.FinitePolyhedra
-public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry.PolyhedralIntersection
 public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry.SegmentThickening
 public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry.SimplexInequalities
 public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.CompatibleSimplicialImage
