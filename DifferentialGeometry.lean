@@ -431,7 +431,6 @@ public import DifferentialGeometry.Analysis.Calculus.Interpolation.FiniteTransla
 public import DifferentialGeometry.Analysis.Calculus.Interpolation.ForwardPhaseAnnulus
 public import DifferentialGeometry.Analysis.Calculus.Interpolation.HalfLineStretch
 public import DifferentialGeometry.Analysis.Calculus.Interpolation.InterpBall
-public import DifferentialGeometry.Analysis.Calculus.Interpolation.InterpIter
 public import DifferentialGeometry.Analysis.Calculus.Interpolation.Interpolation
 public import DifferentialGeometry.Analysis.Calculus.Interpolation.InterpolationIter
 public import DifferentialGeometry.Analysis.Calculus.Interpolation.IntervalInterpolation
