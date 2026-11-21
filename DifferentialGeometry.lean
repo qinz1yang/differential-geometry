@@ -14094,9 +14094,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNeckTr
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongStep
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongSupplyPack
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongSupplyPackMain
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongUniformClass
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongUniformClassDeep
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongUniformClassYoung
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongUniformCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongUniformCrossing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongUniformSupplies
