@@ -28504,6 +28504,7 @@ public import DifferentialGeometry.Topology.SphereSeparation.SourceCylinderSides
 public import DifferentialGeometry.Topology.SphereSeparation.SourceHeightCylinder
 public import DifferentialGeometry.Topology.SphereSeparation.SourceTheorems
 public import DifferentialGeometry.Topology.SphereSeparation.SpecializedDuality
+public import DifferentialGeometry.Topology.SphereSeparation.SpecializedDuality.Defs
 public import DifferentialGeometry.Topology.SphereSeparation.SphereCellularComparison
 public import DifferentialGeometry.Topology.SphereSeparation.SphereCohomology
 public import DifferentialGeometry.Topology.SphereSeparation.SphereComparison
