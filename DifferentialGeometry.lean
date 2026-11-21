@@ -562,7 +562,6 @@ public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.SpaceJet
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.TimeTower
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.UniformBound
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Weighted
-public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.WeightedDisplacement
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.WeightedSumBounds
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.WithinTower
 public import DifferentialGeometry.Analysis.Calculus.Jet.Composition
