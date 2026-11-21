@@ -244,12 +244,6 @@ def homeomorphOfBallImage
 
 end DifferentialGeometry.Topology.ConnectedSumQuotient
 
-namespace DifferentialGeometry.Topology
-
-abbrev QuotientTransport.E3 := EuclideanSpace ℝ (Fin 3)
-
-end DifferentialGeometry.Topology
-
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set Topology
