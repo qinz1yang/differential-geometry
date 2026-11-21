@@ -8902,7 +8902,6 @@ public import DifferentialGeometry.Geometry.Comparison.LocalUnitComparisonClassi
 public import DifferentialGeometry.Geometry.Comparison.LocalVolumeRescaledApplications
 public import DifferentialGeometry.Geometry.Comparison.LongShortMidpoint
 public import DifferentialGeometry.Geometry.Comparison.MaximalLowDimensionalProducts
-public import DifferentialGeometry.Geometry.Comparison.MaximalPairedChart
 public import DifferentialGeometry.Geometry.Comparison.MaximalPairedRank
 public import DifferentialGeometry.Geometry.Comparison.MeanValue
 public import DifferentialGeometry.Geometry.Comparison.MetricConvergence
@@ -8916,7 +8915,6 @@ public import DifferentialGeometry.Geometry.Comparison.ModelAngle
 public import DifferentialGeometry.Geometry.Comparison.ModelAngleContinuity
 public import DifferentialGeometry.Geometry.Comparison.ModelAngleFiniteDifference
 public import DifferentialGeometry.Geometry.Comparison.ModelAngleMonotone
-public import DifferentialGeometry.Geometry.Comparison.ModelAngleShortening
 public import DifferentialGeometry.Geometry.Comparison.ModelAngleStability
 public import DifferentialGeometry.Geometry.Comparison.ModelHalfAngleSine
 public import DifferentialGeometry.Geometry.Comparison.ModelSide
@@ -8946,7 +8944,6 @@ public import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.Curvatu
 public import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.ExponentialBallPartialDiffeomorph
 public import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.Intrinsic
 public import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.Smoothness
-public import DifferentialGeometry.Geometry.Comparison.OneDimensionalRank
 public import DifferentialGeometry.Geometry.Comparison.OneDimensionalRecognition
 public import DifferentialGeometry.Geometry.Comparison.OneDimensionalSegments
 public import DifferentialGeometry.Geometry.Comparison.OpenEmbeddingBallCapture

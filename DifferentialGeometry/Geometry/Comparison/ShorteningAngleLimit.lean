@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Topology.Order.LiminfLimsup
 public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.ShortenedAngleLimit
-public import DifferentialGeometry.Geometry.Comparison.ModelAngleShortening
+public import DifferentialGeometry.Geometry.Comparison.ModelHalfAngleSine
 
 @[expose] public section
 
