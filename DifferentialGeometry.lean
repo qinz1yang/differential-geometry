@@ -12474,7 +12474,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardPara
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTraceBarrier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTraceBootstrap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTraceCanonicalNeckChartAndDerivativeBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTraceConstruction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTraceCurvatureBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTraceCurvatureDichotomy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTraceCurvatureDichotomyNormalized
