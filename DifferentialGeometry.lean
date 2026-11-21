@@ -3630,7 +3630,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Hessi
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.PDE
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.PositiveDefinite.Basic
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Resolvent
-public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Schauder.HolderConvolution
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Schauder.SecondDerivative
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Schauder.ThirdDerivative
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Schauder.TimeDerivative
