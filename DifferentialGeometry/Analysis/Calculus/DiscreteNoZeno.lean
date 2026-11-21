@@ -12,8 +12,8 @@ set_option autoImplicit false
 
 namespace DifferentialGeometry
 
-theorem finite_setOf_time_le_of_volume_loss (t : ℕ → ℝ) (_ht : StrictMono t)
-    (f : ℕ → ℝ) (hf : ∀ n, 0 ≤ f n) {δ : ℝ} (hδ : 0 < δ)
+theorem finite_setOf_time_le_of_volume_loss (t : ℕ → ℝ) (f : ℕ → ℝ)
+    (hf : ∀ n, 0 ≤ f n) {δ : ℝ} (hδ : 0 < δ)
     (hstep : ∀ n, f (n + 1) + δ ≤ f n) :
     ∀ T : ℝ, {n : ℕ | t (n + 1) ≤ T}.Finite := by
   intro T
