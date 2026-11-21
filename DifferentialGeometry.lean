@@ -10049,6 +10049,7 @@ public import DifferentialGeometry.Geometry.Coordinates.Fields.Scalar
 public import DifferentialGeometry.Geometry.Coordinates.Fields.ScalarDifferentiability
 public import DifferentialGeometry.Geometry.Coordinates.Fields.Tensor
 public import DifferentialGeometry.Geometry.Coordinates.Fields.Vector
+public import DifferentialGeometry.Geometry.Coordinates.Fields.Vector.Defs
 public import DifferentialGeometry.Geometry.Coordinates.Frame.ChangeOfBasis
 public import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
 public import DifferentialGeometry.Geometry.Coordinates.Frame.ChartSource
