@@ -3749,7 +3749,6 @@ public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode
 public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.Basic
 public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.Endpoint
 public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.L2
-public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.Smoothing
 public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.WeightedMass
 public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Spectral.Plancherel
 public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Spectral.Synthesis
