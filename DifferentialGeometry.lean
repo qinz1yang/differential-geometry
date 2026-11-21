@@ -15870,7 +15870,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Re
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.SetLowerBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.SourceIntegralConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.UpperBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Segment.Convergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Segment.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Segment.Minimizer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Segment.Regularity
