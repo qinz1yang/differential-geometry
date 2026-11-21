@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabCanonicalScalarControlWithVariableThreshold
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateSliceDichotomyHamiltonIveyTwoSlab
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ShallowContracts
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -282,6 +283,15 @@ theorem ObservedHistory.backward_scalar_le_of_slice_dichotomy :
       _ CWP _ hRn0 hA'' hD' hQB₂ hCup hLc
       (by linarith only [hA'']) (by linarith only [hA'']) hD₂₂ hB3e hP1 hP3 xm hzτm hxτm
     exact (scalar_stage_eq i hτact τ xm x hxm).symm.trans_le h
+
+theorem boundedCurvatureAtDistance_of_shallowSliceCurvatureDichotomy_for_retainedCore :
+    ∃ η₃ Cup Lc : ℝ, 0 < η₃ ∧ 0 < Cup ∧ 0 < Lc ∧
+    ∀ (K : ℕ → RetainedCoreHistory.{u}) (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
+      (y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier) (R : ℕ → ℝ), (∀ n, 0 < R n) →
+      (∀ᶠ n in atTop, 1 ≤ R n) →
+      ObservedHistory.shallowSliceCurvatureDichotomy η₃ Lc (fun n => (K n).toHistory) σ y R →
+      ObservedHistory.ShallowBcadC (fun n => (K n).toHistory) σ y R :=
+  ObservedHistory.backward_scalar_le_of_slice_dichotomy.{u}
 
 theorem ObservedHistory.cap_window_dichotomy_of_late_comparison_data
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
