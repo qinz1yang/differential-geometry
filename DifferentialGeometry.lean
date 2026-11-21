@@ -16434,7 +16434,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jac
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.GaussianBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.Monotonicity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.ReducedJacobianContinuity
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.ShortTimeLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.StageMonotonicity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.PoleAvoidance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Realization
