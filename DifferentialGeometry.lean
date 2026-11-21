@@ -8246,6 +8246,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Ri
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.SliceExtraction
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.SliceLocalCompactness
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Subsequence
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Subsequence.Defs
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.SurfaceProduct
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.ThickLimitApproximation
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.PointedPinchingLimit
