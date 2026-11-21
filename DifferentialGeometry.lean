@@ -24181,6 +24181,7 @@ public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Compactn
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Composition
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Connected
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.CylinderBoundary
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Defs
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.DisjointUnion
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Exhaustion
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.FiniteJetRealization
