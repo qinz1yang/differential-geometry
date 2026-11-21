@@ -135,7 +135,6 @@ public import DifferentialGeometry.Analysis.Calculus.Complex.Mul
 public import DifferentialGeometry.Analysis.Calculus.Complex.ProductLift
 public import DifferentialGeometry.Analysis.Calculus.Complex.RadialExtension
 public import DifferentialGeometry.Analysis.Calculus.Complex.TubeLift
-public import DifferentialGeometry.Analysis.Calculus.Composition.SecondOrder
 public import DifferentialGeometry.Analysis.Calculus.Composition.VanishingHessian
 public import DifferentialGeometry.Analysis.Calculus.CompositionBounds
 public import DifferentialGeometry.Analysis.Calculus.Conformal.DistanceScaling
@@ -3625,7 +3624,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Euclidean.BallInterior.Low
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.BallInterior.Schauder
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Carleson.Rough
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Carleson.Weighted
-public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Composition
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Covering.Quantitative
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Cutoff.Basic
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Cutoff.ClassicalSchauder
@@ -3681,7 +3679,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatPotential.Ti
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatSemigroup.Schauder
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Holder.Jet
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Interpolation.BoundedJet
-public import DifferentialGeometry.Analysis.Parabolic.Euclidean.InvariantImage
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.InvariantSubmanifold
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.BasisPotential
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Carleson
@@ -3737,7 +3734,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Nondivergence.We
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.PeriodicJet
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.PeriodicPersistence
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Quasilinear.Flux
-public import DifferentialGeometry.Analysis.Parabolic.Euclidean.RetractionResidual
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Uniqueness
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.VectorNorm
 public import DifferentialGeometry.Analysis.Parabolic.ExteriorSelfAdjointEvolution
