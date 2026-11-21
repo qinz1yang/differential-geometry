@@ -49,11 +49,6 @@ theorem invSq_radius_mono (S : PreparedSpatialChain pBase C P g) {m M : ℕ} (h 
   inv_anti₀ (pow_pos (S.state M).radius_pos 2)
     (pow_le_pow_left₀ (S.state M).radius_pos.le (PreparedSpatialChain.state_radius_antitone S h) 2)
 
-theorem qcan_le_qcanSup (S : PreparedSpatialChain pBase C P g) {v : ℝ} {m : ℕ}
-    (hm : m ≤ ⌈v⌉₊) : (S.state m).prepared.qcan ≤ qcanSup S v :=
-  Finset.le_sup' (fun m => (S.state m).prepared.qcan)
-    (Finset.mem_range.mpr (Nat.lt_succ_of_le hm))
-
 theorem qcanSup_le_radius (S : PreparedSpatialChain pBase C P g) (v : ℝ) :
     qcanSup S v ≤ ((S.state ⌈v⌉₊).radius ^ 2)⁻¹ := by
   unfold qcanSup
@@ -74,7 +69,8 @@ theorem qcanSup_natCast_le_of_le_ceil (S : PreparedSpatialChain pBase C P g) {N 
     have h' := Finset.mem_range.mp hm
     rw [Nat.ceil_natCast] at h'
     omega
-  exact qcan_le_qcanSup S (hmN.trans h)
+  exact Finset.le_sup' (fun m => (S.state m).prepared.qcan)
+    (Finset.mem_range.mpr (Nat.lt_succ_of_le (hmN.trans h)))
 
 end Chain
 
@@ -131,7 +127,8 @@ theorem hQ_qcanBand (S : PreparedSpatialChain pBase C P g) (v : ℝ) (hv : 0 ≤
     ∃ m : ℕ, preparedSpatialHorizon m ≤ v ∧ v < (3 : ℝ) ^ m ∧
       (S.state m).prepared.qcan ≤ qcanBand S v :=
   ⟨bandIdx v, horizon_le_of_bandIdx hv, bandIdx_spec v,
-    qcan_le_qcanSup S (Nat.ceil_natCast _).ge⟩
+    Finset.le_sup' (fun m => (S.state m).prepared.qcan)
+      (Finset.mem_range.mpr (Nat.lt_succ_of_le (Nat.ceil_natCast _).ge))⟩
 
 theorem qcanBand_mono (S : PreparedSpatialChain pBase C P g) {v w : ℝ} (h : v ≤ w) :
     qcanBand S v ≤ qcanBand S w :=

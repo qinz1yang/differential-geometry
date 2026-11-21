@@ -42,15 +42,12 @@ def selT₀ (Θ : ℕ → ℝ) : ℕ → ℝ := ⇑(partialSups Θ)
 theorem selT₀_mono (Θ : ℕ → ℝ) : Monotone (selT₀ Θ) :=
   (partialSups Θ).monotone
 
-theorem le_selT₀ (Θ : ℕ → ℝ) (n : ℕ) : Θ n ≤ selT₀ Θ n :=
-  le_partialSups Θ n
-
 theorem common_T₀ (Θ₁ Θ₂ Θ₃ Θ₄ : ℕ → ℝ) :
     let T₀ := selT₀ (fun n => max (max (Θ₁ n) (Θ₂ n)) (max (Θ₃ n) (Θ₄ n)))
     Monotone T₀ ∧ (∀ n, Θ₁ n ≤ T₀ n) ∧ (∀ n, Θ₂ n ≤ T₀ n) ∧ (∀ n, Θ₃ n ≤ T₀ n) ∧
       ∀ n, Θ₄ n ≤ T₀ n := by
   intro T₀
-  have h := le_selT₀ (fun n => max (max (Θ₁ n) (Θ₂ n)) (max (Θ₃ n) (Θ₄ n)))
+  have h := le_partialSups (fun n => max (max (Θ₁ n) (Θ₂ n)) (max (Θ₃ n) (Θ₄ n)))
   refine ⟨selT₀_mono _, fun n => ?_, fun n => ?_, fun n => ?_, fun n => ?_⟩
   · exact (le_max_left _ _).trans ((le_max_left _ _).trans (h n))
   · exact (le_max_right _ _).trans ((le_max_left _ _).trans (h n))
