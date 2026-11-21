@@ -5,10 +5,159 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.CrossHalfPlaneSeparation
-public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedSurfaceArc
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleFourPoints
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossHalfPlaneRectangle
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellSurfaceTrace
+public import DifferentialGeometry.Topology.PiecewiseLinear.UpperLinkBoundary
 
 @[expose] public section
+
+section
+
+open Set
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+theorem crossHalfPlane_inter {i j : Fin 4} (hij : i ≠ j) :
+    crossHalfPlane i ∩ crossHalfPlane j = {p : (ℝ × ℝ) × ℝ | p.1 = 0} := by
+  ext p
+  constructor
+  · rintro ⟨⟨a, ha, hpa⟩, ⟨b, hb, hpb⟩⟩
+    have h := hpa.symm.trans hpb
+    have h1 := congrArg Prod.fst h
+    have h2 := congrArg Prod.snd h
+    have ha0 : a = 0 := by
+      rcases fourSpokeIndexCases i with rfl | rfl | rfl | rfl <;>
+        rcases fourSpokeIndexCases j with rfl | rfl | rfl | rfl <;>
+        try exact (hij rfl).elim
+      all_goals norm_num [fourSpokeModelLeaf] at h1 h2
+      all_goals linarith
+    change p.1 = 0
+    rw [hpa, ha0, zero_smul]
+  · intro hp
+    exact ⟨⟨0, le_rfl, by rw [zero_smul]; exact hp⟩,
+      ⟨0, le_rfl, by rw [zero_smul]; exact hp⟩⟩
+
+private def transverseCoordinate (i : Fin 4) (p : (ℝ × ℝ) × ℝ) : ℝ :=
+  match i with
+  | 0 => p.1.2
+  | 1 => -p.1.1
+  | 2 => -p.1.2
+  | 3 => p.1.1
+
+private theorem transverseCoordinate_zero_iff (i : Fin 4) (p : (ℝ × ℝ) × ℝ) :
+    transverseCoordinate i p = 0 ↔ p ∈ crossHalfPlane i ∪ crossHalfPlane (i + 2) := by
+  constructor
+  · intro hzero
+    let a : ℝ := (fourSpokeModelLeaf i).1 * p.1.1 + (fourSpokeModelLeaf i).2 * p.1.2
+    have hpa : p.1 = a • fourSpokeModelLeaf i := by
+      fin_cases i <;> apply Prod.ext <;>
+        norm_num [a, transverseCoordinate, Fin.reduceAdd, fourSpokeModelLeaf] at hzero ⊢ <;>
+        linarith
+    by_cases ha : 0 ≤ a
+    · exact Or.inl ⟨a, ha, hpa⟩
+    · have hneg : (-a) • fourSpokeModelLeaf (i + 2) = a • fourSpokeModelLeaf i := by
+        fin_cases i <;> ext <;> simp [fourSpokeModelLeaf]
+      exact Or.inr ⟨-a, neg_nonneg.mpr (not_le.mp ha).le, hpa.trans hneg.symm⟩
+  · rintro (⟨a, -, hpa⟩ | ⟨a, -, hpa⟩) <;>
+      simp only [transverseCoordinate, hpa] <;> fin_cases i <;> simp [fourSpokeModelLeaf]
+
+private theorem transverseCoordinate_nonneg (i : Fin 4) {p : (ℝ × ℝ) × ℝ}
+    (hp : p ∈ crossHalfPlane (i + 1)) : 0 ≤ transverseCoordinate i p := by
+  obtain ⟨a, ha, hpa⟩ := hp
+  simp only [transverseCoordinate, hpa]
+  fin_cases i <;> simpa [fourSpokeModelLeaf] using ha
+
+private theorem transverseCoordinate_nonpos (i : Fin 4) {p : (ℝ × ℝ) × ℝ}
+    (hp : p ∈ crossHalfPlane (i + 3)) : transverseCoordinate i p ≤ 0 := by
+  obtain ⟨a, ha, hpa⟩ := hp
+  simp only [transverseCoordinate, hpa]
+  fin_cases i <;> simpa [fourSpokeModelLeaf] using neg_nonpos.mpr ha
+
+theorem crossHalfPlane_separated (i : Fin 4) {U : Set ((ℝ × ℝ) × ℝ)}
+    (hU : U ⊆ (crossHalfPlane i ∪ crossHalfPlane (i + 2))ᶜ)
+    (hconn : IsPreconnected U)
+    (hpos : (U ∩ crossHalfPlane (i + 1)).Nonempty)
+    (hneg : (U ∩ crossHalfPlane (i + 3)).Nonempty) : False := by
+  have hcont : Continuous (transverseCoordinate i) := by
+    rcases fourSpokeIndexCases i with rfl | rfl | rfl | rfl <;>
+      unfold transverseCoordinate <;> fun_prop
+  have hzero : ∀ p ∈ U, transverseCoordinate i p ≠ 0 :=
+    fun p hp h => hU hp ((transverseCoordinate_zero_iff i p).mp h)
+  obtain ⟨p, hpU, hp⟩ := hpos
+  obtain ⟨q, hqU, hq⟩ := hneg
+  have hp0 : 0 < transverseCoordinate i p :=
+    lt_of_le_of_ne (transverseCoordinate_nonneg i hp) (hzero p hpU).symm
+  have hq0 : transverseCoordinate i q < 0 :=
+    lt_of_le_of_ne (transverseCoordinate_nonpos i hq) (hzero q hqU)
+  have h0 : (0 : ℝ) ∈ transverseCoordinate i '' U :=
+    (hconn.image (transverseCoordinate i) hcont.continuousOn).Icc_subset
+      (mem_image_of_mem _ hqU) (mem_image_of_mem _ hpU) ⟨hq0.le, hp0.le⟩
+  obtain ⟨z, hz, heq⟩ := h0
+  exact hzero z hz heq
+
+end DifferentialGeometry.Topology.PiecewiseLinear
+
+end
+
+section
+
+open Set
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+
+open Classical in
+theorem exists_parametrization_derivedNeighborhoodCellBase_inter
+    (K L : Geometry.SimplicialComplex ℝ E) [Finite L.faces]
+    (hL : IsCombinatorialManifoldWithBoundary 2 L) (hLK : L.faces ⊆ K.faces)
+    {s : Finset E} (hs : s ∈ (boundaryComplex 2 L).faces) {p q : E}
+    (hboundary : (derivedNeighborhoodCellBase K s).space ∩ (boundaryComplex 2 L).space =
+      {p, q}) :
+    ∃ γ : ℝ → E,
+      IsPLHomeomorphOn γ (Icc 0 1) ((derivedNeighborhoodCellBase K s).space ∩ L.space) ∧
+      γ 0 = p ∧ γ 1 = q := by
+  let _ : Finite (boundaryComplex 2 L).faces := (boundaryComplex_faces_finite 2 L).to_subtype
+  let A := derivedNeighborhoodCellBase L s
+  let _ : Finite A.faces := (upperLink_faces_finite _ _).to_subtype
+  have hA : IsPLBall 1 A.space := hL.isPLBall_derivedNeighborhoodCellBase hs
+  have hAb : (boundaryComplex 1 A).space = {p, q} := by
+    change (boundaryComplex 1 (derivedNeighborhoodCellBase L s)).space = _
+    rw [boundaryComplex_derivedNeighborhoodCellBase L hL hs]
+    rw [← derivedNeighborhoodCellBase_inter_subcomplex K (boundaryComplex 2 L)
+      ((boundaryComplex_faces_subset 2 L).trans hLK) hs]
+    exact hboundary
+  obtain ⟨γ, hγ, hγb⟩ :=
+    IsPLHomeomorphOn.exists_parametrization_Icc_boundaryComplex hA A
+      (isPolyhedron_space A).isPLHomeomorphOn_id
+  have h0 : (0 : ℝ) ∈ Icc (0 : ℝ) 1 := ⟨le_rfl, zero_le_one⟩
+  have h1 : (1 : ℝ) ∈ Icc (0 : ℝ) 1 := ⟨zero_le_one, le_rfl⟩
+  have hγ0 : γ 0 = p ∨ γ 0 = q := by
+    have h := (hγb 0 h0).mpr (Or.inl rfl)
+    change γ 0 ∈ (boundaryComplex 1 A).space at h
+    simpa only [hAb, mem_insert_iff, mem_singleton_iff] using h
+  have hγ1 : γ 1 = p ∨ γ 1 = q := by
+    have h := (hγb 1 h1).mpr (Or.inr rfl)
+    change γ 1 ∈ (boundaryComplex 1 A).space at h
+    simpa only [hAb, mem_insert_iff, mem_singleton_iff] using h
+  have hne : γ 0 ≠ γ 1 := fun h => zero_ne_one (hγ.bijOn.injOn h0 h1 h)
+  have hγ' : IsPLHomeomorphOn γ (Icc 0 1)
+      ((derivedNeighborhoodCellBase K s).space ∩ L.space) := by
+    rw [derivedNeighborhoodCellBase_inter_subcomplex K L hLK
+      (boundaryComplex_faces_subset 2 L hs)]
+    exact hγ
+  rcases hγ0 with hp | hq
+  · exact ⟨γ, hγ', hp, hγ1.resolve_left fun h => hne (hp.trans h.symm)⟩
+  · refine ⟨fun t => γ (1 - t), isPLHomeomorphOn_comp_one_sub hγ', ?_, ?_⟩
+    · simpa only [sub_zero] using hγ1.resolve_right fun h => hne (hq.trans h.symm)
+    · simpa only [sub_self] using hq
+
+end DifferentialGeometry.Topology.PiecewiseLinear
+
+end
+
+
 
 open Set
 
