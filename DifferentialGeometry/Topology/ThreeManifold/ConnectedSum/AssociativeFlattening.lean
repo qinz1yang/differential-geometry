@@ -908,9 +908,6 @@ private theorem inl_notMem_gChart_closedBall_of_notMem_chart
       boundaryAttachment.1.toHomeomorph hweq
   exact hq ⟨w, hw, congrArg Subtype.val hinj⟩
 
-private theorem ball_sphere_norm {z : AssociativeFlattening.E3} (hz : z ∈ sphere (0 : AssociativeFlattening.E3) 1) : ‖z‖ = 1 := by
-  simpa [mem_sphere, dist_zero_right] using hz
-
 private theorem chart_smul_sphere_notMem_chart_ball {M : Type*} [TopologicalSpace M]
     [ChartedSpace AssociativeFlattening.E3 M] (c : BallChart 3 (𝓡 3) M) {z : AssociativeFlattening.E3} (hz : z ∈ sphere (0 : AssociativeFlattening.E3) 1)
     {r : ℝ} (hr1 : 1 ≤ r) (hr2 : r ≤ 2) : c.chart (r • z) ∉ c.chart '' ball (0 : AssociativeFlattening.E3) 1 := by
@@ -918,18 +915,18 @@ private theorem chart_smul_sphere_notMem_chart_ball {M : Type*} [TopologicalSpac
   have hsrc : r • z ∈ c.chart.source := by
     refine mem_chart_source_of_norm_le_two c ?_
     rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (le_trans zero_le_one hr1),
-      ball_sphere_norm hz, mul_one]
+      (mem_sphere_zero_iff_norm).mp hz, mul_one]
     exact hr2
   have hzw : w = r • z :=
     c.chart.toPartialEquiv.injOn (c.ball_subset_source hw) hsrc hweq
   have hw1 : ‖w‖ < 1 := by simpa [mem_ball, dist_zero_right] using hw
   rw [hzw, norm_smul, Real.norm_eq_abs, abs_of_nonneg (le_trans zero_le_one hr1),
-    ball_sphere_norm hz, mul_one] at hw1
+    (mem_sphere_zero_iff_norm).mp hz, mul_one] at hw1
   linarith
 
 private theorem norm_radial_of_mem_sphere {z : AssociativeFlattening.E3} (hz : z ∈ sphere (0 : AssociativeFlattening.E3) 1) {r : ℝ}
     (hr0 : 0 ≤ r) : ‖r • z‖ = r := by
-  rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hr0, ball_sphere_norm hz, mul_one]
+  rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hr0, (mem_sphere_zero_iff_norm).mp hz, mul_one]
 
 private def chartClosedBallCompl (Y : ConnectedClosedOrientedManifold.{u} 3)
     (dY' : OrientedBallChart Y.toClosedOrientedManifold) : TopologicalSpace.Opens Y.Carrier :=
