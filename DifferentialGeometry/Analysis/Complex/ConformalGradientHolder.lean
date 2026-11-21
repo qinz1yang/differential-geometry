@@ -389,8 +389,6 @@ private theorem holderOn_recover_derivative
 
 section
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
-local instance instNormedAddCommGroupConformalGradientHolder : NormedAddCommGroup (V →L[ℝ] V →L[ℝ] ℝ) := inferInstance
-local instance instNormedSpaceConformalGradientHolder : NormedSpace ℝ (V →L[ℝ] V →L[ℝ] ℝ) := inferInstance
 
 theorem holderOnWith_fderivWithin_of_conformal_transverse
     {s : Set ℂ} (hs : Convex ℝ s) (hu : UniqueDiffOn ℝ s)
@@ -469,8 +467,6 @@ private theorem uniqueDiffOn_closure_of_open_convex {s : Set ℂ}
       (ho.subset_interior_iff.mpr subset_closure))
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
-local instance instNormedAddCommGroupConformalGradientHolder2 : NormedAddCommGroup (V →L[ℝ] V →L[ℝ] ℝ) := inferInstance
-local instance instNormedSpaceConformalGradientHolder2 : NormedSpace ℝ (V →L[ℝ] V →L[ℝ] ℝ) := inferInstance
 
 private theorem contDiffOn_closure_of_conformal_transverse
     {s : Set ℂ} (hs : Convex ℝ s) (ho : IsOpen s)

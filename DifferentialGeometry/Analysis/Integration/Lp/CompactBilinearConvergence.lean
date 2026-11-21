@@ -17,34 +17,10 @@ open scoped ENNReal Topology
 variable {P X : Type*} [TopologicalSpace P] [MeasurableSpace P] [BorelSpace P] [T2Space P]
   {μ : Measure P} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
-private local instance domainDualNormedAddCommGroup : NormedAddCommGroup (X →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance domainDualNormedSpace : NormedSpace ℝ (X →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-private local instance scalarBilinearNormedAddCommGroup : NormedAddCommGroup (X →L[ℝ] X →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance scalarBilinearNormedSpace : NormedSpace ℝ (X →L[ℝ] X →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
 section General
 
 variable {Y Z : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
   [NormedAddCommGroup Z] [NormedSpace ℝ Z]
-
-private local instance codomainMapNormedAddCommGroup : NormedAddCommGroup (Y →L[ℝ] Z) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance codomainMapNormedSpace : NormedSpace ℝ (Y →L[ℝ] Z) :=
-  ContinuousLinearMap.toNormedSpace
-
-private local instance bilinearMapNormedAddCommGroup : NormedAddCommGroup (X →L[ℝ] Y →L[ℝ] Z) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance bilinearMapNormedSpace : NormedSpace ℝ (X →L[ℝ] Y →L[ℝ] Z) :=
-  ContinuousLinearMap.toNormedSpace
 
 theorem integrableOn_bilinear_of_continuousOn_of_isCompact
     [SecondCountableTopologyEither P Z]

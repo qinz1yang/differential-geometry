@@ -17,18 +17,6 @@ open scoped ENNReal Topology
 variable {P X : Type*} [TopologicalSpace P] [MeasurableSpace P] [BorelSpace P] [T2Space P]
   {μ : Measure P} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
-private local instance dualNormedAddCommGroup : NormedAddCommGroup (X →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance dualNormedSpace : NormedSpace ℝ (X →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-private local instance bilinearNormedAddCommGroup : NormedAddCommGroup (X →L[ℝ] X →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance bilinearNormedSpace : NormedSpace ℝ (X →L[ℝ] X →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
 theorem tendsto_setIntegral_quadratic_of_tendstoUniformlyOn_of_isCompact
     {K : Set P} (hK : IsCompact K)
     (B : ℕ → P → X →L[ℝ] X →L[ℝ] ℝ) (B₀ : P → X →L[ℝ] X →L[ℝ] ℝ)
