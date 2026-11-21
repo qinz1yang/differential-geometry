@@ -1,6 +1,10 @@
 module
 
-public import DifferentialGeometry.Analysis.Spectral.Intrinsic.TensorHsInterpolationLimit
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.TensorHsInterpolationLimit.Defs
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
+public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Spectral.Plancherel
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Inclusion
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic.FractionalPower
 
 @[expose] public section
 

@@ -5418,6 +5418,7 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Regularity.ScalarEigenfunctionJets
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.UniformPerturbationRadius
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.TensorHsInterpolationLimit
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.TensorHsInterpolationLimit.Defs
 public import DifferentialGeometry.Analysis.Spectral.OperatorTrace
 public import DifferentialGeometry.Analysis.Spectral.RayleighContinuity
 public import DifferentialGeometry.Analysis.Spectral.Scalar.Compactness

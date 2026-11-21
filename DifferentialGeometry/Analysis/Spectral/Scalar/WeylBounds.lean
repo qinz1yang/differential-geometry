@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Counting.Diagonal
-public import DifferentialGeometry.Analysis.Spectral.Intrinsic.TensorHsInterpolationLimit
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.TensorHsInterpolationLimit.Defs
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.H2Pointwise
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.SmoothCompactSupportDense
 import all Mathlib.Algebra.CharZero.Defs

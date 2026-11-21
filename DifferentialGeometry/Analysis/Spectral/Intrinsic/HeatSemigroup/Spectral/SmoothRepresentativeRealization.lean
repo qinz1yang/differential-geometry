@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Garding.AllOrder
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Spectrum.GardingReduction
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Duhamel.Smoothing
-public import DifferentialGeometry.Analysis.Spectral.Intrinsic.TensorHsInterpolationLimit
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.TensorHsInterpolationLimit.Defs
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.SmoothCompleteness
 import all DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Spectral.Smoothing
 import all Mathlib.Algebra.Group.Basic
