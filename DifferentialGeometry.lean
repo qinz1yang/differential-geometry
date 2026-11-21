@@ -28593,7 +28593,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopCoreDefining
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopCoreFace
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopCorePairs
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopCornerBase
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopCornerIndependent
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopCornerSublevel
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopDefiningFamily
