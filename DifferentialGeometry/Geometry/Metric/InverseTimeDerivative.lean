@@ -30,13 +30,6 @@ private theorem matrixOperator_mul {ι : Type*} [Fintype ι] [DecidableEq ι]
   rw [Matrix.toLin'_mul]
   rfl
 
-private theorem matrixOperator_one {ι : Type*} [Fintype ι] [DecidableEq ι] :
-    matrixOperator (1 : Matrix ι ι ℝ) = 1 := by
-  ext v i
-  change Matrix.toLin' (1 : Matrix ι ι ℝ) v i = v i
-  rw [Matrix.toLin'_one]
-  rfl
-
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -65,8 +58,8 @@ theorem basisInvMetric_hasDerivWithinAt {ι : Type*} [Fintype ι]
   let U : ℝ → (((ι → ℝ) →L[ℝ] (ι → ℝ)))ˣ := fun r =>
     { val := C (A r)
       inv := C (B r)
-      val_inv := by rw [← matrixOperator_mul, hAB r, matrixOperator_one]
-      inv_val := by rw [← matrixOperator_mul, hBA r, matrixOperator_one] }
+      val_inv := by rw [← matrixOperator_mul, hAB r, show matrixOperator (1 : Matrix ι ι ℝ) = 1 from by ext v i; change Matrix.toLin' (1 : Matrix ι ι ℝ) v i = v i; rw [Matrix.toLin'_one]; rfl]
+      inv_val := by rw [← matrixOperator_mul, hBA r, show matrixOperator (1 : Matrix ι ι ℝ) = 1 from by ext v i; change Matrix.toLin' (1 : Matrix ι ι ℝ) v i = v i; rw [Matrix.toLin'_one]; rfl] }
   have hC : HasDerivWithinAt (fun r => C (A r)) (C G) J t :=
     C.toContinuousLinearMap.hasFDerivAt.comp_hasDerivWithinAt (f := A) t hA
   have hhC : HasDerivWithinAt (fun r => Ring.inverse (C (A r)))
