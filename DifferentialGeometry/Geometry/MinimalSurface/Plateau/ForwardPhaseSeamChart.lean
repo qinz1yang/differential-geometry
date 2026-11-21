@@ -10,7 +10,8 @@ public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import DifferentialGeometry.Analysis.Calculus.Interpolation.ForwardPhaseAnnulus
 public import DifferentialGeometry.Geometry.HarmonicMap.ConformalRank
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction
-public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CorneredNotTransverse
+public import DifferentialGeometry.Geometry.MinimalSurface.Boundary.ConormalTangentPlane
+public import DifferentialGeometry.Geometry.Manifold.PartialDiffeomorphBijective
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup

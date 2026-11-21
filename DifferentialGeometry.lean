@@ -18575,6 +18575,7 @@ public import DifferentialGeometry.Geometry.Manifold.MFDeriv.Sum
 public import DifferentialGeometry.Geometry.Manifold.Orientation.OrientedChart
 public import DifferentialGeometry.Geometry.Manifold.OrientedThreeStage.ComponentSimplyConnected
 public import DifferentialGeometry.Geometry.Manifold.OrientedThreeStage.Components
+public import DifferentialGeometry.Geometry.Manifold.PartialDiffeomorphBijective
 public import DifferentialGeometry.Geometry.Manifold.SliceInverseFunction
 public import DifferentialGeometry.Geometry.Manifold.SmoothEmbedding
 public import DifferentialGeometry.Geometry.Manifold.Sublevel

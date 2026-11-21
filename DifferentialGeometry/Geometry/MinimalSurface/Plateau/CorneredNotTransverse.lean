@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Manifold.PartialDiffeomorphBijective
 public import DifferentialGeometry.Geometry.MinimalSurface.Boundary.ConormalTangentPlane
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CorneredExchange
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CorneredSeamChart
@@ -54,15 +55,6 @@ theorem seam_tangent_eq_of_real {F₁ F₂ : ℂ → M} {S : Set ℂ} {a : ℝ} 
   have huniq : UniqueMDiffWithinAt 𝓘(ℝ, ℝ) (Icc (-a) a) (0 : ℝ) :=
     (uniqueDiffOn_Icc (by linarith) 0 ⟨by linarith, ha.le⟩).uniqueMDiffWithinAt
   have h := congrArg (fun L : ℝ →L[ℝ] E => L 1) (huniq.eq h₁ h₂')
-  exact h
-
-theorem bijective_fderiv_partialDiffeomorph
-    (χ : PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ ∞) {x : ℂ} (hx : x ∈ χ.source) :
-    Function.Bijective (fderiv ℝ (χ : ℂ → ℂ) x) := by
-  have h := ((χ.isLocalDiffeomorphAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ hx).mfderivToContinuousLinearEquiv
-    (by simp)).bijective
-  change Function.Bijective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (χ : ℂ → ℂ) x) at h
-  rw [mfderiv_eq_fderiv] at h
   exact h
 
 theorem bijective_of_injective {L : ℂ →L[ℝ] ℂ} (h : Function.Injective L) :
