@@ -9,9 +9,9 @@ set_option autoImplicit false
 noncomputable section
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle Manifold Filter Set
+open _root_.Bundle _root_.Manifold Filter Set
 open DifferentialGeometry.Geometry.Curvature
-open scoped Manifold ContDiff _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]

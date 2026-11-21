@@ -17,7 +17,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle Filter DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle Filter DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

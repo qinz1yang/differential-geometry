@@ -12,14 +12,14 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle Set
+open _root_.Bundle Set
 open DifferentialGeometry.Analysis.Convex
 open DifferentialGeometry.Analysis.InnerProductSpace
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.Dim3Reaction
 open DifferentialGeometry.Analysis.Parabolic
-open scoped _root_.Manifold ContDiff _root_.Topology RealInnerProductSpace BigOperators Matrix NNReal
+open scoped _root_.Manifold ContDiff _root_.Topology RealInnerProductSpace BigOperators _root_.Matrix NNReal
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]

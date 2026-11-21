@@ -19,10 +19,10 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Tensor.Coordinates
-open Bundle Manifold Filter Set
+open _root_.Bundle _root_.Manifold Filter Set
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Tensor.Multilinear
-open scoped Manifold ContDiff _root_.Topology BigOperators
+open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]

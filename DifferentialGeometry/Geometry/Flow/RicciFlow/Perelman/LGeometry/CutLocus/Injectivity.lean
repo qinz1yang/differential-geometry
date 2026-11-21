@@ -53,7 +53,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Bornology Bundle Filter Function Set
+open Bornology _root_.Bundle Filter Function Set
 open scoped ContDiff _root_.Manifold _root_.Topology
 
 open DifferentialGeometry.Geometry.Curvature

@@ -10,10 +10,10 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Entropy
 
-open Bundle Set _root_.MeasureTheory
+open _root_.Bundle Set _root_.MeasureTheory
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Tensor.Coordinates
-open scoped Manifold ContDiff _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

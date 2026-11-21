@@ -12,9 +12,9 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open Bundle Manifold DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle _root_.Manifold DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open scoped Manifold ContDiff BigOperators
+open scoped _root_.Manifold ContDiff BigOperators
 
 def polynomialArrayBound {ι σ : Type*} [Fintype ι] [Fintype σ]
     (P : ι → MvPolynomial σ ℝ) (C : σ → ℝ) : ℝ :=

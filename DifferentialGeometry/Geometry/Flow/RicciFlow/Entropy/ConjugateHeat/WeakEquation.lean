@@ -41,7 +41,7 @@ import all Mathlib.Topology.Neighborhoods
 
 noncomputable section
 namespace DifferentialGeometry.RicciFlow.Entropy
-open Bundle Set Filter _root_.MeasureTheory
+open _root_.Bundle Set Filter _root_.MeasureTheory
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Tensor.Coordinates
 open scoped _root_.Manifold ContDiff _root_.Topology

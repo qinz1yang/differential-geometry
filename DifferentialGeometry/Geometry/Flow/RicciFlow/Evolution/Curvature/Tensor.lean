@@ -11,7 +11,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle
+open _root_.Bundle
 open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle

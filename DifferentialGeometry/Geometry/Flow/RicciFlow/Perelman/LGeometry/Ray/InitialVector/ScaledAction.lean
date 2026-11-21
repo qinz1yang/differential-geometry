@@ -13,7 +13,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Bornology Bundle Set MeasureTheory
+open Bornology _root_.Bundle Set MeasureTheory
 open scoped ContDiff _root_.Manifold _root_.Topology
 
 open DifferentialGeometry.Geometry.Curvature

@@ -13,7 +13,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle Set
+open _root_.Bundle Set
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.InnerProductSpace
 open DifferentialGeometry.Geometry.Curvature

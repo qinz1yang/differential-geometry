@@ -10,9 +10,9 @@ namespace DifferentialGeometry.Analysis.Parabolic
 
 noncomputable section
 
-open Bundle Set
+open _root_.Bundle Set
 open DifferentialGeometry.Geometry.Curvature
-open scoped Manifold ContDiff RealInnerProductSpace
+open scoped _root_.Manifold ContDiff RealInnerProductSpace
 
 universe u uE uH uF
 

@@ -11,7 +11,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle CovariantDerivative Set
+open _root_.Bundle CovariantDerivative Set
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree

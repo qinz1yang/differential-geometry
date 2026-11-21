@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsin
 noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.FlowMetricBall
 
-open Bundle MeasureTheory Set
+open _root_.Bundle MeasureTheory Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open scoped ContDiff ENNReal _root_.Manifold _root_.Topology
 

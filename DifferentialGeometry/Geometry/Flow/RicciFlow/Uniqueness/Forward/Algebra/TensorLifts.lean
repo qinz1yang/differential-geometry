@@ -19,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.TensorMetric (raiseAt)
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open scoped _root_.Manifold ContDiff BigOperators _root_.Topology

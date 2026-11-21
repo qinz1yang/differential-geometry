@@ -21,7 +21,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle Filter Set
+open _root_.Bundle Filter Set
 open DifferentialGeometry.Analysis DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Tensor.Coordinates
@@ -144,7 +144,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle Filter Set MeasureTheory
+open _root_.Bundle Filter Set MeasureTheory
 open DifferentialGeometry.Analysis DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Tensor0SBundle
@@ -269,7 +269,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle Filter Set MeasureTheory
+open _root_.Bundle Filter Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Tensor0SBundle

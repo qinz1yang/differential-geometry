@@ -12,12 +12,12 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle Set
+open _root_.Bundle Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Analysis.Parabolic
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable [FiniteDimensional ℝ E]

@@ -10,10 +10,10 @@ namespace DifferentialGeometry.Analysis.Parabolic
 
 noncomputable section
 
-open Bundle Set Filter
+open _root_.Bundle Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open scoped Manifold ContDiff _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
 

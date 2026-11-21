@@ -332,7 +332,7 @@ end DifferentialGeometry.RicciFlow
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle Filter Set
+open _root_.Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator

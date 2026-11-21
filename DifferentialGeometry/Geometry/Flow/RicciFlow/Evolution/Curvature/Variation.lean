@@ -14,7 +14,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle DifferentialGeometry.Tensor0SBundle Set
+open _root_.Bundle DifferentialGeometry.Tensor0SBundle Set
 open DifferentialGeometry.Tensor.Coordinates
 open scoped _root_.Manifold ContDiff BigOperators _root_.Topology
 

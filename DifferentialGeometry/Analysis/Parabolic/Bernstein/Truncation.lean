@@ -19,8 +19,8 @@ noncomputable section
 
 namespace DifferentialGeometry.Analysis.Parabolic.BernsteinTower
 
-open Bundle Set
-open scoped Manifold ContDiff BigOperators
+open _root_.Bundle Set
+open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
@@ -194,8 +194,8 @@ end DifferentialGeometry.Analysis.Parabolic.BernsteinTower
 
 namespace DifferentialGeometry.Analysis.Parabolic.BernsteinTower
 
-open Bundle Set
-open scoped Manifold ContDiff BigOperators
+open _root_.Bundle Set
+open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]

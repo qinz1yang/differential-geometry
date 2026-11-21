@@ -12,7 +12,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 
 noncomputable section
 
-open scoped Manifold ContDiff ENNReal
+open scoped _root_.Manifold ContDiff ENNReal
 
 universe u uE uH
 

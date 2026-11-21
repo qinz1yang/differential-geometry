@@ -14,7 +14,7 @@ universe u uE uH
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle Filter Set
+open _root_.Bundle Filter Set
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Geometry.Riemannian
@@ -27,7 +27,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection (leviCivitaConnection)
 open DifferentialGeometry.Geometry.Operator
   (gradientFun gradientFun_const_smul laplacian laplacian_smul_at)
-open scoped _root_.Manifold ContDiff _root_.Topology Bundle
+open scoped _root_.Manifold ContDiff _root_.Topology _root_.Bundle
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]

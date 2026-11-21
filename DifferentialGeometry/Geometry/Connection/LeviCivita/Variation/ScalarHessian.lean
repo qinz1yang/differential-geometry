@@ -12,7 +12,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Connection
 
 open _root_.Bundle
-open scoped Manifold ContDiff BigOperators
+open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]

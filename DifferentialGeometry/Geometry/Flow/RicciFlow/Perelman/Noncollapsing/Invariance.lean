@@ -22,7 +22,7 @@ private theorem add_mem_Icc {a r x τ : Real}
 
 noncomputable section
 
-open Bundle MeasureTheory DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle MeasureTheory DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Measure
 open scoped _root_.Manifold ContDiff ENNReal
 

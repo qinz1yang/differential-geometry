@@ -12,9 +12,9 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open Bundle Manifold Filter DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle _root_.Manifold Filter DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
-open scoped Manifold ContDiff _root_.Topology BigOperators
+open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
 abbrev CurvatureJetPolynomialVariable (n N : ℕ) :=
   (Fin n × Fin n) ⊕ (Σ j : Fin (N + 1), Fin (4 + j.val) → Fin n)

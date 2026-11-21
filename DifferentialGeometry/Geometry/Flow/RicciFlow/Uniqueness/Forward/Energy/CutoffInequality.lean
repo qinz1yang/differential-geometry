@@ -16,7 +16,7 @@ open DifferentialGeometry.TensorMetric
   (metricDiffSq)
 
 open DifferentialGeometry.Tensor.Coordinates
-open Bundle _root_.Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle _root_.Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.L2

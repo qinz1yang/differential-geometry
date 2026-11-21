@@ -19,7 +19,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle Filter MeasureTheory Set
+open _root_.Bundle Filter MeasureTheory Set
 open scoped _root_.Manifold ContDiff Interval _root_.Topology
 open DifferentialGeometry.Analysis
 

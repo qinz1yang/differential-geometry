@@ -11,8 +11,8 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry.Curvature
-open Bundle
-open scoped Manifold ContDiff BigOperators
+open _root_.Bundle
+open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable [FiniteDimensional ℝ E] [CompleteSpace E]

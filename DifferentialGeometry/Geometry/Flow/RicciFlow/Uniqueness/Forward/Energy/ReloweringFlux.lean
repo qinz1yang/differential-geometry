@@ -12,7 +12,7 @@ namespace DifferentialGeometry.RicciFlow
 open DifferentialGeometry.TensorMetric
   (metricDiffSq metricDiffSq_def reLower)
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff
 

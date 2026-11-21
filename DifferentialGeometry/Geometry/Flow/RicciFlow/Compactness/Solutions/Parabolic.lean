@@ -14,7 +14,7 @@ universe u uE uH
 
 namespace DifferentialGeometry.CheegerGromovCompactness
 
-open Bundle DifferentialGeometry.Geometry.Curvature
+open _root_.Bundle DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow
 open scoped _root_.Manifold ContDiff
 

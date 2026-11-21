@@ -15,7 +15,7 @@ open DifferentialGeometry.Analysis.Parabolic
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Bundle Filter Function MeasureTheory Set
+open _root_.Bundle Filter Function MeasureTheory Set
 open scoped ContDiff _root_.Manifold _root_.Topology Interval
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev

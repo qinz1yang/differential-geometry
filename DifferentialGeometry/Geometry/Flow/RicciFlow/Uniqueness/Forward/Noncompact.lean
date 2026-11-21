@@ -17,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow
 open DifferentialGeometry.TensorMetric
   (metricDiffAt metricDiffAt_apply metricDiffSq metricDiffSq_def)
 
-open Bundle _root_.Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle _root_.Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
 open scoped _root_.Manifold _root_.Topology ContDiff BigOperators
 
 open DifferentialGeometry.Integral.Measure

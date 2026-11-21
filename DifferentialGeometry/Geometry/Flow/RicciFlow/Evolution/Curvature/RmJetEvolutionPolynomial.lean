@@ -12,7 +12,7 @@ noncomputable section
 universe u uE uH
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open Bundle _root_.Manifold Filter Set DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle _root_.Manifold Filter Set DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 

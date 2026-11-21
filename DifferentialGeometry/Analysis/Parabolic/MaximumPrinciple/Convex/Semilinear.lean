@@ -15,12 +15,12 @@ namespace DifferentialGeometry.Analysis.Parabolic
 
 noncomputable section
 
-open Bundle Set Filter
+open _root_.Bundle Set Filter
 open DifferentialGeometry.Analysis.Convex
 open DifferentialGeometry.Analysis.ODE
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open scoped Manifold ContDiff _root_.Topology RealInnerProductSpace NNReal
+open scoped _root_.Manifold ContDiff _root_.Topology RealInnerProductSpace NNReal
 
 universe u uE uH uF
 

@@ -25,10 +25,10 @@ universe u uE uH
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
-open Bundle Set DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle Set DifferentialGeometry.Tensor0SBundle
 
 open DifferentialGeometry.Analysis.Parabolic DifferentialGeometry.Analysis.Parabolic.BernsteinTower
-open scoped _root_.Manifold ContDiff BigOperators Bundle
+open scoped _root_.Manifold ContDiff BigOperators _root_.Bundle
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]

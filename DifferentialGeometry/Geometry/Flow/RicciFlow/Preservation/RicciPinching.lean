@@ -20,9 +20,9 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle
+open _root_.Bundle
 open DifferentialGeometry.Tensor0SBundle
-open scoped BigOperators Manifold ContDiff
+open scoped BigOperators _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]

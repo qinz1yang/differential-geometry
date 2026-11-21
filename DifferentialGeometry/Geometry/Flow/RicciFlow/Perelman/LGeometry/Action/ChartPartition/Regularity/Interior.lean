@@ -12,7 +12,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Bundle Filter Set
+open _root_.Bundle Filter Set
 open scoped ContDiff _root_.Manifold _root_.Topology
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
@@ -131,7 +131,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Analysis.Parabolic
 
-open Bundle Filter Set
+open _root_.Bundle Filter Set
 open scoped ContDiff _root_.Manifold _root_.Topology
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev

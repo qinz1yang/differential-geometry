@@ -11,10 +11,10 @@ noncomputable section
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-open Bundle Set
+open _root_.Bundle Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open scoped Manifold ContDiff _root_.Topology RealInnerProductSpace BigOperators
+open scoped _root_.Manifold ContDiff _root_.Topology RealInnerProductSpace BigOperators
 
 universe u uE uH uι
 

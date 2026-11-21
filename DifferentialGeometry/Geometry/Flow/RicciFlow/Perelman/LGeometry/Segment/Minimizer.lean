@@ -64,7 +64,7 @@ theorem isLSegmentMinimizer_squareRootReparametrization_iff
       exact lSegmentValue_eq_lRegularizedCostC1_of_contMDiffOn S hMet hSc T K a b ha hab
         hR hreg x y gamma hgamma hga hgb
 
-open scoped Bundle in
+open scoped _root_.Bundle in
 theorem exists_isLSegmentMinimizer_of_complete_bounded_curvature
     [NeZero (Module.finrank ℝ E)] [T2Space M]
     [T2Space (TangentBundle I M)] [SigmaCompactSpace M]

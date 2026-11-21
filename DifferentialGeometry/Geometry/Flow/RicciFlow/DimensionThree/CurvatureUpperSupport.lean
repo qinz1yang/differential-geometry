@@ -13,7 +13,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-open Bundle CovariantDerivative
+open _root_.Bundle CovariantDerivative
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff
@@ -50,7 +50,7 @@ end DifferentialGeometry.Analysis.Parabolic
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle CovariantDerivative Filter Set
+open _root_.Bundle CovariantDerivative Filter Set
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree

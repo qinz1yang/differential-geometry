@@ -16,8 +16,8 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle
-open scoped Manifold ContDiff BigOperators
+open _root_.Bundle
+open scoped _root_.Manifold ContDiff BigOperators
 
 section Barrier
 

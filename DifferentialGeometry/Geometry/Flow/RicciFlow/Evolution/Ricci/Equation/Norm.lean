@@ -18,8 +18,8 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle DifferentialGeometry.Tensor0SBundle
-open scoped Manifold ContDiff BigOperators
+open _root_.Bundle DifferentialGeometry.Tensor0SBundle
+open scoped _root_.Manifold ContDiff BigOperators
 
 open DifferentialGeometry.Tensor0SBundle (slot4ikjl fin4ikjl sumFin4Slot)
 

@@ -13,10 +13,10 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle Set _root_.Matrix
+open _root_.Bundle Set _root_.Matrix
 open DifferentialGeometry.Tensor.Coordinates DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
-open scoped Manifold ContDiff BigOperators
+open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]

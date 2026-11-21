@@ -15,7 +15,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open scoped BigOperators Matrix
+open scoped BigOperators _root_.Matrix
 
 variable {M : Type*}
 variable {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
@@ -981,8 +981,8 @@ theorem uhlenbeckCurvatureEvolutionInFrameOn_of_ricciFlow
 
 section SolutionFrame
 
-open Bundle
-open scoped Manifold ContDiff
+open _root_.Bundle
+open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
@@ -1094,7 +1094,7 @@ end DifferentialGeometry.RicciFlow
 
 namespace DifferentialGeometry.RicciFlow
 
-open scoped Matrix BigOperators
+open scoped _root_.Matrix BigOperators
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Dim3Reaction
 
 def uhlenbeckB (gInv : Fin 3 → Fin 3 → ℝ) (R : Fin 3 → Fin 3 → Fin 3 → Fin 3 → ℝ)

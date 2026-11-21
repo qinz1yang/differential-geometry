@@ -11,7 +11,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle
+open _root_.Bundle
 open DifferentialGeometry.Geometry.Curvature (RealTimeInterval laplacianAt)
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Tensor0SBundle

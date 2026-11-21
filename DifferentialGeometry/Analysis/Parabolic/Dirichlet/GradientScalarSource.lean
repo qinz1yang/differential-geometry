@@ -11,7 +11,7 @@ open scoped ENNReal NNReal
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open Bundle _root_.Manifold
+open _root_.Bundle _root_.Manifold
 open scoped ContDiff _root_.Manifold
 
 open DifferentialGeometry.Analysis.Laplacian

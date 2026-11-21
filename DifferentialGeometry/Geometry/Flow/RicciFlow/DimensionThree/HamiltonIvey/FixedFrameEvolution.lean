@@ -14,7 +14,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open scoped _root_.Manifold ContDiff BigOperators _root_.Topology
@@ -32,7 +32,7 @@ section FixedFrame
 
 open DifferentialGeometry.Dim3Reaction
 
-open scoped Matrix
+open scoped _root_.Matrix
 
 variable {x : M}
 

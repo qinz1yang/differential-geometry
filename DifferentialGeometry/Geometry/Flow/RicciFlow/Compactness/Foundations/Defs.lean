@@ -17,8 +17,8 @@ universe u uE uH
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
-open Bundle
-open scoped Manifold ContDiff Bundle
+open _root_.Bundle
+open scoped _root_.Manifold ContDiff _root_.Bundle
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]

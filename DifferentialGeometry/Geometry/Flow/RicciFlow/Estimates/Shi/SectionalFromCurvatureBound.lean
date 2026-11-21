@@ -16,9 +16,9 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle Set DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle Set DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Riemannian
-open scoped _root_.Manifold ContDiff _root_.Topology Bundle
+open scoped _root_.Manifold ContDiff _root_.Topology _root_.Bundle
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [CompleteSpace E]

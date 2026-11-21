@@ -14,7 +14,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Filter Function Set
-open scoped ContDiff Manifold _root_.Topology
+open scoped ContDiff _root_.Manifold _root_.Topology
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -202,7 +202,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 
 open Set Filter MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open scoped Manifold ContDiff _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

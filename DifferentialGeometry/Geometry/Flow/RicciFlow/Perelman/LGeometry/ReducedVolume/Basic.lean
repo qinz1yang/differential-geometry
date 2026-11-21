@@ -36,7 +36,7 @@ theorem redDensity_le_of_redLength_ge
 
 end DensityBound
 
-open Bundle Set
+open _root_.Bundle Set
 open scoped ContDiff _root_.Manifold _root_.Topology
 
 open DifferentialGeometry.Geometry.Curvature

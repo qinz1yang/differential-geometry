@@ -17,7 +17,7 @@ noncomputable section
 
 universe u uE uH
 
-open Bundle DifferentialGeometry.Tensor0SBundle MeasureTheory
+open _root_.Bundle DifferentialGeometry.Tensor0SBundle MeasureTheory
 open scoped _root_.Manifold ContDiff ENNReal
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]

@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
 
 noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
-open Bundle Filter Set
+open _root_.Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Riemannian.AlongCurve DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Riemannian.Variation
@@ -146,7 +146,7 @@ end
 
 noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
-open Bundle Set Filter
+open _root_.Bundle Set Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Riemannian.AlongCurve
 open scoped _root_.Manifold ContDiff _root_.Topology
@@ -222,7 +222,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Bundle Filter Set
+open _root_.Bundle Filter Set
 open scoped ContDiff _root_.Manifold _root_.Topology
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -609,7 +609,7 @@ end
 
 noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
-open Set Bundle Filter
+open Set _root_.Bundle Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Riemannian.AlongCurve DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open scoped _root_.Manifold ContDiff _root_.Topology

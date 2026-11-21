@@ -18,8 +18,8 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle Filter Set
-open scoped Manifold ContDiff _root_.Topology
+open _root_.Bundle Filter Set
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem

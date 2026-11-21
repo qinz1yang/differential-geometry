@@ -14,7 +14,7 @@ open _root_.Bundle
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.Coordinates
-open scoped Manifold ContDiff BigOperators
+open scoped _root_.Manifold ContDiff BigOperators
 
 section MetricFamilyDerivative
 

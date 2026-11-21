@@ -13,7 +13,7 @@ namespace DifferentialGeometry.CheegerGromovCompactness.PointedFlowData
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
-open Bundle
+open _root_.Bundle
 open scoped _root_.Manifold ContDiff
 
 universe u v uE uH uE' uH'

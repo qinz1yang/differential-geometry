@@ -14,7 +14,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle DifferentialGeometry.Tensor0SBundle MeasureTheory Set
+open _root_.Bundle DifferentialGeometry.Tensor0SBundle MeasureTheory Set
 open scoped _root_.Manifold ContDiff ENNReal
 
 universe u uE uH

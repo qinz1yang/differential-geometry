@@ -12,7 +12,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Set Bundle Filter MeasureTheory
+open Set _root_.Bundle Filter MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators

@@ -14,7 +14,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Bundle Filter Function _root_.Manifold MeasureTheory Set
+open _root_.Bundle Filter Function _root_.Manifold MeasureTheory Set
 open scoped ContDiff ENNReal _root_.Manifold NNReal _root_.Topology
 
 open DifferentialGeometry

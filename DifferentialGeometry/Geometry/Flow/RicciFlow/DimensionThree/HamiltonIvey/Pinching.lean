@@ -16,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.Geometry.Operator
-open Bundle Tensor0SBundle
+open _root_.Bundle Tensor0SBundle
 open Set
 open scoped _root_.Manifold ContDiff _root_.Topology
 

@@ -13,7 +13,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Bundle
+open _root_.Bundle
 open scoped _root_.Manifold ContDiff
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry

@@ -12,7 +12,7 @@ open scoped ENNReal Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
-open Bundle _root_.Manifold
+open _root_.Bundle _root_.Manifold
 open scoped ContDiff _root_.Manifold NNReal
 
 open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet

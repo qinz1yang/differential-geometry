@@ -32,7 +32,7 @@ set_option autoImplicit false
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle
+open _root_.Bundle
 open scoped _root_.Manifold ContDiff
 
 open DifferentialGeometry.Integral

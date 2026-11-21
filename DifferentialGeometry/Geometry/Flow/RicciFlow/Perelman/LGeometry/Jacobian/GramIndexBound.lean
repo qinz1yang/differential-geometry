@@ -11,7 +11,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Matrix
+open _root_.Matrix
 
 
 section SingleFlow

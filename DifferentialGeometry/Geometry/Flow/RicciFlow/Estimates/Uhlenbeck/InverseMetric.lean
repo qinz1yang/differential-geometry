@@ -19,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow
 
 open Set
 open DifferentialGeometry.Geometry.Curvature
-open scoped BigOperators _root_.Topology NNReal Manifold ContDiff Matrix
+open scoped BigOperators _root_.Topology NNReal _root_.Manifold ContDiff _root_.Matrix
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]

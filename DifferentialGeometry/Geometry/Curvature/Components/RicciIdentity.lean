@@ -17,7 +17,7 @@ open DifferentialGeometry.Geometry.Operator
 namespace DifferentialGeometry.Geometry.Curvature
 
 open _root_.Bundle DifferentialGeometry.Tensor0SBundle
-open scoped Manifold ContDiff BigOperators
+open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]

@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.FamilyLift
 
 noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
-open Set Bundle Filter
+open Set _root_.Bundle Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff _root_.Topology
 variable {A E F H G X Y : Type*}

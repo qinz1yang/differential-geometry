@@ -24,8 +24,8 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open Bundle Filter Set
-open scoped Bundle Manifold ContDiff _root_.Topology
+open _root_.Bundle Filter Set
+open scoped _root_.Bundle _root_.Manifold ContDiff _root_.Topology
 
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Riemannian.AlongCurve

@@ -10,7 +10,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle _root_.Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor.Coordinates
+open _root_.Bundle _root_.Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Integral.Measure
 open scoped _root_.Manifold _root_.Topology ContDiff
 

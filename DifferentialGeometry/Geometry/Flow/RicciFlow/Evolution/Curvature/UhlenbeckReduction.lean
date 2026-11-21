@@ -17,7 +17,7 @@ open scoped BigOperators
 
 section Solution
 
-open Bundle DifferentialGeometry.Tensor0SBundle Set
+open _root_.Bundle DifferentialGeometry.Tensor0SBundle Set
 open DifferentialGeometry.Tensor.Coordinates
 open scoped _root_.Manifold ContDiff _root_.Topology
 

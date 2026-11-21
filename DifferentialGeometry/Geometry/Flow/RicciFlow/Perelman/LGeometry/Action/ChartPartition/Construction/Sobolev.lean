@@ -10,10 +10,10 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Bundle Filter MeasureTheory Set
+open _root_.Bundle Filter MeasureTheory Set
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Geometry.Curvature
-open scoped Manifold ContDiff Interval
+open scoped _root_.Manifold ContDiff Interval
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
@@ -62,7 +62,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman
 open Filter MeasureTheory Set
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Geometry.Curvature
-open scoped Manifold ContDiff Interval
+open scoped _root_.Manifold ContDiff Interval
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]

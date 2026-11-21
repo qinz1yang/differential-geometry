@@ -16,7 +16,7 @@ section normedSpaceCompatibility
 attribute [-instance] InnerProductSpace.toNormedSpace
 
 open Set
-open scoped Manifold ContDiff _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -43,7 +43,7 @@ end normedSpaceCompatibility
 
 section
 
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]

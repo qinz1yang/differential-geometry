@@ -14,10 +14,10 @@ universe u uE uH
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle Filter _root_.Manifold Set
+open _root_.Bundle Filter _root_.Manifold Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
-open scoped ENNReal _root_.Manifold ContDiff _root_.Topology Bundle
+open scoped ENNReal _root_.Manifold ContDiff _root_.Topology _root_.Bundle
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]

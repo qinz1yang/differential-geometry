@@ -20,11 +20,11 @@ universe u uE uH
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle Filter Set DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle Filter Set DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Analysis.Parabolic
 
 open DifferentialGeometry.Geometry.Riemannian
-open scoped _root_.Manifold ContDiff _root_.Topology Bundle
+open scoped _root_.Manifold ContDiff _root_.Topology _root_.Bundle
 
 section LowerSupport
 

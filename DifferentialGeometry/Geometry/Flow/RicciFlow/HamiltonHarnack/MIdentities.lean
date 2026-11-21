@@ -14,11 +14,11 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle _root_.Manifold DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle _root_.Manifold DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Tensor.Coordinates
-open scoped Manifold ContDiff BigOperators
+open scoped _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]

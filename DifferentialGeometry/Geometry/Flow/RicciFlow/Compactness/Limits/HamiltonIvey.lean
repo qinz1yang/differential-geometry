@@ -18,7 +18,7 @@ universe u uE uH
 
 namespace DifferentialGeometry.CheegerGromovCompactness
 
-open Bundle Filter _root_.Topology
+open _root_.Bundle Filter _root_.Topology
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.RicciFlow

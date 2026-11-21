@@ -15,7 +15,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Connection
 
 open DifferentialGeometry.Tensor.Coordinates
-open scoped Manifold BigOperators
+open scoped _root_.Manifold BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable {H : Type*} [TopologicalSpace H]
@@ -81,7 +81,7 @@ open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-open scoped _root_.Topology Manifold ContDiff BigOperators
+open scoped _root_.Topology _root_.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable [FiniteDimensional ℝ E] [CompleteSpace E]

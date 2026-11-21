@@ -12,7 +12,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle Set Filter
+open _root_.Bundle Set Filter
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry
@@ -21,7 +21,7 @@ open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Tensor0SBundle
-open scoped Manifold ContDiff _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
 

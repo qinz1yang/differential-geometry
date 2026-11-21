@@ -1409,7 +1409,7 @@ theorem curvatureOperatorMatrixAt_pulledTensor_eq_original_moving
   simp [uhlenbeckMovingBasis_apply]
 
 omit [SigmaCompactSpace M] in
-open Bundle in
+open _root_.Bundle in
 theorem uhlenbeckEndomorphism_contMDiffOn
     [I.Boundaryless]
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)

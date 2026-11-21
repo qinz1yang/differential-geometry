@@ -11,7 +11,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow
 
 open Set DifferentialGeometry.Geometry.Curvature
-open scoped Manifold ContDiff NNReal _root_.Topology
+open scoped _root_.Manifold ContDiff NNReal _root_.Topology
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H]

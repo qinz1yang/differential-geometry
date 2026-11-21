@@ -16,8 +16,8 @@ namespace DifferentialGeometry.RicciFlow
 
 attribute [local instance] Fintype.ofFinite
 
-open Bundle Filter Set
-open scoped Manifold ContDiff _root_.Topology
+open _root_.Bundle Filter Set
+open scoped _root_.Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]

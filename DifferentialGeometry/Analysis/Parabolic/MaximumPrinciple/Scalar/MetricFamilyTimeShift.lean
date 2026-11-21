@@ -13,8 +13,8 @@ noncomputable section
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-open Bundle
-open scoped Manifold ContDiff BigOperators
+open _root_.Bundle
+open scoped _root_.Manifold ContDiff BigOperators
 
 section Geometry
 

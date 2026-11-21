@@ -22,7 +22,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.TensorMetric
   (metricDiffAt metricDiffAt_self metricDiffSq metricDiffSq_def traceNormSq_le)
 open DifferentialGeometry.Geometry.Curvature

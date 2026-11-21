@@ -19,9 +19,9 @@ universe u uE uH
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle Set DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle Set DifferentialGeometry.Tensor0SBundle
 
-open scoped _root_.Manifold ContDiff Bundle _root_.Topology
+open scoped _root_.Manifold ContDiff _root_.Bundle _root_.Topology
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [CompleteSpace E]

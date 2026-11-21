@@ -9,7 +9,7 @@ noncomputable section
 
 namespace DifferentialGeometry.CheegerGromovCompactness
 
-open Bundle
+open _root_.Bundle
 open scoped _root_.Manifold ContDiff
 
 open DifferentialGeometry.RicciFlow.Perelman (lVelocity)

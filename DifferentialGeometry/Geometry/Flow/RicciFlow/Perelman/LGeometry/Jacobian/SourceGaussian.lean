@@ -12,7 +12,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 
-open Bundle Matrix MeasureTheory
+open _root_.Bundle _root_.Matrix MeasureTheory
 open scoped ContDiff ENNReal _root_.Manifold RealInnerProductSpace
 
 open DifferentialGeometry.Analysis.Parabolic.Euclidean

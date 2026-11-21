@@ -22,7 +22,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle Set DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle Set DifferentialGeometry.Tensor0SBundle
 
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.CheegerGromovCompactness
@@ -319,7 +319,7 @@ end DifferentialGeometry.RicciFlow
 
 namespace DifferentialGeometry.RicciFlow
 
-open Bundle Set DifferentialGeometry.Tensor0SBundle
+open _root_.Bundle Set DifferentialGeometry.Tensor0SBundle
 
 open scoped _root_.Manifold ContDiff BigOperators
 
