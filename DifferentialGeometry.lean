@@ -14501,6 +14501,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SequentialIn
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SequentialRadiusSeparatedIncomingSlabScalarComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SetVolumeComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ShallowContracts
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ShallowContracts.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SharpEvent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ShiInitial
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ShiScale

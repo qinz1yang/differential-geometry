@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BackwardTraceScalarControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedOrCapWin
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaScalarWindow
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ShallowContracts
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ShallowContracts.Defs
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section

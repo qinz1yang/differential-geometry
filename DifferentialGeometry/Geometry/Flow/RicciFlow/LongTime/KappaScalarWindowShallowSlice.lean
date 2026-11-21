@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaScalarWindow
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ShallowContracts
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ShallowContracts.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
