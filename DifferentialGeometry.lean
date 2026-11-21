@@ -2424,7 +2424,6 @@ public import DifferentialGeometry.Analysis.Integration.Integral.ProductComparis
 public import DifferentialGeometry.Analysis.Integration.Integral.QuadraticComparison
 public import DifferentialGeometry.Analysis.Integration.Integral.QuadraticDerivative
 public import DifferentialGeometry.Analysis.Integration.Integral.Recovery
-public import DifferentialGeometry.Analysis.Integration.Integral.RegionBetween
 public import DifferentialGeometry.Analysis.Integration.Integral.Resolvent
 public import DifferentialGeometry.Analysis.Integration.Integral.Selection
 public import DifferentialGeometry.Analysis.Integration.Integral.SmallBalls
