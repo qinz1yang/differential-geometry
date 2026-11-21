@@ -364,7 +364,7 @@ private theorem constancy_mollified_functional_l1_bounded
       (∀ q : ℕ, TendstoUniformly (fun k x ↦ iteratedFDeriv ℝ q (a k) x)
         (fun x ↦ iteratedFDeriv ℝ q b x) atTop) →
       Tendsto (fun k ↦ u (a k)) atTop (nhds (u b)))
-    (x0 : EuclideanSpace ℝ (Fin n)) (rho eps : ℝ) (_hrho : 0 < rho) (_heps : 0 < eps)
+    (x0 : EuclideanSpace ℝ (Fin n)) (rho eps : ℝ)
     (hU : closedBall x0 (rho + eps) ⊆ U) (phi : EuclideanSpace ℝ (Fin n) → ℝ)
     (hphi : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) phi) (hphic : HasCompactSupport phi)
     (hphis : tsupport phi ⊆ closedBall 0 eps)
@@ -696,7 +696,7 @@ private theorem constancy_mollified_density_const
       ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) a → HasCompactSupport a →
       tsupport a ⊆ U → ∀ j : Fin n,
         u (fun x ↦ fderiv ℝ a x (EuclideanSpace.single j (1 : ℝ))) = 0)
-    (x0 : EuclideanSpace ℝ (Fin n)) (rho eps : ℝ) (hrho : 0 < rho) (_heps : 0 < eps)
+    (x0 : EuclideanSpace ℝ (Fin n)) (rho eps : ℝ) (hrho : 0 < rho)
     (hU : closedBall x0 (rho + eps) ⊆ U)
     (phi : EuclideanSpace ℝ (Fin n) → ℝ)
     (hphi : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) phi) (hphic : HasCompactSupport phi)
@@ -732,7 +732,7 @@ private theorem constancy_local_of_mollified_const
       (∀ q : ℕ, TendstoUniformly (fun k x ↦ iteratedFDeriv ℝ q (a k) x)
         (fun x ↦ iteratedFDeriv ℝ q b x) atTop) →
       Tendsto (fun k ↦ u (a k)) atTop (nhds (u b)))
-    (x0 : EuclideanSpace ℝ (Fin n)) (rho R : ℝ) (_hrho : 0 < rho)
+    (x0 : EuclideanSpace ℝ (Fin n)) (rho R : ℝ)
     (hRU : closedBall x0 R ⊆ U)
     (psi : ℕ → EuclideanSpace ℝ (Fin n) → ℝ) (r : ℕ → ℝ)
     (hpsic : ∀ k, Continuous (psi k)) (hpsis : ∀ k, tsupport (psi k) ⊆ closedBall 0 (r k))
@@ -1161,7 +1161,7 @@ private theorem constancy_local_on_balls
     intro k
     have hball : closedBall x0 (rho + eps k) ⊆ U := (closedBall_subset_closedBall (hepsR k)).trans hKU
     obtain ⟨hFadd, hFsmul, C, hFC⟩ := constancy_mollified_functional_l1_bounded (m + 1)
-      U u hadd hsmul hC x0 rho (eps k) hrho (heps k) hball (psi k) (hpsis k) (hpsic k) (hpsit k)
+      U u hadd hsmul hC x0 rho (eps k) hball (psi k) (hpsis k) (hpsic k) (hpsit k)
       (constancy_mollifier_iteratedFDeriv_norm_le_integral (m + 1) (psi k) (hpsis k) (hpsic k))
     have : IsFiniteMeasure (volume.restrict (ball x0 rho)) :=
       isFiniteMeasure_restrict.mpr measure_ball_lt_top.ne
@@ -1170,11 +1170,11 @@ private theorem constancy_local_on_balls
       (fun f ↦ u (convolution (psi k) ((ball x0 rho).indicator f)
         (ContinuousLinearMap.lsmul ℝ ℝ) volume))
       C hFadd hFsmul hFC
-    exact constancy_mollified_density_const (m + 1) U u hD x0 rho (eps k) hrho (heps k) hball
+    exact constancy_mollified_density_const (m + 1) U u hD x0 rho (eps k) hrho hball
       (psi k) (hpsis k) (hpsic k) (hpsit k) theta htheta hthetaM hthetaF
   choose c hc using hck
   have hrOutlim : Tendsto (fun k ↦ (phi k).rOut) atTop (nhds 0) := hepslim
-  obtain ⟨c0, hc0⟩ := constancy_local_of_mollified_const (m + 1) U u hC x0 rho R hrho hKU
+  obtain ⟨c0, hc0⟩ := constancy_local_of_mollified_const (m + 1) U u hC x0 rho R hKU
     psi eps hpsicont hpsit (fun k ↦ (heps k).le) hepsR
     (fun b hb hbc q ↦ ContDiffBump.tendstoUniformly_iteratedFDeriv_normed_convolution
       (μ := volume) hrOutlim hbc q (hb.of_le (mod_cast le_top)) q le_rfl)
@@ -1291,7 +1291,7 @@ theorem TestFormOn.exists_finset_sum_subordinate {P n : ℕ}
       rw [h0, smul_zero]
 
 private theorem constancy_of_local_constancy
-    (m : ℕ) (U : Set (EuclideanSpace ℝ (Fin (m + 1)))) (_hU : IsOpen U) (hconn : IsConnected U)
+    (m : ℕ) (U : Set (EuclideanSpace ℝ (Fin (m + 1)))) (hconn : IsConnected U)
     (T : CurrentOn U (m + 1))
     (hloc : ∀ x0 ∈ U, ∃ r : ℝ, 0 < r ∧ ball x0 r ⊆ U ∧ ∃ c : ℝ,
       ∀ omega : TestFormOn U (m + 1),
@@ -1368,7 +1368,7 @@ theorem CurrentOn.eq_const_mul_fundamental_of_boundary_eq_zero {m : ℕ}
       T omega = c * ∫ x in U,
         (omega : EuclideanForm (EuclideanSpace ℝ (Fin (m + 1))) (m + 1)) x
           (fun i ↦ EuclideanSpace.single i (1 : ℝ)) ∂volume :=
-  constancy_of_local_constancy m U hU hconn T
+  constancy_of_local_constancy m U hconn T
     (constancy_local_on_balls m U hU T
       (constancy_closed_kills_partial_derivatives m U T hT))
 

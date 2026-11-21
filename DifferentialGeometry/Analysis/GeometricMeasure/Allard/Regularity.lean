@@ -415,7 +415,7 @@ private theorem regularityCL₁_nonneg : 0 ≤ regularityCL₁ := by
 private theorem regularityCL₂_nonneg : 0 ≤ regularityCL₂ := by
   unfold regularityCL₂; norm_num
 
-private theorem tiltReal_le_of_height {n ℓ : ℕ} {p : ℝ} (_hp : (n : ℝ) < p)
+private theorem tiltReal_le_of_height {n ℓ : ℕ}
     {U : Set (Amb n ℓ)} {V : Varifold n U} {H : Amb n ℓ → Amb n ℓ}
     {P : Amb n ℓ → Grassmannian n (Amb n ℓ)} (hP : AEMeasurable P V.weight)
     (hVP : V.toMeasure = V.weight.map (fun x => (x, P x)))
@@ -1789,7 +1789,7 @@ private theorem allard_radial_height {n ℓ : ℕ} (hn : 1 ≤ n) {p : ℝ} (hp 
     hf1.mono (ball_subset_closedBall.trans (closedBall_subset_closedBall (by linarith)))
   exact hRad f R₃ δ hR₃ hδ hδ1 hf0 hC1 hf1' hDb hI
 
-private theorem lemmaA_eq {n : ℕ} {R' δ₀ t δ ω CL₁ CL₂ CR : ℝ} (hR' : 0 < R') (_hδ₀ : 0 < δ₀) :
+private theorem lemmaA_eq {n : ℕ} {R' δ₀ t δ ω CL₁ CL₂ CR : ℝ} (hR' : 0 < R') :
     (R' ^ n)⁻¹ * (CL₁ * ((2 * R') ^ 2)⁻¹ * ((CR * t * (4 * R')) ^ 2 * (2 * ω * (2 * R') ^ n)) +
       CL₂ * (CR * t * (4 * R')) * ((2 * ω + 1) * δ * (256 / δ₀ * R') ^ n / (256 / δ₀ * R'))) =
     8 * 2 ^ n * CL₁ * CR ^ 2 * ω * t ^ 2 +
@@ -1798,7 +1798,7 @@ private theorem lemmaA_eq {n : ℕ} {R' δ₀ t δ ω CL₁ CL₂ CR : ℝ} (hR'
   field_simp
   ring
 
-private theorem tiltReal_le_of_graph_height {n ℓ : ℕ} {p : ℝ} (hp : (n : ℝ) < p)
+private theorem tiltReal_le_of_graph_height {n ℓ : ℕ}
     {U : Set (Amb n ℓ)} {V : Varifold n U} {H : Amb n ℓ → Amb n ℓ}
     {P : Amb n ℓ → Grassmannian n (Amb n ℓ)} (hP : AEMeasurable P V.weight)
     (hVP : V.toMeasure = V.weight.map (fun x => (x, P x)))
@@ -1851,10 +1851,10 @@ private theorem tiltReal_le_of_graph_height {n ℓ : ℕ} {p : ℝ} (hp : (n : �
   have hHb' : ∫ x in closedBall ζ (2 * R'), ‖H x‖ ∂V.weight ≤
       (2 * euclideanUnitBallVolume n + 1) * δ * ρ ^ n / ρ :=
     (integral_norm_le_of_subset hHint hsubρ).trans hHb
-  have hA := tiltReal_le_of_height hp hP hVP hH hR'0 (by positivity : 0 ≤ CR * t * (4 * R'))
+  have hA := tiltReal_le_of_height hP hVP hH hR'0 (by positivity : 0 ≤ CR * t * (4 * R'))
     ⟨rotatedPlane q, finrank_rotatedPlane q⟩ hheight (hsubρ.trans hBU) hm.1 hm.2 hHb'
   refine hA.trans ?_
-  rw [hρR', lemmaA_eq hR'0 hδ₀]
+  rw [hρR', lemmaA_eq hR'0]
   have htδ : t * δ ≤ t ^ 2 := by rw [sq]; exact mul_le_mul_of_nonneg_left hδt ht0
   have hc : 0 ≤ 4 * regularityCL₂ * CR * (2 * euclideanUnitBallVolume n + 1) *
       (256 / δ₀) ^ n * (δ₀ / 256) := by
@@ -2241,7 +2241,7 @@ private theorem allard_regularity_instance {n ℓ : ℕ} (hn : 1 ≤ n) {p : ℝ
       tiltReal V P ζ R' ⟨rotatedPlane q, finrank_rotatedPlane q⟩ ≤ C₉ * t ^ 2 := by
     intro ζ hζ
     rw [hC₉]
-    exact tiltReal_le_of_graph_height hp hP hVP hδt ht0.le hδ₀ hδ₀4 hρ hR' hCR hC₀ hyp.2.1
+    exact tiltReal_le_of_graph_height hP hVP hδt ht0.le hδ₀ hδ₀4 hρ hR' hCR hC₀ hyp.2.1
       hyp.2.2.2.2.1 hHint hHb hdens0 q hgraph hHf hζ
   have hC₉0 : 0 ≤ C₉ := by
     rw [hC₉]
