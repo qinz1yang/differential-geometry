@@ -8117,7 +8117,6 @@ public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciLower
 public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciPointwise
 public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.SectionalRicci
 public import DifferentialGeometry.Geometry.Comparison.BoundedCurvatureCovering
-public import DifferentialGeometry.Geometry.Comparison.BudgetInteriorComparison
 public import DifferentialGeometry.Geometry.Comparison.BufferedAngleShortening
 public import DifferentialGeometry.Geometry.Comparison.BufferedRadialComparison
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Asymptotic
