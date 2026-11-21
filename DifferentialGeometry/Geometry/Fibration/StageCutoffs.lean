@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Fibration.SegmentLocalization
+public import DifferentialGeometry.Geometry.Fibration.StageCutoffs.Defs
 
 @[expose] public section
 
@@ -34,40 +35,6 @@ section Blocks
 variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
-def gafEdgeVector (j : L.edge.finite_centres.toFinset) :
-    BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) →L[ℝ] ℝ² :=
-  blockVectorCLM (V := fun _ : GlobalBlockIndex L Z => ℝ²) (.inr (.inr (.inl j)))
-
-def gafEdgeMarker (j : L.edge.finite_centres.toFinset) :
-    BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) →L[ℝ] ℝ :=
-  blockMarkerCLM (V := fun _ : GlobalBlockIndex L Z => ℝ²) (.inr (.inr (.inl j)))
-
-def gafSlimVector (j : L.slim.finite_centres.toFinset) :
-    BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) →L[ℝ] ℝ² :=
-  blockVectorCLM (V := fun _ : GlobalBlockIndex L Z => ℝ²) (.inr (.inl j))
-
-def gafSlimMarker (j : L.slim.finite_centres.toFinset) :
-    BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) →L[ℝ] ℝ :=
-  blockMarkerCLM (V := fun _ : GlobalBlockIndex L Z => ℝ²) (.inr (.inl j))
-
-def gafScaleMarker : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) →L[ℝ] ℝ :=
-  blockMarkerCLM (V := fun _ : GlobalBlockIndex L Z => ℝ²) (cgpScaleTag L Z)
-
-def gafHeightVector : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) →L[ℝ] ℝ² :=
-  blockVectorCLM (V := fun _ : GlobalBlockIndex L Z => ℝ²) (cgpEdgeTag L Z)
-
-def gafHeightMarker : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) →L[ℝ] ℝ :=
-  blockMarkerCLM (V := fun _ : GlobalBlockIndex L Z => ℝ²) (cgpEdgeTag L Z)
-
-def gafStageTwoCutoff : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) → ℝ :=
-  cfsBufferedEdgeCutoff edgeTransition Δ (fun j : L.edge.finite_centres.toFinset => ρ j.1)
-    (gafEdgeVector L Z) (gafEdgeMarker L Z) (gafScaleMarker L Z) (gafHeightVector L Z)
-    (gafHeightMarker L Z)
-
-def gafStageThreeCutoff : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) → ℝ :=
-  cfsUniformAxisCutoff edgeTransition (10 ^ 5 * Δ)
-    (fun j : L.slim.finite_centres.toFinset => ρ j.1) (gafSlimVector L Z) (gafSlimMarker L Z)
-
 theorem gafEdge_block (j : L.edge.finite_centres.toFinset) (p : X) :
     gafEdgeVector L Z j (cgpGlobalMap L Z p) =
         (ρ j.1 * L.edge.cutoff j.1 p) • planeAxis (L.edge.coord j.1 p) ∧
@@ -96,20 +63,11 @@ theorem gafHeight_block (p : X) :
 
 end Blocks
 
-local instance instMetricNST
-    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
-    (a : X) : MetricSpace (P.N a) :=
-  P.instMetricN a
+attribute [local instance] instMetricNST
 
-local instance instChartedNST
-    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
-    (a : X) : ChartedSpace E3 (P.N a) :=
-  P.instChartedN a
+attribute [local instance] instChartedNST
 
-local instance instMetricCST
-    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
-    (a : X) : MetricSpace (P.C a) :=
-  P.instMetricC a
+attribute [local instance] instMetricCST
 
 theorem gafEdge_count
     (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)

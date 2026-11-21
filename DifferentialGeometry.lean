@@ -11548,6 +11548,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageCloudsApplications
 public import DifferentialGeometry.Geometry.Fibration.StageCoreExports
 public import DifferentialGeometry.Geometry.Fibration.StageCoreKernel
 public import DifferentialGeometry.Geometry.Fibration.StageCutoffs
+public import DifferentialGeometry.Geometry.Fibration.StageCutoffs.Defs
 public import DifferentialGeometry.Geometry.Fibration.StageEdgePlanes
 public import DifferentialGeometry.Geometry.Fibration.StageEdgeTest
 public import DifferentialGeometry.Geometry.Fibration.StageFirstPlanes
