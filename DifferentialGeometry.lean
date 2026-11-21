@@ -15994,7 +15994,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.BranchHessian
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.BranchTrace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.BranchTraceBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.BranchUpper
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CanonicalWitnessPositiveAge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CapReferenceRestart
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CarrierActionContinuity
