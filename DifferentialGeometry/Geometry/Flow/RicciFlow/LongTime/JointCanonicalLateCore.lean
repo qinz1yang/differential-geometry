@@ -1,8 +1,9 @@
 module
 
 public import DifferentialGeometry.Analysis.Estimates.ScaleArithmetic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointNormalizedPrefix
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledTracedDistance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformCapWindowScalarLowerBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedDistance
 
 @[expose] public section
 

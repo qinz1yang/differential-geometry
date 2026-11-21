@@ -14581,6 +14581,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledLoca
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledNeckRadiusBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledPinching
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledPinchingExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledTracedDistance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RestrictedRecordKappaLowerBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedCoreCeilingBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedCoreCeilings
