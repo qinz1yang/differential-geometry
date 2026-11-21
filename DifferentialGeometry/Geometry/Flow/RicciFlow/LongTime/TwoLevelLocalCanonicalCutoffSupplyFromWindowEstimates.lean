@@ -1,7 +1,6 @@
 module
 
 public import DifferentialGeometry.Analysis.Estimates.ScaleArithmetic
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BirthScaleSelection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalCutoffSupply
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PrehorizonCapWindowAbsence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaTruncatedSlabDerivativeSupply

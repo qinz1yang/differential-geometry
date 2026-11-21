@@ -1,7 +1,8 @@
 module
 
+public import DifferentialGeometry.Geometry.Exponential.ChartAtlas
+public import DifferentialGeometry.Geometry.Exponential.TransferField
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrNaturalitySource
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkIsometry
 public import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
 
 @[expose] public section
