@@ -13526,7 +13526,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InteriorScal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InteriorScaleReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InteriorScaleTransfer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InteriorStay
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IooBridge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IteratedConditionalJointPrefixExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointCanonicalLateCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointCanonicalLateCoreFromEventData
