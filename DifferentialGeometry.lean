@@ -26620,7 +26620,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PrismFrontier
 public import DifferentialGeometry.Topology.PiecewiseLinear.PrismHomotopy
 public import DifferentialGeometry.Topology.PiecewiseLinear.PrismInterval
 public import DifferentialGeometry.Topology.PiecewiseLinear.PrismLateralCircleSides
-public import DifferentialGeometry.Topology.PiecewiseLinear.PrismMap
 public import DifferentialGeometry.Topology.PiecewiseLinear.PrismProdCollar
 public import DifferentialGeometry.Topology.PiecewiseLinear.PrismSide
 public import DifferentialGeometry.Topology.PiecewiseLinear.PrismSphere
