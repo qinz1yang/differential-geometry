@@ -17842,7 +17842,6 @@ public import DifferentialGeometry.Geometry.Geodesic.Convergence.CoarseBorderDer
 public import DifferentialGeometry.Geometry.Geodesic.Convergence.CoarseBorderDirectionTransfer
 public import DifferentialGeometry.Geometry.Geodesic.Convergence.CoarseBorderQuotientDerivatives
 public import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteBundleReadings
-public import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteCurveFlow
 public import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteDirectionNeighbourhood
 public import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteLiftEquation
 public import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMetricFlow
@@ -17851,7 +17850,6 @@ public import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMetricMov
 public import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMinimizingLimit
 public import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMinimizingLimitApplications
 public import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMinimizingLimitBinding
-public import DifferentialGeometry.Geometry.Geodesic.Convergence.FinitePullbackSpray
 public import DifferentialGeometry.Geometry.Geodesic.Convergence.IntervalFlowConvergence
 public import DifferentialGeometry.Geometry.Geodesic.Convergence.MetricUnitCompactness
 public import DifferentialGeometry.Geometry.Geodesic.Convergence.MovingTimeFlowConvergence
