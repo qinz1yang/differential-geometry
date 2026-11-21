@@ -8283,7 +8283,6 @@ public import DifferentialGeometry.Geometry.Comparison.EightChartCovering.Rescal
 public import DifferentialGeometry.Geometry.Comparison.EightFiniteDimensionalCovering
 public import DifferentialGeometry.Geometry.Comparison.EightNestedRadial
 public import DifferentialGeometry.Geometry.Comparison.EightPointOnSide
-public import DifferentialGeometry.Geometry.Comparison.EightRadialComparison
 public import DifferentialGeometry.Geometry.Comparison.EightRadialContraction
 public import DifferentialGeometry.Geometry.Comparison.EightVaryingCurvatureCovering
 public import DifferentialGeometry.Geometry.Comparison.EndpointHingeComparison
