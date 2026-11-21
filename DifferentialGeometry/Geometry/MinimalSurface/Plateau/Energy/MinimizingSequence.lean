@@ -3,6 +3,7 @@ module
 public import Mathlib.Topology.Order.IsLUB
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Lipschitz
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskCriterion
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence.Defs
 
 @[expose] public section
 
@@ -17,19 +18,11 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-def riemannianDiskEnergy (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u : closedDisk → M) : ℝ :=
-  ∫ z in Metric.closedBall (0 : ℂ) 1, diskMapEnergyDensity g (diskExtension u) z
-
 theorem riemannianDiskEnergy_nonneg (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (u : closedDisk → M) : 0 ≤ riemannianDiskEnergy g u :=
   integral_nonneg fun z =>
     div_nonneg (add_nonneg (metric_inner_self_nonneg g (diskExtension u z) _)
       (metric_inner_self_nonneg g (diskExtension u z) _)) (by norm_num)
-
-def weaklyMonotoneDiskCompetitors (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (γ : freeLoop M) :
-    Set C(closedDisk, M) :=
-  {u | DiskWeakJordanTrace γ u ∧ ∃ L : ℝ≥0, ∀ z w : closedDisk,
-    riemannianEDistOf g (u z) (u w) ≤ (L : ℝ≥0∞) * edist z w}
 
 theorem spanningDiskCompetitors_subset_weaklyMonotoneDiskCompetitors
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (γ : freeLoop M) :

@@ -20676,6 +20676,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.LocalW
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Locality
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MetricTargetCompactness
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence.Defs
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.NoncompactLimit
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.NoncompactMinimizer
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Nonconcentration
