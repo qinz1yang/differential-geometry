@@ -14447,7 +14447,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceKernelI
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SlicePinchingLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceScalarBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceScalarRatioBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceSeedTracedRegion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceSeeds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceTorusFamilyComponent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceTorusFamilyStage
