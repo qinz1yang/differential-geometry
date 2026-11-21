@@ -10138,6 +10138,7 @@ public import DifferentialGeometry.Geometry.Coordinates.StereographicDisk
 public import DifferentialGeometry.Geometry.Coordinates.StereographicHeight
 public import DifferentialGeometry.Geometry.Coordinates.Tensor.BasisEvaluation
 public import DifferentialGeometry.Geometry.Coordinates.Tensor.Components
+public import DifferentialGeometry.Geometry.Coordinates.Tensor.Components.Defs
 public import DifferentialGeometry.Geometry.Coordinates.Tensor.Field
 public import DifferentialGeometry.Geometry.Coordinates.TensorRegularity
 public import DifferentialGeometry.Geometry.Coordinates.ThetaModel
