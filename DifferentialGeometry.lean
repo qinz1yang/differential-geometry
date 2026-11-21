@@ -3652,7 +3652,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Early.F
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Exponents
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.AbsoluteBounds
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.Bounds
-public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.Cover
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.Exponents
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.Kernel
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.Near
