@@ -4643,9 +4643,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialLinearS
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialSource
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialTree
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialTree.Extension
-public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialTree.FiniteSourceTimeDerivatives
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialTree.Restriction
-public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialTree.SecondOrderTimeDerivatives
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialTree.SmoothFiniteSource
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialTree.WeightedDivergenceSource
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialTree.WeightedGradientSource
