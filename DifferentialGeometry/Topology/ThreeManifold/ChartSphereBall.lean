@@ -29,21 +29,19 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold
 
-abbrev ChartSphereBall.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev ChartSphereBall.S2 := Metric.sphere (0 : ChartSphereBall.E3) 1
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace ChartSphereBall.E3 M]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
 
 theorem exists_ball_chart_of_compact_closure_sphere_frontier
-    (A : PartialDiffeomorph (𝓡 3) (𝓡 3) ChartSphereBall.E3 M ∞)
+    (A : PartialDiffeomorph (𝓡 3) (𝓡 3) (EuclideanSpace ℝ (Fin 3)) M ∞)
     {C : Set M} (hC : IsOpen C) (hne : C.Nonempty) (hcompact : IsCompact (closure C))
     (hsource : closure C ⊆ A.target)
-    (e : ChartSphereBall.S2 → M) (he : IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ e)
+    (e : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) → M) (he : IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ e)
     (hfront : frontier C = range e) :
-    ∃ G : PartialDiffeomorph (𝓡 3) (𝓡 3) ChartSphereBall.E3 M ∞,
-      closedBall (0 : ChartSphereBall.E3) 1 ⊆ G.source ∧ G '' ball (0 : ChartSphereBall.E3) 1 = C ∧
-      G '' closedBall (0 : ChartSphereBall.E3) 1 = closure C ∧
-      G '' sphere (0 : ChartSphereBall.E3) 1 = range e := by
+    ∃ G : PartialDiffeomorph (𝓡 3) (𝓡 3) (EuclideanSpace ℝ (Fin 3)) M ∞,
+      closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 1 ⊆ G.source ∧ G '' ball (0 : (EuclideanSpace ℝ (Fin 3))) 1 = C ∧
+      G '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 1 = closure C ∧
+      G '' sphere (0 : (EuclideanSpace ℝ (Fin 3))) 1 = range e := by
   let V := A.symm '' C
   have hCsource : C ⊆ A.target := subset_closure.trans hsource
   have hVopen : IsOpen V :=
@@ -66,13 +64,13 @@ theorem exists_ball_chart_of_compact_closure_sphere_frontier
     change A.symm '' (A.target ∩ frontier C) = A.source ∩ frontier V at hh
     rw [inter_eq_right.mpr h1, inter_eq_right.mpr h2] at hh
     exact hh.symm
-  let f : ChartSphereBall.S2 → ChartSphereBall.E3 := A.symm ∘ e
+  let f : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) → (EuclideanSpace ℝ (Fin 3)) := A.symm ∘ e
   have hesource : range e ⊆ A.target := hfront ▸ frontier_subset_closure.trans hsource
   have hf : IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ f :=
     DifferentialGeometry.Topology.isSmoothEmbedding_comp_partialDiffeomorph A.symm he hesource
   have hfrange : frontier V = range f := by rw [hfrontV, hfront, ← range_comp]
   let sides := SphereSeparation.smoothSphereSidesOpenThreeSpace f hf
-    (Diffeomorph.refl (𝓡 3) ChartSphereBall.E3 ∞)
+    (Diffeomorph.refl (𝓡 3) (EuclideanSpace ℝ (Fin 3)) ∞)
   have hside : V = sides.compactSide :=
     sides.toSphereSides.eq_compactSide_of_frontier_subset hVopen hVne (hcl ▸ hK)
       (by
@@ -85,15 +83,15 @@ theorem exists_ball_chart_of_compact_closure_sphere_frontier
       smooth_schoenflies_three
   obtain ⟨F, hF⟩ :=
     SphereSeparation.smoothSchoenfliesThree_iff_smoothSchoenfliesBallFilling.mp hSch f hf
-  have hFball : F '' ball (0 : ChartSphereBall.E3) 1 = V := hF.trans hside.symm
-  have hFclosed : F '' closedBall (0 : ChartSphereBall.E3) 1 = closure V := by
+  have hFball : F '' ball (0 : (EuclideanSpace ℝ (Fin 3))) 1 = V := hF.trans hside.symm
+  have hFclosed : F '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 1 = closure V := by
     calc
-      F '' closedBall (0 : ChartSphereBall.E3) 1 = F '' closure (ball (0 : ChartSphereBall.E3) 1) := by
+      F '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 1 = F '' closure (ball (0 : (EuclideanSpace ℝ (Fin 3))) 1) := by
         rw [closure_ball _ one_ne_zero]
-      _ = closure (F '' ball (0 : ChartSphereBall.E3) 1) := F.toHomeomorph.image_closure _
+      _ = closure (F '' ball (0 : (EuclideanSpace ℝ (Fin 3))) 1) := F.toHomeomorph.image_closure _
       _ = closure V := by rw [hFball]
   let G := F.toPartialDiffeomorph.trans A
-  have hGs : closedBall (0 : ChartSphereBall.E3) 1 ⊆ G.source := by
+  have hGs : closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 1 ⊆ G.source := by
     intro x hx
     exact ⟨mem_univ _, hVs (hFclosed ▸ mem_image_of_mem F hx)⟩
   have hCV : A '' V = C := by
@@ -103,11 +101,11 @@ theorem exists_ball_chart_of_compact_closure_sphere_frontier
       exact (A.right_inv (hCsource hz)).symm ▸ hz
     · intro hx
       exact ⟨A.symm x, mem_image_of_mem _ hx, A.right_inv (hCsource hx)⟩
-  have hGC : G '' ball (0 : ChartSphereBall.E3) 1 = C := by
-    change (A ∘ F) '' ball (0 : ChartSphereBall.E3) 1 = C
+  have hGC : G '' ball (0 : (EuclideanSpace ℝ (Fin 3))) 1 = C := by
+    change (A ∘ F) '' ball (0 : (EuclideanSpace ℝ (Fin 3))) 1 = C
     rw [image_comp, hFball, hCV]
-  have hGclosed : G '' closedBall (0 : ChartSphereBall.E3) 1 = closure C := by
-    change (A ∘ F) '' closedBall (0 : ChartSphereBall.E3) 1 = closure C
+  have hGclosed : G '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 1 = closure C := by
+    change (A ∘ F) '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 1 = closure C
     rw [image_comp, hFclosed, hcl]
     ext x
     constructor
@@ -116,13 +114,13 @@ theorem exists_ball_chart_of_compact_closure_sphere_frontier
     · intro hx
       exact ⟨A.symm x, mem_image_of_mem _ hx, A.right_inv (hsource hx)⟩
   refine ⟨G, hGs, hGC, hGclosed, ?_⟩
-  have hFsphere : F '' sphere (0 : ChartSphereBall.E3) 1 = frontier V := by
+  have hFsphere : F '' sphere (0 : (EuclideanSpace ℝ (Fin 3))) 1 = frontier V := by
     calc
-      F '' sphere (0 : ChartSphereBall.E3) 1 = F '' frontier (ball (0 : ChartSphereBall.E3) 1) := by
+      F '' sphere (0 : (EuclideanSpace ℝ (Fin 3))) 1 = F '' frontier (ball (0 : (EuclideanSpace ℝ (Fin 3))) 1) := by
         rw [frontier_ball _ one_ne_zero]
-      _ = frontier (F '' ball (0 : ChartSphereBall.E3) 1) := F.toHomeomorph.image_frontier _
+      _ = frontier (F '' ball (0 : (EuclideanSpace ℝ (Fin 3))) 1) := F.toHomeomorph.image_frontier _
       _ = frontier V := by rw [hFball]
-  change (A ∘ F) '' sphere (0 : ChartSphereBall.E3) 1 = range e
+  change (A ∘ F) '' sphere (0 : (EuclideanSpace ℝ (Fin 3))) 1 = range e
   rw [image_comp, hFsphere, hfrontV, hfront]
   ext x
   constructor

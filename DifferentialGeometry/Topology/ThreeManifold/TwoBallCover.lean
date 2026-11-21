@@ -19,30 +19,27 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.Manifold
 
-abbrev TwoBallCover.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev TwoBallCover.E4 := EuclideanSpace ℝ (Fin 4)
-abbrev TwoBallCover.S3 := sphere (0 : TwoBallCover.E4) 1
 
 theorem exists_sphere_diffeomorph_of_ball_chart_cover
-    {M : Type*} [TopologicalSpace M] [ChartedSpace TwoBallCover.E3 M]
+    {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     [IsManifold (𝓡 3) ∞ M] [T2Space M]
-    (A B : PartialDiffeomorph (𝓡 3) (𝓡 3) TwoBallCover.E3 M ∞)
-    (hA : closedBall (0 : TwoBallCover.E3) 1 ⊆ A.source)
-    (hB : closedBall (0 : TwoBallCover.E3) 1 ⊆ B.source)
-    (hcover : B '' closedBall (0 : TwoBallCover.E3) 1 ∪ A '' closedBall (0 : TwoBallCover.E3) 1 = univ) :
-    ∃ (e : M ≃ₘ⟮𝓡 3,𝓡 3⟯ TwoBallCover.S3)
-      (a b : PartialDiffeomorph (𝓡 3) (𝓡 3) TwoBallCover.E3 TwoBallCover.S3 ∞)
-      (G : PartialDiffeomorph (𝓡 3) (𝓡 3) TwoBallCover.E3 M ∞),
-      a.source = univ ∧ b.source = univ ∧ closedBall (0 : TwoBallCover.E3) 1 ⊆ G.source ∧
-      G '' ball (0 : TwoBallCover.E3) 1 = (B '' closedBall (0 : TwoBallCover.E3) 1)ᶜ ∧
-      G '' closedBall (0 : TwoBallCover.E3) 1 = (B '' ball (0 : TwoBallCover.E3) 1)ᶜ ∧
-      G '' sphere (0 : TwoBallCover.E3) 1 = B '' sphere (0 : TwoBallCover.E3) 1 ∧
-      a '' closedBall (0 : TwoBallCover.E3) 1 = (b '' ball (0 : TwoBallCover.E3) 1)ᶜ ∧
-      (∀ z ∈ closedBall (0 : TwoBallCover.E3) 1, e (B z) = a z) ∧
-      (∃ D : TwoBallCover.E3 ≃ₘ[ℝ] TwoBallCover.E3,
-        D '' closedBall (0 : TwoBallCover.E3) 1 = closedBall (0 : TwoBallCover.E3) 1 ∧
-        ∀ z ∈ closedBall (0 : TwoBallCover.E3) 1, e (G (D z)) = b z) ∧
-      ∃ U : Set M, IsOpen U ∧ B '' closedBall (0 : TwoBallCover.E3) 1 ⊆ U ∧
+    (A B : PartialDiffeomorph (𝓡 3) (𝓡 3) (EuclideanSpace ℝ (Fin 3)) M ∞)
+    (hA : closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 1 ⊆ A.source)
+    (hB : closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 1 ⊆ B.source)
+    (hcover : B '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 1 ∪ A '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 1 = univ) :
+    ∃ (e : M ≃ₘ⟮𝓡 3,𝓡 3⟯ (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1))
+      (a b : PartialDiffeomorph (𝓡 3) (𝓡 3) (EuclideanSpace ℝ (Fin 3)) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) ∞)
+      (G : PartialDiffeomorph (𝓡 3) (𝓡 3) (EuclideanSpace ℝ (Fin 3)) M ∞),
+      a.source = univ ∧ b.source = univ ∧ closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 1 ⊆ G.source ∧
+      G '' ball (0 : (EuclideanSpace ℝ (Fin 3))) 1 = (B '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 1)ᶜ ∧
+      G '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 1 = (B '' ball (0 : (EuclideanSpace ℝ (Fin 3))) 1)ᶜ ∧
+      G '' sphere (0 : (EuclideanSpace ℝ (Fin 3))) 1 = B '' sphere (0 : (EuclideanSpace ℝ (Fin 3))) 1 ∧
+      a '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 1 = (b '' ball (0 : (EuclideanSpace ℝ (Fin 3))) 1)ᶜ ∧
+      (∀ z ∈ closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 1, e (B z) = a z) ∧
+      (∃ D : (EuclideanSpace ℝ (Fin 3)) ≃ₘ[ℝ] (EuclideanSpace ℝ (Fin 3)),
+        D '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 1 = closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 1 ∧
+        ∀ z ∈ closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 1, e (G (D z)) = b z) ∧
+      ∃ U : Set M, IsOpen U ∧ B '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 1 ⊆ U ∧
         U ⊆ (B.symm.trans a).source ∧ EqOn e (B.symm.trans a) U := by
   obtain ⟨G,hG,hGo,hGc,hGs⟩ :=
     DifferentialGeometry.Topology.ThreeManifold.exists_complementary_ball_chart_of_ball_cap_cover
