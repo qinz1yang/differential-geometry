@@ -10883,7 +10883,6 @@ public import DifferentialGeometry.Geometry.Fibration.EdgeCompactDomainComponent
 public import DifferentialGeometry.Geometry.Fibration.EdgeComparisonList
 public import DifferentialGeometry.Geometry.Fibration.EdgeComparisonList.Defs
 public import DifferentialGeometry.Geometry.Fibration.EdgeConstantComparison
-public import DifferentialGeometry.Geometry.Fibration.EdgeConstantComparisonApplications
 public import DifferentialGeometry.Geometry.Fibration.EdgeCoordinateFibre
 public import DifferentialGeometry.Geometry.Fibration.EdgeCornerRegularity
 public import DifferentialGeometry.Geometry.Fibration.EdgeDiskBundle
@@ -10964,7 +10963,6 @@ public import DifferentialGeometry.Geometry.Fibration.GoodCutChoice
 public import DifferentialGeometry.Geometry.Fibration.GraphModelBlocks
 public import DifferentialGeometry.Geometry.Fibration.HalfSaturatedCircleFibres
 public import DifferentialGeometry.Geometry.Fibration.HeightComparison
-public import DifferentialGeometry.Geometry.Fibration.HeightComparisonApplications
 public import DifferentialGeometry.Geometry.Fibration.InnerSections
 public import DifferentialGeometry.Geometry.Fibration.InnerSectionsApplications
 public import DifferentialGeometry.Geometry.Fibration.MarkerCutoffCoordinateBounds
@@ -11002,9 +11000,7 @@ public import DifferentialGeometry.Geometry.Fibration.SharedAdjustmentModulus
 public import DifferentialGeometry.Geometry.Fibration.SlimCloud
 public import DifferentialGeometry.Geometry.Fibration.SlimComparisonList
 public import DifferentialGeometry.Geometry.Fibration.SlimConstantComparison
-public import DifferentialGeometry.Geometry.Fibration.SlimConstantComparisonApplications
 public import DifferentialGeometry.Geometry.Fibration.SlimDerivativeComparison
-public import DifferentialGeometry.Geometry.Fibration.SlimDerivativeComparisonApplications
 public import DifferentialGeometry.Geometry.Fibration.SlimEdgeAxisMarkerBounds
 public import DifferentialGeometry.Geometry.Fibration.SlimGraphApprox
 public import DifferentialGeometry.Geometry.Fibration.SlimGraphModel
