@@ -17,11 +17,6 @@ namespace Flow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
 
-noncomputable local instance variationalAugmentedEndNormedAddCommGroup :
-    NormedAddCommGroup
-      ((E × (E →L[ℝ] E)) →L[ℝ] (E × (E →L[ℝ] E))) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
 section OrbitEquality
 
 variable {f : ℝ → E → E} {t₀ : ℝ} {x₀ : E} {r : ℝ≥0} {tmin tmax : ℝ}

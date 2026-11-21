@@ -16,8 +16,6 @@ namespace Flow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
 
-attribute [local instance] variationalAugmentedEndNormedAddCommGroup
-
 section VariationalLinearMapCongr
 
 variable {f : ℝ → E → E} {t₀ : ℝ}

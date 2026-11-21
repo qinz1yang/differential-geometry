@@ -17,8 +17,6 @@ namespace Flow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
 
-attribute [local instance] variationalAugmentedEndNormedAddCommGroup
-
 section ParameterizedCkWitness
 
 theorem exists_isVariationalFlowProjection_of_C
