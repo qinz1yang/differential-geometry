@@ -8241,7 +8241,6 @@ public import DifferentialGeometry.Geometry.Comparison.Distance.DistanceSpeed
 public import DifferentialGeometry.Geometry.Comparison.Distance.Distribution
 public import DifferentialGeometry.Geometry.Comparison.Distance.Eikonal
 public import DifferentialGeometry.Geometry.Comparison.Distance.Exhaustion
-public import DifferentialGeometry.Geometry.Comparison.Distance.Gradient
 public import DifferentialGeometry.Geometry.Comparison.Distance.GradientEstimate
 public import DifferentialGeometry.Geometry.Comparison.Distance.Hessian
 public import DifferentialGeometry.Geometry.Comparison.Distance.Laplacian
