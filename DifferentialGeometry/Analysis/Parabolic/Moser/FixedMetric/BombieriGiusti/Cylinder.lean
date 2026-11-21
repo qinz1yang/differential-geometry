@@ -52,10 +52,6 @@ theorem bombieriGiustiInvScale_sub_succ (k : ℕ) :
   push_cast
   ring
 
-theorem bombieriGiustiInvScale_strictAnti :
-    StrictAnti bombieriGiustiInvScale := by
-  exact strictAnti_nat_of_succ_lt bombieriGiustiInvScale_succ_lt
-
 def bombieriGiustiDescendingLevel (lower upper : ℝ) (k : ℕ) : ℝ :=
   lower + (upper - lower) * bombieriGiustiInvScale k
 
