@@ -28235,7 +28235,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialLoopBase
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialLoopEmbedding
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialLoopLayer
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialPiecePartition
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialPreparedRows
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialResidualFaces
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialRimBase
