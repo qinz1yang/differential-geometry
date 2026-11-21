@@ -267,10 +267,6 @@ theorem loopFamilyVelocityExtensionChartReading_of_smoothOn {a b t₀ x₀ : ℝ
     subst hta
     exact chartReading_of_eq (I := I) hγ
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-theorem smoothOn_constLoopFamily (m : M) (a b : ℝ) :
-    (curveOfLoopFamily (fun _ : ℝ => constantLoops m)).SmoothOn (I := I) (Icc a b) :=
-  contMDiffOn_const
 
 variable [T2Space M]
 

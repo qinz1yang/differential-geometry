@@ -150,10 +150,6 @@ def immersionJetTopologyIntrinsic : Prop :=
   ∀ (N : ℕ) (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N),
     smoothImmersionTopology e = immersionJetTopology (I := I) (M := M)
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] in
-theorem immersionJetTopology_le {N : ℕ} (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N) :
-    immersionJetTopology (I := I) (M := M) ≤ smoothImmersionTopology e :=
-  iInf_le immersionJetFamily ⟨N, e⟩
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] in
 theorem immersionJetTopologyIntrinsic_of_isEmpty [IsEmpty M] :
@@ -182,14 +178,6 @@ def cylinderJetTopologyIntrinsic : Prop :=
       (smoothCylinderTopology e (Icc s u)) =
         cylinderJetTopology (I := I) (M := M) s u
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] in
-theorem cylinderJetTopology_le {N : ℕ} (s u : ℝ)
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N) :
-    cylinderJetTopology (I := I) (M := M) s u ≤
-      TopologicalSpace.induced
-        (fun c : {c : CurveMap M // c.SmoothOn (I := I) (Icc s u)} => c.1)
-        (smoothCylinderTopology e (Icc s u)) :=
-  iInf_le (cylinderJetFamily s u) ⟨N, e⟩
 
 def continuousFreeLoopOfImmersion (d : SmoothImmersion (I := I) (M := M)) :
     ContinuousFreeLoop M :=
