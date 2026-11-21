@@ -16804,7 +16804,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Var
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Window
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.AffineJoinNoncollapsePort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.CommonScaffoldExtensionPort
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.CommonScaffoldObservationPort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.CutoffProfiles
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.DegreeBoundCanonical
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.GeneralCanonicalFromSmallScale
@@ -17525,7 +17524,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Unif
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.UniformFineCutoffScaffoldPort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.UniformKappaCanonicalThreshold
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.UniformObservationEstimates
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.UniformScaffoldSurgeryStep
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.UniformSlabStartDerivativeBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.UniformSpatialCrossingContinuation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.UniversalCanonicalContinuation
