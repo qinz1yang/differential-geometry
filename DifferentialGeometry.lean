@@ -3430,7 +3430,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatGradientTime
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatGradientTimeRegularity
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatHessianEquation
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatHessianScalarSource
-public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatHessianTensorEquation
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatHessianTimeDual
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatHessianTimeEquation
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatHessianTimeRegularity
