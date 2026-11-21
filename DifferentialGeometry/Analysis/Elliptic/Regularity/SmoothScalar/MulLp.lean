@@ -232,11 +232,12 @@ theorem smoothMulLp_norm_le
     phiSupBound_nonneg (I := I) (M := M) φ,
     abs_phi_le_phiSupBound (I := I) (M := M) φ, ?_⟩
   rw [smoothMulLp_eq_continuousMapMulLp (I := I) (M := M) g φ]
-  exact MeasureTheory.norm_continuousMapMulLp_le_of_bound
-    (riemannianVolumeMeasure (I := I) (M := M) g)
-    ⟨φ, φ.contMDiff.continuous⟩
+  exact ContinuousLinearMap.opNorm_le_bound _
     (phiSupBound_nonneg (I := I) (M := M) φ)
-    (abs_phi_le_phiSupBound (I := I) (M := M) φ)
+    (fun f => MeasureTheory.norm_continuousMapMulLp_apply_le_of_bound
+      (riemannianVolumeMeasure (I := I) (M := M) g)
+      ⟨φ, φ.contMDiff.continuous⟩
+      (abs_phi_le_phiSupBound (I := I) (M := M) φ) f)
 
 theorem smoothMulLp_apply_coeFn
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯)
@@ -264,9 +265,10 @@ theorem norm_smoothMulLp_le_of_bound
     {C : ℝ} (hC : 0 ≤ C) (hφ : ∀ x : M, |φ x| ≤ C) :
     ‖smoothMulLp (I := I) (M := M) g φ‖ ≤ C := by
   rw [smoothMulLp_eq_continuousMapMulLp (I := I) (M := M) g φ]
-  exact MeasureTheory.norm_continuousMapMulLp_le_of_bound
-    (riemannianVolumeMeasure (I := I) (M := M) g)
-    ⟨φ, φ.contMDiff.continuous⟩ hC hφ
+  exact ContinuousLinearMap.opNorm_le_bound _ hC
+    (fun f => MeasureTheory.norm_continuousMapMulLp_apply_le_of_bound
+      (riemannianVolumeMeasure (I := I) (M := M) g)
+      ⟨φ, φ.contMDiff.continuous⟩ hφ f)
 
 private theorem dist_smoothMulLp_le_continuousMap_dist
     (g : SmoothRiemannianMetric I M) (φ ψ : C^∞⟮I, M; ℝ⟯) :

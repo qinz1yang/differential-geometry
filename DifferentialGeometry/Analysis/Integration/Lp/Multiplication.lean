@@ -171,18 +171,11 @@ theorem norm_continuousMapMulLp_apply_le (φ : C(X, ℝ)) (f : Lp ℝ 2 μ) :
   intro x
   exact ContinuousMap.norm_coe_le_norm φ x
 
-theorem norm_continuousMapMulLp_le_of_bound (φ : C(X, ℝ)) {C : ℝ} (hC : 0 ≤ C)
-    (hφ : ∀ x, |φ x| ≤ C) :
-    ‖continuousMapMulLp μ φ‖ ≤ C :=
-  ContinuousLinearMap.opNorm_le_bound _ hC
-    (fun f => norm_continuousMapMulLp_apply_le_of_bound μ φ hφ f)
-
 theorem norm_continuousMapMulLp_le (φ : C(X, ℝ)) :
-    ‖continuousMapMulLp μ φ‖ ≤ ‖φ‖ := by
-  apply norm_continuousMapMulLp_le_of_bound
-  · exact norm_nonneg φ
-  · intro x
-    exact ContinuousMap.norm_coe_le_norm φ x
+    ‖continuousMapMulLp μ φ‖ ≤ ‖φ‖ :=
+  ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg φ)
+    (fun f => norm_continuousMapMulLp_apply_le_of_bound μ φ
+      (fun x => ContinuousMap.norm_coe_le_norm φ x) f)
 
 theorem continuousMapMulLp_injective (φ : C(X, ℝ))
     (hφ : ∀ᵐ x ∂μ, φ x ≠ 0) :
