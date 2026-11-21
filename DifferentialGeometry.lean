@@ -29534,7 +29534,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SafeCircleTube
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SafeNeighbourhoods
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SafeRows
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SafeSphere
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamCollar
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamCollarApplications
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamFaces
