@@ -15218,7 +15218,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Compactness.
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Compactness.Fields.Open.HalfLineComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Compactness.Foundations.LocalFlowInjectivity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Compactness.Foundations.NoncollapseInjectivity
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Compactness.Foundations.Subsequence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Compactness.Limits.LocalConeExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Curvature.Surface.PositiveCurvatureSphere
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.DimensionThree.AncientCover
