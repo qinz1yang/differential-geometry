@@ -12836,7 +12836,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureRet
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureTailShiftDriverResidual
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureThresholdDriverResidual
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ClosedDiskRadiusBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CollarScalarNegativity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CollarScalarNegativityEventually
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CompactPatchDatum
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CompactPatchEmbed
