@@ -221,10 +221,6 @@ open scoped ContDiff
 namespace DifferentialGeometry.Analysis.Sobolev
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-local instance compactRangeFormNormedAdd : NormedAddCommGroup (F →L[ℝ] F →L[ℝ] ℝ) := ContinuousLinearMap.toNormedAddCommGroup
-local instance compactRangeFormNormedSpace : NormedSpace ℝ (F →L[ℝ] F →L[ℝ] ℝ) := ContinuousLinearMap.toNormedSpace
-local instance compactRangeDerivNormedAdd : NormedAddCommGroup (F →L[ℝ] (F →L[ℝ] F →L[ℝ] ℝ)) := ContinuousLinearMap.toNormedAddCommGroup
-local instance compactRangeDerivNormedSpace : NormedSpace ℝ (F →L[ℝ] (F →L[ℝ] F →L[ℝ] ℝ)) := ContinuousLinearMap.toNormedSpace
 
 theorem exists_compact_metric_range_bounds
     [FiniteDimensional ℝ F]

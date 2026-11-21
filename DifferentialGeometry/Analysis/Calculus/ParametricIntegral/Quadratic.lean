@@ -42,14 +42,6 @@ private theorem aestronglyMeasurable_comp_of_continuousOn
 end Measurability
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
-local instance metricFormNormedAdd : NormedAddCommGroup (F →L[ℝ] F →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-local instance metricFormNormedSpace : NormedSpace ℝ (F →L[ℝ] F →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-local instance metricDerivNormedAdd : NormedAddCommGroup (F →L[ℝ] (F →L[ℝ] F →L[ℝ] ℝ)) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-local instance metricDerivNormedSpace : NormedSpace ℝ (F →L[ℝ] (F →L[ℝ] F →L[ℝ] ℝ)) :=
-  ContinuousLinearMap.toNormedSpace
 
 theorem hasDerivAt_integral_quadratic_form
     {α ι : Type*} [MeasurableSpace α] [Fintype ι] {μ : Measure α}
