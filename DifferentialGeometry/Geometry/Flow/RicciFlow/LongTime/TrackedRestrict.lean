@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TrackedBall
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TrackedBall.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowSurvivor
 
 @[expose] public section

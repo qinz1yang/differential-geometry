@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RmSurvivor
 public import DifferentialGeometry.Geometry.Hyperbolic.CuspCurvatureFields
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TrackedBall.Defs
 
 @[expose] public section
 
@@ -19,21 +20,10 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
-def clampT (K : ObservedHistory.{u}) (r : ℝ) : Icc (0 : ℝ) K.horizon :=
-  ⟨max 0 (min r K.horizon), le_max_left _ _, max_le K.horizon_nonneg (min_le_right _ _)⟩
-
 theorem clampT_val (K : ObservedHistory.{u}) {r : ℝ} (hr : r ∈ Icc (0 : ℝ) K.horizon) :
     (clampT K r : ℝ) = r := by
   change max 0 (min r K.horizon) = r
   rw [min_eq_left hr.2, max_eq_right hr.1]
-
-def actS (K : ObservedHistory.{u}) (r : ℝ) : Fin (K.eventCount + 1) :=
-  K.activeStage (clampT K r)
-
-def TrackedAt (K : ObservedHistory.{u}) {j0 j : Fin (K.eventCount + 1)} (hle : j0 ≤ j)
-    {X : Type v} (J : X → (K.stage j0).Carrier) (p : X) (z : (K.stage j).Carrier) : Prop :=
-  ∃ x : K.backwardSurvivorDomain j0 j hle, x.val = z ∧
-    K.backwardSurvivorMap j0 j hle j0 le_rfl hle x = J p
 
 theorem tracked_unique (K : ObservedHistory.{u}) {j0 j : Fin (K.eventCount + 1)}
     (hle : j0 ≤ j) {X : Type v} (J : X → (K.stage j0).Carrier) (p : X)

@@ -15003,6 +15003,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedWindowPinching
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedWindowSeed
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TrackedBall
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TrackedBall.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TrackedLift
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TrackedRestrict
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TrackedTopology
