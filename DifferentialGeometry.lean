@@ -7257,7 +7257,6 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimInte
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimSourceZero
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimVertical
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsCertificate
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsExistence
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsLanding
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsOfChain
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsOfDecomposition
