@@ -2406,7 +2406,6 @@ public import DifferentialGeometry.Analysis.Integration.Integral.ComplexDerivati
 public import DifferentialGeometry.Analysis.Integration.Integral.ComplexSquare
 public import DifferentialGeometry.Analysis.Integration.Integral.Convergence
 public import DifferentialGeometry.Analysis.Integration.Integral.CutoffProfile
-public import DifferentialGeometry.Analysis.Integration.Integral.DistanceCutoff
 public import DifferentialGeometry.Analysis.Integration.Integral.DivergenceForm
 public import DifferentialGeometry.Analysis.Integration.Integral.DominatedConvergence
 public import DifferentialGeometry.Analysis.Integration.Integral.DominatedConvergenceQuadraticWeight
