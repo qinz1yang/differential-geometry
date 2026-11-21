@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Line.Regularity
+public import DifferentialGeometry.Analysis.Elliptic.WeakLaplacian
 
 @[expose] public section
 

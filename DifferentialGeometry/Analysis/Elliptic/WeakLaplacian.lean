@@ -1,4 +1,5 @@
 module
+public import DifferentialGeometry.Analysis.Elliptic.WeakLaplacian.Defs
 
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.Identities
 public import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
@@ -58,21 +59,6 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 namespace Geometry.Operator
 
-structure IsLaplacianLEDistributionalOn
-    (g : SmoothRiemannianMetric I M) (u b : M → Real) (U : Set M) : Prop where
-  isOpen : IsOpen U
-  function_locallyIntegrableOn : LocallyIntegrableOn u U
-    (riemannianVolumeMeasure (I := I) (M := M) g)
-  bound_locallyIntegrableOn : LocallyIntegrableOn b U
-    (riemannianVolumeMeasure (I := I) (M := M) g)
-  test_le : ∀ φ : C^∞⟮I, M; Real⟯,
-    φ ∈ compactlySupportedSmoothFunctions I M →
-    tsupport (φ : M → Real) ⊆ U →
-    (∀ x : M, 0 ≤ φ x) →
-    (∫ x, u x * ΔG (I := I) g φ x
-      ∂(riemannianVolumeMeasure (I := I) (M := M) g)) ≤
-      ∫ x, b x * φ x
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g)
 
 namespace IsLaplacianLEDistributionalOn
 

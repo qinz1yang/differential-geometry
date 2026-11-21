@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Elliptic.WeakLaplacian
+public import DifferentialGeometry.Analysis.Elliptic.WeakLaplacian.Defs
 public import DifferentialGeometry.Analysis.Integration.WeightedIntegrationByParts
 public import DifferentialGeometry.Geometry.Comparison.Distance.Distribution
 public import DifferentialGeometry.Geometry.Comparison.Distance.RadialPairing

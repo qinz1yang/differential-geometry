@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Elliptic.WeakLaplacian
+public import DifferentialGeometry.Analysis.Elliptic.WeakLaplacian.Defs
 public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lipschitz.Basic
 
 @[expose] public section

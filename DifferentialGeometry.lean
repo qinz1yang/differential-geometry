@@ -1721,6 +1721,7 @@ public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.WeakSoluti
 public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.WeakSolution.WeakSolutionHeadline
 public import DifferentialGeometry.Analysis.Elliptic.TracelessHessianLimit
 public import DifferentialGeometry.Analysis.Elliptic.WeakLaplacian
+public import DifferentialGeometry.Analysis.Elliptic.WeakLaplacian.Defs
 public import DifferentialGeometry.Analysis.Elliptic.WeightedTensorMinimum
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.CompactDiskStabilityTransport
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChartMassPairing
