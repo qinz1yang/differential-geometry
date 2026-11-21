@@ -10869,7 +10869,6 @@ public import DifferentialGeometry.Geometry.Fibration.EdgeCompactDomainComponent
 public import DifferentialGeometry.Geometry.Fibration.EdgeComparisonList
 public import DifferentialGeometry.Geometry.Fibration.EdgeComparisonList.Defs
 public import DifferentialGeometry.Geometry.Fibration.EdgeConstantComparison
-public import DifferentialGeometry.Geometry.Fibration.EdgeCoordinateFibre
 public import DifferentialGeometry.Geometry.Fibration.EdgeCornerRegularity
 public import DifferentialGeometry.Geometry.Fibration.EdgeDiskBundle
 public import DifferentialGeometry.Geometry.Fibration.EdgeDiskBundleSublevel
