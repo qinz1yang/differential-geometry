@@ -20229,7 +20229,6 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SecondTrim
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SecondTrimRegularity
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SelectedConformalDisk
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDensityFrontier
-public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDensityReduction
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDiskAreaDensity
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDiskTrace
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
