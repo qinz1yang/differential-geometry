@@ -14189,14 +14189,12 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalScal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalScalarSeedVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSegmentExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlab
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabAnchorAndPinchingElimination
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabAnchorScalarBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabCanonicalBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabCanonicalScalarControlWithVariableThreshold
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabConditionalPersistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabContradiction
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabDataTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabDerivativeScalarControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabFineRecordScalarBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabGuardedTimeControl
@@ -14205,7 +14203,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabMetricTransfer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabPersistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabScalarComparison
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabSelectionReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSurgeryScalarControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSurvivalExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalWindowScalarBound
@@ -14457,7 +14454,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowBallSc
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowConstants
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowDataFlux
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowHarnack
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowMarginScalarDivergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowMetricExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowNeckScale
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowPersistenceLocal
