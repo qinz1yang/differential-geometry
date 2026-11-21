@@ -1,9 +1,10 @@
 module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
 public import DifferentialGeometry.Geometry.Neck.NeckBandEstimates
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -16,7 +17,7 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-def hasCommonNeckAccuracy {P : OrientedThreeStage.{u}} {g : P.Metric}
+@[expose] def hasCommonNeckAccuracy {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (δ : ℝ → ℝ) : Prop :=
   ∀ n : ℕ, ∃ p : CutoffParameters, p.delta = δ ∧
     ∀ i : Fin (F.tower.history n).eventCount,
@@ -28,15 +29,6 @@ theorem hasCommonNeckAccuracy.bounds {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain ⟨p, hp, _⟩ := h 0
   rw [← hp]
   exact ⟨p.delta_pos t ht, p.delta_lt_one t ht⟩
-
-def hasSmallParabolicCurvature (H : ObservedHistory.{u})
-    (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ) : Prop :=
-  0 < r ∧ ∃ (a : Icc (0 : ℝ) H.horizon) (hat : a ≤ t),
-    (a : ℝ) = (t : ℝ) - r ^ 2 ∧
-      ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p r,
-        ∃ trace : BackwardPointTrace H (H.activeStage a) (H.activeStage t)
-            (H.activeStage_mono hat) x,
-          trace.isRmControlled (hat := hat) (Real.sqrt 3 * r)
 
 structure AnalyticSurgeryProfile {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (δ : ℝ → ℝ) where
@@ -90,7 +82,7 @@ structure AnalyticSurgeryProfile {P : OrientedThreeStage.{u}} {g : P.Metric}
       (F.tower.history n).time i.succ ∈ Icc (t / 2) t →
       ∀ h, (records n i).nominalRadius h ≤ ε * parameters.neckRadius t
 
-def hasAnalyticAdmissibility {P : OrientedThreeStage.{u}} {g : P.Metric}
+@[expose] def hasAnalyticAdmissibility {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (δ : ℝ → ℝ) : Prop :=
   Nonempty (AnalyticSurgeryProfile F δ)
 

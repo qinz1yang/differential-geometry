@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryParabolicBall.Defs
 public import Mathlib.Topology.Order.Compact
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalNorm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.GoodPointDerivatives
@@ -9,7 +10,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Hist
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTerminalConvergence
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section
@@ -40,20 +41,6 @@ private theorem normSq0S_point_eq_of_stage_eq
   subst k
   rfl
 
-def isRmControlled (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t)
-    (H.activeStage_mono hat) p) (r : ℝ) : Prop :=
-  (∀ (s : Icc (0 : ℝ) H.horizon) (has : a ≤ s) (hst : s ≤ t),
-    r ^ 4 * normSq0S (H.stageMetric (H.activeStage s) s)
-      (A.point (H.activeStage s) (H.activeStage_mono has) (H.activeStage_mono hst)) 4
-      (metricRm04At (H.stageMetric (H.activeStage s) s)
-        (A.point (H.activeStage s) (H.activeStage_mono has) (H.activeStage_mono hst))) ≤ 1) ∧
-  ∀ (i : Fin H.eventCount) (hf : H.activeStage a ≤ i.castSucc) (hl : i.succ ≤ H.activeStage t),
-    let x : (H.event i).incoming.terminalRegularOpen :=
-      ⟨A.point i.castSucc hf (i.castSucc_lt_succ.le.trans hl),
-        (A.crossing i hf hl).mem_terminalRegularRegion (H.event i)⟩
-    r ^ 4 * normSq0S (H.event i).terminal.metric x 4
-      (metricRm04At (H.event i).terminal.metric x) ≤ 1
-
 theorem isRmControlled.restrictFirst
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t)
       (H.activeStage_mono hat) p) {r r' : ℝ} (hA : A.isRmControlled (hat := hat) r)
@@ -74,14 +61,6 @@ end BackwardPointTrace
 namespace ObservedHistory
 
 variable (H : ObservedHistory.{u})
-
-def isParabolicallyRmControlledBall (t : Icc (0 : ℝ) H.horizon)
-    (p : (H.stageAt t).Carrier) (r : ℝ) : Prop :=
-  0 < r ∧ ∃ (a : Icc (0 : ℝ) H.horizon) (hat : a ≤ t),
-    (a : ℝ) = (t : ℝ) - r ^ 2 ∧
-      ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p r,
-        ∃ A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) x,
-          A.isRmControlled (hat := hat) r
 
 theorem isParabolicallyRmControlledBall.radius_sq_le_time
     {t : Icc (0 : ℝ) H.horizon} {p : (H.stageAt t).Carrier} {r : ℝ}
