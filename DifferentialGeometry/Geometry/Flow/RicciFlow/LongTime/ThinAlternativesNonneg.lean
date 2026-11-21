@@ -18,7 +18,7 @@ universe u
 
 open DifferentialGeometry.RicciFlow.LongTime
 
-def hyperbolicOrThin_nonnegative {M : ConnectedClosedOrientedManifold.{u} 3}
+def hyperbolicOrThinOfNonnegative {M : ConnectedClosedOrientedManifold.{u} 3}
     (D : TorusDecomposition M)
     (metric : (i : Fin D.components.count) →
       SmoothRiemannianMetric (D.component i).model (D.component i).Carrier)

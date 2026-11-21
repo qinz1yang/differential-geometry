@@ -86,7 +86,7 @@ theorem hfull_of_stateStrong {pBase : CutoffParameters} {C : ClosedBirthConstant
     have h2 := R1.metric_heq (Fin.last _) s.time hdom
     rw [hcast] at h2
     exact h1.symm.trans h2
-  let xH : (H.toHistory.stageAt tH).Carrier := s16d_castPoint hstage.symm x
+  let xH : (H.toHistory.stageAt tH).Carrier := DifferentialGeometry.RicciFlow.Surgery.Topology.castPoint hstage.symm x
   have hxH : HEq xH x := s16d_castPoint_heq hstage.symm x
   have hscal := metricScalarAt_eq_of_heq hstage hmetric hxH
   have hρ : q.neckRadius s.time = (S.state (⌈s.time⌉₊ + 1)).parameters.neckRadius s.time :=
@@ -111,7 +111,7 @@ theorem hfull_of_stateStrong {pBase : CutoffParameters} {C : ClosedBirthConstant
   obtain ⟨s', G, hGa, hGf⟩ := hneck nk hnk
   have hK := H.toHistory.historyStrongNeckFull_restrict tH (Fin.last _) G hGf
   have hGK := H.toHistory.incomingAgree_restrict_last tH G (t := s.time) le_rfl hGa
-  refine ⟨s', s16d_castSlab hstage htime G, ?_, ?_⟩
+  refine ⟨s', castSlab hstage htime G, ?_, ?_⟩
   · exact ObservedHistory.incomingAgree_of_samePresentation_last R1
       (s16d_castSlab_heq hstage htime G) le_rfl hGK
   · exact ObservedHistory.HistoryStrongNeckFull.of_samePresentation R1 R1.count_eq

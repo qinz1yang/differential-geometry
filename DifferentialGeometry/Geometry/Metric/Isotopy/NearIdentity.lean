@@ -310,7 +310,7 @@ theorem exists_compactly_supported_isotopy_of_ck_close_in_open [ConnectedSpace M
   refine ⟨ε', hε', fun Φ hΦ hdist hclose => ?_⟩
   obtain ⟨X, G, hXs, hsmall, hsmall1, hX0, hXΦ, hGs, hG1, hG2, hclose2⟩ := h Φ hΦ hdist hclose
   have heq : ∀ t ∈ Icc (0 : ℝ) 1, ∀ x : M,
-      exp_flow_of_inverse g hEnorm X G 0 t x = scaledExp g hEnorm X t x :=
+      expFlowOfInverse g hEnorm X G 0 t x = scaledExp g hEnorm X t x :=
     fun t ht x => psi_zero_left g hEnorm X G hG1 ht x
   have htan : ∀ q, tanLen g (secBundle X q) < ε / K :=
     fun q => tanLen_lt_of_CkSmall g A hD2A X hX0 (div_pos hε hK0) hsmall q
@@ -318,7 +318,7 @@ theorem exists_compactly_supported_isotopy_of_ck_close_in_open [ConnectedSpace M
     have : K * (ε / K) ^ 2 = ε ^ 2 / K := by field_simp
     rw [this]
     exact div_le_self (sq_nonneg ε) hK1
-  refine ⟨X, exp_flow_of_inverse g hEnorm X G, D2, hXs, CkSmall_mono g hsmall le_rfl hεK, hX0, hXΦ, hD2,
+  refine ⟨X, expFlowOfInverse g hEnorm X G, D2, hXs, CkSmall_mono g hsmall le_rfl hεK, hX0, hXΦ, hD2,
     contMDiff_psi g hEnorm X hXs G hGs, psi_self g hEnorm X G hG2,
     psi_cocycle g hEnorm X G hG1, fun s t y hy => psi_fixed g hEnorm X G hX0 hG1 s t hy,
     fun t ht x _ => heq t ht x, ?_, hD2V, heq, ?_, ?_, ?_⟩

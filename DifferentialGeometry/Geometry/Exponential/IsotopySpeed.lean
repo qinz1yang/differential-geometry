@@ -108,9 +108,9 @@ theorem speed_bound (X : ∀ y : M, TangentSpace 𝓘(ℝ, E) y)
         (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (scaledExp g hEnorm X μ) q w))
     {ε : ℝ} (htan : ∀ q, tanLen g (secBundle X q) < ε) {μ : ℝ} (hμ : μ ∈ Icc (0 : ℝ) 1)
     (p : M) :
-    let v := mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun r => exp_flow_of_inverse g hEnorm X G r 0 p) μ
+    let v := mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun r => expFlowOfInverse g hEnorm X G r 0 p) μ
       ((NormedSpace.fromTangentSpace (𝕜 := ℝ) μ).symm (1 : ℝ))
-    g.inner (exp_flow_of_inverse g hEnorm X G μ 0 p) v v ≤ K * ε ^ 2 := by
+    g.inner (expFlowOfInverse g hEnorm X G μ 0 p) v v ≤ K * ε ^ 2 := by
   intro v
   set q := G μ p with hq
   set F : ℝ × M → M := fun z => scaledExp g hEnorm X z.1 z.2 with hF
@@ -119,7 +119,7 @@ theorem speed_bound (X : ∀ y : M, TangentSpace 𝓘(ℝ, E) y)
       (fun z : ℝ × M => secBundle X z.2) (fun z => z.1) (hX.comp contMDiff_snd) contMDiff_fst
   have hc : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ (fun r => G r p) :=
     hGs.comp (contMDiff_id.prodMk contMDiff_const)
-  have hfun : (fun r => exp_flow_of_inverse g hEnorm X G r 0 p) = fun r => G r p :=
+  have hfun : (fun r => expFlowOfInverse g hEnorm X G r 0 p) = fun r => G r p :=
     funext fun r => psi_zero_right g hEnorm X G r p
   set dv : TangentSpace 𝓘(ℝ, E) q := mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun r => G r p) μ (1 : ℝ) with hdv
   have hvdv : (v : E) = (dv : E) := by
@@ -157,7 +157,7 @@ theorem speed_bound (X : ∀ y : M, TangentSpace 𝓘(ℝ, E) y)
         g.inner (intrinsicGeodesic g hEnorm q (X q) μ) u u := by simp
     refine h1.trans (Eq.trans ?_ (h2.trans (intrinsicGeodesic_speedSq_eq g hEnorm q (X q) μ)))
     rfl
-  have hgoal : g.inner (exp_flow_of_inverse g hEnorm X G μ 0 p) v v = g.inner q dv dv :=
+  have hgoal : g.inner (expFlowOfInverse g hEnorm X G μ 0 p) v v = g.inner q dv dv :=
     congrArg₂ (fun (x : M) (w : E) => g.inner x w w) (psi_zero_right g hEnorm X G μ p) hvdv
   rw [hgoal]
   have hμ2 : |μ| ≤ 2 := abs_le.mpr ⟨by linarith [hμ.1], by linarith [hμ.2]⟩

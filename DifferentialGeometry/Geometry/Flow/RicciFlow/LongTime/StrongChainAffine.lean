@@ -21,7 +21,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 theorem s16d_opens_heq {P P' : OrientedThreeStage.{u}} (h : P' = P) {O' : Opens P'.Carrier}
-    {O : Opens P.Carrier} (hmem : ∀ q : P.Carrier, s16d_castPoint h.symm q ∈ O' ↔ q ∈ O) :
+    {O : Opens P.Carrier} (hmem : ∀ q : P.Carrier, castPoint h.symm q ∈ O' ↔ q ∈ O) :
     HEq O' O := by
   subst h
   exact heq_of_eq (Opens.ext (Set.ext fun q => hmem q))
@@ -59,7 +59,7 @@ private theorem s16d_localPull_heq {P P' Q Q' : OrientedThreeStage.{u}} (hP : P'
 
 theorem castIncomingSlab_metric_heq {P Q : OrientedThreeStage.{u}} {a a' s : ℝ} (hP : P = Q)
     (ha : a = a') (G : P.IncomingSlab a s) (τ : ℝ) :
-    HEq ((s16d_castSlab hP ha G).flow.base.metric τ) (G.flow.base.metric τ) := by
+    HEq ((castSlab hP ha G).flow.base.metric τ) (G.flow.base.metric τ) := by
   subst hP
   subst ha
   rfl
@@ -198,9 +198,9 @@ universe u
 variable {K J : RetainedCoreHistory.{u}} {c : ℝ} {offset : ℕ}
   (A : DifferentialGeometry.RicciFlow.Surgery.AffineEventPrefix K J c offset (Fin.last K.eventCount))
 
-def s16d_slab (k : Fin (K.eventCount + 1)) {s : ℝ} (G : (K.stage k).IncomingSlab (K.time k) s) :
+def incomingSlabTimeTranslate (k : Fin (K.eventCount + 1)) {s : ℝ} (G : (K.stage k).IncomingSlab (K.time k) s) :
     (J.stage (A.stageIndex k)).IncomingSlab (J.time (A.stageIndex k)) (s + c) :=
-  s16d_castSlab (A.stageIndex_stage k).symm (A.stageIndex_time k).symm (G.timeTranslate c)
+  castSlab (A.stageIndex_stage k).symm (A.stageIndex_time k).symm (G.timeTranslate c)
 
 theorem s16d_exists_eventIndex {first : Fin (K.eventCount + 1)} (j : Fin J.eventCount)
     (hj : A.stageIndex first ≤ j.castSucc) : ∃ i : Fin K.eventCount, A.eventIndex i = j := by
@@ -218,8 +218,8 @@ theorem s16d_exists_eventIndex {first : Fin (K.eventCount + 1)} (j : Fin J.event
 theorem historyStrongNeckFull_affine (k : Fin (K.eventCount + 1)) {s : ℝ}
     (G : (K.stage k).IncomingSlab (K.time k) s) {eps : ℝ} {y : (K.stage k).Carrier} {t : ℝ}
     (h : K.toHistory.HistoryStrongNeckFull k G eps y t) :
-    J.toHistory.HistoryStrongNeckFull (A.stageIndex k) (A.s16d_slab k G) eps
-      (s16d_castPoint (A.stageIndex_stage k).symm y) (t + c) := by
+    J.toHistory.HistoryStrongNeckFull (A.stageIndex k) (A.incomingSlabTimeTranslate k G) eps
+      (Topology.castPoint (A.stageIndex_stage k).symm y) (t + c) := by
   obtain ⟨first, hle, hts, gflow, htk, hfirst, hslab, hcur, hsol, z, hz, ⟨nk⟩⟩ := h
   have hle' : A.stageIndex first ≤ A.stageIndex k := (A.stageIndex_le_iff _ _).mpr hle
   have hO : HEq (J.toHistory.backwardSurvivorDomain (A.stageIndex first) (A.stageIndex k) hle')
@@ -255,7 +255,7 @@ theorem historyStrongNeckFull_affine (k : Fin (K.eventCount + 1)) {s : ℝ}
       (fun x' x hx => ?_) _ _).symm))
   refine s16d_subtype_heq (A.stageIndex_stage i.castSucc) hT ?_
   let B := Classical.choice x.property
-  have hend : s16d_castPoint (A.stageIndex_stage k).symm x.val = x'.val :=
+  have hend : Topology.castPoint (A.stageIndex_stage k).symm x.val = x'.val :=
     eq_of_heq ((s16d_castPoint_heq _ _).trans (s16d_val_heq (A.stageIndex_stage k) hO hx).symm)
   let B' := backwardPointTraceOfPointEq (A.traceEquiv first k hle x.val B) hend
   exact (heq_of_eq (J.toHistory.backwardSurvivorMap_eq_point _ _ hle' _ hj
@@ -267,10 +267,10 @@ theorem historyStrongNeckFull_affine (k : Fin (K.eventCount + 1)) {s : ℝ}
 theorem stronglyCanonicalAtFull_affine (k : Fin (K.eventCount + 1)) {s : ℝ}
     (G : (K.stage k).IncomingSlab (K.time k) s) {ε ε₁ C1 C2 : ℝ} {y : (K.stage k).Carrier}
     {t : ℝ} (h : K.StronglyCanonicalAtFull k G ε ε₁ C1 C2 y t) :
-    J.StronglyCanonicalAtFull (A.stageIndex k) (A.s16d_slab k G) ε ε₁ C1 C2
-      (s16d_castPoint (A.stageIndex_stage k).symm y) (t + c) := by
+    J.StronglyCanonicalAtFull (A.stageIndex k) (A.incomingSlabTimeTranslate k G) ε ε₁ C1 C2
+      (Topology.castPoint (A.stageIndex_stage k).symm y) (t + c) := by
   obtain ⟨W, hW, himp⟩ := h
-  have hmet : HEq (G.flow.base.metric t) ((A.s16d_slab k G).flow.base.metric (t + c)) :=
+  have hmet : HEq (G.flow.base.metric t) ((A.incomingSlabTimeTranslate k G).flow.base.metric (t + c)) :=
     (heq_of_eq (G.timeTranslate_metric_add c t)).symm.trans
       (castIncomingSlab_metric_heq _ _ (G.timeTranslate c) (t + c)).symm
   obtain ⟨W', hW', hrefl⟩ := s16d_witness_transport (A.stageIndex_stage k).symm hmet
@@ -285,7 +285,7 @@ theorem incomingAgree_affine
     (k : Fin (K.eventCount + 1)) {s : ℝ} (G : (K.stage k).IncomingSlab (K.time k) s) {t : ℝ}
     (hagree : ∀ τ ∈ Icc (K.time k) t, G.flow.base.metric τ = K.toHistory.stageMetric k τ) :
     ∀ τ ∈ Icc (J.time (A.stageIndex k)) (t + c),
-      (A.s16d_slab k G).flow.base.metric τ = J.toHistory.stageMetric (A.stageIndex k) τ := by
+      (A.incomingSlabTimeTranslate k G).flow.base.metric τ = J.toHistory.stageMetric (A.stageIndex k) τ := by
   intro τ hτ
   have e := A.stageIndex_time k
   have hm := A.stageMetric_shift_heq hfinal k (τ - c)

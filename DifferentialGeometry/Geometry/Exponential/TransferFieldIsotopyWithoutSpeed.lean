@@ -38,7 +38,7 @@ theorem scaledExp_zero (X : ∀ y : M, TangentSpace I y) (x : M) :
   simp only [scaledExp, zero_smul]
   exact expMapIntrinsic_zero g hEnorm x
 
-def exp_flow_of_inverse (X : ∀ y : M, TangentSpace I y) (G : ℝ → M → M) (s t : ℝ) (y : M) : M :=
+def expFlowOfInverse (X : ∀ y : M, TangentSpace I y) (G : ℝ → M → M) (s t : ℝ) (y : M) : M :=
   scaledExp g hEnorm X (clamp t) (G s y)
 
 omit [LocallyCompactSpace M] in
@@ -46,7 +46,7 @@ theorem contMDiff_psi (X : ∀ y : M, TangentSpace I y)
     (hX : ContMDiff I I.tangent ∞ (secBundle X)) (G : ℝ → M → M)
     (hG : ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ (fun q : ℝ × M => G q.1 q.2)) :
     ContMDiff ((𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)).prod I) I ∞
-      (fun q : (ℝ × ℝ) × M => exp_flow_of_inverse g hEnorm X G q.1.1 q.1.2 q.2) :=
+      (fun q : (ℝ × ℝ) × M => expFlowOfInverse g hEnorm X G q.1.1 q.1.2 q.2) :=
   contMDiff_scaledExp (J := (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)).prod I) g hEnorm
     (fun q : (ℝ × ℝ) × M => secBundle X (G q.1.1 q.2))
     (fun q : (ℝ × ℝ) × M => clamp q.1.2)
@@ -56,50 +56,50 @@ theorem contMDiff_psi (X : ∀ y : M, TangentSpace I y)
 omit [LocallyCompactSpace M] in
 theorem psi_self (X : ∀ y : M, TangentSpace I y) (G : ℝ → M → M)
     (hG2 : ∀ μ y, scaledExp g hEnorm X (clamp μ) (G μ y) = y) (s : ℝ) (y : M) :
-    exp_flow_of_inverse g hEnorm X G s s y = y := hG2 s y
+    expFlowOfInverse g hEnorm X G s s y = y := hG2 s y
 
 omit [LocallyCompactSpace M] in
 theorem psi_cocycle (X : ∀ y : M, TangentSpace I y) (G : ℝ → M → M)
     (hG1 : ∀ μ x, G μ (scaledExp g hEnorm X (clamp μ) x) = x) (s t u : ℝ) (y : M) :
-    exp_flow_of_inverse g hEnorm X G t u (exp_flow_of_inverse g hEnorm X G s t y) = exp_flow_of_inverse g hEnorm X G s u y := by
-  simp only [exp_flow_of_inverse, hG1]
+    expFlowOfInverse g hEnorm X G t u (expFlowOfInverse g hEnorm X G s t y) = expFlowOfInverse g hEnorm X G s u y := by
+  simp only [expFlowOfInverse, hG1]
 
 omit [LocallyCompactSpace M] in
 theorem psi_fixed (X : ∀ y : M, TangentSpace I y) (G : ℝ → M → M) {D2 : Set M}
     (hX0 : ∀ p, p ∉ D2 → X p = 0)
     (hG1 : ∀ μ x, G μ (scaledExp g hEnorm X (clamp μ) x) = x) (s t : ℝ) {y : M}
-    (hy : y ∉ D2) : exp_flow_of_inverse g hEnorm X G s t y = y := by
+    (hy : y ∉ D2) : expFlowOfInverse g hEnorm X G s t y = y := by
   have h1 : scaledExp g hEnorm X (clamp s) y = y :=
     scaledExp_zero_field g hEnorm X _ (hX0 y hy)
   have h2 : G s y = y := by
     have := hG1 s y
     rwa [h1] at this
-  simp only [exp_flow_of_inverse, h2]
+  simp only [expFlowOfInverse, h2]
   exact scaledExp_zero_field g hEnorm X _ (hX0 y hy)
 
 omit [LocallyCompactSpace M] in
 theorem psi_zero_left (X : ∀ y : M, TangentSpace I y) (G : ℝ → M → M)
     (hG1 : ∀ μ x, G μ (scaledExp g hEnorm X (clamp μ) x) = x) {t : ℝ}
     (ht : t ∈ Icc (0 : ℝ) 1) (x : M) :
-    exp_flow_of_inverse g hEnorm X G 0 t x = scaledExp g hEnorm X t x := by
+    expFlowOfInverse g hEnorm X G 0 t x = scaledExp g hEnorm X t x := by
   have h0 : G 0 x = x := by
     have := hG1 0 x
     rwa [clamp_zero, scaledExp_zero g hEnorm] at this
   have ht' : t ∈ Ioo (-1 / 2 : ℝ) (3 / 2) :=
     ⟨(show (-1 / 2 : ℝ) < 0 by norm_num).trans_le ht.1,
       ht.2.trans_lt (show (1 : ℝ) < 3 / 2 by norm_num)⟩
-  simp only [exp_flow_of_inverse, h0, clamp_eq_self ht']
+  simp only [expFlowOfInverse, h0, clamp_eq_self ht']
 
 omit [LocallyCompactSpace M] in
 theorem psi_zero_right (X : ∀ y : M, TangentSpace I y) (G : ℝ → M → M) (μ : ℝ) (p : M) :
-    exp_flow_of_inverse g hEnorm X G μ 0 p = G μ p := by
-  simp only [exp_flow_of_inverse, clamp_zero, scaledExp_zero g hEnorm]
+    expFlowOfInverse g hEnorm X G μ 0 p = G μ p := by
+  simp only [expFlowOfInverse, clamp_zero, scaledExp_zero g hEnorm]
 
 omit [LocallyCompactSpace M] in
 theorem psi_displacement (X : ∀ y : M, TangentSpace I y) (G : ℝ → M → M)
     (hG2 : ∀ μ y, scaledExp g hEnorm X (clamp μ) (G μ y) = y) {ε : ℝ}
     (htan : ∀ p, tanLen g (secBundle X p) < ε) {μ : ℝ} (hμ : μ ∈ Icc (0 : ℝ) 1) (p : M) :
-    riemannianEDistOf g p (exp_flow_of_inverse g hEnorm X G μ 0 p) ≤ ENNReal.ofReal ε := by
+    riemannianEDistOf g p (expFlowOfInverse g hEnorm X G μ 0 p) ≤ ENNReal.ofReal ε := by
   rw [psi_zero_right g hEnorm]
   have hμ' : μ ∈ Ioo (-1 / 2 : ℝ) (3 / 2) :=
     ⟨(show (-1 / 2 : ℝ) < 0 by norm_num).trans_le hμ.1,
@@ -200,11 +200,11 @@ theorem exists_CkSmall_transfer_field_with_isotopy_without_speed [ConnectedSpace
   refine ⟨ε', hε', fun Φ hΦ hdist hclose => ?_⟩
   obtain ⟨X, G, hXs, hsmall, _, hX0, hXΦ, hGs, hG1, hG2, hclose2⟩ := h Φ hΦ hdist hclose
   have heq : ∀ t ∈ Icc (0 : ℝ) 1, ∀ x : M,
-      exp_flow_of_inverse g hEnorm X G 0 t x = scaledExp g hEnorm X t x :=
+      expFlowOfInverse g hEnorm X G 0 t x = scaledExp g hEnorm X t x :=
     fun t ht x => psi_zero_left g hEnorm X G hG1 ht x
   have htan : ∀ q, tanLen g (secBundle X q) < ε :=
     fun q => tanLen_lt_of_CkSmall g A hD2A X hX0 hε hsmall q
-  refine ⟨X, exp_flow_of_inverse g hEnorm X G, D2, hXs, hsmall, hX0, hXΦ, hD2,
+  refine ⟨X, expFlowOfInverse g hEnorm X G, D2, hXs, hsmall, hX0, hXΦ, hD2,
     contMDiff_psi g hEnorm X hXs G hGs, psi_self g hEnorm X G hG2,
     psi_cocycle g hEnorm X G hG1, fun s t y hy => psi_fixed g hEnorm X G hX0 hG1 s t hy,
     fun t ht x _ => heq t ht x, ?_, hD2V, heq, hclose2, ?_⟩

@@ -145,11 +145,11 @@ theorem strongAtIdx_affine {Kp J : RetainedCoreHistory.{u}} {c : ℝ} {offset : 
     (k : Fin (Kp.eventCount + 1)) (τ : ℝ) (y : (Kp.stage k).Carrier)
     (h : StrongAtIdx Kp.toHistory ε C1 C2 k τ y) :
     StrongAtIdx J.toHistory ε C1' C2' (A.stageIndex k) (τ + c)
-      (s16d_castPoint (A.stageIndex_stage k).symm y) := by
+      (Topology.castPoint (A.stageIndex_stage k).symm y) := by
   refine strongAtIdx_transport (X := Kp.toHistory) (Y := J.toHistory)
     (A.stageIndex_stage k).symm (A.stageMetric_shift_heq hfinal k τ).symm
     (s16d_castPoint_heq _ y).symm hC1 hC2 (fun s' G hagree hN => ?_) h
-  exact ⟨s' + c, A.s16d_slab k G, A.incomingAgree_affine hfinal k G hagree,
+  exact ⟨s' + c, A.incomingSlabTimeTranslate k G, A.incomingAgree_affine hfinal k G hagree,
     A.historyStrongNeckFull_affine k G hN⟩
 
 theorem strongAtIdx_samePresentation {H K : ObservedHistory.{u}} (R : H.SamePresentation K)
@@ -167,7 +167,7 @@ theorem strongAtIdx_samePresentation {H K : ObservedHistory.{u}} (R : H.SamePres
   refine strongAtIdx_transport hstage ?_ hxy hC1 hC2 (fun s' G hagree hN => ?_) h
   · rw [hkk]
     exact R.metric_heq k τ hdom
-  · refine ⟨s', s16d_castSlab hstage htime G, ?_, ?_⟩
+  · refine ⟨s', castSlab hstage htime G, ?_, ?_⟩
     · exact ObservedHistory.incomingAgree_of_samePresentation R hk
         (s16d_castSlab_heq hstage htime G)
         (fun τ' hτ' => ObservedHistory.stageDomain_of_le H k hdom hτ'.1 hτ'.2) hagree
@@ -227,7 +227,7 @@ theorem strongAt_newWindow {Kp J : RetainedCoreHistory.{u}} {c : ℝ} {offset : 
   obtain rfl : tJ = A.shiftTime hhor t' := Subtype.ext htJ
   have hst : J.toHistory.stageAt (A.shiftTime hhor t') = Kp.toHistory.stageAt t' :=
     A.stageAt_shift_eq hhor t'
-  let xK : (Kp.toHistory.stage (Kp.toHistory.activeStage t')).Carrier := s16d_castPoint hst xJ
+  let xK : (Kp.toHistory.stage (Kp.toHistory.activeStage t')).Carrier := Topology.castPoint hst xJ
   have hxK : HEq xK xJ := s16d_castPoint_heq hst xJ
   have hqK : q < metricScalarAt (Kp.toHistory.stageMetric (Kp.toHistory.activeStage t') t') xK := by
     rw [metricScalarAt_eq_of_heq hst (A.sliceMetric_shift_heq hhor hfinal t') hxK.symm] at hx
@@ -285,7 +285,7 @@ theorem step_strong {H J Kp : RetainedCoreHistory.{u}}
     let tH : Icc (0 : ℝ) H.toHistory.horizon := ⟨t, t.2.1, htH⟩
     have hstage : H.toHistory.stageAt tH = J.toHistory.stageAt t := hIJ.stageAt_eq tH
     let xH : (H.toHistory.stage (H.toHistory.activeStage tH)).Carrier :=
-      s16d_castPoint hstage.symm x
+      Topology.castPoint hstage.symm x
     have hxH : HEq xH x := s16d_castPoint_heq hstage.symm x
     have hscal := metricScalarAt_eq_of_heq hstage (hIJ.sliceMetric_heq tH) hxH
     have hregH : H.time (H.toHistory.activeStage tH) < (tH : ℝ) :=

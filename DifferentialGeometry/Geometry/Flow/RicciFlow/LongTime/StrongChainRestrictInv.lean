@@ -99,22 +99,22 @@ theorem incomingAgree_of_samePresentation {H K : ObservedHistory.{u}}
 
 end ObservedHistory
 
-def s16d_castPoint {P Q : OrientedThreeStage.{u}} (h : P = Q) (x : P.Carrier) : Q.Carrier :=
+def castPoint {P Q : OrientedThreeStage.{u}} (h : P = Q) (x : P.Carrier) : Q.Carrier :=
   h ▸ x
 
 theorem s16d_castPoint_heq {P Q : OrientedThreeStage.{u}} (h : P = Q) (x : P.Carrier) :
-    HEq (s16d_castPoint h x) x := by
+    HEq (castPoint h x) x := by
   cases h
   rfl
 
-def s16d_castSlab {P Q : OrientedThreeStage.{u}} {a a' s : ℝ} (hP : P = Q) (ha : a = a')
+def castSlab {P Q : OrientedThreeStage.{u}} {a a' s : ℝ} (hP : P = Q) (ha : a = a')
     (G : P.IncomingSlab a s) : Q.IncomingSlab a' s := by
   subst hP
   subst ha
   exact G
 
 theorem s16d_castSlab_heq {P Q : OrientedThreeStage.{u}} {a a' s : ℝ} (hP : P = Q)
-    (ha : a = a') (G : P.IncomingSlab a s) : HEq G (s16d_castSlab hP ha G) := by
+    (ha : a = a') (G : P.IncomingSlab a s) : HEq G (castSlab hP ha G) := by
   subst hP
   subst ha
   rfl
