@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Morse.Cancellation.Setup.CancelModel
 public import DifferentialGeometry.Topology.Morse.Cancellation.Setup.CancelTransverse
+public import DifferentialGeometry.Topology.Morse.Cancellation.Setup.CancelField.Defs
 
 @[expose] public section
 
@@ -146,7 +147,6 @@ namespace IndexZeroCancellingPair
 
 variable [DecidableEq M] {a' b' : ℝ} {p q : M} (c : IndexZeroCancellingPair I f a' b' p q)
 
-def m' : ℝ := 3 / c.e.r₀ + 3 / c.d.r₀ + 1
 
 theorem three_div_r₀p_lt_m' : 3 / c.e.r₀ < c.m' := by
   unfold m'
@@ -172,10 +172,6 @@ theorem hm_p (y : Fin n → ℝ) : ModelField.theta c.e.r₀ y * morseNorm n y <
 theorem hm_q (y : Fin n → ℝ) : ModelField.theta c.d.r₀ y * morseNorm n y < c.m' :=
   theta_mul_morseNorm_lt c.d.hr₀ c.three_div_r₀q_lt_m' y
 
-def lo₁ : ℝ := c.c₁ - c.η / 4
-def lo₂ : ℝ := c.c₁ + c.η / 4
-def hi₁ : ℝ := c.c₂ - c.η / 4
-def hi₂ : ℝ := c.c₂ + c.η / 4
 
 theorem lo₁_lt_lo₂ : c.lo₁ < c.lo₂ := by unfold lo₁ lo₂; linarith [c.η_pos]
 theorem hi₁_lt_hi₂ : c.hi₁ < c.hi₂ := by unfold hi₁ hi₂; linarith [c.η_pos]
@@ -192,11 +188,7 @@ theorem η_lt_c₂_sub_c₁ : c.η < c.c₂ - c.c₁ := by
 theorem lo₂_lt_hi₁ : c.lo₂ < c.hi₁ := by
   unfold lo₂ hi₁; linarith [c.η_lt_c₂_sub_c₁, c.η_pos]
 
-def ρA : ℝ := Real.sqrt (2 * c.ε₁ - c.η / 2)
-def ρB : ℝ := Real.sqrt (2 * c.ε₁ + c.η / 2)
 
-def uA : ℝ := Real.sqrt (2 * c.ε₂ - c.η / 2)
-def uB : ℝ := Real.sqrt (2 * c.ε₂ + c.η / 2)
 
 theorem two_ε₁_sub_pos : 0 < 2 * c.ε₁ - c.η / 2 := by
   have := c.η_lt_left; have := c.ε₁_pos; nlinarith [sq_nonneg c.e.r₀]
@@ -241,7 +233,6 @@ theorem ρB_sq_eq : c.ρB ^ 2 = 2 * (c.lo₂ - f p) := by rw [c.ρB_sq]; unfold 
 theorem uA_sq_eq : c.uA ^ 2 = 2 * (f q - c.hi₂) := by rw [c.uA_sq]; unfold hi₂ c₂; ring
 theorem uB_sq_eq : c.uB ^ 2 = 2 * (f q - c.hi₁) := by rw [c.uB_sq]; unfold hi₁ c₂; ring
 
-def e₁ : Fin n → ℝ := (Real.sqrt (2 * c.ε))⁻¹ • c.y₀
 
 theorem sqrt_two_ε_pos : 0 < Real.sqrt (2 * c.ε) := Real.sqrt_pos.2 (by linarith [c.hε])
 
@@ -255,7 +246,6 @@ theorem morseNorm_e₁ : morseNorm n c.e₁ = 1 := by
 theorem y₀_eq : c.y₀ = Real.sqrt (2 * c.ε) • c.e₁ := by
   rw [e₁, smul_smul, mul_inv_cancel₀ c.sqrt_two_ε_pos.ne', one_smul]
 
-def σ : ℝ := if c.i = 0 then 1 else -1
 
 theorem σ_eq : c.σ = 1 ∨ c.σ = -1 := by
   unfold σ; split_ifs <;> simp
@@ -266,7 +256,6 @@ theorem σ_ne_zero : c.σ ≠ 0 := by rcases c.σ_eq with h | h <;> rw [h] <;> n
 
 theorem abs_σ : |c.σ| = 1 := by rcases c.σ_eq with h | h <;> rw [h] <;> norm_num
 
-def e₀' : Fin n → ℝ := e₀ c.d.hk c.hkq
 
 theorem armPt_eq : c.d.armPt c.hkq c.ε c.i = (c.σ * Real.sqrt (2 * c.ε)) • c.e₀' := by
   unfold MorseNormalChart.armPt e₀' e₀ σ
@@ -284,9 +273,7 @@ theorem morseNorm_e₀' : morseNorm n c.e₀' = 1 := by
 theorem z₀_eq : c.z₀ = c.d.χ ((c.σ * Real.sqrt (2 * c.ε)) • c.e₀') := by
   unfold z₀; rw [c.armPt_eq]
 
-def pBall' : Set M := c.e.χ '' {y | morseNorm n y ^ 2 < 3 * c.ε}
 
-def qBall' : Set M := c.d.χ '' {y | morseNorm n y ^ 2 < 3 * c.ε}
 
 theorem three_ε_lt_rmp_sq : 3 * c.ε < c.D.rm p c.hp ^ 2 := by linarith [c.hrmp, c.hε]
 theorem three_ε_lt_rmq_sq : 3 * c.ε < c.D.rm q c.hq ^ 2 := by linarith [c.hrmq, c.hε]
@@ -356,7 +343,6 @@ theorem f_chart_q {y : Fin n → ℝ} (hy : morseNorm n y ≤ c.d.R) :
     f (c.d.χ y) = f q + (‖posPart c.d.hk y‖ ^ 2 - uq c.d.hk c.hkq y ^ 2) / 2 := by
   rw [c.d.hnorm y hy, morseNormalForm_split, norm_negPart_sq c.d.hk c.hkq]; ring
 
-def orientedChartTube : Set M := c.openChartTube ∩ {x | 0 < c.σ * uq c.d.hk c.hkq (c.w x)}
 
 theorem orientedChartTube_subset : c.orientedChartTube ⊆ c.openChartTube := inter_subset_left
 
@@ -947,9 +933,7 @@ theorem f_le_of_axis_p {a : ℝ} (ha₀ : c.e.r₀ < a) (ha : a ^ 2 < 3 * c.ε) 
     ⟨a • c.e₁, by change morseNorm n (a • c.e₁) ^ 2 < 3 * c.ε; rw [hnorm]; exact ha, rfl⟩
     hmem
 
-def ψm (x : M) : ℝ := plateau c.lo₁ c.lo₂ c.hi₁ c.hi₂ (f x)
 
-def ψm' (x : M) : ℝ := plateau (c.c₁ - c.η / 2) c.lo₁ c.hi₂ (c.c₂ + c.η / 2) (f x)
 
 theorem ψm_nonneg (x : M) : 0 ≤ c.ψm x := plateau_nonneg _ _ _ _ _
 theorem ψm_le_one (x : M) : c.ψm x ≤ 1 := plateau_le_one _ _ _ _ _
@@ -1000,11 +984,7 @@ theorem ρB_le_R : c.ρB ≤ c.e.R := by
       (by rw [← c.ρB_sq]; exact c.ρB_sq_lt)
   linarith [c.sqrt_two_ε_lt_rmp, (c.D.hrm p c.hp).2, c.rmp_pos]
 
-def pTransverseField (y : Fin n → ℝ) : Fin n → ℝ :=
-  mfderiv I 𝓘(ℝ, Fin n → ℝ) c.e.χ.symm (c.e.χ y) (c.transverseField (c.e.χ y))
 
-def qTransverseField (y : Fin n → ℝ) : Fin n → ℝ :=
-  mfderiv I 𝓘(ℝ, Fin n → ℝ) c.d.χ.symm (c.d.χ y) (c.transverseField (c.d.χ y))
 
 theorem mem_ball_p_of_sq_lt {y : Fin n → ℝ} (hy : morseNorm n y ^ 2 < 3 * c.ε) :
     y ∈ Metric.ball (0 : Fin n → ℝ) c.e.R' :=
@@ -1028,7 +1008,6 @@ theorem transverseField_eq_zero_of_qTransverseField_eq_zero {y : Fin n → ℝ} 
   rw [h] at this
   exact this.symm.trans ((mfderiv 𝓘(ℝ, Fin n → ℝ) I c.d.χ y).map_zero)
 
-def lam : ℝ := 1 / (c.ε₂ - c.η) + 1
 
 theorem ε₂_sub_η_pos : 0 < c.ε₂ - c.η := by
   have := c.η_lt_right; nlinarith [sq_nonneg c.d.r₀]
@@ -1046,22 +1025,6 @@ theorem lam_mul : 4 < 2 * c.lam * (2 * (c.ε₂ - c.η)) := by
   have : 1 / (c.ε₂ - c.η) * (c.ε₂ - c.η) = 1 := by field_simp
   nlinarith
 
-structure CancelConsts where
-  δ : ℝ
-  δ' : ℝ
-  τ : ℝ
-  hδ : 0 < δ
-  hδδ' : 2 * δ < δ'
-  hδ'ε : δ' ^ 2 < c.ε
-  hτ : 0 < τ
-  hτ1 : τ ^ 2 ≤ 1 / 4
-  hdB : ∀ y : Fin n → ℝ, morseNorm n y ^ 2 < 3 * c.ε → c.e.χ y ∈ c.orientedChartTube →
-    0 < ‖c.ζ (c.e.χ y)‖ → ‖c.ζ (c.e.χ y)‖ < δ' →
-    axialDefectDeriv c.e₁ y (c.pTransverseField y) < 0
-  hcone : ∀ y : Fin n → ℝ, c.ρA ≤ morseNorm n y → morseNorm n y ≤ c.ρB →
-    perpSq c.e₁ y < (τ ^ 2 + 2 * δ ^ 2 / c.ρA ^ 2) * morseNorm n y ^ 2 →
-    0 < axial c.e₁ y →
-    c.e.χ y ∈ c.orientedChartTube ∧ ‖c.ζ (c.e.χ y)‖ < δ'
 
 namespace CancelConsts
 
@@ -1074,21 +1037,11 @@ theorem δ_lt_δ' : k.δ < k.δ' := by linarith [k.hδ, k.hδδ']
 theorem δ_sq_lt : 4 * k.δ ^ 2 < c.ε := by
   have := k.hδ; have := k.hδδ'; have := k.hδ'ε; nlinarith
 
-def βm (x : M) : ℝ := cut (k.δ ^ 2) ((2 * k.δ) ^ 2) (‖c.ζ x‖ ^ 2)
 
-def βm' (x : M) : ℝ := cut ((2 * k.δ) ^ 2) (k.δ' ^ 2) (‖c.ζ x‖ ^ 2)
 
-def pPerturbationField : (Fin n → ℝ) → Fin n → ℝ := CancelModel.pPerturbationField c.m' k.δ k.τ c.ρA c.ρB c.e₁
 
-def qPerturbationField : (Fin n → ℝ) → Fin n → ℝ := CancelModel.qPerturbationField c.d.hk c.hkq k.δ k.τ c.σ c.m' c.uA c.uB
 
-def middlePerturbation (x : M) : TangentSpace I x :=
-  (2 * (k.βm x * c.ψm x)) • (-c.D.V x) + (2 * (c.lam * (k.βm' x * c.ψm' x))) • c.transverseField x
 
-def localizedMiddlePerturbation : (x : M) → TangentSpace I x :=
-  fun x =>
-    (Set.indicator (M := Fin n → ℝ) c.orientedChartTube (fun x => (k.middlePerturbation x : Fin n → ℝ)) x :
-      Fin n → ℝ)
 
 theorem localizedMiddlePerturbation_of_mem {x : M} (hx : x ∈ c.orientedChartTube) : k.localizedMiddlePerturbation x = k.middlePerturbation x :=
   Set.indicator_of_mem hx _
@@ -1096,8 +1049,6 @@ theorem localizedMiddlePerturbation_of_mem {x : M} (hx : x ∈ c.orientedChartTu
 theorem localizedMiddlePerturbation_of_notMem {x : M} (hx : x ∉ c.orientedChartTube) : k.localizedMiddlePerturbation x = 0 :=
   Set.indicator_of_notMem hx _
 
-def cancellationField : (x : M) → TangentSpace I x :=
-  fun x => c.D.V x + c.e.push k.pPerturbationField x + c.d.push k.qPerturbationField x + k.localizedMiddlePerturbation x
 
 theorem cancellationField_apply (x : M) : k.cancellationField x = c.D.V x + c.e.push k.pPerturbationField x + c.d.push k.qPerturbationField x + k.localizedMiddlePerturbation x := rfl
 
@@ -1138,8 +1089,6 @@ theorem middlePerturbation_eq_zero_of {x : M} (hβ : k.βm' x * c.ψm' x = 0) : 
   rw [hβm, hβ]
   simp
 
-def qTubeCoordinates : Set (Fin n → ℝ) :=
-  {y | morseNorm n y ^ 2 ≤ 2 * k.δ' ^ 2 + 2 * c.ε₂ ∧ 0 ≤ c.σ * uq c.d.hk c.hkq y}
 
 theorem qTubeCoordinates_radius_lt : 2 * k.δ' ^ 2 + 2 * c.ε₂ < c.D.rm q c.hq ^ 2 := by
   have := k.hδ'ε; have := c.ε₂_lt_ε; have := c.hrmq; have := c.hε; linarith
@@ -1159,9 +1108,6 @@ theorem isCompact_image_qTubeCoordinates : IsCompact (c.d.χ '' k.qTubeCoordinat
   c.d.isCompact_image_of_subset k.isCompact_qTubeCoordinates (c.D.rm_lt_R' q c.hq)
     fun _ hy => (k.morseNorm_lt_rm_of_mem_qTubeCoordinates hy).le
 
-def closedFlowTube : Set M :=
-  {x | f x ∈ Icc (c.c₁ - c.η / 2) (c.c₂ + c.η / 2)} ∩
-    c.D.π c.c₂ ⁻¹' (c.d.χ '' k.qTubeCoordinates)
 
 theorem isClosed_closedFlowTube : IsClosed k.closedFlowTube :=
   (isClosed_Icc.preimage c.hfs.continuous).inter
@@ -1327,8 +1273,6 @@ theorem contMDiff_cancellationField :
   ((c.D.smooth.add_section k.contMDiff_push_pPerturbationField).add_section k.contMDiff_push_qPerturbationField).add_section
     k.contMDiff_localizedMiddlePerturbation
 
-def perturbationSupportRegion : Set M :=
-  c.e.χ '' pSupportRegion k.δ k.τ c.e₁ c.ρB ∪ c.d.χ '' qSupportRegion c.d.hk c.hkq k.δ k.τ c.σ c.uB ∪ k.closedFlowTube
 
 theorem isCompact_image_pSupportRegion : IsCompact (c.e.χ '' pSupportRegion k.δ k.τ c.e₁ c.ρB) :=
   c.e.isCompact_image_of_subset isCompact_pSupportRegion c.ρB_lt_R' fun _ hy => hy.1
@@ -1991,8 +1935,6 @@ section Holonomy
 
 open scoped RealInnerProductSpace
 
-def sheet (v : EuclideanSpace ℝ (Fin (n - c.d.k))) : Fin n → ℝ :=
-  (c.σ * Real.sqrt (2 * c.ε₂ + ‖v‖ ^ 2)) • c.e₀' + recombine c.d.hk 0 v
 
 theorem posPart_sheet (v : EuclideanSpace ℝ (Fin (n - c.d.k))) :
     posPart c.d.hk (c.sheet v) = v := by
@@ -2118,10 +2060,7 @@ theorem w_eq_sheet_ζ {x : M} (hx : x ∈ c.orientedChartTube) : c.w x = c.sheet
     rw [PiLp.smul_apply, smul_eq_mul, e1, e2, c.uq_e₀', hu, mul_one]
   · rw [c.posPart_sheet, c.ζ_def]
 
-def flowedSheet (v : EuclideanSpace ℝ (Fin (n - c.d.k))) : M :=
-  c.D.flow (c.c₂ - c.c₁) (c.d.χ (c.sheet v))
 
-def pSheetCoordinates (v : EuclideanSpace ℝ (Fin (n - c.d.k))) : Fin n → ℝ := c.e.χ.symm (c.flowedSheet v)
 
 theorem morseNorm_sheet_lt {v : EuclideanSpace ℝ (Fin (n - c.d.k))} (hv : ‖v‖ ^ 2 < c.ε) :
     morseNorm n (c.sheet v) < c.D.rm q c.hq := by
@@ -2291,8 +2230,6 @@ theorem pTransverseField_pSheetCoordinates {v : EuclideanSpace ℝ (Fin (n - c.d
     HasFDerivAt.comp_hasDerivAt (0 : ℝ) hf' (c.hasDerivAt_exp_smul v)
   rw [h3.unique h4, map_neg]
 
-def sheetProjection (y : Fin n → ℝ) : EuclideanSpace ℝ (Fin (n - c.d.k)) :=
-  posPart c.d.hk (c.d.χ.symm (c.D.flow (c.c₁ - c.c₂) (c.e.χ y)))
 
 theorem flow_flowedSheet {v : EuclideanSpace ℝ (Fin (n - c.d.k))} :
     c.D.flow (c.c₁ - c.c₂) (c.flowedSheet v) = c.d.χ (c.sheet v) := by
@@ -2399,8 +2336,6 @@ theorem fderiv_pSheetCoordinates_zero_injective {r₁ : ℝ} (hr₁ : 0 < r₁)
   simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply] at ha hb
   rw [← ha, ← hb, hab]
 
-def perpL (e₁ : Fin n → ℝ) : (Fin n → ℝ) →L[ℝ] (Fin n → ℝ) :=
-  ContinuousLinearMap.id ℝ _ - (dotL e₁).smulRight e₁
 
 theorem perpL_apply (e₁ w : Fin n → ℝ) : perpL e₁ w = perp e₁ w := by
   simp [perpL, perp, axial, dotL_apply, dot_comm]
@@ -2412,8 +2347,6 @@ theorem hasFDerivAt_perp (e₁ y : Fin n → ℝ) : HasFDerivAt (perp e₁) (per
 theorem contDiff_perp (e₁ : Fin n → ℝ) : ContDiff ℝ ∞ (perp e₁) :=
   contDiff_id.sub ((contDiff_axial e₁).smul contDiff_const)
 
-def transverseSheetMap (v : EuclideanSpace ℝ (Fin (n - c.d.k))) : EuclideanSpace ℝ (Fin n) :=
-  (EuclideanSpace.equiv (Fin n) ℝ).symm (perp c.e₁ (c.pSheetCoordinates v))
 
 theorem transverseSheetMap_zero : c.transverseSheetMap 0 = 0 := by
   unfold transverseSheetMap

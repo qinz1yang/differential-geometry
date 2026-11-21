@@ -24975,6 +24975,7 @@ public import DifferentialGeometry.Topology.Morse.Cancellation.Flow.CancelGoodEx
 public import DifferentialGeometry.Topology.Morse.Cancellation.Flow.CancellationFlowRegionExits
 public import DifferentialGeometry.Topology.Morse.Cancellation.Setup.Bridge
 public import DifferentialGeometry.Topology.Morse.Cancellation.Setup.CancelField
+public import DifferentialGeometry.Topology.Morse.Cancellation.Setup.CancelField.Defs
 public import DifferentialGeometry.Topology.Morse.Cancellation.Setup.CancelModel
 public import DifferentialGeometry.Topology.Morse.Cancellation.Setup.CancelSetup
 public import DifferentialGeometry.Topology.Morse.Cancellation.Setup.CancelTransverse
