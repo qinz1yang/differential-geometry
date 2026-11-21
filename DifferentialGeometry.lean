@@ -19498,6 +19498,7 @@ public import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
 public import DifferentialGeometry.Geometry.Metric.Coordinates.InverseGram
 public import DifferentialGeometry.Geometry.Metric.Coordinates.InverseGramPerturbation
 public import DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference
+public import DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.Defs
 public import DifferentialGeometry.Geometry.Metric.Coordinates.LieDerivativeBounds
 public import DifferentialGeometry.Geometry.Metric.Coordinates.LowerAllUpperIndices
 public import DifferentialGeometry.Geometry.Metric.Coordinates.OpenChartTimeJets

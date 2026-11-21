@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Normed.Matrix.Entrywise
 public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 public import DifferentialGeometry.Analysis.Multilinear.Coordinates.PartialDerivative
+public import DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference.Defs
 
 @[expose] public section
 
@@ -17,9 +18,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-def chartGramDiffSum (g₁ g₂ : SmoothRiemannianMetric I M) (α x : M) : ℝ :=
-  Matrix.entrywiseL1 (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g₁ α x - DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g₂ α x)
 
 lemma chartGramDiffSum_nonneg (g₁ g₂ : SmoothRiemannianMetric I M) (α x : M) :
     0 ≤ chartGramDiffSum (I := I) (M := M) g₁ g₂ α x :=
@@ -38,15 +36,6 @@ section
 
 attribute [local instance] Fintype.ofFinite Classical.propDecidable
 
-def chartGramPartialAbsDiffEntry (g₁ g₂ : SmoothRiemannianMetric I M) (α : M) (y : E)
-    (p : (Fin (Module.finrank ℝ E)) × (Fin (Module.finrank ℝ E)) ×
-      (Fin (Module.finrank ℝ E))) : ℝ :=
-  |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p.2.1 (chartGramOnE (I := I) g₁ α p.1 p.2.2) y -
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p.2.1 (chartGramOnE (I := I) g₂ α p.1 p.2.2) y|
-
-def chartGramPartialDiffSum (g₁ g₂ : SmoothRiemannianMetric I M) (α : M) (y : E) : ℝ :=
-  ∑ p, chartGramPartialAbsDiffEntry (I := I) (M := M) g₁ g₂ α y p
-
 lemma chartGramPartialDiffSum_nonneg (g₁ g₂ : SmoothRiemannianMetric I M) (α : M) (y : E) :
     0 ≤ chartGramPartialDiffSum (I := I) (M := M) g₁ g₂ α y :=
   Finset.sum_nonneg (fun _ _ => abs_nonneg _)
@@ -62,17 +51,6 @@ lemma partialDeriv_chartGramOnE_sub_abs_le_chartGramPartialDiffSum
     (f := chartGramPartialAbsDiffEntry (I := I) (M := M) g₁ g₂ α y)
     (fun p _ => abs_nonneg _) (Finset.mem_univ (l, a, b))
   exact h
-
-def chartGramPartial2AbsDiffEntry (g₁ g₂ : SmoothRiemannianMetric I M) (α : M) (y : E)
-    (p : (Fin (Module.finrank ℝ E)) × (Fin (Module.finrank ℝ E)) ×
-      (Fin (Module.finrank ℝ E)) × (Fin (Module.finrank ℝ E))) : ℝ :=
-  |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p.1
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p.2.1 (chartGramOnE (I := I) g₁ α p.2.2.1 p.2.2.2)) y -
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p.1
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p.2.1 (chartGramOnE (I := I) g₂ α p.2.2.1 p.2.2.2)) y|
-
-def chartGramPartial2DiffSum (g₁ g₂ : SmoothRiemannianMetric I M) (α : M) (y : E) : ℝ :=
-  ∑ p, chartGramPartial2AbsDiffEntry (I := I) (M := M) g₁ g₂ α y p
 
 lemma chartGramPartial2DiffSum_nonneg (g₁ g₂ : SmoothRiemannianMetric I M) (α : M) (y : E) :
     0 ≤ chartGramPartial2DiffSum (I := I) (M := M) g₁ g₂ α y :=
@@ -91,14 +69,6 @@ lemma partialDeriv2_chartGramOnE_sub_abs_le_chartGramPartial2DiffSum
     (f := chartGramPartial2AbsDiffEntry (I := I) (M := M) g₁ g₂ α y)
     (fun p _ => abs_nonneg _) (Finset.mem_univ (c, a, l, b))
   exact h
-
-def chartMetricJet1DiffSum (g₁ g₂ : SmoothRiemannianMetric I M) (α : M) (y : E) : ℝ :=
-  chartGramDiffSum (I := I) (M := M) g₁ g₂ α ((extChartAt I α).symm y)
-    + chartGramPartialDiffSum (I := I) (M := M) g₁ g₂ α y
-
-def chartMetricJet2DiffSum (g₁ g₂ : SmoothRiemannianMetric I M) (α : M) (y : E) : ℝ :=
-  chartMetricJet1DiffSum (I := I) (M := M) g₁ g₂ α y
-    + chartGramPartial2DiffSum (I := I) (M := M) g₁ g₂ α y
 
 lemma chartMetricJet1DiffSum_nonneg (g₁ g₂ : SmoothRiemannianMetric I M) (α : M) (y : E) :
     0 ≤ chartMetricJet1DiffSum (I := I) (M := M) g₁ g₂ α y :=
@@ -145,17 +115,6 @@ local notation "D3Idx" =>
     Fin (Module.finrank ℝ E) × Fin (Module.finrank ℝ E) ×
       Fin (Module.finrank ℝ E)
 
-def chartGramPartial3DiffSum (g₁ g₂ : SmoothRiemannianMetric I M) (α : M) (y : E) : ℝ :=
-  ∑ p : D3Idx,
-    |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p.1
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p.2.1
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p.2.2.1
-            (chartGramOnE (I := I) g₁ α p.2.2.2.1 p.2.2.2.2))) y -
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p.1
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p.2.1
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p.2.2.1
-            (chartGramOnE (I := I) g₂ α p.2.2.2.1 p.2.2.2.2))) y|
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem partialDeriv3_chartGramOnE_sub_abs_le_chartGramPartial3DiffSum
     (g₁ g₂ : SmoothRiemannianMetric I M) (α : M) (y : E)
@@ -187,10 +146,6 @@ theorem chartGramPartial3DiffSum_nonneg
     (g₁ g₂ : SmoothRiemannianMetric I M) (α : M) (y : E) :
     0 ≤ chartGramPartial3DiffSum (I := I) (M := M) g₁ g₂ α y := by
   exact Finset.sum_nonneg fun _ _ => abs_nonneg _
-
-def chartMetricJet3DiffSum (g₁ g₂ : SmoothRiemannianMetric I M) (α : M) (y : E) : ℝ :=
-  DifferentialGeometry.Tensor.Coordinates.chartMetricJet2DiffSum (I := I) (M := M) g₁ g₂ α y +
-    chartGramPartial3DiffSum (I := I) (M := M) g₁ g₂ α y
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem chartMetricJet3DiffSum_nonneg
