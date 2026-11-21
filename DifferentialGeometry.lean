@@ -28382,6 +28382,7 @@ public import DifferentialGeometry.Topology.SphereSeparation.AlexanderDuality
 public import DifferentialGeometry.Topology.SphereSeparation.BallSideRelations
 public import DifferentialGeometry.Topology.SphereSeparation.BarycentricFacePairing
 public import DifferentialGeometry.Topology.SphereSeparation.Bicollar
+public import DifferentialGeometry.Topology.SphereSeparation.Bicollar.Defs
 public import DifferentialGeometry.Topology.SphereSeparation.BicollarAxialOrder
 public import DifferentialGeometry.Topology.SphereSeparation.BicollarBandExtension
 public import DifferentialGeometry.Topology.SphereSeparation.BicollarCertificates
