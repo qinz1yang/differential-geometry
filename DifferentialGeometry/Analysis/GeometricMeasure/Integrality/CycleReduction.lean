@@ -104,87 +104,6 @@ open DifferentialGeometry.Analysis.GeometricMeasure.Currents
 open CurrentOn
 open DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable
 
-private theorem slice_testForm :
-    ∀ (P m : ℕ) (η : TestFormOn (univ : Set (EuclideanSpace ℝ (Fin (P + 1)))) (m + 1)),
-      ∃ φ : ℝ → TestFormOn (univ : Set (EuclideanSpace ℝ (Fin P))) m,
-        Continuous (fun p : ℝ × EuclideanSpace ℝ (Fin P) => (φ p.1 : EuclideanForm (EuclideanSpace ℝ (Fin P)) m) p.2) ∧
-        ∀ (s : ℝ) (x : EuclideanSpace ℝ (Fin P)) (v : Fin m → EuclideanSpace ℝ (Fin P)),
-          (φ s : EuclideanForm (EuclideanSpace ℝ (Fin P)) m) x v =
-            (η : EuclideanForm (EuclideanSpace ℝ (Fin (P + 1))) (m + 1))
-              ((EuclideanSpace.equiv (Fin (P + 1)) ℝ).symm
-                (Fin.cons s (EuclideanSpace.equiv (Fin P) ℝ x)))
-              (Fin.cons (EuclideanSpace.single 0 1) fun i =>
-                (EuclideanSpace.equiv (Fin (P + 1)) ℝ).symm
-                  (Fin.cons 0 (EuclideanSpace.equiv (Fin P) ℝ (v i)))) := by
-  intro P m η
-  obtain ⟨ι, hι⟩ : ∃ ι : EuclideanSpace ℝ (Fin P) →L[ℝ] EuclideanSpace ℝ (Fin (P + 1)), ∀ w : EuclideanSpace ℝ (Fin P),
-      ι w = (EuclideanSpace.equiv (Fin (P + 1)) ℝ).symm
-        (Fin.cons 0 (EuclideanSpace.equiv (Fin P) ℝ w)) := by
-    let ιₗ : EuclideanSpace ℝ (Fin P) →ₗ[ℝ] EuclideanSpace ℝ (Fin (P + 1)) :=
-      { toFun := fun w => (EuclideanSpace.equiv (Fin (P + 1)) ℝ).symm
-          (Fin.cons 0 (EuclideanSpace.equiv (Fin P) ℝ w))
-        map_add' := fun a b => by
-          ext i
-          refine Fin.cases ?_ (fun j => ?_) i <;> simp
-        map_smul' := fun c a => by
-          ext i
-          refine Fin.cases ?_ (fun j => ?_) i <;> simp }
-    exact ⟨LinearMap.toContinuousLinearMap ιₗ, fun w => rfl⟩
-  have hΦ : ∀ (s : ℝ) (x : EuclideanSpace ℝ (Fin P)),
-      (EuclideanSpace.equiv (Fin (P + 1)) ℝ).symm (Fin.cons s (EuclideanSpace.equiv (Fin P) ℝ x))
-        = s • (EuclideanSpace.single 0 1 : EuclideanSpace ℝ (Fin (P + 1))) + ι x := by
-    intro s x
-    rw [hι]
-    ext i
-    refine Fin.cases ?_ (fun j => ?_) i
-    · simp
-    · simp [Fin.succ_ne_zero]
-  have hnorm : ∀ (s : ℝ) (x : EuclideanSpace ℝ (Fin P)),
-      ‖x‖ ≤ ‖s • (EuclideanSpace.single 0 1 : EuclideanSpace ℝ (Fin (P + 1))) + ι x‖ := by
-    intro s x
-    rw [← hΦ, EuclideanSpace.norm_eq, EuclideanSpace.norm_eq, Fin.sum_univ_succ]
-    apply Real.sqrt_le_sqrt
-    simp only [PiLp.continuousLinearEquiv_symm_apply, PiLp.toLp_apply, Fin.cons_zero,
-      Fin.cons_succ, PiLp.continuousLinearEquiv_apply]
-    exact le_add_of_nonneg_left (sq_nonneg _)
-  set e₀ : EuclideanSpace ℝ (Fin (P + 1)) := EuclideanSpace.single 0 1
-  let L₀ : Covector (EuclideanSpace ℝ (Fin (P + 1))) (m + 1) →L[ℝ] Covector (EuclideanSpace ℝ (Fin (P + 1))) m :=
-    (ContinuousLinearMap.apply ℝ (Covector (EuclideanSpace ℝ (Fin (P + 1))) m) e₀).comp
-      (ContinuousAlternatingMap.curryLeftLI :
-        Covector (EuclideanSpace ℝ (Fin (P + 1))) (m + 1) →ₗᵢ[ℝ] _).toContinuousLinearMap
-  have hL₀ : ∀ (α : Covector (EuclideanSpace ℝ (Fin (P + 1))) (m + 1))
-      (w : Fin m → EuclideanSpace ℝ (Fin (P + 1))), L₀ α w = α (Fin.cons e₀ w) := fun α w => rfl
-  have hηs : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (η : EuclideanForm (EuclideanSpace ℝ (Fin (P + 1))) (m + 1)) :=
-    η.2.1.1
-  let ω₀ : TestFormOn (univ : Set (EuclideanSpace ℝ (Fin (P + 1)))) m :=
-    ⟨fun y => L₀ ((η : EuclideanForm (EuclideanSpace ℝ (Fin (P + 1))) (m + 1)) y),
-      ⟨L₀.contDiff.comp hηs, η.2.1.2.comp_left (map_zero L₀)⟩, subset_univ _⟩
-  have hproper : ∀ s : ℝ, IsProperMap (fun x : EuclideanSpace ℝ (Fin P) => s • e₀ + ι x) := by
-    intro s
-    have hc : Continuous fun x : EuclideanSpace ℝ (Fin P) => s • e₀ + ι x :=
-      continuous_const.add ι.continuous
-    rw [isProperMap_iff_isCompact_preimage]
-    refine ⟨hc, fun K hK => ?_⟩
-    obtain ⟨ρ, hρ⟩ := hK.isBounded.subset_closedBall 0
-    refine (isCompact_closedBall (0 : EuclideanSpace ℝ (Fin P)) ρ).of_isClosed_subset
-      (hK.isClosed.preimage hc) ?_
-    intro x hx
-    have hx' := hρ hx
-    rw [mem_closedBall, dist_zero_right] at hx' ⊢
-    exact (hnorm s x).trans hx'
-  refine ⟨fun s => affinePullbackTestOn ι (s • e₀) (hproper s) univ m ω₀, ?_, ?_⟩
-  · change Continuous fun p : ℝ × EuclideanSpace ℝ (Fin P) =>
-      ContinuousAlternatingMap.compContinuousLinearMapCLM ι
-        (L₀ ((η : EuclideanForm (EuclideanSpace ℝ (Fin (P + 1))) (m + 1)) (p.1 • e₀ + ι p.2)))
-    exact (ContinuousAlternatingMap.compContinuousLinearMapCLM ι).continuous.comp
-      (L₀.continuous.comp (hηs.continuous.comp
-        ((continuous_fst.smul continuous_const).add (ι.continuous.comp continuous_snd))))
-  · intro s x v
-    change ((L₀ ((η : EuclideanForm (EuclideanSpace ℝ (Fin (P + 1))) (m + 1)) (s • e₀ + ι x))).compContinuousLinearMap
-      ι) v = _
-    rw [ContinuousAlternatingMap.compContinuousLinearMap_apply, hL₀, hΦ s x]
-    simp only [Function.comp_def, hι]
-
 theorem abs_covector_apply_le : ∀ (P n : ℕ) (α : Covector (Eucl P) n) (τ : Fin n → Eucl P), (∀ j, ‖τ j‖ ≤ 1) → |α τ| ≤ (P : ℝ) ^ n * euclideanCovectorNorm α := by
   intro P n α τ hτ
   classical
@@ -1324,7 +1243,7 @@ private theorem product_support : ∀ (P m : ℕ) (R : ℝ) (X : CurrentOn (univ
     (isCompact_closedBall (0 : Eucl P) R)).image hΦ
   refine ⟨hL, support_subset_of_eq_zero (P + 1) (m + 1) univ _ Z isOpen_univ
     hL.isClosed fun η hη => ?_⟩
-  obtain ⟨φ, -, hφ⟩ := slice_testForm P m η
+  obtain ⟨φ, -, hφ⟩ := exists_slice_testForm P m η
   exact (hProd η φ fun s _ x v => hφ s x v).trans
     (slice_integral_eq_zero P m R X η φ hX hη fun s _ x v => hφ s x v)
 
@@ -1649,7 +1568,7 @@ private theorem cone_isIntegerMultiplicity :
           (Fin.tail (EuclideanSpace.equiv (Fin (P + 1)) ℝ y)) ∈ closedBall (0 : Eucl P) r :=
         ball_subset_closedBall hy.2
       rw [hη y, hϑ1 _ hy0, hζ1 _ hyπ, one_mul, one_smul]
-  obtain ⟨φ, hφc, hφ⟩ := slice_testForm P m η
+  obtain ⟨φ, hφc, hφ⟩ := exists_slice_testForm P m η
   have hZφ : Z η = ∫ s in (0 : ℝ)..1, X (φ s) := hZη η φ fun s _ x v => hφ s x v
   have hφv : ∀ s ∈ Icc (0 : ℝ) 1, ∀ (x : Eucl P) (v : Fin m → Eucl P),
       (φ s : EuclideanForm (Eucl P) m) x v =

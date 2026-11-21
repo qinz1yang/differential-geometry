@@ -38,7 +38,7 @@ private theorem euclideanCovectorNorm_smul : ∀ (P q : ℕ) (c : ℝ) (α : Cov
   split_ifs
   · simp only [ContinuousAlternatingMap.smul_apply, smul_eq_mul, mul_pow]
   · simp
-private theorem apply_eq_zero_of_disjoint_support :
+protected theorem apply_eq_zero_of_disjoint_support :
     ∀ (P n : ℕ) (U : Set (EuclideanSpace ℝ (Fin P))) (T : CurrentOn U n) (ω : TestFormOn U n),
       Disjoint (tsupport (ω : EuclideanForm (EuclideanSpace ℝ (Fin P)) n)) T.support → T ω = 0 := by
   intro P n U T ω hdisj
@@ -102,7 +102,7 @@ private theorem apply_eq_of_eqOn_nhds_support :
     apply hx
     rw [Submodule.coe_sub, Pi.sub_apply, hψφ x hxN, sub_self]
   have hzero : T (ψ - φ) = 0 :=
-    apply_eq_zero_of_disjoint_support P n U T (ψ - φ)
+    DifferentialGeometry.Analysis.GeometricMeasure.Currents.apply_eq_zero_of_disjoint_support P n U T (ψ - φ)
       (Set.disjoint_of_subset_left hsupp (Set.disjoint_compl_left_iff_subset.2 hTN))
   have hsub : T.toAlgebraicCurrent (ψ - φ) = T.toAlgebraicCurrent ψ - T.toAlgebraicCurrent φ := map_sub T.toAlgebraicCurrent ψ φ
   change T.toAlgebraicCurrent ψ = T.toAlgebraicCurrent φ
@@ -136,7 +136,7 @@ private theorem support_lemmas :
     · rw [closure_ball x hr.ne']
       exact isCompact_closedBall x _
     · have h0 : ∀ j, Zj j ω = 0 := fun j =>
-        apply_eq_zero_of_disjoint_support P n U (Zj j) ω
+        DifferentialGeometry.Analysis.GeometricMeasure.Currents.apply_eq_zero_of_disjoint_support P n U (Zj j) ω
           (Set.disjoint_left.2 fun y hy hyS => (hcl (subset_closure (hω hy))).2 (hZj j hyS))
       have hlim := hconv ω
       simp only [h0] at hlim
@@ -160,14 +160,14 @@ private theorem support_lemmas :
     · rw [closure_ball x hr.ne']
       exact isCompact_closedBall x _
     · have e1 : Z₁ ω = 0 :=
-        apply_eq_zero_of_disjoint_support P n U Z₁ ω
+        DifferentialGeometry.Analysis.GeometricMeasure.Currents.apply_eq_zero_of_disjoint_support P n U Z₁ ω
           (Set.disjoint_left.2 fun y hy hyS => hyS.2 (hcl (subset_closure (hω hy))).1.1)
       have e2 : Z₂ ω = 0 :=
-        apply_eq_zero_of_disjoint_support P n U Z₂ ω
+        DifferentialGeometry.Analysis.GeometricMeasure.Currents.apply_eq_zero_of_disjoint_support P n U Z₂ ω
           (Set.disjoint_left.2 fun y hy hyS => hyS.2 (hcl (subset_closure (hω hy))).1.2)
       rw [hZ ω, e1, e2]
       ring
-private theorem slice_testForm :
+theorem exists_slice_testForm :
     ∀ (P m : ℕ) (η : TestFormOn (univ : Set (EuclideanSpace ℝ (Fin (P + 1)))) (m + 1)),
       ∃ φ : ℝ → TestFormOn (univ : Set (EuclideanSpace ℝ (Fin P))) m,
         Continuous (fun p : ℝ × EuclideanSpace ℝ (Fin P) => (φ p.1 : EuclideanForm (EuclideanSpace ℝ (Fin P)) m) p.2) ∧
@@ -256,7 +256,7 @@ private theorem slice_testForm :
     change L ((η : EuclideanForm (EuclideanSpace ℝ (Fin (P + 1))) (m + 1)) (s • e₀ + ι x)) v = _
     rw [hL, hΦ s x]
     simp only [hι]
-private theorem sum_sq_all_tuples_eq_factorial_mul :
+theorem sum_sq_all_tuples_eq_factorial_mul :
     ∀ (P k : ℕ) (u : Fin P → EuclideanSpace ℝ (Fin P)) (φ : Covector (EuclideanSpace ℝ (Fin P)) k),
       ∑ I : Fin k → Fin P, (φ (fun i => u (I i))) ^ 2 =
         (k.factorial : ℝ) * ∑ I : Fin k → Fin P,
@@ -456,7 +456,7 @@ private theorem affine_homotopy_isCompact_preimage_cyl :
       rw [ContinuousLinearEquiv.apply_symm_apply, Fin.cons_self_tail,
         ContinuousLinearEquiv.symm_apply_apply]
     exact ⟨(tL y, tlL y), ⟨hτ, mem_cthickening_of_dist_le _ _ s K hGy hdist, hx⟩, hΦy⟩
-private theorem exists_compatible_testForm :
+theorem exists_compatible_testForm :
     ∀ (P Q j : ℕ) (U : Set (EuclideanSpace ℝ (Fin P))) (V : Set (EuclideanSpace ℝ (Fin Q))) (A : Set (EuclideanSpace ℝ (Fin P))) (f : EuclideanSpace ℝ (Fin P) → EuclideanSpace ℝ (Fin Q)),
       IsOpen U → A ⊆ U → ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) f →
       (∀ K : Set (EuclideanSpace ℝ (Fin Q)), IsCompact K → K ⊆ V → IsCompact (f ⁻¹' K ∩ A)) →
@@ -736,14 +736,14 @@ private theorem slice_covectorNorm_le :
             _ = (P : ℝ) ^ n * ‖α‖ ^ 2 := by simp [Finset.card_univ]
       _ = Real.sqrt ((P : ℝ) ^ n) * ‖α‖ := by
           rw [Real.sqrt_mul (by positivity), Real.sqrt_sq (norm_nonneg _)]
-private theorem sum_sq_tuples_eq_factorial_mul_norm :
+theorem sum_sq_tuples_eq_factorial_mul_norm :
     ∀ (m j : ℕ) (γ : Covector (EuclideanSpace ℝ (Fin m)) j),
       ∑ i : Fin j → Fin m, (γ (fun k => EuclideanSpace.basisFun (Fin m) ℝ (i k))) ^ 2 =
         (j.factorial : ℝ) * euclideanCovectorNorm γ ^ 2 := by
   intro m j γ
   rw [euclideanCovectorNorm_sq_eq_sum_orthonormalBasis m j (EuclideanSpace.basisFun (Fin m) ℝ) γ]
   exact sum_sq_all_tuples_eq_factorial_mul m j (EuclideanSpace.basisFun (Fin m) ℝ) γ
-private theorem sum_sq_comp_basis_le : ∀ (P Q : ℕ) (L : EuclideanSpace ℝ (Fin P) →L[ℝ] EuclideanSpace ℝ (Fin Q)) (f : EuclideanSpace ℝ (Fin Q) →ₗ[ℝ] ℝ), ∑ a : Fin P, (f (L (EuclideanSpace.basisFun (Fin P) ℝ a))) ^ 2 ≤ ‖L‖ ^ 2 * ∑ b : Fin Q, (f (EuclideanSpace.basisFun (Fin Q) ℝ b)) ^ 2 := by
+theorem sum_sq_comp_basis_le : ∀ (P Q : ℕ) (L : EuclideanSpace ℝ (Fin P) →L[ℝ] EuclideanSpace ℝ (Fin Q)) (f : EuclideanSpace ℝ (Fin Q) →ₗ[ℝ] ℝ), ∑ a : Fin P, (f (L (EuclideanSpace.basisFun (Fin P) ℝ a))) ^ 2 ≤ ‖L‖ ^ 2 * ∑ b : Fin Q, (f (EuclideanSpace.basisFun (Fin Q) ℝ b)) ^ 2 := by
   intro P Q L f
   set g : EuclideanSpace ℝ (Fin Q) := WithLp.toLp 2 (fun b => f (EuclideanSpace.basisFun (Fin Q) ℝ b)) with hg_def
   have hf : ∀ y : EuclideanSpace ℝ (Fin Q), f y = inner ℝ g y := by
@@ -777,7 +777,7 @@ private theorem sum_sq_comp_basis_le : ∀ (P Q : ℕ) (L : EuclideanSpace ℝ (
       exact le_of_mul_le_mul_right this hpos
   rw [← hu, ← hg, ← mul_pow]
   exact pow_le_pow_left₀ (norm_nonneg _) hle 2
-private theorem multilinear_sum_sq_le :
+theorem multilinear_sum_sq_le :
     ∀ (P Q j : ℕ) (L : EuclideanSpace ℝ (Fin P) →L[ℝ] EuclideanSpace ℝ (Fin Q)) (β : MultilinearMap ℝ (fun _ : Fin j => EuclideanSpace ℝ (Fin Q)) ℝ),
       ∑ i : Fin j → Fin P, (β (fun k => L (EuclideanSpace.basisFun (Fin P) ℝ (i k)))) ^ 2 ≤
         (‖L‖ ^ 2) ^ j *
@@ -833,7 +833,7 @@ private theorem multilinear_sum_sq_le :
           exact congrArg _ (Finset.sum_congr rfl fun b _ => Finset.sum_congr rfl fun i'' _ =>
             congrArg (fun v => β v ^ 2)
               (Fin.comp_cons (fun p => EuclideanSpace.basisFun (Fin Q) ℝ p) b i'').symm)
-private theorem euclideanCovectorNorm_pullback_le : ∀ (P Q j : ℕ) (L : EuclideanSpace ℝ (Fin P) →L[ℝ] EuclideanSpace ℝ (Fin Q)) (α : Covector (EuclideanSpace ℝ (Fin Q)) j), euclideanCovectorNorm (α.compContinuousLinearMap L) ≤ ‖L‖ ^ j * euclideanCovectorNorm α := by
+theorem euclideanCovectorNorm_pullback_le : ∀ (P Q j : ℕ) (L : EuclideanSpace ℝ (Fin P) →L[ℝ] EuclideanSpace ℝ (Fin Q)) (α : Covector (EuclideanSpace ℝ (Fin Q)) j), euclideanCovectorNorm (α.compContinuousLinearMap L) ≤ ‖L‖ ^ j * euclideanCovectorNorm α := by
   intro P Q j L α
   have hP := sum_sq_tuples_eq_factorial_mul_norm P j (α.compContinuousLinearMap L)
   have hQ := sum_sq_tuples_eq_factorial_mul_norm Q j α
@@ -877,8 +877,8 @@ private theorem apply_eq_of_eqOn_nhds_cyl :
           (η' : EuclideanForm (EuclideanSpace ℝ (Fin (m + 1))) (q + 1)) y) →
         Z η = Z η' := by
   intro m q X Z hZ η η' N hN hcyl hηη'
-  obtain ⟨φ, -, hφ⟩ := slice_testForm m q η
-  obtain ⟨φ', -, hφ'⟩ := slice_testForm m q η'
+  obtain ⟨φ, -, hφ⟩ := exists_slice_testForm m q η
+  obtain ⟨φ', -, hφ'⟩ := exists_slice_testForm m q η'
   rw [hZ η φ fun s _ => hφ s, hZ η' φ' fun s _ => hφ' s]
   refine intervalIntegral.integral_congr fun s hs => ?_
   rw [uIcc_of_le zero_le_one] at hs
@@ -1524,7 +1524,7 @@ private theorem affine_estimate :
   have hZη : Z η' = Z η₁ :=
     apply_eq_of_eqOn_nhds_cyl m k X Z hZ η' η₁ (N' ∩ N) (hN'.inter hN)
       (subset_inter hAN' hAN) fun y hy => by rw [hη₁, hη'N' y hy.1, hηN y hy.2]
-  obtain ⟨φ, -, hφ⟩ := slice_testForm m k η₁
+  obtain ⟨φ, -, hφ⟩ := exists_slice_testForm m k η₁
   have hZφ : Z η₁ = ∫ s₀ in (0 : ℝ)..1, X (φ s₀) := hZ η₁ φ fun s₀ _ x v => hφ s₀ x v
   have hC : 0 ≤ C := (euclideanCovectorNorm_nonneg _).trans (hψC 0)
   have hbound : ∀ s₀ ∈ Icc (0 : ℝ) 1, ∀ x, euclideanCovectorNorm
@@ -1626,8 +1626,8 @@ private theorem exists_interval_product :
         Z.support ⊆ {y : EuclideanSpace ℝ (Fin (m + 1)) | EuclideanSpace.equiv (Fin (m + 1)) ℝ y 0 ∈ Icc (0 : ℝ) 1 ∧
           (EuclideanSpace.equiv (Fin m) ℝ).symm (Fin.tail (EuclideanSpace.equiv (Fin (m + 1)) ℝ y)) ∈
             X.support} := by
-  have hSF := slice_testForm
-  have hVS := apply_eq_zero_of_disjoint_support
+  have hSF := exists_slice_testForm
+  have hVS := DifferentialGeometry.Analysis.GeometricMeasure.Currents.apply_eq_zero_of_disjoint_support
   have hCC := current_of_bound
   have hC := slice_continuity
   intro m k X hX
@@ -1840,7 +1840,7 @@ private theorem interval_product_boundary :
         ((∀ (j : ℕ) (Y : CurrentOn (univ : Set (EuclideanSpace ℝ (Fin m))) (j + 1)), k = j + 1 →
             HEq Y X → Y.boundary.mass < ∞) →
           Z.boundary.mass < ∞)) := by
-  have hSF := slice_testForm
+  have hSF := exists_slice_testForm
   have hHS := horizontal_slices
   have hC := slice_continuity
   have hD := slice_extDeriv
@@ -2144,7 +2144,7 @@ theorem smooth_homotopy_formula : (∀ (m m' : ℕ) (X : CurrentOn (univ : Set (
       (left_mem_Icc.2 zero_le_one) hAN hθ h₀
     obtain ⟨θ₁, hθ₁, hX₁⟩ := hend m m' (j + 1) X G ω θ N 1 η₁ hG hN
       (right_mem_Icc.2 zero_le_one) hAN hθ h₁
-    obtain ⟨φ, -, hφ⟩ := slice_testForm m j θ
+    obtain ⟨φ, -, hφ⟩ := exists_slice_testForm m j θ
     have hZ'θ : Z' θ = ∫ s in (0 : ℝ)..1, X.boundary (φ s) := hZ' θ φ fun s _ x v => hφ s x v
     have hspt : X.boundary.support ⊆ X.support := support_lemmas.1 m j univ X
     have hZ'θ' : Z' θ = Z' θ' :=
