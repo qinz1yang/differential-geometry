@@ -104,7 +104,7 @@ lemma inner_smul_add_smul_add
   rw [hsymm]; ring
 
 omit [Module.Finite ℝ E] in
-private lemma g_norm_const_smul
+lemma g_norm_const_smul
     (g : SmoothRiemannianMetric I M) (x : M) (c : ℝ) (v : TangentSpace I x) :
     Real.sqrt (g.inner x (c • v) (c • v)) =
       |c| * Real.sqrt (g.inner x v v) := by
@@ -119,26 +119,6 @@ lemma sqrt_inner_neg_neg
     Real.sqrt (g.inner x (-v) (-v)) = Real.sqrt (g.inner x v v) := by
   rw [IntrinsicLp.inner_neg_left g x v (-v), IntrinsicLp.inner_neg_right g x v v]
   simp
-
-private lemma exists_bound_continuous_compactSpace
-    [CompactSpace M] {f : M → ℝ} (hf : Continuous f) :
-    ∃ C : ℝ, ∀ x : M, |f x| ≤ C := by
-  by_cases hM : Nonempty M
-  · have hrange : IsCompact (Set.range f) := isCompact_range hf
-    obtain ⟨C₁, hC₁⟩ := hrange.bddAbove
-    have hrange_neg : IsCompact (Set.range (-f)) := isCompact_range hf.neg
-    obtain ⟨C₂, hC₂⟩ := hrange_neg.bddAbove
-    refine ⟨max C₁ C₂, ?_⟩
-    intro x
-    rw [abs_le]
-    refine ⟨?_, ?_⟩
-    · have : -f x ≤ C₂ := hC₂ ⟨x, rfl⟩
-      linarith [le_max_right C₁ C₂]
-    · have : f x ≤ C₁ := hC₁ ⟨x, rfl⟩
-      linarith [le_max_left C₁ C₂]
-  · refine ⟨0, ?_⟩
-    intro x
-    exact (hM ⟨x⟩).elim
 
 def HasWeakRiemannianGradLp
     [T2Space M] [SigmaCompactSpace M]
@@ -293,7 +273,7 @@ theorem HasWeakRiemannianGradLp.add
     have hX_norm_cont : Continuous (fun x : M =>
         Real.sqrt (g.inner x (X x) (X x))) :=
       continuous_sqrt_inner_smooth_section g X
-    obtain ⟨C_X, hC_X⟩ := exists_bound_continuous_compactSpace hX_norm_cont
+    obtain ⟨C_X, hC_X⟩ := Intrinsic.exists_bound_continuous_compactSpace hX_norm_cont
     have h_bound_aux : ∀ (W : M → E), ∀ x : M,
         |g.inner x (W x) (X x)| ≤
           C_X * Real.sqrt (g.inner x (W x) (W x)) := by
@@ -350,7 +330,7 @@ theorem HasWeakRiemannianGradLp.add
         hu.mono_exponent hp
       have hu_int : Integrable u (riemannianVolumeMeasure I M g) :=
         memLp_one_iff_integrable.mp hu_one
-      obtain ⟨C, hC⟩ := exists_bound_continuous_compactSpace h_div_cont
+      obtain ⟨C, hC⟩ := Intrinsic.exists_bound_continuous_compactSpace h_div_cont
       refine hu_int.mul_bdd (c := C) ?_ ?_
       · exact h_div_cont.aestronglyMeasurable
       · filter_upwards with x
@@ -362,7 +342,7 @@ theorem HasWeakRiemannianGradLp.add
         hv.mono_exponent hp
       have hv_int : Integrable v (riemannianVolumeMeasure I M g) :=
         memLp_one_iff_integrable.mp hv_one
-      obtain ⟨C, hC⟩ := exists_bound_continuous_compactSpace h_div_cont
+      obtain ⟨C, hC⟩ := Intrinsic.exists_bound_continuous_compactSpace h_div_cont
       refine hv_int.mul_bdd (c := C) ?_ ?_
       · exact h_div_cont.aestronglyMeasurable
       · filter_upwards with x
@@ -460,7 +440,7 @@ theorem HasWeakRiemannianGradLp.const_smul
         hu.mono_exponent hp
       have hu_int : Integrable u (riemannianVolumeMeasure I M g) :=
         memLp_one_iff_integrable.mp hu_one
-      obtain ⟨C, hC⟩ := exists_bound_continuous_compactSpace h_div_cont
+      obtain ⟨C, hC⟩ := Intrinsic.exists_bound_continuous_compactSpace h_div_cont
       refine hu_int.mul_bdd (c := C) ?_ ?_
       · exact h_div_cont.aestronglyMeasurable
       · filter_upwards with x
@@ -695,7 +675,7 @@ theorem HasWeakRiemannianGradLp.pairing_inner_diff_eq_zero
   have hX_norm_cont : Continuous (fun x : M =>
       Real.sqrt (g.inner x (X x) (X x))) :=
     continuous_sqrt_inner_smooth_section g X
-  obtain ⟨C_X, hC_X⟩ := exists_bound_continuous_compactSpace hX_norm_cont
+  obtain ⟨C_X, hC_X⟩ := Intrinsic.exists_bound_continuous_compactSpace hX_norm_cont
   have h_bound_G : ∀ x : M, |g.inner x (G x) (X x)| ≤
       C_X * Real.sqrt (g.inner x (G x) (G x)) := by
     intro x
@@ -768,7 +748,7 @@ theorem HasWeakRiemannianGradLp.pairing_diff_smooth_aeEq_zero
   have hσ_norm_cont : Continuous (fun x : M =>
       Real.sqrt (g.inner x (σ x) (σ x))) :=
     continuous_sqrt_inner_smooth_section g σ
-  obtain ⟨C_σ, hC_σ⟩ := exists_bound_continuous_compactSpace hσ_norm_cont
+  obtain ⟨C_σ, hC_σ⟩ := Intrinsic.exists_bound_continuous_compactSpace hσ_norm_cont
   have h_bound_aux : ∀ (W : M → E), ∀ x : M,
       |g.inner x (W x) (σ x)| ≤
         C_σ * Real.sqrt (g.inner x (W x) (W x)) := by
@@ -839,7 +819,7 @@ theorem HasWeakRiemannianGradLp.pairing_diff_smooth_aeEq_zero
       have hφσ_norm_cont : Continuous (fun x : M =>
           Real.sqrt (g.inner x (φσ x) (φσ x))) :=
         continuous_sqrt_inner_smooth_section g φσ
-      obtain ⟨C_φσ, hC_φσ⟩ := exists_bound_continuous_compactSpace hφσ_norm_cont
+      obtain ⟨C_φσ, hC_φσ⟩ := Intrinsic.exists_bound_continuous_compactSpace hφσ_norm_cont
       have hG_int : Integrable (fun x : M => Real.sqrt (g.inner x (G x) (G x)))
           (riemannianVolumeMeasure I M g) := memLp_one_iff_integrable.mp hG_p
       refine Integrable.mono' (g := fun x : M =>
@@ -863,7 +843,7 @@ theorem HasWeakRiemannianGradLp.pairing_diff_smooth_aeEq_zero
       have hφσ_norm_cont : Continuous (fun x : M =>
           Real.sqrt (g.inner x (φσ x) (φσ x))) :=
         continuous_sqrt_inner_smooth_section g φσ
-      obtain ⟨C_φσ, hC_φσ⟩ := exists_bound_continuous_compactSpace hφσ_norm_cont
+      obtain ⟨C_φσ, hC_φσ⟩ := Intrinsic.exists_bound_continuous_compactSpace hφσ_norm_cont
       have hG'_int : Integrable (fun x : M =>
           Real.sqrt (g.inner x (G' x) (G' x)))
           (riemannianVolumeMeasure I M g) := memLp_one_iff_integrable.mp hG'_p

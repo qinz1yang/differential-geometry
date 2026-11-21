@@ -56,7 +56,7 @@ lemma continuous_sqrt_inner_smooth_section
     Continuous (fun b : M => Real.sqrt (g.inner b (G b) (G b))) :=
   Real.continuous_sqrt.comp (continuous_g_norm_sq_smooth_section g G)
 
-private lemma exists_bound_continuous_compactSpace
+lemma exists_bound_continuous_compactSpace
     [CompactSpace M] {f : M → ℝ} (hf : Continuous f) :
     ∃ C : ℝ, ∀ x : M, |f x| ≤ C := by
   by_cases hM : Nonempty M
@@ -76,7 +76,7 @@ private lemma exists_bound_continuous_compactSpace
     intro x
     exact (hM ⟨x⟩).elim
 
-private lemma continuous_memLp_of_compactSpace
+lemma continuous_memLp_of_compactSpace
     [CompactSpace M] [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M)
     (p : ℝ≥0∞)

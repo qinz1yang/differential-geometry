@@ -4,6 +4,7 @@ public import Mathlib.Analysis.InnerProductSpace.ProdL2
 public import Mathlib.Analysis.Normed.Lp.WithLp
 public import Mathlib.MeasureTheory.Function.LpSpace.Complete
 public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.H1
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.Basic
 
 @[expose] public section
 
@@ -36,15 +37,6 @@ private lemma g_inner_zero_right
     (g : SmoothRiemannianMetric I M) (x : M) (v : TangentSpace I x) :
     g.inner x v (0 : TangentSpace I x) = 0 := by
   rw [ContinuousLinearMap.map_zero]
-
-omit [Module.Finite ℝ E] in
-private lemma g_norm_const_smul
-    (g : SmoothRiemannianMetric I M) (x : M) (c : ℝ) (v : TangentSpace I x) :
-    Real.sqrt (g.inner x (c • v) (c • v)) =
-      |c| * Real.sqrt (g.inner x v v) := by
-  rw [Sobolev.IntrinsicLp.inner_smul_left g x c v (c • v), Sobolev.IntrinsicLp.inner_smul_right g x v c v]
-  rw [show c * (c * g.inner x v v) = c ^ 2 * g.inner x v v from by ring]
-  rw [Real.sqrt_mul (sq_nonneg c), Real.sqrt_sq_eq_abs]
 
 abbrev H1Bundle [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M) : Type _ :=
@@ -265,7 +257,7 @@ theorem const_smul (g : SmoothRiemannianMetric I M) (c : ℝ)
     refine memLp_g_norm_congr_ae (I := I) (M := M) (g := g) (p := 2) h_smul_G.symm ?_
     have hpt : ∀ x : M, Real.sqrt (g.inner x (c • (G : M → E) x) (c • (G : M → E) x)) =
         |c| * Real.sqrt (g.inner x ((G : M → E) x) ((G : M → E) x)) := fun x =>
-      g_norm_const_smul g x c ((G : M → E) x)
+      Sobolev.IntrinsicLp.g_norm_const_smul g x c ((G : M → E) x)
     have hcongr : (fun x : M => Real.sqrt
         (g.inner x ((fun y : M => c • (G : M → E) y) x)
           ((fun y : M => c • (G : M → E) y) x))) =

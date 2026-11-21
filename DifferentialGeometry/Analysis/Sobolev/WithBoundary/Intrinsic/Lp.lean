@@ -16,6 +16,7 @@ public import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
 public import Mathlib.Tactic.Cases
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.InteriorCompactSupport
 public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.Basic
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Defs
 public import DifferentialGeometry.Topology.LoopSpace.Loops
 
 @[expose] public section
@@ -45,40 +46,6 @@ private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 local instance instMeasurableSpaceLp : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-
-private lemma exists_bound_continuous_compactSpace
-    [CompactSpace M] {f : M → ℝ} (hf : Continuous f) :
-    ∃ C : ℝ, ∀ x : M, |f x| ≤ C := by
-  by_cases hM : Nonempty M
-  · have hrange : IsCompact (Set.range f) := isCompact_range hf
-    obtain ⟨C₁, hC₁⟩ := hrange.bddAbove
-    have hrange_neg : IsCompact (Set.range (-f)) := isCompact_range hf.neg
-    obtain ⟨C₂, hC₂⟩ := hrange_neg.bddAbove
-    refine ⟨max C₁ C₂, ?_⟩
-    intro x
-    rw [abs_le]
-    refine ⟨?_, ?_⟩
-    · have : -f x ≤ C₂ := hC₂ ⟨x, rfl⟩
-      linarith [le_max_right C₁ C₂]
-    · have : f x ≤ C₁ := hC₁ ⟨x, rfl⟩
-      linarith [le_max_left C₁ C₂]
-  · refine ⟨0, ?_⟩
-    intro x
-    exact (hM ⟨x⟩).elim
-
-private lemma continuous_memLp_of_compactSpace
-    [CompactSpace M] [T2Space M] [SigmaCompactSpace M]
-    (g : SmoothRiemannianMetric I M)
-    (p : ℝ≥0∞)
-    {f : M → ℝ} (hf : Continuous f) :
-    MemLp f p (riemannianVolumeMeasure I M g) := by
-  have : IsFiniteMeasure (riemannianVolumeMeasure I M g) :=
-    riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
-      (I := I) (M := M) g
-  have hmeas : AEStronglyMeasurable f (riemannianVolumeMeasure I M g) :=
-    hf.aestronglyMeasurable
-  obtain ⟨C, hC⟩ := exists_bound_continuous_compactSpace hf
-  exact MemLp.of_bound hmeas C (Filter.Eventually.of_forall (fun x => hC x))
 
 def HasWeakRiemannianGradLpWithBoundary
     [T2Space M] [SigmaCompactSpace M]
@@ -223,7 +190,7 @@ theorem MemW1pIntrinsicLp_withBoundary_const
       (I := I) (M := M) g
   refine ⟨?_, (fun _ : M => (0 : E)),
     HasWeakRiemannianGradLpWithBoundary.const (I := I) (M := M) g c, ?_⟩
-  · exact continuous_memLp_of_compactSpace g p continuous_const
+  · exact Intrinsic.continuous_memLp_of_compactSpace g p continuous_const
   · have hcongr : (fun x : M => Real.sqrt
         (g.inner x ((fun _ : M => (0 : E)) x) ((fun _ : M => (0 : E)) x))) =
         (fun _ : M => (0 : ℝ)) := by
@@ -271,7 +238,7 @@ theorem HasWeakRiemannianGradLpWithBoundary.add
     have hX_norm_cont : Continuous (fun x : M =>
         Real.sqrt (g.inner x (X x) (X x))) :=
       Intrinsic.continuous_sqrt_inner_smooth_section g X
-    obtain ⟨C_X, hC_X⟩ := exists_bound_continuous_compactSpace hX_norm_cont
+    obtain ⟨C_X, hC_X⟩ := Intrinsic.exists_bound_continuous_compactSpace hX_norm_cont
     have h_bound_aux : ∀ (W : M → E), ∀ x : M,
         |g.inner x (W x) (X x)| ≤
           C_X * Real.sqrt (g.inner x (W x) (W x)) := by
@@ -354,7 +321,7 @@ theorem HasWeakRiemannianGradLpWithBoundary.add
         hu.mono_exponent hp
       have hu_int : Integrable u (riemannianVolumeMeasure I M g) :=
         memLp_one_iff_integrable.mp hu_one
-      obtain ⟨C, hC⟩ := exists_bound_continuous_compactSpace h_div_cont
+      obtain ⟨C, hC⟩ := Intrinsic.exists_bound_continuous_compactSpace h_div_cont
       refine hu_int.mul_bdd (c := C) ?_ ?_
       · exact h_div_cont.aestronglyMeasurable
       · filter_upwards with x
@@ -366,7 +333,7 @@ theorem HasWeakRiemannianGradLpWithBoundary.add
         hv.mono_exponent hp
       have hv_int : Integrable v (riemannianVolumeMeasure I M g) :=
         memLp_one_iff_integrable.mp hv_one
-      obtain ⟨C, hC⟩ := exists_bound_continuous_compactSpace h_div_cont
+      obtain ⟨C, hC⟩ := Intrinsic.exists_bound_continuous_compactSpace h_div_cont
       refine hv_int.mul_bdd (c := C) ?_ ?_
       · exact h_div_cont.aestronglyMeasurable
       · filter_upwards with x
@@ -448,7 +415,7 @@ theorem HasWeakRiemannianGradLpWithBoundary.const_smul
         hu.mono_exponent hp
       have hu_int : Integrable u (riemannianVolumeMeasure I M g) :=
         memLp_one_iff_integrable.mp hu_one
-      obtain ⟨C, hC⟩ := exists_bound_continuous_compactSpace h_div_cont
+      obtain ⟨C, hC⟩ := Intrinsic.exists_bound_continuous_compactSpace h_div_cont
       refine hu_int.mul_bdd (c := C) ?_ ?_
       · exact h_div_cont.aestronglyMeasurable
       · filter_upwards with x

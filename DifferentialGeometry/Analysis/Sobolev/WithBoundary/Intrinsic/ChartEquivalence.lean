@@ -40,20 +40,6 @@ open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
 open DifferentialGeometry.Geometry.Operator.WithBoundary
 open DifferentialGeometry.Analysis.Sobolev.WithBoundary.IntrinsicLp
 
-private lemma continuous_memLp_of_compactSpace
-    [CompactSpace M] [T2Space M] [SigmaCompactSpace M]
-    (g : SmoothRiemannianMetric I M)
-    (p : ℝ≥0∞)
-    {f : M → ℝ} (hf : Continuous f) :
-    MemLp f p (riemannianVolumeMeasure I M g) := by
-  have : IsFiniteMeasure (riemannianVolumeMeasure I M g) :=
-    riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
-      (I := I) (M := M) g
-  have hmeas : AEStronglyMeasurable f (riemannianVolumeMeasure I M g) :=
-    hf.aestronglyMeasurable
-  obtain ⟨C, _hC_nn, hC⟩ := Equivalence.exists_abs_le_of_continuous_of_compactSpace hf
-  exact MemLp.of_bound hmeas C (Filter.Eventually.of_forall (fun x => hC x))
-
 private lemma tangentSectionAction_continuous_of_X_interior_support
     {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ) ∞ u)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
@@ -220,7 +206,7 @@ private lemma memLp_g_norm_gradFun_interior_smooth
   have hG_cont : Continuous (fun x : M => Real.sqrt
       (g.inner x (gradFun (I := I) g u x) (gradFun (I := I) g u x))) :=
     Real.continuous_sqrt.comp hgrad_inner_cont
-  exact continuous_memLp_of_compactSpace g p hG_cont
+  exact DifferentialGeometry.Analysis.Sobolev.Intrinsic.continuous_memLp_of_compactSpace g p hG_cont
 
 private lemma hasWeakRiemannianGradLp_withBoundary_gradFun_interior
     [T2Space M] [SigmaCompactSpace M]
@@ -274,7 +260,7 @@ theorem MemW1pIntrinsicLp_withBoundary_of_contMDiff_interior
   let : MeasurableSpace M := borel M
   have : BorelSpace M := ⟨rfl⟩
   exact
-    ⟨continuous_memLp_of_compactSpace g p hu.continuous,
+    ⟨DifferentialGeometry.Analysis.Sobolev.Intrinsic.continuous_memLp_of_compactSpace g p hu.continuous,
       (fun x : M => (gradFun (I := I) g u x : E)),
       hasWeakRiemannianGradLp_withBoundary_gradFun_interior
         (I := I) (M := M) g hu hu_int,
@@ -452,7 +438,7 @@ private lemma memLp_g_norm_gradFun_smooth
         (g.inner x (gradFun (I := I) g u x) (gradFun (I := I) g u x))) p
       (riemannianVolumeMeasure I M g) := by
   have hcont := g_inner_gradFun_gradFun_continuous (I := I) (M := M) g hu
-  exact continuous_memLp_of_compactSpace g p (Real.continuous_sqrt.comp hcont)
+  exact DifferentialGeometry.Analysis.Sobolev.Intrinsic.continuous_memLp_of_compactSpace g p (Real.continuous_sqrt.comp hcont)
 
 private lemma chartCoeff_continuousOn_source
     (α : M) (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
@@ -548,7 +534,7 @@ theorem MemW1pIntrinsicLp_withBoundary_of_contMDiff
   let : MeasurableSpace M := borel M
   have : BorelSpace M := ⟨rfl⟩
   exact
-    ⟨continuous_memLp_of_compactSpace g p hu.continuous,
+    ⟨DifferentialGeometry.Analysis.Sobolev.Intrinsic.continuous_memLp_of_compactSpace g p hu.continuous,
       (fun x : M => (gradFun (I := I) g u x : E)),
       hasWeakRiemannianGradLp_withBoundary_gradFun_smooth
         (I := I) (M := M) g hu,

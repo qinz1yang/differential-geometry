@@ -33,17 +33,6 @@ private local instance : BorelSpace E := ⟨rfl⟩
 local instance instMeasurableSpaceH1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-omit [Module.Finite ℝ E] in
-private lemma g_norm_const_smul
-    (g : SmoothRiemannianMetric I M) (x : M) (c : ℝ) (v : TangentSpace I x) :
-    Real.sqrt (g.inner x (c • v) (c • v)) =
-      |c| * Real.sqrt (g.inner x v v) := by
-  rw [IntrinsicLp.inner_smul_left g x c v (c • v),
-    map_smul (g.inner x v), smul_eq_mul]
-  rw [show c * (c * g.inner x v v) = c ^ 2 * g.inner x v v from by ring]
-  rw [Real.sqrt_mul (sq_nonneg c)]
-  rw [Real.sqrt_sq_eq_abs]
-
 theorem hasWeakRiemannianGradLp_congr_ae
     [hcompact : CompactSpace M] [T2Space M] [SigmaCompactSpace M]
     [hboundaryless : I.Boundaryless]
@@ -262,7 +251,7 @@ theorem const_smul (g : SmoothRiemannianMetric I M) (c : ℝ)
           ((fun y : M => c • (G : M → E) y) x))) =
         (fun x : M => |c| * Real.sqrt (g.inner x ((G : M → E) x) ((G : M → E) x))) := by
       funext x
-      exact g_norm_const_smul g x c ((G : M → E) x)
+      exact IntrinsicLp.g_norm_const_smul g x c ((G : M → E) x)
     rw [hcongr]
     exact hG_p.const_mul (|c|)
   · have h_smul_G : (fun x : M => ((c • G : Lp E 2 (riemannianVolumeMeasure I M g)) :
