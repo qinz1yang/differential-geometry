@@ -11,7 +11,6 @@ open Set Function TopologicalSpace Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.ThreeManifold.Surgery
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.StandardCap
-abbrev OldE3 := EuclideanSpace ℝ (Fin 3)
 abbrev OriginalCylinderModel := (𝓡 2).prod 𝓘(ℝ)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
@@ -28,11 +27,11 @@ def finiteOldMetric (U : Opens M) (g : SmoothRiemannianMetric I U)
     (R : Set (ConnectedComponents (cutCore f)))
     (hRet : MapsTo (Subtype.val : cutCore f → M) (retainedCore f R) U) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
-    let : ChartedSpace OldE3 OldQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+    let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) OldQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ OldQ := finiteCapQuotient_isManifold hdim hL hδ f hf hdisj hs
     SmoothRiemannianMetric (𝓡 3) (finiteRetainedInteriorOpens hL hδ f hf hdisj R) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
-  let : ChartedSpace OldE3 OldQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+  let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) OldQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ OldQ := finiteCapQuotient_isManifold hdim hL hδ f hf hdisj hs
   let : T2Space OldQ := finiteCapQuotient_t2Space hL hδ f hf hdisj
   exact pullbackMetricOfInjectiveLocalDiffeomorph g
@@ -44,7 +43,7 @@ theorem finiteOldMetric_inner (U : Opens M) (g : SmoothRiemannianMetric I U)
     (R : Set (ConnectedComponents (cutCore f)))
     (hRet : MapsTo (Subtype.val : cutCore f → M) (retainedCore f R) U) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
-    let : ChartedSpace OldE3 OldQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+    let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) OldQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ OldQ := finiteCapQuotient_isManifold hdim hL hδ f hf hdisj hs
     ∀ (q : finiteRetainedInteriorOpens hL hδ f hf hdisj R) (v w : TangentSpace (𝓡 3) q),
       (finiteOldMetric I hdim hL hδ f hf hdisj hs U g R hRet).inner q v w =
@@ -52,7 +51,7 @@ theorem finiteOldMetric_inner (U : Opens M) (g : SmoothRiemannianMetric I U)
           (mfderiv (𝓡 3) I (finiteRetainedInteriorOriginalMap hL hδ f hf hdisj U R hRet) q v)
           (mfderiv (𝓡 3) I (finiteRetainedInteriorOriginalMap hL hδ f hf hdisj U R hRet) q w) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
-  let : ChartedSpace OldE3 OldQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+  let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) OldQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ OldQ := finiteCapQuotient_isManifold hdim hL hδ f hf hdisj hs
   let : T2Space OldQ := finiteCapQuotient_t2Space hL hδ f hf hdisj
   dsimp only
@@ -69,7 +68,7 @@ theorem finiteOldMetric_original_inner (U : Opens M) (g : SmoothRiemannianMetric
     (hp : (⟨p.val, interior_subset p.property⟩ : cutCore f) ∈ retainedCore f R)
     (v w : TangentSpace I p) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
-    let : ChartedSpace OldE3 OldQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+    let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) OldQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ OldQ := finiteCapQuotient_isManifold hdim hL hδ f hf hdisj hs
     (finiteOldMetric I hdim hL hδ f hf hdisj hs U g R hRet).inner
       (finiteRetainedInteriorImage hL hδ f hf hdisj R p hp)
@@ -77,7 +76,7 @@ theorem finiteOldMetric_original_inner (U : Opens M) (g : SmoothRiemannianMetric
       (mfderiv I (𝓡 3) (finiteCoreInteriorMap hL hδ f (fun i => (hf i).injective) hdisj) p w) =
         g.inner ⟨p.val, hRet hp⟩ v w := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
-  let : ChartedSpace OldE3 OldQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+  let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) OldQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ OldQ := finiteCapQuotient_isManifold hdim hL hδ f hf hdisj hs
   have hd := finiteRetainedInteriorOriginalMap_mfderiv_image_comp hL hδ f hf hdisj I hdim hs U R hRet p hp
   have hv := congrArg (fun A : TangentSpace I p →L[ℝ] TangentSpace I p => A v) hd
