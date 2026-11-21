@@ -3512,7 +3512,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.FormBounds
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.FormCompletion
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.FormMeasurability
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.FourthOrderRegularity
-public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.FourthWeakDerivative
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.Galerkin
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GalerkinSequence
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GalerkinTimeL2
@@ -3559,7 +3558,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatTimeRegulari
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatWeakEquation
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatWeakEquationChart
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HessianH1
-public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HessianScalarSource
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HessianTimeDual
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HessianTimeEquation
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HigherOrderBootstrap
