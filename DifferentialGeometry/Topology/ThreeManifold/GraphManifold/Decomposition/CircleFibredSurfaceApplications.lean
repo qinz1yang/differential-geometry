@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CircleFibredSurface
+public import DifferentialGeometry.Topology.Manifold.TorusCollar
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamCollar
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 import all Mathlib.Algebra.Group.Basic
@@ -43,7 +43,8 @@ theorem exists_torusSeam_of_circle_fibred_level (W : CompactCarrier.{u})
     ∃ (e : Torus ≃ₘ⟮torusModel, 𝓡 2⟯ S) (δ : ℝ) (_ : 0 < δ) (T : TorusSeam W),
       (∀ t, p (e t) = t.1) ∧ T.collar.target ⊆ V ∩ U ∧ (∀ t, T.collar (t, 0) = ι (e t)) ∧
       ∀ q ∈ signedCollarSource, f (T.collar q) = c + δ * q.2 := by
-  obtain ⟨e, he⟩ := exists_torus_param_of_circle_fibred_surface o p hp hsub hfib
+  obtain ⟨e, he⟩ :=
+    DifferentialGeometry.Topology.Manifold.exists_torus_param_of_circle_fibred_surface o p hp hsub hfib
   have : Nonempty S := ⟨e (1, 1)⟩
   have hιU' : range ι ⊆ W.pieceInterior U := fun x hx => ⟨hιU hx, hU (hιU hx)⟩
   obtain ⟨V₀, hV₀, hιV₀, hiso⟩ := exists_isolating_open_of_regular_level (by simp) W U f c

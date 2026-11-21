@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.AmbientSplitOrientation
 public import DifferentialGeometry.Topology.Manifold.LinearRechart
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CircleFibredSurface
+public import DifferentialGeometry.Topology.Manifold.TorusCollar
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamCollar
 public import Mathlib.Algebra.Order.PUnit
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
@@ -210,7 +210,8 @@ theorem exists_torus_embedding_of_oriented_level (oM : SmoothOrientation I M)
       ((Φ.symm.mfderivToContinuousLinearEquiv (by simp) x) w') = v
     rw [hw']
     exact hw
-  obtain ⟨e, he⟩ := exists_torus_param_of_circle_fibred_surface O2 p hp2 hsub2 hfib
+  obtain ⟨e, he⟩ :=
+    DifferentialGeometry.Topology.Manifold.exists_torus_param_of_circle_fibred_surface O2 p hp2 hsub2 hfib
   refine ⟨ι ∘ e, ⟨isImmersion_of_injective_mfderiv (by simp) (hι.comp e.contMDiff) ?_,
     Topology.IsEmbedding.subtypeVal.comp e.toHomeomorph.isEmbedding⟩, ?_, ?_⟩
   · intro t v w hvw
