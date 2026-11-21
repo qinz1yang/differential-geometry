@@ -55,14 +55,6 @@ theorem inner_sub_smul_self_orthogonalProjection_le
     (by simpa only [hinner] using hT)
   simpa only [hinner] using h
 
-theorem sqrt_inner_sub_smul_self_orthogonalProjection_le
-    (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q) (p : Q)
-    (W T : TangentSpace 𝓘(ℝ, E) p) (hT : 0 < g.inner p T T) :
-    Real.sqrt (g.inner p (W - (g.inner p W T / g.inner p T T) • T)
-        (W - (g.inner p W T / g.inner p T T) • T)) ≤
-      Real.sqrt (g.inner p (W - g.inner p W T • T) (W - g.inner p W T • T)) :=
-  Real.sqrt_le_sqrt (inner_sub_smul_self_orthogonalProjection_le g p W T hT)
-
 theorem orthogonalProjection_smul_eq_unitTangentProjection
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q) (p : Q)
     (W T : TangentSpace 𝓘(ℝ, E) p) (a : ℝ) (ha : a ≠ 0) :
