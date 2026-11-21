@@ -8373,7 +8373,6 @@ public import DifferentialGeometry.Geometry.Comparison.DiameterSegment
 public import DifferentialGeometry.Geometry.Comparison.DifferenceDensity
 public import DifferentialGeometry.Geometry.Comparison.DirectionAngleSum
 public import DifferentialGeometry.Geometry.Comparison.DirectionDimension
-public import DifferentialGeometry.Geometry.Comparison.DirectionPackingOpen
 public import DifferentialGeometry.Geometry.Comparison.DirectionPackingStrut
 public import DifferentialGeometry.Geometry.Comparison.Distance.Calabi
 public import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
