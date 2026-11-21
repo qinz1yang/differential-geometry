@@ -7639,7 +7639,6 @@ public import DifferentialGeometry.Geometry.Collapse.StaticRegisterFamilyAdapter
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterGram
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterNbBinding
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterNbCw
-public import DifferentialGeometry.Geometry.Collapse.StaticRegisterOrder
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterPartialRowsStrategy
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterProvenance
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterRawDelta
