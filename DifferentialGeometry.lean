@@ -794,7 +794,6 @@ public import DifferentialGeometry.Analysis.Calculus.RadialProfile
 public import DifferentialGeometry.Analysis.Calculus.RadialProfileCylinder
 public import DifferentialGeometry.Analysis.Calculus.RadialProfileDeriv
 public import DifferentialGeometry.Analysis.Calculus.RadialProjection
-public import DifferentialGeometry.Analysis.Calculus.RadialReparametrization
 public import DifferentialGeometry.Analysis.Calculus.RadialReparametrization.SmoothZeroArc
 public import DifferentialGeometry.Analysis.Calculus.RadialScale
 public import DifferentialGeometry.Analysis.Calculus.RadialSmooth
