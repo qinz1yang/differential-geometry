@@ -4,6 +4,9 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaNoncoll
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ConditionalLateHamiltonIveyExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateComparisonSliceDichotomy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabCanonicalBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabMetricTransfer
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaEventSlabAnchorTransport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceDistortionTerminal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabCanonicalWitness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabHamiltonIveyParabolicRmControl
 public import DifferentialGeometry.Analysis.Asymptotics.Thresholds
@@ -30,62 +33,6 @@ universe u
 open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
 
 namespace RetainedCoreHistory
-
-private theorem exists_trace_of_stage_eq_fs_P6FCP (H : ObservedHistory.{u})
-    {f l : Fin (H.eventCount + 1)} (h : f = l) (hle : f ≤ l) (x : (H.stage l).Carrier) :
-    ∃ tr : BackwardPointTrace H f l hle x, HEq (tr.point f le_rfl hle) x := by
-  subst h
-  exact ⟨BackwardPointTrace.singleton H f x, HEq.rfl⟩
-
-private theorem activeStage_eq_last_fs_P6FCP (K : RetainedCoreHistory.{u})
-    (τ : Icc (0 : ℝ) K.toHistory.horizon) (h1 : K.time (Fin.last K.eventCount) ≤ τ) :
-    K.toHistory.activeStage τ = Fin.last K.eventCount :=
-  (K.toHistory.mem_stageDomain_iff τ (Fin.last _)).mp (by
-    simpa only [ObservedHistory.stageDomain, Fin.lastCases_last] using
-      (show (τ : ℝ) ∈ Icc (K.time (Fin.last K.eventCount)) K.horizon from ⟨h1, τ.2.2⟩))
-
-private theorem mem_ball_final_fs_P6FCP (K : RetainedCoreHistory.{u})
-    (hfin : K.time (Fin.last K.eventCount) < K.horizon)
-    (G : (K.stage (Fin.last K.eventCount)).IncomingSlab (K.time (Fin.last K.eventCount)) K.horizon)
-    (hG : G = (K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl)
-    {m : Fin (K.eventCount + 1)} (hm : Fin.last K.eventCount = m) (v r : ℝ)
-    (z yG : (K.stage (Fin.last K.eventCount)).Carrier) (x y : (K.stage m).Carrier) (hx : HEq x z)
-    (hy : HEq y yG) (h : z ∈ riemannianBallOf (G.flow.base.metric v) yG r) :
-    x ∈ riemannianBallOf (K.toHistory.stageMetric m v) y r := by
-  subst hG
-  subst hm
-  obtain rfl := eq_of_heq hx
-  obtain rfl := eq_of_heq hy
-  rw [ObservedHistory.stageMetric_last_of_lt (H := K.toHistory) (h := hfin)]
-  exact h
-
-private theorem scalar_final_fs_P6FCP (K : RetainedCoreHistory.{u})
-    (hfin : K.time (Fin.last K.eventCount) < K.horizon)
-    (G : (K.stage (Fin.last K.eventCount)).IncomingSlab (K.time (Fin.last K.eventCount)) K.horizon)
-    (hG : G = (K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl)
-    {m : Fin (K.eventCount + 1)} (hm : Fin.last K.eventCount = m) (v : ℝ)
-    (z : (K.stage (Fin.last K.eventCount)).Carrier) (x : (K.stage m).Carrier) (hx : HEq x z) :
-    metricScalarAt (K.toHistory.stageMetric m v) x = G.flow.scalar v z := by
-  subst hG
-  subst hm
-  obtain rfl := eq_of_heq hx
-  rw [ObservedHistory.stageMetric_last_of_lt (H := K.toHistory) (h := hfin)]
-  rfl
-
-private theorem witness_final_fs_P6FCP (K : RetainedCoreHistory.{u})
-    (hfin : K.time (Fin.last K.eventCount) < K.horizon)
-    (G : (K.stage (Fin.last K.eventCount)).IncomingSlab (K.time (Fin.last K.eventCount)) K.horizon)
-    (hG : G = (K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl)
-    {m : Fin (K.eventCount + 1)} (hm : Fin.last K.eventCount = m) (v : ℝ) {ε C1 C2 : ℝ}
-    (z : (K.stage (Fin.last K.eventCount)).Carrier) (x : (K.stage m).Carrier) (hx : HEq x z)
-    (h : ∃ W : SpatialCanonicalWitness (K.toHistory.stageMetric m v) ε C1 C2 x,
-      W.capTubeHasNeckChart ε) :
-    ∃ W : SpatialCanonicalWitness (G.flow.base.metric v) ε C1 C2 z, W.capTubeHasNeckChart ε := by
-  subst hG
-  subst hm
-  obtain rfl := eq_of_heq hx
-  rw [ObservedHistory.stageMetric_last_of_lt (H := K.toHistory) (h := hfin)] at h
-  exact h
 
 end RetainedCoreHistory
 
@@ -164,23 +111,23 @@ theorem hgrad_sameSlab_Cg {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ} (hC2
   intro x hx v hv hBv hq w
   have hsR : 0 < Real.sqrt (R n) := Real.sqrt_pos.mpr (hR n)
   have hσact : (K n).toHistory.activeStage (σ n) = Fin.last (K n).eventCount :=
-    (K n).activeStage_eq_last_fs_P6FCP (σ n) (by rw [hσ n]; exact (htl n).le)
+    (K n).toHistory.activeStage_eq_last_of_time_last_le (σ n) (by rw [hσ n]; exact (htl n).le)
   have hv0 : 0 ≤ v := ((K n).toHistory.time_nonneg _).trans hv.1.le
   have hvH : v ≤ (K n).horizon := hv.2.le.trans (by rw [← hσ n]; exact (σ n).2.2)
   let v' : Icc (0 : ℝ) (K n).toHistory.horizon := ⟨v, hv0, hvH⟩
   have hvact : (K n).toHistory.activeStage v' = Fin.last (K n).eventCount :=
-    (K n).activeStage_eq_last_fs_P6FCP v' hv.1.le
+    (K n).toHistory.activeStage_eq_last_of_time_last_le v' hv.1.le
   have hvt : v' ≤ σ n := show v ≤ (σ n : ℝ) by rw [hσ n]; exact hv.2.le
   let x' : ((K n).toHistory.stageAt (σ n)).Carrier :=
     cast (congrArg (fun m => ((K n).stage m).Carrier) hσact.symm) x
   have hxx : HEq x' x := cast_heq _ _
   have hx' : x' ∈ riemannianBallOf ((K n).toHistory.stageMetric
       ((K n).toHistory.activeStage (σ n)) (σ n)) (y n) (max Rad 1 / Real.sqrt (R n)) := by
-    refine (K n).mem_ball_final_fs_P6FCP (hfin n) (G n) (hG n) hσact.symm (σ n) _ x (yG n) x'
+    refine (K n).mem_ball (hfin n) (G n) (hG n) hσact.symm (σ n) _ x (yG n) x'
       (y n) hxx (hyG n) ?_
     rw [hσ n, ← hRn n] at *
     exact DifferentialGeometry.riemannianBallOf_mono _ _ (div_le_div_of_nonneg_right (le_max_left _ _) hsR.le) hx
-  obtain ⟨tr, htr⟩ := RetainedCoreHistory.exists_trace_of_stage_eq_fs_P6FCP (K n).toHistory
+  obtain ⟨tr, htr⟩ := RetainedCoreHistory.exists_trace_of_stage_eq (K n).toHistory
     (hvact.trans hσact.symm) ((K n).toHistory.activeStage_mono hvt) x'
   have hBv' : (σ n : ℝ) - max B 1 / R n ≤ v' := by
     change (σ n : ℝ) - max B 1 / R n ≤ v
@@ -193,10 +140,10 @@ theorem hgrad_sameSlab_Cg {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ} (hC2
     sub_le_sub_left (div_le_div_of_nonneg_right hsc.1 (hR n).le) _
   have hptx : HEq (tr.point ((K n).toHistory.activeStage v') le_rfl
       ((K n).toHistory.activeStage_mono hvt)) x := htr.trans hxx
-  have hsc' := (K n).scalar_final_fs_P6FCP (hfin n) (G n) (hG n) hvact.symm v x _ hptx
+  have hsc' := (K n).scalar (hfin n) (G n) (hG n) hvact.symm v x _ hptx
   have hgoodv := hgood n v' hav hvt (hLθ.trans hBv') _
     (hd x' hx' v' hav hvt hBv' (hvact.trans hσact.symm) tr) (by rw [hsc']; exact hq.le)
-  have hW := (K n).witness_final_fs_P6FCP (hfin n) (G n) (hG n) hvact.symm v x _ hptx hgoodv.1
+  have hW := (K n).witness (hfin n) (G n) (hG n) hvact.symm v x _ hptx hgoodv.1
   obtain ⟨W, -⟩ := hW
   rw [Real.coe_toNNReal _ hC2]
   exact W.gradient w
