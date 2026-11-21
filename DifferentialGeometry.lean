@@ -7333,7 +7333,6 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySubleve
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupply
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupplySlots
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupplySupportAndCover
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupplySupportRows
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryToriRimProduct
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryTransport
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryUniformWitnesses
