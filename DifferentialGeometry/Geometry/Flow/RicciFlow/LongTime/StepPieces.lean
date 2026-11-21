@@ -1,8 +1,8 @@
 module
 
 public import DifferentialGeometry.Topology.Maps.WholeFiberFactorization
+public import DifferentialGeometry.Topology.Embedding.Diffeomorph
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ChartJets
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DyadicWindow
 public import DifferentialGeometry.Geometry.Metric.Pullback.EmbeddingPullback
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 

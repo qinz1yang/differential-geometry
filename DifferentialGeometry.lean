@@ -12643,7 +12643,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallCollar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallGrad
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallGradientBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallRetention
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallRetentionAcrossSeam
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BarrierEvent
@@ -13422,13 +13421,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualWithSlabDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualWithTruncatedDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DuhamelWindow
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dyadic
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DyadicDiscrete
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DyadicEnd
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DyadicFamily
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DyadicStep
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DyadicStepWindow
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DyadicWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DyadicWindowLift
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EarlierTimeNearIsometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EmbeddingInverseComparison
@@ -13480,7 +13473,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnlargedRmOf
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnlargedRmOfTracedTower
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EscapeCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EscapeLimitCone
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EscapePersistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EscapeRay
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EscapeSectionalCurvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EscapingScalarExclusion
@@ -13631,7 +13623,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HAbs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HAnchor
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HBirthPt
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HBirthReduce
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HBirthReduceT
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HCollar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HComp
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HConvS
@@ -13642,8 +13633,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEndInitial
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEndParts
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEndSfam
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEndSfamSlack
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEndSfamWired
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEndWindowLift
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEndWired
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEvt
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEvtLate
@@ -13660,7 +13649,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HShiftT
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HStep
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HSurvCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HTraceBall
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HalfClockActionSeedVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HalfOpenIncomingSlabScalarBarrier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HamiltonIveyFirstExitExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HamiltonIveyInitialConsequences
@@ -13671,7 +13659,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HamiltonIvey
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HamiltonIveySmallScaleBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HamiltonIveyTracedDistance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HcofWire
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Hdist
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HdistSeam
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Hfam
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HfamPackaging
@@ -13736,12 +13723,9 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Hold
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HoldGood
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HoldRig
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Hone
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HoneFin
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HoneSlack
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HopenOpen
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HorizonBadSequenceSelection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HorizonSequenceExclusion
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HorizonSlabSeparation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HpiEndS
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HpiEtaSupNu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Hreg

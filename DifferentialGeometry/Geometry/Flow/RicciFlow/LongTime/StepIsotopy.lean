@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Topology.Maps.WholeFiberFactorization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ChartJets
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DyadicWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IdGerm
 public import DifferentialGeometry.Geometry.Exponential.TransferField
 
