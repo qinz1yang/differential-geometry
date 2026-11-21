@@ -73,23 +73,23 @@ private theorem sigma_scale_estimates_O22 {σ κ κ₀ K m τ₂ : ℝ}
     linarith only [this]
   exact ⟨hσ2, hσ2m, hσsq, hσκ, hσκ1, hσκτ, h3σκK⟩
 
-private theorem scaled_inverse_square_mul_square_O22 (K κ x : ℝ) (hx : x ≠ 0) :
+theorem scaled_inverse_square_mul_square (K κ x : ℝ) (hx : x ≠ 0) :
     K * (x ^ 2)⁻¹ * (κ * x) ^ 2 = κ ^ 2 * K := by
   rw [mul_pow]
   calc K * (x ^ 2)⁻¹ * (κ ^ 2 * x ^ 2) = κ ^ 2 * K * ((x ^ 2)⁻¹ * x ^ 2) := by ring
     _ = κ ^ 2 * K := by rw [inv_mul_cancel₀ (pow_ne_zero 2 hx), mul_one]
 
-private theorem sqrt_three_scaled_inverse_square_O22 (K σ κ x : ℝ) (hx : x ≠ 0) :
+theorem sqrt_three_scaled_inverse_square (K σ κ x : ℝ) (hx : x ≠ 0) :
     K * (x ^ 2)⁻¹ * (Real.sqrt 3 * (σ * κ * x)) ^ 2 =
       3 * σ ^ 2 * (κ ^ 2 * K) := by
   rw [mul_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3)]
   calc K * (x ^ 2)⁻¹ * (3 * (σ * κ * x) ^ 2) =
         3 * (K * (x ^ 2)⁻¹ * ((σ * κ) * x) ^ 2) := by ring
     _ = 3 * ((σ * κ) ^ 2 * K) := by
-      rw [scaled_inverse_square_mul_square_O22 K (σ * κ) x hx]
+      rw [scaled_inverse_square_mul_square K (σ * κ) x hx]
     _ = 3 * σ ^ 2 * (κ ^ 2 * K) := by ring
 
-private theorem sub_div_mul_square_eq_O22 (t v x : ℝ) (hx : x ≠ 0) :
+theorem sub_div_mul_square_eq (t v x : ℝ) (hx : x ≠ 0) :
     v = t - (t - v) / x ^ 2 * x ^ 2 := by
   rw [div_mul_cancel₀ _ (pow_ne_zero 2 hx)]
   ring
@@ -294,7 +294,7 @@ theorem exists_smallParabolicCurvature_ball_of_pinching {P : OrientedThreeStage.
       have e : K * ((θ * r) ^ 2)⁻¹ * (Real.sqrt 3 * (σ * κ * θ * r)) ^ 2 =
           3 * σ ^ 2 * (κ ^ 2 * K) := by
         simpa only [mul_assoc] using
-          sqrt_three_scaled_inverse_square_O22 K σ κ (θ * r) hr0.ne'
+          sqrt_three_scaled_inverse_square K σ κ (θ * r) hr0.ne'
       rw [e]
       exact h3σκK
   · by_cases hvt' : (v : ℝ) = s.time
@@ -320,7 +320,7 @@ theorem exists_smallParabolicCurvature_ball_of_pinching {P : OrientedThreeStage.
       have hKr1 : K * ((θ * r) ^ 2)⁻¹ ≤ ((κ * (θ * r)) ^ 2)⁻¹ := by
         refine DifferentialGeometry.Analysis.le_inv_of_mul_le_one hr1sq ?_
         have e : K * ((θ * r) ^ 2)⁻¹ * (κ * (θ * r)) ^ 2 = κ ^ 2 * K :=
-          scaled_inverse_square_mul_square_O22 K κ (θ * r) hr0.ne'
+          scaled_inverse_square_mul_square K κ (θ * r) hr0.ne'
         rw [e]
         exact hκ2K
       have hr1ρ : κ * (θ * r) ≤ κ₀ * (θ * r) := mul_le_mul_of_nonneg_right hκκ₀ hr0.le
@@ -341,7 +341,7 @@ theorem exists_smallParabolicCurvature_ball_of_pinching {P : OrientedThreeStage.
         (X.restrictFirst (s.history.activeStage_mono hav) (s.history.activeStage_mono hvt))
         hPhi (hpin s) hr1 hτpos hτle (by
           change (v : ℝ) = s.time - _
-          exact sub_div_mul_square_eq_O22 s.time v (κ * (θ * r)) hr1.ne')
+          exact sub_div_mul_square_eq s.time v (κ * (θ * r)) hr1.ne')
         (fun u hvu hut q hq => (hinputs u hvu hut q hq).1)
         (fun u hvu hut q hq => (hinputs u hvu hut q hq).2) htopvol
       have hsecv : ∀ q ∈ riemannianBallOf (s.history.stageMetric (s.history.activeStage v) v)
