@@ -6856,7 +6856,6 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceFactor
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceOrientationNoncompact
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.TranslationExclusion
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalDerivativeBridgeApplications
-public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.Applications
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CarrierMetricSelectedZeroFamilies
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CompactClassification
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CompactNonnegativeTypeMetric
@@ -6881,6 +6880,7 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.PulledCoreCl
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.PulledCoreType
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SelectedCoreBoundary
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SoulCarrierRechart
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SoulNormalFlow
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SublevelFaceTypes
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SublevelTypeCompactness
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SublevelTypes

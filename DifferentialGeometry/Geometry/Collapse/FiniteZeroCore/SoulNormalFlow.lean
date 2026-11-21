@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.BallCurvatureScale
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalFlowOpenCore
-public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.PointedLimit
 public import DifferentialGeometry.Topology.LocalHomeomorphism
 
 @[expose] public section
@@ -69,55 +68,4 @@ theorem exists_soul_normalFlow_calibrated [NoncompactSpace M]
 
 end Soul
 
-section Scale
-
-universe u
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
-  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {X : ℕ → Type u} [mX : ∀ i, MetricSpace (X i)] [∀ i, ChartedSpace H (X i)]
-  [∀ i, IsManifold I ∞ (X i)] [∀ i, T2Space (TangentBundle I (X i))]
-  [∀ i, SigmaCompactSpace (X i)] [∀ i, CompleteSpace (X i)]
-
-theorem exists_pointed_limit_of_vanishing_ball_lower_bounds
-    (g : ∀ i, SmoothRiemannianMetric I (X i))
-    (hmetric : ∀ i a b, riemannianEDistOf (g i) a b = ENNReal.ofReal (dist a b))
-    (p : ∀ i, X i) {L ε : ℕ → ℝ} (hL : Tendsto L atTop atTop) (hε0 : ∀ i, 0 ≤ ε i)
-    (hε : Tendsto ε atTop (𝓝 0))
-    (hsec : ∀ i, ∀ y ∈ riemannianBallOf (g i) (p i) (L i),
-      SectionalBoundedBelowAt (g i) y (-ε i)) :
-    ∃ (Y : Type) (m : MetricSpace Y),
-      letI := m
-      ∃ (q : Y) (φ : ℕ → ℕ), StrictMono φ ∧ CompleteSpace Y ∧ ProperSpace Y ∧
-        @PointedGHConverges (fun i => X (φ i))
-          (fun i => (mX (φ i)).rescale (1 : ℝ)⁻¹ (inv_pos.mpr one_pos)) Y m
-          (fun i => p (φ i)) q ∧
-        fourPointComparison 0 (univ : Set Y) := by
-  obtain ⟨Hs, hHs, -, hball⟩ := Comparison.exists_curvature_scale_of_ball_lower_bounds g p hL hε0 hε hsec
-  obtain ⟨Y, m, q, φ, hφ, hY, hYp, hconv, -, hfour, -⟩ :=
-    exists_rescaled_pointed_limit_of_sectional_buffer (ρ := fun _ => 1) (L := Hs) g hmetric p
-      (fun _ => one_pos) hHs (fun i y hy => by
-        simp only [mul_one] at hy ⊢
-        exact hball i y hy)
-  exact ⟨Y, m, q, φ, hφ, hY, hYp, hconv, hfour⟩
-
-end Scale
-
 end DifferentialGeometry.Geometry.Collapse
-
-namespace DifferentialGeometry.Geometry
-
-open DifferentialGeometry.Topology
-
-section Carrier
-
-end Carrier
-
-section Classification
-
-universe v
-
-end Classification
-
-end DifferentialGeometry.Geometry
