@@ -42,7 +42,7 @@ theorem isConvexWith_smallNormalBall
     (hconv : ∀ a ∈ smallNormalBall (I := I) O r, ∀ b ∈ smallNormalBall (I := I) O r,
       ConvexOn ℝ unitInterval
         (fun t => (riemannianEDist I O (join a b t)).toReal ^ 2)) :
-    IsGeodesicallyConvexWith join (smallNormalBall (I := I) O r) := by
+    IsJoinConvexWith join (smallNormalBall (I := I) O r) := by
   by_cases hr : 0 < r
   · have hball :
         smallNormalBall (I := I) O r =
@@ -61,7 +61,7 @@ theorem isConvexWith_smallNormalBall
         exact (ENNReal.lt_ofReal_iff_toReal_lt
           (riemannianEDist_ne_top (I := I) O x)).mpr hx'
     rw [hball]
-    simpa [IsJoinConvexWith, IsGeodesicallyConvexWith] using
+    simpa [IsJoinConvexWith] using
       (isJoinConvexWith_lt_of_convexOn (M := M) (join := join)
         (f := fun x => (riemannianEDist I O x).toReal ^ 2) (r := r ^ 2) (by
           intro a ha b hb
@@ -84,7 +84,7 @@ theorem isConvexWith_smallNormalBall
       rw [mem_smallNormalBall]
       simp [ENNReal.ofReal_eq_zero.mpr (le_of_not_gt hr)]
     rw [hball]
-    simp [IsGeodesicallyConvexWith]
+    simp [IsJoinConvexWith]
 
 end Riemannian
 end Geometry

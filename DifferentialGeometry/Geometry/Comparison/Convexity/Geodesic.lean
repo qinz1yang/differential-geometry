@@ -3,6 +3,7 @@ module
 public import Mathlib.Topology.Connected.PathConnected
 public import Mathlib.Topology.UnitInterval
 public import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+public import DifferentialGeometry.Topology.PathConvex
 
 @[expose] public section
 
@@ -17,39 +18,6 @@ noncomputable section
 namespace DifferentialGeometry
 namespace Geometry
 namespace Riemannian
-
-def IsGeodesicallyConvexWith {M : Type*} [TopologicalSpace M]
-    (join : M → M → ℝ → M) (S : Set M) : Prop :=
-  ∀ a ∈ S, ∀ b ∈ S,
-    ContinuousOn (join a b) unitInterval ∧ join a b 0 = a ∧ join a b 1 = b ∧
-      (∀ t ∈ unitInterval, join a b t ∈ S)
-
-namespace IsGeodesicallyConvexWith
-
-variable {M : Type*} [TopologicalSpace M] {join : M → M → ℝ → M} {S T : Set M}
-
-theorem joinedIn (hS : IsGeodesicallyConvexWith join S) {a b : M}
-    (ha : a ∈ S) (hb : b ∈ S) : JoinedIn S a b := by
-  obtain ⟨hcont, h0, h1, hmem⟩ := hS a ha b hb
-  refine JoinedIn.ofLine hcont h0 h1 ?_
-  rintro x ⟨t, ht, rfl⟩
-  exact hmem t ht
-
-theorem inter (hS : IsGeodesicallyConvexWith join S)
-    (hT : IsGeodesicallyConvexWith join T) :
-    IsGeodesicallyConvexWith join (S ∩ T) := by
-  rintro a ⟨haS, haT⟩ b ⟨hbS, hbT⟩
-  obtain ⟨hcontS, h0, h1, hmemS⟩ := hS a haS b hbS
-  obtain ⟨_, _, _, hmemT⟩ := hT a haT b hbT
-  exact ⟨hcontS, h0, h1, fun t ht => ⟨hmemS t ht, hmemT t ht⟩⟩
-
-theorem joinedIn_inter (hS : IsGeodesicallyConvexWith join S)
-    (hT : IsGeodesicallyConvexWith join T) {a b : M}
-    (haS : a ∈ S) (haT : a ∈ T) (hbS : b ∈ S) (hbT : b ∈ T) :
-    JoinedIn (S ∩ T) a b :=
-  (hS.inter hT).joinedIn ⟨haS, haT⟩ ⟨hbS, hbT⟩
-
-end IsGeodesicallyConvexWith
 
 section IntrinsicBall
 
