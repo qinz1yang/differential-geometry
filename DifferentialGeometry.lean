@@ -18930,7 +18930,6 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.RawScaleThresho
 public import DifferentialGeometry.Geometry.Metric.Approximation.RayConeAtInfinity
 public import DifferentialGeometry.Geometry.Metric.Approximation.RayConeAtInfinityApplications
 public import DifferentialGeometry.Geometry.Metric.Approximation.RayConeAtInfinityComplete
-public import DifferentialGeometry.Geometry.Metric.Approximation.RayConeAtInfinityCompleteApplications
 public import DifferentialGeometry.Geometry.Metric.Approximation.RayConeLimitProperties
 public import DifferentialGeometry.Geometry.Metric.Approximation.RayRescalingBounds
 public import DifferentialGeometry.Geometry.Metric.Approximation.RayTargetRescaling

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Approximation.RayConeAtInfinityApplications
 public import DifferentialGeometry.Geometry.Metric.Approximation.RayConeLimitProperties
 
 @[expose] public section
@@ -31,5 +32,15 @@ theorem exists_complete_proper_cone_at_infinity_of_fourPointComparison_zero
   obtain ⟨R₀, hR₀⟩ := hK ε hε hε1
   exact ⟨max R₀ 1, lt_max_of_lt_right one_pos,
     fun R hR hle => hR₀ R hR ((le_max_left _ _).trans hle)⟩
+
+theorem exists_complete_proper_cone_at_infinity_of_innerProductSpace {V : Type u}
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] (q : V) :
+    ∃ (C : Type u) (mC : MetricSpace C) (o : C), Nonempty (@RadialConeData C mC o) ∧
+      @CompleteSpace C mC.toUniformSpace ∧ @ProperSpace C mC.toPseudoMetricSpace ∧
+      ∀ ε : ℝ, 0 < ε → ε < 1 → ∃ R₀ : ℝ, 0 < R₀ ∧ ∀ R : ℝ, ∀ hR : 0 < R, R₀ ≤ R →
+        Nonempty (@KleinerLottApprox V C ((inferInstance : MetricSpace V).rescale R⁻¹
+          (inv_pos.mpr hR)) mC q o ε) :=
+  exists_complete_proper_cone_at_infinity_of_fourPointComparison_zero
+    fourPointComparison_zero_of_innerProductSpace exists_affine_segment q
 
 end DifferentialGeometry.MetricGeometry
