@@ -12938,7 +12938,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Counterexamp
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoverCkErr
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoverEvent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoverRegular
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoverRegularCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossSlab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossSlabCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossSlabProtection
