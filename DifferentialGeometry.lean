@@ -10825,7 +10825,6 @@ public import DifferentialGeometry.Geometry.Fibration.AdjustmentApproximation
 public import DifferentialGeometry.Geometry.Fibration.AdjustmentChoice
 public import DifferentialGeometry.Geometry.Fibration.AdjustmentChoiceApplications
 public import DifferentialGeometry.Geometry.Fibration.AdjustmentChoiceFull
-public import DifferentialGeometry.Geometry.Fibration.AdjustmentErrorBudget
 public import DifferentialGeometry.Geometry.Fibration.BaseImages
 public import DifferentialGeometry.Geometry.Fibration.BlockBudgets
 public import DifferentialGeometry.Geometry.Fibration.BlockBudgetsApplications
@@ -11161,7 +11160,6 @@ public import DifferentialGeometry.Geometry.Fibration.StageNearestApplications
 public import DifferentialGeometry.Geometry.Fibration.StageOneCutoff
 public import DifferentialGeometry.Geometry.Fibration.StageOneStep
 public import DifferentialGeometry.Geometry.Fibration.StagePackage
-public import DifferentialGeometry.Geometry.Fibration.StagePerturbedRows
 public import DifferentialGeometry.Geometry.Fibration.StagePlaneData
 public import DifferentialGeometry.Geometry.Fibration.StagePlaneFullMarker
 public import DifferentialGeometry.Geometry.Fibration.StagePlaneTypes
