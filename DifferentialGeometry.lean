@@ -8578,7 +8578,6 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShif
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TubeHalfBandGluing
 public import DifferentialGeometry.Geometry.Comparison.FiniteSubgroupFixedPoint
 public import DifferentialGeometry.Geometry.Comparison.FourPoint
-public import DifferentialGeometry.Geometry.Comparison.FourPointClosure
 public import DifferentialGeometry.Geometry.Comparison.FourPointMonotone
 public import DifferentialGeometry.Geometry.Comparison.FreezeScale
 public import DifferentialGeometry.Geometry.Comparison.Geodesic.DistanceBound
