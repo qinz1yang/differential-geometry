@@ -5,6 +5,7 @@ public import Mathlib.Topology.UniformSpace.OfCompactT2
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.EventContinuation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowEvolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapWindows
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardActionComparison
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
