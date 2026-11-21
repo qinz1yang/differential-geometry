@@ -1,201 +1,9 @@
 module
 
-public import Mathlib.Analysis.Complex.BranchLogRoot
-public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-public import Mathlib.Analysis.Convex.Contractible
-public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverDisc
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.CircleFibration
-public import DifferentialGeometry.Analysis.Complex.Argument
 public import DifferentialGeometry.Topology.Covering.CircleLift
 public import DifferentialGeometry.Topology.Uniform.LebesgueNumber
-public import Mathlib.Algebra.Order.Star.Real
-public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
-public import Mathlib.Geometry.Manifold.Sheaf.Basic
-public import Mathlib.Order.CompletePartialOrder
-public import Mathlib.RingTheory.Etale.Weakly
-public import Mathlib.RingTheory.Flat.TorsionFree
-public import Mathlib.RingTheory.SimpleRing.Principal
-public import Mathlib.RingTheory.TotallySplit
-public import Mathlib.Algebra.AddConstMap.Basic
-public import Mathlib.Algebra.Category.ModuleCat.Biproducts
-public import Mathlib.Algebra.Category.ModuleCat.Products
-public import Mathlib.Algebra.Category.ModuleCat.Projective
-public import Mathlib.Algebra.Homology.Augment
-public import Mathlib.Algebra.Homology.ConcreteCategory
-public import Mathlib.Algebra.Homology.DerivedCategory.KProjective
-public import Mathlib.Algebra.Homology.EulerCharacteristic
-public import Mathlib.Algebra.Homology.HomologySequenceLemmas
-public import Mathlib.Algebra.Homology.SingleHomology
-public import Mathlib.Algebra.Order.Archimedean.Real.Hom
-public import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
-public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Nondegenerate
-public import Mathlib.AlgebraicTopology.SimplicialSet.NonDegenerateSimplicesSubcomplex
-public import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
-public import Mathlib.AlgebraicTopology.SimplicialSet.Subdivision
-public import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
-public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
-public import Mathlib.Analysis.Analytic.Order
-public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-public import Mathlib.Analysis.Calculus.Deriv.Pi
-public import Mathlib.Analysis.Calculus.DifferentialForm.VectorField
-public import Mathlib.Analysis.Calculus.Gradient.Basic
-public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
-public import Mathlib.Analysis.Calculus.Taylor
-public import Mathlib.Analysis.Calculus.TaylorIntegral
-public import Mathlib.Analysis.Complex.BorelCaratheodory
-public import Mathlib.Analysis.Complex.ExponentialBounds
-public import Mathlib.Analysis.Complex.Harmonic.MeanValue
-public import Mathlib.Analysis.Complex.LocallyUniformLimit
-public import Mathlib.Analysis.Complex.OpenMapping
-public import Mathlib.Analysis.Complex.OperatorNorm
-public import Mathlib.Analysis.Complex.RiemannMapping
-public import Mathlib.Analysis.Complex.SqrtDeriv
-public import Mathlib.Analysis.Complex.TaylorSeries
-public import Mathlib.Analysis.Complex.Tietze
-public import Mathlib.Analysis.Convex.Caratheodory
-public import Mathlib.Analysis.Convex.Continuous
-public import Mathlib.Analysis.Convex.Integral
-public import Mathlib.Analysis.Convex.Join
-public import Mathlib.Analysis.Convex.Measure
-public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
-public import Mathlib.Analysis.Convex.Strong
-public import Mathlib.Analysis.Convex.Visible
-public import Mathlib.Analysis.Distribution.Distribution
-public import Mathlib.Analysis.InnerProductSpace.Completion
-public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
-public import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
-public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
-public import Mathlib.Analysis.InnerProductSpace.l2Space
-public import Mathlib.Analysis.LocallyConvex.WeakSpace
-public import Mathlib.Analysis.Normed.Group.Tannery
-public import Mathlib.Analysis.Normed.Lp.SmoothApprox
-public import Mathlib.Analysis.Normed.Module.DoubleDual
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
-public import Mathlib.Analysis.SpecialFunctions.Pow.Integral
-public import Mathlib.Analysis.SpecialFunctions.Sigmoid
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
-public import Mathlib.CategoryTheory.Abelian.CommSq
-public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
-public import Mathlib.CategoryTheory.Limits.Types.Pushouts
-public import Mathlib.CategoryTheory.Linear.Yoneda
-public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
-public import Mathlib.Combinatorics.SimpleGraph.Matching
-public import Mathlib.Data.ENat.BigOperators
-public import Mathlib.Data.Finset.Interval
-public import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
-public import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
-public import Mathlib.Geometry.Euclidean.Inversion.Calculus
-public import Mathlib.Geometry.Euclidean.Sphere.Basic
-public import Mathlib.Geometry.Manifold.Submersion
-public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
-public import Mathlib.Geometry.Manifold.WhitneyEmbedding
-public import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
-public import Mathlib.GroupTheory.Perm.Subgroup
-public import Mathlib.LinearAlgebra.CrossProduct
-public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
-public import Mathlib.LinearAlgebra.Matrix.Nonsingular
-public import Mathlib.MeasureTheory.Constructions.BorelSpace.WithTop
-public import Mathlib.MeasureTheory.Function.L2Space
-public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Continuous
-public import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
-public import Mathlib.MeasureTheory.Function.UniformIntegrable
-public import Mathlib.MeasureTheory.Integral.CompactlySupported
-public import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare
-public import Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral
-public import Mathlib.MeasureTheory.Integral.PeakFunction
-public import Mathlib.MeasureTheory.Measure.FiniteMeasure
-public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
-public import Mathlib.MeasureTheory.Measure.SeparableMeasure
-public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
-public import Mathlib.Order.Bounds.Lattice
-public import Mathlib.RingTheory.Complex
-public import Mathlib.Topology.Algebra.Module.LinearPMap
-public import Mathlib.Topology.Algebra.MvPolynomial
-public import Mathlib.Topology.Compactification.OnePoint.Sphere
-public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
-public import Mathlib.Topology.Gluing
-public import Mathlib.Topology.Homotopy.HomotopyGroup
-public import Mathlib.Topology.Instances.ENat
-public import Mathlib.Topology.MetricSpace.CoveringNumbers
-public import Mathlib.Topology.MetricSpace.HolderNorm
-public import Mathlib.Topology.MetricSpace.Sequences
-public import Mathlib.Topology.MetricSpace.Snowflaking
-public import Mathlib.Topology.Metrizable.ContinuousMap
-public import Mathlib.Topology.NatEmbedding
-public import Mathlib.Topology.Order.IsLocallyClosed
-public import Mathlib.Topology.Sheaves.EtaleSpace
-public import Mathlib.Topology.UniformSpace.Ascoli
-public import Mathlib.Topology.UniformSpace.Dini
-public import Mathlib.Topology.UniformSpace.OfCompactT2
-import all Mathlib.Algebra.CharZero.Defs
-import all Mathlib.Algebra.Group.Action.Pi
-import all Mathlib.Algebra.Group.Basic
-import all Mathlib.Algebra.Group.Int.Defs
-import all Mathlib.Algebra.Group.Semigroup
-import all Mathlib.Algebra.GroupWithZero.Defs
-import all Mathlib.Algebra.GroupWithZero.NeZero
-import all Mathlib.Algebra.Module.Defs
-import all Mathlib.Algebra.Module.Pi
-import all Mathlib.Algebra.Module.Prod
-import all Mathlib.Algebra.Notation.Prod
-import all Mathlib.Algebra.Order.Group.Defs
-import all Mathlib.Algebra.Order.GroupWithZero.Basic
-import all Mathlib.Algebra.Order.GroupWithZero.Defs
-import all Mathlib.Algebra.Order.Monoid.Defs
-import all Mathlib.Algebra.Order.Ring.Defs
-import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
-import all Mathlib.Algebra.Order.Star.Basic
-import all Mathlib.Algebra.Order.Star.Real
-import all Mathlib.Algebra.Ring.Defs
-import all Mathlib.Algebra.Ring.Int.Defs
-import all Mathlib.Algebra.Ring.Nat
-import all Mathlib.Analysis.CStarAlgebra.Classes
-import all Mathlib.Analysis.Convex.Contractible
-import all Mathlib.Analysis.Normed.Group.Constructions
-import all Mathlib.Analysis.Normed.Group.Defs
-import all Mathlib.Analysis.Normed.Group.Real
-import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Analysis.Normed.Module.Convex
-import all Mathlib.Analysis.Normed.Order.Lattice
-import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Basic.Real.Star
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
-import all Mathlib.Data.Set.BooleanAlgebra
-import all Mathlib.Data.Set.Image
-import all Mathlib.Geometry.Manifold.Algebra.LieGroup
-import all Mathlib.Geometry.Manifold.Algebra.Structures
-import all Mathlib.Geometry.Manifold.LocalDiffeomorph
-import all Mathlib.Order.Notation
-import all Mathlib.RingTheory.Etale.Weakly
-import all Mathlib.RingTheory.Finiteness.Prod
-import all Mathlib.RingTheory.Flat.TorsionFree
-import all Mathlib.RingTheory.SimpleRing.Basic
-import all Mathlib.RingTheory.SimpleRing.Principal
-import all Mathlib.RingTheory.TotallySplit
-import all Mathlib.Tactic.CancelDenoms.Core
-import all Mathlib.Tactic.Linarith.Lemmas
-import all Mathlib.Tactic.NormNum.Basic
-import all Mathlib.Tactic.NormNum.Eq
-import all Mathlib.Tactic.NormNum.Ineq
-import all Mathlib.Tactic.NormNum.Inv
-import all Mathlib.Tactic.NormNum.Result
-import all Mathlib.Tactic.Positivity.Core
-import all Mathlib.Tactic.Ring.Basic
-import all Mathlib.Tactic.Ring.Common
-import all Mathlib.Topology.Algebra.Group.Defs
-import all Mathlib.Topology.Algebra.Module.LocallyConvex
-import all Mathlib.Topology.Algebra.MulAction
-import all Mathlib.Topology.Algebra.Ring.Real
-import all Mathlib.Topology.Compactness.LocallyCompact
-import all Mathlib.Topology.MetricSpace.Basic
-import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
-import all Mathlib.Topology.Metrizable.Basic
-import all Mathlib.Topology.Neighborhoods
-import all Mathlib.Topology.Order.OrderClosed
 
 @[expose] public section
 
@@ -216,23 +24,23 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   (I : ModelWithCorners ℝ E H) [TopologicalSpace M] [ChartedSpace H M]
   {n : ℕ} (V : Fin n → TopologicalSpace.Opens M) (g : Fin n → Fin n → M → Circle)
 
-def CircleCocycleTrivialOn (S : Set M) : Prop :=
+private def CircleCocycleTrivialOn (S : Set M) : Prop :=
   ∃ h : Fin n → M → Circle, (∀ i, ContMDiffOn I (𝓡 1) ∞ (h i) (V i ∩ S)) ∧
     ∀ i j y, y ∈ V i → y ∈ V j → y ∈ S → g i j y = h i y * (h j y)⁻¹
 
 variable {I V g}
 
-theorem CircleCocycleTrivialOn.mono {S T : Set M} (hS : CircleCocycleTrivialOn I V g S)
+private theorem CircleCocycleTrivialOn.mono {S T : Set M} (hS : CircleCocycleTrivialOn I V g S)
     (hTS : T ⊆ S) : CircleCocycleTrivialOn I V g T := by
   obtain ⟨h, hsm, hc⟩ := hS
   exact ⟨h, fun i => (hsm i).mono (inter_subset_inter_right _ hTS),
     fun i j y hi hj hy => hc i j y hi hj (hTS hy)⟩
 
-theorem circleCocycleTrivialOn_of_subset_empty {S : Set M} (hS : S ⊆ ∅) :
+private theorem circleCocycleTrivialOn_of_subset_empty {S : Set M} (hS : S ⊆ ∅) :
     CircleCocycleTrivialOn I V g S :=
   ⟨fun _ _ => 1, fun _ => contMDiffOn_const, fun _ _ _ _ _ hy => absurd (hS hy) (notMem_empty _)⟩
 
-theorem circleCocycleTrivialOn_of_subset
+private theorem circleCocycleTrivialOn_of_subset
     (hcoc : ∀ i j k y, y ∈ V i → y ∈ V j → y ∈ V k → g i j y * g j k y = g i k y)
     (hsm : ∀ i j, ContMDiffOn I (𝓡 1) ∞ (g i j) (V i ∩ V j)) {S : Set M} (m : Fin n)
     (hS : S ⊆ V m) : CircleCocycleTrivialOn I V g S :=
@@ -246,7 +54,7 @@ private theorem circle_div_comm {a b c d : Circle} (h : a * b⁻¹ = c * d⁻¹)
   rw [← div_eq_mul_inv, ← div_eq_mul_inv, div_eq_div_iff_mul_eq_mul] at h ⊢
   rw [mul_comm b, ← h, mul_comm]
 
-theorem CircleCocycleTrivialOn.union (hcov : ∀ y, ∃ i, y ∈ V i) {S T : Set M} (hSo : IsOpen S)
+private theorem CircleCocycleTrivialOn.union (hcov : ∀ y, ∃ i, y ∈ V i) {S T : Set M} (hSo : IsOpen S)
     (hTo : IsOpen T) (hS : CircleCocycleTrivialOn I V g S) (hT : CircleCocycleTrivialOn I V g T)
     (hlift : ∀ φ : M → Circle, ContMDiffOn I (𝓡 1) ∞ φ (S ∩ T) →
       ∃ F : M → ℝ, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ F (S ∩ T) ∧ ∀ y ∈ S ∩ T, Circle.exp (F y) = φ y)
@@ -342,7 +150,7 @@ def discSweepSlab (ℓ : ℂ →L[ℝ] ℝ) (a b : ℝ) : Set ℂ := {z | a < �
 theorem isOpen_discSweepSlab (ℓ : ℂ →L[ℝ] ℝ) (a b : ℝ) : IsOpen (discSweepSlab ℓ a b) :=
   (isOpen_lt continuous_const ℓ.continuous).inter (isOpen_lt ℓ.continuous continuous_const)
 
-theorem convex_discSweepSlab (ℓ : ℂ →L[ℝ] ℝ) (a b : ℝ) : Convex ℝ (discSweepSlab ℓ a b) :=
+private theorem convex_discSweepSlab (ℓ : ℂ →L[ℝ] ℝ) (a b : ℝ) : Convex ℝ (discSweepSlab ℓ a b) :=
   (convex_halfSpace_gt ℓ.toLinearMap.isLinear a).inter
     (convex_halfSpace_lt ℓ.toLinearMap.isLinear b)
 
@@ -366,7 +174,7 @@ theorem discSweepCutoff_eq_one {c s t : ℝ} (hs : 0 < s) (ht : c - s / 3 ≤ t)
 
 variable [LocallyPathConnectedSpace M]
 
-theorem CircleCocycleTrivialOn.sweep_step (hcov : ∀ y, ∃ i, y ∈ V i) {ε : M → ℂ}
+private theorem CircleCocycleTrivialOn.sweep_step (hcov : ∀ y, ∃ i, y ∈ V i) {ε : M → ℂ}
     (hε : _root_.Topology.IsEmbedding ε) (hεs : ContMDiff I 𝓘(ℝ, ℂ) ∞ ε)
     (hD : Convex ℝ (range ε)) (ℓ : ℂ →L[ℝ] ℝ) {Q : Set ℂ} (hQ : IsOpen Q) (hQc : Convex ℝ Q)
     {s : ℝ} (hs : 0 < s) (c : ℝ)
@@ -412,7 +220,7 @@ theorem CircleCocycleTrivialOn.sweep_step (hcov : ∀ y, ∃ i, y ∈ V i) {ε :
     · exact Or.inl ⟨hy.1, h⟩
     · exact Or.inr ⟨hy.1, by linarith [hs], hy.2.out⟩
 
-theorem CircleCocycleTrivialOn.sweep (hcov : ∀ y, ∃ i, y ∈ V i) {ε : M → ℂ}
+private theorem CircleCocycleTrivialOn.sweep (hcov : ∀ y, ∃ i, y ∈ V i) {ε : M → ℂ}
     (hε : _root_.Topology.IsEmbedding ε) (hεs : ContMDiff I 𝓘(ℝ, ℂ) ∞ ε)
     (hD : Convex ℝ (range ε)) (ℓ : ℂ →L[ℝ] ℝ) {R : ℝ} (hR : ∀ y, |ℓ (ε y)| < R) {Q : Set ℂ}
     (hQ : IsOpen Q) (hQc : Convex ℝ Q) {s : ℝ} (hs : 0 < s)
@@ -448,7 +256,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   {n : ℕ} {V : Fin n → TopologicalSpace.Opens M} {g : Fin n → Fin n → M → Circle}
 
-theorem circleCocycleTrivialOn_of_diam_lt
+private theorem circleCocycleTrivialOn_of_diam_lt
     (hcoc : ∀ i j k y, y ∈ V i → y ∈ V j → y ∈ V k → g i j y * g j k y = g i k y)
     (hsm : ∀ i j, ContMDiffOn I (𝓡 1) ∞ (g i j) (V i ∩ V j)) {ε : M → ℂ} {δ : ℝ}
     (hδ : ∀ y, ∃ i, ε ⁻¹' Metric.ball (ε y) δ ⊆ V i) {A : Set ℂ}
@@ -460,7 +268,7 @@ theorem circleCocycleTrivialOn_of_diam_lt
   rw [mem_preimage, Metric.mem_ball, dist_eq_norm]
   exact hA _ hy' _ hy
 
-theorem circleCocycleTrivialOn_univ [CompactSpace M] [LocallyPathConnectedSpace M]
+private theorem circleCocycleTrivialOn_univ [CompactSpace M] [LocallyPathConnectedSpace M]
     (hcov : ∀ y, ∃ i, y ∈ V i)
     (hcoc : ∀ i j k y, y ∈ V i → y ∈ V j → y ∈ V k → g i j y * g j k y = g i k y)
     (hsm : ∀ i j, ContMDiffOn I (𝓡 1) ∞ (g i j) (V i ∩ V j)) {ε : M → ℂ}
@@ -494,7 +302,7 @@ theorem circleCocycleTrivialOn_univ [CompactSpace M] [LocallyPathConnectedSpace 
 
 end Disc
 
-theorem discCircleCocycleTrivial : DiscCircleCocycleTrivial.{u} := by
+private theorem discCircleCocycleTrivial : DiscCircleCocycleTrivial.{u} := by
   intro B P ⟨e⟩ n V hcov g hsm hcoc
   have : LocallyPathConnectedSpace (SurfaceModel.Space B.kind) :=
     match B.kind with
@@ -674,14 +482,6 @@ def CircleFibration.restrictLocalChart (N : TopologicalSpace.Opens F.base.Carrie
       (ContMDiff.subtypeVal_comp_iff _ _).mp h1
     exact contMDiff_subtype_val.comp (τ.symm.contMDiff.comp (h2.prodMk contMDiff_snd))
 
-theorem CircleFibration.restrictLocalChart_snd (N : TopologicalSpace.Opens F.base.Carrier)
-    (τ : TopologicalSpace.Opens.comap F.projection N ≃ₘ⟮C.model,
-      (SurfaceModel.model F.base.kind).prod (𝓡 1)⟯ (N × Circle))
-    (hτ : ∀ x, ((τ x).1 : F.base.Carrier) = F.projection x.val)
-    (z : TopologicalSpace.Opens.comap (CircleFibration.restrictProjection F A hK)
-      (CircleFibration.restrictOpen F A hK N)) :
-    (CircleFibration.restrictLocalChart F A hK N τ hτ z).2 = (τ ⟨z.val.val.val, z.2⟩).2 :=
-  rfl
 
 def CircleFibration.restrict : CircleFibration (CircleFibration.restrictTotal F A hK) ⊤ where
   base := CircleFibration.restrictBase F A hK
@@ -702,20 +502,9 @@ def CircleFibration.restrict : CircleFibration (CircleFibration.restrictTotal F 
     (F.trivialization k.val) (F.projection_trivialization k.val)
   projection_trivialization _ _ := rfl
 
-theorem CircleFibration.restrict_projection_val
-    (z : ↥(⊤ : TopologicalSpace.Opens (CircleFibration.restrictTotal F A hK).Carrier)) :
-    ((CircleFibration.restrict F A hK).projection z).val = F.projection z.val.val :=
-  rfl
 
-theorem CircleFibration.restrict_trivialization_snd
-    (k : (CircleFibration.restrict F A hK).base.Carrier)
-    (z : TopologicalSpace.Opens.comap (CircleFibration.restrict F A hK).projection
-      ((CircleFibration.restrict F A hK).neighborhood k)) :
-    ((CircleFibration.restrict F A hK).trivialization k z).2 =
-      (F.trivialization k.val ⟨z.val.val.val, z.2⟩).2 :=
-  rfl
 
-def PrincipalAtlas.restrict (PA : PrincipalAtlas F) :
+private def PrincipalAtlas.restrict (PA : PrincipalAtlas F) :
     PrincipalAtlas (CircleFibration.restrict F A hK) where
   count := PA.count
   domain i := CircleFibration.restrictOpen F A hK (PA.domain i)
@@ -725,18 +514,7 @@ def PrincipalAtlas.restrict (PA : PrincipalAtlas F) :
   transition i j y := PA.transition i j y.val
   chart_snd i j x hi hj := PA.chart_snd i j x.val.val hi hj
 
-theorem CircleFibration.restrict_isGloballyTrivial (PA : PrincipalAtlas F) (P : PlanarBase.{u} 1)
-    (e : (CircleFibration.restrictBase F A hK).Carrier ≃ₘ⟮SurfaceModel.model
-      (CircleFibration.restrictBase F A hK).kind, SurfaceModel.model P.surface.kind⟯
-      P.surface.Carrier) :
-    CircleFibration.IsGloballyTrivial (CircleFibration.restrict F A hK) :=
-  (PrincipalAtlas.restrict F A hK PA).isGloballyTrivial_of_planarBase P e
 
-theorem CircleFibration.restrict_isGloballyTrivial_of_subset (k : K)
-    (hk : K ⊆ F.neighborhood k.val) :
-    CircleFibration.IsGloballyTrivial (CircleFibration.restrict F A hK) :=
-  CircleFibration.isGloballyTrivial_of_forall_mem (CircleFibration.restrict F A hK) k
-    fun y => hk y.2
 
 end Restrict
 

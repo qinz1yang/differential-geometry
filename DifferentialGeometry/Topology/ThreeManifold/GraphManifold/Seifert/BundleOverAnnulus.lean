@@ -1,134 +1,10 @@
 module
 
-public import Mathlib.Topology.Covering.AddCircle
-public import Mathlib.Topology.Homotopy.Lifting
-public import Mathlib.Analysis.Convex.Contractible
-public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-public import Mathlib.Analysis.Calculus.Deriv.MeanValue
-public import Mathlib.Analysis.Calculus.Deriv.Shift
-public import Mathlib.Algebra.Ring.Periodic
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Elementary
 public import DifferentialGeometry.Analysis.Complex.Circle
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.CircleFibration
-public import DifferentialGeometry.Topology.Circle.Extension
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverDisc
-public import Mathlib.Algebra.Order.Star.Real
-public import Mathlib.Geometry.Manifold.Sheaf.Basic
-public import Mathlib.Algebra.AddConstMap.Basic
-public import Mathlib.Algebra.Category.ModuleCat.Biproducts
-public import Mathlib.Algebra.Category.ModuleCat.Products
-public import Mathlib.Algebra.Category.ModuleCat.Projective
-public import Mathlib.Algebra.FiveLemma
-public import Mathlib.Algebra.Homology.Augment
-public import Mathlib.Algebra.Homology.ConcreteCategory
-public import Mathlib.Algebra.Homology.DerivedCategory.KProjective
-public import Mathlib.Algebra.Homology.EulerCharacteristic
-public import Mathlib.Algebra.Homology.HomologySequenceLemmas
-public import Mathlib.Algebra.Homology.SingleHomology
-public import Mathlib.Algebra.Order.Archimedean.Real.Hom
-public import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
-public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Nondegenerate
-public import Mathlib.AlgebraicTopology.SimplicialSet.NonDegenerateSimplicesSubcomplex
-public import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
-public import Mathlib.AlgebraicTopology.SimplicialSet.Subdivision
-public import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
-public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
-public import Mathlib.Analysis.Analytic.Order
-public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-public import Mathlib.Analysis.Calculus.Deriv.Pi
-public import Mathlib.Analysis.Calculus.DifferentialForm.VectorField
-public import Mathlib.Analysis.Calculus.Gradient.Basic
-public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
-public import Mathlib.Analysis.Calculus.Taylor
-public import Mathlib.Analysis.Calculus.TaylorIntegral
-public import Mathlib.Analysis.Complex.BorelCaratheodory
-public import Mathlib.Analysis.Complex.ExponentialBounds
-public import Mathlib.Analysis.Complex.Harmonic.MeanValue
-public import Mathlib.Analysis.Complex.LocallyUniformLimit
-public import Mathlib.Analysis.Complex.OpenMapping
-public import Mathlib.Analysis.Complex.OperatorNorm
-public import Mathlib.Analysis.Complex.RiemannMapping
-public import Mathlib.Analysis.Complex.SqrtDeriv
-public import Mathlib.Analysis.Complex.TaylorSeries
-public import Mathlib.Analysis.Complex.Tietze
-public import Mathlib.Analysis.Convex.Caratheodory
-public import Mathlib.Analysis.Convex.Continuous
-public import Mathlib.Analysis.Convex.Integral
-public import Mathlib.Analysis.Convex.Join
-public import Mathlib.Analysis.Convex.Measure
-public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
-public import Mathlib.Analysis.Convex.Strong
-public import Mathlib.Analysis.Convex.Visible
-public import Mathlib.Analysis.Distribution.Distribution
-public import Mathlib.Analysis.InnerProductSpace.Completion
-public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
-public import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
-public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
-public import Mathlib.Analysis.InnerProductSpace.l2Space
-public import Mathlib.Analysis.LocallyConvex.WeakSpace
-public import Mathlib.Analysis.Normed.Group.Tannery
-public import Mathlib.Analysis.Normed.Lp.SmoothApprox
-public import Mathlib.Analysis.Normed.Module.DoubleDual
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
-public import Mathlib.Analysis.SpecialFunctions.Pow.Integral
-public import Mathlib.Analysis.SpecialFunctions.Sigmoid
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
-public import Mathlib.CategoryTheory.Abelian.CommSq
-public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
-public import Mathlib.CategoryTheory.Limits.Types.Pushouts
-public import Mathlib.CategoryTheory.Linear.Yoneda
-public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
-public import Mathlib.Combinatorics.SimpleGraph.Matching
-public import Mathlib.Data.ENat.BigOperators
-public import Mathlib.Data.Finset.Interval
-public import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
-public import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
-public import Mathlib.Geometry.Euclidean.Inversion.Calculus
-public import Mathlib.Geometry.Euclidean.Sphere.Basic
-public import Mathlib.Geometry.Manifold.Submersion
-public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
-public import Mathlib.Geometry.Manifold.WhitneyEmbedding
-public import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
-public import Mathlib.GroupTheory.Perm.Subgroup
-public import Mathlib.LinearAlgebra.CrossProduct
-public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
-public import Mathlib.LinearAlgebra.Matrix.Nonsingular
-public import Mathlib.MeasureTheory.Constructions.BorelSpace.WithTop
-public import Mathlib.MeasureTheory.Function.L2Space
-public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Continuous
-public import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
-public import Mathlib.MeasureTheory.Function.UniformIntegrable
-public import Mathlib.MeasureTheory.Integral.CompactlySupported
-public import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare
-public import Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral
-public import Mathlib.MeasureTheory.Integral.PeakFunction
-public import Mathlib.MeasureTheory.Measure.FiniteMeasure
-public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
-public import Mathlib.MeasureTheory.Measure.SeparableMeasure
-public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
-public import Mathlib.Order.Bounds.Lattice
-public import Mathlib.RingTheory.Complex
-public import Mathlib.Topology.Algebra.Module.LinearPMap
-public import Mathlib.Topology.Algebra.MvPolynomial
-public import Mathlib.Topology.Compactification.OnePoint.Sphere
-public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
-public import Mathlib.Topology.Gluing
-public import Mathlib.Topology.Homotopy.HomotopyGroup
-public import Mathlib.Topology.Instances.ENat
-public import Mathlib.Topology.MetricSpace.CoveringNumbers
-public import Mathlib.Topology.MetricSpace.HolderNorm
-public import Mathlib.Topology.MetricSpace.Sequences
-public import Mathlib.Topology.MetricSpace.Snowflaking
-public import Mathlib.Topology.Metrizable.ContinuousMap
-public import Mathlib.Topology.NatEmbedding
-public import Mathlib.Topology.Order.IsLocallyClosed
-public import Mathlib.Topology.Sheaves.EtaleSpace
-public import Mathlib.Topology.UniformSpace.Ascoli
-public import Mathlib.Topology.UniformSpace.Dini
-public import Mathlib.Topology.UniformSpace.OfCompactT2
 
 @[expose] public section
 
@@ -153,7 +29,7 @@ theorem cexp_eq (t : ℝ) : cexp t = Circle.exp (2 * Real.pi * t) := by
   congr 1
   ring
 
-theorem cexp_add (s t : ℝ) : cexp (s + t) = cexp s * cexp t := by
+private theorem cexp_add (s t : ℝ) : cexp (s + t) = cexp s * cexp t := by
   rw [cexp_eq, cexp_eq, cexp_eq, mul_add, Circle.exp_add]
 
 theorem cexp_zero : cexp 0 = 1 := by
@@ -162,7 +38,7 @@ theorem cexp_zero : cexp 0 = 1 := by
 theorem cexp_int (n : ℤ) : cexp n = 1 := by
   rw [cexp_eq, Circle.exp_two_pi_mul_int]
 
-theorem cexp_neg (t : ℝ) : cexp (-t) = (cexp t)⁻¹ := by
+private theorem cexp_neg (t : ℝ) : cexp (-t) = (cexp t)⁻¹ := by
   rw [cexp_eq, cexp_eq, mul_neg, Circle.exp_neg]
 
 theorem cexp_add_int (t : ℝ) (n : ℤ) : cexp (t + n) = cexp t := by
@@ -192,7 +68,7 @@ theorem isLocalDiffeomorph_cexp : IsLocalDiffeomorph 𝓘(ℝ, ℝ) (𝓡 1) ∞
 theorem contMDiff_cexp : ContMDiff 𝓘(ℝ, ℝ) (𝓡 1) ∞ cexp :=
   isLocalDiffeomorph_cexp.contMDiff
 
-theorem exists_continuous_cexp_lift {A : Type*} [TopologicalSpace A] [SimplyConnectedSpace A]
+private theorem exists_continuous_cexp_lift {A : Type*} [TopologicalSpace A] [SimplyConnectedSpace A]
     [LocallyPathConnectedSpace A] {f : A → Circle} (hf : Continuous f) :
     ∃ F : A → ℝ, Continuous F ∧ ∀ a, cexp (F a) = f a := by
   obtain ⟨a₀⟩ := (inferInstance : Nonempty A)
@@ -264,30 +140,19 @@ theorem exists_int_of_cexp_eq {A : Type*} [TopologicalSpace A] [PreconnectedSpac
     have h6 : k - n < (1 : ℤ) := by exact_mod_cast h4
     omega
 
-def straightenLift (F : ℝ → ℝ) (t x : ℝ) : ℝ := (1 - t) * F x + t * (x + F 0)
+private def straightenLift (F : ℝ → ℝ) (t x : ℝ) : ℝ := (1 - t) * F x + t * (x + F 0)
 
-theorem straightenLift_add_const (F : ℝ → ℝ) (c t x : ℝ) :
+private theorem straightenLift_add_const (F : ℝ → ℝ) (c t x : ℝ) :
     straightenLift (fun y => F y + c) t x = straightenLift F t x + c := by
   unfold straightenLift
   ring
 
-theorem straightenLift_zero (F : ℝ → ℝ) (x : ℝ) : straightenLift F 0 x = F x := by
-  unfold straightenLift
-  ring
 
-theorem straightenLift_one (F : ℝ → ℝ) (x : ℝ) : straightenLift F 1 x = x + F 0 := by
-  unfold straightenLift
-  ring
 
-theorem straightenLift_add_one {F : ℝ → ℝ} (hF : ∀ y, F (y + 1) = F y + 1) (t x : ℝ) :
-    straightenLift F t (x + 1) = straightenLift F t x + 1 := by
-  unfold straightenLift
-  rw [hF]
-  ring
 
 def cutoff (s₁ s₂ r : ℝ) : ℝ := Real.smoothTransition ((r - s₁) / (s₂ - s₁))
 
-def freeze (s₁ s₂ r : ℝ) : ℝ := (1 - cutoff s₁ s₂ r) * r + cutoff s₁ s₂ r * s₂
+private def freeze (s₁ s₂ r : ℝ) : ℝ := (1 - cutoff s₁ s₂ r) * r + cutoff s₁ s₂ r * s₂
 
 theorem cutoff_of_le {s₁ s₂ r : ℝ} (hs : s₁ < s₂) (hr : r ≤ s₁) : cutoff s₁ s₂ r = 0 :=
   Real.smoothTransition.zero_of_nonpos (div_nonpos_of_nonpos_of_nonneg (by linarith)
@@ -304,30 +169,30 @@ theorem contDiff_cutoff (s₁ s₂ : ℝ) : ContDiff ℝ ∞ (cutoff s₁ s₂) 
   (Real.smoothTransition.contDiff (n := ⊤)).comp
     ((contDiff_id.sub contDiff_const).div_const _)
 
-theorem contDiff_freeze (s₁ s₂ : ℝ) : ContDiff ℝ ∞ (freeze s₁ s₂) :=
+private theorem contDiff_freeze (s₁ s₂ : ℝ) : ContDiff ℝ ∞ (freeze s₁ s₂) :=
   ((contDiff_const.sub (contDiff_cutoff s₁ s₂)).mul contDiff_id).add
     ((contDiff_cutoff s₁ s₂).mul contDiff_const)
 
-theorem freeze_of_le {s₁ s₂ r : ℝ} (hs : s₁ < s₂) (hr : r ≤ s₁) : freeze s₁ s₂ r = r := by
+private theorem freeze_of_le {s₁ s₂ r : ℝ} (hs : s₁ < s₂) (hr : r ≤ s₁) : freeze s₁ s₂ r = r := by
   unfold freeze
   rw [cutoff_of_le hs hr]
   ring
 
-theorem freeze_of_ge {s₁ s₂ r : ℝ} (hs : s₁ < s₂) (hr : s₂ ≤ r) : freeze s₁ s₂ r = s₂ := by
+private theorem freeze_of_ge {s₁ s₂ r : ℝ} (hs : s₁ < s₂) (hr : s₂ ≤ r) : freeze s₁ s₂ r = s₂ := by
   unfold freeze
   rw [cutoff_of_ge hs hr]
   ring
 
-def liftFamily (G : (ℝ × ℝ) × ℝ → ℝ) (s₁ s₂ : ℝ) (v : (ℝ × ℝ) × ℝ) : ℝ :=
+private def liftFamily (G : (ℝ × ℝ) × ℝ → ℝ) (s₁ s₂ : ℝ) (v : (ℝ × ℝ) × ℝ) : ℝ :=
   straightenLift (fun x => G ((v.1.1, freeze s₁ s₂ v.1.2), x)) (cutoff s₁ s₂ v.1.2) v.2
 
 variable {G : (ℝ × ℝ) × ℝ → ℝ} {s₁ s₂ : ℝ}
 
-theorem liftFamily_eq (v : (ℝ × ℝ) × ℝ) : liftFamily G s₁ s₂ v =
+private theorem liftFamily_eq (v : (ℝ × ℝ) × ℝ) : liftFamily G s₁ s₂ v =
     (1 - cutoff s₁ s₂ v.1.2) * G ((v.1.1, freeze s₁ s₂ v.1.2), v.2) +
       cutoff s₁ s₂ v.1.2 * (v.2 + G ((v.1.1, freeze s₁ s₂ v.1.2), 0)) := rfl
 
-theorem contDiff_liftFamily (hG : ContDiff ℝ ∞ G) : ContDiff ℝ ∞ (liftFamily G s₁ s₂) := by
+private theorem contDiff_liftFamily (hG : ContDiff ℝ ∞ G) : ContDiff ℝ ∞ (liftFamily G s₁ s₂) := by
   have hr : ContDiff ℝ ∞ (fun v : (ℝ × ℝ) × ℝ => v.1.2) := contDiff_snd.comp contDiff_fst
   have hc : ContDiff ℝ ∞ (fun v : (ℝ × ℝ) × ℝ => cutoff s₁ s₂ v.1.2) :=
     (contDiff_cutoff s₁ s₂).comp hr
@@ -339,17 +204,17 @@ theorem contDiff_liftFamily (hG : ContDiff ℝ ∞ G) : ContDiff ℝ ∞ (liftFa
     hG.comp (hq.prodMk contDiff_const)
   exact ((contDiff_const.sub hc).mul h1).add (hc.mul (contDiff_snd.add h0))
 
-theorem liftFamily_of_le (hs : s₁ < s₂) (v : (ℝ × ℝ) × ℝ) (hv : v.1.2 ≤ s₁) :
+private theorem liftFamily_of_le (hs : s₁ < s₂) (v : (ℝ × ℝ) × ℝ) (hv : v.1.2 ≤ s₁) :
     liftFamily G s₁ s₂ v = G v := by
   rw [liftFamily_eq, cutoff_of_le hs hv, freeze_of_le hs hv]
   ring
 
-theorem liftFamily_of_ge (hs : s₁ < s₂) (v : (ℝ × ℝ) × ℝ) (hv : s₂ ≤ v.1.2) :
+private theorem liftFamily_of_ge (hs : s₁ < s₂) (v : (ℝ × ℝ) × ℝ) (hv : s₂ ≤ v.1.2) :
     liftFamily G s₁ s₂ v = v.2 + G ((v.1.1, s₂), 0) := by
   rw [liftFamily_eq, cutoff_of_ge hs hv, freeze_of_ge hs hv]
   ring
 
-theorem liftFamily_add_int (hper : ∀ p x, G (p, x + 1) = G (p, x) + 1) (p : ℝ × ℝ) (x : ℝ)
+private theorem liftFamily_add_int (hper : ∀ p x, G (p, x + 1) = G (p, x) + 1) (p : ℝ × ℝ) (x : ℝ)
     (n : ℤ) : liftFamily G s₁ s₂ (p, x + n) = liftFamily G s₁ s₂ (p, x) + n := by
   have hP (q : ℝ × ℝ) : Function.Periodic (fun y => G (q, y) - y) 1 := by
     intro y
@@ -365,7 +230,7 @@ theorem liftFamily_add_int (hper : ∀ p x, G (p, x + 1) = G (p, x) + 1) (p : �
   rw [hG]
   ring
 
-theorem liftFamily_wind_int {w : ℤ} (hwind : ∀ θ r x, G ((θ + 1, r), x) = G ((θ, r), x) + w)
+private theorem liftFamily_wind_int {w : ℤ} (hwind : ∀ θ r x, G ((θ + 1, r), x) = G ((θ, r), x) + w)
     (θ r x : ℝ) (n : ℤ) :
     liftFamily G s₁ s₂ ((θ + n, r), x) = liftFamily G s₁ s₂ ((θ, r), x) + n * w := by
   have hP (r' x' : ℝ) : Function.Periodic (fun y => G ((y, r'), x') - w * y) 1 := by
@@ -382,7 +247,7 @@ theorem liftFamily_wind_int {w : ℤ} (hwind : ∀ θ r x, G ((θ + 1, r), x) = 
   rw [hG, hG]
   ring
 
-theorem deriv_liftFamily_pos (hG : ContDiff ℝ ∞ G)
+private theorem deriv_liftFamily_pos (hG : ContDiff ℝ ∞ G)
     (hpos : ∀ p x, 0 < deriv (fun y => G (p, y)) x) (p : ℝ × ℝ) (x : ℝ) :
     0 < deriv (fun y => liftFamily G s₁ s₂ (p, y)) x := by
   set q : ℝ × ℝ := (p.1, freeze s₁ s₂ p.2)
@@ -404,7 +269,7 @@ theorem deriv_liftFamily_pos (hG : ContDiff ℝ ∞ G)
     linarith
   · nlinarith
 
-theorem exists_liftFamily_inverse (hG : ContDiff ℝ ∞ G)
+private theorem exists_liftFamily_inverse (hG : ContDiff ℝ ∞ G)
     (hper : ∀ p x, G (p, x + 1) = G (p, x) + 1)
     (hpos : ∀ p x, 0 < deriv (fun y => G (p, y)) x) :
     ∃ R : (ℝ × ℝ) × ℝ → ℝ, ContDiff ℝ ∞ R ∧
@@ -426,46 +291,42 @@ theorem exists_liftFamily_inverse (hG : ContDiff ℝ ∞ G)
   rw [← contDiffOn_univ]
   simpa only [univ_prod_univ] using hR
 
-abbrev coverModel := (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)).prod 𝓘(ℝ, ℝ)
+private abbrev coverModel := (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)).prod 𝓘(ℝ, ℝ)
 
 abbrev fibreModel := ((𝓡 1).prod 𝓘(ℝ, ℝ)).prod (𝓡 1)
 
-def coverMap (v : (ℝ × ℝ) × ℝ) : (Circle × ℝ) × Circle := ((cexp v.1.1, v.1.2), cexp v.2)
+private def coverMap (v : (ℝ × ℝ) × ℝ) : (Circle × ℝ) × Circle := ((cexp v.1.1, v.1.2), cexp v.2)
 
-theorem isLocalDiffeomorph_coverMap : IsLocalDiffeomorph coverModel fibreModel ∞ coverMap :=
+private theorem isLocalDiffeomorph_coverMap : IsLocalDiffeomorph coverModel fibreModel ∞ coverMap :=
   (isLocalDiffeomorph_cexp.prodMap (Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞).isLocalDiffeomorph).prodMap
     isLocalDiffeomorph_cexp
 
-theorem coverMap_surjective : Function.Surjective coverMap := by
+private theorem coverMap_surjective : Function.Surjective coverMap := by
   rintro ⟨⟨θ, r⟩, z⟩
   obtain ⟨a, rfl⟩ := cexp_surjective θ
   obtain ⟨b, rfl⟩ := cexp_surjective z
   exact ⟨((a, r), b), rfl⟩
 
-theorem contMDiff_of_comp_coverMap {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
+private theorem contMDiff_of_comp_coverMap {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'} {N : Type*} [TopologicalSpace N]
     [ChartedSpace H' N] {f : (Circle × ℝ) × Circle → N}
     (h : ContMDiff coverModel J ∞ (f ∘ coverMap)) : ContMDiff fibreModel J ∞ f :=
   isLocalDiffeomorph_coverMap.contMDiff_of_comp_of_surjective coverMap_surjective h
 
-theorem contMDiff_toCover :
+private theorem contMDiff_toCover :
     ContMDiff 𝓘(ℝ, (ℝ × ℝ) × ℝ) coverModel ∞ (fun v : (ℝ × ℝ) × ℝ => v) :=
   ((contDiff_fst.comp contDiff_fst).contMDiff.prodMk
     (contDiff_snd.comp contDiff_fst).contMDiff).prodMk contDiff_snd.contMDiff
 
-theorem contMDiff_ofCover :
+private theorem contMDiff_ofCover :
     ContMDiff coverModel 𝓘(ℝ, (ℝ × ℝ) × ℝ) ∞ (fun v : (ℝ × ℝ) × ℝ => v) :=
   (contMDiff_fst.fst.prodMk_space contMDiff_fst.snd).prodMk_space contMDiff_snd
 
-theorem contDiff_of_contMDiff_cover {F : (ℝ × ℝ) × ℝ → ℝ}
-    (h : ContMDiff coverModel 𝓘(ℝ, ℝ) ∞ F) : ContDiff ℝ ∞ F :=
-  contMDiff_iff_contDiff.mp (h.comp contMDiff_toCover)
-
-theorem contMDiff_cover_of_contDiff {F : (ℝ × ℝ) × ℝ → ℝ} (h : ContDiff ℝ ∞ F) :
+private theorem contMDiff_cover_of_contDiff {F : (ℝ × ℝ) × ℝ → ℝ} (h : ContDiff ℝ ∞ F) :
     ContMDiff coverModel 𝓘(ℝ, ℝ) ∞ F :=
   h.contMDiff.comp contMDiff_ofCover
 
-theorem exists_cover_lift {f : (Circle × ℝ) × Circle → Circle}
+private theorem exists_cover_lift {f : (Circle × ℝ) × Circle → Circle}
     (hf : ContMDiff fibreModel (𝓡 1) ∞ f) :
     ∃ G : (ℝ × ℝ) × ℝ → ℝ, ContDiff ℝ ∞ G ∧ ∀ v, cexp (G v) = f (coverMap v) := by
   have h : ContMDiff 𝓘(ℝ, (ℝ × ℝ) × ℝ) (𝓡 1) ∞ (fun v => f (coverMap v)) :=
@@ -483,13 +344,13 @@ section Straighten
 
 variable {G : (ℝ × ℝ) × ℝ → ℝ} {s₁ s₂ : ℝ} {w : ℤ}
 
-def straightenMap (G : (ℝ × ℝ) × ℝ → ℝ) (s₁ s₂ : ℝ) (u : (Circle × ℝ) × Circle) : Circle :=
+private def straightenMap (G : (ℝ × ℝ) × ℝ → ℝ) (s₁ s₂ : ℝ) (u : (Circle × ℝ) × Circle) : Circle :=
   cexp (liftFamily G s₁ s₂ ((rep u.1.1, u.1.2), rep u.2))
 
-def straightenInv (R : (ℝ × ℝ) × ℝ → ℝ) (u : (Circle × ℝ) × Circle) : Circle :=
+private def straightenInv (R : (ℝ × ℝ) × ℝ → ℝ) (u : (Circle × ℝ) × Circle) : Circle :=
   cexp (R ((rep u.1.1, u.1.2), rep u.2))
 
-theorem straightenMap_coverMap (hper : ∀ p x, G (p, x + 1) = G (p, x) + 1)
+private theorem straightenMap_coverMap (hper : ∀ p x, G (p, x + 1) = G (p, x) + 1)
     (hwind : ∀ θ r x, G ((θ + 1, r), x) = G ((θ, r), x) + w) (v : (ℝ × ℝ) × ℝ) :
     straightenMap G s₁ s₂ (coverMap v) = cexp (liftFamily G s₁ s₂ v) := by
   obtain ⟨n, hn⟩ := exists_rep_cexp v.1.1
@@ -503,12 +364,12 @@ theorem straightenMap_coverMap (hper : ∀ p x, G (p, x + 1) = G (p, x) + 1)
     ring
   rw [h, cexp_add_int]
 
-theorem liftFamily_injective (hG : ContDiff ℝ ∞ G)
+private theorem liftFamily_injective (hG : ContDiff ℝ ∞ G)
     (hpos : ∀ p x, 0 < deriv (fun y => G (p, y)) x) (p : ℝ × ℝ) :
     Function.Injective (fun x => liftFamily G s₁ s₂ (p, x)) :=
   (strictMono_of_deriv_pos (deriv_liftFamily_pos hG hpos p)).injective
 
-theorem straightenInv_coverMap (hG : ContDiff ℝ ∞ G) (hper : ∀ p x, G (p, x + 1) = G (p, x) + 1)
+private theorem straightenInv_coverMap (hG : ContDiff ℝ ∞ G) (hper : ∀ p x, G (p, x + 1) = G (p, x) + 1)
     (hpos : ∀ p x, 0 < deriv (fun y => G (p, y)) x)
     (hwind : ∀ θ r x, G ((θ + 1, r), x) = G ((θ, r), x) + w) {R : (ℝ × ℝ) × ℝ → ℝ}
     (hR₂ : ∀ p y, liftFamily G s₁ s₂ (p, R (p, y)) = y) (v : (ℝ × ℝ) × ℝ) :
@@ -529,7 +390,7 @@ theorem straightenInv_coverMap (hG : ContDiff ℝ ∞ G) (hper : ∀ p x, G (p, 
     ring
   rw [heq, cexp_add_int]
 
-def straightenDiffeo (hG : ContDiff ℝ ∞ G) (hper : ∀ p x, G (p, x + 1) = G (p, x) + 1)
+private def straightenDiffeo (hG : ContDiff ℝ ∞ G) (hper : ∀ p x, G (p, x + 1) = G (p, x) + 1)
     (hpos : ∀ p x, 0 < deriv (fun y => G (p, y)) x)
     (hwind : ∀ θ r x, G ((θ + 1, r), x) = G ((θ, r), x) + w) (R : (ℝ × ℝ) × ℝ → ℝ)
     (hR : ContDiff ℝ ∞ R) (hR₁ : ∀ p x, R (p, liftFamily G s₁ s₂ (p, x)) = x)
@@ -591,7 +452,7 @@ theorem fibreRotate_symm_apply (σ : P → Circle) (hσ : ContMDiff I' (𝓡 1) 
     (hε : ε = 1 ∨ ε = -1) (u : P × Circle) :
     (fibreRotate σ hσ ε hε).symm u = (u.1, ((σ u.1)⁻¹ * u.2) ^ ε) := rfl
 
-theorem fibreRotate_apply (σ : P → Circle) (hσ : ContMDiff I' (𝓡 1) ∞ σ) (ε : ℤ)
+private theorem fibreRotate_apply (σ : P → Circle) (hσ : ContMDiff I' (𝓡 1) ∞ σ) (ε : ℤ)
     (hε : ε = 1 ∨ ε = -1) (u : P × Circle) :
     fibreRotate σ hσ ε hε u = (u.1, σ u.1 * u.2 ^ ε) := rfl
 
@@ -601,13 +462,13 @@ section LiftAnalysis
 
 variable (Ψ₀ : ((Circle × ℝ) × Circle) ≃ₘ⟮fibreModel, fibreModel⟯ ((Circle × ℝ) × Circle))
 
-theorem exists_int_shift_of_lift {F : (ℝ × ℝ) × ℝ → ℝ} (hF : Continuous F)
+private theorem exists_int_shift_of_lift {F : (ℝ × ℝ) × ℝ → ℝ} (hF : Continuous F)
     {T : (ℝ × ℝ) × ℝ → (ℝ × ℝ) × ℝ} (hT : Continuous T)
     (h : ∀ v, cexp (F (T v)) = cexp (F v)) :
     ∃ n : ℤ, ∀ v, F (T v) = F v + n :=
   exists_int_of_cexp_eq hF (hF.comp hT) h 0
 
-theorem exists_oriented_lift (hΨ₀ : ∀ u, (Ψ₀ u).1 = u.1) :
+private theorem exists_oriented_lift (hΨ₀ : ∀ u, (Ψ₀ u).1 = u.1) :
     ∃ ε : ℤ, (ε = 1 ∨ ε = -1) ∧ ∃ G : (ℝ × ℝ) × ℝ → ℝ, ContDiff ℝ ∞ G ∧
       (∀ p x, G (p, x + 1) = G (p, x) + 1) ∧ (∀ p x, 0 < deriv (fun y => G (p, y)) x) ∧
       (∃ w : ℤ, ∀ θ r x, G ((θ + 1, r), x) = G ((θ, r), x) + w) ∧
@@ -750,32 +611,7 @@ theorem exists_oriented_lift (hΨ₀ : ∀ u, (Ψ₀ u).1 = u.1) :
 
 end LiftAnalysis
 
-def fibreDiffeo (Ψ : ((Circle × ℝ) × Circle) ≃ₘ⟮fibreModel, fibreModel⟯ ((Circle × ℝ) × Circle))
-    (hΨ : ∀ u, (Ψ u).1 = u.1) (q : Circle × ℝ) : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle where
-  toFun z := (Ψ (q, z)).2
-  invFun w := (Ψ.symm (q, w)).2
-  left_inv z := by
-    have h : (q, (Ψ (q, z)).2) = Ψ (q, z) := Prod.ext (hΨ (q, z)).symm rfl
-    simp only
-    rw [h, Diffeomorph.symm_apply_apply]
-  right_inv w := by
-    have h1 : (Ψ.symm (q, w)).1 = q := by
-      have h := hΨ (Ψ.symm (q, w))
-      rw [Diffeomorph.apply_symm_apply] at h
-      exact h.symm
-    have h : (q, (Ψ.symm (q, w)).2) = Ψ.symm (q, w) := Prod.ext h1.symm rfl
-    simp only
-    rw [h, Diffeomorph.apply_symm_apply]
-  contMDiff_toFun := contMDiff_snd.comp (Ψ.contMDiff.comp (contMDiff_const.prodMk contMDiff_id))
-  contMDiff_invFun :=
-    contMDiff_snd.comp (Ψ.symm.contMDiff.comp (contMDiff_const.prodMk contMDiff_id))
-
-theorem fibreDiffeo_apply
-    (Ψ : ((Circle × ℝ) × Circle) ≃ₘ⟮fibreModel, fibreModel⟯ ((Circle × ℝ) × Circle))
-    (hΨ : ∀ u, (Ψ u).1 = u.1) (q : Circle × ℝ) (z : Circle) :
-    fibreDiffeo Ψ hΨ q z = (Ψ (q, z)).2 := rfl
-
-theorem exists_straightening
+private theorem exists_straightening
     (Ψ₀ : ((Circle × ℝ) × Circle) ≃ₘ⟮fibreModel, fibreModel⟯ ((Circle × ℝ) × Circle))
     (hΨ₀ : ∀ u, (Ψ₀ u).1 = u.1) {s₁ s₂ : ℝ} (hs : s₁ < s₂) :
     ∃ ε : ℤ, (ε = 1 ∨ ε = -1) ∧
@@ -903,7 +739,7 @@ theorem CircleFibration.restrictChart_fst (x : TopologicalSpace.Opens.comap F.pr
 theorem CircleFibration.restrictChart_snd (x : U) (hx : F.projection x ∈ D) :
     (CircleFibration.restrictChart F hD τ hτ ⟨x, hx⟩).2 = (τ ⟨x, hD hx⟩).2 := rfl
 
-theorem CircleFibration.restrictChart_apply (x : U) (hx : F.projection x ∈ D) :
+private theorem CircleFibration.restrictChart_apply (x : U) (hx : F.projection x ∈ D) :
     CircleFibration.restrictChart F hD τ hτ ⟨x, hx⟩ = (⟨F.projection x, hx⟩, (τ ⟨x, hD hx⟩).2) :=
   Prod.ext (Subtype.ext (hτ _)) rfl
 
@@ -949,134 +785,134 @@ def overlapOuter :=
   P.outerChart_fst
 
 def transition : ((Circle × ℝ) × Circle) ≃ₘ⟮fibreModel, fibreModel⟯ ((Circle × ℝ) × Circle) :=
-  (P.coord.prodCongr (Diffeomorph.refl (𝓡 1) Circle ∞)).trans (P.overlapOuter.symm.trans
-    (P.overlapInner.trans (P.coord.symm.prodCongr (Diffeomorph.refl (𝓡 1) Circle ∞))))
+  (P.coord.prodCongr (Diffeomorph.refl (𝓡 1) Circle ∞)).trans ((overlapOuter (P := P)).symm.trans
+    ((overlapInner (P := P)).trans (P.coord.symm.prodCongr (Diffeomorph.refl (𝓡 1) Circle ∞))))
 
-theorem transition_fst (u : (Circle × ℝ) × Circle) : (P.transition u).1 = u.1 := by
-  change P.coord.symm (P.overlapInner (P.overlapOuter.symm (P.coord u.1, u.2))).1 = u.1
-  have h : (P.overlapInner (P.overlapOuter.symm (P.coord u.1, u.2))).1 = P.coord u.1 := by
+private theorem transition_fst (u : (Circle × ℝ) × Circle) : ((transition (P := P)) u).1 = u.1 := by
+  change P.coord.symm ((overlapInner (P := P)) ((overlapOuter (P := P)).symm (P.coord u.1, u.2))).1 = u.1
+  have h : ((overlapInner (P := P)) ((overlapOuter (P := P)).symm (P.coord u.1, u.2))).1 = P.coord u.1 := by
     apply Subtype.ext
     rw [overlapInner, CircleFibration.restrictChart_fst]
     have h2 := CircleFibration.restrictChart_fst F (inf_le_right : P.inner ⊓ P.outer ≤ P.outer)
-      P.outerChart P.outerChart_fst (P.overlapOuter.symm (P.coord u.1, u.2))
-    change (P.overlapOuter (P.overlapOuter.symm (P.coord u.1, u.2))).1.val = _ at h2
+      P.outerChart P.outerChart_fst ((overlapOuter (P := P)).symm (P.coord u.1, u.2))
+    change ((overlapOuter (P := P)) ((overlapOuter (P := P)).symm (P.coord u.1, u.2))).1.val = _ at h2
     rw [Diffeomorph.apply_symm_apply] at h2
     exact h2.symm
   rw [h, Diffeomorph.symm_apply_apply]
 
-theorem transition_snd (x : U) (hx : F.projection x ∈ P.inner ⊓ P.outer) :
-    (P.transition (P.coord.symm ⟨F.projection x, hx⟩, (P.outerChart ⟨x, hx.2⟩).2)).2 =
+private theorem transition_snd (x : U) (hx : F.projection x ∈ P.inner ⊓ P.outer) :
+    ((transition (P := P)) (P.coord.symm ⟨F.projection x, hx⟩, (P.outerChart ⟨x, hx.2⟩).2)).2 =
       (P.innerChart ⟨x, hx.1⟩).2 := by
-  change (P.overlapInner (P.overlapOuter.symm (P.coord (P.coord.symm ⟨F.projection x, hx⟩),
+  change ((overlapInner (P := P)) ((overlapOuter (P := P)).symm (P.coord (P.coord.symm ⟨F.projection x, hx⟩),
     (P.outerChart ⟨x, hx.2⟩).2))).2 = _
   rw [Diffeomorph.apply_symm_apply]
   have h : ((⟨F.projection x, hx⟩ : ↥(P.inner ⊓ P.outer)), (P.outerChart ⟨x, hx.2⟩).2) =
-      P.overlapOuter ⟨x, hx⟩ :=
+      (overlapOuter (P := P)) ⟨x, hx⟩ :=
     (CircleFibration.restrictChart_apply F (inf_le_right : P.inner ⊓ P.outer ≤ P.outer) P.outerChart
       P.outerChart_fst x hx).symm
   rw [h, Diffeomorph.symm_apply_apply]
   rfl
 
-theorem innerPart_le (s : ℝ) : P.innerPart s ≤ P.inner := sdiff_subset
+private theorem innerPart_le (s : ℝ) : (innerPart (P := P)) s ≤ P.inner := sdiff_subset
 
-theorem outerPart_le (s : ℝ) : P.outerPart s ≤ P.outer := sdiff_subset
+private theorem outerPart_le (s : ℝ) : (outerPart (P := P)) s ≤ P.outer := sdiff_subset
 
-def innerRestrict (s : ℝ) :=
-  CircleFibration.restrictChart F (P.innerPart_le s) P.innerChart P.innerChart_fst
+private def innerRestrict (s : ℝ) :=
+  CircleFibration.restrictChart F ((innerPart_le (P := P)) s) P.innerChart P.innerChart_fst
 
-def middleChart (Ψ : ((Circle × ℝ) × Circle) ≃ₘ⟮fibreModel, fibreModel⟯ ((Circle × ℝ) × Circle)) :
+private def middleChart (Ψ : ((Circle × ℝ) × Circle) ≃ₘ⟮fibreModel, fibreModel⟯ ((Circle × ℝ) × Circle)) :
     TopologicalSpace.Opens.comap F.projection (P.inner ⊓ P.outer) ≃ₘ⟮C.model,
       (SurfaceModel.model F.base.kind).prod (𝓡 1)⟯ (↥(P.inner ⊓ P.outer) × Circle) :=
-  P.overlapOuter.trans ((P.coord.symm.prodCongr (Diffeomorph.refl (𝓡 1) Circle ∞)).trans
+  (overlapOuter (P := P)).trans ((P.coord.symm.prodCongr (Diffeomorph.refl (𝓡 1) Circle ∞)).trans
     (Ψ.trans (P.coord.prodCongr (Diffeomorph.refl (𝓡 1) Circle ∞))))
 
-theorem middleChart_apply (Ψ : ((Circle × ℝ) × Circle) ≃ₘ⟮fibreModel, fibreModel⟯
+private theorem middleChart_apply (Ψ : ((Circle × ℝ) × Circle) ≃ₘ⟮fibreModel, fibreModel⟯
     ((Circle × ℝ) × Circle)) (hΨ : ∀ u, (Ψ u).1 = u.1) (x : U)
     (hx : F.projection x ∈ P.inner ⊓ P.outer) :
-    P.middleChart Ψ ⟨x, hx⟩ = (⟨F.projection x, hx⟩,
+    (middleChart (P := P)) Ψ ⟨x, hx⟩ = (⟨F.projection x, hx⟩,
       (Ψ (P.coord.symm ⟨F.projection x, hx⟩, (P.outerChart ⟨x, hx.2⟩).2)).2) := by
-  change (P.coord (Ψ (P.coord.symm (P.overlapOuter ⟨x, hx⟩).1, (P.overlapOuter ⟨x, hx⟩).2)).1,
-    (Ψ (P.coord.symm (P.overlapOuter ⟨x, hx⟩).1, (P.overlapOuter ⟨x, hx⟩).2)).2) = _
+  change (P.coord (Ψ (P.coord.symm ((overlapOuter (P := P)) ⟨x, hx⟩).1, ((overlapOuter (P := P)) ⟨x, hx⟩).2)).1,
+    (Ψ (P.coord.symm ((overlapOuter (P := P)) ⟨x, hx⟩).1, ((overlapOuter (P := P)) ⟨x, hx⟩).2)).2) = _
   rw [overlapOuter, CircleFibration.restrictChart_apply, hΨ, Diffeomorph.apply_symm_apply]
 
-protected def rotation (s₂ : ℝ) (θ : Circle) : Circle := (P.transition ((θ, s₂), 1)).2
+protected def rotation (s₂ : ℝ) (θ : Circle) : Circle := ((transition (P := P)) ((θ, s₂), 1)).2
 
-theorem contMDiff_rotation (s₂ : ℝ) : ContMDiff (𝓡 1) (𝓡 1) ∞ (P.rotation s₂) :=
-  contMDiff_snd.comp (P.transition.contMDiff.comp
+private theorem contMDiff_rotation (s₂ : ℝ) : ContMDiff (𝓡 1) (𝓡 1) ∞ (P.rotation s₂) :=
+  contMDiff_snd.comp ((transition (P := P)).contMDiff.comp
     ((contMDiff_id.prodMk contMDiff_const).prodMk contMDiff_const))
 
-theorem contMDiff_angle_restrict (s : ℝ) :
+private theorem contMDiff_angle_restrict (s : ℝ) :
     ContMDiff (SurfaceModel.model F.base.kind) (𝓡 1) ∞
-      (fun y : P.outerPart s => P.angle y.val) :=
+      (fun y : (outerPart (P := P)) s => P.angle y.val) :=
   fun v => contMDiffAt_subtype_iff.mpr
-    ((P.angle_smooth v (P.outerPart_le s v.2)).contMDiffAt
-      (P.outer.isOpen.mem_nhds (P.outerPart_le s v.2)))
+    ((P.angle_smooth v ((outerPart_le (P := P)) s v.2)).contMDiffAt
+      (P.outer.isOpen.mem_nhds ((outerPart_le (P := P)) s v.2)))
 
-def outerRotChart (s₂ : ℝ) (ε : ℤ) (hε : ε = 1 ∨ ε = -1) :
-    TopologicalSpace.Opens.comap F.projection (P.outerPart s₂) ≃ₘ⟮C.model,
-      (SurfaceModel.model F.base.kind).prod (𝓡 1)⟯ (↥(P.outerPart s₂) × Circle) :=
-  (CircleFibration.restrictChart F (P.outerPart_le s₂) P.outerChart P.outerChart_fst).trans
-    (fibreRotate (fun y : P.outerPart s₂ => P.rotation s₂ (P.angle y.val))
-      ((P.contMDiff_rotation s₂).comp (P.contMDiff_angle_restrict s₂)) ε hε)
+private def outerRotChart (s₂ : ℝ) (ε : ℤ) (hε : ε = 1 ∨ ε = -1) :
+    TopologicalSpace.Opens.comap F.projection ((outerPart (P := P)) s₂) ≃ₘ⟮C.model,
+      (SurfaceModel.model F.base.kind).prod (𝓡 1)⟯ (↥((outerPart (P := P)) s₂) × Circle) :=
+  (CircleFibration.restrictChart F ((outerPart_le (P := P)) s₂) P.outerChart P.outerChart_fst).trans
+    (fibreRotate (fun y : (outerPart (P := P)) s₂ => P.rotation s₂ (P.angle y.val))
+      (((contMDiff_rotation (P := P)) s₂).comp ((contMDiff_angle_restrict (P := P)) s₂)) ε hε)
 
-theorem outerRotChart_apply (s₂ : ℝ) (ε : ℤ) (hε : ε = 1 ∨ ε = -1) (x : U)
-    (hx : F.projection x ∈ P.outerPart s₂) :
-    P.outerRotChart s₂ ε hε ⟨x, hx⟩ = (⟨F.projection x, hx⟩,
+private theorem outerRotChart_apply (s₂ : ℝ) (ε : ℤ) (hε : ε = 1 ∨ ε = -1) (x : U)
+    (hx : F.projection x ∈ (outerPart (P := P)) s₂) :
+    (outerRotChart (P := P)) s₂ ε hε ⟨x, hx⟩ = (⟨F.projection x, hx⟩,
       P.rotation s₂ (P.angle (F.projection x)) * (P.outerChart ⟨x, hx.1⟩).2 ^ ε) := by
   simp only [outerRotChart, Diffeomorph.coe_trans, Function.comp_apply, fibreRotate_apply]
   rw [CircleFibration.restrictChart_apply]
 
-theorem coord_symm_val (y : ↥(P.inner ⊓ P.outer)) : ((P.coord (P.coord.symm y)) : F.base.Carrier) =
+private theorem coord_symm_val (y : ↥(P.inner ⊓ P.outer)) : ((P.coord (P.coord.symm y)) : F.base.Carrier) =
     y.val := by
   rw [Diffeomorph.apply_symm_apply]
 
-theorem coord_symm_le_of_mem_innerPart {s : ℝ} (x : F.base.Carrier) (hx : x ∈ P.inner ⊓ P.outer)
-    (h : x ∈ P.innerPart s) : (P.coord.symm ⟨x, hx⟩).2 < s := by
+private theorem coord_symm_le_of_mem_innerPart {s : ℝ} (x : F.base.Carrier) (hx : x ∈ P.inner ⊓ P.outer)
+    (h : x ∈ (innerPart (P := P)) s) : (P.coord.symm ⟨x, hx⟩).2 < s := by
   by_contra hc
-  exact h.2 ⟨P.coord.symm ⟨x, hx⟩, not_lt.mp hc, P.coord_symm_val _⟩
+  exact h.2 ⟨P.coord.symm ⟨x, hx⟩, not_lt.mp hc, (coord_symm_val (P := P)) _⟩
 
-theorem coord_symm_ge_of_mem_outerPart {s : ℝ} (x : F.base.Carrier) (hx : x ∈ P.inner ⊓ P.outer)
-    (h : x ∈ P.outerPart s) : s < (P.coord.symm ⟨x, hx⟩).2 := by
+private theorem coord_symm_ge_of_mem_outerPart {s : ℝ} (x : F.base.Carrier) (hx : x ∈ P.inner ⊓ P.outer)
+    (h : x ∈ (outerPart (P := P)) s) : s < (P.coord.symm ⟨x, hx⟩).2 := by
   by_contra hc
-  exact h.2 ⟨P.coord.symm ⟨x, hx⟩, not_lt.mp hc, P.coord_symm_val _⟩
+  exact h.2 ⟨P.coord.symm ⟨x, hx⟩, not_lt.mp hc, (coord_symm_val (P := P)) _⟩
 
 section Atlas
 
 variable (Ψ : ((Circle × ℝ) × Circle) ≃ₘ⟮fibreModel, fibreModel⟯ ((Circle × ℝ) × Circle))
   (hΨ : ∀ u, (Ψ u).1 = u.1) {s₁ s₂ : ℝ} {ε : ℤ} (hε : ε = 1 ∨ ε = -1)
-  (hle : ∀ u, u.1.2 ≤ s₁ → Ψ u = P.transition u)
+  (hle : ∀ u, u.1.2 ≤ s₁ → Ψ u = (transition (P := P)) u)
   (hge : ∀ u, s₂ ≤ u.1.2 → (Ψ u).2 = P.rotation s₂ u.1.1 * u.2 ^ ε)
 
 include hΨ hle in
-theorem innerRestrict_eq_middleChart (x : U) (h₀ : F.projection x ∈ P.innerPart s₁)
+private theorem innerRestrict_eq_middleChart (x : U) (h₀ : F.projection x ∈ (innerPart (P := P)) s₁)
     (h₁ : F.projection x ∈ P.inner ⊓ P.outer) :
-    (P.innerRestrict s₁ ⟨x, h₀⟩).2 = (P.middleChart Ψ ⟨x, h₁⟩).2 := by
+    ((innerRestrict (P := P)) s₁ ⟨x, h₀⟩).2 = ((middleChart (P := P)) Ψ ⟨x, h₁⟩).2 := by
   rw [middleChart_apply P Ψ hΨ x h₁]
   dsimp only
-  rw [hle _ (P.coord_symm_le_of_mem_innerPart _ h₁ h₀).le, transition_snd]
+  rw [hle _ ((coord_symm_le_of_mem_innerPart (P := P)) _ h₁ h₀).le, transition_snd]
   rfl
 
 include hΨ hge in
-theorem middleChart_eq_outerRotChart (x : U) (h₁ : F.projection x ∈ P.inner ⊓ P.outer)
-    (h₂ : F.projection x ∈ P.outerPart s₂) :
-    (P.middleChart Ψ ⟨x, h₁⟩).2 = (P.outerRotChart s₂ ε hε ⟨x, h₂⟩).2 := by
+private theorem middleChart_eq_outerRotChart (x : U) (h₁ : F.projection x ∈ P.inner ⊓ P.outer)
+    (h₂ : F.projection x ∈ (outerPart (P := P)) s₂) :
+    ((middleChart (P := P)) Ψ ⟨x, h₁⟩).2 = ((outerRotChart (P := P)) s₂ ε hε ⟨x, h₂⟩).2 := by
   rw [middleChart_apply P Ψ hΨ x h₁, outerRotChart_apply]
   dsimp only
-  rw [hge _ (P.coord_symm_ge_of_mem_outerPart _ h₁ h₂).le]
+  rw [hge _ ((coord_symm_ge_of_mem_outerPart (P := P)) _ h₁ h₂).le]
   have h : P.angle (F.projection x) = (P.coord.symm ⟨F.projection x, h₁⟩).1 := by
-    rw [← P.angle_coord, P.coord_symm_val]
+    rw [← P.angle_coord, (coord_symm_val (P := P))]
   rw [h]
 
-theorem not_mem_innerPart_outerPart (hs : s₁ < s₂) (y : F.base.Carrier)
-    (h₀ : y ∈ P.innerPart s₁) (h₂ : y ∈ P.outerPart s₂) : False := by
+private theorem not_mem_innerPart_outerPart (hs : s₁ < s₂) (y : F.base.Carrier)
+    (h₀ : y ∈ (innerPart (P := P)) s₁) (h₂ : y ∈ (outerPart (P := P)) s₂) : False := by
   have h₁ : y ∈ P.inner ⊓ P.outer := ⟨h₀.1, h₂.1⟩
-  have a := P.coord_symm_le_of_mem_innerPart _ h₁ h₀
-  have b := P.coord_symm_ge_of_mem_outerPart _ h₁ h₂
+  have a := (coord_symm_le_of_mem_innerPart (P := P)) _ h₁ h₀
+  have b := (coord_symm_ge_of_mem_outerPart (P := P)) _ h₁ h₂
   linarith
 
-def straightAtlas (hs : s₁ < s₂) : PrincipalAtlas F where
+private def straightAtlas (hs : s₁ < s₂) : PrincipalAtlas F where
   count := 3
-  domain := ![P.innerPart s₁, P.inner ⊓ P.outer, P.outerPart s₂]
+  domain := ![(innerPart (P := P)) s₁, P.inner ⊓ P.outer, (outerPart (P := P)) s₂]
   covers y := by
     by_cases hO : y ∈ P.inner ⊓ P.outer
     · exact ⟨1, hO⟩
@@ -1089,104 +925,104 @@ def straightAtlas (hs : s₁ < s₂) : PrincipalAtlas F where
       · exact ⟨0, h, hn _⟩
       · exact ⟨2, h, hn _⟩
   chart i := match i with
-    | 0 => P.innerRestrict s₁
-    | 1 => P.middleChart Ψ
-    | 2 => P.outerRotChart s₂ ε hε
+    | 0 => (innerRestrict (P := P)) s₁
+    | 1 => (middleChart (P := P)) Ψ
+    | 2 => (outerRotChart (P := P)) s₂ ε hε
   chart_fst i x := by
     obtain ⟨x, hx⟩ := x
     fin_cases i
     · exact CircleFibration.restrictChart_fst F _ P.innerChart P.innerChart_fst ⟨x, hx⟩
-    · change (P.middleChart Ψ ⟨x, hx⟩).1.val = _
+    · change ((middleChart (P := P)) Ψ ⟨x, hx⟩).1.val = _
       rw [middleChart_apply P Ψ hΨ x hx]
-    · have hx' : F.projection x ∈ P.outerPart s₂ := hx
-      change (P.outerRotChart s₂ ε hε ⟨x, hx'⟩).1.val = F.projection x
+    · have hx' : F.projection x ∈ (outerPart (P := P)) s₂ := hx
+      change ((outerRotChart (P := P)) s₂ ε hε ⟨x, hx'⟩).1.val = F.projection x
       rw [outerRotChart_apply]
   transition := 1
   chart_snd i j x hi hj := by
     rw [Pi.one_apply, Pi.one_apply, Pi.one_apply, one_mul]
     fin_cases i <;> fin_cases j
     · rfl
-    · exact P.innerRestrict_eq_middleChart Ψ hΨ hle x hi hj
-    · exact (P.not_mem_innerPart_outerPart hs _ hi hj).elim
-    · exact (P.innerRestrict_eq_middleChart Ψ hΨ hle x hj hi).symm
+    · exact (innerRestrict_eq_middleChart (P := P)) Ψ hΨ hle x hi hj
+    · exact ((not_mem_innerPart_outerPart (P := P)) hs _ hi hj).elim
+    · exact ((innerRestrict_eq_middleChart (P := P)) Ψ hΨ hle x hj hi).symm
     · rfl
-    · exact P.middleChart_eq_outerRotChart Ψ hΨ hε hge x hi hj
-    · exact (P.not_mem_innerPart_outerPart hs _ hj hi).elim
-    · exact (P.middleChart_eq_outerRotChart Ψ hΨ hε hge x hj hi).symm
+    · exact (middleChart_eq_outerRotChart (P := P)) Ψ hΨ hε hge x hi hj
+    · exact ((not_mem_innerPart_outerPart (P := P)) hs _ hj hi).elim
+    · exact ((middleChart_eq_outerRotChart (P := P)) Ψ hΨ hε hge x hj hi).symm
     · rfl
 
-theorem straightAtlas_chart_inner (hs : s₁ < s₂) (x : U) (h : F.projection x ∈ P.innerPart s₁) :
-    ((P.straightAtlas Ψ hΨ hε hle hge hs).chart (0 : Fin 3) ⟨x, h⟩).2 =
+private theorem straightAtlas_chart_inner (hs : s₁ < s₂) (x : U) (h : F.projection x ∈ (innerPart (P := P)) s₁) :
+    (((straightAtlas (P := P)) Ψ hΨ hε hle hge hs).chart (0 : Fin 3) ⟨x, h⟩).2 =
       (P.innerChart ⟨x, h.1⟩).2 := rfl
 
-theorem straightAtlas_chart_outer (hs : s₁ < s₂) (x : U) (h : F.projection x ∈ P.outerPart s₂) :
-    ((P.straightAtlas Ψ hΨ hε hle hge hs).chart (2 : Fin 3) ⟨x, h⟩).2 =
+private theorem straightAtlas_chart_outer (hs : s₁ < s₂) (x : U) (h : F.projection x ∈ (outerPart (P := P)) s₂) :
+    (((straightAtlas (P := P)) Ψ hΨ hε hle hge hs).chart (2 : Fin 3) ⟨x, h⟩).2 =
       P.rotation s₂ (P.angle (F.projection x)) * (P.outerChart ⟨x, h.1⟩).2 ^ ε := by
-  change (P.outerRotChart s₂ ε hε ⟨x, h⟩).2 = _
+  change ((outerRotChart (P := P)) s₂ ε hε ⟨x, h⟩).2 = _
   rw [outerRotChart_apply]
 
-theorem straightAtlas_coboundary (hs : s₁ < s₂) (i j : Fin 3) (y : F.base.Carrier) :
-    (P.straightAtlas Ψ hΨ hε hle hge hs).transition i j y =
+private theorem straightAtlas_coboundary (hs : s₁ < s₂) (i j : Fin 3) (y : F.base.Carrier) :
+    ((straightAtlas (P := P)) Ψ hΨ hε hle hge hs).transition i j y =
       (1 : Fin 3 → F.base.Carrier → Circle) i y *
         ((1 : Fin 3 → F.base.Carrier → Circle) j y)⁻¹ := by
   rw [Pi.one_apply, Pi.one_apply, Pi.one_apply, Pi.one_apply, inv_one, mul_one]
   rfl
 
-def straightProduct (hs : s₁ < s₂) :
+private def straightProduct (hs : s₁ < s₂) :
     U ≃ₘ⟮C.model, (SurfaceModel.model F.base.kind).prod (𝓡 1)⟯ F.base.Carrier × Circle :=
-  (P.straightAtlas Ψ hΨ hε hle hge hs).productOfCoboundary (h := 1)
+  ((straightAtlas (P := P)) Ψ hΨ hε hle hge hs).productOfCoboundary (h := 1)
     (by
       intro i j y hi hj
-      exact P.straightAtlas_coboundary Ψ hΨ hε hle hge hs i j y)
+      exact (straightAtlas_coboundary (P := P)) Ψ hΨ hε hle hge hs i j y)
     (by
       intro i
       exact contMDiffOn_const)
 
-theorem straightProduct_fst (hs : s₁ < s₂) (x : U) :
-    (P.straightProduct Ψ hΨ hε hle hge hs x).1 = F.projection x := rfl
+private theorem straightProduct_fst (hs : s₁ < s₂) (x : U) :
+    ((straightProduct (P := P)) Ψ hΨ hε hle hge hs x).1 = F.projection x := rfl
 
-theorem straightProduct_inner (hs : s₁ < s₂) (x : U) (h : F.projection x ∈ P.innerPart s₁) :
-    (P.straightProduct Ψ hΨ hε hle hge hs x).2 = (P.innerChart ⟨x, h.1⟩).2 := by
-  change ((P.straightAtlas Ψ hΨ hε hle hge hs).productMap _ x).2 = _
+private theorem straightProduct_inner (hs : s₁ < s₂) (x : U) (h : F.projection x ∈ (innerPart (P := P)) s₁) :
+    ((straightProduct (P := P)) Ψ hΨ hε hle hge hs x).2 = (P.innerChart ⟨x, h.1⟩).2 := by
+  change (((straightAtlas (P := P)) Ψ hΨ hε hle hge hs).productMap _ x).2 = _
   rw [PrincipalAtlas.productMap_eq _ (by
       intro i j y hi hj
-      exact P.straightAtlas_coboundary Ψ hΨ hε hle hge hs i j y) x (0 : Fin 3) h]
+      exact (straightAtlas_coboundary (P := P)) Ψ hΨ hε hle hge hs i j y) x (0 : Fin 3) h]
   exact mul_inv_eq_iff_eq_mul.mpr
-    ((P.straightAtlas_chart_inner Ψ hΨ hε hle hge hs x h).trans (mul_one _).symm)
+    (((straightAtlas_chart_inner (P := P)) Ψ hΨ hε hle hge hs x h).trans (mul_one _).symm)
 
-theorem straightProduct_outer (hs : s₁ < s₂) (x : U) (h : F.projection x ∈ P.outerPart s₂) :
-    (P.straightProduct Ψ hΨ hε hle hge hs x).2 =
+private theorem straightProduct_outer (hs : s₁ < s₂) (x : U) (h : F.projection x ∈ (outerPart (P := P)) s₂) :
+    ((straightProduct (P := P)) Ψ hΨ hε hle hge hs x).2 =
       P.rotation s₂ (P.angle (F.projection x)) * (P.outerChart ⟨x, h.1⟩).2 ^ ε := by
-  change ((P.straightAtlas Ψ hΨ hε hle hge hs).productMap _ x).2 = _
+  change (((straightAtlas (P := P)) Ψ hΨ hε hle hge hs).productMap _ x).2 = _
   rw [PrincipalAtlas.productMap_eq _ (by
       intro i j y hi hj
-      exact P.straightAtlas_coboundary Ψ hΨ hε hle hge hs i j y) x (2 : Fin 3) h]
+      exact (straightAtlas_coboundary (P := P)) Ψ hΨ hε hle hge hs i j y) x (2 : Fin 3) h]
   exact mul_inv_eq_iff_eq_mul.mpr
-    ((P.straightAtlas_chart_outer Ψ hΨ hε hle hge hs x h).trans (mul_one _).symm)
+    (((straightAtlas_chart_outer (P := P)) Ψ hΨ hε hle hge hs x h).trans (mul_one _).symm)
 
 omit Ψ hΨ hε hle hge in
-theorem exists_product (hs : s₁ < s₂) :
+private theorem exists_product (hs : s₁ < s₂) :
     ∃ ε : ℤ, (ε = 1 ∨ ε = -1) ∧
       ∃ Φ : U ≃ₘ⟮C.model, (SurfaceModel.model F.base.kind).prod (𝓡 1)⟯ F.base.Carrier × Circle,
         (∀ x, (Φ x).1 = F.projection x) ∧
-        (∀ x (h : F.projection x ∈ P.innerPart s₁), (Φ x).2 = (P.innerChart ⟨x, h.1⟩).2) ∧
-        ∀ x (h : F.projection x ∈ P.outerPart s₂),
+        (∀ x (h : F.projection x ∈ (innerPart (P := P)) s₁), (Φ x).2 = (P.innerChart ⟨x, h.1⟩).2) ∧
+        ∀ x (h : F.projection x ∈ (outerPart (P := P)) s₂),
           (Φ x).2 = P.rotation s₂ (P.angle (F.projection x)) * (P.outerChart ⟨x, h.1⟩).2 ^ ε := by
-  obtain ⟨ε, hε, Ψ, hΨ, hle, hge, -⟩ := exists_straightening P.transition
-    P.transition_fst hs
-  exact ⟨ε, hε, P.straightProduct Ψ hΨ hε hle hge hs, P.straightProduct_fst Ψ hΨ hε hle hge hs,
-    P.straightProduct_inner Ψ hΨ hε hle hge hs, P.straightProduct_outer Ψ hΨ hε hle hge hs⟩
+  obtain ⟨ε, hε, Ψ, hΨ, hle, hge, -⟩ := exists_straightening (transition (P := P))
+    (transition_fst (P := P)) hs
+  exact ⟨ε, hε, (straightProduct (P := P)) Ψ hΨ hε hle hge hs, (straightProduct_fst (P := P)) Ψ hΨ hε hle hge hs,
+    (straightProduct_inner (P := P)) Ψ hΨ hε hle hge hs, (straightProduct_outer (P := P)) Ψ hΨ hε hle hge hs⟩
 
-theorem symm_eq_innerChart_symm
+private theorem symm_eq_innerChart_symm
     (Φ : U ≃ₘ⟮C.model, (SurfaceModel.model F.base.kind).prod (𝓡 1)⟯ F.base.Carrier × Circle)
     (hΦ : ∀ x, (Φ x).1 = F.projection x)
-    (hin : ∀ x (h : F.projection x ∈ P.innerPart s₁), (Φ x).2 = (P.innerChart ⟨x, h.1⟩).2)
-    (y : F.base.Carrier) (hy : y ∈ P.innerPart s₁) (f : Circle) :
+    (hin : ∀ x (h : F.projection x ∈ (innerPart (P := P)) s₁), (Φ x).2 = (P.innerChart ⟨x, h.1⟩).2)
+    (y : F.base.Carrier) (hy : y ∈ (innerPart (P := P)) s₁) (f : Circle) :
     Φ.symm (y, f) = (P.innerChart.symm (⟨y, hy.1⟩, f)).val := by
   set x := Φ.symm (y, f)
   have hx : Φ x = (y, f) := Φ.apply_symm_apply _
   have hpx : F.projection x = y := by rw [← hΦ, hx]
-  have hxi : F.projection x ∈ P.innerPart s₁ := hpx ▸ hy
+  have hxi : F.projection x ∈ (innerPart (P := P)) s₁ := hpx ▸ hy
   have h2 := hin x hxi
   rw [hx] at h2
   have hc : P.innerChart ⟨x, hxi.1⟩ = (⟨y, hy.1⟩, f) := by
@@ -1198,18 +1034,18 @@ theorem symm_eq_innerChart_symm
   exact congrArg Subtype.val h3
 
 include hε in
-theorem symm_eq_outerChart_symm
+private theorem symm_eq_outerChart_symm
     (Φ : U ≃ₘ⟮C.model, (SurfaceModel.model F.base.kind).prod (𝓡 1)⟯ F.base.Carrier × Circle)
     (hΦ : ∀ x, (Φ x).1 = F.projection x)
-    (hout : ∀ x (h : F.projection x ∈ P.outerPart s₂),
+    (hout : ∀ x (h : F.projection x ∈ (outerPart (P := P)) s₂),
       (Φ x).2 = P.rotation s₂ (P.angle (F.projection x)) * (P.outerChart ⟨x, h.1⟩).2 ^ ε)
-    (y : F.base.Carrier) (hy : y ∈ P.outerPart s₂) (f : Circle) :
+    (y : F.base.Carrier) (hy : y ∈ (outerPart (P := P)) s₂) (f : Circle) :
     Φ.symm (y, f) =
       (P.outerChart.symm (⟨y, hy.1⟩, ((P.rotation s₂ (P.angle y))⁻¹ * f) ^ ε)).val := by
   set x := Φ.symm (y, f)
   have hx : Φ x = (y, f) := Φ.apply_symm_apply _
   have hpx : F.projection x = y := by rw [← hΦ, hx]
-  have hxo : F.projection x ∈ P.outerPart s₂ := hpx ▸ hy
+  have hxo : F.projection x ∈ (outerPart (P := P)) s₂ := hpx ▸ hy
   have h2 := hout x hxo
   rw [hx, show P.angle (F.projection x) = P.angle y by rw [hpx]] at h2
   have h2' : f = P.rotation s₂ (P.angle y) * (P.outerChart ⟨x, hxo.1⟩).2 ^ ε := h2
@@ -1223,9 +1059,9 @@ theorem symm_eq_outerChart_symm
     rw [← hc, Diffeomorph.symm_apply_apply]
   exact congrArg Subtype.val h3
 
-theorem exists_product_ports (hs : s₁ < s₂)
+private theorem exists_product_ports (hs : s₁ < s₂)
     (β₁ β₂ : Circle × EuclideanHalfSpace 1 → F.base.Carrier)
-    (hβ₁ : ∀ a, β₁ a ∈ P.innerPart s₁) (hβ₂ : ∀ a, β₂ a ∈ P.outerPart s₂)
+    (hβ₁ : ∀ a, β₁ a ∈ (innerPart (P := P)) s₁) (hβ₂ : ∀ a, β₂ a ∈ (outerPart (P := P)) s₂)
     (e : Circle → Circle) (he : ContMDiff (𝓡 1) (𝓡 1) ∞ e)
     (hangle : ∀ a, P.angle (β₂ a) = e a.1) :
     ∃ Φ : U ≃ₘ⟮C.model, (SurfaceModel.model F.base.kind).prod (𝓡 1)⟯ F.base.Carrier × Circle,
@@ -1235,15 +1071,15 @@ theorem exists_product_ports (hs : s₁ < s₂)
           (P.innerChart.symm (⟨β₁ (p.1.1, p.2), (hβ₁ _).1⟩, p.1.2)).val) ∧
         ∀ p : Torus × EuclideanHalfSpace 1, Φ.symm (β₂ (p.1.1, p.2), p.1.2) =
           (P.outerChart.symm (⟨β₂ (p.1.1, p.2), (hβ₂ _).1⟩, (ψ p.1).2)).val := by
-  obtain ⟨ε, hε, Φ, hΦ, hin, hout⟩ := P.exists_product hs
+  obtain ⟨ε, hε, Φ, hΦ, hin, hout⟩ := (exists_product (P := P)) hs
   refine ⟨Φ, hΦ, (fibreRotate (fun t => P.rotation s₂ (e t))
-    ((P.contMDiff_rotation s₂).comp he) ε hε).symm, fun t => rfl,
-    fun p => P.symm_eq_innerChart_symm Φ hΦ hin _ (hβ₁ _) _, fun p => ?_⟩
-  rw [P.symm_eq_outerChart_symm hε Φ hΦ hout _ (hβ₂ _), fibreRotate_symm_apply, hangle]
+    (((contMDiff_rotation (P := P)) s₂).comp he) ε hε).symm, fun t => rfl,
+    fun p => (symm_eq_innerChart_symm (P := P)) Φ hΦ hin _ (hβ₁ _) _, fun p => ?_⟩
+  rw [(symm_eq_outerChart_symm (P := P)) hε Φ hΦ hout _ (hβ₂ _), fibreRotate_symm_apply, hangle]
 
 theorem exists_product_portCollars (hs : s₁ < s₂)
     (β₁ β₂ : Circle × EuclideanHalfSpace 1 → F.base.Carrier)
-    (hβ₁ : ∀ a, β₁ a ∈ P.innerPart s₁) (hβ₂ : ∀ a, β₂ a ∈ P.outerPart s₂)
+    (hβ₁ : ∀ a, β₁ a ∈ (innerPart (P := P)) s₁) (hβ₂ : ∀ a, β₂ a ∈ (outerPart (P := P)) s₂)
     (e : Circle → Circle) (he : ContMDiff (𝓡 1) (𝓡 1) ∞ e)
     (hangle : ∀ a, P.angle (β₂ a) = e a.1) (col₁ col₂ : Torus × EuclideanHalfSpace 1 → C.Carrier)
     (hcol₁ : ∀ p, p ∈ halfCollarSource →
@@ -1257,7 +1093,7 @@ theorem exists_product_portCollars (hs : s₁ < s₂)
           col₁ p = ((Φ.symm (β₁ (p.1.1, p.2), p.1.2) : U) : C.Carrier)) ∧
         ∀ p, p ∈ halfCollarSource →
           col₂ (ψ p.1, p.2) = ((Φ.symm (β₂ (p.1.1, p.2), p.1.2) : U) : C.Carrier) := by
-  obtain ⟨Φ, hΦ, ψ, hψ, h₁, h₂⟩ := P.exists_product_ports hs β₁ β₂ hβ₁ hβ₂ e he hangle
+  obtain ⟨Φ, hΦ, ψ, hψ, h₁, h₂⟩ := (exists_product_ports (P := P)) hs β₁ β₂ hβ₁ hβ₂ e he hangle
   refine ⟨Φ, hΦ, ψ, hψ, fun p hp => ?_, fun p hp => ?_⟩
   · exact (hcol₁ p hp).trans (congrArg (fun x : U => (x : C.Carrier)) (h₁ p).symm)
   · exact (hcol₂ (ψ p.1, p.2) hp).trans

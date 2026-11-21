@@ -2,121 +2,6 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Elementary
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.CircleFibration
-public import Mathlib.Geometry.Manifold.Sheaf.Basic
-public import Mathlib.Algebra.AddConstMap.Basic
-public import Mathlib.Algebra.Category.ModuleCat.Biproducts
-public import Mathlib.Algebra.Category.ModuleCat.Products
-public import Mathlib.Algebra.Category.ModuleCat.Projective
-public import Mathlib.Algebra.FiveLemma
-public import Mathlib.Algebra.Homology.Augment
-public import Mathlib.Algebra.Homology.ConcreteCategory
-public import Mathlib.Algebra.Homology.DerivedCategory.KProjective
-public import Mathlib.Algebra.Homology.EulerCharacteristic
-public import Mathlib.Algebra.Homology.HomologySequenceLemmas
-public import Mathlib.Algebra.Homology.SingleHomology
-public import Mathlib.Algebra.Order.Archimedean.Real.Hom
-public import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
-public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Nondegenerate
-public import Mathlib.AlgebraicTopology.SimplicialSet.NonDegenerateSimplicesSubcomplex
-public import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
-public import Mathlib.AlgebraicTopology.SimplicialSet.Subdivision
-public import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
-public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
-public import Mathlib.Analysis.Analytic.Order
-public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-public import Mathlib.Analysis.Calculus.Deriv.Pi
-public import Mathlib.Analysis.Calculus.DifferentialForm.VectorField
-public import Mathlib.Analysis.Calculus.Gradient.Basic
-public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
-public import Mathlib.Analysis.Calculus.Taylor
-public import Mathlib.Analysis.Calculus.TaylorIntegral
-public import Mathlib.Analysis.Complex.BorelCaratheodory
-public import Mathlib.Analysis.Complex.ExponentialBounds
-public import Mathlib.Analysis.Complex.Harmonic.MeanValue
-public import Mathlib.Analysis.Complex.LocallyUniformLimit
-public import Mathlib.Analysis.Complex.OpenMapping
-public import Mathlib.Analysis.Complex.OperatorNorm
-public import Mathlib.Analysis.Complex.RiemannMapping
-public import Mathlib.Analysis.Complex.SqrtDeriv
-public import Mathlib.Analysis.Complex.TaylorSeries
-public import Mathlib.Analysis.Complex.Tietze
-public import Mathlib.Analysis.Convex.Caratheodory
-public import Mathlib.Analysis.Convex.Continuous
-public import Mathlib.Analysis.Convex.Integral
-public import Mathlib.Analysis.Convex.Join
-public import Mathlib.Analysis.Convex.Measure
-public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
-public import Mathlib.Analysis.Convex.Strong
-public import Mathlib.Analysis.Convex.Visible
-public import Mathlib.Analysis.Distribution.Distribution
-public import Mathlib.Analysis.InnerProductSpace.Completion
-public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
-public import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
-public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
-public import Mathlib.Analysis.InnerProductSpace.l2Space
-public import Mathlib.Analysis.LocallyConvex.WeakSpace
-public import Mathlib.Analysis.Normed.Group.Tannery
-public import Mathlib.Analysis.Normed.Lp.SmoothApprox
-public import Mathlib.Analysis.Normed.Module.DoubleDual
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
-public import Mathlib.Analysis.SpecialFunctions.Pow.Integral
-public import Mathlib.Analysis.SpecialFunctions.Sigmoid
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
-public import Mathlib.CategoryTheory.Abelian.CommSq
-public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
-public import Mathlib.CategoryTheory.Limits.Types.Pushouts
-public import Mathlib.CategoryTheory.Linear.Yoneda
-public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
-public import Mathlib.Combinatorics.SimpleGraph.Matching
-public import Mathlib.Data.ENat.BigOperators
-public import Mathlib.Data.Finset.Interval
-public import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
-public import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
-public import Mathlib.Geometry.Euclidean.Inversion.Calculus
-public import Mathlib.Geometry.Euclidean.Sphere.Basic
-public import Mathlib.Geometry.Manifold.Submersion
-public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
-public import Mathlib.Geometry.Manifold.WhitneyEmbedding
-public import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
-public import Mathlib.GroupTheory.Perm.Subgroup
-public import Mathlib.LinearAlgebra.CrossProduct
-public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
-public import Mathlib.LinearAlgebra.Matrix.Nonsingular
-public import Mathlib.MeasureTheory.Constructions.BorelSpace.WithTop
-public import Mathlib.MeasureTheory.Function.L2Space
-public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Continuous
-public import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
-public import Mathlib.MeasureTheory.Function.UniformIntegrable
-public import Mathlib.MeasureTheory.Integral.CompactlySupported
-public import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare
-public import Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral
-public import Mathlib.MeasureTheory.Integral.PeakFunction
-public import Mathlib.MeasureTheory.Measure.FiniteMeasure
-public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
-public import Mathlib.MeasureTheory.Measure.SeparableMeasure
-public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
-public import Mathlib.Order.Bounds.Lattice
-public import Mathlib.RingTheory.Complex
-public import Mathlib.Topology.Algebra.Module.LinearPMap
-public import Mathlib.Topology.Algebra.MvPolynomial
-public import Mathlib.Topology.Compactification.OnePoint.Sphere
-public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
-public import Mathlib.Topology.Gluing
-public import Mathlib.Topology.Homotopy.HomotopyGroup
-public import Mathlib.Topology.Instances.ENat
-public import Mathlib.Topology.MetricSpace.CoveringNumbers
-public import Mathlib.Topology.MetricSpace.HolderNorm
-public import Mathlib.Topology.MetricSpace.Sequences
-public import Mathlib.Topology.MetricSpace.Snowflaking
-public import Mathlib.Topology.Metrizable.ContinuousMap
-public import Mathlib.Topology.NatEmbedding
-public import Mathlib.Topology.Order.IsLocallyClosed
-public import Mathlib.Topology.Sheaves.EtaleSpace
-public import Mathlib.Topology.UniformSpace.Ascoli
-public import Mathlib.Topology.UniformSpace.Dini
-public import Mathlib.Topology.UniformSpace.OfCompactT2
 
 @[expose] public section
 
@@ -137,20 +22,7 @@ def CircleFibration.IsGloballyTrivial (F : CircleFibration C U) : Prop :=
   ∃ Φ : U ≃ₘ⟮C.model, (SurfaceModel.model F.base.kind).prod (𝓡 1)⟯ F.base.Carrier × Circle,
     ∀ x, (Φ x).1 = F.projection x
 
-def CircleFibration.productOfGlobalTrivialization (F : CircleFibration C U)
-    (b : F.base.Carrier) (hb : ∀ y, y ∈ F.neighborhood b) :
-    U ≃ₘ⟮C.model, (SurfaceModel.model F.base.kind).prod (𝓡 1)⟯ F.base.Carrier × Circle :=
-  (openDiffeomorphOfForall (TopologicalSpace.Opens.comap F.projection (F.neighborhood b))
-      (fun x => hb (F.projection x))).symm.trans
-    ((F.trivialization b).trans ((openDiffeomorphOfForall (F.neighborhood b) hb).prodCongr
-      (Diffeomorph.refl (𝓡 1) Circle ∞)))
-
-theorem CircleFibration.productOfGlobalTrivialization_fst (F : CircleFibration C U)
-    (b : F.base.Carrier) (hb : ∀ y, y ∈ F.neighborhood b) (x : U) :
-    (CircleFibration.productOfGlobalTrivialization F b hb x).1 = F.projection x :=
-  F.projection_trivialization b _
-
-def CircleFibration.restrictTrivialization (F : CircleFibration C U) (b : F.base.Carrier)
+private def CircleFibration.restrictTrivialization (F : CircleFibration C U) (b : F.base.Carrier)
     (V : TopologicalSpace.Opens F.base.Carrier) (hV : V ≤ F.neighborhood b) :
     TopologicalSpace.Opens.comap F.projection V ≃ₘ⟮C.model,
       (SurfaceModel.model F.base.kind).prod (𝓡 1)⟯ (V × Circle) where
@@ -202,13 +74,8 @@ def CircleFibration.restrictTrivialization (F : CircleFibration C U) (b : F.base
         (((contMDiff_inclusion hV).comp contMDiff_fst).prodMk contMDiff_snd))
     exact h
 
-theorem CircleFibration.restrictTrivialization_fst (F : CircleFibration C U)
-    (b : F.base.Carrier) (V : TopologicalSpace.Opens F.base.Carrier) (hV : V ≤ F.neighborhood b)
-    (x : TopologicalSpace.Opens.comap F.projection V) :
-    (CircleFibration.restrictTrivialization F b V hV x).1.val = F.projection x.val :=
-  F.projection_trivialization b _
 
-def CircleFibration.discPieceChart (F : CircleFibration C U) (b : F.base.Carrier) {Q : Type*}
+private def CircleFibration.discPieceChart (F : CircleFibration C U) (b : F.base.Carrier) {Q : Type*}
     (ι : Q → F.base.Carrier) (hι : ∀ z, ι z ∈ F.neighborhood b) (q : Q × Circle) : U :=
   ((F.trivialization b).symm (⟨ι q.1, hι q.1⟩, q.2)).val
 
@@ -217,17 +84,17 @@ section DiscPiece
 variable (F : CircleFibration C U) (b : F.base.Carrier) {Q : Type*} (ι : Q → F.base.Carrier)
   (hι : ∀ z, ι z ∈ F.neighborhood b)
 
-theorem CircleFibration.projection_discPieceChart (q : Q × Circle) :
+private theorem CircleFibration.projection_discPieceChart (q : Q × Circle) :
     F.projection (CircleFibration.discPieceChart F b ι hι q) = ι q.1 :=
   CircleFibration.projection_trivialization_symm F b _
 
-theorem CircleFibration.discPieceChart_injective (hinj : Function.Injective ι) :
+private theorem CircleFibration.discPieceChart_injective (hinj : Function.Injective ι) :
     Function.Injective (CircleFibration.discPieceChart F b ι hι) := by
   intro q q' h
   obtain ⟨h1, h2⟩ := Prod.mk.inj ((F.trivialization b).symm.injective (Subtype.ext h))
   exact Prod.ext (hinj (congrArg Subtype.val h1)) h2
 
-theorem CircleFibration.range_discPieceChart :
+private theorem CircleFibration.range_discPieceChart :
     range (CircleFibration.discPieceChart F b ι hι) = F.projection ⁻¹' range ι := by
   ext x
   constructor
@@ -247,7 +114,7 @@ theorem CircleFibration.range_discPieceChart :
 variable {EQ HQ : Type*} [NormedAddCommGroup EQ] [NormedSpace ℝ EQ] [TopologicalSpace HQ]
   {IQ : ModelWithCorners ℝ EQ HQ} [TopologicalSpace Q] [ChartedSpace HQ Q]
 
-theorem CircleFibration.contMDiff_discPieceChart
+private theorem CircleFibration.contMDiff_discPieceChart
     (hs : ContMDiff IQ (SurfaceModel.model F.base.kind) ∞ ι) :
     ContMDiff (IQ.prod (𝓡 1)) C.model ∞ (CircleFibration.discPieceChart F b ι hι) := by
   have h1 : ContMDiff IQ (SurfaceModel.model F.base.kind) ∞
@@ -256,7 +123,7 @@ theorem CircleFibration.contMDiff_discPieceChart
   exact contMDiff_subtype_val.comp ((F.trivialization b).symm.contMDiff.comp
     ((h1.comp contMDiff_fst).prodMk contMDiff_snd))
 
-theorem CircleFibration.isClosedEmbedding_discPieceChart [CompactSpace Q]
+private theorem CircleFibration.isClosedEmbedding_discPieceChart [CompactSpace Q]
     (hs : ContMDiff IQ (SurfaceModel.model F.base.kind) ∞ ι) (hinj : Function.Injective ι) :
     _root_.Topology.IsClosedEmbedding (CircleFibration.discPieceChart F b ι hι) :=
   (CircleFibration.contMDiff_discPieceChart F b ι hι hs).continuous.isClosedEmbedding
@@ -280,11 +147,6 @@ theorem CircleFibration.exists_discPieceTrivialization (F : CircleFibration C U)
     CircleFibration.projection_discPieceChart F b ι _,
     CircleFibration.range_discPieceChart F b ι _, fun _ => rfl⟩
 
-theorem CircleFibration.isGloballyTrivial_of_forall_mem (F : CircleFibration C U)
-    (b : F.base.Carrier) (hb : ∀ y, y ∈ F.neighborhood b) : CircleFibration.IsGloballyTrivial F :=
-  ⟨CircleFibration.productOfGlobalTrivialization F b hb,
-    CircleFibration.productOfGlobalTrivialization_fst F b hb⟩
-
 theorem CircleFibration.exists_product_of_isGloballyTrivial {F : CircleFibration C U}
     (hF : CircleFibration.IsGloballyTrivial F) {k : ℕ} (P : PlanarBase.{u} k)
     (e : F.base.Carrier ≃ₘ⟮SurfaceModel.model F.base.kind,
@@ -295,7 +157,7 @@ theorem CircleFibration.exists_product_of_isGloballyTrivial {F : CircleFibration
   exact ⟨Φ.trans (e.prodCongr (Diffeomorph.refl (𝓡 1) Circle ∞)),
     fun x => congrArg e (hΦ x)⟩
 
-theorem CircleFibration.isGloballyTrivial_of_exists_product (F : CircleFibration C U) {k : ℕ}
+private theorem CircleFibration.isGloballyTrivial_of_exists_product (F : CircleFibration C U) {k : ℕ}
     (P : PlanarBase.{u} k) (e : F.base.Carrier ≃ₘ⟮SurfaceModel.model F.base.kind,
       SurfaceModel.model P.surface.kind⟯ P.surface.Carrier)
     (h : ∃ Φ : U ≃ₘ⟮C.model, (SurfaceModel.model P.surface.kind).prod (𝓡 1)⟯
@@ -313,11 +175,7 @@ def CircleBundlesOverDiscStandard : Prop :=
     ∃ Φ : U ≃ₘ⟮C.model, (SurfaceModel.model P.surface.kind).prod (𝓡 1)⟯
       P.surface.Carrier × Circle, ∀ x, (Φ x).1 = e (F.projection x)
 
-theorem circleBundlesOverDiscStandard_of_planarBases
-    (h : CircleBundlesOverPlanarBasesStandard.{u}) : CircleBundlesOverDiscStandard.{u} :=
-  fun C U F P e => (h C U F).1 1 (by simp) P e
-
-theorem circleBundlesOverDiscStandard_iff : CircleBundlesOverDiscStandard.{u} ↔
+private theorem circleBundlesOverDiscStandard_iff : CircleBundlesOverDiscStandard.{u} ↔
     ∀ (C : CompactCarrier.{u}) (U : TopologicalSpace.Opens C.Carrier) (F : CircleFibration C U)
       (P : PlanarBase.{u} 1), Nonempty (F.base.Carrier ≃ₘ⟮SurfaceModel.model F.base.kind,
         SurfaceModel.model P.surface.kind⟯ P.surface.Carrier) →
@@ -351,20 +209,20 @@ namespace PrincipalAtlas
 
 variable {F : CircleFibration C U} (A : PrincipalAtlas F)
 
-theorem projection_chart_symm (i : Fin A.count) (q : A.domain i × Circle) :
+private theorem projection_chart_symm (i : Fin A.count) (q : A.domain i × Circle) :
     F.projection ((A.chart i).symm q).val = q.1.val := by
   rw [← A.chart_fst, Diffeomorph.apply_symm_apply]
 
-theorem chart_mk (i : Fin A.count) (x : U) (hi : F.projection x ∈ A.domain i) :
+private theorem chart_mk (i : Fin A.count) (x : U) (hi : F.projection x ∈ A.domain i) :
     A.chart i ⟨x, hi⟩ = (⟨F.projection x, hi⟩, (A.chart i ⟨x, hi⟩).2) :=
   Prod.ext (Subtype.ext (A.chart_fst i _)) rfl
 
-theorem transition_eq (i j : Fin A.count) (x : U) (hi : F.projection x ∈ A.domain i)
+private theorem transition_eq (i j : Fin A.count) (x : U) (hi : F.projection x ∈ A.domain i)
     (hj : F.projection x ∈ A.domain j) :
     A.transition i j (F.projection x) = (A.chart i ⟨x, hi⟩).2 * ((A.chart j ⟨x, hj⟩).2)⁻¹ := by
   rw [A.chart_snd i j x hi hj, mul_inv_cancel_right]
 
-theorem transition_cocycle (i j k : Fin A.count) (y : F.base.Carrier) (hi : y ∈ A.domain i)
+private theorem transition_cocycle (i j k : Fin A.count) (y : F.base.Carrier) (hi : y ∈ A.domain i)
     (hj : y ∈ A.domain j) (hk : y ∈ A.domain k) :
     A.transition i j y * A.transition j k y = A.transition i k y := by
   obtain ⟨x, rfl⟩ := F.surjective y
@@ -372,7 +230,7 @@ theorem transition_cocycle (i j k : Fin A.count) (y : F.base.Carrier) (hi : y �
   rw [mul_assoc, ← A.chart_snd j k x hj hk, ← A.chart_snd i j x hi hj,
     ← A.chart_snd i k x hi hk]
 
-theorem transition_smooth (i j : Fin A.count) :
+private theorem transition_smooth (i j : Fin A.count) :
     ContMDiffOn (SurfaceModel.model F.base.kind) (𝓡 1) ∞ (A.transition i j)
       (A.domain i ∩ A.domain j) := by
   intro y hy
@@ -441,7 +299,7 @@ theorem productMap_eq (x : U) (i : Fin A.count) (hi : F.projection x ∈ A.domai
   rw [A.chart_snd _ i x (A.index_mem _) hi, hcob _ i _ (A.index_mem _) hi, mul_right_comm,
     mul_right_comm (h _ _), mul_inv_cancel, one_mul, mul_comm]
 
-theorem productInv_eq (p : F.base.Carrier × Circle) (i : Fin A.count) (hi : p.1 ∈ A.domain i) :
+private theorem productInv_eq (p : F.base.Carrier × Circle) (i : Fin A.count) (hi : p.1 ∈ A.domain i) :
     A.productInv h p = ((A.chart i).symm (⟨p.1, hi⟩, p.2 * h i p.1)).val := by
   let x := (A.chart (A.index p.1)).symm (⟨p.1, A.index_mem p.1⟩, p.2 * h (A.index p.1) p.1)
   have hx : F.projection x.val = p.1 := A.projection_chart_symm _ _
@@ -474,7 +332,7 @@ variable (hh : ∀ i, ContMDiffOn (SurfaceModel.model F.base.kind) (𝓡 1) ∞ 
 include hh
 
 omit hcob in
-theorem contMDiff_restrict (i : Fin A.count) :
+private theorem contMDiff_restrict (i : Fin A.count) :
     ContMDiff (SurfaceModel.model F.base.kind) (𝓡 1) ∞ (fun v : A.domain i => h i v) :=
   fun v => contMDiffAt_subtype_iff.mpr
     ((hh i v v.2).contMDiffAt ((A.domain i).isOpen.mem_nhds v.2))
@@ -529,11 +387,12 @@ def productOfCoboundary :
   contMDiff_toFun := A.contMDiff_productMap hcob hh
   contMDiff_invFun := A.contMDiff_productInv hcob hh
 
-theorem productOfCoboundary_fst (x : U) :
+private theorem productOfCoboundary_fst (x : U) :
     (A.productOfCoboundary hcob hh x).1 = F.projection x :=
   rfl
 
 end PrincipalAtlas
+
 
 theorem PrincipalAtlas.isGloballyTrivial (hcoc : DiscCircleCocycleTrivial.{u})
     {F : CircleFibration C U} (A : PrincipalAtlas F) (P : PlanarBase.{u} 1)
@@ -544,7 +403,7 @@ theorem PrincipalAtlas.isGloballyTrivial (hcoc : DiscCircleCocycleTrivial.{u})
     A.transition_smooth A.transition_cocycle
   exact ⟨A.productOfCoboundary hcob hh, A.productOfCoboundary_fst hcob hh⟩
 
-theorem circleBundlesOverDiscStandard_of_principalAtlas (hcoc : DiscCircleCocycleTrivial.{u})
+private theorem circleBundlesOverDiscStandard_of_principalAtlas (hcoc : DiscCircleCocycleTrivial.{u})
     (hA : ∀ (C : CompactCarrier.{u}) (U : TopologicalSpace.Opens C.Carrier)
       (F : CircleFibration C U) (P : PlanarBase.{u} 1),
       Nonempty (F.base.Carrier ≃ₘ⟮SurfaceModel.model F.base.kind,
@@ -553,7 +412,7 @@ theorem circleBundlesOverDiscStandard_of_principalAtlas (hcoc : DiscCircleCocycl
   circleBundlesOverDiscStandard_iff.mpr fun C U F P ⟨e⟩ =>
     (hA C U F P ⟨e⟩).some.isGloballyTrivial hcoc P e
 
-def PrincipalAtlas.ofProduct {F : CircleFibration C U}
+private def PrincipalAtlas.ofProduct {F : CircleFibration C U}
     (Φ : U ≃ₘ⟮C.model, (SurfaceModel.model F.base.kind).prod (𝓡 1)⟯ F.base.Carrier × Circle)
     (hΦ : ∀ x, (Φ x).1 = F.projection x) : PrincipalAtlas F where
   count := 1
@@ -579,7 +438,7 @@ theorem circleBundlesOverDiscStandard_iff_principalAtlas (hcoc : DiscCircleCocyc
   obtain ⟨Φ, hΦ⟩ := circleBundlesOverDiscStandard_iff.mp h C U F P he
   exact ⟨PrincipalAtlas.ofProduct Φ hΦ⟩
 
-theorem CircleFibration.exists_section_of_isGloballyTrivial {F : CircleFibration C U}
+private theorem CircleFibration.exists_section_of_isGloballyTrivial {F : CircleFibration C U}
     (hF : CircleFibration.IsGloballyTrivial F) :
     ∃ s : F.base.Carrier → U, ContMDiff (SurfaceModel.model F.base.kind) C.model ∞ s ∧
       ∀ y, F.projection (s y) = y := by
@@ -593,14 +452,14 @@ namespace PrincipalAtlas
 variable {F : CircleFibration C U} (A : PrincipalAtlas F)
 
 open scoped Classical in
-def sectionCoboundary (s : F.base.Carrier → U) (i : Fin A.count) (y : F.base.Carrier) :
+private def sectionCoboundary (s : F.base.Carrier → U) (i : Fin A.count) (y : F.base.Carrier) :
     Circle :=
   if hy : F.projection (s y) ∈ A.domain i then (A.chart i ⟨s y, hy⟩).2 else 1
 
 variable {s : F.base.Carrier → U} (hs : ∀ y, F.projection (s y) = y)
 include hs
 
-theorem transition_eq_sectionCoboundary (i j : Fin A.count) (y : F.base.Carrier)
+private theorem transition_eq_sectionCoboundary (i j : Fin A.count) (y : F.base.Carrier)
     (hi : y ∈ A.domain i) (hj : y ∈ A.domain j) :
     A.transition i j y = A.sectionCoboundary s i y * (A.sectionCoboundary s j y)⁻¹ := by
   have hi' : F.projection (s y) ∈ A.domain i := by
@@ -612,7 +471,7 @@ theorem transition_eq_sectionCoboundary (i j : Fin A.count) (y : F.base.Carrier)
   unfold sectionCoboundary
   rw [dite_eq_left hi', dite_eq_left hj', ← A.transition_eq i j (s y) hi' hj', hs]
 
-theorem sectionCoboundary_smooth (hsm : ContMDiff (SurfaceModel.model F.base.kind) C.model ∞ s)
+private theorem sectionCoboundary_smooth (hsm : ContMDiff (SurfaceModel.model F.base.kind) C.model ∞ s)
     (i : Fin A.count) : ContMDiffOn (SurfaceModel.model F.base.kind) (𝓡 1) ∞
       (A.sectionCoboundary s i) (A.domain i) := by
   intro y hy
@@ -653,63 +512,5 @@ theorem isGloballyTrivial_iff_exists_section : CircleFibration.IsGloballyTrivial
     fun ⟨_, hsm, hs⟩ => A.isGloballyTrivial_of_section hs hsm⟩
 
 end PrincipalAtlas
-
-section Pieces
-
-theorem solidTorusPiece_eq {W : CompactCarrier.{u}} (T : TorusPresentation.{u} W)
-    (i : Fin T.components.count) : SolidTorusPiece T i = ProductFibredPiece T i 1 :=
-  rfl
-
-variable {W : CompactCarrier.{u}} {T : TorusPresentation.{u} W} {i : Fin T.components.count}
-
-theorem ProductFibredPiece.fibration_isGloballyTrivial {k : ℕ} (P : ProductFibredPiece T i k) :
-    CircleFibration.IsGloballyTrivial P.fibration :=
-  ⟨P.trivialization.symm, fun _ => rfl⟩
-
-def solidTorusPieceOfProduct (P : PlanarBase.{u} 1) (port : Fin 1 ≃ T.OwnedSide i)
-    (Φ : T.components.piece i ≃ₘ⟮T.cutCarrier.model,
-      (SurfaceModel.model P.surface.kind).prod (𝓡 1)⟯ P.surface.Carrier × Circle)
-    (hcollar : ∀ p, p ∈ halfCollarSource →
-      T.pieceCollar i (port 0) p = Φ.symm (P.collar 0 (p.1.1, p.2), p.1.2)) :
-    SolidTorusPiece T i where
-  base := P
-  port := port
-  trivialization := Φ.symm
-  collar_eq j p hp := by
-    rw [Subsingleton.elim j 0]
-    exact hcollar p hp
-
-theorem solidTorusPieceOfProduct_projection (P : PlanarBase.{u} 1)
-    (port : Fin 1 ≃ T.OwnedSide i)
-    (Φ : T.components.piece i ≃ₘ⟮T.cutCarrier.model,
-      (SurfaceModel.model P.surface.kind).prod (𝓡 1)⟯ P.surface.Carrier × Circle)
-    (hcollar : ∀ p, p ∈ halfCollarSource →
-      T.pieceCollar i (port 0) p = Φ.symm (P.collar 0 (p.1.1, p.2), p.1.2))
-    (x : T.components.piece i) :
-    (solidTorusPieceOfProduct P port Φ hcollar).fibration.projection x = (Φ x).1 :=
-  rfl
-
-def productOfGlobalChart (F : CircleFibration T.cutCarrier (T.components.piece i))
-    (b : F.base.Carrier) (hb : ∀ y, y ∈ F.neighborhood b) (P : PlanarBase.{u} 1)
-    (e : F.base.Carrier ≃ₘ⟮SurfaceModel.model F.base.kind,
-      SurfaceModel.model P.surface.kind⟯ P.surface.Carrier) :
-    T.components.piece i ≃ₘ⟮T.cutCarrier.model,
-      (SurfaceModel.model P.surface.kind).prod (𝓡 1)⟯ P.surface.Carrier × Circle :=
-  (CircleFibration.productOfGlobalTrivialization F b hb).trans
-    (e.prodCongr (Diffeomorph.refl (𝓡 1) Circle ∞))
-
-theorem solidTorusPieceOfProduct_globalChart_projection
-    (F : CircleFibration T.cutCarrier (T.components.piece i))
-    (b : F.base.Carrier) (hb : ∀ y, y ∈ F.neighborhood b) (P : PlanarBase.{u} 1)
-    (e : F.base.Carrier ≃ₘ⟮SurfaceModel.model F.base.kind,
-      SurfaceModel.model P.surface.kind⟯ P.surface.Carrier) (port : Fin 1 ≃ T.OwnedSide i)
-    (hcollar : ∀ p, p ∈ halfCollarSource → T.pieceCollar i (port 0) p =
-      (productOfGlobalChart F b hb P e).symm (P.collar 0 (p.1.1, p.2), p.1.2))
-    (x : T.components.piece i) :
-    (solidTorusPieceOfProduct P port _ hcollar).fibration.projection x = e (F.projection x) := by
-  rw [solidTorusPieceOfProduct_projection]
-  exact congrArg e (CircleFibration.productOfGlobalTrivialization_fst F b hb x)
-
-end Pieces
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert
