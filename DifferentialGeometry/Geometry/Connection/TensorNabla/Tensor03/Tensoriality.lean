@@ -23,67 +23,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 open DifferentialGeometry.Integral.Measure
 
-noncomputable local instance tensorialityModelDualNormedAddCommGroup :
-    NormedAddCommGroup (E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance tensorialityModelDualNormedSpace :
-    NormedSpace ℝ (E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-noncomputable local instance tensorialityModelBilinearNormedAddCommGroup :
-    NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance tensorialityModelBilinearNormedSpace :
-    NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-noncomputable local instance tensorialityModelTrilinearNormedAddCommGroup :
-    NormedAddCommGroup (E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance tensorialityModelTrilinearNormedSpace :
-    NormedSpace ℝ (E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-noncomputable local instance tensorialityTangentDualNormedAddCommGroup (x : M) :
-    NormedAddCommGroup (TangentSpace I x →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance tensorialityTangentDualNormedSpace (x : M) :
-    NormedSpace ℝ (TangentSpace I x →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-noncomputable local instance tensorialityTangentBilinearNormedAddCommGroup (x : M) :
-    NormedAddCommGroup (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance tensorialityTangentBilinearNormedSpace (x : M) :
-    NormedSpace ℝ (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) :=
-  @ContinuousLinearMap.toNormedSpace ℝ ℝ (TangentSpace I x)
-    (TangentSpace I x →L[ℝ] ℝ) _ _ _ _ _ _ (RingHom.id ℝ) _ ℝ _
-      (tensorialityTangentDualNormedSpace (I := I) x)
-        (inferInstance : SMulCommClass ℝ ℝ (TangentSpace I x →L[ℝ] ℝ))
-
-noncomputable local instance tensorialityTangentTrilinearNormedAddCommGroup (x : M) :
-    NormedAddCommGroup
-      (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) :=
-  @ContinuousLinearMap.toNormedAddCommGroup ℝ ℝ (TangentSpace I x)
-    (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)
-      _ (tensorialityTangentBilinearNormedAddCommGroup (I := I) x) _ _ _
-        (tensorialityTangentBilinearNormedSpace (I := I) x) (RingHom.id ℝ) _
-
-noncomputable local instance tensorialityTangentTrilinearNormedSpace (x : M) :
-    NormedSpace ℝ
-      (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) :=
-  @ContinuousLinearMap.toNormedSpace ℝ ℝ (TangentSpace I x)
-    (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)
-      _ (tensorialityTangentBilinearNormedAddCommGroup (I := I) x).toSeminormedAddCommGroup
-        _ _ _ (tensorialityTangentBilinearNormedSpace (I := I) x) (RingHom.id ℝ) _ ℝ _
-          (tensorialityTangentBilinearNormedSpace (I := I) x)
-            (tangentBilinearSMulCommClass (I := I) x)
-
 variable {cov : CovariantDerivative I E (TangentSpace I : M → Type _)}
 
 omit [FiniteDimensional ℝ E] in
