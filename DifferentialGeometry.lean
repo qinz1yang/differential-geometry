@@ -1245,7 +1245,6 @@ public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.HalfDiskRegula
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.HarmonicConformalOrientation
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LaplacianCalculus
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LaplacianConvolution
-public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LaplacianMinimum
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LaplacianRegularity
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.Basic
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.BoundaryBarrier
@@ -1254,7 +1253,6 @@ public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPot
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.Distribution
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.FundamentalSolution
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.LogSumAtZeros
-public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.LogSumLaplacian
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.TruncatedGradient
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.PolarDivergence
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Reflection
