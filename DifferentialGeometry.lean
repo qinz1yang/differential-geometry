@@ -16519,7 +16519,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.S
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticCapWitness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticCollarAdmits
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticFamilyVolumePreparation
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticModulus
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticOpenRetained
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticPinchingInsertion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticThresholds
