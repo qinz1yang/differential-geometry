@@ -575,15 +575,5 @@ theorem radialAnnulusProdDiffeomorph_symm_height {a b : ℝ} (ha : 0 < a) (hab :
     letI : Fact (a < b) := ⟨hab⟩
     letI := radialAnnulusChartedSpace ha hab
     ((radialAnnulusProdDiffeomorph ha hab).symm x).2.val = ‖x.val‖ := rfl
-namespace Geometry.Metric
-
-noncomputable def sphereProdAnnulusDiffeomorph {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] {n : ℕ}
-    [Fact (Module.finrank ℝ E = n + 1)] (L r : ℝ) (hL : 0 < L) :
-    Diffeomorph ((𝓡 n).prod 𝓘(ℝ)) 𝓘(ℝ, E)
-      (sphereProdAnnulusCylinder (E := E) r) (sphereProdAnnulus (E := E) L r) ∞ :=
-  DifferentialGeometry.sphereProdAnnulusDiffeomorph (E := E) (n := n) L r hL
-
-end Geometry.Metric
 
 end DifferentialGeometry
