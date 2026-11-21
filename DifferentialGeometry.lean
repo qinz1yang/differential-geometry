@@ -12915,7 +12915,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthScalarB
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthScalarControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Derivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DerivativeBoundRescale
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DerivativeW1
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DextDriver
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DiagonalSupplyTruncation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DisjointCapPush
@@ -12995,7 +12994,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedAdmi
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedAdmissibilityFromThinNeckExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedAdmissibilitySlots
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedBridge
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfile
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileCapJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileDefs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileFull
@@ -13894,7 +13892,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistMain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistSame
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistTime
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistentHyperbolicCores
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PhysicalDerivativeNormalization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PhysicalMapImageBallOfPatch
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PhysicalMapImageBallOfSeamDistanceBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PhysicalMapImageBallOfUniformDistanceBound
@@ -14572,7 +14569,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformIncom
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformLocalCurvatureDerivativeBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformLocalCurvatureDerivativeBoundsOfScaledTraceWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformLocalCurvatureDerivativeBoundsOfTraceWindow
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformNormalizedDerivativeBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformRegularMinimizerBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformScalarLowerBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformWindowJets
