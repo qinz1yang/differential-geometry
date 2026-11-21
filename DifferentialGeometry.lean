@@ -17360,7 +17360,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Deep
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DerivativeBoundExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCanonicalCoverage
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCapCollar
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCapCollarSide
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCapDiffeomorph
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCapGluing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCapHalfCollar
@@ -17369,7 +17368,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Disc
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCapModelTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCapSmoothDescent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCapSmoothGluing
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCollarDifferential
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedComponentClassification
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedComponentGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCoreGeometry
@@ -17381,7 +17379,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Disc
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedSpatialClassification
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedSphericalModelOrientation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedTwoBall
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedTwoSidedCollar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EmbeddedCoreExtinctionTower
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EmptyHistory
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventAction
