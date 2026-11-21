@@ -8317,7 +8317,6 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalPiDirect
 public import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalProperness
 public import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalTangentGeometry
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.ApproximatingHingeComparison
-public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.BufferedSmoothHinge
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FiniteCollarMargins
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FirstVariation
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FourPoint
