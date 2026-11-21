@@ -24,15 +24,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-theorem relaxed_constant : (2 * (5 / 3) * 165 : ℝ) = 550 := by norm_num
-
-theorem relaxed_radius : (80 * (5 / 3) + 31 : ℝ) < 165 := by norm_num
-
-theorem sharp_le_relaxed {b : ℝ} (hb : 0 ≤ b) (k : ℕ) :
-    (1 + 2 * (5 / 3) * (80 * (5 / 3) + 31) * b) ^ k ≤ (1 + 2 * (5 / 3) * 165 * b) ^ k := by
-  apply pow_le_pow_left₀ (by positivity)
-  nlinarith
-
 def stageBufferAt {D : ClosedEarlyData} (st : ClosedStage D) (j : Fin 3) : ℝ :=
   (D.Ξ j (st.Γ j))⁻¹
 
@@ -80,10 +71,6 @@ theorem maxNb_nonneg {D : ClosedEarlyData} (st : ClosedStage D) : 0 ≤ maxNb st
 
 theorem maxCw_nonneg {D : ClosedEarlyData} (st : ClosedStage D) : 0 ≤ maxCw st :=
   (stageCwAt_nonneg st 0).trans (stageCwAt_le_max st 0)
-
-theorem stageNbAt_zero {D : ClosedEarlyData} (st : ClosedStage D) :
-    stageNbAt st 0 = sharedNb st ∧ stageCwAt st 0 = sharedCw st :=
-  ⟨rfl, rfl⟩
 
 theorem ClosedStage.interior_stageBufferAt {K : ℕ} (st : ClosedStage (earlyDataShared K))
     (j : Fin 3) : st.Γ j * ((80 * (5 / 3) + 31) * stageBufferAt st j + 2) < 1 :=
@@ -193,11 +180,6 @@ theorem ClosedStaticRegister.scaleConstant_maxNb {D : ClosedEarlyData} {T : Clos
   rw [← hC]
   exact R.later.regScale_Cρ
 
-theorem ClosedStaticThresholds.inf_constants {D : ClosedEarlyData} (U₁ U₂ : ClosedStaticThresholds D) :
-    (U₁.inf U₂).Nb = U₁.Nb ∧ (U₁.inf U₂).cw = U₁.cw ∧ (U₁.inf U₂).I₁ = U₁.I₁ ∧
-      (U₁.inf U₂).volumeScale = U₁.volumeScale ∧ (U₁.inf U₂).H = U₁.H :=
-  ⟨rfl, rfl, rfl, rfl, rfl⟩
-
 theorem closedScaleConstant_inf_ge_right {D : ClosedEarlyData} {U₁ U₂ : ClosedStaticThresholds D}
     (hNb : ∀ st, U₂.Nb st ≤ U₁.Nb st) (hcw : ∀ st, U₂.cw st ≤ U₁.cw st) (st : ClosedStage D) :
     closedStaticScaleConstant D U₂ st ≤ closedStaticScaleConstant D (U₁.inf U₂) st := by
@@ -221,19 +203,5 @@ theorem regScale_Cρ_of_le {D : ClosedEarlyData} {T U : ClosedStaticThresholds D
   have h2 := R.later.regScale_Cρ
   rw [mul_assoc] at h2 ⊢
   linarith
-
-theorem rowsStrategy_constants (D : ClosedEarlyData) :
-    (rowsStrategy D).Nb = (scaleStrategy D).Nb ∧
-      (rowsStrategy D).Nb = (staticPartialRowsStrategy D).Nb ∧
-      (rowsStrategy D).Nb = (circleRowsStrategy D).Nb ∧
-      (rowsStrategy D).cw = (staticPartialRowsStrategy D).cw ∧
-      (rowsStrategy D).cw = (circleRowsStrategy D).cw ∧
-      (rowsStrategy D).volumeScale = (staticPartialRowsStrategy D).volumeScale ∧
-      (rowsStrategy D).volumeScale = (circleRowsStrategy D).volumeScale ∧
-      (rowsStrategy D).H = (staticPartialRowsStrategy D).H ∧
-      (rowsStrategy D).H = (circleRowsStrategy D).H ∧
-      (rowsStrategy D).I₁ = ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2 ∧
-      (staticPartialRowsStrategy D).I₁ = 1 ∧ (circleRowsStrategy D).I₁ = 1 :=
-  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 end DifferentialGeometry.Geometry.Collapse
