@@ -24990,7 +24990,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BallPairSimplex
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallPairTwoSimplices
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallRegularClosed
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallReplacement
-public import DifferentialGeometry.Topology.PiecewiseLinear.BallSeparation
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallSphereLink
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallStarring
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallUnionBoundarySurface
