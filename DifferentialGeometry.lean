@@ -8689,7 +8689,6 @@ public import DifferentialGeometry.Geometry.Comparison.ModelAngleMonotone
 public import DifferentialGeometry.Geometry.Comparison.ModelAngleStability
 public import DifferentialGeometry.Geometry.Comparison.ModelHalfAngleSine
 public import DifferentialGeometry.Geometry.Comparison.ModelSide
-public import DifferentialGeometry.Geometry.Comparison.ModelSideOrder
 public import DifferentialGeometry.Geometry.Comparison.ModelSideStability
 public import DifferentialGeometry.Geometry.Comparison.MultipleEndsSplitting
 public import DifferentialGeometry.Geometry.Comparison.NearbyPairedChart
