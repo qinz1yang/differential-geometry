@@ -17072,7 +17072,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.Affin
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.AffineHistoryParabolicBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.BoundedHistoryEventsPort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.CoherentSurgeryTower
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.CoherentTowerConsequences
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.ConcatenationHorizon
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.CutoffRecordConcatenation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.EventGeometry
