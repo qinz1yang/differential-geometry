@@ -25281,7 +25281,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CyclicBallModel
 public import DifferentialGeometry.Topology.PiecewiseLinear.CyclicBallUnion
 public import DifferentialGeometry.Topology.PiecewiseLinear.CyclicCellGluing
 public import DifferentialGeometry.Topology.PiecewiseLinear.CyclicCellMarkedPrism
-public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderComparison
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderCut
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderEndExtension
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderEndMap
