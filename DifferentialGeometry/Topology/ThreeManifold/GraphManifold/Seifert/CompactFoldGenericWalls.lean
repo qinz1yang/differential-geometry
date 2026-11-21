@@ -220,7 +220,7 @@ theorem im_f_pos {z : ℂ} (hz : z ∈ σ.plane) (h : ∀ i, 0 < σ.wallSide i z
   have hw0 := (σ.ne_of_mem_openTriangle hw).1
   exact (D.bijOn_f.mapsTo ⟨σ.openTriangle_subset hw, hw0⟩).2
 
-theorem wall_of_im_f_eq_zero {z : ℂ} (hz : z ∈ σ.triangle) (_h0 : z ≠ 0)
+theorem wall_of_im_f_eq_zero {z : ℂ} (hz : z ∈ σ.triangle)
     (h : (D.f z).im = 0) : ∃ i, σ.wallSide i z = 0 := by
   by_contra hne
   push Not at hne

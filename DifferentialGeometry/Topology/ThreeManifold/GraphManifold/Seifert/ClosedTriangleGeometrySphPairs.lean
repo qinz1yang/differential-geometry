@@ -620,7 +620,7 @@ theorem foldRel_triangle_conj_triangle {x x' : ModelCoordinates} (hT : planeOf x
   have hzw : z = w := (𝒦).D.eq_of_f_eq ⟨hT, h0'⟩ ⟨hT', h0''⟩
     (hf.trans (Complex.conj_eq_iff_im.mpr himw))
   have hx'z : conj (planeOf x') = z := hzw.symm
-  obtain ⟨i, hwi⟩ := (𝒦).D.wall_of_im_f_eq_zero hT h0' him
+  obtain ⟨i, hwi⟩ := (𝒦).D.wall_of_im_f_eq_zero hT him
   have finish : ∀ x₁ : ModelCoordinates, ℛ (hopfParam x) (hopfParam x₁) →
       conj (planeOf x₁) = z → ℛ (hopfParam x) (hopfParam x') := by
     intro x₁ hr hp
