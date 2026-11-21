@@ -18,7 +18,7 @@ open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
 universe u uE uH
 
-private theorem flatJoin_stable
+theorem flatJoin_stable
     {X : Type*} (x : X) (t : Nat → Real) (f : Nat → Real → X)
     (ht : Monotone t) {k n : Nat} (hkn : k ≤ n) {s : Real}
     (hs : s ≤ t k) :
@@ -32,7 +32,7 @@ private theorem flatJoin_stable
         · exact hn (Nat.le_of_lt_succ hkn)
         · exact hs.trans (ht (Nat.le_of_lt_succ hkn))
 
-private theorem flatJoin_node
+theorem flatJoin_node
     {X : Type*} (x : X) (t : Nat → Real) (f : Nat → Real → X)
     (ht : Monotone t) (hzero : x = f 0 (t 0))
     (hnode : ∀ i, f i (t (i + 1)) = f (i + 1) (t (i + 1)))
@@ -55,7 +55,7 @@ private theorem flatJoin_node
       flatJoin_stable x t f ht (Nat.le_of_lt hi) le_rfl
     _ = f i (t i) := hbase i
 
-private theorem flatJoin_closed
+theorem flatJoin_closed
     {X : Type*} (x : X) (t : Nat → Real) (f : Nat → Real → X)
     (ht : Monotone t) (hzero : x = f 0 (t 0))
     (hnode : ∀ i, f i (t (i + 1)) = f (i + 1) (t (i + 1)))
@@ -66,7 +66,7 @@ private theorem flatJoin_closed
   · exact flatJoin_node x t f ht hzero hnode hi
   · exact flatJoin_eq x t f ht hi hlt hs.2
 
-private theorem exists_fin_segment
+theorem exists_fin_segment
     {m : Nat} (hm : 0 < m) (t : Fin (m + 1) → Real)
     (ht : Monotone t) {a b s : Real} (ht0 : t 0 = a)
     (htlast : t (Fin.last m) = b) (hs : s ∈ Icc a b) :

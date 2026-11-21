@@ -20,54 +20,6 @@ open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
 universe u uE uH
 
-private theorem flatJoin_stable
-    {X : Type*} (x : X) (t : Nat → Real) (f : Nat → Real → X)
-    (ht : Monotone t) {k n : Nat} (hkn : k ≤ n) {s : Real}
-    (hs : s ≤ t k) :
-    flatJoin x t f n s = flatJoin x t f k s := by
-  induction n with
-  | zero => simp only [Nat.le_zero.mp hkn, flatJoin]
-  | succ n hn =>
-      rcases hkn.eq_or_lt with rfl | hkn
-      · rfl
-      · rw [flatJoin, (Iic (t n)).piecewise_eq_of_mem]
-        · exact hn (Nat.le_of_lt_succ hkn)
-        · exact hs.trans (ht (Nat.le_of_lt_succ hkn))
-
-private theorem flatJoin_node
-    {X : Type*} (x : X) (t : Nat → Real) (f : Nat → Real → X)
-    (ht : Monotone t) (hzero : x = f 0 (t 0))
-    (hnode : ∀ i, f i (t (i + 1)) = f (i + 1) (t (i + 1)))
-    {n i : Nat} (hi : i < n) :
-    flatJoin x t f n (t i) = f i (t i) := by
-  have hbase : ∀ j, flatJoin x t f j (t j) = f j (t j) := by
-    intro j
-    induction j with
-    | zero => simpa only [flatJoin] using hzero
-    | succ j hj =>
-        rw [flatJoin]
-        by_cases heq : t (j + 1) ≤ t j
-        · have hnodes : t (j + 1) = t j :=
-            le_antisymm heq (ht (Nat.le_succ j))
-          rw [(Iic (t j)).piecewise_eq_of_mem _ _ heq]
-          simpa only [hnodes] using hj.trans (by simpa only [hnodes] using hnode j)
-        · exact ((Iic (t j)).piecewise_eq_of_notMem _ _ heq).trans (hnode j)
-  calc
-    flatJoin x t f n (t i) = flatJoin x t f i (t i) :=
-      flatJoin_stable x t f ht (Nat.le_of_lt hi) le_rfl
-    _ = f i (t i) := hbase i
-
-private theorem flatJoin_closed
-    {X : Type*} (x : X) (t : Nat → Real) (f : Nat → Real → X)
-    (ht : Monotone t) (hzero : x = f 0 (t 0))
-    (hnode : ∀ i, f i (t (i + 1)) = f (i + 1) (t (i + 1)))
-    {n i : Nat} (hi : i < n) {s : Real}
-    (hs : s ∈ Icc (t i) (t (i + 1))) :
-    flatJoin x t f n s = f i s := by
-  rcases hs.1.eq_or_lt with rfl | hlt
-  · exact flatJoin_node x t f ht hzero hnode hi
-  · exact flatJoin_eq x t f ht hi hlt hs.2
-
 theorem exists_mem_Icc_of_monotone
     {m : Nat} (hm : 0 < m) (t : Fin (m + 1) → Real)
     (ht : Monotone t) {a b s : Real} (ht0 : t 0 = a)
