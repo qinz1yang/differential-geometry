@@ -66,18 +66,16 @@ def translate_retained_event {P Q : OrientedThreeStage.{u}} {a s : ℝ}
     old_metric_eq := (Classical.choose_spec data).2
     every_child_meets_old := E.every_child_meets_old }
 
-private theorem metric_cast_open_heq
-    {P : OrientedThreeStage.{u}} {U V : TopologicalSpace.Opens P.Carrier}
-    (hUV : U = V) (g : SmoothRiemannianMetric ThreeModel U) :
-    HEq (hUV ▸ g) g := by
-  cases hUV
-  exact HEq.rfl
-
 theorem translated_terminal_metric_heq
     {P Q : OrientedThreeStage.{u}} {a s : ℝ}
     (E : RetainedCoreEvent P Q a s) (c : ℝ) :
-    HEq (translate_retained_event E c).terminal.metric E.terminal.metric :=
-  metric_cast_open_heq (translated_terminal_open E.incoming c).symm E.terminal.metric
+    HEq (translate_retained_event E c).terminal.metric E.terminal.metric := by
+  have hcast : ∀ {U V : TopologicalSpace.Opens P.Carrier} (hUV : U = V)
+      (g : SmoothRiemannianMetric ThreeModel U), HEq (hUV ▸ g) g := by
+    intro U V hUV g
+    cases hUV
+    exact HEq.rfl
+  exact hcast (translated_terminal_open E.incoming c).symm E.terminal.metric
 
 @[simp] theorem translated_event_transition {P Q : OrientedThreeStage.{u}} {a s : ℝ}
     (E : RetainedCoreEvent P Q a s) (c : ℝ) :
