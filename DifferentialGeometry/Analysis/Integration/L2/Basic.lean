@@ -65,19 +65,13 @@ private local instance : BorelSpace E := ⟨rfl⟩
 local instance Basic.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-theorem aestronglyMeasurable_of_continuous
-    {F : Type*} [NormedAddCommGroup F] [SecondCountableTopology F]
-    {f : M → F} (hf : Continuous f) (μ : MeasureTheory.Measure M) :
-    MeasureTheory.AEStronglyMeasurable f μ :=
-  hf.aestronglyMeasurable
-
 omit [Module.Finite ℝ E] [IsManifold I ∞ M] in
 theorem aestronglyMeasurable_of_contMDiff
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [SecondCountableTopology F]
     {f : M → F} (hf : ContMDiff I 𝓘(ℝ, F) ∞ f) (μ : MeasureTheory.Measure M) :
     MeasureTheory.AEStronglyMeasurable f μ :=
-  aestronglyMeasurable_of_continuous (M := M) hf.continuous μ
+  hf.continuous.aestronglyMeasurable
 
 omit [Module.Finite ℝ E] [IsManifold I ∞ M] in
 theorem aestronglyMeasurable_of_contMDiff_of_nat
@@ -86,14 +80,7 @@ theorem aestronglyMeasurable_of_contMDiff_of_nat
     {n : WithTop ℕ∞} {f : M → F} (hf : ContMDiff I 𝓘(ℝ, F) n f)
     (μ : MeasureTheory.Measure M) :
     MeasureTheory.AEStronglyMeasurable f μ :=
-  aestronglyMeasurable_of_continuous (M := M) hf.continuous μ
-
-theorem integrable_of_continuous_of_hasCompactSupport
-    {F : Type*} [NormedAddCommGroup F]
-    {μ : MeasureTheory.Measure M} [IsFiniteMeasureOnCompacts μ]
-    {f : M → F} (hfc : Continuous f) (hfsup : HasCompactSupport f) :
-    MeasureTheory.Integrable f μ :=
-  hfc.integrable_of_hasCompactSupport hfsup
+  hf.continuous.aestronglyMeasurable
 
 omit [Module.Finite ℝ E] [IsManifold I ∞ M] in
 theorem integrable_of_contMDiff_of_hasCompactSupport
@@ -101,7 +88,7 @@ theorem integrable_of_contMDiff_of_hasCompactSupport
     {μ : MeasureTheory.Measure M} [IsFiniteMeasureOnCompacts μ]
     {f : M → F} (hfc : ContMDiff I 𝓘(ℝ, F) ∞ f) (hfsup : HasCompactSupport f) :
     MeasureTheory.Integrable f μ :=
-  integrable_of_continuous_of_hasCompactSupport hfc.continuous hfsup
+  hfc.continuous.integrable_of_hasCompactSupport hfsup
 
 theorem integrable_of_continuous_compactSpace
     [T2Space M] [CompactSpace M]
@@ -120,7 +107,7 @@ theorem integrable_of_contMDiff_compactSpace
     {μ : MeasureTheory.Measure M} [IsFiniteMeasureOnCompacts μ]
     {f : M → F} (hf : ContMDiff I 𝓘(ℝ, F) ∞ f) :
     MeasureTheory.Integrable f μ :=
-  integrable_of_contMDiff_of_hasCompactSupport hf (HasCompactSupport.of_compactSpace f)
+  hf.continuous.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace f)
 
 omit [Module.Finite ℝ E] [IsManifold I ∞ M] in
 theorem lpNorm_two_sq_eq_integral_sq
@@ -139,24 +126,6 @@ theorem lpNorm_two_sq_eq_integral_sq
   rw [Real.norm_eq_abs]
   rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
   exact sq_abs (f x)
-
-theorem integral_zero_of_riemannianVolume
-    (F : Type*) [NormedAddCommGroup F] [NormedSpace ℝ F]
-    {μ : MeasureTheory.Measure M} :
-    ∫ _ : M, (0 : F) ∂μ = 0 :=
-  MeasureTheory.integral_zero M F
-
-theorem lintegral_add_left_of_riemannianVolume
-    {μ : MeasureTheory.Measure M}
-    {f : M → ℝ≥0∞} (hf : Measurable f) (f' : M → ℝ≥0∞) :
-    ∫⁻ x, f x + f' x ∂μ = (∫⁻ x, f x ∂μ) + (∫⁻ x, f' x ∂μ) :=
-  MeasureTheory.lintegral_add_left hf f'
-
-theorem lintegral_const_mul_of_riemannianVolume
-    {μ : MeasureTheory.Measure M}
-    (r : ℝ≥0∞) {f : M → ℝ≥0∞} (hf : Measurable f) :
-    ∫⁻ x, r * f x ∂μ = r * ∫⁻ x, f x ∂μ :=
-  MeasureTheory.lintegral_const_mul r hf
 
 end L2
 end Integral
