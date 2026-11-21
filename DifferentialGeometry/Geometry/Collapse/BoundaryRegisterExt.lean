@@ -1,6 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.BoundarySequenceAssignment
+public import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterOver
+public import DifferentialGeometry.Geometry.Collapse.BoundaryRequestParameters
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollarCompletionWithOrientation
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementRegister
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransferStages
 

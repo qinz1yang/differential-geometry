@@ -6540,7 +6540,6 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.RestrictedBou
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.ScalarSmoothing
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.StandingSequence
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.VolumeLowerEverywhere
-public import DifferentialGeometry.Geometry.Collapse.BoundarySequenceAssignment
 public import DifferentialGeometry.Geometry.Collapse.BoundarySequenceAssignmentJoint
 public import DifferentialGeometry.Geometry.Collapse.BoundarySequenceStageOrder
 public import DifferentialGeometry.Geometry.Collapse.BoundarySequenceSupply

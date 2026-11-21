@@ -1,6 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.BoundarySequenceAssignment
+public import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterOver
+public import DifferentialGeometry.Geometry.Collapse.BoundaryRequestParameters
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollarCompletionWithOrientation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryCollapseZeroSublevelThresholds
 
 @[expose] public section
