@@ -3787,7 +3787,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.Sobol
 public import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.WeakHarnack
 public import DifferentialGeometry.Analysis.Parabolic.Moser.FixedMetric.BombieriGiusti.Crossover
 public import DifferentialGeometry.Analysis.Parabolic.Moser.FixedMetric.BombieriGiusti.Cylinder
-public import DifferentialGeometry.Analysis.Parabolic.Moser.FixedMetric.BombieriGiusti.Forward
 public import DifferentialGeometry.Analysis.Parabolic.Moser.FixedMetric.BombieriGiusti.Reciprocal
 public import DifferentialGeometry.Analysis.Parabolic.Moser.FixedMetric.ForwardIteration
 public import DifferentialGeometry.Analysis.Parabolic.Moser.FixedMetric.Harnack
