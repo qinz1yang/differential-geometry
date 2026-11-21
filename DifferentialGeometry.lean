@@ -4459,7 +4459,6 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.UniformC
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.UniformTruncatedCampanato
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.FiniteSumReindex
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.FiniteWeakPartialSource
-public import DifferentialGeometry.Analysis.Sobolev.Euclidean.GaussianDerivative
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.GaussianSpatialDerivative
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.Columns
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.Complex
