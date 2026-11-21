@@ -115,21 +115,6 @@ theorem smoothFirstVariation_norm_bound (V : Varifold n U)
     (smoothTestFieldToTest hWU f) f.1.2.2 (norm_nonneg f.1)
     (fun x ↦ BoundedContinuousFunction.norm_coe_le_norm f.1.1 x)
 
-theorem localContinuousFirstVariation_eq (V : Varifold n U)
-    {W : Set (EuclideanSpace ℝ (Fin N))} (hWU : W ⊆ U)
-    (hfin : V.firstVariationNormOn W ≠ ∞) (f : smoothTestFields W) :
-    V.localContinuousFirstVariation hWU f.1 = V.firstVariation f.1.1 :=
-  LinearMap.extendOfNorm_eq (dense_smoothTestFields W)
-    ⟨_, V.smoothFirstVariation_norm_bound hWU hfin⟩ f
-
-theorem localContinuousFirstVariation_norm_bound (V : Varifold n U)
-    {W : Set (EuclideanSpace ℝ (Fin N))} (hWU : W ⊆ U)
-    (hfin : V.firstVariationNormOn W ≠ ∞) (f : continuousTestFields W) :
-    ‖V.localContinuousFirstVariation hWU f‖ ≤
-      (V.firstVariationNormOn W).toReal * ‖f‖ :=
-  LinearMap.norm_extendOfNorm_apply_le (dense_smoothTestFields W) _
-    (V.smoothFirstVariation_norm_bound hWU hfin) f
-
 theorem continuousTestFields_mono {W Z : Set (EuclideanSpace ℝ (Fin N))} (hWZ : W ⊆ Z) :
     continuousTestFields W ≤ continuousTestFields Z :=
   fun _ hf ↦ ⟨hf.1, hf.2.trans hWZ⟩
@@ -168,8 +153,12 @@ theorem localContinuousFirstVariation_inclusion (V : Varifold n U)
     let gZ : smoothTestFields Z := ⟨continuousTestFieldInclusion hWZ g.1, g.2⟩
     change V.localContinuousFirstVariation hZU gZ.1 =
       V.localContinuousFirstVariation (hWZ.trans hZU) g.1
-    rw [V.localContinuousFirstVariation_eq hZU hfin gZ,
-      V.localContinuousFirstVariation_eq (hWZ.trans hZU) hWfin g]
+    rw [show V.localContinuousFirstVariation hZU gZ.1 = V.firstVariation gZ.1.1 from
+        LinearMap.extendOfNorm_eq (dense_smoothTestFields Z)
+          ⟨_, V.smoothFirstVariation_norm_bound hZU hfin⟩ gZ,
+      show V.localContinuousFirstVariation (hWZ.trans hZU) g.1 = V.firstVariation g.1.1 from
+        LinearMap.extendOfNorm_eq (dense_smoothTestFields W)
+          ⟨_, V.smoothFirstVariation_norm_bound (hWZ.trans hZU) hWfin⟩ g]
     rfl
   exact DFunLike.congr_fun heq f
 
@@ -223,8 +212,10 @@ theorem continuousFirstVariation_eq_test (V : Varifold n U)
     V.continuousFirstVariation hV X.toContinuousTestField = V.firstVariation X := by
   let g : smoothTestFields (tsupport X.toFun) :=
     ⟨⟨X.toContinuousTestField.1, X.compactSupport, subset_rfl⟩, X.contDiff⟩
-  exact V.localContinuousFirstVariation_eq X.support_subset
-    (hV.finite_on_compact X.compactSupport X.support_subset) g
+  exact (show V.localContinuousFirstVariation X.support_subset g.1 = V.firstVariation g.1.1 from
+    LinearMap.extendOfNorm_eq (dense_smoothTestFields (tsupport X.toFun))
+      ⟨_, V.smoothFirstVariation_norm_bound X.support_subset
+        (hV.finite_on_compact X.compactSupport X.support_subset)⟩ g)
 
 theorem continuousFirstVariation_norm_bound (V : Varifold n U)
     (hV : V.hasLocallyBoundedFirstVariation)
@@ -235,7 +226,9 @@ theorem continuousFirstVariation_norm_bound (V : Varifold n U)
       (V.firstVariationNormOn W).toReal * ‖f‖ := by
   change ‖V.continuousFirstVariationValue f‖ ≤ _
   rw [V.continuousFirstVariationValue_eq_local hWU hfin f hfW]
-  exact V.localContinuousFirstVariation_norm_bound hWU hfin ⟨f.1, f.2.1, hfW⟩
+  exact LinearMap.norm_extendOfNorm_apply_le (dense_smoothTestFields W)
+    (V.firstVariationNormOn W).toReal (V.smoothFirstVariation_norm_bound hWU hfin)
+    ⟨f.1, f.2.1, hfW⟩
 
 private theorem ofReal_abs_firstVariation_le_opNorm (V : Varifold n U)
     {W : Set (EuclideanSpace ℝ (Fin N))} (hWU : W ⊆ U)
@@ -247,7 +240,9 @@ private theorem ofReal_abs_firstVariation_le_opNorm (V : Varifold n U)
     ⟨⟨X.toContinuousTestField.1, X.compactSupport, hX.1⟩, X.contDiff⟩
   have hf : ‖f.1‖ ≤ 1 := BoundedContinuousFunction.norm_le zero_le_one |>.mpr hX.2
   have hval : V.localContinuousFirstVariation hWU f.1 = V.firstVariation X := by
-    rw [V.localContinuousFirstVariation_eq hWU hfin f]
+    rw [show V.localContinuousFirstVariation hWU f.1 = V.firstVariation f.1.1 from
+      LinearMap.extendOfNorm_eq (dense_smoothTestFields W)
+        ⟨_, V.smoothFirstVariation_norm_bound hWU hfin⟩ f]
     rfl
   apply ENNReal.ofReal_le_ofReal
   rw [← hval]
@@ -267,7 +262,9 @@ theorem localContinuousFirstVariation_norm_eq (V : Varifold n U)
   · rw [← ENNReal.ofReal_toReal hfin]
     apply ENNReal.ofReal_le_ofReal
     exact (V.localContinuousFirstVariation hWU).opNorm_le_bound
-      ENNReal.toReal_nonneg (V.localContinuousFirstVariation_norm_bound hWU hfin)
+      ENNReal.toReal_nonneg (fun f =>
+        LinearMap.norm_extendOfNorm_apply_le (dense_smoothTestFields W)
+          (V.firstVariationNormOn W).toReal (V.smoothFirstVariation_norm_bound hWU hfin) f)
   · change (⨆ X : TestVectorField (E := EuclideanSpace ℝ (Fin N)) U,
       if X.unitSupportedIn W then ENNReal.ofReal |V.firstVariation X| else 0) ≤
         ENNReal.ofReal ‖V.localContinuousFirstVariation hWU‖
