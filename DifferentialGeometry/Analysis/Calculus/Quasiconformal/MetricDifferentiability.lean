@@ -232,11 +232,6 @@ theorem image_zero_derivative_null [Nontrivial E] (f : E → E) :
     change LinearMap.det (0 : E →ₗ[ℝ] E) = 0
     rw [LinearMap.det_zero, zero_pow (Module.finrank_pos (R := ℝ) (M := E)).ne']
 
-theorem image_null_of_differentiableAt {f : E → E} {s : Set E} (hs : μ s = 0)
-    (hf : ∀ x ∈ s, DifferentiableAt ℝ f x) : μ (f '' s) = 0 :=
-  addHaar_image_eq_zero_of_differentiableOn_of_addHaar_eq_zero μ
-    (fun x hx => (hf x hx).differentiableWithinAt) hs
-
 theorem displacement_pow_le_imageMeasure [Nontrivial E] (f : E ≃ₜ E)
     {H : ℝ} (hH : 0 < H)
     (hf : ∀ x y z : E, dist y x ≤ dist z x →
