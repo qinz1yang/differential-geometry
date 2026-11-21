@@ -3028,7 +3028,6 @@ public import DifferentialGeometry.Analysis.Normed.Tensor.Comparison
 public import DifferentialGeometry.Analysis.Normed.Tensor.HilbertSchmidt
 public import DifferentialGeometry.Analysis.Normed.ZLattice.LinearExtension
 public import DifferentialGeometry.Analysis.NormedRing.CommutatorContraction
-public import DifferentialGeometry.Analysis.NormedRing.Units
 public import DifferentialGeometry.Analysis.NormedRing.Zassenhaus
 public import DifferentialGeometry.Analysis.NormedSpace.FiniteSeminorm
 public import DifferentialGeometry.Analysis.NormedSpace.LinearPerturbation
