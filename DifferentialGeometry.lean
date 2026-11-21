@@ -23470,6 +23470,7 @@ public import DifferentialGeometry.Topology.Manifold.Attachment.RadialCollarOrie
 public import DifferentialGeometry.Topology.Manifold.Attachment.RadialEmbedding
 public import DifferentialGeometry.Topology.Manifold.Attachment.RadialInducedBoundaryOrientation
 public import DifferentialGeometry.Topology.Manifold.Attachment.RadialManifold
+public import DifferentialGeometry.Topology.Manifold.Attachment.RadialManifold.Defs
 public import DifferentialGeometry.Topology.Manifold.Attachment.RadialWitness
 public import DifferentialGeometry.Topology.Manifold.Background
 public import DifferentialGeometry.Topology.Manifold.BallBoundaryCoordinates

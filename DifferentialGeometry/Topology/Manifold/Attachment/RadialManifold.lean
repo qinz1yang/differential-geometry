@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Manifold.Attachment.RadialManifold.Defs
 public import DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary
 public import DifferentialGeometry.Topology.Manifold.Attachment.RadialEmbedding
 public import DifferentialGeometry.Topology.Manifold.ScaledClosedBall
@@ -35,17 +36,8 @@ open DifferentialGeometry.Topology.Manifold
 
 namespace DifferentialGeometry.Topology.Manifold.Attachment
 
-abbrev RadialManifold.E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : RadialManifold.E3) 1
 private abbrev Retained (B : ℝ) := S2 × Ico (0 : ℝ) B
-def RadialManifold.radialBall (L B : ℝ) : Opens RadialManifold.E3 :=
-  ⟨{x | ‖x‖ < L + B}, isOpen_lt continuous_norm continuous_const⟩
-abbrev RadialManifold.CapAdjunction {L B : ℝ} (hL : 0 < L) (hB : 0 < B) :=
-  AdjunctionSpace (radialCapBoundary hL) (retainedBoundary hB)
-
-@[reducible] def radialCapAttachmentChartedSpace {L B : ℝ} (hL : 0 < L) (hB : 0 < B) :
-    ChartedSpace RadialManifold.E3 (RadialManifold.CapAdjunction hL hB) :=
-  chartedSpaceOfHomeomorph (M := RadialManifold.radialBall L B) (radialCapAttachmentHomeomorph hL hB : RadialManifold.CapAdjunction hL hB ≃ₜ RadialManifold.radialBall L B)
 
 theorem radialCapAttachment_chartAt {L B : ℝ} (hL : 0 < L) (hB : 0 < B)
     (x : RadialManifold.CapAdjunction hL hB) :
@@ -74,16 +66,6 @@ theorem radialCapAttachment_boundary_eq_empty {L B : ℝ} (hL : 0 < L) (hB : 0 <
     (𝓡 3).boundary (RadialManifold.CapAdjunction hL hB) = ∅ := by
   let := radialCapAttachmentChartedSpace hL hB
   exact ModelWithCorners.Boundaryless.boundary_eq_empty
-
-def radialCapAttachmentDiffeomorph {L B : ℝ} (hL : 0 < L) (hB : 0 < B) :
-    letI := radialCapAttachmentChartedSpace hL hB
-    RadialManifold.CapAdjunction hL hB ≃ₘ⟮𝓡 3, 𝓡 3⟯ RadialManifold.radialBall L B := by
-  let := radialCapAttachmentChartedSpace hL hB
-  let e : RadialManifold.CapAdjunction hL hB ≃ₜ RadialManifold.radialBall L B := radialCapAttachmentHomeomorph hL hB
-  exact
-    { toEquiv := e.toEquiv
-      contMDiff_toFun := contMDiff_homeomorph_of_chartedSpaceOfHomeomorph e (𝓡 3) ∞
-      contMDiff_invFun := contMDiff_homeomorph_symm_of_chartedSpaceOfHomeomorph e (𝓡 3) ∞ }
 
 @[simp] theorem radialCapAttachmentDiffeomorph_apply {L B : ℝ} (hL : 0 < L) (hB : 0 < B)
     (x : RadialManifold.CapAdjunction hL hB) :
