@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartSection.Defs
 public import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
 public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
@@ -31,9 +32,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 open DifferentialGeometry.Integral.Measure
-
-def chartESectionRepr (α : M) (σ : Π x : M, TangentSpace I x) (x : M) : E :=
-  (trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ x (σ x)
 
 omit [FiniteDimensional ℝ E] in
 lemma chartE_section_repr_def (α : M) (σ : Π x : M, TangentSpace I x) :
@@ -272,14 +270,6 @@ theorem contDiffOn_chartE_pullback_of_contMDiff_section
   rw [contMDiffWithinAt_iff_contDiffWithinAt] at hcomp_at
   refine hcomp_at.mono ?_
   exact inter_subset_right
-
-variable (I) in
-abbrev trivToE (α x : M) : TangentSpace I x →L[ℝ] E :=
-  (trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ x
-
-variable (I) in
-abbrev trivFromE (α x : M) : E →L[ℝ] TangentSpace I x :=
-  (trivializationAt E (TangentSpace I) α).symmL ℝ x
 
 omit [FiniteDimensional ℝ E] in
 @[simp] lemma chartE_section_repr_eq_trivToE

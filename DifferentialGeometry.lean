@@ -9635,6 +9635,7 @@ public import DifferentialGeometry.Geometry.Connection.ChartBridge.TensorDerivat
 public import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartLieBracket
 public import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartMetric
 public import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartSection
+public import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartSection.Defs
 public import DifferentialGeometry.Geometry.Connection.ChartFrame.GlobalSmoothFrame
 public import DifferentialGeometry.Geometry.Connection.ChartFrame.OrthonormalBasis
 public import DifferentialGeometry.Geometry.Connection.ChartFrame.RicciIdentitySmoothFrame
