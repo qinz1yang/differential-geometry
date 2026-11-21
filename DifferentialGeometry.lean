@@ -14117,7 +14117,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedTrac
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedUniformTraceWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PrescribedAccuracyJoin
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreviousDerivativeCases
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PullbackFlowOnU
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PullbackMetricCurvatureComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PuncturedConeEnd
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PuncturedConeEndExclusion
