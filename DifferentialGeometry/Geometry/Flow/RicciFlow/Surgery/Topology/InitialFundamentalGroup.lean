@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapFreeFactor
 public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteFreeFactors
+public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteIndecomposable
 public import DifferentialGeometry.Topology.FundamentalGroup.FiniteGeneration.CompactFundamentalGroup
 import all Mathlib.Algebra.Module.Pi
 import all Mathlib.Algebra.Ring.Defs
@@ -36,5 +37,11 @@ theorem initial_freeFactor_fg_complement (P : OrientedThreeStage.{u}) (p : P.Car
       Nonempty (FundamentalGroup P.Carrier p ≃* Monoid.Coprod G K) := by
   let : Group.FG (FundamentalGroup P.Carrier p) := initial_fundamentalGroup_fg P p
   exact DifferentialGeometry.GroupTheory.freeFactor_fg_complement h
+
+theorem initial_finiteIndecomposablePresentation
+    (P : OrientedThreeStage.{u}) (p : P.Carrier) :
+    DifferentialGeometry.GroupTheory.HasFiniteIndecomposablePresentation (FundamentalGroup P.Carrier p) := by
+  let : Group.FG (FundamentalGroup P.Carrier p) := initial_fundamentalGroup_fg P p
+  exact DifferentialGeometry.GroupTheory.finiteIndecomposablePresentation_of_fg (FundamentalGroup P.Carrier p)
 
 end DifferentialGeometry.RicciFlow.Surgery

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Fa
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.SlabScalarLowerBarrier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.EventGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.GeneralCanonicalFromSmallScale
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.InitialDecomposition
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.InitialFundamentalGroup
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SmallScaleFromDegree
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapFreeFactor
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ExtinctionExistenceReduction
@@ -585,6 +585,7 @@ end
 
 noncomputable section
 open DifferentialGeometry.RicciFlow.Surgery.Topology
+open scoped Manifold
 namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
@@ -608,5 +609,18 @@ theorem general_finite_geometric_horizon
       ∀ i : Fin K.eventCount,
         DifferentialGeometry.RicciFlow.Surgery.MetricEventGeometry (K.coreEvent i).toMetricCutCapEvent :=
   finite_geometric_horizon P g (general_strong_canonical P g) B hB
+
+theorem finite_geometric_horizon_of_small_scale
+    (P : OrientedThreeStage.{u}) (g : P.Metric)
+    (hsmall : SmallScaleNoncollapsingThroughSurgery P g) (B : ℝ) (hB : 0 < B) :
+    ∃ (K : RetainedCoreHistory.{u}) (A : InitialIdentification P g K.toHistory)
+      (p : CutoffParameters), K.horizon = B ∧
+      (InitialIdentification.atZero P g).IsPrefixOf A ∧
+      Nonempty (∀ i : Fin K.eventCount, GeometricCutoffRecord K.toHistory i p) ∧
+      (∀ i : Fin K.eventCount, (K.coreEvent i).transition.boundaryFrameReversing) ∧
+      (∀ i : Fin K.eventCount, (K.coreEvent i).toMetricCutCapEvent.poincareStandardDiscarded) ∧
+      ∀ i : Fin K.eventCount,
+        DifferentialGeometry.RicciFlow.Surgery.MetricEventGeometry (K.coreEvent i).toMetricCutCapEvent :=
+  finite_geometric_horizon P g (general_strong_canonical_of_small_scale P g hsmall) B hB
 
 end DifferentialGeometry.RicciFlow.Surgery
