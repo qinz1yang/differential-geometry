@@ -8795,7 +8795,6 @@ public import DifferentialGeometry.Geometry.Comparison.Splitting.TwoEndsScalarBo
 public import DifferentialGeometry.Geometry.Comparison.Splitting.WarpedProduct
 public import DifferentialGeometry.Geometry.Comparison.Splitting.ZeroFactorDistance
 public import DifferentialGeometry.Geometry.Comparison.SquaredDistanceConvexity
-public import DifferentialGeometry.Geometry.Comparison.StrainerDirectionEstimate
 public import DifferentialGeometry.Geometry.Comparison.StrainerVolumeEstimate
 public import DifferentialGeometry.Geometry.Comparison.StrutVertexStability
 public import DifferentialGeometry.Geometry.Comparison.SurfaceCurvatureDecay
