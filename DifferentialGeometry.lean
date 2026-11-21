@@ -297,7 +297,6 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.RightDerivative
 public import DifferentialGeometry.Analysis.Calculus.Derivative.RightSlope
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Scaling
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Sign
-public import DifferentialGeometry.Analysis.Calculus.Derivative.SignChange
 public import DifferentialGeometry.Analysis.Calculus.Derivative.SliceDifferentiability
 public import DifferentialGeometry.Analysis.Calculus.Derivative.SqrtSupport
 public import DifferentialGeometry.Analysis.Calculus.Derivative.SuperlevelMonotonicity
