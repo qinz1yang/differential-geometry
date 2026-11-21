@@ -72,10 +72,6 @@ theorem cloudDomain_coe (S : Set H) (r : H → ℝ) :
   simp only [mem_iUnion, Subtype.exists, exists_prop]
 
 omit [InnerProductSpace ℝ H] [FiniteDimensional ℝ H] in
-theorem isOpen_cloudTube (ε : ℝ) (r : H → ℝ) (I : Set H) : IsOpen (cloudTube ε r I) :=
-  isOpen_biUnion fun _ _ => isOpen_ball
-
-omit [InnerProductSpace ℝ H] [FiniteDimensional ℝ H] in
 theorem cloudWeight_nonneg (ε : ℝ) (r : H → ℝ) {I : Set H} (hI : I.Finite) (i y : H) :
     0 ≤ cloudWeight ε r hI i y :=
   normalized_ballCutoff_nonneg hI.toFinset (fun a => a) (fun a => 40 * ε⁻¹ * r a) i y
@@ -386,7 +382,7 @@ theorem scalar_mean_value_estimate (O : CloudManifold k K ε cw S T r P) {x : H}
       (O.radius_pos_I i (O.hI.mem_toFinset.mp hi)) hne)
     (fun y hy => sum_cloudWeight_eq_one O.eps_pos O.hI O.radius_pos_I (O.ball_subset_tube hx hy))
     (fun i _ y hy => ((cloudWeight_contDiffOn O.eps_pos O.hI O.radius_pos_I i).contDiffAt
-      ((isOpen_cloudTube ε r O.I).mem_nhds (O.ball_subset_tube hx hy))).differentiableAt
+      ((show IsOpen (cloudTube ε r O.I) from isOpen_biUnion fun _ _ => isOpen_ball).mem_nhds (O.ball_subset_tube hx hy))).differentiableAt
         (by simp))
     (O.weight_bound x hx) O.ambient
     (fun z' hz' => ⟨O.ambient_mem_ball hx hz',
