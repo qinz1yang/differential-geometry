@@ -13195,7 +13195,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventThickPe
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventTimeAndHorizonSequenceExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventTimeOrHorizonSequenceExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventTimeSequenceExclusion
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventTraceDistanceEstimate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventTracedRegionConstruction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventTransition
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventVolume
