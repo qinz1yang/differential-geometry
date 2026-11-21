@@ -894,7 +894,7 @@ private theorem positive_density_filling
               ENNReal.ofReal_inv_of_pos (by norm_num)]
             norm_num
 
-private theorem positive_density_final
+private theorem positive_density
     (P m : ℕ) (μ : Measure (EuclideanSpace ℝ (Fin P)))
     (T : CurrentOn (univ : Set (EuclideanSpace ℝ (Fin P))) (m + 1))
     (S : EuclideanSpace ℝ (Fin P) → ℝ → CurrentOn (univ : Set (EuclideanSpace ℝ (Fin P))) m)
@@ -2179,7 +2179,7 @@ private theorem positive_density_aux : ∀ (P m : ℕ), m + 2 ≤ P → (∀ (Yj
     exact hIso m' ℓ (by omega)
   have hD := positive_density_filling P m μ S AB F (fun x r => by rw [hFdef]) (fun x r y hy => (hSsupp x r hy).2) hSeq hIsoP hcomp hF2 hZD hmass_zero
   obtain ⟨κ, hκ, hDκ⟩ := hD
-  exact positive_density_final P m μ T S AB F κ hκ hDκ euclNormLe hμuniv hμres hAB μ' v' hresval hresmass hsmul habs hC hrep hballSet
+  exact positive_density P m μ T S AB F κ hκ hDκ euclNormLe hμuniv hμres hAB μ' v' hresval hresmass hsmul habs hC hrep hballSet
 
 theorem isIntegerMultiplicity_of_weaklyConvergesOn_isIntegral :
   ∀ (P m : ℕ) (U : Set (Eucl P)), IsOpen U →

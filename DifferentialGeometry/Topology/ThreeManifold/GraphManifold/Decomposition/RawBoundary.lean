@@ -21,7 +21,7 @@ variable (C D : CompactCarrier.{u}) (hC : C.kind = .withBoundary) (hD : D.kind =
   [ConnectedSpace C.Carrier] [ConnectedSpace D.Carrier]
 
 omit [ConnectedSpace C.Carrier] [ConnectedSpace D.Carrier] in
-private theorem rawBoundaryAssemblyPieces {N : CompactCarrier.{u}}
+private theorem rawBoundary_pieces {N : CompactCarrier.{u}}
     (T : TorusPresentation N) (hc : T.components.count = 2)
     (eC : C.Carrier ≃ₘ⟮C.model, (T.Component (Fin.cast hc.symm 0)).model⟯
       (T.Component (Fin.cast hc.symm 0)).Carrier)
@@ -98,7 +98,7 @@ theorem exists_rawBoundary
     hexternal, hcoarseCount, hmatching, howners, hexowner, eC, eD, hposC, hposD,
     e, hsquare, hport⟩ :=
     exists_rawBoundaryTorusPresentation C D hC hD E1 E2 f hrev hbC hbD
-  obtain ⟨R⟩ := rawBoundaryAssemblyPieces C D T hc eC eD hposC hposD GC GD
+  obtain ⟨R⟩ := rawBoundary_pieces C D T hc eC eD hposC hposD GC GD
   obtain ⟨port, ψ, Φ, hΦ, ε, hε, hε1, hzero, hgerm, hfull, G, hG, edge,
     hmarked, hold, hnew, hmatch, hmatchnew⟩ := exists_rawFaces T R
   refine ⟨N, hN, hconn, T, δ, hδ, hδ1, hcut, hn, hc, hcomponents, hpairing,

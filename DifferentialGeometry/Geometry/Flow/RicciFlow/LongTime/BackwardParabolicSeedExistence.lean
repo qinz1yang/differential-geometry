@@ -22,21 +22,21 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-private theorem hG2_v2_O12_rescale_div (a b c : ℝ) (ha : a ≠ 0) :
+private theorem mul_div_mul_cancel (a b c : ℝ) (ha : a ≠ 0) :
     a * (b / a * c) = b * c := by
   calc a * (b / a * c) = (b * (a / a)) * c := by ring
     _ = b * c := by rw [div_self ha, mul_one]
 
-private theorem hG2_v2_O12_scaled_sq_cancel (c d R : ℝ) (hR : R ≠ 0) :
+private theorem mul_inv_sq_mul_sq_cancel (c d R : ℝ) (hR : R ≠ 0) :
     c * (R ^ 2)⁻¹ * (d * R) ^ 2 = d ^ 2 * c := by
   rw [mul_pow]
   calc c * (R ^ 2)⁻¹ * (d ^ 2 * R ^ 2) = d ^ 2 * c * ((R ^ 2)⁻¹ * R ^ 2) := by ring
     _ = d ^ 2 * c := by rw [inv_mul_cancel₀ (pow_ne_zero 2 hR), mul_one]
 
-private theorem hG2_v2_O12_curvature_radius (σ κ R K : ℝ) (hR : R ≠ 0) :
+private theorem curvature_radius_sq_eq (σ κ R K : ℝ) (hR : R ≠ 0) :
     K * (R ^ 2)⁻¹ * (Real.sqrt 3 * (σ * κ * R)) ^ 2 = 3 * σ ^ 2 * (κ ^ 2 * K) := by
   rw [show Real.sqrt 3 * (σ * κ * R) = (Real.sqrt 3 * σ * κ) * R by ring]
-  rw [hG2_v2_O12_scaled_sq_cancel K (Real.sqrt 3 * σ * κ) R hR]
+  rw [mul_inv_sq_mul_sq_cancel K (Real.sqrt 3 * σ * κ) R hR]
   rw [mul_pow, mul_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3)]
   ring
 
@@ -237,12 +237,12 @@ theorem exists_backward_parabolic_seed_ball_of_pinching {P : OrientedThreeStage.
   obtain ⟨a, hat, X, haeq, hTF⟩ := hc s hs y (θ * r) hr0
     (by
       calc θ * r ≤ θ * (b / θ * Real.sqrt s.time) := mul_le_mul_of_nonneg_left hrb hθ.le
-        _ = b * Real.sqrt s.time := hG2_v2_O12_rescale_div θ b _ (ne_of_gt hθ))
+        _ = b * Real.sqrt s.time := mul_div_mul_cancel θ b _ (ne_of_gt hθ))
     (fun n i hi h => by
       have h1 := mul_le_mul_of_nonneg_left (hrec n i hi h) hθ.le
       calc C₁ * (Hp.records n i).nominalRadius h
           = θ * (C₁ / θ * (Hp.records n i).nominalRadius h) :=
-            (hG2_v2_O12_rescale_div θ C₁ _ (ne_of_gt hθ)).symm
+            (mul_div_mul_cancel θ C₁ _ (ne_of_gt hθ)).symm
         _ ≤ θ * r := h1)
     (fun q hq => (hsec q (hysub (riemannianBallOf_mono _ _ hθr hq))).mono (by
       have h1 : (r ^ 2)⁻¹ ≤ ((θ * r) ^ 2)⁻¹ :=
@@ -284,7 +284,7 @@ theorem exists_backward_parabolic_seed_ball_of_pinching {P : OrientedThreeStage.
     · refine DifferentialGeometry.Analysis.le_inv_of_mul_le_one (by positivity) ?_
       have e : K * ((θ * r) ^ 2)⁻¹ * (Real.sqrt 3 * (σ * κ * θ * r)) ^ 2 =
           3 * σ ^ 2 * (κ ^ 2 * K) := by
-        simpa only [mul_assoc] using hG2_v2_O12_curvature_radius σ κ (θ * r) K (ne_of_gt hr0)
+        simpa only [mul_assoc] using curvature_radius_sq_eq σ κ (θ * r) K (ne_of_gt hr0)
       rw [e]
       exact h3σκK
   · by_cases hvt' : (v : ℝ) = s.time
@@ -314,7 +314,7 @@ theorem exists_backward_parabolic_seed_ball_of_pinching {P : OrientedThreeStage.
       have hKr1 : K * ((θ * r) ^ 2)⁻¹ ≤ ((κ * (θ * r)) ^ 2)⁻¹ := by
         refine DifferentialGeometry.Analysis.le_inv_of_mul_le_one hr1sq ?_
         have e : K * ((θ * r) ^ 2)⁻¹ * (κ * (θ * r)) ^ 2 = κ ^ 2 * K :=
-          hG2_v2_O12_scaled_sq_cancel K κ (θ * r) (ne_of_gt hr0)
+          mul_inv_sq_mul_sq_cancel K κ (θ * r) (ne_of_gt hr0)
         rw [e]
         exact hκ2K
       have hr1le : κ * (θ * r) ≤ 1 / 8 * (θ * r) := mul_le_mul_of_nonneg_right hκ8 hr0.le

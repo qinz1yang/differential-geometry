@@ -126,7 +126,7 @@ private theorem rawFacesShrink_pieceCollar {W : CompactCarrier.{u}} (T : TorusPr
     rfl
   exact h1.trans (h3.trans h2.symm)
 
-private theorem rawFacesAssemblyLedger {W : CompactCarrier.{u}} (T : TorusPresentation W)
+private theorem rawFaces_ledger {W : CompactCarrier.{u}} (T : TorusPresentation W)
     (R : ∀ i, RawGraphPresentation (T.Component i))
     (port : ∀ i, Fin (R i).externalCount ≃ T.OwnedSide i)
     (ψ : ∀ i, Fin (R i).externalCount → (Torus ≃ₘ⟮torusModel, torusModel⟯ Torus))
@@ -219,7 +219,7 @@ theorem exists_rawFaces {W : CompactCarrier.{u}} (T : TorusPresentation W)
     exact (rawFacesLocal_collar (R i) (ψ i) (Φ i) (hΦ i) hδ hδ1 j p).trans
       (h.trans (rawFacesShrink_pieceCollar T hδ hδ1 i (port i j) p hp).symm)
   refine ⟨port, ψ, Φ, hΦ, δ, hδ, hδ1, hzero, ?_, hfull,
-    rawFacesAssemblyLedger T R port ψ Φ hΦ hδ hδ1 hfull⟩
+    rawFaces_ledger T R port ψ Φ hΦ hδ hδ1 hfull⟩
   intro i j p hp hlt
   exact hagree i j p hp (hlt.trans_le (hδle i))
 
