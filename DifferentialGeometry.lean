@@ -10914,7 +10914,6 @@ public import DifferentialGeometry.Geometry.Fibration.EdgeSlimComparison
 public import DifferentialGeometry.Geometry.Fibration.EdgeSlimDescent
 public import DifferentialGeometry.Geometry.Fibration.EdgeSupportLink
 public import DifferentialGeometry.Geometry.Fibration.EdgeSupportRows
-public import DifferentialGeometry.Geometry.Fibration.EdgeWholeDisk
 public import DifferentialGeometry.Geometry.Fibration.EdgeWitnessSubsequence
 public import DifferentialGeometry.Geometry.Fibration.EdgeWitnessSubsequenceApplications
 public import DifferentialGeometry.Geometry.Fibration.EdgeZeroComparison
