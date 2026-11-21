@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.Injectivity
-public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyZeroSublevelRegularity
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyZeroSublevelFace
 
 @[expose] public section
 
