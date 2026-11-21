@@ -9232,7 +9232,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Area
 public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Basic
 public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.CompactBall
 public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Density
-public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Equality
 public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.FrameBound
 public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Gauss
 public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Pole
