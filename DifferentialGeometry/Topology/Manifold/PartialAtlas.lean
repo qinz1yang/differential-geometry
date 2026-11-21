@@ -18,11 +18,6 @@ namespace DifferentialGeometry.Topology.Manifold
 
 variable {H X : Type*} [TopologicalSpace H] [TopologicalSpace X]
 
-theorem ofSet_mem_of_closedUnderRestriction (G : StructureGroupoid H) [ClosedUnderRestriction G]
-    {s : Set H} (hs : IsOpen s) : OpenPartialHomeomorph.ofSet s hs ∈ G :=
-  StructureGroupoid.le_iff.mp ((closedUnderRestriction_iff_id_le G).mp inferInstance) _
-    (idRestrGroupoid_mem hs)
-
 structure AtlasOn (G : StructureGroupoid H) (U : Set X) where
   charts : Set (OpenPartialHomeomorph X H)
   source_subset : ∀ e ∈ charts, e.source ⊆ U
@@ -55,8 +50,9 @@ def ofOpenPartialHomeomorph [ClosedUnderRestriction G] (e : OpenPartialHomeomorp
   compatible e₁ he₁ e₂ he₂ := by
     rw [mem_singleton_iff] at he₁ he₂
     rw [he₁, he₂]
-    exact G.mem_of_eqOnSource (ofSet_mem_of_closedUnderRestriction G e.open_target)
-      e.symm_trans_self
+    exact G.mem_of_eqOnSource (by
+      convert! closedUnderRestriction' (G.id_mem) e.open_target
+      ext <;> simp [e.open_target.interior_eq]) e.symm_trans_self
 
 theorem restrOpen_target (e : OpenPartialHomeomorph X H) (hV : IsOpen V) :
     (e.restrOpen V hV).target = e.target ∩ e.symm ⁻¹' V := rfl
