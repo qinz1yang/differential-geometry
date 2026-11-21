@@ -8394,10 +8394,8 @@ public import DifferentialGeometry.Geometry.Comparison.Ends.EventuallyEqual
 public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn
 public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornApproximatePair
 public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornArmComparison
-public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornArmSubsequence
 public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornBarrier
 public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornCollar
-public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornCommonArms
 public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornCompactCompletion
 public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornDeepMinimizers
 public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornIntrinsic
