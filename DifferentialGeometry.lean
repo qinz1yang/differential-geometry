@@ -3578,7 +3578,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakTimeDerivati
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeightedEnergy
 public import DifferentialGeometry.Analysis.Parabolic.Energy.Bilinear
 public import DifferentialGeometry.Analysis.Parabolic.Energy.Caccioppoli
-public import DifferentialGeometry.Analysis.Parabolic.Energy.ClockCutoffEnergy
 public import DifferentialGeometry.Analysis.Parabolic.Energy.ClockSupportEstimate
 public import DifferentialGeometry.Analysis.Parabolic.Energy.Continuity
 public import DifferentialGeometry.Analysis.Parabolic.Energy.CutoffEnergy
