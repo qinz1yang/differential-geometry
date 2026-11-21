@@ -7,6 +7,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Applica
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic.FractionalPower
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.SmoothInclusion
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.Application
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleDerivative.Defs
 public import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
 public import Mathlib.Topology.Algebra.ProperAction.Basic
 import all Mathlib.Algebra.CharZero.Defs
@@ -58,17 +59,8 @@ open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Spectral
 
-def parameterTangentSection :
-    ContMDiffSection 𝓘(ℝ, ℝ) ℝ ∞ (TangentSpace 𝓘(ℝ, ℝ) : AddCircle (1 : ℝ) → Type _) where
-  toFun := parameterTangent
-  contMDiff_toFun := contMDiff_parameterTangent
-
 theorem parameterTangentSection_apply (z : AddCircle (1 : ℝ)) :
     parameterTangentSection z = parameterTangent z := rfl
-
-def parameterTangentCcTensor (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) :
-    SmoothCcTensor g 1 0 :=
-  covectorEvaluationCcTensor g parameterTangentSection
 
 theorem parameterTangentCcTensor_apply
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -100,11 +92,6 @@ open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-
-def parameterDerivativeCcTensor
-    (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    (S : SmoothCcTensor g 0 0) : SmoothCcTensor g 0 0 :=
-  operatorFieldApply g 1 0 (parameterTangentCcTensor g) (covGrad g 0 0 S)
 
 theorem scalar0_parameterDerivativeCcTensor
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -167,14 +154,6 @@ open DifferentialGeometry
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation (TensorHs)
-
-def parameterDerivativeHs
-    (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n : ℕ) :
-    TensorHs g 0 0 ((n : ℝ) + 1) →L[ℝ] TensorHs g 0 0 (n : ℝ) :=
-  (appHs g 1 0 n (parameterTangentCcTensor g)).comp
-    ((iterCovGradHs g 0 1 n).comp
-      (TensorHs.castEquiv (g := g) (r := 0) (s := 0)
-        (by norm_num : (n : ℝ) + 1 = (n : ℝ) + ((1 : ℕ) : ℝ))).toContinuousLinearEquiv.toContinuousLinearMap)
 
 theorem parameterDerivativeHs_apply_ccTensorToHs
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n : ℕ)
@@ -261,12 +240,6 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
 variable {ι : Type*}
 
-def parameterDerivativeHsPi
-    (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n : ℕ) :
-    PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n : ℝ) + 1)) →L[ℝ]
-      PiLp 2 (fun _ : ι => TensorHs g 0 0 (n : ℝ)) :=
-  ContinuousLinearMap.piLpMap 2 (fun _ => parameterDerivativeHs g n)
-
 @[simp] theorem parameterDerivativeHsPi_apply
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n : ℕ)
     (u : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n : ℝ) + 1))) (i : ι) :
@@ -288,19 +261,6 @@ theorem norm_parameterDerivativeHsPi_le [Fintype ι]
     ‖parameterDerivativeHsPi (ι := ι) g n‖ ≤ ‖parameterDerivativeHs g n‖ := by
   exact ContinuousLinearMap.norm_piLpMap_le (fun _ : ι => parameterDerivativeHs g n)
     (norm_nonneg _) (fun _ => le_rfl)
-
-def parameterSecondDerivativeHsPi
-    (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n : ℕ) :
-    PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n : ℝ) + 2)) →L[ℝ]
-      PiLp 2 (fun _ : ι => TensorHs g 0 0 (n : ℝ)) :=
-  (parameterDerivativeHsPi g n).comp
-    ((ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-      tensorHsInclusion (g := g) (r := 0) (s := 0)
-        (show (n : ℝ) + 1 ≤ ((n + 1 : ℕ) : ℝ) by norm_num))).comp
-      ((parameterDerivativeHsPi g (n + 1)).comp
-        (ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-          tensorHsInclusion (g := g) (r := 0) (s := 0)
-            (show ((n + 1 : ℕ) : ℝ) + 1 ≤ (n : ℝ) + 2 by push_cast; linarith)))))
 
 theorem parameterSecondDerivativeHsPi_apply_ccTensorToHs
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n : ℕ)
@@ -349,16 +309,6 @@ open DifferentialGeometry
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-
-def parameterSecondDerivativeHs
-    (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n : ℕ) :
-    TensorHs g 0 0 ((n : ℝ) + 2) →L[ℝ] TensorHs g 0 0 (n : ℝ) :=
-  (parameterDerivativeHs g n).comp
-    ((tensorHsInclusion (g := g) (r := 0) (s := 0)
-      (show (n : ℝ) + 1 ≤ ((n + 1 : ℕ) : ℝ) by norm_num)).comp
-      ((parameterDerivativeHs g (n + 1)).comp
-        (tensorHsInclusion (g := g) (r := 0) (s := 0)
-          (show ((n + 1 : ℕ) : ℝ) + 1 ≤ (n : ℝ) + 2 by push_cast; linarith))))
 
 theorem parameterSecondDerivativeHs_apply_ccTensorToHs
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n : ℕ)
