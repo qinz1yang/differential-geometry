@@ -8317,7 +8317,6 @@ public import DifferentialGeometry.Geometry.Comparison.ConvexTangentCone
 public import DifferentialGeometry.Geometry.Comparison.ConvexTangentSpace
 public import DifferentialGeometry.Geometry.Comparison.Convexity.Balls
 public import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
-public import DifferentialGeometry.Geometry.Comparison.CradleComparison
 public import DifferentialGeometry.Geometry.Comparison.CradleEnlargementThreeFifths
 public import DifferentialGeometry.Geometry.Comparison.CradleSequence
 public import DifferentialGeometry.Geometry.Comparison.CradleSideLimit
@@ -8599,7 +8598,6 @@ public import DifferentialGeometry.Geometry.Comparison.FreezeScale
 public import DifferentialGeometry.Geometry.Comparison.Geodesic.DistanceBound
 public import DifferentialGeometry.Geometry.Comparison.GeodesicAngle
 public import DifferentialGeometry.Geometry.Comparison.GeodesicAngle.Defs
-public import DifferentialGeometry.Geometry.Comparison.GeometricCradleStep
 public import DifferentialGeometry.Geometry.Comparison.GeometricLimitNoncollapsing
 public import DifferentialGeometry.Geometry.Comparison.GermAngle
 public import DifferentialGeometry.Geometry.Comparison.GermAngleTriangle
@@ -8703,7 +8701,6 @@ public import DifferentialGeometry.Geometry.Comparison.ModelAngleMonotone
 public import DifferentialGeometry.Geometry.Comparison.ModelAngleStability
 public import DifferentialGeometry.Geometry.Comparison.ModelHalfAngleSine
 public import DifferentialGeometry.Geometry.Comparison.ModelSide
-public import DifferentialGeometry.Geometry.Comparison.ModelSideExtension
 public import DifferentialGeometry.Geometry.Comparison.ModelSideOrder
 public import DifferentialGeometry.Geometry.Comparison.ModelSideStability
 public import DifferentialGeometry.Geometry.Comparison.MultipleEndsSplitting
