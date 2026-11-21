@@ -141,9 +141,6 @@ def cuspWindow : TopologicalSpace.Opens CuspHalfSpace :=
   ⟨{p | p.2.val 0 < 150}, isOpen_lt
     (contMDiff_halfSpaceOneCoordinate.continuous.comp continuous_snd) continuous_const⟩
 
-local instance cuspWindowHausdorff : T2Space cuspWindow :=
-  inferInstanceAs (T2Space {p : CuspHalfSpace | p.2.val 0 < 150})
-
 private theorem lowerCollar_window_smooth :
     ContMDiffOn halfCollarModel (𝓡∂ 3) ∞ cuspTruncationCollar.{u} cuspWindow := by
   change ContMDiffOn halfCollarModel (𝓡∂ 3) ∞
