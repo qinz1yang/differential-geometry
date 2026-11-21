@@ -301,7 +301,7 @@ theorem canonicalLateCore_of_normalized_hclos :
               (fun n => (F.tower.history (ind n)).toHistory.hpin_rescale (hc n) (recordsF n)
                 (ha₀ n) (hHI n)) hscalU⟩) hrest⟩⟩
 
-theorem s15_of_normalized_hclos :
+theorem exists_normalized_persistence_constants :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
     ∃ C : ℝ, 1 ≤ C ∧ ∀ {C1 C2 : ℝ} {Ctime : ℝ≥0}, C ≤ C1 → C ≤ C2 → C.toNNReal ≤ Ctime →
