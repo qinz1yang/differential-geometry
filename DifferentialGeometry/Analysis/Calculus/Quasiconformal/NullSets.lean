@@ -242,7 +242,7 @@ theorem imageMeasure_absolutelyContinuous (ρ : Measure V) [IsAddHaarMeasure ρ]
     imageMeasure (ρ.prod volume) f ≪ ρ.prod volume := by
   obtain ⟨H, hH, hcomp⟩ := hf
   exact (Measure.absolutelyContinuous_of_le (imageMeasure_le_energy ρ f hH hcomp)).trans
-    ((energyMeasure_absolutelyContinuous (ρ.prod volume) f vertical).smul_left _)
+    ((show energyMeasure (ρ.prod volume) f vertical ≪ (ρ.prod volume) from withDensity_absolutelyContinuous (ρ.prod volume) (density f vertical)).smul_left _)
 
 theorem image_null (ρ : Measure V) [IsAddHaarMeasure ρ]
     (f : (V × ℝ) ≃ₜ (V × ℝ)) (hf : HasGlobalDistortion f)

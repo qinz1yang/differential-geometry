@@ -67,11 +67,6 @@ theorem measurable_density (f : E → E) (v : E) : Measurable (density f v) :=
 def energyMeasure (μ : Measure E) (f : E → E) (v : E) : Measure E :=
   μ.withDensity (density f v)
 
-omit [FiniteDimensional ℝ E] [BorelSpace E] [Nontrivial E] in
-theorem energyMeasure_absolutelyContinuous (μ : Measure E) (f : E → E) (v : E) :
-    energyMeasure μ f v ≪ μ :=
-  withDensity_absolutelyContinuous μ (density f v)
-
 theorem energyMeasure_le_imageMeasure (μ : Measure E) [IsAddHaarMeasure μ]
     (f : E ≃ₜ E) {H : ℝ} (hH : 0 < H)
     (hf : ∀ x y z : E, dist y x ≤ dist z x →
