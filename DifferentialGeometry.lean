@@ -21918,7 +21918,6 @@ public import DifferentialGeometry.Topology.ClosedCover
 public import DifferentialGeometry.Topology.ClosedUnion
 public import DifferentialGeometry.Topology.Closure
 public import DifferentialGeometry.Topology.ClosureSupremum
-public import DifferentialGeometry.Topology.Cobordism.Filling.AcyclicFilling
 public import DifferentialGeometry.Topology.Cobordism.Filling.HomotopySpherePuncture
 public import DifferentialGeometry.Topology.Cobordism.Filling.RoundedFilling
 public import DifferentialGeometry.Topology.Cobordism.HCobordism
