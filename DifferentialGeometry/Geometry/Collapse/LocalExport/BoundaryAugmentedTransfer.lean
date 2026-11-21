@@ -63,13 +63,6 @@ theorem augDeriv_injective (Pc : BlockSpace (fun _ : ι => ℝ²) →L[ℝ] E)
     _ = R (augDeriv Tint Tb w) := by rw [h]
     _ = w := hleft w
 
-theorem finrank_range_augDeriv
-    (Pc : BlockSpace (fun _ : ι => ℝ²) →L[ℝ] E) (Tint : E →L[ℝ] BlockSpace (fun _ : ι => ℝ²))
-    (hPc : ∀ v, Pc (Tint v) = v) (Tb : κ → E →L[ℝ] ℝ × ℝ) :
-    Module.finrank ℝ (LinearMap.range (augDeriv Tint Tb :
-      E →ₗ[ℝ] BlockSpace (fun _ : ι ⊕ κ => ℝ²))) = Module.finrank ℝ E :=
-  LinearMap.finrank_range_of_inj (augDeriv_injective Pc Tint hPc Tb)
-
 end Own
 
 section Restrict
@@ -165,7 +158,7 @@ theorem augmented_plane_dimension
         augmentedModel Φint J Φb) z : E →ₗ[ℝ] BlockSpace (fun _ : ι ⊕ κ => ℝ²)),
       blockRestrict (s.disjSum Finset.univ) w = w := by
   rw [fderiv_augmented_pruned Kint hint hb]
-  refine ⟨finrank_range_augDeriv Pc _ (leftInverse_fderiv Pc hPc hint) _, ?_⟩
+  refine ⟨LinearMap.finrank_range_of_inj (augDeriv_injective Pc _ (leftInverse_fderiv Pc hPc hint) _), ?_⟩
   rintro _ ⟨v, rfl⟩
   have hfix : ∀ v, blockRestrict s (fderiv ℝ (Kint ∘ Φint) z v) =
       fderiv ℝ (Kint ∘ Φint) z v := fun v => by
