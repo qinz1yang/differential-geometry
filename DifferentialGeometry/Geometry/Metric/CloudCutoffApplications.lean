@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import DifferentialGeometry.Analysis.Calculus.Cutoff.UniformAxisCutoffApplications
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.UniformAxisCutoff
 public import DifferentialGeometry.Geometry.Metric.CloudCutoffSequence
 
 @[expose] public section

@@ -199,7 +199,6 @@ public import DifferentialGeometry.Analysis.Calculus.Cutoff.BlockSlot
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.BoundaryBlockModel
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.BoundaryBlockProfile
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.BufferedEdgeCutoff
-public import DifferentialGeometry.Analysis.Calculus.Cutoff.BufferedEdgeCutoffApplications
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.RadialBump
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.Smooth
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
@@ -235,7 +234,6 @@ public import DifferentialGeometry.Analysis.Calculus.Cutoff.SmoothTransition
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.SmoothTransitionProfile
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.SymmetricCutoff
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.UniformAxisCutoff
-public import DifferentialGeometry.Analysis.Calculus.Cutoff.UniformAxisCutoffApplications
 public import DifferentialGeometry.Analysis.Calculus.CutoffAdjustment
 public import DifferentialGeometry.Analysis.Calculus.CutoffExtension
 public import DifferentialGeometry.Analysis.Calculus.CutoffIntegral
@@ -349,7 +347,6 @@ public import DifferentialGeometry.Analysis.Calculus.DyadicSmoothing
 public import DifferentialGeometry.Analysis.Calculus.DyadicVelocity
 public import DifferentialGeometry.Analysis.Calculus.DyadicWindow
 public import DifferentialGeometry.Analysis.Calculus.EdgeLineSection
-public import DifferentialGeometry.Analysis.Calculus.EdgeLineSectionApplications
 public import DifferentialGeometry.Analysis.Calculus.EndpointDerivative
 public import DifferentialGeometry.Analysis.Calculus.EnergyAbsorption
 public import DifferentialGeometry.Analysis.Calculus.EscapeRadius
