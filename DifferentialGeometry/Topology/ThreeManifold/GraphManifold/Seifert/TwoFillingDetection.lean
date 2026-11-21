@@ -1848,10 +1848,6 @@ theorem twoFillingDetection_of_fillingCount_eq_two (B : SeifertBlock W d)
   · exact Prod.ext (by simpa using congrArg Prod.fst hxy) (by simpa using congrArg Prod.snd hxy)
   · rw [hΦ, twoFillingPort_inv]
 
-theorem isGoodBlock_of_twistedIBundle (B : TwistedIBundle W) : B.IsGoodBlock :=
-  B.isGoodBlock_of_twoFillingDetection
-    (B.twoFillingDetection_of_fillingCount_eq_two rfl not_isSolidTorus_twistedIBundleData)
-
 end SeifertBlock
 
 theorem filledBlockGoodness : FilledBlockGoodness.{u} := by

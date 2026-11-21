@@ -681,7 +681,7 @@ section GlueInstances
 
 variable {F : CircleFibration C U} {V₁ V₂ : TopologicalSpace.Opens F.base.Carrier}
 
-theorem FibreCoordinate.glue_of_isSimplyConnected (τ₁ : FibreCoordinate F V₁)
+private theorem FibreCoordinate.glue_of_isSimplyConnected (τ₁ : FibreCoordinate F V₁)
     (τ₂ : FibreCoordinate F V₂)
     (o : ManifoldOrientation (SurfaceModel.model F.base.kind) F.base.Carrier 2)
     (h₁ : τ₁.IsPositive (o.restrictOpen V₁)) (h₂ : τ₂.IsPositive (o.restrictOpen V₂))

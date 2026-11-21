@@ -1076,14 +1076,6 @@ theorem injective_torusInPrime_of_not_isSeparating (i : Fin T.pairing.count)
   rw [T.toTorusDecomposition_torusInPrime_eq i]
   exact T.injective_seamTorus_of_not_isSeparating i h t₀ hl hr x
 
-theorem incompressible_toTorusDecomposition_of_seamInjective
-    (h : ∀ i, T.SeamInjective i (1, 1)) :
-    T.toTorusDecomposition.reconstructionAtlas.Incompressible
-      T.toTorusDecomposition.reconstruction := by
-  intro i x
-  rw [T.toTorusDecomposition_torusInPrime_eq i]
-  exact T.injective_seamTorus_of_seamInjective i (1, 1) (h i) x
-
 end Closed
 
 end TorusPresentation

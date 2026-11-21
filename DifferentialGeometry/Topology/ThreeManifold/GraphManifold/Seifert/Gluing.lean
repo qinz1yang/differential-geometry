@@ -399,13 +399,6 @@ theorem injective_torusInPrime (i : Fin T.pairing.count) (h : T.IsSeparating i) 
   rw [T.toTorusDecomposition_torusInPrime_eq i]
   exact T.injective_seamTorus i h t₀ hl hr x
 
-theorem incompressible_toTorusDecomposition (hsep : ∀ i, T.IsSeparating i)
-    (hl : ∀ i, Function.Injective (FundamentalGroup.map (T.seamTorusToLeft i) (1, 1)))
-    (hr : ∀ i, Function.Injective (FundamentalGroup.map (T.seamTorusToRight i) (1, 1))) :
-    T.toTorusDecomposition.reconstructionAtlas.Incompressible
-      T.toTorusDecomposition.reconstruction :=
-  fun i x => T.injective_torusInPrime i (hsep i) (1, 1) (hl i) (hr i) x
-
 end Closed
 
 end TorusPresentation

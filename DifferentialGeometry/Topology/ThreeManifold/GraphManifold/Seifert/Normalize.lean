@@ -184,9 +184,6 @@ theorem elementarizeClosed_of_elementarizeOnSubCollar (h : ElementarizeOnSubColl
   obtain ⟨E, -⟩ := h _ G
   exact ⟨E⟩
 
-theorem elementarizeClosed_of_elementarize (h : Elementarize.{u}) : ElementarizeClosed.{u} :=
-  elementarizeClosed_of_elementarizeOnSubCollar (elementarizeOnSubCollar_of_elementarize h)
-
 theorem seifertRefinement_of_elementarizeClosed_of_progress (hE : ElementarizeClosed.{u})
     (hP : Progress.{u}) : SeifertRefinement.{u} := by
   suffices h : ∀ n, ∀ (Q : ConnectedClosedOrientedManifold.{u} 3)
@@ -214,19 +211,5 @@ theorem seifertRefinement_of_elementarizeClosed_of_progress (hE : ElementarizeCl
       obtain ⟨g⟩ := nonempty_orientedDiffeomorph_connectedSum_of_orientedDiffeomorph eA eB
       exact ⟨LA ++ LB, fun R hR => (List.mem_append.mp hR).elim (hLA R) (hLB R),
         ⟨(f.trans g).trans e⟩⟩
-
-theorem seifertRefinement_of_elementarizeOnSubCollar_of_progress
-    (hE : ElementarizeOnSubCollar.{u}) (hP : Progress.{u}) : SeifertRefinement.{u} :=
-  seifertRefinement_of_elementarizeClosed_of_progress
-    (elementarizeClosed_of_elementarizeOnSubCollar hE) hP
-
-theorem seifertRefinement_of_elementarize_of_progress (hE : Elementarize.{u})
-    (hP : Progress.{u}) : SeifertRefinement.{u} :=
-  seifertRefinement_of_elementarizeClosed_of_progress (elementarizeClosed_of_elementarize hE) hP
-
-theorem seifertRefinement_of_elementarizeClosed_of_moves (hE : ElementarizeClosed.{u})
-    (hM : MoveMerge.{u}) (hS : MoveSplit.{u}) (hA : MoveAbsorb.{u}) (hT : MoveTerminal.{u}) :
-    SeifertRefinement.{u} :=
-  seifertRefinement_of_elementarizeClosed_of_progress hE (progress_of_moves hM hS hA hT)
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert

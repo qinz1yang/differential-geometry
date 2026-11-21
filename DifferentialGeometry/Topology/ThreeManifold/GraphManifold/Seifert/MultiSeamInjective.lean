@@ -730,7 +730,7 @@ theorem injective_levelNeg_of_univ (h : G.SeamLevelsInj Finset.univ) (k : Fin G.
     (t : Torus) : Function.Injective (FundamentalGroup.map (G.levelNeg k) t) := by
   exact (h k).1.injective_of_eq_univ G.cutOpen_univ t
 
-theorem injective_seamTorus_of_levelNeg (k : Fin G.pairing.count)
+private theorem injective_seamTorus_of_levelNeg (k : Fin G.pairing.count)
     (h : ∀ t, Function.Injective (FundamentalGroup.map (G.levelNeg k) t)) (t : Torus) :
     Function.Injective (FundamentalGroup.map (G.seamTorus k) t) := by
   have hV : PathConnectedSpace ↑(G.seamCollar k) :=

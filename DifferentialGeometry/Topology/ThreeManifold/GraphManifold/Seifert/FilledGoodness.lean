@@ -212,13 +212,6 @@ theorem rightRegionRetraction_seamTorus
   rw [ContinuousMap.comp_apply, hx, hf]
   exact Subtype.ext (G.rightPortTorus_apply j _).symm
 
-theorem regionEquivPiece_of_connectedSpace [ConnectedSpace W.Carrier] (hc : G.pairing.count = 1)
-    (hLR : G.leftPiece j ≠ G.rightPiece j) : G.RegionEquivPiece j := by
-  obtain ⟨f, hf, hfx⟩ := G.exists_leftRegionRetraction j hc hLR
-  obtain ⟨g, hg, hgx⟩ := G.exists_rightRegionRetraction j hc hLR
-  exact ⟨⟨f, hf, G.leftRegionRetraction_seamTorus j hfx⟩,
-    ⟨g, hg, G.rightRegionRetraction_seamTorus j hgx⟩⟩
-
 theorem exists_seamHom [ConnectedSpace W.Carrier] (h : G.IsSeparating j) (t : Torus)
     {A : Type*} [Monoid A]
     (fL : FundamentalGroup (G.leftRegion j) (G.seamTorusToLeft j t) →* A)
@@ -405,26 +398,7 @@ theorem connectedSpace_of_fillingCount_eq_one (B : SeifertBlock W d)
     rcases B.piece.symm i with _ | m'
     · exact Or.inr rfl
     · exact Or.inl (congrArg (fun n => B.piece (some n)) (Fin.ext (by omega)))
-  have himage : ∀ i, IsConnected (G.pieceImage i) := fun i =>
-    (isConnected_iff_connectedSpace.mpr (G.components.connected i)).image _
-      G.continuous_cutMap.continuousOn
-  have hI : (G.pieceImage (G.leftPiece j) ∩ G.pieceImage (G.rightPiece j)).Nonempty :=
-    ⟨G.seamTorus j torusBase,
-      ⟨_, G.left_owned j (G.pairing.leftParam j _).2, (G.seamTorus_eq_cutMap j _).symm⟩,
-      ⟨_, G.right_owned j (G.pairing.rightParam j _).2, (G.seamTorus_eq_cutMap_right j _).symm⟩⟩
-  have hU : G.pieceImage (G.leftPiece j) ∪ G.pieceImage (G.rightPiece j) = univ := by
-    refine eq_univ_of_forall fun w => ?_
-    obtain ⟨x, rfl⟩ := G.surjective_cutMap w
-    obtain ⟨i, hi⟩ := mem_iUnion.1 (G.components.covers.symm ▸ mem_univ x)
-    rcases hcover i with rfl | rfl
-    · exact Or.inl ⟨x, hi, rfl⟩
-    · exact Or.inr ⟨x, hi, rfl⟩
-  have hL : ConnectedSpace ↥(G.pieceImage (G.leftPiece j)) :=
-    isConnected_iff_connectedSpace.mp (himage _)
-  have hR : ConnectedSpace ↥(G.pieceImage (G.rightPiece j)) :=
-    isConnected_iff_connectedSpace.mp (himage _)
-  exact @connectedSpace_of_union_of_connected _ _ _ _ _ _ hL hR Subtype.val Subtype.val
-    continuous_subtype_val continuous_subtype_val (by simpa using hU) (by simpa using hI)
+  exact G.connectedSpace_of_forall_piece j hcover
 
 theorem isGoodBlock_of_fillingCount_eq_one (B : SeifertBlock W d) (hd : d.fillingCount = 1)
     (ΘS : C(B.presentation.components.piece (B.piece (some ⟨0, by omega⟩)), Torus))
