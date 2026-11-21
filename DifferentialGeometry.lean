@@ -26958,6 +26958,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.MarkedBr
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.MoiseChainPL
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.NormalBasepoint
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.NormalCell
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.NormalCell.Defs
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.NormalCellProperness
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.NormalSystemWitness
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.OrientableDoubleCoverReduction
