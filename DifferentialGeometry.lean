@@ -21465,6 +21465,7 @@ public import DifferentialGeometry.Geometry.Operator.Hessian
 public import DifferentialGeometry.Geometry.Operator.Hessian.Basic
 public import DifferentialGeometry.Geometry.Operator.Hessian.ChartInvariance
 public import DifferentialGeometry.Geometry.Operator.Hessian.Collar
+public import DifferentialGeometry.Geometry.Operator.Hessian.Defs
 public import DifferentialGeometry.Geometry.Operator.Hessian.Energy
 public import DifferentialGeometry.Geometry.Operator.Hessian.IteratedCovariantDerivative
 public import DifferentialGeometry.Geometry.Operator.Hessian.Linearity
