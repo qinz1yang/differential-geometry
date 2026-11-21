@@ -26457,6 +26457,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.HeightFreeSlab
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightGermTransport
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightHalfDisk
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightIndex
+public import DifferentialGeometry.Topology.PiecewiseLinear.HeightIndex.Defs
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightIndexComparison
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightIndexReduction
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightLevelLink
