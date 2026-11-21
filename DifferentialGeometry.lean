@@ -16946,7 +16946,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Disc
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedSpatialClassification
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedSphericalModelOrientation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedTwoBall
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EmbeddedCoreExtinctionTower
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EmptyHistory
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventAction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventBridge
