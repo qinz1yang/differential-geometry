@@ -23,16 +23,11 @@ open scoped _root_.Manifold ContDiff _root_.Topology _root_.Bundle BigOperators
 
 section ScalarMonotonicity
 
-private theorem div_le_div_right_of_nonneg {u v c : Real} (h : u ≤ v) (hc : 0 ≤ c) :
-    u / c ≤ v / c := by
-  rw [div_eq_mul_inv, div_eq_mul_inv]
-  exact mul_le_mul_of_nonneg_right h (inv_nonneg.mpr hc)
-
 private theorem max_div_right_of_pos {a b c : Real} (hc : 0 < c) :
     max a b / c = max (a / c) (b / c) := by
   rcases le_total a b with h | h
-  · rw [max_eq_right h, max_eq_right (div_le_div_right_of_nonneg h hc.le)]
-  · rw [max_eq_left h, max_eq_left (div_le_div_right_of_nonneg h hc.le)]
+  · rw [max_eq_right h, max_eq_right (div_le_div_of_nonneg_right h hc.le)]
+  · rw [max_eq_left h, max_eq_left (div_le_div_of_nonneg_right h hc.le)]
 
 private theorem max_mul_right_of_nonneg {u v k : Real} (hk : 0 ≤ k) :
     max (u * k) (v * k) = max u v * k := by
@@ -124,11 +119,11 @@ private theorem shiFirstDerivativeLocalBound_mono (d : ℕ) {a : Real} (ha : 32 
     div_nonneg hcn (Real.sqrt_nonneg _)
   have hcoup : shiFirstDerivativeCoupling a cn ≤ shiFirstDerivativeCoupling a cn' := by
     unfold shiFirstDerivativeCoupling
-    exact div_le_div_right_of_nonneg hcncn (Real.sqrt_nonneg _)
+    exact div_le_div_of_nonneg_right hcncn (Real.sqrt_nonneg _)
   have hb := bernsteinSelfCoupledBound_mono (shiFirstTimeCoeff_pos ha)
     (shiFirstTimeConst_mono d a hT hTT) hT hTT hD hDD hcoup0 hcoup hA hAA hB hBB
   unfold shiFirstDerivativeLocalBound
-  exact Real.sqrt_le_sqrt (div_le_div_right_of_nonneg hb hapos.le)
+  exact Real.sqrt_le_sqrt (div_le_div_of_nonneg_right hb hapos.le)
 
 theorem shiLocalFirstDerivativeConst_mono (d : ℕ) {T T' R Clap Clap' Cconn Cconn' : Real}
     (hR : 0 < R) (hT : 0 ≤ T) (hTT : T ≤ T') (hClap : 0 ≤ Clap) (hClapClap : Clap ≤ Clap')
