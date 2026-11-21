@@ -1124,7 +1124,6 @@ public import DifferentialGeometry.Analysis.Complex.RiemannMapping.InverseBounda
 public import DifferentialGeometry.Analysis.Complex.RiemannMapping.LipschitzExtension
 public import DifferentialGeometry.Analysis.Complex.RiemannMapping.Onto
 public import DifferentialGeometry.Analysis.Complex.Smooth
-public import DifferentialGeometry.Analysis.Complex.SmoothImageCircle
 public import DifferentialGeometry.Analysis.Complex.SmoothMul
 public import DifferentialGeometry.Analysis.Complex.SquareRoot
 public import DifferentialGeometry.Analysis.Complex.StereographicRotation
