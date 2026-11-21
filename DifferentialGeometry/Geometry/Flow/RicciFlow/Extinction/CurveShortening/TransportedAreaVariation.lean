@@ -168,11 +168,6 @@ variable [SigmaCompactSpace Q] [Nonempty Q]
   {F : SolutionFamily (I := 𝓘(ℝ, E)) (M := Q)} {t : ℝ}
 
 omit [T2Space Q] [CompactSpace Q] [SigmaCompactSpace Q] [Nonempty Q] in
-theorem scalarMinimum_le_scalar (hbdd : BddBelow (Set.range (F.scalar t))) (x : Q) :
-    CurveShortening.scalarMinimum F t ≤ F.scalar t x :=
-  csInf_le hbdd (Set.mem_range_self x)
-
-omit [T2Space Q] [CompactSpace Q] [SigmaCompactSpace Q] [Nonempty Q] in
 theorem scalarMinimum_mul_diskArea_le_integral_scalar_mul
     (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := Q))
     (hbdd : BddBelow (Set.range (F.scalar t)))
@@ -199,8 +194,9 @@ theorem scalarMinimum_mul_diskArea_le_integral_scalar_mul
         metricScalarAt (I := 𝓘(ℝ, E)) (F.metric t) (u.map ⟨z, hz⟩) *
           u.conformalFactor (F.metric t) ⟨z, hz⟩ from dite_eq_left hz]
     exact mul_le_mul_of_nonneg_right
-      (by simpa only [SolutionFamily.scalar] using
-        scalarMinimum_le_scalar (F := F) hbdd (u.map ⟨z, hz⟩))
+      (show CurveShortening.scalarMinimum F t ≤ F.scalar t (u.map ⟨z, hz⟩) from by
+        simpa only [CurveShortening.scalarMinimum] using
+          csInf_le hbdd (Set.mem_range_self (u.map ⟨z, hz⟩)))
       (SmoothDisk.conformalFactor_nonneg u (F.metric t) ⟨z, hz⟩)
   have h2 : IntegrableOn (fun z => CurveShortening.scalarMinimum F t *
       DifferentialGeometry.Geometry.Measure.diskExtension (u.conformalFactor (F.metric t)) z) (Metric.closedBall (0 : ℂ) 1) :=
