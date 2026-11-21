@@ -8700,11 +8700,9 @@ public import DifferentialGeometry.Geometry.Comparison.LineTranslation
 public import DifferentialGeometry.Geometry.Comparison.LinearDimensionIdentity
 public import DifferentialGeometry.Geometry.Comparison.LocalChartCovering
 public import DifferentialGeometry.Geometry.Comparison.LocalDenseEuclideanTangents
-public import DifferentialGeometry.Geometry.Comparison.LocalDimensionPropagation
 public import DifferentialGeometry.Geometry.Comparison.LocalDistanceComparison
 public import DifferentialGeometry.Geometry.Comparison.LocalEuclideanStrut
 public import DifferentialGeometry.Geometry.Comparison.LocalGeodesicDirections
-public import DifferentialGeometry.Geometry.Comparison.LocalIntegerDimension
 public import DifferentialGeometry.Geometry.Comparison.LocalPairedQualities
 public import DifferentialGeometry.Geometry.Comparison.LocalSphericalDirections
 public import DifferentialGeometry.Geometry.Comparison.LocalUniformStrutCharts
@@ -8732,7 +8730,6 @@ public import DifferentialGeometry.Geometry.Comparison.ModelSideExtension
 public import DifferentialGeometry.Geometry.Comparison.ModelSideOrder
 public import DifferentialGeometry.Geometry.Comparison.ModelSideStability
 public import DifferentialGeometry.Geometry.Comparison.MultipleEndsSplitting
-public import DifferentialGeometry.Geometry.Comparison.NearbyIntegerDimension
 public import DifferentialGeometry.Geometry.Comparison.NearbyPairedChart
 public import DifferentialGeometry.Geometry.Comparison.Noncollapse.Pointed
 public import DifferentialGeometry.Geometry.Comparison.NoncollapsedAlmostEuclideanSubball
