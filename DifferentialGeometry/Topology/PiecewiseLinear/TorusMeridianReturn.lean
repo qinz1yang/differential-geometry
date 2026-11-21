@@ -5,13 +5,220 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
+public import Mathlib.Topology.Covering.AddCircle
 public import Mathlib.Topology.DiscreteSubset
 public import DifferentialGeometry.Topology.Connected.MarkedExcursion
 public import DifferentialGeometry.Topology.LoopSpace.PrimitiveCircleLift
-public import DifferentialGeometry.Topology.PiecewiseLinear.CircleLiftArc
-public import DifferentialGeometry.Topology.PiecewiseLinear.CurveCrossingLiftExtrema
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcSplit
+public import DifferentialGeometry.Topology.PiecewiseLinear.CurveCrossingExtrema
 
 @[expose] public section
+
+section
+
+open Set
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+theorem IsPLSphere.exists_isPLHomeomorphOn_Icc_image_circleInterval
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {J : Set E} (hJ : IsPLSphere 1 J) (e : loopCircle ≃ₜ J)
+    {a b : ℝ} (hab : a < b) (hba : b < a + 1) :
+    ∃ γ : ℝ → E,
+      IsPLHomeomorphOn γ (Icc 0 1) ((fun t : ℝ => (e (t : loopCircle) : E)) '' Icc a b) ∧
+      γ 0 = e (a : loopCircle) ∧ γ 1 = e (b : loopCircle) := by
+  let g : ℝ → E := fun t => e (t : loopCircle)
+  have hg : Continuous g :=
+    continuous_subtype_val.comp (e.continuous.comp (AddCircle.continuous_mk' 1))
+  have hinj : InjOn g (Ico a (a + 1)) := by
+    intro s hs t ht hst
+    exact (AddCircle.coe_eq_coe_iff_of_mem_Ico hs ht).mp
+      (e.injective (Subtype.ext hst))
+  have hperiod : g (a + 1) = g a := by
+    change (e ((a + 1 : ℝ) : loopCircle) : E) = (e (a : loopCircle) : E)
+    rw [AddCircle.coe_add_period]
+  have hpq : g a ≠ g b := by
+    intro h
+    exact hab.ne (hinj ⟨le_rfl, by linarith⟩ ⟨hab.le, hba⟩ h)
+  have hunion : g '' Icc a b ∪ g '' Icc b (a + 1) = J := by
+    apply Subset.antisymm
+    · rintro _ (⟨t, -, rfl⟩ | ⟨t, -, rfl⟩) <;> exact (e _).property
+    · intro y hy
+      have hmem : e.symm ⟨y, hy⟩ ∈
+          ((↑) : ℝ → loopCircle) '' Ico a (a + 1) := by
+        rw [AddCircle.coe_image_Ico_eq]
+        exact mem_univ _
+      obtain ⟨t, ht, he⟩ := hmem
+      have hgt : g t = y := by
+        change (e (t : loopCircle) : E) = y
+        rw [he, e.apply_symm_apply]
+      by_cases htb : t ≤ b
+      · exact Or.inl ⟨t, ⟨ht.1, htb⟩, hgt⟩
+      · exact Or.inr ⟨t, ⟨(not_le.mp htb).le, ht.2.le⟩, hgt⟩
+  have hinter : g '' Icc a b ∩ g '' Icc b (a + 1) = {g a, g b} := by
+    apply Subset.antisymm
+    · rintro y ⟨⟨s, hs, rfl⟩, ⟨t, ht, hts⟩⟩
+      by_cases hta : t = a + 1
+      · rw [hta, hperiod] at hts
+        exact mem_insert_iff.mpr (Or.inl hts.symm)
+      · have hst : s = t := hinj ⟨hs.1, hs.2.trans_lt hba⟩
+          ⟨hab.le.trans ht.1, lt_of_le_of_ne ht.2 hta⟩ hts.symm
+        have hsb : s = b := le_antisymm hs.2 (by simpa only [hst] using ht.1)
+        rw [hsb]
+        exact mem_insert_of_mem _ rfl
+    · intro y hy
+      rcases mem_insert_iff.mp hy with hy | hy
+      · subst y
+        exact ⟨⟨a, ⟨le_rfl, hab.le⟩, rfl⟩,
+          ⟨a + 1, ⟨hba.le, le_rfl⟩, hperiod⟩⟩
+      · have hy' : y = g b := mem_singleton_iff.mp hy
+        subst y
+        exact ⟨⟨b, ⟨hab.le, le_rfl⟩, rfl⟩, ⟨b, ⟨le_rfl, hba.le⟩, rfl⟩⟩
+  have hleft : (g '' Icc a b \ {g a, g b}).Nonempty := by
+    let c := (a + b) / 2
+    have hac : a < c := by dsimp [c]; linarith
+    have hcb : c < b := by dsimp [c]; linarith
+    refine ⟨g c, ⟨⟨c, ⟨hac.le, hcb.le⟩, rfl⟩, ?_⟩⟩
+    intro hc
+    rcases mem_insert_iff.mp hc with hc | hc
+    · exact hac.ne' (hinj ⟨hac.le, hcb.trans hba⟩ ⟨le_rfl, by linarith⟩ hc)
+    · exact hcb.ne (hinj ⟨hac.le, hcb.trans hba⟩ ⟨hab.le, hba⟩
+        (mem_singleton_iff.mp hc))
+  have hright : (g '' Icc b (a + 1) \ {g a, g b}).Nonempty := by
+    let c := (b + (a + 1)) / 2
+    have hbc : b < c := by dsimp [c]; linarith
+    have hca : c < a + 1 := by dsimp [c]; linarith
+    have hac : a < c := hab.trans hbc
+    refine ⟨g c, ⟨⟨c, ⟨hbc.le, hca.le⟩, rfl⟩, ?_⟩⟩
+    intro hc
+    rcases mem_insert_iff.mp hc with hc | hc
+    · exact hac.ne' (hinj ⟨hac.le, hca⟩ ⟨le_rfl, by linarith⟩ hc)
+    · exact hbc.ne' (hinj ⟨hac.le, hca⟩ ⟨hab.le, hba⟩
+        (mem_singleton_iff.mp hc))
+  exact hJ.exists_isPLHomeomorphOn_Icc_of_union_eq_of_inter_eq_pair
+    (isCompact_Icc.image hg).isClosed (isCompact_Icc.image hg).isClosed
+    hunion hpq hinter hleft hright
+
+end DifferentialGeometry.Topology.PiecewiseLinear
+
+end
+
+section
+
+open Set Topology Filter
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+
+theorem HasPLCurveCrossingOnAt.not_isLocalExtr_lift
+    {S A B : Set E} {Y : Type*} [TopologicalSpace Y] {p : ℝ → A} {t : ℝ}
+    (hc : HasPLCurveCrossingOnAt S A B (p t)) (hAS : A ⊆ S)
+    (ρ : S → Y) (hρ : Continuous ρ) (hρopen : IsOpenMap ρ)
+    (hp : IsLocalHomeomorph p) (q : ℝ → Y) (hq : IsLocalHomeomorph q)
+    (F : ℝ → ℝ) (hF : Continuous F)
+    (hlift : ∀ u, ρ ⟨p u, hAS (p u).property⟩ = q (F u))
+    (hB : ∀ y : S, ρ y = q (F t) ↔ (y : E) ∈ B) : ¬ IsLocalExtr F t := by
+  classical
+  let L := hq.localInverseAt (F t)
+  let x : S := ⟨p t, hAS (p t).property⟩
+  let f : E → ℝ := Function.extend Subtype.val (fun y : S => L (ρ y)) (fun _ => 0)
+  have hfeq (y : S) : f y = L (ρ y) :=
+    Subtype.val_injective.extend_apply _ _ y
+  have hxρ : ρ x = q (F t) := hlift t
+  have hxL : ρ x ∈ L.source := by
+    rw [hxρ]
+    exact hq.apply_self_mem_localInverseAt_source
+  have hxval : f x = F t := by
+    rw [hfeq, hxρ]
+    exact hq.localInverseAt_apply_self
+  have hO : IsOpen (ρ ⁻¹' L.source) := L.open_source.preimage hρ
+  obtain ⟨U, hU, hUeq⟩ := isOpen_induced_iff.mp hO
+  have hUS : ∀ y : S, (y : E) ∈ U ↔ ρ y ∈ L.source := by
+    intro y
+    exact Set.ext_iff.mp hUeq y
+  have hxU : (x : E) ∈ U := (hUS x).mpr hxL
+  have hf : ContinuousOn f (S ∩ U) := by
+    apply continuousOn_iff_continuous_domRestrict.mpr
+    have hi : Continuous (fun y : (S ∩ U : Set E) => (⟨y, y.property.1⟩ : S)) :=
+      continuous_subtype_val.subtype_mk _
+    have hρi := hρ.comp hi
+    have hLi := L.continuousOn.comp_continuous hρi
+      (fun y => (hUS ⟨y, y.property.1⟩).mp y.property.2)
+    convert hLi using 1
+    ext y
+    exact hfeq ⟨y, y.property.1⟩
+  have hlevel : ∀ y ∈ S ∩ U, f y = f x ↔ y ∈ B := by
+    intro y hy
+    rw [hfeq ⟨y, hy.1⟩, hxval]
+    have hyL := (hUS ⟨y, hy.1⟩).mp hy.2
+    constructor
+    · intro heq
+      apply (hB ⟨y, hy.1⟩).mp
+      have hqeq := congrArg q heq
+      rw [hq.apply_localInverseAt_of_mem hyL] at hqeq
+      exact hqeq
+    · intro hyB
+      rw [(hB ⟨y, hy.1⟩).mpr hyB]
+      exact hq.localInverseAt_apply_self
+  have hmap : Filter.map f (𝓝[S] (x : E)) = 𝓝 (f x) := by
+    rw [← map_nhds_subtype_val x, Filter.map_map]
+    have hcomp : f ∘ Subtype.val = L ∘ ρ := funext hfeq
+    rw [hcomp, ← Filter.map_map, hρopen.map_nhds_eq hρ.continuousAt,
+      L.map_nhds_eq hxL, hfeq]
+  have hnot : ¬ IsLocalExtrOn f A (x : E) :=
+    hc.not_isLocalExtrOn_of_level hU hxU hf hlevel hmap.ge
+  intro hext
+  have hagree : (fun u => f (p u)) =ᶠ[𝓝 t] F := by
+    have htarget : L.target ∈ 𝓝 (F t) :=
+      L.open_target.mem_nhds hq.self_mem_localInverseAt_target
+    filter_upwards [hF.continuousAt.preimage_mem_nhds htarget] with u hu
+    rw [hfeq ⟨p u, hAS (p u).property⟩, hlift]
+    have hright := L.right_inv hu
+    simpa only [L, hq.localInverseAt_symm] using hright
+  have hext' : IsLocalExtr (fun u => f (p u)) t :=
+    hext.congr hagree.symm
+  have hparam : Filter.map (fun u : ℝ => (p u : E)) (𝓝 t) = 𝓝[A] (x : E) := by
+    rw [← map_nhds_subtype_val (p t), ← hp.map_nhds_eq t, Filter.map_map]
+    rfl
+  apply hnot
+  rw [IsLocalExtrOn, ← hparam]
+  exact hext'
+
+theorem HasPLCurveCrossingOnAt.not_isLocalExtr_longitude_lift
+    {M Q X J : Set E} (φ : (M × Q) ≃ₜ X) (hJX : J ⊆ X)
+    (eJ : loopCircle ≃ₜ J) (eQ : loopCircle ≃ₜ Q)
+    (F : ℝ → ℝ) (hF : Continuous F)
+    (hlift : ∀ u : ℝ, eQ (F u : loopCircle) =
+      (φ.symm ⟨eJ (u : loopCircle), hJX (eJ (u : loopCircle)).property⟩).2)
+    {t : ℝ} {q : Q} (ht : eQ (F t : loopCircle) = q)
+    (hc : HasPLCurveCrossingOnAt X J
+      (Set.range (fun m : M => (φ (m, q) : E))) (eJ (t : loopCircle))) :
+    ¬ IsLocalExtr F t := by
+  let ρ : X → Q := fun y => (φ.symm y).2
+  apply hc.not_isLocalExtr_lift hJX ρ (continuous_snd.comp φ.symm.continuous)
+    (isOpenMap_snd.comp φ.symm.isOpenMap)
+    (eJ.isLocalHomeomorph.comp (AddCircle.isLocalHomeomorph_coe (1 : ℝ)))
+    (fun u : ℝ => eQ (u : loopCircle))
+    (eQ.isLocalHomeomorph.comp (AddCircle.isLocalHomeomorph_coe (1 : ℝ)))
+    F hF (fun u => (hlift u).symm)
+  intro y
+  rw [ht]
+  constructor
+  · intro hy
+    refine ⟨(φ.symm y).1, ?_⟩
+    have heq : φ ((φ.symm y).1, q) = y := by
+      rw [← hy]
+      exact φ.apply_symm_apply y
+    exact congrArg Subtype.val heq
+  · rintro ⟨m, hm⟩
+    have heq : φ (m, q) = y := Subtype.ext hm
+    have hcoord := congrArg (fun z : X => (φ.symm z).2) heq
+    simpa only [φ.symm_apply_apply] using hcoord.symm
+
+end DifferentialGeometry.Topology.PiecewiseLinear
+
+end
 
 open Set Topology
 open scoped ContinuousMap
