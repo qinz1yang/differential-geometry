@@ -10851,7 +10851,6 @@ public import DifferentialGeometry.Geometry.Fibration.CircleSlimLocalTriviality
 public import DifferentialGeometry.Geometry.Fibration.CircleSlimRatioSets
 public import DifferentialGeometry.Geometry.Fibration.CloudCores
 public import DifferentialGeometry.Geometry.Fibration.CloudLargeCover
-public import DifferentialGeometry.Geometry.Fibration.CloudLargeCoverApplications
 public import DifferentialGeometry.Geometry.Fibration.CloudPlaneCoherence
 public import DifferentialGeometry.Geometry.Fibration.CloudPlaneCoherenceApplications
 public import DifferentialGeometry.Geometry.Fibration.CloudProjectionScales
