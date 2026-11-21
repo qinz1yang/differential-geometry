@@ -34,14 +34,10 @@ theorem disjoint_componentSet_of_ne (D : ClosedOrientedManifold.{u} 3)
 
 end ClosedOrientedManifold
 
-theorem not_isEmpty_carrier_of_connectedClosedOrientedManifold
-    (M : ConnectedClosedOrientedManifold.{u} 3) : ¬ IsEmpty M.Carrier :=
-  not_isEmpty_iff.mpr inferInstance
-
 theorem not_exists_isEmpty_carrier_connectedClosedOrientedManifold :
     ¬ ∃ M : ConnectedClosedOrientedManifold.{u} 3, IsEmpty M.Carrier := by
   rintro ⟨M, hM⟩
-  exact not_isEmpty_carrier_of_connectedClosedOrientedManifold M hM
+  exact not_isEmpty_iff.mpr inferInstance hM
 
 namespace ConnectedClosedOrientedManifold
 
