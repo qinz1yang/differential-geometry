@@ -7,6 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeExtension
 public import DifferentialGeometry.Topology.PiecewiseLinear.LinkEuclidean
+public import DifferentialGeometry.Topology.PiecewiseLinear.StdSimplexCone.Defs
 
 @[expose] public section
 
@@ -19,11 +20,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 section Std
 
 variable (n : ℕ)
-
-noncomputable def stdVertices : Finset (Fin (n + 2) → ℝ) :=
-  Finset.univ.image fun i : Fin (n + 2) => (Pi.single i (1 : ℝ) : Fin (n + 2) → ℝ)
-
-noncomputable def stdCenter : Fin (n + 2) → ℝ := fun _ => ((n : ℝ) + 2)⁻¹
 
 theorem stdVertex_injective :
     Function.Injective fun i : Fin (n + 2) => (Pi.single i (1 : ℝ) : Fin (n + 2) → ℝ) := by

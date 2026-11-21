@@ -27849,6 +27849,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.StdConeLayers
 public import DifferentialGeometry.Topology.PiecewiseLinear.StdConePiecewiseAffine
 public import DifferentialGeometry.Topology.PiecewiseLinear.StdConeSector
 public import DifferentialGeometry.Topology.PiecewiseLinear.StdSimplexCone
+public import DifferentialGeometry.Topology.PiecewiseLinear.StdSimplexCone.Defs
 public import DifferentialGeometry.Topology.PiecewiseLinear.StellarSphere
 public import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexBallGluing
