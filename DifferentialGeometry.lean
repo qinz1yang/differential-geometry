@@ -2740,7 +2740,6 @@ public import DifferentialGeometry.Analysis.Integration.Measure.ParametricLevelS
 public import DifferentialGeometry.Analysis.Integration.Measure.PartitionDensity
 public import DifferentialGeometry.Analysis.Integration.Measure.PartitionOfUnity
 public import DifferentialGeometry.Analysis.Integration.Measure.PartitionOfUnity.Localization
-public import DifferentialGeometry.Analysis.Integration.Measure.Polar.Complex
 public import DifferentialGeometry.Analysis.Integration.Measure.Polar.Evaluation
 public import DifferentialGeometry.Analysis.Integration.Measure.Polar.NullSets
 public import DifferentialGeometry.Analysis.Integration.Measure.PolarComparison
