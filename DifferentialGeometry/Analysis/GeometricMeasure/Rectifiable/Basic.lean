@@ -11,6 +11,7 @@ public import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
 public import Mathlib.MeasureTheory.Measure.Support
 public import Mathlib.Geometry.Euclidean.Volume.Measure
 public import DifferentialGeometry.Analysis.GeometricMeasure.Lipschitz.Basic
+public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.Defs
 
 @[expose] public section
 
@@ -22,15 +23,6 @@ namespace DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable
 universe u
 
 variable {E : Type u}
-
-def CountablyRectifiable
-    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-    [MeasurableSpace E] [BorelSpace E]
-    (n : ℕ) (M : Set E) : Prop :=
-  ∃ M₀ : Set E, μHE[n] M₀ = 0 ∧
-    ∃ F : ℕ → EuclideanSpace ℝ (Fin n) → E,
-      (∀ j, ∃ K : ℝ≥0, LipschitzWith K (F j)) ∧
-        M ⊆ M₀ ∪ ⋃ j, range (F j)
 
 theorem countablyRectifiable_of_measure_zero
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -77,21 +69,6 @@ theorem countablyRectifiable_iUnion
     · obtain ⟨j, hj⟩ := mem_iUnion.mp himage
       refine Or.inr (mem_iUnion.2 ⟨Nat.pair i j, ?_⟩)
       simpa only [Nat.unpair_pair] using hj
-
-noncomputable def blowUp [AddCommGroup E] [Module ℝ E]
-    (x : E) (r : ℝ) (y : E) : E :=
-  r⁻¹ • (y - x)
-
-def HasApproximateTangentSpaceAt
-    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-    [MeasurableSpace E] [BorelSpace E]
-    (n : ℕ) (M : Set E) (x : E) (P : Submodule ℝ E) : Prop :=
-  finrank ℝ P = n ∧
-    ∀ f : C_c(E, ℝ),
-      Tendsto
-        (fun r : ℝ ↦ ∫ y in blowUp x r '' M, f y ∂μHE[n])
-        (𝓝[>] 0)
-        (𝓝 (∫ y in (P : Set E), f y ∂μHE[n]))
 
 theorem HasApproximateTangentSpaceAt.finrank_eq
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -236,15 +213,6 @@ theorem aemeasurable_starProjection_of_approximateTangentField
   filter_upwards [approximateTangentField_ae_eq hP hQ] with x hx
   rw [hx]
 
-def IsLocallyIntegrableMultiplicity
-    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-    [MeasurableSpace E] [BorelSpace E]
-    (n : ℕ) (M : Set E) (θ : E → ℝ) : Prop :=
-  NullMeasurableSet M (μHE[n] : Measure E) ∧
-    (∀ x ∈ M, 0 < θ x) ∧
-      AEMeasurable θ ((μHE[n]).restrict M) ∧
-        ∀ K : Set E, IsCompact K → IntegrableOn θ (M ∩ K) μHE[n]
-
 namespace IsLocallyIntegrableMultiplicity
 
 theorem nullMeasurableSet
@@ -281,18 +249,6 @@ theorem integrableOn_inter_compact
 
 end IsLocallyIntegrableMultiplicity
 
-def HasWeightedApproximateTangentSpaceAt
-    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-    [MeasurableSpace E] [BorelSpace E]
-    (n : ℕ) (M : Set E) (θ : E → ℝ) (x : E) (P : Submodule ℝ E) : Prop :=
-  finrank ℝ P = n ∧
-    ∀ f : C_c(E, ℝ),
-      Tendsto
-        (fun r : ℝ ↦
-          ∫ y in blowUp x r '' M, f y * θ (x + r • y) ∂μHE[n])
-        (𝓝[>] 0)
-        (𝓝 (θ x * ∫ y in (P : Set E), f y ∂μHE[n]))
-
 theorem HasWeightedApproximateTangentSpaceAt.unique
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E]
@@ -311,12 +267,6 @@ theorem HasWeightedApproximateTangentSpaceAt.unique
   apply SetLike.ext'
   rw [← support_euclideanHausdorffMeasure_restrict_submodule hP.1,
     ← support_euclideanHausdorffMeasure_restrict_submodule hQ.1, hmeasure]
-
-def PurelyUnrectifiable
-    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-    [MeasurableSpace E] [BorelSpace E]
-    (n : ℕ) (P : Set E) : Prop :=
-  ∀ R : Set E, R ⊆ P → CountablyRectifiable n R → μHE[n] R = 0
 
 theorem PurelyUnrectifiable.mono
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]

@@ -2024,6 +2024,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.Besicov
 public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.BesicovitchFedererProjection
 public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.ChartTangentDifferential
 public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.ConeTrichotomy
+public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.Defs
 public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.FirstRectifiability
 public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.HausdorffWeight
 public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.LipschitzPieces
