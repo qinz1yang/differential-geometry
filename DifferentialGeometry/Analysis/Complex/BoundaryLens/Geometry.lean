@@ -140,9 +140,6 @@ open scoped NNReal Topology
 
 namespace DifferentialGeometry.Analysis
 
-theorem boundaryLens_convex (ρ : ℝ) : Convex ℝ (boundaryLens ρ) :=
-  (convex_closedBall (-1 : ℂ) ρ).inter (convex_closedBall 0 1)
-
 theorem exists_boundaryLens_bilipschitz_homeomorph {ρ : ℝ}
     (hρ : 0 < ρ) (hρ1 : ρ ≤ 1) :
     ∃ e : ℂ ≃ₜ ℂ,
