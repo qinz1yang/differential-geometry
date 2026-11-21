@@ -4546,7 +4546,6 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Fin
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Integrability
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Laplacian
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Laplacian.Calculus
-public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.LinearEquiv
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.LinearOperator
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Locality
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Mixed
