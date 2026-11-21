@@ -8332,7 +8332,6 @@ public import DifferentialGeometry.Geometry.Comparison.CompleteFourPointComparis
 public import DifferentialGeometry.Geometry.Comparison.CompleteHingeComparison
 public import DifferentialGeometry.Geometry.Comparison.ConeAntipodalGeodesic
 public import DifferentialGeometry.Geometry.Comparison.ConeComparisonAngle
-public import DifferentialGeometry.Geometry.Comparison.ConeDirectionDichotomy
 public import DifferentialGeometry.Geometry.Comparison.ConeExclusion
 public import DifferentialGeometry.Geometry.Comparison.ConeLineCoordinate
 public import DifferentialGeometry.Geometry.Comparison.ConeSecantLift
@@ -8369,7 +8368,6 @@ public import DifferentialGeometry.Geometry.Comparison.DiameterCircleIsometry
 public import DifferentialGeometry.Geometry.Comparison.DiameterSegment
 public import DifferentialGeometry.Geometry.Comparison.DifferenceDensity
 public import DifferentialGeometry.Geometry.Comparison.DirectionAngleSum
-public import DifferentialGeometry.Geometry.Comparison.DirectionDimension
 public import DifferentialGeometry.Geometry.Comparison.DirectionPackingStrut
 public import DifferentialGeometry.Geometry.Comparison.Distance.Calabi
 public import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
@@ -8470,7 +8468,6 @@ public import DifferentialGeometry.Geometry.Comparison.FactorRecognition
 public import DifferentialGeometry.Geometry.Comparison.FarPoint
 public import DifferentialGeometry.Geometry.Comparison.FiniteAnglePattern
 public import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalAntipodalDirections
-public import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalDirectionDichotomy
 public import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalDirections
 public import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalPiDirections
 public import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalProperness
@@ -8730,7 +8727,6 @@ public import DifferentialGeometry.Geometry.Comparison.LocalGeodesicDirections
 public import DifferentialGeometry.Geometry.Comparison.LocalIntegerDimension
 public import DifferentialGeometry.Geometry.Comparison.LocalPairedQualities
 public import DifferentialGeometry.Geometry.Comparison.LocalSphericalDirections
-public import DifferentialGeometry.Geometry.Comparison.LocalTangentDimension
 public import DifferentialGeometry.Geometry.Comparison.LocalUniformStrutCharts
 public import DifferentialGeometry.Geometry.Comparison.LocalUnitComparisonClassification
 public import DifferentialGeometry.Geometry.Comparison.LocalVolumeRescaledApplications
@@ -8991,7 +8987,6 @@ public import DifferentialGeometry.Geometry.Comparison.Synge.Weinstein
 public import DifferentialGeometry.Geometry.Comparison.TangentComparison
 public import DifferentialGeometry.Geometry.Comparison.TangentCone
 public import DifferentialGeometry.Geometry.Comparison.TangentDimension
-public import DifferentialGeometry.Geometry.Comparison.TangentPolynomialNets
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.AngleShortening
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.AsymptoticOppositeArms
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.BoundedCrossAngle
