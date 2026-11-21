@@ -12971,7 +12971,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.Compact
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CompactPatchPatch
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ConfinedMorreyDiskExistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CuspExteriorConvexProfiles
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CuspMeridianCompetitors
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CuspMeridianLoop
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorAreaObstructionOfAnalyticAdmissibility
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorAreaObstructionOfBarrierAndLeftEvent
