@@ -14055,7 +14055,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeparationTr
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeparationWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SequentialCapWindowWitness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SequentialIncomingSlabBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SequentialIncomingSlabScalarComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SequentialRadiusSeparatedIncomingSlabScalarComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SetVolumeComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ShallowContracts
