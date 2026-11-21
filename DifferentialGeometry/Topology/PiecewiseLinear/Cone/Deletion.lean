@@ -18,7 +18,7 @@ theorem mem_coneComplex_of_delete_free_tetrahedron
     [dE : DecidableEq (EuclideanSpace ℝ (Fin 3))]
     {p : EuclideanSpace ℝ (Fin 3)} (hp : IsConeBase p K)
     (hK : IsPLBall 2 K.space) (hLK : L.faces ⊆ K.faces) {t : Finset (EuclideanSpace ℝ (Fin 3))}
-    (ht : t ∈ K.faces) (_htcard : t.card = 3)
+    (ht : t ∈ K.faces)
     (hdelete : ∀ u ∈ K.faces, u.card = 3 → (u ∈ L.faces ↔ u ≠ t)) :
     ∀ u ∈ (coneComplex hp).faces, u.card = 4 →
       (u ∈ (coneComplex (hp.of_faces_subset (L := K) (L' := L) hLK)).faces ↔
@@ -90,7 +90,7 @@ theorem exists_isPLHomeomorphOn_frontier_cone_of_freeFace
   have htop : insert p t ∈ (coneComplex hp).faces := Or.inr (Or.inr ⟨t, ht, rfl⟩)
   have htopcard : (insert p t).card = 4 := by
     rw [Finset.card_insert_of_notMem (hp.notMem_face ht), htcard]
-  have hdeleteCone := mem_coneComplex_of_delete_free_tetrahedron K L hp hK hLK ht htcard hdelete
+  have hdeleteCone := mem_coneComplex_of_delete_free_tetrahedron K L hp hK hLK ht hdelete
   have : Finite (coneComplex hp).faces :=
     (coneComplex_faces_finite hp (Set.toFinite K.faces)).to_subtype
   have : Finite (coneComplex hpL).faces :=
