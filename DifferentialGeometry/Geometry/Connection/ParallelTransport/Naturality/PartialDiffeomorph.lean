@@ -78,11 +78,6 @@ private theorem opensCurve_eventuallyEq
   simp only [opensCurve, dite_eq_left (show γ s ∈ U from hs)]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] in
-private theorem opensCurve_self (U : Opens M) (γ : ℝ → M) {t : ℝ} (ht : γ t ∈ U) :
-    opensCurve U γ ⟨γ t, ht⟩ t = ⟨γ t, ht⟩ := by
-  simp only [opensCurve, dite_eq_left ht]
-
-omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] in
 private theorem opensCurve_continuousAt
     (U : Opens M) (γ : ℝ → M) {t : ℝ} (ht : γ t ∈ U) (hγ : ContinuousAt γ t) :
     ContinuousAt (opensCurve U γ ⟨γ t, ht⟩) t :=
@@ -266,7 +261,7 @@ theorem mfderiv_covDerivAlong_partialDiffeomorph
         (toOpensDiffeo_opensCurve_eventuallyEq Φ γ V ht hγc).1
         (toOpensDiffeo_opensCurve_eventuallyEq Φ γ V ht hγc).2)
   rw [← hright, ← hnat, PartialDiffeomorph.mfderiv_toOpensDiffeo Φ hU (γU t), hleft]
-  have hγUt : (γU t : M) = γ t := congrArg Subtype.val (opensCurve_self U γ ht)
+  have hγUt : (γU t : M) = γ t := congrArg Subtype.val (show opensCurve U γ ⟨γ t, ht⟩ t = ⟨γ t, ht⟩ from by simp [opensCurve])
   exact congrArg (fun y : M => mfderiv I J Φ y
     (show TangentSpace I y from (covDerivAlong g γ V t : E))) hγUt.symm
 
