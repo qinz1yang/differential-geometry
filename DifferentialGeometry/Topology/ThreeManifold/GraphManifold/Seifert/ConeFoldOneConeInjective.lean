@@ -172,8 +172,8 @@ theorem cornerCone_injective (hθ : σ.θ₂ = 0) (h₁ : Real.cos σ.θ₁ = 0 
   have hK := σ.constK_pos
   have hAB := σ.foldA₁_lt_foldB₁ h₁ h₂
   have hφ := σ.foldPhiA_lt_foldPhiB h₁ h₂
-  have hge : σ.vertexOne.im ≤ σ.etaOne z := coneHeight_ge hv hz.1
-  have hge' : σ.vertexOne.im ≤ σ.etaOne z' := coneHeight_ge hv hz'.1
+  have hge : σ.vertexOne.im ≤ σ.etaOne z := Geometry.Hyperbolic.le_coneHeight hv hz.1
+  have hge' : σ.vertexOne.im ≤ σ.etaOne z' := Geometry.Hyperbolic.le_coneHeight hv hz'.1
   set S := coneRadial p σ.foldA₁ σ.foldB₁ σ.vertexOne.im σ.constK with hSdef
   have hS0 : 0 ≤ S (σ.etaOne z) := (σ.coneRadial_lt_foldH hp hge h1).1
   have hS0' : 0 ≤ S (σ.etaOne z') := (σ.coneRadial_lt_foldH hp hge' h1').1

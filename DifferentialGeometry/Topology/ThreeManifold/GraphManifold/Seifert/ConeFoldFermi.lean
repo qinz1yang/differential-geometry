@@ -305,12 +305,6 @@ theorem chart_identity_two {z : ℂ} (hz : 0 < z.im) :
   field_simp
   ring
 
-theorem coneHeight_ge {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) : v.im ≤ Geometry.Hyperbolic.coneHeight v z := by
-  have hr1 := Geometry.Hyperbolic.norm_coneDisc_lt_one hv hz
-  have hr0 := norm_nonneg (Geometry.Hyperbolic.coneDisc v z)
-  rw [Geometry.Hyperbolic.coneHeight, le_div_iff₀ (by linarith)]
-  nlinarith
-
 theorem sqrt_constK_mul_coneHeight_one {z : ℂ} (hz : 0 < z.im) :
     Real.sqrt σ.constK * Geometry.Hyperbolic.coneHeight σ.vertexOne z * (1 + σ.tOne * normSq (σ.fermiChart z)) =
       (σ.fermiChart z).im * (Geometry.Hyperbolic.coneHeight σ.vertexOne z ^ 2 + σ.vertexOne.im ^ 2) := by
@@ -397,7 +391,7 @@ theorem coneHeight_one_lt_iff {lam : ℝ} (hlam : 0 < lam) (hlamt : lam ^ 2 * σ
       1 + σ.tOne * normSq (σ.fermiChart z) < (1 / lam + lam * σ.tOne) * (σ.fermiChart z).im :=
   lt_iff_of_height_identity σ.constK_pos (Geometry.Hyperbolic.coneHeight_pos σ.vertexOne_im_pos hz)
     (σ.fermiChart_im_pos hz) hlam σ.vertexOne_im_sq σ.vertexOne_im_pos
-    (coneHeight_ge σ.vertexOne_im_pos hz) σ.tOne_pos.le hlamt (σ.sqrt_constK_mul_coneHeight_one hz)
+    (Geometry.Hyperbolic.le_coneHeight σ.vertexOne_im_pos hz) σ.tOne_pos.le hlamt (σ.sqrt_constK_mul_coneHeight_one hz)
 
 theorem coneHeight_two_lt_iff (hθ : 0 < σ.θ₂) {lam : ℝ} (hlam : 0 < lam)
     (hlamt : lam ^ 2 * σ.tTwo < 1) {z : ℂ} (hz : 0 < z.im) :
@@ -408,7 +402,7 @@ theorem coneHeight_two_lt_iff (hθ : 0 < σ.θ₂) {lam : ℝ} (hlam : 0 < lam)
     have := Real.sin_pos_of_pos_of_lt_pi hθ (by linarith [σ.θ₂_le, Real.pi_pos])
     positivity
   exact lt_iff_of_height_identity σ.constK_pos (Geometry.Hyperbolic.coneHeight_pos hv hz)
-    (σ.fermiChart_im_pos hz) hlam σ.vertexTwo_im_sq hv (coneHeight_ge hv hz) σ.tTwo_nonneg hlamt
+    (σ.fermiChart_im_pos hz) hlam σ.vertexTwo_im_sq hv (Geometry.Hyperbolic.le_coneHeight hv hz) σ.tTwo_nonneg hlamt
     (σ.sqrt_constK_mul_coneHeight_two hθ hz)
 
 theorem cuspZeroHeight_lt_iff (hθ : σ.θ₂ = 0) {lam : ℝ} (hlam : 0 < lam) {z : ℂ} (hz : 0 < z.im) :

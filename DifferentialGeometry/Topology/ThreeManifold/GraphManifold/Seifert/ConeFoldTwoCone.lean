@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeCornerInf
 public import DifferentialGeometry.Analysis.Calculus.Inverse.Determinant
 
@@ -65,7 +66,7 @@ theorem etaTwoC_sub_pos {z : ℂ} (hz : 0 < z.im) :
     0 < σ.etaTwoC z - 21 / 20 * σ.tTwo * Real.sqrt σ.constK := by
   have hw := (ConeLayout.window_before_wallTwo σ hθ h₁ h₂).1
   have hv0 := σ.vertexTwo_im_pos hθ
-  have hge : σ.vertexTwo.im ≤ σ.etaTwoC z := coneHeight_ge hv0 hz
+  have hge : σ.vertexTwo.im ≤ σ.etaTwoC z := Geometry.Hyperbolic.le_coneHeight hv0 hz
   have hv := σ.vertexTwo_im_sq
   have ht := σ.tTwo_nonneg
   have hs := σ.sqrt_constK_pos
@@ -437,7 +438,7 @@ theorem foldE₂_good {p q : ℕ} (hp : 1 ≤ p) (hq : 1 ≤ q) {z : ℂ} (hz : 
     (hcore : ConeLayout.coreInner ^ 2 ≤ normSq (σ.fermiChart z - ConeLayout.coreCentre)) :
     ∀ᶠ w in 𝓝 z, 0 < w.im ∧ ContDiffAt ℝ ∞ (σ.foldE₂ hθ p q) w ∧
       (w ≠ σ.vertexOne → w ≠ σ.vertexTwo → (fderiv ℝ (σ.foldE₂ hθ p q) w).det ≠ 0) := by
-  have hup := isOpen_upper.mem_nhds hz.1
+  have hup := _root_.UpperHalfPlane.isOpen_upperHalfPlaneSet.mem_nhds hz.1
   by_cases hzv : z = σ.vertexOne
   · subst hzv
     have ha := σ.foldE₂_eventually_apexOne hθ h₁ h₂ (p := p) (q := q)

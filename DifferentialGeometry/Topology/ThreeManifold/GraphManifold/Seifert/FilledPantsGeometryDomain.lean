@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryWalls
 public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
 public import Mathlib.Algebra.Order.Star.Real
@@ -572,7 +573,7 @@ theorem isOpen_intT (σ : ConeShape) : IsOpen (intT σ) := by
     ext z
     simp [intT]
   rw [this]
-  exact isOpen_upper.inter (isOpen_iInter_of_finite fun i =>
+  exact _root_.UpperHalfPlane.isOpen_upperHalfPlaneSet.inter (isOpen_iInter_of_finite fun i =>
     isOpen_lt continuous_const (continuous_wallSide σ i))
 
 theorem isOpen_discOne : IsOpen (discOne D hθ₁) := by
@@ -600,7 +601,7 @@ theorem isOpen_patchZero : IsOpen (patchZero D hθ₂) := by
   rw [isOpen_iff_mem_nhds]
   rintro z ⟨h0, h1, h2, h3, h4, h5, h6⟩
   have hfz := continuousAt_f D (D.V_subset_U 0 h1)
-  filter_upwards [isOpen_upper.mem_nhds h0, (D.isOpen_V 0).mem_nhds h1,
+  filter_upwards [_root_.UpperHalfPlane.isOpen_upperHalfPlaneSet.mem_nhds h0, (D.isOpen_V 0).mem_nhds h1,
     (continuous_abs.comp continuous_re).continuousAt.eventually (gt_mem_nhds h2),
     (continuous_wallSide σ 2).continuousAt.eventually (lt_mem_nhds h3),
     ((continuous_wallSide σ 2).continuousAt.comp (continuousAt_refl' σ h0 0)).eventually
@@ -614,7 +615,7 @@ theorem isOpen_patchOne : IsOpen (patchOne D hθ₁) := by
   rw [isOpen_iff_mem_nhds]
   rintro z ⟨h0, h1, h2, h2', h3, h4, h5, h6⟩
   have hfz := continuousAt_f D (D.V_subset_U 1 h1)
-  filter_upwards [isOpen_upper.mem_nhds h0, (D.isOpen_V 1).mem_nhds h1,
+  filter_upwards [_root_.UpperHalfPlane.isOpen_upperHalfPlaneSet.mem_nhds h0, (D.isOpen_V 1).mem_nhds h1,
     continuous_re.continuousAt.eventually (lt_mem_nhds h2),
     continuous_re.continuousAt.eventually (gt_mem_nhds h2'),
     (continuous_wallSide σ 2).continuousAt.eventually (lt_mem_nhds h3),
@@ -634,7 +635,7 @@ theorem isOpen_patchTwo : IsOpen (patchTwo D hθ₁ hθ₂) := by
   rintro z ⟨h0, h1, h2, h2', h3, h3', h4, h4', h5, h6⟩
   have hfz := continuousAt_f D (D.V_subset_U 2 h1)
   have hr2 := continuousAt_refl' σ h0 2
-  filter_upwards [isOpen_upper.mem_nhds h0, (D.isOpen_V 2).mem_nhds h1,
+  filter_upwards [_root_.UpperHalfPlane.isOpen_upperHalfPlaneSet.mem_nhds h0, (D.isOpen_V 2).mem_nhds h1,
     continuous_re.continuousAt.eventually (lt_mem_nhds h2),
     continuous_re.continuousAt.eventually (gt_mem_nhds h2'),
     (continuous_re.continuousAt.comp hr2).eventually (lt_mem_nhds h3),
@@ -655,7 +656,7 @@ theorem isOpen_mainSet : IsOpen (mainSet D hθ₁ hθ₂) :=
 
 theorem isOpen_mirrorSet {S : Set ℂ} (hS : IsOpen S) : IsOpen (mirrorSet σ S) := by
   have hc : Continuous (σ.refl 0) := continuous_conj.neg
-  exact isOpen_upper.inter (hS.preimage hc)
+  exact _root_.UpperHalfPlane.isOpen_upperHalfPlaneSet.inter (hS.preimage hc)
 
 theorem isOpen_baseDomain : IsOpen (baseDomain D hθ₁ hθ₂) :=
   ((((isOpen_mainSet D hθ₁ hθ₂).union (isOpen_mirrorSet (isOpen_mainSet D hθ₁ hθ₂))).union

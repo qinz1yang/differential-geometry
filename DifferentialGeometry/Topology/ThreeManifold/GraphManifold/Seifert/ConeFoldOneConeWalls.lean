@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeCore
 public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
 
@@ -79,7 +80,7 @@ theorem isOpen_wallSet (hθ : σ.θ₂ = 0) (i : Fin 3) : IsOpen (σ.wallSet i) 
   fin_cases i
   · change z ∈ σ.wallSetZero at hz
     change σ.wallSetZero ∈ 𝓝 z
-    have hup := isOpen_upper.mem_nhds hz.1
+    have hup := _root_.UpperHalfPlane.isOpen_upperHalfPlaneSet.mem_nhds hz.1
     obtain ⟨hz0, hX, hb, h1⟩ := hz
     filter_upwards [hup,
       (continuous_abs.continuousAt.comp (contDiffAt_horoX hz0).continuousAt).eventually_lt
@@ -89,7 +90,7 @@ theorem isOpen_wallSet (hθ : σ.θ₂ = 0) (i : Fin 3) : IsOpen (σ.wallSet i) 
     exact ⟨hw, hwX, hwb, hw1⟩
   · change z ∈ σ.wallSetOne at hz
     change σ.wallSetOne ∈ 𝓝 z
-    have hup := isOpen_upper.mem_nhds hz.1
+    have hup := _root_.UpperHalfPlane.isOpen_upperHalfPlaneSet.mem_nhds hz.1
     obtain ⟨hz0, h | ⟨hd, hφ, h0, h'⟩⟩ := hz
     · filter_upwards [hup, (σ.continuousAt_etaOne hz0).eventually_lt continuousAt_const h]
         with w hw hw1
@@ -110,7 +111,7 @@ theorem isOpen_wallSet (hθ : σ.θ₂ = 0) (i : Fin 3) : IsOpen (σ.wallSet i) 
         exact ⟨hw, Or.inr ⟨hwd, hwφ, hw0, Or.inr ⟨hws, hwb⟩⟩⟩
   · change z ∈ σ.wallSetTwo at hz
     change σ.wallSetTwo ∈ 𝓝 z
-    have hup := isOpen_upper.mem_nhds hz.1
+    have hup := _root_.UpperHalfPlane.isOpen_upperHalfPlaneSet.mem_nhds hz.1
     obtain ⟨hz0, hs, h0, h1⟩ := hz
     have hse := (continuous_abs.continuousAt.comp (σ.continuousAt_sinhN hz0)).eventually_lt
       continuousAt_const hs
@@ -367,7 +368,7 @@ theorem foldWall_subset_wallSet (i : Fin 3) : σ.foldWall i ⊆ σ.wallSet i := 
     have hzv := σ.ne_vertexOne_of_foldA₁_le h₁ h₂ ha
     have hd := σ.mem_domOne_of_mem_triangle hz hzv
     have hy : σ.vertexOne.im ≤ z.im := by
-      have := coneHeight_ge σ.vertexOne_im_pos hz.1
+      have := Geometry.Hyperbolic.le_coneHeight σ.vertexOne_im_pos hz.1
       have h' := σ.im_le_etaOne hd
       have hw2 := hz.2 2
       simp only [wallSide] at hw2
@@ -553,7 +554,7 @@ theorem foldE_wall_one_re {p : ℕ} (hp : 1 ≤ p) {z : ℂ} (hz : z ∈ σ.tria
   by_cases h1 : σ.etaOne z < σ.foldH
   · simp only [foldE, not_lt.2 h0.le, not_lt.2 ha, h1, ↓reduceIte]
     have hS : 0 ≤ coneRadial p σ.foldA₁ σ.foldB₁ σ.vertexOne.im σ.constK (σ.etaOne z) :=
-      (σ.coneRadial_lt_foldH hp (coneHeight_ge hv hz.1) h1).1
+      (σ.coneRadial_lt_foldH hp (Geometry.Hyperbolic.le_coneHeight hv hz.1) h1).1
     have hΘ : σ.angleCone p σ.foldA₁ σ.foldB₁ σ.foldPhiA σ.foldPhiB z = Real.pi := by
       rw [angleCone, angleConeBlend, coneLambda, hangle,
         coneStep_eq_zero hφ (σ.foldPhiA_pos h₁ h₂).le, angleOneCone,
@@ -641,7 +642,7 @@ theorem foldE_wall_two_re {p : ℕ} (hp : 1 ≤ p) (hpθ : σ.θ₁ * p = Real.p
   push Not at ha
   by_cases h1 : σ.etaOne z < σ.foldH
   · simp only [foldE, not_lt.2 h0, not_lt.2 ha, h1, ↓reduceIte]
-    have hS := σ.coneRadial_lt_foldH hp (coneHeight_ge hv hz.1) h1
+    have hS := σ.coneRadial_lt_foldH hp (Geometry.Hyperbolic.le_coneHeight hv hz.1) h1
     have hS0 : 0 ≤ coneRadial p σ.foldA₁ σ.foldB₁ σ.vertexOne.im σ.constK (σ.etaOne z) := hS.1
     have hS1 : coneRadial p σ.foldA₁ σ.foldB₁ σ.vertexOne.im σ.constK (σ.etaOne z) <
       coneProfile σ.constK σ.foldH := hS.2

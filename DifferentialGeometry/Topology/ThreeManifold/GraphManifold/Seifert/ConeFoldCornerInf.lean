@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Complex.PolarJacobian
 public import DifferentialGeometry.Geometry.Euclidean.CircleAngle
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldAngles
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldHeights
+public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldShapeBridges
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 public import DifferentialGeometry.Analysis.Complex.Circle
@@ -129,7 +129,7 @@ theorem exists_hasDerivAt_angleZeroInf {z : ℂ} (hz : 0 < z.im) :
   set A₀ := 3 / 2 + coneProfile K z.im with hA₀
   have hA₀pos : 0 < A₀ := σ.outerModulus_pos z
   set η : ℝ → ℝ := fun t => Geometry.Hyperbolic.cuspZeroHeight (z + t) with hη
-  have hη' : HasDerivAt η (2 * z.re / z.im) 0 := hasDerivAt_cuspZeroHeight_horizontal z
+  have hη' : HasDerivAt η (2 * z.re / z.im) 0 := Geometry.Hyperbolic.hasDerivAt_cuspZeroHeight_horizontal z
   have hηpos : ∀ t : ℝ, 0 < η t := fun t => Geometry.Hyperbolic.cuspZeroHeight_pos (by simpa using hz)
   set κ := 4 * K * η 0 / (η 0 ^ 2 + K) ^ 2 * (2 / z.im) with hκ
   have hG : HasDerivAt (fun t => coneProfile K (η t)) ((z + ((0 : ℝ) : ℂ)).re * κ) 0 := by

@@ -206,7 +206,7 @@ theorem foldE_image_cone {p : ℕ} (hp : 1 ≤ p) (hpθ : σ.θ₁ * p = Real.pi
     (hz : z ∈ σ.triangle) (h1 : σ.etaOne z < σ.foldH) :
     ‖σ.foldE p z + 3 / 2‖ = coneRadial p σ.foldA₁ σ.foldB₁ σ.vertexOne.im σ.constK (σ.etaOne z) ∧
       ‖σ.foldE p z + 3 / 2‖ < coneProfile σ.constK σ.foldH ∧ 0 ≤ (σ.foldE p z).im := by
-  have hge : σ.vertexOne.im ≤ σ.etaOne z := coneHeight_ge σ.vertexOne_im_pos hz.1
+  have hge : σ.vertexOne.im ≤ σ.etaOne z := Geometry.Hyperbolic.le_coneHeight σ.vertexOne_im_pos hz.1
   obtain ⟨hS0, hS1⟩ := σ.coneRadial_lt_foldH hp hge h1
   have hnorm : ‖σ.foldE p z + 3 / 2‖ =
       coneRadial p σ.foldA₁ σ.foldB₁ σ.vertexOne.im σ.constK (σ.etaOne z) := by

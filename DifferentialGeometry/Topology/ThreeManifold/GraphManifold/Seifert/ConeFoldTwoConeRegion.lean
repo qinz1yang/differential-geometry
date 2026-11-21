@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeWalls
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeCorner
 public import DifferentialGeometry.Analysis.Calculus.CircularArc
@@ -147,7 +148,7 @@ theorem coneRegion_local {p : ℕ} (hp : 1 ≤ p) {z : ℂ} (hz : z ∈ σ.trian
       σ.coneRegion p =ᶠ[𝓝 z] g ∧ (z ≠ σ.vertexOne → (fderiv ℝ g z).det ≠ 0) := by
   have hAB := σ.foldA₁_lt_foldB₁ h₁ h₂
   by_cases ha : σ.etaOne z < σ.foldA₁
-  · refine ⟨σ.apexBefore p, {w | 0 < w.im}, isOpen_upper, hz.1,
+  · refine ⟨σ.apexBefore p, {w | 0 < w.im}, _root_.UpperHalfPlane.isOpen_upperHalfPlaneSet, hz.1,
       fun w hw => (σ.contDiffAt_apexBefore p hw).contDiffWithinAt, ?_,
       fun hzv => σ.det_fderiv_apexBefore_ne_zero (by omega) hz.1 hzv⟩
     filter_upwards [(σ.continuousAt_etaOne hz.1).eventually_lt continuousAt_const ha] with w hw1
@@ -206,7 +207,7 @@ theorem coneRegion_image {p : ℕ} (hp : 1 ≤ p) (hpθ : σ.θ₁ * p = Real.pi
         coneRadial p σ.foldA₁ σ.foldB₁ σ.vertexOne.im σ.constK (σ.etaOne z) ∧
       ‖σ.coneRegion p z + 3 / 2‖ < coneProfile σ.constK σ.foldH ∧
         0 ≤ (σ.coneRegion p z).im := by
-  have hge : σ.vertexOne.im ≤ σ.etaOne z := coneHeight_ge σ.vertexOne_im_pos hz.1
+  have hge : σ.vertexOne.im ≤ σ.etaOne z := Geometry.Hyperbolic.le_coneHeight σ.vertexOne_im_pos hz.1
   obtain ⟨hS0, hS1⟩ := σ.coneRadial_lt_foldH hp hge h1
   have hE := σ.coneRegion_eq_of_mem_triangle h₁ h₂ hp hz
   have hnorm : ‖σ.coneRegion p z + 3 / 2‖ =
@@ -244,8 +245,8 @@ theorem cornerConeC_injective {p : ℕ} (hp : 1 ≤ p) (hpθ : σ.θ₁ * p = Re
   have hK := σ.constK_pos
   have hAB := σ.foldA₁_lt_foldB₁ h₁ h₂
   have hφ := σ.foldPhiA_lt_foldPhiB h₁ h₂
-  have hge : σ.vertexOne.im ≤ σ.etaOne z := coneHeight_ge hv hz.1
-  have hge' : σ.vertexOne.im ≤ σ.etaOne z' := coneHeight_ge hv hz'.1
+  have hge : σ.vertexOne.im ≤ σ.etaOne z := Geometry.Hyperbolic.le_coneHeight hv hz.1
+  have hge' : σ.vertexOne.im ≤ σ.etaOne z' := Geometry.Hyperbolic.le_coneHeight hv hz'.1
   set S := coneRadial p σ.foldA₁ σ.foldB₁ σ.vertexOne.im σ.constK with hSdef
   have hS0 : 0 ≤ S (σ.etaOne z) := (σ.coneRadial_lt_foldH hp hge h1).1
   have hS0' : 0 ≤ S (σ.etaOne z') := (σ.coneRadial_lt_foldH hp hge' h1').1
@@ -444,7 +445,7 @@ theorem coneRegion_wall_one {p : ℕ} (hp : 1 ≤ p) {z : ℂ} (hz : z ∈ σ.tr
     linarith
   · simp only [coneRegion, ha, ↓reduceIte]
     have hS : 0 ≤ coneRadial p σ.foldA₁ σ.foldB₁ σ.vertexOne.im σ.constK (σ.etaOne z) :=
-      (σ.coneRadial_lt_foldH hp (coneHeight_ge hv hz.1) h1).1
+      (σ.coneRadial_lt_foldH hp (Geometry.Hyperbolic.le_coneHeight hv hz.1) h1).1
     have hΘ : σ.angleConeC p σ.foldA₁ σ.foldB₁ σ.foldPhiA σ.foldPhiB z = Real.pi := by
       rw [angleConeC, angleConeBlendC, coneLambda, hangle,
         coneStep_eq_zero hφ (σ.foldPhiA_pos h₁ h₂).le, angleOneCone,
@@ -496,7 +497,7 @@ theorem coneRegion_wall_two {p : ℕ} (hp : 1 ≤ p) (hpθ : σ.θ₁ * p = Real
     constructor <;> linarith
   · simp only [coneRegion, ha, ↓reduceIte]
     obtain ⟨hS0, hS1⟩ := σ.coneRadial_lt_foldH hp
-      (show σ.vertexOne.im ≤ σ.etaOne z from coneHeight_ge hv hz.1) h1
+      (show σ.vertexOne.im ≤ σ.etaOne z from Geometry.Hyperbolic.le_coneHeight hv hz.1) h1
     have hΘ : σ.angleConeC p σ.foldA₁ σ.foldB₁ σ.foldPhiA σ.foldPhiB z = 0 := by
       rw [angleConeC, angleConeBlendC, coneLambda, hφθ,
         coneStep_eq_one hφ (σ.foldPhiB_lt h₁ h₂).le, angleTwoConeC,

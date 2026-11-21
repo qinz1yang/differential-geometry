@@ -144,7 +144,7 @@ theorem exists_hasDerivAt_etaTwo_nonneg {z : ℂ} (hz : 0 < z.im)
     ∃ d : ℝ, 0 ≤ d ∧ HasDerivAt (fun t : ℝ => σ.etaTwo (z + t)) d 0 := by
   by_cases hθ : σ.θ₂ = 0
   · refine ⟨2 * z.re / z.im, by positivity, ?_⟩
-    have := hasDerivAt_cuspZeroHeight_horizontal z
+    have := Geometry.Hyperbolic.hasDerivAt_cuspZeroHeight_horizontal z
     simpa [etaTwo, hθ] using this
   · have hθ' : 0 < σ.θ₂ := lt_of_le_of_ne σ.θ₂_nonneg (Ne.symm hθ)
     obtain ⟨d, hd, hdd⟩ := DifferentialGeometry.Geometry.Hyperbolic.exists_hasDerivAt_coneHeight_horizontal_nonneg (σ.vertexTwo_im_pos hθ') hz

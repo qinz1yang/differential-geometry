@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 public import DifferentialGeometry.Analysis.Complex.Ray
 public import DifferentialGeometry.Geometry.Hyperbolic.UpperHalfPlane
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeInjective
@@ -271,7 +272,7 @@ theorem exists_foldCore₂ {p n : ℕ} (hp : 1 ≤ p) (hn : 1 ≤ n) (hpθ : σ.
   have hOQ : ∀ z, 0 < z.im → (σ.coreMap z ∈ V ∨ ‖σ.coreMap z‖ < 87 / 1000) →
       ∀ᶠ w in 𝓝 z, 0 < w.im ∧ (σ.coreMap w ∈ V ∨ ‖σ.coreMap w‖ < 87 / 1000) := by
     intro z hz h
-    have hup := isOpen_upper.mem_nhds hz
+    have hup := _root_.UpperHalfPlane.isOpen_upperHalfPlaneSet.mem_nhds hz
     rcases h with hV | hb
     · filter_upwards [hup, (hcontMap z hz).preimage_mem_nhds (hVo.mem_nhds hV)] with w hw hwV
       exact ⟨hw, Or.inl hwV⟩

@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 public import DifferentialGeometry.Analysis.Complex.Ray
 public import DifferentialGeometry.Geometry.Hyperbolic.UpperHalfPlane
 public import DifferentialGeometry.Analysis.Calculus.Inverse.Determinant
@@ -138,7 +139,7 @@ theorem foldE_good {p : ℕ} (hp : 1 ≤ p) {z : ℂ} (hz : z ∈ σ.triangle)
     (hcore : ConeLayout.coreInner ^ 2 ≤ normSq (σ.fermiChart z - ConeLayout.coreCentre)) :
     ∀ᶠ w in 𝓝 z, 0 < w.im ∧ ContDiffAt ℝ ∞ (σ.foldE p) w ∧
       (w ≠ σ.vertexOne → (fderiv ℝ (σ.foldE p) w).det ≠ 0) := by
-  have hup := isOpen_upper.mem_nhds hz.1
+  have hup := _root_.UpperHalfPlane.isOpen_upperHalfPlaneSet.mem_nhds hz.1
   by_cases hzv : z = σ.vertexOne
   · subst hzv
     have ha := σ.foldE_eventually_apex hθ h₁ (p := p)
@@ -354,7 +355,7 @@ theorem exists_foldCore {p : ℕ} (hp : 1 ≤ p) (hpθ : σ.θ₁ * p = Real.pi)
   have hOQ : ∀ z, 0 < z.im → (σ.coreMap z ∈ V ∨ ‖σ.coreMap z‖ < 87 / 1000) →
       ∀ᶠ w in 𝓝 z, 0 < w.im ∧ (σ.coreMap w ∈ V ∨ ‖σ.coreMap w‖ < 87 / 1000) := by
     intro z hz h
-    have hup := isOpen_upper.mem_nhds hz
+    have hup := _root_.UpperHalfPlane.isOpen_upperHalfPlaneSet.mem_nhds hz
     rcases h with hV | hb
     · filter_upwards [hup, (hcontMap z hz).preimage_mem_nhds (hVo.mem_nhds hV)] with w hw hwV
       exact ⟨hw, Or.inl hwV⟩

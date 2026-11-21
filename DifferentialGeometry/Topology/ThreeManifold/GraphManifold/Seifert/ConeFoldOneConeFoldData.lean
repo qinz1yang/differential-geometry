@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 public import DifferentialGeometry.Analysis.Calculus.Inverse.Determinant
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeWalls
 public import DifferentialGeometry.Analysis.Complex.Circle
@@ -246,7 +247,7 @@ theorem nonempty_foldData : Nonempty σ.FoldData := by
     rintro z ⟨hzU₀, hz | hz⟩
     · subst hz
       filter_upwards [hU₀o.mem_nhds hzU₀, hfapex.eventuallyEq_nhds,
-        isOpen_upper.mem_nhds hv] with w hw hwe hwi
+        _root_.UpperHalfPlane.isOpen_upperHalfPlaneSet.mem_nhds hv] with w hw hwe hwi
       refine ⟨hw, ?_⟩
       by_cases hwv : w = σ.vertexOne
       · exact Or.inl hwv

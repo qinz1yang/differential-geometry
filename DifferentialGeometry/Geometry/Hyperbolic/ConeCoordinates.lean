@@ -102,10 +102,6 @@ theorem wall_quadratic_discInv_nonneg {A B C : ℝ} {a w : ℂ}
     exact quadratic_interp_nonneg hpos (normSq_nonneg w) hm h1' ht0 ht1
   exact nonneg_of_mul_nonneg_left key hn2
 
-private theorem norm_coneDisc_eq_sqrt (v z : ℂ) :
-    ‖coneDisc v z‖ = Real.sqrt (normSq (z - v) / normSq (z - conj v)) := by
-  rw [← normSq_coneDisc, ← Complex.sq_norm, Real.sqrt_sq (norm_nonneg _)]
-
 private theorem hasDerivAt_normSq_curve {γ : ℝ → ℂ} {V : ℂ} (hγ : HasDerivAt γ V 0) (c : ℂ) :
     HasDerivAt (fun t => normSq (γ t - c))
       (2 * ((γ 0 - c).re * V.re + (γ 0 - c).im * V.im)) 0 := by

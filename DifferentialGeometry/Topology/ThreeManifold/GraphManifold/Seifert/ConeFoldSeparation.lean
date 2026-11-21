@@ -48,11 +48,11 @@ theorem constK_le_coneHeight_mul (hθ : 0 < σ.θ₂) {z : ℂ} (hz : 0 < z.im) 
   have hv₂ := σ.vertexTwo_im_pos hθ
   have hg₁ : σ.tOne * σ.constK ≤ Geometry.Hyperbolic.coneHeight σ.vertexOne z ^ 2 := by
     rw [← σ.vertexOne_im_sq]
-    have := coneHeight_ge σ.vertexOne_im_pos hz
+    have := Geometry.Hyperbolic.le_coneHeight σ.vertexOne_im_pos hz
     nlinarith [σ.vertexOne_im_pos]
   have hg₂ : σ.tTwo * σ.constK ≤ Geometry.Hyperbolic.coneHeight σ.vertexTwo z ^ 2 := by
     rw [← σ.vertexTwo_im_sq]
-    have := coneHeight_ge hv₂ hz
+    have := Geometry.Hyperbolic.le_coneHeight hv₂ hz
     nlinarith
   have I1 := σ.sqrt_constK_mul_coneHeight_one hz
   have I2 := σ.sqrt_constK_mul_coneHeight_two hθ hz
@@ -69,7 +69,7 @@ theorem constK_le_coneHeight_mul_cuspZero (hθ : σ.θ₂ = 0) {z : ℂ} (hz : 0
     simpa [etaTwo, hθ] using this
   have hg₁ : σ.tOne * σ.constK ≤ Geometry.Hyperbolic.coneHeight σ.vertexOne z ^ 2 := by
     rw [← σ.vertexOne_im_sq]
-    have := coneHeight_ge σ.vertexOne_im_pos hz
+    have := Geometry.Hyperbolic.le_coneHeight σ.vertexOne_im_pos hz
     nlinarith [σ.vertexOne_im_pos]
   have I1 := σ.sqrt_constK_mul_coneHeight_one hz
   rw [σ.vertexOne_im_sq] at I1

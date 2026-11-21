@@ -39,6 +39,10 @@ theorem normSq_coneDisc (v z : ℂ) :
     normSq (coneDisc v z) = normSq (z - v) / normSq (z - conj v) := by
   rw [coneDisc, map_div₀]
 
+theorem norm_coneDisc_eq_sqrt (v z : ℂ) :
+    ‖coneDisc v z‖ = Real.sqrt (normSq (z - v) / normSq (z - conj v)) := by
+  rw [← normSq_coneDisc, ← Complex.sq_norm, Real.sqrt_sq (norm_nonneg _)]
+
 theorem one_sub_normSq_coneDisc {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) :
     1 - normSq (coneDisc v z) = 4 * z.im * v.im / normSq (z - conj v) := by
   have hp := normSq_sub_conj_pos hv hz
@@ -270,6 +274,13 @@ theorem coneHeight_pos {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) : 0 < coneHei
   unfold coneHeight
   apply div_pos _ (by linarith)
   positivity
+
+theorem le_coneHeight {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) :
+    v.im ≤ coneHeight v z := by
+  have hr1 := norm_coneDisc_lt_one hv hz
+  have hr0 := norm_nonneg (coneDisc v z)
+  rw [coneHeight, le_div_iff₀ (by linarith)]
+  nlinarith
 
 theorem cuspZeroHeight_eq_coneDisc {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) :
     cuspZeroHeight z =
@@ -552,6 +563,18 @@ theorem contDiffAt_cuspZeroHeight {z : ℂ} (hz : 0 < z.im) :
     exact ((reCLM.contDiff.contDiffAt.mul reCLM.contDiff.contDiffAt).add
       (imCLM.contDiff.contDiffAt.mul imCLM.contDiff.contDiffAt))
   exact h1.div imCLM.contDiff.contDiffAt hz.ne'
+
+theorem hasDerivAt_cuspZeroHeight_horizontal (z : ℂ) :
+    HasDerivAt (fun t : ℝ => cuspZeroHeight (z + t)) (2 * z.re / z.im) 0 := by
+  have h : (fun t : ℝ => cuspZeroHeight (z + t)) =
+      fun t : ℝ => ((z.re + t) ^ 2 + z.im ^ 2) / z.im := by
+    funext t
+    simp [cuspZeroHeight, normSq_apply]
+    ring
+  rw [h]
+  have := (((hasDerivAt_id' (0 : ℝ)).const_add z.re).pow 2 |>.add_const (z.im ^ 2)).div_const z.im
+  convert this using 1
+  simp
 
 theorem contDiffAt_real_coneDisc {v z : ℂ} (hv : 0 < v.im) (hz : 0 < z.im) :
     ContDiffAt ℝ ∞ (coneDisc v) z := by
