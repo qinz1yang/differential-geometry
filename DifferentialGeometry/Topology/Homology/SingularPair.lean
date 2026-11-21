@@ -19,8 +19,6 @@ namespace DifferentialGeometry.Topology.SingularPair
 
 abbrev integerCoefficients : ModuleCat.{u} ℤ := ModuleCat.of ℤ (ULift.{u} ℤ)
 
-instance : TopCat.toSSet.{u}.PreservesMonomorphisms := inferInstance
-
 variable (R : ModuleCat.{u} ℤ)
 
 abbrev singularChainFunctor : TopCat.{u} ⥤ ChainComplex (ModuleCat.{u} ℤ) ℕ :=
