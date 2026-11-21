@@ -30238,6 +30238,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.PairedBallEmpty
 public import DifferentialGeometry.Topology.ThreeManifold.PairedBallEmptySmooth
 public import DifferentialGeometry.Topology.ThreeManifold.PairedBallFinite
 public import DifferentialGeometry.Topology.ThreeManifold.PairedBallGluing
+public import DifferentialGeometry.Topology.ThreeManifold.PairedBallGluing.Defs
 public import DifferentialGeometry.Topology.ThreeManifold.PairedBallLoop
 public import DifferentialGeometry.Topology.ThreeManifold.PairedBallLoopRadial
 public import DifferentialGeometry.Topology.ThreeManifold.PairedBallLoopSmooth
