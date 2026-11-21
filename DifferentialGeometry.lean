@@ -8558,12 +8558,10 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierEul
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierFlow
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierFlowApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulFlag
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulNormalLineBundle
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulPlaneCylinder
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulStrictOutward
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulStrictOutwardExistence
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulSurface
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulSurfaceClassification
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulTube
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulTubeBundle
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SquaredDistanceChart
