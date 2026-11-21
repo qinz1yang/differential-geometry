@@ -13213,7 +13213,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GlobalCanoni
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GlobalSurgeryPath
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GoodSlabScalarDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GronwallStage
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardNeckedRay
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedBufferedFootprint
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedConeConstruction
