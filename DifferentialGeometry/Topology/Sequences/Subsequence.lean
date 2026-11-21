@@ -34,7 +34,7 @@ theorem tendsto_mul_neg_inv_pow_of_tendsto_one
     Tendsto (fun i => a i * (-(a i)⁻¹) ^ q) atTop (𝓝 ((-1 : ℝ) ^ q)) := by
   simpa only [inv_one, one_mul] using ha.mul ((ha.inv₀ one_ne_zero).neg.pow q)
 
-theorem exists_strict_mono_lt_or_bdd (u b : ℕ → ℝ) (_hb : Tendsto b atTop atTop) :
+theorem exists_strict_mono_lt_or_bdd (u b : ℕ → ℝ) :
     (∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∀ n, b n < u (ψ n)) ∨
       ∃ M : ℝ, ∀ᶠ k in atTop, u k ≤ M := by
   by_cases h : ∀ M : ℝ, ∃ᶠ k in atTop, M < u k

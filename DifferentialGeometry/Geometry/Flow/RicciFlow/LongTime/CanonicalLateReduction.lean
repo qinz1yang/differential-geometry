@@ -148,8 +148,7 @@ theorem selected_of_pureClass {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain ⟨ψ, hψ, hcls⟩ := hpos
   rcases hcls with hev | hfin | hbd
   · rcases DifferentialGeometry.Topology.Sequences.exists_strict_mono_lt_or_bdd
-        (fun k => R (ψ k)) (fun n : ℕ => (n : ℝ) + 1)
-        (tendsto_atTop_add_const_right atTop (1 : ℝ) tendsto_natCast_atTop_atTop) with
+        (fun k => R (ψ k)) (fun n : ℕ => (n : ℝ) + 1) with
       ⟨ψ', hψ', hlt⟩ | ⟨M, hM⟩
     · exact key (fun k => ψ (ψ' k)) (hψ.comp hψ') (Or.inl ⟨fun k => hev (ψ' k), hlt⟩)
     · exact key ψ hψ (Or.inr (Or.inr (Or.inr ⟨M, hM⟩)))
