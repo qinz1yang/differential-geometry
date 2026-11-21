@@ -6,6 +6,7 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.NormalCell
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCarrier.Defs
 public import DifferentialGeometry.Topology.PiecewiseLinear.OneManifoldClassification
 public import DifferentialGeometry.Topology.SimplicialComplex.ConnectedSpace
 public import DifferentialGeometry.Topology.SimplicialComplex.GeometricBoundaryPair
@@ -50,44 +51,16 @@ private theorem map_boundaryComplexModel (T : NormalSingularSetTriangulation D B
       doublePointSet D D.domain ∩ BdM :=
   T.map_boundary
 
-def branchVertices (T : NormalSingularSetTriangulation D BdM) (c : T.Branch) :
-    Set (EuclideanSpace ℝ (Fin T.piece.ambientDim)) :=
-  ((↑) : T.complex.vertices → EuclideanSpace ℝ (Fin T.piece.ambientDim)) '' c.supp
-
-def branchComplex (T : NormalSingularSetTriangulation D BdM) (c : T.Branch) :
-    Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin T.piece.ambientDim)) where
-  faces := {s ∈ T.complex.faces | (s : Set _) ⊆ T.branchVertices c}
-  isRelLowerSet_faces := by
-    rintro s ⟨hs, hsc⟩
-    refine ⟨T.complex.nonempty_of_mem_faces hs,
-      fun t hts ht => ⟨T.complex.down_closed hs hts ht, ?_⟩⟩
-    exact (Finset.coe_subset.mpr hts).trans hsc
-  indep hs := T.complex.indep hs.1
-  inter_subset_convexHull hs ht := T.complex.inter_subset_convexHull hs.1 ht.1
-
 theorem mem_branchComplex_faces_iff
     (T : NormalSingularSetTriangulation D BdM) (c : T.Branch) {s : Finset _} :
     s ∈ (T.branchComplex c).faces ↔
       s ∈ T.complex.faces ∧ (s : Set _) ⊆ T.branchVertices c :=
   Iff.rfl
 
-theorem branchComplex_faces_subset
-    (T : NormalSingularSetTriangulation D BdM) (c : T.Branch) :
-    (T.branchComplex c).faces ⊆ T.complex.faces :=
-  fun _ hs => hs.1
-
 theorem branchComplex_faces_finite
     (T : NormalSingularSetTriangulation D BdM) (c : T.Branch) :
     (T.branchComplex c).faces.Finite :=
   T.finite_faces.subset (T.branchComplex_faces_subset c)
-
-def branchVertex (T : NormalSingularSetTriangulation D BdM) (c : T.Branch)
-    (v : c.supp) : (T.branchComplex c).vertices := by
-  refine ⟨v.1, v.1.2, ?_⟩
-  intro x hx
-  have hxv : x = (v.1 : EuclideanSpace ℝ (Fin T.piece.ambientDim)) := by simpa using hx
-  subst x
-  exact ⟨v.1, v.2, rfl⟩
 
 theorem branchVertex_surjective
     (T : NormalSingularSetTriangulation D BdM) (c : T.Branch) :
@@ -111,16 +84,6 @@ theorem branchVertexEquiv_apply
     (T : NormalSingularSetTriangulation D BdM) (c : T.Branch) (v : c.supp) :
     T.branchVertexEquiv c v = T.branchVertex c v :=
   rfl
-
-noncomputable def connectedComponentNeighborEquiv
-    (T : NormalSingularSetTriangulation D BdM) (c : T.Branch) (v : c.supp) :
-    c.toSimpleGraph.neighborSet v ≃
-      (SimplicialComplex.edgeGraph T.complex).neighborSet v.1 where
-  toFun w := ⟨w.1.1, w.2⟩
-  invFun w :=
-    ⟨⟨w.1, c.mem_supp_of_adj_mem_supp v.2 w.2⟩, w.2⟩
-  left_inv w := Subtype.ext (Subtype.ext (rfl : w.1.1 = w.1.1))
-  right_inv w := Subtype.ext (rfl : w.1 = w.1)
 
 open Classical in
 noncomputable def branchEdgeGraphIso
@@ -252,16 +215,6 @@ theorem branchComplex_space_isPolyhedron
     IsPolyhedron (T.branchComplex c).space := by
   let _ : Finite (T.branchComplex c).faces := (T.branchComplex_faces_finite c).to_subtype
   exact isPolyhedron_space (T.branchComplex c)
-
-def branchCarrier (T : NormalSingularSetTriangulation D BdM) (c : T.Branch) : Set M :=
-  T.piece.piece.map '' (T.branchComplex c).space
-
-open Classical in
-noncomputable def branchPieceIn
-    (T : NormalSingularSetTriangulation D BdM) (c : T.Branch) :
-    PLPieceIn (EuclideanSpace ℝ (Fin T.piece.ambientDim)) 3 M (T.branchCarrier c) :=
-  T.piece.piece.restrict (T.branchComplex c)
-    ((T.branchComplex_faces_subset c).trans T.faces_subset)
 
 @[simp]
 theorem branchPieceIn_complex
@@ -545,10 +498,6 @@ theorem pairwise_disjoint_branchCarrier
     (T.branchComplex_space_subset_piece d hzd) hzx.symm
   subst z
   exact Set.disjoint_left.mp (T.pairwise_disjoint_branchComplex_space hcd) hxc hzd
-
-def branchSet (T : NormalSingularSetTriangulation D BdM) (c : T.Branch) :
-    Set (doublePointSet D D.domain) :=
-  ((↑) : doublePointSet D D.domain → M) ⁻¹' T.branchCarrier c
 
 theorem iUnion_branchSet
     (T : NormalSingularSetTriangulation D BdM) :

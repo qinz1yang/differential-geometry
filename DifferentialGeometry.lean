@@ -26658,6 +26658,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.Boundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCapMatching
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCarrier
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCarrier.Defs
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCellSheetLabels
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCollarArcLift
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCollarCoordinates
