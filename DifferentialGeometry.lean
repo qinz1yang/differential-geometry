@@ -11491,7 +11491,6 @@ public import DifferentialGeometry.Geometry.Fibration.ZeroOverlapBinding
 public import DifferentialGeometry.Geometry.Fibration.ZeroRawAlignment
 public import DifferentialGeometry.Geometry.Fibration.ZeroRawAlignmentApplications
 public import DifferentialGeometry.Geometry.Fibration.ZeroRawAlignmentEdge
-public import DifferentialGeometry.Geometry.Flow.CurveShortening.RampAngle
 public import DifferentialGeometry.Geometry.Flow.CurveShortening.Sobolev.CurveSobolevRepresentation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Connection.Leibniz
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.CovariantDerivative.Estimate

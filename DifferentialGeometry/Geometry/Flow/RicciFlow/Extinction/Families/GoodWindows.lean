@@ -5,7 +5,9 @@ public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import DifferentialGeometry.Analysis.Integration.GoodWindowCovering
-public import DifferentialGeometry.Geometry.Flow.CurveShortening.RampAngle
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Projection
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Ramps
+public import DifferentialGeometry.Analysis.Integration.LipschitzIntegralBound
 
 @[expose] public section
 
