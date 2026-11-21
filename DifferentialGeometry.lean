@@ -8353,7 +8353,6 @@ public import DifferentialGeometry.Geometry.Comparison.Convexity.Balls
 public import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
 public import DifferentialGeometry.Geometry.Comparison.CradleComparison
 public import DifferentialGeometry.Geometry.Comparison.CradleEnlargementThreeFifths
-public import DifferentialGeometry.Geometry.Comparison.CradleIteration
 public import DifferentialGeometry.Geometry.Comparison.CradleIterationThreeFifths
 public import DifferentialGeometry.Geometry.Comparison.CradleSequence
 public import DifferentialGeometry.Geometry.Comparison.CradleSequenceThreeFifths
