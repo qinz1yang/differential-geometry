@@ -2074,7 +2074,6 @@ public import DifferentialGeometry.Analysis.Heat.Smoothing.Spectral.IteratedDoma
 public import DifferentialGeometry.Analysis.Heat.Smoothing.Spectral.Lift
 public import DifferentialGeometry.Analysis.HoleFilling
 public import DifferentialGeometry.Analysis.InnerProductSpace.ActiveWeightedSpectralRegularity
-public import DifferentialGeometry.Analysis.InnerProductSpace.AdjointRankMargin
 public import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentFactorization
 public import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentMapBounds
 public import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentMapLocality
