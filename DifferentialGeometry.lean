@@ -25327,8 +25327,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BigonBoundaryCrossin
 public import DifferentialGeometry.Topology.PiecewiseLinear.BigonCarrier
 public import DifferentialGeometry.Topology.PiecewiseLinear.BigonChart
 public import DifferentialGeometry.Topology.PiecewiseLinear.BigonChartTransport
-public import DifferentialGeometry.Topology.PiecewiseLinear.BigonCrosscutBypass
-public import DifferentialGeometry.Topology.PiecewiseLinear.BigonDiskMove
 public import DifferentialGeometry.Topology.PiecewiseLinear.BigonDrag
 public import DifferentialGeometry.Topology.PiecewiseLinear.BigonDragCrossings
 public import DifferentialGeometry.Topology.PiecewiseLinear.BigonDragHomeomorph
@@ -25555,8 +25553,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ChartCircleOrientati
 public import DifferentialGeometry.Topology.PiecewiseLinear.ChartComplexPiece
 public import DifferentialGeometry.Topology.PiecewiseLinear.ChartConjugate
 public import DifferentialGeometry.Topology.PiecewiseLinear.ChartCrossingConjugation
-public import DifferentialGeometry.Topology.PiecewiseLinear.ChartDiskCrossings
-public import DifferentialGeometry.Topology.PiecewiseLinear.ChartDiskMove
 public import DifferentialGeometry.Topology.PiecewiseLinear.ChartGlue
 public import DifferentialGeometry.Topology.PiecewiseLinear.ChartGluing
 public import DifferentialGeometry.Topology.PiecewiseLinear.ChartImagePLCell
@@ -26107,9 +26103,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.DiskFrontierPerturba
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskGluing
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskInteriorMove
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskLocalDegreeOrientation
-public import DifferentialGeometry.Topology.PiecewiseLinear.DiskMapHalfspaceExtension
-public import DifferentialGeometry.Topology.PiecewiseLinear.DiskMapHalfspaceHomotopy
-public import DifferentialGeometry.Topology.PiecewiseLinear.DiskMapHalfspaceScaling
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskMeetsGraph
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskMotionPullback
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskMotionTrace
@@ -27235,7 +27228,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PrismAnnulusTranspor
 public import DifferentialGeometry.Topology.PiecewiseLinear.PrismArc
 public import DifferentialGeometry.Topology.PiecewiseLinear.PrismArcPatch
 public import DifferentialGeometry.Topology.PiecewiseLinear.PrismBoundary
-public import DifferentialGeometry.Topology.PiecewiseLinear.PrismBoundaryExtension
 public import DifferentialGeometry.Topology.PiecewiseLinear.PrismCornerChart
 public import DifferentialGeometry.Topology.PiecewiseLinear.PrismCornerTransport
 public import DifferentialGeometry.Topology.PiecewiseLinear.PrismDisk
@@ -27623,7 +27615,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SublevelEmbedding
 public import DifferentialGeometry.Topology.PiecewiseLinear.SublevelGluing
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubsurfaceDiskIntersection
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubsurfaceInteriorComponent
-public import DifferentialGeometry.Topology.PiecewiseLinear.SupportedCrossingRemoval
 public import DifferentialGeometry.Topology.PiecewiseLinear.SupportedCurveCrossings
 public import DifferentialGeometry.Topology.PiecewiseLinear.SupportedHomeomorphism
 public import DifferentialGeometry.Topology.PiecewiseLinear.SupportedMotionInverse
