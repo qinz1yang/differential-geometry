@@ -90,7 +90,7 @@ theorem not_nonnegative_of_upper_barriers_div_time
 
 theorem not_nonnegative_area_upper_barriers_shift
     (A : ℝ → ℝ) (T c D : ℝ) (hT : 0 < T + c)
-    (_hD : 0 < D) (hDpi : D < 2 * Real.pi)
+    (hDpi : D < 2 * Real.pi)
     (hcontinuous : ContinuousOn A (Ici T))
     (hnonnegative : ∀ t ∈ Ici T, 0 ≤ A t)
     (hbarrier : ∀ t ∈ Ici T,
@@ -111,7 +111,7 @@ theorem not_nonnegative_area_upper_barriers_pi_shift
       hasLocalSmoothUpperBarrier A (Ici T) t
         (3 * A t / (4 * (t + c)) - Real.pi)) : False := by
   apply not_nonnegative_area_upper_barriers_shift A T c Real.pi hT
-    Real.pi_pos (by linarith [Real.pi_pos]) hcontinuous hnonnegative
+    (by linarith [Real.pi_pos]) hcontinuous hnonnegative
   intro t ht
   convert hbarrier t ht using 1
   ring
