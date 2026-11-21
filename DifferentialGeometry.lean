@@ -23681,9 +23681,7 @@ public import DifferentialGeometry.Topology.Manifold.ChartPatch.Transport
 public import DifferentialGeometry.Topology.Manifold.ChartPush
 public import DifferentialGeometry.Topology.Manifold.ChartRadius
 public import DifferentialGeometry.Topology.Manifold.ChartStability
-public import DifferentialGeometry.Topology.Manifold.ChartSupportedDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.ChartSupportedExtension
-public import DifferentialGeometry.Topology.Manifold.ChartSupportedIsotopy
 public import DifferentialGeometry.Topology.Manifold.ChartTube
 public import DifferentialGeometry.Topology.Manifold.ChartedSpaceHomeomorph
 public import DifferentialGeometry.Topology.Manifold.ChartedSpaceTransportDiffeomorph
@@ -24566,7 +24564,6 @@ public import DifferentialGeometry.Topology.Manifold.Sphere.PolarChart
 public import DifferentialGeometry.Topology.Manifold.SphereAnnulusBoundaryMatching
 public import DifferentialGeometry.Topology.Manifold.SphereBoundaryDomain
 public import DifferentialGeometry.Topology.Manifold.SphereBoundarySimplyConnected
-public import DifferentialGeometry.Topology.Manifold.SphereChartIsotopy
 public import DifferentialGeometry.Topology.Manifold.SphereCollarCoordinates
 public import DifferentialGeometry.Topology.Manifold.SphereCompactReduction
 public import DifferentialGeometry.Topology.Manifold.SphereCylinderAnnulus
@@ -24578,7 +24575,6 @@ public import DifferentialGeometry.Topology.Manifold.SphereDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.SphereDiffeomorphDegree
 public import DifferentialGeometry.Topology.Manifold.SphereDiffeomorphismIsotopyConnected
 public import DifferentialGeometry.Topology.Manifold.SphereDirection
-public import DifferentialGeometry.Topology.Manifold.SphereFixedPointIsotopy
 public import DifferentialGeometry.Topology.Manifold.SphereFrontierRegion
 public import DifferentialGeometry.Topology.Manifold.SphereGraphExtension
 public import DifferentialGeometry.Topology.Manifold.SphereIsometryOrientation
@@ -24598,7 +24594,6 @@ public import DifferentialGeometry.Topology.Manifold.SphereRadialDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.SphereRadialExtension
 public import DifferentialGeometry.Topology.Manifold.SphereRadialIsotopy
 public import DifferentialGeometry.Topology.Manifold.SphereRadialSuspension
-public import DifferentialGeometry.Topology.Manifold.SphereRelativeIsotopy
 public import DifferentialGeometry.Topology.Manifold.SphereTangentialExtension
 public import DifferentialGeometry.Topology.Manifold.SplitInducedOrientation
 public import DifferentialGeometry.Topology.Manifold.SquareFlowIsotopy
