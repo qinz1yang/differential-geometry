@@ -42,7 +42,7 @@ theorem hasCanonicalCutoffRecords_rescale {p₀ : CutoffParameters} {δ₀ ρ₀
     p₀ δ₀ _).mpr ⟨q.rescale μ hμ, fun i => (records i).rescale μ hμ,
       hrec.rescale μ hμ⟩
 
-private theorem cap_time_iff_P6M {μ t T θ s s' : ℝ} (hμ : 0 < μ) (hs : s' = μ * s) :
+private theorem cap_time_iff {μ t T θ s s' : ℝ} (hμ : 0 < μ) (hs : s' = μ * s) :
     t / μ - T / μ ≤ θ * s'⁻¹ ↔ t - T ≤ θ * s⁻¹ := by
   rw [hs, ← sub_div, mul_inv, show θ * (μ⁻¹ * s⁻¹) = θ * s⁻¹ / μ by ring]
   exact div_le_div_iff_of_pos_right hμ
@@ -58,12 +58,12 @@ theorem capWindowPoint_rescale_iff
     refine ⟨j, hl, H.traceOfRescale μ hμ A, b, x, ?_, hx, ?_⟩
     · exact hpt.trans
         (DFunLike.congr_fun (((records j).static b).rescale_window μ hμ) x)
-    · exact (cap_time_iff_P6M hμ (((records j).static b).rescale_scale μ hμ)).mp ht
+    · exact (cap_time_iff hμ (((records j).static b).rescale_scale μ hμ)).mp ht
   · rintro ⟨j, hl, A, b, x, hpt, hx, ht⟩
     refine ⟨j, hl, H.traceToRescale μ hμ A, b, x, ?_, hx, ?_⟩
     · exact hpt.trans
         (DFunLike.congr_fun (((records j).static b).rescale_window μ hμ) x).symm
-    · exact (cap_time_iff_P6M hμ (((records j).static b).rescale_scale μ hμ)).mpr ht
+    · exact (cap_time_iff hμ (((records j).static b).rescale_scale μ hμ)).mpr ht
 
 end RetainedCoreHistory
 

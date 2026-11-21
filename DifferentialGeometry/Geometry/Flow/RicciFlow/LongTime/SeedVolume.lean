@@ -17,7 +17,7 @@ namespace ObservedHistory
 
 universe u
 
-private theorem mem_ball_self_P6M (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
+private theorem mem_ball_self (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
     (y : (H.stageAt t).Carrier) {r : ℝ} (hr : 0 < r) :
     y ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) y r := by
   change riemannianEDistOf (H.stageMetric (H.activeStage t) t) y y < ENNReal.ofReal r
@@ -37,7 +37,7 @@ theorem eventually_riemannianBall_volume_ge_of_parabolic_rm_control {H : ℕ →
             (r₀ / Real.sqrt (R n))) := by
   filter_upwards [d.volume_ge 1 r₀ 1 one_pos hr₀ one_pos, hctrl] with n hn hc
   have hsR : 0 < Real.sqrt (R n) := Real.sqrt_pos.mpr (hR n)
-  have hy := mem_ball_self_P6M (H n) (t n) (y n) (div_pos one_pos hsR)
+  have hy := mem_ball_self (H n) (t n) (y n) (div_pos one_pos hsR)
   have h0 : (t n : ℝ) - 1 / R n ≤ t n := sub_le_self _ (div_pos one_pos (hR n)).le
   have hc' : (H n).isParabolicallyRmControlledBall (t n) (y n)
       (r₀ / Real.sqrt (R n)) := hc
@@ -76,7 +76,7 @@ theorem hseed_of_tracedKappa {Hs : ℕ → ObservedHistory.{u}}
   filter_upwards [hkappa 1 1 one_pos one_pos, hctrl, hradii.eventually_ge_atTop r₀]
     with n hn hc hρ
   have hsR : 0 < Real.sqrt (R n) := Real.sqrt_pos.mpr (hR n)
-  have hy := mem_ball_self_P6M (Hs n) (ts n) (ys n) (div_pos one_pos hsR)
+  have hy := mem_ball_self (Hs n) (ts n) (ys n) (div_pos one_pos hsR)
   have h0 : (ts n : ℝ) - 1 / R n ≤ ts n := sub_le_self _ (div_pos one_pos (hR n)).le
   have hρ' : r₀ / Real.sqrt (R n) ≤ ρnc n := (div_le_iff₀ hsR).mpr hρ
   have hc' : (Hs n).isParabolicallyRmControlledBall (ts n) (ys n)

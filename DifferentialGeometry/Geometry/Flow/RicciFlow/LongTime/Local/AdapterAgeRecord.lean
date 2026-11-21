@@ -54,7 +54,7 @@ namespace OrientedThreeStage.IncomingSlab
 
 variable {P : OrientedThreeStage.{u}} {a s : ℝ}
 
-private local instance stageSecondCountable_P6M : SecondCountableTopology P.Carrier :=
+private local instance stageSecondCountable : SecondCountableTopology P.Carrier :=
   ChartedSpace.secondCountable_of_sigmaCompact ThreeSpace P.Carrier
 
 theorem rescale_preserves_unbounded_curvature (G : P.IncomingSlab a s) (μ : ℝ) (hμ : 0 < μ)
@@ -76,7 +76,7 @@ theorem rescale_mem_terminalRegularOpen {G : P.IncomingSlab a s} (μ : ℝ) (hμ
     {y : P.Carrier} : y ∈ (G.rescale μ hμ).terminalRegularOpen ↔ y ∈ G.terminalRegularOpen := by
   rw [G.rescale_terminalRegularOpen μ hμ]
 
-private theorem metricScalarAt_cast_P6M {U V : TopologicalSpace.Opens P.Carrier} (hUV : U = V)
+private theorem metricScalarAt_cast {U V : TopologicalSpace.Opens P.Carrier} (hUV : U = V)
     {g : SmoothRiemannianMetric ThreeModel U} {g' : SmoothRiemannianMetric ThreeModel V}
     (hg : HEq g g') (x : V) (hx : x.1 ∈ U) :
     metricScalarAt g' x = metricScalarAt g ⟨x.1, hx⟩ := by
@@ -84,7 +84,7 @@ private theorem metricScalarAt_cast_P6M {U V : TopologicalSpace.Opens P.Carrier}
   obtain rfl := eq_of_heq hg
   rfl
 
-private theorem inFixedHamiltonIveyRegion_cast_P6M {U V : TopologicalSpace.Opens P.Carrier}
+private theorem inFixedHamiltonIveyRegion_cast {U V : TopologicalSpace.Opens P.Carrier}
     (hUV : U = V) {g : SmoothRiemannianMetric ThreeModel U}
     {g' : SmoothRiemannianMetric ThreeModel V} (hg : HEq g g') {c : ℝ} {x : V} (hx : x.1 ∈ U) :
     InFixedHamiltonIveyRegion g' c x ↔ InFixedHamiltonIveyRegion g c ⟨x.1, hx⟩ := by
@@ -92,7 +92,7 @@ private theorem inFixedHamiltonIveyRegion_cast_P6M {U V : TopologicalSpace.Opens
   obtain rfl := eq_of_heq hg
   rfl
 
-private theorem castNeck_sphereMark_P6M {U V : TopologicalSpace.Opens P.Carrier} (h : U = V)
+private theorem castNeck_sphereMark {U V : TopologicalSpace.Opens P.Carrier} (h : U = V)
     {g : SmoothRiemannianMetric ThreeModel U} {g' : SmoothRiemannianMetric ThreeModel V}
     (hg : HEq g g') {δ : ℝ} {k : ℕ} (N : NormalizedNeck g δ k) :
     (castNeck h hg N).sphereMark = N.sphereMark := by
@@ -105,7 +105,7 @@ variable {G : P.IncomingSlab a s}
 theorem TerminalLimitMetric.rescale_metricScalarAt (L : G.TerminalLimitMetric) (μ : ℝ)
     (hμ : 0 < μ) (x : (G.rescale μ hμ).terminalRegularOpen) (hx : x.1 ∈ G.terminalRegularOpen) :
     metricScalarAt (L.rescale μ hμ).metric x = μ * metricScalarAt L.metric ⟨x.1, hx⟩ := by
-  rw [metricScalarAt_cast_P6M (G.rescale_terminalRegularOpen μ hμ).symm
+  rw [metricScalarAt_cast (G.rescale_terminalRegularOpen μ hμ).symm
     (L.rescale_metric_heq μ hμ).symm x hx, metricScalarAt_scaleMetric, inv_inv]
 
 theorem TerminalLimitMetric.rescale_inFixedHamiltonIveyRegion_iff
@@ -113,14 +113,14 @@ theorem TerminalLimitMetric.rescale_inFixedHamiltonIveyRegion_iff
     {x : (G.rescale μ hμ).terminalRegularOpen} (hx : x.1 ∈ G.terminalRegularOpen) :
     InFixedHamiltonIveyRegion (L.rescale μ hμ).metric c x ↔
       InFixedHamiltonIveyRegion L.metric (μ * c) ⟨x.1, hx⟩ :=
-  (inFixedHamiltonIveyRegion_cast_P6M (G.rescale_terminalRegularOpen μ hμ).symm
+  (inFixedHamiltonIveyRegion_cast (G.rescale_terminalRegularOpen μ hμ).symm
     (L.rescale_metric_heq μ hμ).symm hx).trans
     (inFixedHamiltonIveyRegion_scaleMetric_inv_iff hμ)
 
 theorem TerminalLimitMetric.rescaleNeck_sphereMark (L : G.TerminalLimitMetric) {δ : ℝ}
     {k : ℕ} (N : NormalizedNeck L.metric δ k) (μ : ℝ) (hμ : 0 < μ) :
     (L.rescaleNeck N μ hμ).sphereMark = N.sphereMark :=
-  castNeck_sphereMark_P6M _ _ (N.rescale μ hμ)
+  castNeck_sphereMark _ _ (N.rescale μ hμ)
 
 end OrientedThreeStage.IncomingSlab
 
@@ -130,25 +130,25 @@ open OrientedThreeStage.IncomingSlab
 
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
 
-private theorem protected_le_P6M {μ S S' ρ ρ' : ℝ} (hμ : 0 < μ) (h1 : S' = μ * S)
+private theorem protected_le {μ S S' ρ ρ' : ℝ} (hμ : 0 < μ) (h1 : S' = μ * S)
     (hp : ρ' = ρ / Real.sqrt μ) (h : S' ≤ (ρ' ^ 2)⁻¹) : S ≤ (ρ ^ 2)⁻¹ := by
   rw [h1, hp, div_pow, Real.sq_sqrt hμ.le, inv_div, div_eq_mul_inv] at h
   exact le_of_mul_le_mul_left h hμ
 
-private theorem le_protected_P6M {μ S S' ρ ρ' : ℝ} (hμ : 0 < μ) (h1 : S' = μ * S)
+private theorem le_protected {μ S S' ρ ρ' : ℝ} (hμ : 0 < μ) (h1 : S' = μ * S)
     (hp : ρ' = ρ / Real.sqrt μ) (h : S ≤ (ρ ^ 2)⁻¹) : S' ≤ (ρ' ^ 2)⁻¹ := by
   rw [h1, hp, div_pow, Real.sq_sqrt hμ.le, inv_div, div_eq_mul_inv]
   exact mul_le_mul_of_nonneg_left h hμ.le
 
-private theorem div_le_iff_mul_P6M {μ L Y : ℝ} (hμ : 0 < μ) : L / μ ≤ Y ↔ L ≤ μ * Y := by
+private theorem div_le_iff_mul {μ L Y : ℝ} (hμ : 0 < μ) : L / μ ≤ Y ↔ L ≤ μ * Y := by
   rw [div_le_iff₀ hμ, mul_comm]
 
-private theorem le_scaleMetric_P6M {X : Type*} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
+private theorem le_scaleMetric {X : Type*} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
     [IsManifold ThreeModel ∞ X] (g : SmoothRiemannianMetric ThreeModel X) {μ L : ℝ}
     (hμ : 0 < μ) (x : X) (h : L / μ ≤ metricScalarAt g x) :
     L ≤ metricScalarAt (scaleMetric μ⁻¹ (inv_pos.mpr hμ) g) x := by
   rw [metricScalarAt_scaleMetric, inv_inv]
-  exact (div_le_iff_mul_P6M hμ).mp h
+  exact (div_le_iff_mul hμ).mp h
 
 def rescale (R : GeometricCutoffRecord H i p) (μ : ℝ) (hμ : 0 < μ) :
     GeometricCutoffRecord (H.rescale μ hμ) i (p.rescale μ hμ) where
@@ -183,7 +183,7 @@ def rescale (R : GeometricCutoffRecord H i p) (μ : ℝ) (hμ : 0 < μ) :
   protected_interior x hx := by
     have hx0 : x.1 ∈ (H.event i).incoming.terminalRegularOpen :=
       (rescale_mem_terminalRegularOpen (G := (H.event i).incoming) μ hμ).mp x.2
-    exact R.protected_interior ⟨x.1, hx0⟩ (protected_le_P6M hμ
+    exact R.protected_interior ⟨x.1, hx0⟩ (protected_le hμ
       ((H.event i).terminal.rescale_metricScalarAt μ hμ x hx0)
       (p.rescale_eval μ hμ (H.time i.succ)).2.2 hx)
   retained_meets_protected c hc := by
@@ -191,7 +191,7 @@ def rescale (R : GeometricCutoffRecord H i p) (μ : ℝ) (hμ : 0 < μ) :
     obtain ⟨x, hx, hcx, hle⟩ := hR
     have hx1 : x.1 ∈ ((H.event i).incoming.rescale μ hμ).terminalRegularOpen :=
       (rescale_mem_terminalRegularOpen (G := (H.event i).incoming) μ hμ).mpr x.2
-    exact ⟨⟨x.1, hx1⟩, hx, hcx, le_protected_P6M hμ
+    exact ⟨⟨x.1, hx1⟩, hx, hcx, le_protected hμ
       ((H.event i).terminal.rescale_metricScalarAt μ hμ ⟨x.1, hx1⟩ x.2)
       (p.rescale_eval μ hμ (H.time i.succ)).2.2 hle⟩
   one_retained_side := R.one_retained_side
@@ -233,10 +233,10 @@ def rescale (R : GeometricCutoffRecord H i p) (μ : ℝ) (hμ : 0 < μ) :
       have hy1 : y.1 ∈ ((H.event i).incoming.rescale μ hμ).terminalRegularOpen :=
         (rescale_mem_terminalRegularOpen (G := (H.event i).incoming) μ hμ).mpr y.2
       have h1 := (H.event i).terminal.rescale_metricScalarAt μ hμ ⟨y.1, hy1⟩ y.2
-      exact (div_le_iff_mul_P6M hμ).mpr ((hall ⟨y.1, hy1⟩).trans_eq h1)
-    have hL' : L / μ ≤ 0 := (div_le_iff_mul_P6M hμ).mpr (by rw [mul_zero]; exact hL)
+      exact (div_le_iff_mul hμ).mpr ((hall ⟨y.1, hy1⟩).trans_eq h1)
+    have hL' : L / μ ≤ 0 := (div_le_iff_mul hμ).mpr (by rw [mul_zero]; exact hL)
     have h := R.scalar_preserving (L / μ) hL' hall' x
-    exact le_scaleMetric_P6M (H.event i).outputMetric hμ x h
+    exact le_scaleMetric (H.event i).outputMetric hμ x h
 
 end GeometricCutoffRecord
 
