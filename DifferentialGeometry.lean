@@ -7563,7 +7563,6 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamil
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyQuantitative
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyQuantitativeApplications
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyWithZero
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.ModelCircleBundleConnectedLevel
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.OriginalSlabCompactness
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChart
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChartApplications
