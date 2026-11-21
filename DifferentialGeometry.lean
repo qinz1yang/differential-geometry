@@ -26377,7 +26377,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Quotient.
 public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Quotient.PolyhedralQuotient
 public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Quotient.RealizedPolyhedralQuotient
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralArc
-public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralAttachmentComponents
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralBallBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralBallTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralBoundary
