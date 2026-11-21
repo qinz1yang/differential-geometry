@@ -806,17 +806,17 @@ theorem modifiedNormalForm_recombine_scale_le {n k : ℕ} (hk : k ≤ n) (c ε �
       ‖negPart hk (recombine hk a b)‖ ^ 2 := by
     have hnegp : negPart hk (recombine hk a (s • b)) = negPart hk (recombine hk a b) := by
       ext i
-      simp [negPart, recombine_negPart]
+      rw [negPart_recombine hk a (s • b), negPart_recombine hk a b]
     rw [hnegp]
   have hpos : ‖posPart hk (recombine hk a (s • b))‖ = s * ‖b‖ := by
     have hval : posPart hk (recombine hk a (s • b)) = s • b := by
       ext j
-      simp [posPart, recombine_posPart]
+      rw [posPart_recombine]
     rw [hval, norm_smul, Real.norm_eq_abs, abs_of_nonneg hs0]
   have hpos1 : ‖posPart hk (recombine hk a b)‖ = ‖b‖ := by
     have hval : posPart hk (recombine hk a b) = b := by
       ext j
-      simp [posPart, recombine_posPart]
+      rw [posPart_recombine]
     rw [hval]
   have hgam : modGamma δ ‖b‖ ≤ modGamma δ (s * ‖b‖) := by
     have hle : s * ‖b‖ ≤ ‖b‖ := by
@@ -965,10 +965,10 @@ theorem modifiedCollarRetraction_mem_lowerCellUnion {n k : ℕ} (hk : k ≤ n) (
         rw [morseNormalForm_split]
         have hneg' : negPart hk (recombine hk (negPart hk y) (s • posPart hk y)) = negPart hk y := by
           ext i
-          simp [negPart, recombine_negPart]
+          rw [negPart_recombine]
         have hpos' : posPart hk (recombine hk (negPart hk y) (s • posPart hk y)) = s • posPart hk y := by
           ext j
-          simp [posPart, recombine_posPart]
+          rw [posPart_recombine]
         rw [hneg', hpos']
         rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hs0]
         nlinarith [hsq]
@@ -1931,16 +1931,16 @@ private lemma morseNorm_recombine_scale_le {n k : ℕ} (hk : k ≤ n)
       morseNorm_sq_eq_negPart_add_posPart hk (recombine hk a b)]
     have hna : negPart hk (recombine hk a (s • b)) = a := by
       ext i
-      simp [negPart, recombine_negPart]
+      rw [negPart_recombine]
     have hpa : posPart hk (recombine hk a (s • b)) = s • b := by
       ext j
-      simp [posPart, recombine_posPart]
+      rw [posPart_recombine]
     have hnb : negPart hk (recombine hk a b) = a := by
       ext i
-      simp [negPart, recombine_negPart]
+      rw [negPart_recombine]
     have hpb : posPart hk (recombine hk a b) = b := by
       ext j
-      simp [posPart, recombine_posPart]
+      rw [posPart_recombine]
     rw [hna, hpa, hnb, hpb]
     rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hs0]
     have habs : |s| ≤ |(1 : ℝ)| := by

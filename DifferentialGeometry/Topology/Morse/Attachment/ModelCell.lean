@@ -461,16 +461,6 @@ theorem posPart_bot {n : ℕ} (y : MorseModel n) :
   apply Fin.ext
   simp [posIdx]
 
-theorem recombine_negPart {n k : ℕ} (hk : k ≤ n) (a : EuclideanSpace ℝ (Fin k))
-    (b : EuclideanSpace ℝ (Fin (n - k))) (i : Fin k) :
-    recombine hk a b (negIdx hk i) = a i := by
-  rw [ofLp_recombine_eq_split]
-  exact EuclideanSplit.recombine_negPart hk a b i
-theorem recombine_posPart {n k : ℕ} (hk : k ≤ n) (a : EuclideanSpace ℝ (Fin k))
-    (b : EuclideanSpace ℝ (Fin (n - k))) (j : Fin (n - k)) :
-    recombine hk a b (posIdx hk j) = b j := by
-  rw [ofLp_recombine_eq_split]
-  exact EuclideanSplit.recombine_posPart hk a b j
 theorem recombine_top {n : ℕ} (a : EuclideanSpace ℝ (Fin n))
     (b : EuclideanSpace ℝ (Fin (n - n))) :
     recombine (le_rfl : n ≤ n) a b = a := by
@@ -521,7 +511,9 @@ theorem morseNormalForm_recombine {n k : ℕ} (hk : k ≤ n) (c ε : ℝ)
           = ∑ i : Fin k, - (negPart hk (cellMap ε u) i) ^ 2 := by
             apply Finset.sum_congr rfl
             intro i hi
-            rw [recombine_negPart]
+            rw [ofLp_recombine_eq_split,
+              show negIdx hk i = EuclideanSplit.negIdx hk i from rfl,
+              EuclideanSplit.recombine_negPart]
       _ = -((ε ^ 2) * ‖u‖ ^ 2) := by
         rw [Finset.sum_neg_distrib]
         congr 1
@@ -536,7 +528,9 @@ theorem morseNormalForm_recombine {n k : ℕ} (hk : k ≤ n) (c ε : ℝ)
           = ∑ j : Fin (n - k), (v j) ^ 2 := by
             apply Finset.sum_congr rfl
             intro j hj
-            rw [recombine_posPart]
+            rw [ofLp_recombine_eq_split,
+              show posIdx hk j = EuclideanSplit.posIdx hk j from rfl,
+              EuclideanSplit.recombine_posPart]
       _ = ‖v‖ ^ 2 := by
         exact (EuclideanSpace.real_norm_sq_eq v).symm
   rw [hneg, hpos]
@@ -579,11 +573,16 @@ theorem spineMap_split {n k : ℕ} (hk : k ≤ n) (c : ℝ) (y : MorseModel n) :
   have hneg : negPart hk (spineMap hk y) = negPart hk y := by
     ext i
     dsimp [spineMap, negPart]
-    rw [recombine_negPart]
+    rw [ofLp_recombine_eq_split,
+      show negIdx hk i = EuclideanSplit.negIdx hk i from rfl,
+      EuclideanSplit.recombine_negPart]
+    rfl
   have hpos : posPart hk (spineMap hk y) = 0 := by
     ext j
     dsimp [spineMap, posPart]
-    rw [recombine_posPart]
+    rw [ofLp_recombine_eq_split,
+      show posIdx hk j = EuclideanSplit.posIdx hk j from rfl,
+      EuclideanSplit.recombine_posPart]
     simp
   rw [morseNormalForm_split hk c (spineMap hk y), hpos, hneg]
   simp
@@ -636,7 +635,9 @@ theorem spineMap_mem_cell {n k : ℕ} (hk : k ≤ n) (ε : ℝ) (hε : 0 < ε)
       _ = negPart hk y ⟨i.val, hi⟩ := by
         field_simp [hr.ne']
       _ = recombine hk (negPart hk y) 0 (negIdx hk ⟨i.val, hi⟩) := by
-        rw [recombine_negPart]
+        rw [ofLp_recombine_eq_split,
+          show negIdx hk ⟨i.val, hi⟩ = EuclideanSplit.negIdx hk ⟨i.val, hi⟩ from rfl,
+          EuclideanSplit.recombine_negPart]
       _ = recombine hk (negPart hk y) 0 i := by
         exact congrArg (recombine hk (negPart hk y) 0) hi'.symm
   · have hi' : i = posIdx hk ⟨i.val - k, by
@@ -652,7 +653,10 @@ theorem spineMap_mem_cell {n k : ℕ} (hk : k ≤ n) (ε : ℝ) (hε : 0 < ε)
           = cellMap (Real.sqrt (2 * ε)) (x : EuclideanSpace ℝ (Fin k)) (posIdx hk ⟨i.val - k, _⟩) := by rw [← hi']
       _ = 0 := cellMap_posIdx hk (Real.sqrt (2 * ε)) (x : EuclideanSpace ℝ (Fin k)) ⟨i.val - k, _⟩
       _ = recombine hk (negPart hk y) 0 (posIdx hk ⟨i.val - k, _⟩) := by
-        rw [recombine_posPart]
+        rw [ofLp_recombine_eq_split,
+          show posIdx hk ⟨i.val - k, by omega⟩ =
+            EuclideanSplit.posIdx hk ⟨i.val - k, by omega⟩ from rfl,
+          EuclideanSplit.recombine_posPart]
         rfl
       _ = recombine hk (negPart hk y) 0 i := by
         exact congrArg (recombine hk (negPart hk y) 0) hi'.symm
@@ -715,12 +719,18 @@ theorem cellRetractionStep_level {n k : ℕ} (hk : k ≤ n) (c : ℝ) {t : ℝ} 
   have hneg : negPart hk (cellRetractionStep hk t y) = negPart hk y := by
     ext i
     dsimp [cellRetractionStep, negPart]
-    rw [recombine_negPart]
+    rw [ofLp_recombine_eq_split,
+      show negIdx hk i = EuclideanSplit.negIdx hk i from rfl,
+      EuclideanSplit.recombine_negPart]
+    rfl
   have hpos : posPart hk (cellRetractionStep hk t y) = t • posPart hk y := by
     ext j
     dsimp [cellRetractionStep, posPart]
-    rw [recombine_posPart]
-    simp
+    rw [ofLp_recombine_eq_split,
+      show posIdx hk j = EuclideanSplit.posIdx hk j from rfl,
+      EuclideanSplit.recombine_posPart]
+    change t * y (posIdx hk j) = t * y (EuclideanSplit.posIdx hk j)
+    rfl
   rw [morseNormalForm_split hk c (cellRetractionStep hk t y), hpos, hneg]
   rw [norm_smul, mul_pow]
   rw [Real.norm_eq_abs, sq_abs]
@@ -1078,14 +1088,14 @@ theorem morseNorm_sq_recombine {n k : ℕ} (hk : k ≤ n)
   have h3 : ‖b‖ ^ 2 = ∑ j : Fin (n - k), (b j) ^ 2 := by
     simpa using (EuclideanSpace.real_norm_sq_eq b)
   rw [h1, h2, h3]
-  rw [sum_split_fin hk (fun i : Fin n => ((recombine hk a b) i) ^ 2)]
+  rw [EuclideanSplit.sum_split_fin hk (fun i : Fin n => ((recombine hk a b) i) ^ 2)]
   congr 1
   · apply Finset.sum_congr rfl
     intro i hi
-    rw [recombine_negPart]
+    rw [ofLp_recombine_eq_split, EuclideanSplit.recombine_negPart]
   · apply Finset.sum_congr rfl
     intro j hj
-    rw [recombine_posPart]
+    rw [ofLp_recombine_eq_split, EuclideanSplit.recombine_posPart]
 
 private theorem morseNorm_le_of_sq_le {n : ℕ} {y z : MorseModel n}
     (h : morseNorm n y ^ 2 ≤ morseNorm n z ^ 2) : morseNorm n y ≤ morseNorm n z := by
@@ -1131,7 +1141,10 @@ theorem norm_cellMap_le {n k : ℕ} (hk : k ≤ n) (ε R : ℝ) (hR : Real.sqrt 
       simpa [morseNorm] using
         (EuclideanSpace.real_norm_sq_eq (WithLp.toLp 2 (cellMap (Real.sqrt (2 * ε)) x)))
     rw [h1]
-    rw [sum_split_fin hk (fun i : Fin n => ((cellMap (Real.sqrt (2 * ε)) x) i) ^ 2)]
+    rw [EuclideanSplit.sum_split_fin hk (fun i : Fin n => ((cellMap (Real.sqrt (2 * ε)) x) i) ^ 2)]
+    change (∑ i : Fin k, ((cellMap (Real.sqrt (2 * ε)) x) (negIdx hk i)) ^ 2) +
+        (∑ j : Fin (n - k), ((cellMap (Real.sqrt (2 * ε)) x) (posIdx hk j)) ^ 2) ≤
+      (Real.sqrt (2 * ε)) ^ 2
     have hneg : (∑ i : Fin k, ((cellMap (Real.sqrt (2 * ε)) x) (negIdx hk i)) ^ 2) ≤
         (Real.sqrt (2 * ε)) ^ 2 * ‖x‖ ^ 2 := by
       calc
@@ -1728,7 +1741,7 @@ theorem hasDerivAt_modelFlow {n k : ℕ} (hk : k ≤ n) (t : ℝ) (y : MorseMode
     have hconst : ∀ s : ℝ, modelFlow hk s y (negIdx hk i') = negPart hk y i' := by
       intro s
       dsimp [modelFlow]
-      exact recombine_negPart hk (negPart hk y)
+      exact EuclideanSplit.recombine_negPart hk (negPart hk y)
         ((Real.sqrt (1 - 2 * s / ‖posPart hk y‖ ^ 2)) • posPart hk y) i'
     have hfield : modelFlowField hk (modelFlow hk t y) (negIdx hk i') = 0 := by
       change negPart hk (modelFlowField hk (modelFlow hk t y)) i' = 0
@@ -1746,7 +1759,7 @@ theorem hasDerivAt_modelFlow {n k : ℕ} (hk : k ≤ n) (t : ℝ) (y : MorseMode
         (Real.sqrt (1 - 2 * s / ‖posPart hk y‖ ^ 2)) • posPart hk y j := by
       intro s
       dsimp [modelFlow]
-      exact recombine_posPart hk (negPart hk y)
+      exact EuclideanSplit.recombine_posPart hk (negPart hk y)
         ((Real.sqrt (1 - 2 * s / ‖posPart hk y‖ ^ 2)) • posPart hk y) j
     have hfield : modelFlowField hk (modelFlow hk t y) (posIdx hk j) =
         (-(‖posPart hk (modelFlow hk t y)‖ ^ 2)⁻¹ • posPart hk (modelFlow hk t y)) j := by
@@ -1857,12 +1870,6 @@ theorem modelHandleMap_negPart_norm_sq_le {n k : ℕ} (hk : k ≤ n) (ε r : ℝ
       nlinarith only [h2sq, hε, sq_nonneg r]
     _ = 2 * ε + r ^ 2 := rfl
 
-theorem modelHandleMap_posPart {n k : ℕ} (hk : k ≤ n) (ε r : ℝ)
-    (p : StandardHandle k (n - k)) :
-    posPart hk (modelHandleMap hk ε r p) =
-      r • (p.2 : EuclideanSpace ℝ (Fin (n - k))) := by
-  rw [modelHandleMap_eq_general, posPart_eq_split]
-  exact DifferentialGeometry.Topology.Handle.ModelHandle.modelHandleMap_posPart hk ε r p
 theorem modelHandleMap_f_value {n k : ℕ} (hk : k ≤ n) (c ε r : ℝ) (hε : 0 ≤ ε)
     (p : StandardHandle k (n - k)) :
     morseNormalForm hk c (modelHandleMap hk ε r p) =
@@ -2042,7 +2049,9 @@ theorem modelHandleMap_mem {n k : ℕ} (hk : k ≤ n) (ε r : ℝ) (hε : 0 ≤ 
     modelHandleMap hk ε r p ∈ modelHandle hk ε r := by
   dsimp [modelHandle]
   constructor
-  · rw [modelHandleMap_posPart]
+  · rw [show posPart hk (modelHandleMap hk ε r p) =
+        r • (p.2 : EuclideanSpace ℝ (Fin (n - k))) from
+      DifferentialGeometry.Topology.Handle.ModelHandle.modelHandleMap_posPart hk ε r p]
     rw [norm_smul]
     rw [Real.norm_eq_abs]
     rw [mul_pow]
@@ -2052,7 +2061,10 @@ theorem modelHandleMap_mem {n k : ℕ} (hk : k ≤ n) (ε r : ℝ) (hε : 0 ≤ 
         linarith [norm_nonneg (p.2 : EuclideanSpace ℝ (Fin (n - k)))]
       exact (sq_le_sq' hneg p.2.2).trans_eq (by norm_num : (1 : ℝ) ^ 2 = 1)
     nlinarith only [hw]
-  · rw [modelHandleMap_posPart, modelHandleMap_negPart]
+  · rw [show posPart hk (modelHandleMap hk ε r p) =
+        r • (p.2 : EuclideanSpace ℝ (Fin (n - k))) from
+      DifferentialGeometry.Topology.Handle.ModelHandle.modelHandleMap_posPart hk ε r p,
+      modelHandleMap_negPart]
     rw [norm_smul]
     rw [Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _)]
     rw [mul_pow]
@@ -5986,8 +5998,10 @@ theorem contDiff_modelLowerRoundMap {n k : ℕ} (hk : k ≤ n) (ε r δ θ : ℝ
         rfl
       conv_lhs => rw [hneq]
       rw [← recombine_decompose hk (modelLowerRoundMap hk ε r δ θ y)]
-      rw [recombine_negPart hk (negPart hk (modelLowerRoundMap hk ε r δ θ y))
-        (posPart hk (modelLowerRoundMap hk ε r δ θ y)) ⟨i.val, hi⟩]
+      rw [ofLp_recombine_eq_split,
+        show negIdx hk ⟨i.val, hi⟩ = EuclideanSplit.negIdx hk ⟨i.val, hi⟩ from rfl,
+        EuclideanSplit.recombine_negPart hk (negPart hk (modelLowerRoundMap hk ε r δ θ y))
+          (posPart hk (modelLowerRoundMap hk ε r δ θ y)) ⟨i.val, hi⟩]
       rw [modelLowerRoundMap_negPart]
     rw [hcoord]
     fun_prop
@@ -6003,8 +6017,10 @@ theorem contDiff_modelLowerRoundMap {n k : ℕ} (hk : k ≤ n) (ε r δ θ : ℝ
         omega
       conv_lhs => rw [hneq]
       rw [← recombine_decompose hk (modelLowerRoundMap hk ε r δ θ y)]
-      rw [recombine_posPart hk (negPart hk (modelLowerRoundMap hk ε r δ θ y))
-        (posPart hk (modelLowerRoundMap hk ε r δ θ y)) ⟨i.val - k, hi'⟩]
+      rw [ofLp_recombine_eq_split,
+        show posIdx hk ⟨i.val - k, hi'⟩ = EuclideanSplit.posIdx hk ⟨i.val - k, hi'⟩ from rfl,
+        EuclideanSplit.recombine_posPart hk (negPart hk (modelLowerRoundMap hk ε r δ θ y))
+          (posPart hk (modelLowerRoundMap hk ε r δ θ y)) ⟨i.val - k, hi'⟩]
       rw [modelLowerRoundMap_posPart]
       simp
     rw [hcoord]
@@ -6077,8 +6093,10 @@ theorem contDiff_modelLowerRoundMapGlobal {n k : ℕ} (hk : k ≤ n) (c ε r δ 
         rfl
       conv_lhs => rw [hneq]
       rw [← recombine_decompose hk (modelLowerRoundMapGlobal hk c ε r δ θ η y)]
-      rw [recombine_negPart hk (negPart hk (modelLowerRoundMapGlobal hk c ε r δ θ η y))
-        (posPart hk (modelLowerRoundMapGlobal hk c ε r δ θ η y)) ⟨i.val, hi⟩]
+      rw [ofLp_recombine_eq_split,
+        show negIdx hk ⟨i.val, hi⟩ = EuclideanSplit.negIdx hk ⟨i.val, hi⟩ from rfl,
+        EuclideanSplit.recombine_negPart hk (negPart hk (modelLowerRoundMapGlobal hk c ε r δ θ η y))
+          (posPart hk (modelLowerRoundMapGlobal hk c ε r δ θ η y)) ⟨i.val, hi⟩]
       rw [modelLowerRoundMapGlobal_negPart]
     rw [hcoord]
     fun_prop
@@ -6094,8 +6112,10 @@ theorem contDiff_modelLowerRoundMapGlobal {n k : ℕ} (hk : k ≤ n) (c ε r δ 
         omega
       conv_lhs => rw [hneq]
       rw [← recombine_decompose hk (modelLowerRoundMapGlobal hk c ε r δ θ η y)]
-      rw [recombine_posPart hk (negPart hk (modelLowerRoundMapGlobal hk c ε r δ θ η y))
-        (posPart hk (modelLowerRoundMapGlobal hk c ε r δ θ η y)) ⟨i.val - k, hi'⟩]
+      rw [ofLp_recombine_eq_split,
+        show posIdx hk ⟨i.val - k, hi'⟩ = EuclideanSplit.posIdx hk ⟨i.val - k, hi'⟩ from rfl,
+        EuclideanSplit.recombine_posPart hk (negPart hk (modelLowerRoundMapGlobal hk c ε r δ θ η y))
+          (posPart hk (modelLowerRoundMapGlobal hk c ε r δ θ η y)) ⟨i.val - k, hi'⟩]
       rw [modelLowerRoundMapGlobal_posPart]
       simp
     rw [hcoord]
@@ -6853,7 +6873,9 @@ theorem modelHandleRoundMap_attaching_eq_lower {n k : ℕ} (hk : k ≤ n) (ε r 
       posPart hk (modelLowerRoundMap hk ε r δ θ (modelHandleMap hk ε r p)) := by
     rw [modelHandleRoundMap_posPart]
     rw [modelLowerRoundMap_posPart]
-    rw [modelHandleMap_posPart]
+    rw [show posPart hk (modelHandleMap hk ε r p) =
+        r • (p.2 : EuclideanSpace ℝ (Fin (n - k))) from
+      DifferentialGeometry.Topology.Handle.ModelHandle.modelHandleMap_posPart hk ε r p]
     let w : EuclideanSpace ℝ (Fin (n - k)) := p.2
     let t : ℝ := 2 * ε + r ^ 2 * ‖w‖ ^ 2
     have hq0 : modelRoundCapQ ε r δ θ (‖(p.1 : EuclideanSpace ℝ (Fin k))‖ ^ 2) (‖w‖ ^ 2) =
@@ -7321,8 +7343,10 @@ theorem contDiff_modelLowerRoundMapUnround {n k : ℕ} (hk : k ≤ n) (ε r δ �
         rfl
       conv_lhs => rw [hneq]
       rw [← recombine_decompose hk (modelLowerRoundMapUnround hk ε r δ θ y)]
-      rw [recombine_negPart hk (negPart hk (modelLowerRoundMapUnround hk ε r δ θ y))
-        (posPart hk (modelLowerRoundMapUnround hk ε r δ θ y)) ⟨i.val, hi⟩]
+      rw [ofLp_recombine_eq_split,
+        show negIdx hk ⟨i.val, hi⟩ = EuclideanSplit.negIdx hk ⟨i.val, hi⟩ from rfl,
+        EuclideanSplit.recombine_negPart hk (negPart hk (modelLowerRoundMapUnround hk ε r δ θ y))
+          (posPart hk (modelLowerRoundMapUnround hk ε r δ θ y)) ⟨i.val, hi⟩]
       rw [modelLowerRoundMapUnround_negPart]
     rw [hcoord]
     fun_prop
@@ -7338,8 +7362,10 @@ theorem contDiff_modelLowerRoundMapUnround {n k : ℕ} (hk : k ≤ n) (ε r δ �
         omega
       conv_lhs => rw [hneq]
       rw [← recombine_decompose hk (modelLowerRoundMapUnround hk ε r δ θ y)]
-      rw [recombine_posPart hk (negPart hk (modelLowerRoundMapUnround hk ε r δ θ y))
-        (posPart hk (modelLowerRoundMapUnround hk ε r δ θ y)) ⟨i.val - k, hi'⟩]
+      rw [ofLp_recombine_eq_split,
+        show posIdx hk ⟨i.val - k, hi'⟩ = EuclideanSplit.posIdx hk ⟨i.val - k, hi'⟩ from rfl,
+        EuclideanSplit.recombine_posPart hk (negPart hk (modelLowerRoundMapUnround hk ε r δ θ y))
+          (posPart hk (modelLowerRoundMapUnround hk ε r δ θ y)) ⟨i.val - k, hi'⟩]
       rw [modelLowerRoundMapUnround_posPart]
       simp
     rw [hcoord]
@@ -9375,7 +9401,9 @@ private theorem contDiffOn_recombine_handle {n k : ℕ} (hk : k ≤ n)
         apply Fin.ext
         rfl
       conv_lhs => rw [hneq]
-      rw [recombine_negPart hk (f p • p.1) (g p • p.2) ⟨i.val, hi⟩]
+      rw [ofLp_recombine_eq_split,
+        show negIdx hk ⟨i.val, hi⟩ = EuclideanSplit.negIdx hk ⟨i.val, hi⟩ from rfl,
+        EuclideanSplit.recombine_negPart hk (f p • p.1) (g p • p.2) ⟨i.val, hi⟩]
       rfl
     rw [hcoord]
     exact hf.mul (by fun_prop : ContDiffOn ℝ (⊤ : ℕ∞)
@@ -9390,7 +9418,9 @@ private theorem contDiffOn_recombine_handle {n k : ℕ} (hk : k ≤ n)
         dsimp [posIdx]
         omega
       conv_lhs => rw [hneq]
-      rw [recombine_posPart hk (f p • p.1) (g p • p.2) ⟨i.val - k, hi'⟩]
+      rw [ofLp_recombine_eq_split,
+        show posIdx hk ⟨i.val - k, hi'⟩ = EuclideanSplit.posIdx hk ⟨i.val - k, hi'⟩ from rfl,
+        EuclideanSplit.recombine_posPart hk (f p • p.1) (g p • p.2) ⟨i.val - k, hi'⟩]
       rfl
     rw [hcoord]
     exact hg.mul (by fun_prop : ContDiffOn ℝ (⊤ : ℕ∞)

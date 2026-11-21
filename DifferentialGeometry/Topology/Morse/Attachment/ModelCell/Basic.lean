@@ -119,11 +119,6 @@ theorem morseNorm_piNorm_le {n : ℕ} (y : MorseModel n) : ‖y‖ ≤ morseNorm
     have h := PiLp.norm_apply_le (p := 2) (x := WithLp.toLp 2 y) i
     simpa [morseNorm] using h)
 
-theorem sum_split_fin {n k : ℕ} (hk : k ≤ n) (f : Fin n → ℝ) :
-    (∑ i : Fin n, f i) =
-      (∑ i : Fin k, f (negIdx hk i)) + (∑ j : Fin (n - k), f (posIdx hk j)) := by
-  exact EuclideanSplit.sum_split_fin hk f
-
 theorem morseNorm_sq_eq_negPart_add_posPart {n k : ℕ} (hk : k ≤ n) (y : MorseModel n) :
     morseNorm n y ^ 2 = ‖negPart hk y‖ ^ 2 + ‖posPart hk y‖ ^ 2 := by
   rw [morseNorm, negPart_eq_split, posPart_eq_split]
@@ -451,15 +446,17 @@ theorem w_sum_reindexed {n k : ℕ} (hk : k ≤ n) (w : Fin n → ℝ)
             (fun i : Fin n => w i * (y (σe.symm i)) ^ 2)
             (by intro j; simp)
     _ = (∑ i : Fin k, - (y (negIdx hk i)) ^ 2) + (∑ j : Fin (n - k), (y (posIdx hk j)) ^ 2) := by
-      rw [sum_split_fin hk (fun j : Fin n => w (σe j) * (y j) ^ 2)]
+      rw [EuclideanSplit.sum_split_fin hk (fun j : Fin n => w (σe j) * (y j) ^ 2)]
       congr 1
       · apply Finset.sum_congr rfl
         intro i hi
-        rw [hwneg i]
+        rw [show w (σe (EuclideanSplit.negIdx hk i)) = -1 from hwneg i]
+        rw [show negIdx hk i = EuclideanSplit.negIdx hk i from rfl]
         ring
       · apply Finset.sum_congr rfl
         intro j hj
-        rw [hwpos j]
+        rw [show w (σe (EuclideanSplit.posIdx hk j)) = 1 from hwpos j]
+        rw [show posIdx hk j = EuclideanSplit.posIdx hk j from rfl]
         simp
 
 @[expose] def addHomeo (n : ℕ) (a : MorseModel n) : MorseModel n ≃ₜ MorseModel n where
