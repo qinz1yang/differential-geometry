@@ -394,7 +394,6 @@ public import DifferentialGeometry.Analysis.Calculus.GraphCoverageAdapters
 public import DifferentialGeometry.Analysis.Calculus.GraphRankAdjustment
 public import DifferentialGeometry.Analysis.Calculus.GrowthBounds
 public import DifferentialGeometry.Analysis.Calculus.Hadamard.NormalizedFactor
-public import DifferentialGeometry.Analysis.Calculus.Hadamard.Parametric
 public import DifferentialGeometry.Analysis.Calculus.Hadamard.Within
 public import DifferentialGeometry.Analysis.Calculus.HadamardJets
 public import DifferentialGeometry.Analysis.Calculus.Hessian.Quadratic
