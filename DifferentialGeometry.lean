@@ -1137,7 +1137,6 @@ public import DifferentialGeometry.Analysis.Complex.WeakHolomorphic.BoundedMolli
 public import DifferentialGeometry.Analysis.Complex.WeakHolomorphic.Continuous
 public import DifferentialGeometry.Analysis.Complex.WeakHolomorphic.Mollification
 public import DifferentialGeometry.Analysis.Convex.Affine
-public import DifferentialGeometry.Analysis.Convex.AffineBasis
 public import DifferentialGeometry.Analysis.Convex.AffineHalfspace
 public import DifferentialGeometry.Analysis.Convex.AffineIntersection
 public import DifferentialGeometry.Analysis.Convex.AffineSemiconcavity
