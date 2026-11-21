@@ -254,43 +254,6 @@ private lemma norm_iterClassicalPartial_comp_le_uniform_of_bounds
     exact mul_nonneg h_kf_nn (pow_nonneg hD_nonneg k)
   exact mul_le_mul_of_nonneg_left h_inner_sum_le h_outer_nn
 
-private lemma iterClassicalPartial_eqOn_of_eqOn_open
-    {Ω : Set E} (hΩ_open : IsOpen Ω) :
-    ∀ (j : ℕ) (β : Fin j → Fin d) {g h : E → ℝ},
-      ContDiff ℝ (⊤ : ℕ∞) g → ContDiff ℝ (⊤ : ℕ∞) h →
-      Set.EqOn g h Ω →
-      Set.EqOn (iterClassicalPartial (d := d) j β g)
-        (iterClassicalPartial (d := d) j β h) Ω := by
-  intro j
-  induction j with
-  | zero =>
-      intro β g h _ _ hgh x hx
-      simpa [iterClassicalPartial_zero] using hgh hx
-  | succ j ih =>
-      intro β g h hg_smooth hh_smooth hgh x hx
-      rw [iterClassicalPartial_succ, iterClassicalPartial_succ]
-      have h_partial_eqOn :
-          Set.EqOn (fun y => (fderiv ℝ g y) (EuclideanSpace.single (β 0) 1))
-            (fun y => (fderiv ℝ h y) (EuclideanSpace.single (β 0) 1)) Ω := by
-        intro y hy
-        have hy_eq : g =ᶠ[𝓝 y] h := by
-          rw [Filter.eventuallyEq_iff_exists_mem]
-          exact ⟨Ω, hΩ_open.mem_nhds hy, hgh⟩
-        have hfd : fderiv ℝ g y = fderiv ℝ h y := hy_eq.fderiv_eq
-        simp [hfd]
-      have h_inner_g_smooth : ContDiff ℝ (⊤ : ℕ∞)
-          (fun y => (fderiv ℝ g y) (EuclideanSpace.single (β 0) 1)) :=
-        (hg_smooth.fderiv_right (m := (⊤ : ℕ∞))
-          (by simp : ((⊤ : ℕ∞) : WithTop ℕ∞) + 1 ≤ ((⊤ : ℕ∞) : WithTop ℕ∞))).clm_apply
-            contDiff_const
-      have h_inner_h_smooth : ContDiff ℝ (⊤ : ℕ∞)
-          (fun y => (fderiv ℝ h y) (EuclideanSpace.single (β 0) 1)) :=
-        (hh_smooth.fderiv_right (m := (⊤ : ℕ∞))
-          (by simp : ((⊤ : ℕ∞) : WithTop ℕ∞) + 1 ≤ ((⊤ : ℕ∞) : WithTop ℕ∞))).clm_apply
-            contDiff_const
-      exact ih (fun i : Fin j => β i.succ)
-        h_inner_g_smooth h_inner_h_smooth h_partial_eqOn hx
-
 private lemma iterWeakPartial_comp_smooth_ae_eq_iterClassicalPartial_of_bounds
     {Ω Ω' : Set E} (hΩ : IsOpen Ω)
     {Φ : E → E} (hΦ : ContDiff ℝ (⊤ : ℕ∞) Φ)
@@ -332,7 +295,7 @@ private lemma iterWeakPartial_comp_smooth_ae_eq_iterClassicalPartial_of_bounds
     have h_g_eqOn_comp : Set.EqOn g comp_smooth Ω := by
       intro x hx
       exact hη_eq x hx
-    exact iterClassicalPartial_eqOn_of_eqOn_open (d := d) hΩ j β
+    exact iterClassicalPartial_eqOn_of_eqOn (d := d) hΩ j β
       hg_smooth hcomp_smooth_smooth h_g_eqOn_comp
   refine h_weak_ae.trans (h_g_ae.trans ?_)
   refine (ae_restrict_iff' hΩ.measurableSet).mpr ?_
