@@ -25123,6 +25123,7 @@ public import DifferentialGeometry.Topology.Morse.RegularLevel.Flow
 public import DifferentialGeometry.Topology.Morse.RegularLevel.HeightComponents
 public import DifferentialGeometry.Topology.Morse.RegularLevel.Isotopy
 public import DifferentialGeometry.Topology.Morse.RegularLevel.LevelSet
+public import DifferentialGeometry.Topology.Morse.RegularLevel.LevelSet.Defs
 public import DifferentialGeometry.Topology.Morse.RegularLevel.LocalTransport
 public import DifferentialGeometry.Topology.Morse.RegularLevel.NoCriticalValues
 public import DifferentialGeometry.Topology.Morse.RegularLevel.OutwardFieldIsotopy
