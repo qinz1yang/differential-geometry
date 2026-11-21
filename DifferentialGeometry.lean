@@ -2631,7 +2631,6 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Counterexamples
 public import DifferentialGeometry.Analysis.Integration.Measure.CubeMeasureBound
 public import DifferentialGeometry.Analysis.Integration.Measure.CylindricalCore
 public import DifferentialGeometry.Analysis.Integration.Measure.CylindricalEnd
-public import DifferentialGeometry.Analysis.Integration.Measure.DensityComparison
 public import DifferentialGeometry.Analysis.Integration.Measure.Differentiation.Lebesgue
 public import DifferentialGeometry.Analysis.Integration.Measure.Differentiation.Rademacher
 public import DifferentialGeometry.Analysis.Integration.Measure.DisjointUnion
