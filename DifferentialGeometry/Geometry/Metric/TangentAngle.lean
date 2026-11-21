@@ -89,19 +89,6 @@ theorem cos_tangentAngle_of_unit (g : SmoothRiemannianMetric I M) {x : M}
     Real.cos (tangentAngle g v w) = g.inner x v w := by
   rw [cos_tangentAngle, hv, hw, Real.sqrt_one, one_mul, div_one]
 
-theorem sin_tangentAngle_nonneg (g : SmoothRiemannianMetric I M) {x : M}
-    (v w : TangentSpace I x) :
-    0 ≤ Real.sin (tangentAngle g v w) := by
-  exact Real.sin_nonneg_of_nonneg_of_le_pi
-    (tangentAngle_nonneg g v w) (tangentAngle_le_pi g v w)
-
-theorem sin_half_tangentAngle_nonneg (g : SmoothRiemannianMetric I M) {x : M}
-    (v w : TangentSpace I x) :
-    0 ≤ Real.sin (tangentAngle g v w / 2) := by
-  apply Real.sin_nonneg_of_nonneg_of_le_pi
-  · linarith [tangentAngle_nonneg g v w]
-  · linarith [tangentAngle_le_pi g v w, Real.pi_pos]
-
 theorem two_mul_sin_sq_half_tangentAngle
     (g : SmoothRiemannianMetric I M) {x : M}
     (v w : TangentSpace I x) :
