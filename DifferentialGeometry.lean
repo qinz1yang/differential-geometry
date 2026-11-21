@@ -30730,6 +30730,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.Sele
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SelectedInclusionDifferential
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SelectedInclusionOrientation
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SphericalCutCore
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SphericalCutCore.Defs
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.NeckRotationCutCore
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.PoincareStandardDiscardReduction
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapCompletion

@@ -3,6 +3,7 @@ module
 public import Mathlib.Topology.Separation.Hausdorff
 public import DifferentialGeometry.Geometry.Neck.RecenteringChart
 public import DifferentialGeometry.Geometry.Neck.NormalizedDatum
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SphericalCutCore.Defs
 
 @[expose] public section
 
@@ -12,12 +13,6 @@ open Set Function TopologicalSpace Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-abbrev SphericalCutCore.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev SphericalCutCore.S2 := Metric.sphere (0 : SphericalCutCore.E3) 1
-
-def centralDomain (δ : ℝ) : Set (bufferedCylinder δ) := {q | q.val.2 ∈ Ioo (-1 : ℝ) 1}
-
-def closedCentralDomain (δ : ℝ) : Set (bufferedCylinder δ) := {q | q.val.2 ∈ Icc (-1 : ℝ) 1}
 
 theorem isOpen_centralDomain (δ : ℝ) : IsOpen (centralDomain δ) :=
   isOpen_Ioo.preimage continuous_subtype_val.snd
@@ -44,14 +39,6 @@ theorem closure_centralDomain (δ : ℝ) : closure (centralDomain δ) = closedCe
   simpa only [centralDomain, closedCentralDomain, Set.preimage, closure_Ioo (by norm_num : (-1 : ℝ) ≠ 1)] using he.symm
 
 variable {M : Type*} [TopologicalSpace M] {δ : ℝ}
-
-def removedSlab (f : bufferedCylinder δ → M) : Set M := f '' centralDomain δ
-
-def closedSlab (f : bufferedCylinder δ → M) : Set M := f '' closedCentralDomain δ
-
-def cutFaces (hδ : 0 < δ) (f : bufferedCylinder δ → M) : Set M :=
-  range (fun y : SphericalCutCore.S2 => f ⟨(y, -1), offset_mem_bufferedCylinder hδ (by norm_num) y⟩) ∪
-    range (fun y : SphericalCutCore.S2 => f ⟨(y, 1), offset_mem_bufferedCylinder hδ (by norm_num) y⟩)
 
 theorem isOpen_removedSlab (f : bufferedCylinder δ → M) (hf : _root_.Topology.IsOpenEmbedding f) :
     IsOpen (removedSlab f) := hf.isOpenMap _ (isOpen_centralDomain δ)
@@ -102,9 +89,6 @@ theorem frontier_removedSlab [T2Space M] (hδ : 0 < δ)
 
 variable {ι : Type*} {precision : ι → ℝ}
 
-def cutCore (f : ∀ i : ι, bufferedCylinder (precision i) → M) : Set M :=
-  (⋃ i, removedSlab (f i))ᶜ
-
 theorem isClosed_cutCore (f : ∀ i : ι, bufferedCylinder (precision i) → M)
     (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i)) : IsClosed (cutCore f) :=
   (isOpen_iUnion (fun i => isOpen_removedSlab (f i) (hf i))).isClosed_compl
@@ -145,9 +129,6 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-
-def neckAmbientMap (U : Opens M) {g : SmoothRiemannianMetric I U} {x₀ : U} {k : ℕ}
-    (d : normalizedDatum g x₀ δ k) : bufferedCylinder δ → M := fun q => (d.map q : M)
 
 theorem isOpenEmbedding_neckAmbientMap (U : Opens M) {g : SmoothRiemannianMetric I U} {x₀ : U} {k : ℕ}
     (d : normalizedDatum g x₀ δ k) : _root_.Topology.IsOpenEmbedding (neckAmbientMap U d) :=
