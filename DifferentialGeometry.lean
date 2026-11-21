@@ -4903,8 +4903,6 @@ public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.Wea
 public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.WeakLimit
 public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotientBounds
 public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotientProduct
-public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotientProductCutoff
-public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotientProductWeakLimit
 public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotientProductWeakLimitLocal
 public import DifferentialGeometry.Analysis.Sobolev.Tools.FrechetKolmogorov
 public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Basic
