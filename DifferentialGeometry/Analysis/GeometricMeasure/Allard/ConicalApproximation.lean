@@ -1686,17 +1686,6 @@ private theorem le_of_tendsto_of_forall_le {u : ℕ → ℝ} {a b : ℝ}
     (hu : Tendsto u atTop (𝓝 a)) (h : ∀ j, u j ≤ b) : a ≤ b :=
   le_of_tendsto' hu h
 
-private theorem conicalGle {n ℓ : ℕ} {U : Set (Amb n ℓ)}
-    (V : Varifold n U) (gk : ℕ → Amb n ℓ → ℝ) (G : Amb n ℓ → ℝ)
-    (τ C d L ρ : ℝ) (ξ : Amb n ℓ)
-    (hlimGmul : Tendsto (fun j : ℕ => (τ ^ n)⁻¹ * ∫ x, gk j (τ⁻¹ • x) ∂V.weight)
-      atTop (𝓝 ((τ ^ n)⁻¹ * ∫ x, G x ∂V.weight)))
-    (hP4b' : ∀ j : ℕ, (τ ^ n)⁻¹ * ∫ x, gk j (τ⁻¹ • x) ∂V.weight ≤
-      (V.weight (closedBall ξ ((1 + d) * ρ) ∩ closedBall 0 1)).toReal + C * d * L) :
-    (τ ^ n)⁻¹ * ∫ x, G x ∂V.weight ≤
-      (V.weight (closedBall ξ ((1 + d) * ρ) ∩ closedBall 0 1)).toReal + C * d * L :=
-  le_of_tendsto' hlimGmul hP4b'
-
 private theorem eq_smul_of_norm_eq_add {n ℓ : ℕ} {ξ y : Amb n ℓ} {ρ : ℝ}
     (hξ0 : 0 < ‖ξ‖) (hy1 : ‖y - ξ‖ ≤ ρ) (hy2 : ‖y‖ = ‖ξ‖ + ρ) :
     y = (1 + ρ / ‖ξ‖) • ξ := by
@@ -1717,22 +1706,6 @@ private theorem eq_smul_of_norm_eq_add {n ℓ : ℕ} {ξ y : Amb n ℓ} {ρ : �
     rw [smul_smul, inv_mul_cancel₀ hξ0.ne', one_smul, smul_smul] at h3
     rw [h3, div_eq_inv_mul]
   rw [hyw, hw', add_smul, one_smul]
-
-private theorem aestronglyMeasurable_of_tendsto_ae_amb {α : Type*} [MeasurableSpace α]
-    (μ : Measure α) (F : ℕ → α → ℝ) (G : α → ℝ)
-    (hF : ∀ j, AEStronglyMeasurable (F j) μ)
-    (hlim : ∀ᵐ x ∂μ, Tendsto (fun j : ℕ => F j x) atTop (𝓝 (G x))) :
-    AEStronglyMeasurable G μ :=
-  aestronglyMeasurable_of_tendsto_ae atTop hF hlim
-
-private theorem integrable_of_tendsto_norm_le {α : Type*} [MeasurableSpace α]
-    (μ : Measure α) (F : ℕ → α → ℝ) (G : α → ℝ) (bound : α → ℝ)
-    (hFint : Integrable bound μ) (hGm : AEStronglyMeasurable G μ)
-    (hlim : ∀ x, Tendsto (fun j : ℕ => F j x) atTop (𝓝 (G x)))
-    (hbound : ∀ (j : ℕ) (x : α), ‖F j x‖ ≤ bound x) :
-    Integrable G μ := by
-  refine hFint.mono' hGm (Eventually.of_forall fun x => ?_)
-  exact le_of_tendsto' ((hlim x).norm) (fun j => hbound j x)
 
 private theorem conicalG_lower_bound {n ℓ : ℕ} {U : Set (Amb n ℓ)}
     {V : Varifold n U} (G : Amb n ℓ → ℝ) (d ρ τ : ℝ) (ξ : Amb n ℓ)
@@ -1791,18 +1764,6 @@ private theorem conicalG_lower_bound {n ℓ : ℕ} {U : Set (Amb n ℓ)}
   · rw [indicator_of_notMem hx, hGdef]
     simp only
     exact mul_nonneg (by split_ifs <;> norm_num) (hφb _).1
-
-private theorem integrable_of_tendsto_norm_le_amb {α : Type*} [MeasurableSpace α]
-    (μ : Measure α) (F : ℕ → α → ℝ) (G : α → ℝ) (bound : α → ℝ)
-    (hFm : ∀ j, AEStronglyMeasurable (F j) μ)
-    (hFint : Integrable bound μ)
-    (hlim : ∀ x, Tendsto (fun j : ℕ => F j x) atTop (𝓝 (G x)))
-    (hbound : ∀ (j : ℕ) (x : α), ‖F j x‖ ≤ bound x) :
-    Integrable G μ := by
-  have hGm : AEStronglyMeasurable G μ :=
-    aestronglyMeasurable_of_tendsto_ae atTop hFm (Eventually.of_forall hlim)
-  refine hFint.mono' hGm (Eventually.of_forall fun x => ?_)
-  exact le_of_tendsto' ((hlim x).norm) (fun j => hbound j x)
 
 private theorem conicalP4b_rewrite {n ℓ : ℕ} {U : Set (Amb n ℓ)}
     (V : Varifold n U) (χk : ℕ → ℝ → ℝ) (gk : ℕ → Amb n ℓ → ℝ)
@@ -2021,12 +1982,12 @@ private theorem conicalSecondInequality {n ℓ : ℕ} (hn : 1 ≤ n)
       have hj' : (N : ℝ) ≤ j := Nat.cast_le.2 hj
       have h1 : 1 ≤ ((j : ℝ) + 1) * (u - 1 / 2) := by
         have : 1 / (u - 1 / 2) < (j : ℝ) + 1 :=
-          lt_of_le_of_lt (le_max_left _ _) (by linarith)
+          lt_of_le_of_lt (le_max_left _ (1 / (‖ξ‖ + ρ - u))) (by linarith)
         rw [div_lt_iff₀ hu1] at this
         linarith
       have h2 : 1 ≤ ((j : ℝ) + 1) * (‖ξ‖ + ρ - u) := by
         have : 1 / (‖ξ‖ + ρ - u) < (j : ℝ) + 1 :=
-          lt_of_le_of_lt (le_max_right _ _) (by linarith)
+          lt_of_le_of_lt (le_max_right (1 / (u - 1 / 2)) _) (by linarith)
         rw [div_lt_iff₀ hu2] at this
         linarith
       rw [hχkdef]
