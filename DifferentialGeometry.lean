@@ -25498,7 +25498,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalSeamRotat
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalStripCrosscuts
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalSurface
 public import DifferentialGeometry.Topology.PiecewiseLinear.DeletedBalls
-public import DifferentialGeometry.Topology.PiecewiseLinear.DeletedFamilyTorus
 public import DifferentialGeometry.Topology.PiecewiseLinear.Derived
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCapTrace
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCarrier
@@ -25656,7 +25655,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.FaceLink
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceNeighborhoodBall
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceNeighborhoodLink
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceProjection
-public import DifferentialGeometry.Topology.PiecewiseLinear.FaceRimInteriorDeletedFamily
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceRuns
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceStarBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceStarDeletion
