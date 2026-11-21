@@ -65,17 +65,6 @@ def extendL2 (T : SmoothCcTensor g r s →L[ℝ] F) :
     TensorL2 r s g →L[ℝ] F :=
   T.extend (toL2 (g := g) (r := r) (s := s))
 
-theorem extendL2_apply_toL2 (T : SmoothCcTensor g r s →L[ℝ] F)
-    (S : SmoothCcTensor g r s) :
-    extendL2 T ((toL2 (g := g) (r := r) (s := s)) S) = T S :=
-  ContinuousLinearMap.extend_eq T denseRange_toL2 isUniformInducing_toL2 S
-
-theorem extendL2_unique (T : SmoothCcTensor g r s →L[ℝ] F)
-    (U : TensorL2 r s g →L[ℝ] F)
-    (h : U.comp (toL2 (g := g) (r := r) (s := s)) = T) :
-    extendL2 T = U :=
-  ContinuousLinearMap.extend_unique T denseRange_toL2 isUniformInducing_toL2 U h
-
 end ExtendL2
 
 section MapL2

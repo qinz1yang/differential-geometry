@@ -37,10 +37,6 @@ section SimpLemmas
 variable [T2Space M] [SigmaCompactSpace M]
 variable {g : SmoothRiemannianMetric I M} {r s : ℕ}
 
-theorem toL2_zero :
-    (toL2 (g := g) (r := r) (s := s)) 0 = 0 :=
-  ContinuousLinearMap.map_zero _
-
 theorem toL2_sub (S T : SmoothCcTensor g r s) :
     (toL2 (g := g) (r := r) (s := s)) (S - T) =
       (toL2 (g := g) (r := r) (s := s)) S -
