@@ -22,22 +22,18 @@ variable {d : ℕ} {Z : Type*} [MeasurableSpace Z] {μ : Measure Z} [SFinite μ]
 local notation "E" => EuclideanSpace ℝ (Fin d)
 local notation "X" => Lp ℝ 2 (μ.prod (volume : Measure E))
 
-theorem measurePreserving_spatialTranslate (v : E) :
-    MeasurePreserving (fun p : Z × E => (p.1, p.2 + v)) (μ.prod volume) (μ.prod volume) :=
-  (MeasurePreserving.id μ).prod (measurePreserving_add_right volume v)
-
 def spatialTranslate (v : E) (u : X) : X :=
-  compMeasurePreserving _ (measurePreserving_spatialTranslate v) u
+  compMeasurePreserving _ ((MeasurePreserving.id μ).prod (measurePreserving_add_right volume v)) u
 
 theorem coeFn_spatialTranslate (v : E) (u : X) :
     spatialTranslate v u =ᵐ[μ.prod volume] fun p => u (p.1, p.2 + v) :=
-  coeFn_compMeasurePreserving u (measurePreserving_spatialTranslate v)
+  coeFn_compMeasurePreserving u ((MeasurePreserving.id μ).prod (measurePreserving_add_right volume v))
 
 @[simp] theorem norm_spatialTranslate (v : E) (u : X) : ‖spatialTranslate v u‖ = ‖u‖ :=
   norm_compMeasurePreserving u _
 
 @[simp] theorem spatialTranslate_zero (u : X) : spatialTranslate 0 u = u := by
-  simp only [spatialTranslate, add_zero, Prod.mk.eta]
+  simp only [spatialTranslate, add_zero]
   exact compMeasurePreserving_id_apply u
 
 def spatialSteklovAverage (v : E) (h : ℝ) (u : X) : X :=
@@ -72,7 +68,7 @@ theorem continuous_spatialTranslate (u : X) : Continuous (fun v : E => spatialTr
     ((continuous_fst.comp continuous_snd).prodMk
       ((continuous_snd.comp continuous_snd).add continuous_fst))).curry
   exact continuous_const.compMeasurePreservingLp g.continuous
-    (fun v => measurePreserving_spatialTranslate v) (by norm_num)
+    (fun v => (MeasurePreserving.id μ).prod (measurePreserving_add_right volume v)) (by norm_num)
 
 theorem tendsto_spatialSteklovAverage (v : E) (u : X) :
     Tendsto (fun h => spatialSteklovAverage v h u) (𝓝[≠] 0) (𝓝 u) := by
