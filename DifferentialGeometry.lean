@@ -857,7 +857,6 @@ public import DifferentialGeometry.Analysis.Calculus.SeedArithmetic
 public import DifferentialGeometry.Analysis.Calculus.SeedScaleAlignment
 public import DifferentialGeometry.Analysis.Calculus.SeedSurvivalBudget
 public import DifferentialGeometry.Analysis.Calculus.SeedTimeArithmetic
-public import DifferentialGeometry.Analysis.Calculus.SeedWindowConstants
 public import DifferentialGeometry.Analysis.Calculus.SeedWindowScale
 public import DifferentialGeometry.Analysis.Calculus.SelectionScaling
 public import DifferentialGeometry.Analysis.Calculus.Semicontinuity
