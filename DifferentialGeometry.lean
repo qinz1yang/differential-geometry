@@ -14322,7 +14322,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarBallBo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarBlowupExclusionFromVanishingNeckRatio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarBlowupSequenceExclusionWithBirthConstants
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarBlowupSequenceExclusionWithUniformConstants
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarBudgetCrossing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarCrossEventBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarDerivativeGradientBounds
