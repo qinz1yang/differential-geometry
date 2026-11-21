@@ -2588,7 +2588,6 @@ public import DifferentialGeometry.Analysis.Integration.Measure.AddCircle
 public import DifferentialGeometry.Analysis.Integration.Measure.AddHaar.HalfSpace
 public import DifferentialGeometry.Analysis.Integration.Measure.Affine
 public import DifferentialGeometry.Analysis.Integration.Measure.AreaFormula
-public import DifferentialGeometry.Analysis.Integration.Measure.BallContinuity
 public import DifferentialGeometry.Analysis.Integration.Measure.BallIntersection
 public import DifferentialGeometry.Analysis.Integration.Measure.BallLowerBound
 public import DifferentialGeometry.Analysis.Integration.Measure.BallMeasureLowerBound
