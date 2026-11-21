@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.KappaModelVolume
 public import DifferentialGeometry.Geometry.Neck.CompactDomainVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedComponentImage
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComponentVolumeBridge
 
 @[expose] public section
 
@@ -13,6 +14,7 @@ open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman
@@ -111,5 +113,30 @@ theorem sourcedWholeComponentVolume {δ κ ε C1 C2 : ℝ} {x : M} {t : ℝ}
   have hC : 0 < C2 := zero_lt_one.trans_le K.one_le_comparison_constant
   have hmul := mul_le_mul_of_nonneg_right hroot (by positivity : 0 ≤ κ * (C2⁻¹)^3)
   linarith
+
+theorem exists_ball_volume_from_kappa_model (κ Cm1 Cm2 Cs1 Cs2 : ℝ)
+    (hκ : 0 < κ) (hCm2 : 0 < Cm2) :
+    ∃ k : ℝ, 0 < k ∧ ∀ {P : OrientedThreeStage.{u}} {D : RealTimeInterval}
+      {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.Carrier) D}
+      {δ εm εs : ℝ} {x : P.Carrier} {t : ℝ}
+      (W : WindowedModelWitness δ κ S x t)
+      (K : CanonicalWitness W.model.S εm Cm1 Cm2 W.model.basepoint 0)
+      (V : Geometry.Neck.SpatialCanonicalWitness (S.base.metric t) εs Cs1 Cs2 x),
+      δ ≤ 1 / 2 → 2 * Cm1 ≤ modelRadius δ →
+      K.domain.carrier = connectedComponent W.model.basepoint →
+      V.domain.carrier = connectedComponent x →
+      ∀ r : ℝ, 0 < r →
+      r ^ 4 * normSq0S (S.base.metric t) x 4 (metricRm04At (S.base.metric t) x) ≤ 1 →
+      ENNReal.ofReal (k * r ^ 3) ≤
+        riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel P.Carrier (S.base.metric t)
+          (riemannianBallOf (S.base.metric t) x r) := by
+  have hν : 0 < κ * (Cm2⁻¹)^3 / 4 := by positivity
+  obtain ⟨k,hk,hball⟩ :=
+    exists_ball_volume_of_normalizedComponentVolume.{u} Cs1 Cs2 (κ * (Cm2⁻¹)^3 / 4) hν
+  refine ⟨k,hk,?_⟩
+  intro P D S δ εm εs x t W K V hδ hbuffer hwhole hVwhole r hr hcurv
+  apply hball V hVwhole ?_ r hr hcurv
+  rw [hVwhole]
+  exact sourcedWholeComponentVolume W K hδ hbuffer hwhole
 
 end DifferentialGeometry.RicciFlow.Surgery
