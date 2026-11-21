@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Pullback
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Surface
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.Bochner
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.ConstantScalarRigidity
-public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.SurfaceGaugeLimit
+public import DifferentialGeometry.Analysis.Elliptic.TracelessHessianLimit
 public import DifferentialGeometry.Geometry.Metric.Convergence.Bounds
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.PullbackScale

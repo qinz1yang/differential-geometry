@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricPullba
 public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Comparison
 public import DifferentialGeometry.Geometry.Metric.CompactlySupportedIsotopy
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ChartPullbackError
+public import DifferentialGeometry.Geometry.Hyperbolic.CkChartError
 public import DifferentialGeometry.Geometry.Hyperbolic.PullbackErrorEstimate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StepIsotopy
@@ -168,7 +168,7 @@ theorem step_core
   have hD2V : riemannianClosedBallOf H.metric H.basepoint (7 / 2 * R) ⊆
       riemannianBallOf H.metric H.basepoint (4 * R) := hsub _ _ (by positivity) (by linarith)
   let Bop : Opens H.Carrier := ⟨riemannianBallOf H.metric H.basepoint (4 * R), hbo _⟩
-  obtain ⟨ε₀, hε₀, hGA⟩ := step_isotopy H (hchart_of_model H) A
+  obtain ⟨ε₀, hε₀, hGA⟩ := step_isotopy H (DifferentialGeometry.Geometry.Hyperbolic.hchart_of_model H) A
     (riemannianClosedBallOf H.metric H.basepoint (4 * R)) Bop (hcb _) (hbc _) hA k hε
   obtain ⟨O, hO, hD2O, hOV, ρx, hρx, hmain⟩ := Metric.exists_compactly_supported_isotopy_of_ck_close_in_open_hyperbolic H A (hcb (3 * R))
     (hcb (7 / 2 * R)) hDD1 hD12 (hD2D'.trans hA) (hbo (4 * R)) hD2V (k + 1) (by omega)

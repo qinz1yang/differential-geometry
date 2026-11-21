@@ -125,4 +125,18 @@ theorem ckErr_le_chart (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
       _ = _ := by rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul, Nat.cast_add, Nat.cast_one]
   exact hmodsum
 
+theorem hchart_of_model (H : FiniteVolumeHyperbolicModel.{u}) :
+    ∀ (A : CkAtlas (𝓡 3) H.Carrier) (D : Set H.Carrier) (k : ℕ) (ε : ℝ),
+      IsCompact D → D ⊆ A.cover → 0 < ε → ∃ δ : ℝ, 0 < δ ∧
+        ∀ (F : H.Carrier → H.Carrier) (O : Set H.Carrier), IsOpen O → D ⊆ O →
+          ContMDiffOn (𝓡 3) (𝓡 3) ∞ F O → CkCloseInAtlas A D (k + 1) δ F →
+          ∀ j : ℕ, j ≤ k → ∀ q ∈ D, Geometry.Hyperbolic.ckErr H H.metric 1 F j q ≤ ε := by
+  intro A D k ε hD hDA hε
+  obtain ⟨δ, hδ, h⟩ := DifferentialGeometry.Geometry.Riemannian.exists_ck_err_lt_of_ck_close
+    H.metric A hD hDA k ε hε
+  refine ⟨δ, hδ, ?_⟩
+  intro F O hO hDO hF hclose j hj q hq
+  have h' := h F O hO hDO hF hclose j hj q hq
+  simpa only [Geometry.Hyperbolic.ckErr, DifferentialGeometry.Geometry.Riemannian.localPullMetricErrorSection, one_smul] using h'
+
 end DifferentialGeometry.Geometry.Hyperbolic

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightEdgeDifferential
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightTransport
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithRankBound
+public import DifferentialGeometry.Geometry.Metric.Comparison.RiemannianLipschitzDerivative
 
 @[expose] public section
 
@@ -241,7 +242,7 @@ theorem slim_differential_of_split {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ < 
       change (ρ j)⁻¹ * dist y j < 950000 * Δ at hy
       rw [inv_mul_lt_iff₀ hρj] at hy
       have hyb : y ∈ ball j (10 ^ 6 * Δ * ρ j) := mem_ball.mpr (by nlinarith only [hy, hΔ, hρj])
-      have h := norm_mvfderiv_le_of_lipschitz_rescale g hmetric isOpen_ball hyb
+      have h := DifferentialGeometry.norm_mvfderiv_le_of_lipschitz_rescale g hmetric isOpen_ball hyb
         (hdiffc y (mem_ball.mp hyb)) (L := 1 + σs) (by linarith only [hσs0]) hρj
         (fun y' _ z' _ => by rw [Real.norm_eq_abs]; exact hlipc y' z') u
       rwa [Real.norm_eq_abs] at h

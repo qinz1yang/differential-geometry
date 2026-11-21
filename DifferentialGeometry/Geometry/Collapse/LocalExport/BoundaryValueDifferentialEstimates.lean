@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineH
 public import DifferentialGeometry.Analysis.Estimates.ElementaryBounds
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryModifiedScaleStrictIdx
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapseEstimates
+public import DifferentialGeometry.Geometry.Metric.Comparison.RiemannianLipschitzDerivative
 
 @[expose] public section
 
@@ -68,7 +69,7 @@ theorem abs_mvfderiv_le_of_slim_clause {β₁ Δ σs : ℝ} {K : ℕ} {j : X}
   have hh : ∀ v : TangentSpace 𝓘(ℝ, E3) x, |a * mvfderiv 𝓘(ℝ, E3) c.coord x v| ≤ (1 + σs) *
       Real.sqrt ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr hρj) 2) g).inner x v v) := by
     intro v
-    have h := norm_mvfderiv_le_of_lipschitz_rescale g hmetric isOpen_ball hxb
+    have h := DifferentialGeometry.norm_mvfderiv_le_of_lipschitz_rescale g hmetric isOpen_ball hxb
       (hdiffc x (mem_ball.mp hxb)) (L := 1 + σs) (by linarith only [hσs]) hρj
       (fun y' _ z' _ => by rw [Real.norm_eq_abs]; exact hlipc y' z') v
     rw [Real.norm_eq_abs] at h
@@ -98,7 +99,7 @@ theorem abs_mvfderiv_le_of_edge_clause {β : ℕ → ℝ} {Δ σc μ b s b' s' �
       (1 + σc) *
         Real.sqrt ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr hρj) 2) g).inner x v v) := by
     intro v
-    have h := norm_mvfderiv_le_of_lipschitz_rescale g hmetric isOpen_ball hxb
+    have h := DifferentialGeometry.norm_mvfderiv_le_of_lipschitz_rescale g hmetric isOpen_ball hxb
       (hdiffc x (mem_ball.mp hxb)) (L := 1 + σc) (by linarith only [hσc]) hρj
       (fun y' _ z' _ => by rw [Real.norm_eq_abs]; exact hlipc y' z') v
     rw [Real.norm_eq_abs] at h

@@ -5,6 +5,7 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.Basic
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightEdge
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightNormalized
+public import DifferentialGeometry.Geometry.Metric.Comparison.RiemannianLipschitzDerivative
 
 @[expose] public section
 
@@ -344,7 +345,7 @@ theorem edge_differential_of_split {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ < 
       rw [inv_mul_lt_iff₀ hρj, mul_comm] at hy
       have hyb : y ∈ ball j (100 * Δ * ρ j) := mem_ball.mpr
         (lt_of_lt_of_le hy (mul_le_mul_of_nonneg_right h20_100 hρj.le))
-      have h := norm_mvfderiv_le_of_lipschitz_rescale g hmetric isOpen_ball hyb
+      have h := DifferentialGeometry.norm_mvfderiv_le_of_lipschitz_rescale g hmetric isOpen_ball hyb
         (hdiffc y (mem_ball.mp hyb)) (L := 1 + σc)
         (add_nonneg (by norm_num) hσc0) hρj
         (fun y' _ z' _ => by rw [Real.norm_eq_abs]; exact hlipc y' z') u

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.OpenSubmanifold
 public import DifferentialGeometry.Topology.Manifold.InteriorChart
 public import DifferentialGeometry.Topology.SphereSeparation.HalfSpaceClosure
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 noncomputable section

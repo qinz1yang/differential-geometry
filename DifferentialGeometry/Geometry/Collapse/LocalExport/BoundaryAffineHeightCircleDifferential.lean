@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.Coisometry
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanOne
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightNormalized
+public import DifferentialGeometry.Geometry.Metric.Comparison.RiemannianLipschitzDerivative
 
 @[expose] public section
 
@@ -215,7 +216,7 @@ theorem circle_differential_of_split {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1
           rw [inv_mul_lt_iff₀ hρj]
           linarith only [hy, hρj]
         exact ((hcm.contMDiffAt (hopen.mem_nhds hyR)).mdifferentiableAt (by simp))
-      exact norm_mvfderiv_le_of_lipschitz_rescale g hmetric isOpen_ball hyb hdiff
+      exact DifferentialGeometry.norm_mvfderiv_le_of_lipschitz_rescale g hmetric isOpen_ball hyb hdiff
         (by linarith only [hγpos]) hρj hlip u
     have htest := Ad.test
     let _ := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr hρj)

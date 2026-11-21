@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.Cutoff.BoundaryBlockModel
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightSlimDifferential
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedSupportSlot
 public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
+public import DifferentialGeometry.Geometry.Metric.Comparison.RiemannianLipschitzDerivative
 
 @[expose] public section
 
@@ -138,7 +139,7 @@ theorem abs_mvfderiv_slim_coord_le {β₁ Δ σs : ℝ} {K : ℕ} {j : X}
       Real.sqrt ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) g).inner x u u) := by
   obtain ⟨-, hlipc, hdiffc, -⟩ := c.split_test hσs
   have hxb : x ∈ ball j (10 ^ 6 * Δ * ρ j) := mem_ball.mpr hx
-  have h := norm_mvfderiv_le_of_lipschitz_rescale g hmetric isOpen_ball hxb
+  have h := DifferentialGeometry.norm_mvfderiv_le_of_lipschitz_rescale g hmetric isOpen_ball hxb
     (hdiffc x hx) (L := 1 + σs) (by linarith only [hσs]) (hρ j)
     (fun y' _ z' _ => by rw [Real.norm_eq_abs]; exact hlipc y' z') u
   rwa [Real.norm_eq_abs] at h
@@ -151,7 +152,7 @@ theorem abs_mvfderiv_edge_coord_le {β : ℕ → ℝ} {Δ σc μ b s b' s' ε γ
       Real.sqrt ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) g).inner x u u) := by
   obtain ⟨Y, mY, q, f, -, -, hlipc, hdiffc, -⟩ := E.exists_split_test hj hσc
   have hxb : x ∈ ball j (100 * Δ * ρ j) := mem_ball.mpr hx
-  have h := norm_mvfderiv_le_of_lipschitz_rescale g hmetric isOpen_ball hxb
+  have h := DifferentialGeometry.norm_mvfderiv_le_of_lipschitz_rescale g hmetric isOpen_ball hxb
     (hdiffc x hx) (L := 1 + σc) (by linarith only [hσc]) (hρ j)
     (fun y' _ z' _ => by rw [Real.norm_eq_abs]; exact hlipc y' z') u
   rwa [Real.norm_eq_abs] at h

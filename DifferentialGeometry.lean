@@ -1719,6 +1719,7 @@ public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.WeakSoluti
 public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.WeakSolution.WeakSolutionDirichlet
 public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.WeakSolution.WeakSolutionGlobal
 public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.WeakSolution.WeakSolutionHeadline
+public import DifferentialGeometry.Analysis.Elliptic.TracelessHessianLimit
 public import DifferentialGeometry.Analysis.Elliptic.WeakLaplacian
 public import DifferentialGeometry.Analysis.Elliptic.WeightedTensorMinimum
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.CompactDiskStabilityTransport
@@ -8347,7 +8348,6 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Th
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.PointedPinchingLimit
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ScalarLimit
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.SourceCapture
-public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.SurfaceGaugeLimit
 public import DifferentialGeometry.Geometry.Compactness.CurvaturePolynomialConvergence
 public import DifferentialGeometry.Geometry.Compactness.NormalizedNeckDetection
 public import DifferentialGeometry.Geometry.Compactness.SegmentTail
@@ -12821,7 +12821,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CenterSelect
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CentreTrace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ChartJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ChartJetsL1
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ChartPullbackError
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ChartStepL1
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ChildBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkComposition
@@ -19426,6 +19425,7 @@ public import DifferentialGeometry.Geometry.Metric.Comparison.PullbackSpeed
 public import DifferentialGeometry.Geometry.Metric.Comparison.RadialChartDistance
 public import DifferentialGeometry.Geometry.Metric.Comparison.RadialLipschitz
 public import DifferentialGeometry.Geometry.Metric.Comparison.RadialProperSublevel
+public import DifferentialGeometry.Geometry.Metric.Comparison.RiemannianLipschitzDerivative
 public import DifferentialGeometry.Geometry.Metric.Comparison.ScalarBarrier
 public import DifferentialGeometry.Geometry.Metric.Comparison.ScalarGradient
 public import DifferentialGeometry.Geometry.Metric.Comparison.TensorSlotBound
@@ -30631,7 +30631,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.NestedBallRecapping
 public import DifferentialGeometry.Topology.ThreeManifold.NoncompactVanishingFrontier
 public import DifferentialGeometry.Topology.ThreeManifold.NoncompactVanishingNucleus
 public import DifferentialGeometry.Topology.ThreeManifold.NormalizedUncapping
-public import DifferentialGeometry.Topology.ThreeManifold.OpenSphericalRegion
 public import DifferentialGeometry.Topology.ThreeManifold.OrientationDegree
 public import DifferentialGeometry.Topology.ThreeManifold.OrientationParity
 public import DifferentialGeometry.Topology.ThreeManifold.OrientedChartNeighborhood
@@ -30795,6 +30794,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.SphericalFrontierRegio
 public import DifferentialGeometry.Topology.ThreeManifold.SphericalModelOrientation
 public import DifferentialGeometry.Topology.ThreeManifold.SphericalRegion
 public import DifferentialGeometry.Topology.ThreeManifold.SphericalRegionExterior
+public import DifferentialGeometry.Topology.ThreeManifold.SphericalRegionOpen
 public import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceForm.CyclicRotationLens
 public import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceForm.QuaternionCircleBundle
 public import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormOrientationClosure

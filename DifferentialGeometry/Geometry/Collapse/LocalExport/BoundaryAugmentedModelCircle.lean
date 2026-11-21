@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.InnerProductSpace.Coisometry
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedModelBinding
+public import DifferentialGeometry.Geometry.Metric.Comparison.RiemannianLipschitzDerivative
 
 @[expose] public section
 
@@ -69,7 +70,7 @@ theorem norm_mvfderiv_circle_coord_le {β : ℕ → ℝ} {γ : ℝ} {U₁ U₂ :
       c.contMDiffOn_coord
     have hxB : x ∈ ball c.center 200 := by rw [hcc]; exact hxa
     exact (hsm.contMDiffAt (isOpen_ball.mem_nhds hxB)).mdifferentiableAt (by simp)
-  exact norm_mvfderiv_le_of_lipschitz_rescale g hmetric isOpen_ball (mem_ball.mpr hx) hdiff
+  exact DifferentialGeometry.norm_mvfderiv_le_of_lipschitz_rescale g hmetric isOpen_ball (mem_ball.mpr hx) hdiff
     (L := 1 + γ) (by linarith only [hγ]) hρj hlip u
 
 end ChartBound

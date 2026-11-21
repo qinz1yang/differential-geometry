@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivati
 public import DifferentialGeometry.Geometry.Operator.Hessian
 public import DifferentialGeometry.Geometry.Operator.Laplacian
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 

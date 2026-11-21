@@ -18,11 +18,6 @@ open scoped ComplexConjugate ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-theorem halfArg_neg_re (S R J : ℝ) : halfArg S (-R) J = Real.pi - negHalfArg S R J := by
-  unfold halfArg negHalfArg
-  rw [← sub_eq_add_neg]
-  ring
-
 namespace ConeShape
 
 variable (σ : ConeShape)

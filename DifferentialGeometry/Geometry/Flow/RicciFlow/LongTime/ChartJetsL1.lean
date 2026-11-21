@@ -10,7 +10,10 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.NormalSplitting
 public import DifferentialGeometry.Geometry.Hyperbolic.CkMetricError
 public import DifferentialGeometry.Geometry.Hyperbolic.CkChartError
 public import DifferentialGeometry.Geometry.Hyperbolic.PullbackErrorModel
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ChartPullbackError
+public import DifferentialGeometry.Geometry.Metric.Pullback.ChartError
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Lowered
+public import DifferentialGeometry.Geometry.Metric.Pullback.DerivativeNorm
+public import DifferentialGeometry.Topology.Order.Interval
 public import DifferentialGeometry.Analysis.Calculus.Interpolation.InterpolationIter
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.ChartNormEquivalence
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay

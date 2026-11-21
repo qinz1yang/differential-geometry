@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Smoo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalSphericalRegion
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
 public import DifferentialGeometry.Topology.ThreeManifold.SphericalRegion
-public import DifferentialGeometry.Topology.ThreeManifold.OpenSphericalRegion
+public import DifferentialGeometry.Topology.ThreeManifold.SphericalRegionOpen
 
 @[expose] public section
 

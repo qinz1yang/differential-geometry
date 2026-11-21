@@ -120,6 +120,11 @@ theorem negHalfArg_deriv_on {S R J R' I' : ℝ} (hS : 0 < S) (hI : J = 0) (hR : 
   field_simp
   ring
 
+theorem halfArg_neg_re (S R J : ℝ) : halfArg S (-R) J = Real.pi - negHalfArg S R J := by
+  unfold halfArg negHalfArg
+  rw [← sub_eq_add_neg]
+  ring
+
 end DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace DifferentialGeometry.Analysis
