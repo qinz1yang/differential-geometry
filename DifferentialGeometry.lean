@@ -8226,7 +8226,6 @@ public import DifferentialGeometry.Geometry.Comparison.ConstantCurvature.Spheric
 public import DifferentialGeometry.Geometry.Comparison.ConvexAcuteCone
 public import DifferentialGeometry.Geometry.Comparison.ConvexBoundarySupport
 public import DifferentialGeometry.Geometry.Comparison.ConvexDisplacement
-public import DifferentialGeometry.Geometry.Comparison.ConvexProjection
 public import DifferentialGeometry.Geometry.Comparison.ConvexStratum
 public import DifferentialGeometry.Geometry.Comparison.ConvexTangentCone
 public import DifferentialGeometry.Geometry.Comparison.ConvexTangentSpace
