@@ -16833,7 +16833,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.Finit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.GeneralPrefixExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.GeometricObservationFineQualityPort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.HistoryParabolicBallPrefixTransport
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.LateOrEmpty
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.MarkedContinuation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.MatchedRawScale
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.ParabolicBallPresentation
@@ -16850,7 +16849,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.Scaff
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.SlabCompatibility
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.SurgeryEventControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.TerminalTimeTranslation
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.TowerFinitePrefixes
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.TracedRegion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.AbsoluteContinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.AlongGeodesic
@@ -17446,8 +17444,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Link
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LocalFlowLimitWindowTransfer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LocalNeckChainAxialArms
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LocalPointedFlowLimitNoncollapsing
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MarkedDiscardedGeometry
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MarkedReconstruction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MasterFlowCompatibility
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MaximalSlab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MetricCutCapBallVolume
