@@ -15,16 +15,6 @@ open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Geometry
 
-theorem hasDerivAt_deriv_sqrt_gram
-    {a b c : ℝ → ℝ} {t : ℝ}
-    (ha : ContDiffAt ℝ 2 a t) (hb : ContDiffAt ℝ 2 b t)
-    (hc : ContDiffAt ℝ 2 c t) (hpos : 0 < a t)
-    (heq : a t = b t) (horth : c t = 0) :
-    HasDerivAt (deriv (fun r => Real.sqrt (a r * b r - c r ^ 2)))
-      ((deriv (deriv a) t + deriv (deriv b) t) / 2 -
-        ((deriv a t - deriv b t) ^ 2 + 4 * deriv c t ^ 2) / (4 * a t)) t := by
-  exact Real.hasDerivAt_deriv_sqrt_gram_of_conformal ha hb hc hpos heq horth
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -52,6 +42,6 @@ theorem hasDerivAt_deriv_tangentTwoJacobian_at_conformal
       linarith
     subst w
     simpa [tangentTwoJacobian] using hasDerivAt_const t (0 : ℝ)
-  · exact hasDerivAt_deriv_sqrt_gram hA hB hC ((G t).pos x v hv) heq horth
+  · exact Real.hasDerivAt_deriv_sqrt_gram_of_conformal hA hB hC ((G t).pos x v hv) heq horth
 
 end DifferentialGeometry.Geometry
