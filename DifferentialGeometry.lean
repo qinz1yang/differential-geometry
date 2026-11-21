@@ -25237,7 +25237,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CircleAnnulusIsotopy
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleAnnulusOrientation
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcCycle
-public import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcPair
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcSplit
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcs
