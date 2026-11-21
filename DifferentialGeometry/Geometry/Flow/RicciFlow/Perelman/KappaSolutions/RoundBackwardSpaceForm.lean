@@ -21,6 +21,7 @@ public import DifferentialGeometry.Analysis.ODE.Linear.Reciprocal
 public import DifferentialGeometry.Analysis.ODE.Riccati
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
 public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.RoundMetric
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RoundBackwardSpaceForm.Defs
 
 @[expose] public section
 
@@ -755,13 +756,6 @@ local instance roundSpaceFormC1 : IsManifold I 1 F.M := IsManifold.of_le (n := �
 local instance roundSpaceFormT2 : T2Space F.M := F.t2
 local instance roundSpaceFormSigma : SigmaCompactSpace F.M := F.sigmaCompact
 
-def IsShrinkingSphericalSpaceFormFlow : Prop :=
-  ∃ (T : ℝ) (hT : 0 < T),
-    ∃ D : RoundSphereQuotient.{0, u} (EuclideanSpace ℝ (Fin 4)) 3,
-      ∃ e : F.M ≃ₘ⟮I, 𝓡 3⟯ D.Q,
-        ∀ (t : ℝ) (ht : t ≤ 0), F.S.family.metric t =
-          scaleMetric (4 * (T - t)) (mul_pos (by norm_num) (by linarith))
-            (Diffeomorph.pullbackMetricCross D.gQuot e)
 
 variable {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
 
