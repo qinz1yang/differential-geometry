@@ -8652,7 +8652,6 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.RiemannianHi
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.ScaledMinimizingDirections
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.SquaredDistance
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.SquaredDistanceBall
-public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.SquaredDistanceBallApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.SquaredDistanceGeodesic
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.SquaredDistanceGeodesicApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.UniformCollar
@@ -8673,7 +8672,6 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesic
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicTube
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicTubeApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicUnitNormal
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicUnitNormalApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.DimThreeSoulDiffeomorph
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ExhaustionApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteJacobiChart
@@ -8686,7 +8684,6 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallel
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelTransportApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.HittingTime
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.InducedMetric
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.InducedMetricApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.InducedMetricGauss
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.InducedMetricPullback
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.LevelSetHomeomorph
@@ -8714,7 +8711,6 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalTubeAppl
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalTubeDefs
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalTubeFoot
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalTubeLocal
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.OutwardFieldApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.OutwardFieldDirection
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.OutwardFieldTwoTargets
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.OutwardPatch
@@ -8746,7 +8742,6 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveConcavity
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveFootPoint
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveGeneralConcavity
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveGeneralShift
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveGeneralShiftApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveHinge
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveInteriorRays
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveMaximalSet
