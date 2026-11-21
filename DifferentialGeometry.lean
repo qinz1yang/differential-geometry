@@ -23325,11 +23325,8 @@ public import DifferentialGeometry.Topology.LocalDegree.HalfSpace
 public import DifferentialGeometry.Topology.LocalDegree.HalfSpaceOpen
 public import DifferentialGeometry.Topology.LocalDegree.HomeomorphConjugation
 public import DifferentialGeometry.Topology.LocalDegree.HyperplaneTrace
-public import DifferentialGeometry.Topology.LocalDegree.InjectiveCarrierSign
 public import DifferentialGeometry.Topology.LocalDegree.InjectiveDeterminantSign
 public import DifferentialGeometry.Topology.LocalDegree.InjectiveOrientationCharacter
-public import DifferentialGeometry.Topology.LocalDegree.InjectiveRelativeIso
-public import DifferentialGeometry.Topology.LocalDegree.InjectiveUnit
 public import DifferentialGeometry.Topology.LocalDegree.IsolatedZero
 public import DifferentialGeometry.Topology.LocalDegree.IsometricCoordinate
 public import DifferentialGeometry.Topology.LocalDegree.LinearComposition
