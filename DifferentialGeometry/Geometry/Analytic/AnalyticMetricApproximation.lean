@@ -118,7 +118,7 @@ theorem exists_analytic_ext_approx {G : SmoothRiemannianMetric 𝓘(ℝ, E) M} {
       ((∀ x ∈ K, ∀ v : V, v ≠ 0 → 0 < D.ext x v v) →
         ∀ᶠ n in atTop, ∀ x ∈ K, ∀ v : V, v ≠ 0 → 0 < Hn n x v v) := by
   have hg : ContDiff ℝ ∞ D.symmetrize.ext := D.symmetrize.contDiff_ext
-  obtain ⟨Hn, hA, hC, hS, hP⟩ := exists_analytic_approx_bilinear isOpen_univ hK
+  obtain ⟨Hn, hA, hC, hS, hP⟩ := Analysis.DifferentialGeometry.Analysis.Analytic.exists_analytic_approx_bilinear isOpen_univ hK
     (subset_univ K) hg.contDiffOn
   refine ⟨Hn, hA, fun n x _ => hA n _ (mem_univ _), fun n => ?_, hC,
     hS (fun x _ v w => symmCLM_symm (D.ext x) v w), fun hpos => hP fun x hx v hv => ?_⟩

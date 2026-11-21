@@ -196,7 +196,7 @@ theorem exists_eventually_coercive (hL : IsCompact L) (hLU : L ⊆ U)
     (hpos : ∀ y ∈ U, ∀ v : E, v ≠ 0 → 0 < c₀ y v v) :
     ∃ lam : ℝ, 0 < lam ∧ (∀ y ∈ L, ∀ v : E, 2 * lam * ‖v‖ ^ 2 ≤ c₀ y v v) ∧
       ∀ᶠ k in atTop, ∀ y ∈ L, ∀ v : E, lam * ‖v‖ ^ 2 ≤ c k y v v := by
-  obtain ⟨m, hm, hmb⟩ := Analytic.exists_pos_lower_bound hL
+  obtain ⟨m, hm, hmb⟩ := DifferentialGeometry.Analysis.Analytic.exists_pos_lower_bound hL
     (hc₀.continuousOn.mono hLU) (fun y hy => hpos y (hLU hy))
   refine ⟨m / 2, by positivity, fun y hy v => by linarith [hmb y hy v], ?_⟩
   have hu := Metric.tendstoUniformlyOn_iff.mp
