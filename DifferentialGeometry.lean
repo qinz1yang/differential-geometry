@@ -13528,7 +13528,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCurvatu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalEndComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalEventAndHorizonContradiction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalEventAndHorizonContradictionSpatialCeilings
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalFlow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalFlowPkg
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapAtHorizon
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapCutoffEstimates
