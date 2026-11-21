@@ -49,14 +49,6 @@ theorem boundary_prod_eq_ends [I.Boundaryless] :
       apply Subtype.ext
       simpa using congrArg Subtype.val h
 
-theorem isPreconnected_prod_univ_zero [ConnectedSpace B] :
-    IsPreconnected (Set.prod (univ : Set B) ({0} : Set (Icc (0 : ℝ) 1))) :=
-  isPreconnected_univ.prod isPreconnected_singleton
-
-theorem isPreconnected_prod_univ_one [ConnectedSpace B] :
-    IsPreconnected (Set.prod (univ : Set B) ({1} : Set (Icc (0 : ℝ) 1))) :=
-  isPreconnected_univ.prod isPreconnected_singleton
-
 theorem prod_univ_zero_subset_boundary [I.Boundaryless] :
     Set.prod (univ : Set B) ({0} : Set (Icc (0 : ℝ) 1)) ⊆
       (I.prod (𝓡∂ 1)).boundary (B × Icc (0 : ℝ) 1) := by
@@ -114,7 +106,7 @@ theorem connectedComponentIn_boundary_prod_zero [I.Boundaryless] [ConnectedSpace
       · have hv := congrArg Subtype.val hcontr
         norm_num at hv
   · intro q hq
-    exact isPreconnected_prod_univ_zero.subset_connectedComponentIn
+    exact (isPreconnected_univ.prod isPreconnected_singleton).subset_connectedComponentIn
       (show (p, (0 : Icc (0 : ℝ) 1)) ∈
         Set.prod (univ : Set B) ({0} : Set (Icc (0 : ℝ) 1)) from ⟨mem_univ p, rfl⟩)
       prod_univ_zero_subset_boundary hq
@@ -162,7 +154,7 @@ theorem connectedComponentIn_boundary_prod_one [I.Boundaryless] [ConnectedSpace 
         norm_num at hv
     · exact hq1
   · intro q hq
-    exact isPreconnected_prod_univ_one.subset_connectedComponentIn
+    exact (isPreconnected_univ.prod isPreconnected_singleton).subset_connectedComponentIn
       (show (p, (1 : Icc (0 : ℝ) 1)) ∈
         Set.prod (univ : Set B) ({1} : Set (Icc (0 : ℝ) 1)) from ⟨mem_univ p, rfl⟩)
       prod_univ_one_subset_boundary hq
