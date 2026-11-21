@@ -3126,7 +3126,6 @@ public import DifferentialGeometry.Analysis.ODE.Gronwall.Logarithmic
 public import DifferentialGeometry.Analysis.ODE.Gronwall.Monotone
 public import DifferentialGeometry.Analysis.ODE.Gronwall.ScaledSpeed
 public import DifferentialGeometry.Analysis.ODE.Gronwall.SecondOrder
-public import DifferentialGeometry.Analysis.ODE.Gronwall.SecondOrderUniqueness
 public import DifferentialGeometry.Analysis.ODE.Gronwall.ZeroUniqueness
 public import DifferentialGeometry.Analysis.ODE.HamiltonIvey
 public import DifferentialGeometry.Analysis.ODE.HittingTime
