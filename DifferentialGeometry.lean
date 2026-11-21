@@ -11220,7 +11220,6 @@ public import DifferentialGeometry.Geometry.Fibration.OverlapBinding
 public import DifferentialGeometry.Geometry.Fibration.OverlapBindingLift
 public import DifferentialGeometry.Geometry.Fibration.OverlapBindingZeroComparison
 public import DifferentialGeometry.Geometry.Fibration.OverlapBindingZeroRows
-public import DifferentialGeometry.Geometry.Fibration.PlaneWitness
 public import DifferentialGeometry.Geometry.Fibration.ProjectionPreimageSelection
 public import DifferentialGeometry.Geometry.Fibration.PrunedPlaneComparison
 public import DifferentialGeometry.Geometry.Fibration.PrunedPlaneMarkers
