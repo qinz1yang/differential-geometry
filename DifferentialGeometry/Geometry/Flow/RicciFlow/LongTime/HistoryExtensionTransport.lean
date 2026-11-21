@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixHistory
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryExtendAt
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryPrefix
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionMaximalDepth
@@ -73,17 +74,6 @@ theorem stageMetric (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ
     refine Eq.trans ?_ (ObservedHistory.stageMetric_castSucc_apply (H := K.toHistory) i v).symm
     rfl
 
-private theorem rm_sq_bound_of_stage_eq_final_P6M {H : ObservedHistory.{u}}
-    {first last : Fin (H.eventCount + 1)} {hle : first ≤ last} {x : (H.stage last).Carrier}
-    (B : BackwardPointTrace H first last hle x) {m m' : Fin (H.eventCount + 1)} (hm : m' = m)
-    (h1 : first ≤ m) (h2 : m ≤ last) (h1' : first ≤ m') (h2' : m' ≤ last) (v C : ℝ)
-    (h : normSq0S (H.stageMetric m' v) (B.point m' h1' h2') 4
-      (metricRm04At (H.stageMetric m' v) (B.point m' h1' h2')) ≤ C ^ 2) :
-    normSq0S (H.stageMetric m v) (B.point m h1 h2) 4
-      (metricRm04At (H.stageMetric m v) (B.point m h1 h2)) ≤ C ^ 2 := by
-  subst hm
-  exact h
-
 private theorem isTracedRegion_of_stage_index_final_P6M (H : ObservedHistory.{u})
     (τ : Icc (0 : ℝ) H.horizon) (last : Fin (H.eventCount + 1)) (hlast : H.activeStage τ = last)
     (p : (H.stage last).Carrier) (p' : (H.stageAt τ).Carrier) (hp : HEq p p')
@@ -154,7 +144,7 @@ theorem isTracedRegion (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : 
     have hmv : E.stageMetric (E.activeStage vK) vK =
         K.toHistory.stageMetric (E.activeStage vK) vK := K.stageMetric hfin hT hTs _ _
     rw [hmv] at hb
-    exact rm_sq_bound_of_stage_eq_final_P6M _ (m' := E.activeStage vK)
+    exact rm_sq_bound_of_stage_eq _ (m' := E.activeStage vK)
       (m := K.toHistory.activeStage v) hAv _ _ (E.activeStage_mono hav')
       (E.activeStage_mono hvt') v C hb
   · intro i hi hil

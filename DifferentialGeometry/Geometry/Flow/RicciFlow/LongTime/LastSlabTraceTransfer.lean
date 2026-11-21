@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixHistory
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FullLateHamiltonIveyExclusion
 
 @[expose] public section
@@ -85,17 +86,6 @@ theorem traceScalar (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ
   refine le_of_eq_of_le ?_ hres
   exact congrArg (fun g => metricScalarAt g _) (K.stageMetric hfin hT hTs _ _)
 
-private theorem rm_sq_bound_of_stage_eq_final_FS {H : ObservedHistory.{u}}
-    {first last : Fin (H.eventCount + 1)} {hle : first ≤ last} {x : (H.stage last).Carrier}
-    (B : BackwardPointTrace H first last hle x) {m m' : Fin (H.eventCount + 1)} (hm : m' = m)
-    (h1 : first ≤ m) (h2 : m ≤ last) (h1' : first ≤ m') (h2' : m' ≤ last) (v C : ℝ)
-    (h : normSq0S (H.stageMetric m' v) (B.point m' h1' h2') 4
-      (metricRm04At (H.stageMetric m' v) (B.point m' h1' h2')) ≤ C ^ 2) :
-    normSq0S (H.stageMetric m v) (B.point m h1 h2) 4
-      (metricRm04At (H.stageMetric m v) (B.point m h1 h2)) ≤ C ^ 2 := by
-  subst hm
-  exact h
-
 private theorem isTracedRegion_of_stage_index_final_FS (H : ObservedHistory.{u})
     (τ : Icc (0 : ℝ) H.horizon) (last : Fin (H.eventCount + 1)) (hlast : H.activeStage τ = last)
     (p : (H.stage last).Carrier) (p' : (H.stageAt τ).Carrier) (hp : HEq p p')
@@ -169,7 +159,7 @@ theorem isTracedRegion_KtoE (hfin : K.time (Fin.last K.eventCount) < K.horizon) 
     have hmv : E.stageMetric (E.activeStage v) v =
         K.toHistory.stageMetric (E.activeStage v) v := K.stageMetric hfin hT hTs _ _
     rw [hmv]
-    exact rm_sq_bound_of_stage_eq_final_FS A' (m' := K.toHistory.activeStage vK)
+    exact rm_sq_bound_of_stage_eq A' (m' := K.toHistory.activeStage vK)
       (m := E.activeStage v) hAv.symm _ _ (K.toHistory.activeStage_mono hav')
       (K.toHistory.activeStage_mono hvt') v C hb
   · intro i hi hil

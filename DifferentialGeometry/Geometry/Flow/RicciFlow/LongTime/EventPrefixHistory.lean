@@ -25,7 +25,7 @@ namespace RetainedCoreHistory
 
 variable (K : RetainedCoreHistory.{u})
 
-private theorem rm_sq_bound_of_stage_eq_P6M {H : ObservedHistory.{u}}
+theorem rm_sq_bound_of_stage_eq {H : ObservedHistory.{u}}
     {first last : Fin (H.eventCount + 1)} {hle : first ≤ last} {x : (H.stage last).Carrier}
     (B : BackwardPointTrace H first last hle x) {m m' : Fin (H.eventCount + 1)} (hm : m' = m)
     (h1 : first ≤ m) (h2 : m ≤ last) (h1' : first ≤ m') (h2' : m' ≤ last) (v C : ℝ)
@@ -104,7 +104,7 @@ theorem isTracedRegion_of_eventPrefix (j : Fin K.eventCount) {T : ℝ}
     have hvt' : vK ≤ τ := show (v : ℝ) ≤ τ from hττ ▸ hvt
     have h := hA1 vK hav' hvt'
     rw [K.eventPrefix_stageMetric j hjT hTj] at h
-    refine rm_sq_bound_of_stage_eq_P6M _ (m' := Fin.castLE
+    refine rm_sq_bound_of_stage_eq _ (m' := Fin.castLE
       (Nat.succ_le_succ (Nat.le_of_lt_succ j.castSucc.isLt))
         ((K.eventPrefix j T hjT hTj).toHistory.activeStage vK))
       (m := K.toHistory.activeStage v) (Fin.ext hAv) _ _
