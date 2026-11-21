@@ -1094,7 +1094,6 @@ public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.BoundedGau
 public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.FiniteOrder
 public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.FiniteOrderGrowth
 public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.GaugeCutoff
-public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.GaugeMollifierBounds
 public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.SmallBallGauge
 public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.UniqueContinuation
 public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.UnitGauge
