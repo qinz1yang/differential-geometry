@@ -1963,8 +1963,7 @@ private theorem bf_slice_density_null
 
 theorem besicovitch_federer_trichotomy
     (N m : ℕ) (E : Set (EuclideanSpace ℝ (Fin N))) (delta : ℝ)
-    (hE : IsSigmaCompact E) (hEfin : (μHE[m + 1] : Measure (EuclideanSpace ℝ (Fin N))) E < ∞)
-    (_hdelta : 0 < delta) :
+    (hE : IsSigmaCompact E) (hEfin : (μHE[m + 1] : Measure (EuclideanSpace ℝ (Fin N))) E < ∞) :
     ∀ᵐ v ∂(volume : Measure (Fin (m + 1) → EuclideanSpace ℝ (Fin N))),
       ∀ᵐ a ∂((μHE[m + 1] : Measure (EuclideanSpace ℝ (Fin N))).restrict E),
         (∀ eta : ℝ, 0 < eta → ∃ s ∈ Ioo (0 : ℝ) 1, ∀ r ∈ Ioo (0 : ℝ) delta,
@@ -2091,7 +2090,7 @@ theorem besicovitch_federer_projection_null_ae
   have hE'fin : (μHE[m + 1] : Measure (EuclideanSpace ℝ (Fin N))) E' < ∞ :=
     (measure_mono hE'E).trans_lt hEfin
   have htri := fun l : ℕ ↦ besicovitch_federer_trichotomy N m E' (1 / ((l : ℝ) + 1))
-    (isSigmaCompact_iUnion_of_isCompact C hCc) hE'fin (by positivity)
+    (isSigmaCompact_iUnion_of_isCompact C hCc) hE'fin
   filter_upwards [ae_all_iff.2 htri] with v hv
   set L : EuclideanSpace ℝ (Fin N) → EuclideanSpace ℝ (Fin (m + 1)) :=
     fun x ↦ WithLp.toLp 2 (fun i : Fin (m + 1) ↦ inner ℝ (v i) x) with hL
