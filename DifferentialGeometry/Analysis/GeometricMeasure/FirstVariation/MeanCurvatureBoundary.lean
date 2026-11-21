@@ -185,7 +185,7 @@ theorem integrable_density_smul_and_boundary
     hs.2⟩
 
 theorem integral_eq_density_add_boundary
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (V : Varifold n U) (μ : Measure U) [IsLocallyFiniteMeasure μ]
     {f : EuclideanSpace ℝ (Fin N) → F} (hf : Integrable f (μ.map Subtype.val)) :
     ∫ x, f x ∂μ.map Subtype.val =
