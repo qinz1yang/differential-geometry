@@ -674,7 +674,6 @@ public import DifferentialGeometry.Analysis.Calculus.MapConvergence.MovingInputs
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Parameter
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.QuadraticEvaluation
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Quotient
-public import DifferentialGeometry.Analysis.Calculus.MapConvergence.SmoothInverse
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.SmoothInverseOn
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.SupportedProduct
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.TransverseIntersection
