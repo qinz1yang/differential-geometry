@@ -14888,7 +14888,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeScalar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeSmooth
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeDeficit
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeTransferMargin
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Weak
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WeakBootstrap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WeakEvent
