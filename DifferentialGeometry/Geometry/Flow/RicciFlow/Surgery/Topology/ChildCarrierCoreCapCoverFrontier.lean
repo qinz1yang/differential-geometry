@@ -78,6 +78,11 @@ theorem simplyConnectedSpace_childCarrier_of_cover_univ_V (c : ConnectedComponen
   (Homeomorph.Set.univ (SmoothCutCapTransition.ChildCarrier c)).toHomotopyEquiv.simplyConnectedSpace_iff.mp
     (hV ▸ d.simplyConnected_V)
 
+theorem simplyConnectedSpace_childCarrier_of_cover_V_eq_univ
+    {c : ConnectedComponents Q.Carrier} (d : E.ChildCarrierCoreCapCover c)
+    (hV : d.V = univ) : SimplyConnectedSpace (SmoothCutCapTransition.ChildCarrier c) :=
+  E.simplyConnectedSpace_childCarrier_of_cover_univ_V c d hV
+
 theorem range_childCoreInclusion_eq_univ_of_isEmpty_childCapBoundary
     (c : ConnectedComponents Q.Carrier) [IsEmpty (E.ChildCapBoundary c)] :
     Set.range (E.childCoreInclusion c) = univ := by
