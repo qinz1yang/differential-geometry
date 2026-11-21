@@ -27367,7 +27367,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.Push
 public import DifferentialGeometry.Topology.PiecewiseLinear.PushManifold
 public import DifferentialGeometry.Topology.PiecewiseLinear.PushProperty
 public import DifferentialGeometry.Topology.PiecewiseLinear.RadialAnnulusSqueeze
-public import DifferentialGeometry.Topology.PiecewiseLinear.RadialBandPush
 public import DifferentialGeometry.Topology.PiecewiseLinear.RadialEmbedding
 public import DifferentialGeometry.Topology.PiecewiseLinear.RadialIndependence
 public import DifferentialGeometry.Topology.PiecewiseLinear.RadialProjection

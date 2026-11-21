@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.Homeomorph.ConjugateFamily
-public import DifferentialGeometry.Topology.PiecewiseLinear.RadialBandPush
+public import DifferentialGeometry.Topology.MetricSpace.RadialBandPush
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceDiskLocalExtension
 
 @[expose] public section
@@ -188,7 +188,7 @@ theorem half_le_norm_radialBandPush {a b : ℝ} {P Q : Plane → ℝ} (ha : 1 / 
   · rw [DifferentialGeometry.Topology.radialBandPush_of_norm_le (fun u => (hP u).1) hxa]
     exact hx
   · rw [norm_radialBandPush (by linarith) hP hQ hxa]
-    have := lt_radialProfile (hP (DifferentialGeometry.Topology.radialBandDirection a x)).1 (hP (DifferentialGeometry.Topology.radialBandDirection a x)).2
+    have := lt_radialBandProfile (hP (DifferentialGeometry.Topology.radialBandDirection a x)).1 (hP (DifferentialGeometry.Topology.radialBandDirection a x)).2
       (hQ (DifferentialGeometry.Topology.radialBandDirection a x)).1 (hQ (DifferentialGeometry.Topology.radialBandDirection a x)).2 hxa
     linarith
 

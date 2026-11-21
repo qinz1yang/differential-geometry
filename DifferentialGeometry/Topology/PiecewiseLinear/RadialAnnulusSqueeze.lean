@@ -6,7 +6,7 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.External.Schoenflies.Plane
-public import DifferentialGeometry.Topology.PiecewiseLinear.RadialBandPush
+public import DifferentialGeometry.Topology.MetricSpace.RadialBandPush
 
 @[expose] public section
 
@@ -28,13 +28,13 @@ theorem norm_radialBandPush_const_mem {α β p q : ℝ} (hα : 0 < α) (hαp : �
     · rw [DifferentialGeometry.Topology.radialBandPush_of_norm_le (fun u => (hP u).1) hxa]
       exact ⟨h1, by linarith⟩
     · rw [norm_radialBandPush hα hP hQ hxa]
-      exact ⟨(lt_radialProfile hαp hpβ hαq hqβ hxa).le, radialProfile_le hαp hpβ hαq h2⟩
+      exact ⟨(lt_radialBandProfile hαp hpβ hαq hqβ hxa).le, radialBandProfile_le hαp hpβ hαq h2⟩
   · intro h1 h2
     have hxa : α < ‖x‖ := by linarith
     rcases eq_or_lt_of_le h2 with hxb | hxb
     · rw [DifferentialGeometry.Topology.radialBandPush_of_le_norm (fun u => (hP u).2) hxb.symm.le, hxb]
       exact ⟨hqβ.le, le_rfl⟩
-    · rw [norm_radialBandPush hα hP hQ hxa, radialProfile_of_le_of_le_right hαp hpβ h1 h2]
+    · rw [norm_radialBandPush hα hP hQ hxa, radialBandProfile_of_le_of_le_right hαp hpβ h1 h2]
       constructor
       · have : (β - ‖x‖) * (β - q) / (β - p) ≤ β - q := by
           rw [div_le_iff₀ (by linarith)]
