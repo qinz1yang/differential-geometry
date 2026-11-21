@@ -570,7 +570,6 @@ public import DifferentialGeometry.Analysis.Calculus.Jet.Composition
 public import DifferentialGeometry.Analysis.Calculus.JetBound
 public import DifferentialGeometry.Analysis.Calculus.JetComposition
 public import DifferentialGeometry.Analysis.Calculus.JetLipschitz
-public import DifferentialGeometry.Analysis.Calculus.JointCutoffBounds
 public import DifferentialGeometry.Analysis.Calculus.JointCutoffCalculus
 public import DifferentialGeometry.Analysis.Calculus.JointCutoffNetwork
 public import DifferentialGeometry.Analysis.Calculus.KappaLoss
@@ -844,7 +843,6 @@ public import DifferentialGeometry.Analysis.Calculus.Retraction.RadialMixedBound
 public import DifferentialGeometry.Analysis.Calculus.RightSlope
 public import DifferentialGeometry.Analysis.Calculus.RoundCylindricalProfile
 public import DifferentialGeometry.Analysis.Calculus.Sard
-public import DifferentialGeometry.Analysis.Calculus.ScalarDerivativeBounds
 public import DifferentialGeometry.Analysis.Calculus.ScaleFromVolume
 public import DifferentialGeometry.Analysis.Calculus.ScaleProduct
 public import DifferentialGeometry.Analysis.Calculus.ScaledCutoffBlock
@@ -1037,7 +1035,6 @@ public import DifferentialGeometry.Analysis.Calculus.Variations.Semicontinuity
 public import DifferentialGeometry.Analysis.Calculus.VectorNorm
 public import DifferentialGeometry.Analysis.Calculus.WeightedAffineCutoff
 public import DifferentialGeometry.Analysis.Calculus.WeightedBlendBounds
-public import DifferentialGeometry.Analysis.Calculus.WeightedCoordinateCutoff
 public import DifferentialGeometry.Analysis.Calculus.WeightedDerivativeBound
 public import DifferentialGeometry.Analysis.Calculus.WeightedEnergy
 public import DifferentialGeometry.Analysis.Calculus.WeightedGrowth
