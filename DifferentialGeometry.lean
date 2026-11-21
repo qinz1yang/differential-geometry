@@ -25865,7 +25865,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeAbstract
 public import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeCap
 public import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeDisk
 public import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeLabels
-public import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeSector
 public import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeSectorFrontier
 public import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeSheetPermutation
 public import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeSphere
