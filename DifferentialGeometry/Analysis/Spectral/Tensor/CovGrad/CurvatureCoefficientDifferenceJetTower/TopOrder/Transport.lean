@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Sobolev.BoundedFactorProductGrid
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Naturality
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Palatini
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.Section
 
 @[expose] public section
 

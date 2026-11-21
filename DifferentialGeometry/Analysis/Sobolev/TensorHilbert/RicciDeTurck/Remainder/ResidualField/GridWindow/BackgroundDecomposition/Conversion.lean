@@ -6,6 +6,7 @@ public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Residua
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Remainder.ResidualField.GridWindow.BackgroundDecomposition.DoubleTraceContraction
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Remainder.ResidualField.GridWindow.BackgroundDecomposition.FibreNormBounds
 public import DifferentialGeometry.Analysis.Sobolev.AntidiagonalTupleGridPartialSum
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.Section
 
 @[expose] public section
 
