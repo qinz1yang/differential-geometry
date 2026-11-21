@@ -1254,7 +1254,6 @@ public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.ImageHarm
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.ImagePotential
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.LocalGreenIdentity
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.LogKernel
-public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.LogKernelBoundary
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.RegularizerBoundary
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.RegularizerLaplacian
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.SupportMargin
