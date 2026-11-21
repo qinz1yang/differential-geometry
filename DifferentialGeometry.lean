@@ -27461,6 +27461,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeSingle
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeTraces
 public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedron
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedronIn
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedronIn.Defs
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedronLocalConnectedness
 public import DifferentialGeometry.Topology.PiecewiseLinear.Polytope
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolytopeBoundary
