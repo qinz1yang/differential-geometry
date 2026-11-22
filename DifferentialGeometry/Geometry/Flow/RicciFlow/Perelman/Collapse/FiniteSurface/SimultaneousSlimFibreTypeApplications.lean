@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCoordinatesWithUniformScaleThresholds
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCoordinates
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousProductionBindings
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCollarsWithUniformScaleThresholds
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimCover

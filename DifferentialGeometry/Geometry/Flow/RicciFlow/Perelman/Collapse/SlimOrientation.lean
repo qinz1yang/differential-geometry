@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface.SlimOrientationThreshold
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.NormalizedSequence
-public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCoordinatesWithUniformScaleThresholds
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCoordinates
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeSlabs
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCollarsWithUniformScaleThresholds
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph

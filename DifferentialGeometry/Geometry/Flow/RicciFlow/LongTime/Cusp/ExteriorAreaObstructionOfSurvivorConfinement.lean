@@ -2,7 +2,10 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvature.ContinuousFillWindowBoundaryFluxComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorAreaObstructionOfConformalBarrier
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.EventWindowTransport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryMetricTransport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryTightWindow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryTransportTop
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowDataFlux
 
 @[expose] public section
