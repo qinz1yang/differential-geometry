@@ -621,194 +621,151 @@ private theorem exists_prepared_event_of_finite_data
         ∀ j, PreparedCutoffEventGeometry.neck F (e j) =
           ((((NOriginal j).monoDelta (hδOriginal j) hδ1).rotatedDatum (rotation j) (hmark j)
             (side j)).oriented).toNormalizedNeck.lowerOrder (horder j) := by
-  classical
-  have hfEq : f = (fun j => neckAmbientMap D.slab.terminalRegularOpen (d j)) := funext hOriginal
-  subst f
-  let f : Fin n → bufferedCylinder δ → D.stage.Carrier :=
-    fun j => neckAmbientMap D.slab.terminalRegularOpen (d j)
-  let ρ := D.parameters.neckRadius D.endTime
-  let Kreset := max 3 (2 * C 0)
-  let hnontrivial := D.slab.nonempty_cut_or_discardedCore_of_singularEndpoint D.singular f R hRet
-  let Qcap := FiniteCapQuotient transitionEnd_pos (fun j => (d j).precision_pos)
-    f (fun j => (hf j).injective) hd
-  let _ : LocallyPathConnectedSpace D.stage.Carrier :=
-    originalModel_locallyPathConnected ThreeModel finrank_threeSpace_eq_three
-  let Ret := finiteCapRetained transitionEnd_pos (fun j => (d j).precision_pos) f hf hd R
-  let Disc := finiteCapDiscarded transitionEnd_pos (fun j => (d j).precision_pos) f hf hd R
-  let _ : ChartedSpace ThreeSpace Qcap := finiteCapChartedSpace ThreeModel
-    finrank_threeSpace_eq_three transitionEnd_pos (fun j => (d j).precision_pos) f hf hd
-  let _ : IsManifold ThreeModel ∞ Qcap := finiteCapQuotient_isManifold
-    finrank_threeSpace_eq_three transitionEnd_pos (fun j => (d j).precision_pos) f hf hd hlocal
-  let _ : T2Space Qcap := finiteCapQuotient_t2Space transitionEnd_pos
-    (fun j => (d j).precision_pos) f hf hd
-  let _ : CompactSpace Qcap := finiteCapQuotient_compactSpace transitionEnd_pos
-    (fun j => (d j).precision_pos) f hf hd
-  let _ : CompactSpace Ret := (finiteCapRetained_discarded_compactSpace transitionEnd_pos
-    (fun j => (d j).precision_pos) f hf hd R).1
-  let _ : CompactSpace Disc := (finiteCapRetained_discarded_compactSpace transitionEnd_pos
-    (fun j => (d j).precision_pos) f hf hd R).2
-  choose oQ oRet oDisc rotationCap B aCap hboundary hchoice hB E
-    hDisc hCap htrace htubes hG hL hOld hBoundary hpin hfloor hvol
-    hrec dCap hcapMap hcapSide w hOutput hratio hw hcapPrecision hlow using hevent
-  choose δOrig kOrig NOrig hδOrig rotation hmark side horder hdata hdet hdatum using
+  refine Classical.byContradiction fun hcon => ?_
+  obtain rfl : f = _ := funext hOriginal
+  obtain ⟨oQ, oRet, oDisc, rotationCap, B, aCap, hboundary, hchoice, hB, E,
+    hDisc, hCap, htrace, htubes, hG, hL, hOld, hBoundary, hpin, hfloor, hvol,
+    hrec, dCap, hcapMap, hcapSide, w, hOutput, hratio, hw, hcapPrecision, hlow⟩ := hevent
+  obtain ⟨δOrig, kOrig, NOrig, hδOrig, rotation, hmark, side, horder, hdata, hdet, hdatum⟩ :=
     horiginal
-  let k := max (m + 6) (2 * ⌊δ⁻¹⌋₊ + 4)
-  have hk (j) : k ≤ kOrig j := by
-    apply max_le (horder j)
-    exact hεorder.trans (hdata j).2.2.2
-  let Nhigh := fun j => ((((NOrig j).monoDelta (hδOrig j) hδ1).rotatedDatum (rotation j)
-    (hmark j) (side j)).oriented).toNormalizedNeck.lowerOrder (hk j)
+  have hk := fun j => max_le (horder j) (hεorder.trans (hdata j).2.2.2)
+  let Nhigh := fun j => orientedRotatedNeck (NOrig j) (hδOrig j) hδ1 (rotation j) (hmark j) (side j) (hk j)
   have hNdata (j) := orientedRotatedNeck_eq_datum_chart (NOrig j) (hδOrig j) hδ1
     (rotation j) (hmark j) (side j) (hk j) (horder j) (hdata j).1 (d j) (hdatum j)
-  let p := cutoffParametersOfFiniteCap δ hδ hδ1 ρ hρ P.coreRadius P.coreRadius_pos
+  let p : CutoffParameters := cutoffParametersOfFiniteCap δ hδ hδ1 _ hρ P.coreRadius P.coreRadius_pos
     (StaticCapScaffold.ofCollarLength A hA) Dcap hDcap m accuracy haccuracy c hc
-  have hscale (j) : metricScalarAt D.terminal.metric (x₀ j) = ((Real.sqrt Q⁻¹)^2)⁻¹ := by
-    rw [hscaleOrig j, Real.sq_sqrt (inv_nonneg.mpr hQ.le), inv_inv]
-  have hNchart (j q) : (Nhigh j).chart q = (d j).map q :=
-    congrArg (fun C => C q) (hNdata j).1
-  have hNmark (j) : (Nhigh j).sphereMark = spherePoint := (hNdata j).2.2.1
-  have hNscale (j) : (Nhigh j).scale = metricScalarAt D.terminal.metric (x₀ j) :=
-    (hNdata j).2.2.2.trans ((hdata j).2.1.trans (hscaleOrig j).symm)
-  have hcapMake := hcapScalar (fun j => (d j).precision_pos) (fun j => (d j).precision_lt_one)
-    f hf hd hlocal R hnontrivial (t₀ := D.startTime) (t₁ := D.endTime)
-    (D := Dcap) (ε := accuracy) (m := m)
-  have hcapBound := hcapMake oQ oRet oDisc E (fun b => (B b).toHomeomorph)
+  have hQsq :=
+    (inv_inv Q).symm.trans (congrArg Inv.inv (Real.sq_sqrt (inv_nonneg.mpr hQ.le)).symm)
+  have hscale := fun j => (hscaleOrig j).trans hQsq
+  have hNchart := fun j q => DFunLike.congr_fun (hNdata j).1 q
+  have hNmark := fun j => (hNdata j).2.2.1
+  have hNscale := fun j => (hNdata j).2.2.2.trans ((hdata j).2.1.trans (hscaleOrig j).symm)
+  let Bh := fun b => (B b).toHomeomorph
+  have hcapBound := hcapScalar (fun _ => hδ) (fun _ => hδ1)
+    _ hf hd hlocal R _ oQ oRet oDisc E Bh
     (fun b => (aCap b).toHomeomorph) hboundary hDisc hCap htrace
-    D.slab.terminalRegularOpen D.terminal.metric hRet c hc x₀ (fun _ => m + 6) d
-    (fun _ => rfl) (fun _ => m + 4) hrec dCap hcapMap hcapSide w
-    hcapPrecision (fun _ => (by decide : 2 ≤ 4).trans (Nat.le_add_left 4 m)) (Q / 2) hlow hOutput
-  have hbound : ∀ q ∈ E.capRegion, Q / 4 ≤ metricScalarAt E.outputMetric q := by
-    intro q hq
-    convert hcapBound q hq using 1
-    ring
-  have hupper := MetricCutCapEvent.scalar_le_of_finiteFullPreparedMetric ThreeModel
-    (fun j => (d j).precision_pos) f hf hd hlocal D.slab.terminalRegularOpen
-    D.terminal.metric R hRet c hc x₀ (fun _ => m + 6) d (fun _ => rfl)
-    hrec dCap hcapMap hcapSide w hw (hC 0).le hratio (max coreBound (3 * Q)) Q hQ.le
-    hboundRet (fun b => (hscaleOrig b.val.1).le) oRet E hOutput
-  have hreset : ∀ q, metricScalarAt E.outputMetric q ≤ max coreBound (Kreset * Q) := by
-    intro q
-    apply (hupper q).trans
-    apply max_le
-    · exact max_le (le_max_left _ _)
-        ((mul_le_mul_of_nonneg_right (le_max_left _ _) hQ.le).trans (le_max_right _ _))
-    · exact (mul_le_mul_of_nonneg_right (le_max_right _ _) hQ.le).trans (le_max_right _ _)
-  have hpreserve := terminal_data_transport E D.slab D.terminal hG hL
+    _ _ hRet c hc x₀ (fun _ => m + 6) d
+    hOriginal (fun _ => m + 4) hrec dCap hcapMap hcapSide w
+    hcapPrecision (fun _ => _root_.le_add_left (Nat.le_add_left 2 2)) _ hlow hOutput
+  have h4 : Q / 4 = Q / 2 / 2 := by ring
+  have hbound := fun q hq => h4.trans_le (hcapBound q hq)
+  have hupper :=
+    letI := originalModel_locallyPathConnected (M := D.stage.Carrier) ThreeModel
+      finrank_threeSpace_eq_three
+    letI := (finiteCapRetained_discarded_compactSpace transitionEnd_pos
+      (fun _ => hδ) _ hf hd R).1
+    MetricCutCapEvent.scalar_le_of_finiteFullPreparedMetric ThreeModel
+      (fun _ => hδ) _ hf hd hlocal D.slab.terminalRegularOpen
+      D.terminal.metric R hRet c hc x₀ (fun _ => m + 6) d hOriginal
+      hrec dCap hcapMap hcapSide w hw (hC 0).le hratio _ _ hQ.le
+      hboundRet (fun b => (hscaleOrig b.val.1).le) oRet E hOutput
+  have hmax := (max_assoc coreBound (3 * Q) (2 * C 0 * Q)).trans
+    (congrArg (max coreBound) (max_mul_of_nonneg 3 (2 * C 0) hQ.le).symm)
+  have hreset := fun q => (hupper q).trans_eq hmax
+  have hpreserve :=
+    letI : ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+        [IsManifold ThreeModel ((⊤ : ℕ∞) : WithTop ℕ∞) M], IsManifold ThreeModel 1 M :=
+      fun _ _ _ _ => IsManifold.of_le ENat.LEInfty.out
+    terminal_data_transport E D.slab D.terminal hG hL
     (F := fun G L =>
       (∀ z : ℝ, 0 < z → (∀ x, InFixedHamiltonIveyRegion L.metric z x) →
         ∀ x, InFixedHamiltonIveyRegion E.outputMetric z x) ∧
       (∀ z : ℝ, z ≤ 0 → (∀ x, z ≤ metricScalarAt L.metric x) →
         ∀ x, z ≤ metricScalarAt E.outputMetric x)) ⟨hpin, hfloor⟩
-  obtain ⟨eBoundary, S, hBoundaryLabel, hCaps⟩ :=
+  have hobt1 :=
     finitePresentedStaticCapsOfStageWithRadialCoordinates
-      (fixed := p.fixed) (D := p.modelRadius) (m := p.modelOrder) (ε := p.modelAccuracy) D.stage
-      (fun j => (d j).precision_pos) (fun j => (d j).precision_lt_one)
-      f hf hd hlocal R hnontrivial p.modelRadius_pos oQ oRet oDisc
-      D.slab D.terminal E rotationCap (fun b => (B b).toHomeomorph) aCap
-      hboundary hB hDisc hCap htrace hG hL hRet p.recenterConstant
-      p.recenterConstant_ge_four x₀ (fun _ => p.modelOrder + 6) d (fun _ => rfl)
-      (fun _ => p.modelOrder + 4) hrec dCap hcapMap hcapSide w hOutput
+      (fixed := StaticCapScaffold.ofCollarLength A hA) (D := Dcap) (m := m) (ε := accuracy) _
+      (fun _ => hδ) (fun _ => hδ1)
+      _ hf hd hlocal R _ hDcap oQ oRet oDisc
+      D.slab D.terminal E rotationCap Bh aCap
+      hboundary hB hDisc hCap htrace hG hL hRet c
+      hc x₀ (fun _ => m + 6) d hOriginal
+      (fun _ => m + 4) hrec dCap hcapMap hcapSide w hOutput
+  obtain ⟨eBoundary, S, hBoundaryLabel, hCaps⟩ := hobt1
   have hSδ := fun b => (hCaps b).1
   have hSk := fun b => (hCaps b).2.1
   have hSN := fun b => (hCaps b).2.2.1
   have hScoordinates := fun b => (hCaps b).2.2.2.1
   have hSwindow := fun b => (hCaps b).2.2.2.2
-  have hSscale (b) : (S b).neck.scale = metricScalarAt D.terminal.metric
-      ((d (eBoundary b).val.1).offsetPoint (cuttingSign_sq (eBoundary b).val.2)) :=
+  have hSscale := fun b =>
     presented_static_cap_scale_of_terminal_neck_heq (S b) D.slab D.terminal hG hL
       (dCap (eBoundary b)) (hSδ b) (hSk b) (hSN b)
-  have hmarkWindow : transitionEnd < p.modelRadius + 1 → ∀ b (z : ThreeBall),
-      ∃ u : standardCapWindow p.modelRadius, ‖u.val‖ ≤ transitionEnd ∧
-        (S b).window u = (S b).inclusion ((S b).witness.cap z) := by
-    intro hfit b z
-    have hcapEq := finite_presented_static_cap_inclusion_cap_stage
-      (fixed := p.fixed) (D := p.modelRadius) (m := p.modelOrder) (ε := p.modelAccuracy)
-      D.stage (fun j => (d j).precision_pos) (fun j => (d j).precision_lt_one)
-      f hf hd hlocal R hnontrivial p.modelRadius_pos oQ oRet oDisc D.slab D.terminal E
-      (fun b => (B b).toHomeomorph) aCap hboundary hDisc hCap htrace hG hL
-      p.recenterConstant p.recenterConstant_ge_four x₀ (fun _ => p.modelOrder + 6) d
-      (fun _ => p.modelOrder + 4) dCap w eBoundary hBoundaryLabel b (S b) z
-    exact ((w (eBoundary b)).exists_window_preimage_cap
-      (E := ThreeSpace) (H := ThreeSpace) (M := D.slab.terminalRegularOpen) (I := ThreeModel)
-      (g := D.terminal.metric)
-      (x₀ := (d (eBoundary b).val.1).offsetPoint (cuttingSign_sq (eBoundary b).val.2))
-      (δ := p.recenterConstant * δ) (k := p.modelOrder + 4) (d := dCap (eBoundary b))
-      (A := p.fixed.collarLength) (hA := p.fixed.collar_pos) (D := p.modelRadius)
-      (m := p.modelOrder) (ε := p.modelAccuracy) hfit (B (eBoundary b).val z)).imp fun u hu =>
-        ⟨hu.1, (hSwindow b u).trans
-          ((congrArg (finiteFullWitnessMap ThreeModel finrank_threeSpace_eq_three transitionEnd_pos
-            (fun j => (d j).precision_pos) f hf hd hlocal R c hc (eBoundary b)) hu.2).trans
-              hcapEq.symm)⟩
-  have hlinked : transitionEnd < p.modelRadius + 1 →
+  have hmarkWindow := fun (hfit : transitionEnd < Dcap + 1) (b : E.RetainedBoundaryIndex)
+      (z : ThreeBall) =>
+    ((w (eBoundary b)).exists_window_preimage_cap hfit (B (eBoundary b).val z)).imp fun u hu =>
+      And.intro hu.1 ((hSwindow b u).trans
+        ((congrArg (finiteFullWitnessMap ThreeModel finrank_threeSpace_eq_three transitionEnd_pos
+          (fun _ => hδ) _ hf hd hlocal R c hc (eBoundary b)) hu.2).trans
+            (finite_presented_static_cap_inclusion_cap_stage
+              (fixed := StaticCapScaffold.ofCollarLength A hA) (D := Dcap) (m := m) (ε := accuracy)
+              _ (fun _ => hδ) (fun _ => hδ1)
+              _ hf hd hlocal R _ hDcap oQ oRet oDisc D.slab D.terminal E
+              Bh aCap hboundary hDisc hCap htrace hG hL
+              c hc x₀ (fun _ => m + 6) d
+              (fun _ => m + 4) dCap w eBoundary hBoundaryLabel b (S b) z).symm))
+  have hlinked : transitionEnd < Dcap + 1 →
       ∀ b, (S b).hasLinkedCanonicalWindow := by
     intro hfit
     exact hasLinkedCanonicalWindow_of_high_order_finite_metric_stage
-      (fixed := p.fixed) (D := p.modelRadius) (m := p.modelOrder) (ε := p.modelAccuracy)
-      D.stage (fun j => (d j).precision_pos) f hf hd hlocal R hDcap oRet
-      D.slab D.terminal E hG hL hRet c hc x₀ (fun _ => p.modelOrder + 6) d (fun _ => rfl)
-      (fun _ => p.modelOrder + 4) hrec dCap hcapMap hcapSide w kOrig
+      (fixed := StaticCapScaffold.ofCollarLength A hA) (D := Dcap) (m := m) (ε := accuracy)
+      _ (fun _ => hδ) _ hf hd hlocal R hDcap oRet
+      D.slab D.terminal E hG hL hRet c hc x₀ (fun _ => m + 6) d hOriginal
+      (fun _ => m + 4) hrec dCap hcapMap hcapSide w kOrig
       (fun j => normalizedDatum.exists_highOrder_of_heq_lowerOrder
         (hdata j).1 _ (horder j) (d j) (hdatum j))
       (fun j dH σ hσ =>
-        hrecAll ThreeSpace ThreeSpace ThreeModel D.slab.terminalRegularOpen D.terminal.metric
+        hrecAll ThreeSpace ThreeSpace ThreeModel _ D.terminal.metric
           (x₀ j) δ (kOrig j) dH
-          (((by decide : 2 ≤ 6).trans (Nat.le_add_left 6 m)).trans (horder j)) hδrec σ hσ)
-      (fun b => (Nat.add_le_add_left (by decide : 4 ≤ 6) m).trans (horder b.val.1))
-      (fun b => two_floor_inv_mul_le ((by norm_num : (1 : ℝ) ≤ 4).trans hc) hδ
+          ((_root_.le_add_left (Nat.le_add_left 2 4)).trans (horder j)) hδrec σ hσ)
+      (fun b => (Nat.add_le_add_left (Nat.le_add_left 4 2) m).trans (horder b.val.1))
+      (fun b => two_floor_inv_mul_le (Nat.one_le_ofNat.trans hc) hδ
         ((le_max_right _ _).trans (hk b.val.1)))
       hOutput eBoundary S (fun b => (hSδ b).ge) hSscale hSwindow (hmarkWindow hfit)
-  obtain ⟨eEvent, geometry, hgeometry, hStatic⟩ :=
-    exists_preparedCutoffEventGeometry_of_static_family_stage D.stage
-      (fun j => (d j).precision_pos) (fun j => (d j).precision_lt_one)
-      f hf hd hlocal R hnontrivial p oQ oRet oDisc D.slab D.terminal E rotationCap
-      (fun b => (B b).toHomeomorph) aCap hboundary hB hDisc hCap htrace hG hL D.singular hOld
-      x₀ d (fun _ => rfl) Nhigh hNchart hNmark hNscale hscale hprotected
+  have hobt2 :=
+    exists_preparedCutoffEventGeometry_of_static_family_stage _
+      (fun _ => hδ) (fun _ => hδ1)
+      _ hf hd hlocal R _ p oQ oRet oDisc D.slab D.terminal E rotationCap
+      Bh aCap hboundary hB hDisc hCap htrace hG hL D.singular hOld
+      x₀ d hOriginal Nhigh hNchart hNmark hNscale hscale hprotected
       hsublevel hone hrec dCap hcapMap hcapSide eBoundary hBoundaryLabel
       S hSδ hSk hSN hratio hpreserve.1 hpreserve.2
-  have hOldRange := range_oldOutput_eq_of_buffered_trace_stage D.stage
-    (fun j => (d j).precision_pos) (fun j => (d j).precision_lt_one)
-    f hf hd hlocal R hnontrivial oQ oRet oDisc B aCap hboundary E
+  obtain ⟨eEvent, geometry, hgeometry, hStatic⟩ := hobt2
+  have hOldRange := range_oldOutput_eq_of_buffered_trace_stage _
+    (fun _ => hδ) (fun _ => hδ1)
+    _ hf hd hlocal R _ oQ oRet oDisc B aCap hboundary E
     hDisc hCap htrace hOld
   have hDistance : p.modelAccuracy ≤ 1 / 2 → StandardCap.standardCapL + 1 ≤ p.modelRadius →
-      E.HasUniformDistanceScalar Cdist := by
-    intro haccuracy hmodel
-    have hfit : transitionEnd < p.modelRadius + 1 := by
-      have h := hmodel
-      rw [StandardCap.standardCapL_eq_transitionEnd] at h
-      linarith only [h]
-    exact hasUniformDistanceScalar_of_terminal_window_data E D.slab D.terminal hG hL
-      (mul_pos (lt_of_lt_of_le (by norm_num : (0 : ℝ) < 4) p.recenterConstant_ge_four) hδ)
+      E.HasUniformDistanceScalar Cdist := fun haccuracy hmodel =>
+    hasUniformDistanceScalar_of_terminal_window_data E D.slab D.terminal hG hL
+      (mul_pos (zero_lt_four.trans_le hc) hδ)
       (fun b => finiteFullWitnessMap ThreeModel finrank_threeSpace_eq_three
-        transitionEnd_pos (fun j => (d j).precision_pos) f hf hd hlocal R
-        p.recenterConstant p.recenterConstant_ge_four b) S
-      (range (finiteRetainedCoreInclusion transitionEnd_pos
-        (fun j => (d j).precision_pos) f hf hd R))
-      (distanceFactory D.stage (fun j => (d j).precision_pos) f hf hd hlocal R
-        p.recenterConstant p.recenterConstant_ge_four oRet E S hOld hScoordinates
-        (fun b => (hlinked hfit b).hasCanonicalWindow) haccuracy hmodel)
-      (fun b => (d b.val.1).offsetPoint (cuttingSign_sq b.val.2))
-      (fun _ => p.modelOrder + 4) dCap w eBoundary hOldRange hSwindow
-  obtain ⟨NOrigE, hmarkE, hNE, hNEpoint, hNEscale, hNEhigh⟩ := original_neck_data_of_terminal_heq
+        transitionEnd_pos (fun _ => hδ) _ hf hd hlocal R c hc b) S _
+      (distanceFactory _ (fun _ => hδ) _ hf hd hlocal R
+        c hc oRet E S hOld hScoordinates
+        (fun b => (hlinked (((lt_add_one transitionEnd).trans_le
+          ((congrArg (· + 1) StandardCap.standardCapL_eq_transitionEnd).symm.trans_le hmodel)).trans
+            (lt_add_one _)) b).hasCanonicalWindow) haccuracy hmodel)
+      _ _ dCap w eBoundary hOldRange hSwindow
+  have hobt3 := original_neck_data_of_terminal_heq
     E D.slab D.terminal hG hL hδ1 δOrig kOrig NOrig hδOrig rotation hmark side hk
-  have hEscale (j) : (NOrigE j).scale = Q := by
-    exact (hNEscale j).trans (hdata j).2.1
-  as_aux_lemma =>
-    refine ⟨_, E, p, PreparedCutoffEventGeometry.neck geometry, hQ, hG, hL, hOld, hBoundary,
-      rfl, ?_, rfl, rfl, rfl, rfl, rfl, rfl, hr, hvol, hDistance, hbound, hreset, geometry, rfl,
-      (hStatic.symm ▸ hlinked),
-      (hStatic.symm ▸ hScoordinates),
-      _, δOrig, kOrig, NOrigE, hδOrig, rotation, hmarkE, side, hk, hδ1, eEvent, hEscale,
-      (fun j => ⟨(hdata j).2.2.1, (hdata j).2.2.2⟩), ?_, ?_⟩
-    · exact funext fun _ => rfl
-    · refine ⟨x₀, d, hf, hd, hlocal, R, hRet, hrec, dCap,
-        hcapMap, hcapSide, w, oRet, rfl, hscaleOrig, hratio, heq_of_eq hOutput, heq_of_eq hOldRange,
-        S, eBoundary, hStatic, hBoundaryLabel, hSN, hSscale,
-        (fun b z => heq_of_eq (hSwindow b z)), hScoordinates, ?_⟩
-      intro hfit b z
-      exact (hmarkWindow hfit b z).imp fun u hu =>
-        ⟨hu.1, heq_of_eq ((hSwindow b u).symm.trans hu.2)⟩
-    · intro j
-      exact eq_of_heq ((hgeometry j).trans (hNEhigh j).symm)
+  obtain ⟨NOrigE, hmarkE, hNE, hNEpoint, hNEscale, hNEhigh⟩ := hobt3
+  have hEscale := fun j => (hNEscale j).trans (hdata j).2.1
+  subst hStatic
+  refine hcon ⟨_, E, p, _, hQ, hG, hL, hOld, hBoundary,
+    rfl, ?_, rfl, rfl, rfl, rfl, rfl, rfl, hr, hvol, hDistance, hbound, hreset, geometry, rfl,
+    hlinked, hScoordinates,
+    _, δOrig, kOrig, NOrigE, hδOrig, rotation, hmarkE, side, hk, hδ1, eEvent, hEscale,
+    (fun j => (hdata j).2.2), ?_, ?_⟩
+  · exact funext fun _ => rfl
+  · refine ⟨x₀, d, hf, hd, hlocal, R, hRet, hrec, dCap,
+      hcapMap, hcapSide, w, oRet, rfl, hscaleOrig, hratio, heq_of_eq hOutput, heq_of_eq hOldRange,
+      _, eBoundary, rfl, hBoundaryLabel, hSN, hSscale,
+      (fun b z => heq_of_eq (hSwindow b z)), hScoordinates, ?_⟩
+    intro hfit b z
+    exact (hmarkWindow hfit b z).imp fun u hu =>
+      ⟨hu.1, heq_of_eq ((hSwindow b u).symm.trans hu.2)⟩
+  · intro j
+    exact eq_of_heq ((hgeometry j).trans (hNEhigh j).symm)
 
 end
 
