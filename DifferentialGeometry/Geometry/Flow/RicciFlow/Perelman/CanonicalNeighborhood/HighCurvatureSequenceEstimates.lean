@@ -6,6 +6,9 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 import all Mathlib.Algebra.MonoidAlgebra.Defs
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.Noncollapsing
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.TerminalFromJets
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.MixedCurvatureTerminal
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.MixedJetPolynomialsTimeDerivative
 @[expose] public section
 
 set_option autoImplicit false

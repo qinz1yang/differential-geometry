@@ -5,6 +5,7 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Principal
 import all DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.H2
 import all DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.MetricPerturbation.H2
 import all DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.MetricPerturbation.InverseH2
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.Application
 
 @[expose] public section
 

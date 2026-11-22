@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Integration.L2.Hilbert.SmoothSectionMap
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.DeTurckRemainderPathTimeJet.OneMinusConnectionLaplacianNormContinuity
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic.FractionalPower
 
 @[expose] public section
 

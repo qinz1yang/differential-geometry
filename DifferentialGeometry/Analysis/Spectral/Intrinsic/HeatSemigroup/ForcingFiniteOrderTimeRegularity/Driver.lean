@@ -8,6 +8,7 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.For
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.ForcingFiniteOrderTimeRegularity.SpectralPath
 public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.Regularity.AnisotropicChart
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Regularity.SmoothCoordinateJetPreservation
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic.FractionalPower
 
 @[expose] public section
 

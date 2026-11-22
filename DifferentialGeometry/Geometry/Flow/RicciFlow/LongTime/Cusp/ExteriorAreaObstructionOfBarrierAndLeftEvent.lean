@@ -4,6 +4,12 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.Meridia
 public import DifferentialGeometry.Geometry.Metric.Pullback.Cross
 public import DifferentialGeometry.Geometry.Metric.Family.WindowComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RightWindowMetricExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutGeometry
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateDecomposition
+public import DifferentialGeometry.Geometry.Metric.Conformal.CutoffProfileMetric
+public import DifferentialGeometry.Geometry.Metric.Conformal.PositiveDomain
+public import DifferentialGeometry.Geometry.MinimalSurface.MorreyLeastAreaSmooth
 
 @[expose] public section
 

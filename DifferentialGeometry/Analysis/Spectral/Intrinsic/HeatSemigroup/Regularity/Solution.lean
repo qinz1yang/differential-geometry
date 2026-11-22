@@ -14,6 +14,7 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Spe
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.H2Pointwise
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.GalerkinCompactness
 import all Mathlib.MeasureTheory.Function.L2Space
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.TensorHsInterpolationLimit
 
 @[expose] public section
 

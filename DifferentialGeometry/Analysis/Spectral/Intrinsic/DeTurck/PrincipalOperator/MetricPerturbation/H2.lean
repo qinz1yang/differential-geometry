@@ -4,6 +4,7 @@ public import Mathlib.Analysis.Normed.Operator.NormedSpace
 public import DifferentialGeometry.Geometry.Operator.SymmetricEndomorphism.TensorRaise
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Application.SecondOrderSobolevBound
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Action.FirstOrderExtensions
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.Application
 
 @[expose] public section
 

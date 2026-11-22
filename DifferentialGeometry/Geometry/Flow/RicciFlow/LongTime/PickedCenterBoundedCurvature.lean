@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallKappaBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedCenterNeighborhoodBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ShallowContracts
 
 @[expose] public section
 

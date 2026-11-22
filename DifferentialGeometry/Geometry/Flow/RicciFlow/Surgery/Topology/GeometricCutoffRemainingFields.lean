@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Geom
 public import DifferentialGeometry.Geometry.Neck.GeometricCutoffRemainingFields
 public import DifferentialGeometry.Geometry.Neck.PrecisionMonotonicity
 public import DifferentialGeometry.Analysis.ParameterSelection.ReciprocalScale
+public import DifferentialGeometry.Geometry.Comparison.Volume.Model
+public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Defs
 
 @[expose] public section
 
