@@ -16161,7 +16161,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Horn
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornFirstScalarLevel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornMetricEvent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornMinimizingSegment
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornNeckCompatibility
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornNeckCoordinates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornNeckEssentiality
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornNeckRetention
@@ -29733,3 +29732,8 @@ public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CompactTransfe
 public import DifferentialGeometry.Analysis.GeometricMeasure.Allard.GraphCampanato
 public import DifferentialGeometry.Analysis.GeometricMeasure.Allard.TiltExcessDecayAtOrigin
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Noncollapsing.PreparedOverlapExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.CommonScaleHornCollarMatching
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.CommonScaleHornReparametrization
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.CommonScaleOrientedHornNecks
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornNeckCollarMatching
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornNeckSupported

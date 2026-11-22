@@ -4,7 +4,7 @@ public import Mathlib.Data.Fintype.EquivFin
 public import Mathlib.SetTheory.Cardinal.Finite
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Algebra.Order.Floor.Semiring
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornNeckCompatibility
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.CommonScaleOrientedHornNecks
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteMetricEventDebit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MetricCutCapScalarLower
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NormalizedNeckDatumOrder
