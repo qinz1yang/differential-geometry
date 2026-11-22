@@ -41,7 +41,7 @@ theorem scalar_uncastRescale (K : RetainedCoreHistory.{u}) {c : ℝ} (hc : 0 < c
         (K.uncastRescale hc v y) := by
   obtain ⟨w, rfl⟩ : ∃ w, K.rescaleTime hc w = v := ⟨_, K.rescale_unscaleTime hc v⟩
   obtain ⟨x, rfl⟩ := K.castRescale_surj hc w y
-  have h2 := scalar_congr K.toHistory (K.unscale_rescaleTime hc w)
+  have h2 := _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.scalar_congr K.toHistory (K.unscale_rescaleTime hc w)
     ((K.heq_uncastRescale hc _ _).trans (K.heq_castRescale hc w x))
   rw [h2]
   exact K.scalar_castRescale hc w x
