@@ -878,7 +878,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 abbrev FiniteCapBallOrientation.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev FiniteCapBallOrientation.Ball (L : ℝ) := {x : FiniteCapBallOrientation.E3 // ‖x‖ ≤ L}
 abbrev FiniteCapBallOrientation.E2 := EuclideanSpace ℝ (Fin 2)
-private abbrev finiteCapBallOrientationER := FiniteCapBallOrientation.E2 × EuclideanSpace ℝ (Fin 1)
 abbrev FiniteCapBallOrientation.halfSpaceProdModel := (𝓡 2).prod (𝓡∂ 1)
 abbrev FiniteCapBallOrientation.S2 := Metric.sphere (0 : FiniteCapBallOrientation.E3) 1
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
