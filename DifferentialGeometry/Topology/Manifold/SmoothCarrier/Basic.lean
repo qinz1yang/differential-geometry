@@ -91,12 +91,6 @@ theorem SmoothCarrier.toBase_comp_ofBase :
     SmoothCarrier.toBase A ∘ SmoothCarrier.ofBase A = id :=
   rfl
 
-theorem SmoothCarrier.continuous_toBase : Continuous (SmoothCarrier.toBase A) :=
-  continuous_id
-
-theorem SmoothCarrier.continuous_ofBase : Continuous (SmoothCarrier.ofBase A) :=
-  continuous_id
-
 theorem SmoothCarrier.chart_apply (i : ι) (x : SmoothCarrier A) :
     SmoothCarrier.chart A i x = A.chart i (SmoothCarrier.toBase A x) :=
   rfl
@@ -163,7 +157,7 @@ theorem SmoothCarrier.contMDiff_toBase_of_chartAt {ι' : Type*} [ChartedSpace E 
     rw [extChartAt_coe, Function.comp_apply, modelWithCornersSelf_coe, id_eq, ← hj,
       SmoothCarrier.chart_apply]
   rw [contMDiffAt_iff]
-  refine ⟨(SmoothCarrier.continuous_toBase A).continuousAt, ?_⟩
+  refine ⟨continuous_id.continuousAt, ?_⟩
   rw [hpt]
   exact key.contDiffWithinAt.congr (fun y _ => hfun y) (hfun _)
 
@@ -194,7 +188,7 @@ theorem SmoothCarrier.contMDiff_ofBase_of_chartAt {ι' : Type*} [ChartedSpace E 
   have hpt : extChartAt 𝓘(ℝ, E) x x = φ i x := by
     rw [extChartAt_coe, Function.comp_apply, modelWithCornersSelf_coe, id_eq, ← hi]
   rw [contMDiffAt_iff]
-  refine ⟨(SmoothCarrier.continuous_ofBase A).continuousAt, ?_⟩
+  refine ⟨continuous_id.continuousAt, ?_⟩
   rw [hpt]
   exact key.contDiffWithinAt.congr (fun y _ => hfun y) (hfun _)
 
