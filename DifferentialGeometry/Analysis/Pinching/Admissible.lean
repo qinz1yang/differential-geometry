@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Pinching.Admissible.Defs
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Order.Filter.AtTopBot.Field
 public import Mathlib.Algebra.Order.GroupWithZero.Basic
@@ -19,13 +20,6 @@ namespace DifferentialGeometry.Analysis
 
 open Filter Set
 open scoped Topology
-
-structure AdmissiblePinchingFunction (Phi : Real → Real) : Prop where
-  contDiff : ContDiff Real 1 Phi
-  pos : ∀ s : Real, 0 < Phi s
-  mono : Monotone Phi
-  quotientAntitoneOn : AntitoneOn (fun s : Real => Phi s / s) (Set.Ioi 0)
-  quotientTendsto : Tendsto (fun s : Real => Phi s / s) atTop (nhds 0)
 
 theorem AdmissiblePinchingFunction.const {c : Real} (hc : 0 < c) :
     AdmissiblePinchingFunction (fun _ => c) where
@@ -169,9 +163,6 @@ theorem AdmissiblePinchingFunction.two_mul_add {Phi : ℝ → ℝ}
         rw [heq]
         simpa using hPhi.quotientTendsto.const_mul 2 }
   exact h2.add_const (c := 2 * Phi 0) (by have := hPhi.pos 0; positivity)
-
-def rescalePinchingFunction (Q : Real) (Phi : Real → Real) : Real → Real :=
-  fun u => Q⁻¹ * Phi (Q * u)
 
 theorem rescalePinchingFunction_div {Q : Real} (hQ : 0 < Q) (Phi : Real → Real)
     {u : Real} (hu : 0 < u) :

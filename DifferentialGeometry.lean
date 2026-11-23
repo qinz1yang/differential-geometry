@@ -4173,6 +4173,7 @@ public import DifferentialGeometry.Analysis.ParameterSelection.ThreeStageAdjustm
 public import DifferentialGeometry.Analysis.ParameterSelection.ThreeStageAdjustmentChoiceBelow
 public import DifferentialGeometry.Analysis.ParameterSelection.ThresholdModulus
 public import DifferentialGeometry.Analysis.Pinching.Admissible
+public import DifferentialGeometry.Analysis.Pinching.Admissible.Defs
 public import DifferentialGeometry.Analysis.Pinching.Rescale
 public import DifferentialGeometry.Analysis.ProjectedContractionFixedPoint
 public import DifferentialGeometry.Analysis.Real.Convex
