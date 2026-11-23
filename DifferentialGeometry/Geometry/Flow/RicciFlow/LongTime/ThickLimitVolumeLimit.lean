@@ -107,11 +107,6 @@ theorem defect_quad_le (g : SmoothRiemannianMetric ThreeModel M) (p : M)
 
 end Static
 
-private theorem epsilon_mul_div_lt (B e : ℝ) (hB : 0 ≤ B) (he : 0 < e) :
-    e / (B + 1) * B < e := by
-  rw [div_mul_eq_mul_div, div_lt_iff₀ (add_pos_of_nonneg_of_pos hB zero_lt_one)]
-  nlinarith only [he]
-
 attribute [local instance] UnscathedParabolicLimit.topology
   UnscathedParabolicLimit.charts UnscathedParabolicLimit.smooth
   UnscathedParabolicLimit.hausdorff UnscathedParabolicLimit.sigmaCompact
