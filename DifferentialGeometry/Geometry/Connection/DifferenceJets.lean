@@ -92,15 +92,6 @@ private theorem lowered_tower_norm_le
   rw [hsum] at hb
   exact hb
 
-omit [DecidableEq Idx] in
-private theorem continuousAt_compL2 {X : Type*} [TopologicalSpace X] {r : ℕ}
-    {F : X → (Fin r → Idx) → ℝ} {x : X}
-    (hF : ∀ k, ContinuousAt (fun y => F y k) x) :
-    ContinuousAt (fun y => compL2 (F y)) x := by
-  classical
-  exact (show ContinuousAt (fun y => ∑ k, (F y k) ^ 2) x from
-    tendsto_finsetSum Finset.univ (fun k _ => (hF k).pow 2)).sqrt
-
 omit [CompleteSpace E] [BoundarylessManifold I M] [T2Space M] in
 private theorem continuousAt_ginv_compL2
     (e : Trivialization E (TotalSpace.proj : TotalSpace E (TangentSpace I : M → Type _) → M))
@@ -123,9 +114,13 @@ private theorem continuousAt_ginv_compL2
     rw [Ring.inverse_eq_inv']
     exact continuousAt_inv₀ (ne_of_gt (Metric.Convergence.gramE_posDef e g basis hx).det_pos)
   have h := hinv.comp hmat
-  apply continuousAt_compL2
-  intro k
-  exact ((continuousAt_pi.mp ((continuousAt_pi.mp h) (k 0))) (k 1))
+  let F := Metric.Convergence.ginvCompField e g basis
+  change ContinuousAt (fun y => compL2 (F y)) x
+  have hF : ∀ k, ContinuousAt (fun y => F y k) x := by
+    intro k
+    exact ((continuousAt_pi.mp ((continuousAt_pi.mp h) (k 0))) (k 1))
+  refine (show ContinuousAt (fun y => ∑ k, (F y k) ^ 2) x from
+    tendsto_finsetSum Finset.univ (fun k _ => (hF k).pow 2)).sqrt
 
 omit [BoundarylessManifold I M] [DecidableEq Idx] in
 private theorem continuousAt_metric_component_jet_norm
@@ -140,18 +135,26 @@ private theorem continuousAt_metric_component_jet_norm
           (e.isLocalFrameOn_localFrame_baseSet I 1 basis) z)
         (frameComp0S (metricTensorField g) (fun a z => e.localFrame basis a z)) j y)) x := by
   classical
-  apply continuousAt_compL2
-  intro k
-  exact ((Metric.Convergence.iterCovComp_contMDiffOn e.open_baseSet
-    (fun a z => e.localFrame basis a z)
+  let F := fun y => iterCovComp (I := I) (fun a z => e.localFrame basis a z)
     (fun z => christoffelSymbolInFrame (leviCivitaConnection G)
       (fun a z' => e.localFrame basis a z')
       (e.isLocalFrameOn_localFrame_baseSet I 1 basis) z)
-    (frameComp0S (metricTensorField g) (fun a z => e.localFrame basis a z))
-    (fun d => Metric.Convergence.frame_e_mdiffOn e basis d)
-    (fun d i j' => Metric.Convergence.lcChrist_e_mdiffOn e G basis d i j')
-    (fun k' => Metric.Convergence.gCompField_mdiffOn e g basis k') j k).contMDiffAt
-    (e.open_baseSet.mem_nhds hx)).continuousAt
+    (frameComp0S (metricTensorField g) (fun a z => e.localFrame basis a z)) j y
+  change ContinuousAt (fun y => compL2 (F y)) x
+  have hF : ∀ k, ContinuousAt (fun y => F y k) x := by
+    intro k
+    exact ((Metric.Convergence.iterCovComp_contMDiffOn e.open_baseSet
+      (fun a z => e.localFrame basis a z)
+      (fun z => christoffelSymbolInFrame (leviCivitaConnection G)
+        (fun a z' => e.localFrame basis a z')
+        (e.isLocalFrameOn_localFrame_baseSet I 1 basis) z)
+      (frameComp0S (metricTensorField g) (fun a z => e.localFrame basis a z))
+      (fun d => Metric.Convergence.frame_e_mdiffOn e basis d)
+      (fun d i j' => Metric.Convergence.lcChrist_e_mdiffOn e G basis d i j')
+      (fun k' => Metric.Convergence.gCompField_mdiffOn e g basis k') j k).contMDiffAt
+      (e.open_baseSet.mem_nhds hx)).continuousAt
+  refine (show ContinuousAt (fun y => ∑ k, (F y k) ^ 2) x from
+    tendsto_finsetSum Finset.univ (fun k _ => (hF k).pow 2)).sqrt
 
 omit [BoundarylessManifold I M] in
 private theorem component_tower_bound_at
