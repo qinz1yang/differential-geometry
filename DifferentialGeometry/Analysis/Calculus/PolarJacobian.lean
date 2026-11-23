@@ -51,11 +51,6 @@ theorem hasDerivAt_line_of_differentiableAt {F : ℂ → ℂ} {z : ℂ} (hF : Di
     simpa using hF.hasFDerivAt
   exact hF'.comp_hasDerivAt 0 hl
 
-theorem hasDerivAt_curve_of_differentiableAt {F : ℂ → ℂ} {γ : ℝ → ℂ} {V : ℂ}
-    (hF : DifferentiableAt ℝ F (γ 0)) (hγ : HasDerivAt γ V 0) :
-    HasDerivAt (fun t => F (γ t)) (fderiv ℝ F (γ 0) V) 0 :=
-  hF.hasFDerivAt.comp_hasDerivAt 0 hγ
-
 theorem det_fderiv_polar {c : ℂ} {S : ℝ → ℝ} {ρ Θ : ℂ → ℝ} {z V N : ℂ} {γ : ℝ → ℂ}
     {S' a b e : ℝ} (hS : HasDerivAt S S' (ρ z)) (hρ : DifferentiableAt ℝ ρ z)
     (hΘ : DifferentiableAt ℝ Θ z) (hγ : HasDerivAt γ V 0) (hγ0 : γ 0 = z)
@@ -72,7 +67,7 @@ theorem det_fderiv_polar {c : ℂ} {S : ℝ → ℝ} {ρ Θ : ℂ → ℝ} {z V 
     have h2 : DifferentiableAt ℝ (fun u => exp ((Θ u : ℂ) * I)) z :=
       ((Complex.ofRealCLM.differentiableAt.comp z hΘ).mul_const I).cexp
     exact (differentiableAt_const c).add (h1.mul h2)
-  have hFV := hasDerivAt_curve_of_differentiableAt (hγ0 ▸ hFd) hγ
+  have hFV := (hγ0 ▸ hFd).hasFDerivAt.comp_hasDerivAt 0 hγ
   rw [hγ0] at hFV
   have hFV' : HasDerivAt (fun t => c + (S (ρ (γ t)) : ℂ) * exp ((Θ (γ t) : ℂ) * I))
       (((S (ρ z) * a : ℝ) : ℂ) * I * exp ((Θ z : ℂ) * I)) 0 := by
