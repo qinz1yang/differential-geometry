@@ -5098,42 +5098,6 @@ private theorem hamiltonNablaPField_hasDerivWithinAt_coordinateFrame
     simp_rw [Finset.sum_add_distrib]
     ring
 
-def connectionVariationPFirstFieldPerm : Equiv.Perm (Fin 6) where
-  toFun q :=
-    if q = 0 then 2 else if q = 1 then 3 else if q = 2 then 0 else
-      if q = 3 then 1 else if q = 4 then 4 else 5
-  invFun q :=
-    if q = 0 then 2 else if q = 1 then 3 else if q = 2 then 0 else
-      if q = 3 then 1 else if q = 4 then 4 else 5
-  left_inv q := by
-    fin_cases q <;> simp
-  right_inv q := by
-    fin_cases q <;> simp
-
-def connectionVariationPSecondFieldPerm : Equiv.Perm (Fin 6) where
-  toFun q :=
-    if q = 0 then 2 else if q = 1 then 4 else if q = 2 then 0 else
-      if q = 3 then 3 else if q = 4 then 1 else 5
-  invFun q :=
-    if q = 0 then 2 else if q = 1 then 4 else if q = 2 then 0 else
-      if q = 3 then 3 else if q = 4 then 1 else 5
-  left_inv q := by
-    fin_cases q <;> simp
-  right_inv q := by
-    fin_cases q <;> simp
-
-def connectionVariationPThirdFieldPerm : Equiv.Perm (Fin 6) where
-  toFun q :=
-    if q = 0 then 2 else if q = 1 then 5 else if q = 2 then 0 else
-      if q = 3 then 3 else if q = 4 then 4 else 1
-  invFun q :=
-    if q = 0 then 2 else if q = 1 then 5 else if q = 2 then 0 else
-      if q = 3 then 3 else if q = 4 then 4 else 1
-  left_inv q := by
-    fin_cases q <;> simp
-  right_inv q := by
-    fin_cases q <;> simp
-
 noncomputable def connectionVariationPFirstField
     [T2Space M]
     (g : SmoothRiemannianMetric I M) :
@@ -5141,7 +5105,7 @@ noncomputable def connectionVariationPFirstField
       (n := (∞ : WithTop ℕ∞)) 4 :=
   metricTraceFirstTwoField (I := I) (M := M) g
     (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
-      connectionVariationPFirstFieldPerm
+      nablaRicPFirstFieldPerm
       (tensor0SFieldProduct (∞ : WithTop ℕ∞)
         (ricciFlowConnectionVariationField (I := I) g)
         (hamiltonPField (I := I) g)))
@@ -5153,7 +5117,7 @@ noncomputable def connectionVariationPSecondField
       (n := (∞ : WithTop ℕ∞)) 4 :=
   metricTraceFirstTwoField (I := I) (M := M) g
     (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
-      connectionVariationPSecondFieldPerm
+      nablaRicPSecondFieldPerm
       (tensor0SFieldProduct (∞ : WithTop ℕ∞)
         (ricciFlowConnectionVariationField (I := I) g)
         (hamiltonPField (I := I) g)))
@@ -5165,7 +5129,7 @@ noncomputable def connectionVariationPThirdField
       (n := (∞ : WithTop ℕ∞)) 4 :=
   metricTraceFirstTwoField (I := I) (M := M) g
     (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞)
-      connectionVariationPThirdFieldPerm
+      nablaRicPThirdFieldPerm
       (tensor0SFieldProduct (∞ : WithTop ℕ∞)
         (ricciFlowConnectionVariationField (I := I) g)
         (hamiltonPField (I := I) g)))
