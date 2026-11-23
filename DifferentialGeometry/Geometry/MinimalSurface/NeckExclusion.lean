@@ -36,7 +36,7 @@ section Main
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-private theorem ofReal_abs_sub_le_mul_curveELength_level_NK
+private theorem ofReal_abs_sub_le_mul_curveELength_level
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {Z : M → ℝ} {γ : ℝ → M} {a b : ℝ}
     (hab : a ≤ b)
     (hγ : ContMDiffOn 𝓘(ℝ, ℝ) 𝓘(ℝ, E) 1 γ (Icc a b))
@@ -102,7 +102,7 @@ private theorem ofReal_abs_sub_le_mul_curveELength_level_NK
         rw [lintegral_const_mul' _ _ (by simp)]
         rfl
 
-private theorem stay_or_exit_level_NK
+private theorem stay_or_exit_level
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {Nset : Set M} (hN : IsOpen Nset) {Z : M → ℝ}
     (hZ : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, ℝ) 1 Z Nset)
     {R0 L : ℝ} (hcl : closure {p : M | p ∈ Nset ∧ |Z p| < R0} ⊆ Nset)
@@ -122,7 +122,7 @@ private theorem stay_or_exit_level_NK
   have hγc : ContinuousOn γ (Icc 0 1) := hγ.continuousOn
   by_cases hall : ∀ t ∈ Icc (0 : ℝ) 1, γ t ∈ B
   · left
-    refine ⟨hall, ofReal_abs_sub_le_mul_curveELength_level_NK g zero_le_one hγ
+    refine ⟨hall, ofReal_abs_sub_le_mul_curveELength_level g zero_le_one hγ
       (fun t ht => hZ.contMDiffAt (hN.mem_nhds (hall t ht).1))
       hL (fun t ht w => hdz _ (hall t (Ioo_subset_Icc_self ht)).1
         (hall t (Ioo_subset_Icc_self ht)).2 w)⟩
@@ -170,7 +170,7 @@ private theorem stay_or_exit_level_NK
       by_contra hlt
       exact hτB ⟨hτN, not_le.mp hlt⟩
     have hsub : Icc (0 : ℝ) τ ⊆ Icc 0 1 := Icc_subset_Icc le_rfl hτ1
-    have hFTC := ofReal_abs_sub_le_mul_curveELength_level_NK g hτ0 (hγ.mono hsub)
+    have hFTC := ofReal_abs_sub_le_mul_curveELength_level g hτ0 (hγ.mono hsub)
       (fun t ht => by
         rcases ht.2.eq_or_lt with h | h
         · rw [h]; exact hZ.contMDiffAt (hN.mem_nhds hτN)
@@ -188,7 +188,7 @@ private theorem stay_or_exit_level_NK
       _ ≤ ENNReal.ofReal L * riemannianCurveELength g γ 0 τ := hFTC
       _ ≤ ENNReal.ofReal L * riemannianCurveELength g γ 0 1 := by gcongr
 
-private theorem chain_exit_level_NK
+private theorem chain_exit_level
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {q : C(closedDisk, M)}
     (hq : DiskSmoothInterior (E := E) q) {Nset : Set M} (hN : IsOpen Nset) {Z : M → ℝ}
     (hZ : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, ℝ) 1 Z Nset)
@@ -226,7 +226,7 @@ private theorem chain_exit_level_NK
       have hcm1 : c (m + 1) ∈ Metric.ball (0 : ℂ) 1 := hc (m + 1) hm
       rw [Finset.sum_range_succ]
       rcases ih hm' with ⟨hin, hlen⟩ | hex
-      · have hseg := stay_or_exit_level_NK g hN hZ hcl hdz hL
+      · have hseg := stay_or_exit_level g hN hZ hcl hdz hL
           (diskSegCurve_contMDiffOn hq hcm hcm1) (by simpa using (hin m le_rfl).1)
           (by simpa using (hin m le_rfl).2)
         simp only [Function.comp_apply, zero_smul, add_zero, one_smul, add_sub_cancel] at hseg
@@ -273,7 +273,7 @@ private theorem chain_exit_level_NK
   · exact absurd (hin n le_rfl) hn
   · exact hex
 
-private theorem ofReal_div_le_diskEDist_level_NK
+private theorem ofReal_div_le_diskEDist_level
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {q : C(closedDisk, M)}
     (hq : DiskSmoothInterior (E := E) q) {Nset : Set M} (hN : IsOpen Nset) {Z : M → ℝ}
     (hZ : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, ℝ) 1 Z Nset)
@@ -289,14 +289,14 @@ private theorem ofReal_div_le_diskEDist_level_NK
       (diskSegLength g q) z₀ w
   rw [DifferentialGeometry.Geometry.chainEDist_eq_iInf]
   refine le_iInf fun n => le_iInf fun c => le_iInf fun hc => ?_
-  have hchain := chain_exit_level_NK g hq hN hZ hcl hdz hL hc.2.2 (by rw [hc.1]; exact h0)
+  have hchain := chain_exit_level g hq hN hZ hcl hdz hL hc.2.2 (by rw [hc.1]; exact h0)
     (by rw [hc.1]; exact h0') (by rw [hc.2.1]; exact hw')
   rw [hc.1] at hchain
   rw [ENNReal.ofReal_div_of_pos hL]
   refine (ENNReal.div_le_iff (ENNReal.ofReal_pos.mpr hL).ne' ENNReal.ofReal_ne_top).2 ?_
   simpa [mul_comm] using hchain
 
-private theorem ofReal_bandBound_le_diskEDist_level_NK
+private theorem ofReal_bandBound_le_diskEDist_level
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {q : C(closedDisk, M)}
     (hq : DiskSmoothInterior (E := E) q) {Nset : Set M} (hN : IsOpen Nset) {Z : M → ℝ}
     (hZ : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, ℝ) 1 Z Nset)
@@ -311,10 +311,10 @@ private theorem ofReal_bandBound_le_diskEDist_level_NK
   have h0' : |Z (diskExtension q z₀)| < R0 := by
     rw [hz, abs_zero]
     exact hR0
-  have h := ofReal_div_le_diskEDist_level_NK g hq hN hZ hcl hdz hL h0 h0' hw'
+  have h := ofReal_div_le_diskEDist_level g hq hN hZ hcl hdz hL h0 h0' hw'
   simpa [hz, abs_zero] using h
 
-private theorem mem_band_of_diskEDist_lt_level_NK
+private theorem mem_band_of_diskEDist_lt_level
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {q : C(closedDisk, M)}
     (hq : DiskSmoothInterior (E := E) q) {Nset : Set M} (hN : IsOpen Nset) {Z : M → ℝ}
     (hZ : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, ℝ) 1 Z Nset)
@@ -327,10 +327,10 @@ private theorem mem_band_of_diskEDist_lt_level_NK
     (hlt : diskEDist g q z₀ w < ENNReal.ofReal (R0 / L)) :
     diskExtension q w ∈ Nset ∧ |Z (diskExtension q w)| < R0 := by
   by_contra hw'
-  exact absurd (ofReal_bandBound_le_diskEDist_level_NK g hq hN hZ hR0 hcl hdz hL h0 hz hw')
+  exact absurd (ofReal_bandBound_le_diskEDist_level g hq hN hZ hR0 hcl hdz hL h0 hz hw')
     (not_le.mpr hlt)
 
-private theorem isCompact_diskEBall_level_NK
+private theorem isCompact_diskEBall_level
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {q : C(closedDisk, M)}
     (hq : DiskSmoothInterior (E := E) q) {Nset : Set M} (hN : IsOpen Nset) {Z : M → ℝ}
     (hZ : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, ℝ) 1 Z Nset)
@@ -350,7 +350,7 @@ private theorem isCompact_diskEBall_level_NK
   set B : Set M := {p : M | p ∈ Nset ∧ |Z p| < R0} with hB
   have hUc := continuous_diskExtension q
   have hKband : ∀ z ∈ K, diskExtension q z ∈ B := fun z hzK =>
-    mem_band_of_diskEDist_lt_level_NK g hq hN hZ hR0 hcl hdz hL h0 hz
+    mem_band_of_diskEDist_lt_level g hq hN hZ hR0 hcl hdz hL h0 hz
       (hzK.2.trans_lt (ENNReal.ofReal_lt_ofReal_iff (div_pos hR0 hL) |>.mpr hr)) |> fun h => h
   have hKsub : K ⊆ Metric.closedBall (0 : ℂ) 1 := fun z hzK =>
     Metric.ball_subset_closedBall hzK.1
@@ -405,7 +405,7 @@ private theorem isCompact_diskEBall_level_NK
       _ ≤ ENNReal.ofReal r + ε := add_le_add hyK.2 (hstep.trans hCle)
   exact IsCompact.of_isClosed_subset (isCompact_closedBall (0 : ℂ) 1) hclosed hKsub
 
-private theorem exists_diskEDist_eq_level_NK
+private theorem exists_diskEDist_eq_level
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {q : C(closedDisk, M)}
     (hq : DiskSmoothInterior (E := E) q) {Nset : Set M} (hN : IsOpen Nset) {Z : M → ℝ}
     (hZ : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, ℝ) 1 Z Nset)
@@ -499,7 +499,7 @@ private theorem exists_diskEDist_eq_level_NK
   have hφ1 : R0 / L ≤ φ s₁ := by
     have hnotB : ¬ (diskExtension q (zs s₁) ∈ Nset ∧ |Z (diskExtension q (zs s₁))| < R0) :=
       fun h => hs₁B (subset_closure h)
-    have hlower := ofReal_bandBound_le_diskEDist_level_NK g hq hN hZ hR0 hcl hdz hL h0 hz hnotB
+    have hlower := ofReal_bandBound_le_diskEDist_level g hq hN hZ hR0 hcl hdz hL h0 hz hnotB
     exact (ENNReal.ofReal_le_iff_le_toReal (hfin s₁ ⟨hs₁pos.le, le_rfl⟩)).mp hlower
   obtain ⟨s, hs, hφs⟩ := intermediate_value_Icc hs₁pos.le hcont
     (show r ∈ Icc (φ 0) (φ s₁) from ⟨by rw [hφ0]; exact hr0, hr.trans hφ1⟩)
@@ -507,7 +507,7 @@ private theorem exists_diskEDist_eq_level_NK
   rw [← ENNReal.ofReal_toReal (hfin s hs)]
   exact congrArg ENNReal.ofReal hφs
 
-private theorem eventually_scalar_of_diskEDist_level_NK
+private theorem eventually_scalar_of_diskEDist_level
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {q : C(closedDisk, M)}
     (hq : DiskSmoothInterior (E := E) q) {Nset : Set M} (hN : IsOpen Nset) {Z : M → ℝ}
     (hZ : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, ℝ) 1 Z Nset)
@@ -522,7 +522,7 @@ private theorem eventually_scalar_of_diskEDist_level_NK
     ∀ z ∈ Metric.ball (0 : ℂ) 1, diskEDist g q z₀ z ≤ ENNReal.ofReal r →
       ∀ᶠ w in 𝓝 z, sigma ≤ metricScalarAt g (diskExtension q w) := by
   intro z _ hd
-  have hb := mem_band_of_diskEDist_lt_level_NK g hq hN hZ hR0 hcl hdz hL h0 hz
+  have hb := mem_band_of_diskEDist_lt_level g hq hN hZ hR0 hcl hdz hL h0 hz
     (hd.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (div_pos hR0 hL)).mpr hr))
   have hBopen : IsOpen {p : M | p ∈ Nset ∧ |Z p| < R0} :=
     hZ.continuousOn.isOpen_inter_preimage hN (isOpen_lt continuous_abs continuous_const)
@@ -579,10 +579,10 @@ theorem _root_.DifferentialGeometry.Geometry.not_mem_middle_levelSet_of_stabilit
     exact htrace' ζ hnorm (subset_closure ⟨hζN, by simpa [hζ0] using hR0⟩)
   have h0 : diskExtension q (ζ : ℂ) ∈ Nset := by rwa [diskExtension_coe]
   have hz : Z (diskExtension q (ζ : ℂ)) = 0 := by rwa [diskExtension_coe]
-  have hcompact := isCompact_diskEBall_level_NK g hq hN hZ hR0 hcl hdz hL htrace' h0 hz hrR0
-  have hexists := exists_diskEDist_eq_level_NK g hq hN hZ hR0 hcl hdz hL htrace' hzball h0 hz
+  have hcompact := isCompact_diskEBall_level g hq hN hZ hR0 hcl hdz hL htrace' h0 hz hrR0
+  have hexists := exists_diskEDist_eq_level g hq hN hZ hR0 hcl hdz hL htrace' hzball h0 hz
     hr0.le hrR0.le
-  have hevent := eventually_scalar_of_diskEDist_level_NK g hq hN hZ hR0 hcl hdz hL hR h0 hz hrR0
+  have hevent := eventually_scalar_of_diskEDist_level g hq hN hZ hR0 hcl hdz hL hR h0 hz hrR0
   have hle := hIMS05 (ζ : ℂ) r hzball hr0 hcompact hexists hevent
   exact absurd hle (not_le.mpr hβr)
 
