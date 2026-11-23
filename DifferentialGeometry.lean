@@ -8839,8 +8839,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorFl
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorMetric
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorMinimum
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInwardGeodesic
-public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInwardSmooth
-public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInwardTransfer
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryJointJacobiFrame
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryMetricChart
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryMinimizerContact
