@@ -16666,7 +16666,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Geom
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GraphSumRealization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HamiltonIveyCurvatureBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HamiltonIveyPinching
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoricalFlowCompactness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoricalFootprint.FlowLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoricalIncomingScalarDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoricalNeckCurvature
@@ -16678,7 +16677,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Hist
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoricalNeckSurvival
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoricalNeckTimeWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoricalScalarDerivative
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoricalScalarLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoricalTerminalCompactness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.History
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryAncestry
