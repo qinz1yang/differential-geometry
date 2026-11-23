@@ -4172,7 +4172,6 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.MetricEnergy.Gradi
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.MetricEnergy.HolderRegularity
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.MetricEnergy.WeakTests
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Mollification
-public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.CompactSupport
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.GlobalMultiplier
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.Local
