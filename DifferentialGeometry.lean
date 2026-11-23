@@ -25025,6 +25025,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskChartArcSplit
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskChartGluing
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskCircleComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskComplementHomology
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskExtensionTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskPseudoCell
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLGluing
