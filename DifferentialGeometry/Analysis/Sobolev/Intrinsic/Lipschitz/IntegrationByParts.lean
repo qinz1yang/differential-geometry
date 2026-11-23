@@ -45,14 +45,6 @@ private lemma setIntegral_withDensity_ofReal_eq_setIntegral_mul
   · exact ENNReal.measurable_ofReal.comp_aemeasurable (hρ'.continuousOn.aemeasurable hUmeas)
   · exact Filter.Eventually.of_forall (fun x => ENNReal.ofReal_lt_top)
 
-private lemma basis_expansion {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [Module.Finite ℝ E] (x : E) :
-    x = ∑ i : Fin (Module.finrank ℝ E),
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i x •
-        DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i := by
-  simpa only [Module.Basis.coord_apply] using
-    (Module.Basis.sum_repr (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) x).symm
-
 theorem integral_divergence_density_mul_eq_neg_integral_lineDeriv_of_lipschitz
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
@@ -204,7 +196,7 @@ theorem integral_divergence_density_mul_eq_neg_integral_lineDeriv_of_lipschitz
       by_cases hx : x ∈ U
       · have hXexp : X x = ∑ i : Fin (Module.finrank ℝ E),
             b.coord i (X x) • b i := by
-          simpa only [b] using basis_expansion (X x)
+          simpa only [b, Module.Basis.coord_apply] using (Module.Basis.sum_repr (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (X x)).symm
         calc
           ρ x * lineDeriv ℝ φ x (X x) =
               ρ x * fderiv ℝ φ x (X x) := by rw [hxdiff.lineDeriv_eq_fderiv]
