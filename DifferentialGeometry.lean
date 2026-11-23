@@ -18054,6 +18054,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Di
 public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.LocallyFiniteGluing
 public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.SigmaCompact
 public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.Defs
 public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.SmoothingConvergence
 public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteNetComparison
 public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteOrder

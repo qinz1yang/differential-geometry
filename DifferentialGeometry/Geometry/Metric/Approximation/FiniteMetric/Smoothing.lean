@@ -7,6 +7,7 @@ public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
 public import DifferentialGeometry.Geometry.Bundle.Hom
 public import DifferentialGeometry.Geometry.Metric.Construction.SmoothMetricFromCoefficients
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
+public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing.Defs
 
 @[expose] public section
 
@@ -32,11 +33,6 @@ theorem mdifferentiableAt_extChartAt_symm_of_mem (q : M) {y : E}
     MDifferentiableAt 𝓘(ℝ, E) I (extChartAt I q).symm y :=
   ((contMDiffOn_extChartAt_symm (n := ∞) q).contMDiffAt
     ((isOpen_extChartAt_target q).mem_nhds hy)).mdifferentiableAt (by simp)
-
-def chartTransition (p q : M) : E → E := (extChartAt I p) ∘ (extChartAt I q).symm
-
-def transitionDomain (p q : M) : Set E :=
-  (extChartAt I q).target ∩ (extChartAt I q).symm ⁻¹' (extChartAt I p).source
 
 omit [IsManifold I ∞ M] in
 theorem isOpen_transitionDomain (p q : M) : IsOpen (transitionDomain (I := I) p q) :=
@@ -126,12 +122,6 @@ section ChartCoefficients
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-def chartCoeff {n : ℕ∞ω} (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
-    (p : M) (y : E) : E →L[ℝ] E →L[ℝ] ℝ :=
-  let D : E →L[ℝ] E := mfderiv 𝓘(ℝ, E) I (extChartAt I p).symm y
-  let B : E →L[ℝ] E →L[ℝ] ℝ := g.inner ((extChartAt I p).symm y)
-  B.bilinearComp D D
 
 omit [I.Boundaryless] in
 theorem chartCoeff_apply {n : ℕ∞ω}
@@ -230,11 +220,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-def chartPullbackForm (p : M) (G : E → E →L[ℝ] E →L[ℝ] ℝ) (x : M) : E →L[ℝ] E →L[ℝ] ℝ :=
-  let D : E →L[ℝ] E := mfderiv I 𝓘(ℝ, E) (extChartAt I p) x
-  let B : E →L[ℝ] E →L[ℝ] ℝ := G (extChartAt I p x)
-  B.bilinearComp D D
-
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] in
 theorem chartPullbackForm_apply (p : M) (G : E → E →L[ℝ] E →L[ℝ] ℝ) (x : M)
     (v w : E) :
@@ -329,10 +314,6 @@ theorem contMDiffOn_chartPullbackForm_coeff (p : M) {G : E → E →L[ℝ] E →
     exact (contMDiffAt_const.congr_of_eventuallyEq h0).contMDiffWithinAt
 
 variable {ι : Type*} [Fintype ι]
-
-def gluedForm (c : ι → M) (ρ : ι → M → ℝ) (G : ι → E → E →L[ℝ] E →L[ℝ] ℝ) (x : M) :
-    TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ := by
-  exact (∑ i, ρ i x • chartPullbackForm (I := I) (c i) (G i) x : E →L[ℝ] E →L[ℝ] ℝ)
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] in
 theorem gluedForm_apply (c : ι → M) (ρ : ι → M → ℝ) (G : ι → E → E →L[ℝ] E →L[ℝ] ℝ)
