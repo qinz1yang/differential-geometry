@@ -8297,7 +8297,6 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.OutwardFieldTwoTarge
 public import DifferentialGeometry.Geometry.Comparison.Soul.PointOutwardNormalFlow
 public import DifferentialGeometry.Geometry.Comparison.Soul.PositiveEuclidean
 public import DifferentialGeometry.Geometry.Comparison.Soul.PositiveSoulDiffeomorph
-public import DifferentialGeometry.Geometry.Comparison.Soul.RadialFieldPatch
 public import DifferentialGeometry.Geometry.Comparison.Soul.RadialNormalFlow
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrAscentExponentialDerivative
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrBusemannData
