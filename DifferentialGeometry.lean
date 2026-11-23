@@ -13279,7 +13279,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedSele
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RicciLowerBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RicciNormDefect
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RiemannianEDistIsometry
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RightFamily
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RightWindowMetricExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RmSurvivor
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RoundComponentTransfer
