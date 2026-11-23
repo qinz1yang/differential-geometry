@@ -46,11 +46,6 @@ theorem isCompact_preimage_of_abs_sub_dist_lt [ProperSpace X] {p : X} {η : X �
   rw [Metric.mem_closedBall, dist_comm]
   linarith [(abs_le.mp h1).2]
 
-theorem isProperMap_of_abs_sub_dist_lt [ProperSpace X] {p : X} {η : X → ℝ}
-    (hη : Continuous η) {e : ℝ} (hclose : ∀ x, |η x - dist p x| < e) : IsProperMap η :=
-  isProperMap_iff_isCompact_preimage.mpr
-    ⟨hη, fun _ hS => isCompact_preimage_of_abs_sub_dist_lt hη hclose hS⟩
-
 end Kernel
 
 section Binding
@@ -133,7 +128,7 @@ theorem radialSublevel_structure (g : SmoothRiemannianMetric I M)
   have hpos : 0 < (1 - ε) ^ 2 := by
     have : 0 < 1 - ε := by linarith
     positivity
-  refine ⟨isProperMap_of_abs_sub_dist_lt hη hclose, hK,
+  refine ⟨isProperMap_iff_isCompact_preimage.mpr ⟨hη, fun _ hS => isCompact_preimage_of_abs_sub_dist_lt hη hclose hS⟩, hK,
     ⟨O₀, hO₀, hKann, hO₀W, fun x hx => hgrad x hx.1.le hx.2.le⟩, ?_⟩
   intro t ht
   obtain ⟨f, hf, ⟨O, hOo, hKO, hOW, hEq⟩, hlo, hhi⟩ :=

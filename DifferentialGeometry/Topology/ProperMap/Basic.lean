@@ -55,7 +55,7 @@ theorem isProperMap_of_lipschitz_sub_dist {p : X} {η : X → ℝ} {ε : ℝ≥0
   have hη : Continuous η :=
     (hlip.continuous.add (continuous_const.dist continuous_id)).congr
       (fun x => sub_add_cancel (η x) (dist p x))
-  exact DifferentialGeometry.Geometry.Metric.Comparison.isProperMap_of_abs_sub_dist_lt hη hclose
+  exact isProperMap_iff_isCompact_preimage.mpr ⟨hη, fun _ hS => DifferentialGeometry.Geometry.Metric.Comparison.isCompact_preimage_of_abs_sub_dist_lt hη hclose hS⟩
 
 theorem isCompact_sublevel_of_lipschitz_sub_dist {p : X} {η : X → ℝ} {ε : ℝ≥0}
     (hlip : LipschitzWith ε (fun x => η x - dist p x)) {e : ℝ}
