@@ -29,11 +29,6 @@ theorem explicitStage_tsupport (x₀ z : H) (hz : z ∈ tsupport (ballCutoff x�
   rw [mem_ball]
   linarith
 
-theorem top_orthogonal_le_ker {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    (J : H →L[ℝ] F) : (⊤ : Submodule ℝ H)ᗮ ≤ LinearMap.ker (J : H →ₗ[ℝ] F) := by
-  rw [Submodule.top_orthogonal_eq_bot]
-  exact bot_le
-
 theorem flat_chain3_kernel [FiniteDimensional ℝ H] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {k K : ℕ}
     {ε cw : ℝ} (L : Submodule ℝ H)
     (O : CloudManifold k K ε cw ((L : Set H) ∩ closedBall 0 1) (L : Set H) (fun _ => 1)
@@ -52,8 +47,11 @@ theorem flat_chain3_kernel [FiniteDimensional ℝ H] {F : Type*} [NormedAddCommG
         J i = 0 ∧ L ≤ LinearMap.ker (J : H →ₗ[ℝ] F) :=
     fun z hz => ⟨h0, explicitStage_tsupport 0 z hz,
       fun i hi _ => ⟨hLJ (O.I_subset hi).1, hLJ⟩⟩
-  have h := chain3_level O O O ⊤ ⊤ ⊤ J (top_orthogonal_le_ker J)
-    (top_orthogonal_le_ker J) (top_orthogonal_le_ker J) (ballCutoff (0 : H) (1 / 4) (1 / 2))
+  have htop : (⊤ : Submodule ℝ H)ᗮ ≤ LinearMap.ker (J : H →ₗ[ℝ] F) := by
+    rw [Submodule.top_orthogonal_eq_bot]
+    exact bot_le
+  have h := chain3_level O O O ⊤ ⊤ ⊤ J htop
+    htop htop (ballCutoff (0 : H) (1 / 4) (1 / 2))
     (ballCutoff (0 : H) (1 / 4) (1 / 2)) (ballCutoff (0 : H) (1 / 4) (1 / 2)) u 0 0 0 hu
     (hst u) (hst _) (hst _)
   exact ⟨h.1, h.2.1, h.2.2, segment_level J hu h.2.2⟩
@@ -84,8 +82,11 @@ theorem affineFlat_chain3_scalar [FiniteDimensional ℝ H] {k K : ℕ} {ε cw : 
         v i = 1 ∧ L ≤ LinearMap.ker (v : H →ₗ[ℝ] ℝ) :=
     fun z hz => ⟨hq0, explicitStage_tsupport q z hz,
       fun i hi _ => ⟨hval i (O.I_subset hi).1, hLv⟩⟩
-  have h := chain3_level O O O ⊤ ⊤ ⊤ v (top_orthogonal_le_ker v)
-    (top_orthogonal_le_ker v) (top_orthogonal_le_ker v) (ballCutoff q (1 / 4) (1 / 2))
+  have htop : (⊤ : Submodule ℝ H)ᗮ ≤ LinearMap.ker (v : H →ₗ[ℝ] ℝ) := by
+    rw [Submodule.top_orthogonal_eq_bot]
+    exact bot_le
+  have h := chain3_level O O O ⊤ ⊤ ⊤ v htop
+    htop htop (ballCutoff q (1 / 4) (1 / 2))
     (ballCutoff q (1 / 4) (1 / 2)) (ballCutoff q (1 / 4) (1 / 2)) u q q q hu
     (hst u) (hst _) (hst _)
   exact ⟨h.1, h.2.1, h.2.2, segment_level v hu h.2.2⟩
