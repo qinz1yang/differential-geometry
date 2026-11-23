@@ -13619,7 +13619,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedSele
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedSelectionClosedSlab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RicciLowerBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RicciNormDefect
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RicciSurvivor
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RiemannianEDistIsometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RightFamily
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RightWindowMetricExtension
@@ -13705,7 +13704,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SequentialRa
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SetVolumeComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ShallowContracts
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ShallowContracts.Defs
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SharpEvent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ShiInitial
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ShiScale
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ShortWindowScalarControl
@@ -13892,7 +13890,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TailResidual
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TailShift
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalAlternativeGapExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalCurvatureBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalDefect
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalDistanceEstimate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalEventSlabDerivativeBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalFootprintSlots
