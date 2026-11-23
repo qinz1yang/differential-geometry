@@ -25662,10 +25662,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyPolyhedralIma
 public import DifferentialGeometry.Topology.PiecewiseLinear.LongitudeClass
 public import DifferentialGeometry.Topology.PiecewiseLinear.LongitudeFoliation
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopClassReparametrization
-public import DifferentialGeometry.Topology.PiecewiseLinear.LoopCutBoundary
-public import DifferentialGeometry.Topology.PiecewiseLinear.LoopSurface
-public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTamingMain
-public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTamingModel
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCap
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCapCollar
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCapMap
@@ -26440,7 +26436,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexFrontier
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexHalfspaceCoordinates
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexHeightInterpolation
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexLink
-public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexParametrisation
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexPointedPseudoIsotopy
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexPush
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexSection
@@ -26642,7 +26637,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCircleNeighbo
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCoincidentPush
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCollar
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceComplement
-public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceComplex
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCompression
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCompressionSeparation
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCurveTriangulation
@@ -29069,7 +29063,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.NoncompactVanishingFro
 public import DifferentialGeometry.Topology.ThreeManifold.NoncompactVanishingNucleus
 public import DifferentialGeometry.Topology.ThreeManifold.NormalizedUncapping
 public import DifferentialGeometry.Topology.ThreeManifold.OrientationDegree
-public import DifferentialGeometry.Topology.ThreeManifold.OrientationParity
 public import DifferentialGeometry.Topology.ThreeManifold.OrientedChartNeighborhood
 public import DifferentialGeometry.Topology.ThreeManifold.OrientedChartSimplex
 public import DifferentialGeometry.Topology.ThreeManifold.OrientedDegreeGenerator
@@ -29341,9 +29334,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.CompressionTr
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Coverage
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.CylinderIncompressibility
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Decomposition
-public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.LoopCutTransport
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.LoopTheoremCore
-public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.LoopTheoremCut
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.LoopTheoremMain
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.MarkedSeams
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.NoCuts
@@ -29359,7 +29350,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.TorusPresentation
 public import DifferentialGeometry.Topology.ThreeManifold.TracedRegionShiWholeBall
 public import DifferentialGeometry.Topology.ThreeManifold.TransverseCrossing
 public import DifferentialGeometry.Topology.ThreeManifold.TransverseGeometry
-public import DifferentialGeometry.Topology.ThreeManifold.TriangulationOrientable
 public import DifferentialGeometry.Topology.ThreeManifold.TubeAvoidance
 public import DifferentialGeometry.Topology.ThreeManifold.TubeFrameSign
 public import DifferentialGeometry.Topology.ThreeManifold.TwoBallCharts
