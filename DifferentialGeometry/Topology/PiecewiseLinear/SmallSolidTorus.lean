@@ -7,7 +7,9 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodCircleLevels
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodSurgery
-public import DifferentialGeometry.Topology.PiecewiseLinear.NeighborhoodSolidTorus
+public import DifferentialGeometry.Topology.PiecewiseLinear.CombinatorialSolidTorus
+public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusProduct
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSolidTorusTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.NestedPiercingSubdivision
 
 @[expose] public section

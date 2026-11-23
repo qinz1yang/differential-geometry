@@ -6,7 +6,24 @@ public import DifferentialGeometry.Topology.Compactness.Tube
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingModelRegions
 public import DifferentialGeometry.Topology.PiecewiseLinear.CurrentFillingRegions
 public import DifferentialGeometry.Topology.PiecewiseLinear.ModelRegionTransport
-public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusFilling
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsGeneralPositionSolidTorusRelative
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSchoenflies
+public import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Normed.Module.HahnBanach
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Mathlib.Combinatorics.SimpleGraph.Matching
+public import Mathlib.Data.ENat.BigOperators
+public import Mathlib.Geometry.Euclidean.Inversion.Basic
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Topology.Instances.ENat
+public import Mathlib.Topology.MetricSpace.PartitionOfUnity
+public import Mathlib.Topology.NatEmbedding
+public import DifferentialGeometry.Topology.BicollaredComplement
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceComplement
+public import DifferentialGeometry.Topology.MetricSpace.BoundedFrontier
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSolidTorusTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.FillingBoundaryCollarExterior
 public import DifferentialGeometry.Topology.PiecewiseLinear.FillingCollarRibbonTraces
 

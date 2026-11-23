@@ -24242,7 +24242,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ExtendedLoopTheoremS
 public import DifferentialGeometry.Topology.PiecewiseLinear.Extension
 public import DifferentialGeometry.Topology.PiecewiseLinear.ExtensionBalls
 public import DifferentialGeometry.Topology.PiecewiseLinear.ExtensionLabels
-public import DifferentialGeometry.Topology.PiecewiseLinear.ExtensionRegions
 public import DifferentialGeometry.Topology.PiecewiseLinear.ExtensionSides
 public import DifferentialGeometry.Topology.PiecewiseLinear.ExtensionSphereMaps
 public import DifferentialGeometry.Topology.PiecewiseLinear.ExteriorComponent
@@ -24769,7 +24768,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ModelRegionTransport
 public import DifferentialGeometry.Topology.PiecewiseLinear.ModelSlide
 public import DifferentialGeometry.Topology.PiecewiseLinear.ModelSlideFwd
 public import DifferentialGeometry.Topology.PiecewiseLinear.ModelSlideLong
-public import DifferentialGeometry.Topology.PiecewiseLinear.ModelTorusTraceCarrying
 public import DifferentialGeometry.Topology.PiecewiseLinear.ModelTraceTransport
 public import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain
 public import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain.Defs
@@ -24778,7 +24776,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.NeighborhoodContract
 public import DifferentialGeometry.Topology.PiecewiseLinear.NeighborhoodCycle
 public import DifferentialGeometry.Topology.PiecewiseLinear.NeighborhoodCylinder
 public import DifferentialGeometry.Topology.PiecewiseLinear.NeighborhoodEmbedding
-public import DifferentialGeometry.Topology.PiecewiseLinear.NeighborhoodSolidTorus
 public import DifferentialGeometry.Topology.PiecewiseLinear.NestedAnnularNeighborhoods
 public import DifferentialGeometry.Topology.PiecewiseLinear.NestedCircleBicollar
 public import DifferentialGeometry.Topology.PiecewiseLinear.NestedDeletedTorus
@@ -24934,6 +24931,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLSimplexTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSimplicialHomologyTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSingularLocalTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSmoothingCompact
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSolidTorusTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSphere
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSphereHomology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSphereLocallyPlanar
@@ -25286,7 +25284,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SmoothChartFamilyGlu
 public import DifferentialGeometry.Topology.PiecewiseLinear.SmoothedRampPath
 public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorus
 public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusComplementHomology
-public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusFilling
 public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusFundamentalGroup
 public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusGeneralPosition
 public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusHomologyCarrying

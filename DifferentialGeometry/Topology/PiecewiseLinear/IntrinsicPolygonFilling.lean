@@ -5,7 +5,8 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.ModelTorusTraceCarrying
+public import DifferentialGeometry.Topology.PiecewiseLinear.TorusSubsurfaceCarrier
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSolidTorusTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLModelTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicDiskLocalization
 public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicTraceCircles

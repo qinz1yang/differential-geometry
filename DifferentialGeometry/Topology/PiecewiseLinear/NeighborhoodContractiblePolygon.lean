@@ -9,7 +9,9 @@ public import Mathlib.Analysis.Convex.PathConnected
 public import DifferentialGeometry.Topology.Homotopy.CyclicLoopMap
 public import DifferentialGeometry.Topology.Homotopy.FreeLoopNullhomotopy
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodPolygon
-public import DifferentialGeometry.Topology.PiecewiseLinear.NeighborhoodSolidTorus
+public import DifferentialGeometry.Topology.PiecewiseLinear.CombinatorialSolidTorus
+public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusProduct
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSolidTorusTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonCircleParametrization
 
 @[expose] public section
