@@ -7769,7 +7769,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Map
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MappingControl.LocalDiffeomorphism
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MetricBounds
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MetricCompactness.Assumptions
-public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MetricCompactness.InjectivityRadius
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MetricCompactness.SeedInjectivityRadius
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MetricCompactness.StableNet
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MetricCompactness.StaircaseBase
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Partition.Basic
@@ -10189,6 +10189,7 @@ public import DifferentialGeometry.Geometry.Curvature.MetricPairing
 public import DifferentialGeometry.Geometry.Curvature.ModelChange
 public import DifferentialGeometry.Geometry.Curvature.ModelExamples
 public import DifferentialGeometry.Geometry.Curvature.MorreyOpenTarget
+public import DifferentialGeometry.Geometry.Curvature.Naturality
 public import DifferentialGeometry.Geometry.Curvature.Naturality.FlatCover
 public import DifferentialGeometry.Geometry.Curvature.Naturality.MetricLocality
 public import DifferentialGeometry.Geometry.Curvature.Naturality.OpenRestriction
@@ -29448,7 +29449,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Taming
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCollarStraightening
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusFacts
-public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.ZeroCut
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.ZeroCutDecomposition
 public import DifferentialGeometry.Topology.ThreeManifold.TorusPresentation
 public import DifferentialGeometry.Topology.ThreeManifold.TracedRegionShiWholeBall
 public import DifferentialGeometry.Topology.ThreeManifold.TransverseCrossing

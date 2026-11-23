@@ -59,17 +59,6 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_
   · change dist z H.endpoint ≤ dist z H.endpoint / 2 at hzball
     linarith
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.lipschitzOnWith_of_subinterval_lengths
-    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : Geometry.Neck.FiniteHorn g)
-    {gamma : ℝ → W} (hsmooth : ContMDiff 𝓘(ℝ, ℝ) Topology.Manifold.ThreeSpaceModel ∞ gamma)
-    {rho : ℝ} (hrho : 0 ≤ rho) {L : ℝ≥0} (hL : rho ≤ L)
-    (hsub : ∀ a ∈ Icc (0 : ℝ) 1, ∀ b ∈ Icc (0 : ℝ) 1,
-      metricPathELength g gamma a b = ENNReal.ofReal (b - a) * ENNReal.ofReal rho) :
-    LipschitzOnWith L gamma (Icc (0 : ℝ) 1) := by
-  exact Geometry.lipschitzOnWith_of_subinterval_lengths g
-    (fun x y => (edist_dist x y).trans (Geometry.Neck.FiniteHorn.edist_eq_ofReal_dist g H x y).symm)
-    (hsmooth.of_le (by decide)).contMDiffOn hrho hL hsub
-
 variable [SigmaCompactSpace W]
 
 private theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_exists_completion_segment
@@ -108,8 +97,9 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finiteHorn_
   choose R hRl hRh hRc gamma hg0 hg1 hgSmooth hgMem hgLength hgSub using hcurves
   let L : ℝ≥0 := ⟨r, hr.le⟩
   have hLip (n : ℕ) : LipschitzOnWith L (gamma n) (Icc (0 : ℝ) 1) := by
-    apply _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.lipschitzOnWith_of_subinterval_lengths (L := L) g H
-      (hgSmooth n) (hrho n) (hrhol n).le
+    apply Geometry.lipschitzOnWith_of_subinterval_lengths (L := L) g
+      (fun x y => (edist_dist x y).trans (Geometry.Neck.FiniteHorn.edist_eq_ofReal_dist g H x y).symm)
+      ((hgSmooth n).of_le (by decide)).contMDiffOn (hrho n) (hrhol n).le
     intro a ha b hb
     simpa only [hyDist n] using hgSub n a ha b hb
   let c (n : ℕ) (s : ℝ) : UniformSpace.Completion W := gamma n s

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MetricCompactness.Assumptions
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.InjectivityRadius
 
 @[expose] public section
 
@@ -26,5 +27,3 @@ theorem MetricCompactSeed.hasInjRadiusAt_mu
 
 end CheegerGromovCompactness
 end DifferentialGeometry
-
-end

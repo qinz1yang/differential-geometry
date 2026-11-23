@@ -217,8 +217,9 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_finiteHorn_deep_minimiz
     Geometry.exists_smooth_minimizer_with_subinterval_lengths g hK heta hfinite htrap
   let L : ℝ≥0 := ⟨dist x y, dist_nonneg⟩
   have hLip : LipschitzOnWith L gamma (Icc (0 : ℝ) 1) := by
-    apply _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.lipschitzOnWith_of_subinterval_lengths (L := L) g H
-      hsmooth dist_nonneg le_rfl
+    apply Geometry.lipschitzOnWith_of_subinterval_lengths (L := L) g
+      (fun x y => (edist_dist x y).trans (Geometry.Neck.FiniteHorn.edist_eq_ofReal_dist g H x y).symm)
+      (hsmooth.of_le (by decide)).contMDiffOn dist_nonneg le_rfl
     intro s hs t ht
     simpa only [H.edist_eq_ofReal_dist] using hsub s hs t ht
   have hfLip : LipschitzWith L (fun s : Icc (0 : ℝ) 1 => gamma s) := by
@@ -361,8 +362,9 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.deep_minimizers_of_
     Geometry.exists_smooth_minimizer_with_subinterval_lengths g hK heta hfinite htrap
   let L : ℝ≥0 := ⟨dist x y, dist_nonneg⟩
   have hLip : LipschitzOnWith L gamma (Icc (0 : ℝ) 1) := by
-    apply _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.lipschitzOnWith_of_subinterval_lengths (L := L) g H
-      hsmooth dist_nonneg le_rfl
+    apply Geometry.lipschitzOnWith_of_subinterval_lengths (L := L) g
+      (fun x y => (edist_dist x y).trans (Geometry.Neck.FiniteHorn.edist_eq_ofReal_dist g H x y).symm)
+      (hsmooth.of_le (by decide)).contMDiffOn dist_nonneg le_rfl
     intro s hs t ht
     simpa only [H.edist_eq_ofReal_dist] using hsub s hs t ht
   have hfLip : LipschitzWith L (fun s : Icc (0 : ℝ) 1 => gamma s) := by
