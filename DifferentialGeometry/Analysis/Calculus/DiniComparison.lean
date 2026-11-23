@@ -204,16 +204,6 @@ theorem finite_jumps_incoming_limit {f : ℝ → ℝ} {H : ℝ} {E : Set ℝ}
   have hm := antitoneOn_of_finite_jumps_upperRightDiniLE hE hc hr hd hj
   exact ⟨hm, fun e he => incoming_limit_of_antitoneOn hm hb (hEH he)⟩
 
-private theorem tendsto_mul_nhdsGT {r : ℝ} (hr : 0 < r) (t : ℝ) :
-    Tendsto (fun s : ℝ => r * s) (𝓝[>] t) (𝓝[>] (r * t)) := by
-  exact (continuous_const.mul continuous_id).continuousWithinAt.tendsto_nhdsWithin
-    (fun _ hs => mul_lt_mul_of_pos_left hs hr)
-
-private theorem tendsto_mul_nhdsLT {r : ℝ} (hr : 0 < r) (t : ℝ) :
-    Tendsto (fun s : ℝ => r * s) (𝓝[<] t) (𝓝[<] (r * t)) := by
-  exact (continuous_const.mul continuous_id).continuousWithinAt.tendsto_nhdsWithin
-    (fun _ hs => mul_lt_mul_of_pos_left hs hr)
-
 private theorem slope_rescale (r : ℝ) (W : ℝ → ℝ) (x y : ℝ) :
     slope (fun s => r⁻¹ * W (r * s)) x y = slope W (r * x) (r * y) := by
   simp only [slope, vsub_eq_sub, smul_eq_mul]
@@ -224,7 +214,7 @@ theorem upperRightDiniLE_rescale {W : ℝ → ℝ} {r t L : ℝ} (hr : 0 < r)
     (h : UpperRightDiniLE W (r * t) L) :
     UpperRightDiniLE (fun s => r⁻¹ * W (r * s)) t L := by
   intro ε hε
-  have hevent := (tendsto_mul_nhdsGT hr t).eventually (h ε hε)
+  have hevent := (show Tendsto (fun s : ℝ => r * s) (𝓝[>] t) (𝓝[>] (r * t)) from (continuous_const.mul continuous_id).continuousWithinAt.tendsto_nhdsWithin (fun _ hs => mul_lt_mul_of_pos_left hs hr)).eventually (h ε hε)
   filter_upwards [hevent] with s hs
   simpa only [slope_rescale] using hs
 
@@ -232,7 +222,7 @@ theorem incoming_liminf_rescale {W : ℝ → ℝ} {r t : ℝ} (hr : 0 < r)
     (h : (W (r * t) : EReal) ≤ liminf (fun s => (W s : EReal)) (𝓝[<] (r * t))) :
     (r⁻¹ * W (r * t) : EReal) ≤
       liminf (fun s => (r⁻¹ * W (r * s) : EReal)) (𝓝[<] t) := by
-  have hbase := h.trans ((tendsto_mul_nhdsLT hr t).liminf_le_liminf_comp
+  have hbase := h.trans ((show Tendsto (fun s : ℝ => r * s) (𝓝[<] t) (𝓝[<] (r * t)) from (continuous_const.mul continuous_id).continuousWithinAt.tendsto_nhdsWithin (fun _ hs => mul_lt_mul_of_pos_left hs hr)).liminf_le_liminf_comp
     (u := fun s => (W s : EReal)))
   have hr0 : (0 : EReal) ≤ (r⁻¹ : ℝ) := by
     exact_mod_cast (inv_pos.mpr hr).le
