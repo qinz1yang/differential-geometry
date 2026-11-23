@@ -11,7 +11,7 @@ public import DifferentialGeometry.Analysis.Integration.WeightedActionPartition
 public import DifferentialGeometry.Topology.Combinatorics.FiniteInterval
 public import DifferentialGeometry.Topology.Combinatorics.FiniteInterleaving
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.SmoothSurvivorJoins
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.InterleavedJointAction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.InterleavedJointAction.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.SmoothExtension
 public import Mathlib.LinearAlgebra.PiTensorProduct.Basic
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
