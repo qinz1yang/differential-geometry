@@ -24,16 +24,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private theorem chartGramPi_smooth (g : SmoothRiemannianMetric I M) (p : M)
-    {W : Set E} (hWt : W ⊆ (extChartAt I p).target) :
-    ContDiffOn ℝ ∞ (chartGramPi (I := I) g p) W := by
-  exact contDiffOn_pi.mpr fun i => contDiffOn_pi.mpr fun j =>
-    (chartGramOnE_contDiffOn (I := I) g p i j).mono hWt
-
 private theorem chartGram_jet2_smooth (g : SmoothRiemannianMetric I M) (p : M)
     {W : Set E} (hW : IsOpen W) (hWt : W ⊆ (extChartAt I p).target) :
     ContDiffOn ℝ ∞ (jet2 (chartGramPi (I := I) g p)) W := by
-  have h := chartGramPi_smooth g p hWt
+  have h := (fun (g : SmoothRiemannianMetric I M) (p : M) {W : Set E} (hWt : W ⊆ (extChartAt I p).target) =>
+  contDiffOn_pi.mpr fun i => contDiffOn_pi.mpr fun j =>
+    (chartGramOnE_contDiffOn (I := I) g p i j).mono hWt) g p hWt
   have h1 := h.fderiv_of_isOpen hW (m := ∞) (by simp)
   exact h.prodMk (h1.prodMk (h1.fderiv_of_isOpen hW (m := ∞) (by simp)))
 
@@ -78,7 +74,11 @@ theorem mapCInfConvergence_chartJetOperator
       exact contDiffOn_pi.mpr fun j =>
         (chartGramOnE_contDiffOn (I := I) ginf p i j).mono hWt
   have hjets := mapCInfConvergence_jet2 hW hmatrix
-    (fun k => chartGramPi_smooth (g k) p hWt) (chartGramPi_smooth ginf p hWt)
+    (fun k => (fun (g : SmoothRiemannianMetric I M) (p : M) {W : Set E} (hWt : W ⊆ (extChartAt I p).target) =>
+  contDiffOn_pi.mpr fun i => contDiffOn_pi.mpr fun j =>
+    (chartGramOnE_contDiffOn (I := I) g p i j).mono hWt) (g k) p hWt) ((fun (g : SmoothRiemannianMetric I M) (p : M) {W : Set E} (hWt : W ⊆ (extChartAt I p).target) =>
+  contDiffOn_pi.mpr fun i => contDiffOn_pi.mpr fun j =>
+    (chartGramOnE_contDiffOn (I := I) g p i j).mono hWt) ginf p hWt)
   let V := {J : MatJet E (Module.finrank ℝ E) | (Matrix.of J.1).det ≠ 0}
   have hdet : Continuous (fun J : MatJet E (Module.finrank ℝ E) => (Matrix.of J.1).det) :=
     (contDiff_det_of_entries (fun J : MatJet E (Module.finrank ℝ E) => Matrix.of J.1)
@@ -118,7 +118,9 @@ theorem mapCInfConvergence_chartChristoffel_of_gram
     (fun _ hJ => contDiffAt_jetChristoffel (chartModelBasis E) hJ i j k)
   have heq (h : SmoothRiemannianMetric I M) (y : E) (hy : y ∈ W) :=
     chartChristoffel_eq_jet h p
-      (((chartGramPi_smooth h p hWt).contDiffAt (hW.mem_nhds hy)).differentiableAt (by simp))
+      ((((fun (g : SmoothRiemannianMetric I M) (p : M) {W : Set E} (hWt : W ⊆ (extChartAt I p).target) =>
+  contDiffOn_pi.mpr fun i => contDiffOn_pi.mpr fun j =>
+    (chartGramOnE_contDiffOn (I := I) g p i j).mono hWt) h p hWt).contDiffAt (hW.mem_nhds hy)).differentiableAt (by simp))
       i j k
   exact hh.congr hW (fun n y hy => heq (g n) y hy) (fun y hy => heq ginf y hy)
 
@@ -128,7 +130,9 @@ private theorem chartRicciTensor_eq_jet_of_mem
     (i j : Fin (Module.finrank ℝ E)) :
     chartRicciTensor (I := I) g p i j y =
       jetRicci (chartModelBasis E) (jet2 (chartGramPi (I := I) g p) y) i j := by
-  have hc := chartGramPi_smooth g p hWt
+  have hc := (fun (g : SmoothRiemannianMetric I M) (p : M) {W : Set E} (hWt : W ⊆ (extChartAt I p).target) =>
+  contDiffOn_pi.mpr fun i => contDiffOn_pi.mpr fun j =>
+    (chartGramOnE_contDiffOn (I := I) g p i j).mono hWt) g p hWt
   have hd := hc.fderiv_of_isOpen hW (m := ∞) (by simp)
   have hnear : ∀ᶠ z in 𝓝 y, z ∈ W := hW.mem_nhds hy
   apply chartRicci_eq_jet g p ((interior_maximal hWt hW) hy)
@@ -259,7 +263,9 @@ theorem uniform_spatial_jets_chartChristoffel_of_gram
     have hnear : chartChristoffel (I := I) h p i j k =ᶠ[𝓝 y]
         (fun z => jetChristoffel (chartModelBasis E) (jet2 (chartGramPi (I := I) h p) z) i j k) := by
       filter_upwards [hW.mem_nhds hy] with z hz
-      have hcd := chartGramPi_smooth h p hWt
+      have hcd := (fun (g : SmoothRiemannianMetric I M) (p : M) {W : Set E} (hWt : W ⊆ (extChartAt I p).target) =>
+  contDiffOn_pi.mpr fun i => contDiffOn_pi.mpr fun j =>
+    (chartGramOnE_contDiffOn (I := I) g p i j).mono hWt) h p hWt
       exact chartChristoffel_eq_jet h p
         ((hcd.contDiffAt (hW.mem_nhds hz)).differentiableAt (by simp)) i j k
     exact (hnear.iteratedFDeriv ℝ r).eq_of_nhds
