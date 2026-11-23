@@ -26,34 +26,6 @@ def mollifierBump : ContDiffBump (0 : E) where
 def mollifier : E → ℝ := mollifierBump.normed (volume : Measure E)
 
 omit [NeZero d] in
-theorem mollifier_smooth :
-    ContDiff ℝ (⊤ : ℕ∞) (mollifier (d := d)) :=
-  (mollifierBump (d := d)).contDiff_normed
-
-omit [NeZero d] in
-theorem mollifier_continuous :
-    Continuous (mollifier (d := d)) :=
-  (mollifierBump (d := d)).continuous_normed
-
-omit [NeZero d] in
-theorem mollifier_nonneg (x : E) : 0 ≤ mollifier (d := d) x :=
-  (mollifierBump (d := d)).nonneg_normed x
-
-omit [NeZero d] in
-theorem mollifier_integral_eq_one :
-    ∫ x, mollifier (d := d) x ∂(volume : Measure E) = 1 :=
-  (mollifierBump (d := d)).integral_normed
-
-omit [NeZero d] in
-theorem mollifier_integrable :
-    Integrable (mollifier (d := d)) (volume : Measure E) :=
-  (mollifierBump (d := d)).integrable_normed
-
-omit [NeZero d] in
-theorem mollifier_compactSupport : HasCompactSupport (mollifier (d := d)) :=
-  (mollifierBump (d := d)).hasCompactSupport_normed
-
-omit [NeZero d] in
 theorem mollifier_support_eq :
     Function.support (mollifier (d := d)) = Metric.ball (0 : E) 1 := by
   unfold mollifier
