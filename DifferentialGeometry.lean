@@ -13790,7 +13790,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowPersis
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowSeed
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowSurvivor
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowTube
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowWitnessUniform
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Wire
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Wiring
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WiringK
