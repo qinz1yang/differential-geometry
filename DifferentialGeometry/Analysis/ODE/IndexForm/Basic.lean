@@ -137,14 +137,6 @@ theorem IsJacobiFieldOn.indexForm_self_zero {R : ℝ → F →L[ℝ] F} {a b : �
   rw [hy.indexForm_eq_sub hab hR hy.deriv_fst hy.contOn_snd, hya, hyb]
   simp
 
-theorem indexForm_add_adjacent {R : ℝ → F →L[ℝ] F} {a c b : ℝ}
-    {y v z w : ℝ → F}
-    (h₁ : IntervalIntegrable (indexIntegrand R y v z w) volume a c)
-    (h₂ : IntervalIntegrable (indexIntegrand R y v z w) volume c b) :
-    indexForm R a c y v z w + indexForm R c b y v z w
-      = indexForm R a b y v z w :=
-  intervalIntegral.integral_add_adjacent_intervals h₁ h₂
-
 @[simp] theorem indexForm_same (R : ℝ → F →L[ℝ] F) (a : ℝ) (y v z w : ℝ → F) :
     indexForm R a a y v z w = 0 := intervalIntegral.integral_same
 

@@ -217,7 +217,7 @@ theorem IsJacobiFieldOn.exists_indexForm_neg_shifted
       apply ContinuousOn.intervalIntegrable
       exact (contOn_indexIntegrand hRright hW.continuous.continuousOn hVright
         hW.continuous.continuousOn hVright)
-    exact (indexForm_add_adjacent hI₁ hI₂).symm
+    exact (intervalIntegral.integral_add_adjacent_intervals hI₁ hI₂).symm
   have hsumNeg :
       indexForm R a (2 * a) Q (deriv Q) Q (deriv Q) +
         indexForm R (2 * a) 1 W (deriv W) W (deriv W) < 0 := by
