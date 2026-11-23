@@ -6939,7 +6939,6 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspBas
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreApplications
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreChain
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreDefs
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreFlow
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreFlowW
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreGraph
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreLevel
