@@ -25664,7 +25664,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SingularNormalForm
 public import DifferentialGeometry.Topology.PiecewiseLinear.SingularNormalForm.Defs
 public import DifferentialGeometry.Topology.PiecewiseLinear.SingularPasting
 public import DifferentialGeometry.Topology.PiecewiseLinear.SingularPointComparison
-public import DifferentialGeometry.Topology.PiecewiseLinear.SingularPointEmbedding
 public import DifferentialGeometry.Topology.PiecewiseLinear.SkeletonReduction
 public import DifferentialGeometry.Topology.PiecewiseLinear.SlabFaceTransport
 public import DifferentialGeometry.Topology.PiecewiseLinear.SlabFiberInterior
