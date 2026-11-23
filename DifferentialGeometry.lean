@@ -6508,6 +6508,7 @@ public import DifferentialGeometry.Geometry.Collapse.EdgeFullCollarFamily
 public import DifferentialGeometry.Geometry.Collapse.EdgeFullCollarFamilyApplications
 public import DifferentialGeometry.Geometry.Collapse.EdgeFullCollarFamilyExistence
 public import DifferentialGeometry.Geometry.Collapse.EdgeFullCollarTwoStratum
+public import DifferentialGeometry.Geometry.Collapse.EdgeGeometry
 public import DifferentialGeometry.Geometry.Collapse.EdgeLowSmoothingCharts
 public import DifferentialGeometry.Geometry.Collapse.EdgeModelFibreDisk
 public import DifferentialGeometry.Geometry.Collapse.EdgePrescribedGradientPinning
