@@ -49,12 +49,19 @@ theorem exists_regular_contractible_nearby_homotopy_radius
   obtain ⟨ε, hε, hR⟩ := exists_regular_metric_nearby_homotopy_radius g e he hemb hi
   refine ⟨ε, hε, fun Γ Δ hclose => ?_⟩
   obtain ⟨R, hc, hz, ho, hf⟩ := hR K (fun k => (Γ k).val) (fun k => (Δ k).val)
-    ((continuous_regularContractibleLoop_iff e he₁ _).mp Γ.continuous)
-    ((continuous_regularContractibleLoop_iff e he₁ _).mp Δ.continuous) hclose
+    ((continuous_induced_rng
+      (f := (Subtype.val : regularContractibleLoop E M → regularLoop E M))
+      (g := Γ) (t₂ := regularLoopTopology e he₁)).mp Γ.continuous)
+    ((continuous_induced_rng
+      (f := (Subtype.val : regularContractibleLoop E M → regularLoop E M))
+      (g := Δ) (t₂ := regularLoopTopology e he₁)).mp Δ.continuous) hclose
   have hn : ∀ p, (R p).val.Nullhomotopic :=
     regular_homotopy_nullhomotopic e he₁ hemb R hc (fun k => by rw [hz]; exact (Γ k).property)
   have hcn : Continuous (fun p => (⟨R p, hn p⟩ : regularContractibleLoop E M)) :=
-    (continuous_regularContractibleLoop_iff e he₁ _).mpr hc
+    (continuous_induced_rng
+      (f := (Subtype.val : regularContractibleLoop E M → regularLoop E M))
+      (g := fun p => (⟨R p, hn p⟩ : regularContractibleLoop E M))
+      (t₂ := regularLoopTopology e he₁)).mpr hc
   let H : Γ.Homotopy Δ :=
     ⟨⟨fun p => ⟨R p, hn p⟩, hcn⟩,
       fun k => Subtype.ext (hz k), fun k => Subtype.ext (ho k)⟩

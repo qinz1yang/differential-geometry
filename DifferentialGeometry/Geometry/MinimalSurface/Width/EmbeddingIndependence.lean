@@ -29,14 +29,18 @@ def regularSphereFamilyChange
   let he₁ := he.of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)
   let : TopologicalSpace (regularContractibleLoop E M) := regularContractibleLoopTopology e he₁
   let : TopologicalSpace (regularLoop E M) := regularLoopTopology e he₁
-  have hΓ := (continuous_regularContractibleLoop_iff e he₁ (fun k => Γ k)).mp Γ.continuous
+  have hΓ := (continuous_induced_rng
+    (f := (Subtype.val : regularContractibleLoop E M → regularLoop E M))
+    (g := fun k => Γ k) (t₂ := regularLoopTopology e he₁)).mp Γ.continuous
   have hnew : Continuous[inferInstance, regularLoopTopology a ha]
       (fun k => (Γ k).val) :=
     @Continuous.comp _ _ _ inferInstance (regularLoopTopology e he₁)
       (regularLoopTopology a ha) (fun k => (Γ k).val) id
       (continuous_regularLoopTopology_change e he hemb hi a ha) hΓ
   let : TopologicalSpace (regularContractibleLoop E M) := regularContractibleLoopTopology a ha
-  exact ⟨fun k => Γ k, (continuous_regularContractibleLoop_iff a ha _).mpr hnew⟩
+  exact ⟨fun k => Γ k, (continuous_induced_rng
+    (f := (Subtype.val : regularContractibleLoop E M → regularLoop E M))
+    (g := fun k => Γ k) (t₂ := regularLoopTopology a ha)).mpr hnew⟩
 
 theorem regularSphereFamilyChange_mem
     (e : M → EuclideanSpace ℝ (Fin n))

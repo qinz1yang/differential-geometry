@@ -47,7 +47,8 @@ theorem regular_contractible_homotopicRel_of_continuous
   let Sfun : unitInterval × K → regularContractibleLoop E M :=
     fun p => ⟨⟨S₀ p, (hs p).of_le (by exact_mod_cast le_top)⟩, hSn p⟩
   have hS : Continuous Sfun := by
-    apply (continuous_regularContractibleLoop_iff e he₁ _).mpr
+    apply (continuous_induced_rng
+      (f := (Subtype.val : regularContractibleLoop E M → regularLoop E M))).mpr
     rw [← finiteRegularLoopTopology_one e he]
     exact hCr n e he 1
   let S : C(unitInterval × K, regularContractibleLoop E M) := ⟨Sfun, hS⟩

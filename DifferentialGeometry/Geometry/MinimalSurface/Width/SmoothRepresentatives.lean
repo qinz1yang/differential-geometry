@@ -39,7 +39,9 @@ theorem exists_smoothFamily_maximum_lt (g : SmoothRiemannianMetric 𝓘(ℝ, E) 
   let : TopologicalSpace (regularContractibleLoop E M) := regularContractibleLoopTopology e he₁
   obtain ⟨Γ, hΓclass, hΓmax⟩ := exists_regularFamily_maximum_lt g e he hemb ξ (half_pos hε)
   obtain ⟨V, hV⟩ := exists_regular_family_lipschitz_bound g e he hemb hi
-    (fun k => (Γ k).val) ((continuous_regularContractibleLoop_iff e he₁ Γ).mp Γ.continuous)
+    (fun k => (Γ k).val) ((continuous_induced_rng
+      (f := (Subtype.val : regularContractibleLoop E M → regularLoop E M))
+      (g := Γ) (t₂ := regularLoopTopology e he₁)).mp Γ.continuous)
   let Γ₀ := regularSphereFamilyInclusion e he₁ hemb Γ
   obtain ⟨S, hs, H, hCr, harea, _⟩ := exists_smooth_family_leastArea_approximation g e he hemb
     Γ₀ V hV (half_pos hε)

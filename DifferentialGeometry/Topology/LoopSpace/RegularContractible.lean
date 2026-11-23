@@ -35,13 +35,6 @@ theorem continuous_regularContractibleLoopInclusion (e : M → F)
   have hval : Continuous (fun γ : regularContractibleLoop E M => γ.val) := continuous_induced_dom
   exact ((continuous_regularLoop_inclusion e he hemb).comp hval).subtype_mk _
 
-theorem continuous_regularContractibleLoop_iff {K : Type*} [TopologicalSpace K]
-    (e : M → F) (he : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) 1 e)
-    (Γ : K → regularContractibleLoop E M) :
-    Continuous[inferInstance, regularContractibleLoopTopology e he] Γ ↔
-      Continuous[inferInstance, regularLoopTopology e he] (fun k => (Γ k).val) :=
-  continuous_induced_rng
-
 def regularContractibleLoopConst (q : M) : regularContractibleLoop E M :=
   ⟨⟨.const loopCircle q, contMDiff_const⟩, nullhomotopic_of_constant q⟩
 
@@ -49,11 +42,15 @@ theorem continuous_regularContractibleLoopConst (e : M → F)
     (he : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) 1 e) :
     Continuous[inferInstance, regularContractibleLoopTopology e he]
       (regularContractibleLoopConst (E := E) (M := M)) := by
-  apply (continuous_regularContractibleLoop_iff e he _).mpr
-  apply (continuous_regularLoop_iff e he _).mpr
-  constructor
-  · exact he.continuous.comp continuous_fst
-  · simp only [regularContractibleLoopConst, ContinuousMap.const_apply, deriv_const]
-    exact continuous_const
+  have h : Continuous[inferInstance, regularLoopTopology e he]
+      (fun k => (regularContractibleLoopConst (E := E) (M := M) k).val) := by
+    apply (continuous_regularLoop_iff e he _).mpr
+    constructor
+    · exact he.continuous.comp continuous_fst
+    · simp only [regularContractibleLoopConst, ContinuousMap.const_apply, deriv_const]
+      exact continuous_const
+  exact (continuous_induced_rng
+    (f := (Subtype.val : regularContractibleLoop E M → regularLoop E M))
+    (g := regularContractibleLoopConst (E := E) (M := M))).mpr h
 
 end DifferentialGeometry.Topology

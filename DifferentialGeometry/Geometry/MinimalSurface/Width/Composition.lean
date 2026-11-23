@@ -54,7 +54,9 @@ theorem exists_regularized_composed_family
   let : TopologicalSpace (regularContractibleLoop F N) := regularContractibleLoopTopology a ha₁
   let fc : C(M, N) := ⟨f, continuous_of_riemannian_map_lipschitz g h hf⟩
   obtain ⟨V, hV⟩ := exists_regular_family_lipschitz_bound g e he hemb hi
-    (fun k => (Γ k).val) ((continuous_regularContractibleLoop_iff e he₁ Γ).mp Γ.continuous)
+    (fun k => (Γ k).val) ((continuous_induced_rng
+      (f := (Subtype.val : regularContractibleLoop E M → regularLoop E M))
+      (g := Γ) (t₂ := regularLoopTopology e he₁)).mp Γ.continuous)
   let Γ₀ := (ContractibleLoop.postcompose fc).comp (regularSphereFamilyInclusion e he₁ hemb Γ)
   have hV₀ : ∀ k θ η, riemannianEDistOf h ((Γ₀ k).val θ) ((Γ₀ k).val η) ≤
       ((L * V : ℝ≥0) : ℝ≥0∞) * edist θ η :=

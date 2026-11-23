@@ -36,7 +36,9 @@ theorem exists_short_sphere_family_null_radius (g : SmoothRiemannianMetric 𝓘(
   obtain ⟨σ, _, hσ, _, _, hfamily⟩ := exists_short_loop_and_family_filling g e he hemb hi
   refine ⟨σ, hσ, fun Γ hshort => ?_⟩
   have hΓ : Continuous (fun k => (Γ k).val) :=
-    (continuous_regularContractibleLoop_iff e he₁ Γ).mp Γ.continuous
+    (continuous_induced_rng
+      (f := (Subtype.val : regularContractibleLoop E M → regularLoop E M))
+      (g := Γ) (t₂ := regularLoopTopology e he₁)).mp Γ.continuous
   obtain ⟨R, hR, hR0, hR1, hnull, _⟩ :=
     hfamily familySphere (fun k => (Γ k).val) hΓ hshort
   let C : C(familySphere, M) := ContractibleLoop.evaluation.comp

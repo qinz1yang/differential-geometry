@@ -55,7 +55,10 @@ theorem exists_short_loop_and_family_filling (g : SmoothRiemannianMetric 𝓘(�
     ((continuous_regularLoop_inclusion e he₁ hemb).comp hΓ)
   let Δ : X → regularLoop E M := fun k => (regularContractibleLoopConst (q k)).val
   have hΔ : Continuous Δ :=
-    ((continuous_regularContractibleLoop_iff e he₁ _).mp
+    ((continuous_induced_rng
+      (f := (Subtype.val : regularContractibleLoop E M → regularLoop E M))
+      (g := regularContractibleLoopConst (E := E) (M := M))
+      (t₂ := regularLoopTopology e he₁)).mp
       (continuous_regularContractibleLoopConst e he₁)).comp hq
   have hclose (k : X) (θ : loopCircle) :
       riemannianEDistOf g ((Δ k).val θ) ((Γ k).val θ) < ENNReal.ofReal ε := by

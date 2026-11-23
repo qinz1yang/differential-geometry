@@ -41,7 +41,8 @@ theorem exists_regular_contractible_representative
   let Sfun : K → regularContractibleLoop E M :=
     fun k => ⟨⟨S₀ k, (hs k).of_le (by exact_mod_cast le_top)⟩, hSn k⟩
   have hS : Continuous Sfun := by
-    apply (continuous_regularContractibleLoop_iff e he₁ _).mpr
+    apply (continuous_induced_rng
+      (f := (Subtype.val : regularContractibleLoop E M → regularLoop E M))).mpr
     rw [← finiteRegularLoopTopology_one e he]
     exact hCr n e he 1
   let S : C(K, regularContractibleLoop E M) := ⟨Sfun, hS⟩
