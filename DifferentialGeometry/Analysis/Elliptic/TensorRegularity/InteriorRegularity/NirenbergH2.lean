@@ -36,15 +36,6 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
-omit [NeZero (Module.finrank ℝ E)] in
-omit [FiniteDimensional ℝ E] in
-private lemma memLp_two_contDiff_hasCompactSupport_restrict
-    {f : EuclN → ℝ} (hf_cd : ContDiff ℝ ∞ f) (hf_cs : HasCompactSupport f)
-    (Ω' : Set EuclN) :
-    MemLp f 2 ((volume : Measure EuclN).restrict Ω') :=
-  (hf_cd.continuous.memLp_of_hasCompactSupport (μ := volume) (p := 2)
-    hf_cs).restrict _
-
 theorem tensor_h2_local_chartComp
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -104,8 +95,8 @@ theorem tensor_h2_local_chartComp
       MemLp (tensorComponentWeakRHS (I := I) (M := M) g r s T F α P₀)
         2 ((volume : Measure EuclN).restrict Ω') := by
     intro Ω' _
-    exact memLp_two_contDiff_hasCompactSupport_restrict (E := E)
-      hRHS_cd hRHS_cs Ω'
+    exact hRHS_cd.continuous.memLp_of_hasCompactSupport
+      (μ := (volume : Measure EuclN).restrict Ω') (p := 2) hRHS_cs
   have h_room :
       Metric.cthickening 2 (closure Ω'') ⊆ (Set.univ : Set EuclN) :=
     fun y _ => Set.mem_univ y
