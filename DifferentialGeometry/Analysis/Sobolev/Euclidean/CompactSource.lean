@@ -14,7 +14,7 @@ open scoped ContDiff ENNReal Topology
 
 namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
 
-private theorem tsupport_tensor_mul_subset {E : Type*} [TopologicalSpace E]
+theorem tsupport_tensor_mul_subset {E : Type*} [TopologicalSpace E]
     {τ : ℝ → ℝ} {ψ : E → ℝ} :
     tsupport (fun p : ℝ × E => τ p.1 * ψ p.2) ⊆ tsupport τ ×ˢ tsupport ψ := by
   apply closure_minimal
@@ -23,7 +23,7 @@ private theorem tsupport_tensor_mul_subset {E : Type*} [TopologicalSpace E]
     exact ⟨subset_tsupport τ hp.1, subset_tsupport ψ hp.2⟩
   · exact (isClosed_tsupport τ).prod (isClosed_tsupport ψ)
 
-private theorem hasCompactSupport_tensor_mul {E : Type*} [TopologicalSpace E]
+theorem hasCompactSupport_tensor_mul {E : Type*} [TopologicalSpace E]
     {τ : ℝ → ℝ} {ψ : E → ℝ}
     (hτ : HasCompactSupport τ) (hψ : HasCompactSupport ψ) :
     HasCompactSupport (fun p : ℝ × E => τ p.1 * ψ p.2) :=

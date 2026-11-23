@@ -4,6 +4,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Ring
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Weak
+public import DifferentialGeometry.Analysis.Parabolic.TowerDecay
 
 @[expose] public section
 
@@ -30,19 +31,6 @@ theorem rpowBarrier_hasDerivAt {Tst p K s : ℝ} (hs : s < Tst) :
   convert h using 1
   rw [Real.rpow_sub_one hpos.ne']
   field_simp
-
-omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [CompactSpace M] in
-private theorem contMDiff_slice_of_contMDiffOn {u : ℝ → M → ℝ} {U : Set ℝ} (hU : IsOpen U)
-    (hu : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-      (fun q : ℝ × M => u q.1 q.2) (U ×ˢ univ))
-    {t : ℝ} (ht : t ∈ U) : ContMDiff I 𝓘(ℝ, ℝ) ∞ (u t) := by
-  intro x
-  have hat : ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-      (fun q : ℝ × M => u q.1 q.2) (t, x) :=
-    hu.contMDiffAt ((hU.prod isOpen_univ).mem_nhds ⟨ht, mem_univ x⟩)
-  have hpair : ContMDiffAt I (𝓘(ℝ, ℝ).prod I) ∞ (fun y : M => (t, y)) x :=
-    contMDiffAt_const.prodMk contMDiffAt_id
-  exact hat.comp x hpair
 
 private def shiftMetricConnectionFamily
     (G : MetricConnectionFamily (I := I) (M := M) ℝ) (tau : ℝ) :
@@ -117,7 +105,7 @@ theorem le_rpow_of_heat_subsolution [Nonempty M]
       (Tst - t) ^ 2 * u t x ≤ C * (Tst - t) ^ c := by
   let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
   have hslice : ∀ t ∈ Ioo 0 T, ContMDiff I 𝓘(ℝ, ℝ) ∞ (u t) := fun t ht =>
-    contMDiff_slice_of_contMDiffOn isOpen_Ioo hu ht
+    DifferentialGeometry.Analysis.Calculus.contMDiff_slice_of_contMDiffOn isOpen_Ioo hu ht
   obtain ⟨xm, -, hxm⟩ := isCompact_univ.exists_isMaxOn (Set.univ_nonempty (α := M))
     (hslice t₀ ht₀).continuous.continuousOn
   set K₀ := max (u t₀ xm) 0 with hK₀

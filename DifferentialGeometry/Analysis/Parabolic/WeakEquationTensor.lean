@@ -7,6 +7,7 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 public import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.CompactSource
 
 @[expose] public section
 
@@ -15,22 +16,6 @@ noncomputable section
 open MeasureTheory Set
 
 namespace DifferentialGeometry.Analysis.Parabolic
-
-private theorem tsupport_tensor_mul_subset {E : Type*} [TopologicalSpace E]
-    {τ : ℝ → ℝ} {ψ : E → ℝ} :
-    tsupport (fun p : ℝ × E => τ p.1 * ψ p.2) ⊆ tsupport τ ×ˢ tsupport ψ := by
-  apply closure_minimal
-  · intro p hp
-    simp only [Function.mem_support, ne_eq, mul_eq_zero, not_or] at hp
-    exact ⟨subset_tsupport τ hp.1, subset_tsupport ψ hp.2⟩
-  · exact (isClosed_tsupport τ).prod (isClosed_tsupport ψ)
-
-private theorem hasCompactSupport_tensor_mul {E : Type*} [TopologicalSpace E]
-    {τ : ℝ → ℝ} {ψ : E → ℝ}
-    (hτ : HasCompactSupport τ) (hψ : HasCompactSupport ψ) :
-    HasCompactSupport (fun p : ℝ × E => τ p.1 * ψ p.2) :=
-  (hτ.isCompact.prod hψ.isCompact).of_isClosed_subset (isClosed_tsupport _)
-    tsupport_tensor_mul_subset
 
 theorem fderiv_tensor_mul_time {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {τ : ℝ → ℝ} {ψ : E → ℝ}
@@ -126,8 +111,8 @@ theorem integral_fixed_density_tensor_test
     (hη.contDiffOn.mul hψ).contDiff_of_tsupport_subset hΩ hηψs
   have hφ := hweak (fun p => τ p.1 * (η p.2 * ψ p.2))
     ((hτ.comp contDiff_fst).mul (hηψ.comp contDiff_snd))
-    (hasCompactSupport_tensor_mul hτc hηc.mul_right)
-    (tsupport_tensor_mul_subset.trans (Set.prod_mono hτs hηψs))
+    (DifferentialGeometry.Analysis.Sobolev.Euclidean.hasCompactSupport_tensor_mul hτc hηc.mul_right)
+    (DifferentialGeometry.Analysis.Sobolev.Euclidean.tsupport_tensor_mul_subset.trans (Set.prod_mono hτs hηψs))
   have hl : (∫ p, W p * fderiv ℝ (fun p => τ p.1 * (η p.2 * ψ p.2)) p (1, 0) ∂ν) =
       ∫ p, deriv τ p.1 * (η p.2 * W p) * ψ p.2 ∂ν := by
     apply integral_congr_ae
