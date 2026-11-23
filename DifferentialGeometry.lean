@@ -450,7 +450,6 @@ public import DifferentialGeometry.Analysis.Calculus.Inverse.Determinant
 public import DifferentialGeometry.Analysis.Calculus.Inverse.FiniteFamilyBounds
 public import DifferentialGeometry.Analysis.Calculus.Inverse.GermClosure
 public import DifferentialGeometry.Analysis.Calculus.Inverse.GraphTransversality
-public import DifferentialGeometry.Analysis.Calculus.Inverse.HalfSpaceDerivative
 public import DifferentialGeometry.Analysis.Calculus.Inverse.HalfSpaceLocalOnto
 public import DifferentialGeometry.Analysis.Calculus.Inverse.ImageGermRange
 public import DifferentialGeometry.Analysis.Calculus.Inverse.ImplicitDerivativeBounds
@@ -472,7 +471,6 @@ public import DifferentialGeometry.Analysis.Calculus.Inverse.MovingImplicit
 public import DifferentialGeometry.Analysis.Calculus.Inverse.MovingInverse
 public import DifferentialGeometry.Analysis.Calculus.Inverse.NeumannSeries
 public import DifferentialGeometry.Analysis.Calculus.Inverse.OneSidedTransverseInverse
-public import DifferentialGeometry.Analysis.Calculus.Inverse.OneSidedUniqueness
 public import DifferentialGeometry.Analysis.Calculus.Inverse.ParameterizedInverse
 public import DifferentialGeometry.Analysis.Calculus.Inverse.PartialDerivative
 public import DifferentialGeometry.Analysis.Calculus.Inverse.PerturbationDeterminant
