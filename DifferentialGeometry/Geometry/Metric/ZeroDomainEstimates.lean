@@ -116,11 +116,6 @@ theorem ball_union_eq_closedBall_union {X : Type*} [PseudoMetricSpace X] {p : X}
     · exact Or.inl (lt_of_le_of_lt h hts)
     · exact Or.inr h
 
-theorem isCompact_closedBall_union_of_isClosed {X : Type*} [PseudoMetricSpace X]
-    [CompactSpace X] (p : X) (t : ℝ) {C : Set X} (hC : IsClosed C) :
-    IsCompact (closedBall p t ∪ C) :=
-  (isClosed_closedBall.union hC).isCompact
-
 theorem pairwise_disjoint_of_subset_ball {X ι : Type*} [PseudoMetricSpace X] (Z : ι → Set X)
     (p : ι → X) (R : ι → ℝ) (hZ : ∀ i, Z i ⊆ ball (p i) (42 / 100 * R i))
     (hR : ∀ i, 0 ≤ R i)
