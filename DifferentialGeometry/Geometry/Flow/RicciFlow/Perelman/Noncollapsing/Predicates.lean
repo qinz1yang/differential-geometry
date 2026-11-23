@@ -92,22 +92,16 @@ theorem noLocalCollapsing_of_spatial
 
 def scalarFromRmConst (n : Nat) : Real := max 1 ((n : Real) ^ 2)
 
-theorem one_le_scalarFromRmConst (n : Nat) : 1 ≤ scalarFromRmConst n := le_max_left _ _
-
 def scalarFromRmRadius (n : Nat) : Real := Real.sqrt (scalarFromRmConst n)
 
 theorem one_le_scalarFromRmRadius (n : Nat) : 1 ≤ scalarFromRmRadius n := by
   have h : Real.sqrt 1 ≤ Real.sqrt (scalarFromRmConst n) :=
-    Real.sqrt_le_sqrt (one_le_scalarFromRmConst n)
+    Real.sqrt_le_sqrt (show 1 ≤ scalarFromRmConst n from le_max_left _ _)
   rw [Real.sqrt_one] at h
   exact h
 
 theorem scalarFromRmRadius_pos (n : Nat) : 0 < scalarFromRmRadius n :=
   lt_of_lt_of_le zero_lt_one (one_le_scalarFromRmRadius n)
-
-theorem sq_scalarFromRmRadius (n : Nat) :
-    scalarFromRmRadius n ^ 2 = scalarFromRmConst n :=
-  Real.sq_sqrt (le_trans zero_le_one (one_le_scalarFromRmConst n))
 
 omit [SigmaCompactSpace M] in
 theorem scalar_le_of_spatial_rm
@@ -170,7 +164,9 @@ theorem FlowMetricBall.isScalarControlled_shrink
   have hspat := scalar_le_of_spatial_rm B hB hx0
   have hle : B.radius ^ 2 * S.scalar (time : Real) x ≤
       scalarFromRmRadius (Module.finrank Real E) ^ 2 := by
-    rw [sq_scalarFromRmRadius]
+    rw [show scalarFromRmRadius (Module.finrank Real E) ^ 2 =
+        scalarFromRmConst (Module.finrank Real E) from
+      Real.sq_sqrt (le_trans zero_le_one (le_max_left _ _))]
     exact hspat.trans (le_max_right _ _)
   have hrw : (1 / scalarFromRmRadius (Module.finrank Real E) * B.radius) ^ 2 *
       S.scalar (time : Real) x =
