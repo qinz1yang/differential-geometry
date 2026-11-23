@@ -63,10 +63,6 @@ section Circle
 
 def circleTurn (θ : I) : Circle := AddCircle.toCircle (((θ : ℝ) : UnitAddCircle))
 
-theorem continuous_circleTurn : Continuous circleTurn :=
-  AddCircle.continuous_toCircle.comp ((AddCircle.continuous_mk' (1 : ℝ)).comp
-    continuous_subtype_val)
-
 theorem circleTurn_zero : circleTurn 0 = 1 := by
   simp [circleTurn]
 
@@ -76,13 +72,13 @@ theorem circleTurn_one : circleTurn 1 = 1 := by
 
 def circleTurnLoop (u : Circle) : Path u u where
   toFun θ := circleTurn θ * u
-  continuous_toFun := continuous_circleTurn.mul continuous_const
+  continuous_toFun := (AddCircle.continuous_toCircle.comp ((AddCircle.continuous_mk' (1 : ℝ)).comp continuous_subtype_val)).mul continuous_const
   source' := by simp [circleTurn_zero]
   target' := by simp [circleTurn_one]
 
 def torusTurnLoop (t : Torus) : Path t t where
   toFun θ := (t.1, circleTurn θ * t.2)
-  continuous_toFun := continuous_const.prodMk (continuous_circleTurn.mul continuous_const)
+  continuous_toFun := continuous_const.prodMk ((AddCircle.continuous_toCircle.comp ((AddCircle.continuous_mk' (1 : ℝ)).comp continuous_subtype_val)).mul continuous_const)
   source' := by simp [circleTurn_zero]
   target' := by simp [circleTurn_one]
 
@@ -147,7 +143,7 @@ def turn (P : ProductFibredPiece T i k) :
     circleTurn q.1 * (P.trivialization.symm q.2).2)
   continuous_toFun := P.trivialization.continuous.comp
     ((continuous_fst.comp (P.trivialization.symm.continuous.comp continuous_snd)).prodMk
-      ((continuous_circleTurn.comp continuous_fst).mul
+      (((AddCircle.continuous_toCircle.comp ((AddCircle.continuous_mk' (1 : ℝ)).comp continuous_subtype_val)).comp continuous_fst).mul
         (continuous_snd.comp (P.trivialization.symm.continuous.comp continuous_snd))))
   map_zero_left q := by
     change P.trivialization ((P.trivialization.symm q).1,
