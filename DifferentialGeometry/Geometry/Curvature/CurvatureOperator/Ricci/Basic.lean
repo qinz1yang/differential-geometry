@@ -362,7 +362,6 @@ omit [T2Space M] [BoundarylessManifold I M] in
 private lemma metric_compat_one
     (g : SmoothRiemannianMetric I M)
     {Y Z W : Π b : M, TangentSpace I b} {x : M}
-    (_hY : MDiffAt (T% Y) x)
     (hZ : MDiffAt (T% Z) x) (hW : MDiffAt (T% W) x) :
     mvfderiv (I := I) (fun b => g.inner b (Z b) (W b)) x (Y x) =
       g.inner x (covApply (leviCivitaConnection (I := I) g) Y Z x) (W x) +
@@ -382,14 +381,13 @@ omit [T2Space M] [BoundarylessManifold I M] in
 private lemma mvfderiv_inner_eq_globally
     (g : SmoothRiemannianMetric I M)
     {Y Z W : Π b : M, TangentSpace I b}
-    (hY_glob : MDiff (T% Y))
     (hZ_glob : MDiff (T% Z)) (hW_glob : MDiff (T% W)) :
     (fun b : M => mvfderiv (I := I) (fun b' => g.inner b' (Z b') (W b')) b (Y b)) =
       (fun b : M =>
         g.inner b (covApply (leviCivitaConnection (I := I) g) Y Z b) (W b) +
           g.inner b (Z b) (covApply (leviCivitaConnection (I := I) g) Y W b)) := by
   funext b
-  exact metric_compat_one g (hY_glob b) (hZ_glob b) (hW_glob b)
+  exact metric_compat_one g (hZ_glob b) (hW_glob b)
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -416,10 +414,9 @@ private lemma metric_compat_two
             (covApply (leviCivitaConnection (I := I) g) Y W) x) := by
   classical
   set cov := leviCivitaConnection (I := I) g with hcov
-  have hY_glob : MDiff (T% Y) := hY.mdifferentiable (by simp)
   have hZ_glob : MDiff (T% Z) := hZ.mdifferentiable (by simp)
   have hW_glob : MDiff (T% W) := hW.mdifferentiable (by simp)
-  have hsec_eq := mvfderiv_inner_eq_globally g hY_glob hZ_glob hW_glob
+  have hsec_eq := mvfderiv_inner_eq_globally (Y := Y) g hZ_glob hW_glob
   have hLHS_rw : mvfderiv (I := I)
         (fun b : M => mvfderiv (I := I) (fun b' => g.inner b' (Z b') (W b')) b (Y b))
         x (X x) =
@@ -479,8 +476,8 @@ private lemma metric_compat_two
     (covApply_smooth_section g hY hZ x).mdifferentiableAt (by simp)
   have hcovYW_at : MDiffAt (T% (covApply cov Y W)) x :=
     (covApply_smooth_section g hY hW x).mdifferentiableAt (by simp)
-  have hmc1 := metric_compat_one g hX_at hcovYZ_at hW_at
-  have hmc2 := metric_compat_one g hX_at hZ_at hcovYW_at
+  have hmc1 := metric_compat_one (Y := X) g hcovYZ_at hW_at
+  have hmc2 := metric_compat_one (Y := X) g hZ_at hcovYW_at
   rw [hmc1, hmc2]
   ring
 
@@ -553,7 +550,7 @@ theorem riemannSec_metric_skew
       exact IsManifold.of_le h_le3
     exact (hX2.mlieBracket_vectorField (m := 1) (n := 2) hY2 hmin').mdifferentiableAt
       (by decide)
-  have hmc_br := metric_compat_one g hbr_mdiff hZ_at hW_at
+  have hmc_br := metric_compat_one (Y := VectorField.mlieBracket I X Y) g hZ_at hW_at
   have hsub : mvfderiv (I := I)
         (fun b : M => mvfderiv (I := I) (fun b' => g.inner b' (Z b') (W b')) b (Y b))
         x (X x) -
