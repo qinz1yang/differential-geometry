@@ -67,28 +67,6 @@ theorem inner_splittingFrame_left
   rw [(frameMetricCoercive g x).apply_sharp]
   rfl
 
-omit [FiniteDimensional ℝ E] in
-private theorem pairing_eq_zero_of_nonnegative
-    {B : E →L[ℝ] E →L[ℝ] ℝ} (hs : ∀ v w : E, B v w = B w v)
-    (hn : ∀ v : E, 0 ≤ B v v) {x : E} (hx : B x x = 0) (y : E) : B x y = 0 := by
-  let a := B x y
-  let b := B y y
-  have hb : 0 ≤ b := hn y
-  have ht := hn ((b + 1) • x - a • y)
-  have he : B ((b + 1) • x - a • y) ((b + 1) • x - a • y) =
-      -(b + 2) * a ^ 2 := by
-    simp only [map_sub, map_smul, sub_apply, smul_apply, smul_eq_mul, hx, hs y x]
-    change (b + 1) * ((b + 1) * 0 - a * a) -
-      a * ((b + 1) * a - a * b) = _
-    ring
-  rw [he] at ht
-  have ha : a ^ 2 = 0 := by
-    by_contra hne
-    have hpos : 0 < a ^ 2 := lt_of_le_of_ne (sq_nonneg a) (Ne.symm hne)
-    have hp := mul_pos (show 0 < b + 2 by linarith) hpos
-    linarith
-  exact sq_eq_zero_iff.mp ha
-
 private theorem frame_eq_unit_lift [NeZero (Module.finrank ℝ E)]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)
@@ -125,7 +103,15 @@ private theorem frame_eq_unit_lift [NeZero (Module.finrank ℝ E)]
     norm_num
   have hp : ∀ v : E, g.inner x w v = inner ℝ u (D v) := by
     intro v
-    have h := pairing_eq_zero_of_nonnegative hs hn hw0 v
+    have h : B w v = 0 := by
+      have hsymm : LinearMap.IsSymm B.toBilinForm := ⟨hs⟩
+      have hxker : w ∈ LinearMap.ker B.toBilinForm :=
+        (B.toBilinForm.apply_apply_same_eq_zero_iff hn hsymm).mp hw0
+      have hxzero : B.toBilinForm w = 0 := LinearMap.mem_ker.mp hxker
+      have hxfun : (fun z : E => B w z) = 0 := by
+        funext z
+        exact DFunLike.congr_fun hxzero z
+      exact congrFun hxfun v
     change D w = u at hD
     rw [hB, hD] at h
     exact sub_eq_zero.mp h
