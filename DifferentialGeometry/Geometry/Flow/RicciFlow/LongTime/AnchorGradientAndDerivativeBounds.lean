@@ -79,7 +79,7 @@ theorem hgradLStar_of_anchor {P : OrientedThreeStage.{u}} {g : P.Metric}
                   ((seedTrace k).point ((Kh k).activeStage (σ k))
                     ((Kh k).activeStage_mono (has k)) ((Kh k).activeStage_mono (hsT k))) (y k) +
                 ENNReal.ofReal δ) :
-      ∀ (T r : ℝ), 0 < T → 0 < r →
+      ∀ (T r : ℝ), 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
           ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
@@ -130,7 +130,7 @@ theorem hgradLStar_of_anchor {P : OrientedThreeStage.{u}} {g : P.Metric}
                       Real.sqrt (((Kh k).event (i k)).incoming.flow.scalar v' z) *
                       Real.sqrt
                         ((((Kh k).event (i k)).incoming.flow.base.metric v').inner z ξ ξ) := by
-  intro T r hT hr ind c hc Kh Tn pT hTc aSeed haT hclock hone hsm seedTrace σ y R hsT has L hRdef
+  intro T r hr ind c hc Kh Tn pT hTc aSeed haT hclock hone hsm seedTrace σ y R hsT has L hRdef
     hRpos hRr hL hsel hgood haS hTnS hroom hradii i hi
   have hma := hmargin ind c hc Tn pT hTc aSeed haT hclock hone hsm seedTrace σ y R hsT has L hRdef
     hRpos hRr hL hsel hgood haS hTnS hroom hradii i hi
@@ -366,7 +366,7 @@ theorem hderivLStar_of_anchor_threeCase {P : OrientedThreeStage.{u}} {g : P.Metr
           (∀ (e : Fin (Kh k).eventCount) (he : T₀ ≤ (Kh k).time e.succ) b,
             (σ k : ℝ) - 2 / R k < (Kh k).time e.succ → e.succ ≤ (i k).castSucc →
             max 6 (8 * Q) < ((recs e he).static b).neck.scale)) :
-      ∀ (T r : ℝ), 0 < T → 0 < r →
+      ∀ (T r : ℝ), 0 < r →
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
         let Kh : ℕ → ObservedHistory.{u} := fun k =>
           ((F.tower.history (ind k)).rescale (c k) (hc k)).toHistory
@@ -429,7 +429,7 @@ theorem hderivLStar_of_anchor_threeCase {P : OrientedThreeStage.{u}} {g : P.Metr
                 |derivWithin (fun w' => ((Kh k).event (i k)).incoming.flow.scalar w' z)
                     (Iic v') v'| ≤
                   Ctime * ((Kh k).event (i k)).incoming.flow.scalar v' z ^ 2 := by
-  intro T r hT hr ind c hc Kh Tn pT hTc aSeed haT hclock hone hsm seedTrace σ y R hsT has L hRdef
+  intro T r hr ind c hc Kh Tn pT hTc aSeed haT hclock hone hsm seedTrace σ y R hsT has L hRdef
     hRpos hRr hL hsel hgood haS hTnS hroom hradii i hi
   have hma := hmargin ind c hc Tn pT hTc aSeed haT hclock hone hsm seedTrace σ y R hsT has L hRdef
     hRpos hRr hL hsel hgood haS hTnS hroom hradii i hi

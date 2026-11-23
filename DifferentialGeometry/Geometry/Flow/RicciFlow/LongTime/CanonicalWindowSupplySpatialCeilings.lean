@@ -31,19 +31,12 @@ namespace ObservedHistory
 open DifferentialGeometry.RicciFlow.LongTime (coarseSpatialWitnessCeiling one_le_coarseSpatialWitnessCeiling coarseCanonicalConstant_le_coarseSpatialWitnessCeiling)
 
 theorem eventually_exists_canonical_cutoff_records_of_sameConstructionRetentionSupply_and_spatialWitnessCeiling (P : OrientedThreeStage.{u}) (g : P.Metric)
-    (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ) :
+    (_εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ) :
       ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, LongTime.FineOf.{u} Γf Γ →
-      Γ.epsilon ≤ εStrong.{u} → Γ.epsilon ≤ LongTime.epsW.{u} →
       ∀ (Cdist : ℝ≥0) (εReserve : ℝ)
         (T : LongTime.BlockTower pB Γf P g Cdist 1 (LongTime.capWindowRadius + 1) εReserve),
-      (∀ j, LongTime.BudgetCertificate pB.recenterConstant Γf.Ctime j
-        (T.block j) (T.lookahead j) (T.request j)) →
       LongTime.SameConstructionRetentionSupplyPlus T →
-      ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
-      (∀ t : ℝ, 0 ≤ t → q.delta t = (LongTime.chainDiagonal T.toChain).delta t ∧
-        q.neckRadius t = (LongTime.chainDiagonal T.toChain).neckRadius t) →
-      pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
-      2 ≤ pB.modelOrder →
+      ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (_q : CutoffParameters), F.tower = T.toChain.tower →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
       C1 = LongTime.firstClosedTermCeiling.{u} LongTime.extendedFirstCeilingTerm.{u} Γ →
       C2 = LongTime.secondClosedTermCeiling.{u} LongTime.extendedSecondCeilingTerm.{u} Γ →
@@ -101,7 +94,7 @@ theorem eventually_exists_canonical_cutoff_records_of_sameConstructionRetentionS
           (∀ (e : Fin (Kh k).eventCount) (he : T₀ ≤ (Kh k).time e.succ) b,
             (σ k : ℝ) - 2 / R k < (Kh k).time e.succ → e.succ ≤ (i k).castSucc →
             max 6 (8 * Q) < ((recs e he).static b).neck.scale) := by
-  intro pB Γ Γf hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord ε C1 C2 Ctime
+  intro pB Γ Γf hfine Cdist εReserve T hS F q hF ε C1 C2 Ctime
     hε hC1 hC2 hCt ind c hc Kh Tn pT hTc aSeed haT hclock hone hsm seedTrace σ y R hsT has L hRdef
     hRpos hRr hL hsel hgood haS hTnS hroom hradii i hi
   subst hε hC1 hC2 hCt
@@ -322,11 +315,11 @@ theorem scalar_derivative_le_of_sameConstructionRetentionSupply_and_spatialWitne
     exact zero_le_one.trans (DifferentialGeometry.RicciFlow.LongTime.one_le_secondClosedTermCeiling _ Γ)
   obtain ⟨params, records, -⟩ :=
     DifferentialGeometry.RicciFlow.LongTime.exists_records_of_prepared_chain T.toChain F hF q hq
-  exact hderivLStar_of_anchor_threeCase (F := F) (C1 := C1) h4 hC2' records
+  exact fun T' r' _ hr' => hderivLStar_of_anchor_threeCase (F := F) (C1 := C1) h4 hC2' records
     (regularCrossing_seed_trace_edist_le_add_with_extended_ceiling P g εP6 hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord hε
       hC1 hC2 hCt)
-    (eventually_exists_canonical_cutoff_records_of_sameConstructionRetentionSupply_and_spatialWitnessCeiling P g εP6 hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord
-      hε hC1 hC2 hCt)
+    (eventually_exists_canonical_cutoff_records_of_sameConstructionRetentionSupply_and_spatialWitnessCeiling P g εP6 hfine Cdist εReserve T hS F q hF
+      hε hC1 hC2 hCt) T' r' hr'
 
 theorem scalarDifferential_le_of_sameConstructionRetentionSupply_and_spatialWitnessCeiling (P : OrientedThreeStage.{u}) (g : P.Metric)
     (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ)
@@ -409,8 +402,8 @@ theorem scalarDifferential_le_of_sameConstructionRetentionSupply_and_spatialWitn
     exact zero_le_one.trans (DifferentialGeometry.RicciFlow.LongTime.one_le_secondClosedTermCeiling _ Γ)
   obtain ⟨params, records, -⟩ :=
     DifferentialGeometry.RicciFlow.LongTime.exists_records_of_prepared_chain T.toChain F hF q hq
-  exact ⟨C2.toNNReal, hgradLStar_of_anchor (F := F) (C1 := C1) h4 hC2' records
+  exact ⟨C2.toNNReal, fun T' r' _ hr' => hgradLStar_of_anchor (F := F) (C1 := C1) h4 hC2' records
     (regularCrossing_seed_trace_edist_le_add_with_extended_ceiling P g εP6 hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord hε
-      hC1 hC2 hCt)⟩
+      hC1 hC2 hCt) T' r' hr'⟩
 end ObservedHistory
 end DifferentialGeometry.RicciFlow.Surgery.Topology

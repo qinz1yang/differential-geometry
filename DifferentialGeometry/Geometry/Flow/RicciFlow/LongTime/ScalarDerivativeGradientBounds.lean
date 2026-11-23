@@ -325,11 +325,11 @@ theorem hderivLStar_slot_full (P : OrientedThreeStage.{u}) (g : P.Metric)
     exact zero_le_one.trans (DifferentialGeometry.RicciFlow.LongTime.one_le_secondClosedTermCeiling _ Γ)
   obtain ⟨params, records, -⟩ :=
     DifferentialGeometry.RicciFlow.LongTime.exists_records_of_prepared_chain T.toChain F hF q hq
-  exact hderivLStar_of_anchor_threeCase (F := F) (C1 := C1) h4 hC2' records
+  exact fun T' r' _ hr' => hderivLStar_of_anchor_threeCase (F := F) (C1 := C1) h4 hC2' records
     (hmargin_slot P g εP6 hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord hε
       hC1 hC2 hCt)
     (hsupply_of_scrs P g εP6 hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord
-      hε hC1 hC2 hCt)
+      hε hC1 hC2 hCt) T' r' hr'
 
 theorem hgradLStar_slot_full (P : OrientedThreeStage.{u}) (g : P.Metric)
     (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ)
@@ -412,9 +412,9 @@ theorem hgradLStar_slot_full (P : OrientedThreeStage.{u}) (g : P.Metric)
     exact zero_le_one.trans (DifferentialGeometry.RicciFlow.LongTime.one_le_secondClosedTermCeiling _ Γ)
   obtain ⟨params, records, -⟩ :=
     DifferentialGeometry.RicciFlow.LongTime.exists_records_of_prepared_chain T.toChain F hF q hq
-  exact ⟨C2.toNNReal, hgradLStar_of_anchor (F := F) (C1 := C1) h4 hC2' records
+  exact ⟨C2.toNNReal, fun T' r' _ hr' => hgradLStar_of_anchor (F := F) (C1 := C1) h4 hC2' records
     (hmargin_slot P g εP6 hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord hε
-      hC1 hC2 hCt)⟩
+      hC1 hC2 hCt) T' r' hr'⟩
 
 end ObservedHistory
 
