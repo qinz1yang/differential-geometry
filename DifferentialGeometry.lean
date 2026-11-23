@@ -3998,7 +3998,6 @@ public import DifferentialGeometry.Analysis.Schauder.Cutoff.Elliptic.Existence
 public import DifferentialGeometry.Analysis.Schauder.Cutoff.Elliptic.Laplacian
 public import DifferentialGeometry.Analysis.Schauder.Cutoff.Parabolic.Ball
 public import DifferentialGeometry.Analysis.Schauder.Cutoff.Parabolic.Basic
-public import DifferentialGeometry.Analysis.Schauder.Cutoff.Parabolic.JointSupport
 public import DifferentialGeometry.Analysis.Schauder.Cutoff.Product
 public import DifferentialGeometry.Analysis.Schauder.Elliptic.CompactEllipticity
 public import DifferentialGeometry.Analysis.Schauder.Elliptic.ConstantCoefficient.Estimate
