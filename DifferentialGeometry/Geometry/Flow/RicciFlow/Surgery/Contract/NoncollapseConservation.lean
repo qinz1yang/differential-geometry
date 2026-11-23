@@ -36,16 +36,11 @@ def surgeryRegion (S S' : SolutionOn (I := I) (M := M) D) : Set (Real × M) :=
     (S'.base.metric p.1).inner p.2 V W ≠ (S.base.metric p.1).inner p.2 V W}
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M] in
-theorem mem_surgeryRegion_iff (S S' : SolutionOn (I := I) (M := M) D) (p : Real × M) :
-    p ∈ surgeryRegion S S' ↔ ∃ V W : TangentSpace I p.2,
-      (S'.base.metric p.1).inner p.2 V W ≠ (S.base.metric p.1).inner p.2 V W :=
-  Iff.rfl
-
-omit [FiniteDimensional Real E] [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M] in
 theorem not_mem_surgeryRegion_iff (S S' : SolutionOn (I := I) (M := M) D) (p : Real × M) :
     p ∉ surgeryRegion S S' ↔ ∀ V W : TangentSpace I p.2,
       (S'.base.metric p.1).inner p.2 V W = (S.base.metric p.1).inner p.2 V W := by
-  rw [mem_surgeryRegion_iff]
+  rw [show p ∈ surgeryRegion S S' ↔ ∃ V W : TangentSpace I p.2,
+      (S'.base.metric p.1).inner p.2 V W ≠ (S.base.metric p.1).inner p.2 V W from Set.mem_ofPred]
   constructor
   · intro h V W
     by_contra hne
@@ -64,7 +59,8 @@ omit [FiniteDimensional Real E] [IsManifold I 1 M] [T2Space M] [SigmaCompactSpac
 theorem surgeryRegion_self (S : SolutionOn (I := I) (M := M) D) :
     surgeryRegion S S = ∅ := by
   ext p
-  rw [mem_surgeryRegion_iff]
+  rw [show p ∈ surgeryRegion S S ↔ ∃ V W : TangentSpace I p.2,
+      (S.base.metric p.1).inner p.2 V W ≠ (S.base.metric p.1).inner p.2 V W from Set.mem_ofPred]
   simp
 
 def surgeryRegionMissesParabolicBalls (S S' : SolutionOn (I := I) (M := M) D)
@@ -222,11 +218,6 @@ theorem OldData.noncollapsingBelowScale_iff (d : OldData)
     (S : SolutionOn (I := ThreeModel) (M := M) D) (rho : Real) :
     d.noncollapsingBelowScale S rho ↔ KappaNoncollapsedBelowScale S d.noncollapsing rho :=
   Iff.rfl
-
-theorem OldData.noncollapsingBelowScale_scale_pos (d : OldData)
-    (S : SolutionOn (I := ThreeModel) (M := M) D) {rho : Real}
-    (h : d.noncollapsingBelowScale S rho) : 0 < rho :=
-  h.1
 
 theorem OldData.noncollapsingBelowScale_of_surgeryRegionMisses (d : OldData)
     (S S' : SolutionOn (I := ThreeModel) (M := M) D) (rho : Real)
