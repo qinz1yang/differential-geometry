@@ -5051,7 +5051,6 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.Bili
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.JetIntegral
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.Scalar
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.Tensor
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.CurvatureCoefficientField
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.LieCoefficientApplication
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.LieHigherOrderCoefficientField
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.LieMetricPerturbationPathSmoothness
