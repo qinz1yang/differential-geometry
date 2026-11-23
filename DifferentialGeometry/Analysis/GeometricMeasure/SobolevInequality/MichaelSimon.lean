@@ -25,8 +25,8 @@ noncomputable section
 
 variable {n ℓ : ℕ}
 
-private theorem truncation_superlevel_bound : ∀ (μ : Measure (EuclideanSpace ℝ (Fin (n + ℓ)))) (P : EuclideanSpace ℝ (Fin (n + ℓ)) → Grassmannian n (EuclideanSpace ℝ (Fin (n + ℓ)))) (U : Set (EuclideanSpace ℝ (Fin (n + ℓ)))) (H : EuclideanSpace ℝ (Fin (n + ℓ)) → EuclideanSpace ℝ (Fin (n + ℓ))) (h : EuclideanSpace ℝ (Fin (n + ℓ)) → ℝ) (γ : ℝ → ℝ) (C ε t : ℝ), IsFiniteMeasureOnCompacts μ → LocallyIntegrableOn H U μ → 0 ≤ C → (∀ g : EuclideanSpace ℝ (Fin (n + ℓ)) → ℝ, ContDiffOn ℝ 1 g U → HasCompactSupport g → tsupport g ⊆ U → (∀ x, 0 ≤ g x) → ∫ x in {x | 1 ≤ g x}, g x ∂μ ≤ C * (∫ x, g x ∂μ) ^ (n : ℝ)⁻¹ * ∫ x, (‖(P x).starProjection (gradient g x)‖ + g x * ‖H x‖) ∂μ) → ContDiff ℝ 1 h → HasCompactSupport h → tsupport h ⊆ U → (∀ x, 0 ≤ h x) → Integrable (fun x ↦ ‖(P x).starProjection (gradient h x)‖) μ → ContDiff ℝ 1 γ → Monotone γ → (∀ s, 0 ≤ γ s ∧ γ s ≤ 1) → (∀ s, s ≤ 0 → γ s = 0) → 0 < ε → (∀ s, ε ≤ s → γ s = 1) → 0 ≤ t → μ.real {x | t + ε < h x} ≤ C * (μ.real {x | t < h x}) ^ (n : ℝ)⁻¹ * ((∫ x, deriv γ (h x - t) * ‖(P x).starProjection (gradient h x)‖ ∂μ) + ∫ x in {x | t < h x}, ‖H x‖ ∂μ) := by
-  intro μ P U H h γ C ε t hfin hHloc hC hS hh hhc hhU hh0 hgrad hγ hγm hγ01 hγ0 hε hγ1 ht
+private theorem truncation_superlevel_bound : ∀ (μ : Measure (EuclideanSpace ℝ (Fin (n + ℓ)))) (P : EuclideanSpace ℝ (Fin (n + ℓ)) → Grassmannian n (EuclideanSpace ℝ (Fin (n + ℓ)))) (U : Set (EuclideanSpace ℝ (Fin (n + ℓ)))) (H : EuclideanSpace ℝ (Fin (n + ℓ)) → EuclideanSpace ℝ (Fin (n + ℓ))) (h : EuclideanSpace ℝ (Fin (n + ℓ)) → ℝ) (γ : ℝ → ℝ) (C ε t : ℝ), IsFiniteMeasureOnCompacts μ → LocallyIntegrableOn H U μ → 0 ≤ C → (∀ g : EuclideanSpace ℝ (Fin (n + ℓ)) → ℝ, ContDiffOn ℝ 1 g U → HasCompactSupport g → tsupport g ⊆ U → (∀ x, 0 ≤ g x) → ∫ x in {x | 1 ≤ g x}, g x ∂μ ≤ C * (∫ x, g x ∂μ) ^ (n : ℝ)⁻¹ * ∫ x, (‖(P x).starProjection (gradient g x)‖ + g x * ‖H x‖) ∂μ) → ContDiff ℝ 1 h → HasCompactSupport h → tsupport h ⊆ U → (∀ x, 0 ≤ h x) → Integrable (fun x ↦ ‖(P x).starProjection (gradient h x)‖) μ → ContDiff ℝ 1 γ → Monotone γ → (∀ s, 0 ≤ γ s ∧ γ s ≤ 1) → (∀ s, s ≤ 0 → γ s = 0) → (∀ s, ε ≤ s → γ s = 1) → 0 ≤ t → μ.real {x | t + ε < h x} ≤ C * (μ.real {x | t < h x}) ^ (n : ℝ)⁻¹ * ((∫ x, deriv γ (h x - t) * ‖(P x).starProjection (gradient h x)‖ ∂μ) + ∫ x in {x | t < h x}, ‖H x‖ ∂μ) := by
+  intro μ P U H h γ C ε t hfin hHloc hC hS hh hhc hhU hh0 hgrad hγ hγm hγ01 hγ0 hγ1 ht
   have hhd : Differentiable ℝ h := hh.differentiable one_ne_zero
   have hγd : Differentiable ℝ γ := hγ.differentiable one_ne_zero
   have hγ' : Continuous (deriv γ) := hγ.continuous_deriv le_rfl
@@ -957,7 +957,7 @@ private theorem of_superlevel_inequality : ∀ (μ : Measure (EuclideanSpace ℝ
     (fun x ↦ ‖H x‖) γ C ε hn hfin hC1.continuous hhc hh0 (fun _ ↦ norm_nonneg _) hgrad
     (fun _ ↦ norm_nonneg _) hHK hγC1 hγmono hγbd hγ0 hC hε fun t ht ↦
       truncation_superlevel_bound μ P U H h γ C ε t hfin hH hC hsup hC1 hhc
-        hhU hh0 hgrad hγC1 hγmono hγbd hγ0 hε hγ1 ht
+        hhU hh0 hgrad hγC1 hγmono hγbd hγ0 hγ1 ht
 
 namespace Varifold
 
