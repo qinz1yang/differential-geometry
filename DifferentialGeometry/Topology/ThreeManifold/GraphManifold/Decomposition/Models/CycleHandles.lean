@@ -19,10 +19,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
-abbrev CycleHandles.E2 := EuclideanSpace ℝ (Fin 2)
-abbrev CycleHandles.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev CycleHandles.S2 := sphere (0 : CycleHandles.E3) 1
-
 attribute [local instance] EuclideanSpace.instFactEqNatFinrankFin
 
 def cycleHandleInterval : Set ℝ := Ioo (-1 / 2) (3 / 2)
@@ -92,13 +88,13 @@ def cycleHandleReverse : ℝ ≃ₘ[ℝ] ℝ where
 def cycleHandleTime (b : Bool) : ℝ ≃ₘ[ℝ] ℝ :=
   if b then cycleHandleReverse else Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞
 
-def cycleHandleAngle (b : Bool) : PartialDiffeomorph (𝓡 2) (𝓡 2) CycleHandles.E2 CycleHandles.S2 ∞ :=
+def cycleHandleAngle (b : Bool) : PartialDiffeomorph (𝓡 2) (𝓡 2) (EuclideanSpace ℝ (Fin 2)) (sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ∞ :=
   (Handle.stereoChart northPole).symm.trans
     (if b then sphereAntipodalDiffeomorph.toPartialDiffeomorph else
-      (Diffeomorph.refl (𝓡 2) CycleHandles.S2 ∞).toPartialDiffeomorph)
+      (Diffeomorph.refl (𝓡 2) (sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ∞).toPartialDiffeomorph)
 
 def cycleHandleChart (b : Bool) : PartialDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3)
-    (CycleHandles.E2 × ℝ) (NoCuts.carrier standardThreeSphereLift.{0}).Carrier ∞ :=
+    ((EuclideanSpace ℝ (Fin 2)) × ℝ) (NoCuts.carrier standardThreeSphereLift.{0}).Carrier ∞ :=
   (((DifferentialGeometry.Topology.PartialDiffeomorph.prod (cycleHandleAngle b)
     ((cycleHandleTime b).toPartialDiffeomorph.trans cycleHandleRadiusPD)).trans
       (spherePolarChart (n := 2) southPole)).trans (cycleBallAmbient false))
@@ -143,7 +139,7 @@ theorem cycleHandleChart_source (b : Bool) :
       rwa [cycleHandleRadiusPD_source] at hh
     exact ⟨⟨⟨ha, hmem⟩, cycleHandleRadius_positive ht'⟩, mem_univ _⟩
 
-def cycleHandleInclusion : ClosedCell 2 × Icc (0 : ℝ) 1 → CycleHandles.E2 × ℝ :=
+def cycleHandleInclusion : ClosedCell 2 × Icc (0 : ℝ) 1 → (EuclideanSpace ℝ (Fin 2)) × ℝ :=
   Prod.map Subtype.val Subtype.val
 
 private theorem cycleHandleInclusion_smooth :
@@ -192,23 +188,23 @@ def cycleS3Handle (b : Bool) : EdgeHandle (NoCuts.carrier standardThreeSphereLif
     exact Prod.ext (Subtype.ext (congrArg Prod.fst h)) (Subtype.ext (congrArg Prod.snd h))
   interior := by intro x hx; exact BoundarylessManifold.isInteriorPoint
 
-private theorem cycleHandleAngle_apply (b : Bool) (x : CycleHandles.E2) :
+private theorem cycleHandleAngle_apply (b : Bool) (x : (EuclideanSpace ℝ (Fin 2))) :
     cycleHandleAngle b x =
       if b then -(Handle.stereoChart northPole).symm x else
         (Handle.stereoChart northPole).symm x := by
   cases b <;> rfl
 
-theorem cycleHandleChart_apply (b : Bool) (p : CycleHandles.E2 × ℝ) :
+theorem cycleHandleChart_apply (b : Bool) (p : (EuclideanSpace ℝ (Fin 2)) × ℝ) :
     cycleHandleChart b p = cycleBallAmbient false
       (cycleHandleRadius (if b then 1 - p.2 else p.2) •
-        ((cycleHandleAngle b p.1 : CycleHandles.S2) : CycleHandles.E3)) := by
+        ((cycleHandleAngle b p.1 : (sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) : (EuclideanSpace ℝ (Fin 3)))) := by
   change cycleBallAmbient false
-    (cycleHandleRadiusPD (cycleHandleTime b p.2) • (cycleHandleAngle b p.1 : CycleHandles.E3)) = _
+    (cycleHandleRadiusPD (cycleHandleTime b p.2) • (cycleHandleAngle b p.1 : (EuclideanSpace ℝ (Fin 3)))) = _
   rw [cycleHandleRadiusPD_apply]
   cases b <;> rfl
 
 private theorem cycleHandleAngle_negative (x : ClosedCell 2) :
-    ⟪((Handle.stereoChart northPole).symm x.val : CycleHandles.E3), (northPole : CycleHandles.E3)⟫_ℝ < 0 := by
+    ⟪((Handle.stereoChart northPole).symm x.val : (EuclideanSpace ℝ (Fin 3))), (northPole : (EuclideanSpace ℝ (Fin 3)))⟫_ℝ < 0 := by
   rw [Handle.inner_stereoChart_symm]
   apply div_neg_of_neg_of_pos
   · have hn := x.property
@@ -233,16 +229,16 @@ theorem cycleS3Handle_disjoint : Disjoint (range (cycleS3Handle false).map)
     cycleHandleRadius_positive (by constructor <;> linarith [q.2.property.1, q.2.property.2])
   have hdir := congrArg (sphereDirection southPole) he
   change sphereDirection southPole
-    (cycleHandleRadius (1 - q.2.val) • (cycleHandleAngle true q.1.val : CycleHandles.E3)) =
+    (cycleHandleRadius (1 - q.2.val) • (cycleHandleAngle true q.1.val : (EuclideanSpace ℝ (Fin 3)))) =
       sphereDirection southPole
-        (cycleHandleRadius p.2.val • (cycleHandleAngle false p.1.val : CycleHandles.E3)) at hdir
+        (cycleHandleRadius p.2.val • (cycleHandleAngle false p.1.val : (EuclideanSpace ℝ (Fin 3)))) at hdir
   rw [sphereDirection_pos_smul southPole (cycleHandleAngle true q.1.val) hq0,
     sphereDirection_pos_smul southPole (cycleHandleAngle false p.1.val) hp0] at hdir
   rw [cycleHandleAngle_apply, cycleHandleAngle_apply] at hdir
   simp only [Bool.false_eq_true, ↓reduceIte] at hdir
-  have hinner := congrArg (fun θ : CycleHandles.S2 => ⟪(θ : CycleHandles.E3), (northPole : CycleHandles.E3)⟫_ℝ) hdir
-  change ⟪-((Handle.stereoChart northPole).symm q.1.val : CycleHandles.E3), (northPole : CycleHandles.E3)⟫_ℝ =
-    ⟪((Handle.stereoChart northPole).symm p.1.val : CycleHandles.E3), (northPole : CycleHandles.E3)⟫_ℝ at hinner
+  have hinner := congrArg (fun θ : (sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) => ⟪(θ : (EuclideanSpace ℝ (Fin 3))), (northPole : (EuclideanSpace ℝ (Fin 3)))⟫_ℝ) hdir
+  change ⟪-((Handle.stereoChart northPole).symm q.1.val : (EuclideanSpace ℝ (Fin 3))), (northPole : (EuclideanSpace ℝ (Fin 3)))⟫_ℝ =
+    ⟪((Handle.stereoChart northPole).symm p.1.val : (EuclideanSpace ℝ (Fin 3))), (northPole : (EuclideanSpace ℝ (Fin 3)))⟫_ℝ at hinner
   rw [inner_neg_left] at hinner
   linarith [cycleHandleAngle_negative p.1, cycleHandleAngle_negative q.1]
 
