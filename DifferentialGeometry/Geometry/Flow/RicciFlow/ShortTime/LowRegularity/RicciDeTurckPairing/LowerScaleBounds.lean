@@ -535,11 +535,6 @@ theorem tensorHsInclusion_ccTensorToHs_two_three
   funext i
   simp only [tensorHsInclusion_coeff_apply, ccTensorToHs_coeff]
 
-theorem sqrt_mul_sq_of_nonneg
-    (q d : ℝ) (hq : 0 ≤ q) (hd : 0 ≤ d) :
-    Real.sqrt (q * d ^ 2) = Real.sqrt q * d := by
-  rw [Real.sqrt_mul hq, Real.sqrt_sq hd]
-
 end RicciDeTurckPairing
 end DifferentialGeometry.RicciFlow.IntrinsicSpectral
 end
@@ -848,7 +843,7 @@ theorem exists_radialLowerScaleActionCoefficients_lipschitz_on_hs_three_ball
   have hsqrt : Real.sqrt ((F0 * D) ^ 2 + (F1 * D) ^ 2) =
       Real.sqrt E0 * D := by
     rw [hquad]
-    exact sqrt_mul_sq_of_nonneg E0 D hE0 hD
+    rw [Real.sqrt_mul hE0, Real.sqrt_sq hD]
   constructor
   · calc
       ‖AT.firstOrderActionThirdToSecondOrder (I := I) (M := M) - AU.firstOrderActionThirdToSecondOrder (I := I) (M := M)‖ ≤

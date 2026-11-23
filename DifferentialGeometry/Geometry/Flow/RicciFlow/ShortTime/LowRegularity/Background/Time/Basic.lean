@@ -479,7 +479,7 @@ theorem radialFirstOrderActionBackground_pairing_bound
               (Z0 R₂ A₃ * D₂ + Z1 A₃ * D) ^ 2)) =
         Real.sqrt E0 * D := by
     rw [hquad]
-    exact RicciDeTurckPairing.sqrt_mul_sq_of_nonneg E0 D hE0 hD
+    rw [Real.sqrt_mul hE0, Real.sqrt_sq hD]
   have hlin :
       O0 * D₃ + O1 * D + O1 * A₃ * D = E1 * D := by
     simp only [D₃, E1]
@@ -727,7 +727,7 @@ theorem radialFirstOrderActionThirdToSecondOrder_self
             (O0 * D₃ + O1 * D + O1 * A₃ * D) ^ 2) =
         Real.sqrt E0 * D := by
     rw [hquad]
-    exact RicciDeTurckPairing.sqrt_mul_sq_of_nonneg E0 D hE0 hD
+    rw [Real.sqrt_mul hE0, Real.sqrt_sq hD]
   calc
     ‖(lowCoreActionCoefficientsBackground (I := I) (M := M)
           g g hρ.le hδ0 hδ_le hreal T).firstOrderActionThirdToSecondOrder (I := I) (M := M) -
@@ -980,7 +980,7 @@ theorem radialFirstOrderActionThirdToSecondOrderBackground_pairing_bound
             (O0 * D3r + O1 * D + O1 * A3 * D) ^ 2) =
         Real.sqrt E0 * D := by
     rw [hquad]
-    exact RicciDeTurckPairing.sqrt_mul_sq_of_nonneg E0 D hE0 hD
+    rw [Real.sqrt_mul hE0, Real.sqrt_sq hD]
   calc
     ‖(lowCoreActionCoefficientsBackground (I := I) (M := M)
           g gB hρ.le hδ0 hδ_le hreal T).firstOrderActionThirdToSecondOrder (I := I) (M := M) -
