@@ -12940,7 +12940,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KernelEvent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KernelTruncation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LapRJet
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeCapCrossing
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeCapCrossingRecord
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeCapNonResurgeryCountBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeCapNonResurgerySupremumBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeReserveTestVolume
@@ -13340,8 +13339,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PBase
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PBaseAccuracy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PBaseCollar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PBaseWindow
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PairDistanceWindow
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PairFirstExit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicCurvatureControlledBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicRescale
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicRescaling
