@@ -195,13 +195,6 @@ section FintypeNorm
 
 variable [Fintype Idx]
 
-theorem norm_componentVec3
-    (A : Idx -> Idx -> Idx -> Real) :
-    ‖componentVec3 A‖ = Real.sqrt (DifferentialGeometry.Geometry.Connection.componentL2Sq3 A) := by
-  rw [EuclideanSpace.norm_eq]
-  simp [componentVec3, DifferentialGeometry.Geometry.Connection.componentL2Sq3, Real.norm_eq_abs,
-    sq_abs]
-
 end FintypeNorm
 
 theorem hasDerivAt_componentVec3
@@ -301,13 +294,13 @@ theorem componentL2_le_initial_add_within
       forall s : Real, s ∈ Set.uIcc a b ->
         ‖componentVec3 (A' s)‖ <= L := by
     intro s hs
-    simpa [norm_componentVec3] using hbound s hs
+    simpa [EuclideanSpace.norm_eq, componentVec3, DifferentialGeometry.Geometry.Connection.componentL2Sq3, Real.norm_eq_abs, sq_abs] using hbound s hs
   have h :=
     norm_le_initial_add_derivWithin_bound
       (fun s : Real => componentVec3 (A s))
       (fun s : Real => componentVec3 (A' s))
       (a := a) (b := b) (L := L) hvecDeriv hvecBound
-  simpa [norm_componentVec3] using h
+  simpa [EuclideanSpace.norm_eq, componentVec3, DifferentialGeometry.Geometry.Connection.componentL2Sq3, Real.norm_eq_abs, sq_abs] using h
 
 theorem componentL2_le_initial_add
     (A A' : Real -> Idx -> Idx -> Idx -> Real) {a b L : Real}
