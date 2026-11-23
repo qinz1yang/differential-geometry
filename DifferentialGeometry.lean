@@ -2119,7 +2119,6 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphRemaind
 public import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphRescaledCoverage
 public import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphStationarity
 public import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphTruncation
-public import DifferentialGeometry.Analysis.InnerProductSpace.NormalProjectionSpan
 public import DifferentialGeometry.Analysis.InnerProductSpace.NormalSpectralSection
 public import DifferentialGeometry.Analysis.InnerProductSpace.NormalizationStability
 public import DifferentialGeometry.Analysis.InnerProductSpace.OneAddInner
@@ -2762,7 +2761,6 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.Conorm
 public import DifferentialGeometry.Analysis.LinearAlgebra.CoprodRange
 public import DifferentialGeometry.Analysis.LinearAlgebra.Determinant
 public import DifferentialGeometry.Analysis.LinearAlgebra.Determinant.Prod
-public import DifferentialGeometry.Analysis.LinearAlgebra.Dimension.FiniteSup
 public import DifferentialGeometry.Analysis.LinearAlgebra.EigenpairTransport
 public import DifferentialGeometry.Analysis.LinearAlgebra.Eigenspace.FixedSubspace
 public import DifferentialGeometry.Analysis.LinearAlgebra.EuclideanDeck
