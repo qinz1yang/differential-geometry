@@ -94,11 +94,6 @@ private abbrev carrier (f : C_c(M, ℝ)) (i : M) : Set M :=
 private abbrev chartImage (f : C_c(M, ℝ)) (i : M) : Set E :=
   extChartAt I i '' carrier (I := I) f i
 
-private theorem carrier_compact (f : C_c(M, ℝ)) (i : M) :
-    IsCompact (carrier (I := I) f i) :=
-  f.hasCompactSupport.of_isClosed_subset
-    ((isClosed_tsupport _).inter (isClosed_tsupport _)) inter_subset_right
-
 private theorem carrier_subset_source (f : C_c(M, ℝ)) (i : M) :
     carrier (I := I) f i ⊆ (extChartAt I i).source := by
   intro y hy
@@ -107,7 +102,8 @@ private theorem carrier_subset_source (f : C_c(M, ℝ)) (i : M) :
 
 private theorem chartImage_compact (f : C_c(M, ℝ)) (i : M) :
     IsCompact (chartImage (I := I) f i) :=
-  (carrier_compact f i).image_of_continuousOn
+  (f.hasCompactSupport.of_isClosed_subset
+    ((isClosed_tsupport _).inter (isClosed_tsupport _)) inter_subset_right).image_of_continuousOn
     ((continuousOn_extChartAt i).mono (carrier_subset_source f i))
 
 private theorem chartImage_subset_target (f : C_c(M, ℝ)) (i : M) :
