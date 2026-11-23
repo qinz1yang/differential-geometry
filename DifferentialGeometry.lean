@@ -10636,7 +10636,6 @@ public import DifferentialGeometry.Geometry.Fibration.FullMarkerContributors
 public import DifferentialGeometry.Geometry.Fibration.GenericLaterTransport
 public import DifferentialGeometry.Geometry.Fibration.GenericLaterTransportApplications
 public import DifferentialGeometry.Geometry.Fibration.GenericMarkedPatchChart
-public import DifferentialGeometry.Geometry.Fibration.GenericMarkedPatchChart.Defs
 public import DifferentialGeometry.Geometry.Fibration.GenericMarkedPatchChartApplications
 public import DifferentialGeometry.Geometry.Fibration.GlobalBlockMap
 public import DifferentialGeometry.Geometry.Fibration.GlobalDerivative
