@@ -53,11 +53,6 @@ private theorem hasDerivAt_ratio_line (a b : V) {ε : ℝ} (h : a + ε • b ≠
   rw [real_inner_self_eq_norm_sq]
   field_simp
 
-private theorem hasDerivAt_rho_line {ρ : V → ℝ} {p x : V} {ε : ℝ}
-    (h : DifferentiableAt ℝ ρ (p + ε • x)) :
-    HasDerivAt (fun t : ℝ => ρ (p + t • x)) (fderiv ℝ ρ (p + ε • x) x) ε :=
-  h.hasFDerivAt.comp_hasDerivAt ε (hasDerivAt_line p x ε)
-
 private theorem hasDerivAt_drho_line {ρ : V → ℝ} {p x : V} {ε : ℝ}
     (h : DifferentiableAt ℝ (fderiv ℝ ρ) (p + ε • x)) :
     HasDerivAt (fun t : ℝ => fderiv ℝ ρ (p + t • x) x)
@@ -80,7 +75,7 @@ private def weightedLengthSecondVariation (ρ : V → ℝ) (p x a b : V) (ε : �
 private theorem hasDerivAt_weightedLengthIntegrand {ρ : V → ℝ} {p x a b : V} {ε : ℝ}
     (hρ : DifferentiableAt ℝ ρ (p + ε • x)) (h : a + ε • b ≠ 0) :
     HasDerivAt (weightedLengthIntegrand ρ p x a b) (weightedLengthFirstVariation ρ p x a b ε) ε :=
-  (hasDerivAt_rho_line hρ).mul (hasDerivAt_norm_line a b h)
+  (hρ.hasFDerivAt.comp_hasDerivAt ε (hasDerivAt_line p x ε)).mul (hasDerivAt_norm_line a b h)
     |>.congr_deriv (by simp only [weightedLengthFirstVariation])
 
 private theorem hasDerivAt_weightedLengthFirstVariation {ρ : V → ℝ} {p x a b : V} {ε : ℝ}
@@ -88,7 +83,7 @@ private theorem hasDerivAt_weightedLengthFirstVariation {ρ : V → ℝ} {p x a 
     (hρ' : DifferentiableAt ℝ (fderiv ℝ ρ) (p + ε • x)) (h : a + ε • b ≠ 0) :
     HasDerivAt (weightedLengthFirstVariation ρ p x a b) (weightedLengthSecondVariation ρ p x a b ε) ε :=
   (((hasDerivAt_drho_line hρ').mul (hasDerivAt_norm_line a b h)).add
-    ((hasDerivAt_rho_line hρ).mul (hasDerivAt_ratio_line a b h)))
+    ((hρ.hasFDerivAt.comp_hasDerivAt ε (hasDerivAt_line p x ε)).mul (hasDerivAt_ratio_line a b h)))
     |>.congr_deriv (by simp only [weightedLengthSecondVariation]; ring)
 
 open DifferentialGeometry.Analysis
