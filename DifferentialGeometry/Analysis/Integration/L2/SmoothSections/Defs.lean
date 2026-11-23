@@ -323,20 +323,12 @@ def toFunAddHom {g : SmoothRiemannianMetric I M} {r s : ℕ} :
   map_zero' := SmoothCcTensor.toFun_zero
   map_add' := SmoothCcTensor.toFun_add
 
-lemma toSection_sum {g : SmoothRiemannianMetric I M} {r s : ℕ}
-    {ι : Type*} (t : Finset ι) (F : ι → SmoothCcTensor g r s) :
-    (∑ i ∈ t, F i).toSection = ∑ i ∈ t, (F i).toSection :=
-  map_sum (SmoothCcTensor.toSectionAddHom (I := I) (M := M) (g := g) (r := r) (s := s)) F t
-
-lemma toFun_sum {g : SmoothRiemannianMetric I M} {r s : ℕ}
-    {ι : Type*} (t : Finset ι) (F : ι → SmoothCcTensor g r s) :
-    (∑ i ∈ t, F i).toFun = ∑ i ∈ t, (F i).toFun :=
-  map_sum (SmoothCcTensor.toFunAddHom (I := I) (M := M) (g := g) (r := r) (s := s)) F t
-
 lemma toSection_sum_apply {g : SmoothRiemannianMetric I M} {r s : ℕ}
     {ι : Type*} (t : Finset ι) (F : ι → SmoothCcTensor g r s) (x : M) :
     (∑ i ∈ t, F i).toSection x = ∑ i ∈ t, (F i).toSection x := by
-  rw [toSection_sum]
+  have hsum : (∑ i ∈ t, F i).toSection = ∑ i ∈ t, (F i).toSection :=
+    map_sum (SmoothCcTensor.toSectionAddHom (I := I) (M := M) (g := g) (r := r) (s := s)) F t
+  rw [hsum]
   have hcoe : (⇑(∑ i ∈ t, (F i).toSection) :
         Π x : M, TensorRSSpace r s I x) =
       ∑ i ∈ t, (⇑((F i).toSection) : Π x : M, TensorRSSpace r s I x) :=
