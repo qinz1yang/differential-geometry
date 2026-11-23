@@ -8300,7 +8300,6 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierCur
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierCurvatureApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierEuler
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierFlow
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierFlowApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulFlag
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulPlaneCylinder
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulStrictOutward
