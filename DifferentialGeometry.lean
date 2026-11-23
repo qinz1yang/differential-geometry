@@ -13276,7 +13276,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNeckFu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNeckTrace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNeckTracedRegion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongStep
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongSupplyPack
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongSupplyPackMain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongUniformClassDeep
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongUniformCore
