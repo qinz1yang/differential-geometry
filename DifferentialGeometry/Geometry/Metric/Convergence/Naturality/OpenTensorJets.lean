@@ -21,13 +21,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-private local instance openTensorJetsC2 : IsManifold I 2 M :=
-  IsManifold.of_le (n := ∞) (by decide)
-private local instance openTensorJetsRestrictedC1 (U : TopologicalSpace.Opens M) : IsManifold I 1 U :=
-  IsManifold.of_le (n := ∞) (by decide)
-private local instance openTensorJetsRestrictedC2 (U : TopologicalSpace.Opens M) : IsManifold I 2 U :=
-  IsManifold.of_le (n := ∞) (by decide)
-
 omit [CompleteSpace E] [T2Space M] in
 theorem restrictOpenTensor02Field_apply (U : TopologicalSpace.Opens M)
     (A : Tensor0SField (I := I) (M := M) (n := ∞) 2) (x : U)

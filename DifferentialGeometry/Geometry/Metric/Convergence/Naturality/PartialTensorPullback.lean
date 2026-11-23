@@ -30,9 +30,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N] [T2Space N]
 
-private local instance partialTensorSourceC1 : IsManifold J 1 N :=
-  IsManifold.of_le (n := ∞) (by decide)
-
 omit [CompleteSpace F] [T2Space M] in
 theorem exists_partial_pullback_tensor_time_tower
     (Phi : PartialDiffeomorph J I N M ∞)

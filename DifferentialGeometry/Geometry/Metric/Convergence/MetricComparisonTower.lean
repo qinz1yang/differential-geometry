@@ -78,9 +78,6 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance comparisonCompositionMidC1 : IsManifold ThreeSpaceModel 1 P :=
-  IsManifold.of_le (n := ∞) (by decide)
-
 structure MetricTransportedErrorTower {k : ℝ → SmoothRiemannianMetric ThreeSpaceModel P}
     {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M} {F : P → M} {V : Set P} {times' : Set ℝ}
     {order' : ℕ} {eps : ℝ} (c : MetricComparisonOn k g F V times' order' eps)

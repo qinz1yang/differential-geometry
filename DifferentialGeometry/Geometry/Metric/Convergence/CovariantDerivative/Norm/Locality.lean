@@ -21,13 +21,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M]
 
-private local instance tensorLocalityC2 : IsManifold I 2 M :=
-  IsManifold.of_le (n := ∞) (by decide)
-private local instance tensorLocalityRestrictedC1 (U : TopologicalSpace.Opens M) :
-    IsManifold I 1 U := IsManifold.of_le (n := ∞) (by decide)
-private local instance tensorLocalityRestrictedC2 (U : TopologicalSpace.Opens M) :
-    IsManifold I 2 U := IsManifold.of_le (n := ∞) (by decide)
-
 theorem tensor02CovDerivNormWith_eq_of_eventuallyEq
     (gcov gnorm : SmoothRiemannianMetric I M)
     (A B : Tensor0SField (I := I) (M := M) (n := ∞) 2) (a : ℕ) (x : M)

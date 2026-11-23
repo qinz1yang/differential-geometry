@@ -23,9 +23,6 @@ universe u v
 variable {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N] [PreconnectedSpace N]
 
-private local instance comparisonDistanceC1 : IsManifold Topology.Manifold.ThreeSpaceModel 1 N :=
-  IsManifold.of_le (n := ∞) (by decide)
-
 theorem eventually_metricDistance_bounds_on_compact_of_comparisons
     {ι : Type*} {l : Filter ι} {M : ι → Type v}
     [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace ThreeSpace (M i)]
@@ -100,9 +97,6 @@ universe u v
 
 variable {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N] [PreconnectedSpace N]
-
-private local instance inverseComparisonC1 : IsManifold Topology.Manifold.ThreeSpaceModel 1 N :=
-  IsManifold.of_le (n := ∞) (by decide)
 
 theorem tendsto_metricDistance_sub_of_comparisons
     {ι : Type*} {l : Filter ι} {M : ι → Type v}

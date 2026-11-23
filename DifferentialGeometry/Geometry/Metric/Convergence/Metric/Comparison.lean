@@ -45,10 +45,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space N] [SigmaCompactSpace N]
   [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
 
-private local instance staticComparisonOne {P : Type*} [TopologicalSpace P]
-    [ChartedSpace H P] [IsManifold I ∞ P] : IsManifold I 1 P :=
-  IsManifold.of_le (n := ∞) (by decide)
-
 theorem exists_metricComparisonOn_of_pullback_close
     (h : SmoothRiemannianMetric I N) (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M)
     (F : N → M) (U : TopologicalSpace.Opens N)

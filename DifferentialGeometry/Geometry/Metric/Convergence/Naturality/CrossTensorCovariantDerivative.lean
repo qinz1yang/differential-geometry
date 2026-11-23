@@ -26,11 +26,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-private local instance tensorJetSlotsC1 : IsManifold I 1 M :=
-  IsManifold.of_le (n := ∞) (by decide)
-private local instance tensorJetSlotsC2 : IsManifold I 2 M :=
-  IsManifold.of_le (n := ∞) (by decide)
-
 private theorem tensorJet_succ_smooth_slots
     (g : SmoothRiemannianMetric I M) (A : Tensor0SField (I := I) (M := M) (n := ∞) 2)
     (a : ℕ) (X : ContMDiffSection I E ∞ (TangentSpace I : M → Type _))
@@ -54,13 +49,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N] [T2Space N]
-
-private local instance tensorJetSourceC1 : IsManifold I 1 M :=
-  IsManifold.of_le (n := ∞) (by decide)
-private local instance tensorJetSourceC2 : IsManifold I 2 M :=
-  IsManifold.of_le (n := ∞) (by decide)
-private local instance tensorJetTargetC2 : IsManifold J 2 N :=
-  IsManifold.of_le (n := ∞) (by decide)
 
 theorem covDerivOfField_pullbackCross
     (g : SmoothRiemannianMetric J N) (Phi : M ≃ₘ⟮I, J⟯ N)

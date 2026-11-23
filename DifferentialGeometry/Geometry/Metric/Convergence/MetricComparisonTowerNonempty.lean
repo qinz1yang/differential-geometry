@@ -32,11 +32,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance partialErrorSourceC1 : IsManifold J 1 N :=
-  IsManifold.of_le (n := ∞) (by decide)
-private local instance partialErrorTargetC1 : IsManifold Topology.Manifold.ThreeSpaceModel 1 P :=
-  IsManifold.of_le (n := ∞) (by decide)
-
 omit [T2Space M] [SigmaCompactSpace M] in
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem MetricTransportedErrorTower.nonempty_of_partial_pullback

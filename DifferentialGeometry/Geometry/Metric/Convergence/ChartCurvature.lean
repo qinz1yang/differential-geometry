@@ -29,9 +29,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance chartCurvatureC2 : IsManifold I 2 M :=
-  IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
-
 def chartTensorComponent {r : ℕ}
     (A : Tensor0SField (I := I) (M := M) (n := ∞) r) (p : M) :
     E → (Fin r → CoordinateIdx (𝕜 := ℝ) E) → ℝ :=

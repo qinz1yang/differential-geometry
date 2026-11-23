@@ -26,9 +26,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N] [T2Space N]
 
-private local instance tensorPullbackSourceC1 : IsManifold I 1 M :=
-  IsManifold.of_le (n := ∞) (by decide)
-
 def crossTensorPullbackValue (Phi : M ≃ₘ⟮I, J⟯ N) (x : M)
     (A : Tensor0SSpace 2 J (Phi x)) : Tensor0SSpace 2 I x :=
   Tensor0SSpace.ofModel (I := I) (x := x)
