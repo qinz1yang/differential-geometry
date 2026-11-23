@@ -3975,7 +3975,6 @@ public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.GaussianDensi
 public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.GaussianIntegrability
 public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.GradientIntegralLinearity
 public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.GradientResidual
-public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.IntegralLinearity
 public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.LipschitzTests
 public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.LocalInequality
 public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.MatrixDrift
