@@ -15552,7 +15552,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ReducedVolumeMonotonicity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ReducedVolumeSetLower
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.RegDomainLimit
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.RicciActionExpression
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.RicciTimeBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.RicciUpperReaction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ScalarHarnack
