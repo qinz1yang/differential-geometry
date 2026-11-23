@@ -10487,7 +10487,6 @@ public import DifferentialGeometry.Geometry.Fibration.ReplacementIndexApplicatio
 public import DifferentialGeometry.Geometry.Fibration.RetainedMarkerCloud
 public import DifferentialGeometry.Geometry.Fibration.SegmentLocalization
 public import DifferentialGeometry.Geometry.Fibration.SelectionMeanBounds
-public import DifferentialGeometry.Geometry.Fibration.SelectionProjectionRegularity
 public import DifferentialGeometry.Geometry.Fibration.SlimCloud
 public import DifferentialGeometry.Geometry.Fibration.SlimComparisonList
 public import DifferentialGeometry.Geometry.Fibration.SlimConstantComparison
