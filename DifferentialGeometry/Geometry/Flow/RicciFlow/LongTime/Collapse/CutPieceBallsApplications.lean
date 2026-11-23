@@ -1,6 +1,11 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.CutPieceBallsCurvature
+public import DifferentialGeometry.Geometry.Collapse.CutPieceBallsImage
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Balls
+public import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormCompatibility
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.LocalPullback
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
+public import DifferentialGeometry.Analysis.Order.ENNRealTruncatedSup
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutGeometry
 
 @[expose] public section

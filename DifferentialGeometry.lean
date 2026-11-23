@@ -6559,7 +6559,6 @@ public import DifferentialGeometry.Geometry.Collapse.CutChoiceBaseOpens
 public import DifferentialGeometry.Geometry.Collapse.CutChoiceErrorBound
 public import DifferentialGeometry.Geometry.Collapse.CutMetricTransport
 public import DifferentialGeometry.Geometry.Collapse.CutPieceBalls
-public import DifferentialGeometry.Geometry.Collapse.CutPieceBallsCurvature
 public import DifferentialGeometry.Geometry.Collapse.CutPieceBallsImage
 public import DifferentialGeometry.Geometry.Collapse.DihedralLocalChartFamily
 public import DifferentialGeometry.Geometry.Collapse.DihedralZeroSublevelSelectedSmoothCore
