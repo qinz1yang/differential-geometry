@@ -51,10 +51,6 @@ private abbrev Triple (r s : ℕ) :=
     (Fin r → Fin (Module.finrank ℝ E)) ×
     (Fin s → Fin (Module.finrank ℝ E))
 
-private noncomputable def tripleFinset (r s : ℕ) :
-    Finset (Triple (I := I) (M := M) r s) :=
-  Finset.univ
-
 private lemma single_triple_extraction
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (α : M)
@@ -190,12 +186,12 @@ theorem tensorChartComponent_rellich_extraction_of_uniform_bound
   classical
   obtain ⟨φ, hφ, hP⟩ :=
     diagonal_extraction (I := I) (M := M) g r s (S := S) (R := R)
-      (tripleFinset (I := I) (M := M) r s)
+      ((Finset.univ : Finset (Triple (I := I) (M := M) r s)))
       (fun t _ n => hu_bdd t.1.1 t.2.1 t.2.2 n)
   refine ⟨φ, hφ, ?_⟩
   intro α hα Idx Jdx
   have hmem : (⟨⟨α, hα⟩, Idx, Jdx⟩ : Triple (I := I) (M := M) r s) ∈
-      tripleFinset (I := I) (M := M) r s :=
+      (Finset.univ : Finset (Triple (I := I) (M := M) r s)) :=
     Finset.mem_univ _
   rcases hP ⟨⟨α, hα⟩, Idx, Jdx⟩ hmem with ⟨u_lim, hu_lim_memLp, h_tendsto⟩
   exact ⟨u_lim, hu_lim_memLp, h_tendsto⟩
@@ -226,12 +222,12 @@ theorem tensorChartComponent_rellich_extraction_restricted
   classical
   obtain ⟨φ, hφ, hP⟩ :=
     diagonal_extraction (I := I) (M := M) g r s (S := S) (R := R)
-      (tripleFinset (I := I) (M := M) r s)
+      ((Finset.univ : Finset (Triple (I := I) (M := M) r s)))
       (fun t _ n => hu_bdd t.1.1 t.1.2 t.2.1 t.2.2 n)
   refine ⟨φ, hφ, ?_⟩
   intro α hα Idx Jdx
   have hmem : (⟨⟨α, hα⟩, Idx, Jdx⟩ : Triple (I := I) (M := M) r s) ∈
-      tripleFinset (I := I) (M := M) r s :=
+      (Finset.univ : Finset (Triple (I := I) (M := M) r s)) :=
     Finset.mem_univ _
   rcases hP ⟨⟨α, hα⟩, Idx, Jdx⟩ hmem with ⟨u_lim, hu_lim_memLp, h_tendsto⟩
   exact ⟨u_lim, hu_lim_memLp, h_tendsto⟩
