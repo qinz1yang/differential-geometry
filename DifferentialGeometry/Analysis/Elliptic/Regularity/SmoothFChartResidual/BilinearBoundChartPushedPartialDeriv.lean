@@ -168,7 +168,6 @@ private lemma partialDerivOnEuclid_eq_fderiv_chartPushedRaw_apply_single
     {α : M} (i : Fin (Module.finrank ℝ E))
     {u : M → ℝ}
     (hu_smooth : ContMDiff I 𝓘(ℝ, ℝ) ∞ u)
-    (_hu_support : tsupport u ⊆ (chartAt H α).source)
     {y : EuclN} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
     partialDerivOnEuclid (I := I) (M := M) α i u y =
       fderiv ℝ (chartPushedRaw (I := I) (M := M) α u) y
@@ -275,7 +274,7 @@ lemma partialDerivOnEuclid_ae_eq_chosenWeakPartial
         (fderiv ℝ Λ y) (EuclideanSpace.single i (1 : ℝ)) := fun y hy =>
     partialDerivOnEuclid_eq_fderiv_chartPushedRaw_apply_single
       (I := I) (M := M) (α := α) (i := i)
-      (u := u) hu_smooth hu_support hy
+      (u := u) hu_smooth hy
   have h_pointwise_ae : partialDerivOnEuclid (I := I) (M := M) α i u
       =ᵐ[volume.restrict Ω]
       (fun y => (fderiv ℝ Λ y) (EuclideanSpace.single i (1 : ℝ))) := by
