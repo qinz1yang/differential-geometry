@@ -27,16 +27,12 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingS
     BorelSpace G.terminalRegularOpen := ⟨rfl⟩
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-include event in
-private theorem event_time_strictMono : StrictMono time :=
-  strictMono_nat_of_lt_succ (fun j => (event j).incoming.lt)
-
 private def eventPrefix (n : ℕ) : ObservedHistory.{u} where
   horizon := time n
-  horizon_nonneg := hzero ▸ (event_time_strictMono time stage event).monotone (Nat.zero_le n)
+  horizon_nonneg := hzero ▸ (strictMono_nat_of_lt_succ (fun j => (event j).incoming.lt)).monotone (Nat.zero_le n)
   eventCount := n
   time := fun j => time j.val
-  time_strictMono := fun _ _ h => (event_time_strictMono time stage event) h
+  time_strictMono := fun _ _ h => (strictMono_nat_of_lt_succ (fun j => (event j).incoming.lt)) h
   time_zero := hzero
   time_le_horizon := le_rfl
   stage := fun j => stage j.val
@@ -63,7 +59,7 @@ theorem event_index_le_of_volume_debit {v K T : ℝ} (hv : 0 < v) (hK : 0 ≤ K)
         (riemannianVolumeMeasure ThreeModel (stage 0).Carrier (metric 0) univ).toReal / v) := by
   let H := eventPrefix time hzero stage metric event hinitial houtput n
   have hb (j : Fin n) : time (j.val + 1) ≤ T :=
-    ((event_time_strictMono time stage event).monotone (Nat.succ_le_of_lt j.isLt)).trans hn
+    ((strictMono_nat_of_lt_succ (fun j => (event j).incoming.lt)).monotone (Nat.succ_le_of_lt j.isLt)).trans hn
   exact H.eventCount_le_card_initial_add_volume_bound hv hK hn
     (fun j => hscalar j.val (hb j)) (fun j => hdebit j.val (hb j))
 
@@ -100,7 +96,7 @@ theorem tendsto_eventTime_atTop_of_volume_debit
           riemannianVolumeMeasure ThreeModel (event j).incoming.terminalRegularOpen
             (event j).terminal.metric F) :
     Tendsto time atTop atTop := by
-  apply (event_time_strictMono time stage event).monotone.tendsto_atTop_atTop
+  apply (strictMono_nat_of_lt_succ (fun j => (event j).incoming.lt)).monotone.tendsto_atTop_atTop
   intro T
   obtain ⟨v,K,hv,hK,hscalar,hdebit⟩ := hcontrolled T
   let B := (Nat.card (ConnectedComponents (stage 0).Carrier) : ℝ) +
@@ -169,7 +165,7 @@ theorem incoming_scalar_lower_of_event_preservation
   have hlow := (hall.1 (Fin.last j).castSucc t ht' x).2
   rw [hmetric] at hlow
   have ht0 : 0 ≤ t :=
-    (hzero ▸ (event_time_strictMono time stage event).monotone (Nat.zero_le j)).trans ht.1
+    (hzero ▸ (strictMono_nat_of_lt_succ (fun j => (event j).incoming.lt)).monotone (Nat.zero_le j)).trans ht.1
   have hdiv : 3 / (a₀ + t) ≤ 3 / a₀ :=
     div_le_div_of_nonneg_left (by norm_num) ha₀ (by linarith)
   have hneg : -(3 / a₀) ≤ -3 / (a₀ + t) := by
@@ -198,7 +194,7 @@ theorem tendsto_eventTime_atTop_of_bounded_cut_scale
         riemannianVolumeMeasure ThreeModel (event j).incoming.terminalRegularOpen
           (event j).terminal.metric F) :
     Tendsto time atTop atTop := by
-  apply (event_time_strictMono time stage event).monotone.tendsto_atTop_atTop
+  apply (strictMono_nat_of_lt_succ (fun j => (event j).incoming.lt)).monotone.tendsto_atTop_atTop
   intro T
   obtain ⟨Qmax,hQmax⟩ := hbound T
   let Q := max Qmax 1
@@ -236,7 +232,7 @@ theorem not_tendsto_eventTime_of_volume_debit
   obtain ⟨v,hv,hdebit⟩ := hdebit
   have hb (n : ℕ) : time n ≤ T :=
     ge_of_tendsto hlim (Filter.eventually_atTop.2
-      ⟨n,fun j hj => (event_time_strictMono time stage event).monotone hj⟩)
+      ⟨n,fun j hj => (strictMono_nat_of_lt_succ (fun j => (event j).incoming.lt)).monotone hj⟩)
   let B := (Nat.card (ConnectedComponents (stage 0).Carrier) : ℝ) +
     2 * (Real.exp (K * T) *
       (riemannianVolumeMeasure ThreeModel (stage 0).Carrier (metric 0) univ).toReal / v)
