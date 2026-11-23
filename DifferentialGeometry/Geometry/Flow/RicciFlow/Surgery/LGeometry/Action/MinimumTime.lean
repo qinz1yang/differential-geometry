@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Order.ProjIcc
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Estimates.Constant
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.Minimum.Continuation
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.TimeContinuity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Density
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPoleAction
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
