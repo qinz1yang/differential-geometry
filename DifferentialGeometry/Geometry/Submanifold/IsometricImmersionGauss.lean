@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 public import DifferentialGeometry.Topology.Manifold.OpenSubtype
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 @[expose] public section
 

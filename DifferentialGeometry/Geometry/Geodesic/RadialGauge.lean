@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.Chain
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Extension.LinearTangent
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 public import DifferentialGeometry.Geometry.Exponential.GaussLemma.Pullback
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.CorrectionContraction
 
 @[expose] public section
 

@@ -7,6 +7,7 @@ public import Mathlib.Geometry.Manifold.Riemannian.Basic
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
 public import DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.FixedChartIdentities
 public import DifferentialGeometry.Topology.Compactness.UniformPositivity
+public import DifferentialGeometry.Geometry.Connection.Hessian.Scalar
 
 @[expose] public section
 

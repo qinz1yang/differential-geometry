@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.Euclidean
 public import DifferentialGeometry.Geometry.Connection.Product
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.AlongCurve
 
 @[expose] public section
 

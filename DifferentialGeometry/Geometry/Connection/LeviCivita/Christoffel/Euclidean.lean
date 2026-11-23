@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.Euclidean
+public import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
 
 @[expose] public section
 

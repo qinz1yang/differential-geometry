@@ -11,6 +11,7 @@ public import Mathlib.Topology.Compactness.Compact
 public import DifferentialGeometry.Geometry.Comparison.Variation.Curve.ArcLength
 public import DifferentialGeometry.Analysis.Calculus.ParametricIntegralSqrt
 public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
 @[expose] public section
 

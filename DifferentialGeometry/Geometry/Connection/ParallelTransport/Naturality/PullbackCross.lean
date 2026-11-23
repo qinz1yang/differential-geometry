@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Extension.LinearTangent
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
 public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ChainRule
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.CorrectionContraction
 
 @[expose] public section
 

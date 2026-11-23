@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.Chain
 public import DifferentialGeometry.Geometry.Comparison.Variation.Curve.PrescribedTangentInOpenSet
 public import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.AlongCurve
 
 @[expose] public section
 

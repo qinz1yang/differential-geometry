@@ -9,6 +9,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 public import Mathlib.Geometry.Manifold.MFDeriv.Basic
 public import Mathlib.Topology.Constructions.SumProd
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisBracket
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
 
 @[expose] public section
 

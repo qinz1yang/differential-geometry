@@ -10,6 +10,7 @@ public import Mathlib.Topology.VectorBundle.Riemannian
 public import Mathlib.Topology.Compactness.Compact
 public import DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.FixedChartIdentities
 public import DifferentialGeometry.Topology.Compactness.UniformPositivity
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.MFDerivAlongCurve
 
 @[expose] public section
 

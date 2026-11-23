@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
 public import DifferentialGeometry.Geometry.Connection.Hessian.Metric
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Differentiability.Tensor
 
 @[expose] public section
 

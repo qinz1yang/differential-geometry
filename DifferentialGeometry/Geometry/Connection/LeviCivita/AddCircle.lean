@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.DimensionOne
 public import DifferentialGeometry.Geometry.Metric.AddCircle
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.AlongCurve
 
 @[expose] public section
 

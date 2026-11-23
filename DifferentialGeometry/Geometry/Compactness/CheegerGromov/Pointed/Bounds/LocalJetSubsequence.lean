@@ -59,7 +59,6 @@ theorem exists_strictMono_forall_le_cons_of_forall_eventually
 
 open Bundle Set _root_.Manifold Metric
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
-open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Curvature
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup

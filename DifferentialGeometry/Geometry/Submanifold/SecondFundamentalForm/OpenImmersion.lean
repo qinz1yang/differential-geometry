@@ -11,6 +11,7 @@ public import Mathlib.Topology.OpenPartialHomeomorph.Constructions
 public import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
 public import DifferentialGeometry.Geometry.Metric.LieDerivative.Cartan
 import all DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.CorrectionContraction
 
 @[expose] public section
 

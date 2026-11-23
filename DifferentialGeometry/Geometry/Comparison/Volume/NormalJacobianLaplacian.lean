@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.NormalJacobian
 public import DifferentialGeometry.Geometry.Curvature.Bochner.WeitzenbockIdentity
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.ContractedBianchi
 public import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
+public import DifferentialGeometry.Geometry.Connection.Hessian.Scalar
 
 @[expose] public section
 

@@ -18,7 +18,7 @@ public import Mathlib.Geometry.Manifold.Sheaf.Basic
 
 noncomputable section
 open scoped Manifold ContDiff
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry DifferentialGeometry.Geometry
 
 namespace DifferentialGeometry.Geometry.Metric
 
