@@ -14,7 +14,8 @@ public import DifferentialGeometry.External.CanonicalTopology.Topology.Homotopy.
 public import DifferentialGeometry.Topology.PiecewiseLinear.Prism
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleParametrization
-public import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialApproximation
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSimplicialApproximationTopology
 public import Mathlib.Data.Nat.Find
 public import DifferentialGeometry.Topology.Connected.SeparatingComponent
 public import DifferentialGeometry.Topology.Connected.SeparatorLocation

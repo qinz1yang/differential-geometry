@@ -7,7 +7,10 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Acyclic
 public import Mathlib.Geometry.Euclidean.Inversion.Basic
-public import DifferentialGeometry.Topology.PiecewiseLinear.CellMapTriangulation
+public import Mathlib.Analysis.Convex.Caratheodory
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
+public import Mathlib.RingTheory.Finiteness.Prod
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSimplicialApproximationTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.Frame
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallVocabulary
 public import DifferentialGeometry.Topology.Embedding

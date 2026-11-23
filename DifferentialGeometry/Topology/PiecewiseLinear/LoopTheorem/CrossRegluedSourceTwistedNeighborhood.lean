@@ -5,7 +5,10 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.CellMapTriangulation
+public import Mathlib.Analysis.Convex.Caratheodory
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
+public import Mathlib.RingTheory.Finiteness.Prod
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSimplicialApproximationTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyPolyhedral
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceTwistedCell
 public import DifferentialGeometry.Topology.PiecewiseLinear.PieceInclusion

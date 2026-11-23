@@ -7,7 +7,9 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.PrismArc
 public import DifferentialGeometry.Topology.PiecewiseLinear.PrismHomotopy
-public import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialApproximation
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
+public import DifferentialGeometry.Topology.PiecewiseLinear.Combinatorial
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSimplicialApproximationTopology
 
 @[expose] public section
 

@@ -9,7 +9,10 @@ public import Mathlib.Data.ENat.BigOperators
 public import Mathlib.Topology.Homotopy.Lifting
 public import Mathlib.Topology.Instances.ENat
 public import Mathlib.Topology.LocalAtTarget
-public import DifferentialGeometry.Topology.PiecewiseLinear.CellMapTriangulation
+public import Mathlib.Analysis.Convex.Caratheodory
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
+public import Mathlib.RingTheory.Finiteness.Prod
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSimplicialApproximationTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceProduct
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceTubeRestriction
 

@@ -5,7 +5,10 @@ Authors: Yuan Liao
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.CellMapTriangulation
+public import Mathlib.Analysis.Convex.Caratheodory
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
+public import Mathlib.RingTheory.Finiteness.Prod
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSimplicialApproximationTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCircle
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalMonodromy
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexNhdsWithin

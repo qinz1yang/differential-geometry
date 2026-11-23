@@ -14,7 +14,9 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.LemmaThr
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldApproximation
 public import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain.Defs
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralGraph
-public import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialApproximation
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
+public import DifferentialGeometry.Topology.PiecewiseLinear.Combinatorial
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSimplicialApproximationTopology
 
 @[expose] public section
 

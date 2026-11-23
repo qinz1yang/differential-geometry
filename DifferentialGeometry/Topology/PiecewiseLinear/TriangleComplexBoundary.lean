@@ -15,7 +15,9 @@ public import Mathlib.Geometry.Manifold.HasGroupoid
 public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 public import DifferentialGeometry.Topology.PiecewiseLinear.Polytope
 public import DifferentialGeometry.Topology.PiecewiseLinear.Pasting
-public import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialApproximation
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
+public import DifferentialGeometry.Topology.PiecewiseLinear.Combinatorial
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSimplicialApproximationTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.TriangleCoordinates
 
 @[expose] public section

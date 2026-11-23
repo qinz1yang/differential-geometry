@@ -53,7 +53,10 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldWithBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorph
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldWithBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallStarring
-public import DifferentialGeometry.Topology.PiecewiseLinear.CellMapTriangulation
+public import Mathlib.Analysis.Convex.Caratheodory
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
+public import Mathlib.RingTheory.Finiteness.Prod
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSimplicialApproximationTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexNhdsWithin
 public import Mathlib.Analysis.Calculus.LineDeriv.Basic
 public import Mathlib.Analysis.Matrix.PosDef
@@ -223,7 +226,6 @@ theorem exists_radialCollar_of_isSmoothEmbedding_sphere
     exact hΘs.comp hφs (by
       intro v hv
       exact hφ_mem v hv.1 hv.2)
-
 
 end DifferentialGeometry.Topology.PiecewiseLinear
 
@@ -1757,7 +1759,6 @@ theorem exists_twoHandleCollar_of_isSmoothEmbedding
     hΘ₀s.comp hφs (fun p hp => hφ_mem₀ hp)
   exact ⟨a, W, (fun m => ψ (θ₀ m)), (fun p => Θ₀ (φ p)), ha, ha2, hW,
     hθ_mem, hΘ_mem, hΘθ, hθΘ, hzero, hθs, hΘs⟩
-
 
 end DifferentialGeometry.Topology.PiecewiseLinear
 

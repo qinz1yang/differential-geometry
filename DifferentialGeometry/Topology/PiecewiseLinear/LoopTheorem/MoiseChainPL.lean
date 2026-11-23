@@ -8,7 +8,10 @@ module
 public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.ContinuousFilling
 public import DifferentialGeometry.Topology.Homotopy.FreeLoopNullhomotopy
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.EmbeddedDiskBoundaryWord
-public import DifferentialGeometry.Topology.PiecewiseLinear.CellMapTriangulation
+public import Mathlib.Analysis.Convex.Caratheodory
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
+public import Mathlib.RingTheory.Finiteness.Prod
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSimplicialApproximationTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.EmbeddedDisk
 public import DifferentialGeometry.Topology.PiecewiseLinear.RelativeSimplexBoundaryNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialImageIn
@@ -17,7 +20,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain
 @[expose] public section
 
 section
-
 
 open Set Topology
 
