@@ -125,11 +125,8 @@ theorem hMicro_of_pointwise (Hp : DifferentialGeometry.RicciFlow.LongTime.Analyt
           (∀ q' : (s.history.stageAt (sliceTop s)).Carrier, HEq q' q →
             s.history.isTracedRegion (sliceTop s) q' (2 * (a * ρ)) (τ * (a * ρ) ^ 2)
               (C / (a * ρ) ^ 2)) ∨
-          ∀ k : ℕ, curvatureDerivativeNorm s.metric k q ≤ B k * (ρ ^ (k + 2))⁻¹)
-    (Ctime : ℝ≥0) :
-    hasUniformScalarTimeDerivativeBound Hp Ctime → (∀ κ : ℝ, 0 < κ → ∀ (Cgrad : ℝ≥0) (phi : ℝ → ℝ),
-        DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi → scalarBoundAtDistance Hp κ Ctime Cgrad phi) →
-      (∀ N : ℕ, capWindowJets Hp N) → MicroWholeBall Hp :=
-  fun _ _ _ => microWholeBall_of_pointwise Hp hpt
+          ∀ k : ℕ, curvatureDerivativeNorm s.metric k q ≤ B k * (ρ ^ (k + 2))⁻¹) :
+    MicroWholeBall Hp :=
+  microWholeBall_of_pointwise Hp hpt
 
 end DifferentialGeometry.RicciFlow.LongTime
