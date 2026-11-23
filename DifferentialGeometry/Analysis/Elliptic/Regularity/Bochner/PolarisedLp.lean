@@ -321,7 +321,15 @@ theorem gradInnerLaplacianRhs_smooth_of_hessPairing
     MemLp.coeFn_toLp
       (gradInnerSmoothBundle (I := I) (M := M) g φ v.oneSubLapClassical).memLp_two
   have h_A4_coe := ricciPairingSmooth_coeFn (I := I) (M := M) g φ v
-  have h_A5_coe := hessPairingSmoothLp_coeFn (I := I) (M := M) g φ v
+  have h_A5_coe :
+      (hessPairingSmoothLp (I := I) (M := M) g φ v :
+          Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) =ᵐ[
+          riemannianVolumeMeasure (I := I) (M := M) g]
+        (hessPairingChart (I := I) g φ
+          (smoothScalarToContMDiffMap (I := I) (g := g) v)) :=
+    MemLp.coeFn_toLp
+      (hessPairingChart_memLp_two (I := I) g φ
+        (smoothScalarToContMDiffMap (I := I) (g := g) v))
   have h_RHS_coe : ((smoothToLp (I := I) (M := M) g
         (gradInnerSmoothBundle (I := I) (M := M) g φ v).oneSubLapClassical :
         Lp ℝ 2 _) : M → ℝ) =ᵐ[

@@ -267,8 +267,9 @@ theorem hessPairingLpOnLapDom_eq_hessPairingSmoothLp_of_globalHypothesis
   have h_LHS_coeFn := hessPairingLpOnLapDom_coeFn
     (I := I) (M := M) g φ
     (smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) v)
-  have h_RHS_coeFn := hessPairingSmoothLp_coeFn
-    (I := I) (M := M) g φ v
+  have h_RHS_coeFn := MemLp.coeFn_toLp
+    (hessPairingChart_memLp_two (I := I) g φ
+      (smoothScalarToContMDiffMap (I := I) (g := g) v))
   exact h_LHS_coeFn.trans (h_global.trans h_RHS_coeFn.symm)
 
 omit [NeZero (Module.finrank ℝ E)] in

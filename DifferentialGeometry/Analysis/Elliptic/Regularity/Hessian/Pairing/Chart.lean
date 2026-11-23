@@ -103,15 +103,6 @@ noncomputable def hessPairingSmoothLp
       (hessPairingChart_memLp_two (I := I) g φ
         (smoothScalarToContMDiffMap (I := I) (g := g) v)).toLp _ := rfl
 
-lemma hessPairingSmoothLp_coeFn
-    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g) :
-    (hessPairingSmoothLp (I := I) (M := M) g φ v :
-        Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) =ᵐ[
-        riemannianVolumeMeasure (I := I) (M := M) g]
-      (hessPairingChart (I := I) g φ
-        (smoothScalarToContMDiffMap (I := I) (g := g) v)) :=
-  MemLp.coeFn_toLp _
-
 end HessianPairingChart
 end Laplacian
 end Analysis

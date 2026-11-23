@@ -840,15 +840,6 @@ noncomputable def tensorHessPairingLp
       (tensorHessPairingFunc_memLp_two
         (I := I) (M := M) g φ u_h_bundled.2).toLp _ := rfl
 
-lemma tensorHessPairingLp_coeFn
-    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯)
-    (u_h_bundled : ↥(laplacianDomain (I := I) (M := M) g)) :
-    (tensorHessPairingLp (I := I) (M := M) g φ u_h_bundled :
-        Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) =ᵐ[
-        riemannianVolumeMeasure (I := I) (M := M) g]
-      tensorHessPairingFunc (I := I) (M := M) (u_h := u_h_bundled.1) g φ :=
-  MemLp.coeFn_toLp _
-
 def tensorPairingSmoothLeibnizDischarge
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g) :
     Prop :=
@@ -931,10 +922,12 @@ theorem tensorHessPairingLp_smoothCase_of_discharge
     ⟨smoothToH1Compl (I := I) (M := M) g v,
       smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) v⟩
   set rhs := hessPairingSmoothLp (I := I) (M := M) g φ v
-  have h_lhs_coe := tensorHessPairingLp_coeFn (I := I) (M := M) g φ
-    ⟨smoothToH1Compl (I := I) (M := M) g v,
-      smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) v⟩
-  have h_rhs_coe := hessPairingSmoothLp_coeFn (I := I) (M := M) g φ v
+  have h_lhs_coe := MemLp.coeFn_toLp
+    (tensorHessPairingFunc_memLp_two (I := I) (M := M) g φ
+      (smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) v))
+  have h_rhs_coe := MemLp.coeFn_toLp
+    (hessPairingChart_memLp_two (I := I) g φ
+      (smoothScalarToContMDiffMap (I := I) (g := g) v))
   exact (h_lhs_coe.trans h_global_ae).trans h_rhs_coe.symm
 
 end HessianTensorPairingLp
