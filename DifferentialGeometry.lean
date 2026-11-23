@@ -28708,7 +28708,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.PairedBallAllSeam
 public import DifferentialGeometry.Topology.ThreeManifold.PairedBallDistinctLocalMaps
 public import DifferentialGeometry.Topology.ThreeManifold.PairedBallDistinctRadial
 public import DifferentialGeometry.Topology.ThreeManifold.PairedBallDistinctSmooth
-public import DifferentialGeometry.Topology.ThreeManifold.PairedBallEmpty
 public import DifferentialGeometry.Topology.ThreeManifold.PairedBallEmptySmooth
 public import DifferentialGeometry.Topology.ThreeManifold.PairedBallFinite
 public import DifferentialGeometry.Topology.ThreeManifold.PairedBallGluing
