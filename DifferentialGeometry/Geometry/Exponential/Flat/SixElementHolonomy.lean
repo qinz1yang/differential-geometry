@@ -1,7 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Exponential.Flat.NormalThreeHolonomy
 public import DifferentialGeometry.Geometry.Exponential.Flat.NormalThreeNormalizer
-public import DifferentialGeometry.Geometry.Exponential.Flat.OrderThreeLineHolonomy
 
 @[expose] public section
 
@@ -26,33 +26,6 @@ theorem affineFree_card_six_holonomy_isCyclic (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E
   obtain ⟨r, hr, hn⟩ := exists_normal_three_of_card_six H hc
   have hr3 : r ^ 3 = 1 := by simpa only [hr] using pow_orderOf_eq_one r
   have hrn : r ≠ 1 := by intro he; rw [he, orderOf_one] at hr; norm_num at hr
-  have hl3 : r.val ^ 3 = 1 := congrArg Subtype.val hr3
-  have hnormalizer := normal_cube_zpowers_inverseNormalizer H r hr3 hrn hn
-  obtain ⟨g, hgr⟩ := r.property
-  change g.val.linearIsometryEquiv = r.val at hgr
-  have hg3 : g.val.linearIsometryEquiv ^ 3 = 1 := by rw [hgr]; exact hl3
-  have hgn : g.val.linearIsometryEquiv ≠ 1 := by
-    intro he
-    apply hrn
-    apply Subtype.ext
-    rw [← hgr]
-    exact he
-  have hconj (γ : G) : γ.val.linearIsometryEquiv * g.val.linearIsometryEquiv *
-      γ.val.linearIsometryEquiv⁻¹ = g.val.linearIsometryEquiv ∨
-      γ.val.linearIsometryEquiv * g.val.linearIsometryEquiv *
-        γ.val.linearIsometryEquiv⁻¹ = g.val.linearIsometryEquiv⁻¹ := by
-    let a : H := (affineLinearHom.comp G.subtype).rangeRestrict γ
-    rcases hnormalizer a with he | he
-    · left
-      have hv := congrArg Subtype.val he
-      change γ.val.linearIsometryEquiv * r.val * γ.val.linearIsometryEquiv⁻¹ = r.val at hv
-      rw [← hgr] at hv
-      exact hv
-    · right
-      have hv := congrArg Subtype.val he
-      change γ.val.linearIsometryEquiv * r.val * γ.val.linearIsometryEquiv⁻¹ = r.val⁻¹ at hv
-      rw [← hgr] at hv
-      exact hv
-  exact affineFree_orderThree_normalizerHolonomy_isCyclic G b hb hfree hpos g hg3 hgn hconj
+  exact affineFree_normal_three_holonomy_isCyclic G b hb hfree hpos r hr3 hrn hn
 
 end DifferentialGeometry.Geometry.FlatSurface
