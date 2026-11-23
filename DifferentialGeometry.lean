@@ -12420,7 +12420,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.HtLeftE
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.InteriorImmersion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.LocalCollarMapOfScalarBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.LoopCollarStage
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.LoopTheoremExterior
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.MeridianTop
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.MorreyAreaComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.MorreyAreaTransport
@@ -12433,7 +12432,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.PortAda
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.PortAdapterPersistent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.PortSelection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.PortSelectionRegion
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.PrescribedCuspMeridianTopExistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.PrescribedCuspMeridianTopOfCompressibleSeam
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.PresentationOfCutCast
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.PresentationOfCutPieces
