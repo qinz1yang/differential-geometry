@@ -250,7 +250,7 @@ theorem boundarySum_reversal_of_orientedFold
     rw [withBoundarySumRight_apply]
     rfl
 
-private theorem cutMap_recast_smooth {N A : CompactCarrier.{u}} (T : TorusPresentation N)
+theorem cutMap_recast_smooth {N A : CompactCarrier.{u}} (T : TorusPresentation N)
     (he : A = T.cutCarrier) :
     ContMDiff A.model N.model ∞ (fun x : A.Carrier => T.cutMap (he ▸ x)) := by
   cases he
