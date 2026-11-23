@@ -13518,6 +13518,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueLoc
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueLocalKernel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueLocalLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueSliceTransfer
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueSliceTransfer.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueTerminalLocal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueTracedLocal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroLevelSelect
