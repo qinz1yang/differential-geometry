@@ -13208,7 +13208,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallParabol
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallParabolicCurvatureRestriction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallTestReserveVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.BishopGromovVolume
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.CurvatureContactVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.HamiltonIveyComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.Hsmall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.HsmallFwd
