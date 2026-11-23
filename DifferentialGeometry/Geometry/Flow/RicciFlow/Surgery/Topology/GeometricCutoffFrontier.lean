@@ -69,12 +69,6 @@ theorem recenter_scale_of_presentedStaticCap
         metricScalarAt (H.event i).terminal.metric ((static b).neck.center) :=
   fun b => (static b).neck.scale_scalar
 
-theorem exists_notMem_retainedCore_iff_ne_univ :
-    (∃ x : (H.event i).transition.trace.tubes.core,
-        x ∉ (H.event i).transition.trace.retainedCore) ↔
-      (H.event i).transition.trace.retainedCore ≠ Set.univ :=
-  (Set.ne_univ_iff_exists_notMem _).symm
-
 def HasRecenterConstants (q : CutoffParameters) : Prop :=
   ∃ (c : ℝ) (δ₀ : ℝ), 4 ≤ c ∧ 0 < δ₀ ∧ q.recenterConstant = c ∧
     (∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
