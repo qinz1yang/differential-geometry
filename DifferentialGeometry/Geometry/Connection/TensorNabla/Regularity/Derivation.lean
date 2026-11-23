@@ -203,23 +203,6 @@ theorem covariantDerivative_modelInChart_center_eq_fderiv_plus_connection
           (extChartAt I x₀ x₀)) := by
           rw [hderiv]
 
-omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] in
-private theorem tangentFieldModelInChart_center_symmL
-    (V : (x : M) -> TangentSpace I x) (x₀ : M) :
-    (trivializationAt E (TangentSpace I : M -> Type _) x₀).symmL 𝕜 x₀
-        (tangentFieldModelInChart (𝕜 := 𝕜) (I := I) x₀ V
-          (extChartAt I x₀ x₀)) =
-      V x₀ := by
-  let e := trivializationAt E (TangentSpace I : M -> Type _) x₀
-  unfold tangentFieldModelInChart
-  change e.symmL 𝕜 x₀
-      (e.continuousLinearMapAt 𝕜 ((extChartAt I x₀).symm (extChartAt I x₀ x₀))
-        (V ((extChartAt I x₀).symm (extChartAt I x₀ x₀)))) =
-    V x₀
-  rw [extChartAt_to_inv]
-  exact e.symmL_continuousLinearMapAt
-    (R := 𝕜) (FiberBundle.mem_baseSet_trivializationAt' x₀) (V x₀)
-
 omit [CompleteSpace 𝕜] in
 private theorem tensor0SModelInChart_apply_modelSlots_center {s : ℕ}
     (A : (x : M) -> Tensor0SSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I)
@@ -231,11 +214,24 @@ private theorem tensor0SModelInChart_apply_modelSlots_center {s : ℕ}
           tangentFieldModelInChart (𝕜 := 𝕜) (I := I) x₀ (V a)
             (extChartAt I x₀ x₀)) =
       A x₀ (fun a : Fin s => V a x₀) := by
+  have hcenter : ∀ (V : (x : M) -> TangentSpace I x),
+      (trivializationAt E (TangentSpace I : M -> Type _) x₀).symmL 𝕜 x₀
+        (tangentFieldModelInChart (𝕜 := 𝕜) (I := I) x₀ V
+          (extChartAt I x₀ x₀)) = V x₀ := by
+    intro V
+    let e := trivializationAt E (TangentSpace I : M -> Type _) x₀
+    unfold tangentFieldModelInChart
+    change e.symmL 𝕜 x₀
+      (e.continuousLinearMapAt 𝕜 ((extChartAt I x₀).symm (extChartAt I x₀ x₀))
+        (V ((extChartAt I x₀).symm (extChartAt I x₀ x₀)))) = V x₀
+    rw [extChartAt_to_inv]
+    exact e.symmL_continuousLinearMapAt
+      (R := 𝕜) (FiberBundle.mem_baseSet_trivializationAt' x₀) (V x₀)
   rw [tensor0SModelInChart_apply]
   rw [extChartAt_to_inv]
   congr
   funext a
-  exact tangentFieldModelInChart_center_symmL (I := I) (V a) x₀
+  exact hcenter (V a)
 
 omit [CompleteSpace 𝕜] in
 private theorem tensor0SModelInChart_apply_update_modelSlot_center {s : ℕ}
@@ -253,6 +249,19 @@ private theorem tensor0SModelInChart_apply_update_modelSlot_center {s : ℕ}
           (tangentFieldModelInChart (𝕜 := 𝕜) (I := I) x₀ W
             (extChartAt I x₀ x₀))) =
       A x₀ (Function.update (fun b : Fin s => V b x₀) a (W x₀)) := by
+  have hcenter : ∀ (V : (x : M) -> TangentSpace I x),
+      (trivializationAt E (TangentSpace I : M -> Type _) x₀).symmL 𝕜 x₀
+        (tangentFieldModelInChart (𝕜 := 𝕜) (I := I) x₀ V
+          (extChartAt I x₀ x₀)) = V x₀ := by
+    intro V
+    let e := trivializationAt E (TangentSpace I : M -> Type _) x₀
+    unfold tangentFieldModelInChart
+    change e.symmL 𝕜 x₀
+      (e.continuousLinearMapAt 𝕜 ((extChartAt I x₀).symm (extChartAt I x₀ x₀))
+        (V ((extChartAt I x₀).symm (extChartAt I x₀ x₀)))) = V x₀
+    rw [extChartAt_to_inv]
+    exact e.symmL_continuousLinearMapAt
+      (R := 𝕜) (FiberBundle.mem_baseSet_trivializationAt' x₀) (V x₀)
   rw [tensor0SModelInChart_apply]
   rw [extChartAt_to_inv]
   congr
@@ -262,11 +271,11 @@ private theorem tensor0SModelInChart_apply_update_modelSlot_center {s : ℕ}
     simp only [extChartAt, OpenPartialHomeomorph.extend, PartialEquiv.coe_trans,
       ModelWithCorners.toPartialEquiv_coe, OpenPartialHomeomorph.toFun_eq_coe,
       Function.comp_apply, Function.update_self]
-    exact tangentFieldModelInChart_center_symmL (I := I) W x₀
+    exact hcenter W
   · simp only [extChartAt, OpenPartialHomeomorph.extend, PartialEquiv.coe_trans,
       ModelWithCorners.toPartialEquiv_coe, OpenPartialHomeomorph.toFun_eq_coe,
       Function.comp_apply, Function.update_of_ne hb]
-    exact tangentFieldModelInChart_center_symmL (I := I) (V b) x₀
+    exact hcenter (V b)
 
 omit [CompleteSpace 𝕜] in
 private theorem fderivWithin_tensor0S_eval_modelSlots_center_eq_mvfderiv {s : ℕ}
@@ -475,6 +484,19 @@ theorem localCovariantDerivTensor0SAt_eval_moving {r : ℕ}
           β x₀
             (Function.update (fun b : Fin r => V b x₀) a
               ((cov (V a) x₀) (X x₀))) := by
+  have hcenter : ∀ (V : (x : M) -> TangentSpace I x),
+      (trivializationAt E (TangentSpace I : M -> Type _) x₀).symmL 𝕜 x₀
+        (tangentFieldModelInChart (𝕜 := 𝕜) (I := I) x₀ V
+          (extChartAt I x₀ x₀)) = V x₀ := by
+    intro V
+    let e := trivializationAt E (TangentSpace I : M -> Type _) x₀
+    unfold tangentFieldModelInChart
+    change e.symmL 𝕜 x₀
+      (e.continuousLinearMapAt 𝕜 ((extChartAt I x₀).symm (extChartAt I x₀ x₀))
+        (V ((extChartAt I x₀).symm (extChartAt I x₀ x₀)))) = V x₀
+    rw [extChartAt_to_inv]
+    exact e.symmL_continuousLinearMapAt
+      (R := 𝕜) (FiberBundle.mem_baseSet_trivializationAt' x₀) (V x₀)
   let := tensor0SBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r
   classical
   let y₀ : E := extChartAt I x₀ x₀
@@ -517,7 +539,7 @@ theorem localCovariantDerivTensor0SAt_eval_moving {r : ℕ}
         fun a : Fin r => V a x₀ := by
     funext a
     simpa [slots, Vm, y₀] using
-      tangentFieldModelInChart_center_symmL (I := I) (V a) x₀
+      hcenter (V a)
   have hleft_model :
       (localCovariantDerivTensor0SAt
         (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r cov X β x₀)
@@ -651,6 +673,19 @@ private theorem tensorRSModelInChart_apply_update_modelOutputSlot_center {r s : 
           (tangentFieldModelInChart (𝕜 := 𝕜) (I := I) x₀ W
             (extChartAt I x₀ x₀))) =
       (A x₀ (β x₀)) (Function.update (fun b : Fin s => V b x₀) a (W x₀)) := by
+  have hcenter : ∀ (V : (x : M) -> TangentSpace I x),
+      (trivializationAt E (TangentSpace I : M -> Type _) x₀).symmL 𝕜 x₀
+        (tangentFieldModelInChart (𝕜 := 𝕜) (I := I) x₀ V
+          (extChartAt I x₀ x₀)) = V x₀ := by
+    intro V
+    let e := trivializationAt E (TangentSpace I : M -> Type _) x₀
+    unfold tangentFieldModelInChart
+    change e.symmL 𝕜 x₀
+      (e.continuousLinearMapAt 𝕜 ((extChartAt I x₀).symm (extChartAt I x₀ x₀))
+        (V ((extChartAt I x₀).symm (extChartAt I x₀ x₀)))) = V x₀
+    rw [extChartAt_to_inv]
+    exact e.symmL_continuousLinearMapAt
+      (R := 𝕜) (FiberBundle.mem_baseSet_trivializationAt' x₀) (V x₀)
   let := tensor0SBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r
   rw [tensorRSModelInChart_apply_modelSlots_center]
   have hβ :
@@ -686,9 +721,9 @@ private theorem tensorRSModelInChart_apply_update_modelOutputSlot_center {r s : 
     by_cases hb : b = a
     · subst hb
       simp only [Function.update_self]
-      exact tangentFieldModelInChart_center_symmL (I := I) W x₀
+      exact hcenter W
     · simp only [Function.update_of_ne hb]
-      exact tangentFieldModelInChart_center_symmL (I := I) (V b) x₀
+      exact hcenter (V b)
   rw [hβ, hslots]
 
 theorem localCovDeriv0S_sub {r : ℕ}
@@ -817,6 +852,19 @@ theorem nablaRSFun_eval_moving {r s : ℕ}
           (T x₀ (β x₀))
             (Function.update (fun b : Fin s => V b x₀) a
               ((cov (V a) x₀) (X x₀))) := by
+  have hcenter : ∀ (V : (x : M) -> TangentSpace I x),
+      (trivializationAt E (TangentSpace I : M -> Type _) x₀).symmL 𝕜 x₀
+        (tangentFieldModelInChart (𝕜 := 𝕜) (I := I) x₀ V
+          (extChartAt I x₀ x₀)) = V x₀ := by
+    intro V
+    let e := trivializationAt E (TangentSpace I : M -> Type _) x₀
+    unfold tangentFieldModelInChart
+    change e.symmL 𝕜 x₀
+      (e.continuousLinearMapAt 𝕜 ((extChartAt I x₀).symm (extChartAt I x₀ x₀))
+        (V ((extChartAt I x₀).symm (extChartAt I x₀ x₀)))) = V x₀
+    rw [extChartAt_to_inv]
+    exact e.symmL_continuousLinearMapAt
+      (R := 𝕜) (FiberBundle.mem_baseSet_trivializationAt' x₀) (V x₀)
   let := tensor0SBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r
   classical
   let y₀ : E := extChartAt I x₀ x₀
@@ -886,7 +934,7 @@ theorem nablaRSFun_eval_moving {r s : ℕ}
         fun a : Fin s => V a x₀ := by
     funext a
     simpa [slots, Vm, y₀] using
-      tangentFieldModelInChart_center_symmL (I := I) (V a) x₀
+      hcenter (V a)
   have hleft_model :
       (nablaRSFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
         r s cov X T x₀) (β x₀) (fun a : Fin s => V a x₀) =
