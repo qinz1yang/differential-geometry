@@ -5366,7 +5366,6 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.Tensor
 public import DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.TensorComponent.SobolevBound
 public import DifferentialGeometry.Analysis.Spectral.Tensor.PointwiseBundleInstances
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Rellich.Diagonal
-public import DifferentialGeometry.Analysis.Spectral.Tensor.Rellich.Resolvent
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Rellich.TensorL2SubsequenceExtraction
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SmoothSection.CompactChartJetBound
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Application.FirstCovariantDerivative
