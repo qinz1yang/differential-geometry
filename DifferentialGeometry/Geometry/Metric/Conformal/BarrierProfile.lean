@@ -44,10 +44,6 @@ theorem cutoff_antitone {a : ℝ} (ha : 0 < a) : Antitone (smoothCutoff a) := by
     gcongr
   exact sub_le_sub_left (Real.smoothTransition.monotone hh) 1
 
-theorem logWeight_smoothOn {a : ℝ} (ha : 0 < a) :
-    ContDiffOn ℝ ∞ (logWeight a) (Iio a) :=
-  ((DifferentialGeometry.Geometry.Metric.cutoff_smooth a).contDiffOn.log (fun r hr => ((DifferentialGeometry.Geometry.Metric.smoothCutoff_pos_iff ha r).2 hr).ne')).neg
-
 private theorem inverse_square_smoothOn {a : ℝ} (ha : 0 < a) :
     ContDiffOn ℝ ∞ (fun r => (smoothCutoff a r)⁻¹ ^ 2) (Iio a) :=
   ((DifferentialGeometry.Geometry.Metric.cutoff_smooth a).contDiffOn.inv (fun r hr => ((DifferentialGeometry.Geometry.Metric.smoothCutoff_pos_iff ha r).2 hr).ne')).pow 2
@@ -178,7 +174,7 @@ def profileMetric (g : SmoothRiemannianMetric I M) (a : ℝ) (ha : 0 < a)
     (ρ : M → ℝ) (hρ : ContMDiff I 𝓘(ℝ) ∞ ρ) (hρa : ∀ x, ρ x < a) :
     SmoothRiemannianMetric I M :=
   conformalMetricOfContDiff g (fun x => logWeight a (ρ x))
-    (Metric.contMDiff_comp_of_contDiffOn isOpen_Iio (logWeight_smoothOn ha) hρ hρa)
+    (Metric.contMDiff_comp_of_contDiffOn isOpen_Iio (Metric.logWeight_smoothOn ha) hρ hρa)
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] in
 theorem profileMetric_inner
@@ -207,7 +203,7 @@ theorem hess_profileMetric_barrier
         (hessFun g ρ x v v + deriv (logWeight a) (ρ x) *
           g.inner x (gradFun g ρ x) (gradFun g ρ x) * g.inner x v v) := by
   have hF : ContMDiff I 𝓘(ℝ) ∞ (fun y => logWeight a (ρ y)) :=
-    Metric.contMDiff_comp_of_contDiffOn isOpen_Iio (logWeight_smoothOn ha) hρ hρa
+    Metric.contMDiff_comp_of_contDiffOn isOpen_Iio (Metric.logWeight_smoothOn ha) hρ hρa
   have hb := barrier_comp_smooth a ha ρ hρ hρa
   have hFd : DifferentiableAt ℝ (logWeight a) (ρ x) :=
     (logWeight_hasDerivAt ha (hρa x)).differentiableAt
