@@ -6398,6 +6398,7 @@ public import DifferentialGeometry.Geometry.Collapse.ClosedCollapseValidity
 public import DifferentialGeometry.Geometry.Collapse.ClosedCurvatureScale
 public import DifferentialGeometry.Geometry.Collapse.ClosedCutComponent
 public import DifferentialGeometry.Geometry.Collapse.ClosedCutCover
+public import DifferentialGeometry.Geometry.Collapse.ClosedCutGeometry
 public import DifferentialGeometry.Geometry.Collapse.ClosedCutTransport
 public import DifferentialGeometry.Geometry.Collapse.ClosedFamilyDensity
 public import DifferentialGeometry.Geometry.Collapse.ClosedFamilyOrientation
