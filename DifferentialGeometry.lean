@@ -13427,7 +13427,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncorePoint
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncorePointBase
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NormalizedPersistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NormalizedScalarEventBranch
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NormalizedVolumeBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ObservedHistoryCanonicalControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ObservedHistoryExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ObservedHistoryTerminalScalarBarrier
@@ -14144,7 +14143,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformScala
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformWindowJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VectorThresholdBridge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridge
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeAlign
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeEarly
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeEvent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeLateAlign

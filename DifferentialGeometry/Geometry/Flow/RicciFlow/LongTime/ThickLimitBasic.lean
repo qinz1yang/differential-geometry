@@ -1,8 +1,61 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NormalizedVolumeBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitInterfaceProps
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeMain
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventVolume
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
 
 @[expose] public section
+
+section
+
+set_option autoImplicit false
+noncomputable section
+open Set MeasureTheory DifferentialGeometry DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.LongTime
+universe u
+namespace DifferentialGeometry.RicciFlow.LongTime
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
+
+theorem normalizedVolumeBounded_of_eventBound {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
+    (hB : ∀ n (i : Fin (F.tower.history n).eventCount),
+      ∃ K : Set ((F.tower.history n).toHistory.event i).incoming.terminalRegularOpen, IsCompact K ∧
+        riemannianVolumeMeasure ThreeModel ((F.tower.history n).toHistory.stage i.succ).Carrier
+            ((F.tower.history n).toHistory.event i).outputMetric univ ≤
+          riemannianVolumeMeasure ThreeModel
+            ((F.tower.history n).toHistory.event i).incoming.terminalRegularOpen
+            ((F.tower.history n).toHistory.event i).terminal.metric K) :
+    NormalizedVolumeBounded Hp :=
+  normalized_volume_bounded_of_eventBound Hp hB
+
+end DifferentialGeometry.RicciFlow.LongTime
+end
+end
+
+section
+
+set_option autoImplicit false
+noncomputable section
+open Set MeasureTheory DifferentialGeometry DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.LongTime
+universe u
+namespace DifferentialGeometry.RicciFlow.LongTime
+
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
+
+theorem normalizedVolumeBounded {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) :
+    NormalizedVolumeBounded Hp :=
+  normalizedVolumeBounded_of_eventBound Hp
+    (fun n i => event_volume_le_compact (Hp.records n i))
+
+end DifferentialGeometry.RicciFlow.LongTime
+end
+end
 
 set_option autoImplicit false
 
