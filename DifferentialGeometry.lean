@@ -12427,7 +12427,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HcofWire
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HdistSeam
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Hfam
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HighCurvatureVolumeBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.BasePort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.BirthBlockLookupPort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.BirthPhysicalRequestsPort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.BirthVolumeOrReserve
@@ -13013,13 +13012,11 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OpenCoreNeig
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OpenStep
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.ActivationAdapter
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.BlockState
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.BlockStepConstruction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.BlockStepDefs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.BlockStepOfAstra
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.OfAstraBlockSteps
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.RecordsCoarsen
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.RequestCofinal
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.ReserveByPoint
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.RestartIdent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.TimeDerivativeMaintenance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterCurvature
