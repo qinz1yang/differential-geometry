@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Operator.Product
-public import DifferentialGeometry.Geometry.Collapse.Inhabitants.SmallFlatCircle
+public import DifferentialGeometry.Geometry.Curvature.DimensionOne.Flat
+public import DifferentialGeometry.Geometry.Metric.AddCircle
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeChart
 public import DifferentialGeometry.Geometry.Collapse.SelectedZeroModelInputs
 public import DifferentialGeometry.Geometry.Comparison.Splitting.AffineFunctionNormalForm
@@ -31,6 +32,46 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "M" => EuclideanSpace ℝ (Fin 2) × AddCircle (1 : ℝ)
 local notation "IP" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
+
+def smallFlatCircleBound : ℝ := Classical.choose AddCircle.exists_flatMetric_edist_le
+
+private theorem smallFlatCircleBound_nonneg : 0 ≤ smallFlatCircleBound :=
+  (Classical.choose_spec AddCircle.exists_flatMetric_edist_le).1
+
+noncomputable def smallFlatCircleScale : ℝ :=
+  1 / (10000 * (smallFlatCircleBound + 1))
+
+theorem smallFlatCircleScale_pos : 0 < smallFlatCircleScale := by
+  have hD := smallFlatCircleBound_nonneg
+  unfold smallFlatCircleScale
+  positivity
+
+def smallFlatCircleMetric :
+    SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)) :=
+  scaleMetric (smallFlatCircleScale ^ 2)
+    (sq_pos_of_pos smallFlatCircleScale_pos) AddCircle.flatMetric
+
+theorem smallFlatCircle_distance (x y : AddCircle (1 : ℝ)) :
+    riemannianEDistOf smallFlatCircleMetric x y ≤ ENNReal.ofReal (1 / 10000 : ℝ) := by
+  rw [smallFlatCircleMetric, edistOf_scale, Real.sqrt_sq smallFlatCircleScale_pos.le]
+  have hb := (Classical.choose_spec AddCircle.exists_flatMetric_edist_le).2 x y
+  have hmul := mul_le_mul' (le_refl (ENNReal.ofReal smallFlatCircleScale)) hb
+  refine hmul.trans ?_
+  rw [← ENNReal.ofReal_mul smallFlatCircleScale_pos.le]
+  apply ENNReal.ofReal_le_ofReal
+  change smallFlatCircleScale * smallFlatCircleBound ≤ (1 / 10000 : ℝ)
+  have hD := smallFlatCircleBound_nonneg
+  unfold smallFlatCircleScale
+  rw [div_mul_eq_mul_div, one_mul]
+  apply (div_le_iff₀ (by positivity : (0 : ℝ) < 10000 * (smallFlatCircleBound + 1))).2
+  nlinarith
+
+theorem smallFlatCircle_flat (x : AddCircle (1 : ℝ))
+    (v w : TangentSpace 𝓘(ℝ, ℝ) x) :
+    metricRm04StandardAt smallFlatCircleMetric x v w w v = 0 := by
+  change metricRm04At smallFlatCircleMetric x (vec4 v w w v) = 0
+  rw [metricRm04At_eq_zero_of_finrank_le_one smallFlatCircleMetric (by simp) x]
+  rfl
 
 def edgePlaneCircleMetric : SmoothRiemannianMetric IP M :=
   (euclideanMetric (E := EuclideanSpace ℝ (Fin 2))).prod smallFlatCircleMetric
