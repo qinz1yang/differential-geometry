@@ -20810,6 +20810,7 @@ public import DifferentialGeometry.Geometry.Thurston.StandardFactorGeometry
 public import DifferentialGeometry.Geometry.Thurston.Transport
 public import DifferentialGeometry.Geometry.Thurston.ZeroCutHyperbolic
 public import DifferentialGeometry.Geometry.Torus.DehnFilling
+public import DifferentialGeometry.Geometry.Torus.DehnFilling.Defs
 public import DifferentialGeometry.Geometry.VectorField.Bump
 public import DifferentialGeometry.Geometry.VectorField.ConstantPushforward
 public import DifferentialGeometry.Geometry.VectorField.Derivation
