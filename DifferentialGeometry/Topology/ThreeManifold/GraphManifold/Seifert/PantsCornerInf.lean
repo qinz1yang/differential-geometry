@@ -29,10 +29,6 @@ private theorem foldTau_eq_zero {y : ℝ} (hy : y ≤ 12 / 25) : foldTau y = 0 :
 private theorem foldTau_eq_one {y : ℝ} (hy : 49 / 100 ≤ y) : foldTau y = 1 :=
   Real.smoothTransition.one_of_one_le (by rw [le_div_iff₀ (by norm_num)]; linarith)
 
-private theorem foldTau_nonneg (y : ℝ) : 0 ≤ foldTau y := Real.smoothTransition.nonneg _
-
-private theorem foldTau_le_one (y : ℝ) : foldTau y ≤ 1 := Real.smoothTransition.le_one _
-
 private theorem monotone_foldTau : Monotone foldTau := fun a b hab =>
   Real.smoothTransition.monotone (by gcongr)
 
@@ -83,7 +79,7 @@ theorem foldRho_lt_three {y : ℝ} (hy : 0 ≤ y) : foldRho y < 3 := by
         rw [lt_div_iff₀ (by positivity)]
         nlinarith
       linarith
-    have h2 := Analysis.Real.convex_comb_pos (foldTau_nonneg y) (foldTau_le_one y) (sub_pos.2 h1)
+    have h2 := Analysis.Real.convex_comb_pos (show 0 ≤ foldTau y from Real.smoothTransition.nonneg _) (show foldTau y ≤ 1 from Real.smoothTransition.le_one _) (sub_pos.2 h1)
       (sub_pos.2 (foldG_lt_three y))
     rw [foldRho_eq_foldG]
     linarith
@@ -91,7 +87,7 @@ theorem foldRho_lt_three {y : ℝ} (hy : 0 ≤ y) : foldRho y < 3 := by
     exact foldG_lt_three y
 
 theorem two_lt_foldRho {y : ℝ} (hy : 0 < y) : 2 < foldRho y := by
-  have h2 := Analysis.Real.convex_comb_pos (foldTau_nonneg y) (foldTau_le_one y) (sub_pos.2 (two_lt_bridgeRho hy.ne'))
+  have h2 := Analysis.Real.convex_comb_pos (show 0 ≤ foldTau y from Real.smoothTransition.nonneg _) (show foldTau y ≤ 1 from Real.smoothTransition.le_one _) (sub_pos.2 (two_lt_bridgeRho hy.ne'))
     (sub_pos.2 (two_lt_foldG y))
   rw [foldRho_eq_foldG]
   linarith
@@ -126,7 +122,7 @@ private theorem exists_hasDerivAt_foldRho {y : ℝ} (hy : 0 < y) :
       rw [he]
       apply div_nonneg _ (by positivity)
       nlinarith
-    have hc := Analysis.Real.convex_comb_pos (foldTau_nonneg y) (foldTau_le_one y)
+    have hc := Analysis.Real.convex_comb_pos (show 0 ≤ foldTau y from Real.smoothTransition.nonneg _) (show foldTau y ≤ 1 from Real.smoothTransition.le_one _)
       (show 0 < 16 * y / (1 + 4 * y ^ 2) ^ 2 by positivity)
       (show 0 < 8 * y / (50 * (1 + 4 * y ^ 2) ^ 2) by positivity)
     have hm : 0 ≤ deriv foldTau y * (foldG y - bridgeRho y) := mul_nonneg hτ0 hgr
@@ -190,10 +186,6 @@ private theorem foldNu_mirror (x : ℝ) : foldNu (1 / 2 - x) = 1 - foldNu x := b
 private theorem contDiff_foldNu : ContDiff ℝ ∞ foldNu :=
   Real.smoothTransition.contDiff.comp (by fun_prop)
 
-private theorem foldNu_nonneg (x : ℝ) : 0 ≤ foldNu x := Real.smoothTransition.nonneg _
-
-private theorem foldNu_le_one (x : ℝ) : foldNu x ≤ 1 := Real.smoothTransition.le_one _
-
 private theorem monotone_foldNu : Monotone foldNu := fun a b hab =>
   Real.smoothTransition.monotone (by gcongr)
 
@@ -234,7 +226,7 @@ theorem exists_hasDerivAt_angleInf {x y : ℝ} (hy : 0 < y) :
   have h := (((hasDerivAt_const x (1 : ℝ)).sub hNd).mul had).add
     (hNd.mul ((hasDerivAt_const x Real.pi).sub hbd'))
   refine ⟨_, ?_, h⟩
-  have hc := Analysis.Real.convex_comb_pos (foldNu_nonneg x) (foldNu_le_one x) ha hb
+  have hc := Analysis.Real.convex_comb_pos (show 0 ≤ foldNu x from Real.smoothTransition.nonneg _) (show foldNu x ≤ 1 from Real.smoothTransition.le_one _) ha hb
   have h1 := Real.arctan_lt_pi_div_two (bridgeIm0 x y / bridgeRe0 x y)
   have h2 := Real.arctan_lt_pi_div_two (bridgeIm0 (1 / 2 - x) y / bridgeRe0 (1 / 2 - x) y)
   have hbr : 0 ≤ N * (Real.pi - angleZero (1 / 2 - x) y - angleZero x y) :=
