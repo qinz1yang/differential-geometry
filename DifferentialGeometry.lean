@@ -7938,7 +7938,6 @@ public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.LineDist
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.LineSupportRiccati
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.SmoothDistanceLaplacian
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.SupportHessianOrder
-public import DifferentialGeometry.Geometry.Comparison.CalabiDistanceSupport
 public import DifferentialGeometry.Geometry.Comparison.CanonicalGermAngle
 public import DifferentialGeometry.Geometry.Comparison.CenteredPairedChart
 public import DifferentialGeometry.Geometry.Comparison.CheegerGromov.Limit.NonnegativeCurvatureLimit
@@ -8055,7 +8054,6 @@ public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornApproximat
 public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornArmComparison
 public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornBarrier
 public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornCollar
-public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornCompactCompletion
 public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornDeepMinimizers
 public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornIntrinsic
 public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornIntrinsicRays
@@ -8491,7 +8489,6 @@ public import DifferentialGeometry.Geometry.Comparison.Splitting.TwoEndsMetricLi
 public import DifferentialGeometry.Geometry.Comparison.Splitting.TwoEndsScalarBound
 public import DifferentialGeometry.Geometry.Comparison.Splitting.WarpedProduct
 public import DifferentialGeometry.Geometry.Comparison.Splitting.ZeroFactorDistance
-public import DifferentialGeometry.Geometry.Comparison.SquaredDistanceConvexity
 public import DifferentialGeometry.Geometry.Comparison.StrainerVolumeEstimate
 public import DifferentialGeometry.Geometry.Comparison.StrutVertexStability
 public import DifferentialGeometry.Geometry.Comparison.SurfaceCurvatureDecay
@@ -8501,7 +8498,6 @@ public import DifferentialGeometry.Geometry.Comparison.Synge.Weinstein
 public import DifferentialGeometry.Geometry.Comparison.TangentComparison
 public import DifferentialGeometry.Geometry.Comparison.TangentCone
 public import DifferentialGeometry.Geometry.Comparison.TangentDimension
-public import DifferentialGeometry.Geometry.Comparison.Toponogov.AngleShortening
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.AsymptoticOppositeArms
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.BoundedCrossAngle
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.BufferedNeckNumerics
