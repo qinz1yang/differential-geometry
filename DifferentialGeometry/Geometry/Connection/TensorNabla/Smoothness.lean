@@ -220,16 +220,6 @@ local instance pointwiseTensor01FiberBundle :
   Bundle.ContinuousLinearMap.fiberBundle (RingHom.id ℝ)
     E (TangentSpace I) ℝ (fun _ : M => ℝ)
 
-local instance pointwiseTensor01VectorBundle :
-    VectorBundle ℝ (E →L[ℝ] ℝ) (fun x : M => TangentSpace I x →L[ℝ] ℝ) :=
-  Bundle.ContinuousLinearMap.vectorBundle (RingHom.id ℝ)
-    E (TangentSpace I) ℝ (fun _ : M => ℝ)
-
-local instance pointwiseTensor01ContMDiffVectorBundle :
-    ContMDiffVectorBundle ∞ (E →L[ℝ] ℝ)
-      (fun x : M => TangentSpace I x →L[ℝ] ℝ) I :=
-  ContMDiffVectorBundle.continuousLinearMap
-
 local instance pointwiseTensor02TotalSpaceTopology :
     TopologicalSpace
       (TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
@@ -242,17 +232,6 @@ local instance pointwiseIteratedTensor02FiberBundle :
       (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) :=
   Bundle.ContinuousLinearMap.fiberBundle (RingHom.id ℝ)
     E (TangentSpace I) (E →L[ℝ] ℝ) (fun x : M => TangentSpace I x →L[ℝ] ℝ)
-
-local instance pointwiseIteratedTensor02VectorBundle :
-    VectorBundle ℝ (E →L[ℝ] E →L[ℝ] ℝ)
-      (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) :=
-  Bundle.ContinuousLinearMap.vectorBundle (RingHom.id ℝ)
-    E (TangentSpace I) (E →L[ℝ] ℝ) (fun x : M => TangentSpace I x →L[ℝ] ℝ)
-
-local instance pointwiseIteratedTensor02ContMDiffVectorBundle :
-    ContMDiffVectorBundle ∞ (E →L[ℝ] E →L[ℝ] ℝ)
-      (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) I :=
-  ContMDiffVectorBundle.continuousLinearMap
 
 local instance pointwiseTensor03TotalSpaceTopology :
     TopologicalSpace
@@ -277,11 +256,6 @@ local instance pointwiseTensor03VectorBundle :
     E (TangentSpace I) (E →L[ℝ] E →L[ℝ] ℝ)
       (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)
 
-local instance pointwiseTensor03ContMDiffVectorBundle :
-    ContMDiffVectorBundle ∞ (E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ)
-      (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) I :=
-  ContMDiffVectorBundle.continuousLinearMap
-
 local instance pointwiseTensor04TotalSpaceTopology :
     TopologicalSpace
       (TotalSpace (E →L[ℝ] E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ)
@@ -300,29 +274,6 @@ local instance pointwiseTensor04FiberBundle :
     E (TangentSpace I) (E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ)
       (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ]
         TangentSpace I x →L[ℝ] ℝ)
-
-local instance pointwiseTensor04VectorBundle :
-    VectorBundle ℝ (E →L[ℝ] E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ)
-      (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ]
-        TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) :=
-  @Bundle.ContinuousLinearMap.vectorBundle
-    ℝ (@DenselyNormedField.toNontriviallyNormedField ℝ Real.denselyNormedField)
-    ℝ (@DenselyNormedField.toNontriviallyNormedField ℝ Real.denselyNormedField)
-    (RingHom.id ℝ) M E inferInstance inferInstance
-    (TangentSpace I) inferInstance inferInstance inferInstance
-    (E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ)
-    (pointwiseModelTrilinearNormedAddCommGroup (E := E))
-    (pointwiseModelTrilinearNormedSpace (E := E))
-    (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ]
-      TangentSpace I x →L[ℝ] ℝ)
-    (pointwiseTangentTrilinearAddCommGroup (E := E) (H := H) (I := I) (M := M))
-    (pointwiseTangentTrilinearModule (E := E) (H := H) (I := I) (M := M))
-    (pointwiseTensor03TotalSpaceTopology (E := E) (H := H) (I := I) (M := M))
-    inferInstance inferInstance inferInstance inferInstance
-    (pointwiseTangentTrilinearTopology (E := E) (H := H) (I := I) (M := M))
-    (pointwiseTensor03FiberBundle (E := E) (H := H) (I := I) (M := M))
-    (pointwiseTensor03VectorBundle (E := E) (H := H) (I := I) (M := M))
-    inferInstance inferInstance inferInstance
 
 local instance pointwiseTensor04ContMDiffVectorBundle :
     ContMDiffVectorBundle ∞ (E →L[ℝ] E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ)
