@@ -59,9 +59,4 @@ def partialDiffeomorphOfInjectiveLocalDiffeomorph (f : M → N)
     (hf : IsLocalDiffeomorph I J ∞ f) (hinj : Function.Injective f) :
     (partialDiffeomorphOfInjectiveLocalDiffeomorph f hf hinj).source = univ := rfl
 
-@[simp] theorem partialDiffeomorphOfInjectiveLocalDiffeomorph_target (f : M → N)
-    (hf : IsLocalDiffeomorph I J ∞ f) (hinj : Function.Injective f) :
-    (partialDiffeomorphOfInjectiveLocalDiffeomorph f hf hinj).target = range f := by
-  exact (hf.isLocalHomeomorph.isOpenEmbedding_of_injective hinj).toOpenPartialHomeomorph_target f
-
 end DifferentialGeometry.Topology.Manifold

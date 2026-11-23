@@ -70,7 +70,8 @@ theorem _root_.DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.SpatialNec
     W.smooth_embedding.isEmbedding.injective
   have hFsource : F.source = univ := Topology.Manifold.partialDiffeomorphOfInjectiveLocalDiffeomorph_source _ _ _
   have hFtarget : F.target = W.image :=
-    Topology.Manifold.partialDiffeomorphOfInjectiveLocalDiffeomorph_target _ _ _
+    (hlocal.isLocalHomeomorph.isOpenEmbedding_of_injective
+      W.smooth_embedding.isEmbedding.injective).toOpenPartialHomeomorph_target W.embedding
   have hleft (x : spatialNeckBuffer epsilon) : F.symm (W.embedding x) = x := by
     change F.symm (F x) = x
     exact F.toPartialEquiv.left_inv (by rw [hFsource]; trivial)

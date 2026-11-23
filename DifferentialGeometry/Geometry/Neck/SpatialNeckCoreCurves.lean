@@ -53,7 +53,9 @@ theorem lift_core_curve {γ : ℝ → N} {a b : ℝ}
   let F := Topology.Manifold.partialDiffeomorphOfInjectiveLocalDiffeomorph W.embedding hlocal
     W.smooth_embedding.isEmbedding.injective
   have hsource : F.source = univ := Topology.Manifold.partialDiffeomorphOfInjectiveLocalDiffeomorph_source _ _ _
-  have htarget : F.target = W.image := Topology.Manifold.partialDiffeomorphOfInjectiveLocalDiffeomorph_target _ _ _
+  have htarget : F.target = W.image :=
+    (hlocal.isLocalHomeomorph.isOpenEmbedding_of_injective
+      W.smooth_embedding.isEmbedding.injective).toOpenPartialHomeomorph_target W.embedding
   have hleft (x : spatialNeckBuffer epsilon) : F.symm (W.embedding x) = x :=
     F.toPartialEquiv.left_inv (by rw [hsource]; trivial)
   have htarget_curve (t : ℝ) (ht : t ∈ Icc a b) : γ t ∈ F.target := by
