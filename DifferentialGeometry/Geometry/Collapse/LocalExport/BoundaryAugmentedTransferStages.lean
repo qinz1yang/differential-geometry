@@ -235,8 +235,8 @@ theorem exists_boundaryCircleSpec_of_port {Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 
       zero_block := ?_ }
   · exact portTable_prune_slot (actualSlots S) 0 S.circleEta S.circleRow Ψ Kint rpre pre ref href hSEL1 hpre
   · exact actualSlots_cloud_subset S (zero_le_one.trans hΔ1) 0
-  · exact radius_mcb_of_scale_kept (actualSlots_scale_kept S) hsg
-  · exact preimage_comparable_of_scale_kept (actualSlots_scale_kept S)
+  · exact fun sel hsel L' _ hL x hx y hy hd => radius_mcb_of_scale_kept (actualSlots_scale_kept S) hsg sel hsel L' hL x hx y hy hd
+  · exact fun x _ q₁ q₂ h₁ h₂ => preimage_comparable_of_scale_kept (actualSlots_scale_kept S) x q₁ q₂ h₁ h₂
   · exact portTable_dimension (actualSlots S) 0 S.circleEta S.circleRow Ψ Kint rpre pre ref href hSEL1 hpre finrank_euclideanSpace_fin Pc hM' (fun a ha => (hOWN a ha).2.1) hQ
   · exact portTable_cloudy (actualSlots S) 0 S.circleEta S.circleRow Ψ Kint rpre pre ref href hSEL1 hpre hΛ hΔ1 hβ1 hΛΔ hreq hsep hθ (lt_of_lt_of_le one_pos one_le_tcpGraphConst) hΓ hΓ1 hsg hsgΓ hsgC hnum.2.2.2.2.2 hnum.2.2.2.1 (fun a y => (letI := inducedMetricSpace S.completion.metric; dist y a < 200 * S.rho a) ∧ ‖S.circleEta a y‖ ≤ 8) Pc (fun a ha => ⟨(hM a ha).1, fun u => ((hM a ha).2 u).2⟩) hOWN (fun a ha y hy => (hTG a ha y hy).1) (fun x => ⟨(hSEL2 x).2.1.1, (hSEL2 x).2.1.2.trans (by norm_num)⟩) hLOC hCOV (fun x hx q hq => (hPRE x hx q hq).2.1) (actualSlots_stageCloud_subset S (zero_le_one.trans hΔ1) 0) hin.2.1 hin.2.2.1
   · exact portTable_normal (actualSlots S) 0 S.circleEta S.circleRow Ψ Kint rpre pre ref href hSEL1 hpre hΛ hΔ1 hμ hτ hΔΛ hV hβ1 hb he hΛΔ hreq hsep hθ hnum.2.2.2.2.1 hin.1 hin.2.1 hin.2.2.1 hin.2.2.2 hM' (fun x hx q hq => ⟨(hPRE x hx q hq).2.1, (hPRE x hx q hq).2.2⟩) (fun x hx q hq w => (hTG _ (href _) q (hPRE x hx q hq).1).2 w) (fun x hx q hq u => S.circleEta_deriv_le hγ1 (href _) (hPRE x hx q hq).1.1 u)

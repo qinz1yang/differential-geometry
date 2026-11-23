@@ -645,7 +645,7 @@ theorem portTable_mem_plane
       (row (ref ⟨x, hx⟩)) (eta (ref ⟨x, hx⟩) (ref ⟨x, hx⟩)))
     (z := eta (ref ⟨x, hx⟩) (pre ⟨x, hx⟩))
     (hint := (hM _ (href ⟨x, hx⟩)).differentiable (by norm_num) _)
-    (hb := portModel_blocks_differentiableAt (S := S) st eta row _ _)]
+    (hb := fun b _ => portModel_blocks_differentiableAt (S := S) eta row (ref ⟨x, hx⟩) (eta (ref ⟨x, hx⟩) (pre ⟨x, hx⟩)) b)]
   exact Submodule.smul_mem _ _ (LinearMap.mem_range_self _ _)
 
 theorem portTable_normal (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)

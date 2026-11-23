@@ -139,9 +139,9 @@ variable (href : ∀ x, ref x ∈ S.stageCentres st)
      dist (pre x) (ref x) < boundaryStageDomain Δ st * S.rho (ref x)))
 
 theorem portModel_blocks_differentiableAt (a : W.pieceInterior ⊤) (z : E) :
-    ∀ i ∈ S.boundaryList st a, DifferentiableAt ℝ
+    ∀ i, DifferentiableAt ℝ
       (bmBlocks (fun i => S.boundaryCollar.height i a) (S.rho a) (row a) (eta a a) i) z :=
-  fun i _ => differentiableAt_bmBlocks _ (S.rho_pos a).ne' _ _ z i
+  fun i => differentiableAt_bmBlocks _ (S.rho_pos a).ne' _ _ z i
 
 theorem portTable_plane {x : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)}
     (hx : x ∈ Φ.stageCloud st) :
@@ -178,7 +178,7 @@ theorem portTable_dimension (hdim : Module.finrank ℝ E = gafStageDim st)
       (row (ref ⟨x, hx⟩)) (eta (ref ⟨x, hx⟩) (ref ⟨x, hx⟩)))
     (z := eta (ref ⟨x, hx⟩) (pre ⟨x, hx⟩)) (Pc (ref ⟨x, hx⟩)) (hOWN _ ha) (Φ.stageTags st)
     (hQ _ ha) ((hM _ ha).differentiable (by norm_num) _)
-    (portModel_blocks_differentiableAt st eta row _ _)
+    (fun b _ => portModel_blocks_differentiableAt eta row (ref ⟨x, hx⟩) (eta (ref ⟨x, hx⟩) (pre ⟨x, hx⟩)) b)
   have hplane := portTable_plane Φ st eta row Ψ Kint rpre pre ref href hrpre hpre hx
   exact ⟨(congrArg (fun P : Submodule ℝ
       (BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) => Module.finrank ℝ P)
@@ -201,7 +201,7 @@ theorem portTable_small_pp (hM : ∀ a ∈ S.stageCentres st, ContDiff ℝ 2 (Ki
   rw [portTable_plane Φ st eta row Ψ Kint rpre pre ref href hrpre hpre hx]
   exact range_fderiv_augmented_le_ker_marker (Kint (ref ⟨x, hx⟩))
     ((hM _ ha).differentiable (by norm_num) _)
-    (portModel_blocks_differentiableAt st eta row _ _) _ (hPP x hx q hq m hm)
+    (fun b _ => portModel_blocks_differentiableAt eta row (ref ⟨x, hx⟩) (eta (ref ⟨x, hx⟩) (pre ⟨x, hx⟩)) b) _ (hPP x hx q hq m hm)
 
 theorem portTable_scale_zero
     (hM : ∀ a ∈ S.stageCentres st, ContDiff ℝ 2 (Kint a ∘ Ψ a))
@@ -216,7 +216,7 @@ theorem portTable_scale_zero
   rw [portTable_plane Φ st eta row Ψ Kint rpre pre ref href hrpre hpre hx]
   exact range_fderiv_augmented_le_ker_marker (Kint (ref ⟨x, hx⟩))
     ((hM _ ha).differentiable (by norm_num) _)
-    (portModel_blocks_differentiableAt st eta row _ _) _
+    (fun b _ => portModel_blocks_differentiableAt eta row (ref ⟨x, hx⟩) (eta (ref ⟨x, hx⟩) (pre ⟨x, hx⟩)) b) _
     (hSCL hst _ ha _)
 
 theorem portTable_small_block
@@ -237,7 +237,7 @@ theorem portTable_small_block
   have hd := (hM _ ha).differentiable (by norm_num) (eta (ref ⟨x, hx⟩) (pre ⟨x, hx⟩))
   rw [portTable_plane Φ st eta row Ψ Kint rpre pre ref href hrpre hpre hx]
   exact range_fderiv_augmented_le_ker_block (Kint (ref ⟨x, hx⟩)) hd
-    (portModel_blocks_differentiableAt st eta row _ _) _
+    (fun b _ => portModel_blocks_differentiableAt eta row (ref ⟨x, hx⟩) (eta (ref ⟨x, hx⟩) (pre ⟨x, hx⟩)) b) _
     (fderiv_apply_block_eq_zero _ (hSB _ ha m hm) hd)
 
 open Classical in
@@ -288,7 +288,7 @@ theorem portTable_full_marker
   rw [portTable_plane Φ st eta row Ψ Kint rpre pre ref href hrpre hpre hy]
   exact range_fderiv_augmented_le_ker_marker (Kint (ref ⟨y, hy⟩))
     ((hM _ ha).differentiable (by norm_num) _)
-    (portModel_blocks_differentiableAt st eta row _ _) _ hF.2
+    (fun b _ => portModel_blocks_differentiableAt eta row (ref ⟨y, hy⟩) (eta (ref ⟨y, hy⟩) (pre ⟨y, hy⟩)) b) _ hF.2
 
 open Classical in
 theorem portTable_zero_block
@@ -332,7 +332,7 @@ theorem portTable_zero_block
   rw [portTable_plane Φ st eta row Ψ Kint rpre pre ref href hrpre hpre hy]
   exact range_fderiv_augmented_le_ker_block (Kint (ref ⟨y, hy⟩))
     ((hM _ ha).differentiable (by norm_num) _)
-    (portModel_blocks_differentiableAt st eta row _ _) _ hZ.2
+    (fun b _ => portModel_blocks_differentiableAt eta row (ref ⟨y, hy⟩) (eta (ref ⟨y, hy⟩) (pre ⟨y, hy⟩)) b) _ hZ.2
 
 end Table
 
@@ -345,12 +345,12 @@ theorem radius_mcb_of_scale_kept {st : Fin 3} (hsc : S.scaleTag ∈ Φ.stageTags
     {sg : ℝ} (hsg : 0 < sg) :
     ∀ sel : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) → W.pieceInterior ⊤,
       (∀ x ∈ Φ.stageCloudEnlarged st, Φ.stageProj st (S.boundaryOriginalMap (sel x).val) = x) →
-      ∀ L' : ℝ, 0 ≤ L' → L' * sg ≤ 1 / 5 →
+      ∀ L' : ℝ, L' * sg ≤ 1 / 5 →
       ∀ x ∈ Φ.stageCloudEnlarged st, ∀ y ∈ Φ.stageCloudEnlarged st,
         dist y x ≤ L' * max (sg * S.rho (sel y)) (sg * S.rho (sel x)) →
         sg * S.rho (sel x) / (5 / 3) ≤ sg * S.rho (sel y) ∧
           sg * S.rho (sel y) ≤ 5 / 3 * (sg * S.rho (sel x)) := by
-  intro sel hsel L' _ hL x hx y hy hd
+  intro sel hsel L' hL x hx y hy hd
   have hrx : S.rho (sel x) = S.scaleMarker x := by
     rw [← scaleMarker_stageProj hsc (sel x).val, hsel x hx]
   have hry : S.rho (sel y) = S.scaleMarker y := by
@@ -365,10 +365,10 @@ theorem radius_mcb_of_scale_kept {st : Fin 3} (hsc : S.scaleTag ∈ Φ.stageTags
 
 theorem preimage_comparable_of_scale_kept {st : Fin 3}
     (hsc : S.scaleTag ∈ Φ.stageTags st) :
-    ∀ x ∈ Φ.stageCloudEnlarged st, ∀ q₁ q₂ : W.pieceInterior ⊤,
+    ∀ x, ∀ q₁ q₂ : W.pieceInterior ⊤,
       Φ.stageProj st (S.boundaryOriginalMap q₁.val) = x →
       Φ.stageProj st (S.boundaryOriginalMap q₂.val) = x → S.rho q₁ ≤ 5 / 3 * S.rho q₂ := by
-  intro x _ q₁ q₂ h₁ h₂
+  intro x q₁ q₂ h₁ h₂
   have he : S.rho q₁ = S.rho q₂ := by
     rw [← scaleMarker_stageProj hsc q₁.val, ← scaleMarker_stageProj hsc q₂.val, h₁, h₂]
   have hp := S.rho_pos q₂
@@ -458,8 +458,8 @@ theorem portTable_circle_fields (hΔ : 0 ≤ Δ) {sg : ℝ} (hsg : 0 < sg)
     actualSlots_cloud_subset S hΔ 0,
     portTable_dimension _ 0 _ _ Ψ Kint rpre pre ref href hrpre hpre
       (finrank_euclideanSpace_fin) Pc hM hOWN hQ,
-    radius_mcb_of_scale_kept (actualSlots_scale_kept S) hsg,
-    preimage_comparable_of_scale_kept (actualSlots_scale_kept S)⟩
+    (fun sel hsel L' _ hL x hx y hy hd => radius_mcb_of_scale_kept (actualSlots_scale_kept S) hsg sel hsel L' hL x hx y hy hd),
+    (fun x _ q₁ q₂ h₁ h₂ => preimage_comparable_of_scale_kept (actualSlots_scale_kept S) x q₁ q₂ h₁ h₂)⟩
 
 end Consumer
 
