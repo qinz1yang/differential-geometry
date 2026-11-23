@@ -133,7 +133,7 @@ theorem compactCorePointedMaps_initial
     have hh := mfderiv_comp_apply (I := 𝓡 3) (I' := 𝓡 3) (I'' := 𝓡 3)
       (f := (Subtype.val : SourceDomain Φ j → CompactCoreMaps.E3))
       (g := compactDoubleCapMap north (compactCapApproximationRadius (j + 2))) x
-      ((contMDiff_compactDoubleCapMap north (compactCapApproximationRadius (j + 2))).mdifferentiableAt (by simp))
+      ((contMDiff_subtype_val.comp (compactDoubleCapChart north (compactCapApproximationRadius (j + 2))).contMDiff).mdifferentiableAt (by simp))
       (contMDiff_subtype_val.mdifferentiableAt (by decide : (∞ : ℕ∞ω) ≠ 0)) u
     have hinc : mfderiv (𝓡 3) (𝓡 3) (Subtype.val : SourceDomain Φ j → CompactCoreMaps.E3) x u = u :=
       mfderiv_subtype_val_apply (I := 𝓡 3) (sourceOpen Φ j) x u

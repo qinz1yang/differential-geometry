@@ -285,10 +285,6 @@ private theorem overlap_radii (north : DifferentialGeometry.Geometry.Neck.Standa
     linarith
   constructor <;> linarith
 
-theorem contMDiff_compactDoubleCapMap (north : DifferentialGeometry.Geometry.Neck.StandardCap.CompactDouble.S3) (R : ℝ) :
-    ContMDiff (𝓡 3) (𝓡 3) ∞ (compactDoubleCapMap north R) :=
-  contMDiff_subtype_val.comp (compactDoubleCapChart north R).contMDiff
-
 private theorem compactDoubleCapChart_mfderiv (north : DifferentialGeometry.Geometry.Neck.StandardCap.CompactDouble.S3) (R : ℝ) (x : DifferentialGeometry.Geometry.Neck.StandardCap.CompactDouble.E3) :
     mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapChart north R) x =
       mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north R) x := by
@@ -328,9 +324,9 @@ private theorem overlap_differential (north : DifferentialGeometry.Geometry.Neck
     exact (cap_antipodal_overlap north R y h.1.le h.2.le).1
   have hx0 : x ≠ 0 := norm_pos_iff.mp (by linarith [le_max_right transitionEnd 2])
   have hh := he.mfderiv_eq (I := 𝓡 3) (I' := 𝓡 3)
-  rw [mfderiv_comp x ((sphereAntipodalDiffeomorph (n := 3)).contMDiff.mdifferentiableAt (by simp))
-      ((contMDiff_compactDoubleCapMap north R).mdifferentiableAt (by simp)),
-    mfderiv_comp x ((contMDiff_compactDoubleCapMap north R).mdifferentiableAt (by simp))
+  erw [mfderiv_comp x ((sphereAntipodalDiffeomorph (n := 3)).contMDiff.mdifferentiableAt (by simp))
+      ((contMDiff_subtype_val.comp (compactDoubleCapChart north R).contMDiff).mdifferentiableAt (by simp)),
+    mfderiv_comp x ((contMDiff_subtype_val.comp (compactDoubleCapChart north R).contMDiff).mdifferentiableAt (by simp))
       ((contDiffAt_radialTranslation (-2 * R) hx0).contMDiffAt.mdifferentiableAt (by simp))] at hh
   exact hh
 
@@ -459,7 +455,7 @@ theorem compactDoubleMetric_antipodal_cap_pullback (north : DifferentialGeometry
     funext y
     exact neg_neg _
   have hF : ContMDiff (𝓡 3) (𝓡 3) ∞ F :=
-    (sphereAntipodalDiffeomorph (n := 3)).contMDiff.comp (contMDiff_compactDoubleCapMap north R)
+    (sphereAntipodalDiffeomorph (n := 3)).contMDiff.comp (contMDiff_subtype_val.comp (compactDoubleCapChart north R).contMDiff)
   have hd := mfderiv_comp x ((sphereAntipodalDiffeomorph (n := 3)).contMDiff.mdifferentiableAt (by simp))
     (hF.mdifferentiableAt (by simp))
   rw [he] at hd

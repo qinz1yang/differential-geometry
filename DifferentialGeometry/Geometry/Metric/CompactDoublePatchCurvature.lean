@@ -31,7 +31,7 @@ theorem normSq_iterCov_compactDoublePatchedMetric_capMap (north : CompactDoubleP
   let U : TopologicalSpace.Opens CompactDoublePatchCurvature.E3 := ⟨Metric.ball 0 (R + 1), Metric.isOpen_ball⟩
   exact (normSq_iterCov_metricRm04_of_metric_isometry_on_open g
     (compactDoublePatchedMetric north R hR g hend) U (compactDoubleCapMap north R)
-    (contMDiff_compactDoubleCapMap north R).contMDiffOn
+    (contMDiff_subtype_val.comp (compactDoubleCapChart north R).contMDiff).contMDiffOn
     (fun y hy v w => (compactDoublePatchedMetric_cap_pullback north R hR g hend y hy v w).symm)
     k ⟨x, hx⟩).symm
 
@@ -47,7 +47,7 @@ theorem normSq_iterCov_compactDoublePatchedMetric_exterior (north : CompactDoubl
   let U : TopologicalSpace.Opens CompactDoublePatchCurvature.S3 :=
     ⟨(compactDoubleCapMap north R '' Metric.closedBall 0 (R - 1))ᶜ,
       ((isCompact_closedBall (0 : CompactDoublePatchCurvature.E3) (R - 1)).image
-        (contMDiff_compactDoubleCapMap north R).continuous).isClosed.isOpen_compl⟩
+        (contMDiff_subtype_val.comp (compactDoubleCapChart north R).contMDiff).continuous).isClosed.isOpen_compl⟩
   exact normSq_iterCov_metricRm04_of_metric_isometry_on_open
     (compactDoublePatchedMetric north R hR g hend) (compactDoubleMetric north R hR)
     U id contMDiffOn_id

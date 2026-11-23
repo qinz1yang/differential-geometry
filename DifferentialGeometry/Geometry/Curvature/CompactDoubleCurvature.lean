@@ -30,7 +30,7 @@ theorem normSq_iterCov_compactDoubleMetric_capMap (north : CompactDoubleCurvatur
   let U : TopologicalSpace.Opens DifferentialGeometry.Geometry.Neck.CompactDoubleCurvature.E3 := ⟨Metric.ball 0 (R + 1), Metric.isOpen_ball⟩
   exact (normSq_iterCov_metricRm04_of_metric_isometry_on_open metric
     (compactDoubleMetric north R hR) U (compactDoubleCapMap north R)
-    (contMDiff_compactDoubleCapMap north R).contMDiffOn
+    (contMDiff_subtype_val.comp (compactDoubleCapChart north R).contMDiff).contMDiffOn
     (fun y hy v w => (compactDoubleMetric_cap_pullback north R hR y hy v w).symm) k ⟨x, hx⟩).symm
 
 theorem normSq_iterCov_compactDoubleMetric_antipodal_capMap (north : DifferentialGeometry.Geometry.Neck.CompactDoubleCurvature.S3) (R : ℝ)
@@ -42,7 +42,7 @@ theorem normSq_iterCov_compactDoubleMetric_antipodal_capMap (north : Differentia
   let U : TopologicalSpace.Opens DifferentialGeometry.Geometry.Neck.CompactDoubleCurvature.E3 := ⟨Metric.ball 0 (R + 1), Metric.isOpen_ball⟩
   let F := (sphereAntipodalDiffeomorph (n := 3) : DifferentialGeometry.Geometry.Neck.CompactDoubleCurvature.S3 → DifferentialGeometry.Geometry.Neck.CompactDoubleCurvature.S3) ∘ compactDoubleCapMap north R
   have hF : ContMDiff (𝓡 3) (𝓡 3) ∞ F :=
-    (sphereAntipodalDiffeomorph (n := 3)).contMDiff.comp (contMDiff_compactDoubleCapMap north R)
+    (sphereAntipodalDiffeomorph (n := 3)).contMDiff.comp (contMDiff_subtype_val.comp (compactDoubleCapChart north R).contMDiff)
   exact (normSq_iterCov_metricRm04_of_metric_isometry_on_open metric
     (compactDoubleMetric north R hR) U F hF.contMDiffOn
     (fun y hy v w => (compactDoubleMetric_antipodal_cap_pullback north R hR y hy v w).symm)

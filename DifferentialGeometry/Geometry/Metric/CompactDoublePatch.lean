@@ -57,7 +57,7 @@ theorem patchOpen_subset (north : CompactDoublePatch.S3) (R : ℝ) :
 def exteriorOpen (north : CompactDoublePatch.S3) (R : ℝ) : TopologicalSpace.Opens CompactDoublePatch.S3 :=
   ⟨(compactDoubleCapMap north R '' Metric.closedBall 0 (R - 1))ᶜ,
     ((isCompact_closedBall (0 : CompactDoublePatch.E3) (R - 1)).image
-      (contMDiff_compactDoubleCapMap north R).continuous).isClosed.isOpen_compl⟩
+      (contMDiff_subtype_val.comp (compactDoubleCapChart north R).contMDiff).continuous).isClosed.isOpen_compl⟩
 
 theorem patch_cover (north : CompactDoublePatch.S3) (R : ℝ) (p : CompactDoublePatch.S3) :
     p ∈ patchOpen north R ∨ p ∈ exteriorOpen north R := by
