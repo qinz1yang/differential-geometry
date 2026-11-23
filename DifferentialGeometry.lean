@@ -1163,7 +1163,6 @@ public import DifferentialGeometry.Analysis.Convex.Optimization
 public import DifferentialGeometry.Analysis.Convex.ParabolicLens
 public import DifferentialGeometry.Analysis.Convex.PathConnected
 public import DifferentialGeometry.Analysis.Convex.ProperConeFace
-public import DifferentialGeometry.Analysis.Convex.Proximal
 public import DifferentialGeometry.Analysis.Convex.Quadratic
 public import DifferentialGeometry.Analysis.Convex.QuadraticBounds
 public import DifferentialGeometry.Analysis.Convex.QuadraticOptimization
