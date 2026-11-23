@@ -25,7 +25,7 @@ theorem relInt_eq_diff_region {A X : Set sphereW.Carrier} (hXA : X ⊆ A)
     Topology.relInterior A X = X \ sphereCircleBundle.region := by
   have h := DifferentialGeometry.Topology.relInt_eq_sdiff_of_isClosed
     (A := A) (X := X) (K := sphereCircleBundle.region)
-    isClosed_sphereCircleRegion hXA hcov hlim
+    isCompact_sphereCircleRegion.isClosed hXA hcov hlim
   simpa only [Topology.relInterior] using h.1
 
 theorem diff_relInt_eq {A X : Set sphereW.Carrier}

@@ -142,9 +142,6 @@ theorem isCompact_sphereCircleRegion : IsCompact sphereCircleBundle.region := by
   rw [sphereCircleChart_source]
   exact prod_mono sphereCircleCbaseSet_subset subset_rfl
 
-theorem isClosed_sphereCircleRegion : IsClosed sphereCircleBundle.region :=
-  isCompact_sphereCircleRegion.isClosed
-
 theorem band_subset_edge_union_region {x : sphereW.Carrier} (h1 : -3 / 5 ≤ sphereHeight x)
     (h2 : sphereHeight x ≤ 3 / 5) :
     x ∈ sphereEdgeBundle.edgePiece ∪ sphereCircleBundle.region := by
