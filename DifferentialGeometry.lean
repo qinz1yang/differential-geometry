@@ -8453,7 +8453,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleJacobi
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPolePositiveFamily
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPositiveRayDistance
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryRayDomain
-public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryRayInitialAlive
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryRayJacobiRatio
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryUnitPhysicalFrame
 public import DifferentialGeometry.Geometry.Comparison.Volume.BranchDensityTransport
