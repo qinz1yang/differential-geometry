@@ -28788,7 +28788,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.DoubleC
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.DoubleCylinderMappingTorus
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.LocalMaps
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.LocalMaps.Defs
-public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.LocalMapsTransport
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.RetainedChart
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Smooth
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.SmoothCollarAbsorption
