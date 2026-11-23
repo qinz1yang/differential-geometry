@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryOpenness
 public import DifferentialGeometry.Topology.Manifold.Diffeomorph.InvFunOnSmooth
 public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingOpenImage
-public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingDiffeomorph
+public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingFiniteJet
 
 @[expose] public section
 

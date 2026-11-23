@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingDiffeomorph
+public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingFiniteJet
 public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingPathLength
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.FirstExit
 
