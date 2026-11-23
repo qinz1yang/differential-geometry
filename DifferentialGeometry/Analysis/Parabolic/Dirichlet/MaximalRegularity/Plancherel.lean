@@ -147,13 +147,6 @@ theorem norm_timeModeCoeff_le {a : ℝ} {T : ℝ}
       (dirichletHsCoeffL i))
     (dirichletHsCoeffL_opNorm_le i)
 
-theorem integrable_timeModeCoeff_sq {a : ℝ} {T : ℝ}
-    (f : timeL2 (DirichletHs g a) T)
-    (i : DirichletLaplacianEigenIndex g) :
-    Integrable (fun t => (timeModeCoeff f i t) ^ 2)
-      (timeMeasure T) :=
-  (Lp.memLp (timeModeCoeff f i)).integrable_sq
-
 theorem norm_timeModeCoeff_sq_eq_integral {a : ℝ} {T : ℝ}
     (f : timeL2 (DirichletHs g a) T)
     (i : DirichletLaplacianEigenIndex g) :
@@ -169,7 +162,7 @@ theorem integrable_weight_mul_coeff_sq {a : ℝ} {T : ℝ}
     (i : DirichletLaplacianEigenIndex g) :
     Integrable (fun t => dirichletSobolevWeight i a *
       ((f t).coeff i) ^ 2) (timeMeasure T) := by
-  refine ((integrable_timeModeCoeff_sq f i).const_mul
+  refine ((Lp.memLp (timeModeCoeff f i)).integrable_sq.const_mul
     (dirichletSobolevWeight i a)).congr ?_
   filter_upwards [timeModeCoeff_coeFn f i] with t ht
   rw [ht]

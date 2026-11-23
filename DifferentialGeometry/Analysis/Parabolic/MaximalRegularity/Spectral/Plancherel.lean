@@ -50,11 +50,6 @@ lemma countable_tensorEigenIdx
       (I := I) (M := M) g r s h_compact
   infer_instance
 
-lemma ae_all_coeff_eq {ι : Type*} [Countable ι] {μ : Measure ℝ}
-    {gfam f : ι → ℝ → ℝ} (h : ∀ i, gfam i =ᵐ[μ] f i) :
-    ∀ᵐ t ∂μ, ∀ i, gfam i t = f i t :=
-  (MeasureTheory.ae_all_iff).2 h
-
 omit [NeZero (Module.finrank ℝ E)] in
 lemma tensorHsWeightMulCoeffSqLeNormSq {a : ℝ}
     (T : TensorHs (I := I) (M := M) g r s a)
@@ -175,14 +170,6 @@ theorem norm_timeModeCoeff_le {a : ℝ} {T : ℝ}
     (tensorHsCoeffL_opNorm_le (I := I) (M := M) i)
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem integrable_timeModeCoeff_sq {a : ℝ} {T : ℝ}
-    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T)
-    (i : TensorEigenIdx (I := I) (M := M) g r s) :
-    Integrable (fun t => (timeModeCoeff (I := I) (M := M) f i t) ^ 2)
-      (timeMeasure T) :=
-  (Lp.memLp (timeModeCoeff (I := I) (M := M) f i)).integrable_sq
-
-omit [NeZero (Module.finrank ℝ E)] in
 theorem norm_timeModeCoeff_sq_eq_integral {a : ℝ} {T : ℝ}
     (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T)
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
@@ -199,7 +186,7 @@ theorem integrable_weight_mul_coeff_sq {a : ℝ} {T : ℝ}
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
     Integrable (fun t => tensorSobolevWeight (I := I) (M := M) i a *
       ((f t).coeff i) ^ 2) (timeMeasure T) := by
-  refine ((integrable_timeModeCoeff_sq (I := I) (M := M) f i).const_mul
+  refine ((Lp.memLp (timeModeCoeff (I := I) (M := M) f i)).integrable_sq.const_mul
     (tensorSobolevWeight (I := I) (M := M) i a)).congr ?_
   filter_upwards [timeModeCoeff_coeFn (I := I) (M := M) f i] with t ht
   rw [ht]
