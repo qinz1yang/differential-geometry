@@ -362,7 +362,7 @@ lemma boundedFactorGridWindow_mul_le (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (
 
 
 lemma antidiagonalTupleGridWindow_le_boundedFactorGridWindow_of_le_succ
-    (b : ℕ → ℝ) (_hb : ∀ j, 0 ≤ b j) {K W : ℕ} (hW : W ≤ K + 1) :
+    (b : ℕ → ℝ) {K W : ℕ} (hW : W ≤ K + 1) :
     antidiagonalTupleGridWindow b W ≤ boundedFactorGridWindow b K W := by
   rw [antidiagonalTupleGridWindow, boundedFactorGridWindow]
   refine Finset.sum_le_sum (fun k hk => ?_)

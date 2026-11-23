@@ -581,7 +581,7 @@ private lemma sharpGradKoszulMvWeight_gridWindow (g₀ : SmoothRiemannianMetric 
       refine le_trans (hC4 g₁ P htie hδ_le hδ0 hboundP u x) ?_
       refine mul_le_mul_of_nonneg_left ?_ (hC4_nn u)
       refine le_trans (antidiagonalTupleGridWindow_mono bP b hbP (fun j => hPT j) (u + 1)) ?_
-      exact Combinatorics.antidiagonalTupleGridWindow_le_boundedFactorGridWindow_of_le_succ b hb (by omega)
+      exact Combinatorics.antidiagonalTupleGridWindow_le_boundedFactorGridWindow_of_le_succ b (by omega)
     have hZw : ∀ w ∈ Finset.range (l + 1 - u),
         riemannianFiberNormSq (I := I) (M := M) g₀ 0 (6 + w) x
           ((iteratedCovGrad (I := I) g₀ 0 6 w
@@ -848,7 +848,7 @@ private lemma sharpGradKoszulComposite_pointwise_boundedWindow (g₀ : SmoothRie
       refine le_trans (hCP g₁ P htie hδ_le hδ0 hboundP i' x) ?_
       refine mul_le_mul_of_nonneg_left ?_ (hCP_nn i')
       refine le_trans (antidiagonalTupleGridWindow_mono bP b hbP (fun j => hPT j) (i' + 1)) ?_
-      exact Combinatorics.antidiagonalTupleGridWindow_le_boundedFactorGridWindow_of_le_succ b hb (by omega)
+      exact Combinatorics.antidiagonalTupleGridWindow_le_boundedFactorGridWindow_of_le_succ b (by omega)
     have hsum2 : ∑ l ∈ Finset.range (i + 1 - i'),
         riemannianFiberNormSq (I := I) (M := M) g₀ 2 (6 + l) x
           ((iteratedCovGrad (I := I) g₀ 2 6 l
