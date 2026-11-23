@@ -13784,7 +13784,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformScala
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformWindowJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VectorThresholdBridge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridge
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeEarly
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeEvent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeLateAlign
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeLateHist
