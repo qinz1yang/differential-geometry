@@ -4463,8 +4463,6 @@ public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.H1
 public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.PositiveEntropyApproximation
 public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.SmoothEntropyNormalization
 public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.SmoothSobolevBound
-public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakChartDerivative
-public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakChartLp
 public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakChartSobolev
 public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakChartTest
 public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakGradientClosed
