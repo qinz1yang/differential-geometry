@@ -8854,6 +8854,7 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Boundary
 public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.CoordinateTransfer
 public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Coordinates
 public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
+public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram.Defs
 public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Orthogonality
 public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.PairPositivity
 public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Shape
