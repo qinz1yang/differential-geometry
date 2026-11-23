@@ -151,15 +151,11 @@ lemma ofReal_eq_ofReal_max_zero (C : ℝ) :
   · have hmax : max C 0 = C := max_eq_left hC
     rw [hmax]
 
-lemma natCast_one_add_d_eq_ofReal (d : ℕ) :
-    ((1 + d : ℕ) : ℝ≥0∞) = ENNReal.ofReal ((1 + d : ℕ) : ℝ) := by
-  rw [ENNReal.ofReal_natCast]
-
 lemma natCast_one_add_d_mul_ofReal (d : ℕ) (C : ℝ) :
     (((1 + d : ℕ) : ℝ≥0∞) * ENNReal.ofReal C) =
       ENNReal.ofReal (((1 + d : ℕ) : ℝ) * max C 0) := by
   have hnn : (0 : ℝ) ≤ ((1 + d : ℕ) : ℝ) := Nat.cast_nonneg _
-  rw [natCast_one_add_d_eq_ofReal d, ofReal_eq_ofReal_max_zero C,
+  rw [← ENNReal.ofReal_natCast, ofReal_eq_ofReal_max_zero C,
       ← ENNReal.ofReal_mul hnn]
 
 theorem wkpNorm_smul_smooth_bounded_le_one
