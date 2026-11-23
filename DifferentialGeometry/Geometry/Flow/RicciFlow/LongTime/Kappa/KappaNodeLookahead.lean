@@ -40,7 +40,7 @@ private theorem nodeR_le_of_seed {nr : ℝ → ℝ} {rad s t r ϱ₀ : ℝ}
 
 theorem queryBlockRadius_le {nr : ℝ → ℝ} (hanti : AntitoneOn nr (Ici 0)) {t : ℝ}
     (ht : 0 ≤ t) : nr (blockTime (blockIndex t)) / 100 ≤ nr t / 100 := by
-  have h := hanti (Set.mem_Ici.mpr ht) (Set.mem_Ici.mpr (blockTime_pos _).le)
+  have h := hanti (Set.mem_Ici.mpr ht) (Set.mem_Ici.mpr ((fun k : ℤ => (show 0 < blockTime k from zpow_pos (by norm_num) k)) _).le)
     (le_blockTime t)
   linarith
 
@@ -73,8 +73,8 @@ theorem queryBlock_ge_lookahead {nr : ℝ → ℝ} (hanti : AntitoneOn nr (Ici 0
   have h2 := blockIndex_le_succ (hs.trans_le ht.1) ht.2
   have hle : blockTime (blockIndex t) ≤ blockTime (blockIndex s + 1) :=
     zpow_le_zpow_right₀ (by norm_num) h2
-  exact hanti (Set.mem_Ici.mpr (blockTime_pos _).le)
-    (Set.mem_Ici.mpr (blockTime_pos _).le) hle
+  exact hanti (Set.mem_Ici.mpr ((fun k : ℤ => (show 0 < blockTime k from zpow_pos (by norm_num) k)) _).le)
+    (Set.mem_Ici.mpr ((fun k : ℤ => (show 0 < blockTime k from zpow_pos (by norm_num) k)) _).le) hle
 
 theorem dyadicLookahead_covers {nr : ℝ → ℝ} (hanti : AntitoneOn nr (Ici 0)) {s : ℝ}
     (hs : 0 < s) : ∀ T ∈ Icc s (2 * s), nr (blockTime (blockIndex s + 1)) ≤ nr T := by
@@ -86,7 +86,7 @@ theorem dyadicLookahead_covers {nr : ℝ → ℝ} (hanti : AntitoneOn nr (Ici 0)
     rw [zpow_add_one₀ (by norm_num : (2 : ℝ) ≠ 0)]
     ring
   have hT0 : 0 ≤ T := by linarith [hT.1]
-  exact hanti (Set.mem_Ici.mpr hT0) (Set.mem_Ici.mpr (blockTime_pos _).le)
+  exact hanti (Set.mem_Ici.mpr hT0) (Set.mem_Ici.mpr ((fun k : ℤ => (show 0 < blockTime k from zpow_pos (by norm_num) k)) _).le)
     (by linarith [hT.2])
 
 private theorem seedGuard_of_test {nr : ℝ → ℝ} (hanti : AntitoneOn nr (Ici 0)) {v t ρ r : ℝ}

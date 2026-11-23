@@ -25,7 +25,6 @@ def blockIndex (t : ℝ) : ℤ := Int.clog 2 t
 
 def blockTime (k : ℤ) : ℝ := (2 : ℝ) ^ k
 
-theorem blockTime_pos (k : ℤ) : 0 < blockTime k := zpow_pos (by norm_num) k
 
 theorem le_blockTime (t : ℝ) : t ≤ blockTime (blockIndex t) := by
   have h := Int.self_le_zpow_clog (R := ℝ) (b := 2) (by norm_num) t
@@ -58,7 +57,7 @@ def fineCapDeltaBlock (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
 theorem fineCapDeltaBlock_pos (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric)
     (params : CutoffParameters) (ΛA : ℝ) (Ctime : ℝ≥0) (k : ℤ) :
     0 < fineCapDeltaBlock P₀ g₀ params ΛA Ctime k := by
-  have hT := blockTime_pos k
+  have hT := (fun k : ℤ => (show 0 < blockTime k from zpow_pos (by norm_num) k)) k
   have hρ := params.neckRadius_pos (blockTime k) hT.le
   exact fineCapDelta_pos P₀ g₀ params.fixed ΛA _ _ _ _ Ctime (Real.sqrt_nonneg _)
     (by positivity) (inv_pos.mpr (pow_pos hρ 2))
@@ -114,25 +113,25 @@ theorem surgeryActionBarrier_of_native_fineCap {P : OrientedThreeStage.{u}} {g :
   · intro t _
     exact Real.sqrt_le_sqrt (by linarith [le_blockTime t])
   · intro t ht
-    have hT := blockTime_pos (blockIndex t)
+    have hT := (fun k : ℤ => (show 0 < blockTime k from zpow_pos (by norm_num) k)) (blockIndex t)
     refine ⟨by have := N.params.neckRadius_pos _ hT.le; positivity, ?_⟩
     have hmono := hanti (show t ∈ Ici (0 : ℝ) from ht.le)
       (show blockTime (blockIndex t) ∈ Ici (0 : ℝ) from hT.le) (le_blockTime t)
     linarith
   · intro t _
-    have hT := blockTime_pos (blockIndex t)
+    have hT := (fun k : ℤ => (show 0 < blockTime k from zpow_pos (by norm_num) k)) (blockIndex t)
     exact inv_pos.mpr (pow_pos (N.params.neckRadius_pos _ hT.le) 2)
   · intro t _
-    have hT := blockTime_pos (blockIndex t)
+    have hT := (fun k : ℤ => (show 0 < blockTime k from zpow_pos (by norm_num) k)) (blockIndex t)
     exact N.params.neckRadius_pos _ (by positivity)
   · intro t s ht hs1 _
-    have hT := blockTime_pos (blockIndex t)
+    have hT := (fun k : ℤ => (show 0 < blockTime k from zpow_pos (by norm_num) k)) (blockIndex t)
     have hlt := blockTime_lt ht
     exact hanti (Set.mem_Ici.mpr (by positivity)) (Set.mem_Ici.mpr (by linarith)) (by linarith)
   · intro n t j y _ s hs hst hq
     refine stageScalarDeriv_of_native N n j y s hs (lt_of_le_of_lt ?_ hq)
     have hs0 : 0 ≤ s := ((F.tower.history n).toHistory.time_nonneg j).trans hs.1.le
-    have hT := blockTime_pos (blockIndex (t : ℝ))
+    have hT := (fun k : ℤ => (show 0 < blockTime k from zpow_pos (by norm_num) k)) (blockIndex (t : ℝ))
     have hρs := N.params.neckRadius_pos s hs0
     have hρT := N.params.neckRadius_pos _ hT.le
     have hle : N.params.neckRadius (blockTime (blockIndex (t : ℝ))) ≤
