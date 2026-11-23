@@ -116,61 +116,6 @@ public import Mathlib.Topology.Sheaves.EtaleSpace
 public import Mathlib.Topology.UniformSpace.Ascoli
 public import Mathlib.Topology.UniformSpace.Dini
 public import Mathlib.Topology.UniformSpace.OfCompactT2
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ExcisionCycleNeck
 
 @[expose] public section
-
-set_option autoImplicit false
-
-noncomputable section
-
-open Set Function Manifold
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
-open scoped Manifold ContDiff Topology
-
-universe u
-
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-
-theorem exists_fibredExcisionConnectedData
-    (M : ConnectedClosedOrientedManifold.{u} 3)
-    (F : CircleFibration (NoCuts.carrier M) ⊤) :
-    ∃ φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) (𝓡 3)
-        (PlaneLift.{u} × Circle) M.Carrier ∞,
-    {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 3} ⊆ φ.source ∧
-    ∃ (K : CompactCarrier.{u}) (ι : K.Carrier → M.Carrier)
-      (G : RawGraphPresentation K),
-      K.kind = .withBoundary ∧
-      IsSmoothEmbedding K.model (𝓡 3) ∞ ι ∧
-      range ι = (φ '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ < 1})ᶜ ∧
-      (∀ x, Function.Bijective (mfderiv K.model (𝓡 3) ι x)) ∧
-      (∀ x, ∃ D : TangentSpace K.model x ≃L[ℝ] TangentSpace (𝓡 3) (ι x),
-        D.toContinuousLinearMap = mfderiv K.model (𝓡 3) ι x ∧
-        Orientation.map (Fin 3) D.toLinearEquiv (K.orientation.orientation x) =
-          M.orientation.orientation (ι x)) ∧
-      G.components.count = 1 ∧ G.pairing.count = 0 ∧
-      ∃ hcount : G.externalCount = 1,
-      (∀ (i : Fin G.externalCount) (p : Torus × EuclideanHalfSpace 1),
-        p ∈ halfCollarSource →
-        ι (G.external.collar i p) =
-          φ (ULift.up ((1 + p.2.val 0 / 2) • (p.1.1 : ℂ)), p.1.2)) ∧
-      ConnectedSpace K.Carrier ∧
-      ∃ Γ : BoundaryTori K 1,
-        (∀ i : Fin 1, Γ.collar i = G.external.collar (Fin.cast hcount.symm i)) ∧
-        K.model.boundary K.Carrier = Γ.image ∧
-        ∀ p : Torus × EuclideanHalfSpace 1, p ∈ halfCollarSource →
-          ι (Γ.collar 0 p) =
-            φ (ULift.up ((1 + p.2.val 0 / 2) • (p.1.1 : ℂ)), p.1.2) := by
-  obtain ⟨φ, h3, K, ι, G, hK, hι, hr, hbij, hO, hc, hp, hn, hrad⟩ :=
-    exists_fibredExcisionRaw M F
-  let Γ : BoundaryTori K 1 := hn ▸ G.external
-  have hcollar : ∀ i : Fin 1, Γ.collar i = G.external.collar (Fin.cast hn.symm i) :=
-    G.external.collar_cast hn
-  have hb : K.model.boundary K.Carrier = Γ.image :=
-    G.external_exhausted.trans (G.external.image_cast hn).symm
-  refine ⟨φ, h3, K, ι, G, hK, hι, hr, hbij, hO, hc, hp, hn, hrad,
-    G.connectedSpace_of_components_count_eq_one hc, Γ, hcollar, hb, ?_⟩
-  intro p hps
-  rw [hcollar]
-  exact hrad (Fin.cast hn.symm 0) p hps
-
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
