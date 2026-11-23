@@ -29116,7 +29116,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.Surgery.ChildCarrierSt
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.ChildCoreDescendants
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.ChildParent
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.CutBandCylinder
-public import DifferentialGeometry.Topology.ThreeManifold.Surgery.CutCap.CapFundamentalGroup
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.CutCapCompletion
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.CutCoreComponentCount
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CoreAmbientCoordinates
@@ -29139,7 +29138,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.Cutt
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CuttingCollarDifferential
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CuttingCollarOrientation
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CuttingSphereAttachment
-public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CuttingSphereCollarSelection
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CuttingSphereTwoSidedCollar
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapBallSmooth
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapChartOverlap
@@ -29166,7 +29164,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.Fini
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapSelectedOrientation
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapSeparation
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapSmoothManifold
-public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCoreCapComplement
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCoreInteriorChart
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCoreInteriorSmooth
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCoreSmoothEmbedding
@@ -29189,8 +29186,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.Reta
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RetainedCoreDomainSmooth
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RetainedCoreInteriorDifferential
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RetainedCoreMaps
-public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SelectedCoreAmbientFundamentalGroup
-public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SelectedCoreBoundaryCollar
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SelectedCoreSmoothManifolds
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SelectedInclusionDifferential
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SelectedInclusionOrientation
