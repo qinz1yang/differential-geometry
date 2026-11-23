@@ -27,20 +27,6 @@ private local instance (N : TopologicalSpace.Opens ℂ) : BorelSpace N := ⟨rfl
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-theorem sum_secondFundamentalForm_orthonormal_eq_zero (N : TopologicalSpace.Opens ℂ)
-    (gN : SmoothRiemannianMetric 𝓘(ℝ, ℂ) N)
-    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M)
-    (hU : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (fun q : N => U q))
-    (hmetric : ∀ (z : N) (v w : ℂ),
-      g.inner (U z) (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z v)
-        (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z w) = gN.inner z v w)
-    (z : N) (hconf : DiskMapConformalAt g U z) (htension : diskMapTension g U z = 0)
-    (b : Module.Basis (Fin 2) ℝ (TangentSpace 𝓘(ℝ, ℂ) z))
-    (hb : ∀ i j, gN.inner z (b i) (b j) = if i = j then 1 else 0) :
-    ∑ i : Fin 2, secondFundamentalFormAmbientAt gN g (fun q : N => U q) z (b i) (b i) = 0 :=
-  DifferentialGeometry.Geometry.sum_secondFundamentalForm_orthonormal_eq_zero_of_harmonic_conformal
-    N gN g U hU hmetric z hconf htension b hb
-
 theorem IsMorreyDisk.stability_inequality_regular [T3Space M] (hdim : Module.finrank ℝ E = 3)
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
     (hγ : IsSmoothEmbeddedLoop (E := E) γ) {u : C(closedDisk, M)} (hu : IsMorreyDisk g γ u)
@@ -86,7 +72,7 @@ theorem IsMorreyDisk.stability_inequality_regular [T3Space M] (hdim : Module.fin
   have hmean : ∀ (q : N) (b : Module.Basis (Fin 2) ℝ (TangentSpace 𝓘(ℝ, ℂ) q)),
       (∀ i j, gN.inner q (b i) (b j) = if i = j then 1 else 0) →
       ∑ i : Fin 2, secondFundamentalFormAmbientAt gN g (fun p : N => U p) q (b i) (b i) = 0 :=
-    fun q b' hb' => sum_secondFundamentalForm_orthonormal_eq_zero N gN g U hUN hmetric q
+    fun q b' hb' => sum_secondFundamentalForm_orthonormal_eq_zero_of_harmonic_conformal N gN g U hUN hmetric q
       (hu.conformal_of_extension hExt q (hNball q.property))
       (hu.tension_eq_zero_of_extension hExt q (hNball q.property)) b' hb'
   exact Geometry.integral_stability_inequality_of_stable hdim g W γ hExt hW hu.trace

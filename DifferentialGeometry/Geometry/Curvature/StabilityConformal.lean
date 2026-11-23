@@ -419,7 +419,7 @@ theorem IsMorreyDisk.stability_inequality_conformal [T3Space M]
   have hmean : ∀ (q : N) (b : Module.Basis (Fin 2) ℝ (TangentSpace 𝓘(ℝ, ℂ) q)),
       (∀ i j, gN.inner q (b i) (b j) = if i = j then 1 else 0) →
       ∑ i : Fin 2, secondFundamentalFormAmbientAt gN g (fun p : N => U p) q (b i) (b i) = 0 :=
-    fun q b' hb' => sum_secondFundamentalForm_orthonormal_eq_zero N gN g U hUN hmetric q
+    fun q b' hb' => sum_secondFundamentalForm_orthonormal_eq_zero_of_harmonic_conformal N gN g U hUN hmetric q
       (hu.conformal_of_extension hExt q (hNball q.property))
       (hu.tension_eq_zero_of_extension hExt q (hNball q.property)) b' hb'
   exact DifferentialGeometry.Geometry.stability_inequality_conformal hdim g W γ hExt hW
