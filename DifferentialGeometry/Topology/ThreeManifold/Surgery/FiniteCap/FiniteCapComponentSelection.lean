@@ -25,14 +25,6 @@ def finiteCapRetained (R : Set (ConnectedComponents (cutCore f))) : Opens Select
 def finiteCapDiscarded (R : Set (ConnectedComponents (cutCore f))) : Opens SelectedQ :=
   finiteCapRetained hL hδ f hf hdisj Rᶜ
 
-theorem finiteCapRetained_discarded_partition (R : Set (ConnectedComponents (cutCore f))) :
-    ((finiteCapRetained hL hδ f hf hdisj R : Set SelectedQ) ∪ finiteCapDiscarded hL hδ f hf hdisj R) = univ ∧
-      Disjoint (finiteCapRetained hL hδ f hf hdisj R : Set SelectedQ) (finiteCapDiscarded hL hδ f hf hdisj R) := by
-  change (finiteCapRetained hL hδ f hf hdisj R : Set SelectedQ) ∪
-    (finiteCapRetained hL hδ f hf hdisj R : Set SelectedQ)ᶜ = univ ∧
-    Disjoint (finiteCapRetained hL hδ f hf hdisj R : Set SelectedQ) (finiteCapRetained hL hδ f hf hdisj R : Set SelectedQ)ᶜ
-  exact ⟨union_compl_self _, disjoint_compl_right⟩
-
 theorem isClopen_finiteCapRetained_discarded (R : Set (ConnectedComponents (cutCore f))) :
     IsClopen (finiteCapRetained hL hδ f hf hdisj R : Set SelectedQ) ∧
       IsClopen (finiteCapDiscarded hL hδ f hf hdisj R : Set SelectedQ) := by
