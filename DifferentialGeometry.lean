@@ -25476,7 +25476,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.NullMeridianCompleme
 public import DifferentialGeometry.Topology.PiecewiseLinear.NullMeridianReturningDisk
 public import DifferentialGeometry.Topology.PiecewiseLinear.NullSkeleton
 public import DifferentialGeometry.Topology.PiecewiseLinear.NullhomotopyNeighborhood
-public import DifferentialGeometry.Topology.PiecewiseLinear.OneComplex
 public import DifferentialGeometry.Topology.PiecewiseLinear.OneManifold
 public import DifferentialGeometry.Topology.PiecewiseLinear.OneManifoldClassification
 public import DifferentialGeometry.Topology.PiecewiseLinear.OneManifoldComponents
