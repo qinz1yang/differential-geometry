@@ -121,7 +121,6 @@ variable {E H M : Type*}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [NeZero (Module.finrank ℝ E)] [FiniteDimensional ℝ E]
   [IsManifold I ∞ M] [T2Space M] in

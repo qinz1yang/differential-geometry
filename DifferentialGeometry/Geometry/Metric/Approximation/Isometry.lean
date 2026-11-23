@@ -20,7 +20,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 private theorem metric_bounds_of_approximation
     {g : SmoothRiemannianMetric I M} {Φ : PartialDiffeomorph I I M M ∞}
