@@ -61,7 +61,7 @@ theorem tested_kappa_window_of_tracedKappa (K : RetainedCoreHistory.{u})
           Geometry.Collapse.ballVolume (K.toHistory.stageMetric (K.toHistory.activeStage v) v)
             (tr.point (K.toHistory.activeStage v) le_rfl (K.toHistory.activeStage_mono hvt)) r'') :
     ∀ (τ : Icc (0 : ℝ) K.toHistory.horizon), t - θ ≤ (τ : ℝ) → (τ : ℝ) ≤ t →
-      K.time j.castSucc < τ → (τ : ℝ) < K.time j.succ →
+      K.time j.castSucc < τ →
       ∀ z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric t) yG Rad,
       ∀ zz : (K.toHistory.stageAt τ).Carrier, HEq zz z →
       ∀ b : ℝ, 0 < b → b ≤ ρ → K.toHistory.isParabolicallyRmControlledBall τ zz b →
@@ -69,7 +69,7 @@ theorem tested_kappa_window_of_tracedKappa (K : RetainedCoreHistory.{u})
           riemannianVolumeMeasure ThreeModel (K.toHistory.stageAt τ).Carrier
             (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ)
             (riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ) zz b) := by
-  intro τ haτ hτt hjτ _ z hz zz hzz b hb hbρ hball
+  intro τ haτ hτt hjτ z hz zz hzz b hb hbρ hball
   have hσact : K.toHistory.activeStage σ = j.castSucc :=
     K.activeStage_eq_of_mem_slab_P6M j σ (by rw [hσ]; exact hjt.le) (by rw [hσ]; exact htj)
   have hτact : K.toHistory.activeStage τ = j.castSucc :=
@@ -158,8 +158,8 @@ theorem hnc_window_of_tracedKappa {K : ℕ → RetainedCoreHistory.{u}}
     (t := t n) (ρ := ρnc n)
     (riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.base.metric (t n)) (yG n)
       (Rad / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))))
-    (fun τ haτ hτt hjτ hτj z hz zz hzz b hb hbρ hball =>
-      hsingle τ haτ hτt hjτ hτj z (hU z hz) zz hzz b hb hbρ hball) ((K n).prefixAt_time_last _)
+    (fun τ haτ hτt hjτ _hτj z hz zz hzz b hb hbρ hball =>
+      hsingle τ haτ hτt hjτ z (hU z hz) zz hzz b hb hbρ hball) ((K n).prefixAt_time_last _)
   intro T hT hTs hTt hBT
   refine hbridge T hT hTs hTt ?_
   rw [← hRn n] at hBT

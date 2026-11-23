@@ -102,7 +102,7 @@ theorem tested_kappa_window (K : RetainedCoreHistory.{u})
           Geometry.Collapse.ballVolume (K.toHistory.stageMetric (K.toHistory.activeStage v) v)
             (tr.point (K.toHistory.activeStage v) le_rfl (K.toHistory.activeStage_mono hvt)) r'') :
     ∀ (τ : Icc (0 : ℝ) K.toHistory.horizon), t - θ ≤ (τ : ℝ) → (τ : ℝ) ≤ t →
-      K.time (Fin.last K.eventCount) < τ → (τ : ℝ) < K.horizon →
+      K.time (Fin.last K.eventCount) < τ →
       ∀ z ∈ riemannianBallOf (G.flow.base.metric t) yG Rad,
       ∀ zz : (K.toHistory.stageAt τ).Carrier, HEq zz z →
       ∀ b : ℝ, 0 < b → b ≤ ρ → K.toHistory.isParabolicallyRmControlledBall τ zz b →
@@ -110,7 +110,7 @@ theorem tested_kappa_window (K : RetainedCoreHistory.{u})
           riemannianVolumeMeasure ThreeModel (K.toHistory.stageAt τ).Carrier
             (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ)
             (riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ) zz b) := by
-  intro τ haτ hτt hjτ _ z hz zz hzz b hb hbρ hball
+  intro τ haτ hτt hjτ z hz zz hzz b hb hbρ hball
   have hσact : K.toHistory.activeStage σ = Fin.last K.eventCount :=
     K.activeStage_eq_last_fs_P6M σ (by rw [hσ]; exact htl.le)
   have hτact : K.toHistory.activeStage τ = Fin.last K.eventCount :=
@@ -203,8 +203,8 @@ theorem hnc_window
     (t := t n) (ρ := ρnc n)
     (riemannianBallOf ((G n).flow.base.metric (t n)) (yG n)
       (Rad / Real.sqrt ((G n).flow.scalar (t n) (yG n))))
-    (fun τ haτ hτt hjτ hτj z hz zz hzz b hb hbρ hball =>
-      hsingle τ haτ hτt hjτ hτj z (hU z hz) zz hzz b hb hbρ hball) ((K n).prefixAt_time_last _)
+    (fun τ haτ hτt hjτ _hτj z hz zz hzz b hb hbρ hball =>
+      hsingle τ haτ hτt hjτ z (hU z hz) zz hzz b hb hbρ hball) ((K n).prefixAt_time_last _)
   obtain rfl : G = fun n => ((K n).finalSlab (hfin n)).restrictIncoming le_rfl (hfin n) le_rfl :=
     funext hG
   intro T hT hTs hTt hBT
