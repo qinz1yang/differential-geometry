@@ -87,7 +87,7 @@ theorem exists_segment_of_incident_compactEdgeIndex (hsub : IsSubdivision K' K)
   have hne : e.1.Nonempty := Finset.card_pos.mp (by rw [e.2.2.1]; norm_num)
   have hm := centroid_mem_openSimplex hne
   have hmconv : e.1.centroid ℝ id ∈ convexHull ℝ (e.1 : Set E3) :=
-    openSimplex_subset_convexHull e.1 hm
+    DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull e.1 hm
   obtain ⟨u, ⟨hu, hucard⟩, hmu⟩ := mem_iUnion₂.mp (e.2.2.2 hmconv)
   have heu : convexHull ℝ (e.1 : Set E3) ⊆ convexHull ℝ (u : Set E3) :=
     hsub.convexHull_subset_of_mem_openSimplex hu e.2.1 hm hmu

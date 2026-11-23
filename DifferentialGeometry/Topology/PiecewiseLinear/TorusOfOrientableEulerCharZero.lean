@@ -649,7 +649,7 @@ theorem IsCombinatorialManifold.exists_isPLSphere_one_isPreconnected_sdiff
   refine ⟨G.space, hGsph, space_mono_of_faces_subset hGfaces, ?_⟩
   set F := K.space \ G.space with hFdef
   have hopenF : ∀ σ ∈ K.faces, σ ∉ G.faces → Analysis.Convex.openSimplex σ ⊆ F := fun σ hσ hσG x hx =>
-    ⟨K.convexHull_subset_space hσ (openSimplex_subset_convexHull σ hx),
+    ⟨K.convexHull_subset_space hσ (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull σ hx),
       notMem_space_of_notMem_faces hGfaces hσ hσG hx⟩
   have htriG : ∀ r : {s : Finset E // s ∈ K.faces ∧ s.card = 3}, r.1 ∉ G.faces := by
     intro r hr
@@ -659,7 +659,7 @@ theorem IsCombinatorialManifold.exists_isPLSphere_one_isPreconnected_sdiff
   have hclosure {σ τ : Finset E} (hτ : τ.Nonempty) (hστ : σ ⊆ τ) {x : E}
       (hx : x ∈ Analysis.Convex.openSimplex σ) : x ∈ closure (Analysis.Convex.openSimplex τ) :=
     convexHull_subset_closure_openSimplex hτ
-      (convexHull_mono (Finset.coe_subset.mpr hστ) (openSimplex_subset_convexHull σ hx))
+      (convexHull_mono (Finset.coe_subset.mpr hστ) (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull σ hx))
   have hjoin {τ : Finset E} (x : E) (hx : x ∈ closure (Analysis.Convex.openSimplex τ)) :
       IsPreconnected (Analysis.Convex.openSimplex τ ∪ {x}) :=
     (convex_openSimplex τ).isPreconnected.subset_closure subset_union_left
@@ -714,7 +714,7 @@ theorem IsCombinatorialManifold.exists_isPLSphere_one_isPreconnected_sdiff
     intro y hy
     obtain ⟨σ, hσ, hyσ⟩ := exists_face_mem_openSimplex K hy.1
     have hσG : σ ∉ G.faces := fun h =>
-      hy.2 (G.convexHull_subset_space h (openSimplex_subset_convexHull σ hyσ))
+      hy.2 (G.convexHull_subset_space h (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull σ hyσ))
     obtain ⟨τ, hτ, hστ, hτcard⟩ :=
       hK.isCombinatorialManifoldWithBoundary.exists_face_superset_card_eq hσ
     let r : {s : Finset E // s ∈ K.faces ∧ s.card = 3} := ⟨τ, hτ, hτcard⟩

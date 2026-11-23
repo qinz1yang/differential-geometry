@@ -114,7 +114,7 @@ theorem mem_geometricLink_boundaryComplex_of_height_eq_of_eventually
     simpa only [r, AffineMap.lineMap_apply_module', add_comm] using
       lineMap_mem_openSegment ℝ q v ht01
   have hrM : r t ∈ M.space :=
-    M.convexHull_subset_space hface (openSimplex_subset_convexHull _ hropen)
+    M.convexHull_subset_space hface (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hropen)
   have hrlevel : ℓ (r t) = ℓ q := by
     simp only [r, map_add, map_smul, map_sub, hvq, sub_self, smul_eq_mul, mul_zero,
       add_zero]

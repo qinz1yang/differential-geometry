@@ -35,7 +35,7 @@ theorem isConeBase_of_space_subset_frontier_convex
     have hle : f y ≤ f x := (closure_minimal hsub hclosed) (hclosure.symm ▸ hy)
     exact sub_nonneg.mpr hle
   have hcenter (s : L.faces) : (s : Finset E).centroid ℝ id ∈ frontier C :=
-    hLC (L.convexHull_subset_space s.property (openSimplex_subset_convexHull _
+    hLC (L.convexHull_subset_space s.property (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _
       (centroid_mem_openSimplex (L.nonempty_of_mem_faces s.property))))
   choose A hpA hnonneg hzero using fun s : L.faces => hsep _ (hcenter s)
   apply isConeBase_of_affine_halfSpaces A L
@@ -43,7 +43,7 @@ theorem isConeBase_of_space_subset_frontier_convex
   intro s hs
   refine ⟨⟨s, hs⟩, fun v hv => ?_⟩
   have hcent := centroid_mem_openSimplex (L.nonempty_of_mem_faces hs)
-  have hcentC := openSimplex_subset_convexHull s hcent
+  have hcentC := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hcent
   have hpos : 0 < weights s (s.centroid ℝ id) v :=
     (mem_openSimplex_self_iff (L.indep hs) hcentC).mp hcent v hv
   have hsum : ∑ w ∈ s, weights s (s.centroid ℝ id) w * A ⟨s, hs⟩ w = 0 := by

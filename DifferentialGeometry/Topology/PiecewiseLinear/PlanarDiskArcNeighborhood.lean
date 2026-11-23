@@ -108,7 +108,7 @@ theorem IsPLBall.exists_isPLBall_neighborhood_with_arc_traces
     apply hr.trans
     apply interior_maximal _ isOpen_ball
     rw [hKspace]
-    exact hTP.trans (openSimplex_subset_convexHull T)
+    exact hTP.trans (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull T)
   let H := ⋃ i, q i '' stdSimplexBoundary 1
   have hH : IsClosed H := isClosed_iUnion_of_finite (fun i =>
     (hq i).isPLSphere_image_stdSimplexBoundary.isPolyhedron.isClosed)

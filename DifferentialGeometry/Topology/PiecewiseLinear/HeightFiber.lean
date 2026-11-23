@@ -58,7 +58,7 @@ theorem eq_height_iff_of_affine_on_faces (R : Geometry.SimplicialComplex ℝ E)
     change a v = r ↔ b (c v) = t
     rw [hcvert v hv]
     exact (hverts v (hvs v hv)).2.2
-  rw [hc (openSimplex_subset_convexHull s hxs)]
+  rw [hc (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxs)]
   change a x = r ↔ (b.comp c) x = t
   rcases hside s hs with hle | hge
   · have hleft : ∀ v ∈ s, a v ≤ r := fun v hv => hle (subset_convexHull ℝ _ hv)

@@ -231,7 +231,7 @@ theorem isCombinatorialSolidTorus (h : IsCylindricalDiagram f P S) (hP : IsPLBal
   obtain ⟨T, -, hTcard, hMT⟩ := exists_affineIndependent_openSimplex_superset 3 hdim
     (isPolyhedron_space M).isCompact.isBounded
   have hor : IsOrientable 3 M := isOrientable_of_space_subset_convexHull M hM T hTcard
-    (hMT.trans (openSimplex_subset_convexHull T))
+    (hMT.trans (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull T))
   have hfM : IsCylindricalDiagram f P M.space := by
     rw [hMsp]
     exact h

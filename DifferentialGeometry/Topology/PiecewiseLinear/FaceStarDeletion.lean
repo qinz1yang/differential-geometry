@@ -51,7 +51,7 @@ theorem exists_isPLHomeomorphOn_eraseTriangleComplex_faceStarComplex
     have hxfront : x ∈ frontier (convexHull ℝ (t : Set _)) := by
       rw [frontier_convexHull_eq_simplexBoundary (K.indep ht) (by simpa using htcard)]
       apply (simplexBoundary t (K.indep ht)).convexHull_subset_space
-        ⟨hst, K.nonempty_of_mem_faces hs, ?_⟩ (openSimplex_subset_convexHull s hx)
+        ⟨hst, K.nonempty_of_mem_faces hs, ?_⟩ (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx)
       intro hst'
       have hcard := congrArg Finset.card hst'
       rcases hscard with hscard | hscard <;> omega

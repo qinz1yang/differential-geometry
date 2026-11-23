@@ -48,7 +48,7 @@ theorem card_le_two_of_locally_injOn_into_line
   by_contra hcon
   obtain ⟨x, hxopen⟩ : ∃ x, x ∈ Analysis.Convex.openSimplex s :=
     ⟨_, centroid_mem_openSimplex (G.nonempty_of_mem_faces hs)⟩
-  have hxhull : x ∈ convexHull ℝ (s : Set E) := openSimplex_subset_convexHull s hxopen
+  have hxhull : x ∈ convexHull ℝ (s : Set E) := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxopen
   have hxspace : x ∈ G.space := G.convexHull_subset_space hs hxhull
   obtain ⟨g, L, S, hLdim, hS, hgpa, hginj, hgL⟩ := hgerm x hxspace
   obtain ⟨O, hO, hxO, hOS⟩ := mem_nhdsWithin.mp hS
