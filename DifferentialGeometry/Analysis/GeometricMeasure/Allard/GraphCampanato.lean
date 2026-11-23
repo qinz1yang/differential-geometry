@@ -645,8 +645,8 @@ private theorem ae_tendsto_hilbertSchmidt_average : ∀ (n m k : ℕ) (G : Eucli
           ((∫⁻ x in closedBall z t, ‖G x - G z‖ₑ) / volume (closedBall z t)) := by
         rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top, ENNReal.div_eq_inv_mul, mul_left_comm]
 
-private theorem center_eq_at_lebesgue_point : ∀ (n m k : ℕ) (G : EuclideanSpace ℝ (Fin n) → (EuclideanSpace ℝ (Fin m) →L[ℝ] EuclideanSpace ℝ (Fin k))) (z : EuclideanSpace ℝ (Fin n)) (T : EuclideanSpace ℝ (Fin m) →L[ℝ] EuclideanSpace ℝ (Fin k)) (A R α s₀ : ℝ), 0 < R → 0 < α → 0 < s₀ → Measurable G → Tendsto (fun t : ℝ => (volume (closedBall z t))⁻¹ * ∫⁻ x in closedBall z t, ENNReal.ofReal (ContinuousLinearMap.hilbertSchmidtInner (G x - G z) (G x - G z))) (𝓝[>] 0) (𝓝 0) → (∀ s : ℝ, 0 < s → s ≤ s₀ → ∫⁻ x in closedBall z (s / 2), ENNReal.ofReal (ContinuousLinearMap.hilbertSchmidtInner (G x - T) (G x - T)) ≤ ENNReal.ofReal (A * s ^ n * (s / R) ^ (2 * α))) → G z = T := by
-  intro n m k G z T A R α s₀ _hR hα hs₀ hG hleb hcamp
+private theorem center_eq_at_lebesgue_point : ∀ (n m k : ℕ) (G : EuclideanSpace ℝ (Fin n) → (EuclideanSpace ℝ (Fin m) →L[ℝ] EuclideanSpace ℝ (Fin k))) (z : EuclideanSpace ℝ (Fin n)) (T : EuclideanSpace ℝ (Fin m) →L[ℝ] EuclideanSpace ℝ (Fin k)) (A R α s₀ : ℝ), 0 < α → 0 < s₀ → Measurable G → Tendsto (fun t : ℝ => (volume (closedBall z t))⁻¹ * ∫⁻ x in closedBall z t, ENNReal.ofReal (ContinuousLinearMap.hilbertSchmidtInner (G x - G z) (G x - G z))) (𝓝[>] 0) (𝓝 0) → (∀ s : ℝ, 0 < s → s ≤ s₀ → ∫⁻ x in closedBall z (s / 2), ENNReal.ofReal (ContinuousLinearMap.hilbertSchmidtInner (G x - T) (G x - T)) ≤ ENNReal.ofReal (A * s ^ n * (s / R) ^ (2 * α))) → G z = T := by
+  intro n m k G z T A R α s₀ hα hs₀ hG hleb hcamp
   have hs_nonneg : ∀ S : EuclideanSpace ℝ (Fin m) →L[ℝ] EuclideanSpace ℝ (Fin k), 0 ≤ ContinuousLinearMap.hilbertSchmidtInner S S := fun S =>
     hilbertSchmidtInner_self_nonneg S
   have hs_sub : ∀ S S' : EuclideanSpace ℝ (Fin m) →L[ℝ] EuclideanSpace ℝ (Fin k),
@@ -770,8 +770,8 @@ private theorem center_eq_at_lebesgue_point : ∀ (n m k : ℕ) (G : EuclideanSp
     le_antisymm (ENNReal.ofReal_eq_zero.1 (nonpos_iff_eq_zero.1 hle)) (hs_nonneg _)
   exact sub_eq_zero.1 (hs_zero _ hh0)
 
-private theorem campanato_center_holder : ∀ (n : ℕ), 1 ≤ n → ∃ C : ℝ, 0 ≤ C ∧ ∀ (m k : ℕ) (G c : EuclideanSpace ℝ (Fin n) → (EuclideanSpace ℝ (Fin m) →L[ℝ] EuclideanSpace ℝ (Fin k))) (A R α : ℝ), 0 ≤ A → 0 < R → 0 < α → α ≤ 1 → Measurable G → (∀ z ∈ closedBall (0 : EuclideanSpace ℝ (Fin n)) (R / 4), ∀ s : ℝ, 0 < s → s ≤ R / 4 → ∫⁻ x in closedBall z (s / 2), ENNReal.ofReal (ContinuousLinearMap.hilbertSchmidtInner (G x - c z) (G x - c z)) ≤ ENNReal.ofReal (A * s ^ n * (s / R) ^ (2 * α))) → ∀ x ∈ ball (0 : EuclideanSpace ℝ (Fin n)) (R / 16), ∀ y ∈ ball (0 : EuclideanSpace ℝ (Fin n)) (R / 16), Real.sqrt (ContinuousLinearMap.hilbertSchmidtInner (c x - c y) (c x - c y)) ≤ C * Real.sqrt A * (‖x - y‖ / R) ^ α := by
-  intro n _
+private theorem campanato_center_holder : ∀ (n : ℕ), ∃ C : ℝ, 0 ≤ C ∧ ∀ (m k : ℕ) (G c : EuclideanSpace ℝ (Fin n) → (EuclideanSpace ℝ (Fin m) →L[ℝ] EuclideanSpace ℝ (Fin k))) (A R α : ℝ), 0 ≤ A → 0 < R → 0 < α → α ≤ 1 → Measurable G → (∀ z ∈ closedBall (0 : EuclideanSpace ℝ (Fin n)) (R / 4), ∀ s : ℝ, 0 < s → s ≤ R / 4 → ∫⁻ x in closedBall z (s / 2), ENNReal.ofReal (ContinuousLinearMap.hilbertSchmidtInner (G x - c z) (G x - c z)) ≤ ENNReal.ofReal (A * s ^ n * (s / R) ^ (2 * α))) → ∀ x ∈ ball (0 : EuclideanSpace ℝ (Fin n)) (R / 16), ∀ y ∈ ball (0 : EuclideanSpace ℝ (Fin n)) (R / 16), Real.sqrt (ContinuousLinearMap.hilbertSchmidtInner (c x - c y) (c x - c y)) ≤ C * Real.sqrt A * (‖x - y‖ / R) ^ α := by
+  intro n
   set v : ℝ := (volume (closedBall (0 : EuclideanSpace ℝ (Fin n)) 1)).toReal with hv_def
   have hV0 : volume (closedBall (0 : EuclideanSpace ℝ (Fin n)) 1) ≠ 0 := (measure_closedBall_pos volume 0 one_pos).ne'
   have hVtop : volume (closedBall (0 : EuclideanSpace ℝ (Fin n)) 1) ≠ ∞ := measure_closedBall_lt_top.ne
@@ -896,10 +896,10 @@ private theorem campanato_center_holder : ∀ (n : ℕ), 1 ≤ n → ∃ C : ℝ
     Real.sq_sqrt hA]
   exact hmain
 
-private theorem campanato_ae_center : ∀ (n m k : ℕ) (G c : EuclideanSpace ℝ (Fin n) → (EuclideanSpace ℝ (Fin m) →L[ℝ] EuclideanSpace ℝ (Fin k))) (A R α B : ℝ), 1 ≤ n → 0 < R → 0 < α → Measurable G → (∀ x, ‖G x‖ ≤ B) → (∀ z ∈ closedBall (0 : EuclideanSpace ℝ (Fin n)) (R / 4), ∀ s : ℝ, 0 < s → s ≤ R / 4 → ∫⁻ x in closedBall z (s / 2), ENNReal.ofReal (ContinuousLinearMap.hilbertSchmidtInner (G x - c z) (G x - c z)) ≤ ENNReal.ofReal (A * s ^ n * (s / R) ^ (2 * α))) → ∀ᵐ z ∂(volume : Measure (EuclideanSpace ℝ (Fin n))), z ∈ ball (0 : EuclideanSpace ℝ (Fin n)) (R / 4) → G z = c z := by
-  intro n m k G c A R α B _hn hR hα hG hB hcamp
+private theorem campanato_ae_center : ∀ (n m k : ℕ) (G c : EuclideanSpace ℝ (Fin n) → (EuclideanSpace ℝ (Fin m) →L[ℝ] EuclideanSpace ℝ (Fin k))) (A R α B : ℝ), 0 < R → 0 < α → Measurable G → (∀ x, ‖G x‖ ≤ B) → (∀ z ∈ closedBall (0 : EuclideanSpace ℝ (Fin n)) (R / 4), ∀ s : ℝ, 0 < s → s ≤ R / 4 → ∫⁻ x in closedBall z (s / 2), ENNReal.ofReal (ContinuousLinearMap.hilbertSchmidtInner (G x - c z) (G x - c z)) ≤ ENNReal.ofReal (A * s ^ n * (s / R) ^ (2 * α))) → ∀ᵐ z ∂(volume : Measure (EuclideanSpace ℝ (Fin n))), z ∈ ball (0 : EuclideanSpace ℝ (Fin n)) (R / 4) → G z = c z := by
+  intro n m k G c A R α B hR hα hG hB hcamp
   filter_upwards [ae_tendsto_hilbertSchmidt_average n m k G B hG hB] with z hz hzR
-  exact center_eq_at_lebesgue_point n m k G z (c z) A R α (R / 4) hR hα
+  exact center_eq_at_lebesgue_point n m k G z (c z) A R α (R / 4) hα
     (by positivity) hG hz (hcamp z (ball_subset_closedBall hzR))
 
 private theorem opNorm_le_hilbertSchmidt_continuous : ∀ (m k : ℕ), (∀ A : EuclideanSpace ℝ (Fin m) →L[ℝ] EuclideanSpace ℝ (Fin k), ‖A‖ ≤ Real.sqrt (ContinuousLinearMap.hilbertSchmidtInner A A)) ∧ Continuous (fun A : EuclideanSpace ℝ (Fin m) →L[ℝ] EuclideanSpace ℝ (Fin k) => Real.sqrt (ContinuousLinearMap.hilbertSchmidtInner A A)) := by
@@ -907,8 +907,8 @@ private theorem opNorm_le_hilbertSchmidt_continuous : ∀ (m k : ℕ), (∀ A : 
   exact ⟨fun A => (le_abs_self _).trans (Real.abs_le_sqrt (sq_norm_le_hilbertSchmidtInner_self A)),
     (ContinuousLinearMap.continuous_hilbertSchmidtInner.comp (continuous_id.prodMk continuous_id)).sqrt⟩
 
-private theorem holder_extension : ∀ (n m k : ℕ) (F : EuclideanSpace ℝ (Fin n) → (EuclideanSpace ℝ (Fin m) →L[ℝ] EuclideanSpace ℝ (Fin k))) (S Z : Set (EuclideanSpace ℝ (Fin n))) (M R α : ℝ), 0 ≤ M → 0 < R → 0 < α → S ⊆ closure Z → (∀ x ∈ Z, ∀ y ∈ Z, Real.sqrt (ContinuousLinearMap.hilbertSchmidtInner (F x - F y) (F x - F y)) ≤ M * (‖x - y‖ / R) ^ α) → ∃ g : EuclideanSpace ℝ (Fin n) → (EuclideanSpace ℝ (Fin m) →L[ℝ] EuclideanSpace ℝ (Fin k)), ContinuousOn g S ∧ (∀ x ∈ Z, g x = F x) ∧ ∀ x ∈ S, ∀ y ∈ S, Real.sqrt (ContinuousLinearMap.hilbertSchmidtInner (g x - g y) (g x - g y)) ≤ M * (‖x - y‖ / R) ^ α := by
-  intro n m k F S Z M R α _hM _hR hα hSZ hF
+private theorem holder_extension : ∀ (n m k : ℕ) (F : EuclideanSpace ℝ (Fin n) → (EuclideanSpace ℝ (Fin m) →L[ℝ] EuclideanSpace ℝ (Fin k))) (S Z : Set (EuclideanSpace ℝ (Fin n))) (M R α : ℝ), 0 < α → S ⊆ closure Z → (∀ x ∈ Z, ∀ y ∈ Z, Real.sqrt (ContinuousLinearMap.hilbertSchmidtInner (F x - F y) (F x - F y)) ≤ M * (‖x - y‖ / R) ^ α) → ∃ g : EuclideanSpace ℝ (Fin n) → (EuclideanSpace ℝ (Fin m) →L[ℝ] EuclideanSpace ℝ (Fin k)), ContinuousOn g S ∧ (∀ x ∈ Z, g x = F x) ∧ ∀ x ∈ S, ∀ y ∈ S, Real.sqrt (ContinuousLinearMap.hilbertSchmidtInner (g x - g y) (g x - g y)) ≤ M * (‖x - y‖ / R) ^ α := by
+  intro n m k F S Z M R α hα hSZ hF
   obtain ⟨hop, hcont⟩ := opNorm_le_hilbertSchmidt_continuous m k
   have hκc : Continuous fun t : ℝ => M * (t / R) ^ α :=
     continuous_const.mul ((Real.continuous_rpow_const hα.le).comp (continuous_id.div_const R))
@@ -974,8 +974,8 @@ private theorem segment_null : ∀ (n : ℕ) (N : Set (EuclideanSpace ℝ (Fin n
   filter_upwards [hprod] with w hw
   exact measure_mono_null (fun t ht => hNN' ht) hw
 
-private theorem lipschitz_ftc : ∀ (ℓ : ℕ) (φ k : ℝ → EuclideanSpace ℝ (Fin ℓ)) (a b : ℝ) (L : ℝ≥0), a ≤ b → LipschitzOnWith L φ (Icc a b) → ContinuousOn k (Icc a b) → (∀ᵐ t ∂(volume : Measure ℝ), t ∈ Ioo a b → HasDerivAt φ (k t) t) → φ b - φ a = ∫ t in a..b, k t := by
-  intro ℓ φ k a b L hab hφ _ hderiv
+private theorem lipschitz_ftc : ∀ (ℓ : ℕ) (φ k : ℝ → EuclideanSpace ℝ (Fin ℓ)) (a b : ℝ) (L : ℝ≥0), a ≤ b → LipschitzOnWith L φ (Icc a b) → (∀ᵐ t ∂(volume : Measure ℝ), t ∈ Ioo a b → HasDerivAt φ (k t) t) → φ b - φ a = ∫ t in a..b, k t := by
+  intro ℓ φ k a b L hab hφ hderiv
   set ψ : ℝ → EuclideanSpace ℝ (Fin ℓ) := fun t => φ (projIcc a b hab t) with hψ
   have hψL : LipschitzWith L ψ := by
     have h := hφ.to_restrict.comp (LipschitzWith.projIcc hab)
@@ -1144,7 +1144,7 @@ private theorem line_integral_rep : ∀ (n ℓ : ℕ) (f : EuclideanSpace ℝ (F
         simpa only [one_smul] using ((hasDerivAt_id' t).smul_const (y - x)).const_add (x + w)
       exact hfd.comp_hasDerivAt t hσ
     have hftc := lipschitz_ftc ℓ φ k 0 1 (K * ‖y - x‖₊) zero_le_one hφ
-      hk hderiv
+      hderiv
     have hyx : x + w + (y - x) = y + w := by abel
     simp only [φ, k, zero_smul, add_zero, one_smul, hyx] at hftc
     change f (y + w) - f (x + w) - I (x + w, y + w) = 0
@@ -1214,13 +1214,13 @@ private theorem lipschitz_hasFDerivAt_of_ae : ∀ (n ℓ : ℕ) (f : EuclideanSp
   exact hasFDerivAt_of_line_integral n ℓ f g (ball c r) x isOpen_ball hx
     hg hrep
 
-private theorem c1_holder_of_ae_fderiv : ∀ (n ℓ : ℕ) (f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin ℓ)) (c : EuclideanSpace ℝ (Fin n)) (r : ℝ) (K : ℝ≥0) (Z : Set (EuclideanSpace ℝ (Fin n))) (M R α : ℝ), 0 ≤ M → 0 < R → 0 < α → LipschitzOnWith K f (ball c r) → Z ⊆ ball c r → volume (ball c r \ Z) = 0 → (∀ x ∈ Z, DifferentiableAt ℝ f x) → (∀ x ∈ Z, ∀ y ∈ Z, Real.sqrt (ContinuousLinearMap.hilbertSchmidtInner (fderiv ℝ f x - fderiv ℝ f y) (fderiv ℝ f x - fderiv ℝ f y)) ≤ M * (‖x - y‖ / R) ^ α) → ContDiffOn ℝ 1 f (ball c r) ∧ ∀ x ∈ ball c r, ∀ y ∈ ball c r, Real.sqrt (ContinuousLinearMap.hilbertSchmidtInner (fderiv ℝ f x - fderiv ℝ f y) (fderiv ℝ f x - fderiv ℝ f y)) ≤ M * (‖x - y‖ / R) ^ α := by
-  intro n ℓ f c r K Z M R α hM hR hα hf _hZ hnull hdiff hhol
+private theorem c1_holder_of_ae_fderiv : ∀ (n ℓ : ℕ) (f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin ℓ)) (c : EuclideanSpace ℝ (Fin n)) (r : ℝ) (K : ℝ≥0) (Z : Set (EuclideanSpace ℝ (Fin n))) (M R α : ℝ), 0 < α → LipschitzOnWith K f (ball c r) → volume (ball c r \ Z) = 0 → (∀ x ∈ Z, DifferentiableAt ℝ f x) → (∀ x ∈ Z, ∀ y ∈ Z, Real.sqrt (ContinuousLinearMap.hilbertSchmidtInner (fderiv ℝ f x - fderiv ℝ f y) (fderiv ℝ f x - fderiv ℝ f y)) ≤ M * (‖x - y‖ / R) ^ α) → ContDiffOn ℝ 1 f (ball c r) ∧ ∀ x ∈ ball c r, ∀ y ∈ ball c r, Real.sqrt (ContinuousLinearMap.hilbertSchmidtInner (fderiv ℝ f x - fderiv ℝ f y) (fderiv ℝ f x - fderiv ℝ f y)) ≤ M * (‖x - y‖ / R) ^ α := by
+  intro n ℓ f c r K Z M R α hα hf hnull hdiff hhol
   have hdense : ball c r ⊆ closure Z :=
     sdiff_eq_empty.mp <| (isOpen_ball.sdiff isClosed_closure).eq_empty_of_measure_zero <|
       measure_mono_null (sdiff_subset_sdiff_right subset_closure) hnull
   obtain ⟨g, hg, hgZ, hgB⟩ := holder_extension n n ℓ (fderiv ℝ f)
-    (ball c r) Z M R α hM hR hα hdense hhol
+    (ball c r) Z M R α hα hdense hhol
   have hae : ∀ᵐ x ∂(volume : Measure (EuclideanSpace ℝ (Fin n))), x ∈ ball c r → HasFDerivAt f (g x) x := by
     filter_upwards [measure_eq_zero_iff_ae_notMem.mp hnull] with x hx hxB
     have hxZ : x ∈ Z := not_not.mp fun h => hx ⟨hxB, h⟩
@@ -1803,7 +1803,7 @@ theorem graph_c1_holder_of_tiltExcess_decay {n ℓ : ℕ} (hn : 1 ≤ n) {p : �
                   q (EuclideanSpace.finAddEquivProd.symm (v, fderiv ℝ f z v))) =
                   (S (q (EuclideanSpace.finAddEquivProd.symm (z, f z)))).toSubmodule := by
   obtain ⟨L₀, hL₀pos, hL₀le, hAlg1, -⟩ := exists_starProjection_graph_bilipschitz n ℓ
-  obtain ⟨C₃, hC₃, hHolc⟩ := campanato_center_holder n hn
+  obtain ⟨C₃, hC₃, hHolc⟩ := campanato_center_holder n
   have hsqrt_ge : 1 ≤ Real.sqrt n := Real.one_le_sqrt.2 (by exact_mod_cast hn)
   have hsqrt_pos : 0 < Real.sqrt n := one_pos.trans_le hsqrt_ge
   have hLpos : 0 < L₀ / Real.sqrt n := div_pos hL₀pos hsqrt_pos
@@ -1835,7 +1835,7 @@ theorem graph_c1_holder_of_tiltExcess_decay {n ℓ : ℕ} (hn : 1 ≤ n) {p : �
   have hGmeas : Measurable G :=
     (continuous_starProjection_graph q).measurable.comp (measurable_fderiv ℝ f)
   have hGbd : ∀ x, ‖G x‖ ≤ 1 := fun x => Submodule.starProjection_norm_le _
-  have hGc := campanato_ae_center n (n + ℓ) (n + ℓ) G c A R α 1 hn hR hα0 hGmeas hGbd hCamp
+  have hGc := campanato_ae_center n (n + ℓ) (n + ℓ) G c A R α 1 hR hα0 hGmeas hGbd hCamp
   have hcHol := hHolc (n + ℓ) (n + ℓ) G c A R α hA hR hα0 hα1 hGmeas hCamp
   have hsub : ball (0 : EuclideanSpace ℝ (Fin n)) (R / 16) ⊆ closedBall 0 R :=
     ball_subset_closedBall.trans (closedBall_subset_closedBall (by linarith))
@@ -1877,7 +1877,7 @@ theorem graph_c1_holder_of_tiltExcess_decay {n ℓ : ℕ} (hn : 1 ≤ n) {p : �
     exact h1
   obtain ⟨hC1, hHol⟩ := c1_holder_of_ae_fderiv n ℓ f 0 (R / 16)
     (Real.toNNReal (L₀ / Real.sqrt n)) Z (C₃ * Real.sqrt A) R α
-    (mul_nonneg hC₃ (Real.sqrt_nonneg A)) hR hα0 hfLb hZsub hZnull (fun x hx => hx.2.1) hZHol
+    hα0 hfLb hZnull (fun x hx => hx.2.1) hZHol
   refine ⟨hC1, hHol, ?_⟩
   have hGcont : ContinuousOn G (ball (0 : EuclideanSpace ℝ (Fin n)) (R / 16)) :=
     (continuous_starProjection_graph q).comp_continuousOn
