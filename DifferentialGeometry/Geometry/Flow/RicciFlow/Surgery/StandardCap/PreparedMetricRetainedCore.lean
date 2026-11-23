@@ -60,8 +60,8 @@ variable (U : Opens M) (g : SmoothRiemannianMetric I U)
 variable (R : Set (ConnectedComponents (cutCore f)))
 variable (hRet : MapsTo (Subtype.val : cutCore f → M) (retainedCore f R) U)
 variable (c : ℝ) (hc : 4 ≤ c)
-local notation "RetTensorGRet" => finiteCapRetained transitionEnd_pos hδ f hf hdisj R
-local notation "RetTensorGOld" => finiteRetainedInteriorOpens transitionEnd_pos hδ f hf hdisj R
+
+
 local notation "RetTensorGB" => {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}
 variable (x₀ : ι → U) (order : ι → ℕ)
 variable (d₀ : ∀ i, normalizedDatum g (x₀ i) (precision i) (order i))
