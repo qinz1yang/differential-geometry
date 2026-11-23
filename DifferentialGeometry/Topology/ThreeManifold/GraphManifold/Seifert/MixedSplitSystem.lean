@@ -160,7 +160,7 @@ def toCutSystem : EmbeddedCutSystem (NoCuts.carrier A) kind where
     (P.collarPoint_portEquiv_symm _ _).symm
   seam_pos c t s hs h1 := (P.seam_pos _ t s hs h1).trans
     (P.collarPoint_portEquiv_symm _ _).symm
-  seam_interior c x _ := ClosedPieceSystem.interior_mem x
+  seam_interior c x _ := BoundarylessManifold.isInteriorPoint
   external_local i := i.elim0
   overlap j j' q q' hq := by
     rcases P.overlap _ _ q q' hq with he | he
@@ -337,11 +337,6 @@ def restrict (K : ConnectedComponents N.Carrier) (hK : ∃ i, P.pieceComp i = K)
       refine ⟨⟨c, hcK⟩, t, Subtype.ext ?_⟩
       exact hc.trans (codRestrictOpens_apply _ _ _ (P.seam_mem K ⟨c, hcK⟩ h0)).symm
 
-open Classical in
-theorem card_seam_restrict (K : ConnectedComponents N.Carrier) (hK : ∃ i, P.pieceComp i = K) :
-    Fintype.card (P.restrict K hK).Seam = Fintype.card {c : P.Seam // P.seamComp c = K} :=
-  Fintype.card_congr (Equiv.refl _)
-
 end Component
 
 end MixedClosedSystem
@@ -365,7 +360,12 @@ theorem card_seam_restrict_add (K₁ K₂ : ConnectedComponents N.Carrier) (hne 
     Fintype.card (P.restrict K₁ h₁).Seam + Fintype.card (P.restrict K₂ h₂).Seam =
       Fintype.card P.Seam := by
   classical
-  rw [MixedClosedSystem.card_seam_restrict, MixedClosedSystem.card_seam_restrict]
+  rw [show Fintype.card (P.restrict K₁ h₁).Seam =
+        Fintype.card {c : P.Seam // P.seamComp c = K₁} from
+      Fintype.card_congr (Equiv.refl _),
+    show Fintype.card (P.restrict K₂ h₂).Seam =
+        Fintype.card {c : P.Seam // P.seamComp c = K₂} from
+      Fintype.card_congr (Equiv.refl _)]
   have e : {c : P.Seam // P.seamComp c = K₂} ≃ {c : P.Seam // ¬ P.seamComp c = K₁} :=
     Equiv.subtypeEquivRight fun c => by
       constructor

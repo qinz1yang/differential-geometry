@@ -402,10 +402,6 @@ end Frozen
 
 section Count
 
-include D hC in
-theorem finite_capComponents : Finite (ConnectedComponents X.capped.Carrier) :=
-  Finite.of_surjective _ fun c => exists_capPiece_comp D hC c
-
 theorem card_inner_capSeam (hj : j ∉ σ.prot) :
     Fintype.card {x : CapSeam σ j // x.1 ∉ σ.prot} + 1 = σ.innerCount := by
   classical
@@ -428,29 +424,28 @@ theorem capInnerEquiv_symm_seamEquiv (x : {x : CapSeam σ j // x.1 ∉ σ.prot})
       ((capInnerEquiv D hC).symm x).2.1).1 = x.1 :=
   seamEquiv_capSeamSub D hC _ x
 
-theorem innerCount_capStage_eq_card (c : ConnectedComponents X.capped.Carrier) :
-    (capStage D hC c).innerCount = Fintype.card {d : Fin (capStage D hC c).toTorus.pairing.count //
-      d ∉ (capStage D hC c).prot} :=
-  (Fintype.card_coe _).symm.trans
-    (Fintype.card_congr (Equiv.subtypeEquivRight fun _ => Finset.mem_compl))
-
 theorem sum_innerCount_capStage :
-    (haveI := finite_capComponents D hC; letI := Fintype.ofFinite (ConnectedComponents
+    (haveI := Finite.of_surjective _ fun c => exists_capPiece_comp D hC c;
+      letI := Fintype.ofFinite (ConnectedComponents
       X.capped.Carrier); ∑ c, (capStage D hC c).innerCount) + 1 = σ.innerCount := by
-  have := finite_capComponents D hC
+  have := Finite.of_surjective _ fun c => exists_capPiece_comp D hC c
   let _ := Fintype.ofFinite (ConnectedComponents X.capped.Carrier)
   calc (∑ c, (capStage D hC c).innerCount) + 1 = Fintype.card
         (Σ c, {d : Fin (capStage D hC c).toTorus.pairing.count //
           d ∉ (capStage D hC c).prot}) + 1 := by
         rw [Fintype.card_sigma]
-        simp only [innerCount_capStage_eq_card]
+        simp only [show ∀ c, (capStage D hC c).innerCount =
+            Fintype.card {d : Fin (capStage D hC c).toTorus.pairing.count //
+              d ∉ (capStage D hC c).prot} from fun c =>
+          (Fintype.card_coe _).symm.trans
+            (Fintype.card_congr (Equiv.subtypeEquivRight fun _ => Finset.mem_compl))]
     _ = Fintype.card {x : CapSeam σ j // x.1 ∉ σ.prot} + 1 := by
         rw [Fintype.card_congr (capInnerEquiv D hC)]
     _ = σ.innerCount := card_inner_capSeam h.1
 
 theorem innerCount_capStage_lt (c : ConnectedComponents X.capped.Carrier) :
     (capStage D hC c).innerCount < σ.innerCount := by
-  have := finite_capComponents D hC
+  have := Finite.of_surjective _ fun c => exists_capPiece_comp D hC c
   let _ := Fintype.ofFinite (ConnectedComponents X.capped.Carrier)
   have h1 : (∑ c', (capStage D hC c').innerCount) + 1 = σ.innerCount :=
     sum_innerCount_capStage D hC

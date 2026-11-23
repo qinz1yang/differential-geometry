@@ -24,15 +24,6 @@ noncomputable def conjSphericalSpaceFormGroupSubgroup (G : SphericalSpaceFormGro
     (φ : SphericalSpaceFormOrientationClosure.E4 ≃ₗᵢ[ℝ] SphericalSpaceFormOrientationClosure.E4) : Subgroup (SphericalSpaceFormOrientationClosure.E4 ≃ₗᵢ[ℝ] SphericalSpaceFormOrientationClosure.E4) :=
   G.group.map (MulAut.conj φ)
 
-theorem conjSphericalSpaceFormGroupSubgroup_finite (G : SphericalSpaceFormGroup)
-    (φ : SphericalSpaceFormOrientationClosure.E4 ≃ₗᵢ[ℝ] SphericalSpaceFormOrientationClosure.E4) : Finite ↥(conjSphericalSpaceFormGroupSubgroup G φ) :=
-  Finite.of_surjective (fun γ : G.group =>
-    (⟨(MulAut.conj φ) γ.val, ⟨γ.val, γ.2, rfl⟩⟩ :
-      ↥(conjSphericalSpaceFormGroupSubgroup G φ)))
-    (fun η => by
-      obtain ⟨γ₀, hγ₀G, hγ₀⟩ := Subgroup.mem_map.mp η.2
-      exact ⟨⟨γ₀, hγ₀G⟩, Subtype.ext hγ₀⟩)
-
 theorem sphereDiffeo_conj_apply_iff (φ γ : SphericalSpaceFormOrientationClosure.E4 ≃ₗᵢ[ℝ] SphericalSpaceFormOrientationClosure.E4) (x : SphericalSpaceFormOrientationClosure.S3) :
     Geometry.sphereDiffeo (n := 3) (MulAut.conj φ γ) x = x ↔
       Geometry.sphereDiffeo (n := 3) γ (Geometry.sphereDiffeo (n := 3) φ.symm x) =
@@ -107,7 +98,12 @@ theorem conjSphericalSpaceFormGroupSubgroup_free (G : SphericalSpaceFormGroup)
 noncomputable def conjSphericalSpaceFormGroup (G : SphericalSpaceFormGroup)
     (φ : SphericalSpaceFormOrientationClosure.E4 ≃ₗᵢ[ℝ] SphericalSpaceFormOrientationClosure.E4) : SphericalSpaceFormGroup where
   group := conjSphericalSpaceFormGroupSubgroup G φ
-  finite := conjSphericalSpaceFormGroupSubgroup_finite G φ
+  finite := Finite.of_surjective (fun γ : G.group =>
+    (⟨(MulAut.conj φ) γ.val, ⟨γ.val, γ.2, rfl⟩⟩ :
+      ↥(conjSphericalSpaceFormGroupSubgroup G φ)))
+    (fun η => by
+      obtain ⟨γ₀, hγ₀G, hγ₀⟩ := Subgroup.mem_map.mp η.2
+      exact ⟨⟨γ₀, hγ₀G⟩, Subtype.ext hγ₀⟩)
   positive := conjSphericalSpaceFormGroupSubgroup_positive G φ
   free := conjSphericalSpaceFormGroupSubgroup_free G φ
 

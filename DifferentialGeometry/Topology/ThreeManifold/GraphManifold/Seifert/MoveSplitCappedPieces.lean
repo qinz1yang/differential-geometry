@@ -79,10 +79,6 @@ attribute [instance] ClosedPieceSystem.fintypePiece ClosedPieceSystem.fintypeSea
 
 namespace ClosedPieceSystem
 
-theorem interior_mem {A : ConnectedClosedOrientedManifold.{u} 3} (x : A.Carrier) :
-    x ∈ (NoCuts.carrier A).interior :=
-  BoundarylessManifold.isInteriorPoint
-
 section Reindex
 
 variable {A : ConnectedClosedOrientedManifold.{u} 3} (P : ClosedPieceSystem.{u} A.Carrier)
@@ -152,7 +148,7 @@ def toEmbeddedPieceSystem : EmbeddedPieceSystem (NoCuts.carrier A) where
     (P.collarPoint_portEquiv_symm _ _ _ _).symm
   seam_pos c t s hs h1 := (P.seam_pos _ t s hs h1).trans
     (P.collarPoint_portEquiv_symm _ _ _ _).symm
-  seam_interior c x _ := interior_mem x
+  seam_interior c x _ := BoundarylessManifold.isInteriorPoint
   external_local i := i.elim0
   overlap j j' q q' hq := by
     rcases P.overlap _ _ q q' hq with he | he
@@ -331,15 +327,12 @@ def restrict (K : ConnectedComponents N.Carrier) (hK : ∃ i, P.pieceComp i = K)
       exact hc.trans (codRestrictOpens_apply _ _ _ (P.seam_mem K ⟨c, hcK⟩ h0)).symm
 
 open Classical in
-theorem card_seam_restrict (K : ConnectedComponents N.Carrier) (hK : ∃ i, P.pieceComp i = K) :
-    Fintype.card (P.restrict K hK).Seam = Fintype.card {c : P.Seam // P.seamComp c = K} :=
-  Fintype.card_congr (Equiv.refl _)
-
-open Classical in
 theorem card_seam_restrict_of_forall (K : ConnectedComponents N.Carrier)
     (hK : ∃ i, P.pieceComp i = K) (hall : ∀ c, P.seamComp c = K) :
     Fintype.card (P.restrict K hK).Seam = Fintype.card P.Seam := by
-  rw [card_seam_restrict]
+  rw [show Fintype.card (P.restrict K hK).Seam =
+      Fintype.card {c : P.Seam // P.seamComp c = K} from
+    Fintype.card_congr (Equiv.refl _)]
   exact Fintype.card_congr (Equiv.subtypeUnivEquiv hall)
 
 open Classical in
@@ -349,7 +342,12 @@ theorem card_seam_restrict_add (K₁ K₂ : ConnectedComponents N.Carrier) (hne 
     Fintype.card (P.restrict K₁ h₁).Seam + Fintype.card (P.restrict K₂ h₂).Seam =
       Fintype.card P.Seam := by
   classical
-  rw [card_seam_restrict, card_seam_restrict]
+  rw [show Fintype.card (P.restrict K₁ h₁).Seam =
+        Fintype.card {c : P.Seam // P.seamComp c = K₁} from
+      Fintype.card_congr (Equiv.refl _),
+    show Fintype.card (P.restrict K₂ h₂).Seam =
+        Fintype.card {c : P.Seam // P.seamComp c = K₂} from
+      Fintype.card_congr (Equiv.refl _)]
   have e : {c : P.Seam // P.seamComp c = K₂} ≃ {c : P.Seam // ¬ P.seamComp c = K₁} :=
     Equiv.subtypeEquivRight fun c => by
       constructor
