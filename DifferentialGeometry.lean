@@ -8349,7 +8349,6 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.EmbeddedSliceEmbeddi
 public import DifferentialGeometry.Geometry.Comparison.Soul.EmbeddedSliceManifold
 public import DifferentialGeometry.Geometry.Comparison.Soul.Euclidean
 public import DifferentialGeometry.Geometry.Comparison.Soul.GeodesicInterior
-public import DifferentialGeometry.Geometry.Comparison.Soul.InducedSliceConnection
 public import DifferentialGeometry.Geometry.Comparison.Soul.InducedSliceMetric
 public import DifferentialGeometry.Geometry.Comparison.Soul.InwardMinimizingDirections
 public import DifferentialGeometry.Geometry.Comparison.Soul.NoncriticalDistance
