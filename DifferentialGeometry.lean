@@ -13026,7 +13026,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocationC
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LongDepthCurvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallFromBufferedTrace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallFromTracedRegion
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MappedTimeJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricCompare
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricCutCapPresentationInvariants
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricLowerBoundBallImage
