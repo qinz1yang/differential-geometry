@@ -1290,7 +1290,6 @@ public import DifferentialGeometry.Analysis.Elliptic.Euclidean.GradientEstimate
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic.Comparison
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic.Decay
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic.EnergyDecay
-public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic.GradientRegularity
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.HarmonicApproximation
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.InteriorGradient
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.LaplaceCoefficient
