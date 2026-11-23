@@ -122,6 +122,7 @@ public import Mathlib.Topology.UniformSpace.OfCompactT2
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.SmoothTransition
 public import DifferentialGeometry.Analysis.Complex.Circle
 public import DifferentialGeometry.Analysis.ODE.NestedCircles
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelFamily.Defs
 
 @[expose] public section
 
@@ -135,11 +136,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
 
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-
-def vBlend (ρ : ℝ) : ℝ := Real.smoothTransition (ρ - 1)
-
-def vRadius (l : Fin 3) (ρ : ℝ) : ℝ :=
-  if l.val = 0 then (21 - ρ) / 6 else (1 - vBlend ρ) * (7 - ρ) + vBlend ρ * (6 / ρ)
 
 theorem vBlend_of_le {ρ : ℝ} (h : ρ ≤ 1) : vBlend ρ = 0 :=
   Real.smoothTransition.zero_of_nonpos (by linarith)
@@ -163,9 +159,6 @@ theorem vRadius_eq_six_div {l : Fin 3} (hl : l.val ≠ 0) {ρ : ℝ} (h : 2 ≤ 
     vRadius l ρ = 6 / ρ := by
   simp only [vRadius, hl, ↓reduceIte, vBlend_of_ge h]
   ring
-
-theorem vRadius_zero_eq (l : Fin 3) {ρ : ℝ} (hl : l.val = 0) : vRadius l ρ = (21 - ρ) / 6 := by
-  simp [vRadius, hl]
 
 theorem contDiffAt_vRadius (l : Fin 3) {ρ : ℝ} (hρ : 0 < ρ) : ContDiffAt ℝ ∞ (vRadius l) ρ := by
   unfold vRadius
@@ -275,8 +268,6 @@ theorem nestedOn_of_deriv {c : ℝ → ℂ} {r : ℝ → ℝ} {c' : ℝ → ℂ}
     NestedOn c r (Icc a b) := by
   exact DifferentialGeometry.Analysis.nestedOn_of_norm_deriv_le hε hc hr hb
 
-def sideBlend (ρ : ℝ) : ℝ := Real.smoothTransition (2 * ρ - 4)
-
 theorem sideBlend_of_le {ρ : ℝ} (h : ρ ≤ 2) : sideBlend ρ = 0 :=
   Real.smoothTransition.zero_of_nonpos (by linarith)
 
@@ -294,8 +285,6 @@ theorem hasDerivAt_sideBlend (ρ : ℝ) :
   convert h2 using 1
   · exact funext fun y => rfl
   · ring
-
-def polarDeriv (l : Fin 3) (ρ : ℝ) : ℝ := if l.val = 0 then -(1 / 3) else -(3 / ρ ^ 2)
 
 theorem hasDerivAt_vRadius_two_mul (l : Fin 3) {ρ : ℝ} (hρ : 1 < ρ) :
     HasDerivAt (fun x => vRadius l (2 * x)) (polarDeriv l ρ) ρ := by
@@ -327,36 +316,9 @@ theorem hasDerivAt_vRadius_two_mul (l : Fin 3) {ρ : ℝ} (hρ : 1 < ρ) :
     · simp only [id]
       field_simp
 
-structure CollarData (l : Fin 3) where
-  C : ℝ → ℂ
-  R : ℝ → ℝ
-  a : ℝ → ℝ
-  turn : ℝ
-  C' : ℝ → ℂ
-  R' : ℝ → ℝ
-  smoothC : ContDiffOn ℝ ∞ C (Ioo 1 4)
-  smoothR : ContDiffOn ℝ ∞ R (Ioo 1 4)
-  smootha : ContDiffOn ℝ ∞ a (Ioo 1 4)
-  hasDerivC : ∀ ρ ∈ Ioo (1 : ℝ) 4, HasDerivAt C (C' ρ) ρ
-  hasDerivR : ∀ ρ ∈ Ioo (1 : ℝ) 4, HasDerivAt R (R' ρ) ρ
-  margin : ∀ ρ ∈ Icc (2 : ℝ) 3, ‖C' ρ‖ ≤ -R' ρ - 1 / 200
-  inside : ∀ ρ ∈ Icc (2 : ℝ) 3, ‖C ρ‖ + R ρ ≤ vRadius l (2 * ρ)
-  R_pos : ∀ ρ ∈ Icc (2 : ℝ) 3, 0 < R ρ
-  a_lt : ∀ ρ ∈ Ioo (2 : ℝ) 4, |a ρ| < 1
-
 namespace CollarData
 
 variable {l : Fin 3} (D : CollarData l)
-
-def famC (ρ : ℝ) : ℂ := (sideBlend ρ : ℂ) * D.C ρ
-
-def famR (ρ : ℝ) : ℝ := (1 - sideBlend ρ) * vRadius l (2 * ρ) + sideBlend ρ * D.R ρ
-
-def famA (ρ : ℝ) : ℝ := sideBlend ρ * D.a ρ
-
-def famMu (ρ : ℝ) : Circle := Circle.exp (Real.pi * (sideBlend ρ * D.turn))
-
-def point (q : Circle × ℝ) : ℂ := nestedPoint D.famC D.famR D.famMu D.famA q
 
 theorem point_of_le_two {q : Circle × ℝ} (h : q.2 ≤ 2) :
     D.point q = (vRadius l (2 * q.2) : ℂ) * (q.1 : ℂ) := by
@@ -435,14 +397,6 @@ theorem famC_of_le {ρ : ℝ} (h : ρ ≤ 2) : D.famC ρ = 0 := by
 
 theorem famR_of_le {ρ : ℝ} (h : ρ ≤ 2) : D.famR ρ = vRadius l (2 * ρ) := by
   simp [famR, sideBlend_of_le h]
-
-def famC' (ρ : ℝ) : ℂ :=
-  ((2 * deriv Real.smoothTransition (2 * ρ - 4) : ℝ) : ℂ) * D.C ρ + (sideBlend ρ : ℂ) * D.C' ρ
-
-def famR' (ρ : ℝ) : ℝ :=
-  -(2 * deriv Real.smoothTransition (2 * ρ - 4)) * vRadius l (2 * ρ) +
-    (1 - sideBlend ρ) * polarDeriv l ρ +
-    ((2 * deriv Real.smoothTransition (2 * ρ - 4)) * D.R ρ + sideBlend ρ * D.R' ρ)
 
 theorem hasDerivAt_famC {ρ : ℝ} (h : ρ ∈ Ioo (1 : ℝ) 4) : HasDerivAt D.famC (D.famC' ρ) ρ := by
   exact (hasDerivAt_sideBlend ρ).ofReal_comp.mul (D.hasDerivC ρ h)
@@ -563,8 +517,6 @@ end CollarData
 
 section Data
 
-def collarDepth (ρ : ℝ) : ℝ := 2 * (3 - ρ) / 3
-
 theorem outer_margin_aux (A x : ℝ) (hA : |A| = 3 / 2) (hx1 : 17 / 6 ≤ x) (hx2 : x ≤ 3) :
     |2 * A * x * (1 / 6) / (A ^ 2 - x ^ 2) ^ 2| ≤
       -(((1 / 6) * (1 * (x ^ 2 - A ^ 2)) - x * (1 * (2 * x * (1 / 6)))) /
@@ -637,26 +589,6 @@ theorem inner_inside_aux (A ρ : ℝ) (hA : |A| = 3) (h2 : 2 ≤ ρ) (h3 : ρ �
   rw [abs_of_pos hD, show -1 * ((1 + (-1 / 6) * ρ) ^ 2 - 9) = 9 - (1 + (-1 / 6) * ρ) ^ 2 by ring]
   rw [← add_div, div_le_div_iff₀ hD (by linarith)]
   nlinarith
-
-def zeroData (l : Fin 3) (hl : l.val = 0) (c : ℝ) (hc : |c| = 3 / 2) : CollarData l where
-  C _ := (c : ℂ)
-  R ρ := 1 + (-1 / 6) * ρ
-  a _ := 0
-  turn := 0
-  C' _ := 0
-  R' _ := -1 / 6
-  smoothC := contDiffOn_const
-  smoothR := (contDiff_const.add (contDiff_const.mul contDiff_id)).contDiffOn
-  smootha := contDiffOn_const
-  hasDerivC ρ _ := hasDerivAt_const ρ _
-  hasDerivR ρ _ := by
-    simpa using ((hasDerivAt_id ρ).const_mul (-1 / 6 : ℝ)).const_add 1
-  margin ρ _ := by norm_num
-  inside ρ hρ := by
-    rw [vRadius_zero_eq l hl, Complex.norm_real, Real.norm_eq_abs, hc]
-    linarith [hρ.2]
-  R_pos ρ hρ := by linarith [hρ.2]
-  a_lt ρ _ := by norm_num
 
 def outerData (l : Fin 3) (hl : l.val ≠ 0) (A : ℝ) (hA : |A| = 3 / 2) : CollarData l where
   C ρ := ((A / (A ^ 2 - (5 / 2 + 1 / 6 * ρ) ^ 2) : ℝ) : ℂ)
