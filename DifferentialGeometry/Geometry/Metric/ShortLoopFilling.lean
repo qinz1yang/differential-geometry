@@ -26,11 +26,6 @@ abbrev constantContractibleLoops (Q : Type*) [TopologicalSpace Q] :
   ⟨fun q => ⟨constantLoops q, isContractibleLoop_constant q⟩,
     constantLoops.continuous.subtype_mk _⟩
 
-private theorem edist_proj_le (x y : ℝ) :
-    edist ((x : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) ((y : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) ≤ edist x y := by
-  rw [edist_dist, edist_dist, dist_eq_norm, dist_eq_norm, ← AddCircle.coe_sub]
-  exact ENNReal.ofReal_le_ofReal QuotientAddGroup.norm_mk_le_norm
-
 private theorem loopLength_eq_riemannianCurveLength_real
     {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
     {Q' : Type*} [TopologicalSpace Q'] [ChartedSpace E' Q'] [IsManifold 𝓘(ℝ, E') ∞ Q']
@@ -43,7 +38,11 @@ private theorem loopLength_eq_riemannianCurveLength_real
     intro x y
     have h := hlip.choose_spec (x : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle) (y : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)
     simp only [loopLift] at h ⊢
-    exact h.trans (mul_le_mul' le_rfl (_root_.DifferentialGeometry.Geometry.edist_proj_le x y))
+    exact h.trans (mul_le_mul' le_rfl
+      (show edist ((x : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle))
+          ((y : DifferentialGeometry.RicciFlow.Surgery.Topology.Circle)) ≤ edist x y from by
+        rw [edist_dist, edist_dist, dist_eq_norm, dist_eq_norm, ← AddCircle.coe_sub]
+        exact ENNReal.ofReal_le_ofReal QuotientAddGroup.norm_mk_le_norm))
   rw [riemannianCurveLength_eq_integral g hb 0 1]
   simp only [loopLength, riemannianCurveSpeed, loopVelocity, loopLift]
 
