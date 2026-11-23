@@ -60,12 +60,6 @@ private theorem finiteJet_mvfderiv_tangentConstInChart [IsManifold I 1 M] {f : M
   rfl
 
 omit [CompleteSpace E] in
-private theorem finiteJet_mem_baseSet {s : ℕ} {x₀ q : M} (hq : q ∈ (chartAt H x₀).source) :
-    q ∈ (trivializationAt (Tensor0SModel s ℝ E) (fun p : M => Tensor0SSpace s I p) x₀).baseSet := by
-  change q ∈ (trivializationAt E (TangentSpace I) x₀).baseSet
-  simpa [TangentBundle.trivializationAt_baseSet] using hq
-
-omit [CompleteSpace E] in
 private theorem finiteJet_section_of_chart {s : ℕ} (T : (x : M) → Tensor0SSpace s I x)
     {x₀ q : M} (hq : q ∈ (chartAt H x₀).source)
     (hT : ContDiffWithinAt ℝ 2
@@ -75,7 +69,7 @@ private theorem finiteJet_section_of_chart {s : ℕ} (T : (x : M) → Tensor0SSp
       (fun p : M => (⟨p, T p⟩ :
         TotalSpace (Tensor0SModel s ℝ E) (fun p : M => Tensor0SSpace s I p))) q := by
   let e := trivializationAt (Tensor0SModel s ℝ E) (fun p : M => Tensor0SSpace s I p) x₀
-  refine (e.contMDiffAt_section_iff (finiteJet_mem_baseSet hq)).mpr ?_
+  refine (e.contMDiffAt_section_iff (by change q ∈ (trivializationAt E (TangentSpace I) x₀).baseSet; simpa [TangentBundle.trivializationAt_baseSet] using hq)).mpr ?_
   have hext : ContMDiffAt I 𝓘(ℝ, E) 2 (extChartAt I x₀) q :=
     (contMDiffAt_extChartAt' (I := I) (n := 2) hq)
   have hcomp : ContMDiffAt I 𝓘(ℝ, Tensor0SModel s ℝ E) 2
@@ -101,7 +95,7 @@ private theorem finiteJet_chart_center_diff {r : ℕ} (β : (x : M) → Tensor0S
       (tensor0SModelInChart (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) r x₀ β)
       (Set.range I) (extChartAt I x₀ x₀) := by
   let e := trivializationAt (Tensor0SModel r ℝ E) (fun p : M => Tensor0SSpace r I p) x₀
-  have hx : x₀ ∈ e.baseSet := finiteJet_mem_baseSet (mem_chart_source H x₀)
+  have hx : x₀ ∈ e.baseSet := (by change x₀ ∈ (trivializationAt E (TangentSpace I) x₀).baseSet; simp [TangentBundle.trivializationAt_baseSet])
   have hcoord : ContMDiffAt I 𝓘(ℝ, Tensor0SModel r ℝ E) 2 (fun p : M => (e ⟨p, β p⟩).2) x₀ :=
     (e.contMDiffAt_section_iff hx).mp hβ
   have hsymm : ContMDiffWithinAt 𝓘(ℝ, E) I 2 (extChartAt I x₀).symm (Set.range I)
@@ -442,7 +436,7 @@ theorem iteratedMetricCovariantDerivative_eq_of_chart_jet (G : SmoothRiemannianM
     rw [tensor0SModelInChart_center_eq_tensor0SModelAt,
       tensor0SModelInChart_center_eq_tensor0SModelAt] at h0
     let e := trivializationAt (Tensor0SModel s ℝ E) (fun p : M => Tensor0SSpace s I p) x₀
-    have hx : x₀ ∈ e.baseSet := finiteJet_mem_baseSet (mem_chart_source H x₀)
+    have hx : x₀ ∈ e.baseSet := (by change x₀ ∈ (trivializationAt E (TangentSpace I) x₀).baseSet; simp [TangentBundle.trivializationAt_baseSet])
     have h := congrArg (e.symm x₀) h0
     rwa [tensor0SModelAt, tensor0SModelAt, e.symm_apply_apply_mk hx, e.symm_apply_apply_mk hx] at h
   have hk1 : metricCovariantDerivative G s T x₀ = metricCovariantDerivative G s T' x₀ :=
