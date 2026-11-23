@@ -93,11 +93,6 @@ private theorem finiteMetricSeminormAt_apply (b : M) (w : E) :
     finiteMetricSeminormAt g b w = Real.sqrt (g.inner b w w) := rfl
 
 omit [FiniteDimensional ℝ E] in
-private theorem finiteMetricSeminormAt_sq (b : M) (w : E) :
-    finiteMetricSeminormAt g b w ^ 2 = g.inner b w w :=
-  Real.sq_sqrt (finite_inner_self_nonneg g b w)
-
-omit [FiniteDimensional ℝ E] in
 private theorem abs_inner_le_finiteMetricSeminormAt (b : M) (v w : E) :
     |g.inner b v w| ≤ finiteMetricSeminormAt g b v * finiteMetricSeminormAt g b w :=
   abs_finite_inner_le g b v w

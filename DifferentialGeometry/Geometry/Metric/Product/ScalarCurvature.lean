@@ -52,21 +52,6 @@ private def productScalar_basis {Idx : Type*} {x : M}
     Module.Basis (Idx ⊕ Unit) ℝ (TangentSpace (I.prod 𝓘(ℝ, ℝ)) (x, s)) := by
   with_unfolding_all exact b.prod (Module.Basis.singleton Unit ℝ)
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [T2Space M] in
-private theorem productScalar_basis_inl {Idx : Type*} {x : M}
-    (b : Module.Basis Idx ℝ (TangentSpace I x)) (s : ℝ) (i : Idx) :
-    productScalar_basis b s (Sum.inl i) = (b i, 0) :=
-  Prod.ext (b.prod_apply_inl_fst (Module.Basis.singleton Unit ℝ) i)
-    (b.prod_apply_inl_snd (Module.Basis.singleton Unit ℝ) i)
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [T2Space M] in
-private theorem productScalar_basis_inr {Idx : Type*} {x : M}
-    (b : Module.Basis Idx ℝ (TangentSpace I x)) (s : ℝ) (i : Unit) :
-    productScalar_basis b s (Sum.inr i) = (0, 1) :=
-  Prod.ext (b.prod_apply_inr_fst (Module.Basis.singleton Unit ℝ) i)
-    ((b.prod_apply_inr_snd (Module.Basis.singleton Unit ℝ) i).trans
-      (Module.Basis.singleton_apply Unit ℝ i))
-
 variable [I.Boundaryless]
 
 theorem metricScalarAt_product_real_of_inner_eq
