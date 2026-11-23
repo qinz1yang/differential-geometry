@@ -374,8 +374,8 @@ private theorem shifted_weak_eulerLagrange_ibp : ∀ (n ℓ : ℕ) (U : Set (Euc
         funext y
         exact hII y
 
-private theorem diff_quot_eulerLagrange_weak_eq : ∀ (n ℓ : ℕ) (Ψ : (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) → ℝ) (U V : Set (EuclideanSpace ℝ (Fin n))) (u g : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin ℓ)) (e : EuclideanSpace ℝ (Fin n)) (d : ℝ), ContDiff ℝ 2 Ψ → IsOpen U → IsOpen V → ContDiffOn ℝ 1 u U → ContinuousOn g U → d ≠ 0 → (∀ x ∈ V, ∀ t ∈ Icc (0 : ℝ) 1, x + (t * d) • e ∈ U) → (∀ φ : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin ℓ), ContDiff ℝ 1 φ → HasCompactSupport φ → tsupport φ ⊆ U → ∫ x in U, fderiv ℝ Ψ (fderiv ℝ u x) (fderiv ℝ φ x) = -∫ x in U, inner ℝ (φ x) (g x)) → ∀ ζ : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin ℓ), ContDiff ℝ 1 ζ → HasCompactSupport ζ → tsupport ζ ⊆ V → ∫ x in V, (∫ t in (0 : ℝ)..1, fderiv ℝ (fderiv ℝ Ψ) (fderiv ℝ u x + t • (fderiv ℝ u (x + d • e) - fderiv ℝ u x)) (d⁻¹ • (fderiv ℝ u (x + d • e) - fderiv ℝ u x)) (fderiv ℝ ζ x)) = ∫ x in V, inner ℝ (∫ t in (0 : ℝ)..1, g (x + (t * d) • e)) (fderiv ℝ ζ x e) := by
-  intro n ℓ Ψ U V u g e d hΨ hU hV hu hg hd hseg hweak ζ hζ hζc hζV
+private theorem diff_quot_eulerLagrange_weak_eq : ∀ (n ℓ : ℕ) (Ψ : (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin ℓ)) → ℝ) (U V : Set (EuclideanSpace ℝ (Fin n))) (u g : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin ℓ)) (e : EuclideanSpace ℝ (Fin n)) (d : ℝ), ContDiff ℝ 2 Ψ → IsOpen U → ContDiffOn ℝ 1 u U → ContinuousOn g U → d ≠ 0 → (∀ x ∈ V, ∀ t ∈ Icc (0 : ℝ) 1, x + (t * d) • e ∈ U) → (∀ φ : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin ℓ), ContDiff ℝ 1 φ → HasCompactSupport φ → tsupport φ ⊆ U → ∫ x in U, fderiv ℝ Ψ (fderiv ℝ u x) (fderiv ℝ φ x) = -∫ x in U, inner ℝ (φ x) (g x)) → ∀ ζ : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin ℓ), ContDiff ℝ 1 ζ → HasCompactSupport ζ → tsupport ζ ⊆ V → ∫ x in V, (∫ t in (0 : ℝ)..1, fderiv ℝ (fderiv ℝ Ψ) (fderiv ℝ u x + t • (fderiv ℝ u (x + d • e) - fderiv ℝ u x)) (d⁻¹ • (fderiv ℝ u (x + d • e) - fderiv ℝ u x)) (fderiv ℝ ζ x)) = ∫ x in V, inner ℝ (∫ t in (0 : ℝ)..1, g (x + (t * d) • e)) (fderiv ℝ ζ x e) := by
+  intro n ℓ Ψ U V u g e d hΨ hU hu hg hd hseg hweak ζ hζ hζc hζV
   set K := tsupport ζ
   have hKc : IsCompact K := hζc
   have hKV : K ⊆ V := hζV
@@ -1273,7 +1273,7 @@ theorem eulerLagrange_isLocallyHolderC2_of_isLocallyHolderC1 : ∀ n ℓ : ℕ, 
       obtain ⟨Φ, hΦ_eq, hΦH⟩ := averaged_forcing_holder_bound n ℓ α H2 d g
         (ball xb (2 * R)) (closedBall xb (4 * R)) e hα0 hsegK hH2
       have hweq := diff_quot_eulerLagrange_weak_eq n ℓ Ψ U (ball xb (2 * R)) u g e d
-        hΨ2 hU isOpen_ball hu1 hg0 hd0 hsegU hweak
+        hΨ2 hU hu1 hg0 hd0 hsegU hweak
       have hS := hC xb a Φ (fun z => d⁻¹ • (u (z + d • e) - u z)) ha1
         (fun x hx P Q => (ha2 x hx P Q).trans (by gcongr))
         (fun x hx y hy P Q => (ha3 x hx y hy P Q).trans (by
