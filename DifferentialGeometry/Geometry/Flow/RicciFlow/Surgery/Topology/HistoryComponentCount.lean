@@ -17,13 +17,18 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private local instance (P : OrientedThreeStage.{u}) : LocallyConnectedSpace P.Carrier :=
-  ChartedSpace.locallyConnectedSpace ThreeSpace P.Carrier
-
 theorem SmoothCutCapTransition.card_connectedComponents_output_add_discarded_le
     {P Q D N : OrientedThreeStage.{u}} (X : SmoothCutCapTransition P Q D N) :
     Nat.card (ConnectedComponents Q.Carrier) + Nat.card (ConnectedComponents D.Carrier) ≤
       Nat.card (ConnectedComponents P.Carrier) + Nat.card X.trace.tubes.Index := by
+  let : LocallyConnectedSpace P.Carrier :=
+    ChartedSpace.locallyConnectedSpace ThreeSpace P.Carrier
+  let : LocallyConnectedSpace Q.Carrier :=
+    ChartedSpace.locallyConnectedSpace ThreeSpace Q.Carrier
+  let : LocallyConnectedSpace D.Carrier :=
+    ChartedSpace.locallyConnectedSpace ThreeSpace D.Carrier
+  let : LocallyConnectedSpace N.Carrier :=
+    ChartedSpace.locallyConnectedSpace ThreeSpace N.Carrier
   let _ := X.core_compact
   let _ := X.core_locallyConnected
   have hsum : Nat.card (ConnectedComponents Q.Carrier) +
@@ -46,6 +51,8 @@ theorem MetricCutCapEvent.one_le_card_cut_add_card_discarded
     {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s) :
     1 ≤ Nat.card E.transition.trace.tubes.Index +
       Nat.card (ConnectedComponents E.discarded.Carrier) := by
+  let : LocallyConnectedSpace E.discarded.Carrier :=
+    ChartedSpace.locallyConnectedSpace ThreeSpace E.discarded.Carrier
   rcases nontrivial_of_metricCutCapEvent E with hcut | hdiscard
   · let _ := hcut
     have h := Nat.card_pos (α := E.transition.trace.tubes.Index)
@@ -58,6 +65,10 @@ theorem ObservedHistory.eventCount_le_card_initial_add_two_mul_sum_card_cut
     (H : ObservedHistory.{u}) :
     H.eventCount ≤ Nat.card (ConnectedComponents (H.stage 0).Carrier) +
       2 * ∑ i : Fin H.eventCount, Nat.card (H.event i).transition.trace.tubes.Index := by
+  let : ∀ i : Fin (H.eventCount + 1), LocallyConnectedSpace (H.stage i).Carrier :=
+    fun i => ChartedSpace.locallyConnectedSpace ThreeSpace (H.stage i).Carrier
+  let : ∀ i : Fin H.eventCount, LocallyConnectedSpace (H.event i).discarded.Carrier :=
+    fun i => ChartedSpace.locallyConnectedSpace ThreeSpace (H.event i).discarded.Carrier
   have htel : ∀ n : ℕ, ∀ c : Fin (n + 1) → ℕ, ∀ d k : Fin n → ℕ,
       (∀ i, c i.succ + d i ≤ c i.castSucc + k i) →
       c (Fin.last n) + ∑ i, d i ≤ c 0 + ∑ i, k i :=
