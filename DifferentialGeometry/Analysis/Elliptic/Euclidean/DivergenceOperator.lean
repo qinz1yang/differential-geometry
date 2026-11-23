@@ -125,17 +125,6 @@ namespace DifferentialGeometry.Analysis
 variable {d : ℕ}
 local notation "V" => EuclideanSpace ℝ (Fin d)
 
-private theorem flux_differentiableAt
-    {a : V → Matrix (Fin d) (Fin d) ℝ} {u : V → ℝ} {x : V}
-    (ha : ∀ i j, DifferentiableAt ℝ (fun y => a y i j) x)
-    (hu : ContDiffAt ℝ 2 u x) (i : Fin d) :
-    DifferentiableAt ℝ (fun y => DeGiorgi.matMulE (a y) (DeGiorgi.smoothGradField u y) i) x := by
-  change DifferentiableAt ℝ (fun y => ∑ j, a y i j *
-    fderiv ℝ u y (EuclideanSpace.single j 1)) x
-  exact DifferentiableAt.fun_sum (fun j _ => (ha i j).mul
-    (((hu.fderiv_right (m := 1) (by norm_num)).differentiableAt (by norm_num)).clm_apply
-      (differentiableAt_const _)))
-
 theorem divergence_matMulE_smoothGradField_add_smul
     {a : V → Matrix (Fin d) (Fin d) ℝ} {u v : V → ℝ} {x : V}
     (ha : ∀ i j, DifferentiableAt ℝ (fun y => a y i j) x)
@@ -174,8 +163,21 @@ theorem divergence_matMulE_smoothGradField_add_smul
       intro j _
       ring
     rw [hf.fderiv_eq]
-    have hh := ((flux_differentiableAt ha hu i).hasFDerivAt.add
-      ((flux_differentiableAt ha hv i).hasFDerivAt.const_mul c)).fderiv
+    have hdiffu : DifferentiableAt ℝ (fun y => DeGiorgi.matMulE (a y)
+        (DeGiorgi.smoothGradField u y) i) x := by
+      change DifferentiableAt ℝ (fun y => ∑ j, a y i j *
+        fderiv ℝ u y (EuclideanSpace.single j 1)) x
+      exact DifferentiableAt.fun_sum (fun j _ => (ha i j).mul
+        (((hu.fderiv_right (m := 1) (by norm_num)).differentiableAt (by norm_num)).clm_apply
+          (differentiableAt_const _)))
+    have hdiffv : DifferentiableAt ℝ (fun y => DeGiorgi.matMulE (a y)
+        (DeGiorgi.smoothGradField v y) i) x := by
+      change DifferentiableAt ℝ (fun y => ∑ j, a y i j *
+        fderiv ℝ v y (EuclideanSpace.single j 1)) x
+      exact DifferentiableAt.fun_sum (fun j _ => (ha i j).mul
+        (((hv.fderiv_right (m := 1) (by norm_num)).differentiableAt (by norm_num)).clm_apply
+          (differentiableAt_const _)))
+    have hh := (hdiffu.hasFDerivAt.add (hdiffv.hasFDerivAt.const_mul c)).fderiv
     exact hh
   simp_rw [hpart, add_apply, smul_apply, smul_eq_mul, Finset.sum_add_distrib, ← Finset.mul_sum]
 
