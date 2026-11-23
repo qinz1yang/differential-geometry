@@ -31,9 +31,6 @@ section L2
 
 variable {Y : Type*} [MetricSpace Y]
 
-theorem abs_fst_sub_le_dist_withLp (u v : WithLp 2 (ℝ × Y)) : |u.fst - v.fst| ≤ dist u v := by
-  simpa only [Real.dist_eq] using WithLp.dist_fst_le u v
-
 end L2
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -79,7 +76,8 @@ theorem exists_unit_lt_mvfderiv_of_rank_one (g : SmoothRiemannianMetric I M)
     linarith
   obtain ⟨x', hx'β, hyx'⟩ := α.coverage_witness y hyq
   have hdistort := abs_le.mp (α.distortion x hxβ x' hx'β)
-  have hfst : |y.fst - (α.toFun x').fst| ≤ dist y (α.toFun x') := abs_fst_sub_le_dist_withLp _ _
+  have hfst : |y.fst - (α.toFun x').fst| ≤ dist y (α.toFun x') := by
+    simpa only [Real.dist_eq] using WithLp.dist_fst_le y (α.toFun x')
   have hyfst : y.fst = (α.toFun x).fst + 2 * L := by simp [hy]
   rw [hyfst] at hfst
   have hnum : 2 * L - 2 * β ≤ (α.toFun x').fst - (α.toFun x).fst := by
@@ -89,7 +87,7 @@ theorem exists_unit_lt_mvfderiv_of_rank_one (g : SmoothRiemannianMetric I M)
     rw [dist_comm] at hyx
     linarith
   have hαα' : 2 * L - 2 * β ≤ dist (α.toFun x) (α.toFun x') := by
-    have := abs_fst_sub_le_dist_withLp (α.toFun x') (α.toFun x)
+    have := by simpa only [Real.dist_eq] using WithLp.dist_fst_le (α.toFun x') (α.toFun x)
     rw [dist_comm] at this
     linarith [le_abs_self ((α.toFun x').fst - (α.toFun x).fst)]
   have hdup : dist x x' ≤ 2 * L + 3 * β := by linarith [hdistort.2]

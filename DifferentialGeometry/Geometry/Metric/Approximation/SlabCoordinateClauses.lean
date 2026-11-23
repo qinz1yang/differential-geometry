@@ -103,7 +103,8 @@ theorem Icc_subset_image_ball_of_rankOne (g : SmoothRiemannianMetric I M)
       have h := DifferentialGeometry.Geometry.dist_withLp_le_sqrt (u := y) (v := WithLp.toLp 2 ((0 : ℝ), y₀)) (c := c) (D := 0)
         (by simp [hy, hc']) (by simp [hy])
       rwa [zero_pow two_ne_zero, add_zero, Real.sqrt_sq hc] at h
-    have hfst := DifferentialGeometry.Geometry.abs_fst_sub_le_dist_withLp (α.toFun x) y
+    have hfst : |(α.toFun x).fst - y.fst| ≤ dist (α.toFun x) y :=
+      by simpa only [Real.dist_eq] using WithLp.dist_fst_le (α.toFun x) y
     have hyfst : y.fst = c' := by simp [hy]
     rw [hyfst] at hfst
     refine ⟨x, mem_ball.mpr ?_, hfst.trans_lt ?_⟩

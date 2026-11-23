@@ -214,7 +214,8 @@ theorem eventually_slimChart_model_embedding [CompactSpace W]
       linarith only [hyd, hL, hLdef, hΔ0]
     obtain ⟨x, hxq, rfl⟩ := hcov hyb
     refine ⟨x, ?_, rfl⟩
-    have h1 : |(Φ x).fst - (Φ q).fst| ≤ dist (Φ x) (Φ q) := abs_fst_sub_le_dist_withLp _ _
+    have h1 : |(Φ x).fst - (Φ q).fst| ≤ dist (Φ x) (Φ q) := by
+      simpa only [Real.dist_eq] using WithLp.dist_fst_le (Φ x) (Φ q)
     rw [hq0, sub_zero, Φ.dist_eq] at h1
     have := mem_ball.mp hxq
     linarith only [h1, this]
