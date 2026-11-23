@@ -13751,7 +13751,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TimeDerivati
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TimeDerivativeThreshold
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TimeScalarEscape
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TimeSecondaryBall
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TimeSmoothingAccuracy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TimeSmoothingPatch
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TopAnchorInputs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TopCeilingUpperSemicontinuity
