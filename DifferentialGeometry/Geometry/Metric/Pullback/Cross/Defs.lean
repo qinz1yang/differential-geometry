@@ -23,8 +23,6 @@ variable {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
 
-private lemma infty_ne_zero_cross : (∞ : WithTop ℕ∞) ≠ 0 := by decide
-
 @[expose] noncomputable def Diffeomorph.pullbackInnerCross
     (g : SmoothRiemannianMetric J N) (Φ : M ≃ₘ⟮I, J⟯ N) (x : M) :
     TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
@@ -52,14 +50,14 @@ theorem Diffeomorph.pullbackInnerCross_pos
   unfold Diffeomorph.pullbackInnerCross
   simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.precomp_apply]
   set hΦeq : TangentSpace I x ≃L[ℝ] TangentSpace J (Φ x) :=
-    Diffeomorph.mfderivToContinuousLinearEquiv Φ infty_ne_zero_cross x with hΦeq_def
+    Diffeomorph.mfderivToContinuousLinearEquiv Φ (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x with hΦeq_def
   have hvImage : mfderiv I J Φ x v ≠ 0 := by
     have h1 : hΦeq v ≠ 0 := (hΦeq.map_ne_zero_iff).mpr hv
     have h2 : (hΦeq : TangentSpace I x →L[ℝ] TangentSpace J (Φ x)) v
         = mfderiv I J Φ x v := by
       rw [hΦeq_def]
       have heq := Diffeomorph.mfderivToContinuousLinearEquiv_coe (Φ := Φ) (x := x)
-        infty_ne_zero_cross
+        (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)
       exact congrArg (fun f : TangentSpace I x →L[ℝ] TangentSpace J (Φ x) => f v) heq
     have hcoe : (hΦeq : TangentSpace I x → TangentSpace J (Φ x)) v = hΦeq v := rfl
     rw [← h2]; exact fun h => h1 (by simpa [hcoe] using h)
@@ -77,9 +75,9 @@ private theorem pullbackInnerCross_eval
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [IsManifold I ∞ M] [IsManifold J ∞ N] in
 private theorem mfderiv_eq_mfderivCLE_applyCross
     (Φ : M ≃ₘ⟮I, J⟯ N) (x : M) (v : TangentSpace I x) :
-    Diffeomorph.mfderivToContinuousLinearEquiv Φ infty_ne_zero_cross x v
+    Diffeomorph.mfderivToContinuousLinearEquiv Φ (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x v
       = mfderiv I J Φ x v := by
-  have h := Diffeomorph.mfderivToContinuousLinearEquiv_coe (Φ := Φ) (x := x) infty_ne_zero_cross
+  have h := Diffeomorph.mfderivToContinuousLinearEquiv_coe (Φ := Φ) (x := x) (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)
   exact congrArg (fun f : TangentSpace I x →L[ℝ] TangentSpace J (Φ x) => f v) h
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [IsManifold I ∞ M] in
@@ -88,7 +86,7 @@ theorem Diffeomorph.pullbackInnerCross_isVonNBounded
     ∀ x : M, Bornology.IsVonNBounded ℝ
       {v : TangentSpace I x | Diffeomorph.pullbackInnerCross g Φ x v v < 1} := by
   intro x
-  set hΦeq := Diffeomorph.mfderivToContinuousLinearEquiv Φ infty_ne_zero_cross x with hΦeq_def
+  set hΦeq := Diffeomorph.mfderivToContinuousLinearEquiv Φ (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x with hΦeq_def
   have hg := g.isVonNBounded (Φ x)
   have himg := hg.image (hΦeq.symm : TangentSpace J (Φ x) →L[ℝ] TangentSpace I x)
   have hseteq :
