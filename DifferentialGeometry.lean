@@ -376,7 +376,6 @@ public import DifferentialGeometry.Analysis.Calculus.FiniteProductCompactness
 public import DifferentialGeometry.Analysis.Calculus.FiniteSumBounds
 public import DifferentialGeometry.Analysis.Calculus.FiniteTelescope
 public import DifferentialGeometry.Analysis.Calculus.FirstPositiveCrossing
-public import DifferentialGeometry.Analysis.Calculus.FirstPositiveLevel
 public import DifferentialGeometry.Analysis.Calculus.FixedJointCutoffNetwork
 public import DifferentialGeometry.Analysis.Calculus.FlatTailDerivativeBounds
 public import DifferentialGeometry.Analysis.Calculus.FreezeScale
