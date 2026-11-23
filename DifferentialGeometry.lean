@@ -2398,7 +2398,6 @@ public import DifferentialGeometry.Analysis.Integration.Lp.Steklov
 public import DifferentialGeometry.Analysis.Integration.Lp.StrongConvergence
 public import DifferentialGeometry.Analysis.Integration.Lp.Translation
 public import DifferentialGeometry.Analysis.Integration.Lp.WeightedInterpolation
-public import DifferentialGeometry.Analysis.Integration.Lp.ZeroExtension
 public import DifferentialGeometry.Analysis.Integration.LpLimit
 public import DifferentialGeometry.Analysis.Integration.LpNorm
 public import DifferentialGeometry.Analysis.Integration.Measure.AEEq
