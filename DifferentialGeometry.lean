@@ -26119,7 +26119,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.TriangleCrossingBloc
 public import DifferentialGeometry.Topology.PiecewiseLinear.TriangleDeletion
 public import DifferentialGeometry.Topology.PiecewiseLinear.TriangleEdgeLink
 public import DifferentialGeometry.Topology.PiecewiseLinear.TriangleFiber
-public import DifferentialGeometry.Topology.PiecewiseLinear.TriangleHeightCut
 public import DifferentialGeometry.Topology.PiecewiseLinear.TriangleSubcomplex
 public import DifferentialGeometry.Topology.PiecewiseLinear.Triangulation
 public import DifferentialGeometry.Topology.PiecewiseLinear.TriangulationExistence
