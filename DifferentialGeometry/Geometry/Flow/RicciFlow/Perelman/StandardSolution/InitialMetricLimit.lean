@@ -3,24 +3,6 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.OpenExhaustion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.BoundedFlowExtension
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.TensorConvergence
-import all Mathlib.Algebra.Group.Semigroup
-import all Mathlib.Algebra.Module.Defs
-import all Mathlib.Algebra.Module.Pi
-import all Mathlib.Algebra.Ring.Defs
-import all Mathlib.Analysis.Normed.Group.Constructions
-import all Mathlib.Analysis.Normed.Group.Defs
-import all Mathlib.Analysis.Normed.Group.Real
-import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Basic.Countable.Defs
-import all Mathlib.Data.Nat.Basic
-import all Mathlib.Order.Filter.AtTopBot.Basic
-import all Mathlib.Order.Interval.Set.Basic
-import all Mathlib.Order.Notation
-import all Mathlib.Topology.Compactness.LocallyCompact
-import all Mathlib.Topology.MetricSpace.Basic
-import all Mathlib.Topology.MetricSpace.ProperSpace
-import all Mathlib.Topology.Metrizable.Basic
 
 @[expose] public section
 
