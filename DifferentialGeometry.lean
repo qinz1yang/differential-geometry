@@ -475,7 +475,6 @@ public import DifferentialGeometry.Analysis.Calculus.Inverse.InjectiveParameteri
 public import DifferentialGeometry.Analysis.Calculus.Inverse.IntervalInverseDerivative
 public import DifferentialGeometry.Analysis.Calculus.Inverse.InverseHessianBound
 public import DifferentialGeometry.Analysis.Calculus.Inverse.InverseJets
-public import DifferentialGeometry.Analysis.Calculus.Inverse.InverseSetup
 public import DifferentialGeometry.Analysis.Calculus.Inverse.LipschitzPerturbationHomeomorph
 public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalBiLipschitz
 public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalDiffeomorph
