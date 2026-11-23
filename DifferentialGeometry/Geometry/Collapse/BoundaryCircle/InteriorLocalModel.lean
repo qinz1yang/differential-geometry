@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleFaceSaturation
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParent
 public import DifferentialGeometry.Topology.Ehresmann.ArcInteriorOpen
-public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.CuspCornerSupport
+public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.LocalRowsLayer
 
 @[expose] public section
 
