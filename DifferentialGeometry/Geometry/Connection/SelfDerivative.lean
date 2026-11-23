@@ -27,13 +27,6 @@ theorem tsupport_covariantDerivative_self_subset
   intro x hx hxX
   exact hx ((congrArg (fun v => D X x v) hxX).trans (map_zero _))
 
-theorem hasCompactSupport_covariantDerivative_self
-    (D : CovariantDerivative I E (TangentSpace I : M → Type _))
-    (X : ∀ x : M, TangentSpace I x) (hX : HasCompactSupport X) :
-    HasCompactSupport (fun x => D X x (X x)) :=
-  hX.of_isClosed_subset (isClosed_tsupport _)
-    (tsupport_covariantDerivative_self_subset D X)
-
 theorem contMDiff_covariantDerivative_self
     (D : CovariantDerivative I E (TangentSpace I : M → Type _))
     [_root_.CovariantDerivative.ContMDiffCovariantDerivative D ∞]

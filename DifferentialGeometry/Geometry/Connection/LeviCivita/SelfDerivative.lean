@@ -24,12 +24,6 @@ theorem tsupport_leviCivita_self_subset
     tsupport (fun x => (leviCivitaConnection (I := I) g).toFun X x (X x)) ⊆ tsupport X :=
   Connection.tsupport_covariantDerivative_self_subset (leviCivitaConnection (I := I) g) X
 
-theorem hasCompactSupport_leviCivita_self
-    (g : SmoothRiemannianMetric I M) (X : ∀ x : M, TangentSpace I x)
-    (hXc : HasCompactSupport X) :
-    HasCompactSupport (fun x => (leviCivitaConnection (I := I) g).toFun X x (X x)) :=
-  Connection.hasCompactSupport_covariantDerivative_self (leviCivitaConnection (I := I) g) X hXc
-
 variable [I.Boundaryless] [T2Space M]
 
 omit [I.Boundaryless] [T2Space M] in
