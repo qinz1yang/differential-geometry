@@ -76,19 +76,9 @@ private def pouKernelM (α : M) : Set M :=
   tsupport (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-private lemma pouKernelM_isClosed (α : M) :
-    IsClosed (pouKernelM (I := I) (M := M) α) :=
-  isClosed_tsupport _
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 private lemma pouKernelM_subset_chart_source (α : M) :
     pouKernelM (I := I) (M := M) α ⊆ (chartAt H α).source :=
   DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M α
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma pouKernelM_isCompact (α : M) :
-    IsCompact (pouKernelM (I := I) (M := M) α) :=
-  (pouKernelM_isClosed (I := I) (M := M) α).isCompact
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 private lemma chartAtlasPOU_contMDiff (α : M) :
@@ -561,7 +551,7 @@ private lemma rawComponentCutoff_tsupport_subset
     tsupport (rawComponentCutoff (I := I) (M := M) g r s S α Idx Jdx) ⊆
       pouKernelM (I := I) (M := M) α := by
   classical
-  refine closure_minimal ?_ (pouKernelM_isClosed (I := I) (M := M) α)
+  refine closure_minimal ?_ (isClosed_tsupport _)
   intro x hx
   rw [Function.mem_support] at hx
   by_contra hx_off
@@ -592,7 +582,7 @@ private lemma rawComponentCutoff_measurable
         (I := I) (M := M) g r s S α Idx Jdx).continuousOn).mono
       (pouKernelM_subset_chart_source (I := I) (M := M) α)
   exact ContinuousOn.measurable_piecewise hraw_cont
-    (continuousOn_const) (pouKernelM_isClosed (I := I) (M := M) α).measurableSet
+    (continuousOn_const) (isClosed_tsupport _).measurableSet
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
@@ -928,7 +918,7 @@ private theorem exists_const_eLpNorm_leibnizCrossTerm_le_uniform
   have hp_top : (2 : ℝ≥0∞) ≠ (⊤ : ℝ≥0∞) := by norm_num
   obtain ⟨C_bridge, hC_bridge_pos, hC_bridge⟩ :=
     eLpNorm_chartPushedRaw_le_const_mul_eLpNorm_riemannianMeasure_uniform_of_subset
-      (I := I) (M := M) g α (pouKernelM_isCompact (I := I) (M := M) α)
+      (I := I) (M := M) g α (HasCompactSupport.of_compactSpace ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ))
       (pouKernelM_subset_chart_source (I := I) (M := M) α) hp_one hp_top
   obtain ⟨C_cut, hC_cut_nn, hC_cut⟩ :=
     exists_const_eLpNorm_rawComponentCutoff_le (I := I) (M := M) g r s α
