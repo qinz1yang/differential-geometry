@@ -19,7 +19,7 @@ def spatialBound (n N : ℕ) (T K : ℝ) (A : ℕ → ℝ) : ℝ :=
 
 private theorem spatialBound_nonneg (n N : ℕ) (T K : ℝ) (A : ℕ → ℝ) :
     0 ≤ spatialBound n N T K A :=
-  add_nonneg (completeCurvatureBoundOnSlab_nonneg _ _ _ _ _)
+  add_nonneg ((add_nonneg (Real.sqrt_nonneg _) (Finset.sum_nonneg fun k _ => abs_nonneg (A k))))
     (compactCurvatureBoundOnSlab_nonneg _ _ _ _ _)
 
 def endpointMixedCurvatureBound (n N : ℕ) (T K : ℝ) (A : ℕ → ℝ) : ℝ :=

@@ -24,10 +24,6 @@ def completeCurvatureBoundOnSlab (n N : ℕ) (T K : ℝ) (A : ℕ → ℝ) : ℝ
     (∑ k ∈ Finset.range (N + 1), rmTowerCost n k) K T A N) +
       ∑ k ∈ Finset.range (N + 1), |A k|
 
-theorem completeCurvatureBoundOnSlab_nonneg (n N : ℕ) (T K : ℝ) (A : ℕ → ℝ) :
-    0 ≤ completeCurvatureBoundOnSlab n N T K A :=
-  add_nonneg (Real.sqrt_nonneg _) (Finset.sum_nonneg fun k _ => abs_nonneg (A k))
-
 theorem completeCurvatureBoundOnSlab_congr_initial (n N : ℕ) (T K : ℝ) (A B : ℕ → ℝ)
     (hAB : ∀ k ≤ N, A k = B k) :
     completeCurvatureBoundOnSlab n N T K A = completeCurvatureBoundOnSlab n N T K B := by
@@ -138,7 +134,7 @@ theorem uniformStandardLifetime_curvature_derivative_bounds_closed (θ : ℝ) (h
       ∀ t ∈ Icc 0 θ, ∀ x : CompleteCurvatureBounds.E3, Real.sqrt (nablaKRm04NormSqIntrinsic S.val.toSolutionOn k t x) ≤ C := by
   obtain ⟨hT, K, hK, hRm⟩ := uniformStandardLifetime_slab θ hθ hlt
   obtain ⟨A, _, hinit⟩ := standard_initial_curvature_derivative_bounds
-  refine ⟨completeCurvatureBoundOnSlab 3 N θ K A, completeCurvatureBoundOnSlab_nonneg _ _ _ _ _, ?_⟩
+  refine ⟨completeCurvatureBoundOnSlab 3 N θ K A, (add_nonneg (Real.sqrt_nonneg _) (Finset.sum_nonneg fun k _ => abs_nonneg (A k))), ?_⟩
   intro S
   exact S.val.curvature_derivative_bound_closed hθ hK (hT S) (hRm S) N A (fun k _ x => hinit S.val k x)
 end DifferentialGeometry.RicciFlow
