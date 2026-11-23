@@ -11,12 +11,143 @@ public import Mathlib.Analysis.Calculus.ContDiff.Convolution
 public import Mathlib.MeasureTheory.Function.Jacobian
 public import Mathlib.Topology.UniformSpace.UniformConvergence
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
-public import DifferentialGeometry.Analysis.Calculus.ConvolutionUniform
-public import DifferentialGeometry.Analysis.Calculus.MeasurableSetUniqueDiff
 public import DifferentialGeometry.Analysis.Integration.Measure.LipschitzChangeOfVariables
 public import DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
 
 @[expose] public section
+
+section
+
+noncomputable section
+
+open Set Filter MeasureTheory Topology
+open scoped Topology Convolution NNReal
+
+namespace ContDiffBump
+
+theorem tendstoUniformlyOn_convolution_compact_family
+    {d : ℕ} {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [CompleteSpace F]
+    {K : Type*} [TopologicalSpace K] [CompactSpace K]
+    {ι : Type*} {l : Filter ι}
+    (φ : ι → ContDiffBump (0 : EuclideanSpace ℝ (Fin d)))
+    (hφ : Tendsto (fun i => (φ i).rOut) l (𝓝 0))
+    (f : K → EuclideanSpace ℝ (Fin d) → F) (hf : Continuous (Function.uncurry f))
+    {s : Set (EuclideanSpace ℝ (Fin d))} (hs : IsCompact s) :
+    TendstoUniformlyOn
+      (fun i (p : K × EuclideanSpace ℝ (Fin d)) =>
+        ((φ i).normed volume ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] f p.1) p.2)
+      (Function.uncurry f) l (univ ×ˢ s) := by
+  let E := EuclideanSpace ℝ (Fin d)
+  have hlocal : TendstoLocallyUniformly
+      (fun i (p : K × E) =>
+        ((φ i).normed volume ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] f p.1) p.2)
+      (Function.uncurry f) l := by
+    apply tendstoLocallyUniformly_iff_forall_tendsto.mpr
+    intro p
+    have hparam : Tendsto (fun q : (ι × (K × E)) × E => (q.1.2.1, q.2))
+        ((l ×ˢ 𝓝 p) ×ˢ 𝓝 p.2) (𝓝 (p.1, p.2)) :=
+      ((continuous_fst.tendsto p).comp (tendsto_snd.comp tendsto_fst)).prodMk_nhds
+        tendsto_snd
+    have hconv : Tendsto
+        (fun q : ι × (K × E) =>
+          ((φ q.1).normed volume ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume]
+            f q.2.1) q.2.2)
+        (l ×ˢ 𝓝 p) (𝓝 (f p.1 p.2)) := by
+      apply ContDiffBump.convolution_tendsto_right
+        (φ := fun q : ι × (K × E) => φ q.1)
+        (g := fun q : ι × (K × E) => f q.2.1)
+        (k := fun q : ι × (K × E) => q.2.2)
+      · exact hφ.comp tendsto_fst
+      · exact Eventually.of_forall fun q =>
+          (hf.comp (continuous_const.prodMk continuous_id)).aestronglyMeasurable
+      · exact (hf.tendsto p).comp hparam
+      · exact (continuous_snd.tendsto p).comp tendsto_snd
+    exact (((hf.tendsto p).comp tendsto_snd).prodMk_nhds hconv).mono_right
+      (nhds_le_uniformity _)
+  exact (tendstoLocallyUniformlyOn_iff_tendstoUniformlyOn_of_compact
+    (isCompact_univ.prod hs)).mp hlocal.tendstoLocallyUniformlyOn
+
+end ContDiffBump
+
+end
+end
+
+section
+
+noncomputable section
+
+open Set Filter MeasureTheory Topology
+open scoped Topology
+
+namespace MeasureTheory
+
+open Metric in
+private theorem tangentConeAt_eq_univ_of_differentiableAt_infDist
+    {d : ℕ} {s : Set (EuclideanSpace ℝ (Fin d))} {x : EuclideanSpace ℝ (Fin d)}
+    (hx : x ∈ s) (hdiff : DifferentiableAt ℝ (fun y => infDist y s) x) :
+    tangentConeAt ℝ s x = univ := by
+  have hmin : IsLocalMin (fun y => infDist y s) x := by
+    change ∀ᶠ y in 𝓝 x, infDist x s ≤ infDist y s
+    exact Eventually.of_forall fun y => by
+      rw [infDist_zero_of_mem hx]
+      exact infDist_nonneg
+  have hd : HasFDerivAt (fun y => infDist y s) (0 : EuclideanSpace ℝ (Fin d) →L[ℝ] ℝ) x := by
+    simpa only [hmin.fderiv_eq_zero] using hdiff.hasFDerivAt
+  apply eq_univ_of_forall
+  intro v
+  have hsl : Tendsto (fun t : ℝ => t⁻¹ * infDist (x + t • v) s)
+      (𝓝[>] 0) (𝓝 0) := by
+    simpa only [zero_apply, infDist_zero_of_mem hx,
+      sub_zero, smul_eq_mul] using (hd.hasLineDerivAt v).tendsto_slope_zero_right
+  choose p hps hpd using fun t : ℝ =>
+    exists_mem_closure_infDist_eq_dist (show s.Nonempty from ⟨x, hx⟩) (x + t • v)
+  let e : ℝ → EuclideanSpace ℝ (Fin d) := fun t => t⁻¹ • (p t - (x + t • v))
+  have he : Tendsto e (𝓝[>] 0) (𝓝 0) := by
+    apply squeeze_zero_norm' _ hsl
+    filter_upwards [self_mem_nhdsWithin] with t (ht : 0 < t)
+    apply le_of_eq
+    dsimp only [e]
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr ht),
+      ← dist_eq_norm, dist_comm, ← hpd t]
+  have halg : ∀ᶠ t : ℝ in 𝓝[>] 0, t⁻¹ • (p t - x) = e t + v := by
+    filter_upwards [self_mem_nhdsWithin] with t (ht : 0 < t)
+    have hsplit : p t - x = (p t - (x + t • v)) + t • v := by abel
+    rw [hsplit, smul_add, smul_smul, inv_mul_cancel₀ ht.ne', one_smul]
+  have hc : Tendsto (fun t : ℝ => t⁻¹ • (p t - x)) (𝓝[>] 0) (𝓝 v) := by
+    have h := he.add (tendsto_const_nhds : Tendsto (fun _ : ℝ => v) (𝓝[>] 0) (𝓝 v))
+    have halg' : (fun t : ℝ => t⁻¹ • (p t - x)) =ᶠ[𝓝[>] 0]
+        (fun t => e t + v) := halg
+    simpa only [zero_add] using h.congr' halg'.symm
+  have hz : Tendsto (fun t : ℝ => t) (𝓝[>] 0) (𝓝 0) := nhdsWithin_le_nhds
+  have hp0 : Tendsto (fun t : ℝ => p t - x) (𝓝[>] 0) (𝓝 0) := by
+    have h := hz.smul hc
+    simp only [zero_smul] at h
+    apply h.congr'
+    filter_upwards [self_mem_nhdsWithin] with t (ht : 0 < t)
+    rw [smul_smul, mul_inv_cancel₀ ht.ne', one_smul]
+  have hcone : v ∈ tangentConeAt ℝ (closure s) x := by
+    apply mem_tangentConeAt_of_seq (𝓝[>] (0 : ℝ)) (fun t => t⁻¹)
+      (fun t => p t - x) hp0 _ hc
+    exact Eventually.of_forall fun t => by
+      convert hps t using 1
+      abel
+  simpa only [tangentConeAt_closure] using hcone
+
+theorem ae_uniqueDiffWithinAt_of_measurableSet {d : ℕ}
+    {s : Set (EuclideanSpace ℝ (Fin d))} (hs : MeasurableSet s) :
+    ∀ᵐ x ∂(volume.restrict s), UniqueDiffWithinAt ℝ s x := by
+  filter_upwards [ae_restrict_of_ae
+    ((Metric.lipschitz_infDist_pt s).ae_differentiableAt (μ := volume)),
+    ae_restrict_mem hs] with x hdiff hx
+  rw [uniqueDiffWithinAt_iff,
+    tangentConeAt_eq_univ_of_differentiableAt_infDist hx hdiff]
+  exact ⟨by simp, subset_closure hx⟩
+
+end MeasureTheory
+
+end
+end
 
 noncomputable section
 open Set Filter MeasureTheory Topology

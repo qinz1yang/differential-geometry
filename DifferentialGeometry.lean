@@ -163,7 +163,6 @@ public import DifferentialGeometry.Analysis.Calculus.Convergence.EventuallyForal
 public import DifferentialGeometry.Analysis.Calculus.Convolution.Approximation
 public import DifferentialGeometry.Analysis.Calculus.Convolution.SingularKernel
 public import DifferentialGeometry.Analysis.Calculus.Convolution.Volterra
-public import DifferentialGeometry.Analysis.Calculus.ConvolutionUniform
 public import DifferentialGeometry.Analysis.Calculus.Coordinates
 public import DifferentialGeometry.Analysis.Calculus.CovariantDerivative.BilinearLeibniz
 public import DifferentialGeometry.Analysis.Calculus.CovariantDerivative.BilinearLeibniz.Defs
@@ -686,7 +685,6 @@ public import DifferentialGeometry.Analysis.Calculus.MatrixRiccati
 public import DifferentialGeometry.Analysis.Calculus.MeanValue
 public import DifferentialGeometry.Analysis.Calculus.MeanValue.Arrival
 public import DifferentialGeometry.Analysis.Calculus.MeanValueInequality
-public import DifferentialGeometry.Analysis.Calculus.MeasurableSetUniqueDiff
 public import DifferentialGeometry.Analysis.Calculus.MetricFamilyContinuity
 public import DifferentialGeometry.Analysis.Calculus.MetricPerturbation.ConvexPath
 public import DifferentialGeometry.Analysis.Calculus.MetricPerturbation.CurvatureOperatorBounds
