@@ -5,7 +5,6 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import Mathlib.Topology.Homeomorph.Lemmas
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallVocabulary
 
 @[expose] public section
