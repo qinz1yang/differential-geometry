@@ -5084,7 +5084,6 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDi
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.ReverseMetricSlot
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Curvature.ContractionLeibnizGrid
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Curvature.ContractionParallelProduct
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Curvature.DifferentialOperatorProportionalBounds
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Curvature.GradientSlotBounds
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Curvature.PerturbationFrameComponentBounds
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Curvature.SlotFreeOperatorBounds
