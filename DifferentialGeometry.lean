@@ -1203,7 +1203,6 @@ public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.BoundaryLiftin
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.BoundaryRegularity
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.ConformalBoundaryRegularity
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.ConformalHarmonic
-public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.DerivativeRecovery
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.GreenIdentity
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.ImageHarmonic
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.ImagePotential
