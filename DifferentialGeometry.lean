@@ -14792,7 +14792,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Estimates.Ri
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Estimates.ScalarGradientSlab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Estimates.Shi.Cutoff.FlowBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Estimates.Shi.Derivatives.Local
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Evolution.Metric.CarrierRegularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolution.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AdditiveDistance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AlmostAncientCollapse
