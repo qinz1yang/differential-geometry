@@ -3945,7 +3945,6 @@ public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.Weak
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.QuadraticContinuity
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Steklov
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.SteklovEnergy
-public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeDerivativeEquation
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Energy
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1IntegrationByParts
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Multiplication
