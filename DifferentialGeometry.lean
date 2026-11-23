@@ -27748,10 +27748,8 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.CycleHandles
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.CycleIncidence
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.CycleInstance
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.CycleNecks
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.CycleProfile
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.CycleRim
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.CycleRimCharts
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.CycleRimProduct
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.EdgeCircle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.EdgeHandle
