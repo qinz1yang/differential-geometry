@@ -45,14 +45,11 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-private abbrev SphereCapE2 := EuclideanSpace ℝ (Fin 2)
-private abbrev SphereCapE3 := EuclideanSpace ℝ (Fin 3)
-
-private def sphereCapSignedLinear : (SphereCapE2 × ℝ) ≃L[ℝ] SphereCapE3 :=
+private def sphereCapSignedLinear : ((EuclideanSpace ℝ (Fin 2)) × ℝ) ≃L[ℝ] (EuclideanSpace ℝ (Fin 3)) :=
   LinearEquiv.toContinuousLinearEquiv (LinearEquiv.ofFinrankEq _ _ (by simp))
 
 private def sphereCapHalfProductDiffeomorph :
-    (SphereCapE2 × EuclideanHalfSpace 1) ≃ₘ⟮(𝓡 2).prod (𝓡∂ 1), 𝓡∂ 3⟯
+    ((EuclideanSpace ℝ (Fin 2)) × EuclideanHalfSpace 1) ≃ₘ⟮(𝓡 2).prod (𝓡∂ 1), 𝓡∂ 3⟯
       EuclideanHalfSpace 3 := by
   let e := DifferentialGeometry.Manifold.modelLinearHomeomorphDiffeomorph
     ((𝓡 2).prod (𝓡∂ 1)) (𝓡∂ 3)
