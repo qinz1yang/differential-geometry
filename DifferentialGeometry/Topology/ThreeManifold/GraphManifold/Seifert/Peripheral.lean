@@ -269,15 +269,12 @@ def trivializationInv (P : ProductFibredPiece T i k) :
     C(T.components.piece i, P.base.surface.Carrier × Circle) :=
   P.trivialization.toHomeomorph.symm
 
-theorem trivializationInv_leftInverse (P : ProductFibredPiece T i k) :
-    Function.LeftInverse P.trivializationInv P.trivializationMap :=
-  P.trivialization.symm_apply_apply
 
 theorem bijective_map_trivializationMap (P : ProductFibredPiece T i k)
     (y : P.base.surface.Carrier × Circle) :
     Function.Bijective (FundamentalGroup.map P.trivializationMap y) :=
   bijective_fundamentalGroup_map_of_homotopyEquiv_leftInverse
-    P.trivialization.toHomeomorph.symm.toHomotopyEquiv _ P.trivializationInv_leftInverse y
+    P.trivialization.toHomeomorph.symm.toHomotopyEquiv _ (show Function.LeftInverse P.trivializationInv P.trivializationMap from P.trivialization.symm_apply_apply) y
 
 def fundamentalGroupEquiv (P : ProductFibredPiece T i k) (b : P.base.surface.Carrier)
     (u : Circle) :
