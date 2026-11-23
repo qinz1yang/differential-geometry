@@ -45,9 +45,9 @@ private theorem scalar_eq_final_P6FCH (K : RetainedCoreHistory.{u})
   exact RetainedCoreHistory.scalar_congr K.toHistory hidx τ' _ hmet p p' hp
 
 theorem false_of_finalSlab_lateHamiltonIvey_prefix_selection :
-    ∀ epsW : ℝ, ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
+    ∀ ε : ℝ, 0 < ε → ε < 1 / 11 →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} →
-    ∀ C : ℝ, 1 ≤ C →
+    ∀ C : ℝ,
     (∀ (H : ℕ → ObservedHistory.{u}) (t : ∀ n, Icc (0 : ℝ) (H n).horizon)
       (y : ∀ n, ((H n).stageAt (t n)).Carrier) (R : ℕ → ℝ) (hR : ∀ n, 0 < R n),
       (∀ n, metricScalarAt ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n) = R n) →
@@ -293,7 +293,7 @@ theorem false_of_finalSlab_lateHamiltonIvey_prefix_selection :
               (tr₂.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ≤ C * R n) →
       (hsel : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
       False := by
-  intro epsW ε hε hsmall hεW hεX hεN C hC hB'
+  intro ε hε hsmall hεX hεN C hB'
   refine fun hC1 hC2 hCt => ?_
   intro Ctime phi hphi K t htl htK G hG D θcap qcan T₀ p pF δb records recordsF yG a₀ hHI hcan hδF
     hqcan hpar hscale hbirthA hθcap hpinch hslab hderG hqR hnot hT₀ hRt hanchor0 Kh hKh σ y R hσ
