@@ -396,7 +396,7 @@ theorem first_stage_planes_of_table
       (Acf a) (ccf a) (A1f a) (c1f a) (Bτf a) (cτf a)
   have hpr := fun a : P.toLocalChartFamilyWithEdgeFamilyOn.circle.finite_centres.toFinset =>
     pruned_graph_properties P hΔ hΛ hsmall hΛ200 a (model a)
-      (contDiff_blockModelGraph _ _ _ _ _ _ _ _ _ _ _)
+      (contDiff_piLp' (p := 2) (contDiff_modelComponent _ _ _ _ _ _ _ _ _ _ _))
       (fun u => blockModelGraph_own_apply _ _ _ _ _ _ _ _ _ _ _ a rfl u)
       (hspec a).1
       (hspec a).2

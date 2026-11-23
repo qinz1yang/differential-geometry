@@ -198,17 +198,6 @@ theorem contDiff_modelComponent
     · exact contDiff_const
     · exact hnet none
 
-theorem contDiff_blockModelGraph
-    (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
-        U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X)
-    (S : Finset (BlockTag L Z)) (Se : Finset L.edgeB.finite_centres.toFinset)
-    (Ac : BlockTag L Z → ℝ² →L[ℝ] ℝ²) (cc : BlockTag L Z → ℝ²) (A1 : BlockTag L Z → ℝ²
-        →L[ℝ] ℝ)
-    (c1 : BlockTag L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) :
-    ContDiff ℝ ∞ (blockModelGraph L Z i S Se Ac cc A1 c1 Bτ cτ) :=
-  contDiff_piLp' (p := 2) (contDiff_modelComponent L Z i S Se Ac cc A1 c1 Bτ cτ)
-
 theorem blockModelGraph_own_apply
     (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)

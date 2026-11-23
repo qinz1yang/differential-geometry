@@ -58,8 +58,8 @@ theorem tcpPrunedModel_marker_fderiv (j : L.circle.finite_centres.toFinset)
     blockRestrict (V := fun _ : BlockTag L Z => ℝ²)
       (firstStageKeepTags L Z (ρ i))
   have hdiff : DifferentiableAt ℝ F u :=
-    (contDiff_blockModelGraph L Z i (listedBlockTags L Z i)
-      (listedEdgeTags L i) Ac cc A1 c1 Bτ cτ).differentiable (by simp) u
+    (contDiff_piLp' (p := 2) (contDiff_modelComponent L Z i (listedBlockTags L Z i)
+      (listedEdgeTags L i) Ac cc A1 c1 Bτ cτ)).differentiable (by simp) u
   have hderiv : fderiv ℝ (tcpPrunedModel L Z i Ac cc A1 c1 Bτ cτ) u =
       Kp.comp (fderiv ℝ F u) :=
     (Kp.hasFDerivAt.comp u hdiff.hasFDerivAt).fderiv

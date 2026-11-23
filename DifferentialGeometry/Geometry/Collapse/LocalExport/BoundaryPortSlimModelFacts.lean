@@ -63,7 +63,7 @@ theorem sgpFullGraph_marker_fderiv (hΔ : 0 < Δ) (i : L.slim.finite_centres.toF
       (fderiv ℝ (fullGraph L Z i sgn c zsgn zc) a h) = 0 := by
   classical
   have hΦ : DifferentiableAt ℝ (fullGraph L Z i sgn c zsgn zc) a :=
-    ((cont_diff_slim_full_graph L Z i sgn c zsgn zc).differentiable (by simp)) a
+    ((contDiff_piLp' (p := 2) (cont_diff_slim_full_tag L Z i sgn c zsgn zc)).differentiable (by simp)) a
   have hval : ∀ y, fullGraph L Z i sgn c zsgn zc y (.inr (.inl j)) =
       slimModelBlock L i sgn c j y := fun _ => rfl
   by_cases hji : j = i

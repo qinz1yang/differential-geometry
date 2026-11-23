@@ -183,7 +183,7 @@ theorem FirstStagePlaneFamily.full_marker
   rw [LinearMap.mem_ker]
   have hdiff : DifferentiableAt ℝ (A.model a) (A.coord a q) := by
     rw [A.model_eq a]
-    exact ((contDiff_blockModelGraph _ _ _ _ _ _ _ _ _ _ _).differentiable (by simp)) _
+    exact ((contDiff_piLp' (p := 2) (contDiff_modelComponent _ _ _ _ _ _ _ _ _ _ _)).differentiable (by simp)) _
   change blockMarkerCLM _ (fderiv ℝ (A.prune a ∘ A.model a) (A.coord a q) h) = 0
   rw [fderiv_comp _ (A.prune a).differentiableAt hdiff, (A.prune a).fderiv,
     ContinuousLinearMap.comp_apply, A.prune_eq a, blockMarkerCLM_apply, blockRestrict_apply]

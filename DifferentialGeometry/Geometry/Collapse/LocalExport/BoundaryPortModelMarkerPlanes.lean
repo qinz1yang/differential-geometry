@@ -58,7 +58,7 @@ theorem tcpModelGraph_fderiv_marker_block
       = 0 := by
   classical
   have hΦ : DifferentiableAt ℝ (blockModelGraph L Z i S Se Ac cc A1 c1 Bτ cτ) a :=
-    ((contDiff_blockModelGraph L Z i S Se Ac cc A1 c1 Bτ cτ).differentiable (by simp)) a
+    ((contDiff_piLp' (p := 2) (contDiff_modelComponent L Z i S Se Ac cc A1 c1 Bτ cτ)).differentiable (by simp)) a
   have hval : ∀ y, blockModelGraph L Z i S Se Ac cc A1 c1 Bτ cτ y (.inl j) =
       modelComponent L Z i S Se Ac cc A1 c1 Bτ cτ (.inl j) y := fun _ => rfl
   by_cases hji : j.1 = i

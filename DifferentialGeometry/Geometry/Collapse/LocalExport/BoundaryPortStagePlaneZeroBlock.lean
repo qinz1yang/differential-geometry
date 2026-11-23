@@ -209,10 +209,10 @@ theorem FirstStagePlaneFamily.zero_block_eq_zero_and_plane_le_ker
     (Eventually.of_forall fun u => ?_)
   · refine (A.prune a).differentiableAt.comp _ ?_
     rw [A.model_eq a]
-    exact ((contDiff_blockModelGraph P.toLocalChartFamilyWithEdgeFamilyOn P.zero a.1
+    exact ((contDiff_piLp' (p := 2) (contDiff_modelComponent P.toLocalChartFamilyWithEdgeFamilyOn P.zero a.1
         (listedBlockTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero a.1)
         (listedEdgeTags P.toLocalChartFamilyWithEdgeFamilyOn a.1)
-        (A.Ac a) (A.cc a) (A.scalarBlockLinearMap a) (A.c1 a) (A.Bτ a) (A.cτ a)).differentiable (by simp)) _
+        (A.Ac a) (A.cc a) (A.scalarBlockLinearMap a) (A.c1 a) (A.Bτ a) (A.cτ a))).differentiable (by simp)) _
   · beta_reduce
     rw [A.prune_eq a, A.model_eq a, Function.comp_apply, blockRestrict_apply]
     split_ifs

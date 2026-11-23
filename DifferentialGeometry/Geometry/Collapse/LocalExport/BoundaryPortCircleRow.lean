@@ -122,7 +122,7 @@ theorem pruned_point
   have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by nlinarith
   have hΛ200 : Λ * 200 ≤ 1 / 4 := by nlinarith
   exact pruned_graph_properties P hΔ hΛ hsmall hΛ200 j _
-    (contDiff_blockModelGraph _ _ _ _ _ _ _ _ _ _ _)
+    (contDiff_piLp' (p := 2) (contDiff_modelComponent _ _ _ _ _ _ _ _ _ _ _))
     (fun u => blockModelGraph_own_apply _ _ _ _ _ _ _ _ _ _ _ j rfl u) hb hTG
     (fun u h => tcpModelGraph_fderiv_scale_block _ _ _ _ _ _ _ _ _ _ _ u h)
 

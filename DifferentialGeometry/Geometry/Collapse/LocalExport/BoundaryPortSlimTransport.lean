@@ -127,7 +127,7 @@ theorem contDiff_slimModelOf : ContDiff ℝ ∞ (S.slimModelOf a sgn c zsgn zc) 
   letI := S.family.instMetricN
   letI := S.family.instChartedN
   letI := S.family.instMetricC
-  cont_diff_slim_full_graph S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero a sgn c zsgn zc
+  contDiff_piLp' (p := 2) (cont_diff_slim_full_tag S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero a sgn c zsgn zc)
 
 theorem slimModelOf_bounds (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100)

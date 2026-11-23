@@ -488,23 +488,16 @@ private theorem contDiff_standardNeckCapDen :
 private theorem standardNeckCapDenNe (v : ChartE3) :
     1 + capRadius ^ 2 * ‖v‖ ^ 2 ≠ 0 := by positivity
 
-private theorem contDiff_standardNeckCapAmbientS : ContDiff ℝ ∞ standardNeckCapAmbientS :=
-  ContDiff.div contDiff_const contDiff_standardNeckCapDen standardNeckCapDenNe
-
-private theorem contDiff_standardNeckCapAmbientT : ContDiff ℝ ∞ standardNeckCapAmbientT :=
-  ContDiff.div (contDiff_const.sub contDiff_standardNeckCapDenTerm)
-    contDiff_standardNeckCapDen standardNeckCapDenNe
-
 private theorem contDiff_standardNeckCapUAmbient : ContDiff ℝ ∞ standardNeckCapUAmbient := by
   have h : ContDiff ℝ ∞ (standardNeckCapAmbientS • (id : ChartE3 → ChartE3)) :=
-    contDiff_standardNeckCapAmbientS.smul contDiff_id
+    (ContDiff.div contDiff_const contDiff_standardNeckCapDen standardNeckCapDenNe).smul contDiff_id
   rwa [show standardNeckCapUAmbient = standardNeckCapAmbientS • (id : ChartE3 → ChartE3) from
     funext fun v => standardNeckCapUAmbient_eq v]
 
 private theorem contDiff_standardNeckCapCAmbient : ContDiff ℝ ∞ standardNeckCapCAmbient := by
   rw [show standardNeckCapCAmbient = standardNeckCapAmbientT from
     funext fun v => standardNeckCapCAmbient_eq v]
-  exact contDiff_standardNeckCapAmbientT
+  exact ContDiff.div (contDiff_const.sub contDiff_standardNeckCapDenTerm) contDiff_standardNeckCapDen standardNeckCapDenNe
 
 private theorem contDiff_standardNeckCapAmbientLast (side : Bool) :
     ContDiff ℝ ∞ (standardNeckCapAmbientLast side) := by
@@ -512,11 +505,11 @@ private theorem contDiff_standardNeckCapAmbientLast (side : Bool) :
   | false =>
       rw [show standardNeckCapAmbientLast false = standardNeckCapAmbientT from
         funext fun v => by rw [standardNeckCapAmbientLast, standardNeckCapCAmbient_eq]; rfl]
-      exact contDiff_standardNeckCapAmbientT
+      exact ContDiff.div (contDiff_const.sub contDiff_standardNeckCapDenTerm) contDiff_standardNeckCapDen standardNeckCapDenNe
   | true =>
       rw [show standardNeckCapAmbientLast true = -standardNeckCapAmbientT from
         funext fun v => by rw [standardNeckCapAmbientLast, standardNeckCapCAmbient_eq]; rfl]
-      exact contDiff_standardNeckCapAmbientT.neg
+      exact (ContDiff.div (contDiff_const.sub contDiff_standardNeckCapDenTerm) contDiff_standardNeckCapDen standardNeckCapDenNe).neg
 
 private theorem contMDiff_standardNeckCapCoordFun (side : Bool) :
     ContMDiff 𝓘(ℝ, ChartE3) 𝓘(ℝ, (Fin 4 → ℝ)) ∞ (standardNeckCapCoordFun side) := by
