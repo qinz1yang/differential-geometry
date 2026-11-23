@@ -58,7 +58,8 @@ private theorem terminal_relative_bounds {s : ℝ} (hs : 0 < s) (hsmall : s ≤ 
     dsimp only [transitionEnd]
     linarith [transitionStart_pos]
   have hβ : terminalAngleDeficit s ∈ Icc 0 (Real.pi / 2) :=
-    ⟨terminalAngleDeficit_nonneg s, (terminalAngleDeficit_lt_pi_div_two
+    ⟨show 0 ≤ terminalAngleDeficit s from sub_nonneg.mpr (angle_le_pi_div_two _),
+      (terminalAngleDeficit_lt_pi_div_two
       (hsmall.trans_lt (by linarith))).le⟩
   have hspeed : deriv terminalAngleDeficit s ≤ 1 := by
     rw [deriv_terminalAngleDeficit]

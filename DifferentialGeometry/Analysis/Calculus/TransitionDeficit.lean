@@ -67,9 +67,6 @@ theorem deriv_deriv_terminalAngleDeficit_nonneg (s : ℝ) :
   rw [deriv_deriv_terminalAngleDeficit]
   exact neg_nonneg.mpr (deriv_deriv_angle_nonpos _)
 
-theorem terminalAngleDeficit_nonneg (s : ℝ) : 0 ≤ terminalAngleDeficit s :=
-  sub_nonneg.mpr (angle_le_pi_div_two _)
-
 theorem terminalAngleDeficit_pos {s : ℝ} (hs : 0 < s) :
     0 < terminalAngleDeficit s := by
   have hmono : StrictMonoOn terminalAngleDeficit (Ici 0) :=
