@@ -958,7 +958,6 @@ public import DifferentialGeometry.Analysis.Calculus.Variation.JacobiEquation
 public import DifferentialGeometry.Analysis.Calculus.Variation.Lipschitz
 public import DifferentialGeometry.Analysis.Calculus.Variation.MinimalActionLipschitz
 public import DifferentialGeometry.Analysis.Calculus.Variation.ParametricIntegral
-public import DifferentialGeometry.Analysis.Calculus.Variation.ParametrizedFundamentalTheoremOfCalculus
 public import DifferentialGeometry.Analysis.Calculus.Variation.PathCostConcatenation
 public import DifferentialGeometry.Analysis.Calculus.Variation.Periodic
 public import DifferentialGeometry.Analysis.Calculus.Variation.Quadratic
