@@ -15604,7 +15604,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.Sur
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceFlowShiEstimate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceFlowShiTower
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceIsometryInvariantRoundMetric
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceNormalizedDiameterAndScalarBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceNormalizedScalarUpperBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceScalarDerivativeDecay
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceScalarRate
