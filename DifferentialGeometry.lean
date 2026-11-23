@@ -25686,7 +25686,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SphereCoincidentPush
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphereComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphereCut
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphereDisk
-public import DifferentialGeometry.Topology.PiecewiseLinear.SphereDiskCancellation
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphereDiskMarked
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphereDiskNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphereGluing
