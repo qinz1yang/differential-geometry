@@ -6677,6 +6677,7 @@ public import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChartApplicati
 public import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChartRows
 public import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChartUniform
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowCoreSection
+public import DifferentialGeometry.Geometry.Collapse.EdgeRowHeight
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowModelSurface
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowSequence
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowSequenceHpreserving

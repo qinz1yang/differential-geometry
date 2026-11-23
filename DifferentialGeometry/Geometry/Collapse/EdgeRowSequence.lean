@@ -11,6 +11,7 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalDeriv
 public import DifferentialGeometry.Geometry.Geodesic.Convergence.VerticalDirectionLimit
 public import DifferentialGeometry.Geometry.Metric.Approximation.EndpointModel
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Geometry.Collapse.EdgeRowHeight
 
 @[expose] public section
 
@@ -40,26 +41,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
-
-def edgeRowHeight {X : Type*} (Δ : ℝ) (F ρ : X → ℝ) : X → ℝ :=
-  fun y => Δ * edgeSublevelProfile (F y / ρ y / Δ)
-
-theorem edgeRowHeight_le_iff {X : Type*} {Δ : ℝ} (hΔ : 0 < Δ) {F ρ : X → ℝ} {y : X} :
-    edgeRowHeight Δ F ρ y ≤ 4 * Δ ↔ F y / ρ y ≤ 4 * Δ := by
-  unfold edgeRowHeight
-  rw [mul_comm, ← le_div_iff₀ hΔ, mul_div_assoc, div_self hΔ.ne', mul_one,
-    edgeSublevelProfile_le_iff (by norm_num), div_le_iff₀ hΔ, mul_comm]
-
-theorem edgeRowHeight_eventuallyEq {X : Type*} [TopologicalSpace X] {Δ : ℝ} (hΔ : 0 < Δ)
-    {F ρ : X → ℝ} {x : X} (hc : ContinuousAt (fun y => F y / ρ y) x) (hx : 2 * Δ < F x / ρ x) :
-    edgeRowHeight Δ F ρ =ᶠ[𝓝 x] fun y => F y / ρ y := by
-  filter_upwards [hc.eventually (lt_mem_nhds hx)] with y hy
-  unfold edgeRowHeight
-  have h2 : 2 ≤ F y / ρ y / Δ := by
-    rw [le_div_iff₀ hΔ]
-    linarith
-  rw [edgeSublevelProfile_eq_self h2]
-  field_simp
 
 theorem edgeRowSlab_disk_bundle_of_limit_estimates
     {N : Type} [MetricSpace N] [ChartedSpace E3 N] [IsManifold 𝓘(ℝ, E3) ∞ N] [ProperSpace N]
