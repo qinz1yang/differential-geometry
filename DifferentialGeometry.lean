@@ -28337,6 +28337,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.Pair
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.PositiveCuttingCoordinates
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.PreparedCapWidth
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.Reindex
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RestrictedGeometry
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RetainedCoreCollarDifferential
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RetainedCoreDomainSmooth
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RetainedCoreInteriorDifferential
