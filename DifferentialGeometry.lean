@@ -10452,8 +10452,6 @@ public import DifferentialGeometry.Geometry.Exponential.Flat.AffinePrimitiveChar
 public import DifferentialGeometry.Geometry.Exponential.Flat.AffineScrewPeriods
 public import DifferentialGeometry.Geometry.Exponential.Flat.AffineTorusAction
 public import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
-public import DifferentialGeometry.Geometry.Exponential.Flat.AxisSeparation
-public import DifferentialGeometry.Geometry.Exponential.Flat.BasedRotations
 public import DifferentialGeometry.Geometry.Exponential.Flat.Bieberbach
 public import DifferentialGeometry.Geometry.Exponential.Flat.CentralDeckAxis
 public import DifferentialGeometry.Geometry.Exponential.Flat.CentralDeckLattice
@@ -10502,7 +10500,6 @@ public import DifferentialGeometry.Geometry.Exponential.Flat.LatticePointGroup
 public import DifferentialGeometry.Geometry.Exponential.Flat.LineHolonomySubgroup
 public import DifferentialGeometry.Geometry.Exponential.Flat.LineReverseInvolution
 public import DifferentialGeometry.Geometry.Exponential.Flat.MetricDeckIsometries
-public import DifferentialGeometry.Geometry.Exponential.Flat.NearConjugateAxes
 public import DifferentialGeometry.Geometry.Exponential.Flat.NormalFourThreeTorsion
 public import DifferentialGeometry.Geometry.Exponential.Flat.NormalKleinThreeTorsion
 public import DifferentialGeometry.Geometry.Exponential.Flat.NormalThreeHolonomy
@@ -10542,7 +10539,6 @@ public import DifferentialGeometry.Geometry.Exponential.Flat.TorusFlatMetric
 public import DifferentialGeometry.Geometry.Exponential.Flat.TorusType
 public import DifferentialGeometry.Geometry.Exponential.Flat.TranslationIsometry
 public import DifferentialGeometry.Geometry.Exponential.Flat.TranslationLattice
-public import DifferentialGeometry.Geometry.Exponential.Flat.UniformDisplacement
 public import DifferentialGeometry.Geometry.Exponential.Flat.UnitPoleAction
 public import DifferentialGeometry.Geometry.Exponential.Flat.UnitPoleOrbitData
 public import DifferentialGeometry.Geometry.Exponential.Flat.UnitPoleStabilizers
