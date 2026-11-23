@@ -21,12 +21,6 @@ instance puncturedRealProjectiveThreeSpaceChartedSpace :
     (⟨{q : RealProjectiveThreeSpace | q ≠ realProjectiveThreeSpacePuncture},
       isOpen_compl_singleton⟩ : Opens RealProjectiveThreeSpace))
 
-instance puncturedRealProjectiveThreeSpaceIsManifold :
-    IsManifold (𝓡 3) ∞ PuncturedRealProjectiveThreeSpace :=
-  inferInstanceAs (IsManifold (𝓡 3) ∞
-    (⟨{q : RealProjectiveThreeSpace | q ≠ realProjectiveThreeSpacePuncture},
-      isOpen_compl_singleton⟩ : Opens RealProjectiveThreeSpace))
-
 instance threeSphereAwayFromRealProjectivePunctureChartedSpace :
     ChartedSpace (EuclideanSpace Real (Fin 3))
       threeSphereAwayFromRealProjectivePuncture :=
