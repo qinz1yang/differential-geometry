@@ -60,16 +60,6 @@ def quotientEqvGenHomeomorph {α : Type*} [TopologicalSpace α] (r : α → α �
   continuous_toFun := continuous_quot_lift _ continuous_quot_mk
   continuous_invFun := continuous_quot_lift _ continuous_quot_mk
 
-def sumHomeomorphCongr {X X' Y Y' : Type*}
-    [TopologicalSpace X] [TopologicalSpace X'] [TopologicalSpace Y] [TopologicalSpace Y']
-    (e₁ : X ≃ₜ X') (e₂ : Y ≃ₜ Y') : X ⊕ Y ≃ₜ X' ⊕ Y' where
-  toFun := Sum.map e₁ e₂
-  invFun := Sum.map e₁.symm e₂.symm
-  left_inv := by rintro (_ | _) <;> simp
-  right_inv := by rintro (_ | _) <;> simp
-  continuous_toFun := Continuous.sumMap e₁.continuous e₂.continuous
-  continuous_invFun := Continuous.sumMap e₁.symm.continuous e₂.symm.continuous
-
 def capOneHomeomorphThreeBall :
     {x : ThreeSpace // ‖x‖ ≤ 1} ≃ₜ Manifold.ThreeBall where
   toFun := fun x => ⟨x.1, by rw [Metric.mem_closedBall, dist_eq_norm, sub_zero]; exact x.2⟩
@@ -91,7 +81,7 @@ def staticCapGluingEquiv (δ : ℝ) :
     {x : ThreeSpace // ‖x‖ ≤ 1} ⊕ (Sphere 2 × ↥(Set.Ico (0 : ℝ) δ⁻¹)) ≃ₜ
       neckRetainedCollar δ ⊕ Manifold.ThreeBall :=
   (Homeomorph.sumComm _ _).trans
-    (sumHomeomorphCongr (neckRetainedCollarHomeomorph δ).symm capOneHomeomorphThreeBall)
+    (Homeomorph.sumCongr (neckRetainedCollarHomeomorph δ).symm capOneHomeomorphThreeBall)
 
 @[simp] private theorem staticCapGluingEquiv_inl (δ : ℝ)
     (b : {x : ThreeSpace // ‖x‖ ≤ 1}) :
@@ -279,22 +269,22 @@ def capOneHomeomorphCapTransitionEnd :
 @[simp] private theorem sumHomeomorphCongr_inl {X X' Y Y' : Type*}
     [TopologicalSpace X] [TopologicalSpace X'] [TopologicalSpace Y] [TopologicalSpace Y']
     (e₁ : X ≃ₜ X') (e₂ : Y ≃ₜ Y') (b : X) :
-    sumHomeomorphCongr e₁ e₂ (Sum.inl b) = Sum.inl (e₁ b) := rfl
+    Homeomorph.sumCongr e₁ e₂ (Sum.inl b) = Sum.inl (e₁ b) := rfl
 
 @[simp] private theorem sumHomeomorphCongr_inr {X X' Y Y' : Type*}
     [TopologicalSpace X] [TopologicalSpace X'] [TopologicalSpace Y] [TopologicalSpace Y']
     (e₁ : X ≃ₜ X') (e₂ : Y ≃ₜ Y') (r : Y) :
-    sumHomeomorphCongr e₁ e₂ (Sum.inr r) = Sum.inr (e₂ r) := rfl
+    Homeomorph.sumCongr e₁ e₂ (Sum.inr r) = Sum.inr (e₂ r) := rfl
 
 @[simp] private theorem sumHomeomorphCongr_symm_inl {X X' Y Y' : Type*}
     [TopologicalSpace X] [TopologicalSpace X'] [TopologicalSpace Y] [TopologicalSpace Y']
     (e₁ : X ≃ₜ X') (e₂ : Y ≃ₜ Y') (b : X') :
-    (sumHomeomorphCongr e₁ e₂).symm (Sum.inl b) = Sum.inl (e₁.symm b) := rfl
+    (Homeomorph.sumCongr e₁ e₂).symm (Sum.inl b) = Sum.inl (e₁.symm b) := rfl
 
 @[simp] private theorem sumHomeomorphCongr_symm_inr {X X' Y Y' : Type*}
     [TopologicalSpace X] [TopologicalSpace X'] [TopologicalSpace Y] [TopologicalSpace Y']
     (e₁ : X ≃ₜ X') (e₂ : Y ≃ₜ Y') (r : Y') :
-    (sumHomeomorphCongr e₁ e₂).symm (Sum.inr r) = Sum.inr (e₂.symm r) := rfl
+    (Homeomorph.sumCongr e₁ e₂).symm (Sum.inr r) = Sum.inr (e₂.symm r) := rfl
 
 private theorem capOneHomeomorphCapTransitionEnd_radialCapBoundary (z : Sphere 2) :
     capOneHomeomorphCapTransitionEnd (radialCapBoundary (L := 1) one_pos z) =
@@ -308,8 +298,8 @@ theorem adjunctionRel_capOne_iff (δ : ℝ) (hδ : 0 < δ) :
           (retainedBoundary (B := δ⁻¹) (inv_pos.mpr hδ)) u v ↔
         adjunctionRel (radialCapBoundary (L := StandardCap.transitionEnd)
             StandardCap.transitionEnd_pos) (retainedBoundary (B := δ⁻¹) (inv_pos.mpr hδ))
-          (sumHomeomorphCongr capOneHomeomorphCapTransitionEnd (Homeomorph.refl _) u)
-          (sumHomeomorphCongr capOneHomeomorphCapTransitionEnd (Homeomorph.refl _) v) := by
+          (Homeomorph.sumCongr capOneHomeomorphCapTransitionEnd (Homeomorph.refl _) u)
+          (Homeomorph.sumCongr capOneHomeomorphCapTransitionEnd (Homeomorph.refl _) v) := by
   intro u v
   constructor
   · rintro ⟨z, h | h⟩
@@ -328,12 +318,12 @@ theorem adjunctionRel_capOne_iff (δ : ℝ) (hδ : 0 < δ) :
           radialCapBoundary (L := 1) one_pos z := by
         rw [← capOneHomeomorphCapTransitionEnd_radialCapBoundary z, Homeomorph.symm_apply_apply]
       have h2' : v = Sum.inr (retainedBoundary (B := δ⁻¹) (inv_pos.mpr hδ) z) := by
-        have h := Homeomorph.symm_apply_apply (sumHomeomorphCongr capOneHomeomorphCapTransitionEnd
+        have h := Homeomorph.symm_apply_apply (Homeomorph.sumCongr capOneHomeomorphCapTransitionEnd
           (Homeomorph.refl (Sphere 2 × ↥(Set.Ico (0 : ℝ) δ⁻¹)))) v
         rw [← h, h2, sumHomeomorphCongr_symm_inr, Homeomorph.refl_symm,
           Homeomorph.refl_apply, id_eq]
       have h1' : u = Sum.inl (radialCapBoundary (L := 1) one_pos z) := by
-        have h := Homeomorph.symm_apply_apply (sumHomeomorphCongr capOneHomeomorphCapTransitionEnd
+        have h := Homeomorph.symm_apply_apply (Homeomorph.sumCongr capOneHomeomorphCapTransitionEnd
           (Homeomorph.refl (Sphere 2 × ↥(Set.Ico (0 : ℝ) δ⁻¹)))) u
         rw [← h, h1, sumHomeomorphCongr_symm_inl, hb]
       rw [h1', h2']
@@ -344,12 +334,12 @@ theorem adjunctionRel_capOne_iff (δ : ℝ) (hδ : 0 < δ) :
           radialCapBoundary (L := 1) one_pos z := by
         rw [← capOneHomeomorphCapTransitionEnd_radialCapBoundary z, Homeomorph.symm_apply_apply]
       have h2' : u = Sum.inr (retainedBoundary (B := δ⁻¹) (inv_pos.mpr hδ) z) := by
-        have h := Homeomorph.symm_apply_apply (sumHomeomorphCongr capOneHomeomorphCapTransitionEnd
+        have h := Homeomorph.symm_apply_apply (Homeomorph.sumCongr capOneHomeomorphCapTransitionEnd
           (Homeomorph.refl (Sphere 2 × ↥(Set.Ico (0 : ℝ) δ⁻¹)))) u
         rw [← h, h2, sumHomeomorphCongr_symm_inr, Homeomorph.refl_symm,
           Homeomorph.refl_apply, id_eq]
       have h1' : v = Sum.inl (radialCapBoundary (L := 1) one_pos z) := by
-        have h := Homeomorph.symm_apply_apply (sumHomeomorphCongr capOneHomeomorphCapTransitionEnd
+        have h := Homeomorph.symm_apply_apply (Homeomorph.sumCongr capOneHomeomorphCapTransitionEnd
           (Homeomorph.refl (Sphere 2 × ↥(Set.Ico (0 : ℝ) δ⁻¹)))) v
         rw [← h, h1, sumHomeomorphCongr_symm_inl, hb]
       rw [h1', h2']
@@ -359,7 +349,7 @@ def staticCapQuotientHomeomorphInsertionQuotient (δ : ℝ) (hδ : 0 < δ) :
     StaticCapQuotient δ (Homeomorph.refl (Sphere 2)) ≃ₜ
       StandardCap.InsertionQuotient (inv_pos.mpr hδ) :=
   (staticCapQuotientHomeomorphAdjunction δ hδ).trans
-    (Homeomorph.Quot.congr (sumHomeomorphCongr capOneHomeomorphCapTransitionEnd
+    (Homeomorph.Quot.congr (Homeomorph.sumCongr capOneHomeomorphCapTransitionEnd
         (Homeomorph.refl _)) (adjunctionRel_capOne_iff δ hδ))
 
 theorem PresentedStaticCap.exists_attaching_diffeomorph {H : ObservedHistory.{u}}
