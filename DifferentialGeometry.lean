@@ -4220,7 +4220,6 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.Quadratic
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.QuadraticLowerSemicontinuity
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.H1Energy
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.InteriorH2
-public import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolev
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevAlgebra
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.FiniteSum
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedL2
