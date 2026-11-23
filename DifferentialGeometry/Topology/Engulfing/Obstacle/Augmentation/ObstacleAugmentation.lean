@@ -1,6 +1,9 @@
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry.DisjointGeometricUnion
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.PiecewiseApproximation
+public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.PolyhedralMap
+public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry.PolyhedralGeometry
 public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Quotient.LocalGeometricQuotient
 
 @[expose] public section

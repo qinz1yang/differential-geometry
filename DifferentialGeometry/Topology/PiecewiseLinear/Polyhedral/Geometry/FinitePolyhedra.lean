@@ -1,7 +1,9 @@
 module
 
 public import Mathlib.Analysis.Convex.Caratheodory
-public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry.EnclosingSimplex
+public import Mathlib.Analysis.Normed.Affine.Convex
+public import DifferentialGeometry.Topology.SimplicialComplex.Refinement.CommonTriangulation
+public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry.PolyhedralGeometry
 public import DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.SubcomplexUnion
 
 @[expose] public section

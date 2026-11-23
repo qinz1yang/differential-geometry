@@ -2,7 +2,9 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.Perturbation.VertexPerturbation
 public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.PiecewiseApproximation
-public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry.EnclosingSimplex
+public import Mathlib.Analysis.Normed.Affine.Convex
+public import DifferentialGeometry.Topology.SimplicialComplex.Refinement.CommonTriangulation
+public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry.PolyhedralGeometry
 public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.PolyhedralMap
 
 @[expose] public section
