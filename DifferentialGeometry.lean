@@ -13521,7 +13521,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScaleSeparation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScaleSeparationCriteria
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScaleSeparationFromRecords
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScaleSeparationRecords
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScaledBallEscape
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScaledShiEstimates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeamDistance
