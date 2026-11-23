@@ -11537,7 +11537,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AlphaCkErr
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AmbientIsotopyExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AmbientSliceThin
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnchorCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnchorGradientAndDerivativeBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnchorScalarBound
