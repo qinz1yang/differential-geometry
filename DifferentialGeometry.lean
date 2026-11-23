@@ -11517,7 +11517,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundaryWiri
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundedBackwardTrace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundedCurvatureAtDistanceTerminalEndpoints
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundedCurvatureBootstrap
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundedCurvatureBootstrapTower
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundedCurvatureLastSlab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundedCurvatureStayGate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundedDepthTerminal
