@@ -12618,7 +12618,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.NeckBan
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.NeckBandShift
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.NeckBandSliceEstimates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ObstructionOfIncompressible
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.PeripheralReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.PortAdapterGlue
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.PortAdapterPersistent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.PortSelection
@@ -13610,7 +13609,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckScaleDis
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckScaleSeparation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckSeparation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckSeparationConstants
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckThresholdNoSeparation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckThresholdObstruction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckedMissingRay
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckedRayConeEnd
@@ -14376,7 +14374,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeAlign
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeEarly
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeEvent
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeInit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeLate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeLateAlign
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeLateHist
