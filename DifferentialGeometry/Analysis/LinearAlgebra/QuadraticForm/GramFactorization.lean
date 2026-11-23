@@ -639,7 +639,7 @@ private theorem reorder5_perm {ι R : Type*} [Fintype ι] [AddCommMonoid R]
     _ = ∑ a, ∑ b, ∑ c, ∑ d, ∑ e, f c a e b d := by
       rfl
 
-private theorem swap23_6 {ι R : Type*} [Fintype ι] [AddCommMonoid R]
+private theorem sum_swap_second_third {ι R : Type*} [Fintype ι] [AddCommMonoid R]
     (f : ι → ι → ι → ι → ι → ι → R) :
     (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ k, f a b c d e k) =
       ∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ k, f a c b d e k := by
@@ -864,7 +864,7 @@ theorem gramReaction_eq_reactionPolynomial
             (∑ s, Y s c e * Y s d f) * U a c * U b d := hC2
       _ = _ := by
         symm
-        exact swap23_6 (fun a b c d e f =>
+        exact sum_swap_second_third (fun a b c d e f =>
           (∑ r, Y r a e * Y r c f) *
             (∑ s, Y s b e * Y s d f) * U a b * U c d)
   unfold reactionPolynomial gramSkewBlock gramCrossBlock gramVectorBlock

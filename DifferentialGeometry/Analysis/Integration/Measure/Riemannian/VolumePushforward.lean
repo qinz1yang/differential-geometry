@@ -68,12 +68,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [SigmaCompactSpace M]
 
-private local instance measurableModelSpaceBQ3 : MeasurableSpace E := borel E
-private local instance borelModelSpaceBQ3 : BorelSpace E := ⟨rfl⟩
-private local instance measurableSourceBQ3 : MeasurableSpace M₀ := borel M₀
-private local instance borelSourceBQ3 : BorelSpace M₀ := ⟨rfl⟩
+private local instance measurableModelSpace : MeasurableSpace E := borel E
+private local instance borelModelSpace : BorelSpace E := ⟨rfl⟩
+private local instance measurableSource : MeasurableSpace M₀ := borel M₀
+private local instance borelSource : BorelSpace M₀ := ⟨rfl⟩
 local instance borelMeasurableSpace : MeasurableSpace M := borel M
-private local instance borelTargetBQ3 : BorelSpace M := ⟨rfl⟩
+private local instance borelTarget : BorelSpace M := ⟨rfl⟩
 
 private theorem riemannianVolumeMeasure_preimage_patch (g : SmoothRiemannianMetric I M)
     (ψ : M₀ ≃ₘ⟮I₀, I⟯ M) (α : M) {B : Set M} (hB : MeasurableSet B)

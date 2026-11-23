@@ -45,7 +45,7 @@ variable {d : ℕ} [NeZero d]
 local notation "EE" => EuclideanSpace ℝ (Fin d)
 
 omit [NeZero d] in
-private theorem wkpNorm_assembly_le
+private theorem iteratedWeakSobolevNorm_succ_le
     (m : ℕ) {Ω : Set EE} (hΩ : IsOpen Ω) :
     ∃ N : ℝ≥0∞, N ≠ (⊤ : ℝ≥0∞) ∧
       ∀ {u : EE → ℝ}, ContDiff ℝ (⊤ : ℕ∞) u → HasCompactSupport u →
@@ -589,7 +589,7 @@ private theorem tensorComponent_aPriori_succ
               (tensorComponentEuclid (I := I) (M := M) g r s T α P₀) Ω'') := by
   classical
   set B := tensorPrincipalForm (I := I) (M := M) g α hK hK_target with hB_def
-  obtain ⟨N, hN_ne_top, hN⟩ := wkpNorm_assembly_le (d := dimE) m hΩ''_open
+  obtain ⟨N, hN_ne_top, hN⟩ := iteratedWeakSobolevNorm_succ_le (d := dimE) m hΩ''_open
   have hN_toReal_nn : 0 ≤ N.toReal := ENNReal.toReal_nonneg
   have hN_eq : N = ENNReal.ofReal N.toReal :=
     (ENNReal.ofReal_toReal hN_ne_top).symm

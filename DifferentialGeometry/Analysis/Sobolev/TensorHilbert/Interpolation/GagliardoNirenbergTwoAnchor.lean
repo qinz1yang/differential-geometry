@@ -98,7 +98,7 @@ private theorem gnFam (g₀ : SmoothRiemannianMetric I M) (r s : ℕ) :
   exact ⟨A, hA0, fun u Λ hΛ hsup k j hj0 hjk => hA k u Λ hΛ hsup j hj0 hjk⟩
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
-private lemma gagliardoNirenbergTwoAnchor_EA
+private lemma gagliardoNirenbergTwoAnchor_firstAnchor
     (g₀ : SmoothRiemannianMetric I M) (F : M → ℝ) (hFnn : ∀ x, 0 ≤ F x)
     (pA tA R Λ₀ : ℝ) (A : ℕ → ℝ) (n : ℕ)
     (hpApos : 0 < pA) (htApA : tA * pA = 1) (htA1 : tA ≤ 1) (hRnn : 0 ≤ R)
@@ -125,7 +125,7 @@ private lemma gagliardoNirenbergTwoAnchor_EA
     ← Real.rpow_mul hRnn, show (2 : ℝ) * tA * pA = 2 by rw [mul_assoc, htApA, mul_one]]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
-private lemma gagliardoNirenbergTwoAnchor_EB
+private lemma gagliardoNirenbergTwoAnchor_secondAnchor
     (g₀ : SmoothRiemannianMetric I M) (F : M → ℝ) (hFnn : ∀ x, 0 ≤ F x)
     (pB tB R Λ₁ : ℝ) (B : ℕ → ℝ) (n : ℕ)
     (hpBpos : 0 < pB) (htBpB : tB * pB = 1) (hRnn : 0 ≤ R) (hΛ₁0 : 0 ≤ Λ₁)
@@ -260,9 +260,9 @@ theorem gagliardoNirenbergTwoAnchor (g₀ : SmoothRiemannianMetric I M) (r s : �
     rw [hlamdef, div_le_one hden]; linarith
   have hmix : 1 / θ = lam * pA + (1 - lam) * pB := by
     rw [hlamdef]; field_simp; ring
-  have hEA := gagliardoNirenbergTwoAnchor_EA (I := I) (M := M) g₀ F hFnn pA tA R Λ₀ A n
+  have hEA := gagliardoNirenbergTwoAnchor_firstAnchor (I := I) (M := M) g₀ F hFnn pA tA R Λ₀ A n
     hpApos htApA htA1 hRnn hΛ₀0 hΛ₀1 (hA0 (1 + n)) hAraw
-  have hEB := gagliardoNirenbergTwoAnchor_EB (I := I) (M := M) g₀ F hFnn pB tB R Λ₁ B n
+  have hEB := gagliardoNirenbergTwoAnchor_secondAnchor (I := I) (M := M) g₀ F hFnn pB tB R Λ₁ B n
     hpBpos htBpB hRnn hΛ₁0 hBraw
   have hnd_ne : ((n : ℝ) - (d : ℝ)) ≠ 0 := ne_of_gt (by linarith)
   have hlam' : 1 - lam = (1 / θ - pA) / (pB - pA) := by

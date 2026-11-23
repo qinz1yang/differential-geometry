@@ -172,7 +172,7 @@ private theorem term_norm_eq (g₀ g₁ : SmoothRiemannianMetric I M)
       term_riemannianFiberNormSq_eq (I := I) (M := M) g₀ g₁ σ ρ q x)
 
 omit [I.Boundaryless] in
-private theorem lie_normSq_le_25 (g₀ g₁ : SmoothRiemannianMetric I M) (i : ℕ) :
+private theorem lie_normSq_le (g₀ g₁ : SmoothRiemannianMetric I M) (i : ℕ) :
     ‖iteratedCovGrad (I := I) g₀ 3 4 i
         (linearizedRicciConnectionDifferenceOrder1KernelField (I := I) g₀ g₁)‖ ^ 2 ≤
       25 * ‖iteratedCovGrad (I := I) g₀ 3 4 i
@@ -220,7 +220,7 @@ theorem linearizedRicciConnectionDifferenceOrder1KernelField_metricPerturbationP
   refine ⟨25 * Ktop, mul_nonneg (by norm_num) hKtop_nn,
     fun i => 25 * Kc i, fun i => mul_nonneg (by norm_num) (hKc_nn i), ?_⟩
   intro T T' δ hδ_le hδ δ' hδ'_le hδ' hTball hT'ball s hs i hi
-  have hb := lie_normSq_le_25 (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) i
+  have hb := lie_normSq_le (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) i
   have hc := hcd T T' hδ_le hδ hδ'_le hδ' hTball hT'ball s hs i hi
   have h25 := mul_le_mul_of_nonneg_left hc (show (0 : ℝ) ≤ 25 by norm_num)
   have hmid : 25 * (Ktop * (‖iteratedCovGrad (I := I) g₀ 0 2 (i + 1) T‖ ^ 2 +
@@ -281,7 +281,7 @@ theorem linearizedRicciConnectionDifferenceOrder1KernelField_metricPerturbationP
   refine le_trans ?_ (le_trans h25 (le_of_eq hmid))
   rw [Finset.mul_sum]
   exact Finset.sum_le_sum (fun i _ =>
-    lie_normSq_le_25 (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) i)
+    lie_normSq_le (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) i)
 
 end TensorSpectral
 end Parabolic
