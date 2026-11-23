@@ -25038,6 +25038,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLManifoldTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLMap
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLMeridianGraph
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLModelCellRestriction
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLModelCharts
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLModelCircleCrosscut
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLModelHomologyCarrying
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLModelIntersection
