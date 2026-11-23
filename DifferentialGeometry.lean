@@ -3499,7 +3499,6 @@ public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.
 public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Spectral.Plancherel
 public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Spectral.Synthesis
 public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.StrongPair
-public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.StrongSolution
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.CompactSet
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Cone.Dual
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Cone.DualStrong
