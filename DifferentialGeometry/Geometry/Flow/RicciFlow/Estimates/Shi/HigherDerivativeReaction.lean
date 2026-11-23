@@ -191,14 +191,6 @@ def shiHigherBernsteinQuantity
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [BoundarylessManifold I M]
   [VectorBundle Real E (TangentSpace I : M -> Type _)] in
-theorem shiWeightedNormSq_nonneg
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (j : Nat)
-    {t : Real} (ht : 0 ≤ t) (x : M) :
-    0 ≤ shiWeightedNormSq (I := I) S j t x :=
-  mul_nonneg (pow_nonneg ht j) (nablaKRm04NormSqIntrinsic_nonneg (I := I) S j t x)
-
-omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [BoundarylessManifold I M]
-  [VectorBundle Real E (TangentSpace I : M -> Type _)] in
 theorem shiWeightedNormSq_zero_of_ne_zero
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) {j : Nat} (hj : j ≠ 0)
     (x : M) :
@@ -428,7 +420,8 @@ theorem parabolicOperatorWithDrift_shiWeightedNormSq_succ_le
       t ^ (m + 1) * nablaKRm04NormSqIntrinsic (I := I) S (m + 1) t x := rfl
   rw [← hunf] at hreact
   have hY0 : 0 ≤ shiWeightedNormSq (I := I) S (m + 1) t x :=
-    shiWeightedNormSq_nonneg (I := I) S (m + 1) ht.1 x
+    mul_nonneg (pow_nonneg ht.1 (m + 1))
+      (nablaKRm04NormSqIntrinsic_nonneg (I := I) S (m + 1) t x)
   have hq0 : 0 ≤ shiWeightedNormSq (I := I) S (m + 1) t x / t := div_nonneg hY0 htpos.le
   have hYq : shiWeightedNormSq (I := I) S (m + 1) t x =
       t * (shiWeightedNormSq (I := I) S (m + 1) t x / t) := by
@@ -663,7 +656,8 @@ theorem parabolicOperatorWithDrift_shiHigherBernsteinQuantity_le
     (shiHigherShift Astar) htreg x
   have hcross := neg_two_inner_gradient_shiWeightedNormSq_le (I := I) S m ht.1 x
   have hY0 : 0 ≤ shiWeightedNormSq (I := I) S (m + 1) t x :=
-    shiWeightedNormSq_nonneg (I := I) S (m + 1) ht.1 x
+    mul_nonneg (pow_nonneg ht.1 (m + 1))
+      (nablaKRm04NormSqIntrinsic_nonneg (I := I) S (m + 1) t x)
   have hZ0 : (0 : Real) ≤ t ^ (m + 1) *
       nablaKRm04NormSqIntrinsic (I := I) S (m + 1 + 1) t x :=
     mul_nonneg (pow_nonneg ht.1 (m + 1)) h2
@@ -678,7 +672,8 @@ theorem parabolicOperatorWithDrift_shiHigherBernsteinQuantity_le
   have haX0 : (0 : Real) ≤ shiHigherShift Astar + shiWeightedNormSq (I := I) S m t x := by
     have := shiHigherShift_pos Astar
     have hX0 : 0 ≤ shiWeightedNormSq (I := I) S m t x :=
-      shiWeightedNormSq_nonneg (I := I) S m ht.1 x
+      mul_nonneg (pow_nonneg ht.1 m)
+        (nablaKRm04NormSqIntrinsic_nonneg (I := I) S m t x)
     linarith
   have haXle : shiHigherShift Astar + shiWeightedNormSq (I := I) S m t x ≤
       1 + 5 * Astar ^ 2 := by
@@ -764,9 +759,11 @@ theorem parabolicOperatorWithDrift_shiHigherBernsteinQuantity_sq_le
   have hAstar0 : (0 : Real) ≤ Astar := le_trans zero_le_one hAstar
   have hTnn : (0 : Real) ≤ T := le_trans ht.1 ht.2
   have hY0 : 0 ≤ shiWeightedNormSq (I := I) S (m + 1) t x :=
-    shiWeightedNormSq_nonneg (I := I) S (m + 1) ht.1 x
+    mul_nonneg (pow_nonneg ht.1 (m + 1))
+      (nablaKRm04NormSqIntrinsic_nonneg (I := I) S (m + 1) t x)
   have hX0 : 0 ≤ shiWeightedNormSq (I := I) S m t x :=
-    shiWeightedNormSq_nonneg (I := I) S m ht.1 x
+    mul_nonneg (pow_nonneg ht.1 m)
+      (nablaKRm04NormSqIntrinsic_nonneg (I := I) S m t x)
   have hIHall : ∀ j : Nat, j ≤ m →
       t ^ j * nablaKRm04NormSqIntrinsic (I := I) S j t x ≤ Astar ^ 2 := by
     intro j hj
@@ -812,8 +809,13 @@ theorem shiHigherBernsteinQuantity_nonneg
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (m : Nat) {a t : Real}
     (ha : 0 ≤ a) (ht : 0 ≤ t) (x : M) :
     0 ≤ shiHigherBernsteinQuantity (I := I) S m a t x := by
-  have hX := shiWeightedNormSq_nonneg (I := I) S m ht x
-  have hY := shiWeightedNormSq_nonneg (I := I) S (m + 1) ht x
+  have hX : 0 ≤ shiWeightedNormSq (I := I) S m t x := by
+    simpa only [shiWeightedNormSq] using
+      mul_nonneg (pow_nonneg ht m) (nablaKRm04NormSqIntrinsic_nonneg (I := I) S m t x)
+  have hY : 0 ≤ shiWeightedNormSq (I := I) S (m + 1) t x := by
+    simpa only [shiWeightedNormSq] using
+      mul_nonneg (pow_nonneg ht (m + 1))
+        (nablaKRm04NormSqIntrinsic_nonneg (I := I) S (m + 1) t x)
   unfold shiHigherBernsteinQuantity
   have : (0 : Real) ≤ a + shiWeightedNormSq (I := I) S m t x := by linarith
   exact mul_nonneg this hY
@@ -950,9 +952,11 @@ theorem tpow_succ_mul_nablaKRm04NormSqIntrinsic_le_of_fixedCutoff
   have hval := hcut t htIcc x
   rw [hone t htIcc x hx, one_mul] at hval
   have hX0 : 0 ≤ shiWeightedNormSq (I := I) S m t x :=
-    shiWeightedNormSq_nonneg (I := I) S m ht.1.le x
+    mul_nonneg (pow_nonneg ht.1.le m)
+      (nablaKRm04NormSqIntrinsic_nonneg (I := I) S m t x)
   have hY0 : 0 ≤ shiWeightedNormSq (I := I) S (m + 1) t x :=
-    shiWeightedNormSq_nonneg (I := I) S (m + 1) ht.1.le x
+    mul_nonneg (pow_nonneg ht.1.le (m + 1))
+      (nablaKRm04NormSqIntrinsic_nonneg (I := I) S (m + 1) t x)
   have hunfoldF : shiHigherBernsteinQuantity (I := I) S m (shiHigherShift Astar) t x =
       (shiHigherShift Astar + shiWeightedNormSq (I := I) S m t x) *
         shiWeightedNormSq (I := I) S (m + 1) t x := rfl
