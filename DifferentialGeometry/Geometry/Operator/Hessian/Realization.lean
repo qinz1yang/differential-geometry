@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.RicciIdentity.OneForm.Rea
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.TotalNabla0S
 public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.Smoothness
 public import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
+public import DifferentialGeometry.Geometry.Operator.Hessian.Realization.Defs
 
 @[expose] public section
 
@@ -26,19 +27,6 @@ variable [FiniteDimensional Real E]
 variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-def differential1FormFun (u : M -> Real) (x : M) :
-    Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x :=
-  dualToCotangent (I := I) (mvfderiv (I := I) u x).toLinearMap
-
-def duField (u : M -> Real) (x : M) :
-    Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x :=
-  differential1FormFun (I := I) u x
-
-def DuFieldRealizes (u : M -> Real)
-    (du : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      (∞ : WithTop ℕ∞) 1) : Prop :=
-  ∀ x : M, du x = duField (I := I) u x
 
 theorem duFun_contMDiff
     (u : M -> Real) (hu : ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞) u) :
@@ -175,33 +163,6 @@ theorem differential1FormFun_apply_eq_inner_gradientFun
       g.inner x (gradientFun (I := I) g u x) v := by
   rw [differential1FormFun_apply_eq_mvfderiv]
   exact (inner_gradientFun (I := I) g u x v).symm
-
-noncomputable def nablaDuAt
-    (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
-    (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
-    (du : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      (∞ : WithTop ℕ∞) 1) (x : M) :
-    Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x :=
-  nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 cov X du x
-
-def hessianAt
-    (Hess : (x : M) ->
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
-    (x : M) :
-    Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x :=
-  Hess x
-
-def HessianRealizesNablaDuAt
-    (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
-    (du : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      (∞ : WithTop ℕ∞) 1)
-    (Hess : (x : M) ->
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
-    (x : M) : Prop :=
-  ∀ (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
-      (Y : TangentSpace I x),
-    Hess x (vec2 (X x) Y) =
-      nablaDuAt (I := I) cov X du x (fun _ : Fin 1 => Y)
 
 theorem nablaDu_eq_hessian
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))

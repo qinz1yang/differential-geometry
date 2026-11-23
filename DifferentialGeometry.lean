@@ -20507,6 +20507,7 @@ public import DifferentialGeometry.Geometry.Operator.Hessian.Linearity
 public import DifferentialGeometry.Geometry.Operator.Hessian.MetricClosure
 public import DifferentialGeometry.Geometry.Operator.Hessian.Positivity
 public import DifferentialGeometry.Geometry.Operator.Hessian.Realization
+public import DifferentialGeometry.Geometry.Operator.Hessian.Realization.Defs
 public import DifferentialGeometry.Geometry.Operator.Hessian.TimeDerivative
 public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartDensityDerivative
 public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
