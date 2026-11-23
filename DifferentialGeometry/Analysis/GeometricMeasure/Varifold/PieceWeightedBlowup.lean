@@ -531,7 +531,7 @@ private theorem continuous_normDet :
       ((stdOrthonormalBasis ℝ (EuclideanSpace ℝ (Fin n))) j)).continuous
   exact continuous_inner.comp (hi.prodMk hj)
 theorem tendsto_rescaled_hausdorffMeasure_integral_piece : ∀ (n ℓ : ℕ) (C : Set (EuclideanSpace ℝ (Fin n)))
-    (F : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin (n + ℓ))), 0 < n →
+    (F : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin (n + ℓ))),
     (IsCompact C ∧ (∃ K : NNReal, LipschitzWith K F) ∧
       (∀ w ∈ C, DifferentiableAt ℝ F w ∧ Function.Injective (fderiv ℝ F w)) ∧
       ContinuousOn (fderiv ℝ F) C ∧
@@ -544,7 +544,7 @@ theorem tendsto_rescaled_hausdorffMeasure_integral_piece : ∀ (n ℓ : ℕ) (C 
       Tendsto (fun t : ℝ ↦ (t ^ n)⁻¹ * ∫ y in F '' C, f (t⁻¹ • (y - F w)) ∂μHE[n]) (𝓝[>] 0)
         (𝓝 (∫ y in (LinearMap.range (fderiv ℝ F w).toLinearMap : Set (EuclideanSpace ℝ (Fin (n + ℓ)))),
           f y ∂μHE[n])) := by
-  rintro n ℓ C F hn ⟨hC, ⟨K, hK⟩, hdiff, hcont, c, hc, hlow⟩
+  rintro n ℓ C F ⟨hC, ⟨K, hK⟩, hdiff, hcont, c, hc, hlow⟩
   have hinj : Set.InjOn F C := fun v hv w hw hvw ↦ by
     have h := hlow v hv w hw
     rw [hvw, sub_self, norm_zero] at h
@@ -847,7 +847,7 @@ theorem RectifiableVarifold.ae_tendsto_rescaled_weight_piece
     (hPt : ∀ᵐ x ∂(μHE[n].restrict M),
       HasApproximateTangentSpaceAt n M x (P x).toSubmodule)
     (C : Set (EuclideanSpace ℝ (Fin n)))
-    (F : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin (n + ℓ))) (hn : 0 < n)
+    (F : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin (n + ℓ))) (_hn : 0 < n)
     (hpiece : IsCompact C ∧ (∃ K : NNReal, LipschitzWith K F) ∧
       (∀ w ∈ C, DifferentiableAt ℝ F w ∧ Function.Injective (fderiv ℝ F w)) ∧
       ContinuousOn (fderiv ℝ F) C ∧
@@ -861,7 +861,7 @@ theorem RectifiableVarifold.ae_tendsto_rescaled_weight_piece
   have hC : IsCompact C := hpiece.1
   obtain ⟨κ, hF⟩ := hpiece.2.1
   have hMm := hθ.nullMeasurableSet
-  obtain ⟨⟨Γ, hΓ⟩, hblow⟩ := tendsto_rescaled_hausdorffMeasure_integral_piece n ℓ C F hn hpiece
+  obtain ⟨⟨Γ, hΓ⟩, hblow⟩ := tendsto_rescaled_hausdorffMeasure_integral_piece n ℓ C F hpiece
   have hNc : IsCompact (F '' C) := hC.image hF.continuous
   have hNm : MeasurableSet (F '' C) := hNc.isClosed.measurableSet
   have hNfin : (μHE[n] : Measure (EuclideanSpace ℝ (Fin (n + ℓ)))) (F '' C) ≠ ⊤ := by
