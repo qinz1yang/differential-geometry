@@ -19,11 +19,6 @@ def standardOrientation {n : ℕ} (x : EuclideanSpace ℝ (Fin n)) :
   ((EuclideanSpace.basisFun (Fin n) ℝ).toBasis.map
     (NormedSpace.fromTangentSpace x).symm.toLinearEquiv).orientation
 
-def standardOrientationModel {n : ℕ} :
-    Orientation ℝ (EuclideanSpace ℝ (Fin n))
-      (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))) :=
-  Orientation.reindex ℝ (EuclideanSpace ℝ (Fin n)) (finCongr (by simp)) (standardOrientation 0)
-
 def reindexManifoldOrientationBy {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {H M' : Type*} [TopologicalSpace H]
     (I : ModelWithCorners ℝ E H) [TopologicalSpace M'] [ChartedSpace H M']
@@ -54,7 +49,7 @@ theorem orientation_map_chartTangentEquiv_of_pullbackSmoothOrientation_eq
           (fun u => φ u) hφ hbij
           (smoothOrientationOfManifoldOrientation (𝓡 n)
             (reindexManifoldOrientationBy (𝓡 n) (finCongr (by simp)) o))
-        = euclideanSmoothOrientation (EuclideanSpace ℝ (Fin n)) standardOrientationModel) :
+        = euclideanSmoothOrientation (EuclideanSpace ℝ (Fin n)) (Orientation.reindex ℝ (EuclideanSpace ℝ (Fin n)) (finCongr (by simp)) (standardOrientation 0))) :
     ∀ x, ∀ hx : x ∈ φ.source,
       Orientation.map (Fin n)
         ((PartialDiffeomorph.isLocalDiffeomorphAt
@@ -91,33 +86,33 @@ theorem orientation_map_chartTangentEquiv_of_pullbackSmoothOrientation_eq
   have hval : (pullbackSmoothOrientation 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) (𝓡 n)
       (fun u => φ u) hφ hbij (smoothOrientationOfManifoldOrientation (𝓡 n)
         (reindexManifoldOrientationBy (𝓡 n) csIdx o))).val x
-      = (euclideanSmoothOrientation (EuclideanSpace ℝ (Fin n)) standardOrientationModel).val x := by
+      = (euclideanSmoothOrientation (EuclideanSpace ℝ (Fin n)) (Orientation.reindex ℝ (EuclideanSpace ℝ (Fin n)) (finCongr (by simp)) (standardOrientation 0))).val x := by
     rw [h]
   have hiff := (pullbackSmoothOrientation_eq_iff 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) (𝓡 n)
     (fun u => φ u) hφ hbij
     (smoothOrientationOfManifoldOrientation (𝓡 n)
       (reindexManifoldOrientationBy (𝓡 n) csIdx o))
-    (euclideanSmoothOrientation (EuclideanSpace ℝ (Fin n)) standardOrientationModel) x).mp hval
+    (euclideanSmoothOrientation (EuclideanSpace ℝ (Fin n)) (Orientation.reindex ℝ (EuclideanSpace ℝ (Fin n)) (finCongr (by simp)) (standardOrientation 0))) x).mp hval
   rw [euclideanSmoothOrientation_apply] at hiff
   have hN : (smoothOrientationOfManifoldOrientation (𝓡 n)
       (reindexManifoldOrientationBy (𝓡 n) csIdx o)).val (φ x)
       = Orientation.reindex ℝ (EuclideanSpace ℝ (Fin n)) csIdx (o.orientation (φ x)) := rfl
   rw [hN] at hiff
   have h2 : Orientation.map (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))))
-        D.toLinearEquiv standardOrientationModel
+        D.toLinearEquiv (Orientation.reindex ℝ (EuclideanSpace ℝ (Fin n)) (finCongr (by simp)) (standardOrientation 0))
       = Orientation.reindex ℝ (EuclideanSpace ℝ (Fin n)) csIdx (o.orientation (φ x)) := by
     simpa only [tangentOrientationEquiv, finCongr_refl, Orientation.reindex_refl,
       Equiv.trans_apply, Equiv.refl_apply] using hiff
   have hstep : Orientation.reindex ℝ (EuclideanSpace ℝ (Fin n)) csIdx
         (Orientation.map (Fin n) D.toLinearEquiv (standardOrientation x))
       = Orientation.map (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))))
-          D.toLinearEquiv standardOrientationModel := by
+          D.toLinearEquiv (Orientation.reindex ℝ (EuclideanSpace ℝ (Fin n)) (finCongr (by simp)) (standardOrientation 0)) := by
     have h1 := ThreeManifold.ConnectedSum.SeamOrientation.orientation_reindex_map_comm (R := ℝ)
       (M := TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x)
       (N := EuclideanSpace ℝ (Fin n)) csIdx D.toLinearEquiv (standardOrientation x)
     have hstd' : Orientation.reindex ℝ
         (TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x) csIdx
-        (standardOrientation x) = standardOrientationModel := rfl
+        (standardOrientation x) = (Orientation.reindex ℝ (EuclideanSpace ℝ (Fin n)) (finCongr (by simp)) (standardOrientation 0)) := rfl
     exact h1.trans (congrArg (fun z => Orientation.map
       (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))) D.toLinearEquiv z) hstd')
   apply (Orientation.reindex ℝ (EuclideanSpace ℝ (Fin n)) csIdx).injective
