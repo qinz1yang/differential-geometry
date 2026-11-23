@@ -8463,7 +8463,6 @@ public import DifferentialGeometry.Geometry.Comparison.StrutVertexStability
 public import DifferentialGeometry.Geometry.Comparison.SurfaceCurvatureDecay
 public import DifferentialGeometry.Geometry.Comparison.SurfaceFlatOrPositiveApplications
 public import DifferentialGeometry.Geometry.Comparison.Synge.Even
-public import DifferentialGeometry.Geometry.Comparison.Synge.Weinstein
 public import DifferentialGeometry.Geometry.Comparison.TangentComparison
 public import DifferentialGeometry.Geometry.Comparison.TangentCone
 public import DifferentialGeometry.Geometry.Comparison.TangentDimension
