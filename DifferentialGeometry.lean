@@ -8170,7 +8170,6 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.LevelSetHomeom
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.LipschitzHittingTimeBinding
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowGradient
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowMap
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowMapApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowMarginTransport
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowMarginTransportApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalLineBundle
