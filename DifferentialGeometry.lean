@@ -9017,8 +9017,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.Intrinsic.Ratio
 public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicAsymptoticVolumeRatio
 public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicAsymptoticVolumeRatio.Defs
 public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicJetPoleValues
-public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicLaunchResidual
-public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicLaunchScaling
 public import DifferentialGeometry.Geometry.Comparison.Volume.JacobiRiccati.Basic
 public import DifferentialGeometry.Geometry.Comparison.Volume.JacobiRiccati.Local
 public import DifferentialGeometry.Geometry.Comparison.Volume.JacobianBounds
