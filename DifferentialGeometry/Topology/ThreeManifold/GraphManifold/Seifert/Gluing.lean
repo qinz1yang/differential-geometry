@@ -310,6 +310,11 @@ theorem leftRegion_inter_rightRegion (h : G.IsSeparating j) :
   · intro hx
     exact ⟨Or.inr hx, Or.inr hx⟩
 
+instance pathConnectedSpace_leftRegion : PathConnectedSpace (G.leftRegion j) :=
+  isPathConnected_iff_pathConnectedSpace.mp (G.isPathConnected_leftRegion j)
+
+instance pathConnectedSpace_rightRegion : PathConnectedSpace (G.rightRegion j) :=
+  isPathConnected_iff_pathConnectedSpace.mp (G.isPathConnected_rightRegion j)
 
 theorem pathConnectedSpace_inter (h : G.IsSeparating j) :
     PathConnectedSpace ↑(G.leftRegion j ∩ G.rightRegion j) := by
@@ -325,10 +330,6 @@ def seamVanKampen [ConnectedSpace W.Carrier] (h : G.IsSeparating j) (t : Torus) 
         (G.seamTorus_mem_inter j t) ≃*
       FundamentalGroup W.Carrier (G.seamTorus j t) :=
   haveI := G.pathConnectedSpace_inter j h
-  have : PathConnectedSpace (G.leftRegion j) :=
-    isPathConnected_iff_pathConnectedSpace.mp (G.isPathConnected_leftRegion j)
-  have : PathConnectedSpace (G.rightRegion j) :=
-    isPathConnected_iff_pathConnectedSpace.mp (G.isPathConnected_rightRegion j)
   fundamentalGroupEquivAmalgamatedProduct _ _ (G.isOpen_leftRegion j) (G.isOpen_rightRegion j)
     (G.leftRegion_union_rightRegion j) _ _
 
@@ -343,10 +344,6 @@ theorem injective_seamTorus [ConnectedSpace W.Carrier] (h : G.IsSeparating j) (t
     (hr : Function.Injective (FundamentalGroup.map (G.seamTorusToRight j) t₀)) (t : Torus) :
     Function.Injective (FundamentalGroup.map (G.seamTorus j) t) := by
   have := G.pathConnectedSpace_inter j h
-  have : PathConnectedSpace (G.leftRegion j) :=
-    isPathConnected_iff_pathConnectedSpace.mp (G.isPathConnected_leftRegion j)
-  have : PathConnectedSpace (G.rightRegion j) :=
-    isPathConnected_iff_pathConnectedSpace.mp (G.isPathConnected_rightRegion j)
   rw [DifferentialGeometry.Topology.injective_fundamentalGroup_map_iff (G.seamTorus j) t t₀]
   have hinter := G.leftRegion_inter_rightRegion j h
   exact DifferentialGeometry.Topology.injective_fundamentalGroup_map_of_openCover _ _ (G.isOpen_leftRegion j)
@@ -371,10 +368,6 @@ theorem injective_leftRegion [ConnectedSpace W.Carrier] (h : G.IsSeparating j) (
     Function.Injective
       (FundamentalGroup.map (subsetToAmbient (G.leftRegion j)) (G.seamTorusToLeft j t₀)) := by
   have := G.pathConnectedSpace_inter j h
-  have : PathConnectedSpace (G.leftRegion j) :=
-    isPathConnected_iff_pathConnectedSpace.mp (G.isPathConnected_leftRegion j)
-  have : PathConnectedSpace (G.rightRegion j) :=
-    isPathConnected_iff_pathConnectedSpace.mp (G.isPathConnected_rightRegion j)
   have hi := G.injective_inter_maps j h t₀ hl hr
   exact DifferentialGeometry.Topology.VanKampen.injective_fundamentalGroup_map_left _ _ (G.isOpen_leftRegion j) (G.isOpen_rightRegion j)
     (G.leftRegion_union_rightRegion j) _ hi.1 hi.2
@@ -385,10 +378,6 @@ theorem injective_rightRegion [ConnectedSpace W.Carrier] (h : G.IsSeparating j) 
     Function.Injective
       (FundamentalGroup.map (subsetToAmbient (G.rightRegion j)) (G.seamTorusToRight j t₀)) := by
   have := G.pathConnectedSpace_inter j h
-  have : PathConnectedSpace (G.leftRegion j) :=
-    isPathConnected_iff_pathConnectedSpace.mp (G.isPathConnected_leftRegion j)
-  have : PathConnectedSpace (G.rightRegion j) :=
-    isPathConnected_iff_pathConnectedSpace.mp (G.isPathConnected_rightRegion j)
   have hi := G.injective_inter_maps j h t₀ hl hr
   exact DifferentialGeometry.Topology.VanKampen.injective_fundamentalGroup_map_right _ _ (G.isOpen_leftRegion j)
     (G.isOpen_rightRegion j) (G.leftRegion_union_rightRegion j) _ hi.1 hi.2
