@@ -8872,7 +8872,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryChartGeode
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryChartLength
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCommonBirthPhase
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCommonPoleFamily
-public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryConvexSegment
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCornerRayContinuationHalfSpace
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCornerRayFrame
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCornerRayPoleFrameHalfSpace
@@ -8880,8 +8879,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryDefiningHe
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryFlowExitDomain
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryFlowJacobi
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryFlowJacobiDerivative
-public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryGeodesicConcavity
-public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryGeodesicContact
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryGeodesicRegularity
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryHessianCorrection
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryHessianNeighborhood
@@ -8895,7 +8892,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorMe
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorMinimum
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorRicci
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorRicciBall
-public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryIntrinsicSegment
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInwardGeodesic
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInwardSmooth
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInwardTransfer
@@ -8939,7 +8935,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryRayDomain
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryRayInitialAlive
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryRayJacobiRatio
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryRayStopTime
-public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryShortSegment
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryUnitPhysicalFrame
 public import DifferentialGeometry.Geometry.Comparison.Volume.BranchDensityTransport
 public import DifferentialGeometry.Geometry.Comparison.Volume.CanonicalWitness
