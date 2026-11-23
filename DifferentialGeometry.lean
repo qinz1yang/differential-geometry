@@ -10525,7 +10525,6 @@ public import DifferentialGeometry.Geometry.Fibration.CircleFibreType
 public import DifferentialGeometry.Geometry.Fibration.CircleGram
 public import DifferentialGeometry.Geometry.Fibration.CircleGramExternal
 public import DifferentialGeometry.Geometry.Fibration.CircleGramExternalApplications
-public import DifferentialGeometry.Geometry.Fibration.CircleLevelSet
 public import DifferentialGeometry.Geometry.Fibration.CircleRemainderBundle
 public import DifferentialGeometry.Geometry.Fibration.CircleRemainderFibreConstancy
 public import DifferentialGeometry.Geometry.Fibration.CircleRemainderHalfSaturation
