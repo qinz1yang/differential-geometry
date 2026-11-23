@@ -4,7 +4,7 @@ public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 public import DifferentialGeometry.Analysis.Sobolev.Manifold.Measure.UniformChartComparison
 public import DifferentialGeometry.Analysis.Sobolev.Manifold.Rellich.Compactness
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentL2BoundUniform
-public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.H1Compl
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.H1Compl.Defs
 
 @[expose] public section
 

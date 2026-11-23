@@ -3,7 +3,7 @@ module
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 public import DifferentialGeometry.Analysis.Spectral.Tensor.TrivProj.ChartTwistIdentity
 public import DifferentialGeometry.Analysis.Spectral.Tensor.TrivProj.CovNormBound
-public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.H1Compl
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.H1Compl.Defs
 public import DifferentialGeometry.Analysis.Integration.L2.SquareRootBound
 
 @[expose] public section

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Integration.LpNorm
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentL2BoundUniform
 public import DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.TensorComponent.GradientL2Atoms.ChristoffelSlotFiberNormBound
 public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Tensor.SlotChartSmoothness
-public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.H1Compl
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.H1Compl.Defs
 
 @[expose] public section
 

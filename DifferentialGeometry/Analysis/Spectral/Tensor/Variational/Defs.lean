@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
 public import Mathlib.Analysis.InnerProductSpace.Dual
-public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.H1Compl
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.H1Compl.Defs
 
 @[expose] public section
 
