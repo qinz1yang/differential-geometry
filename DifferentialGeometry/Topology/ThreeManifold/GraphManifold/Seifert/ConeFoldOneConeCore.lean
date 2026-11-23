@@ -26,12 +26,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 open ConeLayout
 
-theorem det_fderiv_comp {f g : ℂ → ℂ} {x : ℂ} (hf : DifferentiableAt ℝ f (g x))
-    (hg : DifferentiableAt ℝ g x) :
-    (fderiv ℝ (f ∘ g) x).det = (fderiv ℝ f (g x)).det * (fderiv ℝ g x).det := by
-  rw [fderiv_comp x hf hg]
-  change LinearMap.det ((fderiv ℝ f (g x) : ℂ →ₗ[ℝ] ℂ) ∘ₗ (fderiv ℝ g x : ℂ →ₗ[ℝ] ℂ)) = _
-  rw [LinearMap.det_comp]
+export DifferentialGeometry.Analysis (det_fderiv_comp)
 
 def openTargetBefore : Set ℂ := {u | ‖u‖ < 3 ∧ 0 < u.im ∧ 1 / 2 < ‖u - 3 / 2‖}
 

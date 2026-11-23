@@ -22,6 +22,13 @@ open scoped Topology ComplexConjugate ContDiff
 
 namespace DifferentialGeometry.Analysis
 
+theorem det_fderiv_comp {f g : ℂ → ℂ} {x : ℂ} (hf : DifferentiableAt ℝ f (g x))
+    (hg : DifferentiableAt ℝ g x) :
+    (fderiv ℝ (f ∘ g) x).det = (fderiv ℝ f (g x)).det * (fderiv ℝ g x).det := by
+  rw [fderiv_comp x hf hg]
+  change LinearMap.det ((fderiv ℝ f (g x) : ℂ →ₗ[ℝ] ℂ) ∘ₗ (fderiv ℝ g x : ℂ →ₗ[ℝ] ℂ)) = _
+  rw [LinearMap.det_comp]
+
 theorem det_fderiv_ne_zero_of_eventually_leftInverse {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {f g : E → E} {x : E}
     (hf : DifferentiableAt ℝ f x) (hg : DifferentiableAt ℝ g (f x))
