@@ -24495,7 +24495,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CyclicCellGluing
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderCut
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderEndExtension
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderEndMap
-public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderFrontierSides
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderSideExtension
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderSplice
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderSplice.Defs
