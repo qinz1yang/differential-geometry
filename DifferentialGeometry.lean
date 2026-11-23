@@ -24719,7 +24719,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CarrierCancellationD
 public import DifferentialGeometry.Topology.PiecewiseLinear.CarrierFaceAlignedFilling
 public import DifferentialGeometry.Topology.PiecewiseLinear.CarrierInvariance
 public import DifferentialGeometry.Topology.PiecewiseLinear.CarrierOrientation
-public import DifferentialGeometry.Topology.PiecewiseLinear.CarrierPerturbation
 public import DifferentialGeometry.Topology.PiecewiseLinear.CarrierSingleTraceRemoval
 public import DifferentialGeometry.Topology.PiecewiseLinear.CarrierSubfamilyDescent
 public import DifferentialGeometry.Topology.PiecewiseLinear.CarrierSupportLocallyFinite
@@ -25017,19 +25016,14 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ConeComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeComplex
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeComponents
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeExtension
-public import DifferentialGeometry.Topology.PiecewiseLinear.ConeFan
-public import DifferentialGeometry.Topology.PiecewiseLinear.ConeFanCarrier
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeFiber
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeHalfSpace
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeIntersection
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeIsotopy
-public import DifferentialGeometry.Topology.PiecewiseLinear.ConeLayerMap
-public import DifferentialGeometry.Topology.PiecewiseLinear.ConeLayers
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeMarkedPrism
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConePairExtension
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeSphereBoundary
-public import DifferentialGeometry.Topology.PiecewiseLinear.ConeStarCover
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConfinedOrderedBands
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConfinedTubeCircleRemoval
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConfinedTubePiercingConditions
@@ -25232,7 +25226,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.DiskMeetsGraph
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskMotionPullback
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskMotionTrace
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskPseudoIsotopy
-public import DifferentialGeometry.Topology.PiecewiseLinear.DiskRelBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskTraceDeletion
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskUnion
 public import DifferentialGeometry.Topology.PiecewiseLinear.DisplacedArcConnected
@@ -25554,7 +25547,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LabelledCellWitness
 public import DifferentialGeometry.Topology.PiecewiseLinear.LabelledNormalization
 public import DifferentialGeometry.Topology.PiecewiseLinear.LateralAnnulusLevels
 public import DifferentialGeometry.Topology.PiecewiseLinear.LateralBandReversal
-public import DifferentialGeometry.Topology.PiecewiseLinear.LayerAffineMap
 public import DifferentialGeometry.Topology.PiecewiseLinear.LensImages
 public import DifferentialGeometry.Topology.PiecewiseLinear.LensIsolation
 public import DifferentialGeometry.Topology.PiecewiseLinear.LevelConvexification
@@ -26076,7 +26068,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PieceRestrict
 public import DifferentialGeometry.Topology.PiecewiseLinear.PieceTransition
 public import DifferentialGeometry.Topology.PiecewiseLinear.PieceTransport
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiecewiseAffine
-public import DifferentialGeometry.Topology.PiecewiseLinear.PiecewiseAffineCover
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiecewiseAffineSimplicial
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercedBallFrontiers
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercedBallHeightMove
@@ -26534,9 +26525,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.StarPair
 public import DifferentialGeometry.Topology.PiecewiseLinear.StarSubdivision
 public import DifferentialGeometry.Topology.PiecewiseLinear.Statements
 public import DifferentialGeometry.Topology.PiecewiseLinear.StdChart
-public import DifferentialGeometry.Topology.PiecewiseLinear.StdConeLayers
-public import DifferentialGeometry.Topology.PiecewiseLinear.StdConePiecewiseAffine
-public import DifferentialGeometry.Topology.PiecewiseLinear.StdConeSector
 public import DifferentialGeometry.Topology.PiecewiseLinear.StdSimplexCone
 public import DifferentialGeometry.Topology.PiecewiseLinear.StdSimplexCone.Defs
 public import DifferentialGeometry.Topology.PiecewiseLinear.StellarSphere
@@ -26736,7 +26724,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.TriangleDeletion
 public import DifferentialGeometry.Topology.PiecewiseLinear.TriangleEdgeLink
 public import DifferentialGeometry.Topology.PiecewiseLinear.TriangleFiber
 public import DifferentialGeometry.Topology.PiecewiseLinear.TriangleHeightCut
-public import DifferentialGeometry.Topology.PiecewiseLinear.TriangleRelBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.TriangleSubcomplex
 public import DifferentialGeometry.Topology.PiecewiseLinear.Triangulation
 public import DifferentialGeometry.Topology.PiecewiseLinear.TriangulationExistence
