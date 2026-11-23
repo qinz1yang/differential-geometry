@@ -4441,7 +4441,6 @@ public import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.ChristoffelCorrec
 public import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.ChristoffelCorrectionL2.IntrinsicSlotOpNormRiem
 public import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.FiberNorm.ChartFrameNorm
 public import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.FiberNorm.FiberNormRiemannianBridge
-public import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.FiberNorm.GramTwist
 public import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.FiberNorm.OffCentreFibreCore
 public import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.NablaTensor.NablaTensorFormula
 public import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.NablaTensor.TensorChartTransitionCkBound
@@ -4603,7 +4602,6 @@ public import DifferentialGeometry.Analysis.Sobolev.Tensor.Fine.Projection
 public import DifferentialGeometry.Analysis.Sobolev.Tensor.Fine.Reconstruction
 public import DifferentialGeometry.Analysis.Sobolev.Tensor.Fine.Sobolev
 public import DifferentialGeometry.Analysis.Sobolev.Tensor.MetricDifference
-public import DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.NormEquivalence
 public import DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.ReverseZerothOrderBound
 public import DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.WeightedNorm
 public import DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.WeightedSobolevNorm
@@ -5450,7 +5448,6 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bou
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.PartitionOfUnityNormComparison
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.UniformBochner
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Equivalence.Norm
-public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Equivalence.SecondOrder
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Equivalence.SecondOrderSpectralIterate
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Order.First
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Order.Second
