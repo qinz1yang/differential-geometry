@@ -12316,7 +12316,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualWithTruncatedDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DuhamelWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DyadicWindowLift
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EarlierTimeNearIsometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EmbeddingInverseComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EmptyCoresPost
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EmptyThickCores
