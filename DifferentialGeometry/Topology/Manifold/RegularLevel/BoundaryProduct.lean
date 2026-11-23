@@ -65,15 +65,6 @@ variable {F G T : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimen
   [TopologicalSpace G] {J : ModelWithCorners ℝ F G} [J.Boundaryless]
   [TopologicalSpace T] [ChartedSpace G T] [IsManifold J ∞ T]
 
-private theorem contMDiff_opens_iff {E' H' X : Type*} [NormedAddCommGroup E']
-    [NormedSpace ℝ E'] [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'}
-    [TopologicalSpace X] [ChartedSpace H' X] {E'' H'' : Type*} [NormedAddCommGroup E'']
-    [NormedSpace ℝ E''] [TopologicalSpace H''] {I'' : ModelWithCorners ℝ E'' H''}
-    {Y : Type*} [TopologicalSpace Y] [ChartedSpace H'' Y] {U : TopologicalSpace.Opens Y}
-    {n : ℕ∞ω} {g : X → U} :
-    ContMDiff I' I'' n (Subtype.val ∘ g) ↔ ContMDiff I' I'' n g :=
-  forall_congr' fun x => ChartedSpace.liftPropWithinAt_subtypeVal_comp_iff (U := U) g univ x
-
 theorem exists_diffeomorph_prod_Icc_of_boundary_param [T2Space M] [CompactSpace M]
     [Nonempty T] [CompactSpace T] [T2Space T] (hdim : Module.finrank ℝ F = m)
     {u : M → ℝ} {a b : ℝ} (hab : a < b) (hu : ContMDiff (𝓡∂ (m + 1)) 𝓘(ℝ, ℝ) ∞ u)
@@ -104,7 +95,7 @@ theorem exists_diffeomorph_prod_Icc_of_boundary_param [T2Space M] [CompactSpace 
   have hιL : ContMDiff (HasSmoothBoundary.boundaryModel (𝓡∂ (m + 1))) (𝓡∂ (m + 1)) ∞ ιL :=
     contMDiff_boundaryLevelInclusion u a b hab.ne hu.continuous hboundary
   have hφ : ContMDiff J (HasSmoothBoundary.boundaryModel (𝓡∂ (m + 1))) k φ := by
-    rw [← contMDiff_opens_iff (U := L)]
+    rw [← show ContMDiff J (HasSmoothBoundary.boundaryModel (𝓡∂ (m + 1))) k (Subtype.val ∘ φ) ↔ ContMDiff J (HasSmoothBoundary.boundaryModel (𝓡∂ (m + 1))) k φ from forall_congr' fun x => ChartedSpace.liftPropWithinAt_subtypeVal_comp_iff (U := L) φ univ x]
     rw [DifferentialGeometry.Manifold.Boundary.contMDiff_boundary_iff
       (by exact_mod_cast le_top)]
     exact hj
