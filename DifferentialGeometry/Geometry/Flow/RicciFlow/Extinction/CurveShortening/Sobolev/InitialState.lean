@@ -70,18 +70,6 @@ private theorem contDiff_firstJetCoordinates (n : ℕ) :
     (contDiff_piLp 2).mpr (fun i => contDiff_apply ℝ _ (some (Sum.inr i : Fin n ⊕ Fin n)))
   exact (contDiff_apply ℝ ℝ (none : Option (Fin n ⊕ Fin n))).prodMk (hz.prodMk hp)
 
-private theorem isOpen_firstJetCoordinates_preimage
-    {n : ℕ} {S : Set (ℝ × EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n))}
-    (hS : IsOpen S) : IsOpen (firstJetCoordinates n ⁻¹' S) :=
-  hS.preimage (contDiff_firstJetCoordinates n).continuous
-
-private theorem contDiffOn_firstJetCoordinates_comp
-    {n : ℕ} {S : Set (ℝ × EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n))}
-    {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
-    {F : (ℝ × EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n)) → A}
-    (hF : ContDiffOn ℝ ∞ F S) :
-    ContDiffOn ℝ ∞ (F ∘ firstJetCoordinates n) (firstJetCoordinates n ⁻¹' S) :=
-  hF.comp (contDiff_firstJetCoordinates n).contDiffOn (fun _ h => h)
 
 theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.geometric_coefficients_contDiffOn
     {n : ℕ} {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
@@ -93,12 +81,14 @@ theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.geometr
     IsOpen S ∧
       ContDiffOn ℝ ∞ (curveShorteningChartDiffusionCoefficient g β ∘ firstJetCoordinates n) S ∧
       ContDiffOn ℝ ∞ (fun z => fun j => curveShorteningParametricChartReaction g β (firstJetCoordinates n z) j) S := by
-  refine ⟨isOpen_firstJetCoordinates_preimage (isOpen_curveShorteningChartFirstJetDomain hg β),
-    contDiffOn_firstJetCoordinates_comp (contDiffOn_curveShorteningChartDiffusionCoefficient hg β), ?_⟩
+  refine ⟨(isOpen_curveShorteningChartFirstJetDomain hg β).preimage (contDiff_firstJetCoordinates n).continuous,
+    (contDiffOn_curveShorteningChartDiffusionCoefficient hg β).comp
+      (contDiff_firstJetCoordinates n).contDiffOn (fun _ h => h), ?_⟩
   apply contDiffOn_pi.mpr
   intro j
   exact (contDiff_piLp_apply (p := 2) (i := j)).contDiffOn.comp
-    (contDiffOn_firstJetCoordinates_comp (contDiffOn_curveShorteningParametricChartReaction hg β))
+    ((contDiffOn_curveShorteningParametricChartReaction hg β).comp
+      (contDiff_firstJetCoordinates n).contDiffOn (fun _ h => h))
     (fun _ _ => Set.mem_univ _)
 
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
