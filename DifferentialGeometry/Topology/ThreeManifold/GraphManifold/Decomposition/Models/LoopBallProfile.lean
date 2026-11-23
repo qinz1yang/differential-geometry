@@ -14,16 +14,11 @@ def ballProfileCutoff (r : ℝ) : ℝ := Real.smoothTransition (32 * (19 / 16 - 
 
 def loopBallProfile (r : ℝ) : ℝ := -1 + ballProfileCutoff r * (17 - 16 * r)
 
-private theorem ballProfileCutoff_small {r : ℝ} (hr : r ≤ 37 / 32) : ballProfileCutoff r = 1 := by
-  exact Real.smoothTransition.one_of_one_le (by linarith)
 
-private theorem ballProfileCutoff_large {r : ℝ} (hr : 19 / 16 ≤ r) : ballProfileCutoff r = 0 := by
-  exact Real.smoothTransition.zero_of_nonpos
-    (mul_nonpos_of_nonneg_of_nonpos (by norm_num1 : (0 : ℝ) ≤ 32) (sub_nonpos.mpr hr))
 
 theorem loopBallProfile_small {r : ℝ} (hr : r ≤ 37 / 32) :
     loopBallProfile r = 16 * (1 - r) := by
-  rw [loopBallProfile, ballProfileCutoff_small hr]
+  rw [loopBallProfile, show ballProfileCutoff r = 1 from Real.smoothTransition.one_of_one_le (by linarith)]
   ring
 
 theorem loopBallProfile_zero {r : ℝ} : loopBallProfile r = 0 ↔ r = 1 := by
@@ -45,7 +40,7 @@ theorem loopBallProfile_zero {r : ℝ} : loopBallProfile r = 0 ↔ r = 1 := by
 
 theorem loopBallProfile_large {r : ℝ} (hr : 19 / 16 ≤ r) :
     loopBallProfile r = -1 := by
-  rw [loopBallProfile, ballProfileCutoff_large hr, zero_mul, add_zero]
+  rw [loopBallProfile, show ballProfileCutoff r = 0 from Real.smoothTransition.zero_of_nonpos (mul_nonpos_of_nonneg_of_nonpos (by norm_num1 : (0 : ℝ) ≤ 32) (sub_nonpos.mpr hr)), zero_mul, add_zero]
 
 theorem loopBallProfile_smooth : ContDiff ℝ ∞ loopBallProfile := by
   have hc : ContDiff ℝ ∞ ballProfileCutoff :=
