@@ -17945,7 +17945,6 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.BoundedConeScal
 public import DifferentialGeometry.Geometry.Metric.Approximation.BoundedDiameterLimit
 public import DifferentialGeometry.Geometry.Metric.Approximation.BoundedFactorRestriction
 public import DifferentialGeometry.Geometry.Metric.Approximation.BoundedRescaling
-public import DifferentialGeometry.Geometry.Metric.Approximation.BufferedEmbeddingApplications
 public import DifferentialGeometry.Geometry.Metric.Approximation.BufferedEmbeddingBinding
 public import DifferentialGeometry.Geometry.Metric.Approximation.BufferedEmbeddingEventual
 public import DifferentialGeometry.Geometry.Metric.Approximation.BufferedImageContainment
@@ -18309,7 +18308,6 @@ public import DifferentialGeometry.Geometry.Metric.CloudNormalSpan
 public import DifferentialGeometry.Geometry.Metric.CloudNormalizedBallCutoffs
 public import DifferentialGeometry.Geometry.Metric.CloudPerturbedInputBindings
 public import DifferentialGeometry.Geometry.Metric.CloudPlaneCoherence
-public import DifferentialGeometry.Geometry.Metric.CloudPrunedApplications
 public import DifferentialGeometry.Geometry.Metric.CloudPrunedPlanes
 public import DifferentialGeometry.Geometry.Metric.CloudRows
 public import DifferentialGeometry.Geometry.Metric.CloudSmoothInterpolant
@@ -19704,7 +19702,6 @@ public import DifferentialGeometry.Geometry.Metric.TwoRayConeUnion
 public import DifferentialGeometry.Geometry.Metric.UniformCharts
 public import DifferentialGeometry.Geometry.Metric.UniformCollar
 public import DifferentialGeometry.Geometry.Metric.UniformCutoff
-public import DifferentialGeometry.Geometry.Metric.UniformCutoffApplications
 public import DifferentialGeometry.Geometry.Metric.UniformDefect
 public import DifferentialGeometry.Geometry.Metric.UniformExponential
 public import DifferentialGeometry.Geometry.Metric.UniformFiberInjectivity
