@@ -14826,7 +14826,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.Fin
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.LocalExport.SlimCentreFibreClassification
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.LocalExport.SlimFibreStandardType
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.SlimArcEndExistence
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.SlimArcExitWithFreeEndCriterion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.SlimArcExitWithSmoothEnds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.SlimArcExits
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.SlimEndCircleFibre
