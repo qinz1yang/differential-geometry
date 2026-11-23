@@ -76,9 +76,6 @@ theorem solidTorusChart_isBoundaryPoint_iff {q : UnitDisc.{u} × Circle} :
 def solidProj (q : UnitDisc.{u} × Circle) : Circle :=
   (solidChart q).2
 
-theorem solidProj_smooth : ContMDiff (𝓡∂ 3) (𝓡 1) ∞ solidProj.{u} :=
-  contMDiff_snd.comp solidChart.contMDiff
-
 theorem solidProj_submersion (q : UnitDisc.{u} × Circle) :
     Surjective (mfderiv (𝓡∂ 3) (𝓡 1) solidProj q) := by
   have h := DifferentialGeometry.surjective_mfderiv_prod_snd
@@ -91,11 +88,6 @@ theorem solidProj_submersion (q : UnitDisc.{u} × Circle) :
   exact ⟨u, by rw [ContinuousLinearMap.comp_apply, hu, hw]⟩
 def solidRotation (q : UnitDisc.{u} × Circle) (t : ℝ) : UnitDisc.{u} × Circle :=
   solidChart.symm ((solidChart q).1, Circle.exp t * (solidChart q).2)
-
-theorem solidRotation_smooth (q : UnitDisc.{u} × Circle) :
-    ContMDiff 𝓘(ℝ, ℝ) (𝓡∂ 3) ∞ (solidRotation q) :=
-  solidChart.symm.contMDiff.comp
-    (contMDiff_const.prodMk (contMDiff_circleExp.mul contMDiff_const))
 
 theorem solidRotation_zero (q : UnitDisc.{u} × Circle) : solidRotation q 0 = q := by
   simpa only [solidRotation, Circle.exp_zero, one_mul, Prod.mk.eta] using
@@ -171,9 +163,10 @@ def EdgeComponentModels.edgeCirclePiece_of_circleTriv {P : EdgeBundle W}
           (solidChart_mfderiv_bijective q)
       injective := (M.circleTriv_injective j).comp solidChart.injective }
   proj := solidProj
-  proj_smooth := solidProj_smooth
+  proj_smooth := contMDiff_snd.comp solidChart.contMDiff
   proj_submersion := solidProj_submersion
-  boundary_submersion q hq := ⟨solidRotation q, solidRotation_smooth q,
+  boundary_submersion q hq := ⟨solidRotation q,
+    solidChart.symm.contMDiff.comp (contMDiff_const.prodMk (contMDiff_circleExp.mul contMDiff_const)),
     solidRotation_zero q, solidRotation_boundary q hq, solidRotation_derivative q⟩
   fibre := solidFibre
   fibre_embedding := solidFibre_embedding
