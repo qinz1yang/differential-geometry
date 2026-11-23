@@ -27309,7 +27309,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ArcFaces
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ArcLayer
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ArcPieceComponents
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ArcResidual
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ArcTraceComponents
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ArcTraceManifold
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BallHandleCycle
