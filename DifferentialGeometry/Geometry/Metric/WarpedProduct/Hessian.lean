@@ -62,14 +62,6 @@ private theorem bracket_productField
     (_root_.VectorField.mlieBracket I X Z p.1, b)) (bracket_realConst a c p.2))
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] in
-private theorem differential_height (p : M × ℝ)
-    (v : TangentSpace (I.prod 𝓘(ℝ)) p) :
-    mvfderiv (I.prod 𝓘(ℝ)) Prod.snd p v = v.2 := by
-  change mfderiv (I.prod 𝓘(ℝ)) 𝓘(ℝ) Prod.snd p v = v.2
-  rw [mfderiv_snd]
-  rfl
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] in
 private theorem differential_warp_sq (φ : ℝ → ℝ) (hφ : ContDiff ℝ ∞ φ)
     (p : M × ℝ) (v : TangentSpace (I.prod 𝓘(ℝ)) p) :
     mvfderiv (I.prod 𝓘(ℝ)) (fun q : M × ℝ => φ q.2 ^ 2) p v =
@@ -87,8 +79,13 @@ private theorem differential_warp_sq (φ : ℝ → ℝ) (hφ : ContDiff ℝ ∞ 
     hd.differentiableAt.mdifferentiableAt mdifferentiableAt_snd v
   rw [mvfderiv_real_model_eq_fderiv, hd.hasFDerivAt.fderiv,
     ← mvfderiv_real_eq_mfderiv (I.prod 𝓘(ℝ)) Prod.snd p v] at hc
+  have hheight : ∀ (q : M × ℝ) (z : TangentSpace (I.prod 𝓘(ℝ)) q),
+      mvfderiv (I.prod 𝓘(ℝ)) Prod.snd q z = z.2 := by
+    intro q z
+    change mfderiv (I.prod 𝓘(ℝ)) 𝓘(ℝ) Prod.snd q z = z.2
+    rw [mfderiv_snd]; rfl
   simpa only [Function.comp_def, ContinuousLinearMap.toSpanSingleton_apply,
-    smul_eq_mul, differential_height, Pi.mul_apply, pow_two, mul_comm, mul_left_comm,
+    smul_eq_mul, hheight, Pi.mul_apply, pow_two, mul_comm, mul_left_comm,
     mul_assoc] using hc
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] in
@@ -149,7 +146,12 @@ theorem gradFun_height
   rw [hz] at ha
   have ha' : G.inner p (cylinderAxis p) v = v.2 := by
     simpa only [mul_zero, add_zero, one_mul] using ha
-  exact (hg.trans (differential_height p v)).trans ha'.symm
+  have hheight : ∀ (q : M × ℝ) (z : TangentSpace (I.prod 𝓘(ℝ)) q),
+      mvfderiv (I.prod 𝓘(ℝ)) Prod.snd q z = z.2 := by
+    intro q z
+    change mfderiv (I.prod 𝓘(ℝ)) 𝓘(ℝ) Prod.snd q z = z.2
+    rw [mfderiv_snd]; rfl
+  exact (hg.trans (hheight p v)).trans ha'.symm
 
 private theorem koszul_axis (φ : ℝ → ℝ) (hφ : ContDiff ℝ ∞ φ)
     (hmetric : ∀ (p : M × ℝ) (v w : TangentSpace (I.prod 𝓘(ℝ)) p),
@@ -267,7 +269,12 @@ theorem hess_height_comp (φ : ℝ → ℝ) (hφ : ContDiff ℝ ∞ φ)
     hessFun G (fun q : M × ℝ => f q.2) p v w =
       deriv (deriv f) p.2 * v.2 * w.2 +
         deriv f p.2 * (φ p.2 * deriv φ p.2) * h.inner p.1 v.1 w.1 := by
-  rw [hessFun_comp G hf contMDiff_snd, differential_height, differential_height,
+  have hheight : ∀ (q : M × ℝ) (z : TangentSpace (I.prod 𝓘(ℝ)) q),
+      mvfderiv (I.prod 𝓘(ℝ)) Prod.snd q z = z.2 := by
+    intro q z
+    change mfderiv (I.prod 𝓘(ℝ)) 𝓘(ℝ) Prod.snd q z = z.2
+    rw [mfderiv_snd]; rfl
+  rw [hessFun_comp G hf contMDiff_snd, hheight, hheight,
     hess_height h G φ hφ hmetric]
   ring
 
