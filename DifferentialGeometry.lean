@@ -2336,7 +2336,6 @@ public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.PreHil
 public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Recast
 public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Retag
 public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.ScalarComposition
-public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.ScalarFiniteProduct
 public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.ScalarMultiplication
 public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.ScalarNorm
 public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.SectionBounds
