@@ -158,22 +158,6 @@ theorem exists_horn_point_outside_compact
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem riemannianEDistOf_ne_top_of_continuous_nnreal
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M] [RegularSpace M]
-    (g : DifferentialGeometry.SmoothRiemannianMetric ThreeModel M)
-    (f : ℝ≥0 → M) (hf : Continuous f) (s t : ℝ≥0) :
-    riemannianEDistOf g (f s) (f t) ≠ ⊤ := by
-  let : RiemannianBundle (fun x : M => TangentSpace ThreeModel x) :=
-    ⟨g.toRiemannianMetric⟩
-  let : IsContinuousRiemannianBundle ThreeSpace
-      (fun x : M => TangentSpace ThreeModel x) :=
-    ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
-  let : PseudoEMetricSpace M := PseudoEMetricSpace.ofRiemannianMetric ThreeModel M
-  exact (EMetric.edist_lt_top_of_continuous_of_preconnected hf s t).ne
-
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_horn_point_distance_gt_of_isCompact_closedBall
     (c : ConnectedComponents D.slab.terminalRegularOpen) (e : P.hornIndex c)
     (y : Sphere 2) {s : ℝ} (hs : 0 ≤ s) (R T : ℝ)

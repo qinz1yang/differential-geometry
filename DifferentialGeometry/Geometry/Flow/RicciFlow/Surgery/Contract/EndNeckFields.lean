@@ -249,12 +249,4 @@ def GlobalStepInputs.monoOrder {p : CutoffParameters} {τ ε d : ℝ} {k j : ℕ
   cylinderInput := G.cylinderInput
   protectInput := G.protectInput
 
-private theorem exists_precision_order_witness :
-    ∃ d : ℝ, ∃ k : ℕ, 0 < d ∧ d < 1 / 4 ∧ 2 * ⌊d⁻¹⌋₊ + 4 ≤ k :=
-  ⟨1 / 8, 20, by norm_num, by norm_num, by norm_num⟩
-
-private theorem not_order_threshold_nineteen :
-    ¬ 2 * ⌊(1 / 8 : ℝ)⁻¹⌋₊ + 4 ≤ 19 := by
-  norm_num
-
 end DifferentialGeometry.RicciFlow.Surgery.Topology

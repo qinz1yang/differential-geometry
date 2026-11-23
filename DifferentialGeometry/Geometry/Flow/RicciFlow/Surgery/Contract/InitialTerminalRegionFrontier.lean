@@ -205,20 +205,6 @@ def monoEpsilon {ε' : ℝ} (hε : ε ≤ ε') (hε' : ε' < 1) :
   boundary_scalar := R.boundary_scalar
 
 end InitialTerminalRegion
-private theorem two_le_floor_inv_add_one {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1) :
-    2 ≤ ⌊ε⁻¹⌋₊ + 1 := by
-  have h1 : (1 : ℝ) ≤ ε⁻¹ := (one_le_inv₀ hε).mpr hε'.le
-  have h2 : (1 : ℕ) ≤ ⌊ε⁻¹⌋₊ := Nat.le_floor (by exact_mod_cast h1)
-  omega
-
-private theorem inv_sq_pos_of_pos {r : ℝ} (hr : 0 < r) : 0 < (r ^ 2)⁻¹ :=
-  inv_pos.mpr (pow_pos hr 2)
-
-private theorem inv_sq_le_mul_inv_sq {Λ r : ℝ} (hΛ : 1 ≤ Λ) :
-    (r ^ 2)⁻¹ ≤ Λ * (r ^ 2)⁻¹ := by
-  have h : (1 : ℝ) * (r ^ 2)⁻¹ ≤ Λ * (r ^ 2)⁻¹ :=
-    mul_le_mul_of_nonneg_right hΛ (inv_nonneg.mpr (sq_nonneg r))
-  simpa using h
 
 structure HasInitialTerminalRegion (τ : ℝ) where
   tau_pos : 0 < τ

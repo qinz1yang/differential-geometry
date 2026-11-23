@@ -39,18 +39,6 @@ theorem hasInitialSphericalFrontier_epsilon_step {τ ε ε' Λ : ℝ} (hε : ε 
       Nonempty (TerminalCorePresentation.{u} D ε' Λ) :=
   fun D hD => (h D hD).map (fun P => P.monoEpsilon hε)
 
-private theorem exists_epsilon_upwardMonotoneFamily_not_forall :
-    ∃ F : ℝ → Prop, (∀ ⦃ε ε' : ℝ⦄, ε ≤ ε' → F ε → F ε') ∧
-      (∃ ε : ℝ, 0 < ε ∧ ε < 1 ∧ F ε) ∧
-        ¬ (∀ ε : ℝ, 0 < ε → ε < 1 → F ε) := by
-  refine ⟨fun ε => (1 / 2 : ℝ) ≤ ε, ?_, ?_, ?_⟩
-  · intro ε ε' hle h
-    exact h.trans hle
-  · exact ⟨1 / 2, by norm_num, by norm_num, le_refl _⟩
-  · intro h
-    have h14 : (1 / 2 : ℝ) ≤ 1 / 4 := h (1 / 4) (by norm_num) (by norm_num)
-    norm_num at h14
-
 theorem nonempty_globalStepInputs_of_uniformEpsilon {p : CutoffParameters} {τ ε d : ℝ}
     {k : ℕ} {DiscardedCutOpen : Type u → Prop} (hτ : 0 < τ) (hε : 0 < ε)
     (hε1 : ε < 1) (U : HasUniformEpsilonSphericalFrontier.{u} τ)
