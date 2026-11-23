@@ -8809,6 +8809,7 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.Gronw
 public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.Jets
 public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.SmoothVariationRegularity
 public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.TwoParameterFields
+public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.TwoParameterFields.Defs
 public import DifferentialGeometry.Geometry.Comparison.Variation.Curve.AffineParameter
 public import DifferentialGeometry.Geometry.Comparison.Variation.Curve.ArcLength
 public import DifferentialGeometry.Geometry.Comparison.Variation.Curve.FixedInitialGerm
