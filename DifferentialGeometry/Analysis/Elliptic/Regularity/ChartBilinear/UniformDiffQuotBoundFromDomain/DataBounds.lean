@@ -101,18 +101,6 @@ private lemma sq_cutoffPartial_le
     _ ≤ 2 * (M_dχ ^ 2 * (u x) ^ 2) + 2 * (M_χ ^ 2 * (w x) ^ 2) := by gcongr
     _ = 2 * M_dχ ^ 2 * (u x) ^ 2 + 2 * M_χ ^ 2 * (w x) ^ 2 := by ring
 
-private lemma memLp_cutoff_mul
-    {α : Type*} [MeasurableSpace α] {μ : Measure α}
-    {χ v : α → ℝ} {M_χ : ℝ} (hM_χ_nn : 0 ≤ M_χ)
-    (hM_χ_bd : ∀ x : α, |χ x| ≤ M_χ)
-    (hχ_aesm : AEStronglyMeasurable χ μ)
-    (hv : MemLp v 2 μ) :
-    MemLp (fun x => χ x * v x) 2 μ := by
-  exact MemLp.of_le_mul (c := |M_χ|) hv (hχ_aesm.mul hv.aestronglyMeasurable) (by
-    filter_upwards with x
-    rw [Real.norm_eq_abs, abs_mul, Real.norm_eq_abs, abs_of_nonneg hM_χ_nn]
-    exact mul_le_mul_of_nonneg_right (hM_χ_bd x) (abs_nonneg _))
-
 theorem cutoff_energy_le_data_eLpNorm_sq
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
     {g : SmoothRiemannianMetric I M} {α : M}
@@ -196,10 +184,18 @@ theorem cutoff_energy_le_data_eLpNorm_sq
     Integration.integral_sq_eq_l2 (hwp_l2 l)
   have hug_l2 : MemLp (fun x => χ x * D.uChart x) 2
       ((volume : Measure EuclN).restrict (closure Ω')) :=
-    memLp_cutoff_mul hM_χ_nn hM_χ_bd hχ_aesm hu_l2
+    MemLp.of_le_mul (c := |M_χ|) hu_l2
+      (hχ_aesm.mul hu_l2.aestronglyMeasurable) (by
+        filter_upwards with x
+        rw [Real.norm_eq_abs, abs_mul, Real.norm_eq_abs, abs_of_nonneg hM_χ_nn]
+        exact mul_le_mul_of_nonneg_right (hM_χ_bd x) (abs_nonneg _))
   have hfg_l2 : MemLp (fun x => χ x * fSource x) 2
       ((volume : Measure EuclN).restrict (closure Ω')) :=
-    memLp_cutoff_mul hM_χ_nn hM_χ_bd hχ_aesm hf_l2
+    MemLp.of_le_mul (c := |M_χ|) hf_l2
+      (hχ_aesm.mul hf_l2.aestronglyMeasurable) (by
+        filter_upwards with x
+        rw [Real.norm_eq_abs, abs_mul, Real.norm_eq_abs, abs_of_nonneg hM_χ_nn]
+        exact mul_le_mul_of_nonneg_right (hM_χ_bd x) (abs_nonneg _))
   have hgg_l2 : ∀ l : Fin (Module.finrank ℝ E), MemLp (fun x =>
       (fderiv ℝ χ x) (EuclideanSpace.single l 1) * D.uChart x +
         χ x * D.weakPartial l x) 2
@@ -208,10 +204,18 @@ theorem cutoff_energy_le_data_eLpNorm_sq
     have h_term1 : MemLp (fun x =>
         (fderiv ℝ χ x) (EuclideanSpace.single l 1) * D.uChart x) 2
         ((volume : Measure EuclN).restrict (closure Ω')) :=
-      memLp_cutoff_mul hM_dχ_nn (hM_dχ_bd l) (hχ_partial_aesm l) hu_l2
+      MemLp.of_le_mul (c := |M_dχ|) hu_l2
+        ((hχ_partial_aesm l).mul hu_l2.aestronglyMeasurable) (by
+          filter_upwards with x
+          rw [Real.norm_eq_abs, abs_mul, Real.norm_eq_abs, abs_of_nonneg hM_dχ_nn]
+          exact mul_le_mul_of_nonneg_right ((hM_dχ_bd l) x) (abs_nonneg _))
     have h_term2 : MemLp (fun x => χ x * D.weakPartial l x) 2
         ((volume : Measure EuclN).restrict (closure Ω')) :=
-      memLp_cutoff_mul hM_χ_nn hM_χ_bd hχ_aesm (hwp_l2 l)
+      MemLp.of_le_mul (c := |M_χ|) (hwp_l2 l)
+        (hχ_aesm.mul (hwp_l2 l).aestronglyMeasurable) (by
+          filter_upwards with x
+          rw [Real.norm_eq_abs, abs_mul, Real.norm_eq_abs, abs_of_nonneg hM_χ_nn]
+          exact mul_le_mul_of_nonneg_right (hM_χ_bd x) (abs_nonneg _))
     exact h_term1.add h_term2
   have h_each_gg_int : ∀ l : Fin (Module.finrank ℝ E), IntegrableOn (fun x =>
       ((fderiv ℝ χ x) (EuclideanSpace.single l 1) * D.uChart x +
