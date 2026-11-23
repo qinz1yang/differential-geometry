@@ -16,18 +16,6 @@ variable {V E : Type*}
   [NormedAddCommGroup V] [NormedSpace ℝ V]
   [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-private theorem norm_clm_triple_apply_le
-    (D : V →L[ℝ] V →L[ℝ] E →L[ℝ] E) (X Y : V) (u : E) :
-    ‖D X Y u‖ ≤ ‖D‖ * ‖X‖ * ‖Y‖ * ‖u‖ := by
-  calc
-    _ ≤ ‖D X Y‖ * ‖u‖ := (D X Y).le_opNorm u
-    _ ≤ (‖D X‖ * ‖Y‖) * ‖u‖ := by
-      gcongr
-      exact (D X).le_opNorm Y
-    _ ≤ (‖D‖ * ‖X‖) * ‖Y‖ * ‖u‖ := by
-      gcongr
-      exact D.le_opNorm X
-
 private theorem norm_connectionForm_comp_apply_le
     (P Q : V →L[ℝ] E →L[ℝ] E) (X Y : V) (u : E) :
     ‖P X (Q Y u)‖ ≤ ‖P‖ * ‖Q‖ * ‖X‖ * ‖Y‖ * ‖u‖ := by
@@ -45,6 +33,16 @@ private theorem norm_curvature_expression_le
     (P Q : V →L[ℝ] E →L[ℝ] E) (X Y : V) (u : E) :
     ‖D X Y u - D Y X u + P X (Q Y u) - P Y (Q X u)‖ ≤
       (2 * ‖D‖ + 2 * ‖P‖ * ‖Q‖) * ‖X‖ * ‖Y‖ * ‖u‖ := by
+  have hD (X Y : V) (u : E) :
+      ‖D X Y u‖ ≤ ‖D‖ * ‖X‖ * ‖Y‖ * ‖u‖ := by
+    calc
+      _ ≤ ‖D X Y‖ * ‖u‖ := (D X Y).le_opNorm u
+      _ ≤ (‖D X‖ * ‖Y‖) * ‖u‖ := by
+        gcongr
+        exact (D X).le_opNorm Y
+      _ ≤ (‖D‖ * ‖X‖) * ‖Y‖ * ‖u‖ := by
+        gcongr
+        exact D.le_opNorm X
   calc
     _ ≤ ‖D X Y u - D Y X u + P X (Q Y u)‖ + ‖P Y (Q X u)‖ := norm_sub_le _ _
     _ ≤ (‖D X Y u - D Y X u‖ + ‖P X (Q Y u)‖) + ‖P Y (Q X u)‖ :=
@@ -53,8 +51,8 @@ private theorem norm_curvature_expression_le
       add_le_add (add_le_add (norm_sub_le _ _) le_rfl) le_rfl
     _ ≤ (‖D‖ * ‖X‖ * ‖Y‖ * ‖u‖ + ‖D‖ * ‖Y‖ * ‖X‖ * ‖u‖ +
         ‖P‖ * ‖Q‖ * ‖X‖ * ‖Y‖ * ‖u‖) + ‖P‖ * ‖Q‖ * ‖Y‖ * ‖X‖ * ‖u‖ :=
-      add_le_add (add_le_add (add_le_add (norm_clm_triple_apply_le D X Y u)
-        (norm_clm_triple_apply_le D Y X u)) (norm_connectionForm_comp_apply_le P Q X Y u))
+      add_le_add (add_le_add (add_le_add (hD X Y u)
+        (hD Y X u)) (norm_connectionForm_comp_apply_le P Q X Y u))
         (norm_connectionForm_comp_apply_le P Q Y X u)
     _ = _ := by ring
 
