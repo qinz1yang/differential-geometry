@@ -121,6 +121,7 @@ open scoped Manifold ContDiff Topology
 universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawUniverseLift
+open DifferentialGeometry.Manifold (opensComapDiffeomorph)
 
 attribute [local instance] uliftChartedSpace isManifold_ulift
 
