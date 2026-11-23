@@ -23,10 +23,6 @@ private theorem continuous_clampToIco {a b r : ℝ} (har : a ≤ r) (hrb : r < b
     Continuous (clampToIco har hrb) := by
   exact (continuous_subtype_val.comp continuous_projIcc).subtype_mk _
 
-private theorem clampToIco_val_of_mem {a b r t : ℝ} (har : a ≤ r) (hrb : r < b)
-    (ht : t ∈ Icc a r) : (clampToIco har hrb t).val = t :=
-  congrArg Subtype.val (projIcc_of_mem (h := har) ht)
-
 private theorem contMDiffOn_clampToIco {a b r : ℝ} (har : a ≤ r) (hrb : r < b)
     (n : ℕ∞ω) :
     letI := halfClosedIntervalChartedSpace (har.trans_lt hrb)
@@ -45,7 +41,9 @@ private theorem contMDiffOn_clampToIco {a b r : ℝ} (har : a ≤ r) (hrb : r < 
   ext j
   fin_cases j
   change (extChartAt (𝓡∂ 1) (clampToIco har hrb t) (clampToIco har hrb z)) 0 = _
-  rw [halfClosedInterval_extChartAt_apply, clampToIco_val_of_mem har hrb hz]
+  have hzval : (clampToIco har hrb z).val = z :=
+    congrArg Subtype.val (projIcc_of_mem (h := har) hz)
+  rw [halfClosedInterval_extChartAt_apply, hzval]
   simp [L]
 
 variable {F HS S E HM M : Type*}
@@ -75,6 +73,8 @@ theorem exists_contMDiffOn_extension_prod_Icc {a b r : ℝ} (har : a ≤ r) (hrb
   intro s t ht
   change c (s, clampToIco har hrb t) = c (s, ⟨t, ht.1, ht.2.trans_lt hrb⟩)
   exact congrArg (fun q : Ico a b => c (s, q))
-    (Subtype.ext (clampToIco_val_of_mem har hrb ht))
+    (Subtype.ext (by
+      change (projIcc a r har t).val = t
+      exact congrArg Subtype.val (projIcc_of_mem (h := har) ht)))
 
 end DifferentialGeometry.Topology.Manifold
