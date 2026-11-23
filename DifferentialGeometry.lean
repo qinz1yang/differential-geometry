@@ -2748,7 +2748,6 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.SchurCom
 public import DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.Signature
 public import DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.SignatureDeterminant
 public import DifferentialGeometry.Analysis.LinearAlgebra.Rank
-public import DifferentialGeometry.Analysis.LinearAlgebra.RankOneBilinear
 public import DifferentialGeometry.Analysis.LinearAlgebra.RankTwoSurjective
 public import DifferentialGeometry.Analysis.LinearAlgebra.RayleighMinimizer
 public import DifferentialGeometry.Analysis.LinearAlgebra.SelfAdjointEigenvectorUniqueness
