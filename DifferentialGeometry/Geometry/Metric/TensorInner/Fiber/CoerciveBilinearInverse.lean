@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
 public import DifferentialGeometry.Analysis.Calculus.Inverse.FiniteFamilyBounds
 public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.CoerciveBilinearInverse.Defs
 
 @[expose] public section
 
@@ -11,28 +12,10 @@ set_option autoImplicit false
 noncomputable section
 namespace DifferentialGeometry
 
-class CoerciveBilinInverse (E : Type*) [NormedAddCommGroup E]
-    [NormedSpace Real E] : Prop where
-  surjective : ∀ {B : E →L[Real] E →L[Real] Real},
-    IsCoercive B → Function.Surjective B
-
-class ContinuousDualEquiv (E : Type*) [NormedAddCommGroup E]
-    [NormedSpace Real E] where
-  equiv : E ≃L[Real] (E →L[Real] Real)
-
 namespace ContinuousDualEquiv
 
 variable (E : Type*) [NormedAddCommGroup E] [NormedSpace Real E]
   [ContinuousDualEquiv E]
-
-noncomputable def normalization : Realˣ :=
-  Units.mk0
-    (1 + ‖((equiv (E := E)).symm : (E →L[Real] Real) →L[Real] E)‖)
-    (by positivity)
-
-noncomputable def normalizedEquiv : E ≃L[Real] (E →L[Real] Real) :=
-  (ContinuousLinearEquiv.smulLeft (R₁ := Real) (M₁ := E)
-      (normalization E)).trans (equiv (E := E))
 
 theorem normalizedEquiv_symm_apply (eta : E →L[Real] Real) :
     (normalizedEquiv E).symm eta =
@@ -108,12 +91,6 @@ noncomputable instance coerciveBilinInverseOfFiniteDimensional
       (bilin_injective hco) (by
         rw [← LinearEquiv.finrank_eq LinearMap.toContinuousLinearMap]
         exact Subspace.dual_finrank_eq.symm)).surjective
-
-noncomputable instance continuousDualEquivOfFiniteDimensional
-    [FiniteDimensional Real E] : ContinuousDualEquiv E where
-  equiv := ContinuousLinearEquiv.ofFinrankEq (by
-    rw [← LinearEquiv.finrank_eq LinearMap.toContinuousLinearMap]
-    exact Subspace.dual_finrank_eq.symm)
 
 noncomputable instance (priority := 900) coerciveBilinInverseOfInnerProduct
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace Real F]
@@ -249,12 +226,7 @@ theorem sharpCLM_norm_le {B : E →L[Real] E →L[Real] Real}
   intro eta
   rw [sharpCLM_apply]
   exact hco.sharp_norm_le hc hB eta
-noncomputable def gramCLM
-    {F : Type*} [NormedAddCommGroup F] [InnerProductSpace Real F]
-    [CompleteSpace F] :
-    (F →L[Real] F →L[Real] Real) →L[Real] (F →L[Real] F) :=
-  ContinuousLinearMap.compL Real F (F →L[Real] Real) F
-    (InnerProductSpace.toDual Real F).symm.toContinuousLinearEquiv.toContinuousLinearMap
+
 @[simp] theorem gramCLM_apply
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace Real F]
     [CompleteSpace F] (B : F →L[Real] F →L[Real] Real) :

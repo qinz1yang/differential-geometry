@@ -19563,6 +19563,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.Lowerin
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.QuadraticTerms
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductNorm
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.CoerciveBilinearInverse
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.CoerciveBilinearInverse.Defs
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.CoerciveInverseRegularity
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.Defs
