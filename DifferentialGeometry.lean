@@ -8688,7 +8688,6 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.GeodesicEndpoin
 public import DifferentialGeometry.Geometry.Comparison.Variation.GeodesicVariationJacobi
 public import DifferentialGeometry.Geometry.Comparison.Variation.IndexFormFrame
 public import DifferentialGeometry.Geometry.Comparison.Variation.IntervalNormBounds
-public import DifferentialGeometry.Geometry.Comparison.Variation.IntrinsicExponential
 public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Basic
 public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.BoundaryValue
 public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.CoordinateTransfer
