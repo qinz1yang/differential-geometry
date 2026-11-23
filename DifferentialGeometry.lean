@@ -2916,7 +2916,6 @@ public import DifferentialGeometry.Analysis.ODE.Flow.TimeChange
 public import DifferentialGeometry.Analysis.ODE.Flow.Transversality
 public import DifferentialGeometry.Analysis.ODE.Flow.Transverse
 public import DifferentialGeometry.Analysis.ODE.Flow.Uniqueness
-public import DifferentialGeometry.Analysis.ODE.Flow.Variation
 public import DifferentialGeometry.Analysis.ODE.Flow.VariationalBounds
 public import DifferentialGeometry.Analysis.ODE.Flow.VariationalEquation
 public import DifferentialGeometry.Analysis.ODE.Flow.Velocity
