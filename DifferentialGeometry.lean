@@ -29373,6 +29373,7 @@ public import DifferentialGeometry.Topology.UniformSpace.ProperMap
 public import DifferentialGeometry.Topology.VanKampen.AmalgamatedProduct
 public import DifferentialGeometry.Topology.VanKampen.BallChartEmbeddedCellCollar
 public import DifferentialGeometry.Topology.VanKampen.Based
+public import DifferentialGeometry.Topology.VanKampen.Based.Defs
 public import DifferentialGeometry.Topology.VanKampen.BoundaryCollarInjection
 public import DifferentialGeometry.Topology.VanKampen.BoundaryCollarOrientation
 public import DifferentialGeometry.Topology.VanKampen.BoundaryCollarRestriction
