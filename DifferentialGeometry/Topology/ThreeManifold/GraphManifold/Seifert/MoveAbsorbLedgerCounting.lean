@@ -83,20 +83,16 @@ theorem contractAlongProtected_seam (P : Finset (Fin T.pairing.count))
     (T.contractAlongProtectedEquiv K P hPK k).val).val = _
   rw [T.contractAlongProtectedEquiv_original K P hPK k]
 
-theorem contractAlongFrozen_not_mem (F : Finset (Fin T.components.count)) (hFS : Disjoint F S)
-    (i : {i : Fin T.components.count // i ∈ F}) : i.val ∉ S :=
-  fun hi => Finset.disjoint_left.mp hFS i.property hi
-
 def contractAlongFrozen (F : Finset (Fin T.components.count)) (hFS : Disjoint F S) :
     Finset (Fin (T.contractAlong S K hK hext hk hconn).components.count) := by
   classical
   exact Finset.univ.image fun i : {i : Fin T.components.count // i ∈ F} =>
-    T.contractAlongKeptIndex S K hK hext hk hconn (T.contractAlongFrozen_not_mem S F hFS i)
+    T.contractAlongKeptIndex S K hK hext hk hconn ((fun (i : {i : Fin T.components.count // i ∈ F}) hi => Finset.disjoint_left.mp hFS i.property hi) i)
 
 theorem frozenIndex_injective (F : Finset (Fin T.components.count))
     (hFS : Disjoint F S) :
     Injective (fun i : {i : Fin T.components.count // i ∈ F} =>
-      T.contractAlongKeptIndex S K hK hext hk hconn (T.contractAlongFrozen_not_mem S F hFS i)) := by
+      T.contractAlongKeptIndex S K hK hext hk hconn ((fun (i : {i : Fin T.components.count // i ∈ F}) hi => Finset.disjoint_left.mp hFS i.property hi) i)) := by
   intro i j hij
   apply Subtype.ext
   change (T.subIndexOf Sᶜ _).castSucc = (T.subIndexOf Sᶜ _).castSucc at hij
@@ -109,7 +105,7 @@ def contractAlongFrozenEquiv (F : Finset (Fin T.components.count)) (hFS : Disjoi
         i ∈ T.contractAlongFrozen S K hK hext hk hconn F hFS} := by
   classical
   let f := fun i : {i : Fin T.components.count // i ∈ F} =>
-    T.contractAlongKeptIndex S K hK hext hk hconn (T.contractAlongFrozen_not_mem S F hFS i)
+    T.contractAlongKeptIndex S K hK hext hk hconn ((fun (i : {i : Fin T.components.count // i ∈ F}) hi => Finset.disjoint_left.mp hFS i.property hi) i)
   refine Equiv.ofBijective (fun i => ⟨f i, Finset.mem_image.mpr ⟨i, Finset.mem_univ i, rfl⟩⟩)
     ⟨?_, ?_⟩
   · intro i j hij
@@ -121,7 +117,7 @@ def contractAlongFrozenEquiv (F : Finset (Fin T.components.count)) (hFS : Disjoi
 theorem contractAlongFrozenEquiv_apply (F : Finset (Fin T.components.count))
     (hFS : Disjoint F S) (i : {i : Fin T.components.count // i ∈ F}) :
     (T.contractAlongFrozenEquiv S K hK hext hk hconn F hFS i).val =
-      T.contractAlongKeptIndex S K hK hext hk hconn (T.contractAlongFrozen_not_mem S F hFS i) := rfl
+      T.contractAlongKeptIndex S K hK hext hk hconn ((fun (i : {i : Fin T.components.count // i ∈ F}) hi => Finset.disjoint_left.mp hFS i.property hi) i) := rfl
 
 theorem card_contractAlongFrozen (F : Finset (Fin T.components.count))
     (hFS : Disjoint F S) : (T.contractAlongFrozen S K hK hext hk hconn F hFS).card =
@@ -133,7 +129,7 @@ theorem contractAlongFrozenEquiv_native (F : Finset (Fin T.components.count))
     (hFS : Disjoint F S) (i : {i : Fin T.components.count // i ∈ F}) :
     (T.contractAlongFrozenEquiv S K hK hext hk hconn F hFS i).val =
       (T.subIndexOf Sᶜ (Finset.mem_compl.mpr
-        (T.contractAlongFrozen_not_mem S F hFS i))).castSucc := rfl
+        ((fun (i : {i : Fin T.components.count // i ∈ F}) hi => Finset.disjoint_left.mp hFS i.property hi) i))).castSucc := rfl
 
 private theorem geometryFiniteSide_owner (a : T.AlongLedgerRetainedSide K) :
     (T.alongGeometryFiniteSideEquiv S K hK hext hk
@@ -174,12 +170,14 @@ theorem alongPieceIndex_mem_contractAlongFrozen_iff
     obtain ⟨a, ha, he⟩ := Finset.mem_image.mp hi
     have he' : T.alongPieceIndex S i =
         (T.subIndexOf Sᶜ (Finset.mem_compl.mpr
-          (T.contractAlongFrozen_not_mem S F hFS a))).castSucc := he.symm
+          ((fun (i : {i : Fin T.components.count // i ∈ F}) hi => Finset.disjoint_left.mp hFS i.property hi) a))).castSucc := he.symm
     have hi' := (T.alongLedgerPieceIndex_castSucc_iff S i _).mp he'
     rw [T.subIndex_subIndexOf] at hi'
     exact hi' ▸ a.property
   · intro hi
-    have hn := T.contractAlongFrozen_not_mem S F hFS ⟨i, hi⟩
+    have hn : i ∉ S :=
+      (fun (i : {i : Fin T.components.count // i ∈ F}) hi => Finset.disjoint_left.mp hFS i.property hi)
+        ⟨i, hi⟩
     refine Finset.mem_image.mpr ⟨⟨i, hi⟩, Finset.mem_univ _, ?_⟩
     change (T.subIndexOf Sᶜ _).castSucc = T.alongPieceIndex S i
     simp [alongPieceIndex, hn]
