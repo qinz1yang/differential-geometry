@@ -39,20 +39,6 @@ noncomputable def uhlenbeckPulledCovariantDerivativeAt
     (totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       s cov A x)
 
-omit [CompleteSpace E] [IsManifold I ∞ M]
-    [SigmaCompactSpace M] [T2Space M] in
-@[simp] theorem uhlenbeckPulledCovariantDerivativeAt_apply
-    {s : Nat}
-    (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      (n := (∞ : WithTop ℕ∞)) s)
-    (x : M) (U : TangentSpace I x →L[Real] TangentSpace I x)
-    (slots : Fin (s + 1) → TangentSpace I x) :
-    uhlenbeckPulledCovariantDerivativeAt (I := I) cov A x U slots =
-      totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-        s cov A x (fun i ↦ U (slots i)) := by
-  exact ContinuousMultilinearMap.compContinuousLinearMap_apply _ (fun _ ↦ U) slots
-
 omit [CompleteSpace E] [SigmaCompactSpace M] in
 theorem uhlenbeckPulledCovariantDerivativeAt_eq_realized
     {s : Nat}
@@ -87,7 +73,7 @@ theorem uhlenbeckPulledCovariantDerivativeAt_eq_realized
   have htotal := totalNabla0SFun_apply_section
     (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     s cov X A x rest
-  rw [uhlenbeckPulledCovariantDerivativeAt_apply]
+  rw [show uhlenbeckPulledCovariantDerivativeAt (I := I) cov A x U slots = totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s cov A x (fun i => U (slots i)) from ContinuousMultilinearMap.compContinuousLinearMap_apply _ (fun _ => U) slots]
   calc
     totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         s cov A x (fun i => U (slots i)) =
@@ -108,20 +94,6 @@ noncomputable def uhlenbeckPulledNablaKRm04At
   uhlenbeckPulledTensor0SAt (I := I)
     (uhlenbeckEndomorphismAt (basisAt x) iota t)
     (nablaKRm04Field (I := I) S t k x)
-
-omit [SigmaCompactSpace M] in
-@[simp] theorem uhlenbeckPulledNablaKRm04At_apply
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    {Idx : Type*} [Fintype Idx]
-    (basisAt : ∀ x : M, Module.Basis Idx Real (TangentSpace I x))
-    (iota : MatrixComp M Idx) (t : Real) (x : M) (k : Nat)
-    (slots : Fin (4 + k) → TangentSpace I x) :
-    uhlenbeckPulledNablaKRm04At (I := I) S basisAt iota t x k slots =
-      nablaKRm04Field (I := I) S t k x
-        (fun a ↦ uhlenbeckEndomorphismAt (basisAt x) iota t (slots a)) := by
-  exact ContinuousMultilinearMap.compContinuousLinearMap_apply _
-    (fun _ ↦ uhlenbeckEndomorphismAt (basisAt x) iota t) slots
 
 omit [SigmaCompactSpace M] in
 theorem uhlenbeckPulledNablaKRm04At_succ
