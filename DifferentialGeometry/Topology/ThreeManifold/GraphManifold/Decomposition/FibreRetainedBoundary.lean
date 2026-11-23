@@ -137,18 +137,14 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RawGraphPres
 variable {M : ConnectedClosedOrientedManifold.{u} 3}
 variable (G : RawGraphPresentation (NoCuts.carrier M))
 
-private theorem fibreClosedAmbient_boundary :
-    (NoCuts.carrier M).model.boundary M.Carrier = ∅ := by
-  exact ModelWithCorners.Boundaryless.boundary_eq_empty
-
 private theorem fibreClosedCut_boundary :
     G.cutCarrier.model.boundary G.cutCarrier.Carrier = ⋃ j, G.pairing.gluing.block j := by
   have he : G.cutExternal.image = ∅ := by
     ext x
     simp only [BoundaryTori.image, mem_iUnion, mem_range, mem_empty_iff_false, iff_false]
     rintro ⟨j, t, ht⟩
-    exact (Fin.cast (G.externalCount_eq_zero_of_boundary_eq_empty fibreClosedAmbient_boundary)
-      j).elim0
+    exact (Fin.cast (G.externalCount_eq_zero_of_boundary_eq_empty
+      ModelWithCorners.Boundaryless.boundary_eq_empty) j).elim0
   rw [G.cut_boundary_exhausted, he, union_empty]
 
 variable (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) G.cutCarrier.model
@@ -256,7 +252,7 @@ theorem fibreAmbientRadialBoundary_exhausted (L : CompactCarrier.{u})
   have hz (t : Torus) : η (ΓL (t, halfZero)) =
       G.transportRegularFibreTube φ h3 hI (ULift.up (t.1 : ℂ), t.2) :=
     radialCollar_zero (G.transportRegularFibreTube φ h3 hI) η ΓL hΓLrad t
-  rw [fibreClosedAmbient_boundary, empty_union] at hbL
+  rw [show (NoCuts.carrier M).model.boundary M.Carrier = ∅ from ModelWithCorners.Boundaryless.boundary_eq_empty, empty_union] at hbL
   ext x
   constructor
   · intro hx
