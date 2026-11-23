@@ -1024,7 +1024,6 @@ public import DifferentialGeometry.Analysis.Complex.Basic
 public import DifferentialGeometry.Analysis.Complex.Beltrami.AnalyticCoordinates
 public import DifferentialGeometry.Analysis.Complex.Beltrami.Coefficient
 public import DifferentialGeometry.Analysis.Complex.Beltrami.Conformality
-public import DifferentialGeometry.Analysis.Complex.Beltrami.CriticalCross
 public import DifferentialGeometry.Analysis.Complex.Beltrami.LinearParts
 public import DifferentialGeometry.Analysis.Complex.BoundaryLens.Geometry
 public import DifferentialGeometry.Analysis.Complex.BoundaryLens.Parametrization
@@ -1402,7 +1401,6 @@ public import DifferentialGeometry.Analysis.Elliptic.Planar.BoundaryCauchyJets
 public import DifferentialGeometry.Analysis.Elliptic.Planar.BoundaryCauchyTransport
 public import DifferentialGeometry.Analysis.Elliptic.Planar.BoundaryCauchyUniqueness
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.AffineDirichletPerturbation
-public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.AlternatingCross
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.C1IsothermalPrincipal
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.C1PrincipalChart
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.Coefficients

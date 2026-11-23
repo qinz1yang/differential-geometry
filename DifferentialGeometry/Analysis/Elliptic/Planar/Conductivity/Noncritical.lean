@@ -1,7 +1,7 @@
 module
 
-public import DifferentialGeometry.Analysis.Complex.Beltrami.CriticalCross
-public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.AlternatingCross
+public import DifferentialGeometry.Analysis.Complex.AnalyticCoordinates
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.DivergenceMaximumPrinciple
 
 @[expose] public section
 
