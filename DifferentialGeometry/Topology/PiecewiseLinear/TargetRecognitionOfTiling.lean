@@ -5,7 +5,13 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.CellFaceRecognition
+public import Mathlib.Data.Set.Lattice.Bounded
+public import Mathlib.Data.Set.Lattice.Disjoint
+public import Mathlib.Data.Set.Lattice.Image
+public import Mathlib.Data.Set.Lattice.Indexed
+public import Mathlib.Data.Set.Lattice.Order
+public import Mathlib.Logic.Relation
+public import DifferentialGeometry.Topology.PiecewiseLinear.CellComplexCombinatorics
 public import DifferentialGeometry.Topology.PiecewiseLinear.IncidentEdges
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellInterior
 public import DifferentialGeometry.Topology.PiecewiseLinear.TargetCells

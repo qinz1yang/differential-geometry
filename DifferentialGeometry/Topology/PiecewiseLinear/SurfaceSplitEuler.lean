@@ -6,7 +6,8 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.Homotopy.ConvexProduct
-public import DifferentialGeometry.Topology.PiecewiseLinear.EulerCellOperations
+public import DifferentialGeometry.Topology.PiecewiseLinear.EulerPolyhedra
+public import DifferentialGeometry.Topology.PiecewiseLinear.CellComplexCombinatorics
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceHomology
 
 @[expose] public section

@@ -21,7 +21,13 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualSplitBoun
 import all DifferentialGeometry.Topology.PiecewiseLinear.CompactFacePoset
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactOuterRecognition
-public import DifferentialGeometry.Topology.PiecewiseLinear.CellFaceRecognition
+public import Mathlib.Data.Set.Lattice.Bounded
+public import Mathlib.Data.Set.Lattice.Disjoint
+public import Mathlib.Data.Set.Lattice.Image
+public import Mathlib.Data.Set.Lattice.Indexed
+public import Mathlib.Data.Set.Lattice.Order
+public import Mathlib.Logic.Relation
+public import DifferentialGeometry.Topology.PiecewiseLinear.CellComplexCombinatorics
 
 @[expose] public section
 
