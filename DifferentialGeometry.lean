@@ -3085,7 +3085,6 @@ public import DifferentialGeometry.Analysis.ODE.Gronwall.ExponentialComparison
 public import DifferentialGeometry.Analysis.ODE.Gronwall.Integrable
 public import DifferentialGeometry.Analysis.ODE.Gronwall.Integral
 public import DifferentialGeometry.Analysis.ODE.Gronwall.IntegralComparison
-public import DifferentialGeometry.Analysis.ODE.Gronwall.IntegratingFactor
 public import DifferentialGeometry.Analysis.ODE.Gronwall.Logarithmic
 public import DifferentialGeometry.Analysis.ODE.Gronwall.Monotone
 public import DifferentialGeometry.Analysis.ODE.Gronwall.ScaledSpeed
