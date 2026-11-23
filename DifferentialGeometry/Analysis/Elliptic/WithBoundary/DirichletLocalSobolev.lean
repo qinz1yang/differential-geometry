@@ -181,16 +181,6 @@ def smoothLocalPartialLp
     Lp ℝ 2 (volume.restrict Ω) :=
   ((exists_smoothLocalPartial_memLp_bound g α hΩ hΩc hΩs i).choose_spec.2 s).1.toLp _
 
-private theorem smoothLocalPartialLp_coeFn
-    (g : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
-    (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
-    (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
-    (i : Fin (Module.finrank ℝ EuN)) (s : SmoothScalarDirichlet g) :
-    (smoothLocalPartialLp g α hΩ hΩc hΩs i s : EuStd → ℝ) =ᵐ[volume.restrict Ω]
-      smoothLocalPartial α i s :=
-  MemLp.coeFn_toLp
-    ((exists_smoothLocalPartial_memLp_bound g α hΩ hΩc hΩs i).choose_spec.2 s).1
-
 def smoothLocalPartialLinear
     (g : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
@@ -200,9 +190,15 @@ def smoothLocalPartialLinear
   toFun := smoothLocalPartialLp g α hΩ hΩc hΩs i
   map_add' s t := by
     apply Lp.ext
-    filter_upwards [smoothLocalPartialLp_coeFn g α hΩ hΩc hΩs i (s + t),
-      smoothLocalPartialLp_coeFn g α hΩ hΩc hΩs i s,
-      smoothLocalPartialLp_coeFn g α hΩ hΩc hΩs i t,
+    filter_upwards [(show (smoothLocalPartialLp g α hΩ hΩc hΩs i (s + t) : EuStd → ℝ) =ᵐ[volume.restrict Ω]
+      smoothLocalPartial α i (s + t) from
+    MemLp.coeFn_toLp ((exists_smoothLocalPartial_memLp_bound g α hΩ hΩc hΩs i).choose_spec.2 (s + t)).1),
+      (show (smoothLocalPartialLp g α hΩ hΩc hΩs i s : EuStd → ℝ) =ᵐ[volume.restrict Ω]
+      smoothLocalPartial α i s from
+    MemLp.coeFn_toLp ((exists_smoothLocalPartial_memLp_bound g α hΩ hΩc hΩs i).choose_spec.2 s).1),
+      (show (smoothLocalPartialLp g α hΩ hΩc hΩs i t : EuStd → ℝ) =ᵐ[volume.restrict Ω]
+      smoothLocalPartial α i t from
+    MemLp.coeFn_toLp ((exists_smoothLocalPartial_memLp_bound g α hΩ hΩc hΩs i).choose_spec.2 t).1),
       Lp.coeFn_add (smoothLocalPartialLp g α hΩ hΩc hΩs i s)
         (smoothLocalPartialLp g α hΩ hΩc hΩs i t),
       ae_restrict_mem hΩ.measurableSet] with z hz₁ hz₂ hz₃ hz₄ hz
@@ -219,8 +215,12 @@ def smoothLocalPartialLinear
     rfl
   map_smul' c s := by
     apply Lp.ext
-    filter_upwards [smoothLocalPartialLp_coeFn g α hΩ hΩc hΩs i (c • s),
-      smoothLocalPartialLp_coeFn g α hΩ hΩc hΩs i s,
+    filter_upwards [(show (smoothLocalPartialLp g α hΩ hΩc hΩs i (c • s) : EuStd → ℝ) =ᵐ[volume.restrict Ω]
+      smoothLocalPartial α i (c • s) from
+    MemLp.coeFn_toLp ((exists_smoothLocalPartial_memLp_bound g α hΩ hΩc hΩs i).choose_spec.2 (c • s)).1),
+      (show (smoothLocalPartialLp g α hΩ hΩc hΩs i s : EuStd → ℝ) =ᵐ[volume.restrict Ω]
+      smoothLocalPartial α i s from
+    MemLp.coeFn_toLp ((exists_smoothLocalPartial_memLp_bound g α hΩ hΩc hΩs i).choose_spec.2 s).1),
       Lp.coeFn_smul c (smoothLocalPartialLp g α hΩ hΩc hΩs i s),
       ae_restrict_mem hΩ.measurableSet] with z hz₁ hz₂ hz₃ hz
     simp only [hz₁, hz₃, Pi.smul_apply, hz₂, RingHom.id_apply]
@@ -270,7 +270,9 @@ theorem dirichletLocalWeakPartialLp_smoothToH1ComplDirichlet_coeFn
     exact UniformSpace.Completion.isUniformInducing_coe _
   rw [dirichletLocalWeakPartialLp, ContinuousLinearMap.extend_eq _
     (denseRange_smoothToH1ComplDirichlet g) hu]
-  exact smoothLocalPartialLp_coeFn g α hΩ hΩc hΩs i s
+  exact (show (smoothLocalPartialLp g α hΩ hΩc hΩs i s : EuStd → ℝ) =ᵐ[volume.restrict Ω]
+      smoothLocalPartial α i s from
+    MemLp.coeFn_toLp ((exists_smoothLocalPartial_memLp_bound g α hΩ hΩc hΩs i).choose_spec.2 s).1)
 
 theorem hasWeakPartialDeriv_dirichletLocalWeakPartialLp
     (g : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
