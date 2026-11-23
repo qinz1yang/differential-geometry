@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceAnchorOpen
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.TracedRegion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
 
