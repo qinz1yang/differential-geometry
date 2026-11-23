@@ -135,8 +135,6 @@ def upperDisc (S : Set ℂ) : Set ℂ := {u | ‖u‖ < 3 ∧ 0 < u.im ∧ ∀ c
 private def arcSet : Set ℂ :=
   (fun θ : ℝ => ((5 / 2 : ℝ) : ℂ) * exp (θ * I)) '' Set.Ioo 0 Real.pi
 
-private theorem isPreconnected_arcSet : IsPreconnected arcSet :=
-  isPreconnected_Ioo.image _ (by fun_prop)
 
 private theorem mem_arcSet {v : ℂ} (hv : ‖v‖ = 5 / 2) (him : 0 < v.im) : v ∈ arcSet := by
   refine ⟨Complex.arg v, ⟨lt_of_le_of_ne (Complex.arg_nonneg_iff.2 him.le) fun h => by
@@ -180,7 +178,7 @@ theorem isPreconnected_upperDisc {S : Set ℂ} (hS : ∀ c ∈ S, c.im = 0 ∧ �
     have hk : (5 / 2) / ‖u‖ ≤ 1 := (div_le_one hu0).2 hbig
     refine ⟨seg ∪ arcSet, ?_, Or.inr hbase, Or.inl ⟨1, ⟨hk, le_rfl⟩, by simp⟩,
       (isPreconnected_Icc.image _ (by fun_prop)).union _ ⟨(5 / 2) / ‖u‖, ⟨le_rfl, hk⟩, rfl⟩
-        (mem_arcSet ?_ ?_) isPreconnected_arcSet⟩
+        (mem_arcSet ?_ ?_) (isPreconnected_Ioo.image _ (by fun_prop))⟩
     · rintro w (⟨t, ⟨ht1, ht2⟩, rfl⟩ | hw)
       · have ht0 : 0 < t := lt_of_lt_of_le (by positivity) ht1
         have hnt : ‖(t : ℂ) * u‖ = t * ‖u‖ := by
@@ -226,7 +224,7 @@ theorem isPreconnected_upperDisc {S : Set ℂ} (hS : ∀ c ∈ S, c.im = 0 ∧ �
       · simpa using hT0
     refine ⟨seg ∪ arcSet, ?_, Or.inr hbase, Or.inl ⟨u.im, ⟨le_rfl, hiT.le⟩, ?_⟩,
       (isPreconnected_Icc.image _ (by fun_prop)).union _ ⟨T, ⟨hiT.le, le_rfl⟩, rfl⟩ hend
-        isPreconnected_arcSet⟩
+        (isPreconnected_Ioo.image _ (by fun_prop))⟩
     · rintro w (⟨t, ⟨ht1, ht2⟩, rfl⟩ | hw)
       · have ht0 : 0 < t := lt_of_lt_of_le him ht1
         have htsq_lo : u.im ^ 2 ≤ t ^ 2 := by
