@@ -74,19 +74,18 @@ private theorem diskBoundaryCurve_lift_eq_circleMap (x : ℝ) :
   rw [hθ] at h
   exact h
 
-private theorem mfderiv_circleMap_eq_deriv (θ : ℝ) :
-    mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) (circleMap 0 1) θ (1 : ℝ) = deriv (circleMap 0 1) θ := by
-  rw [mfderiv_eq_fderiv]
-  exact fderiv_apply_one_eq_deriv (𝕜 := ℝ) (f := circleMap 0 1) (x := θ)
-
 private theorem mfderiv_circleMap_one (θ : ℝ) :
     mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) (circleMap 0 1) θ (1 : ℝ) =
       Complex.I * circleMap 0 1 θ := by
-  rw [mfderiv_circleMap_eq_deriv, deriv_circleMap, mul_comm]
+  rw [mfderiv_eq_fderiv]
+  change (fderiv ℝ (circleMap 0 1) θ : ℝ → ℂ) 1 = Complex.I * circleMap 0 1 θ
+  rw [fderiv_apply_one_eq_deriv, deriv_circleMap, mul_comm]
 
 private theorem mfderiv_circleMap_ne_zero (θ : ℝ) :
     mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) (circleMap 0 1) θ (1 : ℝ) ≠ 0 := by
-  rw [mfderiv_circleMap_eq_deriv]
+  rw [mfderiv_eq_fderiv]
+  change (fderiv ℝ (circleMap 0 1) θ : ℝ → ℂ) 1 ≠ 0
+  rw [fderiv_apply_one_eq_deriv]
   exact deriv_circleMap_ne_zero (c := 0) (R := 1) (θ := θ) one_ne_zero
 
 private theorem circleMap_one_norm (θ : ℝ) : ‖circleMap 0 1 θ‖ = 1 := by
