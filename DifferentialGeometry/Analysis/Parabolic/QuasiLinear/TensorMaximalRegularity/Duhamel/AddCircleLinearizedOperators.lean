@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.FunctionalAnalysis.PiLpOperators
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleLinearizedForcing
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleMultiplicationInclusion
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleLinearizedOperators.Defs
 
 @[expose] public section
 
@@ -20,60 +21,6 @@ open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
 variable {ι : Type*} [Fintype ι]
-
-def parameterPrincipalOperatorHsPi
-    (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    (a : TensorHs g 0 0 ((1 : ℕ) : ℝ)) :
-    PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2)) →L[ℝ]
-      PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ)) :=
-    ((ContinuousLinearMap.piLpMapL 2).comp
-      (ContinuousLinearMap.pi fun _ : ι =>
-        ((parameterSecondDerivativeHs g 1).precomp _).comp
-          (scalarHsMul g 1 (by norm_num))))
-      (a - ccTensorToHs g 0 ((1 : ℕ) : ℝ) (scalarCc g (laplacianPrincipalCoefficient g)))
-
-def parameterDriftOperatorHsPi
-    (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    (a : TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) :
-    PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) →L[ℝ]
-      PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ)) :=
-    ((ContinuousLinearMap.piLpMapL 2).comp
-      (ContinuousLinearMap.pi fun _ : ι =>
-        ((parameterDerivativeHs g 1).precomp _).comp
-          (scalarHsMul g 1 (by norm_num))))
-      (parameterDerivativeHs g 1 a -
-        ccTensorToHs g 0 ((1 : ℕ) : ℝ) (scalarCc g (laplacianDriftCoefficient g)))
-
-def parameterPrincipalOperatorH0Pi
-    (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    (a : TensorHs g 0 0 ((1 : ℕ) : ℝ)) :
-    PiLp 2 (fun _ : ι => TensorHs g 0 0 (((0 : ℕ) : ℝ) + 2)) →L[ℝ]
-      PiLp 2 (fun _ : ι => TensorHs g 0 0 (0 : ℝ)) :=
-    let C := (scalarH1ToContinuous g).comp (tensorHsInclusion (g := g) (r := 0) (s := 0)
-      (by norm_num : (1 : ℝ) ≤ ((1 : ℕ) : ℝ)))
-    let Z := tensorHsInclusion (g := g) (r := 0) (s := 0)
-      (by norm_num : (0 : ℝ) ≤ ((0 : ℕ) : ℝ))
-    ((ContinuousLinearMap.piLpMapL 2).comp
-      (ContinuousLinearMap.pi fun _ : ι =>
-        (((Z.comp (parameterSecondDerivativeHs g 0)).precomp _).comp
-          (scalarH0ContinuousMul g)).comp C))
-      (a - ccTensorToHs g 0 ((1 : ℕ) : ℝ) (scalarCc g (laplacianPrincipalCoefficient g)))
-
-def parameterDriftOperatorH0Pi
-    (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    (a : TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) :
-    PiLp 2 (fun _ : ι => TensorHs g 0 0 (((0 : ℕ) : ℝ) + 1)) →L[ℝ]
-      PiLp 2 (fun _ : ι => TensorHs g 0 0 (0 : ℝ)) :=
-    let C := (scalarH1ToContinuous g).comp (tensorHsInclusion (g := g) (r := 0) (s := 0)
-      (by norm_num : (1 : ℝ) ≤ ((1 : ℕ) : ℝ)))
-    let Z := tensorHsInclusion (g := g) (r := 0) (s := 0)
-      (by norm_num : (0 : ℝ) ≤ ((0 : ℕ) : ℝ))
-    ((ContinuousLinearMap.piLpMapL 2).comp
-      (ContinuousLinearMap.pi fun _ : ι =>
-        (((Z.comp (parameterDerivativeHs g 0)).precomp _).comp
-          (scalarH0ContinuousMul g)).comp C))
-      (parameterDerivativeHs g 1 a -
-        ccTensorToHs g 0 ((1 : ℕ) : ℝ) (scalarCc g (laplacianDriftCoefficient g)))
 
 theorem tensorHsInclusion_parameterPrincipalOperatorHsPi
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
