@@ -57,13 +57,6 @@ theorem continuous_metric_quadraticForm
   exact continuous_quadraticForm_tangentBundle (fun x => g.inner x)
     (g.contMDiff.continuous.comp (FiberBundle.continuous_proj E (TangentSpace I)))
 
-omit [FiniteDimensional Real E] in
-theorem isClosed_unitTangentBundle
-    (g : SmoothRiemannianMetric I M) :
-    IsClosed {p : TangentBundle I M | g.inner p.proj p.2 p.2 = 1} := by
-  change IsClosed ((fun p : TangentBundle I M => g.inner p.proj p.2 p.2) ⁻¹' {1})
-  exact isClosed_singleton.preimage (continuous_metric_quadraticForm (I := I) (M := M) g)
-
 theorem continuous_tensorQuadraticForm_tangentBundle
     (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := ∞) 2) :
@@ -273,7 +266,8 @@ private theorem unitRest_compact
   have hDcompact : IsCompact D := by
     have hclosed_pre : IsClosed (Kball ∩ toTan ⁻¹' unitSet) := by
       have hclosedUnit : IsClosed unitSet := by
-        simpa [unitSet] using isClosed_unitTangentBundle (I := I) (M := M) g
+        change IsClosed ((fun p : TangentBundle I M => g.inner p.proj p.2 p.2) ⁻¹' {1})
+        exact isClosed_singleton.preimage (continuous_metric_quadraticForm (I := I) (M := M) g)
       exact htoTan.preimage_isClosed_of_isClosed hKball.isClosed hclosedUnit
     have hclosedD : IsClosed D := by
       simpa [D] using hclosed_pre
