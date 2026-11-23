@@ -7975,7 +7975,6 @@ public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.OppositeSumD
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.RemoteLevel
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.ApproximateSupportConvexity
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.CoraySmoothSupport
-public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.DistanceEikonal
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.DistanceGerm
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.HessianEnergyDecay
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.HorosphereHessianLimit
