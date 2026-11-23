@@ -35,14 +35,6 @@ def euclideanTranslationFun (v : ThreeSpace) : ThreeSpace → ThreeSpace :=
 def euclideanTranslationInvFun (v : ThreeSpace) : ThreeSpace → ThreeSpace :=
   fun z => z - v
 
-theorem euclideanTranslationFun_leftInverse (v : ThreeSpace) :
-    Function.LeftInverse (euclideanTranslationInvFun v) (euclideanTranslationFun v) :=
-  fun z => add_sub_cancel_right z v
-
-theorem euclideanTranslationFun_rightInverse (v : ThreeSpace) :
-    Function.RightInverse (euclideanTranslationInvFun v) (euclideanTranslationFun v) :=
-  fun z => sub_add_cancel z v
-
 theorem contMDiff_add_const_fun (v : ThreeSpace) :
     ContMDiff ThreeModel ThreeModel ∞ (fun z : ThreeSpace => z + v) := by
   rw [contMDiff_iff_contDiff]
@@ -58,8 +50,8 @@ def euclideanTranslationDiffeomorph (v : ThreeSpace) :
   toEquiv :=
     { toFun := euclideanTranslationFun v
       invFun := euclideanTranslationInvFun v
-      left_inv := euclideanTranslationFun_leftInverse v
-      right_inv := euclideanTranslationFun_rightInverse v }
+      left_inv := fun z => add_sub_cancel_right z v
+      right_inv := fun z => sub_add_cancel z v }
   contMDiff_toFun := contMDiff_add_const_fun v
   contMDiff_invFun := contMDiff_sub_const_fun v
 
