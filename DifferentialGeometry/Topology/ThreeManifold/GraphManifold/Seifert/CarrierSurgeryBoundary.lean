@@ -30,7 +30,17 @@ theorem surgeryHalfCollar_isBoundaryPoint_iff (p : Torus × EuclideanHalfSpace 1
     rw [(𝓡∂ 1).isBoundaryPoint_iff_not_isInteriorPoint, hi, not_lt]
     exact ⟨fun hp => le_antisymm hp p.2.property, fun hp => hp.le⟩
   change (torusModel.prod (𝓡∂ 1)).IsBoundaryPoint p ↔ p.2.val 0 = 0
-  rw [ModelWithCorners.isBoundaryPoint_prod_iff]
+  rw [show (torusModel.prod (𝓡∂ 1)).IsBoundaryPoint p ↔
+      torusModel.IsBoundaryPoint p.1 ∨ (𝓡∂ 1).IsBoundaryPoint p.2 from by
+    change p ∈ (torusModel.prod (𝓡∂ 1)).boundary (Torus × EuclideanHalfSpace 1) ↔ _
+    rw [ModelWithCorners.boundary_prod]
+    constructor
+    · rintro (hp | hp)
+      · exact Or.inr hp.2
+      · exact Or.inl hp.1
+    · rintro (hp | hp)
+      · exact Or.inr ⟨hp, trivial⟩
+      · exact Or.inl ⟨trivial, hp⟩]
   simp [ht, hh]
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert
