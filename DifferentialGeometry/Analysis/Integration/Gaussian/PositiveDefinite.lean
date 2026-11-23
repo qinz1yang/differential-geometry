@@ -13,17 +13,12 @@ open scoped MatrixOrder RealInnerProductSpace
 
 namespace MeasureTheory
 
-private abbrev quadraticMatrixCLM {n : Type*} [Fintype n] [DecidableEq n]
-    (A : Matrix n n ℝ) :
-    EuclideanSpace ℝ n →L[ℝ] EuclideanSpace ℝ n :=
-  Matrix.toEuclideanCLM (n := n) (𝕜 := ℝ) A
-
 private def quadraticSqrtEquiv {n : Type*} [Fintype n] [DecidableEq n]
     (A : Matrix n n ℝ) (hA : A.PosDef) :
     EuclideanSpace ℝ n ≃L[ℝ] EuclideanSpace ℝ n :=
   let S := CFC.sqrt A
   let hS : S.PosDef := hA.isStrictlyPositive.sqrt.posDef
-  let L := quadraticMatrixCLM S
+  let L := Matrix.toEuclideanCLM (n := n) (𝕜 := ℝ) S
   have hunit : IsUnit S :=
     (Matrix.isUnit_iff_isUnit_det S).mpr
       (isUnit_iff_ne_zero.mpr hS.det_pos.ne')
@@ -31,7 +26,7 @@ private def quadraticSqrtEquiv {n : Type*} [Fintype n] [DecidableEq n]
     intro x y hxy
     apply WithLp.ofLp_injective
     apply Matrix.mulVec_injective_of_isUnit hunit
-    simpa only [L, quadraticMatrixCLM, Matrix.ofLp_toEuclideanCLM] using
+    simpa only [L, Matrix.ofLp_toEuclideanCLM] using
       congrArg WithLp.ofLp hxy
   ContinuousLinearEquiv.ofBijective L
     (LinearMap.ker_eq_bot.mpr hinj)
@@ -40,13 +35,13 @@ private def quadraticSqrtEquiv {n : Type*} [Fintype n] [DecidableEq n]
 
 private theorem quadraticSqrtEquiv_apply {n : Type*} [Fintype n] [DecidableEq n]
     (A : Matrix n n ℝ) (hA : A.PosDef) (x : EuclideanSpace ℝ n) :
-    quadraticSqrtEquiv A hA x = quadraticMatrixCLM (CFC.sqrt A) x := by
+    quadraticSqrtEquiv A hA x = Matrix.toEuclideanCLM (n := n) (𝕜 := ℝ) (CFC.sqrt A) x := by
   rfl
 
 private theorem quadraticSqrt_comp {n : Type*} [Fintype n] [DecidableEq n]
     (A : Matrix n n ℝ) (hA : A.PosDef) (x : EuclideanSpace ℝ n) :
     quadraticSqrtEquiv A hA (quadraticSqrtEquiv A hA x) =
-      quadraticMatrixCLM A x := by
+      Matrix.toEuclideanCLM (n := n) (𝕜 := ℝ) A x := by
   simp only [quadraticSqrtEquiv_apply]
   rw [← ContinuousLinearMap.comp_apply, ← ContinuousLinearMap.mul_def, ← map_mul,
     CFC.sqrt_mul_sqrt_self A hA.posSemidef.nonneg]
@@ -57,14 +52,14 @@ private theorem quadraticSqrt_selfAdj {n : Type*} [Fintype n] [DecidableEq n]
       (quadraticSqrtEquiv A hA : EuclideanSpace ℝ n →L[ℝ] EuclideanSpace ℝ n) := by
   have heq :
       (quadraticSqrtEquiv A hA : EuclideanSpace ℝ n →L[ℝ] EuclideanSpace ℝ n) =
-        quadraticMatrixCLM (CFC.sqrt A) := by
+        Matrix.toEuclideanCLM (n := n) (𝕜 := ℝ) (CFC.sqrt A) := by
     apply ContinuousLinearMap.ext
     intro x
     exact quadraticSqrtEquiv_apply A hA x
   rw [heq]
   apply ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mpr
   rw [show
-    (quadraticMatrixCLM (CFC.sqrt A) :
+    (Matrix.toEuclideanCLM (n := n) (𝕜 := ℝ) (CFC.sqrt A) :
       EuclideanSpace ℝ n →ₗ[ℝ] EuclideanSpace ℝ n) =
         Matrix.toEuclideanLin (CFC.sqrt A) from
       Matrix.coe_toEuclideanCLM_eq_toEuclideanLin (CFC.sqrt A)]
@@ -74,14 +69,14 @@ private theorem quadraticSqrt_selfAdj {n : Type*} [Fintype n] [DecidableEq n]
 private theorem quadraticSqrt_norm_sq {n : Type*} [Fintype n] [DecidableEq n]
     (A : Matrix n n ℝ) (hA : A.PosDef) (x : EuclideanSpace ℝ n) :
     ‖quadraticSqrtEquiv A hA x‖ ^ 2 =
-      inner ℝ x (quadraticMatrixCLM A x) := by
+      inner ℝ x (Matrix.toEuclideanCLM (n := n) (𝕜 := ℝ) A x) := by
   calc
     ‖quadraticSqrtEquiv A hA x‖ ^ 2 =
         inner ℝ (quadraticSqrtEquiv A hA x) (quadraticSqrtEquiv A hA x) :=
       (real_inner_self_eq_norm_sq _).symm
     _ = inner ℝ x (quadraticSqrtEquiv A hA (quadraticSqrtEquiv A hA x)) :=
       (quadraticSqrt_selfAdj A hA).isSymmetric x (quadraticSqrtEquiv A hA x)
-    _ = inner ℝ x (quadraticMatrixCLM A x) := by
+    _ = inner ℝ x (Matrix.toEuclideanCLM (n := n) (𝕜 := ℝ) A x) := by
       rw [quadraticSqrt_comp]
 
 private theorem quadraticSqrt_det {n : Type*} [Fintype n] [DecidableEq n]
