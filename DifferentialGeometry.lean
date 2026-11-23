@@ -12724,7 +12724,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.Termin
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TerminalScalarRay
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TerminalScalarRayWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedBallSurvivalDistance
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedOrCapLate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedOrCapWin
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedRegionAncientLimitDerivativeCutoff
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedRegionAncientLimitNeckAlternatives
