@@ -6224,6 +6224,7 @@ public import DifferentialGeometry.Geometry.Boundary.Manifold.SectionExtension
 public import DifferentialGeometry.Geometry.Boundary.Metric.GramMatrix
 public import DifferentialGeometry.Geometry.Boundary.Metric.Induced
 public import DifferentialGeometry.Geometry.Boundary.Model.Basic
+public import DifferentialGeometry.Geometry.Boundary.Model.Defs
 public import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
 public import DifferentialGeometry.Geometry.Boundary.Model.NonemptyBoundaryH
 public import DifferentialGeometry.Geometry.Boundary.ModelCollarCoordinates
