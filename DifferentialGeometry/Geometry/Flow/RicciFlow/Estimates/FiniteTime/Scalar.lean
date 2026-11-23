@@ -35,12 +35,6 @@ def ScalarLowerBarrierBoundUpToPole
   forall T : Real, 0 < T -> T < omega -> T < scalarBlowupTime n c0 ->
     forall x : M, scalarLowerBarrier n c0 T <= scalar T x
 
-theorem scalarBlowupTime_pos
-    {n c0 : Real} (hn : 0 < n) (hc0 : 0 < c0) :
-    0 < scalarBlowupTime n c0 := by
-  unfold scalarBlowupTime
-  exact div_pos hn (mul_pos two_pos hc0)
-
 theorem scalarLowerBarrier_denominator_pos_of_lt_blowup
     {n c0 t : Real} (hn : 0 < n) (hc0 : 0 < c0)
     (ht : t < scalarBlowupTime n c0) :
@@ -84,7 +78,7 @@ theorem exists_lt_scalarLowerBarrier_before_blowup
   have hd_lt_one : d < 1 := (div_lt_one hC_pos).2 hc0_lt_C
   let T : Real := scalarBlowupTime n c0 * (1 - d)
   have hblow_pos : 0 < scalarBlowupTime n c0 :=
-    scalarBlowupTime_pos hn hc0
+    by unfold scalarBlowupTime; exact div_pos hn (mul_pos two_pos hc0)
   have hT_pos : 0 < T := by
     exact mul_pos hblow_pos (sub_pos.mpr hd_lt_one)
   have hT_lt : T < scalarBlowupTime n c0 := by
@@ -113,7 +107,7 @@ theorem le_scalarBlowupTime_of_lower_barrier_bound
     omega <= scalarBlowupTime n c0 := by
   let x : M := Classical.choice (inferInstance : Nonempty M)
   rcases hbounded with ⟨B, hB⟩
-  have hT : 0 < scalarBlowupTime n c0 := scalarBlowupTime_pos hn hc0
+  have hT : 0 < scalarBlowupTime n c0 := by unfold scalarBlowupTime; exact div_pos hn (mul_pos two_pos hc0)
   have hpole :
       Filter.Tendsto (scalarLowerBarrier n c0)
         (nhdsWithin (scalarBlowupTime n c0) (Set.Iio (scalarBlowupTime n c0))) Filter.atTop := by
@@ -279,7 +273,7 @@ theorem positive_scalar_finite_time_of_scalarEvolution_closedOpen
   by_contra hnot
   have hlt_omega : scalarBlowupTime n c0 < omega := lt_of_not_ge hnot
   have hblow_pos : 0 < scalarBlowupTime n c0 :=
-    scalarBlowupTime_pos hn hc0
+    by unfold scalarBlowupTime; exact div_pos hn (mul_pos two_pos hc0)
   have hbounded :
       ScalarBoundedAboveOnSlab (M := M) scalar (scalarBlowupTime n c0) :=
     ScalarBoundedAboveOnSlab.of_continuousOn (M := M)
