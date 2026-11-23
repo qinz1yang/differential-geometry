@@ -2507,7 +2507,6 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Densi
 public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.DensityComparison
 public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.DensityContinuity
 public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.DensityMonotonicity
-public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Euclidean
 public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Evaluation
 public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.FiniteIntegral
 public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.FirstVariation
