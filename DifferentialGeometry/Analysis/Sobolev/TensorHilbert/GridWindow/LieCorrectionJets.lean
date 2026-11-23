@@ -421,7 +421,7 @@ private lemma mark_one_antidiagonalTupleGridWindow (b : ℕ → ℝ) (hb : ∀ j
       omega
     have hsingle := Combinatorics.single_factor_mul_compositionGrid_le
       b hb 0 (c + 1) (by omega)
-    rw [Combinatorics.antidiagonalTupleGrid_zero, mul_one, zero_add] at hsingle
+    rw [Combinatorics.compositionGrid_zero, mul_one, zero_add] at hsingle
     have hsingle' : b (c + 1) ≤
         Combinatorics.antidiagonalTupleGridWindow b (c + 2) :=
       hsingle.trans (Combinatorics.antidiagonalTupleGrid_le_window b hb (by omega))

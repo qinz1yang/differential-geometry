@@ -100,7 +100,7 @@ private lemma capBaseLe (g₀ : SmoothRiemannianMetric I M) (P : SmoothCcTensor 
   have hb' : ∀ k, 0 ≤ (fun k => b (k + 1)) k := fun k => hb _
   have hsingle := Combinatorics.single_factor_mul_compositionGrid_le
     (fun k => b (k + 1)) hb' 0 j hj
-  rw [Combinatorics.antidiagonalTupleGrid_zero, mul_one, zero_add] at hsingle
+  rw [Combinatorics.compositionGrid_zero, mul_one, zero_add] at hsingle
   refine le_trans hsingle ?_
   rw [← covariantDerivative_grid (I := I) (M := M) g₀ P x]
   exact Combinatorics.antidiagonalTupleGrid_le_window _ hb' (by omega)

@@ -603,7 +603,7 @@ theorem sharpFlat_grid_uniform
     match l with
     | 0 =>
         rw [iteratedCovGrad_zero]
-        rw [Combinatorics.antidiagonalTupleGrid_zero, mul_one]
+        rw [Combinatorics.compositionGrid_zero, mul_one]
         rw [← sharpFlatEndoCc_eq_slotInsert_fullRaised (I := I) (M := M) g₀ g₀]
         exact riemannianFiberNormSq_idEndo_le (I := I) (M := M) g₀ x
     | (m + 1) =>
@@ -821,7 +821,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_connectionDifferenceSection_topOrd
     have hF : riemannianFiberNormSq (I := I) (M := M) g₀ 1 1 x
         ((sharpFlatEndoCc (I := I) g₀ g₁).toSection x) ≤ S 0 := by
       have h0 := hS g₁ T htie hδ_le hδ0 hbound 0 x
-      rw [Combinatorics.antidiagonalTupleGrid_zero, mul_one] at h0
+      rw [Combinatorics.compositionGrid_zero, mul_one] at h0
       exact h0
     calc riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + j) x
             ((iteratedCovGrad (I := I) g₀ 1 2 j (raisedKoszul (I := I) g₀ g₁)).toSection x) *

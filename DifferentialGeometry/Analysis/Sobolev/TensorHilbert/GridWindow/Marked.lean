@@ -205,14 +205,14 @@ theorem hasMarkedGridWindow_base (g₀ : SmoothRiemannianMetric I M) (P : Smooth
     match i with
     | 0 =>
         rw [Combinatorics.markGrid_zero, Combinatorics.antidiagonalTupleGridWindow,
-          Finset.sum_range_one, Combinatorics.antidiagonalTupleGrid_zero]
+          Finset.sum_range_one, Combinatorics.compositionGrid_zero]
         exact hP0 x
     | (k + 1) =>
         refine le_trans ?_ (Combinatorics.antidiagonalTupleGrid_le_window b hb
           (k := k + 1) (w := k + 1 + 1) (by omega))
         have h := Combinatorics.single_factor_mul_compositionGrid_le b hb 0 (k + 1)
           (by omega)
-        rwa [Combinatorics.antidiagonalTupleGrid_zero, mul_one, Nat.zero_add] at h
+        rwa [Combinatorics.compositionGrid_zero, mul_one, Nat.zero_add] at h
   rw [one_mul]
   exact hgoal
 
@@ -226,7 +226,7 @@ theorem hasMarkedGridWindow_covariantDerivative_base (g₀ : SmoothRiemannianMet
   have hb : ∀ j, 0 ≤ b j := covariantJetFiberNormSqGrid_nonneg (I := I) (M := M) g₀ P x
   rw [riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_db (I := I) (M := M) g₀ 0 2 i P x, one_mul]
   have h := Combinatorics.markOne_of_term b hb (j := i) (c := i) (k := 0) (by omega)
-  rwa [Combinatorics.antidiagonalTupleGrid_zero, mul_one] at h
+  rwa [Combinatorics.compositionGrid_zero, mul_one] at h
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] in
@@ -251,7 +251,7 @@ theorem hasMarkedGridWindow_of_top_order_decomposition (g₀ : SmoothRiemannianM
   have hWnn : 0 ≤ W := Combinatorics.markGrid_nn b hb 1 i
   have htop : b (i + 1) ≤ W := by
     have h := Combinatorics.markOne_of_term b hb (j := i) (c := i) (k := 0) (by omega)
-    rwa [Combinatorics.antidiagonalTupleGrid_zero, mul_one] at h
+    rwa [Combinatorics.compositionGrid_zero, mul_one] at h
   have hres : ∀ k ∈ Finset.range i,
       b (i - k) * Combinatorics.compositionGrid b (k + 1) ≤ W := by
     intro k hk

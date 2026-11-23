@@ -358,7 +358,7 @@ theorem koszul_residual_uniform_bound_on_metric_path
     rw [iteratedCovGrad_zero] at h
     refine le_trans h (le_of_eq ?_)
     rw [Combinatorics.antidiagonalTupleGridWindow, Finset.sum_range_one,
-      Combinatorics.antidiagonalTupleGrid_zero, mul_one]
+      Combinatorics.compositionGrid_zero, mul_one]
   have hDT4cap : riemannianFiberNormSq (I := I) (M := M) g₀ 6 4 x
       ((cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g
         4).toSection x) ≤ C4 0 := by
@@ -367,7 +367,7 @@ theorem koszul_residual_uniform_bound_on_metric_path
     rw [iteratedCovGrad_zero] at h
     refine le_trans h (le_of_eq ?_)
     rw [Combinatorics.antidiagonalTupleGridWindow, Finset.sum_range_one,
-      Combinatorics.antidiagonalTupleGrid_zero, mul_one]
+      Combinatorics.compositionGrid_zero, mul_one]
   have hcapT1 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + 1) x
       ((iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x) ≤ (Csob1 * R) ^ 2 :=
     hcap1 T hR hball x
@@ -533,7 +533,7 @@ theorem exists_ricciContractionRemainderField_metricPerturbationPath_riemannianF
     rw [iteratedCovGrad_zero] at h
     refine le_trans h (le_of_eq ?_)
     rw [Combinatorics.antidiagonalTupleGridWindow, Finset.sum_range_one,
-      Combinatorics.antidiagonalTupleGrid_zero, mul_one]
+      Combinatorics.compositionGrid_zero, mul_one]
   have hTcap : riemannianFiberNormSq (I := I) (M := M) g₀ 0 2 x
       (T.toSection x) ≤ (Csob * R) ^ 2 := hTcapAll T hR hball x
   have hXi : riemannianFiberNormSq (I := I) (M := M) g₀ 2 6 x

@@ -172,7 +172,7 @@ theorem exists_riemannianFiberNormSq_iteratedCovGrad_pairTraceOp_diff_grid
       Combinatorics.compositionGrid b l := by
     intro m
     calc (1 : ℝ) = Combinatorics.compositionGrid b 0 :=
-          (Combinatorics.antidiagonalTupleGrid_zero b).symm
+          (Combinatorics.compositionGrid_zero b).symm
       _ ≤ ∑ l ∈ Finset.range (m + 1), Combinatorics.compositionGrid b l :=
           Finset.single_le_sum
             (f := fun l => Combinatorics.compositionGrid b l)
@@ -786,7 +786,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannCoeff_metricFactorTelescope
       have hcell0 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + i) x
           ((iteratedCovGrad (I := I) g₀ 0 4 i Ldiff).toSection x) ≤
           Combinatorics.compositionGrid b 0 * ∑ l ∈ Finset.range (i + 1 - 0), Lterm l := by
-        rw [Combinatorics.antidiagonalTupleGrid_zero, one_mul]
+        rw [Combinatorics.compositionGrid_zero, one_mul]
         have hLi : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + i) x
             ((iteratedCovGrad (I := I) g₀ 0 4 i Ldiff).toSection x) ≤ Lterm i := by
           rw [hLterm_def]

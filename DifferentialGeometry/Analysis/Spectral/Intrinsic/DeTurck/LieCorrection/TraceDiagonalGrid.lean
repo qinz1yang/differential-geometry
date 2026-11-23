@@ -95,7 +95,7 @@ theorem lieCorrectionZeroTr_pointwise_antidiagonalGrid_le
   have hG_one : (1 : ℝ) ≤ G := by
     calc
       (1 : ℝ) = Combinatorics.compositionGrid b 0 :=
-        (Combinatorics.antidiagonalTupleGrid_zero b).symm
+        (Combinatorics.compositionGrid_zero b).symm
       _ ≤ G := Finset.single_le_sum
         (fun k _ => Combinatorics.compositionGrid_nonneg b hb k)
         (Finset.mem_range.mpr (by omega))

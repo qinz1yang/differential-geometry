@@ -413,7 +413,7 @@ private lemma pJetGridWindow_nonneg (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (i
 
 private lemma one_le_pJetGridWindow (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (i : ℕ) :
     1 ≤ pJetGridWindow b i := by
-  rw [← Combinatorics.antidiagonalTupleGrid_zero b]
+  rw [← Combinatorics.compositionGrid_zero b]
   exact Finset.single_le_sum
     (fun k _ => Combinatorics.compositionGrid_nonneg b hb k)
     (Finset.mem_range.mpr (by omega))

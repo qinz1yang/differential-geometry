@@ -306,7 +306,7 @@ theorem linearizedRicciConnectionDifferenceOrderOneCoefficient_fiberNormSq_le (g
   have hTr : Tr ≤ Ct 0 := by
     have hraw := htrace gm P htie hdelta hdelta0 hPbound 0 x
     simpa only [Tr, iteratedCovGrad_zero, Nat.zero_add, Nat.add_zero,
-      Finset.sum_range_one, Combinatorics.antidiagonalTupleGrid_zero,
+      Finset.sum_range_one, Combinatorics.compositionGrid_zero,
       mul_one] using hraw
   have hTr0 : 0 ≤ Tr :=
     riemannianFiberNormSq_nonneg (I := I) (M := M) g 4 2 x _

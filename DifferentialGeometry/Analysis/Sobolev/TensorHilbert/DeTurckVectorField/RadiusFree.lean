@@ -513,7 +513,7 @@ theorem connectionDifferenceSection_lowOrder_jetL2_radiusFree
       have hbq1_grid : b (q + 1) ≤ Combinatorics.compositionGrid b (q + 1) := by
         have hsf := Combinatorics.single_factor_mul_compositionGrid_le b hb 0 (q + 1)
           (by omega)
-        rwa [Combinatorics.antidiagonalTupleGrid_zero, mul_one, Nat.zero_add] at hsf
+        rwa [Combinatorics.compositionGrid_zero, mul_one, Nat.zero_add] at hsf
       have hrem_fold : (∑ k ∈ Finset.range q,
             b (q - k) * Combinatorics.compositionGrid b (k + 1)) ≤
           (q : ℝ) * Combinatorics.compositionGrid b (q + 1) := by
@@ -836,7 +836,7 @@ lemma riemannianFiberNormSq_iteratedCovGrad_connectionDifferenceSection_antidiag
       (sharpFlatEndoCc (I := I) g₀ g₁) with hHd_def
   have hbq1_grid : b (l + 1) ≤ Combinatorics.compositionGrid b (l + 1) := by
     have hsf := Combinatorics.single_factor_mul_compositionGrid_le b hb 0 (l + 1) (by omega)
-    rwa [Combinatorics.antidiagonalTupleGrid_zero, mul_one, Nat.zero_add] at hsf
+    rwa [Combinatorics.compositionGrid_zero, mul_one, Nat.zero_add] at hsf
   have hrem_fold : (∑ k ∈ Finset.range l,
         b (l - k) * Combinatorics.compositionGrid b (k + 1)) ≤
       (l : ℝ) * Combinatorics.compositionGrid b (l + 1) := by

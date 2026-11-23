@@ -25,7 +25,7 @@ private lemma antidiagonalTupleGridPartialSum_mono (b : ℕ → ℝ) (hb : ∀ j
 lemma one_le_antidiagonalTupleGridPartialSum (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) {m : ℕ} (hm : 1 ≤ m) :
     1 ≤ antidiagonalTupleGridPartialSum b m := by
   have h1 : Combinatorics.compositionGrid b 0 = 1 :=
-    Combinatorics.antidiagonalTupleGrid_zero b
+    Combinatorics.compositionGrid_zero b
   calc (1 : ℝ) = antidiagonalTupleGridPartialSum b 1 := by
         rw [antidiagonalTupleGridPartialSum, Finset.sum_range_one, h1]
     _ ≤ antidiagonalTupleGridPartialSum b m := antidiagonalTupleGridPartialSum_mono b hb hm

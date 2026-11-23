@@ -183,7 +183,7 @@ lemma prodLeGrid (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (hb0 : b 0 ≤ 1) :
     ∀ (n : ℕ) (e : Fin n → ℕ),
       (∏ m : Fin n, b (e m)) ≤ Combinatorics.compositionGrid b (∑ m, e m)
   | 0, e => by
-      rw [Fin.prod_univ_zero, Fin.sum_univ_zero, antidiagonalTupleGrid_zero]
+      rw [Fin.prod_univ_zero, Fin.sum_univ_zero, compositionGrid_zero]
   | (n + 1), e => by
       rw [Fin.prod_univ_succ, Fin.sum_univ_succ]
       have hih := prodLeGrid b hb hb0 n (fun m => e m.succ)

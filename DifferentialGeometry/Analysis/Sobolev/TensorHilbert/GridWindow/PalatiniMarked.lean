@@ -137,7 +137,7 @@ theorem slotInsertEndo_metricComparisonDifference_antidiagonalTupleGridWindow_le
               covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x (m + 1) := rfl
           have hsg := Combinatorics.single_factor_mul_compositionGrid_le
             (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) hbnn 0 (m + 1) (by omega)
-          rw [Combinatorics.antidiagonalTupleGrid_zero, mul_one, zero_add] at hsg
+          rw [Combinatorics.compositionGrid_zero, mul_one, zero_add] at hsg
           have hle : covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x (m + 1) ≤
               Combinatorics.antidiagonalTupleGridWindow
                 (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) (m + 1 + 1) :=

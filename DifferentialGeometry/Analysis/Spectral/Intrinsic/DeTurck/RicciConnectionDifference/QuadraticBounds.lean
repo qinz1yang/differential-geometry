@@ -513,7 +513,7 @@ theorem ricciConnectionDifferenceQuadraticCoefficient_fiberNormSq_le (g : Smooth
   have hTr : Tr ≤ Ct 0 := by
     have hraw := htrace gm P htie hdelta hdelta0 hPbound 0 x
     simpa only [Tr, iteratedCovGrad_zero, Nat.zero_add, Nat.add_zero,
-      Finset.sum_range_one, Combinatorics.antidiagonalTupleGrid_zero,
+      Finset.sum_range_one, Combinatorics.compositionGrid_zero,
       mul_one] using hraw
   have hcomp := riemannianFiberNormSq_compRS_le_mul
     (I := I) (M := M) g 2 4 2 x

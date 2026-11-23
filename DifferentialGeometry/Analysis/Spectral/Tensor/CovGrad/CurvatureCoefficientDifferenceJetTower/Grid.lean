@@ -884,7 +884,7 @@ lemma tWindow_mono (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) {i i' : ℕ} (h : i
   exact Combinatorics.compositionGrid_nonneg b hb k
 
 lemma one_le_tWindow (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (i : ℕ) : 1 ≤ tWindow b i := by
-  rw [← Combinatorics.antidiagonalTupleGrid_zero b]
+  rw [← Combinatorics.compositionGrid_zero b]
   exact antidiagonalTupleGrid_le_tWindow b hb (by omega)
 
 def tWindowMulConst (j l : ℕ) : ℝ :=
