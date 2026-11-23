@@ -367,12 +367,6 @@ private lemma memLp_of_continuous_of_support_subset
   exact hg_cont.memLp_of_hasCompactSupport (μ := volume) hg_compact
 
 omit [NeZero d] in
-lemma volume_lt_top_of_compact
-    {K : Set E} (hK_compact : IsCompact K) :
-    (volume : Measure E) K < ∞ :=
-  hK_compact.measure_lt_top
-
-omit [NeZero d] in
 theorem tendsto_lp_of_tendstoUniformlyOn_compact
     {p : ℝ≥0∞} (hp_one : 1 ≤ p) (hp_top : p ≠ ∞)
     {K : Set E} (hK_compact : IsCompact K)
