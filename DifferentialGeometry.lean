@@ -27359,7 +27359,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereCol
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereUnitFilling
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereUnitFilling.Defs
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SumLaws
-public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SurvivingChartPreimages
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.TransportDiffeomorphism
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.TriplePunctured
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.TriplePuncturedCollar
