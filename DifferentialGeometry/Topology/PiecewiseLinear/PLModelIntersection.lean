@@ -16,30 +16,6 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 open Classical in
-private theorem compact_polyhedron_of_local_polyhedra {Q : Set E3} (hQ : IsCompact Q)
-    (hlocal : ∀ x ∈ Q, ∃ P : Set E3, IsPolyhedron P ∧ Q =ᶠ[𝓝 x] P) :
-    IsPolyhedron Q := by
-  choose P hP hQP using fun x : Q => hlocal x x.property
-  choose C hC hCsub hCnhds using fun x : Q =>
-    exists_isHPolytope_subset_mem_nhds (hQP x)
-  have hcover : Q ⊆ ⋃ x : Q, interior (C x) := by
-    intro x hx
-    exact mem_iUnion.mpr ⟨⟨x, hx⟩, mem_interior_iff_mem_nhds.mpr (hCnhds ⟨x, hx⟩)⟩
-  obtain ⟨t, ht⟩ := hQ.elim_finite_subcover (fun x : Q => interior (C x))
-    (fun _ => isOpen_interior) hcover
-  have heq : Q = ⋃ x : t, P x ∩ C x := by
-    apply Subset.antisymm
-    · intro y hy
-      obtain ⟨x, hxt, hyC⟩ := mem_iUnion₂.mp (ht hy)
-      exact mem_iUnion.mpr ⟨⟨x, hxt⟩,
-        (hCsub x (interior_subset hyC)).mp hy, interior_subset hyC⟩
-    · refine iUnion_subset fun x => ?_
-      rintro y ⟨hyP, hyC⟩
-      exact (hCsub x hyC).mpr hyP
-  rw [heq]
-  exact IsPolyhedron.iUnion fun x : t => (hP x).inter (hC x).isPolyhedron
-
-open Classical in
 theorem IsPLHomeomorphInto.isPolyhedron_inter_preimage_image
     {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M]
     {v f : E3 → M} {Q S : Set E3} (hv : IsPLHomeomorphInto 3 v Q)
