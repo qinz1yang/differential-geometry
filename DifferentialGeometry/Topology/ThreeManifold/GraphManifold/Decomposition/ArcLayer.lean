@@ -337,10 +337,6 @@ theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleR
   rw [mem_preimage, show R.proj y = c from hy]
   exact hc
 
-theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleRegion.tube_subset_region (R : CircleRegion W) {K : Set R.Base}
-    (hK : K ⊆ R.cornerBase) : Subtype.val '' (R.proj ⁻¹' K) ⊆ R.region :=
-  image_mono (preimage_mono hK)
-
 theorem AdaptedEdgeRimWithLocalCorners.gArcFace_subset (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (j : Fin (Fintype.card (A.ArcIdx sf))) :
     A.gArcFace sf j ⊆ F.face (A.gArcOwner sf j).1 ∩ A.circ.region := by
