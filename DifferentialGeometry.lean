@@ -13050,7 +13050,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KcanLocalLim
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KcanTree
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KcapPt
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kcore
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KcoreEscape
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KcoreEscapePos
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KcoreRecentre
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KcoreWitnessVolume
@@ -13366,7 +13365,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroPointwi
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroWholeBallK
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroWholeBallShi
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroZeroOrder
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroZeroOrderDoubled
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MiddleSphereSliceExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MinimalBadBackwardTrace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MinimizingScalarGapNeck
