@@ -4234,7 +4234,6 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.SupportAndDomain.I
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.TargetApproximation.Convex
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.TargetApproximation.Convolution
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.TargetApproximation.Energy
-public import DifferentialGeometry.Analysis.Sobolev.Euclidean.TargetApproximation.Subsets
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.BoundaryApproach
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.BoundaryCompactness
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.BoundaryConvergence
