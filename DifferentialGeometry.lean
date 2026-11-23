@@ -6510,7 +6510,6 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Stratificatio
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.WholeFiber
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.WithBounds
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.ZeroDomains
-public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.ZeroOnlySupport
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStandingSequenceMonotonicity
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStaticRegister
 public import DifferentialGeometry.Geometry.Collapse.BoundaryTorusProductGraphPresentation
