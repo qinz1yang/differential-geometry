@@ -193,53 +193,6 @@ theorem uniformCurvatureSup_singleLink_of_diff
     _ = (Λ ^ 2 * (Cd + Real.sqrt Kb)) ^ 2 *
           g₀.inner x v v * g₀.inner x w w * g₀.inner x u u := by ring
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
-  in
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
-theorem metricDifference_order0_bound (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ}
-    (hΛ : 1 ≤ Λ)
-    (hcomp : ∀ (x : M) (v : TangentSpace I x),
-      Λ⁻¹ * gBase.inner x v v ≤ g₀.inner x v v ∧
-        g₀.inner x v v ≤ Λ * gBase.inner x v v)
-    (x : M) :
-    letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 2 I b) :=
-      Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) gBase 0 2
-    ‖((metricDifferenceCcTensor (I := I) (M := M) gBase g₀).toSection x :
-        TensorRSSpace 0 2 I x)‖ ≤ (Module.finrank ℝ E : ℝ) * (Λ - 1) := by
-  exact DifferentialGeometry.Geometry.Metric.metricDifference_order0_bound (I := I) (M := M) gBase g₀ hΛ hcomp x
-
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
-theorem metricDifference_orderPos_bound (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ}
-    (a : ℕ) (hjet : MetricCovDerivOrderBoundOn Set.univ (a + 1) g₀ gBase Λ) (x : M) :
-    letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 (2 + (a + 1)) I b) :=
-      Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) gBase 0 (2 + (a + 1))
-    ‖((iteratedCovGrad gBase 0 2 (a + 1)
-        (metricDifferenceCcTensor (I := I) (M := M) gBase g₀)).toSection x :
-        TensorRSSpace 0 (2 + (a + 1)) I x)‖ ≤ Λ := by
-  exact DifferentialGeometry.Geometry.Metric.metricDifference_orderPos_bound (I := I) (M := M) gBase g₀ a hjet x
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
-theorem metricDifference_jetEnvelope (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ}
-    (hΛ : 1 ≤ Λ)
-    (hcomp : ∀ (x : M) (v : TangentSpace I x),
-      Λ⁻¹ * gBase.inner x v v ≤ g₀.inner x v v ∧
-        g₀.inner x v v ≤ Λ * gBase.inner x v v)
-    (hjet1 : MetricCovDerivOrderBoundOn Set.univ 1 g₀ gBase Λ)
-    (hjet2 : MetricCovDerivOrderBoundOn Set.univ 2 g₀ gBase Λ)
-    (x : M) :
-    (∑ j ∈ Finset.range 3,
-        (letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 (2 + j) I b) :=
-          Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) gBase 0 (2 + j)
-        ‖((iteratedCovGrad gBase 0 2 j
-            (metricDifferenceCcTensor (I := I) (M := M) gBase g₀)).toSection x :
-            TensorRSSpace 0 (2 + j) I x)‖)) ≤ (Module.finrank ℝ E : ℝ) * (Λ - 1) + 2 * Λ := by
-  exact DifferentialGeometry.Geometry.Metric.metricDifference_jetEnvelope_le (I := I) (M := M) gBase g₀ hΛ hcomp hjet1 hjet2 x
-
 theorem uniformCurvatureSup_singleLink
     (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ} (hΛ : 1 ≤ Λ) (hΛ2 : Λ < 2)
     (hcomp : ∀ (x : M) (v : TangentSpace I x),
@@ -273,7 +226,7 @@ theorem uniformCurvatureSup_singleLink
       (le_of_eq (max_eq_left hΛ1).symm)
       (Geometry.Metric.metricDifference_gFibreOpBound (I := I) (M := M) gBase g₀ hΛ hcomp)
       (fun x v w => Geometry.Metric.metricDifference_tie (I := I) (M := M) gBase g₀ x v w) x
-      (metricDifference_jetEnvelope (I := I) (M := M) gBase g₀ hΛ hcomp hjet1 hjet2 x) v w u
+      (Geometry.Metric.metricDifference_jetEnvelope_le (I := I) (M := M) gBase g₀ hΛ hcomp hjet1 hjet2 x) v w u
   exact uniformCurvatureSup_singleLink_of_diff (I := I) (M := M) gBase g₀ hΛ hcomp hCd0 hdiff
 
 noncomputable def convexCombPath (g₀ gBase : SmoothRiemannianMetric I M) (t : ℝ)

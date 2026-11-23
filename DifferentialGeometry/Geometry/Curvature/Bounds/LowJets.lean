@@ -76,7 +76,7 @@ theorem uniformRicSup
     (le_of_eq (max_eq_left hΛ1).symm)
     (Geometry.Metric.metricDifference_gFibreOpBound (I := I) (M := M) gBase g₀ hΛ hcomp)
     (fun y a b => Geometry.Metric.metricDifference_tie (I := I) (M := M) gBase g₀ y a b) x
-    (metricDifference_jetEnvelope (I := I) (M := M) gBase g₀ hΛ hcomp hjet1 hjet2 x) v
+    (Geometry.Metric.metricDifference_jetEnvelope_le (I := I) (M := M) gBase g₀ hΛ hcomp hjet1 hjet2 x) v
   set R : TangentSpace I x := ricEndoRaisedFib (I := I) g₀ x v with hR
   have hout : g₀.inner x R R ≤ Λ * gBase.inner x R R := (hcomp x R).2
   have hin : gBase.inner x v v ≤ Λ * g₀.inner x v v :=
