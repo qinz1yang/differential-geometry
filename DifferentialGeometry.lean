@@ -6502,7 +6502,6 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarSta
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarStatementG
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarVolume
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarVolumeApplications
-public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFiniteBoundary
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFiniteCurvature
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFinitePatch
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFirstExit
