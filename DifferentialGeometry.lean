@@ -13192,7 +13192,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeTrigger
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeTriggerMain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeTriggerRicci
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeTriggerTransfer
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeVolumeTriggerVanishes
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeWindowCollarAdmissibilityDistanceWithExtendedCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeWindowDistanceWithKappaSeedSupply
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeWindowDistortion
