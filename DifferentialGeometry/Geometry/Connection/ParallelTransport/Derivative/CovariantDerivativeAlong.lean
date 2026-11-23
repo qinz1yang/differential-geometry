@@ -364,16 +364,6 @@ private lemma chartTime_isOpen {γ : ℝ → M} (hγ : Continuous γ) (t : ℝ) 
   exact hγ.isOpen_preimage _ hsrc
 
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
-private lemma mem_chartTime_self (γ : ℝ → M) (t : ℝ) : t ∈ chartTime I γ t := by
-  rw [chartTime, mem_preimage, extChartAt_source]
-  exact mem_chart_source H (γ t)
-
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
-private lemma chartTime_eq_chartSource (γ : ℝ → M) (t : ℝ) :
-    chartTime I γ t = γ ⁻¹' (chartAt H (γ t)).source := by
-  rw [chartTime, extChartAt_source]
-
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
 private lemma contDiffOn_chartCurve {n : WithTop ℕ∞} [IsManifold I n M] {γ : ℝ → M}
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I n γ) (t : ℝ) :
     ContDiffOn ℝ n (chartCurve (I := I) (γ t) γ) (chartTime I γ t) := by
@@ -396,7 +386,7 @@ lemma contDiffAt_chartCurve {n : WithTop ℕ∞} [IsManifold I n M] {γ : ℝ �
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I n γ) (t : ℝ) :
     ContDiffAt ℝ n (chartCurve (I := I) (γ t) γ) t :=
   (contDiffOn_chartCurve (I := I) hγ t).contDiffAt
-    ((chartTime_isOpen (I := I) hγ.continuous t).mem_nhds (mem_chartTime_self (I := I) γ t))
+    ((chartTime_isOpen (I := I) hγ.continuous t).mem_nhds ((by rw [chartTime, mem_preimage, extChartAt_source]; exact mem_chart_source H (γ t))))
 
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
 private lemma velocity_chartRep_eqOn {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ) (t : ℝ) :
@@ -416,7 +406,7 @@ private lemma velocity_chartRep_eventuallyEq {γ : ℝ → M} (hγ : ContMDiff �
     chartRepAt (I := I) γ (fun s => (mfderiv 𝓘(ℝ, ℝ) I γ s : ℝ →L[ℝ] _) (1 : ℝ)) t
       =ᶠ[𝓝 t] deriv (chartCurve (I := I) (γ t) γ) :=
   (velocity_chartRep_eqOn (I := I) hγ t).eventuallyEq_of_mem
-    ((chartTime_isOpen (I := I) hγ.continuous t).mem_nhds (mem_chartTime_self (I := I) γ t))
+    ((chartTime_isOpen (I := I) hγ.continuous t).mem_nhds ((by rw [chartTime, mem_preimage, extChartAt_source]; exact mem_chart_source H (γ t))))
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem covDerivAlong_velocity_eq_zero_iff_hasGeodesicEquationAt
@@ -431,7 +421,7 @@ theorem covDerivAlong_velocity_eq_zero_iff_hasGeodesicEquationAt
     chartRepAt (I := I) γ (fun s => (mfderiv 𝓘(ℝ, ℝ) I γ s : ℝ →L[ℝ] _) (1 : ℝ)) t with hrep_def
   have hu_cdiff : ContDiffAt ℝ ∞ u t := contDiffAt_chartCurve (I := I) hγ t
   have hU_open : IsOpen (chartTime I γ t) := chartTime_isOpen (I := I) hγ.continuous t
-  have ht_mem : t ∈ chartTime I γ t := mem_chartTime_self (I := I) γ t
+  have ht_mem : t ∈ chartTime I γ t := (by rw [chartTime, mem_preimage, extChartAt_source]; exact mem_chart_source H (γ t))
   have hU_nhds : chartTime I γ t ∈ 𝓝 t := hU_open.mem_nhds ht_mem
   have hu_cdiffOn : ContDiffOn ℝ ∞ u (chartTime I γ t) :=
     contDiffOn_chartCurve (I := I) hγ t
