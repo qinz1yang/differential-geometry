@@ -1,9 +1,7 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MarkedCollarGermOrientation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.PlugCoreCollarTransport
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.PlugMarkedFactorRestoration
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RestoredPlugOrientedCharts
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RestoredPlugPunctures
 
 @[expose] public section
