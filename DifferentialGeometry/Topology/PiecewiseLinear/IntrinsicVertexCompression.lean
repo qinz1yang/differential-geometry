@@ -30,7 +30,7 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensi
   {H : Finset Ea → Set M₂} {fbl fblBd : SimplexIndex 𝒦 3 → Set M₂}
 
 open Classical in
-theorem exists_section34_vertex_disk_avoiding_all_split_disks
+theorem exists_isPLCellOn_avoiding_all_split_disks
     (hinv : FaceBallInvariants 𝒦 𝒦' h H (vertexBallImage src f₁)
       (splitDiskImage srcBd f₁) fbl fblBd)
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
@@ -100,7 +100,7 @@ theorem exists_compression_of_vertex_trace_circle
         (splitDiskImage src f₁) fbl fblBd t := by
   have hV := hcut.isPLCellOn_vertexBallImage hf₁ w
   let T := frontier (⋃ v, vertexBallImage src f₁ v)
-  obtain ⟨D₀, hD₀, hD₀S, hD₀E⟩ := exists_section34_vertex_disk_avoiding_all_split_disks
+  obtain ⟨D₀, hD₀, hD₀S, hD₀E⟩ := exists_isPLCellOn_avoiding_all_split_disks
     hinv hcut hf₁ s w hJ hJP hJV hJN hJE hfill
   have hlocal : ∀ x ∈ D₀, ∀ᶠ y in 𝓝 x, y ∈ T ↔
       y ∈ vertexBallImage srcBd f₁ w := by

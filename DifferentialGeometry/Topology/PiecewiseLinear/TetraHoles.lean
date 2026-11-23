@@ -178,7 +178,7 @@ theorem CutFrame.clawBall_inter_clawBall
 
 omit [MetricSpace M₂] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₂] in
 open Classical in
-theorem section34VertexBallImage_subset_clawBall_union (hmap : 𝒦'.map = 𝒦.map)
+theorem vertexBallImage_subset_clawBall_union_of_map_eq (hmap : 𝒦'.map = 𝒦.map)
     {t : Finset Ea} (ht : t ∈ 𝒦.complex.faces) {a b c d : Ea} (htabcd : t = {a, b, c, d})
     {w : VertexIndex 𝒦 𝒦'} (hw : Incident w.1 t) :
     vertexBallImage src f₁ w ⊆

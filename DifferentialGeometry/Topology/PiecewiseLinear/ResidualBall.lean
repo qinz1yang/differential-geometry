@@ -232,7 +232,7 @@ theorem NormalPlus.exists_residualBall
           (chart.isOpen_image_of_subset_source isOpen_interior (interior_subset.trans hRsrc))
       rw [hRimage] at hi
       exact hi (mem_image_of_mem chart hz)
-    have hzB := section34VertexBallImage_subset_clawBall_union hmap ht htabcd hw hzw
+    have hzB := vertexBallImage_subset_clawBall_union_of_map_eq hmap ht htabcd hw hzw
     have hci : chart z ∈ C₁ ∪ C₂ := by
       rcases hzB with hzB | hzB
       · exact Or.inl (mem_image_of_mem chart hzB)

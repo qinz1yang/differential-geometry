@@ -743,7 +743,7 @@ variable {K : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))}
   {XK : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))}
   {AK : EuclideanSpace ℝ (Fin 3) → Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))}
 
-theorem section33_tube_product (ht : IsTube K N C D Dbd h N') :
+theorem nonempty_homeomorph_tube_product (ht : IsTube K N C D Dbd h N') :
     Nonempty ((frontier N × Set.Ioo (0 : ℝ) 1) ≃ₜ ↥(interior N' \ h '' K.space)) := by
   classical
   let _ : DecidableEq (EuclideanSpace ℝ (Fin 3)) := fun a b => Classical.propDecidable (a = b)

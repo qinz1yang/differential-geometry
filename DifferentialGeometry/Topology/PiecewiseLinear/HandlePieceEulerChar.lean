@@ -868,7 +868,7 @@ theorem two_mul_eulerChar_eq_sum_edgesAt [Finite K.faces] (hdim : ∀ s ∈ K.fa
       intro v hv
       rfl
 
-theorem section33_faceEulerChar_handlePiece
+theorem faceEulerChar_handlePiece
     (hd : IsHandleDecompositionOfTube K N C D Dbd h N' Ec Eint Ebd Cpp)
     (h2 : IsPolyhedralTubeNeighborhood K h N' Ec Eint Ebd XK)
     (h34 : HasSinglePolygonTraces K h Ec XK.space)

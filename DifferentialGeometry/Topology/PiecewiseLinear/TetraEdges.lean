@@ -139,7 +139,7 @@ theorem CutFrame.mem_segment_of_mem_claw_of_mem_claw
     | exact Or.inr (Or.inr (Or.inr (hsbd hconv)))
     | exact Or.inr (Or.inr (Or.inr (hsbd (hsw hconv))))
 
-theorem exists_section34VertexIndex_pair_of_mem_edgeIndex
+theorem exists_vertexIndex_pair_of_mem_edge
     (e : EdgeIndex 𝒦 𝒦') {u : Ea} (hu : u ∈ e.1) :
     ∃ (w w' : VertexIndex 𝒦 𝒦') (p' : Ea), w.1 = {u} ∧ w'.1 = {p'} ∧
       p' ∈ e.1 ∧ p' ≠ u ∧ w.1 ⊆ e.1 ∧ w'.1 ⊆ e.1 := by

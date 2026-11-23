@@ -437,7 +437,7 @@ variable {K : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))}
   {XK : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))}
   {AK : EuclideanSpace ℝ (Fin 3) → Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))}
 
-theorem exists_section33BoundaryMatch
+theorem exists_isPLHomeomorphOn_boundaryMatch
     (hd : IsHandleDecompositionOfTube K N C D Dbd h N' Ec Eint Ebd Cpp)
     (hconn : IsConnected K.space)
     (h2 : IsPolyhedralTubeNeighborhood K h N' Ec Eint Ebd XK)

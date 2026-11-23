@@ -127,7 +127,7 @@ theorem exists_connected_set_containing_split_disks
   rwa [hconstant e e₀ hwe hwe₀] at hmem
 
 open Classical in
-theorem exists_section34_connected_set_containing_other_split_disks
+theorem exists_connected_set_containing_other_split_disks_of_isPLHomeomorphInto
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hf₁ : IsPLHomeomorphInto 3 f₁ (cutNeighborhood src))
     (hinv : FaceBallInvariants 𝒦 𝒦' h H (vertexBallImage src f₁)

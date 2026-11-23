@@ -143,7 +143,7 @@ theorem exists_model_return_disk_avoiding_split_disks
             ⟨hxB, mem_iUnion.mpr ⟨e, hxE⟩⟩))
         · exact hE.boundary_subset (hRγ hxR)
       exact disjoint_left.mp (hcut.disjoint_splitDiskImage hf₁.injOn he) hxE hxE₀
-    obtain ⟨Y, hY, hYS, hEY⟩ := exists_section34_connected_set_containing_other_split_disks
+    obtain ⟨Y, hY, hYS, hEY⟩ := exists_connected_set_containing_other_split_disks_of_isPLHomeomorphInto
       hcut hf₁ hinv s w e₀ hwe₀ he₀s hJF hJN hJE
       (hfill (u '' (B ∪ R))
         ⟨B ∪ R, u, hJ, hu.mono_of_polyhedron hJ.isPolyhedron hJP, rfl⟩ hJV hJN)

@@ -39,7 +39,7 @@ theorem CutFrame.eq_on_other_edges_of_eq_on_faces_avoiding_edge
   by_cases hv : ({v} : Finset Ea) ∈ 𝒦.complex.faces
   swap
   · obtain ⟨E, hE, hEcard, -, hEd⟩ :=
-      exists_coarse_edge_at_section34_subdivision_vertex hsub hmap w hwv hv e₀ hwe₀
+      exists_coarse_edge_at_subdivision_vertex_of_map_eq hsub hmap w hwv hv e₀ hwe₀
     obtain ⟨T, hT, hET, hTcard⟩ := 𝒦.exists_tetrahedron_superset hKm hE
     have hnot : ¬ T ⊆ E := by
       intro h

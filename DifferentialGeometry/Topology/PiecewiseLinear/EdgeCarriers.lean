@@ -104,7 +104,7 @@ theorem exists_unique_edge_at_coarse_edge
 
 omit [FiniteDimensional ℝ Ea] in
 open Classical in
-theorem exists_other_section34_face_of_edge_subset
+theorem exists_other_simplex_of_edge_subset
     {src srcBd : CutLabelOf 𝒦 𝒦' → Set M}
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (s : SimplexIndex 𝒦 3) {E : Finset Ea}

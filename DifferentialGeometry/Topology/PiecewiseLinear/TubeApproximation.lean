@@ -42,7 +42,7 @@ variable {K : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))}
   {D Dbd : Finset (EuclideanSpace ℝ (Fin 3)) → Set (EuclideanSpace ℝ (Fin 3))}
   {h : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)}
 
-theorem exists_section33HandleFrame (h323 : TubeHandleDecompositionRefinement) (ht : IsTube K N C D Dbd h N') {ε : ℝ}
+theorem exists_isHandleDecompositionOfTube_dist_lt (h323 : TubeHandleDecompositionRefinement) (ht : IsTube K N C D Dbd h N') {ε : ℝ}
     (hsmall : ∀ v ∈ K.vertices, ∀ x ∈ C v, ∀ y ∈ C v, dist (h x) (h y) < ε / 4) :
     ∃ (Ec Eint Ebd : Finset (EuclideanSpace ℝ (Fin 3)) → Set (EuclideanSpace ℝ (Fin 3)))
       (Cpp : EuclideanSpace ℝ (Fin 3) → Set (EuclideanSpace ℝ (Fin 3))),
@@ -95,8 +95,8 @@ theorem pl_graph_embedding_approximation_of_tube_handle_and_local_disk (h323 : T
     (h264 : orientableLoopTheorem) : PLGraphEmbeddingApproximation := by
   intro L hfin hdim hedge hconn hend U hU hLU h hh ε hε
   obtain ⟨T, L', C, D, Dbd, hTfin, hsub, hLT, hT, hDN, hNU, hend', ht, -, hCsmall⟩ :=
-    exists_section33TubeFrame L hdim hedge hend hU hLU hh hε
-  obtain ⟨Ec, Eint, Ebd, Cpp, hd, hCppSmall⟩ := exists_section33HandleFrame h323 ht hCsmall
+    exists_isTube_subdivision_dist_lt L hdim hedge hend hU hLU hh hε
+  obtain ⟨Ec, Eint, Ebd, Cpp, hd, hCppSmall⟩ := exists_isHandleDecompositionOfTube_dist_lt h323 ht hCsmall
   have hconn' : IsConnected L'.space := by
     rw [hsub.space_eq]
     exact hconn
@@ -115,13 +115,13 @@ theorem pl_graph_embedding_approximation_of_tube_handle_and_local_disk (h323 : T
         (∀ e ∈ L'.faces, e.card = 2 → e ≠ e₁ → Disjoint Δ (Ec e)) →
         (Δ ∩ h '' L'.space).Nonempty :=
     fun _ hv₁ _ he₁ hcard _ _ hr hΔ hbd hcenter hmiss =>
-      section33_disk_meets_graph h324 hd hend' hv₁ he₁ hcard hr hΔ hbd hcenter hmiss
-  have h9 := section33_not_isLoopTheoremDisk hd h2 h34 h7 h8
-  have h10 := section33_fundamentalGroup_map_bijective_of_isTube h264 ht h2 h56.2.1 h9
-  have h12 := section33_faceEulerChar_handlePiece hd h2 h34 h56 h10
-  obtain ⟨g, hg, hgA, hgD⟩ := exists_section33BoundaryMatch hd hconn' h2 h34 h56 h12
+      disk_inter_graph_nonempty h324 hd hend' hv₁ he₁ hcard hr hΔ hbd hcenter hmiss
+  have h9 := not_isLoopTheoremDisk hd h2 h34 h7 h8
+  have h10 := fundamentalGroup_map_bijective_of_isTube h264 ht h2 h56.2.1 h9
+  have h12 := faceEulerChar_handlePiece hd h2 h34 h56 h10
+  obtain ⟨g, hg, hgA, hgD⟩ := exists_isPLHomeomorphOn_boundaryMatch hd hconn' h2 h34 h56 h12
   obtain ⟨f, hf, hfN, -, hfv, hfsmall⟩ :=
-    exists_section33Extension h324 hd h2 h34 h56 hg hgA hgD hCppSmall
+    exists_isPLHomeomorphOn_extension h324 hd h2 h34 h56 hg hgA hgD hCppSmall
   refine ⟨T, L', hTfin, hsub, hLT, hT, ?_, hDN, ?_, hNU, f, hf, ?_, ?_⟩
   · rw [← hsub.space_eq]
     exact Filter.mem_of_superset ht.isNeighborhood (derivedNeighborhood_space_subset T L')

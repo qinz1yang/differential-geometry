@@ -75,13 +75,13 @@ theorem CutFrame.clawBall_holes
   have hsymm : ∀ {u v x : Ea}, x ∈ segment ℝ u v → x ∈ segment ℝ v u := fun h => by
     rwa [segment_symm]
   obtain ⟨wa, wa', pa, hwa, hwa', hpae, hpaa, hwae, hwa'e⟩ :=
-    exists_section34VertexIndex_pair_of_mem_edgeIndex ea hea₁
+    exists_vertexIndex_pair_of_mem_edge ea hea₁
   obtain ⟨wb, wb', pb, hwb, hwb', hpbe, hpbb, hwbe, hwb'e⟩ :=
-    exists_section34VertexIndex_pair_of_mem_edgeIndex eb heb₁
+    exists_vertexIndex_pair_of_mem_edge eb heb₁
   obtain ⟨wc, wc', pc, hwc, hwc', hpce, hpcc, hwce, hwc'e⟩ :=
-    exists_section34VertexIndex_pair_of_mem_edgeIndex ec hec₁
+    exists_vertexIndex_pair_of_mem_edge ec hec₁
   obtain ⟨wd, wd', pd, hwd, hwd', hpde, hpdd, hwde, hwd'e⟩ :=
-    exists_section34VertexIndex_pair_of_mem_edgeIndex ed hed₁
+    exists_vertexIndex_pair_of_mem_edge ed hed₁
   have hA := hcut.splitDiskImage_subset_frontier_clawBall hf₁ ht ha hb hc hd hab hac had hbc
     hbd hcd hwa hwa' (Or.inl (left_mem_segment ℝ a b))
     (Or.inr (Or.inl ⟨hsymm (hseg hea₂ hpae), hpaa⟩)) hwae hwa'e hchart (hVce ha hd hea₂)

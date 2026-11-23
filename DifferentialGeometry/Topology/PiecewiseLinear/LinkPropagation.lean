@@ -49,7 +49,7 @@ private theorem section34_incident_edges_share_other_face
       exact hv (by simpa only [ha, hva] using hσ)
     omega
   have hσs := face_subset_of_mem_openSimplex_of_mem_convexHull 𝒦.complex hσ s.2.1 hvσ (hws hvw)
-  obtain ⟨t, hts, hσt⟩ := exists_other_section34_face_of_edge_subset hcut s hσcard hσs
+  obtain ⟨t, hts, hσt⟩ := exists_other_simplex_of_edge_subset hcut s hσcard hσs
   refine ⟨t, hts, fun d hwd => ?_⟩
   obtain ⟨D, hD, hDcard, hdD⟩ := exists_coarse_edge_of_edge hsub hmap d
   have hσD := face_subset_of_mem_openSimplex_of_mem_convexHull 𝒦.complex hσ hD hvσ (hdD (hwd hvw))

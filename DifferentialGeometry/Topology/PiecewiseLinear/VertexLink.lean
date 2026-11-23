@@ -46,7 +46,7 @@ theorem coarse_edges_eq_of_edge (e : EdgeIndex 𝒦 𝒦')
     (by rw [hEcard, hFcard])
 
 omit [FiniteDimensional ℝ Ea] in
-theorem exists_coarse_edge_at_section34_subdivision_vertex
+theorem exists_coarse_edge_at_subdivision_vertex_of_map_eq
     (hsub : IsSubdivision 𝒦'.complex 𝒦.complex)
     (hmap : 𝒦'.map = 𝒦.map) (w : VertexIndex 𝒦 𝒦') {v : Ea}
     (hwv : w.1 = {v}) (hv : {v} ∉ 𝒦.complex.faces)

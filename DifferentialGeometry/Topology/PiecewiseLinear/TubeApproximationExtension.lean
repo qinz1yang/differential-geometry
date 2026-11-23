@@ -43,7 +43,7 @@ variable {K : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))}
   {XK : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))}
   {AK : EuclideanSpace ℝ (Fin 3) → Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))}
 
-theorem exists_section33Extension_image_dualCell_subset (h324 : PseudoCellLocalDisk)
+theorem exists_extension_image_dualCell_subset (h324 : PseudoCellLocalDisk)
     (hd : IsHandleDecompositionOfTube K N C D Dbd h N' Ec Eint Ebd Cpp)
     (h2 : IsPolyhedralTubeNeighborhood K h N' Ec Eint Ebd XK)
     (h34 : HasSinglePolygonTraces K h Ec XK.space)
@@ -334,12 +334,12 @@ theorem pl_tube_approximation_extension_of_tube_handle_and_local_disk (h323 : Tu
   obtain ⟨XK₁, h2₁, h34₁⟩ := exists_hasSinglePolygonTraces hd h2₀
   obtain ⟨XK₂, AK₂, h2₂, h34₂, h56₂⟩ := exists_hasConnectedHandlePieces hd hconn h2₁ h34₁
   obtain ⟨XK, AK, h2, h34, h56, h7⟩ := exists_hasNoHandleLoopTheoremDisk hd h2₂ h34₂ h56₂
-  have h9 := section33_not_isLoopTheoremDisk hd h2 h34 h7
+  have h9 := not_isLoopTheoremDisk hd h2 h34 h7
     fun _ hv₁ _ he₁ hcard _ _ hr' hΔ hbd hcenter hmiss =>
-      section33_disk_meets_graph h324 hd hend hv₁ he₁ hcard hr' hΔ hbd hcenter hmiss
-  have h10 := section33_fundamentalGroup_map_bijective_of_isTube h264 ht h2 h56.2.1 h9
-  have h12 := section33_faceEulerChar_handlePiece hd h2 h34 h56 h10
-  obtain ⟨g, hg, hgA, hgD⟩ := exists_section33BoundaryMatch hd hconn h2 h34 h56 h12
+      disk_inter_graph_nonempty h324 hd hend hv₁ he₁ hcard hr' hΔ hbd hcenter hmiss
+  have h10 := fundamentalGroup_map_bijective_of_isTube h264 ht h2 h56.2.1 h9
+  have h12 := faceEulerChar_handlePiece hd h2 h34 h56 h10
+  obtain ⟨g, hg, hgA, hgD⟩ := exists_isPLHomeomorphOn_boundaryMatch hd hconn h2 h34 h56 h12
   obtain ⟨e₁, he₁, he₁c⟩ := ht.hasEdge
   obtain ⟨v₀, hv₀e⟩ := Finset.card_pos.mp (by omega : 0 < e₁.card)
   have hv₀ : v₀ ∈ K.vertices :=
@@ -350,7 +350,7 @@ theorem pl_tube_approximation_extension_of_tube_handle_and_local_disk (h323 : Tu
   have hle : ∀ v ∈ K.vertices, r w₀ ≤ r v :=
     fun v hv => hmin v (ht.finite_vertices.mem_toFinset.mpr hv)
   obtain ⟨f, hf, hfN, hfC⟩ :=
-    exists_section33Extension_image_dualCell_subset h324 hd h2 h34 h56 hg hgA hgD hδ
+    exists_extension_image_dualCell_subset h324 hd h2 h34 h56 hg hgA hgD hδ
   refine ⟨f, hf, hfN, fun v hv => (hfC v hv).trans (union_subset ?_ ?_)⟩
   · exact (hsub v hv).trans ((Metric.thickening_mono (by linarith [(hr v hv).1]) _).trans
       (hr v hv).2)
@@ -371,7 +371,7 @@ open Classical in
 theorem PLTubeApproximationExtension.toGraphApproximation (h331 : PLTubeApproximationExtension) : PLGraphEmbeddingApproximation := by
   intro L hfin hdim hedge hconn hend U hU hLU h hh ε hε
   obtain ⟨T, L', C, D, Dbd, hTfin, hsub, hLT, hT, hDN, hNU, hend', ht, -, hCsmall⟩ :=
-    exists_section33TubeFrame L hdim hedge hend hU hLU hh hε
+    exists_isTube_subdivision_dist_lt L hdim hedge hend hU hLU hh hε
   have hconn' : IsConnected L'.space := by
     rw [hsub.space_eq]
     exact hconn

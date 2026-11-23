@@ -112,7 +112,7 @@ theorem FaceDiskFamily.exists_faceRuns_of_tetra
       (iUnion₂_subset fun w _ => subset_iUnion V w)
   have hst : ∀ {s : SimplexIndex 𝒦 3}, (s.1 : Set Ea) ⊆ t →
       ∀ w : VertexIndex 𝒦 𝒦', Incident w.1 s.1 → V w ⊆ B₁ ∪ B₂ :=
-    fun hs w hw => section34VertexBallImage_subset_clawBall_union hmap ht htabcd
+    fun hs w hw => vertexBallImage_subset_clawBall_union_of_map_eq hmap ht htabcd
       (hw.trans (convexHull_min (hs.trans (subset_convexHull ℝ _)) (convex_convexHull ℝ _)))
   have hsubt : ∀ {s : Finset Ea} {x y z : Ea}, s = {x, y, z} → x ∈ t → y ∈ t → z ∈ t →
       (s : Set Ea) ⊆ t := by
@@ -124,13 +124,13 @@ theorem FaceDiskFamily.exists_faceRuns_of_tetra
     · exact hy
     · exact hz
   obtain ⟨wa, wa', pa, hwa, -, hpae, hpaa, -, -⟩ :=
-    exists_section34VertexIndex_pair_of_mem_edgeIndex ea hea₁
+    exists_vertexIndex_pair_of_mem_edge ea hea₁
   obtain ⟨wb, wb', pb, hwb, -, hpbe, hpbb, -, -⟩ :=
-    exists_section34VertexIndex_pair_of_mem_edgeIndex eb heb₁
+    exists_vertexIndex_pair_of_mem_edge eb heb₁
   obtain ⟨wc, wc', pc, hwc, -, hpce, hpcc, -, -⟩ :=
-    exists_section34VertexIndex_pair_of_mem_edgeIndex ec hec₁
+    exists_vertexIndex_pair_of_mem_edge ec hec₁
   obtain ⟨wd, wd', pd, hwd, -, hpde, hpdd, -, -⟩ :=
-    exists_section34VertexIndex_pair_of_mem_edgeIndex ed hed₁
+    exists_vertexIndex_pair_of_mem_edge ed hed₁
   have hVa : V wa ⊆ B₁ := fun z hz =>
     mem_iUnion₂.mpr ⟨wa, ⟨a, hwa, Or.inl (left_mem_segment ℝ a b)⟩, hz⟩
   have hVb : V wb ⊆ B₁ := fun z hz =>
