@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.LocalPropagation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.LocalPropagation.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
 public import DifferentialGeometry.Geometry.Comparison.ScalarGradientBallBound
 
 @[expose] public section

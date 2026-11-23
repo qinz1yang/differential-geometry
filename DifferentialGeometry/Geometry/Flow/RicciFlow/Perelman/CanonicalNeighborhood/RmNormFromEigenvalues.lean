@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.LocalPropagation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.LocalPropagation.Defs
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.SectionalScalarBounds
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.TensorNorm
 public import DifferentialGeometry.Geometry.Metric.Family.DimensionThree

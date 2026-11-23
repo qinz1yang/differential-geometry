@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.LocalPropagation.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PinchingDatum
 public import DifferentialGeometry.Geometry.Metric.GradientBallBound
@@ -43,14 +44,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ 
 variable [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M]
 variable {D : RealTimeInterval}
 
-def GoodPointBoundsOn (S : SolutionOn (I := I) (M := M) D) (eps kappa CStar : Real) : Prop :=
-  ∀ (x : M) (t : Real), IsGoodPoint.{u, uE, uH} (I := I) eps kappa S x t →
-    (∀ v : TangentSpace I x,
-        |scalarDifferential (I := I) S t x v| ≤
-          2 * CStar * (S.scalar t x * Real.sqrt (S.scalar t x)) *
-            Real.sqrt ((S.base.metric t).inner x v v)) ∧
-      |deriv (fun tau : Real => S.scalar tau x) t| ≤ CStar * S.scalar t x ^ 2
-
 theorem goodPointBoundsOn_of_goodPointDerivativeBounds
     {kappa epsStar CStar : Real}
     (h : ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -67,8 +60,6 @@ theorem goodPointBoundsOn_of_goodPointDerivativeBounds
     (hle : eps ≤ epsStar) :
     GoodPointBoundsOn.{u, uE, uH} (I := I) S eps kappa CStar :=
   fun x t hgood => h M S x t eps heps hle hgood
-
-def localPropagationRadius (CStar : Real) : Real := 1 / (20 * (CStar + 1))
 
 private theorem localPropagationRadius_eq (CStar : Real) :
     localPropagationRadius CStar =
@@ -375,28 +366,6 @@ theorem neg_six_mul_phi_zero_le_scalar
     linarith
   · have hzero := hPhi.pos 0
     linarith
-
-def RmNormLeOfCurvatureOperatorBounds (I : ModelWithCorners Real E H) : Prop :=
-  ∃ C : Real, 0 ≤ C ∧
-    ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-      [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M]
-      {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M)
-      (basis : Module.Basis (Fin 3) Real (TangentSpace I x)),
-      OrthonormalBasisAt (I := I) (S.base.metric t) x basis →
-      ∀ a : Real,
-        (∀ i : Fin 3, |orderedSectionalCurvaturesAt (I := I) x basis
-            ⟨S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-              (I := I) (S.base.metric t) x⟩ i| ≤ a) →
-          Real.sqrt (FlowMetricBall.rmNormSq (I := I) S t x) ≤ C * a
-
-def RmNormBoundOn (S : SolutionOn (I := I) (M := M) D) (C3 : Real) : Prop :=
-  ∀ (t : Real) (x : M) (basis : Module.Basis (Fin 3) Real (TangentSpace I x)),
-    OrthonormalBasisAt (I := I) (S.base.metric t) x basis →
-    ∀ a : Real,
-      (∀ i : Fin 3, |orderedSectionalCurvaturesAt (I := I) x basis
-          ⟨S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-            (I := I) (S.base.metric t) x⟩ i| ≤ a) →
-        Real.sqrt (FlowMetricBall.rmNormSq (I := I) S t x) ≤ C3 * a
 
 omit [SigmaCompactSpace M] in
 theorem sqrt_rmNormSq_le_of_scalar_le
