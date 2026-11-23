@@ -2211,7 +2211,6 @@ public import DifferentialGeometry.Analysis.Integration.Convolution.Estimates
 public import DifferentialGeometry.Analysis.Integration.Convolution.Holder
 public import DifferentialGeometry.Analysis.Integration.Convolution.IteratedDerivative
 public import DifferentialGeometry.Analysis.Integration.Convolution.Laplacian
-public import DifferentialGeometry.Analysis.Integration.Convolution.Lipschitz
 public import DifferentialGeometry.Analysis.Integration.Convolution.Range
 public import DifferentialGeometry.Analysis.Integration.Convolution.SecondDifference
 public import DifferentialGeometry.Analysis.Integration.CurveConcatenation
