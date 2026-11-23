@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Comparison.Variation.EndpointAccelerationSum
+public import Mathlib.Algebra.BigOperators.Fin
+public import DifferentialGeometry.Geometry.Comparison.Variation.EndpointAccelerationChain
 public import DifferentialGeometry.Geometry.Comparison.Variation.Field.PrescribedEndpoints
 public import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross

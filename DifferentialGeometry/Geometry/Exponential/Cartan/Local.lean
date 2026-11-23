@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Constru
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Frame
 public import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
-public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.CoordinateTransfer
+public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Coordinates
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Velocity
 public import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic

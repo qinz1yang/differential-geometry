@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.Gronwall
-public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.BoundaryValue
+public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.PairPositivity
 public import DifferentialGeometry.Geometry.Comparison.Volume.Radial.Gronwall
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Radial.Frame
 public import DifferentialGeometry.Geometry.Exponential.Smoothness.Framed

@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Analysis.ODE.Uniqueness
-public import DifferentialGeometry.Geometry.Comparison.Variation.ExponentialTail
+public import DifferentialGeometry.Geometry.Comparison.Variation.EndpointParallel
+public import DifferentialGeometry.Geometry.Comparison.Variation.ExponentialEndpoint
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.Family
 
 @[expose] public section

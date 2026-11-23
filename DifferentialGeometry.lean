@@ -8640,14 +8640,12 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.CurveEnergy
 public import DifferentialGeometry.Geometry.Comparison.Variation.CutLocus
 public import DifferentialGeometry.Geometry.Comparison.Variation.EndpointAccelerationChain
 public import DifferentialGeometry.Geometry.Comparison.Variation.EndpointAccelerationGerm
-public import DifferentialGeometry.Geometry.Comparison.Variation.EndpointAccelerationSum
 public import DifferentialGeometry.Geometry.Comparison.Variation.EndpointGerms
 public import DifferentialGeometry.Geometry.Comparison.Variation.EndpointHessian
 public import DifferentialGeometry.Geometry.Comparison.Variation.EndpointInterpolation
 public import DifferentialGeometry.Geometry.Comparison.Variation.EndpointParallel
 public import DifferentialGeometry.Geometry.Comparison.Variation.EndpointShape
 public import DifferentialGeometry.Geometry.Comparison.Variation.ExponentialEndpoint
-public import DifferentialGeometry.Geometry.Comparison.Variation.ExponentialTail
 public import DifferentialGeometry.Geometry.Comparison.Variation.Field.ChartConstruction
 public import DifferentialGeometry.Geometry.Comparison.Variation.Field.FiniteJointFrames
 public import DifferentialGeometry.Geometry.Comparison.Variation.Field.FiniteJointRealization
@@ -8665,8 +8663,6 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.GeodesicVariati
 public import DifferentialGeometry.Geometry.Comparison.Variation.IndexFormFrame
 public import DifferentialGeometry.Geometry.Comparison.Variation.IntervalNormBounds
 public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Basic
-public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.BoundaryValue
-public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.CoordinateTransfer
 public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Coordinates
 public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Defs
 public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
@@ -8686,7 +8682,6 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.NoConjugatePoin
 public import DifferentialGeometry.Geometry.Comparison.Variation.NoConjugatePoints.MinimizingSegment
 public import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.Basic
 public import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.IndexForm
-public import DifferentialGeometry.Geometry.Comparison.Variation.PositiveExponential
 public import DifferentialGeometry.Geometry.Comparison.Variation.RadialEndpoint
 public import DifferentialGeometry.Geometry.Comparison.Variation.RadialIndex
 public import DifferentialGeometry.Geometry.Comparison.Variation.RicciIntegral

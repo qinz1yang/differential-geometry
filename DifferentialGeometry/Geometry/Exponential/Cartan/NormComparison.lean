@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
-public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.CoordinateTransfer
+public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Coordinates
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Frame
 public import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 public import DifferentialGeometry.Geometry.Exponential.Variation.Jacobi

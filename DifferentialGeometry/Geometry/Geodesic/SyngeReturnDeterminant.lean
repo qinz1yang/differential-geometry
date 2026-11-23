@@ -1,6 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Comparison.Variation.PositiveExponential
+public import DifferentialGeometry.Geometry.Comparison.Variation.LocalSecondVariation
+public import DifferentialGeometry.Geometry.Comparison.Variation.TwistedExponential
+public import DifferentialGeometry.Geometry.Curvature.PositiveSectional
 public import DifferentialGeometry.Geometry.Geodesic.MinimalTwistedGeodesic
 public import DifferentialGeometry.Geometry.Geodesic.NormalReturnMap
 import all Mathlib.Algebra.Group.Basic
