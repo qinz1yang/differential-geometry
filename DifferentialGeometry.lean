@@ -15696,7 +15696,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Term
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.TerminalCutoffScale
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.TerminalRegionSublevel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.UniformDebitSurgeryStepOfFactory
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.UniformDebitSurgeryStepOfFineCutNeckSupply
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.UniformDebitSurgeryStepOfFineCutNeckSupplyStrong
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Cutoff.UniformDebit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Estimates.ShortTimeCurvatureBound
