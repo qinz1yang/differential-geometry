@@ -12341,7 +12341,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.Prep
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.OwnThresholdDerivatives
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.PhysicalRequestsPort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.QualityExistence
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.QualitySurgeryPort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.QueryReserve
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.RawCapsPort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.RecursionPort
