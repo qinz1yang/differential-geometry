@@ -38,21 +38,17 @@ private theorem arcRecover_smooth (t : Set.Icc (0 : ℝ) 1) :
       modelPlaneComplex.toContinuousLinearEquiv.contDiff.contDiffAt
   exact ((contDiffAt_const.sub (harg.div_const _)).div_const _).contMDiffAt
 
-private theorem arcAmbient_smooth : ContMDiff (𝓡∂ 1) (𝓡 2) ∞
-    (fun t : Set.Icc (0 : ℝ) 1 => (loopBallArcBase t).val) :=
-  (ContMDiff.subtypeVal_comp_iff loopCircleBase _).mpr loopBallArcBase_smooth
-
 private theorem arcAmbient_embedding : IsSmoothEmbedding (𝓡∂ 1) (𝓡 2) ∞
     (fun t : Set.Icc (0 : ℝ) 1 => (loopBallArcBase t).val) := by
   have hinj : Injective (fun t : Set.Icc (0 : ℝ) 1 => (loopBallArcBase t).val) :=
     fun _ _ he => loopBallArcBase_injective (Subtype.ext he)
   refine DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_Icc_of_injective_of_injective_mfderiv
-    arcAmbient_smooth hinj ?_
+    ((ContMDiff.subtypeVal_comp_iff loopCircleBase _).mpr loopBallArcBase_smooth) hinj ?_
   intro t
   have hleft : arcRecover ∘ (fun t : Set.Icc (0 : ℝ) 1 => (loopBallArcBase t).val) =
       (Subtype.val : Set.Icc (0 : ℝ) 1 → ℝ) := funext arcRecover_left
   refine DifferentialGeometry.Topology.Manifold.mfderiv_injective_of_comp_eq_of_injective
-    (arcAmbient_smooth.mdifferentiableAt (by simp))
+    (((ContMDiff.subtypeVal_comp_iff loopCircleBase _).mpr loopBallArcBase_smooth).mdifferentiableAt (by simp))
     ((arcRecover_smooth t).mdifferentiableAt (by simp))
     (Filter.EventuallyEq.of_eq hleft) ?_
   exact ((isImmersionOfComplement_subtypeVal_Icc
@@ -63,10 +59,6 @@ private def arcRetarget : PartialDiffeomorph (𝓡 2) (𝓡 2)
     (EuclideanSpace ℝ (Fin 2)) loopCircleBase ∞ :=
   (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
     loopCircleBase loopCircleBase_nonempty).symm
-
-private theorem arcRetarget_source : arcRetarget.source = loopCircleBase :=
-  TopologicalSpace.Opens.openPartialHomeomorphSubtypeCoe_target
-    loopCircleBase loopCircleBase_nonempty
 
 private theorem arcRetarget_apply (z : loopCircleBase) : arcRetarget z.val = z := by
   let φ : PartialDiffeomorph (𝓡 2) (𝓡 2) loopCircleBase
@@ -82,7 +74,9 @@ theorem loopBallArcBase_embedding : IsSmoothEmbedding (𝓡∂ 1) (𝓡 2) ∞ l
   have hs : range (fun t : Set.Icc (0 : ℝ) 1 => (loopBallArcBase t).val) ⊆
       arcRetarget.source := by
     rintro z ⟨t, rfl⟩
-    rw [arcRetarget_source]
+    change (fun t : Set.Icc (0 : ℝ) 1 => (loopBallArcBase t).val) t ∈
+      (TopologicalSpace.Opens.openPartialHomeomorphSubtypeCoe loopCircleBase loopCircleBase_nonempty).target
+    rw [TopologicalSpace.Opens.openPartialHomeomorphSubtypeCoe_target]
     exact (loopBallArcBase t).property
   have he := DifferentialGeometry.Topology.isSmoothEmbedding_comp_partialDiffeomorph
     arcRetarget arcAmbient_embedding hs
