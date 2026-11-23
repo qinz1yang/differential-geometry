@@ -35,18 +35,6 @@ omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space 
     tensorPartialEval (I := I) (M := M) r s T w b =
       (show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from T b) (w b) := rfl
 
-noncomputable def tensorRSEvalAtCLM (r s : ℕ) (D_α : Tensor0SModel r ℝ E) :
-    TensorRSModel r s ℝ E →L[ℝ] Tensor0SModel s ℝ E :=
-  ContinuousLinearMap.apply ℝ (Tensor0SModel s ℝ E) D_α
-
-omit [CompleteSpace E] in
-@[simp] lemma tensorRSEvalAtCLM_apply (r s : ℕ) (D_α : Tensor0SModel r ℝ E)
-    (D : TensorRSModel r s ℝ E) :
-    tensorRSEvalAtCLM (E := E) r s D_α D = D D_α := by
-  classical
-  unfold tensorRSEvalAtCLM
-  rfl
-
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem tensorRSChartE_section_repr_apply_model (r s : ℕ) (α : M)
     (T : Π b : M, TensorRSSpace r s I b) {b : M}
@@ -185,7 +173,7 @@ theorem tensorPartialEval_chartPullback_eventually_eq_evalAt_chartPullback
           (chartTensor0SParallelExtend (I := I) r α b α_input)) ∘
         (extChartAt I α).symm) =ᶠ[𝓝 (extChartAt I α b)]
       (fun y : E =>
-        tensorRSEvalAtCLM (E := E) r s
+        ContinuousLinearMap.apply ℝ (Tensor0SModel s ℝ E)
             ((trivializationAt (Tensor0SModel r ℝ E)
               (fun z : M => Tensor0SSpace r I z) α).continuousLinearMapAt ℝ b α_input)
           ((tensorRSChartESectionRepr (I := I) r s α T ∘ (extChartAt I α).symm) y)) := by
@@ -205,7 +193,7 @@ theorem tensorPartialEval_chartPullback_eventually_eq_evalAt_chartPullback
   filter_upwards [Filter.inter_mem hU_int hBase_pre] with y hy
   obtain ⟨_, hyBase⟩ := hy
   rw [Function.comp_apply, Function.comp_apply]
-  rw [tensorRSEvalAtCLM_apply]
+  rw [ContinuousLinearMap.apply_apply]
   exact tensor0SChartE_section_repr_tensorPartialEval_eq_tensorRS_repr_apply
     (I := I) r s α T (b := b) α_input (b' := φ.symm y) hyBase
 
@@ -225,7 +213,7 @@ theorem fderiv_tensorPartialEval_chartPullback_eq_comp_evalAt
               (chartTensor0SParallelExtend (I := I) r α b α_input)) ∘
           (extChartAt I α).symm)
         (extChartAt I α b) =
-      (tensorRSEvalAtCLM (E := E) r s
+      (ContinuousLinearMap.apply ℝ (Tensor0SModel s ℝ E)
             ((trivializationAt (Tensor0SModel r ℝ E)
               (fun z : M => Tensor0SSpace r I z) α).continuousLinearMapAt ℝ b α_input)).comp
         (fderiv ℝ
@@ -236,7 +224,7 @@ theorem fderiv_tensorPartialEval_chartPullback_eq_comp_evalAt
   have heq := tensorPartialEval_chartPullback_eventually_eq_evalAt_chartPullback
     (I := I) (M := M) r s α T (b := b) α_input hb_source hb_target hb_base
   rw [Filter.EventuallyEq.fderiv_eq heq]
-  exact (((tensorRSEvalAtCLM (E := E) r s
+  exact (((ContinuousLinearMap.apply ℝ (Tensor0SModel s ℝ E)
       ((trivializationAt (Tensor0SModel r ℝ E)
         (fun z : M => Tensor0SSpace r I z) α).continuousLinearMapAt ℝ b α_input)).hasFDerivAt
       (x := (tensorRSChartESectionRepr (I := I) r s α T ∘
@@ -319,7 +307,7 @@ theorem tensorRSIntrinsicChartCLM_factor
                 (chartTensor0SParallelExtend (I := I) r α b α_input)) ∘
             (extChartAt I α).symm)
           (extChartAt I α b) w_E =
-        tensorRSEvalAtCLM (E := E) r s D_α
+        ContinuousLinearMap.apply ℝ (Tensor0SModel s ℝ E) D_α
           (fderiv ℝ
             (tensorRSChartESectionRepr (I := I) r s α T ∘
               (extChartAt I α).symm)
@@ -328,7 +316,7 @@ theorem tensorRSIntrinsicChartCLM_factor
     rw [hDα_def]
     simpa only [ContinuousLinearMap.comp_apply] using this
   rw [hfderiv_at_wE]
-  rw [tensorRSEvalAtCLM_apply]
+  rw [ContinuousLinearMap.apply_apply]
 
 end Connection
 end Geometry
