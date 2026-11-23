@@ -17784,7 +17784,6 @@ public import DifferentialGeometry.Geometry.Manifold.MFDeriv.Slice
 public import DifferentialGeometry.Geometry.Manifold.MFDeriv.Subtype
 public import DifferentialGeometry.Geometry.Manifold.MFDeriv.Sum
 public import DifferentialGeometry.Geometry.Manifold.Orientation.OrientedChart
-public import DifferentialGeometry.Geometry.Manifold.OrientedThreeStage.ComponentSimplyConnected
 public import DifferentialGeometry.Geometry.Manifold.OrientedThreeStage.Components
 public import DifferentialGeometry.Geometry.Manifold.PartialDiffeomorphBijective
 public import DifferentialGeometry.Geometry.Manifold.SliceInverseFunction
@@ -27700,6 +27699,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.CutCapUncutComponentRe
 public import DifferentialGeometry.Topology.ThreeManifold.CutCapWithoutCuts
 public import DifferentialGeometry.Topology.ThreeManifold.CylindricalCoreCapping
 public import DifferentialGeometry.Topology.ThreeManifold.DisjointUnionInitialRealization
+public import DifferentialGeometry.Topology.ThreeManifold.EventData
 public import DifferentialGeometry.Topology.ThreeManifold.EventData.Defs
 public import DifferentialGeometry.Topology.ThreeManifold.FiniteSphereFrontier
 public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassDisconnectedObstruction
@@ -29206,7 +29206,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.PresentationSplice
 public import DifferentialGeometry.Topology.ThreeManifold.PrimeCovering
 public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.CutCapExistence
 public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Irreducible
-public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.IrreducibleCovering
+public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.IrreducibleCoveringCriterion
 public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.NonpositiveIrreducible
 public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.PrimeOfIrreducible
 public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Rank
