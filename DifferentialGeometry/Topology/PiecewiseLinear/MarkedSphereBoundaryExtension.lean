@@ -7,7 +7,8 @@ module
 
 public import Mathlib.Topology.LocallyFinite
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallComplement
-public import DifferentialGeometry.Topology.PiecewiseLinear.BallMarkedExtension
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallStarring
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLBoundaryBallTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.HoledSphereExtension
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLPiece
 

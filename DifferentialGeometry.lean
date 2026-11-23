@@ -23544,7 +23544,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BallInteriorContract
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallIntersectionBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallIntersectionDensity
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallLocalSide
-public import DifferentialGeometry.Topology.PiecewiseLinear.BallMarkedExtension
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallPLHomeomorphApproximation
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallPair
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallPairArc
@@ -23591,7 +23590,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryAnnulusEmbed
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryArcRibbon
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryBall
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryBallReplacement
-public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryBallTransport
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryBranchCrossing
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryCarrierCompatibility
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryCollarInward
@@ -24845,6 +24843,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLArcTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLBall
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLBoundaryBallTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLBoundaryTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCell.SphereComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellBoundaryComplement

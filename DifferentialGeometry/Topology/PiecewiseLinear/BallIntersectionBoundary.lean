@@ -5,7 +5,9 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryBallTransport
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryBall
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryMonotonicity
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLBoundaryBallTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexBallGluing
 
 @[expose] public section

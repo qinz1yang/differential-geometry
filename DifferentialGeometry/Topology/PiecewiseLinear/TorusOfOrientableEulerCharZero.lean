@@ -6,7 +6,8 @@ Authors: DifferentialGeometry contributors
 module
 
 public import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
-public import DifferentialGeometry.Topology.PiecewiseLinear.BallMarkedExtension
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallStarring
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLBoundaryBallTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeBaseFlat
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalProduct
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceAnnulusComplement
