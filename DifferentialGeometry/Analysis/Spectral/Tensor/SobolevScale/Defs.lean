@@ -886,16 +886,6 @@ omit [NeZero (Module.finrank ℝ E)] in
       TensorHs.toL2FunOfCompact (I := I) (M := M) h_compact hσ T := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem tensorHsToL2_opNorm_le_one {g : SmoothRiemannianMetric I M}
-    {r s : ℕ}
-    {h_compact : IsCompactOperator (tensorResolventL2
-      (I := I) (M := M) g r s)} {σ : ℝ}
-    (hσ : 0 ≤ σ) :
-    ‖tensorHsToL2 (I := I) (M := M) (g := g) (r := r) (s := s)
-        h_compact hσ‖ ≤ 1 :=
-  LinearMap.mkContinuous_norm_le _ zero_le_one _
-
-omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorHsToL2_tensorL2Coeff
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
     {h_compact : IsCompactOperator (tensorResolventL2
