@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Topology.Algebra.Order.Field
-public import Mathlib.Topology.Instances.ENNReal.Lemmas
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.HalfLine
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardSliceSequence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RegularPoleRescalings

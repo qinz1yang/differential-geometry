@@ -1,9 +1,7 @@
 module
 
-public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.WithinTower
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.ClosedRegularity
-public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.GroupWithZero.Defs

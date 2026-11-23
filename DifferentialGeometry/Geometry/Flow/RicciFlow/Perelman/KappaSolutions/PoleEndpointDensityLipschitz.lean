@@ -1,7 +1,5 @@
 module
 
-public import Mathlib.Analysis.Calculus.ContDiff.RCLike
-public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointTimeChartRegularity
 
 @[expose] public section

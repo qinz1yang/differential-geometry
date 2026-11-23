@@ -1,8 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Comparison.Noncollapse.Pointed
 public import DifferentialGeometry.Geometry.Curvature.PointedRicciConvergence
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.NormalizedKLimGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.NormalizedKLimMetricControl
 
 @[expose] public section

@@ -1,7 +1,5 @@
 module
 
-public import Mathlib.Topology.Order.Compact
-public import Mathlib.Topology.Order.Real
 public import DifferentialGeometry.Topology.Compactness.ProductInterval
 public import DifferentialGeometry.Analysis.Calculus.Compactness.ExhaustionArzelaAscoli
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointReducedLengthEquicontinuity

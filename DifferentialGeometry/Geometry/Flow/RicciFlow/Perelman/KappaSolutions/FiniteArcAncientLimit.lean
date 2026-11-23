@@ -3,8 +3,6 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Restriction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.HighCurvatureSequence
 public import DifferentialGeometry.Analysis.Asymptotics.EventualBounds
-public import DifferentialGeometry.Analysis.Order.DiagonalSubsequence
-public import Mathlib.Order.WellFounded
 
 @[expose] public section
 
