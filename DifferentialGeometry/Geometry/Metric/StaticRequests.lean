@@ -22,10 +22,6 @@ theorem closedModelBall_eq (D : ℝ) :
   ext x
   simp only [closedModelBall, mem_ofPred_eq, Geometry.Neck.StandardCap.distance_zero, Metric.mem_closedBall, dist_zero_right]
 
-theorem isCompact_closedModelBall (D : ℝ) : IsCompact (closedModelBall D) := by
-  rw [closedModelBall_eq]
-  exact isCompact_closedBall _ _
-
 structure StaticRequest where
   radius : ℝ
   order : ℕ
