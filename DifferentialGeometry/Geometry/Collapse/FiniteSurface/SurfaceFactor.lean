@@ -108,6 +108,23 @@ theorem surfaceFactor_of_finite_limit [ProperSpace N] [ConnectedSpace N] [Compac
       (finiteMetricReindex_enorm K hK G) hsec' hD e
   exact ⟨hc, hconn, hdiam, hZm, hnn, hΨ⟩
 
+theorem surfaceFactor_diam_le [ProperSpace N] [ConnectedSpace N] [CompactSpace W]
+    (K : ℕ) (hK : 4 ≤ K)
+    (G : ContMDiffRiemannianMetric 𝓘(ℝ, E3) ((K - 1 : ℕ) : ℕ∞ω) E3
+      (TangentSpace 𝓘(ℝ, E3) : N → Type _))
+    (hRiem : letI : RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, E3) x) :=
+        ⟨G.toRiemannianMetric⟩
+      IsRiemannianManifold 𝓘(ℝ, E3) N)
+    (hsec : ∀ (x : N) (v w : TangentSpace 𝓘(ℝ, E3) x), 0 ≤ G.sectionalCurvature x v w)
+    {D : ℝ} (hD : ∀ a b : W, dist a b ≤ D) (e : N ≃ᵢ WithLp 2 (ℝ × W)) :
+    Nonempty {x : N // (e x).fst = 0} ∧ IsCompact (univ : Set {x : N // (e x).fst = 0}) ∧
+      Metric.diam (univ : Set {x : N // (e x).fst = 0}) ≤ D := by
+  let _ : RiemannianBundle (fun x : N => TangentSpace 𝓘(ℝ, E3) x) := ⟨G.toRiemannianMetric⟩
+  obtain ⟨hc, hconn, hdiam, -⟩ := surfaceFactor_of_finite_limit K hK G hRiem hsec hD e
+  obtain ⟨z⟩ := hconn.toNonempty
+  have hD0 : 0 ≤ D := (dist_self z ▸ hdiam z z)
+  exact ⟨⟨z⟩, isCompact_univ, Metric.diam_le_of_forall_dist_le hD0 fun a _ b _ => hdiam a b⟩
+
 end FiniteLimit
 
 end DifferentialGeometry.Geometry.Collapse
