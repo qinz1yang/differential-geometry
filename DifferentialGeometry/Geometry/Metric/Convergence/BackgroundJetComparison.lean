@@ -64,9 +64,6 @@ theorem two_le_backgroundJetBudget : (2 : ℝ) ≤ backgroundJetBudget E' order 
 theorem backgroundJetBudget_pos : 0 < backgroundJetBudget E' order :=
   lt_of_lt_of_le (by norm_num) (two_le_backgroundJetBudget E' order)
 
-theorem backgroundJetSmallness_le_quarter : backgroundJetSmallness E' order ≤ 1 / 4 :=
-  min_le_left _ _
-
 theorem backgroundJetSmallness_le_inv :
     backgroundJetSmallness E' order ≤ (backgroundJetBudget E' order)⁻¹ :=
   min_le_right _ _
@@ -159,7 +156,7 @@ theorem tensor02CovDerivNormWith_le_of_metric_close
   have hCc0 : (0 : ℝ) ≤ metricCovariantDerivativeComparisonConstant (E := E') 2 order :=
     metric_covariant_derivative_comparison_constant_nonneg (E := E') 2 order
   have hord0 : (0 : ℝ) ≤ (order : ℝ) := Nat.cast_nonneg order
-  have hα4 : α ≤ 1 / 4 := le_trans hα' (backgroundJetSmallness_le_quarter E' order)
+  have hα4 : α ≤ 1 / 4 := le_trans hα' (min_le_left _ _)
   have hbud2 : (2 : ℝ) ≤ backgroundJetBudget E' order := two_le_backgroundJetBudget E' order
   have hbud0 : 0 < backgroundJetBudget E' order := backgroundJetBudget_pos E' order
   set ε₂ : ℝ := backgroundJetBudget E' order * α with hε₂def

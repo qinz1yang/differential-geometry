@@ -68,7 +68,7 @@ theorem curvDerivNormSq_zero_le_of_local_flow_limit
       curvDerivNormSq_zero_eq_normSq0S_metricRm04At] at h1
     exact h1
   rw [curvDerivNormSq_zero_eq_normSq0S_metricRm04At]
-  exact (hconvU {z} hKs 2).normSq_metricRm04At_le hKs (mem_singleton z)
+  exact le_of_tendsto ((hconvU {z} hKs 2).tendsto_normSq_metricRm04At hKs (mem_singleton z))
     (Eventually.of_forall hterm)
 
 end FILL910

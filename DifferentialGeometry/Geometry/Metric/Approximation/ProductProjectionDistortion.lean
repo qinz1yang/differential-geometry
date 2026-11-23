@@ -98,10 +98,6 @@ theorem exists_halfplane_projection {a : {v : EuclideanSpace ℝ (Fin 2) // 0 �
   rw [abs_le]
   constructor <;> linarith
 
-theorem dist_le_of_diam_le (hb : Bornology.IsBounded (Set.univ : Set Z))
-    (hdiam : Metric.diam (Set.univ : Set Z) ≤ D) (z₁ z₂ : Z) : dist z₁ z₂ ≤ D :=
-  le_trans (Metric.dist_le_diam_of_mem hb (Set.mem_univ _) (Set.mem_univ _)) hdiam
-
 end Shapes
 
 end DifferentialGeometry.MetricGeometry

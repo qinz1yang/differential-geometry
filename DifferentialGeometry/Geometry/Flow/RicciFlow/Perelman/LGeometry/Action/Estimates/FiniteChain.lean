@@ -56,7 +56,8 @@ theorem sum_lRegularizedAction_ge_of_curve_chain_separation
     (hsep : ENNReal.ofReal r ≤ riemannianEDistOf g (β 0 (t 0)) (β (n - 1) (t n))) :
     μ * r ^ 2 / (2 * (t n - t 0)) - (2 * B / 3) * (t n ^ 3 - t 0 ^ 3) ≤
       ∑ k ∈ Finset.range n, lRegularizedAction S T (β k) (t k) (t (k + 1)) := by
-  have hfinite := riemannianEDistOf_ne_top_of_curve_chain g n t β ht hβ hnode
+  have hfinite := ne_top_of_le_ne_top ENNReal.ofReal_ne_top
+    (riemannianEDistOf_le_sqrt_sum_curveEnergy g n t β ht hβ hnode)
   have hreal : r ≤ (riemannianEDistOf g (β 0 (t 0)) (β (n - 1) (t n))).toReal :=
     (ENNReal.ofReal_le_iff_le_toReal hfinite).mp hsep
   have hdistance := riemannianEDistOf_toReal_sq_le_sum_curveEnergy g n t β ht hβ hnode

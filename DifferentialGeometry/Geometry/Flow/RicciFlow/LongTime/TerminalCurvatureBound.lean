@@ -65,7 +65,7 @@ theorem terminal_rmNormSq_le {P : OrientedThreeStage.{u}} {a s : ℝ}
     rw [Set.mem_singleton_iff] at hy
     subst hy
     exact (hτb k j hj).le
-  refine hconv.normSq_metricRm04At_le hK (Set.mem_singleton x) ?_
+  refine le_of_tendsto (hconv.tendsto_normSq_metricRm04At hK (Set.mem_singleton x)) ?_
   filter_upwards with k
   rw [Geometry.Neck.rmNormSq_restrictOpen]
   exact hb _ (hτ k)

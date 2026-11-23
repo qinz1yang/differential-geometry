@@ -84,14 +84,6 @@ theorem MetricCPConvergenceOn.tendsto_normSq_metricRm04At
       fin_cases j <;> rfl
     simpa only [metricRm04StandardAt_apply, hv] using h
 
-theorem MetricCPConvergenceOn.normSq_metricRm04At_le
-    {G : ℕ → SmoothRiemannianMetric I M} {g R : SmoothRiemannianMetric I M}
-    {K : Set M} (hconv : MetricCPConvergenceOn K 2 G g R) (hK : IsCompact K)
-    {x : M} (hx : x ∈ K) {C : ℝ}
-    (hbound : ∀ᶠ n in atTop, normSq0S (G n) x 4 (metricRm04At (G n) x) ≤ C) :
-    normSq0S g x 4 (metricRm04At g x) ≤ C :=
-  le_of_tendsto (hconv.tendsto_normSq_metricRm04At hK hx) hbound
-
 theorem MetricCPConvergenceOn.tendsto_curvDerivNorm_zero
     {G : ℕ → SmoothRiemannianMetric I M} {g R : SmoothRiemannianMetric I M}
     {K : Set M} (hconv : MetricCPConvergenceOn K 2 G g R) (hK : IsCompact K)

@@ -74,16 +74,6 @@ theorem riemannianEDistOf_le_sqrt_sum_curveEnergy
   exact (riemannianEDistOf_le_sum_curve_energy_sqrt g n t β ht hβ hnode).trans
     (ENNReal.ofReal_le_ofReal hcauchy)
 
-theorem riemannianEDistOf_ne_top_of_curve_chain
-    (g : SmoothRiemannianMetric I M) (n : ℕ)
-    (t : ℕ → ℝ) (β : ℕ → ℝ → M)
-    (ht : ∀ k < n, t k ≤ t (k + 1))
-    (hβ : ∀ k < n, ContMDiffOn 𝓘(ℝ, ℝ) I 1 (β k) (Icc (t k) (t (k + 1))))
-    (hnode : ∀ k, k + 1 < n → β k (t (k + 1)) = β (k + 1) (t (k + 1))) :
-    riemannianEDistOf g (β 0 (t 0)) (β (n - 1) (t n)) ≠ ⊤ :=
-  ne_top_of_le_ne_top ENNReal.ofReal_ne_top
-    (riemannianEDistOf_le_sqrt_sum_curveEnergy g n t β ht hβ hnode)
-
 theorem riemannianEDistOf_toReal_sq_le_sum_curveEnergy
     (g : SmoothRiemannianMetric I M) (n : ℕ)
     (t : ℕ → ℝ) (β : ℕ → ℝ → M)

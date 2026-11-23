@@ -70,10 +70,6 @@ private local instance : BorelSpace M := ⟨rfl⟩
 def metricJetComparisonConstant (n m : ℕ) (Λ P : ℝ) : ℝ :=
   Real.sqrt ((m : ℝ) * Real.sqrt (Λ ^ n)) * P
 
-lemma metricJetComparisonConstant_nonneg {Λ P : ℝ} (hP : 0 ≤ P) (n m : ℕ) :
-    0 ≤ metricJetComparisonConstant n m Λ P :=
-  mul_nonneg (Real.sqrt_nonneg _) hP
-
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 omit [I.Boundaryless] in
 theorem metric_iteratedCovGrad_norm_le_sum
@@ -211,7 +207,7 @@ theorem metric_iteratedCovGrad_norm_le_sum
   have hKnn : (0 : ℝ) ≤
       metricJetComparisonConstant (Module.finrank ℝ E) m Λ P *
         ∑ k ∈ Finset.range m, b k :=
-    mul_nonneg (metricJetComparisonConstant_nonneg hP _ _) hSnn
+    mul_nonneg (mul_nonneg (Real.sqrt_nonneg _) hP) hSnn
   have hsqrt := Real.sqrt_le_sqrt hfinal
   rwa [Real.sqrt_sq (norm_nonneg _), Real.sqrt_sq hKnn] at hsqrt
 
