@@ -2955,7 +2955,6 @@ public import DifferentialGeometry.Analysis.ODE.Gronwall.Integrable
 public import DifferentialGeometry.Analysis.ODE.Gronwall.Integral
 public import DifferentialGeometry.Analysis.ODE.Gronwall.IntegralComparison
 public import DifferentialGeometry.Analysis.ODE.Gronwall.Logarithmic
-public import DifferentialGeometry.Analysis.ODE.Gronwall.ScaledSpeed
 public import DifferentialGeometry.Analysis.ODE.Gronwall.SecondOrder
 public import DifferentialGeometry.Analysis.ODE.Gronwall.ZeroUniqueness
 public import DifferentialGeometry.Analysis.ODE.HamiltonIvey
