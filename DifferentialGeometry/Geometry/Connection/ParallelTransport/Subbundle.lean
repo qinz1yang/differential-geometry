@@ -32,10 +32,6 @@ attribute [local instance] DifferentialGeometry.seminormedAddCommGroupTangentSpa
 attribute [local instance] DifferentialGeometry.normedAddCommGroupTangentSpace
 attribute [local instance] DifferentialGeometry.normedSpaceTangentSpace
 
-local instance subbundleTangentFiberBundle :
-    FiberBundle E (TangentSpace I : M → Type _) :=
-  TangentSpace.fiberBundle (I := I) (M := M)
-
 omit [FiniteDimensional ℝ E] [T2Space M] in
 private theorem sectionAlongCurve_chartRepAt_differentiableAt
     [I.Boundaryless]

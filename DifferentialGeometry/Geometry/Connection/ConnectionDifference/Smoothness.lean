@@ -22,15 +22,6 @@ variable {V : M → Type*} [∀ x, AddCommGroup (V x)] [∀ x, Module ℝ (V x)]
   [∀ x, IsTopologicalAddGroup (V x)] [∀ x, ContinuousSMul ℝ (V x)]
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle 1 F V I]
 
-local instance differenceHomTopologicalSpace :
-    TopologicalSpace (TotalSpace (E →L[ℝ] F)
-      (fun x : M => TangentSpace I x →L[ℝ] V x)) :=
-  Bundle.ContinuousLinearMap.topologicalSpaceTotalSpace (RingHom.id ℝ) E (TangentSpace I) F V
-
-local instance differenceHomFiberBundle :
-    FiberBundle (E →L[ℝ] F) (fun x : M => TangentSpace I x →L[ℝ] V x) :=
-  Bundle.ContinuousLinearMap.fiberBundle (RingHom.id ℝ) E (TangentSpace I) F V
-
 omit [IsManifold I ∞ M] in
 private lemma exists_bump_tsupport_subset {U : Set M} (hU : IsOpen U) {x₀ : M}
     (hx₀ : x₀ ∈ U) :
