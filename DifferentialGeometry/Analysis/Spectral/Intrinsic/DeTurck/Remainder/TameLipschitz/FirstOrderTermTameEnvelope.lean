@@ -920,7 +920,7 @@ private theorem lieFirstOrderPiece_psiB_metricPerturbationPath_allOrder_tameEnve
       nlinarith
 
 private theorem norm_sq_le_of_norm_le_mul_sqrt {V : Type*} [SeminormedAddCommGroup V]
-    {v : V} {B Sw W : ℝ} (hSw_sq : Sw ^ 2 = W) (_hB_nn : 0 ≤ B * Sw)
+    {v : V} {B Sw W : ℝ} (hSw_sq : Sw ^ 2 = W)
     (h : ‖v‖ ≤ B * Sw) : ‖v‖ ^ 2 ≤ B ^ 2 * W := by
   have h2 := pow_le_pow_left₀ (norm_nonneg v) h 2
   rwa [mul_pow, hSw_sq] at h2
@@ -1017,7 +1017,7 @@ theorem deTurckLieFirstOrderCoeff_metricPerturbationPath_allOrder_tameEnvelope
     exact h
   rw [deTurckLieFirstOrderCoeff_eq_lieFirstOrderPiece_sum (I := I) (M := M) g₀ g₁ g_bg]
   simp only [iteratedCovGrad_add, iteratedCovGrad_sub]
-  refine norm_sq_le_of_norm_le_mul_sqrt hSw_sq (by positivity) ?_
+  refine norm_sq_le_of_norm_le_mul_sqrt hSw_sq ?_
   calc
     _ ≤ 11 * (Real.sqrt (Pc i) * Sw) + 2 * (Real.sqrt (Pb i) * Sw)
         + Real.sqrt (Pbg i) * Sw :=
