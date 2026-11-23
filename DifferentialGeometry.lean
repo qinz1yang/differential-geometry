@@ -420,7 +420,6 @@ public import DifferentialGeometry.Analysis.Calculus.Interpolation.HalfLineStret
 public import DifferentialGeometry.Analysis.Calculus.Interpolation.InterpBall
 public import DifferentialGeometry.Analysis.Calculus.Interpolation.Interpolation
 public import DifferentialGeometry.Analysis.Calculus.Interpolation.InterpolationIter
-public import DifferentialGeometry.Analysis.Calculus.Interpolation.IntervalInterpolation
 public import DifferentialGeometry.Analysis.Calculus.Interpolation.IntervalReparametrization
 public import DifferentialGeometry.Analysis.Calculus.Interpolation.LevelLipschitzPasting
 public import DifferentialGeometry.Analysis.Calculus.Interpolation.LipschitzSelection
