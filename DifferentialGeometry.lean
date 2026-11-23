@@ -4949,7 +4949,6 @@ public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.Radia
 public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.ShortenedAngleLimit
 public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometry
 public import DifferentialGeometry.Analysis.Spectral.BlockAlgebra
-public import DifferentialGeometry.Analysis.Spectral.BlockEvolution
 public import DifferentialGeometry.Analysis.Spectral.BlockReaction
 public import DifferentialGeometry.Analysis.Spectral.BundleLowerKyFan
 public import DifferentialGeometry.Analysis.Spectral.CompactSelfAdjoint.Eigenbasis
@@ -4965,7 +4964,6 @@ public import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.Transvers
 public import DifferentialGeometry.Analysis.Spectral.FredholmAlternative
 public import DifferentialGeometry.Analysis.Spectral.HamiltonBlockCoercivity
 public import DifferentialGeometry.Analysis.Spectral.HamiltonGram
-public import DifferentialGeometry.Analysis.Spectral.HamiltonGramReaction
 public import DifferentialGeometry.Analysis.Spectral.HamiltonTraceContractions
 public import DifferentialGeometry.Analysis.Spectral.HamiltonTraceQuadratic
 public import DifferentialGeometry.Analysis.Spectral.HeatTrace
