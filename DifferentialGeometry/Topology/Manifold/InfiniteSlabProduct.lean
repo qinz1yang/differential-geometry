@@ -12,7 +12,6 @@ open scoped Manifold ContDiff Topology NNReal
 
 namespace DifferentialGeometry.Topology.Manifold
 
-abbrev InfiniteSlabProduct.S2 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -20,8 +19,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [CompactlyCoherentSpace M]
 
 theorem exists_proper_smooth_product_of_slabs_eq_on_first_slab
-    (P : ℕ → PartialDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel I (InfiniteSlabProduct.S2 × ℝ) M ∞)
-    (η : ℕ → InfiniteSlabProduct.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ InfiniteSlabProduct.S2)
+    (P : ℕ → PartialDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel I ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ) M ∞)
+    (η : ℕ → (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ≃ₘ⟮𝓡 2, 𝓡 2⟯ (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1))
     (hsource : ∀ n, univ ×ˢ Icc (0 : ℝ) 1 ⊆ (P n).source)
     (hseam : ∀ n z, P (n + 1) (z, 0) = P n (η n z, 1))
     (hadjacent : ∀ n, P n '' (univ ×ˢ Icc (0 : ℝ) 1) ∩
@@ -30,11 +29,11 @@ theorem exists_proper_smooth_product_of_slabs_eq_on_first_slab
       Disjoint (P m '' (univ ×ˢ Icc (0 : ℝ) 1)) (P n '' (univ ×ˢ Icc (0 : ℝ) 1)))
     (hescape : ∀ K : Set M, IsCompact K → ∀ᶠ n in atTop,
       Disjoint (P n '' (univ ×ˢ Icc (0 : ℝ) 1)) K) :
-    ∃ Θ : InfiniteSlabProduct.S2 × ℝ → M,
+    ∃ Θ : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ → M,
       ContMDiffOn DifferentialGeometry.Topology.Manifold.SphereCylinderModel I ∞ Θ (univ ×ˢ Ici (0 : ℝ)) ∧
       InjOn Θ (univ ×ˢ Ici (0 : ℝ)) ∧
-      IsProperMap (fun z : InfiniteSlabProduct.S2 × ℝ≥0 => Θ (z.1, z.2.val)) ∧
-      (let U : TopologicalSpace.Opens (InfiniteSlabProduct.S2 × ℝ) :=
+      IsProperMap (fun z : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ≥0 => Θ (z.1, z.2.val)) ∧
+      (let U : TopologicalSpace.Opens ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ) :=
         ⟨univ ×ˢ Ioi (0 : ℝ), isOpen_univ.prod isOpen_Ioi⟩
        IsSmoothEmbedding DifferentialGeometry.Topology.Manifold.SphereCylinderModel I ∞ (fun z : U => Θ z)) ∧
       Θ '' (univ ×ˢ Ici (0 : ℝ)) = ⋃ n, P n '' (univ ×ˢ Icc (0 : ℝ) 1) ∧
@@ -104,8 +103,8 @@ theorem exists_proper_smooth_product_of_slabs_eq_on_first_slab
         (hstrip n z t ht.2).trans htx⟩
 
 theorem exists_proper_smooth_product_of_slabs
-    (P : ℕ → PartialDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel I (InfiniteSlabProduct.S2 × ℝ) M ∞)
-    (η : ℕ → InfiniteSlabProduct.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ InfiniteSlabProduct.S2)
+    (P : ℕ → PartialDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel I ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ) M ∞)
+    (η : ℕ → (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ≃ₘ⟮𝓡 2, 𝓡 2⟯ (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1))
     (hsource : ∀ n, univ ×ˢ Icc (0 : ℝ) 1 ⊆ (P n).source)
     (hseam : ∀ n z, P (n + 1) (z, 0) = P n (η n z, 1))
     (hadjacent : ∀ n, P n '' (univ ×ˢ Icc (0 : ℝ) 1) ∩
@@ -114,11 +113,11 @@ theorem exists_proper_smooth_product_of_slabs
       Disjoint (P m '' (univ ×ˢ Icc (0 : ℝ) 1)) (P n '' (univ ×ˢ Icc (0 : ℝ) 1)))
     (hescape : ∀ K : Set M, IsCompact K → ∀ᶠ n in atTop,
       Disjoint (P n '' (univ ×ˢ Icc (0 : ℝ) 1)) K) :
-    ∃ Θ : InfiniteSlabProduct.S2 × ℝ → M,
+    ∃ Θ : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ → M,
       ContMDiffOn DifferentialGeometry.Topology.Manifold.SphereCylinderModel I ∞ Θ (univ ×ˢ Ici (0 : ℝ)) ∧
       InjOn Θ (univ ×ˢ Ici (0 : ℝ)) ∧
-      IsProperMap (fun z : InfiniteSlabProduct.S2 × ℝ≥0 => Θ (z.1, z.2.val)) ∧
-      (let U : TopologicalSpace.Opens (InfiniteSlabProduct.S2 × ℝ) :=
+      IsProperMap (fun z : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ≥0 => Θ (z.1, z.2.val)) ∧
+      (let U : TopologicalSpace.Opens ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ) :=
         ⟨univ ×ˢ Ioi (0 : ℝ), isOpen_univ.prod isOpen_Ioi⟩
        IsSmoothEmbedding DifferentialGeometry.Topology.Manifold.SphereCylinderModel I ∞ (fun z : U => Θ z)) ∧
       Θ '' (univ ×ˢ Ici (0 : ℝ)) = ⋃ n, P n '' (univ ×ˢ Icc (0 : ℝ) 1) ∧

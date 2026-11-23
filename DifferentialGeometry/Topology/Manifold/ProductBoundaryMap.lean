@@ -22,11 +22,10 @@ open Set Function Module Manifold
 open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.Manifold
-abbrev ProductBoundaryMap.E2 := EuclideanSpace ℝ (Fin 2)
 local instance ProductBoundaryMap.instHasSmoothBoundaryERIHIR : HasSmoothBoundary ProductHalfSpaceBoundary.ProductEuclideanSpace ProductHalfSpaceBoundary.HalfSpaceProduct ProductHalfSpaceBoundary.SphereHalfSpaceModel := productHalfSpaceBoundaryModel
-private local instance : Nonempty (HasSmoothBoundary.boundaryH ProductHalfSpaceBoundary.SphereHalfSpaceModel) := show Nonempty ProductBoundaryMap.E2 from inferInstance
+private local instance : Nonempty (HasSmoothBoundary.boundaryH ProductHalfSpaceBoundary.SphereHalfSpaceModel) := show Nonempty (EuclideanSpace ℝ (Fin 2)) from inferInstance
 local instance ProductBoundaryMap.instChartedSpaceE2BoundaryManifoldProdEuclideanSpaceRealFinOfNatNatModelProdEuclideanHalfSpaceIROfIsManifoldSomeENatTop {M : Type*} [TopologicalSpace M] [ChartedSpace ProductHalfSpaceBoundary.HalfSpaceProduct M]
-    [IsManifold ProductHalfSpaceBoundary.SphereHalfSpaceModel ∞ M] : ChartedSpace ProductBoundaryMap.E2 (BoundaryManifold ProductHalfSpaceBoundary.SphereHalfSpaceModel M) := BoundaryManifold.chartedSpace (I := ProductHalfSpaceBoundary.SphereHalfSpaceModel)
+    [IsManifold ProductHalfSpaceBoundary.SphereHalfSpaceModel ∞ M] : ChartedSpace (EuclideanSpace ℝ (Fin 2)) (BoundaryManifold ProductHalfSpaceBoundary.SphereHalfSpaceModel M) := BoundaryManifold.chartedSpace (I := ProductHalfSpaceBoundary.SphereHalfSpaceModel)
 private local instance {M : Type*} [TopologicalSpace M] [ChartedSpace ProductHalfSpaceBoundary.HalfSpaceProduct M]
     [IsManifold ProductHalfSpaceBoundary.SphereHalfSpaceModel ∞ M] : IsManifold (𝓡 2) ∞ (BoundaryManifold ProductHalfSpaceBoundary.SphereHalfSpaceModel M) := BoundaryManifold.isManifold (I := ProductHalfSpaceBoundary.SphereHalfSpaceModel)
 variable {M N : Type*} [TopologicalSpace M] [ChartedSpace ProductHalfSpaceBoundary.HalfSpaceProduct M] [IsManifold ProductHalfSpaceBoundary.SphereHalfSpaceModel ∞ M]
@@ -45,22 +44,22 @@ theorem productBoundaryMap_contMDiff (f : M → N) (hf : IsLocalDiffeomorph Prod
     ContMDiff (𝓡 2) (𝓡 2) ∞ (productBoundaryMap f hf) := by
   exact boundaryMap_contMDiff (I := ProductHalfSpaceBoundary.SphereHalfSpaceModel) (M := M) (N := N) f hf
 
-private def sourceInclusionDerivative (b : BoundaryManifold ProductHalfSpaceBoundary.SphereHalfSpaceModel M) : ProductBoundaryMap.E2 →L[ℝ] ProductHalfSpaceBoundary.ProductEuclideanSpace :=
+private def sourceInclusionDerivative (b : BoundaryManifold ProductHalfSpaceBoundary.SphereHalfSpaceModel M) : (EuclideanSpace ℝ (Fin 2)) →L[ℝ] ProductHalfSpaceBoundary.ProductEuclideanSpace :=
   mfderiv (𝓡 2) ProductHalfSpaceBoundary.SphereHalfSpaceModel (boundaryInclusion ProductHalfSpaceBoundary.SphereHalfSpaceModel M) b
-private def targetInclusionDerivative (b : BoundaryManifold ProductHalfSpaceBoundary.SphereHalfSpaceModel N) : ProductBoundaryMap.E2 →L[ℝ] ProductHalfSpaceBoundary.ProductEuclideanSpace :=
+private def targetInclusionDerivative (b : BoundaryManifold ProductHalfSpaceBoundary.SphereHalfSpaceModel N) : (EuclideanSpace ℝ (Fin 2)) →L[ℝ] ProductHalfSpaceBoundary.ProductEuclideanSpace :=
   mfderiv (𝓡 2) ProductHalfSpaceBoundary.SphereHalfSpaceModel (boundaryInclusion ProductHalfSpaceBoundary.SphereHalfSpaceModel N) b
 private def ambientDerivative (f : M → N) (b : BoundaryManifold ProductHalfSpaceBoundary.SphereHalfSpaceModel M) : ProductHalfSpaceBoundary.ProductEuclideanSpace →L[ℝ] ProductHalfSpaceBoundary.ProductEuclideanSpace :=
   mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel ProductHalfSpaceBoundary.SphereHalfSpaceModel f b.val
 private def restrictedDerivative (f : M → N) (hf : IsLocalDiffeomorph ProductHalfSpaceBoundary.SphereHalfSpaceModel ProductHalfSpaceBoundary.SphereHalfSpaceModel ∞ f)
-    (b : BoundaryManifold ProductHalfSpaceBoundary.SphereHalfSpaceModel M) : ProductBoundaryMap.E2 →L[ℝ] ProductBoundaryMap.E2 :=
+    (b : BoundaryManifold ProductHalfSpaceBoundary.SphereHalfSpaceModel M) : (EuclideanSpace ℝ (Fin 2)) →L[ℝ] (EuclideanSpace ℝ (Fin 2)) :=
   mfderiv (𝓡 2) (𝓡 2) (productBoundaryMap f hf) b
 
 theorem productBoundaryMap_mfderiv_chain (f : M → N) (hf : IsLocalDiffeomorph ProductHalfSpaceBoundary.SphereHalfSpaceModel ProductHalfSpaceBoundary.SphereHalfSpaceModel ∞ f)
     (b : BoundaryManifold ProductHalfSpaceBoundary.SphereHalfSpaceModel M) :
-    let DN : ProductBoundaryMap.E2 →L[ℝ] ProductHalfSpaceBoundary.ProductEuclideanSpace := mfderiv (𝓡 2) ProductHalfSpaceBoundary.SphereHalfSpaceModel (boundaryInclusion ProductHalfSpaceBoundary.SphereHalfSpaceModel N) (productBoundaryMap f hf b)
-    let DB : ProductBoundaryMap.E2 →L[ℝ] ProductBoundaryMap.E2 := mfderiv (𝓡 2) (𝓡 2) (productBoundaryMap f hf) b
+    let DN : (EuclideanSpace ℝ (Fin 2)) →L[ℝ] ProductHalfSpaceBoundary.ProductEuclideanSpace := mfderiv (𝓡 2) ProductHalfSpaceBoundary.SphereHalfSpaceModel (boundaryInclusion ProductHalfSpaceBoundary.SphereHalfSpaceModel N) (productBoundaryMap f hf b)
+    let DB : (EuclideanSpace ℝ (Fin 2)) →L[ℝ] (EuclideanSpace ℝ (Fin 2)) := mfderiv (𝓡 2) (𝓡 2) (productBoundaryMap f hf) b
     let DF : ProductHalfSpaceBoundary.ProductEuclideanSpace →L[ℝ] ProductHalfSpaceBoundary.ProductEuclideanSpace := mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel ProductHalfSpaceBoundary.SphereHalfSpaceModel f b.val
-    let DM : ProductBoundaryMap.E2 →L[ℝ] ProductHalfSpaceBoundary.ProductEuclideanSpace := mfderiv (𝓡 2) ProductHalfSpaceBoundary.SphereHalfSpaceModel (boundaryInclusion ProductHalfSpaceBoundary.SphereHalfSpaceModel M) b
+    let DM : (EuclideanSpace ℝ (Fin 2)) →L[ℝ] ProductHalfSpaceBoundary.ProductEuclideanSpace := mfderiv (𝓡 2) ProductHalfSpaceBoundary.SphereHalfSpaceModel (boundaryInclusion ProductHalfSpaceBoundary.SphereHalfSpaceModel M) b
     DN.comp DB = DF.comp DM := by
   exact boundaryMap_mfderiv_chain (I := ProductHalfSpaceBoundary.SphereHalfSpaceModel) (M := M) (N := N) f hf b
 

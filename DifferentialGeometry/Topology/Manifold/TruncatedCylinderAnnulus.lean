@@ -14,26 +14,25 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.Manifold
 
-abbrev TruncatedCylinderAnnulus.S2 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 abbrev TruncatedCylinderAnnulus.Pos : TopologicalSpace.Opens SphereCylinder :=
   ⟨univ ×ˢ Ioi (0 : ℝ),isOpen_univ.prod isOpen_Ioi⟩
 
 theorem exists_smooth_truncated_positive_cylinder_lower_annulus
-    (σ : TruncatedCylinderAnnulus.S2 → TruncatedCylinderAnnulus.Pos) (hσ : IsSmoothEmbedding (𝓡 2) SphereCylinderModel ∞ σ)
+    (σ : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) → TruncatedCylinderAnnulus.Pos) (hσ : IsSmoothEmbedding (𝓡 2) SphereCylinderModel ∞ σ)
     (p : SphereSeparation.ComplementPair (range σ))
     (hleft : range σ ⊆ closure p.left) (hright : range σ ⊆ closure p.right)
     (hK : IsCompact (closure ((Subtype.val : TruncatedCylinderAnnulus.Pos → SphereCylinder) '' p.left)))
     {a b : ℝ} (ha : 0 < a) (hab : a < b)
     (hlow : ∀ q : TruncatedCylinderAnnulus.Pos, q.val.2 < b → q ∈ p.left)
-    (hdepth : ∀ q : TruncatedCylinderAnnulus.S2, b < (σ q).val.2) :
-    ∃ (e : PartialEquiv (TruncatedCylinderAnnulus.S2 × unitInterval) SphereCylinder)
-      (η : Diffeomorph (𝓡 2) (𝓡 2) TruncatedCylinderAnnulus.S2 TruncatedCylinderAnnulus.S2 ∞),
+    (hdepth : ∀ q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), b < (σ q).val.2) :
+    ∃ (e : PartialEquiv ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × unitInterval) SphereCylinder)
+      (η : Diffeomorph (𝓡 2) (𝓡 2) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ∞),
       e.source = univ ∧
       e.target = closure ((Subtype.val : TruncatedCylinderAnnulus.Pos → SphereCylinder) '' p.left) ∩ (univ ×ˢ Ici a) ∧
       ContMDiff ((𝓡 2).prod (𝓡∂ 1)) SphereCylinderModel ∞ e ∧
       ContMDiffOn SphereCylinderModel ((𝓡 2).prod (𝓡∂ 1)) ∞ e.symm e.target ∧
-      (∀ q : TruncatedCylinderAnnulus.S2, e (q,0) = (q,a)) ∧ ∀ q : TruncatedCylinderAnnulus.S2, e (η q,1) = (σ q).val := by
-  let : ConnectedSpace TruncatedCylinderAnnulus.S2 := isConnected_iff_connectedSpace.mp
+      (∀ q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), e (q,0) = (q,a)) ∧ ∀ q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), e (η q,1) = (σ q).val := by
+  let : ConnectedSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) := isConnected_iff_connectedSpace.mp
     (isConnected_sphere (by rw [← Module.finrank_eq_rank]; norm_num)
       (0 : EuclideanSpace ℝ (Fin 3)) (by norm_num : (0 : ℝ) ≤ 1))
   let B := (Subtype.val : TruncatedCylinderAnnulus.Pos → SphereCylinder) '' p.left
@@ -56,14 +55,14 @@ theorem exists_smooth_truncated_positive_cylinder_lower_annulus
     exact SphereSeparation.isPreconnected_inter_positive_product_tail
       (p.isConnected_left.isPreconnected.image Subtype.val continuous_subtype_val.continuousOn) ha hab hband
   have hKc : IsCompact K := hK.inter_right (isClosed_univ.prod isClosed_Ici)
-  have hfB : frontier B = range (fun q : TruncatedCylinderAnnulus.S2 => (σ q).val) ∪
-      range (fun q : TruncatedCylinderAnnulus.S2 => (q,(0 : ℝ))) := by
+  have hfB : frontier B = range (fun q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) => (σ q).val) ∪
+      range (fun q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) => (q,(0 : ℝ))) := by
     have h := SphereSeparation.frontier_image_subtype_val_positive_product p
       (p.frontier_left_eq hleft) b (ha.trans hab) hlow
     rw [← range_comp] at h
     convert h using 1; rfl
-  have hfK : frontier K = range (fun q : TruncatedCylinderAnnulus.S2 => (σ q).val) ∪
-      range (fun q : TruncatedCylinderAnnulus.S2 => (q,a)) := by
+  have hfK : frontier K = range (fun q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) => (σ q).val) ∪
+      range (fun q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) => (q,a)) := by
     rw [frontier,hKc.isClosed.closure_eq,hKi]
     ext q
     constructor
@@ -87,14 +86,14 @@ theorem exists_smooth_truncated_positive_cylinder_lower_annulus
         exact p.left_disjoint_sphere.le_bot ⟨(Subtype.val_injective hzx) ▸ hz,mem_range_self x⟩
       · refine ⟨⟨subset_closure (hband ⟨mem_univ _,ha,hab⟩),mem_univ _,show a ≤ a from le_rfl⟩,?_⟩
         exact fun h => (lt_irrefl a) h.2.2
-  have hs : IsSmoothEmbedding (𝓡 2) SphereCylinderModel ∞ (fun q : TruncatedCylinderAnnulus.S2 => (σ q).val) :=
+  have hs : IsSmoothEmbedding (𝓡 2) SphereCylinderModel ∞ (fun q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) => (σ q).val) :=
     isSmoothEmbedding_fromOpen (𝓡 2) SphereCylinderModel TruncatedCylinderAnnulus.Pos σ hσ
-  have hz : IsSmoothEmbedding (𝓡 2) SphereCylinderModel ∞ (fun q : TruncatedCylinderAnnulus.S2 => (q,a)) := by
+  have hz : IsSmoothEmbedding (𝓡 2) SphereCylinderModel ∞ (fun q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) => (q,a)) := by
     have hid : IsSmoothEmbedding (𝓡 2) (𝓡 2) ∞
-        (Prod.fst ∘ fun q : TruncatedCylinderAnnulus.S2 => (q,a)) := IsSmoothEmbedding.id
+        (Prod.fst ∘ fun q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) => (q,a)) := IsSmoothEmbedding.id
     exact hid.of_comp (J := SphereCylinderModel) (by simp)
       (contMDiff_id.prodMk contMDiff_const) contMDiff_fst
-  have hd : Disjoint (range (fun q : TruncatedCylinderAnnulus.S2 => (σ q).val)) (range (fun q : TruncatedCylinderAnnulus.S2 => (q,a))) := by
+  have hd : Disjoint (range (fun q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) => (σ q).val)) (range (fun q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) => (q,a))) := by
     rw [disjoint_left]
     rintro q ⟨x,hx⟩ ⟨y,hy⟩
     have h := congrArg Prod.snd (hx.trans hy.symm)

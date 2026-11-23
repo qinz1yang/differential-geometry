@@ -34,33 +34,31 @@ open DifferentialGeometry.Geometry
 
 universe u
 
-abbrev SphereIsometryOrientation.RoundSphereE4 := EuclideanSpace ℝ (Fin 4)
-abbrev SphereIsometryOrientation.RoundSphereS3 := sphere (0 : SphereIsometryOrientation.RoundSphereE4) 1
 
 private theorem sphereOutwardDeterminant_eq_basisFunDet
-    (y : SphereIsometryOrientation.RoundSphereS3) (c : Basis (Fin 3) ℝ (TangentSpace (𝓡 3) y)) :
+    (y : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)) (c : Basis (Fin 3) ℝ (TangentSpace (𝓡 3) y)) :
     sphereOutwardDeterminant 3 y c =
       ((EuclideanSpace.basisFun (Fin 4) ℝ).toBasis).det
-        (fun j => Fin.cases (motive := fun _ => SphereIsometryOrientation.RoundSphereE4) (y : SphereIsometryOrientation.RoundSphereE4)
+        (fun j => Fin.cases (motive := fun _ => (EuclideanSpace ℝ (Fin 4))) (y : (EuclideanSpace ℝ (Fin 4)))
           (fun k => dIncl (n := 3) y (c k)) j) := by
   rw [Module.Basis.det_apply]
   rfl
 
 theorem sphereOutwardDeterminant_sphereDiffeo
-    (e : SphereIsometryOrientation.RoundSphereE4 ≃ₗᵢ[ℝ] SphereIsometryOrientation.RoundSphereE4) (x : SphereIsometryOrientation.RoundSphereS3)
+    (e : (EuclideanSpace ℝ (Fin 4)) ≃ₗᵢ[ℝ] (EuclideanSpace ℝ (Fin 4))) (x : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1))
     (b : Basis (Fin 3) ℝ (TangentSpace (𝓡 3) x)) :
     sphereOutwardDeterminant 3 (sphereDiffeo (n := 3) e x)
         (b.map (((sphereDiffeo (n := 3) e).mfderivToContinuousLinearEquiv
           (by simp) x).toLinearEquiv)) =
-      LinearMap.det (e.toLinearEquiv : SphereIsometryOrientation.RoundSphereE4 →ₗ[ℝ] SphereIsometryOrientation.RoundSphereE4)
+      LinearMap.det (e.toLinearEquiv : (EuclideanSpace ℝ (Fin 4)) →ₗ[ℝ] (EuclideanSpace ℝ (Fin 4)))
         * sphereOutwardDeterminant 3 x b := by
-  have hv : (fun j => Fin.cases (motive := fun _ => SphereIsometryOrientation.RoundSphereE4)
-        ((sphereDiffeo (n := 3) e x : SphereIsometryOrientation.RoundSphereS3) : SphereIsometryOrientation.RoundSphereE4)
+  have hv : (fun j => Fin.cases (motive := fun _ => (EuclideanSpace ℝ (Fin 4)))
+        ((sphereDiffeo (n := 3) e x : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)) : (EuclideanSpace ℝ (Fin 4)))
         (fun k => dIncl (n := 3) (sphereDiffeo (n := 3) e x)
           ((b.map (((sphereDiffeo (n := 3) e).mfderivToContinuousLinearEquiv
             (by simp) x).toLinearEquiv)) k)) j) =
-      (e.toLinearEquiv : SphereIsometryOrientation.RoundSphereE4 →ₗ[ℝ] SphereIsometryOrientation.RoundSphereE4) ∘
-        (fun j => Fin.cases (motive := fun _ => SphereIsometryOrientation.RoundSphereE4) (x : SphereIsometryOrientation.RoundSphereE4)
+      (e.toLinearEquiv : (EuclideanSpace ℝ (Fin 4)) →ₗ[ℝ] (EuclideanSpace ℝ (Fin 4))) ∘
+        (fun j => Fin.cases (motive := fun _ => (EuclideanSpace ℝ (Fin 4))) (x : (EuclideanSpace ℝ (Fin 4)))
           (fun k => dIncl (n := 3) x (b k)) j) := by
     funext j
     induction j using Fin.cases with
@@ -77,8 +75,8 @@ theorem sphereOutwardDeterminant_sphereDiffeo
 namespace Geometry
 
 theorem sphereDiffeo_preservesOrientation_of_det_eq_one
-    (e : SphereIsometryOrientation.RoundSphereE4 ≃ₗᵢ[ℝ] SphereIsometryOrientation.RoundSphereE4)
-    (hdet : LinearMap.det (e.toLinearEquiv : SphereIsometryOrientation.RoundSphereE4 →ₗ[ℝ] SphereIsometryOrientation.RoundSphereE4) = 1) :
+    (e : (EuclideanSpace ℝ (Fin 4)) ≃ₗᵢ[ℝ] (EuclideanSpace ℝ (Fin 4)))
+    (hdet : LinearMap.det (e.toLinearEquiv : (EuclideanSpace ℝ (Fin 4)) →ₗ[ℝ] (EuclideanSpace ℝ (Fin 4))) = 1) :
     (sphereDiffeo (n := 3) e).preservesOrientation
       (sphereOrientation 3 (by decide)) (sphereOrientation 3 (by decide)) := by
   intro x
