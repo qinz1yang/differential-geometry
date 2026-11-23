@@ -323,7 +323,7 @@ theorem nonempty_diffeomorph_of_cyclic_presentation
     pr.proj pr.isLocalDiffeomorph pr.surjective v hv (cylinderUntwist_surjective hc) hfib
 
 theorem cyclicCylinderQuotientIsSphereTwoTimesCircle
-    (Z : Type u) [TopologicalSpace Z] [ChartedSpace E3 Z] [IsManifold (𝓡 3) ∞ Z]
+    (Z : Type u) [TopologicalSpace Z] [ChartedSpace E3 Z]
     (A : E3 ≃ₗᵢ[ℝ] E3) (c : ℝ)
     (hA : LinearMap.det (A.toLinearEquiv : E3 →ₗ[ℝ] E3) = 1) (hc : c ≠ 0)
     (pr : CylinderQuotientPresentation (Subgroup.zpowers (A, AffineIsometryEquiv.vaddConst ℝ c))
