@@ -18968,6 +18968,7 @@ public import DifferentialGeometry.Geometry.Metric.FlatTorus.Curvature
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.Geodesic
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.HorizontalChart
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.LatticeQuotient
+public import DifferentialGeometry.Geometry.Metric.FlatTorus.LatticeQuotient.Defs
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.Metric
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.Net
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.RiemannianMetric
