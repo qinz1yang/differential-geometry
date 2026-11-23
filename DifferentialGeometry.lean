@@ -1654,7 +1654,6 @@ public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletDensi
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletDirectionalDerivative
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletDomainPowers
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletEigenBasis
-public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletEnergyTransport
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletFormBounds
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletFormCompletion
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletForms
