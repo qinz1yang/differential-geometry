@@ -18,7 +18,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompositio
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-attribute [local instance] Handle.closedCellChartedSpaceSucc
 
 def circPlaneE2 (σ σ' : Bool) : PartialDiffeomorph 𝓘(ℝ, ℝ × ℝ) (𝓡 2) (ℝ × ℝ) E2 ∞ :=
   (circPlaneChart σ σ').trans circEquivPD
