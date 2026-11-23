@@ -183,16 +183,6 @@ protected theorem BallChartIsotopic.symm {c c' : BallChart 3 (𝓡 3) M} (h : Ba
     rw [← hJ1 x hx]
     exact (J 1).symm_apply_apply (c.chart x)
 
-omit [FiniteDimensional ℝ E] in
-private theorem extendChartById_chartSymm
-    (φ : PartialDiffeomorph 𝓘(ℝ, ballChartModel) (𝓡 3) ballChartModel M ∞)
-    (f : ballChartModel → ballChartModel) {y : M} (hy : y ∈ φ.target) :
-    extendChartById φ.symm.toOpenPartialHomeomorph f y = φ (f (φ.symm y)) := by
-  rw [extendChartById]
-  have hsrc : y ∈ φ.symm.toOpenPartialHomeomorph.source := hy
-  rw [ite_eq_left hsrc]
-  rfl
-
 variable [T2Space M]
 
 theorem ballChartTransport_of_modelDiffeomorph (c c' : BallChart 3 (𝓡 3) M)
@@ -211,7 +201,14 @@ theorem ballChartTransport_of_modelDiffeomorph (c c' : BallChart 3 (𝓡 3) M)
       (D.contDiff.comp contDiff_snd) ((D.symm).contDiff.comp contDiff_snd)
       hK hKt (fun _ z hz => hfix z hz)
   refine ⟨J (), fun x hx => ?_⟩
-  rw [(hJe () (c.chart x)).1, extendChartById_chartSymm c'.chart D (hover x hx), hact x hx]
+  rw [(hJe () (c.chart x)).1,
+    show extendChartById c'.chart.symm.toOpenPartialHomeomorph D (c.chart x) =
+      c'.chart (D (c'.chart.symm (c.chart x))) from by
+      rw [extendChartById]
+      have hsrc : c.chart x ∈ c'.chart.symm.toOpenPartialHomeomorph.source := hover x hx
+      rw [ite_eq_left hsrc]
+      rfl,
+    hact x hx]
 
 end DifferentialGeometry.Topology.Manifold
 namespace DifferentialGeometry.Topology
