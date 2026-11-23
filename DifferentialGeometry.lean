@@ -25446,6 +25446,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SphereDisk
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphereDiskMarked
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphereDiskNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphereGluing
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphereHomologyTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphereInclusion
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphereInnermostDisk
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphereReturnDisk
