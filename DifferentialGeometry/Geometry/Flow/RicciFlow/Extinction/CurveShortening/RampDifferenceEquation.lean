@@ -436,15 +436,6 @@ theorem scalar_maximum_principle (g : ℝ → SmoothRiemannianMetric I M) (lambd
   linarith only [hnonneg, hbound]
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [I.Boundaryless] in
-private theorem inner_add_left (g : ℝ → SmoothRiemannianMetric I M) (lambda : ℝ)
-    (x t : ℝ) (u v w : TangentSpace I (c.projection.lift x t) × ℝ) :
-    c.inner g lambda x t (u + v) w =
-      c.inner g lambda x t u w + c.inner g lambda x t v w := by
-  simp only [ProductCurve.inner, Prod.fst_add, Prod.snd_add, map_add,
-    add_apply]
-  ring
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [I.Boundaryless] in
 theorem normSq_eq_zero_of_apply_eq_zero (g : ℝ → SmoothRiemannianMetric I M)
     (lambda : ℝ) (V : c.Field (I := I)) (x t : ℝ) (hV : V x t = 0) :
     c.normSq g lambda V x t = 0 := by
@@ -524,7 +515,16 @@ def differenceSubsolutionOfDifferenceEquation
           (fun y r => c₁.normSq g lambda h.field y r)) x t -
           2 * c₁.normSq g lambda (c₁.Ds g lambda h.field) x t +
         2 * c₁.inner g lambda x t (h.lower x t) (h.field x t) := by
-      rw [h.equation x t ht, ProductCurve.inner_add_left, hkatoSpace x t ht]
+      have hinner_add : c₁.inner g lambda x t
+          (c₁.Ds g lambda (c₁.Ds g lambda h.field) x t + h.lower x t)
+          (h.field x t) =
+          c₁.inner g lambda x t
+            (c₁.Ds g lambda (c₁.Ds g lambda h.field) x t) (h.field x t) +
+          c₁.inner g lambda x t (h.lower x t) (h.field x t) := by
+        simp only [ProductCurve.inner, Prod.fst_add, Prod.snd_add, map_add,
+          add_apply]
+        ring
+      rw [h.equation x t ht, hinner_add, hkatoSpace x t ht]
       ring
     have habs : 2 * c₁.inner g lambda x t (h.lower x t) (h.field x t) ≤
         2 * |c₁.inner g lambda x t (h.lower x t) (h.field x t)| := by
