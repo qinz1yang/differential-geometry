@@ -305,10 +305,6 @@ attribute [local instance] DifferentialGeometry.seminormedAddCommGroupTangentSpa
 attribute [local instance] DifferentialGeometry.normedAddCommGroupTangentSpace
 attribute [local instance] DifferentialGeometry.normedSpaceTangentSpace
 
-local instance tangentFiberBundle :
-    FiberBundle E (TangentSpace I : M → Type _) :=
-  TangentSpace.fiberBundle (I := I) (M := M)
-
 def IsParallelSubmoduleFamily [I.Boundaryless]
     (g : SmoothRiemannianMetric I M)
     (S : ∀ x : M, Submodule ℝ (TangentSpace I x)) : Prop :=
@@ -436,7 +432,7 @@ theorem exists_smooth_parallel_contractionAnnihilator [I.Boundaryless]
   obtain ⟨S, hSrank, hSfiber⟩ :=
     ContinuousAlternatingMap.exists_smooth_contractionAnnihilator
       (I := I) (M := M) (F := E) (V := TangentSpace I)
-      (fiberBundle := tangentFiberBundle (I := I) (M := M))
+      (fiberBundle := TangentSpace.fiberBundle (I := I) (M := M))
       (vectorBundle := TangentSpace.vectorBundle (I := I) (M := M))
       (smoothVectorBundle := instContMDiffVectorBundleSomeENatTopTangentSpaceOfIsManifold)
       hE K hK
