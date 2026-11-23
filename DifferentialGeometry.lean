@@ -16623,7 +16623,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Hist
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRescalingRestriction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction.Basic
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryScalarFloor
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryShiftTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySlices
