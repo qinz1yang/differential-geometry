@@ -46,7 +46,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 theorem iterL_pair_uniform (g : SmoothRiemannianMetric I M) (s n : ℕ)
     (Φ : ℝ → SmoothCcTensor g (s + 1) s) {S K : Set ℝ}
