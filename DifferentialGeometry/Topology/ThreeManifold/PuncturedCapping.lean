@@ -37,9 +37,6 @@ theorem capAnnuliAttachingMap_val (q : Σ _b : T.Boundary, Sphere) :
     (C.capAnnuliAttachingMap q).val = C.capAnnuliMap (capAnnuliBoundaryInclusion q) :=
   (C.capAnnulusMap_outer q.1 q.2).symm
 
-theorem capAnnuliMap_continuous : Continuous C.capAnnuliMap :=
-  continuous_sigma fun b => (C.capAnnulusMap b).continuous
-
 theorem capAnnuliMap_injective : Injective C.capAnnuliMap := by
   rintro ⟨b, p⟩ ⟨b', q⟩ h
   have hbb : b = b' := by
@@ -107,7 +104,8 @@ abbrev PuncturedCapping :=
 def capAnnuliHomeomorph : C.PuncturedCapping ≃ₜ
     (range C.coreInclusion ∪ ⋃ b, range (C.capAnnulusMap b) : Set N.Carrier) :=
   (adjunctionHomeomorphUnionImage (capAnnuliBoundaryInclusion (T := T)) C.capAnnuliAttachingMap
-    C.capAnnuliMap C.capAnnuliAttachingMap_val C.capAnnuliMap_injective C.capAnnuliMap_continuous
+    C.capAnnuliMap C.capAnnuliAttachingMap_val C.capAnnuliMap_injective
+    (continuous_sigma fun b => (C.capAnnulusMap b).continuous)
     C.capAnnuliMap_mem_core_boundary C.isClosed_coreImage).trans
       (Homeomorph.setCongr (by rw [C.range_capAnnuliMap]))
 
