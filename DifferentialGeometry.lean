@@ -8570,7 +8570,6 @@ public import DifferentialGeometry.Geometry.Comparison.TwoConeSplitting
 public import DifferentialGeometry.Geometry.Comparison.UniformImageCube
 public import DifferentialGeometry.Geometry.Comparison.UniformLocalVolumeCubes
 public import DifferentialGeometry.Geometry.Comparison.UniformPairedLift
-public import DifferentialGeometry.Geometry.Comparison.UniformPairedPerturbation
 public import DifferentialGeometry.Geometry.Comparison.UniformRayComparison
 public import DifferentialGeometry.Geometry.Comparison.UnitComparisonSegments
 public import DifferentialGeometry.Geometry.Comparison.UnitVolumeNoncollapsing
