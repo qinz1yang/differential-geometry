@@ -54,12 +54,6 @@ def capCentralElement (b : G.ChildBoundary c) :
       obtain ⟨h1, h2⟩ := p.2.2
       exact ⟨by linarith, by linarith⟩⟩, p.2.2⟩
 
-theorem capCentralElement_continuous (b : G.ChildBoundary c) :
-    Continuous (G.capCentralElement c b) := by
-  apply Continuous.subtype_mk
-  apply Continuous.subtype_mk
-  exact continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)
-
 theorem tipCoordinate_negative (b : G.ChildBoundary c) :
     (G.static b.1).witness.tipCoordinate < 0 := by
   have h2 := (G.static b.1).witness.tipCoordinate_upper
@@ -93,7 +87,10 @@ def capCollapseMap (b : G.ChildBoundary c) :
 theorem capCollapseMap_continuous (b : G.ChildBoundary c) :
     Continuous (G.capCollapseMap c b) :=
   (G.static b.1).inclusion.continuous.comp
-    ((G.static b.1).witness.collapse.continuous.comp (G.capCentralElement_continuous c b))
+    ((G.static b.1).witness.collapse.continuous.comp
+      (Continuous.subtype_mk
+        (Continuous.subtype_mk
+          (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)) _) _))
 
 theorem capCollapse_zero_eq (b : G.ChildBoundary c) (y : Sphere 2) :
     (G.static b.1).witness.collapse (G.capCentralElement c b (G.capCentralBase c b y)) =

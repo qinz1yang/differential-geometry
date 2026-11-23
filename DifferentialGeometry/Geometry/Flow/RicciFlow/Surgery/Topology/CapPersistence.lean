@@ -242,26 +242,22 @@ private theorem coreInclusionMap_upper {z : cylinderTubeSystem.core}
     (h : ¬ (z.1.2 : ℝ) ≤ -1) : coreInclusionMap z = Sum.inr (upperPoint z.1) :=
   dite_eq_right h
 
-private theorem continuous_lowerPoint :
-    Continuous fun z : cylinderTubeSystem.core => lowerPoint z.1 :=
-  Continuous.subtype_mk (f := fun z : cylinderTubeSystem.core => (-(z.1.2 : ℝ) / 2) • (z.1.1 : ThreeSpace))
-    (by fun_prop) _
-
-private theorem continuous_upperPoint :
-    Continuous fun z : cylinderTubeSystem.core => upperPoint z.1 :=
-  Continuous.subtype_mk (f := fun z : cylinderTubeSystem.core => ((z.1.2 : ℝ) / 2) • (z.1.1 : ThreeSpace))
-    (by fun_prop) _
-
 theorem continuous_coreInclusionMap : Continuous coreInclusionMap := by
   rw [continuous_iff_continuousAt]
   intro z
   by_cases h : (z.1.2 : ℝ) ≤ -1
-  · refine (continuous_inl.comp continuous_lowerPoint).continuousAt.congr ?_
+  · refine (continuous_inl.comp (show Continuous (fun z : cylinderTubeSystem.core => lowerPoint z.1) from
+      Continuous.subtype_mk
+        (f := fun z : cylinderTubeSystem.core => (-(z.1.2 : ℝ) / 2) • (z.1.1 : ThreeSpace))
+        (by fun_prop) _)).continuousAt.congr ?_
     filter_upwards [isOpen_core_lower.mem_nhds h] with w hw
     exact (coreInclusionMap_lower hw).symm
   · have hmem : z ∈ {w : cylinderTubeSystem.core | 1 ≤ (w.1.2 : ℝ)} :=
       (eq_not_lower_of_core (z := z)).mpr h
-    refine (continuous_inr.comp continuous_upperPoint).continuousAt.congr ?_
+    refine (continuous_inr.comp (show Continuous (fun z : cylinderTubeSystem.core => upperPoint z.1) from
+      Continuous.subtype_mk
+        (f := fun z : cylinderTubeSystem.core => ((z.1.2 : ℝ) / 2) • (z.1.1 : ThreeSpace))
+        (by fun_prop) _)).continuousAt.congr ?_
     filter_upwards [isOpen_core_upper.mem_nhds hmem] with w hw
     exact (coreInclusionMap_upper ((eq_not_lower_of_core (z := w)).mp hw)).symm
 
@@ -355,9 +351,6 @@ def halfPoint (y : Topology.Manifold.ThreeBall) : Topology.Manifold.ThreeBall :=
       norm_num
       linarith [norm_le_one_of_mem_closedBall y])⟩
 
-theorem continuous_halfPoint : Continuous halfPoint :=
-  Continuous.subtype_mk (f := fun y : Topology.Manifold.ThreeBall => (1/2 : ℝ) • (y : ThreeSpace)) (by fun_prop) _
-
 private theorem injective_halfPoint : Injective halfPoint := by
   have hinj : Function.Injective (fun w : ThreeSpace => (1/2 : ℝ) • w) := by
     intro p q hpq
@@ -368,12 +361,21 @@ private theorem injective_halfPoint : Injective halfPoint := by
   exact Subtype.ext (hinj (congrArg Subtype.val huv))
 
 private theorem isEmbedding_halfPoint : Topology.IsEmbedding halfPoint :=
-  (continuous_halfPoint.isClosedEmbedding injective_halfPoint).isEmbedding
+  ((show Continuous halfPoint from
+    Continuous.subtype_mk
+      (f := fun y : Topology.Manifold.ThreeBall => (1/2 : ℝ) • (y : ThreeSpace))
+      (by fun_prop) _).isClosedEmbedding injective_halfPoint).isEmbedding
 
 def capMap (side : Bool) : C(Topology.Manifold.ThreeBall, Topology.Manifold.ThreeBall ⊕ Topology.Manifold.ThreeBall) :=
   match side with
-  | false => ⟨fun y => Sum.inl (halfPoint y), continuous_inl.comp continuous_halfPoint⟩
-  | true => ⟨fun y => Sum.inr (halfPoint y), continuous_inr.comp continuous_halfPoint⟩
+  | false => ⟨fun y => Sum.inl (halfPoint y), continuous_inl.comp (show Continuous halfPoint from
+      Continuous.subtype_mk
+        (f := fun y : Topology.Manifold.ThreeBall => (1/2 : ℝ) • (y : ThreeSpace))
+        (by fun_prop) _)⟩
+  | true => ⟨fun y => Sum.inr (halfPoint y), continuous_inr.comp (show Continuous halfPoint from
+      Continuous.subtype_mk
+        (f := fun y : Topology.Manifold.ThreeBall => (1/2 : ℝ) • (y : ThreeSpace))
+        (by fun_prop) _)⟩
 
 private theorem capMap_false_apply (y : Topology.Manifold.ThreeBall) :
     capMap false y = Sum.inl (halfPoint y) := rfl
