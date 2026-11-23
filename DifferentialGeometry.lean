@@ -27445,6 +27445,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.CapComponentBallChart
 public import DifferentialGeometry.Topology.ThreeManifold.CapComponentDiffeomorph
 public import DifferentialGeometry.Topology.ThreeManifold.CapComponentQuotient
 public import DifferentialGeometry.Topology.ThreeManifold.CapCore
+public import DifferentialGeometry.Topology.ThreeManifold.CapCore.Defs
 public import DifferentialGeometry.Topology.ThreeManifold.CapCoreAbsorption
 public import DifferentialGeometry.Topology.ThreeManifold.CapCoreBallReplacement
 public import DifferentialGeometry.Topology.ThreeManifold.CapCoreSimplyConnected
