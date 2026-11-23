@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.Background
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.VolumeComparison
-public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 
 @[expose] public section
 
