@@ -303,14 +303,6 @@ theorem partialDeriv_chartChristoffel_sub_abs_le
     ring
   · simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, le_refl]
 
-private lemma abs_add_sub_le (A B C : ℝ) :
-    |A + B - C| ≤ |A| + |B| + |C| := by
-  calc
-    |A + B - C| = |A + B + (-C)| := by ring_nf
-    _ ≤ |A + B| + |(-C)| := abs_add_le _ _
-    _ ≤ (|A| + |B|) + |(-C)| := by gcongr; exact abs_add_le _ _
-    _ = |A| + |B| + |C| := by rw [abs_neg]
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem chartChristoffelBracket_abs_le
     (g : SmoothRiemannianMetric I M) (α : M) (y : E) {Q : ℝ}
@@ -319,7 +311,13 @@ theorem chartChristoffelBracket_abs_le
     (i j l : Fin (Module.finrank ℝ E)) :
     |chartChristoffelBracket (I := I) g α i j l y| ≤ 3 * Q := by
   unfold chartChristoffelBracket
-  exact (abs_add_sub_le _ _ _).trans <| by
+  have htri (A B C : ℝ) : |A + B - C| ≤ |A| + |B| + |C| := by
+    calc
+      |A + B - C| = |A + B + (-C)| := by ring_nf
+      _ ≤ |A + B| + |(-C)| := abs_add_le _ _
+      _ ≤ (|A| + |B|) + |(-C)| := by gcongr; exact abs_add_le _ _
+      _ = |A| + |B| + |C| := by rw [abs_neg]
+  exact (htri _ _ _).trans <| by
     calc
       |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartGramOnE (I := I) g α l j) y| +
             |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartGramOnE (I := I) g α l i) y| +
@@ -367,7 +365,13 @@ theorem chartChristoffelBracketDeriv_abs_le
     (c i j l : Fin (Module.finrank ℝ E)) :
     |chartChristoffelBracketDeriv (I := I) g α c i j l y| ≤ 3 * Q := by
   unfold chartChristoffelBracketDeriv
-  exact (abs_add_sub_le _ _ _).trans <| by
+  have htri (A B C : ℝ) : |A + B - C| ≤ |A| + |B| + |C| := by
+    calc
+      |A + B - C| = |A + B + (-C)| := by ring_nf
+      _ ≤ |A + B| + |(-C)| := abs_add_le _ _
+      _ ≤ (|A| + |B|) + |(-C)| := by gcongr; exact abs_add_le _ _
+      _ = |A| + |B| + |C| := by rw [abs_neg]
+  exact (htri _ _ _).trans <| by
     calc
       |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) c
             (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartGramOnE (I := I) g α l j)) y| +
