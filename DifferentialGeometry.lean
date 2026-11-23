@@ -8090,7 +8090,6 @@ public import DifferentialGeometry.Geometry.Comparison.PairedAngleExtension
 public import DifferentialGeometry.Geometry.Comparison.PairedAngleLocalization
 public import DifferentialGeometry.Geometry.Comparison.PairedAnglePerturbation
 public import DifferentialGeometry.Geometry.Comparison.PairedChartQuality
-public import DifferentialGeometry.Geometry.Comparison.PairedCompactPatch
 public import DifferentialGeometry.Geometry.Comparison.PairedDistanceLocalOpenness
 public import DifferentialGeometry.Geometry.Comparison.PairedDistanceOpenness
 public import DifferentialGeometry.Geometry.Comparison.PairedDistanceResidual
