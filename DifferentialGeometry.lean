@@ -13125,7 +13125,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.Restar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.TimeDerivativeMaintenance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterCurvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterCurvatureBridge
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterSupplyCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterSupplyCompatibility
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterSupplyExtendedCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterSupplyOfRetention
