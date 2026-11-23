@@ -123,9 +123,6 @@ def verticalFace : Set W.Carrier :=
 def horizontalFace : Set W.Carrier :=
   frontier Kc.M₂ ∩ Bs.source 1
 
-theorem isCompact_K₃ : IsCompact Kc.K₃ :=
-  isCompact_iUnion fun k => isCompact_Icc.image_of_continuousOn (Kc.arc_smooth k).continuousOn
-
 theorem closure_interior_piece : closure (interior Kc.piece) = Kc.piece :=
   Kc.piece_regular
 
@@ -167,7 +164,7 @@ variable {C : Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : Bases C}
 
 theorem slimCut : BoundarySlimCut Bs Kc.K₃ where
   subset_base := iUnion_subset fun k => Kc.arc_subset_base k
-  isCompact := Kc.isCompact_K₃
+  isCompact := isCompact_iUnion fun k => isCompact_Icc.image_of_continuousOn (Kc.arc_smooth k).continuousOn
   slabs_subset := Kc.slabs_subset
   faces_subset := Kc.faces_subset
   piece_regular := Kc.piece_regular

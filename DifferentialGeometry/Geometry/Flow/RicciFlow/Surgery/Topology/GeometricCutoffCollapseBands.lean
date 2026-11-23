@@ -84,9 +84,6 @@ theorem iUnion_compactBandParameters :
       (show (0 : ℝ) < -(x.2 : ℝ) from neg_pos.mpr hx)
     exact mem_iUnion.mpr ⟨n, by change (x.2 : ℝ) ≤ -(1 / ((n : ℝ) + 1)); linarith⟩
 
-theorem isCompact_collapseBandSource_range : IsCompact (range w.collapseBandSource) :=
-  isCompact_range w.collapseBandSource.continuous
-
 theorem isCompact_collapseBandSource_piece (n : ℕ) :
     IsCompact (w.collapseBandSource '' w.compactBandParameters n) :=
   (w.isCompact_compactBandParameters n).image w.collapseBandSource.continuous
@@ -235,7 +232,7 @@ def collapseBandHull : Set (H.event i).incoming.terminalRegularOpen :=
 theorem isCompact_collapseBandHull : IsCompact G.collapseBandHull := by
   let : CompactSpace (H.event i).old := isCompact_iff_compactSpace.mp (H.event i).old_compact
   exact (isCompact_range (H.event i).oldTerminal.continuous).union
-    (isCompact_iUnion fun b => (G.static b).witness.isCompact_collapseBandSource_range)
+    (isCompact_iUnion fun b => isCompact_range (G.static b).witness.collapseBandSource.continuous)
 
 theorem oldTerminal_subset_collapseBandHull : range (H.event i).oldTerminal ⊆ G.collapseBandHull :=
   subset_union_left
