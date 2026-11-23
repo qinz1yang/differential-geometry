@@ -224,4 +224,48 @@ theorem exists_scale_eventually_open_ball_model_type [NoncompactSpace N] {mdim :
     rw [hΨbs] at h
     exact h
 
+
+theorem exists_scale_eventually_open_balls_diffeomorphic [NoncompactSpace N] {mdim : ℕ}
+    (hdim : Module.finrank ℝ E = mdim + 1) (g : SmoothRiemannianMetric I N)
+    (hNorm : IsMetricNorm (I := I) (M := N) g) (hsec : ∀ x, SectionalBoundedBelowAt g x 0)
+    (n : N) {C : Type} [MetricSpace C] {o : C} (Hc : RadialConeData o)
+    (hcone : ∀ τ : ℝ, 0 < τ → τ < 1 → ∃ R₀ : ℝ, ∀ R : ℝ, ∀ hR : 0 < R, R₀ ≤ R →
+      Nonempty (@KleinerLottApprox N C (m.rescale R⁻¹ (inv_pos.mpr hR)) _ n o τ))
+    (gSeq : ∀ i, SmoothRiemannianMetric I (M i)) (hSeqNorm : ∀ i, IsMetricNorm (gSeq i))
+    (j : ∀ i, PartialDiffeomorph I I N (M i) ∞)
+    (hGH : PointedGHConverges (fun i => j i n) n)
+    (hC1 : ∀ r : ℝ, 0 < r → ∃ i₀ : ℕ, ∃ hsub : ∀ k,
+      ((⟨Metric.ball n r, Metric.isOpen_ball⟩ : TopologicalSpace.Opens N) : Set N) ⊆
+        (j (k + i₀)).source,
+      ∀ C : Set (⟨Metric.ball n r, Metric.isOpen_ball⟩ : TopologicalSpace.Opens N),
+        IsCompact C → MetricCPConvergenceOn C 1
+          (fun k => PartialDiffeomorph.pullbackMetricOn (j (k + i₀)) _ (hsub k) (gSeq (k + i₀)))
+          (g.restrictOpen _) (g.restrictOpen _))
+    (Hb : ℕ → ℝ) (hHb : Tendsto Hb atTop atTop)
+    (hsecM : ∀ i, ∀ y ∈ Metric.ball (j i n) (Hb i),
+      SectionalBoundedBelowAt (gSeq i) y (-((Hb i)⁻¹ ^ 2))) :
+    ∃ R₀ : ℝ, 0 < R₀ ∧ ∀ R : ℝ, R₀ ≤ R → ∀ᶠ i in atTop, ∀ ρ₁ ∈ Icc (1 / 5 : ℝ) 2,
+      ∀ ρ₂ ∈ Icc (1 / 5 : ℝ) 2, ∃ Ψ : PartialDiffeomorph I I (M i) (M i) ∞,
+        Ψ.source = Metric.ball (j i n) (ρ₁ * R) ∧ Ψ.target = Metric.ball (j i n) (ρ₂ * R) := by
+  obtain ⟨R₀, hR₀, hall⟩ := exists_scale_eventually_open_ball_model_type hdim g hNorm hsec n Hc
+    hcone gSeq hSeqNorm j hGH hC1 Hb hHb hsecM
+  refine ⟨R₀, hR₀, fun R hR => ?_⟩
+  filter_upwards [hall R hR] with i hi ρ₁ hρ₁ ρ₂ hρ₂
+  obtain ⟨Ψ₁, h1s, h1t⟩ := hi ρ₁ hρ₁
+  obtain ⟨Ψ₂, h2s, h2t⟩ := hi ρ₂ hρ₂
+  refine ⟨Ψ₁.trans Ψ₂.symm, ?_, ?_⟩
+  · rw [PartialDiffeomorph.trans_source, h1s, PartialDiffeomorph.symm_source, h2t, preimage_univ,
+      inter_univ]
+  · ext y
+    constructor
+    · intro hy
+      have hy' : y ∈ Ψ₂.source := hy.1
+      rwa [h2s] at hy'
+    · intro hy
+      have hy' : y ∈ Ψ₂.source := by rwa [h2s]
+      refine ⟨hy', ?_⟩
+      change Ψ₂ y ∈ Ψ₁.target
+      rw [h1t]
+      exact mem_univ _
+
 end DifferentialGeometry.Geometry.Collapse
