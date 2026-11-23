@@ -150,12 +150,6 @@ theorem laplacian_eq_chart_hessian_trace [I.Boundaryless]
   rw [chartBasisFamily_apply, chartBasisFamily_apply]
   rw [chartAlphaMatrixIdentity_holds (I := I) g α hf hx i j]
 
-omit [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M] in
-theorem connLaplacian_function_eq_chartLaplacian [I.Boundaryless]
-    (g : SmoothRiemannianMetric I M)
-    {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (x : M) :
-    connLaplacianFunction (I := I) g hf x = ΔG (I := I) g ⟨_, hf⟩ x := rfl
-
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 theorem traceFun_abstractHessian_eq_laplacian [I.Boundaryless]
@@ -188,7 +182,7 @@ theorem traceFun_abstractHessian_eq_connLaplacian [I.Boundaryless]
       chartInvGramMatrix (I := I) g x x i j = if i = j then (1 : ℝ) else 0) :
     traceFun (I := I) (M := M) (abstractHessianBilin (I := I) g f) x =
       connLaplacianFunction (I := I) g hf x := by
-  rw [connLaplacian_function_eq_chartLaplacian (I := I) g hf x]
+  rw [connLaplacian_function_def (I := I) g hf x]
   exact traceFun_abstractHessian_eq_laplacian (I := I) g hf x h_orth
 
 end Connection
