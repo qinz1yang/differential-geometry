@@ -10651,6 +10651,7 @@ public import DifferentialGeometry.Geometry.Exponential.Variation.BranchHessian
 public import DifferentialGeometry.Geometry.Exponential.Variation.Jacobi
 public import DifferentialGeometry.Geometry.Exponential.Variation.Radial
 public import DifferentialGeometry.Geometry.Exponential.Variation.Smoothness
+public import DifferentialGeometry.Geometry.Exponential.Variation.Smoothness.Defs
 public import DifferentialGeometry.Geometry.Exponential.VolumeDensity
 public import DifferentialGeometry.Geometry.Fibration.ActiveSupportBound
 public import DifferentialGeometry.Geometry.Fibration.AdjustedScaleInputs

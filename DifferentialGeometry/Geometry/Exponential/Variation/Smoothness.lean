@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.PreconnectedPropagation
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Velocity
+public import DifferentialGeometry.Geometry.Exponential.Variation.Smoothness.Defs
 
 @[expose] public section
 
@@ -36,17 +37,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable [riemannianBundle : RiemannianBundle (fun (x : M) ↦ TangentSpace I x)]
 
 section DiagExp
-
-omit [ConnectedSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-def diagExp
-    [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
-    [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
-    (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g) :
-    TangentBundle I M → M × M :=
-  fun u => (u.proj, expMapIntrinsic (I := I) g hEnorm u.proj u.snd)
 
 omit [ConnectedSpace M] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -645,15 +635,6 @@ theorem expMapIntrinsic_eq_chartFlow_proj_residual
 end JointVariationSmooth
 
 section CoordMap
-
-def chartFlowVelocityCoordMap
-    (α : M) (γ : ℝ → M) (V₀ : ℝ → TangentBundle I M) (c : ℝ) :
-    ℝ × ℝ → E × E :=
-  fun p =>
-    (extChartAt I α (γ p.2),
-      chartFiberCoord (I := I) α
-        (TotalSpace.mk' E (E := (TangentSpace I : M → Type _)) (γ p.2)
-          ((p.1 / c) • (V₀ p.2).snd)))
 
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
