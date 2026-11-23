@@ -2959,7 +2959,6 @@ public import DifferentialGeometry.Analysis.ODE.InvariantHyperplane
 public import DifferentialGeometry.Analysis.ODE.InvariantSet.Basic
 public import DifferentialGeometry.Analysis.ODE.InvariantSet.Nagumo
 public import DifferentialGeometry.Analysis.ODE.InvariantSet.Naturality
-public import DifferentialGeometry.Analysis.ODE.InvariantSetLocal
 public import DifferentialGeometry.Analysis.ODE.JacobiComparison
 public import DifferentialGeometry.Analysis.ODE.LevelFlow
 public import DifferentialGeometry.Analysis.ODE.Linear
