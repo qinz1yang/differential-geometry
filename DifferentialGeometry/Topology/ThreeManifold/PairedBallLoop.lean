@@ -2,13 +2,973 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.PairedBallDistinctLocalMaps
 public import DifferentialGeometry.Topology.ThreeManifold.PairedBallGluing
-public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.FactorBallImage
+public import DifferentialGeometry.Topology.Manifold.ClosedOrientedPullback
+public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.CoreOrientationTransport
+public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Smooth
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Pullback
+public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.ConnectedSumOrientation
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Notation
+public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.LocalMaps
+public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.StandardModel
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.PositiveModel
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.ConnectedSumTopology
+public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.RetainedChart
+import all DifferentialGeometry.Topology.ThreeManifold.StandardFactors
+public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.CollarAbsorption
 
 @[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Metric
+
+section mergeSmoothTransport
+
+open Set Function
+open scoped Manifold ContDiff Topology
+
+namespace DifferentialGeometry.Topology
+
+universe u v
+abbrev SmoothTransport.E3 := EuclideanSpace ℝ (Fin 3)
+
+variable {M : ConnectedClosedOrientedManifold.{u} 3} {N : ConnectedClosedOrientedManifold.{v} 3}
+  (c d : OrientedBallChart M.toClosedOrientedManifold) (c' d' : OrientedBallChart N.toClosedOrientedManifold)
+  (hcd : Disjoint (c.chart '' Metric.closedBall 0 2) (d.chart '' Metric.closedBall 0 2))
+  (hcd' : Disjoint (c'.chart '' Metric.closedBall 0 2) (d'.chart '' Metric.closedBall 0 2))
+  (a : BoundaryAttachment) (F : ClosedOrientedManifold.OrientedDiffeomorph M.toClosedOrientedManifold N.toClosedOrientedManifold)
+  (hc : ∀ x ∈ Metric.closedBall (0 : SmoothTransport.E3) 2, F.val (c.chart x) = c'.chart x)
+  (hd : ∀ x ∈ Metric.closedBall (0 : SmoothTransport.E3) 2, F.val (d.chart x) = d'.chart x)
+  (s : SmoothSelfAttachment c' d' hcd' a)
+
+def SmoothSelfAttachment.pullback : SmoothSelfAttachment c d hcd a := by
+  let _ : ChartedSpace SmoothTransport.E3 (SelfAttachment.Quotient c'.toBallChart d'.toBallChart hcd' a.val.toHomeomorph) := s.charts
+  let _ : IsManifold (𝓡 3) ∞ (SelfAttachment.Quotient c'.toBallChart d'.toBallChart hcd' a.val.toHomeomorph) := s.smooth
+  let H := SelfAttachment.homeomorphOfChartTransport c.toBallChart d.toBallChart c'.toBallChart d'.toBallChart
+    hcd hcd' F.val.toHomeomorph hc hd a.val.toHomeomorph
+  let Q := s.toConnectedClosedOrientedManifold.pullback H
+  let _ : ChartedSpace SmoothTransport.E3 (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd a.val.toHomeomorph) := Q.charts
+  let _ : IsManifold (𝓡 3) ∞ (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd a.val.toHomeomorph) := Q.smooth
+  let hlocal := SelfAttachment.local_maps_of_chart_transport c.toBallChart d.toBallChart
+    c'.toBallChart d'.toBallChart F.val hc hd hcd hcd' a.val.toHomeomorph
+    s.core_localDiffeomorph s.band_localDiffeomorph s.lower_localDiffeomorph s.upper_localDiffeomorph
+  let hcore := hlocal.1
+  let hband := hlocal.2.1
+  let hlower := hlocal.2.2.1
+  let hupper := hlocal.2.2.2
+  refine {
+    charts := Q.charts
+    smooth := Q.smooth
+    orientation := Q.orientation
+    core_localDiffeomorph := hcore
+    band_localDiffeomorph := hband
+    lower_localDiffeomorph := hlower
+    upper_localDiffeomorph := hupper
+    core_preserves_orientation := ?_ }
+  exact SelfAttachment.core_orientation_of_chart_transport c.toBallChart d.toBallChart c'.toBallChart d'.toBallChart
+    F.val hc hd hcd hcd' a.val.toHomeomorph M.orientation N.orientation F.property s.orientation
+    s.core_localDiffeomorph s.core_preserves_orientation Q.orientation
+    (s.toConnectedClosedOrientedManifold.pullbackOrientedDiffeomorph H).property hcore
+
+def SmoothSelfAttachment.pullbackEquiv : ClosedOrientedManifold.OrientedDiffeomorph
+    (SmoothSelfAttachment.pullback c d c' d' hcd hcd' a F hc hd s).toConnectedClosedOrientedManifold.toClosedOrientedManifold
+    s.toConnectedClosedOrientedManifold.toClosedOrientedManifold := by
+  let E := s.toConnectedClosedOrientedManifold.pullbackOrientedDiffeomorph
+    (SelfAttachment.homeomorphOfChartTransport c.toBallChart d.toBallChart c'.toBallChart d'.toBallChart
+      hcd hcd' F.val.toHomeomorph hc hd a.val.toHomeomorph)
+  exact ⟨E.val, E.property⟩
+
+end DifferentialGeometry.Topology
+
+end mergeSmoothTransport
+
+section mergeConnectedSumSmooth
+
+open Set Function
+open scoped Manifold ContDiff Topology
+
+namespace DifferentialGeometry.Topology
+
+universe u v
+abbrev ConnectedSumSmooth.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev ConnectedSumSmooth.CollarModel := (𝓡 2).prod 𝓘(ℝ, ℝ)
+
+variable {M : ConnectedClosedOrientedManifold.{u} 3} {N : ConnectedClosedOrientedManifold.{v} 3}
+  (m : OrientedBallChart M.toClosedOrientedManifold) (e c d : OrientedBallChart N.toClosedOrientedManifold)
+  (a b : BoundaryAttachment)
+  (hec : Disjoint (e.chart '' Metric.closedBall 0 2) (c.chart '' Metric.closedBall 0 2))
+  (hed : Disjoint (e.chart '' Metric.closedBall 0 2) (d.chart '' Metric.closedBall 0 2))
+  (hcd : Disjoint (c.chart '' Metric.closedBall 0 2) (d.chart '' Metric.closedBall 0 2))
+  (c' d' : OrientedBallChart (smoothConnectedSum M N m e a).toConnectedClosedOrientedManifold.toClosedOrientedManifold)
+  (hc' : ∀ x ∈ Metric.closedBall (0 : ConnectedSumSmooth.E3) 2, ∃ hx,
+    c'.chart x = ConnectedSumQuotient.inr m.toBallChart e.toBallChart a.val.toHomeomorph ⟨c.chart x, hx⟩)
+  (hd' : ∀ x ∈ Metric.closedBall (0 : ConnectedSumSmooth.E3) 2, ∃ hx,
+    d'.chart x = ConnectedSumQuotient.inr m.toBallChart e.toBallChart a.val.toHomeomorph ⟨d.chart x, hx⟩)
+  (hcd' : Disjoint (c'.chart '' Metric.closedBall 0 2) (d'.chart '' Metric.closedBall 0 2))
+  (s : SmoothSelfAttachment c d hcd b)
+  (e' : OrientedBallChart s.toConnectedClosedOrientedManifold.toClosedOrientedManifold)
+  (he' : ∀ x ∈ Metric.closedBall (0 : ConnectedSumSmooth.E3) 2,
+    ∃ hx : e.chart x ∈ (c.chart '' Metric.ball 0 1 ∪ d.chart '' Metric.ball 0 1)ᶜ,
+      e'.chart x = SelfAttachment.coreInclusion c.toBallChart d.toBallChart hcd b.val.toHomeomorph ⟨e.chart x, hx⟩)
+
+def smoothSelfAttachmentConnectedSum : SmoothSelfAttachment c' d' hcd' b := by
+  let _ : ChartedSpace ConnectedSumSmooth.E3 (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd b.val.toHomeomorph) := s.charts
+  let t := smoothConnectedSum M s.toConnectedClosedOrientedManifold m e' a
+  let T := t.toConnectedClosedOrientedManifold
+  let _ := t.charts
+  let _ := t.smooth
+  let H : SelfAttachment.Quotient c'.toBallChart d'.toBallChart hcd' b.val.toHomeomorph ≃ₜ T.Carrier :=
+    selfAttachmentConnectedSumHomeomorph m e c d a hec hed hcd c' d' hc' hd' hcd' b.val.toHomeomorph e'.toBallChart he'
+  let Q := T.pullback H
+  let _ : ChartedSpace ConnectedSumSmooth.E3 (SelfAttachment.Quotient c'.toBallChart d'.toBallChart hcd' b.val.toHomeomorph) := Q.charts
+  let _ : IsManifold (𝓡 3) ∞ (SelfAttachment.Quotient c'.toBallChart d'.toBallChart hcd' b.val.toHomeomorph) := Q.smooth
+  let G := T.pullbackOrientedDiffeomorph H
+  have hcore : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞
+      (SelfAttachment.coreInteriorInclusion c'.toBallChart d'.toBallChart hcd' b.val.toHomeomorph) :=
+    isLocalDiffeomorph_pullback_of_comp H _
+      (selfAttachmentConnectedSumHomeomorph_core_localDiffeomorph m e c d a b hec hed hcd c' d' hc' hd' hcd' s e' he')
+  have hband : IsLocalDiffeomorph ConnectedSumSmooth.CollarModel (𝓡 3) ∞
+      (SelfAttachment.bandInteriorInclusion c'.toBallChart d'.toBallChart hcd' b.val.toHomeomorph) :=
+    isLocalDiffeomorph_pullback_of_comp H _
+      (selfAttachmentConnectedSumHomeomorph_band_localDiffeomorph m e c d a b hec hed hcd c' d' hc' hd' hcd' s e' he')
+  have hlower : ∀ z, IsLocalDiffeomorphAt ConnectedSumSmooth.CollarModel (𝓡 3) ∞
+      (SelfAttachment.lowerCollar c'.toBallChart d'.toBallChart hcd' b.val.toHomeomorph) (SelfAttachment.collarZero z) :=
+    fun z => isLocalDiffeomorphAt_pullback_of_comp H _ _
+      (selfAttachmentConnectedSumHomeomorph_lower_localDiffeomorph m e c d a b hec hed hcd c' d' hc' hd' hcd' s e' he' z)
+  have hupper : ∀ z, IsLocalDiffeomorphAt ConnectedSumSmooth.CollarModel (𝓡 3) ∞
+      (SelfAttachment.upperCollar c'.toBallChart d'.toBallChart hcd' b.val.toHomeomorph) (SelfAttachment.collarZero z) :=
+    fun z => isLocalDiffeomorphAt_pullback_of_comp H _ _
+      (selfAttachmentConnectedSumHomeomorph_upper_localDiffeomorph m e c d a b hec hed hcd c' d' hc' hd' hcd' s e' he' z)
+  refine {
+    charts := Q.charts
+    smooth := Q.smooth
+    orientation := Q.orientation
+    core_localDiffeomorph := hcore
+    band_localDiffeomorph := hband
+    lower_localDiffeomorph := hlower
+    upper_localDiffeomorph := hupper
+    core_preserves_orientation := ?_ }
+  let S := smoothConnectedSum M N m e a
+  let _ : ChartedSpace ConnectedSumSmooth.E3 (ConnectedSumQuotient m.toBallChart e.toBallChart a.val.toHomeomorph) := S.charts
+  let _ : IsManifold (𝓡 3) ∞ (ConnectedSumQuotient m.toBallChart e.toBallChart a.val.toHomeomorph) := S.smooth
+  have hcomp : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞
+      (H ∘ SelfAttachment.coreInteriorInclusion c'.toBallChart d'.toBallChart hcd' b.val.toHomeomorph) :=
+    selfAttachmentConnectedSumHomeomorph_core_localDiffeomorph m e c d a b hec hed hcd c' d' hc' hd' hcd' s e' he'
+  exact Manifold.localDiffeomorph_orientation_of_comp_eq
+    (SelfAttachment.coreInteriorInclusion c'.toBallChart d'.toBallChart hcd' b.val.toHomeomorph)
+    (H ∘ SelfAttachment.coreInteriorInclusion c'.toBallChart d'.toBallChart hcd' b.val.toHomeomorph)
+    hcore hcomp
+    (Diffeomorph.refl (𝓡 3) (SelfAttachment.coreInterior c'.toBallChart d'.toBallChart) ∞)
+    G.val rfl
+    (S.orientation.restrictOpen (SelfAttachment.coreInterior c'.toBallChart d'.toBallChart))
+    (S.orientation.restrictOpen (SelfAttachment.coreInterior c'.toBallChart d'.toBallChart))
+    Q.orientation T.orientation
+    (Diffeomorph.preservesOrientation_refl _)
+    G.property
+    (selfAttachmentConnectedSumHomeomorph_core_orientation m e c d a b hec hed hcd c' d' hc' hd' hcd' s e' he')
+
+def smoothSelfAttachmentConnectedSumEquiv : ClosedOrientedManifold.OrientedDiffeomorph
+    (smoothSelfAttachmentConnectedSum m e c d a b hec hed hcd c' d' hc' hd' hcd' s e' he').toConnectedClosedOrientedManifold.toClosedOrientedManifold
+    (smoothConnectedSum M s.toConnectedClosedOrientedManifold m e' a).toConnectedClosedOrientedManifold.toClosedOrientedManifold := by
+  let _ : ChartedSpace ConnectedSumSmooth.E3 (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd b.val.toHomeomorph) := s.charts
+  let T := (smoothConnectedSum M s.toConnectedClosedOrientedManifold m e' a).toConnectedClosedOrientedManifold
+  let H : SelfAttachment.Quotient c'.toBallChart d'.toBallChart hcd' b.val.toHomeomorph ≃ₜ T.Carrier :=
+    selfAttachmentConnectedSumHomeomorph m e c d a hec hed hcd c' d' hc' hd' hcd' b.val.toHomeomorph e'.toBallChart he'
+  let E := T.pullbackOrientedDiffeomorph H
+  exact ⟨E.val, E.property⟩
+
+end DifferentialGeometry.Topology
+
+end mergeConnectedSumSmooth
+
+section mergeSphereLocalMaps
+
+open Set Function Filter
+open scoped Manifold ContDiff Topology
+
+namespace DifferentialGeometry.Topology.Manifold
+
+abbrev LocalMaps.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev LocalMaps.E4 := EuclideanSpace ℝ (Fin 4)
+abbrev LocalMaps.S2 := Metric.sphere (0 : LocalMaps.E3) 1
+abbrev LocalMaps.S3 := Metric.sphere (0 : LocalMaps.E4) 1
+abbrev LocalMaps.CollarModel := (𝓡 2).prod 𝓘(ℝ, ℝ)
+
+variable (P : LocalMaps.S3) (a : LocalMaps.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ LocalMaps.S2)
+  (D : ℝ ≃ₘ[ℝ] ℝ) (hI : D '' Icc (0 : ℝ) 1 = Icc (0 : ℝ) 1)
+  (h0 : D 0 = 0) (h1 : D 1 = 1)
+  (J : SphereMappingTorusIsotopy) (hJtarget : J.target = sphereSelfAttachmentMonodromy a)
+  (hJ : ContMDiff LocalMaps.CollarModel (𝓡 2) ∞ (fun p : SphereTwo × ℝ => J.isotopy p.2 p.1))
+  (hJi : ContMDiff LocalMaps.CollarModel (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (J.isotopy p.2).symm p.1))
+
+include hJ hJi in
+theorem sphereSelfAttachmentStandard_bandInterior_isLocalDiffeomorph :
+    let _ := sphereSelfAttachmentStandardCharts P a D hI h0 h1 J hJtarget
+    IsLocalDiffeomorph LocalMaps.CollarModel (𝓡 3) ∞
+      (SelfAttachment.bandInteriorInclusion (stereographicSmallBallChart P)
+        (oppositeStereographicSmallBallChart P) (stereographicSmallBallChart_disjoint P) a.toHomeomorph) := by
+  let _ := sphereSelfAttachmentChartedSpace P a D hI h0 h1 J hJtarget
+  let F : Diffeomorph LocalMaps.CollarModel ((𝓡 2).prod (𝓡 1)) (SphereSelfAttachment P a) SphereTwoTimesCircle ∞ :=
+    sphereSelfAttachmentDiffeomorphSphereTwoTimesCircle P a D hI h0 h1 J hJtarget
+  have h := sphereSelfAttachmentBandInterior_isLocalDiffeomorph P a D hI h0 h1 J hJtarget hJ hJi
+  have h1loc := DifferentialGeometry.isLocalDiffeomorph_comp F.isLocalDiffeomorph h
+  have h2loc := DifferentialGeometry.isLocalDiffeomorph_comp
+    sphereTwoTimesCircleModelCopy.equiv.isLocalDiffeomorph h1loc
+  let _ := sphereSelfAttachmentStandardCharts P a D hI h0 h1 J hJtarget
+  let G : Diffeomorph (𝓡 3) (𝓡 3) (SphereSelfAttachment P a) sphereTwoTimesCircleLift.Carrier ∞ :=
+    sphereSelfAttachmentStandardDiffeomorph P a D hI h0 h1 J hJtarget
+  have h3 := DifferentialGeometry.isLocalDiffeomorph_comp G.symm.isLocalDiffeomorph h2loc
+  have heq : G.symm ∘ (sphereTwoTimesCircleModelCopy.equiv ∘ (F ∘ sphereSelfAttachmentBandInterior P a)) =
+      sphereSelfAttachmentBandInterior P a := by
+    funext y
+    exact (sphereSelfAttachmentStandardHomeomorph P a D hI h0 h1 J hJtarget).symm_apply_apply _
+  change IsLocalDiffeomorph LocalMaps.CollarModel (𝓡 3) ∞ (sphereSelfAttachmentBandInterior P a)
+  intro x
+  exact IsLocalDiffeomorphAt.of_eventuallyEq (Filter.EventuallyEq.of_eq heq.symm) (h3 x)
+
+include hJ hJi in
+theorem sphereSelfAttachmentStandard_coreInterior_isLocalDiffeomorph :
+    let _ := sphereSelfAttachmentStandardCharts P a D hI h0 h1 J hJtarget
+    IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞
+      (SelfAttachment.coreInteriorInclusion (stereographicSmallBallChart P)
+        (oppositeStereographicSmallBallChart P) (stereographicSmallBallChart_disjoint P) a.toHomeomorph) := by
+  let _ := sphereSelfAttachmentStandardCharts P a D hI h0 h1 J hJtarget
+  let U := SelfAttachment.coreInterior (stereographicSmallBallChart P) (oppositeStereographicSmallBallChart P)
+  have hmem (x : U) : x.val ∈ sphereDoublePuncturedInteriorImage P D hI := by
+    change x.val ∈ (sphereDoublePuncturedInteriorImage P D hI : Set LocalMaps.S3)
+    rw [sphereDoublePuncturedInteriorImage_eq P D hI h0 h1]
+    exact x.property
+  let f : U → sphereDoublePuncturedInteriorImage P D hI := fun x => ⟨x.val, hmem x⟩
+  have hf : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ f := fun x =>
+    DifferentialGeometry.isLocalDiffeomorphAt_subtypeCodRestrict hmem
+      (DifferentialGeometry.isLocalDiffeomorph_subtype_val U x)
+  have hcomp := DifferentialGeometry.isLocalDiffeomorph_comp
+    (sphereSelfAttachmentStandard_core_isLocalDiffeomorph P a D hI h0 h1 J hJtarget hJ hJi) hf
+  have heq : sphereSelfAttachmentCoreMap P a D hI ∘ f =
+      SelfAttachment.coreInteriorInclusion (stereographicSmallBallChart P)
+        (oppositeStereographicSmallBallChart P) (stereographicSmallBallChart_disjoint P) a.toHomeomorph := by
+    funext x
+    obtain ⟨hx, hval⟩ := sphereSelfAttachmentCoreMap_eq P a D hI (f x)
+    exact hval
+  rwa [heq] at hcomp
+
+private def collarProductOpen : TopologicalSpace.Opens (LocalMaps.S2 × ℝ) :=
+  ⟨univ ×ˢ ConnectedSumQuotient.collarInterval, isOpen_univ.prod ConnectedSumQuotient.collarInterval.isOpen⟩
+
+private def collarProductDiffeomorph :
+    Diffeomorph LocalMaps.CollarModel LocalMaps.CollarModel collarProductOpen SelfAttachment.CollarDomain ∞ where
+  toFun p := (p.val.1, ⟨p.val.2, p.property.2⟩)
+  invFun p := ⟨(p.1, p.2.val), mem_univ _, p.2.property⟩
+  left_inv p := rfl
+  right_inv p := rfl
+  contMDiff_toFun := by
+    apply ContMDiff.prodMk
+    · exact contMDiff_fst.comp contMDiff_subtype_val
+    · apply (ContMDiff.subtypeVal_comp_iff ConnectedSumQuotient.collarInterval _).mp
+      exact contMDiff_snd.comp contMDiff_subtype_val
+  contMDiff_invFun := by
+    apply (ContMDiff.subtypeVal_comp_iff collarProductOpen _).mp
+    exact contMDiff_fst.prodMk (contMDiff_subtype_val.comp contMDiff_snd)
+
+private def reverseParameter (b : LocalMaps.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ LocalMaps.S2)
+    (p : Topology.sphereMappingTorusSeamDomain) : SelfAttachment.CollarDomain :=
+  (b p.val.1, ⟨-p.val.2, by
+    constructor <;> linarith [p.property.2.1, p.property.2.2]⟩)
+
+private theorem reverseParameter_isLocalDiffeomorph (b : LocalMaps.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ LocalMaps.S2) :
+    IsLocalDiffeomorph LocalMaps.CollarModel LocalMaps.CollarModel ∞ (reverseParameter b) := by
+  let F := b.prodCongr (ContinuousLinearEquiv.neg ℝ : ℝ ≃L[ℝ] ℝ).toDiffeomorph
+  have hres := DifferentialGeometry.isLocalDiffeomorph_restrict_open Topology.sphereMappingTorusSeamDomain
+    (F.isLocalDiffeomorph.isLocalDiffeomorphOn Topology.sphereMappingTorusSeamDomain)
+  have hmem (p : Topology.sphereMappingTorusSeamDomain) : F p.val ∈ collarProductOpen := by
+    refine ⟨mem_univ _, ?_⟩
+    change -(1 / 2 : ℝ) < -p.val.2 ∧ -p.val.2 < 1 / 2
+    constructor <;> linarith [p.property.2.1, p.property.2.2]
+  have hloc : IsLocalDiffeomorph LocalMaps.CollarModel LocalMaps.CollarModel ∞
+      (fun p : Topology.sphereMappingTorusSeamDomain => (⟨F p.val, hmem p⟩ : collarProductOpen)) := by
+    intro p
+    exact DifferentialGeometry.isLocalDiffeomorphAt_subtypeCodRestrict hmem (hres p)
+  exact DifferentialGeometry.isLocalDiffeomorph_comp collarProductDiffeomorph.isLocalDiffeomorph hloc
+
+theorem sphereSelfAttachmentStandard_lower_localDiffeomorph
+    (hlow : (D : ℝ → ℝ) =ᶠ[𝓝 0] (fun t => t / 15)) (z : LocalMaps.S2) :
+    let _ := sphereSelfAttachmentStandardCharts P a D hI h0 h1 J hJtarget
+    IsLocalDiffeomorphAt LocalMaps.CollarModel (𝓡 3) ∞
+      (SelfAttachment.lowerCollar (stereographicSmallBallChart P)
+        (oppositeStereographicSmallBallChart P) (stereographicSmallBallChart_disjoint P) a.toHomeomorph)
+      (SelfAttachment.collarZero z) := by
+  let _ := sphereSelfAttachmentStandardCharts P a D hI h0 h1 J hJtarget
+  let p : Topology.sphereMappingTorusSeamDomain := ⟨(z, 0), mem_univ _, by norm_num⟩
+  have hparam := reverseParameter_isLocalDiffeomorph (Diffeomorph.refl (𝓡 2) LocalMaps.S2 ∞) p
+  have hraw := sphereSelfAttachmentStandard_lowerCollar_isLocalDiffeomorphAt
+    P a D hI h0 h1 J hJtarget hlow z
+  have h := DifferentialGeometry.isLocalDiffeomorphAt_of_comp
+    (f := reverseParameter (Diffeomorph.refl (𝓡 2) LocalMaps.S2 ∞))
+    (g := SelfAttachment.lowerCollar (stereographicSmallBallChart P)
+      (oppositeStereographicSmallBallChart P) (stereographicSmallBallChart_disjoint P) a.toHomeomorph)
+    hraw hparam
+  have heq : reverseParameter (Diffeomorph.refl (𝓡 2) LocalMaps.S2 ∞) p = SelfAttachment.collarZero z := by
+    refine Prod.ext ?_ ?_
+    · rfl
+    · exact Subtype.ext (neg_zero)
+  rwa [heq] at h
+
+include hJ hJi in
+theorem sphereSelfAttachmentStandard_upper_localDiffeomorph
+    (hupp : (D : ℝ → ℝ) =ᶠ[𝓝 1] (fun t => (16 / (2 - t) - 1) / 15)) (z : LocalMaps.S2) :
+    let _ := sphereSelfAttachmentStandardCharts P a D hI h0 h1 J hJtarget
+    IsLocalDiffeomorphAt LocalMaps.CollarModel (𝓡 3) ∞
+      (SelfAttachment.upperCollar (stereographicSmallBallChart P)
+        (oppositeStereographicSmallBallChart P) (stereographicSmallBallChart_disjoint P) a.toHomeomorph)
+      (SelfAttachment.collarZero z) := by
+  let _ := sphereSelfAttachmentStandardCharts P a D hI h0 h1 J hJtarget
+  let b := sphereSelfAttachmentMonodromy a
+  let p : Topology.sphereMappingTorusSeamDomain := ⟨(b.symm z, 0), mem_univ _, by norm_num⟩
+  have hparam := reverseParameter_isLocalDiffeomorph b p
+  have hraw := sphereSelfAttachmentStandard_upperCollar_isLocalDiffeomorphAt
+    P a D hI h0 h1 J hJtarget hJ hJi hupp (b.symm z)
+  have h := DifferentialGeometry.isLocalDiffeomorphAt_of_comp
+    (f := reverseParameter b)
+    (g := SelfAttachment.upperCollar (stereographicSmallBallChart P)
+      (oppositeStereographicSmallBallChart P) (stereographicSmallBallChart_disjoint P) a.toHomeomorph)
+    hraw hparam
+  have heq : reverseParameter b p = SelfAttachment.collarZero z := by
+    refine Prod.ext ?_ ?_
+    · exact b.apply_symm_apply z
+    · exact Subtype.ext (neg_zero)
+  rwa [heq] at h
+
+end DifferentialGeometry.Topology.Manifold
+
+end mergeSphereLocalMaps
+
+section mergePositiveLocalMaps
+
+open Set Function Filter
+open scoped Manifold ContDiff Topology
+
+namespace DifferentialGeometry.Topology
+
+open DifferentialGeometry.Topology.Manifold
+
+abbrev PositiveLocalMaps.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev PositiveLocalMaps.E4 := EuclideanSpace ℝ (Fin 4)
+abbrev PositiveLocalMaps.S2 := Metric.sphere (0 : PositiveLocalMaps.E3) 1
+abbrev PositiveLocalMaps.S3 := Metric.sphere (0 : PositiveLocalMaps.E4) 1
+abbrev PositiveLocalMaps.CollarModel := (𝓡 2).prod 𝓘(ℝ, ℝ)
+
+private def angularCollarDiffeomorph (B : PositiveLocalMaps.E3 ≃ₗᵢ[ℝ] PositiveLocalMaps.E3) :
+    Diffeomorph PositiveLocalMaps.CollarModel PositiveLocalMaps.CollarModel SelfAttachment.CollarDomain SelfAttachment.CollarDomain ∞ :=
+  (Geometry.sphereDiffeo (n := 2) B).prodCongr
+    (Diffeomorph.refl 𝓘(ℝ, ℝ) ConnectedSumQuotient.collarInterval ∞)
+
+private def angularBand (B : PositiveLocalMaps.E3 ≃ₗᵢ[ℝ] PositiveLocalMaps.E3) (p : SelfAttachment.bandInterior) :
+    SelfAttachment.bandInterior :=
+  ⟨(Geometry.sphereDiffeo (n := 2) B p.val.1, p.val.2), mem_univ _, p.property.2⟩
+
+private theorem angularBand_isLocalDiffeomorph (B : PositiveLocalMaps.E3 ≃ₗᵢ[ℝ] PositiveLocalMaps.E3) :
+    IsLocalDiffeomorph PositiveLocalMaps.CollarModel PositiveLocalMaps.CollarModel ∞ (angularBand B) := by
+  let F := (Geometry.sphereDiffeo (n := 2) B).prodCongr (Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞)
+  have hr := DifferentialGeometry.isLocalDiffeomorph_restrict_open SelfAttachment.bandInterior
+    (F.isLocalDiffeomorph.isLocalDiffeomorphOn SelfAttachment.bandInterior)
+  intro x
+  exact DifferentialGeometry.isLocalDiffeomorphAt_subtypeCodRestrict
+    (fun p : SelfAttachment.bandInterior => show F p.val ∈ SelfAttachment.bandInterior from
+      ⟨mem_univ _, p.property.2⟩) (hr x)
+
+theorem image_closedBall_common_isometry
+    (B : PositiveLocalMaps.E3 ≃ₗᵢ[ℝ] PositiveLocalMaps.E3) (c c' : BallChart 3 (𝓡 3) PositiveLocalMaps.S3)
+    (h : ∀ x, c'.chart x = c.chart (B x)) :
+    c'.chart '' Metric.closedBall 0 1 = c.chart '' Metric.closedBall 0 1 := by
+  ext y
+  constructor
+  · rintro ⟨x, hx, rfl⟩
+    exact ⟨B x, by simpa only [Metric.mem_closedBall, dist_zero_right, B.norm_map] using hx, (h x).symm⟩
+  · rintro ⟨x, hx, rfl⟩
+    refine ⟨B.symm x, by simpa only [Metric.mem_closedBall, dist_zero_right, B.symm.norm_map] using hx, ?_⟩
+    rw [h, B.apply_symm_apply]
+
+variable (P : PositiveLocalMaps.S3)
+  (c d : OrientedBallChart standardThreeSphere.toClosedOrientedManifold)
+  (hcd : Disjoint (c.chart '' Metric.closedBall 0 2) (d.chart '' Metric.closedBall 0 2))
+  (B : PositiveLocalMaps.E3 ≃ₗᵢ[ℝ] PositiveLocalMaps.E3)
+  (hc : ∀ x, c.chart x = (stereographicSmallBallChart P).chart (B x))
+  (hd : ∀ x, d.chart x = (oppositeStereographicSmallBallChart P).chart (B x))
+  (D : ℝ ≃ₘ[ℝ] ℝ) (hI : D '' Icc (0 : ℝ) 1 = Icc (0 : ℝ) 1)
+  (h0 : D 0 = 0) (h1 : D 1 = 1)
+
+private theorem positiveSphereAttachmentHomeomorph_lower (p : SelfAttachment.CollarDomain) :
+    positiveSphereAttachmentHomeomorph P c d hcd B hc hd
+      (SelfAttachment.lowerCollar c.toBallChart d.toBallChart hcd antipodalAttachment.toHomeomorph p) =
+    SelfAttachment.lowerCollar (stereographicSmallBallChart P) (oppositeStereographicSmallBallChart P)
+      (stereographicSmallBallChart_disjoint P) antipodalAttachment.toHomeomorph (angularCollarDiffeomorph B p) :=
+  SelfAttachment.homeomorphOfAngularTransport_lowerCollar (stereographicSmallBallChart P)
+    (oppositeStereographicSmallBallChart P) c.toBallChart d.toBallChart
+    (stereographicSmallBallChart_disjoint P) hcd B (fun x _ => hc x) (fun x _ => hd x)
+    antipodalAttachment.toHomeomorph _ p
+
+private theorem positiveSphereAttachmentHomeomorph_upper (p : SelfAttachment.CollarDomain) :
+    positiveSphereAttachmentHomeomorph P c d hcd B hc hd
+      (SelfAttachment.upperCollar c.toBallChart d.toBallChart hcd antipodalAttachment.toHomeomorph p) =
+    SelfAttachment.upperCollar (stereographicSmallBallChart P) (oppositeStereographicSmallBallChart P)
+      (stereographicSmallBallChart_disjoint P) antipodalAttachment.toHomeomorph (angularCollarDiffeomorph B p) :=
+  SelfAttachment.homeomorphOfAngularTransport_upperCollar (stereographicSmallBallChart P)
+    (oppositeStereographicSmallBallChart P) c.toBallChart d.toBallChart
+    (stereographicSmallBallChart_disjoint P) hcd B (fun x _ => hc x) (fun x _ => hd x)
+    antipodalAttachment.toHomeomorph _ p
+
+theorem positiveSphereAttachment_lower_localDiffeomorph
+    (hlow : (D : ℝ → ℝ) =ᶠ[𝓝 0] (fun t => t / 15)) (z : PositiveLocalMaps.S2) :
+    let _ := sphereSelfAttachmentStandardCharts P antipodalAttachment D hI h0 h1
+      sphereMappingTorusIsotopyRefl sphereMappingTorusIsotopyRefl_target
+    let H := positiveSphereAttachmentHomeomorph P c d hcd B hc hd
+    let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace (H := PositiveLocalMaps.E3) H
+    IsLocalDiffeomorphAt PositiveLocalMaps.CollarModel (𝓡 3) ∞
+      (SelfAttachment.lowerCollar c.toBallChart d.toBallChart hcd antipodalAttachment.toHomeomorph)
+      (SelfAttachment.collarZero z) := by
+  let _ := sphereSelfAttachmentStandardCharts P antipodalAttachment D hI h0 h1
+    sphereMappingTorusIsotopyRefl sphereMappingTorusIsotopyRefl_target
+  let H := positiveSphereAttachmentHomeomorph P c d hcd B hc hd
+  let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace (H := PositiveLocalMaps.E3) H
+  let G := DifferentialGeometry.Manifold.Homeomorph.pullbackDiffeomorph (I := 𝓡 3) (n := ∞) H
+  have hraw := sphereSelfAttachmentStandard_lower_localDiffeomorph P antipodalAttachment D hI h0 h1
+    sphereMappingTorusIsotopyRefl sphereMappingTorusIsotopyRefl_target hlow
+    (Geometry.sphereDiffeo (n := 2) B z)
+  have hcomp := ((angularCollarDiffeomorph B).isLocalDiffeomorph (SelfAttachment.collarZero z)).comp
+    (K := 𝓡 3) (P := SphereSelfAttachment P antipodalAttachment) hraw
+  have hback := hcomp.comp (K := 𝓡 3)
+    (P := SelfAttachment.Quotient c.toBallChart d.toBallChart hcd antipodalAttachment.toHomeomorph)
+    (G.symm.isLocalDiffeomorph _)
+  refine IsLocalDiffeomorphAt.of_eventuallyEq (Eventually.of_forall fun p => ?_) hback
+  change SelfAttachment.lowerCollar c.toBallChart d.toBallChart hcd antipodalAttachment.toHomeomorph p =
+    H.symm (SelfAttachment.lowerCollar (stereographicSmallBallChart P) (oppositeStereographicSmallBallChart P)
+      (stereographicSmallBallChart_disjoint P) antipodalAttachment.toHomeomorph (angularCollarDiffeomorph B p))
+  rw [← positiveSphereAttachmentHomeomorph_lower P c d hcd B hc hd p, H.symm_apply_apply]
+
+theorem positiveSphereAttachment_upper_localDiffeomorph
+    (hupp : (D : ℝ → ℝ) =ᶠ[𝓝 1] (fun t => (16 / (2 - t) - 1) / 15)) (z : PositiveLocalMaps.S2) :
+    let _ := sphereSelfAttachmentStandardCharts P antipodalAttachment D hI h0 h1
+      sphereMappingTorusIsotopyRefl sphereMappingTorusIsotopyRefl_target
+    let H := positiveSphereAttachmentHomeomorph P c d hcd B hc hd
+    let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace (H := PositiveLocalMaps.E3) H
+    IsLocalDiffeomorphAt PositiveLocalMaps.CollarModel (𝓡 3) ∞
+      (SelfAttachment.upperCollar c.toBallChart d.toBallChart hcd antipodalAttachment.toHomeomorph)
+      (SelfAttachment.collarZero z) := by
+  let _ := sphereSelfAttachmentStandardCharts P antipodalAttachment D hI h0 h1
+    sphereMappingTorusIsotopyRefl sphereMappingTorusIsotopyRefl_target
+  let H := positiveSphereAttachmentHomeomorph P c d hcd B hc hd
+  let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace (H := PositiveLocalMaps.E3) H
+  let G := DifferentialGeometry.Manifold.Homeomorph.pullbackDiffeomorph (I := 𝓡 3) (n := ∞) H
+  have hraw := sphereSelfAttachmentStandard_upper_localDiffeomorph P antipodalAttachment D hI h0 h1
+    sphereMappingTorusIsotopyRefl sphereMappingTorusIsotopyRefl_target
+    contMDiff_fst contMDiff_fst hupp (Geometry.sphereDiffeo (n := 2) B z)
+  have hcomp := ((angularCollarDiffeomorph B).isLocalDiffeomorph (SelfAttachment.collarZero z)).comp
+    (K := 𝓡 3) (P := SphereSelfAttachment P antipodalAttachment) hraw
+  have hback := hcomp.comp (K := 𝓡 3)
+    (P := SelfAttachment.Quotient c.toBallChart d.toBallChart hcd antipodalAttachment.toHomeomorph)
+    (G.symm.isLocalDiffeomorph _)
+  refine IsLocalDiffeomorphAt.of_eventuallyEq (Eventually.of_forall fun p => ?_) hback
+  change SelfAttachment.upperCollar c.toBallChart d.toBallChart hcd antipodalAttachment.toHomeomorph p =
+    H.symm (SelfAttachment.upperCollar (stereographicSmallBallChart P) (oppositeStereographicSmallBallChart P)
+      (stereographicSmallBallChart_disjoint P) antipodalAttachment.toHomeomorph (angularCollarDiffeomorph B p))
+  rw [← positiveSphereAttachmentHomeomorph_upper P c d hcd B hc hd p, H.symm_apply_apply]
+
+theorem positiveSphereAttachment_band_localDiffeomorph :
+    let _ := sphereSelfAttachmentStandardCharts P antipodalAttachment D hI h0 h1
+      sphereMappingTorusIsotopyRefl sphereMappingTorusIsotopyRefl_target
+    let H := positiveSphereAttachmentHomeomorph P c d hcd B hc hd
+    let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace (H := PositiveLocalMaps.E3) H
+    IsLocalDiffeomorph PositiveLocalMaps.CollarModel (𝓡 3) ∞
+      (SelfAttachment.bandInteriorInclusion c.toBallChart d.toBallChart hcd antipodalAttachment.toHomeomorph) := by
+  let _ := sphereSelfAttachmentStandardCharts P antipodalAttachment D hI h0 h1
+    sphereMappingTorusIsotopyRefl sphereMappingTorusIsotopyRefl_target
+  let H := positiveSphereAttachmentHomeomorph P c d hcd B hc hd
+  let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace (H := PositiveLocalMaps.E3) H
+  let G := DifferentialGeometry.Manifold.Homeomorph.pullbackDiffeomorph (I := 𝓡 3) (n := ∞) H
+  have hraw := sphereSelfAttachmentStandard_bandInterior_isLocalDiffeomorph P antipodalAttachment D hI h0 h1
+    sphereMappingTorusIsotopyRefl sphereMappingTorusIsotopyRefl_target contMDiff_fst contMDiff_fst
+  have hcomp := DifferentialGeometry.isLocalDiffeomorph_comp hraw (angularBand_isLocalDiffeomorph B)
+  have hback := DifferentialGeometry.isLocalDiffeomorph_comp G.symm.isLocalDiffeomorph hcomp
+  change IsLocalDiffeomorph PositiveLocalMaps.CollarModel (𝓡 3) ∞
+    (SelfAttachment.bandInteriorInclusion c.toBallChart d.toBallChart hcd antipodalAttachment.toHomeomorph)
+  intro x
+  refine IsLocalDiffeomorphAt.of_eventuallyEq (Eventually.of_forall fun p => ?_) (hback x)
+  change SelfAttachment.bandInteriorInclusion c.toBallChart d.toBallChart hcd antipodalAttachment.toHomeomorph p =
+    H.symm (SelfAttachment.bandInteriorInclusion (stereographicSmallBallChart P) (oppositeStereographicSmallBallChart P)
+      (stereographicSmallBallChart_disjoint P) antipodalAttachment.toHomeomorph (angularBand B p))
+  have heq : H (SelfAttachment.bandInteriorInclusion c.toBallChart d.toBallChart hcd antipodalAttachment.toHomeomorph p) =
+    SelfAttachment.bandInteriorInclusion (stereographicSmallBallChart P) (oppositeStereographicSmallBallChart P)
+      (stereographicSmallBallChart_disjoint P) antipodalAttachment.toHomeomorph (angularBand B p) := rfl
+  rw [← heq, H.symm_apply_apply]
+
+include hc hd in
+theorem positiveCore_mem_raw (x : SelfAttachment.coreInterior c.toBallChart d.toBallChart) :
+    x.val ∈ SelfAttachment.coreInterior (stereographicSmallBallChart P) (oppositeStereographicSmallBallChart P) := by
+  change x.val ∉ (stereographicSmallBallChart P).chart '' Metric.closedBall 0 1 ∪
+    (oppositeStereographicSmallBallChart P).chart '' Metric.closedBall 0 1
+  rw [← image_closedBall_common_isometry B (stereographicSmallBallChart P) c.toBallChart hc,
+    ← image_closedBall_common_isometry B (oppositeStereographicSmallBallChart P) d.toBallChart hd]
+  exact x.property
+
+def positiveSphereAttachmentCoreToRaw (x : SelfAttachment.coreInterior c.toBallChart d.toBallChart) :
+    SelfAttachment.coreInterior (stereographicSmallBallChart P) (oppositeStereographicSmallBallChart P) :=
+  ⟨x.val, positiveCore_mem_raw P c d B hc hd x⟩
+
+private theorem positiveSphereAttachmentCoreToRaw_isLocalDiffeomorph :
+    IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (positiveSphereAttachmentCoreToRaw P c d B hc hd) := by
+  let U : TopologicalSpace.Opens PositiveLocalMaps.S3 := SelfAttachment.coreInterior c.toBallChart d.toBallChart
+  have hmem (x : U) : x.val ∈ SelfAttachment.coreInterior
+      (stereographicSmallBallChart P) (oppositeStereographicSmallBallChart P) :=
+    positiveCore_mem_raw P c d B hc hd x
+  intro x
+  exact DifferentialGeometry.isLocalDiffeomorphAt_subtypeCodRestrict hmem
+    (DifferentialGeometry.isLocalDiffeomorph_subtype_val U x)
+
+theorem positiveSphereAttachmentHomeomorph_coreInterior
+    (x : SelfAttachment.coreInterior c.toBallChart d.toBallChart) :
+    positiveSphereAttachmentHomeomorph P c d hcd B hc hd
+      (SelfAttachment.coreInteriorInclusion c.toBallChart d.toBallChart hcd antipodalAttachment.toHomeomorph x) =
+    SelfAttachment.coreInteriorInclusion (stereographicSmallBallChart P) (oppositeStereographicSmallBallChart P)
+      (stereographicSmallBallChart_disjoint P) antipodalAttachment.toHomeomorph
+      (positiveSphereAttachmentCoreToRaw P c d B hc hd x) := rfl
+
+theorem positiveSphereAttachment_core_localDiffeomorph :
+    let _ := sphereSelfAttachmentStandardCharts P antipodalAttachment D hI h0 h1
+      sphereMappingTorusIsotopyRefl sphereMappingTorusIsotopyRefl_target
+    let H := positiveSphereAttachmentHomeomorph P c d hcd B hc hd
+    let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace (H := PositiveLocalMaps.E3) H
+    IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞
+      (SelfAttachment.coreInteriorInclusion c.toBallChart d.toBallChart hcd antipodalAttachment.toHomeomorph) := by
+  let _ := sphereSelfAttachmentStandardCharts P antipodalAttachment D hI h0 h1
+    sphereMappingTorusIsotopyRefl sphereMappingTorusIsotopyRefl_target
+  let H := positiveSphereAttachmentHomeomorph P c d hcd B hc hd
+  let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace (H := PositiveLocalMaps.E3) H
+  let G := DifferentialGeometry.Manifold.Homeomorph.pullbackDiffeomorph (I := 𝓡 3) (n := ∞) H
+  have hraw := sphereSelfAttachmentStandard_coreInterior_isLocalDiffeomorph P antipodalAttachment D hI h0 h1
+    sphereMappingTorusIsotopyRefl sphereMappingTorusIsotopyRefl_target contMDiff_fst contMDiff_fst
+  have hf := positiveSphereAttachmentCoreToRaw_isLocalDiffeomorph P c d B hc hd
+  have hcomp := DifferentialGeometry.isLocalDiffeomorph_comp hraw hf
+  have hback := DifferentialGeometry.isLocalDiffeomorph_comp G.symm.isLocalDiffeomorph hcomp
+  change IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞
+    (SelfAttachment.coreInteriorInclusion c.toBallChart d.toBallChart hcd antipodalAttachment.toHomeomorph)
+  intro x
+  refine IsLocalDiffeomorphAt.of_eventuallyEq (Eventually.of_forall fun p => ?_) (hback x)
+  change SelfAttachment.coreInteriorInclusion c.toBallChart d.toBallChart hcd antipodalAttachment.toHomeomorph p =
+    H.symm (SelfAttachment.coreInteriorInclusion (stereographicSmallBallChart P) (oppositeStereographicSmallBallChart P)
+      (stereographicSmallBallChart_disjoint P) antipodalAttachment.toHomeomorph (positiveSphereAttachmentCoreToRaw P c d B hc hd p))
+  rw [← positiveSphereAttachmentHomeomorph_coreInterior P c d hcd B hc hd p, H.symm_apply_apply]
+
+theorem positiveSphereAttachmentHomeomorph_coreImage
+    (x : SelfAttachment.coreInterior c.toBallChart d.toBallChart)
+    (hx : x.val ∈ sphereDoublePuncturedInteriorImage P D hI) :
+    positiveSphereAttachmentHomeomorph P c d hcd B hc hd
+      (SelfAttachment.coreInteriorInclusion c.toBallChart d.toBallChart hcd antipodalAttachment.toHomeomorph x) =
+      sphereSelfAttachmentCoreMap P antipodalAttachment D hI ⟨x.val, hx⟩ := by
+  obtain ⟨hraw, heq⟩ := sphereSelfAttachmentCoreMap_eq P antipodalAttachment D hI ⟨x.val, hx⟩
+  rw [heq]
+  rfl
+
+end DifferentialGeometry.Topology
+
+end mergePositiveLocalMaps
+
+section mergePositiveCoreOrientation
+
+open Set Function Filter
+open scoped Manifold ContDiff Topology
+
+namespace DifferentialGeometry.Topology
+
+open DifferentialGeometry.Topology.Manifold
+
+abbrev PositiveCoreOrientation.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev PositiveCoreOrientation.E4 := EuclideanSpace ℝ (Fin 4)
+abbrev PositiveCoreOrientation.S3 := Metric.sphere (0 : PositiveCoreOrientation.E4) 1
+
+variable (P : PositiveCoreOrientation.S3)
+  (c d : OrientedBallChart standardThreeSphere.toClosedOrientedManifold)
+  (hcd : Disjoint (c.chart '' Metric.closedBall 0 2) (d.chart '' Metric.closedBall 0 2))
+  (B : PositiveCoreOrientation.E3 ≃ₗᵢ[ℝ] PositiveCoreOrientation.E3)
+  (hc : ∀ x, c.chart x = (stereographicSmallBallChart P).chart (B x))
+  (hd : ∀ x, d.chart x = (oppositeStereographicSmallBallChart P).chart (B x))
+  (D : ℝ ≃ₘ[ℝ] ℝ) (hI : D '' Icc (0 : ℝ) 1 = Icc (0 : ℝ) 1)
+  (h0 : D 0 = 0) (h1 : D 1 = 1)
+
+private def positiveCoreToImage
+    (x : SelfAttachment.coreInterior c.toBallChart d.toBallChart) :
+    sphereDoublePuncturedInteriorImage P D hI :=
+  ⟨x.val, by
+    change x.val ∈ (sphereDoublePuncturedInteriorImage P D hI : Set PositiveCoreOrientation.S3)
+    rw [sphereDoublePuncturedInteriorImage_eq P D hI h0 h1]
+    exact (positiveSphereAttachmentCoreToRaw P c d B hc hd x).property⟩
+
+private theorem positiveCoreToImage_isLocalDiffeomorph :
+    IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (positiveCoreToImage P c d B hc hd D hI h0 h1) := by
+  let U : TopologicalSpace.Opens PositiveCoreOrientation.S3 := SelfAttachment.coreInterior c.toBallChart d.toBallChart
+  have hmem (x : U) : x.val ∈ sphereDoublePuncturedInteriorImage P D hI :=
+    (positiveCoreToImage P c d B hc hd D hI h0 h1 x).property
+  intro x
+  exact DifferentialGeometry.isLocalDiffeomorphAt_subtypeCodRestrict hmem
+    (DifferentialGeometry.isLocalDiffeomorph_subtype_val U x)
+
+private theorem positiveCoreToImage_mfderiv
+    (x : SelfAttachment.coreInterior c.toBallChart d.toBallChart) :
+    mfderiv (𝓡 3) (𝓡 3) (positiveCoreToImage P c d B hc hd D hI h0 h1) x =
+      ContinuousLinearMap.id ℝ PositiveCoreOrientation.E3 := by
+  rw [← DifferentialGeometry.mfderiv_subtypeVal_comp]
+  exact DifferentialGeometry.mfderiv_subtype_val _ x
+
+theorem positiveSphereAttachment_core_preserves_orientation
+    (O :
+      let _ := sphereSelfAttachmentStandardCharts P antipodalAttachment D hI h0 h1
+        sphereMappingTorusIsotopyRefl sphereMappingTorusIsotopyRefl_target
+      ManifoldOrientation (𝓡 3) (SphereSelfAttachment P antipodalAttachment) 3)
+    (hor :
+      let _ := sphereSelfAttachmentStandardCharts P antipodalAttachment D hI h0 h1
+        sphereMappingTorusIsotopyRefl sphereMappingTorusIsotopyRefl_target
+      let hraw := sphereSelfAttachmentStandard_core_isLocalDiffeomorph P antipodalAttachment D hI h0 h1
+        sphereMappingTorusIsotopyRefl sphereMappingTorusIsotopyRefl_target contMDiff_fst contMDiff_fst
+      ∀ x, Orientation.map (Fin 3) (hraw.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv
+        (standardThreeSphere.orientation.orientation x.val) =
+        O.orientation (sphereSelfAttachmentCoreMap P antipodalAttachment D hI x)) :
+    let _ := sphereSelfAttachmentStandardCharts P antipodalAttachment D hI h0 h1
+      sphereMappingTorusIsotopyRefl sphereMappingTorusIsotopyRefl_target
+    let Q := sphereSelfAttachmentManifold P antipodalAttachment D hI h0 h1 sphereMappingTorusIsotopyRefl
+      sphereMappingTorusIsotopyRefl_target O
+    let H := positiveSphereAttachmentHomeomorph P c d hcd B hc hd
+    let _ : ChartedSpace PositiveCoreOrientation.E3 (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd
+        antipodalAttachment.toHomeomorph) := (Q.pullback H).charts
+    let hpos := positiveSphereAttachment_core_localDiffeomorph P c d hcd B hc hd D hI h0 h1
+    ∀ x, Orientation.map (Fin 3) (hpos.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv
+      (standardThreeSphere.orientation.orientation x.val) =
+      (Q.pullback H).orientation.orientation
+        (SelfAttachment.coreInteriorInclusion c.toBallChart d.toBallChart hcd antipodalAttachment.toHomeomorph x) := by
+  let _ := sphereSelfAttachmentStandardCharts P antipodalAttachment D hI h0 h1
+    sphereMappingTorusIsotopyRefl sphereMappingTorusIsotopyRefl_target
+  let Q := sphereSelfAttachmentManifold P antipodalAttachment D hI h0 h1 sphereMappingTorusIsotopyRefl
+    sphereMappingTorusIsotopyRefl_target O
+  let H := positiveSphereAttachmentHomeomorph P c d hcd B hc hd
+  let _ : ChartedSpace PositiveCoreOrientation.E3 (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd
+        antipodalAttachment.toHomeomorph) := (Q.pullback H).charts
+  let G : Diffeomorph (𝓡 3) (𝓡 3)
+      (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd antipodalAttachment.toHomeomorph)
+      (SphereSelfAttachment P antipodalAttachment) ∞ := (Q.pullbackOrientedDiffeomorph H).val
+  have hGO := (Q.pullbackOrientedDiffeomorph H).property
+  let hpos := positiveSphereAttachment_core_localDiffeomorph P c d hcd B hc hd D hI h0 h1
+  let hraw := sphereSelfAttachmentStandard_core_isLocalDiffeomorph P antipodalAttachment D hI h0 h1
+    sphereMappingTorusIsotopyRefl sphereMappingTorusIsotopyRefl_target contMDiff_fst contMDiff_fst
+  let f : SelfAttachment.coreInterior c.toBallChart d.toBallChart →
+      SelfAttachment.Quotient c.toBallChart d.toBallChart hcd antipodalAttachment.toHomeomorph :=
+    SelfAttachment.coreInteriorInclusion c.toBallChart d.toBallChart hcd antipodalAttachment.toHomeomorph
+  let r := sphereSelfAttachmentCoreMap P antipodalAttachment D hI
+  let φ := positiveCoreToImage P c d B hc hd D hI h0 h1
+  have hφ := positiveCoreToImage_isLocalDiffeomorph P c d B hc hd D hI h0 h1
+  have heq : G ∘ f = r ∘ φ := by
+    funext x
+    exact positiveSphereAttachmentHomeomorph_coreImage P c d hcd B hc hd D hI x (φ x).property
+  change ∀ x, Orientation.map (Fin 3) (hpos.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv
+    (standardThreeSphere.orientation.orientation x.val) = (Q.pullback H).orientation.orientation (f x)
+  intro x
+  let L := (G.mfderivToContinuousLinearEquiv (by simp) (f x)).toLinearEquiv
+  apply (Orientation.map (Fin 3) L).injective
+  have hG : Orientation.map (Fin 3) L ((Q.pullback H).orientation.orientation (f x)) =
+      O.orientation (G (f x)) := hGO (f x)
+  rw [hG]
+  have hder : (hpos.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv.trans L =
+      (hraw.mfderivToContinuousLinearEquiv (by simp) (φ x)).toLinearEquiv := by
+    apply LinearEquiv.ext
+    intro v
+    change mfderiv (𝓡 3) (𝓡 3) G (f x) (mfderiv (𝓡 3) (𝓡 3) f x v) =
+      mfderiv (𝓡 3) (𝓡 3) r (φ x) v
+    rw [← mfderiv_comp_apply x (G.mdifferentiable (by simp) _) (hpos.mdifferentiable (by simp) _) v,
+      heq, mfderiv_comp_apply x (hraw.mdifferentiable (by simp) _) (hφ.mdifferentiable (by simp) _) v]
+    rw [positiveCoreToImage_mfderiv]
+    rfl
+  erw [DifferentialGeometry.VectorBundle.map_orientation_trans_between, hder]
+  have h := hor (φ x)
+  rw [show G (f x) = r (φ x) from congrFun heq x]
+  exact h
+
+end DifferentialGeometry.Topology
+
+end mergePositiveCoreOrientation
+
+section mergePositiveSmoothModel
+
+open Set Function Filter
+open scoped Manifold ContDiff Topology
+
+namespace DifferentialGeometry.Topology
+open DifferentialGeometry.Topology.Manifold
+private abbrev PositiveSmoothModel.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev PositiveSmoothModel.E4 := EuclideanSpace ℝ (Fin 4)
+abbrev PositiveSmoothModel.S3 := Metric.sphere (0 : PositiveSmoothModel.E4) 1
+
+theorem exists_positive_sphere_smoothSelfAttachment (P : PositiveSmoothModel.S3) :
+    ∃ (c d : OrientedBallChart standardThreeSphere.toClosedOrientedManifold)
+      (hcd : Disjoint (c.chart '' Metric.closedBall 0 2) (d.chart '' Metric.closedBall 0 2)),
+      ∃ s : SmoothSelfAttachment c d hcd boundaryAttachment,
+        Nonempty (ClosedOrientedManifold.OrientedDiffeomorph s.toConnectedClosedOrientedManifold.toClosedOrientedManifold
+          sphereTwoTimesCircleLift.toClosedOrientedManifold) := by
+  obtain ⟨B, _, c, d, hc, hd, _, hcd⟩ := exists_oriented_stereographic_small_ballCharts P
+  obtain ⟨D, hI, h0, h1, hlow, hupp, O, hor, F₀, _⟩ := exists_antipodalSelfAttachment_oriented_model P
+  let R := sphereSelfAttachmentManifold P antipodalAttachment D hI h0 h1
+    sphereMappingTorusIsotopyRefl sphereMappingTorusIsotopyRefl_target O
+  let H := positiveSphereAttachmentHomeomorph P c d hcd B hc hd
+  let Q := R.pullback H
+  let _ : ChartedSpace PositiveSmoothModel.E3 (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd antipodalAttachment.toHomeomorph) := Q.charts
+  let _ : IsManifold (𝓡 3) ∞ (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd antipodalAttachment.toHomeomorph) := Q.smooth
+  let s : SmoothSelfAttachment c d hcd boundaryAttachment := {
+    charts := Q.charts
+    smooth := Q.smooth
+    orientation := Q.orientation
+    core_localDiffeomorph := positiveSphereAttachment_core_localDiffeomorph P c d hcd B hc hd D hI h0 h1
+    band_localDiffeomorph := positiveSphereAttachment_band_localDiffeomorph P c d hcd B hc hd D hI h0 h1
+    lower_localDiffeomorph := positiveSphereAttachment_lower_localDiffeomorph P c d hcd B hc hd D hI h0 h1 hlow
+    upper_localDiffeomorph := positiveSphereAttachment_upper_localDiffeomorph P c d hcd B hc hd D hI h0 h1 hupp
+    core_preserves_orientation := positiveSphereAttachment_core_preserves_orientation P c d hcd B hc hd D hI h0 h1 O hor }
+  let F := (R.pullbackOrientedDiffeomorph H).trans F₀
+  exact ⟨c, d, hcd, s, ⟨⟨F.val, F.property⟩⟩⟩
+
+end DifferentialGeometry.Topology
+
+end mergePositiveSmoothModel
+
+section mergeConnectedSum
+
+open Set Function
+open scoped Manifold ContDiff Topology
+
+namespace DifferentialGeometry.Topology
+
+universe u
+abbrev ConnectedSum.E3 := EuclideanSpace ℝ (Fin 3)
+private abbrev E4 := EuclideanSpace ℝ (Fin 4)
+private abbrev S3 := Metric.sphere (0 : E4) 1
+
+variable (M : ConnectedClosedOrientedManifold.{u} 3)
+  (p q : OrientedBallChart M.toClosedOrientedManifold)
+  (hpq : Disjoint (p.chart '' Metric.closedBall 0 2) (q.chart '' Metric.closedBall 0 2))
+
+theorem exists_smoothSelfAttachment_orientedDiffeomorph :
+    ∃ s : SmoothSelfAttachment p q hpq boundaryAttachment,
+      Nonempty (ClosedOrientedManifold.OrientedDiffeomorph s.toConnectedClosedOrientedManifold.toClosedOrientedManifold
+        (connectedSum M sphereTwoTimesCircleLift).toClosedOrientedManifold) := by
+  let P : S3 := Classical.choice (inferInstance : Nonempty S3)
+  obtain ⟨c, d, hcd, s₀, ⟨F₀⟩⟩ := exists_positive_sphere_smoothSelfAttachment P
+  let Q := s₀.toConnectedClosedOrientedManifold
+  let _ : ChartedSpace ConnectedSum.E3 (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd boundaryAttachment.val.toHomeomorph) := s₀.charts
+  let _ : IsManifold (𝓡 3) ∞ Q.Carrier := Q.smooth
+  obtain ⟨e, hec, hed⟩ := exists_orientedBallChart_disjoint_pair standardThreeSphere c d hcd
+  have heavoid : ∀ x ∈ Metric.closedBall (0 : ConnectedSum.E3) 2,
+      e.chart x ∉ c.chart '' Metric.closedBall 0 1 ∪ d.chart '' Metric.closedBall 0 1 := by
+    intro x hx h
+    rcases h with h | h
+    · exact Set.disjoint_left.mp hec ⟨x, hx, rfl⟩
+        (Set.image_mono (_root_.Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2)) h)
+    · exact Set.disjoint_left.mp hed ⟨x, hx, rfl⟩
+        (Set.image_mono (_root_.Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2)) h)
+  obtain ⟨eQ, heQcore⟩ := s₀.exists_orientedBallChart_core e heavoid
+  let eP := eQ.map F₀
+  have heQ (x : ConnectedSum.E3) (_hx : x ∈ Metric.closedBall (0 : ConnectedSum.E3) 2) : F₀.val (eQ.chart x) = eP.chart x := rfl
+  let m := orientedBallChart M
+  obtain ⟨cS, dS, hcS, hdS, hcdS⟩ := ConnectedSumQuotient.exists_orientedBallChart_pair_inr
+    m e boundaryAttachment c d
+    (hec.symm.mono_right (Set.image_mono (_root_.Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2))))
+    (hed.symm.mono_right (Set.image_mono (_root_.Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2)))) hcd
+  let S := (smoothConnectedSum M standardThreeSphere m e boundaryAttachment).toConnectedClosedOrientedManifold
+  obtain ⟨U⟩ := nonempty_orientedDiffeomorph_smoothConnectedSum_sphere_right M m e
+  let cM := cS.map U
+  let dM := dS.map U
+  have hcdM := cS.disjoint_map_closedBall dS U hcdS
+  obtain ⟨V, hV, hVp, hVq⟩ := exists_oriented_diffeomorph_ballPair p q cM dM hpq hcdM
+  let E : ClosedOrientedManifold.OrientedDiffeomorph M.toClosedOrientedManifold S.toClosedOrientedManifold :=
+    ClosedOrientedManifold.OrientedDiffeomorph.trans
+      (⟨V, hV⟩ : ClosedOrientedManifold.OrientedDiffeomorph M.toClosedOrientedManifold M.toClosedOrientedManifold) U.symm
+  have hEp (x : ConnectedSum.E3) (hx : x ∈ Metric.closedBall (0 : ConnectedSum.E3) 2) : E.val (p.chart x) = cS.chart x := by
+    change U.val.symm (V (p.chart x)) = _
+    rw [hVp x hx]
+    exact U.val.symm_apply_apply _
+  have hEq (x : ConnectedSum.E3) (hx : x ∈ Metric.closedBall (0 : ConnectedSum.E3) 2) : E.val (q.chart x) = dS.chart x := by
+    change U.val.symm (V (q.chart x)) = _
+    rw [hVq x hx]
+    exact U.val.symm_apply_apply _
+  let s₁ := smoothSelfAttachmentConnectedSum m e c d boundaryAttachment boundaryAttachment hec hed hcd cS dS hcS hdS hcdS s₀ eQ heQcore
+  let s := SmoothSelfAttachment.pullback p q cS dS hpq hcdS boundaryAttachment E hEp hEq s₁
+  let H₁ := SmoothSelfAttachment.pullbackEquiv p q cS dS hpq hcdS boundaryAttachment E hEp hEq s₁
+  let H₂ := smoothSelfAttachmentConnectedSumEquiv m e c d boundaryAttachment boundaryAttachment hec hed hcd cS dS hcS hdS hcdS s₀ eQ heQcore
+  obtain ⟨G⟩ := csTransport_diffeomorph_preservesOrientation m m eQ eP boundaryAttachment
+    (Diffeomorph.refl (𝓡 3) M.Carrier ∞) F₀.val (fun _ _ => rfl) heQ
+    (Diffeomorph.preservesOrientation_refl M.orientation)
+  obtain ⟨K⟩ := nonempty_orientedDiffeomorph_smoothConnectedSum_of_charts m (orientedBallChart M)
+    eP (orientedBallChart sphereTwoTimesCircleLift) boundaryAttachment
+  exact ⟨s, ⟨((H₁.trans H₂).trans G).trans K⟩⟩
+
+theorem exists_smoothSelfAttachment_orientedDiffeomorph_retaining_charts :
+    ∃ s : SmoothSelfAttachment p q hpq boundaryAttachment,
+    ∃ F : ClosedOrientedManifold.OrientedDiffeomorph s.toConnectedClosedOrientedManifold.toClosedOrientedManifold
+        (connectedSum M sphereTwoTimesCircleLift).toClosedOrientedManifold,
+      ∀ {ι : Type*} (e : ι → OrientedBallChart M.toClosedOrientedManifold),
+      (∀ i x, x ∈ Metric.closedBall (0 : ConnectedSum.E3) 2 →
+        (e i).chart x ∉ p.chart '' Metric.closedBall 0 1 ∪ q.chart '' Metric.closedBall 0 1) →
+      ∃ e' : ι → OrientedBallChart (connectedSum M sphereTwoTimesCircleLift).toClosedOrientedManifold,
+        ∀ i x, x ∈ Metric.closedBall (0 : ConnectedSum.E3) 2 →
+          ∃ hx : (e i).chart x ∈ (p.chart '' Metric.ball 0 1 ∪ q.chart '' Metric.ball 0 1)ᶜ,
+            (e' i).chart x = F.val (SelfAttachment.coreInclusion p.toBallChart q.toBallChart hpq boundaryAttachment.val.toHomeomorph
+              ⟨(e i).chart x, hx⟩) := by
+  obtain ⟨s, ⟨F⟩⟩ := exists_smoothSelfAttachment_orientedDiffeomorph M p q hpq
+  refine ⟨s, F, ?_⟩
+  intro ι e he
+  obtain ⟨e₀, he₀⟩ := s.exists_orientedBallChart_core_image e he
+  refine ⟨fun i => (e₀ i).map F, ?_⟩
+  intro i x hx
+  obtain ⟨hx', hmap⟩ := he₀ i x hx
+  exact ⟨hx', congrArg F.val hmap⟩
+
+namespace ThreeManifold
+
+theorem exists_orientedDiffeomorph_selfAttachment_connectedSum_sphereProduct
+    (N : ConnectedClosedOrientedManifold 3)
+    (B0 B1 : OrientedBallChart N.toClosedOrientedManifold)
+    (hdisj : Disjoint (B0.chart '' Metric.closedBall (0 : ConnectedSum.E3) 2)
+      (B1.chart '' Metric.closedBall (0 : ConnectedSum.E3) 2)) :
+    ∃ S : SmoothSelfAttachment B0 B1 hdisj boundaryAttachment,
+      Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
+        S.toConnectedClosedOrientedManifold.toClosedOrientedManifold
+        (connectedSum N sphereTwoTimesCircleLift).toClosedOrientedManifold) :=
+  exists_smoothSelfAttachment_orientedDiffeomorph N B0 B1 hdisj
+
+end ThreeManifold
+
+end DifferentialGeometry.Topology
+
+end mergeConnectedSum
+
+section mergeFactorBallImage
+
+open Set Metric
+
+namespace DifferentialGeometry.Topology.SelfAttachment
+
+universe u
+abbrev FactorBallImage.E3 := EuclideanSpace ℝ (Fin 3)
+variable (M : ConnectedClosedOrientedManifold.{u} 3)
+  (p q : OrientedBallChart M.toClosedOrientedManifold)
+  (hpq : Disjoint (p.chart '' closedBall 0 2) (q.chart '' closedBall 0 2))
+
+theorem exists_orientedBallChart_family_complement_homeomorph {ι : Type*}
+    (e : ι → OrientedBallChart M.toClosedOrientedManifold)
+    (hep : ∀ i x, x ∈ closedBall (0 : FactorBallImage.E3) 2 → (e i).chart x ∉ p.chart '' closedBall 0 2)
+    (heq : ∀ i x, x ∈ closedBall (0 : FactorBallImage.E3) 2 → (e i).chart x ∉ q.chart '' closedBall 0 2)
+    (he : Pairwise fun i j => Disjoint ((e i).chart '' closedBall (0 : FactorBallImage.E3) 2)
+      ((e j).chart '' closedBall (0 : FactorBallImage.E3) 2)) :
+    ∃ s : SmoothSelfAttachment p q hpq boundaryAttachment,
+    ∃ F : ClosedOrientedManifold.OrientedDiffeomorph
+        s.toConnectedClosedOrientedManifold.toClosedOrientedManifold
+        (connectedSum M sphereTwoTimesCircleLift).toClosedOrientedManifold,
+    ∃ b : ι → OrientedBallChart (connectedSum M sphereTwoTimesCircleLift).toClosedOrientedManifold,
+      (∀ i x, x ∈ closedBall (0 : FactorBallImage.E3) 2 →
+        ∃ hx : (e i).chart x ∈ (p.chart '' ball 0 1 ∪ q.chart '' ball 0 1)ᶜ,
+          (b i).chart x = F.val (coreInclusion p.toBallChart q.toBallChart hpq
+            boundaryAttachment.val.toHomeomorph ⟨(e i).chart x, hx⟩)) ∧
+      (Pairwise fun i j => Disjoint ((b i).chart '' closedBall (0 : FactorBallImage.E3) 2)
+        ((b j).chart '' closedBall (0 : FactorBallImage.E3) 2)) ∧
+      ∃ H : Quot (fun x y : {x : p.toBallChart.DoublePunctured q.toBallChart //
+          x.val ∉ ⋃ i, (e i).chart '' ball (0 : FactorBallImage.E3) 1} =>
+          directRel p.toBallChart q.toBallChart hpq boundaryAttachment.val.toHomeomorph x.val
+              y.val) ≃ₜ
+        {x : (connectedSum M sphereTwoTimesCircleLift).Carrier //
+          x ∉ ⋃ i, (b i).chart '' ball (0 : FactorBallImage.E3) 1},
+        (∀ x, (H (Quot.mk _ x)).val = F.val (coreToBand p.toBallChart q.toBallChart hpq
+          boundaryAttachment.val.toHomeomorph x.val)) ∧
+        (∀ i z (_ : z ∈ closedBall (0 : FactorBallImage.E3) 2)
+          (hx : (e i).chart z ∈ (p.chart '' ball 0 1 ∪ q.chart '' ball 0 1)ᶜ)
+          (hu : (e i).chart z ∉ ⋃ j, (e j).chart '' ball (0 : FactorBallImage.E3) 1),
+          (H (Quot.mk _ ⟨⟨(e i).chart z, hx⟩, hu⟩)).val = (b i).chart z) := by
+  obtain ⟨s, F, hF⟩ := exists_smoothSelfAttachment_orientedDiffeomorph_retaining_charts M p q hpq
+  have havoid (i : ι) (x : FactorBallImage.E3) (hx : x ∈ closedBall (0 : FactorBallImage.E3) 2) :
+      (e i).chart x ∉ p.chart '' closedBall 0 1 ∪ q.chart '' closedBall 0 1 := by
+    rintro (hp | hq)
+    · exact hep i x hx ((image_mono (_root_.Metric.closedBall_subset_closedBall (by norm_num))) hp)
+    · exact heq i x hx ((image_mono (_root_.Metric.closedBall_subset_closedBall (by norm_num))) hq)
+  obtain ⟨b, hb⟩ := hF e havoid
+  let U : Set (p.toBallChart.DoublePunctured q.toBallChart) :=
+    {x | x.val ∈ ⋃ i, (e i).chart '' ball (0 : FactorBallImage.E3) 1}
+  have hU : IsOpen U := (isOpen_iUnion fun i => (e i).toBallChart.isOpen_chart_image_ball).preimage
+    continuous_subtype_val
+  have hball : ball (0 : FactorBallImage.E3) 1 ⊆ closedBall (0 : FactorBallImage.E3) 2 :=
+    ball_subset_closedBall.trans (_root_.Metric.closedBall_subset_closedBall (by norm_num))
+  have hUp (x : p.toBallChart.DoublePunctured q.toBallChart) (hx : x ∈ U) :
+      x.val ∉ p.chart '' closedBall (0 : FactorBallImage.E3) 2 := by
+    obtain ⟨i, z, hz, hzx⟩ := mem_iUnion.mp hx
+    exact hzx ▸ hep i z (hball hz)
+  have hUq (x : p.toBallChart.DoublePunctured q.toBallChart) (hx : x ∈ U) :
+      x.val ∉ q.chart '' closedBall (0 : FactorBallImage.E3) 2 := by
+    obtain ⟨i, z, hz, hzx⟩ := mem_iUnion.mp hx
+    exact hzx ▸ heq i z (hball hz)
+  let H₀ := directBandComplementHomeomorph p.toBallChart q.toBallChart hpq
+    boundaryAttachment.val.toHomeomorph U hU hUp hUq
+  have hmem (y : SelfAttachment.Quotient p.toBallChart q.toBallChart hpq boundaryAttachment.val.toHomeomorph) :
+      y ∈ coreInclusion p.toBallChart q.toBallChart hpq boundaryAttachment.val.toHomeomorph '' U ↔
+      F.val y ∈ ⋃ i, (b i).chart '' ball (0 : FactorBallImage.E3) 1 := by
+    constructor
+    · rintro ⟨x, hx, rfl⟩
+      obtain ⟨i, z, hz, hzx⟩ := mem_iUnion.mp hx
+      obtain ⟨hz', hbz⟩ := hb i z (hball hz)
+      refine mem_iUnion.mpr ⟨i, z, hz, ?_⟩
+      exact hbz.trans (congrArg F.val (congrArg
+        (coreInclusion p.toBallChart q.toBallChart hpq boundaryAttachment.val.toHomeomorph)
+          (Subtype.ext hzx)))
+    · intro hy
+      obtain ⟨i, z, hz, hzy⟩ := mem_iUnion.mp hy
+      obtain ⟨hz', hbz⟩ := hb i z (hball hz)
+      refine ⟨⟨(e i).chart z, hz'⟩, mem_iUnion.mpr ⟨i, z, hz, rfl⟩, ?_⟩
+      exact F.val.injective (hbz.symm.trans hzy)
+  let H₁ := F.val.toHomeomorph.subtype
+    (p := fun y => y ∉ coreInclusion p.toBallChart q.toBallChart hpq
+      boundaryAttachment.val.toHomeomorph '' U)
+    (q := fun y => y ∉ ⋃ i, (b i).chart '' ball (0 : FactorBallImage.E3) 1)
+    (fun y => not_congr (hmem y))
+  let H := H₀.trans H₁
+  refine ⟨s, F, b, hb, ?_, H, fun _ => rfl, ?_⟩
+  · intro i j hij
+    rw [disjoint_left]
+    rintro x ⟨z, hz, hzx⟩ ⟨w, hw, hwx⟩
+    obtain ⟨hz', hbz⟩ := hb i z hz
+    obtain ⟨hw', hbw⟩ := hb j w hw
+    have hco := F.val.injective (hbz.symm.trans ((hzx.trans hwx.symm).trans hbw))
+    have hev := congrArg Subtype.val
+      (coreInclusion_injective p.toBallChart q.toBallChart hpq
+          boundaryAttachment.val.toHomeomorph hco)
+    exact disjoint_left.mp (he hij) ⟨z, hz, hev⟩ ⟨w, hw, rfl⟩
+  · intro i z hz hx hu
+    change F.val (coreToBand p.toBallChart q.toBallChart hpq
+      boundaryAttachment.val.toHomeomorph ⟨(e i).chart z, hx⟩) = _
+    obtain ⟨hx', hbz⟩ := hb i z hz
+    exact (congrArg F.val (coreToBand_of_not_mem_chart_image p.toBallChart q.toBallChart hpq
+      boundaryAttachment.val.toHomeomorph ⟨(e i).chart z, hx⟩ (hep i z hz) (heq i z
+          hz))).trans hbz.symm
+
+end DifferentialGeometry.Topology.SelfAttachment
+
+end mergeFactorBallImage
+
 
 section
 
