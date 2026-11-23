@@ -175,17 +175,21 @@ namespace SheetExchangeData
 
 theorem isSheetExchange_iff {E : Type*} (d : SheetExchangeData E) :
     IsSheetExchange d.u d.g d.α d.β d.γ d.δ ↔
-      d.lt_fst ∧ d.lt_snd ∧ d.lt_thd ∧ d.lt_period ∧ d.map_fst ∧ d.map_snd ∧
-        d.map_thd ∧ d.map_fth ∧ d.ne_fst ∧ d.ne_snd :=
+      d.FirstLtSecond ∧ d.SecondLtThird ∧ d.ThirdLtFourth ∧ d.FourthLtFirstAddOne ∧
+        d.FirstMapsToSecondOrFourth ∧ d.SecondMapsToFirstOrThird ∧
+        d.ThirdMapsToSecondOrFourth ∧ d.FourthMapsToFirstOrThird ∧
+        d.FirstImageNeThirdImage ∧ d.SecondImageNeFourthImage :=
   ⟨fun h => ⟨h.lt_fst, h.lt_snd, h.lt_thd, h.lt_period, h.map_fst, h.map_snd, h.map_thd,
       h.map_fth, h.ne_fst, h.ne_snd⟩,
     fun h => ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2.1,
       h.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2⟩⟩
 
-theorem toIsSheetExchange {E : Type*} (d : SheetExchangeData E) (hlt_fst : d.lt_fst)
-    (hlt_snd : d.lt_snd) (hlt_thd : d.lt_thd) (hlt_period : d.lt_period)
-    (hmap_fst : d.map_fst) (hmap_snd : d.map_snd) (hmap_thd : d.map_thd)
-    (hmap_fth : d.map_fth) (hne_fst : d.ne_fst) (hne_snd : d.ne_snd) :
+theorem toIsSheetExchange {E : Type*} (d : SheetExchangeData E) (hlt_fst : d.FirstLtSecond)
+    (hlt_snd : d.SecondLtThird) (hlt_thd : d.ThirdLtFourth)
+    (hlt_period : d.FourthLtFirstAddOne)
+    (hmap_fst : d.FirstMapsToSecondOrFourth) (hmap_snd : d.SecondMapsToFirstOrThird)
+    (hmap_thd : d.ThirdMapsToSecondOrFourth) (hmap_fth : d.FourthMapsToFirstOrThird)
+    (hne_fst : d.FirstImageNeThirdImage) (hne_snd : d.SecondImageNeFourthImage) :
     IsSheetExchange d.u d.g d.α d.β d.γ d.δ :=
   ⟨hlt_fst, hlt_snd, hlt_thd, hlt_period, hmap_fst, hmap_snd, hmap_thd, hmap_fth, hne_fst,
     hne_snd⟩

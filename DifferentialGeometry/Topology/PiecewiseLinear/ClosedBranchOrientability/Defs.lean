@@ -23,34 +23,34 @@ namespace SheetExchangeData
 
 variable {E : Type*}
 
-def lt_fst (d : SheetExchangeData E) : Prop := d.α < d.β
+def FirstLtSecond (d : SheetExchangeData E) : Prop := d.α < d.β
 
-def lt_snd (d : SheetExchangeData E) : Prop := d.β < d.γ
+def SecondLtThird (d : SheetExchangeData E) : Prop := d.β < d.γ
 
-def lt_thd (d : SheetExchangeData E) : Prop := d.γ < d.δ
+def ThirdLtFourth (d : SheetExchangeData E) : Prop := d.γ < d.δ
 
-def lt_period (d : SheetExchangeData E) : Prop := d.δ < d.α + 1
+def FourthLtFirstAddOne (d : SheetExchangeData E) : Prop := d.δ < d.α + 1
 
-def map_fst (d : SheetExchangeData E) : Prop :=
+def FirstMapsToSecondOrFourth (d : SheetExchangeData E) : Prop :=
   d.u (d.g (d.α : loopCircle)) = d.g (d.β : loopCircle) ∨
     d.u (d.g (d.α : loopCircle)) = d.g (d.δ : loopCircle)
 
-def map_snd (d : SheetExchangeData E) : Prop :=
+def SecondMapsToFirstOrThird (d : SheetExchangeData E) : Prop :=
   d.u (d.g (d.β : loopCircle)) = d.g (d.α : loopCircle) ∨
     d.u (d.g (d.β : loopCircle)) = d.g (d.γ : loopCircle)
 
-def map_thd (d : SheetExchangeData E) : Prop :=
+def ThirdMapsToSecondOrFourth (d : SheetExchangeData E) : Prop :=
   d.u (d.g (d.γ : loopCircle)) = d.g (d.β : loopCircle) ∨
     d.u (d.g (d.γ : loopCircle)) = d.g (d.δ : loopCircle)
 
-def map_fth (d : SheetExchangeData E) : Prop :=
+def FourthMapsToFirstOrThird (d : SheetExchangeData E) : Prop :=
   d.u (d.g (d.δ : loopCircle)) = d.g (d.α : loopCircle) ∨
     d.u (d.g (d.δ : loopCircle)) = d.g (d.γ : loopCircle)
 
-def ne_fst (d : SheetExchangeData E) : Prop :=
+def FirstImageNeThirdImage (d : SheetExchangeData E) : Prop :=
   d.u (d.g (d.α : loopCircle)) ≠ d.u (d.g (d.γ : loopCircle))
 
-def ne_snd (d : SheetExchangeData E) : Prop :=
+def SecondImageNeFourthImage (d : SheetExchangeData E) : Prop :=
   d.u (d.g (d.β : loopCircle)) ≠ d.u (d.g (d.δ : loopCircle))
 
 end SheetExchangeData
