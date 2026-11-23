@@ -6253,6 +6253,7 @@ public import DifferentialGeometry.Geometry.Collapse.CuspBoundaryDerivativeBound
 public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingBallContainment
 public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingCurvature
 public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingFiniteJet
+public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingGeometry
 public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingMetric
 public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingOpenImage
 public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingPathLength
