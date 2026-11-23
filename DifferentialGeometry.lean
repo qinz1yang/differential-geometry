@@ -28704,7 +28704,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.MarkedBallRealization
 public import DifferentialGeometry.Topology.ThreeManifold.MinimizingArmExistence
 public import DifferentialGeometry.Topology.ThreeManifold.Monodromy
 public import DifferentialGeometry.Topology.ThreeManifold.NestedBallRecapping
-public import DifferentialGeometry.Topology.ThreeManifold.NoncompactVanishingFrontier
 public import DifferentialGeometry.Topology.ThreeManifold.NoncompactVanishingNucleus
 public import DifferentialGeometry.Topology.ThreeManifold.NormalizedUncapping
 public import DifferentialGeometry.Topology.ThreeManifold.OrientationDegree
