@@ -1185,9 +1185,9 @@ private lemma perturbation_product_bound
 
 private lemma weighted_sum_le_of_sq_and_linear_bounds
     (G1 G2 Q NX NY NZ Nζ C₀ δ δ₀ R : ℝ)
-    (_hG1_nn : 0 ≤ G1) (_hG2_nn : 0 ≤ G2) (hQ_nn : 0 ≤ Q)
+    (hQ_nn : 0 ≤ Q)
     (hNX_nn : 0 ≤ NX) (hNY_nn : 0 ≤ NY) (hNZ_nn : 0 ≤ NZ) (hNζ_nn : 0 ≤ Nζ)
-    (_hC₀0 : 0 ≤ C₀) (hR1_nn : 0 ≤ 1 + R)
+    (hR1_nn : 0 ≤ 1 + R)
     (hG1sq_le : G1 ^ 2 ≤ (1 + R) * Q) (hG2_le : G2 ≤ (1 + R) * Q)
     (hδ_le : (1 : ℝ) + δ ≤ 1 + δ₀) (hδ_nn : 0 ≤ 1 + δ) :
     (3 / 2 : ℝ) * G2 * NX * NY * NZ * Nζ +
@@ -1371,7 +1371,7 @@ private lemma g1_inner_covDerivConnectionDifference_le_pointwise
   obtain ⟨hG1sq_le, hG2_le⟩ :=
     sq_and_linear_le_one_add_mul G1 G2 Q R hG1_nn hQ_nn hR0 hjet' hG1_le_Q hG2_le_Q
   exact hcombine.trans (weighted_sum_le_of_sq_and_linear_bounds G1 G2 Q NX NY NZ Nζ C₀ δ δ₀ R
-    hG1_nn hG2_nn hQ_nn hNX_nn hNY_nn hNZ_nn hNζ_nn hC₀0 (by linarith)
+    hQ_nn hNX_nn hNY_nn hNZ_nn hNζ_nn (by linarith)
     hG1sq_le hG2_le (by linarith only [hδ, hδ₀]) (by linarith only [hδ0]))
 
 attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
