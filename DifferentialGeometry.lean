@@ -13176,7 +13176,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StepModel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StepModelInst
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StepModelSlack
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StepPieces
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StepReparam
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StepThick
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StepWrap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeiling
