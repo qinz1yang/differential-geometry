@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNeckFull
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNeckFullCanonical
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNeckFullCanonical.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNeckFullDefs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitScalarBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionTimeZeroScalarBound
