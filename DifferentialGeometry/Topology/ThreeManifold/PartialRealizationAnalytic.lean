@@ -153,11 +153,6 @@ def stepQuotientMap (S : Finset G.Edge) (e : G.Edge) :
     C(G.stepCarrier S e, G.stepQuotient S e) :=
   ⟨Quot.mk _, continuous_quot_mk⟩
 
-theorem stepQuotientMap_isQuotientMap (S : Finset G.Edge) (e : G.Edge) :
-    Topology.IsQuotientMap (G.stepQuotientMap S e :
-      G.stepCarrier S e → G.stepQuotient S e) :=
-  isQuotientMap_quot_mk
-
 theorem stepQuotient_seam_source (S : Finset G.Edge) (e : G.Edge) (z : S²) :
     Quot.mk (G.stepRel S e) (Sum.inl (G.flagBoundaryPoint (insert e S) e false z)) =
       Quot.mk (G.stepRel S e) (Sum.inr (Sum.inl (z, tubeEndLevel false))) :=
@@ -290,7 +285,9 @@ theorem exists_stepLift (P : PartialRealization G (insert e S))
     (h : P.SeamEquation e (Finset.mem_insert_self e S)) :
     ∃ F : C(G.stepQuotient S e, P.realization.Carrier),
       ∀ x, F (Quot.mk (G.stepRel S e) x) = P.stepMap x := by
-  have hq := G.stepQuotientMap_isQuotientMap S e
+  have hq : Topology.IsQuotientMap (G.stepQuotientMap S e :
+      G.stepCarrier S e → G.stepQuotient S e) :=
+    isQuotientMap_quot_mk
   refine ⟨hq.lift ⟨P.stepMap, P.stepMap_continuous⟩
     ((P.seamEquation_iff_factorsThrough).mp h), ?_⟩
   intro x

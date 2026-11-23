@@ -33,13 +33,6 @@ theorem isPreconnected_range_tube (a : T.Index) : IsPreconnected (range (T.tube 
 theorem isClosed_range_tube (a : T.Index) : IsClosed (range (T.tube a)) :=
   (isCompact_range (T.tube a).continuous).isClosed
 
-theorem removedBand_subset_range (a : T.Index) : T.removedBand a ⊆ range (T.tube a) :=
-  image_subset_range _ _
-
-theorem closure_removedBand_subset_range (a : T.Index) :
-    closure (T.removedBand a) ⊆ range (T.tube a) :=
-  closure_minimal (T.removedBand_subset_range a) (T.isClosed_range_tube a)
-
 theorem mem_boundarySphere_of_mem_closure_removedBand {a : T.Index} {y : M.Carrier}
     (hy : y ∈ closure (T.removedBand a)) (hc : y ∈ T.core) :
     y ∈ range (T.boundarySphere (a, false)) ∨ y ∈ range (T.boundarySphere (a, true)) := by
@@ -144,7 +137,7 @@ theorem range_tube_subset_of_mem_removedBand (C : ConnectedComponents M.Carrier)
   have hyC' : ConnectedComponents.mk y = C :=
     (ClosedOrientedManifold.mem_componentSet M C y).mp hyC
   have hycore : y ∈ range (E.tubes.tube a) :=
-    E.tubes.removedBand_subset_range a hy
+    image_subset_range _ _ hy
   intro x hx
   rw [ClosedOrientedManifold.mem_componentSet]
   exact (ConnectedComponents.coe_eq_coe'.mpr
@@ -211,7 +204,7 @@ theorem eq_of_mem_removedBand {a a' : E.tubes.Index} {z : M.Carrier}
     (h : z ∈ E.tubes.removedBand a) (h' : z ∈ E.tubes.removedBand a') : a = a' := by
   by_contra hne
   exact Set.disjoint_left.mp (E.tubes.disjoint hne)
-    (E.tubes.removedBand_subset_range a h) (E.tubes.removedBand_subset_range a' h')
+    (image_subset_range _ _ h) (image_subset_range _ _ h')
 
 theorem isPreconnected_range_coreBoundarySphere (a : E.tubes.Index) (s : Bool) :
     IsPreconnected (range (E.tubes.coreBoundarySphere (a, s))) := by
@@ -390,7 +383,7 @@ theorem exists_core_mem_componentSet (C : ConnectedComponents M.Carrier) :
       linarith [hw.1, hw.2, hlevel]
     · have h1 : E.tubes.tube a (sphereBasePoint, ⟨3 / 2, by norm_num⟩) ∈
           range (E.tubes.tube b) :=
-        E.tubes.removedBand_subset_range b hb
+        image_subset_range _ _ hb
       exact Set.disjoint_left.mp (E.tubes.disjoint hba) h1 ⟨_, rfl⟩
 
 private theorem exists_pointVertex_eq (w : ↥(E.associatedFactors C)) :

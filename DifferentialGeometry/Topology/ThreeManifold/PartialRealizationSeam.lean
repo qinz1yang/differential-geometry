@@ -313,10 +313,6 @@ theorem stepBoundaryGluing_setoid_eq_sup (S : Finset G.Edge) (e : G.Edge) :
   rw [huniv, BoundaryGluing.setoid_restrict_univ] at hsup
   exact hsup
 
-theorem t2Space_stepQuotient (S : Finset G.Edge) (e : G.Edge)
-    [CompactSpace (G.stepCarrier S e)] : T2Space (G.stepQuotient S e) :=
-  Homeomorph.t2Space (G.stepQuotientHomeomorphBoundaryGluing S e).symm
-
 abbrev assemblyCarrier (S : Finset G.Edge) : Type u :=
   (Σ v : G.Vertex, G.puncturedCarrier S v) ⊕
     (Σ f : {f : G.Edge // f ∈ S}, G.cylinderCarrier f.1)

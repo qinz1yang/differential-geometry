@@ -105,14 +105,10 @@ theorem boundaryLevel_mem_band (b : Bool) :
       ((SphericalTubeSystem.boundaryLevel b : Set.Icc (-2 : ℝ) 2) : ℝ) ≤ 1 := by
   cases b <;> norm_num [SphericalTubeSystem.boundaryLevel]
 
-theorem boundarySphere_mem_tubeImage (b : T.Boundary) (z : S2) :
-    T.boundarySphere b z ∈ T.tubeImage b.1 :=
-  mem_range_self _
-
 theorem boundarySphere_subset_core_tubeImage (b : T.Boundary) :
     range (T.boundarySphere b) ⊆ T.core ∩ T.tubeImage b.1 := by
   rintro x ⟨z, rfl⟩
-  exact ⟨T.boundarySphere_mem_core b z, T.boundarySphere_mem_tubeImage b z⟩
+  exact ⟨T.boundarySphere_mem_core b z, mem_range_self _⟩
 
 def band (a : T.Index) : Set M.Carrier :=
   T.tube a '' {z : Tube | -1 ≤ (z.2 : ℝ) ∧ (z.2 : ℝ) ≤ 1}

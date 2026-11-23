@@ -67,10 +67,6 @@ theorem sphereMappingTorusDescend_mk (D : SphereMappingTorusIsotopy)
     sphereMappingTorusDescend D (Quotient.mk _ p) =
       (D.isotopy (p.2 : ℝ) p.1, ((p.2 : ℝ) : AddCircle (1 : ℝ))) := rfl
 
-theorem continuous_sphereMappingTorusDescend (D : SphereMappingTorusIsotopy) :
-    Continuous (sphereMappingTorusDescend D) :=
-  Continuous.quotient_lift (continuous_sphereMappingTorusToCircle D) _
-
 private lemma addCircle_one_coe_eq_coe {s t : ℝ} (hs : s ∈ Set.Icc (0 : ℝ) 1)
     (ht : t ∈ Set.Icc (0 : ℝ) 1)
     (h : ((s : ℝ) : AddCircle (1 : ℝ)) = ((t : ℝ) : AddCircle (1 : ℝ))) :
