@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.Cm
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.SingleSlotFiberNorm
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.Bilinear.Defs
 public import DifferentialGeometry.Geometry.Connection.RicciIdentity.MixedComponents
 
 @[expose] public section
@@ -81,10 +82,6 @@ theorem norm_toSection_iteratedCovGrad_covGrad_comm (g : SmoothRiemannianMetric 
   norm_toSection_heq_congr g r (by omega : (s + 1) + m = s + (m + 1))
     (iteratedCovGrad_covGrad_comm_heq (g := g) (r := r) (s := s) (m := m) X) x
 
-def castRankCc (g : SmoothRiemannianMetric I M) (r : ℕ) {a b : ℕ} (h : a = b)
-    (Y : SmoothCcTensor g r a) : SmoothCcTensor g r b :=
-  h ▸ Y
-
 omit [CompactSpace M] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] in
@@ -94,22 +91,6 @@ theorem norm_toSection_iteratedCovGrad_castRankCc (g : SmoothRiemannianMetric I 
       ‖(iteratedCovGrad g r a j Y).toSection x‖ := by
   cases h
   rfl
-
-structure ParallelTensorProduct (g : SmoothRiemannianMetric I M) (r₁ s₁ r₂ s₂ r₀ s₀ : ℕ) where
-  prod : ∀ {a b : ℕ}, SmoothCcTensor g r₁ (s₁ + a) → SmoothCcTensor g r₂ (s₂ + b) →
-    SmoothCcTensor g r₀ (s₀ + a + b)
-  opNorm : ℝ
-  opNorm_nonneg : 0 ≤ opNorm
-  riemannianFiberNormSq_prod_le : ∀ {a b : ℕ} (S : SmoothCcTensor g r₁ (s₁ + a)) (T : SmoothCcTensor g r₂ (s₂ + b))
-    (x : M),
-    riemannianFiberNormSq (I := I) (M := M) g r₀ (s₀ + a + b) x ((prod S T).toSection x) ≤
-      opNorm * riemannianFiberNormSq (I := I) (M := M) g r₁ (s₁ + a) x (S.toSection x) *
-        riemannianFiberNormSq (I := I) (M := M) g r₂ (s₂ + b) x (T.toSection x)
-  covGrad_prod : ∀ {a b : ℕ} (S : SmoothCcTensor g r₁ (s₁ + a)) (T : SmoothCcTensor g r₂ (s₂ + b)),
-    covGrad g r₀ (s₀ + a + b) (prod S T) =
-      castRankCc g r₀ (by omega : s₀ + (a + 1) + b = s₀ + a + b + 1)
-          (prod (a := a + 1) (b := b) (covGrad g r₁ (s₁ + a) S) T) +
-        prod (a := a) (b := b + 1) S (covGrad g r₂ (s₂ + b) T)
 
 namespace ParallelTensorProduct
 

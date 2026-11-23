@@ -5356,6 +5356,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.SymmetricCoefficientBounds
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.SymmetrizedSectionBound
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.Bilinear
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.Bilinear.Defs
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.JetIntegral
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.Scalar
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.Tensor

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Estimates.R
 public import DifferentialGeometry.Analysis.Sobolev.JetSummation
 public import DifferentialGeometry.Geometry.Operator.Tensor.PointwiseLocality
 public import DifferentialGeometry.Geometry.Connection.OperatorField.NormalForm
-public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.Bilinear
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.Bilinear.Defs
 
 @[expose] public section
 
