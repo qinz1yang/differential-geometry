@@ -85,6 +85,54 @@ theorem doublingConstant_zero (n : ℕ) (hn : 1 ≤ n) :
   rw [← mul_pow]
   norm_num
 
+def localDoublingFactor (n : ℕ) (a : ℝ) : ℝ :=
+  hyperbolicRadialVolume (Real.sqrt (a / ((n - 1 : ℕ) : ℝ))) (n - 1) 1 /
+    hyperbolicRadialVolume (Real.sqrt (a / ((n - 1 : ℕ) : ℝ))) (n - 1) (1 / 2)
+
+theorem one_le_localDoublingFactor (n : ℕ) (a : ℝ) :
+    1 ≤ localDoublingFactor n a := by
+  let q := Real.sqrt (a / ((n - 1 : ℕ) : ℝ))
+  have hq : 0 ≤ q := Real.sqrt_nonneg _
+  have hden : 0 < hyperbolicRadialVolume q (n - 1) (1 / 2) :=
+    hyperbolicRadialVolume_pos hq (by norm_num)
+  apply (one_le_div hden).2
+  change (∫ t in (0 : ℝ)..(1 / 2 : ℝ), hyperbolicDensity q (n - 1) t) ≤
+    ∫ t in (0 : ℝ)..(1 : ℝ), hyperbolicDensity q (n - 1) t
+  apply intervalIntegral.integral_mono_interval (by norm_num) (by norm_num) (by norm_num)
+  · filter_upwards [ae_restrict_mem measurableSet_Ioc] with t ht
+    exact (hyperbolicDensity_pos hq ht.1).le
+  · exact (hyperbolicDen_continuous q (n - 1)).intervalIntegrable _ _
+
+
+theorem doublingConstant_eq_localDoublingFactor (n : ℕ) (a : ℝ) (hn : 2 ≤ n) (ha : 0 ≤ a) :
+    doublingConstant n a = localDoublingFactor n a := by
+  have hn0 : (n : ℝ) ≠ 0 := (Nat.cast_pos.mpr (by omega : 0 < n)).ne'
+  have hdpos : 0 < n - 1 := Nat.sub_pos_of_lt hn
+  have hd : 0 < ((n - 1 : ℕ) : ℝ) := Nat.cast_pos.mpr hdpos
+  have hfrac : 0 ≤ a / ((n - 1 : ℕ) : ℝ) := div_nonneg ha hd.le
+  set q : ℝ := Real.sqrt (a / ((n - 1 : ℕ) : ℝ)) with hqdef
+  have hq : 0 ≤ q := Real.sqrt_nonneg _
+  have hq2 : q ^ 2 = a / ((n - 1 : ℕ) : ℝ) := by
+    rw [hqdef]
+    exact Real.sq_sqrt hfrac
+  have hK : -a / (n - 1 : ℕ) = -(q ^ 2) := by rw [hq2, neg_div]
+  have hnum : modelVolume (-a / (n - 1 : ℕ)) n 1 =
+      (n : ℝ) * euclideanUnitBallVolume n * hyperbolicRadialVolume q (n - 1) 1 := by
+    rw [hK, modelVolume_neg_sq q n 1 hq]
+  have hden : modelVolume (-a / (n - 1 : ℕ)) n (1 / 2) =
+      (n : ℝ) * euclideanUnitBallVolume n * hyperbolicRadialVolume q (n - 1) (1 / 2) := by
+    rw [hK, modelVolume_neg_sq q n (1 / 2) hq]
+  have hc : (n : ℝ) * euclideanUnitBallVolume n ≠ 0 :=
+    mul_ne_zero hn0 (euclideanUnitBallVolume_pos n).ne'
+  rw [doublingConstant, localDoublingFactor, ← hqdef, hnum, hden]
+  rw [mul_div_mul_left _ _ hc]
+
+
+theorem one_le_doublingConstant (n : ℕ) (a : ℝ) (hn : 2 ≤ n) (ha : 0 ≤ a) :
+    1 ≤ doublingConstant n a := by
+  rw [doublingConstant_eq_localDoublingFactor n a hn ha]
+  exact one_le_localDoublingFactor n a
+
 open DifferentialGeometry
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
