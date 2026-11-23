@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionEdge
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexFlat
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallPairCutConfig
 public import DifferentialGeometry.Topology.Manifold.OneManifold.UnitCircleCompactDomain
+public import DifferentialGeometry.Topology.GraphSlab
 
 @[expose] public section
 

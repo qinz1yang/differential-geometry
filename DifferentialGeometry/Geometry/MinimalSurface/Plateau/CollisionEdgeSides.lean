@@ -2,6 +2,7 @@ module
 
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.RelRegularNbhd
+public import DifferentialGeometry.Topology.GraphSlab
 
 @[expose] public section
 
@@ -49,11 +50,6 @@ end Edge
 section Sides
 
 variable {M : Type u} [TopologicalSpace M]
-
-def IsTwoSidedFace (Nb : Set M) (R : M → M) (O : Set M) (sd : Bool → Set M) : Prop :=
-  Disjoint (sd true) (sd false) ∧ sd true ∪ sd false = frontier Nb ∩ R ⁻¹' O ∧
-  ∀ b, IsPreconnected (sd b) ∧ InjOn R (sd b) ∧ R '' sd b = O ∧
-    ∃ sec : M → M, ContinuousOn sec O ∧ ∀ y ∈ O, sec y ∈ sd b ∧ R (sec y) = y
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [ChartedSpace E M]
 

@@ -35,9 +35,9 @@ private theorem sideSection_eq_slabSec_F4C0 (τj : ℂ → ℝ) (b : Bool) :
 
 theorem twoSided_of_thicknessRule (hM : IsSlabBlockModel g τ W Nb R) (j : ι)
     {V : Set ℂ} (hVW : V ⊆ W) (hV : IsPreconnected V) :
-    IsTwoSidedFace Nb R (sheetGraph (g j) V)
+    DifferentialGeometry.Topology.IsTwoSidedFace Nb R (sheetGraph (g j) V)
       (fun b => slabSec (τ j) b '' sheetGraph (g j) V) := by
-  simpa [IsTwoSidedFace, DifferentialGeometry.Topology.IsTwoSidedFace, sheetGraph,
+  simpa [DifferentialGeometry.Topology.IsTwoSidedFace, sheetGraph,
     Set.graphOn, sideSection_eq_slabSec_F4C0] using
     @DifferentialGeometry.Topology.isTwoSidedFace_graph_of_thicknessRule
       ℂ _ ι hM.finite g τ W Nb R hM.W_open
@@ -48,7 +48,7 @@ end Model
 
 theorem crossBlock_twoSided {a κ τ₀ : ℝ} (h : crossRule a κ τ₀) (b : Bool)
     {V : Set ℂ} (hVW : V ⊆ crossFace κ) (hV : IsPreconnected V) :
-    IsTwoSidedFace (crossNb a τ₀) (crossProj a)
+    DifferentialGeometry.Topology.IsTwoSidedFace (crossNb a τ₀) (crossProj a)
       (sheetGraph (crossSheet a b) V)
       (fun s => slabSec (fun _ => τ₀) s '' sheetGraph (crossSheet a b) V) :=
   twoSided_of_thicknessRule (crossBlock_slabModel h) b hVW hV
@@ -171,7 +171,8 @@ theorem sector_subset_tangencyFace :
   nlinarith
 
 theorem tangency_twoSided :
-    IsTwoSidedFace (⋃ b, slab (tangencySheet b) (fun u => 1 / 2 / 4 * ‖u‖ ^ 2))
+    DifferentialGeometry.Topology.IsTwoSidedFace
+      (⋃ b, slab (tangencySheet b) (fun u => 1 / 2 / 4 * ‖u‖ ^ 2))
       (slabProj2 tangencySheet (fun _ u => 1 / 2 / 4 * ‖u‖ ^ 2))
       (sheetGraph (tangencySheet false) {u : ℂ | 2 * |u.im| < u.re})
       (fun s => slabSec (fun u => 1 / 2 / 4 * ‖u‖ ^ 2) s ''

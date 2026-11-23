@@ -42,7 +42,7 @@ theorem isTwoSidedFace_congr {Nb : Set M} {R R' : M → M} {O : Set M} {sd : Boo
     (hpre : frontier Nb ∩ R ⁻¹' O = frontier Nb ∩ R' ⁻¹' O)
     (hRR : EqOn R R' (frontier Nb ∩ R ⁻¹' O)) (h : IsTwoSidedFace Nb R O sd) :
     IsTwoSidedFace Nb R' O sd := by
-  have hsub : ∀ b, sd b ⊆ frontier Nb ∩ R ⁻¹' O := h.subset_frontier
+  have hsub : ∀ b, sd b ⊆ frontier Nb ∩ R ⁻¹' O := IsTwoSidedFace.subset_frontier h
   obtain ⟨hdisj, hunion, hb⟩ := h
   refine ⟨hdisj, hunion.trans hpre, fun b => ?_⟩
   obtain ⟨hpc, hinj, himg, sec, hsc, hsec⟩ := hb b
