@@ -7529,7 +7529,6 @@ public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusCircleExamp
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusCircleFamily
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusCircleMultiplicity
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusClosedRegisterFamily
-public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusConeAtScale
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusConeThreshold
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusConeWitness
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusEmptyFamilies
