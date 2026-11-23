@@ -553,7 +553,6 @@ public import DifferentialGeometry.Analysis.Calculus.JetLipschitz
 public import DifferentialGeometry.Analysis.Calculus.JointCutoffCalculus
 public import DifferentialGeometry.Analysis.Calculus.JointCutoffNetwork
 public import DifferentialGeometry.Analysis.Calculus.KappaLoss
-public import DifferentialGeometry.Analysis.Calculus.LandauLower
 public import DifferentialGeometry.Analysis.Calculus.LandauUniform
 public import DifferentialGeometry.Analysis.Calculus.LeftBadLocalization
 public import DifferentialGeometry.Analysis.Calculus.LevelPreservation
@@ -767,7 +766,6 @@ public import DifferentialGeometry.Analysis.Calculus.ProductDecay
 public import DifferentialGeometry.Analysis.Calculus.ProductPerturbation
 public import DifferentialGeometry.Analysis.Calculus.ProfileQuantifiers
 public import DifferentialGeometry.Analysis.Calculus.ProportionalTransport
-public import DifferentialGeometry.Analysis.Calculus.PrunedGraph
 public import DifferentialGeometry.Analysis.Calculus.QuadraticForm.Coercive
 public import DifferentialGeometry.Analysis.Calculus.QuadraticForm.Comparison
 public import DifferentialGeometry.Analysis.Calculus.QuarterLag
@@ -872,7 +870,6 @@ public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.JetGluing.F
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.JetGluing.Parametric
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.JetGluing.ProductMatching
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.JetGluing.Seam
-public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.JetGluing.Smooth
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Local
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Quadrant
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.SmoothExtension
