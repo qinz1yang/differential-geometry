@@ -25012,6 +25012,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellPairMap
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellPullback
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellRelativeOrientation
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellSphereCover
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCircleSurjectivity
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCompactModelEmbedding
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCrosscutTopology
