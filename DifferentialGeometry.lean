@@ -2422,7 +2422,6 @@ public import DifferentialGeometry.Analysis.Integration.Lp.SpatialDerivative
 public import DifferentialGeometry.Analysis.Integration.Lp.SpatialSteklov
 public import DifferentialGeometry.Analysis.Integration.Lp.Steklov
 public import DifferentialGeometry.Analysis.Integration.Lp.StrongConvergence
-public import DifferentialGeometry.Analysis.Integration.Lp.Support
 public import DifferentialGeometry.Analysis.Integration.Lp.Translation
 public import DifferentialGeometry.Analysis.Integration.Lp.WeightedInterpolation
 public import DifferentialGeometry.Analysis.Integration.Lp.ZeroExtension
