@@ -187,15 +187,6 @@ private lemma uniform_coeff_triple_sum_sq_le_of_abs_le
     _ = (Fintype.card ι : ℝ) * (Fintype.card κ : ℝ) *
         (Fintype.card ν : ℝ) ^ 2 * B ^ 2 * ∑ i, ∑ j, (N i j) ^ 2 := by ring
 
-private lemma uniform_coeff_double_sum_single_le
-    {ι κ : Type*} [Fintype ι] [Fintype κ] (H : ι → κ → ℝ)
-    (hH : ∀ i j, 0 ≤ H i j) (i : ι) (j : κ) :
-    H i j ≤ ∑ i', ∑ j', H i' j' := by
-  classical
-  exact (Finset.single_le_sum (fun j' _ => hH i j') (Finset.mem_univ j)).trans
-    (Finset.single_le_sum
-      (fun i' _ => Finset.sum_nonneg (fun j' _ => hH i' j')) (Finset.mem_univ i))
-
 private lemma uniform_coeff_three_blocks_sq_le
     (a b c A B C S : ℝ)
     (ha : a ^ 2 ≤ A * S) (hb : b ^ 2 ≤ B * S) (hc : c ^ 2 ≤ C * S) :
@@ -262,7 +253,9 @@ theorem bounded_coefficient_second_order_operator_sq_le_jet_norm
     have h_le_H : (N_iter i₀ j₀) ^ 2 ≤ H i₀ j₀ :=
       (le_add_of_nonneg_right (sq_nonneg (N_fd i₀ j₀))).trans
         (le_add_of_nonneg_right (sq_nonneg (R0 i₀ j₀)))
-    exact h_le_H.trans (uniform_coeff_double_sum_single_le H hH_nn i₀ j₀)
+    exact h_le_H.trans ((Finset.single_le_sum (fun j' _ => hH_nn i₀ j') (Finset.mem_univ j₀)).trans
+    (Finset.single_le_sum (fun i' _ => Finset.sum_nonneg (fun j' _ => hH_nn i' j'))
+      (Finset.mem_univ i₀)))
   have h_fd_dom : (∑ i, ∑ j, (N_fd i j) ^ 2) ≤ BigSum := by
     refine Finset.sum_le_sum (fun i _ => Finset.sum_le_sum (fun j _ => ?_))
     exact (le_add_of_nonneg_left (sq_nonneg (N_iter i j))).trans
