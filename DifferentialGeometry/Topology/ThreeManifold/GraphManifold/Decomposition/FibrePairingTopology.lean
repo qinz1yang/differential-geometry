@@ -190,22 +190,15 @@ def fibreRetainedRightHomeomorph (j : Fin G.pairing.count) :
     G.fibreRetainedBlock_range φ h3 hI K ι hrange j
       (show x ∈ G.pairing.gluing.block j from Or.inr hx))
 
-private theorem fibreRetainedLeftHomeomorph_apply (j : Fin G.pairing.count)
-    (x : ι ⁻¹' G.pairing.gluing.left j) :
-    (G.fibreRetainedLeftHomeomorph φ h3 hI K ι hι hrange j x).val = ι x.val := by
-  exact hι.homeomorphOfSubsetRange_apply_coe _ x
-
-private theorem fibreRetainedRightHomeomorph_apply (j : Fin G.pairing.count)
-    (x : ι ⁻¹' G.pairing.gluing.right j) :
-    (G.fibreRetainedRightHomeomorph φ h3 hI K ι hι hrange j x).val = ι x.val := by
-  exact hι.homeomorphOfSubsetRange_apply_coe _ x
-
 private theorem fibreRetainedLeftHomeomorph_symm_apply (j : Fin G.pairing.count)
     (x : G.pairing.gluing.left j) :
     ι ((G.fibreRetainedLeftHomeomorph φ h3 hI K ι hι hrange j).symm x).val = x.val := by
   have h := congrArg Subtype.val
     ((G.fibreRetainedLeftHomeomorph φ h3 hI K ι hι hrange j).apply_symm_apply x)
-  rw [G.fibreRetainedLeftHomeomorph_apply] at h
+  rw [show (G.fibreRetainedLeftHomeomorph φ h3 hI K ι hι hrange j
+      ((G.fibreRetainedLeftHomeomorph φ h3 hI K ι hι hrange j).symm x)).val =
+      ι ((G.fibreRetainedLeftHomeomorph φ h3 hI K ι hι hrange j).symm x).val from
+    hι.homeomorphOfSubsetRange_apply_coe _ _] at h
   exact h
 
 private theorem fibreRetainedRightHomeomorph_symm_apply (j : Fin G.pairing.count)
@@ -213,7 +206,10 @@ private theorem fibreRetainedRightHomeomorph_symm_apply (j : Fin G.pairing.count
     ι ((G.fibreRetainedRightHomeomorph φ h3 hI K ι hι hrange j).symm x).val = x.val := by
   have h := congrArg Subtype.val
     ((G.fibreRetainedRightHomeomorph φ h3 hI K ι hι hrange j).apply_symm_apply x)
-  rw [G.fibreRetainedRightHomeomorph_apply] at h
+  rw [show (G.fibreRetainedRightHomeomorph φ h3 hI K ι hι hrange j
+      ((G.fibreRetainedRightHomeomorph φ h3 hI K ι hι hrange j).symm x)).val =
+      ι ((G.fibreRetainedRightHomeomorph φ h3 hI K ι hι hrange j).symm x).val from
+    hι.homeomorphOfSubsetRange_apply_coe _ _] at h
   exact h
 
 def fibreRetainedGluing : BoundaryGluing K.Carrier (Fin G.pairing.count) where
