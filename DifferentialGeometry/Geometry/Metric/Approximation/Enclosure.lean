@@ -16,12 +16,6 @@ namespace DifferentialGeometry.MetricGeometry
 
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-private theorem dist_withLp_two_prod_eq {α β : Type*} [PseudoMetricSpace α]
-    [PseudoMetricSpace β] (f g : WithLp 2 (α × β)) :
-    dist f g = Real.sqrt (dist f.fst g.fst ^ 2 + dist f.snd g.snd ^ 2) := by
-  rw [WithLp.prod_dist_eq_add (by norm_num), Real.sqrt_eq_rpow]
-  norm_num
-
 theorem dist_lt_of_kleinerLottApprox_enclosure {X Y : Type*} [MetricSpace X] [MetricSpace Y]
     {p : X} {a : Y} {β R S e : ℝ}
     (F : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ²), a)) β) (hβ : β ≤ 1 / 200)
@@ -37,7 +31,12 @@ theorem dist_lt_of_kleinerLottApprox_enclosure {X Y : Type*} [MetricSpace X] [Me
         dist (F.toFun x).snd a ^ 2) + β := by
     have hxβ : x ∈ ball p β⁻¹ := mem_ball.mpr ((mem_ball.mp hx).trans_le hR)
     have h := F.distortion x hxβ p hpβ
-    rw [F.basepoint, dist_withLp_two_prod_eq] at h
+    have hdist_eq : dist (F.toFun x) (WithLp.toLp 2 ((0 : ℝ²), a)) =
+        Real.sqrt (dist (F.toFun x).fst (WithLp.toLp 2 ((0 : ℝ²), a)).fst ^ 2 +
+          dist (F.toFun x).snd (WithLp.toLp 2 ((0 : ℝ²), a)).snd ^ 2) := by
+      rw [WithLp.prod_dist_eq_add (by norm_num), Real.sqrt_eq_rpow]
+      norm_num
+    rw [F.basepoint, hdist_eq] at h
     simp only [WithLp.toLp_fst, WithLp.toLp_snd, dist_zero_right] at h
     have habs := (abs_le.mp h).1
     linarith

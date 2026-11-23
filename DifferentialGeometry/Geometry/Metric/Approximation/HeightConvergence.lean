@@ -14,12 +14,6 @@ open scoped Topology
 
 namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
 
-private theorem dist_withLp_two_prod {α β : Type*} [PseudoMetricSpace α] [PseudoMetricSpace β]
-    (f g : WithLp 2 (α × β)) :
-    dist f g = Real.sqrt (dist f.fst g.fst ^ 2 + dist f.snd g.snd ^ 2) := by
-  rw [WithLp.prod_dist_eq_add (by norm_num), Real.sqrt_eq_rpow]
-  norm_num
-
 theorem sq_sub_le_of_norm_sq_bounds {q D u t b r τ Δ η : ℝ} (hΔ : 0 < Δ) (hτ : 0 ≤ τ)
     (hτ1 : τ ≤ 1) (hη : 0 ≤ η) (hηΔ : η ≤ Δ) (hq0 : 0 ≤ q) (hD : D ≤ 100 * Δ)
     (hqD : |q - D| ≤ τ * Δ + η) (hqsq : q ^ 2 = u ^ 2 + b ^ 2) (hDsq : D ^ 2 = t ^ 2 + r ^ 2)
@@ -109,8 +103,12 @@ theorem eventually_abs_height_sub_axisDist_le {N : Type*} [MetricSpace N] {M : �
   have hqsq : ‖Q i (j i x)‖ ^ 2 = (Q i (j i x)).fst ^ 2 + (Q i (j i x)).snd ^ 2 := by
     rw [WithLp.prod_norm_sq_eq_of_L2, Real.norm_eq_abs, Real.norm_eq_abs, sq_abs, sq_abs]
   have hDsq : dist x q ^ 2 = (Φ x).fst ^ 2 + dist (Φ x).snd z₀ ^ 2 := by
-    rw [← Φ.dist_eq, hΦq, dist_withLp_two_prod,
-      Real.sq_sqrt (by positivity)]
+    have hdist_eq : dist (Φ x) (WithLp.toLp 2 ((0 : ℝ), z₀)) =
+        Real.sqrt (dist (Φ x).fst (WithLp.toLp 2 ((0 : ℝ), z₀)).fst ^ 2 +
+          dist (Φ x).snd (WithLp.toLp 2 ((0 : ℝ), z₀)).snd ^ 2) := by
+      rw [WithLp.prod_dist_eq_add (by norm_num), Real.sqrt_eq_rpow]
+      norm_num
+    rw [← Φ.dist_eq, hΦq, hdist_eq, Real.sq_sqrt (by positivity)]
     simp only [WithLp.toLp_fst, WithLp.toLp_snd, Real.dist_eq, sub_zero, sq_abs]
   have hu : |(Q i (j i x)).fst - (Φ x).fst| ≤ η := by
     have h5 := hci x (ball_subset_closedBall hx)
