@@ -6,7 +6,10 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SphereSchoenflies
 public import DifferentialGeometry.Topology.PiecewiseLinear.InnermostDisk
 public import DifferentialGeometry.Topology.PiecewiseLinear.LocalDiskSeparation
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskCircleComplement
-public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellBoundaryDiskSeparation
+public import DifferentialGeometry.Topology.Connected.RelativeBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellPullback
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellBoundaryLocal
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingSourceBicollar
 
 @[expose] public section

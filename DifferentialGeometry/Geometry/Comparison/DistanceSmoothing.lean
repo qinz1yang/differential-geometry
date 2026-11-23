@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.LocalizedDistanceSmoothing
 public import DifferentialGeometry.Geometry.Metric.TangentNorm
-public import DifferentialGeometry.Geometry.Comparison.Distance.GradientEstimate
+public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FirstVariation
 public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothAgreement
 public import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
 public import DifferentialGeometry.Geometry.Operator.Gradient.LipschitzBound

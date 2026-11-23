@@ -2,7 +2,9 @@ module
 
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.Bounds
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankOne
-public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeApplications
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyBindings
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureGeometry
 public import DifferentialGeometry.Geometry.Fibration.CloudPlaneCoherence
 public import DifferentialGeometry.Geometry.Fibration.EdgeCloudApplications
 public import DifferentialGeometry.Geometry.Fibration.EdgeCloudCoverage

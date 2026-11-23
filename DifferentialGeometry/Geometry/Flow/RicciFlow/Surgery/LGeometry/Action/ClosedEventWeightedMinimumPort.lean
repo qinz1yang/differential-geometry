@@ -1,9 +1,0 @@
-module
-
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.DistinctPoleWeightedTemporalSupportPort
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedSemicontinuityPort
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedSemicontinuityPort
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.RegularizedCostLowerSemicontinuity
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.WeightedCostAttainment
-
-@[expose] public section

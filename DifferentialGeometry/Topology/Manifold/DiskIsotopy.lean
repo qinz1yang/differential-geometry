@@ -4,7 +4,11 @@ public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 public import DifferentialGeometry.Topology.Homeomorph.Alexander
 public import DifferentialGeometry.Topology.Homeomorph.ConjugateFamily
 public import DifferentialGeometry.Topology.Homeomorph.JordanDiskMove
-public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceDiskLocalExtension
+public import Mathlib.Analysis.Convex.GaugeRescale
+public import Mathlib.Geometry.Manifold.ChartedSpace
+public import DifferentialGeometry.Topology.PlanarJordan.DiskUnion
+public import DifferentialGeometry.Topology.PlanarJordan.Homeomorph
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskExtensionTopology
 public import DifferentialGeometry.Topology.MetricSpace.RadialBandPush
 
 @[expose] public section

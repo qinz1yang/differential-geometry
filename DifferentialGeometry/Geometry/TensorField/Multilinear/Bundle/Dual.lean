@@ -9,7 +9,7 @@ public import Mathlib.LinearAlgebra.Dual.Basis
 public import Mathlib.Topology.VectorBundle.FiniteDimensional
 public import DifferentialGeometry.Geometry.Bundle.Dual
 public import DifferentialGeometry.Geometry.Bundle.Equiv
-public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Section
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
 public import DifferentialGeometry.Geometry.TensorField.Multilinear.BundleComp
 public import DifferentialGeometry.Analysis.Multilinear.PredualBasis
 

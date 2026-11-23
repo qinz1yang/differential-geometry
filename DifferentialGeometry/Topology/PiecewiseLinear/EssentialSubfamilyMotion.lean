@@ -1,6 +1,11 @@
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.CarrierSubfamilyDescent
+public import DifferentialGeometry.Topology.PiecewiseLinear.CarrierCancellationDescent
+public import Mathlib.Data.Set.Card
+public import DifferentialGeometry.Topology.PiecewiseLinear.InwardPushStages
+public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteSupportedModification
+public import DifferentialGeometry.Topology.PiecewiseLinear.SupportedMotionTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.CarrierTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.RegularCircleCylinder
 public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusProduct
 

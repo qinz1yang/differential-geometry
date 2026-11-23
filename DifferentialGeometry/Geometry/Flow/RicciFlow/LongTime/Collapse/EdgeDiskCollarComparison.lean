@@ -6,7 +6,13 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeProductMode
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.BufferComparison
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
-public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarComparison
+public import DifferentialGeometry.Geometry.Comparison.Splitting.ThreeManifold
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.LConsMergeNoncompact
+public import DifferentialGeometry.Analysis.Calculus.Threshold
+public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
+public import DifferentialGeometry.Analysis.Order.ENatWithTop
+public import DifferentialGeometry.Geometry.Collapse.EdgeCollarGeometry
 
 @[expose] public section
 

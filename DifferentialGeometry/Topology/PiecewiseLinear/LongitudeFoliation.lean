@@ -1,12 +1,20 @@
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.BallHomotopy
+public import Mathlib.Analysis.Convex.Contractible
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleIntersection
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalProduct
 public import DifferentialGeometry.Topology.PiecewiseLinear.WalkArcPath
 public import DifferentialGeometry.Topology.SimplicialComplex.EdgeConnectivity
 public import DifferentialGeometry.Topology.PiecewiseLinear.CollarSectorPolyhedron
-public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalFibers
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Topology.Homotopy.Lifting
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderCut
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcs
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscutExtension
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphereDisk
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCylindricalTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.MeridianSlideInvariants
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
 public import Mathlib.RingTheory.Finiteness.Prod

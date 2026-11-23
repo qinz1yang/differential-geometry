@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutCover
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLandingExitsOfBufferedDecomposition
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageChainWithBounds
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageRimBase
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCutGeometry
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimBaseSmooth
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.FacesLabelsLayer
 

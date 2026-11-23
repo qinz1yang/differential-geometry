@@ -1,8 +1,15 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.ClosedGeometricExportsOfRows
+public import DifferentialGeometry.Geometry.Collapse.EdgeStageGeometry
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainExports
-public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsLink
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsB
+public import DifferentialGeometry.Geometry.Fibration.StageChainCutChoice
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChain.CutCore
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeSublevel
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierTransport
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RowsLinkRelations
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RowsLinkOfStage
+public import DifferentialGeometry.Geometry.Collapse.ClosedChainRowsGeometry
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DecompositionRows
 
 @[expose] public section

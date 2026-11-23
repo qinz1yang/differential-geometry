@@ -4,7 +4,9 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Horn
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalSpatialCanonicalAlternatives
 public import DifferentialGeometry.Geometry.Riemannian.MinimizingCurve
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckChainAxialArms
-public import DifferentialGeometry.Topology.ThreeManifold.MinimizingArmExistence
+public import DifferentialGeometry.Geometry.Geodesic.MinimizingArm
+public import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
+public import DifferentialGeometry.Topology.ThreeManifold.LocalSeparation
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckRays
 
 @[expose] public section

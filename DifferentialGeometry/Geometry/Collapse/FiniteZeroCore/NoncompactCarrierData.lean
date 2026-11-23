@@ -1,9 +1,0 @@
-module
-
-public import DifferentialGeometry.Topology.VectorBundle.DiscCoreExhaustion
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowMap
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierFlow
-public import DifferentialGeometry.Geometry.Metric.Pullback.TransportedCarrier
-public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CompactnessData
-
-@[expose] public section

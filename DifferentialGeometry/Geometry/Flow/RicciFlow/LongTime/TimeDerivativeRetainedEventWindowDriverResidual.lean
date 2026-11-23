@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionDriverResidualWithTimeDerivative
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledHighScalarCapWindowResidualDefs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedEventWindowDriverResidualRates
 
 @[expose] public section
 

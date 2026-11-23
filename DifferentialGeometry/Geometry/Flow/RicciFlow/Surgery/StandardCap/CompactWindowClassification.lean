@@ -1,7 +1,12 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CompactCanonicalCover
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PoincareStandardGeometricFrontier
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PoincareStandardControl
+public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardComponentwise
+public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscardedModels
+public import DifferentialGeometry.Geometry.Curvature.Metric.PoincareStandardGeometricFrontier
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalCurvatureBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedModelGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.AmbientSpatialCap
 public import DifferentialGeometry.Geometry.Neck.CompactCapClassification
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph

@@ -1,7 +1,9 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsE
-public import DifferentialGeometry.Geometry.Collapse.ClosedFamilyOrientation
+public import DifferentialGeometry.Geometry.Collapse.ClosedFamilyDensity
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
+public import DifferentialGeometry.Geometry.Collapse.OrientedModelGeometry
 
 @[expose] public section
 

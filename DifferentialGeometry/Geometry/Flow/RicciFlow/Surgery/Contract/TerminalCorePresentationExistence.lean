@@ -2,7 +2,10 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.TerminalCutoffScale
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SmoothCutCapTransitionInstance
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalComponentEnds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Terminal
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarSublevel
+public import DifferentialGeometry.Geometry.Neck.SmoothSavedEnd
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalNeckGeometry
 public import DifferentialGeometry.Geometry.Neck.NormalizedOpen
 public import DifferentialGeometry.Topology.Manifold.OpenSubsetImage
 public import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollarAmbient

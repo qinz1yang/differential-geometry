@@ -2,7 +2,9 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollarResidual
 public import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterWithDetailedErrors
-public import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterValidity
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterValidity
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarAlternative
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFamilyCentreClosure
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterRealization
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Junctions
 

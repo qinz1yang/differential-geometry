@@ -2,7 +2,8 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.AlignedFillingCylinder
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCancellation
-public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedAnnulusRecognition
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularBandUniqueness
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLAnnulusTopology
 
 @[expose] public section
 

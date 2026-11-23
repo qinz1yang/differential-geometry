@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.SelectedZeroModelInputs
+public import DifferentialGeometry.Geometry.Collapse.RiemannianConeAtInfinity
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.ProperSpace
 public import DifferentialGeometry.Geometry.Comparison.CurvatureRescaling
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution

@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialStatePort
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceConstants
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.HistoryEventControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNeckFullLeafDefs
 
 @[expose] public section

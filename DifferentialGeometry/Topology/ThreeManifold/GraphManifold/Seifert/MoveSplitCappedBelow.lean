@@ -4,7 +4,9 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSurgery
 public import DifferentialGeometry.Topology.ThreeManifold.CutCap
 public import DifferentialGeometry.Topology.Compactness.UniformAvoidance
-public import DifferentialGeometry.Topology.ThreeManifold.TubeAvoidance
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
+public import DifferentialGeometry.Topology.ThreeManifold.LocalSeparation
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup

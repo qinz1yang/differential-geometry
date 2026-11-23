@@ -5,7 +5,9 @@ public import DifferentialGeometry.Geometry.Metric.FlatTorus.LatticeQuotient
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.BallVolume
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusRegularChartFamily
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusCircleChart
-public import DifferentialGeometry.Geometry.Collapse.ClosedFamilyOrientation
+public import DifferentialGeometry.Geometry.Collapse.ClosedFamilyDensity
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
+public import DifferentialGeometry.Geometry.Collapse.OrientedModelGeometry
 public import DifferentialGeometry.Geometry.Collapse.ClosedStaticRegisterConstruction
 public import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
 public import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible

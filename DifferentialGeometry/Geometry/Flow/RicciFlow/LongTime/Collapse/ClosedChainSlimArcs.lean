@@ -1,6 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCutChoice
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsB
+public import DifferentialGeometry.Geometry.Fibration.StageChainCutChoice
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChain.CutCore
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimArcPieces
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.Fibration.SlimBundle
 

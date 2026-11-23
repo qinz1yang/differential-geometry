@@ -5,7 +5,11 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.BallUnionBoundarySurface
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallUnionFrontier
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsGeneralPositionSolidTorusRelative
+public import DifferentialGeometry.Topology.PiecewiseLinear.LocalSurfaceLink
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSphereLocallyPlanar
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactTargetCells
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceDiskSeparation
 

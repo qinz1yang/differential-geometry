@@ -1,7 +1,9 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.EdgeFullCollarTwoStratum
-public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithCircleAndZeroModel
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyEdge
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCircleCore
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 @[expose] public section

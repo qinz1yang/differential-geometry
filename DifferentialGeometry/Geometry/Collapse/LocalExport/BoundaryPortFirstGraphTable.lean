@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanOne
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraph
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraphData
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortHeightComparison
-public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroBallRatio
+public import DifferentialGeometry.Geometry.Collapse.Comparison
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimConstantComparison
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZeroConstantComparison
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEScaleB

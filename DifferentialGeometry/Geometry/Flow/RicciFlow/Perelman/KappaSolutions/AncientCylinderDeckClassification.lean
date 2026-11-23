@@ -1,8 +1,0 @@
-module
-
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientCylinderBranch
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSplitSurface
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderDeckRepresentation
-public import DifferentialGeometry.Geometry.Metric.Cylinder.CylinderFreeGroupClassification
-
-@[expose] public section

@@ -1,7 +1,13 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RowsDecompositionLink
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CornerTubes
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageGeometry
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCutGeometry
+public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
+public import DifferentialGeometry.Topology.Ehresmann.CornerTubeChart
+public import DifferentialGeometry.Topology.RelativeInterior
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCornerPatch
+public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
+public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimLoopConfiguration
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimPiecesOfExits
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeBaseComponents

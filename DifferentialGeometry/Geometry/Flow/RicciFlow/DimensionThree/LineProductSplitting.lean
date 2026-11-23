@@ -4,7 +4,9 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionThree.UniversalCo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.UniversalCover
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.ClosedRankTrichotomy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.TerminalProductSplitting
-public import DifferentialGeometry.Geometry.Comparison.Splitting.LineRank
+public import DifferentialGeometry.Geometry.Comparison.Splitting.IntrinsicLine
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorVanishing
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.SurfaceProductRank
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.Module.Defs

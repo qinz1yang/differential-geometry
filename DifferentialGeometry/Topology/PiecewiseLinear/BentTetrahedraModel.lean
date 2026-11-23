@@ -5,7 +5,8 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.LabelledCellWitness
+public import DifferentialGeometry.Topology.PiecewiseLinear.LabelledCell
+public import DifferentialGeometry.Topology.PiecewiseLinear.LabelledCellTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralIntersection
 
 @[expose] public section

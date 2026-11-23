@@ -1,7 +1,11 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingFiniteJet
-public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingPathLength
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingMetric
+public import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
+public import DifferentialGeometry.Topology.Manifold.HalfLine
+public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingGeometry
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.FirstExit
 
 @[expose] public section

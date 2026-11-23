@@ -1,8 +1,0 @@
-module
-
-public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorChartMetric
-public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryJointJacobiFrame
-public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleJacobiFrame
-public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.VariationPairing
-
-@[expose] public section

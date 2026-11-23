@@ -12,7 +12,8 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLPolyhedronTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.FiberCoordinates
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightIndex
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLPath
-public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexAffine
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexGeometry
 public import Mathlib.Analysis.Convex.Intrinsic
 
 @[expose] public section

@@ -1,6 +1,13 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingNeckBandCylinderComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ShrinkingCylinderGauge
+public import DifferentialGeometry.Geometry.Neck.StaticCap
+public import DifferentialGeometry.Geometry.Neck.BufferedRotation
+public import DifferentialGeometry.Geometry.Neck.Orientation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceScalar
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.TensorError
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingNeckConstruction
 public import DifferentialGeometry.Geometry.Neck.NeckBandEstimates
 public import DifferentialGeometry.Geometry.Neck.ChartHeight
 

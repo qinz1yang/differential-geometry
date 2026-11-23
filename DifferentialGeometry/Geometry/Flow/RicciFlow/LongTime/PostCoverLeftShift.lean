@@ -2,8 +2,10 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundaryTimeControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ObservedHistoryExtension
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCapCapture
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PostCover
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapWindows
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventDistanceGeometry
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventRetainedInterior
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordGeometry
 public import DifferentialGeometry.Analysis.Order.Intervals
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic

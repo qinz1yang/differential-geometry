@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionAlgebra
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorSpectrum
 
 @[expose] public section
 

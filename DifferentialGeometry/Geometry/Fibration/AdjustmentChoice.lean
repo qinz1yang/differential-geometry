@@ -1,7 +1,10 @@
 module
 
 public import DifferentialGeometry.Analysis.ParameterSelection.ThreeStageAdjustmentChoiceBelow
-public import DifferentialGeometry.Geometry.Collapse.OneSheetBudget
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Basic.Real.Basic
+public import DifferentialGeometry.Geometry.Collapse.Parameters
 public import DifferentialGeometry.Geometry.Fibration.ActiveSupportBound
 public import DifferentialGeometry.Geometry.Fibration.BlockBudgets
 public import DifferentialGeometry.Geometry.Metric.CloudSmoothingModulusRow

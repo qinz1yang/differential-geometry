@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Real.Pi.Bounds
 public import DifferentialGeometry.Analysis.Integration.Measure.CubeMeasureBound
 public import DifferentialGeometry.Geometry.Comparison.RankThreeComparison
 public import DifferentialGeometry.Geometry.Comparison.PairedAngleAnchors
-public import DifferentialGeometry.Geometry.Comparison.UniformImageCube
+public import DifferentialGeometry.Geometry.Comparison.UniformLocalVolumeCubes
 public import DifferentialGeometry.Geometry.Comparison.UniformPairedLift
 public import DifferentialGeometry.Geometry.Metric.Approximation.MidpointTransfer
 

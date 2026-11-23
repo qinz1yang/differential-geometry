@@ -1,7 +1,11 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteOpenBallModelType
-public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.PulledCoreClosed
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Topology.Homotopy.Equiv
+public import DifferentialGeometry.Topology.Morse.RegularLevel.OutwardFieldIsotopy
+public import DifferentialGeometry.Geometry.Metric.Distance.DerivativeBound
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CoreTypeConclusions
 public import DifferentialGeometry.Topology.VectorBundle.DiscCoreExhaustion
 
 @[expose] public section

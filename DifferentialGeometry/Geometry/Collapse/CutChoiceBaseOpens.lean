@@ -1,8 +1,0 @@
-module
-
-public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCutChoice
-public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSmoothBases
-public import DifferentialGeometry.Geometry.Fibration.StageChainSmoothBasesEuclid
-public import DifferentialGeometry.Geometry.Collapse.CutChoiceFacts
-
-@[expose] public section

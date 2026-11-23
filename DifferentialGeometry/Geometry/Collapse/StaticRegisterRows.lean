@@ -1,9 +1,15 @@
 module
 
 public import DifferentialGeometry.Analysis.Asymptotics.ExponentialBounds
-public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.VolumeLowerEverywhere
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.FirstScaleEverywhere
+public import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.StandingSequence
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterPartialRowsStrategy
-public import DifferentialGeometry.Geometry.Collapse.StaticRegisterThresholdValidityRows
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterBranchOuts
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterRowOuts
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterThresholdValidity
+public import DifferentialGeometry.Geometry.Fibration.StageClouds
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterValidityCore
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyParameterRefinement
 
 @[expose] public section

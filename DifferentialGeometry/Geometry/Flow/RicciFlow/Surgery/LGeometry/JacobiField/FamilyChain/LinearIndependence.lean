@@ -1,6 +1,10 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.IndexForm.WindowChain
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ClosedIntervalExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.IndexForm.Basic
+public import DifferentialGeometry.Topology.MetricSpace.IntervalSubordinatePartition
+public import DifferentialGeometry.Geometry.Comparison.Variation.Curve.SmoothExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.HistoryExponential
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.JacobiField.FamilyChain.VariationFields
 public import DifferentialGeometry.Topology.Manifold.MFDeriv.Affine
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph

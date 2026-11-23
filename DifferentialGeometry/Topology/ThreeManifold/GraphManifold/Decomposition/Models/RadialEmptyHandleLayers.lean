@@ -2,7 +2,9 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.AdaptedEdgeRim
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialEdgeRegistry
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialSafeNeighbourhoods
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Adapted
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialPreparedRows
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SublevelPieces
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialFaceLayer
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Order.Group.Unbundled.Basic

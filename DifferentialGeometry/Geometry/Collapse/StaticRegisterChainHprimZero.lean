@@ -1,8 +1,0 @@
-module
-
-public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainHprimCore
-public import DifferentialGeometry.Geometry.Collapse.ClosedZeroDomainExit
-public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeZeroFaceExplicit
-public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChain.RowFaceGeometry
-
-@[expose] public section

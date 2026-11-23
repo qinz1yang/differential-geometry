@@ -5,9 +5,13 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.FiberInterior
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
+public import DifferentialGeometry.Topology.PiecewiseLinear.FiberCoordinates
+public import DifferentialGeometry.Topology.PiecewiseLinear.HeightIndex
+public import DifferentialGeometry.Topology.PiecewiseLinear.TransverseHeight
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightChart
-public import DifferentialGeometry.Topology.PiecewiseLinear.HeightCut
+public import DifferentialGeometry.Topology.Connected.TwoComponentPartition
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleIntersection
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightRotation
 public import DifferentialGeometry.Topology.PiecewiseLinear.SingularHeightCut
 public import DifferentialGeometry.Topology.PiecewiseLinear.TriangleConvexification

@@ -8,7 +8,10 @@ public import Mathlib.Analysis.Convex.Cone.InnerDual
 public import Mathlib.Analysis.Convex.Exposed
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSumSummandCountUnique
-public import DifferentialGeometry.Topology.ThreeManifold.CutCapSummandCountTopological
+public import DifferentialGeometry.Topology.Algebra.Module.RankInvariant
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapFrontierCanonicalReduction
+public import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSumAbelianization
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapSpanning
 
 @[expose] public section
 

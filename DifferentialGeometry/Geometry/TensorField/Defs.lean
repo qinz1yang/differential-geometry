@@ -8,7 +8,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Hom
 public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
 public import DifferentialGeometry.Geometry.Bundle.TangentSpace
-public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Fiber
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
 public import Mathlib.Analysis.InnerProductSpace.Basic
 
 @[expose] public section

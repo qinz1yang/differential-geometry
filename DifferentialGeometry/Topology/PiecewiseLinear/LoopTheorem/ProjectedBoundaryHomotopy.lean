@@ -8,7 +8,8 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CoverReduction
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ProjectedBoundaryCrossing
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ProjectedBoundaryHalfSpace
-public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ProjectedBoundaryLoop
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ProjectedCellInDouble
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremLocalModels
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SurfaceNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.SingularCrossingLocality
 

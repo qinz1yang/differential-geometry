@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterChainCutDecomposition
-public import DifferentialGeometry.Geometry.Collapse.ClosedGeometricExportsOfRows
+public import DifferentialGeometry.Geometry.Collapse.EdgeStageGeometry
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsNumericsOfRegister
 
 @[expose] public section

@@ -3,7 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
 public import DifferentialGeometry.Geometry.Fibration.StageCutoffs
 public import DifferentialGeometry.Analysis.LinearAlgebra.Rank
-public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarApplications
+public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollar
+public import DifferentialGeometry.Geometry.Collapse.EdgeGeometry
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Topology.Subtype
 

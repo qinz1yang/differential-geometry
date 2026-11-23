@@ -3,7 +3,10 @@ module
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.PartialDiffeomorph
 public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
 public import DifferentialGeometry.Geometry.Exponential.Cartan.Local
-public import DifferentialGeometry.Geometry.Thurston.Models.HomogeneousCompleteness
+public import Mathlib.Topology.Compactness.LocallyCompact
+public import DifferentialGeometry.Geometry.Metric.Homogeneous
+public import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
+public import DifferentialGeometry.Geometry.Thurston.Models.CoordinateMetrics
 public import DifferentialGeometry.Geometry.Curvature.WarpedProduct.Exponential
 public import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating

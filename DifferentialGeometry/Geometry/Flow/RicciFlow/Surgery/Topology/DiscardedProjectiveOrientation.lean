@@ -1,6 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedSphericalModelOrientation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCapModelTransport
+public import DifferentialGeometry.Topology.ThreeManifold.SphericalModelOrientation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedModelGeometry
 public import DifferentialGeometry.Topology.ThreeManifold.AntipodalPresentation
 public import DifferentialGeometry.Topology.ThreeManifold.ProjectiveCapGluing
 public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry

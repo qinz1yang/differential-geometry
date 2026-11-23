@@ -1,8 +1,17 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.AffineHeightDual
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingTaylor
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryTransport
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollar
+public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightSupport
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingContract
+public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingOpenImage
+public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankLocality
+public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
+public import DifferentialGeometry.Geometry.Metric.Approximation.EdgePoint
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalBinding
+public import DifferentialGeometry.Geometry.Metric.LocalIsometry
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupportTransport
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOpenGeodesic
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirections

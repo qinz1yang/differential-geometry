@@ -7,7 +7,9 @@ module
 
 public import DifferentialGeometry.Topology.Homeomorph.ConjugateFamily
 public import DifferentialGeometry.Topology.PiecewiseLinear.BranchSlideChartForward
-public import DifferentialGeometry.Topology.PiecewiseLinear.FirstHomologyCarrying
+public import DifferentialGeometry.Topology.Homology.HurewiczOne
+public import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallVocabulary
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomologyTopology
 
 @[expose] public section
 

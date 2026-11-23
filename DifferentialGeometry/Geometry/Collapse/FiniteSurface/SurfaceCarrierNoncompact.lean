@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceFactorNoncompact
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceFactor
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrier
 public import DifferentialGeometry.Geometry.Metric.Splitting.SurfaceFactor
 public import DifferentialGeometry.Geometry.Metric.RiemannianManifoldTransport
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceOrientationNoncompact

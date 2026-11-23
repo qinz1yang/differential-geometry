@@ -1,6 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.EdgeLowSmoothingCharts
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeCoarseKernels
+public import DifferentialGeometry.Geometry.Collapse.EdgeFullCollarFamilyExistence
+public import DifferentialGeometry.Geometry.Collapse.EdgeCollarGeometry
 public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.EdgeDiskCollar
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts

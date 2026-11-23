@@ -1,7 +1,9 @@
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.ModelMotionTransport
-public import DifferentialGeometry.Topology.PiecewiseLinear.ModelRegionTransport
+public import DifferentialGeometry.Topology.Homeomorph.Conjugate
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCompactModelEmbedding
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLModelCharts
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralSeparation
 public import DifferentialGeometry.Topology.PiecewiseLinear.AmbientExtension
 public import DifferentialGeometry.Topology.PiecewiseLinear.OrientedTubeBicollar

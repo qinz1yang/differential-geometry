@@ -1,7 +1,9 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarBall
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalNeckRecentering
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalSphericalBarrier
+public import DifferentialGeometry.Topology.EMetricSpace.FiniteDistanceLipschitz
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalNeckGeometry
 public import DifferentialGeometry.Geometry.Metric.Distance.SublevelMinimizer
 public import DifferentialGeometry.Analysis.Real.EscapeRadius
 

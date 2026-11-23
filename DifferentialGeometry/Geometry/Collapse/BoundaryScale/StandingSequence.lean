@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
 public import DifferentialGeometry.Geometry.Collapse.CutPieceBalls
-public import DifferentialGeometry.Geometry.Comparison.Volume.CollapseCriteria
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.FirstScaleEverywhere
 

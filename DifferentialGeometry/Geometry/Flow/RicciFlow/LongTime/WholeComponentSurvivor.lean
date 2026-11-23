@@ -2,7 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurvivorDiffeomorphism
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Connected
-public import DifferentialGeometry.Topology.ThreeManifold.PartialDiffeomorphConnected
+public import DifferentialGeometry.Topology.ThreeManifold.CapCore
+public import DifferentialGeometry.Topology.ThreeManifold.CapCoreGeometry
 public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 @[expose] public section

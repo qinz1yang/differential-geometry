@@ -1,8 +1,13 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarGlobalHeight
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlap
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlapCover
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeight
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.Blend
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarVerticalAcceleration
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFirstExit
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlapGeometry
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightSupport
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlapVertical
+public import DifferentialGeometry.Topology.Connected.Separation
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarSublevel
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.BoundaryProduct
 

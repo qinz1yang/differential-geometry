@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedIntrinsicTimeJets
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.TimeTower
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedMetricErrorJets
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedExtensionTimeJets
 public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
 @[expose] public section

@@ -2,7 +2,9 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsFromJunctionSaturated
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.SlimEndFreeCircleFibre
-public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCornerDescent
+public import DifferentialGeometry.Geometry.Collapse.ClosedStageCut
+public import DifferentialGeometry.Geometry.Fibration.EdgeRimFibre
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChain.RowFaceGeometry
 public import DifferentialGeometry.Geometry.Collapse.ClosedCutCover
 public import DifferentialGeometry.Geometry.Collapse.EdgeCutSublevel
 public import DifferentialGeometry.Topology.RelativeInterior

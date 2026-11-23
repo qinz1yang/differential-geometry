@@ -1,7 +1,9 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.Resolvent
-public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithCircleAndZeroModel
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyEdge
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCircleCore
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
 
 @[expose] public section

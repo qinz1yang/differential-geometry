@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.HamiltonIveyRegion
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRicciShift
 public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBoundScaling
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.SectionalScalarBounds
-public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorNormalization
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorSpectrum
 
 @[expose] public section
 

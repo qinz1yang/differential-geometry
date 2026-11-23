@@ -4,7 +4,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Poin
 public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardComponentwise
 public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscardedModels
 public import DifferentialGeometry.Geometry.Curvature.Metric.PoincareStandardGeometricFrontier
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RoundComponentCurvature
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CompactCanonicalCover
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalCurvatureBounds
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.GroupWithZero.Defs
@@ -32,7 +33,8 @@ public import DifferentialGeometry.Topology.ThreeManifold.CylindricalCoreCapping
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingSpatialNeck
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StoppedCapCuttingSide
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalComponentClassification
-public import DifferentialGeometry.Topology.ThreeManifold.CoreComponentBoundary
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapIncidence
+public import DifferentialGeometry.Topology.ThreeManifold.CapFrontier
 public import DifferentialGeometry.Topology.ThreeManifold.CutCapUncutCappingRealization
 public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import Mathlib.Topology.OpenPartialHomeomorph.Composition

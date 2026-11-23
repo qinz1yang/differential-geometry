@@ -5,7 +5,8 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.LinkGraphConnectivity
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.EdgeConnectivity
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSpanningTrees
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactIncidentEdges
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactVertexLink
 

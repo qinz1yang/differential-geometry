@@ -9,7 +9,7 @@ public import Mathlib.Data.Fin.SuccPredOrder
 public import Mathlib.Data.Prod.Lex
 public import Mathlib.Data.Sum.Order
 public import DifferentialGeometry.Topology.PiecewiseLinear.AffineOrientation
-public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryExtension
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBoundaryImage
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldConnectivity
 public import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
 public import DifferentialGeometry.Topology.SphereSeparation.BarycentricFacePairing

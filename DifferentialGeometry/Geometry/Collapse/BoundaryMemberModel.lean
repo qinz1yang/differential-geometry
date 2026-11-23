@@ -1,9 +1,16 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterValidity
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterValidity
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarAlternative
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFamilyCentreClosure
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.VolumePushforward
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.ParamDensity
-public import DifferentialGeometry.Geometry.Collapse.ClosedCutComponent
+public import DifferentialGeometry.Geometry.Collapse.GraphManifold
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Refinement
+public import DifferentialGeometry.Geometry.Collapse.ClosedCutGeometry
+public import DifferentialGeometry.Geometry.Metric.Pullback.CrossSymmetry
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Sectional
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section

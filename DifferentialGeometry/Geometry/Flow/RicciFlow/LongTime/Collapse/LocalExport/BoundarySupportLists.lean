@@ -1,7 +1,10 @@
 module
 
 public import DifferentialGeometry.Analysis.Order.ENNRealMargin
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.SupportListsZero
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollar
+public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightSupport
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.CollarSupportGeometry
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapseEstimates
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapseFourFamilyCover
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryLocalChartFamily

@@ -1,9 +1,9 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.Boundary.Cusp
-public import DifferentialGeometry.Geometry.Collapse.Boundary.Dichotomy
-public import DifferentialGeometry.Geometry.Collapse.Boundary.HeightAlignment
-public import DifferentialGeometry.Geometry.Collapse.Boundary.Transport
+public import DifferentialGeometry.Geometry.Collapse.Boundary.Charts
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarAlternative
+public import DifferentialGeometry.Geometry.Collapse.Boundary.BoundaryDataGeometry
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightEdge
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspPhysical
 public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelForget

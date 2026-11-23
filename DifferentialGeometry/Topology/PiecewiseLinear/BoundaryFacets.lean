@@ -6,7 +6,13 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
-public import DifferentialGeometry.Topology.PiecewiseLinear.GeneratedSubcomplex
+public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+public import Mathlib.Combinatorics.Enumerative.DoubleCounting
+public import Mathlib.Geometry.Manifold.HasGroupoid
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSubcomplexTopology
 
 @[expose] public section
 

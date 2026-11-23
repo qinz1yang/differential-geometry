@@ -1,9 +1,0 @@
-module
-
-public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanOne
-public import DifferentialGeometry.Analysis.InnerProductSpace.Coisometry
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightWitness
-public import DifferentialGeometry.Geometry.Geodesic.MinimizingArm
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryHeightBudget
-
-@[expose] public section

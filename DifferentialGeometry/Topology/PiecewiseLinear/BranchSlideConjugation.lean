@@ -5,7 +5,8 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.ChartSlideLong
+public import DifferentialGeometry.Topology.PiecewiseLinear.ChartConjugate
+public import DifferentialGeometry.Topology.PiecewiseLinear.ModelSlideLong
 public import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
 
 @[expose] public section

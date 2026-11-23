@@ -3,7 +3,8 @@ module
 public import Mathlib.Analysis.Normed.Module.HahnBanach
 public import DifferentialGeometry.Topology.MetricSpace.PuncturedBall
 public import DifferentialGeometry.Topology.PiecewiseLinear.OneManifoldClassification
-public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexCoordinates
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexGeometry
 
 @[expose] public section
 

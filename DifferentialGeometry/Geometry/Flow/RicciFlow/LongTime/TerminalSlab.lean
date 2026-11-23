@@ -7,7 +7,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabHami
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabCanonicalBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabMetricTransfer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaEventSlabAnchorTransport
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceDistortionTerminal
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceDistortion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceFlow
 public import DifferentialGeometry.Analysis.Asymptotics.Thresholds
 
 @[expose] public section

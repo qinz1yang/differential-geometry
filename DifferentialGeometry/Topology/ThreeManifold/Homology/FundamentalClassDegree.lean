@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.LocalClassRealizationTransport
+public import DifferentialGeometry.Topology.ThreeManifold.LocalClassRealizationLocality
+public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassMinimalHypotheses
 public import Mathlib.Algebra.Homology.HomologicalComplexBiprod
 public import Mathlib.Algebra.Homology.Opposite
 public import Mathlib.Analysis.Convex.GaugeRescale

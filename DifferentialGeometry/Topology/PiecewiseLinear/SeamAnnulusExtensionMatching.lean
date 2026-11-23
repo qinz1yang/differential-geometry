@@ -1,6 +1,9 @@
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusCollar
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallReplacement
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskBoundaryCollar
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskPair
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusTopology
 
 @[expose] public section
 

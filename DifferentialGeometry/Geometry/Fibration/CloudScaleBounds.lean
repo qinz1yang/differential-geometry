@@ -1,6 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithCircleAndZeroModel
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyEdge
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCircleCore
 public import DifferentialGeometry.Geometry.Fibration.CloudProjectionScales
 
 @[expose] public section

@@ -1,7 +1,10 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthAngularContinuation
-public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthTangentMap
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorChartMetric
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryJointJacobiFrame
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleJacobiFrame
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PullbackLocalIso
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleGramLimit
 
 @[expose] public section

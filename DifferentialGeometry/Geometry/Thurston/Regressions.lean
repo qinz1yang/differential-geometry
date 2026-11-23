@@ -5,7 +5,10 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Eucli
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricComparison
 public import DifferentialGeometry.Geometry.Metric.CurveSpeed
 public import DifferentialGeometry.Geometry.Thurston.Descent
-public import DifferentialGeometry.Geometry.Thurston.Models.HomogeneousCompleteness
+public import Mathlib.Topology.Compactness.LocallyCompact
+public import DifferentialGeometry.Geometry.Metric.Homogeneous
+public import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
+public import DifferentialGeometry.Geometry.Thurston.Models.CoordinateMetrics
 public import DifferentialGeometry.Geometry.Thurston.QuaternionPrismRawRecognition
 public import DifferentialGeometry.Geometry.Thurston.Transport
 public import DifferentialGeometry.Geometry.Metric.ModelAtlas.LocalPullback

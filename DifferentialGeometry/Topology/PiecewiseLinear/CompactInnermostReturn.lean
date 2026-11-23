@@ -5,7 +5,10 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.CircleClosedCover
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcs
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
+public import DifferentialGeometry.Topology.Connected.RelativeSeparation
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactReturnDiskDescent
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactReturnDisks
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceDiskContainment

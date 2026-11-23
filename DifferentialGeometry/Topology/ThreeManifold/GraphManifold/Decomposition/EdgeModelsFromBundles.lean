@@ -2,7 +2,9 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCertFields2
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CircleCutFactsFromBundles
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SubmersionRestriction
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RowsLinkOfStageGlobal
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RowsLinkOfStage
+public import DifferentialGeometry.Topology.Connectedness.Components
 
 @[expose] public section
 

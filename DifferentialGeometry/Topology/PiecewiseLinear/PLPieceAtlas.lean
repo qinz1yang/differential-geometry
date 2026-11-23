@@ -1,7 +1,12 @@
 module
 
 public import DifferentialGeometry.Topology.Handle.Manifold
-public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundarySphere
+public import DifferentialGeometry.Topology.PiecewiseLinear.ControlledInwardPush
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOn
+public import DifferentialGeometry.Topology.PiecewiseLinear.PieceTransition
+public import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPieceInTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLPiece
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Compression

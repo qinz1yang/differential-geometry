@@ -7,8 +7,8 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.InwardPushComposition
 public import DifferentialGeometry.Topology.PiecewiseLinear.InwardPushStages
-public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteCollar
-public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteLocalModel
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralBallTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFinitePLTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralSeparation
 public import DifferentialGeometry.Topology.PiecewiseLinear.ControlledInwardPush
 

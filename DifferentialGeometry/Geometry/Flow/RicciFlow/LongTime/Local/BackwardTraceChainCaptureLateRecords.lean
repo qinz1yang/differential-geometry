@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadra
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitData
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness.Defs
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceDistortion
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceDistortionTerminal
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceFlow
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section

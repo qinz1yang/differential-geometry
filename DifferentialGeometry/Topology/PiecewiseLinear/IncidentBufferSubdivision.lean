@@ -6,7 +6,9 @@ Authors: DifferentialGeometry contributors
 module
 
 public import Mathlib.Topology.LocallyFinite
-public import DifferentialGeometry.Topology.PiecewiseLinear.GraphNeighborhoodSubdivision
+public import DifferentialGeometry.Topology.PiecewiseLinear.CarrierSupportLocallyFinite
+public import DifferentialGeometry.Topology.PiecewiseLinear.SubdivisionCarriers
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSubdivisionTopology
 
 @[expose] public section
 

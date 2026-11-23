@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.AdjacentBandFamily
-public import DifferentialGeometry.Topology.PiecewiseLinear.CircleOrderAdjacency
+public import DifferentialGeometry.Topology.PiecewiseLinear.AlternatingPathMatchings
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.OrderedBandNoncrossing
 
 @[expose] public section

@@ -2,7 +2,11 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.ScalarPerturbation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StrongWindowDeep
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ShrinkingCylinderIsometries
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ShrinkingCylinderGauge
+public import DifferentialGeometry.Geometry.Neck.StaticCap
+public import DifferentialGeometry.Geometry.Neck.BufferedRotation
+public import DifferentialGeometry.Geometry.Neck.Orientation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceScalar
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.LocalDiffeomorphPullback
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.TensorError
 public import DifferentialGeometry.Geometry.Metric.Convergence.Scaling

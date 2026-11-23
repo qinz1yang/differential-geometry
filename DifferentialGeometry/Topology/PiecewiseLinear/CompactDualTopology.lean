@@ -6,7 +6,8 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualCells
-public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexSubcomplex
+public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexComplementLink
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexGeometry
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactResidualRecognition
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexSpace
 

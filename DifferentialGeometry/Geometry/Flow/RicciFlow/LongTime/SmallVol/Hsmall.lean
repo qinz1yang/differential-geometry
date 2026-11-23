@@ -6,7 +6,8 @@ public import DifferentialGeometry.Analysis.Integration.MetricBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.BishopGromovVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.HistoryDegreeBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryBallVolume
-public import DifferentialGeometry.Geometry.Comparison.Volume.CanonicalWitness
+public import DifferentialGeometry.Geometry.Comparison.Volume.RecenteredBall
+public import DifferentialGeometry.Topology.Manifold.Background
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Norm
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryBallVolume
 

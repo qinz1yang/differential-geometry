@@ -6,7 +6,9 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleIntersection
-public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldPointMove
+public import DifferentialGeometry.Topology.PiecewiseLinear.AmbientPointMove
+public import DifferentialGeometry.Topology.PiecewiseLinear.ChartConjugate
+public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteSupportedModification
 public import DifferentialGeometry.Topology.PiecewiseLinear.TrivalentDualCellNeighborhoodModel
 
 @[expose] public section

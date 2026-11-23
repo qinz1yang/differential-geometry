@@ -5,7 +5,10 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellBoundaryDiskSeparation
+public import DifferentialGeometry.Topology.Connected.RelativeBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellPullback
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellBoundaryLocal
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexFrontier
 
 @[expose] public section

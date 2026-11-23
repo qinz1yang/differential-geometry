@@ -5,7 +5,11 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jac
 public import DifferentialGeometry.Analysis.Integration.Measure.ParamDensityCongruence
 public import DifferentialGeometry.Geometry.Metric.InnerProductCongruence
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.IndexForm.WindowChain
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ClosedIntervalExtension
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.IndexForm.Basic
+import all DifferentialGeometry.Topology.MetricSpace.IntervalSubordinatePartition
+import all DifferentialGeometry.Geometry.Comparison.Variation.Curve.SmoothExtension
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.HistoryExponential
 
 @[expose] public section
 

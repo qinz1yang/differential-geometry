@@ -1,6 +1,9 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointDistanceCore
+public import DifferentialGeometry.Topology.Morse.RegularLevel.OutwardFieldIsotopy
+public import DifferentialGeometry.Geometry.Metric.Distance.DerivativeBound
+public import DifferentialGeometry.Geometry.Metric.Path.RiemannianHopfRinow
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CoreIsotopyGeometry
 public import DifferentialGeometry.Geometry.Comparison.Soul.PointOutwardNormalFlow
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalBundleRiemannian
 public import DifferentialGeometry.Topology.VectorBundle.DiscCoreTransport

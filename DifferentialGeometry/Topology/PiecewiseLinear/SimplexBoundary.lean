@@ -7,7 +7,9 @@ module
 
 public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorph
-public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBall
+public import DifferentialGeometry.Topology.PiecewiseLinear.Barycentric
+public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedron
+public import DifferentialGeometry.Topology.PiecewiseLinear.Star
 public import DifferentialGeometry.Analysis.Convex.Frontier
 
 @[expose] public section

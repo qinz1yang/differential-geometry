@@ -9,7 +9,9 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ChartBallFrontier
 public import DifferentialGeometry.Topology.PiecewiseLinear.ChartConjugate
 public import DifferentialGeometry.Topology.PiecewiseLinear.ChartPolyhedron
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSchoenflies
-public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralBallBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallInterior
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralManifoldTopology
 
 @[expose] public section
 

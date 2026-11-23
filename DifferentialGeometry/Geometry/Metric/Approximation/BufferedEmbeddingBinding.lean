@@ -1,7 +1,14 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianImageContainment
-public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.BasepointInjectivity
+public import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.VolumeInjectivity
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+public import Mathlib.Topology.Metrizable.ContinuousMap
+public import Mathlib.Topology.Order.IsLocallyClosed
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import DifferentialGeometry.Geometry.Collapse.MetricCompletenessBounds
 public import DifferentialGeometry.Geometry.Metric.Approximation.BufferedPartialDiffeomorph
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution

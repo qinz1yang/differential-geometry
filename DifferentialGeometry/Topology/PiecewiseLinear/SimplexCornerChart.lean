@@ -5,7 +5,8 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexAffine
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexGeometry
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexCornerExtension
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexPush
 

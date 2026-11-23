@@ -6,7 +6,13 @@ Authors: DifferentialGeometry contributors
 module
 
 public import Mathlib.Topology.OpenPartialHomeomorph.IsImage
-public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexHalfspaceCoordinates
+public import Mathlib.LinearAlgebra.AffineSpace.Basis
+public import Mathlib.LinearAlgebra.AffineSpace.AffineEquiv
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexGeometry
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskStraightening
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexChartTransport

@@ -5,7 +5,12 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeModelCore
 public import DifferentialGeometry.Analysis.Calculus.Inverse.MonotoneRoot
 public import DifferentialGeometry.Analysis.Integration.Measure.OpenPos
 public import DifferentialGeometry.Geometry.Metric.L2ProductSegment
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.MetricDistortion
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
+public import DifferentialGeometry.Geometry.Comparison.Distortion
+public import Mathlib.Algebra.Order.Star.Real
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceFactorGeometry
 public import DifferentialGeometry.Analysis.InnerProductSpace.OneAddInner
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreGraphApplications
 public import DifferentialGeometry.Analysis.Real.InterpolationBounds

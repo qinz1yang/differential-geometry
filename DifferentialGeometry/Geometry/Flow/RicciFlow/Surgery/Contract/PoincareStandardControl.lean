@@ -1,6 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PoincareStandardDiscarded
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCorePresentation
+public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscarded
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PoincareStandardGeometry
 public import DifferentialGeometry.Geometry.Metric.PoincareStandardControl
 import all Mathlib.Algebra.Module.Pi
 import all Mathlib.Algebra.Ring.Defs

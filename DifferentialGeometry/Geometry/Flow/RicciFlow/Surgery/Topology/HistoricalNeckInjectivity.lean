@@ -1,6 +1,10 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoricalNeckLift
+public import DifferentialGeometry.Geometry.Neck.NormalizedFootprint
+public import DifferentialGeometry.Geometry.Neck.NormalizedLift
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoffRemainingFields
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurvivorInitialCurvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorFootprint
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Compactness.Limits.LocalConeExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryTerminalVolume

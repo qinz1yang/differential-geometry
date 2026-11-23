@@ -2,7 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.BufferedRadialFunctionAtScale
 public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.LowDimensionalLimit
-public import DifferentialGeometry.Geometry.Collapse.SelectedZeroModelInputs
+public import DifferentialGeometry.Geometry.Collapse.RiemannianConeAtInfinity
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.ProperSpace
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformJointScaleModel
 public import DifferentialGeometry.Geometry.Comparison.CurvatureRescaling
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.BufferedRadialFunctionAtScale

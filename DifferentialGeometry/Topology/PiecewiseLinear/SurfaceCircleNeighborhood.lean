@@ -11,7 +11,8 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexMesh
 public import DifferentialGeometry.Topology.PiecewiseLinear.ExhaustionGeneral
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalDiagram
 public import DifferentialGeometry.Topology.PiecewiseLinear.RectangleArcPair
-public import DifferentialGeometry.Topology.PiecewiseLinear.IntervalMonodromy
+public import DifferentialGeometry.Topology.PiecewiseLinear.MobiusEmbedding
+public import DifferentialGeometry.Topology.PiecewiseLinear.LateralBandReversal
 
 @[expose] public section
 

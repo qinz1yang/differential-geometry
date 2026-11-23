@@ -2,7 +2,11 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterOver
 public import DifferentialGeometry.Geometry.Collapse.BoundaryRequestParameters
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCollarCompletionWithOrientation
+public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelChartFamily
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspPhysical
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspRequest
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFamilyCentreClosure
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollarCompletionCore
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementRegister
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransferStages
 

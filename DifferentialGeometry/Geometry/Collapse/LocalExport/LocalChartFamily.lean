@@ -2,7 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleFamily
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeChart
-public import DifferentialGeometry.Geometry.Collapse.SlimFibreChart
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChart
+public import DifferentialGeometry.Geometry.Collapse.SlimFibreChartCore
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimProductModel
 public import DifferentialGeometry.Geometry.Metric.Approximation.EdgePoint
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts

@@ -2,7 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroCuspFrontier
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLandingExitsOfBufferedDecomposition
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DecompositionJunctions
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCutGeometry
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCornerPatch
 public import DifferentialGeometry.Topology.RelativeInterior
 
 @[expose] public section

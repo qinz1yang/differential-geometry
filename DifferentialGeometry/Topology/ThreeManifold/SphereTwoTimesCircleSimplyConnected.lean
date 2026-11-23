@@ -1,7 +1,0 @@
-module
-
-public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift
-public import DifferentialGeometry.Topology.ThreeManifold.CircleFactorTopology
-
-@[expose] public section

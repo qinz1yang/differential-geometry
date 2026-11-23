@@ -1,8 +1,17 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.MetricGaussianTail
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.EventBase
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.ReducedVolume.CoreEstimate
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Truncation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.HistoryExponential
+public import DifferentialGeometry.Analysis.Estimates.ENNReal
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.WindowSolutionMap
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ray.ParabolicBallRange
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Noncollapsing.VolumeDistortion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.MinimizingDomain
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryParabolicBallForwardFlow
+public import DifferentialGeometry.Geometry.Measure.LocalIsometry
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.DensityBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.ReducedVolume.Monotonicity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.EventBaseGaussianBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.Monotonicity
 public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.AreaInequality

@@ -12,8 +12,9 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.TwoSidedNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSurfaceSeparationTopology
-public import DifferentialGeometry.Topology.PiecewiseLinear.EulerUnion
-public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldCapping
+public import DifferentialGeometry.Topology.PiecewiseLinear.ComplexUnion
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryGluing
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldDisjointUnion
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceHomology
 
 @[expose] public section

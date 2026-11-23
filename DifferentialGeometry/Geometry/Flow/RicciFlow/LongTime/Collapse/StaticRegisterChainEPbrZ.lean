@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainEdpE
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsE
+public import DifferentialGeometry.Geometry.Collapse.ClosedChainRowsGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedChainRowsSourceRealization
 
 @[expose] public section

@@ -3,7 +3,9 @@ module
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.PrimeSummand
 public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Splitting
-public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleSimplyConnected
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift
+public import DifferentialGeometry.Topology.ThreeManifold.CircleFactorTopology
 public import DifferentialGeometry.Topology.ThreeManifold.SmoothSchoenflies
 public import DifferentialGeometry.Topology.ThreeManifold.CapComponentDiffeomorph
 public import DifferentialGeometry.Topology.ThreeManifold.PairedBallEmptySmooth

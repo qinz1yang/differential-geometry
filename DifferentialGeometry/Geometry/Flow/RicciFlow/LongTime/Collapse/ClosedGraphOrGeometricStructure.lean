@@ -2,7 +2,15 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.GraphManifold
 public import DifferentialGeometry.Geometry.Collapse.ThresholdDisjunctive
-public import DifferentialGeometry.Geometry.Collapse.ClosedModelUniverseLift
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawGraphPresentationLiftAlong
+public import DifferentialGeometry.Analysis.Calculus.Resolvent
+public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
+public import DifferentialGeometry.Geometry.Boundary.ClosedMemberModel
+public import DifferentialGeometry.Geometry.Collapse.ClosedFamilyDensity
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
+public import DifferentialGeometry.Geometry.Collapse.OrientedModelGeometry
+public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.RegularSublevel
+public import DifferentialGeometry.Geometry.Collapse.ClosedModelPresentationLift
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ThresholdDisjunctive
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterChainGateUniverse
 

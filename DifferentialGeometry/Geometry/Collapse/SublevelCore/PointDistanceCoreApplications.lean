@@ -1,12 +1,19 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointDistanceCore
+public import DifferentialGeometry.Topology.Morse.RegularLevel.OutwardFieldIsotopy
+public import DifferentialGeometry.Geometry.Metric.Distance.DerivativeBound
+public import DifferentialGeometry.Geometry.Metric.Path.RiemannianHopfRinow
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CoreIsotopyGeometry
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.ModelCoreTransfer
 public import DifferentialGeometry.Geometry.Geodesic.Convergence.PushedCollarMargin
 public import DifferentialGeometry.Topology.Manifold.OpenSubtype
 public import DifferentialGeometry.Topology.VectorField.OpenSubtypePullback
 public import DifferentialGeometry.Topology.VectorField.Transport
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.FiniteCoreIsotopy
+public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.UniformCollarTransfer
+public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FiniteCollarMargins
+public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
+public import DifferentialGeometry.Geometry.Metric.Comparison.CoreEnclosure
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.InducedMetric
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.SmoothComparisonMaps
 public import DifferentialGeometry.Geometry.Boundary.DefiningFunction
 

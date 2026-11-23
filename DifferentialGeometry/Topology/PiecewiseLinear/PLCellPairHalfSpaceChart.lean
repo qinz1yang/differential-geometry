@@ -6,7 +6,8 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.Manifold.EmbeddingLocalHomeomorph
-public import DifferentialGeometry.Topology.PiecewiseLinear.BallUnionMeetingDisk
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsAnnularSplitBall
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskPlaneChart
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellPairExtension
 

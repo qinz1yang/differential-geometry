@@ -5,7 +5,9 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualSource
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactCellSeparation
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualIncidence
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualStructure
 public import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellIncidence
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualCells
 public import DifferentialGeometry.Topology.PiecewiseLinear.CyclicBallUnion

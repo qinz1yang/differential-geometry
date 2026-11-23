@@ -4,7 +4,9 @@ public import Mathlib.Analysis.Convex.PathConnected
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallGluing
 public import DifferentialGeometry.Topology.PiecewiseLinear.CombinatorialPiece
 public import DifferentialGeometry.Topology.PiecewiseLinear.FrontierBoundary
-public import DifferentialGeometry.Topology.PiecewiseLinear.PieceInclusion
+public import DifferentialGeometry.Topology.PiecewiseLinear.PieceTransition
+public import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPieceInTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalSchoenflies
 
 @[expose] public section

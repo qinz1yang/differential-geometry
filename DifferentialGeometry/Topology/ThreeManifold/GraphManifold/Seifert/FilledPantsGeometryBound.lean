@@ -2,7 +2,8 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryClassify
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryComplete
-public import DifferentialGeometry.Geometry.Thurston.Models.HyperbolicProduct
+public import DifferentialGeometry.Geometry.Thurston.Models
+public import DifferentialGeometry.Geometry.Thurston.Models.CoordinateMetrics
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentBound
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Action.Pi

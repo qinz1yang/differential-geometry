@@ -3,7 +3,14 @@ module
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryInverse
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFinitePatch
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspMetricEquivalence
-public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspTaylorPatch
+public import DifferentialGeometry.Analysis.LinearAlgebra.Rank
+public import DifferentialGeometry.Analysis.Calculus.Taylor.JetProd
+public import DifferentialGeometry.Geometry.Metric.Pullback.ChartJet
+public import DifferentialGeometry.Geometry.Collapse.CuspNaturality
+public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Lowered
+public import DifferentialGeometry.Topology.UniformSpace.Periodic
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspHeightHessian
 public import DifferentialGeometry.Geometry.Curvature.Bounds.SectionalOperatorBound
 public import DifferentialGeometry.Geometry.Curvature.FiniteJetTransferInterior
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross

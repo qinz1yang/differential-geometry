@@ -1,9 +1,0 @@
-module
-
-public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
-public import DifferentialGeometry.Topology.ThreeManifold.CutCap
-public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
-public import DifferentialGeometry.Topology.Compactness.UniformAvoidance
-public import DifferentialGeometry.Topology.ThreeManifold.LocalSeparation
-
-@[expose] public section

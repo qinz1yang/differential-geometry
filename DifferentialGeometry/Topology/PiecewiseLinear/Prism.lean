@@ -10,7 +10,8 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PolytopeBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLPolyhedronTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalSchoenflies
 public import DifferentialGeometry.Topology.PiecewiseLinear.Product
-public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexCoordinates
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexGeometry
 
 @[expose] public section
 

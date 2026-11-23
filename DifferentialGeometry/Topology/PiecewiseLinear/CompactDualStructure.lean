@@ -7,10 +7,13 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualOuterSepa
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualTetraBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualTraceIncidence
 public import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellSubgraph
-public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualSubcomplex
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactResidualRecognition
+public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexSpace
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactEdgeTraces
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactTriangleTraces
-public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexSubcomplex
+public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexComplementLink
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexGeometry
 
 @[expose] public section
 

@@ -7,7 +7,12 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivati
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Parameter
 public import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
 public import DifferentialGeometry.Geometry.Metric.PullbackScaling
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
+public import DifferentialGeometry.Geometry.Curvature.SectionalLowerBound
+public import DifferentialGeometry.Geometry.Neck.CylinderReference
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
+public import DifferentialGeometry.Geometry.Metric.ConeChart.Defs
+public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry.Defs
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section

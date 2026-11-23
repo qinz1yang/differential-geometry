@@ -6,7 +6,14 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellCover
-public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchCaseOneTubeCarrier
+public import Mathlib.Analysis.Convex.Caratheodory
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
+public import Mathlib.RingTheory.Finiteness.Prod
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSimplicialApproximationTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellSubcomplex
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCarrier
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.EmbeddedDiskOfDoubleCell
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchModels
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.MarkedBranchSurfaceCharts
 
 @[expose] public section

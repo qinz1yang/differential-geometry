@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.BallVolume
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckRegionBall
 public import DifferentialGeometry.Geometry.Neck.BallVolume
 public import DifferentialGeometry.Geometry.Neck.CompactDomain
 public import DifferentialGeometry.Geometry.Neck.CylinderReference

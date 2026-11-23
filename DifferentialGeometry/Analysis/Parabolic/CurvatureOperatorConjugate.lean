@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Connection.Laplacian.SelfAdjointConj
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Pullback
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorConjugation
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorSmooth
-public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionAlgebra
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorSpectrum
 
 @[expose] public section
 

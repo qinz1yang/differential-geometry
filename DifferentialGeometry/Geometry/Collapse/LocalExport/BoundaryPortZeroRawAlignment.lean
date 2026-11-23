@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithZeroCurvature
 public import DifferentialGeometry.Geometry.Fibration.SlimRawAlignment
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
-public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroBallRatio
+public import DifferentialGeometry.Geometry.Collapse.Comparison
 
 @[expose] public section
 

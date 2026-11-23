@@ -2,7 +2,10 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MasterFlowCompatibility
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.RicciJointContinuity
-public import DifferentialGeometry.Geometry.Collapse.OneSheetBudget
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Basic.Real.Basic
+public import DifferentialGeometry.Geometry.Collapse.Parameters
 public import DifferentialGeometry.Geometry.Hyperbolic.CuspCurvatureFields
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WeakStrong
 public import DifferentialGeometry.Geometry.Metric.UniformDefect

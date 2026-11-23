@@ -6,7 +6,11 @@ public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 public import DifferentialGeometry.Geometry.Metric.Pullback.CarrierRechartRiemannianUnitRadial
 public import DifferentialGeometry.Geometry.Metric.Approximation.IsometryTransport
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.JointZeroCompactModel
-public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.NoncompactCarrierData
+public import DifferentialGeometry.Topology.VectorBundle.DiscCoreExhaustion
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowMap
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierFlow
+public import DifferentialGeometry.Geometry.Metric.Pullback.TransportedCarrier
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CompactnessData
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulTubeBundle
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowMarginTransportApplications
 import all Mathlib.Algebra.Group.Basic

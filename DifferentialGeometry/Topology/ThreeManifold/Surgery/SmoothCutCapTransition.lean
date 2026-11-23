@@ -3,7 +3,14 @@ module
 public import Mathlib.Geometry.Manifold.Instances.Real
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import Mathlib.Geometry.Manifold.SmoothEmbedding
-public import DifferentialGeometry.Topology.ThreeManifold.CutCapTopology
+public import Mathlib.Topology.Connected.TotallyDisconnected
+public import Mathlib.Topology.Connected.LocallyConnected
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import DifferentialGeometry.Topology.Manifold.ClosedThreeBall
+public import DifferentialGeometry.Topology.Attachment.CappingComponents
+public import DifferentialGeometry.Topology.ThreeManifold.CutCap
+public import DifferentialGeometry.Topology.ThreeManifold.CutBandFrontier
 public import DifferentialGeometry.Topology.ThreeManifold.EventData.Defs
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 public import Mathlib.Analysis.Normed.Module.Connected

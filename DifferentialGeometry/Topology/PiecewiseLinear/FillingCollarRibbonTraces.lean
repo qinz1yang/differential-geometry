@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCornerCollarExteriorModel
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingNeighborhoodQuadrants
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCrossingTopology
 public import DifferentialGeometry.Topology.Compactness.ImageConvergence
 
 @[expose] public section

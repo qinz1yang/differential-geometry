@@ -1,9 +1,0 @@
-module
-
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightApproximation
-public import DifferentialGeometry.Analysis.Normed.LinearMap.Bounds
-public import DifferentialGeometry.Geometry.Connection.Hessian
-public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingOpenImage
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightGeometryCore
-
-@[expose] public section

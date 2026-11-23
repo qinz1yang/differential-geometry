@@ -1,7 +1,16 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Geometrization.OrientedReconstruction
-public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.ComponentTransport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedDiscardedLabels
+public import DifferentialGeometry.Topology.Combinatorics.SigmaGet
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.TowerWidthReconstruction
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.OrientedReconstruction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ReconstructionExtinction
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.OrientationTransport
+public import DifferentialGeometry.Topology.Manifold.ComponentDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.DisjointUnion
+public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardComponentwise
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapUncutComponentRealization
+public import DifferentialGeometry.Topology.Manifold.DisjointUnionComponent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Geometrization.FiniteConnectedSum
 
 @[expose] public section

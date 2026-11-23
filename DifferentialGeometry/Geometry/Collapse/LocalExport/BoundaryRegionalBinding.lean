@@ -1,6 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPointData
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPairData
+public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.RankExclusion
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCompletionCore
 public import DifferentialGeometry.Geometry.Metric.DistanceToBoundary
 public import DifferentialGeometry.Geometry.Collapse.StrongEdgeRiemannian
 

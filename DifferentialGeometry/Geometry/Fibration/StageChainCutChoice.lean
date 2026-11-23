@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeBase
 public import DifferentialGeometry.Geometry.Fibration.StageChainRemainderCircle
-public import DifferentialGeometry.Geometry.Fibration.StageChainSlimClosedComponent
+public import DifferentialGeometry.Geometry.Fibration.SlimPieceDecomposition
 public import DifferentialGeometry.Geometry.Fibration.SlimRemainderExclusion
 public import DifferentialGeometry.Geometry.Fibration.DihedralZeroExclusion
 

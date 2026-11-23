@@ -5,7 +5,9 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusTripleExterior
+public import DifferentialGeometry.Topology.Connected.UnboundedComplement
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLAnnulusEnds
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalReturningAnnulusDeletion
 
 @[expose] public section

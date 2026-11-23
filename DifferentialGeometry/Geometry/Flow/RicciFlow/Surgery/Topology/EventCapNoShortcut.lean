@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Neck.StandardCapWindowRadius
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCapCapture
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapWindows
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventDistanceGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWindowVolume
 public import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
 

@@ -6,7 +6,10 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.DisplacedArcConnected
-public import DifferentialGeometry.Topology.PiecewiseLinear.FourArcSphere
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcs
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleIntersection
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscutExtension
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphereDisk
 public import DifferentialGeometry.Topology.PiecewiseLinear.NestedJordanCurves
 public import DifferentialGeometry.Topology.PlanarJordan.Crosscut
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCrosscutTopology

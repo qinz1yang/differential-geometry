@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Calculus.ContDiff.RCLike
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
-public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionAlgebra
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorSpectrum
 
 @[expose] public section
 

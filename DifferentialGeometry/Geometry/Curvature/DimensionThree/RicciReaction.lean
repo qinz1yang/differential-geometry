@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRicciContraction
-public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorReaction
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorSpectrum
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section

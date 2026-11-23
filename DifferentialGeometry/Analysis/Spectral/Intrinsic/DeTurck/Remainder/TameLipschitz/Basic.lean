@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.TameLipschitz.FirstOrderTermTameEnvelope
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.TameLipschitz.KernelTameEnvelope
-public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.TameLipschitz.PathIntegralDeviation
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.SobolevNonlinearity.RemainderDifferenceBounds
 public import DifferentialGeometry.Geometry.Operator.DeTurck.LieCorrection.BackgroundDifferences
 
 @[expose] public section

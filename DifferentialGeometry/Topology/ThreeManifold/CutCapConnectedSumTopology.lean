@@ -4,7 +4,9 @@ public import DifferentialGeometry.Topology.FundamentalGroup.ConnectedComponent
 public import DifferentialGeometry.Topology.FundamentalGroup.Sigma
 public import DifferentialGeometry.Topology.ThreeManifold.CapComponentQuotient
 public import DifferentialGeometry.Topology.ThreeManifold.PairedBallFinite
-public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleSimplyConnected
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift
+public import DifferentialGeometry.Topology.ThreeManifold.CircleFactorTopology
 public import DifferentialGeometry.Topology.VanKampen.Pi1FiniteConnectedSumSimplyConnected
 
 @[expose] public section

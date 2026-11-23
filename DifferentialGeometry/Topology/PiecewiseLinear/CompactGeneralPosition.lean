@@ -6,7 +6,8 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsGeneralPositionSolidTorusRelative
-public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskPrism
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsIsPLBallSupersetOfExteriorCompression
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.LoopTheoremDiskTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactFaceEnvelopes
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceBalls
 

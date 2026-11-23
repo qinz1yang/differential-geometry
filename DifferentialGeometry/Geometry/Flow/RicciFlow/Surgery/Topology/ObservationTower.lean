@@ -4,7 +4,10 @@ public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ObservationTower.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryAncestry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryExtension
-public import DifferentialGeometry.Topology.ThreeManifold.OrientationDegree
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.AlgebraicTopology.SimplicialSet.TopAdj
+public import DifferentialGeometry.Topology.ThreeManifold.Homology
+public import DifferentialGeometry.Topology.ThreeManifold.Homology.LocalOrientationDegree
 import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Order.Monoid.Defs
 import all Mathlib.Algebra.Ring.Defs

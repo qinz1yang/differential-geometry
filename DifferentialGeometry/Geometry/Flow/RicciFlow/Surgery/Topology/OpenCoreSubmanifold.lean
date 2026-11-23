@@ -1,7 +1,10 @@
 module
 
 public import Mathlib.Geometry.Manifold.Instances.Real
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CoreInclusionRestriction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingRestriction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CoreTopology
 public import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundarySource
 import all Mathlib.Algebra.Module.Pi

@@ -5,8 +5,11 @@ public import DifferentialGeometry.Topology.Manifold.ImmersionImageNhds
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Gluing
 public import DifferentialGeometry.Topology.FundamentalGroup.Retraction
 public import DifferentialGeometry.Topology.Manifold.Components
-public import DifferentialGeometry.Topology.ThreeManifold.CapBallChart
-public import DifferentialGeometry.Topology.ThreeManifold.CoreCapOppositeSides
+public import DifferentialGeometry.Topology.Manifold.ClosedBall.BallChart
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Defs
+public import DifferentialGeometry.Topology.ThreeManifold.CutCap
+public import DifferentialGeometry.Topology.ThreeManifold.CapAnnulusInterior
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.CutCapCompletion
 public import DifferentialGeometry.Topology.VanKampen.EmbeddedCell
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryGeneration
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapComponentLabel

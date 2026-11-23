@@ -2,7 +2,11 @@ module
 
 public import DifferentialGeometry.Topology.Homeomorph.ConjugateFamily
 public import DifferentialGeometry.Topology.MetricSpace.RadialBandPush
-public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceDiskLocalExtension
+public import Mathlib.Analysis.Convex.GaugeRescale
+public import Mathlib.Geometry.Manifold.ChartedSpace
+public import DifferentialGeometry.Topology.PlanarJordan.DiskUnion
+public import DifferentialGeometry.Topology.PlanarJordan.Homeomorph
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskExtensionTopology
 
 @[expose] public section
 

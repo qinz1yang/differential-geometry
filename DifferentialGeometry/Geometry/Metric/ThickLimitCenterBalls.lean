@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Comparison.MicroGlueVolumeTest
+public import DifferentialGeometry.Geometry.Comparison.Volume.LargeTriggerSeed
 public import DifferentialGeometry.Geometry.Metric.Volume.RestrictOpenBall
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 public import DifferentialGeometry.Geometry.Metric.Gluing

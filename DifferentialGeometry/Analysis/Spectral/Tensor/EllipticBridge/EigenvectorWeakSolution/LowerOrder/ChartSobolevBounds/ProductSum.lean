@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.PartitionOfUnityChartKernel
-public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.Approximation
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.L2Approximation
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.FiniteSum
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.ZeroExtension
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl

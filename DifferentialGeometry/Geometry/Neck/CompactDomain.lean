@@ -3,7 +3,15 @@ module
 public import DifferentialGeometry.Topology.Manifold.CylinderSlabBoundary
 public import DifferentialGeometry.Geometry.Neck.Spatial
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderDiagonalSlab
-public import DifferentialGeometry.Topology.ThreeManifold.ProjectiveCapDiagonal
+public import DifferentialGeometry.Topology.ThreeManifold.CapCore
+public import DifferentialGeometry.Geometry.Neck.CylinderReference
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderQuotientDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.ULift
+public import DifferentialGeometry.Topology.ProjectiveSpace.AffineThreeBall
+public import DifferentialGeometry.Topology.ProjectiveSpace.Manifold
+public import DifferentialGeometry.Topology.ProjectiveSpace.PuncturedThree
+public import DifferentialGeometry.Topology.ProjectiveSpace.Real
+public import DifferentialGeometry.Topology.ThreeManifold.CapCoreGeometry
 public import DifferentialGeometry.Topology.SphereSeparation.HalfSpaceClosure
 public import DifferentialGeometry.Topology.SphereSeparation.Sides
 import all DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalSlab

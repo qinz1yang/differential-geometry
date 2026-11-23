@@ -1,8 +1,0 @@
-module
-
-public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRimSmooth
-public import DifferentialGeometry.Topology.Attachment.ClosedCellConnected
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageHorizontalDisks
-public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChain.RowFaceGeometry
-
-@[expose] public section

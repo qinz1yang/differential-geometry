@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryFlowJacobi
-public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalPhaseMatching
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorEquation
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalPhaseSeed
 
 @[expose] public section
 

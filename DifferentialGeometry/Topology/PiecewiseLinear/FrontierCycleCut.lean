@@ -12,7 +12,9 @@ public import DifferentialGeometry.Topology.Homology.SmallChains.IntersectionPre
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRetraction
 public import DifferentialGeometry.Topology.PiecewiseLinear.EulerPolyhedra
 public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsGeneralPositionSolidTorusRelative
-public import DifferentialGeometry.Topology.PiecewiseLinear.FirstHomologyCarrying
+public import DifferentialGeometry.Topology.Homology.HurewiczOne
+public import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallVocabulary
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomologyTopology
 
 @[expose] public section
 

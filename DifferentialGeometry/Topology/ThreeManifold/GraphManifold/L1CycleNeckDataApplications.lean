@@ -1,7 +1,0 @@
-module
-
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1CycleNeckData
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelNormalFormApplications
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ExcisionCycleNeck
-
-@[expose] public section

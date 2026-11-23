@@ -3,7 +3,7 @@ module
 public import Mathlib.LinearAlgebra.Multilinear.Basis
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Endomorphism
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorKernel
-public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorReaction
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorSpectrum
 
 @[expose] public section
 

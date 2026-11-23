@@ -1,6 +1,9 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingKleinerLott
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingContract
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollar
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottBallTransport
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingCore
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightCircleDifferential
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightTransport
 

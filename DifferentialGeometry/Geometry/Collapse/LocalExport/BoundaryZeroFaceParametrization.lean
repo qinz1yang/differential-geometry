@@ -3,7 +3,11 @@ module
 public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelFaceStandard
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainDerivativeBounds
 public import DifferentialGeometry.Topology.Embedding.CrossModelPartial
-public import DifferentialGeometry.Topology.ThreeManifold.CompactCarrier.PartialDiffeomorphEmbedding
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
+public import DifferentialGeometry.Topology.Manifold.InteriorAtlas
+public import DifferentialGeometry.Topology.Manifold.ConnectedInterior
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import DifferentialGeometry.Topology.ThreeManifold.CapCoreGeometry
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.FacesLabelsLayer
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.LocalRowsLayer
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.OfSupply

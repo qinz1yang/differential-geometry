@@ -4,7 +4,29 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornCutoffRecord
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ProspectiveNeckSurvival
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedComponentClassification
+public import DifferentialGeometry.Topology.ThreeManifold.CylindricalCoreCapping
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingSpatialNeck
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StoppedCapCuttingSide
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalComponentClassification
+public import DifferentialGeometry.Topology.ThreeManifold.CoreComponentGeometry
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapIncidence
+public import DifferentialGeometry.Topology.ThreeManifold.CapFrontier
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapUncutCappingRealization
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
+public import Mathlib.Topology.OpenPartialHomeomorph.Composition
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapRegionStructure
+public import DifferentialGeometry.Topology.ThreeManifold.CapCoverClassification
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MiddleSphereSliceSmoothEmbedding
+public import DifferentialGeometry.Topology.Connected.BoundaryCollarComponent
+public import DifferentialGeometry.Topology.ThreeManifold.NestedBallRecapping
+public import DifferentialGeometry.Topology.ThreeManifold.SphericalBoundaryBallHoles
+public import DifferentialGeometry.Topology.ThreeManifold.SphericalBoundaryProjectiveHoles
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CapTopology.PuncturedCapClassification
+public import DifferentialGeometry.Topology.ThreeManifold.SphericalCappingBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCorePresentation
+public import DifferentialGeometry.Topology.ThreeManifold.ClosedOrientedStage
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedModelGeometry
 public import Batteries.Tactic.OpenPrivate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornFineCutoffRecord
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.TerminalCorePresentationOfSpatiallyCanonical
@@ -14,7 +36,9 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Horn
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalMetricExistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.CanonicalNeighborhood.SpatialCanonicalWitnessMonotone
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.FineCutNeckSupplyStrong
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StrongNecksOfCutoffClass
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowCapWitness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SpatialCrossingContinuation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Pinching.ThroughSurgery
 
 @[expose] public section
 

@@ -6,7 +6,9 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskBallNeighborhoodImage
-public import DifferentialGeometry.Topology.PiecewiseLinear.SubdivisionEdgeEnds
+public import DifferentialGeometry.Topology.PiecewiseLinear.LinkSubdivision
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellComplexTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSubdivisionTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubdivisionEndPoints
 
 @[expose] public section

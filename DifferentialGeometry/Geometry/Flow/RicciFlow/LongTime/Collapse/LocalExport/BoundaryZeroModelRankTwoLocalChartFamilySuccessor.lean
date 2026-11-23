@@ -4,7 +4,12 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFam
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithRankBound
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroTransportIdx
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryInteriorChartFamily
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryTransport
+public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankLocality
+public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
+public import DifferentialGeometry.Geometry.Metric.Approximation.EdgePoint
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalBinding
+public import DifferentialGeometry.Geometry.Metric.LocalIsometry
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupportTransport
 
 @[expose] public section
 

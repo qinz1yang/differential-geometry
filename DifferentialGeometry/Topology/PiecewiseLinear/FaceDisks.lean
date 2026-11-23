@@ -7,7 +7,8 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallWindingObstruction
 public import DifferentialGeometry.Topology.PiecewiseLinear.TraceArcs
-public import DifferentialGeometry.Topology.PiecewiseLinear.SphereInnermostDisk
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphereSchoenflies
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSphereTopology
 
 @[expose] public section
 

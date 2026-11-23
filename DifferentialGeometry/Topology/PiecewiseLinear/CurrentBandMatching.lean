@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.CircleOrderAdjacency
+public import DifferentialGeometry.Topology.PiecewiseLinear.AlternatingPathMatchings
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.LateralBandReversal
 public import DifferentialGeometry.Topology.PiecewiseLinear.OrderedBandAlternation
 public import DifferentialGeometry.Topology.PiecewiseLinear.OrderedBandSideParity

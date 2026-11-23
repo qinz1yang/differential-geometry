@@ -6,7 +6,8 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactTraceArcs
-public import DifferentialGeometry.Topology.PiecewiseLinear.SphereInnermostDisk
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphereSchoenflies
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSphereTopology
 
 @[expose] public section
 

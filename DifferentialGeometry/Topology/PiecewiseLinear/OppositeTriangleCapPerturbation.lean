@@ -5,7 +5,8 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.HeightPerturbationSymmetry
+public import DifferentialGeometry.Topology.PiecewiseLinear.HeightPerturbation
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLHeightTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.ParametricTriangleHeightSides
 public import DifferentialGeometry.Topology.PiecewiseLinear.RelativeHeightDeletion
 public import DifferentialGeometry.Topology.PiecewiseLinear.TriangleCapSingularComparison

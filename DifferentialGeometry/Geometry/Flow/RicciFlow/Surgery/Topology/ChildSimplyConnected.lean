@@ -1,6 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCapInterior
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCoreNeighborhood
+public import DifferentialGeometry.Topology.ClosedBall.OpenAnnulus
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapChildGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TubePuncturedCore
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.TubeSystemCoreRetraction
 import all Mathlib.Algebra.Group.Basic

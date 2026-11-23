@@ -1,7 +1,0 @@
-module
-
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Adapted
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialPreparedRows
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SublevelPieces
-
-@[expose] public section

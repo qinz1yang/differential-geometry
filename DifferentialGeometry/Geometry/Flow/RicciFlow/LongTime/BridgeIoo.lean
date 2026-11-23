@@ -2,7 +2,10 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapScalarExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorDomain
-public import DifferentialGeometry.Geometry.Collapse.OneSheetBudget
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Basic.Real.Basic
+public import DifferentialGeometry.Geometry.Collapse.Parameters
 public import DifferentialGeometry.Geometry.Hyperbolic.CuspCurvatureFields
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorFlow
 

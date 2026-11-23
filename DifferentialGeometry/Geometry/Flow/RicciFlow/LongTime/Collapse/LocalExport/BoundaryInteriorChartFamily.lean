@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLevelMargins
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPairData
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCompletionCore
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalBinding
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryRegionalChartFamily
 public import DifferentialGeometry.Geometry.Boundary.InteriorCompletion

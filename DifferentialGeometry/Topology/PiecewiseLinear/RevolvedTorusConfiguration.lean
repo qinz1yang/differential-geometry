@@ -7,7 +7,8 @@ module
 
 public import Mathlib.Analysis.Convex.PathConnected
 public import Mathlib.Analysis.Normed.Module.Connected
-public import DifferentialGeometry.Topology.PiecewiseLinear.CarriesGeneratorOrIsPLCellOfDisjointCarrier
+public import DifferentialGeometry.Topology.PiecewiseLinear.TorusCircleDichotomy
+public import DifferentialGeometry.Topology.PiecewiseLinear.CarrierTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.CombinatorialSolidTorusOfCylindricalDiagram
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConsecutiveCellUnion
 public import DifferentialGeometry.Topology.PiecewiseLinear.InnerSolidTorusToroidalShell

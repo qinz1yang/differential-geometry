@@ -1,6 +1,9 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentationTransport
+public import DifferentialGeometry.Topology.Manifold.DiffeomorphOrientationDichotomy
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Opposite
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Transport
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Foundations
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BasicModels
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MobiusOnePiece
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FibreCoordinate

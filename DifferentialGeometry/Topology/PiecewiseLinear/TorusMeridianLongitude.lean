@@ -6,7 +6,11 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.FundamentalGroup.CyclicProductMap
-public import DifferentialGeometry.Topology.PiecewiseLinear.PLSphereHomology
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Homotopy
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereTopHomology
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
+public import DifferentialGeometry.Topology.Simplex.NormedBall
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphereHomologyTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusHomologyCarrying
 public import DifferentialGeometry.Topology.PiecewiseLinear.TorusTracePrimitiveHomology
 

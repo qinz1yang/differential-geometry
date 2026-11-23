@@ -1,7 +1,9 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialFaceLayer
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialSafeNeighbourhoods
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Adapted
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialPreparedRows
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SublevelPieces
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecSides
 
 @[expose] public section

@@ -8,7 +8,8 @@ module
 public import DifferentialGeometry.Topology.Covering.PLBoundary
 public import DifferentialGeometry.Topology.Covering.PLMapLift
 public import DifferentialGeometry.Topology.Covering.PLTriangulation
-public import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialImageIn
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexCollapse
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSimplexTopology
 
 @[expose] public section
 

@@ -1,7 +1,9 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.ObservedComparisonRecord
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.TowerWidthExtinction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCorePresentation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.TowerExtinctionHorizon
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.TowerWidthReconstruction
 public import DifferentialGeometry.Topology.ThreeManifold.RetainedCoreUniformRecords
 public import DifferentialGeometry.Analysis.ODE.DiniComparison
 import all Mathlib.Analysis.Normed.Group.Defs

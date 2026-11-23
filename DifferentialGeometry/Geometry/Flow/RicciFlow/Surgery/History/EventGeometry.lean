@@ -2,7 +2,9 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedComponentGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ObservationTower
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ReconstructionSlots
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedDiscardedLabels
+public import DifferentialGeometry.Topology.Combinatorics.SigmaGet
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.TowerWidthReconstruction
 public import Mathlib.Order.Interval.Set.Infinite
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup

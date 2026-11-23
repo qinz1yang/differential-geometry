@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.DistanceLevelSphereJordan
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.DistanceLevelCircle
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceTopology
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.LipschitzHittingTimeBinding
 public import DifferentialGeometry.Geometry.Curvature.Surface.FlatTorusTranslation
 public import DifferentialGeometry.Topology.Surface.Recognition.JordanDomainDisk

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtendability
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionDriverResidualWithScalarCurvatureBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledHighScalarCapWindowResidualDefs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedEventWindowDriverResidualRates
 
 @[expose] public section
 

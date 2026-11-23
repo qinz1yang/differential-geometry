@@ -5,7 +5,8 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralSphereInclusion
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingSourceBicollar
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralManifoldTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicTraceCircles
 public import DifferentialGeometry.Topology.LocallyFinite.DisjointCover
 

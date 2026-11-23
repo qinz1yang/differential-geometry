@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularBandComponents
-public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalMotion
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderEndMap
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCylindricalTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCancellation
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalFrontier
 

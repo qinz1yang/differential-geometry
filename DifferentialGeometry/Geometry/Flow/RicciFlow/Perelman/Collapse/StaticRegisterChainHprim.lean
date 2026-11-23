@@ -3,7 +3,9 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.StaticRegisterChainRowsCertificate
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainHprimCore
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsFromJunctionSaturated
-public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainHprimZero
+public import DifferentialGeometry.Geometry.Collapse.ClosedZeroDomainExit
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeZeroFaceExplicit
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChain.RowFaceGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.StaticRegisterChainSlimFaceLabels
 
 @[expose] public section

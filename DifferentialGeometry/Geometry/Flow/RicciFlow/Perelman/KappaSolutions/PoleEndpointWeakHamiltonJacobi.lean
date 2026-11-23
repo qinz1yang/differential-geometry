@@ -3,7 +3,9 @@ module
 public import DifferentialGeometry.Analysis.Integration.Integral.LipschitzIntegrationByParts
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.GradientPullback
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientHamiltonJacobiEquality
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointJointDifferentiabilityTail
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointReducedLengthEquicontinuity
+public import DifferentialGeometry.Geometry.Metric.ChartLipschitz.Joint
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointGradientResidual
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointJointLipschitz
 public import DifferentialGeometry.Geometry.Operator.Gradient.SpacetimeQuadraticForm
 public import DifferentialGeometry.Topology.Manifold.ProductDifferentiability

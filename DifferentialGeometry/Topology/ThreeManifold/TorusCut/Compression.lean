@@ -1,7 +1,9 @@
 module
 
 public import Mathlib.Basic.Finite.Sigma
-public import DifferentialGeometry.Topology.PiecewiseLinear.CenteredDiskSimplexMap
+public import DifferentialGeometry.Topology.PiecewiseLinear.StdSimplexCone
+public import DifferentialGeometry.Topology.Simplex.BallCoordinates
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskExtensionTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderEndExtension
 public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsCombinatorialTriangulation
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompressingDiskOfTwoSidedSurface

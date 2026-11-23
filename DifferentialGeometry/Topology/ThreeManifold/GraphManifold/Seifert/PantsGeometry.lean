@@ -5,7 +5,10 @@ public import Mathlib.Analysis.Complex.UpperHalfPlane.FixedPoints
 public import Mathlib.NumberTheory.ModularForms.ProperlyDiscontinuous
 public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
 public import DifferentialGeometry.Geometry.Thurston.Descent
-public import DifferentialGeometry.Geometry.Thurston.Models.HomogeneousCompleteness
+public import Mathlib.Topology.Compactness.LocallyCompact
+public import DifferentialGeometry.Geometry.Metric.Homogeneous
+public import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
+public import DifferentialGeometry.Geometry.Thurston.Models.CoordinateMetrics
 public import Mathlib.Analysis.CStarAlgebra.Classes
 public import Mathlib.Data.Int.Star
 public import DifferentialGeometry.Geometry.Hyperbolic.ModularGroup

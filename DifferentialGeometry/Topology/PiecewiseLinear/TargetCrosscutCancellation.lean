@@ -3,8 +3,15 @@ module
 public import DifferentialGeometry.Topology.Connected.FiniteUnion
 public import DifferentialGeometry.Topology.PiecewiseLinear.CurveInclusion
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCancellation
-public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalFibers
-public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceBigonSlide
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderCut
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcs
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleIntersection
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscutExtension
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphereDisk
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCylindricalTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.CirclePair
+public import DifferentialGeometry.Topology.PiecewiseLinear.Prism
 public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarCrosscuts
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderSplice
 public import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeDisk
@@ -13,7 +20,9 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellCapDeletion
 public import Mathlib.Topology.Homotopy.Lifting
 public import Mathlib.Topology.NatEmbedding
 public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteSupportedModification
-public import DifferentialGeometry.Topology.PiecewiseLinear.ModelMotionTransport
+public import DifferentialGeometry.Topology.Homeomorph.Conjugate
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCompactModelEmbedding
 public import DifferentialGeometry.Topology.PiecewiseLinear.ModelTraceTransport
 
 @[expose] public section

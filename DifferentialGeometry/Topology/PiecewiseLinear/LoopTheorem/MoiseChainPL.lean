@@ -14,7 +14,8 @@ public import Mathlib.RingTheory.Finiteness.Prod
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSimplicialApproximationTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.EmbeddedDisk
 public import DifferentialGeometry.Topology.PiecewiseLinear.RelativeSimplexBoundaryNeighborhood
-public import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialImageIn
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexCollapse
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSimplexTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain
 
 @[expose] public section

@@ -8,9 +8,9 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsIsPLBallSupers
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLManifoldTopology
-public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCornerCollarModel
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingNeighborhoodQuadrants
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCrossingTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalAnnuli
-public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCornerCollarExteriorModel
 
 @[expose] public section
 

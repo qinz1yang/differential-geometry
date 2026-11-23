@@ -5,7 +5,9 @@ Authors: Bennett Chow
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.PieceInclusion
+public import DifferentialGeometry.Topology.PiecewiseLinear.PieceTransition
+public import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPieceInTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralBallTopology
 
 @[expose] public section

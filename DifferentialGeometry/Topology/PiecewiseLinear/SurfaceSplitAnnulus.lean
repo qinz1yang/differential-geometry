@@ -8,7 +8,9 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Basic
 public import Mathlib.Data.ENat.BigOperators
 public import Mathlib.Topology.Instances.ENat
-public import DifferentialGeometry.Topology.PiecewiseLinear.PieceInclusion
+public import DifferentialGeometry.Topology.PiecewiseLinear.PieceTransition
+public import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPieceInTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralBallTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PrismBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskPair

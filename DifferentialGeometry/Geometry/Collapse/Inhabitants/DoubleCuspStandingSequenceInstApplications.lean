@@ -1,7 +1,0 @@
-module
-
-public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspStandingSequenceInst
-public import DifferentialGeometry.Geometry.Collapse.StaticCounterexamples
-public import DifferentialGeometry.Geometry.Collapse.Inhabitants.BoundaryComponentCount
-
-@[expose] public section

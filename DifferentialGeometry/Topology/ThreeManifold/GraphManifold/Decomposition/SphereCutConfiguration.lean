@@ -1,7 +1,0 @@
-module
-
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SingletonRows
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimOnlyCutGeometry
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ConfigurationRowsLinks
-
-@[expose] public section

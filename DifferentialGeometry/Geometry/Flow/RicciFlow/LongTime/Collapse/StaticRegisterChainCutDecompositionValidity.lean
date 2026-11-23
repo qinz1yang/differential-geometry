@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterPartialRowsStrategy
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsNumericsOfRegister
-public import DifferentialGeometry.Geometry.Fibration.StageChainSlimCutChoice
+public import DifferentialGeometry.Geometry.Fibration.SlimCutChoice
 public import DifferentialGeometry.Geometry.Fibration.ZeroExclusionFourPieceCover
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedOrientedRealization
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainE

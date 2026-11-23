@@ -4,7 +4,11 @@ public import Mathlib.Analysis.Calculus.Deriv.Slope
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier
 public import DifferentialGeometry.Geometry.Comparison.DistanceFamily
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.Laplacian
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalClockSupport
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Algebra.BigOperators.WithTop
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.AbsoluteContinuity
+public import DifferentialGeometry.Analysis.Calculus.Parabolic.PhysicalClock
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.CollarCompetitors
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.StageSolution
 
 @[expose] public section

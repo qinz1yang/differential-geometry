@@ -49,7 +49,8 @@ public import Mathlib.Topology.Subpath
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalLocalChart
 public import DifferentialGeometry.Topology.PiecewiseLinear.LateralAnnulusLevels
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLPath
-public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarDiskBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.Product
 
 @[expose] public section

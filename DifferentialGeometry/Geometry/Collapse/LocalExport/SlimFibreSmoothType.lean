@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChartApplications
-public import DifferentialGeometry.Geometry.Collapse.SlimFibreChart
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChart
+public import DifferentialGeometry.Geometry.Collapse.SlimFibreChartCore
 public import DifferentialGeometry.Topology.Ehresmann.CompactTransverseTransport
 public import Mathlib.Analysis.Normed.Module.Connected
 public import DifferentialGeometry.Topology.Ehresmann.FiberType

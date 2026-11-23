@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.ClosedGeometricExportsOfRows
+public import DifferentialGeometry.Geometry.Collapse.EdgeStageGeometry
 public import DifferentialGeometry.Geometry.Collapse.ClosedStageCut
 public import DifferentialGeometry.Geometry.Collapse.EdgeCutSublevel
 public import DifferentialGeometry.Topology.Embedding.CrossModelHalfSpace

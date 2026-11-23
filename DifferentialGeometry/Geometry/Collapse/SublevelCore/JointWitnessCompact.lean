@@ -1,10 +1,16 @@
 module
 
 public import DifferentialGeometry.Analysis.InnerProductSpace.BilinearConormalStability
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CompactTransfer
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.ModelCoreTransfer
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphCompactTarget
 public import DifferentialGeometry.Geometry.Metric.Distance.DerivativeBound
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.GradientBand
+public import DifferentialGeometry.Topology.Morse.RegularLevel.FieldBand
+public import DifferentialGeometry.Geometry.Metric.Comparison.RadialProperSublevel
+public import DifferentialGeometry.Geometry.Metric.CurveSpeed
+public import DifferentialGeometry.Geometry.Metric.Distance.LipschitzLevel
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CoreIsotopyGeometry
 public import DifferentialGeometry.Topology.Morse.RegularLevel.BandGraphIsotopy
 public import DifferentialGeometry.Geometry.Metric.Comparison.BufferedEmbedding
 public import DifferentialGeometry.Topology.Sublevel

@@ -6,7 +6,9 @@ Authors: DifferentialGeometry contributors
 module
 
 public import Mathlib.RingTheory.Noetherian.Orzech
-public import DifferentialGeometry.Topology.PiecewiseLinear.FirstHomologyCarrying
+public import DifferentialGeometry.Topology.Homology.HurewiczOne
+public import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallVocabulary
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomologyTopology
 public import DifferentialGeometry.Topology.Homology.Hurewicz
 
 @[expose] public section

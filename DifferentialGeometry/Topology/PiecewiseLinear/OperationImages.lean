@@ -5,7 +5,9 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.PLModelCellRestriction
+public import DifferentialGeometry.Topology.PiecewiseLinear.LabelledCell
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOn
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCompactModelEmbedding
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallVocabulary
 
 @[expose] public section

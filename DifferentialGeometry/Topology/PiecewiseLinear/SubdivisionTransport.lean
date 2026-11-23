@@ -6,7 +6,8 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.Gluing
-public import DifferentialGeometry.Topology.PiecewiseLinear.RegularNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.Mesh
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSubcomplexTopology
 
 @[expose] public section
 

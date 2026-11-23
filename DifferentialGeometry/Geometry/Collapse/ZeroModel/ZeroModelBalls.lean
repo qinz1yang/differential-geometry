@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.VectorBundle.DiscCoreClosedCell
 public import DifferentialGeometry.Topology.VectorBundle.CircleBase.OrthonormalFrameApplications
 public import DifferentialGeometry.Topology.VectorBundle.TrivialProdDiffeomorph
 public import DifferentialGeometry.Geometry.Collapse.SelectedZeroStratumCover
-public import DifferentialGeometry.Geometry.Collapse.SelectedZeroModelBalls
+public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.UniformMetricModel
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic

@@ -1,7 +1,9 @@
 module
 
 public import DifferentialGeometry.Topology.Homology.Punctures.FundamentalClassRealizationCriterion
-public import DifferentialGeometry.Topology.ThreeManifold.LocalOrientationClassDegreeReduction
+public import DifferentialGeometry.Topology.Homology.LocalHomologyGeneratorCriterion
+public import DifferentialGeometry.Topology.Homology.SphereGeneratorCriterion
+public import DifferentialGeometry.Topology.ThreeManifold.Homology.LocalOrientationDegree
 public import DifferentialGeometry.Topology.FundamentalGroup.Sphere
 public import DifferentialGeometry.Topology.Algebra.Module.RankInvariant
 

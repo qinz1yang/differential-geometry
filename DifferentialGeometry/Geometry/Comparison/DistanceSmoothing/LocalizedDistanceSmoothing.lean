@@ -5,8 +5,8 @@ public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.ChartDi
 public import DifferentialGeometry.Geometry.Comparison.DistanceGradient
 public import DifferentialGeometry.Analysis.InnerProductSpace.ChordAngle
 public import DifferentialGeometry.Geometry.Comparison.AdaptedStabilityRiemannian
-public import DifferentialGeometry.Geometry.Comparison.Distance.GradientEstimate
-public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.FiniteOrderSmoothing
+public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FirstVariation
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.FiniteLocalApproximation
 
 @[expose] public section
 

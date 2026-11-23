@@ -6,7 +6,9 @@ Authors: Bennett Chow
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactEmbeddingApproximation
-public import DifferentialGeometry.Topology.PiecewiseLinear.PieceInclusion
+public import DifferentialGeometry.Topology.PiecewiseLinear.PieceTransition
+public import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPieceInTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyPolyhedral
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldApproximation
 public import DifferentialGeometry.Topology.PiecewiseLinear.PieceMap

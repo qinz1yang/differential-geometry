@@ -4,7 +4,16 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.Basic
 public import DifferentialGeometry.Analysis.LinearAlgebra.Basic
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightEdge
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightNormalized
+public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanOne
+public import DifferentialGeometry.Analysis.InnerProductSpace.Coisometry
+public import Mathlib.Analysis.InnerProductSpace.ProdL2
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.AffineHeightDual
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeight
+public import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightSupport
+public import DifferentialGeometry.Geometry.Geodesic.MinimizingArm
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryHeightBudget
 public import DifferentialGeometry.Geometry.Metric.Comparison.RiemannianLipschitzDerivative
 
 @[expose] public section

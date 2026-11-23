@@ -25,7 +25,7 @@ public import DifferentialGeometry.Topology.Maps.SaturatedFaces
 public import DifferentialGeometry.Topology.Connected.FacePoint
 public import DifferentialGeometry.Geometry.Fibration.EdgeZeroFaceLocal
 public import DifferentialGeometry.Geometry.Fibration.StageChainEZeroRatio
-public import DifferentialGeometry.Geometry.Fibration.StageChainSlimBaseDomain
+public import DifferentialGeometry.Geometry.Fibration.SlimPieceDecomposition
 public import DifferentialGeometry.Geometry.Fibration.StageChainSlimEndFace
 public import DifferentialGeometry.Geometry.Fibration.StageChainSlimFullRow
 public import DifferentialGeometry.Topology.Ehresmann.ZeroDomainLocal

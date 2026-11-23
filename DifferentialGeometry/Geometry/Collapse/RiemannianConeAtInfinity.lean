@@ -1,6 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.CompleteRiemannianSegments
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroSelection
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.MetricSegment
+public import DifferentialGeometry.Geometry.Collapse.MetricCompletenessBounds
 public import DifferentialGeometry.Geometry.Metric.Approximation.RayConeLimitProperties
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution

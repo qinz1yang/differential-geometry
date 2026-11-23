@@ -1,7 +1,11 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundarySequenceValidityBridge
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCollarCompletion
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspPhysical
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspRequest
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFamilyCentreClosure
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithRankBound
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollarCompletionCore
 public import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterWithDetailedErrors
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterRealization
 

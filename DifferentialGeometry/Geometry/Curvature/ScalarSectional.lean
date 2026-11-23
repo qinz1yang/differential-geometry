@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.ContractedBianchi
-public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorNormalization
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorSpectrum
 public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
 
 @[expose] public section

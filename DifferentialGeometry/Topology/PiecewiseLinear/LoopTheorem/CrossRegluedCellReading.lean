@@ -8,7 +8,9 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedCellPredicate
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamTubeReading
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamTubeTransverse
-public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.NormalCellProperness
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscut
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryCrossing
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremLocalModels
 public import DifferentialGeometry.Topology.Connected.Preimage
 public import DifferentialGeometry.Topology.NowhereDense
 

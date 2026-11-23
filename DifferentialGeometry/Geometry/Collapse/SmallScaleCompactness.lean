@@ -32,7 +32,12 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.UniformZeroW
 public import DifferentialGeometry.Geometry.Comparison.SmallModelGeometry
 public import DifferentialGeometry.Geometry.Collapse.SmallRadial
 public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
-public import DifferentialGeometry.Geometry.Collapse.ClosedCutComponent
+public import DifferentialGeometry.Geometry.Collapse.GraphManifold
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Refinement
+public import DifferentialGeometry.Geometry.Collapse.ClosedCutGeometry
+public import DifferentialGeometry.Geometry.Metric.Pullback.CrossSymmetry
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Sectional
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
 
 @[expose] public section

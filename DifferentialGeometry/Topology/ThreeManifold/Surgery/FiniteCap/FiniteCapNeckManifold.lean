@@ -1,8 +1,0 @@
-module
-
-public import DifferentialGeometry.Topology.Manifold.CylinderCollar.Coordinates
-public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapSmoothManifold
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
-public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapSelectedManifolds
-
-@[expose] public section

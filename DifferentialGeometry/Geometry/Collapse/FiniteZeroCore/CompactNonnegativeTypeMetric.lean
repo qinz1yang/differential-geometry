@@ -1,6 +1,9 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CompactClassification
+public import DifferentialGeometry.Geometry.Thurston.FlatPrime
+public import DifferentialGeometry.Geometry.Thurston.ProjectiveSumDihedral
+public import DifferentialGeometry.Geometry.Thurston.SphericalProductUniversalCover
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CompactnessData
 public import DifferentialGeometry.Geometry.Curvature.SectionalBoundedBelowStandard
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralCurvature
 public import DifferentialGeometry.Geometry.Curvature.SectionalBounds

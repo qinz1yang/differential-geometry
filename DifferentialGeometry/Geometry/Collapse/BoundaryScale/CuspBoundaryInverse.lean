@@ -1,6 +1,9 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryOpenness
+public import DifferentialGeometry.Analysis.Calculus.Inverse.HalfSpaceLocalOnto
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFinitePatch
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusp
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryGeometry
 public import DifferentialGeometry.Topology.Manifold.Diffeomorph.InvFunOnSmooth
 public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingOpenImage
 public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingFiniteJet

@@ -3,7 +3,12 @@ module
 public import Mathlib.MeasureTheory.Measure.Hausdorff
 public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
-public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspAngleComparison
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.DensityComparison
+public import DifferentialGeometry.Geometry.Measure.CuspAngleDensity
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFinitePatch
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspProductUpperDistance
+public import DifferentialGeometry.Topology.Manifold.HalfLine
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryGeometry
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation
 
 @[expose] public section

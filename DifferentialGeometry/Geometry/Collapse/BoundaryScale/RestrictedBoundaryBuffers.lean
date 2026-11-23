@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarBalls
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFirstExit
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarBounds
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarAlternative
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalization
 

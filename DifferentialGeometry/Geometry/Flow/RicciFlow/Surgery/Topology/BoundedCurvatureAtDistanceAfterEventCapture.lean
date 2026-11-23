@@ -2,7 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Neck.StandardCapWindowRadius
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodContinuationLeaves
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventCapCapture
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapWindows
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventDistanceGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorFirstLoss
 public import DifferentialGeometry.Geometry.Metric.Distance.FirstExit
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts

@@ -2,7 +2,8 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryCappingCommutation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreMarkedRestoration
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.PlugComponentCapCollarGerm
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.PlugSideCapping
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.PlugFactorRestoration
 
 @[expose] public section
 

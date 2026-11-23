@@ -18,7 +18,11 @@ public import Mathlib.Topology.Homotopy.Lifting
 public import Mathlib.Topology.Instances.ENat
 public import Mathlib.Topology.MetricSpace.PartitionOfUnity
 public import Mathlib.Topology.NatEmbedding
-public import DifferentialGeometry.Topology.PiecewiseLinear.ExtendedLoopTheoremStatement
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+public import Mathlib.Topology.Homotopy.Contractible
+public import DifferentialGeometry.Topology.Connected.TwoSided
+public import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.LoopTheoremDiskTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.NullhomotopyNeighborhood
 
 @[expose] public section

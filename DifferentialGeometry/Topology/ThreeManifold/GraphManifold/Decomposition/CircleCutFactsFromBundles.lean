@@ -1,6 +1,8 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeCutFactsFromBundles
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCutGeometry
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DecompositionFromBundles
+public import DifferentialGeometry.Topology.Manifold.Boundary.Interior
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CircleBundleChartTrivialization
 public import DifferentialGeometry.Topology.FiberBundle.Proper
 public import DifferentialGeometry.Topology.Compactness.Opens

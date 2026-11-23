@@ -6,7 +6,11 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegiona
 public import DifferentialGeometry.Geometry.Collapse.StrongEdgeRiemannian
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryInteriorChartFamily
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryZeroTransportTypes
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryTransport
+public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankLocality
+public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
+public import DifferentialGeometry.Geometry.Metric.Approximation.EdgePoint
+public import DifferentialGeometry.Geometry.Metric.LocalIsometry
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupportTransport
 
 @[expose] public section
 

@@ -14,7 +14,12 @@ public import DifferentialGeometry.Topology.Manifold.Boundary.InteriorHomology
 public import Mathlib.Topology.Homotopy.Equiv
 public import DifferentialGeometry.Topology.VanKampen.BoundaryCollarInjection
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLBoundaryTopology
-public import DifferentialGeometry.Topology.PiecewiseLinear.NonseparatingPolygonHomologySummand
+public import DifferentialGeometry.Topology.Homology.FirstHomologyProduct
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereTopHomology
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
+public import DifferentialGeometry.Topology.Simplex.NormedBall
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphereHomologyTopology
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCurve
 public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusComplementHomology
 
 @[expose] public section

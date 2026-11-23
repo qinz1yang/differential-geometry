@@ -5,7 +5,9 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BufferedCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutAlongTori
 public import DifferentialGeometry.Topology.Manifold.SliceTorusFamilyEmbed
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensSeam
-public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusFacts
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
+public import Mathlib.Data.Int.Basic
+public import DifferentialGeometry.Topology.ThreeManifold.CircleFactorTopology
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluingCollar
 
 @[expose] public section

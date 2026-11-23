@@ -4,7 +4,10 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.Sur
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceFlowPotential
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceScalarRate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceGaugeLimitRoundMetric
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceUniformization
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceFlowMaximalTime
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.EquivariantRoundMetricLimit
+public import DifferentialGeometry.Geometry.Metric.SurfaceModelChange
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.EquivariantRoundMetric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Thurston.SurfaceTracelessHessianDerivativeDecay
 
 @[expose] public section

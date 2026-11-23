@@ -5,7 +5,8 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.IntervalMonodromy
+public import DifferentialGeometry.Topology.PiecewiseLinear.MobiusEmbedding
+public import DifferentialGeometry.Topology.PiecewiseLinear.LateralBandReversal
 public import DifferentialGeometry.Topology.PiecewiseLinear.TubeFreeFaceStrips
 public import DifferentialGeometry.Topology.PiecewiseLinear.TubeFrontierConnected
 

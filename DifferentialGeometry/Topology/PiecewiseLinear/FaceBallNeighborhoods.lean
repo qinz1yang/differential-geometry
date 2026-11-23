@@ -6,7 +6,8 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskBallNeighborhoodImage
-public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteSeparatingNeighborhoods
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFinitePLTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.Control
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexBallStar
 public import DifferentialGeometry.Topology.Compactness.LocallyFinite

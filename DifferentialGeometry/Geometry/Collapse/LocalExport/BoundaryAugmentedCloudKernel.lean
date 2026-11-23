@@ -1,8 +1,0 @@
-module
-
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedModelTable
-public import DifferentialGeometry.Geometry.Fibration.SlimCloud
-public import DifferentialGeometry.Geometry.Metric.Approximation.GraphCoverage
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedStageData
-
-@[expose] public section

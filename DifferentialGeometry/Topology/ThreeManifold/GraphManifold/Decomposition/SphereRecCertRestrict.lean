@@ -2,7 +2,8 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleBallVertex
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimQuadrant
-public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.ComponentInterior
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Decomposition
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.DecompositionFacts
 
 @[expose] public section
 

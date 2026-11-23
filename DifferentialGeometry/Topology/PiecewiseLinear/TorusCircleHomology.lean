@@ -7,7 +7,11 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.NonseparatingPolygonCarrier
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallVocabulary
-public import DifferentialGeometry.Topology.PiecewiseLinear.SeparatingPolygonDisk
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleComponentClosure
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsCombinatorialTriangulation
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsIsPLBallSupersetOfExteriorCompression
+public import DifferentialGeometry.Topology.PiecewiseLinear.OrientableSurfaceEulerParity
+public import DifferentialGeometry.Topology.PiecewiseLinear.EssentialPolygonProductCoordinates
 
 @[expose] public section
 

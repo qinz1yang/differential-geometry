@@ -1,7 +1,16 @@
 module
 
 public import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.CircleLiftField
-public import DifferentialGeometry.Topology.ThreeManifold.Monodromy
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Analysis.Complex.RealDeriv
+public import DifferentialGeometry.Topology.FixedPoint.Brouwer
+public import DifferentialGeometry.Topology.Handle.Manifold
+public import DifferentialGeometry.Topology.Manifold.IsotopyOrientationModel
+public import DifferentialGeometry.Analysis.LinearAlgebra.BoundaryBlockDeterminant
+public import DifferentialGeometry.Topology.ThreeManifold.SolidTorus.MonodromyQuotient
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeSublevelManifold
 public import DifferentialGeometry.Topology.Embedding.Diffeomorph
 public import DifferentialGeometry.Topology.Attachment.Defs

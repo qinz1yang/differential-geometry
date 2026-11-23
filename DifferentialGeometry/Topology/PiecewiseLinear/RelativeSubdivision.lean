@@ -5,7 +5,8 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.RegularNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.Mesh
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSubcomplexTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.RelativeSimplexRefinement
 public import DifferentialGeometry.Topology.PiecewiseLinear.StellarSphere
 public import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex

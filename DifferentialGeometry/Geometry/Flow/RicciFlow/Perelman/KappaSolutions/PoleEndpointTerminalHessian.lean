@@ -7,7 +7,9 @@ public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ChartHessianBoun
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.DifferentiatedBasisIdentityOffCenter
 public import Mathlib.Analysis.Calculus.Deriv.Prod
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientHamiltonJacobiEquality
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointJointDifferentiability
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointReducedLengthEquicontinuity
+public import DifferentialGeometry.Geometry.Metric.ChartLipschitz.Joint
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointGradientResidual
 public import DifferentialGeometry.Topology.Manifold.ProductDifferentiability
 import all Mathlib.Algebra.Algebra.Rat
 import all Mathlib.Algebra.Group.Basic

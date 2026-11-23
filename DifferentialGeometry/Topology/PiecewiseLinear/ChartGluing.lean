@@ -7,7 +7,9 @@ module
 
 public import Mathlib.Topology.Metrizable.Urysohn
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
-public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation
+public import DifferentialGeometry.Topology.Manifold.PartialAtlas
+public import DifferentialGeometry.Topology.PiecewiseLinear.Groupoid
+public import DifferentialGeometry.Topology.PiecewiseLinear.ApproximationManifold
 public import Mathlib.Geometry.Manifold.Instances.Real
 public import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
 

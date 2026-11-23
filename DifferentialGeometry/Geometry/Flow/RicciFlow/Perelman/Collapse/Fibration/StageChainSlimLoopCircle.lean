@@ -3,7 +3,8 @@ module
 public import DifferentialGeometry.Topology.Ehresmann.LoopCircleSubmersion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.Fibration.SlimBundle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimLoopExitsOfDiffeo
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimPieceExit
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimLoopModel
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimCircle
 public import DifferentialGeometry.Topology.Manifold.Submersion.CircleFiber
 
 @[expose] public section

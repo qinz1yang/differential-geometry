@@ -2,7 +2,10 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.StaticRegisterChainFacesCore
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainFacesEnd
-public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainZeroLabel
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRimSmooth
+public import DifferentialGeometry.Topology.Attachment.ClosedCellConnected
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCutGeometry
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChain.RowFaceGeometry
 
 @[expose] public section
 

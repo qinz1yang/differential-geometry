@@ -8,7 +8,9 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CurveCrossingCellInterior
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellPullback
-public import DifferentialGeometry.Topology.PiecewiseLinear.PLModelCellRestriction
+public import DifferentialGeometry.Topology.PiecewiseLinear.LabelledCell
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOn
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCompactModelEmbedding
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellIntersectionBoundary
 
 @[expose] public section

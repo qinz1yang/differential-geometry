@@ -5,7 +5,11 @@ public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSub
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.Arctan
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimSurfaceFactorExistence
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrierNoncompact
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimSurfaceFactor
+public import DifferentialGeometry.Geometry.Metric.Splitting.SplittingRegularity
+public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceFactorGeometry
 public import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullbackOne
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Analysis.Order.ENatWithTop

@@ -49,12 +49,12 @@ public import Mathlib.Topology.MetricSpace.PartitionOfUnity
 public import Mathlib.Topology.NatEmbedding
 public import Mathlib.Topology.Separation.Connected
 public import Mathlib.Topology.Subpath
-public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCornerCollarModel
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingNeighborhoodQuadrants
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCrossingTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.FillingCollarRibbonTraces
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalLocalChart
 public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedCellSides
 public import DifferentialGeometry.Topology.PiecewiseLinear.CollaredFillingCylinderSquare
-public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCornerCollarExteriorModel
 
 @[expose] public section
 

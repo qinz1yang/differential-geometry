@@ -7,7 +7,11 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Expone
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Truncation
 public import DifferentialGeometry.Analysis.Calculus.Derivative.AntitoneOffFinite
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.ReducedJacobianContinuity
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.IndexForm.WindowChain
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ClosedIntervalExtension
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.IndexForm.Basic
+import all DifferentialGeometry.Topology.MetricSpace.IntervalSubordinatePartition
+import all DifferentialGeometry.Geometry.Comparison.Variation.Curve.SmoothExtension
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.HistoryExponential
 
 @[expose] public section
 

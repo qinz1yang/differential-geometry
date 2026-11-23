@@ -6,7 +6,10 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.Meridia
 public import DifferentialGeometry.Topology.FundamentalGroup.MeridianTopBasic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.PortAdapterPersistent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.PresentationOfCutPorts
-public import DifferentialGeometry.Topology.ThreeManifold.PrimitiveCurveJordan
+public import DifferentialGeometry.Topology.PlanarJordan.PrimitiveCurveJordanCore
+public import DifferentialGeometry.Topology.LoopSpace.PrimitiveCurveJordanLink
+public import DifferentialGeometry.Topology.FundamentalGroup.PrimitiveCurveReduction
+public import DifferentialGeometry.Topology.ThreeManifold.LocalSeparation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SeamDecompositionPresentation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Parameters
 

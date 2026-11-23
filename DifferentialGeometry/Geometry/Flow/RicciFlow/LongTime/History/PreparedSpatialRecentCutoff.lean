@@ -1,6 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialRecentCutoff
+public import DifferentialGeometry.Geometry.Metric.Convergence.Defs
+public import DifferentialGeometry.Topology.Order.Interval
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.HistoryEventControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecentCutoffArith
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPrefixChain

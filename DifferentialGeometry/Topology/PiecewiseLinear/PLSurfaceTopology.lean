@@ -8,8 +8,9 @@ module
 public import DifferentialGeometry.Topology.Connected.BallComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallReplacement
-public import DifferentialGeometry.Topology.PiecewiseLinear.EulerUnion
-public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldCapping
+public import DifferentialGeometry.Topology.PiecewiseLinear.ComplexUnion
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryGluing
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldDisjointUnion
 
 @[expose] public section
 

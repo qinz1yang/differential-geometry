@@ -6,7 +6,13 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryHomology
-import all DifferentialGeometry.Topology.PiecewiseLinear.OrderedChainCoordinates
+import all Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+import all Mathlib.Algebra.Category.ModuleCat.Colimits
+import all Mathlib.Algebra.Category.ModuleCat.Products
+import all Mathlib.AlgebraicTopology.SimplicialSet.Homology.Nondegenerate
+import all DifferentialGeometry.Topology.Homology.SimplicialChain
+import all DifferentialGeometry.Topology.SimplicialComplex.OrderedSimplicialSet
+import all DifferentialGeometry.Topology.PiecewiseLinear.PLSimplicialHomologyTopology
 
 @[expose] public section
 

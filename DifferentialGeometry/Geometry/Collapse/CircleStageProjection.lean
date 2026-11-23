@@ -1,6 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.CircleStageGeometry
+public import DifferentialGeometry.Geometry.Collapse.EdgeStageGeometry
+public import DifferentialGeometry.Topology.Manifold.LinearChartSurjectivity
+public import DifferentialGeometry.Geometry.Collapse.ClosedChainRowsGeometry
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageGeometry
 
 @[expose] public section

@@ -1,7 +1,8 @@
 module
 
 public import Mathlib.Topology.UnitInterval
-public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.BoundaryOrientationReversal
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.OrientationTransport
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SmoothTorusReconstruction
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FibreCoordinate
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
 public import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation

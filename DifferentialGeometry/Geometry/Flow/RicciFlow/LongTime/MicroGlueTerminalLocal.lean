@@ -2,7 +2,12 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueTracedLocal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceConstants
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceSlice
+public import DifferentialGeometry.Analysis.FiniteSum.RangeSplit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceChainCapture
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceChainBuffers
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
+public import DifferentialGeometry.Geometry.Metric.LevelSetChain
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimits
 public import DifferentialGeometry.Analysis.Estimates.ElementaryBounds
 
 @[expose] public section

@@ -2,8 +2,32 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapDistance
 public import DifferentialGeometry.Geometry.Operator.Product
-public import DifferentialGeometry.Geometry.Collapse.Inhabitants.SmallFlatCircle
-public import DifferentialGeometry.Geometry.Collapse.SelectedZeroModelInputs
+public import DifferentialGeometry.Geometry.Curvature.DimensionOne.Flat
+public import DifferentialGeometry.Geometry.Metric.AddCircle
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgePlaneCircle
+public import DifferentialGeometry.Geometry.Collapse.RiemannianConeAtInfinity
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+public import Mathlib.Topology.Metrizable.ContinuousMap
+public import Mathlib.Topology.Order.IsLocallyClosed
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.ProperSpace
 public import DifferentialGeometry.Geometry.Operator.Pullback
 import all DifferentialGeometry.Geometry.Metric.Sphere.Isometry.KillingHopf
 

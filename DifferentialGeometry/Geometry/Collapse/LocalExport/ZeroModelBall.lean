@@ -1,7 +1,9 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall.Defs
-public import DifferentialGeometry.Geometry.Collapse.SelectedZeroModelBallsApplications
+public import DifferentialGeometry.Geometry.Collapse.SelectedZeroStratumCover
+public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.UniformMetricModel
+public import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelBalls
 
 public section
 

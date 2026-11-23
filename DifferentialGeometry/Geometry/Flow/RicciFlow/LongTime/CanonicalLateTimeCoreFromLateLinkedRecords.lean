@@ -20,7 +20,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StandardCent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualEventTimeNeck
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualEventTimeNeckDefinitions
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThresholdSeedDriverResidualSupply
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapResidualWithRefinedCeiling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThetaTail
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncanonicalAlternative
 
 @[expose] public section

@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCollarExits
-public import DifferentialGeometry.Geometry.Collapse.BoundaryWeakEdgeEligibility
+public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelChartFamily
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPairData
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryZeroModelRankTwoZeroSublevelsCollarAndLocalChartFamily
 
 @[expose] public section

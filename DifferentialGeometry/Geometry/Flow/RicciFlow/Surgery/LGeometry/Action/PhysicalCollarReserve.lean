@@ -3,7 +3,11 @@ module
 public import Mathlib.Algebra.BigOperators.Fin
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.IndexEstimate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.AbsoluteContinuity
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.SmallPrefixTrace
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Algebra.BigOperators.WithTop
+public import DifferentialGeometry.Analysis.Integration.Integral.DominatedConvergenceQuadraticWeight
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Basic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.CollarCompetitors
 public import DifferentialGeometry.Topology.Manifold.SmoothInterval
 public import DifferentialGeometry.Analysis.Combinatorics.FinInterval
 public import DifferentialGeometry.Topology.Combinatorics.FiniteInterval

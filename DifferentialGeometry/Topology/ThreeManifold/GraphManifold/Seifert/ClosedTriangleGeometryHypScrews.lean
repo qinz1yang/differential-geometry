@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.PoincareDis
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentPhase
 public import DifferentialGeometry.Geometry.Thurston.ScrewLift
 import all DifferentialGeometry.Geometry.Thurston.Models.ConeModel
-import all DifferentialGeometry.Geometry.Thurston.Models.CoordinateHomogeneity
+import all DifferentialGeometry.Geometry.Thurston.Models.CoordinateMetrics
 
 @[expose] public section
 

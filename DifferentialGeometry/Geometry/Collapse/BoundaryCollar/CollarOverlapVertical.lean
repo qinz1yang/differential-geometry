@@ -1,7 +1,9 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.Taylor.TangentChord
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlap
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeight
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFirstExit
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightSupport
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplitting
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarVerticalAcceleration
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryBandUpperDistance

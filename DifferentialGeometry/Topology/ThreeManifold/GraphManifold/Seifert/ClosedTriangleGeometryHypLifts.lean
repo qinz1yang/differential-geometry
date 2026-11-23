@@ -11,7 +11,7 @@ public import DifferentialGeometry.Analysis.Complex.Derivative
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
 import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.PoincareDisk
 import DifferentialGeometry.Analysis.Complex.SmoothMul
-import all DifferentialGeometry.Geometry.Thurston.Models.CoordinateHomogeneity
+import all DifferentialGeometry.Geometry.Thurston.Models.CoordinateMetrics
 import all Mathlib.Algebra.Algebra.Rat
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic

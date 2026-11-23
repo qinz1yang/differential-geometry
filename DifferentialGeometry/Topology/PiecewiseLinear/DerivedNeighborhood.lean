@@ -6,7 +6,8 @@ Authors: DifferentialGeometry contributors
 module
 
 public import Mathlib.Combinatorics.Enumerative.DoubleCounting
-public import DifferentialGeometry.Topology.PiecewiseLinear.RegularNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.Mesh
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSubcomplexTopology
 
 @[expose] public section
 

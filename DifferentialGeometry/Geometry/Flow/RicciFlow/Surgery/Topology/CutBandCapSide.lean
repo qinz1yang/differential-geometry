@@ -1,12 +1,26 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalStrictBounds
-public import DifferentialGeometry.Topology.ThreeManifold.SphereFilling
+public import DifferentialGeometry.Topology.ThreeManifold.CapCoreAbsorption
+public import DifferentialGeometry.Topology.ThreeManifold.CapFrontier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry.Defs
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.BallSource
 public import DifferentialGeometry.Topology.ThreeManifold.ProjectiveCapSphereFilling
 public import DifferentialGeometry.Topology.ThreeManifold.SphereInsideBall
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CapTopology.CutBandCapCapture
+public import Mathlib.Topology.Order.ProjIcc
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckRegionBall
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Topology.Connected.TotallyDisconnected
+public import Mathlib.Topology.Connected.LocallyConnected
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import DifferentialGeometry.Topology.Manifold.ClosedThreeBall
+public import DifferentialGeometry.Topology.Attachment.CappingComponents
+public import DifferentialGeometry.Topology.ThreeManifold.CutCap
+public import DifferentialGeometry.Topology.ThreeManifold.CutBandFrontier
+public import DifferentialGeometry.Geometry.Metric.Distance.Boundary
+public import DifferentialGeometry.Topology.Connected.CoverBySides
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CapTopology.PuncturedCapClassification
 public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import Mathlib.Topology.OpenPartialHomeomorph.Composition
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapRegionStructure

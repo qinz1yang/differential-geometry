@@ -5,7 +5,8 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.BrokenLine
+public import DifferentialGeometry.Topology.PiecewiseLinear.Combinatorial
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPathTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PrismInterval
 
 @[expose] public section

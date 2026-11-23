@@ -2,7 +2,9 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingMetric
 public import DifferentialGeometry.Geometry.Collapse.ThinBoundary
-public import DifferentialGeometry.Geometry.Collapse.ThinBoundaryNaturalityFull
+public import DifferentialGeometry.Geometry.Hyperbolic.ThinBoundaryDensity
+public import DifferentialGeometry.Geometry.Collapse.CuspNaturality
+public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingRegularity
 public import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
 public import DifferentialGeometry.Topology.Manifold.HalfLine
 

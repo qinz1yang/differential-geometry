@@ -1,7 +1,15 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyExhaustion
-public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarFibre
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyApplications
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBallApplications
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCircleCore
+public import DifferentialGeometry.Analysis.LinearAlgebra.Rank
+public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollar
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Topology.Subtype
+public import DifferentialGeometry.Geometry.Collapse.EdgeGeometry
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithEdgeDisk
+public import DifferentialGeometry.Geometry.Collapse.EdgeCollarGeometry
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFibreInstances
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.SimultaneousInteriorChoice
 

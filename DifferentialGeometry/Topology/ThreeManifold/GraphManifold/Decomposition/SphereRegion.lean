@@ -1,7 +1,9 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Corners
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRegionRounding
+public import DifferentialGeometry.Topology.Manifold.CornerRounding.Regular
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCornersChart
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRound
 
 @[expose] public section
 

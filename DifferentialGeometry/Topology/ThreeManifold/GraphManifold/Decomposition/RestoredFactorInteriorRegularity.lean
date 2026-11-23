@@ -1,8 +1,0 @@
-module
-
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryCappingCommutation
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RestoredTorusFactorRegularity
-import all Mathlib.Geometry.Manifold.LocalDiffeomorph
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.PlugFactorRestoration
-
-@[expose] public section

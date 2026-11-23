@@ -1,14 +1,16 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface.SlimOrientationThreshold
-public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.NormalizedSequence
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousProductionBindings
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteZeroGeometry
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCoordinates
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeSlabs
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCollarsWithUniformScaleThresholds
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import Mathlib.Topology.VectorBundle.Riemannian
-public import DifferentialGeometry.Geometry.Collapse.SlimFibreChart
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChart
+public import DifferentialGeometry.Geometry.Collapse.SlimFibreChartCore
 
 @[expose] public section
 

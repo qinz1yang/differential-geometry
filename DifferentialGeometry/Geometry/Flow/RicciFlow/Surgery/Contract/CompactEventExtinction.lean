@@ -4,7 +4,10 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Posi
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ExtinctionCutCapEvent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoffGeometryReduction.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreMetricEvent
-public import DifferentialGeometry.Topology.ThreeManifold.CutCapWithoutCuts
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import DifferentialGeometry.Topology.Connected.Sum
+public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscarded
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapReconstruction
 
 @[expose] public section
 

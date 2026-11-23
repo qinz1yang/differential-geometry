@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.SolidTorusZeroModel
 public import DifferentialGeometry.Topology.VectorBundle.DiscCoreClosedCell
 public import DifferentialGeometry.Topology.VectorBundle.CircleBase.OrthonormalFrameApplications
-public import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRow
+public import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelBalls
 public import DifferentialGeometry.Geometry.Exponential.Flat.FlatTorusSmooth
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.NonnegativeSectionalSurface
 public import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.UnitSphereCoverOrientation

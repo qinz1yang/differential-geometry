@@ -7,7 +7,10 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellSubcomplex
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactCellSeparation
-public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualCells
+public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexComplementLink
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexGeometry
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactOuterFace
 
 @[expose] public section

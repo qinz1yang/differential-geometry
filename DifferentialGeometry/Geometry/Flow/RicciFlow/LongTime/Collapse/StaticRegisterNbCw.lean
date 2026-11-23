@@ -1,6 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.StaticRegisterNbCw
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterRows
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterSharedModulus
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainNumbers
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedDensityRealization
 
 @[expose] public section

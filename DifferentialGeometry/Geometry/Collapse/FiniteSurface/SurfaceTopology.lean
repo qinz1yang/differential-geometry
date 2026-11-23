@@ -7,7 +7,11 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SpherePr
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.DistanceLevelCircle
 public import Mathlib.Topology.MetricSpace.IsometricSMul
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.MetricDistortion
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
+public import Mathlib.Algebra.Order.Star.Real
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceFactorGeometry
 public import DifferentialGeometry.Analysis.InnerProductSpace.OneAddInner
 public import DifferentialGeometry.Geometry.Comparison.Distortion
 

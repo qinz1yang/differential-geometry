@@ -1,6 +1,9 @@
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.OrderedAnnularBandsTransport
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellPullback
+public import DifferentialGeometry.Topology.PiecewiseLinear.EssentialCircleOrderTransport
+public import DifferentialGeometry.Topology.PiecewiseLinear.OrderedAnnularBands
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLAnnulusTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingCircleOrder
 
 @[expose] public section

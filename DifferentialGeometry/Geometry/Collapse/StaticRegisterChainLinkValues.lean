@@ -1,8 +1,0 @@
-module
-
-public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCutChoice
-public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeSublevel
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierTransport
-public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChain.CutCore
-
-@[expose] public section

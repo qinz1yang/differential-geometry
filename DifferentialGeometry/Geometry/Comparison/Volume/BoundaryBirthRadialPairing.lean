@@ -1,7 +1,9 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Orthogonality
-public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthTangentMap
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorChartMetric
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryJointJacobiFrame
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PullbackLocalIso
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleJacobiFrame
 public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Speed
 

@@ -11,7 +11,9 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateParts
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SelectedSmoothCore
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation
-public import DifferentialGeometry.Geometry.Collapse.Boundary.Transport
+public import DifferentialGeometry.Geometry.Collapse.Boundary.Charts
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspRequest
+public import DifferentialGeometry.Geometry.Collapse.Boundary.BoundaryDataGeometry
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedInterior
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMapBridge
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.BoundaryBlockProfile

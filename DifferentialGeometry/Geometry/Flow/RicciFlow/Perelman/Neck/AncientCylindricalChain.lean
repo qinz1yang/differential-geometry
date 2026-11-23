@@ -3,7 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Curvature.AncientSplitting
 public import DifferentialGeometry.Geometry.Curvature.PositiveSectionalCover
 public import DifferentialGeometry.Geometry.Curvature.PositiveSectionalRicci
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.DimensionThree.PositiveRicci.Cover
+public import DifferentialGeometry.Geometry.Curvature.SphericalCover
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.DimensionThree.PositiveRicci.Hamilton
 public import DifferentialGeometry.Geometry.Neck.CylindricalChainAnnulus
 public import DifferentialGeometry.Topology.Ehresmann.SphereAnnulus
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph

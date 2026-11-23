@@ -7,7 +7,14 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryNeighborhoodRealization
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCap
-public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryCaseFromReading
+public import Mathlib.Data.ENat.BigOperators
+public import Mathlib.Geometry.Euclidean.Inversion.Basic
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Topology.Instances.ENat
+public import Mathlib.Topology.LocalAtTarget
+public import Mathlib.Topology.Subpath
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamResolvedCell
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremLocalModels
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryCaseFromTube
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryCaseOfCut
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryTubeOfDouble

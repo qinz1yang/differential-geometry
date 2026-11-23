@@ -1,6 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.CompleteRiemannianSegments
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroSelection
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.MetricSegment
+public import DifferentialGeometry.Geometry.Collapse.MetricCompletenessBounds
 public import DifferentialGeometry.Geometry.Comparison.AnnularStrainers
 public import DifferentialGeometry.Geometry.Metric.Approximation.HausdorffDimensionBound
 public import DifferentialGeometry.Geometry.Metric.Approximation.OriginalRadialSplitting

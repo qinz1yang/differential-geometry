@@ -7,7 +7,12 @@ public import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.Dif
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.RicciHessianConvergence
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.TerminalRicciHessian
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ConcurrentRicciEvolution
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
+public import DifferentialGeometry.Geometry.Curvature.SectionalLowerBound
+public import DifferentialGeometry.Geometry.Neck.CylinderReference
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
+public import DifferentialGeometry.Geometry.Metric.ConeChart.Defs
+public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RicciTerminalDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalChartJets
 public import DifferentialGeometry.Geometry.Metric.ConeChart.Construction

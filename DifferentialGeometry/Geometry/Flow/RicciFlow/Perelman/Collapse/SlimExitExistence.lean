@@ -7,7 +7,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.Fib
 public import DifferentialGeometry.Geometry.Collapse.EdgeCutSublevel
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainExports
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimLoopExitsOfDiffeo
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimPieceExit
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimLoopModel
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimCircle
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.Fibration.StageChainSlimLoopCircle
 public import DifferentialGeometry.Topology.Manifold.Submersion.CircleFiber
 public import DifferentialGeometry.Geometry.Collapse.SlimZeroEndFace

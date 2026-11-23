@@ -12,7 +12,14 @@ public import Mathlib.Analysis.ODE.Basic
 public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import DifferentialGeometry.Topology.InvarianceOfDomainManifold
-public import DifferentialGeometry.Topology.PiecewiseLinear.SmoothedRampPath
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Analysis.Calculus.SmoothTransition
+public import DifferentialGeometry.Topology.MetricSpace.InjectivePath
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPathTopology
 public import DifferentialGeometry.Topology.PlanarJordan.StripExtension
 
 @[expose] public section

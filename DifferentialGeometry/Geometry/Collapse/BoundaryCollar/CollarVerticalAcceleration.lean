@@ -1,8 +1,23 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightGeometry
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspHeightDifferential
+public import DifferentialGeometry.Geometry.Connection.Hessian.ChartEstimate
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.RelativeEuclidean
+public import DifferentialGeometry.Topology.Compactness.EventualLocality
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Extension
+public import DifferentialGeometry.Analysis.Calculus.Approximation.SmoothC2
+public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingOpenImage
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightGeometryCore
+public import DifferentialGeometry.Analysis.Normed.LinearMap.Bounds
+public import DifferentialGeometry.Geometry.Connection.Hessian
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightLevels
-public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspAngleComparison
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.DensityComparison
+public import DifferentialGeometry.Geometry.Measure.CuspAngleDensity
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFinitePatch
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspProductUpperDistance
+public import DifferentialGeometry.Topology.Manifold.HalfLine
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryGeometry
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspHeightHessian
 import all Mathlib.Geometry.Manifold.VectorField.LieBracket
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric

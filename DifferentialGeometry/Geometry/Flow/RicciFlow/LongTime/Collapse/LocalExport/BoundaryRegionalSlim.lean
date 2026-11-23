@@ -1,11 +1,28 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamiliesOn
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySelections
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPairData
+public import DifferentialGeometry.Geometry.Metric.Covering.SupportPacking
+public import DifferentialGeometry.Geometry.Metric.SupportComparisonLists
+public import DifferentialGeometry.Geometry.Metric.Approximation.StrongEdgeSelection
+public import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupportTransport
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalSlim
 public import DifferentialGeometry.Geometry.Collapse.EdgeFullCollarFamily
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface.SlimFibreTypeThresholdApplications
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelEmbeddingThreshold
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelEmbedding
+public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingFactorCompactness
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceFactor
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimProductModel
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.LConsMergeNoncompact
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Geometry.Metric.Splitting.CompactCylinder
+public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelProjectionGeometry
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteOpenBallModelType
 
 @[expose] public section

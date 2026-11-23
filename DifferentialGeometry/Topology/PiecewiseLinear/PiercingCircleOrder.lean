@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.IndexedEssentialCircleOrder
+public import DifferentialGeometry.Topology.PiecewiseLinear.EssentialCircleOrderTransport
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleCrossingTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingEssentialEquivalence
 
 @[expose] public section

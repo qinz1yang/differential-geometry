@@ -11,7 +11,7 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
 public import DifferentialGeometry.Topology.Order.Interval
 public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.Angle
 import all DifferentialGeometry.Geometry.Thurston.Models.ConeModel
-import all DifferentialGeometry.Geometry.Thurston.Models.CoordinateHomogeneity
+import all DifferentialGeometry.Geometry.Thurston.Models.CoordinateMetrics
 
 @[expose] public section
 

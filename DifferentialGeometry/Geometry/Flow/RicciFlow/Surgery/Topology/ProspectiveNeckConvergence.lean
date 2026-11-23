@@ -11,7 +11,13 @@ public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
 public import DifferentialGeometry.Topology.Homotopy.LoopModel
 public import DifferentialGeometry.Topology.Order.Interval
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.EndNeckFields
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoricalIncomingScalarDerivative
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Bounds
+public import DifferentialGeometry.Geometry.Curvature.ScalarGradientTransport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.ScalarDerivativeTransport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncoming
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTerminalConvergence
+public import DifferentialGeometry.Topology.Order.FiniteMonotone
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurvivorInitialCurvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncomingPinching
 public import DifferentialGeometry.Geometry.Neck.NormalizedLift
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen

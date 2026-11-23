@@ -1,7 +1,14 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.CollarCompetitors
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.SmallPrefixTrace
+public import Mathlib.Algebra.BigOperators.Fin
+public import DifferentialGeometry.Analysis.Calculus.Manifold.CurveGluing
+public import DifferentialGeometry.Analysis.Combinatorics.FiniteChain
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.AbsoluteContinuity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.CollarCompetitors
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Algebra.BigOperators.WithTop
+public import DifferentialGeometry.Analysis.Integration.Integral.DominatedConvergenceQuadraticWeight
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.SmoothCollarContact
 public import DifferentialGeometry.Analysis.Integration.WeightedActionPartition
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph

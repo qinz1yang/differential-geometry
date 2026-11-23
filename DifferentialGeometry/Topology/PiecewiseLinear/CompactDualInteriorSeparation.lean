@@ -5,8 +5,11 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualSplitSeparation
-public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualTraceInteriors
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualOuterSeparation
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualStructure
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualIncidence
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualTetraBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualTraceIncidence
 
 @[expose] public section
 

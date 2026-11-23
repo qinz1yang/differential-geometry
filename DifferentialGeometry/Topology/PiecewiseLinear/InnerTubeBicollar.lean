@@ -3,7 +3,8 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.Bicollar
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldRelativeTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.Frame
-public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralPreimage
+public import DifferentialGeometry.Topology.PiecewiseLinear.LabelledCell
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralManifoldTopology
 
 @[expose] public section
 

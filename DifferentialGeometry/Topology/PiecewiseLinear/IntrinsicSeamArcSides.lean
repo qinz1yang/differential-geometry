@@ -6,7 +6,8 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCellSeam
-public import DifferentialGeometry.Topology.PiecewiseLinear.CurveCrossingArcCharts
+public import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallVocabulary
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleCrossingTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.BigonBoundaryCrossing
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscutPair
 public import DifferentialGeometry.Topology.PiecewiseLinear.InnermostBoundaryDisk

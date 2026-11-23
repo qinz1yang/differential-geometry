@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.SqrtComparison
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceDistortionTerminal
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceDistortion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceFlow
 public import DifferentialGeometry.Geometry.Operator.GradientEstimate
 
 @[expose] public section

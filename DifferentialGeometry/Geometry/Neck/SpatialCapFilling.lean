@@ -1,6 +1,10 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.SphereFilling
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.BallSource
+public import DifferentialGeometry.Topology.ThreeManifold.CapCoreAbsorption
+public import DifferentialGeometry.Topology.ThreeManifold.ProjectiveCapSphereFilling
+public import DifferentialGeometry.Topology.ThreeManifold.SphereInsideBall
+public import DifferentialGeometry.Topology.ThreeManifold.CapFrontier
 public import DifferentialGeometry.Geometry.Neck.SpatialCapConnectedInterior
 public import DifferentialGeometry.Topology.Connected.ComponentFilling
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.CapFilling

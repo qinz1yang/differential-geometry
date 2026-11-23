@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainChoice
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRows
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutoffOne
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutoffZero
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortChartFamilyBindings

@@ -1,12 +1,36 @@
 module
 
 public import DifferentialGeometry.Topology.Homeomorph.SublevelIsotopy
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.GradientBand
+public import DifferentialGeometry.Topology.Morse.RegularLevel.FieldBand
+public import DifferentialGeometry.Geometry.Metric.Comparison.RadialProperSublevel
+public import DifferentialGeometry.Geometry.Metric.CurveSpeed
+public import DifferentialGeometry.Geometry.Metric.Distance.LipschitzLevel
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CoreIsotopyGeometry
 
-public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.RadialFunctionAtScaleApplications
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RadialFunctionAtScale
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.Normed.Lp.SmoothApprox
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+public import Mathlib.Topology.Metrizable.ContinuousMap
+public import Mathlib.Topology.Order.IsLocallyClosed
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import DifferentialGeometry.Geometry.Collapse.DistanceScaleBounds
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointDistanceCoreBinding
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalFlowOpenCore
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirectionsApplications
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirections
 
 @[expose] public section
 

@@ -1,6 +1,11 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.ClosedSurfaceTypeApplications
+public import DifferentialGeometry.Geometry.Comparison.SurfaceFlatOrPositiveApplications
+public import DifferentialGeometry.Geometry.Curvature.Surface.PeriodicGaussBonnetBinding
+public import DifferentialGeometry.Geometry.Metric.Approximation.NonnegativeSectional
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereProduct
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceTopology
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface.ClosedSurfaceType
 
 @[expose] public section

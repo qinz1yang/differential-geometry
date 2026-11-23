@@ -2,7 +2,8 @@ module
 
 public import Batteries.Tactic.OpenPrivate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ProspectiveNeckSurvival
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DeepRecord
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DeepTransportHistory
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurvivorInitialCurvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DeepTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.UniformDebitSurgeryStepOfFineCutNeckSupplyStrong
 public import Mathlib.Analysis.Calculus.ContDiff.Bounds

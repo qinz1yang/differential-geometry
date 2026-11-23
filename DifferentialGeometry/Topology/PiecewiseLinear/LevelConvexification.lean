@@ -6,7 +6,10 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.FiberCoordinates
-public import DifferentialGeometry.Topology.PiecewiseLinear.HeightExtension
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConeAmbientExtension
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConeNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.HeightChange
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLHeightTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PointedConvexification
 
 @[expose] public section

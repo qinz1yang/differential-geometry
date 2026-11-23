@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.PieceRestrict
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPiece
+public import DifferentialGeometry.Topology.PiecewiseLinear.ChartPiece
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexChart
 
 @[expose] public section

@@ -6,7 +6,9 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.AdmissibleVertexMapVocabulary
-public import DifferentialGeometry.Topology.PiecewiseLinear.GenericDoublePointSheets
+public import DifferentialGeometry.Topology.PiecewiseLinear.FreeGermVocabulary
+public import DifferentialGeometry.Topology.PiecewiseLinear.GluedDoublePointFaces
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSingularLocalTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.Combinatorial
 public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.PLApproximationTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.ProtectedSubdivisionTools

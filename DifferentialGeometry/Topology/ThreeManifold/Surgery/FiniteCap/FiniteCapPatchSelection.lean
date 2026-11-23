@@ -2,7 +2,8 @@ module
 
 public import Mathlib.Analysis.Normed.Module.Connected
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapComponentSelection
-public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapRestrictedNeighborhood
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapChartOverlap
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RestrictedGeometry
 
 @[expose] public section
 

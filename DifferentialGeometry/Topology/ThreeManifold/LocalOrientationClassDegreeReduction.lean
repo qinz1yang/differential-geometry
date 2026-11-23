@@ -1,7 +1,0 @@
-module
-
-public import DifferentialGeometry.Topology.Homology.LocalHomologyGeneratorCriterion
-public import DifferentialGeometry.Topology.Homology.SphereGeneratorCriterion
-public import DifferentialGeometry.Topology.ThreeManifold.Homology.LocalOrientationDegree
-
-@[expose] public section

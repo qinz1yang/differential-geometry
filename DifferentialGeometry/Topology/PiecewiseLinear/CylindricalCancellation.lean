@@ -2,7 +2,8 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.CirclePair
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalProduct
-public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalMotion
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderEndMap
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCylindricalTopology
 
 @[expose] public section
 

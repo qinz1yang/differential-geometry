@@ -2,7 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesCore
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesCoreData
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLevelMargins
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPairData
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCompletionCore
 
 @[expose] public section
 

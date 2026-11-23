@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspBaseEquation
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLandingExitsOfBufferedDecomposition
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageRimBase
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCutGeometry
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbedding
 public import DifferentialGeometry.Topology.Manifold.Embedding
 

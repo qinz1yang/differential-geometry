@@ -1,7 +1,9 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.CutCapFrontierCanonicalReduction
-public import DifferentialGeometry.Topology.ThreeManifold.CutCapIncidenceSpanningTree
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapGraphSumFrontier
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapSpanning
 public import DifferentialGeometry.Topology.ThreeManifold.CutCapLocalReconstructionReduction
 public import DifferentialGeometry.Topology.ThreeManifold.CutCapSummandCountInvariance
 public import DifferentialGeometry.Topology.ThreeManifold.CutCapUncutCappingRealization

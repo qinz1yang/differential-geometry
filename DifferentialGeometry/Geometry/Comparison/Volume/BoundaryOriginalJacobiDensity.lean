@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalPhaseMatching
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorEquation
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalPhaseSeed
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseJacobiLinearFrame
 
 @[expose] public section

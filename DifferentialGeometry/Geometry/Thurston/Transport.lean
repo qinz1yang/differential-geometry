@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
-public import DifferentialGeometry.Geometry.Thurston.ModelAtlas.LocalPullback
+public import DifferentialGeometry.Geometry.Thurston.ModelAtlas
+public import DifferentialGeometry.Geometry.Thurston.Descent
 public import DifferentialGeometry.Geometry.Metric.ModelAtlas.LocalPullback
 public import DifferentialGeometry.Geometry.Thurston.Models.CoordinateMetrics
 

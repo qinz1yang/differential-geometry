@@ -5,7 +5,12 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.EndN
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornMetricEvent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.InitialTerminalRegionCompletion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteProtectedCoreEvent
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalSmoothSphericalRegion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SmoothCutCapTransitionInstance
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalSphericalRegion
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
+public import DifferentialGeometry.Topology.ThreeManifold.SphericalRegion
+public import DifferentialGeometry.Topology.ThreeManifold.SphericalRegionOpen
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarSeparation
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteProtectedCoreEvent
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 

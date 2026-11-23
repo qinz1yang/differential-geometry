@@ -3,7 +3,13 @@ module
 public import Mathlib.CategoryTheory.Groupoid.Subgroupoid
 public import Mathlib.GroupTheory.PushoutI
 public import DifferentialGeometry.Topology.Homeomorph.JordanAnnulus
-public import DifferentialGeometry.Topology.PiecewiseLinear.CellTraceFirstHomology
+public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.Topology.MetricSpace.Thickening
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereHomologyVanishing
+public import DifferentialGeometry.Topology.Homology.HurewiczOne
+public import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallVocabulary
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomologyTopology
+public import DifferentialGeometry.Topology.Simplex.NormedBall
 public import DifferentialGeometry.Topology.PiecewiseLinear.NestedJordanCurves
 public import DifferentialGeometry.Topology.PiecewiseLinear.NonseparatingPolygonCarrier
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusDiskLocalization

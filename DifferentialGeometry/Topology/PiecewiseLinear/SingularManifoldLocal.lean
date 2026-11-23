@@ -6,7 +6,8 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.ChartConjugate
-public import DifferentialGeometry.Topology.PiecewiseLinear.SingularLocal
+public import DifferentialGeometry.Topology.PiecewiseLinear.SingularPasting
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSingularLocalTopology
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import Mathlib.Analysis.Convex.Join
 public import Mathlib.Analysis.Convex.Visible

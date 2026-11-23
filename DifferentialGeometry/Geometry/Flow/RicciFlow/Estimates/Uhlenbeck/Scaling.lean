@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorLaplacianScaling
-public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionAlgebra
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorSpectrum
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.Parabolic
 public import DifferentialGeometry.Geometry.Metric.Variation.ParabolicScaling
 

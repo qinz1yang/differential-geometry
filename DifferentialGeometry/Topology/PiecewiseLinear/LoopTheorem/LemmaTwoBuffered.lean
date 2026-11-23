@@ -14,7 +14,8 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SphereNe
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CoverReduction
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.MoiseChainPL
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.EmbeddedDiskOfDoubleCell
-public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ProjectedBoundaryLoop
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ProjectedCellInDouble
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremLocalModels
 
 @[expose] public section
 

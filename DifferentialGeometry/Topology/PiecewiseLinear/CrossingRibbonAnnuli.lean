@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskPrism
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsIsPLBallSupersetOfExteriorCompression
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.LoopTheoremDiskTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalAnnuli
 public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedCellSides
 

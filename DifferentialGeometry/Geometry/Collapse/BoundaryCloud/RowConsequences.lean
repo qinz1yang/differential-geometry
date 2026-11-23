@@ -3,7 +3,9 @@ module
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.BoundaryBlockModel
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.BoundaryBlockProfile
 public import DifferentialGeometry.Analysis.InnerProductSpace.AffineMarkerSpectralSection
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.TorusCollar
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.CollarSupportGeometry
 public import DifferentialGeometry.Topology.CompactIntervalPartition
 public import DifferentialGeometry.Topology.MetricSpace.LipschitzBallSeparation
 public import DifferentialGeometry.Topology.Order.FiniteIntervalCover

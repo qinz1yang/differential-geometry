@@ -1,7 +1,12 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamiliesOn
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySelections
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPairData
+public import DifferentialGeometry.Geometry.Metric.Covering.SupportPacking
+public import DifferentialGeometry.Geometry.Metric.SupportComparisonLists
+public import DifferentialGeometry.Geometry.Metric.Approximation.StrongEdgeSelection
+public import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupportTransport
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleAdaptedKernels
 
 @[expose] public section

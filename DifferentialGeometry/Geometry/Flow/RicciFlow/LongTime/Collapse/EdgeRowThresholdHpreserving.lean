@@ -1,6 +1,10 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.EdgeRowSequenceHpreserving
+public import DifferentialGeometry.Analysis.LinearAlgebra.Rank
+public import DifferentialGeometry.Geometry.Collapse.EdgeRowSequence
+public import DifferentialGeometry.Geometry.Collapse.EdgeRowSlabHpreserving
+public import DifferentialGeometry.Topology.Compactness.Sublevel
+public import DifferentialGeometry.Geometry.Collapse.EdgeRowEstimates
 public import DifferentialGeometry.Analysis.Calculus.Threshold
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.LConsMergeNoncompact
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction

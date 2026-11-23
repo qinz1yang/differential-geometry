@@ -4,7 +4,8 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BallUnionFrontier
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCompactModelEmbedding
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellCapDeletion
 public import DifferentialGeometry.Topology.PiecewiseLinear.Frame
-public import DifferentialGeometry.Topology.PiecewiseLinear.SphereInnermostDisk
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphereSchoenflies
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSphereTopology
 
 @[expose] public section
 

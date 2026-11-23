@@ -10,7 +10,8 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryMonotonicity
 public import DifferentialGeometry.Topology.PiecewiseLinear.ChartConjugate
 public import DifferentialGeometry.Topology.PiecewiseLinear.HalfSpaceGeneralPosition
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
-public import DifferentialGeometry.Topology.PiecewiseLinear.SingularLocal
+public import DifferentialGeometry.Topology.PiecewiseLinear.SingularPasting
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSingularLocalTopology
 
 @[expose] public section
 

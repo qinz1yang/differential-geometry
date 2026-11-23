@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Real.Inequalities
 public import DifferentialGeometry.Topology.Filter.AtTop
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowAvoidanceResidual
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowPrefixTransfer
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualAtHorizon
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedEventWindowDriverResidualRates
 
 @[expose] public section
 

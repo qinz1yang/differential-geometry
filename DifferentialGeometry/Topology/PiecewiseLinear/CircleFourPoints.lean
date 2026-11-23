@@ -6,9 +6,13 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.LateralAnnulusLevels
-public import DifferentialGeometry.Topology.PiecewiseLinear.IntervalMonodromy
+public import DifferentialGeometry.Topology.PiecewiseLinear.MobiusEmbedding
+public import DifferentialGeometry.Topology.PiecewiseLinear.LateralBandReversal
 public import DifferentialGeometry.Topology.PiecewiseLinear.ChartImagePLCell
-public import DifferentialGeometry.Topology.PiecewiseLinear.FourArcSphere
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcs
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleIntersection
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscutExtension
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphereDisk
 
 @[expose] public section
 

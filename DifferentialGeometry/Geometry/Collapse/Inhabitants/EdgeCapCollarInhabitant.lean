@@ -2,7 +2,12 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChartRows
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapGeodesic
-public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapPlane
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapHeight
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapRadial
+public import Mathlib.Topology.Order.IsLUB
+public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
+public import DifferentialGeometry.Geometry.Metric.Approximation.PlaneReferenceChart
+public import DifferentialGeometry.Geometry.Collapse.EdgeGeometry
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapTrivial
 public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollar
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeProductModel

@@ -1,9 +1,22 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.CutChoiceErrorBound
-public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainEdpE
+public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.UniformAxisCutoff
+public import DifferentialGeometry.Analysis.Calculus.Resolvent
+public import DifferentialGeometry.Geometry.Collapse.ClosedStaticRegisterConstruction
+public import DifferentialGeometry.Topology.Order.Interval
+public import DifferentialGeometry.Topology.Manifold.OneManifold.AdaptedChart
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Pieces
+public import DifferentialGeometry.Topology.UniformSpace.Periodic
+public import DifferentialGeometry.Geometry.Collapse.CutChoiceFacts
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsE
+public import DifferentialGeometry.Geometry.Collapse.ClosedChainRowsGeometry
 public import DifferentialGeometry.Geometry.Fibration.GoodCutChoice
-public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainLinkValues
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsB
+public import DifferentialGeometry.Geometry.Fibration.StageChainCutChoice
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChain.CutCore
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeSublevel
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierTransport
 
 @[expose] public section
 

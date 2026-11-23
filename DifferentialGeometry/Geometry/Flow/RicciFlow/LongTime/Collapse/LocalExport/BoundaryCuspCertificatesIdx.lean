@@ -1,7 +1,13 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingProductCoordinates
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingTaylor
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarAlternative
+public import DifferentialGeometry.Topology.MetricSpace.GromovHausdorff.KleinerLottTransport
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingCore
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollar
+public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightSupport
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingContract
+public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingOpenImage
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspPhysical
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryCuspRequestIdx
 

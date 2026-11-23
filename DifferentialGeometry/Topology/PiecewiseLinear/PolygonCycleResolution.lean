@@ -6,17 +6,26 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.Homology.CompactChainSupport
-public import DifferentialGeometry.Topology.PiecewiseLinear.NonseparatingPolygonHomologySummand
-public import DifferentialGeometry.Topology.PiecewiseLinear.PLSphereHomology
+public import DifferentialGeometry.Topology.Homology.FirstHomologyProduct
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Homotopy
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereTopHomology
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
+public import DifferentialGeometry.Topology.Simplex.NormedBall
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphereHomologyTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.TorusSubsurfaceCarrier
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitDerivedNeighborhoodDisk
 public import DifferentialGeometry.Topology.PiecewiseLinear.ExhaustionGeneral
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubcomplexBoundary
-public import DifferentialGeometry.Topology.PiecewiseLinear.FirstHomologyCarrying
+public import DifferentialGeometry.Topology.Homology.HurewiczOne
+public import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallVocabulary
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomologyTopology
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 public import Mathlib.Topology.Homotopy.Lifting
 public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
-public import DifferentialGeometry.Topology.PiecewiseLinear.FourArcSphere
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcs
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleIntersection
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscutExtension
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphereDisk
 public import Mathlib.Analysis.Convex.GaugeRescale
 public import Mathlib.Analysis.Convex.Join
 public import Mathlib.Analysis.Convex.Visible

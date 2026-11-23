@@ -4,7 +4,9 @@ public import DifferentialGeometry.Geometry.Fibration.RawAlignmentFullPackage
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 public import DifferentialGeometry.Analysis.Real.SqrtBounds
 public import DifferentialGeometry.Geometry.Fibration.SlimConstantComparison
-public import DifferentialGeometry.Geometry.Fibration.SlimStrictComparisonPackage
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
+public import DifferentialGeometry.Geometry.Fibration.SlimZeroComparison
+public import DifferentialGeometry.Geometry.Fibration.ZeroSlimComparison
 public import DifferentialGeometry.Geometry.Fibration.ZeroConstantComparison
 public import DifferentialGeometry.Analysis.Calculus.AffineCompositionStability
 public import DifferentialGeometry.Geometry.Fibration.GlobalBlockMap

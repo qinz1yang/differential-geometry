@@ -6,7 +6,9 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.Connected.ComponentNeighborhood
-public import DifferentialGeometry.Topology.PiecewiseLinear.BoundedSurfaceComponent
+public import DifferentialGeometry.Topology.Connected.BallComplement
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceComplement
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSurfaceTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexNhdsWithin
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLManifoldTopology
 

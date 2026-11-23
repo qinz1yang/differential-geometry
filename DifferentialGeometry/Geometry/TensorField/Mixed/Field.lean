@@ -6,7 +6,7 @@ module
 
 public import DifferentialGeometry.Geometry.Bundle.Section
 public import DifferentialGeometry.Geometry.TensorField.Mixed.Bundle
-public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Section
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
 
 @[expose] public section
 

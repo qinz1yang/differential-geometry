@@ -1,6 +1,10 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.CoreBoundaryCollar
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
+public import DifferentialGeometry.Topology.Manifold.HalfCollarExtension
+public import DifferentialGeometry.Topology.ThreeManifold.CutCap
+public import DifferentialGeometry.Topology.ThreeManifold.CapBoundaryExtension
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MixedBoundary
 public import DifferentialGeometry.Topology.LoopSpace.FamilySphere
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph

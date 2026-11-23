@@ -7,7 +7,8 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallLocalSide
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskArcGluing
-public import DifferentialGeometry.Topology.PiecewiseLinear.SphereCircleCapSplit
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskCapRemoval
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSphereTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompressionPocket
 
 @[expose] public section

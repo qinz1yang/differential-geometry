@@ -1,9 +1,0 @@
-module
-
-public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Homotopy
-public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereTopHomology
-public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
-public import DifferentialGeometry.Topology.Simplex.NormedBall
-public import DifferentialGeometry.Topology.PiecewiseLinear.SphereHomologyTopology
-
-@[expose] public section

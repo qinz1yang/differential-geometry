@@ -2,7 +2,10 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderCut
 public import DifferentialGeometry.Topology.PiecewiseLinear.CurveHeightLevels
-public import DifferentialGeometry.Topology.PiecewiseLinear.FourArcSphere
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcs
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleIntersection
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscutExtension
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphereDisk
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderEndMap
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 public import Mathlib.Topology.Homotopy.Lifting

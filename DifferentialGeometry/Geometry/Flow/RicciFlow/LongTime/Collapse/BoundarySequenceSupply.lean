@@ -1,7 +1,10 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundarySequenceRealization
-public import DifferentialGeometry.Geometry.Collapse.BoundarySequenceSupply
+public import DifferentialGeometry.Geometry.Collapse.BoundaryMemberModel
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollarResidual
+public import DifferentialGeometry.Geometry.Collapse.BoundarySequenceStageOrder
+public import DifferentialGeometry.Geometry.Collapse.BoundarySequenceBounds
 
 @[expose] public section
 

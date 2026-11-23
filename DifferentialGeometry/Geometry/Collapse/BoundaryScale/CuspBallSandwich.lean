@@ -3,7 +3,10 @@ module
 public import Mathlib.MeasureTheory.Measure.Hausdorff
 public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryBandApplications
-public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarOneEndLowerDistance
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFirstExit
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspProductLowerApplications
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarBounds
+public import DifferentialGeometry.Geometry.Collapse.DistanceScaleBounds
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspVolumeTransfer
 public import DifferentialGeometry.Analysis.Integration.Measure.ExpDensity
 public import DifferentialGeometry.Geometry.Hyperbolic.CuspVolume

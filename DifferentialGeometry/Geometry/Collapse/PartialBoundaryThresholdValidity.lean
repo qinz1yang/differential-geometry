@@ -1,7 +1,0 @@
-module
-
-public import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterWithDetailedErrors
-public import DifferentialGeometry.Geometry.Collapse.StaticRegisterRowsStrategy
-public import DifferentialGeometry.Geometry.Collapse.StaticRegisterProvenance
-
-@[expose] public section

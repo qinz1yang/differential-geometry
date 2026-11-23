@@ -2,7 +2,8 @@ module
 
 public import DifferentialGeometry.Analysis.Logic.Dite
 public import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyStaged
-public import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterStd
+public import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterExt
+public import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterCore
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransfer
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPairData
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageChainExistence

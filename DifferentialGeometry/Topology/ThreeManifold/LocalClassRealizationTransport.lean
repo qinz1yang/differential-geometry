@@ -1,6 +1,0 @@
-module
-
-public import DifferentialGeometry.Topology.ThreeManifold.LocalClassRealizationLocality
-public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassMinimalHypotheses
-
-@[expose] public section

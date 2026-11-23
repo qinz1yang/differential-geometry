@@ -1,7 +1,0 @@
-module
-
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CompactCanonicalCover
-public import DifferentialGeometry.Geometry.Curvature.Metric.PoincareStandardGeometricFrontier
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalCurvatureBounds
-
-@[expose] public section

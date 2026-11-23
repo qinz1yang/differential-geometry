@@ -1,6 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.SlimEndKind
+public import DifferentialGeometry.Geometry.Collapse.SmoothCompactOneDomainComponents
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimPiecesOfExits
+public import DifferentialGeometry.Geometry.Collapse.SlimEndGeometry
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimExitEnds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.SlimExitChoiceWithFreeEnds
 

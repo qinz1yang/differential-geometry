@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Topology.Manifold.CylinderCollar.Coordinates
-public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapRestrictedNeighborhood
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapChartOverlap
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RestrictedGeometry
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapSmoothManifold
 
 @[expose] public section

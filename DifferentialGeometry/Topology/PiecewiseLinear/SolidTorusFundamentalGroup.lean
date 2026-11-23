@@ -8,7 +8,9 @@ module
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import DifferentialGeometry.Topology.FundamentalGroup.Circle
 public import DifferentialGeometry.Topology.FundamentalGroup.Nullhomotopy
-public import DifferentialGeometry.Topology.PiecewiseLinear.BallHomotopy
+public import Mathlib.Analysis.Convex.Contractible
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorus
 
 @[expose] public section

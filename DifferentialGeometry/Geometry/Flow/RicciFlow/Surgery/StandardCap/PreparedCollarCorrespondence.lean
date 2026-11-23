@@ -2,7 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.RecenteredStaticPreparation
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.PositiveCuttingCoordinates
-public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.PreparedCapWidth
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreCollar
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RestrictedGeometry
 
 @[expose] public section
 

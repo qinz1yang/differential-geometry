@@ -3,7 +3,9 @@ module
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.Metric
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusAdaptedTest
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusCircleFamily
-public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithCircleAndZeroModel
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyEdge
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCircleCore
 
 @[expose] public section
 

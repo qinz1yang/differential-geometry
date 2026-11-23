@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Topology.Homology.Punctures.FundamentalClassInputReduction
-public import DifferentialGeometry.Topology.ThreeManifold.LocalClassRealizationTransport
+public import DifferentialGeometry.Topology.ThreeManifold.LocalClassRealizationLocality
+public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassMinimalHypotheses
 
 @[expose] public section
 

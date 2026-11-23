@@ -6,7 +6,8 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceProduct
-public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceQuarterTurn
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamResolvedCell
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremLocalModels
 
 @[expose] public section
 

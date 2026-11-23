@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
-public import DifferentialGeometry.Geometry.Comparison.MicroGlueVolumeTest
+public import DifferentialGeometry.Geometry.Comparison.Volume.LargeTriggerSeed
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileHypotheses
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueLocalKernel
 

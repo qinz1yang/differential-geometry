@@ -1,6 +1,9 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.CapBallChart
+public import DifferentialGeometry.Topology.Manifold.ClosedBall.BallChart
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Defs
+public import DifferentialGeometry.Topology.ThreeManifold.CutCap
+public import DifferentialGeometry.Topology.ThreeManifold.CapAnnulusInterior
 
 @[expose] public section
 

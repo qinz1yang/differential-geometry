@@ -1,9 +1,20 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelOrientation
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
+public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.Arctan
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrierNoncompact
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimSurfaceFactor
+public import DifferentialGeometry.Geometry.Metric.Splitting.SplittingRegularity
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.Order.ENatWithTop
+public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceFactorGeometry
+public import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullbackOne
+public import DifferentialGeometry.Geometry.Collapse.OrientedModelGeometry
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbedding
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.LocalExport.SlimFibreStandardType
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimFibreStandardType
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface.SlimFibreDiffeomorph
 
 @[expose] public section
 

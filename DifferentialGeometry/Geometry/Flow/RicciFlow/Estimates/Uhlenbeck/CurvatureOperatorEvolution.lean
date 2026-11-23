@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.CurvatureOperatorEvolution
 public import DifferentialGeometry.Geometry.Connection.Laplacian.ExteriorEndomorphism
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Pullback
-public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorReaction
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorSpectrum
 public import DifferentialGeometry.Geometry.Curvature.Algebraic.Naturality
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.PulledCurvatureEvolution
 

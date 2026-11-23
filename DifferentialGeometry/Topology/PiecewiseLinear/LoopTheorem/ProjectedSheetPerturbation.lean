@@ -7,7 +7,8 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.HalfSpaceGeneralPosition
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
-public import DifferentialGeometry.Topology.PiecewiseLinear.SingularLocal
+public import DifferentialGeometry.Topology.PiecewiseLinear.SingularPasting
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSingularLocalTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightChange
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Field.Basic

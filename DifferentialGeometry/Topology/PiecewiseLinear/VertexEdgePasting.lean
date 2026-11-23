@@ -5,8 +5,16 @@ Authors: Bennett Chow
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteLocalModel
-public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnPolyhedralBall
+public import DifferentialGeometry.Topology.PiecewiseLinear.ControlledInwardPush
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralBallTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFinitePLTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOn
+public import DifferentialGeometry.Topology.PiecewiseLinear.PieceTransition
+public import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPieceInTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellBoundaryLocal
 public import DifferentialGeometry.Topology.PiecewiseLinear.SupportedMotionTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.Frame
 

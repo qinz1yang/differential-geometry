@@ -1,7 +1,9 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.CircleCutTrivialization
-public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsFromJunctionEdge
+public import DifferentialGeometry.Geometry.Collapse.EdgeCutSublevel
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsFromJunction
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChain.RowFaceGeometry
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainEdgeRankTwo
 public import DifferentialGeometry.Geometry.Collapse.ClosedZeroDomainExit
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainHprimCore

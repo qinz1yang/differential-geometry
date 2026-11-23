@@ -1,8 +1,0 @@
-module
-
-public import DifferentialGeometry.Geometry.Collapse.BoundaryMemberModel
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCollarResidual
-public import DifferentialGeometry.Geometry.Collapse.BoundarySequenceStageOrder
-public import DifferentialGeometry.Geometry.Collapse.BoundarySequenceBounds
-
-@[expose] public section

@@ -10,7 +10,11 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicAsymptoti
 public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianSequenceVolume
 public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.PointedLimit
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Scaling
-public import DifferentialGeometry.Geometry.Collapse.LocalVolumeRescaledCubes
+public import DifferentialGeometry.Geometry.Comparison.RankThreeComparison
+public import DifferentialGeometry.Geometry.Comparison.UniformLocalVolumeCubes
+public import DifferentialGeometry.Geometry.Geodesic.Rescaling
+public import DifferentialGeometry.Geometry.Comparison.RiemannianFourPoint
+public import DifferentialGeometry.Geometry.Collapse.SmallScaleCompactness
 public import DifferentialGeometry.Geometry.Comparison.Volume.RescaledVolumeNoncollapseLower
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution

@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormBadModelsApplications
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormBadModels
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DecompositionApplications
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormSplitSphere
 
 @[expose] public section

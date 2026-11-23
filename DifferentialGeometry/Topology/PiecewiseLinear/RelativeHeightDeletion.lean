@@ -29,10 +29,15 @@ public import Mathlib.Topology.MetricSpace.Contracting
 public import DifferentialGeometry.Topology.PiecewiseLinear.Barycentric
 public import DifferentialGeometry.Topology.PiecewiseLinear.CapLevelPolygons
 public import DifferentialGeometry.Topology.PiecewiseLinear.FiniteGluing
-public import DifferentialGeometry.Topology.PiecewiseLinear.HeightSides
+public import DifferentialGeometry.Topology.PiecewiseLinear.HeightChart
+public import DifferentialGeometry.Topology.PiecewiseLinear.SingularLevelPolygons
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLHeightTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightTriangleStability
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldConnectivity
-public import DifferentialGeometry.Topology.PiecewiseLinear.TriangleCoordinates
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.Geometry.Manifold.HasGroupoid
+public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSimplexTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.TriangleEdgeLink
 
 @[expose] public section

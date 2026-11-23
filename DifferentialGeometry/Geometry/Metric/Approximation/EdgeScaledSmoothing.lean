@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.EdgeSublevelProfile
-public import DifferentialGeometry.Geometry.Comparison.Distance.GradientEstimate
+public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FirstVariation
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
 public import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound

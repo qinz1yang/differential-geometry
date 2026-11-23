@@ -1,7 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarBalls
-public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspTorusDiameter
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFirstExit
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarBounds
+public import DifferentialGeometry.Geometry.Hyperbolic.CuspTorusArea
 public import DifferentialGeometry.Analysis.Integration.Measure.ExpDensity
 public import DifferentialGeometry.Geometry.Hyperbolic.CuspVolume
 

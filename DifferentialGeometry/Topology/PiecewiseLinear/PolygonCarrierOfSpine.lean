@@ -9,7 +9,9 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.FrontierCycleCut
 public import DifferentialGeometry.Topology.PiecewiseLinear.MaximalPolygonHomologyImage
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonCycleResolution
 public import DifferentialGeometry.Topology.PiecewiseLinear.TopologicalSolidTorusHomology
-public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusInteriorHomology
+public import DifferentialGeometry.Topology.PiecewiseLinear.NontrivialKernelInSolidTorus
+public import DifferentialGeometry.Topology.Manifold.Boundary.InteriorHomology
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphereHomologyTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.NullMeridianComplementHomology
 
 @[expose] public section

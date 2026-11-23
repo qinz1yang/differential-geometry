@@ -1,7 +1,0 @@
-module
-
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyApplications
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBallApplications
-public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCircleCore
-
-@[expose] public section

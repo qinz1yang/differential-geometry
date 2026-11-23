@@ -8,7 +8,9 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLModelIntersection
 public import DifferentialGeometry.Topology.PiecewiseLinear.MouthConnectivity
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexFrontier
-public import DifferentialGeometry.Topology.PiecewiseLinear.SphereReturnDisk
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscutPair
+public import DifferentialGeometry.Topology.PiecewiseLinear.LocalDiskSeparation
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSphereTopology
 
 @[expose] public section
 

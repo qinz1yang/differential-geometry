@@ -3,7 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryWithDecayingAccuracy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalConstants
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SuppliesOfAstra
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialStatePort
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceConstants
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.HistoryEventControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.SurgeryDecayPort
 
 @[expose] public section

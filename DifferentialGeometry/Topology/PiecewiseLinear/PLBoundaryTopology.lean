@@ -7,7 +7,9 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryDouble
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamResolvedCell
-public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.NormalCellProperness
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscut
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryCrossing
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremLocalModels
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ProjectedBoundaryHalfSpace
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleAnnulusOrientation
 public import DifferentialGeometry.Topology.PiecewiseLinear.DisjointGluing

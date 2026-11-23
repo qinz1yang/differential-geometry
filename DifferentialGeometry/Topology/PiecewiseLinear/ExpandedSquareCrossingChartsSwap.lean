@@ -4,9 +4,12 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.EssentialPolygonProd
 public import DifferentialGeometry.Topology.PiecewiseLinear.BigonChartTransport
 public import DifferentialGeometry.Topology.PiecewiseLinear.CollaredFillingCylinderSquare
 public import DifferentialGeometry.Topology.PiecewiseLinear.LateralAnnulusLevels
-public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskPrism
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsIsPLBallSupersetOfExteriorCompression
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.LoopTheoremDiskTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarBoundaryCollars
-public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarDiskBoundary
+public import Mathlib.Topology.MetricSpace.Contracting
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.ShellCrossingFan
 
 @[expose] public section

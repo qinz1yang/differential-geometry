@@ -11,7 +11,8 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BranchBoundarySweep
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchDeletion
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchNestedCell.Defs
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CutAndPaste
-public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.InnermostDisk
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryBranchCrosscut
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.LoopTheoremDiskTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.SingularCrossingLocality
 
 @[expose] public section

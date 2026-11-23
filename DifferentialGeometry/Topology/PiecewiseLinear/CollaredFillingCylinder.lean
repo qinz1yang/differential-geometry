@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.FillingRibbonTraces
-public import DifferentialGeometry.Topology.PiecewiseLinear.CollaredFillingCylinderExpanded
+public import DifferentialGeometry.Topology.PiecewiseLinear.CollaredFillingCylinderSquare
 
 @[expose] public section
 

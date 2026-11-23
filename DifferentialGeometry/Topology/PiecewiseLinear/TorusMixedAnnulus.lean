@@ -6,7 +6,9 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalTowerSeams
-public import DifferentialGeometry.Topology.PiecewiseLinear.CircleMarkedArcs
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcs
+public import DifferentialGeometry.Topology.PiecewiseLinear.IntervalHomeomorph
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.EssentialPolygonProductCoordinates
 
 @[expose] public section

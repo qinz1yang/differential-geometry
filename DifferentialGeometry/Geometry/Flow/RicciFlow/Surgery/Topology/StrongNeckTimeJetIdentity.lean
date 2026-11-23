@@ -1,7 +1,13 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessNormalizedTimeJets
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalNeckMixedJets
+public import Mathlib.Geometry.Manifold.Metrizable
+public import DifferentialGeometry.Analysis.Calculus.AffineTimeReparametrization
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoricalNeckTimeWindow
+public import DifferentialGeometry.Geometry.Neck.NeckTensorPullback
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalTimeExtension
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Parameter
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalNeckGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderTimeJetStability
 public import DifferentialGeometry.Geometry.Neck.ScaleComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardNeckMetric.Defs

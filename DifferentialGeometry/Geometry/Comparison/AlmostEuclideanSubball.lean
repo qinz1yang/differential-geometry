@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.UniformRelativeContinuity
-public import DifferentialGeometry.Geometry.Comparison.MicroGlueVolumeTest
+public import DifferentialGeometry.Geometry.Comparison.Volume.LargeTriggerSeed
 public import DifferentialGeometry.Geometry.Comparison.Volume.AllCentreSeedVolume
 
 @[expose] public section

@@ -2,7 +2,18 @@ module
 
 public import Mathlib.Analysis.Normed.Module.Connected
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChartApplications
-public import DifferentialGeometry.Geometry.Collapse.SelectedZeroModelInputs
+public import DifferentialGeometry.Geometry.Collapse.RiemannianConeAtInfinity
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Data.Finset.Interval
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.Topology.Metrizable.ContinuousMap
+public import Mathlib.Topology.Order.IsLocallyClosed
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.ProperSpace
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.EventualBounds
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Product
 public import DifferentialGeometry.Geometry.Curvature.Cylinder.ProductMetric

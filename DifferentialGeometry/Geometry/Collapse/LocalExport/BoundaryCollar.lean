@@ -4,7 +4,9 @@ public import DifferentialGeometry.Analysis.Calculus.Cutoff.BoundaryBlockProfile
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarSublevel
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryBandUpperDistance
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFiniteCurvature
-public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspTorusDiameter
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFirstExit
+public import DifferentialGeometry.Geometry.Hyperbolic.CuspTorusArea
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarBounds
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPremises
 
 @[expose] public section

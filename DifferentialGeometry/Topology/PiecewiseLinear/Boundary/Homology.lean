@@ -1,10 +1,22 @@
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldConnectivity
-public import DifferentialGeometry.Topology.PiecewiseLinear.OrderedChainCoordinates
+public import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+public import Mathlib.Algebra.Category.ModuleCat.Colimits
+public import Mathlib.Algebra.Category.ModuleCat.Products
+public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Nondegenerate
+public import DifferentialGeometry.Topology.Homology.SimplicialChain
+public import DifferentialGeometry.Topology.SimplicialComplex.OrderedSimplicialSet
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSimplicialHomologyTopology
 public import DifferentialGeometry.Topology.Homology.BettiNumber
 public import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
-import all DifferentialGeometry.Topology.PiecewiseLinear.OrderedChainCoordinates
+import all Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+import all Mathlib.Algebra.Category.ModuleCat.Colimits
+import all Mathlib.Algebra.Category.ModuleCat.Products
+import all Mathlib.AlgebraicTopology.SimplicialSet.Homology.Nondegenerate
+import all DifferentialGeometry.Topology.Homology.SimplicialChain
+import all DifferentialGeometry.Topology.SimplicialComplex.OrderedSimplicialSet
+import all DifferentialGeometry.Topology.PiecewiseLinear.PLSimplicialHomologyTopology
 
 @[expose] public section
 

@@ -4,7 +4,15 @@ public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import Mathlib.Geometry.Manifold.Instances.Icc
 public import DifferentialGeometry.Geometry.Boundary.ProductHalfSpace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StandardNeckCutCap
-public import DifferentialGeometry.Topology.ThreeManifold.CutCapTopology
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Topology.Connected.TotallyDisconnected
+public import Mathlib.Topology.Connected.LocallyConnected
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import DifferentialGeometry.Topology.Manifold.ClosedThreeBall
+public import DifferentialGeometry.Topology.Attachment.CappingComponents
+public import DifferentialGeometry.Topology.ThreeManifold.CutCap
+public import DifferentialGeometry.Topology.ThreeManifold.CutBandFrontier
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundarySource
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
 public import Mathlib.Order.CompletePartialOrder

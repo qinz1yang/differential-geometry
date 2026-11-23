@@ -11,7 +11,9 @@ public import Mathlib.Geometry.Euclidean.Inversion.Basic
 public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 public import Mathlib.Topology.Separation.Connected
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteHistory.Defs
-public import DifferentialGeometry.Topology.ThreeManifold.CutCapDecomposition
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapIncidenceCycleRank
+public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardSumClosure
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapNormalization
 
 @[expose] public section
 

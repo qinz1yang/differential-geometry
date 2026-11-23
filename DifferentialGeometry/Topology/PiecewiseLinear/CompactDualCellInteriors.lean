@@ -5,7 +5,10 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualCells
+public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexComplementLink
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexGeometry
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactResidualRecognition
 
 @[expose] public section

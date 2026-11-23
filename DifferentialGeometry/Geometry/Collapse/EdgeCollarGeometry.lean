@@ -11,7 +11,9 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Analysis.Calculus.Threshold
 public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
 public import DifferentialGeometry.Analysis.Order.ENatWithTop
-public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarApplications
+public import DifferentialGeometry.Analysis.LinearAlgebra.Rank
+public import DifferentialGeometry.Topology.Subtype
+public import DifferentialGeometry.Geometry.Collapse.EdgeGeometry
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyApplications
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithEdgeDisk
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeCoarseKernels

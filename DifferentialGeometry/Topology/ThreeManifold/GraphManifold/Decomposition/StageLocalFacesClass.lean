@@ -1,6 +1,10 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageLocalFacesVert
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCircleDescent
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageFrontier
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageLocalFacesDatum
+public import DifferentialGeometry.Topology.Connected.LocallyConnected
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCornerDescent
 public import DifferentialGeometry.Topology.RelativeInterior
 
 @[expose] public section

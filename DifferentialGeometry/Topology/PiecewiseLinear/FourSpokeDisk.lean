@@ -7,7 +7,8 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscut
-public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarDiskUnion
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallDensity
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskUnion
 
 @[expose] public section
 

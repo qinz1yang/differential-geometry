@@ -7,7 +7,8 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeNeighborhood
-public import DifferentialGeometry.Topology.PiecewiseLinear.HeightCone
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConeHalfSpace
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLHeightTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightFiberCircle
 public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarSpanningDisk
 public import DifferentialGeometry.Topology.PiecewiseLinear.SchoenfliesInput

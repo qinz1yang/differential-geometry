@@ -14,7 +14,8 @@ public import Mathlib.Geometry.Euclidean.Sphere.Basic
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import Mathlib.MeasureTheory.Function.Jacobian
 public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
-public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexSlabInterior
+public import DifferentialGeometry.Topology.PiecewiseLinear.SlabFiberInterior
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSimplexTopology
 public import DifferentialGeometry.Topology.RegularClosed
 
 @[expose] public section

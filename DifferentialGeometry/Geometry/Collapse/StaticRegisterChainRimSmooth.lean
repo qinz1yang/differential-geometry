@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.ClosedStageCut
 public import DifferentialGeometry.Geometry.Collapse.EdgeCutSublevel
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRimRelInt
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRimSmoothGen
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageRimBase
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCutGeometry
 
 @[expose] public section
 

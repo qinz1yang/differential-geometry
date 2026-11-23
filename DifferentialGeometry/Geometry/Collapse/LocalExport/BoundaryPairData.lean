@@ -1,8 +1,10 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryRowBindings
-public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.NormalizedSequence
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorBudget
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousProductionBindings
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteZeroGeometry
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorCut
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryHeightBudget
 public import DifferentialGeometry.Geometry.Metric.MetricAgreement
 public import DifferentialGeometry.Geometry.Metric.Scaling.Volume
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels

@@ -1,8 +1,0 @@
-module
-
-public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
-public import DifferentialGeometry.Analysis.Real.SqrtBounds
-public import DifferentialGeometry.Geometry.Fibration.SlimZeroComparison
-public import DifferentialGeometry.Geometry.Fibration.ZeroSlimComparison
-
-@[expose] public section

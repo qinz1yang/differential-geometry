@@ -7,7 +7,9 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryArcRibbon
 public import DifferentialGeometry.Topology.PiecewiseLinear.TriangleBoundaryMove
-public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCellDeletion
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryMonotonicity
+public import DifferentialGeometry.Topology.PiecewiseLinear.RelativeFreeDiskCell
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCover
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryOfBall
 public import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex

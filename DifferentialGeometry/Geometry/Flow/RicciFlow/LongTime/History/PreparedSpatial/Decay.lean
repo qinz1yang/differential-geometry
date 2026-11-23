@@ -1,6 +1,9 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffAccuracyGluingPort
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.CutoffRecordConcatenation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordAccuracy
+public import DifferentialGeometry.Analysis.Calculus.PrefixCompatibility
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 public import Mathlib.Topology.Order.MonotoneConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AccuracyDecay

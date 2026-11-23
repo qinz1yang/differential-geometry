@@ -1,8 +1,0 @@
-module
-
-public import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
-public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.OrientationTransport
-public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SmoothTorusReconstruction
-import all Mathlib.Geometry.Manifold.LocalDiffeomorph
-
-@[expose] public section

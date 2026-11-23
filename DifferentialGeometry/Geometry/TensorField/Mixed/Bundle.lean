@@ -4,7 +4,7 @@ Authors: Jack McCarthy
 module
 
 public import Mathlib.Geometry.Manifold.VectorBundle.Hom
-public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Fiber
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
 
 @[expose] public section
 

@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscarded
-public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardModels
+public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift
+public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardClassification
 public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardFactorOrientation
 import all DifferentialGeometry.Topology.ThreeManifold.StandardFactors
 

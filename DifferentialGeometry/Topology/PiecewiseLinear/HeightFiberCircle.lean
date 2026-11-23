@@ -11,7 +11,10 @@ public import DifferentialGeometry.Topology.Connected.Dense
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRetraction
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightLevelLink
 public import DifferentialGeometry.Topology.PiecewiseLinear.LevelPolygons
-public import DifferentialGeometry.Topology.PiecewiseLinear.RadialEmbedding
+public import Mathlib.Data.Set.Card
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Topology.PiecewiseLinear.Cone
+public import DifferentialGeometry.Topology.PiecewiseLinear.LocalLinePolyhedron
 public import DifferentialGeometry.Topology.PiecewiseLinear.SingularLevelPolygons
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphereDisk
 public import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex

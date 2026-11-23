@@ -6,7 +6,8 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.ChartImagePLCell
-public import DifferentialGeometry.Topology.PiecewiseLinear.LabelledCellWitness
+public import DifferentialGeometry.Topology.PiecewiseLinear.LabelledCell
+public import DifferentialGeometry.Topology.PiecewiseLinear.LabelledCellTopology
 
 @[expose] public section
 

@@ -1,6 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspStandingSequenceInstApplications
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspStandingSequenceInst
+public import DifferentialGeometry.Geometry.Collapse.StaticCounterexamples
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.BoundaryComponentCount
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryZeroModelRankTwoCollarHeightAlignment
 
 @[expose] public section

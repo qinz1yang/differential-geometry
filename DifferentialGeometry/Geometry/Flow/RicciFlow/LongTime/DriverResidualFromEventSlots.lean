@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualAtHorizon
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedEventWindowDriverResidualRates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixTraceInvariance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtendableIncrement
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitScalarCeiling

@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.VolumeLowerEverywhere
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.FirstScaleEverywhere
+public import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarBinding
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFiniteCurvature
 public import DifferentialGeometry.Analysis.Integration.Measure.SliceVolume

@@ -18,7 +18,14 @@ public import Mathlib.Topology.MetricSpace.HausdorffDimension
 public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFinitePieceBallUnion
 public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFinitePieceCellModel
 public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFinitePieceRestriction
-public import DifferentialGeometry.Topology.PiecewiseLinear.PLModelTopology
+public import Mathlib.Analysis.Convex.Contractible
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsGeneralPositionSolidTorusRelative
+public import DifferentialGeometry.Topology.PiecewiseLinear.LabelledCell
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOn
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCompactModelEmbedding
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallVocabulary
 
 @[expose] public section

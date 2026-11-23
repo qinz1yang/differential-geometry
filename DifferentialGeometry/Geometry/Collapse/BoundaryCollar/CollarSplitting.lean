@@ -2,7 +2,9 @@ module
 
 public import DifferentialGeometry.Analysis.Asymptotics.ExponentialBounds
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarLowerApplications
-public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspTorusDiameter
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFirstExit
+public import DifferentialGeometry.Geometry.Hyperbolic.CuspTorusArea
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarBounds
 public import DifferentialGeometry.Geometry.Metric.Approximation.ProductComparisonSplitting
 public import DifferentialGeometry.Geometry.Metric.L2Product
 public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale

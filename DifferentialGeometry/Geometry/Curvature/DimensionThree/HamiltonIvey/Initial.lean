@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorBounds
-public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorNormalization
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorSpectrum
 public import DifferentialGeometry.Geometry.Curvature.HamiltonIveyRegion
 
 @[expose] public section

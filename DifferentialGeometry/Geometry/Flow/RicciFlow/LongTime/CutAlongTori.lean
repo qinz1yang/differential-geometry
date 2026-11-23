@@ -2,7 +2,9 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncationLevel
 public import DifferentialGeometry.Topology.Manifold.HalfLine
-public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.NoCuts
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Decomposition
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.DecompositionFacts
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section

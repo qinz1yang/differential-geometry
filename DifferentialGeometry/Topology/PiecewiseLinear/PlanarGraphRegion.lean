@@ -5,7 +5,8 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarDiskUnion
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallDensity
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskUnion
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolytopeSection
 public import DifferentialGeometry.Topology.PiecewiseLinear.Product
 public import DifferentialGeometry.Topology.PlanarJordan.CompactRegion

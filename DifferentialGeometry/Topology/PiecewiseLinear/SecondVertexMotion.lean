@@ -3,7 +3,9 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.InwardPushStages
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOn
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellEmbeddingTopology
-public import DifferentialGeometry.Topology.PiecewiseLinear.ModelMotionTransport
+public import DifferentialGeometry.Topology.Homeomorph.Conjugate
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCompactModelEmbedding
 public import DifferentialGeometry.Topology.PiecewiseLinear.ProtectedCircleSupport
 public import DifferentialGeometry.Topology.PiecewiseLinear.SupportedVertexModification
 

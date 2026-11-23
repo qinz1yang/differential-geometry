@@ -8,7 +8,8 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactVocabulary
 public import DifferentialGeometry.Topology.PiecewiseLinear.DualCells
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldWithBoundary.Defs
-public import DifferentialGeometry.Topology.PiecewiseLinear.RegularNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.Mesh
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSubcomplexTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
 
 @[expose] public section

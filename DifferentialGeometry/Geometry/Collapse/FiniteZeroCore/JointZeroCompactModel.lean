@@ -2,7 +2,9 @@ module
 
 public import DifferentialGeometry.Analysis.Asymptotics.CurvatureScale
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteOpenBallModelType
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CompactTransfer
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.ModelCoreTransfer
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.EventualBounds
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.SmoothComparisonMaps
 public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBoundScaling

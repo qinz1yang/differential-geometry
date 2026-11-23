@@ -1,8 +1,0 @@
-module
-
-public import DifferentialGeometry.Geometry.Thurston.FlatPrime
-public import DifferentialGeometry.Geometry.Thurston.ProjectiveSumDihedral
-public import DifferentialGeometry.Geometry.Thurston.SphericalProductUniversalCover
-public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CompactnessData
-
-@[expose] public section

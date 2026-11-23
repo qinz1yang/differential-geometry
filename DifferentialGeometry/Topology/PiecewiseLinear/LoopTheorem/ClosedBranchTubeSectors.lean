@@ -18,7 +18,10 @@ public import Mathlib.Topology.MetricSpace.PartitionOfUnity
 public import Mathlib.Topology.NatEmbedding
 public import Mathlib.Topology.Subpath
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscutExtension
-public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchTubeModel
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderSplice
+public import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeDisk
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLFourSpokeTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchModels
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphereDisk
 
 @[expose] public section

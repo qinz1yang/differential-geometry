@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalSeamRotation
+public import DifferentialGeometry.Topology.PiecewiseLinear.MeridianSeam
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscut
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscutExtension
 public import DifferentialGeometry.Topology.PiecewiseLinear.MeridianBigonArc

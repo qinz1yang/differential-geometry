@@ -5,7 +5,9 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualSubcomplex
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactResidualRecognition
+public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexSpace
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactOuterFace
 public import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellRestriction
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskCapRemoval

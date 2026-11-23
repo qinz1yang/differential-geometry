@@ -2,7 +2,11 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterWithDetailedErrors
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterRowsStrategy
-public import DifferentialGeometry.Geometry.Collapse.StaticRegisterValidityRows
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterBranchOuts
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterRowOuts
+public import DifferentialGeometry.Geometry.Collapse.ClosedCollapseValidity
+public import DifferentialGeometry.Geometry.Fibration.StageClouds
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterValidityCore
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Geometry.Manifold.Submersion
 

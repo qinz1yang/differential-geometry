@@ -6,7 +6,9 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightLocalization
-public import DifferentialGeometry.Topology.PiecewiseLinear.HeightSides
+public import DifferentialGeometry.Topology.PiecewiseLinear.HeightChart
+public import DifferentialGeometry.Topology.PiecewiseLinear.SingularLevelPolygons
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLHeightTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.SingularHeightCut
 public import DifferentialGeometry.Topology.PiecewiseLinear.TriangleConvexification
 

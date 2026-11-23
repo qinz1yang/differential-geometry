@@ -1,6 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.PartialBoundaryThresholdValidity
+public import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterWithDetailedErrors
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterRowsStrategy
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterProvenance
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryRowBindings
 
 @[expose] public section

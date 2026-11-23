@@ -7,7 +7,10 @@ module
 
 public import Mathlib.Analysis.LocallyConvex.Separation
 public import DifferentialGeometry.Topology.PiecewiseLinear.FiberCoordinates
-public import DifferentialGeometry.Topology.PiecewiseLinear.HeightExtension
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConeAmbientExtension
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConeNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.HeightChange
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLHeightTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightIndex
 public import DifferentialGeometry.Topology.PiecewiseLinear.Homogeneity
 public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarSchoenflies

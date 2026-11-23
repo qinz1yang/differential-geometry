@@ -1,6 +1,11 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapPlane
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapHeight
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapRadial
+public import Mathlib.Topology.Order.IsLUB
+public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
+public import DifferentialGeometry.Geometry.Metric.Approximation.PlaneReferenceChart
+public import DifferentialGeometry.Geometry.Collapse.EdgeGeometry
 public import DifferentialGeometry.Geometry.Connection.Cylinder
 public import DifferentialGeometry.Geometry.Operator.Restriction
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedModel

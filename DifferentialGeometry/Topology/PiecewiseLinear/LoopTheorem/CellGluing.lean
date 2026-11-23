@@ -8,7 +8,8 @@ module
 public import DifferentialGeometry.External.Schoenflies.BoundaryContinuity2
 public import DifferentialGeometry.External.Schoenflies.MatchedArc
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
-public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarDiskUnion
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallDensity
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskUnion
 public import DifferentialGeometry.Topology.Connected.FrontierCover
 
 @[expose] public section

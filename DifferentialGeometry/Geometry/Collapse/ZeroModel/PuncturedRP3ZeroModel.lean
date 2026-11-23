@@ -1,6 +1,10 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.ZeroModel.ProjectiveBallChart
+public import DifferentialGeometry.Geometry.Collapse.ZeroModel.ProjectiveBand
+public import DifferentialGeometry.Topology.ProjectiveSpace.AffineChart
+public import DifferentialGeometry.Topology.Manifold.BallChartOrientation
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OppositeSum
+public import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelBalls
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.SublevelEmbedding
 public import DifferentialGeometry.Topology.Embedding.Diffeomorph
 public import DifferentialGeometry.Topology.ProjectiveSpace.PuncturedProjectiveSpace

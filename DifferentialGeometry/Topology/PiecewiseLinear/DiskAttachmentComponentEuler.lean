@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BallReplacement
 public import DifferentialGeometry.Topology.PiecewiseLinear.ComponentComplex
 public import DifferentialGeometry.Topology.Connected.FinitePartition
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSurfaceComponentTopology
-public import DifferentialGeometry.Topology.PiecewiseLinear.EulerUnion
+public import DifferentialGeometry.Topology.PiecewiseLinear.ComplexUnion
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
 
 @[expose] public section

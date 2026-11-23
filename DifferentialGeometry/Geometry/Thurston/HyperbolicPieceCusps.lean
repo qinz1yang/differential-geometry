@@ -5,7 +5,9 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Geometry.Thurston.HyperbolicPieceCover
 public import DifferentialGeometry.Topology.Algebra.Group.FreelyIndecomposableAction
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalUnionPrimeRegions
-public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusFacts
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
+public import Mathlib.Data.Int.Basic
+public import DifferentialGeometry.Topology.ThreeManifold.CircleFactorTopology
 public import DifferentialGeometry.Topology.Covering.CompactLift
 public import DifferentialGeometry.Topology.Covering.Deck
 public import DifferentialGeometry.Topology.Covering.DeckGroup

@@ -18,7 +18,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.Pasting
 public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
 public import DifferentialGeometry.Topology.PiecewiseLinear.Combinatorial
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSimplicialApproximationTopology
-public import DifferentialGeometry.Topology.PiecewiseLinear.TriangleCoordinates
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSimplexTopology
 
 @[expose] public section
 

@@ -5,7 +5,9 @@ public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGl
 public import DifferentialGeometry.Geometry.Collapse.CuspNaturality
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation
 public import DifferentialGeometry.Topology.Manifold.ComponentLift
-public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.PieceLift
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Decomposition
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.DecompositionFacts
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section

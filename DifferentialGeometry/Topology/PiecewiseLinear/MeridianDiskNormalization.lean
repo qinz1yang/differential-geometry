@@ -26,7 +26,7 @@ public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
 public import Mathlib.Topology.Separation.Connected
 public import DifferentialGeometry.Topology.PiecewiseLinear.CurveHeightLevels
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalProduct
-public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCurveLevels
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCylindricalTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalFrontier
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLHeightLevelTopology
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
@@ -47,7 +47,7 @@ public import Mathlib.Analysis.Normed.Module.HahnBanach
 public import Mathlib.Combinatorics.SimpleGraph.Acyclic
 public import Mathlib.Geometry.Euclidean.Inversion.Basic
 public import Mathlib.LinearAlgebra.FreeModule.PID
-public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalSeamRotation
+public import DifferentialGeometry.Topology.PiecewiseLinear.MeridianSeam
 public import DifferentialGeometry.Topology.PiecewiseLinear.MeridianBigonArc
 public import DifferentialGeometry.Topology.PiecewiseLinear.MeridianBigonLift
 public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic

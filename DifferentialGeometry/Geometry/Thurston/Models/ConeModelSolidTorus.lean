@@ -3,7 +3,9 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import DifferentialGeometry.Geometry.Thurston.Models.ConeModel
 public import DifferentialGeometry.Geometry.Thurston.Transport
-public import DifferentialGeometry.Topology.ThreeManifold.ScrewQuotient
+public import DifferentialGeometry.Topology.LoopSpace.RadialLoopExtension
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import DifferentialGeometry.Topology.ThreeManifold.SolidTorus.MonodromyQuotient
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup

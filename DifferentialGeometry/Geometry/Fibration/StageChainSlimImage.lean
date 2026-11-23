@@ -1,7 +1,9 @@
 module
 
 public import DifferentialGeometry.Analysis.NormedSpace.LinearPerturbation
-public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithCircleAndZeroModel
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyEdge
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCircleCore
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimFibreSmoothTypeApplications
 public import DifferentialGeometry.Geometry.Fibration.CircleSlimRatioSets
 public import DifferentialGeometry.Geometry.Fibration.GlobalBlockMap

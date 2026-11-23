@@ -3,7 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Metric.Approximation.ProductComparisonSplitting
 public import DifferentialGeometry.Analysis.Asymptotics.ExponentialBounds
 public import DifferentialGeometry.Analysis.Calculus.Inequalities.Quadratic
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightChordEstimate
+public import DifferentialGeometry.Analysis.Calculus.Taylor.TangentChord
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeight
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplitting
 public import DifferentialGeometry.Geometry.Comparison.MeanValue
 

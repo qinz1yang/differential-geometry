@@ -15,7 +15,9 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsGeneralPositio
 public import DifferentialGeometry.Topology.PiecewiseLinear.NonseparatingPolygonCarrier
 public import DifferentialGeometry.Topology.PiecewiseLinear.NullMeridianComplementHomology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskComplementHomology
-public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusInteriorHomology
+public import DifferentialGeometry.Topology.PiecewiseLinear.NontrivialKernelInSolidTorus
+public import DifferentialGeometry.Topology.Manifold.Boundary.InteriorHomology
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphereHomologyTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusProduct
 
 @[expose] public section

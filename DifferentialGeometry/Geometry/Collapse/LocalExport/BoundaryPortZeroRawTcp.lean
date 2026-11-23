@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineH
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortRawAlignment
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZeroMeetingTcp
 public import DifferentialGeometry.Geometry.Fibration.ZeroRawAlignmentApplications
-public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroBallRatio
+public import DifferentialGeometry.Geometry.Collapse.Comparison
 
 @[expose] public section
 

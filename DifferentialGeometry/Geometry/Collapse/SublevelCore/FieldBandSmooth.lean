@@ -2,7 +2,11 @@ module
 
 public import Mathlib.Geometry.Manifold.Instances.Icc
 public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.GradientBand
+public import DifferentialGeometry.Topology.Morse.RegularLevel.FieldBand
+public import DifferentialGeometry.Geometry.Metric.Comparison.RadialProperSublevel
+public import DifferentialGeometry.Geometry.Metric.CurveSpeed
+public import DifferentialGeometry.Geometry.Metric.Distance.LipschitzLevel
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CoreIsotopyGeometry
 public import DifferentialGeometry.Topology.Morse.RegularLevel.VerticalBand
 
 @[expose] public section

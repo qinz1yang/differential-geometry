@@ -1,6 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeApplications
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyBindings
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureGeometry
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
 public import DifferentialGeometry.Geometry.Fibration.InnerSections
 public import DifferentialGeometry.Geometry.Fibration.SlimRankTiers

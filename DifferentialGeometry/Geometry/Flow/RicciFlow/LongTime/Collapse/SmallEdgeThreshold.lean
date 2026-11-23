@@ -2,8 +2,19 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.EdgeRowThreshold
 public import DifferentialGeometry.Geometry.Comparison.SmallModelDirections
-public import DifferentialGeometry.Geometry.Collapse.SmallZeroRows
-public import DifferentialGeometry.Geometry.Collapse.SmallEdgeThreshold
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.UniformZeroWitnesses
+public import DifferentialGeometry.Geometry.Comparison.SmallModelGeometry
+public import DifferentialGeometry.Geometry.Collapse.SmallRadial
+public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
+public import DifferentialGeometry.Geometry.Collapse.GraphManifold
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Refinement
+public import DifferentialGeometry.Geometry.Collapse.ClosedCutGeometry
+public import DifferentialGeometry.Geometry.Metric.Pullback.CrossSymmetry
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Sectional
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
+public import DifferentialGeometry.Geometry.Collapse.SmallScaleCompactness
+public import DifferentialGeometry.Geometry.Collapse.EdgeStageGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteZeroCore.CompactClassification
 
 @[expose] public section

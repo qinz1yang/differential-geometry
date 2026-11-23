@@ -10,11 +10,18 @@ public import DifferentialGeometry.Topology.Homotopy.DiskFilling
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallReplacement
 public import DifferentialGeometry.Topology.PiecewiseLinear.BicollarBands
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskBoundaryCollar
-public import DifferentialGeometry.Topology.PiecewiseLinear.ExtendedLoopTheoremStatement
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+public import Mathlib.Topology.Homotopy.Contractible
+public import DifferentialGeometry.Topology.Connected.TwoSided
+public import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.LoopTheoremDiskTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.JordanDiskPasting
 public import DifferentialGeometry.Topology.PiecewiseLinear.MobiusEmbedding
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLLevelCircles
-public import DifferentialGeometry.Topology.PiecewiseLinear.StandardTriangleCoordinates
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
+public import DifferentialGeometry.Topology.PiecewiseLinear.StdSimplexCone
+public import Mathlib.RingTheory.Finiteness.Prod
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSimplexTopology
 
 @[expose] public section
 

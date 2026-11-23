@@ -1,7 +1,10 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingFactorCompactness
-public import DifferentialGeometry.Geometry.Collapse.SlimFibreChartApplications
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreTypeSequence
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChartApplications
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChart
+public import DifferentialGeometry.Geometry.Collapse.SlimFibreChartCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface.SlimFibreChartApplications
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.LConsMergeNoncompact
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction

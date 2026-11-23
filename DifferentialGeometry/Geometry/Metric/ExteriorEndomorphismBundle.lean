@@ -10,7 +10,7 @@ public import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
 public import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
 public import DifferentialGeometry.Geometry.Metric.ExteriorEndomorphism
 public import DifferentialGeometry.Geometry.Metric.ExteriorPowerRiemannian
-public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Basis
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
 
 @[expose] public section
 

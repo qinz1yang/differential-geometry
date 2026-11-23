@@ -5,7 +5,8 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.InnermostDisk
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryBranchCrosscut
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.LoopTheoremDiskTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskMeetsPseudoCells
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskPushOff
 public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarOuterCollar

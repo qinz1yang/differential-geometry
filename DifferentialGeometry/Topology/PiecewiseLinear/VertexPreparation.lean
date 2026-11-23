@@ -5,14 +5,17 @@ Authors: Bennett Chow
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnStabilityScales
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellBoundaryLocal
+public import DifferentialGeometry.Topology.PiecewiseLinear.VertexPreparationMargins
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularGenerators
 public import DifferentialGeometry.Topology.PiecewiseLinear.ChartLocalEnlargements
-public import DifferentialGeometry.Topology.PiecewiseLinear.LocalMargins
+public import Mathlib.Topology.MetricSpace.Thickening
+public import DifferentialGeometry.Topology.PiecewiseLinear.IsAnnulusOnCompact
 public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedNestedAnnuli
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercedVertexCells
-public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingCircleNeighborhoods
-public import DifferentialGeometry.Topology.PiecewiseLinear.SeparationMargins
+public import DifferentialGeometry.Topology.PiecewiseLinear.GraphCores
+public import DifferentialGeometry.Topology.Metric.SeparationMargins
 public import DifferentialGeometry.Topology.PiecewiseLinear.SplitDiskNeighborhoods
 
 @[expose] public section

@@ -1,8 +1,0 @@
-module
-
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowSpatialCanonicalWitness
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SpatialCanonicalContinuation
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SpatialCrossingContinuation
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowBirthGeometry
-
-@[expose] public section

@@ -1,6 +1,9 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.GlobalBlockDerivative
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import DifferentialGeometry.Geometry.Collapse.Parameters
 public import DifferentialGeometry.Geometry.Metric.BlockMapDerivative
 public import DifferentialGeometry.Geometry.Fibration.ActiveSupportBound
 public import DifferentialGeometry.Geometry.Fibration.BlockBudgetsApplications

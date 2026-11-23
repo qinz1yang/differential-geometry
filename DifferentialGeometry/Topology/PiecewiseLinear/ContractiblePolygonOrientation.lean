@@ -5,7 +5,9 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.CocycleWalkLift
+public import DifferentialGeometry.Topology.PiecewiseLinear.CocycleMonodromy
+public import DifferentialGeometry.Topology.PiecewiseLinear.CoveringOrientation
+public import DifferentialGeometry.Topology.PiecewiseLinear.WalkArcPath
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonNeighborhoodOrientation
 public import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
 

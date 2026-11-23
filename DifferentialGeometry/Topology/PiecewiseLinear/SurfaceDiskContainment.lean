@@ -5,7 +5,8 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.SphereCircleCapSplit
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskCapRemoval
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSphereTopology
 
 @[expose] public section
 

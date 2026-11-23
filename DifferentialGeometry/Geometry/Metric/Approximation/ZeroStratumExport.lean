@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Comparison.OutwardPrefixCalibration
+public import DifferentialGeometry.Geometry.Comparison.AnnularStrainers
 public import DifferentialGeometry.Geometry.Metric.Approximation.SelectedModelOneEnd
 
 @[expose] public section

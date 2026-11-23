@@ -13,8 +13,11 @@ public import Mathlib.Topology.MetricSpace.HausdorffDimension
 public import DifferentialGeometry.Topology.PiecewiseLinear.AdmissibleVertexMapVocabulary
 public import DifferentialGeometry.Topology.PiecewiseLinear.ArrangementGeneralPosition
 public import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
-public import DifferentialGeometry.Topology.PiecewiseLinear.GenericDoublePointSheets
-public import DifferentialGeometry.Topology.PiecewiseLinear.WallChartLocalPicture
+public import DifferentialGeometry.Topology.PiecewiseLinear.FreeGermVocabulary
+public import DifferentialGeometry.Topology.PiecewiseLinear.GluedDoublePointFaces
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSingularLocalTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.WallChartTransition
+public import DifferentialGeometry.Topology.PiecewiseLinear.WallSystemCellTopology
 
 @[expose] public section
 

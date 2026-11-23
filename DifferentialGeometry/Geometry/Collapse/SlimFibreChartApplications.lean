@@ -1,9 +1,0 @@
-module
-
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreTypeSequence
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChartApplications
-public import DifferentialGeometry.Geometry.Collapse.SlimFibreChart
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
-public import DifferentialGeometry.Geometry.Collapse.SlimFibreChartCore
-
-@[expose] public section

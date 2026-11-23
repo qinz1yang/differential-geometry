@@ -3,7 +3,8 @@ module
 public import DifferentialGeometry.Topology.Manifold.Diffeomorph
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
 public import DifferentialGeometry.Topology.Attachment.BoundaryGluingUniverseLift
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CircleFibrationUniverseLift
+public import DifferentialGeometry.Topology.ThreeManifold.CompactCarrier.UniverseLift
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Piece
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section

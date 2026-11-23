@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Thurston.Models.HyperbolicProduct
+public import DifferentialGeometry.Geometry.Thurston.Models
+public import DifferentialGeometry.Geometry.Thurston.Models.CoordinateMetrics
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentExhaust
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentPairs
 

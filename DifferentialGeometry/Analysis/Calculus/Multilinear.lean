@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.FDeriv.Analytic
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Calculus.Deriv.Prod
-public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Basis
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
 public import Mathlib.Analysis.Calculus.Deriv.Add
 
 @[expose] public section

@@ -1,8 +1,0 @@
-module
-
-public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellPullback
-public import DifferentialGeometry.Topology.PiecewiseLinear.EssentialCircleOrderTransport
-public import DifferentialGeometry.Topology.PiecewiseLinear.OrderedAnnularBands
-public import DifferentialGeometry.Topology.PiecewiseLinear.PLAnnulusTopology
-
-@[expose] public section

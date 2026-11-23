@@ -5,7 +5,9 @@ Authors: Bennett Chow
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCapSource
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskBoundaryCollar
+public import DifferentialGeometry.Topology.Compactness.UniformTube
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremLocalModels
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercedBallHeightMove
 public import DifferentialGeometry.Topology.PiecewiseLinear.SupportedPLPieceConjugate
 

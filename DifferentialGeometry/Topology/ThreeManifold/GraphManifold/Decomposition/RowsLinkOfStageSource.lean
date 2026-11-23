@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RowsDecompositionLink
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageGeometry
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCutGeometry
 public import DifferentialGeometry.Topology.Fiber.Preimage
 public import DifferentialGeometry.Topology.RelativeInterior
 

@@ -3,7 +3,8 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.EventData.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.RawSurgery
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialStatePort
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceConstants
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.HistoryEventControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgerySupplies
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedTermCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedCoreCeilings

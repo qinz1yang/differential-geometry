@@ -4,7 +4,10 @@ public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OppositeInvarianceObstruction
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereCapFillingIsometry
 public import DifferentialGeometry.Topology.ThreeManifold.CutCapReconstruction
-public import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormTrivial
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Topology.ThreeManifold.StandardFactors
+public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere
+public import DifferentialGeometry.Topology.ThreeManifold.StandardFactors.Examples
 public import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSumFreeProduct
 import all DifferentialGeometry.Topology.ThreeManifold.StandardFactors
 

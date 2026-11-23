@@ -1,7 +1,11 @@
 module
 
 public import DifferentialGeometry.Geometry.Thurston.Models.ConeModelSolidTorus
-public import DifferentialGeometry.Topology.ThreeManifold.ScrewQuotient
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import DifferentialGeometry.Geometry.Thurston.Models.ConeModel
+public import DifferentialGeometry.Topology.LoopSpace.RadialLoopExtension
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import DifferentialGeometry.Topology.ThreeManifold.SolidTorus.MonodromyQuotient
 public import DifferentialGeometry.Topology.Algebra.Group.Bezout
 public import Mathlib.Tactic
 

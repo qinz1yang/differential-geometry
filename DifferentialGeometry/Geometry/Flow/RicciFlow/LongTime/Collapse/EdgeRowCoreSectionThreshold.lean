@@ -1,6 +1,16 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.EdgeRowCoreSection
+public import DifferentialGeometry.Geometry.Metric.Splitting.LineVelocity
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.CoarseBorderDirectionTransfer
+public import DifferentialGeometry.Geometry.Metric.Approximation.HeightConvergence
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreGraphApplications
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalDerivativeBridgeApplications
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.VerticalDirectionLimit
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
+public import DifferentialGeometry.Topology.UniformSpace.Periodic
+public import DifferentialGeometry.Geometry.Collapse.EdgeRowEstimates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.EdgeRowThreshold
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts

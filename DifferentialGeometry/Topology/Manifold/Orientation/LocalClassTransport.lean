@@ -1,7 +1,8 @@
 module
 
 public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-public import DifferentialGeometry.Topology.ThreeManifold.LocalClassRealizationTransport
+public import DifferentialGeometry.Topology.ThreeManifold.LocalClassRealizationLocality
+public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassMinimalHypotheses
 public import DifferentialGeometry.Topology.Manifold.IsotopyOrientation
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup

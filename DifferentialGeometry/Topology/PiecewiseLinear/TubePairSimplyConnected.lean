@@ -6,7 +6,10 @@ Authors: DifferentialGeometry contributors
 module
 
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-public import DifferentialGeometry.Topology.PiecewiseLinear.BallInteriorContractible
+public import Mathlib.Analysis.Convex.Contractible
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallInterior
+public import DifferentialGeometry.Topology.PiecewiseLinear.FrontierBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.TubePairInterior
 
 @[expose] public section

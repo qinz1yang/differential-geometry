@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.TensorField.Alternating.BundleMaps
-public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Section
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
 
 @[expose] public section
 

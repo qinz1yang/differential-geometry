@@ -8,7 +8,13 @@ module
 public import Mathlib.Geometry.Euclidean.Inversion.Basic
 public import Mathlib.Topology.Compactness.LocallyFinite
 public import Mathlib.Topology.LocalAtTarget
-public import DifferentialGeometry.Topology.PiecewiseLinear.GeneratedSubcomplex
+public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+public import Mathlib.Combinatorics.Enumerative.DoubleCounting
+public import Mathlib.Geometry.Manifold.HasGroupoid
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSubcomplexTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteSplittingDisks
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLManifoldTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexBallStar

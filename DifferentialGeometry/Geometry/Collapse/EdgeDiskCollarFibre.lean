@@ -1,9 +1,0 @@
-module
-
-public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarApplications
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyApplications
-public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithEdgeDisk
-
-public import DifferentialGeometry.Geometry.Collapse.EdgeCollarGeometry
-
-@[expose] public section

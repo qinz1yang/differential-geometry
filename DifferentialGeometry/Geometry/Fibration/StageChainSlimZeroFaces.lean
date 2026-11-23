@@ -5,7 +5,9 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.Comp
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Sign
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.Comp
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
-public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithCircleAndZeroModel
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyEdge
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCircleCore
 public import DifferentialGeometry.Geometry.Fibration.BaseImages
 public import DifferentialGeometry.Geometry.Fibration.CircleSlimRatioSets
 public import DifferentialGeometry.Geometry.Fibration.GlobalBlockMap

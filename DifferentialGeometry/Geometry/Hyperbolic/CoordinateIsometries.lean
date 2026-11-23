@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Complex.UpperHalfPlane.Manifold
 public import Mathlib.Analysis.Complex.UpperHalfPlane.FixedPoints
 public import Mathlib.Analysis.CStarAlgebra.Classes
 public import Mathlib.Data.Int.Star
-public import DifferentialGeometry.Geometry.Thurston.Models.HyperbolicProduct
+public import DifferentialGeometry.Geometry.Thurston.Models
 public import DifferentialGeometry.Geometry.Thurston.Models.CoordinateMetrics
 
 @[expose] public section

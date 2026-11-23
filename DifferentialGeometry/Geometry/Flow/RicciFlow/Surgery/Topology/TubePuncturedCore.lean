@@ -1,6 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PuncturedCoreComponent
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCoreRetraction
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.TubeSystemCoreRetraction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CoreTopology
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PuncturedCoreCutSystems
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.TubeSystemDeformationRetract
 public import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSimplyConnected

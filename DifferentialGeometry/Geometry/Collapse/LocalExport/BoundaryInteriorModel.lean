@@ -2,7 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Boundary.InteriorCompletion
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.FirstScaleInterior
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorBudget
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorCut
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryHeightBudget
 public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.UniformMetricModel
 public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankLocality
 public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale

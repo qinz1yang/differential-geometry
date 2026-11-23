@@ -8,7 +8,8 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.FiniteGluing
 public import DifferentialGeometry.Topology.PiecewiseLinear.MobiusManifold
 public import DifferentialGeometry.Topology.PiecewiseLinear.MobiusSquare
-public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexAffine
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexGeometry
 
 @[expose] public section
 

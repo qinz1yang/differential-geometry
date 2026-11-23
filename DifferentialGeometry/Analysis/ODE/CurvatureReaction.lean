@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.MeanValue
 public import DifferentialGeometry.Analysis.Calculus.Trace
 public import DifferentialGeometry.Analysis.InnerProductSpace.Trace
 public import DifferentialGeometry.Analysis.ODE.InvariantSet.Basic
-public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionAlgebra
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorSpectrum
 
 @[expose] public section
 

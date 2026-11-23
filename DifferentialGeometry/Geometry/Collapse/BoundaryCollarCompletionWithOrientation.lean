@@ -1,9 +1,0 @@
-module
-
-public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelChartFamily
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspPhysical
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspRequest
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFamilyCentreClosure
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCollarCompletionCore
-
-@[expose] public section

@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.ComparisonGluing
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FlowConvergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.ComparisonOnWindows
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.AncientConvergenceSubsequence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ScalarPositive
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Locality
 public import DifferentialGeometry.Topology.Sequences.DiagonalSubsequence

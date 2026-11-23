@@ -1,7 +1,0 @@
-module
-
-public import DifferentialGeometry.Topology.ThreeManifold.CutCapIncidenceCycleRank
-public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardSumClosure
-public import DifferentialGeometry.Topology.ThreeManifold.CutCapNormalization
-
-@[expose] public section

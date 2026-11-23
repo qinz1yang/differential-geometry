@@ -1,7 +1,9 @@
 module
 
 public import DifferentialGeometry.Geometry.Fibration.EdgeCollarCircleApplications
-public import DifferentialGeometry.Geometry.Collapse.UnitStaticRegister
+public import DifferentialGeometry.Geometry.Collapse.BoundaryStaticRegister
+public import DifferentialGeometry.Geometry.Collapse.ClosedCollapseRegisterExamples
+public import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterCore
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyParameterRefinement
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterPartialRowsStrategy
 

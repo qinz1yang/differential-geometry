@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Slope
 public import Mathlib.Topology.Connected.LocallyConnected
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Metric.InverseGram
 public import DifferentialGeometry.Analysis.Multilinear.Alternating.Defs
-public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Basis
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
 public import Mathlib.Algebra.Order.Field.Pi
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff

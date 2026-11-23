@@ -33,7 +33,9 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CombinatorialZero
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphGluing
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLPath
 public import DifferentialGeometry.Topology.PiecewiseLinear.Product
-public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarDiskBoundary
+public import Mathlib.Topology.MetricSpace.Contracting
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.Prism
 
 @[expose] public section

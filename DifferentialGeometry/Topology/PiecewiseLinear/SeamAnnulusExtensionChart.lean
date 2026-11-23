@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskBoundaryCollar
-public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedAnnulusRecognition
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularBandUniqueness
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLAnnulusTopology
 public import DifferentialGeometry.Topology.Compactness.Tube
 
 @[expose] public section

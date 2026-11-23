@@ -1,7 +1,18 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelEmbeddingThreshold
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelEmbedding
+public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingFactorCompactness
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceFactor
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimProductModel
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.LConsMergeNoncompact
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
+public import DifferentialGeometry.Geometry.Metric.Splitting.CompactCylinder
+public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelProjectionGeometry
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphere
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.SphereRechart
 import all DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphere

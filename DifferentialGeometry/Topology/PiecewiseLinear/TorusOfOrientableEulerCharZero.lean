@@ -11,7 +11,11 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLBoundaryBallTopolo
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeBaseFlat
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalProduct
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceAnnulusComplement
-public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceBoundaryCapping
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallReplacement
+public import DifferentialGeometry.Topology.PiecewiseLinear.ComplexUnion
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryGluing
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldDisjointUnion
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSurfaceTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSphereRecognition
 
 @[expose] public section

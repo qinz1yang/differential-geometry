@@ -5,7 +5,8 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingBallSeam
+public import DifferentialGeometry.Topology.PiecewiseLinear.BigonBoundaryCrossing
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCrossingTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDiskLocalization
 
 @[expose] public section

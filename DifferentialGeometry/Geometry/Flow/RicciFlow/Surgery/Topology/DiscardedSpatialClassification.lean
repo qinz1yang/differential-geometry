@@ -1,11 +1,15 @@
 module
 
 public import Batteries.Tactic.OpenPrivate
-public import DifferentialGeometry.Topology.ThreeManifold.SphereFilling
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.BallSource
+public import DifferentialGeometry.Topology.ThreeManifold.CapCoreAbsorption
+public import DifferentialGeometry.Topology.ThreeManifold.ProjectiveCapSphereFilling
+public import DifferentialGeometry.Topology.ThreeManifold.SphereInsideBall
+public import DifferentialGeometry.Topology.ThreeManifold.CapFrontier
 public import DifferentialGeometry.Topology.ThreeManifold.CylindricalCoreCapping
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingSpatialNeck
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StoppedCapCuttingSide
-public import DifferentialGeometry.Topology.ThreeManifold.CoreComponentBoundary
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapIncidence
 public import DifferentialGeometry.Topology.ThreeManifold.CutCapUncutCappingRealization
 public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import Mathlib.Topology.OpenPartialHomeomorph.Composition

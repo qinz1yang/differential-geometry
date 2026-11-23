@@ -1,12 +1,25 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapSlabCapture
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckRegionBall
+public import DifferentialGeometry.Geometry.Metric.Distance.Boundary
+public import DifferentialGeometry.Geometry.Neck.SpatialCylindricalChart
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapReset
 public import DifferentialGeometry.Geometry.Neck.SpatialCapConnectedInterior
 public import DifferentialGeometry.Geometry.Neck.SpatialCapFrontier
 public import DifferentialGeometry.Geometry.Neck.SpatialLevelEmbedding
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.CapFilling
-public import DifferentialGeometry.Topology.ThreeManifold.FiniteSphereFrontier
-public import DifferentialGeometry.Topology.ThreeManifold.SphereFilling
+public import Mathlib.Topology.Basic
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Logic.Function.Basic
+public import Mathlib.Order.SetNotation
+public import Mathlib.Data.Set.Lattice.Disjoint
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Order.Filter.Basic
+public import DifferentialGeometry.Topology.ThreeManifold.CapFrontier
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.BallSource
+public import DifferentialGeometry.Topology.ThreeManifold.CapCoreAbsorption
+public import DifferentialGeometry.Topology.ThreeManifold.ProjectiveCapSphereFilling
+public import DifferentialGeometry.Topology.ThreeManifold.SphereInsideBall
 
 public section
 

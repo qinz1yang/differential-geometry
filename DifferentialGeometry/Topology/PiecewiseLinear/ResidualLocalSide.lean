@@ -5,7 +5,12 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellChartLocalSide
+public import DifferentialGeometry.Topology.BicollarLocalSide
+public import DifferentialGeometry.Topology.PiecewiseLinear.BicollarEmbedding
+public import DifferentialGeometry.Topology.PiecewiseLinear.ChartImagePLCell
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnClosure
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellBoundaryLocal
 public import DifferentialGeometry.Topology.PiecewiseLinear.IncidentEdges
 public import DifferentialGeometry.Topology.PiecewiseLinear.TetraCarriers
 

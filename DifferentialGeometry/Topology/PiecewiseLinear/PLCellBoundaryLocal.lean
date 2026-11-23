@@ -7,9 +7,15 @@ public import DifferentialGeometry.Topology.BicollarLocalSide
 public import DifferentialGeometry.Topology.PiecewiseLinear.BicollarEmbedding
 public import DifferentialGeometry.Topology.PiecewiseLinear.ChartImagePLCell
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnClosure
-public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundarySphere
+public import DifferentialGeometry.Topology.PiecewiseLinear.ControlledInwardPush
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOn
+public import DifferentialGeometry.Topology.PiecewiseLinear.PieceTransition
+public import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPieceInTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallUnionFrontier
-public import DifferentialGeometry.Topology.PiecewiseLinear.BallUnionMeetingDisk
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsAnnularSplitBall
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallTopology
 public import Mathlib.Analysis.Convex.Caratheodory
 public import Mathlib.CategoryTheory.Groupoid.Subgroupoid
 public import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
@@ -18,7 +24,8 @@ public import Mathlib.LinearAlgebra.CrossProduct
 public import Mathlib.Tactic
 public import Mathlib.Topology.MetricSpace.HausdorffDimension
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcSplit
-public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskPrism
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsIsPLBallSupersetOfExteriorCompression
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.LoopTheoremDiskTopology
 
 @[expose] public section
 

@@ -5,7 +5,8 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualSplitSeparation
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualOuterSeparation
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualStructure
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactOuterCarrier
 
 @[expose] public section

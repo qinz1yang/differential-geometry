@@ -1,8 +1,0 @@
-module
-
-public import Mathlib.Geometry.Manifold.LocalDiffeomorph
-public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphCompactTarget
-public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.ModelCoreTransfer
-
-@[expose] public section

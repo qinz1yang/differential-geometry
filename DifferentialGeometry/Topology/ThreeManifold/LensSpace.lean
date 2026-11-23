@@ -5,7 +5,10 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
 public import DifferentialGeometry.Topology.Manifold.LensSpaceAction
 public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
 public import DifferentialGeometry.Geometry.Curvature.Metric.PoincareStandardGeometricFrontier
-public import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormTrivial
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Topology.ThreeManifold.StandardFactors
+public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere
+public import DifferentialGeometry.Topology.ThreeManifold.StandardFactors.Examples
 
 @[expose] public section
 

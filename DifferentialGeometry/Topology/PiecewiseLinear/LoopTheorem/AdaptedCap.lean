@@ -15,9 +15,12 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLArcTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
 public import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCapCollar
-public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCapPrism
+public import DifferentialGeometry.Topology.PiecewiseLinear.PieceMap
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitPrismChart
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremLocalModels
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCapSide
-public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCapSource
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskBoundaryCollar
+public import DifferentialGeometry.Topology.Compactness.UniformTube
 public import DifferentialGeometry.Topology.PiecewiseLinear.Product
 
 @[expose] public section

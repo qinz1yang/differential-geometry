@@ -1,7 +1,9 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingBallContainment
-public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingCurvature
+public import DifferentialGeometry.Geometry.Curvature.ConstantSectional
+public import DifferentialGeometry.Geometry.Curvature.NegativeSectionalStability
+public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingRegularity
 public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingFiniteJet
 public import DifferentialGeometry.Geometry.Collapse.CuspNaturality
 public import DifferentialGeometry.Geometry.Curvature.Bounds.MetricPerturbation

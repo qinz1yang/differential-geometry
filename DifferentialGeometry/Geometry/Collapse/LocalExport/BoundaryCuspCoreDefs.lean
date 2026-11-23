@@ -1,7 +1,9 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedOriginalMap
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.TorusCollar
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.CollarSupportGeometry
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.FoundationBoundaryCollarBlock
 
 @[expose] public section

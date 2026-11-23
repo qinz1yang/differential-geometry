@@ -1,8 +1,0 @@
-module
-
-public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphInterior
-public import DifferentialGeometry.Geometry.Metric.BallComparison
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointDistanceCoreApplications
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CoreTypeConclusions
-
-@[expose] public section

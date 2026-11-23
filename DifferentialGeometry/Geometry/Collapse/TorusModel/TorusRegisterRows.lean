@@ -1,7 +1,14 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.Metric
-public import DifferentialGeometry.Geometry.Collapse.TorusModel.ChainCentreRecords
+public import DifferentialGeometry.Geometry.Fibration.StageClouds
+public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusStageRecords
+public import DifferentialGeometry.Geometry.Fibration.StageChain
+public import DifferentialGeometry.Geometry.Fibration.StageChainBases
+public import DifferentialGeometry.Geometry.Fibration.StageChainMarkerPlateaus
+public import DifferentialGeometry.Geometry.Fibration.StageChainCircleCharts
+public import DifferentialGeometry.Geometry.Fibration.StageChainWithAdjustmentBound
+public import DifferentialGeometry.Geometry.Fibration.SmoothCutoffTubes
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusRegularChartFamily
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRegisterBound
 public import DifferentialGeometry.Geometry.Fibration.StageChainRealization

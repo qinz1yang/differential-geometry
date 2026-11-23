@@ -1,7 +1,10 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TransverseGeometry
-public import DifferentialGeometry.Topology.ThreeManifold.TransverseCrossing
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import Mathlib.Data.ZMod.Basic
+public import DifferentialGeometry.Topology.SphereSeparation.TwoSidedSeparation
+public import DifferentialGeometry.Topology.ThreeManifold.LocalSeparation
 
 @[expose] public section
 

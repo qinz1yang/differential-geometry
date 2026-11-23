@@ -7,7 +7,10 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.ArcSubinterval
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleDiskSubarc
-public import DifferentialGeometry.Topology.PiecewiseLinear.FourArcSphere
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcs
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleIntersection
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscutExtension
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphereDisk
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskCircleStep
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceDiskSeparation
 

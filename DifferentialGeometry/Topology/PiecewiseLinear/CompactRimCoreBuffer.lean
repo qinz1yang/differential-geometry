@@ -27,7 +27,10 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedPrismChain
 public import DifferentialGeometry.Topology.PiecewiseLinear.Prism
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskExtension
 public import DifferentialGeometry.Topology.PiecewiseLinear.StandardBoxBridge
-public import DifferentialGeometry.Topology.PiecewiseLinear.StandardTriangleCoordinates
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
+public import DifferentialGeometry.Topology.PiecewiseLinear.StdSimplexCone
+public import Mathlib.RingTheory.Finiteness.Prod
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSimplexTopology
 public import Mathlib.Topology.MetricSpace.Thickening
 
 @[expose] public section

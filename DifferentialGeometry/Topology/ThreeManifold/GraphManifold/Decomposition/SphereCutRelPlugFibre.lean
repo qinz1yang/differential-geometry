@@ -4,7 +4,8 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelPlugData
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugConnected
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugMarkedRestoration
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.PlugComponentCapCollarGerm
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.PlugSideCapping
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.PlugFactorRestoration
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section

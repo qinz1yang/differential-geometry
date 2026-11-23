@@ -2,7 +2,9 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import Mathlib.Geometry.Manifold.Instances.Sphere
-public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.AdjustedScale
+public import Mathlib.Analysis.Calculus.FDeriv.Mul
+public import Mathlib.Analysis.Calculus.FDeriv.Add
+public import Mathlib.Analysis.Calculus.FDeriv.Const
 public import DifferentialGeometry.Analysis.Calculus.WeightedBlendBounds
 public import DifferentialGeometry.Topology.Maps.CompactRelativeRemoval
 public import DifferentialGeometry.Analysis.LinearAlgebra.RankTwoSurjective

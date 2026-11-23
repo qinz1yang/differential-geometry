@@ -2,7 +2,9 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.LocalLinePolyhedron
 public import DifferentialGeometry.Topology.PiecewiseLinear.ChartImagePLCell
-public import DifferentialGeometry.Topology.PiecewiseLinear.PLModelCellRestriction
+public import DifferentialGeometry.Topology.PiecewiseLinear.LabelledCell
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOn
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCompactModelEmbedding
 
 @[expose] public section
 

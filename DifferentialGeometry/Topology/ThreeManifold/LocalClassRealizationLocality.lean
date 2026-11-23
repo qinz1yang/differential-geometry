@@ -1,7 +1,10 @@
 module
 
 public import DifferentialGeometry.Topology.Homology.Punctures.FundamentalClassRealizationCriterion
-public import DifferentialGeometry.Topology.ThreeManifold.OrientationDegree
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.AlgebraicTopology.SimplicialSet.TopAdj
+public import DifferentialGeometry.Topology.ThreeManifold.Homology
+public import DifferentialGeometry.Topology.ThreeManifold.Homology.LocalOrientationDegree
 public import DifferentialGeometry.Topology.Homology.LocalizationTransport
 
 @[expose] public section

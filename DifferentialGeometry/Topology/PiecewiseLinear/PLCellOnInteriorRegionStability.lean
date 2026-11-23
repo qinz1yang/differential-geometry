@@ -6,7 +6,8 @@ Authors: Bennett Chow
 module
 
 public import Mathlib.Topology.MetricSpace.Thickening
-public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnStability
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellBoundaryLocal
 
 @[expose] public section
 

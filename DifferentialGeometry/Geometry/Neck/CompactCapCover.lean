@@ -11,7 +11,11 @@ public import DifferentialGeometry.Geometry.Neck.SpatialRegionBall
 public import DifferentialGeometry.Topology.Connected.Frontier
 public import DifferentialGeometry.Topology.GraphBand
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.CapFilling
-public import DifferentialGeometry.Topology.ThreeManifold.SphereFilling
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.BallSource
+public import DifferentialGeometry.Topology.ThreeManifold.CapCoreAbsorption
+public import DifferentialGeometry.Topology.ThreeManifold.ProjectiveCapSphereFilling
+public import DifferentialGeometry.Topology.ThreeManifold.SphereInsideBall
+public import DifferentialGeometry.Topology.ThreeManifold.CapFrontier
 
 @[expose] public section
 

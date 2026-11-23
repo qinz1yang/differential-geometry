@@ -1,8 +1,0 @@
-module
-
-public import DifferentialGeometry.Topology.Algebra.Module.RankInvariant
-public import DifferentialGeometry.Topology.ThreeManifold.CutCapFrontierCanonicalReduction
-public import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSumAbelianization
-public import DifferentialGeometry.Topology.ThreeManifold.CutCapSpanning
-
-@[expose] public section

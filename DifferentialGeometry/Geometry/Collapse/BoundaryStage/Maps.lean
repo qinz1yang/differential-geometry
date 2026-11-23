@@ -1,7 +1,12 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Indices
-public import DifferentialGeometry.Geometry.Collapse.Boundary.HeightAlignment
+public import DifferentialGeometry.Geometry.Collapse.Boundary.Charts
+public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelForget
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarAlternative
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightEdge
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspRequest
+public import DifferentialGeometry.Geometry.Collapse.Boundary.BoundaryDataGeometry
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedOriginalMap
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedWeakEdge
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedInteriorKernels

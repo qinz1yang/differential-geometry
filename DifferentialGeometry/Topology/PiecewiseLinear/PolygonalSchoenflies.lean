@@ -5,7 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryExtension
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBoundaryImage
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryInvariance
 public import DifferentialGeometry.Topology.PiecewiseLinear.Combinatorial
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphTopology

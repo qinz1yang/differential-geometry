@@ -1,6 +1,9 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.SublevelCore.JointWitnessConeRadial
+public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianConeScale
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.AnnularCutoffComp
+public import Mathlib.Order.CompletePartialOrder
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.ModelCoreTransfer
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 public import Mathlib.Analysis.Calculus.ImplicitContDiff

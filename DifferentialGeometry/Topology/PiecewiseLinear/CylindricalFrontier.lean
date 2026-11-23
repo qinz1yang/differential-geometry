@@ -16,7 +16,9 @@ public import Mathlib.CategoryTheory.Limits.Types.Pushouts
 public import Mathlib.Topology.MetricSpace.Contracting
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCircle
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalMonodromy
-public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalSurface
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryGluing
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderCut
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSubcomplexComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexChart
 

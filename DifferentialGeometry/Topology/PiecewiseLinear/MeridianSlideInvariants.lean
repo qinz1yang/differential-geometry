@@ -28,11 +28,13 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BigonChartTransport
 public import DifferentialGeometry.Topology.PiecewiseLinear.BigonNeighborhoodTrace
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderEndMap
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalFrontier
-public import DifferentialGeometry.Topology.PiecewiseLinear.IntervalMonodromy
+public import DifferentialGeometry.Topology.PiecewiseLinear.MobiusEmbedding
+public import DifferentialGeometry.Topology.PiecewiseLinear.LateralBandReversal
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskArcSide
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorph
 public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarCrosscuts
-public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceBigonSlide
+public import DifferentialGeometry.Topology.PiecewiseLinear.CirclePair
+public import DifferentialGeometry.Topology.PiecewiseLinear.Prism
 
 @[expose] public section
 

@@ -1,9 +1,0 @@
-module
-
-public import Mathlib.CategoryTheory.Groupoid.Subgroupoid
-public import Mathlib.GroupTheory.PushoutI
-public import DifferentialGeometry.Topology.PiecewiseLinear.CollaredFillingCylinderSquare
-public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCornerCollarExteriorModel
-public import DifferentialGeometry.Topology.PiecewiseLinear.SynchronizedFillingCollars
-
-@[expose] public section

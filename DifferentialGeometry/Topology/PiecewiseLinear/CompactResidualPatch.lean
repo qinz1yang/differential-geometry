@@ -5,7 +5,9 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcCycle
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskCapRemoval
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSphereTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactResidualForeign
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactTetraBall
 

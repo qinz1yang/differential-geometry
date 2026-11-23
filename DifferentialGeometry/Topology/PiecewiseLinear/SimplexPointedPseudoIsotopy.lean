@@ -8,7 +8,10 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConvexPrismBoundaryExtension
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskPseudoIsotopy
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightTriangleStability
-public import DifferentialGeometry.Topology.PiecewiseLinear.StandardTriangleCoordinates
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
+public import DifferentialGeometry.Topology.PiecewiseLinear.StdSimplexCone
+public import Mathlib.RingTheory.Finiteness.Prod
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSimplexTopology
 
 @[expose] public section
 

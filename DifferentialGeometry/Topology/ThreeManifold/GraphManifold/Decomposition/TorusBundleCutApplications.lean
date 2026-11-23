@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TorusBundleCut
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SelfSeamCutDataApplications
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CutSystem
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DecompositionApplications
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Analysis.Normed.Group.Constructions

@@ -1,7 +1,10 @@
 module
 
 public import DifferentialGeometry.Topology.Homology.LowDegreeHurewiczNormalization
-public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleHomology
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereTopHomology
+public import DifferentialGeometry.Topology.ThreeManifold.StandardFactors
+public import DifferentialGeometry.Topology.Homology.Product
+public import DifferentialGeometry.Topology.ThreeManifold.StandardFactors.Examples
 public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift
 
 @[expose] public section

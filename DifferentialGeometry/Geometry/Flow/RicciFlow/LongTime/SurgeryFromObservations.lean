@@ -6,7 +6,10 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryCanon
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncollapseProfile
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RadiusAntitone
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecentCutoffSupply
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffAccuracyGluingPort
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.CutoffRecordConcatenation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordAccuracy
+public import DifferentialGeometry.Analysis.Calculus.PrefixCompatibility
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordGeometry
 
 @[expose] public section
 

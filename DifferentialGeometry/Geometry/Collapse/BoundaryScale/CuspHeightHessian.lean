@@ -1,7 +1,15 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspHeightDifferential
-public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspHeightSecondOrder
+public import Mathlib.Analysis.Calculus.Deriv.Abs
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Geometry.Manifold.WhitneyEmbedding
+public import Mathlib.LinearAlgebra.QuadraticForm.Real
+public import Mathlib.LinearAlgebra.QuadraticForm.Signature
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryInverse
+public import DifferentialGeometry.Topology.Manifold.Diffeomorph.InvFunOnSmoothTwo
+public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingRegularity
 public import DifferentialGeometry.Analysis.LinearAlgebra.Rank
 public import DifferentialGeometry.Analysis.Calculus.Taylor.JetProd
 public import DifferentialGeometry.Geometry.Metric.Pullback.ChartJet

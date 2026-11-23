@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Kernel
-public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorNormalization
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorSpectrum
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricCongr
 public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Metric

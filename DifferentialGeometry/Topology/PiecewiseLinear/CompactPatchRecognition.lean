@@ -8,7 +8,8 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellSubgraph
 public import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellResidualTrace
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualCells
-public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexSubcomplex
+public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexComplementLink
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexGeometry
 
 @[expose] public section
 

@@ -2,7 +2,9 @@ module
 
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.BufferedEdgeCutoff
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.UniformAxisCutoff
-public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithCircleAndZeroModel
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyEdge
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCircleCore
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall.Defs
 public import DifferentialGeometry.Geometry.Fibration.GlobalBlockMap

@@ -1,6 +1,16 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightGeometry
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspHeightDifferential
+public import DifferentialGeometry.Geometry.Connection.Hessian.ChartEstimate
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.RelativeEuclidean
+public import DifferentialGeometry.Topology.Compactness.EventualLocality
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Extension
+public import DifferentialGeometry.Analysis.Calculus.Approximation.SmoothC2
+public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingOpenImage
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightGeometryCore
+public import DifferentialGeometry.Analysis.Normed.LinearMap.Bounds
+public import DifferentialGeometry.Geometry.Connection.Hessian
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedOriginalMap
 
 @[expose] public section

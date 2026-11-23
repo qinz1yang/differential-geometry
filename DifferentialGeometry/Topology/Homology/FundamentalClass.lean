@@ -5,7 +5,13 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryHomology
 public import DifferentialGeometry.Topology.Homology.LocalOrientationClassGeneratorCriterion
 public import DifferentialGeometry.Topology.ThreeManifold.Homology
 public import Mathlib.Tactic
-import all DifferentialGeometry.Topology.PiecewiseLinear.OrderedChainCoordinates
+import all Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+import all Mathlib.Algebra.Category.ModuleCat.Colimits
+import all Mathlib.Algebra.Category.ModuleCat.Products
+import all Mathlib.AlgebraicTopology.SimplicialSet.Homology.Nondegenerate
+import all DifferentialGeometry.Topology.Homology.SimplicialChain
+import all DifferentialGeometry.Topology.SimplicialComplex.OrderedSimplicialSet
+import all DifferentialGeometry.Topology.PiecewiseLinear.PLSimplicialHomologyTopology
 
 @[expose] public section
 

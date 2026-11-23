@@ -8,7 +8,8 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CellEquivalence
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLPath
 public import DifferentialGeometry.Topology.PiecewiseLinear.Product
-public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexCoordinates
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexGeometry
 public import DifferentialGeometry.Topology.Simplex.Coordinates
 public import Mathlib.Analysis.Convex.StdSimplex
 public import Mathlib.LinearAlgebra.Pi

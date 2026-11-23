@@ -5,7 +5,9 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.FourDiskPocket
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactTetraCircle
+public import DifferentialGeometry.Topology.PiecewiseLinear.TwoBallPocket
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskExtensionTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.ClawHoles
 public import DifferentialGeometry.Topology.PiecewiseLinear.TetraFaceRuns
 

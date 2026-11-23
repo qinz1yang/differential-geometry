@@ -1,8 +1,0 @@
-module
-
-public import DifferentialGeometry.Geometry.Collapse.SlimChartAlignment
-public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithSlimApproximationAndZeroShellSplitting
-public import DifferentialGeometry.Geometry.Fibration.ZeroRawAlignment
-public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureGeometry
-
-@[expose] public section

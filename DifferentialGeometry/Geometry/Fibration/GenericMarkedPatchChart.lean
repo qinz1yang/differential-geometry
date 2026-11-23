@@ -3,7 +3,10 @@ module
 public import DifferentialGeometry.Analysis.Calculus.ImplicitFunction
 public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalSections
 public import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinateOrthogonalGraph
-public import DifferentialGeometry.Geometry.Collapse.OneSheetBudget
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Basic.Real.Basic
+public import DifferentialGeometry.Geometry.Collapse.Parameters
 public import DifferentialGeometry.Topology.FixedPoint.NearIdentityHitsCenter
 public import DifferentialGeometry.Topology.Maps.BijOn
 public import DifferentialGeometry.Topology.Maps.Injective

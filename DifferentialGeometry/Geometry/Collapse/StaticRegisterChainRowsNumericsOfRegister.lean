@@ -1,7 +1,15 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.CutChoiceErrorBound
-public import DifferentialGeometry.Geometry.Collapse.ClosedGeometricExportsOfRows
+public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.UniformAxisCutoff
+public import DifferentialGeometry.Analysis.Calculus.Resolvent
+public import DifferentialGeometry.Geometry.Collapse.ClosedStaticRegisterConstruction
+public import DifferentialGeometry.Topology.Order.Interval
+public import DifferentialGeometry.Topology.Manifold.OneManifold.AdaptedChart
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Pieces
+public import DifferentialGeometry.Topology.UniformSpace.Periodic
+public import DifferentialGeometry.Geometry.Collapse.CutChoiceFacts
+public import DifferentialGeometry.Geometry.Collapse.EdgeStageGeometry
 
 @[expose] public section
 

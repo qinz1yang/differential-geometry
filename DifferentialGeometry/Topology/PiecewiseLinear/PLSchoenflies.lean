@@ -11,7 +11,8 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.Cone.Deletion
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplyEmbedded
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConvexCone
-public import DifferentialGeometry.Topology.PiecewiseLinear.RelativePush
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralSeparation
+public import DifferentialGeometry.Topology.PiecewiseLinear.PushProperty
 public import Mathlib.LinearAlgebra.Basis.VectorSpace
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
 public import DifferentialGeometry.Analysis.Convex.CompactFrontier

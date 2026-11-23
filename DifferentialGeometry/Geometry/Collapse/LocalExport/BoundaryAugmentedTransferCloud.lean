@@ -1,6 +1,9 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedCloudKernel
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedModelTable
+public import DifferentialGeometry.Geometry.Fibration.SlimCloud
+public import DifferentialGeometry.Geometry.Metric.Approximation.GraphCoverage
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedStageData
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransferNormal
 
 @[expose] public section

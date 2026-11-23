@@ -1,8 +1,0 @@
-module
-
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCutGeometry
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DecompositionFromBundles
-public import DifferentialGeometry.Topology.Compactness.Opens
-public import DifferentialGeometry.Topology.Manifold.Boundary.Interior
-
-@[expose] public section

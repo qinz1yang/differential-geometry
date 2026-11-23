@@ -6,7 +6,9 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactGraphApproximation
-public import DifferentialGeometry.Topology.PiecewiseLinear.SubdivisionEdgeEnds
+public import DifferentialGeometry.Topology.PiecewiseLinear.LinkSubdivision
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellComplexTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSubdivisionTopology
 
 @[expose] public section
 

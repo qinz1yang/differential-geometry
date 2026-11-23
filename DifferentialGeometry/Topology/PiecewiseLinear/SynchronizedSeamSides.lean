@@ -1,7 +1,0 @@
-module
-
-public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalLocalChart
-public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedCellSides
-public import DifferentialGeometry.Topology.PiecewiseLinear.SynchronizedFillingCollars
-
-@[expose] public section

@@ -1,8 +1,0 @@
-module
-
-public import DifferentialGeometry.Topology.PlanarJordan.PrimitiveCurveJordanCore
-public import DifferentialGeometry.Topology.LoopSpace.PrimitiveCurveJordanLink
-public import DifferentialGeometry.Topology.FundamentalGroup.PrimitiveCurveReduction
-public import DifferentialGeometry.Topology.ThreeManifold.LocalSeparation
-
-@[expose] public section

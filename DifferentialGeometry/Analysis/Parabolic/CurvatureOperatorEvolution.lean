@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.InjectiveDerivative
 public import DifferentialGeometry.Geometry.Connection.Laplacian.SelfAdjointRestriction
 public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.ExteriorPower
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorSmooth
-public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionAlgebra
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorSpectrum
 
 @[expose] public section
 

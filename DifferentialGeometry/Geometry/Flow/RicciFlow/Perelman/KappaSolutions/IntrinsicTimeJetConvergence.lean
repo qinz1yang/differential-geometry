@@ -1,7 +1,9 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.WithinTower
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniformTensorNorm
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniformTimeJetConvergence
+public import DifferentialGeometry.Geometry.Metric.Convergence.TensorNorm
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.UniformJets
 public import DifferentialGeometry.Geometry.Metric.CompactChartControl
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCrossConvergence
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts

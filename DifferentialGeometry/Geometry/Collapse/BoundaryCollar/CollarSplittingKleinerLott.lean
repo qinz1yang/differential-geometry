@@ -1,8 +1,0 @@
-module
-
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingContract
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollar
-public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottBallTransport
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingCore
-
-@[expose] public section

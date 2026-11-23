@@ -7,7 +7,8 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.CoveredHeightSubdivision
-public import DifferentialGeometry.Topology.PiecewiseLinear.LinkPair
+public import DifferentialGeometry.Topology.PiecewiseLinear.CirclePair
+public import DifferentialGeometry.Topology.PiecewiseLinear.LinkSection
 public import DifferentialGeometry.Topology.PiecewiseLinear.StarPair
 public import DifferentialGeometry.Topology.PiecewiseLinear.TransverseHeight
 

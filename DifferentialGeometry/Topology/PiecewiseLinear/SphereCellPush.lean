@@ -5,7 +5,8 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.RelativePush
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralSeparation
+public import DifferentialGeometry.Topology.PiecewiseLinear.PushProperty
 public import DifferentialGeometry.Topology.PiecewiseLinear.SchoenfliesInput
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskComplement
 

@@ -1,10 +1,13 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleJacobiFrame
-public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthCovariantPairing
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorChartMetric
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryJointJacobiFrame
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.VariationPairing
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCommonPoleFamily
-public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthPhaseContinuation
-public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthPhaseInitial
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseJacobiLinearFrame
+public import DifferentialGeometry.Geometry.Geodesic.Flow.Phase
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorAtlasMetric
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthRadialPairing
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalPoleContinuity
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseBirthDensity

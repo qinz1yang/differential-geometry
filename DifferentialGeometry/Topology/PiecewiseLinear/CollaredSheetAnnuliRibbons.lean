@@ -6,7 +6,8 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalAnnuli
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCancellation
 public import DifferentialGeometry.Topology.PiecewiseLinear.LateralAnnulusLevels
-public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskPrism
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsIsPLBallSupersetOfExteriorCompression
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.LoopTheoremDiskTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLAnnulusReversal
 
 @[expose] public section

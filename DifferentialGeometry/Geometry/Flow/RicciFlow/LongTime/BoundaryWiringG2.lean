@@ -3,7 +3,16 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundaryWiringT1
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InteriorScaleMain
 public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingBallContainment
-public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingCurvature
+public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingFiniteJet
+public import DifferentialGeometry.Geometry.Collapse.CuspNaturality
+public import DifferentialGeometry.Geometry.Curvature.ConstantSectional
+public import DifferentialGeometry.Geometry.Curvature.NegativeSectionalStability
+public import DifferentialGeometry.Geometry.Hyperbolic.CuspWarpedCurvature
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
+public import DifferentialGeometry.Geometry.Metric.Pullback.FiniteCovariantJets
+public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.CompactExtension
+public import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpace.Instances
+public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingRegularity
 
 @[expose] public section
 

@@ -1,7 +1,0 @@
-module
-
-public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainLinkValues
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RowsLinkRelations
-public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChain.CutCore
-
-@[expose] public section

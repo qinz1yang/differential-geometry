@@ -1,7 +1,10 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutFoldFactor
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutOrientApplications
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutOrientCharts
+public import DifferentialGeometry.Topology.Manifold.BallChartOrientation
+public import DifferentialGeometry.Topology.ThreeManifold.ClosedOrientedStage
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DecompositionApplications
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Fold
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 

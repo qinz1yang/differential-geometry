@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.Multilinear
-public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Fiber
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
 public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.TensorProduct
 
 @[expose] public section

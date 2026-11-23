@@ -1,9 +1,0 @@
-module
-
-public import DifferentialGeometry.Topology.Manifold.DiffeomorphOrientationDichotomy
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Opposite
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Transport
-import all Mathlib.Geometry.Manifold.LocalDiffeomorph
-public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Foundations
-
-@[expose] public section

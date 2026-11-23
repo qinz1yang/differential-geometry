@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionDriverResidualWithScalarCurvatureBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapResidualWithRefinedCeiling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThetaTail
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapResidual
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualWithTruncatedDerivative
 

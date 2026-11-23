@@ -1,6 +1,14 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SublevelTypes
+public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
+public import DifferentialGeometry.Geometry.Thurston.FlatPrime
+public import DifferentialGeometry.Geometry.Thurston.ProjectiveSumDihedral
+public import DifferentialGeometry.Geometry.Thurston.SphericalProductUniversalCover
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CompactnessData
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusRefibration
+public import DifferentialGeometry.Topology.VectorBundle.DiscCoreTransport
+public import DifferentialGeometry.Topology.Manifold.SmoothOrientationOpen
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SublevelTypesCore
 public import DifferentialGeometry.Topology.VectorBundle.DiscCoreEmbedding
 public import DifferentialGeometry.Topology.Manifold.MorseHalfSpaceSmooth
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SelectedSmoothCore

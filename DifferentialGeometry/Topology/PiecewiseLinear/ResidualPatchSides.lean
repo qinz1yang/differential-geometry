@@ -5,7 +5,8 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellChartBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellChartGluing
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactResidualPatch
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceDiskIncidence
 public import DifferentialGeometry.Topology.PiecewiseLinear.ResidualBoundary

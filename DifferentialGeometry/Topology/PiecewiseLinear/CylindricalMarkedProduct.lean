@@ -6,7 +6,9 @@ Authors: DifferentialGeometry contributors
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-public import DifferentialGeometry.Topology.PiecewiseLinear.CenteredDiskSimplexMap
+public import DifferentialGeometry.Topology.PiecewiseLinear.StdSimplexCone
+public import DifferentialGeometry.Topology.Simplex.BallCoordinates
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskExtensionTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalProduct
 
 @[expose] public section

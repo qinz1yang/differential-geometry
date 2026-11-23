@@ -4,7 +4,8 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingInModel
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingSurfaces
 public import DifferentialGeometry.Topology.PiecewiseLinear.InteriorCrossingNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.InteriorFillingQuadrantRegions
-public import DifferentialGeometry.Topology.PiecewiseLinear.ModelRegionTransport
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLModelCharts
 
 @[expose] public section
 

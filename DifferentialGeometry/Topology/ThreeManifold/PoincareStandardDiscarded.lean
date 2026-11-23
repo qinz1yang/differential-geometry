@@ -1,7 +1,10 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandard
-public import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormTrivial
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Topology.ThreeManifold.StandardFactors
+public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere
+public import DifferentialGeometry.Topology.ThreeManifold.StandardFactors.Examples
 import all DifferentialGeometry.Topology.ThreeManifold.StandardFactors
 
 @[expose] public section

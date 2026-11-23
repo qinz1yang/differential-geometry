@@ -7,7 +7,9 @@ module
 
 public import Mathlib.Analysis.Convex.Topology
 public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import DifferentialGeometry.Topology.PiecewiseLinear.BoundedSurfaceComponent
+public import DifferentialGeometry.Topology.Connected.BallComplement
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceComplement
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSurfaceTopology
 
 @[expose] public section
 

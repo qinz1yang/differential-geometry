@@ -2,7 +2,10 @@ module
 
 public import Mathlib.Topology.Homeomorph.Quotient
 public import DifferentialGeometry.Topology.Manifold.BallChartRestriction
-public import DifferentialGeometry.Topology.ThreeManifold.CapBallChart
+public import DifferentialGeometry.Topology.Manifold.ClosedBall.BallChart
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Defs
+public import DifferentialGeometry.Topology.ThreeManifold.CutCap
+public import DifferentialGeometry.Topology.ThreeManifold.CapAnnulusInterior
 public import DifferentialGeometry.Topology.ThreeManifold.CutCapMarkedGraphBridge
 public import DifferentialGeometry.Topology.ThreeManifold.PairedBallGluing
 public import DifferentialGeometry.Topology.ThreeManifold.UncappingProjection

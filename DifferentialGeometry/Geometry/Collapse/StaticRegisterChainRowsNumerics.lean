@@ -1,7 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainEdpE
-public import DifferentialGeometry.Geometry.Collapse.ClosedGeometricExportsOfRows
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsE
+public import DifferentialGeometry.Geometry.Collapse.ClosedChainRowsGeometry
+public import DifferentialGeometry.Geometry.Collapse.EdgeStageGeometry
 public import DifferentialGeometry.Geometry.Fibration.StageChainZeroDomainExtraction
 public import DifferentialGeometry.Geometry.Fibration.EdgeBaseTotal
 public import DifferentialGeometry.Geometry.Fibration.EdgeHeightProperties

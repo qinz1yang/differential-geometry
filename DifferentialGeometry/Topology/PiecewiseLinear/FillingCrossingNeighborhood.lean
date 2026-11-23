@@ -2,7 +2,8 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingNeighborhoodExistence
 public import DifferentialGeometry.Topology.PiecewiseLinear.FillingRegions
-public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingModelRegions
+public import DifferentialGeometry.Topology.PiecewiseLinear.InteriorFillingQuadrantRegions
+public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedCellSides
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingTubeFillingRecognition
 
 @[expose] public section

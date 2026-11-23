@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlapUnitInterval
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TorusMonodromy
-public import DifferentialGeometry.Geometry.Collapse.BoundaryProductPresentationApplications
+public import DifferentialGeometry.Geometry.Collapse.BoundaryProductPresentation
 
 @[expose] public section
 

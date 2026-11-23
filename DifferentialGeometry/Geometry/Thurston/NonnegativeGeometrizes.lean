@@ -1,7 +1,10 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereProduct
-public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.StandardCertificates
+public import DifferentialGeometry.Geometry.Thurston.StandardFactorGeometry
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Foundations
 
 @[expose] public section
 

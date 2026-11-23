@@ -2,7 +2,8 @@ module
 
 public import DifferentialGeometry.Topology.Attachment.Union
 public import DifferentialGeometry.Topology.ThreeManifold.CapAnnulus
-public import DifferentialGeometry.Topology.ThreeManifold.CoreCapOppositeSides
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.CutCapCompletion
+public import DifferentialGeometry.Topology.ThreeManifold.CutCap
 
 @[expose] public section
 

@@ -1,7 +1,10 @@
 module
 
 public import DifferentialGeometry.Topology.Compactness.Tube
-public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusCollar
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallReplacement
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskBoundaryCollar
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskPair
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleFourPoints
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingNeighborhoodQuadrants
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingRibbonAnnuli
@@ -10,7 +13,8 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCollarEnl
 public import DifferentialGeometry.Topology.PiecewiseLinear.EssentialPolygonProductCoordinates
 public import DifferentialGeometry.Topology.PiecewiseLinear.LateralAnnulusLevels
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorph
-public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarDiskBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalSchoenflies
 public import DifferentialGeometry.Topology.PiecewiseLinear.RectangleArcPair
 public import DifferentialGeometry.Topology.PiecewiseLinear.SeamCorrectionComposition

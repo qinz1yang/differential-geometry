@@ -5,7 +5,9 @@ Authors: Yuan Liao
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexFacetComplement
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexCorner
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexPush
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexGeometry
 public import DifferentialGeometry.Topology.PiecewiseLinear.TetrahedronPush
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSphere
 

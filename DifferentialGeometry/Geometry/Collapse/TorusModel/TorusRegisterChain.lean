@@ -2,8 +2,9 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.Metric
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusRegularChartFamily
-public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusStageCloud
-public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusStageSlot
+public import DifferentialGeometry.Geometry.Fibration.StageClouds
+public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusStageRecords
+public import DifferentialGeometry.Geometry.Fibration.StageChain
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainE
 
 @[expose] public section

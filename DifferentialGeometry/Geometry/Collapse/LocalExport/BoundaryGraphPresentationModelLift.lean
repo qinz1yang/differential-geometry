@@ -1,7 +1,0 @@
-module
-
-public import DifferentialGeometry.Geometry.Collapse.BoundaryMemberModel
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawGraphPresentationLiftAlong
-public import DifferentialGeometry.Geometry.Collapse.ClosedModelPresentationLift
-
-@[expose] public section

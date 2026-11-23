@@ -4,7 +4,7 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import Mathlib.Analysis.CStarAlgebra.Basic
 public import DifferentialGeometry.Analysis.Calculus.Inverse.MatrixSmoothness
 public import DifferentialGeometry.Analysis.ODE.InvariantSet.Nagumo
-public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionAlgebra
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorSpectrum
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.SelfAdjointRegion
 
 @[expose] public section

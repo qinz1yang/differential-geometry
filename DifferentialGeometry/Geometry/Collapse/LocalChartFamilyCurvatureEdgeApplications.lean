@@ -1,7 +1,0 @@
-module
-
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyBindings
-public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
-public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureGeometry
-
-@[expose] public section

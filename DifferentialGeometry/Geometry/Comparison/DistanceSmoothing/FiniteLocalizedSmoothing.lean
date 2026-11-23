@@ -1,7 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.FiniteOrderSmoothing
-public import DifferentialGeometry.Geometry.Comparison.Distance.GradientEstimate
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.FiniteLocalApproximation
+public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FirstVariation
 
 @[expose] public section
 

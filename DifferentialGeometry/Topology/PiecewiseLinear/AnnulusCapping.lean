@@ -15,7 +15,11 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.TwoSidedNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSurfaceSeparationTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldWithBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
-public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceBoundaryCapping
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallReplacement
+public import DifferentialGeometry.Topology.PiecewiseLinear.ComplexUnion
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryGluing
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldDisjointUnion
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSurfaceTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceHomology
 
 @[expose] public section

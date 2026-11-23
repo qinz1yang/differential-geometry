@@ -1,7 +1,9 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.CutCapGraphSumFrontier.Defs
-public import DifferentialGeometry.Topology.ThreeManifold.CutCapFactorNormalization
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapIncidenceCycleRank
+public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapNormalization
 public import DifferentialGeometry.Topology.ThreeManifold.CutCapNoTubeReduction
 
 @[expose] public section
