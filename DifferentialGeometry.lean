@@ -1311,7 +1311,6 @@ public import DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakFormulation
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakLaplacian.HolderRegularity
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakLaplacianRegularity
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakMaximumPrinciple
-public import DifferentialGeometry.Analysis.Elliptic.GreenIdentity
 public import DifferentialGeometry.Analysis.Elliptic.Harmonic.GradientEstimate
 public import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularity
 public import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularityChart
