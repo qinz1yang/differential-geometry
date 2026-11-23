@@ -7919,7 +7919,6 @@ public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.Busemann
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannBasic
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannDifferentiability
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannSmooth
-public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannUnitGradient
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannUnitSupport
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannUpperSupport
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.CalibratedCoray
