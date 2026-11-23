@@ -46,17 +46,6 @@ def chartSourcePreimage (α : M) (θ : EuclN → ℝ) : Set M :=
 
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [I.Boundaryless] [T2Space M]
     [CompactSpace M] in
-private lemma chartSourcePreimage_isCompact
-    (α : M) {θ : EuclN → ℝ} (hθ_cs : HasCompactSupport θ)
-    (hθ_support : tsupport θ ⊆ chartTargetEuclid (I := I) (M := M) α) :
-    IsCompact (chartSourcePreimage (I := I) (M := M) α θ) := by
-  classical
-  unfold chartSourcePreimage
-  exact (hθ_cs : IsCompact (tsupport θ)).image_of_continuousOn
-    ((continuousOn_symm_toEuclideanSymm (I := I) (M := M) α).mono hθ_support)
-
-omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [I.Boundaryless] [T2Space M]
-    [CompactSpace M] in
 private lemma chartSourcePreimage_subset_chartSource
     (α : M) {θ : EuclN → ℝ}
     (hθ_support : tsupport θ ⊆ chartTargetEuclid (I := I) (M := M) α) :
@@ -153,7 +142,11 @@ private lemma chartPulledIntegralWeight_tsupport_subset
   classical
   refine closure_minimal
     (chartPulledIntegralWeight_support_subset (I := I) (M := M) g α θ) ?_
-  exact (chartSourcePreimage_isCompact (I := I) (M := M) α hθ_cs hθ_support).isClosed
+  exact (show IsCompact (chartSourcePreimage (I := I) (M := M) α θ) from by
+    classical
+    unfold chartSourcePreimage
+    exact (hθ_cs : IsCompact (tsupport θ)).image_of_continuousOn
+      ((continuousOn_symm_toEuclideanSymm (I := I) (M := M) α).mono hθ_support)).isClosed
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompactSpace M] in
 private lemma chartPulledIntegralWeight_hasCompactSupport
@@ -162,7 +155,11 @@ private lemma chartPulledIntegralWeight_hasCompactSupport
     (hθ_support : tsupport θ ⊆ chartTargetEuclid (I := I) (M := M) α) :
     HasCompactSupport (chartPulledIntegralWeight (I := I) (M := M) g α θ) :=
   HasCompactSupport.of_support_subset_isCompact
-    (chartSourcePreimage_isCompact (I := I) (M := M) α hθ_cs hθ_support)
+    (show IsCompact (chartSourcePreimage (I := I) (M := M) α θ) from by
+      classical
+      unfold chartSourcePreimage
+      exact (hθ_cs : IsCompact (tsupport θ)).image_of_continuousOn
+        ((continuousOn_symm_toEuclideanSymm (I := I) (M := M) α).mono hθ_support))
     (chartPulledIntegralWeight_support_subset (I := I) (M := M) g α θ)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompactSpace M] in
