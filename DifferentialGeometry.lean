@@ -25198,6 +25198,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderFrontierSide
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderSideExtension
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderSpine
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderSplice
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderSplice.Defs
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalAnnuli
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCancellation

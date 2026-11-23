@@ -6,6 +6,7 @@ Authors: Yuan Liao
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderEndMap
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderSplice.Defs
 
 @[expose] public section
 
@@ -13,13 +14,9 @@ open Set
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-def spliceSquare : Set (ℝ × ℝ) := Icc (-1 : ℝ) 1 ×ˢ Icc (-1 : ℝ) 1
-
 theorem mem_spliceSquare {p : ℝ × ℝ} :
     p ∈ spliceSquare ↔ (-1 ≤ p.1 ∧ p.1 ≤ 1) ∧ (-1 ≤ p.2 ∧ p.2 ≤ 1) := by
   simp only [spliceSquare, Set.mem_prod, Set.mem_Icc]
-
-def spliceCylinder : Set ((ℝ × ℝ) × ℝ) := spliceSquare ×ˢ Icc (0 : ℝ) 1
 
 theorem mem_spliceCylinder {p : (ℝ × ℝ) × ℝ} :
     p ∈ spliceCylinder ↔ p.1 ∈ spliceSquare ∧ p.2 ∈ Icc (0 : ℝ) 1 := Set.mem_prod
@@ -50,9 +47,6 @@ theorem isPLBall_spliceCylinder : IsPLBall 3 spliceCylinder := by
   have h := isHPolytope_spliceCylinder.isPLBall interior_spliceCylinder_nonempty
   rwa [show Module.finrank ℝ ((ℝ × ℝ) × ℝ) = 3 by simp] at h
 
-def spliceSquareBoundary : Set (ℝ × ℝ) :=
-  {p ∈ spliceSquare | p.1 = -1 ∨ p.1 = 1 ∨ p.2 = -1 ∨ p.2 = 1}
-
 theorem mem_spliceSquareBoundary {p : ℝ × ℝ} :
     p ∈ spliceSquareBoundary ↔
       p ∈ spliceSquare ∧ (p.1 = -1 ∨ p.1 = 1 ∨ p.2 = -1 ∨ p.2 = 1) := Iff.rfl
@@ -77,9 +71,6 @@ theorem spliceSquareBoundary_eq_frontier : spliceSquareBoundary = frontier splic
     · rcases h with h | h
       · exact ⟨⟨⟨by norm_num [h], by norm_num [h]⟩, h3, h4⟩, Or.inl h⟩
       · exact ⟨⟨⟨by norm_num [h], by norm_num [h]⟩, h3, h4⟩, Or.inr (Or.inl h)⟩
-
-def SpliceRel (p q : (ℝ × ℝ) × ℝ) : Prop :=
-  p = q ∨ (p.2 = 0 ∧ q.2 = 1 ∧ q.1 = p.1.swap) ∨ (p.2 = 1 ∧ q.2 = 0 ∧ p.1 = q.1.swap)
 
 theorem spliceRel_equivalence : Equivalence SpliceRel := by
   refine ⟨fun _ => Or.inl rfl, ?_, ?_⟩
@@ -120,30 +111,6 @@ theorem eq_of_spliceRel_of_snd_ne {p q : (ℝ × ℝ) × ℝ} (h0 : p.2 ≠ 0) (
   · exact h
   · exact absurd hp0 h0
   · exact absurd hp1 h1
-
-def crossingArcX : Set (ℝ × ℝ) := {p ∈ spliceSquare | p.1 = 0}
-
-def crossingArcY : Set (ℝ × ℝ) := {p ∈ spliceSquare | p.2 = 0}
-
-def spliceArcPos : Set (ℝ × ℝ) := {p ∈ spliceSquare | p.1 - p.2 = 1}
-
-def spliceArcNeg : Set (ℝ × ℝ) := {p ∈ spliceSquare | p.1 - p.2 = -1}
-
-def crossingSheetX : Set ((ℝ × ℝ) × ℝ) := crossingArcX ×ˢ Icc (0 : ℝ) 1
-
-def crossingSheetY : Set ((ℝ × ℝ) × ℝ) := crossingArcY ×ˢ Icc (0 : ℝ) 1
-
-def crossingFigure : Set ((ℝ × ℝ) × ℝ) := (crossingArcX ∪ crossingArcY) ×ˢ Icc (0 : ℝ) 1
-
-def spliceSheetPos : Set ((ℝ × ℝ) × ℝ) := spliceArcPos ×ˢ Icc (0 : ℝ) 1
-
-def spliceSheetNeg : Set ((ℝ × ℝ) × ℝ) := spliceArcNeg ×ˢ Icc (0 : ℝ) 1
-
-def spliceFigure : Set ((ℝ × ℝ) × ℝ) := (spliceArcPos ∪ spliceArcNeg) ×ˢ Icc (0 : ℝ) 1
-
-def spliceCore : Set ((ℝ × ℝ) × ℝ) := ({((0 : ℝ), (0 : ℝ))} : Set (ℝ × ℝ)) ×ˢ Icc (0 : ℝ) 1
-
-def spliceEnds : Set (ℝ × ℝ) := {(0, 1), (0, -1), (1, 0), (-1, 0)}
 
 theorem mem_crossingSheetX {p : (ℝ × ℝ) × ℝ} :
     p ∈ crossingSheetX ↔ p.1 ∈ crossingArcX ∧ p.2 ∈ Icc (0 : ℝ) 1 := Set.mem_prod
