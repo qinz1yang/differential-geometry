@@ -6520,6 +6520,7 @@ public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingFiniteJet
 public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingMetric
 public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingOpenImage
 public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingPathLength
+public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingRegularity
 public import DifferentialGeometry.Geometry.Collapse.CuspNaturality
 public import DifferentialGeometry.Geometry.Collapse.CutChoiceBaseOpens
 public import DifferentialGeometry.Geometry.Collapse.CutChoiceErrorBound
