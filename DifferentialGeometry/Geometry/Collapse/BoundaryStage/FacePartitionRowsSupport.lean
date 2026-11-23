@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.FacePartitionSupport
 public import DifferentialGeometry.Geometry.Collapse.BoundaryRemovedRegionBuffer
-public import DifferentialGeometry.Geometry.Collapse.BoundaryFacePartitionApplications
+public import DifferentialGeometry.Geometry.Collapse.BoundaryFacePartition
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGeometricExports
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGeometricExportsWithCircleCorners
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPiecesCorners

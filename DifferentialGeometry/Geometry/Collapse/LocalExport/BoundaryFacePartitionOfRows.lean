@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGeometricExports
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPiecesCorners
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGeometricExportsWithCircleCorners
-public import DifferentialGeometry.Geometry.Collapse.BoundaryFacePartitionApplications
+public import DifferentialGeometry.Geometry.Collapse.BoundaryFacePartition
 
 @[expose] public section
 

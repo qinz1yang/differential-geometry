@@ -6063,7 +6063,6 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryEdgeModelTags
 public import DifferentialGeometry.Geometry.Collapse.BoundaryEdgePlaneModelExistence
 public import DifferentialGeometry.Geometry.Collapse.BoundaryEmbeddedFacePartition
 public import DifferentialGeometry.Geometry.Collapse.BoundaryFacePartition
-public import DifferentialGeometry.Geometry.Collapse.BoundaryFacePartitionApplications
 public import DifferentialGeometry.Geometry.Collapse.BoundaryMarkerCloud
 public import DifferentialGeometry.Geometry.Collapse.BoundaryMarkerCloudRadius
 public import DifferentialGeometry.Geometry.Collapse.BoundaryMemberModel
@@ -6568,7 +6567,6 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspFro
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspFrontDichotomy
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspFrontSlimFibre
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspFrontSlimPiece
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspFrontTorus
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspPhysical
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspPiece
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspPiecesFromProduct
