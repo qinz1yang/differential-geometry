@@ -116,9 +116,6 @@ def closedSolidTorusCarrierDiffeomorph :
 theorem closedSolidTorusCarrierDiffeomorph_apply (x : ClosedCell 2 × Circle) :
     closedSolidTorusCarrierDiffeomorph x = x := rfl
 
-theorem closedSolidTorusCarrierDiffeomorph_symm_apply
-    (x : closedSolidTorusCarrier.Carrier) :
-    closedSolidTorusCarrierDiffeomorph.symm x = x := rfl
 
 theorem closedSolidTorusCarrierDiffeomorph_symm_preservesOrientation :
     closedSolidTorusCarrierDiffeomorph.symm.preservesOrientation
@@ -174,8 +171,6 @@ def closedSolidTorusCarrierBoundaryParam :
   have hc : Continuous f := closedSolidTorusBoundary_contMDiff.continuous.subtype_mk _
   exact (Equiv.ofBijective f hf).toHomeomorphOfContinuousClosed hc hc.isClosedMap
 
-theorem closedSolidTorusCarrierBoundaryParam_apply (z : Torus) :
-    (closedSolidTorusCarrierBoundaryParam z).val = closedSolidTorusBoundary z := rfl
 
 def closedSolidTorusCarrierCollar :
     PartialDiffeomorph halfCollarModel closedSolidTorusCarrier.model

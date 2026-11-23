@@ -48,12 +48,7 @@ def boundaryEmptyDiffeomorph :
     ModelWithCorners.Boundaryless.of_boundary_eq_empty h
   exact DifferentialGeometry.Manifold.interiorAtlasDiffeomorph W.model ∞
 
-theorem boundaryEmptyDiffeomorph_apply (x : W.Carrier) :
-    boundaryEmptyDiffeomorph W h x = x := rfl
 
-theorem boundaryEmptyDiffeomorph_symm_apply (x : W.Carrier) :
-    letI := boundaryEmptyChartedSpace W h
-    (boundaryEmptyDiffeomorph W h).symm x = x := rfl
 
 def boundaryEmptyOrientation :
     letI := boundaryEmptyChartedSpace W h
@@ -95,8 +90,6 @@ def boundaryEmptyClosedDiffeomorph [ConnectedSpace W.Carrier] :
     W.Carrier ≃ₘ⟮W.model, 𝓡 3⟯ (boundaryEmptyClosedModel W h).Carrier :=
   boundaryEmptyDiffeomorph W h
 
-theorem boundaryEmptyClosedDiffeomorph_apply [ConnectedSpace W.Carrier] (x : W.Carrier) :
-    boundaryEmptyClosedDiffeomorph W h x = x := rfl
 
 theorem boundaryEmptyClosedDiffeomorph_preservesOrientation [ConnectedSpace W.Carrier] :
     (boundaryEmptyClosedDiffeomorph W h).preservesOrientation W.orientation

@@ -80,13 +80,7 @@ theorem continuous_tripleBoundaryThird : Continuous (tripleBoundaryThird e c d h
   (d.chart.contMDiffOn_toFun.continuousOn.comp_continuous continuous_subtype_val
     (fun z => d.sphere_subset_source z.property)).subtype_mk _
 
-theorem tripleToFirst_boundaryFirst (z : TriplePunctured.S2) :
-    tripleToFirst e c d (tripleBoundaryFirst e c d hec hed z) = e.boundaryMap z := rfl
 
-theorem tripleToPair_boundarySecond (z : TriplePunctured.S2) :
-    tripleToPair e c d (tripleBoundarySecond e c d hec hcd z) = c.firstBoundaryMap d hcd z := rfl
 
-theorem tripleToPair_boundaryThird (z : TriplePunctured.S2) :
-    tripleToPair e c d (tripleBoundaryThird e c d hed hcd z) = c.secondBoundaryMap d hcd z := rfl
 
 end DifferentialGeometry.Topology.BallChart
