@@ -132,13 +132,6 @@ theorem chartGram_inverse_jointContMDiffOn (g : ℝ → SmoothRiemannianMetric I
     ne_of_gt (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_det_pos (I := I) (g p.1) x₀ hp)
   exact (contDiffAt_inv _ hdet_ne).contMDiffAt.comp_contMDiffWithinAt p (hdet p ⟨hpJ, hp⟩)
 
-private theorem prodOpen_nhdsWithin {S : Set M} (hS : IsOpen S) {x₀ : M} (hx₀ : x₀ ∈ S)
-    (J : Set ℝ) (t : ℝ) :
-    J ×ˢ S ∈ 𝓝[J ×ˢ (Set.univ : Set M)] ((t, x₀) : ℝ × M) := by
-  rw [mem_nhdsWithin_prod_iff]
-  exact ⟨J, self_mem_nhdsWithin, S, mem_nhdsWithin_of_mem_nhds (hS.mem_nhds hx₀),
-    fun p hp => hp⟩
-
 theorem metricChart_jointContMDiffWithinAt (g : ℝ → SmoothRiemannianMetric I M) {J : Set ℝ}
     (x₀ : M)
     (hgram : ∀ i j : Fin (Module.finrank ℝ E),
@@ -164,7 +157,11 @@ theorem metricChart_jointContMDiffWithinAt (g : ℝ → SmoothRiemannianMetric I
   rw [hfun]
   exact (hgram (K 0) (K 1) ((t, x₀) : ℝ × M)
     ⟨ht, FiberBundle.mem_baseSet_trivializationAt' x₀⟩).mono_of_mem_nhdsWithin
-    (prodOpen_nhdsWithin (trivializationAt E (TangentSpace I) x₀).open_baseSet
-      (FiberBundle.mem_baseSet_trivializationAt' x₀) J t)
+    (mem_nhdsWithin_prod_iff.2 ⟨J, self_mem_nhdsWithin,
+      (trivializationAt E (TangentSpace I) x₀).baseSet,
+      mem_nhdsWithin_of_mem_nhds
+        ((trivializationAt E (TangentSpace I) x₀).open_baseSet.mem_nhds
+          (FiberBundle.mem_baseSet_trivializationAt' x₀)),
+      fun p hp => hp⟩)
 
 end DifferentialGeometry.Geometry.Curvature

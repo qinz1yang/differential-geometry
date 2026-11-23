@@ -21,17 +21,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private theorem prodOpen_nhdsWithin {S : Set M} (hS : IsOpen S) {x₀ : M} (hx₀ : x₀ ∈ S)
-    (J : Set ℝ) (t : ℝ) :
-    J ×ˢ S ∈ 𝓝[J ×ˢ (Set.univ : Set M)] ((t, x₀) : ℝ × M) := by
-  have hset : (J ×ˢ (Set.univ : Set M)) ∩ ((fun p : ℝ × M => p.2) ⁻¹' S) = J ×ˢ S := by
-    ext p
-    simp [Set.mem_prod]
-  have hopen : ((fun p : ℝ × M => p.2) ⁻¹' S) ∈ nhds ((t, x₀) : ℝ × M) :=
-    (hS.preimage continuous_snd).mem_nhds hx₀
-  have h := inter_mem_nhdsWithin (J ×ˢ (Set.univ : Set M)) (a := ((t, x₀) : ℝ × M)) hopen
-  rwa [hset] at h
-
 variable (g : ℝ → SmoothRiemannianMetric I M)
 
 theorem normSq0S_jointContMDiffOn {J : Set ℝ} {s : ℕ}
@@ -54,8 +43,10 @@ theorem normSq0S_jointContMDiffOn {J : Set ℝ} {s : ℕ}
   have hqbase : x₀ ∈ e.baseSet := by
     rw [he]
     exact FiberBundle.mem_baseSet_trivializationAt' x₀
-  have hnhd : J ×ˢ e.baseSet ∈ 𝓝[J ×ˢ (Set.univ : Set M)] ((t, x₀) : ℝ × M) :=
-    prodOpen_nhdsWithin e.open_baseSet hqbase J t
+  have hnhd : J ×ˢ e.baseSet ∈ 𝓝[J ×ˢ (Set.univ : Set M)] ((t, x₀) : ℝ × M) := by
+    rw [mem_nhdsWithin_prod_iff]
+    exact ⟨J, self_mem_nhdsWithin, e.baseSet,
+      mem_nhdsWithin_of_mem_nhds (e.open_baseSet.mem_nhds hqbase), fun p hp => hp⟩
   have hsum : ContMDiffWithinAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun p : ℝ × M =>
         ∑ K : Fin s → Fin (Module.finrank ℝ E),
