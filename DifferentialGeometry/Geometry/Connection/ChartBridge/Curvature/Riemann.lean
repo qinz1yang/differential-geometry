@@ -328,13 +328,6 @@ theorem chart_riemann_clm_model_apply (g : SmoothRiemannianMetric I M) (x : M)
   simp only [map_sum, map_smul, DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis_repr,
     DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis_apply, ContinuousLinearEquiv.apply_symm_apply]
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
-    [BoundarylessManifold I M] in
-private lemma repr_basis_eq_kron (x : M) (a b' : Fin (Module.finrank ℝ E)) :
-    ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) a)) b' =
-      (if a = b' then (1 : ℝ) else 0) :=
-  Module.Basis.repr_self_apply _ _ _
-
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 theorem chartRiemannCLM_basis_apply (g : SmoothRiemannianMetric I M) (x : M)
     (i j k : Fin (Module.finrank ℝ E)) :
@@ -369,7 +362,7 @@ theorem chartRiemannCLM_basis_apply (g : SmoothRiemannianMetric I M) (x : M)
     refine Finset.sum_congr rfl (fun j' _ => ?_)
     refine Finset.sum_congr rfl (fun k' _ => ?_)
     refine Finset.sum_congr rfl (fun l _ => ?_)
-    rw [repr_basis_eq_kron x, repr_basis_eq_kron x, repr_basis_eq_kron x]
+    rw [Module.Basis.repr_self_apply, Module.Basis.repr_self_apply, Module.Basis.repr_self_apply]
   rw [hkron]
   rw [Finset.sum_eq_single i]
   · rw [Finset.sum_eq_single j]
