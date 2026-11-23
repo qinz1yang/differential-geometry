@@ -67,10 +67,6 @@ theorem liftedChart_symm_val (hF : IsLocalDiffeomorphOn J I n F W) (p : W) {z : 
     (((liftedChart hF p).symm z : W) : X) = (liftedBranch hF p).symm z :=
   (liftedBranch hF p).toOpenPartialHomeomorph.subtypeRestr_symm_apply ⟨p⟩ hz
 
-theorem liftedChart_target_subset (hF : IsLocalDiffeomorphOn J I n F W) (p : W) :
-    (liftedChart hF p).target ⊆ (liftedBranch hF p).target :=
-  (liftedBranch hF p).toOpenPartialHomeomorph.subtypeRestr_target_subset ⟨p⟩
-
 @[reducible] def liftedChartedSpaceM (hF : IsLocalDiffeomorphOn J I n F W) : ChartedSpace M W where
   atlas := range (liftedChart hF)
   chartAt := liftedChart hF
@@ -228,7 +224,7 @@ theorem contMDiff_lifted_val (hF : IsLocalDiffeomorphOn J I n F W) :
     rw [← liftedChart_apply hF p (mem_liftedChart_source hF p)]
     exact (liftedChart hF p).map_source (mem_liftedChart_source hF p)
   have hB := (liftedBranch hF p).contMDiffOn_invFun.contMDiffAt
-    ((liftedBranch hF p).open_target.mem_nhds (liftedChart_target_subset hF p htgt))
+    ((liftedBranch hF p).open_target.mem_nhds ((liftedBranch hF p).toOpenPartialHomeomorph.subtypeRestr_target_subset ⟨p⟩ htgt))
   refine hB.congr_of_eventuallyEq ?_
   filter_upwards [(liftedChart hF p).open_target.mem_nhds htgt] with z hz
   exact liftedChart_symm_val hF p hz
