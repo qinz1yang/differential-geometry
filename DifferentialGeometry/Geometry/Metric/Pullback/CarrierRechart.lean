@@ -59,12 +59,6 @@ def toSource : CarrierRechart e Λ ≃ₜ X :=
 
 @[simp] theorem toSource_symm_apply (x : X) : (toSource e Λ).symm x = ⟨e x⟩ := rfl
 
-instance instT2Space [T2Space N] : T2Space (CarrierRechart e Λ) :=
-  (homeomorphPoint e Λ).isEmbedding.t2Space
-
-instance instConnectedSpace [ConnectedSpace N] : ConnectedSpace (CarrierRechart e Λ) :=
-  (homeomorphPoint e Λ).symm.surjective.connectedSpace (homeomorphPoint e Λ).symm.continuous
-
 end Topology
 
 section Charts
@@ -243,9 +237,6 @@ def isometryEquiv : CarrierRechart e Λ ≃ᵢ N where
   rfl
 
 @[simp] theorem isometryEquiv_symm_apply (y : N) : (isometryEquiv e Λ).symm y = ⟨y⟩ := rfl
-
-instance instCompleteSpace [CompleteSpace N] : CompleteSpace (CarrierRechart e Λ) :=
-  (isometryEquiv e Λ).completeSpace
 
 instance instProperSpace [ProperSpace N] : ProperSpace (CarrierRechart e Λ) := by
   refine ⟨fun y r => ?_⟩
