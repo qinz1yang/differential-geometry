@@ -8410,7 +8410,6 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulConvexCore
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulConvexCore.Defs
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulExists
-public import DifferentialGeometry.Geometry.Comparison.Soul.SoulExterior
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulFlow
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulGeodesicPreservation
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulInterface
