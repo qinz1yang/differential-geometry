@@ -6314,7 +6314,6 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryChainThresholdExist
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.BaseCornerCharts
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.BaseFaces
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerCusp
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerCuspReduction
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerDiskPlane
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerDiskPlaneZeroHeight
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerIndependence
@@ -6324,14 +6323,12 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerLabels
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerReduction
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerSource
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerZero
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerZeroReduction
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.Corners
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CuspLocalModel
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CuspLocalModelReduction
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.FacePartition
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.FibreHomeomorph
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.InteriorLocalModel
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.InteriorLocalModelReduction
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.SlimCorner
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.SlimLocalModel
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.SlimSide
