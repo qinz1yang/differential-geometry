@@ -171,12 +171,6 @@ private def vSeg (x a b : ℝ) : Set ℂ := (fun t : ℝ => (x : ℂ) + (t : ℂ
 
 private def hSeg (y a b : ℝ) : Set ℂ := (fun s : ℝ => (s : ℂ) + (y : ℂ) * Complex.I) '' Set.uIcc a b
 
-private theorem isPreconnected_vSeg (x a b : ℝ) : IsPreconnected (vSeg x a b) :=
-  isPreconnected_Icc.image _ (by fun_prop)
-
-private theorem isPreconnected_hSeg (y a b : ℝ) : IsPreconnected (hSeg y a b) :=
-  isPreconnected_uIcc.image _ (by fun_prop)
-
 private theorem mem_vSeg {x a b : ℝ} {w : ℂ} (hw : w ∈ vSeg x a b) :
     w.re = x ∧ a ≤ w.im ∧ w.im ≤ b := by
   obtain ⟨t, ⟨ht1, ht2⟩, rfl⟩ := hw
@@ -227,8 +221,8 @@ theorem exists_isPreconnected_path_top {z : ℂ} (hz : z ∈ triangleSet)
       nlinarith only [hY1, sq_nonneg (w.re - 1 / 4)]
   rcases le_or_gt (37 / 100) z.im with hzi | hzi
   · refine ⟨vSeg z.re z.im Y ∪ hSeg Y z.re (1 / 4),
-      (isPreconnected_vSeg _ _ _).union _ (end_mem_vSeg _ _ _ hYz) (left_mem_hSeg _ _ _)
-        (isPreconnected_hSeg _ _ _), Or.inl ?_, Or.inr (right_mem_hSeg _ _ _), ?_, ?_⟩
+      (isPreconnected_Icc.image _ (by fun_prop)).union _ (end_mem_vSeg _ _ _ hYz) (left_mem_hSeg _ _ _)
+        (isPreconnected_uIcc.image _ (by fun_prop)), Or.inl ?_, Or.inr (right_mem_hSeg _ _ _), ?_, ?_⟩
     · rw [eq_re_add_im z]
       simpa using start_mem_vSeg z.re z.im Y hYz
     · rintro w (hwv | hwh)
@@ -250,10 +244,10 @@ theorem exists_isPreconnected_path_top {z : ℂ} (hz : z ∈ triangleSet)
   · rcases le_total z.re (1 / 4) with hzr | hzr
     · refine ⟨hSeg z.im z.re 0 ∪ (vSeg 0 z.im Y ∪ hSeg Y 0 (1 / 4)), ?_, Or.inl ?_,
         Or.inr (Or.inr (right_mem_hSeg _ _ _)), ?_, ?_⟩
-      · refine (isPreconnected_hSeg _ _ _).union ((0 : ℝ) + (z.im : ℂ) * Complex.I)
+      · refine (isPreconnected_uIcc.image _ (by fun_prop)).union ((0 : ℝ) + (z.im : ℂ) * Complex.I)
           (right_mem_hSeg _ _ _) (Or.inl (start_mem_vSeg _ _ _ hYz)) ?_
-        exact (isPreconnected_vSeg _ _ _).union _ (end_mem_vSeg _ _ _ hYz) (left_mem_hSeg _ _ _)
-          (isPreconnected_hSeg _ _ _)
+        exact (isPreconnected_Icc.image _ (by fun_prop)).union _ (end_mem_vSeg _ _ _ hYz) (left_mem_hSeg _ _ _)
+          (isPreconnected_uIcc.image _ (by fun_prop))
       · have h := left_mem_hSeg z.im z.re (0 : ℝ)
         rwa [← eq_re_add_im z] at h
       · rintro w (hwh | hwv | hwh)
@@ -284,10 +278,10 @@ theorem exists_isPreconnected_path_top {z : ℂ} (hz : z ∈ triangleSet)
           exact (htop w him (le_trans (by norm_num) h1) (le_trans h2 (by norm_num))).2
     · refine ⟨hSeg z.im z.re (1 / 2) ∪ (vSeg (1 / 2) z.im Y ∪ hSeg Y (1 / 2) (1 / 4)), ?_,
         Or.inl ?_, Or.inr (Or.inr (right_mem_hSeg _ _ _)), ?_, ?_⟩
-      · refine (isPreconnected_hSeg _ _ _).union (((1 / 2 : ℝ) : ℂ) + (z.im : ℂ) * Complex.I)
+      · refine (isPreconnected_uIcc.image _ (by fun_prop)).union (((1 / 2 : ℝ) : ℂ) + (z.im : ℂ) * Complex.I)
           (right_mem_hSeg _ _ _) (Or.inl (start_mem_vSeg _ _ _ hYz)) ?_
-        exact (isPreconnected_vSeg _ _ _).union _ (end_mem_vSeg _ _ _ hYz) (left_mem_hSeg _ _ _)
-          (isPreconnected_hSeg _ _ _)
+        exact (isPreconnected_Icc.image _ (by fun_prop)).union _ (end_mem_vSeg _ _ _ hYz) (left_mem_hSeg _ _ _)
+          (isPreconnected_uIcc.image _ (by fun_prop))
       · have h := left_mem_hSeg z.im z.re (1 / 2 : ℝ)
         rwa [← eq_re_add_im z] at h
       · rintro w (hwh | hwv | hwh)
@@ -376,9 +370,6 @@ theorem planarFunction_three_neg_iff (u : ℂ) : planarFunction 3 u < 0 ↔
 private def arcSet : Set ℂ :=
   (fun θ : ℝ => ((5 / 2 : ℝ) : ℂ) * Complex.exp (θ * Complex.I)) '' Set.Ioo 0 Real.pi
 
-private theorem isPreconnected_arcSet : IsPreconnected arcSet :=
-  isPreconnected_Ioo.image _ (by fun_prop)
-
 private theorem mem_arcSet {v : ℂ} (hv : ‖v‖ = 5 / 2) (him : 0 < v.im) : v ∈ arcSet := by
   refine ⟨Complex.arg v, ⟨lt_of_le_of_ne (Complex.arg_nonneg_iff.2 him.le) fun h => by
     have := Complex.arg_eq_zero_iff.1 h.symm
@@ -427,7 +418,7 @@ theorem isPreconnected_foldPantsUpper : IsPreconnected foldPantsUpper := by
     have hk : (5 / 2) / ‖u‖ ≤ 1 := (div_le_one hu0).2 hbig
     refine ⟨seg ∪ arcSet, ?_, Or.inr hbase, Or.inl ⟨1, ⟨hk, le_rfl⟩, by simp⟩,
       (isPreconnected_Icc.image _ (by fun_prop)).union _ ⟨(5 / 2) / ‖u‖, ⟨le_rfl, hk⟩, rfl⟩
-        (mem_arcSet ?_ ?_) isPreconnected_arcSet⟩
+        (mem_arcSet ?_ ?_) (isPreconnected_Ioo.image _ (by fun_prop))⟩
     · rintro w (⟨t, ⟨ht1, ht2⟩, rfl⟩ | hw)
       · have ht0 : 0 < t := lt_of_lt_of_le (by positivity) ht1
         have hnt : ‖(t : ℂ) * u‖ = t * ‖u‖ := by
@@ -475,7 +466,7 @@ theorem isPreconnected_foldPantsUpper : IsPreconnected foldPantsUpper := by
       · simpa using hT0
     refine ⟨seg ∪ arcSet, ?_, Or.inr hbase, Or.inl ⟨u.im, ⟨le_rfl, hiT.le⟩, ?_⟩,
       (isPreconnected_Icc.image _ (by fun_prop)).union _ ⟨T, ⟨hiT.le, le_rfl⟩, rfl⟩ hend
-        isPreconnected_arcSet⟩
+        (isPreconnected_Ioo.image _ (by fun_prop))⟩
     · rintro w (⟨t, ⟨ht1, ht2⟩, rfl⟩ | hw)
       · have hw2 : ∀ c : ℝ, ‖(u.re : ℂ) + (t : ℂ) * Complex.I - c‖ ^ 2 =
             (u.re - c) ^ 2 + t ^ 2 := by
