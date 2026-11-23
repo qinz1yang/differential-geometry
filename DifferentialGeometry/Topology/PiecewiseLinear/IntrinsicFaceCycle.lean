@@ -6,7 +6,8 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellPullback
-public import DifferentialGeometry.Topology.PiecewiseLinear.FaceVertexCycle
+public import DifferentialGeometry.Topology.PiecewiseLinear.IncidentEdges
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCombinatorialCycleTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.SourceVertexAdjacency
 public import DifferentialGeometry.Topology.PiecewiseLinear.TargetCells
 

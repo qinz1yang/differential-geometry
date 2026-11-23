@@ -7,7 +7,8 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactIncidentEdges
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactTargetCells
-public import DifferentialGeometry.Topology.PiecewiseLinear.DualCutCells.SolidTorusNecklace
+public import DifferentialGeometry.Topology.PiecewiseLinear.CyclicBallUnion
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCombinatorialCycleTopology
 
 @[expose] public section
 

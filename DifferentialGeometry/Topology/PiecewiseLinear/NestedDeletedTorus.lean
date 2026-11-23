@@ -5,7 +5,8 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.FaceVertexCycle
+public import DifferentialGeometry.Topology.PiecewiseLinear.IncidentEdges
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCombinatorialCycleTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.Frame
 public import DifferentialGeometry.Topology.PiecewiseLinear.SpineNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.TargetCells

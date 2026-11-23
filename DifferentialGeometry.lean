@@ -24218,7 +24218,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.DualCellVertexInterf
 public import DifferentialGeometry.Topology.PiecewiseLinear.DualCells
 public import DifferentialGeometry.Topology.PiecewiseLinear.DualCells.Defs
 public import DifferentialGeometry.Topology.PiecewiseLinear.DualCutCells.SolidTorusDiskLocalization
-public import DifferentialGeometry.Topology.PiecewiseLinear.DualCutCells.SolidTorusNecklace
 public import DifferentialGeometry.Topology.PiecewiseLinear.EdgeCarriers
 public import DifferentialGeometry.Topology.PiecewiseLinear.EdgeCollarFamily
 public import DifferentialGeometry.Topology.PiecewiseLinear.EdgeCommonChart
@@ -24277,7 +24276,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.FaceStarTrace
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceTorusCycle
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceTorusFrontier
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceTorusHomology
-public import DifferentialGeometry.Topology.PiecewiseLinear.FaceVertexCycle
 public import DifferentialGeometry.Topology.PiecewiseLinear.FiberCoordinates
 public import DifferentialGeometry.Topology.PiecewiseLinear.FiberFilling
 public import DifferentialGeometry.Topology.PiecewiseLinear.FiberInterior
@@ -24889,6 +24887,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellRelativeOrient
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellSphereCover
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCircleSurjectivity
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCombinatorialCycleTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCompactModelEmbedding
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCrosscutTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCrossingChartTopology
