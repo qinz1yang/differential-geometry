@@ -6152,9 +6152,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundarySequenceValidityBri
 public import DifferentialGeometry.Geometry.Collapse.BoundarySlimOrZeroTags
 public import DifferentialGeometry.Geometry.Collapse.BoundarySlimPlaneModelExistence
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.AugmentedData
-public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Bases
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Chain
-public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.ChainExtension
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.CoreBase
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.CoreLayer1
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.CoreLayer2
@@ -6178,7 +6176,6 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.SmoothLayer2
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Stratification
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.WholeFiber
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.WithBounds
-public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.ZeroDomains
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStandingSequenceMonotonicity
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStaticRegister
 public import DifferentialGeometry.Geometry.Collapse.BoundaryTorusProductGraphPresentation
