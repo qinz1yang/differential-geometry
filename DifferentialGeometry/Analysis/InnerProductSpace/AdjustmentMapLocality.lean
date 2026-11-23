@@ -67,8 +67,8 @@ theorem adjustmentMap_id_eq (Q : Submodule ℝ H) [Q.HasOrthogonalProjection]
     clm_apply_starProjection_of_orth_le_ker Q J hQ z
 
 theorem id_stage_value (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] (J : H →L[ℝ] F)
-    (hQ : Qᗮ ≤ LinearMap.ker (J : H →ₗ[ℝ] F)) (ψ : H → ℝ) {z : H} {c : F} (hz : J z = c) :
-    ψ z ≠ 0 → J (Q.starProjection z) = c := fun _ => by
+    (hQ : Qᗮ ≤ LinearMap.ker (J : H →ₗ[ℝ] F)) {z : H} {c : F} (hz : J z = c) :
+    J (Q.starProjection z) = c := by
   rw [clm_apply_starProjection_of_orth_le_ker Q J hQ z, hz]
 
 theorem chain_level (Q : ℕ → Submodule ℝ H) [∀ n, (Q n).HasOrthogonalProjection]
