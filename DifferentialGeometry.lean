@@ -7113,6 +7113,7 @@ public import DifferentialGeometry.Geometry.Collapse.SlimArcExits
 public import DifferentialGeometry.Geometry.Collapse.SlimChartAlignment
 public import DifferentialGeometry.Geometry.Collapse.SlimEndCoordinates
 public import DifferentialGeometry.Geometry.Collapse.SlimEndFunctionFibre
+public import DifferentialGeometry.Geometry.Collapse.SlimEndGeometry
 public import DifferentialGeometry.Geometry.Collapse.SlimEndKind
 public import DifferentialGeometry.Geometry.Collapse.SlimExitOfPieces
 public import DifferentialGeometry.Geometry.Collapse.SlimFibreChart
