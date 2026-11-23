@@ -25033,6 +25033,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphIntoInve
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphOpen
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphPartition
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomologyTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLLevelCircles
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLManifoldTopology
