@@ -7841,7 +7841,6 @@ public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.Horosphe
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.LineDistanceSupport
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.LineSupportRiccati
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.SmoothDistanceLaplacian
-public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.SupportHessianOrder
 public import DifferentialGeometry.Geometry.Comparison.CanonicalGermAngle
 public import DifferentialGeometry.Geometry.Comparison.CenteredPairedChart
 public import DifferentialGeometry.Geometry.Comparison.CheegerGromov.Limit.NonnegativeCurvatureLimit
