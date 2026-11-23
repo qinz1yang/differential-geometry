@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Cros
 public import DifferentialGeometry.Geometry.Metric.ForwardTransfer
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitData
 public import DifferentialGeometry.Analysis.Real.SqrtBounds
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
