@@ -109,8 +109,12 @@ def patchSmoothDatumC (p : PersistentModelPatch F Hm T₀ α domain f t₀ x₀)
     (patchDatum p (ContinuousMap.id Hm.Carrier) N hnN).mono
       (fun t ht => ht) (fun y hy => hy)
   smooth := by
-    refine (DifferentialGeometry.RicciFlow.LongTime.contMDiff_domMap (HistEmb.tower F.observation p.n N hnN) p.first p.last
-      p.ordered).comp_contMDiffOn (p.smooth.mono ?_)
+    have hdom : ContMDiff (𝓡 3) (𝓡 3) ∞
+        ((HistEmb.tower F.observation p.n N hnN).domMap p.first p.last p.ordered) :=
+      (ContMDiff.subtypeVal_comp_iff _ _).mp
+        ((contMDiff_carrierHomeo ((HistEmb.tower F.observation p.n N hnN).stage_eq p.last)).comp
+          contMDiff_subtype_val)
+    refine hdom.comp_contMDiffOn (p.smooth.mono ?_)
     rintro ⟨t, y⟩ ⟨ht, hy⟩
     exact ⟨ht.1, hy⟩
 

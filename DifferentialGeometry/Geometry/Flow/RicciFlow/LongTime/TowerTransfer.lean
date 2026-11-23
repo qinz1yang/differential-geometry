@@ -20,12 +20,6 @@ theorem contMDiff_carrierHomeo {A B : OrientedThreeStage.{u}} (h : A = B) :
   subst h
   exact contMDiff_id
 
-theorem contMDiff_domMap {H K : ObservedHistory.{u}} (E : HistEmb H K)
-    (first last : Fin (H.eventCount + 1)) (hle : first ≤ last) :
-    ContMDiff (𝓡 3) (𝓡 3) ∞ (E.domMap first last hle) := by
-  refine (ContMDiff.subtypeVal_comp_iff _ _).mp ?_
-  exact (contMDiff_carrierHomeo (E.stage_eq last)).comp contMDiff_subtype_val
-
 theorem embed_lift_heq {H K : ObservedHistory.{u}} (E : HistEmb H K)
     {first last : Fin (H.eventCount + 1)} (ordered : first ≤ last)
     (j : Fin (H.eventCount + 1)) (hj1 : first ≤ j) (hj2 : j ≤ last)
@@ -62,7 +56,8 @@ theorem tower_lift_transfer {P : OrientedThreeStage.{u}} {g : P.Metric}
     (let h : embIdx E.le first ≤ embIdx E.le last :=
       (Fin.castLE_le_castLE_iff (Nat.succ_le_succ E.le)).mpr ordered; h),
     fun x => E.domMap first last ordered (φ x), ?_, ?_⟩
-  · exact (contMDiff_domMap E first last ordered).comp_contMDiffOn hφ
+  · exact ((ContMDiff.subtypeVal_comp_iff _ _).mp
+      ((contMDiff_carrierHomeo (E.stage_eq last)).comp contMDiff_subtype_val)).comp_contMDiffOn hφ
   · intro r r' hrr hr
     have hact : (T.history N).activeStage r' = embIdx E.le ((T.history n).activeStage r) := by
       have h := E.activeStage r
