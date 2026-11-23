@@ -3854,7 +3854,6 @@ public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.PartitionOfUn
 public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.ProductTest
 public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.Regularity
 public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.WeightedFlux
-public import DifferentialGeometry.Analysis.Parabolic.WeakEquationAffine
 public import DifferentialGeometry.Analysis.Parabolic.WeakEquationClassical
 public import DifferentialGeometry.Analysis.Parabolic.WeakEquationDensity
 public import DifferentialGeometry.Analysis.Parabolic.WeakEquationExhaustion
