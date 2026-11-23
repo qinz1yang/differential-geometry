@@ -4311,7 +4311,6 @@ public import DifferentialGeometry.Analysis.Sobolev.Hs.Defs
 public import DifferentialGeometry.Analysis.Sobolev.Hs.Density.FiniteSupport
 public import DifferentialGeometry.Analysis.Sobolev.Hs.HeatSemigroup.Basic
 public import DifferentialGeometry.Analysis.Sobolev.Hs.HeatSemigroup.Continuity
-public import DifferentialGeometry.Analysis.Sobolev.Hs.HeatSemigroup.Extension
 public import DifferentialGeometry.Analysis.Sobolev.Hs.Inclusion
 public import DifferentialGeometry.Analysis.Sobolev.Interpolation.AnnulusComparison
 public import DifferentialGeometry.Analysis.Sobolev.Interpolation.AnnulusEnergy
