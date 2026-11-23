@@ -14,10 +14,7 @@ open scoped ENNReal Manifold
 
 namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
-open DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Integral.Measure
 
 theorem modelVolume_neg_sq_le (n : ℕ) {q R : ℝ} (hn : 1 ≤ n)

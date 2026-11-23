@@ -2,9 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovSectionalThree
 public import DifferentialGeometry.Geometry.Curvature.RicciPullback
-public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 public import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
-public import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
 
 @[expose] public section
 
@@ -17,7 +15,6 @@ open scoped ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
-open DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 

@@ -5,7 +5,6 @@ public import DifferentialGeometry.Analysis.Integration.Interval.AsymptoticRatio
 public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Asymptotics
 public import Mathlib.MeasureTheory.Measure.OpenPos
 public import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
-public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.VolumePushforward
 
 @[expose] public section
 
@@ -18,11 +17,8 @@ open scoped ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
-open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Integral.Measure
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]

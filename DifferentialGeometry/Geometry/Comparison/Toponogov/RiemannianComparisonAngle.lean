@@ -14,7 +14,6 @@ open scoped ENNReal Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Toponogov
 
-open DifferentialGeometry
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H]

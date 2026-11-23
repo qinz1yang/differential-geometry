@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Comparison.Hessian.AlongGeodesic
 public import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.MetricExtension
 public import DifferentialGeometry.Geometry.Exponential.Variation.BranchHessian
 
-public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
 
@@ -15,7 +14,6 @@ open scoped ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.Geometry.Comparison.Hessian
 
-open DifferentialGeometry
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
 open DifferentialGeometry.Geometry.Riemannian.Exponential

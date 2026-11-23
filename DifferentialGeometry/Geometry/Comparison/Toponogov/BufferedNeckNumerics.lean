@@ -10,7 +10,6 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 theorem bufferedNeck_band_connector_bound {a : ℝ} (ha : 0 < a) :
     (13 / 12 : ℝ) * Real.sqrt ((10 * Real.pi) ^ 2 + Real.pi ^ 2) * a <
