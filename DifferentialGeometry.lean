@@ -1164,7 +1164,6 @@ public import DifferentialGeometry.Analysis.Convex.Tensor04SectionalNonnegativeC
 public import DifferentialGeometry.Analysis.Convex.TriangleComplement
 public import DifferentialGeometry.Analysis.Convex.TwoSegmentGraph
 public import DifferentialGeometry.Analysis.Convex.UnitInterval
-public import DifferentialGeometry.Analysis.Convex.UpperSupport
 public import DifferentialGeometry.Analysis.Convex.Weights
 public import DifferentialGeometry.Analysis.DenseExtension
 public import DifferentialGeometry.Analysis.Distribution.WeakEquation
