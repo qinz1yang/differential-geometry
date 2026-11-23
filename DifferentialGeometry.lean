@@ -4334,6 +4334,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.SmoothCompl
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.Uniform
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.UniformRS
 public import DifferentialGeometry.Analysis.Sobolev.Energy
+public import DifferentialGeometry.Analysis.Sobolev.Entropy.Relaxation
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Approximation.ContinuousTests
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.ChainRule.ChainRuleHigherK
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.ChainRule.CompChainRuleK
