@@ -29,12 +29,6 @@ def collarHeightPush (t : unitInterval) (s : EuclideanHalfSpace 1) :
   halfSpaceOneHomeomorph.symm
     ⟨max (s.val 0) ((t : ℝ) / 4), s.property.trans (le_max_left _ _)⟩
 
-private theorem collarHeightPush_coordinate (t : unitInterval) (s : EuclideanHalfSpace 1) :
-    (collarHeightPush t s).val 0 = max (s.val 0) ((t : ℝ) / 4) := by
-  exact congrArg Subtype.val
-    (halfSpaceOneHomeomorph.apply_symm_apply
-      ⟨max (s.val 0) ((t : ℝ) / 4), s.property.trans (le_max_left _ _)⟩)
-
 private theorem continuous_collarHeightPush :
     Continuous (fun p : unitInterval × EuclideanHalfSpace 1 => collarHeightPush p.1 p.2) := by
   apply halfSpaceOneHomeomorph.symm.continuous.comp
@@ -47,7 +41,7 @@ private theorem collarHeightPush_fixed (t : unitInterval) (s : EuclideanHalfSpac
   apply halfSpaceOneHomeomorph.injective
   apply Subtype.ext
   change (collarHeightPush t s).val 0 = s.val 0
-  rw [collarHeightPush_coordinate]
+  rw [show (collarHeightPush t s).val 0 = max (s.val 0) ((t : ℝ) / 4) from congrArg Subtype.val (halfSpaceOneHomeomorph.apply_symm_apply ⟨max (s.val 0) ((t : ℝ) / 4), s.property.trans (le_max_left _ _)⟩)]
   apply max_eq_left
   have ht := t.property.2
   linarith
@@ -56,7 +50,7 @@ private theorem collarHeightPush_source (t : unitInterval)
     (p : Torus × EuclideanHalfSpace 1) (hp : p ∈ halfCollarSource) :
     (p.1, collarHeightPush t p.2) ∈ halfCollarSource := by
   change (collarHeightPush t p.2).val 0 < 1
-  rw [collarHeightPush_coordinate]
+  rw [show (collarHeightPush t p.2).val 0 = max (p.2.val 0) ((t : ℝ) / 4) from congrArg Subtype.val (halfSpaceOneHomeomorph.apply_symm_apply ⟨max (p.2.val 0) ((t : ℝ) / 4), p.2.property.trans (le_max_left _ _)⟩)]
   apply max_lt hp
   have ht := t.property.2
   linarith
@@ -150,7 +144,7 @@ private theorem collarHeightPush_zero (s : EuclideanHalfSpace 1) :
   apply halfSpaceOneHomeomorph.injective
   apply Subtype.ext
   change (collarHeightPush 0 s).val 0 = s.val 0
-  rw [collarHeightPush_coordinate]
+  rw [show (collarHeightPush 0 s).val 0 = max (s.val 0) ((0 : ℝ) / 4) from congrArg Subtype.val (halfSpaceOneHomeomorph.apply_symm_apply ⟨max (s.val 0) ((0 : ℝ) / 4), s.property.trans (le_max_left _ _)⟩)]
   simpa using max_eq_left s.property
 
 private theorem collarPush_zero {C : CompactCarrier.{u}} {n : ℕ}
@@ -195,7 +189,8 @@ private theorem collarPush_interior {C : CompactCarrier.{u}} {n : ℕ}
       (T.collar j).toOpenPartialHomeomorph.injOn hk hp' (heq.trans hformula)
     have hz : max (p.2.val 0) ((t : ℝ) / 4) = 0 := by
       have heh := congrArg (fun q : Torus × EuclideanHalfSpace 1 => q.2.val 0) he
-      simpa only [collarHeightPush_coordinate, halfZero, DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint] using heh.symm
+      have hcoord : (collarHeightPush t p.2).val 0 = max (p.2.val 0) ((t : ℝ) / 4) := congrArg Subtype.val (halfSpaceOneHomeomorph.apply_symm_apply ⟨max (p.2.val 0) ((t : ℝ) / 4), p.2.property.trans (le_max_left _ _)⟩)
+      simpa only [hcoord, halfZero, DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint] using heh.symm
     rcases h with hx | ht
     · have hle : p.2.val 0 ≤ 0 := by
         have hm := le_max_left (p.2.val 0) ((t : ℝ) / 4)
