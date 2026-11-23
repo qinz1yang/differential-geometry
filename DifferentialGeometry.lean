@@ -10470,6 +10470,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageChainSmoothBases.Defs
 public import DifferentialGeometry.Geometry.Fibration.StageChainSmoothBasesEuclid
 public import DifferentialGeometry.Geometry.Fibration.StageChainSubmersion
 public import DifferentialGeometry.Geometry.Fibration.StageChainSubmersionInputs
+public import DifferentialGeometry.Geometry.Fibration.StageChainSupport
 public import DifferentialGeometry.Geometry.Fibration.StageChainWithAdjustmentBound
 public import DifferentialGeometry.Geometry.Fibration.StageChainWitness
 public import DifferentialGeometry.Geometry.Fibration.StageChainZeroBaseDomains
