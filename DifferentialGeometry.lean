@@ -6974,7 +6974,6 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfa
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorBudget
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorCompletion
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorCut
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorEmbedding
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorFirstScale
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorLocalModel
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorRanks
