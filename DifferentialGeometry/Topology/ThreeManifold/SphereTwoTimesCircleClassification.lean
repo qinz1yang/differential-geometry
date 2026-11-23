@@ -1,7 +1,5 @@
 module
 
-public import Mathlib.Geometry.Manifold.SmoothEmbedding
-public import DifferentialGeometry.Topology.ThreeManifold.StandardFactors
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientationGlue
 public import DifferentialGeometry.Topology.Ehresmann.CircleFibreTransportApplications
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.DoubleCylinderClosing

@@ -3,10 +3,8 @@ module
 public import DifferentialGeometry.Topology.Diffeomorph.FiberwiseAffine
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.CapFilling
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.BallComplementCylinder
-public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
 public import DifferentialGeometry.Geometry.Neck.CylinderReference
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.CapCylinder
-public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section

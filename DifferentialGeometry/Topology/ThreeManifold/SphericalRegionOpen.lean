@@ -2,8 +2,6 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.SphericalRegionExterior
 public import DifferentialGeometry.Topology.Manifold.OpenSubmanifold
-public import DifferentialGeometry.Topology.Manifold.InteriorChart
-public import DifferentialGeometry.Topology.SphereSeparation.HalfSpaceClosure
 
 public section
 
