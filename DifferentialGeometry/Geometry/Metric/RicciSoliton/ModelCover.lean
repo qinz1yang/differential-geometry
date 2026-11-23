@@ -293,16 +293,6 @@ theorem solitonModelCoveringDeckQuotientPotential_apply
     solitonModelCoveringDeckQuotientPotential hπ (Quotient.mk'' x) = Fpot x :=
   rfl
 
-theorem solitonModelCoveringDeckQuotientPotential_continuous
-    {h : SmoothRiemannianMetric J N} {Fpot : C^∞⟮J, N; Real⟯}
-    {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; Real⟯}
-    {cover : N → M}
-    (hπ : solitonModelCovering h Fpot g f cover) :
-    Continuous (solitonModelCoveringDeckQuotientPotential hπ) := by
-  exact Fpot.contMDiff.continuous.quotient_lift (fun x y hxy => by
-    rcases hxy with ⟨gamma, rfl⟩
-    exact solitonModelCovering_deckGroup_potential hπ gamma y)
-
 theorem solitonModelCoveringDeckQuotientPotential_eq_target
     [SimplyConnectedSpace N] [LocallyPathConnectedSpace N]
     {h : SmoothRiemannianMetric J N} {Fpot : C^∞⟮J, N; Real⟯}
