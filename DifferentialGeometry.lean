@@ -27147,7 +27147,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.CapCoreAbsorption
 public import DifferentialGeometry.Topology.ThreeManifold.CapCoreBallReplacement
 public import DifferentialGeometry.Topology.ThreeManifold.CapCoreSimplyConnected
 public import DifferentialGeometry.Topology.ThreeManifold.CapCoverClassification
-public import DifferentialGeometry.Topology.ThreeManifold.CapNormalization
 public import DifferentialGeometry.Topology.ThreeManifold.CappedCoreBandGluing
 public import DifferentialGeometry.Topology.ThreeManifold.CappedCoreCylinderGluing
 public import DifferentialGeometry.Topology.ThreeManifold.CappingCover
@@ -28705,7 +28704,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.MinimizingArmExistence
 public import DifferentialGeometry.Topology.ThreeManifold.Monodromy
 public import DifferentialGeometry.Topology.ThreeManifold.NestedBallRecapping
 public import DifferentialGeometry.Topology.ThreeManifold.NoncompactVanishingNucleus
-public import DifferentialGeometry.Topology.ThreeManifold.NormalizedUncapping
 public import DifferentialGeometry.Topology.ThreeManifold.OrientationDegree
 public import DifferentialGeometry.Topology.ThreeManifold.OrientedChartNeighborhood
 public import DifferentialGeometry.Topology.ThreeManifold.OrientedChartSimplex
@@ -28983,7 +28981,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.UncappingLocalMap
 public import DifferentialGeometry.Topology.ThreeManifold.UncappingOrientation
 public import DifferentialGeometry.Topology.ThreeManifold.UncappingOrientationUniqueness
 public import DifferentialGeometry.Topology.ThreeManifold.UncappingProjection
-public import DifferentialGeometry.Topology.ThreeManifold.UncappingProjectionInterior
 public import DifferentialGeometry.Topology.ThreeManifold.UncappingReparametrization
 public import DifferentialGeometry.Topology.ThreeManifold.UncappingSeam
 public import DifferentialGeometry.Topology.ThreeManifold.UncappingSmoothStructure
