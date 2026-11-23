@@ -1319,7 +1319,6 @@ public import DifferentialGeometry.Analysis.Elliptic.LaplacianDifference.TameBou
 public import DifferentialGeometry.Analysis.Elliptic.Lichnerowicz
 public import DifferentialGeometry.Analysis.Elliptic.LichnerowiczSpectral
 public import DifferentialGeometry.Analysis.Elliptic.Liouville
-public import DifferentialGeometry.Analysis.Elliptic.LipschitzSupersolution
 public import DifferentialGeometry.Analysis.Elliptic.MetricDensity
 public import DifferentialGeometry.Analysis.Elliptic.MetricEllipticCoeff
 public import DifferentialGeometry.Analysis.Elliptic.MetricExtension
