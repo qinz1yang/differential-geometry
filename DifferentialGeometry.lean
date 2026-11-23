@@ -26933,7 +26933,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HalfCol
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HalfSpacePoint
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HalfSpacePointCoord
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HyperbolicPieceGroup
-public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HyperbolicPieceGroupFI
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Incompressibility
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.OrientationTransport

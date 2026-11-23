@@ -1,7 +1,9 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Geometrization.PrimeGeometricDecompositionZeroCut
-public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HyperbolicPieceGroupFI
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusDecompositionPresentation
+public import DifferentialGeometry.Topology.Manifold.Boundary.Collar
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.PrimeGeometricDecompositionWithToriProfile
 
 @[expose] public section
 
