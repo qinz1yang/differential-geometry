@@ -499,20 +499,6 @@ theorem sourceCompactSet_isCompact
   rw [hImage]
   exact hK
 
-private theorem isCompact_subtype_preimage_of_subset
-    {α : Type*} [TopologicalSpace α] {s K : Set α}
-    (hK : IsCompact K) (hKs : K ⊆ s) :
-    IsCompact ((Subtype.val : s -> α) ⁻¹' K) := by
-  apply Subtype.isCompact_iff.mpr
-  have hImage : Subtype.val '' ((Subtype.val : s -> α) ⁻¹' K) = K := by
-    ext x
-    constructor
-    · rintro ⟨y, hyK, rfl⟩
-      exact hyK
-    · intro hxK
-      exact ⟨⟨x, hKs hxK⟩, hxK, rfl⟩
-  exact hImage.symm ▸ hK
-
 theorem targetCompactSet_isCompact
     {X : PointedFlowSeq (I := I)}
     {P : PointedRiemannianManifold (I := I)}
@@ -534,7 +520,8 @@ theorem targetCompactSet_isCompact
     (X.term (subseq k)).topology
   change IsCompact ((Subtype.val : TargetDomain (I := I) Φ k ->
       (X.term (subseq k)).M) ⁻¹' K)
-  exact isCompact_subtype_preimage_of_subset hK hKtgt
+  exact Topology.IsInducing.subtypeVal.isCompact_preimage' hK
+    (by rintro x hx; exact ⟨⟨x, hKtgt hx⟩, rfl⟩)
 
 structure SourceDomainMetricData
     {X : PointedFlowSeq (I := I)}
