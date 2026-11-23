@@ -24615,6 +24615,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BallUnionMeetingDisk
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallWindingObstruction
 public import DifferentialGeometry.Topology.PiecewiseLinear.BandForbiddenBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.Barycentric
+public import DifferentialGeometry.Topology.PiecewiseLinear.BentTetrahedraModel
 public import DifferentialGeometry.Topology.PiecewiseLinear.BettiPolyhedra
 public import DifferentialGeometry.Topology.PiecewiseLinear.Bicollar
 public import DifferentialGeometry.Topology.PiecewiseLinear.BicollarBands
@@ -25647,7 +25648,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.JordanDiskPasting
 public import DifferentialGeometry.Topology.PiecewiseLinear.JordanRelativeMatching
 public import DifferentialGeometry.Topology.PiecewiseLinear.KinkedBlockCoordinates
 public import DifferentialGeometry.Topology.PiecewiseLinear.LabelledCell
-public import DifferentialGeometry.Topology.PiecewiseLinear.LabelledCellFixture
 public import DifferentialGeometry.Topology.PiecewiseLinear.LabelledCellWitness
 public import DifferentialGeometry.Topology.PiecewiseLinear.LabelledNormalization
 public import DifferentialGeometry.Topology.PiecewiseLinear.LateralAnnulusLevels

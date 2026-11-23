@@ -6,7 +6,7 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallMarkedExtension
-public import DifferentialGeometry.Topology.PiecewiseLinear.LabelledCellFixture
+public import DifferentialGeometry.Topology.PiecewiseLinear.BentTetrahedraModel
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOn
 
 @[expose] public section
