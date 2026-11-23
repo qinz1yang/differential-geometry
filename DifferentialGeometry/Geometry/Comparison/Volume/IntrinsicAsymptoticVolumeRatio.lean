@@ -6,6 +6,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scali
 public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball.EuclideanUpper
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 public import DifferentialGeometry.Geometry.Curvature.Bounds.RiemannTensorOperator
+public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicAsymptoticVolumeRatio.Defs
 
 @[expose] public section
 
@@ -21,9 +22,6 @@ open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
 open DifferentialGeometry.Integral.Measure
 open scoped _root_.Manifold ContDiff ENNReal _root_.Topology
-
-protected def euclideanUnitBallVolume (n : ℕ) : ℝ≥0∞ :=
-  (volume : Measure (EuclideanSpace ℝ (Fin n))) (Metric.ball 0 1)
 
 protected theorem euclideanUnitBallVolume_pos (n : ℕ) : 0 < DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume n :=
   Metric.measure_ball_pos volume 0 (by norm_num)
@@ -55,15 +53,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 private local instance avrMeasurable : MeasurableSpace M := borel M
 private local instance avrBorel : BorelSpace M := ⟨rfl⟩
-
-protected def normalizedBallVolumeRatio (g : SmoothRiemannianMetric I M) (p : M)
-    (r : ℝ) : ℝ≥0∞ :=
-  riemannianVolumeMeasure (I := I) (M := M) g (riemannianBallOf g p r) /
-    (DifferentialGeometry.Geometry.Comparison.Volume.euclideanUnitBallVolume (Module.finrank ℝ E) *
-      ENNReal.ofReal (r ^ Module.finrank ℝ E))
-
-protected def asymptoticVolumeRatio (g : SmoothRiemannianMetric I M) (p : M) : ℝ≥0∞ :=
-  ⨅ (r : ℝ) (_ : 0 < r), DifferentialGeometry.Geometry.Comparison.Volume.normalizedBallVolumeRatio g p r
 
 protected theorem asymptoticVolumeRatio_le_ratio (g : SmoothRiemannianMetric I M) (p : M)
     {r : ℝ} (hr : 0 < r) :
