@@ -273,13 +273,6 @@ omit [NeZero (Module.finrank ℝ E)] in
       tensorSobolevWeight (I := I) (M := M) i θ * T.coeff i := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem tensorFractionalPower_opNorm_le_one {g : SmoothRiemannianMetric I M}
-    {r s : ℕ} {σ : ℝ}
-    (θ : ℝ) :
-    ‖tensorFractionalPower (I := I) (M := M) (g := g) (r := r) (s := s) (σ := σ) θ‖ ≤ 1 :=
-  LinearMap.mkContinuous_norm_le _ zero_le_one _
-
-omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorFractionalPower_norm {g : SmoothRiemannianMetric I M}
     {r s : ℕ} {σ : ℝ}
     (θ : ℝ) (T : TensorHs (I := I) (M := M) g r s σ) :
@@ -546,13 +539,6 @@ theorem tensorLambdaPower_norm {g : SmoothRiemannianMetric I M}
     (sh : ℝ) (T : TensorHs (I := I) (M := M) g r s σ) :
     ‖tensorLambdaPower (I := I) (M := M) (g := g) (r := r) (s := s) sh T‖ = ‖T‖ :=
   TensorHs.norm_lambdaPowerFun (I := I) (M := M) sh T
-
-omit [NeZero (Module.finrank ℝ E)] in
-theorem tensorLambdaPower_opNorm_le_one {g : SmoothRiemannianMetric I M}
-    {r s : ℕ} {σ : ℝ}
-    (sh : ℝ) :
-    ‖tensorLambdaPower (I := I) (M := M) (g := g) (r := r) (s := s) (σ := σ) sh‖ ≤ 1 :=
-  LinearMap.mkContinuous_norm_le _ zero_le_one _
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorLambdaPower_eq_fractionalPower
