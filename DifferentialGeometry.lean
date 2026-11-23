@@ -12918,7 +12918,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterThinAmb
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterThinCase1
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterTransferLocal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterTransferVolume
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterTwoLevelTime
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterTwoLevelTimeEstimates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterTwoLevelTimeEstimatesExtended
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OutgoingSurvivor
