@@ -8959,7 +8959,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Rigi
 public import DifferentialGeometry.Geometry.Comparison.Volume.SegmentBallIntegral
 public import DifferentialGeometry.Geometry.Comparison.Volume.SegmentRadialDensity
 public import DifferentialGeometry.Geometry.Comparison.Volume.SmallBall
-public import DifferentialGeometry.Geometry.Comparison.Volume.SmallBallBounds
 public import DifferentialGeometry.Geometry.Comparison.Volume.SmallBallRatio
 public import DifferentialGeometry.Geometry.Comparison.Volume.SmallRadius
 public import DifferentialGeometry.Geometry.Comparison.Volume.UniversalCoverBall
