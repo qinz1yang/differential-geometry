@@ -953,7 +953,6 @@ public import DifferentialGeometry.Analysis.Calculus.UpperSupport.ClockBarrier
 public import DifferentialGeometry.Analysis.Calculus.UpperSupport.Growth
 public import DifferentialGeometry.Analysis.Calculus.UpperSupport.Monotonicity
 public import DifferentialGeometry.Analysis.Calculus.UpperSupport.Propagation
-public import DifferentialGeometry.Analysis.Calculus.UpperSupport.QuadraticPerturbation
 public import DifferentialGeometry.Analysis.Calculus.UpperSupport.Reparametrization
 public import DifferentialGeometry.Analysis.Calculus.UpperSupport.Semicontinuity
 public import DifferentialGeometry.Analysis.Calculus.UpperSupport.UnitDirections
