@@ -5,6 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.OpenSubtype
 public import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
 public import Mathlib.Geometry.Manifold.SmoothEmbedding
 public import DifferentialGeometry.Topology.Manifold.LocalSliceManifold
+public import DifferentialGeometry.Topology.Manifold.SubmersionFiber.Defs
 
 @[expose] public section
 
@@ -24,11 +25,6 @@ variable {E F K H H' M N : Type*}
   [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace H' N]
   {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F H'} [I.Boundaryless]
   {f : M → N} {x : M}
-
-def projectionChart (h : Manifold.IsSubmersionAtOfComplement K I J ∞ f x) :
-    OpenPartialHomeomorph M (F × K) :=
-  (h.domChart.trans I.toHomeomorph.toOpenPartialHomeomorph).trans
-    h.equiv.toHomeomorph.toOpenPartialHomeomorph
 
 private theorem projectionChart_source (h : Manifold.IsSubmersionAtOfComplement K I J ∞ f x) :
     (projectionChart h).source = h.domChart.source := by
@@ -75,14 +71,6 @@ private theorem projectionChart_fiber_iff
       exact h.source_subset_preimage_source (by simpa only [projectionChart_source] using hz)
     · simpa only [OpenPartialHomeomorph.extend_source] using h.mem_codChart_source
 
-def fiberChart (y : N) (x₀ : {z : M // f z = y})
-    (h : Manifold.IsSubmersionAtOfComplement K I J ∞ f x₀.1) :
-    OpenPartialHomeomorph {z : M // f z = y} K :=
-  subsetSliceChart {z : M | f z = y} x₀ (projectionChart h) ((h.codChart.extend J) y)
-    (fun z hz ↦ by
-      change f z = y ↔ _
-      simpa only [x₀.2] using projectionChart_fiber_iff h hz)
-
 private theorem fiberChart_symm_apply (y : N) (x₀ : {z : M // f z = y})
     (h : Manifold.IsSubmersionAtOfComplement K I J ∞ f x₀.1)
     {z : K} (hz : z ∈ (fiberChart y x₀ h).target) :
@@ -117,19 +105,6 @@ private theorem fiberChart_transition_contDiffOn (y : N)
     ((projectionChart_contMDiffOn h₂).comp
       ((fiberChart_symm_contMDiffOn y x₁ h₁).mono Set.inter_subset_left)
       (fun z hz ↦ hz.2))
-
-@[reducible]
-def submersionFiberChartedSpace (f : M → N) (y : N)
-    (h : ∀ x, f x = y → Manifold.IsSubmersionAtOfComplement K I J ∞ f x) :
-    ChartedSpace K {x : M // f x = y} where
-  atlas := Set.range (fun x : {x : M // f x = y} ↦ fiberChart y x (h x.1 x.2))
-  chartAt := fun x ↦ fiberChart y x (h x.1 x.2)
-  mem_chart_source := by
-    intro x
-    change x.1 ∈ (projectionChart (h x.1 x.2)).source
-    rw [projectionChart_source]
-    exact (h x.1 x.2).mem_domChart_source
-  chart_mem_atlas := fun x ↦ ⟨x, rfl⟩
 
 theorem submersionFiberIsManifold (f : M → N) (y : N)
     (h : ∀ x, f x = y → Manifold.IsSubmersionAtOfComplement K I J ∞ f x) :
@@ -234,14 +209,6 @@ section FiniteDimensional
 
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
   [J.Boundaryless] [IsManifold I ∞ M] [IsManifold J ∞ N]
-
-@[reducible]
-def regularFiberChartedSpace (f : M → N) (y : N) (hf : ContMDiff I J ∞ f)
-    (hreg : ∀ x, f x = y → Function.Surjective (mfderiv I J f x)) :
-    ChartedSpace (Fin (Module.finrank ℝ E - Module.finrank ℝ F) → ℝ)
-      {x : M // f x = y} :=
-  submersionFiberChartedSpace f y
-    (fun x hx ↦ isSubmersionAtOfComplement_of_surjective_mfderiv f hf x (hreg x hx))
 
 theorem regularFiberIsManifold (f : M → N) (y : N) (hf : ContMDiff I J ∞ f)
     (hreg : ∀ x, f x = y → Function.Surjective (mfderiv I J f x)) :

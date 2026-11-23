@@ -23760,6 +23760,7 @@ public import DifferentialGeometry.Topology.Manifold.Submersion.CircleFiber
 public import DifferentialGeometry.Topology.Manifold.Submersion.Descent
 public import DifferentialGeometry.Topology.Manifold.SubmersionCompactRestriction
 public import DifferentialGeometry.Topology.Manifold.SubmersionFiber
+public import DifferentialGeometry.Topology.Manifold.SubmersionFiber.Defs
 public import DifferentialGeometry.Topology.Manifold.SubmersionOpenMap
 public import DifferentialGeometry.Topology.Manifold.SubmersionOpenMapApplications
 public import DifferentialGeometry.Topology.Manifold.Sum
