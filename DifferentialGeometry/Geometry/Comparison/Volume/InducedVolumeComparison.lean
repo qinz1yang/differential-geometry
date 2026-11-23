@@ -1,20 +1,13 @@
 module
 
-public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovSectionalThree
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Covering
 public import DifferentialGeometry.Geometry.Comparison.Volume.RiemannianBallVolumeComparison
 public import DifferentialGeometry.Geometry.Comparison.Volume.InteriorBallLowerBound
 public import DifferentialGeometry.Geometry.Comparison.Volume.CurvatureScale
-public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Convergence
-public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
 public import DifferentialGeometry.Geometry.Measure.BallVolumeFiniteness
-public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianConeScale
 public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
-public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
-public import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
-public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 public import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
 public import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
-public import DifferentialGeometry.Topology.ThreeManifold.CapCore
 
 @[expose] public section
 
@@ -27,7 +20,6 @@ open scoped Bundle ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.Geometry.Comparison.Volume
 
-open DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
@@ -157,17 +149,6 @@ private theorem inducedPackage_elim (g : SmoothRiemannianMetric I M)
   have : CompleteSpace M := riemannianMetricComplete_iff_inducedEMetricSpace.mp hg
   exact h (isMetricNorm_of_smoothRiemannianMetric g)
 
-omit [I.Boundaryless] [SigmaCompactSpace M] [ConnectedSpace M] in
-private theorem sectionalBoundedBelowAt_of_ofReal_le_curvatureRadius_aux
-    (g : SmoothRiemannianMetric I M) {p : M} {r : ℝ} (hr : 0 < r)
-    (hR : ENNReal.ofReal r ≤ curvatureRadius g p) :
-    ∀ q ∈ riemannianBallOf g p r, SectionalBoundedBelowAt g q (-(r ^ 2)⁻¹) := by
-  rcases hR.lt_or_eq with hlt | heq
-  · exact fun q hq => sectionalBoundedBelowAt_of_lt_curvatureRadius g hlt hq
-  · have hfin : curvatureRadius g p ≠ ⊤ := heq ▸ ENNReal.ofReal_ne_top
-    have hreal : (curvatureRadius g p).toReal = r := by
-      rw [← heq, ENNReal.toReal_ofReal hr.le]
-    simpa only [hreal] using sectionalBoundedBelowAt_of_curvatureRadius_ne_top g hfin
 
 theorem ballVolume_cross_of_sectional_three (g : SmoothRiemannianMetric I M)
     (hg : RiemannianMetricComplete (I := I) g) (hdim : Module.finrank ℝ E = 3) (p : M)
@@ -222,7 +203,7 @@ theorem ballVolume_twice_scale_le_of_le_curvatureRadius (g : SmoothRiemannianMet
     (ballVolume g p (2 * ρ)).toReal / (2 * ρ) ^ 3 ≤
       (3 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) * w :=
   ballVolume_twice_scale_le_of_attained g hg hdim p hw hr hρ hrρ hvol
-    (sectionalBoundedBelowAt_of_ofReal_le_curvatureRadius_aux g (by positivity) hRp)
+    (sectionalBoundedBelowAt_of_ofReal_le_curvatureRadius g (by positivity) hRp)
 
 theorem ballVolume_scale_lower_of_le_curvatureRadius (g : SmoothRiemannianMetric I M)
     (hg : RiemannianMetricComplete (I := I) g) (hdim : Module.finrank ℝ E = 3) (p : M)
@@ -232,7 +213,7 @@ theorem ballVolume_scale_lower_of_le_curvatureRadius (g : SmoothRiemannianMetric
     0 < w / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) ∧
       w / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) ≤ (ballVolume g p ρ).toReal / ρ ^ 3 :=
   ballVolume_scale_lower_of_attained g hg hdim p hw hu hρ hρu hvol
-    (sectionalBoundedBelowAt_of_ofReal_le_curvatureRadius_aux g hu hRp)
+    (sectionalBoundedBelowAt_of_ofReal_le_curvatureRadius g hu hRp)
 
 end ComparisonMoves
 
@@ -399,7 +380,6 @@ end DifferentialGeometry.Geometry.Comparison.Volume
 
 namespace DifferentialGeometry.Integral.Measure
 
-open DifferentialGeometry
 open DifferentialGeometry.Geometry.Riemannian
 open MeasureTheory Set
 

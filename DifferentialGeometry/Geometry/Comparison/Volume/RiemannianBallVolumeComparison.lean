@@ -1,9 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Covering
 public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovSectionalThree
-public import DifferentialGeometry.Geometry.Comparison.Volume.Model
-public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
-public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Convergence
 public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
 
 @[expose] public section
@@ -22,8 +20,6 @@ section Instances
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
 
-open DifferentialGeometry
-open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Collapse
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -31,17 +27,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
 
-omit [I.Boundaryless] [SigmaCompactSpace M] [ConnectedSpace M] in
-private theorem sectionalBoundedBelowAt_of_ofReal_le_curvatureRadius_aux
-    (g : SmoothRiemannianMetric I M) {p : M} {r : ℝ} (hr : 0 < r)
-    (hR : ENNReal.ofReal r ≤ curvatureRadius g p) :
-    ∀ q ∈ riemannianBallOf g p r, SectionalBoundedBelowAt g q (-(r ^ 2)⁻¹) := by
-  rcases hR.lt_or_eq with hlt | heq
-  · exact fun q hq => sectionalBoundedBelowAt_of_lt_curvatureRadius g hlt hq
-  · have hfin : curvatureRadius g p ≠ ⊤ := heq ▸ ENNReal.ofReal_ne_top
-    have hreal : (curvatureRadius g p).toReal = r := by
-      rw [← heq, ENNReal.toReal_ofReal hr.le]
-    simpa only [hreal] using sectionalBoundedBelowAt_of_curvatureRadius_ne_top g hfin
 
 omit [I.Boundaryless] [ConnectedSpace M] in
 private theorem inducedPackage_elim (g : SmoothRiemannianMetric I M)
@@ -81,7 +66,7 @@ theorem ballVolume_div_cube_le_of_le_curvatureRadius (g : SmoothRiemannianMetric
     rw [collapseBallVolume_eq_comparison g hEnorm]
     exact localBishopGromov_upper_sectional_three g hEnorm hdim p
       (inv_nonneg.mpr (sq_nonneg R)) hR
-      (sectionalBoundedBelowAt_of_ofReal_le_curvatureRadius_aux g hR hRp)
+      (sectionalBoundedBelowAt_of_ofReal_le_curvatureRadius g hR hRp)
   have hvol : euclideanUnitBallVolume 3 = 4 * Real.pi / 3 := by
     rw [← euclidean_volume_unitBall 3 (by norm_num), EuclideanSpace.volume_ball_fin_three]
     simp only [ENNReal.ofReal_one, one_pow, one_mul]
