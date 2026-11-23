@@ -16104,8 +16104,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.CanonicalNeig
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.CanonicalNeighborhood.SpatialCanonicalWitnessMonotone
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.CanonicalNeighborhood.ThroughSurgery
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.CanonicalNeighborhood.UniformEstimates
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Compactness.Limits.LocalFlowCurvatureDerivativeBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Compactness.Limits.LocalFlowsOnLimitBalls
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Compactness.Limits.TracedRegionFixedScaleFlowLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Compactness.Limits.TracedRegionSeedVolumeLowerBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.BaseHornMetricEvent
