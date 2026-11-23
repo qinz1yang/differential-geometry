@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.Boundary.Completion
+public import DifferentialGeometry.Geometry.Boundary.InteriorCompletion
 public import DifferentialGeometry.Geometry.Collapse.Boundary.Scale
 public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelChartFamily
 
@@ -25,6 +25,18 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 attribute [local instance] interiorCharted interiorManifold
 
 attribute [local instance] DifferentialGeometry.Geometry.Collapse.connectedSpace_pieceInterior_top
+
+structure BoundaryCompletion (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
+    (g : SmoothRiemannianMetric W.model W.Carrier) where
+  metric : SmoothRiemannianMetric 𝓘(ℝ, E3) (W.pieceInterior ⊤)
+  agree : Set (W.pieceInterior ⊤)
+  isOpen_agree : IsOpen agree
+  far_subset_agree :
+    {x : W.pieceInterior ⊤ | ENNReal.ofReal 4 ≤ distanceToBoundary W g x} ⊆ agree
+  inner_eq_on_agree : ∀ x ∈ agree, metric.inner x = (pieceInteriorMetric W g ⊤).inner x
+  inner_le : ∀ (x : W.pieceInterior ⊤) (v : TangentSpace 𝓘(ℝ, E3) x),
+    (pieceInteriorMetric W g ⊤).inner x v v ≤ metric.inner x v v
+  complete : @CompleteSpace (W.pieceInterior ⊤) (inducedMetricSpace metric).toUniformSpace
 
 abbrev BoundaryCharts (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier)

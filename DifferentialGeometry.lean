@@ -6336,7 +6336,6 @@ public import DifferentialGeometry.Geometry.CenterOfMass.NormalCoordinates.Equat
 public import DifferentialGeometry.Geometry.Collapse.AnnularAdaptedCoordinates
 public import DifferentialGeometry.Geometry.Collapse.BindingThresholds
 public import DifferentialGeometry.Geometry.Collapse.Boundary.Charts
-public import DifferentialGeometry.Geometry.Collapse.Boundary.Completion
 public import DifferentialGeometry.Geometry.Collapse.Boundary.Cusp
 public import DifferentialGeometry.Geometry.Collapse.Boundary.Dichotomy
 public import DifferentialGeometry.Geometry.Collapse.Boundary.HeightAlignment
