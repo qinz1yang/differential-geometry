@@ -13144,7 +13144,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.Win
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.WindowGlueSeedScale
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallnessUnderRescaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmoothFirstExit
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmoothFlowFamilyFromEarlierTime
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmoothFlowFamilyWithEinsteinDefectFromEarlierTime
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmoothedEmbedding
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmoothedPhysicalMapClosedEnd
