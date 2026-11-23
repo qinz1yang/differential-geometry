@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metr
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LocalFlowLimitWindowTransfer
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CurvatureOperatorStability
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LocalPointedFlowLimitNoncollapsing
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCrossingJets
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingScalarEvolutionRate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionLocalLimitDepthSchedule
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.TensorConvergence
 public import DifferentialGeometry.Topology.SigmaCompactOpen
