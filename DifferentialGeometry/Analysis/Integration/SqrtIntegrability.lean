@@ -23,18 +23,12 @@ private theorem sqrt_le_sqrt_mul_rpow {u t A : ℝ} (ht : 0 < t)
       rw [Real.sqrt_div' A ht.le, Real.rpow_neg ht.le, ← Real.sqrt_eq_rpow,
         div_eq_mul_inv]
 
-private theorem intervalIntegrable_sub_rpow (a b : ℝ) :
-    IntervalIntegrable (fun t : ℝ => (t - a) ^ (-(1 / 2 : ℝ))) volume a b := by
-  simpa only [zero_add, sub_add_cancel] using
-    (intervalIntegral.intervalIntegrable_rpow' (a := 0) (b := b - a)
-      (by norm_num : -1 < -(1 / 2 : ℝ))).comp_sub_right a
-
 theorem intervalIntegrable_sqrt_of_sub_mul_le {f : ℝ → ℝ} {a b A : ℝ}
     (hab : a ≤ b)
     (hf : AEStronglyMeasurable f (volume.restrict (Ioc a b)))
     (hbound : ∀ᵐ t ∂volume.restrict (Ioc a b), (t - a) * f t ≤ A) :
     IntervalIntegrable (fun t => Real.sqrt (f t)) volume a b := by
-  apply ((intervalIntegrable_sub_rpow a b).const_mul (Real.sqrt A)).mono_fun'
+  apply ((show IntervalIntegrable (fun t : ℝ => (t - a) ^ (-(1 / 2 : ℝ))) volume a b from by simpa only [zero_add, sub_add_cancel] using (intervalIntegral.intervalIntegrable_rpow' (a := 0) (b := b - a) (by norm_num : -1 < -(1 / 2 : ℝ))).comp_sub_right a).const_mul (Real.sqrt A)).mono_fun'
   · rw [uIoc_of_le hab]
     exact Real.continuous_sqrt.comp_aestronglyMeasurable hf
   · rw [uIoc_of_le hab]
@@ -49,7 +43,7 @@ theorem integral_sqrt_le_of_sub_mul_le {f : ℝ → ℝ} {a b A : ℝ}
     (hbound : ∀ᵐ t ∂volume.restrict (Ioc a b), (t - a) * f t ≤ A) :
     (∫ t in a..b, Real.sqrt (f t)) ≤ 2 * Real.sqrt A * Real.sqrt (b - a) := by
   have hi := intervalIntegrable_sqrt_of_sub_mul_le hab hf hbound
-  have hg := (intervalIntegrable_sub_rpow a b).const_mul (Real.sqrt A)
+  have hg := (show IntervalIntegrable (fun t : ℝ => (t - a) ^ (-(1 / 2 : ℝ))) volume a b from by simpa only [zero_add, sub_add_cancel] using (intervalIntegral.intervalIntegrable_rpow' (a := 0) (b := b - a) (by norm_num : -1 < -(1 / 2 : ℝ))).comp_sub_right a).const_mul (Real.sqrt A)
   have hle : (∫ t in a..b, Real.sqrt (f t)) ≤
       ∫ t in a..b, Real.sqrt A * (t - a) ^ (-(1 / 2 : ℝ)) := by
     rw [intervalIntegral.integral_of_le hab, intervalIntegral.integral_of_le hab]
