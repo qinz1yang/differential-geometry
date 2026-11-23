@@ -8698,7 +8698,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCornerRayF
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCornerRayPoleFrameHalfSpace
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryFlowExitDomain
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryFlowJacobi
-public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryFlowJacobiDerivative
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryGeodesicRegularity
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryHessianNeighborhood
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorAtlasMetric
