@@ -25506,7 +25506,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LongitudeFoliation
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopClassReparametrization
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCap
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCapCollar
-public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCapMap
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCapPrism
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCapSide
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCapSource
