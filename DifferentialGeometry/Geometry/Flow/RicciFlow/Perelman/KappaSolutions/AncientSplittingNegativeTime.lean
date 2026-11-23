@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSplitting.Basic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSplittingNegativeTime.Defs
 
 @[expose] public section
 
@@ -40,27 +41,6 @@ local instance splittingNegativeTimeLocallyPathConnected :
 local instance splittingNegativeTimeSemilocallySimplyConnected :
     SemilocallySimplyConnectedSpace F.M :=
   manifold_semilocallySimplyConnectedSpace (I := I) (M := F.M)
-
-def NegativeTimeUniversalCoverSplitting : Prop :=
-  ∃ G : PointedFlowData.{u, 0, 0} (I := 𝓡 2) ancientTimeInterval,
-    let _ : TopologicalSpace G.M := G.topology
-    let _ : ChartedSpace (EuclideanSpace ℝ (Fin 2)) G.M := G.charted
-    let _ : IsManifold (𝓡 2) ∞ G.M := G.smooth
-    let _ : IsManifold (𝓡 2) 1 G.M :=
-      IsManifold.of_le (I := 𝓡 2) (M := G.M) (n := ∞) (by decide)
-    let _ : T2Space G.M := G.t2
-    let _ : SigmaCompactSpace G.M := G.sigmaCompact
-    ConnectedSpace G.M ∧ SimplyConnectedSpace G.M ∧
-      (∀ t : ℝ, t < 0 → MetricComplete (I := 𝓡 2) (G.atTime t)) ∧
-      (∀ t : ℝ, t < 0 → ∀ y : G.M, 0 < G.S.scalar t y) ∧
-      (∀ y : G.M, 0 < G.S.scalar 0 y) ∧
-      ∃ Phi : (G.M × ℝ) ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ, ℝ), I⟯ UniversalCover F.M,
-        ∀ (t : ℝ), t < 0 → ∀ (y : G.M) (s : ℝ)
-          (v w : TangentSpace (𝓡 2) y) (a c : ℝ),
-          (UniversalCover.liftedMetric (I := I) (F.S.family.metric t)).inner (Phi (y, s))
-              (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I (fun z : G.M × ℝ => Phi z) (y, s) (v, a))
-              (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I (fun z : G.M × ℝ => Phi z) (y, s) (w, c)) =
-            (G.S.family.metric t).inner y v w + a * c
 
 theorem ancient_fixed_universal_cover_product_of_negative_time_splitting
     (hconnected : ConnectedSpace F.M)

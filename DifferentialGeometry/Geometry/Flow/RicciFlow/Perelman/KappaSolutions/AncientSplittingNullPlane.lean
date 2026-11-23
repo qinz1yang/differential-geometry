@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Geometry.Manifold.Instances.Real
 public import DifferentialGeometry.Geometry.Curvature.PositiveSectional
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSplittingNegativeTime
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSplittingNegativeTime.Defs
 public import DifferentialGeometry.Geometry.Curvature.RiemannianProduct
 public import DifferentialGeometry.Geometry.Metric.UniversalCover.Curvature
 
