@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Analysis.InnerProductSpace.OfNorm
-public import Mathlib.Analysis.Normed.Group.Constructions
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Basic
 
 @[expose] public section

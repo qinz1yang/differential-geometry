@@ -1,14 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceFactor
-public import DifferentialGeometry.Geometry.Metric.Splitting.SurfaceFactor
-public import DifferentialGeometry.Topology.Manifold.LinearModelChange
-public import DifferentialGeometry.Topology.Manifold.SmoothCarrier.DerivativeOrders
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface.ClosedSurfaceType
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
-public import DifferentialGeometry.Analysis.Order.ENatWithTop
 
 @[expose] public section
 

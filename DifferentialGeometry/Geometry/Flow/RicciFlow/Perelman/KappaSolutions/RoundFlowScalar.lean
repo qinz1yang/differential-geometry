@@ -1,14 +1,6 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RoundBackwardSpaceForm
-public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.Descent
-public import DifferentialGeometry.Geometry.Metric.Pullback.Cross
-public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
-public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
-public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-public import DifferentialGeometry.Geometry.Metric.Scaling
-public import DifferentialGeometry.Geometry.Metric.Family.Curvature
-public import DifferentialGeometry.Topology.ThreeManifold.CapCore
 
 public section
 

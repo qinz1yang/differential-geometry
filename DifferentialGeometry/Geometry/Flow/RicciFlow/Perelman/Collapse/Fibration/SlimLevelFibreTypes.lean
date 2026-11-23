@@ -1,8 +1,6 @@
 module
 
 public import DifferentialGeometry.Geometry.Fibration.CircleFibreType
-public import DifferentialGeometry.Geometry.Metric.WholeFiberLevelTypeNu
-public import DifferentialGeometry.Topology.Manifold.SmoothEmbedding
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.LocalExport.SlimCentreFibreClassification
 
 @[expose] public section
