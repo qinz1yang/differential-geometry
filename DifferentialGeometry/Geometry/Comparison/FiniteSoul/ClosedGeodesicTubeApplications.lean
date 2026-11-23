@@ -1,7 +1,13 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicTube
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicUnitNormal
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicNormal
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShapeLocal
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftNormalExists
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+public import DifferentialGeometry.Geometry.Curve.NormalField
+public import DifferentialGeometry.Topology.Order.Interval
+public import DifferentialGeometry.Topology.Sequences.EventualDiagonal
 public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
 public import Mathlib.Topology.Order.IsLUB
 

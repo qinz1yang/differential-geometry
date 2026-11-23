@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDi
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirectionsSingleton
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.RiemannianHinge
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.OutwardPatch
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.QuantitativePatch
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.BandProduct
 public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 public import DifferentialGeometry.Topology.LevelSet.BandProduct
 public import DifferentialGeometry.Topology.LevelSet.FlowBand
@@ -56,11 +56,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [CompleteSpace M]
   {r : ℕ∞}
 
-
 section FarPointDirectionsSource
 
 open DifferentialGeometry.Geometry.Comparison.Toponogov
-
 
 section Algebra
 
@@ -197,7 +195,6 @@ section FarPointBandBindingSource
 
 open DifferentialGeometry.Geometry.FiniteSoul
 
-
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -295,7 +292,6 @@ end FarPointBandBindingSource
 section DistanceLevelGeometrySource
 
 open DifferentialGeometry.Geometry.FiniteSoul
-
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)]

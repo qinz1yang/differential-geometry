@@ -4,7 +4,7 @@ public import Mathlib.Topology.EMetricSpace.Lipschitz
 public import Mathlib.Topology.MetricSpace.Lipschitz
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.FiniteLocalApproximation
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.HittingTime
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.QuantitativePatch
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.BandProduct
 
 @[expose] public section
 

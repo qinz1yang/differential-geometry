@@ -8142,7 +8142,6 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesic
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicSubmanifold
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicTube
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicTubeApplications
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicUnitNormal
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.DimThreeSoulDiffeomorph
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ExhaustionApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteJacobiChart
@@ -8157,7 +8156,6 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.HittingTime
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.InducedMetric
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.InducedMetricGauss
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.InducedMetricPullback
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.LevelSetHomeomorph
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.LipschitzHittingTimeBinding
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowGradient
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowMap
@@ -8178,7 +8176,6 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.OutwardFieldTw
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.OutwardPatch
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.PlanarCone
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ProjectionSmoothing
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.QuantitativePatch
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RayExhaustionConvex
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeInteriorApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeInteriorLocal
