@@ -19,9 +19,6 @@ namespace CircleDeg1Lift
 
 private def splineRamp (x : ℝ) : ℝ := min (max x 0) 1
 
-private theorem splineRamp_lipschitz : LipschitzWith 1 splineRamp :=
-  (LipschitzWith.id.max_const 0).min_const 1
-
 private theorem splineRamp_monotone : Monotone splineRamp := fun _ _ hxy =>
   min_le_min (max_le_max hxy le_rfl) le_rfl
 
@@ -143,7 +140,9 @@ private theorem splineProfile_lipschitz (ψ : CircleDeg1Lift) {N : ℕ} (hN : 0 
       intro i hi
       rw [abs_mul, abs_of_nonneg (uniform_partition_increment_nonneg ψ N i)]
       apply mul_le_mul_of_nonneg_left _ (uniform_partition_increment_nonneg ψ N i)
-      have h := splineRamp_lipschitz.dist_le_mul ((N : ℝ) * x - i) ((N : ℝ) * y - i)
+      have h := (show LipschitzWith 1 splineRamp from
+          (LipschitzWith.id.max_const 0).min_const 1).dist_le_mul
+        ((N : ℝ) * x - i) ((N : ℝ) * y - i)
       simpa only [NNReal.coe_one, one_mul, Real.dist_eq, sub_sub_sub_cancel_right,
         ← mul_sub, abs_mul, abs_of_nonneg (Nat.cast_nonneg N : (0 : ℝ) ≤ N)] using h
     _ = (N : ℝ≥0) * dist x y := by
