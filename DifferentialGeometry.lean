@@ -15528,7 +15528,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.CapSepa
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.NeckClosedness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.NeckProductFactor
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.NormalizedFootprint
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.PointedRay
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialCollarRadius
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.AllScales
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.BelowScaleVolume
