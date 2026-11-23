@@ -153,11 +153,6 @@ theorem fderiv_comp_spatial_affine_inverse_spatial_at_image (b : E)
 
 variable {G : Type*} [Zero G]
 
-theorem hasCompactSupport_comp_affine_inverse (b : E) {r : ℝ} (hr : r ≠ 0)
-    {φ : E → G} (hφ : HasCompactSupport φ) :
-    HasCompactSupport (fun z => φ (r⁻¹ • (z - b))) := by
-  exact hφ.comp_homeomorph (affineInverseHomeomorph b hr)
-
 theorem hasCompactSupport_comp_spatial_affine_inverse (b : E) {r : ℝ} (hr : r ≠ 0)
     {φ : ℝ × E → G} (hφ : HasCompactSupport φ) :
     HasCompactSupport (fun p : ℝ × E => φ (p.1, r⁻¹ • (p.2 - b))) := by
