@@ -12140,6 +12140,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BufferedCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BufferedFootprint
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BufferedRestart
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BufferedTransfer
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BufferedTransfer.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalBirthConstant
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalConstants
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalCutoffConfigurationDefs
