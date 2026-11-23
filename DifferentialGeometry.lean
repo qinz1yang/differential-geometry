@@ -2147,7 +2147,6 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.WeakCompactness
 public import DifferentialGeometry.Analysis.InnerProductSpace.WedgeGramPositivity
 public import DifferentialGeometry.Analysis.InnerProductSpace.WeightedL2
 public import DifferentialGeometry.Analysis.Integration.BallBoundary
-public import DifferentialGeometry.Analysis.Integration.Bochner.AffineOperator
 public import DifferentialGeometry.Analysis.Integration.Bochner.Contraction
 public import DifferentialGeometry.Analysis.Integration.Bochner.TimeL2
 public import DifferentialGeometry.Analysis.Integration.Bochner.WeightedBilinear
