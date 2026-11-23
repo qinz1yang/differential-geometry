@@ -10763,6 +10763,7 @@ public import DifferentialGeometry.Geometry.Fibration.BaseImages
 public import DifferentialGeometry.Geometry.Fibration.BlockBudgets
 public import DifferentialGeometry.Geometry.Fibration.BlockBudgetsApplications
 public import DifferentialGeometry.Geometry.Fibration.BlockGraph
+public import DifferentialGeometry.Geometry.Fibration.BlockLift
 public import DifferentialGeometry.Geometry.Fibration.BorderWitness
 public import DifferentialGeometry.Geometry.Fibration.BorderWitnessApplications
 public import DifferentialGeometry.Geometry.Fibration.CenteredComparison
@@ -10786,6 +10787,7 @@ public import DifferentialGeometry.Geometry.Fibration.CloudCores
 public import DifferentialGeometry.Geometry.Fibration.CloudLargeCover
 public import DifferentialGeometry.Geometry.Fibration.CloudPlaneCoherence
 public import DifferentialGeometry.Geometry.Fibration.CloudProjectionScales
+public import DifferentialGeometry.Geometry.Fibration.CloudProjectionTags
 public import DifferentialGeometry.Geometry.Fibration.CloudScaleBounds
 public import DifferentialGeometry.Geometry.Fibration.CloudSmoothingRows
 public import DifferentialGeometry.Geometry.Fibration.CloudSpectralJets
@@ -11050,6 +11052,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageCloudBudget
 public import DifferentialGeometry.Geometry.Fibration.StageCloudBudgetIndependentOfBeta
 public import DifferentialGeometry.Geometry.Fibration.StageCloudBudgetInterior
 public import DifferentialGeometry.Geometry.Fibration.StageCloudBudgetInteriorApplications
+public import DifferentialGeometry.Geometry.Fibration.StageCloudDefs
 public import DifferentialGeometry.Geometry.Fibration.StageCloudInputs
 public import DifferentialGeometry.Geometry.Fibration.StageCloudInputsApplications
 public import DifferentialGeometry.Geometry.Fibration.StageCloudOrderParameters
@@ -11067,6 +11070,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageFirstPlanes
 public import DifferentialGeometry.Geometry.Fibration.StageFirstPruning
 public import DifferentialGeometry.Geometry.Fibration.StageFirstScale
 public import DifferentialGeometry.Geometry.Fibration.StageFirstTest
+public import DifferentialGeometry.Geometry.Fibration.StageGraphConstant
 public import DifferentialGeometry.Geometry.Fibration.StageMeanShared
 public import DifferentialGeometry.Geometry.Fibration.StageMeanSharedRowApplications
 public import DifferentialGeometry.Geometry.Fibration.StageNearApplications

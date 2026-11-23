@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.Calculus.ContDiff.WithLp
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.GraphModelProfiles
+public import DifferentialGeometry.Geometry.Fibration.BlockLift
 public import DifferentialGeometry.Geometry.Fibration.CloudProjectionScales
 public import DifferentialGeometry.Geometry.Fibration.GlobalDerivative
 public import DifferentialGeometry.Geometry.Fibration.ZeroMeetingClauses
@@ -116,25 +117,6 @@ theorem blockGraph_bounds {φ : ∀ t, ℝ → V t} (hφ : ∀ t, ContDiff ℝ 2
 end Generic
 
 section Lift
-
-def blockLift : WithLp 2 (ℝ × ℝ) →L[ℝ] WithLp 2 (ℝ² × ℝ) :=
-  ((WithLp.prodContinuousLinearEquiv 2 ℝ ℝ² ℝ).symm : (ℝ² × ℝ) →L[ℝ] WithLp 2 (ℝ² × ℝ)).comp
-    ((planeAxis.prodMap (ContinuousLinearMap.id ℝ ℝ)).comp
-      (WithLp.prodContinuousLinearEquiv 2 ℝ ℝ ℝ : WithLp 2 (ℝ × ℝ) →L[ℝ] ℝ × ℝ))
-
-theorem blockLift_apply (m : WithLp 2 (ℝ × ℝ)) :
-    blockLift m = WithLp.toLp 2 (planeAxis m.fst, m.snd) :=
-  rfl
-
-theorem norm_blockLift_apply (m : WithLp 2 (ℝ × ℝ)) : ‖blockLift m‖ = ‖m‖ := by
-  rw [blockLift_apply, WithLp.prod_norm_eq_of_L2, WithLp.prod_norm_eq_of_L2]
-  change Real.sqrt (‖planeAxis m.fst‖ ^ 2 + ‖m.snd‖ ^ 2) = _
-  rw [norm_planeAxis]
-  simp only [Real.norm_eq_abs]
-
-theorem norm_blockLift_le : ‖blockLift‖ ≤ 1 :=
-  ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun m => by
-    rw [norm_blockLift_apply, one_mul]
 
 theorem lifted_affine_bounds {W : ℝ → WithLp 2 (ℝ × ℝ)} (hW : ContDiff ℝ 2 W) {B σ c : ℝ}
     (hσ : |σ| ≤ 1) (hB : 0 ≤ B) (h1 : ∀ y, ‖fderiv ℝ W y‖ ≤ B)

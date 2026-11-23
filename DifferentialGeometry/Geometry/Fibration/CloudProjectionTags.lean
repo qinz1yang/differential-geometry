@@ -1,0 +1,65 @@
+module
+
+public import DifferentialGeometry.Geometry.Fibration.GlobalBlockMap
+public import DifferentialGeometry.Geometry.Metric.BlockMap
+
+@[expose] public section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function Metric Bundle Manifold Filter
+open scoped ContDiff Manifold Topology
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Analysis
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace
+
+variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
+  [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
+  {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
+  {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
+  {σc μ b s b' s' ε γc βc : ℝ}
+  {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
+  [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
+
+section Defs
+
+variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
+  (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
+
+def cgpInEdgeProjectionTags : GlobalBlockIndex L Z → Bool
+  | .inl _ => false
+  | .inr (.inl _) => true
+  | .inr (.inr (.inl _)) => true
+  | .inr (.inr (.inr (.inl _))) => true
+  | .inr (.inr (.inr (.inr _))) => false
+
+def cgpInSlimProjectionTags : GlobalBlockIndex L Z → Bool
+  | .inl _ => false
+  | .inr (.inl _) => true
+  | .inr (.inr (.inl _)) => false
+  | .inr (.inr (.inr (.inl _))) => true
+  | .inr (.inr (.inr (.inr _))) => false
+
+def cgpEdgeProjectionTags : Finset (GlobalBlockIndex L Z) :=
+  Finset.univ.filter fun t => cgpInEdgeProjectionTags L Z t = true
+
+def cgpSlimProjectionTags : Finset (GlobalBlockIndex L Z) :=
+  Finset.univ.filter fun t => cgpInSlimProjectionTags L Z t = true
+
+open Classical in
+def cgpProjMap (t : Finset (GlobalBlockIndex L Z)) (p : X) : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) :=
+  blockRestrict t (cgpGlobalMap L Z p)
+
+
+end Defs
+
+end DifferentialGeometry.Geometry.Collapse

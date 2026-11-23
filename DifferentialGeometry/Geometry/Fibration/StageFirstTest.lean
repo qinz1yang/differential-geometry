@@ -35,24 +35,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
-theorem gafCloud_zero : gafCloud L Z 0 = cgpGlobalMap L Z '' circleCloudSet L Z 7 := by
-  change cgpProjMap L Z Finset.univ '' circleCloudSet L Z 7 = _
-  rw [cgpProjMap_univ]
-
-theorem gafCloudEnlarged_zero :
-    gafCloudEnlarged L Z 0 = cgpGlobalMap L Z '' circleCloudSet L Z 8 := by
-  change cgpProjMap L Z Finset.univ '' circleCloudSet L Z 8 = _
-  rw [cgpProjMap_univ]
-
-theorem gafStageQ_zero : gafStageQ L Z 0 = ⊤ := by
-  classical
-  rw [eq_top_iff]
-  intro v _
-  rw [mem_gafStageQ_iff]
-  change blockRestrict Finset.univ v = v
-  rw [blockRestrict_univ]
-  rfl
-
 theorem first_cloud_plane_field_of_rank_and_hausdorff
     (plane : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) →
       Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))) {sg Γ : ℝ} (hsg : 0 ≤ sg)

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Fibration.CloudProjectionScales
 public import DifferentialGeometry.Geometry.Fibration.CloudScaleBounds
 public import DifferentialGeometry.Geometry.Metric.AffineCloudBindings
 
@@ -59,23 +60,6 @@ section Clouds
 
 variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
-
-theorem circleCloudSet_mono {θ θ' : ℝ} (h : θ ≤ θ') : circleCloudSet L Z θ ⊆ circleCloudSet L Z θ' := by
-  rintro p ⟨j, hj, hη⟩
-  exact ⟨j, hj, hη.trans h⟩
-
-theorem edgeCloudSet_mono (hΔ : 0 ≤ Δ) {θ θ' : ℝ} (h : θ ≤ θ') :
-    edgeCloudSet L θ ⊆ edgeCloudSet L θ' := by
-  rintro p ⟨j, hj, hη, ht⟩
-  exact ⟨j, hj, hη.trans (mul_le_mul_of_nonneg_right h hΔ),
-    ht.trans (mul_le_mul_of_nonneg_right h hΔ)⟩
-
-theorem slimCloudSet_mono (hΔ : 0 ≤ Δ) {θ θ' : ℝ} (h : θ ≤ θ') :
-    slimCloudSet L θ ⊆ slimCloudSet L θ' := by
-  rintro p ⟨j, hj, hη⟩
-  refine ⟨j, hj, hη.trans ?_⟩
-  have h5 : (0 : ℝ) ≤ 10 ^ 5 * Δ := by positivity
-  nlinarith
 
 theorem first_cloud {L' sg δc : ℝ} (hL' : 1 ≤ L') (hsg : 0 < sg) (hLsg : L' * sg ≤ 1 / 5)
     (plane : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) →

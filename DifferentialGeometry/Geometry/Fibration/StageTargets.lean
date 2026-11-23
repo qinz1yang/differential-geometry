@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Fibration.StageClouds
+public import DifferentialGeometry.Geometry.Fibration.StageCloudDefs
 public import DifferentialGeometry.Geometry.Metric.BlockMap
 
 @[expose] public section
@@ -62,6 +62,15 @@ open Classical in
 theorem mem_gafStageQ_iff {st : Fin 3} {v : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²)} :
     v ∈ gafStageQ L Z st ↔ blockRestrict (gafStageTags L Z st) v = v :=
   mem_range_blockRestrict_iff
+
+theorem gafStageQ_zero : gafStageQ L Z 0 = ⊤ := by
+  classical
+  rw [eq_top_iff]
+  intro v _
+  rw [mem_gafStageQ_iff]
+  change blockRestrict Finset.univ v = v
+  rw [blockRestrict_univ]
+  rfl
 
 theorem gafCloudEnlarged_subset_gafStageQ (st : Fin 3) :
     gafCloudEnlarged L Z st ⊆ (gafStageQ L Z st : Set (BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²))) := by

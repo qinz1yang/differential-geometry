@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Fibration.SegmentLocalization
-public import DifferentialGeometry.Geometry.Fibration.StageFirstTest
+public import DifferentialGeometry.Geometry.Fibration.StageTargets
 
 @[expose] public section
 

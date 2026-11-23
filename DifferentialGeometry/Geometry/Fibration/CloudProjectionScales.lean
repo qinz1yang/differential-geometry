@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Fibration.CloudProjectionTags
 public import DifferentialGeometry.Geometry.Fibration.RetainedMarkerCloud
 
 @[expose] public section
@@ -79,30 +80,6 @@ section Defs
 variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
-def cgpInEdgeProjectionTags : GlobalBlockIndex L Z → Bool
-  | .inl _ => false
-  | .inr (.inl _) => true
-  | .inr (.inr (.inl _)) => true
-  | .inr (.inr (.inr (.inl _))) => true
-  | .inr (.inr (.inr (.inr _))) => false
-
-def cgpInSlimProjectionTags : GlobalBlockIndex L Z → Bool
-  | .inl _ => false
-  | .inr (.inl _) => true
-  | .inr (.inr (.inl _)) => false
-  | .inr (.inr (.inr (.inl _))) => true
-  | .inr (.inr (.inr (.inr _))) => false
-
-def cgpEdgeProjectionTags : Finset (GlobalBlockIndex L Z) :=
-  Finset.univ.filter fun t => cgpInEdgeProjectionTags L Z t = true
-
-def cgpSlimProjectionTags : Finset (GlobalBlockIndex L Z) :=
-  Finset.univ.filter fun t => cgpInSlimProjectionTags L Z t = true
-
-open Classical in
-def cgpProjMap (t : Finset (GlobalBlockIndex L Z)) (p : X) : BlockSpace (fun _ : GlobalBlockIndex L Z => ℝ²) :=
-  blockRestrict t (cgpGlobalMap L Z p)
-
 def circleCloudSet (θ : ℝ) : Set X :=
   {p | ∃ j : L.circle.finite_centres.toFinset, p ∈ ball j.1 (200 * ρ j.1) ∧
     ‖cgpCoord L Z (.inl j) p‖ ≤ θ}
@@ -114,6 +91,23 @@ def edgeCloudSet (θ : ℝ) : Set X :=
 def slimCloudSet (θ : ℝ) : Set X :=
   {p | ∃ j : L.slim.finite_centres.toFinset, p ∈ ball j.1 (10 ^ 6 * Δ * ρ j.1) ∧
     |(L.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord p| ≤ θ * 10 ^ 5 * Δ}
+
+theorem circleCloudSet_mono {θ θ' : ℝ} (h : θ ≤ θ') : circleCloudSet L Z θ ⊆ circleCloudSet L Z θ' := by
+  rintro p ⟨j, hj, hη⟩
+  exact ⟨j, hj, hη.trans h⟩
+
+theorem edgeCloudSet_mono (hΔ : 0 ≤ Δ) {θ θ' : ℝ} (h : θ ≤ θ') :
+    edgeCloudSet L θ ⊆ edgeCloudSet L θ' := by
+  rintro p ⟨j, hj, hη, ht⟩
+  exact ⟨j, hj, hη.trans (mul_le_mul_of_nonneg_right h hΔ),
+    ht.trans (mul_le_mul_of_nonneg_right h hΔ)⟩
+
+theorem slimCloudSet_mono (hΔ : 0 ≤ Δ) {θ θ' : ℝ} (h : θ ≤ θ') :
+    slimCloudSet L θ ⊆ slimCloudSet L θ' := by
+  rintro p ⟨j, hj, hη⟩
+  refine ⟨j, hj, hη.trans ?_⟩
+  have h5 : (0 : ℝ) ≤ 10 ^ 5 * Δ := by positivity
+  nlinarith
 
 end Defs
 
