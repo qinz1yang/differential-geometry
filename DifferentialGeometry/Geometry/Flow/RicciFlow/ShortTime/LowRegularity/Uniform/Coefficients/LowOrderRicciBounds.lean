@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.MixedTensorFirstSecondOrderBounds
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.Uniform
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.UniformCoefficients
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.PureTraceDifference
 
 @[expose] public section
 
@@ -14,6 +15,8 @@ open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
 namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+
+export DifferentialGeometry.Analysis.Spectral (pure_eq)
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.L2
@@ -45,14 +48,6 @@ private theorem iteratedCovGrad_smul_real
   | succ j ih =>
       rw [iteratedCovGrad_succ, iteratedCovGrad_succ, ih,
         DifferentialGeometry.Analysis.Parabolic.TensorSpectral.covGrad_smul]
-
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
-theorem pure_eq
-    (g₀ g₁ : SmoothRiemannianMetric I M) :
-    cometricDoubleTraceCoefficient (I := I) (M := M) g₀ g₁ =
-      pureTrace (I := I) (M := M) g₀ g₁ 2 := by
-  rfl
 
 theorem linearizedRicciConnectionDifferenceOrder0CoeffField_h1_uniform_bound
     (hDim : Module.finrank ℝ E = 3)

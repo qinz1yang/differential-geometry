@@ -15,6 +15,7 @@ namespace DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral.DeTurck
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Integral.Connection
 
@@ -24,6 +25,13 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
   [T2Space M] [SigmaCompactSpace M]
+
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
+theorem pure_eq
+    (g₀ g₁ : SmoothRiemannianMetric I M) :
+    cometricDoubleTraceCoefficient (I := I) (M := M) g₀ g₁ =
+      pureTrace (I := I) (M := M) g₀ g₁ 2 := by
+  rfl
 
 theorem exists_pureTrace_covariantJetNormSq_difference_bound
     (hDim : Module.finrank ℝ E = 3)
