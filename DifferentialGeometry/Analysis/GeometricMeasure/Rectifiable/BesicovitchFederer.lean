@@ -453,8 +453,8 @@ private theorem exists_disjoint_closedBall_covering_ae_submodule : ∀ (n N : �
     rw [hset, isometry_subtype_coe.euclideanHausdorffMeasure_image]
     exact hnull
 
-private theorem euclideanHausdorffMeasure_projection_infinite_coneDensity_eq_zero : ∀ (n ℓ : ℕ), 0 < n → ∀ (W : Submodule ℝ (EuclideanSpace ℝ (Fin (n + ℓ)))), finrank ℝ W = n → ∀ A : Set (EuclideanSpace ℝ (Fin (n + ℓ))), IsCompact A → μHE[n] A < ∞ → ∀ δ : ℝ, 0 < δ → μHE[n] (W.starProjection '' {a | a ∈ A ∧ ∀ K : ℝ, ∀ ε : ℝ, 0 < ε → ∃ s : ℝ, 0 < s ∧ s < ε ∧ ∃ r : ℝ, 0 < r ∧ r < δ ∧ ENNReal.ofReal (K * (r * s) ^ n) ≤ μHE[n] (A ∩ ({x | ‖W.starProjection (x - a)‖ < s * ‖x - a‖} ∩ Metric.ball a r))}) = 0 := by
-  intro n ℓ _hn W hW A hA hAfin δ hδ
+private theorem euclideanHausdorffMeasure_projection_infinite_coneDensity_eq_zero : ∀ (n ℓ : ℕ), ∀ (W : Submodule ℝ (EuclideanSpace ℝ (Fin (n + ℓ)))), finrank ℝ W = n → ∀ A : Set (EuclideanSpace ℝ (Fin (n + ℓ))), IsCompact A → μHE[n] A < ∞ → ∀ δ : ℝ, 0 < δ → μHE[n] (W.starProjection '' {a | a ∈ A ∧ ∀ K : ℝ, ∀ ε : ℝ, 0 < ε → ∃ s : ℝ, 0 < s ∧ s < ε ∧ ∃ r : ℝ, 0 < r ∧ r < δ ∧ ENNReal.ofReal (K * (r * s) ^ n) ≤ μHE[n] (A ∩ ({x | ‖W.starProjection (x - a)‖ < s * ‖x - a‖} ∩ Metric.ball a r))}) = 0 := by
+  intro n ℓ W hW A hA hAfin δ hδ
   set P := W.starProjection
   set A₂ := {a | a ∈ A ∧ ∀ K : ℝ, ∀ ε : ℝ, 0 < ε → ∃ s : ℝ, 0 < s ∧ s < ε ∧ ∃ r : ℝ, 0 < r ∧
     r < δ ∧ ENNReal.ofReal (K * (r * s) ^ n) ≤
@@ -623,7 +623,7 @@ private theorem forAlmostAllProjections_image_null_of_isCompact_purelyUnrectifia
     euclideanHausdorffMeasure_zero_coneDensity_eq_zero n ℓ hn W hW A hAu (1 / ((i : ℝ) + 1))
       Nat.one_div_pos_of_nat
   have hA2 := fun i : ℕ ↦
-    euclideanHausdorffMeasure_projection_infinite_coneDensity_eq_zero n ℓ hn W hW A hAc hAfin (1 / ((i : ℝ) + 1))
+    euclideanHausdorffMeasure_projection_infinite_coneDensity_eq_zero n ℓ W hW A hAc hAfin (1 / ((i : ℝ) + 1))
       Nat.one_div_pos_of_nat
   have hA3 := euclideanHausdorffMeasure_projection_infinite_fibre_eq_zero n ℓ W hW A hAfin
   refine measure_mono_null ?_ (measure_union_null (measure_union_null
