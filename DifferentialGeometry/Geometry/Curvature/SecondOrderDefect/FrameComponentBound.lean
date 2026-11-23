@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.Tensor.FiberNorm
-public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorThirdOrder
+public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
 public import DifferentialGeometry.Geometry.Metric.Coordinates.LowerAllUpperIndices

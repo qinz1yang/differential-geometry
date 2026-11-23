@@ -9323,7 +9323,6 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.Diff
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.DifferentiatedSecondBianchi
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.Hamilton
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.Identities
-public import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.Sections
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.DifferenceContinuity
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.DifferenceCoordinates
@@ -9902,10 +9901,8 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Exterior
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.GlobalImageLineFamily
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.ContractedBianchi
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
-public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.SecondBianchi
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorCommutator
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorCommutator.Defs
-public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorThirdOrder
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ImageAnnihilatorNaturality
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ImageLine
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ImageLineFamily

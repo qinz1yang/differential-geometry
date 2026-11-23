@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Commutation.FirstOrder
-public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.SecondBianchi
+public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 
 @[expose] public section
 

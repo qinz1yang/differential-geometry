@@ -2,12 +2,11 @@ module
 
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
-public import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.Sections
+public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 
 @[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
-
 
 noncomputable section
 

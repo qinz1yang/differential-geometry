@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Connection.CovariantGradient.Defs
 public import DifferentialGeometry.Analysis.Calculus.Manifold.TensorFiberNormBounds
-public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorThirdOrder
+public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 
 @[expose] public section
 
