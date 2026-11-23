@@ -41,11 +41,6 @@ theorem isMetricCompatible_iff_covariantDerivative_isMetricCompatible
     simpa only [mvfderiv, ContinuousLinearMap.comp_apply,
       NormedSpace.fromTangentSpace, tangentSpaceCastModel] using! h
 
-theorem isTorsionFree_iff_torsion_eq_zero
-    (cov : CovariantDerivative I E (TangentSpace I : M → Type _)) :
-    IsTorsionFree cov ↔ cov.torsion = 0 := by
-  exact ⟨fun h => funext h, fun h x => congrFun h x⟩
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem isLeviCivita_iff_isLeviCivitaConnection
@@ -57,9 +52,9 @@ theorem isLeviCivita_iff_isLeviCivitaConnection
   constructor
   · intro hcov
     exact ⟨(isMetricCompatible_iff_covariantDerivative_isMetricCompatible cov g).1 hcov.1,
-      (isTorsionFree_iff_torsion_eq_zero cov).1 hcov.2⟩
+      (funext hcov.2)⟩
   · intro hcov
     exact ⟨(isMetricCompatible_iff_covariantDerivative_isMetricCompatible cov g).2 hcov.isMetricCompatible,
-      (isTorsionFree_iff_torsion_eq_zero cov).2 hcov.torsion⟩
+      (show IsTorsionFree (I := I) cov from fun x => congrFun hcov.torsion x)⟩
 
 end DifferentialGeometry.Geometry.Connection
