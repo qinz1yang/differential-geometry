@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFinitePatch
 public import DifferentialGeometry.Geometry.Hyperbolic.Cusp
 public import DifferentialGeometry.Topology.Collar.InteriorLevelChart
+public import DifferentialGeometry.Topology.Manifold.CollarStretch
 public import DifferentialGeometry.Topology.Manifold.HalfLine
 
 @[expose] public section
@@ -18,9 +19,9 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialG
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-universe u
+export DifferentialGeometry.Topology.Manifold (halfSpaceOneLift_val_zero)
 
-theorem halfSpaceOneLift_val_zero (t : ℝ) : (halfSpaceOneLift t).1 0 = max t 0 := rfl
+universe u
 
 theorem contMDiffOn_cuspVertical :
     ContMDiffOn (torusModel.prod 𝓘(ℝ, ℝ)) halfCollarModel ∞

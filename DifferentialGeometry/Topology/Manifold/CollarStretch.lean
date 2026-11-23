@@ -153,6 +153,8 @@ private theorem lift_coord (h : EuclideanHalfSpace 1) : halfSpaceOneLift (h.val 
 theorem lift_val_of_nonneg {t : ℝ} (ht : 0 ≤ t) : (halfSpaceOneLift t).val 0 = t :=
   max_eq_left ht
 
+theorem halfSpaceOneLift_val_zero (t : ℝ) : (halfSpaceOneLift t).1 0 = max t 0 := rfl
+
 theorem continuous_lift : Continuous halfSpaceOneLift :=
   (𝓡∂ 1).continuous_symm.comp (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)).symm.continuous
 
