@@ -20426,6 +20426,7 @@ public import DifferentialGeometry.Geometry.Neck.SpatialLevelGraph
 public import DifferentialGeometry.Geometry.Neck.SpatialLevelOverlap
 public import DifferentialGeometry.Geometry.Neck.SpatialMinimizer
 public import DifferentialGeometry.Geometry.Neck.SpatialNeck
+public import DifferentialGeometry.Geometry.Neck.SpatialNeck.Defs
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckAmbientDistance
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckAnnulus
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckBandBounds
