@@ -15,9 +15,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-theorem connectedSpace_sphereW : ConnectedSpace sphereW.Carrier :=
-  inferInstance
-
 theorem sphere_rawGraphPresentation_or_boundaryless_nonnegativeSectionalCurvature :
     Nonempty (RawGraphPresentation sphereW) ∨
       (sphereW.model.boundary sphereW.Carrier = ∅ ∧
