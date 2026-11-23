@@ -98,7 +98,7 @@ theorem convexHull_insert_eq_union_coneComplex_simplexAvoiding [DecidableEq E]
     intro v hv
     by_cases hva : v = a
     · rw [hva]
-      exact openSimplex_subset_convexHull _ haopen
+      exact DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ haopen
     · exact subset_convexHull ℝ _ (Finset.mem_insert_of_mem (Finset.mem_erase.mpr ⟨hva, hv⟩))
   apply Subset.antisymm
   · intro x hx

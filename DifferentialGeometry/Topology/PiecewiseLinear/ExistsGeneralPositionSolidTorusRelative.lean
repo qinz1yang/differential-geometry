@@ -127,8 +127,8 @@ theorem exists_isPLSphere_cover_inter_of_transverse_faces (hdim : Module.finrank
     rw [hspace] at hxspace
     obtain ⟨s, hs, hxs⟩ := exists_face_mem_openSimplex K hxspace.1
     obtain ⟨t, ht, hxt⟩ := exists_face_mem_openSimplex L hxspace.2
-    have hst := htrans s hs t ht ⟨x, openSimplex_subset_convexHull _ hxs,
-      openSimplex_subset_convexHull _ hxt⟩
+    have hst := htrans s hs t ht ⟨x, DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hxs,
+      DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hxt⟩
     refine neighbors_eq_pair_of_transverse_face K L G hKb hLb hdim
       (fun s hs => hGb.card_le G hs) hspace hcarrier hs ht hxs hxt hxG hst ?_ ?_
     · rw [Geometry.SimplicialComplex.space, hK.boundaryComplex_faces_eq_empty]

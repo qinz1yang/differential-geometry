@@ -38,7 +38,7 @@ theorem exists_edge_triangle
   have hxopen : x ∈ Analysis.Convex.openSimplex e.1 :=
     centroid_mem_openSimplex (𝒦'.complex.nonempty_of_mem_faces e.2.1)
   have hxHull : x ∈ convexHull ℝ (e.1 : Set Ea) :=
-    openSimplex_subset_convexHull e.1 hxopen
+    DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull e.1 hxopen
   have hxK' : x ∈ 𝒦'.complex.space := 𝒦'.complex.convexHull_subset_space e.2.1 hxHull
   have hxK : x ∈ 𝒦.complex.space := hsub.1 ▸ hxK'
   have hxGraph : 𝒦.map x ∈ graphSkeletonSpace 𝒦 := by

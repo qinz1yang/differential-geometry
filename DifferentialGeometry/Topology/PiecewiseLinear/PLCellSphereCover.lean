@@ -37,7 +37,7 @@ theorem exists_cell_dim_eq_of_sphere_cover
   have hyt : t.centroid ℝ id ∈ Analysis.Convex.openSimplex t :=
     centroid_mem_openSimplex (T.nonempty_of_mem_faces ht)
   have hyS : t.centroid ℝ id ∈ S :=
-    hTspace ▸ T.convexHull_subset_space ht (openSimplex_subset_convexHull t hyt)
+    hTspace ▸ T.convexHull_subset_space ht (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull t hyt)
   rw [hcover] at hyS
   obtain ⟨i, hyi⟩ := mem_iUnion.mp hyS
   rw [hpieces i] at hyi

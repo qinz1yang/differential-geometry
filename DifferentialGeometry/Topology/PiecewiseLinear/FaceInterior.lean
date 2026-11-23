@@ -35,9 +35,9 @@ private theorem IsHPolytope.eventually_mem_iff_add_of_openSimplex
     · have hactive' : l i y = c i := hyiff.mpr (hxiff.mp hactive)
       exact Filter.Eventually.of_forall fun z => by rw [map_add, map_sub, hactive, hactive',
           sub_self, add_zero]
-    · have hxlt : l i x < c i := lt_of_le_of_ne (hbound (openSimplex_subset_convexHull s hx) i)
+    · have hxlt : l i x < c i := lt_of_le_of_ne (hbound (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx) i)
         hactive
-      have hylt : l i y < c i := lt_of_le_of_ne (hbound (openSimplex_subset_convexHull s hy) i)
+      have hylt : l i y < c i := lt_of_le_of_ne (hbound (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hy) i)
         (fun h => hactive (hxiff.mpr (hyiff.mp h)))
       have hnear : ∀ᶠ z in 𝓝 x, l i z < c i :=
         (isOpen_lt (l i).continuous_of_finiteDimensional continuous_const).mem_nhds hxlt
@@ -67,7 +67,7 @@ theorem eventually_mem_space_iff_add_of_mem_openSimplex
     · have hyt : y ∉ convexHull ℝ (t.val : Set E) := by
         intro hyt
         have hst := face_subset_of_mem_openSimplex_of_mem_convexHull K hs (hAK t.property) hy hyt
-        exact hxt (convexHull_mono (Finset.coe_subset.mpr hst) (openSimplex_subset_convexHull s hx))
+        exact hxt (convexHull_mono (Finset.coe_subset.mpr hst) (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx))
       have hnear : ∀ᶠ z in 𝓝 x, z ∉ convexHull ℝ (t.val : Set E) :=
           hT.isClosed.isOpen_compl.mem_nhds hxt
       have hnear' : ∀ᶠ z in 𝓝 x, z + (y - x) ∉ convexHull ℝ (t.val : Set E) :=
@@ -123,6 +123,6 @@ theorem restrict_space_frontier_of_faces_subset
     (convexHull_subset_closure_openSimplex (K.nonempty_of_mem_faces hs)).trans
       (closure_minimal (fun y hy => (mem_frontier_space_iff_of_mem_openSimplex K A hAK hs hxs hy).mp
           hx) isClosed_frontier)
-  exact (restrict K _).convexHull_subset_space ⟨hs, hface⟩ (openSimplex_subset_convexHull s hxs)
+  exact (restrict K _).convexHull_subset_space ⟨hs, hface⟩ (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxs)
 
 end DifferentialGeometry.Topology.PiecewiseLinear

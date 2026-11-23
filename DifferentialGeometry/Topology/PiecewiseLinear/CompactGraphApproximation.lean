@@ -45,7 +45,7 @@ theorem exists_subset_of_convexHull_subset_compactGraphSkeleton
     (hsΓ : convexHull ℝ (s : Set E3) ⊆ compactGraphSkeleton K) :
     ∃ e ∈ K.faces, e.card ≤ 2 ∧ s ⊆ e := by
   have hne := K.nonempty_of_mem_faces hs
-  have hx := hsΓ (openSimplex_subset_convexHull s (centroid_mem_openSimplex hne))
+  have hx := hsΓ (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s (centroid_mem_openSimplex hne))
   obtain ⟨e, he, hxe⟩ := mem_iUnion₂.mp hx
   exact ⟨e, he.1, he.2,
     face_subset_of_mem_openSimplex_of_mem_convexHull K hs he.1 (centroid_mem_openSimplex hne) hxe⟩

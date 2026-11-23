@@ -335,7 +335,7 @@ theorem exists_commonWallComplex {E : Type} [NormedAddCommGroup E] [NormedSpace 
       have hc₀ := centroid_mem_openSimplex hne
       have hc₀B : w.centroid ℝ id ∈ (PiecewiseLinear.boundaryComplex 3 Q').space := by
         rw [hQ'B]
-        exact hw.2 (openSimplex_subset_convexHull w hc₀)
+        exact hw.2 (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull w hc₀)
       have hwB : w ∈ (PiecewiseLinear.boundaryComplex 3 Q').faces :=
         mem_faces_of_mem_openSimplex_of_mem_space
           (fun t ht => ((mem_boundaryComplex_faces_iff 3 Q').mp ht).1) hwQ' hc₀ hc₀B
@@ -395,7 +395,7 @@ theorem exists_commonWallComplex {E : Type} [NormedAddCommGroup E] [NormedSpace 
       have hc₀ := centroid_mem_openSimplex (Q.nonempty_of_mem_faces hs)
       have hc₀L : s.centroid ℝ id ∈ (restrict K' (L i).space).space := by
         rw [(hK'aff i).1]
-        exact hsL (openSimplex_subset_convexHull s hc₀)
+        exact hsL (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hc₀)
       obtain ⟨t, ht, hc₀t⟩ := (restrict K' (L i).space).mem_space_iff.mp hc₀L
       have hst : convexHull ℝ (s : Set (E × E × ℝ)) ⊆ convexHull ℝ (t : Set (E × E × ℝ)) :=
         hQ.convexHull_subset_of_mem_openSimplex ht.1 hs hc₀ hc₀t

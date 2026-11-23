@@ -92,7 +92,7 @@ theorem IsPolyhedralTubeNeighborhood.exists_handlePieceSurface
       intro z hz
       have hzS : z ∈ frontier XK.space := by
         rw [← hT'sp]
-        exact T'.convexHull_subset_space hs (openSimplex_subset_convexHull s hz)
+        exact T'.convexHull_subset_space hs (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hz)
       refine hSJ z hzS fun hzJ => hyJ ?_
       have hsJ : s ∈ (restrict T' Jall).faces :=
         mem_faces_of_mem_openSimplex_of_mem_space (restrict_faces_subset T' Jall) hs hz
@@ -152,7 +152,7 @@ theorem IsPolyhedralTubeNeighborhood.exists_handlePieceSurface
   have hAsp : A.space = Cpp v ∩ frontier XK.space := by
     refine Subset.antisymm (restrict_space_subset T _) fun y hy => ?_
     obtain ⟨s, hs, hys⟩ := exists_face_mem_openSimplex T (by rw [hTsp]; exact hy.2)
-    have hyconv := openSimplex_subset_convexHull s hys
+    have hyconv := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hys
     by_cases hyJ : y ∈ Jall
     · obtain ⟨f, hf, hvf, hyf⟩ := hJv y hyJ hy.1
       have hsJ : s ∈ (restrict T Jall).faces :=

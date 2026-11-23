@@ -22,7 +22,7 @@ theorem restrict_space_affine_ge_of_halfSpace_faces (K : Geometry.SimplicialComp
       (restrict_space_subset K _)
   · rintro x ⟨hxK, hxa⟩
     obtain ⟨s, hs, hxs⟩ := exists_face_mem_openSimplex K hxK
-    have hxc : x ∈ convexHull ℝ (s : Set E) := openSimplex_subset_convexHull s hxs
+    have hxc : x ∈ convexHull ℝ (s : Set E) := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxs
     refine (restrict K _).convexHull_subset_space ⟨hs, ?_⟩ hxc
     rcases hside s hs with hle | hge
     · have heq : a x = r := le_antisymm (hle hxc) hxa

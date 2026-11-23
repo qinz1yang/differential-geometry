@@ -66,7 +66,7 @@ variable {E k : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [Field k]
 noncomputable def facePoint (K : Geometry.SimplicialComplex ℝ E)
     {s : Finset E} (hs : s ∈ K.faces) : K.space :=
   ⟨s.centroid ℝ id, K.convexHull_subset_space hs
-    (openSimplex_subset_convexHull s
+    (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s
       (centroid_mem_openSimplex (K.nonempty_of_mem_faces hs)))⟩
 
 noncomputable def connectedComponentOfFace (K : Geometry.SimplicialComplex ℝ E)
@@ -80,7 +80,7 @@ theorem mem_connectedComponentComplex_connectedComponentOfFace
   rw [connectedComponentOfFace, connectedComponentComplex_mk, mem_restrict_faces_iff]
   refine ⟨hs, ?_⟩
   exact (convex_convexHull ℝ (s : Set E)).isPreconnected.subset_connectedComponentIn
-    (openSimplex_subset_convexHull s
+    (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s
       (centroid_mem_openSimplex (K.nonempty_of_mem_faces hs)))
     (K.convexHull_subset_space hs)
 
@@ -92,7 +92,7 @@ theorem connectedComponentOfFace_eq_of_mem
     connectedComponentOfFace K hs = c := by
   have hpC : (facePoint K hs : E) ∈ (connectedComponentComplex K c).space :=
     (connectedComponentComplex K c).convexHull_subset_space hsc
-      (openSimplex_subset_convexHull s
+      (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s
         (centroid_mem_openSimplex (K.nonempty_of_mem_faces hs)))
   rw [connectedComponentComplex_space] at hpC
   obtain ⟨q, hq, hqp⟩ := hpC

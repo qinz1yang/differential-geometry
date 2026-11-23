@@ -48,7 +48,7 @@ theorem convexHull_subset_of_isPLSphere_one_of_mem_openSimplex
     apply mem_nhdsWithin_iff_exists_mem_nhds_inter.mpr
     refine ⟨{z | z ∈ G.space → z ∈ J}, hgerm, ?_⟩
     rintro z ⟨hz, hzs⟩
-    exact hz (G.convexHull_subset_space hs (openSimplex_subset_convexHull s hzs))
+    exact hz (G.convexHull_subset_space hs (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hzs))
   let _ : PreconnectedSpace (Analysis.Convex.openSimplex s) :=
     Subtype.preconnectedSpace (convex_openSimplex s).isPreconnected
   have hclosed : IsClosed ((↑) ⁻¹' J : Set (Analysis.Convex.openSimplex s)) :=
@@ -77,14 +77,14 @@ theorem restrict_space_eq_of_isPLSphere_one (G : Geometry.SimplicialComplex ℝ 
     · obtain ⟨v, rfl⟩ := Finset.card_eq_one.mp hsc
       have hxv : x = v := by
         simpa only [Finset.coe_singleton, convexHull_singleton, mem_singleton_iff] using
-          openSimplex_subset_convexHull _ hxs
+          DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hxs
       simpa only [Finset.coe_singleton, convexHull_singleton, singleton_subset_iff, ← hxv] using hx
     · have hsCard : s.card = 2 := by
         have := Finset.card_pos.mpr (G.nonempty_of_mem_faces hs)
         have := hcard s hs
         omega
       exact convexHull_subset_of_isPLSphere_one_of_mem_openSimplex G hcard hJ hJG hs hsCard hxs hx
-  exact (restrict G J).convexHull_subset_space ⟨hs, hsub⟩ (openSimplex_subset_convexHull s hxs)
+  exact (restrict G J).convexHull_subset_space ⟨hs, hsub⟩ (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxs)
 
 theorem finite_isPLSphere_one_subsets (G : Geometry.SimplicialComplex ℝ E)
     [Finite G.faces] (hcard : ∀ s ∈ G.faces, s.card ≤ 2) :

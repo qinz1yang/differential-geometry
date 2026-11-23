@@ -297,7 +297,7 @@ theorem SimplicialBoolCocycle.coveringNeighbor_side
   have hmOpen : m ∈ Analysis.Convex.openSimplex s :=
     centroid_mem_openSimplex (K.nonempty_of_mem_faces hs)
   have hmHull : m ∈ convexHull ℝ (s : Set E) :=
-    openSimplex_subset_convexHull s hmOpen
+    DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hmOpen
   have hmStarA : m ∈ openStar K a :=
     SimplicialBoolCocycle.mem_openStar_of_mem_openSimplex hs hmOpen (by simp [s])
   have hmStarW : m ∈ openStar K w :=

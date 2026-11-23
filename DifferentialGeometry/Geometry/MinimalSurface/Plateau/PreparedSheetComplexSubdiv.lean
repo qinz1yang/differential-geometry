@@ -94,7 +94,7 @@ theorem exists_subdiv :
     have hne : s.Nonempty := Finset.card_pos.mp (by omega)
     have hx : s.centroid ℝ id ∈ Analysis.Convex.openSimplex s := centroid_mem_openSimplex hne
     have hxR : s.centroid ℝ id ∈ R.space :=
-      R.convexHull_subset_space hs (openSimplex_subset_convexHull s hx)
+      R.convexHull_subset_space hs (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx)
     rw [hRspace, mem_iUnion] at hxR
     obtain ⟨j, hj⟩ := hxR
     have hj' := hj
