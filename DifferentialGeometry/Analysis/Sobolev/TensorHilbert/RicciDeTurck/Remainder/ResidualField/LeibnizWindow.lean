@@ -54,7 +54,7 @@ private def ricciContractionRemainderPermutationValue (i v : ℕ) : ℕ :=
   else if v = i + 4 then i
   else i + 2
 
-private lemma ricciContractionRemainderPermutationValue_lt (i v : ℕ) (_hv : v < i + 6) : ricciContractionRemainderPermutationValue i v < 6 + i := by
+private lemma ricciContractionRemainderPermutationValue_lt (i v : ℕ) : ricciContractionRemainderPermutationValue i v < 6 + i := by
   unfold ricciContractionRemainderPermutationValue
   split_ifs <;> omega
 
@@ -471,7 +471,7 @@ private lemma iteratedCovGrad_ricciContractionRemainderArgument_toModel (g₀ : 
         unitModel (I := I) (M := M) g₀ (4 + i) (iteratedCovGrad (I := I) g₀ 0 4 i V) x
           (fun q : Fin (4 + i) =>
             w ⟨ricciContractionRemainderPermutationValue i ((q : ℕ) + 2),
-              ricciContractionRemainderPermutationValue_lt i _ (by have := q.isLt; omega)⟩) := by
+              ricciContractionRemainderPermutationValue_lt i _⟩) := by
   classical
   obtain ⟨τ, hτ, hEq⟩ := exists_iteratedCovGrad_ricciContractionRemainderArgument_eq (I := I) (M := M) g₀ V i
   rw [hEq]
@@ -969,7 +969,7 @@ private lemma secondMetricPairTraceFrameTuple_ricciContractionPermutation_eq_upd
     (fun q' : Fin (4 + i) =>
         secondMetricPairTraceFrameTuple (I := I) (M := M) g₁ x i (fun k => e (J k)) a b
           ⟨ricciContractionRemainderPermutationValue i ((q' : ℕ) + 2),
-            ricciContractionRemainderPermutationValue_lt i ((q' : ℕ) + 2) (by have := q'.isLt; omega)⟩) =
+            ricciContractionRemainderPermutationValue_lt i ((q' : ℕ) + 2)⟩) =
       Function.update
         (Function.update
           (fun t : Fin (4 + i) =>
@@ -988,7 +988,7 @@ private lemma secondMetricPairTraceFrameTuple_ricciContractionPermutation_eq_upd
   by_cases h3 : (t : ℕ) = 3 + i
   · rw [ite_eq_left (Fin.ext h3 : t = ⟨3 + i, by omega⟩)]
     have hidx : (⟨ricciContractionRemainderPermutationValue i ((t : ℕ) + 2),
-        ricciContractionRemainderPermutationValue_lt i ((t : ℕ) + 2) (by have := t.isLt; omega)⟩ : Fin (6 + i)) =
+        ricciContractionRemainderPermutationValue_lt i ((t : ℕ) + 2)⟩ : Fin (6 + i)) =
         ⟨i + 2, by omega⟩ := by
       refine Fin.ext ?_
       change ricciContractionRemainderPermutationValue i ((t : ℕ) + 2) = i + 2
@@ -1000,7 +1000,7 @@ private lemma secondMetricPairTraceFrameTuple_ricciContractionPermutation_eq_upd
     by_cases h2 : (t : ℕ) = 2 + i
     · rw [ite_eq_left (Fin.ext h2 : t = ⟨2 + i, by omega⟩)]
       have hidx : (⟨ricciContractionRemainderPermutationValue i ((t : ℕ) + 2),
-          ricciContractionRemainderPermutationValue_lt i ((t : ℕ) + 2) (by have := t.isLt; omega)⟩ : Fin (6 + i)) =
+          ricciContractionRemainderPermutationValue_lt i ((t : ℕ) + 2)⟩ : Fin (6 + i)) =
           ⟨i, by omega⟩ := by
         refine Fin.ext ?_
         change ricciContractionRemainderPermutationValue i ((t : ℕ) + 2) = i
@@ -1013,7 +1013,7 @@ private lemma secondMetricPairTraceFrameTuple_ricciContractionPermutation_eq_upd
       with_unfolding_all rw [dite_eq_left ht]
       by_cases hlt : (t : ℕ) < i
       · have hidx : (⟨ricciContractionRemainderPermutationValue i ((t : ℕ) + 2),
-            ricciContractionRemainderPermutationValue_lt i ((t : ℕ) + 2) (by have := t.isLt; omega)⟩ : Fin (6 + i)) =
+            ricciContractionRemainderPermutationValue_lt i ((t : ℕ) + 2)⟩ : Fin (6 + i)) =
             ⟨(t : ℕ), by omega⟩ := by
           refine Fin.ext ?_
           change ricciContractionRemainderPermutationValue i ((t : ℕ) + 2) = (t : ℕ)
@@ -1024,7 +1024,7 @@ private lemma secondMetricPairTraceFrameTuple_ricciContractionPermutation_eq_upd
           (show ((⟨(t : ℕ), by omega⟩ : Fin (6 + i)) : ℕ) < i from hlt)]
       · by_cases hi : (t : ℕ) = i
         · have hidx : (⟨ricciContractionRemainderPermutationValue i ((t : ℕ) + 2),
-              ricciContractionRemainderPermutationValue_lt i ((t : ℕ) + 2) (by have := t.isLt; omega)⟩ : Fin (6 + i)) =
+              ricciContractionRemainderPermutationValue_lt i ((t : ℕ) + 2)⟩ : Fin (6 + i)) =
               ⟨i + 4, by omega⟩ := by
             refine Fin.ext ?_
             change ricciContractionRemainderPermutationValue i ((t : ℕ) + 2) = i + 4
@@ -1035,7 +1035,7 @@ private lemma secondMetricPairTraceFrameTuple_ricciContractionPermutation_eq_upd
           exact congrArg e (congrArg J (Fin.ext hi.symm))
         · have hi1 : (t : ℕ) = i + 1 := by omega
           have hidx : (⟨ricciContractionRemainderPermutationValue i ((t : ℕ) + 2),
-              ricciContractionRemainderPermutationValue_lt i ((t : ℕ) + 2) (by have := t.isLt; omega)⟩ : Fin (6 + i)) =
+              ricciContractionRemainderPermutationValue_lt i ((t : ℕ) + 2)⟩ : Fin (6 + i)) =
               ⟨i + 5, by omega⟩ := by
             refine Fin.ext ?_
             change ricciContractionRemainderPermutationValue i ((t : ℕ) + 2) = i + 5
