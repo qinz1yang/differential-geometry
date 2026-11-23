@@ -1,7 +1,10 @@
 module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BlowupLimit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CompactTimeComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.HighCurvatureLocalBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.HighCurvatureSequence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KLimInstance
 
 @[expose] public section
 
@@ -246,3 +249,297 @@ theorem exists_highCurvatureFlowSequence_ancient_metric_limit_of_closed_oriented
     exact hj i hi s hs
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+
+section x_descaf_design_111_05
+
+set_option autoImplicit false
+noncomputable section
+open scoped Topology
+
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Tensor0SBundle
+open scoped _root_.DifferentialGeometry.Manifold ContDiff ENNReal
+
+universe u
+
+attribute [local instance] PointedFlowData.topology PointedFlowData.charted
+  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
+  PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
+  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
+  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
+  PointedRiemannianManifold.t2TangentBundle
+
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+
+omit [T2Space M] [SigmaCompactSpace M] in
+theorem scalarAtBase_one_and_notFlat_of_blowupLimit {D : RealTimeInterval}
+    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D) (o : TangentOrientationSection M)
+    {kappa : ℝ} {x : ℕ → M} {t : ℕ → ℝ} (L : BlowupLimit S o kappa x t) :
+    L.model.S.scalar 0 L.model.basepoint = 1 ∧ PointedFlowNotFlat (I := Topology.Manifold.ThreeSpaceModel) L.model :=
+  ⟨L.normalized, L.ancient.notFlat⟩
+
+omit [T2Space M] [SigmaCompactSpace M] in
+theorem not_nonempty_blowupLimit_of_scalar_eq_zero {D : RealTimeInterval}
+    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D) (o : TangentOrientationSection M)
+    (kappa : ℝ) (x : ℕ → M) (t : ℕ → ℝ)
+    (hscalar : ∀ (s : ℝ) (y : M), S.scalar s y = 0) :
+    ¬ Nonempty (BlowupLimit S o kappa x t) := by
+  rintro ⟨L⟩
+  have hpos := L.scale_pos 0
+  rw [hscalar] at hpos
+  exact (lt_irrefl (0 : ℝ)) hpos
+
+theorem not_nonempty_blowupLimit_euclideanConstant {D : RealTimeInterval}
+    (o : TangentOrientationSection ThreeSpace) (kappa : ℝ) (x : ℕ → ThreeSpace)
+    (t : ℕ → ℝ) :
+    ¬ Nonempty (BlowupLimit (M := ThreeSpace)
+      (SolutionOn.const (euclideanMetric (E := ThreeSpace)) D) o kappa x t) := by
+  refine not_nonempty_blowupLimit_of_scalar_eq_zero _ o kappa x t ?_
+  intro s y
+  simpa only [SolutionOn.scalar, SolutionFamily.scalar, SolutionOn.const_metric] using
+    metricScalarAt_eq_zero_of_ricciTensor_eq_zero (euclideanMetric (E := ThreeSpace)) y
+      (fun v w => DifferentialGeometry.Geometry.euclideanMetric_ricciTensor y v w)
+
+theorem not_isAncientKappaSolution_euclideanFlatFlow (kappa : ℝ) :
+    ¬ IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa KappaSolutions.euclideanFlatFlow :=
+  fun hK => KappaSolutions.euclideanFlatFlow_not_notFlat hK.notFlat
+
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+end
+
+set_option autoImplicit false
+noncomputable section
+open Filter Set
+open scoped Topology Manifold ContDiff
+
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
+universe u
+
+attribute [local instance] PointedFlowData.topology PointedFlowData.charted
+  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
+  PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
+  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
+  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
+  PointedRiemannianManifold.t2TangentBundle
+
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+
+theorem highCurvatureFlowSequence_ancient_limit_mixed_convergence
+    {T : ℝ} (hT : 0 < T)
+    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (hS : IsSolutionOn S) (x : ℕ → M) (t : ℕ → ℝ)
+    (htmem : ∀ i, t i ∈ Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
+    (hpos : ∀ i, 0 < S.scalar (t i) (x i))
+    (P : MetricCompactLimit
+      ((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).atTime 0))
+    (N : ℕ → ℕ)
+    (F : ∀ n, ℕ → SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := metricSourceOpenSubset P.maps n)
+      (RealTimeInterval.closed (-(((n + 1 : ℕ) : ℝ) + 1)) 0 (by
+        have := Nat.cast_nonneg (α := ℝ) (n + 1); linarith)))
+    (hF : ∀ n i, IsSolutionOn (F n i))
+    (hsource : ∀ n i, (metricSourceOpenSubset P.maps n : Set P.limit.M) ⊆
+      (P.maps.partialDiffeomorph (i + N n)).source)
+    (hmetric : ∀ n i s (y : metricSourceOpenSubset P.maps n) (v w : TangentSpace Topology.Manifold.ThreeSpaceModel y),
+      ((F n i).base.metric s).inner y v w =
+        (((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).term
+          (P.subseq (i + N n))).S.base.metric s).inner
+          (P.maps.partialDiffeomorph (i + N n) y)
+          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (P.maps.partialDiffeomorph (i + N n)) y v)
+          (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (P.maps.partialDiffeomorph (i + N n)) y w))
+    (rho : ℕ → ℕ) (hrho : StrictMono rho)
+    (G : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P.limit.M)
+    (hG : IsSolutionOn ({ base.metric := G } : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.limit.M)
+      (RealTimeInterval.infiniteClosed 0 0 le_rfl)))
+    (hconv : ∀ n, ∀ K : Set (metricSourceOpenSubset P.maps n), IsCompact K →
+      ∀ p : ℕ, ∀ epsilon : ℝ, 0 < epsilon → ∃ j : ℕ, ∀ i ≥ j,
+        ∀ s ∈ Icc (-((n + 1 : ℕ) : ℝ)) 0,
+          metricDerivNormSupOn K p ((F n (rho i - N n)).base.metric s)
+            ((G s).restrictOpen (metricSourceOpenSubset P.maps n))
+            (P.limit.metric.restrictOpen (metricSourceOpenSubset P.maps n)) < epsilon) :
+    ∀ K : Set P.limit.M, IsCompact K → ∀ A : ℝ, 0 < A →
+      ∀ order : ℕ, ∀ epsilon : ℝ, 0 < epsilon → ∀ᶠ i in atTop,
+        K ⊆ (P.maps.partialDiffeomorph (rho i)).source ∧
+        Nonempty (Geometry.Metric.Comparison.MetricComparisonOn G
+          (((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).term
+            (P.subseq (rho i))).S.base.metric)
+          (P.maps.partialDiffeomorph (rho i)) K (Icc (-A) 0) order epsilon) := by
+  intro K hK A hA order epsilon hepsilon
+  let U := metricSourceOpenSubset P.maps
+  obtain ⟨nk, hnk⟩ := P.maps.source_exhausts.subset K hK
+  obtain ⟨nt, hnt⟩ := exists_nat_ge A
+  let n := max nk nt
+  have hKn : K ⊆ U n := hnk n (le_max_left _ _)
+  have hnpos : (0 : ℝ) < (n + 1 : ℕ) := Nat.cast_pos.mpr (Nat.succ_pos n)
+  have hntn : (nt : ℝ) ≤ (n : ℝ) := Nat.cast_le.mpr (le_max_right _ _)
+  have htimes : Icc (-A) 0 ⊆ Icc (-((n + 1 : ℕ) : ℝ)) 0 := by
+    intro s hs
+    have hAn : A ≤ ((n + 1 : ℕ) : ℝ) :=
+      hnt.trans (hntn.trans (Nat.cast_le.mpr (Nat.le_succ n)))
+    exact ⟨(neg_le_neg hAn).trans hs.1, hs.2⟩
+  let D := RealTimeInterval.closed (-(((n + 1 : ℕ) : ℝ) + 1)) 0
+    (neg_nonpos.mpr (add_nonneg (Nat.cast_nonneg (α := ℝ) (n + 1)) zero_le_one))
+  let L : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P.limit.M)
+      (RealTimeInterval.infiniteClosed 0 0 le_rfl) := { base.metric := G }
+  let L' := L.timeRestrict D
+  have hL' : IsSolutionOn L' := isSolutionOn_timeRestrict hG
+    (fun _ hs => hs.2) (fun _ hs => hs.2)
+  have hcompare := eventually_metricComparisonOn_of_local_flow_convergence
+    (U n) (fun i => F n (rho i - N n)) (fun i => hF n (rho i - N n)) L' hL'
+    (neg_lt_neg (lt_add_one ((n + 1 : ℕ) : ℝ)))
+    (neg_neg_of_pos hnpos) rfl Subset.rfl (P.limit.metric.restrictOpen (U n))
+    (hconv n)
+    (fun i => ((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).term
+      (P.subseq (rho i - N n + N n))).S.base.metric)
+    (fun i => P.maps.partialDiffeomorph (rho i - N n + N n))
+    (fun i => hmetric n (rho i - N n)) (uniqueDiffOn_Icc (neg_neg_of_pos hA)) htimes
+    hK hKn order hepsilon
+  filter_upwards [hcompare, eventually_ge_atTop (N n)] with i hi hiN
+  have heq : rho i - N n + N n = rho i := Nat.sub_add_cancel (hiN.trans (hrho.id_le i))
+  have hsrc := hsource n (rho i - N n)
+  rw [heq] at hi hsrc
+  exact ⟨hKn.trans hsrc, hi⟩
+
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+end
+
+set_option autoImplicit false
+noncomputable section
+open Filter Set
+open scoped Manifold ContDiff
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Integral.Measure
+universe u
+attribute [local instance] PointedFlowData.topology PointedFlowData.charted
+  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
+  PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
+  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
+  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
+  PointedRiemannianManifold.t2TangentBundle
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
+  [T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel M)]
+
+theorem highCurvatureFlowSequence_hasInjRadiusAt_eventually_on_closed_ball
+    {T : ℝ} (hT : 0 < T)
+    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (hS : IsSolutionOn S) (o : TangentOrientationSection M) (x : ℕ → M) (t : ℕ → ℝ)
+    (htmem : ∀ i, t i ∈ Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
+    (hpos : ∀ i, 0 < S.scalar (t i) (x i))
+    (hscalar : Tendsto (fun i => S.scalar (t i) (x i)) atTop atTop)
+    {R : ℝ} (hR : 0 ≤ R) :
+    ∃ rho : ℝ, 0 < rho ∧ ∀ᶠ i in atTop,
+      ∀ y ∈ riemannianClosedBallOf
+        (((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).term i).S.base.metric 0)
+        (x i) R,
+        HasInjRadiusAt
+          (((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).term i).atTime 0)
+          y rho := by
+  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
+  obtain ⟨kappa, hkappa, hbelow⟩ :=
+    spatial_no_local_collapsing (I := Topology.Manifold.ThreeSpaceModel) hT S hS hdim (rho := 1) one_pos
+  obtain ⟨iota, hiota, hinj⟩ := Geometry.Riemannian.local_metric_injectivity (I := Topology.Manifold.ThreeSpaceModel) hkappa
+  obtain ⟨C, hC, hbounds⟩ := exists_high_curvature_rescaled_curvature_bounds.{u}
+  obtain ⟨Q0, hQ0, hbound⟩ := hbounds M T hT S hS o (R + 1) 0 (by linarith) le_rfl
+  let r : ℝ := (C (R + 1) + 1)⁻¹
+  have hr : 0 < r := inv_pos.mpr (by linarith [hC (R + 1)])
+  have hr1 : r ≤ 1 := (inv_le_one₀ (by linarith [hC (R + 1)])).mpr (by linarith [hC (R + 1)])
+  have hrc : r * C (R + 1) ≤ 1 := by
+    calc
+      _ ≤ r * (C (R + 1) + 1) := mul_le_mul_of_nonneg_left (by linarith) hr.le
+      _ = 1 := inv_mul_cancel₀ (by linarith [hC (R + 1)])
+  have hscaled : r ^ 4 * C (R + 1) ≤ 1 := by
+    calc
+      _ = r ^ 3 * (r * C (R + 1)) := by ring
+      _ ≤ 1 ^ 3 * 1 := mul_le_mul (pow_le_pow_left₀ hr.le hr1 3) hrc
+        (mul_nonneg hr.le (hC (R + 1)).le) (by norm_num)
+      _ = 1 := by norm_num
+  refine ⟨iota * r, mul_pos hiota hr, ?_⟩
+  filter_upwards [hscalar.eventually_ge_atTop Q0, hscalar.eventually_ge_atTop 1] with i hQi hQone
+  intro y hy
+  let F := (highCurvatureFlowSequence hT S hS x t htmem htpos hpos).term i
+  let P := parabolicSolution S (t i) (S.scalar (t i) (x i)) (hpos i) (htmem i)
+  have hzero : (0 : ℝ) ∈ (parabolicInterval (RealTimeInterval.closedOpen 0 T hT)
+      (t i) (S.scalar (t i) (x i)) (htmem i)).carrier := by
+    simpa only [parabolicInterval, RealTimeInterval.closedOpen, Set.mem_ofPred_eq,
+      parabolicTime_zero] using htmem i
+  let B : FlowMetricBall P ⟨0, hzero⟩ := ⟨y, r, hr⟩
+  have hcurv : ∀ z ∈ riemannianBallOf (F.S.base.metric 0) y r,
+      r ^ 4 * Tensor0SBundle.normSq0S (F.S.base.metric 0) z 4
+        (metricRm04At (F.S.base.metric 0) z) ≤ 1 := by
+    intro z hz
+    have hz' : z ∈ riemannianClosedBallOf (F.S.base.metric 0) (x i) (R + 1) := by
+      calc
+        _ ≤ riemannianEDistOf (F.S.base.metric 0) (x i) y +
+            riemannianEDistOf (F.S.base.metric 0) y z := riemannianEDistOf_triangle _ _ _ _
+        _ ≤ ENNReal.ofReal R + ENNReal.ofReal 1 :=
+          add_le_add hy (hz.le.trans (ENNReal.ofReal_le_ofReal hr1))
+        _ = ENNReal.ofReal (R + 1) := (ENNReal.ofReal_add hR zero_le_one).symm
+    have h := (hbound (x i) (t i) (htmem i) hQi).2
+      0 (by norm_num) 0 (by norm_num) z hz'
+    exact (mul_le_mul_of_nonneg_left h (pow_nonneg hr.le 4)).trans hscaled
+  have hcontrol : B.IsSpatiallyRmControlled := hcurv
+  have hnoncollapse := parabolic_spatial_noncollapse S (t i)
+    (S.scalar (t i) (x i)) (hpos i) (htmem i) kappa 1 hbelow
+  have hscale : B.radius ≤ Real.sqrt (S.scalar (t i) (x i)) * 1 := by
+    have hsqrt : 1 ≤ Real.sqrt (S.scalar (t i) (x i)) := by
+      simpa only [Real.sqrt_one] using Real.sqrt_le_sqrt hQone
+    exact hr1.trans (by simpa only [mul_one] using hsqrt)
+  have hvol := (hnoncollapse.2 ⟨0, hzero⟩ B hscale hcontrol).2
+  have hvol' : ENNReal.ofReal (kappa * r ^ Module.finrank ℝ ThreeSpace) ≤
+      riemannianVolumeMeasure Topology.Manifold.ThreeSpaceModel F.M (F.S.base.metric 0)
+        (riemannianBallOf (F.S.base.metric 0) y r) := by
+    rw [ENNReal.ofReal_mul hkappa.le, ENNReal.ofReal_pow hr.le]
+    exact hvol
+  let : CompactSpace F.M := ‹CompactSpace M›
+  exact hasInjRadiusAt_of_expMap_injOn (F.atTime 0) y (mul_pos hiota hr)
+    (hinj F.M (F.S.base.metric 0) (RiemannianMetricComplete.of_compact _) y r hr hcurv hvol')
+
+theorem exists_highCurvatureFlowSequence_metric_limit
+    {T : ℝ} (hT : 0 < T)
+    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
+    (hS : IsSolutionOn S) (o : TangentOrientationSection M) (x : ℕ → M) (t : ℕ → ℝ)
+    (htmem : ∀ i, t i ∈ Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
+    (hpos : ∀ i, 0 < S.scalar (t i) (x i))
+    (hscalar : Tendsto (fun i => S.scalar (t i) (x i)) atTop atTop) :
+    ∃ P : MetricCompactLimit
+        ((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).atTime 0),
+      (∀ k, P.convergence.metrics.domain k =
+        CanonicalMetricCompactness.canonicalSourceData P.maps k) ∧
+      ConnectedSpace P.limit.M ∧
+      (∀ n, IsCompact (closure (P.maps.source n))) ∧
+      (∀ n, IsConnected (P.maps.source n)) ∧
+      ∀ n, closure (P.maps.source n) ⊆ P.maps.source (n + 1) := by
+  let X := (highCurvatureFlowSequence hT S hS x t htmem htpos hpos).atTime 0
+  have hcomplete : SeqMetricComplete X := by
+    refine ⟨fun i => ?_⟩
+    let _ : CompactSpace (X.obj i).M := ‹CompactSpace M›
+    exact (RiemannianMetricComplete.of_compact (X.obj i).metric).complete
+  obtain ⟨C, hC, hbounds⟩ := exists_high_curvature_rescaled_curvature_derivative_bounds.{u}
+  have hjets : ∀ R : ℝ, 0 < R → ∀ p : ℕ, ∃ C : ℝ, 0 ≤ C ∧
+      ∀ᶠ i in atTop, HasLocalCurvDerivBound (X.obj i) (X.obj i).basepoint R p C := by
+    intro R hR p
+    obtain ⟨Q0, hQ0, hbound⟩ := hbounds M T hT S hS o R 0 hR le_rfl
+    refine ⟨C R p, (hC R p).le, ?_⟩
+    filter_upwards [hscalar.eventually_ge_atTop Q0] with i hi
+    intro y hy
+    exact (hbound (x i) (t i) (htmem i) hi).2 0 (by norm_num) 0 (by norm_num) y hy p
+  obtain ⟨P, hcanonical, _, hgeometry⟩ :=
+    exists_canonical_metric_compact_limit_with_source_geometry_of_local_curvature_injectivity
+      X hcomplete (fun _ => ‹ConnectedSpace M›) hjets (fun r hr =>
+        highCurvatureFlowSequence_hasInjRadiusAt_eventually_on_closed_ball
+          hT S hS o x t htmem htpos hpos hscalar hr.le)
+  exact ⟨P, hcanonical, hgeometry⟩
+
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+end
+end x_descaf_design_111_05
