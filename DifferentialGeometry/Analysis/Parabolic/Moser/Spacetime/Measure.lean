@@ -264,15 +264,6 @@ theorem localizedSpacetimeRpowNorm_nonneg
     (localizedSpacetimeRpowMoment_nonneg (I := I) (M := M)
       cutoff u hu p a b) _
 
-omit [CompactSpace M] in
-theorem localizedSpacetimeRpowNorm_pos
-    {g : SmoothRiemannianMetric I M} {cutoff : SmoothScalar g}
-    {u : ℝ → M → ℝ} {p a b : ℝ}
-    (hmoment : 0 <
-      localizedSpacetimeRpowMoment (I := I) (M := M) cutoff u p a b) :
-    0 < localizedSpacetimeRpowNorm (I := I) (M := M) cutoff u p a b :=
-  Real.rpow_pos_of_pos hmoment _
-
 theorem localizedSpacetimeRpowNorm_mono
     {g : SmoothRiemannianMetric I M} (cutoff : SmoothScalar g)
     (u : ℝ → M → ℝ)

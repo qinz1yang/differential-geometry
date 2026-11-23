@@ -119,7 +119,8 @@ theorem localizedSpacetimeRpowNorm_inv_le_evolvingReciprocalReverseCost_of_volum
   have hP : 0 < P := localizedSpacetimeRpowMoment_pos
     (I := I) (M := M) cutoff f hf.continuous hfpos p a t₁ hmeasure
   have hN : 0 < N := by
-    exact localizedSpacetimeRpowNorm_pos hP
+    exact show 0 < localizedSpacetimeRpowNorm (I := I) (M := M) cutoff f p a t₁ from
+      Real.rpow_pos_of_pos hP _
   have hF : 0 < F := mul_pos
     (lt_of_lt_of_le zero_lt_one (le_max_left _ _)) (Real.exp_pos _)
   have hVmoving : 0 < Vmoving.toReal :=
