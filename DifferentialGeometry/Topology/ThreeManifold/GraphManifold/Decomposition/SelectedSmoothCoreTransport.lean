@@ -59,10 +59,6 @@ theorem pieceBoundary_toPieceVia [T2Space X] (S : SolidModel.{u, v} A) (ι : X �
   change (Ψ ∘ ι ∘ S.param) '' (𝓡∂ 3).boundary S.Piece = _
   rw [image_comp, image_comp, S.boundary_eq]
 
-theorem isCompact (S : SolidModel.{u, v} A) : IsCompact A := by
-  rw [← S.range_eq]
-  exact isCompact_range S.embedding.contMDiff.continuous
-
 end SolidModel
 
 namespace SelectedSmoothCore
@@ -103,7 +99,9 @@ theorem pieceBoundary_pieceVia [T2Space X] (Q : SelectedSmoothCore.{u, v} A)
     (Ψ : W.Carrier ≃ₘ⟮W.model, W.model⟯ W.Carrier) (hιo : Topology.IsOpenEmbedding ι) :
     Decomposition.pieceBoundary (Q.pieceVia ι hι hιb hιi Ψ) = frontier (Ψ '' (ι '' A)) := by
   refine (Q.solid.pieceBoundary_toPieceVia ι hι hιb hιi Ψ).trans ?_
-  rw [Embedding.image_frontier_of_isOpenEmbedding_of_isCompact hιo Q.solid.isCompact]
+  rw [Embedding.image_frontier_of_isOpenEmbedding_of_isCompact hιo (by
+    rw [← Q.solid.range_eq]
+    exact isCompact_range Q.solid.embedding.contMDiff.continuous)]
   exact Ψ.toHomeomorph.image_frontier _
 
 end SelectedSmoothCore
