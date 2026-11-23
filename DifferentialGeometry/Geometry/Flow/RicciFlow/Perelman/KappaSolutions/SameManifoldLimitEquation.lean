@@ -1,7 +1,8 @@
 module
 
 public import Mathlib.Analysis.Calculus.UniformLimitsDeriv
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SameManifoldWindowCompactness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SameManifoldWindowCompactness.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Stationary
 public import DifferentialGeometry.Analysis.Calculus.MetricFamilyContinuity
 
 @[expose] public section

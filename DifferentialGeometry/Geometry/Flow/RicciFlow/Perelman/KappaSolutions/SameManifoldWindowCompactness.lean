@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Geometry.Manifold.Diffeomorph
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.FlowLayerAncientLimit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SameManifoldWindowCompactness.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.MaximalPointSlabLimit
 public import DifferentialGeometry.Topology.Exhaustion.Basic
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
@@ -23,50 +24,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
-
-noncomputable def PointedCGHMaps.ofDiffeomorphFamily
-    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {P : PointedRiemannianManifold.{u, uE, uH} (I := I)}
-    {subseq : Nat -> Nat}
-    (phi : forall k : Nat,
-      letI : TopologicalSpace P.M := P.topology
-      letI : ChartedSpace H P.M := P.charted
-      letI : TopologicalSpace (X.term (subseq k)).M := (X.term (subseq k)).topology
-      letI : ChartedSpace H (X.term (subseq k)).M := (X.term (subseq k)).charted
-      Diffeomorph I I P.M (X.term (subseq k)).M (∞ : WithTop ℕ∞))
-    (hbase : forall k : Nat,
-      letI : TopologicalSpace P.M := P.topology
-      letI : ChartedSpace H P.M := P.charted
-      letI : TopologicalSpace (X.term (subseq k)).M := (X.term (subseq k)).topology
-      letI : ChartedSpace H (X.term (subseq k)).M := (X.term (subseq k)).charted
-      phi k P.basepoint = (X.term (subseq k)).basepoint) :
-    PointedCGHMaps (I := I) X P subseq := by
-  classical
-  letI : TopologicalSpace P.M := P.topology
-  letI : ChartedSpace H P.M := P.charted
-  let psi : forall k : Nat,
-      letI : TopologicalSpace (X.term (subseq k)).M := (X.term (subseq k)).topology
-      letI : ChartedSpace H (X.term (subseq k)).M := (X.term (subseq k)).charted
-      PartialDiffeomorph I I P.M (X.term (subseq k)).M (∞ : WithTop ℕ∞) :=
-    fun k => by
-      letI : TopologicalSpace (X.term (subseq k)).M := (X.term (subseq k)).topology
-      letI : ChartedSpace H (X.term (subseq k)).M := (X.term (subseq k)).charted
-      exact (phi k).toPartialDiffeomorph
-  refine ⟨psi, ?_, ?_, ?_⟩
-  · have hsrc : (fun k : Nat => (psi k).source) = fun _ : Nat => (Set.univ : Set P.M) := by
-      funext k
-      exact (by simp [psi, Diffeomorph.toPartialDiffeomorph])
-    rw [hsrc]
-    exact _root_.DifferentialGeometry.CheegerGromovCompactness.ExhaustsByOpen.univ P.M
-  · intro k
-    have h : (psi k).source = (Set.univ : Set P.M) := by
-      exact (by simp [psi, Diffeomorph.toPartialDiffeomorph])
-    rw [h]
-    exact Set.mem_univ _
-  · intro k
-    exact (by
-      change (phi k) P.basepoint = (X.term (subseq k)).basepoint
-      exact hbase k)
 
 @[simp] theorem PointedCGHMaps.ofDiffeomorphFamily_map
     {X : PointedFlowSeq.{u, uE, uH} (I := I)}
@@ -108,12 +65,6 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [IsManifold I 1 M]
 variable [T2Space M] [SigmaCompactSpace M]
-
-noncomputable def SameManifoldFlowSeq.windowPointedManifold
-    (Y : SameManifoldFlowSeq.{u, uE, uH} I M) (p : M) (g : SmoothRiemannianMetric I M) :
-    PointedRiemannianManifold.{u, uE, uH} (I := I) :=
-  letI : T2Space (TangentBundle I M) := Y.t2TangentBundle
-  { M := M, basepoint := p, metric := g }
 
 theorem SameManifoldFlowSeq.nonempty_pointedCGHMaps_windowSeq_of_diffeomorphFamily
     (Y : SameManifoldFlowSeq.{u, uE, uH} I M) (hT : Tendsto Y.horizon atTop atTop) (m : Nat)
@@ -176,32 +127,6 @@ theorem SameManifoldFlowSeq.false_of_map_basepoint_fixing_of_basepoint_ne
     (hfix : forall k : Nat, Phi.map k p = p) (k : Nat)
     (hne : (Y.toFiniteArcFlowSeq.windowSeq hT m).basepoint (subseq k) ≠ p) : False :=
   hne (SameManifoldFlowSeq.basepoint_eq_of_map_basepoint_fixing (I := I) Y hT m p g Phi hfix k)
-
-structure SameManifoldLimitEquationData
-    (gInf : Real -> SmoothRiemannianMetric I M)
-    (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) where
-  solution : DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := M) D
-  isSolution : DifferentialGeometry.RicciFlow.IsSolutionOn (I := I) solution
-  agrees : forall t : Real, t ∈ D.carrier -> solution.family.metric t = gInf t
-
-namespace SameManifoldLimitEquationData
-
-omit [SigmaCompactSpace M] in
-noncomputable def ofSolution (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
-    (S : DifferentialGeometry.RicciFlow.SolutionOn (I := I) (M := M) D)
-    (hS : DifferentialGeometry.RicciFlow.IsSolutionOn (I := I) S) :
-    SameManifoldLimitEquationData (I := I) (fun t => S.family.metric t) D where
-  solution := S
-  isSolution := hS
-  agrees _ _ := rfl
-
-end SameManifoldLimitEquationData
-
-noncomputable def SameManifoldFlowSeq.sameManifoldLimitEquationDataTerm
-    (Y : SameManifoldFlowSeq.{u, uE, uH} I M) (n : Nat) :
-    SameManifoldLimitEquationData (I := I) (Y.metricFamily n) (arcInterval (Y.horizon n)) :=
-  SameManifoldLimitEquationData.ofSolution (I := I) (arcInterval (Y.horizon n))
-    (Y.solution n) (Y.isSolution n)
 
 theorem SameManifoldFlowSeq.tendsto_scalar_of_jetConvergence [I.Boundaryless]
     [NeZero (Module.finrank Real E)]
