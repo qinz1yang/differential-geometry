@@ -13553,7 +13553,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchSpeed
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchWiringTail
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PathLengthFlow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistMain
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistSame
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistTime
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistentHyperbolicCores
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PhysicalMapImageBallOfPatch
