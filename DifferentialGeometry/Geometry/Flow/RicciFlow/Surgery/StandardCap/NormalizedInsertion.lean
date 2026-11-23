@@ -69,10 +69,6 @@ instance InsertionQuotient.quotientLocallyCompact {B : ℝ} {hB : 0 < B} :
   exact (radialCapAttachmentHomeomorph transitionEnd_pos hB :
     InsertionQuotient hB ≃ₜ Neck.insertionBall B).isClosedEmbedding.locallyCompactSpace
 
-instance InsertionQuotient.quotientSecondCountable {B : ℝ} {hB : 0 < B} :
-    SecondCountableTopology (InsertionQuotient hB) :=
-  radialCapAttachment_secondCountableTopology transitionEnd_pos hB
-
 namespace InsertionQuotient
 
 instance quotientSigmaCompact {B : Real} {hB : 0 < B} :
