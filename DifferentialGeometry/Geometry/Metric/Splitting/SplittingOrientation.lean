@@ -266,4 +266,38 @@ theorem splittingCarrierFrame_eq_mfderiv_product
         (mfderiv_splittingProductDiffeomorph_zero g hr hnorm e (φ s)
           (mfderiv IS IZ φ s v)).symm)
 
+def splittingCarrierOrientation
+    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
+    (hr : 2 ≤ r)
+    (hnorm : ∀ (x : M) (v : TangentSpace I x),
+      ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
+    (e : M ≃ᵢ WithLp 2 (F × Y)) (bF : Basis ιF ℝ F)
+    (σ : ιF ⊕ Fin (finrank ℝ V) ≃ Fin (finrank ℝ E)) (φ : S → {x : M // (e x).fst = 0})
+    (hφ : letI := splittingFactorChartedSpace g hr hnorm e; ContMDiff IS IZ 1 φ)
+    (hinj : letI := splittingFactorChartedSpace g hr hnorm e;
+      ∀ s, Injective (mfderiv IS IZ φ s))
+    (oM : SmoothOrientation I M) : SmoothOrientation IS S :=
+  ambientSplitSmoothOrientation I IS bF σ (Subtype.val ∘ φ)
+    (contMDiff_val_comp_carrier g hr hnorm e φ hφ) (fun s => splittingFrame g e (φ s).val)
+    (continuous_splittingFrame_carrier g hr hnorm e φ hφ)
+    (bijective_splittingFrame_carrier g hr hnorm e bF σ φ hφ hinj) oM
+
+theorem splittingCarrierOrientation_eq_iff
+    {g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _)}
+    {hr : 2 ≤ r}
+    {hnorm : ∀ (x : M) (v : TangentSpace I x),
+      ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v))}
+    {e : M ≃ᵢ WithLp 2 (F × Y)} {bF : Basis ιF ℝ F}
+    {σ : ιF ⊕ Fin (finrank ℝ V) ≃ Fin (finrank ℝ E)} {φ : S → {x : M // (e x).fst = 0}}
+    {hφ : letI := splittingFactorChartedSpace g hr hnorm e; ContMDiff IS IZ 1 φ}
+    {hinj : letI := splittingFactorChartedSpace g hr hnorm e;
+      ∀ s, Injective (mfderiv IS IZ φ s)}
+    {oM : SmoothOrientation I M} {s : S} {b : Basis (Fin (finrank ℝ V)) ℝ V} :
+    b.orientation = (splittingCarrierOrientation g hr hnorm e bF σ φ hφ hinj oM).val s ↔
+      (splitFrameBasis bF b σ (ambientSplitFrameEquiv I IS (Subtype.val ∘ φ)
+        (fun s => splittingFrame g e (φ s).val)
+        (bijective_splittingFrame_carrier g hr hnorm e bF σ φ hφ hinj) s).toLinearEquiv).orientation =
+        oM.val (φ s).val :=
+  ambientSplitSmoothOrientation_eq_iff _ _
+
 end DifferentialGeometry.Geometry.ExactSplitting

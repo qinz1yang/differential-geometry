@@ -4548,6 +4548,7 @@ public import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.FiberNorm
 public import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.FiberNorm.SecondOrderInterpolation
 public import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.FiberNorm.TensorRS
 public import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.FiberNorm.WeightedIntegrationByParts
+public import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.GridProductBound
 public import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.ProductTwoTerm
 public import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.UniformClass
 public import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.WeightedIntegrationByParts
@@ -6688,7 +6689,6 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.BasepointInj
 public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.EventualCurvatureBounds
 public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.FiniteLimitProductMetric
 public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.FiniteLimitSplitting
-public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.SplittingOrientation
 public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.FiniteModelProductMetric
 public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.FiniteModelSplitting
 public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.FiniteModelSplittingApplications
@@ -10897,7 +10897,6 @@ public import DifferentialGeometry.Geometry.Fibration.ReplacementExclusionsAppli
 public import DifferentialGeometry.Geometry.Fibration.ReplacementIndex
 public import DifferentialGeometry.Geometry.Fibration.ReplacementIndexApplications
 public import DifferentialGeometry.Geometry.Fibration.RetainedMarkerCloud
-public import DifferentialGeometry.Geometry.Fibration.RiemannianOverlapComparison
 public import DifferentialGeometry.Geometry.Fibration.SegmentLocalization
 public import DifferentialGeometry.Geometry.Fibration.SelectionMeanBounds
 public import DifferentialGeometry.Geometry.Fibration.SelectionProjectionRegularity
@@ -17709,6 +17708,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.TriangleTrig
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.CollarInterior
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.CoreCapture
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.CuspBoundarySeparation
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.GlobalDepthTower
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.LoopCollarFamily
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.LoopCollarFamilyBicollar
@@ -18120,6 +18120,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.OriginalRadialS
 public import DifferentialGeometry.Geometry.Metric.Approximation.OriginalRadialStrainer
 public import DifferentialGeometry.Geometry.Metric.Approximation.OriginalReverseStrainer
 public import DifferentialGeometry.Geometry.Metric.Approximation.OrthogonalAnchorAlignment
+public import DifferentialGeometry.Geometry.Metric.Approximation.OverlapComparison
 public import DifferentialGeometry.Geometry.Metric.Approximation.OverlappingConeSplitting
 public import DifferentialGeometry.Geometry.Metric.Approximation.PaddedStripBoundary
 public import DifferentialGeometry.Geometry.Metric.Approximation.PairedNets
@@ -22926,6 +22927,7 @@ public import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenCover
 public import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
 public import DifferentialGeometry.Topology.Manifold.ContMDiffLogarithm
 public import DifferentialGeometry.Topology.Manifold.ContMDiffOnProductIcc
+public import DifferentialGeometry.Topology.Manifold.Coordinates.CarrierCoordinates
 public import DifferentialGeometry.Topology.Manifold.Corner
 public import DifferentialGeometry.Topology.Manifold.Corner.DefiningFunctions
 public import DifferentialGeometry.Topology.Manifold.CornerRounding
@@ -27704,6 +27706,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassDiscon
 public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassDuality
 public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassExistenceReduction
 public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassFrontier
+public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassGeneratorCriterion
 public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassGeneratorFrontier
 public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassLocalClassTransport
 public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassMinimalHypotheses

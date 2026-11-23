@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.OpenCoreCollar
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.CollarInterior
 public import DifferentialGeometry.Topology.Manifold.HalfLine
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortGeodesicClosedRange
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.CuspBoundarySeparation
 public import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollarRestriction
 
 @[expose] public section
@@ -27,13 +28,13 @@ universe u
 variable {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H)
 
 def endNeighborhood (i : Fin T.count) : Set H.Carrier :=
-  (range fun z : thetaDom => boundaryBicollarCoordinate T i z.val) ∪ cuspW T i
+  (range fun z : boundaryBicollarCoordinateDomain => boundaryBicollarCoordinate T i z.val) ∪ cuspW T i
 
 theorem endNeighborhood_open (i : Fin T.count) :
     IsOpen (endNeighborhood T i) := by
   apply IsOpen.union _ (isOpen_cuspW T i)
   have h := Topology.isOpen_image_interior_of_finrank_three (N := H.Carrier) signedCollarModel
-    (by simp [Module.finrank_prod]) (continuous_theta T i) (injective_theta T i)
+    (by simp [Module.finrank_prod]) (continuous_boundaryBicollarCoordinate T i) (injective_boundaryBicollarCoordinate T i)
   simpa only [ModelWithCorners.interior_eq_univ, image_univ] using h
 
 theorem cusp_subset_endNeighborhood (i : Fin T.count) :
@@ -43,7 +44,7 @@ theorem cusp_subset_endNeighborhood (i : Fin T.count) :
   · have hq := _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation.eq_halfZero_of_coord hzero.symm
     left
     refine ⟨⟨(q.1, 0), by constructor <;> norm_num⟩, ?_⟩
-    exact (theta_zero T i q.1).trans
+    exact (boundaryBicollarCoordinate_zero T i q.1).trans
       (congrArg (T.cuspMap i) (Prod.ext rfl hq.symm))
   · exact Or.inr ⟨q, hpos, rfl⟩
 
@@ -54,7 +55,7 @@ theorem endNeighborhood_subset (i : Fin T.count) :
   · by_cases hz : 0 ≤ z.val.2
     · right
       change boundaryBicollarCoordinate T i z.val ∈ range (T.cuspMap i)
-      rw [theta_of_nonneg T i hz]
+      rw [boundaryBicollarCoordinate_of_nonneg T i hz]
       exact ⟨_, rfl⟩
     · left
       have hneg : z.val.2 < 0 := not_le.mp hz
@@ -62,7 +63,7 @@ theorem endNeighborhood_subset (i : Fin T.count) :
         rw [DifferentialGeometry.Topology.Manifold.lift_val_of_nonneg (by linarith)]
         linarith [z.property.1]
       refine ⟨T.boundary.collar i (z.val.1, halfSpaceOneLift (-z.val.2)), ⟨?_, ?_⟩,
-        (theta_of_neg T i hneg).symm⟩
+        (boundaryBicollarCoordinate_of_neg T i hneg).symm⟩
       · apply (T.boundary.collar i).map_source
         rw [T.boundary.source_eq]
         exact hheight

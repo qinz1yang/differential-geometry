@@ -2,7 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction
 public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingOverlapComparison
-public import DifferentialGeometry.Geometry.Fibration.RiemannianOverlapComparison
+public import DifferentialGeometry.Analysis.InnerProductSpace.OverlapComparisonChain
+public import DifferentialGeometry.Geometry.Metric.Approximation.CommonLongChordEstimates
 public import DifferentialGeometry.Geometry.Metric.Approximation.UniformSplittingCompatibility
 
 @[expose] public section

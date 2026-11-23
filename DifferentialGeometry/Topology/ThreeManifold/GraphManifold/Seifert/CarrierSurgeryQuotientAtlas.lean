@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.Attachment.PartialHomeomorphTransiti
 public import DifferentialGeometry.Topology.Manifold.Gluing.OpenCoverAtlas
 public import DifferentialGeometry.Topology.Manifold.PartialAtlas
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryCoordinates
+public import DifferentialGeometry.Topology.Manifold.Coordinates.CarrierCoordinates
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryTransitions
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
@@ -228,9 +229,9 @@ theorem surgeryPatch_half_coordinates (P : TorusPairing C) (D : C.Components) {n
   · rcases hi with hi | i
     · have hxi : x ∈ C.interior := (P.surgeryInteriorPatch_source D
         (P.surgeryCoreBoundarySubset E hb)).subset hx
-      obtain ⟨d, hd⟩ := exists_surgeryInteriorCoordinates C hxi
+      obtain ⟨d, hd⟩ := exists_carrierInteriorCoordinates C hxi
       exact exists_surgeryHalfCoordinates_of_euclidean d hd
-    · obtain ⟨d, hd⟩ := exists_surgerySignedCoordinates x.down
+    · obtain ⟨d, hd⟩ := exists_signedCollarCoordinates x.down
       obtain ⟨a, ha⟩ := exists_surgeryHalfCoordinates_of_euclidean d hd
       let l := (uliftDiffeomorph.{0, u} signedCollarModel (Torus × ℝ)).symm
       exact ⟨l.toPartialDiffeomorph.trans a, mem_univ x, ha⟩
@@ -266,9 +267,9 @@ theorem surgeryPatch_closed_coordinates (P : TorusPairing C) (D : C.Components)
       (P.SurgeryPatchSpace 0 i) (EuclideanSpace ℝ (Fin 3)) ∞, x ∈ d.source := by
   rcases i with hi | i
   · rcases hi with hi | i
-    · exact exists_surgeryInteriorCoordinates C ((P.surgeryInteriorPatch_source D
+    · exact exists_carrierInteriorCoordinates C ((P.surgeryInteriorPatch_source D
         (P.surgeryCoreBoundarySubset E hb)).subset hx)
-    · obtain ⟨d, hd⟩ := exists_surgerySignedCoordinates x.down
+    · obtain ⟨d, hd⟩ := exists_signedCollarCoordinates x.down
       let l := (uliftDiffeomorph.{0, u} signedCollarModel (Torus × ℝ)).symm
       exact ⟨l.toPartialDiffeomorph.trans d, mem_univ x, hd⟩
   · exact i.elim0

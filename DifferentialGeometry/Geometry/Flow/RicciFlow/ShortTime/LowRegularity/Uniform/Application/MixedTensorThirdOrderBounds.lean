@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Grid.Regularity
+public import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.GridProductBound
 
 @[expose] public section
 

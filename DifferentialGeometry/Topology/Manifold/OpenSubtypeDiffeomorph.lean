@@ -87,6 +87,59 @@ theorem openSubtypePartialDiffeomorph_symm_trans
     change F ((openSubtypePartialDiffeomorph I U hU).symm x.val) = F x
     rw [openSubtypePartialDiffeomorph_symm_apply I U hU x.property]
 
+def opensComapDiffeomorph
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
+    {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+    {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
+    (e : M ≃ₘ⟮I, J⟯ N) (V : TopologicalSpace.Opens N) :
+    TopologicalSpace.Opens.comap ⟨e, e.continuous⟩ V ≃ₘ⟮I, J⟯ V where
+  toFun x := ⟨e x.val, x.property⟩
+  invFun y := ⟨e.symm y.val, by
+    change e (e.symm y.val) ∈ V
+    rw [e.apply_symm_apply]
+    exact y.property⟩
+  left_inv x := Subtype.ext (e.symm_apply_apply x.val)
+  right_inv y := Subtype.ext (e.apply_symm_apply y.val)
+  contMDiff_toFun := (ContMDiff.subtypeVal_comp_iff _ _).mp
+    (e.contMDiff.comp contMDiff_subtype_val)
+  contMDiff_invFun := (ContMDiff.subtypeVal_comp_iff _ _).mp
+    (e.symm.contMDiff.comp contMDiff_subtype_val)
+
+@[simp]
+theorem opensComapDiffeomorph_apply
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
+    {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+    {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
+    (e : M ≃ₘ⟮I, J⟯ N) (V : TopologicalSpace.Opens N)
+    (x : TopologicalSpace.Opens.comap ⟨e, e.continuous⟩ V) :
+    (opensComapDiffeomorph e V x : N) = e x.val := rfl
+
+def topOpensDiffeomorph
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    (M : Type*) [TopologicalSpace M] [ChartedSpace H M] :
+    (⊤ : TopologicalSpace.Opens M) ≃ₘ⟮I, I⟯ M where
+  toFun := Subtype.val
+  invFun x := ⟨x, trivial⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+  contMDiff_toFun := contMDiff_subtype_val
+  contMDiff_invFun := (ContMDiff.subtypeVal_comp_iff _ _).mp contMDiff_id
+
+@[simp]
+theorem topOpensDiffeomorph_apply
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    (M : Type*) [TopologicalSpace M] [ChartedSpace H M]
+    (x : (⊤ : TopologicalSpace.Opens M)) :
+    topOpensDiffeomorph (I := I) M x = x.val := rfl
+
 end DifferentialGeometry.Manifold
 
 namespace Diffeomorph

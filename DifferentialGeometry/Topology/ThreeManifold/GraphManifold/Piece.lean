@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Decomposition
+public import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
 
 @[expose] public section
 
@@ -22,38 +23,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
-
-def opensComapDiffeomorph (e : M ≃ₘ⟮I, J⟯ N) (V : TopologicalSpace.Opens N) :
-    TopologicalSpace.Opens.comap ⟨e, e.continuous⟩ V ≃ₘ⟮I, J⟯ V where
-  toFun x := ⟨e x.val, x.property⟩
-  invFun y := ⟨e.symm y.val, by
-    change e (e.symm y.val) ∈ V
-    rw [e.apply_symm_apply]
-    exact y.property⟩
-  left_inv x := Subtype.ext (e.symm_apply_apply x.val)
-  right_inv y := Subtype.ext (e.apply_symm_apply y.val)
-  contMDiff_toFun := (ContMDiff.subtypeVal_comp_iff _ _).mp
-    (e.contMDiff.comp contMDiff_subtype_val)
-  contMDiff_invFun := (ContMDiff.subtypeVal_comp_iff _ _).mp
-    (e.symm.contMDiff.comp contMDiff_subtype_val)
-
-@[simp]
-theorem opensComapDiffeomorph_apply (e : M ≃ₘ⟮I, J⟯ N) (V : TopologicalSpace.Opens N)
-    (x : TopologicalSpace.Opens.comap ⟨e, e.continuous⟩ V) :
-    (opensComapDiffeomorph e V x : N) = e x.val := rfl
-
-def topOpensDiffeomorph (M : Type*) [TopologicalSpace M] [ChartedSpace H M] :
-    (⊤ : TopologicalSpace.Opens M) ≃ₘ⟮I, I⟯ M where
-  toFun := Subtype.val
-  invFun x := ⟨x, trivial⟩
-  left_inv _ := rfl
-  right_inv _ := rfl
-  contMDiff_toFun := contMDiff_subtype_val
-  contMDiff_invFun := (ContMDiff.subtypeVal_comp_iff _ _).mp contMDiff_id
-
-@[simp]
-theorem topOpensDiffeomorph_apply (x : (⊤ : TopologicalSpace.Opens M)) :
-    topOpensDiffeomorph (I := I) M x = x.val := rfl
 
 def codRestrictOpens (φ : PartialDiffeomorph I J M N ∞) (U : TopologicalSpace.Opens N)
     (hU : Nonempty U) : PartialDiffeomorph I J M U ∞ :=
@@ -91,13 +60,13 @@ def CircleFibration.ofDiffeomorph {C C' : CompactCarrier.{u}}
   smooth := F.smooth.comp e.contMDiff
   neighborhood := F.neighborhood
   mem_neighborhood := F.mem_neighborhood
-  trivialization b := (opensComapDiffeomorph e
+  trivialization b := (DifferentialGeometry.Manifold.opensComapDiffeomorph e
     (TopologicalSpace.Opens.comap F.projection (F.neighborhood b))).trans (F.trivialization b)
   projection_trivialization b _ := F.projection_trivialization b _
 
 def CircleFibration.toComponent {C : CompactCarrier.{u}} (D : C.Components) (i : Fin D.count)
     (F : CircleFibration C (D.piece i)) : CircleFibration (componentCarrier C D i) ⊤ :=
-  F.ofDiffeomorph (topOpensDiffeomorph (I := C.model) (D.piece i))
+  F.ofDiffeomorph (DifferentialGeometry.Manifold.topOpensDiffeomorph (I := C.model) (D.piece i))
 
 theorem halfPoint_eq_self (h : EuclideanHalfSpace 1) {s : ℝ} (hs : 0 ≤ s) (e : s = h.val 0) :
     halfSpacePoint s hs = h := by
@@ -433,7 +402,7 @@ def singleComponents (C : CompactCarrier.{u}) [ConnectedSpace C.Carrier]
   count_pos := Nat.one_pos
   piece _ := ⊤
   closed _ := isClosed_univ
-  connected _ := (topOpensDiffeomorph (I := C.model) C.Carrier).toHomeomorph.connectedSpace_iff.mpr
+  connected _ := (DifferentialGeometry.Manifold.topOpensDiffeomorph (I := C.model) C.Carrier).toHomeomorph.connectedSpace_iff.mpr
     inferInstance
   disjoint i j h := (h (Subsingleton.elim i j)).elim
   covers := Set.iUnion_const _
