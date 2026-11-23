@@ -1799,7 +1799,6 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula.Branche
 public import DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula.CoareaPieces
 public import DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula.Completion
 public import DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula.Critical
-public import DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula.Curve
 public import DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula.Derivative
 public import DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula.Domain
 public import DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula.Gram
