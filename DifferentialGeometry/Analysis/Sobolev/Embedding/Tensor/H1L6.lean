@@ -42,9 +42,6 @@ private local instance : BorelSpace M := ⟨rfl⟩
 def l6VolC (Λ : ℝ) (n : ℕ) : ℝ :=
   Real.sqrt (Λ ^ n) ^ (1 / 6 : ℝ)
 
-lemma l6VolC_nonneg (Λ : ℝ) (n : ℕ) : 0 ≤ l6VolC Λ n :=
-  Real.rpow_nonneg (Real.sqrt_nonneg _) _
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [BoundarylessManifold I M] in
 private theorem lpNorm_vol_cross
@@ -117,7 +114,7 @@ theorem h1Lp6RS_uniform
   let C : ℝ := q * V * Cb * (4 * K)
   have hΛ0 : 0 ≤ Λ := le_trans zero_le_one hΛ
   have hq : 0 ≤ q := Real.sqrt_nonneg _
-  have hV : 0 ≤ V := l6VolC_nonneg _ _
+  have hV : 0 ≤ V := by dsimp [V, l6VolC]; exact Real.rpow_nonneg (Real.sqrt_nonneg _) _
   have hK : 0 ≤ K := kjetOneC_nonneg hΛ0 _ _
   refine ⟨C, by dsimp [C]; positivity, ?_⟩
   intro g hEq hjet S
