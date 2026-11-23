@@ -3794,7 +3794,6 @@ public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.MetricExistenc
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Nemytskii.QuasilinearSecondOrder
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.QuasilinearMetricShortTimeExistence
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.ScalarHeat.EnergyEstimates
-public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.ScalarHeat.HeatSemigroupInstance
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.ScalarHeat.MildSolution
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.ScalarHeat.MildSolutionClassical
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.BoundedC0Semigroup
