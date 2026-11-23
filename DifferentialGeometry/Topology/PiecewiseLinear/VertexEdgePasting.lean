@@ -5,7 +5,9 @@ Authors: Bennett Chow
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.DisjointSupportedPLEmbeddings
+public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteLocalModel
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnPolyhedralBall
+public import DifferentialGeometry.Topology.PiecewiseLinear.SupportedMotionTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.Frame
 
 @[expose] public section

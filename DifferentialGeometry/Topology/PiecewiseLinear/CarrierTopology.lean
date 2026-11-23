@@ -7,7 +7,10 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.TorusCircleDichotomy
 public import DifferentialGeometry.Topology.PiecewiseLinear.CarrierCancellationDescent
-public import DifferentialGeometry.Topology.PiecewiseLinear.CurrentMotionComposition
+public import Mathlib.Data.Set.Card
+public import DifferentialGeometry.Topology.PiecewiseLinear.InwardPushStages
+public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteSupportedModification
+public import DifferentialGeometry.Topology.PiecewiseLinear.SupportedMotionTopology
 
 @[expose] public section
 

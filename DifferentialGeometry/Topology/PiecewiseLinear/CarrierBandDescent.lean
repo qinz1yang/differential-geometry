@@ -1,7 +1,10 @@
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.CurrentCarrierBandStep
-public import DifferentialGeometry.Topology.PiecewiseLinear.CurrentMotionComposition
+public import Mathlib.Data.Set.Card
+public import DifferentialGeometry.Topology.PiecewiseLinear.InwardPushStages
+public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteSupportedModification
+public import DifferentialGeometry.Topology.PiecewiseLinear.SupportedMotionTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.RetainedTraceNonempty
 
 @[expose] public section
