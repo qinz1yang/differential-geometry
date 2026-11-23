@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEnhance
 public import DifferentialGeometry.Geometry.Fibration.StageTargets
 public import DifferentialGeometry.Geometry.Metric.CloudManifoldAdjustment
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorSlotsProjection
+public import DifferentialGeometry.Geometry.Metric.BlockMap.DisjointSum
 
 @[expose] public section
 
@@ -31,15 +32,6 @@ attribute [local instance] interiorCharted interiorManifold
 section Generic
 
 variable {ι κ : Type*} [Fintype κ] [DecidableEq ι] [DecidableEq κ]
-
-theorem blockRestrict_disjSum_inr (s : Finset ι) (v : BlockSpace (fun _ : ι ⊕ κ => ℝ²))
-    (b : κ) : blockRestrict (s.disjSum Finset.univ) v (Sum.inr b) = v (Sum.inr b) := by
-  simp only [blockRestrict_apply, Finset.inr_mem_disjSum, Finset.mem_univ, ite_true]
-
-theorem blockRestrict_disjSum_inl {s : Finset ι} {t : ι} (ht : t ∈ s)
-    (v : BlockSpace (fun _ : ι ⊕ κ => ℝ²)) :
-    blockRestrict (s.disjSum (Finset.univ : Finset κ)) v (Sum.inl t) = v (Sum.inl t) := by
-  simp only [blockRestrict_apply, Finset.inl_mem_disjSum, ht, ite_true]
 
 omit [Fintype κ] [DecidableEq ι] [DecidableEq κ] in
 theorem boundarySubmodule_le_range [Fintype κ] [DecidableEq ι] [DecidableEq κ]

@@ -18257,6 +18257,7 @@ public import DifferentialGeometry.Geometry.Metric.BilinearPerturbation
 public import DifferentialGeometry.Geometry.Metric.BilinearTrace
 public import DifferentialGeometry.Geometry.Metric.Bilipschitz
 public import DifferentialGeometry.Geometry.Metric.BlockMap
+public import DifferentialGeometry.Geometry.Metric.BlockMap.DisjointSum
 public import DifferentialGeometry.Geometry.Metric.BlockMapDerivative
 public import DifferentialGeometry.Geometry.Metric.Bundle.Smoothness
 public import DifferentialGeometry.Geometry.Metric.BundleAlternating
