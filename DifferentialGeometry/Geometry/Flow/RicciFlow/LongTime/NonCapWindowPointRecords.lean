@@ -27,19 +27,12 @@ namespace ObservedHistory
 open DifferentialGeometry.RicciFlow.LongTime (coarseSpatialWitnessCeiling one_le_coarseSpatialWitnessCeiling coarseCanonicalConstant_le_coarseSpatialWitnessCeiling)
 
 theorem eventually_exists_geometricCutoffRecord_and_no_capWindowPoint_of_not_hasSpatialCanonicalTimeControl (P : OrientedThreeStage.{u}) (g : P.Metric)
-    (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ) :
+    :
       ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, LongTime.FineOf.{u} Γf Γ →
-      Γ.epsilon ≤ εStrong.{u} → Γ.epsilon ≤ LongTime.epsW.{u} →
       ∀ (Cdist : ℝ≥0) (εReserve : ℝ)
         (T : LongTime.BlockTower pB Γf P g Cdist 1 (LongTime.capWindowRadius + 1) εReserve),
-      (∀ j, LongTime.BudgetCertificate pB.recenterConstant Γf.Ctime j
-        (T.block j) (T.lookahead j) (T.request j)) →
       LongTime.SameConstructionRetentionSupplyPlus T →
-      ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
-      (∀ t : ℝ, 0 ≤ t → q.delta t = (LongTime.chainDiagonal T.toChain).delta t ∧
-        q.neckRadius t = (LongTime.chainDiagonal T.toChain).neckRadius t) →
-      pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
-      2 ≤ pB.modelOrder →
+      ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g), F.tower = T.toChain.tower →
       ∀ {ε C1 C2 : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
       C1 = LongTime.firstClosedTermCeiling.{u} LongTime.extendedFirstCeilingTerm.{u} Γ →
       C2 = LongTime.secondClosedTermCeiling.{u} LongTime.extendedSecondCeilingTerm.{u} Γ →
@@ -96,7 +89,7 @@ theorem eventually_exists_geometricCutoffRecord_and_no_capWindowPoint_of_not_has
               Btr.point i'.succ le_rfl hl = ((records i' hT).static b).window w ∧
                 ‖w.val‖ < Dcap + 1 ∧
                 t - (Kh k).time i'.succ ≤ 1 / 2 * (((records i' hT).static b).neck.scale)⁻¹ := by
-  intro pB Γ Γf hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord ε C1 C2 Ctime
+  intro pB Γ Γf hfine Cdist εReserve T hS F hF ε C1 C2 Ctime
     hε hC1 hC2 hCt Rrad ζ₀ B Dcap hζ₀ ind c hc Kh Tn pT hTc aSeed haT hclock h1 hsm seedTrace σ y
     R hsT has L hRdef hRpos hRr hL hsel hgood hwin hwin' hroom hradii i hi
   subst hε hC1 hC2 hCt

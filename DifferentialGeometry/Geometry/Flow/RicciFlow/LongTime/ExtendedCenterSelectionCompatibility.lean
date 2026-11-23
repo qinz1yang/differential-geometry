@@ -27,19 +27,12 @@ namespace ObservedHistory
 open DifferentialGeometry.RicciFlow.LongTime (coarseSpatialWitnessCeiling one_le_coarseSpatialWitnessCeiling coarseCanonicalConstant_le_coarseSpatialWitnessCeiling)
 
 theorem seed_distance_le_at_event_time_of_extended_ceiling (P : OrientedThreeStage.{u}) (g : P.Metric) (kk : ℕ)
-    (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ) :
+    :
       ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, LongTime.FineOf.{u} Γf Γ →
-      Γ.epsilon ≤ εStrong.{u} → Γ.epsilon ≤ LongTime.epsW.{u} →
       ∀ (Cdist : ℝ≥0) (εReserve : ℝ)
         (T : LongTime.BlockTower pB Γf P g Cdist 1 (LongTime.capWindowRadius + 1) εReserve),
-      (∀ j, LongTime.BudgetCertificate pB.recenterConstant Γf.Ctime j
-        (T.block j) (T.lookahead j) (T.request j)) →
       LongTime.SameConstructionRetentionSupplyPlus T →
-      ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters), F.tower = T.toChain.tower →
-      (∀ t : ℝ, 0 ≤ t → q.delta t = (LongTime.chainDiagonal T.toChain).delta t ∧
-        q.neckRadius t = (LongTime.chainDiagonal T.toChain).neckRadius t) →
-      pB.modelAccuracy ≤ εP6 Γ Γf → LongTime.capWindowRadius + 1 ≤ pB.modelRadius →
-      2 ≤ pB.modelOrder →
+      ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g), F.tower = T.toChain.tower →
       ∀ {ε C1 C2 C1f C2f m : ℝ} {Ctime : ℝ≥0}, ε = Γ.epsilon →
       C1 = LongTime.firstClosedTermCeiling.{u} LongTime.extendedFirstCeilingTerm.{u} Γ →
       C2 = LongTime.secondClosedTermCeiling.{u} LongTime.extendedSecondCeilingTerm.{u} Γ →
@@ -94,7 +87,7 @@ theorem seed_distance_le_at_event_time_of_extended_ceiling (P : OrientedThreeSta
                     ((Kh k).activeStage_mono (has k)) ((Kh k).activeStage_mono (hsT k))) (y k) +
                 ENNReal.ofReal (L k / (4 * Real.sqrt (R k)))
     := by
-  intro pB Γ Γf hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord ε C1 C2 C1f C2f m
+  intro pB Γ Γf hfine Cdist εReserve T hS F hF ε C1 C2 C1f C2f m
     Ctime hε1 hC1 hC2 hCt hC1f hC2f hm
   subst hε1 hC1 hC2 hCt hC1f hC2f hm
   obtain ⟨F₀, q₀, -, -, ⟨hF₀, hq₀, -⟩, -, -, ⟨-, -, hδ₀⟩, ⟨-, -, -, hP5L₀⟩, -⟩ := id hS

@@ -286,7 +286,7 @@ theorem canonicalLateTimeCore_of_gap_resolvents_collar_extended_ceilings
     CanonicalLateTimeCore F Γ.epsilon (firstClosedTermCeiling.{u} extendedFirstCeilingTerm.{u} Γ)
       (secondClosedTermCeiling.{u} extendedSecondCeilingTerm.{u} Γ) (extendedTimeCeiling.{u} Γ) := by
   have hmargin := @regularCrossing_seed_trace_edist_le_add_with_extended_ceiling P g εP6
-  have hrecords := @eventually_exists_geometricCutoffRecord_and_no_capWindowPoint_of_not_hasSpatialCanonicalTimeControl P g εP6
+  have hrecords := @eventually_exists_geometricCutoffRecord_and_no_capWindowPoint_of_not_hasSpatialCanonicalTimeControl P g
   have hderivL := @scalar_derivative_le_of_sameConstructionRetentionSupply_and_spatialWitnessCeiling P g εP6 Cgsel hCg4
   have hgradL := @scalarDifferential_le_of_sameConstructionRetentionSupply_and_spatialWitnessCeiling P g εP6 Cgsel hCg4
   have hscaleSep := @scale_separation_of_late_events_extended_ceilings P g εP6
@@ -518,7 +518,7 @@ theorem canonicalLateTimeCore_of_gap_resolvents_collar_extended_ceilings
     (hinit hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord)
     (hrecT hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord)
     (hmargin hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord rfl rfl rfl rfl)
-    (hrecords hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord rfl rfl rfl rfl)
+    (hrecords hfine Cdist εReserve T hS F hF rfl rfl rfl rfl)
     hder hgrad (min_le_right _ _) hcol
     T hcert hF hq haccMin hrad hord
     (hdistLA hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord hcol rfl rfl rfl rfl)
@@ -539,9 +539,7 @@ theorem canonicalLateTimeCore_of_gap_resolvents_collar_extended_ceilings
     sF
     sF8
     (extended_capWindow_witness_of_late_linked_records Γ hP5L₀)
-    (seed_distance_le_at_event_time_of_extended_ceiling P g (max 2 ⌈Γ.epsilon⁻¹⌉₊) εP6 hfine hs hW Cdist εReserve T hcert hS F q hF
-      hq
-        hacc hrad hord
+    (seed_distance_le_at_event_time_of_extended_ceiling P g (max 2 ⌈Γ.epsilon⁻¹⌉₊) hfine Cdist εReserve T hS F hF
       rfl rfl rfl rfl rfl rfl rfl)
     hfoot hE hcan₁ (DifferentialGeometry.RicciFlow.LongTime.extendedTwoLevelDomination.{u} Γ).2.2
   exact hWr Γ.epsilon T hS hfine rfl hs hW (F := F) (q := q) hF hq
