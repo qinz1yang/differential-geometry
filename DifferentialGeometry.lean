@@ -8701,7 +8701,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryFlowJacobi
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryGeodesicRegularity
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryHessianNeighborhood
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorAtlasMetric
-public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorChartMap
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorChartMetric
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorCurveLength
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorEquation
