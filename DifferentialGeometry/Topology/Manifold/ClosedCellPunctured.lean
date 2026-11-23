@@ -25,9 +25,6 @@ local notation "PI" => ModelWithCorners.prod (𝓡 m) (𝓡∂ 1)
 abbrev puncturedCell : TopologicalSpace.Opens (ClosedCell (m + 1)) :=
   ⟨{x | x.val ≠ 0}, isOpen_ne_fun continuous_subtype_val continuous_const⟩
 
-def halfScalar : EuclideanSpace ℝ (Fin 1) ≃L[ℝ] ℝ :=
-  PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 => ℝ)
-
 def radialPunctured (p : Sphere × EuclideanHalfSpace 1) : puncturedCell m :=
   ⟨⟨(1 + p.2.val 0)⁻¹ • p.1.val, by
     have hpos : 0 < 1 + p.2.val 0 := by linarith [p.2.property]
@@ -45,7 +42,7 @@ private theorem radialPunctured_norm (p : Sphere × EuclideanHalfSpace 1) :
 
 def puncturedRadial (x : puncturedCell m) : Sphere × EuclideanHalfSpace 1 :=
   (⟨‖x.val.val‖⁻¹ • x.val.val, mem_sphere_zero_iff_norm.mpr (norm_smul_inv_norm x.property)⟩,
-    ⟨halfScalar.symm (‖x.val.val‖⁻¹ - 1), by
+    ⟨(PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 => ℝ)).symm (‖x.val.val‖⁻¹ - 1), by
       change 0 ≤ ‖x.val.val‖⁻¹ - 1
       exact sub_nonneg.mpr ((one_le_inv₀ (norm_pos_iff.mpr x.property)).mpr x.val.property)⟩)
 
@@ -83,7 +80,7 @@ theorem puncturedRadial_contMDiff :
       (fun x : puncturedCell m => (puncturedRadial m x).2) := by
     have he : ContMDiff (𝓡∂ (m + 1)) (𝓡 1) ∞
         (fun x : puncturedCell m => (puncturedRadial m x).2.val) :=
-      halfScalar.symm.contDiff.contMDiff.comp (hi.sub contMDiff_const)
+      (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 => ℝ)).symm.contDiff.contMDiff.comp (hi.sub contMDiff_const)
     apply (ContMDiff.iff_comp_isImmersion ((𝓡∂ 1).isImmersion_coe ∞)).mpr
     exact ⟨he.continuous.subtype_mk _, he⟩
   exact hs.prodMk ht
@@ -101,8 +98,8 @@ def closedCellPuncturedDiffeomorph :
       rw [radialPunctured_norm, inv_inv, smul_smul,
         mul_inv_cancel₀ (by linarith [p.2.property]), one_smul]
     · apply Subtype.ext
-      apply halfScalar.injective
-      change halfScalar (halfScalar.symm (‖(radialPunctured m p).val.val‖⁻¹ - 1)) = p.2.val 0
+      apply (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 => ℝ)).injective
+      change (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 => ℝ)) ((PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 => ℝ)).symm (‖(radialPunctured m p).val.val‖⁻¹ - 1)) = p.2.val 0
       rw [ContinuousLinearEquiv.apply_symm_apply, radialPunctured_norm, inv_inv]
       ring
   right_inv x := by
