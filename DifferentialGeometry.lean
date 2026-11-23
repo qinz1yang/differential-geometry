@@ -8434,7 +8434,6 @@ public import DifferentialGeometry.Geometry.Comparison.Splitting.IntrinsicLine
 public import DifferentialGeometry.Geometry.Comparison.Splitting.LineRank
 public import DifferentialGeometry.Geometry.Comparison.Splitting.MetricApproximateLineLimit
 public import DifferentialGeometry.Geometry.Comparison.Splitting.MetricLineLimit
-public import DifferentialGeometry.Geometry.Comparison.Splitting.RicciTwoEnds
 public import DifferentialGeometry.Geometry.Comparison.Splitting.ThreeManifold
 public import DifferentialGeometry.Geometry.Comparison.Splitting.TwoEndsMetricLine
 public import DifferentialGeometry.Geometry.Comparison.Splitting.TwoEndsScalarBound
