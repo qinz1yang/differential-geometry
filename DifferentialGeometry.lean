@@ -3540,7 +3540,6 @@ public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.SystemRan
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.SystemSource
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Barrier.Basic
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Barrier.Certification
-public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Barrier.Continuation
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Barrier.Defs
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Barrier.MetricGainControl
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Basic
