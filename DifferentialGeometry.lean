@@ -6581,7 +6581,6 @@ public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.RadialFun
 public import DifferentialGeometry.Geometry.Collapse.EdgeAdaptedStability
 public import DifferentialGeometry.Geometry.Collapse.EdgeChart
 public import DifferentialGeometry.Geometry.Collapse.EdgeCutBaseDomain
-public import DifferentialGeometry.Geometry.Collapse.EdgeCutFacts
 public import DifferentialGeometry.Geometry.Collapse.EdgeCutSublevel
 public import DifferentialGeometry.Geometry.Collapse.EdgeCylinderProductChart
 public import DifferentialGeometry.Geometry.Collapse.EdgeCylinderVectorsApplications
