@@ -27,9 +27,7 @@ open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
 namespace ObservedHistory
 
 theorem hcloseF_plus_kappaOnly_exp :
-    ∀ epsW : ℝ, ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
-    ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
-    ∀ C : ℝ, 1 ≤ C →
+    ∀ ε : ℝ, ε ≤ coneAccuracy → ∀ C : ℝ, 1 ≤ C →
     (∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ},
       (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) →
@@ -409,7 +407,7 @@ theorem hcloseF_plus_kappaOnly_exp :
                 ENNReal.ofReal (L n / Real.sqrt (R n))) →
       (_ : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
       False := by
-  intro epsW ε hε hsmall hεW hεX hεN hεcone C hC hB'
+  intro ε hεcone C hC hB'
   refine fun {C1' C2' Ctime'} hC1 hC2 hCt => ?_
   intro Ctime phi hphi K t htl htK G hG Q T₀ p pF recordsK recordsF yG a₀ hHI hcanK hδF hacc hrad
     hord hscaleK hbirthA hpinchK0 hpinchF hslabK hderF hqR hnotK Kh hKh σ y R hσ hyG hRn hRpos

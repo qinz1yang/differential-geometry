@@ -27,9 +27,7 @@ open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
 namespace ObservedHistory
 
 theorem false_of_jointPrefix_and_not_spatialCanonicalTimeControl :
-    ∀ epsW : ℝ, ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
-    ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
-    ∀ C : ℝ, 1 ≤ C →
+    ∀ ε : ℝ, ∀ C : ℝ,
     (∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ}, (_ : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) →
       {K : ℕ → RetainedCoreHistory.{u}} → {t : ℕ → ℝ} →
@@ -560,7 +558,7 @@ theorem false_of_jointPrefix_and_not_spatialCanonicalTimeControl :
               (σ k : ℝ) < (Kh k).horizon) →
             (∀ k : ℕ, (k : ℝ) + 1 < R k) →
           False := by
-  intro epsW ε hε hsmall hεW hεX hεN hεcone C hC hB'
+  intro ε C hB'
   refine fun {C1 C2 Ctime} hC1 hC2 hCt => ?_
   intro P g F q T₀ Qt hgapJF A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn pT
     aSeed haT hclock h1 hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin

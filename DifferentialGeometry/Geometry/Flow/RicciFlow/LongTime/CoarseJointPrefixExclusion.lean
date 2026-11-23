@@ -351,9 +351,8 @@ theorem no_coarse_joint_prefix :
     have hC1' := hcoarse ▸ hC1
     have hC2' := hcoarse ▸ hC2
     have hCtime' := hcoarse ▸ hCtime
-    exact false_of_jointPrefix_and_not_spatialCanonicalTimeControl.{u} LongTime.epsW.{u} ε hε hsmall hεW hεX hεN
-      hεcone _ hC
-      (hcloseF_plus_kappaOnly_exp.{u} LongTime.epsW.{u} ε hε hsmall hεW hεX hεN hεcone _ hC
+    exact false_of_jointPrefix_and_not_spatialCanonicalTimeControl.{u} ε _
+      (hcloseF_plus_kappaOnly_exp.{u} ε hεcone _ hC
         (false_of_noCanonicalTimeControl_terminal_slab_lateHamiltonIveySelection.{u} LongTime.epsW.{u} ε hε hsmall hεW
           hεX hεN _ hC (hdec ε hε hεW))) hC1' hC2' hCtime'
       (P := P) (g := g) (F := F) (q := q)
