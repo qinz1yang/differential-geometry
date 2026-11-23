@@ -112,22 +112,20 @@ private theorem contDiff_squeeze : ContDiff ℝ ∞ squeeze :=
     (fun t => by have := monotone_stretchBump.deriv_nonneg (x := t); positivity)
     hasDerivAt_stretch contDiff_stretch
 
-private theorem stretch_squeeze (t : ℝ) : stretch (squeeze t) = t :=
-  stretchHomeomorph.apply_symm_apply t
-
-private theorem squeeze_stretch (t : ℝ) : squeeze (stretch t) = t :=
-  stretchHomeomorph.symm_apply_apply t
-
 private theorem squeeze_eq_self {t : ℝ} (h₁ : -(5 / 4) ≤ t) (h₂ : t ≤ 5 / 4) :
     squeeze t = t := by
   conv_lhs => rw [← add_zero t, ← stretchBump_eq_zero h₁ h₂]
-  exact squeeze_stretch t
+  exact stretchHomeomorph.symm_apply_apply t
 
 private theorem squeeze_mem {t : ℝ} (h₁ : -3 < t) (h₂ : t < 3) :
     -2 < squeeze t ∧ squeeze t < 2 := by
   constructor
-  · rw [← strictMono_stretch.lt_iff_lt, stretch_squeeze, stretch_neg_two]; exact h₁
-  · rw [← strictMono_stretch.lt_iff_lt, stretch_squeeze, stretch_two]; exact h₂
+  · rw [← strictMono_stretch.lt_iff_lt,
+      show stretch (squeeze t) = t from stretchHomeomorph.apply_symm_apply t, stretch_neg_two]
+    exact h₁
+  · rw [← strictMono_stretch.lt_iff_lt,
+      show stretch (squeeze t) = t from stretchHomeomorph.apply_symm_apply t, stretch_two]
+    exact h₂
 
 private theorem stretch_mem {t : ℝ} (h₁ : -2 < t) (h₂ : t < 2) :
     -3 < stretch t ∧ stretch t < 3 := by
@@ -149,8 +147,8 @@ private def squeezeDiffeomorph :
     change -(1 / 2 : ℝ)⁻¹ - 1 < stretch y.1.2 ∧ stretch y.1.2 < (1 / 2 : ℝ)⁻¹ + 1
     norm_num
     exact h⟩
-  left_inv q := Subtype.ext (Prod.ext rfl (stretch_squeeze q.1.2))
-  right_inv y := Subtype.ext (Prod.ext rfl (squeeze_stretch y.1.2))
+  left_inv q := Subtype.ext (Prod.ext rfl (stretchHomeomorph.apply_symm_apply q.1.2))
+  right_inv y := Subtype.ext (Prod.ext rfl (stretchHomeomorph.symm_apply_apply y.1.2))
   contMDiff_toFun := by
     refine (ContMDiff.subtypeVal_comp_iff tubeStrip _).mp ?_
     exact (contMDiff_fst.comp contMDiff_subtype_val).prodMk
