@@ -6459,7 +6459,6 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspHeightOne
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspHeightSecondOrder
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspMetricEquivalence
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspPerturbationApplications
-public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspProductApplications
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspProductLowerApplications
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspProductUpperDistance
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspTaylorPatch
