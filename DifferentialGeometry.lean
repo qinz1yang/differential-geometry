@@ -16747,7 +16747,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Term
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalHornCanonicalNeckUniform
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalMetricCauchy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalMetricCompactComparison
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalMetricEquivalence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalMetricExistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalMetricJetBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalMetricPrelimit
@@ -16757,7 +16756,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Term
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalNeckRecentering
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalPinching
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalRegionConvexity
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalRegularCurvatureDerivatives
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarCurvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarDerivativeBounds
