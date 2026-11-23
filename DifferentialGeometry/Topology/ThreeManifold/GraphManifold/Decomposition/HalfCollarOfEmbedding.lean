@@ -2,7 +2,8 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.TorusCollar
 public import DifferentialGeometry.Topology.Ehresmann.Interval
-public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.CarrierModelRange
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.CarrierComponents
 public import DifferentialGeometry.Topology.Manifold.BoundaryImmersionOpenMap
 public import DifferentialGeometry.Topology.Manifold.OpenImmersionPartialDiffeomorph
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateParts

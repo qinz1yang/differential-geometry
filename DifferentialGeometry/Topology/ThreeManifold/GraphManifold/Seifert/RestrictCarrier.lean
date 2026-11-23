@@ -8,7 +8,10 @@ public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Regular
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Restrict
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPants
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
-public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.CarrierInteriorChart
+public import DifferentialGeometry.Topology.Manifold.InteriorChart
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.CarrierComponents
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluingCollar
 public import Mathlib.RingTheory.SimpleRing.Principal
