@@ -19,9 +19,6 @@ instance instTopologicalSpace : TopologicalSpace (X ≃ᵢ Y) :=
 theorem isEmbedding_coe : Topology.IsEmbedding ((⇑) : (X ≃ᵢ Y) → X → Y) :=
   ⟨⟨rfl⟩, DFunLike.coe_injective⟩
 
-instance instT2Space [T2Space Y] : T2Space (X ≃ᵢ Y) :=
-  isEmbedding_coe.t2Space
-
 instance instContinuousEvalConst : ContinuousEvalConst (X ≃ᵢ Y) X Y where
   continuous_eval_const x := (continuous_apply x).comp isEmbedding_coe.continuous
 
