@@ -6344,6 +6344,7 @@ public import DifferentialGeometry.Geometry.Bundle.TangentMap
 public import DifferentialGeometry.Geometry.Bundle.TangentOpenRestriction
 public import DifferentialGeometry.Geometry.Bundle.TangentSectionPullback
 public import DifferentialGeometry.Geometry.Bundle.TangentSpace
+public import DifferentialGeometry.Geometry.Bundle.TangentSpace.Defs
 public import DifferentialGeometry.Geometry.Bundle.TotalSpaceOpenDisk
 public import DifferentialGeometry.Geometry.Bundle.TotalSpaceSmul
 public import DifferentialGeometry.Geometry.Bundle.Trivialization
