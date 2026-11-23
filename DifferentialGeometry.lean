@@ -3929,7 +3929,6 @@ public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.Manifold
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.ManifoldC1Gluing
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.Partition
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.StrictChartPartition
-public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.DenseDual
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.ForcedTimeH1Energy
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Affine
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Agmon
