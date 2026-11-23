@@ -1327,10 +1327,10 @@ theorem twoFillingIncl_first (p₁ q₁ r₁ s₁ p₂ q₂ r₂ s₂ : ℤ) :
     twoFillingIncl p₁ q₁ r₁ s₁ p₂ q₂ r₂ s₂ (FreeGroup.of 0 ^ p₁, ofAdd q₁) = 1 := by
   have h := DFunLike.congr_fun
     (Monoid.PushoutI.of_comp_eq_base (φ := firstFillingEdge p₁ q₁ r₁ s₁ p₂ q₂ r₂ s₂) true)
-    ((ofAdd 1, 1) : SeamGroup)
+    ((ofAdd 1, 1) : (Multiplicative ℤ × Multiplicative ℤ))
   have h' := DFunLike.congr_fun
     (Monoid.PushoutI.of_comp_eq_base (φ := firstFillingEdge p₁ q₁ r₁ s₁ p₂ q₂ r₂ s₂) false)
-    ((ofAdd 1, 1) : SeamGroup)
+    ((ofAdd 1, 1) : (Multiplicative ℤ × Multiplicative ℤ))
   rw [← h'] at h
   simpa [firstFillingEdge, seamLinearForm_apply, twoFillingIncl] using h
 
@@ -1338,15 +1338,15 @@ theorem twoFillingIncl_second (p₁ q₁ r₁ s₁ p₂ q₂ r₂ s₂ : ℤ) :
     twoFillingIncl p₁ q₁ r₁ s₁ p₂ q₂ r₂ s₂ (FreeGroup.of 1 ^ p₂, ofAdd q₂) = 1 := by
   have h := DFunLike.congr_fun
     (Monoid.PushoutI.of_comp_eq_base (φ := secondFillingEdge p₂ q₂ r₂ s₂) true)
-    ((ofAdd 1, 1) : SeamGroup)
+    ((ofAdd 1, 1) : (Multiplicative ℤ × Multiplicative ℤ))
   have h' := DFunLike.congr_fun
     (Monoid.PushoutI.of_comp_eq_base (φ := secondFillingEdge p₂ q₂ r₂ s₂) false)
-    ((ofAdd 1, 1) : SeamGroup)
+    ((ofAdd 1, 1) : (Multiplicative ℤ × Multiplicative ℤ))
   rw [← h'] at h
   have h2 := congrArg (Monoid.PushoutI.of (φ := firstFillingEdge p₁ q₁ r₁ s₁ p₂ q₂ r₂ s₂) true) h
   simpa [secondFillingEdge, seamLinearForm_apply, twoFillingIncl] using h2
 
-theorem twoFillingPort_inv (p₁ q₁ r₁ s₁ p₂ q₂ r₂ s₂ : ℤ) (v : SeamGroup) :
+theorem twoFillingPort_inv (p₁ q₁ r₁ s₁ p₂ q₂ r₂ s₂ : ℤ) (v : (Multiplicative ℤ × Multiplicative ℤ)) :
     twoFillingPort p₁ q₁ r₁ s₁ p₂ q₂ r₂ s₂ (invMonoidHom.prodMap (MonoidHom.id _) v) =
       twoFillingIncl p₁ q₁ r₁ s₁ p₂ q₂ r₂ s₂
         ((FreeGroup.of 0 * FreeGroup.of 1)⁻¹ ^ toAdd v.1, v.2) := by

@@ -77,11 +77,11 @@ theorem coneX_pow_self (p₁ p₂ : ℕ) : coneX p₁ p₂ ^ p₁ = 1 := by
 theorem coneY_pow_self (p₁ p₂ : ℕ) : coneY p₁ p₂ ^ p₂ = 1 := by
   rw [← zpow_natCast, coneY_zpow_self]
 
-theorem seamLinearForm_apply (x y : ℤ) (g : SeamGroup) :
+theorem seamLinearForm_apply (x y : ℤ) (g : (Multiplicative ℤ × Multiplicative ℤ)) :
     seamLinearForm x y g = ofAdd (toAdd g.1 * x + toAdd g.2 * y) :=
   toAdd.injective (toAdd_seamLinearForm x y g)
 
-def secondFillingEdge (p q r s : ℤ) : ∀ i, SeamGroup →* filledBlockFactor i
+def secondFillingEdge (p q r s : ℤ) : ∀ i, (Multiplicative ℤ × Multiplicative ℤ) →* filledBlockFactor i
   | false => MonoidHom.snd _ _
   | true => MonoidHom.prod ((zpowersHom _ (FreeGroup.of 1)).comp (seamLinearForm p r))
       (seamLinearForm q s)
@@ -96,7 +96,7 @@ instance twoFillingFactorGroup (p q r s : ℤ) (i : Bool) : Group (twoFillingFac
   cases i <;> simp only [twoFillingFactor] <;> infer_instance
 
 def firstFillingEdge (p₁ q₁ r₁ s₁ p₂ q₂ r₂ s₂ : ℤ) :
-    ∀ i, SeamGroup →* twoFillingFactor p₂ q₂ r₂ s₂ i
+    ∀ i, (Multiplicative ℤ × Multiplicative ℤ) →* twoFillingFactor p₂ q₂ r₂ s₂ i
   | false => MonoidHom.snd _ _
   | true => (Monoid.PushoutI.of (φ := secondFillingEdge p₂ q₂ r₂ s₂) true).comp
       (MonoidHom.prod ((zpowersHom _ (FreeGroup.of 0)).comp (seamLinearForm p₁ r₁))
@@ -106,7 +106,7 @@ abbrev TwoFillingGroup (p₁ q₁ r₁ s₁ p₂ q₂ r₂ s₂ : ℤ) :=
   Monoid.PushoutI (firstFillingEdge p₁ q₁ r₁ s₁ p₂ q₂ r₂ s₂)
 
 def twoFillingPort (p₁ q₁ r₁ s₁ p₂ q₂ r₂ s₂ : ℤ) :
-    SeamGroup →* TwoFillingGroup p₁ q₁ r₁ s₁ p₂ q₂ r₂ s₂ :=
+    (Multiplicative ℤ × Multiplicative ℤ) →* TwoFillingGroup p₁ q₁ r₁ s₁ p₂ q₂ r₂ s₂ :=
   (Monoid.PushoutI.of (φ := firstFillingEdge p₁ q₁ r₁ s₁ p₂ q₂ r₂ s₂) true).comp
     ((Monoid.PushoutI.of (φ := secondFillingEdge p₂ q₂ r₂ s₂) true).comp
       ((zpowersHom _ (FreeGroup.of 0 * FreeGroup.of 1)).prodMap (MonoidHom.id _)))
@@ -180,7 +180,7 @@ def twoFillingAbelian (p₁ p₂ : ℕ) (q₁ r₁ s₁ q₂ r₂ s₂ : ℤ) :
   Monoid.PushoutI.lift (twoFillingDetect p₁ p₂ q₁ r₁ s₁ q₂ r₂ s₂) _
     (twoFillingDetect_comp p₁ p₂ q₁ r₁ s₁ q₂ r₂ s₂)
 
-theorem twoFillingAbelian_port (p₁ p₂ : ℕ) (q₁ r₁ s₁ q₂ r₂ s₂ : ℤ) (v : SeamGroup) :
+theorem twoFillingAbelian_port (p₁ p₂ : ℕ) (q₁ r₁ s₁ q₂ r₂ s₂ : ℤ) (v : (Multiplicative ℤ × Multiplicative ℤ)) :
     twoFillingAbelian p₁ p₂ q₁ r₁ s₁ q₂ r₂ s₂ (twoFillingPort p₁ q₁ r₁ s₁ p₂ q₂ r₂ s₂ v) =
       pantsDetect p₁ p₂ q₁ q₂ ((FreeGroup.of 0 * FreeGroup.of 1) ^ toAdd v.1, v.2) := by
   simp [twoFillingAbelian, twoFillingPort, twoFillingDetect, onceFilledAbelian,
@@ -307,7 +307,7 @@ theorem isSeparating_seam (B : SeifertBlock W d) (m : Fin d.fillingCount) :
 def TwoFillingDetection (B : SeifertBlock W d) : Prop :=
   ∀ r : Fin d.ports, ∃ (p₁ p₂ : ℕ) (q₁ r₁ s₁ q₂ r₂ s₂ : ℤ)
     (Φ : FundamentalGroup W.Carrier (B.presentation.external.boundaryMap (B.free r) torusBase) →*
-      TwoFillingGroup p₁ q₁ r₁ s₁ p₂ q₂ r₂ s₂) (A : SeamGroup →* SeamGroup),
+      TwoFillingGroup p₁ q₁ r₁ s₁ p₂ q₂ r₂ s₂) (A : (Multiplicative ℤ × Multiplicative ℤ) →* (Multiplicative ℤ × Multiplicative ℤ)),
     2 ≤ p₁ ∧ 2 ≤ p₂ ∧ Function.Injective A ∧ ∀ g,
       Φ (FundamentalGroup.map (B.presentation.external.boundaryMap (B.free r)) torusBase g) =
         twoFillingPort p₁ q₁ r₁ s₁ p₂ q₂ r₂ s₂ (A (DifferentialGeometry.Topology.torusFundamentalGroup g))

@@ -25,7 +25,6 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-abbrev SeamGroup := Multiplicative ℤ × Multiplicative ℤ
 
 abbrev filledBlockFactor : Bool → Type
   | false => Multiplicative ℤ
@@ -34,14 +33,14 @@ abbrev filledBlockFactor : Bool → Type
 instance filledBlockFactorGroup (i : Bool) : Group (filledBlockFactor i) := by
   cases i <;> simp only [filledBlockFactor] <;> infer_instance
 
-def seamLinearForm (x y : ℤ) : SeamGroup →* Multiplicative ℤ :=
+def seamLinearForm (x y : ℤ) : (Multiplicative ℤ × Multiplicative ℤ) →* Multiplicative ℤ :=
   MonoidHom.coprod (zpowersHom _ (ofAdd x)) (zpowersHom _ (ofAdd y))
 
-theorem toAdd_seamLinearForm (x y : ℤ) (g : SeamGroup) :
+theorem toAdd_seamLinearForm (x y : ℤ) (g : (Multiplicative ℤ × Multiplicative ℤ)) :
     toAdd (seamLinearForm x y g) = toAdd g.1 * x + toAdd g.2 * y := by
   simp [seamLinearForm, mul_comm]
 
-def filledBlockEdge (p q r s : ℤ) : ∀ i, SeamGroup →* filledBlockFactor i
+def filledBlockEdge (p q r s : ℤ) : ∀ i, (Multiplicative ℤ × Multiplicative ℤ) →* filledBlockFactor i
   | false => MonoidHom.snd _ _
   | true => MonoidHom.prod ((zpowersHom _ (FreeGroup.of 0)).comp (seamLinearForm p r))
       (seamLinearForm q s)
@@ -50,7 +49,7 @@ abbrev FilledBlockGroup (p q r s : ℤ) := Monoid.PushoutI (filledBlockEdge p q 
 
 def bExponent : FreeGroup (Fin 2) →* Multiplicative ℤ := FreeGroup.lift ![1, ofAdd 1]
 
-def freeFactorDetect (q : ℤ) : FreeGroup (Fin 2) →* SeamGroup :=
+def freeFactorDetect (q : ℤ) : FreeGroup (Fin 2) →* (Multiplicative ℤ × Multiplicative ℤ) :=
   FreeGroup.lift ![(ofAdd (-q), 1), (1, ofAdd 1)]
 
 theorem snd_freeFactorDetect (q : ℤ) (w : FreeGroup (Fin 2)) :
@@ -60,11 +59,11 @@ theorem snd_freeFactorDetect (q : ℤ) (w : FreeGroup (Fin 2)) :
   ext i
   fin_cases i <;> rfl
 
-def filledBlockDetect (p q r s : ℤ) : ∀ i, filledBlockFactor i →* SeamGroup
+def filledBlockDetect (p q r s : ℤ) : ∀ i, filledBlockFactor i →* (Multiplicative ℤ × Multiplicative ℤ)
   | false => zpowersHom _ (ofAdd (p * s - q * r), 1)
   | true => MonoidHom.coprod (freeFactorDetect q) (zpowersHom _ (ofAdd p, 1))
 
-def filledBlockSeamDetect (p q r s : ℤ) : SeamGroup →* SeamGroup :=
+def filledBlockSeamDetect (p q r s : ℤ) : (Multiplicative ℤ × Multiplicative ℤ) →* (Multiplicative ℤ × Multiplicative ℤ) :=
   (zpowersHom _ (ofAdd (p * s - q * r), 1)).comp (MonoidHom.snd _ _)
 
 theorem filledBlockDetect_comp (p q r s : ℤ) (i : Bool) :
@@ -80,11 +79,11 @@ theorem filledBlockDetect_comp (p q r s : ℤ) (i : Bool) :
     · simp [filledBlockDetect, filledBlockEdge, filledBlockSeamDetect, freeFactorDetect,
         toAdd_seamLinearForm]
 
-def filledBlockAbelianization (p q r s : ℤ) : FilledBlockGroup p q r s →* SeamGroup :=
+def filledBlockAbelianization (p q r s : ℤ) : FilledBlockGroup p q r s →* (Multiplicative ℤ × Multiplicative ℤ) :=
   Monoid.PushoutI.lift (filledBlockDetect p q r s) (filledBlockSeamDetect p q r s)
     (filledBlockDetect_comp p q r s)
 
-def filledBlockPort (p q r s : ℤ) (w : FreeGroup (Fin 2)) : SeamGroup →* FilledBlockGroup p q r s :=
+def filledBlockPort (p q r s : ℤ) (w : FreeGroup (Fin 2)) : (Multiplicative ℤ × Multiplicative ℤ) →* FilledBlockGroup p q r s :=
   (Monoid.PushoutI.of (φ := filledBlockEdge p q r s) true).comp
     ((zpowersHom _ w).prodMap (MonoidHom.id _))
 
