@@ -56,7 +56,7 @@ theorem radius_bound_of_planarStability [FiniteDimensional ℝ E]
       (∀ z ∈ Metric.ball (0 : ℂ) 1, diskEDist g q z₀ z ≤ ENNReal.ofReal r →
         ∀ᶠ w in 𝓝 z, σ ≤ metricScalarAt g (diskExtension q w)) →
       r ≤ 2 * Real.pi * Real.sqrt (2 / (3 * σ)) := by
-  refine radius_bound_of_eigen g hq hconf himm hσ fun z₀ r h₀ hr hK hR => ?_
+  refine fun z₀ r h₀ hr hK _ hR => radius_bound_of_eigen g hq hconf himm hσ (fun z₀ r h₀ hr hK hR => ?_) z₀ r h₀ hr hK hR
   set lam := diskConformalFactor g q with hlamdef
   set Bb := {z : ℂ | z ∈ Metric.ball (0 : ℂ) 1 ∧ diskEDist g q z₀ z ≤ ENNReal.ofReal r}
     with hBb

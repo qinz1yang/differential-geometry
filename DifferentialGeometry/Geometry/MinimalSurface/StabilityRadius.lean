@@ -41,11 +41,10 @@ theorem radius_bound_of_eigen [FiniteDimensional ℝ E]
     ∀ (z₀ : ℂ) (r : ℝ), z₀ ∈ Metric.ball (0 : ℂ) 1 → 0 < r →
       IsCompact {z : ℂ | z ∈ Metric.ball (0 : ℂ) 1 ∧
         diskEDist g q z₀ z ≤ ENNReal.ofReal r} →
-      (∃ z ∈ Metric.ball (0 : ℂ) 1, diskEDist g q z₀ z = ENNReal.ofReal r) →
       (∀ z ∈ Metric.ball (0 : ℂ) 1, diskEDist g q z₀ z ≤ ENNReal.ofReal r →
         ∀ᶠ w in 𝓝 z, σ ≤ metricScalarAt g (diskExtension q w)) →
       r ≤ 2 * Real.pi * Real.sqrt (2 / (3 * σ)) := by
-  intro z₀ r h₀ hr hK _ hR
+  intro z₀ r h₀ hr hK hR
   obtain ⟨Ω, u, qq, μ, hΩ, hΩb, hBΩ, hu, hu0, hqq, hμ, hqσ, hpde⟩ := hU z₀ r h₀ hr hK hR
   have hiff : ∀ z ∈ Metric.ball (0 : ℂ) 1,
       (diskEDist g q z₀ z).toReal ≤ r ↔ diskEDist g q z₀ z ≤ ENNReal.ofReal r :=
