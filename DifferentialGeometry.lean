@@ -8256,7 +8256,6 @@ public import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureS
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerSupportConvexity
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.MetricArmComparison
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.MetricComparisonAngle
-public import DifferentialGeometry.Geometry.Comparison.Toponogov.MetricShortening
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.MinimizingDirectionEstimates
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.MinimizingLensAngle
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.MinimizingLensBounds
