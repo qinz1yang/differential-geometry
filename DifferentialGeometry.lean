@@ -26014,6 +26014,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.VertexLink
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexMarkerInterior
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexPairModel
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexPreparation
+public import DifferentialGeometry.Topology.PiecewiseLinear.VertexPreparationMargins
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexScales
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexSectionRegularity
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexSectionSubdivision
