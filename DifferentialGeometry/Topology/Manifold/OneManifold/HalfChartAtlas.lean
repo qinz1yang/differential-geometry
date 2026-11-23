@@ -67,11 +67,6 @@ open scoped Classical in
 def invF (y₀ : T) (x : EuclideanHalfSpace 1) : T :=
   if h : d.π (x.val 0) ∈ T then ⟨d.π (x.val 0), h⟩ else y₀
 
-theorem invF_val (y₀ : T) {x : EuclideanHalfSpace 1} (h : d.π (x.val 0) ∈ T) :
-    ((d.invF y₀ x : T) : H) = d.π (x.val 0) := by
-  unfold invF
-  rw [dite_eq_left h]
-
 theorem π_mem_of_target {x : EuclideanHalfSpace 1} (hx : x.val 0 ∈ d.V) :
     d.π (x.val 0) ∈ T ∩ d.O :=
   d.inter_eq ▸ ⟨x.val 0, ⟨hx, x.2⟩, rfl⟩
@@ -85,25 +80,38 @@ def toChart (y₀ : T) : OpenPartialHomeomorph T (EuclideanHalfSpace 1) where
     intro z hz
     have h := d.exists_param z.2 hz
     change (halfPt (d.L z + d.κ)).val 0 ∈ d.V
-    rw [halfPt_val_zero_of_nonneg h.1.2]
+    have hval : (halfPt (d.L z + d.κ)).val 0 = d.L z + d.κ := by
+      simp [halfPt, max_eq_left h.1.2]
+    rw [hval]
     exact h.1.1
   map_target' := by
     intro x hx
     have hmem := d.π_mem_of_target hx
     change ((d.invF y₀ x : T) : H) ∈ d.O
-    rw [d.invF_val y₀ hmem.1]
+    have hinv : ((d.invF y₀ x : T) : H) = d.π (x.val 0) := by
+      unfold invF
+      rw [dite_eq_left hmem.1]
+    rw [hinv]
     exact hmem.2
   left_inv' := by
     intro z hz
     have h := d.exists_param z.2 hz
-    have hv : (halfPt (d.L z + d.κ)).val 0 = d.L z + d.κ := halfPt_val_zero_of_nonneg h.1.2
+    have hv : (halfPt (d.L z + d.κ)).val 0 = d.L z + d.κ := by
+      simp [halfPt, max_eq_left h.1.2]
     apply Subtype.ext
-    rw [d.invF_val y₀ (by rw [hv, h.2]; exact z.2), hv, h.2]
+    have hinv : ((d.invF y₀ (halfPt (d.L z + d.κ)) : T) : H) =
+        d.π ((halfPt (d.L z + d.κ)).val 0) := by
+      unfold invF
+      rw [dite_eq_left (by rw [hv, h.2]; exact z.2)]
+    rw [hinv, hv, h.2]
   right_inv' := by
     intro x hx
     have hmem := d.π_mem_of_target hx
     change halfPt (d.L ((d.invF y₀ x : T) : H) + d.κ) = x
-    rw [d.invF_val y₀ hmem.1, d.coord _ (d.V_subset hx)]
+    have hinv : ((d.invF y₀ x : T) : H) = d.π (x.val 0) := by
+      unfold invF
+      rw [dite_eq_left hmem.1]
+    rw [hinv, d.coord _ (d.V_subset hx)]
     exact halfPt_coord x
   open_source := d.isOpen_O.preimage continuous_subtype_val
   open_target := d.isOpen_V.preimage continuous_coord
@@ -115,7 +123,10 @@ def toChart (y₀ : T) : OpenPartialHomeomorph T (EuclideanHalfSpace 1) where
     have hc : ContinuousOn (fun x : EuclideanHalfSpace 1 => d.π (x.val 0)) {x | x.val 0 ∈ d.V} :=
       d.continuousOn_π.comp continuous_coord.continuousOn fun x hx => d.V_subset hx
     refine hc.congr fun x hx => ?_
-    exact d.invF_val y₀ (d.π_mem_of_target hx).1
+    have hinv : ((d.invF y₀ x : T) : H) = d.π (x.val 0) := by
+      unfold invF
+      rw [dite_eq_left (d.π_mem_of_target hx).1]
+    exact hinv
 
 @[simp] theorem toChart_apply (y₀ : T) (z : T) :
     d.toChart y₀ z = halfPt (d.L z + d.κ) := rfl
@@ -127,8 +138,10 @@ theorem toChart_target (y₀ : T) :
     (d.toChart y₀).target = {x | x.val 0 ∈ d.V} := rfl
 
 theorem toChart_symm_apply_val (y₀ : T) {x : EuclideanHalfSpace 1}
-    (hx : x ∈ (d.toChart y₀).target) : (((d.toChart y₀).symm x : T) : H) = d.π (x.val 0) :=
-  d.invF_val y₀ (d.π_mem_of_target hx).1
+    (hx : x ∈ (d.toChart y₀).target) : (((d.toChart y₀).symm x : T) : H) = d.π (x.val 0) := by
+  change ((d.invF y₀ x : T) : H) = d.π (x.val 0)
+  unfold invF
+  rw [dite_eq_left (d.π_mem_of_target hx).1]
 
 theorem mem_relInterior_of_pos {z : H} (hzT : z ∈ T) (hzO : z ∈ d.O)
     (hpos : 0 < d.L z + d.κ) :
@@ -211,11 +224,18 @@ theorem contDiffOn_transition (d' : HalfChart Bs T) (y₀ y₀' : T) :
     have hnn := d'.coord_nonneg ((d.toChart y₀).symm ((𝓡∂ 1).symm x)).2 hzO
     rw [hz] at hnn
     change (𝓡∂ 1) (halfPt (d'.L (((d.toChart y₀).symm ((𝓡∂ 1).symm x) : T) : H) + d'.κ)) = _
-    rw [hz, model_halfPt hnn]
+    have hmodel : (𝓡∂ 1) (halfPt (d'.L (d.π (x 0)) + d'.κ)) =
+        EuclideanSpace.single 0 (d'.L (d.π (x 0)) + d'.κ) := by
+      rw [modelWithCornersEuclideanHalfSpace_apply]
+      change EuclideanSpace.single 0 (max (d'.L (d.π (x 0)) + d'.κ) 0) =
+        EuclideanSpace.single 0 (d'.L (d.π (x 0)) + d'.κ)
+      rw [max_eq_left hnn]
+    rw [hz, hmodel]
 
 theorem toChart_val_zero (y₀ : T) {z : T} (hz : (z : H) ∈ d.O) :
-    (d.toChart y₀ z).val 0 = d.L z + d.κ :=
-  halfPt_val_zero_of_nonneg (d.coord_nonneg z.2 hz)
+    (d.toChart y₀ z).val 0 = d.L z + d.κ := by
+  change (halfPt (d.L z + d.κ)).val 0 = d.L z + d.κ
+  simp [halfPt, max_eq_left (d.coord_nonneg z.2 hz)]
 
 end HalfChart
 

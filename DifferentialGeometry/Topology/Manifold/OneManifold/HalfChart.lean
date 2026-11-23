@@ -20,9 +20,6 @@ def halfPt (t : ℝ) : EuclideanHalfSpace 1 :=
 theorem halfPt_val_zero (t : ℝ) : (halfPt t).val 0 = max t 0 := by
   simp [halfPt]
 
-theorem halfPt_val_zero_of_nonneg {t : ℝ} (ht : 0 ≤ t) : (halfPt t).val 0 = t := by
-  rw [halfPt_val_zero, max_eq_left ht]
-
 theorem val_eq_single (y : EuclideanSpace ℝ (Fin 1)) : y = EuclideanSpace.single 0 (y 0) := by
   ext i
   fin_cases i
@@ -52,14 +49,13 @@ theorem continuous_coord : Continuous (fun y : EuclideanHalfSpace 1 => y.val 0) 
 theorem coord_injective {y y' : EuclideanHalfSpace 1} (h : y.val 0 = y'.val 0) : y = y' := by
   rw [← halfPt_coord y, ← halfPt_coord y', h]
 
-theorem model_halfPt {t : ℝ} (ht : 0 ≤ t) :
-    (𝓡∂ 1) (halfPt t) = EuclideanSpace.single 0 t := by
-  change EuclideanSpace.single 0 (max t 0) = _
-  rw [max_eq_left ht]
-
 theorem model_symm_single {t : ℝ} (ht : 0 ≤ t) :
     (𝓡∂ 1).symm (EuclideanSpace.single 0 t) = halfPt t := by
-  rw [← model_halfPt ht, ModelWithCorners.left_inv]
+  have hmodel : (𝓡∂ 1) (halfPt t) = EuclideanSpace.single 0 t := by
+    rw [modelWithCornersEuclideanHalfSpace_apply]
+    change EuclideanSpace.single 0 (max t 0) = EuclideanSpace.single 0 t
+    rw [max_eq_left ht]
+  rw [← hmodel, ModelWithCorners.left_inv]
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 1) M]
   [IsManifold (𝓡∂ 1) ∞ M]
@@ -123,7 +119,11 @@ theorem contDiffOn_coord_transition {e e' : OpenPartialHomeomorph M (EuclideanHa
       ((𝓡∂ 1).extendCoordChange e e').source := by
     rintro t ⟨ht, hte, hte'⟩
     rw [(𝓡∂ 1).extendCoordChange_source]
-    exact ⟨halfPt t, ⟨hte, hte'⟩, model_halfPt ht.le⟩
+    have hmodel : (𝓡∂ 1) (halfPt t) = EuclideanSpace.single 0 t := by
+      rw [modelWithCornersEuclideanHalfSpace_apply]
+      change EuclideanSpace.single 0 (max t 0) = EuclideanSpace.single 0 t
+      rw [max_eq_left ht.le]
+    exact ⟨halfPt t, ⟨hte, hte'⟩, hmodel⟩
   have hcomp := ((EuclideanSpace.proj (0 : Fin 1) : EuclideanSpace ℝ (Fin 1) →L[ℝ] ℝ).contDiff
     ).comp_contDiffOn (hc.comp hsingle.contDiffOn hmaps)
   refine hcomp.congr ?_

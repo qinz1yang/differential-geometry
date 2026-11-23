@@ -81,7 +81,13 @@ theorem contDiffOn_transition_two {Bs Bs' T : Set H} (d : HalfChart Bs T)
     have hnn := d'.coord_nonneg ((d.toChart y₀).symm ((𝓡∂ 1).symm x)).2 hzO
     rw [hz] at hnn
     change (𝓡∂ 1) (halfPt (d'.L (((d.toChart y₀).symm ((𝓡∂ 1).symm x) : T) : H) + d'.κ)) = _
-    rw [hz, model_halfPt hnn]
+    have hmodel : (𝓡∂ 1) (halfPt (d'.L (d.π (x 0)) + d'.κ)) =
+        EuclideanSpace.single 0 (d'.L (d.π (x 0)) + d'.κ) := by
+      rw [modelWithCornersEuclideanHalfSpace_apply]
+      change EuclideanSpace.single 0 (max (d'.L (d.π (x 0)) + d'.κ) 0) =
+        EuclideanSpace.single 0 (d'.L (d.π (x 0)) + d'.κ)
+      rw [max_eq_left hnn]
+    rw [hz, hmodel]
 
 end HalfChart
 

@@ -26,7 +26,8 @@ theorem halfPt_chartCoord (e : OpenPartialHomeomorph M (EuclideanHalfSpace 1)) (
 theorem chartCoord_symm_halfPt (e : OpenPartialHomeomorph M (EuclideanHalfSpace 1)) {t : ℝ}
     (ht : 0 ≤ t) (hte : halfPt t ∈ e.target) : chartCoord e (e.symm (halfPt t)) = t := by
   unfold chartCoord
-  rw [e.right_inv hte, halfPt_val_zero_of_nonneg ht]
+  rw [e.right_inv hte,
+    show (halfPt t).val 0 = t from by simp [halfPt, max_eq_left ht]]
 
 theorem continuousOn_chartCoord (e : OpenPartialHomeomorph M (EuclideanHalfSpace 1)) :
     ContinuousOn (chartCoord e) e.source :=
