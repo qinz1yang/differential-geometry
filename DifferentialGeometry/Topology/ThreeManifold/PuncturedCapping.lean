@@ -19,7 +19,7 @@ universe u
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "Sphere" => Metric.sphere (0 : E3) 1
 local notation "Annulus" => Sphere × Icc (1 / 4 : ℝ) 1
-private local instance cellCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
+private local instance puncturedCappingCellCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   Handle.closedCellChartedSpaceSucc 2
 private local instance cellSmooth : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) := Handle.closedCellIsManifold 2
 
