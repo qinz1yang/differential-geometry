@@ -16545,7 +16545,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Even
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventFirstVariation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventProtectedBalls
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventRescaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventRetainedInterior
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventRetainedMaps
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventRetainedVolume
@@ -16783,7 +16782,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Slab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabNoncollapsePort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabPointPicking
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabPullback
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabRescaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabScalarDerivatives
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabSpatialJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabSpatialNoncollapsingBridge

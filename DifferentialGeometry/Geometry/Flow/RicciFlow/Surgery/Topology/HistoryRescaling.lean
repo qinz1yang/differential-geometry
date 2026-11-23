@@ -1,9 +1,324 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventRescaling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.IntervalTransport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
+public import DifferentialGeometry.Geometry.Metric.Convergence.Scaling
+public import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
 
 @[expose] public section
+
+section
+
+noncomputable section
+open Bundle Set Filter
+open scoped Manifold ContDiff Topology
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.CheegerGromovCompactness
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
+
+universe u
+variable {P : OrientedThreeStage.{u}}
+
+private theorem rescale_time (a μ t : ℝ) (hμ : 0 < μ) :
+    parabolicTime a μ⁻¹ (t + (-a / μ)) = μ * t := by
+  dsimp [parabolicTime]
+  field_simp [hμ.ne']
+  ring
+
+def scaledFlow {D : RealTimeInterval}
+    (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D)
+    (μ : ℝ) (hμ : 0 < μ) (D' : RealTimeInterval) :
+    SolutionOn (I := ThreeModel) (M := P.Carrier) D' :=
+  ((parabolicSolution S D.initial μ⁻¹ (inv_pos.mpr hμ) D.initial_mem).timeShift
+    (-D.initial / μ)).timeRestrict D'
+
+private theorem scaledFlow_metric {D : RealTimeInterval}
+    (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D)
+    (μ : ℝ) (hμ : 0 < μ) (D' : RealTimeInterval) (t : ℝ) :
+    (scaledFlow S μ hμ D').base.metric t =
+      scaleMetric μ⁻¹ (inv_pos.mpr hμ) (S.base.metric (μ * t)) := by
+  simp only [scaledFlow, SolutionOn.cast_metric, SolutionOn.timeShift_base,
+    SolutionFamily.timeShift_metric, parabolicSolution_metric, rescale_time _ _ _ hμ]
+
+private theorem scaledFlow_metric_eq {D : RealTimeInterval}
+    (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D)
+    (μ : ℝ) (hμ : 0 < μ) (D' : RealTimeInterval) :
+    (scaledFlow S μ hμ D').base.metric =
+      fun t => scaleMetric μ⁻¹ (inv_pos.mpr hμ) (S.base.metric (μ * t)) :=
+  funext (scaledFlow_metric S μ hμ D')
+
+theorem scaledFlow_equation {D D' : RealTimeInterval}
+    {S : SolutionOn (I := ThreeModel) (M := P.Carrier) D}
+    (hS : IsSolutionOn S) (μ : ℝ) (hμ : 0 < μ)
+    (hcarrier : D'.carrier = {t | μ * t ∈ D.carrier})
+    (hregular : D'.regular = {t | μ * t ∈ D.regular}) :
+    IsSolutionOn (scaledFlow S μ hμ D') := by
+  apply isSolutionOn_cast
+    (isSolutionOn_timeShift (parabolicSolution_isSolutionOn S hS D.initial μ⁻¹ (inv_pos.mpr hμ)
+      D.initial_mem) (-D.initial / μ))
+  · rw [hcarrier]
+    ext t
+    simp only [RealTimeInterval.timeShift_carrier, mem_ofPred_eq, parabolicInterval_carrier,
+      rescale_time _ _ _ hμ]
+  · rw [hregular]
+    ext t
+    simp only [RealTimeInterval.timeShift_regular, mem_ofPred_eq, parabolicInterval_regular,
+      rescale_time _ _ _ hμ]
+
+theorem MetricSmoothUpTo.rescale {g : ℝ → P.Metric} {J J' : Set ℝ}
+    (hg : P.MetricSmoothUpTo g J) (μ : ℝ) (hμ : 0 < μ)
+    (hJ : MapsTo (fun t => μ * t) J' J) :
+    P.MetricSmoothUpTo (fun t => scaleMetric μ⁻¹ (inv_pos.mpr hμ) (g (μ * t))) J' := by
+  intro p t ht
+  obtain ⟨U, hU, hp, hUb, V, hV, htV, A, hA, hEq⟩ := hg p (μ * t) (hJ ht)
+  refine ⟨U, hU, hp, hUb, (fun s : ℝ => μ * s) ⁻¹' V,
+    hV.preimage (continuous_const.mul continuous_id), htV,
+    (fun z i j => μ⁻¹ * A (μ * z.1, z.2) i j), ?_, ?_⟩
+  · intro i j
+    have hmap : ContMDiff (𝓘(ℝ, ℝ).prod ThreeModel) (𝓘(ℝ, ℝ).prod ThreeModel) ∞
+        (fun z : ℝ × P.Carrier => (μ * z.1, z.2)) :=
+      (contMDiff_const.mul contMDiff_fst).prodMk contMDiff_snd
+    exact contMDiffOn_const.mul ((hA i j).comp hmap.contMDiffOn
+      (fun z hz => ⟨hz.1, hz.2⟩))
+  · intro s hs x hx i j
+    change μ⁻¹ * A (μ * s, x) i j = _
+    rw [hEq (μ * s) ⟨hs.1, hJ hs.2⟩ x hx i j, scaleMetric_inner]
+
+def IncomingSlab.rescale {a b : ℝ} (G : P.IncomingSlab a b) (μ : ℝ) (hμ : 0 < μ) :
+    P.IncomingSlab (a / μ) (b / μ) where
+  lt := div_lt_div_of_pos_right G.lt hμ
+  flow := scaledFlow G.flow μ hμ _
+  equation := scaledFlow_equation G.equation μ hμ
+    (Set.preimage_const_mul_Ico₀ a b hμ).symm (Set.preimage_const_mul_Ioo₀ a b hμ).symm
+  smoothUpTo := by
+    simpa only [scaledFlow_metric_eq] using G.smoothUpTo.rescale μ hμ
+      (show MapsTo (fun t => μ * t) (Ico (a / μ) (b / μ)) (Ico a b) from
+        fun t ht => by rwa [← Set.preimage_const_mul_Ico₀ a b hμ] at ht)
+
+def ClosedSlab.rescale {a b : ℝ} (G : P.ClosedSlab a b) (μ : ℝ) (hμ : 0 < μ) :
+    P.ClosedSlab (a / μ) (b / μ) where
+  lt := div_lt_div_of_pos_right G.lt hμ
+  flow := scaledFlow G.flow μ hμ _
+  equation := scaledFlow_equation G.equation μ hμ
+    (Set.preimage_const_mul_Icc₀ a b hμ).symm (Set.preimage_const_mul_Ioo₀ a b hμ).symm
+  smoothUpTo := by
+    simpa only [scaledFlow_metric_eq] using G.smoothUpTo.rescale μ hμ
+      (show MapsTo (fun t => μ * t) (Icc (a / μ) (b / μ)) (Icc a b) from
+        fun t ht => by rwa [← Set.preimage_const_mul_Icc₀ a b hμ] at ht)
+
+@[simp] theorem IncomingSlab.rescale_metric {a b : ℝ} (G : P.IncomingSlab a b)
+    (μ : ℝ) (hμ : 0 < μ) (t : ℝ) :
+    (G.rescale μ hμ).flow.base.metric t =
+      scaleMetric μ⁻¹ (inv_pos.mpr hμ) (G.flow.base.metric (μ * t)) :=
+  scaledFlow_metric G.flow μ hμ _ t
+
+@[simp] theorem ClosedSlab.rescale_metric {a b : ℝ} (G : P.ClosedSlab a b)
+    (μ : ℝ) (hμ : 0 < μ) (t : ℝ) :
+    (G.rescale μ hμ).flow.base.metric t =
+      scaleMetric μ⁻¹ (inv_pos.mpr hμ) (G.flow.base.metric (μ * t)) :=
+  scaledFlow_metric G.flow μ hμ _ t
+
+theorem IncomingSlab.rescale_riemannNorm {a b : ℝ} (G : P.IncomingSlab a b)
+    (μ : ℝ) (hμ : 0 < μ) (t : ℝ) (x : P.Carrier) :
+    (G.rescale μ hμ).riemannNorm t x = μ * G.riemannNorm (μ * t) x := by
+  have hsq := parabolicRmNormSq G.flow a μ⁻¹ (inv_pos.mpr hμ)
+    (show a ∈ (RealTimeInterval.closedOpen a b G.lt).carrier from ⟨le_rfl, G.lt⟩)
+    (t + (-a / μ)) x
+  simp only [inv_inv, rescale_time _ _ _ hμ] at hsq
+  change Real.sqrt (normSq0S ((G.rescale μ hμ).flow.base.metric t) x 4
+    ((G.rescale μ hμ).flow.base.rm04 t x)) =
+      μ * Real.sqrt (normSq0S (G.flow.base.metric (μ * t)) x 4 (G.flow.base.rm04 (μ * t) x))
+  rw [show normSq0S ((G.rescale μ hμ).flow.base.metric t) x 4
+      ((G.rescale μ hμ).flow.base.rm04 t x) =
+      μ ^ 2 * normSq0S (G.flow.base.metric (μ * t)) x 4 (G.flow.base.rm04 (μ * t) x)
+      from hsq,
+    Real.sqrt_mul (sq_nonneg μ), Real.sqrt_sq hμ.le]
+
+theorem IncomingSlab.rescale_terminalRegularRegion {a b : ℝ} (G : P.IncomingSlab a b)
+    (μ : ℝ) (hμ : 0 < μ) :
+    (G.rescale μ hμ).terminalRegularRegion = G.terminalRegularRegion := by
+  ext x
+  constructor
+  · rintro ⟨U, hU, hx, d, hd, K, hK, hbound⟩
+    have hd' : μ * d ∈ Ico a b := by
+      rwa [← Set.preimage_const_mul_Ico₀ a b hμ] at hd
+    refine ⟨U, hU, hx, μ * d, hd', K / μ, div_nonneg hK hμ.le, ?_⟩
+    intro y hy t ht
+    have ht' : t / μ ∈ Ico d (b / μ) := by
+      constructor
+      · exact (le_div_iff₀ hμ).mpr (by simpa only [mul_comm d μ] using ht.1)
+      · exact (div_lt_div_iff_of_pos_right hμ).mpr ht.2
+    have hb := hbound y hy (t / μ) ht'
+    rw [rescale_riemannNorm, mul_div_cancel₀ t hμ.ne'] at hb
+    exact (le_div_iff₀ hμ).mpr (by simpa only [mul_comm μ] using hb)
+  · rintro ⟨U, hU, hx, d, hd, K, hK, hbound⟩
+    refine ⟨U, hU, hx, d / μ,
+      ⟨(div_le_div_iff_of_pos_right hμ).mpr hd.1,
+        (div_lt_div_iff_of_pos_right hμ).mpr hd.2⟩,
+      μ * K, mul_nonneg hμ.le hK, ?_⟩
+    intro y hy t ht
+    rw [rescale_riemannNorm]
+    have ht' : μ * t ∈ Ico d b := by
+      rwa [← Set.preimage_const_mul_Ico₀ d b hμ] at ht
+    exact mul_le_mul_of_nonneg_left (hbound y hy (μ * t) ht') hμ.le
+
+theorem IncomingSlab.rescale_terminalRegularOpen {a b : ℝ} (G : P.IncomingSlab a b)
+    (μ : ℝ) (hμ : 0 < μ) :
+    (G.rescale μ hμ).terminalRegularOpen = G.terminalRegularOpen := by
+  apply TopologicalSpace.Opens.ext
+  exact G.rescale_terminalRegularRegion μ hμ
+
+private theorem restrictOpen_scaleMetric (g : P.Metric) (U : TopologicalSpace.Opens P.Carrier)
+    (c : ℝ) (hc : 0 < c) :
+    (scaleMetric c hc g).restrictOpen U = scaleMetric c hc (g.restrictOpen U) := by
+  apply SmoothRiemannianMetric.ext_inner
+  intro x v w
+  rfl
+
+theorem IncomingSlab.TerminalLimitMetric.rescale_converges {a b : ℝ}
+    {G : P.IncomingSlab a b} (L : G.TerminalLimitMetric) (μ : ℝ) (hμ : 0 < μ) :
+    ∀ K : Set G.terminalRegularOpen, IsCompact K → ∀ j : ℕ, ∀ ε : ℝ, 0 < ε →
+      ∃ d ∈ Ico (a / μ) (b / μ), ∀ t ∈ Ioo d (b / μ), ∀ x ∈ K,
+        metricDerivNorm j (((G.rescale μ hμ).flow.base.metric t).restrictOpen
+          G.terminalRegularOpen)
+          (scaleMetric μ⁻¹ (inv_pos.mpr hμ) L.metric)
+          (scaleMetric μ⁻¹ (inv_pos.mpr hμ) L.metric) x < ε := by
+  intro K hK j ε hε
+  let w : ℝ := Real.sqrt (μ ^ j)
+  have hw : 0 < w := Real.sqrt_pos.mpr (pow_pos hμ j)
+  obtain ⟨d, hd, hbound⟩ := L.converges K hK j (ε / w) (div_pos hε hw)
+  refine ⟨d / μ, ⟨(div_le_div_iff_of_pos_right hμ).mpr hd.1,
+    (div_lt_div_iff_of_pos_right hμ).mpr hd.2⟩, ?_⟩
+  intro t ht x hx
+  have ht' : μ * t ∈ Ioo d b := by
+    rwa [← Set.preimage_const_mul_Ioo₀ d b hμ] at ht
+  rw [IncomingSlab.rescale_metric, restrictOpen_scaleMetric,
+    DifferentialGeometry.CheegerGromovCompactness.metricDerivNorm_scale_all, inv_inv]
+  exact (mul_lt_mul_of_pos_left (hbound (μ * t) ht' x hx) hw).trans_eq
+    (by field_simp [hw.ne'])
+
+def IncomingSlab.TerminalLimitMetric.rescale {a b : ℝ}
+    {G : P.IncomingSlab a b} (L : G.TerminalLimitMetric) (μ : ℝ) (hμ : 0 < μ) :
+    (G.rescale μ hμ).TerminalLimitMetric := by
+  let T (U : TopologicalSpace.Opens P.Carrier) :=
+    {gbar : SmoothRiemannianMetric ThreeModel U //
+      ∀ K : Set U, IsCompact K → ∀ j : ℕ, ∀ ε : ℝ, 0 < ε →
+        ∃ d ∈ Ico (a / μ) (b / μ), ∀ t ∈ Ioo d (b / μ), ∀ x ∈ K,
+          metricDerivNorm j (((G.rescale μ hμ).flow.base.metric t).restrictOpen U)
+            gbar gbar x < ε}
+  let old : T G.terminalRegularOpen :=
+    ⟨scaleMetric μ⁻¹ (inv_pos.mpr hμ) L.metric, L.rescale_converges μ hμ⟩
+  let new : T (G.rescale μ hμ).terminalRegularOpen :=
+    (G.rescale_terminalRegularOpen μ hμ).symm ▸ old
+  exact ⟨new.1, new.2⟩
+
+end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
+
+end
+
+end
+
+section
+
+noncomputable section
+
+open Bundle Set
+open scoped Manifold ContDiff Topology
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+
+universe u
+
+namespace MetricCutCapEvent
+
+variable {P Q : OrientedThreeStage.{u}} {a b : ℝ}
+
+theorem cast_metric_inner {X : Type*} [TopologicalSpace X]
+    [ChartedSpace (EuclideanHalfSpace 3) X]
+    {U V : TopologicalSpace.Opens P.Carrier} (h : U = V)
+    (q : ∀ U : TopologicalSpace.Opens P.Carrier, SmoothRiemannianMetric ThreeModel U → Prop)
+    (g : {g : SmoothRiemannianMetric ThreeModel U // q U g}) (f : C(X, U))
+    (x : X) (v w : TangentSpace (𝓡∂ 3) x) :
+    (h ▸ g).1.inner ((h ▸ f) x)
+        (mfderiv (𝓡∂ 3) ThreeModel (h ▸ f) x v)
+        (mfderiv (𝓡∂ 3) ThreeModel (h ▸ f) x w) =
+      g.1.inner (f x) (mfderiv (𝓡∂ 3) ThreeModel f x v)
+        (mfderiv (𝓡∂ 3) ThreeModel f x w) := by
+  cases h
+  rfl
+
+def rescale (E : MetricCutCapEvent P Q a b) (r : ℝ) (hr : 0 < r) :
+    MetricCutCapEvent P Q (a / r) (b / r) where
+  discarded := E.discarded
+  capped := E.capped
+  transition := E.transition
+  incoming := E.incoming.rescale r hr
+  terminal := E.terminal.rescale r hr
+  outputMetric := scaleMetric r⁻¹ (inv_pos.mpr hr) E.outputMetric
+  old := E.old
+  old_compact := E.old_compact
+  old_retained := E.old_retained
+  oldCharts := E.oldCharts
+  oldSmooth := E.oldSmooth
+  old_induced := E.old_induced
+  oldTerminal := (E.incoming.rescale_terminalRegularOpen r hr).symm ▸ E.oldTerminal
+  oldTerminal_eq := by
+    intro x
+    exact (DifferentialGeometry.Manifold.cast_continuousMap_apply_val _ E.oldTerminal x).trans (E.oldTerminal_eq x)
+  oldOutput := E.oldOutput
+  oldOutput_eq := E.oldOutput_eq
+  old_metric_eq := by
+    let _ := E.oldCharts
+    intro x v w
+    let q (U : TopologicalSpace.Opens P.Carrier) (gbar : SmoothRiemannianMetric ThreeModel U) :=
+      ∀ K : Set U, IsCompact K → ∀ j : ℕ, ∀ ε : ℝ, 0 < ε →
+        ∃ d ∈ Ico (a / r) (b / r), ∀ t ∈ Ioo d (b / r), ∀ y ∈ K,
+          DifferentialGeometry.CheegerGromovCompactness.metricDerivNorm j
+            (((E.incoming.rescale r hr).flow.base.metric t).restrictOpen U) gbar gbar y < ε
+    let old : {gbar : SmoothRiemannianMetric ThreeModel E.incoming.terminalRegularOpen //
+        q E.incoming.terminalRegularOpen gbar} :=
+      ⟨scaleMetric r⁻¹ (inv_pos.mpr hr) E.terminal.metric, E.terminal.rescale_converges r hr⟩
+    have ht := cast_metric_inner (E.incoming.rescale_terminalRegularOpen r hr).symm
+      q old E.oldTerminal x v w
+    apply ht.trans
+    simpa only [old, scaleMetric_inner] using
+      congrArg (fun z : ℝ => r⁻¹ * z) (E.old_metric_eq x v w)
+  old_contains_outside := E.old_contains_outside
+  every_child_meets_old := E.every_child_meets_old
+
+@[simp] theorem rescale_discarded (E : MetricCutCapEvent P Q a b) (r : ℝ) (hr : 0 < r) :
+    (E.rescale r hr).discarded = E.discarded := rfl
+
+@[simp] theorem rescale_capped (E : MetricCutCapEvent P Q a b) (r : ℝ) (hr : 0 < r) :
+    (E.rescale r hr).capped = E.capped := rfl
+
+@[simp] theorem rescale_transition (E : MetricCutCapEvent P Q a b) (r : ℝ) (hr : 0 < r) :
+    (E.rescale r hr).transition = E.transition := rfl
+
+@[simp] theorem rescale_incoming_metric (E : MetricCutCapEvent P Q a b)
+    (r : ℝ) (hr : 0 < r) (t : ℝ) :
+    (E.rescale r hr).incoming.flow.base.metric t =
+      scaleMetric r⁻¹ (inv_pos.mpr hr) (E.incoming.flow.base.metric (r * t)) :=
+  E.incoming.rescale_metric r hr t
+
+@[simp] theorem rescale_outputMetric (E : MetricCutCapEvent P Q a b) (r : ℝ) (hr : 0 < r) :
+    (E.rescale r hr).outputMetric = scaleMetric r⁻¹ (inv_pos.mpr hr) E.outputMetric := rfl
+
+@[simp] theorem rescale_old (E : MetricCutCapEvent P Q a b) (r : ℝ) (hr : 0 < r) :
+    (E.rescale r hr).old = E.old := rfl
+
+@[simp] theorem rescale_oldOutput (E : MetricCutCapEvent P Q a b) (r : ℝ) (hr : 0 < r) :
+    (E.rescale r hr).oldOutput = E.oldOutput := rfl
+
+end MetricCutCapEvent
+
+end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end
+
+end
 
 noncomputable section
 
