@@ -120,13 +120,6 @@ local instance PointedInverseComparison.inverseComparisonLimitSmooth : IsManifol
 private local instance inverseComparisonLimitT2 : T2Space L.M := L.t2
 private local instance inverseComparisonLimitSigma : SigmaCompactSpace L.M := L.sigmaCompact
 
-private local instance inverseComparisonOne {P : Type*} [TopologicalSpace P]
-    [ChartedSpace ThreeSpace P] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ P] : IsManifold Topology.Manifold.ThreeSpaceModel 1 P :=
-  IsManifold.of_le (n := ∞) (by decide)
-private local instance inverseComparisonTwo {P : Type*} [TopologicalSpace P]
-    [ChartedSpace ThreeSpace P] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ P] : IsManifold Topology.Manifold.ThreeSpaceModel 2 P :=
-  IsManifold.of_le (n := ∞) (by decide)
-
 theorem eventually_inverse_metricComparisonOn_on_compact
     (C : MetricConvergenceData Phi)
     (hcanonical : ∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Phi k)

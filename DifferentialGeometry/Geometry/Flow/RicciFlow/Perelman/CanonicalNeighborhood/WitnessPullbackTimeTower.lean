@@ -31,9 +31,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T2Space N]
 
-private local instance _root_.DifferentialGeometry.Geometry.Neck.pullbackTimeSourceC1 : IsManifold I 1 N :=
-  IsManifold.of_le (n := ∞) (by decide)
-
 theorem exists_closedWindow_pullback_metric_time_tower
     [I.Boundaryless] [SigmaCompactSpace M]
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)

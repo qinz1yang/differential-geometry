@@ -57,9 +57,6 @@ variable {M N : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ N]
   [T2Space N] [SigmaCompactSpace N] [T2Space (TangentBundle Topology.Manifold.ThreeSpaceModel N)]
 
-private local instance transportSourceC1 : IsManifold Topology.Manifold.ThreeSpaceModel 1 M :=
-  IsManifold.of_le (n := ∞) (by decide)
-
 variable {h : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel N}
   {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M}
   {F : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel N M ∞} {K : Set N} {J : Set ℝ}

@@ -73,9 +73,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T2Space N]
 
-private local instance normalizedTimeSourceC1 : IsManifold I 1 N :=
-  IsManifold.of_le (n := ∞) (by decide)
-
 def rescaledTensorTimeTower
     (A : ℕ → ℝ → Tensor0SField (I := I) (M := N) (n := ∞) 2)
     (t Q : ℝ) (q : ℕ) (s : ℝ) : Tensor0SField (I := I) (M := N) (n := ∞) 2 :=

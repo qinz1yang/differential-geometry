@@ -30,14 +30,6 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-private local instance _root_.DifferentialGeometry.Geometry.Neck.manifoldTwoOfInfty {X : Type*} [TopologicalSpace X]
-    [ChartedSpace ThreeSpace X] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ X] : IsManifold Topology.Manifold.ThreeSpaceModel 2 X :=
-  IsManifold.of_le (n := ∞) (by decide)
-
-private local instance _root_.DifferentialGeometry.Geometry.Neck.manifoldThreeOfInfty {X : Type*} [TopologicalSpace X]
-    [ChartedSpace ThreeSpace X] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ X] : IsManifold Topology.Manifold.ThreeSpaceModel 3 X :=
-  IsManifold.of_le (n := ∞) (by decide)
-
 theorem ancientModelClassificationDichotomy_of_reducedVolumeBound
     (h : AncientKappaReducedVolumeBound.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel)) :
     AncientModelClassificationDichotomy.{u} := by

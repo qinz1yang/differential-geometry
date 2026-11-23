@@ -91,9 +91,6 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance _root_.DifferentialGeometry.Geometry.Metric.Comparison.dischargeMidC1 : IsManifold Topology.Manifold.ThreeSpaceModel 1 P :=
-  IsManifold.of_le (n := ∞) (by decide)
-
 def _root_.DifferentialGeometry.Geometry.Metric.MetricTransportedErrorTower.ofPullbackCrossOfClose
     {k : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P} {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M} {F : P → M}
     {V : Set P} {times : Set ℝ} {order' : ℕ} {eps : ℝ}

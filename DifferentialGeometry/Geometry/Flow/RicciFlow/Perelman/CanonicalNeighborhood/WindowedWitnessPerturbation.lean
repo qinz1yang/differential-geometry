@@ -48,9 +48,6 @@ universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M]
 
-private local instance pullbackAmbientC1 : IsManifold Topology.Manifold.ThreeSpaceModel 1 M :=
-  IsManifold.of_le (n := ∞) (by decide)
-
 end PullbackAmbient
 
 end DifferentialGeometry.Geometry.Neck
@@ -77,8 +74,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   {N : Type v} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
   [IsManifold Topology.Manifold.ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N]
-
-attribute [local instance] pullbackAmbientC1
 
 omit [SigmaCompactSpace M] [SigmaCompactSpace N] in
 private theorem pullback_tower_chart_eq {D : RealTimeInterval}
