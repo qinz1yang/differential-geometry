@@ -7978,11 +7978,6 @@ public import DifferentialGeometry.Geometry.Comparison.CheegerGromov.Limit.Nonne
 public import DifferentialGeometry.Geometry.Comparison.CheegerGromov.Limit.SmoothCompactness
 public import DifferentialGeometry.Geometry.Comparison.CheegerGromov.NormalCoordinates.FiniteNormalCharts
 public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Core.Geometry
-public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Core.JensenConvexity
-public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Core.MinimizingVector
-public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Core.WhiteheadBigon
-public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Fiber.Basic
-public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Fiber.Iteration
 public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.Basic
 public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.ExponentialDecay
 public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.Extension
@@ -7990,9 +7985,6 @@ public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Injec
 public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.LocalVolume
 public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.UniformLocalVolume
 public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.VolumeLowerBound
-public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Paths.ExponentialLift
-public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Paths.HomotopyLift
-public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Paths.Radial
 public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Pullback.CompleteMetricExtension
 public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Pullback.Metric
 public import DifferentialGeometry.Geometry.Comparison.CollarDiameter
