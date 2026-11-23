@@ -107,13 +107,6 @@ theorem eq_of_toPartialEquiv_eq {Φ Ψ : PartialDiffeomorph I₁ J₁ A B ∞}
     Φ.contMDiffOn_invFun Ψ.toPartialEquiv Ψ.open_source Ψ.open_target Ψ.contMDiffOn_toFun
     Ψ.contMDiffOn_invFun).mpr h
 
-theorem trans_target_infty (Φ : PartialDiffeomorph I₁ J₁ A B ∞)
-    (Ψ : PartialDiffeomorph J₁ K₁ B C ∞) :
-    (Φ.trans Ψ).target = Ψ.target ∩ Ψ.symm ⁻¹' Φ.target := by
-  rw [PartialDiffeomorph.trans_toPartialEquiv, OpenPartialHomeomorph.trans_toPartialEquiv,
-    PartialEquiv.trans_target]
-  rfl
-
 theorem image_trans {n : WithTop ℕ∞}
     (Φ : PartialDiffeomorph I₁ J₁ A B n) (Ψ : PartialDiffeomorph J₁ K₁ B C n)
     (s : Set A) : (Φ.trans Ψ) '' s = Ψ '' (Φ '' s) := by

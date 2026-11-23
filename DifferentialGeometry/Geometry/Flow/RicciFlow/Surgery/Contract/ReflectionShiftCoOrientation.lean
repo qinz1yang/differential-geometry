@@ -46,7 +46,8 @@ theorem cylinderAxialReflectionShift_target (c : ℝ) :
 theorem cylinderAxialReflectionShift_trans_target (c d : ℝ) :
     ((Geometry.Neck.cylinderAxialReflectionShift c).trans (Geometry.Neck.cylinderAxialReflectionShift d)).target =
       Set.univ := by
-  rw [PartialDiffeomorph.trans_target_infty, cylinderAxialReflectionShift_target,
+  rw [show ((Geometry.Neck.cylinderAxialReflectionShift c).trans (Geometry.Neck.cylinderAxialReflectionShift d)).target = (Geometry.Neck.cylinderAxialReflectionShift d).target ∩ (Geometry.Neck.cylinderAxialReflectionShift d).symm ⁻¹' (Geometry.Neck.cylinderAxialReflectionShift c).target from PartialEquiv.trans_target _ _,
+    cylinderAxialReflectionShift_target,
     cylinderAxialReflectionShift_target]
   simp
 
