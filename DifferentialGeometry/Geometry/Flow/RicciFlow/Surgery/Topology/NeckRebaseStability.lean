@@ -101,9 +101,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [SigmaCompactSpace M]
 
-private local instance compactNormC1 : IsManifold I 1 M :=
-  IsManifold.of_le (n := ∞) (by decide)
-
 private theorem eventually_strict_weighted_error_norm_on_compact
     (g : ℝ → SmoothRiemannianMetric I M)
     (A B : ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2)
@@ -208,8 +205,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
-
-private local instance : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
 
 private theorem metric_time_tower_chart_contDiffOn_closed
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)

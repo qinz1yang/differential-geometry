@@ -37,9 +37,6 @@ variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-local instance instIsManifoldTerminalClosedSolution (W : TopologicalSpace.Opens G.terminalRegularOpen) : IsManifold ThreeModel 1 W :=
-  IsManifold.of_le (n := ∞) (by decide)
-
 theorem TerminalLimitMetric.extendedMetric_restrictOpen_jointContMDiffOn
     (L : G.TerminalLimitMetric) (W : TopologicalSpace.Opens G.terminalRegularOpen)
     {c : ℝ} (hac : a ≤ c) (hcs : c < s) :

@@ -20,14 +20,6 @@ universe u
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount}
   {first : Fin (H.eventCount + 1)} {hle : first ≤ i.castSucc}
 
-private local instance : IsManifold ThreeModel 1 (H.backwardSurvivorDomain first i.castSucc hle) :=
-  IsManifold.of_le (n := ∞) (by decide)
-private local instance : IsManifold ThreeModel 1 (H.backwardSurvivorTerminalFace first i hle) :=
-  IsManifold.of_le (n := ∞) (by decide)
-local instance (K : Set (H.event i).incoming.terminalRegularOpen) :
-    IsManifold ThreeModel 1 (H.backwardSurvivorFootprintInterior first i hle K) :=
-  IsManifold.of_le (n := ∞) (by decide)
-
 include hle in
 private theorem exists_closed_stage_of_mem_Icc
     {t : ℝ} (ht : t ∈ Icc (H.time first) (H.time i.succ)) :

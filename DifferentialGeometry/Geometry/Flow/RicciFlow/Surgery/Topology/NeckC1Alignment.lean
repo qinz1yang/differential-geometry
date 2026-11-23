@@ -25,21 +25,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private local instance instNeckCylinderManifoldOne : IsManifold NeckCylinderModel 1 NeckCylinder :=
-  IsManifold.of_le (n := ∞) (by decide)
-local instance NeckC1Alignment.instNeckBufferT2 (δ : ℝ) : T2Space (neckBuffer δ) := inferInstance
-private local instance instNeckModelCompleteSpace :
-    CompleteSpace (EuclideanSpace ℝ (Fin 2) × ℝ) := inferInstance
-private local instance instNeckThreeSpaceNormedSpace : NormedSpace ℝ ThreeSpace := inferInstance
-private local instance instNeckCylinderTangentTopologicalSpace (b : NeckCylinder) :
-    TopologicalSpace (TangentSpace NeckCylinderModel b) := inferInstance
-private local instance instNeckCylinderTangentModule (b : NeckCylinder) :
-    Module ℝ (TangentSpace NeckCylinderModel b) := inferInstance
-private local instance instNeckBufferTangentTopologicalSpace {δ : ℝ} (b : neckBuffer δ) :
-    TopologicalSpace (TangentSpace NeckCylinderModel b) := inferInstance
-private local instance instNeckBufferTangentModule {δ : ℝ} (b : neckBuffer δ) :
-    Module ℝ (TangentSpace NeckCylinderModel b) := inferInstance
-
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M]
 
