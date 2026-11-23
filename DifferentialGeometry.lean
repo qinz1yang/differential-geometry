@@ -4362,7 +4362,6 @@ public import DifferentialGeometry.Analysis.Sobolev.Interpolation.BoundaryRecove
 public import DifferentialGeometry.Analysis.Sobolev.Interpolation.ConvexAnnulus
 public import DifferentialGeometry.Analysis.Sobolev.Interpolation.Cylinder
 public import DifferentialGeometry.Analysis.Sobolev.Interpolation.MonotoneInterpolation
-public import DifferentialGeometry.Analysis.Sobolev.Interval.Anchor
 public import DifferentialGeometry.Analysis.Sobolev.Interval.ArcEnergy
 public import DifferentialGeometry.Analysis.Sobolev.Interval.Poincare
 public import DifferentialGeometry.Analysis.Sobolev.Interval.UniformConvergence
