@@ -8292,10 +8292,7 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrderIm
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrderManifold
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrderTangent
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulArc
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulBaseCover
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulBaseSheet
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulBaseSurface
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulBaseTube
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulBaseUnitNormal
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierBase
