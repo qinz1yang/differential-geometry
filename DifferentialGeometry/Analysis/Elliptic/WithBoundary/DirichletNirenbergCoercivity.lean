@@ -30,9 +30,6 @@ local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
 private local instance : MeasurableSpace M := borel _
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : MeasurableSpace EuStd :=
-  WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
-
 theorem dirichletWeakFormCompl_volumeDensity_nirenberg_lower_bound
     {q : SmoothRiemannianMetric I_hs M}
     (h : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
