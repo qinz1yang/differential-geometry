@@ -204,12 +204,4 @@ theorem ae_tendsto_second_central_difference_of_concave_sub_quadratic
   field_simp
   ring
 
-theorem locallyIntegrableOn_second_derivative_of_concave_sub_quadratic
-    {U : Set ℝ} (hU : IsOpen U) {f : ℝ → ℝ} {C : ℝ}
-    (hf : ConcaveOn ℝ U (fun x => f x - C * x ^ 2 / 2)) :
-    MeasureTheory.LocallyIntegrableOn
-      (fun x => deriv (fun y => derivWithin (fun z => f z - C * z ^ 2 / 2) (Ioi y) y) x + C) U := by
-  exact (hf.locallyIntegrableOn_deriv_rightDeriv hU).add
-    (MeasureTheory.locallyIntegrableOn_const C)
-
 end DifferentialGeometry.Analysis.Calculus
