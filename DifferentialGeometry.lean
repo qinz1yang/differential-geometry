@@ -2909,7 +2909,6 @@ public import DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.VariationalSol
 public import DifferentialGeometry.Analysis.ODE.Flow.ClosedInterval
 public import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
 public import DifferentialGeometry.Analysis.ODE.Flow.Complete
-public import DifferentialGeometry.Analysis.ODE.Flow.Confinement
 public import DifferentialGeometry.Analysis.ODE.Flow.CutoffInterval
 public import DifferentialGeometry.Analysis.ODE.Flow.Defs
 public import DifferentialGeometry.Analysis.ODE.Flow.ExitTime
@@ -3118,7 +3117,6 @@ public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.InverseFamily
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.InverseFamilySmooth
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.LevelInvariance
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.LevelTransport
-public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ManifoldOrbit.Existence
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ManifoldOrbit.Uniqueness
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Regularity.ChartFieldLipschitz
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Regularity.ChartLocalPicardRegular
