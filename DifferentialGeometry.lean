@@ -28468,8 +28468,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldCore
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldDiffeo
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldDomain
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldInjective
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldLocal
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldQuotientDiffeomorphism
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldTopology
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsGeometry
