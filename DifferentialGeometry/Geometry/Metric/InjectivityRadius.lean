@@ -146,26 +146,21 @@ private local instance capPseudo : PseudoEMetricSpace InjectivityRadius.E3 := ca
 private local instance capComplete : @CompleteSpace InjectivityRadius.E3 capSpace.toUniformSpace :=
   metric_complete.complete
 
-private theorem cap_enorm (p : InjectivityRadius.E3) (v : TangentSpace (𝓡 3) p) :
-    ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (metric.inner p v v)) := by
-  rw [← ofReal_norm, norm_eq_sqrt_real_inner]
-  rfl
-
 private theorem intrinsicGeodesic_radial_bound (p z : InjectivityRadius.E3) {t : ℝ}
     (ht : t ∈ Icc (-1 : ℝ) 1) :
-    |‖intrinsicGeodesic metric cap_enorm p (normalFrame metric p z) t‖ - ‖p‖| ≤ ‖z‖ := by
+    |‖intrinsicGeodesic metric (fun p v => by rw [← ofReal_norm, norm_eq_sqrt_real_inner]; rfl) p (normalFrame metric p z) t‖ - ‖p‖| ≤ ‖z‖ := by
   have hdist : riemannianEDistOf metric p
-      (intrinsicGeodesic metric cap_enorm p (normalFrame metric p z) t) ≤
+      (intrinsicGeodesic metric (fun p v => by rw [← ofReal_norm, norm_eq_sqrt_real_inner]; rfl) p (normalFrame metric p z) t) ≤
       ENNReal.ofReal ‖z‖ := by
     by_cases ht0 : 0 ≤ t
-    · have h := intrinsicGeodesic_riemannianEDist_le metric cap_enorm p
+    · have h := intrinsicGeodesic_riemannianEDist_le metric (fun p v => by rw [← ofReal_norm, norm_eq_sqrt_real_inner]; rfl) p
         (normalFrame metric p z) ht0
-      rw [intrinsicGeodesic_zero metric cap_enorm p (normalFrame metric p z),
+      rw [intrinsicGeodesic_zero metric (fun p v => by rw [← ofReal_norm, norm_eq_sqrt_real_inner]; rfl) p (normalFrame metric p z),
         normalFrame_sqrt metric p z, sub_zero] at h
       exact h.trans (ENNReal.ofReal_le_ofReal (mul_le_of_le_one_right (norm_nonneg z) ht.2))
-    · have h := intrinsicGeodesic_riemannianEDist_le metric cap_enorm p
+    · have h := intrinsicGeodesic_riemannianEDist_le metric (fun p v => by rw [← ofReal_norm, norm_eq_sqrt_real_inner]; rfl) p
         (normalFrame metric p z) (le_of_lt (lt_of_not_ge ht0))
-      rw [intrinsicGeodesic_zero metric cap_enorm p (normalFrame metric p z),
+      rw [intrinsicGeodesic_zero metric (fun p v => by rw [← ofReal_norm, norm_eq_sqrt_real_inner]; rfl) p (normalFrame metric p z),
         normalFrame_sqrt metric p z, zero_sub] at h
       rw [riemannianEDist_comm] at h
       exact h.trans (ENNReal.ofReal_le_ofReal
@@ -194,12 +189,12 @@ theorem exists_pos_le_intrinsicInjectivityRadius :
     have href : ‖radialTranslationDiffeomorph s p‖ = transitionEnd + 2 :=
       endTranslationDiffeomorph_norm_to_fixed_radius hpend
     have hrefInj : ENNReal.ofReal ι <
-        intrinsicInjRadius metric cap_enorm (radialTranslationDiffeomorph s p) :=
+        intrinsicInjRadius metric (fun p v => by rw [← ofReal_norm, norm_eq_sqrt_real_inner]; rfl) (radialTranslationDiffeomorph s p) :=
       ((ENNReal.ofReal_lt_ofReal_iff hσ).mpr hισ).trans_le (hbound _ href.le)
-    change ENNReal.ofReal ι ≤ intrinsicInjRadius metric cap_enorm p
+    change ENNReal.ofReal ι ≤ intrinsicInjRadius metric (fun p v => by rw [← ofReal_norm, norm_eq_sqrt_real_inner]; rfl) p
     have hbridge (q : InjectivityRadius.E3) :
         intrinsicInjectivityRadiusOf metric metric_complete q =
-          intrinsicInjRadius metric cap_enorm q := by
+          intrinsicInjRadius metric (fun p v => by rw [← ofReal_norm, norm_eq_sqrt_real_inner]; rfl) q := by
       rw [intrinsicInjectivityRadiusOf_model_eq]
       rfl
     have hρ' : ENNReal.ofReal ι <
@@ -210,21 +205,21 @@ theorem exists_pos_le_intrinsicInjectivityRadius :
         MapsTo (fun t : ℝ => expMap metric p (t • normalFrame metric p z))
           (Icc (-1 : ℝ) 1) (endTranslationDomain s) := by
       intro z hz t ht
-      have hmem : intrinsicGeodesic metric cap_enorm p (normalFrame metric p z) t ∈
+      have hmem : intrinsicGeodesic metric (fun p v => by rw [← ofReal_norm, norm_eq_sqrt_real_inner]; rfl) p (normalFrame metric p z) t ∈
           endTranslationDomain s := by
         have hrad := intrinsicGeodesic_radial_bound p z ht
         have hlower := (abs_le.mp hrad).1
-        change transitionEnd < ‖intrinsicGeodesic metric cap_enorm p (normalFrame metric p z) t‖ ∧
-          transitionEnd < ‖intrinsicGeodesic metric cap_enorm p (normalFrame metric p z) t‖ + s
+        change transitionEnd < ‖intrinsicGeodesic metric (fun p v => by rw [← ofReal_norm, norm_eq_sqrt_real_inner]; rfl) p (normalFrame metric p z) t‖ ∧
+          transitionEnd < ‖intrinsicGeodesic metric (fun p v => by rw [← ofReal_norm, norm_eq_sqrt_real_inner]; rfl) p (normalFrame metric p z) t‖ + s
         constructor
         · linarith [lt_of_not_ge hp]
         · dsimp only [s]
           linarith
       have hEq : expMap metric p (t • normalFrame metric p z) =
-          intrinsicGeodesic metric cap_enorm p (normalFrame metric p z) t := by
-        rw [expMap_eq_expMapIntrinsic metric cap_enorm p]
-        rw [expMapIntrinsic_def metric cap_enorm p,
-          intrinsicGeodesic_smul metric cap_enorm p (normalFrame metric p z) t]
+          intrinsicGeodesic metric (fun p v => by rw [← ofReal_norm, norm_eq_sqrt_real_inner]; rfl) p (normalFrame metric p z) t := by
+        rw [expMap_eq_expMapIntrinsic metric (fun p v => by rw [← ofReal_norm, norm_eq_sqrt_real_inner]; rfl) p]
+        rw [expMapIntrinsic_def metric (fun p v => by rw [← ofReal_norm, norm_eq_sqrt_real_inner]; rfl) p,
+          intrinsicGeodesic_smul metric (fun p v => by rw [← ofReal_norm, norm_eq_sqrt_real_inner]; rfl) p (normalFrame metric p z) t]
       dsimp only
       rw [hEq]
       exact hmem
