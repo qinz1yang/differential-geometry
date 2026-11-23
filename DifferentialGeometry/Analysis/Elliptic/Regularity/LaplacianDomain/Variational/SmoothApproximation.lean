@@ -102,8 +102,7 @@ private lemma chartPullback_pouScalar_eq_chartPushed
 private theorem smooth_principal_identity
     {g : SmoothRiemannianMetric I M} (α : M) (v : SmoothScalar g)
     {ψ : EuclN → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
-    (hψ_cs : HasCompactSupport ψ)
-    (_hψ_support : tsupport ψ ⊆ chartTargetEuclid (I := I) (M := M) α) :
+    (hψ_cs : HasCompactSupport ψ) :
     ∫ y in chartTargetEuclid (I := I) (M := M) α,
       (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
         weightedInvGramOnEuclid (I := I) g α i j y *
@@ -470,7 +469,7 @@ private theorem smooth_variational_identity
       ∂(volume : Measure EuclN) := by
   classical
   have h_principal :=
-    smooth_principal_identity (I := I) (M := M) α v hψ hψ_cs hψ_support
+    smooth_principal_identity (I := I) (M := M) α v hψ hψ_cs
   set f_pou : M → ℝ := (pouScalar (I := I) (M := M) α v).toFun with hf_pou_def
   set H : M → ℝ := f_pou -
       ΔG (I := I) g ⟨(pouScalar (I := I) (M := M) α v).toFun,
