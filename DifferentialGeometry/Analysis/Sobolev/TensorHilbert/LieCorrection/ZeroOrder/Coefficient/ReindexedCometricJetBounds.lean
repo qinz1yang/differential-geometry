@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.Coefficient.Decomposition
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckVectorField.RadiusFreeJetBounds
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Basic
 
 @[expose] public section
 

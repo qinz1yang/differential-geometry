@@ -22,6 +22,7 @@ public import DifferentialGeometry.Geometry.Metric.Family.Basic
 public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.Evolution
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.BlockInterface
 
 @[expose] public section
 

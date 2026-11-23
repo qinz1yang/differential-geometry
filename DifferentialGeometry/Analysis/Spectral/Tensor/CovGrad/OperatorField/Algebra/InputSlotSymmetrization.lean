@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.OperatorField.NormalForm
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.JetProduct
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Algebra.InputSlotSymmetrization.Defs
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Basic
 
 @[expose] public section
 

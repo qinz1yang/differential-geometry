@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.PartitionOfUnity
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.ChartInvariance
+public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 
 @[expose] public section
 

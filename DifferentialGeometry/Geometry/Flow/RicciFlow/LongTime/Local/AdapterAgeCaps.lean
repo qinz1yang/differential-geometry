@@ -28,6 +28,7 @@ import all Mathlib.Tactic.Ring.Basic
 import all Mathlib.Tactic.Ring.Common
 import all Mathlib.Topology.Algebra.Monoid.Defs
 import all Mathlib.Topology.Algebra.Ring.Real
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 
 @[expose] public section
 

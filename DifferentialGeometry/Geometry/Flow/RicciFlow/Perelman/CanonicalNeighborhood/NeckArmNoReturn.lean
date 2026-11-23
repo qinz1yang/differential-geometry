@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Neck.CylinderBallCapture
 public import DifferentialGeometry.Geometry.Neck.NeckArmNoReturn
 public import DifferentialGeometry.Geometry.Metric.Collar.TransverseShortcuts
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness.Basic
 
 @[expose] public section
 

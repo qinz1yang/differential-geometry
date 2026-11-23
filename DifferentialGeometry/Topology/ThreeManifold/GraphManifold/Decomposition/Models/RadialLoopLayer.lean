@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialCircleRows
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialEdgeBundle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialEmptyHandleLayers
+public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Stratification
 
 @[expose] public section
 

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Deformation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Flow
 
 @[expose] public section
 

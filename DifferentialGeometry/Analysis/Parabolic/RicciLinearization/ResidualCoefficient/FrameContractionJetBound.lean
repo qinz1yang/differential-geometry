@@ -5,6 +5,7 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.R
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Naturality
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.MovingPairTrace.Defs
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.JetProduct
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Basic
 
 @[expose] public section
 

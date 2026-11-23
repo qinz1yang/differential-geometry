@@ -24,6 +24,7 @@ public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Identities
 public import DifferentialGeometry.Geometry.Metric.Family.TimeComposition
 public import Mathlib.Analysis.Calculus.Deriv.Support
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import DifferentialGeometry.Geometry.Metric.RadialCurvature
 
 @[expose] public section
 

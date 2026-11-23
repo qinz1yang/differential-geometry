@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.CovariantDerivativeTerm
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Basic
 
 @[expose] public section
 

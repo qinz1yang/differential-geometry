@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.OperatorField.Defs
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.UnitModel
 public import DifferentialGeometry.Geometry.TensorField.Mixed.Field
+public import DifferentialGeometry.Geometry.Coordinates.Frame.Coordinate
 
 @[expose] public section
 

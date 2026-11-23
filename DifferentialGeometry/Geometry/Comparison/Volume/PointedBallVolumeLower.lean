@@ -50,6 +50,7 @@ import all Mathlib.Topology.Instances.Rat
 import all Mathlib.Topology.Neighborhoods
 import all Mathlib.Topology.Order.OrderClosed
 import all Mathlib.Topology.Order.Real
+public import DifferentialGeometry.Geometry.Metric.DirectLimit.Defs
 
 @[expose] public section
 

@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PointedInverseComparison
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.SourceCapture
+public import DifferentialGeometry.Geometry.Metric.RadialCurvature
 @[expose] public section
 
 set_option autoImplicit false

@@ -6,6 +6,7 @@ public import DifferentialGeometry.Topology.Homotopy.LoopModel
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSplitting
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SplitSurfaceKappaSolution
+public import DifferentialGeometry.Topology.FundamentalGroup.Sphere
 
 @[expose] public section
 

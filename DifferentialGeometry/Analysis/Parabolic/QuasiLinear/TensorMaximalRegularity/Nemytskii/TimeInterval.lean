@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Topology.Order.ProjIcc
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nemytskii.TimeDependent
+public import DifferentialGeometry.Geometry.Coordinates.Frame.Coordinate
 
 @[expose] public section
 

@@ -53,6 +53,7 @@ import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import all Mathlib.Topology.Neighborhoods
 import all Mathlib.Topology.Order.DenselyOrdered
 import all Mathlib.Topology.Order.OrderClosed
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.FlowLimit
 
 @[expose] public section
 

@@ -3,6 +3,7 @@ module
 public import Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDual
 public import DifferentialGeometry.Analysis.Sobolev.Chart.TimeH1Pullback
+public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Basic
 
 @[expose] public section
 

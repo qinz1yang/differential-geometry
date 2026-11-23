@@ -11,6 +11,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.PartialPullbackCo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckRegionBoundary
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ParabolicComparisonStability
 public import DifferentialGeometry.Geometry.Comparison.ScalarComparison
+public import DifferentialGeometry.Geometry.Metric.RadialCurvature
 
 @[expose] public section
 

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Covariant
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Expansion
 public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 
 @[expose] public section
 

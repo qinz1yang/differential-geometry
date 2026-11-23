@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Co
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.DomainEmbedding
 public import DifferentialGeometry.Geometry.Metric.Construction.Immersion
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.FixedDomain
+public import DifferentialGeometry.Geometry.Metric.DirectLimit.Defs
 
 @[expose] public section
 

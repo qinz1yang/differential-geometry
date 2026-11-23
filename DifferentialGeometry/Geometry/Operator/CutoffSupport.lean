@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
+public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 
 @[expose] public section
 

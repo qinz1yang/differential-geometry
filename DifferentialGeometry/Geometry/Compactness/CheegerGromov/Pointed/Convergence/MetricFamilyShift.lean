@@ -15,6 +15,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.TimeLipschitz
 public import DifferentialGeometry.Topology.SigmaCompactOpen
 public import DifferentialGeometry.Topology.ThreeManifold.CapCore
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Geometry.Metric.DirectLimit.Defs
 
 @[expose] public section
 

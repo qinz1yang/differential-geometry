@@ -11,6 +11,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Family.Defs
 public import DifferentialGeometry.Analysis.Integration.Measure.Jacobian.Derivative
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Metric.InverseGram
 public import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
+public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Basic
 
 public section
 

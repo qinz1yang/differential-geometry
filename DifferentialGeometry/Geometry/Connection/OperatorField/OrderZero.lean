@@ -11,6 +11,7 @@ public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
 public import DifferentialGeometry.Geometry.Connection.OperatorField.Defs
+public import DifferentialGeometry.Geometry.Coordinates.Frame.Coordinate
 
 @[expose] public section
 

@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoe
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.SymmetrizedSlotInsertion
 public import DifferentialGeometry.Geometry.Operator.SymmetricEndomorphism.TensorRaise
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.TameLipschitz.ConnectionLaplacianJetBounds
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Basic
 
 @[expose] public section
 

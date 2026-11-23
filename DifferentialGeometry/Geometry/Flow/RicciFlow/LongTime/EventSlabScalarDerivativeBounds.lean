@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitCapWindowExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceScalarReciprocal
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalSlabEstimates
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StaySequenceFirstExit
 
 @[expose] public section
 

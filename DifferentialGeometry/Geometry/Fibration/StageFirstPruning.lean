@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageSmallMarkers
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.Fixed
 public import DifferentialGeometry.Analysis.Calculus.SecondDerivativeComposition
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
+public import DifferentialGeometry.Geometry.Fibration.FirstGraphModel
 
 @[expose] public section
 

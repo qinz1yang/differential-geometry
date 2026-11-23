@@ -8,6 +8,8 @@ public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Connecte
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
 public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 public import DifferentialGeometry.Topology.Filter.AtTop
+public import DifferentialGeometry.Geometry.Metric.Convergence.CrossModelDistanceTransfer
+public import DifferentialGeometry.Geometry.Neck.CompactDomainTransport
 
 @[expose] public section
 

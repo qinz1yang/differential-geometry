@@ -22,6 +22,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Co
 public import DifferentialGeometry.Geometry.Metric.Measure.PartialDiffeomorph
 public import DifferentialGeometry.Geometry.Metric.Gluing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.StandardHarnackLimit
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 
 @[expose] public section
 section x_descaf_design_111_02

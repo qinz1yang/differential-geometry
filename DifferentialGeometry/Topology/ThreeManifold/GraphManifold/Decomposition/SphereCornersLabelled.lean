@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCornersJunction
+public import DifferentialGeometry.Geometry.Fibration.CircleSlimEdgeMarkerBounds
 
 @[expose] public section
 

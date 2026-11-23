@@ -22,6 +22,8 @@ import all Mathlib.Tactic.NormNum.Inv
 import all Mathlib.Tactic.NormNum.Result
 import all Mathlib.Tactic.Ring.Basic
 import all Mathlib.Tactic.Ring.Common
+public import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormBounds
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.FibreBounds
 
 @[expose] public section
 

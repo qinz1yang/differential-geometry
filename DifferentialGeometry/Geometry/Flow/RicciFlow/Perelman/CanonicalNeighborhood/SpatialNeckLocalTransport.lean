@@ -10,6 +10,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.PartialPullbackCo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StaticMetricApproximation
 public import DifferentialGeometry.Geometry.Metric.Convergence.StaticRescalingComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessComparisonConstruction
+public import DifferentialGeometry.Geometry.Metric.RadialCurvature
 
 @[expose] public section
 

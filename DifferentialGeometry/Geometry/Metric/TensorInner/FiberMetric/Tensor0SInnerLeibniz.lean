@@ -4,6 +4,8 @@ public import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Coor
 public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.Tensor0S
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricDeriv
 public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+public import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
+public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 
 @[expose] public section
 

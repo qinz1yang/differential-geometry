@@ -8,6 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.MetricComparisonT
 public import DifferentialGeometry.Geometry.Metric.Convergence.PartialPullbackComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ParabolicComparisonStability
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessTimeRegularity
+public import DifferentialGeometry.Geometry.Metric.RadialCurvature
 
 @[expose] public section
 

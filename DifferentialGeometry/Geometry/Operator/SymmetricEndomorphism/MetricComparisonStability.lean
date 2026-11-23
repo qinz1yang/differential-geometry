@@ -5,6 +5,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.OperatorFieldCompositionSobolevBounds
 public import DifferentialGeometry.Analysis.FunctionalAnalysis.TensorField.SymmetricPerturbationBound
 public import DifferentialGeometry.Geometry.Operator.SymmetricEndomorphism.TensorRaise
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Basic
 
 @[expose] public section
 

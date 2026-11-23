@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientCylinderBranch
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderScalarNormalization
 public import DifferentialGeometry.Geometry.Metric.Cylinder.CylinderAxialNormalization
+public import DifferentialGeometry.Topology.FundamentalGroup.Sphere
 
 @[expose] public section
 

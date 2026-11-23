@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FootprintExi
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaFreshWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalScalarKernel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalTerminalScalarKernel
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 
 @[expose] public section
 

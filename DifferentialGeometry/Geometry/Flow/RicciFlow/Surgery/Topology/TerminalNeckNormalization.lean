@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Neck.SpatialNormalization
 public import DifferentialGeometry.Geometry.Neck.SpatialCylindricalChart
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.NormalizedPullback
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PinchingDatum
 
 @[expose] public section
 open DifferentialGeometry.Geometry.Neck

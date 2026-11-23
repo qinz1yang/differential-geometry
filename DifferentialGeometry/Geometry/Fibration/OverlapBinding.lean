@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Fibration.SlimConstantComparison
+public import DifferentialGeometry.Geometry.Fibration.EdgeConstantComparison
 
 @[expose] public section
 

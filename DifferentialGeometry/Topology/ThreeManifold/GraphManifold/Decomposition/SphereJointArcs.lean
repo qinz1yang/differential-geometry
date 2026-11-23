@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CircleBundle
 import all Mathlib.Geometry.Manifold.Immersion
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleBundle
+public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Stratification
 
 @[expose] public section
 

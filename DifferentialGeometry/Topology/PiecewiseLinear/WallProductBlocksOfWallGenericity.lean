@@ -8,6 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
 public import DifferentialGeometry.Topology.PiecewiseLinear.GluedCellGlobalInvariants
 public import DifferentialGeometry.Topology.PiecewiseLinear.TriangleCrossingBlock
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
 
 @[expose] public section
 

@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Closed
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCornersAdapted
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Landing
+public import DifferentialGeometry.Geometry.Fibration.BaseImages
+public import DifferentialGeometry.Geometry.Fibration.CircleSlimEdgeMarkerBounds
 
 @[expose] public section
 

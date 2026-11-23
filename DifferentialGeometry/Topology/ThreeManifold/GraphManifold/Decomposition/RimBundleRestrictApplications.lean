@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimBundleRestrict
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCornersAdapted
+public import DifferentialGeometry.Geometry.Fibration.CircleSlimEdgeMarkerBounds
 
 @[expose] public section
 

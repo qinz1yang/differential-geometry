@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletFormCompletion
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.FormCompletion
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.Energy
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.Galerkin
 
 @[expose] public section
 

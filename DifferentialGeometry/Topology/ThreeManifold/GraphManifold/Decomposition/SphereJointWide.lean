@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCornersAdapted
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HandleEndRim
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereJointLinks
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRimSurjective
 
 @[expose] public section
 

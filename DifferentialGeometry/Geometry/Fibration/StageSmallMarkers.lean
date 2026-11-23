@@ -3,6 +3,9 @@ module
 public import DifferentialGeometry.Geometry.Fibration.SegmentLocalization
 public import DifferentialGeometry.Geometry.Fibration.StageTargets
 public import DifferentialGeometry.Geometry.Metric.BlockMap
+public import DifferentialGeometry.Geometry.Fibration.EdgeGraphModel
+public import DifferentialGeometry.Geometry.Fibration.SlimGraphModel
+public import DifferentialGeometry.Geometry.Fibration.SlimRawAlignment
 
 @[expose] public section
 

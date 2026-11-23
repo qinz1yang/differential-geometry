@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.MetricDistanceTransfer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry.Defs
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.BasisPoints
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness.Basic
 
 @[expose] public section
 

@@ -4,6 +4,7 @@ public import Mathlib.Topology.MetricSpace.Bounded
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckScaleStability
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedParabolicComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedShiTerminal
+public import DifferentialGeometry.Geometry.Metric.RadialCurvature
 
 @[expose] public section
 

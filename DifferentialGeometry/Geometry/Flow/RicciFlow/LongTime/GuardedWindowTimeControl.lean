@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowSeed
 public import DifferentialGeometry.Analysis.Integration.ENNRealBounds
 public import DifferentialGeometry.Analysis.Estimates.ENNReal
 public import DifferentialGeometry.Analysis.Estimates.ScaleArithmetic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalSlabEstimates
 
 @[expose] public section
 

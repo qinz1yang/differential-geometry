@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 public import DifferentialGeometry.Analysis.Parabolic.QuotientEvolution
 public import DifferentialGeometry.Geometry.Metric.Family.Curvature
+public import DifferentialGeometry.Analysis.Parabolic.TraceFreeEvolution
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.HeatEquation
 
 @[expose] public section
 

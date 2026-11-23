@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGraphPresentationRows
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsLanding
+public import DifferentialGeometry.Geometry.Fibration.CircleSlimEdgeMarkerBounds
 
 @[expose] public section
 

@@ -5,6 +5,7 @@ public import Mathlib.Topology.MetricSpace.Bounded
 public import DifferentialGeometry.Geometry.Neck.SpatialImageRadius
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckLocalTransport
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Geometry.Metric.RadialCurvature
 
 @[expose] public section
 

@@ -22,6 +22,7 @@ public import DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalQuot
 public import DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotientSmoothModels
 public import DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 
 @[expose] public section
 

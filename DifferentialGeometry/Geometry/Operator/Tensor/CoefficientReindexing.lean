@@ -5,6 +5,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.UnitModel
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 public import Mathlib.RingTheory.Flat.TorsionFree
 public import Mathlib.RingTheory.SimpleRing.Principal
+public import DifferentialGeometry.Geometry.Coordinates.Frame.Coordinate
 
 @[expose] public section
 

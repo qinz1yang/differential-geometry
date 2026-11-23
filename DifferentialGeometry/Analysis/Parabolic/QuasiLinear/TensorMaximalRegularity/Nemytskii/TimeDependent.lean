@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nemytskii.Local.Defs
+public import DifferentialGeometry.Geometry.Coordinates.Frame.Coordinate
 
 @[expose] public section
 

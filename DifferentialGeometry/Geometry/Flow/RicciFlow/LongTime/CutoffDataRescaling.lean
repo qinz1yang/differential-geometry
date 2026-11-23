@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicRescaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PinchingRescale
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.AdapterAgeObject
 
 @[expose] public section
 

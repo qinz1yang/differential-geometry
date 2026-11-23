@@ -8,6 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.Cylinder.CylinderAxialNormali
 public import DifferentialGeometry.Geometry.Metric.Pullback.LocalComposition
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 public import DifferentialGeometry.Topology.ProjectiveSpace.SphereHalfTurnFrame
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness.Basic
 
 @[expose] public section
 

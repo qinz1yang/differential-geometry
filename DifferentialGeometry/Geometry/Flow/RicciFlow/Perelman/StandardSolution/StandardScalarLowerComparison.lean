@@ -25,6 +25,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Defs
 public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
 public import DifferentialGeometry.Geometry.Neck.StandardCapMetric
 public import DifferentialGeometry.Topology.Manifold.OpenSubtype
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardAction
 
 public section
 

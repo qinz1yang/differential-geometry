@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.Realization
 public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.Basic
 public import DifferentialGeometry.Geometry.Curvature.Algebraic.Form
+public import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
+public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 
 @[expose] public section
 

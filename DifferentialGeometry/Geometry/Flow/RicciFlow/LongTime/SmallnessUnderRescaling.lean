@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffDataRescaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeparationAtTime
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.AdapterAgeObject
 
 @[expose] public section
 

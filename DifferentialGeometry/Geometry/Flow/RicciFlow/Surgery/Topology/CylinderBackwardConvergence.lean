@@ -68,6 +68,8 @@ import all Mathlib.RingTheory.Flat.TorsionFree
 import all Mathlib.RingTheory.SimpleRing.Basic
 import all Mathlib.RingTheory.SimpleRing.Principal
 import all Mathlib.RingTheory.TotallySplit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.FlowLimit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PinchingDatum
 
 @[expose] public section
 

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedSpatialNeckTransfer
+public import DifferentialGeometry.Geometry.Metric.RadialCurvature
 
 @[expose] public section
 

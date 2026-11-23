@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Neck.ScalarSeparation
 public import DifferentialGeometry.Geometry.Neck.SpatialFixedRecentering
 public import DifferentialGeometry.Geometry.Neck.SpatialTolerance
+public import DifferentialGeometry.Geometry.Metric.RadialCurvature
 
 @[expose] public section
 

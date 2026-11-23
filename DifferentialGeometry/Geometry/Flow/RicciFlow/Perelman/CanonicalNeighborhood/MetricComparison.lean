@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.UniformJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapComparisonTransport
 public import DifferentialGeometry.Geometry.Metric.Convergence.ComparisonRestriction
+public import DifferentialGeometry.Geometry.Metric.RadialCurvature
 
 @[expose] public section
 

@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Metric.Construction.TensorOpenExtension
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Locality
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.OpenTensorJets
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness.Basic
 
 @[expose] public section
 

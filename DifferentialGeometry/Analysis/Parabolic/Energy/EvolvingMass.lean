@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Integration.Measure.Family.Basic
 public import DifferentialGeometry.Analysis.Integration.Measure.Family.Continuity
 public import DifferentialGeometry.Analysis.Integration.Measure.MovingLevelSet
+public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Basic
 
 @[expose] public section
 

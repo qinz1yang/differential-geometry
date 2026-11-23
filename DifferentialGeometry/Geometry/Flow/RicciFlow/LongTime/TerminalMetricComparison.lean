@@ -7,6 +7,7 @@ public import DifferentialGeometry.Topology.Manifold.CurveTransversality
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingScalar
 public import DifferentialGeometry.Topology.Filter.AtTop
 public import DifferentialGeometry.Geometry.Metric.Convergence.TerminalComparison
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 
 @[expose] public section
 

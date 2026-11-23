@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.LocalFrameRegularity
 public import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Inverse
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
+public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 
 @[expose] public section
 

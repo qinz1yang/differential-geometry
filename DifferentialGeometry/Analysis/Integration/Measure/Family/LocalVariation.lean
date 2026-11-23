@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 public import DifferentialGeometry.Analysis.Integration.Measure.Family.Basic
+public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Basic
 
 @[expose] public section
 

@@ -18,6 +18,8 @@ import all Mathlib.Tactic.NormNum.Basic
 import all Mathlib.Tactic.NormNum.Ineq
 import all Mathlib.Tactic.NormNum.Inv
 import all Mathlib.Tactic.NormNum.Result
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRimSurjective
+public import DifferentialGeometry.Geometry.Fibration.CircleSlimEdgeMarkerBounds
 
 @[expose] public section
 

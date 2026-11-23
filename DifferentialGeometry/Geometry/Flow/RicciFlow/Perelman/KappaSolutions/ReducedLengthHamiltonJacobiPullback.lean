@@ -3,6 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedLengthHamiltonJacobi
 public import DifferentialGeometry.Geometry.Operator.Gradient.PullbackAt
+public import DifferentialGeometry.Geometry.Operator.NormGradSqScaling
 
 @[expose] public section
 

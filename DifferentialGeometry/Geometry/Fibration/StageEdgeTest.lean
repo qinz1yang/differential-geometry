@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Fibration.EdgeCloudCoverageApplications
 public import DifferentialGeometry.Geometry.Fibration.StageTargets
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.Rank
+public import DifferentialGeometry.Geometry.Fibration.AdjustmentChoice
 
 @[expose] public section
 

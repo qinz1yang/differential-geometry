@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabMetricTransfer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PrefixScalarLowerBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapCeilingLastSlab
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalSlabEstimates
 
 @[expose] public section
 

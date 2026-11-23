@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Towe
 public import DifferentialGeometry.Geometry.Bundle.TangentSpace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.AbsoluteContinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryParabolicBall
+public import DifferentialGeometry.Geometry.Metric.Conformal.Basic
 
 @[expose] public section
 

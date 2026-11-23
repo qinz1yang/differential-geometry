@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.G
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.PreparedFamily
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.RampAngleWindows
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.RampAreaEvolution
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Flow
 
 @[expose] public section
 

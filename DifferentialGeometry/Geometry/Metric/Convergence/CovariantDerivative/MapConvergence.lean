@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
 public import DifferentialGeometry.Geometry.Connection.Coordinates.IteratedComponents
+public import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
 
 @[expose] public section
 

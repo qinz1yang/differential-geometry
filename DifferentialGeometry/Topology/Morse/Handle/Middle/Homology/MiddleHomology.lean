@@ -15,6 +15,7 @@ public import DifferentialGeometry.Topology.Homology.Local.LocalHomology
 public import DifferentialGeometry.Topology.Homology.Relative.HomotopyInvariance
 public import DifferentialGeometry.Topology.Morse.Attachment.ModelCell
 public import DifferentialGeometry.Analysis.LinearAlgebra.Determinant
+public import DifferentialGeometry.Topology.Homology.MayerVietoris.OpenRelative
 
 @[expose] public section
 

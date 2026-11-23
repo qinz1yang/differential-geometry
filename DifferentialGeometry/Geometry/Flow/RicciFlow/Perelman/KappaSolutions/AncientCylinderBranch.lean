@@ -13,6 +13,8 @@ public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Descent
 public import DifferentialGeometry.Topology.ProjectiveSpace.AntipodalCylinderOrientation
 public import DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotientSmoothModels
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Topology.FundamentalGroup.Sphere
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 
 @[expose] public section
 section x_descaf_design_111_15

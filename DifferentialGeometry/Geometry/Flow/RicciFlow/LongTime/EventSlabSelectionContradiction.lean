@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedKappaV
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnchorWindowSelection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceDichotomyReduction
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryPrefix
 
 @[expose] public section
 

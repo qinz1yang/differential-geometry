@@ -4,6 +4,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
 public import Mathlib.LinearAlgebra.Trace
 public import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Covariant
 public import DifferentialGeometry.Geometry.Connection.HomBundle.General
+public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Basic
 
 @[expose] public section
 

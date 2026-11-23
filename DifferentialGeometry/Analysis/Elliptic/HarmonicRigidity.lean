@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.Identities
 public import DifferentialGeometry.Geometry.Metric.Evaluation
+public import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
 
 @[expose] public section
 

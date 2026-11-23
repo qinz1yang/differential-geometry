@@ -5,6 +5,7 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckVectorF
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.InteriorProductJetBound
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.Splitting
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.RiemannInsertion
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Basic
 
 @[expose] public section
 

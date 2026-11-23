@@ -7,6 +7,8 @@ public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PartialPullback
 public import DifferentialGeometry.Topology.Filter.AtTop
+public import DifferentialGeometry.Geometry.Metric.Convergence.CrossModelDistanceTransfer
+public import DifferentialGeometry.Geometry.Neck.CompactDomainTransport
 
 @[expose] public section
 

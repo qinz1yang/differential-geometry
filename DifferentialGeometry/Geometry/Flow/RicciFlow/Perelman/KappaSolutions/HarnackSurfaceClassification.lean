@@ -38,6 +38,7 @@ import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Order.GroupWithZero.Basic
 import all Mathlib.Algebra.Order.ZeroLEOne
 import all Mathlib.Data.FunLike.Basic
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 
 @[expose] public section
 

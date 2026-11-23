@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Connection.Realization.SmoothSection
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.SlotPermutation
 public import DifferentialGeometry.Analysis.ODE.Gronwall.BinomialRecurrence
 public import DifferentialGeometry.Geometry.Connection.Coordinates.IteratedComponents
+public import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
 
 @[expose] public section
 

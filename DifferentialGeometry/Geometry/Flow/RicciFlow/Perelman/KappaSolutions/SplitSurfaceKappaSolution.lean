@@ -8,6 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.UniversalCover.Metric
 public import DifferentialGeometry.Topology.Covering.Basic
 public import DifferentialGeometry.Topology.Covering.SemilocallySimplyConnected
 public import DifferentialGeometry.Geometry.Comparison.Volume.ProductNoncollapse
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 
 @[expose] public section
 

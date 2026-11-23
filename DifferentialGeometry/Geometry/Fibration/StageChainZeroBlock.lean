@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Fibration.StageChain
 public import DifferentialGeometry.Geometry.Fibration.StagePlaneData
 public import DifferentialGeometry.Geometry.Fibration.ZeroBlockIsolation
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
 
 @[expose] public section
 

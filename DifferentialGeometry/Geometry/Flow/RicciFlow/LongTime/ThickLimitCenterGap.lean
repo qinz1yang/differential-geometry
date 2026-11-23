@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCe
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCenterEinstein
 public import DifferentialGeometry.Geometry.Metric.Convergence.UniformComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCenterGap.Defs
+public import DifferentialGeometry.Analysis.Heat.Smoothing.Scalar.HeatFlow
 
 @[expose] public section
 

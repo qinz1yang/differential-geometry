@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffThreshold
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecentProtection
+public import DifferentialGeometry.Analysis.Heat.Smoothing.Scalar.HeatFlow
 
 @[expose] public section
 section

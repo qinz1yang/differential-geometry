@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.ComparisonComposi
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessComparisonConstruction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessLocalTimeRegularity
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Pointwise
+public import DifferentialGeometry.Geometry.Metric.RadialCurvature
 
 @[expose] public section
 @[expose] public section

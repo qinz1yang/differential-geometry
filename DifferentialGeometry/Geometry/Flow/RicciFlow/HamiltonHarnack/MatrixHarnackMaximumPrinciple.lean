@@ -18,6 +18,8 @@ public import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperato
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Restriction
+public import DifferentialGeometry.Analysis.Calculus.AncientLimit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.BlockInterface
 
 @[expose] public section
 

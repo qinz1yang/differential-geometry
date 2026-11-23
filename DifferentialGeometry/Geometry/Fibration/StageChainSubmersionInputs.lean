@@ -5,6 +5,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinate
 public import DifferentialGeometry.Analysis.InnerProductSpace.Projection.Basic
 public import DifferentialGeometry.Geometry.Fibration.StageChainPlateau
 public import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentMapBounds
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
 
 @[expose] public section
 

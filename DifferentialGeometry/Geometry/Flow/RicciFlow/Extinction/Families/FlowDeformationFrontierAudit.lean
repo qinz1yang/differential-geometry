@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.FlowReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.RampFrontierData
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Flow
 
 @[expose] public section
 

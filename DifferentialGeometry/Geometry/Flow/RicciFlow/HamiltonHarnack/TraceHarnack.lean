@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.MatrixHarnackMaximumPrinciple
+public import DifferentialGeometry.Analysis.Spectral.TraceHarnackAlgebra
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.BlockInterface
 
 @[expose] public section
 

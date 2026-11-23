@@ -13,6 +13,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundatio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
 public import DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperator
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarZeroPropagation
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 
 @[expose] public section
 

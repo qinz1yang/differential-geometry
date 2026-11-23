@@ -11,6 +11,7 @@ import all Mathlib.Data.FunLike.Equiv
 import all Mathlib.Order.Notation
 import all Mathlib.Topology.Algebra.Module.LocallyConvex
 import all Mathlib.Topology.Algebra.Ring.Real
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 
 @[expose] public section
 

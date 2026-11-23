@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.MulLp
 public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 public import Mathlib.Analysis.Normed.Operator.Extend
+public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 
 @[expose] public section
 

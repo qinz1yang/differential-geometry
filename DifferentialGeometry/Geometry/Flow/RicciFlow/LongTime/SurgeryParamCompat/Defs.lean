@@ -5,6 +5,7 @@ public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Metric
 public import DifferentialGeometry.Geometry.Neck.StaticCap
 import all Mathlib.Data.Nat.Find
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
 
 @[expose] public section
 

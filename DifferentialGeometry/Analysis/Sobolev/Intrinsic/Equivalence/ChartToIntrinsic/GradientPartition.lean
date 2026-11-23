@@ -6,6 +6,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Chart.Localizati
 public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.Basic
 public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Defs
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
+public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 
 @[expose] public section
 

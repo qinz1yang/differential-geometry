@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Defs
 public import DifferentialGeometry.Geometry.Coordinates.Connection.Christoffel
 public import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Inverse
 public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 
 @[expose] public section
 

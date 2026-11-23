@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Fibration.SlimCloud
 public import DifferentialGeometry.Geometry.Fibration.StageTargets
+public import DifferentialGeometry.Geometry.Fibration.AdjustmentChoice
 
 @[expose] public section
 

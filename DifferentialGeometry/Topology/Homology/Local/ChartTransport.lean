@@ -3,6 +3,7 @@ module
 public import Mathlib.Data.Set.Operations
 public import Mathlib.Data.Set.Function
 public import DifferentialGeometry.Topology.Homology.Local.CompactEuclidean
+public import DifferentialGeometry.Topology.Homology.Relative.SingularExcision
 
 @[expose] public section
 
