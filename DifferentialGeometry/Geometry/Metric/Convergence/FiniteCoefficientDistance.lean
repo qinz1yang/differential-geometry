@@ -19,12 +19,6 @@ namespace DifferentialGeometry.Geometry.Metric
 section
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-private abbrev distanceLimitBilinearGroup : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-private abbrev distanceLimitBilinearSpace : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-attribute [local instance] distanceLimitBilinearGroup distanceLimitBilinearSpace
-
 private theorem relative_forms_of_norm_sub_le
     {B b : E →L[ℝ] E →L[ℝ] ℝ} {c η : ℝ}
     (hc : 0 < c) (hη : 0 ≤ η) (hη1 : η ≤ 1)
@@ -392,7 +386,6 @@ variable {ι E F H : Type*} {l : Filter ι} [l.NeBot]
   [TopologicalSpace H] {I : ModelWithCorners ℝ F H}
   {M : ι → Type*} [∀ i, MetricSpace (M i)] [∀ i, ChartedSpace H (M i)]
   [∀ i, IsManifold I ∞ (M i)]
-attribute [local instance] distanceLimitBilinearGroup distanceLimitBilinearSpace
 
 variable (R : ℝ)
 local notation "Ω" => (Opens.mk (Metric.ball (0 : E) R) Metric.isOpen_ball)

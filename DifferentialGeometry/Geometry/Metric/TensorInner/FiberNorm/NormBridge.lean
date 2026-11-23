@@ -26,26 +26,6 @@ private local instance
   (h.g.toCore b).toNormedAddCommGroupOfTopology
     (h.g.continuousAt b) (h.g.isVonNBounded b)
 
-private local instance tensorRSModelAdd_local (r s : ℕ) :
-    Add (Tensor0SBundle.TensorRSModel r s ℝ E) :=
-  ContinuousLinearMap.addCommGroup.toAddCommMonoid.toAddCommSemigroup.toAddCommMagma.toAdd
-
-private local instance tensorRSModelSub_local (r s : ℕ) :
-    Sub (Tensor0SBundle.TensorRSModel r s ℝ E) :=
-  ContinuousLinearMap.sub
-
-private local instance tensorRSModelNeg_local (r s : ℕ) :
-    Neg (Tensor0SBundle.TensorRSModel r s ℝ E) :=
-  ContinuousLinearMap.neg
-
-private local instance tensorRSModelZero_local (r s : ℕ) :
-    Zero (Tensor0SBundle.TensorRSModel r s ℝ E) :=
-  ContinuousLinearMap.zero
-
-private local instance tensorRSModelSMul_local (r s : ℕ) :
-    SMul ℝ (Tensor0SBundle.TensorRSModel r s ℝ E) :=
-  ContinuousLinearMap.mulAction.toSMul
-
 omit [CompleteSpace E] in
 theorem inner_self_eq_tensorInnerPointwise
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M) (T : TensorRSSpace r s I x) :
