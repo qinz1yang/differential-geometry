@@ -14144,7 +14144,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncatedSca
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncationBallInputs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncationBallMain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncationLevel
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncationLevelCollar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncationLevelDiam
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TubeConv
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TubeThread
