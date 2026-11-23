@@ -35,13 +35,6 @@ private theorem smooth_rightVelocity (A : ℝ) : ContDiff ℝ ∞ (rightVelocity
   (Real.smoothTransition.contDiff.comp (contDiff_id.sub contDiff_const)).mul
     smooth_radius_deriv
 
-private theorem rightVelocity_nonneg (A z : ℝ) : 0 ≤ rightVelocity A z :=
-  mul_nonneg (Real.smoothTransition.nonneg _) (radius_speed z).1.le
-
-private theorem rightVelocity_le_deriv (A z : ℝ) :
-    rightVelocity A z ≤ deriv conformalRadius z :=
-  mul_le_of_le_one_left (radius_speed z).1.le (Real.smoothTransition.le_one _)
-
 private theorem rightVelocity_zero {A z : ℝ} (hz : z ≤ joinHeight A - 1) :
     rightVelocity A z = 0 := by
   rw [rightVelocity, Real.smoothTransition.zero_of_nonpos (by linarith), zero_mul]
@@ -56,7 +49,8 @@ def rightMass (A : ℝ) : ℝ :=
 def leftMass (A : ℝ) : ℝ := conformalRadius (joinHeight A) - rightMass A
 
 private theorem rightMass_nonneg (A : ℝ) : 0 ≤ rightMass A :=
-  intervalIntegral.integral_nonneg_of_forall (by linarith) (rightVelocity_nonneg A)
+  intervalIntegral.integral_nonneg_of_forall (by linarith)
+    (fun z => mul_nonneg (Real.smoothTransition.nonneg _) (radius_speed z).1.le)
 
 private theorem rightMass_le (A : ℝ) :
     rightMass A ≤ conformalRadius (joinHeight A) - conformalRadius (joinHeight A - 1) := by
@@ -68,7 +62,9 @@ private theorem rightMass_le (A : ℝ) :
   exact (intervalIntegral.integral_mono_on (by linarith)
     ((smooth_rightVelocity A).continuous.intervalIntegrable (μ := volume) _ _)
     (smooth_radius_deriv.continuous.intervalIntegrable (μ := volume) _ _)
-    (fun z _ => rightVelocity_le_deriv A z)).trans_eq hftc
+    (fun z _ =>
+      mul_le_of_le_one_left (radius_speed z).1.le
+        (Real.smoothTransition.le_one _))).trans_eq hftc
 
 private theorem leftMass_bounds (A : ℝ) :
     0 < leftMass A ∧ leftMass A ≤ conformalRadius (joinHeight A) := by
@@ -83,10 +79,6 @@ def collapseTip (A : ℝ) : ℝ :=
 
 def leftVelocity (A z : ℝ) : ℝ :=
   Real.smoothTransition (1 - (z - collapseTip A - leftMass A / 2) / leftMass A)
-
-private theorem smooth_leftVelocity (A : ℝ) : ContDiff ℝ ∞ (leftVelocity A) :=
-  Real.smoothTransition.contDiff.comp
-    (contDiff_const.sub (((contDiff_id.sub contDiff_const).sub contDiff_const).div_const _))
 
 private theorem leftVelocity_bounds (A z : ℝ) :
     0 ≤ leftVelocity A z ∧ leftVelocity A z ≤ 1 :=
@@ -118,17 +110,22 @@ private theorem tip_lt_right_start (A : ℝ) : collapseTip A < joinHeight A - 1 
 def collapseVelocity (A z : ℝ) : ℝ := leftVelocity A z + rightVelocity A z
 
 private theorem smooth_collapseVelocity (A : ℝ) : ContDiff ℝ ∞ (collapseVelocity A) :=
-  (smooth_leftVelocity A).add (smooth_rightVelocity A)
+  ((Real.smoothTransition.contDiff.comp
+    (contDiff_const.sub (((contDiff_id.sub contDiff_const).sub contDiff_const).div_const _)) :
+      ContDiff ℝ ∞ (leftVelocity A))).add
+    (smooth_rightVelocity A)
 
 private theorem collapseVelocity_bounds (A z : ℝ) :
     0 ≤ collapseVelocity A z ∧ collapseVelocity A z ≤ 1 := by
-  refine ⟨add_nonneg (leftVelocity_bounds A z).1 (rightVelocity_nonneg A z), ?_⟩
+  refine ⟨add_nonneg (leftVelocity_bounds A z).1
+    (mul_nonneg (Real.smoothTransition.nonneg _) (radius_speed z).1.le), ?_⟩
   by_cases hz : z ≤ joinHeight A - 1
   · rw [collapseVelocity, rightVelocity_zero hz, add_zero]
     exact (leftVelocity_bounds A z).2
   · rw [collapseVelocity, leftVelocity_zero ((left_end_lt_right_start A).le.trans
       (not_le.mp hz).le), zero_add]
-    exact (rightVelocity_le_deriv A z).trans (radius_speed z).2
+    exact (mul_le_of_le_one_left (radius_speed z).1.le
+      (Real.smoothTransition.le_one _)).trans (radius_speed z).2
 
 private theorem collapseVelocity_initial {A z : ℝ}
     (hz : z ≤ collapseTip A + leftMass A / 2) : collapseVelocity A z = 1 := by
@@ -164,7 +161,10 @@ private theorem integral_leftVelocity_transition (A : ℝ) :
 
 private theorem integral_leftVelocity_to_join (A : ℝ) :
     (∫ z in (collapseTip A)..joinHeight A, leftVelocity A z) = leftMass A := by
-  have hi (a b : ℝ) := (smooth_leftVelocity A).continuous.intervalIntegrable (μ := volume) a b
+  have hleft : ContDiff ℝ ∞ (leftVelocity A) :=
+    Real.smoothTransition.contDiff.comp
+      (contDiff_const.sub (((contDiff_id.sub contDiff_const).sub contDiff_const).div_const _))
+  have hi (a b : ℝ) := hleft.continuous.intervalIntegrable (μ := volume) a b
   have hfirst : (∫ z in (collapseTip A)..(collapseTip A + leftMass A / 2),
       leftVelocity A z) = leftMass A / 2 := by
     calc
@@ -183,10 +183,10 @@ private theorem integral_leftVelocity_to_join (A : ℝ) :
         rw [uIcc_of_le (by linarith [left_end_lt_right_start A])] at hz
         exact leftVelocity_zero hz.1
       _ = 0 := by simp
-  have hsum := intervalIntegral.integral_add_adjacent_intervals
+  have hsum := intervalIntegral.integral_add_adjacent_intervals (f := leftVelocity A)
     (hi (collapseTip A) (collapseTip A + leftMass A / 2))
     (hi (collapseTip A + leftMass A / 2) (collapseTip A + 3 * leftMass A / 2))
-  have hsum' := intervalIntegral.integral_add_adjacent_intervals
+  have hsum' := intervalIntegral.integral_add_adjacent_intervals (f := leftVelocity A)
     (hi (collapseTip A) (collapseTip A + 3 * leftMass A / 2))
     (hi (collapseTip A + 3 * leftMass A / 2) (joinHeight A))
   rw [hfirst, integral_leftVelocity_transition] at hsum
@@ -214,8 +214,11 @@ private theorem integral_collapseVelocity_to_join (A : ℝ) :
       conformalRadius (joinHeight A) := by
   change (∫ z in (collapseTip A)..joinHeight A,
     leftVelocity A z + rightVelocity A z) = _
-  rw [intervalIntegral.integral_add
-    ((smooth_leftVelocity A).continuous.intervalIntegrable (μ := volume) _ _)
+  have hleft : ContDiff ℝ ∞ (leftVelocity A) :=
+    Real.smoothTransition.contDiff.comp
+      (contDiff_const.sub (((contDiff_id.sub contDiff_const).sub contDiff_const).div_const _))
+  rw [intervalIntegral.integral_add (f := leftVelocity A) (g := rightVelocity A)
+    (hleft.continuous.intervalIntegrable (μ := volume) _ _)
     ((smooth_rightVelocity A).continuous.intervalIntegrable (μ := volume) _ _),
     integral_leftVelocity_to_join, integral_rightVelocity_to_join]
   simp [leftMass]
