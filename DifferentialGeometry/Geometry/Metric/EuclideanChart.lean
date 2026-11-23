@@ -58,16 +58,11 @@ theorem metricEuclideanFrame_inner (g : SmoothRiemannianMetric I M) (p : M)
   simp only [mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
   simp only [PiLp.inner_apply, RCLike.inner_apply, conj_trivial]
 
-theorem metricEuclideanFrame_sqrt (g : SmoothRiemannianMetric I M) (p : M)
-    (v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :
-    Real.sqrt (g.inner p (metricEuclideanFrame g p v) (metricEuclideanFrame g p v)) = ‖v‖ := by
-  rw [metricEuclideanFrame_inner, real_inner_self_eq_norm_sq, Real.sqrt_sq (norm_nonneg v)]
-
 theorem metricEuclideanFrame_symm_norm (g : SmoothRiemannianMetric I M) (p : M)
     (v : TangentSpace I p) :
     ‖(metricEuclideanFrame g p).symm v‖ = Real.sqrt (g.inner p v v) := by
-  simpa only [ContinuousLinearEquiv.apply_symm_apply] using
-    (metricEuclideanFrame_sqrt g p ((metricEuclideanFrame g p).symm v)).symm
+  conv_rhs => rw [← ContinuousLinearEquiv.apply_symm_apply (metricEuclideanFrame g p) v]
+  rw [metricEuclideanFrame_inner, norm_eq_sqrt_real_inner]
 
 def metricChartEuclideanEquiv (g : SmoothRiemannianMetric I M) (p : M) :
     E ≃L[ℝ] EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) :=
@@ -156,7 +151,7 @@ theorem eventually_norm_fderiv_euclideanChartExpression_le
   have h3 := mul_le_mul_of_nonneg_left (hgback (metricEuclideanFrame g p v)) hK0
   have hlast : K * (K * Real.sqrt (g.inner p
       (metricEuclideanFrame g p v) (metricEuclideanFrame g p v))) = K ^ 2 * ‖v‖ := by
-    rw [metricEuclideanFrame_sqrt]
+    rw [metricEuclideanFrame_inner, real_inner_self_eq_norm_sq, Real.sqrt_sq (norm_nonneg v)]
     ring
   exact h1.trans (h2.trans (h3.trans_eq hlast))
 
