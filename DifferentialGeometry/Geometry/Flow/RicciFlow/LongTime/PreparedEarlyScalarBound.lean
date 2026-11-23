@@ -17,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-private theorem early_metric_points_transport_CXSP
+private theorem early_metric_points_transport
     {P Q : OrientedThreeStage.{u}} (hP : P = Q)
     {gP : P.Metric} {gQ : Q.Metric} (hg : HEq gP gQ)
     (p x : P.Carrier) :
@@ -29,7 +29,7 @@ private theorem early_metric_points_transport_CXSP
   cases eq_of_heq hg
   exact ⟨p, x, rfl, rfl, rfl⟩
 
-private theorem early_tower_slice_transport_CXSP
+private theorem early_tower_slice_transport
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     (T : ObservationTower P g) (n N : ℕ)
     (t : Icc (0 : ℝ) (T.history n).horizon) (htN : (t : ℝ) ≤ (N : ℝ))
@@ -62,7 +62,7 @@ private theorem early_tower_slice_transport_CXSP
       ((T.history N).stageMetric ((T.history N).activeStage tN) tN) :=
     ((T.history n).restrict_sliceMetric t uK).symm.trans
       ((R.sliceMetric_heq uK).trans ((T.history N).restrict_sliceMetric tN uL))
-  exact early_metric_points_transport_CXSP e hm p x
+  exact early_metric_points_transport e hm p x
 
 theorem exists_prepared_early_scalar_bound
     {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -103,7 +103,7 @@ theorem exists_prepared_early_scalar_bound
   let T := S.tower.toObservationTower
   let tN : Icc (0 : ℝ) V.horizon :=
     ⟨t, t.2.1, by change (t : ℝ) ≤ (N : ℝ); exact htN⟩
-  obtain ⟨pN, xN, hpN, hxN, hdN⟩ := early_tower_slice_transport_CXSP T n N t htN p x
+  obtain ⟨pN, xN, hpN, hxN, hdN⟩ := early_tower_slice_transport T n N t htN p x
   have hseedN : metricScalarAt
       (V.toHistory.stageMetric (V.toHistory.activeStage tN) tN) pN ≤ 3 * (r ^ 2)⁻¹ := by
     exact hpN.le.trans hseed

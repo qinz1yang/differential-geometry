@@ -86,7 +86,7 @@ theorem ball_castRescale_iff {t : Icc (0 : ℝ) H.toHistory.horizon}
   rw [riemannianEDistOf_comm g₀ x p] at hgen'
   exact hgen'
 
-private theorem radius_clock_rescale_CXSP {a t r c : ℝ} (hc : 0 < c) :
+private theorem radius_clock_rescale {a t r c : ℝ} (hc : 0 < c) :
     a / c = t / c - (r / Real.sqrt c) ^ 2 ↔ a = t - r ^ 2 := by
   rw [div_pow, Real.sq_sqrt hc.le, ← sub_div]
   exact div_left_inj' hc.ne'
@@ -104,7 +104,7 @@ theorem isParabolicallyRmControlledBall_rescale_iff
     have hat : a ≤ t := (div_le_div_iff_of_pos_right hc).mp
       (show (a : ℝ) / c ≤ (t : ℝ) / c from hat')
     have hclock : (a : ℝ) = (t : ℝ) - r ^ 2 :=
-      (radius_clock_rescale_CXSP hc).mp hclock'
+      (radius_clock_rescale hc).mp hclock'
     refine ⟨(div_pos_iff_of_pos_right (Real.sqrt_pos.mpr hc)).mp hr, a, hat, hclock, ?_⟩
     intro x hx
     obtain ⟨B, hB⟩ := htrace' (H.castRescale hc t x)
@@ -115,7 +115,7 @@ theorem isParabolicallyRmControlledBall_rescale_iff
     simpa only [hAB] using hB
   · rintro ⟨hr, a, hat, hclock, htrace⟩
     refine ⟨div_pos hr (Real.sqrt_pos.mpr hc), H.rescaleTime hc a,
-      H.rescaleTime_mono hc hat, (radius_clock_rescale_CXSP hc).mpr hclock, ?_⟩
+      H.rescaleTime_mono hc hat, (radius_clock_rescale hc).mpr hclock, ?_⟩
     intro x' hx'
     obtain ⟨x, rfl⟩ := H.castRescale_surjective hc t x'
     obtain ⟨A, hA⟩ := htrace x ((ball_castRescale_iff hc).mp hx')

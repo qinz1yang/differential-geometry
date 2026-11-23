@@ -27,7 +27,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-private theorem stage_segment_of_finite_edist_CXSP
+private theorem stage_segment_of_finite_edist
     (P : OrientedThreeStage.{u}) (g : P.Metric) (x y : P.Carrier)
     (hfinite : riemannianEDistOf g x y ≠ ⊤) :
     let ell := (riemannianEDistOf g x y).toReal
@@ -154,7 +154,7 @@ theorem exists_stage_escape_scalar_ray
   have hell : ∀ n, 0 ≤ ell n := fun _ => ENNReal.toReal_nonneg
   have helllim : Tendsto ell atTop (𝓝 rho) := hdist
   choose γ hstart hend hsmooth hmin using fun n =>
-    stage_segment_of_finite_edist_CXSP (stage (σ n))
+    stage_segment_of_finite_edist (stage (σ n))
       (X.obj (σ n)).metric (anchor (σ n)) (z n) (hfinite n)
   have hsegment : ∀ᶠ n in atTop, ∀ v ∈ Icc (0 : ℝ) (ell n),
       γ n v ∈ riemannianBallOf (metric (σ n)) (p (σ n)) (Awork * r (σ n)) := by

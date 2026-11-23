@@ -17,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-private theorem native_threshold_le_seed_CXSP {q : CutoffParameters}
+private theorem native_threshold_le_seed {q : CutoffParameters}
     (hanti : AntitoneOn q.neckRadius (Ici 0)) {T v r : ℝ}
     (hv0 : 0 ≤ v) (hvT : v ≤ T) (hr : 0 < r) (hradius : r ≤ q.neckRadius T) :
     (q.neckRadius v ^ 2)⁻¹ ≤ (r ^ 2)⁻¹ := by
@@ -39,7 +39,7 @@ theorem hasSpatialCanonicalTimeControl_of_seed_scalar_lower_bound {P : OrientedT
     (F.tower.history n).toHistory.HasSpatialCanonicalTimeControl ε C1 C2 Ctime v z := by
   have hq : (r ^ 2)⁻¹ < H₀ / 2 * (r ^ 2)⁻¹ := by
     nlinarith [inv_pos.mpr (sq_pos_of_pos hr)]
-  have hnative := (native_threshold_le_seed_CXSP hanti v.2.1 hvT hr hradius).trans_lt
+  have hnative := (native_threshold_le_seed hanti v.2.1 hvT hr hradius).trans_lt
     (hq.trans_le hR)
   exact ⟨hcan n v z hnative, fun hage htop =>
     stageDerivative_of_timeDerivativeSupply hder n v z hage htop hnative⟩
@@ -69,7 +69,7 @@ theorem metricScalarAt_le_two_mul_on_backwardTrace
   exact A.scalar_le_two_mul_of_time_local_derivative_control hat hM
     (fun v _hav hvt hage htop hR =>
       stageDerivative_of_timeDerivativeSupply hder n v _ hage htop
-        ((native_threshold_le_seed_CXSP hanti v.2.1
+        ((native_threshold_le_seed hanti v.2.1
           ((show (v : ℝ) ≤ t from hvt).trans htT) hr hradius).trans_lt
           (hqM.trans_lt hR))) hscalar htime
 

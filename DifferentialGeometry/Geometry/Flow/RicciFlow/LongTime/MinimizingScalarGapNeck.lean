@@ -33,7 +33,7 @@ variable {M : Type*} [TopologicalSpace M] [T2Space M]
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem minimizer_mem_boundary_neck_band_CXSP
+private theorem minimizer_mem_boundary_neck_band_of_minimizing
     (nk : SpatialNeck g eps v) (heps : eps < 1 / 20000)
     {K : Set M}
     (hfront : frontier K = range (fun z : Sphere 2 => nk.map (z, 0)))
@@ -86,7 +86,7 @@ private theorem minimizer_mem_boundary_neck_band_CXSP
     (fun x hx y hy => EMetric.edist_lt_edist_add_edist_of_close_to_center (by positivity)
       (hboundary x hx) (hboundary y hy) hgap)) ht
 
-private theorem cone_accuracy_lt_twenty_thousandth_CXSP :
+private theorem cone_accuracy_lt_twenty_thousandth :
     coneAccuracy < 1 / 20000 := by
   have hu : coneAccuracy ≤
       (1 / 4000000 / 26000 / 64) / (13000 * 13000) := by
@@ -108,7 +108,7 @@ theorem SpatialCanonicalWitness.alternative_eq_neck_of_minimizing_scalar_gaps
     ∃ neck : SpatialLocalNeck g eps x W.domain.carrier,
       W.alternative = SpatialCanonicalAlternative.neck neck := by
   have hepssmall : eps < 1 / 20000 :=
-    heps.trans_lt cone_accuracy_lt_twenty_thousandth_CXSP
+    heps.trans_lt cone_accuracy_lt_twenty_thousandth
   have hC2 : 0 < C2 := zero_lt_one.trans_le W.one_le_comparison_constant
   have hnotA : gamma a ∉ W.domain.carrier := by
     intro h
@@ -147,7 +147,7 @@ theorem SpatialCanonicalWitness.alternative_eq_neck_of_minimizing_scalar_gaps
       rw [data.union_eq]
       exact Or.inl hy
     have hband : x ∈ nk.map '' (univ ×ˢ Icc (-50 : ℝ) 50) := by
-      simpa only [hx] using minimizer_mem_boundary_neck_band_CXSP nk hepssmall hfront
+      simpa only [hx] using minimizer_mem_boundary_neck_band_of_minimizing nk hepssmall hfront
         hat htb hmin (fun h => hnotA (hcoreU (interior_subset h)))
         (fun h => hnotB (hcoreU (interior_subset h)))
         (by simpa only [hx] using data.center_inside)

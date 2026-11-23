@@ -17,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u
 
-private theorem requiresVolume_of_scalar_gap_CXSP {P : OrientedThreeStage.{u}}
+private theorem requiresVolume_of_scalar_gap {P : OrientedThreeStage.{u}}
     {g : P.Metric} {ε C1 C2 : ℝ} {x p : P.Carrier}
     (W : Geometry.Neck.SpatialCanonicalWitness g ε C1 C2 x) (hp : p ∈ connectedComponent x)
     (hgap : C2 * metricScalarAt g p < metricScalarAt g x) :
@@ -45,6 +45,6 @@ theorem exists_ball_volume_of_spatialCanonicalWitness_of_scalar_gap (ε C1 C2 : 
   obtain ⟨κ, hκ, hvol⟩ := exists_ball_volume_of_spatialCanonicalWitness.{u} ε C1 C2
   refine ⟨κ, hκ, ?_⟩
   intro P g x W hchart p hp hgap r hr hcurv
-  exact hvol W hchart (requiresVolume_of_scalar_gap_CXSP W hp hgap) r hr hcurv
+  exact hvol W hchart (requiresVolume_of_scalar_gap W hp hgap) r hr hcurv
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

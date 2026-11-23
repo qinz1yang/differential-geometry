@@ -31,7 +31,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u
 
-private theorem exists_spatial_neck_curvature_constants_CXSP :
+private theorem exists_spatial_neck_curvature_constants :
     ∃ B0 B2 : ℝ, 0 < B0 ∧ 0 < B2 ∧
       ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
         [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M]
@@ -140,7 +140,7 @@ private theorem exists_spatial_neck_curvature_constants_CXSP :
   have hh := (div_le_iff₀ (mul_pos hQ hQ)).mp h2
   simpa only [pow_two, mul_assoc] using hh
 
-private theorem spatial_neck_scalar_coefficient_CXSP (B0 B2 Q : ℝ) :
+private theorem spatial_neck_scalar_coefficient (B0 B2 Q : ℝ) :
     3 ^ 6 * (B2 * Q ^ 2) + 2 * (3 ^ 4 * (B0 * Q) ^ 2) =
       (3 ^ 6 * B2 + 2 * 3 ^ 4 * B0 ^ 2) * Q ^ 2 := by
   ring
@@ -161,7 +161,7 @@ theorem exists_spatial_neck_scalar_time_constant :
         IsSolutionOn S → ∀ t : ℝ, t ∈ D.regular → ∀ (x : M) (eps : ℝ),
         SpatialNeck (S.base.metric t) eps x →
           |derivWithin (fun r => S.scalar r x) (Iic t) t| ≤ Cneck * S.scalar t x ^ 2 := by
-  obtain ⟨B0, B2, hB0, hB2, hbound⟩ := exists_spatial_neck_curvature_constants_CXSP.{u}
+  obtain ⟨B0, B2, hB0, hB2, hbound⟩ := exists_spatial_neck_curvature_constants.{u}
   refine ⟨3 ^ 6 * B2 + 2 * 3 ^ 4 * B0 ^ 2, by positivity, ?_⟩
   intro M _ _ _ _ _ D S hS t ht x eps nk
   let _ : IsManifold Topology.Manifold.ThreeSpaceModel 1 M := IsManifold.of_le (n := ∞) (by decide)
@@ -212,7 +212,7 @@ theorem exists_spatial_neck_scalar_time_constant :
         3 ^ 6 * (B2 * Q ^ 2) + 2 * 3 ^ 4 * (B0 * Q) ^ 2 =
             3 ^ 6 * (B2 * Q ^ 2) + 2 * (3 ^ 4 * (B0 * Q) ^ 2) := by ring
         _ = (3 ^ 6 * B2 + 2 * 3 ^ 4 * B0 ^ 2) * Q ^ 2 :=
-          spatial_neck_scalar_coefficient_CXSP B0 B2 Q
+          spatial_neck_scalar_coefficient B0 B2 Q
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end

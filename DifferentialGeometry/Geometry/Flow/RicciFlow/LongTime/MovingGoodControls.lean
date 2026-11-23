@@ -16,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private theorem incoming_control_of_good_CXSP (H : ObservedHistory.{u})
+private theorem incoming_control_of_good (H : ObservedHistory.{u})
     (j : Fin H.eventCount) (τ : Icc (0 : ℝ) H.horizon)
     (hact : H.activeStage τ = j.castSucc) (hleft : H.time j.castSucc < τ)
     (htop : (τ : ℝ) < H.horizon) {ε C1 C2 : ℝ} {Ct : ℝ≥0}
@@ -87,7 +87,7 @@ theorem ObservedHistory.incoming_controls_of_moving_good (H : ObservedHistory.{u
   have hR' : q ≤ metricScalarAt (H.stageMetric (H.activeStage τ) τ) x :=
     hR.le.trans_eq (scalar_stage_eq j hact w x y hxy).symm
   have hG := hgood τ hav hvT hw.1.le hw.2.le x hball hR'
-  exact incoming_control_of_good_CXSP H j τ hact (hja.trans hw.1)
+  exact incoming_control_of_good H j τ hact (hja.trans hw.1)
     (hw.2.trans_le (htT.trans Tn.2.2)) x y hxy hG
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

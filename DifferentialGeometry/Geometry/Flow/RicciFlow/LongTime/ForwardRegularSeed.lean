@@ -27,13 +27,13 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-private theorem stage_metric_heq_forward_CXSP (H : ObservedHistory.{u})
+private theorem stage_metric_heq_forward (H : ObservedHistory.{u})
     {j k : Fin (H.eventCount + 1)} (hjk : j = k) (v : ℝ) :
     HEq (H.stageMetric j v) (H.stageMetric k v) := by
   subst k
   rfl
 
-private theorem trace_endpoint_heq_forward_CXSP {H : ObservedHistory.{u}}
+private theorem trace_endpoint_heq_forward {H : ObservedHistory.{u}}
     {first last : Fin (H.eventCount + 1)} {hle : first ≤ last}
     {x : (H.stage last).Carrier} (B : BackwardPointTrace H first last hle x)
     {j : Fin (H.eventCount + 1)} (hj : j = last) (hf : first ≤ j) (hl : j ≤ last) :
@@ -41,7 +41,7 @@ private theorem trace_endpoint_heq_forward_CXSP {H : ObservedHistory.{u}}
   subst j
   rw [B.endpoint_eq]
 
-private theorem small_seed_norm_le_forward_CXSP {H : ObservedHistory.{u}}
+private theorem small_seed_norm_le_forward {H : ObservedHistory.{u}}
     {t : Icc (0 : ℝ) H.horizon} {p : (H.stageAt t).Carrier} {r : ℝ}
     (hseed : hasSmallParabolicCurvature H t p r)
     {z : (H.stageAt t).Carrier}
@@ -58,7 +58,7 @@ private theorem small_seed_norm_le_forward_CXSP {H : ObservedHistory.{u}}
   exact (Real.sqrt_le_sqrt hbound).trans_eq
     (Real.sqrt_sq (by positivity : 0 ≤ (3 * r ^ 2)⁻¹))
 
-private theorem ball_half_subset_of_quad_four_forward_CXSP
+private theorem ball_half_subset_of_quad_four_forward
     {P : OrientedThreeStage.{u}} (g h : P.Metric) (p : P.Carrier) {r : ℝ}
     (hquad : ∀ z (v : TangentSpace ThreeModel z), g.inner z v v ≤ 4 * h.inner z v v) :
     riemannianBallOf h p (r / 2) ⊆ riemannianBallOf g p r := by
@@ -77,14 +77,14 @@ private theorem ball_half_subset_of_quad_four_forward_CXSP
       congr 1
       ring
 
-private theorem sq_le_four_mul_sq_forward_CXSP {q K : ℝ}
+private theorem sq_le_four_mul_sq_forward {q K : ℝ}
     (hq : 0 ≤ q) (hK : 0 ≤ K) (hqK : q ≤ 2 * K) : q ^ 2 ≤ (4 * K) ^ 2 := by
   have hq4 : q ≤ 4 * K :=
     hqK.trans (mul_le_mul_of_nonneg_right (by norm_num : (2 : ℝ) ≤ 4) hK)
   simpa only [pow_two] using
     mul_le_mul hq4 hq4 hq (mul_nonneg (by norm_num : (0 : ℝ) ≤ 4) hK)
 
-private theorem small_seed_forward_of_stage_bounds_CXSP
+private theorem small_seed_forward_of_stage_bounds
     (H : ObservedHistory.{u}) {t τ : Icc (0 : ℝ) H.horizon}
     (htt : t ≤ τ) (hstage : H.activeStage τ = H.activeStage t)
     {p : (H.stageAt t).Carrier} {pτ : (H.stageAt τ).Carrier} (hp : HEq pτ p)
@@ -121,7 +121,7 @@ private theorem small_seed_forward_of_stage_bounds_CXSP
   let K : ℝ := (3 * r ^ 2)⁻¹
   have hK : 0 < K := by dsimp only [K]; positivity
   have hKsq : K ^ 2 ≤ (4 * K) ^ 2 :=
-    sq_le_four_mul_sq_forward_CXSP hK.le hK.le (by
+    sq_le_four_mul_sq_forward hK.le hK.le (by
       calc
         K ≤ K + K := le_add_of_nonneg_right hK.le
         _ = 2 * K := (two_mul K).symm)
@@ -139,8 +139,8 @@ private theorem small_seed_forward_of_stage_bounds_CXSP
   have hzt : HEq zt z := cast_heq _ _
   have hzτ : zt ∈ riemannianBallOf (H.stageMetric (H.activeStage t) τ) p (r / 2) :=
     (LongTime.metricBall_heq (congrArg H.stage hstage)
-      (stage_metric_heq_forward_CXSP H hstage τ) hp hzt.symm (r / 2)).mp hz
-  have hztBall := ball_half_subset_of_quad_four_forward_CXSP _ _ p hquad hzτ
+      (stage_metric_heq_forward H hstage τ) hp hzt.symm (r / 2)).mp hz
+  have hztBall := ball_half_subset_of_quad_four_forward _ _ p hquad hzτ
   obtain ⟨B, hB⟩ := htraces zt hztBall
   have hBK : B.isRmBoundedBy (hat := hat) K := by
     have h := (B.isRmControlled_iff_isRmBoundedBy (by positivity)).mp hB
@@ -166,10 +166,10 @@ private theorem small_seed_forward_of_stage_bounds_CXSP
       have hvstage : H.activeStage v = H.activeStage t :=
         le_antisymm ((H.activeStage_mono hvτ).trans hstage.le)
           (H.activeStage_mono htv)
-      have hpv := trace_endpoint_heq_forward_CXSP B hvstage
+      have hpv := trace_endpoint_heq_forward B hvstage
         (H.activeStage_mono (hat.trans htv)) ((H.activeStage_mono hvτ).trans hstage.le)
       rw [LongTime.rmNormSq_heq (congrArg H.stage hvstage)
-        (stage_metric_heq_forward_CXSP H hvstage v) hpv]
+        (stage_metric_heq_forward H hvstage v) hpv]
       have hnorm := hfuture v ⟨htv, hvτ⟩ zt hztBall
       have hsqrt := Real.sq_sqrt (normSq0S_nonneg
         (H.stageMetric (H.activeStage t) v) zt 4
@@ -178,7 +178,7 @@ private theorem small_seed_forward_of_stage_bounds_CXSP
         (H.stageMetric (H.activeStage t) v) zt 4
         (metricRm04At (H.stageMetric (H.activeStage t) v) zt))
       change _ ≤ 2 * K at hnorm
-      exact hsqrt.symm.le.trans (sq_le_four_mul_sq_forward_CXSP hnonneg hK.le hnorm)
+      exact hsqrt.symm.le.trans (sq_le_four_mul_sq_forward hnonneg hK.le hnorm)
   · intro i hf hl
     have hf' := (H.activeStage_mono hab).trans hf
     have hl' := hl.trans hstage.le
@@ -188,7 +188,7 @@ private theorem small_seed_forward_of_stage_bounds_CXSP
       (hpoint i.castSucc hf (i.castSucc_lt_succ.le.trans hl))
     exact he.trans_le ((hBK.2 i hf' hl').trans hKsq)
 
-private theorem forward_half_ball_volume_CXSP {H : ObservedHistory.{u}}
+private theorem forward_half_ball_volume {H : ObservedHistory.{u}}
     {t : Icc (0 : ℝ) H.horizon} {p : (H.stageAt t).Carrier} {r A : ℝ}
     (hA : 0 < A) (hseed : hasSmallParabolicCurvature H t p r)
     (hvol : ENNReal.ofReal (A⁻¹ * r ^ 3) ≤
@@ -311,7 +311,7 @@ theorem exists_forward_regular_seed_in_history
       (hz : z ∈ riemannianBallOf (H.stageMetric k t) p r) :
       Real.sqrt (normSq0S (H.stageMetric k v) z 4
         (metricRm04At (H.stageMetric k v) z)) ≤ 2 * K := by
-    have h0 := small_seed_norm_le_forward_CXSP hseed hz
+    have h0 := small_seed_norm_le_forward hseed hz
     have hc := (hclose v (hin v hv) t htin z).2.1
     change |Real.sqrt (normSq0S (G.flow.base.metric v) z 4
         (metricRm04At (G.flow.base.metric v) z)) -
@@ -327,16 +327,16 @@ theorem exists_forward_regular_seed_in_history
     cast (congrArg OrientedThreeStage.Carrier (congrArg H.stage hτk.symm)) x
   have hp : HEq pτ p := cast_heq _ _
   have hxx : HEq xτ x := cast_heq _ _
-  have hseedτ := small_seed_forward_of_stage_bounds_CXSP H htt hτk hp hseed
+  have hseedτ := small_seed_forward_of_stage_bounds H htt hτk hp hseed
     (by
       change (t : ℝ) + d - (t : ℝ) < r ^ 2 / 8
       nlinarith only [hdr, sq_pos_of_pos hr])
     (hfour t τ ⟨le_rfl, htt⟩ ⟨htt, le_rfl⟩) hfuture
-  have hv := forward_half_ball_volume_CXSP hA hseed hvol (H.stageMetric k τ)
+  have hv := forward_half_ball_volume hA hseed hvol (H.stageMetric k τ)
     (hfour t τ ⟨le_rfl, htt⟩ ⟨htt, le_rfl⟩)
     (hfour τ t ⟨htt, le_rfl⟩ ⟨le_rfl, htt⟩)
   have hvolτ := hv.trans_eq (LongTime.ballVolume_heq (congrArg H.stage hτk)
-    (stage_metric_heq_forward_CXSP H hτk τ) hp (r / 2)).symm
+    (stage_metric_heq_forward H hτk τ) hp (r / 2)).symm
   have hdist := DifferentialGeometry.edistOf_le_of_quad (H.stageMetric k t) (H.stageMetric k τ)
     (by norm_num : (0 : ℝ) < 4)
     (hfour τ t ⟨htt, le_rfl⟩ ⟨le_rfl, htt⟩) p x
@@ -361,7 +361,7 @@ theorem exists_forward_regular_seed_in_history
   have hxτ : xτ ∈ riemannianBallOf (H.stageMetric (H.activeStage τ) τ) pτ
       ((32768 * Real.exp 3 * A) * (r / 2)) := by
     apply (LongTime.metricBall_heq (congrArg H.stage hτk)
-      (stage_metric_heq_forward_CXSP H hτk τ) hp hxx _).mpr
+      (stage_metric_heq_forward H hτk τ) hp hxx _).mpr
     exact hxτ0.trans_le (ENNReal.ofReal_le_ofReal hAr)
   have hscalar := (hclose τ (hin τ ⟨htt, le_rfl⟩) t htin x).1
   change |metricScalarAt (G.flow.base.metric τ) x -
@@ -372,7 +372,7 @@ theorem exists_forward_regular_seed_in_history
     change R - _ ≤ ζ at hs'
     linarith only [hs', hζR]
   have heScalar := metricScalarAt_heq (congrArg H.stage hτk)
-    (stage_metric_heq_forward_CXSP H hτk τ) hxx
+    (stage_metric_heq_forward H hτk τ) hxx
   refine ⟨τ, by change (t : ℝ) < (t : ℝ) + d; exact lt_add_of_pos_right _ hd, ?_, ?_, ?_, hτk,
     pτ, xτ, hp, hxx, ?_, hseedτ, hvolτ, hxτ, ?_⟩
   · change (t : ℝ) + d - (t : ℝ) < η

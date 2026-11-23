@@ -24,7 +24,7 @@ universe u
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-private theorem scaled_endpoint_restrict_CXSP {P : OrientedThreeStage.{u}} {b s : ℝ}
+private theorem scaled_endpoint_restrict {P : OrientedThreeStage.{u}} {b s : ℝ}
     (A : P.ClosedSlab b s) (Q : ℝ) (hQ : 0 < Q) :
     scaleMetric Q hQ (A.endpointTerminalLimitMetric P).metric =
       (scaleMetric Q hQ (A.flow.base.metric s)).restrictOpen
@@ -33,12 +33,12 @@ private theorem scaled_endpoint_restrict_CXSP {P : OrientedThreeStage.{u}} {b s 
   intro x v w
   rfl
 
-private theorem scaled_endpoint_edist_CXSP {P : OrientedThreeStage.{u}} {b s : ℝ}
+private theorem scaled_endpoint_edist {P : OrientedThreeStage.{u}} {b s : ℝ}
     (A : P.ClosedSlab b s) (Q : ℝ) (hQ : 0 < Q)
     (x y : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen) :
     riemannianEDistOf (scaleMetric Q hQ (A.endpointTerminalLimitMetric P).metric) x y =
       riemannianEDistOf (scaleMetric Q hQ (A.flow.base.metric s)) x.val y.val := by
-  rw [scaled_endpoint_restrict_CXSP]
+  rw [scaled_endpoint_restrict]
   apply riemannianEDistOf_restrictOpen_of_isClosed
   change IsClosed (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularRegion
   rw [A.terminalRegularRegion_eq_univ P]
@@ -51,7 +51,7 @@ theorem scaled_limitMetric_ball_volume {P : OrientedThreeStage.{u}} {b s : ℝ}
         (scaleMetric Q hQ (A.endpointTerminalLimitMetric P).metric)
         (riemannianBallOf (scaleMetric Q hQ (A.endpointTerminalLimitMetric P).metric) x r) =
       ballVolume (scaleMetric Q hQ (A.flow.base.metric s)) x.val r := by
-  rw [scaled_endpoint_restrict_CXSP]
+  rw [scaled_endpoint_restrict]
   apply riemannianVolumeMeasure_ball_restrictOpen_of_isClosed
   change IsClosed (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularRegion
   rw [A.terminalRegularRegion_eq_univ P]
@@ -100,14 +100,14 @@ theorem exists_closed_slab_inner_volume (ε C1 C2 : ℝ) {S R J C : ℝ}
         ∈ riemannianClosedBallOf
           (scaleMetric Q hQ (A.endpointTerminalLimitMetric P).metric) p R := by
       change riemannianEDistOf _ p ⟨z, hzU⟩ ≤ ENNReal.ofReal R
-      rw [scaled_endpoint_edist_CXSP]
+      rw [scaled_endpoint_edist]
       exact hz
     have h := hRm ⟨z, hzU⟩ hzR
-    rw [scaled_endpoint_restrict_CXSP,
+    rw [scaled_endpoint_restrict,
       Geometry.Neck.rmNormSq_restrictOpen]
       at h
     exact h
   · change riemannianEDistOf _ p x ≤ ENNReal.ofReal S at hx
-    rwa [scaled_endpoint_edist_CXSP] at hx
+    rwa [scaled_endpoint_edist] at hx
 
 end DifferentialGeometry.RicciFlow.LongTime

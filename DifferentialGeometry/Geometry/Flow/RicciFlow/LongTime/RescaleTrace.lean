@@ -19,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private theorem trace_transfer_point_CXSP {H : ObservedHistory.{u}}
+private theorem backwardPointTraceCast_point {H : ObservedHistory.{u}}
     {f l f' l' : Fin (H.eventCount + 1)} (hf : f = f') (hl : l = l')
     {hle : f ≤ l} {hle' : f' ≤ l'} {x : (H.stage l).Carrier} {x' : (H.stage l').Carrier}
     (hx : HEq x x') (A : BackwardPointTrace H f l hle x) (j : Fin (H.eventCount + 1))
@@ -49,7 +49,7 @@ def rescaleTrace {a t : Icc (0 : ℝ) H.toHistory.horizon} (hat : a ≤ t)
     (H.activeStage_rescaleTime hc t).symm (H.heq_castRescale hc t p).symm
     (H.traceToRescale c hc A)
 
-private theorem rescaleTrace_point_CXSP {a t : Icc (0 : ℝ) H.toHistory.horizon}
+private theorem rescaleTrace_point {a t : Icc (0 : ℝ) H.toHistory.horizon}
     (hat : a ≤ t) {p : (H.toHistory.stageAt t).Carrier}
     (A : BackwardPointTrace H.toHistory (H.toHistory.activeStage a) (H.toHistory.activeStage t)
       (H.toHistory.activeStage_mono hat) p) (j : Fin (H.eventCount + 1))
@@ -57,12 +57,12 @@ private theorem rescaleTrace_point_CXSP {a t : Icc (0 : ℝ) H.toHistory.horizon
     (hf' : (H.rescale c hc).toHistory.activeStage (H.rescaleTime hc a) ≤ j)
     (hl' : j ≤ (H.rescale c hc).toHistory.activeStage (H.rescaleTime hc t)) :
     (H.rescaleTrace hc hat A).point j hf' hl' = A.point j hf hl := by
-  exact trace_transfer_point_CXSP (H := (H.rescale c hc).toHistory)
+  exact backwardPointTraceCast_point (H := (H.rescale c hc).toHistory)
     (H.activeStage_rescaleTime hc a).symm
     (H.activeStage_rescaleTime hc t).symm (H.heq_castRescale hc t p).symm
     (H.traceToRescale c hc A) j hf hl hf' hl'
 
-private theorem rescaleTrace_point_heq_CXSP {a t : Icc (0 : ℝ) H.toHistory.horizon}
+private theorem rescaleTrace_point_heq {a t : Icc (0 : ℝ) H.toHistory.horizon}
     (hat : a ≤ t) {p : (H.toHistory.stageAt t).Carrier}
     (A : BackwardPointTrace H.toHistory (H.toHistory.activeStage a) (H.toHistory.activeStage t)
       (H.toHistory.activeStage_mono hat) p)
@@ -73,7 +73,7 @@ private theorem rescaleTrace_point_heq_CXSP {a t : Icc (0 : ℝ) H.toHistory.hor
     HEq ((H.rescaleTrace hc hat A).point i hf' hl') (A.point j hf hl) := by
   have hfi : H.toHistory.activeStage a ≤ i := by simpa only [hij] using hf
   have hil : i ≤ H.toHistory.activeStage t := by simpa only [hij] using hl
-  rw [H.rescaleTrace_point_CXSP hc hat A i hfi hil hf' hl']
+  rw [H.rescaleTrace_point hc hat A i hfi hil hf' hl']
   exact backwardPointTrace_point_heq_of_index_eq (H := H.toHistory) A hij hfi hil hf hl
 
 theorem rescaleTrace_point_at_time {a t : Icc (0 : ℝ) H.toHistory.horizon}
@@ -88,7 +88,7 @@ theorem rescaleTrace_point_at_time {a t : Icc (0 : ℝ) H.toHistory.horizon}
       H.castRescale hc s (A.point (H.toHistory.activeStage s)
         (H.toHistory.activeStage_mono has) (H.toHistory.activeStage_mono hst)) := by
   apply eq_of_heq
-  exact (H.rescaleTrace_point_heq_CXSP hc hat A (H.activeStage_rescaleTime hc s)
+  exact (H.rescaleTrace_point_heq hc hat A (H.activeStage_rescaleTime hc s)
     (H.toHistory.activeStage_mono has) (H.toHistory.activeStage_mono hst)
     ((H.rescale c hc).toHistory.activeStage_mono (H.rescaleTime_mono hc has))
     ((H.rescale c hc).toHistory.activeStage_mono (H.rescaleTime_mono hc hst))).trans
@@ -153,7 +153,7 @@ theorem rescaleTrace_stage_weight {a t : Icc (0 : ℝ) H.toHistory.horizon}
   have hx : HEq x'
       (A.point (H.toHistory.activeStage s) (H.toHistory.activeStage_mono has)
         (H.toHistory.activeStage_mono hst)) :=
-    H.rescaleTrace_point_heq_CXSP hc hat A (H.activeStage_rescaleTime hc s)
+    H.rescaleTrace_point_heq hc hat A (H.activeStage_rescaleTime hc s)
       (H.toHistory.activeStage_mono has) (H.toHistory.activeStage_mono hst)
       (H'.activeStage_mono (H.rescaleTime_mono hc has))
       (H'.activeStage_mono (H.rescaleTime_mono hc hst))
@@ -189,7 +189,7 @@ theorem rescaleTrace_terminal_weight {a t : Icc (0 : ℝ) H.toHistory.horizon}
   intro H' hf' hl' x' x
   have hx : HEq x' x := DifferentialGeometry.heq_of_opens_val
     ((H.toHistory.event i).incoming.rescale_terminalRegularOpen c hc) x' x
-    (H.rescaleTrace_point_CXSP hc hat A i.castSucc hf (i.castSucc_lt_succ.le.trans hl)
+    (H.rescaleTrace_point hc hat A i.castSucc hf (i.castSucc_lt_succ.le.trans hl)
       hf' (i.castSucc_lt_succ.le.trans hl'))
   exact (H.toHistory.event i).terminal.weighted_rm_sq_rescale c hc r x' x hx
 

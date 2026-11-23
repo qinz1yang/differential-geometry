@@ -16,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace
 
 universe u
 
-private theorem scalar_eq_stage_CXSP
+private theorem scalar_eq_stage
     {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} {hat : a ≤ t}
     {p : (H.stageAt t).Carrier}
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
@@ -61,7 +61,7 @@ theorem scalar_at_stage_time_le_two_mul
     (fun v huv hvt huvlt hvtlt hR =>
       hgood v (hau.trans huv) hvt (hsj.trans_lt huvlt) hvtlt hR) hscalar htimeU
   dsimp only [B, restrictFirst] at hbound
-  rw [scalar_eq_stage_CXSP (hat := hat) A u hau hut j hf hl
+  rw [scalar_eq_stage (hat := hat) A u hau hut j hf hl
     (H.activeStage_stageTime j)] at hbound
   exact hbound
 

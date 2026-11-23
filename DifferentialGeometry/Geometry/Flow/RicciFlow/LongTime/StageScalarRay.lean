@@ -19,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-private theorem segment_scalar_le_of_canonical_level_CXSP
+private theorem segment_scalar_le_of_canonical_level
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric ThreeModel M) {ε C1 C2 a b Λ : ℝ}
@@ -148,7 +148,7 @@ theorem scalar_limit_tendsto_atTop_of_timeCore_segments
     obtain ⟨W, _hchart⟩ := (hcanonical (idx n) (t n) (p n) (r n)
       hlate (htime n) (hsmall n) (hvol n) (γ n v) (hseg v (hsub hv)) hthreshold).1
     exact ⟨W.scaleMetric (Q n) (hQ n)⟩
-  have hbound := segment_scalar_le_of_canonical_level_CXSP
+  have hbound := segment_scalar_le_of_canonical_level
     (scaleMetric (Q n) (hQ n) (gm n)) hun.le hΛ ((hγ n).mono hsub)
     (fun v hv w hw => hmin n v (hsub hv) w (hsub hw))
     (by rwa [hnorm])

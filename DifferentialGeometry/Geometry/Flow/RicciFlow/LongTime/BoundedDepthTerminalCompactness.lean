@@ -20,7 +20,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
 private theorem
-    exists_curvature_derivative_bounds_of_buffer_CXSP
+    exists_curvature_derivative_bounds_of_buffer
     (Phi : ℝ → ℝ) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     {a r A θ : ℝ} {C : ℝ≥0} (ha : 0 ≤ a) (hr : 0 < r) (hA : 1 ≤ A)
     (hθ : 0 < θ) (htime : 6 * C * (A * θ) ≤ 1) :
@@ -179,7 +179,7 @@ theorem exists_terminal_derivative_bounds_of_fixed_depth
     (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hθ'θ hA0)
       (by positivity : 0 ≤ 6 * (C : ℝ))).trans htime
   obtain ⟨B, hB, hbound⟩ :=
-    exists_curvature_derivative_bounds_of_buffer_CXSP
+    exists_curvature_derivative_bounds_of_buffer
       Phi hPhi hR.le hr hA hθ' htime'
   refine ⟨B p, hB p, ?_⟩
   filter_upwards [hbuf, hdepth] with n hn hβn

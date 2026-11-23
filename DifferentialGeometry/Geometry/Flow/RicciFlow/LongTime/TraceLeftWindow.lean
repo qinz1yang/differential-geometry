@@ -28,7 +28,7 @@ def pairEDist
     (A.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt))
     (B.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt))
 
-private theorem pairEDist_eq_stage_CXSP
+private theorem pairEDist_eq_stage
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) p)
     (B : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) q)
     (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t)
@@ -74,7 +74,7 @@ theorem exists_left_pair_distance_window
     have hdw' : d < (w : ℝ) := (le_max_right _ _).trans_lt hdw
     have hact : H.activeStage w = H.activeStage v :=
       H.activeStage_eq_of_time_le w v (hd.1.trans hdw'.le) hwv.le
-    rw [pairEDist_eq_stage_CXSP (hat := hat) A B w haw hwt _ _ _ hact]
+    rw [pairEDist_eq_stage (hat := hat) A B w haw hwt _ _ _ hact]
     exact hnear w ⟨hdw', hwv⟩
   · have hbirth : H.time (H.activeStage v) = (v : ℝ) :=
       le_antisymm (H.activeStage_time_le v) (le_of_not_gt hage)
@@ -93,7 +93,7 @@ theorem exists_left_pair_distance_window
         (A.point e.succ (hf.trans e.castSucc_lt_succ.le) hl)
         (B.point e.succ (hf.trans e.castSucc_lt_succ.le) hl) < X := by
       rw [htime]
-      rwa [pairEDist_eq_stage_CXSP (hat := hat) A B v hav.le hvt e.succ _ _ he.symm] at hpost
+      rwa [pairEDist_eq_stage (hat := hat) A B v hav.le hvt e.succ _ _ he.symm] at hpost
     obtain ⟨d, hd, hnear⟩ := H.exists_left_window_of_protected_crossing e
       (records e).static (hOld e) (hcan e) hacc hD (A.crossing e hf hl) (B.crossing e hf hl)
       (fun b => (hprot e hf hl htime b).1) (fun b => (hprot e hf hl htime b).2) hpost'
@@ -104,7 +104,7 @@ theorem exists_left_pair_distance_window
     have hwτ : (w : ℝ) < H.time e.succ := (show (w : ℝ) < v from hwv).trans_eq htime.symm
     have hact : H.activeStage w = e.castSucc :=
       H.activeStage_eq_castSucc e w (hd.1.trans hdw'.le) hwτ
-    rw [pairEDist_eq_stage_CXSP (hat := hat) A B w haw hwt _ _ _ hact]
+    rw [pairEDist_eq_stage (hat := hat) A B w haw hwt _ _ _ hact]
     exact hnear w ⟨hdw', hwτ⟩
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace

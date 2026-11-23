@@ -26,7 +26,7 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-private theorem exists_actual_cutoff_records_of_chain_CXSP
+private theorem exists_cutoff_records_of_chain
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {pBase : CutoffParameters} {Γ : ClosedBirthConstants}
     (S : PreparedSpatialChain pBase Γ P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
@@ -42,7 +42,7 @@ private theorem exists_actual_cutoff_records_of_chain_CXSP
   subst F₀
   exact ⟨params, ⟨records⟩⟩
 
-private theorem tendsto_seed_scaled_age_CXSP
+private theorem tendsto_seed_scaled_age
     {Hbase : ℝ} (hHbase : 0 < Hbase) {t r Q : ℕ → ℝ}
     (ht : ∀ i, 0 < t i) (hr : ∀ i, 0 < r i)
     (hscale : ∀ i, Q i = Hbase / r i ^ 2)
@@ -79,10 +79,10 @@ theorem curvatureOperator_nonnegative_of_prepared_stage_limit
     (hcanonical : ∀ i, Mconv.domain i = CanonicalMetricCompactness.canonicalSourceData maps i) :
     ∀ z : L.M, metricAlgebraicCurvatureTensorAt L.metric z ∈
       algebraicCurvatureOperatorNonnegativeCone := by
-  obtain ⟨params, ⟨records⟩⟩ := exists_actual_cutoff_records_of_chain_CXSP S F hTower
+  obtain ⟨params, ⟨records⟩⟩ := exists_cutoff_records_of_chain S F hTower
   exact curvatureOperator_nonnegative_of_history_slice_limit_of_age
     F records idx t x Q hQ σ hσ L maps Mconv hcanonical
-    (tendsto_seed_scaled_age_CXSP hHbase ht hr hscale hratio)
+    (tendsto_seed_scaled_age hHbase ht hr hscale hratio)
 
 end DifferentialGeometry.RicciFlow.LongTime
 

@@ -22,7 +22,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-private theorem finite_seed_radius_budget_CXSP
+private theorem finite_seed_radius_budget
     {L q d rho : ℝ} (hL : 1 ≤ L) (hq : 1 ≤ q) (hd : 0 < d) (hrho : 0 < rho) :
     ∃ r0 : ℝ, 0 < r0 ∧ r0 ≤ 1 ∧ ∀ r : ℝ, 0 < r → r ≤ r0 →
       L * q < 4 * (r ^ 2)⁻¹ ∧
@@ -80,7 +80,7 @@ private theorem finite_seed_radius_budget_CXSP
       exact h1.trans hrhor
     nlinarith only [hLr, hrho.le]
 
-private theorem scalar_seed_bound_of_compact_bound_CXSP
+private theorem scalar_seed_bound_of_compact_bound
     {R M K r : ℝ} (hM : 0 ≤ M) (hRM : R ≤ M) (hMK : M ≤ K)
     (hr : 0 < r) (hr1 : r ≤ 1) : R ≤ K * (r ^ 2)⁻¹ := by
   have hr2 : 0 < r ^ 2 := sq_pos_of_pos hr
@@ -91,7 +91,7 @@ private theorem scalar_seed_bound_of_compact_bound_CXSP
     _ ≤ K := hMK
   simpa only [div_eq_mul_inv] using (le_div_iff₀ hr2).mpr hprod
 
-private theorem incoming_early_scalar_bound_CXSP
+private theorem incoming_early_scalar_bound
     {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
     ∃ M : ℝ, 0 ≤ M ∧ ∀ t ∈ Icc a ((a + s) / 2),
       ∀ x : P.Carrier, G.flow.scalar t x ≤ M := by
@@ -106,7 +106,7 @@ private theorem incoming_early_scalar_bound_CXSP
   intro t ht x
   exact (hB ⟨(t, x), ⟨ht, mem_univ x⟩, rfl⟩).trans (le_max_right _ _)
 
-private theorem final_stage_scalar_bound_CXSP (V : RetainedCoreHistory.{u}) :
+private theorem terminal_stage_scalar_bound (V : RetainedCoreHistory.{u}) :
     ∃ M : ℝ, 0 ≤ M ∧
       ∀ t ∈ Icc (V.time (Fin.last V.eventCount)) V.horizon,
       ∀ x : (V.stage (Fin.last V.eventCount)).Carrier,
@@ -210,10 +210,10 @@ theorem exists_finite_history_low_base_scalar_bound
     apply (div_le_iff₀ hden).mpr
     dsimp [den]
     nlinarith [hdj j]
-  obtain ⟨r0, hr0, hr01, hbudget⟩ := finite_seed_radius_budget_CXSP hL hq hd hrho
+  obtain ⟨r0, hr0, hr01, hbudget⟩ := finite_seed_radius_budget hL hq hd hrho
   choose Mj hMj hEarly using fun j : Fin V.eventCount =>
-    incoming_early_scalar_bound_CXSP (V.toHistory.event j).incoming
-  obtain ⟨Mf, hMf, hFinal⟩ := final_stage_scalar_bound_CXSP V
+    incoming_early_scalar_bound (V.toHistory.event j).incoming
+  obtain ⟨Mf, hMf, hFinal⟩ := terminal_stage_scalar_bound V
   have hsumM : 0 ≤ ∑ j : Fin V.eventCount, Mj j :=
     Finset.sum_nonneg fun j _ => hMj j
   let K : ℝ := 1 + Mf + (∑ j : Fin V.eventCount, Mj j) + 4 + 4 * B
@@ -237,7 +237,7 @@ theorem exists_finite_history_low_base_scalar_bound
       intro t ht _p x r hr hrr _hseed _hx
       have ht' : t ∈ Icc (V.time (Fin.last V.eventCount)) V.horizon := by
         simpa only [ObservedHistory.stageDomain, Fin.lastCases_last] using ht
-      exact scalar_seed_bound_of_compact_bound_CXSP hMf (hFinal t ht' x) hMfK
+      exact scalar_seed_bound_of_compact_bound hMf (hFinal t ht' x) hMfK
         hr (hrr.trans hr01)
     | cast j =>
       intro t ht p x r hr hrr hseed hx
@@ -249,7 +249,7 @@ theorem exists_finite_history_low_base_scalar_bound
       change x ∈ riemannianBallOf (G.flow.base.metric t) p (A * r) at hx
       change G.flow.scalar t x ≤ K * (r ^ 2)⁻¹
       by_cases hearly : t ≤ (V.time j.castSucc + V.time j.succ) / 2
-      · exact scalar_seed_bound_of_compact_bound_CXSP (hMj j)
+      · exact scalar_seed_bound_of_compact_bound (hMj j)
           (hEarly j t ⟨ht'.1, hearly⟩ x) (hMjK j) hr (hrr.trans hr01)
       have hlate : (V.time j.castSucc + V.time j.succ) / 2 < t :=
         lt_of_not_ge hearly

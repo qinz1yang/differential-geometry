@@ -26,13 +26,13 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
-private theorem canonical_endpoint_scalar_eq_CXSP {P : OrientedThreeStage.{u}} {a s : ℝ}
+private theorem canonical_endpoint_scalar_eq {P : OrientedThreeStage.{u}} {a s : ℝ}
     (A : P.ClosedSlab a s)
     (x : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen) :
     metricScalarAt (A.endpointTerminalLimitMetric P).metric x = A.flow.scalar s x.val :=
   metricScalarAt_restrictOpen _ _ _
 
-private theorem canonical_endpoint_ball_subset_CXSP {P : OrientedThreeStage.{u}}
+private theorem canonical_endpoint_ball_subset {P : OrientedThreeStage.{u}}
     {a s : ℝ} (A : P.ClosedSlab a s) {Q : ℝ} (hQ : 0 < Q)
     (x : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen) (U : Set P.Carrier)
     {Rad r : ℝ} (hr : Real.sqrt Q * r ≤ Rad)
@@ -197,13 +197,13 @@ theorem RetainedCoreHistory.exists_pointed_scalar_escape_of_canonical_base
       have : 0 < Real.sqrt (2 * (A i).flow.scalar (time i) (x i).val) := hsQ.trans_le hs2
       exact mul_pos two_pos (div_pos hlpr this)
     exact (A i).eventually_moving_ball_subset_of_terminal_ball (U i) (x i).val hρ
-      (canonical_endpoint_ball_subset_CXSP (A i) (hQpos i) (x i) (U i) hrad (hU i))
+      (canonical_endpoint_ball_subset (A i) (hQpos i) (x i) (U i) hrad (hU i))
   obtain ⟨rho, ind, hrho, hind, hinner, z, hfinite, hdist, hscalarEscape⟩ :=
     exists_terminal_scalar_escape_radius_of_derivative_bounds_window
       (fun i => (H i).stage (Fin.last (H i).eventCount))
       (fun i => (H i).time (Fin.last (H i).eventCount)) time G L x
       (fun i => (A i).flow.scalar (time i) (x i).val) hQpos Cgrad q hqQ U a ha hgradient hUt
-      (fun i => (canonical_endpoint_scalar_eq_CXSP (A i) (x i)).le) ⟨R₀, hR₀, hfail₀⟩
+      (fun i => (canonical_endpoint_scalar_eq (A i) (x i)).le) ⟨R₀, hR₀, hfail₀⟩
   have hrhoR : rho ≤ R₀ := by
     by_contra hlt
     have hlt : R₀ < rho := lt_of_not_ge hlt
@@ -353,7 +353,7 @@ theorem RetainedCoreHistory.exists_pointed_scalar_escape_of_canonical_base
         change metricScalarAt (scaleMetric
           ((A (ind (f n))).flow.scalar (time (ind (f n))) (x (ind (f n))).val)
           (hQpos (ind (f n))) (L (ind (f n))).metric) (x (ind (f n))) = 1
-        rw [metricScalarAt_scaleMetric, canonical_endpoint_scalar_eq_CXSP, inv_mul_cancel₀]
+        rw [metricScalarAt_scaleMetric, canonical_endpoint_scalar_eq, inv_mul_cancel₀]
         exact (hQpos (ind (f n))).ne')
   exact ⟨f, hf, r, hr, hrlim, P, F, M, hscalarOne, hcanonicalDomain, hradial, hcompact,
     hcapture, hmetric, fun n => hfinite (f n), hdist.comp hf.tendsto_atTop,
