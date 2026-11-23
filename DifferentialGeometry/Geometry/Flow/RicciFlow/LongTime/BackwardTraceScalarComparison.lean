@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Backward
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Backward.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceScalarReciprocal
 public import DifferentialGeometry.Analysis.Calculus.Derivative.ClippedReciprocal
 
