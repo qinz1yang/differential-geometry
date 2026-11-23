@@ -3,7 +3,6 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCenterExtraction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCenterSeed
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCenterSurvivor
-import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
 

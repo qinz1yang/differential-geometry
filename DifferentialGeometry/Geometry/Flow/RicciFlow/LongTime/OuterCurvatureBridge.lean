@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorTransfer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterTransferLocal
-import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
 

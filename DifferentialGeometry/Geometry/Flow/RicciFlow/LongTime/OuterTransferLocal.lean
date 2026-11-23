@@ -1,7 +1,6 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BufferedCores
-import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
 

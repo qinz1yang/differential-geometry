@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Cros
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CurvatureOperatorStability
 public import DifferentialGeometry.Analysis.Asymptotics.SqrtStepBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.WindowDrift
-import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
 

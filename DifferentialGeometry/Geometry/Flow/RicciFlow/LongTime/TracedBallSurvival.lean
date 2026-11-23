@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.OpenEmbeddingBallCapture
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
-import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
 

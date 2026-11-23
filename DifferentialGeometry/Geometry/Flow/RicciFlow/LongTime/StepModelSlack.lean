@@ -1,7 +1,6 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StepModel
-import all Mathlib.Data.Nat.Find
 
 @[expose] public section
 

@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Pres
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapCoordinates
 public import DifferentialGeometry.Topology.Manifold.ImmersionInterior
 public import DifferentialGeometry.Geometry.Manifold.LocalDiffeomorph
-import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
 
