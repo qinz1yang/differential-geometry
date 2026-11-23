@@ -34,7 +34,9 @@ theorem metricFlatModelInChart_component_center
     metricFlatModelInChartComponent (I := I) g x₀ i j (extChartAt I x₀ x₀) =
       g.inner x₀ (coordinateFrameAt (I := I) x₀ i x₀)
         (coordinateFrameAt (I := I) x₀ j x₀) := by
-  rw [metricFlatModelInChartComponent, metricFlatModelInChart_center_eq]
+  rw [metricFlatModelInChartComponent]
+  simp only [metricFlatModelInChart]
+  rw [Tensor.Coordinates.metricFlatModelInChart_center_eq]
   have hsrc : x₀ ∈ (chartAt H x₀).source := mem_chart_source H x₀
   have hframe (k : CoordinateIdx (𝕜 := Real) E) :
       coordinateFrameAt (I := I) x₀ k x₀ =
@@ -44,7 +46,7 @@ theorem metricFlatModelInChart_component_center
     rw [TangentBundle.symmL_trivializationAt (I := I) (𝕜 := Real) hsrc]
     rfl
   rw [hframe i, hframe j]
-  exact metricFlatContinuousEquiv_apply (I := I) g x₀ _ _
+  exact Tensor.Coordinates.metricFlatContinuousEquiv_apply (I := I) g x₀ _ _
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 private theorem metricFlatModelInChart_component_eq_coord_component_comp_eventually_of_mem
@@ -82,13 +84,13 @@ theorem metricFlatModelInChart_component_contDiffWithinAt
     ContDiffWithinAt Real ∞
       (metricFlatModelInChartComponent (I := I) g x₀ i j)
       (Set.range I) (extChartAt I x₀ x₀) := by
-  have h := metricFlatModelInChart_contDiffWithinAt (I := I) g x₀
+  have h := Tensor.Coordinates.metricFlatModelInChart_contDiffWithinAt (I := I) g x₀
   have hi :
       ContDiffWithinAt Real ∞
         (fun y : E =>
           metricFlatModelInChart (I := I) g x₀ y ((Module.finBasis Real E) i))
         (Set.range I) (extChartAt I x₀ x₀) := by
-    simpa using h.clm_apply contDiffWithinAt_const
+    simpa only [metricFlatModelInChart] using h.clm_apply contDiffWithinAt_const
   have hj : ContDiffWithinAt Real ∞
       (fun y : E => metricFlatModelInChart (I := I) g x₀ y
         ((Module.finBasis Real E) i) ((Module.finBasis Real E) j))
@@ -266,16 +268,6 @@ theorem leviCivitaChristoffelModelRHS_center_eq_christoffel
           metricFlatModelInChart_component_deriv_center (I := I) g x₀ l i j
     rw [h₁, h₂, h₃]
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-theorem metricFlatModelInChart_apply_of_mem
-    (g : SmoothRiemannianMetric I M) (x₀ : M) {x : M}
-    (hx : x ∈ coordinateFrameSet (I := I) x₀) (v w : E) :
-    metricFlatModelInChart (I := I) g x₀ (extChartAt I x₀ x) v w =
-      g.inner x
-        ((trivializationAt E (TangentSpace I : M -> Type _) x₀).symmL Real x v)
-        ((trivializationAt E (TangentSpace I : M -> Type _) x₀).symmL Real x w) := by
-  exact Tensor.Coordinates.flatChart_apply (I := I) g x₀ hx v w
-
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem metricFlatModelInChart_component_of_mem
     (g : SmoothRiemannianMetric I M) (x₀ : M) {x : M}
@@ -309,7 +301,8 @@ theorem metricFlatModelInChart_component_of_mem
     rw [coordinateFrameAt_apply_of_mem (I := I) hx j]
     exact hsymm
   unfold metricFlatModelInChartComponent
-  rw [metricFlatModelInChart_apply_of_mem (I := I) g x₀ hx]
+  simp only [metricFlatModelInChart]
+  rw [Tensor.Coordinates.flatChart_apply (I := I) g x₀ hx]
   rw [hi, hj]
 
 omit [SigmaCompactSpace M] [T2Space M] in
@@ -345,8 +338,8 @@ private theorem inverseMetricFlatModelInChart_metricInverseInBasis_of_mem
           g.inner x
             ((trivializationAt E (TangentSpace I : M -> Type _) x₀).symmL Real x v)
             ((trivializationAt E (TangentSpace I : M -> Type _) x₀).symmL Real x w) := by
-            simpa [A] using metricFlatModelInChart_apply_of_mem
-              (I := I) g x₀ hx v w
+            simpa [A, metricFlatModelInChart] using
+              Tensor.Coordinates.flatChart_apply (I := I) g x₀ hx v w
       _ =
           localMetricFlatBasis (I := I)
             (trivializationAt E (TangentSpace I : M -> Type _) x₀)
@@ -367,8 +360,8 @@ private theorem inverseMetricFlatModelInChart_metricInverseInBasis_of_mem
           g.inner x
             ((trivializationAt E (TangentSpace I : M -> Type _) x₀).symmL Real x v)
             ((trivializationAt E (TangentSpace I : M -> Type _) x₀).symmL Real x w) := by
-            simpa [A] using metricFlatModelInChart_apply_of_mem
-              (I := I) g x₀ hx v w
+            simpa [A, metricFlatModelInChart] using
+              Tensor.Coordinates.flatChart_apply (I := I) g x₀ hx v w
       _ =
           g.inner x
             ((trivializationAt E (TangentSpace I : M -> Type _) x₀).symmL Real x w)
@@ -376,8 +369,8 @@ private theorem inverseMetricFlatModelInChart_metricInverseInBasis_of_mem
             exact g.symm x _ _
       _ = A w v := by
             symm
-            simpa [A] using metricFlatModelInChart_apply_of_mem
-              (I := I) g x₀ hx w v
+            simpa [A, metricFlatModelInChart] using
+              Tensor.Coordinates.flatChart_apply (I := I) g x₀ hx w v
   have hcomp (i j : CoordinateIdx (𝕜 := Real) E) :
       A ((Module.finBasis Real E) i) ((Module.finBasis Real E) j) =
         g.inner x ((coordinateFrameAtBasis (I := I) x₀ hx) i)
@@ -704,8 +697,8 @@ theorem metricFlatModelInChart_isInvertible_of_mem
           g.inner p
             ((trivializationAt E (TangentSpace I : M -> Type _) x₀).symmL Real p v)
             ((trivializationAt E (TangentSpace I : M -> Type _) x₀).symmL Real p w) := by
-            simpa using metricFlatModelInChart_apply_of_mem
-              (I := I) g x₀ hp_coord v w
+            simpa only [metricFlatModelInChart] using
+              Tensor.Coordinates.flatChart_apply (I := I) g x₀ hp_coord v w
       _ =
           localMetricFlatBasis (I := I)
             (trivializationAt E (TangentSpace I : M -> Type _) x₀)

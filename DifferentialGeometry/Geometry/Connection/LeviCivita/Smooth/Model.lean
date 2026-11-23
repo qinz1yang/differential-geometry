@@ -30,80 +30,10 @@ noncomputable def metricFlatContinuousEquiv
     E ≃L[Real] (E →L[Real] Real) :=
   Tensor.Coordinates.metricFlatContinuousEquiv (I := I) g x₀
 
-omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-theorem metricFlatContinuousEquiv_apply
-    (g : SmoothRiemannianMetric I M) (x₀ : M) (v w : E) :
-    ((metricFlatContinuousEquiv (I := I) g x₀) v) w =
-      g.inner x₀
-        ((trivializationAt E (TangentSpace I) x₀).symmL Real x₀ v)
-        ((trivializationAt E (TangentSpace I) x₀).symmL Real x₀ w) :=
-  Tensor.Coordinates.metricFlatContinuousEquiv_apply (I := I) g x₀ v w
-
 noncomputable def metricFlatModelInChart
     (g : SmoothRiemannianMetric I M) (x₀ : M) (y : E) :
     E →L[Real] E →L[Real] Real :=
   Tensor.Coordinates.metricFlatModelInChart (I := I) g x₀ y
-
-omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-theorem metricFlatModelInChart_center_eq
-    (g : SmoothRiemannianMetric I M) (x₀ : M) :
-    metricFlatModelInChart (I := I) g x₀ (extChartAt I x₀ x₀) =
-      (metricFlatContinuousEquiv (I := I) g x₀ :
-        E →L[Real] (E →L[Real] Real)) :=
-  Tensor.Coordinates.metricFlatModelInChart_center_eq (I := I) g x₀
-
-omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-theorem metricFlatModelInChart_center_isInvertible
-    (g : SmoothRiemannianMetric I M) (x₀ : M) :
-    (metricFlatModelInChart (I := I) g x₀ (extChartAt I x₀ x₀)).IsInvertible := by
-  rw [metricFlatModelInChart_center_eq (I := I) g x₀]
-  exact ContinuousLinearMap.isInvertible_equiv
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-theorem metricFlatModelInChart_contDiffWithinAt
-    (g : SmoothRiemannianMetric I M) (x₀ : M) :
-    ContDiffWithinAt Real ∞
-      (metricFlatModelInChart (I := I) g x₀)
-      (Set.range I) (extChartAt I x₀ x₀) := by
-  let e := trivializationAt (E →L[Real] E →L[Real] Real)
-      (fun p : M => TangentSpace I p →L[Real] TangentSpace I p →L[Real] Real) x₀
-  have hg :
-      ContMDiffAt I
-        (I.prod 𝓘(Real, E →L[Real] E →L[Real] Real)) ∞
-        (fun p : M =>
-          (⟨p, g.inner p⟩ :
-            TotalSpace (E →L[Real] E →L[Real] Real)
-              (fun p : M =>
-                TangentSpace I p →L[Real] TangentSpace I p →L[Real] Real)))
-        x₀ :=
-    (g.contMDiff.contMDiffAt (x := x₀)).of_le (by simp)
-  have hcoord :
-      ContMDiffAt I 𝓘(Real, E →L[Real] E →L[Real] Real) ∞
-        (fun p : M => (e ⟨p, g.inner p⟩).2) x₀ :=
-    by
-      rw [contMDiffAt_totalSpace] at hg
-      simpa [e] using hg.2
-  have hsymm :
-      ContMDiffWithinAt 𝓘(Real, E) I ∞ (extChartAt I x₀).symm
-        (Set.range I) (extChartAt I x₀ x₀) := by
-    simpa using
-      contMDiffWithinAt_extChartAt_symm_range_self (I := I) (n := ∞) x₀
-  have hcenter :
-      (extChartAt I x₀).symm (extChartAt I x₀ x₀) = x₀ :=
-    (extChartAt I x₀).left_inv (mem_extChartAt_source (I := I) x₀)
-  have hcoord_center :
-      ContMDiffAt I 𝓘(Real, E →L[Real] E →L[Real] Real) ∞
-        (fun p : M => (e ⟨p, g.inner p⟩).2)
-        ((extChartAt I x₀).symm (extChartAt I x₀ x₀)) := by
-    simpa [hcenter] using hcoord
-  have hcomp :
-      ContMDiffWithinAt 𝓘(Real, E)
-        𝓘(Real, E →L[Real] E →L[Real] Real) ∞
-        ((fun p : M => (e ⟨p, g.inner p⟩).2) ∘ (extChartAt I x₀).symm)
-        (Set.range I) (extChartAt I x₀ x₀) :=
-    hcoord_center.comp_contMDiffWithinAt
-      (x := extChartAt I x₀ x₀) hsymm
-  exact hcomp.contDiffWithinAt
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem metricFlatModelInChart_apply_of_target

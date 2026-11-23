@@ -70,9 +70,11 @@ theorem exists_boundaryChart_metric_extension (g : SmoothRiemannianMetric I M) (
     (mem_extChartAt_target (I := I) p)
   have hCpos : ∀ v : E, v ≠ 0 → 0 < C (extChartAt I p p) v v := by
     intro v hv
-    rw [hCeq ⟨hpV, hpR⟩, metricFlatModelInChart_center_eq]
-    change 0 < metricFlatContinuousEquiv g p v v
-    rw [metricFlatContinuousEquiv_apply]
+    rw [hCeq ⟨hpV, hpR⟩]
+    simp only [metricFlatModelInChart]
+    rw [Tensor.Coordinates.metricFlatModelInChart_center_eq]
+    change 0 < Tensor.Coordinates.metricFlatContinuousEquiv (I := I) g p v v
+    rw [Tensor.Coordinates.metricFlatContinuousEquiv_apply]
     apply g.pos
     intro hvzero
     let e := trivializationAt E (TangentSpace I) p
