@@ -64,14 +64,12 @@ private theorem circTubeBaseW_disjoint {e e' : sphereEdgeBundle.EdgeEnd} (h : e 
 private def circWideMap (b e : Bool) (p : Circle × (ℝ × ℝ)) : sphereW.Carrier :=
   sphereCircleChart (sphereCircleEquiv.symm (circPlaneMap b (b ^^ e) p.2), p.1)
 
-private def circClosedSquare (ρ : ℝ) : Set (ℝ × ℝ) :=
-  Icc (-ρ) ρ ×ˢ Icc (-ρ) ρ
 
-private theorem circClosedSquare_subset {ρ ρ' : ℝ} (h : ρ < ρ') : circClosedSquare ρ ⊆ rimBox ρ' :=
+private theorem circClosedSquare_subset {ρ ρ' : ℝ} (h : ρ < ρ') : (Icc (-ρ) ρ ×ˢ Icc (-ρ) ρ) ⊆ rimBox ρ' :=
   fun v hv => ⟨abs_lt.2 ⟨by linarith [hv.1.1], by linarith [hv.1.2]⟩,
     abs_lt.2 ⟨by linarith [hv.2.1], by linarith [hv.2.2]⟩⟩
 
-private theorem rimBox_subset_closedSquare (ρ : ℝ) : rimBox ρ ⊆ circClosedSquare ρ :=
+private theorem rimBox_subset_closedSquare (ρ : ℝ) : rimBox ρ ⊆ (Icc (-ρ) ρ ×ˢ Icc (-ρ) ρ) :=
   fun v hv => ⟨⟨by linarith [(abs_lt.1 hv.1).1], by linarith [(abs_lt.1 hv.1).2]⟩,
     ⟨by linarith [(abs_lt.1 hv.2).1], by linarith [(abs_lt.1 hv.2).2]⟩⟩
 
@@ -87,7 +85,7 @@ private theorem continuousOn_circWideMap (b e : Bool) :
   exact ⟨circPlaneMap_mem_baseW hp.2, mem_univ _⟩
 
 private theorem isCompact_circWideMap_square (b e : Bool) {ρ : ℝ} (hρ : ρ < 5 / 2) :
-    IsCompact (circWideMap b e '' (univ ×ˢ circClosedSquare ρ)) :=
+    IsCompact (circWideMap b e '' (univ ×ˢ (Icc (-ρ) ρ ×ˢ Icc (-ρ) ρ))) :=
   (isCompact_univ.prod (isCompact_Icc.prod isCompact_Icc)).image_of_continuousOn
     ((continuousOn_circWideMap b e).mono (prod_mono subset_rfl (circClosedSquare_subset hρ)))
 
@@ -107,7 +105,7 @@ private theorem tube_circCornerChartW_image (b e : Bool) {S : Set (ℝ × ℝ)}
     rw [circCornerChartW_val b e (hS hv)]
 
 private theorem sphereHeight_circWideMap (b e : Bool) {p : Circle × (ℝ × ℝ)}
-    (hp : p.2 ∈ circClosedSquare (9 / 4)) : -4 / 5 < sphereHeight (circWideMap b e p) := by
+    (hp : p.2 ∈ (Icc (-(9 / 4)) (9 / 4) ×ˢ Icc (-(9 / 4)) (9 / 4))) : -4 / 5 < sphereHeight (circWideMap b e p) := by
   have hv : p.2 ∈ rimBox (5 / 2) := circClosedSquare_subset (by norm_num) hp
   have hbase := circPlaneMap_mem_baseW (σ := b) (σ' := b ^^ e) hv
   have h := sphereHeight_chart_base ⟨_, hbase⟩ p.1
@@ -221,7 +219,7 @@ theorem rimBase_mem_circSafeBase (e : sphereEdgeBundle.EdgeEnd) : J.rimBase e.1 
 
 private theorem closure_tube_circSafeBase (e : sphereEdgeBundle.EdgeEnd) :
     closure (sphereCircleBundle.tube (circSafeBase e : Set sphereCircleBaseOpens)) ⊆
-      circWideMap (circEndSide e) (circEndEnd e) '' (univ ×ˢ circClosedSquare (9 / 4)) := by
+      circWideMap (circEndSide e) (circEndEnd e) '' (univ ×ˢ (Icc (-(9 / 4)) (9 / 4) ×ˢ Icc (-(9 / 4)) (9 / 4))) := by
   refine closure_minimal ?_ (isCompact_circWideMap_square _ _ (by norm_num)).isClosed
   change sphereCircleBundle.tube (circCornerChartW (circEndSide e) (circEndEnd e) '' rimBox (9 / 4))
     ⊆ _
@@ -229,7 +227,7 @@ private theorem closure_tube_circSafeBase (e : sphereEdgeBundle.EdgeEnd) :
   exact image_mono (prod_mono subset_rfl (rimBox_subset_closedSquare _))
 
 private theorem circWideMap_square_subset_tubeW (e : sphereEdgeBundle.EdgeEnd) :
-    circWideMap (circEndSide e) (circEndEnd e) '' (univ ×ˢ circClosedSquare (9 / 4)) ⊆
+    circWideMap (circEndSide e) (circEndEnd e) '' (univ ×ˢ (Icc (-(9 / 4)) (9 / 4) ×ˢ Icc (-(9 / 4)) (9 / 4))) ⊆
       sphereCircleBundle.tube (circTubeBaseW e : Set sphereCircleBaseOpens) := by
   have h := tube_circCornerChartW_image (circEndSide e) (circEndEnd e)
     (circClosedSquare_subset (show (9 / 4 : ℝ) < 5 / 2 by norm_num))
