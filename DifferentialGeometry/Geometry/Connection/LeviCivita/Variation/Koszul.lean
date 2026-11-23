@@ -41,11 +41,6 @@ noncomputable def koszulCovGradRaw
         (finRotate 3)
       - (covGradTensorAt (I := I) (M := M) g S x).domDomCongr
         (Equiv.swap (1 : Fin 3) 2))
-private lemma vec3_update_zero {F : Type*} (a b c z : F) :
-    Function.update ![a, b, c] 0 z = ![z, b, c] := by
-  funext k
-  fin_cases k <;> simp [Function.update]
-
 private lemma vec3_update_two {F : Type*} (a b c z : F) :
     Function.update ![a, b, c] 2 z = ![a, b, z] := by
   funext k
@@ -103,7 +98,8 @@ theorem linearizedKoszulCovec_apply
   simp only [LinearMap.smul_apply, LinearMap.add_apply, LinearMap.sub_apply,
     LinearMap.comp_apply, ContinuousLinearMap.coe_coe,
     ContinuousMultilinearMap.toContinuousLinearMap_apply]
-  rw [vec3_update_two, vec3_update_two, vec3_update_zero]
+  rw [vec3_update_two, vec3_update_two]
+  simp only [Matrix.vecCons, Fin.update_cons_zero]
   change (1 / 2 : ℝ) •
       ((covGradTensorAt (I := I) (M := M) g S x).toModel
           (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (![ζ, u, c] i)) +
