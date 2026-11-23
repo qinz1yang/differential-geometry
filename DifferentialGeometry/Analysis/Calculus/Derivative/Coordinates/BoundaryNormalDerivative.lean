@@ -39,13 +39,6 @@ private theorem normal_coefficient_nonneg_of_isLocalMaxOn
       (ContinuousLinearMap.fst ℝ ℝ E) (F p) from hasFDerivAt_fst).comp_hasFDerivWithinAt p hF
   exact hmax.hasFDerivWithinAt_nonpos hd hv
 
-private theorem nonneg_of_isLocalMinOn
-    {f : ℝ × E → ℝ} {L : (ℝ × E) →L[ℝ] ℝ} {s : Set (ℝ × E)}
-    {p v : ℝ × E} (hf : HasFDerivWithinAt f L s p)
-    (hmin : IsLocalMinOn f s p) (hv : v ∈ posTangentConeAt s p) :
-    0 ≤ L v :=
-  hmin.hasFDerivWithinAt_nonneg hf hv
-
 theorem normal_coefficient_nonneg_at_lower
     {a b : ℝ} (hab : a < b) (F : ℝ × E → ℝ × E)
     (L : (ℝ × E) →L[ℝ] (ℝ × E)) (z : E)
@@ -183,7 +176,7 @@ theorem normal_derivative_pos_of_eventually_nonneg
       exact ⟨by change a ≤ a + t * 1; change 0 < t at ht; linarith, mem_univ _⟩
     exact he.frequently
   have hnonneg : 0 ≤ L (1, 0) :=
-    nonneg_of_isLocalMinOn hf.hasFDerivWithinAt hmin ht
+    hmin.hasFDerivWithinAt_nonneg hf.hasFDerivWithinAt ht
   have hin : HasFDerivAt (fun y : E => (a, y)) (ContinuousLinearMap.inr ℝ ℝ E) x :=
     (hasFDerivAt_const a x).prodMk (hasFDerivAt_id x)
   have hder := ((hf.comp x hin).congr_of_eventuallyEq hface.symm).unique
