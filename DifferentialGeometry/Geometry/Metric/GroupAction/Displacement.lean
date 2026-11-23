@@ -28,13 +28,6 @@ private theorem forall_le_edist_smul (r : ℝ≥0∞) {x : X}
     _ = _ := edist_smul_left a _ _
   rwa [hd]
 
-private theorem isClosed_setOf_forall_le_edist_smul (G : Type*) [Group G]
-    [MulAction G X] [IsIsometricSMul G X] (r : ℝ≥0∞) :
-    IsClosed {x : X | ∀ g : G, g ≠ 1 → r ≤ edist x (g • x)} := by
-  simp only [Set.ofPred_forall]
-  exact isClosed_iInter fun g => isClosed_iInter fun _ =>
-    isClosed_le continuous_const (continuous_id.edist (isometry_smul X g).continuous)
-
 theorem isClosed_image_setOf_forall_le_edist_smul (G : Type*) [Group G]
     [MulAction G X] [IsIsometricSMul G X] (r : ℝ≥0∞) :
     IsClosed ((Quotient.mk (orbitRel G X)) ''
@@ -52,7 +45,10 @@ theorem isClosed_image_setOf_forall_le_edist_smul (G : Type*) [Group G]
       exact Set.mem_iUnion.mpr ⟨1, x, hx, one_smul G x⟩
   apply (isOpenQuotientMap_quotientMk (Γ := G) (T := X)).isQuotientMap.isCoinducing.isClosed_preimage.mp
   rw [hsat]
-  exact isClosed_setOf_forall_le_edist_smul G r
+  change IsClosed {x : X | ∀ g : G, g ≠ 1 → r ≤ edist x (g • x)}
+  simp only [Set.ofPred_forall]
+  exact isClosed_iInter fun g => isClosed_iInter fun _ =>
+    isClosed_le continuous_const (continuous_id.edist (isometry_smul X g).continuous)
 
 end MulAction
 
