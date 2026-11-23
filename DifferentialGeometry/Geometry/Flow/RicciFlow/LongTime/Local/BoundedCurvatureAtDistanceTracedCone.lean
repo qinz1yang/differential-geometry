@@ -46,13 +46,6 @@ private theorem isCompact_riemannianClosedBallOf_endpoint_of_traces_P6L {P : Ori
   exact (isClosed_le (Geometry.Riemannian.continuous_riemannianEDist g p)
     continuous_const).isCompact
 
-private theorem riemannianBallOf_scaleMetric_subset_of_le_P6L {N : Type*} [TopologicalSpace N]
-    [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N]
-    (g : SmoothRiemannianMetric ThreeModel N) {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (hab : a ≤ b)
-    (p : N) (r : ℝ) :
-    riemannianBallOf (scaleMetric b hb g) p r ⊆ riemannianBallOf (scaleMetric a ha g) p r := by
-  exact DifferentialGeometry.riemannianBallOf_scaleMetric_subset_of_le g ha hb hab p
-
 theorem RetainedCoreHistory.last_slab_scalar_buffer_of_spatialCanonicalWitness_of_traces
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ m, ((H m).stage (Fin.last (H m).eventCount)).ClosedSlab
@@ -303,8 +296,9 @@ theorem RetainedCoreHistory.exists_local_backward_limit_at_last_slab_end_of_trac
   have hyball (m : ℕ) : ∀ z ∈ riemannianBallOf
       (scaleMetric (Q₂ m) (zero_lt_one.trans_le (hQ₂ m)) (L (f (k m))).metric) (y m) 1,
       z.val ∈ U (f (k m)) := fun z hz =>
-    hxWU m (k m) (hk.id_le m) z (riemannianBallOf_scaleMetric_subset_of_le_P6L _ (hQpos _)
-      (zero_lt_one.trans_le (hQ₂ m)) (hQQ₂ m) _ _ hz)
+    hxWU m (k m) (hk.id_le m) z
+      (DifferentialGeometry.riemannianBallOf_scaleMetric_subset_of_le _ (hQpos _)
+        (zero_lt_one.trans_le (hQ₂ m)) (hQQ₂ m) _ hz)
   have hyU (m : ℕ) : (y m).val ∈ U (f (k m)) := by
     refine hyball m (y m) ?_
     change riemannianEDistOf _ (y m) (y m) < ENNReal.ofReal 1

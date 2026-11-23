@@ -29,18 +29,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-private theorem riemannianBallOf_scaleMetric_subset_of_le_P6L {N : Type*} [TopologicalSpace N]
-    [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N]
-    (g : SmoothRiemannianMetric ThreeModel N) {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (hab : a ≤ b)
-    (p : N) (r : ℝ) :
-    riemannianBallOf (scaleMetric b hb g) p r ⊆ riemannianBallOf (scaleMetric a ha g) p r := by
-  intro z hz
-  change riemannianEDistOf (scaleMetric a ha g) p z < ENNReal.ofReal r
-  have hz' : riemannianEDistOf (scaleMetric b hb g) p z < ENNReal.ofReal r := hz
-  rw [DifferentialGeometry.edistOf_scale] at hz' ⊢
-  refine lt_of_le_of_lt ?_ hz'
-  gcongr
-
 theorem RetainedCoreHistory.exists_local_backward_limit_with_comparison_at_last_slab_end
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
@@ -192,8 +180,9 @@ theorem RetainedCoreHistory.exists_local_backward_limit_with_comparison_at_last_
   have hyball (m : ℕ) : ∀ z ∈ riemannianBallOf
       (scaleMetric (Q₂ m) (zero_lt_one.trans_le (hQ₂ m)) (L (f (k m))).metric) (y m) 1,
       z.val ∈ U (f (k m)) := fun z hz =>
-    hxWU m (k m) (hk.id_le m) z (riemannianBallOf_scaleMetric_subset_of_le_P6L _ (hQpos _)
-      (zero_lt_one.trans_le (hQ₂ m)) (hQQ₂ m) _ _ hz)
+    hxWU m (k m) (hk.id_le m) z
+      (DifferentialGeometry.riemannianBallOf_scaleMetric_subset_of_le _ (hQpos _)
+        (zero_lt_one.trans_le (hQ₂ m)) (hQQ₂ m) _ hz)
   have hyU (m : ℕ) : (y m).val ∈ U (f (k m)) := by
     refine hyball m (y m) ?_
     change riemannianEDistOf _ (y m) (y m) < ENNReal.ofReal 1
