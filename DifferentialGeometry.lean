@@ -25966,8 +25966,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PrismAnnulusChart
 public import DifferentialGeometry.Topology.PiecewiseLinear.PrismAnnulusTransport
 public import DifferentialGeometry.Topology.PiecewiseLinear.PrismArc
 public import DifferentialGeometry.Topology.PiecewiseLinear.PrismBoundary
-public import DifferentialGeometry.Topology.PiecewiseLinear.PrismCornerChart
-public import DifferentialGeometry.Topology.PiecewiseLinear.PrismCornerTransport
 public import DifferentialGeometry.Topology.PiecewiseLinear.PrismDisk
 public import DifferentialGeometry.Topology.PiecewiseLinear.PrismDiskBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.PrismDiskPair
