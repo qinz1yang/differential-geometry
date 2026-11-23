@@ -13599,7 +13599,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitInterface
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitInterfaceProps
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitRegularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitSectionalLowerBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitSeedReduce
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitSequence
