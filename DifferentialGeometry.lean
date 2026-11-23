@@ -2744,7 +2744,6 @@ public import DifferentialGeometry.Analysis.Multilinear.Coordinates.PartialDeriv
 public import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
 public import DifferentialGeometry.Analysis.Multilinear.Curry.FiniteNorm
 public import DifferentialGeometry.Analysis.Multilinear.Curry.Products
-public import DifferentialGeometry.Analysis.Multilinear.Flip
 public import DifferentialGeometry.Analysis.Multilinear.Mixed.Fiber
 public import DifferentialGeometry.Analysis.Multilinear.Mixed.Multilinear
 public import DifferentialGeometry.Analysis.Multilinear.Mixed.Naturality
