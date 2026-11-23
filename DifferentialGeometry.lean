@@ -6902,7 +6902,6 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBCu
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBValue
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBValueZeroCurvature
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBaseDomain
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBuffer
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBufferSupply
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeChart
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCollar
