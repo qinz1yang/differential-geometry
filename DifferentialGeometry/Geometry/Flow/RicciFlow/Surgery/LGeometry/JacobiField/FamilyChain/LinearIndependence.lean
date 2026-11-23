@@ -47,27 +47,6 @@ private theorem isLRegularizedJacobi_jacobiFieldOf (B : ThreeSpace) {k : ℕ} (h
   rw [hone r hr, one_smul]
   rfl
 
-private theorem familyDeriv_add (k : ℕ) (B₁ B₂ : ThreeSpace) (s : ℝ) :
-    ch.familyDeriv k (B₁ + B₂) s = ch.familyDeriv k B₁ s + ch.familyDeriv k B₂ s :=
-  (mfderiv 𝓘(ℝ, ThreeSpace) ThreeModel (fun Z => ch.β k (Z, s))
-    (show ThreeSpace from Z₀.1)).map_add B₁ B₂
-
-private theorem familyDeriv_smul (k : ℕ) (c : ℝ) (B : ThreeSpace) (s : ℝ) :
-    ch.familyDeriv k (c • B) s = c • ch.familyDeriv k B s :=
-  (mfderiv 𝓘(ℝ, ThreeSpace) ThreeModel (fun Z => ch.β k (Z, s))
-    (show ThreeSpace from Z₀.1)).map_smul c B
-
-private theorem familyDeriv_zero (k : ℕ) (s : ℝ) : ch.familyDeriv k 0 s = 0 :=
-  (mfderiv 𝓘(ℝ, ThreeSpace) ThreeModel (fun Z => ch.β k (Z, s))
-    (show ThreeSpace from Z₀.1)).map_zero
-
-private theorem familyDeriv_sum {ι : Type*} (t : Finset ι) (k : ℕ) (B : ι → ThreeSpace) (s : ℝ) :
-    ch.familyDeriv k (∑ i ∈ t, B i) s = ∑ i ∈ t, ch.familyDeriv k (B i) s := by
-  classical
-  induction t using Finset.induction_on with
-  | empty => simpa using ch.familyDeriv_zero k s
-  | insert i t hi ih => rw [Finset.sum_insert hi, Finset.sum_insert hi, familyDeriv_add, ih]
-
 private theorem jacobiFieldOf_sum (a : Fin (Module.finrank ℝ ThreeSpace) → ℝ) :
     ch.jacobiFieldOf (∑ i, a i • chartModelBasis ThreeSpace i) =
       ∑ i, a i • ch.jacobiField i := by
@@ -75,9 +54,24 @@ private theorem jacobiFieldOf_sum (a : Fin (Module.finrank ℝ ThreeSpace) → �
   rw [Finset.sum_apply, Finset.sum_apply]
   change ch.bump k s • ch.familyDeriv k (∑ i, a i • chartModelBasis ThreeSpace i) s =
     ∑ i, a i • (ch.bump k s • ch.familyDeriv k (chartModelBasis ThreeSpace i) s)
-  rw [familyDeriv_sum, Finset.smul_sum]
+  have hsum : ch.familyDeriv k (∑ i, a i • chartModelBasis ThreeSpace i) s =
+      ∑ i, ch.familyDeriv k (a i • chartModelBasis ThreeSpace i) s := by
+    change (mfderiv 𝓘(ℝ, ThreeSpace) ThreeModel (fun Z => ch.β k (Z, s))
+        (show ThreeSpace from Z₀.1) (∑ i, a i • chartModelBasis ThreeSpace i) : ThreeSpace) =
+      ∑ i, (mfderiv 𝓘(ℝ, ThreeSpace) ThreeModel (fun Z => ch.β k (Z, s))
+        (show ThreeSpace from Z₀.1) (a i • chartModelBasis ThreeSpace i) : ThreeSpace)
+    exact map_sum _ _ _
+  have hsmul : ∀ i, ch.familyDeriv k (a i • chartModelBasis ThreeSpace i) s =
+      a i • ch.familyDeriv k (chartModelBasis ThreeSpace i) s := fun i => by
+    change (mfderiv 𝓘(ℝ, ThreeSpace) ThreeModel (fun Z => ch.β k (Z, s))
+        (show ThreeSpace from Z₀.1) (a i • chartModelBasis ThreeSpace i) : ThreeSpace) =
+      a i • (mfderiv 𝓘(ℝ, ThreeSpace) ThreeModel (fun Z => ch.β k (Z, s))
+        (show ThreeSpace from Z₀.1) (chartModelBasis ThreeSpace i) : ThreeSpace)
+    exact (mfderiv 𝓘(ℝ, ThreeSpace) ThreeModel (fun Z => ch.β k (Z, s))
+      (show ThreeSpace from Z₀.1)).map_smul (a i) (chartModelBasis ThreeSpace i)
+  rw [hsum, Finset.smul_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
-  rw [familyDeriv_smul, smul_comm]
+  rw [hsmul i, smul_comm]
 
 private theorem contMDiff_jacobiFieldOf (B : ThreeSpace) {k : ℕ} (hk : k < ch.n) :
     ContMDiff 𝓘(ℝ, ℝ) ThreeModel.tangent ∞ (fun t => (TotalSpace.mk' ThreeSpace (ch.γ k t)
