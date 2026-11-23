@@ -161,9 +161,6 @@ theorem circHeight_sphereFaceRadius (f : Fin 4) :
 def sphereLevelMapJ (R : ℝ) (θ : Metric.sphere (0 : E3) 1) : sphereW.Carrier :=
   cycleBallAmbient false (R • (θ : E3))
 
-theorem continuous_sphereLevelMapJ (R : ℝ) : Continuous (sphereLevelMapJ R) :=
-  continuous_ambient_false.comp (continuous_subtype_val.const_smul R)
-
 theorem injective_sphereLevelMapJ {R : ℝ} (hR : 0 < R) : Injective (sphereLevelMapJ R) := by
   intro θ θ' h
   exact Subtype.ext (smul_right_injective E3 hR.ne' (ambient_injective h))
@@ -199,7 +196,7 @@ def sphereLevelHomeomorphJ {R : ℝ} (hR : 0 < R) {A : Set sphereW.Carrier}
     (hA : A = {x | sphereHeight x = circHeight R}) :
     A ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 :=
   (Homeomorph.setCongr (hA.trans (range_sphereLevelMapJ hR).symm)).trans
-    ((continuous_sphereLevelMapJ R).isClosedEmbedding
+    ((continuous_ambient_false.comp (continuous_subtype_val.const_smul R)).isClosedEmbedding
       (injective_sphereLevelMapJ hR)).isEmbedding.toHomeomorph.symm
 
 def sphereFaceKind : Fin 4 → FaceKind 0 0 1
