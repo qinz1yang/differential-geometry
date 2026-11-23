@@ -33,7 +33,7 @@ private theorem exists_ball_neighborhood_of_disk
     isPLBall_convexHull_of_affineIndependent T hT hTcard
   have hDK : D ⊆ K.space := by
     rw [hKsp]
-    exact hDT.trans (openSimplex_subset_convexHull T)
+    exact hDT.trans (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull T)
   obtain ⟨K', M, -, hK'fin, hMK', hM, hMU, hMnhds⟩ :=
     hKball.isCombinatorialManifoldWithBoundary.exists_isSubdivision_neighborhood
       hD.isPolyhedron.isCompact hDK hU hDU

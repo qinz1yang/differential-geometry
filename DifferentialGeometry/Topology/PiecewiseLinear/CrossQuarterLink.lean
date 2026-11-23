@@ -348,7 +348,7 @@ theorem exists_quarterLink_complex {G : (ℝ × ℝ) × ℝ → (ℝ × ℝ) × 
     rintro i _ ⟨q, hq, rfl⟩
     rw [hK₀space]
     exact hrball (crossQuarterTriangle_subset_closedBall i hq)
-  have h0K₀ : (0 : (ℝ × ℝ) × ℝ) ∈ K₀.space := hK₀space ▸ openSimplex_subset_convexHull T h0T
+  have h0K₀ : (0 : (ℝ × ℝ) × ℝ) ∈ K₀.space := hK₀space ▸ DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull T h0T
   obtain ⟨K₁, hK₁, hK₁fin, h0K₁⟩ := exists_isSubdivision_singleton_mem K₀ h0K₀
   have : Finite K₁.faces := hK₁fin.to_subtype
   obtain ⟨K₂, hK₂, hK₂fin, hK₂Q⟩ := exists_isSubdivision_subcomplexes K₁

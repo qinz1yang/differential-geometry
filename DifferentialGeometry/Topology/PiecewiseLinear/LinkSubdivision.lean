@@ -26,7 +26,7 @@ theorem IsSubdivision.singleton_mem {K' K : Geometry.SimplicialComplex ℝ E}
   obtain ⟨t, ht, hsub⟩ := h.exists_face_subset hσ
   have hpt : p ∈ t :=
     (Geometry.SimplicialComplex.vertex_mem_convexHull_iff (K := K) hp ht).mp
-      (hsub (openSimplex_subset_convexHull _ hpσ))
+      (hsub (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hpσ))
   have hvert : ((carrierFace K' p : Finset E) : Set E) ⊆ convexHull ℝ (t : Set E) :=
     (subset_convexHull ℝ _).trans hsub
   have hsingle : ((carrierFace K' p : Finset E) : Set E) ⊆

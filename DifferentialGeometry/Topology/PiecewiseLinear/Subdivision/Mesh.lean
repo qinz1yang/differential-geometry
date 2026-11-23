@@ -240,14 +240,14 @@ theorem diam_le_of_mem_depthSubdivision_faces {N : ℕ} (hN : ∀ s ∈ K.faces,
       have hfne := (depthSubdivision K m (k + 1)).nonempty_of_mem_faces hf
       have hx := centroid_mem_openSimplex hfne
       have hxσ : f.centroid ℝ id ∈ convexHull ℝ (σ : Set E) :=
-        hfσ (openSimplex_subset_convexHull f hx)
+        hfσ (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull f hx)
       have hxK : f.centroid ℝ id ∈ (depthSubdivision K m k).space := by
         rw [hsub.space_eq]
         exact K.convexHull_subset_space hσ hxσ
       obtain ⟨g, hg, hxg⟩ := exists_face_mem_openSimplex _ hxK
       have hgσ := hsub.convexHull_subset_of_mem_openSimplex hσ hg hxg hxσ
       have hfg := (depthSubdivision_succ_isSubdivision K m k).convexHull_subset_of_mem_openSimplex
-        hg hf hx (openSimplex_subset_convexHull g hxg)
+        hg hf hx (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull g hxg)
       rw [hmin]
       exact (Metric.diam_mono hfg (hbdd g)).trans (ih hg hgσ)
 
@@ -312,7 +312,7 @@ theorem isSubdivision_depthLimit
       hxg hxσ
     exact (depthLimit K m).convexHull_subset_space
       ((mem_depthLimit_faces_iff_of_bound K m hσ hk₀ hgσ).mpr hg)
-      (openSimplex_subset_convexHull g hxg)
+      (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull g hxg)
 
 theorem locallyFinite_depthLimit_of_locallyFinite
     (hK : LocallyFinite fun s : K.faces =>

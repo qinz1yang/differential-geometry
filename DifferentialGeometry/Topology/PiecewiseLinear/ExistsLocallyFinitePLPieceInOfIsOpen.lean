@@ -450,7 +450,7 @@ theorem mem_levelComplex_faces_of_mem_space (i : ℕ) {v : EuclideanSpace ℝ (F
     add_smul_sub_mem_openSimplex hb hvhull hr0.le hr1
   have hyj : σ.centroid ℝ id + r • (v - σ.centroid ℝ id) ∈
       (T.levelComplex hcard (max m (i + 2))).space :=
-    (T.levelComplex hcard _).convexHull_subset_space hσj (openSimplex_subset_convexHull σ hyopen)
+    (T.levelComplex hcard _).convexHull_subset_space hσj (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull σ hyopen)
   have hFy : T.limitMap hcard (σ.centroid ℝ id + r • (v - σ.centroid ℝ id)) ∈
       T.limitMap hcard '' (T.levelComplex hcard (i + 2)).space := by
     rw [T.image_limitMap_levelComplex hcard]

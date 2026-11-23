@@ -118,9 +118,9 @@ theorem convexHull_subset_subcomplex_of_level_face_boundary_germ
   obtain ⟨y, hys, hylocal⟩ :=
     ((mem_closure_iff_frequently.mp hvcl).and_eventually hlocal).exists
   have hyM : y ∈ M.space :=
-    M.convexHull_subset_space hs (openSimplex_subset_convexHull s hys)
+    M.convexHull_subset_space hs (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hys)
   have hyB : y ∈ B.space :=
-    hylocal.mpr ⟨hyM, hslevel' (openSimplex_subset_convexHull s hys)⟩
+    hylocal.mpr ⟨hyM, hslevel' (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hys)⟩
   obtain ⟨t, ht, hyt⟩ := B.mem_space_iff.mp hyB
   have hst : s ⊆ t :=
     face_subset_of_mem_openSimplex_of_mem_convexHull M hs (hBM ht) hys hyt
@@ -157,7 +157,7 @@ theorem eq_height_iff_of_move_level_vertices_off_subcomplex
     change f (a v) = f p ↔ f (h v) = f p
     rw [hav v hv]
   have hnew : f (h x) = f p ↔ ∀ v ∈ s, f (h v) = f p := by
-    rw [ha (openSimplex_subset_convexHull s hxs)]
+    rw [ha (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxs)]
     change b x = f p ↔ ∀ v ∈ s, f (h v) = f p
     rcases hside s hs with hle | hge
     · have hb : ∀ v ∈ s, b v ≤ f p := fun v hv => by
@@ -194,7 +194,7 @@ theorem eq_height_iff_of_move_level_vertices_off_subcomplex
         (not_not.mpr (N.down_closed ht (Finset.singleton_subset_iff.mpr (hst hv))
           (Finset.singleton_nonempty v)))
     have hxp' : x ∈ ({p} : Set E) :=
-      convexHull_min hsp (convex_singleton p) (openSimplex_subset_convexHull s hxs)
+      convexHull_min hsp (convex_singleton p) (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxs)
     exact hxp (by simpa only [mem_singleton_iff] using hxp')
   · rintro ⟨hxold, hxnot⟩
     have hsold := hold.mp hxold
@@ -208,7 +208,7 @@ theorem eq_height_iff_of_move_level_vertices_off_subcomplex
       · exact hvp
       rcases hzero s hs hsold v hv hvN with hvp' | hsJ
       · exact (hvp hvp').elim
-      · have hxJ : x ∈ J := hsJ (openSimplex_subset_convexHull s hxs)
+      · have hxJ : x ∈ J := hsJ (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxs)
         have hxp : x = p := by
           by_contra hxp
           exact hxnot ⟨hxJ, by simpa only [mem_singleton_iff] using hxp⟩

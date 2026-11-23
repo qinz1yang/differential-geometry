@@ -533,7 +533,7 @@ theorem exterior_component (hh : IsEmbedding (U.domRestrict h))
       have hρτ := face_subset_of_mem_openSimplex_of_mem_convexHull _ hρ hτ hzρ hz
       have hvρ : v ∈ ρ := by
         by_contra hvρ
-        exact hzv.2 (mem_iUnion₂.mpr ⟨ρ, ⟨hρ, hvρ⟩, openSimplex_subset_convexHull ρ hzρ⟩)
+        exact hzv.2 (mem_iUnion₂.mpr ⟨ρ, ⟨hρ, hvρ⟩, DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull ρ hzρ⟩)
       exact hτt v (hρτ hvρ) hv
     have hfaceZ : ∀ τ ∈ 𝒦.complex.faces, (∀ u ∈ τ, u ∉ t.1) →
         ∀ z ∈ convexHull ℝ (τ : Set Ea), h (𝒦.map z) ∈ connectedComponentIn Obᶜ y →
@@ -575,7 +575,7 @@ theorem exterior_component (hh : IsEmbedding (U.domRestrict h))
           exact ⟨hzK, notMem_avoidingUnion_of_mem_openSimplex _ hτ hzτ hvτ⟩
         · have hτt' : ∀ v ∈ τ, v ∉ t.1 := fun v hv hvt => hτt ⟨v, hv, hvt⟩
           exact hZH (hfaceZ τ hτ hτt' u (subset_convexHull ℝ _ (Finset.mem_coe.mpr huτ)) huG
-            ⟨z, openSimplex_subset_convexHull τ hzτ, rfl⟩)
+            ⟨z, DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull τ hzτ, rfl⟩)
       · obtain ⟨ρ, hρ, hzρ⟩ := exists_face_mem_openSimplex 𝒦.complex hzK
         have hρt := face_subset_of_mem_openSimplex_of_mem_convexHull _ hρ t.2.1 hzρ hzt
         obtain ⟨v, hv⟩ := 𝒦.complex.nonempty_of_mem_faces hρ
@@ -602,7 +602,7 @@ theorem exterior_component (hh : IsEmbedding (U.domRestrict h))
           by_contra hcon
           apply hpt
           refine convexHull_mono (Finset.coe_subset.mpr fun v hv => ?_)
-            (openSimplex_subset_convexHull σ hpσ)
+            (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull σ hpσ)
           by_contra hvt
           exact hcon ⟨v, hv, hvt⟩
         have hσcard : σ.card ≤ 2 := by
@@ -629,7 +629,7 @@ theorem exterior_component (hh : IsEmbedding (U.domRestrict h))
             exact hσcard
         have haxK : ({a, x} : Finset Ea) ∈ 𝒦.complex.faces := hσeq ▸ hσ
         have hps : p ∈ segment ℝ a x := by
-          have hpσ' := openSimplex_subset_convexHull σ hpσ
+          have hpσ' := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull σ hpσ
           rwa [hσeq, Finset.coe_insert, Finset.coe_singleton, convexHull_pair] at hpσ'
         have hpa : p ≠ a := fun hpa =>
           hpt (hpa ▸ subset_convexHull ℝ _ (Finset.mem_coe.mpr hat))
@@ -662,7 +662,7 @@ theorem exterior_component (hh : IsEmbedding (U.domRestrict h))
         obtain ⟨u, hu⟩ := 𝒦.complex.nonempty_of_mem_faces hσ
         refine ⟨u, hu, hσt' u hu, ?_⟩
         change h (𝒦.map u) ∈ connectedComponentIn Obᶜ y
-        exact hfaceZ σ hσ hσt' p (openSimplex_subset_convexHull σ hpσ) hyZ
+        exact hfaceZ σ hσ hσt' p (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull σ hpσ) hyZ
           ⟨u, subset_convexHull ℝ _ (Finset.mem_coe.mpr hu), rfl⟩
     let k : 𝒦.complex.space → U := fun z => ⟨𝒦.map z, 𝒦.bijOn.mapsTo z.2⟩
     have hk : IsEmbedding k := 𝒦.isEmbedding.codRestrict U fun z => 𝒦.bijOn.mapsTo z.2

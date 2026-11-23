@@ -46,7 +46,7 @@ theorem closure_sdiff_slab_eq_subcomplexGeneratedBy_inter
   have hTreg : closure (interior (convexHull ℝ (T : Set E))) = convexHull ℝ (T : Set E) := by
     rw [interior_convexHull_eq_openSimplex (K.indep hT) hcard]
     exact Subset.antisymm
-      (closure_minimal (openSimplex_subset_convexHull T) (T.finite_toSet.isCompact_convexHull
+      (closure_minimal (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull T) (T.finite_toSet.isCompact_convexHull
           ℝ).isClosed)
       (convexHull_subset_closure_openSimplex (K.nonempty_of_mem_faces hT))
   change _ = R.space ∩ ℓ ⁻¹' Icc a b

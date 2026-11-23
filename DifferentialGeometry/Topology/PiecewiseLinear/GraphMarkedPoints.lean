@@ -113,7 +113,7 @@ theorem exists_singleton_splittingDisk_inter_boundary_residual
       intro y hy
       obtain ⟨d, hd, rfl⟩ := Finset.mem_image.mp hy
       simp only [hDsingle d hd, mem_singleton_iff]
-    exact convexHull_min hqsub (convex_singleton _) (openSimplex_subset_convexHull _ hxq)
+    exact convexHull_min hqsub (convex_singleton _) (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hxq)
   · rintro x rfl
     have hDflag : IsFlag (barycentricSubdivision K) {f} :=
       ⟨fun d hd => (Finset.mem_singleton.mp hd).symm ▸ hf,

@@ -186,7 +186,7 @@ theorem isPathConnected_faceTorus (hh : IsEmbedding (U.domRestrict h))
       have h1 := Finset.card_le_card hσe
       rw [heq, hcard] at h1
       omega
-    exact ⟨𝒦.map p, mem_iUnion₂.mpr ⟨σ, hσss, p, openSimplex_subset_convexHull σ hpσ, rfl⟩, rfl⟩
+    exact ⟨𝒦.map p, mem_iUnion₂.mpr ⟨σ, hσss, p, DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull σ hpσ, rfl⟩, rfl⟩
   have hwPC : IsPathConnected (vertexBallImage src f₁ w) :=
     (hcell (.vertexBall w)).isPathConnected.image' (hf₁.continuousOn.mono (hNV w))
   have hwT : vertexBallImage src f₁ w ⊆
@@ -281,7 +281,7 @@ theorem exists_faceTorusAuxiliary (hh : IsEmbedding (U.domRestrict h))
         Finset.card_pos.mp (by rw [Finset.card_erase_of_mem hvt, t.2.2]; omega)
       refine (convexHull_subset_closure_openSimplex hne).trans (closure_mono ?_)
       intro z hz
-      refine ⟨mem_iUnion₂.mpr ⟨v, hvt, openSimplex_subset_convexHull _ hz⟩, fun hzs => ?_⟩
+      refine ⟨mem_iUnion₂.mpr ⟨v, hvt, DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hz⟩, fun hzs => ?_⟩
       rw [← hteq] at hzs
       have hsubset := face_subset_of_mem_openSimplex_of_mem_convexHull _ (hfacet v hvt)
         (hfacet d hdt) hz hzs

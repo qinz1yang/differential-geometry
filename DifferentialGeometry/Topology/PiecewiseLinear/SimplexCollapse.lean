@@ -391,7 +391,7 @@ theorem exists_inner_triangle_collapse [FiniteDimensional ℝ E]
     intro v hv
     simp only [t₁, Finset.mem_coe, Finset.mem_insert, Finset.mem_singleton] at hv
     rcases hv with rfl | rfl | rfl
-    · exact openSimplex_subset_convexHull _ hmem₁
+    · exact DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hmem₁
     · exact subset_convexHull ℝ _ (by simp [t])
     · exact subset_convexHull ℝ _ (by simp [t])
   have hsub₂ : convexHull ℝ (t₂ : Set E) ⊆ convexHull ℝ (t₁ : Set E) := by
@@ -399,7 +399,7 @@ theorem exists_inner_triangle_collapse [FiniteDimensional ℝ E]
     intro v hv
     simp only [t₂, Finset.mem_coe, Finset.mem_insert, Finset.mem_singleton] at hv
     rcases hv with rfl | rfl | rfl
-    · exact openSimplex_subset_convexHull _ hmem₂
+    · exact DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hmem₂
     · exact subset_convexHull ℝ _ (by simp [t₁])
     · exact subset_convexHull ℝ _ (by simp [t₁])
   have hopen : interior (convexHull ℝ (t : Set E)) = Analysis.Convex.openSimplex t :=

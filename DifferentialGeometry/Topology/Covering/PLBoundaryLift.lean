@@ -118,7 +118,7 @@ theorem exists_simplicialMap_lift_image_subcomplexes
   have hCbd : C.faces ⊆ (boundaryComplex (n + 1) L).faces := by
     intro s hs
     have hcent := centroid_mem_openSimplex_of_mem_faces C s hs
-    have hxC := C.convexHull_subset_space hs (openSimplex_subset_convexHull s hcent)
+    have hxC := C.convexHull_subset_space hs (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hcent)
     exact mem_faces_of_mem_openSimplex_of_mem_space (boundaryComplex_faces_subset (n + 1) L)
       (hCL hs) hcent (htrace.superset hxC).2
   refine ⟨ψ, hψ, A, C, hAfinite, hCfinite, hAL, hCA, hCbd, ?_,

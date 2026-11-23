@@ -17,9 +17,9 @@ theorem convexHull_subset_closure_connectedComponentIn_sdiff
     convexHull ℝ (s : Set E) ⊆ closure (connectedComponentIn (K.space \ L.space) p) := by
   have hsL : s ∉ L.faces := fun h =>
     (connectedComponentIn_subset (K.space \ L.space) p hx).2
-      (L.convexHull_subset_space h (openSimplex_subset_convexHull s hxs))
+      (L.convexHull_subset_space h (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxs))
   have hopen : Analysis.Convex.openSimplex s ⊆ K.space \ L.space := fun y hy =>
-    ⟨K.convexHull_subset_space hs (openSimplex_subset_convexHull s hy),
+    ⟨K.convexHull_subset_space hs (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hy),
       notMem_space_of_notMem_faces hLK hs hsL hy⟩
   have hsub := (convex_openSimplex s).isPreconnected.subset_connectedComponentIn hxs hopen
   rw [← connectedComponentIn_eq hx] at hsub
@@ -40,7 +40,7 @@ theorem restrict_closure_connectedComponentIn_sdiff_space [FiniteDimensional ℝ
     (connectedComponentIn_subset (K.space \ L.space) p hx).1
   exact (restrict K _).convexHull_subset_space
     ⟨hs, convexHull_subset_closure_connectedComponentIn_sdiff K L hLK hs hxs hx⟩
-    (openSimplex_subset_convexHull s hxs)
+    (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxs)
 
 theorem isPolyhedron_closure_connectedComponentIn_sdiff_of_subset [FiniteDimensional ℝ E]
     (K L : Geometry.SimplicialComplex ℝ E) [Finite K.faces] [Finite L.faces]

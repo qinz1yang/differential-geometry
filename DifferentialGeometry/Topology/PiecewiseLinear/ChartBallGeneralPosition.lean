@@ -137,7 +137,7 @@ theorem exists_isPLBall_transverse_of_isPLBall {P A U : Set (EuclideanSpace ℝ 
       apply hσN
       have hxM : x ∈ M.space := by
         rw [← hM'M.space_eq]
-        exact M'.convexHull_subset_space hσ (openSimplex_subset_convexHull σ hxσ)
+        exact M'.convexHull_subset_space hσ (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull σ hxσ)
       have hxX : x ∈ M.space ∩ L.space := ⟨hxM, hxL⟩
       rw [hX] at hxX
       obtain ⟨τ, ⟨hτ, hτX⟩, hxτ⟩ := mem_iUnion₂.mp hxX

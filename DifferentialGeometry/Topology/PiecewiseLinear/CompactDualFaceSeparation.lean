@@ -50,7 +50,7 @@ theorem disjoint_compactDualFaceDisk
   have hxS := compactDualFaceDisk_subset_openSimplex M K hKM s hxs
   have hxT := compactDualFaceDisk_subset_openSimplex M K hKM t hxt
   have hst' := face_subset_of_mem_openSimplex_of_mem_convexHull K s.2.1 t.2.1 hxS
-    (openSimplex_subset_convexHull _ hxT)
+    (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hxT)
   exact hst (Subtype.ext (Finset.eq_of_subset_of_card_le hst' (by rw [s.2.2, t.2.2])))
 
 open Classical in
@@ -62,7 +62,7 @@ theorem compactDualFaceDisk_inter_neighborhood_subset_boundary
   rintro x ⟨hxF, hxN⟩
   obtain ⟨v, hv, hxV⟩ := mem_iUnion₂.mp hxN
   have hxS : x ∈ convexHull ℝ (s.1 : Set E3) :=
-    openSimplex_subset_convexHull _ (compactDualFaceDisk_subset_openSimplex M K hKM s hxF)
+    DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ (compactDualFaceDisk_subset_openSimplex M K hKM s hxF)
   have hvs : v ∈ s.1 := by
     by_contra hvs
     have hzero := graphDualCell_space_inter_convexHull_eq_empty
