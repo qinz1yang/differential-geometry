@@ -35,16 +35,6 @@ noncomputable def fiberNormSqSummand
     (fun k => e (J k))) ^ 2
 
 omit [FiniteDimensional ℝ E] in
-lemma fiberNormSqSummand_nonneg
-    (g : SmoothRiemannianMetric I M) (b : M) (r s : ℕ)
-    (T : TensorRSSpace r s I b)
-    (n : ℕ) (e : Fin n → TangentSpace I b)
-    (K : Fin r → Fin n) (J : Fin s → Fin n) :
-    0 ≤ fiberNormSqSummand (I := I) (M := M) g b r s T n e K J := by
-  unfold fiberNormSqSummand
-  exact sq_nonneg _
-
-omit [FiniteDimensional ℝ E] in
 private lemma fiberNormSqSummand_zero
     (g : SmoothRiemannianMetric I M) (b : M) (r s : ℕ)
     (n : ℕ) (e : Fin n → TangentSpace I b)
@@ -80,7 +70,7 @@ theorem riemannianFiberNormSq_nonneg
   unfold riemannianFiberNormSq
   refine Finset.sum_nonneg (fun K _ => ?_)
   refine Finset.sum_nonneg (fun J _ => ?_)
-  exact fiberNormSqSummand_nonneg (I := I) (M := M) g b r s T _ _ K J
+  simpa only [fiberNormSqSummand] using sq_nonneg _
 
 theorem riemannianFiberNormSq_zero
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (b : M) :

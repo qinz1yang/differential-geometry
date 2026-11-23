@@ -13,7 +13,6 @@ public import DifferentialGeometry.Analysis.Calculus.Manifold.GramUpperBound
 
 open DifferentialGeometry.TensorMetric
   (fiberNormSqSummand
-    fiberNormSqSummand_nonneg
     riemannianFiberNormSq)
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
@@ -473,7 +472,14 @@ theorem riemannianFiberNormSq_le_chartAlpha_summand_sum_on_pouTsupport
     intro I' _
     refine Finset.sum_nonneg ?_
     intro J' _
-    exact fiberNormSqSummand_nonneg (I := I) (M := M) g b r s _ _ _ I' J'
+    simpa only [fiberNormSqSummand] using
+      sq_nonneg (Tensor0SSpace.eval
+        (((S.toSection b) : Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b)
+          ((tensor0SSpaceFiberContinuousLinearEquiv (I := I) r b).symm
+            ((ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin r) ℝ).compContinuousLinearMap
+              (fun k => g.inner b
+                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (I' k) b)))))
+        (fun k => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (J' k) b))
   set RHSinner : ℝ :=
     ∑ I' : Fin r → Fin (Module.finrank ℝ E),
       ∑ J' : Fin s → Fin (Module.finrank ℝ E),
