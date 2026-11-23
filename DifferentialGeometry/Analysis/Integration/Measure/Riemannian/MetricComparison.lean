@@ -20,18 +20,6 @@ section MatrixDet
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-private lemma det_le_one_of_dotProduct
-    {A : Matrix ι ι Real} (hA : A.PosSemidef)
-    (hray : ∀ x : ι → Real, x ⬝ᵥ (A *ᵥ x) ≤ x ⬝ᵥ x) :
-    A.det ≤ 1 := by
-  exact Matrix.det_le_one_of_posSemidef_of_dotProduct_le_self hA hray
-
-private lemma det_le_of_quad_le
-    {A B : Matrix ι ι Real} (hA : A.PosSemidef) (hB : B.PosDef)
-    (hAB : ∀ x : ι → Real, x ⬝ᵥ (A *ᵥ x) ≤ x ⬝ᵥ (B *ᵥ x)) :
-    A.det ≤ B.det := by
-  exact Matrix.det_le_det_of_posDef_of_dotProduct_le hA hB hAB
-
 end MatrixDet
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]

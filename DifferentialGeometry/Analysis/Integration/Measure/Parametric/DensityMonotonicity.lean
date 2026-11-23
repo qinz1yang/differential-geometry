@@ -40,18 +40,6 @@ lemma det_le_one_of_rayleigh
   · exact_mod_cast hA.eigenvalues_nonneg i
   · exact_mod_cast eigenvalues_le_of_rayleigh hA.isHermitian hray i
 
-private lemma det_le_one_of_dotProduct
-    {A : Matrix ι ι Real} (hA : A.PosSemidef)
-    (hray : ∀ x : ι → Real, x ⬝ᵥ (A *ᵥ x) ≤ x ⬝ᵥ x) :
-    A.det ≤ 1 := by
-  exact Matrix.det_le_one_of_posSemidef_of_dotProduct_le_self hA hray
-
-private lemma det_le_of_quad_le
-    {A B : Matrix ι ι Real} (hA : A.PosSemidef) (hB : B.PosDef)
-    (hAB : ∀ x : ι → Real, x ⬝ᵥ (A *ᵥ x) ≤ x ⬝ᵥ (B *ᵥ x)) :
-    A.det ≤ B.det := by
-  exact Matrix.det_le_det_of_posDef_of_dotProduct_le hA hB hAB
-
 end MatrixDet
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
