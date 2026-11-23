@@ -123,15 +123,13 @@ def kappaLevel (A : ℝ) : ℕ := Nat.find (DifferentialGeometry.Analysis.exists
 
 def levelRep (A : ℝ) : ℝ := 12 * 3 ^ kappaLevel A
 
-theorem lt_levelRep (A : ℝ) : A < levelRep A :=
-  Nat.find_spec (DifferentialGeometry.Analysis.exists_lt_levelRep A)
-
 theorem discreteLevel_le_iff {A : ℝ} {m : ℕ} : kappaLevel A ≤ m ↔ A < 12 * 3 ^ m := by
   constructor
   · intro h
     have h3 : (3 : ℝ) ^ kappaLevel A ≤ 3 ^ m := pow_le_pow_right₀ (by norm_num) h
-    have h4 := lt_levelRep A
-    unfold levelRep at h4
+    have hlt : A < levelRep A :=
+      Nat.find_spec (DifferentialGeometry.Analysis.exists_lt_levelRep A)
+    unfold levelRep at hlt
     linarith
   · intro h
     exact Nat.find_min' (DifferentialGeometry.Analysis.exists_lt_levelRep A) h
@@ -141,8 +139,10 @@ theorem le_of_lt_kappaLevel {A : ℝ} {m : ℕ} (h : m < kappaLevel A) :
   by_contra hc
   exact absurd (discreteLevel_le_iff.mpr (not_le.mp hc)) (not_le.mpr h)
 
-theorem discreteLevel_mono : Monotone kappaLevel := fun _ A' h =>
-  discreteLevel_le_iff.mpr (lt_of_le_of_lt h (lt_levelRep A'))
+theorem discreteLevel_mono : Monotone kappaLevel := fun _ A' h => by
+  have hlt : A' < levelRep A' :=
+    Nat.find_spec (DifferentialGeometry.Analysis.exists_lt_levelRep A')
+  exact discreteLevel_le_iff.mpr (lt_of_le_of_lt h hlt)
 
 theorem levelRep_mono : Monotone levelRep := fun A A' h => by
   unfold levelRep
@@ -200,8 +200,10 @@ theorem clog_boundary (m : ℕ) :
 theorem level_request_dominates {ι : Type*} (Good : ℝ → ι → Prop) (req : ℕ → ι)
     (hreq : ∀ m : ℕ, Good (12 * 3 ^ m) (req m))
     (hvalid : ∀ A A' x, A ≤ A' → Good A' x → Good A x) (A : ℝ) :
-    Good A (req (kappaLevel A)) :=
-  hvalid A _ _ (lt_levelRep A).le (hreq _)
+    Good A (req (kappaLevel A)) := by
+  have hlt : A < levelRep A :=
+    Nat.find_spec (DifferentialGeometry.Analysis.exists_lt_levelRep A)
+  exact hvalid A _ _ hlt.le (hreq _)
 
 theorem level_block_supply {ι : Type*} (Good : ℕ → ℝ → ι → Prop) (Dom : ι → ι → Prop)
     (req : ℕ → ℕ → ι) (supply : ℕ → ι)

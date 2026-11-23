@@ -86,12 +86,6 @@ theorem harnackCarrierModel_finrank_pos
   simpa [pow_one] using
     Nat.add_pos_right (Module.finrank Real (HamiltonHarnackTwoForm E)) hE
 
-theorem harnackCarrierModel_nontrivial
-    [NeZero (Module.finrank Real E)] :
-    Nontrivial (HarnackCarrierModel (E := E)) :=
-  Module.nontrivial_of_finrank_pos (R := Real)
-    harnackCarrierModel_finrank_pos
-
 abbrev HarnackTwoFormTotal :=
   Bundle.TotalSpace (HamiltonHarnackTwoForm E)
     (fun x : M => HamiltonHarnackTwoForm (TangentSpace I x))
@@ -234,7 +228,8 @@ theorem harnackCarrierNormSq_level_isCompact
         p.proj ∈ K ∧
           harnackCarrierNormSq (E := E) (I := I) (M := M) g p = 1} := by
   let _ : Nontrivial (HarnackCarrierModel (E := E)) :=
-    harnackCarrierModel_nontrivial
+    Module.nontrivial_of_finrank_pos (R := Real)
+      harnackCarrierModel_finrank_pos
   let _ : LocallyCompactSpace M :=
     Manifold.locallyCompact_of_finiteDimensional I
   exact DifferentialGeometry.Topology.quadratic_level_isCompact

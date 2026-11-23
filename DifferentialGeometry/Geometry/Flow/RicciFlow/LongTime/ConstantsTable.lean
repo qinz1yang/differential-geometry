@@ -354,10 +354,6 @@ theorem one_le_p6Constant (C : ClosedBirthConstants) (Ccore Cu Cε : ℝ) :
     1 ≤ p6Constant C Ccore Cu Cε :=
   (one_le_first_total_ceiling C Ccore Cu).trans (firstTotalCeiling_le_augmentedCombinedCeiling C Ccore Cu Cε)
 
-theorem Ceps_toNNReal_le_p6Constant (C : ClosedBirthConstants) (Ccore Cu Cε : ℝ) :
-    Cε.toNNReal ≤ (p6Constant C Ccore Cu Cε).toNNReal :=
-  Real.toNNReal_le_toNNReal (Ceps_le_p6Constant C Ccore Cu Cε)
-
 theorem p6Constant_accommodates (C : ClosedBirthConstants) (Ccore Cu Cε : ℝ) :
     Cε ≤ p6Constant C Ccore Cu Cε ∧ Cε ≤ p6Constant C Ccore Cu Cε ∧
       Cε.toNNReal ≤ (p6Constant C Ccore Cu Cε).toNNReal ∧
@@ -365,7 +361,8 @@ theorem p6Constant_accommodates (C : ClosedBirthConstants) (Ccore Cu Cε : ℝ) 
       secondTotalCeiling C Ccore Cu ≤ p6Constant C Ccore Cu Cε ∧
       C.Ctime ≤ (p6Constant C Ccore Cu Cε).toNNReal :=
   ⟨Ceps_le_p6Constant C Ccore Cu Cε, Ceps_le_p6Constant C Ccore Cu Cε,
-    Ceps_toNNReal_le_p6Constant C Ccore Cu Cε, firstTotalCeiling_le_augmentedCombinedCeiling C Ccore Cu Cε,
+    Real.toNNReal_le_toNNReal (Ceps_le_p6Constant C Ccore Cu Cε),
+    firstTotalCeiling_le_augmentedCombinedCeiling C Ccore Cu Cε,
     secondTotalCeiling_le_augmentedCombinedCeiling C Ccore Cu Cε, (by simpa using Real.toNNReal_le_toNNReal (Ctime_le_p6Constant C Ccore Cu Cε))⟩
 
 end DifferentialGeometry.RicciFlow.Surgery
