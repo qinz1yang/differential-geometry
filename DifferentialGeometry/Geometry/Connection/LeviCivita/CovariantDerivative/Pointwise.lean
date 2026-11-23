@@ -53,24 +53,6 @@ private noncomputable def inverseMfderivAtImage
     TangentSpace I (Φ x) →L[ℝ] TangentSpace I x :=
   (Φ.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x).symm
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [SigmaCompactSpace M]
-    [T2Space M] [BoundarylessManifold I M] in
-private lemma mfderiv_apply_inverseMfderivAtImage
-    (Φ : M ≃ₘ⟮I, I⟯ M) (x : M) (w : TangentSpace I (Φ x)) :
-    mfderiv I I (⇑Φ) x (inverseMfderivAtImage (I := I) Φ x w) = w := by
-  change (Φ.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x)
-    ((Φ.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x).symm w) = w
-  exact ContinuousLinearEquiv.apply_symm_apply _ w
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [SigmaCompactSpace M]
-    [T2Space M] [BoundarylessManifold I M] in
-private lemma inverseMfderivAtImage_apply_mfderiv
-    (Φ : M ≃ₘ⟮I, I⟯ M) (x : M) (v : TangentSpace I x) :
-    inverseMfderivAtImage (I := I) Φ x (mfderiv I I (⇑Φ) x v) = v := by
-  change (Φ.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x).symm
-    ((Φ.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x) v) = v
-  exact ContinuousLinearEquiv.symm_apply_apply _ v
-
 private def conjCovFun
     (g : SmoothRiemannianMetric I M) (Φ : M ≃ₘ⟮I, I⟯ M)
     (Y : ∀ x : M, TangentSpace I x) (x : M) :
@@ -175,8 +157,10 @@ private lemma conjCovFun_torsion_free
             (Diffeomorph.pushforward Φ Y) (Φ x)) := by rw [hAB]
     _ = (VectorField.mlieBracket I X Y) x := by
       rw [hbracket]
-      exact inverseMfderivAtImage_apply_mfderiv (I := I) Φ x
-        ((VectorField.mlieBracket I X Y) x)
+      change (Φ.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x).symm
+        ((Φ.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x)
+          ((VectorField.mlieBracket I X Y) x)) = _
+      exact ContinuousLinearEquiv.symm_apply_apply _ _
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 omit [SigmaCompactSpace M] in
@@ -269,7 +253,9 @@ private lemma conjCovFun_metric_compatible
         = (leviCivitaConnection (I := I) g).toFun (Diffeomorph.pushforward Φ Y) (Φ x)
             (mfderiv I I (⇑Φ) x v) := by
       simp only [conjCovFun_apply]
-      exact mfderiv_apply_inverseMfderivAtImage (I := I) Φ x _
+      change (Φ.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x)
+        ((Φ.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x).symm _) = _
+      exact ContinuousLinearEquiv.apply_symm_apply _ _
     have h2 : mfderiv I I (⇑Φ) x (Z x) = Diffeomorph.pushforward Φ Z (Φ x) :=
       (Diffeomorph.pushforward_image (I := I) Φ Z x).symm
     rw [h1, h2]
@@ -286,7 +272,9 @@ private lemma conjCovFun_metric_compatible
         = (leviCivitaConnection (I := I) g).toFun (Diffeomorph.pushforward Φ Z) (Φ x)
             (mfderiv I I (⇑Φ) x v) := by
       simp only [conjCovFun_apply]
-      exact mfderiv_apply_inverseMfderivAtImage (I := I) Φ x _
+      change (Φ.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x)
+        ((Φ.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x).symm _) = _
+      exact ContinuousLinearEquiv.apply_symm_apply _ _
     rw [h1, h2]
   rw [hrhs1, hrhs2]
 
@@ -353,6 +341,8 @@ theorem leviCivitaConnection_covariantDerivative_pullback_pointwise
   rw [show v = V x from hVx.symm] at *
   rw [hKey]
   simp only [conjCovFun_apply]
-  exact mfderiv_apply_inverseMfderivAtImage (I := I) Φ x _
+  change (Φ.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x)
+    ((Φ.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x).symm _) = _
+  exact ContinuousLinearEquiv.apply_symm_apply _ _
 
 end DifferentialGeometry.Geometry.Connection
