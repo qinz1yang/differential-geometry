@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Connection.Laplacian.TensorConnLaplacian
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorCommutator.Defs
 
 @[expose] public section
 
@@ -69,13 +70,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [T2Space M] [BoundarylessManifold I M]
 
-omit [T2Space M] [BoundarylessManifold I M] in
-noncomputable abbrev tensorCov (g : SmoothRiemannianMetric I M) (r s : ℕ) :
-    CovariantDerivative I (TensorRSModel r s ℝ E) (fun x : M => TensorRSSpace r s I x) :=
-  let : CovariantDerivative.ContMDiffCovariantDerivative
-      (leviCivitaConnection (I := I) g) ∞ :=leviCivitaConnection_contMDiffCovariantDerivative (I := I) g
-  TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)
-
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [BoundarylessManifold I M] in
@@ -132,13 +126,6 @@ theorem tensorRicciCommutator_self
   let : CovariantDerivative.ContMDiffCovariantDerivative
       (leviCivitaConnection (I := I) g) ∞ :=leviCivitaConnection_contMDiffCovariantDerivative (I := I) g
   exact riemannSec_self_eq_zero (TensorRSNabla.tensorRSCovariantDerivative I M r s (leviCivitaConnection (I := I) g)) X T x
-
-noncomputable def tensorSecondCovDeriv
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (X Y : Π b : M, TangentSpace I b) (T : Π b : M, TensorRSSpace r s I b) (x : M) :
-    TensorRSSpace r s I x :=
-  (tensorCov (I := I) g r s).toFun (covApply (tensorCov (I := I) g r s) Y T) x (X x) -
-    (tensorCov (I := I) g r s).toFun T x ((leviCivitaConnection (I := I) g).toFun Y x (X x))
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in

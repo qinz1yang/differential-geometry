@@ -9919,6 +9919,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identiti
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.SecondBianchi
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorCommutator
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorCommutator.Defs
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorThirdOrder
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ImageAnnihilatorNaturality
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ImageLine
