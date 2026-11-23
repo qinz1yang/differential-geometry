@@ -265,7 +265,7 @@ theorem exists_background_smooth_ricciDeTurck_solution_of_adapted_solution
     (hlo : IsAdaptedBackgroundLowRegularitySolution (I := I) (M := M) g g_bg K hT hT1
       uLo gforce Rcap Ctop₂ Kr2 Kr1 Kcap) :
     Nonempty (BackgroundSmoothRicciDeTurckSolution (I := I) (M := M) g g_bg K T) := by
-  have hsolve := hlo.toIsBackgroundLowRegularitySolutionAt
+  have hsolve := And.left hlo
   exact exists_background_smooth_ricciDeTurck_solution_of_all_order_mode_bounds (I := I) (M := M) g g_bg K hsolve.bounds
     hT hT1 uLo gforce hsolve.solve
       (per_mode_limit_weighted_energy_bound_all_orders_background (I := I) (M := M)

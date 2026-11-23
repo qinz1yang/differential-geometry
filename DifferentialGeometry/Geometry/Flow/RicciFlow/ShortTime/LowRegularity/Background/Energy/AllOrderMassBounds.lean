@@ -42,7 +42,7 @@ theorem exists_galerkin_approximation_with_uniform_all_order_energy_bounds_backg
         (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T),
       HasUniformGalerkinEnergyBounds (I := I) (M := M) g₀ gforce fseq := by
   classical
-  have hsol := hlo.toIsBackgroundLowRegularitySolutionAt
+  have hsol := And.left hlo
   obtain ⟨fseq, hpath⟩ := exists_galerkin_approximation_energy_five_bound_background (I := I) (M := M)
     g₀ g_bg K hT hT1 u gforce hlo
   obtain ⟨A, B, hgate, _hA3, _hB3, ε, hε, hbudget⟩ := hlo.exists_absorption_constants_and_margin

@@ -77,9 +77,9 @@ theorem exists_galerkin_approximation_energy_five_bound_background
       solution fLo Rcap Ctop₂ Kr2 Kr1 Kcap) :
     ∃ (fseq : ℕ → timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T),
       HasGalerkinApproximationEnergyFiveBoundBackground (I := I) (M := M) g₀ g_bg K solution fLo
-        hlo.toIsBackgroundLowRegularitySolutionAt fseq := by
+        (And.left hlo) fseq := by
   classical
-  have hsol := hlo.toIsBackgroundLowRegularitySolutionAt
+  have hsol := And.left hlo
   obtain ⟨fseq, _hconv, hmode, hpack⟩ :=
     exists_galerkin_projected_forcing_sequence_with_mode_convergence_background (I := I) (M := M) g₀ g_bg K hT hT1 solution fLo hsol
   obtain ⟨A, B, hgate, hA3, hB3, ε, hε, hbudget⟩ := hlo.exists_absorption_constants_and_margin

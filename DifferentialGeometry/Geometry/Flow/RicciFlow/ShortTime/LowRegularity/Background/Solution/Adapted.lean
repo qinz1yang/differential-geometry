@@ -55,18 +55,12 @@ variable {g₀ g_bg : SmoothRiemannianMetric I M} {K : LowRegularityBoundParamet
   {gforce : timeL2
     (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T}
 
-theorem toIsBackgroundLowRegularitySolutionAt
-    (h : IsAdaptedBackgroundLowRegularitySolution (I := I) (M := M) g₀ g_bg K hT hT1
-      u gforce Rcap Ctop₂ Kr2 Kr1 Kcap) :
-    IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g₀ g_bg K hT hT1 u gforce Rcap :=
-  h.1
-
 theorem toIsBackgroundLowRegularitySolution
     (h : IsAdaptedBackgroundLowRegularitySolution (I := I) (M := M) g₀ g_bg K hT hT1
       u gforce Rcap Ctop₂ Kr2 Kr1 Kcap) :
     IsBackgroundLowRegularitySolution (I := I) (M := M) g₀ g_bg K
-      h.toIsBackgroundLowRegularitySolutionAt.bounds hT hT1 u gforce :=
-  h.toIsBackgroundLowRegularitySolutionAt.solve
+      (And.left h).bounds hT hT1 u gforce :=
+  (And.left h).solve
 
 theorem toHasGalerkinEnergyThreeBoundBackground
     (h : IsAdaptedBackgroundLowRegularitySolution (I := I) (M := M) g₀ g_bg K hT hT1
