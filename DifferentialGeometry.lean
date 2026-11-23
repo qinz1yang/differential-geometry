@@ -12047,7 +12047,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalTim
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalWindowSupply
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalWindowSupplySpatialCeilings
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalWindowsSupply
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalWitnessStability
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapBirthBudget
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapBirthBudgetCutoffRecords
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapBirthBudgetKernel
@@ -12534,7 +12533,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffRecord
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffThreshold
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffWindowRescale
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DecoupledAncientWitness
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DecoupledPrecision
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DeepBodyDistance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DeepJoin
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DeepTranslate
