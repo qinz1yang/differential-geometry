@@ -52,7 +52,8 @@ theorem isCompact_preimage_backwardSurvivorTerminalFaceMap
     (K : Set (H.event i).incoming.terminalRegularOpen) (hK : IsCompact K)
     (htrace : ∀ x ∈ K, Nonempty (BackwardPointTrace H first i.castSucc hle x.val)) :
     IsCompact (H.backwardSurvivorTerminalFaceMap first i hle ⁻¹' K) :=
-  ((H.backwardSurvivorTerminalFaceMap_isOpenEmbedding first i hle).isCompact_preimage_iff
+  (_root_.Topology.IsInducing.isCompact_preimage_iff
+    (H.backwardSurvivorTerminalFaceMap_isOpenEmbedding first i hle).isInducing
     (fun x hx => (H.mem_range_backwardSurvivorTerminalFaceMap_iff first i hle x).mpr
       (htrace x hx))).mpr hK
 
@@ -68,7 +69,9 @@ theorem preimage_interior_backwardSurvivorTerminalFaceMap
     (K : Set (H.event i).incoming.terminalRegularOpen) :
     H.backwardSurvivorTerminalFaceMap first i hle ⁻¹' interior K =
       interior (H.backwardSurvivorTerminalFaceMap first i hle ⁻¹' K) :=
-  (H.backwardSurvivorTerminalFaceMap_isOpenEmbedding first i hle).preimage_interior K
+  _root_.IsOpenMap.preimage_interior_eq_interior_preimage
+    (H.backwardSurvivorTerminalFaceMap_isOpenEmbedding first i hle).isOpenMap
+    (H.backwardSurvivorTerminalFaceMap_isOpenEmbedding first i hle).continuous K
 
 def backwardSurvivorFootprintInterior
     (K : Set (H.event i).incoming.terminalRegularOpen) :

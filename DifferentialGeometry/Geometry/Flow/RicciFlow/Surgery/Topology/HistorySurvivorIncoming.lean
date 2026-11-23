@@ -299,7 +299,8 @@ theorem isCompact_preimage_backwardSurvivorIncomingMap
     (K : Set G.terminalRegularOpen) (hK : IsCompact K)
     (htrace : ∀ x ∈ K, Nonempty (BackwardPointTrace H first last hle x.val)) :
     IsCompact (H.backwardSurvivorIncomingMap first last hle G ⁻¹' K) :=
-  ((H.backwardSurvivorIncomingMap_isOpenEmbedding first last hle G).isCompact_preimage_iff
+  (_root_.Topology.IsInducing.isCompact_preimage_iff
+    (H.backwardSurvivorIncomingMap_isOpenEmbedding first last hle G).isInducing
     (fun x hx => (H.mem_range_backwardSurvivorIncomingMap_iff first last hle G x).mpr
       (htrace x hx))).mpr hK
 
@@ -315,7 +316,9 @@ theorem preimage_interior_backwardSurvivorIncomingMap
     (K : Set G.terminalRegularOpen) :
     H.backwardSurvivorIncomingMap first last hle G ⁻¹' interior K =
       interior (H.backwardSurvivorIncomingMap first last hle G ⁻¹' K) :=
-  (H.backwardSurvivorIncomingMap_isOpenEmbedding first last hle G).preimage_interior K
+  _root_.IsOpenMap.preimage_interior_eq_interior_preimage
+    (H.backwardSurvivorIncomingMap_isOpenEmbedding first last hle G).isOpenMap
+    (H.backwardSurvivorIncomingMap_isOpenEmbedding first last hle G).continuous K
 
 def backwardSurvivorIncomingFootprint
     (K : Set G.terminalRegularOpen) :
