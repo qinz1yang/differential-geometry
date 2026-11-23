@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RoundCanonicalWitness.Defs
 public import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
 public import DifferentialGeometry.Geometry.Metric.Convergence.ComparisonReflexive
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PositiveSectionalLowerBound
@@ -74,12 +75,6 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 open _root_.Bundle
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Tensor0SBundle
 
-abbrev _root_.DifferentialGeometry.Geometry.Neck.RoundSphereThree := Sphere 3
-
-def _root_.DifferentialGeometry.Geometry.Neck.roundSphereThreeMetric : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel RoundSphereThree :=
-  scaleMetric (I := Topology.Manifold.ThreeSpaceModel) 6 (by norm_num)
-    (roundMetric (E := EuclideanSpace ℝ (Fin 4)) (n := 3))
-
 theorem _root_.DifferentialGeometry.Geometry.Neck.roundSphereThree_constant_curvature :
     ∀ z (v w : TangentSpace Topology.Manifold.ThreeSpaceModel z),
       metricRm04At roundSphereThreeMetric z (fun i : Fin 4 => ![v, w, w, v] i) =
@@ -107,12 +102,6 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.roundSphereThree_scalar_one (z
         fin_cases i <;> simp [vec4]
       simpa only [metricRm04StandardAt_apply, hfun] using
         roundSphereThree_constant_curvature z u v)]
-  norm_num
-
-instance _root_.DifferentialGeometry.Geometry.Neck.roundSphereThreeConnected : ConnectedSpace RoundSphereThree := by
-  refine isConnected_iff_connectedSpace.mp ?_
-  refine isConnected_sphere (E := EuclideanSpace ℝ (Fin 4)) ?_ 0 (r := 1) (by norm_num)
-  rw [← Module.finrank_eq_rank, finrank_euclideanSpace_fin]
   norm_num
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -153,24 +142,11 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.exists_roundSphereThree_ball_e
     (hmax trivial).trans (le_max_left _ _)
   exact hle.trans_lt (lt_add_one _)
 
-def roundSphereThreeSolution (D : RealTimeInterval) :
-    SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := RoundSphereThree) D :=
-  SolutionOn.const roundSphereThreeMetric D
-
 theorem roundSphereThree_solution_scalar (D : RealTimeInterval) (t : ℝ)
     (x : RoundSphereThree) :
     (roundSphereThreeSolution D).scalar t x = 1 := by
   change metricScalarAt (I := Topology.Manifold.ThreeSpaceModel) roundSphereThreeMetric x = 1
   exact roundSphereThree_scalar_one x
-
-def _root_.DifferentialGeometry.Geometry.Neck.roundSphereThreeCompactDomain : CompactDomain RoundSphereThree where
-  carrier := Set.univ
-  compact := isCompact_univ
-  connected := isConnected_univ
-  regular_closed := by simp
-  boundary_chart := by
-    intro x hx
-    simp at hx
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.roundSphereThree_secLower_zero :
     SecLower roundSphereThreeMetric 0 (Set.univ : Set RoundSphereThree) := by
