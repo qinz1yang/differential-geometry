@@ -29,6 +29,7 @@ theorem range_subset_of_relRegularNbhd {M : Type u} [TopologicalSpace M] [Charte
   obtain ⟨⟨-, -, -, -, -, -, -, -, -, ⟨hLN, -⟩⟩, -⟩ := hN
   exact hLN
 
+omit [FiniteDimensional ℝ E] in
 theorem exists_relRegularNbhd_sector_of_localProduct
     (hlp : ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
       [T2Space M] {f : C(closedDisk, M)} {F : ℂ → M}
@@ -38,8 +39,7 @@ theorem exists_relRegularNbhd_sector_of_localProduct
       IsPreparedSheetComplex (E := E) f F T α N A φ h →
       HasLocalProductCollapse (E := E) f F T α (h '' A.space))
     {M : Type u} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
-    (_ : Module.finrank ℝ E = 3) {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {Γ : freeLoop M}
-    {f : C(closedDisk, M)} (_ : IsMorreyDisk g Γ f) {F : ℂ → M}
+    {f : C(closedDisk, M)} {F : ℂ → M}
     {T : _root_.Geometry.SimplicialComplex ℝ ℂ} {α : ℂ → ℂ} {N : ℕ}
     {A : _root_.Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin N))}
     {φ : ℂ → EuclideanSpace ℝ (Fin N)} {h : EuclideanSpace ℝ (Fin N) → M}
@@ -180,7 +180,16 @@ theorem prepared_least_area_embedded_aligned (hdim : Module.finrank ℝ E = 3)
   prepared_least_area_embedded hdim
     (fun f F T α Nb R => IsRelRegularNbhd f Nb R ∧
       IsSectorControlledCollapse (E := E) F T α Nb R)
-    range_subset_of_relRegularNbhd (exists_relRegularNbhd_sector_of_localProduct hlp) hcaps
+    range_subset_of_relRegularNbhd
+      (fun {M} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
+        [T2Space M] (_hdim : Module.finrank ℝ E = 3)
+        {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {Γ : freeLoop M}
+        {f : C(closedDisk, M)} (_hf : IsMorreyDisk g Γ f)
+        {F : ℂ → M} {T : _root_.Geometry.SimplicialComplex ℝ ℂ} {α : ℂ → ℂ} {N : ℕ}
+        {A : _root_.Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin N))}
+        {φ : ℂ → EuclideanSpace ℝ (Fin N)} {h : EuclideanSpace ℝ (Fin N) → M}
+        (hprep : IsPreparedSheetComplex (E := E) f F T α N A φ h) =>
+        exists_relRegularNbhd_sector_of_localProduct hlp hprep) hcaps
     reparametrized_fold_competitor hR11 hR14 n hf hprep hcard
 
 end Align
