@@ -7,7 +7,9 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.DisplacedArcConnected
 public import DifferentialGeometry.Topology.PiecewiseLinear.FourArcSphere
-public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarOutermostCrosscut
+public import DifferentialGeometry.Topology.PiecewiseLinear.NestedJordanCurves
+public import DifferentialGeometry.Topology.PlanarJordan.Crosscut
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCrosscutTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeSinglePolygonTraces
 public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellChartDisks
 

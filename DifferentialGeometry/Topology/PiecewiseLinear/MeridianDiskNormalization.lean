@@ -32,7 +32,9 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CurveHeightSides
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 public import Mathlib.Topology.Homotopy.Lifting
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalDiagram
-public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarOutermostCrosscut
+public import DifferentialGeometry.Topology.PiecewiseLinear.NestedJordanCurves
+public import DifferentialGeometry.Topology.PlanarJordan.Crosscut
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCrosscutTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscutExtension
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitCenteredPrism
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderCut

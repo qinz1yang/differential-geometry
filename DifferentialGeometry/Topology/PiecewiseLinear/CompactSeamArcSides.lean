@@ -6,7 +6,10 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingBallSeam
-public import DifferentialGeometry.Topology.PiecewiseLinear.OutermostCircleCrosscut
+public import DifferentialGeometry.Topology.PiecewiseLinear.BigonBoundaryCrossing
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscutPair
+public import DifferentialGeometry.Topology.PiecewiseLinear.InnermostBoundaryDisk
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCrosscutTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactTargetCells
 
 @[expose] public section

@@ -13,7 +13,8 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CircleFourPoints
 public import DifferentialGeometry.Topology.PiecewiseLinear.IntervalHomeomorph
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalArcBall
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalSchoenflies
-public import DifferentialGeometry.Topology.PiecewiseLinear.RectangleCrosscutCoordinates
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscutPair
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCrosscutTopology
 public import Mathlib.Algebra.Category.ModuleCat.Products
 public import Mathlib.Algebra.Category.ModuleCat.Projective
 public import Mathlib.Algebra.Homology.EulerCharacteristic

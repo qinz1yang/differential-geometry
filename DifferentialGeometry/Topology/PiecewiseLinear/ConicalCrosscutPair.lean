@@ -6,7 +6,8 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallPairModel
-public import DifferentialGeometry.Topology.PiecewiseLinear.RectangleCrosscutCoordinates
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscutPair
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCrosscutTopology
 
 @[expose] public section
 
