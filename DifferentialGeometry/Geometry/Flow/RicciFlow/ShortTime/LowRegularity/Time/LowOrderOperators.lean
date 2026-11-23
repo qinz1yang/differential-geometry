@@ -335,12 +335,6 @@ private theorem radialScale_nonneg
   unfold radialScale
   exact le_min zero_le_one (div_nonneg hρ (norm_nonneg _))
 
-private theorem radialScale_le
-    (g : SmoothRiemannianMetric I M) (ρ : ℝ)
-    (v : TensorHs (I := I) (M := M) g 0 2 (2 : ℝ)) :
-    radialScale (I := I) (M := M) g ρ v ≤ 1 := by
-  exact min_le_left _ _
-
 noncomputable def radialCLM
     (g : SmoothRiemannianMetric I M) {σ : ℝ} (hσ : 0 ≤ σ)
     (ρ : ℝ) (v : TensorHs (I := I) (M := M) g 0 2 (2 : ℝ)) :
@@ -363,7 +357,7 @@ theorem radialCLM_le
         ‖symmHs (I := I) (M := M) g hσ u‖ ≤
       1 * ‖symmHs (I := I) (M := M) g hσ u‖ :=
         mul_le_mul_of_nonneg_right
-          (radialScale_le (I := I) (M := M) g ρ v)
+          (min_le_left _ _)
           (norm_nonneg _)
     _ = ‖symmHs (I := I) (M := M) g hσ u‖ := one_mul _
     _ ≤ ‖u‖ := symmHs_le (I := I) (M := M) g hσ u
