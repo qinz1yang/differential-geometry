@@ -32,15 +32,6 @@ omit [FiniteDimensional ℝ E] in
     tangentCoord (I := I) x w =
       (trivializationAt E (TangentSpace I) x).continuousLinearMapAt ℝ x w := rfl
 
-omit [FiniteDimensional ℝ E] in
-lemma tangentCoord_zero (x : M) : tangentCoord (I := I) x 0 = 0 := by
-  simp [tangentCoord]
-
-omit [FiniteDimensional ℝ E] in
-lemma tangentCoord_smul (x : M) (c : ℝ) (w : TangentSpace I x) :
-    tangentCoord (I := I) x (c • w) = c • tangentCoord (I := I) x w := by
-  simp [tangentCoord]
-
 def coordExtensionTangent (x : M) (w : TangentSpace I x) (b : M) : TangentSpace I b :=
   (trivializationAt E (TangentSpace I) x).symmL ℝ b (tangentCoord (I := I) x w)
 
@@ -61,13 +52,13 @@ lemma coordExtensionTangent_self (x : M) (w : TangentSpace I x) :
 omit [FiniteDimensional ℝ E] in
 lemma coordExtensionTangent_map_zero (x : M) (b : M) :
     coordExtensionTangent (I := I) x (0 : TangentSpace I x) b = 0 := by
-  rw [coordExtensionTangent_apply, tangentCoord_zero, map_zero]
+  simp only [coordExtensionTangent_apply, tangentCoord, map_zero]
 
 omit [FiniteDimensional ℝ E] in
 lemma coordExtensionTangent_map_smul (x : M) (c : ℝ) (w : TangentSpace I x) (b : M) :
     coordExtensionTangent (I := I) x (c • w) b =
       c • coordExtensionTangent (I := I) x w b := by
-  simp only [coordExtensionTangent_apply, tangentCoord_smul, map_smul]
+  simp only [coordExtensionTangent_apply, tangentCoord, map_smul]
 
 omit [FiniteDimensional ℝ E] in
 lemma coordExtensionTangent_contMDiffOn (x : M) (w : TangentSpace I x) :
