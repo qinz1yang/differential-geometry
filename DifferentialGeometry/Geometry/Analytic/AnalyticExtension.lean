@@ -88,7 +88,7 @@ theorem AnalyticExtensionData.isAnalyticMetricOn_of_analyticAt_ext {F : Type*}
     IsAnalyticMetricOn D.atlas P G :=
   D.isAnalyticMetricOn_of_coeff_eq hP hext D.metricCoeff_eq
 
-private theorem inner_eq_of_point_eq_F3A (G : SmoothRiemannianMetric 𝓘(ℝ, E) M) {p q : M}
+private theorem inner_eq_of_point_eq (G : SmoothRiemannianMetric 𝓘(ℝ, E) M) {p q : M}
     (hpq : p = q) (v w : E) : G.inner p v w = G.inner q v w := by
   subst hpq
   rfl
@@ -170,7 +170,7 @@ theorem nonempty_analyticExtensionData_of_chart [IsManifold 𝓘(ℝ, E) ω M]
     (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e₀.symm (e₀ x) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e₀ x v))
     (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e₀.symm (e₀ x) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e₀ x w))
   rw [hinv v, hinv w]
-  exact inner_eq_of_point_eq_F3A G (e₀.left_inv hxs).symm v w
+  exact inner_eq_of_point_eq G (e₀.left_inv hxs).symm v w
 
 end Data
 

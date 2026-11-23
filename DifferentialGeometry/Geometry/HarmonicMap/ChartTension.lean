@@ -639,7 +639,7 @@ theorem christoffelBilin_transition {ι ι' : Type*} [Fintype ι] [DecidableEq �
 
 open DifferentialGeometry.Geometry.Riemannian.Geodesic DifferentialGeometry.Tensor.Coordinates
   DifferentialGeometry.Geometry.Operator _root_.InnerProductSpace in
-private theorem bilin_trace_std_F3C {V : Type*} [AddCommGroup V] [Module ℝ V]
+private theorem bilin_trace_std {V : Type*} [AddCommGroup V] [Module ℝ V]
     (B : ℂ →ₗ[ℝ] ℂ →ₗ[ℝ] V) :
     (∑ i : Fin (Module.finrank ℝ ℂ), B (stdOrthonormalBasis ℝ ℂ i)
       (stdOrthonormalBasis ℝ ℂ i)) = B 1 1 + B Complex.I Complex.I := by
@@ -669,13 +669,13 @@ theorem chartChristoffelContraction_eq_christoffelBilin
   congr 1
   ring
 
-private theorem neg_add_trace_cancel_F3C {V : Type*} [AddCommGroup V]
+private theorem neg_add_trace_cancel {V : Type*} [AddCommGroup V]
     (a h₁ c h₂ : V) : -(a + h₁ + (c + h₂)) + (h₁ + h₂) = -(a + c) := by
   abel
 
 omit [FiniteDimensional ℝ E] in
 open _root_.InnerProductSpace in
-private theorem laplacian_comp_trace_F3C {X : ℂ → E} {φ : E → E} {z : ℂ}
+private theorem laplacian_comp_trace {X : ℂ → E} {φ : E → E} {z : ℂ}
     (hX : ContDiffAt ℝ 2 X z) (hφ : ContDiffAt ℝ 2 φ (X z)) :
     Laplacian.laplacian (φ ∘ X) z =
       fderiv ℝ φ (X z) (Laplacian.laplacian X z) +
@@ -689,14 +689,14 @@ private theorem laplacian_comp_trace_F3C {X : ℂ → E} {φ : E → E} {z : ℂ
     (by intros; simp only [map_add, add_apply])
     (by intros; simp only [map_smul, smul_apply])
     (by intros; simp only [map_add]) (by intros; simp only [map_smul])
-  have hsum := bilin_trace_std_F3C B
+  have hsum := bilin_trace_std B
   simp only [B, LinearMap.mk₂_apply] at hsum
   rw [hsum] at hchain
   exact hchain
 
 omit [FiniteDimensional ℝ E] in
 open _root_.InnerProductSpace in
-private theorem laplacian_eq_neg_of_transition_F3C {X Y : ℂ → E} {φ : E → E} {z : ℂ}
+private theorem laplacian_eq_neg_of_transition {X Y : ℂ → E} {φ : E → E} {z : ℂ}
     (A B : E →L[ℝ] E →L[ℝ] E)
     (hX : ContDiffAt ℝ 2 X z) (hφ : ContDiffAt ℝ 2 φ (X z))
     (hloc : Y =ᶠ[𝓝 z] φ ∘ X)
@@ -714,9 +714,9 @@ private theorem laplacian_eq_neg_of_transition_F3C {X Y : ℂ → E} {φ : E →
     rw [hloc.fderiv_eq, fderiv_comp z (hφ.differentiableAt (by norm_num))
       (hX.differentiableAt (by norm_num))]
     rfl
-  rw [(laplacian_congr_nhds hloc).eq_of_nhds, laplacian_comp_trace_F3C hX hφ,
+  rw [(laplacian_congr_nhds hloc).eq_of_nhds, laplacian_comp_trace hX hφ,
     hΔ, hDX, hDX, map_neg, map_add, hT, hT]
-  exact neg_add_trace_cancel_F3C _ _ _ _
+  exact neg_add_trace_cancel _ _ _ _
 
 end DifferentialGeometry.Analysis.Elliptic.HarmonicMap
 
@@ -782,7 +782,7 @@ theorem laplacian_chart_eq_christoffelBilin {ι : Type*} [Fintype ι] [Decidable
     rw [hφdef, hX₀e]
     simp only [Function.comp_apply, (chartAt E (U z)).left_inv hsrc₀]
   rw [← hφy₀]
-  apply laplacian_eq_neg_of_transition_F3C
+  apply laplacian_eq_neg_of_transition
     (christoffelBilin G (chartAt E (U z)) (chartModelBasis E) (X₀ z))
     (christoffelBilin G e b (φ (X₀ z))) hX₀ hφ2 hloc hΔ₀
   intro v w

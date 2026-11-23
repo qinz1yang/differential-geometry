@@ -99,7 +99,7 @@ theorem metricCoeff_eq_sum_basis {ι : Type*} [Fintype ι]
   bilin_comp_eq_sum_basis (V := E) (G.inner (e.symm y))
     (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y) b ξ η
 
-private theorem inner_congr_point_F3A (G : SmoothRiemannianMetric 𝓘(ℝ, E) M) {p q : M}
+private theorem inner_congr_point (G : SmoothRiemannianMetric 𝓘(ℝ, E) M) {p q : M}
     (hpq : p = q) (v w : E) : G.inner p v w = G.inner q v w := by
   subst hpq
   rfl
@@ -141,7 +141,7 @@ theorem metricCoeff_eq_transition (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     rfl
   unfold metricCoeff
   rw [hv ξ, hv η]
-  exact inner_congr_point_F3A G hpt _ _
+  exact inner_congr_point G hpt _ _
 
 theorem analyticAt_repr_fderiv_apply [FiniteDimensional ℝ E] {ι : Type*}
     (b : Module.Basis ι ℝ E) {τ : E → E} {y : E} (hτ : AnalyticAt ℝ τ y) (ξ : E) (i : ι) :

@@ -20,7 +20,7 @@ variable {V F : Type*}
   [MeasurableSpace V] [BorelSpace V]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
-private theorem norm_fderiv_center_le_cutoff_F3C
+private theorem norm_fderiv_center_le_cutoff
     {f : V → F} {c : V} {R t M D B : ℝ} (hR : 0 < R) (ht : 0 < t)
     (hf : ContDiffOn ℝ 2 f (ball c R))
     (hM : ∀ x ∈ ball c R, ‖f x‖ ≤ M)
@@ -94,13 +94,13 @@ private theorem norm_fderiv_center_le_cutoff_F3C
   rw [← heq.fderiv_eq]
   exact norm_fderiv_le_of_laplacian_bound hg hgcs ht hgnorm hgB c
 
-private theorem ballCutoffFDerivBound_quarter_F3C {R : ℝ} (hR : R ≠ 0) :
+private theorem ballCutoffFDerivBound_quarter {R : ℝ} (hR : R ≠ 0) :
     ballCutoffFDerivBound (R / 4) (R / 2) = 16 * CutoffProfile.derivBound / (3 * R) := by
   unfold ballCutoffFDerivBound
   field_simp
   ring
 
-private theorem ballCutoffFDeriv2Bound_quarter_F3C {R : ℝ} (hR : R ≠ 0) :
+private theorem ballCutoffFDeriv2Bound_quarter {R : ℝ} (hR : R ≠ 0) :
     ballCutoffFDeriv2Bound (R / 4) (R / 2) = 352 * CutoffProfile.derivBound / (9 * R ^ 2) := by
   unfold ballCutoffFDeriv2Bound
   field_simp
@@ -124,7 +124,7 @@ theorem one_le_gradConst : 1 ≤ gradConst V := by
   unfold gradConst
   linarith [gradCoeffP_nonneg (V := V)]
 
-private theorem cutoff_arith_F3C {C₁ k n M D B R : ℝ} (hC₁ : 0 ≤ C₁) (hk : 0 ≤ k) (hn : 0 ≤ n)
+private theorem cutoff_arith {C₁ k n M D B R : ℝ} (hC₁ : 0 ≤ C₁) (hk : 0 ≤ k) (hn : 0 ≤ n)
     (hM : 0 ≤ M) (hD : 0 ≤ D) (hB : 0 ≤ B) (hR : 0 < R) :
     ((128 * (C₁ + 1) * (k + 1))⁻¹ * R)⁻¹ * C₁ * M +
       2 * (B + 2 * (16 * k / (3 * R)) * D + n * (352 * k / (9 * R ^ 2)) * M) * C₁ *
@@ -193,7 +193,7 @@ private theorem cutoff_arith_F3C {C₁ k n M D B R : ℝ} (hC₁ : 0 ≤ C₁) (
   rw [hsum]
   linarith
 
-private theorem norm_fderiv_center_le_F3C
+private theorem norm_fderiv_center_le
     {f : V → F} {c : V} {R M D B : ℝ} (hR : 0 < R)
     (hf : ContDiffOn ℝ 2 f (ball c R))
     (hM : ∀ x ∈ ball c R, ‖f x‖ ≤ M)
@@ -210,11 +210,11 @@ private theorem norm_fderiv_center_le_F3C
   have hM0 : 0 ≤ M := (norm_nonneg _).trans (hM c hc)
   have hD0 : 0 ≤ D := (norm_nonneg _).trans (hD c hc)
   have hB0 : 0 ≤ B := (norm_nonneg _).trans (hB c hc)
-  have h := norm_fderiv_center_le_cutoff_F3C hR ht hf hM hD hB
-  rw [Real.sqrt_sq hs.le, ballCutoffFDerivBound_quarter_F3C hR.ne',
-    ballCutoffFDeriv2Bound_quarter_F3C hR.ne'] at h
+  have h := norm_fderiv_center_le_cutoff hR ht hf hM hD hB
+  rw [Real.sqrt_sq hs.le, ballCutoffFDerivBound_quarter hR.ne',
+    ballCutoffFDeriv2Bound_quarter hR.ne'] at h
   refine h.trans ?_
-  have harith := cutoff_arith_F3C (C₁ := heatC1 V) (k := CutoffProfile.derivBound)
+  have harith := cutoff_arith (C₁ := heatC1 V) (k := CutoffProfile.derivBound)
     (n := Module.finrank ℝ V) hC₁ hk (Nat.cast_nonneg _) hM0 hD0 hB0 hR
   unfold gradCoeffP
   convert harith using 2
@@ -250,7 +250,7 @@ theorem norm_fderiv_le_gradConst
   have hr : 0 < r := by rw [hrdef]; linarith
   have hball : ball q r ⊆ ball c ρ := fun y hy =>
     ((hloc y hy).1 |> mem_ball.mp |>.trans (by linarith) |> mem_ball.mpr)
-  have hstep := norm_fderiv_center_le_F3C (D := 2 * u q) hr (hf.mono hball)
+  have hstep := norm_fderiv_center_le (D := 2 * u q) hr (hf.mono hball)
     (fun x hx => hM x (hball hx)) (fun x hx => (hloc x hx).2)
     (fun x hx => hB x (hball hx))
   change u q ≤ 2 * u q / 4 + gradCoeffP V * M / r + r * B at hstep
