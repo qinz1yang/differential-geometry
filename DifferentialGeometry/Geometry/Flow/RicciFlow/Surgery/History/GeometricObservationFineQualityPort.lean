@@ -1,10 +1,365 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.BoundedHistoryEventsPort
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.CutoffRecordConcatenation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.FinitePrefix
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.RawSurgery
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.CommonScaffoldExtensionPort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedDistanceDataPort
 
 @[expose] public section
+
+section
+
+set_option autoImplicit false
+noncomputable section
+open Set DifferentialGeometry
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open scoped Manifold ContDiff BigOperators NNReal
+namespace DifferentialGeometry.RicciFlow.Surgery
+universe u
+
+theorem rawPrefix_trans {H J K : RetainedCoreHistory.{u}}
+    (I : RawInitialPrefix H J) (I' : RawInitialPrefix J K) : RawInitialPrefix H K where
+  count_le := I.count_le.trans I'.count_le
+  time_eq j := (I'.time_eq (j.castLE (Nat.succ_le_succ I.count_le))).trans (I.time_eq j)
+  stage_eq j := (I'.stage_eq (j.castLE (Nat.succ_le_succ I.count_le))).trans (I.stage_eq j)
+  event_heq j := (I'.event_heq (j.castLE I.count_le)).trans (I.event_heq j)
+
+private theorem prefix_cast_point_heq {P Q : OrientedThreeStage.{u}} (h : P = Q)
+    (x : P.Carrier) : HEq (h ▸ x) x := by
+  cases h
+  exact HEq.rfl
+
+private theorem prefix_crossing_iff
+    {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
+    (E : RetainedCoreEvent P Q a s) (E' : RetainedCoreEvent P' Q' a' s')
+    (hP : P' = P) (hQ : Q' = Q) (ha : a' = a) (hs : s' = s) (hE : HEq E' E)
+    {x : P.Carrier} {y : Q.Carrier} {x' : P'.Carrier} {y' : Q'.Carrier}
+    (hx : HEq x x') (hy : HEq y y') :
+    E'.toMetricCutCapEvent.RegularCrossing x' y' ↔
+      E.toMetricCutCapEvent.RegularCrossing x y := by
+  cases hP
+  cases hQ
+  cases ha
+  cases hs
+  cases eq_of_heq hE
+  cases eq_of_heq hx
+  cases eq_of_heq hy
+  rfl
+
+def prefixPullTrace {H J : RetainedCoreHistory.{u}} (I : RawInitialPrefix H J)
+    {first last : Fin (H.eventCount + 1)} (hle : first ≤ last)
+    {y : (J.stage (last.castLE (Nat.succ_le_succ I.count_le))).Carrier}
+    (B : BackwardPointTrace J.toHistory
+      (first.castLE (Nat.succ_le_succ I.count_le))
+      (last.castLE (Nat.succ_le_succ I.count_le)) hle y) :
+    BackwardPointTrace H.toHistory first last hle
+      (((I.stage_eq last) ▸ y : (H.stage last).Carrier)) where
+  point j hf hl :=
+    ((I.stage_eq j) ▸ B.point (j.castLE (Nat.succ_le_succ I.count_le)) hf hl :
+      (H.stage j).Carrier)
+  endpoint_eq := by
+    apply eq_of_heq
+    exact (prefix_cast_point_heq _ _).trans
+      ((heq_of_eq B.endpoint_eq).trans (prefix_cast_point_heq _ _).symm)
+  crossing i hf hl := by
+    apply (prefix_crossing_iff (H.coreEvent i) (J.coreEvent (i.castLE I.count_le))
+      (I.stage_eq i.castSucc) (I.stage_eq i.succ)
+      (I.time_eq i.castSucc) (I.time_eq i.succ) (I.event_heq i)
+      (prefix_cast_point_heq _ _) (prefix_cast_point_heq _ _)).mp
+    exact B.crossing (i.castLE I.count_le) hf hl
+
+theorem prefixPullTrace_point_heq {H J : RetainedCoreHistory.{u}}
+    (I : RawInitialPrefix H J) {first last : Fin (H.eventCount + 1)} (hle : first ≤ last)
+    {y : (J.stage (last.castLE (Nat.succ_le_succ I.count_le))).Carrier}
+    (B : BackwardPointTrace J.toHistory
+      (first.castLE (Nat.succ_le_succ I.count_le))
+      (last.castLE (Nat.succ_le_succ I.count_le)) hle y)
+    (j : Fin (H.eventCount + 1)) (hf : first ≤ j) (hl : j ≤ last) :
+    HEq ((prefixPullTrace I hle B).point j hf hl)
+      (B.point (j.castLE (Nat.succ_le_succ I.count_le)) hf hl) :=
+  prefix_cast_point_heq _ _
+
+private theorem prefix_label_of_event_heq
+    {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
+    (E : RetainedCoreEvent P Q a s) (E' : RetainedCoreEvent P' Q' a' s')
+    (hP : P' = P) (hQ : Q' = Q) (ha : a' = a) (hs : s' = s) (hE : HEq E' E)
+    {p : CutoffParameters}
+    (S : ∀ b : E.toMetricCutCapEvent.RetainedBoundaryIndex,
+      E.toMetricCutCapEvent.PresentedStaticCap p.fixed p.modelRadius p.modelOrder p.modelAccuracy b)
+    (S' : ∀ b : E'.toMetricCutCapEvent.RetainedBoundaryIndex,
+      E'.toMetricCutCapEvent.PresentedStaticCap p.fixed p.modelRadius p.modelOrder p.modelAccuracy b)
+    (hS : HEq S' S)
+    (ell : Nonempty E.transition.trace.tubes.Index → ℝ)
+    (ell' : Nonempty E'.transition.trace.tubes.Index → ℝ) (hell : HEq ell' ell)
+    (b' : E'.toMetricCutCapEvent.RetainedBoundaryIndex) :
+    ∃ b : E.toMetricCutCapEvent.RetainedBoundaryIndex,
+      HEq b b' ∧ (∀ z : standardCapWindow p.modelRadius,
+        HEq ((S b).window z) ((S' b').window z)) ∧
+      (S b).neck.scale = (S' b').neck.scale ∧ ell ⟨b.val.1⟩ = ell' ⟨b'.val.1⟩ := by
+  cases hP
+  cases hQ
+  cases ha
+  cases hs
+  cases eq_of_heq hE
+  cases eq_of_heq hS
+  cases eq_of_heq hell
+  exact ⟨b', HEq.rfl, fun _ => HEq.rfl, rfl, rfl⟩
+
+theorem prefix_fine_cap_label {H J : RetainedCoreHistory.{u}} (I : RawInitialPrefix H J)
+    {i : Fin H.eventCount} {p : CutoffParameters}
+    (R : GeometricCutoffRecord H.toHistory i p)
+    (b' : (J.toHistory.event (i.castLE I.count_le)).RetainedBoundaryIndex) :
+    ∃ b : (H.toHistory.event i).RetainedBoundaryIndex,
+      HEq b b' ∧ (∀ z : standardCapWindow p.modelRadius,
+        HEq ((R.static b).window z) (((I.transportRecord R).static b').window z)) ∧
+      (R.static b).neck.scale = ((I.transportRecord R).static b').neck.scale ∧
+      R.nominalRadius ⟨b.val.1⟩ = (I.transportRecord R).nominalRadius ⟨b'.val.1⟩ := by
+  have hpres := I.transportRecord_preserves R
+  exact prefix_label_of_event_heq (H.coreEvent i) (J.coreEvent (i.castLE I.count_le))
+    (I.stage_eq i.castSucc) (I.stage_eq i.succ)
+    (I.time_eq i.castSucc) (I.time_eq i.succ) (I.event_heq i)
+    R.static (I.transportRecord R).static hpres.2.2.2.2
+    R.nominalRadius (I.transportRecord R).nominalRadius hpres.1 b'
+
+theorem prefix_part_of_fine_cap_trace
+    {H J : RetainedCoreHistory.{u}} (I : RawInitialPrefix H J)
+    {i : Fin H.eventCount} {p : CutoffParameters}
+    (R : GeometricCutoffRecord H.toHistory i p)
+    (k : Fin (H.eventCount + 1)) (hik : i.succ ≤ k)
+    (last : Fin (J.eventCount + 1))
+    (hklast : k.castLE (Nat.succ_le_succ I.count_le) ≤ last)
+    {y : (J.stage last).Carrier}
+    (B : BackwardPointTrace J.toHistory (i.castLE I.count_le).succ last
+      ((show (i.castLE I.count_le).succ ≤ k.castLE (Nat.succ_le_succ I.count_le) from hik).trans hklast) y)
+    (b' : (J.toHistory.event (i.castLE I.count_le)).RetainedBoundaryIndex)
+    (z : standardCapWindow p.modelRadius)
+    (hanchor : B.point (i.castLE I.count_le).succ le_rfl ((show (i.castLE I.count_le).succ ≤ k.castLE (Nat.succ_le_succ I.count_le) from hik).trans hklast) =
+      ((I.transportRecord R).static b').window z) :
+    ∃ (x : (H.stage k).Carrier) (B0 : BackwardPointTrace H.toHistory i.succ k hik x)
+      (b : (H.toHistory.event i).RetainedBoundaryIndex),
+      HEq x (B.point (k.castLE (Nat.succ_le_succ I.count_le)) hik hklast) ∧
+      HEq b b' ∧ B0.point i.succ le_rfl hik = (R.static b).window z ∧
+      (∀ j (hf : i.succ ≤ j) (hl : j ≤ k),
+        HEq (B0.point j hf hl)
+          (B.point (j.castLE (Nat.succ_le_succ I.count_le)) hf ((show j.castLE (Nat.succ_le_succ I.count_le) ≤ k.castLE (Nat.succ_le_succ I.count_le) from hl).trans hklast))) ∧
+      (R.static b).neck.scale = ((I.transportRecord R).static b').neck.scale ∧
+      R.nominalRadius ⟨b.val.1⟩ = (I.transportRecord R).nominalRadius ⟨b'.val.1⟩ ∧
+      ∀ t : ℝ, t - J.time (i.castLE I.count_le).succ = t - H.time i.succ := by
+  let Bcut := B.restrictLast hik hklast
+  let B0 := prefixPullTrace I hik Bcut
+  obtain ⟨b, hb, hwindow, hscale, hell⟩ := prefix_fine_cap_label I R b'
+  refine ⟨_, B0, b, prefix_cast_point_heq _ _, hb, ?_, ?_, hscale, hell, ?_⟩
+  · apply eq_of_heq
+    exact (prefixPullTrace_point_heq I hik Bcut i.succ le_rfl hik).trans
+      ((heq_of_eq hanchor).trans (hwindow z).symm)
+  · intro j hf hl
+    exact prefixPullTrace_point_heq I hik Bcut j hf hl
+  · intro t
+    rw [show J.time (i.castLE I.count_le).succ = H.time i.succ from I.time_eq i.succ]
+
+private theorem prefix_before_of_event_heq
+    {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
+    (E : RetainedCoreEvent P Q a s) (E' : RetainedCoreEvent P' Q' a' s')
+    (hP : P' = P) (hQ : Q' = Q) (ha : a' = a) (hs : s' = s) (hE : HEq E' E)
+    (C : ℝ≥0) (q T : ℝ) :
+    (E'.incoming.DerivativeBoundBefore C q T ↔ E.incoming.DerivativeBoundBefore C q T) ∧
+    (E'.incoming.GradientBoundBefore C q T ↔ E.incoming.GradientBoundBefore C q T) := by
+  cases hP
+  cases hQ
+  cases ha
+  cases hs
+  cases eq_of_heq hE
+  exact ⟨Iff.rfl, Iff.rfl⟩
+
+theorem prefix_incoming_before_iff {H J : RetainedCoreHistory.{u}} (I : RawInitialPrefix H J)
+    (i : Fin H.eventCount) (C : ℝ≥0) (q T : ℝ) :
+    ((J.toHistory.event (i.castLE I.count_le)).incoming.DerivativeBoundBefore C q T ↔
+      (H.toHistory.event i).incoming.DerivativeBoundBefore C q T) ∧
+    ((J.toHistory.event (i.castLE I.count_le)).incoming.GradientBoundBefore C q T ↔
+      (H.toHistory.event i).incoming.GradientBoundBefore C q T) :=
+  prefix_before_of_event_heq (H.coreEvent i) (J.coreEvent (i.castLE I.count_le))
+    (I.stage_eq i.castSucc) (I.stage_eq i.succ)
+    (I.time_eq i.castSucc) (I.time_eq i.succ) (I.event_heq i) C q T
+
+theorem exists_uniform_expiry_of_original_fine_prefix
+    (H : RetainedCoreHistory.{u}) (parameters : Fin H.eventCount → CutoffParameters)
+    (records : ∀ i, GeometricCutoffRecord H.toHistory i (parameters i)) (θ : ℝ) :
+    ∃ T : ℝ, H.horizon < T ∧ 0 < T ∧
+      ∀ (J : RetainedCoreHistory.{u}) (I : RawInitialPrefix H J) (t : ℝ), T ≤ t →
+      ∀ (i : Fin H.eventCount)
+        (b' : (J.toHistory.event (i.castLE I.count_le)).RetainedBoundaryIndex),
+        θ * (((I.transportRecord (records i)).static b').neck.scale)⁻¹ <
+          t - J.time (i.castLE I.count_le).succ := by
+  classical
+  let labels := Σ i : Fin H.eventCount, (H.toHistory.event i).RetainedBoundaryIndex
+  let expiry : labels → ℝ := fun a =>
+    H.time a.1.succ + θ * ((records a.1).static a.2).neck.scale⁻¹
+  let S : ℝ := ∑ a : labels, |expiry a|
+  have hS : 0 ≤ S := Finset.sum_nonneg (fun _ _ => abs_nonneg _)
+  let T := 1 + |H.horizon| + S
+  refine ⟨T, ?_, ?_, ?_⟩
+  · dsimp only [T]
+    linarith [le_abs_self H.horizon]
+  · dsimp only [T]
+    positivity
+  · intro J I t ht i b'
+    obtain ⟨b, _, _, hscale, _⟩ := prefix_fine_cap_label I (records i) b'
+    have he : expiry ⟨i, b⟩ ≤ S := (le_abs_self _).trans
+      (Finset.single_le_sum (fun a _ => abs_nonneg (expiry a)) (Finset.mem_univ (⟨i, b⟩ : labels)))
+    change H.time i.succ + θ * ((records i).static b).neck.scale⁻¹ ≤ S at he
+    rw [← hscale, show J.time (i.castLE I.count_le).succ = H.time i.succ from I.time_eq i.succ]
+    dsimp only [T] at ht
+    linarith [abs_nonneg H.horizon]
+
+theorem rawPrefix_of_le {P : OrientedThreeStage.{u}} {g : P.Metric}
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+    (step : ∀ n, RawInitialPrefix (F.tower.history n) (F.tower.history (n + 1)))
+    (m n : ℕ) (hmn : m ≤ n) : RawInitialPrefix (F.tower.history m) (F.tower.history n) := by
+  exact Nat.leRec (motive := fun n _ =>
+    RawInitialPrefix (F.tower.history m) (F.tower.history n))
+    (RawInitialPrefix.refl _) (fun {_n} _ ih => rawPrefix_trans ih (step _n)) hmn
+
+end DifferentialGeometry.RicciFlow.Surgery
+
+end
+
+end
+
+section
+
+set_option autoImplicit false
+noncomputable section
+open Set DifferentialGeometry
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+namespace DifferentialGeometry.RicciFlow.Surgery
+universe u
+
+theorem event_index_lt_of_birth_le_prefix_horizon._proof_1_1
+    {H J : ObservedHistory.{u}} (hprefix : H.IsPrefixOf J) (j : Fin J.eventCount)
+    (hcount : (J.activeStage
+      ⟨H.horizon, H.horizon_nonneg, hprefix.horizon_le⟩).val = H.eventCount)
+    (hindex : j.val + 1 ≤
+      (J.activeStage ⟨H.horizon, H.horizon_nonneg, hprefix.horizon_le⟩).val)
+    (hnot : ¬ j.val < H.eventCount) : False :=
+  hnot (Nat.lt_of_succ_le (by
+    simpa only [Nat.succ_eq_add_one] using hindex.trans_eq hcount))
+
+theorem exists_unique_original_event_of_birth_le_prefix_horizon
+    {H J : RetainedCoreHistory.{u}} (I : RawInitialPrefix H J)
+    (hprefix : H.toHistory.IsPrefixOf J.toHistory)
+    (j : Fin J.eventCount) (hj : J.time j.succ ≤ H.horizon) :
+    ∃! i : Fin H.eventCount, i.castLE I.count_le = j := by
+  let i : Fin H.eventCount :=
+    ⟨j.val, DifferentialGeometry.RicciFlow.Surgery.Topology.event_index_lt_of_isPrefix hprefix j hj⟩
+  refine ⟨i, Fin.ext rfl, ?_⟩
+  intro i' hi'
+  apply Fin.ext
+  have hval := congrArg Fin.val hi'
+  exact hval
+
+private theorem metric_data_of_retained_event_heq
+    {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
+    (E : RetainedCoreEvent P Q a s) (E' : RetainedCoreEvent P' Q' a' s')
+    (hP : P' = P) (hQ : Q' = Q) (ha : a' = a) (hs : s' = s) (hE : HEq E' E) :
+    (∀ v : ℝ, HEq (E'.incoming.flow.base.metric v) (E.incoming.flow.base.metric v)) ∧
+    HEq E'.terminal.metric E.terminal.metric ∧ HEq E'.outputMetric E.outputMetric := by
+  cases hP
+  cases hQ
+  cases ha
+  cases hs
+  cases eq_of_heq hE
+  exact ⟨fun _ => HEq.rfl, HEq.rfl, HEq.rfl⟩
+
+theorem raw_prefix_incoming_metric_data
+    {H J : RetainedCoreHistory.{u}} (I : RawInitialPrefix H J)
+    (i : Fin H.eventCount) :
+    (∀ v : ℝ, HEq ((J.toHistory.event (i.castLE I.count_le)).incoming.flow.base.metric v)
+      ((H.toHistory.event i).incoming.flow.base.metric v)) ∧
+    HEq (J.toHistory.event (i.castLE I.count_le)).terminal.metric
+      (H.toHistory.event i).terminal.metric ∧
+    HEq (J.toHistory.event (i.castLE I.count_le)).outputMetric
+      (H.toHistory.event i).outputMetric := by
+  exact metric_data_of_retained_event_heq
+    (H.coreEvent i) (J.coreEvent (i.castLE I.count_le))
+    (I.stage_eq i.castSucc) (I.stage_eq i.succ)
+    (I.time_eq i.castSucc) (I.time_eq i.succ) (I.event_heq i)
+
+theorem raw_prefix_original_event_data
+    {H J : RetainedCoreHistory.{u}} (I : RawInitialPrefix H J)
+    (i : Fin H.eventCount) {p : CutoffParameters}
+    (R : GeometricCutoffRecord H.toHistory i p) :
+    J.time (i.castLE I.count_le).castSucc = H.time i.castSucc ∧
+    J.time (i.castLE I.count_le).succ = H.time i.succ ∧
+    J.stage (i.castLE I.count_le).castSucc = H.stage i.castSucc ∧
+    J.stage (i.castLE I.count_le).succ = H.stage i.succ ∧
+    (∀ v : ℝ, HEq ((J.toHistory.event (i.castLE I.count_le)).incoming.flow.base.metric v)
+      ((H.toHistory.event i).incoming.flow.base.metric v)) ∧
+    HEq (J.toHistory.event (i.castLE I.count_le)).terminal.metric
+      (H.toHistory.event i).terminal.metric ∧
+    HEq (J.toHistory.event (i.castLE I.count_le)).outputMetric
+      (H.toHistory.event i).outputMetric ∧
+    HEq (I.transportRecord R).nominalRadius R.nominalRadius ∧
+    HEq (I.transportRecord R).delta R.delta ∧
+    HEq (I.transportRecord R).order R.order ∧
+    HEq (I.transportRecord R).neck R.neck ∧
+    HEq (I.transportRecord R).static R.static := by
+  obtain ⟨hincoming, hterminal, houtput⟩ := raw_prefix_incoming_metric_data I i
+  exact ⟨I.time_eq i.castSucc, I.time_eq i.succ, I.stage_eq i.castSucc,
+    I.stage_eq i.succ, hincoming, hterminal, houtput, I.transportRecord_preserves R⟩
+
+theorem exists_fixed_history_for_bounded_event_queries
+    {P : OrientedThreeStage.{u}} {g : P.Metric}
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+    (step : ∀ n, RawInitialPrefix (F.tower.history n) (F.tower.history (n + 1)))
+    (Tmax : ℝ) :
+    ∃ N : ℕ, Tmax < (N : ℝ) ∧
+      ∀ (n : ℕ) (hNn : N ≤ n),
+        let I := rawPrefix_of_le F step N n hNn;
+        ∀ (j : Fin (F.tower.history n).eventCount),
+          (F.tower.history n).time j.succ ≤ Tmax →
+          ∃! i : Fin (F.tower.history N).eventCount, i.castLE I.count_le = j := by
+  have hmono : ∀ m n, m ≤ n →
+      (F.tower.history m).toHistory.IsPrefixOf (F.tower.history n).toHistory := by
+    intro m n hmn
+    have hh : (F.tower.history m).toHistory.horizon ≤
+        (F.tower.history n).toHistory.horizon := by
+      change (F.tower.history m).horizon ≤ (F.tower.history n).horizon
+      rw [F.tower.horizon_eq, F.tower.horizon_eq]
+      exact_mod_cast hmn
+    refine ⟨hh, ?_⟩
+    have ht : (⟨(F.tower.history m).toHistory.horizon,
+        (F.tower.history m).toHistory.horizon_nonneg, hh⟩ :
+        Icc (0 : ℝ) (F.tower.history n).toHistory.horizon) =
+        ⟨(m : ℝ), Nat.cast_nonneg m, by
+          change (m : ℝ) ≤ (F.tower.history n).horizon
+          rw [F.tower.horizon_eq]
+          exact_mod_cast hmn⟩ := Subtype.ext (F.tower.horizon_eq m)
+    rw [ht]
+    exact F.tower.toObservationTower.integer_restrict m n hmn
+  have hhorizon : ∀ n : ℕ, (F.tower.history n).toHistory.horizon = (n : ℝ) :=
+    fun n => F.tower.horizon_eq n
+  obtain ⟨N, hTN, hprefix⟩ :=
+    DifferentialGeometry.RicciFlow.Surgery.Topology.exists_prefix_containing_events_before
+      hmono hhorizon Tmax
+  refine ⟨N, hTN, ?_⟩
+  intro n hNn
+  dsimp only
+  intro j hj
+  obtain ⟨i, hi, huniq⟩ := hprefix n hNn j hj
+  refine ⟨i, ?_, ?_⟩
+  · apply Fin.ext
+    simpa using congrArg Fin.val hi
+  · intro i' hi'
+    exact huniq i' (by
+      apply Fin.ext
+      simpa using congrArg Fin.val hi')
+
+end DifferentialGeometry.RicciFlow.Surgery
+
+end
+
+end
 
 set_option autoImplicit false
 noncomputable section
