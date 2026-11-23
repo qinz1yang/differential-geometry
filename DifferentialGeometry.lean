@@ -13706,7 +13706,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarMismat
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarNegDefect
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarNonnegativeBranch
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarNonnegativeHistory
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarNonnegativeSmooth
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarSameSlabBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarScaleSeparation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarToCanonical
