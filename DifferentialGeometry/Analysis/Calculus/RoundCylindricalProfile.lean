@@ -104,14 +104,11 @@ theorem antitone_slope : Antitone RoundCylindricalProfile.slope := by
 def phase (r : ℝ) : ℝ :=
   ∫ s in (0 : ℝ)..r, RoundCylindricalProfile.slope s
 
-theorem hasDerivAt_phase (r : ℝ) : HasDerivAt phase (RoundCylindricalProfile.slope r) r := by
-  exact intervalIntegral.integral_hasDerivAt_right
+theorem deriv_phase : deriv phase = RoundCylindricalProfile.slope :=
+  funext fun r => (intervalIntegral.integral_hasDerivAt_right
     (contDiff_slope.continuous.intervalIntegrable 0 r)
     contDiff_slope.continuous.aestronglyMeasurable.stronglyMeasurableAtFilter
-    contDiff_slope.continuous.continuousAt
-
-theorem deriv_phase : deriv phase = RoundCylindricalProfile.slope :=
-  funext fun r => (hasDerivAt_phase r).deriv
+    contDiff_slope.continuous.continuousAt).deriv
 
 theorem contDiff_phase : ContDiff ℝ (⊤ : ℕ∞) phase := by
   rw [contDiff_infty_iff_deriv]
@@ -215,7 +212,11 @@ theorem radius_eq_cylinderRadius_of_le {r : ℝ} (hr : transitionEnd ≤ r) :
 
 theorem hasDerivAt_radius (r : ℝ) :
     HasDerivAt radius (Real.cos (phase r / 2) * RoundCylindricalProfile.slope r) r := by
-  have hphase := (hasDerivAt_phase r).div_const 2
+  unfold phase
+  have hphase := (intervalIntegral.integral_hasDerivAt_right
+    (contDiff_slope.continuous.intervalIntegrable 0 r)
+    contDiff_slope.continuous.aestronglyMeasurable.stronglyMeasurableAtFilter
+    contDiff_slope.continuous.continuousAt).div_const 2
   have hsin := hphase.sin.const_mul 2
   convert hsin using 1 <;> first | rfl | ring
 
