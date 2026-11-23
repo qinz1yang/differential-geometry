@@ -516,7 +516,6 @@ public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.FiniteTa
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.GramBounds
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.JetCongruence
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.LeibnizLp
-public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.LinearMapComposition
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.LinearSystemBounds
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.LocalizedWeightedDisplacement
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Multiplication
