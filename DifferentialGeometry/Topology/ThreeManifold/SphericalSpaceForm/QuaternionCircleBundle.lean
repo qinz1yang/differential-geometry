@@ -208,18 +208,6 @@ private theorem mfderiv_comp_surjective
   rw [hv]
   exact hy
 
-private theorem mfderiv_surjective_localDiffeomorph
-    {E F H H' M N : Type*}
-    [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup F] [NormedSpace ℝ F]
-    [TopologicalSpace H] [TopologicalSpace H']
-    {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F H'}
-    [TopologicalSpace M] [ChartedSpace H M]
-    [TopologicalSpace N] [ChartedSpace H' N]
-    {f : M → N} (hf : IsLocalDiffeomorph I J ∞ f) (x : M) :
-    Function.Surjective (mfderiv I J f x) :=
-  (hf.mfderivToContinuousLinearEquiv (by simp) x).surjective
-
 private def hopfSourceDiffeomorph :
     Metric.sphere (0 : E4) 1 ≃ₘ⟮𝓡 3, 𝓡 3⟯ SphereCarrier.{0} :=
   (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) conjugateAmbient).trans
@@ -258,7 +246,7 @@ theorem projectedHopf_mfderiv_surjective
   have hqLocal : IsLocalDiffeomorph (𝓡 2) (𝓡 2) ∞
       realProjectivePlaneQuotientMap :=
     realProjectiveSpaceQuotientMap_isLocalDiffeomorph
-  have hq := mfderiv_surjective_localDiffeomorph hqLocal (f₂ x)
+  have hq := (hqLocal.mfderivToContinuousLinearEquiv (by simp) (f₂ x)).surjective
   have hf₂ : ContMDiff (𝓡 3) (𝓡 2) ∞ f₂ :=
     e.contMDiff.comp hf₁
   have hfinal := mfderiv_comp_surjective (f := f₂)
