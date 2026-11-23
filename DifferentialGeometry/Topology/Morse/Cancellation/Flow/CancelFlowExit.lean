@@ -736,12 +736,12 @@ theorem leaves_of_mem_crossingRegion (hk : k.Good) {z : M} (hz : z ∈ k.crossin
   · exact k.leaves_of_mem_qPositiveRegion hk h
 
 theorem exists_exit_crossingRegion (hk : k.Good) : ∀ x ∈ k.crossingRegion, ∃ t, 0 ≤ t ∧ k.cancellationFlow t x ∉ k.crossingRegion :=
-  k.exists_exit_of_antitone_weak (k.isCompact_crossingRegion hk) (k.continuousOn_lyapunovFunction_crossingRegion hk)
+  fun x _ => k.exists_exit_of_antitone_weak (k.isCompact_crossingRegion hk) (k.continuousOn_lyapunovFunction_crossingRegion hk)
     (Z := k.lyapunovExceptionalSet) (fun _ _ hT => k.antitoneOn_lyapunovFunction_cancellationFlow hk hT)
     (fun _ hx hcon => k.exists_lyapunovFunction_lt_of_notMem_lyapunovExceptionalSet hk hx.1 hx.2 hcon)
     (fun z hz => by
       obtain ⟨t, -, h⟩ := k.leaves_of_mem_crossingRegion hk hz.1
-      exact ⟨t, h⟩)
+      exact ⟨t, h⟩) x
 
 def crossingExitSet : Set M := c.e.χ '' {y | morseNorm n y = c.ρs} ∪ (k.qPositiveRegion ∩ c.qNonpositiveChartRegion)
 

@@ -226,8 +226,8 @@ theorem exists_exit_of_antitone_weak {C : Set M} (hC : IsCompact C) {L : M → �
       AntitoneOn (fun t => L (k.cancellationFlow t x)) (Icc 0 T))
     (hstrict : ∀ x ∈ C \ Z, (∀ t, 0 ≤ t → k.cancellationFlow t x ∈ C) → ∃ t, 0 < t ∧ L (k.cancellationFlow t x) < L x)
     (hZ : ∀ z ∈ C ∩ Z, ∃ t : ℝ, k.cancellationFlow t z ∉ C ∩ Z) :
-    ∀ x ∈ C, ∃ t, 0 ≤ t ∧ k.cancellationFlow t x ∉ C := by
-  intro x _
+    ∀ x, ∃ t, 0 ≤ t ∧ k.cancellationFlow t x ∉ C := by
+  intro x
   by_contra hcon
   push Not at hcon
   obtain ⟨Ω, ⟨w, hwΩ⟩, -, hΩCZ, hinv⟩ :=
