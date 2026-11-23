@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Basic
 
 set_option autoImplicit false
 
-open scoped Manifold ContDiff
+open scoped ContDiff
 
 noncomputable section
 

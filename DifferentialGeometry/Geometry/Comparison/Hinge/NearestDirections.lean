@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
 
 noncomputable section
 open Bundle Manifold Set Real Metric
-open scoped Topology ContDiff Manifold
+open scoped ContDiff
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.Geometry.Collapse

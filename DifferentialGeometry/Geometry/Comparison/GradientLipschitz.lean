@@ -17,7 +17,7 @@ set_option autoImplicit false
 
 noncomputable section
 open Bundle Manifold Set Metric
-open scoped Topology ContDiff Manifold ENNReal NNReal
+open scoped ContDiff Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Operator

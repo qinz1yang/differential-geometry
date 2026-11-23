@@ -7,9 +7,9 @@ public import DifferentialGeometry.Geometry.Geodesic.Completion
 
 set_option autoImplicit false
 noncomputable section
-open Set DifferentialGeometry
+open DifferentialGeometry
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open scoped Topology Manifold ContDiff ENNReal
+open scoped ContDiff
 
 namespace DifferentialGeometry.Geometry.Neck.FiniteHorn
 

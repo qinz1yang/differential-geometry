@@ -12,7 +12,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Set
-open scoped Topology Manifold ContDiff ENNReal NNReal Bundle
+open scoped ContDiff ENNReal NNReal Bundle
 
 namespace DifferentialGeometry
 namespace Geometry

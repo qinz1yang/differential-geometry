@@ -9,9 +9,9 @@ public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
 
 set_option autoImplicit false
 noncomputable section
-open Bundle Set MeasureTheory
+open Set MeasureTheory
 open DifferentialGeometry.Integral.Measure
-open scoped Manifold ContDiff ENNReal Topology
+open scoped ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Comparison
 

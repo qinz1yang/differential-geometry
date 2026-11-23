@@ -41,7 +41,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Manifold Set Filter Metric MeasureTheory TauCeti
-open scoped Manifold ContDiff Topology ENNReal
+open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.FiniteSoul
 

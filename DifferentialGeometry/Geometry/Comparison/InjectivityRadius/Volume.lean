@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set
-open scoped Topology Manifold ContDiff ENNReal
+open scoped Manifold ContDiff
 open DifferentialGeometry
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
