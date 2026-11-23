@@ -20,32 +20,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [∀ x, NormedAddCommGroup (V x)] [∀ x, NormedSpace ℝ (V x)]
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] in
-private theorem mvfderiv_finset_prod_apply {ι : Type} [DecidableEq ι]
-    (s : Finset ι) (f : ι → M → ℝ) {x : M}
-    (h : ∀ i ∈ s, MDifferentiableAt I 𝓘(ℝ, ℝ) (f i) x) (X : TangentSpace I x) :
-    mvfderiv (I := I) (∏ i ∈ s, f i) x X =
-      ∑ i ∈ s, (∏ j ∈ s.erase i, f j x) * mvfderiv (I := I) (f i) x X := by
-  induction s using Finset.induction_on with
-  | empty =>
-    simp only [Finset.prod_empty, Finset.sum_empty]
-    exact congrArg (fun L => L X) (mvfderiv_const (I := I) (1 : ℝ))
-  | @insert i s hi ih =>
-    have hi' := h i (Finset.mem_insert_self i s)
-    have hs (j : ι) (hj : j ∈ s) := h j (Finset.mem_insert_of_mem hj)
-    have hprod : MDifferentiableAt I 𝓘(ℝ, ℝ) (∏ j ∈ s, f j) x :=
-      MDifferentiableAt.prod (t := s) (f := f) hs
-    rw [Finset.prod_insert hi, mvfderiv_mul hi' hprod]
-    simp only [add_apply, smul_apply, smul_eq_mul, Finset.prod_apply]
-    rw [ih hs, Finset.mul_sum, Finset.sum_insert hi, Finset.erase_insert hi]
-    rw [add_comm]
-    congr 1
-    apply Finset.sum_congr rfl
-    intro j hj
-    rw [Finset.erase_insert_of_ne (by intro hij; exact hi (hij ▸ hj)),
-      Finset.prod_insert (by simp [hi])]
-    ring
-
 theorem multilinear_tensorOfDualLinearForms
     (cov : CovariantDerivative I F V) (k : ℕ)
     (α : Fin k → ∀ x, V x →L[ℝ] ℝ) {x : M}
@@ -85,8 +59,32 @@ theorem multilinear_tensorOfDualLinearForms
   have hprod : mvfderiv (I := I) (fun y => ∏ i, α i y (Y i y)) x X =
       ∑ i, (∏ j ∈ Finset.univ.erase i, α j x (Y j x)) *
         mvfderiv (I := I) (fun y => α i y (Y i y)) x X := by
-    simpa only [Finset.prod_fn] using mvfderiv_finset_prod_apply Finset.univ
-      (fun i y => α i y (Y i y)) (fun i _ => hscalar i) X
+    have key : ∀ s : Finset (Fin k),
+        mvfderiv (I := I) (∏ i ∈ s, fun y => α i y (Y i y)) x X =
+          ∑ i ∈ s, (∏ j ∈ s.erase i, α j x (Y j x)) *
+            mvfderiv (I := I) (fun y => α i y (Y i y)) x X := by
+      intro s
+      induction s using Finset.induction_on with
+      | empty =>
+        simp only [Finset.prod_empty, Finset.sum_empty]
+        exact congrArg (fun L => L X) (mvfderiv_const (I := I) (1 : ℝ))
+      | @insert i s hi ih =>
+        have hi' : MDifferentiableAt I 𝓘(ℝ, ℝ) (fun y => α i y (Y i y)) x := hscalar i
+        have hprod_s : MDifferentiableAt I 𝓘(ℝ, ℝ)
+            (∏ j ∈ s, fun y => α j y (Y j y)) x :=
+          MDifferentiableAt.prod (t := s) (f := fun j y => α j y (Y j y))
+            (fun j _ => hscalar j)
+        rw [Finset.prod_insert hi, mvfderiv_mul hi' hprod_s]
+        simp only [add_apply, smul_apply, smul_eq_mul, Finset.prod_apply]
+        rw [ih, Finset.mul_sum, Finset.sum_insert hi, Finset.erase_insert hi]
+        rw [add_comm]
+        congr 1
+        apply Finset.sum_congr rfl
+        intro j hj
+        rw [Finset.erase_insert_of_ne (by intro hij; exact hi (hij ▸ hj)),
+          Finset.prod_insert (by simp [hi])]
+        ring
+    simpa only [Finset.prod_fn] using key Finset.univ
   simp only [sum_apply, ContinuousMultilinearMap.tensorOfDualLinearForms_apply]
   rw [hprod, ← Finset.sum_sub_distrib]
   apply Finset.sum_congr rfl
