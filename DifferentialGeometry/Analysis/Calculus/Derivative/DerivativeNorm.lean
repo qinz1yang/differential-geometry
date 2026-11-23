@@ -23,10 +23,6 @@ def iteratedDerivOnInterval (hf : ContDiff ℝ ∞ f) (j : ℕ) (a b : ℝ) :
 def intervalDerivativeNorm (hf : ContDiff ℝ ∞ f) (m : ℕ) (a b : ℝ) : ℝ :=
   ∑ j : Fin (m + 1), ‖iteratedDerivOnInterval hf j a b‖
 
-theorem intervalDerivativeNorm_nonneg (hf : ContDiff ℝ ∞ f) (m : ℕ) (a b : ℝ) :
-    0 ≤ intervalDerivativeNorm hf m a b :=
-  Finset.sum_nonneg (fun _ _ => norm_nonneg _)
-
 theorem norm_iteratedDeriv_le_intervalDerivativeNorm (hf : ContDiff ℝ ∞ f)
     {m j : ℕ} (hj : j ≤ m) {a b x : ℝ} (hx : x ∈ Icc a b) :
     ‖iteratedDeriv j f x‖ ≤ intervalDerivativeNorm hf m a b := by

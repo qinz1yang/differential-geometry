@@ -22,10 +22,6 @@ variable {X F : Type*} [NormedAddCommGroup F]
 def eSupNorm (f : X → F) : ℝ≥0∞ :=
   ⨆ x : X, ENNReal.ofReal ‖f x‖
 
-theorem norm_le_eSup (f : X → F) (x : X) :
-    ENNReal.ofReal ‖f x‖ ≤ eSupNorm f :=
-  le_iSup (fun y : X => ENNReal.ofReal ‖f y‖) x
-
 theorem eSupNorm_le {f : X → F} {C : ℝ≥0∞} :
     eSupNorm f ≤ C ↔ ∀ x : X, ENNReal.ofReal ‖f x‖ ≤ C := by
   simp only [eSupNorm, iSup_le_iff]
@@ -49,7 +45,7 @@ theorem jet_le_eC2Half (u : V → F) {j : ℕ} (hj : j < 3) (x : V) :
     Finset.single_le_sum
       (fun q _ => show (0 : ℝ≥0∞) ≤ eSupNorm (iteratedFDeriv ℝ q u) from bot_le)
       (Finset.mem_range.mpr hj)
-  exact (norm_le_eSup (iteratedFDeriv ℝ j u) x).trans
+  exact (le_iSup (fun y => ENNReal.ofReal ‖iteratedFDeriv ℝ j u y‖) x).trans
     (hterm.trans (by simp only [eC2Half]; exact le_add_right le_rfl))
 
 theorem spaceHolder_le (u : V → F) :

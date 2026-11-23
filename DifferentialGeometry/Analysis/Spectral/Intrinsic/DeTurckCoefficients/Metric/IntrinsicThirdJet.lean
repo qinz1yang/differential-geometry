@@ -124,7 +124,13 @@ private lemma gramIter_le
       chartGramJetDiffSeminormSum (I := I) (M := M) N g₁ g₂ α
         (interior (extChartAt I α).target) y := by
   rw [← iteratedFDerivWithin_of_isOpen (𝕜 := ℝ) m isOpen_interior hy]
-  exact (norm_iteratedFDerivWithin_le_seminorm hm _ _ _).trans
+  exact (Finset.single_le_sum
+    (f := fun l => ‖iteratedFDerivWithin ℝ l
+      (fun z => chartGramOnE (I := I) g₁ α a b z -
+        chartGramOnE (I := I) g₂ α a b z)
+      (interior (extChartAt I α).target) y‖)
+    (fun _ _ => norm_nonneg _)
+    (Finset.mem_range.mpr (Nat.lt_succ_of_le hm))).trans
     (iteratedFDerivSeminorm_gramDiff_le_sum
       (I := I) (M := M) N g₁ g₂ α
       (interior (extChartAt I α).target) y a b)

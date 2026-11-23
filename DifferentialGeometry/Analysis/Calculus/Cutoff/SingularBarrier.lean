@@ -123,11 +123,8 @@ theorem monotoneOn : MonotoneOn value (Iio (1 / 10)) := by
     (pow_pos (denominator_pos hb) 4)).mpr
       (pow_le_pow_left₀ (denominator_pos hb).le hd 4)
 
-private theorem part_eq_zero {u : ℝ} (hu : u ≤ 1 / 20) : part u = 0 := by
-  exact max_eq_right (by linarith)
-
 theorem one_of_le {u : ℝ} (hu : u ≤ 1 / 20) : value u = 1 := by
-  simp only [value, denominator, part_eq_zero hu]
+  simp only [value, denominator, show part u = 0 from max_eq_right (by linarith)]
   norm_num
 
 private theorem hasDerivAt_part_cube (u : ℝ) :
@@ -200,11 +197,11 @@ theorem deriv_pos {u : ℝ} (hlo : 1 / 20 < u) (hu : u < 1 / 10) :
   exact div_pos (mul_pos (by norm_num) (pow_pos hp 3)) (pow_pos (denominator_pos hu) 5)
 
 theorem deriv_zero_of_le {u : ℝ} (hu : u ≤ 1 / 20) : deriv value u = 0 := by
-  rw [deriv_value (by linarith), part_eq_zero hu]
+  rw [deriv_value (by linarith), show part u = 0 from max_eq_right (by linarith)]
   norm_num
 
 theorem deriv2_zero_of_le {u : ℝ} (hu : u ≤ 1 / 20) : deriv (deriv value) u = 0 := by
-  rw [deriv2_value (by linarith), part_eq_zero hu]
+  rw [deriv2_value (by linarith), show part u = 0 from max_eq_right (by linarith)]
   norm_num
 
 theorem deriv2_zero_of_deriv_zero {u : ℝ} (hu : u < 1 / 10)

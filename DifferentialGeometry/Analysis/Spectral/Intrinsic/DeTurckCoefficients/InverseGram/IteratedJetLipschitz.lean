@@ -39,7 +39,7 @@ lemma chartGramJetDiffSeminormSum_nonneg (N : ℕ)
     (g₁ g₂ : SmoothRiemannianMetric I M) (α : M) (s : Set E) (y : E) :
     0 ≤ chartGramJetDiffSeminormSum (I := I) (M := M) N g₁ g₂ α s y :=
   Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ =>
-    iteratedFDerivSeminorm_nonneg _ _ _ _
+    Finset.sum_nonneg fun _ _ => norm_nonneg _
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma chartGramJetDiffSeminormSum_mono {N N' : ℕ} (hN : N ≤ N')
@@ -66,12 +66,12 @@ lemma iteratedFDerivSeminorm_gramDiff_le_sum (N : ℕ)
     Finset.single_le_sum
       (f := fun b' => iteratedFDerivSeminorm N
         (fun z => chartGramOnE (I := I) g₁ α a b' z - chartGramOnE (I := I) g₂ α a b' z) s y)
-      (fun _ _ => iteratedFDerivSeminorm_nonneg _ _ _ _) (Finset.mem_univ b)
+      (fun _ _ => Finset.sum_nonneg fun _ _ => norm_nonneg _) (Finset.mem_univ b)
   refine hb.trans ?_
   exact Finset.single_le_sum
     (f := fun a' => ∑ b' : Fin (Module.finrank ℝ E), iteratedFDerivSeminorm N
       (fun z => chartGramOnE (I := I) g₁ α a' b' z - chartGramOnE (I := I) g₂ α a' b' z) s y)
-    (fun _ _ => Finset.sum_nonneg fun _ _ => iteratedFDerivSeminorm_nonneg _ _ _ _)
+    (fun _ _ => Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => norm_nonneg _)
     (Finset.mem_univ a)
 
 omit [NeZero (Module.finrank ℝ E)] in

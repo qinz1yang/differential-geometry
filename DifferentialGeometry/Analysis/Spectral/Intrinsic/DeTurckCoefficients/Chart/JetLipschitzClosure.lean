@@ -707,7 +707,11 @@ theorem hasChartJetLip_chartGramOnE
       (fun z => chartGramOnE (I := I) g₁ α a b z - chartGramOnE (I := I) g₂ α a b z) s y‖ ≤
       iteratedFDerivSeminorm N
         (fun z => chartGramOnE (I := I) g₁ α a b z - chartGramOnE (I := I) g₂ α a b z) s y :=
-    norm_iteratedFDerivWithin_le_seminorm (le_refl N) _ s y
+    Finset.single_le_sum
+      (f := fun l => ‖iteratedFDerivWithin ℝ l
+        (fun z => chartGramOnE (I := I) g₁ α a b z - chartGramOnE (I := I) g₂ α a b z) s y‖)
+      (fun _ _ => norm_nonneg _)
+      (Finset.mem_range.mpr (Nat.lt_succ_of_le (le_refl N)))
   exact h1.trans (iteratedFDerivSeminorm_gramDiff_le_sum (I := I) (M := M) N g₁ g₂ α s y a b)
 
 omit [NeZero (Module.finrank ℝ E)] in
