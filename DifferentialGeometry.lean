@@ -7266,6 +7266,7 @@ public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusRegisterCha
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusRegisterRows
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusRegularChartFamily
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusStageCloud
+public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusStageRecords
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusStageSlot
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusTestWitness
 public import DifferentialGeometry.Geometry.Collapse.UniformDerivativeBounds
