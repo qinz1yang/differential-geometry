@@ -41,13 +41,10 @@ theorem GeodesicRepresentative.geodesicDirection_eq_iff (σ τ : GeodesicReprese
     σ.geodesicDirection = τ.geodesicDirection ↔ σ.angle τ = 0 := by
   exact SeparationQuotient.mk_eq_mk.trans Metric.inseparable_iff
 
-theorem GeodesicDirections.isometry_toDirection :
-    Isometry (toDirection : GeodesicDirections p → SpaceOfDirections p) :=
-  Completion.coe_isometry
-
 theorem GeodesicRepresentative.dist_direction (σ τ : GeodesicRepresentative p) :
     dist σ.direction τ.direction = σ.angle τ := by
-  exact (GeodesicDirections.isometry_toDirection.dist_eq _ _).trans
+  exact ((show Isometry (GeodesicDirections.toDirection :
+    GeodesicDirections p → SpaceOfDirections p) from Completion.coe_isometry).dist_eq _ _).trans
     (SeparationQuotient.dist_mk σ τ)
 
 theorem GeodesicRepresentative.direction_eq_iff (σ τ : GeodesicRepresentative p) :
