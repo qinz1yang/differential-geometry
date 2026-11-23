@@ -3011,7 +3011,6 @@ public import DifferentialGeometry.Analysis.ODE.HittingTime
 public import DifferentialGeometry.Analysis.ODE.HyperbolicMidpoint
 public import DifferentialGeometry.Analysis.ODE.HyperbolicSupport
 public import DifferentialGeometry.Analysis.ODE.IndexForm.Basic
-public import DifferentialGeometry.Analysis.ODE.IndexForm.BoundaryValue
 public import DifferentialGeometry.Analysis.ODE.IndexForm.Chain
 public import DifferentialGeometry.Analysis.ODE.IndexForm.ConjugatePoint
 public import DifferentialGeometry.Analysis.ODE.IndexForm.NegativeDirection
