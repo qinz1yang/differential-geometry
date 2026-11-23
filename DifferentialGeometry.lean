@@ -1912,10 +1912,7 @@ public import DifferentialGeometry.Analysis.Heat.Parametrix.WeightedDiagonalAsym
 public import DifferentialGeometry.Analysis.Heat.Semigroup.Defs
 public import DifferentialGeometry.Analysis.Heat.Semigroup.Generator
 public import DifferentialGeometry.Analysis.Heat.Semigroup.Mass
-public import DifferentialGeometry.Analysis.Heat.Semigroup.Solution.Classical
 public import DifferentialGeometry.Analysis.Heat.Semigroup.Solution.Duhamel
-public import DifferentialGeometry.Analysis.Heat.Semigroup.Solution.MildEquation
-public import DifferentialGeometry.Analysis.Heat.Semigroup.Solution.Strong
 public import DifferentialGeometry.Analysis.Heat.Semigroup.SpectralBounds
 public import DifferentialGeometry.Analysis.Heat.Smoothing.Regularity.ClosedManifold
 public import DifferentialGeometry.Analysis.Heat.Smoothing.Regularity.SmoothRepresentative
