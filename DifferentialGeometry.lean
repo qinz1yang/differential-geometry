@@ -3501,7 +3501,6 @@ public import DifferentialGeometry.Analysis.Parabolic.MassConservation
 public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.AbsolutelyContinuous
 public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Duhamel.Continuity
 public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Duhamel.Energy
-public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.ForcingLift
 public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.InteriorSmoothing
 public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Interpolation.TimeL2Limit
 public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Operator.Basic
