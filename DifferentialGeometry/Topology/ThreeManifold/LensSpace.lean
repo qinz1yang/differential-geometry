@@ -186,11 +186,6 @@ def lensSpaceFormGroupEquiv (p : ℕ) [NeZero p] (q : ℤ) (hpq : IsCoprime (p :
     Multiplicative (ZMod p) ≃* (lensSpaceFormGroup p q hpq).group :=
   MonoidHom.ofInjective (lensSpaceFormAction_injective p q)
 
-theorem lensSpaceFormGroupEquiv_apply (p : ℕ) [NeZero p] (q : ℤ) (hpq : IsCoprime (p : ℤ) q)
-    (k : Multiplicative (ZMod p)) :
-    ((lensSpaceFormGroupEquiv p q hpq k : (lensSpaceFormGroup p q hpq).group) :
-      EuclideanSpace ℝ (Fin 4) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 4)) = lensSpaceFormAction p q k :=
-  rfl
 
 theorem lensSpaceFormGroup_card (p : ℕ) [NeZero p] (q : ℤ) (hpq : IsCoprime (p : ℤ) q) :
     Nat.card (lensSpaceFormGroup p q hpq).group = p := by
