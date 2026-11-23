@@ -8353,7 +8353,6 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalTube
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalTubeApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalTubeDefs
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalTubeFoot
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalTubeLocal
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.OutwardFieldDirection
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.OutwardFieldTwoTargets
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.OutwardPatch
@@ -8414,7 +8413,6 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulTubeBundle
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SquaredDistanceChart
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.StrictConvexBall
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TotallyConvex
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TotallyConvexSegments
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftBound
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftFrame
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftGauss
@@ -8423,7 +8421,6 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShif
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftJacobi
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftJacobiField
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftNormalExists
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftNormalLipschitz
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftParallelRegularity
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftRegularity
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftRiccatiApplications

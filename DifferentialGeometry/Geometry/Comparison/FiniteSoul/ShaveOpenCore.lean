@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.InnerProductPositivity
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.FiniteChartMetric
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TotallyConvexSegments
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TotallyConvex
 public import DifferentialGeometry.Topology.MetricSpace.InfDist
 
 @[expose] public section
