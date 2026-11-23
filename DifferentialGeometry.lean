@@ -13434,9 +13434,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OfEnhanced
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OfExistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OfNarrowTuple
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OfSupplies
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OpenCore
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OpenCoreCompression
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OpenCoreDiffeomorphism
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OpenCoreEnd
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OpenCoreGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OpenCoreNeighborhood
