@@ -8488,7 +8488,6 @@ public import DifferentialGeometry.Geometry.Comparison.Toponogov.RiemannianDista
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.RiemannianProductAnchors
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.RiemannianShortening
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.ScaledRiemannianProductAnchors
-public import DifferentialGeometry.Geometry.Comparison.Toponogov.SharpDistanceSupport
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.SharpRadialHessian
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.SmoothRankTwoReference
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.SquaredDistanceConvexity
