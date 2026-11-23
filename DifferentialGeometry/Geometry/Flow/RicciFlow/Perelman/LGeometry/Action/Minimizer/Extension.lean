@@ -1,13 +1,8 @@
 module
 
-public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
-public import Mathlib.MeasureTheory.SpecificCodomains.Pi
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Punctured
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ExponentialMap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.LocalExistence.Curve
-public import Mathlib.Order.CompletePartialOrder
-public import DifferentialGeometry.Topology.Order.Interval
 
 @[expose] public section
 

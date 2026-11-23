@@ -1,6 +1,5 @@
 module
 
-public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 
 @[expose] public section

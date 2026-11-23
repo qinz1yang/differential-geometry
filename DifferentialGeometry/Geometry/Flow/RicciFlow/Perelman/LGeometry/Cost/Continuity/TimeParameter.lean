@@ -1,6 +1,5 @@
 module
 
-public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Minimizer.Existence
 
 @[expose] public section

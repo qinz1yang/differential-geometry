@@ -2,14 +2,12 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Raising
-public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds.UniformEquivalence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Compactness.Range
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Continuity.CarrierBaseTime
 public import DifferentialGeometry.Geometry.Metric.CurveEnergy.ActionLowerBound
 public import DifferentialGeometry.Geometry.Metric.Family.CurvatureBounds
-public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 
 @[expose] public section
 

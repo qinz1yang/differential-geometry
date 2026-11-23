@@ -1,11 +1,9 @@
 module
 
-public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.Partition
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.KineticEnergy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Compactness.Scalar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Coercivity
 public import DifferentialGeometry.Geometry.Operator.Family.Gram.WeakConvergence
-public import DifferentialGeometry.Topology.UniformConvergence
 
 @[expose] public section
 

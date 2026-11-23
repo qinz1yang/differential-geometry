@@ -1,9 +1,5 @@
 module
 
-public import Mathlib.Topology.Metrizable.Basic
-public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.FlatEndpoints
-public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Compactness.Basic
-public import DifferentialGeometry.Topology.UniformConvergence.CompactTarget
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.CarrierAction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Construction.Sobolev
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Defs
