@@ -3431,7 +3431,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Nondivergence.Cl
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Nondivergence.Coefficients
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Nondivergence.Localization
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Nondivergence.LowerOrder
-public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Nondivergence.OperatorLimit
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Nondivergence.Schauder
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Nondivergence.SolutionCompactness
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Nondivergence.WeakLocalization
