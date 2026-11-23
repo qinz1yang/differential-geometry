@@ -6610,7 +6610,6 @@ public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingPathLength
 public import DifferentialGeometry.Geometry.Collapse.CuspNaturality
 public import DifferentialGeometry.Geometry.Collapse.CutChoiceBaseOpens
 public import DifferentialGeometry.Geometry.Collapse.CutChoiceErrorBound
-public import DifferentialGeometry.Geometry.Collapse.CutMetricBalls
 public import DifferentialGeometry.Geometry.Collapse.CutMetricTransport
 public import DifferentialGeometry.Geometry.Collapse.CutPieceBalls
 public import DifferentialGeometry.Geometry.Collapse.CutPieceBallsCurvature
