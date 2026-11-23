@@ -225,8 +225,11 @@ theorem contMDiff_liftFlowTurnInv_of_comp_isSmoothEmbedding {M : Type*} [Topolog
   have hint : ∀ᶠ q in 𝓝 q₀, σ q ∈ Ioo (-(min ε 1)) 1 := by
     have hmem : σ q₀ ∈ Ioo (-(min ε 1)) 1 := by
       rw [hσ₀]
-      exact ⟨lt_of_lt_of_le (neg_neg_of_pos (lt_min hε one_pos)) (circleTurnAngle_mem _).1,
-        (circleTurnAngle_mem _).2⟩
+      have hmem : circleTurnAngle (p q₀) ∈ Ico (0 : ℝ) 1 := by
+        have h := (AddCircle.equivIco (1 : ℝ) 0 (AddCircle.diffeomorphCircle.symm (p q₀))).2
+        simp only [zero_add] at h
+        exact h
+      exact ⟨lt_of_lt_of_le (neg_neg_of_pos (lt_min hε one_pos)) hmem.1, hmem.2⟩
     exact hσ.continuousAt.preimage_mem_nhds (isOpen_Ioo.mem_nhds hmem)
   have hone : ∀ᶠ q in 𝓝 q₀, Φ (-(2 * Real.pi * σ q)) q ∈ range fibre := by
     filter_upwards [hpσ] with q hq
