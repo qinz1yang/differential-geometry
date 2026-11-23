@@ -225,15 +225,6 @@ theorem continuous_snocR_family :
     fun_prop
   exact hc.mul hx
 
-theorem continuous_standardNeckTubeFun : Continuous standardNeckTubeFun := by
-  apply Continuous.subtype_mk
-  have hg : Continuous fun z : TubeDomain => z.2.1 / 4 :=
-    (continuous_subtype_val.comp continuous_snd).div_const 4
-  have hbase : Continuous fun z : TubeDomain =>
-      snocR (fun i : Fin 3 => Real.sqrt (1 - (z.2.1 / 4) ^ 2) * z.1.1 i) (z.2.1 / 4) :=
-    Continuous.finSnoc continuous_snocR_family hg
-  exact (PiLp.continuous_toLp 2 (fun _ : Fin 4 => ℝ)).comp hbase
-
 theorem standardNeckTubeFun_injective : Function.Injective standardNeckTubeFun := by
   intro z w hzw
   have hlast : z.2.1 / 4 = w.2.1 / 4 := by
@@ -256,12 +247,33 @@ theorem standardNeckTubeFun_injective : Function.Injective standardNeckTubeFun :
   exact Prod.ext hx (Subtype.ext ht)
 
 theorem isEmbedding_standardNeckTubeFun : Topology.IsEmbedding standardNeckTubeFun :=
-  (Topology.IsClosedEmbedding.of_continuous_injective_isClosedMap continuous_standardNeckTubeFun
+  (Topology.IsClosedEmbedding.of_continuous_injective_isClosedMap (by
+    apply Continuous.subtype_mk
+    have hg : Continuous fun z : TubeDomain => z.2.1 / 4 :=
+      (continuous_subtype_val.comp continuous_snd).div_const 4
+    have hbase : Continuous fun z : TubeDomain =>
+        snocR (fun i : Fin 3 => Real.sqrt (1 - (z.2.1 / 4) ^ 2) * z.1.1 i) (z.2.1 / 4) :=
+      Continuous.finSnoc continuous_snocR_family hg
+    exact (PiLp.continuous_toLp 2 (fun _ : Fin 4 => ℝ)).comp hbase)
     standardNeckTubeFun_injective
-    fun _s hs => (hs.isCompact.image continuous_standardNeckTubeFun).isClosed).toIsEmbedding
+    fun _s hs => (hs.isCompact.image (by
+      apply Continuous.subtype_mk
+      have hg : Continuous fun z : TubeDomain => z.2.1 / 4 :=
+        (continuous_subtype_val.comp continuous_snd).div_const 4
+      have hbase : Continuous fun z : TubeDomain =>
+          snocR (fun i : Fin 3 => Real.sqrt (1 - (z.2.1 / 4) ^ 2) * z.1.1 i) (z.2.1 / 4) :=
+        Continuous.finSnoc continuous_snocR_family hg
+      exact (PiLp.continuous_toLp 2 (fun _ : Fin 4 => ℝ)).comp hbase)).isClosed).toIsEmbedding
 
 def standardNeckTube : C(TubeDomain, Sphere 3) :=
-  ⟨standardNeckTubeFun, continuous_standardNeckTubeFun⟩
+  ⟨standardNeckTubeFun, (by
+    apply Continuous.subtype_mk
+    have hg : Continuous fun z : TubeDomain => z.2.1 / 4 :=
+      (continuous_subtype_val.comp continuous_snd).div_const 4
+    have hbase : Continuous fun z : TubeDomain =>
+        snocR (fun i : Fin 3 => Real.sqrt (1 - (z.2.1 / 4) ^ 2) * z.1.1 i) (z.2.1 / 4) :=
+      Continuous.finSnoc continuous_snocR_family hg
+    exact (PiLp.continuous_toLp 2 (fun _ : Fin 4 => ℝ)).comp hbase)⟩
 
 def standardNeckTubeSystem : TubeSystem (Sphere 3) where
   Index := PUnit
