@@ -118,7 +118,7 @@ theorem young_inequality_two_term
     (wi wl CS CT ΛS ΛT NS NT Iφp Iψq : ℝ)
     (hwi_nn : 0 ≤ wi) (hwl_nn : 0 ≤ wl) (hwsum : wi + wl = 1)
     (hCS : 0 ≤ CS) (hCT : 0 ≤ CT) (hΛS : 0 ≤ ΛS) (hΛT : 0 ≤ ΛT)
-    (hNS : 0 ≤ NS) (hNT : 0 ≤ NT) (_hIφp : 0 ≤ Iφp) (hIψq : 0 ≤ Iψq)
+    (hNS : 0 ≤ NS) (hNT : 0 ≤ NT) (hIψq : 0 ≤ Iψq)
     (hS : Iφp ^ wi ≤ CS * ΛS ^ (2 * (1 - wi)) * NS ^ (2 * wi))
     (hT : Iψq ^ wl ≤ CT * ΛT ^ (2 * (1 - wl)) * NT ^ (2 * wl)) :
     Iφp ^ wi * Iψq ^ wl ≤
@@ -413,7 +413,7 @@ theorem exists_integrated_iteratedCovGrad_diagonalProductGrid_twoTerm_le
         have hys := young_inequality_two_term wi wl (CSf m) (CTf m) ΛS ΛT
           (NS m) (NT m)
           Iφp Iψq hwi_nn hwl_nn hwsum (hCSf_nn m) (hCTf_nn m) hΛS hΛT
-          (norm_nonneg _) (norm_nonneg _) hIφp_nn hIψq_nn hSe hTe
+          (norm_nonneg _) (norm_nonneg _) hIψq_nn hSe hTe
         have hNS_sum : NS m ^ 2 ≤
             ∑ a ∈ Finset.range (k + 1),
               NS a ^ 2 :=

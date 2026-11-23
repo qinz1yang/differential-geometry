@@ -278,7 +278,7 @@ private theorem integral_diagonalProductGrid_cell_le
         rw [hIψq]; exact integral_nonneg (fun x => Real.rpow_nonneg (hTj_nn l x) _)
       have hys := DifferentialGeometry.Analysis.Sobolev.Tensor.young_inequality_two_term wi wl (CSf m) (CTf m) ΛS ΛT
         (NS m) (NT m) Iφp Iψq hwi_nn hwl_nn hwsum (hCSf_nn m) (hCTf_nn m) hΛS hΛT
-        (hNS_nn m) (hNT_nn m) hIφp_nn hIψq_nn hSe hTe
+        (hNS_nn m) (hNT_nn m) hIψq_nn hSe hTe
       have hNS_sum : NS m ^ 2 ≤
           ∑ a ∈ Finset.range (k + 1),
             NS a ^ 2 :=
