@@ -8404,7 +8404,6 @@ public import DifferentialGeometry.Geometry.Comparison.Toponogov.MinimizingLensB
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.MinimizingRay
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.PairedRayLimit
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.PrescribedDistanceSupport
-public import DifferentialGeometry.Geometry.Comparison.Toponogov.ProductAnchorInnerRadius
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.PuncturedConeApproximation
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.PuncturedConeConvergence
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.RadialDistance
