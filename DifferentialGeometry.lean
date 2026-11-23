@@ -12166,9 +12166,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedSurg
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedSurgeryProfileFromSpineAndCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedSurgeryProfileFromTraceWindowBornCapAndNeckRay
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedSurgeryProfileFullOfPreparedChain
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedSurgeryProfileFullOfSmallVolumeSpine
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedSurgeryProfileFullOfSpineAndCeilingFullNeck
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedSurgeryProfileFullOfSpineAndCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnlargedRmOfBackwardTrace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnlargedRmOfTracedTower
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EscapeCore
@@ -12485,8 +12482,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaS
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaSeedWinSelect
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaSeedWindowScale
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaWeightedMin
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaWire
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaWireSeed
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.LowActionRegularMinimizerBlock
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaBodyDecoupledExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaBodyExclusion
