@@ -42,13 +42,6 @@ private theorem mfderiv_subtype_val_opensTangentEquiv
   exact tangentSpaceModelContinuousLinearEquiv_apply (I := 𝓡 n) (x : Q) v
 
 omit [NeZero n] in
-private theorem sphereDiffeo_symm_apply (e : E ≃ₗᵢ[ℝ] E) (x : sphere (0 : E) 1) :
-    sphereDiffeo (n := n) e.symm (sphereDiffeo (n := n) e x) = x := by
-  apply Subtype.ext
-  rw [sphereDiffeo_coe, sphereDiffeo_coe]
-  exact e.symm_apply_apply x
-
-omit [NeZero n] in
 private theorem sphereDiffeo_apply_symm (e : E ≃ₗᵢ[ℝ] E) (x : sphere (0 : E) 1) :
     sphereDiffeo (n := n) e (sphereDiffeo (n := n) e.symm x) = x := by
   apply Subtype.ext
