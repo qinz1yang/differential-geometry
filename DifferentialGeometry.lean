@@ -8298,7 +8298,6 @@ public import DifferentialGeometry.Geometry.Comparison.PathLength
 public import DifferentialGeometry.Geometry.Comparison.RadialAngleShortening
 public import DifferentialGeometry.Geometry.Comparison.RadialContraction
 public import DifferentialGeometry.Geometry.Comparison.RadialEuclideanPacking
-public import DifferentialGeometry.Geometry.Comparison.RadialHessian
 public import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
 public import DifferentialGeometry.Geometry.Comparison.RadialLength
 public import DifferentialGeometry.Geometry.Comparison.RankExclusionChart
