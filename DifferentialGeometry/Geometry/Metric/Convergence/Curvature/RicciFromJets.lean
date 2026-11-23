@@ -1307,12 +1307,6 @@ section RicciAssembly
 
 variable (gRef : SmoothRiemannianMetric I M) (x : M)
 
-private lemma abs_add_sub_le (A B C : Real) : |A + B - C| ≤ |A| + |B| + |C| := by
-  calc |A + B - C| = |A + B + (-C)| := by ring_nf
-    _ ≤ |A + B| + |(-C)| := abs_add_le _ _
-    _ ≤ (|A| + |B|) + |(-C)| := by gcongr; exact abs_add_le _ _
-    _ = |A| + |B| + |C| := by rw [abs_neg]
-
 omit [Module.Finite ℝ E] in
 omit [IsManifold I 2 M] in
 theorem chartRicci_sub_le
@@ -1450,10 +1444,12 @@ theorem chartRicci_sub_le
   have hPu : ∀ i' j l : Fin (Module.finrank Real E),
       |chartChristoffelBracket (I := I) u x i' j l (extChartAt I x x)| ≤ P := by
     intro i' j l
-    have h := abs_add_sub_le
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i' (chartGramOnE (I := I) u x l j) (extChartAt I x x))
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartGramOnE (I := I) u x l i') (extChartAt I x x))
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (chartGramOnE (I := I) u x i' j) (extChartAt I x x))
+    have h := calc
+      |(DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i' (chartGramOnE (I := I) u x l j) (extChartAt I x x)) + (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartGramOnE (I := I) u x l i') (extChartAt I x x)) - (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (chartGramOnE (I := I) u x i' j) (extChartAt I x x))| = |(DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i' (chartGramOnE (I := I) u x l j) (extChartAt I x x)) + (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartGramOnE (I := I) u x l i') (extChartAt I x x)) + (-(DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (chartGramOnE (I := I) u x i' j) (extChartAt I x x)))| := by ring_nf
+      _ ≤ |(DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i' (chartGramOnE (I := I) u x l j) (extChartAt I x x)) + (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartGramOnE (I := I) u x l i') (extChartAt I x x))| + |(-(DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (chartGramOnE (I := I) u x i' j) (extChartAt I x x)))| := abs_add_le _ _
+      _ = |(DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i' (chartGramOnE (I := I) u x l j) (extChartAt I x x)) + (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartGramOnE (I := I) u x l i') (extChartAt I x x))| + |(DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (chartGramOnE (I := I) u x i' j) (extChartAt I x x))| := by rw [abs_neg]
+      _ ≤ (|(DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i' (chartGramOnE (I := I) u x l j) (extChartAt I x x))| + |(DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartGramOnE (I := I) u x l i') (extChartAt I x x))|) + |(DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (chartGramOnE (I := I) u x i' j) (extChartAt I x x))| := add_le_add (abs_add_le (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i' (chartGramOnE (I := I) u x l j) (extChartAt I x x)) (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartGramOnE (I := I) u x l i') (extChartAt I x x))) le_rfl
+      _ = |(DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i' (chartGramOnE (I := I) u x l j) (extChartAt I x x))| + |(DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartGramOnE (I := I) u x l i') (extChartAt I x x))| + |(DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (chartGramOnE (I := I) u x i' j) (extChartAt I x x))| := rfl
     have hg : chartChristoffelBracket (I := I) u x i' j l (extChartAt I x x)
         = DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i' (chartGramOnE (I := I) u x l j) (extChartAt I x x)
           + DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartGramOnE (I := I) u x l i') (extChartAt I x x)
@@ -1468,13 +1464,32 @@ theorem chartRicci_sub_le
   have hRu : ∀ m i' j l : Fin (Module.finrank Real E),
       |chartChristoffelBracketDeriv (I := I) u x m i' j l (extChartAt I x x)| ≤ R := by
     intro m i' j l
-    have h := abs_add_sub_le
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i' (chartGramOnE (I := I) u x l j)) (extChartAt I x x))
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartGramOnE (I := I) u x l i')) (extChartAt I x x))
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (chartGramOnE (I := I) u x i' j)) (extChartAt I x x))
+    have h := calc
+      |(DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
+        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i' (chartGramOnE (I := I) u x l j)) (extChartAt I x x)) + (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
+        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartGramOnE (I := I) u x l i')) (extChartAt I x x)) - (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
+        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (chartGramOnE (I := I) u x i' j)) (extChartAt I x x))| = |(DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
+        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i' (chartGramOnE (I := I) u x l j)) (extChartAt I x x)) + (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
+        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartGramOnE (I := I) u x l i')) (extChartAt I x x)) + (-(DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
+        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (chartGramOnE (I := I) u x i' j)) (extChartAt I x x)))| := by ring_nf
+      _ ≤ |(DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
+        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i' (chartGramOnE (I := I) u x l j)) (extChartAt I x x)) + (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
+        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartGramOnE (I := I) u x l i')) (extChartAt I x x))| + |(-(DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
+        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (chartGramOnE (I := I) u x i' j)) (extChartAt I x x)))| := abs_add_le _ _
+      _ = |(DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
+        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i' (chartGramOnE (I := I) u x l j)) (extChartAt I x x)) + (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
+        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartGramOnE (I := I) u x l i')) (extChartAt I x x))| + |(DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
+        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (chartGramOnE (I := I) u x i' j)) (extChartAt I x x))| := by rw [abs_neg]
+      _ ≤ (|(DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
+        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i' (chartGramOnE (I := I) u x l j)) (extChartAt I x x))| + |(DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
+        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartGramOnE (I := I) u x l i')) (extChartAt I x x))|) + |(DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
+        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (chartGramOnE (I := I) u x i' j)) (extChartAt I x x))| := add_le_add (abs_add_le (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
+        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i' (chartGramOnE (I := I) u x l j)) (extChartAt I x x)) (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
+        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartGramOnE (I := I) u x l i')) (extChartAt I x x))) le_rfl
+      _ = |(DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
+        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i' (chartGramOnE (I := I) u x l j)) (extChartAt I x x))| + |(DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
+        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartGramOnE (I := I) u x l i')) (extChartAt I x x))| + |(DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
+        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (chartGramOnE (I := I) u x i' j)) (extChartAt I x x))| := rfl
     have hg : chartChristoffelBracketDeriv (I := I) u x m i' j l (extChartAt I x x)
         = DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
             (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i' (chartGramOnE (I := I) u x l j)) (extChartAt I x x)
@@ -1562,10 +1577,12 @@ theorem chartRicci_sub_le
   have hPu' : ∀ i' j l : Fin (Module.finrank Real E),
       |chartChristoffelBracket (I := I) u' x i' j l (extChartAt I x x)| ≤ P := by
     intro i' j l
-    have h := abs_add_sub_le
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i' (chartGramOnE (I := I) u' x l j) (extChartAt I x x))
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartGramOnE (I := I) u' x l i') (extChartAt I x x))
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (chartGramOnE (I := I) u' x i' j) (extChartAt I x x))
+    have h := calc
+      |(DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i' (chartGramOnE (I := I) u' x l j) (extChartAt I x x)) + (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartGramOnE (I := I) u' x l i') (extChartAt I x x)) - (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (chartGramOnE (I := I) u' x i' j) (extChartAt I x x))| = |(DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i' (chartGramOnE (I := I) u' x l j) (extChartAt I x x)) + (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartGramOnE (I := I) u' x l i') (extChartAt I x x)) + (-(DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (chartGramOnE (I := I) u' x i' j) (extChartAt I x x)))| := by ring_nf
+      _ ≤ |(DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i' (chartGramOnE (I := I) u' x l j) (extChartAt I x x)) + (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartGramOnE (I := I) u' x l i') (extChartAt I x x))| + |(-(DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (chartGramOnE (I := I) u' x i' j) (extChartAt I x x)))| := abs_add_le _ _
+      _ = |(DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i' (chartGramOnE (I := I) u' x l j) (extChartAt I x x)) + (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartGramOnE (I := I) u' x l i') (extChartAt I x x))| + |(DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (chartGramOnE (I := I) u' x i' j) (extChartAt I x x))| := by rw [abs_neg]
+      _ ≤ (|(DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i' (chartGramOnE (I := I) u' x l j) (extChartAt I x x))| + |(DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartGramOnE (I := I) u' x l i') (extChartAt I x x))|) + |(DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (chartGramOnE (I := I) u' x i' j) (extChartAt I x x))| := add_le_add (abs_add_le (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i' (chartGramOnE (I := I) u' x l j) (extChartAt I x x)) (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartGramOnE (I := I) u' x l i') (extChartAt I x x))) le_rfl
+      _ = |(DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i' (chartGramOnE (I := I) u' x l j) (extChartAt I x x))| + |(DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartGramOnE (I := I) u' x l i') (extChartAt I x x))| + |(DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (chartGramOnE (I := I) u' x i' j) (extChartAt I x x))| := rfl
     have hg : chartChristoffelBracket (I := I) u' x i' j l (extChartAt I x x)
         = DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i' (chartGramOnE (I := I) u' x l j) (extChartAt I x x)
           + DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartGramOnE (I := I) u' x l i') (extChartAt I x x)
