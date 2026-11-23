@@ -7965,7 +7965,6 @@ public import DifferentialGeometry.Geometry.Comparison.DistanceCutoff
 public import DifferentialGeometry.Geometry.Comparison.DistanceFamily
 public import DifferentialGeometry.Geometry.Comparison.DistanceGradient
 public import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
-public import DifferentialGeometry.Geometry.Comparison.DistanceHessianLowerBound
 public import DifferentialGeometry.Geometry.Comparison.DistanceIndex
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.BoundaryCompactSmoothing
