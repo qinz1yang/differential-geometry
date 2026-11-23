@@ -4,6 +4,7 @@ public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+public import DifferentialGeometry.Analysis.Calculus.Variations.EulerLagrange.Defs
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.Basic
 
@@ -60,15 +61,6 @@ theorem timeQuad_line
         simpa only [L] using (timeOp_inner_comm A hA C hC hself u v).symm
   simpa only [timeQuad, L, zero_smul, add_zero, hsymm, two_mul] using hinner
 
-def sameTimeEnds (u : timeH1 X T) : Set (timeH1 X T) :=
-  {v | v.initial = u.initial ∧ v.toFun T = u.toFun T}
-
-
-noncomputable def coeffForce
-    (DB : X →L[Real] (X →L[Real] X)) (p : X) : X :=
-  (InnerProductSpace.toDual Real X).symm
-    ((innerSL Real p).comp ((ContinuousLinearMap.apply Real X p).comp DB))
-
 theorem coeffForce_apply
     (DB : X →L[Real] (X →L[Real] X)) (p w : X) :
     inner Real (coeffForce DB p) w = inner Real ((DB w) p) p := by
@@ -79,30 +71,6 @@ theorem coeffForce_apply
     ContinuousLinearMap.comp_apply, ContinuousLinearMap.apply_apply,
     innerSL_apply_apply, real_inner_comm] using h
 
-def timeCoeffAction
-    (B : Real → X → X →L[Real] X) (u : timeH1 X T) : Real :=
-  ∫ t in (0 : Real)..T,
-    inner Real (B t (u.toFun t) (u.deriv t)) (u.deriv t)
-
-def coeffLineLag
-    (B : Real → X → X →L[Real] X) (u v : timeH1 X T)
-    (c t : Real) : Real :=
-  inner Real
-    (B t (u.toFun t + c • v.toFun t) (u.deriv t + c • v.deriv t))
-    (u.deriv t + c • v.deriv t)
-
-def coeffLineDeriv
-    (B : Real → X → X →L[Real] X)
-    (DB : Real → X → X →L[Real] (X →L[Real] X))
-    (u v : timeH1 X T) (c t : Real) : Real :=
-  inner Real
-      (coeffForce (DB t (u.toFun t + c • v.toFun t))
-        (u.deriv t + c • v.deriv t))
-      (v.toFun t) +
-    2 * inner Real
-      (B t (u.toFun t + c • v.toFun t)
-        (u.deriv t + c • v.deriv t))
-      (v.deriv t)
 
 section CoeffLineIntegrability
 

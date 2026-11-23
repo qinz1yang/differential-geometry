@@ -1002,6 +1002,7 @@ public import DifferentialGeometry.Analysis.Calculus.Variation.UnimodalArctan
 public import DifferentialGeometry.Analysis.Calculus.Variation.WeakEulerLagrange
 public import DifferentialGeometry.Analysis.Calculus.Variation.WeightedLength
 public import DifferentialGeometry.Analysis.Calculus.Variations.EulerLagrange
+public import DifferentialGeometry.Analysis.Calculus.Variations.EulerLagrange.Defs
 public import DifferentialGeometry.Analysis.Calculus.Variations.MomentumPrimitive
 public import DifferentialGeometry.Analysis.Calculus.Variations.PrefixMinimality
 public import DifferentialGeometry.Analysis.Calculus.Variations.Restriction
