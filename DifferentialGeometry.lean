@@ -356,7 +356,6 @@ public import DifferentialGeometry.Analysis.Calculus.FDeriv.LeftInverse
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.ParametricMeasurability
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.Prod
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.ProdGraph
-public import DifferentialGeometry.Analysis.Calculus.FDeriv.Punctured
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.Rank
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.Smooth
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.Squeeze
