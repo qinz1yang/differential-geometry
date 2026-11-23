@@ -2924,7 +2924,6 @@ public import DifferentialGeometry.Analysis.ODE.Flow.LevelTransport
 public import DifferentialGeometry.Analysis.ODE.Flow.LimitSet
 public import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.GlobalExistence
 public import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.Parametric
-public import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.Sign
 public import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.Solution
 public import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.Variational
 public import DifferentialGeometry.Analysis.ODE.Flow.LipschitzBounds
