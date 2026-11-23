@@ -12058,7 +12058,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.Zer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel.ZeroModelRow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CollarLength
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CommonFlowGramSmoothness
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Comp
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompBridge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Comparison
