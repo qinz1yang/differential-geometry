@@ -22,8 +22,6 @@ namespace DifferentialGeometry.Topology.Manifold
 abbrev RoundCylinderBoundaryOrientation.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev RoundCylinderBoundaryOrientation.E2 := EuclideanSpace ℝ (Fin 2)
 abbrev RoundCylinderBoundaryOrientation.S2 := Metric.sphere (0 : RoundCylinderBoundaryOrientation.E3) 1
-private def b3 : Basis (Fin 3) ℝ RoundCylinderBoundaryOrientation.E3 := (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis
-
 theorem normalFirstOrientation_radialSphereNormalFrame_one
     (z : RoundCylinderBoundaryOrientation.S2) (b : Basis (Fin 2) ℝ RoundCylinderBoundaryOrientation.E2) :
     normalFirstOrientation (radialSphereNormalFrame zero_lt_one z).toLinearEquiv b
@@ -37,7 +35,7 @@ theorem normalFirstOrientation_radialSphereNormalFrame_one
   have hc : c.orientation = o := o.someBasis_orientation hcard
   have hpos : 0 < DifferentialGeometry.sphereOutwardDeterminant 2 z c :=
     (DifferentialGeometry.sphereOrientation_characterization 2 (by decide) z c).mp hc
-  let F := normalFirstContraction (radialSphereNormalFrame zero_lt_one z).toLinearEquiv b3.det
+  let F := normalFirstContraction (radialSphereNormalFrame zero_lt_one z).toLinearEquiv (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.det
   have hF : F c = DifferentialGeometry.sphereOutwardDeterminant 2 z c := by
     rw [DifferentialGeometry.sphereOutwardDeterminant_eq_basisDet_frame]
     dsimp only [F]
@@ -56,7 +54,7 @@ theorem normalFirstOrientation_radialSphereNormalFrame_one
         mfderiv (𝓡 2) (𝓡 3) (Subtype.val : RoundCylinderBoundaryOrientation.S2 → RoundCylinderBoundaryOrientation.E3) z (c i)
       simp only [radialSphereNormalFrame_apply, zero_smul, one_smul, zero_add]
       rfl
-  change normalFirstOrientation _ b (rayOfNeZero ℝ b3.det b3.det_ne_zero) = o
+  change normalFirstOrientation _ b (rayOfNeZero ℝ (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.det (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.det_ne_zero) = o
   rw [normalFirstOrientation_apply, ← hc]
   change rayOfNeZero ℝ F _ = rayOfNeZero ℝ c.det c.det_ne_zero
   apply (ray_eq_iff _ _).mpr
@@ -105,10 +103,10 @@ theorem normalFirstOrientation_roundCylinderSmoothOrientation
   let oC := Orientation.reindex ℝ (RoundCylinderBoundaryOrientation.E2 × ℝ)
     (finCongr (by simp [Module.finrank_prod] : Module.finrank ℝ (RoundCylinderBoundaryOrientation.E2 × ℝ) = 3))
     ((roundCylinderSmoothOrientation (Orientation.reindex ℝ RoundCylinderBoundaryOrientation.E3
-      (finCongr (by simp : 3 = Module.finrank ℝ RoundCylinderBoundaryOrientation.E3)) b3.orientation)).val (z, t))
-  have hpush : Orientation.map (Fin 3) L oC = b3.orientation := by
+      (finCongr (by simp : 3 = Module.finrank ℝ RoundCylinderBoundaryOrientation.E3)) (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation)).val (z, t))
+  have hpush : Orientation.map (Fin 3) L oC = (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation := by
     exact tangentOrientationEquiv_symm_reindex_map L
-      (by simp [Module.finrank_prod]) (by simp) b3.orientation
+      (by simp [Module.finrank_prod]) (by simp) (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation
   have hmap := normalFirstOrientation_map (LinearEquiv.prodComm ℝ ℝ RoundCylinderBoundaryOrientation.E2) L b oC
   rw [hpush] at hmap
   change normalFirstOrientation (LinearEquiv.prodComm ℝ ℝ RoundCylinderBoundaryOrientation.E2) b oC = _
