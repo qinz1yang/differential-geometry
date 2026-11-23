@@ -21,7 +21,7 @@ attribute [local instance] DifferentialGeometry.VectorBundle.orientationTopology
 
 theorem tangentOrientation_fiber_cases (hdim : Module.finrank ℝ E = n)
     (x y : tangentOrientationCover (M := M) hdim)
-    (h : tangentOrientationProjection hdim y = tangentOrientationProjection hdim x) :
+    (h : (Bundle.TotalSpace.proj : tangentOrientationCover (M := M) hdim → M) y = (Bundle.TotalSpace.proj : tangentOrientationCover (M := M) hdim → M) x) :
     y = x ∨ y = tangentOrientationDeck hdim x := by
   rcases x with ⟨x, o⟩
   rcases y with ⟨y, q⟩
@@ -33,7 +33,7 @@ theorem tangentOrientation_fiber_cases (hdim : Module.finrank ℝ E = n)
   · exact Or.inr (congrArg (fun r => (⟨x, r⟩ : tangentOrientationCover hdim)) hh)
 
 theorem tangentOrientationProjection_isClosedMap (hdim : Module.finrank ℝ E = n) :
-    IsClosedMap (tangentOrientationProjection (M := M) hdim) := by
+    IsClosedMap ((Bundle.TotalSpace.proj : tangentOrientationCover (M := M) hdim → M)) := by
   let : Fintype (Orientation ℝ E (Fin n)) := Fintype.ofEquiv Bool
     (DifferentialGeometry.VectorBundle.orientationEquivBool
       ((Module.finBasis ℝ E).reindex (finCongr hdim))).symm

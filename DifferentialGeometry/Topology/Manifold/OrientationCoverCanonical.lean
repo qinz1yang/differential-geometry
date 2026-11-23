@@ -55,7 +55,7 @@ theorem tangentOrientationDeck_reverses_canonical (hdim : Module.finrank ℝ E =
       -tangentOrientationCanonical hdim (tangentOrientationDeck hdim z) := by
   let := tangentOrientationChartedSpace (M := M) hdim
   intro z
-  let proj := tangentOrientationProjection (M := M) hdim
+  let proj := (Bundle.TotalSpace.proj : tangentOrientationCover (M := M) hdim → M)
   let τ := tangentOrientationDeckDiffeomorph (M := M) hdim
   let hp := tangentOrientationProjection_isLocalDiffeomorph (M := M) hdim
   let D := (τ.mfderivToContinuousLinearEquiv (by decide) z).toLinearEquiv

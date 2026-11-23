@@ -25,7 +25,7 @@ def tangentOrientationMetric (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
   letI := tangentOrientationChartedSpace (M := M) hdim
   letI := tangentOrientation_isManifold (M := M) hdim
   letI := tangentOrientationCover_t2Space (M := M) hdim
-  exact localPullMetric g (tangentOrientationProjection hdim)
+  exact localPullMetric g ((Bundle.TotalSpace.proj : tangentOrientationCover (M := M) hdim → M))
     (tangentOrientationProjection_isLocalDiffeomorph hdim)
 
 theorem tangentOrientationMetric_inner (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
@@ -34,13 +34,13 @@ theorem tangentOrientationMetric_inner (g : SmoothRiemannianMetric 𝓘(ℝ, E) 
     letI := tangentOrientation_isManifold (M := M) hdim
     ∀ z : tangentOrientationCover (M := M) hdim, ∀ v w : TangentSpace 𝓘(ℝ, E) z,
       (tangentOrientationMetric g hdim).inner z v w =
-        g.inner (tangentOrientationProjection hdim z)
-          (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (tangentOrientationProjection hdim) z v)
-          (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (tangentOrientationProjection hdim) z w) := by
+        g.inner ((Bundle.TotalSpace.proj : tangentOrientationCover (M := M) hdim → M) z)
+          (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) ((Bundle.TotalSpace.proj : tangentOrientationCover (M := M) hdim → M)) z v)
+          (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) ((Bundle.TotalSpace.proj : tangentOrientationCover (M := M) hdim → M)) z w) := by
   let := tangentOrientationChartedSpace (M := M) hdim
   let := tangentOrientation_isManifold (M := M) hdim
   let := tangentOrientationCover_t2Space (M := M) hdim
-  exact localPullMetric_inner g (tangentOrientationProjection hdim)
+  exact localPullMetric_inner g ((Bundle.TotalSpace.proj : tangentOrientationCover (M := M) hdim → M))
     (tangentOrientationProjection_isLocalDiffeomorph hdim)
 
 theorem tangentOrientationDeck_isometry (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
@@ -55,7 +55,7 @@ theorem tangentOrientationDeck_isometry (g : SmoothRiemannianMetric 𝓘(ℝ, E)
   let := tangentOrientationChartedSpace (M := M) hdim
   let := tangentOrientation_isManifold (M := M) hdim
   let := tangentOrientationCover_t2Space (M := M) hdim
-  exact localPullMetric_deck_isometry g (tangentOrientationProjection hdim)
+  exact localPullMetric_deck_isometry g ((Bundle.TotalSpace.proj : tangentOrientationCover (M := M) hdim → M))
     (tangentOrientationProjection_isLocalDiffeomorph hdim)
     (tangentOrientationDeckDiffeomorph hdim) (tangentOrientationDeck_projects hdim)
 

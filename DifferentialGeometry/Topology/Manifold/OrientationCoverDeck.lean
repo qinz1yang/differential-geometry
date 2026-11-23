@@ -30,8 +30,8 @@ theorem tangentOrientationDeck_ne_self (hdim : Module.finrank ℝ E = n)
 
 theorem tangentOrientationDeck_projects (hdim : Module.finrank ℝ E = n)
     (z : tangentOrientationCover (M := M) hdim) :
-    tangentOrientationProjection hdim (tangentOrientationDeck hdim z) =
-      tangentOrientationProjection hdim z := rfl
+    (Bundle.TotalSpace.proj : tangentOrientationCover (M := M) hdim → M) (tangentOrientationDeck hdim z) =
+      (Bundle.TotalSpace.proj : tangentOrientationCover (M := M) hdim → M) z := rfl
 
 theorem tangentOrientationDeck_ne_id [Nonempty M] (hdim : Module.finrank ℝ E = n) :
     tangentOrientationDeck (M := M) hdim ≠ id := by
@@ -43,7 +43,7 @@ theorem tangentOrientationDeck_ne_id [Nonempty M] (hdim : Module.finrank ℝ E =
 
 theorem tangentOrientationProjection_isLocalDiffeomorph (hdim : Module.finrank ℝ E = n) :
     letI := tangentOrientationChartedSpace (M := M) hdim
-    IsLocalDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ (tangentOrientationProjection (M := M) hdim) :=
+    IsLocalDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ ((Bundle.TotalSpace.proj : tangentOrientationCover (M := M) hdim → M)) :=
   covering_projection_isLocalDiffeomorph
     (tangentOrientationProjection_isCoveringMap hdim).isLocalHomeomorph 𝓘(ℝ, E)
 
@@ -55,7 +55,7 @@ theorem tangentOrientationDeck_contMDiff (hdim : Module.finrank ℝ E = n) :
   apply covering_lift_contMDiffAt
     (tangentOrientationProjection_isCoveringMap hdim).isLocalHomeomorph 𝓘(ℝ, E)
     (DifferentialGeometry.VectorBundle.orientationDeck_continuous (tangentBundleCore 𝓘(ℝ, E) M) hdim).continuousAt
-  change ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ (tangentOrientationProjection hdim) z
+  change ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ ((Bundle.TotalSpace.proj : tangentOrientationCover (M := M) hdim → M)) z
   exact (covering_projection_contMDiff
     (tangentOrientationProjection_isCoveringMap hdim).isLocalHomeomorph 𝓘(ℝ, E)).contMDiffAt
 

@@ -75,7 +75,7 @@ theorem tangentOrientationCanonical_compatible (hdim : Module.finrank ℝ E = n)
   intro y hy
   have hb : y.proj ∈ (chartAt E x.proj).source := by
     simpa only [OpenPartialHomeomorph.symm_symm, IsLocalHomeomorph.localInverseAt_symm,
-      Set.mem_preimage, tangentOrientationProjection] using hy.1.2
+      Set.mem_preimage] using hy.1.2
   exact (tangentOrientationCanonical_chart hdim x y hy.1 hb).trans hy.2
 
 end DifferentialGeometry.Topology.Manifold

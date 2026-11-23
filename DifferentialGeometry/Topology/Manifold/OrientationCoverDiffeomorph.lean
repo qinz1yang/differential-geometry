@@ -26,13 +26,13 @@ theorem tangentOrientationCover_two_components_diffeomorph
       (∀ x ∈ U, connectedComponent x = (U : Set (tangentOrientationCover (M := M) hdim))) ∧
       (∀ x ∈ V, connectedComponent x = (V : Set (tangentOrientationCover (M := M) hdim))) ∧
       (∃ e : Diffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) U M ∞,
-        ∀ x : U, e x = tangentOrientationProjection hdim x) ∧
+        ∀ x : U, e x = (Bundle.TotalSpace.proj : tangentOrientationCover (M := M) hdim → M) x) ∧
       (∃ e : Diffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) V M ∞,
-        ∀ x : V, e x = tangentOrientationProjection hdim x) := by
+        ∀ x : V, e x = (Bundle.TotalSpace.proj : tangentOrientationCover (M := M) hdim → M) x) := by
   let := tangentOrientationChartedSpace (M := M) hdim
   let x₀ : M := Classical.choice (inferInstance : Nonempty M)
   let : Nonempty (tangentOrientationCover (M := M) hdim) := ⟨⟨x₀, o x₀⟩⟩
-  have hcov : IsCoveringMap (tangentOrientationProjection (M := M) hdim) :=
+  have hcov : IsCoveringMap ((Bundle.TotalSpace.proj : tangentOrientationCover (M := M) hdim → M)) :=
     tangentOrientationProjection_isCoveringMap hdim
   obtain ⟨K, hK, hne, hne', ⟨e, he⟩, ⟨e', he'⟩⟩ :=
     DifferentialGeometry.Topology.Covering.exists_two_projection_homeomorphs_of_not_connected
@@ -64,14 +64,14 @@ theorem compatibleOrientation_of_component_diffeomorph
     letI := tangentOrientationChartedSpace (M := M) hdim
     ∀ (U : TopologicalSpace.Opens (tangentOrientationCover (M := M) hdim))
       (e : Diffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) U M ∞),
-      (∀ x : U, e x = tangentOrientationProjection hdim x) →
+      (∀ x : U, e x = (Bundle.TotalSpace.proj : tangentOrientationCover (M := M) hdim → M) x) →
       ∃ o : ∀ x : M, Orientation ℝ (TangentSpace 𝓘(ℝ, E) x) (Fin n),
         DifferentialGeometry.VectorBundle.IsCompatibleOrientation (F := E) (TangentSpace 𝓘(ℝ, E)) o := by
   let := tangentOrientationChartedSpace (M := M) hdim
   intro U e he
   let s : C(M, tangentOrientationCover (M := M) hdim) :=
     ⟨fun x => (e.symm x : _), continuous_subtype_val.comp e.symm.continuous⟩
-  have hs : Function.RightInverse s (tangentOrientationProjection hdim) := fun x =>
+  have hs : Function.RightInverse s ((Bundle.TotalSpace.proj : tangentOrientationCover (M := M) hdim → M)) := fun x =>
     (he (e.symm x)).symm.trans (e.apply_symm_apply x)
   exact ⟨fun x => (s x).snd,
     DifferentialGeometry.VectorBundle.compatibleOrientation_of_section
