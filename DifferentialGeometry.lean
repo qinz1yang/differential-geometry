@@ -13830,7 +13830,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageScalarR
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageSeedVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StandardCapWindowWitness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StandardCenterSelectionCompatibility
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StandardSolutionComparisonAndNonResurgeryPair
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StaticCapCoreExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StaticCapSeparation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StaySequenceFirstExit
