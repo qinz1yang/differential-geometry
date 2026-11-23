@@ -527,7 +527,6 @@ public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.UniformB
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Weighted
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.WeightedSumBounds
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.WithinTower
-public import DifferentialGeometry.Analysis.Calculus.Jet.Composition
 public import DifferentialGeometry.Analysis.Calculus.JetBound
 public import DifferentialGeometry.Analysis.Calculus.JetComposition
 public import DifferentialGeometry.Analysis.Calculus.JetLipschitz
