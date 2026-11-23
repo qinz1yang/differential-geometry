@@ -65,14 +65,11 @@ private local instance closedCellSmooth : IsManifold (𝓡∂ (m + 1)) ∞ (Clos
 private def closedCellInsertion (x : EuN) : ClosedCell (m + 1) :=
   if hx : ‖x‖ ≤ 1 then ⟨x, hx⟩ else ⟨0, by simp⟩
 
-private theorem closedCellInsertion_val {x : EuN} (hx : ‖x‖ < 1) :
-    (closedCellInsertion x).val = x := by
-  rw [closedCellInsertion, dite_eq_left hx.le]
-
 private theorem closedCellInsertion_eventually {x : EuN} (hx : ‖x‖ < 1) :
     (Subtype.val : ClosedCell (m + 1) → EuN) ∘ closedCellInsertion =ᶠ[𝓝 x] id := by
   filter_upwards [(isOpen_lt continuous_norm continuous_const).mem_nhds hx] with y hy
-  exact closedCellInsertion_val hy
+  change (closedCellInsertion y).val = y
+  rw [closedCellInsertion, dite_eq_left hy.le]
 
 private theorem closedCellInsertion_contMDiffAt {x : EuN} (hx : ‖x‖ < 1) :
     ContMDiffAt (𝓡 (m + 1)) (𝓡∂ (m + 1)) ∞ closedCellInsertion x := by
@@ -136,7 +133,11 @@ theorem exists_partialDiffeomorph_of_closedCell_embedding
     have hx' : ‖x‖ < 1 := by simpa [Metric.mem_ball, dist_zero_right] using hx
     have hy' : ‖y‖ < 1 := by simpa [Metric.mem_ball, dist_zero_right] using hy
     have h' := congrArg Subtype.val (hf.isEmbedding.injective h)
-    simpa only [closedCellInsertion_val hx', closedCellInsertion_val hy'] using h'
+    have hxval : (closedCellInsertion x).val = x := by
+      rw [closedCellInsertion, dite_eq_left hx'.le]
+    have hyval : (closedCellInsertion y).val = y := by
+      rw [closedCellInsertion, dite_eq_left hy'.le]
+    simpa only [hxval, hyval] using h'
   obtain ⟨φ, hsource, htarget, hφ⟩ := exists_partialDiffeomorph_of_injOn
     Metric.isOpen_ball hlocal hinj
   refine ⟨φ, hsource, ?_, ?_⟩
@@ -147,17 +148,18 @@ theorem exists_partialDiffeomorph_of_closedCell_embedding
       have hx' : ‖x‖ < 1 := by simpa [Metric.mem_ball, dist_zero_right] using hx
       exact ⟨closedCellInsertion x, by
         change ‖(closedCellInsertion x).val‖ < 1
-        rwa [closedCellInsertion_val hx'], rfl⟩
+        rwa [show (closedCellInsertion x).val = x from by
+          rw [closedCellInsertion, dite_eq_left hx'.le]], rfl⟩
     · rintro ⟨x, hx, rfl⟩
       refine ⟨x.val, by simpa [Metric.mem_ball, dist_zero_right] using hx, ?_⟩
       change f (closedCellInsertion x.val) = f x
       congr 1
-      exact Subtype.ext (closedCellInsertion_val hx)
+      exact Subtype.ext (by rw [closedCellInsertion, dite_eq_left hx.le])
   · intro x hx
     rw [hφ]
     change f (closedCellInsertion x) = f ⟨x, hx.le⟩
     congr 1
-    exact Subtype.ext (closedCellInsertion_val hx)
+    exact Subtype.ext (by rw [closedCellInsertion, dite_eq_left hx.le])
 
 theorem exists_partialDiffeomorph_smul_of_closedCell_embedding
     (f : ClosedCell (m + 1) → N)
@@ -221,7 +223,8 @@ private theorem mfderiv_closedCellInsertion {x : EuN} (hx : ‖x‖ < 1) :
     ((isSmoothEmbedding_closedCell_inclusion m).contMDiff.mdifferentiableAt (by simp))
     ((closedCellInsertion_contMDiffAt hx).mdifferentiableAt (by simp))
   have hxi : ‖(closedCellInsertion x).val‖ < 1 := by
-    rwa [closedCellInsertion_val hx]
+    rwa [show (closedCellInsertion x).val = x from by
+      rw [closedCellInsertion, dite_eq_left hx.le]]
   rw [(closedCellInsertion_eventually hx).mfderiv_eq, mfderiv_id,
     mfderiv_closedCell_inclusion_of_norm_lt_one hxi] at hc
   ext v
@@ -240,7 +243,7 @@ theorem mfderiv_eq_of_eq_closedCell_smul
     mfderiv (𝓡 (m + 1)) I F x v =
       mfderiv (𝓡∂ (m + 1)) I f ⟨r • x, hx.le⟩ (r • v) := by
   have hins : closedCellInsertion (r • x) = (⟨r • x, hx.le⟩ : ClosedCell (m + 1)) :=
-    Subtype.ext (closedCellInsertion_val hx)
+    Subtype.ext (by rw [closedCellInsertion, dite_eq_left hx.le])
   have hf' : MDifferentiableAt (𝓡∂ (m + 1)) I f (closedCellInsertion (r • x)) := by
     rw [hins]
     exact hf
