@@ -74,24 +74,6 @@ attribute [local instance]
   pointwiseTensorRSTotalSpaceTopology
   pointwiseTensorRSFiberBundle
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [T2Space M] [SigmaCompactSpace M] in
-theorem tensor03_pairing_contMDiff
-    {S : Π x : M, TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ}
-    (hS : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ)) ∞
-      (fun b : M => TotalSpace.mk' (E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ)
-        (E := fun x : M =>
-          TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) b (S b)))
-    {Y Z W : Π x : M, TangentSpace I x}
-    (hY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (fun b : M => TotalSpace.mk' E (E := TangentSpace I) b (Y b)))
-    (hZ : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (fun b : M => TotalSpace.mk' E (E := TangentSpace I) b (Z b)))
-    (hW : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (fun b : M => TotalSpace.mk' E (E := TangentSpace I) b (W b))) :
-    ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun b : M => S b (Y b) (Z b) (W b)) := by
-  exact DifferentialGeometry.Geometry.Connection.tensor03_pairing_contMDiff hS hY hZ hW
-
 omit [CompactSpace M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] in

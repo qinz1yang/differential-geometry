@@ -135,7 +135,7 @@ private theorem tensor04_pairing_contMDiff
       (E₂ := fun x : M =>
         TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)
       (b := fun b : M => b) (ϕ := fun b => S b) (v := fun b => Y b) hS hY
-  exact tensor03_pairing_contMDiff h1 hZ hW hU
+  exact DifferentialGeometry.Geometry.Connection.tensor03_pairing_contMDiff h1 hZ hW hU
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem chartFrame_component_contMDiffOn
@@ -283,7 +283,7 @@ private theorem chartFrame_component3_contMDiffOn
     fun m => (Sf m).contMDiff
   have h_scalar : ContMDiff I 𝓘(ℝ, ℝ) ∞
       (fun c : M => S c ((Sf i) c) ((Sf j) c) ((Sf k) c)) :=
-    tensor03_pairing_contMDiff hS (hSf_smooth i) (hSf_smooth j) (hSf_smooth k)
+    DifferentialGeometry.Geometry.Connection.tensor03_pairing_contMDiff hS (hSf_smooth i) (hSf_smooth j) (hSf_smooth k)
   have h_chart_at : ContMDiffAt I 𝓘(ℝ, ℝ) ∞
       (fun x : M => S x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x)
         (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k x)) x₁ := by
