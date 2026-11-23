@@ -18,10 +18,6 @@ namespace DifferentialGeometry.Analysis
 
 variable {F : Type*} [NormedAddCommGroup F]
 
-theorem uniformContinuous_of_continuous_unit_periodic {f : ℝ → F}
-    (hc : Continuous f) (hp : Periodic f 1) : UniformContinuous f := by
-  simpa using Function.Periodic.uniformContinuous one_ne_zero hc hp
-
 theorem exists_bound_of_continuous_unit_periodic {f : ℝ → F}
     (hc : Continuous f) (hp : Periodic f 1) : ∃ B : ℝ, 0 < B ∧ ∀ x, ‖f x‖ ≤ B := by
   let fbar : C(UnitAddCircle, F) := ⟨hp.lift, hc.quotient_liftOn' _⟩

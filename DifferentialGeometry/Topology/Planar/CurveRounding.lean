@@ -51,7 +51,7 @@ theorem exists_inscribed_rounding_injOn_interpolation_forall_width
     hv hd hne hperiod hinj
   obtain ⟨δ, hδ, happrox⟩ :=
     DifferentialGeometry.Analysis.roundedPolygonalCurve.exists_uniform_deriv_approximation hd
-      (DifferentialGeometry.Analysis.uniformContinuous_of_continuous_unit_periodic hv hvperiod)
+      (Function.Periodic.uniformContinuous one_ne_zero hv hvperiod)
       (half_pos hη)
   obtain ⟨m, P, hmesh, hp, _⟩ := exists_inscribed_prePolygon hv hd hne hperiod hinj
     (show 0 < min δ (min (η / (2 * B)) ε) from
