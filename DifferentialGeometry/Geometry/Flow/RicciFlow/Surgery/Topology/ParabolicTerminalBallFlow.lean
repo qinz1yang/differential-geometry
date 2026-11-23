@@ -3,15 +3,160 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.ParabolicTerminalBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Invariance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncomingCurvature
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryCapCurvature
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryFootprintBallCompactness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryCapPreservation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorCurvature
+public import DifferentialGeometry.Geometry.Metric.Distance.LocalPullCompactness
 public import DifferentialGeometry.Geometry.Measure.LocalIsometry
 public import DifferentialGeometry.Analysis.Calculus.PinchingRadius
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncoming
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorFootprint
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Order.OrderClosed
+import all Mathlib.Topology.Order.Real
 
 @[expose] public section
+
+section
+
+noncomputable section
+open Set
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open scoped Manifold ContDiff Topology NNReal
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+
+universe u
+
+theorem RetainedCoreHistory.exists_backwardSurvivorFootprint_curvature_bound
+    (H : RetainedCoreHistory.{u}) (first i : Fin H.eventCount) (hle : first.castSucc ≤ i.castSucc)
+    (K : Set (H.toHistory.event i).incoming.terminalRegularOpen)
+    {q Q : ℝ} {C : ℝ≥0} (hq : 0 < q) (hqQ : q ≤ Q)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
+    (hbound : ∀ j : Fin H.eventCount, first.castSucc ≤ j.castSucc → j.castSucc ≤ i.castSucc →
+      ∀ x : (H.stage j.castSucc).Carrier, ∀ t ∈ Ioo (H.time j.castSucc) (H.time j.succ),
+      q < (H.toHistory.event j).incoming.flow.scalar t x →
+      |derivWithin (fun v => (H.toHistory.event j).incoming.flow.scalar v x) (Iic t) t| ≤
+        C * (H.toHistory.event j).incoming.flow.scalar t x ^ 2)
+    (hpinch : ∀ j : Fin H.eventCount, first.castSucc ≤ j.castSucc → j.castSucc ≤ i.castSucc →
+      Perelman.PhiAlmostNonnegative (H.toHistory.event j).incoming.flow
+        (Ico (H.time j.castSucc) (H.time j.succ)) Phi)
+    (hscalar : ∀ x ∈ K, metricScalarAt (H.toHistory.event i).terminal.metric x ≤ 2 * Q)
+    {c : ℝ} (hc : c ∈ Ico (H.time first.castSucc) (H.time first.succ))
+    (hcap : ∀ j : Fin H.eventCount, H.time j.succ ∈ Ioc c (H.time i.castSucc) →
+      ∀ y ∈ (H.toHistory.event j).capRegion,
+        4 * Q ≤ metricScalarAt (H.toHistory.event j).outputMetric y)
+    (htime : 6 * C * (H.time i.succ - c) * Q ≤ 1) :
+    range (H.toHistory.backwardSurvivorFootprintMap first.castSucc i hle K) = interior K ∧
+    ∃ G : ℝ → SmoothRiemannianMetric ThreeModel
+        (H.toHistory.backwardSurvivorFootprintInterior first.castSucc i hle K),
+      (∀ (j : Fin H.eventCount) (hf : first.castSucc ≤ j.castSucc) (hl : j.succ ≤ i.castSucc),
+        ∀ t ∈ Icc (H.time j.castSucc) (H.time j.succ),
+          G t = ((H.toHistory.backwardSurvivorSlabMetric first.castSucc i.castSucc hle j hf hl t).restrictOpen
+            (H.toHistory.backwardSurvivorTerminalFace first.castSucc i hle)).restrictOpen
+              (H.toHistory.backwardSurvivorFootprintInterior first.castSucc i hle K)) ∧
+      (∀ t ∈ Icc (H.time i.castSucc) (H.time i.succ),
+        G t = (H.toHistory.backwardSurvivorTerminalFaceMetric first.castSucc i hle t).restrictOpen
+          (H.toHistory.backwardSurvivorFootprintInterior first.castSucc i hle K)) ∧
+      G (H.time i.succ) = localPullMetric (H.toHistory.event i).terminal.metric
+        (H.toHistory.backwardSurvivorFootprintMap first.castSucc i hle K)
+        (H.toHistory.backwardSurvivorFootprintMap_isLocalDiffeomorph first.castSucc i hle K) ∧
+      IsSolutionOn ({ base := { metric := G } } :
+        SolutionOn (I := ThreeModel) (M := H.toHistory.backwardSurvivorFootprintInterior first.castSucc i hle K)
+          (RealTimeInterval.closed c (H.time i.succ)
+            (hc.2.le.trans (H.time_strictMono.monotone (by
+              change first.val+1 ≤ i.val+1
+              exact Nat.succ_le_succ hle))))) ∧
+      ∀ t ∈ Icc c (H.time i.succ), ∀ x : H.toHistory.backwardSurvivorFootprintInterior first.castSucc i hle K,
+        normSq0S (G t) x 4 (metricRm04At (G t) x) ≤
+          (4 * Real.sqrt 3 * (Q + Phi (4*Q) + Phi 0)) ^ 2 := by
+  have hQ : 0 < Q := hq.trans_le hqQ
+  have hbudget : C * (H.time i.succ-c) ≤ (2*Q)⁻¹-(4*Q)⁻¹ := by
+    have heq : (2*Q)⁻¹-(4*Q)⁻¹ = (4*Q)⁻¹ := by field_simp; ring
+    rw [heq,inv_eq_one_div]
+    apply (le_div_iff₀ (by positivity : 0 < 4*Q)).mpr
+    nlinarith [C.coe_nonneg]
+  have htrace : ∀ x ∈ K,
+      Nonempty (BackwardPointTrace H.toHistory first.castSucc i.castSucc hle x.val) := by
+    intro x hx
+    obtain ⟨A,_⟩ := H.exists_backwardPointTrace_on_time_window i first hle x hq
+      (by linarith : q ≤ 2*Q) (by linarith : 2*Q < 4*Q) (hscalar x hx)
+      hc hbudget le_rfl hbound hcap
+    exact ⟨A⟩
+  exact H.toHistory.exists_backwardSurvivorFootprint_curvature_bound first.castSucc i hle K
+    hq hqQ hPhi hbound hpinch hscalar htrace hc.1
+    (hc.2.le.trans (H.time_strictMono.monotone (by
+      change first.val+1 ≤ i.val+1
+      exact Nat.succ_le_succ hle))) htime
+
+end DifferentialGeometry.RicciFlow.Surgery.Topology
+end
+end
+
+section
+
+noncomputable section
+
+open Set Manifold
+open DifferentialGeometry.Geometry.Curvature
+open scoped Manifold ContDiff ENNReal
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+
+universe u
+
+variable (H : ObservedHistory.{u}) (first : Fin (H.eventCount + 1))
+  (i : Fin H.eventCount) (hle : first ≤ i.castSucc)
+
+theorem exists_footprint_point_isCompact_terminal_closedBall
+    (x : (H.event i).incoming.terminalRegularOpen) {R : ℝ} (hR : 0 < R)
+    (hcompact : IsCompact (riemannianClosedBallOf (H.event i).terminal.metric x R))
+    (hrange : range (H.backwardSurvivorFootprintMap first i hle
+        (riemannianClosedBallOf (H.event i).terminal.metric x R)) =
+      interior (riemannianClosedBallOf (H.event i).terminal.metric x R))
+    (g : SmoothRiemannianMetric ThreeModel
+      (H.backwardSurvivorFootprintInterior first i hle
+        (riemannianClosedBallOf (H.event i).terminal.metric x R)))
+    (hg : g = localPullMetric (H.event i).terminal.metric
+      (H.backwardSurvivorFootprintMap first i hle
+        (riemannianClosedBallOf (H.event i).terminal.metric x R))
+      (H.backwardSurvivorFootprintMap_isLocalDiffeomorph first i hle
+        (riemannianClosedBallOf (H.event i).terminal.metric x R))) :
+    ∃ p : H.backwardSurvivorFootprintInterior first i hle
+        (riemannianClosedBallOf (H.event i).terminal.metric x R),
+      H.backwardSurvivorFootprintMap first i hle
+        (riemannianClosedBallOf (H.event i).terminal.metric x R) p = x ∧
+      ∀ r : ℝ, r < R → IsCompact (riemannianClosedBallOf g p r) := by
+  have hopen : IsOpen (riemannianBallOf (H.event i).terminal.metric x R) :=
+    isOpen_lt (by
+      unfold riemannianEDistOf
+      exact Geometry.Riemannian.continuous_riemannianEDist _ x) continuous_const
+  have hball : riemannianBallOf (H.event i).terminal.metric x R ⊆
+      range (H.backwardSurvivorFootprintMap first i hle
+        (riemannianClosedBallOf (H.event i).terminal.metric x R)) := by
+    rw [hrange]
+    apply interior_maximal ?_ hopen
+    intro y hy
+    exact le_of_lt (show riemannianEDistOf (H.event i).terminal.metric x y <
+      ENNReal.ofReal R from hy)
+  obtain ⟨p, hp, hc⟩ := Geometry.Metric.exists_lift_isCompact_riemannianClosedBallOf_localPullMetric
+    (H.event i).terminal.metric
+    (H.backwardSurvivorFootprintMap first i hle
+      (riemannianClosedBallOf (H.event i).terminal.metric x R))
+    (H.backwardSurvivorFootprintMap_isLocalDiffeomorph first i hle
+      (riemannianClosedBallOf (H.event i).terminal.metric x R))
+    (H.backwardSurvivorFootprintMap_injective first i hle
+      (riemannianClosedBallOf (H.event i).terminal.metric x R)) x hR hcompact hball
+  exact ⟨p, hp, fun r hr => hg.symm ▸ hc r hr⟩
+
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end
+end
 
 noncomputable section
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
