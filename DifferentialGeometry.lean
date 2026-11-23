@@ -167,6 +167,7 @@ public import DifferentialGeometry.Analysis.Calculus.Convolution.Volterra
 public import DifferentialGeometry.Analysis.Calculus.ConvolutionUniform
 public import DifferentialGeometry.Analysis.Calculus.Coordinates
 public import DifferentialGeometry.Analysis.Calculus.CovariantDerivative.BilinearLeibniz
+public import DifferentialGeometry.Analysis.Calculus.CovariantDerivative.BilinearLeibniz.Defs
 public import DifferentialGeometry.Analysis.Calculus.CovariantDerivative.HomFieldAction
 public import DifferentialGeometry.Analysis.Calculus.CovariantDerivative.OperatorApplication
 public import DifferentialGeometry.Analysis.Calculus.CriticalImageDimension

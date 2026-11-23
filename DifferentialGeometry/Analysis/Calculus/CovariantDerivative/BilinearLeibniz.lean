@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.CovariantDerivative.BilinearLeibniz.Defs
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Iterated.Linear
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Algebra
 public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.PreHilbert
@@ -78,10 +79,6 @@ theorem riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_db (g : SmoothRiemann
   riemannianFiberNormSq_toSection_heq_congr g r (by omega : (s + 1) + m = s + (m + 1))
     (iteratedCovGrad_covGrad_comm_heq_db g r s m W) x
 
-def castCcTensorRank (g : SmoothRiemannianMetric I M) (r : ℕ) {a b : ℕ} (h : a = b)
-    (W : SmoothCcTensor g r a) : SmoothCcTensor g r b :=
-  h ▸ W
-
 omit [BoundarylessManifold I M] [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
@@ -103,9 +100,6 @@ lemma sum_range_le_succ_of_nonneg (n : ℕ) (f : ℕ → ℝ) (hlast : 0 ≤ f n
     ∑ i ∈ Finset.range n, f i ≤ ∑ i ∈ Finset.range (n + 1), f i := by
   rw [Finset.sum_range_succ]
   exact le_add_of_nonneg_right hlast
-
-def gridWindowSum (κ : ℕ → ℕ → ℝ) (p r j : ℕ) : ℝ :=
-  ∑ p' ∈ Finset.range (j + 1), ∑ r' ∈ Finset.range (j + 1), κ (p + p') (r + r')
 
 theorem gridWindowSum_nonneg {κ : ℕ → ℕ → ℝ} (hκ : ∀ p r, 0 ≤ κ p r) (p r j : ℕ) :
     0 ≤ gridWindowSum κ p r j :=
@@ -142,20 +136,6 @@ theorem gridWindowSum_shift_le {κ : ℕ → ℕ → ℝ} (hκ : ∀ p r, 0 ≤ 
   exact ⟨by omega, by omega⟩
 
 end RankCast
-
-structure DiffBilinOp (g : SmoothRiemannianMetric I M) where
-  op : ∀ (p r : ℕ), SmoothCcTensor g 0 r → SmoothCcTensor g 0 (r + p)
-  covGrad_op : ∀ (p r : ℕ) (W : SmoothCcTensor g 0 r),
-    covGrad g 0 (r + p) (op p r W) =
-      op (p + 1) r W +
-        castCcTensorRank g 0 (by omega : (r + 1) + p = r + (p + 1)) (op p (r + 1) (covGrad g 0 r W))
-  kappa : ℕ → ℕ → ℝ
-  kappa_nonneg : ∀ p r, 0 ≤ kappa p r
-  riemannianFiberNormSq_op_le : ∀ (p r : ℕ) (W : SmoothCcTensor g 0 r) (x : M),
-    riemannianFiberNormSq (I := I) (M := M) g 0 (r + p) x ((op p r W).toSection x) ≤
-      kappa p r * ∑ q ∈ Finset.range (p + 1),
-        riemannianFiberNormSq (I := I) (M := M) g 0 (r + q) x
-          ((iteratedCovGrad g 0 r q W).toSection x)
 
 namespace DiffBilinOp
 
