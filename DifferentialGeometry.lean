@@ -6686,7 +6686,6 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeModelCore
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.FiniteSurfaceApplications
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimChartEstimates
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFactorOrientation
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreGraph
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreGraphApplications
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreProjection
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreType
@@ -29419,7 +29418,6 @@ public import DifferentialGeometry.Topology.VectorField.VerticalLinearization
 public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.AdjustedScale
 public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.HeightQuotient
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.MetricDistortion
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimGraph
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CompactTransfer
 public import DifferentialGeometry.Analysis.GeometricMeasure.Allard.GraphCampanato
 public import DifferentialGeometry.Analysis.GeometricMeasure.Allard.TiltExcessDecayAtOrigin

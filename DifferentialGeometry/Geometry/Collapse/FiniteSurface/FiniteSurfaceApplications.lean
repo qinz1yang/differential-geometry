@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.OpenPos
 public import DifferentialGeometry.Geometry.Metric.L2ProductSegment
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.MetricDistortion
 public import DifferentialGeometry.Analysis.InnerProductSpace.OneAddInner
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimGraph
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreGraphApplications
 public import DifferentialGeometry.Analysis.Real.InterpolationBounds
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Measure.OpenPos
