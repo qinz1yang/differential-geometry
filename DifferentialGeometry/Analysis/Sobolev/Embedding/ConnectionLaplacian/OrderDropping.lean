@@ -49,7 +49,6 @@ open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Tensor
 open DifferentialGeometry.Tensor0SBundle
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 noncomputable def rawConnLapPull (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : Integral.L2.SmoothCcTensor g r s) (α : M)
@@ -2014,7 +2013,6 @@ variable
 
 open DifferentialGeometry.Tensor0SBundle
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] in
@@ -2068,7 +2066,6 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [BoundarylessManifold I M]
       [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [BoundarylessManifold I M] in
 theorem exists_l2Norm_le_tensorPouSobolevHsNorm_zero

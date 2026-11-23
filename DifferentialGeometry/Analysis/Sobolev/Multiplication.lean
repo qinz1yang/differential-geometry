@@ -23,7 +23,6 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 theorem exists_norm_pointwiseMul_le_mul_norm
     (g : SmoothRiemannianMetric I M) (n : ℕ)

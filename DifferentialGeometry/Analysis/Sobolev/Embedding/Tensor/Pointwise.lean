@@ -48,7 +48,6 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 theorem exists_riemannian_fiber_norm_sq_le_sobolev_norm_sq
     (g : SmoothRiemannianMetric I M) (s k : ℕ)
