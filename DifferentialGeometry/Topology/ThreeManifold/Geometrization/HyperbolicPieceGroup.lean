@@ -1,6 +1,5 @@
 module
 
-public import DifferentialGeometry.Topology.FundamentalGroup.CommutativeCover
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalUnionPrimeGraph
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TwoFillingDetection
 

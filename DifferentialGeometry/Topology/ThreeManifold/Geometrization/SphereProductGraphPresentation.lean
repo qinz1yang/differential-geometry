@@ -1,8 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierDiffeomorphTransport
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.NormalizeTerminalSplit
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereProduct
 public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleClassification
 
 @[expose] public section

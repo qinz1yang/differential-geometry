@@ -1,6 +1,5 @@
 module
 
-public import Mathlib.Topology.Connected.Basic
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation
 
 @[expose] public section

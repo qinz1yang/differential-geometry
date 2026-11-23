@@ -1,6 +1,5 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Piece
 
 @[expose] public section
