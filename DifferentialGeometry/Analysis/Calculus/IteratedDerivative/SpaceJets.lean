@@ -669,12 +669,6 @@ theorem spatialJetProjection_comp {l m n : ℕ} (hlm : l ≤ m) (hmn : m ≤ n) 
   ext v i
   rfl
 
-theorem continuousOn_spatialJetPrefix {P : Type*} [TopologicalSpace P]
-    {S : Set P} {G : P → E → F} {x : P → E} (n : ℕ)
-    (h : ∀ r ≤ n, ContinuousOn (fun p => iteratedFDeriv ℝ r (G p) (x p)) S) :
-    ContinuousOn (fun p => spatialJetPrefix n (G p) (x p)) S := by
-  exact continuousOn_pi.mpr fun i => h i.val (Nat.le_of_lt_succ i.isLt)
-
 theorem hasDerivWithinAt_spatialJetPrefix [CompleteSpace F]
     {G R : ℝ → E → F} {a b : ℝ} {V : Set E} (hV : IsOpen V) (n : ℕ)
     (hGs : ∀ t ∈ Icc a b, ContDiffOn ℝ ∞ (G t) V)
