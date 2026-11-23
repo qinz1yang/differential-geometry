@@ -16,6 +16,10 @@ open Set Filter Metric
 open scoped Topology
 namespace DifferentialGeometry.Toponogov
 
+local instance (a b : ℝ) (Y : Type*) [TopologicalSpace Y] [CompactSpace Y] :
+    CompactSpace (Metric.ConeAnnulus a b Y) :=
+  inferInstanceAs (CompactSpace (Set.Icc a b × Y))
+
 section
 
 universe u
