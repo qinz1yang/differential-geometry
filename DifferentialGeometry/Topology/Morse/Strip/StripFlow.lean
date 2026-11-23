@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Morse.Strip.StripFlow.Defs
 public import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
 public import DifferentialGeometry.Topology.Morse.Strip.Foundations.GradientLike
 
@@ -126,12 +127,6 @@ theorem f_eq_nf_symm {w : M} (hw : w ∈ d.χ '' {y | morseNorm n y ≤ d.R}) :
 theorem isCompact_image_of_subset {K : Set (Fin n → ℝ)} (hK : IsCompact K) {r : ℝ}
     (hr : r < d.R') (hKr : K ⊆ {y | morseNorm n y ≤ r}) : IsCompact (d.χ '' K) :=
   hK.image_of_continuousOn (d.χ.continuousOn.mono ((hKr.trans (d.le_subset_ball hr)).trans d.hball))
-
-def leftModelSphere (ε : ℝ) : Set (Fin n → ℝ) :=
-  {y | posPart d.hk y = 0 ∧ ‖negPart d.hk y‖ ^ 2 = 2 * ε}
-
-def rightModelSphere (ε : ℝ) : Set (Fin n → ℝ) :=
-  {y | negPart d.hk y = 0 ∧ ‖posPart d.hk y‖ ^ 2 = 2 * ε}
 
 theorem morseNorm_sq_of_mem_leftModelSphere {ε : ℝ} {y : Fin n → ℝ}
     (hy : y ∈ d.leftModelSphere ε) : morseNorm n y ^ 2 = 2 * ε := by
@@ -267,12 +262,6 @@ theorem smooth_one :
     ContMDiff I (I.prod 𝓘(ℝ, Fin n → ℝ)) 1 (fun x => (⟨x, D.V x⟩ : TangentBundle I M)) :=
   D.smooth.of_le (by norm_num)
 
-def smallBall (p : M) (hp : p ∈ crit) : Set M :=
-  (D.chart p hp).χ '' {y | morseNorm n y < (D.chart p hp).r₀}
-
-def closedSmallBall (p : M) (hp : p ∈ crit) : Set M :=
-  (D.chart p hp).χ '' {y | morseNorm n y ≤ (D.chart p hp).r₀}
-
 theorem r₀_lt_R (p : M) (hp : p ∈ crit) : (D.chart p hp).r₀ < (D.chart p hp).R := by
   linarith [(D.chart p hp).hr₀R, (D.chart p hp).hr₀]
 
@@ -301,8 +290,6 @@ theorem closedSmallBall_subset_image_ball (p : M) (hp : p ∈ crit) :
 theorem p_mem_smallBall (p : M) (hp : p ∈ crit) : p ∈ D.smallBall p hp :=
   (D.chart p hp).p_mem_image_lt (D.chart p hp).hr₀
 
-def unitRegion : Set M := {x | f x ∈ Icc a b ∧ ∀ p hp, x ∉ D.smallBall p hp}
-
 theorem dfV_eq_neg_one_of_mem_unitRegion {x : M} (hx : x ∈ D.unitRegion) :
     dfV I f D.V x = -1 :=
   D.unit x hx.1 hx.2
@@ -317,8 +304,6 @@ theorem isClosed_unitRegion (hf : Continuous f) : IsClosed D.unitRegion := by
   rw [D.unitRegion_eq]
   exact (isClosed_Icc.preimage hf).inter
     (isClosed_iInter fun q => (D.isOpen_smallBall q.1 q.2).isClosed_compl)
-
-def closedSmallBalls : Set M := ⋃ q : {q // q ∈ crit}, D.closedSmallBall q.1 q.2
 
 theorem notMem_closedSmallBalls_iff {x : M} :
     x ∉ D.closedSmallBalls ↔ ∀ p hp, x ∉ D.closedSmallBall p hp := by
@@ -353,11 +338,6 @@ theorem isClosed_closedSmallBalls : IsClosed D.closedSmallBalls :=
   isClosed_iUnion_of_finite fun q => D.isClosed_closedSmallBall q.1 q.2
 
 variable [I.Boundaryless]
-
-theorem hcomplete : ∀ x : M, ∃ γ : ℝ → M, γ 0 = x ∧ IsMIntegralCurve γ D.V :=
-  exists_globalIntegralCurve_of_compactSupport D.V D.smooth D.compact
-
-def flow (t : ℝ) (x : M) : M := curveAt D.V D.hcomplete x t
 
 theorem isMIntegralCurve_flow (x : M) : IsMIntegralCurve (fun t => D.flow t x) D.V :=
   curveAt_integralCurve D.V D.hcomplete x
@@ -598,11 +578,6 @@ theorem flow_level_unique (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {c : ℝ}
 
 variable (D)
 
-def regularFlowDomain (c : ℝ) : Set M :=
-  {x | f x ∈ Ioo a b ∧ ∀ s ∈ uIcc 0 (f x - c), ∀ p hp, D.flow s x ∉ D.closedSmallBall p hp}
-
-def π (c : ℝ) (x : M) : M := D.flow (f x - c) x
-
 theorem isOpen_regularFlowDomain (hf : Continuous f) (c : ℝ) : IsOpen (D.regularFlowDomain c) := by
   have hC : IsClosed D.closedSmallBalls := D.isClosed_closedSmallBalls
   set G : ℝ × M → M := fun q => D.flow (q.1 * (f q.2 - c)) q.2 with hG
@@ -696,12 +671,6 @@ theorem flow_mem_regularFlowDomain (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {c : 
   · exact hx.2 _ h p hp
 
 variable (D)
-
-def leftSphere (q : M) (hq : q ∈ crit) (ε c : ℝ) : Set M :=
-  D.flow (f q - ε - c) '' ((D.chart q hq).χ '' (D.chart q hq).leftModelSphere ε)
-
-def rightSphere (p : M) (hp : p ∈ crit) (ε c : ℝ) : Set M :=
-  D.flow (f p + ε - c) '' ((D.chart p hp).χ '' (D.chart p hp).rightModelSphere ε)
 
 theorem isCompact_leftSphere (q : M) (hq : q ∈ crit) {ε : ℝ} (hε : 2 * ε ≤ (D.chart q hq).R ^ 2)
     (c : ℝ) : IsCompact (D.leftSphere q hq ε c) :=

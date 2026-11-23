@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.Morse.Strip.Foundations.GradientLike.Defs
 public import DifferentialGeometry.Topology.Morse.RegularLevel.VectorField
 public import DifferentialGeometry.Topology.Morse.Strip.Foundations.ModelField
 public import DifferentialGeometry.Topology.Morse.NormalCharts
@@ -40,9 +41,6 @@ theorem mem_ball_of_morseNorm_lt {r : ℝ} {y : Fin n → ℝ} (hy : morseNorm n
 
 theorem morseNorm_zero : morseNorm n (0 : Fin n → ℝ) = 0 := by simp [morseNorm]
 
-def cutoff (r₁ r₂ : ℝ) (y : Fin n → ℝ) : ℝ :=
-  Real.smoothTransition ((r₂ ^ 2 - morseNorm n y ^ 2) / (r₂ ^ 2 - r₁ ^ 2))
-
 theorem contDiff_cutoff (r₁ r₂ : ℝ) : ContDiff ℝ ∞ (cutoff (n := n) r₁ r₂) :=
   Real.smoothTransition.contDiff.comp
     ((contDiff_const.sub ModelField.contDiff_morseNorm_sq).div_const _)
@@ -73,15 +71,9 @@ theorem morseNorm_lt_of_cutoff_ne_zero {r₁ r₂ : ℝ} (h₁ : 0 ≤ r₁) (h�
   by_contra h
   exact hy (cutoff_eq_zero h₁ h₁₂ (not_lt.1 h))
 
-def dfV (I : ModelWithCorners ℝ (Fin n → ℝ) H) (f : M → ℝ) (V : (x : M) → TangentSpace I x)
-    (x : M) : ℝ :=
-  (NormedSpace.fromTangentSpace (f x)) ((mfderiv I 𝓘(ℝ, ℝ) f x) (V x))
-
 namespace MorseNormalChart
 
 variable {I : ModelWithCorners ℝ (Fin n → ℝ) H} {f : M → ℝ} {p : M} (d : MorseNormalChart I f p)
-
-theorem R_pos : 0 < d.R := by linarith [d.hr₀, d.hr₀R]
 
 theorem R'_pos : 0 < d.R' := d.R_pos.trans d.normalFormRadius_lt_chartBallRadius
 
@@ -148,14 +140,6 @@ theorem comp_eventuallyEq_nf {y : Fin n → ℝ} (hy : morseNorm n y < d.R) :
 theorem fderiv_comp_eq_nf {y : Fin n → ℝ} (hy : morseNorm n y < d.R) :
     fderiv ℝ (f ∘ d.χ) y = fderiv ℝ (morseNormalForm d.hk (f p)) y :=
   (d.comp_eventuallyEq_nf hy).fderiv_eq
-
-def push (Y : (Fin n → ℝ) → Fin n → ℝ) : (x : M) → TangentSpace I x :=
-  fun x => (Set.indicator (M := Fin n → ℝ) (d.χ '' Metric.ball 0 d.R')
-    (fun x => tangentLinearMapToModel (mfderiv 𝓘(ℝ, Fin n → ℝ) I d.χ (d.χ.symm x))
-      (Y (d.χ.symm x))) x : Fin n → ℝ)
-
-protected def pushFun (b : (Fin n → ℝ) → ℝ) : M → ℝ :=
-  Set.indicator (d.χ '' Metric.ball 0 d.R') (fun x => b (d.χ.symm x))
 
 variable {d}
 
@@ -342,11 +326,6 @@ namespace MorseNormalChart
 
 variable {I : ModelWithCorners ℝ (Fin n → ℝ) H} {f : M → ℝ} {p : M} {d : MorseNormalChart I f p}
 
-def modelY : (Fin n → ℝ) → Fin n → ℝ :=
-  fun y => cutoff (3 * d.R / 4) d.R y • ModelField.modelField d.k d.r₀ y
-
-def bumpY : (Fin n → ℝ) → ℝ := cutoff (d.R / 2) (3 * d.R / 4)
-
 theorem three_quarter_pos : 0 < 3 * d.R / 4 := by linarith [d.R_pos]
 
 theorem three_quarter_lt : 3 * d.R / 4 < d.R := by linarith [d.R_pos]
@@ -504,29 +483,6 @@ theorem exists_morseNormalChart [I.Boundaryless] [IsManifold I ∞ M] (hf : Mors
   exists_morseNormalChart_of_isNondegenerateCriticalPointAt hf.smooth
     (hf.nondegenerate p hp hc) hO hpO hR₀
 
-structure GradientLikeStrip (I : ModelWithCorners ℝ (Fin n → ℝ) H) [IsManifold I ∞ M]
-    (f : M → ℝ) (a b : ℝ) (crit : Finset M) where
-  V : (x : M) → TangentSpace I x
-  smooth : ContMDiff I (I.prod 𝓘(ℝ, Fin n → ℝ)) ∞ (fun x => (⟨x, V x⟩ : TangentBundle I M))
-  compact : IsCompact (tsupport V)
-  rate : ∀ x, -1 ≤ (NormedSpace.fromTangentSpace (f x)) ((mfderiv I 𝓘(ℝ, ℝ) f x) (V x)) ∧
-    (NormedSpace.fromTangentSpace (f x)) ((mfderiv I 𝓘(ℝ, ℝ) f x) (V x)) ≤ 0
-  chart : ∀ p ∈ crit, MorseNormalChart I f p
-  disjoint : ∀ p hp q hq, p ≠ q →
-    Disjoint ((chart p hp).χ '' Metric.ball 0 (chart p hp).R')
-      ((chart q hq).χ '' Metric.ball 0 (chart q hq).R')
-  inStrip : ∀ p hp, (chart p hp).χ '' Metric.ball 0 (chart p hp).R' ⊆ f ⁻¹' Ioo a b
-  unit : ∀ x ∈ f ⁻¹' Icc a b,
-    (∀ p hp, x ∉ (chart p hp).χ '' {y | morseNorm n y < (chart p hp).r₀}) →
-    (NormedSpace.fromTangentSpace (f x)) ((mfderiv I 𝓘(ℝ, ℝ) f x) (V x)) = -1
-  neg : ∀ x ∈ f ⁻¹' Icc a b, x ∉ crit →
-    (NormedSpace.fromTangentSpace (f x)) ((mfderiv I 𝓘(ℝ, ℝ) f x) (V x)) < 0
-  rm : ∀ p ∈ crit, ℝ
-  hrm : ∀ p hp, 2 * (chart p hp).r₀ < rm p hp ∧ rm p hp ≤ (chart p hp).R
-  model : ∀ p hp, ∀ y, morseNorm n y < rm p hp →
-    mfderiv I 𝓘(ℝ, Fin n → ℝ) (chart p hp).χ.symm ((chart p hp).χ y) (V ((chart p hp).χ y)) =
-      ModelField.modelField (chart p hp).k (chart p hp).r₀ y
-
 namespace GradientLikeStrip
 
 variable [IsManifold I ∞ M] {crit : Finset M} (D : GradientLikeStrip I f a b crit)
@@ -644,20 +600,6 @@ section Construction
 
 variable {crit : Finset M} (chart : ∀ p ∈ crit, MorseNormalChart I f p)
 
-def bumpFun (q : {q // q ∈ crit}) : M → ℝ :=
-  (chart q.1 q.2).pushFun (chart q.1 q.2).bumpY
-
-def modelPart (q : {q // q ∈ crit}) : (x : M) → TangentSpace I x :=
-  (chart q.1 q.2).push (chart q.1 q.2).modelY
-
-def glued (Vr : (x : M) → TangentSpace I x) : (x : M) → TangentSpace I x :=
-  fun x => ∑ q : {q // q ∈ crit}, bumpFun chart q x • modelPart chart q x +
-    (1 - ∑ q : {q // q ∈ crit}, bumpFun chart q x) • Vr x
-
-def dfL (I : ModelWithCorners ℝ (Fin n → ℝ) H) (f : M → ℝ) (x : M) :
-    TangentSpace I x →L[ℝ] ℝ :=
-  ((NormedSpace.fromTangentSpace (f x)).toContinuousLinearMap).comp (mfderiv I 𝓘(ℝ, ℝ) f x)
-
 theorem dfL_apply (V : (x : M) → TangentSpace I x) (x : M) : dfL I f x (V x) = dfV I f V x :=
   rfl
 
@@ -751,15 +693,6 @@ theorem isCompact_tsupport_glued [T2Space M] {Vr : (x : M) → TangentSpace I x}
     (closure_minimal support_glued_subset hK.isClosed)
 
 end Construction
-
-def MorseNormalChart.halve {p : M} (d : MorseNormalChart I f p) (h : 8 * d.r₀ < d.R) :
-    MorseNormalChart I f p :=
-  { d with
-    R := d.R / 2
-    hr₀R := by linarith
-    normalFormRadius_lt_chartBallRadius := (div_lt_self d.R_pos (by norm_num : (1 : ℝ) < 2)).trans d.normalFormRadius_lt_chartBallRadius
-    hsrc := fun y hy => d.hsrc y (hy.trans (half_le_self d.R_pos.le))
-    hnorm := fun y hy => d.hnorm y (hy.trans (half_le_self d.R_pos.le)) }
 
 @[simp] theorem MorseNormalChart.halve_χ {p : M} (d : MorseNormalChart I f p) (h : 8 * d.r₀ < d.R) :
     (d.halve h).χ = d.χ := rfl

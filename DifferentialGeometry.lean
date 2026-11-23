@@ -24349,6 +24349,7 @@ public import DifferentialGeometry.Topology.Morse.Strip.Defs
 public import DifferentialGeometry.Topology.Morse.Strip.Foundations.ChartGluing
 public import DifferentialGeometry.Topology.Morse.Strip.Foundations.CriticalFinite
 public import DifferentialGeometry.Topology.Morse.Strip.Foundations.GradientLike
+public import DifferentialGeometry.Topology.Morse.Strip.Foundations.GradientLike.Defs
 public import DifferentialGeometry.Topology.Morse.Strip.Foundations.ModelField
 public import DifferentialGeometry.Topology.Morse.Strip.Foundations.ModelFlow
 public import DifferentialGeometry.Topology.Morse.Strip.Foundations.RelativePerturbation
@@ -24359,6 +24360,7 @@ public import DifferentialGeometry.Topology.Morse.Strip.RegularInterval
 public import DifferentialGeometry.Topology.Morse.Strip.SaddleBoxDynamics
 public import DifferentialGeometry.Topology.Morse.Strip.StripConnected
 public import DifferentialGeometry.Topology.Morse.Strip.StripFlow
+public import DifferentialGeometry.Topology.Morse.Strip.StripFlow.Defs
 public import DifferentialGeometry.Topology.Morse.Strip.Substrip
 public import DifferentialGeometry.Topology.Morse.Strip.Terminal
 public import DifferentialGeometry.Topology.Morse.Strip.TrajectoryCutoff
