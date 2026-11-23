@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation
 
 @[expose] public section
 
-open Filter
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Riemannian.Variation

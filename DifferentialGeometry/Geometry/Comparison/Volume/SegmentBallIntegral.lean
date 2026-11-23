@@ -2,18 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Exponential
 public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Basic
-import all Mathlib.Algebra.Group.Basic
-import all Mathlib.Algebra.GroupWithZero.Defs
-import all Mathlib.Algebra.GroupWithZero.Nat
-import all Mathlib.Algebra.Module.Defs
-import all Mathlib.Algebra.Ring.Defs
-import all Mathlib.Analysis.Normed.Group.Continuity
 import all Mathlib.Analysis.Normed.Group.Defs
-import all Mathlib.Analysis.Normed.Group.Real
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.Set.Image
-import all Mathlib.Order.Notation
-import all Mathlib.Topology.Algebra.Ring.Real
 
 @[expose] public section
 
@@ -21,8 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Bundle Manifold MeasureTheory
-open scoped Topology Manifold ENNReal
+open Set Bundle Manifold MeasureTheory
 
 namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 

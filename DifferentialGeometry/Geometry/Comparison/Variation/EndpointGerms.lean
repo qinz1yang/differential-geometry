@@ -10,7 +10,6 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Riemannian.Variation
 
-open Filter
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open scoped ContDiff _root_.Manifold _root_.Topology
