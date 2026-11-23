@@ -6685,7 +6685,6 @@ public import DifferentialGeometry.Geometry.Collapse.EdgeSlabBoundaryRank
 public import DifferentialGeometry.Geometry.Collapse.EdgeSourceCutoff
 public import DifferentialGeometry.Geometry.Collapse.EdgeSourceCutoffApplications
 public import DifferentialGeometry.Geometry.Collapse.EdgeSourceSlabDiskBundle
-public import DifferentialGeometry.Geometry.Collapse.EdgeSourceSlabDiskBundleHpreserving
 public import DifferentialGeometry.Geometry.Collapse.EdgeSourceSlabEnclosure
 public import DifferentialGeometry.Geometry.Collapse.EdgeStageGeometry
 public import DifferentialGeometry.Geometry.Collapse.EdgeStageProjection
