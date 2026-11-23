@@ -247,15 +247,6 @@ theorem parallelTransportLinearMapOnIcc_injective [I.Boundaryless]
   simpa [V, W] using h
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem parallelTransportLinearMapOnIcc_surjective [I.Boundaryless]
-    (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
-    (hγ : ContMDiff 𝓘(ℝ, ℝ) I (2 : ℕ∞) γ)
-    {L : ℝ} (hL : 0 < L) :
-    Function.Surjective (parallelTransportLinearMapOnIcc (I := I) g γ hγ hL) := by
-  rw [← LinearMap.injective_iff_surjective_of_finrank_eq_finrank (by rfl)]
-  exact parallelTransportLinearMapOnIcc_injective (I := I) g γ hγ hL
-
-omit [NeZero (Module.finrank ℝ E)] in
 noncomputable def parallelTransportLinearEquivOnIcc [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I (2 : ℕ∞) γ)
@@ -263,7 +254,9 @@ noncomputable def parallelTransportLinearEquivOnIcc [I.Boundaryless]
     TangentSpace I (γ 0) ≃ₗ[ℝ] TangentSpace I (γ L) :=
   LinearEquiv.ofBijective (parallelTransportLinearMapOnIcc (I := I) g γ hγ hL)
     ⟨parallelTransportLinearMapOnIcc_injective (I := I) g γ hγ hL,
-      parallelTransportLinearMapOnIcc_surjective (I := I) g γ hγ hL⟩
+      (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
+        (f := parallelTransportLinearMapOnIcc (I := I) g γ hγ hL) (by rfl)).mp
+        (parallelTransportLinearMapOnIcc_injective (I := I) g γ hγ hL)⟩
 
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp]
