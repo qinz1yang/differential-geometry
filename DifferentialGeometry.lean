@@ -13265,7 +13265,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSlice
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularTracedRegionDepthReach
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaleTrace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledConeFlow
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledDerivativeBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledFootprintAndKappa
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledHighScalarCapWindowResidualDefs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledHighScalarResidual
