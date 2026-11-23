@@ -10850,6 +10850,7 @@ public import DifferentialGeometry.Geometry.Fibration.SmoothCutoffTubes
 public import DifferentialGeometry.Geometry.Fibration.StageChain
 public import DifferentialGeometry.Geometry.Fibration.StageChainBaseFibres
 public import DifferentialGeometry.Geometry.Fibration.StageChainBases
+public import DifferentialGeometry.Geometry.Fibration.StageChainBases.Defs
 public import DifferentialGeometry.Geometry.Fibration.StageChainBasesApplications
 public import DifferentialGeometry.Geometry.Fibration.StageChainBasesKernel
 public import DifferentialGeometry.Geometry.Fibration.StageChainBasesKernelApplications
