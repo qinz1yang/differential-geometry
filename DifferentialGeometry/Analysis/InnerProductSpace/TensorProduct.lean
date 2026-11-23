@@ -24,10 +24,6 @@ namespace InnerProductSpace
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [FiniteDimensional ℝ V]
 
-def stdBasis (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
-    [FiniteDimensional ℝ V] : OrthonormalBasis (Fin (Module.finrank ℝ V)) ℝ V :=
-  stdOrthonormalBasis ℝ V
-
 noncomputable def tensorInnerPointwiseBasis {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ V) (r : ℕ)
     (S T : ContinuousMultilinearMap ℝ (fun _ : Fin r => V) ℝ) : ℝ :=
@@ -36,7 +32,7 @@ noncomputable def tensorInnerPointwiseBasis {ι : Type*} [Fintype ι]
 
 noncomputable def gramMatrix (g : V →L[ℝ] V →L[ℝ] ℝ) :
     Matrix (Fin (Module.finrank ℝ V)) (Fin (Module.finrank ℝ V)) ℝ :=
-  Matrix.of (fun i j => g (stdBasis V i) (stdBasis V j))
+  Matrix.of (fun i j => g (stdOrthonormalBasis ℝ V i) (stdOrthonormalBasis ℝ V j))
 
 noncomputable def tensorNormSq {s : ℕ}
     (g : V →L[ℝ] V →L[ℝ] ℝ)
@@ -44,11 +40,11 @@ noncomputable def tensorNormSq {s : ℕ}
   ∑ I : Fin s → Fin (Module.finrank ℝ V),
     ∑ J : Fin s → Fin (Module.finrank ℝ V),
       (∏ k : Fin s, (gramMatrix g)⁻¹ (I k) (J k)) *
-        A (fun k => stdBasis V (I k)) * A (fun k => stdBasis V (J k))
+        A (fun k => stdOrthonormalBasis ℝ V (I k)) * A (fun k => stdOrthonormalBasis ℝ V (J k))
 
 noncomputable def tensorInnerPointwise {r : ℕ}
     (S T : ContinuousMultilinearMap ℝ (fun _ : Fin r => V) ℝ) : ℝ :=
-  tensorInnerPointwiseBasis (stdBasis V) r S T
+  tensorInnerPointwiseBasis (stdOrthonormalBasis ℝ V) r S T
 
 noncomputable def tensorInner {r : ℕ}
     (S T : ContinuousMultilinearMap ℝ (fun _ : Fin r => V) ℝ) : ℝ :=
@@ -122,7 +118,7 @@ private lemma sum_first_slot_eq {ι : Type*} [Fintype ι] {r : ℕ}
     (b : OrthonormalBasis ι ℝ V) (tail : Fin r → V)
     (S T : ContinuousMultilinearMap ℝ (fun _ : Fin (r + 1) => V) ℝ) :
     (∑ a : Fin (Module.finrank ℝ V),
-        S (Fin.cons (stdBasis V a) tail) * T (Fin.cons (stdBasis V a) tail)) =
+        S (Fin.cons (stdOrthonormalBasis ℝ V a) tail) * T (Fin.cons (stdOrthonormalBasis ℝ V a) tail)) =
       ∑ c : ι, S (Fin.cons (b c) tail) * T (Fin.cons (b c) tail) := by
   classical
   let φ := evalFirstSlot S tail
@@ -133,20 +129,20 @@ private lemma sum_first_slot_eq {ι : Type*} [Fintype ι] {r : ℕ}
   have hψ : ∀ v : V, ψ v = ⟪wψ, v⟫ := fun v => (inner_dualVector ψ v).symm
   have hleft :
       (∑ a : Fin (Module.finrank ℝ V),
-        S (Fin.cons (stdBasis V a) tail) * T (Fin.cons (stdBasis V a) tail)) =
+        S (Fin.cons (stdOrthonormalBasis ℝ V a) tail) * T (Fin.cons (stdOrthonormalBasis ℝ V a) tail)) =
         ⟪wφ, wψ⟫ := by
     calc
       (∑ a : Fin (Module.finrank ℝ V),
-        S (Fin.cons (stdBasis V a) tail) * T (Fin.cons (stdBasis V a) tail))
+        S (Fin.cons (stdOrthonormalBasis ℝ V a) tail) * T (Fin.cons (stdOrthonormalBasis ℝ V a) tail))
           = ∑ a : Fin (Module.finrank ℝ V),
-              φ (stdBasis V a) * ψ (stdBasis V a) := by
+              φ (stdOrthonormalBasis ℝ V a) * ψ (stdOrthonormalBasis ℝ V a) := by
             refine Finset.sum_congr rfl (fun a _ => ?_)
             rw [evalFirstSlot_apply, evalFirstSlot_apply]
       _ = ∑ a : Fin (Module.finrank ℝ V),
-              ⟪wφ, stdBasis V a⟫ * ⟪stdBasis V a, wψ⟫ := by
+              ⟪wφ, stdOrthonormalBasis ℝ V a⟫ * ⟪stdOrthonormalBasis ℝ V a, wψ⟫ := by
             refine Finset.sum_congr rfl (fun a _ => ?_)
-            rw [hφ, hψ, real_inner_comm (stdBasis V a) wψ]
-      _ = ⟪wφ, wψ⟫ := (stdBasis V).sum_inner_mul_inner wφ wψ
+            rw [hφ, hψ, real_inner_comm (stdOrthonormalBasis ℝ V a) wψ]
+      _ = ⟪wφ, wψ⟫ := (stdOrthonormalBasis ℝ V).sum_inner_mul_inner wφ wψ
   have hright :
       (∑ c : ι, S (Fin.cons (b c) tail) * T (Fin.cons (b c) tail)) =
         ⟪wφ, wψ⟫ := by
@@ -177,18 +173,18 @@ theorem tensorInnerPointwise_eq_sum_apply_orthonormalBasis
       calc
         tensorInnerPointwise S T
             = ∑ a : Fin (Module.finrank ℝ V),
-                tensorInnerPointwise (S.curryLeft (stdBasis V a))
-                  (T.curryLeft (stdBasis V a)) := by
+                tensorInnerPointwise (S.curryLeft (stdOrthonormalBasis ℝ V a))
+                  (T.curryLeft (stdOrthonormalBasis ℝ V a)) := by
               rw [tensorInnerPointwise, tensorInnerPointwiseBasis_succ]
               rfl
         _ = ∑ a : Fin (Module.finrank ℝ V), ∑ J : Fin r → ι,
-              S (Fin.cons (stdBasis V a) (fun k => b (J k))) *
-                T (Fin.cons (stdBasis V a) (fun k => b (J k))) := by
+              S (Fin.cons (stdOrthonormalBasis ℝ V a) (fun k => b (J k))) *
+                T (Fin.cons (stdOrthonormalBasis ℝ V a) (fun k => b (J k))) := by
               refine Finset.sum_congr rfl (fun a _ => ?_)
-              exact ih (S.curryLeft (stdBasis V a)) (T.curryLeft (stdBasis V a))
+              exact ih (S.curryLeft (stdOrthonormalBasis ℝ V a)) (T.curryLeft (stdOrthonormalBasis ℝ V a))
         _ = ∑ J : Fin r → ι, ∑ a : Fin (Module.finrank ℝ V),
-              S (Fin.cons (stdBasis V a) (fun k => b (J k))) *
-                T (Fin.cons (stdBasis V a) (fun k => b (J k))) := by
+              S (Fin.cons (stdOrthonormalBasis ℝ V a) (fun k => b (J k))) *
+                T (Fin.cons (stdOrthonormalBasis ℝ V a) (fun k => b (J k))) := by
               rw [Finset.sum_comm]
         _ = ∑ J : Fin r → ι, ∑ c : ι,
               S (Fin.cons (b c) (fun k => b (J k))) *
@@ -353,8 +349,8 @@ theorem tensorInner_slotMap_self_adjoint
       tensorInner W (tensorSlotMap A j Z) := by
   classical
   rw [tensorInner, tensorInner, tensorInnerPointwise_eq_sum_apply_orthonormalBasis
-    (stdBasis V) W (tensorSlotMap A j Z),
-    tensorInnerPointwise_eq_sum_apply_orthonormalBasis (stdBasis V)
+    (stdOrthonormalBasis ℝ V) W (tensorSlotMap A j Z),
+    tensorInnerPointwise_eq_sum_apply_orthonormalBasis (stdOrthonormalBasis ℝ V)
       (tensorSlotMap A j W) Z]
   simp only [tensorSlotMap_apply]
   cases r with
@@ -362,16 +358,16 @@ theorem tensorInner_slotMap_self_adjoint
   | succ s =>
       rw [sum_slot_insertNth j
         (fun J : Fin (s + 1) → Fin (Module.finrank ℝ V) =>
-          (fun v => W (Function.update v j (A (v j)))) (fun k => stdBasis V (J k)) *
-            Z (fun k => stdBasis V (J k)))]
+          (fun v => W (Function.update v j (A (v j)))) (fun k => stdOrthonormalBasis ℝ V (J k)) *
+            Z (fun k => stdOrthonormalBasis ℝ V (J k)))]
       rw [sum_slot_insertNth j
         (fun J : Fin (s + 1) → Fin (Module.finrank ℝ V) =>
-          W (fun k => stdBasis V (J k)) *
-            (fun v => Z (Function.update v j (A (v j)))) (fun k => stdBasis V (J k)))]
+          W (fun k => stdOrthonormalBasis ℝ V (J k)) *
+            (fun v => Z (Function.update v j (A (v j)))) (fun k => stdOrthonormalBasis ℝ V (J k)))]
       conv_lhs => rw [Finset.sum_comm]
       conv_rhs => rw [Finset.sum_comm]
       refine Finset.sum_congr rfl (fun tail _ => ?_)
-      let f : Fin s → V := fun k => stdBasis V (tail k)
+      let f : Fin s → V := fun k => stdOrthonormalBasis ℝ V (tail k)
       let z0 : Fin (s + 1) → V := Fin.insertNth j (0 : V) f
       let φ : V →L[ℝ] ℝ := W.toContinuousLinearMap z0 j
       let ψ : V →L[ℝ] ℝ := Z.toContinuousLinearMap z0 j
@@ -381,10 +377,10 @@ theorem tensorInner_slotMap_self_adjoint
         ContinuousMultilinearMap.toContinuousLinearMap_apply Z z0 j v
       have hz_eq : ∀ a : Fin (Module.finrank ℝ V),
           (fun k : Fin (s + 1) =>
-            stdBasis V
+            stdOrthonormalBasis ℝ V
               ((Fin.insertNth (α := fun _ : Fin (s + 1) => Fin (Module.finrank ℝ V))
                 j a tail) k)) =
-            Fin.insertNth j (stdBasis V a) f := by
+            Fin.insertNth j (stdOrthonormalBasis ℝ V a) f := by
         intro a
         funext k
         refine Fin.succAboveCases j ?_ ?_ k <;> simp [f]
@@ -392,55 +388,55 @@ theorem tensorInner_slotMap_self_adjoint
           (∑ a : Fin (Module.finrank ℝ V),
             W (Function.update
               (fun k : Fin (s + 1) =>
-                stdBasis V
+                stdOrthonormalBasis ℝ V
                   ((Fin.insertNth (α := fun _ : Fin (s + 1) => Fin (Module.finrank ℝ V))
-                    j a tail) k)) j (A (stdBasis V a))) *
-              Z (fun k : Fin (s + 1) => stdBasis V
+                    j a tail) k)) j (A (stdOrthonormalBasis ℝ V a))) *
+              Z (fun k : Fin (s + 1) => stdOrthonormalBasis ℝ V
                 ((Fin.insertNth (α := fun _ : Fin (s + 1) => Fin (Module.finrank ℝ V))
                   j a tail) k))) =
-            ∑ a : Fin (Module.finrank ℝ V), φ (A (stdBasis V a)) * ψ (stdBasis V a) := by
+            ∑ a : Fin (Module.finrank ℝ V), φ (A (stdOrthonormalBasis ℝ V a)) * ψ (stdOrthonormalBasis ℝ V a) := by
         refine Finset.sum_congr rfl (fun a _ => ?_)
         rw [hz_eq a, Fin.update_insertNth]
         simp [φ, ψ, z0, f, hφ, hψ]
       have hright :
           (∑ a : Fin (Module.finrank ℝ V),
-            W (fun k : Fin (s + 1) => stdBasis V
+            W (fun k : Fin (s + 1) => stdOrthonormalBasis ℝ V
               ((Fin.insertNth (α := fun _ : Fin (s + 1) => Fin (Module.finrank ℝ V))
                 j a tail) k)) *
               Z (Function.update
                 (fun k : Fin (s + 1) =>
-                  stdBasis V
+                  stdOrthonormalBasis ℝ V
                     ((Fin.insertNth (α := fun _ : Fin (s + 1) => Fin (Module.finrank ℝ V))
-                      j a tail) k)) j (A (stdBasis V a)))) =
-            ∑ a : Fin (Module.finrank ℝ V), φ (stdBasis V a) * ψ (A (stdBasis V a)) := by
+                      j a tail) k)) j (A (stdOrthonormalBasis ℝ V a)))) =
+            ∑ a : Fin (Module.finrank ℝ V), φ (stdOrthonormalBasis ℝ V a) * ψ (A (stdOrthonormalBasis ℝ V a)) := by
         refine Finset.sum_congr rfl (fun a _ => ?_)
         rw [hz_eq a, Fin.update_insertNth]
         simp [φ, ψ, z0, f, hφ, hψ]
       simp only [Fin.insertNth_apply_same]
       change (∑ a : Fin (Module.finrank ℝ V),
           W (Function.update
-            (fun k : Fin (s + 1) => stdBasis V
+            (fun k : Fin (s + 1) => stdOrthonormalBasis ℝ V
               ((Fin.insertNth (α := fun _ : Fin (s + 1) => Fin (Module.finrank ℝ V))
-                j a tail) k)) j (A (stdBasis V a))) *
-            Z (fun k : Fin (s + 1) => stdBasis V
+                j a tail) k)) j (A (stdOrthonormalBasis ℝ V a))) *
+            Z (fun k : Fin (s + 1) => stdOrthonormalBasis ℝ V
               ((Fin.insertNth (α := fun _ : Fin (s + 1) => Fin (Module.finrank ℝ V))
                 j a tail) k))) =
         ∑ a : Fin (Module.finrank ℝ V),
-          W (fun k : Fin (s + 1) => stdBasis V
+          W (fun k : Fin (s + 1) => stdOrthonormalBasis ℝ V
             ((Fin.insertNth (α := fun _ : Fin (s + 1) => Fin (Module.finrank ℝ V))
               j a tail) k)) *
             Z (Function.update
-              (fun k : Fin (s + 1) => stdBasis V
+              (fun k : Fin (s + 1) => stdOrthonormalBasis ℝ V
                 ((Fin.insertNth (α := fun _ : Fin (s + 1) => Fin (Module.finrank ℝ V))
-                  j a tail) k)) j (A (stdBasis V a)))
+                  j a tail) k)) j (A (stdOrthonormalBasis ℝ V a)))
       rw [hleft, hright]
-      exact (sum_slot_self_adjoint (stdBasis V) A hA φ ψ).symm
+      exact (sum_slot_self_adjoint (stdOrthonormalBasis ℝ V) A hA φ ψ).symm
 
 private lemma gramMatrix_innerSL :
     gramMatrix (innerSL ℝ : V →L[ℝ] V →L[ℝ] ℝ) = 1 := by
   ext i j
   rw [gramMatrix, Matrix.of_apply, Matrix.one_apply, innerSL_apply_apply]
-  exact (stdBasis V).inner_eq_ite i j
+  exact (stdOrthonormalBasis ℝ V).inner_eq_ite i j
 
 omit [FiniteDimensional ℝ V] in
 private lemma prod_identity_entry {s : ℕ}
@@ -475,14 +471,14 @@ noncomputable def metricTraceFirstTwoCLM {s : ℕ}
     (T : ContinuousMultilinearMap ℝ (fun _ : Fin (s + 2) => V) ℝ) :
     ContinuousMultilinearMap ℝ (fun _ : Fin s => V) ℝ :=
   ∑ i : Fin (Module.finrank ℝ V),
-    (T.curryLeft (stdBasis V i)).curryLeft (stdBasis V i)
+    (T.curryLeft (stdOrthonormalBasis ℝ V i)).curryLeft (stdOrthonormalBasis ℝ V i)
 
 @[simp] theorem metricTraceFirstTwoCLM_apply {s : ℕ}
     (T : ContinuousMultilinearMap ℝ (fun _ : Fin (s + 2) => V) ℝ)
     (tail : Fin s → V) :
     metricTraceFirstTwoCLM T tail =
       ∑ i : Fin (Module.finrank ℝ V),
-        T (Fin.cons (stdBasis V i) (Fin.cons (stdBasis V i) tail)) := by
+        T (Fin.cons (stdOrthonormalBasis ℝ V i) (Fin.cons (stdOrthonormalBasis ℝ V i) tail)) := by
   simp [metricTraceFirstTwoCLM, ContinuousMultilinearMap.curryLeft_apply]
 
 private noncomputable def bilinFormOfCLM (g : V →L[ℝ] V →L[ℝ] ℝ) :
@@ -511,9 +507,9 @@ private lemma gramMatrix_posDef (g : V →L[ℝ] V →L[ℝ] ℝ)
     intro v hv
     simpa [B] using hg v hv
   have hmatrix :=
-    (LinearMap.BilinForm.posDef_toQuadraticMap_iff_matrix (stdBasis V).toBasis B hB).mp hQ
+    (LinearMap.BilinForm.posDef_toQuadraticMap_iff_matrix (stdOrthonormalBasis ℝ V).toBasis B hB).mp hQ
   have hmatrix' : (Matrix.of (fun i j =>
-      g (stdBasis V i) (stdBasis V j))).PosDef := by
+      g (stdOrthonormalBasis ℝ V i) (stdOrthonormalBasis ℝ V j))).PosDef := by
     convert hmatrix using 1
     ext i j
     simp [B, bilinFormOfCLM]
@@ -554,10 +550,10 @@ theorem tensorNormSq_scale (g : V →L[ℝ] V →L[ℝ] ℝ)
   have hinner : ∀ I : Fin s → Fin (Module.finrank ℝ V),
       (∑ J : Fin s → Fin (Module.finrank ℝ V),
         (((u⁻¹ : ℝˣ) : ℝ) ^ s * ∏ k : Fin s, (gramMatrix g)⁻¹ (I k) (J k)) *
-          A (fun k => stdBasis V (I k)) * A (fun k => stdBasis V (J k))) =
+          A (fun k => stdOrthonormalBasis ℝ V (I k)) * A (fun k => stdOrthonormalBasis ℝ V (J k))) =
         (((u⁻¹ : ℝˣ) : ℝ) ^ s) * ∑ J : Fin s → Fin (Module.finrank ℝ V),
           (∏ k : Fin s, (gramMatrix g)⁻¹ (I k) (J k)) *
-            A (fun k => stdBasis V (I k)) * A (fun k => stdBasis V (J k)) := by
+            A (fun k => stdOrthonormalBasis ℝ V (I k)) * A (fun k => stdOrthonormalBasis ℝ V (J k)) := by
     intro I
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl (fun J _ => ?_)
@@ -572,7 +568,7 @@ theorem tensorNormSq_innerSL_eq_sum_sq {r : ℕ}
     (A : ContinuousMultilinearMap ℝ (fun _ : Fin r => V) ℝ) :
     tensorNormSq (innerSL ℝ : V →L[ℝ] V →L[ℝ] ℝ) A =
       ∑ J : Fin r → Fin (Module.finrank ℝ V),
-        A (fun k => stdBasis V (J k)) ^ 2 := by
+        A (fun k => stdOrthonormalBasis ℝ V (J k)) ^ 2 := by
   rw [tensorNormSq_innerSL_eq_tensorInnerPointwise, tensorInnerPointwise,
     tensorInnerPointwiseBasis]
   simp only [pow_two]
@@ -595,21 +591,21 @@ theorem tensorNormSq_innerSL_nonneg {r : ℕ}
 private lemma abs_apply_basis_le_sqrt {r : ℕ}
     (A : ContinuousMultilinearMap ℝ (fun _ : Fin r => V) ℝ)
     (J : Fin r → Fin (Module.finrank ℝ V)) :
-    |A (fun k => stdBasis V (J k))| ≤
+    |A (fun k => stdOrthonormalBasis ℝ V (J k))| ≤
       Real.sqrt (tensorNormSq (innerSL ℝ : V →L[ℝ] V →L[ℝ] ℝ) A) := by
   rw [tensorNormSq_innerSL_eq_sum_sq, ← Real.sqrt_sq_eq_abs]
   refine Real.sqrt_le_sqrt ?_
   exact Finset.single_le_sum
-    (fun J' _ => sq_nonneg (A (fun k => stdBasis V (J' k)))) (Finset.mem_univ J)
+    (fun J' _ => sq_nonneg (A (fun k => stdOrthonormalBasis ℝ V (J' k)))) (Finset.mem_univ J)
 
 private lemma cons_stdBasis_eq {r : ℕ}
     (i : Fin (Module.finrank ℝ V)) (tail : Fin r → Fin (Module.finrank ℝ V)) :
     (fun k : Fin (r + 2) =>
-      stdBasis V
+      stdOrthonormalBasis ℝ V
         ((Fin.cons (α := fun _ : Fin (r + 2) => Fin (Module.finrank ℝ V))
           i (Fin.cons (α := fun _ : Fin (r + 1) => Fin (Module.finrank ℝ V))
             i tail)) k)) =
-      Fin.cons (stdBasis V i) (Fin.cons (stdBasis V i) (fun k => stdBasis V (tail k))) := by
+      Fin.cons (stdOrthonormalBasis ℝ V i) (Fin.cons (stdOrthonormalBasis ℝ V i) (fun k => stdOrthonormalBasis ℝ V (tail k))) := by
   funext k
   refine Fin.cases ?_ ?_ k
   · simp
@@ -625,19 +621,19 @@ theorem metricTrace_normSq_le {s : ℕ}
   let NV : ℝ := Real.sqrt (tensorNormSq (innerSL ℝ : V →L[ℝ] V →L[ℝ] ℝ) T)
   have hNVnn : 0 ≤ NV := Real.sqrt_nonneg _
   have hcomp : ∀ φ : Fin s → Fin n,
-      |metricTraceFirstTwoCLM T (fun k => stdBasis V (φ k))| ≤ (n : ℝ) * NV := by
+      |metricTraceFirstTwoCLM T (fun k => stdOrthonormalBasis ℝ V (φ k))| ≤ (n : ℝ) * NV := by
     intro φ
     rw [metricTraceFirstTwoCLM_apply]
     refine le_trans (Finset.abs_sum_le_sum_abs _ _) ?_
     have hterm : ∀ i : Fin n,
-        |T (Fin.cons (stdBasis V i) (Fin.cons (stdBasis V i)
-          (fun k => stdBasis V (φ k))))| ≤ NV := by
+        |T (Fin.cons (stdOrthonormalBasis ℝ V i) (Fin.cons (stdOrthonormalBasis ℝ V i)
+          (fun k => stdOrthonormalBasis ℝ V (φ k))))| ≤ NV := by
       intro i
       have hbasis := abs_apply_basis_le_sqrt T (Fin.cons i (Fin.cons i φ))
       rwa [cons_stdBasis_eq] at hbasis
     calc
-      (∑ i : Fin n, |T (Fin.cons (stdBasis V i) (Fin.cons (stdBasis V i)
-          (fun k => stdBasis V (φ k))))|)
+      (∑ i : Fin n, |T (Fin.cons (stdOrthonormalBasis ℝ V i) (Fin.cons (stdOrthonormalBasis ℝ V i)
+          (fun k => stdOrthonormalBasis ℝ V (φ k))))|)
           ≤ ∑ _i : Fin n, NV := Finset.sum_le_sum (fun i _ => hterm i)
       _ = (n : ℝ) * NV := by
             rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
@@ -647,7 +643,7 @@ theorem metricTrace_normSq_le {s : ℕ}
   rw [tensorNormSq_innerSL_eq_sum_sq]
   calc
     (∑ φ : Fin s → Fin n,
-        metricTraceFirstTwoCLM T (fun k => stdBasis V (φ k)) ^ 2)
+        metricTraceFirstTwoCLM T (fun k => stdOrthonormalBasis ℝ V (φ k)) ^ 2)
         ≤ ∑ _φ : Fin s → Fin n, ((n : ℝ) * NV) ^ 2 := by
           refine Finset.sum_le_sum (fun φ _ => ?_)
           have h := hcomp φ

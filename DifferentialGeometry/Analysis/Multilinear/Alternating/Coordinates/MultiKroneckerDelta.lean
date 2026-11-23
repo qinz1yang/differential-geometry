@@ -128,20 +128,20 @@ theorem multiKroneckerDelta_addCases_assoc
     (v : Fin (m + n + p) → Fin d) :
     multiKroneckerDelta (R := R)
       (fun i => Fin.addCases I (fun j => Fin.addCases J K j) i)
-      (v ∘ ⇑Fin.finAssoc.symm) =
+      (v ∘ ⇑(finCongr (Nat.add_assoc m n p)).symm) =
     multiKroneckerDelta
       (fun i => Fin.addCases (fun j => Fin.addCases I J j) K i) v := by
   have h_add (i : Fin (m + n + p)) :
       @Fin.addCases m (n + p) (fun _ => Fin d) I
           (fun j => @Fin.addCases n p (fun _ => Fin d) J K j)
-          (@Fin.finAssoc m n p i) =
+          (@finCongr (m+n+p) (m+(n+p)) (Nat.add_assoc m n p) i) =
         @Fin.addCases (m + n) p (fun _ => Fin d)
           (fun j => @Fin.addCases m n (fun _ => Fin d) I J j) K i := by
     refine Fin.addCases ?_ ?_ i
     · intro q
       refine Fin.addCases ?_ ?_ q
       · intro a
-        have h : @Fin.finAssoc m n p (Fin.castAdd p (Fin.castAdd n a)) =
+        have h : @finCongr (m+n+p) (m+(n+p)) (Nat.add_assoc m n p) (Fin.castAdd p (Fin.castAdd n a)) =
             Fin.castAdd (n + p) a := by
           apply Fin.ext
           rfl
@@ -153,7 +153,7 @@ theorem multiKroneckerDelta_addCases_assoc
               (fun j => @Fin.addCases m n (fun _ => Fin d) I J j)
               K (Fin.castAdd n a)).symm)
       · intro b
-        have h : @Fin.finAssoc m n p (Fin.castAdd p (Fin.natAdd m b)) =
+        have h : @finCongr (m+n+p) (m+(n+p)) (Nat.add_assoc m n p) (Fin.castAdd p (Fin.natAdd m b)) =
             Fin.natAdd m (Fin.castAdd p b) := by
           apply Fin.ext
           rfl
@@ -167,7 +167,7 @@ theorem multiKroneckerDelta_addCases_assoc
                 (fun j => @Fin.addCases m n (fun _ => Fin d) I J j)
                 K (Fin.natAdd m b)).symm))
     · intro c
-      have h : @Fin.finAssoc m n p (Fin.natAdd (m + n) c) =
+      have h : @finCongr (m+n+p) (m+(n+p)) (Nat.add_assoc m n p) (Fin.natAdd (m + n) c) =
           Fin.natAdd m (Fin.natAdd n c) := by
         apply Fin.ext
         change (m + n) + c = m + (n + c)
@@ -180,16 +180,16 @@ theorem multiKroneckerDelta_addCases_assoc
           (@Fin.addCases_right (m + n) p (fun _ => Fin d)
             (fun j => @Fin.addCases m n (fun _ => Fin d) I J j) K c).symm)
   simp only [multiKroneckerDelta]
-  erw [← Matrix.det_reindex_self Fin.finAssoc]
+  erw [← Matrix.det_reindex_self (finCongr (Nat.add_assoc m n p))]
   congr 1
   ext i j
   change
     (if Fin.addCases I (fun q => Fin.addCases J K q) i =
-        v ((@Fin.finAssoc m n p).symm j) then (1 : R) else 0) =
+        v ((@finCongr (m+n+p) (m+(n+p)) (Nat.add_assoc m n p)).symm j) then (1 : R) else 0) =
       (if Fin.addCases (fun q => Fin.addCases I J q) K
-          ((@Fin.finAssoc m n p).symm i) =
-        v ((@Fin.finAssoc m n p).symm j) then 1 else 0)
-  rw [← h_add ((@Fin.finAssoc m n p).symm i), Equiv.apply_symm_apply]
+          ((@finCongr (m+n+p) (m+(n+p)) (Nat.add_assoc m n p)).symm i) =
+        v ((@finCongr (m+n+p) (m+(n+p)) (Nat.add_assoc m n p)).symm j) then 1 else 0)
+  rw [← h_add ((@finCongr (m+n+p) (m+(n+p)) (Nat.add_assoc m n p)).symm i), Equiv.apply_symm_apply]
 
 variable {𝕜 : Type*} [Field 𝕜]
 

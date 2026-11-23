@@ -409,11 +409,11 @@ theorem wedge_self_odd_zero {k : ℕ} (α : DifferentialForm IM M k) (hk : Odd k
 
 theorem wedge_assoc {k l r : ℕ} (α : DifferentialForm IM M k) (β : DifferentialForm IM M l)
     (γ : DifferentialForm IM M r) :
-    reindex Fin.finAssoc.symm (DifferentialForm.wedge α (DifferentialForm.wedge β γ)) =
+    reindex (finCongr (Nat.add_assoc k l r)).symm (DifferentialForm.wedge α (DifferentialForm.wedge β γ)) =
       DifferentialForm.wedge (DifferentialForm.wedge α β) γ := by
   apply ContMDiffSection.ext
   intro x
-  change ContinuousAlternatingMap.domDomCongr Fin.finAssoc.symm
+  change ContinuousAlternatingMap.domDomCongr (finCongr (Nat.add_assoc k l r)).symm
       (ContinuousAlternatingMap.wedgeProduct (α x)
         (ContinuousAlternatingMap.wedgeProduct (β x) (γ x) (ContinuousLinearMap.mul ℝ ℝ))
         (ContinuousLinearMap.mul ℝ ℝ)) =

@@ -387,24 +387,21 @@ theorem mBlock_compl_card (P : ThreeShuffle m n p) :
   rw [Finset.card_compl, P.mBlock.2, Fintype.card_fin]
   omega
 
-def finAssocOrder (m n p : ℕ) : Fin (m + n + p) ≃o Fin (m + (n + p)) :=
-  Fin.castOrderIso (Nat.add_assoc m n p)
-
-theorem finAssoc_finAssocOrder (m n p : ℕ) : Fin.finAssoc = (finAssocOrder m n p).toEquiv := by
+theorem finAssoc_finAssocOrder (m n p : ℕ) : finCongr (Nat.add_assoc m n p) = (Fin.castOrderIso (Nat.add_assoc m n p)).toEquiv := by
   apply Equiv.ext
   intro x
   apply Fin.ext
   rfl
 
 theorem finAssoc_symm_finAssocOrder (m n p : ℕ) :
-    Fin.finAssoc.symm = (finAssocOrder m n p).symm.toEquiv := by
+    (finCongr (Nat.add_assoc m n p)).symm = (Fin.castOrderIso (Nat.add_assoc m n p)).symm.toEquiv := by
   apply Equiv.ext
   intro x
   apply Fin.ext
   rfl
 
 def leftOuter (P : ThreeShuffle m n p) : TwoShuffle m (n + p) :=
-  ⟨P.mBlock.1.map (finAssocOrder m n p).toEmbedding, by
+  ⟨P.mBlock.1.map (Fin.castOrderIso (Nat.add_assoc m n p)).toEmbedding, by
     rw [Finset.card_map]
     exact P.mBlock.2⟩
 
@@ -582,24 +579,24 @@ theorem leftInner_emb (P : ThreeShuffle m n p) (j : Fin n) :
   simpa [leftInner] using hmap.symm
 
 theorem leftOuter_emb (P : ThreeShuffle m n p) (i : Fin m) :
-    (finAssocOrder m n p).symm ((leftOuter P).1.orderEmbOfFin (leftOuter P).2 i) =
+    (Fin.castOrderIso (Nat.add_assoc m n p)).symm ((leftOuter P).1.orderEmbOfFin (leftOuter P).2 i) =
       P.mBlock.1.orderEmbOfFin P.mBlock.2 i := by
-  have hmap := orderEmbOfFin_map P.mBlock.1 P.mBlock.2 (finAssocOrder m n p).toOrderEmbedding i
-  change (finAssocOrder m n p).symm ((P.mBlock.1.map
-    (finAssocOrder m n p).toOrderEmbedding.toEmbedding).orderEmbOfFin
+  have hmap := orderEmbOfFin_map P.mBlock.1 P.mBlock.2 (Fin.castOrderIso (Nat.add_assoc m n p)).toOrderEmbedding i
+  change (Fin.castOrderIso (Nat.add_assoc m n p)).symm ((P.mBlock.1.map
+    (Fin.castOrderIso (Nat.add_assoc m n p)).toOrderEmbedding.toEmbedding).orderEmbOfFin
     (by rw [Finset.card_map]; exact P.mBlock.2) i) = P.mBlock.1.orderEmbOfFin P.mBlock.2 i
   rw [hmap]
   simp
 
 theorem leftOuter_compl_emb (P : ThreeShuffle m n p) (t : Fin (n + p)) :
-    (finAssocOrder m n p).symm (((leftOuter P).1ᶜ : Finset (Fin (m + (n + p)))).orderEmbOfFin
+    (Fin.castOrderIso (Nat.add_assoc m n p)).symm (((leftOuter P).1ᶜ : Finset (Fin (m + (n + p)))).orderEmbOfFin
         (by
-          rw [show (leftOuter P).1 = P.mBlock.1.map (finAssocOrder m n p).toEmbedding from rfl]
+          rw [show (leftOuter P).1 = P.mBlock.1.map (Fin.castOrderIso (Nat.add_assoc m n p)).toEmbedding from rfl]
           rw [Finset.card_compl, Finset.card_map, P.mBlock.2, Fintype.card_fin]
           omega) t) =
       ((P.mBlock.1)ᶜ : Finset (Fin (m + n + p))).orderEmbOfFin (mBlock_compl_card P) t := by
   have himg : ((leftOuter P).1ᶜ : Finset (Fin (m + (n + p)))).map
-      (finAssocOrder m n p).symm.toEmbedding = (P.mBlock.1ᶜ : Finset (Fin (m + n + p))) := by
+      (Fin.castOrderIso (Nat.add_assoc m n p)).symm.toEmbedding = (P.mBlock.1ᶜ : Finset (Fin (m + n + p))) := by
     ext x
     constructor
     · intro hx
@@ -608,44 +605,44 @@ theorem leftOuter_compl_emb (P : ThreeShuffle m n p) (t : Fin (n + p)) :
       intro hxM
       have : a ∈ (leftOuter P).1 := by
         dsimp [leftOuter]
-        refine Finset.mem_map.mpr ⟨(finAssocOrder m n p).symm a, ?_, ?_⟩
+        refine Finset.mem_map.mpr ⟨(Fin.castOrderIso (Nat.add_assoc m n p)).symm a, ?_, ?_⟩
         · simpa using hxM
         · rfl
       exact (Finset.mem_compl.mp ha) this
     · intro hx
       rw [Finset.mem_compl] at hx
-      refine Finset.mem_map.mpr ⟨(finAssocOrder m n p) x, ?_, ?_⟩
+      refine Finset.mem_map.mpr ⟨(Fin.castOrderIso (Nat.add_assoc m n p)) x, ?_, ?_⟩
       · rw [Finset.mem_compl]
         intro hxL
         dsimp [leftOuter] at hxL
         rcases Finset.mem_map.mp hxL with ⟨x', hx', hx''⟩
-        have hxx : x' = x := (finAssocOrder m n p).toEmbedding.injective (by simpa using hx'')
+        have hxx : x' = x := (Fin.castOrderIso (Nat.add_assoc m n p)).toEmbedding.injective (by simpa using hx'')
         exact hx (by simpa [hxx] using hx')
       · simp
   have hmap := orderEmbOfFin_map ((leftOuter P).1ᶜ : Finset (Fin (m + (n + p))))
     (by
-      rw [show (leftOuter P).1 = P.mBlock.1.map (finAssocOrder m n p).toEmbedding from rfl]
+      rw [show (leftOuter P).1 = P.mBlock.1.map (Fin.castOrderIso (Nat.add_assoc m n p)).toEmbedding from rfl]
       rw [Finset.card_compl, Finset.card_map, P.mBlock.2, Fintype.card_fin]
       omega)
-    (finAssocOrder m n p).symm.toOrderEmbedding t
-  change (finAssocOrder m n p).symm.toOrderEmbedding (((leftOuter P).1ᶜ : Finset (Fin (m +
+    (Fin.castOrderIso (Nat.add_assoc m n p)).symm.toOrderEmbedding t
+  change (Fin.castOrderIso (Nat.add_assoc m n p)).symm.toOrderEmbedding (((leftOuter P).1ᶜ : Finset (Fin (m +
     (n + p)))).orderEmbOfFin
     (by
-      rw [show (leftOuter P).1 = P.mBlock.1.map (finAssocOrder m n p).toEmbedding from rfl]
+      rw [show (leftOuter P).1 = P.mBlock.1.map (Fin.castOrderIso (Nat.add_assoc m n p)).toEmbedding from rfl]
       rw [Finset.card_compl, Finset.card_map, P.mBlock.2, Fintype.card_fin]
       omega) t) =
     ((P.mBlock.1)ᶜ : Finset (Fin (m + n + p))).orderEmbOfFin (mBlock_compl_card P) t
   rw [← hmap]
   change (((leftOuter P).1ᶜ : Finset (Fin (m + (n + p)))).map
-    (finAssocOrder m n p).symm.toEmbedding).orderEmbOfFin (by
-      rw [show (leftOuter P).1 = P.mBlock.1.map (finAssocOrder m n p).toEmbedding from rfl]
+    (Fin.castOrderIso (Nat.add_assoc m n p)).symm.toEmbedding).orderEmbOfFin (by
+      rw [show (leftOuter P).1 = P.mBlock.1.map (Fin.castOrderIso (Nat.add_assoc m n p)).toEmbedding from rfl]
       rw [Finset.card_map, Finset.card_compl, Finset.card_map, P.mBlock.2, Fintype.card_fin]
       omega) t =
     ((P.mBlock.1)ᶜ : Finset (Fin (m + n + p))).orderEmbOfFin (mBlock_compl_card P) t
   have hu := Finset.orderEmbOfFin_unique' (mBlock_compl_card P) (f :=
     (((leftOuter P).1ᶜ : Finset (Fin (m + (n + p)))).map
-      (finAssocOrder m n p).symm.toEmbedding).orderEmbOfFin (by
-        rw [show (leftOuter P).1 = P.mBlock.1.map (finAssocOrder m n p).toEmbedding from rfl]
+      (Fin.castOrderIso (Nat.add_assoc m n p)).symm.toEmbedding).orderEmbOfFin (by
+        rw [show (leftOuter P).1 = P.mBlock.1.map (Fin.castOrderIso (Nat.add_assoc m n p)).toEmbedding from rfl]
         rw [Finset.card_map, Finset.card_compl, Finset.card_map, P.mBlock.2, Fintype.card_fin]
         omega)) (by
       intro x
@@ -793,7 +790,7 @@ private def assocSum (m n p : ℕ) : (Fin m ⊕ Fin n) ⊕ Fin p ≃ Fin m ⊕ (
 private def leftPosEquiv (m n p : ℕ) : Fin m ⊕ (Fin n ⊕ Fin p) ≃ Fin (m + n + p) :=
   (Equiv.sumCongr (Equiv.refl (Fin m)) (finSumFinEquiv : Fin n ⊕ Fin p ≃ Fin (n + p))).trans
     ((finSumFinEquiv : Fin m ⊕ Fin (n + p) ≃ Fin (m + (n + p))).trans
-      (finAssocOrder m n p).symm.toEquiv)
+      (Fin.castOrderIso (Nat.add_assoc m n p)).symm.toEquiv)
 
 private def rightPosEquiv (m n p : ℕ) : (Fin m ⊕ Fin n) ⊕ Fin p ≃ Fin (m + n + p) :=
   (Equiv.sumCongr (finSumFinEquiv : Fin m ⊕ Fin n ≃ Fin (m + n)) (Equiv.refl (Fin p))).trans
@@ -807,7 +804,7 @@ private theorem rightPosEquiv_sumCongr_symm (m n p : ℕ) (y : Fin (m + n) ⊕ F
 private theorem leftPosEquiv_sumCongr_symm (m n p : ℕ) (y : Fin m ⊕ Fin (n + p)) :
     leftPosEquiv m n p (Equiv.sumCongr (Equiv.refl (Fin m)) (finSumFinEquiv.symm : Fin
       (n + p) ≃ Fin n ⊕ Fin p) y) =
-      (finAssocOrder m n p).symm (finSumFinEquiv y) := by
+      (Fin.castOrderIso (Nat.add_assoc m n p)).symm (finSumFinEquiv y) := by
   simp [leftPosEquiv, Equiv.sumCongr_apply]
 
 private theorem canonicalRight_m (P : ThreeShuffle m n p) (i : Fin m) :
@@ -1026,7 +1023,7 @@ def rightAssocShuffle (m n p : ℕ) :
     TwoShuffle m (n + p) × TwoShuffle n p ≃ ThreeShuffle m n p where
   toFun := fun MR =>
     let M : Finset (Fin (m + n + p)) :=
-      MR.1.1.map (finAssocOrder m n p).symm.toEmbedding
+      MR.1.1.map (Fin.castOrderIso (Nat.add_assoc m n p)).symm.toEmbedding
     let e : Fin (n + p) ↪o Fin (m + n + p) :=
       (Mᶜ : Finset (Fin (m + n + p))).orderEmbOfFin (by
         dsimp [M]
@@ -1056,7 +1053,7 @@ def rightAssocShuffle (m n p : ℕ) :
   left_inv := by
     intro MR
     rcases MR with ⟨M₀, R⟩
-    let M : Finset (Fin (m + n + p)) := M₀.1.map (finAssocOrder m n p).symm.toEmbedding
+    let M : Finset (Fin (m + n + p)) := M₀.1.map (Fin.castOrderIso (Nat.add_assoc m n p)).symm.toEmbedding
     let e : Fin (n + p) ↪o Fin (m + n + p) :=
       (Mᶜ : Finset (Fin (m + n + p))).orderEmbOfFin (by
         dsimp [M]
@@ -1065,8 +1062,8 @@ def rightAssocShuffle (m n p : ℕ) :
     let N : Finset (Fin (m + n + p)) := R.1.map e.toEmbedding
     apply Prod.ext
     · apply Subtype.ext
-      change M.map (finAssocOrder m n p).toEmbedding = M₀.1
-      exact map_map_round_trip (finAssocOrder m n p).toEquiv
+      change M.map (Fin.castOrderIso (Nat.add_assoc m n p)).toEmbedding = M₀.1
+      exact map_map_round_trip (Fin.castOrderIso (Nat.add_assoc m n p)).toEquiv
         (fun x => by rw [Equiv.apply_symm_apply]) M₀.1
     · apply Subtype.ext
       change Finset.univ.filter (fun r : Fin (n + p) => e r ∈ (M ∪ N) \ M) = R.1
@@ -1098,12 +1095,12 @@ def rightAssocShuffle (m n p : ℕ) :
     intro P
     rcases P with ⟨S, T, hT⟩
     let M' : Finset (Fin (m + n + p)) :=
-      (T.1.map (finAssocOrder m n p).toEmbedding).map (finAssocOrder m n p).symm.toEmbedding
+      (T.1.map (Fin.castOrderIso (Nat.add_assoc m n p)).toEmbedding).map (Fin.castOrderIso (Nat.add_assoc m n p)).symm.toEmbedding
     let e : Fin (n + p) ↪o Fin (m + n + p) :=
       (T.1ᶜ : Finset (Fin (m + n + p))).orderEmbOfFin (mBlock_compl_card ⟨S, T, hT⟩)
     have hM' : M' = T.1 := by
       dsimp [M']
-      exact map_map_round_trip' (finAssocOrder m n p).toEquiv
+      exact map_map_round_trip' (Fin.castOrderIso (Nat.add_assoc m n p)).toEquiv
         (fun x => by rw [Equiv.symm_apply_apply]) T.1
     let e' : Fin (n + p) ↪o Fin (m + n + p) :=
       (M'ᶜ : Finset (Fin (m + n + p))).orderEmbOfFin (by
@@ -1133,8 +1130,8 @@ def rightAssocShuffle (m n p : ℕ) :
         rw [← hr']
         exact this
       · intro hx
-        have hxM' : x ∉ (T.1.map (finAssocOrder m n p).toEmbedding).map
-            (finAssocOrder m n p).symm.toEmbedding := by
+        have hxM' : x ∉ (T.1.map (Fin.castOrderIso (Nat.add_assoc m n p)).toEmbedding).map
+            (Fin.castOrderIso (Nat.add_assoc m n p)).symm.toEmbedding := by
           intro hxM'
           apply (Finset.mem_sdiff.mp hx).2
           rw [← hM']
@@ -1163,9 +1160,9 @@ theorem rightAssocShuffle_leftOuter (m n p : ℕ)
     (rightAssocShuffle m n p MR).leftOuter = MR.1 := by
   dsimp [leftOuter, rightAssocShuffle]
   apply Subtype.ext
-  change (MR.1.1.map (finAssocOrder m n p).symm.toEmbedding).map
-      (finAssocOrder m n p).toEmbedding = MR.1.1
-  exact map_map_round_trip (finAssocOrder m n p).toEquiv
+  change (MR.1.1.map (Fin.castOrderIso (Nat.add_assoc m n p)).symm.toEmbedding).map
+      (Fin.castOrderIso (Nat.add_assoc m n p)).toEmbedding = MR.1.1
+  exact map_map_round_trip (Fin.castOrderIso (Nat.add_assoc m n p)).toEquiv
     (fun x => by rw [Equiv.apply_symm_apply]) MR.1.1
 
 @[simp]

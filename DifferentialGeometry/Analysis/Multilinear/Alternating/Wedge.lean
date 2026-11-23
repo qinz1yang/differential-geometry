@@ -1805,12 +1805,12 @@ private theorem wedge_mul_assoc_rhs_sum (g : M [⋀^Fin m]→L[𝕜] 𝕜) (h : 
 
 private theorem wedge_mul_assoc_lhs_expand (g : M [⋀^Fin m]→L[𝕜] 𝕜) (h : M [⋀^Fin n]→L[𝕜] 𝕜)
     (l : M [⋀^Fin p]→L[𝕜] 𝕜) (w : Fin (m + n + p) → M) :
-    (g ∧[𝕜] (h ∧[𝕜] l)) (w ∘ Fin.finAssoc.symm) =
+    (g ∧[𝕜] (h ∧[𝕜] l)) (w ∘ (finCongr (Nat.add_assoc m n p)).symm) =
       ∑ q₁ : Equiv.Perm.ModSumCongr (Fin m) (Fin (n + p)),
         Equiv.Perm.sign (Quot.out q₁ : Equiv.Perm (Fin m ⊕ Fin (n + p))) •
-          (g ((w ∘ Fin.finAssoc.symm ∘ finSumFinEquiv) ∘ (Quot.out q₁ : Equiv.Perm (Fin m ⊕ Fin
+          (g ((w ∘ (finCongr (Nat.add_assoc m n p)).symm ∘ finSumFinEquiv) ∘ (Quot.out q₁ : Equiv.Perm (Fin m ⊕ Fin
             (n + p))) ∘ Sum.inl) *
-            (h ∧[𝕜] l) ((w ∘ Fin.finAssoc.symm ∘ finSumFinEquiv) ∘ (Quot.out q₁ : Equiv.Perm
+            (h ∧[𝕜] l) ((w ∘ (finCongr (Nat.add_assoc m n p)).symm ∘ finSumFinEquiv) ∘ (Quot.out q₁ : Equiv.Perm
               (Fin m ⊕ Fin (n + p))) ∘ Sum.inr)) := by
   rw [wedge_product_def, uncurryFinAdd]
   rw [ContinuousAlternatingMap.domDomCongr_apply]
@@ -1821,9 +1821,9 @@ private theorem wedge_mul_assoc_lhs_expand (g : M [⋀^Fin m]→L[𝕜] 𝕜) (h
   let σ₁ : Equiv.Perm (Fin m ⊕ Fin (n + p)) := Quot.out q₁
   change uncurrySum.summand ((ContinuousLinearMap.mul 𝕜 𝕜).compContinuousAlternatingMap₂ g
     (h ∧[𝕜] l))
-      q₁ ((w ∘ Fin.finAssoc.symm) ∘ finSumFinEquiv) =
-    Equiv.Perm.sign σ₁ • (g ((w ∘ Fin.finAssoc.symm ∘ finSumFinEquiv) ∘ σ₁ ∘ Sum.inl) *
-      (h ∧[𝕜] l) ((w ∘ Fin.finAssoc.symm ∘ finSumFinEquiv) ∘ σ₁ ∘ Sum.inr))
+      q₁ ((w ∘ (finCongr (Nat.add_assoc m n p)).symm) ∘ finSumFinEquiv) =
+    Equiv.Perm.sign σ₁ • (g ((w ∘ (finCongr (Nat.add_assoc m n p)).symm ∘ finSumFinEquiv) ∘ σ₁ ∘ Sum.inl) *
+      (h ∧[𝕜] l) ((w ∘ (finCongr (Nat.add_assoc m n p)).symm ∘ finSumFinEquiv) ∘ σ₁ ∘ Sum.inr))
   conv_lhs =>
     rw [← Quotient.out_eq q₁]
   rw [uncurrySum_summand_eval]
@@ -1836,12 +1836,12 @@ private theorem wedge_mul_assoc_lhs_inner (g : M [⋀^Fin m]→L[𝕜] 𝕜) (h 
     ∑ q₃ : Equiv.Perm.ModSumCongr (Fin n) (Fin p),
       Equiv.Perm.sign σ₁ •
         uncurrySum.summand ((ContinuousLinearMap.mul 𝕜 𝕜).compContinuousAlternatingMap₂ h l) q₃
-          ((((w ∘ Fin.finAssoc.symm ∘ finSumFinEquiv) ∘ σ₁ ∘ Sum.inr) ∘ finSumFinEquiv)) *
-          g ((w ∘ Fin.finAssoc.symm ∘ finSumFinEquiv) ∘ σ₁ ∘ Sum.inl) =
-      Equiv.Perm.sign σ₁ • (g ((w ∘ Fin.finAssoc.symm ∘ finSumFinEquiv) ∘ σ₁ ∘ Sum.inl) *
-          (h ∧[𝕜] l) ((w ∘ Fin.finAssoc.symm ∘ finSumFinEquiv) ∘ σ₁ ∘ Sum.inr)) := by
-  let v₁ : Fin (n + p) → M := (w ∘ Fin.finAssoc.symm ∘ finSumFinEquiv) ∘ σ₁ ∘ Sum.inr
-  let v₂ : Fin m → M := (w ∘ Fin.finAssoc.symm ∘ finSumFinEquiv) ∘ σ₁ ∘ Sum.inl
+          ((((w ∘ (finCongr (Nat.add_assoc m n p)).symm ∘ finSumFinEquiv) ∘ σ₁ ∘ Sum.inr) ∘ finSumFinEquiv)) *
+          g ((w ∘ (finCongr (Nat.add_assoc m n p)).symm ∘ finSumFinEquiv) ∘ σ₁ ∘ Sum.inl) =
+      Equiv.Perm.sign σ₁ • (g ((w ∘ (finCongr (Nat.add_assoc m n p)).symm ∘ finSumFinEquiv) ∘ σ₁ ∘ Sum.inl) *
+          (h ∧[𝕜] l) ((w ∘ (finCongr (Nat.add_assoc m n p)).symm ∘ finSumFinEquiv) ∘ σ₁ ∘ Sum.inr)) := by
+  let v₁ : Fin (n + p) → M := (w ∘ (finCongr (Nat.add_assoc m n p)).symm ∘ finSumFinEquiv) ∘ σ₁ ∘ Sum.inr
+  let v₂ : Fin m → M := (w ∘ (finCongr (Nat.add_assoc m n p)).symm ∘ finSumFinEquiv) ∘ σ₁ ∘ Sum.inl
   change ∑ q₃ : Equiv.Perm.ModSumCongr (Fin n) (Fin p),
       Equiv.Perm.sign σ₁ • uncurrySum.summand
         ((ContinuousLinearMap.mul 𝕜 𝕜).compContinuousAlternatingMap₂ h l) q₃
@@ -1884,10 +1884,10 @@ private theorem wedge_mul_assoc_lhs_quot (g : M [⋀^Fin m]→L[𝕜] 𝕜) (h :
     (l : M [⋀^Fin p]→L[𝕜] 𝕜) (w : Fin (m + n + p) → M)
     (σ₁ : Equiv.Perm (Fin m ⊕ Fin (n + p))) :
     Equiv.Perm.sign σ₁ •
-      ((g ((w ∘ Fin.finAssoc.symm ∘ finSumFinEquiv) ∘ σ₁ ∘ Sum.inl) *
-        (h ∧[𝕜] l) ((w ∘ Fin.finAssoc.symm ∘ finSumFinEquiv) ∘ σ₁ ∘ Sum.inr))) =
+      ((g ((w ∘ (finCongr (Nat.add_assoc m n p)).symm ∘ finSumFinEquiv) ∘ σ₁ ∘ Sum.inl) *
+        (h ∧[𝕜] l) ((w ∘ (finCongr (Nat.add_assoc m n p)).symm ∘ finSumFinEquiv) ∘ σ₁ ∘ Sum.inr))) =
       uncurrySum.summand ((ContinuousLinearMap.mul 𝕜 𝕜).compContinuousAlternatingMap₂ g (h ∧[𝕜] l))
-        (Quotient.mk'' σ₁) ((w ∘ Fin.finAssoc.symm) ∘ finSumFinEquiv) := by
+        (Quotient.mk'' σ₁) ((w ∘ (finCongr (Nat.add_assoc m n p)).symm) ∘ finSumFinEquiv) := by
   rw [uncurrySum_summand_eval]
   simp only [ContinuousLinearMap.compContinuousAlternatingMap₂_apply]
   rfl
@@ -1897,11 +1897,11 @@ private theorem wedge_mul_assoc_lhs_cosets (g : M [⋀^Fin m]→L[𝕜] 𝕜) (h
     (σ₁ σ₁' : Equiv.Perm (Fin m ⊕ Fin (n + p)))
     (hσ : Equiv.Perm.TwoShuffle.ofPerm σ₁ = Equiv.Perm.TwoShuffle.ofPerm σ₁') :
     Equiv.Perm.sign σ₁ •
-      ((g ((w ∘ Fin.finAssoc.symm ∘ finSumFinEquiv) ∘ σ₁ ∘ Sum.inl) *
-        (h ∧[𝕜] l) ((w ∘ Fin.finAssoc.symm ∘ finSumFinEquiv) ∘ σ₁ ∘ Sum.inr))) =
+      ((g ((w ∘ (finCongr (Nat.add_assoc m n p)).symm ∘ finSumFinEquiv) ∘ σ₁ ∘ Sum.inl) *
+        (h ∧[𝕜] l) ((w ∘ (finCongr (Nat.add_assoc m n p)).symm ∘ finSumFinEquiv) ∘ σ₁ ∘ Sum.inr))) =
       Equiv.Perm.sign σ₁' •
-        ((g ((w ∘ Fin.finAssoc.symm ∘ finSumFinEquiv) ∘ σ₁' ∘ Sum.inl) *
-          (h ∧[𝕜] l) ((w ∘ Fin.finAssoc.symm ∘ finSumFinEquiv) ∘ σ₁' ∘ Sum.inr))) := by
+        ((g ((w ∘ (finCongr (Nat.add_assoc m n p)).symm ∘ finSumFinEquiv) ∘ σ₁' ∘ Sum.inl) *
+          (h ∧[𝕜] l) ((w ∘ (finCongr (Nat.add_assoc m n p)).symm ∘ finSumFinEquiv) ∘ σ₁' ∘ Sum.inr))) := by
   rw [wedge_mul_assoc_lhs_quot g h l w σ₁]
   rw [wedge_mul_assoc_lhs_quot g h l w σ₁']
   rw [Equiv.Perm.TwoShuffle.quotient_eq_of_ofPerm_eq hσ]
@@ -1912,13 +1912,13 @@ private theorem wedge_mul_assoc_lhs_can_point (g : M [⋀^Fin m]→L[𝕜] 𝕜)
     (q₃ : Equiv.Perm.ModSumCongr (Fin n) (Fin p)) :
     Equiv.Perm.sign ((Equiv.Perm.ThreeShuffle.rightShuffle m n p (q₁, q₃)).leftOuter.toPerm) •
       Equiv.Perm.sign ((Equiv.Perm.ThreeShuffle.rightShuffle m n p (q₁, q₃)).leftInner.toPerm) •
-        g (((w ∘ Fin.finAssoc.symm ∘ finSumFinEquiv) ∘
+        g (((w ∘ (finCongr (Nat.add_assoc m n p)).symm ∘ finSumFinEquiv) ∘
           (Equiv.Perm.ThreeShuffle.rightShuffle m n p (q₁, q₃)).leftOuter.toPerm ∘ Sum.inl)) *
-        h (((w ∘ Fin.finAssoc.symm ∘ finSumFinEquiv) ∘
+        h (((w ∘ (finCongr (Nat.add_assoc m n p)).symm ∘ finSumFinEquiv) ∘
           (Equiv.Perm.ThreeShuffle.rightShuffle m n p (q₁, q₃)).leftOuter.toPerm ∘ Sum.inr ∘
             finSumFinEquiv ∘ (Equiv.Perm.ThreeShuffle.rightShuffle m n p (q₁,
               q₃)).leftInner.toPerm ∘ Sum.inl)) *
-        l (((w ∘ Fin.finAssoc.symm ∘ finSumFinEquiv) ∘
+        l (((w ∘ (finCongr (Nat.add_assoc m n p)).symm ∘ finSumFinEquiv) ∘
           (Equiv.Perm.ThreeShuffle.rightShuffle m n p (q₁, q₃)).leftOuter.toPerm ∘ Sum.inr ∘
             finSumFinEquiv ∘ (Equiv.Perm.ThreeShuffle.rightShuffle m n p (q₁,
               q₃)).leftInner.toPerm ∘ Sum.inr)) =
@@ -1928,24 +1928,24 @@ private theorem wedge_mul_assoc_lhs_can_point (g : M [⋀^Fin m]→L[𝕜] 𝕜)
   let σ₁ : Equiv.Perm (Fin m ⊕ Fin (n + p)) := P.leftOuter.toPerm
   let τ₁ : Equiv.Perm (Fin n ⊕ Fin p) := P.leftInner.toPerm
   change Equiv.Perm.sign σ₁ • Equiv.Perm.sign τ₁ •
-    g ((w ∘ Fin.finAssoc.symm ∘ finSumFinEquiv) ∘ σ₁ ∘ Sum.inl) *
-    h (((w ∘ Fin.finAssoc.symm ∘ finSumFinEquiv) ∘ σ₁ ∘ Sum.inr ∘ finSumFinEquiv) ∘ τ₁ ∘ Sum.inl) *
-    l (((w ∘ Fin.finAssoc.symm ∘ finSumFinEquiv) ∘ σ₁ ∘ Sum.inr ∘ finSumFinEquiv) ∘ τ₁ ∘ Sum.inr) =
+    g ((w ∘ (finCongr (Nat.add_assoc m n p)).symm ∘ finSumFinEquiv) ∘ σ₁ ∘ Sum.inl) *
+    h (((w ∘ (finCongr (Nat.add_assoc m n p)).symm ∘ finSumFinEquiv) ∘ σ₁ ∘ Sum.inr ∘ finSumFinEquiv) ∘ τ₁ ∘ Sum.inl) *
+    l (((w ∘ (finCongr (Nat.add_assoc m n p)).symm ∘ finSumFinEquiv) ∘ σ₁ ∘ Sum.inr ∘ finSumFinEquiv) ∘ τ₁ ∘ Sum.inr) =
     (Equiv.Perm.sign (Equiv.Perm.ThreeShuffle.canonicalLeft P) : 𝕜) • placementSummand g h l P w
-  have hg : (w ∘ Fin.finAssoc.symm ∘ finSumFinEquiv) ∘ σ₁ ∘ Sum.inl =
+  have hg : (w ∘ (finCongr (Nat.add_assoc m n p)).symm ∘ finSumFinEquiv) ∘ σ₁ ∘ Sum.inl =
       w ∘ P.mBlock.1.orderEmbOfFin P.mBlock.2 := by
     funext i
-    change w (Fin.finAssoc.symm (finSumFinEquiv (σ₁ (Sum.inl i)))) =
+    change w ((finCongr (Nat.add_assoc m n p)).symm (finSumFinEquiv (σ₁ (Sum.inl i)))) =
       w (P.mBlock.1.orderEmbOfFin P.mBlock.2 i)
     rw [Equiv.Perm.TwoShuffle.toPerm_inl]
     rw [Equiv.Perm.ThreeShuffle.finAssoc_symm_finAssocOrder]
     exact congrArg w (Equiv.Perm.ThreeShuffle.leftOuter_emb P i)
-  have hh : ((w ∘ Fin.finAssoc.symm ∘ finSumFinEquiv) ∘ σ₁ ∘ Sum.inr ∘ finSumFinEquiv) ∘ τ₁ ∘
+  have hh : ((w ∘ (finCongr (Nat.add_assoc m n p)).symm ∘ finSumFinEquiv) ∘ σ₁ ∘ Sum.inr ∘ finSumFinEquiv) ∘ τ₁ ∘
     Sum.inl =
       w ∘ (Equiv.Perm.ThreeShuffle.nBlock P).1.orderEmbOfFin
         (Equiv.Perm.ThreeShuffle.nBlock P).2 := by
     funext j
-    change w (Fin.finAssoc.symm (finSumFinEquiv (σ₁ (Sum.inr (finSumFinEquiv (τ₁ (Sum.inl j))))))) =
+    change w ((finCongr (Nat.add_assoc m n p)).symm (finSumFinEquiv (σ₁ (Sum.inr (finSumFinEquiv (τ₁ (Sum.inl j))))))) =
       w ((Equiv.Perm.ThreeShuffle.nBlock P).1.orderEmbOfFin (Equiv.Perm.ThreeShuffle.nBlock P).2 j)
     rw [Equiv.Perm.TwoShuffle.toPerm_inr, Equiv.Perm.TwoShuffle.toPerm_inl]
     rw [Equiv.Perm.ThreeShuffle.finAssoc_symm_finAssocOrder]
@@ -1953,12 +1953,12 @@ private theorem wedge_mul_assoc_lhs_can_point (g : M [⋀^Fin m]→L[𝕜] 𝕜)
       ((Equiv.Perm.ThreeShuffle.leftInner P).1.orderEmbOfFin
         (Equiv.Perm.ThreeShuffle.leftInner P).2 j)).trans
       (Equiv.Perm.ThreeShuffle.leftInner_emb P j))
-  have hl : ((w ∘ Fin.finAssoc.symm ∘ finSumFinEquiv) ∘ σ₁ ∘ Sum.inr ∘ finSumFinEquiv) ∘ τ₁ ∘
+  have hl : ((w ∘ (finCongr (Nat.add_assoc m n p)).symm ∘ finSumFinEquiv) ∘ σ₁ ∘ Sum.inr ∘ finSumFinEquiv) ∘ τ₁ ∘
     Sum.inr =
       w ∘ (Equiv.Perm.ThreeShuffle.pBlock P).1.orderEmbOfFin
         (Equiv.Perm.ThreeShuffle.pBlock P).2 := by
     funext k
-    change w (Fin.finAssoc.symm (finSumFinEquiv (σ₁ (Sum.inr (finSumFinEquiv (τ₁ (Sum.inr k))))))) =
+    change w ((finCongr (Nat.add_assoc m n p)).symm (finSumFinEquiv (σ₁ (Sum.inr (finSumFinEquiv (τ₁ (Sum.inr k))))))) =
       w ((Equiv.Perm.ThreeShuffle.pBlock P).1.orderEmbOfFin (Equiv.Perm.ThreeShuffle.pBlock P).2 k)
     rw [Equiv.Perm.TwoShuffle.toPerm_inr, Equiv.Perm.TwoShuffle.toPerm_inr]
     rw [Equiv.Perm.ThreeShuffle.finAssoc_symm_finAssocOrder]
@@ -1980,19 +1980,19 @@ private theorem wedge_mul_assoc_lhs_can_point (g : M [⋀^Fin m]→L[𝕜] 𝕜)
 
 private theorem wedge_mul_assoc_lhs_can (g : M [⋀^Fin m]→L[𝕜] 𝕜) (h : M [⋀^Fin n]→L[𝕜] 𝕜)
     (l : M [⋀^Fin p]→L[𝕜] 𝕜) (w : Fin (m + n + p) → M) :
-    (g ∧[𝕜] (h ∧[𝕜] l)) (w ∘ Fin.finAssoc.symm) =
+    (g ∧[𝕜] (h ∧[𝕜] l)) (w ∘ (finCongr (Nat.add_assoc m n p)).symm) =
       ∑ q₁ : Equiv.Perm.ModSumCongr (Fin m) (Fin (n + p)),
         ∑ q₃ : Equiv.Perm.ModSumCongr (Fin n) (Fin p),
           Equiv.Perm.sign ((Equiv.Perm.ThreeShuffle.rightShuffle m n p (q₁, q₃)).leftOuter.toPerm) •
             Equiv.Perm.sign ((Equiv.Perm.ThreeShuffle.rightShuffle m n p (q₁,
               q₃)).leftInner.toPerm) •
-              g (((w ∘ Fin.finAssoc.symm ∘ finSumFinEquiv) ∘
+              g (((w ∘ (finCongr (Nat.add_assoc m n p)).symm ∘ finSumFinEquiv) ∘
                 (Equiv.Perm.ThreeShuffle.rightShuffle m n p (q₁, q₃)).leftOuter.toPerm ∘ Sum.inl)) *
-              h (((w ∘ Fin.finAssoc.symm ∘ finSumFinEquiv) ∘
+              h (((w ∘ (finCongr (Nat.add_assoc m n p)).symm ∘ finSumFinEquiv) ∘
                 (Equiv.Perm.ThreeShuffle.rightShuffle m n p (q₁, q₃)).leftOuter.toPerm ∘ Sum.inr ∘
                   finSumFinEquiv ∘ (Equiv.Perm.ThreeShuffle.rightShuffle m n p (q₁,
                     q₃)).leftInner.toPerm ∘ Sum.inl)) *
-              l (((w ∘ Fin.finAssoc.symm ∘ finSumFinEquiv) ∘
+              l (((w ∘ (finCongr (Nat.add_assoc m n p)).symm ∘ finSumFinEquiv) ∘
                 (Equiv.Perm.ThreeShuffle.rightShuffle m n p (q₁, q₃)).leftOuter.toPerm ∘ Sum.inr ∘
                   finSumFinEquiv ∘ (Equiv.Perm.ThreeShuffle.rightShuffle m n p (q₁,
                     q₃)).leftInner.toPerm ∘ Sum.inr)) := by
@@ -2035,19 +2035,19 @@ private theorem wedge_mul_assoc_lhs_can (g : M [⋀^Fin m]→L[𝕜] 𝕜) (h : 
     ContinuousLinearMap.mul_apply',
     Units.smul_def]
   have hh' : (fun i : Fin n =>
-        (((w ∘ Fin.finAssoc.symm ∘ finSumFinEquiv) ∘ σ₀ ∘ Sum.inr) ∘ finSumFinEquiv)
+        (((w ∘ (finCongr (Nat.add_assoc m n p)).symm ∘ finSumFinEquiv) ∘ σ₀ ∘ Sum.inr) ∘ finSumFinEquiv)
           (((Equiv.Perm.TwoShuffle.ofPerm (Quot.out q₃)).toPerm : Equiv.Perm (Fin n ⊕ Fin p))
             (Sum.inl i))) =
-      (((w ∘ Fin.finAssoc.symm ∘ finSumFinEquiv) ∘ σ₀ ∘ Sum.inr ∘ finSumFinEquiv) ∘
+      (((w ∘ (finCongr (Nat.add_assoc m n p)).symm ∘ finSumFinEquiv) ∘ σ₀ ∘ Sum.inr ∘ finSumFinEquiv) ∘
         ((Equiv.Perm.TwoShuffle.ofPerm (Quot.out q₃)).toPerm : Equiv.Perm
           (Fin n ⊕ Fin p)) ∘ Sum.inl) := by
     funext i
     rfl
   have hl' : (fun i : Fin p =>
-        (((w ∘ Fin.finAssoc.symm ∘ finSumFinEquiv) ∘ σ₀ ∘ Sum.inr) ∘ finSumFinEquiv)
+        (((w ∘ (finCongr (Nat.add_assoc m n p)).symm ∘ finSumFinEquiv) ∘ σ₀ ∘ Sum.inr) ∘ finSumFinEquiv)
           (((Equiv.Perm.TwoShuffle.ofPerm (Quot.out q₃)).toPerm : Equiv.Perm (Fin n ⊕ Fin p))
             (Sum.inr i))) =
-      (((w ∘ Fin.finAssoc.symm ∘ finSumFinEquiv) ∘ σ₀ ∘ Sum.inr ∘ finSumFinEquiv) ∘
+      (((w ∘ (finCongr (Nat.add_assoc m n p)).symm ∘ finSumFinEquiv) ∘ σ₀ ∘ Sum.inr ∘ finSumFinEquiv) ∘
         ((Equiv.Perm.TwoShuffle.ofPerm (Quot.out q₃)).toPerm : Equiv.Perm
           (Fin n ⊕ Fin p)) ∘ Sum.inr) := by
     funext i
@@ -2055,23 +2055,23 @@ private theorem wedge_mul_assoc_lhs_can (g : M [⋀^Fin m]→L[𝕜] 𝕜) (h : 
   rw [hh', hl']
   simp only [Equiv.Perm.ThreeShuffle.finAssoc_finAssocOrder, OrderIso.coe_symm_toEquiv,
     zsmul_eq_mul]
-  rw [show h (((w ∘ (Equiv.Perm.ThreeShuffle.finAssocOrder m n p).symm ∘ finSumFinEquiv) ∘
+  rw [show h (((w ∘ (Fin.castOrderIso (Nat.add_assoc m n p)).symm ∘ finSumFinEquiv) ∘
         σ₀ ∘ Sum.inr ∘ finSumFinEquiv) ∘
         (Equiv.Perm.TwoShuffle.ofPerm (Quot.out q₃)).toPerm ∘ Sum.inl) =
-      h ((w ∘ (Equiv.Perm.ThreeShuffle.finAssocOrder m n p).symm ∘ finSumFinEquiv) ∘
+      h ((w ∘ (Fin.castOrderIso (Nat.add_assoc m n p)).symm ∘ finSumFinEquiv) ∘
         σ₀ ∘ Sum.inr ∘ finSumFinEquiv ∘
         (Equiv.Perm.TwoShuffle.ofPerm (Quot.out q₃)).toPerm ∘ Sum.inl) from rfl]
-  rw [show l (((w ∘ (Equiv.Perm.ThreeShuffle.finAssocOrder m n p).symm ∘ finSumFinEquiv) ∘
+  rw [show l (((w ∘ (Fin.castOrderIso (Nat.add_assoc m n p)).symm ∘ finSumFinEquiv) ∘
         σ₀ ∘ Sum.inr ∘ finSumFinEquiv) ∘
         (Equiv.Perm.TwoShuffle.ofPerm (Quot.out q₃)).toPerm ∘ Sum.inr) =
-      l ((w ∘ (Equiv.Perm.ThreeShuffle.finAssocOrder m n p).symm ∘ finSumFinEquiv) ∘
+      l ((w ∘ (Fin.castOrderIso (Nat.add_assoc m n p)).symm ∘ finSumFinEquiv) ∘
         σ₀ ∘ Sum.inr ∘ finSumFinEquiv ∘
         (Equiv.Perm.TwoShuffle.ofPerm (Quot.out q₃)).toPerm ∘ Sum.inr) from rfl]
   ring
 
 private theorem wedge_mul_assoc_lhs_sum (g : M [⋀^Fin m]→L[𝕜] 𝕜) (h : M [⋀^Fin n]→L[𝕜] 𝕜)
     (l : M [⋀^Fin p]→L[𝕜] 𝕜) (w : Fin (m + n + p) → M) :
-    (g ∧[𝕜] (h ∧[𝕜] l)) (w ∘ Fin.finAssoc.symm) =
+    (g ∧[𝕜] (h ∧[𝕜] l)) (w ∘ (finCongr (Nat.add_assoc m n p)).symm) =
       ∑ P : Equiv.Perm.ThreeShuffle m n p,
         (Equiv.Perm.sign
           (Equiv.Perm.ThreeShuffle.canonicalLeft P) : 𝕜) • placementSummand g h l P w := by
@@ -2082,13 +2082,13 @@ private theorem wedge_mul_assoc_lhs_sum (g : M [⋀^Fin m]→L[𝕜] 𝕜) (h : 
       (Fin p) =>
       Equiv.Perm.sign ((Equiv.Perm.ThreeShuffle.rightShuffle m n p x).leftOuter.toPerm) •
         Equiv.Perm.sign ((Equiv.Perm.ThreeShuffle.rightShuffle m n p x).leftInner.toPerm) •
-          g (((w ∘ Fin.finAssoc.symm ∘ finSumFinEquiv) ∘
+          g (((w ∘ (finCongr (Nat.add_assoc m n p)).symm ∘ finSumFinEquiv) ∘
             (Equiv.Perm.ThreeShuffle.rightShuffle m n p x).leftOuter.toPerm ∘ Sum.inl)) *
-          h (((w ∘ Fin.finAssoc.symm ∘ finSumFinEquiv) ∘
+          h (((w ∘ (finCongr (Nat.add_assoc m n p)).symm ∘ finSumFinEquiv) ∘
             (Equiv.Perm.ThreeShuffle.rightShuffle m n p x).leftOuter.toPerm ∘ Sum.inr ∘
               finSumFinEquiv ∘
                 (Equiv.Perm.ThreeShuffle.rightShuffle m n p x).leftInner.toPerm ∘ Sum.inl)) *
-          l (((w ∘ Fin.finAssoc.symm ∘ finSumFinEquiv) ∘
+          l (((w ∘ (finCongr (Nat.add_assoc m n p)).symm ∘ finSumFinEquiv) ∘
             (Equiv.Perm.ThreeShuffle.rightShuffle m n p x).leftOuter.toPerm ∘ Sum.inr ∘
               finSumFinEquiv ∘
                 (Equiv.Perm.ThreeShuffle.rightShuffle m n p x).leftInner.toPerm ∘ Sum.inr)))]
@@ -2107,7 +2107,7 @@ private theorem wedge_mul_assoc_lhs_sum (g : M [⋀^Fin m]→L[𝕜] 𝕜) (h : 
 
 theorem wedge_mul_assoc (g : M [⋀^Fin m]→L[𝕜] 𝕜) (h : M [⋀^Fin n]→L[𝕜] 𝕜)
     (l : M [⋀^Fin p]→L[𝕜] 𝕜) :
-    domDomCongr Fin.finAssoc.symm (g ∧[𝕜] (h ∧[𝕜] l)) = ((g ∧[𝕜] h) ∧[𝕜] l) := by
+    domDomCongr (finCongr (Nat.add_assoc m n p)).symm (g ∧[𝕜] (h ∧[𝕜] l)) = ((g ∧[𝕜] h) ∧[𝕜] l) := by
   apply ContinuousAlternatingMap.ext
   intro w
   rw [ContinuousAlternatingMap.domDomCongr_apply]

@@ -17,51 +17,48 @@ open scoped BigOperators ContDiff Topology MatrixOrder Matrix.Norms.Elementwise
 
 namespace DifferentialGeometry.Analysis
 
-private def coordinateVector {ι : Type*} [DecidableEq ι] (i : ι) : ι → ℝ :=
-  Pi.single i 1
-
 private theorem sum_rank_one_pairs
     {ι : Type*} [Fintype ι] [DecidableEq ι]
     (B : Matrix ι ι ℝ) (hB : B.IsSymm) (ε : ℝ) (p q : ι) :
     (∑ i, ∑ j,
-      ((ε + B i j / 4) * ((coordinateVector i : ι → ℝ) p + coordinateVector j p) *
-          (coordinateVector i q + coordinateVector j q) +
-        (ε - B i j / 4) * (coordinateVector i p - coordinateVector j p) *
-          (coordinateVector i q - coordinateVector j q))) =
+      ((ε + B i j / 4) * ((Pi.single i (1 : ℝ) : ι → ℝ) p + (Pi.single j (1 : ℝ) : ι → ℝ) p) *
+          ((Pi.single i (1 : ℝ) : ι → ℝ) q + (Pi.single j (1 : ℝ) : ι → ℝ) q) +
+        (ε - B i j / 4) * ((Pi.single i (1 : ℝ) : ι → ℝ) p - (Pi.single j (1 : ℝ) : ι → ℝ) p) *
+          ((Pi.single i (1 : ℝ) : ι → ℝ) q - (Pi.single j (1 : ℝ) : ι → ℝ) q))) =
       4 * (Fintype.card ι : ℝ) * ε * (if p = q then 1 else 0) + B p q := by
   have hpair (i j : ι) :
-      ((ε + B i j / 4) * ((coordinateVector i : ι → ℝ) p + coordinateVector j p) *
-          (coordinateVector i q + coordinateVector j q) +
-        (ε - B i j / 4) * (coordinateVector i p - coordinateVector j p) *
-          (coordinateVector i q - coordinateVector j q)) =
-      2 * ε * (coordinateVector i p * coordinateVector i q) +
-        2 * ε * (coordinateVector j p * coordinateVector j q) +
-        B i j / 2 * (coordinateVector i p * coordinateVector j q) +
-        B i j / 2 * (coordinateVector j p * coordinateVector i q) := by
+      ((ε + B i j / 4) * ((Pi.single i (1 : ℝ) : ι → ℝ) p + (Pi.single j (1 : ℝ) : ι → ℝ) p) *
+          ((Pi.single i (1 : ℝ) : ι → ℝ) q + (Pi.single j (1 : ℝ) : ι → ℝ) q) +
+        (ε - B i j / 4) * ((Pi.single i (1 : ℝ) : ι → ℝ) p - (Pi.single j (1 : ℝ) : ι → ℝ) p) *
+          ((Pi.single i (1 : ℝ) : ι → ℝ) q - (Pi.single j (1 : ℝ) : ι → ℝ) q)) =
+      2 * ε * ((Pi.single i (1 : ℝ) : ι → ℝ) p * (Pi.single i (1 : ℝ) : ι → ℝ) q) +
+        2 * ε * ((Pi.single j (1 : ℝ) : ι → ℝ) p * (Pi.single j (1 : ℝ) : ι → ℝ) q) +
+        B i j / 2 * ((Pi.single i (1 : ℝ) : ι → ℝ) p * (Pi.single j (1 : ℝ) : ι → ℝ) q) +
+        B i j / 2 * ((Pi.single j (1 : ℝ) : ι → ℝ) p * (Pi.single i (1 : ℝ) : ι → ℝ) q) := by
     ring
   simp_rw [hpair]
   simp only [Finset.sum_add_distrib]
-  have hdiag : (∑ i : ι, (coordinateVector i : ι → ℝ) p * coordinateVector i q) =
+  have hdiag : (∑ i : ι, (Pi.single i (1 : ℝ) : ι → ℝ) p * (Pi.single i (1 : ℝ) : ι → ℝ) q) =
       if p = q then 1 else 0 := by
-    simp [coordinateVector, Pi.single_apply, mul_ite]
+    simp [Pi.single_apply, mul_ite]
   have hfirst : (∑ i : ι, ∑ j : ι,
-      2 * ε * ((coordinateVector i : ι → ℝ) p * coordinateVector i q)) =
+      2 * ε * ((Pi.single i (1 : ℝ) : ι → ℝ) p * (Pi.single i (1 : ℝ) : ι → ℝ) q)) =
       (Fintype.card ι : ℝ) * (2 * ε) * (if p = q then 1 else 0) := by
     simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
     rw [← Finset.mul_sum, ← Finset.mul_sum, hdiag]
     ring
   have hsecond : (∑ i : ι, ∑ j : ι,
-      2 * ε * ((coordinateVector j : ι → ℝ) p * coordinateVector j q)) =
+      2 * ε * ((Pi.single j (1 : ℝ) : ι → ℝ) p * (Pi.single j (1 : ℝ) : ι → ℝ) q)) =
       (Fintype.card ι : ℝ) * (2 * ε) * (if p = q then 1 else 0) := by
     simp only [← Finset.mul_sum, hdiag, Finset.sum_const, Finset.card_univ,
       nsmul_eq_mul]
     ring
   have hthird : (∑ i : ι, ∑ j : ι,
-      B i j / 2 * ((coordinateVector i : ι → ℝ) p * coordinateVector j q)) = B p q / 2 := by
-    simp [coordinateVector, Pi.single_apply, mul_ite]
+      B i j / 2 * ((Pi.single i (1 : ℝ) : ι → ℝ) p * (Pi.single j (1 : ℝ) : ι → ℝ) q)) = B p q / 2 := by
+    simp [Pi.single_apply, mul_ite]
   have hfourth : (∑ i : ι, ∑ j : ι,
-      B i j / 2 * ((coordinateVector j : ι → ℝ) p * coordinateVector i q)) = B q p / 2 := by
-    simp [coordinateVector, Pi.single_apply, mul_ite]
+      B i j / 2 * ((Pi.single j (1 : ℝ) : ι → ℝ) p * (Pi.single i (1 : ℝ) : ι → ℝ) q)) = B q p / 2 := by
+    simp [Pi.single_apply, mul_ite]
   rw [hfirst, hsecond, hthird, hfourth, hB.apply p q]
   ring
 
@@ -76,9 +73,9 @@ private theorem exists_positive_rank_one_near_one
   let ε : ℝ := (8 * ((Fintype.card ι : ℝ) + 1))⁻¹
   let d : ℝ := 1 - 4 * (Fintype.card ι : ℝ) * ε
   let v : ι ⊕ ((ι × ι) ⊕ (ι × ι)) → ι → ℝ :=
-    Sum.elim (fun i ↦ coordinateVector i)
-      (Sum.elim (fun ij ↦ coordinateVector ij.1 + coordinateVector ij.2)
-        (fun ij ↦ coordinateVector ij.1 - coordinateVector ij.2))
+    Sum.elim (fun i ↦ (Pi.single i (1 : ℝ) : ι → ℝ))
+      (Sum.elim (fun ij ↦ (Pi.single ij.1 (1 : ℝ) : ι → ℝ) + (Pi.single ij.2 (1 : ℝ) : ι → ℝ))
+        (fun ij ↦ (Pi.single ij.1 (1 : ℝ) : ι → ℝ) - (Pi.single ij.2 (1 : ℝ) : ι → ℝ)))
   let a : ι ⊕ ((ι × ι) ⊕ (ι × ι)) → Matrix ι ι ℝ → ℝ :=
     Sum.elim (fun _ _ ↦ d)
       (Sum.elim (fun ij A ↦ ε + (A - 1) ij.1 ij.2 / 4)
@@ -113,9 +110,9 @@ private theorem exists_positive_rank_one_near_one
   · intro A hA p q
     have hB : (A - 1).IsSymm := hA.sub Matrix.isSymm_one
     have hsum := sum_rank_one_pairs (A - 1) hB ε p q
-    have hdiag : (∑ i : ι, d * (coordinateVector i : ι → ℝ) p * coordinateVector i q) =
+    have hdiag : (∑ i : ι, d * (Pi.single i (1 : ℝ) : ι → ℝ) p * (Pi.single i (1 : ℝ) : ι → ℝ) q) =
         d * (if p = q then 1 else 0) := by
-      simp [coordinateVector, Pi.single_apply, mul_ite]
+      simp [Pi.single_apply, mul_ite]
     simp only [Fintype.sum_sum_type, Fintype.sum_prod_type, a, v, Sum.elim_inl,
       Sum.elim_inr, Pi.add_apply, Pi.sub_apply]
     simp only [Finset.sum_add_distrib] at hsum
