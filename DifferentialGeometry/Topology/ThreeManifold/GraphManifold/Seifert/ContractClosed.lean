@@ -30,15 +30,6 @@ def SeamAdjacent (a b : Fin T.components.count) : Prop :=
 def SeamConnected : Prop :=
   S.Nonempty ∧ ∀ a ∈ S, ∀ b ∈ S, Relation.ReflTransGen (T.SeamAdjacent S) a b
 
-private theorem piece_subset_closure_pieceInterior (i : Fin T.components.count) :
-    (T.components.piece i : Set T.cutCarrier.Carrier) ⊆
-      closure (T.cutCarrier.pieceInterior (T.components.piece i) :
-        Set T.cutCarrier.Carrier) := by
-  have h := Manifold.dense_manifold_interior (I := T.cutCarrier.model)
-    (M := T.cutCarrier.Carrier)
-  have hd := h.open_subset_closure_inter (T.components.piece i).isOpen
-  exact hd
-
 private theorem isConnected_pieceImage_diff_crossing (i : Fin T.components.count) (hi : i ∈ S) :
     IsConnected (T.cutMap '' (T.components.piece i : Set T.cutCarrier.Carrier) \
       T.crossingSurface S) := by
@@ -51,7 +42,7 @@ private theorem isConnected_pieceImage_diff_crossing (i : Fin T.components.count
     exact ⟨Set.image_mono (fun x hx => hx.1) hy,
       (T.cutMap_pieceInterior_subset_region S hi hy).2⟩
   · exact Set.Subset.trans Set.sdiff_subset
-      ((Set.image_mono (T.piece_subset_closure_pieceInterior i)).trans
+      ((Set.image_mono (by have h := Manifold.dense_manifold_interior (I := T.cutCarrier.model) (M := T.cutCarrier.Carrier); exact h.open_subset_closure_inter (T.components.piece i).isOpen)).trans
         (image_closure_subset_closure_image hc))
 
 private theorem seamTorus_not_mem_crossing_of_internal {k : Fin T.pairing.count}
