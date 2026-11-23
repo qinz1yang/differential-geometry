@@ -17,12 +17,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem hasLinkedCanonicalWindow_iff_linkedCanonicalWindow {P Q : OrientedThreeStage.{u}} {a s : ℝ}
-    {E : MetricCutCapEvent P Q a s} {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
-    {b : E.RetainedBoundaryIndex} {S : E.PresentedStaticCap fixed D m ε b} :
-    S.hasLinkedCanonicalWindow ↔ linkedCanonicalWindow S :=
-  Iff.rfl
-
 theorem linkedWindowsSupply_of_hlink {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
     (records : ∀ n (i : Fin (F.tower.history n).eventCount),
