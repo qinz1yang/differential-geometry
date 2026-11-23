@@ -15374,6 +15374,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Act
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.WeightedCollarActionPort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.WeightedCostAttainment
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.CollarCompetitors
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.CostSemicontinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.ClosedStart
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.EventBase
