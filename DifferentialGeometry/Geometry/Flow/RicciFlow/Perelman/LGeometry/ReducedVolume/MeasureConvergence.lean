@@ -1,10 +1,13 @@
 module
 
 public import Mathlib.Topology.ContinuousMap.CompactlySupported
+public import Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence
 public import DifferentialGeometry.Analysis.Integration.Measure.Chart.PartitionOfUnity.Integral
 public import DifferentialGeometry.Analysis.Integration.Measure.IntegralConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Measure
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.SourceIntegralConvergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.IntegralConvergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Convergence
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Order.Group.Unbundled.Basic
 import all Mathlib.Algebra.Order.Monoid.Defs
@@ -24,6 +27,680 @@ import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Order.Real
 
 @[expose] public section
+
+noncomputable section
+
+open Filter MeasureTheory Set
+open scoped ContDiff Manifold Topology
+
+namespace DifferentialGeometry.CheegerGromovCompactness
+
+open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.RicciFlow.Perelman
+
+universe u uE uH
+
+variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
+  [FiniteDimensional Real E]
+variable {H : Type uH} [TopologicalSpace H]
+variable {I : ModelWithCorners Real E H}
+
+private local instance : MeasurableSpace E := borel E
+private local instance : BorelSpace E := ⟨rfl⟩
+
+theorem FlowMetricConvergenceData.tendsto_lintegral_mul_chartDensity_mul_redDensity
+    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
+    {L : PointedFlowData.{u, uE, uH} (I := I) X.D}
+    {subseq : Nat → Nat}
+    (Phi : PointedCGHMaps (I := I) X (L.atTime 0) subseq)
+    (R : let : TopologicalSpace (L.atTime 0).M := (L.atTime 0).topology
+      let : ChartedSpace H (L.atTime 0).M := (L.atTime 0).charted
+      let : IsManifold I ∞ (L.atTime 0).M := (L.atTime 0).smooth
+      SmoothRiemannianMetric I (L.atTime 0).M)
+    (bf : BumpFamily (I := I) Phi) (hSrc : SourceIsSigmaCompact Phi) (hTgt : TargetIsSigmaCompact Phi)
+    (beta psi : Real) (co : FlowMetricConvergenceData (I := I) Phi R bf hSrc hTgt beta psi)
+    (T tau : Real) (x alpha : L.M) {B : Set E}
+    (hTime : T - tau ∈ Icc beta psi)
+    (hBChart : let : TopologicalSpace L.M := L.topology
+      let : ChartedSpace H L.M := L.charted
+      B ⊆ (extChartAt I alpha).target)
+    (hBc : IsCompact B)
+    (w : E → ENNReal)
+    (hw : AEMeasurable w ((modelHaar (E := E)).restrict B))
+    (hwInt : ∫⁻ z in B, w z ∂(modelHaar (E := E)) < ⊤)
+    (hRedMeas : let : TopologicalSpace L.M := L.topology
+      let : ChartedSpace H L.M := L.charted
+      let : IsManifold I ∞ L.M := L.smooth
+      ∀ᶠ k in atTop, AEMeasurable
+        (fun z : E ↦
+          let : TopologicalSpace (X.term (subseq (co.φ k))).M := (X.term (subseq (co.φ k))).topology
+          let : ChartedSpace H (X.term (subseq (co.φ k))).M :=
+            (X.term (subseq (co.φ k))).charted
+          let : IsManifold I ∞ (X.term (subseq (co.φ k))).M :=
+            (X.term (subseq (co.φ k))).smooth
+          ENNReal.ofReal (redDensity (X.term (subseq (co.φ k))).S T
+            (Phi.map (co.φ k) x)
+            (Phi.map (co.φ k) ((extChartAt I alpha).symm z)) tau))
+        ((modelHaar (E := E)).restrict B))
+    (hRedLim : let : TopologicalSpace L.M := L.topology
+      let : ChartedSpace H L.M := L.charted
+      let : IsManifold I ∞ L.M := L.smooth
+      ∀ᵐ z ∂((modelHaar (E := E)).restrict B), Tendsto
+        (fun k ↦
+          let : TopologicalSpace (X.term (subseq (co.φ k))).M := (X.term (subseq (co.φ k))).topology
+          let : ChartedSpace H (X.term (subseq (co.φ k))).M :=
+            (X.term (subseq (co.φ k))).charted
+          let : IsManifold I ∞ (X.term (subseq (co.φ k))).M :=
+            (X.term (subseq (co.φ k))).smooth
+          redDensity (X.term (subseq (co.φ k))).S T
+            (Phi.map (co.φ k) x)
+            (Phi.map (co.φ k) ((extChartAt I alpha).symm z)) tau)
+        atTop (nhds (redDensity L.S T x ((extChartAt I alpha).symm z) tau)))
+    (Cred : NNReal)
+    (hRedBd : let : TopologicalSpace L.M := L.topology
+      let : ChartedSpace H L.M := L.charted
+      ∀ᶠ k in atTop, ∀ᵐ z ∂((modelHaar (E := E)).restrict B),
+        let : TopologicalSpace (X.term (subseq (co.φ k))).M := (X.term (subseq (co.φ k))).topology
+        let : ChartedSpace H (X.term (subseq (co.φ k))).M :=
+          (X.term (subseq (co.φ k))).charted
+        let : IsManifold I ∞ (X.term (subseq (co.φ k))).M :=
+          (X.term (subseq (co.φ k))).smooth
+        ENNReal.ofReal (redDensity (X.term (subseq (co.φ k))).S T
+          (Phi.map (co.φ k) x)
+          (Phi.map (co.φ k) ((extChartAt I alpha).symm z)) tau) ≤
+            (Cred : ENNReal)) :
+    let : TopologicalSpace (L.atTime 0).M := (L.atTime 0).topology
+    let : ChartedSpace H (L.atTime 0).M := (L.atTime 0).charted
+    let : IsManifold I ∞ (L.atTime 0).M := (L.atTime 0).smooth
+    let : TopologicalSpace L.M := L.topology
+    let : ChartedSpace H L.M := L.charted
+    let : IsManifold I ∞ L.M := L.smooth
+    Tendsto
+      (fun k ↦ ∫⁻ z in B,
+        w z * (ENNReal.ofReal (chartDensity (I := I)
+          (gSeqExt (I := I) Phi R bf hSrc hTgt (co.φ k) (T - tau)) alpha
+          ((extChartAt I alpha).symm z)) *
+        (let : TopologicalSpace (X.term (subseq (co.φ k))).M := (X.term (subseq (co.φ k))).topology
+         let : ChartedSpace H (X.term (subseq (co.φ k))).M :=
+            (X.term (subseq (co.φ k))).charted
+         let : IsManifold I ∞ (X.term (subseq (co.φ k))).M :=
+            (X.term (subseq (co.φ k))).smooth
+         ENNReal.ofReal (redDensity (X.term (subseq (co.φ k))).S T
+           (Phi.map (co.φ k) x)
+           (Phi.map (co.φ k) ((extChartAt I alpha).symm z)) tau)))
+        ∂(modelHaar (E := E)))
+      atTop
+      (nhds (∫⁻ z in B,
+        w z * (ENNReal.ofReal (chartDensity (I := I) (co.gInf (T - tau)) alpha
+          ((extChartAt I alpha).symm z)) *
+        ENNReal.ofReal (redDensity L.S T x ((extChartAt I alpha).symm z) tau))
+        ∂(modelHaar (E := E)))) := by
+  let : TopologicalSpace L.M := L.topology
+  let : ChartedSpace H L.M := L.charted
+  let : IsManifold I ∞ L.M := L.smooth
+  exact co.tendsto_lintegral_mul_chartDensity_mul_density Phi R bf hSrc hTgt
+    beta psi (T - tau) alpha
+    (fun k =>
+      let : TopologicalSpace (X.term (subseq (co.φ k))).M :=
+        (X.term (subseq (co.φ k))).topology
+      let : ChartedSpace H (X.term (subseq (co.φ k))).M :=
+        (X.term (subseq (co.φ k))).charted
+      let : IsManifold I ∞ (X.term (subseq (co.φ k))).M :=
+        (X.term (subseq (co.φ k))).smooth
+      fun y => redDensity (X.term (subseq (co.φ k))).S T (Phi.map (co.φ k) x) y tau)
+    (fun y => redDensity L.S T x y tau)
+    hTime hBChart hBc w hw hwInt hRedMeas hRedLim Cred hRedBd
+
+theorem FlowMetricConvergenceData.tendsto_lintegral_chartDensity_mul_redDensity
+    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
+    {L : PointedFlowData.{u, uE, uH} (I := I) X.D}
+    {subseq : Nat → Nat}
+    (Phi : PointedCGHMaps (I := I) X (L.atTime 0) subseq)
+    (R : let : TopologicalSpace (L.atTime 0).M := (L.atTime 0).topology
+      let : ChartedSpace H (L.atTime 0).M := (L.atTime 0).charted
+      let : IsManifold I ∞ (L.atTime 0).M := (L.atTime 0).smooth
+      SmoothRiemannianMetric I (L.atTime 0).M)
+    (bf : BumpFamily (I := I) Phi) (hSrc : SourceIsSigmaCompact Phi) (hTgt : TargetIsSigmaCompact Phi)
+    (beta psi : Real) (co : FlowMetricConvergenceData (I := I) Phi R bf hSrc hTgt beta psi)
+    (T tau : Real) (x alpha : L.M) {B : Set E}
+    (hTime : T - tau ∈ Icc beta psi)
+    (hBChart : let : TopologicalSpace L.M := L.topology
+      let : ChartedSpace H L.M := L.charted
+      B ⊆ (extChartAt I alpha).target)
+    (hBc : IsCompact B)
+    (hRedMeas : let : TopologicalSpace L.M := L.topology
+      let : ChartedSpace H L.M := L.charted
+      let : IsManifold I ∞ L.M := L.smooth
+      ∀ᶠ k in atTop, AEMeasurable
+        (fun z : E ↦
+          let : TopologicalSpace (X.term (subseq (co.φ k))).M := (X.term (subseq (co.φ k))).topology
+          let : ChartedSpace H (X.term (subseq (co.φ k))).M :=
+            (X.term (subseq (co.φ k))).charted
+          let : IsManifold I ∞ (X.term (subseq (co.φ k))).M :=
+            (X.term (subseq (co.φ k))).smooth
+          ENNReal.ofReal (redDensity (X.term (subseq (co.φ k))).S T
+            (Phi.map (co.φ k) x)
+            (Phi.map (co.φ k) ((extChartAt I alpha).symm z)) tau))
+        ((modelHaar (E := E)).restrict B))
+    (hRedLim : let : TopologicalSpace L.M := L.topology
+      let : ChartedSpace H L.M := L.charted
+      let : IsManifold I ∞ L.M := L.smooth
+      ∀ᵐ z ∂((modelHaar (E := E)).restrict B), Tendsto
+        (fun k ↦
+          let : TopologicalSpace (X.term (subseq (co.φ k))).M := (X.term (subseq (co.φ k))).topology
+          let : ChartedSpace H (X.term (subseq (co.φ k))).M :=
+            (X.term (subseq (co.φ k))).charted
+          let : IsManifold I ∞ (X.term (subseq (co.φ k))).M :=
+            (X.term (subseq (co.φ k))).smooth
+          redDensity (X.term (subseq (co.φ k))).S T
+            (Phi.map (co.φ k) x)
+            (Phi.map (co.φ k) ((extChartAt I alpha).symm z)) tau)
+        atTop (nhds (redDensity L.S T x ((extChartAt I alpha).symm z) tau)))
+    (Cred : NNReal)
+    (hRedBd : let : TopologicalSpace L.M := L.topology
+      let : ChartedSpace H L.M := L.charted
+      ∀ᶠ k in atTop, ∀ᵐ z ∂((modelHaar (E := E)).restrict B),
+        let : TopologicalSpace (X.term (subseq (co.φ k))).M := (X.term (subseq (co.φ k))).topology
+        let : ChartedSpace H (X.term (subseq (co.φ k))).M :=
+          (X.term (subseq (co.φ k))).charted
+        let : IsManifold I ∞ (X.term (subseq (co.φ k))).M :=
+          (X.term (subseq (co.φ k))).smooth
+        ENNReal.ofReal (redDensity (X.term (subseq (co.φ k))).S T
+          (Phi.map (co.φ k) x)
+          (Phi.map (co.φ k) ((extChartAt I alpha).symm z)) tau) ≤
+            (Cred : ENNReal)) :
+    let : TopologicalSpace (L.atTime 0).M := (L.atTime 0).topology
+    let : ChartedSpace H (L.atTime 0).M := (L.atTime 0).charted
+    let : IsManifold I ∞ (L.atTime 0).M := (L.atTime 0).smooth
+    let : TopologicalSpace L.M := L.topology
+    let : ChartedSpace H L.M := L.charted
+    let : IsManifold I ∞ L.M := L.smooth
+    Tendsto
+      (fun k ↦ ∫⁻ z in B,
+        ENNReal.ofReal (chartDensity (I := I)
+          (gSeqExt (I := I) Phi R bf hSrc hTgt (co.φ k) (T - tau)) alpha
+          ((extChartAt I alpha).symm z)) *
+        (let : TopologicalSpace (X.term (subseq (co.φ k))).M := (X.term (subseq (co.φ k))).topology
+         let : ChartedSpace H (X.term (subseq (co.φ k))).M :=
+            (X.term (subseq (co.φ k))).charted
+         let : IsManifold I ∞ (X.term (subseq (co.φ k))).M :=
+            (X.term (subseq (co.φ k))).smooth
+         ENNReal.ofReal (redDensity (X.term (subseq (co.φ k))).S T
+           (Phi.map (co.φ k) x)
+           (Phi.map (co.φ k) ((extChartAt I alpha).symm z)) tau))
+        ∂(modelHaar (E := E)))
+      atTop
+      (nhds (∫⁻ z in B,
+        ENNReal.ofReal (chartDensity (I := I) (co.gInf (T - tau)) alpha
+          ((extChartAt I alpha).symm z)) *
+        ENNReal.ofReal (redDensity L.S T x ((extChartAt I alpha).symm z) tau)
+        ∂(modelHaar (E := E)))) := by
+  have h := FlowMetricConvergenceData.tendsto_lintegral_mul_chartDensity_mul_redDensity Phi R bf hSrc hTgt beta psi co
+    T tau x alpha hTime hBChart hBc (fun _ => 1) aemeasurable_const
+    (by simpa only [lintegral_const, Measure.restrict_apply_univ, one_mul] using hBc.measure_lt_top)
+    hRedMeas hRedLim Cred hRedBd
+  simpa only [one_mul] using h
+
+end DifferentialGeometry.CheegerGromovCompactness
+
+noncomputable section
+
+namespace DifferentialGeometry.CheegerGromovCompactness
+
+open _root_.Bundle Filter Function MeasureTheory Set
+open scoped ContDiff _root_.Manifold _root_.Topology Interval
+
+open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Perelman
+
+universe u uE uH
+
+variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
+  [FiniteDimensional Real E]
+variable {H : Type uH} [TopologicalSpace H]
+variable {I : ModelWithCorners Real E H} [I.Boundaryless]
+
+theorem FlowMetricConvergenceData.tendsto_redDensity_of_timeH1
+    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
+    {L : PointedFlowData.{u, uE, uH} (I := I) X.D}
+    {subseq : Nat → Nat}
+    (Phi : PointedCGHMaps (I := I) X (L.atTime 0) subseq)
+    (R : let : TopologicalSpace (L.atTime 0).M := (L.atTime 0).topology
+      let : ChartedSpace H (L.atTime 0).M := (L.atTime 0).charted
+      let : IsManifold I ∞ (L.atTime 0).M := (L.atTime 0).smooth
+      SmoothRiemannianMetric I (L.atTime 0).M)
+    (bf : BumpFamily (I := I) Phi) (hSrc : SourceIsSigmaCompact Phi) (hTgt : TargetIsSigmaCompact Phi)
+    (beta psi cLow : Real) (hcLow : 0 < cLow)
+    (hBound : let : TopologicalSpace (L.atTime 0).M := (L.atTime 0).topology
+        let : ChartedSpace H (L.atTime 0).M := (L.atTime 0).charted
+        let : IsManifold I ∞ (L.atTime 0).M := (L.atTime 0).smooth
+      ∀ (k : Nat) (t : Real), t ∈ Icc beta psi →
+        ∀ (z : SourceDomain (I := I) Phi k)
+          (v : let : TopologicalSpace (SourceDomain (I := I) Phi k) :=
+              sourceDomTop (I := I) Phi k
+            let : ChartedSpace H (SourceDomain (I := I) Phi k) :=
+              sourceDomCharted (I := I) Phi k
+            TangentSpace I z),
+          cLow * R.inner (z : (L.atTime 0).M) v v ≤
+            let : TopologicalSpace (SourceDomain (I := I) Phi k) :=
+              sourceDomTop (I := I) Phi k
+            let : ChartedSpace H (SourceDomain (I := I) Phi k) :=
+              sourceDomCharted (I := I) Phi k
+            let : IsManifold I ∞ (SourceDomain (I := I) Phi k) :=
+              sourceDomSmooth (I := I) Phi k
+            (sourceMetric (I := I) Phi hSrc hTgt k t).inner z v v)
+    (hCovTail : let : TopologicalSpace (L.atTime 0).M := (L.atTime 0).topology
+        let : ChartedSpace H (L.atTime 0).M := (L.atTime 0).charted
+        let : T2Space (L.atTime 0).M := (L.atTime 0).t2
+        let : IsManifold I ∞ (L.atTime 0).M := (L.atTime 0).smooth
+        let : SigmaCompactSpace (L.atTime 0).M := (L.atTime 0).sigmaCompact
+      ∀ q : Nat, q ≤ 2 → ∃ C : Real, ∀ (k : Nat) (t : Real), t ∈ Icc beta psi →
+        ∀ z : (L.atTime 0).M, z ∈ bf.grow k →
+          metricCovDerivNorm (I := I) q
+            (gSeqExt (I := I) Phi R bf hSrc hTgt k t) R z ≤ C)
+    (co : FlowMetricConvergenceData (I := I) Phi R bf hSrc hTgt beta psi)
+    (hReg : Icc beta psi ⊆ X.D.regular)
+    (hLMetric : let : TopologicalSpace L.M := L.topology
+        let : ChartedSpace H L.M := L.charted
+        let : T2Space L.M := L.t2
+        let : IsManifold I ∞ L.M := L.smooth
+        let : SigmaCompactSpace L.M := L.sigmaCompact
+      ∀ t ∈ Icc beta psi, L.S.family.metric t = co.gInf t)
+    (hLimPreconnected : let : TopologicalSpace L.M := L.topology
+      PreconnectedSpace L.M)
+    (T K0 tau : Real) (htau : 0 ≤ tau)
+    (x y : L.M)
+    (hTermPreconnected : ∀ k,
+      let : TopologicalSpace (X.term (subseq (co.φ k))).M :=
+        (X.term (subseq (co.φ k))).topology
+      PreconnectedSpace (X.term (subseq (co.φ k))).M)
+    (hScalar : ∀ᶠ k in atTop,
+      let : TopologicalSpace (X.term (subseq (co.φ k))).M :=
+        (X.term (subseq (co.φ k))).topology
+      let : ChartedSpace H (X.term (subseq (co.φ k))).M :=
+        (X.term (subseq (co.φ k))).charted
+      let : T2Space (X.term (subseq (co.φ k))).M :=
+        (X.term (subseq (co.φ k))).t2
+      let : IsManifold I ∞ (X.term (subseq (co.φ k))).M :=
+        (X.term (subseq (co.φ k))).smooth
+      let : SigmaCompactSpace (X.term (subseq (co.φ k))).M :=
+        (X.term (subseq (co.φ k))).sigmaCompact
+      ∀ t ∈ Icc (T - tau) T, ∀ z, -K0 ≤ (X.term (subseq (co.φ k))).S.scalar t z)
+    (hScalarLim : let : TopologicalSpace L.M := L.topology
+      let : ChartedSpace H L.M := L.charted
+      let : T2Space L.M := L.t2
+      let : IsManifold I ∞ L.M := L.smooth
+      let : SigmaCompactSpace L.M := L.sigmaCompact
+      ∀ t ∈ Icc (T - tau) T, ∀ z, -K0 ≤ L.S.scalar t z)
+    (delta : Real → L.M)
+    (hDeltaC1 : let : TopologicalSpace L.M := L.topology
+      let : ChartedSpace H L.M := L.charted
+      let : IsManifold I ∞ L.M := L.smooth
+      ContMDiff 𝓘(Real, Real) I 1 delta)
+    (hDeltaAtt : let : TopologicalSpace L.M := L.topology
+      let : ChartedSpace H L.M := L.charted
+      let : IsManifold I ∞ L.M := L.smooth
+      let : T2Space L.M := L.t2
+      let : LocallyCompactSpace L.M := Manifold.locallyCompact_of_finiteDimensional I
+      let : RegularSpace L.M := inferInstance
+      let : PreconnectedSpace L.M := hLimPreconnected
+      isLSegmentMinimizer L.S T Set.univ 0 tau x y delta)
+    (hDeltaMap : ∀ᶠ k in atTop,
+      let : TopologicalSpace (X.term (subseq (co.φ k))).M :=
+        (X.term (subseq (co.φ k))).topology
+      let : ChartedSpace H (X.term (subseq (co.φ k))).M :=
+        (X.term (subseq (co.φ k))).charted
+      let : T2Space (X.term (subseq (co.φ k))).M :=
+        (X.term (subseq (co.φ k))).t2
+      let : IsManifold I ∞ (X.term (subseq (co.φ k))).M :=
+        (X.term (subseq (co.φ k))).smooth
+      let : SigmaCompactSpace (X.term (subseq (co.φ k))).M :=
+        (X.term (subseq (co.φ k))).sigmaCompact
+      let : LocallyCompactSpace (X.term (subseq (co.φ k))).M :=
+        Manifold.locallyCompact_of_finiteDimensional I
+      let : RegularSpace (X.term (subseq (co.φ k))).M := inferInstance
+      let : PreconnectedSpace (X.term (subseq (co.φ k))).M := hTermPreconnected k
+      isFiniteActionLCurve (X.term (subseq (co.φ k))).S T Set.univ
+        0 tau (fun r ↦ Phi.map (co.φ k) (delta r)))
+    (alpha : Nat → Real → L.M) (alphaLim : Real → L.M)
+    (hTermAtt : ∀ᶠ k in atTop,
+      let : TopologicalSpace (X.term (subseq (co.φ k))).M :=
+        (X.term (subseq (co.φ k))).topology
+      let : ChartedSpace H (X.term (subseq (co.φ k))).M :=
+        (X.term (subseq (co.φ k))).charted
+      let : T2Space (X.term (subseq (co.φ k))).M :=
+        (X.term (subseq (co.φ k))).t2
+      let : IsManifold I ∞ (X.term (subseq (co.φ k))).M :=
+        (X.term (subseq (co.φ k))).smooth
+      let : SigmaCompactSpace (X.term (subseq (co.φ k))).M :=
+        (X.term (subseq (co.φ k))).sigmaCompact
+      let : LocallyCompactSpace (X.term (subseq (co.φ k))).M :=
+        Manifold.locallyCompact_of_finiteDimensional I
+      let : RegularSpace (X.term (subseq (co.φ k))).M := inferInstance
+      let : PreconnectedSpace (X.term (subseq (co.φ k))).M := hTermPreconnected k
+      isLSegmentMinimizer (X.term (subseq (co.φ k))).S T Set.univ
+        0 tau (Phi.map (co.φ k) x) (Phi.map (co.φ k) y)
+        (squareRootReparametrization (fun s ↦ Phi.map (co.φ k) (alpha k s))))
+    (hLimSeg : let : TopologicalSpace L.M := L.topology
+      let : ChartedSpace H L.M := L.charted
+      let : IsManifold I ∞ L.M := L.smooth
+      let : T2Space L.M := L.t2
+      let : LocallyCompactSpace L.M := Manifold.locallyCompact_of_finiteDimensional I
+      let : RegularSpace L.M := inferInstance
+      let : PreconnectedSpace L.M := hLimPreconnected
+      isFiniteActionLCurve L.S T Set.univ 0 tau (squareRootReparametrization alphaLim))
+    (hLimA : squareRootReparametrization alphaLim 0 = x)
+    (hLimB : squareRootReparametrization alphaLim tau = y)
+    (u : Nat → timeH1 E (Real.sqrt tau)) (uLim : timeH1 E (Real.sqrt tau))
+    (z0 : L.M)
+    (hChart : let : TopologicalSpace L.M := L.topology
+      let : ChartedSpace H L.M := L.charted
+      ∀ n, MapsTo (alpha n) (Icc (0 : Real) (Real.sqrt tau)) (chartAt H z0).source)
+    (hRep : let : TopologicalSpace L.M := L.topology
+      let : ChartedSpace H L.M := L.charted
+      let : IsManifold I ∞ L.M := L.smooth
+      ∀ n, EqOn (u n).toFun
+        (fun r ↦ extChartAt I z0 (alpha n r)) (Icc (0 : Real) (Real.sqrt tau)))
+    (hLimChart : let : TopologicalSpace L.M := L.topology
+      let : ChartedSpace H L.M := L.charted
+      MapsTo alphaLim (Icc (0 : Real) (Real.sqrt tau)) (chartAt H z0).source)
+    (hLimRep : let : TopologicalSpace L.M := L.topology
+      let : ChartedSpace H L.M := L.charted
+      let : IsManifold I ∞ L.M := L.smooth
+      EqOn uLim.toFun
+        (fun r ↦ extChartAt I z0 (alphaLim r)) (Icc (0 : Real) (Real.sqrt tau)))
+    (Kc : Set E) (hKc : IsCompact Kc)
+    (hKChart : let : TopologicalSpace L.M := L.topology
+      let : ChartedSpace H L.M := L.charted
+      let : IsManifold I ∞ L.M := L.smooth
+      Kc ⊆ (extChartAt I z0).target)
+    (huK : ∀ n (r : Icc (0 : Real) (Real.sqrt tau)), (u n).toFun r.1 ∈ Kc)
+    (hu : TendstoUniformly
+      (fun n (r : Icc (0 : Real) (Real.sqrt tau)) ↦ (u n).toFun r.1)
+      (fun r ↦ uLim.toFun r.1) atTop)
+    (hdu : ∀ z : timeL2 E (Real.sqrt tau), Tendsto
+      (fun n ↦ inner Real (u n).deriv z) atTop
+      (nhds (inner Real uLim.deriv z)))
+    (hBackSq : MapsTo (fun s ↦ T - s ^ 2) (Icc (0 : Real) (Real.sqrt tau)) (Icc beta psi)) :
+    let : TopologicalSpace L.M := L.topology
+    let : ChartedSpace H L.M := L.charted
+    let : IsManifold I ∞ L.M := L.smooth
+    Tendsto (fun k ↦
+      let : TopologicalSpace (X.term (subseq (co.φ k))).M :=
+        (X.term (subseq (co.φ k))).topology
+      let : ChartedSpace H (X.term (subseq (co.φ k))).M :=
+        (X.term (subseq (co.φ k))).charted
+      let : IsManifold I ∞ (X.term (subseq (co.φ k))).M :=
+        (X.term (subseq (co.φ k))).smooth
+      redDensity (X.term (subseq (co.φ k))).S T
+        (Phi.map (co.φ k) x) (Phi.map (co.φ k) y) tau)
+      atTop (nhds (redDensity L.S T x y tau)) := by
+  have hCost := FlowMetricConvergenceData.tendsto_lCost_of_timeH1
+    Phi R bf hSrc hTgt beta psi cLow hcLow hBound hCovTail co hReg hLMetric
+    hLimPreconnected T K0 tau htau x y hTermPreconnected hScalar hScalarLim
+    delta hDeltaC1 hDeltaAtt hDeltaMap alpha alphaLim hTermAtt hLimSeg hLimA hLimB
+    u uLim z0 hChart hRep hLimChart hLimRep Kc hKc hKChart huK hu hdu hBackSq
+  have hRed := hCost.div_const (2 * Real.sqrt tau)
+  have hExp := ((hRed.neg.sub_const
+      (((Module.finrank Real E : Real) / 2) * Real.log tau)).sub_const
+      (((Module.finrank Real E : Real) / 2) * Real.log (4 * Real.pi)))
+  simpa only [Function.comp_def, redDensity, redLength] using
+    Real.continuous_exp.continuousAt.tendsto.comp hExp
+
+end DifferentialGeometry.CheegerGromovCompactness
+
+noncomputable section
+
+open Set Filter MeasureTheory
+open scoped Manifold ContDiff Topology
+
+namespace DifferentialGeometry.CheegerGromovCompactness
+
+open Integral.Measure DifferentialGeometry.RicciFlow.Perelman
+
+universe u uE uH
+
+section Chart
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [T2Space M] [SigmaCompactSpace M]
+
+private local instance : MeasurableSpace E := borel E
+private local instance : BorelSpace E := ⟨rfl⟩
+
+private theorem chart_weighted_integral (g : SmoothRiemannianMetric I M) (alpha : M)
+    (F : M → ENNReal) (w : E → ENNReal) {B : Set E}
+    (hB : MeasurableSet B) (hBt : B ⊆ (extChartAt I alpha).target) :
+    ∫⁻ y in (extChartAt I alpha).symm '' B,
+      w (extChartAt I alpha y) * F y ∂riemannianVolumeMeasure (I := I) (M := M) g =
+      ∫⁻ z in B, w z * (ENNReal.ofReal (chartDensity g alpha
+        ((extChartAt I alpha).symm z)) * F ((extChartAt I alpha).symm z))
+        ∂(modelHaar (E := E)) := by
+  have h := riemVol_param_lint g (PartialDiffeomorph.extChartAt I 1 alpha).symm
+    (fun y => w (extChartAt I alpha y) * F y) hB hBt
+  refine h.trans (setLIntegral_congr_fun hB fun z hz => ?_)
+  change ENNReal.ofReal (paramDensity g (PartialDiffeomorph.extChartAt I 1 alpha).symm z) *
+    (w (extChartAt I alpha ((extChartAt I alpha).symm z)) *
+      F ((extChartAt I alpha).symm z)) = _
+  rw [paramDensity_extChartAt_symm g alpha (hBt hz), (extChartAt I alpha).right_inv (hBt hz)]
+  ac_rfl
+
+end Chart
+
+variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+variable {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+
+private local instance : MeasurableSpace E := borel E
+private local instance : BorelSpace E := ⟨rfl⟩
+
+theorem FlowMetricConvergenceData.tendsto_lintegral_mul_redDensity_chartParametrization
+    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
+    {L : PointedFlowData.{u, uE, uH} (I := I) X.D}
+    {subseq : Nat → Nat}
+    (Phi : PointedCGHMaps (I := I) X (L.atTime 0) subseq)
+    (R : let : TopologicalSpace (L.atTime 0).M := (L.atTime 0).topology
+      let : ChartedSpace H (L.atTime 0).M := (L.atTime 0).charted
+      let : IsManifold I ∞ (L.atTime 0).M := (L.atTime 0).smooth
+      SmoothRiemannianMetric I (L.atTime 0).M)
+    (bf : BumpFamily (I := I) Phi) (hSrc : SourceIsSigmaCompact Phi) (hTgt : TargetIsSigmaCompact Phi)
+    (beta psi : Real) (co : FlowMetricConvergenceData (I := I) Phi R bf hSrc hTgt beta psi)
+    (T tau : Real) (x alpha : L.M) {B : Set E}
+    (hTime : T - tau ∈ Icc beta psi)
+    (hBChart : let : TopologicalSpace L.M := L.topology
+      let : ChartedSpace H L.M := L.charted
+      B ⊆ (extChartAt I alpha).target)
+    (hBc : IsCompact B)
+    (w : E → ENNReal)
+    (hw : AEMeasurable w ((modelHaar (E := E)).restrict B))
+    (hwInt : ∫⁻ z in B, w z ∂(modelHaar (E := E)) < ⊤)
+    (hRedMeas : let : TopologicalSpace L.M := L.topology
+      let : ChartedSpace H L.M := L.charted
+      let : IsManifold I ∞ L.M := L.smooth
+      ∀ᶠ k in atTop, AEMeasurable
+        (fun z : E ↦
+          let : TopologicalSpace (X.term (subseq (co.φ k))).M := (X.term (subseq (co.φ k))).topology
+          let : ChartedSpace H (X.term (subseq (co.φ k))).M :=
+            (X.term (subseq (co.φ k))).charted
+          let : IsManifold I ∞ (X.term (subseq (co.φ k))).M :=
+            (X.term (subseq (co.φ k))).smooth
+          ENNReal.ofReal (redDensity (X.term (subseq (co.φ k))).S T
+            (Phi.map (co.φ k) x)
+            (Phi.map (co.φ k) ((extChartAt I alpha).symm z)) tau))
+        ((modelHaar (E := E)).restrict B))
+    (hRedLim : let : TopologicalSpace L.M := L.topology
+      let : ChartedSpace H L.M := L.charted
+      let : IsManifold I ∞ L.M := L.smooth
+      ∀ᵐ z ∂((modelHaar (E := E)).restrict B), Tendsto
+        (fun k ↦
+          let : TopologicalSpace (X.term (subseq (co.φ k))).M := (X.term (subseq (co.φ k))).topology
+          let : ChartedSpace H (X.term (subseq (co.φ k))).M :=
+            (X.term (subseq (co.φ k))).charted
+          let : IsManifold I ∞ (X.term (subseq (co.φ k))).M :=
+            (X.term (subseq (co.φ k))).smooth
+          redDensity (X.term (subseq (co.φ k))).S T
+            (Phi.map (co.φ k) x)
+            (Phi.map (co.φ k) ((extChartAt I alpha).symm z)) tau)
+        atTop (nhds (redDensity L.S T x ((extChartAt I alpha).symm z) tau)))
+    (Cred : NNReal)
+    (hRedBd : let : TopologicalSpace L.M := L.topology
+      let : ChartedSpace H L.M := L.charted
+      ∀ᶠ k in atTop, ∀ᵐ z ∂((modelHaar (E := E)).restrict B),
+        let : TopologicalSpace (X.term (subseq (co.φ k))).M := (X.term (subseq (co.φ k))).topology
+        let : ChartedSpace H (X.term (subseq (co.φ k))).M :=
+          (X.term (subseq (co.φ k))).charted
+        let : IsManifold I ∞ (X.term (subseq (co.φ k))).M :=
+          (X.term (subseq (co.φ k))).smooth
+        ENNReal.ofReal (redDensity (X.term (subseq (co.φ k))).S T
+          (Phi.map (co.φ k) x)
+          (Phi.map (co.φ k) ((extChartAt I alpha).symm z)) tau) ≤
+            (Cred : ENNReal)) :
+    let : TopologicalSpace (L.atTime 0).M := (L.atTime 0).topology
+    let : ChartedSpace H (L.atTime 0).M := (L.atTime 0).charted
+    let : IsManifold I ∞ (L.atTime 0).M := (L.atTime 0).smooth
+    let : TopologicalSpace L.M := L.topology
+    let : ChartedSpace H L.M := L.charted
+    let : IsManifold I ∞ L.M := L.smooth
+    let : T2Space L.M := L.t2
+    let : SigmaCompactSpace L.M := L.sigmaCompact
+    Tendsto
+      (fun k =>
+        let : TopologicalSpace (X.term (subseq (co.φ k))).M := (X.term (subseq (co.φ k))).topology
+        let : ChartedSpace H (X.term (subseq (co.φ k))).M := (X.term (subseq (co.φ k))).charted
+        let : IsManifold I ∞ (X.term (subseq (co.φ k))).M := (X.term (subseq (co.φ k))).smooth
+        let : T2Space (X.term (subseq (co.φ k))).M := (X.term (subseq (co.φ k))).t2
+        let : SigmaCompactSpace (X.term (subseq (co.φ k))).M := (X.term (subseq (co.φ k))).sigmaCompact
+        ∫⁻ y in (Phi.chartParametrization (co.φ k) alpha) '' B,
+          w ((Phi.chartParametrization (co.φ k) alpha).symm y) *
+            ENNReal.ofReal (redDensity (X.term (subseq (co.φ k))).S T (Phi.map (co.φ k) x) y tau)
+            ∂riemannianVolumeMeasure (I := I) (M := (X.term (subseq (co.φ k))).M)
+              ((X.term (subseq (co.φ k))).S.base.metric (T - tau)))
+      atTop (nhds (∫⁻ y in (extChartAt I alpha).symm '' B,
+        w (extChartAt I alpha y) * ENNReal.ofReal (redDensity L.S T x y tau)
+          ∂riemannianVolumeMeasure (I := I) (M := L.M) (co.gInf (T - tau)))) := by
+  let : TopologicalSpace L.M := L.topology
+  let : ChartedSpace H L.M := L.charted
+  let : IsManifold I ∞ L.M := L.smooth
+  exact co.tendsto_lintegral_mul_density_chartParametrization Phi R bf hSrc hTgt
+    beta psi (T - tau) alpha
+    (fun k =>
+      let : TopologicalSpace (X.term (subseq (co.φ k))).M :=
+        (X.term (subseq (co.φ k))).topology
+      let : ChartedSpace H (X.term (subseq (co.φ k))).M :=
+        (X.term (subseq (co.φ k))).charted
+      let : IsManifold I ∞ (X.term (subseq (co.φ k))).M :=
+        (X.term (subseq (co.φ k))).smooth
+      fun y => redDensity (X.term (subseq (co.φ k))).S T (Phi.map (co.φ k) x) y tau)
+    (fun y => redDensity L.S T x y tau)
+    hTime hBChart hBc w hw hwInt hRedMeas hRedLim Cred hRedBd
+
+theorem FlowMetricConvergenceData.lintegral_mul_redDensity_lt_top
+    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
+    {L : PointedFlowData.{u, uE, uH} (I := I) X.D}
+    {subseq : Nat → Nat}
+    (Phi : PointedCGHMaps (I := I) X (L.atTime 0) subseq)
+    (R : let : TopologicalSpace (L.atTime 0).M := (L.atTime 0).topology
+      let : ChartedSpace H (L.atTime 0).M := (L.atTime 0).charted
+      let : IsManifold I ∞ (L.atTime 0).M := (L.atTime 0).smooth
+      SmoothRiemannianMetric I (L.atTime 0).M)
+    (bf : BumpFamily (I := I) Phi) (hSrc : SourceIsSigmaCompact Phi) (hTgt : TargetIsSigmaCompact Phi)
+    (beta psi : Real) (co : FlowMetricConvergenceData (I := I) Phi R bf hSrc hTgt beta psi)
+    (T tau : Real) (x alpha : L.M) {B : Set E}
+    (hBChart : let : TopologicalSpace L.M := L.topology
+      let : ChartedSpace H L.M := L.charted
+      B ⊆ (extChartAt I alpha).target)
+    (hBc : IsCompact B)
+    (w : E → ENNReal)
+    (hwInt : ∫⁻ z in B, w z ∂(modelHaar (E := E)) < ⊤)
+    (hRedLim : let : TopologicalSpace L.M := L.topology
+      let : ChartedSpace H L.M := L.charted
+      let : IsManifold I ∞ L.M := L.smooth
+      ∀ᵐ z ∂((modelHaar (E := E)).restrict B), Tendsto
+        (fun k ↦
+          let : TopologicalSpace (X.term (subseq (co.φ k))).M := (X.term (subseq (co.φ k))).topology
+          let : ChartedSpace H (X.term (subseq (co.φ k))).M :=
+            (X.term (subseq (co.φ k))).charted
+          let : IsManifold I ∞ (X.term (subseq (co.φ k))).M :=
+            (X.term (subseq (co.φ k))).smooth
+          redDensity (X.term (subseq (co.φ k))).S T
+            (Phi.map (co.φ k) x)
+            (Phi.map (co.φ k) ((extChartAt I alpha).symm z)) tau)
+        atTop (nhds (redDensity L.S T x ((extChartAt I alpha).symm z) tau)))
+    (Cred : NNReal)
+    (hRedBd : let : TopologicalSpace L.M := L.topology
+      let : ChartedSpace H L.M := L.charted
+      ∀ᶠ k in atTop, ∀ᵐ z ∂((modelHaar (E := E)).restrict B),
+        let : TopologicalSpace (X.term (subseq (co.φ k))).M := (X.term (subseq (co.φ k))).topology
+        let : ChartedSpace H (X.term (subseq (co.φ k))).M :=
+          (X.term (subseq (co.φ k))).charted
+        let : IsManifold I ∞ (X.term (subseq (co.φ k))).M :=
+          (X.term (subseq (co.φ k))).smooth
+        ENNReal.ofReal (redDensity (X.term (subseq (co.φ k))).S T
+          (Phi.map (co.φ k) x)
+          (Phi.map (co.φ k) ((extChartAt I alpha).symm z)) tau) ≤
+            (Cred : ENNReal)) :
+    let : TopologicalSpace (L.atTime 0).M := (L.atTime 0).topology
+    let : ChartedSpace H (L.atTime 0).M := (L.atTime 0).charted
+    let : IsManifold I ∞ (L.atTime 0).M := (L.atTime 0).smooth
+    let : TopologicalSpace L.M := L.topology
+    let : ChartedSpace H L.M := L.charted
+    let : IsManifold I ∞ L.M := L.smooth
+    let : T2Space L.M := L.t2
+    let : SigmaCompactSpace L.M := L.sigmaCompact
+    (∫⁻ y in (extChartAt I alpha).symm '' B,
+      w (extChartAt I alpha y) * ENNReal.ofReal (redDensity L.S T x y tau)
+        ∂riemannianVolumeMeasure (I := I) (M := L.M) (co.gInf (T - tau))) < ⊤ := by
+  let : TopologicalSpace (L.atTime 0).M := (L.atTime 0).topology
+  let : ChartedSpace H (L.atTime 0).M := (L.atTime 0).charted
+  let : IsManifold I ∞ (L.atTime 0).M := (L.atTime 0).smooth
+  let : TopologicalSpace L.M := L.topology
+  let : ChartedSpace H L.M := L.charted
+  let : IsManifold I ∞ L.M := L.smooth
+  let : T2Space L.M := L.t2
+  let : SigmaCompactSpace L.M := L.sigmaCompact
+  let μ : Measure E := (modelHaar (E := E)).restrict B
+  let r : ℕ → E → ENNReal := fun k z =>
+    let : TopologicalSpace (X.term (subseq (co.φ k))).M := (X.term (subseq (co.φ k))).topology
+    let : ChartedSpace H (X.term (subseq (co.φ k))).M := (X.term (subseq (co.φ k))).charted
+    let : IsManifold I ∞ (X.term (subseq (co.φ k))).M := (X.term (subseq (co.φ k))).smooth
+    ENNReal.ofReal (redDensity (X.term (subseq (co.φ k))).S T (Phi.map (co.φ k) x)
+      (Phi.map (co.φ k) ((extChartAt I alpha).symm z)) tau)
+  let rInf : E → ENNReal := fun z =>
+    ENNReal.ofReal (redDensity L.S T x ((extChartAt I alpha).symm z) tau)
+  have hRBd : ∀ᶠ k in atTop, ∀ᵐ z ∂μ, r k z ≤ (Cred : ENNReal) := hRedBd
+  have hRLim : ∀ᵐ z ∂μ, Tendsto (fun k => r k z) atTop (nhds (rInf z)) := by
+    filter_upwards [hRedLim] with z hz
+    exact (ENNReal.continuous_ofReal.tendsto _).comp hz
+  have hRInf : ∀ᵐ z ∂μ, rInf z ≤ (Cred : ENNReal) := by
+    obtain ⟨N, hN⟩ := eventually_atTop.1 hRBd
+    have hAll : ∀ᵐ z ∂μ, ∀ n : ℕ, r (n + N) z ≤ (Cred : ENNReal) :=
+      ae_all_iff.2 fun n => hN (n + N) (Nat.le_add_left _ _)
+    filter_upwards [hAll, hRLim] with z hz hlim
+    exact le_of_tendsto' (hlim.comp (tendsto_add_atTop_nat N)) hz
+  let gLim : SmoothRiemannianMetric I L.M := co.gInf (T - tau)
+  let v : E → ℝ := fun z => chartDensity gLim alpha ((extChartAt I alpha).symm z)
+  have hv : ContinuousOn v B :=
+    (chartDensityOnE_contDiffOn gLim alpha).continuousOn.mono hBChart
+  obtain ⟨C, hC⟩ := hBc.bddAbove_image hv
+  have hvBd : ∀ z ∈ B, ENNReal.ofReal (v z) ≤ ENNReal.ofReal C :=
+    fun z hz => ENNReal.ofReal_le_ofReal (hC ⟨z, hz, rfl⟩)
+  have hIntBound : ∫⁻ z, w z * (ENNReal.ofReal (v z) * rInf z) ∂μ ≤
+      ∫⁻ z, (ENNReal.ofReal C * (Cred : ENNReal)) * w z ∂μ := by
+    apply lintegral_mono_ae
+    filter_upwards [ae_restrict_mem hBc.measurableSet, hRInf] with z hz hr
+    exact (mul_le_mul' (le_refl (w z)) (mul_le_mul' (hvBd z hz) hr)).trans_eq (mul_comm _ _)
+  have hFinite : ∫⁻ z, w z * (ENNReal.ofReal (v z) * rInf z) ∂μ < ⊤ := by
+    apply hIntBound.trans_lt
+    rw [lintegral_const_mul' _ _ (ENNReal.mul_ne_top ENNReal.ofReal_ne_top (by simp))]
+    exact (ENNReal.mul_ne_top (ENNReal.mul_ne_top ENNReal.ofReal_ne_top (by simp)) hwInt.ne).lt_top
+  have hArea := chart_weighted_integral gLim alpha
+    (fun y => ENNReal.ofReal (redDensity L.S T x y tau)) w hBc.measurableSet hBChart
+  exact hArea.trans_lt hFinite
+
+end DifferentialGeometry.CheegerGromovCompactness
 
 noncomputable section
 
