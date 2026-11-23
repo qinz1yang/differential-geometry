@@ -59,4 +59,13 @@ def GeometricStructure.pullback [I.Boundaryless] (G : GeometricStructure J N)
     rw [MeasureTheory.Measure.map_apply f.symm.continuous.measurable MeasurableSet.univ]
     exact G.hyperbolic_finite_volume hk
 
+theorem GeometricStructure.pullback_spec [I.Boundaryless] (G : GeometricStructure J N)
+    (f : M ≃ₘ⟮I, J⟯ N) :
+    (G.pullback f).model = G.model ∧
+      (G.pullback f).metric = Diffeomorph.pullbackMetricCross G.metric f ∧
+      RiemannianMetricComplete (G.pullback f).metric ∧
+      ((G.pullback f).model = .hyperbolic →
+        Integral.Measure.riemannianVolumeMeasure I M (G.pullback f).metric Set.univ < ⊤) :=
+  ⟨rfl, rfl, (G.pullback f).complete, (G.pullback f).hyperbolic_finite_volume⟩
+
 end DifferentialGeometry.Geometry

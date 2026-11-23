@@ -20824,7 +20824,6 @@ public import DifferentialGeometry.Geometry.Thurston.ElementaryModels
 public import DifferentialGeometry.Geometry.Thurston.FlatPrime
 public import DifferentialGeometry.Geometry.Thurston.FlatTwistedBundle
 public import DifferentialGeometry.Geometry.Thurston.FoldDescent
-public import DifferentialGeometry.Geometry.Thurston.GeometricStructureTransport
 public import DifferentialGeometry.Geometry.Thurston.HyperbolicPieceCover
 public import DifferentialGeometry.Geometry.Thurston.HyperbolicPieceCusps
 public import DifferentialGeometry.Geometry.Thurston.HyperbolicPrime
