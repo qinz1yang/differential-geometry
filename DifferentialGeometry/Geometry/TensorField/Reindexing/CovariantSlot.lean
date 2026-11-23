@@ -3,6 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.VectorBundle.Hom
 public import Mathlib.Analysis.Normed.Module.Multilinear.Curry
 public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Evaluation
+public import DifferentialGeometry.Geometry.TensorField.Reindexing.CovariantSlot.Defs
 
 @[expose] public section
 
@@ -19,14 +20,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-def covGradModelEquiv (r s : ℕ) :
-    (E →L[ℝ] TensorRSModel r s ℝ E) ≃L[ℝ] TensorRSModel r (s + 1) ℝ E :=
-  (ContinuousLinearMap.flipₗᵢ ℝ E (Tensor0SModel r ℝ E)
-      (Tensor0SModel s ℝ E)).toContinuousLinearEquiv.trans
-    ((ContinuousLinearEquiv.refl ℝ (Tensor0SModel r ℝ E)).arrowCongr
-      (continuousMultilinearCurryLeftEquiv ℝ
-        (fun _ : Fin (s + 1) => E) ℝ).symm.toContinuousLinearEquiv)
-
 theorem covGradModelEquiv_apply (r s : ℕ)
     (Φ : E →L[ℝ] TensorRSModel r s ℝ E) (D : Tensor0SModel r ℝ E)
     (v : Fin (s + 1) → E) :
@@ -38,14 +31,6 @@ theorem covGradModelEquiv_symm_apply (r s : ℕ)
     (v : Fin s → E) :
     (covGradModelEquiv (E := E) r s).symm T w D v = T D (Fin.cons w v) := by
   rfl
-
-def covGradBundleEquiv (r s : ℕ) (x : M) :
-    (TangentSpace I x →L[ℝ] TensorRSSpace r s I x) ≃L[ℝ]
-      TensorRSSpace r (s + 1) I x :=
-  ((ContinuousLinearEquiv.refl ℝ (TangentSpace I x)).arrowCongr
-      (tensorRSSpaceContinuousLinearEquiv (I := I) r s x)).trans
-    ((covGradModelEquiv (E := E) r s).trans
-      (tensorRSSpaceContinuousLinearEquiv (I := I) r (s + 1) x).symm)
 
 theorem covGradBundleEquiv_apply (r s : ℕ) (x : M)
     (Φ : TangentSpace I x →L[ℝ] TensorRSSpace r s I x) :

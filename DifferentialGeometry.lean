@@ -20739,6 +20739,7 @@ public import DifferentialGeometry.Geometry.TensorField.Product.Pretrivializatio
 public import DifferentialGeometry.Geometry.TensorField.Product.Section
 public import DifferentialGeometry.Geometry.TensorField.RankZero
 public import DifferentialGeometry.Geometry.TensorField.Reindexing.CovariantSlot
+public import DifferentialGeometry.Geometry.TensorField.Reindexing.CovariantSlot.Defs
 public import DifferentialGeometry.Geometry.TensorField.Reindexing.Permutation
 public import DifferentialGeometry.Geometry.TensorField.SlabNormBound
 public import DifferentialGeometry.Geometry.TensorField.SlotSubstitution
