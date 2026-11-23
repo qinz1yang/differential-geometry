@@ -364,10 +364,9 @@ theorem hscalW_body_mono (H : ObservedHistory.{u}) (σ : Icc (0 : ℝ) H.horizon
     (mul_le_mul_of_nonneg_right hCC hR.le)
 
 theorem hscalW_body_of_not_regularTop (H : ObservedHistory.{u})
-    (σ : Icc (0 : ℝ) H.horizon) (y o : (H.stageAt σ).Carrier) {R D T Lg C : ℝ}
+    (σ : Icc (0 : ℝ) H.horizon) (y o : (H.stageAt σ).Carrier) {R Lg C : ℝ}
     (hbirth : ¬ H.time (H.activeStage σ) < σ) :
-    ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage σ) σ) y (D / Real.sqrt R),
-      ∀ s : ℝ, (σ : ℝ) - T / R < s → s < σ → H.time (H.activeStage σ) < s →
+    ∀ x, ∀ s : ℝ, s < σ → H.time (H.activeStage σ) < s →
         riemannianEDistOf (H.stageMetric (H.activeStage σ) s) o x ≤
           riemannianEDistOf (H.stageMetric (H.activeStage σ) σ) o y +
             ENNReal.ofReal (Lg / Real.sqrt R) →
@@ -375,7 +374,7 @@ theorem hscalW_body_of_not_regularTop (H : ObservedHistory.{u})
           riemannianEDistOf (H.stageMetric (H.activeStage σ) s) x z <
               ENNReal.ofReal (1 / Real.sqrt (C * R)) →
             metricScalarAt (H.stageMetric (H.activeStage σ) s) z ≤ C * R := by
-  intro x _ s _ hs2 hs3
+  intro x s hs2 hs3
   exact absurd (hs3.trans hs2) hbirth
 
 theorem not_regularTop_iff_stageBirth {H : ObservedHistory.{u}}
@@ -423,11 +422,10 @@ theorem hscalW_last_body_mono (H : ObservedHistory.{u}) (σ : Icc (0 : ℝ) H.ho
     (mul_le_mul_of_nonneg_right hCC hR.le)
 
 theorem hscalW_body_of_not_finalTop (H : ObservedHistory.{u})
-    (σ : Icc (0 : ℝ) H.horizon) (y o : (H.stageAt σ).Carrier) {R D T Lg C : ℝ}
+    (σ : Icc (0 : ℝ) H.horizon) (y o : (H.stageAt σ).Carrier) {R Lg C : ℝ}
     (hnt : ¬ (H.activeStage σ = Fin.last H.eventCount ∧ H.time (Fin.last H.eventCount) < σ)) :
     H.activeStage σ = Fin.last H.eventCount →
-      ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage σ) σ) y (D / Real.sqrt R),
-      ∀ s : ℝ, (σ : ℝ) - T / R < s → s < σ → H.time (Fin.last H.eventCount) < s →
+      ∀ x, ∀ s : ℝ, s < σ → H.time (Fin.last H.eventCount) < s →
         riemannianEDistOf (H.stageMetric (H.activeStage σ) s) o x ≤
           riemannianEDistOf (H.stageMetric (H.activeStage σ) σ) o y +
             ENNReal.ofReal (Lg / Real.sqrt R) →
@@ -435,7 +433,7 @@ theorem hscalW_body_of_not_finalTop (H : ObservedHistory.{u})
           riemannianEDistOf (H.stageMetric (H.activeStage σ) s) x z <
               ENNReal.ofReal (1 / Real.sqrt (C * R)) →
             metricScalarAt (H.stageMetric (H.activeStage σ) s) z ≤ C * R := by
-  intro hfin x _ s _ hs2 hs3
+  intro hfin x s hs2 hs3
   exact absurd ⟨hfin, hs3.trans hs2⟩ hnt
 
 theorem hscalW_eventually_of_subseqDriver (Kh : ℕ → ObservedHistory.{u})
@@ -481,7 +479,7 @@ theorem hscalW_eventually_of_subseqDriver (Kh : ℕ → ObservedHistory.{u})
                 ENNReal.ofReal (1 / Real.sqrt (C * R n)) →
               metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage (σ n)) s) z ≤ C * R n)
     (G := fun n => (Kh n).time ((Kh n).activeStage (σ n)) < σ n)
-    (fun n hn C => hscalW_body_of_not_regularTop (Kh n) (σ n) (y n) _ hn)
+    (fun n hn C x _ s _ hs2 hs3 hg z hz => hscalW_body_of_not_regularTop (Kh n) (σ n) (y n) _ hn x s hs2 hs3 hg z hz)
     (fun n C C' hC hCC h => hscalW_body_mono (Kh n) (σ n) (y n) _ (hR n) hC hCC h) ?_
   intro φ hφ hreg
   obtain ⟨ψ, hψ, hdep⟩ := hdriver φ hφ hreg
@@ -526,7 +524,7 @@ theorem eventually_scalar_bound_at_last_stage_of_subseq_driver (Kh : ℕ → Obs
               metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage (σ n)) s) z ≤ C * R n)
     (G := fun n => (Kh n).activeStage (σ n) = Fin.last (Kh n).eventCount ∧
       (Kh n).time (Fin.last (Kh n).eventCount) < σ n)
-    (fun n hn C => hscalW_body_of_not_finalTop (Kh n) (σ n) (y n) _ hn)
+    (fun n hn C hfin x _ s _ hs2 hs3 hg z hz => hscalW_body_of_not_finalTop (Kh n) (σ n) (y n) _ hn hfin x s hs2 hs3 hg z hz)
     (fun n C C' hC hCC h => hscalW_last_body_mono (Kh n) (σ n) (y n) _ (hR n) hC hCC h) ?_
   intro φ hφ hreg
   obtain ⟨ψ, hψ, hdep⟩ := hdriverF φ hφ hreg
