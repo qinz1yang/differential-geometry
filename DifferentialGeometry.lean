@@ -3789,7 +3789,6 @@ public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.Cont
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.DuhamelMap
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.DuhamelRegularity
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.MildSolutionExistence
-public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.MildSolutionGrowth
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.SolutionMetricContinuity
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircle
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleBaselineDependence
