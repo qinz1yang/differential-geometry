@@ -113,11 +113,8 @@ theorem mfderiv_unitVecFun_eq_smul {y : csModel} (hy : y ≠ 0)
 
 variable (a : csSphere ≃ₘ⟮𝓡 2, 𝓡 2⟯ csSphere)
 
-noncomputable def pushCoe : csModel → csModel :=
-  fun x => ((a (unitVecFun x) : csSphere) : csModel)
-
 theorem mfderiv_pushCoe_apply {y : csModel} (hy : y ≠ 0) (v : csModel) :
-    mfderiv (𝓘(ℝ, csModel)) (𝓡 3) (pushCoe a) y v =
+    mfderiv (𝓘(ℝ, csModel)) (𝓡 3) (Geometry.pushCoe a) y v =
       Geometry.dIncl (n := 2) (a (unitVecFun y))
         (mfderiv (𝓡 2) (𝓡 2) a (unitVecFun y)
           (mfderiv (𝓘(ℝ, csModel)) (𝓡 2) unitVecFun y v)) := by
@@ -131,12 +128,12 @@ theorem mfderiv_pushCoe_apply {y : csModel} (hy : y ≠ 0) (v : csModel) :
   have h1 := mfderiv_comp_apply (x := y) hincl (ha.comp y hu) v
   have h2 := mfderiv_comp_apply (x := y) ha hu v
   rw [h2] at h1
-  have hfun : (Subtype.val : csSphere → csModel) ∘ (a ∘ unitVecFun) = pushCoe a := rfl
+  have hfun : (Subtype.val : csSphere → csModel) ∘ (a ∘ unitVecFun) = Geometry.pushCoe a := rfl
   rw [hfun] at h1
   exact h1
 
 theorem fderiv_pushCoe_self {y : csModel} (hy : y ≠ 0) :
-    fderiv ℝ (pushCoe a) y ((‖y‖)⁻¹ • y) = 0 := by
+    fderiv ℝ (Geometry.pushCoe a) y ((‖y‖)⁻¹ • y) = 0 := by
   have h := mfderiv_pushCoe_apply a hy ((‖y‖)⁻¹ • y)
   rw [mfderiv_unitVecFun_self hy, map_zero] at h
   simp only [mfderiv_eq_fderiv, map_zero] at h
@@ -144,7 +141,7 @@ theorem fderiv_pushCoe_self {y : csModel} (hy : y ≠ 0) :
 
 theorem fderiv_pushCoe_dIncl {y : csModel} (hy : y ≠ 0)
     (b : TangentSpace (𝓡 2) (unitVecFun y)) :
-    fderiv ℝ (pushCoe a) y (Geometry.dIncl (n := 2) (unitVecFun y) b) =
+    fderiv ℝ (Geometry.pushCoe a) y (Geometry.dIncl (n := 2) (unitVecFun y) b) =
       (‖y‖)⁻¹ • Geometry.dIncl (n := 2) (a (unitVecFun y))
         (mfderiv (𝓡 2) (𝓡 2) a (unitVecFun y) b) := by
   have h := mfderiv_pushCoe_apply a hy (Geometry.dIncl (n := 2) (unitVecFun y) b)
@@ -153,7 +150,7 @@ theorem fderiv_pushCoe_dIncl {y : csModel} (hy : y ≠ 0)
   exact h
 
 theorem differentiableAt_pushCoe {y : csModel} (hy : y ≠ 0) :
-    DifferentiableAt ℝ (pushCoe a) y := by
+    DifferentiableAt ℝ (Geometry.pushCoe a) y := by
   have hu : MDifferentiableAt (𝓘(ℝ, csModel)) (𝓡 2) unitVecFun y :=
     (contMDiffAt_unitVecFun_self y hy).mdifferentiableAt (by simp)
   have ha : MDifferentiableAt (𝓡 2) (𝓡 2) a (unitVecFun y) :=
@@ -161,18 +158,18 @@ theorem differentiableAt_pushCoe {y : csModel} (hy : y ≠ 0) :
   have hincl : MDifferentiableAt (𝓡 2) (𝓡 3) (Subtype.val : csSphere → csModel)
       (a (unitVecFun y)) :=
     (contMDiff_coe_sphere (n := 2) (m := ∞)).mdifferentiableAt (by simp)
-  have hmd : MDifferentiableAt (𝓘(ℝ, csModel)) (𝓡 3) (pushCoe a) y :=
+  have hmd : MDifferentiableAt (𝓘(ℝ, csModel)) (𝓡 3) (Geometry.pushCoe a) y :=
     hincl.comp y (ha.comp y hu)
   rwa [mdifferentiableAt_iff_differentiableAt] at hmd
 
 theorem hasFDerivAt_pushCoe {y : csModel} (hy : y ≠ 0) :
-    HasFDerivAt (pushCoe a) (fderiv ℝ (pushCoe a) y) y :=
+    HasFDerivAt (Geometry.pushCoe a) (fderiv ℝ (Geometry.pushCoe a) y) y :=
   (differentiableAt_pushCoe a hy).hasFDerivAt
 
 theorem hasFDerivAt_reflectMap {y : csModel} (hy : y ≠ 0) :
     HasFDerivAt (reflectMap a.toHomeomorph)
-      ((2 - ‖y‖) • fderiv ℝ (pushCoe a) y +
-        (-(innerSL ℝ ((‖y‖)⁻¹ • y))).smulRight (pushCoe a y)) y := by
+      ((2 - ‖y‖) • fderiv ℝ (Geometry.pushCoe a) y +
+        (-(innerSL ℝ ((‖y‖)⁻¹ • y))).smulRight (Geometry.pushCoe a y)) y := by
   have h1 : HasFDerivAt (fun x : csModel => 2 - ‖x‖) (-(innerSL ℝ ((‖y‖)⁻¹ • y))) y := by
     have h := (hasFDerivAt_const (c := (2 : ℝ)) y).sub (hasFDerivAt_norm_aux hy)
     rw [zero_sub] at h
@@ -181,14 +178,14 @@ theorem hasFDerivAt_reflectMap {y : csModel} (hy : y ≠ 0) :
     rfl
   have h2 := hasFDerivAt_pushCoe a hy
   have h := h1.smul h2
-  have hfun : ((fun x : csModel => 2 - ‖x‖) • pushCoe a) = reflectMap a.toHomeomorph := by
+  have hfun : ((fun x : csModel => 2 - ‖x‖) • Geometry.pushCoe a) = reflectMap a.toHomeomorph := by
     funext x
     rw [reflectMap]
     rfl
   exact h.congr_of_eventuallyEq (Filter.EventuallyEq.of_eq hfun)
 
 theorem fderiv_reflectMap_self {y : csModel} (hy : y ≠ 0) :
-    fderiv ℝ (reflectMap a.toHomeomorph) y ((‖y‖)⁻¹ • y) = - pushCoe a y := by
+    fderiv ℝ (reflectMap a.toHomeomorph) y ((‖y‖)⁻¹ • y) = - Geometry.pushCoe a y := by
   have hinner : ⟪((‖y‖)⁻¹ • y : csModel), ((‖y‖)⁻¹ • y : csModel)⟫_ℝ = 1 := by
     rw [real_inner_self_eq_norm_mul_norm, radial_norm_inv_self hy, mul_one]
   rw [(hasFDerivAt_reflectMap a hy).fderiv]
