@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.Inverse
-public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Construction
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Defs
 
 @[expose] public section
 

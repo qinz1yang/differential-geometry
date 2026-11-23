@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Construction
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Defs
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.DomainEmbedding
 public import DifferentialGeometry.Geometry.Metric.Construction.Immersion
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.FixedDomain

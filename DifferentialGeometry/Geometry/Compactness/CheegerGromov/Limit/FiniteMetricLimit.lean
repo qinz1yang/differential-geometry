@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.CheegerGromov.Limit.SmoothCompactness
-public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Construction
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Defs
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.AmbientQuadraticControl
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.ScalarRescaling
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Distance

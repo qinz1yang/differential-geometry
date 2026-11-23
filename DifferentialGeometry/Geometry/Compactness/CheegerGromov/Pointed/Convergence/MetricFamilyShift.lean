@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Construction
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Defs
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.BallImage
 public import DifferentialGeometry.Geometry.Metric.BilinearPerturbation
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity

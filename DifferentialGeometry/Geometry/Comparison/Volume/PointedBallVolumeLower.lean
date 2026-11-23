@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Construction
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Defs
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.InverseDistanceControl
 public import DifferentialGeometry.Geometry.Metric.Measure.PartialDiffeomorph

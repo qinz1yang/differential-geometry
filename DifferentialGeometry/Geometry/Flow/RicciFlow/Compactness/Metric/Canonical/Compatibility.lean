@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Construction
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.MetricExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.FlowConvergence
 

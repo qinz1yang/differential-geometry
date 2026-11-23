@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Construction
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Defs
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.CompatibleChainLimits
 public import DifferentialGeometry.Geometry.Curvature.Bounds.SectionalNorm
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Pullback
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Restriction

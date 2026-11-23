@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Order.Filter.Basic
-public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Construction
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Defs
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Scalar
 public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 
