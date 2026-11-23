@@ -9,7 +9,7 @@ public import Mathlib.Algebra.Group.Subgroup.Ker
 public import Mathlib.Data.List.FinRange
 public import DifferentialGeometry.Topology.Cell.Coordinates
 public import DifferentialGeometry.Topology.FundamentalGroup.Sphere
-public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
+public import DifferentialGeometry.Topology.LoopSpace.FreeLoopConjugacy
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskComplement
 public import DifferentialGeometry.Topology.Cell.AttachmentFundamentalGroup
 

@@ -5,7 +5,8 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.Defs
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
 
 @[expose] public section
 

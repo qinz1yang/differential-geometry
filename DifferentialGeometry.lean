@@ -22598,6 +22598,7 @@ public import DifferentialGeometry.Topology.LoopSpace.FreeAdjunction
 public import DifferentialGeometry.Topology.LoopSpace.FreeHomotopyInjection
 public import DifferentialGeometry.Topology.LoopSpace.FreeHomotopySurjection
 public import DifferentialGeometry.Topology.LoopSpace.FreeLoopClass
+public import DifferentialGeometry.Topology.LoopSpace.FreeLoopConjugacy
 public import DifferentialGeometry.Topology.LoopSpace.GenericApproximation
 public import DifferentialGeometry.Topology.LoopSpace.HigherConnectivity
 public import DifferentialGeometry.Topology.LoopSpace.HomeomorphismLift
@@ -25847,6 +25848,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSea
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamTubeTransverse
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CutAndPaste
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CutAndPaste.Defs
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.Defs
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.DescentStepOrientable
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.DiskPushOff
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.DoubleBoundaryPush
@@ -26928,6 +26930,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.VertexCellIntersecti
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexChart
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexChartScales
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexChartTransport
+public import DifferentialGeometry.Topology.PiecewiseLinear.VertexCollisionPairs
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexCollisionPairsDescent
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexCollisionPairsLift
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexCrossing

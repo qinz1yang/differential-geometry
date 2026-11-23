@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexBipyramid
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplex
-public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
+public import DifferentialGeometry.Topology.PiecewiseLinear.VertexCollisionPairs
 
 @[expose] public section
 
