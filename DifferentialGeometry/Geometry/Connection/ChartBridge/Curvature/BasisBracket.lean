@@ -172,21 +172,6 @@ theorem leviCivitaConnection_chartBasisVec_neighborhood_formula
 
 open DifferentialGeometry.Integral.DivergenceTheorem
 
-omit [InnerProductSpace ℝ E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
-    [BoundarylessManifold I M] in
-private lemma chartE_section_repr_chartBasisVec_baseSet
-    (x : M) (i : Fin (Module.finrank ℝ E)) {b : M}
-    (hb : b ∈ (trivializationAt E (TangentSpace I) x).baseSet) :
-    chartESectionRepr (I := I) x
-        (fun y : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i y) b =
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i := by
-  classical
-  rw [chartE_section_repr_eq_trivToE]
-  rw [show DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i b
-        = trivFromE (I := I) x b ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) from
-      chartBasisVecFiber_symmL_apply (I := I) x i b]
-  exact (trivializationAt E (TangentSpace (I)) (x)).continuousLinearMapAt_symmL (R := ℝ) hb ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
-
 omit [InnerProductSpace ℝ E] [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -251,17 +236,29 @@ private lemma leviCivitaConnection_covApply_firstLayer_pointwise
       rw [show Xi ((extChartAt I x).symm y) =
             DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i ((extChartAt I x).symm y) from
           hW'_eq hy_W']
-      have := chartE_section_repr_chartBasisVec_baseSet (I := I) x i hy_base
-      rw [chartE_section_repr_eq_trivToE] at this
-      exact this
+      have htriv : trivToE (I := I) x ((extChartAt I x).symm y)
+          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i ((extChartAt I x).symm y)) =
+          (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i := by
+        change (trivializationAt E (TangentSpace I) x).continuousLinearMapAt ℝ ((extChartAt I x).symm y)
+          ((trivializationAt E (TangentSpace I) x).symmL ℝ ((extChartAt I x).symm y)
+            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)) =
+          (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i
+        exact (trivializationAt E (TangentSpace I) x).continuousLinearMapAt_symmL hy_base _
+      exact htriv
     rw [hev.fderiv_eq, fderiv_const_apply]
   rw [hfd0, zero_apply, zero_add]
   rw [show chartESectionRepr (I := I) x Xi b = (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i from by
     rw [chartE_section_repr_eq_trivToE,
         show Xi b = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i b from hXi_nhds.self_of_nhds]
-    have := chartE_section_repr_chartBasisVec_baseSet (I := I) x i hbase
-    rw [chartE_section_repr_eq_trivToE] at this
-    exact this]
+    have htriv : trivToE (I := I) x b
+        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i b) =
+        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i := by
+      change (trivializationAt E (TangentSpace I) x).continuousLinearMapAt ℝ b
+        ((trivializationAt E (TangentSpace I) x).symmL ℝ b
+          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)) =
+        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i
+      exact (trivializationAt E (TangentSpace I) x).continuousLinearMapAt_symmL hbase _
+    exact htriv]
   congr 1
   rw [christoffelCorrection_apply (I := I) g x b ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) vk, hvk]
   have hrepr_basis : ∀ (r s : Fin (Module.finrank ℝ E)),
@@ -337,9 +334,15 @@ private lemma chartE_section_repr_covApply_eventuallyEq
     filter_upwards [hW_open.mem_nhds hy_W] with b' hb'W using hW₀_eq _ (hWW₀ hb'W) p
   have hvk : trivToE (I := I) x b (X k b) = (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k := by
     rw [show X k b = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x k b from (hXp_nhds k).self_of_nhds]
-    have := chartE_section_repr_chartBasisVec_baseSet (I := I) x k hb_base
-    rw [chartE_section_repr_eq_trivToE] at this
-    exact this
+    have htriv : trivToE (I := I) x b
+        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x k b) =
+        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k := by
+      change (trivializationAt E (TangentSpace I) x).continuousLinearMapAt ℝ b
+        ((trivializationAt E (TangentSpace I) x).symmL ℝ b
+          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) =
+        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k
+      exact (trivializationAt E (TangentSpace I) x).continuousLinearMapAt_symmL hb_base _
+    exact htriv
   simp only [Function.comp_apply, chartE_section_repr_eq_trivToE,
     DifferentialGeometry.Geometry.Curvature.covApply_apply]
   rw [show (leviCivitaConnection (I := I) g).toFun (X i) b (X k b) =
