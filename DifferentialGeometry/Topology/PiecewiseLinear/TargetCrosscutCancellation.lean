@@ -6,7 +6,9 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCancellat
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalFibers
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceBigonSlide
 public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarCrosscuts
-public import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeSquareWitness
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderSplice
+public import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeDisk
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLFourSpokeTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellCapDeletion
 public import Mathlib.Topology.Homotopy.Lifting
 public import Mathlib.Topology.NatEmbedding

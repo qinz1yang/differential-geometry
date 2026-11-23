@@ -5,7 +5,9 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeSquareWitness
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderSplice
+public import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeDisk
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLFourSpokeTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchModels
 
 @[expose] public section

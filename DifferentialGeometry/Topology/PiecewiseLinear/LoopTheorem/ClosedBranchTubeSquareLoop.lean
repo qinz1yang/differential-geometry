@@ -14,7 +14,9 @@ public import Mathlib.Topology.MetricSpace.PartitionOfUnity
 public import Mathlib.Topology.NatEmbedding
 public import Mathlib.Topology.Subpath
 public import DifferentialGeometry.Topology.PiecewiseLinear.ClosedBranchOrientability
-public import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeSquareWitness
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderSplice
+public import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeDisk
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLFourSpokeTopology
 
 @[expose] public section
 

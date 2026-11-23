@@ -24306,12 +24306,10 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.FoldCrossing
 public import DifferentialGeometry.Topology.PiecewiseLinear.FoldPlaneCrossing
 public import DifferentialGeometry.Topology.PiecewiseLinear.FourArcSphere
 public import DifferentialGeometry.Topology.PiecewiseLinear.FourDiskPocket
-public import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeCap
 public import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeDisk
 public import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeLabels
 public import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeSectorFrontier
 public import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeSheetPermutation
-public import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeSquareWitness
 public import DifferentialGeometry.Topology.PiecewiseLinear.Frame
 public import DifferentialGeometry.Topology.PiecewiseLinear.Frame.Defs
 public import DifferentialGeometry.Topology.PiecewiseLinear.FreeCellSlab
@@ -24909,6 +24907,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskComplementHomo
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskExtensionTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskPseudoCell
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLFourSpokeTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLGluing
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLHeightTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorph

@@ -9,7 +9,9 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CellMapTriangulation
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellSubcomplex
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCarrier
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.EmbeddedDiskOfDoubleCell
-public import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeSquareWitness
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderSplice
+public import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeDisk
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLFourSpokeTopology
 
 @[expose] public section
 
