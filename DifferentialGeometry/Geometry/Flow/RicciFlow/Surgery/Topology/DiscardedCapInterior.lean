@@ -23,9 +23,6 @@ variable {M Q D N : Type*} [TopologicalSpace M] [TopologicalSpace Q]
 abbrev discardedCoreOpen : TopologicalSpace.Opens E.tubes.core :=
   ⟨E.retainedCoreᶜ, E.isClopen_retainedCore.compl.isOpen⟩
 
-@[simp] theorem discardedCoreOpen_coe :
-    (E.discardedCoreOpen : Set E.tubes.core) = E.retainedCoreᶜ := rfl
-
 end CutCapTopology
 
 namespace SmoothCutCapTransition
