@@ -18,11 +18,6 @@ namespace DifferentialGeometry.Geometry
 variable {A : Type*} [NormedAddCommGroup A] [InnerProductSpace Real A]
   {n : Nat} [Fact (Module.finrank Real A = n + 1)]
 
-private theorem sphere_inner_self (y : Metric.sphere (0 : A) 1) :
-    inner Real (y : A) (y : A) = 1 := by
-  rw [real_inner_self_eq_norm_sq, (mem_sphere_zero_iff_norm.mp y.2)]
-  norm_num
-
 def cylinderTangentFramingMap (x : Metric.sphere (0 : A) 1 × Real) :
     TangentSpace ((𝓡 n).prod 𝓘(Real, Real)) x →L[Real] A :=
   (dIncl (n := n) x.1).coprod ((ContinuousLinearMap.id Real Real).smulRight (x.1 : A))
@@ -35,7 +30,7 @@ private theorem cylinderTangentFramingMap_inner (x : Metric.sphere (0 : A) 1 × 
     (v : TangentSpace ((𝓡 n).prod 𝓘(Real, Real)) x) :
     inner Real (x.1 : A) (cylinderTangentFramingMap x v) = v.2 := by
   rw [cylinderTangentFramingMap_apply, inner_add_right, inner_smul_right]
-  erw [dIncl_orth, sphere_inner_self]
+  erw [dIncl_orth, inner_self_eq_one_of_norm_eq_one (mem_sphere_zero_iff_norm.mp x.1.2)]
   simp only [mul_one, zero_add]
 
 theorem cylinderTangentFramingMap_bijective (x : Metric.sphere (0 : A) 1 × Real) :
@@ -54,7 +49,7 @@ theorem cylinderTangentFramingMap_bijective (x : Metric.sphere (0 : A) 1 × Real
     let a := inner Real (x.1 : A) w
     have hz : w - a • (x.1 : A) ∈ (Real ∙ (x.1 : A))ᗮ := by
       rw [Submodule.mem_orthogonal_singleton_iff_inner_right, inner_sub_right,
-        inner_smul_right, sphere_inner_self, mul_one]
+        inner_smul_right, inner_self_eq_one_of_norm_eq_one (mem_sphere_zero_iff_norm.mp x.1.2), mul_one]
       exact sub_self a
     let v := (dInclEquiv (n := n) x.1).symm ⟨w - a • (x.1 : A), hz⟩
     refine ⟨(v, a), ?_⟩
