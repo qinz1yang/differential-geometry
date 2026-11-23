@@ -68,27 +68,6 @@ private lemma tensorSectionMDiffAt_tensorPartialEval
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
     [BoundarylessManifold I M] in
-private lemma chartTensor0SParallelExtend_at_self
-    (r : ℕ) (α : M) {b : M}
-    (hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet)
-    (α_input : Tensor0SSpace r I b) :
-    chartTensor0SParallelExtend (I := I) r α b α_input b = α_input := by
-  classical
-  have hb_base_tensor : b ∈ (trivializationAt (Tensor0SModel r ℝ E)
-      (fun y : M => Tensor0SSpace r I y) α).baseSet := by
-    change b ∈ (trivializationAt E (TangentSpace I) α).baseSet
-    exact hb_base
-  change (trivializationAt (Tensor0SModel r ℝ E)
-      (fun y : M => Tensor0SSpace r I y) α).symmL ℝ b
-    ((trivializationAt (Tensor0SModel r ℝ E)
-        (fun y : M => Tensor0SSpace r I y) α).continuousLinearMapAt ℝ b α_input) =
-    α_input
-  exact (trivializationAt (Tensor0SModel r ℝ E)
-      (fun y : M => Tensor0SSpace r I y) α).symmL_continuousLinearMapAt
-    (R := ℝ) hb_base_tensor α_input
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
-    [BoundarylessManifold I M] in
 private lemma chartTensor0SSlotCorrection_chartTensor0SParallelExtend_eq
     (r : ℕ) (g : SmoothRiemannianMetric I M) (α : M)
     (X : Π b' : M, TangentSpace I b') {b : M}
@@ -113,7 +92,19 @@ private lemma chartTensor0SSlotCorrection_chartTensor0SParallelExtend_eq
           else ContinuousLinearMap.id ℝ (TangentSpace I b)) α_input) m
   rw [chartTensor0SSlotCorrection_apply (I := I) r g α
     (chartTensor0SParallelExtend (I := I) r α b α_input) X b k m]
-  rw [chartTensor0SParallelExtend_at_self (I := I) r α (b := b) hb_base α_input]
+  rw [show chartTensor0SParallelExtend (I := I) r α b α_input b = α_input from by
+    have hbT : b ∈ (trivializationAt (Tensor0SModel r ℝ E)
+        (fun y : M => Tensor0SSpace r I y) α).baseSet := by
+      change b ∈ (trivializationAt E (TangentSpace I) α).baseSet
+      exact hb_base
+    change (trivializationAt (Tensor0SModel r ℝ E)
+        (fun y : M => Tensor0SSpace r I y) α).symmL ℝ b
+      ((trivializationAt (Tensor0SModel r ℝ E)
+          (fun y : M => Tensor0SSpace r I y) α).continuousLinearMapAt ℝ b α_input) =
+      α_input
+    exact (trivializationAt (Tensor0SModel r ℝ E)
+        (fun y : M => Tensor0SSpace r I y) α).symmL_continuousLinearMapAt
+      (R := ℝ) hbT α_input]
   rw [tensorSlotSubstCLM_apply (I := I) r b
       (fun i : Fin r => if i = k
           then chartLeviCivitaParallelCLM (I := I) g α b X
@@ -161,7 +152,19 @@ private lemma chartTensor0SSlotCorrection_partialEval_eq_chartTensorRSOutputSlot
       (chartTensor0SParallelExtend (I := I) r α b α_input)) X b l m]
   have hPE_at_b :
       chartTensor0SParallelExtend (I := I) r α b α_input b = α_input :=
-    chartTensor0SParallelExtend_at_self (I := I) r α (b := b) hb_base α_input
+    (by
+      have hbT : b ∈ (trivializationAt (Tensor0SModel r ℝ E)
+          (fun y : M => Tensor0SSpace r I y) α).baseSet := by
+        change b ∈ (trivializationAt E (TangentSpace I) α).baseSet
+        exact hb_base
+      change (trivializationAt (Tensor0SModel r ℝ E)
+          (fun y : M => Tensor0SSpace r I y) α).symmL ℝ b
+        ((trivializationAt (Tensor0SModel r ℝ E)
+            (fun y : M => Tensor0SSpace r I y) α).continuousLinearMapAt ℝ b α_input) =
+        α_input
+      exact (trivializationAt (Tensor0SModel r ℝ E)
+          (fun y : M => Tensor0SSpace r I y) α).symmL_continuousLinearMapAt
+        (R := ℝ) hbT α_input)
   change Tensor0SSpace.eval
       (T b (chartTensor0SParallelExtend (I := I) r α b α_input b))
         (fun i : Fin s => _) = _
@@ -385,7 +388,19 @@ private lemma chartTensorRSCovariantDerivative_eq_abstract_of_mdifferentiableAt
           (E := fun z : M => Tensor0SSpace r I z) y (w y)) b :=
     chartTensor0SParallelExtend_mdifferentiableAt (I := I) r α hb α_input
   have hwb_eq : w b = α_input :=
-    chartTensor0SParallelExtend_at_self (I := I) r α (b := b) hb_base α_input
+    (by
+      have hbT : b ∈ (trivializationAt (Tensor0SModel r ℝ E)
+          (fun y : M => Tensor0SSpace r I y) α).baseSet := by
+        change b ∈ (trivializationAt E (TangentSpace I) α).baseSet
+        exact hb_base
+      change (trivializationAt (Tensor0SModel r ℝ E)
+          (fun y : M => Tensor0SSpace r I y) α).symmL ℝ b
+        ((trivializationAt (Tensor0SModel r ℝ E)
+            (fun y : M => Tensor0SSpace r I y) α).continuousLinearMapAt ℝ b α_input) =
+        α_input
+      exact (trivializationAt (Tensor0SModel r ℝ E)
+          (fun y : M => Tensor0SSpace r I y) α).symmL_continuousLinearMapAt
+        (R := ℝ) hbT α_input)
   have hPartialEval_at : TensorSectionMDiffAt (I := I) s
       (tensorPartialEval (I := I) (M := M) r s T w) b :=
     tensorSectionMDiffAt_tensorPartialEval (I := I) r s α T hb α_input
