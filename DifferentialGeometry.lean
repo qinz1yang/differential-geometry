@@ -16848,7 +16848,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Supp
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurgeryContinuationTower
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurvivorBlockStrongNeck
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurvivorChartMetric
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurvivorGeodesicFamily
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurvivorLocalFlow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurvivorMetricSeam
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalAction
