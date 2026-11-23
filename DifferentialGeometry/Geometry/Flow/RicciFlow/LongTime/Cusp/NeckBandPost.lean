@@ -4,8 +4,11 @@ public import DifferentialGeometry.Analysis.Order.FinitePositive
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.NeckBandShift
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgerySepWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.TransportedNonneg
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceBandPost
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckWideBand
+public import DifferentialGeometry.Geometry.MinimalSurface.NeckExclusion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowMetricExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LiftBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingSliceBandEstimates
 
 @[expose] public section
 
@@ -18,6 +21,241 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciF
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
+
+section SliceBandPost
+
+open Set Filter Manifold
+open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Topology
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.LongTime
+open scoped Manifold ContDiff _root_.Topology
+
+section Cast
+
+def castChart {A X : OrientedThreeStage.{u}} {Y : Type*} [TopologicalSpace Y] (h : X = A)
+    (c : C(Y, A.Carrier)) : C(Y, X.Carrier) :=
+  ⟨fun y => carrierHomeo h.symm (c y), (carrierHomeo h.symm).continuous.comp c.continuous⟩
+
+def castHeight {A X : OrientedThreeStage.{u}} (h : X = A) (Z : A.Carrier → ℝ) :
+    X.Carrier → ℝ :=
+  fun x => Z (carrierHomeo h x)
+
+theorem carrierHomeo_symm_cancel {A X : OrientedThreeStage.{u}} (h : X = A) (x : X.Carrier) :
+    carrierHomeo h.symm (carrierHomeo h x) = x := by
+  subst h
+  rfl
+
+theorem carrierHomeo_cancel {A X : OrientedThreeStage.{u}} (h : X = A) (a : A.Carrier) :
+    carrierHomeo h (carrierHomeo h.symm a) = a := by
+  subst h
+  rfl
+
+theorem inner_eq_of_heq_homeo {A X : OrientedThreeStage.{u}} (h : X = A) {gX : X.Metric}
+    {gA : A.Metric} (hg : HEq gX gA) (p : X.Carrier) (v w : TangentSpace ThreeModel p) :
+    gX.inner p v w = gA.inner (carrierHomeo h p) v w := by
+  subst h
+  rw [eq_of_heq hg]
+  rfl
+
+private theorem scaleMetric_heq {A X : OrientedThreeStage.{u}} (h : X = A) {gX : X.Metric}
+    {gA : A.Metric} (hg : HEq gX gA) (c : ℝ) (hc : 0 < c) :
+    HEq (scaleMetric c hc gX) (scaleMetric c hc gA) := by
+  subst h
+  rw [eq_of_heq hg]
+
+theorem band_transport {A X : OrientedThreeStage.{u}} (h : X = A) {gA : A.Metric}
+    {gX : X.Metric} (hg : HEq gX gA) {δ a C : ℝ} {c : C(neckBuffer δ, A.Carrier)}
+    {Z : A.Carrier → ℝ} (h1 : IsOpen (Set.range c))
+    (h2 : ContMDiffOn ThreeModel 𝓘(ℝ, ℝ) ∞ Z (Set.range c))
+    (h3 : closure {p : A.Carrier | p ∈ Set.range c ∧ |Z p| < 20} ⊆ Set.range c)
+    (h4 : ∀ p ∈ Set.range c, |Z p| < 20 → a ≤ metricScalarAt gA p)
+    (h5 : ∀ p ∈ Set.range c, |Z p| < 20 → ∀ w : TangentSpace ThreeModel p,
+      (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) Z p w) ^ 2 ≤ C * gA.inner p w w) :
+    IsOpen (Set.range (castChart h c)) ∧
+      ContMDiffOn ThreeModel 𝓘(ℝ, ℝ) ∞ (castHeight h Z) (Set.range (castChart h c)) ∧
+      closure {p : X.Carrier | p ∈ Set.range (castChart h c) ∧
+          |castHeight h Z p| < 20} ⊆ Set.range (castChart h c) ∧
+      (∀ p ∈ Set.range (castChart h c), |castHeight h Z p| < 20 →
+        a ≤ metricScalarAt gX p) ∧
+      (∀ p ∈ Set.range (castChart h c), |castHeight h Z p| < 20 →
+        ∀ w : TangentSpace ThreeModel p,
+          (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (castHeight h Z) p w) ^ 2 ≤
+            C * gX.inner p w w) := by
+  subst h
+  rw [eq_of_heq hg]
+  exact ⟨h1, h2, h3, h4, h5⟩
+
+end Cast
+
+section Stage
+
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (n : ℕ)
+
+theorem activeStage_eq_castSucc (H : ObservedHistory.{u}) (i : Fin H.eventCount) {s : ℝ}
+    (hs : s ∈ Icc (0 : ℝ) H.horizon) (h0 : H.time i.castSucc ≤ s) (h1 : s < H.time i.succ) :
+    H.activeStage ⟨s, hs⟩ = i.castSucc := by
+  refine H.activeStage_eq_of_maximal ⟨s, hs⟩ i.castSucc h0 (fun k hk => ?_)
+  by_contra hlt
+  have hsk : i.succ ≤ k := Fin.castSucc_lt_iff_succ_le.mp (not_le.mp hlt)
+  exact absurd (lt_of_lt_of_le h1 ((H.time_strictMono.monotone hsk).trans hk)) (lt_irrefl _)
+
+theorem postStage_eq_castSucc (i : Fin (F.tower.history n).toHistory.eventCount) {s : ℝ}
+    (h0 : (F.tower.history n).toHistory.time i.castSucc ≤ s)
+    (h1 : s < (F.tower.history n).toHistory.time i.succ) :
+    postStage F.observation s = (F.tower.history n).toHistory.stage i.castSucc := by
+  have hs : s ∈ Icc (0 : ℝ) (F.tower.history n).toHistory.horizon :=
+    ⟨(ObservedHistory.time_nonneg _ _).trans h0,
+      (h1.trans_le (ObservedHistory.time_le_horizon_at _ _)).le⟩
+  refine (postStage_eq_stageAt_tower F n ⟨s, hs⟩).trans ?_
+  exact congrArg (F.tower.history n).toHistory.stage
+    (activeStage_eq_castSucc _ i hs h0 h1)
+
+theorem postMetric_heq_event_incoming_flow (i : Fin (F.tower.history n).toHistory.eventCount) {s : ℝ}
+    (h0 : (F.tower.history n).toHistory.time i.castSucc ≤ s)
+    (h1 : s < (F.tower.history n).toHistory.time i.succ) :
+    HEq (postMetric F.observation s)
+      (((F.tower.history n).toHistory.event i).incoming.flow.base.metric s) := by
+  have hs : s ∈ Icc (0 : ℝ) (F.tower.history n).toHistory.horizon :=
+    ⟨(ObservedHistory.time_nonneg _ _).trans h0,
+      (h1.trans_le (ObservedHistory.time_le_horizon_at _ _)).le⟩
+  refine (postMetric_heq_stageMetric_tower F n ⟨s, hs⟩).trans ?_
+  have hact := activeStage_eq_castSucc (F.tower.history n).toHistory i hs h0 h1
+  have key : ∀ j j' : Fin ((F.tower.history n).toHistory.eventCount + 1), j = j' →
+      HEq ((F.tower.history n).toHistory.stageMetric j s)
+        ((F.tower.history n).toHistory.stageMetric j' s) := by
+    intro j j' hjj
+    subst hjj
+    exact HEq.rfl
+  refine (key _ _ hact).trans ?_
+  simp only [ObservedHistory.stageMetric, Fin.lastCases_castSucc]
+  exact HEq.rfl
+
+end Stage
+
+section Band
+
+variable {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (n : ℕ)
+  {i : Fin (F.tower.history n).toHistory.eventCount} {δ : ℝ} {k : ℕ}
+  {neck : NormalizedNeck ((F.tower.history n).toHistory.event i).terminal.metric δ k} {r : ℝ}
+  (B : IncomingBackwardNeck (F.tower.history n).toHistory i neck r)
+
+def postSliceChart {s : ℝ} (h0 : (F.tower.history n).toHistory.time i.castSucc ≤ s)
+    (h1 : s < (F.tower.history n).toHistory.time i.succ) :
+    C(neckBuffer δ, (postStage F.observation s).Carrier) :=
+  castChart (postStage_eq_castSucc F n i h0 h1) B.sliceChart
+
+def postSliceHeight {s : ℝ} (h0 : (F.tower.history n).toHistory.time i.castSucc ≤ s)
+    (h1 : s < (F.tower.history n).toHistory.time i.succ) :
+    (postStage F.observation s).Carrier → ℝ :=
+  castHeight (postStage_eq_castSucc F n i h0 h1) B.sliceHeight
+
+def postSliceMetric (s : ℝ) :
+    SmoothRiemannianMetric ThreeModel (postStage F.observation s).Carrier :=
+  scaleMetric (r ^ 2)⁻¹ (inv_pos.mpr (pow_pos B.radius_pos 2)) (postMetric F.observation s)
+
+theorem postSliceMetric_heq {s : ℝ} (h0 : (F.tower.history n).toHistory.time i.castSucc ≤ s)
+    (h1 : s < (F.tower.history n).toHistory.time i.succ) :
+    HEq (postSliceMetric F n B s) (B.sliceMetric s) :=
+  scaleMetric_heq (postStage_eq_castSucc F n i h0 h1) (postMetric_heq_event_incoming_flow F n i h0 h1)
+    _ _
+
+theorem range_postSliceChart {s : ℝ}
+    (h0 : (F.tower.history n).toHistory.time i.castSucc ≤ s)
+    (h1 : s < (F.tower.history n).toHistory.time i.succ) :
+    Set.range (postSliceChart F n B h0 h1) =
+      carrierHomeo (postStage_eq_castSucc F n i h0 h1) ⁻¹' Set.range B.sliceChart := by
+  ext p
+  constructor
+  · rintro ⟨y, rfl⟩
+    exact ⟨y, (carrierHomeo_cancel _ _).symm⟩
+  · rintro ⟨y, hy⟩
+    refine ⟨y, ?_⟩
+    change carrierHomeo (postStage_eq_castSucc F n i h0 h1).symm (B.sliceChart y) = p
+    rw [hy]
+    exact carrierHomeo_symm_cancel _ _
+
+theorem postSliceHeight_apply {s : ℝ} (h0 : (F.tower.history n).toHistory.time i.castSucc ≤ s)
+    (h1 : s < (F.tower.history n).toHistory.time i.succ)
+    (p : (postStage F.observation s).Carrier) :
+    postSliceHeight F n B h0 h1 p =
+      B.sliceHeight (carrierHomeo (postStage_eq_castSucc F n i h0 h1) p) := rfl
+
+theorem postSliceMetric_inner (s : ℝ) (p : (postStage F.observation s).Carrier)
+    (v w : TangentSpace ThreeModel p) :
+    (postSliceMetric F n B s).inner p v w =
+      (r ^ 2)⁻¹ * (postMetric F.observation s).inner p v w :=
+  scaleMetric_inner _ _ _ _ _ _
+
+theorem postSliceMetric_inner_eq {s : ℝ}
+    (h0 : (F.tower.history n).toHistory.time i.castSucc ≤ s)
+    (h1 : s < (F.tower.history n).toHistory.time i.succ) (p : (postStage F.observation s).Carrier)
+    (v w : TangentSpace ThreeModel p) :
+    (postSliceMetric F n B s).inner p v w =
+      (B.sliceMetric s).inner (carrierHomeo (postStage_eq_castSucc F n i h0 h1) p)
+        v w :=
+  inner_eq_of_heq_homeo (postStage_eq_castSucc F n i h0 h1)
+    (postSliceMetric_heq F n B h0 h1) p v w
+
+theorem slice_band_estimates_post (hk : 2 ≤ k) (hδ : δ ≤ 1 / 40000) :
+    ∃ d : ℝ, 0 < d ∧ ∀ (s : ℝ) (h0 : (F.tower.history n).toHistory.time i.castSucc ≤ s),
+      (F.tower.history n).toHistory.time i.succ - d ≤ s →
+      ∀ h1 : s < (F.tower.history n).toHistory.time i.succ,
+      IsOpen (Set.range (postSliceChart F n B h0 h1)) ∧
+      ContMDiffOn ThreeModel 𝓘(ℝ, ℝ) ∞ (postSliceHeight F n B h0 h1)
+        (Set.range (postSliceChart F n B h0 h1)) ∧
+      closure {p : (postStage F.observation s).Carrier |
+          p ∈ Set.range (postSliceChart F n B h0 h1) ∧
+            |postSliceHeight F n B h0 h1 p| < 20} ⊆
+        Set.range (postSliceChart F n B h0 h1) ∧
+      (∀ p ∈ Set.range (postSliceChart F n B h0 h1), |postSliceHeight F n B h0 h1 p| < 20 →
+        3 / 5 ≤ metricScalarAt (postSliceMetric F n B s) p) ∧
+      (∀ p ∈ Set.range (postSliceChart F n B h0 h1), |postSliceHeight F n B h0 h1 p| < 20 →
+        ∀ w : TangentSpace ThreeModel p,
+          (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) (postSliceHeight F n B h0 h1) p w) ^ 2 ≤
+            2 * (postSliceMetric F n B s).inner p w w) := by
+  obtain ⟨d, hd, h⟩ := B.slice_band_estimates hk hδ
+  refine ⟨d, hd, fun s h0 hs1 h1 => ?_⟩
+  obtain ⟨h1', h2', h3', h4', h5'⟩ := h s hs1 h1
+  exact band_transport (postStage_eq_castSucc F n i h0 h1)
+    (postSliceMetric_heq F n B h0 h1) h1' h2' h3' h4' h5'
+
+theorem not_mem_middle_sphere_of_slice_post (hk : 2 ≤ k) (hδ : δ ≤ 1 / 40000) :
+    ∃ d : ℝ, 0 < d ∧ ∀ (s : ℝ) (h0 : (F.tower.history n).toHistory.time i.castSucc ≤ s),
+      (F.tower.history n).toHistory.time i.succ - d ≤ s →
+      ∀ h1 : s < (F.tower.history n).toHistory.time i.succ,
+      ∀ q : C(closedDisk, (postStage F.observation s).Carrier),
+        DiskSmoothInterior (E := ThreeSpace) q →
+        (∀ θ : loopCircle, diskTrace q θ ∉
+          closure {p : (postStage F.observation s).Carrier |
+            p ∈ Set.range (postSliceChart F n B h0 h1) ∧
+              |postSliceHeight F n B h0 h1 p| < 20}) →
+        (∀ (z₀ : ℂ) (ρ : ℝ), z₀ ∈ Metric.ball (0 : ℂ) 1 → 0 < ρ →
+          IsCompact {z : ℂ | z ∈ Metric.ball (0 : ℂ) 1 ∧
+            MinimalSurface.diskEDist (postSliceMetric F n B s) q z₀ z ≤ ENNReal.ofReal ρ} →
+          (∃ z ∈ Metric.ball (0 : ℂ) 1,
+            MinimalSurface.diskEDist (postSliceMetric F n B s) q z₀ z = ENNReal.ofReal ρ) →
+          (∀ z ∈ Metric.ball (0 : ℂ) 1,
+            MinimalSurface.diskEDist (postSliceMetric F n B s) q z₀ z ≤ ENNReal.ofReal ρ →
+            ∀ᶠ w in 𝓝 z, 1 / 2 ≤
+              metricScalarAt (postSliceMetric F n B s) (diskExtension q w)) →
+          ρ ≤ 2 * Real.pi * Real.sqrt (2 / (3 * (1 / 2)))) →
+        ∀ ζ : closedDisk, ¬ (q ζ ∈ Set.range (postSliceChart F n B h0 h1) ∧
+          postSliceHeight F n B h0 h1 (q ζ) = 0) := by
+  obtain ⟨d, hd, h⟩ := slice_band_estimates_post F n B hk hδ
+  refine ⟨d, hd, fun s h0 hs1 h1 q hq htrace hIMS05 => ?_⟩
+  obtain ⟨hN, hZ, hcl, hR, hdz⟩ := h s h0 hs1 h1
+  refine MinimalSurface.not_mem_middle_sphere_of_stability_bound (postSliceMetric F n B s) hq hN
+    (hZ.of_le (by exact_mod_cast le_top)) hcl ?_ ?_ htrace hIMS05
+  · exact fun p hp hz w => by
+      have h5 := hdz p hp hz w
+      have h0' := metric_inner_self_nonneg (postSliceMetric F n B s) p w
+      linarith
+  · exact fun p hp hz => (by norm_num : (1 : ℝ) / 2 ≤ 3 / 5).trans (hR p hp hz)
+
+end Band
+
+end SliceBandPost
 
 section Transport
 

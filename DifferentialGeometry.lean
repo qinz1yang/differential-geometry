@@ -13180,7 +13180,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceApproxi
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceApproximationFamilyOfCompactness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceApproximationFamilyOfScaledThickness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceApproximationFamilyOfUniformThickness
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceBandPost
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceBoundedCurvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceBridge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceCurvatureNormFromScalarBound
