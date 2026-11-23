@@ -7,6 +7,7 @@ public import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orie
 public import DifferentialGeometry.Topology.Manifold.OrientationMap
 public import DifferentialGeometry.Topology.Manifold.OrientationDifferentials
 public import DifferentialGeometry.Analysis.LinearAlgebra.Orientation
+public import DifferentialGeometry.Analysis.LinearAlgebra.OrientationReindex
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.GroupWithZero.Defs
 import all Mathlib.Algebra.Module.Defs
@@ -83,7 +84,7 @@ private theorem orientationMap_mfderiv_iff_of_isPreconnected
     intro D
     change Orientation.reindex ℝ F (finCongr D.finrank_eq)
       (Orientation.map _ D (Orientation.reindex ℝ V (finCongr hVF) oV)) = _
-    rw [orientation_map_reindex_comm]
+    rw [(Orientation.map_reindex _ _ _).symm]
     have hfin : finCongr D.finrank_eq = (finCongr hVF).symm := by
       rw [← finCongr_symm]
     rw [hfin, ← Orientation.reindex_symm]

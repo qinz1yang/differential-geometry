@@ -2,6 +2,7 @@ module
 
 public import Mathlib.LinearAlgebra.Basis.Prod
 public import DifferentialGeometry.Topology.Manifold.Orientation
+public import DifferentialGeometry.Analysis.LinearAlgebra.OrientationReindex
 
 @[expose] public section
 
@@ -40,17 +41,6 @@ private theorem compLinearMap_domDomCongr {V W : Type*} [AddCommGroup V] [Module
       (v.compLinearMap (e.symm : W →ₗ[ℝ] V)).domDomCongr eι := by
   ext g
   simp [AlternatingMap.compLinearMap_apply, Function.comp_def]
-
-private theorem orientation_map_reindex {V W : Type*} [AddCommGroup V] [Module ℝ V]
-    [AddCommGroup W] [Module ℝ W] {ι ι' : Type*} (e : V ≃ₗ[ℝ] W) (eι : ι ≃ ι')
-    (x : Orientation ℝ V ι) :
-    Orientation.map ι' e (Orientation.reindex ℝ V eι x) =
-      Orientation.reindex ℝ W eι (Orientation.map ι e x) := by
-  induction x using Module.Ray.ind with
-  | h v hv =>
-    simp only [Orientation.map_apply, Orientation.reindex_apply]
-    refine (ray_eq_iff _ _).mpr ?_
-    rw [compLinearMap_domDomCongr]
 
 private noncomputable def basisEquiv {ι : Type*} {V : Type*} [AddCommGroup V] [Module ℝ V]
     (b₀ b : Basis ι ℝ V) : V ≃ₗ[ℝ] V :=
@@ -139,7 +129,7 @@ private theorem prodOrientationAt_map {m n : ℕ} (hM : Nonempty (Fin m)) (hN : 
     prodOrientationAt_eq hM hN _ _ _ _ hm hn
       (by rw [Basis.orientation_map, someBasisOf_orientation])
       (by rw [Basis.orientation_map, someBasisOf_orientation])
-  rw [hL, hR, orientation_map_reindex, ← Basis.orientation_map, prod_map_prodCongr]
+  rw [hL, hR, (Orientation.map_reindex _ _ _).symm, ← Basis.orientation_map, prod_map_prodCongr]
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
 private theorem tangentCoordChange_prod (p z : M × N)

@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.LinearAlgebra.Orientation
 public import Mathlib.Topology.LocallyConstant.Basic
+public import DifferentialGeometry.Analysis.LinearAlgebra.OrientationReindex
 
 @[expose] public section
 
@@ -68,20 +69,6 @@ noncomputable section
 
 namespace DifferentialGeometry
 
-theorem orientation_map_reindex_comm
-    {V W : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W]
-    {ι κ : Type*} (e : V ≃ₗ[ℝ] W) (i : ι ≃ κ) (o : Orientation ℝ V ι) :
-    Orientation.map κ e (Orientation.reindex ℝ V i o) =
-      Orientation.reindex ℝ W i (Orientation.map ι e o) := by
-  induction o using Module.Ray.ind with
-  | h v hv =>
-    simp only [Orientation.map_apply, Orientation.reindex_apply]
-    have heq : (v.domDomCongr i).compLinearMap (e.symm : W →ₗ[ℝ] V) =
-        (v.compLinearMap (e.symm : W →ₗ[ℝ] V)).domDomCongr i := by
-      ext x
-      rfl
-    simp only [heq]
-
 theorem orientation_map_inverse_trans_of_tangentOrientationEquiv
     {V E : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup E] [Module ℝ E]
     {n : ℕ} (hn : Module.finrank ℝ E = n) (A B : V ≃ₗ[ℝ] E)
@@ -92,7 +79,7 @@ theorem orientation_map_inverse_trans_of_tangentOrientationEquiv
     Orientation.map (Fin n) (A.symm.trans B)
       (Orientation.reindex ℝ E (finCongr hn) oA) =
         Orientation.reindex ℝ E (finCongr hn) oB := by
-  rw [orientation_map_reindex_comm]
+  rw [(Orientation.map_reindex _ _ _).symm]
   congr 1
   rw [← Topology.Manifold.tangentOrientationEquiv_self,
     Topology.Manifold.tangentOrientationEquiv_trans, ← hA,

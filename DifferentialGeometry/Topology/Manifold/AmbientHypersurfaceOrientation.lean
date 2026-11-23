@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Geometry.Manifold.Instances.Real
+public import DifferentialGeometry.Analysis.LinearAlgebra.OrientationReindex
 public import DifferentialGeometry.Topology.Manifold.BoundaryOrientationFrameChange
 public import DifferentialGeometry.Topology.Manifold.BoundaryOrientationVariation
 public import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
@@ -73,20 +74,6 @@ def ambientFrameInCharts (f : M → N) (hf : Continuous f) (ν : ∀ x, TangentS
       (ambientNormalFrameEquiv f ν h x.val)).trans
     (preferredChartTangentEquiv (𝓡 3) (f p) (f x.val) (ambientChartDomain_mem_right f hf p x))
 
-omit [IsManifold (𝓡 3) ∞ N] in
-private theorem orientation_map_reindex_two (A : E2 ≃ₗ[ℝ] E2) (q : Orientation ℝ E2 (Fin 2)) :
-    Orientation.map (Fin (Module.finrank ℝ E2)) A (Orientation.reindex ℝ E2 ambientSurfaceIndex q) =
-      Orientation.reindex ℝ E2 ambientSurfaceIndex (Orientation.map (Fin 2) A q) := by
-  induction q using Module.Ray.ind
-  rfl
-
-private theorem orientation_map_reindex_three (A : E3 ≃ₗ[ℝ] E3)
-    (q : Orientation ℝ E3 (Fin (Module.finrank ℝ E3))) :
-    Orientation.map (Fin 3) A (Orientation.reindex ℝ E3 ambientSpaceIndex q) =
-      Orientation.reindex ℝ E3 ambientSpaceIndex (Orientation.map _ A q) := by
-  induction q using Module.Ray.ind
-  rfl
-
 theorem ambient_chart_representation (f : M → N) (hf : Continuous f)
     (ν : ∀ x, TangentSpace (𝓡 3) (f x)) (h : ∀ x, Bijective (ambientNormalFrame f ν x))
     (o : SmoothOrientation (𝓡 3) N) (p : M) (x : ambientChartDomain f hf p) :
@@ -98,9 +85,9 @@ theorem ambient_chart_representation (f : M → N) (hf : Continuous f)
           (Orientation.reindex ℝ E3 ambientSpaceIndex (Orientation.map _
             (preferredChartTangentEquiv (𝓡 3) (f p) (f x.val) (ambientChartDomain_mem_right f hf p x)).toLinearEquiv
             (o.val (f x.val))))) := by
-  rw [ambientHypersurfaceOrientationField, orientation_map_reindex_two]
+  rw [ambientHypersurfaceOrientationField, (Orientation.map_reindex _ _ _).symm]
   congr 1
-  rw [← orientation_map_reindex_three]
+  rw [← (Orientation.map_reindex _ _ _).symm]
   have hchange := normalFirstOrientation_change_boundary
     (ambientNormalFrameEquiv f ν h x.val).toLinearEquiv
     (preferredChartTangentEquiv (𝓡 2) p x.val (ambientChartDomain_mem_left f hf p x)).symm.toLinearEquiv

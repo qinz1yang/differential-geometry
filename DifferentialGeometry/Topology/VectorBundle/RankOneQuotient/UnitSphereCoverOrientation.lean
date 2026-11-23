@@ -138,7 +138,7 @@ theorem unitTangentOrientation_chart_isLocallyConstant (h2 : finrank ℝ EB = 2)
   funext z
   simp only [Function.comp_apply]
   rw [unitSphere_preferredChartTangentEquiv hp p z.val z.property,
-    orientation_map_reindex_comm]
+    (Orientation.map_reindex _ _ _).symm]
 
 private theorem unitSphereSmoothOrientation_apply (h2 : finrank ℝ EB = 2) (h1 : finrank ℝ F = 1)
     (o : ManifoldOrientation (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) (TotalSpace F V) 3)
