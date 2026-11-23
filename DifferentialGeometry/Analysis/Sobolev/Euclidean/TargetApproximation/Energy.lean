@@ -309,11 +309,6 @@ namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
 
 local notation "E" => EuclideanSpace ℝ (Fin 2)
 
-private theorem plane_repr_direction (j : Fin 2) :
-    Complex.orthonormalBasisOneI.repr (Complex.orthonormalBasisOneI j) =
-      EuclideanSpace.single j (1 : ℝ) :=
-  Complex.orthonormalBasisOneI.repr_self j
-
 private theorem fderiv_comp_plane_repr
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (f : E → F) (z : ℂ) (j : Fin 2) :
@@ -322,7 +317,7 @@ private theorem fderiv_comp_plane_repr
       fderiv ℝ f (Complex.orthonormalBasisOneI.repr z) (EuclideanSpace.single j 1) := by
   erw [Complex.orthonormalBasisOneI.repr.toContinuousLinearEquiv.comp_right_fderiv]
   simp only [ContinuousLinearMap.comp_apply, LinearIsometryEquiv.coe_coe'',
-    plane_repr_direction]
+    Complex.orthonormalBasisOneI.repr_self]
   rfl
 
 private theorem norm_fderiv_comp_plane_repr

@@ -358,12 +358,6 @@ lemma substitution_identity_RHS_explicit_eq_symbolic
     cTermChartBilinear (I := I) (M := M) D K_0 η k h := by
   rfl
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-lemma cthickening_measurableSet
-    {h : ℝ} {K_0 : Set EuclN} :
-    MeasurableSet (Metric.cthickening |h| K_0) :=
-  Metric.isClosed_cthickening.measurableSet
-
 omit [NeZero (Module.finrank ℝ E)] in
 lemma weakPartial_aestronglyMeasurable_restrict
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]

@@ -28,16 +28,13 @@ namespace dominatedCutoffProfile
   have h : (4 : ℝ) * 0 - 1 ≤ 0 := by norm_num
   exact Real.smoothTransition.zero_of_nonpos h
 
-theorem _root_.DifferentialGeometry.Analysis.smoothStep.le_one (t : ℝ) : DifferentialGeometry.Analysis.smoothStep t ≤ 1 :=
-  Real.smoothTransition.le_one _
-
 theorem _root_.DifferentialGeometry.Analysis.smoothStep.le_four_mul {t : ℝ} (ht : 0 ≤ t) : DifferentialGeometry.Analysis.smoothStep t ≤ 4 * t := by
   by_cases h : t ≤ 1/4
   · rw [DifferentialGeometry.Analysis.smoothStep_of_le h]
     linarith
   · have h' : (1 : ℝ)/4 < t := lt_of_not_ge h
     have h1 : (1 : ℝ) < 4 * t := by linarith
-    have h2 : DifferentialGeometry.Analysis.smoothStep t ≤ 1 := Analysis.smoothStep.le_one t
+    have h2 : DifferentialGeometry.Analysis.smoothStep t ≤ 1 := Real.smoothTransition.le_one _
     linarith
 
 end dominatedCutoffProfile
