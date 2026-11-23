@@ -26,7 +26,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology
 
 universe u
-private abbrev OppositeSumOrientation.E3 := EuclideanSpace ℝ (Fin 3)
 
 noncomputable def orientedReflectChart (M : ConnectedClosedOrientedManifold.{u} 3) :
     OrientedBallChart M.opposite.toClosedOrientedManifold where

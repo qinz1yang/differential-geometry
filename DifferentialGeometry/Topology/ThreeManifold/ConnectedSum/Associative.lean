@@ -14,8 +14,6 @@ namespace DifferentialGeometry.Topology
 
 universe u
 
-private abbrev Associative.E3 := EuclideanSpace ℝ (Fin 3)
-
 theorem nonempty_orientedDiffeomorph_smoothConnectedSum_of_orientedDiffeomorph_right
     {M : ConnectedClosedOrientedManifold.{u} 3}
     {N N' : ConnectedClosedOrientedManifold.{u} 3}

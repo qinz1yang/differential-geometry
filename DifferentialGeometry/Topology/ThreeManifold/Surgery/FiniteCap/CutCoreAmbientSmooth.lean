@@ -12,10 +12,9 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-abbrev AmbientE2 := EuclideanSpace ℝ (Fin 2)
 abbrev AmbientBoundaryModel := (𝓡 2).prod (𝓡∂ 1)
 abbrev AmbientCollarModel := (𝓡 2).prod 𝓘(ℝ)
-abbrev AmbientHalfSpace := ModelProd AmbientE2 (EuclideanHalfSpace 1)
+abbrev AmbientHalfSpace := ModelProd (EuclideanSpace ℝ (Fin 2)) (EuclideanHalfSpace 1)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 variable [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]

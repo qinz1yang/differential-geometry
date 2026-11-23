@@ -35,7 +35,6 @@ open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.Manifo
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 abbrev CuttingCollarOrientation.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev CuttingCollarOrientation.E2 := EuclideanSpace ℝ (Fin 2)
 abbrev CuttingCollarOrientation.S2 := Metric.sphere (0 : CuttingCollarOrientation.E3) 1
 abbrev CuttingCollarOrientation.halfSpaceProdModel := (𝓡 2).prod (𝓡∂ 1)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
