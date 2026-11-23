@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Coordinates.Defs
 public import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.IntrinsicDerivative
 public import DifferentialGeometry.Geometry.Exponential.Variation.Jacobi
 
@@ -31,16 +32,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [T2Space (TangentBundle I M)]
   [SigmaCompactSpace M] [ConnectedSpace M]
 
-noncomputable def intrinsicFrameCLM
-    (g : SmoothRiemannianMetric I M) (p : M) : E →L[Real] E :=
-  LinearMap.toContinuousLinearMap
-    (normalFrame (I := I) g p).toLinearEquiv.toLinearMap
-
-noncomputable def intrinsicFrameCLE
-    (g : SmoothRiemannianMetric I M) (p : M) : E ≃L[Real] E := by
-  let L : E ≃ₗ[Real] E := (normalFrame (I := I) g p).toLinearEquiv
-  exact L.toContinuousLinearEquiv
-
 omit [CompleteSpace E] [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
   [ConnectedSpace M] in
@@ -61,18 +52,6 @@ section
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
-
-noncomputable def intrinsicFramedExp
-    [PseudoEMetricSpace M]
-    [RiemannianBundle (fun x : M => TangentSpace I x)]
-    [IsRiemannianManifold I M] [CompleteSpace M]
-    [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
-    (g : SmoothRiemannianMetric I M)
-    (hEnorm : forall x : M, forall v : TangentSpace I x,
-      ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
-    (p : M) : E → M :=
-  fun z => expMapIntrinsic (I := I) g hEnorm p
-    (show TangentSpace I p from intrinsicFrameCLM (I := I) g p z)
 
 omit [CompleteSpace E] [T2Space (TangentBundle I M)] in
 omit [ConnectedSpace M] in
@@ -440,22 +419,6 @@ theorem intrinsicFramedExp_eq_framedExpDiffeo
   rw [intrinsicFrameDiffeo_source] at hz
   exact (intrinsicFrame_eq_of_mem (I := I) g hEnorm p hz.2).trans
     (framedExp_eq_expMap (I := I) g p hz.1).symm
-
-noncomputable def intrinsicFrameMetric
-    [PseudoEMetricSpace M]
-    [RiemannianBundle (fun x : M => TangentSpace I x)]
-    [IsRiemannianManifold I M] [CompleteSpace M]
-    [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
-    (g : SmoothRiemannianMetric I M)
-    (hEnorm : forall x : M, forall v : TangentSpace I x,
-      ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
-    (p : M) : E → E →L[Real] E →L[Real] Real :=
-  fun z =>
-    let F : E → M := intrinsicFramedExp (I := I) g hEnorm p
-    let D : E →L[Real] TangentSpace I (F z) :=
-      mfderiv (modelWithCornersSelf Real E) I F z
-    (ContinuousLinearMap.precomp Real D).comp
-      ((g.inner (F z)).comp D)
 
 omit [CompleteSpace E] [T2Space (TangentBundle I M)] in
 omit [ConnectedSpace M] in

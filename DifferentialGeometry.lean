@@ -10571,6 +10571,7 @@ public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.BallCha
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.BallImage
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.ClosedBallImage
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Coordinates
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Coordinates.Defs
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Jacobi
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.JacobiJets
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.MetricJets
