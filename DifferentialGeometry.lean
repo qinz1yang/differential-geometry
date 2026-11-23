@@ -8665,7 +8665,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryMinimizerC
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryNormalHessian
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOpenGeodesic
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalAliveIndexAdapter
-public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalAngularJacobi
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalChartFrame
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalChartNormalFrame
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalChartParallel
