@@ -3169,7 +3169,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatFourthWeakDe
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatGradientEquation
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatGradientScalarSource
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatGradientSourceRegularity
-public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatGradientTensorEquation
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatGradientTimeDual
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatGradientTimeEquation
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatGradientTimeRegularity
