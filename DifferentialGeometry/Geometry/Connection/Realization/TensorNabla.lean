@@ -137,19 +137,6 @@ theorem Psi_tensorialAt_right
   smul := fun hf hY => Psi_smul_right I M cov α hα hf hY
   add := fun hY hY' => Psi_add_right I M cov α hα hY hY'
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-private theorem dual_section_mdiff
-    (α : Cₛ^∞⟮I; E →L[ℝ] ℝ, (_root_.Bundle.dual ℝ (TangentSpace I : M → Type _))⟯)
-    (x : M) : MDiffAtDual I M (α : Π x : M,
-      (_root_.Bundle.dual ℝ (TangentSpace I : M → Type _)) x) x :=
-  α.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-private theorem vec_section_mdiff
-    (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
-    MDiffAtVec I M (Y : Π x : M, TangentSpace I x) x :=
-  Y.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
-
 noncomputable def dualCovariantDerivativeFun
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (α : Π x : M, (_root_.Bundle.dual ℝ (TangentSpace I : M → Type _)) x)
@@ -205,9 +192,9 @@ theorem dualCovariantDerivativeFun_isCovOn
     obtain ⟨Y, hYx⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)
       (V := (TangentSpace I : M → Type _)) (n := (⊤ : ℕ∞)) x w
     have hV_diff : MDiffAtVec I M (V : Π x : M, TangentSpace I x) x :=
-      vec_section_mdiff I M V x
+      V.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
     have hY_diff : MDiffAtVec I M (Y : Π x : M, TangentSpace I x) x :=
-      vec_section_mdiff I M Y x
+      Y.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
     rw [show (v : TangentSpace I x) = (V : Π x : M, TangentSpace I x) x from hVx.symm]
     rw [show (w : TangentSpace I x) = (Y : Π x : M, TangentSpace I x) x from hYx.symm]
     rw [add_apply, add_apply]
@@ -237,9 +224,9 @@ theorem dualCovariantDerivativeFun_isCovOn
     obtain ⟨Y, hYx⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)
       (V := (TangentSpace I : M → Type _)) (n := (⊤ : ℕ∞)) x w
     have hV_diff : MDiffAtVec I M (V : Π x : M, TangentSpace I x) x :=
-      vec_section_mdiff I M V x
+      V.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
     have hY_diff : MDiffAtVec I M (Y : Π x : M, TangentSpace I x) x :=
-      vec_section_mdiff I M Y x
+      Y.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
     rw [show (v : TangentSpace I x) = (V : Π x : M, TangentSpace I x) x from hVx.symm]
     rw [show (w : TangentSpace I x) = (Y : Π x : M, TangentSpace I x) x from hYx.symm]
     rw [dualCovariantDerivativeFun_apply I M cov (g • α) hgα hV_diff hY_diff]
@@ -312,9 +299,9 @@ private theorem dualCov_section_smooth
   have h_eq : ∀ x, (dualCovariantDerivativeFun I M cov α x) (Y x) (Z x) =
       mvfderiv (I := I) (fun y => α y (Z y)) x (Y x) - α x (cov Z x (Y x)) := by
     intro x
-    have hα := dual_section_mdiff I M α x
-    have hY := vec_section_mdiff I M Y x
-    have hZ := vec_section_mdiff I M Z x
+    have hα : MDiffAtDual I M α x := α.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
+    have hY : MDiffAtVec I M Y x := Y.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
+    have hZ : MDiffAtVec I M Z x := Z.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
     rw [dualCovariantDerivativeFun_apply I M cov α hα hY hZ]
     rfl
   intro x₀
