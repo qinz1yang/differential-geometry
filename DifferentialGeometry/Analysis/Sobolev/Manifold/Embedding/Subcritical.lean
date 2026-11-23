@@ -5,6 +5,7 @@ public import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
 public import Mathlib.MeasureTheory.Function.LpSpace.Complete
 public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
+public import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Manifold
 public import DifferentialGeometry.Analysis.Sobolev.Manifold.Measure.UniformChartComparison
 public import DifferentialGeometry.Analysis.Sobolev.Manifold.Rellich.Compactness
 
@@ -592,15 +593,6 @@ theorem eLpNorm_p_star_le_const_mul_wkpNorm_of_memWkp
 
 end EuclideanSubcritical
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-private lemma measurable_pou_mul_subcrit
-    (ρ : SmoothPartitionOfUnity M I M Set.univ) (α : M)
-    {u : M → ℝ} (hu : Measurable u) :
-    Measurable (fun x : M => (ρ α : C^∞⟮I, M; ℝ⟯) x * u x) := by
-  have hcont : Continuous (fun x : M => (ρ α : C^∞⟮I, M; ℝ⟯) x) :=
-    (ρ α).contMDiff.continuous
-  exact hcont.measurable.mul hu
-
 lemma isCompact_toEuclidean_image_extChartAt_tsupport_chartAtlasPOU_and_subset_chartTargetEuclid
     [T2Space M] [SigmaCompactSpace M] [CompactSpace M] (α : M) :
     IsCompact (toEuclidean ''
@@ -811,7 +803,7 @@ private theorem perChart_eLpNorm_pStar_le
   have h_support : tsupport (fun x : M => (ρ α : C^∞⟮I, M; ℝ⟯) x * u x) ⊆ Kα :=
     tsupport_pou_mul_fun_subset (I := I) (M := M) ρ α u
   have h_meas : Measurable (fun x : M => (ρ α : C^∞⟮I, M; ℝ⟯) x * u x) :=
-    measurable_pou_mul_subcrit (I := I) (M := M) ρ α hu_meas
+    measurable_pou_mul (I := I) (M := M) ρ α hu_meas
   have h_bridge :
       eLpNorm (fun x : M => (ρ α : C^∞⟮I, M; ℝ⟯) x * u x) p_star
           (DifferentialGeometry.Integral.Measure.riemannianMeasure (I := I) g
@@ -885,20 +877,6 @@ private theorem perChart_eLpNorm_pStar_le
     _ ≤ ENNReal.ofReal C_α *
           (C_d * wkpNormChart (I := I) (M := M) 1 p_enn u) := by gcongr
     _ = K_α * wkpNormChart (I := I) (M := M) 1 p_enn u := by rw [hK_α_def]; ring
-
-private theorem chartAtlasPOU_pou_decomp_subcritical
-    [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
-    (u : M → ℝ) (x : M) :
-    u x = ∑ α ∈ DifferentialGeometry.Integral.Measure.chartAtlasPOUFinset
-      (I := I) (M := M),
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α : M → ℝ) x * u x := by
-  classical
-  have hsum : ∑ α ∈ DifferentialGeometry.Integral.Measure.chartAtlasPOUFinset
-      (I := I) (M := M),
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α : M → ℝ) x = 1 :=
-    DifferentialGeometry.Analysis.Sobolev.Chart.chartAtlasPOU_finset_sum_eq_one
-      (I := I) (M := M) x
-  rw [← Finset.sum_mul, hsum, one_mul]
 
 private noncomputable def perChartConst_pStar
     [CompactSpace M] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
@@ -993,7 +971,7 @@ theorem sobolev_closed
     rw [Finset.sum_apply]
     change u x = ∑ α ∈ S,
       (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α : M → ℝ) x * u x
-    exact chartAtlasPOU_pou_decomp_subcritical (I := I) (M := M) u x
+    exact chartAtlasPOU_pou_decomp (I := I) (M := M) u x
   rw [h_eLpNorm_eq]
   have h_aesm : ∀ α ∈ S,
       AEStronglyMeasurable
@@ -1006,7 +984,7 @@ theorem sobolev_closed
     have h_meas : Measurable (fun x : M =>
         (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
           : C^∞⟮I, M; ℝ⟯) x * u x) :=
-      measurable_pou_mul_subcrit (I := I) (M := M)
+      measurable_pou_mul (I := I) (M := M)
         (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α hu_meas
     exact h_meas.aestronglyMeasurable
   have h_minkowski :

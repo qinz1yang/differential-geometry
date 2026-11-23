@@ -1058,20 +1058,20 @@ namespace Analysis
 namespace Sobolev
 namespace Chart
 
-variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
+local instance Compactness.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 variable [T2Space M] [CompactSpace M] [I.Boundaryless]
 
 omit [I.Boundaryless] in
-private lemma chartAtlasPOU_measurable (α : M) :
+lemma chartAtlasPOU_measurable (α : M) :
     Measurable
       ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
         : C^∞⟮I, M; ℝ⟯) : M → ℝ) :=
@@ -1079,14 +1079,14 @@ private lemma chartAtlasPOU_measurable (α : M) :
     : C^∞⟮I, M; ℝ⟯).contMDiff.continuous).measurable
 
 omit [I.Boundaryless] in
-private lemma pou_mul_measurable (α : M) {u : M → ℝ} (hu : Measurable u) :
+lemma pou_mul_measurable (α : M) {u : M → ℝ} (hu : Measurable u) :
     Measurable (fun x : M =>
       (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
         : C^∞⟮I, M; ℝ⟯) x * u x) :=
   (chartAtlasPOU_measurable (I := I) (M := M) α).mul hu
 
 omit [I.Boundaryless] in
-private lemma pou_mul_sub_measurable (α : M) {u v : M → ℝ}
+lemma pou_mul_sub_measurable (α : M) {u v : M → ℝ}
     (hu : Measurable u) (hv : Measurable v) :
     Measurable (fun x : M =>
       ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
@@ -1097,7 +1097,7 @@ private lemma pou_mul_sub_measurable (α : M) {u v : M → ℝ}
     ((chartAtlasPOU_measurable (I := I) (M := M) α).mul hv)
 
 omit [I.Boundaryless] in
-private lemma tsupport_pou_mul_subset_tsupport_pou
+lemma tsupport_pou_mul_subset_tsupport_pou
     (α : M) (u : M → ℝ) :
     tsupport (fun x : M =>
       (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
@@ -1115,7 +1115,7 @@ private lemma tsupport_pou_mul_subset_tsupport_pou
   exact tsupport_smul_subset_left _ _
 
 omit [I.Boundaryless] in
-private lemma tsupport_pou_mul_sub_subset_tsupport_pou
+lemma tsupport_pou_mul_sub_subset_tsupport_pou
     (α : M) (u v : M → ℝ) :
     tsupport (fun x : M =>
       ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
@@ -1297,7 +1297,7 @@ private lemma tsupport_chartPushedRaw_pou_mul_sub_subset_chartCompact
   rw [tsupport]
   exact h_chartCompact_closed.closure_subset_iff.mpr h_support_sub
 
-private lemma memLp_pou_mul_riemannianMeasure
+lemma memLp_pou_mul_riemannianMeasure
     (g : DifferentialGeometry.SmoothRiemannianMetric I M)
     {p : ℝ} (hp_one : 1 < p)
     {u : M → ℝ} (hu_meas : Measurable u)

@@ -570,150 +570,6 @@ private local instance : BorelSpace M := ⟨rfl⟩
 variable [T2Space M] [CompactSpace M] [I.Boundaryless]
 
 omit [I.Boundaryless] in
-private lemma chartAtlasPOU_measurable_aux (α : M) :
-    Measurable
-      ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-        : C^∞⟮I, M; ℝ⟯) : M → ℝ) :=
-  ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-    : C^∞⟮I, M; ℝ⟯).contMDiff.continuous).measurable
-
-omit [I.Boundaryless] in
-private lemma pou_mul_measurable_aux (α : M) {u : M → ℝ} (hu : Measurable u) :
-    Measurable (fun x : M =>
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-        : C^∞⟮I, M; ℝ⟯) x * u x) :=
-  (chartAtlasPOU_measurable_aux (I := I) (M := M) α).mul hu
-
-omit [I.Boundaryless] in
-private lemma pou_mul_sub_measurable_aux (α : M) {u v : M → ℝ}
-    (hu : Measurable u) (hv : Measurable v) :
-    Measurable (fun x : M =>
-      ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-          : C^∞⟮I, M; ℝ⟯) x * u x) -
-        ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-          : C^∞⟮I, M; ℝ⟯) x * v x)) :=
-  ((chartAtlasPOU_measurable_aux (I := I) (M := M) α).mul hu).sub
-    ((chartAtlasPOU_measurable_aux (I := I) (M := M) α).mul hv)
-
-omit [I.Boundaryless] in
-private lemma tsupport_pou_mul_subset_tsupport_pou_aux
-    (α : M) (u : M → ℝ) :
-    tsupport (fun x : M =>
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-        : C^∞⟮I, M; ℝ⟯) x * u x) ⊆
-      tsupport ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-        : C^∞⟮I, M; ℝ⟯) : M → ℝ) := by
-  have h_eq : (fun x : M =>
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-        : C^∞⟮I, M; ℝ⟯) x * u x) =
-      (fun x : M =>
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-          : C^∞⟮I, M; ℝ⟯) x • u x) := by
-    funext x; rfl
-  rw [h_eq]
-  exact tsupport_smul_subset_left _ _
-
-omit [I.Boundaryless] in
-private lemma tsupport_pou_mul_sub_subset_tsupport_pou_aux
-    (α : M) (u v : M → ℝ) :
-    tsupport (fun x : M =>
-      ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-          : C^∞⟮I, M; ℝ⟯) x * u x) -
-        ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-          : C^∞⟮I, M; ℝ⟯) x * v x)) ⊆
-      tsupport ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-        : C^∞⟮I, M; ℝ⟯) : M → ℝ) := by
-  classical
-  have h_support : Function.support (fun x : M =>
-      ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-          : C^∞⟮I, M; ℝ⟯) x * u x) -
-        ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-          : C^∞⟮I, M; ℝ⟯) x * v x)) ⊆
-      Function.support (fun x : M =>
-          (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-            : C^∞⟮I, M; ℝ⟯) x * u x) ∪
-        Function.support (fun x : M =>
-          (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-            : C^∞⟮I, M; ℝ⟯) x * v x) := by
-    intro x hx
-    by_contra hcontra
-    apply hx
-    rw [Set.mem_union, not_or] at hcontra
-    obtain ⟨hu_zero, hv_zero⟩ := hcontra
-    have hu_eq :
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-          : C^∞⟮I, M; ℝ⟯) x * u x = 0 :=
-      Function.notMem_support.mp hu_zero
-    have hv_eq :
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-          : C^∞⟮I, M; ℝ⟯) x * v x = 0 :=
-      Function.notMem_support.mp hv_zero
-    change ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-        : C^∞⟮I, M; ℝ⟯) x * u x) -
-        ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-          : C^∞⟮I, M; ℝ⟯) x * v x) = 0
-    rw [hu_eq, hv_eq, sub_zero]
-  have h_tsupp_closed : IsClosed
-      (tsupport ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-        : C^∞⟮I, M; ℝ⟯) : M → ℝ)) := isClosed_tsupport _
-  rw [tsupport]
-  refine h_tsupp_closed.closure_subset_iff.mpr ?_
-  intro x hx
-  rcases h_support hx with hu_support | hv_support
-  · exact tsupport_pou_mul_subset_tsupport_pou_aux (I := I) (M := M) α u
-      (subset_tsupport _ hu_support)
-  · exact tsupport_pou_mul_subset_tsupport_pou_aux (I := I) (M := M) α v
-      (subset_tsupport _ hv_support)
-
-private lemma memLp_pou_mul_riemannianMeasure_aux
-    (g : DifferentialGeometry.SmoothRiemannianMetric I M)
-    {p : ℝ} (hp_one : 1 < p)
-    {u : M → ℝ} (hu_meas : Measurable u)
-    (hu : MemWkpChart (I := I) (M := M) 1 (ENNReal.ofReal p) u)
-    (α : M) :
-    MemLp (fun x : M =>
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-          : C^∞⟮I, M; ℝ⟯) x * u x) (ENNReal.ofReal p)
-        (DifferentialGeometry.Integral.Measure.riemannianMeasure (I := I) g
-          (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M)) := by
-  classical
-  have hp_le : (1 : ℝ≥0∞) ≤ ENNReal.ofReal p := by
-    simpa using (ENNReal.ofReal_le_ofReal hp_one.le :
-      ENNReal.ofReal (1 : ℝ) ≤ ENNReal.ofReal p)
-  have hp_top : ENNReal.ofReal p ≠ ⊤ := ENNReal.ofReal_ne_top
-  have h_raw_w1p :
-      DeGiorgi.MemW1p (d := Module.finrank ℝ E) (ENNReal.ofReal p)
-        (chartPushedRaw (I := I) (M := M) α
-          (fun x : M =>
-            (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-              : C^∞⟮I, M; ℝ⟯) x * u x))
-        (chartTargetEuclid (I := I) (M := M) α) :=
-    memW1p_chartPushedRaw_pou_mul_of_memWkpChart (I := I) (M := M) hu α
-  have h_raw_memLp :
-      MemLp (chartPushedRaw (I := I) (M := M) α
-          (fun x : M =>
-            (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-              : C^∞⟮I, M; ℝ⟯) x * u x)) (ENNReal.ofReal p)
-        ((volume : Measure (EuclideanSpace ℝ
-            (Fin (Module.finrank ℝ E)))).restrict
-          (chartTargetEuclid (I := I) (M := M) α)) := h_raw_w1p.1
-  set K : Set M := tsupport ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-    : C^∞⟮I, M; ℝ⟯) : M → ℝ)
-  have hK_compact : IsCompact K :=
-    (isClosed_tsupport _).isCompact
-  have hK_sub : K ⊆ (chartAt H α).source :=
-    DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate (I := I) (M := M) α
-  obtain ⟨C, _hC_pos, hC_bnd⟩ :=
-    eLpNorm_riemannianMeasure_le_const_mul_eLpNorm_chartPushedRaw_uniform_of_subset
-      (I := I) (M := M) g α hK_compact hK_sub hp_le hp_top
-  have h_bnd := hC_bnd
-    (pou_mul_measurable_aux (I := I) (M := M) α hu_meas)
-    (tsupport_pou_mul_subset_tsupport_pou_aux (I := I) (M := M) α u)
-  refine lt_of_le_of_lt h_bnd ?_
-  apply ENNReal.mul_lt_top ENNReal.ofReal_lt_top
-  exact h_raw_memLp.eLpNorm_lt_top
-
-omit [I.Boundaryless] in
 private lemma eLpNorm_pou_mul_diff_riemannianMeasure_le
     (g : DifferentialGeometry.SmoothRiemannianMetric I M)
     {p : ℝ} (hp_one : 1 < p) (α : M) :
@@ -751,8 +607,8 @@ private lemma eLpNorm_pou_mul_diff_riemannianMeasure_le
       (I := I) (M := M) g α hK_compact hK_sub hp_le hp_top
   refine ⟨C, hC_pos, ?_⟩
   intro u v hu_meas hv_meas
-  have h_diff_meas := pou_mul_sub_measurable_aux (I := I) (M := M) α hu_meas hv_meas
-  have h_diff_support := tsupport_pou_mul_sub_subset_tsupport_pou_aux
+  have h_diff_meas := pou_mul_sub_measurable (I := I) (M := M) α hu_meas hv_meas
+  have h_diff_support := tsupport_pou_mul_sub_subset_tsupport_pou
     (I := I) (M := M) α u v
   exact hC_bnd h_diff_meas h_diff_support
 
@@ -994,7 +850,7 @@ private lemma exists_riemannianMeasure_limit_pou_mul
     (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
       : C^∞⟮I, M; ℝ⟯) x * u (φ k) x with hf_seq_def
   have hf_seq_mem : ∀ n, MemLp (fSeq n) (ENNReal.ofReal p) μ_g := fun n =>
-    memLp_pou_mul_riemannianMeasure_aux (I := I) (M := M) g hp_one
+    memLp_pou_mul_riemannianMeasure (I := I) (M := M) g hp_one
       (hu_meas (φ n)) (hu_mem (φ n)) α
   have hp_fact : Fact (1 ≤ ENNReal.ofReal p) := ⟨by
     simpa using (ENNReal.ofReal_le_ofReal hp_one.le :

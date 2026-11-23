@@ -17,6 +17,46 @@ namespace Analysis
 namespace Sobolev
 namespace Chart
 
+section
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+private local instance : MeasurableSpace E := borel E
+private local instance : BorelSpace E := ⟨rfl⟩
+local instance Manifold.instMeasurableSpace_differentialGeometry_pou : MeasurableSpace M := borel M
+private local instance : BorelSpace M := ⟨rfl⟩
+
+omit [IsManifold I ∞ M] in
+omit [FiniteDimensional ℝ E] in
+lemma measurable_pou_mul
+    (ρ : SmoothPartitionOfUnity M I M Set.univ) (α : M)
+    {u : M → ℝ} (hu : Measurable u) :
+    Measurable (fun x : M => (ρ α : C^∞⟮I, M; ℝ⟯) x * u x) := by
+  have hcont : Continuous (fun x : M => (ρ α : C^∞⟮I, M; ℝ⟯) x) :=
+    (ρ α).contMDiff.continuous
+  exact hcont.measurable.mul hu
+
+theorem chartAtlasPOU_pou_decomp
+    [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
+    (u : M → ℝ) (x : M) :
+    u x = ∑ α ∈ DifferentialGeometry.Integral.Measure.chartAtlasPOUFinset
+      (I := I) (M := M),
+        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α : M → ℝ) x * u x := by
+  classical
+  have hsum : ∑ α ∈ DifferentialGeometry.Integral.Measure.chartAtlasPOUFinset
+      (I := I) (M := M),
+        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α : M → ℝ) x = 1 :=
+    DifferentialGeometry.Analysis.Sobolev.Chart.chartAtlasPOU_finset_sum_eq_one
+      (I := I) (M := M) x
+  rw [← Finset.sum_mul, hsum, one_mul]
+
+end
+
+section
+
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -65,30 +105,6 @@ private lemma tsupport_pou_mul_subset_tsupport_pou'
   rw [h_eq]
   exact tsupport_smul_subset_left
     (f := fun x : M => ((ρ α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) (g := u)
-
-omit [IsManifold I ∞ M] in
-omit [FiniteDimensional ℝ E] in
-private lemma measurable_pou_mul
-    (ρ : SmoothPartitionOfUnity M I M Set.univ) (α : M)
-    {u : M → ℝ} (hu : Measurable u) :
-    Measurable (fun x : M => (ρ α : C^∞⟮I, M; ℝ⟯) x * u x) := by
-  have hcont : Continuous (fun x : M => (ρ α : C^∞⟮I, M; ℝ⟯) x) :=
-    (ρ α).contMDiff.continuous
-  exact hcont.measurable.mul hu
-
-private theorem chartAtlasPOU_pou_decomp
-    [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
-    (u : M → ℝ) (x : M) :
-    u x = ∑ α ∈ DifferentialGeometry.Integral.Measure.chartAtlasPOUFinset
-      (I := I) (M := M),
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α : M → ℝ) x * u x := by
-  classical
-  have hsum : ∑ α ∈ DifferentialGeometry.Integral.Measure.chartAtlasPOUFinset
-      (I := I) (M := M),
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α : M → ℝ) x = 1 :=
-    DifferentialGeometry.Analysis.Sobolev.Chart.chartAtlasPOU_finset_sum_eq_one
-      (I := I) (M := M) x
-  rw [← Finset.sum_mul, hsum, one_mul]
 
 private theorem perChart_eLpNorm_le
     [T2Space M] [SigmaCompactSpace M] [CompactSpace M] [I.Boundaryless]
@@ -411,6 +427,8 @@ theorem eLpNorm_riemannianMeasure_le_const_mul_wkpNormChart_of_le_exponent
     exact le_max_right _ _
   rw [hD_eq] at h_max_le
   exact h_max_le
+
+end
 
 end Chart
 end Sobolev
