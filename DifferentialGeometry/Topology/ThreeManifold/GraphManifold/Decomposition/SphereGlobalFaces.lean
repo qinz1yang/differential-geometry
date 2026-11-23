@@ -26,12 +26,7 @@ def sphereGlobalFaceFunctions : GlobalFaceFunctionsWithLocalCorners (sphereRowsW
 def spherePreparedGraphManifoldRows : PreparedGraphManifoldRows sphereW (BoundaryTori.empty sphereW) :=
   (spherePreparedW J).toGraphManifoldRows
 
-theorem spherePreparedGraphManifoldRows_rows : (spherePreparedGraphManifoldRows J).rows = sphereRowsW J :=
-  rfl
 
-theorem spherePreparedGraphManifoldRows_globalFaces :
-    (spherePreparedGraphManifoldRows J).globalFaces = sphereGlobalFaceFunctions J :=
-  rfl
 
 def sphereLabelledCornerCompatibility :
     CornerCompatibility (spherePreparedGraphManifoldRows J) sphereEdgeLayer sphereCircleRegion
@@ -42,9 +37,6 @@ def spherePreparedAdaptedEdgeRimData :
     AdaptedEdgeRimWithLocalCorners (spherePreparedGraphManifoldRows J) (sphereSafe J) :=
   (sphereAdaptedEdgeRimData J).toAdaptedEdgeRim
 
-theorem spherePreparedAdaptedEdgeRimData_labelled :
-    (spherePreparedAdaptedEdgeRimData J).labelled = sphereLabelledCornerCompatibility J :=
-  rfl
 
 theorem sphereGlobalFaces_canonicalWitness (e : sphereEdgeBundle.EdgeEnd) :
     ∃ V : TopologicalSpace.Opens sphereCircleBaseOpens,
@@ -74,8 +66,5 @@ theorem nonempty_adaptedEdgeRimData_sphere :
       (sphereSafe sphereJunctions)) :=
   ⟨sphereJointPreparedAdaptedEdgeRimData⟩
 
-theorem sphereJointPreparedAdaptedEdgeRimData_handleCount :
-    sphereJointPreparedAdaptedEdgeRimData.edges.handleCount = 2 :=
-  rfl
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

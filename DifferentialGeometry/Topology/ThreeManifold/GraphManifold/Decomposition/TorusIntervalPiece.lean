@@ -104,9 +104,6 @@ def torusIntervalPieceDiffeo :
       (torusIntervalPiece F hF hFb hFi).Piece :=
   torusIccProdDiffeomorph.symm
 
-theorem torusIntervalPiece_map_diffeo (p : Torus × Icc (0 : ℝ) 1) :
-    (torusIntervalPiece F hF hFb hFi).map (torusIntervalPieceDiffeo F hF hFb hFi p) = F p :=
-  rfl
 
 theorem range_torusIntervalPiece : range (torusIntervalPiece F hF hFb hFi).map = range F :=
   rfl

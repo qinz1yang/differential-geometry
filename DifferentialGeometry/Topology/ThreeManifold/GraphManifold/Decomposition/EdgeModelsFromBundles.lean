@@ -111,9 +111,6 @@ def frontierOpensEquiv {B : Type u} [TopologicalSpace B] (S : Set B) :
     left_inv := fun _ => rfl
     right_inv := fun _ => rfl }
 
-theorem frontierOpensEquiv_val {B : Type u} [TopologicalSpace B] (S : Set B)
-    (e : {c : B // c ∈ frontier S}) : ((frontierOpensEquiv S e).1 : B) = e.1 :=
-  rfl
 
 end Components
 
