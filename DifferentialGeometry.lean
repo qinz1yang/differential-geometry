@@ -12371,7 +12371,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HliftBridge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HnegDefect
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Hold
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HoldGood
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HoldRig
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Hone
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HoneSlack
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HopenOpen
