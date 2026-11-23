@@ -486,8 +486,8 @@ private theorem density_dominated : ∀ (P Q n : ℕ) (U Z M : Set (EuclideanSpa
     _ ≤ θ x * (C ^ n * 1) := by gcongr
     _ = C ^ n * θ x := by ring
 
-private theorem pushforward_is_current : ∀ (P Q n : ℕ) (U : Set (EuclideanSpace ℝ (Fin P))) (V : Set (EuclideanSpace ℝ (Fin Q))), IsOpen U → IsOpen V → ∀ (T : CurrentOn U n) (M : Set (EuclideanSpace ℝ (Fin P))) (θ : EuclideanSpace ℝ (Fin P) → ℝ) (ξ : EuclideanSpace ℝ (Fin P) → NVector (EuclideanSpace ℝ (Fin P)) n) (f : EuclideanSpace ℝ (Fin P) → EuclideanSpace ℝ (Fin Q)) (L : EuclideanSpace ℝ (Fin P) → (EuclideanSpace ℝ (Fin P) →L[ℝ] EuclideanSpace ℝ (Fin Q))), IsRectifiableTriple U n M θ ξ → (∀ ω : TestFormOn U n, T ω = rectifiableCurrentIntegral n M θ ξ ω) → ContinuousOn f U → (∀ K, IsCompact K → K ⊆ V → IsCompact (f ⁻¹' K ∩ T.support)) → AEStronglyMeasurable L ((μHE[n] : Measure (EuclideanSpace ℝ (Fin P))).restrict M) → (∀ K : Set (EuclideanSpace ℝ (Fin P)), IsCompact K → K ⊆ U → ∃ C : ℝ, ∀ x ∈ M ∩ K, ‖L x‖ ≤ C) → ∃ S : CurrentOn V n, ∀ ω : TestFormOn V n, S ω = ∫ x in M, θ x * nVectorPushforward n (L x) (ξ x) ((ω : EuclideanForm (EuclideanSpace ℝ (Fin Q)) n) (f x)) ∂(μHE[n] : Measure (EuclideanSpace ℝ (Fin P))) := by
-  intro P Q n U V hU hV T M θ ξ f L hT hTrep hf hprop hLm hLb
+private theorem pushforward_is_current : ∀ (P Q n : ℕ) (U : Set (EuclideanSpace ℝ (Fin P))) (V : Set (EuclideanSpace ℝ (Fin Q))), IsOpen U → ∀ (T : CurrentOn U n) (M : Set (EuclideanSpace ℝ (Fin P))) (θ : EuclideanSpace ℝ (Fin P) → ℝ) (ξ : EuclideanSpace ℝ (Fin P) → NVector (EuclideanSpace ℝ (Fin P)) n) (f : EuclideanSpace ℝ (Fin P) → EuclideanSpace ℝ (Fin Q)) (L : EuclideanSpace ℝ (Fin P) → (EuclideanSpace ℝ (Fin P) →L[ℝ] EuclideanSpace ℝ (Fin Q))), IsRectifiableTriple U n M θ ξ → (∀ ω : TestFormOn U n, T ω = rectifiableCurrentIntegral n M θ ξ ω) → ContinuousOn f U → (∀ K, IsCompact K → K ⊆ V → IsCompact (f ⁻¹' K ∩ T.support)) → AEStronglyMeasurable L ((μHE[n] : Measure (EuclideanSpace ℝ (Fin P))).restrict M) → (∀ K : Set (EuclideanSpace ℝ (Fin P)), IsCompact K → K ⊆ U → ∃ C : ℝ, ∀ x ∈ M ∩ K, ‖L x‖ ≤ C) → ∃ S : CurrentOn V n, ∀ ω : TestFormOn V n, S ω = ∫ x in M, θ x * nVectorPushforward n (L x) (ξ x) ((ω : EuclideanForm (EuclideanSpace ℝ (Fin Q)) n) (f x)) ∂(μHE[n] : Measure (EuclideanSpace ℝ (Fin P))) := by
+  intro P Q n U V hU T M θ ξ f L hT hTrep hf hprop hLm hLb
   have hnull := rectifiable_support_null P n U T M θ ξ hT hTrep
   have hfm : AEMeasurable f ((μHE[n] : Measure (EuclideanSpace ℝ (Fin P))).restrict M) :=
     (hf.aemeasurable hU.measurableSet).mono_set hT.subset
@@ -513,7 +513,7 @@ theorem lipschitz_pushforward_isIntegerMultiplicity : ∀ (P Q n : ℕ) (U : Set
   obtain ⟨M, θ, ξ, hMθξ, hθ, hTrep⟩ := hT
   obtain ⟨L, hLderiv, hLmeas, hLbdd⟩ :=
     tangential_differential_exists P Q n U M θ ξ f hU hMθξ hf
-  obtain ⟨S, hS⟩ := pushforward_is_current P Q n U V hU hV T M θ ξ f L hMθξ hTrep
+  obtain ⟨S, hS⟩ := pushforward_is_current P Q n U V hU T M θ ξ f L hMθξ hTrep
     hf.continuousOn hproper hLmeas hLbdd
   exact ⟨S, ⟨M, θ, ξ, L, hMθξ, hTrep, hLderiv, hS⟩,
     pushforward_integrality P Q n U V hU hV T M θ ξ f L S hMθξ hθ hTrep hf hfUV
