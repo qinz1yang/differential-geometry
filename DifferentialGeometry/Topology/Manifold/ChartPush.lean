@@ -241,13 +241,6 @@ theorem isOpen_chart_image_ball
   c.toOpenPartialHomeomorph.isOpen_image_of_subset_source Metric.isOpen_ball
     (Metric.ball_subset_closedBall.trans hc)
 
-theorem isClosed_chart_image_closedBall [T2Space Y]
-    (hc : Metric.closedBall (0 : EuclideanSpace ℝ (Fin (n + 1))) 2 ⊆ c.source)
-    {r : ℝ} (hr : r ≤ 2) :
-    IsClosed (c '' Metric.closedBall (0 : EuclideanSpace ℝ (Fin (n + 1))) r) :=
-  ((isCompact_closedBall (0 : EuclideanSpace ℝ (Fin (n + 1))) r).image_of_continuousOn
-    (c.contMDiffOn.continuousOn.mono ((Metric.closedBall_subset_closedBall hr).trans hc))).isClosed
-
 theorem isLocalDiffeomorphAt_chartPush [T2Space Y]
     (hc : Metric.closedBall (0 : EuclideanSpace ℝ (Fin (n + 1))) 2 ⊆ c.source) {B η : ℝ}
     (hB : ∀ x, |deriv Real.smoothTransition x| ≤ B) (hη : 0 ≤ η) (hηB : η * B ≤ 1 / 4) {y : Y}
@@ -287,8 +280,11 @@ theorem isLocalDiffeomorphAt_chartPush [T2Space Y]
     have hid : IsLocalDiffeomorphAt (𝓡 (n + 1)) (𝓡 (n + 1)) ∞ (id : Y → Y) y :=
       (Diffeomorph.refl (𝓡 (n + 1)) Y ∞).isLocalDiffeomorph y
     refine DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq ?_ hid
-    filter_upwards [(isClosed_chart_image_closedBall hc (by norm_num)).isOpen_compl.mem_nhds hy32]
-      with z hz
+    filter_upwards [
+      (((isCompact_closedBall (0 : EuclideanSpace ℝ (Fin (n + 1))) (3 / 2)).image_of_continuousOn
+        (c.contMDiffOn.continuousOn.mono
+          ((Metric.closedBall_subset_closedBall (by norm_num)).trans hc))).isClosed).isOpen_compl.mem_nhds
+        hy32] with z hz
     exact chartPush_eq_self η hz
 
 theorem mem_chart_image_ball_chartPush
