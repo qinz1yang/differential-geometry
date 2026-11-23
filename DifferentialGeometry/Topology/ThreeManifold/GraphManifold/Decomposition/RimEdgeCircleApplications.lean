@@ -1,63 +1,6 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimEdgeCircle
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DecompositionApplications
 
 @[expose] public section
-
-set_option autoImplicit false
-
-noncomputable section
-
-open Set Function
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-open Manifold
-open scoped Manifold ContDiff Topology
-
-universe u
-
-namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
-
-variable {W : CompactCarrier.{u}}
-
-def EdgeComponentModels.edgeLayer {P : EdgeBundle W} (M : EdgeComponentModels P)
-    (Hd : Fin M.intervalCount → EdgeHandle W) : EdgeLayer W :=
-  ⟨M.intervalCount, Hd, M.circleCount, M.edgeCirclePiece_of_circleTriv⟩
-
-def EdgeComponentModels.edgeComponentsLink {P : EdgeBundle W} (M : EdgeComponentModels P)
-    (Hd : Fin M.intervalCount → EdgeHandle W)
-    (hwhole : ∀ i, range (Hd i).map = P.wholeComponent (M.componentEquiv (.inl i)))
-    (hproj : ∀ i w t, ∃ hx : (Hd i).map (w, t) ∈ P.source,
-      P.proj ⟨(Hd i).map (w, t), hx⟩ = M.intervalBase i t)
-    (hdisk : ∀ i t, range (fun w => (Hd i).map (w, t)) = P.disk (M.intervalBase i t))
-    (hrim : ∀ i t, (fun w => (Hd i).map (w, t)) '' diskRim = P.rim (M.intervalBase i t)) :
-    EdgeComponentsLink P M (M.edgeLayer Hd) where
-  handleEquiv := Equiv.refl _
-  circleEquiv := Equiv.refl _
-  handle_whole := hwhole
-  circle_whole := M.edgeCirclePiece_whole
-  handle_proj := hproj
-  handle_disk := hdisk
-  handle_rim := hrim
-  circle_proj := M.edgeCirclePiece_proj
-  circle_disk := M.edgeCirclePiece_disk
-  circle_rim := M.edgeCirclePiece_rim
-
-theorem EdgeComponentModels.exists_edgeComponentsLink {P : EdgeBundle W}
-    (M : EdgeComponentModels P) (Hd : Fin M.intervalCount → EdgeHandle W)
-    (hwhole : ∀ i, range (Hd i).map = P.wholeComponent (M.componentEquiv (.inl i)))
-    (hproj : ∀ i w t, ∃ hx : (Hd i).map (w, t) ∈ P.source,
-      P.proj ⟨(Hd i).map (w, t), hx⟩ = M.intervalBase i t)
-    (hdisk : ∀ i t, range (fun w => (Hd i).map (w, t)) = P.disk (M.intervalBase i t))
-    (hrim : ∀ i t, (fun w => (Hd i).map (w, t)) '' diskRim = P.rim (M.intervalBase i t)) :
-    ∃ L : EdgeComponentsLink P M
-        ⟨M.intervalCount, Hd, M.circleCount, M.edgeCirclePiece_of_circleTriv⟩,
-      (∀ h, L.handleEquiv h = h) ∧ ∀ j, L.circleEquiv j = j :=
-  ⟨M.edgeComponentsLink Hd hwhole hproj hdisk hrim, fun _ => rfl, fun _ => rfl⟩
-
-theorem EdgeComponentModels.nonempty_edgeComponentsLink_intervalTriv {P : EdgeBundle W}
-    (M : EdgeComponentModels P) :
-    Nonempty (EdgeComponentsLink P M (M.edgeLayer M.intervalTriv)) :=
-  ⟨M.edgeComponentsLink M.intervalTriv M.intervalTriv_range M.intervalTriv_proj
-    M.intervalTriv_disk M.intervalTriv_rim⟩
-
-end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
