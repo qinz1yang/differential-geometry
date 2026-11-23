@@ -8630,7 +8630,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorAt
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorChartMetric
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorCurveLength
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorEquation
-public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorFlowSpeed
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorMetric
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorMinimum
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInwardGeodesic
@@ -8638,7 +8637,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryJointJacob
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryMetricChart
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryMinimizerContact
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOpenGeodesic
-public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalAliveIndexAdapter
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalChartFrame
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalChartNormalFrame
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalChartParallelAlign
