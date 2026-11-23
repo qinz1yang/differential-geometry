@@ -12193,7 +12193,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ChartJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ChartJetsL1
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ChartStepL1
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ChildBall
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkComposition
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrBridge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrCast
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrNaturalitySource
