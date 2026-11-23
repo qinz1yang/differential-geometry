@@ -15104,7 +15104,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Horn
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornMinimizingSegment
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornNeckCoordinates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornNeckEssentiality
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornNeckGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornNeckRetention
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornParameterRescaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornPointedLine
