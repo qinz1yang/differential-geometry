@@ -10085,6 +10085,7 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionThree.PinchingRea
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RankTrichotomy
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RiemannFromRicci
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RiemannFromRicci.Defs
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciDiag
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciNormBound
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciNotDeterminedByScalarAndRmNormBounds
