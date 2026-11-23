@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaRescaling
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallKappaSeed
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallKappaSeed.Defs
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricLimitIdentification
 
 @[expose] public section

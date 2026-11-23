@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledPinching
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallKappaSeed
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallKappaSeed.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DeepBodyDistance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionTower
 

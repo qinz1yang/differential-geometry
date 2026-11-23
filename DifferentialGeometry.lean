@@ -13680,6 +13680,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallAn
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallKappa
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallKappaBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallKappaSeed
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallKappaSeed.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallSeed
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallSeedFirstExit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallSeedLocalFirstExit
