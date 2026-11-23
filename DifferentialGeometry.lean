@@ -12554,7 +12554,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EscapeSectio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EscapingScalarExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventClosedWindowMetricExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventDistanceComparison
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventIncomingSlabScalarComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventInteriorBlowupExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventInteriorExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventKappaLowerBound
@@ -13598,7 +13597,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceApproxi
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceApproximationFamilyOfScaledThickness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceApproximationFamilyOfUniformThickness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceBandPost
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceBodyScalarBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceBoundedCurvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceBridge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceCurvatureNormFromScalarBound
