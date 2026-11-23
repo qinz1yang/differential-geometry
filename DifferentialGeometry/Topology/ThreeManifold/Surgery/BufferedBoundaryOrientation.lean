@@ -145,12 +145,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-abbrev BufferedBoundaryOrientation.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev E2 := EuclideanSpace ℝ (Fin 2)
 abbrev E1 := EuclideanSpace ℝ (Fin 1)
-abbrev S2 := Metric.sphere (0 : BufferedBoundaryOrientation.E3) 1
-abbrev BufferedBoundaryOrientation.BoundaryCollarModel := (𝓡 2).prod (𝓡∂ 1)
-abbrev BufferedBoundaryOrientation.CollarModel := (𝓡 2).prod 𝓘(ℝ)
 
 variable {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace BufferedBoundaryOrientation.E3 M]
   [IsManifold (𝓡 3) ∞ M] {ι : Type} [Fintype ι] {δ : ι → ℝ}
@@ -165,7 +160,7 @@ local notation "T" => TubeSystem.ofBufferedCharts hδ hδ1 f hf hdisj
 omit [T2Space M] [IsManifold (𝓡 3) ∞ M] in
 include hs in
 theorem mfderiv_buffered_boundarySphere_comp
-    (b : ι × Bool) (a : S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ S2) (z : S2) (v : E2) :
+    (b : ι × Bool) (a : BufferedBoundaryOrientation.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ BufferedBoundaryOrientation.S2) (z : BufferedBoundaryOrientation.S2) (v : BufferedBoundaryOrientation.E2) :
     letI := halfClosedIntervalChartedSpace (cuttingCollarWidth_pos (hδ b.1))
     mfderiv (𝓡 2) (𝓡 3) ((T).boundarySphere b ∘ a) z v =
       mfderiv BufferedBoundaryOrientation.BoundaryCollarModel (𝓡 3) (f b.1 ∘ cuttingCollarCylinderMap (hδ b.1) b.2)
@@ -174,7 +169,7 @@ theorem mfderiv_buffered_boundarySphere_comp
   let := halfClosedIntervalChartedSpace (cuttingCollarWidth_pos (hδ b.1))
   let := halfClosedInterval_isManifold (cuttingCollarWidth_pos (hδ b.1))
   let c := f b.1 ∘ cuttingCollarCylinderMap (hδ b.1) b.2
-  let j : S2 → S2 × Ico (0 : ℝ) (cuttingCollarWidth (δ b.1)) :=
+  let j : BufferedBoundaryOrientation.S2 → BufferedBoundaryOrientation.S2 × Ico (0 : ℝ) (cuttingCollarWidth (δ b.1)) :=
     fun y => (a y, ⟨0, le_rfl, cuttingCollarWidth_pos (hδ b.1)⟩)
   have heq : (T).boundarySphere b ∘ a = c ∘ j := by
     funext y
@@ -198,9 +193,9 @@ theorem mfderiv_buffered_boundarySphere_comp
 omit [T2Space M] [IsManifold (𝓡 3) ∞ M] [Fintype ι] in
 include hs in
 theorem mfderiv_buffered_outward_eq_neg_collar
-    (b : ι × Bool) (y : S2) (ν : E1) :
+    (b : ι × Bool) (y : BufferedBoundaryOrientation.S2) (ν : E1) :
     letI := halfClosedIntervalChartedSpace (cuttingCollarWidth_pos (hδ b.1))
-    let q : S2 × Ico (0 : ℝ) (cuttingCollarWidth (δ b.1)) :=
+    let q : BufferedBoundaryOrientation.S2 × Ico (0 : ℝ) (cuttingCollarWidth (δ b.1)) :=
       (y, ⟨0, le_rfl, cuttingCollarWidth_pos (hδ b.1)⟩)
     mvfderiv (I := (𝓡∂ 1)) (Subtype.val : Ico (0 : ℝ) (cuttingCollarWidth (δ b.1)) → ℝ) q.2 ν = 1 →
     mfderiv BufferedBoundaryOrientation.BoundaryCollarModel (𝓡 3) (originalTubularMap (hδ b.1) (hδ1 b.1) (f b.1))
@@ -229,8 +224,8 @@ theorem mfderiv_buffered_outward_eq_neg_collar
     (0, (if b.2 then (-1 : ℝ) else 1) * 1) =
       -mfderiv BufferedBoundaryOrientation.CollarModel (𝓡 3) (f b.1) p (0, Topology.boolSign b.2)
   rw [mul_one]
-  have heq : ((0 : E2), (if b.2 then (-1 : ℝ) else 1)) =
-      -((0 : E2), Topology.boolSign b.2) := by
+  have heq : ((0 : BufferedBoundaryOrientation.E2), (if b.2 then (-1 : ℝ) else 1)) =
+      -((0 : BufferedBoundaryOrientation.E2), Topology.boolSign b.2) := by
     cases b.2 <;> simp [Topology.boolSign]
   rw [heq]
   exact map_neg (mfderiv BufferedBoundaryOrientation.CollarModel (𝓡 3) (f b.1) p) (0, Topology.boolSign b.2)
@@ -269,16 +264,16 @@ include hs in
 theorem buffered_boundary_orientation_signed {L : ℝ} (hL : 0 < L)
     (b : ι × Bool) (o : SmoothOrientation (𝓡 3) M)
     (oE : Orientation ℝ BufferedBoundaryOrientation.E3 (Fin (Module.finrank ℝ BufferedBoundaryOrientation.E3)))
-    (A : BufferedBoundaryOrientation.E3 ≃ₗᵢ[ℝ] BufferedBoundaryOrientation.E3) (a : S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ S2)
+    (A : BufferedBoundaryOrientation.E3 ≃ₗᵢ[ℝ] BufferedBoundaryOrientation.E3) (a : BufferedBoundaryOrientation.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ BufferedBoundaryOrientation.S2)
     (ha : ∀ z, (a z : BufferedBoundaryOrientation.E3) = A z)
     (hA : Orientation.map (Fin 3) A.toLinearEquiv (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation =
       (if b.2 then (1 : ℝˣ) else -1) • Orientation.reindex ℝ BufferedBoundaryOrientation.E3 (finCongr (by simp)) oE) :
     letI := halfClosedIntervalChartedSpace (cuttingCollarWidth_pos (hδ b.1))
     letI := halfClosedInterval_isManifold (cuttingCollarWidth_pos (hδ b.1))
-    (∀ q : S2 × Ico (0 : ℝ) (cuttingCollarWidth (δ b.1)),
+    (∀ q : BufferedBoundaryOrientation.S2 × Ico (0 : ℝ) (cuttingCollarWidth (δ b.1)),
       (radialCollarSmoothOrientation hL (cuttingCollarWidth_pos (hδ b.1)) oE).val q =
         (cuttingCollarSmoothOrientation (𝓡 3) (by simp) hδ f hf hdisj hs b o).val q) →
-    ∀ (z : S2) (v w : E2),
+    ∀ (z : BufferedBoundaryOrientation.S2) (v w : BufferedBoundaryOrientation.E2),
       let β := (T).boundarySphere b ∘ a
       let oo := (TangentOrientationSection.ofSmoothOrientation o).orientation (β z)
       0 < (oo.someBasis (by change Fintype.card (Fin 3) = Module.finrank ℝ BufferedBoundaryOrientation.E3; simp)).det
@@ -287,12 +282,12 @@ theorem buffered_boundary_orientation_signed {L : ℝ} (hL : 0 < L)
             (0, (if b.2 then (-1 : ℝ) else 1) • EuclideanSpace.single 0 (1 : ℝ)),
           mfderiv (𝓡 2) (𝓡 3) β z v, mfderiv (𝓡 2) (𝓡 3) β z w] ↔
         (if b.2 then (1 : ℝ) else -1) * (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.det
-          ![z.val, mvfderiv (I := (𝓡 2)) (Subtype.val : S2 → BufferedBoundaryOrientation.E3) z v,
-            mvfderiv (I := (𝓡 2)) (Subtype.val : S2 → BufferedBoundaryOrientation.E3) z w] < 0 := by
+          ![z.val, mvfderiv (I := (𝓡 2)) (Subtype.val : BufferedBoundaryOrientation.S2 → BufferedBoundaryOrientation.E3) z v,
+            mvfderiv (I := (𝓡 2)) (Subtype.val : BufferedBoundaryOrientation.S2 → BufferedBoundaryOrientation.E3) z w] < 0 := by
   let := halfClosedIntervalChartedSpace (cuttingCollarWidth_pos (hδ b.1))
   let := halfClosedInterval_isManifold (cuttingCollarWidth_pos (hδ b.1))
   intro hm z v w β oo
-  let q : S2 × Ico (0 : ℝ) (cuttingCollarWidth (δ b.1)) :=
+  let q : BufferedBoundaryOrientation.S2 × Ico (0 : ℝ) (cuttingCollarWidth (δ b.1)) :=
     (a z, ⟨0, le_rfl, cuttingCollarWidth_pos (hδ b.1)⟩)
   obtain ⟨K, hK, hratio⟩ := cuttingCollar_orientation_ratio hδ f hf hdisj hs hL b o oE q (hm q)
   let R := differentialEquivOfBijective BufferedBoundaryOrientation.BoundaryCollarModel (𝓡 3)
@@ -306,10 +301,10 @@ theorem buffered_boundary_orientation_signed {L : ℝ} (hL : 0 < L)
   have hn : R (0, ν) = A z.val := by
     exact (radialCollar_mfderiv_normal (L := L) (cuttingCollarWidth_pos (hδ b.1)) (a z) ν hν).trans (ha z)
   have hv : R (mfderiv (𝓡 2) (𝓡 2) a z v, (0 : E1)) =
-      L • A (mvfderiv (I := (𝓡 2)) (Subtype.val : S2 → BufferedBoundaryOrientation.E3) z v) :=
+      L • A (mvfderiv (I := (𝓡 2)) (Subtype.val : BufferedBoundaryOrientation.S2 → BufferedBoundaryOrientation.E3) z v) :=
     radialCollar_mfderiv_tangent (L := L) (cuttingCollarWidth_pos (hδ b.1)) A a ha z v
   have hw : R (mfderiv (𝓡 2) (𝓡 2) a z w, (0 : E1)) =
-      L • A (mvfderiv (I := (𝓡 2)) (Subtype.val : S2 → BufferedBoundaryOrientation.E3) z w) :=
+      L • A (mvfderiv (I := (𝓡 2)) (Subtype.val : BufferedBoundaryOrientation.S2 → BufferedBoundaryOrientation.E3) z w) :=
     radialCollar_mfderiv_tangent (L := L) (cuttingCollarWidth_pos (hδ b.1)) A a ha z w
   have hh := basisDet_boundary_pos_iff_signed_of_radial_frame A.toLinearEquiv R.toLinearEquiv K.toLinearEquiv
     (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis
@@ -317,8 +312,8 @@ theorem buffered_boundary_orientation_signed {L : ℝ} (hL : 0 < L)
     ((TangentOrientationSection.ofSmoothOrientation o).orientation
       (f b.1 (cuttingCollarCylinderMap (hδ b.1) b.2 q))) (by simp)
     (if b.2 then (1 : ℝˣ) else -1) hL.ne' hratio hA z.val
-    (mvfderiv (I := (𝓡 2)) (Subtype.val : S2 → BufferedBoundaryOrientation.E3) z v)
-    (mvfderiv (I := (𝓡 2)) (Subtype.val : S2 → BufferedBoundaryOrientation.E3) z w)
+    (mvfderiv (I := (𝓡 2)) (Subtype.val : BufferedBoundaryOrientation.S2 → BufferedBoundaryOrientation.E3) z v)
+    (mvfderiv (I := (𝓡 2)) (Subtype.val : BufferedBoundaryOrientation.S2 → BufferedBoundaryOrientation.E3) z w)
     (0, ν) (mfderiv (𝓡 2) (𝓡 2) a z v, (0 : E1))
     (mfderiv (𝓡 2) (𝓡 2) a z w, (0 : E1)) hn hv hw
   have hout := mfderiv_buffered_outward_eq_neg_collar hδ hδ1 f hs b (a z) ν hν
@@ -335,9 +330,9 @@ theorem buffered_boundary_orientation_signed {L : ℝ} (hL : 0 < L)
   change 0 < (((TangentOrientationSection.ofSmoothOrientation o).orientation (β z)).someBasis _).det _ ↔ _
   rw [hp]
   erw [hout, htv, htw]
-  have hKa (x : E2 × E1) : K.toLinearEquiv x = mfderiv BufferedBoundaryOrientation.BoundaryCollarModel (𝓡 3)
+  have hKa (x : BufferedBoundaryOrientation.E2 × E1) : K.toLinearEquiv x = mfderiv BufferedBoundaryOrientation.BoundaryCollarModel (𝓡 3)
       (f b.1 ∘ cuttingCollarCylinderMap (hδ b.1) b.2) q x :=
-    congrArg (fun D : E2 × E1 →L[ℝ] BufferedBoundaryOrientation.E3 => D x) hK
+    congrArg (fun D : BufferedBoundaryOrientation.E2 × E1 →L[ℝ] BufferedBoundaryOrientation.E3 => D x) hK
   simp only [hKa] at hh
   convert hh using 1
   · rfl
