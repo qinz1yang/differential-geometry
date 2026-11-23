@@ -13061,7 +13061,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedEventWindowDriverResidualRates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedPrefixSelection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedSelection
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RicciLowerBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RicciNormDefect
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RiemannianEDistIsometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RightWindowMetricExtension
