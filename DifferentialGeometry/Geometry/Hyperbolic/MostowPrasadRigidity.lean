@@ -21,7 +21,7 @@ variable {M N : Type*}
   [IsManifold (𝓡 3) ∞ N] [T2Space N] [SigmaCompactSpace N] [ConnectedSpace N]
 
 omit [SigmaCompactSpace M] [ConnectedSpace M] in
-private theorem curvature_identity_of_constant_sectional_curvature_HGI
+private theorem curvature_identity_of_constant_sectional_curvature
     (g : SmoothRiemannianMetric (𝓡 3) M) (K : ℝ)
     (hg : hasConstantSectionalCurvature g K)
     (p : M) (v w : TangentSpace (𝓡 3) p) :
@@ -66,8 +66,8 @@ theorem mostow_prasad
   let _ : MetricSpace M := MetricSpace.ofT0PseudoMetricSpace M
   let _ : PseudoMetricSpace N := h.toPseudoMetricSpace
   let _ : MetricSpace N := MetricSpace.ofT0PseudoMetricSpace N
-  have hg := curvature_identity_of_constant_sectional_curvature_HGI g K hgcurvature
-  have hh := curvature_identity_of_constant_sectional_curvature_HGI h K hhcurvature
+  have hg := curvature_identity_of_constant_sectional_curvature g K hgcurvature
+  have hh := curvature_identity_of_constant_sectional_curvature h K hhcurvature
   obtain ⟨a, ha, hunique⟩ := DifferentialGeometry.mostow_prasad_rigidity
     g h K u hK hgcomplete hhcomplete hgvolume hhvolume hg hh
   obtain ⟨f, hfa, hfmetric⟩ :=

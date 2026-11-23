@@ -21,7 +21,7 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
-private theorem riemannianDiskArea_replacement_eq_R4B
+private theorem riemannianDiskArea_replacement_eq
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (u w : C(closedDisk, M)) {K L : ℝ≥0}
     (hu : ∀ z z', riemannianEDistOf g (u z) (u z') ≤
@@ -149,7 +149,7 @@ theorem exists_disk_area_lt_of_fold_divergence_neg_local
       v z = ((Φ t) ∘ diskExtension u) z := by
     intro z hz
     exact (hinner z hz).trans (congrArg (Φ t) (diskExtension_coe u z).symm)
-  have harea := riemannianDiskArea_replacement_eq_R4B g u v huLip hvLip hball hin houter
+  have harea := riemannianDiskArea_replacement_eq g u v huLip hvLip hball hin houter
   refine ⟨v, K, hvLip, hvtrace, hvW, houter, ?_⟩
   linarith
 

@@ -66,7 +66,7 @@ theorem interior_decay_of_hole_filling_generic {ε K Λ : ℝ} (hε : 0 < ε) (h
     exact h
   exact hN e heanti he0 heΛ hdrop k
 
-private theorem exists_uniform_energy_power_bound_R7C
+private theorem exists_uniform_energy_power_bound
     (f : ℕ → ℂ → ℝ) (N₀ Ni : ℕ) {Λ εh Kh δb α Cb : ℝ}
     (hf0 : ∀ n z, 0 ≤ f n z)
     (hint : ∀ n, IntegrableOn (f n) (closedBall (0 : ℂ) 1))
@@ -357,7 +357,7 @@ theorem eventually_truncated_ball_power_bound [T3Space M] [SecondCountableTopolo
     rw [hδbdef]
     exact (div_le_self hsb.le (one_le_pow₀ (by norm_num))).trans hsb8
   obtain ⟨p, δ, Kp, hp, hδ, hδ8, hKp, hpow⟩ :=
-    exists_uniform_energy_power_bound_R7C f N₀ Ni hf0 hint htot hεh hKh hδb hδb8 hα hCb
+    exists_uniform_energy_power_bound f N₀ Ni hf0 hint htot hεh hKh hδb hδb8 hα hCb
       hholen hdecn hbpow
   exact ⟨p, δ, Kp, N₀, hp, hδ, hδ8, hKp, hpow⟩
 

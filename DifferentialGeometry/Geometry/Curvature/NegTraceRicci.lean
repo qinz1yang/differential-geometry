@@ -21,7 +21,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold (𝓘(ℝ, E)) ∞ M] [T2Space M]
 
-private theorem ricciTensor_smul_smul_GB (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (x : M)
+private theorem ricciTensor_smul_smul (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (x : M)
     (s : ℝ) (X Y : TangentSpace 𝓘(ℝ, E) x) :
     ricciTensor (I := 𝓘(ℝ, E)) g x (s • X) (s • Y) =
       s * s * ricciTensor (I := 𝓘(ℝ, E)) g x X Y := by
@@ -29,13 +29,13 @@ private theorem ricciTensor_smul_smul_GB (g : SmoothRiemannianMetric 𝓘(ℝ, E
   ring
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-private theorem inner_smul_smul_GB (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (x : M)
+private theorem inner_smul_smul (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (x : M)
     (s : ℝ) (X Y : TangentSpace 𝓘(ℝ, E) x) :
     g.inner x (s • X) (s • Y) = s * s * g.inner x X Y := by
   rw [map_smul, smul_eq_mul, map_smul, smul_apply, smul_eq_mul]
   ring
 
-private theorem neg_trace_eq_of_scaling_GB
+private theorem neg_trace_eq_of_scaling
     {V : Type*} [AddCommGroup V] [Module ℝ V]
     (b r k : V → V → ℝ) (S : ℝ)
     (bzero : b 0 0 = 0) (rzero : r 0 0 = 0)
@@ -85,10 +85,10 @@ theorem neg_ricci_trace_eq
     -(ricciTensor (I := 𝓘(ℝ, E)) g x v v + ricciTensor (I := 𝓘(ℝ, E)) g x w w) =
       -(sectionalCurvature (I := 𝓘(ℝ, E)) g x v w * g.inner x v v +
         metricScalarAt (I := 𝓘(ℝ, E)) g x * g.inner x v v / 2) := by
-  exact neg_trace_eq_of_scaling_GB (V := TangentSpace 𝓘(ℝ, E) x)
+  exact neg_trace_eq_of_scaling (V := TangentSpace 𝓘(ℝ, E) x)
     (fun u v => g.inner x u v) (fun u v => ricciTensor (I := 𝓘(ℝ, E)) g x u v)
     (sectionalCurvature (I := 𝓘(ℝ, E)) g x) (metricScalarAt (I := 𝓘(ℝ, E)) g x)
-    (by simp) (by simp) (g.pos x) (inner_smul_smul_GB g x) (ricciTensor_smul_smul_GB g x)
+    (by simp) (by simp) (g.pos x) (inner_smul_smul g x) (ricciTensor_smul_smul g x)
     (fun s hs u v => sectionalCurvature_smul_smul (I := 𝓘(ℝ, E)) g x hs hs u v)
     (Curvature.ricciTensor_add_eq_sectionalCurvature_add_half_metricScalarAt_of_orthonormal
       g x hdim) v w hvw heq

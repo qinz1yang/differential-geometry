@@ -45,7 +45,7 @@ local notation "UQ" => unitary (Quaternion ℝ)
 def rootComplex (n : ℕ) : ℂ :=
   Complex.exp (Real.pi * Complex.I / (n : ℝ))
 
-private theorem coeComplex_pow_X127 (z : ℂ) (k : ℕ) :
+private theorem coeComplex_pow (z : ℂ) (k : ℕ) :
     (z : QH) ^ k = ((z ^ k : ℂ) : QH) := by
   induction k with
   | zero => simp
@@ -124,14 +124,14 @@ theorem characterComplex_natCast (n : ℕ) [NeZero n] (k : ℕ) :
   simp [characterComplex, characterSubgroup,
     IsPrimitiveRoot.zmodEquivZPowers_apply_coe_nat]
 
-private theorem characterComplex_mem_roots_X127 (n : ℕ) [NeZero n]
+private theorem characterComplex_mem_roots (n : ℕ) [NeZero n]
     (i : ZMod (2 * n)) : characterComplex n i ∈ rootsOfUnity (2 * n) ℂ := by
   rw [← (rootUnit_primitive n).zpowers_eq]
   exact (characterSubgroup n i).property
 
 theorem characterComplex_norm (n : ℕ) [NeZero n] (i : ZMod (2 * n)) :
     ‖((characterComplex n i : ℂˣ) : ℂ)‖ = 1 :=
-  Complex.norm_eq_one_of_mem_rootsOfUnity (characterComplex_mem_roots_X127 n i)
+  Complex.norm_eq_one_of_mem_rootsOfUnity (characterComplex_mem_roots n i)
 
 def characterQ (n : ℕ) [NeZero n] (i : ZMod (2 * n)) : UQ :=
   ⟨((characterComplex n i : ℂˣ) : QH), by
@@ -213,7 +213,7 @@ theorem alpha_pow_n (n : ℕ) [NeZero n] :
   change (rootComplex n : QH) ^ n = (-1 : QH)
   have hpow : (rootComplex n : QH) ^ n =
       ((rootComplex n ^ n : ℂ) : QH) := by
-    exact coeComplex_pow_X127 (rootComplex n) n
+    exact coeComplex_pow (rootComplex n) n
   have hlast : ((rootComplex n ^ n : ℂ) : QH) = (-1 : QH) := by
     rw [rootComplex_pow_n]
     simpa using Quaternion.coeComplex_coe (-1 : ℝ)
@@ -279,7 +279,7 @@ theorem alpha_pow_eq_character_n (n : ℕ) [NeZero n] :
       symm
       simpa using characterQ_natCast n n
 
-private theorem j_conj_complex_X127 (z : ℂ) :
+private theorem j_conj_complex (z : ℂ) :
     jQuaternion * (z : QH) * star jQuaternion = (star z : QH) := by
   apply Quaternion.ext <;> simp [jQuaternion, Quaternion.coeComplex]
 
@@ -289,7 +289,7 @@ theorem j_conj_character (n : ℕ) [NeZero n] (i : ZMod (2 * n)) :
   apply Subtype.ext
   change jQuaternion * ((characterComplex n i : ℂˣ) : QH) *
       star jQuaternion = ((characterComplex n (-i) : ℂˣ) : QH)
-  rw [j_conj_complex_X127, characterComplex_neg]
+  rw [j_conj_complex, characterComplex_neg]
   have hnormSq : Complex.normSq ((characterComplex n i : ℂˣ) : ℂ) = 1 := by
     calc
       Complex.normSq ((characterComplex n i : ℂˣ) : ℂ) =

@@ -25,7 +25,7 @@ theorem j_flips_axisI :
   rw [hjval]
   apply Quaternion.ext <;> norm_num [axisI]
 
-private theorem character_fixes_axisI_X127 (n : ℕ) [NeZero n]
+private theorem character_fixes_axisI (n : ℕ) [NeZero n]
     (i : ZMod (2 * n)) :
     star (characterQ n i : QH) * axisI *
         (characterQ n i : QH) = axisI := by
@@ -51,7 +51,7 @@ theorem value_normalizes_axisI (n : ℕ) [NeZero n]
       star (value n q : QH) * axisI * (value n q : QH) =
         -axisI := by
   cases q with
-  | a i => exact Or.inl (character_fixes_axisI_X127 n i)
+  | a i => exact Or.inl (character_fixes_axisI n i)
   | xa i =>
       right
       change star ((jUnit : QH) * (characterQ n i : QH)) *
@@ -59,7 +59,7 @@ theorem value_normalizes_axisI (n : ℕ) [NeZero n]
           -axisI
       rw [star_mul]
       have hj := j_flips_axisI
-      have ha := character_fixes_axisI_X127 n i
+      have ha := character_fixes_axisI n i
       calc
         (star (characterQ n i : QH) * star (jUnit : QH)) *
             axisI * ((jUnit : QH) * (characterQ n i : QH)) =

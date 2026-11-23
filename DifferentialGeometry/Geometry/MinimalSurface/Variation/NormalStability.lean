@@ -25,7 +25,7 @@ open Riemannian Riemannian.Variation Riemannian.CovariantDerivativeAlong
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
 
-private theorem hasDerivAt_deriv_sqrt_gram_WS
+private theorem hasDerivAt_deriv_sqrt_gram
     {a b c : ℝ → ℝ} {t : ℝ}
     (ha : ContDiffAt ℝ 2 a t) (hb : ContDiffAt ℝ 2 b t)
     (hc : ContDiffAt ℝ 2 c t) (hpos : 0 < a t)
@@ -371,7 +371,7 @@ theorem hasDerivAt_deriv_areaDensity_param_normal_of_contMDiff
     have hJ : HasDerivAt (deriv Jt)
         (e (β 0) + e (β 1) -
           φ z ^ 2 * ((H (β 0) (β 0) - H (β 1) (β 1)) ^ 2 + 4 * (H (β 0) (β 1)) ^ 2)) 0 := by
-      have hd := hasDerivAt_deriv_sqrt_gram_WS (hcoefregular (β 0) (β 0))
+      have hd := hasDerivAt_deriv_sqrt_gram (hcoefregular (β 0) (β 0))
         (hcoefregular (β 1) (β 1)) (hcoefregular (β 0) (β 1)) (by rw [h00]; norm_num)
         (h00.trans h11.symm) h01
       refine hd.congr_deriv ?_

@@ -27,7 +27,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 omit [NeZero (Module.finrank ℝ E)] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem bishop_gromov_of_isCompact_O14
+private theorem bishop_gromov_of_isCompact
     (g : SmoothRiemannianMetric I M) (p : M) {q r R : ℝ} (hq : 0 ≤ q) (hr : 0 < r)
     (hrR : r ≤ R) (hcpt : IsCompact (riemannianClosedBallOf g p R))
     (hRic : ∀ y ∈ riemannianBallOf g p R, ∀ v : TangentSpace I y,
@@ -72,7 +72,7 @@ theorem ballVolume_ratio_of_isCompact
   set d : ℕ := n - 1 with hddef
   have hn : d + 1 = n := Nat.sub_add_cancel (Nat.pos_of_ne_zero (NeZero.ne n))
   have hR : 0 < R := hr.trans_le hrR
-  have hrel := bishop_gromov_of_isCompact_O14 g p hq hr hrR hcpt hRic
+  have hrel := bishop_gromov_of_isCompact g p hq hr hrR hcpt hRic
   set Vr := hyperbolicRadialVolume q d r with hVr
   have hVr_pos : 0 < Vr := (pow_pos (half_pos hr) _).trans_le (hyperbolicRadialVolume_ge d hq hr)
   have hratio := hyperbolicRadialVolume_ratio_le d hq hr hrR

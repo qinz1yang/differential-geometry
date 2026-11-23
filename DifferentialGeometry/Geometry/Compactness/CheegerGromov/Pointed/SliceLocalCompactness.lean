@@ -96,7 +96,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
-private theorem sectional_lower_of_upper_O59 {η A B a b c s : ℝ}
+private theorem sectional_lower_of_upper {η A B a b c s : ℝ}
     (hη : 0 ≤ η) (hA : 0 ≤ A) (hb : 0 ≤ b)
     (haA : a ≤ 2 * A) (hbB : b ≤ 2 * B)
     (hs : -η * (a * b - c ^ 2) ≤ s) : -(4 * η * (A * B)) ≤ s := by
@@ -105,7 +105,7 @@ private theorem sectional_lower_of_upper_O59 {η A B a b c s : ℝ}
   have hsqη := mul_nonneg hη (sq_nonneg c)
   nlinarith only [hs, hprodη, hsqη]
 
-private theorem nonneg_of_scaled_lower_O59 {s P : ℝ} (hP : 0 ≤ P)
+private theorem nonneg_of_scaled_lower {s P : ℝ} (hP : 0 ≤ P)
     (h : ∀ η : ℝ, 0 < η → -(4 * η * P) ≤ s) : 0 ≤ s := by
   apply le_of_forall_pos_le_add
   intro δ hδ
@@ -352,9 +352,9 @@ theorem sliceLocalCompactness (M : ℕ → Type u) [∀ n, TopologicalSpace (M n
       have hv := hkb x hxs v
       have hw := hkb x hxs w
       simp only [sub_self, zero_mul, one_add_one_eq_two] at hv hw
-      exact sectional_lower_of_upper_O59 hη.le (hpos v) hw.1 hv.2 hw.2 hs
+      exact sectional_lower_of_upper hη.le (hpos v) hw.1 hv.2 hw.2 hs
     have h0 : 0 ≤ metricRm04StandardAt L.metric x v w w v :=
-      nonneg_of_scaled_lower_O59 hgram hge
+      nonneg_of_scaled_lower hgram hge
     rw [zero_mul]
     exact h0
   · intro r₀ hr₀

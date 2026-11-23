@@ -33,10 +33,10 @@ def halfSpaceMetric : SmoothRiemannianMetric (𝓡∂ 3) (EuclideanHalfSpace 3) 
 abbrev halfSpaceInterior : Opens (EuclideanHalfSpace 3) :=
   Manifold.intrinsicInterior (𝓡∂ 3) ∞ (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)
 
-private abbrev halfY_OX124 : EuclideanSpace ℝ (Fin 3) :=
+private abbrev halfY : EuclideanSpace ℝ (Fin 3) :=
   extChartAt (𝓡∂ 3) (0 : EuclideanHalfSpace 3) 0
 
-private abbrev halfV_OX124 : EuclideanSpace ℝ (Fin 3) :=
+private abbrev halfV : EuclideanSpace ℝ (Fin 3) :=
   HasSmoothBoundary.inwardCoordE (𝓡∂ 3)
 
 theorem halfSpace_corner_ray_pole_frame :
@@ -64,33 +64,33 @@ theorem halfSpace_corner_ray_pole_frame :
     simp [ModelWithCorners.IsBoundaryPoint, extChartAt,
       frontier_range_modelWithCornersEuclideanHalfSpace]
     rfl
-  have hparam : halfY_OX124 ∈ range (Geometry.Boundary.modelBoundaryParam (𝓡∂ 3)) := by
+  have hparam : halfY ∈ range (Geometry.Boundary.modelBoundaryParam (𝓡∂ 3)) := by
     rw [Geometry.Boundary.range_modelBoundaryParam]
     exact hp
   obtain ⟨b, hb⟩ := hparam
   obtain ⟨G, _hcomplete, O, _hpO, _hG, V, ρ, _hρ, _hall, hlaunch⟩ :=
     exists_boundary_corner_ray_pole_frame halfSpaceMetric 0 b hb.symm
-  have hVne : halfV_OX124 ≠ 0 := by
+  have hVne : halfV ≠ 0 := by
     intro hz
     have hh := congrArg (fun x : EuclideanSpace ℝ (Fin 3) => x 0) hz
-    have hhead : halfV_OX124 0 = 1 := by
+    have hhead : halfV 0 = 1 := by
       change (EuclideanSpace.single (0 : Fin 3) (1 : ℝ)) 0 = 1
       simp
     simp only [hhead, PiLp.zero_apply] at hh
     norm_num at hh
-  let q := G.inner halfY_OX124 halfV_OX124 halfV_OX124
-  have hq : 0 < q := G.pos halfY_OX124 halfV_OX124 hVne
+  let q := G.inner halfY halfV halfV
+  have hq : 0 < q := G.pos halfY halfV hVne
   let c := (Real.sqrt q)⁻¹
   have hc : 0 < c := inv_pos.mpr (Real.sqrt_pos.mpr hq)
-  let v := c • halfV_OX124
+  let v := c • halfV
   have hin : ∃ w : HasSmoothBoundary.boundaryE (𝓡∂ 3), ∃ d : ℝ, 0 < d ∧
       v = fderiv ℝ (Geometry.Boundary.modelBoundaryParam (𝓡∂ 3)) b w +
         d • HasSmoothBoundary.inwardCoordE (𝓡∂ 3) :=
-    ⟨0, c, hc, by simp [v, halfV_OX124]⟩
-  have hunit : G.inner halfY_OX124 v v = 1 := by
-    have hm : G.inner halfY_OX124 v v = c * c * q := by
+    ⟨0, c, hc, by simp [v, halfV]⟩
+  have hunit : G.inner halfY v v = 1 := by
+    have hm : G.inner halfY v v = c * c * q := by
       have hs := DifferentialGeometry.SmoothRiemannianMetric.metric_inner_smul_self
-        G halfY_OX124 c halfV_OX124
+        G halfY c halfV
       exact hs.trans (congrArg (fun r : ℝ => r * q) (pow_two c))
     have hsqrt : q = Real.sqrt q * Real.sqrt q := by
       nlinarith [Real.sq_sqrt hq.le]
@@ -101,14 +101,14 @@ theorem halfSpace_corner_ray_pole_frame :
     exact hm.trans hscale
   obtain ⟨δ, _hδ, a, ha, σ, _W, _ε, _hv, _hε, _hσ, _hseed, _hmatch, _hentry,
       _hPole, _hlift, _hbirth, _hlimit, _hphys, hframe⟩ := hlaunch v hin
-  obtain ⟨e, heON, heperp⟩ := exists_perp_pos G halfY_OX124 v (by rw [hunit]; norm_num)
+  obtain ⟨e, heON, heperp⟩ := exists_perp_pos G halfY v (by rw [hunit]; norm_num)
   obtain ⟨L, haL, _hLδ, Φ, Z, _hsrc, _hmap, _hmet, _hZ0, _hZsm, _hZpar, _hZON, hdom,
       _hFsm, hFpar, hFON, hFperp⟩ :=
     hframe hunit (fun i => e i) heON
-      (fun i => (G.symm halfY_OX124 v (e i)).trans (heperp i))
+      (fun i => (G.symm halfY v (e i)).trans (heperp i))
   exact ⟨a, L, ha.1, haL, σ, v,
     fun i r => mfderiv (𝓡 3) (𝓡 3) (Φ.symm : EuclideanSpace ℝ (Fin 3) → halfSpaceInterior)
-      (boundaryPoleFlowFamily G halfY_OX124 v (r + a)) (Z i (r + a)),
+      (boundaryPoleFlowFamily G halfY v (r + a)) (Z i (r + a)),
     fun r hr => (hdom r hr).1, hFpar, hFON, hFperp⟩
 
 end DifferentialGeometry.Geometry.Riemannian.VolumeComparison.BoundaryCornerRayPoleFrameHalfSpace

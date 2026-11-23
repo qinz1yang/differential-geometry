@@ -35,7 +35,7 @@ local instance Orientation.instMulActionSubtypePOOfNatNatMemSubgroupHUpper (Δ :
 local notation "Q[" G "]" => MulAction.orbitRel.Quotient G (HUpper 3)
 local notation "π[" G "]" => Quotient.mk (MulAction.orbitRel G (HUpper 3))
 
-private def poSmulDiffeomorph_HG03 (c : PO 3 1) : HUpper 3 ≃ₘ⟮𝓡 3, 𝓡 3⟯ HUpper 3 where
+private def poSmulDiffeomorph (c : PO 3 1) : HUpper 3 ≃ₘ⟮𝓡 3, 𝓡 3⟯ HUpper 3 where
   toFun := (HyperbolicAction.poMulAction (Nat.le_add_left 1 2)).smul c
   invFun := (HyperbolicAction.poMulAction (Nat.le_add_left 1 2)).smul c⁻¹
   left_inv y := by
@@ -62,10 +62,10 @@ theorem det_pos_of_orientation (H : FiniteVolumeHyperbolicModel.{u})
     (Hyperboloid.horosphericalLogDiffeomorph 2).symm.trans (Hyperboloid.hUpperDiffeomorph 3).symm
   have hΨ : ∀ (x : Horizontal 2) (s : ℝ), Ψ (x, s) = ofCoords x (Real.exp s) (Real.exp_pos s) :=
     fun x s => (Hyperboloid.hUpperDiffeomorph 3).symm_apply_apply _
-  let q : Horizontal 2 × ℝ → H.Carrier := (e ∘ π[Γ]) ∘ (poSmulDiffeomorph_HG03 a⁻¹) ∘ Ψ
+  let q : Horizontal 2 × ℝ → H.Carrier := (e ∘ π[Γ]) ∘ (poSmulDiffeomorph a⁻¹) ∘ Ψ
   have hq : IsLocalDiffeomorph 𝓘(ℝ, Horizontal 2 × ℝ) (𝓡 3) ∞ q :=
     isLocalDiffeomorph_comp he (isLocalDiffeomorph_comp
-      (poSmulDiffeomorph_HG03 a⁻¹).isLocalDiffeomorph Ψ.isLocalDiffeomorph)
+      (poSmulDiffeomorph a⁻¹).isLocalDiffeomorph Ψ.isLocalDiffeomorph)
   have hqT : ∀ (x : Horizontal 2) (s : ℝ), q (f x, s) = q (x, s) := by
     intro x s
     change e (π[Γ] (a⁻¹ • Ψ (f x, s))) = e (π[Γ] (a⁻¹ • Ψ (x, s)))

@@ -95,13 +95,13 @@ theorem norm_fderiv_center_le_of_laplacian_bound
   rw [← heq.fderiv_eq]
   exact norm_fderiv_le_of_laplacian_bound hg hgcs ht hgnorm hgB c
 
-private theorem ballCutoffFDerivBound_quarter_R7C {R : ℝ} (hR : 0 < R) :
+private theorem ballCutoffFDerivBound_quarter {R : ℝ} (hR : 0 < R) :
     ballCutoffFDerivBound (R / 4) (R / 2) = 16 * CutoffProfile.derivBound / (3 * R) := by
   unfold ballCutoffFDerivBound
   field_simp
   ring
 
-private theorem ballCutoffFDeriv2Bound_quarter_R7C {R : ℝ} (hR : 0 < R) :
+private theorem ballCutoffFDeriv2Bound_quarter {R : ℝ} (hR : 0 < R) :
     ballCutoffFDeriv2Bound (R / 4) (R / 2) =
       352 * CutoffProfile.derivBound / (9 * R ^ 2) := by
   unfold ballCutoffFDeriv2Bound
@@ -133,8 +133,8 @@ theorem exists_norm_fderiv_center_le :
   have hB0 : 0 ≤ B := (norm_nonneg (Laplacian.laplacian f c)).trans (hB c hc)
   have hθR : 0 < θ * R := mul_pos hθ hR
   have hest := norm_fderiv_center_le_of_laplacian_bound hR (sq_pos_of_pos hθR) hf hM hD hB
-  rw [Real.sqrt_sq hθR.le, ballCutoffFDerivBound_quarter_R7C hR,
-    ballCutoffFDeriv2Bound_quarter_R7C hR] at hest
+  rw [Real.sqrt_sq hθR.le, ballCutoffFDerivBound_quarter hR,
+    ballCutoffFDeriv2Bound_quarter hR] at hest
   have e1 : (θ * R)⁻¹ * h * M = h * (M / (θ * R)) := by
     field_simp
   have e2 : 2 * (B + 2 * (16 * k / (3 * R)) * D + n * (352 * k / (9 * R ^ 2)) * M) * h *

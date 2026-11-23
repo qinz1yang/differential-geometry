@@ -79,7 +79,7 @@ local notation "IZ" => 𝓘(ℝ, P)
 local notation "IP" => ModelWithCorners.prod (𝓘(ℝ, F)) IZ
 
 omit [CompleteSpace M] in
-private theorem one_le_add_two_F7LFR11b : (1 : ℕ∞ω) ≤ (r : ℕ∞ω) + 2 :=
+private theorem one_le_add_two : (1 : ℕ∞ω) ≤ (r : ℕ∞ω) + 2 :=
   le_add_left (by norm_num)
 
 theorem splittingProductMetric_enorm_mfderiv
@@ -165,13 +165,13 @@ theorem splittingProductMetric_riemannianEDist
     rw [← IsRiemannianManifold.out (I := I), hΨ]
   apply le_antisymm
   · have h := riemannianEDist_comp_le_of_enorm_mfderiv_eq_cross (Ψ.symm : M → _)
-      (Ψ.symm.contMDiff.of_le one_le_add_two_F7LFR11b)
+      (Ψ.symm.contMDiff.of_le one_le_add_two)
       (splittingProductMetric_enorm_mfderiv_symm g hr hnorm e) (Ψ p) (Ψ q)
     rw [Ψ.symm_apply_apply, Ψ.symm_apply_apply, hM] at h
     exact h
   · rw [← hM]
     exact riemannianEDist_comp_le_of_enorm_mfderiv_eq_cross (Ψ : _ → M)
-      (Ψ.contMDiff.of_le one_le_add_two_F7LFR11b)
+      (Ψ.contMDiff.of_le one_le_add_two)
       (splittingProductMetric_enorm_mfderiv g hr hnorm e) p q
 
 end Splitting

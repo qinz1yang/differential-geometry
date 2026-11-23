@@ -22,7 +22,7 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
 
 omit [FiniteDimensional ℝ E] [T3Space M] in
-private theorem fold_conormal_congr_R4C
+private theorem fold_conormal_congr
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {F G : ℂ → M} {H : Set ℂ}
     (heq : EqOn F G H) {z : ℂ} (hz : z ∈ H) :
     (inwardConormalWithin g F H z : E) = (inwardConormalWithin g G H z : E) := by
@@ -126,8 +126,8 @@ theorem exists_better_competitor_of_fold_seam
       (inwardConormalWithin g (diskExtension d) (closedHalfDisk p R) (p : ℂ))
       (inwardConormalWithin g (diskExtension d ∘ conj) (closedHalfDisk p R) (p : ℂ)) ≠ 0
     exact fun hzero => hfold ((congrArg₂ (fun a b : E => a + b)
-      (fold_conormal_congr_R4C g hdeq₁ hpmem)
-      (fold_conormal_congr_R4C g hdeq₂ hpmem)).symm.trans hzero)
+      (fold_conormal_congr g hdeq₁ hpmem)
+      (fold_conormal_congr g hdeq₂ hpmem)).symm.trans hzero)
   obtain ⟨r, Y, Φ, hr0, hrR, hY, -, -, hΦ, hΦzero, hvelocity, hfix, hΦW, hneg⟩ :=
     exists_supported_flow_of_reparametrized_nonzero_fold g d U₀ ψ₁ ψ₂ hU₀ hconf₀ htension₀ hR
       hU_d hUr_d hi_d hir_d hψ₁ hψ₂ hmaps₁ hmaps₂ hbij₁ hbij₂ heq₁_d heq₂_d hpW_d hfold_d

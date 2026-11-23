@@ -88,7 +88,7 @@ theorem curvature_identity (H : FiniteVolumeHyperbolicModel.{u})
     Curvature.metricRm04StandardAt_eq_of_sectionalCurvature_eq
       H.metric (-(1 / 4 : ℝ)) x (H.curvature x) v w
 
-private theorem metricDerivNorm_pullbackMetricOn_eq_ckErr_HGA
+private theorem metricDerivNorm_pullbackMetricOn_eq_ckErr
     (H : FiniteVolumeHyperbolicModel.{u}) (H' : FiniteVolumeHyperbolicModel.{v})
     (Φ : PartialDiffeomorph (𝓡 3) (𝓡 3) H.Carrier H'.Carrier ∞)
     (f : H.Carrier → H'.Carrier) (hΦf : (Φ : H.Carrier → H'.Carrier) = f) (a : ℕ)
@@ -146,7 +146,7 @@ theorem isMetricApproximationOnBall_of_ckErr
   · intro a ha
     dsimp only [DifferentialGeometry.PartialDiffeomorph.metricDerivErrorOn]
     refine iSup₂_le fun x hx => ?_
-    rw [metricDerivNorm_pullbackMetricOn_eq_ckErr_HGA H H' Φ f hΦf a x]
+    rw [metricDerivNorm_pullbackMetricOn_eq_ckErr H H' Φ f hΦf a x]
     exact ENNReal.ofReal_le_ofReal (herr a ha (x : H.Carrier) hx)
 
 theorem sum_inv_factorial_lt_three (N : ℕ) :

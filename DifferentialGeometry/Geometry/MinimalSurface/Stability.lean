@@ -28,7 +28,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-private theorem contMDiff_tangent_smul_WS2 :
+private theorem contMDiff_tangent_smul :
     ContMDiff (𝓘(ℝ, ℝ).prod (𝓘(ℝ, E).prod 𝓘(ℝ, E))) (𝓘(ℝ, E).prod 𝓘(ℝ, E)) ∞
       (fun z : ℝ × TangentBundle 𝓘(ℝ, E) M =>
         (⟨z.2.proj, z.1 • z.2.snd⟩ : TangentBundle 𝓘(ℝ, E) M)) := by
@@ -56,7 +56,7 @@ private theorem contMDiffOn_normalSection (N : TopologicalSpace.Opens ℂ) (U : 
       (fun q : ℂ => (⟨U q, Wsec q⟩ : TangentBundle 𝓘(ℝ, E) M)) (N : Set ℂ) := by
   have hsub : ContMDiff 𝓘(ℝ, ℂ) (𝓘(ℝ, E).prod 𝓘(ℝ, E)) ∞
       (fun q : N => (⟨U q, Wsec q⟩ : TangentBundle 𝓘(ℝ, E) M)) := by
-    have h := (contMDiff_tangent_smul_WS2 (E := E) (M := M)).comp (hφ.prodMk hν)
+    have h := (contMDiff_tangent_smul (E := E) (M := M)).comp (hφ.prodMk hν)
     refine h.congr ?_
     intro q
     simp only [Function.comp_apply]
@@ -67,7 +67,7 @@ private theorem contMDiffOn_normalSection (N : TopologicalSpace.Opens ℂ) (U : 
     |>.mp (hsub.contMDiffAt (x := (⟨z, hz⟩ : N)))).contMDiffWithinAt
 
 omit [FiniteDimensional ℝ E] in
-private theorem gradFun_eq_zero_of_notMem_tsupport_WS {N : TopologicalSpace.Opens ℂ}
+private theorem gradFun_eq_zero_of_notMem_tsupport {N : TopologicalSpace.Opens ℂ}
     (gN : SmoothRiemannianMetric 𝓘(ℝ, ℂ) N) {φ : N → ℝ} {q : N} (hq : q ∉ tsupport φ) :
     gradFun gN φ q = 0 := by
   have hev : φ =ᶠ[𝓝 q] fun _ => (0 : ℝ) := notMem_tsupport_iff_eventuallyEq.mp hq
@@ -153,7 +153,7 @@ theorem integral_stability_inequality_of_stable (hdim : Module.finrank ℝ E = 3
       by_contra hne
       exact hq (subset_tsupport _ (Function.mem_support.mpr hne))
     change gN.inner q (gradFun gN φ q) (gradFun gN φ q) - φ q ^ 2 * _ = 0
-    rw [gradFun_eq_zero_of_notMem_tsupport_WS gN hq, hφq]
+    rw [gradFun_eq_zero_of_notMem_tsupport gN hq, hφq]
     simp
   have hd₂zero (z : ℂ) (hz : z ∈ N) (hzK : z ∉ (Subtype.val '' tsupport φ)) : d₂ z = 0 := by
     have h' := hpoint ⟨z, hz⟩

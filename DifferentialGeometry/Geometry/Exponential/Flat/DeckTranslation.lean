@@ -88,7 +88,7 @@ theorem det_mfderiv_pos_of_comp_eq {F : E → M} (hF : ContMDiff 𝓘(ℝ, E) I 
   rwa [hGD] at hpos
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-private theorem tangentOrientationEquiv_apply_symm_LFR54Q0 (e : E ≃ₗ[ℝ] E)
+private theorem tangentOrientationEquiv_apply_symm (e : E ≃ₗ[ℝ] E)
     (o : Orientation ℝ E (Fin (Module.finrank ℝ E))) :
     tangentOrientationEquiv e (tangentOrientationEquiv e.symm o) = o := by
   have h := tangentOrientationEquiv_symm e.symm o
@@ -127,12 +127,12 @@ theorem det_fderiv_neg_of_comp_eq_of_reverses {F : E → M} (hF : ContMDiff 𝓘
     fun w => by
       rw [pullbackSmoothOrientation_apply, ContinuousLinearEquiv.toLinearEquiv_symm]
   have hOz : oM.val (F z) = tangentOrientationEquiv (dF z).toLinearEquiv (O.val z) := by
-    rw [hO z, tangentOrientationEquiv_apply_symm_LFR54Q0]
+    rw [hO z, tangentOrientationEquiv_apply_symm]
   have hrev : ∀ x, oM.val (τ x) = tangentOrientationEquiv (dT x).toLinearEquiv (-oM.val x) := by
     intro x
     have h := hτrev x
     rw [pullbackSmoothOrientation_apply, ContinuousLinearEquiv.toLinearEquiv_symm] at h
-    rw [← h, tangentOrientationEquiv_apply_symm_LFR54Q0]
+    rw [← h, tangentOrientationEquiv_apply_symm]
   have hdiff : ((dF z).toLinearEquiv.trans (dT (F z)).toLinearEquiv).trans
       (dF (γ z)).toLinearEquiv.symm = G := by
     apply LinearEquiv.ext

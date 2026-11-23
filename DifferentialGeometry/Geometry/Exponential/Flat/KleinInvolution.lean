@@ -114,7 +114,7 @@ theorem exists_isometric_periodic_cover_of_flat (o : SmoothOrientation (𝓡 2) 
   rw [← eI.inner_map_map, eI.apply_symm_apply, eI.apply_symm_apply]
 
 omit [T2Space S] [CompactSpace S] [ConnectedSpace S] in
-private theorem fderiv_norm_eq_of_isometric_lift_LFR54Q0
+private theorem fderiv_norm_eq_of_isometric_lift
     (g : SmoothRiemannianMetric (𝓡 2) S) {c : E2 → S}
     (hcloc : IsLocalDiffeomorph (𝓡 2) (𝓡 2) ∞ c)
     (hciso : ∀ y v w : E2,
@@ -148,7 +148,7 @@ private theorem fderiv_norm_eq_of_isometric_lift_LFR54Q0
   rw [real_inner_self_eq_norm_sq, real_inner_self_eq_norm_sq] at hin
   exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp hin
 
-private theorem klein_glide_difference_LFR54Q0
+private theorem klein_glide_difference
     (A : E2 ≃ₗᵢ[ℝ] E2) (b u v q : E2) (j : ℤ)
     (hAu : A u = u) (hAv : A v = -v)
     (hq : A q + b - q = ((j : ℝ) + 1 / 2) • u) (s t : ℝ) :
@@ -214,7 +214,7 @@ theorem exists_klein_diffeomorph_of_flat_involution (o : SmoothOrientation (𝓡
   have hψd : Differentiable ℝ ψ := fun y =>
     (hσd (y - l₀)).comp y (differentiableAt_id.sub_const l₀)
   have hσn : ∀ y v, ‖fderiv ℝ σ y v‖ = ‖v‖ :=
-    fderiv_norm_eq_of_isometric_lift_LFR54Q0 g hcloc hciso hτ hτiso hσs hσ
+    fderiv_norm_eq_of_isometric_lift g hcloc hciso hτ hτiso hσs hσ
   have hψn : ∀ y v, ‖fderiv ℝ ψ y v‖ = ‖v‖ := by
     intro y v
     have h : fderiv ℝ ψ y = fderiv ℝ σ (y - l₀) := fderiv_comp_sub (f := σ) l₀
@@ -277,7 +277,7 @@ theorem exists_klein_diffeomorph_of_flat_involution (o : SmoothOrientation (𝓡
   rw [← AddCircle.coe_add, ← AddCircle.coe_neg, hΦ, hΦ, ← hσ, hσaff]
   apply (hfib' _ _).mpr
   refine ⟨j, 0, ?_⟩
-  exact klein_glide_difference_LFR54Q0 A (σ 0) u v q j hAu hAv hq s t
+  exact klein_glide_difference A (σ 0) u v q j hAu hAv hq s t
 
 end Flat
 
