@@ -12758,7 +12758,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.Bounde
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceSlice2
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceSliceLateRecords
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceSliceRebase
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceSliceRebaseWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceSliceTerminal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceSliceTerminal2
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceSliceTerminalWindow
@@ -12813,7 +12812,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.Nonneg
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.NormalizedTerminalBallVolumeAge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.NormalizedTerminalBallVolumeRegion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.NormalizedTerminalBallVolumeWindow
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.ParabolicTerminalBallFlow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.ParabolicTerminalBallFlowWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.RegionalKappaPropagation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.ScalarBoundAtDistanceClosureWindow
@@ -12824,7 +12822,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.SliceD
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.SliceDichotomyBranches
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.SliceDichotomyLate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.SliceDichotomyLateCg
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.SliceDichotomyNear
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.SlicePresentation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.SliceRecords
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.SliceTerminalRt
