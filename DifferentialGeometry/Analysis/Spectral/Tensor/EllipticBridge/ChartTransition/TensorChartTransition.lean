@@ -4,6 +4,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Hom
 public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 public import Mathlib.Topology.VectorBundle.Basic
 public import Mathlib.Topology.VectorBundle.Hom
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransition.Defs
 public import DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 public import DifferentialGeometry.Analysis.Calculus.Manifold.AtlasUniformBounds
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.LocalizedFrame.Basic
@@ -36,13 +37,6 @@ private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-
-@[reducible] def rsTriv (r s : ℕ) (α : M) :
-    Trivialization (TensorRSModel r s ℝ E)
-      (Bundle.TotalSpace.proj (F := TensorRSModel r s ℝ E)
-        (E := fun y : M => TensorRSSpace r s I y)) :=
-  trivializationAt (TensorRSModel r s ℝ E)
-    (fun y : M => TensorRSSpace r s I y) α
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
@@ -124,24 +118,6 @@ private lemma tensorTrivProj_chartTransition
       hxγ hxα]
   rw [Bundle.Trivialization.symmL_continuousLinearMapAt _ hxγ' (S.toSection x)]
   exact (tensorTrivProj_eq_clmAt (I := I) (M := M) g r s S α x)
-
-def transitionCoeff
-    (r s : ℕ) (γ α : M)
-    (P₀ Q : TensorCompIdx (E := E) r s) (x : M) : ℝ :=
-  let _ : NormedAddCommGroup (TensorRSModel r s ℝ E) :=
-    tensorRSModelNormedAddCommGroup r s
-  let _ : NormedSpace ℝ (TensorRSModel r s ℝ E) :=
-    tensorRSModelNormedSpace r s
-  let _ : TopologicalSpace (TotalSpace (TensorRSModel r s ℝ E)
-      (fun y : M => TensorRSSpace r s I y)) :=
-    tensorRSBundleTopology r s
-  let _ : FiberBundle (TensorRSModel r s ℝ E)
-      (fun y : M => TensorRSSpace r s I y) :=
-    tensorRSBundleFiber r s
-  tensorChartComponentProjection (E := E) r s P₀.1 P₀.2
-    (((rsTriv (E := E) (I := I) (M := M) r s γ).coordChangeL ℝ
-        (rsTriv (E := E) (I := I) (M := M) r s α) x)
-      (tensorChartBasisElement (E := E) r s Q.1 Q.2))
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
