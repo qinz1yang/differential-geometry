@@ -16606,7 +16606,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Slab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabNoncollapsePort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabPointPicking
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabPullback
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabScalarDerivatives
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabSpatialJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabSpatialNoncollapsingBridge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabStartDerivativeBounds
