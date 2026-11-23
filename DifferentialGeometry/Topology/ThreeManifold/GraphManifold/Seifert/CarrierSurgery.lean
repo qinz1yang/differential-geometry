@@ -58,11 +58,6 @@ private def surgeryEmptyBoundary (C : CompactCarrier.{u}) : BoundaryTori C 0 whe
   boundary_zero i := i.elim0
   disjoint i := i.elim0
 
-private theorem surgeryEmptyBoundary_image (C : CompactCarrier.{u}) :
-    (surgeryEmptyBoundary C).image = ∅ := by
-  ext x
-  simp only [BoundaryTori.image, iUnion_of_empty, mem_empty_iff_false]
-
 theorem exists_closedTorusQuotientPresentation (C : CompactCarrier.{u}) (D : C.Components)
     (P : TorusPairing C) (hb : C.model.boundary C.Carrier = ⋃ j, P.gluing.block j)
     [ConnectedSpace P.QuotientSpace]
@@ -76,7 +71,9 @@ theorem exists_closedTorusQuotientPresentation (C : CompactCarrier.{u}) (D : C.C
       ∃ e : P.QuotientSpace ≃ₜ Q.Carrier,
         ∀ x : C.Carrier, e (P.quotientMap x) = T.cutMap (hC.symm ▸ x) := by
   let E := surgeryEmptyBoundary C
-  have hE : E.image = ∅ := surgeryEmptyBoundary_image C
+  have hE : E.image = ∅ := by
+    ext x
+    simp only [BoundaryTori.image, iUnion_of_empty, mem_empty_iff_false]
   have hd : Disjoint (⋃ j, P.gluing.block j) E.image := by
     rw [hE]
     exact disjoint_empty _
