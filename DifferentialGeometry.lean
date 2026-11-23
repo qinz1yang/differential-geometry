@@ -4990,6 +4990,7 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.DeTurckPr
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Existence.Quasilinear
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.LieCorrection.BackgroundDifference.FirstOrder
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.LieCorrection.BackgroundDifference.SecondOrder
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.LieCorrection.BackgroundDifferenceFirstDerivativePairingBounds
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.LieCorrection.BackgroundDifferenceFirstOrderPairingBounds
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.LieCorrection.FirstOrderBounds
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.LieCorrection.OperatorDecompositions
