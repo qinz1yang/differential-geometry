@@ -2584,7 +2584,6 @@ public import DifferentialGeometry.Analysis.Integration.Measure.SandwichConverge
 public import DifferentialGeometry.Analysis.Integration.Measure.SetIntegral
 public import DifferentialGeometry.Analysis.Integration.Measure.SetIntegralBounds
 public import DifferentialGeometry.Analysis.Integration.Measure.SliceVolume
-public import DifferentialGeometry.Analysis.Integration.Measure.SmoothDenseLp
 public import DifferentialGeometry.Analysis.Integration.Measure.SmoothDensity
 public import DifferentialGeometry.Analysis.Integration.Measure.SmoothNullImage
 public import DifferentialGeometry.Analysis.Integration.Measure.SublevelSurface
