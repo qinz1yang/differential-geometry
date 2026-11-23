@@ -12,12 +12,11 @@ public import DifferentialGeometry.Topology.MetricSpace.GeodesicCompactness
 
 set_option autoImplicit false
 noncomputable section
-open Filter Manifold Set
+open Filter Set
 open scoped Topology Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry.Neck.FiniteHorn
 
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u

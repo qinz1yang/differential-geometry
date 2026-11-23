@@ -29,12 +29,11 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold Set Filter Function Metric
+open Bundle Set Function Metric
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.FiniteSoul
 
-open DifferentialGeometry.Geometry.FiniteSoul
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace

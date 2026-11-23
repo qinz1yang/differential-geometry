@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold Set Filter
+open Bundle
 open scoped Manifold ContDiff ENNReal Topology
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 

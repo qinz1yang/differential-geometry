@@ -13,8 +13,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.FiniteSoul
 
-open DifferentialGeometry.Geometry (contMDiffAt_tangent_symmL_frame
-  contMDiffAt_tangent_clm_section_of_symmL_apply)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]

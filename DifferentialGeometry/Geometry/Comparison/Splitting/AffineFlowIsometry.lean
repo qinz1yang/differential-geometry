@@ -8,9 +8,8 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Filter Manifold MeasureTheory Set
+open Bundle MeasureTheory
 open scoped Topology ContDiff Manifold
-open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong

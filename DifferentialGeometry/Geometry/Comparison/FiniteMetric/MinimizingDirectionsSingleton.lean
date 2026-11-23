@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Set Metric
+open Bundle Metric
 open scoped Manifold ContDiff ENNReal
 
 namespace Bundle.ContMDiffRiemannianMetric

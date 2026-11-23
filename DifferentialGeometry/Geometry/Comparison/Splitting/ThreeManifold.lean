@@ -11,12 +11,12 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Set Filter WithLp Manifold Function
+open Bundle WithLp
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.ExactSplitting
 
-open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Manifold
+open DifferentialGeometry.Geometry.Collapse
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace

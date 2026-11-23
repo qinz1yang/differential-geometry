@@ -13,7 +13,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Filter
+open Set
 open scoped Topology BigOperators
 
 namespace DifferentialGeometry.Geometry.FiniteSoul

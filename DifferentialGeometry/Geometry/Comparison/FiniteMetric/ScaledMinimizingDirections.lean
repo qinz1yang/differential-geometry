@@ -13,7 +13,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Set Filter
+open Bundle Set
 open scoped Manifold ContDiff Topology
 
 

@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold Set Filter Function Metric
+open Bundle Set Filter Metric
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.FiniteSoul

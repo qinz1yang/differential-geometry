@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Filter Bundle Metric
+open Set Bundle Metric
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Collapse
 
