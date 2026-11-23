@@ -2415,7 +2415,6 @@ public import DifferentialGeometry.Analysis.Integration.Measure.BallPacking
 public import DifferentialGeometry.Analysis.Integration.Measure.BorelManifold.Defs
 public import DifferentialGeometry.Analysis.Integration.Measure.BorelManifold.Derived
 public import DifferentialGeometry.Analysis.Integration.Measure.Boundary
-public import DifferentialGeometry.Analysis.Integration.Measure.BoundaryDensity
 public import DifferentialGeometry.Analysis.Integration.Measure.BoundedDensity
 public import DifferentialGeometry.Analysis.Integration.Measure.ChangeOfVariables
 public import DifferentialGeometry.Analysis.Integration.Measure.Chart.Convergence
