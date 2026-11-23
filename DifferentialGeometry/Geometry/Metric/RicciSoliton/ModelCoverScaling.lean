@@ -35,10 +35,6 @@ theorem roundSphereShrinkerRadius_three_div_sqrt {sigma : ℝ} :
     roundSphereShrinkerRadius 3 / Real.sqrt sigma = 2 / Real.sqrt sigma := by
   rw [roundSphereShrinkerRadius_three]
 
-theorem roundSphereShrinkerRadius_two_div_sqrt {sigma : ℝ} :
-    roundSphereShrinkerRadius 2 / Real.sqrt sigma = Real.sqrt (2 / sigma) := by
-  rw [roundSphereShrinkerRadius_two, Real.sqrt_div (by norm_num : (0 : ℝ) ≤ 2)]
-
 theorem roundThreeCylinderShrinkerPotential_dilation
     {sigma : ℝ} (hsigma : 0 < sigma)
     (x : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ) :
@@ -171,7 +167,9 @@ theorem solitonModelCovering_roundThreeCylinder_unscaled_metric
       (fun gSphere : SmoothRiemannianMetric (𝓡 2)
           (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) =>
         gSphere.prod (euclideanMetric (E := ℝ))) (by
-        simpa only [roundTwoSphereShrinkerMetric, roundSphereShrinkerRadius_two_div_sqrt] using
+        have hrad : roundSphereShrinkerRadius 2 / Real.sqrt sigma = Real.sqrt (2 / sigma) := by
+          rw [roundSphereShrinkerRadius_two, Real.sqrt_div (by norm_num : (0 : ℝ) ≤ 2)]
+        simpa only [roundTwoSphereShrinkerMetric, hrad] using
           (scaleMetric_inv_roundSphereShrinkerMetric
             (A := EuclideanSpace ℝ (Fin 3)) (n := 2) (by decide) hsigma)))))
 
