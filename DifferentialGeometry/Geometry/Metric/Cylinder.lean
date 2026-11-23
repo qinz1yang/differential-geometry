@@ -97,16 +97,6 @@ theorem gradFun_height_eq_cylinderAxis (g : SmoothRiemannianMetric I M) (x : M �
     exact (ne_of_gt (m.pos x z hn)) hz
   exact sub_eq_zero.mp he
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] in
-private theorem cylinder_height_mfderiv_snd (γ : ℝ → M × ℝ)
-    (hγ : ContMDiff 𝓘(ℝ) (I.prod 𝓘(ℝ)) 1 γ) (t : ℝ) :
-    mfderiv 𝓘(ℝ) 𝓘(ℝ) (fun s : ℝ => (γ s).2) t 1 =
-      (mfderiv 𝓘(ℝ) (I.prod 𝓘(ℝ)) γ t 1).2 := by
-  change mfderiv 𝓘(ℝ) 𝓘(ℝ) (Prod.snd ∘ γ) t 1 = _
-  rw [mfderiv_comp t mdifferentiableAt_snd (hγ.mdifferentiable (by simp) t),
-    mfderiv_snd]
-  rfl
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 private theorem cylinder_height_enorm_le (g : SmoothRiemannianMetric I M)
@@ -156,7 +146,13 @@ theorem edist_snd_le_riemannianEDist_cylinderMetric (g : SmoothRiemannianMetric 
     apply lintegral_mono
     intro t
     dsimp only
-    rw [enorm_tangentSpace_vectorSpace, cylinder_height_mfderiv_snd γ hγ]
+    have hheight : mfderiv 𝓘(ℝ) 𝓘(ℝ) (fun s : ℝ => (γ s).2) t 1 =
+        (mfderiv 𝓘(ℝ) (I.prod 𝓘(ℝ)) γ t 1).2 := by
+      change mfderiv 𝓘(ℝ) 𝓘(ℝ) (Prod.snd ∘ γ) t 1 = _
+      rw [mfderiv_comp t mdifferentiableAt_snd (hγ.mdifferentiable (by simp) t),
+        mfderiv_snd]
+      rfl
+    rw [enorm_tangentSpace_vectorSpace, hheight]
     exact hnorm (γ t) _
   have hdist : edist x.2 y.2 ≤
       pathELength 𝓘(ℝ) (fun t : ℝ => (γ t).2) 0 1 := by
