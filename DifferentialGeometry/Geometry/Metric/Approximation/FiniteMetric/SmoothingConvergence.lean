@@ -30,12 +30,6 @@ private theorem contDiffOn_cutoff_symm (q : M) {ρ : M → ℝ} (hρ : ContMDiff
     ContDiffOn ℝ ∞ (fun y => ρ ((extChartAt I q).symm y)) (extChartAt I q).target :=
   contMDiffOn_iff_contDiffOn.mp (hρ.comp_contMDiffOn (contMDiffOn_extChartAt_symm q))
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-private theorem isOpen_cutoff_zero (q : M) (ρ : M → ℝ) :
-    IsOpen ((extChartAt I q).target ∩ (extChartAt I q).symm ⁻¹' (tsupport ρ)ᶜ) :=
-  (continuousOn_extChartAt_symm q).isOpen_inter_preimage (isOpen_extChartAt_target q)
-    (isClosed_tsupport ρ).isOpen_compl
-
 omit [FiniteDimensional ℝ E] in
 private theorem contDiff_smul_pullbackForm :
     ContDiff ℝ ∞ (fun z : ℝ × ((E →L[ℝ] E →L[ℝ] ℝ) × (E →L[ℝ] E)) =>
@@ -78,7 +72,9 @@ theorem contDiffOn_transitionTerm (p q : M) {ρ : M → ℝ} (hρ : ContMDiff I 
     exact h.mono inter_subset_right
   · have hyO : y ∈ (extChartAt I q).target ∩ (extChartAt I q).symm ⁻¹' (tsupport ρ)ᶜ :=
       ⟨hy, fun h => hys (hρs h)⟩
-    refine ⟨_, isOpen_cutoff_zero (I := I) q ρ, hyO, ?_⟩
+    refine ⟨_, ((continuousOn_extChartAt_symm q).isOpen_inter_preimage
+      (isOpen_extChartAt_target q) (isClosed_tsupport ρ).isOpen_compl :
+      IsOpen ((extChartAt I q).target ∩ (extChartAt I q).symm ⁻¹' (tsupport ρ)ᶜ)), hyO, ?_⟩
     refine (contDiffOn_const (c := (0 : E →L[ℝ] E →L[ℝ] ℝ))).congr ?_
     intro z hz
     rw [image_eq_zero_of_notMem_tsupport hz.2.2]
@@ -157,7 +153,10 @@ theorem mapCPConvergenceOn_transitionTerm (p q : M) {ρ : M → ℝ}
   · refine MapCPConvergenceOn.of_eventuallyEq fun y hy k => ?_
     have hyO : y ∈ (extChartAt I q).target ∩ (extChartAt I q).symm ⁻¹' (tsupport ρ)ᶜ :=
       ⟨hLq hy.1, hy.2⟩
-    filter_upwards [(isOpen_cutoff_zero (I := I) q ρ).mem_nhds hyO] with z hz
+    filter_upwards [((continuousOn_extChartAt_symm q).isOpen_inter_preimage
+      (isOpen_extChartAt_target q) (isClosed_tsupport ρ).isOpen_compl :
+      IsOpen ((extChartAt I q).target ∩ (extChartAt I q).symm ⁻¹' (tsupport ρ)ᶜ)).mem_nhds hyO]
+      with z hz
     rw [image_eq_zero_of_notMem_tsupport hz.2]
     ext v w
     simp
