@@ -4633,7 +4633,6 @@ public import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Embedding.Morre
 public import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Embedding.Rellich
 public import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Embedding.Subcritical
 public import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Euclidean.Density
-public import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Euclidean.IteratedL2
 public import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Euclidean.Morrey
 public import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Intrinsic.Algebra
 public import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Intrinsic.ChartEquivalence
