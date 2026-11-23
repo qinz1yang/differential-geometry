@@ -2485,7 +2485,6 @@ public import DifferentialGeometry.Analysis.Integration.Measure.ConvergenceInMea
 public import DifferentialGeometry.Analysis.Integration.Measure.ConvexNullFrontier
 public import DifferentialGeometry.Analysis.Integration.Measure.Counterexamples
 public import DifferentialGeometry.Analysis.Integration.Measure.CubeMeasureBound
-public import DifferentialGeometry.Analysis.Integration.Measure.CylindricalCore
 public import DifferentialGeometry.Analysis.Integration.Measure.CylindricalEnd
 public import DifferentialGeometry.Analysis.Integration.Measure.Differentiation.Lebesgue
 public import DifferentialGeometry.Analysis.Integration.Measure.Differentiation.Rademacher
