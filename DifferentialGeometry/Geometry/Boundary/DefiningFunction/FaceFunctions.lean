@@ -225,10 +225,10 @@ theorem dirDeriv_neg_of_sublevel {K : Set M} {z : M} {φ ψ : M → ℝ}
     (hφK : ∀ᶠ u in 𝓝 z, u ∈ K ↔ φ u ≤ 0) (hψK : ∀ᶠ u in 𝓝 z, u ∈ K ↔ ψ u ≤ 0)
     {v : EuclideanSpace ℝ (Fin 2)} (hv : DifferentialGeometry.Topology.Manifold.dirDeriv (𝓡 2) φ z v < 0) :
     DifferentialGeometry.Topology.Manifold.dirDeriv (𝓡 2) ψ z v < 0 := by
-  change DifferentialGeometry.Geometry.Boundary.realMfderiv (𝓡 2) ψ z v < 0
+  change DifferentialGeometry.Topology.Manifold.mderivR (𝓡 2) ψ z v < 0
   apply DifferentialGeometry.Geometry.Boundary.dirDeriv_neg_of_sublevel_of_regular (I := 𝓡 2)
     hφd hψd hφ0 hψ0 hψr hφK hψK
-  change DifferentialGeometry.Geometry.Boundary.realMfderiv (𝓡 2) φ z v < 0 at hv
+  change DifferentialGeometry.Topology.Manifold.mderivR (𝓡 2) φ z v < 0 at hv
   exact hv
 
 omit [IsManifold (𝓡 2) ∞ M] [T2Space M] in

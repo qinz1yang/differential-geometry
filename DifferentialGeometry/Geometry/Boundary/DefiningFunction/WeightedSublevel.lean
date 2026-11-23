@@ -40,10 +40,10 @@ theorem not_pos_of_sublevel {K : Set M} {z : M} {φ ψ : M → ℝ}
     (hφ0 : φ z = 0) (hψ0 : ψ z = 0) (hφK : ∀ᶠ u in 𝓝 z, u ∈ K ↔ φ u ≤ 0)
     (hψK : ∀ᶠ u in 𝓝 z, u ∈ K ↔ ψ u ≤ 0) {v : EuclideanSpace ℝ (Fin 2)}
     (hv : DifferentialGeometry.Topology.Manifold.dirDeriv (𝓡 2) φ z v < 0) : ¬ 0 < DifferentialGeometry.Topology.Manifold.dirDeriv (𝓡 2) ψ z v := by
-  change ¬ 0 < DifferentialGeometry.Geometry.Boundary.realMfderiv (𝓡 2) ψ z v
+  change ¬ 0 < DifferentialGeometry.Topology.Manifold.mderivR (𝓡 2) ψ z v
   apply DifferentialGeometry.Geometry.Boundary.not_pos_of_sublevel (I := 𝓡 2)
     hφd hψd hφ0 hψ0 hφK hψK
-  change DifferentialGeometry.Geometry.Boundary.realMfderiv (𝓡 2) φ z v < 0 at hv
+  change DifferentialGeometry.Topology.Manifold.mderivR (𝓡 2) φ z v < 0 at hv
   exact hv
 
 theorem hasMFDerivAt_mul_of_tsupport {β ψ : M → ℝ} {U : Set M} (hU : IsOpen U)

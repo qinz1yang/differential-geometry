@@ -6,6 +6,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Add
 public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 public import Mathlib.Geometry.Manifold.Instances.Real
+public import DifferentialGeometry.Topology.Manifold.Corner
 
 @[expose] public section
 
@@ -22,17 +23,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-def realMfderiv (I : ModelWithCorners ℝ E H) (f : M → ℝ) (x : M) : E →L[ℝ] ℝ :=
-  mfderiv I 𝓘(ℝ, ℝ) f x
-
 private def chartPath (I : ModelWithCorners ℝ E H) (x : M) (v : E) (t : ℝ) : M :=
   (extChartAt I x).symm (extChartAt I x x + t • v)
 
 private def dirDeriv (I : ModelWithCorners ℝ E H) (f : M → ℝ) (x : M) (v : E) : ℝ :=
-  realMfderiv I f x v
+  DifferentialGeometry.Topology.Manifold.mderivR I f x v
 
-private theorem realMfderiv_ne_zero {f : M → ℝ} {x : M}
-    (hf : mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0) : realMfderiv I f x ≠ 0 := by
+private theorem mderivR_ne_zero {f : M → ℝ} {x : M}
+    (hf : mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0) : DifferentialGeometry.Topology.Manifold.mderivR I f x ≠ 0 := by
   intro h
   exact hf h
 
@@ -111,8 +109,8 @@ theorem not_pos_of_sublevel [I.Boundaryless] {K : Set M} {z : M} {φ ψ : M → 
     (hφ0 : φ z = 0) (hψ0 : ψ z = 0)
     (hφK : ∀ᶠ u in 𝓝 z, u ∈ K ↔ φ u ≤ 0)
     (hψK : ∀ᶠ u in 𝓝 z, u ∈ K ↔ ψ u ≤ 0)
-    {v : E} (hv : realMfderiv I φ z v < 0) :
-    ¬ 0 < realMfderiv I ψ z v := by
+    {v : E} (hv : DifferentialGeometry.Topology.Manifold.mderivR I φ z v < 0) :
+    ¬ 0 < DifferentialGeometry.Topology.Manifold.mderivR I ψ z v := by
   intro hpos
   have hx : I.IsInteriorPoint z := BoundarylessManifold.isInteriorPoint (I := I)
   have h1 := eventually_lt_chartPath (I := I) hx v hφd hφ0 hv
@@ -144,18 +142,18 @@ theorem dirDeriv_neg_of_sublevel_of_regular [I.Boundaryless] {K : Set M} {z : M}
     (hψr : mfderiv I 𝓘(ℝ, ℝ) ψ z ≠ 0)
     (hφK : ∀ᶠ u in 𝓝 z, u ∈ K ↔ φ u ≤ 0)
     (hψK : ∀ᶠ u in 𝓝 z, u ∈ K ↔ ψ u ≤ 0)
-    {v : E} (hv : realMfderiv I φ z v < 0) :
-    realMfderiv I ψ z v < 0 := by
+    {v : E} (hv : DifferentialGeometry.Topology.Manifold.mderivR I φ z v < 0) :
+    DifferentialGeometry.Topology.Manifold.mderivR I ψ z v < 0 := by
   by_contra hge
   push Not at hge
-  have hψr' : realMfderiv I ψ z ≠ 0 := realMfderiv_ne_zero hψr
+  have hψr' : DifferentialGeometry.Topology.Manifold.mderivR I ψ z ≠ 0 := mderivR_ne_zero hψr
   obtain ⟨u, hu⟩ := exists_apply_neg_of_ne_zero hψr'
-  have hev : ∀ᶠ s in 𝓝 (0 : ℝ), realMfderiv I φ z (v + s • (-u)) < 0 := by
-    have hc : Continuous fun s : ℝ => realMfderiv I φ z (v + s • (-u)) :=
-      (realMfderiv I φ z).continuous.comp
+  have hev : ∀ᶠ s in 𝓝 (0 : ℝ), DifferentialGeometry.Topology.Manifold.mderivR I φ z (v + s • (-u)) < 0 := by
+    have hc : Continuous fun s : ℝ => DifferentialGeometry.Topology.Manifold.mderivR I φ z (v + s • (-u)) :=
+      (DifferentialGeometry.Topology.Manifold.mderivR I φ z).continuous.comp
         (continuous_const.add (continuous_id.smul continuous_const))
     exact hc.continuousAt.eventually_lt continuousAt_const (by simpa using hv)
-  have hev' : ∀ᶠ s in 𝓝[>] (0 : ℝ), realMfderiv I φ z (v + s • (-u)) < 0 :=
+  have hev' : ∀ᶠ s in 𝓝[>] (0 : ℝ), DifferentialGeometry.Topology.Manifold.mderivR I φ z (v + s • (-u)) < 0 :=
     nhdsWithin_le_nhds hev
   obtain ⟨s, hs, hspos⟩ := (hev'.and
     (self_mem_nhdsWithin : Ioi (0 : ℝ) ∈ 𝓝[>] (0 : ℝ))).exists
