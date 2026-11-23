@@ -130,7 +130,7 @@ theorem exists_slice_approximation_family_of_compactness {P : OrientedThreeStage
             HEq x y →
             y ∈ mold i s hs '' riemannianBallOf (Hold i).metric (Hold i).basepoint ρ →
             x ∈ mold i t hi '' riemannianBallOf (Hold i).metric (Hold i).basepoint (ρ + 1)) →
-      IsWThickSequence S wstar → (∀ (i : Fin old) (R : ℝ), ∃ J : ℕ, ∀ j, J ≤ j → ∀ hj : sold i ≤ (S.slices j).time,
+      (∀ (i : Fin old) (R : ℝ), ∃ J : ℕ, ∀ j, J ≤ j → ∀ hj : sold i ≤ (S.slices j).time,
         S.point j ∉ sliceCast (S.slices j) ''
           (mold i _ hj '' riemannianBallOf (Hold i).metric (Hold i).basepoint R)) → (∀ (H' : FiniteVolumeHyperbolicModel.{u}) (S' : LatePointSequence F),
         IsWThickSequence S' wstar → PointedSmoothConverges S' H' →
@@ -191,7 +191,7 @@ theorem exists_slice_approximation_family_of_compactness {P : OrientedThreeStage
             ENNReal.ofReal (wstar * r ^ 3) ≤ ballVolume (scaleMetric s⁻¹
               (inv_pos.mpr (lt_of_lt_of_le ht hs.1)) (postMetric F.observation s))
               (f s hs (E (μ, y))) r) := by
-  intro wstar hw old Hold sold mold H S Φ C hcan hgo hRR hW hESC hMIN
+  intro wstar hw old Hold sold mold H S Φ C hcan hgo hRR hW hMIN
   exact hEnd F H wstar 1 S Φ C hcan hHG06 exists_near_isometry_inverse (hHG03 H).some (hthickWF wstar hw H)
     (hanchor F H wstar old Hold sold mold hHG03 hHG06 hMIN
       (hold F H old Hold sold mold hHG06 (hPRrev hHG03 hHG06) hgo)
