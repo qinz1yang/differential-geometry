@@ -8,6 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.Curvat
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.RankContinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.GlobalCurvatureSurface
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.HarnackLimit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalCurvatureTrichotomy.Defs
 public import DifferentialGeometry.Topology.Manifold.ChartedSpaceTransportDiffeomorph
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorVanishing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureTrichotomy
@@ -307,14 +308,6 @@ local instance terminalTrichotomySemilocallySimplyConnected :
 section TerminalNullPlaneDichotomy
 
 end TerminalNullPlaneDichotomy
-
-def TerminalNullPlaneSplitting (F : PointedFlowData.{u, uE, uH} (I := I) D) : Prop :=
-  ∀ x : F.M, ∀ a b : TangentSpace I x,
-    0 < (F.S.base.metric 0).inner x a a * (F.S.base.metric 0).inner x b b -
-        ((F.S.base.metric 0).inner x a b) ^ 2 →
-      metricRm04StandardAt (I := I) (M := F.M) (F.S.base.metric 0) x a b b a = 0 →
-        (∀ y : F.M, F.rmNormSq (I := I) 0 y = 0) ∨
-          Nonempty (TerminalSurfaceProduct (I := I) (F.S.base.metric 0))
 
 theorem klim_terminal_curvature_trichotomy_of_nullPlaneSplitting
     (hsplit : TerminalNullPlaneSplitting (I := I) F)

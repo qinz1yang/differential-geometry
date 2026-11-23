@@ -3,7 +3,10 @@ module
 public import Mathlib.Geometry.Manifold.Instances.Real
 public import Mathlib.LinearAlgebra.Dimension.Finite
 public import DifferentialGeometry.Geometry.Curvature.RiemannianProduct
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalCurvatureTrichotomy
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalCurvatureTrichotomy.Defs
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Positivity
+public import DifferentialGeometry.Geometry.Compactness.TerminalCurvatureTrichotomy
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.HarnackLimit
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.GroupWithZero.Defs
 import all Mathlib.Algebra.GroupWithZero.Nat
