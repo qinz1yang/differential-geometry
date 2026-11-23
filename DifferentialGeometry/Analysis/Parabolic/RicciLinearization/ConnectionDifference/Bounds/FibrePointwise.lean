@@ -123,7 +123,6 @@ private lemma dualPair_sum_swap (g₀ : SmoothRiemannianMetric I M) (x : M)
     (hFβ : ∀ z : E, IsLinearMap ℝ (fun β => F β z))
     (hFz : ∀ β, IsLinearMap ℝ (fun z : E => F β z))
     {n : ℕ} (e : Fin n → TangentSpace I x)
-    (_horth : ∀ a b : Fin n, g₀.inner x (e a) (e b) = if a = b then (1 : ℝ) else 0)
     (hrepr : ∀ v : TangentSpace I x, v = ∑ a : Fin n, g₀.inner x (e a) v • e a) :
     (∑ i : Fin (Module.finrank ℝ E),
         F (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
@@ -426,7 +425,7 @@ private lemma fibPointwiseBound_connContr21 (g₀ : SmoothRiemannianMetric I M) 
       ∑ a : Fin n,
         F (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a)))
           (FibrePointwise.tangentModel (I := I) x (e a)) from
-    dualPair_sum_swap (I := I) g₀ x F hFβ hFz e horth hrepr]
+    dualPair_sum_swap (I := I) g₀ x F hFβ hFz e hrepr]
   have hterm : ∀ a : Fin n,
       |F (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a)))
           (FibrePointwise.tangentModel (I := I) x (e a))| ≤
@@ -584,7 +583,7 @@ private lemma fibPointwiseBound_connContr11 (g₀ : SmoothRiemannianMetric I M) 
       ∑ a : Fin n,
         F (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a)))
           (FibrePointwise.tangentModel (I := I) x (e a)) from
-    dualPair_sum_swap (I := I) g₀ x F hFβ hFz e horth hrepr]
+    dualPair_sum_swap (I := I) g₀ x F hFβ hFz e hrepr]
   have hterm : ∀ a : Fin n,
       |F (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a)))
           (FibrePointwise.tangentModel (I := I) x (e a))| ≤
@@ -745,7 +744,7 @@ private lemma fibPointwiseBound_connContr12 (g₀ : SmoothRiemannianMetric I M) 
       ∑ a : Fin n,
         F (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a)))
           (FibrePointwise.tangentModel (I := I) x (e a)) from
-    dualPair_sum_swap (I := I) g₀ x F hFβ hFz e horth hrepr]
+    dualPair_sum_swap (I := I) g₀ x F hFβ hFz e hrepr]
   have hterm : ∀ a : Fin n,
       |F (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e a)))
           (FibrePointwise.tangentModel (I := I) x (e a))| ≤
@@ -912,7 +911,7 @@ private lemma cometricDoubleTrace_toModel_bound (g₀ g₁ : SmoothRiemannianMet
       simp only
       rw [hargs]
     rw [hpre]
-    exact dualPair_sum_swap (I := I) g₀ x F hFβ hFz e horth hrepr
+    exact dualPair_sum_swap (I := I) g₀ x F hFβ hFz e hrepr
   rw [hswap]
   have hterm : ∀ b : Fin n,
       |F (Tensor0SBundle.Tensor0SSpace.toModel (g0FlatCLM (I := I) g₀ x (e b)))

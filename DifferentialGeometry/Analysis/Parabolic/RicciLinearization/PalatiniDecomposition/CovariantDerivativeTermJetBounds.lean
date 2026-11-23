@@ -61,7 +61,7 @@ lemma boundedFactorGridWindow_mono_of_coefficient_le (b b' : ℕ → ℝ) (hb : 
   exact Finset.prod_le_prod₀ (fun m _ => hb (e m)) (fun m _ => hbb (e m))
 
 private lemma lrWindow_le_bFGW (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) {K W W' : ℕ}
-    (hK : W ≤ K + 1) (hW : W ≤ W') (_hW1 : 1 ≤ W') :
+    (hK : W ≤ K + 1) (hW : W ≤ W') :
     Combinatorics.antidiagonalTupleGridWindow b W ≤
       (W : ℝ) * Combinatorics.boundedFactorGridWindow b K W' := by
   rw [Combinatorics.antidiagonalTupleGridWindow]
@@ -569,10 +569,10 @@ private theorem connectionDifferenceQuadraticCurvatureTermGridWindow (g₀ : Smo
       rw [Finset.mem_range] at hw'
       have hbf1 : Combinatorics.antidiagonalTupleGridWindow b (u' + 2) ≤
           ((u' + 2 : ℕ) : ℝ) * Combinatorics.boundedFactorGridWindow b K (u' + 2) :=
-        lrWindow_le_bFGW b hb (by omega) (le_refl _) (by omega)
+        lrWindow_le_bFGW b hb (by omega) (le_refl _)
       have hbf2 : Combinatorics.antidiagonalTupleGridWindow b (w' + 2) ≤
           ((w' + 2 : ℕ) : ℝ) * Combinatorics.boundedFactorGridWindow b K (w' + 2) :=
-        lrWindow_le_bFGW b hb (by omega) (le_refl _) (by omega)
+        lrWindow_le_bFGW b hb (by omega) (le_refl _)
       have hmul : Combinatorics.boundedFactorGridWindow b K (u' + 2) *
           Combinatorics.boundedFactorGridWindow b K (w' + 2) ≤
           Combinatorics.windowPairCellCount (u' + 2) (w' + 2) *
@@ -1025,7 +1025,7 @@ theorem deTurckLieCovariantDerivativeTermDifferenceGridWindow (g₀ : SmoothRiem
           (fun l => hPT l x) (u + 1)
       have hmono2 : Combinatorics.antidiagonalTupleGridWindow b (u + 1) ≤
           ((u + 1 : ℕ) : ℝ) * Combinatorics.boundedFactorGridWindow b (i + 1) (u + 1) :=
-        lrWindow_le_bFGW b hb (by omega) (le_refl _) (by omega)
+        lrWindow_le_bFGW b hb (by omega) (le_refl _)
       calc CP u * Combinatorics.antidiagonalTupleGridWindow
             (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
               ((iteratedCovGrad (I := I) g₀ 0 2 l
