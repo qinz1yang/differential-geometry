@@ -73,12 +73,6 @@ theorem linearChart_apply (y : W) :
     linearChart W κ hκs φ O r hO hφc hφ hκ y₀ y = κ y.1 :=
   rfl
 
-theorem linearChart_symm_val {b : E} (hb : b ∈ ball (0 : E) r) :
-    ((linearChart W κ hκs φ O r hO hφc hφ hκ y₀).symm b : H) = φ b := by
-  classical
-  change ((if hb : b ∈ ball (0 : E) r then (⟨φ b, (hφ b hb).1.1⟩ : W) else y₀) : W).1 = φ b
-  rw [dite_eq_left hb]
-
 end Chart
 
 variable {ι : Type*}
@@ -100,8 +94,14 @@ theorem linearChartAt_symm_val (W : Set H) (κ : ι → H → E) (hκs : ∀ i, 
     (hκ : ∀ i, ∀ y ∈ W ∩ O i, κ i y ∈ ball (0 : E) r ∧ φ i (κ i y) = y)
     (hcov : W ⊆ ⋃ i, O i) (y : W) {b : E} (hb : b ∈ ball (0 : E) r) :
     ((linearChartAt W κ hκs φ O r hO hφs hφ hκ hcov y).symm b : H) =
-      φ (continuousLinearChartIndex W O hcov y) b :=
-  linearChart_symm_val _ _ _ _ _ _ _ _ _ _ _ hb
+      φ (continuousLinearChartIndex W O hcov y) b := by
+  classical
+  unfold linearChartAt
+  change ((if hb : b ∈ ball (0 : E) r then
+      (⟨φ (continuousLinearChartIndex W O hcov y) b,
+        (hφ (continuousLinearChartIndex W O hcov y) b hb).1.1⟩ : W) else y) : W).1 =
+    φ (continuousLinearChartIndex W O hcov y) b
+  rw [dite_eq_left hb]
 
 @[reducible]
 def linearChartedSpace (W : Set H) (κ : ι → H → E) (hκs : ∀ i, ContDiff ℝ ∞ (κ i))
