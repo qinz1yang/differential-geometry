@@ -2355,7 +2355,6 @@ public import DifferentialGeometry.Analysis.Integration.Lp.Cutoff
 public import DifferentialGeometry.Analysis.Integration.Lp.CutoffMemLp
 public import DifferentialGeometry.Analysis.Integration.Lp.CutoffResidualEstimate
 public import DifferentialGeometry.Analysis.Integration.Lp.DualRepresentative
-public import DifferentialGeometry.Analysis.Integration.Lp.EuclideanColumns
 public import DifferentialGeometry.Analysis.Integration.Lp.FiniteCover
 public import DifferentialGeometry.Analysis.Integration.Lp.FiniteSum
 public import DifferentialGeometry.Analysis.Integration.Lp.FrechetKolmogorov
