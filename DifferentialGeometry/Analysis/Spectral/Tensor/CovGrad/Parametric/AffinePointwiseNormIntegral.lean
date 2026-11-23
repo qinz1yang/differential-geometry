@@ -66,7 +66,7 @@ theorem tensorPointwiseNorm_intervalIntegral_sq_le_of_affine_bound
     ring
   have hnorm_nonneg : (0 : ℝ) ≤ tensorPointwiseNorm (I := I) (M := M) g r s x
       (∫ t in (0 : ℝ)..1, F t) :=
-    tensorPointwiseNorm_nonneg (I := I) (M := M) g r s x _
+    (Real.sqrt_nonneg _ : 0 ≤ tensorPointwiseNorm (I := I) (M := M) g r s x (∫ t in (0 : ℝ)..1, F t))
   have hfinal : tensorPointwiseNorm (I := I) (M := M) g r s x
       (∫ t in (0 : ℝ)..1, F t) ≤ c * ((u + v) / 2) := by
     refine le_trans hint_le ?_

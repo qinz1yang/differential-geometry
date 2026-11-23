@@ -93,14 +93,6 @@ theorem tensorPointwiseNorm_smul
       a ^ 2 * tensorInnerPointwise (I := I) (M := M) g r s x S S from by ring]
   rw [Real.sqrt_mul (sq_nonneg a), Real.sqrt_sq_eq_abs]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-theorem tensorPointwiseNorm_nonneg
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M)
-    (S : TensorRSModel r s ℝ E) :
-    0 ≤ tensorPointwiseNorm (I := I) (M := M) g r s x S :=
-  Real.sqrt_nonneg _
-
 def tensorPointwiseSeminorm
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M) :
     Seminorm ℝ (TensorRSModel r s ℝ E) :=
@@ -230,7 +222,7 @@ theorem riemannianFiberNormSq_pathIntegralCoeffField_le_sq
     refine le_trans hle ?_
     rw [intervalIntegral.integral_const]; simp
   have hsqnn : 0 ≤ tensorPointwiseNorm (I := I) (M := M) g₀ r s x (∫ t in (0 : ℝ)..1, f t) :=
-    tensorPointwiseNorm_nonneg (I := I) (M := M) g₀ r s x _
+    (Real.sqrt_nonneg _ : 0 ≤ tensorPointwiseNorm (I := I) (M := M) g₀ r s x (∫ t in (0 : ℝ)..1, f t))
   have hΛ_nn : 0 ≤ Λ :=
     le_trans (Real.sqrt_nonneg _) (hsup 0 (by simp))
   nlinarith only [hbound, hsqnn, hΛ_nn]
@@ -296,7 +288,7 @@ theorem riemannianFiberNormSq_pathIntegralCoeffField_le_intervalIntegral
       ∫ t in (0 : ℝ)..1, tensorPointwiseNorm (I := I) (M := M) g₀ r s x (f t) :=
     tensorPointwiseNorm_intervalIntegral_le (I := I) (M := M) g₀ r s x f hcont
   have hnn : 0 ≤ tensorPointwiseNorm (I := I) (M := M) g₀ r s x (∫ t in (0 : ℝ)..1, f t) :=
-    tensorPointwiseNorm_nonneg (I := I) (M := M) g₀ r s x _
+    (Real.sqrt_nonneg _ : 0 ≤ tensorPointwiseNorm (I := I) (M := M) g₀ r s x (∫ t in (0 : ℝ)..1, f t))
   have hsqmono :
       tensorPointwiseNorm (I := I) (M := M) g₀ r s x (∫ t in (0 : ℝ)..1, f t) ^ 2 ≤
         (∫ t in (0 : ℝ)..1, tensorPointwiseNorm (I := I) (M := M) g₀ r s x (f t)) ^ 2 := by
