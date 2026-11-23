@@ -26988,7 +26988,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.Closed
 public import DifferentialGeometry.Topology.ThreeManifold.ClosedOrientedStage
 public import DifferentialGeometry.Topology.ThreeManifold.CollaredSphereGluing
 public import DifferentialGeometry.Topology.ThreeManifold.CompactCarrier.Components
-public import DifferentialGeometry.Topology.ThreeManifold.CompactCarrier.EdgeBaseOfWholeDisks
 public import DifferentialGeometry.Topology.ThreeManifold.CompactCarrier.InteriorEmbeddingLift
 public import DifferentialGeometry.Topology.ThreeManifold.CompactCarrier.PartialDiffeomorphEmbedding
 public import DifferentialGeometry.Topology.ThreeManifold.CompactCarrier.Sum
