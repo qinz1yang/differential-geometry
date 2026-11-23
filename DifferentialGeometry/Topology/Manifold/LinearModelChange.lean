@@ -51,11 +51,12 @@ instance instConnectedSpaceLinearModelChange [ConnectedSpace X] :
     ConnectedSpace (LinearModelChange X L) :=
   ‹ConnectedSpace X›
 
-def homeomorph : LinearModelChange X L ≃ₜ X := Homeomorph.refl X
+theorem coe_homeomorph :
+    ((Homeomorph.refl X : LinearModelChange X L ≃ₜ X) : LinearModelChange X L → X) = toBase L := rfl
 
-theorem coe_homeomorph : (homeomorph L : LinearModelChange X L → X) = toBase L := rfl
-
-theorem coe_homeomorph_symm : ((homeomorph L).symm : X → LinearModelChange X L) = ofBase L := rfl
+theorem coe_homeomorph_symm :
+    ((Homeomorph.refl X : LinearModelChange X L ≃ₜ X).symm : X → LinearModelChange X L) =
+      ofBase L := rfl
 
 variable [ChartedSpace E X]
 
