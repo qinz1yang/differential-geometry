@@ -5,7 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryEuler
+public import DifferentialGeometry.Topology.PiecewiseLinear.EulerPolyhedra
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryHomology
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodHomology
 

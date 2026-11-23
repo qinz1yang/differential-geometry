@@ -5,11 +5,11 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryEuler
 public import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.TwoSidedNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSurfaceSeparationTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.EulerPolyhedra
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceFilling
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceHomology
 

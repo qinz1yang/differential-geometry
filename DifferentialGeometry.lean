@@ -23574,7 +23574,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryDiskNeighbor
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryDiskPersistence
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryDiskPush
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryDouble
-public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryEuler
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryExtension
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryFacets
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryGluing
