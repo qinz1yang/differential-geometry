@@ -127,14 +127,6 @@ def sharpFlat (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
   (tangentFlatEquiv (I := I) g₂ x).symm.toLinearMap ∘ₗ
     (tangentFlatEquiv (I := I) g₁ x).toLinearMap
 
-omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
-@[simp]
-theorem sharpFlat_self (g : SmoothRiemannianMetric I M) (x : M) (W : TangentSpace I x) :
-    sharpFlat (I := I) g g x W = W := by
-  change (tangentFlatEquiv (I := I) g x).symm
-    ((tangentFlatEquiv (I := I) g x) W) = W
-  exact (tangentFlatEquiv (I := I) g x).symm_apply_apply W
-
 section Pairing
 
 variable [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E] [I.Boundaryless]

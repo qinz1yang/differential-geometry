@@ -56,7 +56,9 @@ theorem reLowerDefSq_le (g₁ g₂ : SmoothRiemannianMetric I M) {s : ℕ}
     refine ContinuousMultilinearMap.ext fun tail => ?_
     change Tensor0SSpace.eval (reLower (I := I) g₁ g₁ T x) tail =
       Tensor0SSpace.eval (T x) tail
-    rw [reLower_apply (I := I) g₁ g₁ T x, sharpFlat_self]
+    have hsf : ∀ (W : TangentSpace I x), sharpFlat (I := I) g₁ g₁ x W = W := fun W =>
+      (tangentFlatEquiv (I := I) g₁ x).symm_apply_apply W
+    rw [reLower_apply (I := I) g₁ g₁ T x, hsf]
     rw [Function.update_eq_self]
   have htrace : reLower (I := I) g₂ g₁ T x - T x =
       metricTraceFirstTwo0STensor (I := I) g₁ V := by
