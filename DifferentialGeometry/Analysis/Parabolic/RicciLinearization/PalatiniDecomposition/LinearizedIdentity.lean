@@ -225,7 +225,7 @@ private theorem lrFamily_covariantJetJointSmoothness (g₀ : SmoothRiemannianMet
               (Equiv.swap (0 : Fin 4) 1)).trans
             (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3))
           (iteratedCovGrad (I := I) g₀ 0 2 2 T))))
-    have hA0 := jointTotalSpace0S_add_local (I := I) (M := M) (d := 2)
+    have hA0 := jointTotalSpace_add (I := I) (M := M) (d := 2)
       (S := metricPerturbationPathDomain (δ := δ) (δ' := δ)) _ _ hP00 hP01
     have hH0 := jointTotalSpace0S_smulFun_local (I := I) (M := M) (d := 2)
       (S := metricPerturbationPathDomain (δ := δ) (δ' := δ))
@@ -233,7 +233,7 @@ private theorem lrFamily_covariantJetJointSmoothness (g₀ : SmoothRiemannianMet
     have hE0 := jointTotalSpace0S_smulFun_local (I := I) (M := M) (d := 2)
       (S := metricPerturbationPathDomain (δ := δ) (δ' := δ))
       (f := fun _ : ℝ => (-1 : ℝ)) contDiff_const _ hH0
-    have hA1 := jointTotalSpace0S_add_local (I := I) (M := M) (d := 2)
+    have hA1 := jointTotalSpace_add (I := I) (M := M) (d := 2)
       (S := metricPerturbationPathDomain (δ := δ) (δ' := δ)) _ _ hP10 hP11
     have hH1 := jointTotalSpace0S_smulFun_local (I := I) (M := M) (d := 2)
       (S := metricPerturbationPathDomain (δ := δ) (δ' := δ))
@@ -241,7 +241,7 @@ private theorem lrFamily_covariantJetJointSmoothness (g₀ : SmoothRiemannianMet
     have hE1 := jointTotalSpace0S_smulFun_local (I := I) (M := M) (d := 2)
       (S := metricPerturbationPathDomain (δ := δ) (δ' := δ))
       (f := fun _ : ℝ => (-1 : ℝ)) contDiff_const _ hH1
-    have hA2 := jointTotalSpace0S_add_local (I := I) (M := M) (d := 2)
+    have hA2 := jointTotalSpace_add (I := I) (M := M) (d := 2)
       (S := metricPerturbationPathDomain (δ := δ) (δ' := δ)) _ _ hP20 hP21
     have hH2 := jointTotalSpace0S_smulFun_local (I := I) (M := M) (d := 2)
       (S := metricPerturbationPathDomain (δ := δ) (δ' := δ))
@@ -249,9 +249,9 @@ private theorem lrFamily_covariantJetJointSmoothness (g₀ : SmoothRiemannianMet
     have hE2 := jointTotalSpace0S_smulFun_local (I := I) (M := M) (d := 2)
       (S := metricPerturbationPathDomain (δ := δ) (δ' := δ))
       (f := fun _ : ℝ => (1 : ℝ)) contDiff_const _ hH2
-    have hZ01 := jointTotalSpace0S_add_local (I := I) (M := M) (d := 2)
+    have hZ01 := jointTotalSpace_add (I := I) (M := M) (d := 2)
       (S := metricPerturbationPathDomain (δ := δ) (δ' := δ)) _ _ hE0 hE1
-    have hZ := jointTotalSpace0S_add_local (I := I) (M := M) (d := 2)
+    have hZ := jointTotalSpace_add (I := I) (M := M) (d := 2)
       (S := metricPerturbationPathDomain (δ := δ) (δ' := δ)) _ _ hZ01 hE2
     have hsmul := jointTotalSpace0S_smulFun_local (I := I) (M := M) (d := 2)
       (S := metricPerturbationPathDomain (δ := δ) (δ' := δ))

@@ -69,76 +69,6 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-theorem jointTotalSpace0S_add_local {d : ℕ} {S : Set ℝ}
-    (A B : ∀ p : M × ℝ, Tensor0SBundle.Tensor0SSpace d I p.1)
-    (hA : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel d ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel d ℝ E)
-        (E := fun z : M => Tensor0SBundle.Tensor0SSpace d I z) p.1 (A p)) ((Set.univ : Set M) ×ˢ S))
-    (hB : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel d ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel d ℝ E)
-        (E := fun z : M => Tensor0SBundle.Tensor0SSpace d I z) p.1 (B p))
-          ((Set.univ : Set M) ×ˢ S)) :
-    ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel d ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel d ℝ E)
-        (E := fun z : M => Tensor0SBundle.Tensor0SSpace d I z) p.1 (A p + B p))
-      ((Set.univ : Set M) ×ˢ S) := by
-  let _ := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) d
-  intro p₀ hp₀
-  rw [Bundle.contMDiffWithinAt_totalSpace]
-  refine ⟨contMDiffWithinAt_fst, ?_⟩
-  set x₀ := p₀.1 with hx₀
-  set e := trivializationAt (Tensor0SBundle.Tensor0SModel d ℝ E)
-    (fun z : M => Tensor0SBundle.Tensor0SSpace d I z) x₀ with he
-  have hA' := (Bundle.contMDiffWithinAt_totalSpace (F := Tensor0SBundle.Tensor0SModel d ℝ E)
-    (E := fun z : M => Tensor0SBundle.Tensor0SSpace d I z)).mp (hA p₀ hp₀)
-  have hB' := (Bundle.contMDiffWithinAt_totalSpace (F := Tensor0SBundle.Tensor0SModel d ℝ E)
-    (E := fun z : M => Tensor0SBundle.Tensor0SSpace d I z)).mp (hB p₀ hp₀)
-  refine (hA'.2.add hB'.2).congr_of_eventuallyEq ?_ ?_
-  · have hbase : ∀ᶠ p : M × ℝ in nhdsWithin p₀ ((Set.univ : Set M) ×ˢ S), p.1 ∈ e.baseSet :=
-      (continuousWithinAt_fst (s := (Set.univ : Set M) ×ˢ S) (p := p₀))
-        (e.open_baseSet.mem_nhds (by rw [he]; exact mem_baseSet_trivializationAt _ _ x₀))
-    filter_upwards [hbase] with p hx
-    exact (e.linear ℝ hx).map_add (A p) (B p)
-  · exact (e.linear ℝ (by rw [he, ← hx₀]; exact mem_baseSet_trivializationAt _ _ x₀)).map_add
-      (A p₀) (B p₀)
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-theorem jointTotalSpace0S_sub_local {d : ℕ} {S : Set ℝ}
-    (A B : ∀ p : M × ℝ, Tensor0SBundle.Tensor0SSpace d I p.1)
-    (hA : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel d ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel d ℝ E)
-        (E := fun z : M => Tensor0SBundle.Tensor0SSpace d I z) p.1 (A p)) ((Set.univ : Set M) ×ˢ S))
-    (hB : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel d ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel d ℝ E)
-        (E := fun z : M => Tensor0SBundle.Tensor0SSpace d I z) p.1 (B p))
-          ((Set.univ : Set M) ×ˢ S)) :
-    ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel d ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel d ℝ E)
-        (E := fun z : M => Tensor0SBundle.Tensor0SSpace d I z) p.1 (A p - B p))
-      ((Set.univ : Set M) ×ˢ S) := by
-  let _ := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) d
-  intro p₀ hp₀
-  rw [Bundle.contMDiffWithinAt_totalSpace]
-  refine ⟨contMDiffWithinAt_fst, ?_⟩
-  set x₀ := p₀.1 with hx₀
-  set e := trivializationAt (Tensor0SBundle.Tensor0SModel d ℝ E)
-    (fun z : M => Tensor0SBundle.Tensor0SSpace d I z) x₀ with he
-  have hA' := (Bundle.contMDiffWithinAt_totalSpace (F := Tensor0SBundle.Tensor0SModel d ℝ E)
-    (E := fun z : M => Tensor0SBundle.Tensor0SSpace d I z)).mp (hA p₀ hp₀)
-  have hB' := (Bundle.contMDiffWithinAt_totalSpace (F := Tensor0SBundle.Tensor0SModel d ℝ E)
-    (E := fun z : M => Tensor0SBundle.Tensor0SSpace d I z)).mp (hB p₀ hp₀)
-  refine (hA'.2.sub hB'.2).congr_of_eventuallyEq ?_ ?_
-  · have hbase : ∀ᶠ p : M × ℝ in nhdsWithin p₀ ((Set.univ : Set M) ×ˢ S), p.1 ∈ e.baseSet :=
-      (continuousWithinAt_fst (s := (Set.univ : Set M) ×ˢ S) (p := p₀))
-        (e.open_baseSet.mem_nhds (by rw [he]; exact mem_baseSet_trivializationAt _ _ x₀))
-    filter_upwards [hbase] with p hx
-    exact (e.linear ℝ hx).map_sub (A p) (B p)
-  · exact (e.linear ℝ (by rw [he, ← hx₀]; exact mem_baseSet_trivializationAt _ _ x₀)).map_sub
-      (A p₀) (B p₀)
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
 theorem jointTotalSpace0S_smulFun_local {d : ℕ} {S : Set ℝ}
     {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ f)
     (A : ∀ p : M × ℝ, Tensor0SBundle.Tensor0SSpace d I p.1)
@@ -480,7 +410,7 @@ private theorem covGradCcTensor02SymmValueFam_jointContMDiffOn (g₀ : SmoothRie
   have h2 := DifferentialGeometry.Analysis.Parabolic.TensorSpectral.jointTotalSpace0S_smulFun_local (I := I) (d := 3)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ')) hids
     (fun p : M × ℝ => covGradCcTensor02SymmValue (I := I) g₀ T p.1) hP
-  have hsum := jointTotalSpace0S_add_local (I := I) (d := 3)
+  have hsum := jointTotalSpace_add (I := I) (d := 3)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ'))
     (fun p : M × ℝ => (1 - p.2) • covGradCcTensor02SymmValue (I := I) g₀ T' p.1)
     (fun p : M × ℝ => p.2 • covGradCcTensor02SymmValue (I := I) g₀ T p.1) h1 h2
@@ -581,13 +511,13 @@ theorem metricConnectionDifferenceLowered_selfFam_aux
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ')) Vfam hV
   have hU3 := domDomCongrField_jointContMDiffOn (I := I) firstOrderLowerSwapPermC
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ')) Vfam hV
-  have hsum := jointTotalSpace0S_add_local (I := I) (d := 3)
+  have hsum := jointTotalSpace_add (I := I) (d := 3)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ'))
     (fun p : M × ℝ => Tensor0SBundle.Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := p.1)
       (ContinuousMultilinearMap.domDomCongr firstOrderLowerSwapPermA
         (Tensor0SBundle.Tensor0SSpace.toModel (Vfam p))))
     Vfam hU1 hV
-  have hsub := jointTotalSpace0S_sub_local (I := I) (d := 3)
+  have hsub := jointTotalSpace_sub (I := I) (d := 3)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ'))
     (fun p : M × ℝ =>
       Tensor0SBundle.Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := p.1)
@@ -708,18 +638,18 @@ theorem metricConnectionDifferenceLowered_bgFam_jointContMDiffOn
   have h2 := DifferentialGeometry.Analysis.Parabolic.TensorSpectral.jointTotalSpace0S_smulFun_local (I := I) (d := 3)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ')) hids
     (fun p : M × ℝ => ccBilinConnectionDifferenceLoweredFib (I := I) g₀ T g₀ g_bg p.1) hfixT
-  have hsum1 := jointTotalSpace0S_add_local (I := I) (d := 3)
+  have hsum1 := jointTotalSpace_add (I := I) (d := 3)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ'))
     (fun p : M × ℝ => metricConnectionDifferenceLoweredFib (I := I) g₀ g₀ g_bg p.1)
     (fun p : M × ℝ => (1 - p.2) • ccBilinConnectionDifferenceLoweredFib (I := I) g₀ T' g₀ g_bg p.1)
     hfix0 h1
-  have hsum2 := jointTotalSpace0S_add_local (I := I) (d := 3)
+  have hsum2 := jointTotalSpace_add (I := I) (d := 3)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ'))
     (fun p : M × ℝ => metricConnectionDifferenceLoweredFib (I := I) g₀ g₀ g_bg p.1 +
       (1 - p.2) • ccBilinConnectionDifferenceLoweredFib (I := I) g₀ T' g₀ g_bg p.1)
     (fun p : M × ℝ => p.2 • ccBilinConnectionDifferenceLoweredFib (I := I) g₀ T g₀ g_bg p.1)
     hsum1 h2
-  have hsum3 := jointTotalSpace0S_add_local (I := I) (d := 3)
+  have hsum3 := jointTotalSpace_add (I := I) (d := 3)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ'))
     (fun p : M × ℝ => metricConnectionDifferenceLoweredFib (I := I)
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) g₀ p.1)

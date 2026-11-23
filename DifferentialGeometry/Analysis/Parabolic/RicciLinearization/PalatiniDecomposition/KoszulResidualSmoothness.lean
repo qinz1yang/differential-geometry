@@ -1207,13 +1207,13 @@ theorem ricciCovariantTermSharpGradKoszulResidualField_metricPerturbationPath_co
     exact cometricDoubleTraceFib_metricPerturbationPath_jointContMDiffOn (I := I) (p := 4)
       g₀ T 0 hδ hδZ
       (fun q : M × ℝ => unitEvalSection (I := I) (M := M) g₀ 6 (Z τ) q.1) hZ
-  have hX12 := jointTotalSpace0S_add_local (I := I) (M := M) (d := 4)
+  have hX12 := jointTotalSpace_add (I := I) (M := M) (d := 4)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ)) _ _
     (hV sharpGradKoszulPermutationOne) (hV sharpGradKoszulPermutationTwo)
-  have hX34 := jointTotalSpace0S_add_local (I := I) (M := M) (d := 4)
+  have hX34 := jointTotalSpace_add (I := I) (M := M) (d := 4)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ)) _ _
     (hV sharpGradKoszulPermutationThree) (hV sharpGradKoszulPermutationFour)
-  have hX := jointTotalSpace0S_sub_local (I := I) (M := M) (d := 4)
+  have hX := jointTotalSpace_sub (I := I) (M := M) (d := 4)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ)) _ _ hX12 hX34
   have hperY : ∀ (Y : Cₛ^∞⟮I; Tensor0SModel 2 ℝ E, fun x : M => Tensor0SSpace 2 I x⟯),
       ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞

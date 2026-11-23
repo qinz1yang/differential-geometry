@@ -313,7 +313,7 @@ private theorem lieCorrectionZeroInsertionFib_apply_jointContMDiffOn
     (Λ := fun pp : M × ℝ =>
       lieCorrectionZeroNEndo (I := I) g₀ (metricPerturbationPath (I := I) g₀ T T' hδ hδ' pp.2) g_bg pp.1) hΛ
     (A := fun pp : M × ℝ => Y pp.1) hY
-  have hsum := jointTotalSpace0S_add_local (I := I) (d := 2)
+  have hsum := jointTotalSpace_add (I := I) (d := 2)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ')) _ _ h0 h1
   refine hsum.congr (fun pp _ => ?_)
   refine congrArg (fun t => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
@@ -372,7 +372,7 @@ private theorem lieCorrectionZeroVBFib_apply_jointContMDiffOn
     rw [DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap_apply]
   have htr := lieCorrectionZeroTraceStepFam_jointContMDiffOn (I := I) g₀ T T' 2 Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation hδ hδ' _
     hprod'
-  have hs := jointTotalSpace_const_smul_local (I := I) (d := 2)
+  have hs := jointTotalSpace_smul (I := I) (d := 2)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ')) (2 : ℝ) _ htr
   refine hs.congr (fun pp _ => ?_)
   refine congrArg (fun t => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
@@ -493,9 +493,9 @@ private theorem lieCorrectionZeroMixedConnectionFib_apply_jointContMDiffOn
     refine congrArg (fun t => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
       (E := fun z : M => Tensor0SSpace 2 I z) pp.1 t) ?_
     rw [DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.reindexContinuousLinearMap_apply]
-  have hadd := jointTotalSpace0S_add_local (I := I) (d := 2)
+  have hadd := jointTotalSpace_add (I := I) (d := 2)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ')) _ _ hhalf hswap
-  have hs := jointTotalSpace_const_smul_local (I := I) (d := 2)
+  have hs := jointTotalSpace_smul (I := I) (d := 2)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ')) (2 : ℝ) _ hadd
   refine hs.congr (fun pp _ => ?_)
   refine congrArg (fun t => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
@@ -544,7 +544,7 @@ private theorem lieCorrectionZeroRiemFib_apply_jointContMDiffOn
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ')) _ hprod'
   have htr2 := lieCorrectionZeroTraceStepFam_jointContMDiffOn (I := I) g₀ T T' 2 Spectral.ricciQuadraticPermutationSwapBlocks
     hδ hδ' _ htr1
-  have hs := jointTotalSpace_const_smul_local (I := I) (d := 2)
+  have hs := jointTotalSpace_smul (I := I) (d := 2)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ')) (-1 : ℝ) _ htr2
   refine hs.congr (fun pp _ => ?_)
   refine congrArg (fun t => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
@@ -569,11 +569,11 @@ private theorem lieCorrectionZeroTotalFib_apply_jointContMDiffOn
   have h2 := lieCorrectionZeroVBFib_apply_jointContMDiffOn (I := I) g₀ T T' hδ hδ' Y
   have h3 := lieCorrectionZeroMixedConnectionFib_apply_jointContMDiffOn (I := I) g₀ T T' hδ hδ' g_bg Y
   have h4 := lieCorrectionZeroRiemFib_apply_jointContMDiffOn (I := I) g₀ T T' hδ hδ' Y
-  have h12 := jointTotalSpace0S_add_local (I := I) (d := 2)
+  have h12 := jointTotalSpace_add (I := I) (d := 2)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ')) _ _ h1 h2
-  have h123 := jointTotalSpace0S_add_local (I := I) (d := 2)
+  have h123 := jointTotalSpace_add (I := I) (d := 2)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ')) _ _ h12 h3
-  have h1234 := jointTotalSpace0S_add_local (I := I) (d := 2)
+  have h1234 := jointTotalSpace_add (I := I) (d := 2)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ')) _ _ h123 h4
   refine h1234.congr (fun pp _ => ?_)
   refine congrArg (fun t => TotalSpace.mk' (Tensor0SModel 2 ℝ E)

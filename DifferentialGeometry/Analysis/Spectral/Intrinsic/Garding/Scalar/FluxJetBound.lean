@@ -137,7 +137,7 @@ theorem scalarTrace_joint
     exact (cometricDoubleTraceFib_contMDiff (I := I) q 0).comp_contMDiffOn
       contMDiffOn_fst
   have hfixed := ContMDiffOn.clm_bundle_apply (b := Prod.fst) hfixedOp hW
-  have hsub := jointTotalSpace0S_sub_local (I := I) (M := M) (d := 0)
+  have hsub := jointTotalSpace_sub (I := I) (M := M) (d := 0)
     (fun p : M × ℝ =>
       cometricDoubleTraceFib (I := I) (g_fam p.2) 0 p.1 (W p.1))
     (fun p : M × ℝ => cometricDoubleTraceFib (I := I) q 0 p.1 (W p.1))
