@@ -162,10 +162,6 @@ theorem exists_partitioned_face (j : Fin P.cnt) (k : Fin (P.len j)) :
     (D.handleFace_owner _ _).trans (P.handleEnd_handle j k false),
     D.handleFace_kind _ _⟩
 
-theorem ball_ballIdx_symm (k : Fin D.vertexCount) (hk : (D.vertex k).IsBall) :
-    P.ball (P.ballIdx.symm ⟨k, hk⟩).1 (P.ballIdx.symm ⟨k, hk⟩).2 = k := by
-  change (P.ballIdx ⟨(P.ballIdx.symm ⟨k, hk⟩).1, (P.ballIdx.symm ⟨k, hk⟩).2⟩).1 = k
-  rw [Sigma.eta, Equiv.apply_symm_apply]
 
 theorem handle_handleIdx_symm (h : Fin D.handleCount) :
     P.handle (P.handleIdx.symm h).1 (P.handleIdx.symm h).2 = h := by

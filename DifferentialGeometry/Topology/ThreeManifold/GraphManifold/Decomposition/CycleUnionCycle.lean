@@ -204,7 +204,9 @@ theorem pairwise_disjoint_unionSet : Pairwise fun j j' => Disjoint (P.unionSet j
 
 theorem vertex_image_subset_unionSet (k : Fin D.vertexCount) (hk : (D.vertex k).IsBall) :
     (D.vertex k).image ⊆ P.unionSet (P.ballIdx.symm ⟨k, hk⟩).1 := by
-  have h := P.ball_ballIdx_symm k hk
+  have h : P.ball (P.ballIdx.symm ⟨k, hk⟩).1 (P.ballIdx.symm ⟨k, hk⟩).2 = k := by
+    change (P.ballIdx ⟨(P.ballIdx.symm ⟨k, hk⟩).1, (P.ballIdx.symm ⟨k, hk⟩).2⟩).1 = k
+    rw [Sigma.eta, Equiv.apply_symm_apply]
   intro x hx
   apply P.coreSet_subset_unionSet
   apply P.ball_subset_coreSet _ (P.ballIdx.symm ⟨k, hk⟩).2
