@@ -8,7 +8,7 @@ public import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
 public import Mathlib.Geometry.Manifold.BumpFunction
 public import Mathlib.Geometry.Manifold.VectorBundle.Tensoriality
 public import DifferentialGeometry.Geometry.Bundle.Equiv
-public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Section
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
 public import DifferentialGeometry.Geometry.TensorField.Product.Bundle
 public import DifferentialGeometry.Geometry.TensorField.Defs
 
