@@ -2640,7 +2640,6 @@ public import DifferentialGeometry.Analysis.Integration.Measure.SurfaceFlux
 public import DifferentialGeometry.Analysis.Integration.Measure.TightConvergence
 public import DifferentialGeometry.Analysis.Integration.Measure.TimeRescaling
 public import DifferentialGeometry.Analysis.Integration.Measure.UniformIntegrability
-public import DifferentialGeometry.Analysis.Integration.Measure.UniformLimit
 public import DifferentialGeometry.Analysis.Integration.Measure.UniformPairing
 public import DifferentialGeometry.Analysis.Integration.Measure.VolumeComparison
 public import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensity
