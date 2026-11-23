@@ -24972,6 +24972,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLArcChainUnion
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLArcTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLBall
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCell.SphereComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellBoundaryComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellBoundaryConnected
