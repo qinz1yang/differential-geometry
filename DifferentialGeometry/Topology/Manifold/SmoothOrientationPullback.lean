@@ -75,13 +75,6 @@ def orientationPullbackChartPoint (f : M → N) (hf : ContMDiff I J ∞ f) (p : 
     orientationPullbackChartDomain I J f hf p :=
   ⟨p, mem_chart_source H p, mem_chart_source K (f p)⟩
 
-def orientationPullbackTargetRepresentation (f : M → N) (hf : ContMDiff I J ∞ f)
-    (o : SmoothOrientation J N) (p : M)
-    (x : orientationPullbackChartDomain I J f hf p) :
-    Orientation ℝ F (Fin (Module.finrank ℝ F)) :=
-  Orientation.map _ (preferredChartTangentEquiv J (f p) (f x.val) x.property.2).toLinearEquiv
-    (o.val (f x.val))
-
 private def orientationPullbackTargetPoint (f : M → N) (hf : ContMDiff I J ∞ f) (p : M) :
     orientationPullbackChartDomain I J f hf p → (chartAt K (f p)).source :=
   fun x => ⟨f x.val, x.property.2⟩
@@ -95,7 +88,9 @@ private theorem orientationPullbackTargetPoint_continuous (f : M → N)
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 private theorem orientationPullbackTargetRepresentation_eq (f : M → N)
     (hf : ContMDiff I J ∞ f) (o : SmoothOrientation J N) (p : M) :
-    orientationPullbackTargetRepresentation I J f hf o p =
+    (fun x : orientationPullbackChartDomain I J f hf p =>
+  Orientation.map _ (preferredChartTangentEquiv J (f p) (f x.val) x.property.2).toLinearEquiv
+    (o.val (f x.val))) =
       (fun y : (chartAt K (f p)).source =>
         Orientation.map _ (preferredChartTangentEquiv J (f p) y.val y.property).toLinearEquiv
           (o.val y.val)) ∘ orientationPullbackTargetPoint I J f hf p := rfl
@@ -103,7 +98,9 @@ private theorem orientationPullbackTargetRepresentation_eq (f : M → N)
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem orientationPullbackTargetRepresentation_locallyConstant (f : M → N)
     (hf : ContMDiff I J ∞ f) (o : SmoothOrientation J N) (p : M) :
-    IsLocallyConstant (orientationPullbackTargetRepresentation I J f hf o p) := by
+    IsLocallyConstant ((fun x : orientationPullbackChartDomain I J f hf p =>
+  Orientation.map _ (preferredChartTangentEquiv J (f p) (f x.val) x.property.2).toLinearEquiv
+    (o.val (f x.val)))) := by
   rw [orientationPullbackTargetRepresentation_eq]
   exact (o.property (f p)).comp_continuous (orientationPullbackTargetPoint_continuous I J f hf p)
 
@@ -133,7 +130,9 @@ theorem pullbackTangentOrientation_eventually_eq (f : M → N)
   have hc : ContinuousAt (fun x : S => (C x : E →L[ℝ] F)) pS :=
     continuousAt_coordinateDifferentialEquiv I J f hf hbij p
   have hevent := inverseOrientationField_eventually_eq C pS hc
-    (orientationPullbackTargetRepresentation I J f hf o p)
+    ((fun x : orientationPullbackChartDomain I J f hf p =>
+  Orientation.map _ (preferredChartTangentEquiv J (f p) (f x.val) x.property.2).toLinearEquiv
+    (o.val (f x.val))))
     (orientationPullbackTargetRepresentation_locallyConstant I J f hf o p)
   filter_upwards [hevent] with x hx
   exact (coordinateDifferentialEquiv_orientation_pullback I J f hbij p x (o.val (f x.val))).symm.trans
