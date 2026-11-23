@@ -83,8 +83,6 @@ theorem exists_uniform_metricEquiv_of_curvatureBound
       (I := I))
     (hcomplete : DifferentialGeometry.CheegerGromovCompactness.MetricComplete
       (I := I) Y)
-    (_hconn : let : TopologicalSpace Y.M := Y.topology
-      ConnectedSpace Y.M)
     {K : ℝ} (hK : 0 ≤ K)
     (hRm : PointedRm04Bound (I := I) Y K) :
     ∃ r : ℝ, 0 < r ∧ PointedIntrinsicFrameControl (I := I) Y hcomplete r := by
