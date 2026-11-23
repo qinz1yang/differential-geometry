@@ -140,8 +140,8 @@ private theorem exists_center_density : ∀ (n : ℕ) (μ : Measure E) (y : E) (
     rw [mul_div_cancel₀ _ hω.ne']
     exact csInf_le hbdd ⟨r, hr, rfl⟩
 
-private theorem center_density_bounds : ∀ (n : ℕ) (μ : Measure E) (g : E → ℝ) (F : ℝ → ℝ) (y : E) (ω R Λ M : ℝ), 0 < R → 0 < Λ → 0 ≤ M → g y = 0 → (∀ r ∈ Ioo 0 R, μ (closedBall y r) ≤ ENNReal.ofReal M) → (∀ r ∈ Ioo 0 R, Real.exp (-Λ) ≤ F r ∧ F r ≤ Real.exp Λ ∧ |F r - 1| ≤ Λ) → (∀ s r : ℝ, 0 < s → s ≤ r → r < R → F s * (s ^ n)⁻¹ * (μ (closedBall y s)).toReal + F s - 1 ≤ F r * (r ^ n)⁻¹ * (μ (closedBall y r)).toReal + F r - 1 ∧ ∫⁻ x in closedBall y r \ closedBall y s, ENNReal.ofReal (g x) ∂μ ≤ ENNReal.ofReal (Real.exp Λ * ((F r * (r ^ n)⁻¹ * (μ (closedBall y r)).toReal + F r - 1) - (F s * (s ^ n)⁻¹ * (μ (closedBall y s)).toReal + F s - 1)))) → ∀ s : ℝ, 0 < s → s < R → μ (closedBall y s) ≤ ENNReal.ofReal ((Real.exp (2 * Λ) * (M / R ^ n) + 2 * Real.exp Λ * Λ) * s ^ n) ∧ ((∀ t ∈ Ioo 0 R, ω ≤ F t * (t ^ n)⁻¹ * (μ (closedBall y t)).toReal + F t - 1) → ENNReal.ofReal (Real.exp (-Λ) * (ω - Λ) * s ^ n) ≤ μ (closedBall y s) ∧ ∫⁻ x in closedBall y s, ENNReal.ofReal (g x) ∂μ ≤ ENNReal.ofReal (Real.exp Λ * (Real.exp Λ * (M / R ^ n) + Λ - ω))) := by
-  intro n μ g F y ω R Λ M hR _ hM hgy hμ hF hΦ s hs hsR
+private theorem center_density_bounds : ∀ (n : ℕ) (μ : Measure E) (g : E → ℝ) (F : ℝ → ℝ) (y : E) (ω R Λ M : ℝ), 0 < R → 0 ≤ M → g y = 0 → (∀ r ∈ Ioo 0 R, μ (closedBall y r) ≤ ENNReal.ofReal M) → (∀ r ∈ Ioo 0 R, Real.exp (-Λ) ≤ F r ∧ F r ≤ Real.exp Λ ∧ |F r - 1| ≤ Λ) → (∀ s r : ℝ, 0 < s → s ≤ r → r < R → F s * (s ^ n)⁻¹ * (μ (closedBall y s)).toReal + F s - 1 ≤ F r * (r ^ n)⁻¹ * (μ (closedBall y r)).toReal + F r - 1 ∧ ∫⁻ x in closedBall y r \ closedBall y s, ENNReal.ofReal (g x) ∂μ ≤ ENNReal.ofReal (Real.exp Λ * ((F r * (r ^ n)⁻¹ * (μ (closedBall y r)).toReal + F r - 1) - (F s * (s ^ n)⁻¹ * (μ (closedBall y s)).toReal + F s - 1)))) → ∀ s : ℝ, 0 < s → s < R → μ (closedBall y s) ≤ ENNReal.ofReal ((Real.exp (2 * Λ) * (M / R ^ n) + 2 * Real.exp Λ * Λ) * s ^ n) ∧ ((∀ t ∈ Ioo 0 R, ω ≤ F t * (t ^ n)⁻¹ * (μ (closedBall y t)).toReal + F t - 1) → ENNReal.ofReal (Real.exp (-Λ) * (ω - Λ) * s ^ n) ≤ μ (closedBall y s) ∧ ∫⁻ x in closedBall y s, ENNReal.ofReal (g x) ∂μ ≤ ENNReal.ofReal (Real.exp Λ * (Real.exp Λ * (M / R ^ n) + Λ - ω))) := by
+  intro n μ g F y ω R Λ M hR hM hgy hμ hF hΦ s hs hsR
   have hsI : s ∈ Ioo 0 R := ⟨hs, hsR⟩
   have hexp_pos : 0 < Real.exp Λ := Real.exp_pos Λ
   have hexpn_pos : 0 < Real.exp (-Λ) := Real.exp_pos (-Λ)
@@ -651,7 +651,7 @@ theorem exists_density_bounds_of_allardHypotheses {n : ℕ} (hn : 1 ≤ n) {p : 
       (Real.rpow_le_one (div_nonneg hr.1.le hR0.le) ((div_le_one hR0).2 hr.2.le) hα))⟩
   obtain ⟨hi, hii⟩ := center_density_bounds n V.weight
     (fun x => ‖(P x).normalProjection (x - y)‖ ^ 2 / ‖x - y‖ ^ (n + 2)) F y
-    (euclideanUnitBallVolume n) R Λ M hR0 hΛ0 hM0 (by simp) hμ hF' hΦ s hs hsR
+    (euclideanUnitBallVolume n) R Λ M hR0 hM0 (by simp) hμ hF' hΦ s hs hsR
   have hMR : M / R ^ n = (1 + δ) / (1 - 4 * δ) ^ n * euclideanUnitBallVolume n := by
     have h1 : (1 - 4 * δ) ^ n ≠ 0 := pow_ne_zero n (by linarith)
     have h2 : ρ ^ n ≠ 0 := pow_ne_zero n hρ.ne'
