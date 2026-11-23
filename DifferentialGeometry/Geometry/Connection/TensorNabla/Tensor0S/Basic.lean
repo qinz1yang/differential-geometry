@@ -36,47 +36,6 @@ omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space 
     tensor0SCovariantDerivativeZeroFun I M T x v =
       (tensor0Iso I M x).symm (mvfderiv (I := I) (scalarFn I M T) x v) := rfl
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-theorem tensor0SCovariantDerivative_zero_fun_add_section
-    (T₁ T₂ : Π x : M, Tensor0SSpace 0 I x)
-    {x : M}
-    (h₁ : MDifferentiableAt I 𝓘(ℝ, ℝ) (scalarFn I M T₁) x)
-    (h₂ : MDifferentiableAt I 𝓘(ℝ, ℝ) (scalarFn I M T₂) x) :
-    tensor0SCovariantDerivativeZeroFun I M (T₁ + T₂) x =
-      tensor0SCovariantDerivativeZeroFun I M T₁ x +
-      tensor0SCovariantDerivativeZeroFun I M T₂ x := by
-  refine ContinuousLinearMap.ext (fun v => ?_)
-  change (tensor0Iso I M x).symm (mvfderiv (I := I) (scalarFn I M (T₁ + T₂)) x v) =
-    (tensor0Iso I M x).symm (mvfderiv (I := I) (scalarFn I M T₁) x v) +
-    (tensor0Iso I M x).symm (mvfderiv (I := I) (scalarFn I M T₂) x v)
-  rw [scalarFn_add I M T₁ T₂, mvfderiv_add h₁ h₂]
-  change (tensor0Iso I M x).symm
-    ((mvfderiv (I := I) (scalarFn I M T₁) x v +
-     mvfderiv (I := I) (scalarFn I M T₂) x v : ℝ)) = _
-  exact map_add (tensor0Iso I M x).symm _ _
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-theorem tensor0SCovariantDerivative_zero_fun_leibniz_section
-    (T : Π x : M, Tensor0SSpace 0 I x) (g : M → ℝ) {x : M}
-    (hT : MDifferentiableAt I 𝓘(ℝ, ℝ) (scalarFn I M T) x)
-    (hg : MDifferentiableAt I 𝓘(ℝ, ℝ) g x) :
-    tensor0SCovariantDerivativeZeroFun I M (g • T) x =
-      g x • tensor0SCovariantDerivativeZeroFun I M T x +
-      (mvfderiv (I := I) g x).smulRight (T x) := by
-  refine ContinuousLinearMap.ext (fun v => ?_)
-  change (tensor0Iso I M x).symm (mvfderiv (I := I) (scalarFn I M (g • T)) x v) =
-    (g x • tensor0SCovariantDerivativeZeroFun I M T x +
-      (mvfderiv (I := I) g x).smulRight (T x)) v
-  rw [show scalarFn I M (g • T) = g • scalarFn I M T by
-    funext y
-    exact ContinuousLinearEquiv.map_smul (tensor0Iso I M y) (g y) (T y)]
-  rw [mvfderiv_smul hg hT]
-  simp only [add_apply, smul_apply, ContinuousLinearMap.smulRight_apply]
-  rw [map_add, map_smul, map_smul]
-  rw [show (tensor0Iso I M x).symm (scalarFn I M T x) = T x by
-    change (tensor0Iso I M x).symm (tensor0Iso I M x (T x)) = T x
-    exact (tensor0Iso I M x).symm_apply_apply (T x)]
-  rfl
 noncomputable def tensor0SCovariantDerivativeSuccFun {s : ℕ}
     (cov_TM : CovariantDerivative I E (TangentSpace I : M → Type _))
     (cov_s : CovariantDerivative I (Tensor0SModel s ℝ E)
@@ -110,12 +69,33 @@ noncomputable def tensor0SCovariantDerivativeZero
         (mdifferentiableAt_scalarFn_iff_section I M T₁).mpr hT₁
       have hT₂_scalar : MDifferentiableAt I 𝓘(ℝ, ℝ) (scalarFn I M T₂) x :=
         (mdifferentiableAt_scalarFn_iff_section I M T₂).mpr hT₂
-      exact tensor0SCovariantDerivative_zero_fun_add_section I M T₁ T₂ hT₁_scalar hT₂_scalar
+      refine ContinuousLinearMap.ext (fun v => ?_)
+      change (tensor0Iso I M x).symm (mvfderiv (I := I) (scalarFn I M (T₁ + T₂)) x v) =
+        (tensor0Iso I M x).symm (mvfderiv (I := I) (scalarFn I M T₁) x v) +
+        (tensor0Iso I M x).symm (mvfderiv (I := I) (scalarFn I M T₂) x v)
+      rw [scalarFn_add I M T₁ T₂, mvfderiv_add hT₁_scalar hT₂_scalar]
+      change (tensor0Iso I M x).symm
+        ((mvfderiv (I := I) (scalarFn I M T₁) x v +
+         mvfderiv (I := I) (scalarFn I M T₂) x v : ℝ)) = _
+      exact map_add (tensor0Iso I M x).symm _ _
     leibniz := by
       intro T g x hT hg _hx
       have hT_scalar : MDifferentiableAt I 𝓘(ℝ, ℝ) (scalarFn I M T) x :=
         (mdifferentiableAt_scalarFn_iff_section I M T).mpr hT
-      exact tensor0SCovariantDerivative_zero_fun_leibniz_section I M T g hT_scalar hg
+      refine ContinuousLinearMap.ext (fun v => ?_)
+      change (tensor0Iso I M x).symm (mvfderiv (I := I) (scalarFn I M (g • T)) x v) =
+        (g x • tensor0SCovariantDerivativeZeroFun I M T x +
+          (mvfderiv (I := I) g x).smulRight (T x)) v
+      rw [show scalarFn I M (g • T) = g • scalarFn I M T by
+        funext y
+        exact ContinuousLinearEquiv.map_smul (tensor0Iso I M y) (g y) (T y)]
+      rw [mvfderiv_smul hg hT_scalar]
+      simp only [add_apply, smul_apply, ContinuousLinearMap.smulRight_apply]
+      rw [map_add, map_smul, map_smul]
+      rw [show (tensor0Iso I M x).symm (scalarFn I M T x) = T x by
+        change (tensor0Iso I M x).symm (tensor0Iso I M x (T x)) = T x
+        exact (tensor0Iso I M x).symm_apply_apply (T x)]
+      rfl
   }
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
