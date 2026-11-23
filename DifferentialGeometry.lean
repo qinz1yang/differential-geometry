@@ -4675,7 +4675,6 @@ public import DifferentialGeometry.Analysis.Sobolev.Tools.Convolution
 public import DifferentialGeometry.Analysis.Sobolev.Tools.CutoffDiffQuotLp
 public import DifferentialGeometry.Analysis.Sobolev.Tools.DiffQuotLocal
 public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient
-public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.Basic
 public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.CutoffWeakLimit
 public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.Energy
 public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.IntegrationByParts
