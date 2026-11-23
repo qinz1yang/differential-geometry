@@ -13236,7 +13236,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueSli
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueSliceTransfer.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueTerminalLocal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueTracedLocal
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroLevelSelect
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroLowPoint
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroPointwiseK
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroWholeBallK
