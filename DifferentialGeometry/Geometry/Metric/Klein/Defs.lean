@@ -258,9 +258,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 def kleinPi (P : KleinPeriods) : E3 → Klein P := Quotient.mk''
 
-theorem kleinPi_surjective (P : KleinPeriods) : Surjective (kleinPi P) :=
-  Quotient.mk''_surjective
-
 theorem pi_eq_iff {P : KleinPeriods} {x y : E3} :
     kleinPi P x = kleinPi P y ↔ ∃ g : KleinGroup P, y = g • x := by
   change (Quotient.mk'' x : Klein P) = Quotient.mk'' y ↔ _
@@ -327,7 +324,7 @@ instance (P : KleinPeriods) : CompactSpace (Klein P) := by
   have h : (univ : Set (Klein P)) =
       kleinPi P '' closedBall (0 : E3) (P.a + P.b + P.L) := by
     ext z
-    obtain ⟨x, rfl⟩ := kleinPi_surjective P z
+    obtain ⟨x, rfl⟩ := (Quotient.mk''_surjective : Surjective (kleinPi P)) z
     obtain ⟨y, hy, hyx⟩ := exists_mem_closedBall_kleinPi_eq P x
     exact ⟨fun _ => ⟨y, hy, hyx⟩, fun _ => mem_univ _⟩
   rw [h]

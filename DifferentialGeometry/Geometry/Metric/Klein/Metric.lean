@@ -47,7 +47,7 @@ theorem exists_kleinMetric (P : Klein.KleinPeriods) :
       localPullMetric h (Klein.kleinPi P) (Klein.kleinPi_isLocalDiffeomorph P) =
         euclideanMetric (E := E3) :=
   exists_unique_metric_of_surjective_localDiffeomorph (euclideanMetric (E := E3)) (Klein.kleinPi P)
-    (Klein.kleinPi_isLocalDiffeomorph P) (Klein.kleinPi_surjective P)
+    (Klein.kleinPi_isLocalDiffeomorph P) (Quotient.mk''_surjective : Surjective (Klein.kleinPi P))
     (metricFiberCompatible_quotientMk_of_invariant (euclideanMetric (E := E3))
       (pullback_euclideanMetric_smul_kleinGroup P))
 
