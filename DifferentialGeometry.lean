@@ -3228,8 +3228,6 @@ public import DifferentialGeometry.Analysis.Order.Approximation
 public import DifferentialGeometry.Analysis.Order.Archimedean
 public import DifferentialGeometry.Analysis.Order.Basic
 public import DifferentialGeometry.Analysis.Order.CommonProfile
-public import DifferentialGeometry.Analysis.Order.CommonProfileComparison
-public import DifferentialGeometry.Analysis.Order.CommonProfileDecay
 public import DifferentialGeometry.Analysis.Order.CommonProfileFamily
 public import DifferentialGeometry.Analysis.Order.DiagonalSubsequence
 public import DifferentialGeometry.Analysis.Order.DiscreteInvariant
