@@ -547,7 +547,6 @@ public import DifferentialGeometry.Analysis.Calculus.LinearFunctionals
 public import DifferentialGeometry.Analysis.Calculus.LinearGrowth
 public import DifferentialGeometry.Analysis.Calculus.LinearIndependentFunctionals
 public import DifferentialGeometry.Analysis.Calculus.LinearPerturbation
-public import DifferentialGeometry.Analysis.Calculus.Lipschitz.Basic
 public import DifferentialGeometry.Analysis.Calculus.Lipschitz.DerivativeBound
 public import DifferentialGeometry.Analysis.Calculus.Lipschitz.DistanceDependence
 public import DifferentialGeometry.Analysis.Calculus.Lipschitz.FrontierExtension
