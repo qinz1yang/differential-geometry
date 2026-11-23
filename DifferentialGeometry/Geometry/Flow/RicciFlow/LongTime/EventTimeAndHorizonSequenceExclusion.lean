@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
 public import DifferentialGeometry.Analysis.Calculus.LeftBadLocalization
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HistoryRescale
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HistoryRescale.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowWitness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalizedBadRerun
 

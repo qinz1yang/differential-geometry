@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HistoryRescale
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HistoryRescale.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Footprint
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ObservedHistoryExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalScalarKernel

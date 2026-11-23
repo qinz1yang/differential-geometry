@@ -13375,6 +13375,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.FirstE
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.GoodCoeff
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HclosFirstExit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HistoryRescale
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HistoryRescale.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HistorySurvivorIncomingCurvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HistorySurvivorIncomingCurvatureWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HistorySurvivorIncomingDerivatives

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HistoryRescale
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HistoryRescale.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalizedStageTransfer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedDistance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.RawSurgery
