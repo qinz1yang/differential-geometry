@@ -87,7 +87,8 @@ theorem degree_zero_of_outside (Ω : loopCircle → Plane) (hΩc : Continuous Ω
     intro st h0
     have h1 : Fp ((st.1 : ℝ) • (sph (st.2 : loopCircle) : Plane)) = 0 := by
       have := congrArg planeHomeo h0
-      simpa [H, planeHomeo_zero] using this
+      simpa [H, show planeHomeo 0 = 0 from
+        map_zero Complex.orthonormalBasisOneI.repr] using this
     refine hnot _ ?_ h1
     rw [norm_smul, hsph1, mul_one, Real.norm_eq_abs, abs_of_nonneg st.1.2.1]
     exact st.1.2.2
@@ -295,7 +296,7 @@ theorem degree_cases_of_embedded_annulus
     intro θ h0
     apply hne θ
     apply planeHomeo.injective
-    rw [planeHomeo_zero]
+    rw [show planeHomeo 0 = 0 from map_zero Complex.orthonormalBasisOneI.repr]
     exact h0
   have hlift' : ∀ t : ℝ, dirOf (planeHomeo.symm (Ω (t : loopCircle))) =
       Circle.exp (2 * Real.pi * F t) := by

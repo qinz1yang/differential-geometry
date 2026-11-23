@@ -62,13 +62,11 @@ def planeHomeo : ℂ ≃ₜ Plane := Complex.orthonormalBasisOneI.repr.toHomeomo
 theorem planeHomeo_norm (z : ℂ) : ‖planeHomeo z‖ = ‖z‖ :=
   Complex.orthonormalBasisOneI.repr.norm_map z
 
-theorem planeHomeo_zero : planeHomeo 0 = 0 :=
-  map_zero Complex.orthonormalBasisOneI.repr
-
 theorem planeHomeo_symm_ne_zero {x : Plane} (hx : x ≠ 0) : planeHomeo.symm x ≠ 0 := by
   intro h
   apply hx
-  rw [← planeHomeo.apply_symm_apply x, h, planeHomeo_zero]
+  rw [← planeHomeo.apply_symm_apply x, h,
+    show planeHomeo 0 = 0 from map_zero Complex.orthonormalBasisOneI.repr]
 
 theorem isJordanCurve_sphere {r : ℝ} (hr : 0 < r) : IsJordanCurve (sphere (0 : Plane) r) := by
   have hJ : IsJordanCurve (sphere (0 : Plane) 1) := by
