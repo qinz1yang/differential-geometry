@@ -340,9 +340,9 @@ private theorem exists_constant_vector_current :
   exact mul_lt_of_lt_one_right hε ((div_lt_one hC).2 (lt_add_one _))
 
 private theorem isIntegerMultiplicity_of_isRestriction_of_isOpen :
-    ∀ (P k : ℕ) (U A : Set (Eucl P)) (X R : CurrentOn U k), IsOpen U → IsOpen A →
+    ∀ (P k : ℕ) (U A : Set (Eucl P)) (X R : CurrentOn U k), IsOpen A →
       IsIntegerMultiplicity X → IsRestriction X A R → IsIntegerMultiplicity R := by
-  intro P k U A X R hU hA hX hR
+  intro P k U A X R hA hX hR
   obtain ⟨M, θ, ξ, hT, hθN, hXτ⟩ := hX
   obtain ⟨hAm, μ, v, hrep, hRv⟩ := hR
   have hunit : ∀ᵐ x ∂((μHE[k] : Measure (Eucl P)).restrict M),
@@ -532,8 +532,8 @@ private theorem exists_restriction_boundary_eq_of_isSlice : ∀ (P m : ℕ) (U :
   refine ⟨A, hA, CurrentOn.ext fun ω => ?_⟩
   rw [hS ω, hB0 ω, sub_zero]
 
-private theorem massOn_le_of_isRestriction : ∀ (P k : ℕ) (U W A : Set (Eucl P)) (X S : CurrentOn U k), IsOpen U → IsCompactlyContainedOpen W U → IsRestriction X A S → S.massOn W ≤ X.massOn W := by
-  intro P k U W A X S _ _ hR
+private theorem massOn_le_of_isRestriction : ∀ (P k : ℕ) (U W A : Set (Eucl P)) (X S : CurrentOn U k), IsRestriction X A S → S.massOn W ≤ X.massOn W := by
+  intro P k U W A X S hR
   obtain ⟨hA, μ, v, hrep, hS⟩ := hR
   have hsmul : ∀ (t : ℝ) (α : Covector (Eucl P) k),
       euclideanCovectorNorm (t • α) = |t| * euclideanCovectorNorm α := by
@@ -1959,7 +1959,7 @@ private theorem exists_cycle_slice_family : ∀ (P m : ℕ) (U W : Set (Eucl P))
   · calc ∫⁻ t in Ioo a b, g t ≤ (L : ℝ≥0∞) * R.massOn W := hgint
       _ ≤ (L : ℝ≥0∞) * X.massOn W := by
         gcongr
-        exact massOn_le_of_isRestriction P (m + 1) U W _ X R hU hW hRband
+        exact massOn_le_of_isRestriction P (m + 1) U W _ X R hRband
 
 private theorem exists_fatou_level :
     ∀ (g : ℕ → ℝ → ℝ≥0∞) (a b : ℝ) (C : ℝ≥0∞) (E : Set ℝ), a < b → (∀ k, Measurable (g k)) →
@@ -2013,7 +2013,7 @@ private theorem exists_good_slice :
       ((L : ℝ≥0∞) * ⨆ j, (Xk j).massOn W) E hab (fun k => hg (ψ k))
       (ENNReal.mul_lt_top ENNReal.coe_lt_top hsup) hgψ hE
   refine ⟨γ, ψ ∘ σ, fun k => A (ψ (σ k)) γ, G, hγ, hψ.comp hσ, hG, fun k => hA (ψ (σ k)) γ,
-    fun k => massOn_le_of_isRestriction P (m + 1) U W _ _ _ hU hW
+    fun k => massOn_le_of_isRestriction P (m + 1) U W _ _ _
       (hA (ψ (σ k)) γ), fun k => (hAg (ψ (σ k)) γ hγ).trans (hgG k), fun R hR ω hω => ?_⟩
   exact ((hlim γ hγE (fun j => A (ψ j) γ) R (fun j => hA (ψ j) γ) hR).1 ω hω).comp
     hσ.tendsto_atTop
@@ -2081,7 +2081,7 @@ private theorem exists_localized_cycles :
     exact map_zero _
   have hRim : ∀ k, IsIntegerMultiplicity (Rk k) := fun k =>
     isIntegerMultiplicity_of_isRestriction_of_isOpen P (m + 1) B {x | x ∈ B ∧ d x < γ} (Xk (κ k)) (Rk k)
-      isOpen_ball hA (hXim (κ k)) (hRres k)
+      hA (hXim (κ k)) (hRres k)
   refine ⟨γ, fun k => (Rk k).restrictDomain hW'B, hγ0.le, hγ.2.trans (by norm_num),
     fun k => isIntegerMultiplicity_restrictDomain P (m + 1) B W' hW'B hW'.1 (Rk k)
       (hRim k), fun k => ?_, ?_, fun ω => ?_⟩
