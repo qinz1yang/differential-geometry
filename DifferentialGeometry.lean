@@ -15301,6 +15301,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.Finit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.FinitePrefix
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.GeneralPrefixExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.GeometricObservationFineQualityPort
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.HistoryEventControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.HistoryExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.HistoryParabolicBallPrefixTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.MarkedContinuation
