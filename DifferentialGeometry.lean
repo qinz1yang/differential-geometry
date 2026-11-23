@@ -6799,7 +6799,6 @@ public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapProduct
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapRadial
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapRankOne
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapSplitting
-public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapSurface
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapTrivial
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgePlaneCircle
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphere
