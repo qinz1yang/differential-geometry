@@ -66,9 +66,6 @@ namespace Fold
 
 open ConeShape
 
-private abbrev coord (i : Fin 3) : ModelCoordinates →L[ℝ] ℝ :=
-  PiLp.proj 2 (fun _ : Fin 3 => ℝ) i
-
 section Closed
 
 variable {σ : ConeShape}
@@ -87,16 +84,12 @@ theorem isClosed_triangle (hθ : 0 < σ.θ₂) : IsClosed σ.triangle := by
   exact (isClosed_le continuous_const continuous_im).inter
     (isClosed_iInter fun i => isClosed_le continuous_const (σ.continuous_wallSide i))
 
-theorem continuous_refl_zero : Continuous (σ.refl 0) := by
-  change Continuous fun z : ℂ => -conj z
-  exact Complex.continuous_conj.neg
-
 theorem isClosed_domain (hθ : 0 < σ.θ₂) : IsClosed σ.domain := by
   have h : σ.domain = σ.triangle ∪ σ.refl 0 ⁻¹' σ.triangle := by
     ext z
     exact σ.mem_domain_iff
   rw [h]
-  exact (isClosed_triangle hθ).union ((isClosed_triangle hθ).preimage continuous_refl_zero)
+  exact (isClosed_triangle hθ).union ((isClosed_triangle hθ).preimage (show Continuous (σ.refl 0) from Complex.continuous_conj.neg))
 
 theorem abs_re_le_of_mem_domain {z : ℂ} (hz : z ∈ σ.domain) : |z.re| ≤ σ.width := by
   rcases σ.mem_domain_iff.1 hz with h | h
@@ -112,7 +105,7 @@ def midSet (σ : ConeShape) (Y : ℝ) : Set ModelCoordinates :=
   zOf ⁻¹' σ.domain ∩ {p | p 1 ≤ Y} ∩ {p | 0 ≤ p 2} ∩ {p | p 2 ≤ 1}
 
 theorem isCompact_midSet (hθ : 0 < σ.θ₂) (Y : ℝ) : IsCompact (midSet σ Y) := by
-  have hc (i : Fin 3) : Continuous fun p : ModelCoordinates => p i := (coord i).continuous
+  have hc (i : Fin 3) : Continuous fun p : ModelCoordinates => p i := (PiLp.proj 2 (fun _ : Fin 3 => ℝ) i : ModelCoordinates →L[ℝ] ℝ).continuous
   have hclosed : IsClosed (midSet σ Y) :=
     ((((isClosed_domain hθ).preimage contDiff_zOf.continuous).inter
       (isClosed_le (hc 1) continuous_const)).inter (isClosed_le continuous_const (hc 2))).inter
@@ -214,8 +207,8 @@ theorem exists_bound_fderiv_exhaustFn :
     by_cases ha : Yt < Real.exp (p₀ 1)
     · have hev := exhaustFn_eq_cuspInf C m₁ m₂ hk hj hp D hθ₁ hθ₂ hc₁ hc₂ hD ha
       rw [hev.fderiv_eq]
-      change |fderiv ℝ (coord 1) p₀ w| ≤ _
-      rw [(coord 1).fderiv]
+      change |fderiv ℝ (PiLp.proj 2 (fun _ : Fin 3 => ℝ) 1 : ModelCoordinates →L[ℝ] ℝ) p₀ w| ≤ _
+      rw [(PiLp.proj 2 (fun _ : Fin 3 => ℝ) 1 : ModelCoordinates →L[ℝ] ℝ).fderiv]
       exact (abs_one_le_sqrt_coordinateInner p₀ w).trans (le_mul_of_one_le_left (hQ _ _)
         (le_max_left _ _))
     · push Not at ha
