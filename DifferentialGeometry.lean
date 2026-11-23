@@ -3313,7 +3313,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MaximalRegularit
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MaximalRegularity.SolutionFieldLink
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MaximalRegularity.SolutionSpace
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MaximalRegularity.Synthesis
-public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MaximalRegularity.TimeDerivative
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MixedTimeSpatialRegularity
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MixedWeakDerivative
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MovingMassTrace
