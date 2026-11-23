@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Retag
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.MovingPairTrace.Defs
 public import DifferentialGeometry.Geometry.Operator.Tensor.SlotPassZero
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.PairTrace
 import all Mathlib.Algebra.Group.Basic
@@ -71,11 +72,6 @@ private lemma rank0_eq_smul_unit (x : M) (t : Tensor0SSpace 0 I x) :
     rw [unitZeroSec_apply, Tensor0SSpace.toModel_ofModel]
     rfl]
   rw [smul_eq_mul, mul_one]
-
-def slotExtendTwo (g : SmoothRiemannianMetric I M)
-    (X : SmoothCcTensor g 0 4) : SmoothCcTensor g 2 6 :=
-  slotExtend (I := I) (M := M) g 1 5
-    (slotExtend (I := I) (M := M) g 0 4 X)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 private lemma slotExtend_toModel_cons
@@ -175,17 +171,6 @@ private lemma slotExtendTwo_toModel
   rw [hdecomp, map_smul]
   rw [Tensor0SSpace.toModel_smul,
     smul_apply, smul_eq_mul]
-
-def movingMetricDoubleTraceField (g gm : SmoothRiemannianMetric I M) (s : ℕ) :
-    SmoothCcTensor g (s + 2) s :=
-  SmoothCcTensor.retagEquiv gm g (s + 2) s
-    (cometricDoubleTraceField (I := I) gm s)
-
-def movingMetricPairTraceOperator (g gm : SmoothRiemannianMetric I M) :
-    SmoothCcTensor g 6 2 :=
-  ccOperatorFieldComp (I := I) (M := M) g 6 4 2
-    (movingMetricDoubleTraceField (I := I) (M := M) g gm 2)
-    (movingMetricDoubleTraceField (I := I) (M := M) g gm 4)
 
 omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
