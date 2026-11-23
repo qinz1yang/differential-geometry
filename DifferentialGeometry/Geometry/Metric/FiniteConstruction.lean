@@ -15,18 +15,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-omit [FiniteDimensional ℝ E] in
-theorem localFiber_apply_mfderiv {c x : M} (hx : x ∈ (chartAt H c).source)
-    (v w : TangentSpace I x) :
-    localFiber (I := I) c x v w = @inner ℝ E _
-      ((mfderiv I 𝓘(ℝ, E) (extChartAt I c) x : E →L[ℝ] E) v)
-      ((mfderiv I 𝓘(ℝ, E) (extChartAt I c) x : E →L[ℝ] E) w) := by
-  change @inner ℝ E _
-    (((trivializationAt E (TangentSpace I) c).continuousLinearMapAt ℝ x : E →L[ℝ] E) v)
-    (((trivializationAt E (TangentSpace I) c).continuousLinearMapAt ℝ x : E →L[ℝ] E) w) = _
-  rw [TangentBundle.continuousLinearMapAt_trivializationAt hx]
-  rfl
-
 variable [T2Space M]
 
 theorem weighted_localFiber_contMDiff (c : M) (f : SmoothBumpFunction I c) :
