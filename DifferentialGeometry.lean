@@ -8127,7 +8127,6 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ProjectionSmoo
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RayExhaustionConvex
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeInteriorApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeInteriorLocal
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeInteriorLocalApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeInteriorSpec
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeShaveApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeShaveBall
