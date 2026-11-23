@@ -8624,7 +8624,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCommonPole
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCornerRayContinuationHalfSpace
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCornerRayFrame
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCornerRayPoleFrameHalfSpace
-public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryFlowExitDomain
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryFlowJacobi
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryGeodesicRegularity
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryHessianNeighborhood
@@ -8670,7 +8669,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPositiveRa
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryRayDomain
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryRayInitialAlive
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryRayJacobiRatio
-public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryRayStopTime
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryUnitPhysicalFrame
 public import DifferentialGeometry.Geometry.Comparison.Volume.BranchDensityTransport
 public import DifferentialGeometry.Geometry.Comparison.Volume.CanonicalWitness
