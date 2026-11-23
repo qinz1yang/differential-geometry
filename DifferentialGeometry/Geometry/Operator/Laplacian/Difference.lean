@@ -50,7 +50,7 @@ omit [SigmaCompactSpace M] in
     (T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s) :
     lapDiffRem (I := I) g g T = 0 := by
-  rw [lapDiffRem, lapDiffFlux_self, traceFirstTwo_zero, sub_self, add_zero]
+  rw [lapDiffRem, lapDiffFlux, sub_self, traceFirstTwo_zero, sub_self, add_zero]
 
 omit [SigmaCompactSpace M] in
 theorem lapDiff_eq_div_flux (g₁ g₂ : SmoothRiemannianMetric I M)

@@ -48,13 +48,6 @@ theorem lapDiffFlux_apply (g₁ g₂ : SmoothRiemannianMetric I M)
         totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s
           (metricCov (I := I) g₂) T x := rfl
 
-omit [SigmaCompactSpace M] in
-@[simp] theorem lapDiffFlux_self (g : SmoothRiemannianMetric I M)
-    (T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      (n := (∞ : WithTop ℕ∞)) s) :
-    lapDiffFlux (I := I) g g T = 0 :=
-  sub_self _
-
 end Flux
 
 variable [BoundarylessManifold I M]
