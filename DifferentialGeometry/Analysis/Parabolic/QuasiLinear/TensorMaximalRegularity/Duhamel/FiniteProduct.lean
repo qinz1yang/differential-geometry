@@ -433,10 +433,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 variable {g : SmoothRiemannianMetric I M} {r s : ℕ} {a T : ℝ}
 
-local instance : NormedSpace ℝ
-    (Lp (TensorHs (I := I) (M := M) g r s a) 2 (timeMeasure T)) := by infer_instance
-local instance : NormedSpace ℝ
-    (Lp (TensorHs (I := I) (M := M) g r s (a + 2)) 2 (timeMeasure T)) := by infer_instance
 local instance : Module ℝ
     (PiLp 2 (fun _ : ι => Lp (TensorHs (I := I) (M := M) g r s a) 2
       (timeMeasure T))) := by infer_instance
@@ -535,10 +531,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 variable {g : SmoothRiemannianMetric I M} {r s : ℕ} {a T : ℝ}
 
-local instance : NormedSpace ℝ
-    (Lp (TensorHs (I := I) (M := M) g r s a) 2 (timeMeasure T)) := by infer_instance
-local instance : NormedSpace ℝ
-    (Lp (TensorHs (I := I) (M := M) g r s (a + 2)) 2 (timeMeasure T)) := by infer_instance
 local instance : Module ℝ
     (PiLp 2 (fun _ : ι => Lp (TensorHs (I := I) (M := M) g r s a) 2
       (timeMeasure T))) := by infer_instance
