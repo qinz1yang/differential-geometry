@@ -15,18 +15,6 @@ universe u
 
 namespace ObservedHistory
 
-private theorem stageMetric_last (H : ObservedHistory.{u}) (t : ℝ) :
-    H.stageMetric (Fin.last H.eventCount) t =
-      (if h : H.time (Fin.last H.eventCount) < H.horizon then
-        (H.finalSlab h).flow.base.metric
-      else fun _ => H.initialMetric (Fin.last H.eventCount)) t := by
-  simp only [stageMetric, Fin.lastCases_last]
-
-private theorem stageMetric_castSucc (H : ObservedHistory.{u})
-    (i : Fin H.eventCount) (t : ℝ) :
-    H.stageMetric i.castSucc t = (H.event i).incoming.flow.base.metric t := by
-  simp only [stageMetric, Fin.lastCases_castSucc]
-
 theorem rescale_activeStage (H : ObservedHistory.{u}) (r : ℝ) (hr : 0 < r)
     (t : Icc (0 : ℝ) H.horizon) :
     (H.rescale r hr).activeStage
@@ -45,7 +33,7 @@ theorem rescale_stageMetric (H : ObservedHistory.{u}) (r : ℝ) (hr : 0 < r)
   | last =>
     change (H.rescale r hr).stageMetric (Fin.last (H.rescale r hr).eventCount) t =
       scaleMetric r⁻¹ (inv_pos.mpr hr) (H.stageMetric (Fin.last H.eventCount) (r * t))
-    rw [stageMetric_last (H.rescale r hr) t, stageMetric_last H (r * t)]
+    simp only [ObservedHistory.stageMetric, Fin.lastCases_last]
     by_cases h : H.time (Fin.last H.eventCount) < H.horizon
     · have hs : (H.rescale r hr).time (Fin.last (H.rescale r hr).eventCount) <
           (H.rescale r hr).horizon :=
@@ -63,7 +51,7 @@ theorem rescale_stageMetric (H : ObservedHistory.{u}) (r : ℝ) (hr : 0 < r)
     let i' : Fin (H.rescale r hr).eventCount := i
     change (H.rescale r hr).stageMetric i'.castSucc t =
       scaleMetric r⁻¹ (inv_pos.mpr hr) (H.stageMetric i.castSucc (r * t))
-    rw [stageMetric_castSucc (H.rescale r hr) i' t, stageMetric_castSucc H i (r * t)]
+    simp only [ObservedHistory.stageMetric, Fin.lastCases_castSucc]
     exact MetricCutCapEvent.rescale_incoming_metric (H.event i) r hr t
 
 theorem rescale_stageDomain (H : ObservedHistory.{u}) (r : ℝ) (hr : 0 < r)
