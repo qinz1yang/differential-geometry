@@ -188,10 +188,6 @@ private theorem halfSpaceOneLift_eq_self (t : EuclideanHalfSpace 1) :
   rw [heq]
   exact halfSpaceOneHomeomorph.symm_apply_apply t
 
-private theorem halfSpaceOneLift_mul {lam t : ℝ} (h : 0 ≤ lam * t) :
-    (halfSpaceOneLift (lam * t)).1 0 = lam * t := by
-  rw [halfSpaceOneLift_coordinate, max_eq_left h]
-
 private theorem halfSpaceOneLift_zero : halfSpaceOneLift (0 : ℝ) = 0 := by
   rw [show (0 : ℝ) = ((0 : EuclideanHalfSpace 1).1 0) from rfl]
   exact halfSpaceOneLift_eq_self 0
@@ -222,14 +218,16 @@ private noncomputable def halfLineDilation (lam : ℝ) (hlam : 0 < lam) :
       map_source' := fun _ _ => mem_univ _
       map_target' := fun _ _ => mem_univ _
       left_inv' := fun t _ => by
-        rw [halfSpaceOneLift_mul (lam := lam) (t := t.1 0) (mul_nonneg hlam.le t.2)]
+        rw [show (halfSpaceOneLift (lam * t.1 0)).1 0 = lam * t.1 0 from by
+          rw [halfSpaceOneLift_coordinate, max_eq_left (mul_nonneg hlam.le t.2)]]
         have h2 : lam⁻¹ * (lam * t.1 0) = t.1 0 := by
           rw [← mul_assoc, inv_mul_cancel₀ (ne_of_gt hlam), one_mul]
         rw [h2]
         exact halfSpaceOneLift_eq_self t
       right_inv' := fun t _ => by
-        rw [halfSpaceOneLift_mul (lam := lam⁻¹) (t := t.1 0)
-          (mul_nonneg (inv_pos.mpr hlam).le t.2)]
+        rw [show (halfSpaceOneLift (lam⁻¹ * t.1 0)).1 0 = lam⁻¹ * t.1 0 from by
+          rw [halfSpaceOneLift_coordinate,
+            max_eq_left (mul_nonneg (inv_pos.mpr hlam).le t.2)]]
         have h2 : lam * (lam⁻¹ * t.1 0) = t.1 0 := by
           rw [← mul_assoc, mul_inv_cancel₀ (ne_of_gt hlam), one_mul]
         rw [h2]
@@ -387,8 +385,8 @@ theorem not_boundaryCollarStraightening_of_dilation_collar {C : ℝ}
   have hq' : q.2.1 0 < C * δ := hq
   have hx : c₁ (p₀, halfSpaceOneLift t0) = c₀ (p₀, halfSpaceOneLift (lam * t0)) := by
     rw [hdil p₀ (halfSpaceOneLift t0), hlift0]
-  have hlamt0_lift : (halfSpaceOneLift (lam * t0)).1 0 = lam * t0 :=
-    halfSpaceOneLift_mul (lam := lam) (t := t0) (mul_nonneg hlam.le ht0_nonneg)
+  have hlamt0_lift : (halfSpaceOneLift (lam * t0)).1 0 = lam * t0 := by
+    rw [halfSpaceOneLift_coordinate, max_eq_left (mul_nonneg hlam.le ht0_nonneg)]
   have hqin : q ∈ {q : S × EuclideanHalfSpace 1 | q.2.1 0 < lam * ε} := by
     simp only [Set.mem_ofPred_eq]
     have h1 : C * δ < lam * δ := by nlinarith [hClam, hδ]
