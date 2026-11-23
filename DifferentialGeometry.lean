@@ -1464,7 +1464,6 @@ public import DifferentialGeometry.Analysis.Elliptic.Regularity.FChartResidual.D
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.FChartResidual.LpDecomposition
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.FChartResidual.MemW1pResidual
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.FChartResidual.Residual
-public import DifferentialGeometry.Analysis.Elliptic.Regularity.FChartResidual.ResidualMemW1p
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.CLM.ChartFormula
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.CLM.ChartFormula.Defs
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.CLM.Defs
