@@ -53,17 +53,6 @@ private def cutoffKernelM (α : M) : Set M :=
     : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma cutoffKernelM_isCompact (α : M) :
-    IsCompact (cutoffKernelM (I := I) (M := M) α) :=
-  HasCompactSupport.of_compactSpace
-      ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) : M → ℝ)
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma cutoffKernelM_isClosed (α : M) :
-    IsClosed (cutoffKernelM (I := I) (M := M) α) :=
-  isClosed_tsupport _
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma cutoffKernelM_subset_chart_source (α : M) :
     cutoffKernelM (I := I) (M := M) α ⊆ (chartAt H α).source := by
   refine Subset.trans ?_ (chartKernelCutoff_tsupport_subset_source
@@ -300,7 +289,7 @@ private lemma euclidPartial_chartPushedRaw_cutoff_tsupport_subset
         ((extChartAt I α) '' (cutoffKernelM (I := I) (M := M) α)) := by
     have hK_compact : IsCompact ((extChartAt I α) ''
         (cutoffKernelM (I := I) (M := M) α)) :=
-      (cutoffKernelM_isCompact (I := I) (M := M) α).image_of_continuousOn
+      (HasCompactSupport.of_compactSpace ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) : M → ℝ)).image_of_continuousOn
         ((continuousOn_extChartAt α).mono (by
           intro x hx
           rw [extChartAt_source]
@@ -380,7 +369,7 @@ private lemma rawComponentCutoffM_tsupport_subset
     tsupport (rawComponentCutoffM (I := I) (M := M) g r s S α Idx Jdx) ⊆
       cutoffKernelM (I := I) (M := M) α := by
   classical
-  refine closure_minimal ?_ (cutoffKernelM_isClosed (I := I) (M := M) α)
+  refine closure_minimal ?_ (isClosed_tsupport _)
   intro x hx
   rw [Function.mem_support] at hx
   by_contra hx_off
@@ -411,7 +400,7 @@ private lemma rawComponentCutoffM_measurable
         (I := I) (M := M) g r s S α Idx Jdx).continuousOn).mono
       (cutoffKernelM_subset_chart_source (I := I) (M := M) α)
   exact ContinuousOn.measurable_piecewise hraw_cont
-    (continuousOn_const) (cutoffKernelM_isClosed (I := I) (M := M) α).measurableSet
+    (continuousOn_const) (isClosed_tsupport _).measurableSet
 
 omit [CompleteSpace E] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -429,7 +418,7 @@ private lemma exists_const_rawComponentCutoffM_sq_le
   obtain ⟨K, hK_nn, h_norm⟩ :=
     sq_norm_le_const_mul_chartTensorInner_on_compact
       (I := I) (M := M) (E := E) g r s α
-      (cutoffKernelM_isCompact (I := I) (M := M) α)
+      (HasCompactSupport.of_compactSpace ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) : M → ℝ))
       (cutoffKernelM_subset_baseSet (I := I) (M := M) α)
   set C_proj : ℝ := chartComponentProjectionUniformBound (E := E) r s
     with hC_proj_def
@@ -612,7 +601,7 @@ private lemma exists_const_euclidPartial_chartPushedRaw_cutoff_le
     refine HasCompactSupport.of_support_subset_isCompact
       (K := (toEuclidean (E := E)) ''
         ((extChartAt I α) '' (cutoffKernelM (I := I) (M := M) α))) ?_ ?_
-    · exact ((cutoffKernelM_isCompact (I := I) (M := M) α).image_of_continuousOn
+    · exact ((HasCompactSupport.of_compactSpace ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) : M → ℝ)).image_of_continuousOn
         ((continuousOn_extChartAt α).mono (by
           intro x hx
           rw [extChartAt_source]
@@ -724,7 +713,7 @@ private theorem exists_const_eLpNorm_cutoffLeibnizCrossTerm_le_uniform
   have hp_top : (2 : ℝ≥0∞) ≠ (⊤ : ℝ≥0∞) := by norm_num
   obtain ⟨C_bridge, hC_bridge_pos, hC_bridge⟩ :=
     eLpNorm_chartPushedRaw_le_const_mul_eLpNorm_riemannianMeasure_uniform_of_subset
-      (I := I) (M := M) g α (cutoffKernelM_isCompact (I := I) (M := M) α)
+      (I := I) (M := M) g α (HasCompactSupport.of_compactSpace ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) : M → ℝ))
       (cutoffKernelM_subset_chart_source (I := I) (M := M) α) hp_one hp_top
   obtain ⟨C_cut, hC_cut_nn, hC_cut⟩ :=
     exists_const_eLpNorm_rawComponentCutoffM_le (I := I) (M := M) g r s α
@@ -876,7 +865,7 @@ private lemma exists_const_eLpNorm_cutoffCovDerivComponent_le_uniform
   have hC_proj_nn : 0 ≤ C_proj :=
     chartComponentProjectionUniformBound_nonneg (E := E) r s
   set Kα : Set M := cutoffKernelM (I := I) (M := M) α with hKα_def
-  have hKα_compact : IsCompact Kα := cutoffKernelM_isCompact (I := I) (M := M) α
+  have hKα_compact : IsCompact Kα := HasCompactSupport.of_compactSpace ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) : M → ℝ)
   have hKα_sub : Kα ⊆ (chartAt H α).source :=
     cutoffKernelM_subset_chart_source (I := I) (M := M) α
   have hp_one : (1 : ℝ≥0∞) ≤ 2 := by norm_num
@@ -1043,7 +1032,7 @@ private theorem exists_const_covDerivLowerOrderCoeff_bdd_cutoff
   classical
   have hKE_compact : IsCompact ((extChartAt I α) ''
       (cutoffKernelM (I := I) (M := M) α)) :=
-    (cutoffKernelM_isCompact (I := I) (M := M) α).image_of_continuousOn
+    (HasCompactSupport.of_compactSpace ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) : M → ℝ)).image_of_continuousOn
       ((continuousOn_extChartAt α).mono (by
         intro x hx
         rw [extChartAt_source]
