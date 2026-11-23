@@ -1,11 +1,9 @@
 module
 
-public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import Mathlib.Topology.Connected.TotallyDisconnected
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.TubeSystemDeformationRetract
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapTransitionSkeleton
-public import DifferentialGeometry.Topology.Connected.LocallyPathConnected
 public import DifferentialGeometry.Topology.VanKampen.HomotopyRetract
 
 @[expose] public section
@@ -14,7 +12,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Topology Manifold
+open Set
 open scoped Manifold ContDiff ContinuousMap unitInterval
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology

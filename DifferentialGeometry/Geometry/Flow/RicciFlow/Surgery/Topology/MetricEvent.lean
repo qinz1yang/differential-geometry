@@ -1,14 +1,13 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
-public import DifferentialGeometry.Geometry.Metric.Convergence.Defs
 public import DifferentialGeometry.Topology.ThreeManifold.CutCap
 
 @[expose] public section
 
 noncomputable section
 
-open Bundle Manifold Set
+open Manifold Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Topology (ClosedOrientedManifold SphericalCutCapTransition)
