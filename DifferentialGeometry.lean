@@ -7391,6 +7391,7 @@ public import DifferentialGeometry.Geometry.Collapse.ZeroModel.ProjectiveBand
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.PuncturedRP3ZeroModel
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.SolidTorusZeroModel
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.TwistedZeroModels
+public import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelBalls
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRow
 public import DifferentialGeometry.Geometry.Collapse.ZeroShellAlignment
 public import DifferentialGeometry.Geometry.Collapse.ZeroShellSplitting
