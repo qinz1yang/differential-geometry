@@ -8,6 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderSplice
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCarrier
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchDescent
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamResolution.Defs
 
 @[expose] public section
 
@@ -20,14 +21,6 @@ universe u
 theorem isHPolytope_singleton_real (a : ℝ) : IsHPolytope ({a} : Set ℝ) := by
   rw [← Set.Icc_self a]
   exact isHPolytope_Icc
-
-def crossRayPosX : Set (ℝ × ℝ) := Icc (0 : ℝ) 1 ×ˢ ({0} : Set ℝ)
-
-def crossRayNegX : Set (ℝ × ℝ) := Icc (-1 : ℝ) 0 ×ˢ ({0} : Set ℝ)
-
-def crossRayPosY : Set (ℝ × ℝ) := ({0} : Set ℝ) ×ˢ Icc (0 : ℝ) 1
-
-def crossRayNegY : Set (ℝ × ℝ) := ({0} : Set ℝ) ×ˢ Icc (-1 : ℝ) 0
 
 theorem mem_crossRayPosX {p : ℝ × ℝ} :
     p ∈ crossRayPosX ↔ (0 ≤ p.1 ∧ p.1 ≤ 1) ∧ p.2 = 0 := by
@@ -52,16 +45,6 @@ theorem crossingArcY_eq_union : crossingArcY = crossRayNegX ∪ crossRayPosX := 
 theorem crossingArcX_eq_union : crossingArcX = crossRayNegY ∪ crossRayPosY := by
   rw [crossingArcX_eq, crossRayNegY, crossRayPosY, ← Set.prod_union,
     Set.Icc_union_Icc_eq_Icc (by norm_num) (by norm_num)]
-
-def bentArcPos : Set (ℝ × ℝ) := crossRayPosX ∪ crossRayNegY
-
-def bentArcNeg : Set (ℝ × ℝ) := crossRayNegX ∪ crossRayPosY
-
-def bentSheetPos : Set ((ℝ × ℝ) × ℝ) := bentArcPos ×ˢ Icc (0 : ℝ) 1
-
-def bentSheetNeg : Set ((ℝ × ℝ) × ℝ) := bentArcNeg ×ˢ Icc (0 : ℝ) 1
-
-def bentFigure : Set ((ℝ × ℝ) × ℝ) := (bentArcPos ∪ bentArcNeg) ×ˢ Icc (0 : ℝ) 1
 
 theorem mem_bentArcPos {p : ℝ × ℝ} :
     p ∈ bentArcPos ↔ ((0 ≤ p.1 ∧ p.1 ≤ 1) ∧ p.2 = 0) ∨ (p.1 = 0 ∧ (-1 ≤ p.2 ∧ p.2 ≤ 0)) := by
@@ -190,12 +173,6 @@ theorem isPolyhedron_bentArcNeg : IsPolyhedron bentArcNeg :=
   (isHPolytope_Icc.prod (isHPolytope_singleton_real 0)).isPolyhedron.union
     ((isHPolytope_singleton_real 0).prod isHPolytope_Icc).isPolyhedron
 
-noncomputable def crossSeamChordPos (p : ℝ × ℝ) : ℝ × ℝ :=
-  ((p.1 + p.2 + 1) / 2, (p.1 + p.2 - 1) / 2)
-
-noncomputable def crossSeamChordNeg (p : ℝ × ℝ) : ℝ × ℝ :=
-  ((p.1 + p.2 - 1) / 2, (p.1 + p.2 + 1) / 2)
-
 theorem crossSeamChordPos_fst (p : ℝ × ℝ) :
     (crossSeamChordPos p).1 = (p.1 + p.2 + 1) / 2 := rfl
 
@@ -207,18 +184,6 @@ theorem crossSeamChordNeg_fst (p : ℝ × ℝ) :
 
 theorem crossSeamChordNeg_snd (p : ℝ × ℝ) :
     (crossSeamChordNeg p).2 = (p.1 + p.2 + 1) / 2 := rfl
-
-noncomputable def crossSeamChordMapPos : (ℝ × ℝ) →ᵃ[ℝ] ℝ × ℝ where
-  toFun := crossSeamChordPos
-  linear := (LinearMap.fst ℝ ℝ ℝ + LinearMap.snd ℝ ℝ ℝ).smulRight ((1 / 2 : ℝ), (1 / 2 : ℝ))
-  map_vadd' p v := by
-    refine Prod.ext ?_ ?_ <;> simp [crossSeamChordPos] <;> ring
-
-noncomputable def crossSeamChordMapNeg : (ℝ × ℝ) →ᵃ[ℝ] ℝ × ℝ where
-  toFun := crossSeamChordNeg
-  linear := (LinearMap.fst ℝ ℝ ℝ + LinearMap.snd ℝ ℝ ℝ).smulRight ((1 / 2 : ℝ), (1 / 2 : ℝ))
-  map_vadd' p v := by
-    refine Prod.ext ?_ ?_ <;> simp [crossSeamChordNeg] <;> ring
 
 theorem crossSeamChordMapPos_apply (p : ℝ × ℝ) :
     crossSeamChordMapPos p = crossSeamChordPos p := rfl
@@ -392,12 +357,6 @@ theorem isPLBall_spliceSheetPos : IsPLBall 2 spliceSheetPos :=
 theorem isPLBall_spliceSheetNeg : IsPLBall 2 spliceSheetNeg :=
   isPLBall_two_prod isPLBall_spliceArcNeg (isPLBall_Icc zero_lt_one)
 
-noncomputable def crossSeamResolvePos : (ℝ × ℝ) × ℝ → (ℝ × ℝ) × ℝ :=
-  Prod.map crossSeamChordPos id
-
-noncomputable def crossSeamResolveNeg : (ℝ × ℝ) × ℝ → (ℝ × ℝ) × ℝ :=
-  Prod.map crossSeamChordNeg id
-
 theorem crossSeamResolvePos_fst (p : (ℝ × ℝ) × ℝ) :
     (crossSeamResolvePos p).1 = crossSeamChordPos p.1 := rfl
 
@@ -473,18 +432,10 @@ theorem bentFigure_eq_union : bentFigure = bentSheetPos ∪ bentSheetNeg := by
 theorem spliceFigure_eq_union : spliceFigure = spliceSheetPos ∪ spliceSheetNeg := by
   rw [spliceFigure, spliceSheetPos, spliceSheetNeg, Set.union_prod]
 
-def bentSource : Set (Bool × ((ℝ × ℝ) × ℝ)) :=
-  {true} ×ˢ bentSheetPos ∪ {false} ×ˢ bentSheetNeg
-
 theorem mem_bentSource {q : Bool × ((ℝ × ℝ) × ℝ)} :
     q ∈ bentSource ↔
       (q.1 = true ∧ q.2 ∈ bentSheetPos) ∨ (q.1 = false ∧ q.2 ∈ bentSheetNeg) := by
   simp only [bentSource, Set.mem_union, Set.mem_prod, Set.mem_singleton_iff]
-
-def crossSeamInclude (q : Bool × ((ℝ × ℝ) × ℝ)) : (ℝ × ℝ) × ℝ := q.2
-
-noncomputable def crossSeamResolve (q : Bool × ((ℝ × ℝ) × ℝ)) : (ℝ × ℝ) × ℝ :=
-  if q.1 then crossSeamResolvePos q.2 else crossSeamResolveNeg q.2
 
 theorem crossSeamResolve_true (x : (ℝ × ℝ) × ℝ) :
     crossSeamResolve (true, x) = crossSeamResolvePos x := rfl
@@ -578,18 +529,6 @@ theorem complexity_lt_of_branchEquiv_compl (T : NormalSingularSetTriangulation D
     (fun _ _ h => e.injective (Subtype.ext h)) fun b => (e b).2
 
 end NormalSingularSetTriangulation
-
-structure CrossSeamResolutionData {M : Type u} [TopologicalSpace M]
-    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] {D : SingularTwoCell M} {BdM B : Set M}
-    (hD : NormalSingularCellData D BdM B) (c : hD.singularSet.Branch) (U : Set M) where
-  cell : SingularTwoCell M
-  normal : NormalSingularCellData cell BdM B
-  doublePointSet_eq : doublePointSet cell cell.domain =
-    doublePointSet D D.domain \ hD.singularSet.branchCarrier c
-  branchEquiv : normal.singularSet.Branch ≃ {b : hD.singularSet.Branch // b ≠ c}
-  branchCarrier_eq : ∀ b, normal.singularSet.branchCarrier b =
-    hD.singularSet.branchCarrier (branchEquiv b).1
-  image_subset : cell '' cell.domain ⊆ D '' D.domain ∪ U
 
 namespace CrossSeamResolutionData
 
