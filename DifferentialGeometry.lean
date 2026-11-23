@@ -2885,6 +2885,7 @@ public import DifferentialGeometry.Analysis.Multilinear.Alternating.Block
 public import DifferentialGeometry.Analysis.Multilinear.Alternating.Calculus.Derivative
 public import DifferentialGeometry.Analysis.Multilinear.Alternating.Contraction
 public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis.Defs
 public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.MultiKroneckerDelta
 public import DifferentialGeometry.Analysis.Multilinear.Alternating.Curry
 public import DifferentialGeometry.Analysis.Multilinear.Alternating.Defs

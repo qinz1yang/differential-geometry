@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.Kernel
 public import DifferentialGeometry.Geometry.TensorField.Alternating.Bundle.Defs
 public import DifferentialGeometry.Analysis.Multilinear.Alternating.Contraction
-public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis.Defs
 
 @[expose] public section
 

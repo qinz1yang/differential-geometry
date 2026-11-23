@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.Pullback
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Basic
 public import DifferentialGeometry.Geometry.TensorField.Alternating.BundleComp
 public import DifferentialGeometry.Geometry.TensorField.Alternating.BundleMaps
-public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis.Defs
 
 @[expose] public section
 

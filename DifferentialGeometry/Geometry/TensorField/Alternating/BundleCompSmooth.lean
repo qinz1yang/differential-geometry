@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Bundle.Equiv
 public import DifferentialGeometry.Geometry.Bundle.Hom.Regularity
 public import DifferentialGeometry.Geometry.TensorField.Alternating.BundleMaps
-public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis.Defs
 public import DifferentialGeometry.Geometry.TensorField.Multilinear.BundleComp
 
 @[expose] public section

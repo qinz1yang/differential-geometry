@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Smoothness
 public import DifferentialGeometry.Analysis.Multilinear.Alternating.Trace
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorRepresentation
-public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis.Defs
 
 @[expose] public section
 

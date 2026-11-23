@@ -2,7 +2,7 @@ module
 
 public import Mathlib.LinearAlgebra.Trace
 public import Mathlib.LinearAlgebra.Multilinear.Basis
-public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis.Defs
 
 @[expose] public section
 

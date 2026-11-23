@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Connection.Realization.SmoothSection
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Endomorphism
 public import DifferentialGeometry.Geometry.TensorField.Alternating.Section
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Scalar
-public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.GroupWithZero.Defs
