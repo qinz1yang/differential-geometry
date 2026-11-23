@@ -102,12 +102,14 @@ theorem ObservedHistory.event_slab_distance_control_of_long_depth_admission (Kh 
                 ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
                   ((Kh n).activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / Real.sqrt (R n)) :=
-  Topology.ObservedHistory.hclosC_of_hclosG Kh Tn aSeed σ haT hsT has pT seedTrace y R L
-    (Topology.ObservedHistory.hclosG_of_firstExit Kh Tn aSeed σ haT hsT has pT seedTrace y R L hRpos
-      (fun _ => rX) hL hsmall hclock (DifferentialGeometry.Analysis.Asymptotics.hRr_of_hRn1 R hRn1 hrX) hwin
-      (DifferentialGeometry.Analysis.Order.hlate_of_hwin_hRa R (fun n => (aSeed n : ℝ)) (fun n => (σ n : ℝ)) hRpos hwin hRa)
-      ha₀ hpin
-      (Topology.ObservedHistory.scalar_bound_first_exit_of_long_depth_admission Kh Tn aSeed σ haT hsT has pT seedTrace y R L hU))
+  fun Rad B σ₁ σ₂ h12 hσ₂ φ hφ Dw Dd _T _Kc hDw hDd _hT _hKc _htr =>
+    Topology.ObservedHistory.hclosC_of_hclosG Kh Tn aSeed σ haT hsT has pT seedTrace y R L
+      (Topology.ObservedHistory.hclosG_of_firstExit Kh Tn aSeed σ haT hsT has pT seedTrace y R L hRpos
+        (fun _ => rX) hL hsmall hclock (DifferentialGeometry.Analysis.Asymptotics.hRr_of_hRn1 R hRn1 hrX) hwin
+        (DifferentialGeometry.Analysis.Order.hlate_of_hwin_hRa R (fun n => (aSeed n : ℝ)) (fun n => (σ n : ℝ)) hRpos hwin hRa)
+        ha₀ hpin
+        (Topology.ObservedHistory.scalar_bound_first_exit_of_long_depth_admission Kh Tn aSeed σ haT hsT has pT seedTrace y R L hU))
+      Rad B σ₁ σ₂ h12 hσ₂ φ hφ Dw Dd hDw hDd
 
 theorem ObservedHistory.terminal_slab_distance_control_of_long_depth_admission (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
@@ -162,10 +164,12 @@ theorem ObservedHistory.terminal_slab_distance_control_of_long_depth_admission (
                 ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
                   ((Kh n).activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / Real.sqrt (R n)) :=
-  Topology.ObservedHistory.terminal_slab_scalar_control_on_subsequence_of_global Kh Tn aSeed σ haT hsT has pT seedTrace y R L
-    (Topology.ObservedHistory.last_slab_closure_of_long_depth_admission Kh Tn aSeed σ haT hsT has pT seedTrace y R L hRpos
-      (fun _ => rX) hL hsmall hclock (DifferentialGeometry.Analysis.Asymptotics.hRr_of_hRn1 R hRn1 hrX) hwin
-      (DifferentialGeometry.Analysis.Order.hlate_of_hwin_hRa R (fun n => (aSeed n : ℝ)) (fun n => (σ n : ℝ)) hRpos hwin hRa)
-      ha₀ hpin hUF)
+  fun Rad B σ₁ σ₂ h12 hσ₂ φ hφ Dw Dd _T _Kc hDw hDd _hT _hKc _htr =>
+    Topology.ObservedHistory.terminal_slab_scalar_control_on_subsequence_of_global Kh Tn aSeed σ haT hsT has pT seedTrace y R L
+      (Topology.ObservedHistory.last_slab_closure_of_long_depth_admission Kh Tn aSeed σ haT hsT has pT seedTrace y R L hRpos
+        (fun _ => rX) hL hsmall hclock (DifferentialGeometry.Analysis.Asymptotics.hRr_of_hRn1 R hRn1 hrX) hwin
+        (DifferentialGeometry.Analysis.Order.hlate_of_hwin_hRa R (fun n => (aSeed n : ℝ)) (fun n => (σ n : ℝ)) hRpos hwin hRa)
+        ha₀ hpin hUF)
+      Rad B σ₁ σ₂ h12 hσ₂ φ hφ Dw Dd hDw hDd
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

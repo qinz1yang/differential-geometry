@@ -179,9 +179,7 @@ theorem ObservedHistory.hclosC_of_hclosG (Kh : ℕ → ObservedHistory.{u})
                   ((Kh n).activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / Real.sqrt (R n))) :
     ∀ Rad B σ₁ σ₂ : ℝ, σ₁ ≤ σ₂ → σ₂ < 0 → ∀ φ : ℕ → ℕ, StrictMono φ →
-      ∀ Dw Dd T Kc : ℝ, 0 < Dw → 0 < Dd → -σ₁ < T → 0 ≤ Kc →
-      (∀ᶠ n in map φ atTop, (Kh n).isTracedRegion (σ n) (y n) (2 * Dw / Real.sqrt (R n))
-        (T / R n) (Kc * R n)) → ∀ᶠ n in map φ atTop,
+      ∀ Dw Dd : ℝ, 0 < Dw → 0 < Dd → ∀ᶠ n in map φ atTop,
       ∀ (j' : Fin (Kh n).eventCount) (v : ℝ), (Kh n).time j'.castSucc < v →
         v < (Kh n).time j'.succ → (σ n : ℝ) + σ₁ / R n ≤ v → v ≤ σ n + σ₂ / R n →
       ∀ x₁ ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
@@ -209,7 +207,7 @@ theorem ObservedHistory.hclosC_of_hclosG (Kh : ℕ → ObservedHistory.{u})
                 ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
                   ((Kh n).activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / Real.sqrt (R n)) := by
-  intro Rad B σ₁ σ₂ h12 hσ₂ φ hφ Dw Dd T Kc hDw hDd _hT _hKc _htr
+  intro Rad B σ₁ σ₂ h12 hσ₂ φ hφ Dw Dd hDw hDd
   exact Filter.Eventually.filter_mono hφ.tendsto_atTop (hclosG Rad B σ₁ σ₂ h12 hσ₂ Dw Dd hDw hDd)
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology
