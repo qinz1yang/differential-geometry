@@ -2,7 +2,8 @@ module
 
 public import Mathlib.Topology.Connected.Basic
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BasicModels
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ClosedQuotient
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgery
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NeckQuotient
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TorusMonodromy
 
 @[expose] public section
