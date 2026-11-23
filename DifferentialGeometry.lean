@@ -8302,7 +8302,6 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.SbrEulerLimit
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrEulerPolygons
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrEulerSpeed
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrFiniteFlow
-public import DifferentialGeometry.Geometry.Comparison.Soul.SbrFlowCalibration
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrFlowUniqueness
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrGradient
 public import DifferentialGeometry.Geometry.Comparison.Soul.SbrGradientShift
