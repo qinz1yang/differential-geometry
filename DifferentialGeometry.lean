@@ -4850,7 +4850,6 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.For
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.ForcingFiniteOrderTimeRegularity.PerModeSpectralMass
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.ForcingFiniteOrderTimeRegularity.SpectralPath
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Galerkin.DeTurckEnergy
-public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Galerkin.EigenProjectionDuhamel
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Galerkin.Energy
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Galerkin.PartialSolutionProjection
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Galerkin.TameSolution
