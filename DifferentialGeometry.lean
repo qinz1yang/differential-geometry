@@ -27451,7 +27451,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereCap
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereCollarExtension
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereUnitFilling
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereUnitFilling.Defs
-public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.StereographicBallChartOrientation
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SumLaws
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SurvivingChartPreimages
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.TransportDiffeomorphism
@@ -29047,14 +29046,10 @@ public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Retaine
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.RetainedChart
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Smooth
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.SmoothCollarAbsorption
-public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.Antipodal
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.Collar
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.Core
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.DoublePunctured
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.Interior
-public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.Orientation
-public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.Oriented
-public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.OrientedRetainedChart
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.PositiveModel
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.RadialReparametrization
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.RetainedChart
