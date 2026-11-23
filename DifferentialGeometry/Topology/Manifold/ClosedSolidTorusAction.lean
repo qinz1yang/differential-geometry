@@ -70,8 +70,11 @@ theorem closedSolidTorusAction_symm_contMDiff (q p : ℤ) :
 theorem closedSolidTorusAction_complex (q p : ℤ) (t : Circle)
     (x : ClosedCell 2 × Circle) :
     Complex.orthonormalBasisOneI.repr.symm (closedSolidTorusAction q p t x).1.val =
-      ((t ^ q : Circle) : ℂ) * Complex.orthonormalBasisOneI.repr.symm x.1.val :=
-  closedDiskRotation_complex (t ^ q) x.1
+      ((t ^ q : Circle) : ℂ) * Complex.orthonormalBasisOneI.repr.symm x.1.val := by
+  change Complex.orthonormalBasisOneI.repr.symm
+    (closedDiskRotation (t ^ q) x.1).val =
+      ((t ^ q : Circle) : ℂ) * Complex.orthonormalBasisOneI.repr.symm x.1.val
+  rw [closedDiskRotation_apply, LinearIsometryEquiv.symm_apply_apply]
 
 @[simp] theorem closedSolidTorusAction_norm (q p : ℤ) (t : Circle)
     (x : ClosedCell 2 × Circle) :
