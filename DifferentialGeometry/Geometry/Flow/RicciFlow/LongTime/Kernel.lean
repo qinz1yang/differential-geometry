@@ -72,7 +72,7 @@ theorem centerScalar_le_of_isTracedRegion {H : ObservedHistory.{u}}
   have hp : p ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p ρ := by
     change riemannianEDistOf _ p p < ENNReal.ofReal ρ
     rw [riemannianEDistOf_self]
-    exact ENNReal.ofReal_pos.mpr h.radius_pos
+    exact ENNReal.ofReal_pos.mpr (And.left h)
   have h1 := scalar_le_of_normSq_le _ p (h.normSq_le p hp)
   rwa [abs_of_nonneg hK] at h1
 

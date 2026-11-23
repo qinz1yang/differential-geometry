@@ -312,7 +312,7 @@ variable {H} {hend : H.time (Fin.last H.eventCount) = H.horizon} {s : ℝ}
 
 theorem isTerminalTracedRegion.radius_pos {ρ τ K : ℝ}
     (h : H.isTerminalTracedRegion hend G hG hT hTs p ρ τ K) : 0 < ρ :=
-  ObservedHistory.isTracedRegion.radius_pos h
+  And.left h
 
 theorem isTerminalTracedRegion.depth_pos {ρ τ K : ℝ}
     (h : H.isTerminalTracedRegion hend G hG hT hTs p ρ τ K) : 0 < τ :=

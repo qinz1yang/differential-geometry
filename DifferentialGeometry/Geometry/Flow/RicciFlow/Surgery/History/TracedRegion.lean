@@ -87,10 +87,6 @@ def isTracedRegion (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (ρ
 
 variable {H}
 
-theorem isTracedRegion.radius_pos {t : Icc (0 : ℝ) H.horizon} {p : (H.stageAt t).Carrier}
-    {ρ τ K : ℝ} (h : H.isTracedRegion t p ρ τ K) : 0 < ρ :=
-  h.1
-
 theorem isTracedRegion.depth_pos {t : Icc (0 : ℝ) H.horizon} {p : (H.stageAt t).Carrier}
     {ρ τ K : ℝ} (h : H.isTracedRegion t p ρ τ K) : 0 < τ :=
   h.2.1

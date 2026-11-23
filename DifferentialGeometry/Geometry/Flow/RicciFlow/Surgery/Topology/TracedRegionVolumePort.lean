@@ -50,7 +50,7 @@ theorem volume_ball_ge_along_trace_of_isTracedRegion
     rw [← SetLike.mem_coe, hU]
     change riemannianEDistOf (H.stageMetric (H.activeStage t) t) p p < ENNReal.ofReal ρ
     rw [riemannianEDistOf_self]
-    exact ENNReal.ofReal_pos.mpr h.radius_pos
+    exact ENNReal.ofReal_pos.mpr (And.left h)
   let x : U := ⟨p, hpU⟩
   let jt : H.StageInterval (H.activeStage a) (H.activeStage t) :=
     ⟨H.activeStage t, H.activeStage_mono hat, le_rfl⟩
