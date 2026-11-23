@@ -56,10 +56,6 @@ variable {V : Type*} [NormedAddCommGroup V]
 
 variable [MeasurableSpace V] [BorelSpace V]
 
-theorem earlyFluxCylinder_measurable (t : ℝ) (x : V) :
-    MeasurableSet (earlyCylinder t x) :=
-  measurableSet_Ioc.prod measurableSet_ball
-
 variable [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [Nontrivial V]
   {F : Type*} [NormedAddCommGroup F]
 
@@ -636,7 +632,7 @@ theorem heatEarly1Near_norm {T t : ℝ} {C : ℝ≥0∞}
           ENNReal.ofReal K * ENNReal.ofReal ‖f z‖
             ∂(Euclidean.kochLammVolume : Measure (ℝ × V)) := by
         apply lintegral_mono_ae
-        filter_upwards [ae_restrict_mem (earlyFluxCylinder_measurable t x)] with z hz
+        filter_upwards [ae_restrict_mem (measurableSet_Ioc.prod measurableSet_ball)] with z hz
         exact hpoint z hz
       _ = ENNReal.ofReal K *
           (∫⁻ z in earlyCylinder t x, ENNReal.ofReal ‖f z‖
