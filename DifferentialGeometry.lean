@@ -28219,6 +28219,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.SmoothSchoenfliesFront
 public import DifferentialGeometry.Topology.ThreeManifold.SmoothSchoenfliesRoundSphere
 public import DifferentialGeometry.Topology.ThreeManifold.SmoothUncapping
 public import DifferentialGeometry.Topology.ThreeManifold.SolidTorus.CliffordModel
+public import DifferentialGeometry.Topology.ThreeManifold.SolidTorus.MonodromyQuotient
 public import DifferentialGeometry.Topology.ThreeManifold.SphereBallAvoidingPoint
 public import DifferentialGeometry.Topology.ThreeManifold.SphereFilling
 public import DifferentialGeometry.Topology.ThreeManifold.SphereFundamentalClass
