@@ -5,11 +5,14 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.GraphArcBoundaries
+public import DifferentialGeometry.Topology.PiecewiseLinear.GraphArcSeparation
+public import DifferentialGeometry.Topology.PiecewiseLinear.GraphPatches
+public import DifferentialGeometry.Topology.PiecewiseLinear.GraphResidualSeparation
+public import DifferentialGeometry.Topology.PiecewiseLinear.GraphCutBoundaries
 public import DifferentialGeometry.Topology.PiecewiseLinear.GraphCutCellRecognition
-public import DifferentialGeometry.Topology.PiecewiseLinear.GraphEdgeBoundaries
-public import DifferentialGeometry.Topology.PiecewiseLinear.GraphFaceBoundary
-public import DifferentialGeometry.Topology.PiecewiseLinear.GraphPatchBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.GraphSplitBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryComplementCover
+public import DifferentialGeometry.Topology.PiecewiseLinear.GraphCellSeparation
 public import DifferentialGeometry.Topology.PiecewiseLinear.GraphTetrahedronBoundary
 
 @[expose] public section
