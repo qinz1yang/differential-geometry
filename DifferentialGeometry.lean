@@ -7946,7 +7946,6 @@ public import DifferentialGeometry.Geometry.Comparison.Busemann.Asymptotic
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Basic
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Cylinder.CylinderBusemann
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Cylinder.CylinderBusemannDifferentiability
-public import DifferentialGeometry.Geometry.Comparison.Busemann.Cylinder.CylinderBusemannSupport
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Cylinder.CylinderBusemannUnitGradient
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Cylinder.CylinderBusemannUnitSupport
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Cylinder.CylinderCalibratedRay
