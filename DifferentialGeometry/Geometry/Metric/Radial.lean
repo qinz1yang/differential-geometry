@@ -100,15 +100,6 @@ theorem radialBilinearForm_upper_bound {e : E} (he : ‖e‖ = 1)
   · rw [max_eq_left hc]
     nlinarith [mul_nonneg (sub_nonneg.mpr hc) (sq_nonneg ⟪e, v⟫_ℝ)]
 
-theorem inner_sq_le_radialBilinearForm {e : E} (he : ‖e‖ = 1)
-    {c : ℝ} (hc : 0 ≤ c) (v : E) :
-    ⟪e, v⟫_ℝ ^ 2 ≤ radialBilinearForm e c v v := by
-  rw [radialBilinearForm_apply, real_inner_self_eq_norm_sq]
-  have hinner : ⟪e, v⟫_ℝ ^ 2 ≤ ‖v‖ ^ 2 := by
-    simpa [real_inner_self_eq_norm_sq, he, pow_two] using
-      real_inner_mul_inner_self_le e v
-  nlinarith [mul_nonneg hc (sub_nonneg.mpr hinner)]
-
 theorem radialBilinearForm_linearIsometry
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] (f : E →ₗᵢ[ℝ] F)
     (e v w : E) (c : ℝ) :

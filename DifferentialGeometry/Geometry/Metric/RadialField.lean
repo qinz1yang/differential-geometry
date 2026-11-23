@@ -107,8 +107,12 @@ theorem radialBilinearField_upper_bound (a : ℝ → ℝ) {x : E} (hx : x ≠ 0)
   radialBilinearForm_upper_bound (norm_normalize hx) _ v
 
 theorem inner_sq_le_radialBilinearField (a : ℝ → ℝ) {x : E} (hx : x ≠ 0) (v : E) :
-    ⟪NormedSpace.normalize x, v⟫_ℝ ^ 2 ≤ radialBilinearField a x v v :=
-  inner_sq_le_radialBilinearForm (norm_normalize hx) (sq_nonneg _) v
+    ⟪NormedSpace.normalize x, v⟫_ℝ ^ 2 ≤ radialBilinearField a x v v := by
+  rw [radialBilinearField, radialBilinearForm_apply, real_inner_self_eq_norm_sq]
+  have hinner : ⟪NormedSpace.normalize x, v⟫_ℝ ^ 2 ≤ ‖v‖ ^ 2 := by
+    simpa [real_inner_self_eq_norm_sq, norm_normalize hx, pow_two] using
+      real_inner_mul_inner_self_le (NormedSpace.normalize x) v
+  nlinarith [mul_nonneg (sq_nonneg (a ‖x‖ / ‖x‖)) (sub_nonneg.mpr hinner)]
 
 theorem radialBilinearField_linearIsometry
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
