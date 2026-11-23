@@ -39,11 +39,6 @@ theorem dist_le_of_uniform_bound (h : PointedGHConverges p q)
   rw [dist_comm (f.toFun b) y] at htri
   linarith [hD i a.val b.val]
 
-theorem compactSpace_of_uniform_bound [ProperSpace Y] (h : PointedGHConverges p q)
-    (hD : ∀ i, ∀ x y : X i, dist x y ≤ D) : CompactSpace Y := by
-  apply Metric.compactSpace_iff_isBounded_univ.mpr
-  exact Metric.isBounded_iff.mpr ⟨D, fun x hx y hy => h.dist_le_of_uniform_bound hD x y⟩
-
 variable {E : Type w} {Z : ℕ → Type z} [MetricSpace E] [∀ i, MetricSpace (Z i)]
 variable [ProperSpace E] [ProperSpace Y]
 variable {a : E} {b : ∀ i, Z i} {δ : ℕ → ℝ}
@@ -63,7 +58,9 @@ theorem exists_compact_factor_of_approximate_products
   let := m
   let := hp
   have hbound : ∀ i, ∀ x y : Z (φ i), dist x y ≤ D := fun i => hD (φ i)
-  exact ⟨W, m, w, φ, hφ, hp, hc, hz.compactSpace_of_uniform_bound hbound,
+  exact ⟨W, m, w, φ, hφ, hp, hc,
+    Metric.compactSpace_iff_isBounded_univ.mpr
+      (Metric.isBounded_iff.mpr ⟨D, fun x _ y _ => hz.dist_le_of_uniform_bound hbound x y⟩),
     hz.dist_le_of_uniform_bound hbound, hz, hx, e, he⟩
 
 end DifferentialGeometry.MetricGeometry.PointedGHConverges

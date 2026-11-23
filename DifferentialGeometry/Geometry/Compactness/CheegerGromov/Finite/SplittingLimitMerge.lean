@@ -180,7 +180,10 @@ theorem exists_finite_cheeger_gromov_limit_with_compact_splitting
       (fun R _ => hA'pos R) g hmetric p hvol hA' hη hL hsec Φ hδ
   let := m
   have hdiam : ∀ x y : W, dist x y ≤ D := hzW.dist_le_of_uniform_bound (fun i => hD (φ i))
-  have hcpt : CompactSpace W := hzW.compactSpace_of_uniform_bound (fun i => hD (φ i))
+  have hcpt : CompactSpace W :=
+    Metric.compactSpace_iff_isBounded_univ.mpr
+      (Metric.isBounded_iff.mpr
+        ⟨D, fun x _ y _ => hzW.dist_le_of_uniform_bound (fun i => hD (φ i)) x y⟩)
   exact ⟨φ, hφ, N, mN, cN, hMN, G, q, j, hprop, hconn, hRiem, hGH, hpt, hexh, hconv, hdist,
     hcov, hsecG, W, m, w, hWp, hcpt, hdiam, hzW, e, he, hcoord⟩
 
