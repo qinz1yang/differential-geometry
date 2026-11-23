@@ -7,7 +7,9 @@ module
 
 public import Mathlib.Order.Filter.Finite
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallComplement
-public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryCollarExtension
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleAnnulusOrientation
+public import DifferentialGeometry.Topology.PiecewiseLinear.DisjointGluing
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLBoundaryTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarDiskFamilyMove
 public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarOuterCollar
 

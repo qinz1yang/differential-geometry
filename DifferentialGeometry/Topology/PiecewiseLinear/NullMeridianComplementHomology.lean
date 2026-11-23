@@ -11,7 +11,9 @@ public import DifferentialGeometry.Topology.Connected.CollaredCover
 public import DifferentialGeometry.Topology.Homology.Algebra.PrimitiveSummand
 public import DifferentialGeometry.Topology.Homology.MayerVietorisGeneration
 public import DifferentialGeometry.Topology.Manifold.Boundary.InteriorHomology
-public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryCollarHomotopy
+public import Mathlib.Topology.Homotopy.Equiv
+public import DifferentialGeometry.Topology.VanKampen.BoundaryCollarInjection
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLBoundaryTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.NonseparatingPolygonHomologySummand
 public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusComplementHomology
 

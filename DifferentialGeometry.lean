@@ -23699,7 +23699,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BigonTrace
 public import DifferentialGeometry.Topology.PiecewiseLinear.BlockCoordinateAlgebra
 public import DifferentialGeometry.Topology.PiecewiseLinear.Boundary.Homology
 public import DifferentialGeometry.Topology.PiecewiseLinear.Boundary.InwardPush
-public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryAdaptation
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryAnnulusEmbedding
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryArcRibbon
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryBall
@@ -23707,8 +23706,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryBallReplacem
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryBallTransport
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryBranchCrossing
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryCarrierCompatibility
-public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryCollarExtension
-public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryCollarHomotopy
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryCollarInward
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryComplementCover
@@ -24968,6 +24965,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLArcTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLBall
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLBoundaryTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCell.SphereComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellBoundaryComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellBoundaryConnected

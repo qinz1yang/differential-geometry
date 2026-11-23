@@ -8,7 +8,9 @@ module
 public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Homotopy
 public import DifferentialGeometry.Topology.Connected.CollaredCover
 public import DifferentialGeometry.Topology.Homology.MayerVietorisProduct
-public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryCollarHomotopy
+public import Mathlib.Topology.Homotopy.Equiv
+public import DifferentialGeometry.Topology.VanKampen.BoundaryCollarInjection
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLBoundaryTopology
 
 @[expose] public section
 
