@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.OpenClosedGluing
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Basic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.AncientPointedFlowLimitTransfer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceAnchor
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingBaseSliceBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingMaximalWindow
@@ -12,11 +14,283 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Hist
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitDerivativeCutoff
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionLocalLimitDepthSchedule
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionMaximalDepth
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionNeckAlternativesCompact
+public import DifferentialGeometry.Geometry.Metric.Pullback.LocalDistance
+public import DifferentialGeometry.Geometry.Neck.RelativeNeckPath
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
+
+section
+
+set_option autoImplicit false
+
+noncomputable section
+open Set Function
+open DifferentialGeometry.Geometry.Curvature
+open scoped Manifold ContDiff
+open DifferentialGeometry.RicciFlow.Surgery.Topology (ThreeSpace)
+
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+
+universe v
+
+theorem exists_neckAlternatives_or_isCompact_localPull_of_spatialCanonicalWitness :
+    ∃ D : ℝ, 0 < D ∧ ∀ {M N : Type v} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+      [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [TopologicalSpace N]
+      [ChartedSpace ThreeSpace N] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ N] [T2Space N]
+      (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (h0 : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel N) {f : N → M}
+      (hf : IsLocalDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel ∞ f), Injective f → ∀ (z : N) {r L eps C1 C2 : ℝ},
+      0 < r → 0 < L → IsCompact (riemannianClosedBallOf h0 z r) →
+      (∀ y ∈ riemannianClosedBallOf h0 z r, ∀ u : TangentSpace Topology.Manifold.ThreeSpaceModel y,
+        h0.inner y u u ≤ L ^ 2 * (localPullMetric g f hf).inner y u u) →
+      ∀ W : SpatialCanonicalWitness g eps C1 C2 (f z), W.capTubeHasNeckChart eps →
+      L * (max (2 * |C1|) C2 + (D + 2 * eps⁻¹) * Real.sqrt (max (2 * |C1|) C2)) <
+        r * Real.sqrt (metricScalarAt g (f z)) →
+      Nonempty (SpatialNeck (localPullMetric g f hf) eps z) ∨
+        (∃ w : N, Nonempty (SpatialNeck (localPullMetric g f hf) eps w) ∧
+          metricScalarAt (localPullMetric g f hf) z ≤
+            max (2 * |C1|) C2 * metricScalarAt (localPullMetric g f hf) w ∧
+          metricScalarAt (localPullMetric g f hf) w ≤
+            max (2 * |C1|) C2 * metricScalarAt (localPullMetric g f hf) z ∧
+          riemannianEDistOf (localPullMetric g f hf) z w <
+            ENNReal.ofReal (max (2 * |C1|) C2 /
+              Real.sqrt (metricScalarAt (localPullMetric g f hf) z))) ∨
+        IsCompact (connectedComponent z) := by
+  obtain ⟨D, hD, hwin⟩ := exists_spatialNeck_window_edist_le.{v}
+  refine ⟨D, hD, ?_⟩
+  intro M N _ _ _ _ _ _ _ _ _ g h0 f hf hinj z r L eps C1 C2 hr hL hcpt hlower Wt hWt hsmall
+  set C := max (2 * |C1|) C2 with hCdef
+  have hC2 : 1 ≤ C2 := Wt.one_le_comparison_constant
+  have hC : 1 ≤ C := hC2.trans (le_max_right _ _)
+  set gp := localPullMetric g f hf with hgp
+  set Q := metricScalarAt g (f z) with hQdef
+  have hQ : 0 < Q := Wt.Q_pos
+  obtain ⟨Φ, hs, ht, hΦ⟩ := IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
+    (hf.isLocalDiffeomorphOn univ) isOpen_univ ⟨z, trivial⟩ hinj.injOn
+  have hΦf : (Φ : N → M) = f := hΦ
+  have hsrc : Φ.source = univ := hs
+  have htgt : Φ.target = range f := by rw [← image_univ]; exact ht
+  have hiso : ∀ y ∈ Φ.source, ∀ v w : TangentSpace Topology.Manifold.ThreeSpaceModel y,
+      g.inner (Φ y) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Φ y v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel Φ y w) = gp.inner y v w := by
+    intro y _ v w
+    rw [hgp, localPullMetric_inner, hΦf]
+  have hisoS := Metric.isometryOn_symm_of_isometryOn Φ hiso
+  have hleft : ∀ y : N, (Φ.symm : M → N) (f y) = y := fun y => by
+    rw [← hΦf]
+    exact Φ.left_inv' (by rw [hsrc]; exact mem_univ y)
+  have hsc : ∀ y : N, metricScalarAt gp y = metricScalarAt g (f y) := fun y =>
+    metricScalarAt_localPull g f hf y
+  have himg : riemannianBallOf g (f z) (r / L) ⊆ f '' riemannianClosedBallOf h0 z r := by
+    have h1 := PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower h0 g Φ z hr hL hcpt
+      (by rw [hsrc]; exact subset_univ _) (fun y hy u => by
+        rw [hΦf]
+        have h2 := hlower y hy u
+        rwa [localPullMetric_inner] at h2)
+    rw [hΦf] at h1
+    exact h1
+  have hcap : riemannianBallOf g (f z) (r / L) ⊆ range f :=
+    himg.trans (image_subset_range _ _)
+  have hpull : ∀ {p : M} (nk : SpatialNeck g eps p),
+      (∀ y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, nk.map y ∈ range f) →
+        Nonempty (SpatialNeck gp eps ((Φ.symm : M → N) p)) := fun nk hw =>
+    ⟨nk.pushforward Φ.symm hisoS (fun y hy => by
+      change _ ∈ Φ.target
+      rw [htgt]
+      exact hw y hy)⟩
+  have hsQ : 0 < Real.sqrt Q := Real.sqrt_pos.mpr hQ
+  have hsC : 1 ≤ Real.sqrt C := Real.one_le_sqrt.mpr hC
+  have he : 0 < eps := Wt.eps_pos
+  have hA : 0 < D + 2 * eps⁻¹ := by positivity
+  have hρ : (C + (D + 2 * eps⁻¹) * Real.sqrt C) / Real.sqrt Q < r / L := by
+    rw [div_lt_div_iff₀ hsQ hL]
+    simpa only [mul_comm] using hsmall
+  have hrL : 0 < r / L := div_pos hr hL
+  have hCQ : C / Real.sqrt Q < r / L := by
+    refine lt_of_le_of_lt (div_le_div_of_nonneg_right ?_ hsQ.le) hρ
+    exact le_add_of_nonneg_right (mul_nonneg hA.le (Real.sqrt_nonneg C))
+  have hrad : 2 * Wt.radius ≤ C / Real.sqrt Q := by
+    have h1 := Wt.radius_upper
+    have h2 : 2 * (C1 / Real.sqrt Q) ≤ 2 * |C1| / Real.sqrt Q := by
+      rw [mul_div_assoc']
+      exact div_le_div_of_nonneg_right
+        (mul_le_mul_of_nonneg_left (le_abs_self C1) (by norm_num)) hsQ.le
+    have h3 : 2 * |C1| / Real.sqrt Q ≤ C / Real.sqrt Q :=
+      div_le_div_of_nonneg_right (le_max_left _ _) hsQ.le
+    exact (mul_le_mul_of_nonneg_left h1 (by norm_num)).trans (h2.trans h3)
+  rcases neck_alternatives_of_spatialCanonicalWitness Wt hWt with hnk | ⟨w, hwdom, hnkw, hQw, hwQ⟩ |
+    ⟨hdom, -⟩
+  · obtain ⟨nk⟩ := hnk
+    have hin : ∀ y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, nk.map y ∈ range f := by
+      intro y hy
+      apply hcap
+      refine lt_of_le_of_lt (hwin g nk y hy) ((ENNReal.ofReal_lt_ofReal_iff hrL).mpr ?_)
+      refine lt_of_le_of_lt (div_le_div_of_nonneg_right ?_ hsQ.le) hρ
+      exact (le_mul_of_one_le_right hA.le hsC).trans
+        (le_add_of_nonneg_left (zero_le_one.trans hC))
+    have hn := hpull nk hin
+    rw [hleft z] at hn
+    exact Or.inl hn
+  · obtain ⟨nk⟩ := hnkw
+    have hRw : 0 < metricScalarAt g w := nk.Q_pos
+    have hsRw : 0 < Real.sqrt (metricScalarAt g w) := Real.sqrt_pos.mpr hRw
+    have hQwC : Q ≤ C * metricScalarAt g w :=
+      hQw.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) hRw.le)
+    have hwQC : metricScalarAt g w ≤ C * Q :=
+      hwQ.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) hQ.le)
+    have hd : riemannianEDistOf g (f z) w < ENNReal.ofReal (C / Real.sqrt Q) :=
+      (Wt.inside_ball hwdom).trans_le (ENNReal.ofReal_le_ofReal hrad)
+    have hsq : Real.sqrt Q ≤ Real.sqrt C * Real.sqrt (metricScalarAt g w) := by
+      rw [← Real.sqrt_mul (zero_le_one.trans hC)]
+      exact Real.sqrt_le_sqrt hQwC
+    have hwb : (D + 2 * eps⁻¹) / Real.sqrt (metricScalarAt g w) ≤
+        (D + 2 * eps⁻¹) * Real.sqrt C / Real.sqrt Q := by
+      rw [div_le_div_iff₀ hsRw hsQ]
+      simpa only [mul_assoc] using mul_le_mul_of_nonneg_left hsq hA.le
+    have hC0 : 0 ≤ C / Real.sqrt Q := div_nonneg (zero_le_one.trans hC) hsQ.le
+    have hsum : C / Real.sqrt Q + (D + 2 * eps⁻¹) / Real.sqrt (metricScalarAt g w) ≤
+        (C + (D + 2 * eps⁻¹) * Real.sqrt C) / Real.sqrt Q := by
+      rw [add_div C]
+      linarith only [hwb]
+    have hin : ∀ y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, nk.map y ∈ range f := by
+      intro y hy
+      apply hcap
+      have h1 := hwin g nk y hy
+      change riemannianEDistOf g (f z) (nk.map y) < ENNReal.ofReal (r / L)
+      calc riemannianEDistOf g (f z) (nk.map y)
+          ≤ riemannianEDistOf g (f z) w + riemannianEDistOf g w (nk.map y) :=
+            DifferentialGeometry.riemannianEDistOf_triangle _ _ _ _
+        _ < ENNReal.ofReal (C / Real.sqrt Q) +
+              ENNReal.ofReal ((D + 2 * eps⁻¹) / Real.sqrt (metricScalarAt g w)) :=
+            ENNReal.add_lt_add_of_lt_of_le (ne_top_of_le_ne_top ENNReal.ofReal_ne_top h1) hd h1
+        _ = ENNReal.ofReal (C / Real.sqrt Q +
+              (D + 2 * eps⁻¹) / Real.sqrt (metricScalarAt g w)) :=
+            (ENNReal.ofReal_add hC0 (div_nonneg hA.le hsRw.le)).symm
+        _ < ENNReal.ofReal (r / L) :=
+            (ENNReal.ofReal_lt_ofReal_iff hrL).mpr (lt_of_le_of_lt hsum hρ)
+    have hwball : riemannianEDistOf g (f z) w < ENNReal.ofReal (r / L) :=
+      hd.trans_le (ENNReal.ofReal_le_ofReal hCQ.le)
+    obtain ⟨w', hw', hdist⟩ :=
+      exists_riemannianEDistOf_localPullMetric_eq_of_ball_subset_range g hf hinj z hcap hwball
+    have hn := hpull nk hin
+    rw [← hw', hleft w'] at hn
+    refine Or.inr (Or.inl ⟨w', hn, ?_, ?_, ?_⟩)
+    · rw [hsc, hsc, hw']
+      exact hQwC
+    · rw [hsc, hsc, hw']
+      exact hwQC
+    · rw [hdist, hsc]
+      exact hd
+  · refine Or.inr (Or.inr ?_)
+    have hsub : connectedComponent z ⊆ riemannianClosedBallOf h0 z r := by
+      intro y hy
+      have hfy : f y ∈ connectedComponent (f z) :=
+        hf.contMDiff.continuous.image_connectedComponent_subset z ⟨y, hy, rfl⟩
+      rw [← hdom] at hfy
+      have hball := (Wt.inside_ball hfy).trans_le
+        (ENNReal.ofReal_le_ofReal (hrad.trans hCQ.le))
+      obtain ⟨y', hy', hfy'⟩ := himg hball
+      rw [← hinj hfy']
+      exact hy'
+    exact hcpt.of_isClosed_subset isClosed_connectedComponent hsub
+
+end DifferentialGeometry.Geometry.Neck
+end
+end
+
+section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function
+open DifferentialGeometry.Geometry.Curvature
+open scoped Manifold ContDiff
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+
+universe u
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+
+namespace ObservedHistory
+
+theorem exists_neckAlternatives_or_isCompact_of_survivor_maps :
+    ∃ D : ℝ, 0 < D ∧ ∀ (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
+      {R θ t₀ qs qW L : ℝ} (hR : 0 < R) {eps C1 C2 : ℝ} (_ : qs ≤ R * qW) (_ : 0 < L)
+      {W : TopologicalSpace.Opens (H.stageAt t).Carrier}
+      {h : ℝ → SmoothRiemannianMetric ThreeModel W}
+      (a : Icc (0 : ℝ) H.horizon) (_ : (a : ℝ) = t - θ / R)
+      (f : (j : H.StageInterval (H.activeStage a) (H.activeStage t)) → W →
+        (H.stage j.val).Carrier)
+      (hf : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j)),
+      (∀ j, Injective (f j)) →
+      (∀ s ∈ Icc (-θ) 0, ∀ j : H.StageInterval (H.activeStage a) (H.activeStage t),
+        (t : ℝ) + s / R ∈ H.stageDomain j.val →
+          h s = scaleMetric R hR
+            (localPullMetric (H.stageMetric j.val ((t : ℝ) + s / R)) (f j) (hf j))) →
+      (∀ v : Icc (0 : ℝ) H.horizon, (v : ℝ) < t₀ → H.time (H.activeStage v) < v →
+        ∀ p : (H.stageAt v).Carrier, qs < metricScalarAt (H.stageMetric (H.activeStage v) v) p →
+          ∃ Wt : Geometry.Neck.SpatialCanonicalWitness (H.stageMetric (H.activeStage v) v) eps C1 C2 p,
+            Wt.capTubeHasNeckChart eps) →
+      ∀ {s : ℝ}, s ∈ Icc (-θ) 0 → (t : ℝ) + s / R < t₀ →
+      (∀ hv : (t : ℝ) + s / R ∈ Icc (0 : ℝ) H.horizon,
+        H.time (H.activeStage ⟨_, hv⟩) < (t : ℝ) + s / R) →
+      ∀ z : W, IsCompact (riemannianClosedBallOf (h 0) z 1) →
+      (∀ y ∈ riemannianClosedBallOf (h 0) z 1, ∀ u : TangentSpace ThreeModel y,
+        (h 0).inner y u u ≤ L ^ 2 * (h s).inner y u u) →
+      qW < metricScalarAt (h s) z →
+      L * (max (2 * |C1|) C2 + (D + 2 * eps⁻¹) * Real.sqrt (max (2 * |C1|) C2)) <
+        Real.sqrt (metricScalarAt (h s) z) →
+      Nonempty (Geometry.Neck.SpatialNeck (h s) eps z) ∨
+        (∃ w : W, Nonempty (Geometry.Neck.SpatialNeck (h s) eps w) ∧
+          metricScalarAt (h s) z ≤ max (2 * |C1|) C2 * metricScalarAt (h s) w ∧
+          metricScalarAt (h s) w ≤ max (2 * |C1|) C2 * metricScalarAt (h s) z ∧
+          riemannianEDistOf (h s) z w <
+            ENNReal.ofReal (max (2 * |C1|) C2 / Real.sqrt (metricScalarAt (h s) z))) ∨
+        IsCompact (connectedComponent z) := by
+  obtain ⟨D, hD, hcore⟩ :=
+    Geometry.Neck.exists_neckAlternatives_or_isCompact_localPull_of_spatialCanonicalWitness.{u}
+  refine ⟨D, hD, ?_⟩
+  intro H t R θ t₀ qs qW L hR eps C1 C2 hqs hL W h a ha f hf hinj hp hwit s hs hst₀ hreg z
+    hcpt hlower hz hsmall
+  have hsR : s / R ≤ 0 := div_nonpos_of_nonpos_of_nonneg hs.2 hR.le
+  have hθR : -θ / R ≤ s / R := div_le_div_of_nonneg_right hs.1 hR.le
+  have hlo : (a : ℝ) ≤ (t : ℝ) + s / R := by
+    rw [ha, sub_eq_add_neg, ← neg_div]
+    linarith
+  let v : Icc (0 : ℝ) H.horizon :=
+    ⟨(t : ℝ) + s / R, a.2.1.trans hlo, (by linarith : (t : ℝ) + s / R ≤ t).trans t.2.2⟩
+  have hav : a ≤ v := hlo
+  have hvt : v ≤ t := show (t : ℝ) + s / R ≤ t by linarith
+  have hreg' := hreg v.2
+  let j : H.StageInterval (H.activeStage a) (H.activeStage t) :=
+    ⟨H.activeStage v, H.activeStage_mono hav, H.activeStage_mono hvt⟩
+  have hs1 : h s = localPullMetric (scaleMetric R hR (H.stageMetric j.val v)) (f j) (hf j) := by
+    rw [hp s hs j (H.activeStage_mem v), localPullMetric_scaleMetric]
+  have hsc : metricScalarAt (h s) z =
+      metricScalarAt (scaleMetric R hR (H.stageMetric j.val v)) (f j z) := by
+    rw [hs1, metricScalarAt_localPull]
+  have hqz : qs < metricScalarAt (H.stageMetric (H.activeStage v) v) (f j z) := by
+    have h1 : R * qW < R * metricScalarAt (h s) z := mul_lt_mul_of_pos_left hz hR
+    rw [hsc, metricScalarAt_scaleMetric, ← mul_assoc, mul_inv_cancel₀ hR.ne', one_mul] at h1
+    exact hqs.trans_lt h1
+  obtain ⟨Wt, hWt⟩ := hwit v hst₀ hreg' (f j z) hqz
+  have key := hcore (scaleMetric R hR (H.stageMetric j.val v)) (h 0) (hf j) (hinj j) z
+    zero_lt_one hL hcpt (fun y hy u => by rw [← hs1]; exact hlower y hy u) (Wt.scaleMetric R hR)
+    (hWt.scaleMetric (c := R) (hc := hR)) (by rw [one_mul, ← hsc]; exact hsmall)
+  rw [← hs1] at key
+  exact key
+
+end ObservedHistory
+
+end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end
+end
 
 set_option autoImplicit false
 
