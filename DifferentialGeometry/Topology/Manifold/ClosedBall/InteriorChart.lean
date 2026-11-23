@@ -47,14 +47,10 @@ private local instance halfSmoothInj :
 private def cellInsertion (x : EuclideanSpace ℝ (Fin (m + 1))) : ClosedCell (m + 1) :=
   if hx : ‖x‖ ≤ 1 then ⟨x, hx⟩ else ⟨0, by simp⟩
 
-private theorem cellInsertion_val {x : EuclideanSpace ℝ (Fin (m + 1))} (hx : ‖x‖ < 1) :
-    (cellInsertion x).val = x := by
-  rw [cellInsertion, dite_eq_left hx.le]
-
 private theorem cellInsertion_eventually {x : EuclideanSpace ℝ (Fin (m + 1))} (hx : ‖x‖ < 1) :
     (Subtype.val : ClosedCell (m + 1) → EuclideanSpace ℝ (Fin (m + 1))) ∘ cellInsertion =ᶠ[𝓝 x] id := by
   filter_upwards [(isOpen_lt continuous_norm continuous_const).mem_nhds hx] with y hy
-  exact cellInsertion_val hy
+  exact by change (cellInsertion y).val = y; rw [cellInsertion, dite_eq_left hy.le]
 
 private theorem cellInsertion_contMDiffAt {x : EuclideanSpace ℝ (Fin (m + 1))} (hx : ‖x‖ < 1) :
     ContMDiffAt (𝓡 (m + 1)) (𝓡∂ (m + 1)) ∞ cellInsertion x := by
@@ -191,7 +187,7 @@ private theorem exists_partialDiffeomorph_of_closedCell_of_bijective_mfderiv (f 
     have hx' : ‖x‖ < 1 := mem_ball_zero_iff.mp hx
     have hy' : ‖y‖ < 1 := mem_ball_zero_iff.mp hy
     have h' := congrArg Subtype.val (hinj h)
-    simpa only [cellInsertion_val hx', cellInsertion_val hy'] using h'
+    simpa only [(show (cellInsertion x).val = x from by rw [cellInsertion, dite_eq_left hx'.le]), (show (cellInsertion y).val = y from by rw [cellInsertion, dite_eq_left hy'.le])] using h'
   have hne : Nonempty (EuclideanSpace ℝ (Fin (m + 1))) := ⟨0⟩
   obtain ⟨φ, hsource, -, hφ⟩ :=
     exists_partialDiffeomorph_of_injOn Metric.isOpen_ball hlocal hinjOn
@@ -199,7 +195,7 @@ private theorem exists_partialDiffeomorph_of_closedCell_of_bijective_mfderiv (f 
   rw [hφ]
   change f (cellInsertion x) = f ⟨x, hx.le⟩
   congr 1
-  exact Subtype.ext (cellInsertion_val hx)
+  exact Subtype.ext (by rw [cellInsertion, dite_eq_left hx.le])
 
 private theorem exists_collar_of_closedCell_of_bijective_mfderiv (f : ClosedCell (m + 1) → N)
     (hf : ContMDiff (𝓡∂ (m + 1)) (𝓡 (m + 1)) ∞ f) (hinj : Injective f)
