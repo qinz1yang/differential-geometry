@@ -4,8 +4,6 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import DifferentialGeometry.Geometry.Thurston.Models.ConeModel
 public import DifferentialGeometry.Geometry.Thurston.Transport
 public import DifferentialGeometry.Topology.ThreeManifold.ScrewQuotient
-public import Mathlib.RingTheory.SimpleRing.Principal
-import all DifferentialGeometry.Geometry.Thurston.Models.ConeModel
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -41,11 +39,7 @@ import all Mathlib.Data.FunLike.Equiv
 import all Mathlib.Geometry.Manifold.Algebra.LieGroup
 import all Mathlib.Geometry.Manifold.Instances.Quotient
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
-import all Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import all Mathlib.Order.Notation
-import all Mathlib.RingTheory.Finiteness.Prod
-import all Mathlib.RingTheory.SimpleRing.Basic
-import all Mathlib.RingTheory.SimpleRing.Principal
 import all Mathlib.Tactic.CancelDenoms.Core
 import all Mathlib.Tactic.Linarith.Lemmas
 import all Mathlib.Tactic.Linarith.Preprocessing
@@ -72,12 +66,10 @@ import all Mathlib.Topology.Order.OrderClosed
 @[expose] public section
 
 noncomputable section
-open DifferentialGeometry
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry
 
-attribute [local instance] finrank_real_complex_fact'
 
 namespace ScrewGroup
 
