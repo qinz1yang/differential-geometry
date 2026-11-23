@@ -279,10 +279,10 @@ theorem comp_of_local_inverse (φ : X → Y) (hφ : ContMDiff (𝓡∂ 2) (𝓡�
   let φA := R.trans A
   have hφA : φA ∈ IsManifold.maximalAtlas (𝓡∂ 2) ∞ X := by
     refine φA.mem_maximalAtlas_of_contMDiffOn ?_ ?_
-    · exact OpenPartialHomeomorph.contMDiffOn_trans (e := R) (e' := A) hφ.contMDiffOn
-        (contMDiffOn_of_mem_maximalAtlas hA)
-    · exact OpenPartialHomeomorph.contMDiffOn_trans_symm (e := R) (e' := A) hψ
-        (contMDiffOn_symm_of_mem_maximalAtlas hA)
+    · exact (contMDiffOn_of_mem_maximalAtlas hA).comp (hφ.contMDiffOn.mono Set.inter_subset_left)
+        (fun _ hy => hy.2)
+    · exact hψ.comp ((contMDiffOn_symm_of_mem_maximalAtlas hA).mono Set.inter_subset_left)
+        (fun _ hy => hy.2)
   refine IsImmersionAtOfComplement.mk_of_charts hg.equiv φA hg.codChart
     ⟨hxU, hg.mem_domChart_source⟩ hg.mem_codChart_source hφA hg.codChart_mem_maximalAtlas
     (fun y hy => hg.source_subset_preimage_source hy.2) ?_
@@ -324,10 +324,10 @@ theorem comp_local_diffeomorph (f : X → Y) (x : X)
   let Bc' := L.trans Bc
   have hB' : Bc' ∈ IsManifold.maximalAtlas I ∞ Z := by
     refine Bc'.mem_maximalAtlas_of_contMDiffOn ?_ ?_
-    · exact OpenPartialHomeomorph.contMDiffOn_trans (e := L) (e' := Bc) hψs
-        (contMDiffOn_of_mem_maximalAtlas hB)
-    · exact OpenPartialHomeomorph.contMDiffOn_trans_symm (e := L) (e' := Bc) hGs
-        (contMDiffOn_symm_of_mem_maximalAtlas hB)
+    · exact (contMDiffOn_of_mem_maximalAtlas hB).comp (hψs.mono Set.inter_subset_left)
+        (fun _ hy => hy.2)
+    · exact hGs.comp ((contMDiffOn_symm_of_mem_maximalAtlas hB).mono Set.inter_subset_left)
+        (fun _ hy => hy.2)
   let A := hf.domChart
   have hA := hf.domChart_mem_maximalAtlas
   have hfU : f ⁻¹' U ∈ 𝓝 x := hfc.preimage_mem_nhds (hU.mem_nhds hfxU)

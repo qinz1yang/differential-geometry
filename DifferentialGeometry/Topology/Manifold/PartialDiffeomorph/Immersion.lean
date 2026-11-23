@@ -103,10 +103,10 @@ theorem isImmersionAtOfComplement_of_localInverse (ι : X → Y)
   let φ := R.trans ψ
   have hφ : φ ∈ IsManifold.maximalAtlas (𝓡∂ 2) ∞ X := by
     refine φ.mem_maximalAtlas_of_contMDiffOn ?_ ?_
-    · exact OpenPartialHomeomorph.contMDiffOn_trans (e := R) (e' := ψ) hι.contMDiffOn
-        contMDiffOn_chart
-    · exact OpenPartialHomeomorph.contMDiffOn_trans_symm (e := R) (e' := ψ) hg
-        contMDiffOn_chart_symm
+    · exact contMDiffOn_chart.comp (hι.contMDiffOn.mono Set.inter_subset_left)
+        (fun _ hy => hy.2)
+    · exact hg.comp (contMDiffOn_chart_symm.mono Set.inter_subset_left)
+        (fun _ hy => hy.2)
   refine Manifold.IsImmersionAtOfComplement.mk_of_continuousAt hι.continuous.continuousAt
     (ContinuousLinearEquiv.prodUnique ℝ (EuclideanSpace ℝ (Fin 2)) PUnit.{1}) φ ψ
     ⟨hxU, mem_chart_source _ _⟩ (mem_chart_source _ _) hφ (IsManifold.chart_mem_maximalAtlas _) ?_
