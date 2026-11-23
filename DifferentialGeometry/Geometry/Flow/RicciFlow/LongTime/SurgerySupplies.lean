@@ -187,8 +187,8 @@ theorem largerBallScalarAt_of_le_one {P : OrientedThreeStage.{u}} {g : P.Metric}
 theorem largerBallScalar_of_large {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ}
     (hLB : LargerBallScalarLargeSupply F δ α) :
-    ∀ A, 0 < A → LargerBallScalarAt F δ α A := by
-  intro A _
+    ∀ A, LargerBallScalarAt F δ α A := by
+  intro A
   rcases le_or_gt A 1 with hA1 | hA1
   · exact largerBallScalarAt_of_le_one F δ α hA1
   · exact hLB A hA1

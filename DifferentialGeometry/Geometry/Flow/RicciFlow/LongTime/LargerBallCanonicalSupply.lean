@@ -143,7 +143,7 @@ theorem largerBallCanonicalLateAt_of_envelope {P : OrientedThreeStage.{u}} {g : 
 theorem largerBallScalarControl_of_supply {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {ε C1 C2 : ℝ}
     (h : largerBallCanonicalAndScalarSupply F δ α ε C1 C2) : ∀ A, 0 < A → LargerBallScalarAt F δ α A :=
-  largerBallScalar_of_large h.2
+  fun A _ => largerBallScalar_of_large h.2 A
 
 theorem largerBallScalarLarge_of_profile {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) :

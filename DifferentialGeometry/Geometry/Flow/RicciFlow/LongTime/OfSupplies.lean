@@ -63,7 +63,7 @@ def profileOfSupplies {P : OrientedThreeStage.{u}} {g : P.Metric}
   largerBallAccuracy_antitone_time := hacc.2.1
   largerBallAccuracy_antitone_radius := hacc.2.2.1
   diagonal_smallness := hacc.2.2.2
-  larger_ball_scalar_control := largerBallScalar_of_large hLB
+  larger_ball_scalar_control := fun A _ => largerBallScalar_of_large hLB A
   recent_cutoff_smallness := hrcs
 
 theorem exists_surgery_with_decaying_accuracy_of_data {P : OrientedThreeStage.{u}}
