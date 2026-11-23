@@ -8344,7 +8344,6 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.SoulShaving
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulStrictOutward
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulSubmanifold
 public import DifferentialGeometry.Geometry.Comparison.Soul.SpatialNeckAmbientTopology
-public import DifferentialGeometry.Geometry.Comparison.Soul.TubeDistance
 public import DifferentialGeometry.Geometry.Comparison.Soul.UniformCollarDirections
 public import DifferentialGeometry.Geometry.Comparison.SpatialNeckSeparation
 public import DifferentialGeometry.Geometry.Comparison.SphericalModelAngle
