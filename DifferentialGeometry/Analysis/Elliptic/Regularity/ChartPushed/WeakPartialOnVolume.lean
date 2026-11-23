@@ -61,18 +61,6 @@ private lemma extChartAtSymmExt_eq_on_target (α : M) {y : E}
     (fun _ : E => α) y = _
   rw [Set.piecewise_eq_of_mem _ _ _ hy]
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [I.Boundaryless]
-    [T2Space M] [CompactSpace M] in
-private lemma extChartAtSymmExt_measurable (α : M) :
-    Measurable (extChartAtSymmExt (I := I) (M := M) α) := by
-  classical
-  unfold extChartAtSymmExt
-  exact ContinuousOn.measurable_piecewise
-    (continuousOn_extChartAt_symm (I := I) α)
-    continuousOn_const
-    (DifferentialGeometry.Integral.Measure.measurableSet_extChartAt_target
-      (I := I) (M := M) α)
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [CompactSpace M] in
 private lemma exists_density_inf_pos_on_compact
