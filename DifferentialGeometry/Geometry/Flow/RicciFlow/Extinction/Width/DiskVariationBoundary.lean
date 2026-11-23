@@ -46,13 +46,6 @@ theorem CurveMap.curvatureVector_loop_eq_riemannianCurveCurvature
     CurveMap.curvatureVector (fun θ _ => γ θ) (fun _ => g) x t =
       riemannianCurveCurvature g (fun y => γ (y : Surgery.Topology.Circle)) x := rfl
 
-omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ Q] in
-private theorem diskMapPartial_smul (U : ℂ → Q) (z : ℂ) (w : ℂ) (a : ℝ) :
-    diskMapPartial (E := E) (M := Q) U z (a • w) =
-      a • diskMapPartial (E := E) (M := Q) U z w := by
-  rw [diskMapPartial, diskMapPartial]
-  exact map_smul (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z) a w
-
 omit [FiniteDimensional ℝ E] in
 theorem SmoothDisk.boundarySpeed_eq_diskMapConformalCoefficient
     (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := Q)) (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q)
@@ -81,9 +74,10 @@ theorem SmoothDisk.boundarySpeed_eq_diskMapConformalCoefficient
     have h1 : inner ℝ (Complex.I * (z : ℂ)) (Complex.I * (z : ℂ)) = 1 := by
       rw [real_inner_self_eq_norm_sq, norm_mul, Complex.norm_I, one_mul, hnorm, one_pow]
     rw [h1, mul_one]
-  have hsmul : diskMapPartial (M := Q) U z ((2 * Real.pi : ℝ) • (Complex.I * (z : ℂ))) =
-      (2 * Real.pi : ℝ) • diskMapPartial (M := Q) U z (Complex.I * (z : ℂ)) :=
-    diskMapPartial_smul (E := E) U z _ _
+  have hsmul : diskMapPartial (E := E) (M := Q) U z ((2 * Real.pi : ℝ) • (Complex.I * (z : ℂ))) =
+      (2 * Real.pi : ℝ) • diskMapPartial (E := E) (M := Q) U z (Complex.I * (z : ℂ)) := by
+    rw [diskMapPartial, diskMapPartial]
+    exact map_smul (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z) _ _
   rw [hpoint, hd ((2 * Real.pi : ℝ) • (Complex.I * (z : ℂ))), hsmul,
     SmoothRiemannianMetric.metric_inner_smul_self g (U z) (2 * Real.pi)
       (diskMapPartial (M := Q) U z (Complex.I * (z : ℂ))),
