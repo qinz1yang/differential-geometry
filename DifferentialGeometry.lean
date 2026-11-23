@@ -5278,6 +5278,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDi
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.FibreBounds.SectionComparison
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.FibreBounds.Tensor04EvalBound
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.InverseMetricDifferenceCoefficient
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.InverseMetricDifferenceCoefficientLipschitz
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.JetTower
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.KoszulCovariantDerivative
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.LoweredCoefficient
@@ -15888,7 +15889,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.ScalarDerivat
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.Compact
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.ConjugatingFlow.Properties
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.Existence
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.GaugeRecovery.EvalFormChainRule
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.CenteredTopOrderCommutator
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.CrossScaleCompatibility
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.FirstOrderCommutator

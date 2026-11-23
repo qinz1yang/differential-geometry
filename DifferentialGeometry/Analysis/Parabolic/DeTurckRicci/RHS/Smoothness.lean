@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Geometry.Manifold.ContMDiff.Basic
 public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.StrictParabolicity
+public import DifferentialGeometry.Geometry.Metric.Pullback.Evaluation.DiagonalChainRule
 import all DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.Defs
 
 @[expose] public section
@@ -247,5 +248,55 @@ theorem deTurckRicciRHS_isSmoothQuasilinear [I.Boundaryless]
     exact combine_smoothness_of_summands (I := I) g_bg g α i j
   · intro g
     exact deTurckRicciRHS_isStrictlyParabolic_at_self g g_bg
+
+omit [NeZero (Module.finrank ℝ E)] in
+omit [SigmaCompactSpace M] in
+theorem evalFormTwoVar_diag_hasDerivWithinAt_deTurckRicciRHS_chainRule
+    (g_DT : ℝ → SmoothRiemannianMetric I M) (g_bg : SmoothRiemannianMetric I M)
+    (T : ℝ) (Φ_fam : ℝ → (M ≃ₘ⟮I, I⟯ M))
+    (hDT_deriv : ∀ s ∈ Set.Ico (0 : ℝ) T, ∀ y : M, ∀ a b : TangentSpace I y,
+      HasDerivWithinAt (fun u : ℝ => (g_DT u).inner y a b)
+        (deTurckRicciRHS (I := I) g_bg (g_DT s) y a b) (Set.Ici 0) s)
+    (hΦ_orbit : ∀ x : M, ∀ s ∈ Set.Ioo (0 : ℝ) T,
+      HasMFDerivWithinAt 𝓘(ℝ, ℝ) I (fun u : ℝ => (Φ_fam u : M → M) x)
+        (Set.Ici (0 : ℝ)) s
+        ((1 : ℝ →L[ℝ] ℝ).smulRight
+          (-(deTurckVF (I := I) (g_DT s) g_bg ((Φ_fam s : M → M) x)))))
+    (hΦ : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞
+      (fun q : ℝ × M => (Φ_fam q.1 : M → M) q.2)
+      (Set.Ioo (0 : ℝ) T ×ˢ Set.univ))
+    (h_geom : ∀ t ∈ Set.Ioo (0 : ℝ) T, ∀ x : M, ∀ v w : TangentSpace I x,
+      HasDerivWithinAt
+        (fun s : ℝ => (g_DT t).inner ((Φ_fam s : M → M) x)
+          (mfderiv I I (Φ_fam s : M → M) x v) (mfderiv I I (Φ_fam s : M → M) x w))
+        (- lieDerivMetric (I := I) (g_DT t) (deTurckVF (I := I) (g_DT t) g_bg) (Φ_fam t x)
+            (mfderiv I I (Φ_fam t : M → M) x v)
+            (mfderiv I I (Φ_fam t : M → M) x w)) (Set.Ici 0) t)
+    (h_joint : ∀ t ∈ Set.Ioo (0 : ℝ) T, ∀ x : M, ∀ v w : TangentSpace I x,
+      ∃ Q' : (ℝ × ℝ) →L[ℝ] ℝ,
+        HasFDerivWithinAt (DifferentialGeometry.RicciFlow.Pullback.evalFormTwoVar (I := I) g_DT Φ_fam x v w) Q'
+          ((Set.Ici (0 : ℝ)) ×ˢ (Set.univ : Set ℝ)) (t, t)) :
+    ∀ t ∈ Set.Ioo (0 : ℝ) T, ∀ x : M, ∀ v w : TangentSpace I x,
+      HasDerivWithinAt
+        (fun s : ℝ => (g_DT s).inner ((Φ_fam s : M → M) x)
+          (mfderiv I I (Φ_fam s : M → M) x v) (mfderiv I I (Φ_fam s : M → M) x w))
+        ( ((-2) * ricciTensor (I := I) (g_DT t) (Φ_fam t x)
+              (mfderiv I I (Φ_fam t : M → M) x v) (mfderiv I I (Φ_fam t : M → M) x w)
+            + lieDerivMetric (I := I) (g_DT t) (deTurckVF (I := I) (g_DT t) g_bg) (Φ_fam t x)
+                (mfderiv I I (Φ_fam t : M → M) x v)
+                (mfderiv I I (Φ_fam t : M → M) x w))
+          + (- lieDerivMetric (I := I) (g_DT t) (deTurckVF (I := I) (g_DT t) g_bg) (Φ_fam t x)
+                (mfderiv I I (Φ_fam t : M → M) x v)
+                (mfderiv I I (Φ_fam t : M → M) x w)) )
+        (Set.Ici 0) t := by
+  intro t ht x v w
+  let _ := hΦ_orbit; let _ := hΦ
+  have h_push_moving := h_geom t ht x v w
+  obtain ⟨Q', hQ'⟩ := h_joint t ht x v w
+  have h_metric := hDT_deriv t ⟨ht.1.le, ht.2⟩ (Φ_fam t x)
+    (mfderiv I I (Φ_fam t : M → M) x v) (mfderiv I I (Φ_fam t : M → M) x w)
+  rw [deTurckRicciRHS_apply] at h_metric
+  exact DifferentialGeometry.RicciFlow.Pullback.deTurck_evalForm_chain_hasDerivWithinAt
+    (I := I) g_DT Φ_fam t ht.1.le x v w _ _ h_metric h_push_moving hQ'
 
 end DifferentialGeometry.Analysis.Parabolic
