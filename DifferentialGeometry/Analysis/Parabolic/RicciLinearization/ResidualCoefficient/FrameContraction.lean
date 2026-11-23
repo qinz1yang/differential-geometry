@@ -44,7 +44,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 def ccTensorRank4EvalAtUnitZeroSec (g : SmoothRiemannianMetric I M)
     (G : SmoothCcTensor g 0 4) : Π y : M, Tensor0SSpace 4 I y :=

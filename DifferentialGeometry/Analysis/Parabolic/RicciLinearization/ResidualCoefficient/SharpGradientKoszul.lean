@@ -39,7 +39,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 private lemma vec3_upd_zero {F : Type*} (a b c z : F) :
     Function.update ![a, b, c] 0 z = ![z, b, c] := by
