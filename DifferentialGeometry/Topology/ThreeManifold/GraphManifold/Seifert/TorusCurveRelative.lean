@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Analysis.Calculus.Crossing.IntegerLevel
 public import Mathlib.Topology.Order.IntermediateValue
 public import DifferentialGeometry.Topology.Order.IntermediateValue
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonLift
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonIsotopy
 public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 import all DifferentialGeometry.Topology.Planar.SquareArcIsotopy
 

@@ -1,7 +1,15 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonLift
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonMinimal
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusMappingClass
+public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+public import DifferentialGeometry.Topology.Planar.BigonJordan
+public import DifferentialGeometry.Topology.Planar.BigonPush
+public import DifferentialGeometry.Analysis.Convex.Segment
+public import DifferentialGeometry.Topology.ProperMap.Decay
+public import DifferentialGeometry.Analysis.Order.Intervals
+public import DifferentialGeometry.Topology.ProperMap.Exit
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Limit
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCurveCrossing
 public import DifferentialGeometry.Analysis.Calculus.PeriodicLevelArc
 public import DifferentialGeometry.Analysis.Combinatorics.FiniteSet
@@ -15,6 +23,624 @@ set_option autoImplicit false
 
 noncomputable section
 
+section
+open Set Filter Metric
+open DifferentialGeometry.Topology.Planar
+open scoped Manifold ContDiff Topology
+
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+def bigonInside (γ : ℝ → ℝ × ℝ) (t₁ t₂ : ℝ) : Set (ℝ × ℝ) :=
+  bigonPlaneEquiv ⁻¹' Schoenflies.inside (bigonPlaneEquiv '' bigonCurveSet γ t₁ t₂)
+
+theorem bigonRegion_eq_union {γ : ℝ → ℝ × ℝ} {t₁ t₂ : ℝ}
+    (hJ : Schoenflies.IsJordanCurve (bigonPlaneEquiv '' bigonCurveSet γ t₁ t₂)) :
+    bigonRegion γ t₁ t₂ = bigonInside γ t₁ t₂ ∪ bigonCurveSet γ t₁ t₂ := by
+  have hsep := Schoenflies.jordan_curve_theorem hJ
+  unfold bigonRegion bigonInside
+  rw [closure_eq_self_union_frontier, hsep.frontier_inside, preimage_union,
+    preimage_image_eq _ bigonPlaneEquiv.injective]
+
+theorem isOpen_bigonInside {γ : ℝ → ℝ × ℝ} {t₁ t₂ : ℝ}
+    (hJ : Schoenflies.IsJordanCurve (bigonPlaneEquiv '' bigonCurveSet γ t₁ t₂)) :
+    IsOpen (bigonInside γ t₁ t₂) :=
+  (Schoenflies.isOpen_inside hJ.isClosed).preimage bigonPlaneEquiv.continuous
+
+theorem disjoint_bigonInside_curveSet (γ : ℝ → ℝ × ℝ) (t₁ t₂ : ℝ) :
+    Disjoint (bigonInside γ t₁ t₂) (bigonCurveSet γ t₁ t₂) := by
+  rw [Set.disjoint_left]
+  intro x hx hxJ
+  exact hx.1 (mem_image_of_mem _ hxJ)
+
+theorem bigonInside_subset_region (γ : ℝ → ℝ × ℝ) (t₁ t₂ : ℝ) :
+    bigonInside γ t₁ t₂ ⊆ bigonRegion γ t₁ t₂ :=
+  fun _ hx => subset_closure hx
+
+theorem subset_bigonInside_of_connected {γ : ℝ → ℝ × ℝ} {t₁ t₂ : ℝ}
+    {Z : Set (ℝ × ℝ)} (hZ : IsPreconnected Z) (hZJ : Disjoint Z (bigonCurveSet γ t₁ t₂))
+    {x : ℝ × ℝ} (hx : x ∈ Z) (hxi : x ∈ bigonInside γ t₁ t₂) : Z ⊆ bigonInside γ t₁ t₂ := by
+  set L := bigonPlaneEquiv
+  set C := L '' bigonCurveSet γ t₁ t₂
+  have hLZ : IsPreconnected (L '' Z) := hZ.image _ L.continuous.continuousOn
+  have hLZC : L '' Z ⊆ Cᶜ := by
+    rintro _ ⟨z, hz, rfl⟩ ⟨w, hw, hwz⟩
+    exact Set.disjoint_left.mp hZJ hz (L.injective hwz ▸ hw)
+  have hsub := hLZ.subset_connectedComponentIn (mem_image_of_mem L hx) hLZC
+  intro z hz
+  exact Schoenflies.connectedComponentIn_subset_inside hxi (hsub (mem_image_of_mem L hz))
+
+structure IsUpperBigon (γ : ℝ → ℝ × ℝ) (c t₁ t₂ : ℝ) : Prop where
+  lt : t₁ < t₂
+  cont : ContinuousOn γ (Icc t₁ t₂)
+  left : (γ t₁).2 = c
+  right : (γ t₂).2 = c
+  above : ∀ t ∈ Ioo t₁ t₂, c < (γ t).2
+  injOn : InjOn γ (Icc t₁ t₂)
+
+namespace IsUpperBigon
+
+variable {γ : ℝ → ℝ × ℝ} {c t₁ t₂ : ℝ}
+
+theorem jordan (h : IsUpperBigon γ c t₁ t₂) :
+    Schoenflies.IsJordanCurve (bigonPlaneEquiv '' bigonCurveSet γ t₁ t₂) :=
+  isJordanCurve_bigonCurveSet h.lt h.cont h.left h.right h.above h.injOn
+
+theorem segment_eq (h : IsUpperBigon γ c t₁ t₂) :
+    segment ℝ (γ t₁) (γ t₂) = segment ℝ (γ t₁).1 (γ t₂).1 ×ˢ {c} := by
+  have e1 : γ t₁ = ((γ t₁).1, c) := Prod.ext rfl h.left
+  have e2 : γ t₂ = ((γ t₂).1, c) := Prod.ext rfl h.right
+  rw [← DifferentialGeometry.Analysis.segment_prod_const_snd, ← e1, ← e2]
+
+private theorem curveSet_snd_ge (h : IsUpperBigon γ c t₁ t₂) :
+    ∀ p ∈ bigonCurveSet γ t₁ t₂, c ≤ p.2 := by
+  rintro p (⟨t, ht, rfl⟩ | hp)
+  · rcases eq_or_lt_of_le ht.1 with h' | h'
+    · rw [← h', h.left]
+    · rcases eq_or_lt_of_le ht.2 with h'' | h''
+      · rw [h'', h.right]
+      · exact (h.above t ⟨h', h''⟩).le
+  · rw [h.segment_eq] at hp
+    exact hp.2.symm.le
+
+private theorem curveSet_snd_eq (h : IsUpperBigon γ c t₁ t₂) {p : ℝ × ℝ}
+    (hp : p ∈ bigonCurveSet γ t₁ t₂) (hc : p.2 = c) : p ∈ segment ℝ (γ t₁) (γ t₂) := by
+  rcases hp with ⟨t, ht, rfl⟩ | hp
+  · rcases eq_or_lt_of_le ht.1 with h' | h'
+    · rw [← h']; exact left_mem_segment ℝ _ _
+    · rcases eq_or_lt_of_le ht.2 with h'' | h''
+      · rw [h'']; exact right_mem_segment ℝ _ _
+      · exact absurd hc (h.above t ⟨h', h''⟩).ne'
+  · exact hp
+
+theorem region_snd_ge (h : IsUpperBigon γ c t₁ t₂) :
+    ∀ p ∈ bigonRegion γ t₁ t₂, c ≤ p.2 := by
+  intro p hp
+  by_contra hlt
+  push Not at hlt
+  refine not_mem_bigonRegion_of_connected h.jordan (Z := {q : ℝ × ℝ | q.2 < c})
+    ((convex_halfSpace_lt (f := Prod.snd) ⟨fun _ _ => rfl, fun _ _ => rfl⟩ c).isPreconnected)
+    ?_ ?_ hlt hp
+  · rw [Set.disjoint_left]
+    intro q hq hqJ
+    exact absurd (h.curveSet_snd_ge q hqJ) (not_le.mpr hq)
+  · refine DifferentialGeometry.Topology.norm_unbounded_of_snd fun y => ⟨(0, -(|c| + |y| + 1)), ?_, ?_⟩
+    · change -(|c| + |y| + 1) < c
+      have := neg_abs_le c
+      have := abs_nonneg y
+      linarith
+    · simp only
+      rw [abs_neg, abs_of_pos (by positivity)]
+      have := le_abs_self y
+      have := abs_nonneg c
+      linarith
+
+theorem region_snd_le (h : IsUpperBigon γ c t₁ t₂) {M : ℝ}
+    (hM : ∀ t ∈ Icc t₁ t₂, (γ t).2 ≤ M) : ∀ p ∈ bigonRegion γ t₁ t₂, p.2 ≤ M := by
+  have hcM : c ≤ M := h.left ▸ hM t₁ ⟨le_rfl, h.lt.le⟩
+  intro p hp
+  by_contra hlt
+  push Not at hlt
+  refine not_mem_bigonRegion_of_connected h.jordan (Z := {q : ℝ × ℝ | M < q.2})
+    ((convex_halfSpace_gt (f := Prod.snd) ⟨fun _ _ => rfl, fun _ _ => rfl⟩ M).isPreconnected)
+    ?_ ?_ hlt hp
+  · rw [Set.disjoint_left]
+    rintro q hq (⟨t, ht, rfl⟩ | hqJ)
+    · exact absurd (hM t ht) (not_le.mpr hq)
+    · rw [h.segment_eq] at hqJ
+      have : q.2 = c := hqJ.2
+      change M < q.2 at hq
+      linarith
+  · refine DifferentialGeometry.Topology.norm_unbounded_of_snd fun y => ⟨(0, |M| + |y| + 1), ?_, ?_⟩
+    · change M < |M| + |y| + 1
+      have := le_abs_self M
+      have := abs_nonneg y
+      linarith
+    · simp only
+      rw [abs_of_pos (by positivity)]
+      have := abs_nonneg M
+      have := le_abs_self y
+      linarith
+
+theorem region_line (h : IsUpperBigon γ c t₁ t₂) {p : ℝ × ℝ} (hp : p ∈ bigonRegion γ t₁ t₂)
+    (hc : p.2 = c) : p ∈ segment ℝ (γ t₁) (γ t₂) := by
+  set x₁ := (γ t₁).1
+  set x₂ := (γ t₂).1
+  rw [h.segment_eq, segment_eq_uIcc]
+  refine ⟨?_, hc⟩
+  have hlow : IsPreconnected {q : ℝ × ℝ | q.2 < c} :=
+    (convex_halfSpace_lt (f := Prod.snd) ⟨fun _ _ => rfl, fun _ _ => rfl⟩ c).isPreconnected
+  have hunb (R : Set ℝ) : ∀ y : ℝ, ∃ z ∈ {q : ℝ × ℝ | q.2 < c} ∪ R ×ˢ {c}, y ≤ |z.2| := by
+    intro y
+    refine ⟨(0, -(|c| + |y| + 1)), Or.inl ?_, ?_⟩
+    · change -(|c| + |y| + 1) < c
+      have := neg_abs_le c
+      have := abs_nonneg y
+      linarith
+    · simp only
+      rw [abs_neg, abs_of_pos (by positivity)]
+      have := le_abs_self y
+      have := abs_nonneg c
+      linarith
+  have hconn (R : Set ℝ) : IsPreconnected ({q : ℝ × ℝ | q.2 < c} ∪ R ×ˢ {c}) := by
+    refine hlow.subset_closure subset_union_left ?_
+    rintro q (hq | ⟨-, hq⟩)
+    · exact subset_closure hq
+    · have hq' : q.2 = c := hq
+      rw [Metric.mem_closure_iff]
+      intro ε hε
+      refine ⟨(q.1, c - ε / 2), ?_, ?_⟩
+      · change c - ε / 2 < c
+        linarith
+      · rw [Prod.dist_eq, dist_self, Real.dist_eq, hq']
+        rw [show c - (c - ε / 2) = ε / 2 by ring, abs_of_pos (half_pos hε)]
+        simp only [max_lt_iff]
+        exact ⟨hε, half_lt_self hε⟩
+  have hdisj (R : Set ℝ) (hR : Disjoint R (uIcc x₁ x₂)) :
+      Disjoint ({q : ℝ × ℝ | q.2 < c} ∪ R ×ˢ {c}) (bigonCurveSet γ t₁ t₂) := by
+    rw [Set.disjoint_left]
+    rintro q (hq | ⟨hq1, hq2⟩) hqJ
+    · exact absurd (h.curveSet_snd_ge q hqJ) (not_le.mpr hq)
+    · have hq2' : q.2 = c := hq2
+      have hs := h.curveSet_snd_eq hqJ hq2'
+      rw [h.segment_eq, segment_eq_uIcc] at hs
+      exact Set.disjoint_left.mp hR hq1 hs.1
+  by_contra hnot
+  rw [uIcc, mem_Icc, not_and_or, not_le, not_le] at hnot
+  rcases hnot with hlo | hhi
+  · refine not_mem_bigonRegion_of_connected h.jordan (hconn (Iio (min x₁ x₂)))
+      (hdisj _ ?_) (DifferentialGeometry.Topology.norm_unbounded_of_snd (hunb _)) (Or.inr ⟨hlo, hc⟩) hp
+    rw [Set.disjoint_left]
+    intro y hy hy'
+    rw [uIcc, mem_Icc] at hy'
+    exact absurd hy'.1 (not_le.mpr (mem_Iio.mp hy))
+  · refine not_mem_bigonRegion_of_connected h.jordan (hconn (Ioi (max x₁ x₂)))
+      (hdisj _ ?_) (DifferentialGeometry.Topology.norm_unbounded_of_snd (hunb _)) (Or.inr ⟨hhi, hc⟩) hp
+    rw [Set.disjoint_left]
+    intro y hy hy'
+    rw [uIcc, mem_Icc] at hy'
+    exact absurd hy'.2 (not_le.mpr (mem_Ioi.mp hy))
+
+theorem upper_halfBall (h : IsUpperBigon γ c t₁ t₂) {x : ℝ}
+    (hx₁ : min (γ t₁).1 (γ t₂).1 < x) (hx₂ : x < max (γ t₁).1 (γ t₂).1) :
+    ∃ r > 0, ∀ q : ℝ × ℝ, dist q (x, c) < r → c < q.2 → q ∈ bigonInside γ t₁ t₂ := by
+  set x₁ := (γ t₁).1
+  set x₂ := (γ t₂).1
+  set p : ℝ × ℝ := (x, c)
+  have harc : IsCompact (γ '' Icc t₁ t₂) := isCompact_Icc.image_of_continuousOn h.cont
+  have hparc : p ∉ γ '' Icc t₁ t₂ := by
+    rintro ⟨t, ht, hte⟩
+    have hs := h.curveSet_snd_eq (Or.inl ⟨t, ht, rfl⟩) (by rw [hte])
+    have hpJ : p ∈ segment ℝ (γ t₁) (γ t₂) := hte ▸ hs
+    rcases eq_or_lt_of_le ht.1 with h' | h'
+    · rw [← h'] at hte
+      have : x = x₁ := (congrArg Prod.fst hte).symm
+      rw [this] at hx₁ hx₂
+      rcases le_total x₁ x₂ with hle | hle
+      · rw [min_eq_left hle] at hx₁; exact lt_irrefl _ hx₁
+      · rw [max_eq_left hle] at hx₂; exact lt_irrefl _ hx₂
+    · rcases eq_or_lt_of_le ht.2 with h'' | h''
+      · rw [h''] at hte
+        have : x = x₂ := (congrArg Prod.fst hte).symm
+        rw [this] at hx₁ hx₂
+        rcases le_total x₁ x₂ with hle | hle
+        · rw [max_eq_right hle] at hx₂; exact lt_irrefl _ hx₂
+        · rw [min_eq_right hle] at hx₁; exact lt_irrefl _ hx₁
+      · have := h.above t ⟨h', h''⟩
+        rw [hte] at this
+        exact lt_irrefl _ this
+  obtain ⟨r₁, hr₁, hball₁⟩ := Metric.isOpen_iff.mp harc.isClosed.isOpen_compl p hparc
+  set r := min r₁ (min (x - min x₁ x₂) (max x₁ x₂ - x)) with hrdef
+  have hr : 0 < r := lt_min hr₁ (lt_min (by linarith) (by linarith))
+  have hrr₁ : r ≤ r₁ := min_le_left _ _
+  have hr₂ : r ≤ x - min x₁ x₂ := (min_le_right _ _).trans (min_le_left _ _)
+  have hr₃ : r ≤ max x₁ x₂ - x := (min_le_right _ _).trans (min_le_right _ _)
+  have hline : ∀ q ∈ ball p r, q.2 = c → q ∈ bigonCurveSet γ t₁ t₂ := by
+    intro q hq hqc
+    right
+    rw [h.segment_eq, segment_eq_uIcc]
+    refine ⟨?_, hqc⟩
+    rw [mem_ball, Prod.dist_eq, max_lt_iff, Real.dist_eq] at hq
+    rw [uIcc, mem_Icc, abs_lt] at *
+    constructor <;> linarith [hq.1.1, hq.1.2]
+  have hnoarc : ∀ q ∈ ball p r, q ∉ γ '' Icc t₁ t₂ := fun q hq hqa =>
+    hball₁ (ball_subset_ball hrr₁ hq) hqa
+  have hJ := h.jordan
+  have hsep := Schoenflies.jordan_curve_theorem hJ
+  have hpJ : bigonPlaneEquiv p ∈ bigonPlaneEquiv '' bigonCurveSet γ t₁ t₂ :=
+    mem_image_of_mem _ (hline p (mem_ball_self hr) rfl)
+  rw [← hsep.frontier_inside] at hpJ
+  have hnhds : bigonPlaneEquiv '' ball p r ∈ 𝓝 (bigonPlaneEquiv p) :=
+    (bigonPlaneEquiv.toHomeomorph.isOpenMap _ isOpen_ball).mem_nhds (mem_image_of_mem _
+      (mem_ball_self hr))
+  obtain ⟨_, ⟨q, hqB, rfl⟩, hqi⟩ :=
+    mem_closure_iff_nhds.mp (frontier_subset_closure hpJ) _ hnhds
+  have hqi' : q ∈ bigonInside γ t₁ t₂ := hqi
+  have hq2 : c < q.2 := by
+    rcases lt_trichotomy q.2 c with hlt | heq | hgt
+    · exact absurd (h.region_snd_ge q (bigonInside_subset_region _ _ _ hqi')) (not_le.mpr hlt)
+    · exact absurd (hline q hqB heq)
+        (Set.disjoint_left.mp (disjoint_bigonInside_curveSet γ t₁ t₂) hqi')
+    · exact hgt
+  have hBup : IsPreconnected (ball p r ∩ {z : ℝ × ℝ | c < z.2}) :=
+    ((convex_ball p r).inter (convex_halfSpace_gt (f := Prod.snd)
+      ⟨fun _ _ => rfl, fun _ _ => rfl⟩ c)).isPreconnected
+  have hBdisj : Disjoint (ball p r ∩ {z : ℝ × ℝ | c < z.2}) (bigonCurveSet γ t₁ t₂) := by
+    rw [Set.disjoint_left]
+    rintro z ⟨hzB, hzc⟩ (hza | hzs)
+    · exact hnoarc z hzB hza
+    · rw [h.segment_eq] at hzs
+      have : z.2 = c := hzs.2
+      change c < z.2 at hzc
+      linarith
+  have hsub := subset_bigonInside_of_connected hBup hBdisj ⟨hqB, hq2⟩ hqi'
+  exact ⟨r, hr, fun z hz hzc => hsub ⟨hz, hzc⟩⟩
+
+end IsUpperBigon
+
+end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end
+
+section
+open Set Filter
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open scoped Manifold ContDiff Topology
+
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+open AnnulusStraightening
+
+theorem exists_lift_of_torusMatrix_eq_one (φ : TDiff) (h : torusMatrix φ = 1) :
+    ∃ Φ : (ℝ × ℝ) ≃ₘ[ℝ] (ℝ × ℝ), (∀ p, φ (torusCover p) = torusCover (Φ p)) ∧
+      ∀ (p : ℝ × ℝ) (m n : ℤ), Φ (p.1 + m, p.2 + n) = ((Φ p).1 + m, (Φ p).2 + n) := by
+  obtain ⟨Φ, -, hlift, -, hdeck⟩ := exists_torusLiftDiffeomorph φ
+    (p₀ := 0) (q₀ := torusSection (φ (torusCover 0))) (torusCover_torusSection _).symm
+  refine ⟨Φ, hlift, fun p m n => ?_⟩
+  obtain ⟨h1, h2⟩ := hdeck p m n
+  simp only [h, Matrix.one_apply_eq, Matrix.one_apply_ne (show (1 : Fin 2) ≠ 0 by decide),
+    Matrix.one_apply_ne (show (0 : Fin 2) ≠ 1 by decide), one_mul, zero_mul, add_zero,
+    zero_add] at h1 h2
+  exact Prod.ext h1 h2
+
+theorem alphaCircle_cexp (t : ℝ) : alphaCircle (cexp t) = torusCover (t, 0) := by
+  rw [torusCover_eq]
+  exact Prod.ext rfl cexp_zero.symm
+
+theorem betaCircle_cexp (w : ℝ) : betaCircle (cexp w) = torusCover (0, w) := by
+  rw [torusCover_eq]
+  exact Prod.ext cexp_zero.symm rfl
+
+theorem deriv_lift_ne_zero {f : Circle → Circle} (hf : ContMDiff (𝓡 1) (𝓡 1) ∞ f) {g : ℝ → ℝ}
+    (hg : ContDiff ℝ ∞ g) (hfg : ∀ t, f (cexp t) = cexp (g t)) {t : ℝ}
+    (hd : mfderiv (𝓡 1) (𝓡 1) f (cexp t) ≠ 0) : deriv g t ≠ 0 := by
+  intro h0
+  apply hd
+  have hcomp : f ∘ cexp = cexp ∘ g := funext hfg
+  have hL : HasMFDerivAt 𝓘(ℝ, ℝ) (𝓡 1) (f ∘ cexp) t
+      ((mfderiv (𝓡 1) (𝓡 1) f (cexp t)).comp (mfderiv 𝓘(ℝ, ℝ) (𝓡 1) cexp t)) :=
+    (hf.mdifferentiableAt (by simp)).hasMFDerivAt.comp t
+      (contMDiff_cexp.mdifferentiableAt (by simp)).hasMFDerivAt
+  have hR : HasMFDerivAt 𝓘(ℝ, ℝ) (𝓡 1) (cexp ∘ g) t
+      ((mfderiv 𝓘(ℝ, ℝ) (𝓡 1) cexp (g t)).comp (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) g t)) :=
+    (contMDiff_cexp.mdifferentiableAt (by simp)).hasMFDerivAt.comp t
+      (hg.contMDiff.mdifferentiableAt (by simp)).hasMFDerivAt
+  have hL' := hL.congr_of_eventuallyEq (Filter.EventuallyEq.of_eq hcomp.symm)
+  have huniq := hasMFDerivAt_unique hL' hR
+  have h3 : mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) g t = 0 := by
+    rw [mfderiv_eq_fderiv, ← toSpanSingleton_deriv, h0]
+    simp
+  obtain ⟨e, he⟩ := (isLocalDiffeomorph_cexp t).isInvertible_mfderiv (by simp)
+  ext v
+  have hv := DFunLike.congr_fun huniq (e.symm v)
+  rw [h3] at hv
+  simp only [ContinuousLinearMap.comp_apply, zero_apply, map_zero] at hv
+  have hev : (e : TangentSpace 𝓘(ℝ, ℝ) t →L[ℝ] TangentSpace (𝓡 1) (cexp t)) (e.symm v) = v :=
+    e.apply_symm_apply v
+  rw [← he, hev] at hv
+  exact hv
+
+end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end
+
+section
+open Set Filter Metric
+open DifferentialGeometry.Topology.Planar
+open scoped Manifold ContDiff Topology
+
+namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
+
+private theorem bigonRegion_eq_closure (γ : ℝ → ℝ × ℝ) (t₁ t₂ : ℝ) :
+    bigonRegion γ t₁ t₂ = closure (bigonInside γ t₁ t₂) :=
+  bigonPlaneEquiv.toHomeomorph.preimage_closure _
+
+private theorem isClosed_bigonRegion (γ : ℝ → ℝ × ℝ) (t₁ t₂ : ℝ) : IsClosed (bigonRegion γ t₁ t₂) :=
+  isClosed_closure.preimage bigonPlaneEquiv.continuous
+
+namespace IsUpperBigon
+
+variable {γ : ℝ → ℝ × ℝ} {c t₁ t₂ : ℝ}
+
+theorem isCompact_region (h : IsUpperBigon γ c t₁ t₂) : IsCompact (bigonRegion γ t₁ t₂) := by
+  have hsep := Schoenflies.jordan_curve_theorem h.jordan
+  have hk : IsCompact (closure (Schoenflies.inside
+      (bigonPlaneEquiv '' bigonCurveSet γ t₁ t₂))) :=
+    hsep.isBounded_inside.isCompact_closure
+  exact bigonPlaneEquiv.toHomeomorph.isCompact_preimage.mpr hk
+
+private theorem mem_open_segment (h : IsUpperBigon γ c t₁ t₂) {p : ℝ × ℝ}
+    (hp : p ∈ bigonCurveSet γ t₁ t₂) (hpa : p ∉ γ '' Icc t₁ t₂) :
+    p.2 = c ∧ min (γ t₁).1 (γ t₂).1 < p.1 ∧ p.1 < max (γ t₁).1 (γ t₂).1 := by
+  rcases hp with hp | hp
+  · exact absurd hp hpa
+  · rw [h.segment_eq, segment_eq_uIcc] at hp
+    have hp2 : p.2 = c := hp.2
+    have h1 : p.1 ≠ (γ t₁).1 := fun he => hpa ⟨t₁, ⟨le_rfl, h.lt.le⟩,
+      Prod.ext he.symm (h.left.trans hp2.symm)⟩
+    have h2 : p.1 ≠ (γ t₂).1 := fun he => hpa ⟨t₂, ⟨h.lt.le, le_rfl⟩,
+      Prod.ext he.symm (h.right.trans hp2.symm)⟩
+    have hm := hp.1
+    rw [uIcc, mem_Icc] at hm
+    refine ⟨hp2, lt_of_le_of_ne hm.1 ?_, lt_of_le_of_ne hm.2 ?_⟩
+    · intro he
+      rcases min_choice (γ t₁).1 (γ t₂).1 with h' | h' <;> rw [h'] at he
+      · exact h1 he.symm
+      · exact h2 he.symm
+    · intro he
+      rcases max_choice (γ t₁).1 (γ t₂).1 with h' | h' <;> rw [h'] at he
+      · exact h1 he
+      · exact h2 he
+
+private theorem inside_snd (h : IsUpperBigon γ c t₁ t₂) {M : ℝ} (hM : ∀ t ∈ Icc t₁ t₂, (γ t).2 ≤ M)
+    {p : ℝ × ℝ} (hp : p ∈ bigonInside γ t₁ t₂) : c < p.2 ∧ p.2 ≤ M := by
+  have hpD := bigonInside_subset_region γ t₁ t₂ hp
+  refine ⟨lt_of_le_of_ne (h.region_snd_ge p hpD) fun he => ?_, h.region_snd_le hM p hpD⟩
+  exact Set.disjoint_left.mp (disjoint_bigonInside_curveSet γ t₁ t₂) hp
+    (Or.inr (h.region_line hpD he.symm))
+
+theorem family_mem_region {ι : Type*} {Γ : ι → ℝ → ℝ × ℝ} {i₀ : ι}
+    (h : IsUpperBigon (Γ i₀) c t₁ t₂) (hM : ∀ t ∈ Icc t₁ t₂, (Γ i₀ t).2 < c + 1)
+    (hl : ∀ᶠ u in 𝓝[<] t₁, (Γ i₀ u).2 < c) (hr : ∀ᶠ u in 𝓝[>] t₂, (Γ i₀ u).2 < c)
+    (hΓc : ∀ i, Continuous (Γ i))
+    (hinj : ∀ i j t u, Γ i t = Γ j u → i = j ∧ t = u)
+    (hunb : ∀ i t (R : ℝ), (∃ u, t ≤ u ∧ R < ‖Γ i u‖) ∧ ∃ u, u ≤ t ∧ R < ‖Γ i u‖)
+    (htr : ∀ i t, (Γ i t).2 = c → ∀ δ > 0, ∃ u ∈ Ioo (t - δ) (t + δ), c < (Γ i u).2)
+    (hmin : ∀ i a b, a < b → (Γ i a).2 = c → (Γ i b).2 = c →
+      (∀ u ∈ Ioo a b, c < (Γ i u).2 ∧ (Γ i u).2 < c + 1) →
+      Γ i '' Icc a b ⊆ bigonRegion (Γ i₀) t₁ t₂ →
+      |(Γ i₀ t₂).1 - (Γ i₀ t₁).1| ≤ |(Γ i b).1 - (Γ i a).1|)
+    {i : ι} {t : ℝ} (ht : Γ i t ∈ bigonRegion (Γ i₀) t₁ t₂) : i = i₀ ∧ t ∈ Icc t₁ t₂ := by
+  set γ := Γ i₀
+  set D := bigonRegion γ t₁ t₂
+  set I := bigonInside γ t₁ t₂
+  have hJ := h.jordan
+  have hDI : D = I ∪ bigonCurveSet γ t₁ t₂ := bigonRegion_eq_union hJ
+  have hIo : IsOpen I := isOpen_bigonInside hJ
+  have hDc : IsClosed D := isClosed_bigonRegion γ t₁ t₂
+  have hID : I ⊆ D := bigonInside_subset_region γ t₁ t₂
+  have hDb : Bornology.IsBounded D := h.isCompact_region.isBounded
+  have hdisj := disjoint_bigonInside_curveSet γ t₁ t₂
+  obtain ⟨tm, htm, hmax⟩ := isCompact_Icc.exists_isMaxOn (nonempty_Icc.mpr h.lt.le)
+    h.cont.snd
+  set M := (γ tm).2
+  have hMle : ∀ s ∈ Icc t₁ t₂, (γ s).2 ≤ M := fun s hs => hmax hs
+  have hMc : M < c + 1 := hM tm htm
+  have harc : ∀ j s, Γ j s ∈ γ '' Icc t₁ t₂ → j = i₀ ∧ s ∈ Icc t₁ t₂ := by
+    rintro j s ⟨s', hs', he⟩
+    obtain ⟨rfl, rfl⟩ := hinj _ _ _ _ he.symm
+    exact ⟨rfl, hs'⟩
+  by_contra hne
+  have hta : Γ i t ∉ γ '' Icc t₁ t₂ := fun ha => hne (harc i t ha)
+  obtain ⟨t₀, ht₀⟩ : ∃ t₀, Γ i t₀ ∈ I := by
+    rw [hDI] at ht
+    rcases ht with ht | ht
+    · exact ⟨t, ht⟩
+    · obtain ⟨hp2, hp1, hp1'⟩ := h.mem_open_segment ht hta
+      obtain ⟨r, hr0, hball⟩ := h.upper_halfBall hp1 hp1'
+      have hcont := (hΓc i).continuousAt (x := t)
+      obtain ⟨δ, hδ, hδr⟩ := Metric.continuousAt_iff.mp hcont r hr0
+      obtain ⟨u, hu, hcu⟩ := htr i t hp2 δ hδ
+      refine ⟨u, hball _ ?_ hcu⟩
+      have hd := hδr (show dist u t < δ by
+        rw [Real.dist_eq, abs_sub_lt_iff]
+        constructor <;> linarith [hu.1, hu.2])
+      have hpt : Γ i t = ((Γ i t).1, c) := Prod.ext rfl hp2
+      rwa [← hpt]
+  obtain ⟨tp, htp, htpD, htpI, hIp⟩ := DifferentialGeometry.Topology.exists_exit (hΓc i) hIo hDc hID hDb
+    (fun R => (hunb i t₀ R).1) ht₀
+  obtain ⟨tq, htq, htqD, htqI, hIq⟩ := DifferentialGeometry.Topology.exists_exit_left (hΓc i) hIo hDc hID hDb
+    (fun R => (hunb i t₀ R).2) ht₀
+  have hcurve : ∀ s, Γ i s ∈ D → Γ i s ∉ I → Γ i s ∈ bigonCurveSet γ t₁ t₂ := by
+    intro s hs hsI
+    rw [hDI] at hs
+    exact hs.resolve_left hsI
+  have hnotI : ∀ s ∈ Icc t₁ t₂, γ s ∉ I := fun s hs hI' =>
+    Set.disjoint_left.mp hdisj hI' (Or.inl ⟨s, hs, rfl⟩)
+  have htpa : Γ i tp ∉ γ '' Icc t₁ t₂ := by
+    intro ha
+    obtain ⟨rfl, hs⟩ := harc i tp ha
+    have ht₀a : t₀ < t₁ := by
+      by_contra hle
+      push Not at hle
+      exact hnotI t₀ ⟨hle, (htp.trans_le hs.2).le⟩ ht₀
+    have htp1 : tp = t₁ := by
+      by_contra hne'
+      have hlt : t₁ < tp := lt_of_le_of_ne hs.1 (Ne.symm hne')
+      exact hnotI t₁ ⟨le_rfl, h.lt.le⟩ (hIp t₁ ⟨ht₀a.le, hlt⟩)
+    subst htp1
+    obtain ⟨u, hu1, hu2⟩ := (hl.and (Ioo_mem_nhdsLT ht₀a)).exists
+    have := h.region_snd_ge _ (hID (hIp u ⟨hu2.1.le, hu2.2⟩))
+    linarith
+  have htqa : Γ i tq ∉ γ '' Icc t₁ t₂ := by
+    intro ha
+    obtain ⟨rfl, hs⟩ := harc i tq ha
+    have ht₀a : t₂ < t₀ := by
+      by_contra hle
+      push Not at hle
+      exact hnotI t₀ ⟨(hs.1.trans_lt htq).le, hle⟩ ht₀
+    have htq2 : tq = t₂ := by
+      by_contra hne'
+      have hlt : tq < t₂ := lt_of_le_of_ne hs.2 hne'
+      exact hnotI t₂ ⟨h.lt.le, le_rfl⟩ (hIq t₂ ⟨hlt, ht₀a.le⟩)
+    subst htq2
+    obtain ⟨u, hu1, hu2⟩ := (hr.and (Ioo_mem_nhdsGT ht₀a)).exists
+    have := h.region_snd_ge _ (hID (hIq u ⟨hu2.1, hu2.2.le⟩))
+    linarith
+  obtain ⟨hp2, hp1⟩ := h.mem_open_segment (hcurve tp htpD htpI) htpa
+  obtain ⟨hq2, hq1⟩ := h.mem_open_segment (hcurve tq htqD htqI) htqa
+  have hmid : ∀ u ∈ Ioo tq tp, Γ i u ∈ I := by
+    intro u hu
+    rcases le_total u t₀ with hu' | hu'
+    · exact hIq u ⟨hu.1, hu'⟩
+    · exact hIp u ⟨hu', hu.2⟩
+  have hle := hmin i tq tp (htq.trans htp) hq2 hp2
+    (fun u hu => by
+      obtain ⟨h1, h2⟩ := h.inside_snd hMle (hmid u hu)
+      exact ⟨h1, h2.trans_lt hMc⟩)
+    (by
+      rintro _ ⟨u, hu, rfl⟩
+      rcases eq_or_lt_of_le hu.1 with he | hlt
+      · rw [← he]; exact htqD
+      · rcases eq_or_lt_of_le hu.2 with he' | hlt'
+        · rw [he']; exact htpD
+        · exact hID (hmid u ⟨hlt, hlt'⟩))
+  exact absurd hle (not_le.mpr ((by
+      have hmin : max (γ t₁).1 (γ t₂).1 - |(γ t₂).1 - (γ t₁).1| =
+          min (γ t₁).1 (γ t₂).1 := by
+        rcases le_total (γ t₁).1 (γ t₂).1 with hle' | hle'
+        · rw [max_eq_right hle', min_eq_left hle', abs_of_nonneg (sub_nonneg.mpr hle')]
+          ring
+        · rw [max_eq_left hle', min_eq_right hle', abs_of_nonpos (sub_nonpos.mpr hle'), neg_sub]
+          ring
+      have h := DifferentialGeometry.CheegerGromovCompactness.abs_sub_lt_of_mem_Ioo
+        (t := (Γ i tq).1) (u := (Γ i tp).1)
+        (s := max (γ t₁).1 (γ t₂).1) (δ := |(γ t₂).1 - (γ t₁).1|)
+        (by rw [hmin]; exact hq1.1) hq1.2
+        (by rw [hmin]; exact hp1.1) hp1.2
+      simpa only [abs_sub_comm] using h)))
+
+theorem disjoint_region {γ' : ℝ → ℝ × ℝ} {t₁' t₂' : ℝ} (h : IsUpperBigon γ c t₁ t₂)
+    (h' : IsUpperBigon γ' c t₁' t₂')
+    (hA : Disjoint (γ '' Icc t₁ t₂) (bigonRegion γ' t₁' t₂'))
+    (hA' : Disjoint (γ' '' Icc t₁' t₂') (bigonRegion γ t₁ t₂)) :
+    Disjoint (bigonRegion γ t₁ t₂) (bigonRegion γ' t₁' t₂') := by
+  set D := bigonRegion γ t₁ t₂
+  set D' := bigonRegion γ' t₁' t₂'
+  set J := bigonCurveSet γ t₁ t₂
+  set J' := bigonCurveSet γ' t₁' t₂'
+  have hDI : D = bigonInside γ t₁ t₂ ∪ J := bigonRegion_eq_union h.jordan
+  have hDI' : D' = bigonInside γ' t₁' t₂' ∪ J' := bigonRegion_eq_union h'.jordan
+  have hJD : J ⊆ D := fun z hz => hDI ▸ Or.inr hz
+  have hJD' : J' ⊆ D' := fun z hz => hDI' ▸ Or.inr hz
+  have ha₁ : γ t₁ ∈ γ '' Icc t₁ t₂ := ⟨t₁, ⟨le_rfl, h.lt.le⟩, rfl⟩
+  have ha₂ : γ t₂ ∈ γ '' Icc t₁ t₂ := ⟨t₂, ⟨h.lt.le, le_rfl⟩, rfl⟩
+  have ha₁' : γ' t₁' ∈ γ' '' Icc t₁' t₂' := ⟨t₁', ⟨le_rfl, h'.lt.le⟩, rfl⟩
+  have ha₂' : γ' t₂' ∈ γ' '' Icc t₁' t₂' := ⟨t₂', ⟨h'.lt.le, le_rfl⟩, rfl⟩
+  have hseg : Disjoint (segment ℝ (γ t₁) (γ t₂)) (segment ℝ (γ' t₁') (γ' t₂')) := by
+    have hnot : ∀ (γa : ℝ → ℝ × ℝ) (a₁ a₂ : ℝ) (Da : Set (ℝ × ℝ)) (p : ℝ × ℝ),
+        p.2 = c → (γa a₁).2 = c → (γa a₂).2 = c → p ∉ Da →
+        segment ℝ (γa a₁) (γa a₂) ⊆ Da → p.1 ∉ uIcc (γa a₁).1 (γa a₂).1 := by
+      intro γa a₁ a₂ Da p hp h₁ h₂ hpD hsD hm
+      apply hpD (hsD _)
+      have e1 : γa a₁ = ((γa a₁).1, c) := Prod.ext rfl h₁
+      have e2 : γa a₂ = ((γa a₂).1, c) := Prod.ext rfl h₂
+      rw [e1, e2, DifferentialGeometry.Analysis.segment_prod_const_snd, segment_eq_uIcc]
+      exact ⟨hm, hp⟩
+    have hsD : segment ℝ (γ t₁) (γ t₂) ⊆ D := fun z hz => hJD (Or.inr hz)
+    have hsD' : segment ℝ (γ' t₁') (γ' t₂') ⊆ D' := fun z hz => hJD' (Or.inr hz)
+    have hu := DifferentialGeometry.Analysis.Order.disjoint_uIcc_of_not_mem
+      (hnot γ t₁ t₂ D (γ' t₁') h'.left h.left h.right
+        (Set.disjoint_left.mp hA' ha₁') hsD)
+      (hnot γ t₁ t₂ D (γ' t₂') h'.right h.left h.right
+        (Set.disjoint_left.mp hA' ha₂') hsD)
+      (hnot γ' t₁' t₂' D' (γ t₁) h.left h'.left h'.right
+        (Set.disjoint_left.mp hA ha₁) hsD')
+    rw [h.segment_eq, h'.segment_eq, segment_eq_uIcc, segment_eq_uIcc]
+    exact Set.disjoint_prod.mpr (Or.inl hu)
+  have hJJ' : Disjoint J J' := by
+    rw [Set.disjoint_left]
+    rintro z (hz | hz) (hz' | hz')
+    · exact Set.disjoint_left.mp hA hz (hJD' (Or.inl hz'))
+    · exact Set.disjoint_left.mp hA hz (hJD' (Or.inr hz'))
+    · exact Set.disjoint_left.mp hA' hz' (hJD (Or.inr hz))
+    · exact Set.disjoint_left.mp hseg hz hz'
+  have hconnJ : ∀ (γa : ℝ → ℝ × ℝ) (a₁ a₂ : ℝ),
+      Schoenflies.IsJordanCurve (bigonPlaneEquiv '' bigonCurveSet γa a₁ a₂) →
+      IsPreconnected (bigonCurveSet γa a₁ a₂) := by
+    intro γa a₁ a₂ hJa
+    have := hJa.isConnected.isPreconnected.image _
+      bigonPlaneEquiv.symm.continuous.continuousOn
+    rwa [image_image, show (fun x => bigonPlaneEquiv.symm (bigonPlaneEquiv x)) = id from
+      funext fun x => bigonPlaneEquiv.symm_apply_apply x, image_id] at this
+  have hconnI : ∀ (γa : ℝ → ℝ × ℝ) (a₁ a₂ : ℝ),
+      Schoenflies.IsJordanCurve (bigonPlaneEquiv '' bigonCurveSet γa a₁ a₂) →
+      IsPreconnected (bigonInside γa a₁ a₂) := by
+    intro γa a₁ a₂ hJa
+    have hsep := Schoenflies.jordan_curve_theorem hJa
+    have := hsep.isConnected_inside.isPreconnected.image _
+      bigonPlaneEquiv.symm.continuous.continuousOn
+    have he : bigonPlaneEquiv.symm '' Schoenflies.inside
+        (bigonPlaneEquiv '' bigonCurveSet γa a₁ a₂) = bigonInside γa a₁ a₂ := by
+      rw [ContinuousLinearEquiv.image_symm_eq_preimage]
+      rfl
+    rwa [he] at this
+  have hJ'D : Disjoint J' D := by
+    rw [hDI, Set.disjoint_union_right]
+    refine ⟨?_, hJJ'.symm⟩
+    rw [Set.disjoint_left]
+    intro z hzJ hzI
+    have hsub := subset_bigonInside_of_connected (hconnJ γ' t₁' t₂' h'.jordan) hJJ'.symm hzJ hzI
+    exact Set.disjoint_left.mp hA' ha₁'
+      (bigonInside_subset_region γ t₁ t₂ (hsub (Or.inl ha₁')))
+  have hJD'' : Disjoint J D' := by
+    rw [hDI', Set.disjoint_union_right]
+    refine ⟨?_, hJJ'⟩
+    rw [Set.disjoint_left]
+    intro z hzJ hzI
+    have hsub := subset_bigonInside_of_connected (hconnJ γ t₁ t₂ h.jordan) hJJ' hzJ hzI
+    exact Set.disjoint_left.mp hA ha₁
+      (bigonInside_subset_region γ' t₁' t₂' (hsub (Or.inl ha₁)))
+  rw [Set.disjoint_left]
+  intro z hz hz'
+  have hzI : z ∈ bigonInside γ t₁ t₂ := by
+    rw [hDI] at hz
+    exact hz.resolve_right fun hzJ => Set.disjoint_left.mp hJD'' hzJ hz'
+  have hzI' : z ∈ bigonInside γ' t₁' t₂' := by
+    rw [hDI'] at hz'
+    exact hz'.resolve_right fun hzJ => Set.disjoint_left.mp hJ'D hzJ hz
+  have hsub := subset_bigonInside_of_connected (hconnI γ' t₁' t₂' h'.jordan)
+    (Set.disjoint_of_subset_left (bigonInside_subset_region γ' t₁' t₂') hJD''.symm) hzI' hzI
+  have hcl : D' ⊆ D := by
+    change bigonRegion γ' t₁' t₂' ⊆ D
+    rw [bigonRegion_eq_closure γ' t₁' t₂']
+    exact closure_minimal (hsub.trans (bigonInside_subset_region γ t₁ t₂))
+      (isClosed_bigonRegion γ t₁ t₂)
+  exact Set.disjoint_left.mp hA' ha₁' (hcl (hJD' (Or.inl ha₁')))
+
+end IsUpperBigon
+
+end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end
+
+section
 open Set Filter Metric
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.Planar DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
@@ -1600,3 +2226,4 @@ theorem exists_isotopic_annulus_push (φ : TDiff) (h : torusMatrix φ = 1) (s : 
   exact ⟨ψ, h1, h2, h3, by omega⟩
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert
+end
