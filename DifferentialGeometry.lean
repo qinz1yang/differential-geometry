@@ -8638,7 +8638,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInwardGeod
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryJointJacobiFrame
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryMetricChart
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryMinimizerContact
-public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryNormalHessian
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOpenGeodesic
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalAliveIndexAdapter
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalChartFrame
