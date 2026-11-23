@@ -1029,7 +1029,7 @@ theorem zeroOrderCoefficient_jet_tower_background
   have hcast :
       ‖smoothCcToTensorHs (I := I) (M := M) g ((a + 2 : ℕ) : ℝ) T‖ =
         ‖smoothCcToTensorHs (I := I) (M := M) g ((a : ℝ) + 2) T‖ :=
-    smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g
+    norm_smoothCc_congr (I := I) (M := M) g
       (by push_cast; ring) T
   rw [hcast] at hsum
   have hsumB : ∑ l ∈ Finset.range (a + 2 + 1),

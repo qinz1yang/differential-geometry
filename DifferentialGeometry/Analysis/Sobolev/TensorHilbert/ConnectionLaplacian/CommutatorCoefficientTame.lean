@@ -682,7 +682,7 @@ theorem exists_coeffContraction_covGrad_secondCovGrad_affine_l2_le
   set Bsq : ℝ := (CbrA * R₀) ^ 2 with hBsq_def
   have hBsq_nn : 0 ≤ Bsq := sq_nonneg _
   have hballA : ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a + 2 : ℕ) : ℝ) T₀‖ ≤ R₀ := by
-    rw [smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀
+    rw [norm_smoothCc_congr (I := I) (M := M) g₀
       (show ((a + 2 : ℕ) : ℝ) = (a : ℝ) + 2 by push_cast; ring) T₀]
     exact hball
   have hjetball : ∀ m : ℕ, m ≤ a →
@@ -762,7 +762,7 @@ theorem exists_coeffContraction_covGrad_secondCovGrad_affine_l2_le
   have hdrop := smoothCcToTensorHs_rawConnLap_order_le (I := I) (M := M) g₀ 0 S
   have hdrop_congr : ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((0 + 2 : ℕ) : ℝ) S‖ =
       ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((2 : ℕ) : ℝ) S‖ :=
-    smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀ (by push_cast; ring) S
+    norm_smoothCc_congr (I := I) (M := M) g₀ (by push_cast; ring) S
   have hmono : ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((0 + 1 : ℕ) : ℝ) S‖ ≤
       ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((2 : ℕ) : ℝ) S‖ :=
     smoothCcToTensorHs_norm_mono (I := I) (M := M) g₀ (by push_cast; norm_num) S
@@ -1285,7 +1285,7 @@ theorem exists_coeffContraction_secondCovGrad_smallFibreCoeff_Hs_family_affine_l
     have hA2jet := hCj0 S
     have hdrop := smoothCcToTensorHs_rawConnLap_order_le (I := I) (M := M) g₀ 0 S
     have hdrop_congr : ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((0 + 2 : ℕ) : ℝ) S‖ = Q :=
-      smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀ (by push_cast; ring) S
+      norm_smoothCc_congr (I := I) (M := M) g₀ (by push_cast; ring) S
     have hmono01 : ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((0 + 1 : ℕ) : ℝ) S‖ ≤ Q :=
       smoothCcToTensorHs_norm_mono (I := I) (M := M) g₀ (by push_cast; norm_num) S
     have hΔ0_le : ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((0 : ℕ) : ℝ)
@@ -1321,7 +1321,7 @@ theorem exists_coeffContraction_secondCovGrad_smallFibreCoeff_Hs_family_affine_l
         (iteratedCovGrad (I := I) g₀ 0 2 2 S), hcov3]
     have hgrad := hCgrad hR₀ C₂ T₀ hball hjets S
     have hgrad_congr : ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((2 : ℕ) : ℝ) S‖ = Q :=
-      smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀ (by push_cast; ring) S
+      norm_smoothCc_congr (I := I) (M := M) g₀ (by push_cast; ring) S
     rw [hgrad_congr] at hgrad
     have hprinc := coeffContraction_slotExtend_l2_le_of_pointwise (I := I) (M := M) g₀ (2 + 2) 2 C₂
       hεC_nn hsup (iteratedCovGrad (I := I) g₀ 0 2 3 S)
@@ -1462,7 +1462,7 @@ theorem exists_coeffContraction_secondCovGrad_smallFibreCoeff_Hs_family_affine_l
       have hE := hCEcomm hR₀ i C₂ T₀ hball hjets S hSfam
       have hcast_goal : ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((i + 2 + 1 : ℕ) : ℝ) S‖ =
           ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((i + 3 : ℕ) : ℝ) S‖ :=
-        smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀ (by push_cast; ring) _
+        norm_smoothCc_congr (I := I) (M := M) g₀ (by push_cast; ring) _
       rw [hcast_goal]
       have hQ3_nn : 0 ≤ ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((i + 3 : ℕ) : ℝ) S‖ :=
         norm_nonneg _

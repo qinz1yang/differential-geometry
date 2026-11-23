@@ -108,7 +108,7 @@ theorem exists_uniform_galerkin_action_all_order_affine_bound
       ‖smoothCcToTensorHs (I := I) (M := M) g 2 T‖ =
           ‖smoothCcToTensorHs (I := I) (M := M) g
             (((1 : ℕ) : ℝ) + 1) T‖ :=
-        smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g (by norm_num) T
+        norm_smoothCc_congr (I := I) (M := M) g (by norm_num) T
       _ ≤ R := by
         simpa only [T] using symm_h2_of_state (I := I) (M := M) g
           (galerkinCoreRep (I := I) (M := M) g R F c)

@@ -87,7 +87,7 @@ theorem secondOrderAction_ladder_affine_uniform
     (lt_of_le_of_lt hδ_le (by norm_num)) hδ hδZ
   have hball : ‖smoothCcToTensorHs (I := I) (M := M) g (((3 : ℕ) : ℝ) + 2) T‖ ≤
       ‖smoothCcToTensorHs (I := I) (M := M) g (5 : ℝ) T‖ :=
-    le_of_eq (smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g
+    le_of_eq (norm_smoothCc_congr (I := I) (M := M) g
       (by push_cast; norm_num) T)
   have hc2pt : ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g 4 2 x (A.secondOrderCoefficient.toSection x) ≤

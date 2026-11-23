@@ -118,7 +118,7 @@ lemma tensorHs_norm_mul_le_ball_mul_tensorHs (g₀ : SmoothRiemannianMetric I M)
     intro k hk
     have h1 : f k ≤ f (a + 2) := hf_mono hk
     have h2 : f (a + 2) = ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) T₀‖ :=
-      smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀ (by push_cast; ring) T₀
+      norm_smoothCc_congr (I := I) (M := M) g₀ (by push_cast; ring) T₀
     rw [h2] at h1
     exact le_trans h1 hball
   rcases hu with huγ | hua

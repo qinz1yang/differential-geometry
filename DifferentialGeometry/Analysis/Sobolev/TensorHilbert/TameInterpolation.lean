@@ -53,13 +53,13 @@ theorem exists_operatorFieldApplication_tame_bound
   have h := hfam hR C₂ T hball hsup hjets m T ⟨0, rfl⟩
   have hshift : ‖smoothCcToTensorHs (I := I) (M := M) g ((m + 1 : ℕ) : ℝ) T‖ =
       ‖smoothCcToTensorHs (I := I) (M := M) g ((m : ℝ) + 1) T‖ :=
-    smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g
+    norm_smoothCc_congr (I := I) (M := M) g
       (by push_cast; ring) T
   rw [hshift] at h
   have hraw := smoothCcToTensorHs_rawConnLap_order_le (I := I) (M := M) g m T
   have hcongr : ‖smoothCcToTensorHs (I := I) (M := M) g (((m + 2 : ℕ) : ℝ)) T‖ =
       ‖smoothCcToTensorHs (I := I) (M := M) g ((m : ℝ) + 2) T‖ :=
-    smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g
+    norm_smoothCc_congr (I := I) (M := M) g
       (by push_cast; ring) T
   rw [hcongr] at hraw
   have hmul : eps * ‖smoothCcToTensorHs (I := I) (M := M) g (m : ℝ)

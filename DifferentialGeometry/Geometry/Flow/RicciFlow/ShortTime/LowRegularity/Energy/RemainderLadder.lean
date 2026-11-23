@@ -212,7 +212,7 @@ theorem secondOrderAction_ladder_quadratic_background_affine
   intro T hT hδg hδZ m
   have hball : ‖smoothCcToTensorHs (I := I) (M := M) g (((3 : ℕ) : ℝ) + 2) T‖ ≤
       ‖smoothCcToTensorHs (I := I) (M := M) g (5 : ℝ) T‖ := by
-    exact le_of_eq (smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g
+    exact le_of_eq (norm_smoothCc_congr (I := I) (M := M) g
       (by push_cast; norm_num) T)
   obtain ⟨A, hAdef, hc2pt, hc2jet⟩ :
       ∃ A : LowerScaleActionCoefficients g,
@@ -294,7 +294,7 @@ theorem secondOrderAction_ladder_quadratic_background
     htower T hT hδ0 hδ_le hδg hδZ
   have hball : ‖smoothCcToTensorHs (I := I) (M := M) g (((3 : ℕ) : ℝ) + 2) T‖ ≤ R := by
     refine le_trans (le_of_eq ?_) hR4
-    exact smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g
+    exact norm_smoothCc_congr (I := I) (M := M) g
       (by push_cast; norm_num) T
   exact hmain T A C₂ R hball hA hsup hjets m
 
@@ -446,7 +446,7 @@ private theorem coeffCap
     refine le_trans hsq_le ?_
     have hcast : ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a + 2 : ℕ) : ℝ) T₀‖ =
         ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) T₀‖ :=
-      smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀
+      norm_smoothCc_congr (I := I) (M := M) g₀
         (by push_cast; ring) T₀
     have hjets := hC2 T₀
     rw [hcast] at hjets
@@ -559,7 +559,7 @@ theorem firstOrderAction_ladder_background
     rw [Finset.sum_mul]
   have hcast : ‖smoothCcToTensorHs (I := I) (M := M) g ((m + 1 : ℕ) : ℝ) T‖ =
       ‖smoothCcToTensorHs (I := I) (M := M) g ((m : ℝ) + 1) T‖ :=
-    smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g
+    norm_smoothCc_congr (I := I) (M := M) g
       (by push_cast; ring) T
   rw [← hcast]
   refine le_trans (mul_le_mul_of_nonneg_left hsum (hChs_nn m)) (le_of_eq (by ring))
@@ -620,7 +620,7 @@ theorem firstOrderAction_ladder_quadratic_background
   intro δ hδ0 hδ_le T hT hδg hδZ R hR m
   refine hC R hδ0 hδ_le T hT hδg hδZ ?_ m
   refine le_trans (le_of_eq ?_) (le_trans hR (le_abs_self R))
-  exact smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g
+  exact norm_smoothCc_congr (I := I) (M := M) g
     (by push_cast; norm_num) T
 
 theorem firstOrderAction_ladder_quadratic

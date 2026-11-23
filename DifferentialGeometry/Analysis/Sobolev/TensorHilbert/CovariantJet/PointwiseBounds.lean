@@ -95,7 +95,7 @@ theorem exists_covariantDerivative_pointwise_bound_of_sobolev_ball (hDim : Modul
   have hsum := hC2 T
   have hcast : ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a + 2 : ℕ) : ℝ) T‖ =
       ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) T‖ :=
-    smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀ (by push_cast; ring) T
+    norm_smoothCc_congr (I := I) (M := M) g₀ (by push_cast; ring) T
   rw [hcast] at hsum
   have hsumB : ∑ l ∈ Finset.range (a + 2 + 1),
       ‖iteratedCovGrad (I := I) g₀ 0 2 l T‖ ≤ C2 * R₀ :=
