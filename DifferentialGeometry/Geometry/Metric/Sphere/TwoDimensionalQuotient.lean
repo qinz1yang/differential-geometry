@@ -141,14 +141,6 @@ private theorem RoundSphereQuotient.realProjectiveSpaceToQuotient_apply
         (realProjectiveSpaceQuotientMap x) = D.proj x :=
   rfl
 
-theorem RoundSphereQuotient.realProjectiveSpaceToQuotient_continuous
-    (D : RoundSphereQuotient E 2)
-    (hanti : ∀ x y : sphere (0 : E) 1,
-      D.proj x = D.proj y ↔ x = y ∨ x = -y) :
-    Continuous (D.realProjectiveSpaceToQuotient hanti) :=
-  D.proj_smooth.continuous.quotient_lift
-    (D.proj_respects_antipodal hanti)
-
 noncomputable def RoundSphereQuotient.realProjectiveSpaceHomeomorph
     (D : RoundSphereQuotient E 2)
     (hanti : ∀ x y : sphere (0 : E) 1,
@@ -174,7 +166,7 @@ noncomputable def RoundSphereQuotient.realProjectiveSpaceHomeomorph
         · exact Or.inr (congrArg Subtype.val hxy)
   exact Continuous.homeoOfEquivCompactToT2
     (f := Equiv.ofBijective F ⟨hinj, hsurj⟩)
-    (D.realProjectiveSpaceToQuotient_continuous hanti)
+    (D.proj_smooth.continuous.quotient_lift (D.proj_respects_antipodal hanti))
 
 theorem RoundSphereQuotient.realProjectiveSpaceHomeomorph_apply
     (D : RoundSphereQuotient E 2)
