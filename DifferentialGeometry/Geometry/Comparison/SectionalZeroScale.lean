@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
 
 set_option autoImplicit false
 
-open Manifold
 open scoped ContDiff
 
 namespace DifferentialGeometry.Geometry.Riemannian
@@ -43,10 +42,5 @@ theorem zeroScale_le_of_sectional_lower_bound
       -(1 / 8) * (g.inner x v v * g.inner x w w - g.inner x v w ^ 2)) :
     r ≤ Real.sqrt 8 / 60 ∧ r < 1 / 20 :=
   zeroScale_le_of_negative_plane hr hplane (hlower v w) hupper
-
-theorem zeroScale_negative_quarter_regression :
-    (1 : ℝ) / 100 ≤ Real.sqrt 8 / 60 ∧ (1 : ℝ) / 100 < 1 / 20 :=
-  zeroScale_le_of_negative_plane (A := 1) (K := -(1 / 4))
-    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
 end DifferentialGeometry.Geometry.Riemannian

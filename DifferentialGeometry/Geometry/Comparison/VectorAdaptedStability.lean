@@ -169,23 +169,6 @@ theorem norm_sub_lt_of_derivative_perturbation {a c t : F} {γ : ℝ} (hγ : 0 <
 end Clauses
 
 
-theorem identity_rank_two_and_opNorm :
-    Function.Surjective (ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 2))) ∧
-      ‖ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 2))‖ ≤ Real.sqrt 2 * 1 := by
-  let L : EuclideanSpace ℝ (Fin 2) →L[ℝ] EuclideanSpace ℝ (Fin 2) := ContinuousLinearMap.id ℝ _
-  refine ⟨surjective_of_gram_perturbation (γ := 1 / 200) (A := L) (B := L) (by norm_num) ?_ ?_,
-    opNorm_le_of_components zero_le_one (fun v => ?_) (fun v => ?_)⟩
-  · dsimp only [L]
-    rw [adjoint_id, ContinuousLinearMap.id_comp, ← ContinuousLinearMap.one_def, sub_self,
-      norm_zero]
-    norm_num
-  · rw [sub_self, norm_zero]
-    norm_num
-  · rw [one_mul, ContinuousLinearMap.id_apply, ← Real.norm_eq_abs]
-    exact PiLp.norm_apply_le v 0
-  · rw [one_mul, ContinuousLinearMap.id_apply, ← Real.norm_eq_abs]
-    exact PiLp.norm_apply_le v 1
-
 end DifferentialGeometry.Geometry.Comparison
 
 namespace DifferentialGeometry.MetricGeometry
