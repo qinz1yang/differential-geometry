@@ -445,7 +445,6 @@ public import DifferentialGeometry.Analysis.Calculus.IntervalChaining
 public import DifferentialGeometry.Analysis.Calculus.IntervalDecomposition
 public import DifferentialGeometry.Analysis.Calculus.IntervalIntegral
 public import DifferentialGeometry.Analysis.Calculus.IntervalIntegral.ParametricFTC
-public import DifferentialGeometry.Analysis.Calculus.IntervalIntegral.Primitive
 public import DifferentialGeometry.Analysis.Calculus.IntervalIntegralMonotonicity
 public import DifferentialGeometry.Analysis.Calculus.IntervalPartition
 public import DifferentialGeometry.Analysis.Calculus.InvSqrtBarrier
