@@ -59,20 +59,6 @@ end DifferentialGeometry.Topology.SphericalTubeSystem
 
 namespace DifferentialGeometry.Topology.SphericalTubeSystem
 universe u
-local notation "Interval" => Set.Icc (-2 : ℝ) 2
-variable {M : ClosedOrientedManifold.{u} 3} (T : SphericalTubeSystem M)
-
-theorem continuous_intervalVector (r : ℝ) :
-    Continuous (fun t : Interval =>
-      (⟨t, (DifferentialGeometry.Manifold.Interval.tangentCoordinateIcc t).symm r⟩ :
-        TangentBundle (𝓡∂ 1) Interval)) := by
-  exact (DifferentialGeometry.Manifold.Interval.contMDiff_tangentCoordinateIcc_symm.continuous.comp
-    (continuous_id.prodMk continuous_const))
-
-end DifferentialGeometry.Topology.SphericalTubeSystem
-
-namespace DifferentialGeometry.Topology.SphericalTubeSystem
-universe u
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : E3) 1
 local notation "Interval" => Set.Icc (-2 : ℝ) 2
@@ -88,7 +74,9 @@ theorem continuous_productVector (z : S2) (v : TangentSpace (𝓡 2) z) (r : ℝ
       ((⟨z, v⟩ : TangentBundle (𝓡 2) S2),
         (⟨t, (DifferentialGeometry.Manifold.Interval.tangentCoordinateIcc t).symm r⟩ :
           TangentBundle (𝓡∂ 1) Interval))) :=
-    continuous_const.prodMk (continuous_intervalVector r)
+    continuous_const.prodMk
+      (DifferentialGeometry.Manifold.Interval.contMDiff_tangentCoordinateIcc_symm.continuous.comp
+        (continuous_id.prodMk continuous_const))
   have he := (contMDiff_equivTangentBundleProd_symm
     (I := 𝓡 2) (I' := 𝓡∂ 1) (M := S2) (M' := Interval) (n := (0 : WithTop ℕ∞))).continuous
   have hc := he.comp hpair
