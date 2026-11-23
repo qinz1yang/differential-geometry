@@ -31,12 +31,6 @@ private theorem bddAbove_correspondence_distances (r : X → Y → Prop) :
   apply abs_le.mpr
   constructor <;> linarith [dist_nonneg (x := x) (y := x'), dist_nonneg (x := y) (y := y')]
 
-omit [Nonempty X] [Nonempty Y] in
-theorem dist_error_le_correspondenceDistortion (r : X → Y → Prop)
-    {x x' : X} {y y' : Y} (hxy : r x y) (hx'y' : r x' y') :
-    |dist x x' - dist y y'| ≤ correspondenceDistortion r :=
-  le_csSup (bddAbove_correspondence_distances r) ⟨x, y, x', y', hxy, hx'y', rfl⟩
-
 omit [CompactSpace X] [CompactSpace Y] [Nonempty Y] in
 theorem correspondenceDistortion_le (r : X → Y → Prop)
     (hleft : ∀ x, ∃ y, r x y) {D : ℝ}
@@ -147,7 +141,9 @@ theorem exists_correspondence_distortion_eq_twice_ghDist :
     (X := X) (Y := Y)
   have hu := correspondenceDistortion_le r hl hd
   have hlower := ghDist_le_half_of_correspondence r hl hr
-    (fun _ _ _ _ hxy hx'y' => dist_error_le_correspondenceDistortion r hxy hx'y')
+    (fun x y x' y' hxy hx'y' =>
+      show |dist x x' - dist y y'| ≤ correspondenceDistortion r from
+        le_csSup (bddAbove_correspondence_distances r) ⟨x, y, x', y', hxy, hx'y', rfl⟩)
   exact ⟨r, hl, hr, by linarith⟩
 
 theorem ghDist_eq_half_sInf_correspondenceDistortion :
@@ -160,7 +156,9 @@ theorem ghDist_eq_half_sInf_correspondenceDistortion :
   have hlow : ∀ d ∈ S, 2 * ghDist X Y ≤ d := by
     rintro d ⟨r, hl, hr, hD⟩
     have h := ghDist_le_half_of_correspondence r hl hr
-      (fun _ _ _ _ hxy hx'y' => dist_error_le_correspondenceDistortion r hxy hx'y')
+      (fun x y x' y' hxy hx'y' =>
+        show |dist x x' - dist y y'| ≤ correspondenceDistortion r from
+          le_csSup (bddAbove_correspondence_distances r) ⟨x, y, x', y', hxy, hx'y', rfl⟩)
     rw [hD] at h
     linarith
   have heq : sInf S = 2 * ghDist X Y :=
