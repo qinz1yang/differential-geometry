@@ -60,13 +60,9 @@ noncomputable section
 open Filter Manifold MeasureTheory Set
 open scoped ContDiff Manifold Matrix
 
-private def euclideanDimensionCast {n k : ℕ} (h : n = k) :
-    EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin k) :=
-  LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (finCongr h)
-
 private theorem euclideanDimensionCast_eq_cast {n k : ℕ} (h : n = k)
     (x : EuclideanSpace ℝ (Fin n)) :
-    euclideanDimensionCast h x =
+    (LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (finCongr h)) x =
       cast (congrArg (fun r => EuclideanSpace ℝ (Fin r)) h) x := by
   subst k
   ext i
@@ -84,7 +80,8 @@ local notation "Z" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 omit [FiniteDimensional ℝ E] in
 private def closedCellEuclideanCast (hdim : Module.finrank ℝ E = m + 1) :
     W ≃ₗᵢ[ℝ] Z :=
-  euclideanDimensionCast (by simpa only [finrank_euclideanSpace_fin] using hdim.symm)
+  (LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ
+    (finCongr (by simpa only [finrank_euclideanSpace_fin] using hdim.symm)))
 
 private def closedCellCoordinateToModel (hdim : Module.finrank ℝ E = m + 1) :
     W ≃L[ℝ] E :=
@@ -126,7 +123,7 @@ private theorem pullback_metric_weak_equation_dimension_cast
           fderiv ℝ (fun y => u (q.1, y)) q.2 (EuclideanSpace.single i 1)) *
           fderiv ℝ φ q (0, EuclideanSpace.single j 1)
             ∂(volume.restrict (Set.Icc a b)).prod (volume.restrict Ω)) →
-    let e := euclideanDimensionCast h
+    let e := (LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (finCongr h))
     let Ψ' : EuclideanSpace ℝ (Fin n) → M := fun y => Ψ (e y)
     let Q' : ℝ × EuclideanSpace ℝ (Fin n) → Matrix (Fin n) (Fin n) ℝ :=
       fun q => Matrix.of (fun i j => Geometry.pullbackMetricCoefficients (g q.1) Ψ' q.2
@@ -142,7 +139,8 @@ private theorem pullback_metric_weak_equation_dimension_cast
             ∂(volume.restrict (Set.Icc a b)).prod (volume.restrict (e ⁻¹' Ω)) := by
   intro Q hweak e Ψ' Q'
   subst k
-  have he : ⇑(euclideanDimensionCast (rfl : n = n)) = id := by
+  have he :
+      ⇑(LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (finCongr (rfl : n = n))) = id := by
     funext x
     exact euclideanDimensionCast_eq_cast rfl x
   simpa only [Q, e, Ψ', Q', he, id_eq, Prod.mk.eta, Set.preimage_id_eq] using hweak
@@ -298,10 +296,13 @@ private theorem locallyLipschitzOn_prod_dimension_cast
     {n k : ℕ} (h : n = k) (Ω : Set (EuclideanSpace ℝ (Fin k)))
     (u : ℝ × EuclideanSpace ℝ (Fin k) → ℝ) (a b : ℝ)
     (hu : LocallyLipschitzOn (Icc a b ×ˢ Ω) u) :
-    LocallyLipschitzOn (Icc a b ×ˢ ((euclideanDimensionCast h) ⁻¹' Ω))
-      (fun q => u (q.1, euclideanDimensionCast h q.2)) := by
+    LocallyLipschitzOn
+      (Icc a b ×ˢ ((LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (finCongr h)) ⁻¹' Ω))
+      (fun q => u (q.1,
+        (LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (finCongr h)) q.2)) := by
   subst k
-  have he : ⇑(euclideanDimensionCast (rfl : n = n)) = id := by
+  have he :
+      ⇑(LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (finCongr (rfl : n = n))) = id := by
     funext x
     exact euclideanDimensionCast_eq_cast rfl x
   simpa only [he, id_eq, Prod.mk.eta, preimage_id_eq] using hu
