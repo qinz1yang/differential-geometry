@@ -2132,7 +2132,6 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.UniformQuadraticFo
 public import DifferentialGeometry.Analysis.InnerProductSpace.UnitRankComparison
 public import DifferentialGeometry.Analysis.InnerProductSpace.Variation
 public import DifferentialGeometry.Analysis.InnerProductSpace.WeakCompactness
-public import DifferentialGeometry.Analysis.InnerProductSpace.WedgeGramPositivity
 public import DifferentialGeometry.Analysis.InnerProductSpace.WeightedL2
 public import DifferentialGeometry.Analysis.Integration.BallBoundary
 public import DifferentialGeometry.Analysis.Integration.Bochner.Contraction
