@@ -67,26 +67,13 @@ def gluedInner (U V : TopologicalSpace.Opens M)
     else gV.inner ⟨x, x.property.resolve_left hxU⟩
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-private theorem gluedInner_of_left (U V : TopologicalSpace.Opens M)
-    (gU : SmoothRiemannianMetric I U) (gV : SmoothRiemannianMetric I V)
-    (x : ↥(U ⊔ V)) (hx : (x : M) ∈ U) :
-    gluedInner U V gU gV x = gU.inner ⟨x, hx⟩ := by
-  classical
-  exact dite_eq_left hx
-
-omit [FiniteDimensional ℝ E] [T2Space M] in
-private theorem gluedInner_of_not_left (U V : TopologicalSpace.Opens M)
-    (gU : SmoothRiemannianMetric I U) (gV : SmoothRiemannianMetric I V)
-    (x : ↥(U ⊔ V)) (hx : (x : M) ∉ U) :
-    gluedInner U V gU gV x = gV.inner ⟨x, x.property.resolve_left hx⟩ := by
-  classical
-  exact dite_eq_right hx
-
-omit [FiniteDimensional ℝ E] [T2Space M] in
 private theorem gluedInner_left (U V : TopologicalSpace.Opens M)
     (gU : SmoothRiemannianMetric I U) (gV : SmoothRiemannianMetric I V)
     (x : U) : gluedInner U V gU gV (TopologicalSpace.Opens.inclusion le_sup_left x) = gU.inner x :=
-  gluedInner_of_left U V gU gV _ x.property
+  by
+  classical
+  unfold gluedInner
+  exact dite_eq_left x.property
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
 private theorem gluedInner_right (U V : TopologicalSpace.Opens M)
@@ -96,10 +83,16 @@ private theorem gluedInner_right (U V : TopologicalSpace.Opens M)
     (x : V) : gluedInner U V gU gV (TopologicalSpace.Opens.inclusion le_sup_right x) = gV.inner x := by
   classical
   by_cases hxU : (x : M) ∈ U
-  · refine (gluedInner_of_left U V gU gV _ hxU).trans ?_
+  · refine (show gluedInner U V gU gV _ = gU.inner ⟨_, hxU⟩ from by
+      classical
+      unfold gluedInner
+      exact dite_eq_left hxU).trans ?_
     ext v w
     exact heq x hxU x.property v w
-  · exact gluedInner_of_not_left U V gU gV _ hxU
+  · exact (show gluedInner U V gU gV _ = gV.inner _ from by
+      classical
+      unfold gluedInner
+      exact dite_eq_right hxU)
 
 theorem gluedInner_contMDiff (U V : TopologicalSpace.Opens M)
     (gU : SmoothRiemannianMetric I U) (gV : SmoothRiemannianMetric I V)
@@ -157,23 +150,47 @@ def glueMetric (U V : TopologicalSpace.Opens M)
   symm x v w := by
     classical
     by_cases hx : (x : M) ∈ U
-    · rw [gluedInner_of_left U V gU gV x hx]
+    · have hgl : gluedInner U V gU gV x = gU.inner ⟨x, hx⟩ := by
+        classical
+        unfold gluedInner
+        exact dite_eq_left hx
+      rw [hgl]
       exact gU.symm ⟨x, hx⟩ v w
-    · rw [gluedInner_of_not_left U V gU gV x hx]
+    · have hgl : gluedInner U V gU gV x = gV.inner ⟨x, x.property.resolve_left hx⟩ := by
+        classical
+        unfold gluedInner
+        exact dite_eq_right hx
+      rw [hgl]
       exact gV.symm ⟨x, x.property.resolve_left hx⟩ v w
   pos x v hv := by
     classical
     by_cases hx : (x : M) ∈ U
-    · rw [gluedInner_of_left U V gU gV x hx]
+    · have hgl : gluedInner U V gU gV x = gU.inner ⟨x, hx⟩ := by
+        classical
+        unfold gluedInner
+        exact dite_eq_left hx
+      rw [hgl]
       exact gU.pos ⟨x, hx⟩ v hv
-    · rw [gluedInner_of_not_left U V gU gV x hx]
+    · have hgl : gluedInner U V gU gV x = gV.inner ⟨x, x.property.resolve_left hx⟩ := by
+        classical
+        unfold gluedInner
+        exact dite_eq_right hx
+      rw [hgl]
       exact gV.pos ⟨x, x.property.resolve_left hx⟩ v hv
   isVonNBounded x := by
     classical
     by_cases hx : (x : M) ∈ U
-    · rw [gluedInner_of_left U V gU gV x hx]
+    · have hgl : gluedInner U V gU gV x = gU.inner ⟨x, hx⟩ := by
+        classical
+        unfold gluedInner
+        exact dite_eq_left hx
+      rw [hgl]
       exact gU.isVonNBounded ⟨x, hx⟩
-    · rw [gluedInner_of_not_left U V gU gV x hx]
+    · have hgl : gluedInner U V gU gV x = gV.inner ⟨x, x.property.resolve_left hx⟩ := by
+        classical
+        unfold gluedInner
+        exact dite_eq_right hx
+      rw [hgl]
       exact gV.isVonNBounded ⟨x, x.property.resolve_left hx⟩
   contMDiff := gluedInner_contMDiff U V gU gV heq
 
