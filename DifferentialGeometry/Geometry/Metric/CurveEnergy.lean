@@ -74,17 +74,14 @@ theorem riemannianEDistOf_toReal_sq_le_curveEnergy
     _ = (b - a) * curveEnergy (I := I) g γ a b := by
       rw [mul_pow, Real.sq_sqrt hlen, Real.sq_sqrt henergy]
 
-theorem arcLength_nonneg (g : SmoothRiemannianMetric I M) {γ : ℝ → M} {a b : ℝ}
-    (hab : a ≤ b) : 0 ≤ Variation.arcLength (I := I) g γ a b :=
-  intervalIntegral.integral_nonneg hab (fun _ _ => Real.sqrt_nonneg _)
-
 theorem arcLength_sq_le_curveEnergy (g : SmoothRiemannianMetric I M)
     {γ : ℝ → M} {a b : ℝ} (hab : a ≤ b)
     (hE : IntegrableOn (fun t => g.inner (γ t)
       (mfderiv 𝓘(ℝ, ℝ) I γ t 1) (mfderiv 𝓘(ℝ, ℝ) I γ t 1)) (Icc a b)) :
     Variation.arcLength (I := I) g γ a b ^ 2 ≤ (b - a) * curveEnergy (I := I) g γ a b := by
   have h := arcLength_le_energy g hab hE
-  have hs := (sq_le_sq₀ (arcLength_nonneg g hab)
+  have hs := (sq_le_sq₀ (show 0 ≤ Variation.arcLength (I := I) g γ a b from
+      intervalIntegral.integral_nonneg hab (fun _ _ => Real.sqrt_nonneg _))
     (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))).mpr h
   simpa only [mul_pow, Real.sq_sqrt (sub_nonneg.mpr hab),
     Real.sq_sqrt (curveEnergy_nonneg g hab)] using hs
@@ -101,7 +98,9 @@ theorem riemannianEDistOf_toReal_le_arcLength (g : SmoothRiemannianMetric I M)
       (mfderiv 𝓘(ℝ, ℝ) I γ t 1))
   have hfinite := ne_top_of_le_ne_top ENNReal.ofReal_ne_top hbound
   have hreal := (ENNReal.toReal_le_toReal hfinite ENNReal.ofReal_ne_top).mpr hbound
-  simpa only [riemannianEDistOf, ENNReal.toReal_ofReal (arcLength_nonneg g hab)] using hreal
+  simpa only [riemannianEDistOf, ENNReal.toReal_ofReal
+    (show 0 ≤ Variation.arcLength (I := I) g γ a b from
+      intervalIntegral.integral_nonneg hab (fun _ _ => Real.sqrt_nonneg _))] using hreal
 
 end Riemannian
 end Geometry

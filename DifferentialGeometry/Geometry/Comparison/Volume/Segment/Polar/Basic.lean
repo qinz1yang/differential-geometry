@@ -369,7 +369,8 @@ theorem segmentDom_not_conj
         rwa [hseg'] at hd2
       have hle : ℓ ≤ arcLength (I := I) g η 0 ℓ := by
         exact (ENNReal.ofReal_le_ofReal_iff
-          (arcLength_nonneg (I := I) g hℓ_pos.le)).mp hof
+          (show 0 ≤ Variation.arcLength (I := I) g η 0 ℓ from
+            intervalIntegral.integral_nonneg hℓ_pos.le (fun _ _ => Real.sqrt_nonneg _))).mp hof
       rw [hγ_len]
       exact hle
     have hc : t * ℓ ∈ Set.Ioo (0 : ℝ) ℓ := by

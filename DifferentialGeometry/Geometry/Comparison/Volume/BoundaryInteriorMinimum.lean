@@ -52,7 +52,8 @@ theorem boundaryInterior_curve_minimizing (g : SmoothRiemannianMetric I M) :
   have hbound := (boundaryInterior_curve_length g η a b hab hη).2
   rw [hηa, hηb, hdist] at hbound
   have hreal := (ENNReal.ofReal_le_ofReal_iff
-    (DifferentialGeometry.Geometry.Riemannian.arcLength_nonneg k hab)).mp hbound
+    (show 0 ≤ Variation.arcLength k η a b from
+      intervalIntegral.integral_nonneg hab (fun _ _ => Real.sqrt_nonneg _))).mp hbound
   exact hlength.le.trans hreal
 
 end DifferentialGeometry.Geometry.Riemannian.VolumeComparison

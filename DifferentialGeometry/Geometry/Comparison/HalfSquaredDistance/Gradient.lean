@@ -134,7 +134,8 @@ theorem dist_le_arcLength
         ENNReal.toReal_mono ENNReal.ofReal_ne_top
           (Geodesic.riemannianEDist_le_arcLength (I := I) g hab hγ hEnorm)
     _ = arcLength (I := I) g γ a b :=
-        ENNReal.toReal_ofReal (arcLength_nonneg (I := I) g hab)
+        ENNReal.toReal_ofReal (show 0 ≤ Variation.arcLength (I := I) g γ a b from
+          intervalIntegral.integral_nonneg hab (fun _ _ => Real.sqrt_nonneg _))
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

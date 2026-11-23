@@ -127,8 +127,11 @@ theorem arcLength_localPullMetric_eq
       Manifold.pathELength I γ a b at hpath
   rw [hpull, htgt] at hpath
   apply (ENNReal.ofReal_eq_ofReal_iff
-    (arcLength_nonneg (I := I) (localPullMetric (I := I) (J := I) g f hf) hab)
-    (arcLength_nonneg (I := I) g hab)).mp
+    (show 0 ≤ Variation.arcLength (I := I)
+        (localPullMetric (I := I) (J := I) g f hf) γ a b from
+      intervalIntegral.integral_nonneg hab (fun _ _ => Real.sqrt_nonneg _))
+    (show 0 ≤ Variation.arcLength (I := I) g (f ∘ γ) a b from
+      intervalIntegral.integral_nonneg hab (fun _ _ => Real.sqrt_nonneg _))).mp
   exact hpath.symm
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -213,8 +216,10 @@ theorem arcLength_congr_of_eqOn
     (fun t _ ↦ hnorm _ _)
   rw [hγbridge, hηbridge] at hp
   exact (ENNReal.ofReal_eq_ofReal_iff
-    (arcLength_nonneg (I := I) g hab)
-    (arcLength_nonneg (I := I) g hab)).mp hp
+    (show 0 ≤ Variation.arcLength (I := I) g γ a b from
+      intervalIntegral.integral_nonneg hab (fun _ _ => Real.sqrt_nonneg _))
+    (show 0 ≤ Variation.arcLength (I := I) g η a b from
+      intervalIntegral.integral_nonneg hab (fun _ _ => Real.sqrt_nonneg _))).mp hp
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
