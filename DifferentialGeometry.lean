@@ -16130,6 +16130,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Term
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalHornBlowupSequence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalHornCanonicalNeck
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalHornCanonicalNeckUniform
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalLimitGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalMetricCauchy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalMetricCompactComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalMetricExistence
