@@ -186,7 +186,7 @@ theorem abs_derivWithin_scalar_le_of_local_flow_limit_of_shrinking_sliver_on_win
     (f := F) (f₀ := fun s => metricScalarAt (G s) x)
     (E := fun i => E (f (ψ i))) (ζ := fun i => ζ (f (ψ i)))
     (C := Ctime) (q := q) (T := T')
-    hT'pos hconv' (fun i => hE (f (ψ i))) (hζ.comp hfψ) hdiff' hderiv' hf0
+    hconv' (fun i => hE (f (ψ i))) (hζ.comp hfψ) hdiff' hderiv' hf0
     t htT' hxq
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

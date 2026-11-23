@@ -272,7 +272,6 @@ theorem abs_sub_le_of_abs_deriv_le_mul_sq_of_finite {u : ℝ → ℝ} {A B K a b
 
 theorem abs_derivWithin_le_of_eventually_abs_deriv_le_sq
     {f : ℕ → ℝ → ℝ} {f₀ : ℝ → ℝ} {E : ℕ → Set ℝ} {ζ : ℕ → ℝ} {C q T : ℝ}
-    (_hT : 0 < T)
     (hconv : ∀ x ∈ Ioo (-T) 0, Tendsto (fun n => f n x) atTop (𝓝 (f₀ x)))
     (hE : ∀ n, (E n \ Icc (-(ζ n)) 0).Finite)
     (hζ : Tendsto ζ atTop (𝓝 0))
