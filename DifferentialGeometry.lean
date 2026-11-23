@@ -26628,6 +26628,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.CapCore
 public import DifferentialGeometry.Topology.ThreeManifold.CapCore.Defs
 public import DifferentialGeometry.Topology.ThreeManifold.CapCoreAbsorption
 public import DifferentialGeometry.Topology.ThreeManifold.CapCoreBallReplacement
+public import DifferentialGeometry.Topology.ThreeManifold.CapCoreGeometry
 public import DifferentialGeometry.Topology.ThreeManifold.CapCoreSimplyConnected
 public import DifferentialGeometry.Topology.ThreeManifold.CapCoverClassification
 public import DifferentialGeometry.Topology.ThreeManifold.CappedCoreBandGluing
