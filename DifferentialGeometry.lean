@@ -24013,7 +24013,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ArcSubinterval
 public import DifferentialGeometry.Topology.PiecewiseLinear.ArcSubset
 public import DifferentialGeometry.Topology.PiecewiseLinear.ArcTriangleMove
 public import DifferentialGeometry.Topology.PiecewiseLinear.Arrangement
-public import DifferentialGeometry.Topology.PiecewiseLinear.ArrangementConstraints
 public import DifferentialGeometry.Topology.PiecewiseLinear.ArrangementGeneralPosition
 public import DifferentialGeometry.Topology.PiecewiseLinear.Atlas.PL
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallChain
