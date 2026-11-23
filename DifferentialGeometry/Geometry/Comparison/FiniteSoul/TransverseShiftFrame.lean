@@ -169,16 +169,16 @@ theorem two_le_coe_add_one {r : ℕ∞} (hr : 1 ≤ r) : (2 : ℕ∞ω) ≤ (r :
 
 def finiteRm04 {n : ℕ∞ω} (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
     (y : M) (X Y Z W : E) : ℝ :=
-  coefficientRm04 (chartCoeffFinite g y) (extChartAt I y y)
+  coefficientRm04 (DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g y) (extChartAt I y y)
     (mfderiv I 𝓘(ℝ, E) (extChartAt I y) y X) (mfderiv I 𝓘(ℝ, E) (extChartAt I y) y Y)
     (mfderiv I 𝓘(ℝ, E) (extChartAt I y) y Z) (mfderiv I 𝓘(ℝ, E) (extChartAt I y) y W)
 
 theorem chartCoeffFinite_data (hr : 1 ≤ r)
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _)) (q : M)
     {y : E} (hy : y ∈ (extChartAt I q).target) :
-    ContDiffAt ℝ 2 (chartCoeffFinite g q) y ∧
-      (∀ᶠ z in 𝓝 y, ∀ u v : E, chartCoeffFinite g q z u v = chartCoeffFinite g q z v u) ∧
-      IsCoercive (chartCoeffFinite g q y) := by
+    ContDiffAt ℝ 2 (DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q) y ∧
+      (∀ᶠ z in 𝓝 y, ∀ u v : E, DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q z u v = DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q z v u) ∧
+      IsCoercive (DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q y) := by
   have h2 : (2 : ℕ∞ω) ≤ (r : ℕ∞ω) + 1 := two_le_coe_add_one hr
   refine ⟨((contDiffOn_chartCoeffFinite g h2 (WithTop.coe_le_coe.mpr le_top) q).contDiffAt
     ((isOpen_extChartAt_target q).mem_nhds hy)), Eventually.of_forall fun z u v =>
@@ -188,7 +188,7 @@ theorem finiteRm04_eq_chart (hr : 1 ≤ r)
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _)) {q y : M}
     (hy : y ∈ (chartAt H q).source) (X Y Z W : E) :
     finiteRm04 g y X Y Z W =
-      coefficientRm04 (chartCoeffFinite g q) (extChartAt I q y)
+      coefficientRm04 (DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q) (extChartAt I q y)
         (mfderiv I 𝓘(ℝ, E) (extChartAt I q) y X) (mfderiv I 𝓘(ℝ, E) (extChartAt I q) y Y)
         (mfderiv I 𝓘(ℝ, E) (extChartAt I q) y Z) (mfderiv I 𝓘(ℝ, E) (extChartAt I q) y W) := by
   have hyy : y ∈ (chartAt H y).source := mem_chart_source H y
@@ -235,7 +235,7 @@ theorem finiteRm04_le_of_sectional (hr : 1 ≤ r)
     finiteRm04 g y X u u X ≤ Λ * (g.inner y X X * g.inner y u u) := by
   have h2 : (2 : ℕ∞ω) ≤ (r : ℕ∞ω) + 1 := two_le_coe_add_one hr
   set D : E →L[ℝ] E := mfderiv I 𝓘(ℝ, E) (extChartAt I y) y with hD
-  set b := chartCoeffFinite g y with hbdef
+  set b := DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g y with hbdef
   set x := extChartAt I y y with hx
   obtain ⟨hb, hsymm, hco⟩ := chartCoeffFinite_data hr g y
     ((extChartAt I y).map_source (mem_extChartAt_source y))
@@ -279,8 +279,8 @@ theorem finiteRm04_sum_left (hr : 1 ≤ r)
   obtain ⟨hb, hsymm, hco⟩ := chartCoeffFinite_data hr g y
     ((extChartAt I y).map_source (mem_extChartAt_source y))
   set D : E →L[ℝ] E := mfderiv I 𝓘(ℝ, E) (extChartAt I y) y with hD
-  change coefficientRm04 (chartCoeffFinite g y) (extChartAt I y y) (D (∑ k, c k • X k)) (D Y) (D Z)
-      (D W) = ∑ k, c k * coefficientRm04 (chartCoeffFinite g y) (extChartAt I y y) (D (X k)) (D Y)
+  change coefficientRm04 (DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g y) (extChartAt I y y) (D (∑ k, c k • X k)) (D Y) (D Z)
+      (D W) = ∑ k, c k * coefficientRm04 (DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g y) (extChartAt I y y) (D (X k)) (D Y)
         (D Z) (D W)
   rw [map_sum]
   simp only [map_smul]
@@ -293,8 +293,8 @@ theorem finiteRm04_sum_right (hr : 1 ≤ r)
   obtain ⟨hb, hsymm, hco⟩ := chartCoeffFinite_data hr g y
     ((extChartAt I y).map_source (mem_extChartAt_source y))
   set D : E →L[ℝ] E := mfderiv I 𝓘(ℝ, E) (extChartAt I y) y with hD
-  change coefficientRm04 (chartCoeffFinite g y) (extChartAt I y y) (D X) (D Y) (D Z)
-      (D (∑ k, c k • W k)) = ∑ k, c k * coefficientRm04 (chartCoeffFinite g y) (extChartAt I y y)
+  change coefficientRm04 (DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g y) (extChartAt I y y) (D X) (D Y) (D Z)
+      (D (∑ k, c k • W k)) = ∑ k, c k * coefficientRm04 (DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g y) (extChartAt I y y)
         (D X) (D Y) (D Z) (D (W k))
   rw [map_sum]
   simp only [map_smul]

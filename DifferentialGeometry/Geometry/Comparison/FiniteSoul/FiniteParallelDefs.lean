@@ -36,6 +36,7 @@ public import Mathlib.Topology.Metrizable.ContinuousMap
 public import Mathlib.Topology.Order.IsLocallyClosed
 public import Mathlib.Topology.UniformSpace.Ascoli
 public import DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray
+public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
 
 @[expose] public section
 
@@ -52,13 +53,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-def chartCoeffFinite {n : ℕ∞ω}
-    (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (q : M) (x : E) :
-    E →L[ℝ] E →L[ℝ] ℝ :=
-  (g.inner ((extChartAt I q).symm x) : E →L[ℝ] E →L[ℝ] ℝ).bilinearComp (E := E) (F := E) (E' := E)
-    (F' := E) (mfderiv 𝓘(ℝ, E) I (extChartAt I q).symm x : E →L[ℝ] E)
-    (mfderiv 𝓘(ℝ, E) I (extChartAt I q).symm x : E →L[ℝ] E)
-
 local instance continuousDualEquivPTd : DifferentialGeometry.ContinuousDualEquiv E :=
   IsCoercive.continuousDualEquivOfFiniteDimensional
 
@@ -74,8 +68,8 @@ def IsParallelAlongFinite {n : ℕ∞ω}
   ∀ t ∈ s, ∀ q : M, c t ∈ (chartAt H q).source →
     HasDerivWithinAt
       (fun τ => (extChartAt I.tangent (⟨q, 0⟩ : TangentBundle I M) (⟨c τ, V τ⟩ : TangentBundle I M)).2)
-      (-(DifferentialGeometry.MetricKoszul.raisedKoszulOp (chartCoeffFinite g q (extChartAt I q (c t)))
-          (fderiv ℝ (chartCoeffFinite g q) (extChartAt I q (c t)))
+      (-(DifferentialGeometry.MetricKoszul.raisedKoszulOp (DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q (extChartAt I q (c t)))
+          (fderiv ℝ (DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q) (extChartAt I q (c t)))
           (derivWithin (fun τ => extChartAt I q (c τ)) s t)
           (extChartAt I.tangent (⟨q, 0⟩ : TangentBundle I M) (⟨c t, V t⟩ : TangentBundle I M)).2))
       s t

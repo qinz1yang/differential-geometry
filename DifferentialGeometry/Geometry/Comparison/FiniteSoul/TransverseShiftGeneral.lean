@@ -214,14 +214,14 @@ theorem transverseSpeedSq_le_one_of_parallel
         have hc : ContinuousAt (fun h => (⟨σ h, e m h⟩ : TangentBundle I M)) h₀ :=
           (hPc (f m)).continuousAt
         exact continuousAt_snd.comp (ContinuousAt.comp (continuousAt_extChartAt' hsrc) hc)
-      have hcoef := continuousAt_coefficientRm04_comp (b := chartCoeffFinite g q)
+      have hcoef := continuousAt_coefficientRm04_comp (b := DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q)
         (isOpen_extChartAt_target q)
         (contDiffOn_chartCoeffFinite g (two_le_coe_add_one hr1) (WithTop.coe_le_coe.mpr le_top) q)
         (fun y _ u v => chartCoeffFinite_symm g q y u v) (fun y hy => isCoercive_chartCoeffFinite g hy)
         hPosc ((extChartAt I q).map_source (mem_extChartAt_source q)) (hEc k) hVelc hVelc (hEc i)
       refine hcoef.congr ?_
       filter_upwards [hG] with h hh
-      change coefficientRm04 (chartCoeffFinite g q) (extChartAt I q (σ h)) _ _ _ _ =
+      change coefficientRm04 (DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q) (extChartAt I q (σ h)) _ _ _ _ =
         finiteRm04 g (σ h) (e k h) (u h) (u h) (e i h)
       rw [finiteRm04_eq_chart hr1 g hh, extChartAt_tangent_zero_snd_eq_mfderiv (I := I) q hh,
         extChartAt_tangent_zero_snd_eq_mfderiv (I := I) q hh]

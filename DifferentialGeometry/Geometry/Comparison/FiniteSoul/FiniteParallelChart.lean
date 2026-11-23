@@ -219,7 +219,7 @@ omit [FiniteDimensional ℝ E] in
 theorem inner_eq_chartCoeffFinite {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) {q x : M}
     (hx : x ∈ (chartAt H q).source) (v w : E) :
-    g.inner x v w = chartCoeffFinite g q (extChartAt I q x)
+    g.inner x v w = DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q (extChartAt I q x)
       (mfderiv I 𝓘(ℝ, E) (extChartAt I q) x v) (mfderiv I 𝓘(ℝ, E) (extChartAt I q) x w) := by
   have hl : (extChartAt I q).symm (extChartAt I q x) = x :=
     (extChartAt I q).left_inv (by rwa [extChartAt_source])
@@ -234,8 +234,8 @@ omit [FiniteDimensional ℝ E] in
 theorem chartCoeffFinite_transition {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) {q₁ q₂ : M} {y : E}
     (hy : y ∈ ((extChartAt I q₁).symm ≫ extChartAt I q₂).source) (u v : E) :
-    chartCoeffFinite g q₁ y u v =
-      chartCoeffFinite g q₂ ((extChartAt I q₂ ∘ (extChartAt I q₁).symm) y)
+    DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q₁ y u v =
+      DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q₂ ((extChartAt I q₂ ∘ (extChartAt I q₁).symm) y)
         (fderiv ℝ (extChartAt I q₂ ∘ (extChartAt I q₁).symm) y u)
         (fderiv ℝ (extChartAt I q₂ ∘ (extChartAt I q₁).symm) y v) := by
   have hy' := hy
@@ -243,7 +243,7 @@ theorem chartCoeffFinite_transition {n : ℕ∞ω}
   have h₂ : (extChartAt I q₁).symm y ∈ (chartAt H q₂).source := by
     rw [← extChartAt_source (I := I)]; exact hy'.2
   rw [fderiv_transition_apply hy, fderiv_transition_apply hy]
-  calc chartCoeffFinite g q₁ y u v
+  calc DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q₁ y u v
       = g.inner ((extChartAt I q₁).symm y) (mfderiv 𝓘(ℝ, E) I (extChartAt I q₁).symm y u)
           (mfderiv 𝓘(ℝ, E) I (extChartAt I q₁).symm y v) := rfl
     _ = _ := inner_eq_chartCoeffFinite g h₂ _ _
@@ -251,7 +251,7 @@ theorem chartCoeffFinite_transition {n : ℕ∞ω}
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
 theorem chartCoeffFinite_symm {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (q : M) (y u v : E) :
-    chartCoeffFinite g q y u v = chartCoeffFinite g q y v u := by
+    DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q y u v = DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q y v u := by
   change g.inner ((extChartAt I q).symm y) (mfderiv 𝓘(ℝ, E) I (extChartAt I q).symm y u)
       (mfderiv 𝓘(ℝ, E) I (extChartAt I q).symm y v) =
     g.inner ((extChartAt I q).symm y) (mfderiv 𝓘(ℝ, E) I (extChartAt I q).symm y v)
@@ -260,7 +260,7 @@ theorem chartCoeffFinite_symm {n : ℕ∞ω}
 
 theorem isCoercive_chartCoeffFinite {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) {q : M} {y : E}
-    (hy : y ∈ (extChartAt I q).target) : IsCoercive (chartCoeffFinite g q y) := by
+    (hy : y ∈ (extChartAt I q).target) : IsCoercive (DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q y) := by
   apply ContinuousLinearMap.isCoercive_of_posDef
   intro v hv
   change 0 < g.inner ((extChartAt I q).symm y) (mfderiv 𝓘(ℝ, E) I (extChartAt I q).symm y v)
@@ -277,7 +277,7 @@ omit [FiniteDimensional ℝ E] in
 theorem contDiffOn_chartCoeffFinite {n m : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (hmn : m ≤ n)
     (hm : m + 1 ≤ ((⊤ : ℕ∞) : ℕ∞ω)) (q : M) :
-    ContDiffOn ℝ m (chartCoeffFinite g q) (extChartAt I q).target :=
+    ContDiffOn ℝ m (DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q) (extChartAt I q).target :=
   g.contDiffOn_pullback_inner hmn hm (isOpen_extChartAt_target q)
     (contMDiffOn_extChartAt_symm q)
 
@@ -294,7 +294,7 @@ omit [I.Boundaryless] in
 def chartChristoffelFinite {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (q : M) (y : E) :
     E →L[ℝ] E →L[ℝ] E :=
-  raisedKoszulOp (chartCoeffFinite g q y) (fderiv ℝ (chartCoeffFinite g q) y)
+  raisedKoszulOp (DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q y) (fderiv ℝ (DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q) y)
 
 end Chart
 
@@ -453,7 +453,7 @@ theorem hasDerivWithinAt_chart_of_chart (hr : 1 ≤ r)
       (-(chartChristoffelFinite g q₂ (T (x t))
         (fderiv ℝ T (x t) u₁) (fderiv ℝ T (x t) (W₁ t)))) s t :=
     hasDerivWithinAt_fderiv_apply_of_pullback (isOpen_transition_source (I := I) q₁ q₂)
-      (isOpen_extChartAt_target q₂) (b := chartCoeffFinite g q₁) (c := chartCoeffFinite g q₂)
+      (isOpen_extChartAt_target q₂) (b := DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q₁) (c := DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q₂)
       (Φ := T)
       (contDiffOn_chartCoeffFinite g (m := 1) (by exact_mod_cast le_add_self) (by norm_num) q₂)
       (fun z _ u v => chartCoeffFinite_symm g q₂ z u v)

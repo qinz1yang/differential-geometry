@@ -186,10 +186,10 @@ theorem chartCoeffFinite_sliceTransition (hk : k ≠ 0) {n : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) {q : M}
     {c : PartialDiffeomorph I 𝓘(ℝ, E) M E k} {z : E}
     (hz : z ∈ (extChartAt I q).target ∩ (extChartAt I q).symm ⁻¹' c.source) (u v : E) :
-    chartCoeffFinite g q z u v = sliceCoeffFinite g c ((c ∘ (extChartAt I q).symm) z)
+    DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q z u v = sliceCoeffFinite g c ((c ∘ (extChartAt I q).symm) z)
       (fderiv ℝ (c ∘ (extChartAt I q).symm) z u) (fderiv ℝ (c ∘ (extChartAt I q).symm) z v) := by
   rw [fderiv_sliceTransition_apply hk hz, fderiv_sliceTransition_apply hk hz]
-  calc chartCoeffFinite g q z u v
+  calc DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q z u v
       = g.inner ((extChartAt I q).symm z) (mfderiv 𝓘(ℝ, E) I (extChartAt I q).symm z u)
           (mfderiv 𝓘(ℝ, E) I (extChartAt I q).symm z v) := rfl
     _ = _ := inner_eq_sliceCoeffFinite hk g hz.2 _ _
@@ -250,7 +250,7 @@ theorem hasDerivWithinAt_sliceRep (hr : 1 ≤ r)
   have hmaps : MapsTo Φ ((extChartAt I q).target ∩ (extChartAt I q).symm ⁻¹' c.source) c.target :=
     fun z hz => c.toPartialEquiv.map_source hz.2
   have key := hasDerivWithinAt_fderiv_apply_of_pullback (isOpen_sliceTransition_source q c)
-    c.open_target (b := chartCoeffFinite g q) (c := sliceCoeffFinite g c) (Φ := Φ)
+    c.open_target (b := DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q) (c := sliceCoeffFinite g c) (Φ := Φ)
     (contDiffOn_sliceCoeffFinite g (m := 1) (by exact_mod_cast le_add_self)
       (by rw [one_add_one_eq_two]; exact hk) c)
     (fun z _ u v => sliceCoeffFinite_symm g c z u v)

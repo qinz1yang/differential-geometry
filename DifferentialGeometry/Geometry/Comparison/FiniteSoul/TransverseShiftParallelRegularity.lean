@@ -65,9 +65,9 @@ omit [T2Space M] in
 theorem contDiffOn_chartChristoffelFinite
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _)) (q : M) :
     ContDiffOn ℝ r (chartChristoffelFinite g q) (extChartAt I q).target := by
-  have hb : ContDiffOn ℝ ((r : ℕ∞ω) + 1) (chartCoeffFinite g q) (extChartAt I q).target :=
+  have hb : ContDiffOn ℝ ((r : ℕ∞ω) + 1) (DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q) (extChartAt I q).target :=
     contDiffOn_chartCoeffFinite g le_rfl (by exact_mod_cast le_top) q
-  have hD : ContDiffOn ℝ r (fun y => fderiv ℝ (chartCoeffFinite g q) y) (extChartAt I q).target :=
+  have hD : ContDiffOn ℝ r (fun y => fderiv ℝ (DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q) y) (extChartAt I q).target :=
     hb.fderiv_of_isOpen (isOpen_extChartAt_target q) le_rfl
   exact MetricKoszul.raisedKoszulOp_contDiffOn (hb.of_le le_self_add) hD
     fun y hy => isCoercive_chartCoeffFinite g hy

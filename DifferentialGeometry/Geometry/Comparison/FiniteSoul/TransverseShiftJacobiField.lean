@@ -136,7 +136,7 @@ theorem hasDerivAt_transverseJacobi_pairing_chart (hr : 2 ≤ r) (hdom : g.geode
           (W h₀))) h₀ ∧
       deriv (fun h => g.inner (transverseShift g p ξ (t₀, h)) (transverseJacobi g p ξ (t₀, h))
           (W h)) h₀ =
-        chartCoeffFinite g (transverseShift g p ξ (t₀, h₀))
+        DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g (transverseShift g p ξ (t₀, h₀))
           (transverseChartPos g p ξ (transverseShift g p ξ (t₀, h₀)) (t₀, h₀))
           (fderiv ℝ (transverseChartVel g p ξ (transverseShift g p ξ (t₀, h₀))) (t₀, h₀)
               ((1 : ℝ), (0 : ℝ)) +
@@ -159,7 +159,7 @@ theorem hasDerivAt_transverseJacobi_pairing_chart (hr : 2 ≤ r) (hdom : g.geode
     (⟨σ h, W h⟩ : TangentBundle I M)).2 with hWq
   set jW : ℝ → ℝ := fun h => g.inner (σ h) (transverseJacobi g p ξ (t₀, h)) (W h) with hjW
   set e₁ : ℝ × ℝ := ((1 : ℝ), (0 : ℝ)) with he₁
-  set b := chartCoeffFinite g q with hb
+  set b := DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q with hb
   set A1 : ℝ → ℝ := fun s => b (Pos (t₀, s)) (fderiv ℝ Pos (t₀, s) e₁) (Wq s) with hA1
   set A2 : ℝ → ℝ := fun s => b (Pos (t₀, s))
     (fderiv ℝ Vel (t₀, s) e₁ + raisedKoszulOp (b (Pos (t₀, s))) (fderiv ℝ b (Pos (t₀, s)))
@@ -194,7 +194,7 @@ theorem hasDerivAt_transverseJacobi_pairing_chart (hr : 2 ≤ r) (hdom : g.geode
     have h1 := inner_eq_chartCoeffFinite g hh (transverseJacobi g p ξ (t₀, h)) (W h)
     have h2 := extChartAt_tangent_zero_snd_eq_mfderiv (I := I) q hh (W h)
     refine h1.trans ?_
-    exact congrArg₂ (fun X Y => chartCoeffFinite g q (extChartAt I q (σ h)) X Y) hJh.symm h2.symm
+    exact congrArg₂ (fun X Y => DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q (extChartAt I q (σ h)) X Y) hJh.symm h2.symm
   obtain ⟨hjA₀, hA1₀, hA2₀⟩ := hpoint h₀ hG₀
   have hj₀ : HasDerivAt jW (A2 h₀) h₀ := hA1₀.congr_of_eventuallyEq hjA₀
   have hderiv : deriv jW =ᶠ[𝓝 h₀] A2 := by
