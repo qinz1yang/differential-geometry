@@ -20777,6 +20777,7 @@ public import DifferentialGeometry.Geometry.TensorField.Reindexing.CovariantSlot
 public import DifferentialGeometry.Geometry.TensorField.Reindexing.Permutation
 public import DifferentialGeometry.Geometry.TensorField.SlabNormBound
 public import DifferentialGeometry.Geometry.TensorField.SlotSubstitution
+public import DifferentialGeometry.Geometry.TensorField.SlotSubstitution.Defs
 public import DifferentialGeometry.Geometry.TensorField.Smoothness
 public import DifferentialGeometry.Geometry.TensorField.Smoothness.Parametric
 public import DifferentialGeometry.Geometry.TensorField.Tensoriality
