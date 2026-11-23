@@ -12984,7 +12984,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCut
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutDerivativeBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutDerivativeBoundsOfEnhanced
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutFamilyEventualDerivativeBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutFamilyExistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutFamilyOfCoresConstruction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutFamilyOfModelFamiliesAndCapWindows
