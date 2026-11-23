@@ -13763,7 +13763,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickVolumeN
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickVolumeNoncollapsingSmallParameter
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinAlternativesFinite
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinAlternativesNonneg
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinAlternativesVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBarrier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBarrierTransferA
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBarrierTransferB
