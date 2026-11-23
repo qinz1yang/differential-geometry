@@ -2640,8 +2640,6 @@ public import DifferentialGeometry.Analysis.Integration.Measure.OpenSubtypeBall
 public import DifferentialGeometry.Analysis.Integration.Measure.OrbitHaar
 public import DifferentialGeometry.Analysis.Integration.Measure.OuterMeasure.Caratheodory
 public import DifferentialGeometry.Analysis.Integration.Measure.OuterMeasure.Lusin
-public import DifferentialGeometry.Analysis.Integration.Measure.OuterMeasure.Regularity
-public import DifferentialGeometry.Analysis.Integration.Measure.OuterMeasure.RegularityCompletion
 public import DifferentialGeometry.Analysis.Integration.Measure.OuterMeasure.RegularityGDelta
 public import DifferentialGeometry.Analysis.Integration.Measure.ParamDensityComposition
 public import DifferentialGeometry.Analysis.Integration.Measure.ParamDensityCongruence
