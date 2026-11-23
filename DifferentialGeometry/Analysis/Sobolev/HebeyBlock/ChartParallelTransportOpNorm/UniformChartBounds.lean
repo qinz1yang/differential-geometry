@@ -331,33 +331,6 @@ private lemma hsIntegrand_real_aestronglyMeasurable
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
-private lemma hsIntegrand_aemeasurable
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (T : SmoothCcTensor g r s) (α : M)
-    (Idx : Fin r → Fin (Module.finrank ℝ E))
-    (Jdx : Fin s → Fin (Module.finrank ℝ E))
-    (j : ℕ) (basisIdx : Fin j → Fin (Module.finrank ℝ E)) :
-    AEMeasurable
-      (fun y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
-        ENNReal.ofReal
-          (((chartAtlasPOU I M α : M → ℝ)
-              ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
-            |(iteratedFDeriv ℝ j
-                  (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
-                    ∘ (extChartAt I α).symm
-                    ∘ (toEuclidean (E := E)).symm)
-                  y)
-                (fun i => EuclideanSpace.basisFun
-                  (Fin (Module.finrank ℝ E)) ℝ (basisIdx i))| ^ 2))
-      ((volume :
-        Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))).restrict
-          (chartTargetEuclid (I := I) (M := M) α)) := by
-  exact ENNReal.measurable_ofReal.comp_aemeasurable
-    (hsIntegrand_real_aestronglyMeasurable
-      (I := I) (M := M) g r s T α Idx Jdx j basisIdx).aemeasurable
-
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 private lemma per_alpha_j_integral_bound
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : SmoothCcTensor g r s) (α : M)
@@ -432,7 +405,9 @@ private lemma per_alpha_j_integral_bound
         rw [mul_left_comm (ρ y) CE, ENNReal.ofReal_mul hCE_nn, Finset.mul_sum,
           ENNReal.ofReal_sum_of_nonneg (fun idx _ => mul_nonneg hρ_nn (sq_nonneg _))]
   have h_meas : ∀ idx, AEMeasurable (F idx) μ := fun idx =>
-    hsIntegrand_aemeasurable (I := I) (M := M) g r s T α Idx Jdx j idx
+    ENNReal.measurable_ofReal.comp_aemeasurable
+      (hsIntegrand_real_aestronglyMeasurable
+        (I := I) (M := M) g r s T α Idx Jdx j idx).aemeasurable
   have h_le : (∫⁻ y, ENNReal.ofReal (ρ y * A y) ∂μ) ≤
       ∫⁻ y, ENNReal.ofReal CE * ∑ idx, F idx y ∂μ := by
     refine MeasureTheory.setLIntegral_mono_ae'
