@@ -48,10 +48,6 @@ private theorem cpolynomialOn_finiteTaylorPolynomial
   intro y _
   exact (finiteTaylorPolynomial_hasFiniteFPowerSeries f x N).cpolynomialAt_of_mem (by simp)
 
-theorem contDiff_finiteTaylorPolynomial (f : E → F) (x : E) (N : ℕ) :
-    ContDiff ℝ ∞ (finiteTaylorPolynomial f x N) :=
-  contDiffOn_univ.mp (cpolynomialOn_finiteTaylorPolynomial f x N).contDiffOn
-
 theorem finiteTaylorPolynomial_apply (f : E → F) (x : E) (N : ℕ) :
     finiteTaylorPolynomial f x N x = f x := by
   have h := (finiteTaylorPolynomial_hasFiniteFPowerSeries f x N).toHasFPowerSeriesOnBall.coeff_zero
@@ -101,7 +97,7 @@ theorem exists_smooth_localEquiv_finiteTaylorPolynomial [CompleteSpace E]
       e x = f x ∧ fderiv ℝ e x = fderiv ℝ f x ∧
       ∀ k ≤ N, iteratedFDeriv ℝ k e x = iteratedFDeriv ℝ k f x := by
   let P := finiteTaylorPolynomial f x N
-  have hP : ContDiff ℝ ∞ P := contDiff_finiteTaylorPolynomial f x N
+  have hP : ContDiff ℝ ∞ P := contDiffOn_univ.mp (cpolynomialOn_finiteTaylorPolynomial f x N).contDiffOn
   obtain ⟨A, hA⟩ := hDf
   have hDP : HasFDerivAt P (A : E →L[ℝ] F) x := by
     rw [hA, ← fderiv_finiteTaylorPolynomial hf hN]
