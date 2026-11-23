@@ -181,8 +181,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 local instance ascrFlowTopology : TopologicalSpace F.M := F.topology
 local instance ascrFlowCharted : ChartedSpace H F.M := F.charted
 local instance ascrFlowSmooth : IsManifold I ∞ F.M := F.smooth
-local instance ascrFlowOne : IsManifold I 1 F.M :=
-  IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
 local instance ascrFlowT2 : T2Space F.M := F.t2
 local instance ascrFlowSigma : SigmaCompactSpace F.M := F.sigmaCompact
 

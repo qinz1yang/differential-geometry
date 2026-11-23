@@ -86,8 +86,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 private local instance ancientCylinderBaseTopology : TopologicalSpace F.M := F.topology
 private local instance ancientCylinderBaseCharted : ChartedSpace H F.M := F.charted
 private local instance ancientCylinderBaseSmooth : IsManifold I ∞ F.M := F.smooth
-private local instance ancientCylinderBaseC1 : IsManifold I 1 F.M :=
-  IsManifold.of_le (n := ∞) (by decide)
 private local instance ancientCylinderBaseT2 : T2Space F.M := F.t2
 private local instance ancientCylinderBaseSigma : SigmaCompactSpace F.M := F.sigmaCompact
 private local instance ancientCylinderBaseInhabited : Inhabited F.M := ⟨F.basepoint⟩

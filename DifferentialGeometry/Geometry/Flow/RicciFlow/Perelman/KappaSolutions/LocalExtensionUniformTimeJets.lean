@@ -203,9 +203,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [BoundarylessManifold I M]
 
-private local instance localExtensionC2 : IsManifold I 2 M :=
-  IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
-
 omit [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] in
 private theorem ambient_time_jet_eq_in_restricted_chart
     (V : TopologicalSpace.Opens M) [SigmaCompactSpace V]

@@ -72,8 +72,6 @@ variable {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 local instance klimLocalTopology : TopologicalSpace F.M := F.topology
 local instance klimLocalCharted : ChartedSpace H F.M := F.charted
 local instance klimLocalSmooth : IsManifold I ∞ F.M := F.smooth
-local instance klimLocalC1 : IsManifold I 1 F.M :=
-  IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
 local instance klimLocalT2 : T2Space F.M := F.t2
 local instance klimLocalSigma : SigmaCompactSpace F.M := F.sigmaCompact
 local instance klimLocalTangentT2 : T2Space (TangentBundle I F.M) := F.t2TangentBundle

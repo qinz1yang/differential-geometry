@@ -28,8 +28,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 local instance klimCurvatureTopology : TopologicalSpace F.M := F.topology
 local instance klimCurvatureCharted : ChartedSpace H F.M := F.charted
 local instance klimCurvatureSmooth : IsManifold I ∞ F.M := F.smooth
-local instance klimCurvatureC1 : IsManifold I 1 F.M :=
-  IsManifold.of_le (n := ∞) (by decide)
 local instance klimCurvatureT2 : T2Space F.M := F.t2
 local instance klimCurvatureSigma : SigmaCompactSpace F.M := F.sigmaCompact
 

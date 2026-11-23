@@ -33,8 +33,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 local instance coverScalarTopology : TopologicalSpace F.M := F.topology
 local instance coverScalarCharted : ChartedSpace H F.M := F.charted
 local instance CylinderCoverScalarNormalization.coverScalarSmooth : IsManifold I ∞ F.M := F.smooth
-local instance coverScalarC1 : IsManifold I 1 F.M :=
-  IsManifold.of_le (n := ∞) (by decide)
 private local instance coverScalarT2 : T2Space F.M := F.t2
 private local instance coverScalarSigmaCompact : SigmaCompactSpace F.M := F.sigmaCompact
 

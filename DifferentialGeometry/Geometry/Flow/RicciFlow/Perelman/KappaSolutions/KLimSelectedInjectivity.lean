@@ -30,8 +30,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 local instance klimSelectedLocalTopology : TopologicalSpace F.M := F.topology
 local instance klimSelectedLocalCharted : ChartedSpace H F.M := F.charted
 local instance klimSelectedLocalSmooth : IsManifold I ∞ F.M := F.smooth
-local instance klimSelectedLocalC1 : IsManifold I 1 F.M :=
-  IsManifold.of_le (n := ∞) (by decide)
 local instance klimSelectedLocalT2 : T2Space F.M := F.t2
 local instance klimSelectedLocalSigma : SigmaCompactSpace F.M := F.sigmaCompact
 
@@ -138,8 +136,6 @@ private local instance klimSelectedInjBorelE : BorelSpace E := ⟨rfl⟩
 local instance klimSelectedInjTopology : TopologicalSpace F.M := F.topology
 local instance klimSelectedInjCharted : ChartedSpace H F.M := F.charted
 local instance klimSelectedInjSmooth : IsManifold I ∞ F.M := F.smooth
-local instance klimSelectedInjC1 : IsManifold I 1 F.M :=
-  IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
 local instance klimSelectedInjSigma : SigmaCompactSpace F.M := F.sigmaCompact
 local instance klimSelectedInjT2 : T2Space F.M := F.t2
 local instance klimSelectedInjTangentT2 : T2Space (TangentBundle I F.M) := F.t2TangentBundle

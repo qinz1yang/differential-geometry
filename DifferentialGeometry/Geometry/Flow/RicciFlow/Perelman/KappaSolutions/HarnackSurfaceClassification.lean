@@ -273,8 +273,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 local instance harnackTerminalJetsTopology : TopologicalSpace F.M := F.topology
 local instance harnackTerminalJetsCharted : ChartedSpace H F.M := F.charted
 local instance harnackTerminalJetsSmooth : IsManifold I ∞ F.M := F.smooth
-local instance harnackTerminalJetsC1 : IsManifold I 1 F.M :=
-  IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
 local instance harnackTerminalJetsSigmaCompact : SigmaCompactSpace F.M := F.sigmaCompact
 local instance harnackTerminalJetsT2 : T2Space F.M := F.t2
 local instance harnackTerminalJetsTangentT2 : T2Space (TangentBundle I F.M) := F.t2TangentBundle
@@ -408,8 +406,6 @@ variable [CompleteSpace E]
 local instance selectedInjTopology : TopologicalSpace F.M := F.topology
 local instance selectedInjCharted : ChartedSpace H F.M := F.charted
 local instance selectedInjSmooth : IsManifold I ∞ F.M := F.smooth
-local instance selectedInjC1 : IsManifold I 1 F.M :=
-  IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
 local instance selectedInjSigmaCompact : SigmaCompactSpace F.M := F.sigmaCompact
 local instance selectedInjT2 : T2Space F.M := F.t2
 local instance selectedInjTangentT2 : T2Space (TangentBundle I F.M) := F.t2TangentBundle
@@ -677,8 +673,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 local instance surfaceBoundedTopology : TopologicalSpace F.M := F.topology
 local instance surfaceBoundedCharted : ChartedSpace H F.M := F.charted
 local instance surfaceBoundedSmooth : IsManifold I ∞ F.M := F.smooth
-local instance surfaceBoundedC1 : IsManifold I 1 F.M :=
-  IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
 local instance surfaceBoundedSigma : SigmaCompactSpace F.M := F.sigmaCompact
 local instance surfaceBoundedT2 : T2Space F.M := F.t2
 local instance surfaceBoundedTangentT2 : T2Space (TangentBundle I F.M) := F.t2TangentBundle

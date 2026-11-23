@@ -131,7 +131,6 @@ variable (X : PointedFlowSeq.{u, uE, uH} (I := I))
 local instance ascrLimitTopology : TopologicalSpace L.M := L.topology
 local instance ascrLimitCharted : ChartedSpace H L.M := L.charted
 local instance ascrLimitSmooth : IsManifold I ∞ L.M := L.smooth
-local instance ascrLimitC1 : IsManifold I 1 L.M := IsManifold.of_le (n := ∞) (by decide)
 local instance ascrLimitT2 : T2Space L.M := L.t2
 local instance ascrLimitSigma : SigmaCompactSpace L.M := L.sigmaCompact
 
@@ -141,8 +140,6 @@ local instance ascrLimitTermCharted (i : ℕ) :
     ChartedSpace H (X.term i).M := (X.term i).charted
 local instance ascrLimitTermSmooth (i : ℕ) :
     IsManifold I ∞ (X.term i).M := (X.term i).smooth
-local instance ascrLimitTermC1 (i : ℕ) : IsManifold I 1 (X.term i).M :=
-  IsManifold.of_le (n := ∞) (by decide)
 local instance ascrLimitTermT2 (i : ℕ) : T2Space (X.term i).M := (X.term i).t2
 local instance ascrLimitTermSigma (i : ℕ) :
     SigmaCompactSpace (X.term i).M := (X.term i).sigmaCompact

@@ -41,8 +41,6 @@ variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
 local instance pointedNoncollapseLimitTopology : TopologicalSpace L.M := L.topology
 local instance pointedNoncollapseLimitCharted : ChartedSpace H L.M := L.charted
 local instance pointedNoncollapseLimitSmooth : IsManifold I ∞ L.M := L.smooth
-local instance pointedNoncollapseLimitC1 : IsManifold I 1 L.M :=
-  IsManifold.of_le (I := I) (M := L.M) (n := ∞) (by decide)
 local instance pointedNoncollapseLimitT2 : T2Space L.M := L.t2
 local instance pointedNoncollapseLimitSigma : SigmaCompactSpace L.M := L.sigmaCompact
 
@@ -52,9 +50,6 @@ local instance pointedNoncollapseSequenceTermCharted (k : ℕ) :
     ChartedSpace H (X.obj k).M := (X.obj k).charted
 local instance pointedNoncollapseSequenceTermSmooth (k : ℕ) :
     IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
-local instance pointedNoncollapseSequenceTermC1 (k : ℕ) :
-    IsManifold I 1 (X.obj k).M :=
-  IsManifold.of_le (I := I) (M := (X.obj k).M) (n := ∞) (by decide)
 local instance pointedNoncollapseSequenceTermT2 (k : ℕ) :
     T2Space (X.obj k).M := (X.obj k).t2
 local instance pointedNoncollapseSequenceTermSigma (k : ℕ) :

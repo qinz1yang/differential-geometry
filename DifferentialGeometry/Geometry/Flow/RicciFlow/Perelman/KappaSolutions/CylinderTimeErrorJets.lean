@@ -190,10 +190,6 @@ open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle
 open scoped _root_.Manifold ContDiff _root_.Topology
 
-local instance cylinderErrorC1 (epsilon : ℝ) :
-    IsManifold SpatialNeckCylinderModel 1 (spatialNeckBuffer epsilon) :=
-  IsManifold.of_le (n := ∞) (by decide)
-
 def cylinderTimeErrorJet (epsilon c : ℝ) (q : ℕ) (_s : ℝ) :
     Tensor0SField (I := SpatialNeckCylinderModel)
       (M := spatialNeckBuffer epsilon) (n := ∞) 2 :=

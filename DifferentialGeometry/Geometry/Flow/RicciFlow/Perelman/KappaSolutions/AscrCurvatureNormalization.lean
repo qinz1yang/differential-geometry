@@ -51,8 +51,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
 local instance ascrNormalizationTopology : TopologicalSpace F.M := F.topology
 local instance ascrNormalizationCharted : ChartedSpace H F.M := F.charted
 local instance ascrNormalizationSmooth : IsManifold I ∞ F.M := F.smooth
-local instance ascrNormalizationC1 : IsManifold I 1 F.M :=
-  IsManifold.of_le (n := ∞) (by decide)
 
 theorem curvatureNormalizedFlow_ascr
     (hcar : D.carrier = Set.Iic 0) (hreg : D.regular = Set.Iio 0)
@@ -81,7 +79,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
 attribute [local instance] ascrNormalizationTopology ascrNormalizationCharted
-  ascrNormalizationSmooth ascrNormalizationC1
+  ascrNormalizationSmooth
 
 theorem ancientKappa_exists_curvatureNormalization_ascr {kappa : ℝ}
     (hF : IsAncientKappaSolution (I := I) kappa F)

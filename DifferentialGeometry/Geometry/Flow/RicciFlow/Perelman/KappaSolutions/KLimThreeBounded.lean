@@ -144,8 +144,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 local instance klimSelectedFlowTopology : TopologicalSpace F.M := F.topology
 local instance klimSelectedFlowCharted : ChartedSpace H F.M := F.charted
 local instance klimSelectedFlowSmooth : IsManifold I ∞ F.M := F.smooth
-local instance klimSelectedFlowOne : IsManifold I 1 F.M :=
-  IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
 local instance klimSelectedFlowT2 : T2Space F.M := F.t2
 local instance klimSelectedFlowSigma : SigmaCompactSpace F.M := F.sigmaCompact
 
@@ -319,8 +317,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 local instance klimPositiveTopology : TopologicalSpace F.M := F.topology
 local instance klimPositiveCharted : ChartedSpace H F.M := F.charted
 local instance KLimPositiveTerminalBounded.klimPositiveSmooth : IsManifold I ∞ F.M := F.smooth
-local instance klimPositiveC1 : IsManifold I 1 F.M :=
-  IsManifold.of_le (n := ∞) (by decide)
 private local instance klimPositiveT2 : T2Space F.M := F.t2
 private local instance klimPositiveSigma : SigmaCompactSpace F.M := F.sigmaCompact
 private local instance klimPositiveTangentT2 : T2Space (TangentBundle I F.M) :=

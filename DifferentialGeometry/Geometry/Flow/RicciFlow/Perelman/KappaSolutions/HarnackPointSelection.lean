@@ -31,8 +31,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
 local instance harnackSelectionTopology : TopologicalSpace F.M := F.topology
 local instance harnackSelectionCharted : ChartedSpace H F.M := F.charted
 local instance harnackSelectionSmooth : IsManifold I ∞ F.M := F.smooth
-local instance harnackSelectionC1 : IsManifold I 1 F.M :=
-  IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
 local instance harnackSelectionSigmaCompact : SigmaCompactSpace F.M := F.sigmaCompact
 local instance harnackSelectionT2 : T2Space F.M := F.t2
 local instance harnackSelectionTangentT2 : T2Space (TangentBundle I F.M) := F.t2TangentBundle
