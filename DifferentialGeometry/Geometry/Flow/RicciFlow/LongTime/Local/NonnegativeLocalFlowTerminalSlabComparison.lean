@@ -1,12 +1,369 @@
 module
 
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.LocalPullTerminalBall
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceTerminalConvergence
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedTerminalCompactness2
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HistorySurvivorIncomingCurvature
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedTerminalCompactness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceCone
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedTerminalCompactness
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Geometry.Euclidean.Inversion.Calculus
+public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
+public import Mathlib.Order.Interval.Set.IsoIoo
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
+
+section
+set_option autoImplicit false
+
+noncomputable section
+open Set Filter
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.CheegerGromovCompactness
+open scoped Manifold ContDiff Topology NNReal ENNReal
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+
+universe u
+variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
+  {s : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
+
+variable {E XH M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [TopologicalSpace XH] {I : ModelWithCorners ℝ E XH}
+  [TopologicalSpace M] [ChartedSpace XH M] [IsManifold I ∞ M] [T2Space M]
+
+theorem curvDerivNorm_historical_localPullback_le_of_backward_point_trace
+    (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
+    (K : Set G.terminalRegularOpen)
+    (gflow : ℝ → SmoothRiemannianMetric ThreeModel
+      (H.backwardSurvivorIncomingFootprint first last hle G K))
+    (hslabs : ∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ last),
+      ∀ t ∈ Icc (H.time j.castSucc) (H.time j.succ),
+        gflow t = ((H.backwardSurvivorSlabMetric first last hle j hf hl t).restrictOpen
+          (H.backwardSurvivorIncomingDomain first last hle G)).restrictOpen
+          (H.backwardSurvivorIncomingFootprint first last hle G K))
+    (hlast : ∀ t ∈ Icc (H.time last) s,
+      gflow t = (H.backwardSurvivorIncomingMetric first last hle G L t).restrictOpen
+        (H.backwardSurvivorIncomingFootprint first last hle G K))
+    (Ψ : M → H.backwardSurvivorIncomingFootprint first last hle G K)
+    (hΨ : IsLocalDiffeomorph I ThreeModel ∞ Ψ)
+    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+    {r q Q θ A : ℝ} {C : ℝ≥0}
+    (hr : 0 < r) (hq : 0 < q) (hqQ : q ≤ A * Q) (hQ : 1 ≤ Q) (hA : 1 ≤ A) (hθ : 0 < θ)
+    (hmetric : ∀ t ∈ Icc (-(θ / 2)) 0, S.base.metric t =
+      localPullMetric (scaleMetric Q (zero_lt_one.trans_le hQ) (gflow (s + t / Q))) Ψ hΨ)
+    (z : M)
+    (hcompact : IsCompact (riemannianClosedBallOf L.metric
+      (H.backwardSurvivorIncomingFootprintMap first last hle G K (Ψ z)) (r / Real.sqrt Q)))
+    (hball : riemannianBallOf L.metric
+      (H.backwardSurvivorIncomingFootprintMap first last hle G K (Ψ z)) (r / Real.sqrt Q) ⊆ interior K)
+    {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
+    (U : Set (H.stage last).Carrier) (hKU : ∀ y ∈ K, y.val ∈ U)
+    (hbound : ∀ j : Fin H.eventCount, ∀ hf : first ≤ j.castSucc, ∀ hl : j.succ ≤ last,
+      ∀ z ∈ U, ∀ A : BackwardPointTrace H first last hle z,
+      ∀ t ∈ Ioo (H.time j.castSucc) (H.time j.succ),
+      q < (H.event j).incoming.flow.scalar t
+        (A.point j.castSucc hf (j.castSucc_lt_succ.le.trans hl)) →
+      |derivWithin (fun v => (H.event j).incoming.flow.scalar v
+        (A.point j.castSucc hf (j.castSucc_lt_succ.le.trans hl))) (Iic t) t| ≤
+        C * (H.event j).incoming.flow.scalar t
+          (A.point j.castSucc hf (j.castSucc_lt_succ.le.trans hl)) ^ 2)
+    (hfinal : ∀ y ∈ K,
+      ∀ t ∈ Ioo (H.time last) s, q < G.flow.scalar t y.val →
+      |derivWithin (fun v => G.flow.scalar v y.val) (Iic t) t| ≤ C * G.flow.scalar t y.val ^ 2)
+    (hpinch : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last →
+      Perelman.PhiAlmostNonnegative (H.event j).incoming.flow
+        (Ico (H.time j.castSucc) (H.time j.succ)) Phi)
+    (hpinchFinal : Perelman.PhiAlmostNonnegative G.flow (Ico (H.time last) s) Phi)
+    (hscalar : ∀ y ∈ K,
+      metricScalarAt L.metric y ≤ 2 * (A * Q))
+    (htrace : ∀ y ∈ K,
+      Nonempty (BackwardPointTrace H first last hle y.val))
+    (hc : H.time first ≤ s - θ / Q) (htime : 6 * C * θ * A ≤ 1) :
+    let B := 4 * Real.sqrt 3 * A * (1 + Phi 4 + Phi 0)
+    ∀ m : ℕ, ∀ t ∈ Icc (-(θ / 2)) 0, curvDerivNorm m (S.base.metric t) z ≤
+      shiLocalUniformBound 3 m (B * (θ / 4))
+        (((r / 2) / (4 * Real.exp (9 * B * θ))) * Real.sqrt B /
+          (4 * Real.exp (9 * B * (θ / 4)))) * B / Real.sqrt (θ / 4) ^ m := by
+  let B := 4 * Real.sqrt 3 * A * (1 + Phi 4 + Phi 0)
+  have hQpos : 0 < Q := zero_lt_one.trans_le hQ
+  have hApos : 0 < A := zero_lt_one.trans_le hA
+  have hAQ : 1 ≤ A * Q := by nlinarith
+  have hAQpos : 0 < A * Q := mul_pos hApos hQpos
+  have hB : 0 < B := by dsimp only [B]; positivity [hPhi.pos 4, hPhi.pos 0]
+  have hcs : s - θ / Q ≤ s := sub_le_self _ (div_nonneg hθ.le hQpos.le)
+  have htime' : 6 * C * (s - (s - θ / Q)) * (A * Q) ≤ 1 := by
+    have heq : 6 * C * (s - (s - θ / Q)) * (A * Q) = 6 * C * θ * A := by field_simp; ring
+    rwa [heq]
+  obtain ⟨hrange, gBound, hBoundSlabs, hBoundLast, hterminal, hsol, hRm⟩ :=
+    H.exists_survivor_footprint_flow_curvature_bound first last hle G L hinit K
+      U hKU hq hqQ hPhi hbound hfinal hpinch hpinchFinal hscalar htrace hc hcs htime'
+  let T : SolutionOn (I := ThreeModel)
+      (M := H.backwardSurvivorIncomingFootprint first last hle G K)
+      (RealTimeInterval.closed (s - θ / Q) s hcs) := { base := { metric := gBound } }
+  let f := H.backwardSurvivorIncomingFootprintMap first last hle G K
+  have hf := H.backwardSurvivorIncomingFootprintMap_isLocalDiffeomorph first last hle G K
+  have hrangeball : riemannianBallOf L.metric (f (Ψ z)) (r / Real.sqrt Q) ⊆ range f := by
+    rw [hrange]
+    exact hball
+  have hpinchBound : 4 * Real.sqrt 3 * (A * Q + Phi (4 * (A * Q)) + Phi 0) ≤ B * Q := by
+    have hfour := hPhi.rescale_le hAQ 4
+    change (A * Q)⁻¹ * Phi ((A * Q) * 4) ≤ Phi 4 at hfour
+    have hfour' := (inv_mul_le_iff₀ hAQpos).mp hfour
+    have hzero : Phi 0 ≤ (A * Q) * Phi 0 := by nlinarith [hPhi.pos 0]
+    have hin : A * Q + Phi (4 * (A * Q)) + Phi 0 ≤ (A * Q) * (1 + Phi 4 + Phi 0) := by
+      rw [mul_comm (A * Q) 4] at hfour'
+      nlinarith
+    have hh := mul_le_mul_of_nonneg_left hin (by positivity : 0 ≤ 4 * Real.sqrt 3)
+    dsimp only [B]
+    nlinarith
+  have hcurv : ∀ t ∈ Icc (s - θ / Q) s,
+      ∀ y : H.backwardSurvivorIncomingFootprint first last hle G K,
+        f y ∈ riemannianClosedBallOf L.metric (f (Ψ z)) (r / Real.sqrt Q) → curvDerivNormSq 0 (T.base.metric t) y ≤ (B * Q) ^ 2 := by
+    intro t ht y _
+    apply (hRm t ht y).trans
+    exact pow_le_pow_left₀ (by positivity [hPhi.pos (4 * (A * Q)), hPhi.pos 0]) hpinchBound 2
+  have hshi := shi_curvDerivNorm_scaleMetric_of_localPullMetric_on_time_window T hsol L.metric f hf
+    (H.backwardSurvivorIncomingFootprintMap_injective first last hle G K)
+    hQpos hθ hB hr Subset.rfl Subset.rfl hterminal (Ψ z) hcompact hrangeball hcurv
+  dsimp only
+  intro m t ht
+  have hclock : s + t / Q ∈ Icc (H.time first) s := by
+    have hlo := div_le_div_of_nonneg_right ht.1 hQpos.le
+    have hhi := div_le_div_of_nonneg_right ht.2 hQpos.le
+    simp only [neg_div, zero_div] at hlo hhi
+    constructor
+    · have hhalf : θ / 2 / Q ≤ θ / Q :=
+        div_le_div_of_nonneg_right (by linarith : θ / 2 ≤ θ) hQpos.le
+      linarith
+    · linarith
+  have hpull := H.localPullMetric_backwardSurvivorIncomingFootprint_eq
+    (first := first) (last := last) (hle := hle) (G := G) (L := L)
+    K K gflow gBound hslabs hBoundSlabs hlast hBoundLast Ψ Ψ hΨ hΨ rfl hclock
+  rw [hmetric t ht, localPullMetric_scaleMetric, hpull,
+    ← localPullMetric_scaleMetric, curvDerivNorm_localPullMetric]
+  have hh := hshi m t ht
+  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
+  simpa only [hdim, Nat.cast_ofNat, show (3 : ℝ) ^ 2 = 9 by norm_num] using hh
+
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end
+end
+
+section
+set_option autoImplicit false
+
+section
+
+set_option autoImplicit false
+noncomputable section
+open Set Filter Manifold Bundle TopologicalSpace
+open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature
+open scoped Manifold ContDiff Topology NNReal
+
+namespace DifferentialGeometry.Geometry.Metric
+variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
+
+end DifferentialGeometry.Geometry.Metric
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+
+universe u
+attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
+  PointedRiemannianManifold.smooth PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
+
+theorem exists_eventually_historical_solution_with_curvature_bounds_of_pointed_convergence_on_region
+    (H : ℕ → ObservedHistory.{u}) (last : ∀ i, Fin ((H i).eventCount + 1))
+    {s : ℕ → ℝ} (G : ∀ i, ((H i).stage (last i)).IncomingSlab ((H i).time (last i)) (s i))
+    (x : ∀ i, (G i).terminalRegularOpen)
+    (L : ∀ i, (G i).TerminalLimitMetric)
+    (hinit : ∀ i, (G i).flow.base.metric ((H i).time (last i)) = (H i).initialMetric (last i))
+    (q Q : ℕ → ℝ) (hq : ∀ i, 0 < q i) (hqQ : ∀ i, q i ≤ Q i)
+    (hQ : ∀ i, 1 ≤ Q i)
+    {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel} {phi : ℕ → ℕ}
+    (F : PointedRiemannianConvergenceMaps
+      { obj := fun i => { M := (G i).terminalRegularOpen, basepoint := x i, metric := scaleMetric (Q i) (zero_lt_one.trans_le (hQ i)) (L i).metric } } P phi)
+    {rho : ℝ} (hrho : 0 < rho)
+    (hradial : ∀ z : P.M, riemannianEDistOf P.metric P.basepoint z < ENNReal.ofReal rho)
+    (hcompact : ∀ R : ℝ, 0 ≤ R → R < rho →
+      IsCompact (riemannianClosedBallOf P.metric P.basepoint R))
+    (hupper : ∀ K : Set P.M, IsCompact K → ∀ C : ℝ, 1 < C → ∀ᶠ i in atTop,
+      ∀ z ∈ K, ∀ v : TangentSpace ThreeModel z,
+        (scaleMetric (Q (phi i)) (zero_lt_one.trans_le (hQ (phi i))) (L (phi i)).metric).inner (F.map i z)
+          (mfderiv ThreeModel ThreeModel (F.map i) z v)
+          (mfderiv ThreeModel ThreeModel (F.map i) z v) ≤ C ^ 2 * P.metric.inner z v v)
+    (Phi : ℝ → ℝ) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
+    (U : ∀ n, Set ((H n).stage (last n)).Carrier)
+    (hU : ∀ n, ∀ y ∈ riemannianBallOf
+      (scaleMetric (Q n) (zero_lt_one.trans_le (hQ n)) (L n).metric) (x n) rho, y.val ∈ U n)
+    (hderiv : ∀ n, ∀ j : Fin (H n).eventCount,
+      ∀ (first : Fin ((H n).eventCount + 1)) (hle : first ≤ last n),
+      ∀ hf : first ≤ j.castSucc, ∀ hl : j.succ ≤ last n,
+      ∀ z ∈ U n, ∀ A : BackwardPointTrace (H n) first (last n) hle z,
+      ∀ t ∈ Ioo ((H n).time j.castSucc) ((H n).time j.succ),
+      q n < ((H n).event j).incoming.flow.scalar t
+        (A.point j.castSucc hf (j.castSucc_lt_succ.le.trans hl)) →
+      |derivWithin (fun v => ((H n).event j).incoming.flow.scalar v
+        (A.point j.castSucc hf (j.castSucc_lt_succ.le.trans hl))) (Iic t) t| ≤
+        C * ((H n).event j).incoming.flow.scalar t
+          (A.point j.castSucc hf (j.castSucc_lt_succ.le.trans hl)) ^ 2)
+    (hfinal : ∀ n, ∀ y ∈ U n,
+      ∀ t ∈ Ioo ((H n).time (last n)) (s n), q n < (G n).flow.scalar t y →
+      |derivWithin (fun v => (G n).flow.scalar v y) (Iic t) t| ≤ C * (G n).flow.scalar t y ^ 2)
+    (hpinch : ∀ n, ∀ j : Fin (H n).eventCount, j.succ ≤ last n →
+      Perelman.PhiAlmostNonnegative ((H n).event j).incoming.flow
+        (Ico ((H n).time j.castSucc) ((H n).time j.succ)) Phi)
+    (hpinchFinal : ∀ n, Perelman.PhiAlmostNonnegative (G n).flow
+      (Ico ((H n).time (last n)) (s n)) Phi)
+    (hbuffer : ∀ R : ℝ, 0 < R → R < rho → ∃ r A θ : ℝ,
+      0 < r ∧ R + r < rho ∧ 1 ≤ A ∧ 0 < θ ∧ 6 * C * (A * θ) ≤ 1 ∧ ∀ᶠ i in atTop,
+        IsCompact (riemannianClosedBallOf
+          (scaleMetric (Q (phi i)) (zero_lt_one.trans_le (hQ (phi i))) (L (phi i)).metric)
+          (x (phi i)) (R + r)) ∧
+        (∀ y ∈ riemannianClosedBallOf
+          (scaleMetric (Q (phi i)) (zero_lt_one.trans_le (hQ (phi i))) (L (phi i)).metric)
+          (x (phi i)) (R + r), metricScalarAt (L (phi i)).metric y ≤ 2 * (A * Q (phi i))) ∧
+        ∃ first : Fin ((H (phi i)).eventCount + 1), ∃ hle : first ≤ last (phi i),
+          (∀ y ∈ riemannianClosedBallOf
+            (scaleMetric (Q (phi i)) (zero_lt_one.trans_le (hQ (phi i))) (L (phi i)).metric)
+            (x (phi i)) (R + r),
+            Nonempty (BackwardPointTrace (H (phi i)) first (last (phi i)) hle y.val)) ∧
+          (H (phi i)).time first ≤ s (phi i) - θ / Q (phi i))
+    (V : Opens P.M) (hV : IsCompact (closure (V : Set P.M))) :
+    ∃ R r A θ : ℝ, ∃ hθ : 0 < θ, ∃ B : ℕ → ℝ,
+      0 < R ∧ 0 < r ∧ R + r < rho ∧ 1 ≤ A ∧ 6 * C * (A * θ) ≤ 1 ∧
+      (∀ m, 0 ≤ B m) ∧ ∀ᶠ i in atTop,
+      ∃ first : Fin ((H (phi i)).eventCount + 1), ∃ hle : first ≤ last (phi i),
+      ∃ (Ψ : V → (H (phi i)).backwardSurvivorIncomingFootprint first (last (phi i)) hle
+        (G (phi i)) (riemannianClosedBallOf
+          (scaleMetric (Q (phi i)) (zero_lt_one.trans_le (hQ (phi i))) (L (phi i)).metric) (x (phi i)) (R + r)))
+        (hΨ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Ψ)
+        (hFv : IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : V => F.map i z.val))
+        (gflow : ℝ → SmoothRiemannianMetric ThreeModel
+          ((H (phi i)).backwardSurvivorIncomingFootprint first (last (phi i)) hle
+            (G (phi i)) (riemannianClosedBallOf
+              (scaleMetric (Q (phi i)) (zero_lt_one.trans_le (hQ (phi i))) (L (phi i)).metric) (x (phi i)) (R + r))))
+        (S : SolutionOn (I := ThreeModel) (M := V)
+          (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le))),
+        (V : Set P.M) ⊆ F.source i ∧
+        IsCompact (riemannianClosedBallOf
+          (scaleMetric (Q (phi i)) (zero_lt_one.trans_le (hQ (phi i))) (L (phi i)).metric)
+          (x (phi i)) (R + r)) ∧
+        (∀ y ∈ riemannianClosedBallOf
+          (scaleMetric (Q (phi i)) (zero_lt_one.trans_le (hQ (phi i))) (L (phi i)).metric)
+          (x (phi i)) (R + r), metricScalarAt (L (phi i)).metric y ≤ 2 * (A * Q (phi i))) ∧
+        (∀ y ∈ riemannianClosedBallOf
+          (scaleMetric (Q (phi i)) (zero_lt_one.trans_le (hQ (phi i))) (L (phi i)).metric) (x (phi i)) (R + r),
+          Nonempty (BackwardPointTrace (H (phi i)) first (last (phi i)) hle y.val)) ∧
+        (H (phi i)).time first ≤ s (phi i) - θ / Q (phi i) ∧
+        Function.Injective Ψ ∧
+        (H (phi i)).backwardSurvivorIncomingFootprintMap first (last (phi i)) hle
+          (G (phi i)) (riemannianClosedBallOf
+            (scaleMetric (Q (phi i)) (zero_lt_one.trans_le (hQ (phi i))) (L (phi i)).metric) (x (phi i)) (R + r)) ∘ Ψ =
+              (fun z : V => F.map i z.val) ∧
+        IsSolutionOn S ∧
+        S.base.metric 0 = localPullMetric
+          (scaleMetric (Q (phi i)) (zero_lt_one.trans_le (hQ (phi i))) (L (phi i)).metric)
+          (fun z : V => F.map i z.val) hFv ∧
+        (∀ t, S.base.metric t = localPullMetric
+          (scaleMetric (Q (phi i)) (zero_lt_one.trans_le (hQ (phi i))) (gflow (s (phi i) + t / Q (phi i)))) Ψ hΨ) ∧
+        (∀ (j : Fin (H (phi i)).eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ last (phi i)),
+          ∀ t ∈ Icc ((H (phi i)).time j.castSucc) ((H (phi i)).time j.succ),
+            gflow t = (((H (phi i)).backwardSurvivorSlabMetric first (last (phi i)) hle j hf hl t).restrictOpen ((H (phi i)).backwardSurvivorIncomingDomain first (last (phi i)) hle
+                (G (phi i)))).restrictOpen
+                  ((H (phi i)).backwardSurvivorIncomingFootprint first (last (phi i)) hle
+                    (G (phi i)) (riemannianClosedBallOf
+                      (scaleMetric (Q (phi i)) (zero_lt_one.trans_le (hQ (phi i))) (L (phi i)).metric) (x (phi i)) (R + r)))) ∧
+        (∀ t ∈ Icc ((H (phi i)).time (last (phi i))) (s (phi i)),
+          gflow t = ((H (phi i)).backwardSurvivorIncomingMetric first (last (phi i)) hle
+            (G (phi i)) (L (phi i)) t).restrictOpen
+              ((H (phi i)).backwardSurvivorIncomingFootprint first (last (phi i)) hle
+                (G (phi i)) (riemannianClosedBallOf
+                  (scaleMetric (Q (phi i)) (zero_lt_one.trans_le (hQ (phi i))) (L (phi i)).metric) (x (phi i)) (R + r)))) ∧
+        gflow (s (phi i)) = localPullMetric (L (phi i)).metric
+          ((H (phi i)).backwardSurvivorIncomingFootprintMap first (last (phi i)) hle
+            (G (phi i)) (riemannianClosedBallOf
+              (scaleMetric (Q (phi i)) (zero_lt_one.trans_le (hQ (phi i))) (L (phi i)).metric) (x (phi i)) (R + r)))
+          ((H (phi i)).backwardSurvivorIncomingFootprintMap_isLocalDiffeomorph first (last (phi i)) hle
+            (G (phi i)) (riemannianClosedBallOf
+              (scaleMetric (Q (phi i)) (zero_lt_one.trans_le (hQ (phi i))) (L (phi i)).metric) (x (phi i)) (R + r))) ∧
+        ∀ m : ℕ, ∀ t ∈ Icc (-(θ / 2)) 0, ∀ z : V,
+          curvDerivNorm m (S.base.metric t) z ≤ B m := by
+  obtain ⟨R, hR, hRrho, hmaps⟩ :=
+    F.exists_eventually_image_compact_subset_inner_ball hrho hradial hcompact hupper hV
+  obtain ⟨r, A, θ, hr, hRr, hA, hθ, htime, hbuffer⟩ := hbuffer R hR hRrho
+  let b := 4 * Real.sqrt 3 * A * (1 + Phi 4 + Phi 0)
+  let B : ℕ → ℝ := fun m => shiLocalUniformBound 3 m (b * (θ / 4))
+    (((r / 2) / (4 * Real.exp (9 * b * θ))) * Real.sqrt b /
+      (4 * Real.exp (9 * b * (θ / 4)))) * b / Real.sqrt (θ / 4) ^ m
+  have hb : 0 < b := by dsimp only [b]; positivity [hPhi.pos 4, hPhi.pos 0]
+  refine ⟨R, r, A, θ, hθ, B, hR, hr, hRr, hA, htime, fun m => ?_, ?_⟩
+  · exact div_nonneg (mul_nonneg (shiLocalUniformBound_nonneg _ _ _ _) hb.le) (by positivity)
+  filter_upwards [hmaps, hbuffer] with i hi hbi
+  obtain ⟨hK, hscalar, first, hle, htrace, hstart⟩ := hbi
+  let K := riemannianClosedBallOf
+    (scaleMetric (Q (phi i)) (zero_lt_one.trans_le (hQ (phi i))) (L (phi i)).metric)
+    (x (phi i)) (R + r)
+  have hKU : ∀ y ∈ K, y.val ∈ U (phi i) := fun y hy =>
+    hU (phi i) y (DifferentialGeometry.riemannianClosedBallOf_subset_riemannianBallOf_of_lt _ _ hRr hrho hy)
+  let Fv : V → (G (phi i)).terminalRegularOpen := fun z => F.map i z.val
+  have hFv : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Fv := by
+    apply DifferentialGeometry.isLocalDiffeomorph_restrict_open V
+    intro z
+    exact (F.partialDiffeomorph i).isLocalDiffeomorphAt ThreeModel ThreeModel ∞
+      (hi.1 (subset_closure z.property))
+  have hinjF : Function.Injective Fv := by
+    intro z w heq
+    apply Subtype.ext
+    exact (F.partialDiffeomorph i).toPartialEquiv.injOn
+      (hi.1 (subset_closure z.property)) (hi.1 (subset_closure w.property)) heq
+  have hnear (z : V) : riemannianEDistOf
+      (scaleMetric (Q (phi i)) (zero_lt_one.trans_le (hQ (phi i))) (L (phi i)).metric)
+      (x (phi i)) (Fv z) < ENNReal.ofReal R := hi.2 ⟨z.val, subset_closure z.property, rfl⟩
+  have himage (z : V) : Fv z ∈ interior K := by
+    apply Geometry.Metric.riemannianBallOf_subset_interior_riemannianClosedBallOf _ _ _
+    exact (hnear z).trans_le (ENNReal.ofReal_le_ofReal (by linarith : R ≤ R + r))
+  obtain ⟨Ψ, hΨ, gflow, S, hPsi, hmap, hS, hzero, hmetric, hslabs, hlast, hterminal⟩ :=
+    (H (phi i)).exists_historical_localPullback_solution_from_incoming_slab first (last (phi i)) hle
+      (G (phi i)) (L (phi i)) (hinit (phi i)) K htrace Fv hFv himage
+      (zero_lt_one.trans_le (hQ (phi i))) hθ.le hstart
+  have hinj : Function.Injective Ψ := by
+    rw [hPsi]
+    exact (H (phi i)).backwardSurvivorIncomingFootprintLift_injective first (last (phi i)) hle
+      (G (phi i)) K htrace Fv himage hinjF
+  refine ⟨first, hle, Ψ, hΨ, hFv, gflow, S, (fun z hz => hi.1 (subset_closure hz)), hK, hscalar, htrace, hstart, hinj, hmap, hS, hzero,
+    hmetric, hslabs, hlast, hterminal, ?_⟩
+  intro m t ht z
+  obtain ⟨hcompactZ, hballZ⟩ :=
+    Geometry.Metric.isCompact_riemannianClosedBallOf_and_subset_interior_scaledClosedBall_of_mem_scaledBall (L (phi i)).metric
+    (zero_lt_one.trans_le (hQ (phi i))) hR hr hK (hnear z)
+  have hpoint : (H (phi i)).backwardSurvivorIncomingFootprintMap first (last (phi i)) hle
+      (G (phi i)) K (Ψ z) = Fv z := congrFun hmap z
+  have hqAQ : q (phi i) ≤ A * Q (phi i) :=
+    (hqQ (phi i)).trans (le_mul_of_one_le_left (by linarith [hQ (phi i)]) hA)
+  have h := (H (phi i)).curvDerivNorm_historical_localPullback_le_of_backward_point_trace
+    first (last (phi i)) hle (G (phi i)) (L (phi i)) (hinit (phi i)) K gflow hslabs hlast Ψ hΨ S
+    (C := C)
+    hr (hq (phi i)) hqAQ (hQ (phi i)) hA hθ (fun t _ => hmetric t) z
+    (by simpa only [hpoint] using hcompactZ) (by simpa only [hpoint] using hballZ) hPhi
+    (U (phi i)) hKU (fun j hf hl => hderiv (phi i) j first hle hf hl)
+    (fun y hy => hfinal (phi i) y.val (hKU y hy))
+    (fun j _ hl => hpinch (phi i) j hl) (hpinchFinal (phi i)) hscalar htrace hstart
+    (by nlinarith [htime])
+  exact h m t ht
+
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+
+end
+end
+end
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
