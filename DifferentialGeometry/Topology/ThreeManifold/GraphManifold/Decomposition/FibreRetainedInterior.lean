@@ -158,17 +158,8 @@ variable (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) G.cutCarrier.mo
 variable (h3 : {p | ‖p.1.down‖ ≤ 3} ⊆ φ.source)
 variable (hI : φ.target ⊆ G.cutCarrier.interior)
 
-def retainedInteriorReconstructionPD :
-    PartialDiffeomorph G.cutCarrier.model W.model G.cutCarrier.Carrier W.Carrier ∞ :=
-  let x := G.tubeInteriorPoint φ h3 hI
-  let a := DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph
-    G.cutCarrier.model G.cutCarrier.interior ⟨x⟩
-  let b := DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph
-    W.model G.interiorImage ⟨G.interiorDiffeomorph x⟩
-  (a.symm.trans G.interiorDiffeomorph.toPartialDiffeomorph).trans b
-
 private theorem retainedInteriorReconstructionPD_source :
-    (G.retainedInteriorReconstructionPD φ h3 hI).source = G.cutCarrier.interior := by
+    (G.rawInteriorPartialDiffeomorph φ h3 hI).source = G.cutCarrier.interior := by
   let x := G.tubeInteriorPoint φ h3 hI
   let a := DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph
     G.cutCarrier.model G.cutCarrier.interior ⟨x⟩
@@ -184,7 +175,7 @@ private theorem retainedInteriorReconstructionPD_source :
 
 private theorem retainedInteriorReconstructionPD_apply (y : G.cutCarrier.Carrier)
     (hy : y ∈ G.cutCarrier.interior) :
-    G.retainedInteriorReconstructionPD φ h3 hI y = G.reconstruction (G.pairing.quotientMap y) := by
+    G.rawInteriorPartialDiffeomorph φ h3 hI y = G.reconstruction (G.pairing.quotientMap y) := by
   let x := G.tubeInteriorPoint φ h3 hI
   change (G.interiorDiffeomorph
     ((DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph
@@ -194,7 +185,7 @@ private theorem retainedInteriorReconstructionPD_apply (y : G.cutCarrier.Carrier
 
 private theorem retainedInteriorReconstruction_closed_iff (x : G.cutCarrier.Carrier)
     (hx : x ∈ G.cutCarrier.interior) :
-    G.retainedInteriorReconstructionPD φ h3 hI x ∈
+    G.rawInteriorPartialDiffeomorph φ h3 hI x ∈
         (G.transportRegularFibreTube φ h3 hI) ''
           {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 1} ↔
       x ∈ φ '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 1} := by
@@ -206,13 +197,13 @@ private theorem retainedInteriorReconstruction_closed_iff (x : G.cutCarrier.Carr
       change ‖p.1.down‖ ≤ 1 at hp
       linarith)
     have hyI : y ∈ G.cutCarrier.interior := he ▸ hI (φ.map_source hps)
-    have hyD : y ∈ (G.retainedInteriorReconstructionPD φ h3 hI).source := by
+    have hyD : y ∈ (G.rawInteriorPartialDiffeomorph φ h3 hI).source := by
       rw [G.retainedInteriorReconstructionPD_source]
       exact hyI
-    have hxD : x ∈ (G.retainedInteriorReconstructionPD φ h3 hI).source := by
+    have hxD : x ∈ (G.rawInteriorPartialDiffeomorph φ h3 hI).source := by
       rw [G.retainedInteriorReconstructionPD_source]
       exact hx
-    have heq : y = x := (G.retainedInteriorReconstructionPD φ h3 hI).injOn hyD hxD
+    have heq : y = x := (G.rawInteriorPartialDiffeomorph φ h3 hI).injOn hyD hxD
       ((G.retainedInteriorReconstructionPD_apply φ h3 hI y hyI).trans hy)
     exact ⟨p, hp, he.trans heq⟩
   · intro hxclosed
@@ -272,7 +263,7 @@ private theorem retainedInverse_inclusion (x : K.Carrier) (hx : x ∈ O_K.target
   exact he.symm
 
 def fibreRetainedInteriorPD : PartialDiffeomorph K.model L.model K.Carrier L.Carrier ∞ :=
-  (O_K.symm.trans (G.retainedInteriorReconstructionPD φ h3 hI)).trans O_L
+  (O_K.symm.trans (G.rawInteriorPartialDiffeomorph φ h3 hI)).trans O_L
 
 include hι hK hboundary hOKs hOKt hOLs in
 theorem fibreRetainedInteriorPD_source :
@@ -280,7 +271,7 @@ theorem fibreRetainedInteriorPD_source :
   ext x
   constructor
   · rintro ⟨⟨hx, hy⟩, hz⟩
-    change O_K.symm x ∈ (G.retainedInteriorReconstructionPD φ h3 hI).source at hy
+    change O_K.symm x ∈ (G.rawInteriorPartialDiffeomorph φ h3 hI).source at hy
     have hyI : O_K.symm x ∈ G.cutCarrier.interior := by
       rwa [G.retainedInteriorReconstructionPD_source] at hy
     have hl := O_K.symm.isLocalDiffeomorphAt K.model G.cutCarrier.model ∞ hx
@@ -293,11 +284,11 @@ theorem fibreRetainedInteriorPD_source :
     have hl := O_K.symm.isLocalDiffeomorphAt K.model G.cutCarrier.model ∞ hx
     have hyI : O_K.symm x ∈ G.cutCarrier.interior :=
       (hl.isInteriorPoint_iff (by simp)).mp hxI
-    have hyD : O_K.symm x ∈ (G.retainedInteriorReconstructionPD φ h3 hI).source := by
+    have hyD : O_K.symm x ∈ (G.rawInteriorPartialDiffeomorph φ h3 hI).source := by
       rw [G.retainedInteriorReconstructionPD_source]
       exact hyI
     refine ⟨⟨hx, hyD⟩, ?_⟩
-    change G.retainedInteriorReconstructionPD φ h3 hI (O_K.symm x) ∈ O_L.source
+    change G.rawInteriorPartialDiffeomorph φ h3 hI (O_K.symm x) ∈ O_L.source
     rw [hOLs]
     apply mt (G.retainedInteriorReconstruction_closed_iff φ h3 hI (O_K.symm x) hyI).mp
     have hyoff := O_K.map_target hx
@@ -309,10 +300,10 @@ theorem fibreRetainedInteriorPD_apply (x : K.Carrier)
     G.fibreRetainedInteriorPD φ h3 hI K O_K L O_L x = ρ (Quotient.mk'' x) := by
   apply hjL.injective
   have hnative := hx.1.2
-  change O_K.symm x ∈ (G.retainedInteriorReconstructionPD φ h3 hI).source at hnative
+  change O_K.symm x ∈ (G.rawInteriorPartialDiffeomorph φ h3 hI).source at hnative
   rw [G.retainedInteriorReconstructionPD_source] at hnative
-  have he := hOLi (G.retainedInteriorReconstructionPD φ h3 hI (O_K.symm x)) hx.2
-  change jL (O_L (G.retainedInteriorReconstructionPD φ h3 hI (O_K.symm x))) = _
+  have he := hOLi (G.rawInteriorPartialDiffeomorph φ h3 hI (O_K.symm x)) hx.2
+  change jL (O_L (G.rawInteriorPartialDiffeomorph φ h3 hI (O_K.symm x))) = _
   rw [he, G.retainedInteriorReconstructionPD_apply φ h3 hI _ hnative,
     G.retainedInverse_inclusion K ι O_K hOKi x hx.1.1, hρ]
 
