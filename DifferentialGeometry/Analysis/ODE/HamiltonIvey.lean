@@ -137,18 +137,6 @@ theorem hasDerivAt_pinchingRatioLog_of_reaction
     (hasDerivWithinAt_pinchingRatioLog_of_reaction hn
       hl.hasDerivWithinAt hm.hasDerivWithinAt hn'.hasDerivWithinAt)
 
-theorem deriv_pinchingRatioLog_of_reaction
-    {l m n : ℝ → ℝ} {t a b : ℝ}
-    (hn : n t ≠ 0)
-    (hl : HasDerivAt l (a * l t + b * (l t ^ 2 + m t * n t)) t)
-    (hm : HasDerivAt m (a * m t + b * (m t ^ 2 + l t * n t)) t)
-    (hn' : HasDerivAt n (a * n t + b * (n t ^ 2 + l t * m t)) t) :
-    deriv (fun s => (l s + m s + n s) / (-n s) - Real.log (-n s)) t =
-      b * (-n t) - a + b *
-        (l t * m t * (l t + m t - n t) - n t * (l t ^ 2 + m t ^ 2)) /
-          (-n t) ^ 2 :=
-  (hasDerivAt_pinchingRatioLog_of_reaction hn hl hm hn').deriv
-
 theorem deriv_pinchingRatioLog_ge_of_reaction
     {l m n : ℝ → ℝ} {t a b : ℝ}
     (hnl : n t ≤ l t) (hnm : n t ≤ m t) (hn : n t < 0)
@@ -158,7 +146,7 @@ theorem deriv_pinchingRatioLog_ge_of_reaction
     (hn' : HasDerivAt n (a * n t + b * (n t ^ 2 + l t * m t)) t) :
     b * (-n t) - a ≤
       deriv (fun s => (l s + m s + n s) / (-n s) - Real.log (-n s)) t := by
-  rw [deriv_pinchingRatioLog_of_reaction hn.ne hl hm hn']
+  rw [(hasDerivAt_pinchingRatioLog_of_reaction hn.ne hl hm hn').deriv]
   have hraw := hamilton_ivey_algebraic_inequality hnl hnm hn.le
   have hpi : 0 ≤ l t * m t * (l t + m t - n t) - n t * (l t ^ 2 + m t ^ 2) := by
     nlinarith only [hraw]

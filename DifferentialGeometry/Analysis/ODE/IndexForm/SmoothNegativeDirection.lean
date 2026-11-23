@@ -111,18 +111,12 @@ private theorem splitWeight_hasDeriv {c δ t : ℝ} :
   exact (hvalue.comp t harg).congr_of_eventuallyEq <|
     Filter.Eventually.of_forall fun s => by rfl
 
-private theorem splitWeight_deriv {c δ t : ℝ} :
-    deriv (splitWeight c δ) t =
-      deriv DifferentialGeometry.Analysis.CutoffProfile.value
-          (1 + (t - (c - δ)) / (2 * δ)) * (1 / (2 * δ)) :=
-  splitWeight_hasDeriv.deriv
-
 private theorem splitWeight_deriv_le
     {c δ Cη t : ℝ} (hδ : 0 < δ)
     (hCη : ∀ s : ℝ,
       |deriv DifferentialGeometry.Analysis.CutoffProfile.value s| ≤ Cη) :
     |deriv (splitWeight c δ) t| ≤ Cη / (2 * δ) := by
-  rw [splitWeight_deriv, abs_mul, abs_of_pos
+  rw [(splitWeight_hasDeriv (c := c) (δ := δ) (t := t)).deriv, abs_mul, abs_of_pos
     (by positivity : 0 < (1 / (2 * δ) : ℝ))]
   simpa only [div_eq_mul_inv, one_mul] using
     (mul_le_mul_of_nonneg_right

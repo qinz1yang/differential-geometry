@@ -42,10 +42,6 @@ private theorem hasDerivAt_mul_comp_sq {P : ℝ → ℝ} (hP : ContDiff ℝ ∞ 
   convert h3 using 1
   ring
 
-private theorem deriv_mul_comp_sq {P : ℝ → ℝ} (hP : ContDiff ℝ ∞ P) (r : ℝ) :
-    deriv (fun r : ℝ => r * P (r ^ 2)) r = P (r ^ 2) + 2 * r ^ 2 * deriv P (r ^ 2) :=
-  (hasDerivAt_mul_comp_sq hP r).deriv
-
 private theorem strictMonoOn_radialProfile {P : ℝ → ℝ} (hP : ContDiff ℝ ∞ P)
     (hmono : ∀ r, 0 ≤ r → r ≤ 1 → 0 < deriv (fun r : ℝ => r * P (r ^ 2)) r) :
     StrictMonoOn (fun r : ℝ => r * P (r ^ 2)) (Icc 0 1) := by
@@ -346,7 +342,7 @@ theorem bijective_fderiv_radial_profile_cylinder_of_differentiableAt
     apply bijective_fderiv_radialProfile hP
     · exact (hPpos _ (by positivity) (by nlinarith [norm_nonneg p.1])).ne'
     · have h := hPmono ‖p.1‖ (norm_nonneg p.1) hp
-      rw [deriv_mul_comp_sq hP] at h
+      rw [(hasDerivAt_mul_comp_sq hP _).deriv] at h
       exact h.ne'
   have hslice : Bijective (fderiv ℝ (fun z : E₂ => rot (β p.2) (P (‖z‖ ^ 2) • z)) p.1) := by
     have hcomp : (fun z : E₂ => rot (β p.2) (P (‖z‖ ^ 2) • z)) =
