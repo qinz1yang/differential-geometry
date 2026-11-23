@@ -26,10 +26,6 @@ universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 
-theorem le_sum_abs {n : ℕ} (f : Fin n → ℝ) (i : Fin n) : f i ≤ ∑ j, |f j| :=
-  (le_abs_self _).trans
-    (Finset.single_le_sum (f := fun j => |f j|) (fun j _ => abs_nonneg (f j)) (Finset.mem_univ i))
-
 theorem exists_bufferedCores_of_family {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     (hHG03 : ∀ H : FiniteVolumeHyperbolicModel.{u}, Nonempty (HyperbolicTruncation H))
@@ -79,9 +75,15 @@ theorem exists_bufferedCores_of_family {P : OrientedThreeStage.{u}} {g : P.Metri
       Finset.sum_nonneg fun j _ => abs_nonneg _⟩
   have hs0pos : 0 < s₀ := by rw [hs₀]; linarith [habs.1, habs.2.1, habs.2.2.1, habs.2.2.2.1]
   have hstart : ∀ i, start i ≤ s₀ := fun i => by
-    rw [hs₀]; linarith [le_sum_abs start i, habs.1, habs.2.1, habs.2.2.1, habs.2.2.2.2]
+    rw [hs₀]; linarith [(le_abs_self (start i)).trans
+      (Finset.single_le_sum (f := fun j => |start j|) (fun j _ => abs_nonneg (start j))
+        (Finset.mem_univ i)),
+      habs.1, habs.2.1, habs.2.2.1, habs.2.2.2.2]
   have hTwle : ∀ i, Tw i ≤ s₀ := fun i => by
-    rw [hs₀]; linarith [le_sum_abs Tw i, habs.1, habs.2.1, habs.2.2.1, habs.2.2.2.1]
+    rw [hs₀]; linarith [(le_abs_self (Tw i)).trans
+      (Finset.single_le_sum (f := fun j => |Tw j|) (fun j _ => abs_nonneg (Tw j))
+        (Finset.mem_univ i)),
+      habs.1, habs.2.1, habs.2.2.1, habs.2.2.2.1]
   have hTd : Td ≤ s₀ := by
     rw [hs₀]; linarith [le_abs_self Td, habs.2.1, habs.2.2.1, habs.2.2.2.1, habs.2.2.2.2]
   have hTc : Tc ≤ s₀ := by
@@ -134,7 +136,11 @@ theorem exists_bufferedCores_of_family {P : OrientedThreeStage.{u}} {g : P.Metri
     have hs : 0 ≤ ∑ j, |Te j| := Finset.sum_nonneg fun j _ => abs_nonneg _
     rw [hA]
     have h1 := DifferentialGeometry.Analysis.sum_le_half (fun i => α i t) hε fun i =>
-      (hTe i t (by linarith [le_sum_abs Te i, abs_nonneg Tβ])).le
+      (hTe i t (by
+        have hTs := (le_abs_self (Te i)).trans
+          (Finset.single_le_sum (f := fun j => |Te j|) (fun j _ => abs_nonneg (Te j))
+            (Finset.mem_univ i))
+        linarith [hTs, abs_nonneg Tβ])).le
     linarith [hTβ t (by linarith [le_abs_self Tβ])]
   refine ⟨{
     count := count
