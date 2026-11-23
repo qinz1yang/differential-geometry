@@ -9,6 +9,7 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.MatrixInverseDerivativ
 public import Mathlib.LinearAlgebra.Dual.Basis
 public import DifferentialGeometry.Geometry.Metric.Duality
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric.Defs
 
 @[expose] public section
 
@@ -26,30 +27,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-def dualToCotangentLinear {x : M} :
-    Module.Dual Real (TangentSpace I x) →ₗ[Real] Tensor0SSpace 1 I x where
-  toFun := dualToCotangent (I := I)
-  map_add' α β := by
-    apply cotangentToDualLinear_injective (I := I) (x := x)
-    ext X
-    change (α + β) X = α X + β X
-    rfl
-  map_smul' c α := by
-    apply cotangentToDualLinear_injective (I := I) (x := x)
-    ext X
-    change (c • α) X = c * α X
-    rfl
-
 @[simp] theorem dualToCotangentLinear_apply {x : M}
     (α : Module.Dual Real (TangentSpace I x)) :
     dualToCotangentLinear (I := I) α = dualToCotangent (I := I) α := by
   rfl
-
-noncomputable def basisInvMetric {Idx : Type*}
-    (g : SmoothRiemannianMetric I M) (x : M)
-    (basis : Module.Basis Idx Real (TangentSpace I x))
-    (i j : Idx) : Real :=
-  basis.coord j ((tangentFlatEquiv (I := I) g x).symm (basis.coord i))
 
 theorem basisInvMetric_symm {Idx : Type*}
     (g : SmoothRiemannianMetric I M) (x : M)
@@ -270,16 +251,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite �
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-def inverseMetricSharpFib (g : SmoothRiemannianMetric I M) (x : M) :
-    Tensor0SSpace 1 I x →L[ℝ] TangentSpace I x :=
-  LinearMap.toContinuousLinearMap
-    { toFun := fun α => metricSharp (I := I) g x (cotangentToDualLinear (I := I) (x := x) α)
-      map_add' := fun α β => by
-        rw [map_add (cotangentToDualLinear (I := I) (x := x))]
-        rw [metricSharp_def, metricSharp_def, metricSharp_def, map_add]
-      map_smul' := fun c α => by
-        rw [map_smul (cotangentToDualLinear (I := I) (x := x))]
-        rw [metricSharp_def, metricSharp_def, map_smul]; rfl }
 @[simp] lemma inverseMetricSharpFib_apply (g : SmoothRiemannianMetric I M) (x : M)
     (α : Tensor0SSpace 1 I x) :
     inverseMetricSharpFib (I := I) g x α =
@@ -305,9 +276,6 @@ lemma inverseMetricSharpFib_ne_zero_of_ne_zero (g : SmoothRiemannianMetric I M) 
     rw [← inverseMetricSharpFib_inner (I := I) g x α w, hzero]
     simp
   exact cotangentToDualLinear_injective (I := I) (x := x) (by rw [hdual, map_zero])
-def cometricBilin (g : SmoothRiemannianMetric I M) (x : M)
-    (α β : Tensor0SSpace 1 I x) : ℝ :=
-  g.inner x (inverseMetricSharpFib (I := I) g x α) (inverseMetricSharpFib (I := I) g x β)
 lemma cometricBilin_eq_inner_sharp (g : SmoothRiemannianMetric I M) (x : M)
     (α β : Tensor0SSpace 1 I x) :
     cometricBilin (I := I) g x α β =

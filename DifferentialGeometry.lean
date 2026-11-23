@@ -19633,6 +19633,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.ClosedBallTensorN
 public import DifferentialGeometry.Geometry.Metric.TensorInner.CometricTraceFrame
 public import DifferentialGeometry.Geometry.Metric.TensorInner.ContractionNorm
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric.Defs
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetricField
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Derivative
