@@ -63,21 +63,6 @@ def extendOpens (U : TopologicalSpace.Opens M) (f : U → U) (y : M) : M :=
   haveI := Classical.propDecidable
   if h : y ∈ U then (f ⟨y, h⟩).val else y
 
-omit [IsManifold I ∞ M] [T2Space M] in
-theorem extendOpens_of_mem (U : TopologicalSpace.Opens M) (f : U → U) (x : U) :
-    extendOpens U f x = (f x).val := by
-  rw [extendOpens, dite_eq_left_of_eq_true (eq_true x.property)]
-
-omit [IsManifold I ∞ M] [T2Space M] in
-theorem extendOpens_of_not_mem (U : TopologicalSpace.Opens M) (f : U → U) {y : M} (hy : y ∉ U) :
-    extendOpens U f y = y := by
-  rw [extendOpens, dite_eq_right_of_eq_false (eq_false hy)]
-
-omit [IsManifold I ∞ M] [T2Space M] in
-theorem extendOpens_of_mem' (U : TopologicalSpace.Opens M) (f : U → U) {y : M} (hy : y ∈ U) :
-    extendOpens U f y = (f ⟨y, hy⟩).val :=
-  extendOpens_of_mem U f ⟨y, hy⟩
-
 omit [IsManifold I ∞ M] in
 theorem contMDiff_extendOpens (U : TopologicalSpace.Opens M) {f : U → U}
     (hf : ContMDiff I I ∞ f) {K : Set U} (hK : IsCompact K) (hfix : ∀ x, x ∉ K → f x = x) :
@@ -86,7 +71,8 @@ theorem contMDiff_extendOpens (U : TopologicalSpace.Opens M) {f : U → U}
   by_cases hy : y ∈ U
   · have h : ContMDiffAt I I ∞ (fun x : U => extendOpens U f x) ⟨y, hy⟩ := by
       have he : (fun x : U => extendOpens U f x) = fun x => (f x).val :=
-        funext (extendOpens_of_mem U f)
+        funext fun x => show extendOpens U f x = (f x).val from by
+          rw [extendOpens, dite_eq_left_of_eq_true (eq_true x.property)]
       rw [he]
       exact (contMDiff_subtype_val.comp hf).contMDiffAt
     exact contMDiffAt_subtype_iff.mp h
@@ -98,9 +84,12 @@ theorem contMDiff_extendOpens (U : TopologicalSpace.Opens M) {f : U → U}
     have hev : extendOpens U f =ᶠ[𝓝 y] id := by
       filter_upwards [hKc.isOpen_compl.mem_nhds hyK] with z hz
       by_cases hzU : z ∈ U
-      · rw [extendOpens_of_mem' U f hzU, hfix ⟨z, hzU⟩ (fun h => hz ⟨_, h, rfl⟩)]
+      · rw [show extendOpens U f z = (f ⟨z, hzU⟩).val from by
+            rw [extendOpens, dite_eq_left_of_eq_true (eq_true hzU)],
+          hfix ⟨z, hzU⟩ (fun h => hz ⟨_, h, rfl⟩)]
         rfl
-      · exact extendOpens_of_not_mem U f hzU
+      · exact show extendOpens U f z = z from by
+          rw [extendOpens, dite_eq_right_of_eq_false (eq_false hzU)]
     exact contMDiffAt_id.congr_of_eventuallyEq hev
 
 omit [IsManifold I ∞ M] in
@@ -115,26 +104,42 @@ theorem exists_extend_of_isCompact (U : TopologicalSpace.Opens M) (Ψ : U ≃ₘ
   have hleft : ∀ y, extendOpens U Ψ.symm (extendOpens U Ψ y) = y := by
     intro y
     by_cases hy : y ∈ U
-    · rw [extendOpens_of_mem' U _ hy, extendOpens_of_mem U Ψ.symm (Ψ ⟨y, hy⟩),
+    · rw [show extendOpens U Ψ y = (Ψ ⟨y, hy⟩).val from by
+          rw [extendOpens, dite_eq_left_of_eq_true (eq_true hy)],
+        show extendOpens U Ψ.symm (Ψ ⟨y, hy⟩) = (Ψ.symm (Ψ ⟨y, hy⟩)).val from by
+          rw [extendOpens, dite_eq_left_of_eq_true (eq_true (Ψ ⟨y, hy⟩).property)],
         Ψ.symm_apply_apply]
-    · rw [extendOpens_of_not_mem U _ hy, extendOpens_of_not_mem U _ hy]
+    · rw [show extendOpens U Ψ y = y from by
+          rw [extendOpens, dite_eq_right_of_eq_false (eq_false hy)],
+        show extendOpens U Ψ.symm y = y from by
+          rw [extendOpens, dite_eq_right_of_eq_false (eq_false hy)]]
   have hright : ∀ y, extendOpens U Ψ (extendOpens U Ψ.symm y) = y := by
     intro y
     by_cases hy : y ∈ U
-    · rw [extendOpens_of_mem' U _ hy, extendOpens_of_mem U Ψ (Ψ.symm ⟨y, hy⟩),
+    · rw [show extendOpens U Ψ.symm y = (Ψ.symm ⟨y, hy⟩).val from by
+          rw [extendOpens, dite_eq_left_of_eq_true (eq_true hy)],
+        show extendOpens U Ψ (Ψ.symm ⟨y, hy⟩) = (Ψ (Ψ.symm ⟨y, hy⟩)).val from by
+          rw [extendOpens, dite_eq_left_of_eq_true (eq_true (Ψ.symm ⟨y, hy⟩).property)],
         Ψ.apply_symm_apply]
-    · rw [extendOpens_of_not_mem U _ hy, extendOpens_of_not_mem U _ hy]
+    · rw [show extendOpens U Ψ.symm y = y from by
+          rw [extendOpens, dite_eq_right_of_eq_false (eq_false hy)],
+        show extendOpens U Ψ y = y from by
+          rw [extendOpens, dite_eq_right_of_eq_false (eq_false hy)]]
   refine ⟨{ toFun := extendOpens U Ψ
             invFun := extendOpens U Ψ.symm
             left_inv := hleft
             right_inv := hright
             contMDiff_toFun := contMDiff_extendOpens U Ψ.contMDiff hK hfix
             contMDiff_invFun := contMDiff_extendOpens U Ψ.symm.contMDiff hK hfix' },
-    fun x => extendOpens_of_mem U Ψ x, fun y hy => ?_⟩
+    fun x => show extendOpens U Ψ x = (Ψ x).val from by
+      rw [extendOpens, dite_eq_left_of_eq_true (eq_true x.property)], fun y hy => ?_⟩
   change extendOpens U Ψ y = y
   by_cases hyU : y ∈ U
-  · rw [extendOpens_of_mem' U _ hyU, hfix ⟨y, hyU⟩ (fun h => hy ⟨_, h, rfl⟩)]
-  · exact extendOpens_of_not_mem U _ hyU
+  · rw [show extendOpens U Ψ y = (Ψ ⟨y, hyU⟩).val from by
+        rw [extendOpens, dite_eq_left_of_eq_true (eq_true hyU)],
+      hfix ⟨y, hyU⟩ (fun h => hy ⟨_, h, rfl⟩)]
+  · exact show extendOpens U Ψ y = y from by
+      rw [extendOpens, dite_eq_right_of_eq_false (eq_false hyU)]
 
 end Extend
 
