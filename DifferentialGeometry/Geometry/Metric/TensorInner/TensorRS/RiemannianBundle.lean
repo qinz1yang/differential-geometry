@@ -232,28 +232,6 @@ theorem tensorRSRiemannianInnerCLM_pos
     exact (tensorInnerPointwise_eq_zero_iff
       (I := I) (M := M) g r s b _).mp heq.symm
 
-theorem tensorRSRiemannianInnerCLM_smul_left
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (b : M)
-    (c : ℝ) (T S : TensorRSSpace r s I b) :
-    tensorRSRiemannianInnerCLM (I := I) (M := M) g r s b (c • T) S =
-      c * tensorRSRiemannianInnerCLM (I := I) (M := M) g r s b T S := by
-  have h := ContinuousLinearMap.map_smul
-    (tensorRSRiemannianInnerCLM (I := I) (M := M) g r s b) c T
-  change tensorRSRiemannianInnerCLM (I := I) (M := M) g r s b (c • T) S = _
-  rw [h]
-  rfl
-
-theorem tensorRSRiemannianInnerCLM_smul_right
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (b : M)
-    (c : ℝ) (T S : TensorRSSpace r s I b) :
-    tensorRSRiemannianInnerCLM (I := I) (M := M) g r s b T (c • S) =
-      c * tensorRSRiemannianInnerCLM (I := I) (M := M) g r s b T S := by
-  have h := ContinuousLinearMap.map_smul
-    ((tensorRSRiemannianInnerCLM (I := I) (M := M) g r s b) T) c S
-  change (tensorRSRiemannianInnerCLM (I := I) (M := M) g r s b T) (c • S) = _
-  rw [h]
-  rfl
-
 private lemma innerModelRS_quadratic_continuous
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (b : M) :
     Continuous (fun T : TensorRSModel r s ℝ E =>
@@ -379,12 +357,6 @@ lemma tensorRSRiemannianInnerCLM_diagonal_continuous
     (Tensor0SBundle.TensorRSSpace.toModel_continuous
       (𝕜 := ℝ) (E := E) (I := I) (M := M) (r := r) (s := s) (x := b))
 
-theorem tensorRSRiemannianInnerCLM_diagonal_continuousAt_zero
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (b : M) :
-    ContinuousAt (fun v : TensorRSSpace r s I b =>
-      tensorRSRiemannianInnerCLM (I := I) (M := M) g r s b v v) 0 :=
-  (tensorRSRiemannianInnerCLM_diagonal_continuous (I := I) (M := M) g r s b).continuousAt
-
 private lemma innerModelRS_diagonal_sublevel_isVonNBounded
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (b : M) :
     IsVonNBounded ℝ
@@ -470,8 +442,7 @@ noncomputable def tensorRSRiemannianMetric
   pos := fun b T hT =>
     tensorRSRiemannianInnerCLM_pos (I := I) (M := M) g r s b T hT
   continuousAt := fun b =>
-    tensorRSRiemannianInnerCLM_diagonal_continuousAt_zero
-      (I := I) (M := M) g r s b
+    (tensorRSRiemannianInnerCLM_diagonal_continuous (I := I) (M := M) g r s b).continuousAt
   isVonNBounded := fun b =>
     tensorRSRiemannianInnerCLM_isVonNBounded (I := I) (M := M) g r s b
 
