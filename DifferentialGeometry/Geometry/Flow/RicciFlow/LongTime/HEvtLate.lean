@@ -1,6 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEvt
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkTransfer
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeamImage
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitInterface
 
 @[expose] public section
 
@@ -21,6 +23,17 @@ open scoped Manifold ContDiff ENNReal Topology
 universe u
 
 namespace DifferentialGeometry.RicciFlow.LongTime
+
+section HEvt
+
+theorem isSmoothEmbedding_heq {H₁ : FiniteVolumeHyperbolicModel.{u}}
+    {A B : OrientedThreeStage.{u}} (h : A = B) {qA : H₁.Carrier → A.Carrier}
+    {qB : H₁.Carrier → B.Carrier} (hq : HEq qA qB) (U : TopologicalSpace.Opens H₁.Carrier) :
+    IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => qA x) →
+      IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => qB x) := by
+  subst h; cases hq; exact id
+
+end HEvt
 
 theorem hEvtLate {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar : ℝ)

@@ -12304,7 +12304,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEndBetaLink
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEndInitial
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEndParts
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEndWired
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEvt
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEvtLate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HFlow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HFrontSlice
