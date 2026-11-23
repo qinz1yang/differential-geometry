@@ -4037,8 +4037,6 @@ public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.WeakDerivative
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.WeakPartialRegularity
 public import DifferentialGeometry.Analysis.Parabolic.TowerDecay
 public import DifferentialGeometry.Analysis.Parabolic.TraceFreeEvolution
-public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.AffineLpTransport
-public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.AffineTransport
 public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.ChartLocality
 public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.ChartResidualTransport
 public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.CutoffLimit

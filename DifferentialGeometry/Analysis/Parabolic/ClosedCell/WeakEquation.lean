@@ -1,7 +1,13 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.AffineComposition
 public import DifferentialGeometry.Analysis.Elliptic.MetricExtension.ClosedCellAffineDensity
-public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.AffineLpTransport
+public import DifferentialGeometry.Analysis.Integration.Measure.Affine
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Affine
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.MeasureTheory.Function.LpSeminorm.SMul
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -29,6 +35,196 @@ import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.Metrizable.Basic
 
 @[expose] public section
+
+section
+
+noncomputable section
+
+open Filter MeasureTheory Set
+open scoped ContDiff ENNReal
+
+namespace DifferentialGeometry.Analysis.Parabolic
+
+open DifferentialGeometry.Analysis.Calculus
+
+variable {n : ℕ}
+
+local notation "V" => EuclideanSpace ℝ (Fin n)
+
+theorem weighted_weak_equation_comp_add_smul
+    (μ : Measure ℝ) [SFinite μ] (J : Set ℝ) (Ω : Set V)
+    (ρ U F : ℝ × V → ℝ) (A : Fin n → Fin n → ℝ × V → ℝ)
+    (K : Fin n → ℝ × V → ℝ)
+    (hweak : ∀ φ : ℝ × V → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ →
+      HasCompactSupport φ → tsupport φ ⊆ J ×ˢ Ω →
+      (∫ p, ρ p * U p * fderiv ℝ φ p (1, 0) ∂μ.prod (volume.restrict Ω)) =
+        (∑ j, ∫ p, (∑ i, A i j p * K i p) *
+          fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂μ.prod (volume.restrict Ω)) -
+        ∫ p, F p * φ p ∂μ.prod (volume.restrict Ω))
+    (b : V) {r : ℝ} (hr : r ≠ 0) :
+    let S : ℝ × V → ℝ × V := fun p => (p.1, b + r • p.2)
+    let δ := |r ^ n|
+    ∀ φ : ℝ × V → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ →
+      HasCompactSupport φ → tsupport φ ⊆ J ×ˢ ((fun x => b + r • x) ⁻¹' Ω) →
+      (∫ p, (δ * ρ (S p)) * U (S p) * fderiv ℝ φ p (1, 0)
+        ∂μ.prod (volume.restrict ((fun x => b + r • x) ⁻¹' Ω))) =
+        (∑ j, ∫ p, (∑ i, (δ / r ^ 2 * A i j (S p)) * (r * K i (S p))) *
+          fderiv ℝ φ p (0, EuclideanSpace.single j 1)
+            ∂μ.prod (volume.restrict ((fun x => b + r • x) ⁻¹' Ω))) -
+        ∫ p, (δ * F (S p)) * φ p
+          ∂μ.prod (volume.restrict ((fun x => b + r • x) ⁻¹' Ω)) := by
+  intro S δ φ hφ hφc hφs
+  let ψ : ℝ × V → ℝ := fun p => φ (p.1, r⁻¹ • (p.2 - b))
+  have hψ : ContDiff ℝ (⊤ : ℕ∞) ψ :=
+    contDiff_comp_spatial_affine_inverse b r hφ
+  have hψc : HasCompactSupport ψ :=
+    hasCompactSupport_comp_spatial_affine_inverse b hr hφc
+  have hψs : tsupport ψ ⊆ J ×ˢ Ω :=
+    tsupport_comp_spatial_affine_inverse_subset_of_preimage b hr hφs
+  have hvalue (p : ℝ × V) : ψ (S p) = φ p := by
+    simp only [ψ, S]
+    congr 1
+    simp [smul_smul, hr, sub_eq_add_neg, add_assoc]
+  have htime (p : ℝ × V) :
+      fderiv ℝ ψ (S p) (1, 0) = fderiv ℝ φ p (1, 0) :=
+    fderiv_comp_spatial_affine_inverse_time_at_image b hr
+      ((hφ.differentiable (by simp)) p)
+  have hspace (j : Fin n) (p : ℝ × V) :
+      fderiv ℝ ψ (S p) (0, EuclideanSpace.single j 1) =
+        r⁻¹ * fderiv ℝ φ p (0, EuclideanSpace.single j 1) :=
+    fderiv_comp_spatial_affine_inverse_spatial_at_image b hr
+      ((hφ.differentiable (by simp)) p) (EuclideanSpace.single j 1)
+  have hchange (f : ℝ × V → ℝ) :
+      (∫ p, δ * f (S p)
+        ∂μ.prod (volume.restrict ((fun x => b + r • x) ⁻¹' Ω))) =
+        ∫ p, f p ∂μ.prod (volume.restrict Ω) := by
+    simpa only [S, δ, finrank_euclideanSpace_fin, smul_eq_mul] using
+      integral_prod_abs_pow_smul_comp_add_smul μ volume f b hr Ω
+  have hleft :
+      (∫ p, (δ * ρ (S p)) * U (S p) * fderiv ℝ φ p (1, 0)
+        ∂μ.prod (volume.restrict ((fun x => b + r • x) ⁻¹' Ω))) =
+        ∫ p, ρ p * U p * fderiv ℝ ψ p (1, 0) ∂μ.prod (volume.restrict Ω) := by
+    rw [← hchange (fun p => ρ p * U p * fderiv ℝ ψ p (1, 0))]
+    apply integral_congr_ae
+    exact Filter.Eventually.of_forall fun p => by dsimp only; rw [htime]; ring
+  have hright (j : Fin n) :
+      (∫ p, (∑ i, (δ / r ^ 2 * A i j (S p)) * (r * K i (S p))) *
+        fderiv ℝ φ p (0, EuclideanSpace.single j 1)
+          ∂μ.prod (volume.restrict ((fun x => b + r • x) ⁻¹' Ω))) =
+        ∫ p, (∑ i, A i j p * K i p) *
+          fderiv ℝ ψ p (0, EuclideanSpace.single j 1) ∂μ.prod (volume.restrict Ω) := by
+    rw [← hchange (fun p => (∑ i, A i j p * K i p) *
+      fderiv ℝ ψ p (0, EuclideanSpace.single j 1))]
+    apply integral_congr_ae
+    refine Filter.Eventually.of_forall fun p => ?_
+    dsimp only
+    rw [hspace]
+    simp only [Finset.sum_mul, Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro i _
+    field_simp [hr]
+  have hforcing :
+      (∫ p, (δ * F (S p)) * φ p
+        ∂μ.prod (volume.restrict ((fun x => b + r • x) ⁻¹' Ω))) =
+        ∫ p, F p * ψ p ∂μ.prod (volume.restrict Ω) := by
+    rw [← hchange (fun p => F p * ψ p)]
+    apply integral_congr_ae
+    exact Filter.Eventually.of_forall fun p => by dsimp only; rw [hvalue]; ring
+  rw [hleft, hforcing]
+  simp only [hright]
+  exact hweak ψ hψ hψc hψs
+
+end DifferentialGeometry.Analysis.Parabolic
+end
+end
+
+section
+
+noncomputable section
+
+open Filter MeasureTheory Set
+open scoped ContDiff ENNReal
+
+namespace DifferentialGeometry.Analysis.Parabolic
+
+variable {n : ℕ}
+
+local notation "V" => EuclideanSpace ℝ (Fin n)
+
+theorem exists_lp_weighted_weak_equation_comp_add_smul
+    (μ : Measure ℝ) [SFinite μ] (J : Set ℝ) (Ω : Set V)
+    (ρ : ℝ × V → ℝ) (A : Fin n → Fin n → ℝ × V → ℝ)
+    {p : ℝ≥0∞} (U F : Lp ℝ p (μ.prod (volume.restrict Ω)))
+    (K : Fin n → Lp ℝ p (μ.prod (volume.restrict Ω)))
+    (hspatial : ∀ k, ∀ᵐ t ∂μ, DeGiorgi.HasWeakPartialDeriv k
+      (fun x => K k (t, x)) (fun x => U (t, x)) Ω)
+    (hweak : ∀ φ : ℝ × V → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ →
+      HasCompactSupport φ → tsupport φ ⊆ J ×ˢ Ω →
+      (∫ q, ρ q * U q * fderiv ℝ φ q (1, 0) ∂μ.prod (volume.restrict Ω)) =
+        (∑ j, ∫ q, (∑ i, A i j q * K i q) *
+          fderiv ℝ φ q (0, EuclideanSpace.single j 1) ∂μ.prod (volume.restrict Ω)) -
+        ∫ q, F q * φ q ∂μ.prod (volume.restrict Ω))
+    (b : V) {r : ℝ} (hr : r ≠ 0) :
+    let ν := μ.prod (volume.restrict ((fun x => b + r • x) ⁻¹' Ω))
+    let S : ℝ × V → ℝ × V := fun q => (q.1, b + r • q.2)
+    let δ := |r ^ n|
+    ∃ Uh Fh : Lp ℝ p ν, ∃ Kh : Fin n → Lp ℝ p ν,
+      (Uh =ᵐ[ν] fun q => U (S q)) ∧
+      (Fh =ᵐ[ν] fun q => δ * F (S q)) ∧
+      (∀ i, Kh i =ᵐ[ν] fun q => r * K i (S q)) ∧
+      (∀ k, ∀ᵐ t ∂μ, DeGiorgi.HasWeakPartialDeriv k
+        (fun x => Kh k (t, x)) (fun x => Uh (t, x))
+        ((fun x => b + r • x) ⁻¹' Ω)) ∧
+      ∀ φ : ℝ × V → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ →
+        HasCompactSupport φ → tsupport φ ⊆ J ×ˢ ((fun x => b + r • x) ⁻¹' Ω) →
+        (∫ q, (δ * ρ (S q)) * Uh q * fderiv ℝ φ q (1, 0) ∂ν) =
+          (∑ j, ∫ q, (∑ i, (δ / r ^ 2 * A i j (S q)) * Kh i q) *
+            fderiv ℝ φ q (0, EuclideanSpace.single j 1) ∂ν) -
+          ∫ q, Fh q * φ q ∂ν := by
+  intro ν S δ
+  have hU : MemLp (fun q => U (S q)) p ν :=
+    (Lp.memLp U).comp_prod_add_smul μ volume b hr
+  have hF : MemLp (fun q => δ * F (S q)) p ν :=
+    ((Lp.memLp F).comp_prod_add_smul μ volume b hr).const_mul δ
+  have hK (i : Fin n) : MemLp (fun q => r * K i (S q)) p ν :=
+    ((Lp.memLp (K i)).comp_prod_add_smul μ volume b hr).const_mul r
+  let Uh := hU.toLp (fun q => U (S q))
+  let Fh := hF.toLp (fun q => δ * F (S q))
+  let Kh := fun i => (hK i).toLp (fun q => r * K i (S q))
+  have hUh : Uh =ᵐ[ν] fun q => U (S q) := hU.coeFn_toLp
+  have hFh : Fh =ᵐ[ν] fun q => δ * F (S q) := hF.coeFn_toLp
+  have hKh (i : Fin n) : Kh i =ᵐ[ν] fun q => r * K i (S q) := (hK i).coeFn_toLp
+  refine ⟨Uh, Fh, Kh, hUh, hFh, hKh, ?_, ?_⟩
+  · intro k
+    filter_upwards [hspatial k, Measure.ae_ae_of_ae_prod hUh,
+      Measure.ae_ae_of_ae_prod (hKh k)] with t ht hUt hKt
+    exact (ht.comp_add_smul b hr).congr_ae
+      (Filter.EventuallyEq.symm hUt) (Filter.EventuallyEq.symm hKt)
+  · intro φ hφ hφc hφs
+    have hraw := weighted_weak_equation_comp_add_smul μ J Ω ρ U F A
+      (fun i => K i) hweak b hr φ hφ hφc hφs
+    calc
+      _ = ∫ q, (δ * ρ (S q)) * U (S q) * fderiv ℝ φ q (1, 0) ∂ν := by
+        apply integral_congr_ae
+        filter_upwards [hUh] with q hq
+        rw [hq]
+      _ = (∑ j, ∫ q, (∑ i, (δ / r ^ 2 * A i j (S q)) * (r * K i (S q))) *
+            fderiv ℝ φ q (0, EuclideanSpace.single j 1) ∂ν) -
+          ∫ q, (δ * F (S q)) * φ q ∂ν := hraw
+      _ = _ := by
+        apply congrArg₂ (fun x y : ℝ => x - y)
+        · apply Finset.sum_congr rfl
+          intro j _
+          apply integral_congr_ae
+          filter_upwards [ae_all_iff.mpr hKh] with q hq
+          simp only [hq]
+        · apply integral_congr_ae
+          filter_upwards [hFh] with q hq
+          rw [hq]
+
+end DifferentialGeometry.Analysis.Parabolic
+end
+end
 
 noncomputable section
 
