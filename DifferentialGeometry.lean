@@ -25015,7 +25015,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LocalInnermostDisk
 public import DifferentialGeometry.Topology.PiecewiseLinear.LocalLinePolyhedron
 public import DifferentialGeometry.Topology.PiecewiseLinear.LocalManifold
 public import DifferentialGeometry.Topology.PiecewiseLinear.LocalMargins
-public import DifferentialGeometry.Topology.PiecewiseLinear.LocalResidualCells
 public import DifferentialGeometry.Topology.PiecewiseLinear.LocalSeparation
 public import DifferentialGeometry.Topology.PiecewiseLinear.LocalSurfaceLink
 public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteCollar
