@@ -32,19 +32,16 @@ theorem continuous_halfSpacePosPart : Continuous collarHalfPoint :=
 
 theorem halfSpacePosPart_val (s : ℝ) : (collarHalfPoint s).val 0 = max s 0 := rfl
 
-def pushColl (τ : ℝ) (q : Torus × EuclideanHalfSpace 1) : Torus × EuclideanHalfSpace 1 :=
-  (q.1, collarHalfPoint (collarPushHeight τ (q.2.val 0)))
-
 theorem continuous_pushColl :
-    Continuous fun p : ℝ × (Torus × EuclideanHalfSpace 1) => pushColl p.1 p.2 := by
-  unfold pushColl
+    Continuous fun p : ℝ × (Torus × EuclideanHalfSpace 1) => collarPush p.1 p.2 := by
+  unfold collarPush
   refine continuous_snd.fst.prodMk (continuous_halfSpacePosPart.comp
     (continuous_pushHeight.comp (continuous_fst.prodMk ?_)))
   exact (EuclideanSpace.proj (0 : Fin 1)).continuous.comp
     (continuous_subtype_val.comp (continuous_snd.comp continuous_snd))
 
 theorem pushColl_height {τ : ℝ} (q : Torus × EuclideanHalfSpace 1) :
-    (pushColl τ q).2.val 0 = max (collarPushHeight τ (q.2.val 0)) 0 := rfl
+    (collarPush τ q).2.val 0 = max (collarPushHeight τ (q.2.val 0)) 0 := rfl
 
 theorem pushHeight_lt {τ a : ℝ} (hτ1 : τ ≤ 1) (ha : a < 1) :
     collarPushHeight τ a < 1 := by
@@ -69,7 +66,7 @@ theorem pushHeight_one (a : ℝ) : collarPushHeight 1 a = max a (1 / 2) := by
   · rw [max_eq_right (by linarith), max_eq_right h]; ring
   · rw [max_eq_left (by linarith), max_eq_left h]; ring
 
-theorem pushColl_zero (q : Torus × EuclideanHalfSpace 1) : pushColl 0 q = q := by
+theorem pushColl_zero (q : Torus × EuclideanHalfSpace 1) : collarPush 0 q = q := by
   refine Prod.ext rfl ?_
   refine Subtype.ext (PiLp.ext fun j => ?_)
   rw [Subsingleton.elim j 0]
@@ -78,7 +75,7 @@ theorem pushColl_zero (q : Torus × EuclideanHalfSpace 1) : pushColl 0 q = q := 
   exact max_eq_left q.2.property
 
 theorem pushColl_of_half_le (τ : ℝ) {q : Torus × EuclideanHalfSpace 1}
-    (h : 1 / 2 ≤ q.2.val 0) : pushColl τ q = q := by
+    (h : 1 / 2 ≤ q.2.val 0) : collarPush τ q = q := by
   refine Prod.ext rfl ?_
   refine Subtype.ext (PiLp.ext fun j => ?_)
   rw [Subsingleton.elim j 0]
@@ -88,8 +85,8 @@ theorem pushColl_of_half_le (τ : ℝ) {q : Torus × EuclideanHalfSpace 1}
 
 theorem pushColl_mem_source {τ : ℝ} (hτ1 : τ ≤ 1)
     {q : Torus × EuclideanHalfSpace 1} (hq : q ∈ halfCollarSource) :
-    pushColl τ q ∈ halfCollarSource := by
-  change (pushColl τ q).2.val 0 < 1
+    collarPush τ q ∈ halfCollarSource := by
+  change (collarPush τ q).2.val 0 < 1
   rw [pushColl_height]
   exact max_lt (pushHeight_lt hτ1 hq) one_pos
 
@@ -99,11 +96,11 @@ variable {C : CompactCarrier.{u}} {n : ℕ} (T : BoundaryTori C n)
 open Classical in
 def pushMap (τ : ℝ) (p : C.Carrier) : C.Carrier :=
   if h : ∃ j, p ∈ (T.collar j).target then
-    T.collar (Classical.choose h) (pushColl τ ((T.collar (Classical.choose h)).symm p))
+    T.collar (Classical.choose h) (collarPush τ ((T.collar (Classical.choose h)).symm p))
   else p
 
 theorem pushMap_of_mem (τ : ℝ) {j : Fin n} {p : C.Carrier} (hp : p ∈ (T.collar j).target) :
-    pushMap T τ p = T.collar j (pushColl τ ((T.collar j).symm p)) := by
+    pushMap T τ p = T.collar j (collarPush τ ((T.collar j).symm p)) := by
   classical
   have h : ∃ j, p ∈ (T.collar j).target := ⟨j, hp⟩
   rw [pushMap, dite_eq_left h]
@@ -160,7 +157,7 @@ theorem continuous_pushMap :
     have hopen : IsOpen ((Set.univ : Set I) ×ˢ (T.collar j).target) :=
       isOpen_univ.prod (T.collar j).open_target
     have hcont : ContinuousOn (fun x : I × C.Carrier =>
-        T.collar j (pushColl (x.1 : ℝ) ((T.collar j).symm x.2)))
+        T.collar j (collarPush (x.1 : ℝ) ((T.collar j).symm x.2)))
         ((Set.univ : Set I) ×ˢ (T.collar j).target) := by
       refine ContinuousOn.comp (g := T.collar j) (T.collar j).contMDiffOn.continuousOn
         (continuous_pushColl.comp_continuousOn
