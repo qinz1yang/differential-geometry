@@ -53,13 +53,10 @@ local instance NativeCoreInducedBoundaryOrientation.instChartedSpaceE2BoundaryMa
     ChartedSpace NativeCoreInducedBoundaryOrientation.E2 (BoundaryManifold NativeCoreInducedBoundaryOrientation.halfSpaceProdModel X) := BoundaryManifold.chartedSpace (I := NativeCoreInducedBoundaryOrientation.halfSpaceProdModel)
 private local instance {X : Type*} [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Manifold.ProdModel X] [IsManifold NativeCoreInducedBoundaryOrientation.halfSpaceProdModel ∞ X] :
     IsManifold (𝓡 2) ∞ (BoundaryManifold NativeCoreInducedBoundaryOrientation.halfSpaceProdModel X) := BoundaryManifold.isManifold (I := NativeCoreInducedBoundaryOrientation.halfSpaceProdModel)
-def NativeCoreInducedBoundaryOrientation.b2 : Basis (Fin 2) ℝ NativeCoreInducedBoundaryOrientation.E2 := (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis
-def NativeCoreInducedBoundaryOrientation.i2 : Fin 2 ≃ Fin (Module.finrank ℝ NativeCoreInducedBoundaryOrientation.E2) := finCongr (by simp)
-def NativeCoreInducedBoundaryOrientation.i3 : Fin 3 ≃ Fin (Module.finrank ℝ NativeCoreInducedBoundaryOrientation.E3) := finCongr (by simp)
 def iR : Fin 3 ≃ Fin (Module.finrank ℝ DifferentialGeometry.Manifold.ProdSpace) := finCongr (by simp [DifferentialGeometry.Manifold.ProdSpace])
 private theorem map_reindex (A : NativeCoreInducedBoundaryOrientation.E2 ≃ₗ[ℝ] NativeCoreInducedBoundaryOrientation.E2) (o : Orientation ℝ NativeCoreInducedBoundaryOrientation.E2 (Fin 2)) :
-    Orientation.reindex ℝ NativeCoreInducedBoundaryOrientation.E2 NativeCoreInducedBoundaryOrientation.i2 (Orientation.map (Fin 2) A o) =
-      tangentOrientationEquiv A (Orientation.reindex ℝ NativeCoreInducedBoundaryOrientation.E2 NativeCoreInducedBoundaryOrientation.i2 o) := by
+    Orientation.reindex ℝ NativeCoreInducedBoundaryOrientation.E2 (finCongr (by simp)) (Orientation.map (Fin 2) A o) =
+      tangentOrientationEquiv A (Orientation.reindex ℝ NativeCoreInducedBoundaryOrientation.E2 (finCongr (by simp)) o) := by
   induction o using Module.Ray.ind
   rfl
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -321,7 +318,7 @@ private theorem collar_three_push (b : ι × Bool) (o : SmoothOrientation I M)
       letI := halfClosedIntervalChartedSpace hB
       letI := halfClosedInterval_isManifold hB
       ∀ q : NativeCoreInducedBoundaryOrientation.Collar (cuttingCollarWidth (precision b.1)),
-        (radialCollarSmoothOrientation hL hB (Orientation.reindex ℝ NativeCoreInducedBoundaryOrientation.E3 i3 (oE b))).val q =
+        (radialCollarSmoothOrientation hL hB (Orientation.reindex ℝ NativeCoreInducedBoundaryOrientation.E3 (finCongr (by simp)) (oE b))).val q =
           (cuttingCollarSmoothOrientation I hdim hδ f hf hdisj hs b o).val q) :
     let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
     let : IsManifold NativeCoreInducedBoundaryOrientation.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
@@ -370,7 +367,7 @@ theorem nativeCoreBoundarySmoothOrientation_induced (b : ι × Bool) (o : Smooth
       letI := halfClosedIntervalChartedSpace hB
       letI := halfClosedInterval_isManifold hB
       ∀ q : NativeCoreInducedBoundaryOrientation.Collar (cuttingCollarWidth (precision b.1)),
-        (radialCollarSmoothOrientation hL hB (Orientation.reindex ℝ NativeCoreInducedBoundaryOrientation.E3 i3 (oE b))).val q =
+        (radialCollarSmoothOrientation hL hB (Orientation.reindex ℝ NativeCoreInducedBoundaryOrientation.E3 (finCongr (by simp)) (oE b))).val q =
           (cuttingCollarSmoothOrientation I hdim hδ f hf hdisj hs b o).val q) :
     let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
     let : IsManifold NativeCoreInducedBoundaryOrientation.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
@@ -381,7 +378,7 @@ theorem nativeCoreBoundarySmoothOrientation_induced (b : ι × Bool) (o : Smooth
     letI := retainedFace_isManifold hB
     ∀ q : retainedFace (cuttingCollarWidth (precision b.1)),
       (nativeCoreBoundarySmoothOrientation I hdim hδ f hf hdisj hs hL oE).val (nativeCoreFaceDiffeomorph I hdim hδ f hf hdisj hs b q).val =
-        Orientation.reindex ℝ NativeCoreInducedBoundaryOrientation.E2 NativeCoreInducedBoundaryOrientation.i2 (normalFirstOrientation (nativeCoreBoundaryIntrinsicFrame I hdim hδ f hf hdisj hs hL b q) NativeCoreInducedBoundaryOrientation.b2
+        Orientation.reindex ℝ NativeCoreInducedBoundaryOrientation.E2 (finCongr (by simp)) (normalFirstOrientation (nativeCoreBoundaryIntrinsicFrame I hdim hδ f hf hdisj hs hL b q) (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis
           (nativeCoreTangentOrientationThree I hdim hδ f hf hdisj hs o (nativeCoreFaceDiffeomorph I hdim hδ f hf hdisj hs b q).val.val)) := by
   let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
   let : IsManifold NativeCoreInducedBoundaryOrientation.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
@@ -400,21 +397,21 @@ theorem nativeCoreBoundarySmoothOrientation_induced (b : ι × Bool) (o : Smooth
       Orientation.map (Fin 3) A.toLinearEquiv oc := by
     rw [nativeCoreFaceDiffeomorph_apply]
     exact (collar_three_push I hdim hδ f hf hdisj hs hL oE b o hmatch q.val).symm
-  have hN := normalFirstOrientation_change_boundary (e.trans A.toLinearEquiv) F.symm.toLinearEquiv NativeCoreInducedBoundaryOrientation.b2 NativeCoreInducedBoundaryOrientation.b2
+  have hN := normalFirstOrientation_change_boundary (e.trans A.toLinearEquiv) F.symm.toLinearEquiv (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis
     (Orientation.map (Fin 3) A.toLinearEquiv oc)
-  have hA := normalFirstOrientation_map e A.toLinearEquiv NativeCoreInducedBoundaryOrientation.b2 oc
+  have hA := normalFirstOrientation_map e A.toLinearEquiv (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis oc
   have hface : (retainedFaceSmoothOrientation hL hB (oE b)).val q =
-      Orientation.reindex ℝ NativeCoreInducedBoundaryOrientation.E2 NativeCoreInducedBoundaryOrientation.i2 (normalFirstOrientation e NativeCoreInducedBoundaryOrientation.b2 oc) :=
+      Orientation.reindex ℝ NativeCoreInducedBoundaryOrientation.E2 (finCongr (by simp)) (normalFirstOrientation e (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis oc) :=
     retainedFaceSmoothOrientation_induced hL hB (oE b) q
   have hpush := nativeCoreFaceDiffeomorph_preserves_orientation I hdim hδ f hf hdisj hs hL oE b q
   calc
     (nativeCoreBoundarySmoothOrientation I hdim hδ f hf hdisj hs hL oE).val (nativeCoreFaceDiffeomorph I hdim hδ f hf hdisj hs b q).val =
         tangentOrientationEquiv F.toLinearEquiv ((retainedFaceSmoothOrientation hL hB (oE b)).val q) := hpush.symm
-    _ = Orientation.reindex ℝ NativeCoreInducedBoundaryOrientation.E2 NativeCoreInducedBoundaryOrientation.i2 (Orientation.map (Fin 2) F.toLinearEquiv (normalFirstOrientation e NativeCoreInducedBoundaryOrientation.b2 oc)) := by
+    _ = Orientation.reindex ℝ NativeCoreInducedBoundaryOrientation.E2 (finCongr (by simp)) (Orientation.map (Fin 2) F.toLinearEquiv (normalFirstOrientation e (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis oc)) := by
       rw [hface]
       exact (map_reindex F.toLinearEquiv _).symm
-    _ = Orientation.reindex ℝ NativeCoreInducedBoundaryOrientation.E2 NativeCoreInducedBoundaryOrientation.i2 (normalFirstOrientation (nativeCoreBoundaryIntrinsicFrame I hdim hδ f hf hdisj hs hL b q) NativeCoreInducedBoundaryOrientation.b2
+    _ = Orientation.reindex ℝ NativeCoreInducedBoundaryOrientation.E2 (finCongr (by simp)) (normalFirstOrientation (nativeCoreBoundaryIntrinsicFrame I hdim hδ f hf hdisj hs hL b q) (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis
           (nativeCoreTangentOrientationThree I hdim hδ f hf hdisj hs o (nativeCoreFaceDiffeomorph I hdim hδ f hf hdisj hs b q).val.val)) := by
       rw [hc]
-      exact congrArg (Orientation.reindex ℝ NativeCoreInducedBoundaryOrientation.E2 NativeCoreInducedBoundaryOrientation.i2) ((hN.trans (congrArg (Orientation.map (Fin 2) F.toLinearEquiv) hA)).symm)
+      exact congrArg (Orientation.reindex ℝ NativeCoreInducedBoundaryOrientation.E2 (finCongr (by simp))) ((hN.trans (congrArg (Orientation.map (Fin 2) F.toLinearEquiv) hA)).symm)
 end DifferentialGeometry.Topology.ThreeManifold.Surgery
