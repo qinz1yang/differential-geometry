@@ -1690,7 +1690,6 @@ public import DifferentialGeometry.Analysis.Estimates.IteratedApproximationError
 public import DifferentialGeometry.Analysis.Estimates.IteratedCovariant.Recurrence
 public import DifferentialGeometry.Analysis.Estimates.IteratedCovariant.Sums
 public import DifferentialGeometry.Analysis.Estimates.LocalBoundRescale
-public import DifferentialGeometry.Analysis.Estimates.LpNormEquivalence
 public import DifferentialGeometry.Analysis.Estimates.ParabolicWindow
 public import DifferentialGeometry.Analysis.Estimates.PolynomialAbsorption
 public import DifferentialGeometry.Analysis.Estimates.ProductBounds
