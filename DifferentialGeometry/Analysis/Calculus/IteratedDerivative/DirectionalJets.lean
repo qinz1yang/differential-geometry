@@ -131,20 +131,14 @@ theorem fderiv_iter_apply
   apply ContDiffAt.fderiv_iteratedFDeriv_apply (n := n) (hf.of_le ?_) u
   exact WithTop.coe_le_coe.mpr (le_top : ((n : ℕ∞) + 1) ≤ ⊤)
 
-private theorem iteratedFDeriv_clm_apply
-    {c : E → F →L[ℝ] G} {x : E} {n : ℕ} (hc : ContDiffAt ℝ n c x)
-    (u : F) (m : Fin n → E) :
-    iteratedFDeriv ℝ n (fun y => c y u) x m =
-      iteratedFDeriv ℝ n c x m u := by
-  exact congrArg (fun A => A m)
-    ((ContinuousLinearMap.apply ℝ G u).iteratedFDeriv_comp_left hc le_rfl)
-
 theorem iterFDeriv_clm_apply
     {c : E → F →L[ℝ] G} {x : E} (hc : ContDiffAt ℝ ∞ c x)
     (n : ℕ) (u : F) (m : Fin n → E) :
     iteratedFDeriv ℝ n (fun y => c y u) x m =
       iteratedFDeriv ℝ n c x m u :=
-  iteratedFDeriv_clm_apply (hc.of_le (by exact_mod_cast le_top)) u m
+  congrArg (fun A => A m)
+    ((ContinuousLinearMap.apply ℝ G u).iteratedFDeriv_comp_left
+      (hc.of_le (by exact_mod_cast le_top)) le_rfl)
 
 theorem iterFDeriv_apply₂
     {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
@@ -196,7 +190,9 @@ private theorem iteratedFDeriv_rotate
               (Fin.tail v) (v 0) := by rw [hinit, hlast]
         _ = iteratedFDeriv ℝ n (fun y => fderiv ℝ f y (v 0)) x
               (Fin.tail v) :=
-          (iteratedFDeriv_clm_apply hDf (v 0) (Fin.tail v)).symm
+          (congrArg (fun A => A (Fin.tail v))
+            ((ContinuousLinearMap.apply ℝ F (v 0)).iteratedFDeriv_comp_left
+              hDf le_rfl)).symm
         _ = fderiv ℝ (iteratedFDeriv ℝ n f) x (v 0) (Fin.tail v) := by
           rw [← hf.fderiv_iteratedFDeriv_apply (v 0)]
         _ = iteratedFDeriv ℝ (n + 1) f x v :=
@@ -341,8 +337,10 @@ theorem _root_.ContDiffAt.iteratedFDeriv_perm
                           (v (Fin.last (k + 2)))) x
                         (Fin.init w) := by
                     rw [hlast]
-                    exact (iteratedFDeriv_clm_apply hDf
-                      (v (Fin.last (k + 2))) (Fin.init w)).symm
+                    exact (congrArg (fun A => A (Fin.init w))
+                      ((ContinuousLinearMap.apply ℝ F
+                        (v (Fin.last (k + 2)))).iteratedFDeriv_comp_left
+                          hDf le_rfl)).symm
                   _ = iteratedFDeriv ℝ (k + 2)
                         (fun y => fderiv ℝ f y
                           (v (Fin.last (k + 2)))) x
@@ -352,8 +350,10 @@ theorem _root_.ContDiffAt.iteratedFDeriv_perm
                   _ = iteratedFDeriv ℝ (k + 2)
                         (fun y => fderiv ℝ f y) x
                         (Fin.init v) (v (Fin.last (k + 2))) :=
-                    iteratedFDeriv_clm_apply hDf
-                      (v (Fin.last (k + 2))) (Fin.init v)
+                    congrArg (fun A => A (Fin.init v))
+                      ((ContinuousLinearMap.apply ℝ F
+                        (v (Fin.last (k + 2)))).iteratedFDeriv_comp_left
+                          hDf le_rfl)
                   _ = A v :=
                     (iteratedFDeriv_succ_apply_right v).symm
           have hgen :
