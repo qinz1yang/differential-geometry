@@ -151,10 +151,6 @@ theorem logPoint_im_pos (p : ModelCoordinates) : 0 < (logPoint p : ℂ).im := by
   rw [coe_logPoint']
   exact Real.exp_pos _
 
-theorem contMDiff_coe_logPoint' :
-    ContMDiff (𝓡 3) 𝓘(ℝ, ℂ) ∞ (fun p : ModelCoordinates => (logPoint p : ℂ)) :=
-  contDiff_coe_logPoint.contMDiff
-
 def filledBase : Set ℂ := {u | ‖u‖ < 3 ∧ 1 / 2 < ‖u + 3 / 2‖}
 
 theorem filledFunction_neg_iff (u : ℂ) :
