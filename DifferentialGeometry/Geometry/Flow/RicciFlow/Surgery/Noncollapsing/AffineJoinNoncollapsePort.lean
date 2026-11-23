@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.AffineHistoryParabolicBall
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.InitialLayerBallVolume
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.InitialLayerNoncollapsing
 
 @[expose] public section
 
