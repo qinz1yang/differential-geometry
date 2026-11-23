@@ -23,9 +23,6 @@ namespace DifferentialGeometry.Analysis
 private def boundaryCutoff (ε : ℝ) (z : ℂ) : ℝ :=
   1 - CutoffProfile.value (z.im / ε)
 
-private theorem contDiff_boundaryCutoff (ε : ℝ) : ContDiff ℝ ∞ (boundaryCutoff ε) := by
-  exact contDiff_const.sub (CutoffProfile.contDiff.comp (Complex.imCLM.contDiff.div_const ε))
-
 private theorem hasFDerivAt_comp_im_div {φ : ℝ → ℝ} {ε : ℝ} {z : ℂ}
     (hφ : DifferentiableAt ℝ φ (z.im / ε)) :
     HasFDerivAt (fun w : ℂ => φ (w.im / ε))
@@ -155,7 +152,7 @@ private theorem boundaryCutoff_error_bound
       boundaryCutoff ε z * Laplacian.laplacian φ z) • f z‖ ≤
         8 * CutoffProfile.derivBound * D * K := by
   have hc : ContDiffAt ℝ 2 (boundaryCutoff ε) z :=
-    ((contDiff_boundaryCutoff ε).of_le
+    ((by exact contDiff_const.sub (CutoffProfile.contDiff.comp (Complex.imCLM.contDiff.div_const ε)) : ContDiff ℝ ∞ (boundaryCutoff ε)).of_le
       (WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ ⊤))).contDiffAt
   have hprod := hc.laplacian_fun_smul hφ
   simp only [smul_eq_mul] at hprod
@@ -232,7 +229,7 @@ private theorem tendsto_integral_boundaryCutoff_smul
     Tendsto (fun ε => ∫ z in {z : ℂ | 0 < z.im}, boundaryCutoff ε z • f z ∂μ)
       (𝓝[>] 0) (𝓝 (∫ z in {z : ℂ | 0 < z.im}, f z ∂μ)) := by
   apply tendsto_integral_filter_of_dominated_convergence (fun z => ‖f z‖)
-  · exact Eventually.of_forall (fun ε => (contDiff_boundaryCutoff ε).continuous.aestronglyMeasurable.smul hf.aestronglyMeasurable)
+  · exact Eventually.of_forall (fun ε => (by exact contDiff_const.sub (CutoffProfile.contDiff.comp (Complex.imCLM.contDiff.div_const ε)) : ContDiff ℝ ∞ (boundaryCutoff ε)).continuous.aestronglyMeasurable.smul hf.aestronglyMeasurable)
   · exact Eventually.of_forall (fun ε => Eventually.of_forall (fun z => by
       rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (boundaryCutoff_mem_Icc ε z).1]
       exact mul_le_of_le_one_left (norm_nonneg _) (boundaryCutoff_mem_Icc ε z).2))
@@ -303,7 +300,7 @@ private theorem tendsto_integral_laplacian_boundaryCutoff_mul
   · apply Eventually.of_forall
     intro ε
     have hcε : ContDiff ℝ 2 (fun w => boundaryCutoff ε w * φ w) :=
-      ((contDiff_boundaryCutoff ε).of_le
+      ((by exact contDiff_const.sub (CutoffProfile.contDiff.comp (Complex.imCLM.contDiff.div_const ε)) : ContDiff ℝ ∞ (boundaryCutoff ε)).of_le
         (WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ ⊤))).mul hφ
     exact (continuous_laplacian hcε).aestronglyMeasurable.smul (hf.aestronglyMeasurable hU)
   · filter_upwards [self_mem_nhdsWithin] with ε hε
@@ -341,7 +338,7 @@ theorem integral_smul_laplacian_eq_integral_laplacian_smul_upper_half_plane
           Laplacian.laplacian (fun w => boundaryCutoff ε w * φ w) z • f z ∂μ := by
     filter_upwards [self_mem_nhdsWithin] with ε hε
     let ψ : ℂ → ℝ := fun w => boundaryCutoff ε w * φ w
-    have hψ : ContDiff ℝ 2 ψ := ((contDiff_boundaryCutoff ε).of_le
+    have hψ : ContDiff ℝ 2 ψ := ((by exact contDiff_const.sub (CutoffProfile.contDiff.comp (Complex.imCLM.contDiff.div_const ε)) : ContDiff ℝ ∞ (boundaryCutoff ε)).of_le
       (WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ ⊤))).mul hφ
     have hs : tsupport ψ ⊆ {z : ℂ | 0 < z.im} := by
       intro z hz
