@@ -713,11 +713,6 @@ theorem exists_uniform_parabolic_ball_or_volume_lower_of_spatial_rm_bound
     simpa only [hrad] using hv
 
 
-private theorem terminal_ray_scale_ratio_mul
-    (q Q inner : ℝ) (hQ : Q ≠ 0) :
-    q * inner = (q / Q) * (Q * inner) := by
-  rw [← mul_assoc, div_mul_cancel₀ _ hQ]
-
 private theorem terminal_ray_sqrt_radius_lt_four
     (q radius : ℝ) (hq : 0 < q) (hradius : 0 < radius)
     (hqr : q < 4 * (16 / radius ^ 2)) :
@@ -829,6 +824,9 @@ theorem exists_terminal_ray_cap_offset_exclusion_of_vanishing_age
   let g := fun i => (S i).base.metric (age i)
   let h := fun i => scaleMetric (Q i) (hQ i) (L i).metric
   let qnorm := fun i => q i / Q i
+  have hratio (i : ℕ) (inner : ℝ) : q i * inner = qnorm i * (Q i * inner) := by
+    change q i * inner = (q i / Q i) * (Q i * inner)
+    rw [← mul_assoc, div_mul_cancel₀ _ (hQ i).ne']
   have hqnorm (i) : 0 < qnorm i := div_pos (cap i).neck.scale_pos (hQ i)
   let Φ := fun i => (H i).backwardSurvivorIncomingMap (event i).succ (last i) (hle i) (G i) ∘ Ξ i
   have hΦ (i) : IsLocalDiffeomorph ThreeModel ThreeModel ∞ (Φ i) :=
@@ -841,16 +839,15 @@ theorem exists_terminal_ray_cap_offset_exclusion_of_vanishing_age
       (g i).inner z v w = qnorm i * (h i).inner (Φ i z)
         (mfderiv ThreeModel ThreeModel (Φ i) z v) (mfderiv ThreeModel ThreeModel (Φ i) z w) := by
     exact (hterminal i z v w).trans
-      (terminal_ray_scale_ratio_mul (q i) (Q i)
+      (hratio i
         ((L i).metric.inner (Φ i z)
           (mfderiv ThreeModel ThreeModel (Φ i) z v)
-          (mfderiv ThreeModel ThreeModel (Φ i) z w)) (hQ i).ne')
+          (mfderiv ThreeModel ThreeModel (Φ i) z w)))
   have hscaled (i) : scaleMetric (qnorm i) (hqnorm i) (h i) =
       scaleMetric (q i) (cap i).neck.scale_pos (L i).metric := by
     apply SmoothRiemannianMetric.ext_inner
     intro z v w
-    exact (terminal_ray_scale_ratio_mul (q i) (Q i)
-      ((L i).metric.inner z v w) (hQ i).ne').symm
+    exact (hratio i ((L i).metric.inner z v w)).symm
   have hnear' : ∀ᶠ i in atTop, riemannianEDistOf (scaleMetric (qnorm i) (hqnorm i) (h i))
       (x i) (Φ i (u i)) ≤ ENNReal.ofReal 4 := by
     filter_upwards [hnear] with i hi
