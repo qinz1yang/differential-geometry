@@ -8130,7 +8130,6 @@ public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
 public import DifferentialGeometry.Geometry.Comparison.HopfRinow.ProperSpace
 public import DifferentialGeometry.Geometry.Comparison.HopfRinow.RadialSurjectivity
 public import DifferentialGeometry.Geometry.Comparison.HoroballMain
-public import DifferentialGeometry.Geometry.Comparison.HyperbolicInterpolation
 public import DifferentialGeometry.Geometry.Comparison.HyperbolicSideComparison
 public import DifferentialGeometry.Geometry.Comparison.InjectivityRadius
 public import DifferentialGeometry.Geometry.Comparison.InjectivityRadius.Basic
