@@ -1,6 +1,8 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardOrientationRefinement
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.AssociativeFlattening
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedLaws
+public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardSumClosed
 import all DifferentialGeometry.Topology.ThreeManifold.StandardFactors
 
 @[expose] public section
@@ -13,6 +15,22 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.Topology
 
 universe u
+
+theorem poincareStandardSumClosed_of_associative
+    (hassoc : connectedSumAssociative.{u})
+    (hup : ∀ F : ConnectedClosedOrientedManifold.{u} 3,
+      isPoincareStandard F.Carrier → isOrientedPoincareStandard F.toClosedOrientedManifold) :
+    poincareStandardSumClosed.{u} :=
+  poincareStandardSumClosed_of_unit_commutative_associative
+    sphereUnitLaws_holds connectedSumCommutative_holds hassoc hup
+
+def poincareStandardOrientationRefinement : Prop :=
+  ∀ F : ConnectedClosedOrientedManifold.{u} 3,
+    isPoincareStandard F.Carrier → isOrientedPoincareStandard F.toClosedOrientedManifold
+
+theorem poincareStandardSumClosed_of_orientationRefinement
+    (h : poincareStandardOrientationRefinement.{u}) : poincareStandardSumClosed.{u} :=
+  poincareStandardSumClosed_of_associative connectedSumAssociative_holds h
 
 def sphericalSpaceFormOrientationClosure : Prop :=
   ∀ G : SphericalSpaceFormGroup, ∃ G' : SphericalSpaceFormGroup,

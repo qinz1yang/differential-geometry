@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscarded
 public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardModels
-public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardOrientationRefinement
+public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardFactorOrientation
 import all DifferentialGeometry.Topology.ThreeManifold.StandardFactors
 
 @[expose] public section
