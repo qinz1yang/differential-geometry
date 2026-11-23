@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ConnectionDifference.Curvature.Defs
 
 @[expose] public section
 
@@ -46,10 +47,6 @@ theorem diff_eval (cov₀ cov₁ : CovariantDerivative I F V)
   rw [show CovariantDerivative.difference cov₁ cov₀ =
       cov₁.isCovariantDerivativeOnUniv.difference cov₀.isCovariantDerivativeOnUniv from rfl]
   exact this
-
-def diffSec (cov₀ cov₁ : CovariantDerivative I F V)
-    (X : Π b : M, TangentSpace I b) (Z : Π b : M, V b) : Π b : M, V b :=
-  fun b => CovariantDerivative.difference cov₁ cov₀ b (Z b) (X b)
 
 omit [CompleteSpace E] [FiniteDimensional ℝ E] [IsManifold I ∞ M] [BoundarylessManifold I M] in
 theorem covApply_cov1_eq (cov₀ cov₁ : CovariantDerivative I F V)
@@ -220,11 +217,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable (cov₀ cov₁ : CovariantDerivative I E (TangentSpace I : M → Type _))
   [CovariantDerivative.ContMDiffCovariantDerivative cov₀ ∞]
   [CovariantDerivative.ContMDiffCovariantDerivative cov₁ ∞]
-
-def covDerivDiff (X Y Z : Π b : M, TangentSpace I b) (x : M) : TangentSpace I x :=
-  cov₀.toFun (diffSec cov₀ cov₁ Y Z) x (X x)
-    - CovariantDerivative.difference cov₁ cov₀ x (Z x) (covApply cov₀ X Y x)
-    - CovariantDerivative.difference cov₁ cov₀ x (covApply cov₀ X Z x) (Y x)
 
 omit [CompleteSpace E] [BoundarylessManifold I M] in
 theorem covDerivDiff_congr
