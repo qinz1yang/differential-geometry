@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.BridgeArcShrinking
 public import DifferentialGeometry.Topology.PiecewiseLinear.BridgeDiskLocalChartsOpen
-public import DifferentialGeometry.Topology.PiecewiseLinear.BridgeDiskTriangulation
+public import DifferentialGeometry.Topology.PiecewiseLinear.BridgeDiskTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConicalCrosscutPair
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConicalHalfArcPair
 

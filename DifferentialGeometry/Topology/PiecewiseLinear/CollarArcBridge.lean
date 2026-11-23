@@ -5,7 +5,8 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.BridgeDiskBoundaryArc
+public import DifferentialGeometry.Topology.PiecewiseLinear.BridgeArcShrinking
+public import DifferentialGeometry.Topology.PiecewiseLinear.BridgeDiskTopology
 
 @[expose] public section
 
