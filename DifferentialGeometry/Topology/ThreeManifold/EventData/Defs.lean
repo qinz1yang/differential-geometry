@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Basic
 public import DifferentialGeometry.Topology.Manifold.Background
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
 public section
@@ -15,10 +16,8 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-@[expose] def standardCapRho (r : ℝ) : ℝ := if r ≤ 0 then 0 else Real.exp (-1 / r)
-
 @[expose] def standardCapEta (r : ℝ) : ℝ :=
-  standardCapRho (1 - r) / (standardCapRho r + standardCapRho (1 - r))
+  expNegInvGlue (1 - r) / (expNegInvGlue r + expNegInvGlue (1 - r))
 
 @[expose] def standardCapShift : ℝ := Real.pi / Real.sqrt 2 - 1 / 2
 

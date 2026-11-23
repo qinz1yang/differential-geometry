@@ -37,18 +37,9 @@ theorem standardCapL_pos : 0 < standardCapL := by
   rw [standardCapL_eq_transitionEnd]
   exact DifferentialGeometry.RicciFlow.StandardCap.transitionEnd_pos
 
-theorem standardCapRho_eq_expNegInvGlue (r : ℝ) : standardCapRho r = expNegInvGlue r := by
-  by_cases hr : r ≤ 0
-  · simp [standardCapRho, expNegInvGlue, hr]
-  · simp only [standardCapRho, expNegInvGlue, ite_eq_right hr]
-    congr 1
-    ring
-
 theorem standardCapEta_eq_smoothTransition (x : ℝ) :
     standardCapEta x = Real.smoothTransition (1 - x) := by
-  simp only [standardCapEta, Real.smoothTransition, standardCapRho_eq_expNegInvGlue,
-    sub_sub_cancel]
-  rw [add_comm]
+  simp only [standardCapEta, Real.smoothTransition, sub_sub_cancel, add_comm]
 
 theorem standardCapAngle_eq_angle (r : ℝ) :
     standardCapAngle r = DifferentialGeometry.RicciFlow.StandardCap.angle r := by
