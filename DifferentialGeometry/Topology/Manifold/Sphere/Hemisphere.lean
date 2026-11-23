@@ -96,11 +96,8 @@ abbrev Hemisphere.S3 := Metric.sphere (0 : Hemisphere.E4) 1
 
 private def spherePole : Hemisphere.S3 := ⟨EuclideanSpace.single 0 1, by simp⟩
 
-private def sphereScale : Hemisphere.E3 ≃L[ℝ] Hemisphere.E3 :=
-  (LinearEquiv.smulOfNeZero ℝ Hemisphere.E3 (2 : ℝ) (by norm_num)).toContinuousLinearEquiv
-
 private def sphereMap (x : ClosedCell 3) : Hemisphere.S3 :=
-  (stereographic' 3 spherePole).symm (sphereScale x.val)
+  (stereographic' 3 spherePole).symm ((LinearEquiv.smulOfNeZero ℝ Hemisphere.E3 (2 : ℝ) (by norm_num)).toContinuousLinearEquiv x.val)
 
 private def sphereAntipodal (b : Bool) : Hemisphere.S3 ≃ₘ⟮𝓡 3, 𝓡 3⟯ Hemisphere.S3 :=
   if b then sphereAntipodalDiffeomorph else Diffeomorph.refl (𝓡 3) Hemisphere.S3 ∞
@@ -186,21 +183,21 @@ private theorem sphereMap_hemisphere :
 private theorem sphereMap_injective : Injective sphereMap := by
   intro x y h
   apply Subtype.ext
-  apply sphereScale.injective
+  apply (LinearEquiv.smulOfNeZero ℝ Hemisphere.E3 (2 : ℝ) (by norm_num)).toContinuousLinearEquiv.injective
   exact (stereographic' 3 spherePole).symm.injOn (by simp) (by simp) h
 
 private theorem sphereMap_isSmoothEmbedding :
     IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ sphereMap := by
-  have hScaleLoc : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ sphereScale.symm :=
-    sphereScale.symm.toDiffeomorph.isLocalDiffeomorph
+  have hScaleLoc : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (LinearEquiv.smulOfNeZero ℝ Hemisphere.E3 (2 : ℝ) (by norm_num)).toContinuousLinearEquiv.symm :=
+    (LinearEquiv.smulOfNeZero ℝ Hemisphere.E3 (2 : ℝ) (by norm_num)).toContinuousLinearEquiv.symm.toDiffeomorph.isLocalDiffeomorph
   have hScaleEmb : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞
-      (fun x : ClosedCell 3 => sphereScale x.val) :=
+      (fun x : ClosedCell 3 => (LinearEquiv.smulOfNeZero ℝ Hemisphere.E3 (2 : ℝ) (by norm_num)).toContinuousLinearEquiv x.val) :=
     DifferentialGeometry.Topology.isSmoothEmbedding_of_lift_through_localDiffeomorph
-      (p := sphereScale.symm) (f := fun x : ClosedCell 3 => x.val)
-      (g := fun x : ClosedCell 3 => sphereScale x.val) hScaleLoc
+      (p := (LinearEquiv.smulOfNeZero ℝ Hemisphere.E3 (2 : ℝ) (by norm_num)).toContinuousLinearEquiv.symm) (f := fun x : ClosedCell 3 => x.val)
+      (g := fun x : ClosedCell 3 => (LinearEquiv.smulOfNeZero ℝ Hemisphere.E3 (2 : ℝ) (by norm_num)).toContinuousLinearEquiv x.val) hScaleLoc
       (isSmoothEmbedding_closedCell_inclusion 2)
       (by fun_prop)
-      (by intro x; exact sphereScale.symm_apply_apply x.val)
+      (by intro x; exact (LinearEquiv.smulOfNeZero ℝ Hemisphere.E3 (2 : ℝ) (by norm_num)).toContinuousLinearEquiv.symm_apply_apply x.val)
   have hsub : range sphereMap ⊆ (stereographic' 3 spherePole).source := by
     rw [sphereMap_hemisphere, stereographic'_source]
     rintro y hy
@@ -212,7 +209,7 @@ private theorem sphereMap_isSmoothEmbedding :
       (stereographic' 3 spherePole) (range sphereMap) :=
     fun y => stereographic_isLocalDiffeomorphOn (n := 3) spherePole ⟨y.val, hsub y.property⟩
   have hfImm : IsImmersionOfComplement PUnit.{1} (𝓡∂ 3) (𝓡 3) ∞
-      (fun x : ClosedCell 3 => sphereScale x.val) :=
+      (fun x : ClosedCell 3 => (LinearEquiv.smulOfNeZero ℝ Hemisphere.E3 (2 : ℝ) (by norm_num)).toContinuousLinearEquiv x.val) :=
     Manifold.IsImmersion.isImmersionOfComplement_of_finrank_eq hScaleEmb.isImmersion
       (C := PUnit) (by
         have h : Module.finrank ℝ PUnit.{1} = 0 := by
@@ -286,7 +283,7 @@ private theorem hemisphereMap_inter_eq_equator :
 private theorem sphereMap_height_neg {x : ClosedCell 3} (hx : ‖x.val‖ < 1) :
     ((sphereMap x).val : Hemisphere.E4) 0 < 0 := by
   rw [sphereMap, sphereStereo_height]
-  have hnorm : ‖sphereScale x.val‖ = 2 * ‖x.val‖ := by
+  have hnorm : ‖(LinearEquiv.smulOfNeZero ℝ Hemisphere.E3 (2 : ℝ) (by norm_num)).toContinuousLinearEquiv x.val‖ = 2 * ‖x.val‖ := by
     change ‖(2 : ℝ) • x.val‖ = 2 * ‖x.val‖
     rw [norm_smul, Real.norm_eq_abs]
     norm_num
