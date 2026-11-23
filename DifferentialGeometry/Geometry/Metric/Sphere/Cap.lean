@@ -23,9 +23,6 @@ abbrev sphereCap (n : ℕ) (κ : ℝ) : Type :=
 def southPole (n : ℕ) : SphereN n :=
   ⟨-EuclideanSpace.single (0 : Fin (n + 1)) 1, by simp⟩
 
-lemma norm_southPole (n : ℕ) : ‖(southPole n : EuclideanSpace ℝ (Fin (n + 1)))‖ = 1 :=
-  norm_eq_of_mem_sphere (southPole n)
-
 noncomputable def capCoordEquiv (n : ℕ) :
     (ℝ ∙ (southPole n : EuclideanSpace ℝ (Fin (n + 1))))ᗮ ≃ₗᵢ[ℝ]
       EuclideanSpace ℝ (Fin n) :=
@@ -56,7 +53,7 @@ lemma capRadius_sq_mul {κ : ℝ} (hκ : |κ| < 1) :
   field_simp [h1.ne']
 
 lemma coord_capInv {n : ℕ} (w : (ℝ ∙ (southPole n : EuclideanSpace ℝ (Fin (n + 1))))ᗮ) :
-    ((stereoInvFun (norm_southPole n) w : SphereN n) : EuclideanSpace ℝ (Fin (n + 1))) 0 =
+    ((stereoInvFun (norm_eq_of_mem_sphere (southPole n)) w : SphereN n) : EuclideanSpace ℝ (Fin (n + 1))) 0 =
       (4 - ‖w‖ ^ 2) / (4 + ‖w‖ ^ 2) := by
   have hw : inner (𝕜 := ℝ) (southPole n : EuclideanSpace ℝ (Fin (n + 1)))
       (w : EuclideanSpace ℝ (Fin (n + 1))) = 0 := by
@@ -78,7 +75,7 @@ lemma coord_capInv {n : ℕ} (w : (ℝ ∙ (southPole n : EuclideanSpace ℝ (Fi
     simp [southPole]
   have hsouth0 : (southPole n : EuclideanSpace ℝ (Fin (n + 1))) 0 = -1 := by
     simp [southPole]
-  have hcoord : ((stereoInvFun (norm_southPole n) w : SphereN n) :
+  have hcoord : ((stereoInvFun (norm_eq_of_mem_sphere (southPole n)) w : SphereN n) :
       EuclideanSpace ℝ (Fin (n + 1))) 0 = (4 - ‖w‖ ^ 2) / (4 + ‖w‖ ^ 2) := by
     rw [stereoInvFun_apply]
     simp only [WithLp.ofLp_add, WithLp.ofLp_smul, Pi.smul_apply, Pi.add_apply,
@@ -89,7 +86,7 @@ lemma coord_capInv {n : ℕ} (w : (ℝ ∙ (southPole n : EuclideanSpace ℝ (Fi
   simpa [EuclideanSpace.inner_single_left] using hcoord
 
 noncomputable def capMap {n : ℕ} (κ : ℝ) (y : ClosedCell n) : SphereN n :=
-  stereoInvFun (norm_southPole n)
+  stereoInvFun (norm_eq_of_mem_sphere (southPole n))
     ((capCoordEquiv n).symm (capRadius κ • y.val))
 
 lemma capMap_coord {n : ℕ} {κ : ℝ} (hκ : |κ| < 1) (y : ClosedCell n) :
@@ -143,13 +140,13 @@ lemma capMap_injective {n : ℕ} {κ : ℝ} (hκ : |κ| < 1) :
       stereoToFun (v := (southPole n : EuclideanSpace ℝ (Fin (n + 1))))
         ((capMap κ y : SphereN n) : EuclideanSpace ℝ (Fin (n + 1))) := by
     rw [capMap]
-    exact (stereo_right_inv (norm_southPole n)
+    exact (stereo_right_inv (norm_eq_of_mem_sphere (southPole n))
       ((capCoordEquiv n).symm (capRadius κ • y.val))).symm
   have hz : (capCoordEquiv n).symm (capRadius κ • z.val) =
       stereoToFun (v := (southPole n : EuclideanSpace ℝ (Fin (n + 1))))
         ((capMap κ z : SphereN n) : EuclideanSpace ℝ (Fin (n + 1))) := by
     rw [capMap]
-    exact (stereo_right_inv (norm_southPole n)
+    exact (stereo_right_inv (norm_eq_of_mem_sphere (southPole n))
       ((capCoordEquiv n).symm (capRadius κ • z.val))).symm
   have h' : (capCoordEquiv n).symm (capRadius κ • y.val) =
       (capCoordEquiv n).symm (capRadius κ • z.val) := by
@@ -178,8 +175,8 @@ lemma capMap_surjective {n : ℕ} {κ : ℝ} (hκ : |κ| < 1) (x : SphereN n)
   let w : (ℝ ∙ (southPole n : EuclideanSpace ℝ (Fin (n + 1))))ᗮ :=
     stereoToFun (v := (southPole n : EuclideanSpace ℝ (Fin (n + 1))))
       (x : EuclideanSpace ℝ (Fin (n + 1)))
-  have hleft : stereoInvFun (norm_southPole n) w = x :=
-    stereo_left_inv (norm_southPole n) hxne
+  have hleft : stereoInvFun (norm_eq_of_mem_sphere (southPole n)) w = x :=
+    stereo_left_inv (norm_eq_of_mem_sphere (southPole n)) hxne
   have hcoord := coord_capInv (n := n) w
   rw [hleft] at hcoord
   let v : EuclideanSpace ℝ (Fin n) := (capCoordEquiv n) w
@@ -202,7 +199,7 @@ lemma capMap_surjective {n : ℕ} {κ : ℝ} (hκ : |κ| < 1) (x : SphereN n)
     dsimp [y]
     rw [smul_smul, mul_inv_cancel₀ hR.ne', one_smul]
   rw [capMap, hyv]
-  change stereoInvFun (norm_southPole n) ((capCoordEquiv n).symm ((capCoordEquiv n) w)) = x
+  change stereoInvFun (norm_eq_of_mem_sphere (southPole n)) ((capCoordEquiv n).symm ((capCoordEquiv n) w)) = x
   rw [LinearIsometryEquiv.symm_apply_apply, hleft]
 
 lemma range_capMap {n : ℕ} {κ : ℝ} (hκ : |κ| < 1) :
@@ -218,7 +215,7 @@ lemma range_capMap {n : ℕ} {κ : ℝ} (hκ : |κ| < 1) :
 
 lemma continuous_capMap {n : ℕ} (κ : ℝ) : Continuous (capMap (n := n) κ) := by
   unfold capMap
-  exact (continuous_stereoInvFun (norm_southPole n)).comp
+  exact (continuous_stereoInvFun (norm_eq_of_mem_sphere (southPole n))).comp
     ((capCoordEquiv n).symm.continuous.comp (by fun_prop))
 
 lemma isClosedMap_capMap {n : ℕ} (κ : ℝ) :
