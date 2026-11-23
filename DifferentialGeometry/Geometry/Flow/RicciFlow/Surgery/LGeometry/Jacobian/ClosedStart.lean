@@ -8,7 +8,6 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Expone
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabJointSmoothness
 
-public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
 
 @[expose] public section
 
@@ -16,7 +15,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Filter Bundle
+open Set Filter
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
@@ -29,11 +28,7 @@ open DifferentialGeometry.Tensor.Coordinates (chartModelBasis chartGramMatrix)
 open DifferentialGeometry.Geometry.Connection (trivToE)
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage (inner_chartVector_sum)
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (mem_regularizedStage_Ioo eq_of_mem_Ioo_of_mem_Icc)
 open DifferentialGeometry.RicciFlow.Perelman (contDiffAt_familySeed)
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (isLRegularizedGeodesicOn_stage_of_isHistoryLGeodesicOn hasHistoryLInitialVector_of_eq_of_le exists_stage_window_lift)
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (stageRegularizedLagrangian_congr_nhds)
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (lt_stageEndTime_of_mem_stageDomain)
 
 universe u
 

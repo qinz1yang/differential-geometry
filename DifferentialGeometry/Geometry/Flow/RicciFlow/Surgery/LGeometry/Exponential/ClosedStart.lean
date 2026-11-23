@@ -6,7 +6,6 @@ public import DifferentialGeometry.Analysis.Integration.IntervalContinuity
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Basic
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Truncation
-import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
 
@@ -16,7 +15,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Filter MeasureTheory Bundle
+open Set Filter MeasureTheory
 open scoped Topology Manifold ContDiff Interval
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
@@ -25,11 +24,8 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Geometry.Connection (trivToE)
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (mem_regularizedStage_Ioo eq_of_mem_Ioo_of_mem_Icc exists_mem_Ioo_not_mem_range exists_stage_nhds hasPrefixFamily_end IsHistoryLGeodesicPrefix HasPrefixFamily)
 open DifferentialGeometry.RicciFlow.Perelman (contDiffAt_familySeed)
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (lt_stageEndTime_of_mem_stageDomain)
 open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (exists_mem_stageDomain)
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (stageIndex_le_of_mem_stageDomain_of_le)
 
 universe u
 variable {H : ObservedHistory.{u}}
