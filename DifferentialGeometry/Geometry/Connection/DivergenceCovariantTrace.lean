@@ -156,19 +156,6 @@ omit [NeZero (Module.finrank ℝ E)] in
   rw [LinearMap.comp_apply]
   simp [Module.Basis.equivFun]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    in
-lemma trivToE_chartBasisVecFiber
-    (α : M) (m : Fin (Module.finrank ℝ E)) {b : M}
-    (hb : b ∈ (trivializationAt E (TangentSpace I) α).baseSet) :
-    trivToE (I := I) α b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b) = (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m := by
-  classical
-  have hcoe : DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b = trivFromE (I := I) α b
-    ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m) := by
-    unfold DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber trivFromE
-    rfl
-  rw [hcoe, (trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hb]
-
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 lemma chartCoord_leviCivita_chartBasis
@@ -199,7 +186,15 @@ lemma chartCoord_leviCivita_chartBasis
   rw [chartLeviCivita_apply (I := I) g α Z.toFun hb
     (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b)]
   rw [(trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hb_base]
-  rw [trivToE_chartBasisVecFiber (I := I) α m hb_base]
+  have hvec : trivToE (I := I) α b
+      (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b) =
+      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m := by
+    change (trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ b
+        ((trivializationAt E (TangentSpace I) α).symmL ℝ b
+          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m)) =
+      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m
+    exact (trivializationAt E (TangentSpace I) α).continuousLinearMapAt_symmL hb_base _
+  rw [hvec]
   rw [map_add]
   rw [Finsupp.add_apply]
   congr 1
@@ -264,7 +259,15 @@ lemma chartCoord_leviCivita_chartBasis
                   chartChristoffel (I := I) g α a c d (extChartAt I α b)) •
                   (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) d) from by rw [coordProjE_apply]]
     rw [map_sum]
-    rw [trivToE_chartBasisVecFiber (I := I) α m hb_base]
+    have hvec : trivToE (I := I) α b
+        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b) =
+        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m := by
+      change (trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ b
+          ((trivializationAt E (TangentSpace I) α).symmL ℝ b
+            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m)) =
+        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m
+      exact (trivializationAt E (TangentSpace I) α).continuousLinearMapAt_symmL hb_base _
+    rw [hvec]
     simp only [map_sum, map_smul, smul_eq_mul, coordProjE_apply,
       Module.Basis.repr_self_apply]
     have hZcoeff : ∀ c : Fin (Module.finrank ℝ E),
