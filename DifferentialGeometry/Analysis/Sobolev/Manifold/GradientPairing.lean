@@ -399,27 +399,6 @@ private noncomputable def pairSmoothCLMOnSmooth
     (pairSupBound (I := I) (M := M) g X)
     (fun v => norm_pairSmooth_le (I := I) (M := M) g X v)
 
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma denseRange_toComplL_smoothScalar
-    (g : SmoothRiemannianMetric I M) :
-    DenseRange (UniformSpace.Completion.toComplL :
-      SmoothScalar g →L[ℝ] H1Compl g) := by
-  rw [show (UniformSpace.Completion.toComplL : SmoothScalar g → H1Compl g) =
-      ((↑) : SmoothScalar g → UniformSpace.Completion (SmoothScalar g)) from
-      UniformSpace.Completion.coe_toComplL]
-  exact UniformSpace.Completion.denseRange_coe
-
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma isUniformInducing_toComplL_smoothScalar
-    (g : SmoothRiemannianMetric I M) :
-    IsUniformInducing
-      (UniformSpace.Completion.toComplL :
-        SmoothScalar g →L[ℝ] H1Compl g) := by
-  rw [show (UniformSpace.Completion.toComplL : SmoothScalar g → H1Compl g) =
-      ((↑) : SmoothScalar g → UniformSpace.Completion (SmoothScalar g)) from
-      UniformSpace.Completion.coe_toComplL]
-  exact UniformSpace.Completion.isUniformInducing_coe (SmoothScalar g)
-
 private noncomputable def pairCLM
     (g : SmoothRiemannianMetric I M)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
@@ -439,8 +418,8 @@ private lemma pairCLM_smoothToH1Compl
   have h := ContinuousLinearMap.extend_eq
     (pairSmoothCLMOnSmooth (I := I) (M := M) g X)
     (e := UniformSpace.Completion.toComplL)
-    (denseRange_toComplL_smoothScalar (I := I) (M := M) g)
-    (isUniformInducing_toComplL_smoothScalar (I := I) (M := M) g) v
+    (DifferentialGeometry.Analysis.Laplacian.denseRange_toComplL_smoothScalar (I := I) (M := M) g)
+    (DifferentialGeometry.Analysis.Laplacian.isUniformInducing_toComplL_smoothScalar (I := I) (M := M) g) v
   exact h
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] in

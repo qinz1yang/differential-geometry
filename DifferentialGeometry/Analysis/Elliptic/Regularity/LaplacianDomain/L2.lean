@@ -152,14 +152,14 @@ theorem smoothToLp_injective (g : SmoothRiemannianMetric I M) :
     (riemannianVolumeMeasure (I := I) (M := M) g)
     f.smooth.continuous h.smooth.continuous).mp hfun_ae) x
 
-private lemma denseRange_toComplL_smoothScalar (g : SmoothRiemannianMetric I M) :
+lemma denseRange_toComplL_smoothScalar (g : SmoothRiemannianMetric I M) :
     DenseRange (UniformSpace.Completion.toComplL : SmoothScalar g →L[ℝ] H1Compl g) := by
   rw [show (UniformSpace.Completion.toComplL : SmoothScalar g → H1Compl g) =
       ((↑) : SmoothScalar g → UniformSpace.Completion (SmoothScalar g)) from
       UniformSpace.Completion.coe_toComplL]
   exact UniformSpace.Completion.denseRange_coe
 
-private lemma isUniformInducing_toComplL_smoothScalar
+lemma isUniformInducing_toComplL_smoothScalar
     (g : SmoothRiemannianMetric I M) :
     IsUniformInducing
       (UniformSpace.Completion.toComplL : SmoothScalar g →L[ℝ] H1Compl g) := by

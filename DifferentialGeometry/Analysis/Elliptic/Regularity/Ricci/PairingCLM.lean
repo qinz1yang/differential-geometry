@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Normed.Operator.Extend
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian.Rhs.Pairings
 public import DifferentialGeometry.Geometry.Curvature.RicciDualNorm
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.L2
 
 @[expose] public section
 
@@ -176,29 +177,6 @@ omit [NeZero (Module.finrank ℝ E)] in
     ricciPairingCLMOnSmoothOfBound (I := I) (M := M) g φ C hC_bound v =
       ricciPairingSmooth (I := I) (M := M) g φ v := rfl
 
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma denseRange_toComplL_smoothScalar
-    (g : SmoothRiemannianMetric I M) :
-    DenseRange (UniformSpace.Completion.toComplL :
-      SmoothScalar g →L[ℝ] H1Compl g) := by
-  rw [show (UniformSpace.Completion.toComplL : SmoothScalar g → H1Compl g) =
-      ((↑) : SmoothScalar g → UniformSpace.Completion (SmoothScalar g)) from
-      UniformSpace.Completion.coe_toComplL]
-  exact UniformSpace.Completion.denseRange_coe
-
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma isUniformInducing_toComplL_smoothScalar
-    (g : SmoothRiemannianMetric I M) :
-    IsUniformInducing
-      (UniformSpace.Completion.toComplL :
-        SmoothScalar g →L[ℝ] H1Compl g) := by
-  rw [show (UniformSpace.Completion.toComplL : SmoothScalar g → H1Compl g) =
-      ((↑) : SmoothScalar g → UniformSpace.Completion (SmoothScalar g)) from
-      UniformSpace.Completion.coe_toComplL]
-  exact UniformSpace.Completion.isUniformInducing_coe (SmoothScalar g)
-
 noncomputable def ricciPairingCLMOfBound
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯)
     (C : ℝ)
@@ -224,8 +202,8 @@ theorem ricciPairingCLMOfBound_smoothToH1Compl
   exact ContinuousLinearMap.extend_eq
     (ricciPairingCLMOnSmoothOfBound (I := I) (M := M) g φ C hC_bound)
     (e := UniformSpace.Completion.toComplL)
-    (denseRange_toComplL_smoothScalar (I := I) (M := M) g)
-    (isUniformInducing_toComplL_smoothScalar (I := I) (M := M) g) v
+    (DifferentialGeometry.Analysis.Laplacian.denseRange_toComplL_smoothScalar (I := I) (M := M) g)
+    (DifferentialGeometry.Analysis.Laplacian.isUniformInducing_toComplL_smoothScalar (I := I) (M := M) g) v
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma ricciPairingSmooth_norm_nonneg

@@ -478,27 +478,6 @@ omit [NeZero (Module.finrank ℝ E)] in
     gradInnerCLMOnSmooth (I := I) (M := M) g ρα v =
       gradInnerSmooth (I := I) (M := M) g ρα v := rfl
 
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma denseRange_toComplL_smoothScalar
-    (g : SmoothRiemannianMetric I M) :
-    DenseRange (UniformSpace.Completion.toComplL :
-      SmoothScalar g →L[ℝ] H1Compl g) := by
-  rw [show (UniformSpace.Completion.toComplL : SmoothScalar g → H1Compl g) =
-      ((↑) : SmoothScalar g → UniformSpace.Completion (SmoothScalar g)) from
-      UniformSpace.Completion.coe_toComplL]
-  exact UniformSpace.Completion.denseRange_coe
-
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma isUniformInducing_toComplL_smoothScalar
-    (g : SmoothRiemannianMetric I M) :
-    IsUniformInducing
-      (UniformSpace.Completion.toComplL :
-        SmoothScalar g →L[ℝ] H1Compl g) := by
-  rw [show (UniformSpace.Completion.toComplL : SmoothScalar g → H1Compl g) =
-      ((↑) : SmoothScalar g → UniformSpace.Completion (SmoothScalar g)) from
-      UniformSpace.Completion.coe_toComplL]
-  exact UniformSpace.Completion.isUniformInducing_coe (SmoothScalar g)
-
 noncomputable def gradInnerCLM
     (g : SmoothRiemannianMetric I M) (ρα : C^∞⟮I, M; ℝ⟯) :
     H1Compl g →L[ℝ] Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) :=
@@ -517,8 +496,8 @@ theorem gradInnerCLM_smoothToH1Compl
   have h := ContinuousLinearMap.extend_eq
     (gradInnerCLMOnSmooth (I := I) (M := M) g ρα)
     (e := UniformSpace.Completion.toComplL)
-    (denseRange_toComplL_smoothScalar (I := I) (M := M) g)
-    (isUniformInducing_toComplL_smoothScalar (I := I) (M := M) g) v
+    (DifferentialGeometry.Analysis.Laplacian.denseRange_toComplL_smoothScalar (I := I) (M := M) g)
+    (DifferentialGeometry.Analysis.Laplacian.isUniformInducing_toComplL_smoothScalar (I := I) (M := M) g) v
   exact h
 
 end Laplacian

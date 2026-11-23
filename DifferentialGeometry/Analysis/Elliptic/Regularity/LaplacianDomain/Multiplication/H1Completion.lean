@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Normed.Operator.Extend
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Variational.ArbitraryTest
 public import DifferentialGeometry.Analysis.Sobolev.H1.Multiplication
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.L2
 
 @[expose] public section
 
@@ -195,27 +196,6 @@ omit [NeZero (Module.finrank ℝ E)] in
       smoothToH1Compl (I := I) (M := M) g
         (DifferentialGeometry.Analysis.Sobolev.H1.smoothMulH1Fun (I := I) (M := M) g φ v) := rfl
 
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma denseRange_toComplL_smoothScalar
-    (g : SmoothRiemannianMetric I M) :
-    DenseRange (UniformSpace.Completion.toComplL :
-      SmoothScalar g →L[ℝ] H1Compl g) := by
-  rw [show (UniformSpace.Completion.toComplL : SmoothScalar g → H1Compl g) =
-      ((↑) : SmoothScalar g → UniformSpace.Completion (SmoothScalar g)) from
-      UniformSpace.Completion.coe_toComplL]
-  exact UniformSpace.Completion.denseRange_coe
-
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma isUniformInducing_toComplL_smoothScalar
-    (g : SmoothRiemannianMetric I M) :
-    IsUniformInducing
-      (UniformSpace.Completion.toComplL :
-        SmoothScalar g →L[ℝ] H1Compl g) := by
-  rw [show (UniformSpace.Completion.toComplL : SmoothScalar g → H1Compl g) =
-      ((↑) : SmoothScalar g → UniformSpace.Completion (SmoothScalar g)) from
-      UniformSpace.Completion.coe_toComplL]
-  exact UniformSpace.Completion.isUniformInducing_coe (SmoothScalar g)
-
 noncomputable def smoothMulH1Compl
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) :
     H1Compl g →L[ℝ] H1Compl g :=
@@ -234,8 +214,8 @@ theorem smoothMulH1Compl_smoothToH1Compl
   exact ContinuousLinearMap.extend_eq
     (smoothMulH1ComplOnSmooth (I := I) (M := M) g φ)
     (e := UniformSpace.Completion.toComplL)
-    (denseRange_toComplL_smoothScalar (I := I) (M := M) g)
-    (isUniformInducing_toComplL_smoothScalar (I := I) (M := M) g) v
+    (DifferentialGeometry.Analysis.Laplacian.denseRange_toComplL_smoothScalar (I := I) (M := M) g)
+    (DifferentialGeometry.Analysis.Laplacian.isUniformInducing_toComplL_smoothScalar (I := I) (M := M) g) v
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma H1ComplToLp_smoothMulH1Compl_eq_smoothMulLp_H1ComplToLp_on_smooth
@@ -277,7 +257,7 @@ theorem H1ComplToLp_smoothMulH1Compl_eq_smoothMulLp
         (smoothMulH1Compl (I := I) (M := M) g φ) =
       (smoothMulLp (I := I) (M := M) g φ).comp
         (H1ComplToLp (I := I) (M := M) g) := by
-  have h_dense := denseRange_toComplL_smoothScalar (I := I) (M := M) g
+  have h_dense := DifferentialGeometry.Analysis.Laplacian.denseRange_toComplL_smoothScalar (I := I) (M := M) g
   apply ContinuousLinearMap.ext
   intro u
   refine h_dense.induction_on (p := fun u => _ = _) u ?_ ?_
@@ -697,7 +677,7 @@ private theorem smoothMulH1ComplInner_eq_rewrittenRHS
     ⟪smoothMulH1Compl (I := I) (M := M) g φ u_h,
       smoothToH1Compl (I := I) (M := M) g vT⟫_ℝ =
     rewrittenRHSCLM (I := I) (M := M) g φ vT u_h := by
-  have h_dense := denseRange_toComplL_smoothScalar (I := I) (M := M) g
+  have h_dense := DifferentialGeometry.Analysis.Laplacian.denseRange_toComplL_smoothScalar (I := I) (M := M) g
   have h_lhs_eq : ⟪smoothMulH1Compl (I := I) (M := M) g φ u_h,
       smoothToH1Compl (I := I) (M := M) g vT⟫_ℝ =
     smoothMulH1ComplInnerCLM (I := I) (M := M) g φ vT u_h :=
