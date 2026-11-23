@@ -9345,6 +9345,7 @@ public import DifferentialGeometry.Geometry.Connection.Laplacian.TensorConnLapla
 public import DifferentialGeometry.Geometry.Connection.Laplacian.Trace
 public import DifferentialGeometry.Geometry.Connection.Laplacian.Trivial
 public import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
+public import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle.Defs
 public import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundleInner
 public import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundleTrace
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.AddCircle
