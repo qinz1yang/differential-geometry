@@ -1,7 +1,10 @@
 module
 
 public import DifferentialGeometry.Analysis.ODE.Gronwall.EnergyIntegral
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Flow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Flow.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProjectionFrontier
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductLengthEvolution
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.SlopeEstimateReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.GoodWindows
 
 @[expose] public section

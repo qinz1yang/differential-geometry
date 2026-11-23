@@ -11897,6 +11897,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.F
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.FlatPolygonRampCurvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.FlatPolygonRegularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Flow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Flow.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.FlowDeformationFrontierAudit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.FlowReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.GapComparison

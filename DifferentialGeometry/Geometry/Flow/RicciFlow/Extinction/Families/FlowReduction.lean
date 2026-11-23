@@ -1,7 +1,10 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.UniformRampFrontier
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Flow
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Flow.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.InitialRampBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LoopFamilyContinuity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProjectedAreaBounds
 
 @[expose] public section
 
