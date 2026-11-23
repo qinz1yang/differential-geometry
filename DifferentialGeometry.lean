@@ -4984,7 +4984,6 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Principal
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalTerm.EnergyPairing
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalTerm.IteratedCovGradJetBounds
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalTerm.LadderTransportBounds
-public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalTerm.ResidualDivergenceSplit
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalTerm.SobolevBounds
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalTerm.SpectralGarding
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Bounds.AbstractSecondJet

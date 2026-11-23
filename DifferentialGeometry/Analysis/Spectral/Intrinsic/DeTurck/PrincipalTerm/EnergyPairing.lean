@@ -638,7 +638,7 @@ private lemma termResidual_gTerm_toModel_eq (g₀ g₁ : SmoothRiemannianMetric 
     Fin.update_cons_zero]
 
 omit [SigmaCompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
-private theorem termResidual_covDivergence_split (g₀ g₁ : SmoothRiemannianMetric I M)
+theorem termResidual_covDivergence_split (g₀ g₁ : SmoothRiemannianMetric I M)
     (u₀ : SmoothCcTensor g₀ 0 2) :
     covDivergence (I := I) (M := M) g₀ 2
         (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 1)
