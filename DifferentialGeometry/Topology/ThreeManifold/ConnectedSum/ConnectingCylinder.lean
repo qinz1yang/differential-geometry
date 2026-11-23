@@ -15,8 +15,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ConnectedSumQuotient
 
-abbrev ConnectingCylinder.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev ConnectingCylinder.S2 := Metric.sphere (0 : ConnectingCylinder.E3) 1
 
 universe u v
 
@@ -25,7 +23,7 @@ variable {M : ConnectedClosedOrientedManifold.{u} 3}
   (c : OrientedBallChart M.toClosedOrientedManifold)
   (d : OrientedBallChart N.toClosedOrientedManifold) (a : BoundaryAttachment)
 
-def connectingCylinder (q : ConnectingCylinder.S2 × unitInterval) :
+def connectingCylinder (q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × unitInterval) :
     (smoothConnectedSum M N c d a).toConnectedClosedOrientedManifold.Carrier :=
   collarMap c.toBallChart d.toBallChart a.val
     (q.1, ⟨(1 - 2 * q.2.val) / 4, by
@@ -34,7 +32,7 @@ def connectingCylinder (q : ConnectingCylinder.S2 × unitInterval) :
 theorem continuous_connectingCylinder : Continuous (connectingCylinder c d a) := by
   apply (continuous_collarMap c.toBallChart d.toBallChart a.val).comp
   exact continuous_fst.prodMk
-    ((by fun_prop : Continuous (fun q : ConnectingCylinder.S2 × unitInterval => (1 - 2 * q.2.val) / 4)).subtype_mk _)
+    ((by fun_prop : Continuous (fun q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × unitInterval => (1 - 2 * q.2.val) / 4)).subtype_mk _)
 
 theorem connectingCylinder_injective : Injective (connectingCylinder c d a) := by
   intro p q hpq
@@ -51,7 +49,7 @@ theorem isClosedEmbedding_connectingCylinder :
     _root_.Topology.IsClosedEmbedding (connectingCylinder c d a) :=
   (continuous_connectingCylinder c d a).isClosedEmbedding (connectingCylinder_injective c d a)
 
-theorem connectingCylinder_zero (z : ConnectingCylinder.S2) :
+theorem connectingCylinder_zero (z : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) :
     connectingCylinder c d a (z, 0) =
       inl c.toBallChart d.toBallChart a.val.toHomeomorph
         (c.toBallChart.radialMap z (5 / 4) (by constructor <;> norm_num)) := by
@@ -63,7 +61,7 @@ theorem connectingCylinder_zero (z : ConnectingCylinder.S2) :
   congr 2
   norm_num
 
-theorem connectingCylinder_one (z : ConnectingCylinder.S2) :
+theorem connectingCylinder_one (z : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) :
     connectingCylinder c d a (z, 1) =
       inr c.toBallChart d.toBallChart a.val.toHomeomorph
         (d.toBallChart.radialMap (a.val z) (5 / 4) (by constructor <;> norm_num)) := by
@@ -75,7 +73,7 @@ theorem connectingCylinder_one (z : ConnectingCylinder.S2) :
   congr 2
   norm_num
 
-theorem connectingCylinder_half (z : ConnectingCylinder.S2) :
+theorem connectingCylinder_half (z : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) :
     connectingCylinder c d a (z, ⟨1 / 2, by constructor <;> norm_num⟩) =
       inl c.toBallChart d.toBallChart a.val.toHomeomorph (c.toBallChart.boundaryMap z) := by
   have heq : (⟨(1 - 2 * (1 / 2 : ℝ)) / 4, by constructor <;> norm_num⟩ : collarInterval) =
@@ -84,7 +82,7 @@ theorem connectingCylinder_half (z : ConnectingCylinder.S2) :
   rw [heq]
   exact collarMap_zero_left _ _ _ z
 
-def connectingCylinderDomain : TopologicalSpace.Opens (ConnectingCylinder.S2 × ℝ) :=
+def connectingCylinderDomain : TopologicalSpace.Opens ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ) :=
   ⟨univ ×ˢ Ioo (-(1 / 2 : ℝ)) (3 / 2), isOpen_univ.prod isOpen_Ioo⟩
 
 def connectingCylinderOpen (q : connectingCylinderDomain) :
@@ -96,22 +94,22 @@ def connectingCylinderOpen (q : connectingCylinderDomain) :
 theorem isLocalDiffeomorph_connectingCylinderOpen :
     IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel (𝓡 3) ∞ (connectingCylinderOpen c d a) := by
   let Q := (smoothConnectedSum M N c d a).toConnectedClosedOrientedManifold
-  let F : (ConnectingCylinder.S2 × ℝ) ≃ₘ⟮DifferentialGeometry.Topology.Manifold.SphereCylinderModel, DifferentialGeometry.Topology.Manifold.SphereCylinderModel⟯ (ConnectingCylinder.S2 × ℝ) :=
+  let F : ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ) ≃ₘ⟮DifferentialGeometry.Topology.Manifold.SphereCylinderModel, DifferentialGeometry.Topology.Manifold.SphereCylinderModel⟯ ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ) :=
     Diffeomorph.fiberwiseAffine (fun _ => (1 / 4 : ℝ)) (fun _ => (-(1 / 2) : ℝ))
       contMDiff_const contMDiff_const (by intro; norm_num)
-  have hF (q : ConnectingCylinder.S2 × ℝ) : F q = (q.1, (1 - 2 * q.2) / 4) := by
+  have hF (q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ) : F q = (q.1, (1 - 2 * q.2) / 4) := by
     change (q.1, 1 / 4 + -(1 / 2) * q.2) = _
     congr 1
     ring
   let phi : connectingCylinderDomain → CollarDomain := fun q =>
     (q.val.1, ⟨(1 - 2 * q.val.2) / 4, by
       constructor <;> linarith [q.property.2.1, q.property.2.2]⟩)
-  let U : TopologicalSpace.Opens (ConnectingCylinder.S2 × ℝ) :=
+  let U : TopologicalSpace.Opens ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ) :=
     ⟨univ ×ˢ (collarInterval : Set ℝ), isOpen_univ.prod collarInterval.isOpen⟩
   have hloc : IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel DifferentialGeometry.Topology.Manifold.SphereCylinderModel ∞ (fun q : connectingCylinderDomain => F q.val) := by
     intro q
     exact (DifferentialGeometry.isLocalDiffeomorph_subtype_val connectingCylinderDomain q).comp
-      DifferentialGeometry.Topology.Manifold.SphereCylinderModel (ConnectingCylinder.S2 × ℝ) (F.isLocalDiffeomorph q.val)
+      DifferentialGeometry.Topology.Manifold.SphereCylinderModel ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ) (F.isLocalDiffeomorph q.val)
   have hmem : ∀ q : connectingCylinderDomain, F q.val ∈ U := by
     intro q
     rw [hF]
@@ -148,7 +146,7 @@ theorem isLocalDiffeomorph_connectingCylinderOpen :
   exact (hphi q).comp (𝓡 3) Q.Carrier
     ((smoothConnectedSum M N c d a).collar_localDiffeomorph (phi q))
 
-theorem connectingCylinderOpen_restrict (q : ConnectingCylinder.S2 × unitInterval) :
+theorem connectingCylinderOpen_restrict (q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × unitInterval) :
     connectingCylinderOpen c d a ⟨(q.1, q.2.val), mem_univ _, by
       constructor <;> linarith [q.2.property.1, q.2.property.2]⟩ =
       connectingCylinder c d a q := rfl

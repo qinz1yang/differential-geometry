@@ -19,15 +19,14 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ConnectedSumQuotient
 
 universe u v
-abbrev FactorBallPairMembership.E3 := EuclideanSpace ℝ (Fin 3)
 
 variable {M : ConnectedClosedOrientedManifold.{u} 3} {N : ConnectedClosedOrientedManifold.{v} 3}
   (m : OrientedBallChart M.toClosedOrientedManifold) (e c d : OrientedBallChart N.toClosedOrientedManifold)
   (a : BoundaryAttachment)
   (c' d' : OrientedBallChart (smoothConnectedSum M N m e a).toConnectedClosedOrientedManifold.toClosedOrientedManifold)
-  (hc' : ∀ x ∈ Metric.closedBall (0 : FactorBallPairMembership.E3) 2, ∃ hx,
+  (hc' : ∀ x ∈ Metric.closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2, ∃ hx,
     c'.chart x = inr m.toBallChart e.toBallChart a.val.toHomeomorph ⟨c.chart x, hx⟩)
-  (hd' : ∀ x ∈ Metric.closedBall (0 : FactorBallPairMembership.E3) 2, ∃ hx,
+  (hd' : ∀ x ∈ Metric.closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2, ∃ hx,
     d'.chart x = inr m.toBallChart e.toBallChart a.val.toHomeomorph ⟨d.chart x, hx⟩)
 
 include hc' in

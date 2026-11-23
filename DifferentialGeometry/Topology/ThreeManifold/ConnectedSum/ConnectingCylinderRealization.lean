@@ -14,8 +14,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ConnectedSumQuotient
 
-abbrev ConnectingCylinderRealization.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev ConnectingCylinderRealization.S2 := Metric.sphere (0 : ConnectingCylinderRealization.E3) 1
 
 universe u v w
 
@@ -27,10 +25,10 @@ variable {M : ConnectedClosedOrientedManifold.{u} 3}
   (d : OrientedBallChart N.toClosedOrientedManifold) (a : BoundaryAttachment)
 
 def outerPunctured : Set c.toBallChart.Punctured :=
-  {x | x.val ∉ c.chart '' ball (0 : ConnectingCylinderRealization.E3) (5 / 4)}
+  {x | x.val ∉ c.chart '' ball (0 : (EuclideanSpace ℝ (Fin 3))) (5 / 4)}
 
 theorem isClosed_outerPunctured : IsClosed (outerPunctured c) := by
-  have hs : ball (0 : ConnectingCylinderRealization.E3) (5 / 4) ⊆ c.chart.source := by
+  have hs : ball (0 : (EuclideanSpace ℝ (Fin 3))) (5 / 4) ⊆ c.chart.source := by
     intro x hx
     apply c.closedBall_subset_source
     exact (ball_subset_closedBall.trans (_root_.Metric.closedBall_subset_closedBall (by norm_num))) hx
@@ -38,7 +36,7 @@ theorem isClosed_outerPunctured : IsClosed (outerPunctured c) := by
   exact h.isClosed_compl.preimage continuous_subtype_val
 
 theorem radialMap_mem_outerPunctured_iff
-    (z : ConnectingCylinderRealization.S2) {r : ℝ} (hr : r ∈ Icc (1 : ℝ) 2) :
+    (z : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) {r : ℝ} (hr : r ∈ Icc (1 : ℝ) 2) :
     c.toBallChart.radialMap z r hr ∈ outerPunctured c ↔ 5 / 4 ≤ r := by
   have hr0 : 0 ≤ r := zero_le_one.trans hr.1
   have hsrc : r • z.val ∈ c.chart.source := by
@@ -47,7 +45,7 @@ theorem radialMap_mem_outerPunctured_iff
   constructor
   · intro h
     by_contra hn
-    have hx : r • z.val ∈ ball (0 : ConnectingCylinderRealization.E3) (5 / 4) := by
+    have hx : r • z.val ∈ ball (0 : (EuclideanSpace ℝ (Fin 3))) (5 / 4) := by
       rw [mem_ball_zero_iff, BallChart.norm_radial z hr0]
       exact lt_of_not_ge hn
     exact h ⟨r • z.val, hx, rfl⟩
@@ -82,16 +80,16 @@ theorem isClosedEmbedding_outerRight : _root_.Topology.IsClosedEmbedding (outerR
 
 private theorem punctured_radial_of_not_outer (x : c.toBallChart.Punctured)
     (hx : x ∉ outerPunctured c) :
-    ∃ z : ConnectingCylinderRealization.S2, ∃ r : ℝ, ∃ hr : r ∈ Icc (1 : ℝ) 2,
+    ∃ z : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), ∃ r : ℝ, ∃ hr : r ∈ Icc (1 : ℝ) 2,
       r < 5 / 4 ∧ c.toBallChart.radialMap z r hr = x := by
   classical
-  have hin : x.val ∈ c.chart '' ball (0 : ConnectingCylinderRealization.E3) (5 / 4) := not_not.mp hx
+  have hin : x.val ∈ c.chart '' ball (0 : (EuclideanSpace ℝ (Fin 3))) (5 / 4) := not_not.mp hx
   obtain ⟨y, hy, heq⟩ := hin
   have hy1 : 1 ≤ ‖y‖ := by
     by_contra h
     exact x.property ⟨y, mem_ball_zero_iff.mpr (lt_of_not_ge h), heq⟩
   have hyn : y ≠ 0 := norm_ne_zero_iff.mp (ne_of_gt (zero_lt_one.trans_le hy1))
-  let z : ConnectingCylinderRealization.S2 := ⟨‖y‖⁻¹ • y, by
+  let z : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) := ⟨‖y‖⁻¹ • y, by
     rw [mem_sphere_zero_iff_norm, norm_smul, norm_inv, Real.norm_eq_abs, abs_norm,
       inv_mul_cancel₀ (norm_ne_zero_iff.mpr hyn)]⟩
   have hz : ‖y‖ • z.val = y := by
@@ -151,7 +149,7 @@ theorem outer_caps_connectingCylinder_cover :
         dsimp [t]
         ring
 
-private theorem boundary_not_mem_outer (z : ConnectingCylinderRealization.S2) :
+private theorem boundary_not_mem_outer (z : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) :
     c.toBallChart.boundaryMap z ∉ outerPunctured c := by
   intro hx
   exact hx ⟨z.val, mem_ball_zero_iff.mpr (by rw [norm_eq_of_mem_sphere]; norm_num), rfl⟩
@@ -163,13 +161,13 @@ theorem disjoint_outer_caps : Disjoint (range (outerLeft c d a)) (range (outerRi
     x.val y.val).mp hy.symm
   exact boundary_not_mem_outer c z (hz.symm ▸ x.property)
 
-def outerLeftBoundary (z : ConnectingCylinderRealization.S2) : outerPunctured c :=
+def outerLeftBoundary (z : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) : outerPunctured c :=
   ⟨c.toBallChart.radialMap z (5 / 4) (by constructor <;> norm_num),
     (radialMap_mem_outerPunctured_iff c z (by constructor <;> norm_num)).mpr le_rfl⟩
 
-def outerRightBoundary (z : ConnectingCylinderRealization.S2) : outerPunctured d := outerLeftBoundary d (a.val z)
+def outerRightBoundary (z : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) : outerPunctured d := outerLeftBoundary d (a.val z)
 
-theorem connectingCylinder_eq_outerLeft_iff (q : ConnectingCylinderRealization.S2 × unitInterval) (x : outerPunctured c) :
+theorem connectingCylinder_eq_outerLeft_iff (q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × unitInterval) (x : outerPunctured c) :
     connectingCylinder c d a q = outerLeft c d a x ↔
       q.2 = 0 ∧ outerLeftBoundary c q.1 = x := by
   have hin (p : c.toBallChart.Punctured) :
@@ -204,7 +202,7 @@ theorem connectingCylinder_eq_outerLeft_iff (q : ConnectingCylinderRealization.S
     rw [show q = (q.1, (0 : unitInterval)) from Prod.ext rfl ht, connectingCylinder_zero]
     exact congrArg (inl c.toBallChart d.toBallChart a.val.toHomeomorph) (congrArg Subtype.val hx)
 
-theorem connectingCylinder_eq_outerRight_iff (q : ConnectingCylinderRealization.S2 × unitInterval) (x : outerPunctured d) :
+theorem connectingCylinder_eq_outerRight_iff (q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × unitInterval) (x : outerPunctured d) :
     connectingCylinder c d a q = outerRight c d a x ↔
       q.2 = 1 ∧ outerRightBoundary d a q.1 = x := by
   constructor
@@ -244,9 +242,9 @@ variable {M : ConnectedClosedOrientedManifold.{u} 3}
   (d : OrientedBallChart N.toClosedOrientedManifold) (a : BoundaryAttachment)
 
 theorem exists_outer_caps_cylinder_homeomorph :
-    let endMap : ConnectingCylinderRealization.S2 ⊕ ConnectingCylinderRealization.S2 → ConnectingCylinderRealization.S2 × unitInterval :=
+    let endMap : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ⊕ (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) → (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × unitInterval :=
       Sum.elim (fun z => (z, 0)) (fun z => (z, 1))
-    let attaching : ConnectingCylinderRealization.S2 ⊕ ConnectingCylinderRealization.S2 → outerPunctured c ⊕ outerPunctured d :=
+    let attaching : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ⊕ (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) → outerPunctured c ⊕ outerPunctured d :=
       Sum.map (outerLeftBoundary c) (outerRightBoundary d a)
     ∃ H : AdjunctionSpace endMap attaching ≃ₜ
         (smoothConnectedSum M N c d a).toConnectedClosedOrientedManifold.Carrier,
@@ -264,7 +262,7 @@ theorem exists_outer_caps_cylinder_homeomorph :
   let f₁ : C(outerPunctured d,
       (smoothConnectedSum M N c d a).toConnectedClosedOrientedManifold.Carrier) :=
     ⟨outerRight c d a, (isClosedEmbedding_outerRight c d a).continuous⟩
-  let T : C(ConnectingCylinderRealization.S2 × unitInterval,
+  let T : C((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × unitInterval,
       (smoothConnectedSum M N c d a).toConnectedClosedOrientedManifold.Carrier) :=
     ⟨connectingCylinder c d a, continuous_connectingCylinder c d a⟩
   have hcov : range T ∪ (range f₀ ∪ range f₁) = univ :=
@@ -288,11 +286,11 @@ theorem contMDiff_connectingCylinder_interior :
     let U : TopologicalSpace.Opens ℝ := ⟨Ioo (0 : ℝ) 1, isOpen_Ioo⟩
     letI : ChartedSpace ℝ (Ioo (0 : ℝ) 1) := U.instChartedSpace
     ContMDiff ((𝓡 2).prod 𝓘(ℝ)) (𝓡 3) ∞
-      (fun q : ConnectingCylinderRealization.S2 × Ioo (0 : ℝ) 1 =>
+      (fun q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × Ioo (0 : ℝ) 1 =>
         connectingCylinder c d a (q.1, ⟨q.2.val, q.2.property.1.le, q.2.property.2.le⟩)) := by
   let U : TopologicalSpace.Opens ℝ := ⟨Ioo (0 : ℝ) 1, isOpen_Ioo⟩
   let : ChartedSpace ℝ (Ioo (0 : ℝ) 1) := U.instChartedSpace
-  let phi : ConnectingCylinderRealization.S2 × Ioo (0 : ℝ) 1 → connectingCylinderDomain := fun q =>
+  let phi : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × Ioo (0 : ℝ) 1 → connectingCylinderDomain := fun q =>
     ⟨(q.1, q.2.val), mem_univ _, by constructor <;> linarith [q.2.property.1, q.2.property.2]⟩
   have hphi : ContMDiff ((𝓡 2).prod 𝓘(ℝ)) ((𝓡 2).prod 𝓘(ℝ)) ∞ phi := by
     apply (ContMDiff.subtypeVal_comp_iff connectingCylinderDomain _).mp
@@ -304,7 +302,7 @@ variable {P : Type*} [TopologicalSpace P]
 
 theorem exists_homeomorph_of_outer_caps_cylinder_cover
     (f₀ : C(outerPunctured c, P)) (f₁ : C(outerPunctured d, P))
-    (T : C(ConnectingCylinderRealization.S2 × unitInterval, P))
+    (T : C((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × unitInterval, P))
     (hf₀ : _root_.Topology.IsClosedEmbedding f₀)
     (hf₁ : _root_.Topology.IsClosedEmbedding f₁)
     (hT : _root_.Topology.IsClosedEmbedding T)
@@ -355,7 +353,7 @@ private theorem outerPunctured_mem_interior (x : outerPunctured c) :
   exact x.property ⟨y, (closedBall_subset_ball (by norm_num : (1 : ℝ) < 5 / 4)) hy, hyx⟩
 
 private theorem outerPunctured_not_mem_closedBall_image_iff (x : outerPunctured c) :
-    x.val.val ∉ c.chart '' closedBall (0 : ConnectingCylinderRealization.E3) (5 / 4) ↔
+    x.val.val ∉ c.chart '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) (5 / 4) ↔
       x ∉ range (outerLeftBoundary c) := by
   constructor
   · rintro hx ⟨z, rfl⟩
@@ -369,7 +367,7 @@ private theorem outerPunctured_not_mem_closedBall_image_iff (x : outerPunctured 
       by_contra h
       exact x.property ⟨y, mem_ball_zero_iff.mpr (lt_of_not_ge h), heq⟩
     have hy0 : y ≠ 0 := norm_ne_zero_iff.mp (by rw [hyn]; norm_num)
-    let z : ConnectingCylinderRealization.S2 := ⟨‖y‖⁻¹ • y, by
+    let z : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) := ⟨‖y‖⁻¹ • y, by
       rw [mem_sphere_zero_iff_norm, norm_smul, norm_inv, Real.norm_eq_abs, abs_norm,
         inv_mul_cancel₀ (norm_ne_zero_iff.mpr hy0)]⟩
     apply hx
@@ -381,9 +379,9 @@ private theorem outerPunctured_not_mem_closedBall_image_iff (x : outerPunctured 
     exact heq
 
 private theorem isClosed_outer_closedBall_image :
-    IsClosed (c.chart '' closedBall (0 : ConnectingCylinderRealization.E3) (5 / 4)) := by
+    IsClosed (c.chart '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) (5 / 4)) := by
   apply IsCompact.isClosed
-  apply (isCompact_closedBall (0 : ConnectingCylinderRealization.E3) (5 / 4)).image_of_continuousOn
+  apply (isCompact_closedBall (0 : (EuclideanSpace ℝ (Fin 3))) (5 / 4)).image_of_continuousOn
   apply c.chart.contMDiffOn_toFun.continuousOn.mono
   exact (_root_.Metric.closedBall_subset_closedBall (by norm_num)).trans c.closedBall_subset_source
 
@@ -396,7 +394,7 @@ private theorem eventually_outerPunctured (x : outerPunctured c)
   have hcont : ContinuousAt (fun y : c.toBallChart.interior => y.val)
       ⟨x.val.val, outerPunctured_mem_interior c x⟩ := continuous_subtype_val.continuousAt
   have hnhds : ∀ᶠ y : c.toBallChart.interior in 𝓝 ⟨x.val.val, outerPunctured_mem_interior c x⟩,
-      y.val ∉ c.chart '' closedBall (0 : ConnectingCylinderRealization.E3) (5 / 4) :=
+      y.val ∉ c.chart '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) (5 / 4) :=
     hcont.preimage_mem_nhds (hopen.mem_nhds hmem)
   filter_upwards [hnhds] with y hy
   rintro ⟨z, hz, heq⟩
@@ -470,7 +468,7 @@ variable {M : ConnectedClosedOrientedManifold.{u} 3}
   [TopologicalSpace K] {I : ModelWithCorners ℝ E K}
   [TopologicalSpace P] [ChartedSpace K P]
 
-private theorem radial_outer (z : ConnectingCylinderRealization.S2) {r : ℝ} (hlo : 5 / 4 ≤ r) (hhi : r ≤ 2) :
+private theorem radial_outer (z : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) {r : ℝ} (hlo : 5 / 4 ≤ r) (hhi : r ≤ 2) :
     c.toBallChart.radialMap z r ⟨by linarith, hhi⟩ ∈ outerPunctured c := by
   intro hx
   obtain ⟨y,hy,he⟩ := hx
@@ -522,15 +520,15 @@ private theorem connectingCylinderOpen_right (q : connectingCylinderDomain) (hq 
 omit [TopologicalSpace P] in
 private theorem connectingCylinderOpen_local_equation
     (H : (smoothConnectedSum M N c d a).toConnectedClosedOrientedManifold.Carrier → P)
-    (f₀ : M.Carrier → P) (f₁ : N.Carrier → P) (T : ConnectingCylinderRealization.S2 × ℝ → P)
-    (hT : ∀ q : ConnectingCylinderRealization.S2 × unitInterval, H (connectingCylinder c d a q) = T (q.1,q.2.val))
+    (f₀ : M.Carrier → P) (f₁ : N.Carrier → P) (T : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ → P)
+    (hT : ∀ q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × unitInterval, H (connectingCylinder c d a q) = T (q.1,q.2.val))
     (hL : ∀ x, H (outerLeft c d a x) = f₀ x.val.val)
     (hR : ∀ x, H (outerRight c d a x) = f₁ x.val.val)
-    (hzero : ∀ z : ConnectingCylinderRealization.S2, T =ᶠ[𝓝 (z,0)]
+    (hzero : ∀ z : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), T =ᶠ[𝓝 (z,0)]
       (fun q => f₀ (c.chart ((5 / 4 - q.2 / 2) • q.1.val))))
-    (hone : ∀ z : ConnectingCylinderRealization.S2, T =ᶠ[𝓝 (z,1)]
+    (hone : ∀ z : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), T =ᶠ[𝓝 (z,1)]
       (fun q => f₁ (d.chart ((3 / 4 + q.2 / 2) • (a.val q.1).val))))
-    (q : ConnectingCylinderRealization.S2 × unitInterval) :
+    (q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × unitInterval) :
     let p : connectingCylinderDomain := ⟨(q.1,q.2.val), mem_univ _, by
       constructor <;> linarith [q.2.property.1,q.2.property.2]⟩
     (H ∘ connectingCylinderOpen c d a) =ᶠ[𝓝 p] (fun r => T r.val) := by
@@ -539,7 +537,7 @@ private theorem connectingCylinderOpen_local_equation
   have hslab (r : connectingCylinderDomain) (hr : r.val.2 ∈ Icc (0 : ℝ) 1) :
       H (connectingCylinderOpen c d a r) = T r.val := hT (r.val.1,⟨r.val.2,hr⟩)
   by_cases hz : q.2.val = 0
-  · have ht : Tendsto (Subtype.val : connectingCylinderDomain → ConnectingCylinderRealization.S2 × ℝ) (𝓝 p) (𝓝 (q.1,0)) := by
+  · have ht : Tendsto (Subtype.val : connectingCylinderDomain → (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ) (𝓝 p) (𝓝 (q.1,0)) := by
       simpa only [p,hz] using continuous_subtype_val.tendsto p
     have hn : ∀ᶠ r : connectingCylinderDomain in 𝓝 p, r.val.2 < 1 :=
       (isOpen_lt (continuous_snd.comp continuous_subtype_val) continuous_const).mem_nhds (by
@@ -554,7 +552,7 @@ private theorem connectingCylinderOpen_local_equation
       rw [hx,hL,hxr]
       exact hr.symm
   · by_cases ho : q.2.val = 1
-    · have ht : Tendsto (Subtype.val : connectingCylinderDomain → ConnectingCylinderRealization.S2 × ℝ) (𝓝 p) (𝓝 (q.1,1)) := by
+    · have ht : Tendsto (Subtype.val : connectingCylinderDomain → (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ) (𝓝 p) (𝓝 (q.1,1)) := by
         simpa only [p,ho] using continuous_subtype_val.tendsto p
       have hn : ∀ᶠ r : connectingCylinderDomain in 𝓝 p, 0 < r.val.2 :=
         (isOpen_lt continuous_const (continuous_snd.comp continuous_subtype_val)).mem_nhds (by
@@ -577,16 +575,16 @@ private theorem connectingCylinderOpen_local_equation
 private theorem isLocalDiffeomorphAt_cylinder_of_germs
     (H : (smoothConnectedSum M N c d a).toConnectedClosedOrientedManifold.Carrier → P)
     (f₀ : M.Carrier → P) (f₁ : N.Carrier → P)
-    (T : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel I (ConnectingCylinderRealization.S2 × ℝ) P ∞)
+    (T : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel I ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ) P ∞)
     (hTs : univ ×ˢ Icc (0 : ℝ) 1 ⊆ T.source)
-    (hT : ∀ q : ConnectingCylinderRealization.S2 × unitInterval, H (connectingCylinder c d a q) = T (q.1,q.2.val))
+    (hT : ∀ q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × unitInterval, H (connectingCylinder c d a q) = T (q.1,q.2.val))
     (hL : ∀ x, H (outerLeft c d a x) = f₀ x.val.val)
     (hR : ∀ x, H (outerRight c d a x) = f₁ x.val.val)
-    (hzero : ∀ z : ConnectingCylinderRealization.S2, (T : ConnectingCylinderRealization.S2 × ℝ → P) =ᶠ[𝓝 (z,0)]
+    (hzero : ∀ z : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), (T : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ → P) =ᶠ[𝓝 (z,0)]
       (fun q => f₀ (c.chart ((5 / 4 - q.2 / 2) • q.1.val))))
-    (hone : ∀ z : ConnectingCylinderRealization.S2, (T : ConnectingCylinderRealization.S2 × ℝ → P) =ᶠ[𝓝 (z,1)]
+    (hone : ∀ z : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), (T : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ → P) =ᶠ[𝓝 (z,1)]
       (fun q => f₁ (d.chart ((3 / 4 + q.2 / 2) • (a.val q.1).val))))
-    (q : ConnectingCylinderRealization.S2 × unitInterval) :
+    (q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × unitInterval) :
     IsLocalDiffeomorphAt (𝓡 3) I ∞ H (connectingCylinder c d a q) := by
   let p : connectingCylinderDomain := ⟨(q.1,q.2.val), mem_univ _, by
       constructor <;> linarith [q.2.property.1,q.2.property.2]⟩
@@ -604,28 +602,28 @@ theorem exists_diffeomorph_of_outer_caps_cylinder_collar_equations
     [T2Space P]
     (F₀ : PartialDiffeomorph (𝓡 3) I M.Carrier P ∞)
     (F₁ : PartialDiffeomorph (𝓡 3) I N.Carrier P ∞)
-    (T : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel I (ConnectingCylinderRealization.S2 × ℝ) P ∞)
+    (T : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel I ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ) P ∞)
     (hF₀ : ∀ x : outerPunctured c, x.val.val ∈ F₀.source)
     (hF₁ : ∀ x : outerPunctured d, x.val.val ∈ F₁.source)
     (hTs : univ ×ˢ Icc (0 : ℝ) 1 ⊆ T.source)
     (hdisj : Disjoint (range (fun x : outerPunctured c => F₀ x.val.val))
       (range (fun x : outerPunctured d => F₁ x.val.val)))
-    (hcross₀ : ∀ (q : ConnectingCylinderRealization.S2 × unitInterval) (x : outerPunctured c),
+    (hcross₀ : ∀ (q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × unitInterval) (x : outerPunctured c),
       T (q.1,q.2.val) = F₀ x.val.val → q.2 = 0 ∧ outerLeftBoundary c q.1 = x)
-    (hcross₁ : ∀ (q : ConnectingCylinderRealization.S2 × unitInterval) (x : outerPunctured d),
+    (hcross₁ : ∀ (q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × unitInterval) (x : outerPunctured d),
       T (q.1,q.2.val) = F₁ x.val.val → q.2 = 1 ∧ outerRightBoundary d a q.1 = x)
-    (hcover : range (fun q : ConnectingCylinderRealization.S2 × unitInterval => T (q.1,q.2.val)) ∪
+    (hcover : range (fun q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × unitInterval => T (q.1,q.2.val)) ∪
       (range (fun x : outerPunctured c => F₀ x.val.val) ∪
         range (fun x : outerPunctured d => F₁ x.val.val)) = univ)
-    (hzero : ∀ z : ConnectingCylinderRealization.S2, (T : ConnectingCylinderRealization.S2 × ℝ → P) =ᶠ[𝓝 (z,0)]
+    (hzero : ∀ z : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), (T : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ → P) =ᶠ[𝓝 (z,0)]
       (fun q => F₀ (c.chart ((5 / 4 - q.2 / 2) • q.1.val))))
-    (hone : ∀ z : ConnectingCylinderRealization.S2, (T : ConnectingCylinderRealization.S2 × ℝ → P) =ᶠ[𝓝 (z,1)]
+    (hone : ∀ z : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), (T : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ → P) =ᶠ[𝓝 (z,1)]
       (fun q => F₁ (d.chart ((3 / 4 + q.2 / 2) • (a.val q.1).val)))) :
     ∃ D : (smoothConnectedSum M N c d a).toConnectedClosedOrientedManifold.Carrier ≃ₘ⟮𝓡 3, I⟯ P,
       (∀ q, D (connectingCylinder c d a q) = T (q.1,q.2.val)) ∧
       (∀ x, D (outerLeft c d a x) = F₀ x.val.val) ∧
       (∀ x, D (outerRight c d a x) = F₁ x.val.val) ∧
-      (∀ q : ConnectingCylinderRealization.S2 × unitInterval, D.symm (T (q.1,q.2.val)) = connectingCylinder c d a q) ∧
+      (∀ q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × unitInterval, D.symm (T (q.1,q.2.val)) = connectingCylinder c d a q) ∧
       (∀ x : outerPunctured c, D.symm (F₀ x.val.val) = outerLeft c d a x) ∧
       ∀ x : outerPunctured d, D.symm (F₁ x.val.val) = outerRight c d a x := by
   let f₀ : C(outerPunctured c, P) := ⟨fun x => F₀ x.val.val,
@@ -634,7 +632,7 @@ theorem exists_diffeomorph_of_outer_caps_cylinder_collar_equations
   let f₁ : C(outerPunctured d, P) := ⟨fun x => F₁ x.val.val,
     continuousOn_univ.mp (F₁.contMDiffOn_toFun.continuousOn.comp
       (continuous_subtype_val.comp continuous_subtype_val).continuousOn (fun x _ => hF₁ x))⟩
-  let t : C(ConnectingCylinderRealization.S2 × unitInterval, P) := ⟨fun q => T (q.1,q.2.val),
+  let t : C((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × unitInterval, P) := ⟨fun q => T (q.1,q.2.val),
     continuousOn_univ.mp (T.contMDiffOn_toFun.continuousOn.comp
       (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)).continuousOn
       (fun q _ => hTs ⟨mem_univ _,q.2.property⟩))⟩
@@ -651,12 +649,12 @@ theorem exists_diffeomorph_of_outer_caps_cylinder_collar_equations
   have ht : _root_.Topology.IsClosedEmbedding t := t.continuous.isClosedEmbedding (by
     intro x y h
     have he := T.injOn (hTs ⟨mem_univ _,x.2.property⟩) (hTs ⟨mem_univ _,y.2.property⟩) h
-    exact Prod.ext (congrArg (fun q : ConnectingCylinderRealization.S2 × ℝ => q.1) he) (Subtype.ext (congrArg (fun q : ConnectingCylinderRealization.S2 × ℝ => q.2) he)))
-  have hz (z : ConnectingCylinderRealization.S2) : t (z,0) = f₀ (outerLeftBoundary c z) := by
+    exact Prod.ext (congrArg (fun q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ => q.1) he) (Subtype.ext (congrArg (fun q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ => q.2) he)))
+  have hz (z : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) : t (z,0) = f₀ (outerLeftBoundary c z) := by
     have hh := (hzero z).eq_of_nhds
     change T (z,0) = F₀ (c.chart ((5 / 4 : ℝ) • z.val))
     simpa only [sub_zero,zero_div] using hh
-  have ho (z : ConnectingCylinderRealization.S2) : t (z,1) = f₁ (outerRightBoundary d a z) := by
+  have ho (z : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) : t (z,1) = f₁ (outerRightBoundary d a z) := by
     have hh := (hone z).eq_of_nhds
     convert hh using 1
     norm_num [t,f₁,outerRightBoundary,outerLeftBoundary,BallChart.radialMap]
@@ -695,7 +693,7 @@ theorem exists_diffeomorph_of_outer_caps_cylinder_collar_equations
     exact D.symm_apply_eq.mpr (hHR x).symm
 
 private theorem exists_outerPunctured_of_not_mem_ball_image (x : M.Carrier)
-    (hx : x ∉ c.chart '' ball (0 : ConnectingCylinderRealization.E3) (5 / 4)) :
+    (hx : x ∉ c.chart '' ball (0 : (EuclideanSpace ℝ (Fin 3))) (5 / 4)) :
     ∃ y : outerPunctured c, y.val.val = x := by
   refine ⟨⟨⟨x, ?_⟩, hx⟩, rfl⟩
   exact fun h => hx ((image_mono (_root_.Metric.ball_subset_ball (by norm_num))) h)
@@ -703,28 +701,28 @@ private theorem exists_outerPunctured_of_not_mem_ball_image (x : M.Carrier)
 private theorem exists_outer_caps_cylinder_germ_matching
     (F₀ : PartialDiffeomorph (𝓡 3) I M.Carrier P ∞)
     (F₁ : PartialDiffeomorph (𝓡 3) I N.Carrier P ∞)
-    (T : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel I (ConnectingCylinderRealization.S2 × ℝ) P ∞)
+    (T : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel I ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ) P ∞)
     (hF₀ : ∀ x : outerPunctured c, x.val.val ∈ F₀.source)
     (hF₁ : ∀ x : outerPunctured d, x.val.val ∈ F₁.source)
     (hTs : univ ×ˢ Icc (0 : ℝ) 1 ⊆ T.source)
-    (hzero : ∀ z : ConnectingCylinderRealization.S2, T (z,0) = F₀ (outerLeftBoundary c z).val.val)
-    (hone : ∀ z : ConnectingCylinderRealization.S2, T (z,1) = F₁ (outerRightBoundary d a z).val.val)
-    (hcross₀ : ∀ (q : ConnectingCylinderRealization.S2 × unitInterval) (x : outerPunctured c),
+    (hzero : ∀ z : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), T (z,0) = F₀ (outerLeftBoundary c z).val.val)
+    (hone : ∀ z : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), T (z,1) = F₁ (outerRightBoundary d a z).val.val)
+    (hcross₀ : ∀ (q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × unitInterval) (x : outerPunctured c),
       T (q.1,q.2.val) = F₀ x.val.val → q.2 = 0 ∧ outerLeftBoundary c q.1 = x)
-    (hcross₁ : ∀ (q : ConnectingCylinderRealization.S2 × unitInterval) (x : outerPunctured d),
+    (hcross₁ : ∀ (q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × unitInterval) (x : outerPunctured d),
       T (q.1,q.2.val) = F₁ x.val.val → q.2 = 1 ∧ outerRightBoundary d a q.1 = x) :
-    ∃ G : (ConnectingCylinderRealization.S2 × ℝ) ≃ₘ⟮DifferentialGeometry.Topology.Manifold.SphereCylinderModel, DifferentialGeometry.Topology.Manifold.SphereCylinderModel⟯ (ConnectingCylinderRealization.S2 × ℝ),
+    ∃ G : ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ) ≃ₘ⟮DifferentialGeometry.Topology.Manifold.SphereCylinderModel, DifferentialGeometry.Topology.Manifold.SphereCylinderModel⟯ ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ),
       G '' (univ ×ˢ Icc (0 : ℝ) 1) = univ ×ˢ Icc (0 : ℝ) 1 ∧
-      (∀ z : ConnectingCylinderRealization.S2, G (z,0) = (z,0)) ∧ (∀ z : ConnectingCylinderRealization.S2, G (z,1) = (z,1)) ∧
-      (∀ z : ConnectingCylinderRealization.S2, (fun q => T (G q)) =ᶠ[𝓝 (z,0)]
+      (∀ z : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), G (z,0) = (z,0)) ∧ (∀ z : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), G (z,1) = (z,1)) ∧
+      (∀ z : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), (fun q => T (G q)) =ᶠ[𝓝 (z,0)]
         (fun q => F₀ (c.chart ((5 / 4 - q.2 / 2) • q.1.val)))) ∧
-      ∀ z : ConnectingCylinderRealization.S2, (fun q => T (G q)) =ᶠ[𝓝 (z,1)]
+      ∀ z : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), (fun q => T (G q)) =ᶠ[𝓝 (z,1)]
         (fun q => F₁ (d.chart ((3 / 4 + q.2 / 2) • (a.val q.1).val))) := by
-  have hF₀' : (c.chart '' ball (0 : ConnectingCylinderRealization.E3) (5 / 4))ᶜ ⊆ F₀.source := by
+  have hF₀' : (c.chart '' ball (0 : (EuclideanSpace ℝ (Fin 3))) (5 / 4))ᶜ ⊆ F₀.source := by
     intro x hx
     obtain ⟨y, rfl⟩ := exists_outerPunctured_of_not_mem_ball_image c x hx
     exact hF₀ y
-  have hF₁' : (d.chart '' ball (0 : ConnectingCylinderRealization.E3) (5 / 4))ᶜ ⊆ F₁.source := by
+  have hF₁' : (d.chart '' ball (0 : (EuclideanSpace ℝ (Fin 3))) (5 / 4))ᶜ ⊆ F₁.source := by
     intro x hx
     obtain ⟨y, rfl⟩ := exists_outerPunctured_of_not_mem_ball_image d x hx
     exact hF₁ y
@@ -737,15 +735,15 @@ private theorem exists_outer_caps_cylinder_germ_matching
   have hP₁ : univ ×ˢ Icc (0 : ℝ) 1 ⊆ P₁.source := by
     intro q hq
     exact ⟨mem_univ _,hR₁ ⟨mem_univ _,hq.2⟩⟩
-  have hP₁eq (q : ConnectingCylinderRealization.S2 × ℝ) :
+  have hP₁eq (q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ) :
       P₁ q = F₁ (d.chart ((7 / 4 - q.2 / 2) • (a.val q.1).val)) := by
     exact hR₁eq (A q)
-  have hP₁one (z : ConnectingCylinderRealization.S2) : P₁ (z,1) = F₁ (d.chart ((5 / 4 : ℝ) • (a.val z).val)) :=
+  have hP₁one (z : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) : P₁ (z,1) = F₁ (d.chart ((5 / 4 : ℝ) • (a.val z).val)) :=
     hR₁one (a.val z)
-  have hzero' (z : ConnectingCylinderRealization.S2) : T (z,0) = P₀ (z,1) := by
+  have hzero' (z : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) : T (z,0) = P₀ (z,1) := by
     rw [hP₀one]
     exact hzero z
-  have hone' (z : ConnectingCylinderRealization.S2) : T (z,1) = P₁ (z,1) := by
+  have hone' (z : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) : T (z,1) = P₁ (z,1) := by
     rw [hP₁one]
     exact hone z
   have hmeet₀ : P₀ '' (univ ×ˢ Icc (0 : ℝ) 1) ∩ T '' (univ ×ˢ Icc (0 : ℝ) 1) ⊆
@@ -799,21 +797,21 @@ private theorem exists_outer_caps_cylinder_germ_matching
 
 omit [TopologicalSpace P] in
 private theorem cylinder_cross_reparametrization
-    (G : (ConnectingCylinderRealization.S2 × ℝ) ≃ₘ⟮DifferentialGeometry.Topology.Manifold.SphereCylinderModel, DifferentialGeometry.Topology.Manifold.SphereCylinderModel⟯ (ConnectingCylinderRealization.S2 × ℝ))
+    (G : ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ) ≃ₘ⟮DifferentialGeometry.Topology.Manifold.SphereCylinderModel, DifferentialGeometry.Topology.Manifold.SphereCylinderModel⟯ ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ))
     (hGb : G '' (univ ×ˢ Icc (0 : ℝ) 1) = univ ×ˢ Icc (0 : ℝ) 1)
-    (hG0 : ∀ z : ConnectingCylinderRealization.S2, G (z,0) = (z,0))
-    (hG1 : ∀ z : ConnectingCylinderRealization.S2, G (z,1) = (z,1))
-    (T : ConnectingCylinderRealization.S2 × ℝ → P)
+    (hG0 : ∀ z : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), G (z,0) = (z,0))
+    (hG1 : ∀ z : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), G (z,1) = (z,1))
+    (T : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ → P)
     (f₀ : outerPunctured c → P) (f₁ : outerPunctured d → P)
-    (hcross₀ : ∀ (q : ConnectingCylinderRealization.S2 × unitInterval) (x : outerPunctured c),
+    (hcross₀ : ∀ (q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × unitInterval) (x : outerPunctured c),
       T (q.1,q.2.val) = f₀ x → q.2 = 0 ∧ outerLeftBoundary c q.1 = x)
-    (hcross₁ : ∀ (q : ConnectingCylinderRealization.S2 × unitInterval) (x : outerPunctured d),
+    (hcross₁ : ∀ (q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × unitInterval) (x : outerPunctured d),
       T (q.1,q.2.val) = f₁ x → q.2 = 1 ∧ outerRightBoundary d a q.1 = x) :
-    (∀ (q : ConnectingCylinderRealization.S2 × unitInterval) (x : outerPunctured c),
+    (∀ (q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × unitInterval) (x : outerPunctured c),
       T (G (q.1,q.2.val)) = f₀ x → q.2 = 0 ∧ outerLeftBoundary c q.1 = x) ∧
-    (∀ (q : ConnectingCylinderRealization.S2 × unitInterval) (x : outerPunctured d),
+    (∀ (q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × unitInterval) (x : outerPunctured d),
       T (G (q.1,q.2.val)) = f₁ x → q.2 = 1 ∧ outerRightBoundary d a q.1 = x) := by
-  have hmem (q : ConnectingCylinderRealization.S2 × unitInterval) : G (q.1,q.2.val) ∈ univ ×ˢ Icc (0 : ℝ) 1 := by
+  have hmem (q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × unitInterval) : G (q.1,q.2.val) ∈ univ ×ˢ Icc (0 : ℝ) 1 := by
     rw [← hGb]
     exact mem_image_of_mem G ⟨mem_univ _,q.2.property⟩
   constructor
@@ -838,11 +836,11 @@ private theorem cylinder_cross_reparametrization
 
 omit [TopologicalSpace P] in
 private theorem range_cylinder_reparametrization
-    (G : (ConnectingCylinderRealization.S2 × ℝ) ≃ₘ⟮DifferentialGeometry.Topology.Manifold.SphereCylinderModel, DifferentialGeometry.Topology.Manifold.SphereCylinderModel⟯ (ConnectingCylinderRealization.S2 × ℝ))
+    (G : ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ) ≃ₘ⟮DifferentialGeometry.Topology.Manifold.SphereCylinderModel, DifferentialGeometry.Topology.Manifold.SphereCylinderModel⟯ ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ))
     (hGb : G '' (univ ×ˢ Icc (0 : ℝ) 1) = univ ×ˢ Icc (0 : ℝ) 1)
-    (T : ConnectingCylinderRealization.S2 × ℝ → P) :
-    range (fun q : ConnectingCylinderRealization.S2 × unitInterval => T (G (q.1,q.2.val))) =
-      range (fun q : ConnectingCylinderRealization.S2 × unitInterval => T (q.1,q.2.val)) := by
+    (T : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ → P) :
+    range (fun q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × unitInterval => T (G (q.1,q.2.val))) =
+      range (fun q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × unitInterval => T (q.1,q.2.val)) := by
   ext x
   constructor
   · rintro ⟨q,rfl⟩
@@ -861,32 +859,32 @@ private theorem exists_diffeomorph_of_reparametrized_cylinder
     [T2Space P]
     (F₀ : PartialDiffeomorph (𝓡 3) I M.Carrier P ∞)
     (F₁ : PartialDiffeomorph (𝓡 3) I N.Carrier P ∞)
-    (T : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel I (ConnectingCylinderRealization.S2 × ℝ) P ∞)
+    (T : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel I ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ) P ∞)
     (hF₀ : ∀ x : outerPunctured c, x.val.val ∈ F₀.source)
     (hF₁ : ∀ x : outerPunctured d, x.val.val ∈ F₁.source)
     (hTs : univ ×ˢ Icc (0 : ℝ) 1 ⊆ T.source)
     (hdisj : Disjoint (range (fun x : outerPunctured c => F₀ x.val.val))
       (range (fun x : outerPunctured d => F₁ x.val.val)))
-    (hcross₀ : ∀ (q : ConnectingCylinderRealization.S2 × unitInterval) (x : outerPunctured c),
+    (hcross₀ : ∀ (q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × unitInterval) (x : outerPunctured c),
       T (q.1,q.2.val) = F₀ x.val.val → q.2 = 0 ∧ outerLeftBoundary c q.1 = x)
-    (hcross₁ : ∀ (q : ConnectingCylinderRealization.S2 × unitInterval) (x : outerPunctured d),
+    (hcross₁ : ∀ (q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × unitInterval) (x : outerPunctured d),
       T (q.1,q.2.val) = F₁ x.val.val → q.2 = 1 ∧ outerRightBoundary d a q.1 = x)
-    (hcover : range (fun q : ConnectingCylinderRealization.S2 × unitInterval => T (q.1,q.2.val)) ∪
+    (hcover : range (fun q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × unitInterval => T (q.1,q.2.val)) ∪
       (range (fun x : outerPunctured c => F₀ x.val.val) ∪
         range (fun x : outerPunctured d => F₁ x.val.val)) = univ)
-    (G : (ConnectingCylinderRealization.S2 × ℝ) ≃ₘ⟮DifferentialGeometry.Topology.Manifold.SphereCylinderModel, DifferentialGeometry.Topology.Manifold.SphereCylinderModel⟯ (ConnectingCylinderRealization.S2 × ℝ))
+    (G : ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ) ≃ₘ⟮DifferentialGeometry.Topology.Manifold.SphereCylinderModel, DifferentialGeometry.Topology.Manifold.SphereCylinderModel⟯ ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ))
     (hGb : G '' (univ ×ˢ Icc (0 : ℝ) 1) = univ ×ˢ Icc (0 : ℝ) 1)
-    (hG0 : ∀ z : ConnectingCylinderRealization.S2, G (z,0) = (z,0))
-    (hG1 : ∀ z : ConnectingCylinderRealization.S2, G (z,1) = (z,1))
-    (hzero : ∀ z : ConnectingCylinderRealization.S2, (fun q => T (G q)) =ᶠ[𝓝 (z,0)]
+    (hG0 : ∀ z : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), G (z,0) = (z,0))
+    (hG1 : ∀ z : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), G (z,1) = (z,1))
+    (hzero : ∀ z : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), (fun q => T (G q)) =ᶠ[𝓝 (z,0)]
       (fun q => F₀ (c.chart ((5 / 4 - q.2 / 2) • q.1.val))))
-    (hone : ∀ z : ConnectingCylinderRealization.S2, (fun q => T (G q)) =ᶠ[𝓝 (z,1)]
+    (hone : ∀ z : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), (fun q => T (G q)) =ᶠ[𝓝 (z,1)]
       (fun q => F₁ (d.chart ((3 / 4 + q.2 / 2) • (a.val q.1).val)))) :
     ∃ D : (smoothConnectedSum M N c d a).toConnectedClosedOrientedManifold.Carrier ≃ₘ⟮𝓡 3, I⟯ P,
       (∀ q, D (connectingCylinder c d a q) = T (G (q.1,q.2.val))) ∧
       (∀ x, D (outerLeft c d a x) = F₀ x.val.val) ∧
       (∀ x, D (outerRight c d a x) = F₁ x.val.val) ∧
-      (∀ q : ConnectingCylinderRealization.S2 × unitInterval, D.symm (T (G (q.1,q.2.val))) = connectingCylinder c d a q) ∧
+      (∀ q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × unitInterval, D.symm (T (G (q.1,q.2.val))) = connectingCylinder c d a q) ∧
       (∀ x : outerPunctured c, D.symm (F₀ x.val.val) = outerLeft c d a x) ∧
       ∀ x : outerPunctured d, D.symm (F₁ x.val.val) = outerRight c d a x := by
   let t := G.toPartialDiffeomorph.trans T
@@ -899,10 +897,10 @@ private theorem exists_diffeomorph_of_reparametrized_cylinder
   obtain ⟨hc₀,hc₁⟩ := cylinder_cross_reparametrization c d a G hGb hG0 hG1 T
     (fun x : outerPunctured c => F₀ x.val.val) (fun x : outerPunctured d => F₁ x.val.val)
     hcross₀ hcross₁
-  have hcov : range (fun q : ConnectingCylinderRealization.S2 × unitInterval => t (q.1,q.2.val)) ∪
+  have hcov : range (fun q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × unitInterval => t (q.1,q.2.val)) ∪
       (range (fun x : outerPunctured c => F₀ x.val.val) ∪
         range (fun x : outerPunctured d => F₁ x.val.val)) = univ := by
-    change range (fun q : ConnectingCylinderRealization.S2 × unitInterval => T (G (q.1,q.2.val))) ∪ _ = _
+    change range (fun q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × unitInterval => T (G (q.1,q.2.val))) ∪ _ = _
     rw [range_cylinder_reparametrization G hGb T,hcover]
   exact exists_diffeomorph_of_outer_caps_cylinder_collar_equations c d a F₀ F₁ t hF₀ hF₁ ht
     hdisj hc₀ hc₁ hcov hzero hone
@@ -911,29 +909,29 @@ theorem exists_diffeomorph_of_outer_caps_cylinder_cover
     [T2Space P]
     (F₀ : PartialDiffeomorph (𝓡 3) I M.Carrier P ∞)
     (F₁ : PartialDiffeomorph (𝓡 3) I N.Carrier P ∞)
-    (T : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel I (ConnectingCylinderRealization.S2 × ℝ) P ∞)
+    (T : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel I ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ) P ∞)
     (hF₀ : ∀ x : outerPunctured c, x.val.val ∈ F₀.source)
     (hF₁ : ∀ x : outerPunctured d, x.val.val ∈ F₁.source)
     (hTs : univ ×ˢ Icc (0 : ℝ) 1 ⊆ T.source)
     (hdisj : Disjoint (range (fun x : outerPunctured c => F₀ x.val.val))
       (range (fun x : outerPunctured d => F₁ x.val.val)))
-    (hcross₀ : ∀ (q : ConnectingCylinderRealization.S2 × unitInterval) (x : outerPunctured c),
+    (hcross₀ : ∀ (q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × unitInterval) (x : outerPunctured c),
       T (q.1,q.2.val) = F₀ x.val.val → q.2 = 0 ∧ outerLeftBoundary c q.1 = x)
-    (hcross₁ : ∀ (q : ConnectingCylinderRealization.S2 × unitInterval) (x : outerPunctured d),
+    (hcross₁ : ∀ (q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × unitInterval) (x : outerPunctured d),
       T (q.1,q.2.val) = F₁ x.val.val → q.2 = 1 ∧ outerRightBoundary d a q.1 = x)
-    (hcover : range (fun q : ConnectingCylinderRealization.S2 × unitInterval => T (q.1,q.2.val)) ∪
+    (hcover : range (fun q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × unitInterval => T (q.1,q.2.val)) ∪
       (range (fun x : outerPunctured c => F₀ x.val.val) ∪
         range (fun x : outerPunctured d => F₁ x.val.val)) = univ)
-    (hzero : ∀ z : ConnectingCylinderRealization.S2, T (z,0) = F₀ (outerLeftBoundary c z).val.val)
-    (hone : ∀ z : ConnectingCylinderRealization.S2, T (z,1) = F₁ (outerRightBoundary d a z).val.val) :
-    ∃ G : (ConnectingCylinderRealization.S2 × ℝ) ≃ₘ⟮DifferentialGeometry.Topology.Manifold.SphereCylinderModel, DifferentialGeometry.Topology.Manifold.SphereCylinderModel⟯ (ConnectingCylinderRealization.S2 × ℝ),
+    (hzero : ∀ z : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), T (z,0) = F₀ (outerLeftBoundary c z).val.val)
+    (hone : ∀ z : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), T (z,1) = F₁ (outerRightBoundary d a z).val.val) :
+    ∃ G : ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ) ≃ₘ⟮DifferentialGeometry.Topology.Manifold.SphereCylinderModel, DifferentialGeometry.Topology.Manifold.SphereCylinderModel⟯ ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ),
       G '' (univ ×ˢ Icc (0 : ℝ) 1) = univ ×ˢ Icc (0 : ℝ) 1 ∧
-      (∀ z : ConnectingCylinderRealization.S2, G (z,0) = (z,0)) ∧ (∀ z : ConnectingCylinderRealization.S2, G (z,1) = (z,1)) ∧
+      (∀ z : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), G (z,0) = (z,0)) ∧ (∀ z : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), G (z,1) = (z,1)) ∧
     ∃ D : (smoothConnectedSum M N c d a).toConnectedClosedOrientedManifold.Carrier ≃ₘ⟮𝓡 3, I⟯ P,
       (∀ q, D (connectingCylinder c d a q) = T (G (q.1,q.2.val))) ∧
       (∀ x, D (outerLeft c d a x) = F₀ x.val.val) ∧
       (∀ x, D (outerRight c d a x) = F₁ x.val.val) ∧
-      (∀ q : ConnectingCylinderRealization.S2 × unitInterval, D.symm (T (G (q.1,q.2.val))) = connectingCylinder c d a q) ∧
+      (∀ q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × unitInterval, D.symm (T (G (q.1,q.2.val))) = connectingCylinder c d a q) ∧
       (∀ x : outerPunctured c, D.symm (F₀ x.val.val) = outerLeft c d a x) ∧
       ∀ x : outerPunctured d, D.symm (F₁ x.val.val) = outerRight c d a x := by
   obtain ⟨G,hGb,hG0,hG1,hGlo,hGhi⟩ :=
