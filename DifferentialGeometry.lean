@@ -24506,7 +24506,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ConvexCone
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConvexHeightCut
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConvexPolytope
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConvexPrismBoundaryExtension
-public import DifferentialGeometry.Topology.PiecewiseLinear.ConvexRadialExtension
 public import DifferentialGeometry.Topology.PiecewiseLinear.CoveredHeightSubdivision
 public import DifferentialGeometry.Topology.PiecewiseLinear.CoveringLift
 public import DifferentialGeometry.Topology.PiecewiseLinear.CoveringOrientation
