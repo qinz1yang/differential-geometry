@@ -206,19 +206,12 @@ theorem exterior_inter_region_subset_sphere (P : OrientedThreeStage.{u})
   intro x hx
   rwa [E.intersection b] at hx
 
-theorem region_eq_univ_of_isEmpty_boundary (P : OrientedThreeStage.{u})
-    (C : SmoothSphericalRegion P) (E : ExteriorRegions C) [IsEmpty C.Boundary] :
-    C.region = univ := by
-  have h := E.cover
-  rw [Set.iUnion_of_empty, Set.union_empty] at h
-  exact h
-
 theorem nonempty_boundary_of_region_ne_univ (P : OrientedThreeStage.{u})
     (C : SmoothSphericalRegion P) (E : ExteriorRegions C) (h : C.region ≠ univ) :
     Nonempty C.Boundary := by
   by_contra h'
   have : IsEmpty C.Boundary := not_nonempty_iff.mp h'
-  exact h (region_eq_univ_of_isEmpty_boundary P C E)
+  exact h (by have hc := E.cover; rw [Set.iUnion_of_empty, Set.union_empty] at hc; exact hc)
 
 theorem exists_exterior_not_subset_region (P : OrientedThreeStage.{u})
     (C : SmoothSphericalRegion P) (E : ExteriorRegions C) (h : C.region ≠ univ) :
