@@ -7875,7 +7875,6 @@ public import DifferentialGeometry.Geometry.Comparison.AdaptedCoordinateTransfer
 public import DifferentialGeometry.Geometry.Comparison.AdaptedStabilityRiemannian
 public import DifferentialGeometry.Geometry.Comparison.AlmostEuclideanRegularity
 public import DifferentialGeometry.Geometry.Comparison.AlmostEuclideanSubball
-public import DifferentialGeometry.Geometry.Comparison.AlmostEuclideanSubballReduction
 public import DifferentialGeometry.Geometry.Comparison.AlmostOppositeAngle
 public import DifferentialGeometry.Geometry.Comparison.AlmostOppositeAngleRadius
 public import DifferentialGeometry.Geometry.Comparison.AngleShortening
