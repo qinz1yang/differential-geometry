@@ -3243,7 +3243,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientTimeEqua
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientTimeRegularity
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatC1TimeRegularity
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatEvolution
-public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatFourthOrderRegularity
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatFourthWeakDerivative
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatGradientEquation
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatGradientScalarSource
