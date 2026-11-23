@@ -61,13 +61,9 @@ noncomputable def sphericalSpaceFormQuotientModelSphereThree :
   quotient := trivialRoundSphereQuotientSphereThree
   equiv := Diffeomorph.refl (𝓡 3) (Sphere 3) ∞
 
-instance instSubsingletonSphericalSpaceFormQuotientModelSphereThreeDeckGroup :
-    Subsingleton sphericalSpaceFormQuotientModelSphereThree.quotient.Γ :=
-  inferInstanceAs (Subsingleton PUnit)
-
 theorem exists_subsingleton_deckGroup_sphericalSpaceFormQuotientModel_sphereThree :
     ∃ P : SphericalSpaceFormQuotientModel Manifold.ThreeSpaceModel (Sphere 3), Subsingleton P.quotient.Γ :=
   ⟨sphericalSpaceFormQuotientModelSphereThree,
-    instSubsingletonSphericalSpaceFormQuotientModelSphereThreeDeckGroup⟩
+    inferInstanceAs (Subsingleton PUnit)⟩
 
 end DifferentialGeometry.Geometry.Neck
