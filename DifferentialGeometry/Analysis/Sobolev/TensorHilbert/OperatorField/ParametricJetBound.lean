@@ -35,8 +35,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
 omit [I.Boundaryless] in
 theorem app_jet_sq_le
     (g : SmoothRiemannianMetric I M) (b c j : ℕ)

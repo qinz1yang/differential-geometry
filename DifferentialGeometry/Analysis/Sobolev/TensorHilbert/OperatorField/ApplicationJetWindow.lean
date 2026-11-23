@@ -47,8 +47,6 @@ private local instance tensorRSRiemannianNormedAddCommGroup_local
   (h.g.toCore b).toNormedAddCommGroupOfTopology
     (h.g.continuousAt b) (h.g.isVonNBounded b)
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem operatorFieldCompose_l2_le_of_pointwise_fiberNormSq_bound_left
     (g : SmoothRiemannianMetric I M) (a b c : ℕ)

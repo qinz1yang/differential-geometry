@@ -25,8 +25,6 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
 theorem exists_covariantJetNormSq_operatorFieldComposition_tame_bound
     (g : SmoothRiemannianMetric I M) (m : ℕ)
     (p r c : ℕ) :

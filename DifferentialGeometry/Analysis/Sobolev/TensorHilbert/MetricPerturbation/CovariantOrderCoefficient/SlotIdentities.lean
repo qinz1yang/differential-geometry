@@ -41,8 +41,6 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
     [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 private lemma termSlotFib_toModel_apply (s : ℕ) (x : M)

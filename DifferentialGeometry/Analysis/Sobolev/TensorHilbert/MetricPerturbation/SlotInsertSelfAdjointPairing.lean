@@ -37,8 +37,6 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [BoundarylessManifold I M]
       [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
 omit [BoundarylessManifold I M] [I.Boundaryless] in
 theorem tensorL2Inner_operatorFieldApplication_slotInsertEndoCc_self_adjoint
     (g₀ : SmoothRiemannianMetric I M) (s : ℕ)

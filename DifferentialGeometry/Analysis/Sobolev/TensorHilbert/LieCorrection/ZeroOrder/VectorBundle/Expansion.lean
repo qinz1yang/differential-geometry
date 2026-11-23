@@ -30,8 +30,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
   [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem metricLoweredConnectionDifference_eq_connectionDifferenceLoweredCc (g₀ g₁ : SmoothRiemannianMetric I M) :
     metricLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g₀ =
