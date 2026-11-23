@@ -6407,7 +6407,6 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeight
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightTransversal
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlap
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlapApplications
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlapBoundaryGraph
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlapCover
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlapProduct
@@ -6423,7 +6422,6 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarVertic
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarHeight
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarProduct
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarSublevel
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.TwoCollarGlue
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollarCompletion
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollarCompletionIndex
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollarCompletionWithOrientation

@@ -1,9 +1,10 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarGlobalHeight
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlapApplications
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlap
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlapCover
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.TwoCollarGlue
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarSublevel
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.BoundaryProduct
 
 @[expose] public section
 
@@ -34,6 +35,143 @@ theorem CuspEmbedding.mfderiv_apply_of_eventuallyEq {X : Set W.Carrier}
   have hηd : MDifferentiableAt W.model 𝓘(ℝ, ℝ) η (e.toFun p) := (hη _).mdifferentiableAt (by simp)
   rw [mfderiv_comp p hηd hed, heq.mfderiv_eq]
   rfl
+
+theorem CuspEmbedding.exists_inner_collar_function {X : Set W.Carrier} (e : CuspEmbedding W g K δ X)
+    (hK : 1 ≤ K) (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 1000) :
+    ∃ F : W.Carrier → ℝ, ContMDiff W.model 𝓘(ℝ, ℝ) ∞ F ∧ (∀ x ∈ X, F x ≤ 90) ∧
+      ∀ y, F y ≤ 90 → y ∈ e.toFun '' {p : CuspHalfSpace | p.2.val 0 ≤ 181 / 2} := by
+  obtain ⟨η, F, a, har, hη, hF, hb, -, hchar, -⟩ :=
+    e.exists_smooth_height_and_sublevel_diffeomorph_with_c2_bounds hK hδ0 hδ (ε := 1 / 1000) (by norm_num) le_rfl
+  refine ⟨F, hF, fun x hx => ?_, fun y hy => ?_⟩
+  · obtain ⟨t, rfl⟩ := (Set.ext_iff.mp e.boundary_image x).mpr hx
+    refine (hchar _).mpr ⟨(t, halfZero), ?_, rfl, Or.inl ?_⟩
+    · change (0 : ℝ) < 100
+      norm_num
+    · change (0 : ℝ) ≤ 2
+      norm_num
+  · obtain ⟨p, hp, rfl, hcase⟩ := (hchar y).mp hy
+    refine ⟨p, ?_, rfl⟩
+    change p.2.val 0 ≤ 181 / 2
+    rcases hcase with h2 | ⟨h98, hη90⟩
+    · linarith
+    · rcases le_or_gt (p.2.val 0) 2 with h2 | h2
+      · linarith
+      · have h := (hb p hp h2.le h98).1
+        linarith [(abs_lt.mp h).1]
+
+theorem NearlyCuspidalBoundary.exists_inner_collar_functions_of_disjoint_collar_images (B : NearlyCuspidalBoundary W g K δ)
+    (hK : 1 ≤ K) (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 1000) {i j : Fin B.count}
+    (hdisj : Disjoint ((B.collar i).toFun '' {p : CuspHalfSpace | p.2.val 0 < 92})
+      ((B.collar j).toFun '' {p : CuspHalfSpace | p.2.val 0 < 92})) :
+    ∃ Fi Fj : W.Carrier → ℝ, ContMDiff W.model 𝓘(ℝ, ℝ) ∞ Fi ∧
+      ContMDiff W.model 𝓘(ℝ, ℝ) ∞ Fj ∧ (∀ x ∈ B.component i, Fi x ≤ 90) ∧
+      (∀ x ∈ B.component j, Fj x ≤ 90) ∧ Disjoint {x | Fi x ≤ 90} {y | Fj y ≤ 90} ∧
+      ∀ x y, Fi x ≤ 90 → Fj y ≤ 90 → ENNReal.ofReal 1 ≤ riemannianEDistOf g x y := by
+  obtain ⟨Fi, hFi, hXi, hsubi⟩ := (B.collar i).exists_inner_collar_function hK hδ0 hδ
+  obtain ⟨Fj, hFj, hXj, hsubj⟩ := (B.collar j).exists_inner_collar_function hK hδ0 hδ
+  obtain ⟨hd, hsep⟩ := B.disjoint_sublevels_and_one_le_edist_of_disjoint_collar_images (by linarith) hdisj hsubi hsubj
+  exact ⟨Fi, Fj, hFi, hFj, hXi, hXj, hd, hsep⟩
+
+theorem CuspEmbedding.exists_diffeomorph_torus_Icc_of_regular {X : Set W.Carrier}
+    (e : CuspEmbedding W g K δ X) {Y : Set W.Carrier} {u : W.Carrier → ℝ} {a b : ℝ}
+    (hab : a < b) (hu : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ u)
+    (hreg : ∀ x, mfderiv W.model 𝓘(ℝ, ℝ) u x ≠ 0) (hXa : ∀ x ∈ X, u x = a)
+    (hYb : ∀ x ∈ Y, u x = b) (hbd : ∀ x, W.model.IsBoundaryPoint x → x ∈ X ∨ x ∈ Y)
+    (hY : Y.Nonempty) :
+    haveI : Fact (a < b) := ⟨hab⟩
+    ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) W.model (Topology.Torus × Icc a b) W.Carrier ∞,
+      (∀ p, u (D p) = p.2.1) ∧ (∀ p, D p ∈ X ↔ p.2.1 = a) ∧ ∀ p, D p ∈ Y ↔ p.2.1 = b := by
+  obtain ⟨hj, hjinj, hjd, hjbd⟩ := e.boundary_param
+  have hmem : ∀ x, x ∈ range (fun t : Topology.Torus => e.toFun (t, halfZero)) ↔ x ∈ X :=
+    fun x => Set.ext_iff.mp e.boundary_image x
+  have hja : ∀ t : Topology.Torus, u (e.toFun (t, halfZero)) = a := fun t =>
+    hXa _ ((hmem _).mp (mem_range_self t))
+  have hbd' : ∀ x, W.model.IsBoundaryPoint x →
+      x ∈ range (fun t : Topology.Torus => e.toFun (t, halfZero)) ∨ x ∈ Y := fun x hx =>
+    (hbd x hx).imp_left (hmem x).mpr
+  have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) = 2 := by
+    rw [Module.finrank_prod, finrank_euclideanSpace, Fintype.card_fin]
+  cases W with
+  | mk k M orientation =>
+    cases k with
+    | closed =>
+      obtain ⟨t₀⟩ := (inferInstance : Nonempty Topology.Torus)
+      have hh := ModelWithCorners.Boundaryless.boundary_eq_empty (I := 𝓡 3) (M := M)
+      have hb : e.toFun (t₀, halfZero) ∈ (𝓡 3).boundary M := hjbd t₀
+      rw [hh] at hb
+      exact hb.elim
+    | withBoundary =>
+      obtain ⟨D, hDu, hDX, hDY⟩ :=
+        exists_diffeomorph_prod_Icc_of_boundary_param (m := 2) (J := torusModel) (T := Topology.Torus) hdim
+          hab hu hreg hYb hY (k := K + 1) (by omega) hj hjinj hjd hjbd hja hbd'
+      exact ⟨D, hDu, fun p => (hmem _).symm.trans (hDX p), hDY⟩
+
+theorem CuspEmbedding.exists_diffeomorph_torus_Icc_of_two_collars {Xi Xj : Set W.Carrier}
+    (ei : CuspEmbedding W g K δ Xi) (ej : CuspEmbedding W g K δ Xj)
+    {Fi Fj : W.Carrier → ℝ} {ai aj c₁ c₂ : ℝ} (hc : c₁ < c₂)
+    (hFi : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ Fi) (hFj : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ Fj)
+    (hXi : ∀ x ∈ Xi, Fi x = ai) (hai : ai < c₁) (hXj : ∀ x ∈ Xj, Fj x = aj)
+    (hXjc : ∀ x ∈ Xj, c₂ ≤ Fi x)
+    (hbd : ∀ x, W.model.IsBoundaryPoint x → x ∈ Xi ∨ x ∈ Xj)
+    (hregi : ∀ x, Fi x < c₁ → mfderiv W.model 𝓘(ℝ, ℝ) Fi x ≠ 0)
+    (hregj : ∀ x, c₂ < Fi x → mfderiv W.model 𝓘(ℝ, ℝ) Fj x ≠ 0)
+    (htr : ∀ x, c₁ ≤ Fi x → Fi x ≤ c₂ → ∃ v : TangentSpace W.model x,
+      0 < (show ℝ from mfderiv W.model 𝓘(ℝ, ℝ) Fi x v) ∧
+        (show ℝ from mfderiv W.model 𝓘(ℝ, ℝ) Fj x v) < 0) :
+    ∃ (u : W.Carrier → ℝ) (C a b : ℝ) (hab : a < b), ContMDiff W.model 𝓘(ℝ, ℝ) ∞ u ∧
+      (∀ x, mfderiv W.model 𝓘(ℝ, ℝ) u x ≠ 0) ∧ (∀ x, Fi x ≤ c₁ → u x = Fi x) ∧
+      (∀ x, c₂ ≤ Fi x → u x = C - Fj x) ∧
+      haveI : Fact (a < b) := ⟨hab⟩
+      ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) W.model (Topology.Torus × Icc a b) W.Carrier ∞,
+        (∀ p, u (D p) = p.2.1) ∧ (∀ p, D p ∈ Xi ↔ p.2.1 = a) ∧ ∀ p, D p ∈ Xj ↔ p.2.1 = b := by
+  obtain ⟨t₀⟩ := (inferInstance : Nonempty Topology.Torus)
+  have hx₀ : ej.toFun (t₀, halfZero) ∈ Xj := by
+    have h : ej.toFun (t₀, halfZero) ∈ range (fun t : Topology.Torus => ej.toFun (t, halfZero)) :=
+      mem_range_self t₀
+    rwa [ej.boundary_image] at h
+  have : Nonempty W.Carrier := ⟨ej.toFun (t₀, halfZero)⟩
+  obtain ⟨M₀, hM₀⟩ : ∃ M₀ : ℝ, ∀ x, Fj x ≤ M₀ := by
+    obtain ⟨x₀, -, hx₀⟩ := isCompact_univ.exists_isMaxOn univ_nonempty
+      hFj.continuous.continuousOn
+    exact ⟨Fj x₀, fun x => hx₀ (mem_univ x)⟩
+  set C : ℝ := c₂ + M₀ with hC
+  have hg₂ : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (fun x => C - Fj x) := contMDiff_const.sub hFj
+  have hdg₂ : ∀ x (v : TangentSpace W.model x),
+      (show ℝ from mfderiv W.model 𝓘(ℝ, ℝ) (fun x => C - Fj x) x v) =
+        -(show ℝ from mfderiv W.model 𝓘(ℝ, ℝ) Fj x v) := by
+    intro x v
+    set L : EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ := mfderiv W.model 𝓘(ℝ, ℝ) Fj x with hL
+    have h : HasMFDerivAt W.model 𝓘(ℝ, ℝ) (fun x => C - Fj x) x
+        ((0 : EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ) - L) :=
+      (hasMFDerivAt_const C x).sub ((hFj x).mdifferentiableAt (by simp)).hasMFDerivAt
+    rw [h.mfderiv]
+    change (0 - L) v = -L v
+    exact zero_sub (L v)
+  obtain ⟨u, hu, hureg, hu₁, hu₂⟩ := exists_regular_blend (I := W.model) (g₁ := Fi)
+    (g₂ := fun x => C - Fj x) hc hFi hg₂ hregi
+    (fun x hx h0 => hregj x hx (by
+      refine ContinuousLinearMap.ext fun v => ?_
+      have h1 := hdg₂ x v
+      rw [h0] at h1
+      change (0 : ℝ) = -(show ℝ from mfderiv W.model 𝓘(ℝ, ℝ) Fj x v) at h1
+      change (show ℝ from mfderiv W.model 𝓘(ℝ, ℝ) Fj x v) = 0
+      linarith))
+    (fun x _ hx => by linarith [hM₀ x])
+    (fun x h1 h2 => by
+      obtain ⟨v, hv₁, hv₂⟩ := htr x h1 h2
+      refine ⟨v, hv₁, ?_⟩
+      rw [hdg₂]
+      linarith)
+  have hab : ai < C - aj := by
+    have h1 := hXj _ hx₀
+    have h2 := hM₀ (ej.toFun (t₀, halfZero))
+    linarith
+  have huXi : ∀ x ∈ Xi, u x = ai := fun x hx => by
+    rw [hu₁ x (by rw [hXi x hx]; exact hai.le), hXi x hx]
+  have huXj : ∀ x ∈ Xj, u x = C - aj := fun x hx => by
+    rw [hu₂ x (hXjc x hx), hXj x hx]
+  exact ⟨u, C, ai, C - aj, hab, hu, hureg, hu₁, hu₂,
+    ei.exists_diffeomorph_torus_Icc_of_regular hab hu hureg huXi huXj hbd ⟨_, hx₀⟩⟩
 
 theorem NearlyCuspidalBoundary.product_of_overlapping_collars [ConnectedSpace W.Carrier]
     (B : NearlyCuspidalBoundary W g K δ) (hK : 1 ≤ K) (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 1000)
