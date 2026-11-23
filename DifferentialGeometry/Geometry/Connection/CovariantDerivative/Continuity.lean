@@ -27,23 +27,6 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-private theorem continuousWithinAt_real_sum
-    {X F ι : Type*} [TopologicalSpace X] [AddCommMonoid F]
-    [TopologicalSpace F] [ContinuousAdd F]
-    {x : X} {T : Set X} (s : Finset ι) (f : ι → X → F)
-    (hf : ∀ i ∈ s, ContinuousWithinAt (f i) T x) :
-    ContinuousWithinAt (fun y ↦ ∑ i ∈ s, f i y) T x := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simpa using (continuousWithinAt_const : ContinuousWithinAt (fun _ : X ↦ (0 : F)) T x)
-  | @insert a s ha ih =>
-      have hadd := (hf a (Finset.mem_insert_self a s)).add
-        (ih fun i hi ↦ hf i (Finset.mem_insert_of_mem hi))
-      have hfun : f a + (fun y ↦ ∑ i ∈ s, f i y) =
-          (fun y ↦ f a y + ∑ i ∈ s, f i y) := by rfl
-      rw [hfun] at hadd
-      simpa only [Finset.sum_insert ha] using hadd
-
 omit [NeZero (Module.finrank Real E)] [T2Space M] [SigmaCompactSpace M] in
 theorem continuousOn_covDerivAlong_of_contMDiff
     {D : RealTimeInterval} {g : Real → SmoothRiemannianMetric I M}
@@ -151,9 +134,9 @@ theorem continuousOn_covDerivAlong_of_contMDiff
       (fun s ↦ chartChristoffelContraction (I := I)
         (g (τ s)) (α t) (deriv u s) (rep s) (u s)) K t := by
     unfold chartChristoffelContraction
-    refine continuousWithinAt_real_sum Finset.univ _ (fun k _ ↦ ?_)
-    refine (continuousWithinAt_real_sum Finset.univ _ (fun i _ ↦
-      continuousWithinAt_real_sum Finset.univ _ (fun j _ ↦ ?_))).smul
+    refine tendsto_finsetSum (s := Finset.univ) (fun k _ ↦ ?_)
+    refine (tendsto_finsetSum (s := Finset.univ) (fun i _ ↦
+      tendsto_finsetSum (s := Finset.univ) (fun j _ ↦ ?_))).smul
       continuousWithinAt_const
     exact (((hΓ i j k).mul
       (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap.continuous.continuousAt.comp_continuousWithinAt
