@@ -155,17 +155,6 @@ theorem nirenbergTestFunction_contDiff_hasCompactSupport_tsupport_subset
   · exact hasCompactSupport_nirenbergTestFunction (d := d) hη_support k h
   · exact (tsupport_nirenbergTestFunction_subset (d := d) η u k h).trans hh_support
 
-omit [NeZero d] in
-private lemma fderiv_diffQuot_pointwise
-    {g : E → ℝ} (hg : ContDiff ℝ (⊤ : ℕ∞) g)
-    (k j : Fin d) {h : ℝ} (hh : h ≠ 0) :
-    (fun x : E =>
-        (fderiv ℝ (diffQuot k h g) x) (EuclideanSpace.single j 1)) =
-      diffQuot k h
-        (fun y : E => (fderiv ℝ g y) (EuclideanSpace.single j 1)) := by
-  funext x
-  exact fderiv_diffQuot_apply_eq_diffQuot_partial (d := d) hg k j hh x
-
 theorem integral_a_partial_u_partial_diffQuot_eq
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u)
