@@ -8841,7 +8841,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.TestedBallV
 public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromov
 public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovBoundary
 public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovBoundaryBuffer
-public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovBoundaryBufferApplications
 public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovHyperbolicModel
 public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovLocal
 public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovModelChange
