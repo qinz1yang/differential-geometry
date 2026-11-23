@@ -62,30 +62,6 @@ theorem covariantDifferential_eq_mvfderiv_of_horizontal
     ρ.covariantDifferential form f p X = mvfderiv IP f p X := by
   rw [ρ.covariantDifferential_apply, hX, map_zero, zero_apply, sub_zero]
 
-theorem covariantDifferential_add (ρ : ContRepresentation k G W)
-    (form : ∀ p : P, TangentSpace IP p →L[k] GroupLieAlgebra I G)
-    {f g : P → W} {p : P} (hf : MDifferentiableAt IP 𝓘(k, W) f p)
-    (hg : MDifferentiableAt IP 𝓘(k, W) g p) :
-    ρ.covariantDifferential form (f + g) p =
-      ρ.covariantDifferential form f p + ρ.covariantDifferential form g p := by
-  ext X
-  simp only [ρ.covariantDifferential_apply, mvfderiv_add hf hg, add_apply, Pi.add_apply, map_add]
-  abel
-
-theorem covariantDifferential_smul_function (ρ : ContRepresentation k G W)
-    (form : ∀ p : P, TangentSpace IP p →L[k] GroupLieAlgebra I G)
-    {f : P → W} {a : P → k} {p : P} (hf : MDifferentiableAt IP 𝓘(k, W) f p)
-    (ha : MDifferentiableAt IP 𝓘(k, k) a p) :
-    ρ.covariantDifferential form (a • f) p =
-      a p • ρ.covariantDifferential form f p + (mvfderiv IP a p).smulRight (f p) := by
-  ext X
-  simp only [ρ.covariantDifferential_apply, mvfderiv_smul ha hf, smul_apply, add_apply,
-    ContinuousLinearMap.smulRight_apply, smul_sub]
-  change a p • _ + mvfderiv IP a p X • f p -
-    mvfderiv I (fun g => ρ g) 1 (form p X) (a p • f p) = _
-  rw [map_smul]
-  abel
-
 theorem contMDiff_covariantDifferential [IsManifold IP 1 P]
     (ρ : ContRepresentation k G W)
     (form : ∀ p : P, TangentSpace IP p →L[k] GroupLieAlgebra I G)
