@@ -28186,6 +28186,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.RelativeBallShell
 public import DifferentialGeometry.Topology.ThreeManifold.RetainedCoreUniformRecords
 public import DifferentialGeometry.Topology.ThreeManifold.ScrewQuotient
 public import DifferentialGeometry.Topology.ThreeManifold.SeamPairing
+public import DifferentialGeometry.Topology.ThreeManifold.Seifert.LocalModels
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.AngularTransport
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Collar
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.CollarAbsorption
