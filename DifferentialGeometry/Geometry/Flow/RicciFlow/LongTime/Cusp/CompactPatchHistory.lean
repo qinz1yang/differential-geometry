@@ -71,10 +71,6 @@ def domMap (first last : Fin (H.eventCount + 1)) (hle : first ≤ last) :
   ⟨fun z => ⟨E.cst last z.val, ⟨E.traceMap (Classical.choice z.property)⟩⟩,
     Continuous.subtype_mk ((E.cst last).continuous.comp continuous_subtype_val) _⟩
 
-theorem domMap_val (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
-    (z : H.backwardSurvivorDomain first last hle) :
-    (E.domMap first last hle z).val = E.cst last z.val := rfl
-
 theorem survivorMap_domMap (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     (j : Fin (H.eventCount + 1)) (hj : first ≤ j) (hl : j ≤ last)
     (z : H.backwardSurvivorDomain first last hle) :
