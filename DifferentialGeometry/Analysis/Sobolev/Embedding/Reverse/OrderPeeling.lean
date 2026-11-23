@@ -72,16 +72,12 @@ private def basisTupleE {m : ℕ} (α : Fin m → Fin (Module.finrank ℝ E)) :
   fun i => EuclideanSpace.single (α i) (1 : ℝ)
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma basisTupleE_norm_one {m : ℕ}
-    (α : Fin m → Fin (Module.finrank ℝ E)) (i : Fin m) :
-    ‖basisTupleE (E := E) α i‖ = 1 := by
-  simp only [basisTupleE, PiLp.norm_single]; simp
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 private lemma basisTupleE_prod_norms {m : ℕ}
     (α : Fin m → Fin (Module.finrank ℝ E)) :
     (∏ i : Fin m, ‖basisTupleE (E := E) α i‖) = 1 :=
-  Finset.prod_eq_one (fun i _ => basisTupleE_norm_one (E := E) α i)
+  Finset.prod_eq_one (fun i _ => by
+    simp only [basisTupleE, PiLp.norm_single]
+    simp)
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 private theorem opNorm_le_sum_basisE {m : ℕ}
@@ -602,11 +598,6 @@ private lemma sum_univ_le_card_mul
     _ = (Fintype.card ι : ℝ) * C := by
       rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
 
-private lemma sum_range_shift_le (f : ℕ → ℝ) (n : ℕ) (h0 : 0 ≤ f 0) :
-    (∑ i ∈ Finset.range n, f (i + 1)) ≤ ∑ i ∈ Finset.range (n + 1), f i := by
-  rw [Finset.sum_range_succ', le_add_iff_nonneg_right]
-  exact h0
-
 private lemma sum_univ_le_mul_of_card_le
     {ι : Type*} [Fintype ι] (f : ι → ℝ) (C N : ℝ)
     (hC : 0 ≤ C) (hf : ∀ i, f i ≤ C) (hcard : (Fintype.card ι : ℝ) ≤ N) :
@@ -724,11 +715,10 @@ lemma iteratedFDeriv_euclidPartial_le_of_order_bounds
       _ ≤ ∑ i ∈ Finset.range (j + 1 + 1),
             tensorComponentAbsSum (I := I) (M := M) g r (s + (p + i))
               (iteratedCovGrad g r s (p + i) T) α y := by
-        exact sum_range_shift_le (fun i =>
-          tensorComponentAbsSum (I := I) (M := M) g r (s + (p + i))
-            (iteratedCovGrad g r s (p + i) T) α y) (j + 1)
-          (zeroContentR_nonneg (I := I) (M := M) g r (s + p)
-            (iteratedCovGrad g r s p T) α y)
+        conv_rhs => rw [Finset.sum_range_succ']
+        rw [le_add_iff_nonneg_right]
+        exact zeroContentR_nonneg (I := I) (M := M) g r (s + p)
+          (iteratedCovGrad g r s p T) α y
   have hlower : ‖iteratedFDeriv ℝ j B y‖ ≤ N * (2 : ℝ) ^ j * Γ * Cj * R := by
     rw [hB_def]
     refine (lowerOrderTerm_iteratedFDeriv_norm_leR (I := I) (M := M)
