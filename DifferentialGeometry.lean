@@ -4066,7 +4066,6 @@ public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.ChartP
 public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.CompactTestExtension
 public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.MeasurablePullback
 public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.QuasiMeasurePreserving
-public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.Transition
 public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.TransitionDiffeo
 public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.TransitionDiffeo.Defs
 public import DifferentialGeometry.Analysis.Sobolev.Chart.CompactSupport
