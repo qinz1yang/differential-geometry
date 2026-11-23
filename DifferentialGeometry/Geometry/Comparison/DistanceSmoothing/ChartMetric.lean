@@ -81,10 +81,6 @@ def metricSeminormAt (g : SmoothRiemannianMetric I M) (b : M) : Seminorm ℝ E :
 theorem metricSeminormAt_apply (g : SmoothRiemannianMetric I M) (b : M) (w : E) :
     metricSeminormAt g b w = Real.sqrt (metricFormAt g b w w) := rfl
 
-theorem metricSeminormAt_sq (g : SmoothRiemannianMetric I M) (b : M) (w : E) :
-    metricSeminormAt g b w ^ 2 = metricFormAt g b w w :=
-  Real.sq_sqrt (metricFormAt_self_nonneg g b w)
-
 theorem abs_metricFormAt_le_metricSeminormAt (g : SmoothRiemannianMetric I M) (b : M)
     (v w : E) :
     |metricFormAt g b v w| ≤ metricSeminormAt g b v * metricSeminormAt g b w :=
@@ -286,7 +282,7 @@ theorem exists_ball_metricSeminormAt_chart_sub_le (g : SmoothRiemannianMetric I 
     (fun t ht => (hderiv t ht).hasDerivWithinAt)
     (fun t ht => by rw [Real.norm_eq_abs]; exact hbound t (Ico_subset_Icc_self ht))
   have hψ : ψ 1 - ψ 0 = metricSeminormAt g b V₀ ^ 2 := by
-    simp only [ψ, hγ0, hγ1, metricSeminormAt_sq]
+    simp only [ψ, hγ0, hγ1, metricSeminormAt_apply, Real.sq_sqrt (metricFormAt_self_nonneg g b V₀)]
     rw [← map_sub]
   rw [hψ, Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _)] at hmv
   have hKD : 0 ≤ κ * D := mul_nonneg hκpos.le dist_nonneg
@@ -366,7 +362,8 @@ theorem exists_ball_dist_chart_symm_le (g : SmoothRiemannianMetric I M)
     calc g.inner z ((trivializationAt E (TangentSpace I) b).symmL ℝ z v)
           ((trivializationAt E (TangentSpace I) b).symmL ℝ z v)
         ≤ κ ^ 2 * metricFormAt g b v v := (hyt.2.2 v).2
-      _ = (κ * metricSeminormAt g b v) ^ 2 := by rw [mul_pow, metricSeminormAt_sq]
+      _ = (κ * metricSeminormAt g b v) ^ 2 := by
+        rw [mul_pow, metricSeminormAt_apply, Real.sq_sqrt (metricFormAt_self_nonneg g b v)]
   have hint : ∫⁻ t in Icc (0 : ℝ) 1, ‖mfderiv 𝓘(ℝ, ℝ) I c t 1‖ₑ ≤
       ENNReal.ofReal (κ * metricSeminormAt g b v) := by
     calc ∫⁻ t in Icc (0 : ℝ) 1, ‖mfderiv 𝓘(ℝ, ℝ) I c t 1‖ₑ

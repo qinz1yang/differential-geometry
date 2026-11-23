@@ -125,7 +125,9 @@ theorem eventually_minimizingDirectionsTo_chart_close (g : SmoothRiemannianMetri
       lt_of_le_of_ne (metricFormAt_self_nonneg g b w) (Ne.symm hq)
     set s := metricSeminormAt g b w with hs
     have hspos : 0 < s := Real.sqrt_pos.mpr hqpos
-    have hs2 : s ^ 2 = metricFormAt g b w w := metricSeminormAt_sq g b w
+    have hs2 : s ^ 2 = metricFormAt g b w w := by
+      rw [hs, metricSeminormAt_apply]
+      exact Real.sq_sqrt (metricFormAt_self_nonneg g b w)
     have hw₁ : metricFormAt g b (s⁻¹ • w) (s⁻¹ • w) = 1 := by
       rw [metricFormAt_smul_self, inv_pow, ← hs2, inv_mul_cancel₀ (by positivity)]
     have h1 := hsph _ hw₁
