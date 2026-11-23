@@ -8543,7 +8543,6 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.NormalRadialProduct
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalSplitting
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalTube
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalTubeInjectivity
-public import DifferentialGeometry.Geometry.Comparison.Soul.OutwardFieldCollar
 public import DifferentialGeometry.Geometry.Comparison.Soul.OutwardFieldTwoTargets
 public import DifferentialGeometry.Geometry.Comparison.Soul.Point
 public import DifferentialGeometry.Geometry.Comparison.Soul.PointNormalBundle
