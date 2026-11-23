@@ -29,7 +29,7 @@ def ofPieceDiffeomorph {W : CompactCarrier.{u}} (T : TorusPresentation W) {k : C
     (j : Fin ((T.ofPiece i).cutSystemOfKind k hk).count) :
     (T.Component i).Carrier ≃ₘ⟮(T.Component i).model, k.model⟯
       ((T.ofPiece i).cutSystemOfKind k hk).Piece j :=
-  (topOpensDiffeomorph (I := (T.Component i).model) (T.Component i).Carrier).symm.trans
+  (Manifold.topOpensDiffeomorph (I := (T.Component i).model) (T.Component i).Carrier).symm.trans
     (recastDiffeomorph ((T.ofPiece i).Component j) k hk).symm
 
 theorem exists_initialMixedStage_of_kind {Q : ConnectedClosedOrientedManifold.{u} 3}
@@ -204,7 +204,7 @@ def singleFrozenStage {Q : ConnectedClosedOrientedManifold.{u} 3}
   hyperbolic i _ := by
     obtain ⟨g, hg⟩ := hhyp i
     exact ⟨transportInteriorGeometry (pieceInteriorCongr
-      (topOpensDiffeomorph (I := (T.Component i).model) (T.Component i).Carrier).symm) g, hg⟩
+      (Manifold.topOpensDiffeomorph (I := (T.Component i).model) (T.Component i).Carrier).symm) g, hg⟩
   kind _ := 1
   kind_mem i hi := absurd (Finset.mem_univ i) hi
   piece i hi := absurd (Finset.mem_univ i) hi

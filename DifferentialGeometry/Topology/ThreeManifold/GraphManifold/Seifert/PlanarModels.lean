@@ -1136,7 +1136,7 @@ def productPort (k : ℕ) (hk : k = 2 ∨ k = 3) :
 def productTrivialization (k : ℕ) :
     (planarSet.{u} k × Circle) ≃ₘ⟮(𝓡∂ 2).prod (𝓡 1), 𝓡∂ 3⟯
       (⊤ : TopologicalSpace.Opens (productSet.{u} k)) :=
-  (productDiffeomorph k).trans (topOpensDiffeomorph (I := 𝓡∂ 3) (productSet.{u} k)).symm
+  (productDiffeomorph k).trans (Manifold.topOpensDiffeomorph (I := 𝓡∂ 3) (productSet.{u} k)).symm
 
 def productFibredPiece (k : ℕ) (hk : k = 2 ∨ k = 3) :
     ProductFibredPiece (productPresentation.{u} k hk) ⟨0, Nat.one_pos⟩ k where

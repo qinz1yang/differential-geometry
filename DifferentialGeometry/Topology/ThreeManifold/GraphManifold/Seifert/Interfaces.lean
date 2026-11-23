@@ -93,7 +93,7 @@ def ofPiece (P : ProductFibredPiece G i k) :
   base := P.base
   port := P.port.trans (G.ofPieceOwnedSide i)
   trivialization := P.trivialization.trans
-    (topOpensDiffeomorph (I := G.cutCarrier.model) (G.components.piece i)).symm
+    (Manifold.topOpensDiffeomorph (I := G.cutCarrier.model) (G.components.piece i)).symm
   collar_eq j p hp := by
     apply Subtype.ext
     rw [TorusPresentation.pieceCollar_apply _ _ _ hp]

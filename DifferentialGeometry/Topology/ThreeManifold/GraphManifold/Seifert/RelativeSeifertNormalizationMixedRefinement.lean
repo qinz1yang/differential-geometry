@@ -38,7 +38,7 @@ def nativeHyperbolicGeometry (S : EmbeddedCutSystem W k) (j : Fin S.count)
     (e : C.Carrier ≃ₘ⟮C.model, k.model⟯ S.Piece j)
     (g : C.InteriorGeometry ⊤) : S.cutCarrier.InteriorGeometry (S.components.piece j) :=
   transportInteriorGeometry (pieceInteriorCongr
-    ((topOpensDiffeomorph (I := C.model) C.Carrier).trans
+    ((Manifold.topOpensDiffeomorph (I := C.model) C.Carrier).trans
       (e.trans (S.pieceDiffeomorph j)))).symm g
 
 structure LocalDatum (T : TorusPresentation W) (k : CarrierModel)

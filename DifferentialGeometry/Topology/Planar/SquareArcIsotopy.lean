@@ -107,7 +107,7 @@ def openSquare : Set ℂ := Complex.reProdIm (Ioo 0 1) (Ioo 0 1)
 theorem isOpen_openSquare : IsOpen openSquare :=
   isOpen_Ioo.reProdIm isOpen_Ioo
 
-open Schoenflies (Plane IsJordanCurve inside outside)
+open _root_.Schoenflies (Plane IsJordanCurve inside outside)
 
 private theorem mem_outside_of_lt_norm {J : Set Plane} {R : ℝ} (hR : 0 ≤ R)
     (hJ : J ⊆ closedBall 0 R)

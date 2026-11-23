@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingOverla
 public import DifferentialGeometry.Analysis.InnerProductSpace.OverlapComparisonChain
 public import DifferentialGeometry.Geometry.Metric.Approximation.CommonLongChordEstimates
 public import DifferentialGeometry.Geometry.Metric.Approximation.UniformSplittingCompatibility
+public import DifferentialGeometry.Geometry.Metric.Approximation.OverlapComparison
 
 @[expose] public section
 

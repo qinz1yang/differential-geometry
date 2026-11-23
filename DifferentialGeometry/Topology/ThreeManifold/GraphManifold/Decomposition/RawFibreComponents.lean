@@ -333,7 +333,7 @@ private theorem selected_fibration :
   let R := F.fibreRestrictionCarrier B b hb.isEmbedding.injective hb.contMDiff hbij
   let e := G.rawFibreSelectedComparison (i := i) (β := β) (φ := φ) (hopen := hopen)
     K ι hι hrange B b hb hbij hbrange
-  let et := e.trans (topOpensDiffeomorph (I := R.model) R.Carrier).symm
+  let et := e.trans (Manifold.topOpensDiffeomorph (I := R.model) R.Carrier).symm
   let H := (F.fibreRestriction B b hb.isEmbedding.injective hb.contMDiff hbij).ofDiffeomorph et
   refine ⟨⟨H⟩, ?_⟩
   let U : Set G.cutCarrier.Carrier := G.components.piece i

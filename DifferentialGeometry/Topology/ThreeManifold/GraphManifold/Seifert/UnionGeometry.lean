@@ -55,7 +55,7 @@ def componentInteriorDiffeomorph (C : CompactCarrier.{u}) (D : C.Components)
     (i : Fin D.count) :
     (componentCarrier C D i).pieceInterior ⊤ ≃ₘ⟮(componentCarrier C D i).model, C.model⟯
       C.pieceInterior (D.piece i) :=
-  pieceInteriorCongr (topOpensDiffeomorph (I := C.model) (D.piece i))
+  pieceInteriorCongr (Manifold.topOpensDiffeomorph (I := C.model) (D.piece i))
 
 def transportInteriorGeometry {C : CompactCarrier.{u}} {D : CompactCarrier.{v}}
     {U : TopologicalSpace.Opens C.Carrier} {V : TopologicalSpace.Opens D.Carrier}

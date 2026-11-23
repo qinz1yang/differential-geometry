@@ -31,8 +31,8 @@ def componentInteriorTransportDiffeomorph :
   let D := componentCarrier U.cutCarrier U.components i'
   let et : (⊤ : TopologicalSpace.Opens D.Carrier) ≃ₘ⟮D.model, C.model⟯
       (⊤ : TopologicalSpace.Opens C.Carrier) :=
-    (topOpensDiffeomorph (I := D.model) D.Carrier).trans
-      (e.symm.trans (topOpensDiffeomorph (I := C.model) C.Carrier).symm)
+    (Manifold.topOpensDiffeomorph (I := D.model) D.Carrier).trans
+      (e.symm.trans (Manifold.topOpensDiffeomorph (I := C.model) C.Carrier).symm)
   exact (componentInteriorDiffeomorph U.cutCarrier U.components i').symm.trans
     ((pieceInteriorCongr et).trans (componentInteriorDiffeomorph T.cutCarrier T.components i))
 

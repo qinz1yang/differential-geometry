@@ -21,7 +21,7 @@ section Engine
 
 variable {M : Type u} [TopologicalSpace M]
 
-theorem IsTwoSidedFace.subset_frontier {Nb : Set M} {R : M → M} {O : Set M}
+theorem _root_.DifferentialGeometry.Topology.IsTwoSidedFace.subset_frontier {Nb : Set M} {R : M → M} {O : Set M}
     {sd : Bool → Set M} (h : IsTwoSidedFace Nb R O sd) (b : Bool) :
     sd b ⊆ frontier Nb ∩ R ⁻¹' O := by
   obtain ⟨-, hunion, -⟩ := h

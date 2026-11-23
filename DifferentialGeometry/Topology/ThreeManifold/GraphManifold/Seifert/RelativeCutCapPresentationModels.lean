@@ -94,7 +94,7 @@ def relativeCapHyperbolicGeometry {C : CompactCarrier.{u}}
       (relativeCapNativePieceCarrier S i).Carrier) (g : C.InteriorGeometry ⊤) :
     S.cutCarrier.InteriorGeometry (S.components.piece i) :=
   transportInteriorGeometry (pieceInteriorCongr
-    ((topOpensDiffeomorph (I := C.model) C.Carrier).trans
+    ((Manifold.topOpensDiffeomorph (I := C.model) C.Carrier).trans
       (e.trans (relativeCapNativePieceDiffeomorph S i)))).symm g
 
 theorem relativeCapTransportInteriorGeometry_model {C D : CompactCarrier.{u}}

@@ -157,10 +157,10 @@ def sphereTwoTimesCircleCircleFibration :
   trivialization _ :=
     (Diffeomorph.opensOfForallMem (TopologicalSpace.Opens.comap sphereTwoTimesCircleProjection ⊤)
         (fun _ => trivial)).trans
-      ((topOpensDiffeomorph (I := 𝓡 3)
+      ((Manifold.topOpensDiffeomorph (I := 𝓡 3)
           (NoCuts.carrier sphereTwoTimesCircleLift).Carrier).trans
         (productChart.trans
-          ((topOpensDiffeomorph (I := 𝓡 2)
+          ((Manifold.topOpensDiffeomorph (I := 𝓡 2)
               (sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)).symm.prodCongr
             sphereOneDiffeomorphCircle)))
   projection_trivialization _ _ := rfl

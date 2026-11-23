@@ -206,7 +206,7 @@ def capStage (c : ConnectedComponents N.Carrier) : MixedStage (N.component c) wh
     let e' : C.Carrier ≃ₘ⟮C.model, (relativeCapNativePieceCarrier (capCutSystem D hC c) z).model⟯
         (relativeCapNativePieceCarrier (capCutSystem D hC c) z).Carrier := e
     exact relativeCapHyperbolicProfile (pieceInteriorCongr
-      ((topOpensDiffeomorph (I := C.model) C.Carrier).trans
+      ((Manifold.topOpensDiffeomorph (I := C.model) C.Carrier).trans
         (e'.trans (relativeCapNativePieceDiffeomorph (capCutSystem D hC c) z)))).symm g hg
   kind z := capKind σ j b ((capComponentSystem D hC c).pieceEquiv z).1
   kind_mem z hz := capKind_mem _ fun hf => hz (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hf⟩)

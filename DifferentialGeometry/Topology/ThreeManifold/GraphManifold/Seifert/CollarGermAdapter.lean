@@ -960,7 +960,7 @@ def trivPiece : ProductFibredPiece (T.trivPresentation i B port ψ Θ h₀) ⟨0
   base := B
   port := port.trans (T.trivOwnedSide i B port ψ Θ h₀)
   trivialization := Θ.trans
-    (topOpensDiffeomorph (I := T.cutCarrier.model) (T.components.piece i)).symm
+    (Manifold.topOpensDiffeomorph (I := T.cutCarrier.model) (T.components.piece i)).symm
   collar_eq j p hp := by
     apply Subtype.ext
     rw [TorusPresentation.pieceCollar_apply _ _ _ hp]

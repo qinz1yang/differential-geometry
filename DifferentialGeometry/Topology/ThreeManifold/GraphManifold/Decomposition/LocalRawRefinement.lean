@@ -177,7 +177,7 @@ private def localRawClosedWholeFibration {C : CompactCarrier.{u}} [ConnectedSpac
     (R : RawGraphPresentation C) (hk : R.cutCarrier.kind ≠ .withBoundary) :
     CircleFibration C ⊤ :=
   (R.fibration ⟨0, R.components.count_pos⟩).ofDiffeomorph
-    ((topOpensDiffeomorph (I := C.model) C.Carrier).trans
+    ((Manifold.topOpensDiffeomorph (I := C.model) C.Carrier).trans
       (localRawClosedPieceDiffeomorph R hk ⟨0, R.components.count_pos⟩).symm)
 
 private def localRawPresentationFibration {W : CompactCarrier.{u}}
@@ -210,12 +210,12 @@ private def localRawOfPieceFibration {W : CompactCarrier.{u}} (T : TorusPresenta
   let e : S.Piece j ≃ₘ⟮CarrierModel.withBoundary.model, (T.Component i).model⟯
       (T.Component i).Carrier :=
     (localRawRecastDiffeomorph ((T.ofPiece i).Component j) .withBoundary hk).trans
-      (topOpensDiffeomorph (I := (T.Component i).model) (T.Component i).Carrier)
+      (Manifold.topOpensDiffeomorph (I := (T.Component i).model) (T.Component i).Carrier)
   letI : ChartedSpace S.cutCarrier.kind.Space S.cutCarrier.Carrier := S.cutCarrier.charts
   let g : S.Piece j ≃ₘ⟮CarrierModel.withBoundary.model, S.cutCarrier.model⟯
       S.components.piece j := S.pieceDiffeomorph j
   exact F.ofDiffeomorph ((g.symm.trans e).trans
-    (topOpensDiffeomorph (I := (T.Component i).model) (T.Component i).Carrier).symm)
+    (Manifold.topOpensDiffeomorph (I := (T.Component i).model) (T.Component i).Carrier).symm)
 
 private def localRawClosedSystemFibration (C : CompactCarrier.{u}) (hk : C.kind = .closed)
     [ConnectedSpace C.Carrier] (F : CircleFibration C ⊤) :
@@ -243,7 +243,7 @@ private def localRawClosedSystemFibration (C : CompactCarrier.{u}) (hk : C.kind 
   let g : S.Piece j ≃ₘ⟮CarrierModel.withBoundary.model, S.cutCarrier.model⟯
       S.components.piece j := S.pieceDiffeomorph j
   exact F.ofDiffeomorph ((g.symm.trans e).trans
-    (topOpensDiffeomorph (I := C.model) C.Carrier).symm)
+    (Manifold.topOpensDiffeomorph (I := C.model) C.Carrier).symm)
 
 private def localRawFibredCutSystem {W : CompactCarrier.{u}} (T : TorusPresentation W)
     (R : ∀ i, RawGraphPresentation (T.Component i))

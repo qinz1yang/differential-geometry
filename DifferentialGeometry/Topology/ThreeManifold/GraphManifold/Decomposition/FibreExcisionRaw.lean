@@ -240,8 +240,8 @@ theorem exists_fibredExcisionRaw
   let : ConnectedSpace K.Carrier := e.symm.surjective.connectedSpace e.symm.continuous
   let et : (⊤ : TopologicalSpace.Opens K.Carrier) ≃ₘ⟮K.model, R.model⟯
       (⊤ : TopologicalSpace.Opens R.Carrier) :=
-    (topOpensDiffeomorph (I := K.model) K.Carrier).trans
-      (e.trans (topOpensDiffeomorph (I := R.model) R.Carrier).symm)
+    (Manifold.topOpensDiffeomorph (I := K.model) K.Carrier).trans
+      (e.trans (Manifold.topOpensDiffeomorph (I := R.model) R.Carrier).symm)
   let H := (F.fibreRestriction B b hb.isEmbedding.injective hb.contMDiff hbij).ofDiffeomorph et
   let G := singlePieceRawPresentation K H E hKboundary
   refine ⟨φ, hφ, K, ι, G, hKk, hι, hιrange, hιbij, hιO, rfl, rfl, rfl, ?_⟩

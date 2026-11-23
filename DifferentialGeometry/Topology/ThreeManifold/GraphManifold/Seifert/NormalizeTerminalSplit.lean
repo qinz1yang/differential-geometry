@@ -35,7 +35,7 @@ def sphereTwoTimesCircleUliftRawGraphPresentation :
     RawGraphPresentation (NoCuts.carrier sphereTwoTimesCircleLift.ulift.{0, u}) :=
   RawGraphPresentation.ofClosedCircleFibration _
     (CircleFibration.ofProductDiffeomorph sphereTwoSurfaceLift.{u}
-      ((topOpensDiffeomorph (I := 𝓡 3) sphereTwoTimesCircleLift.ulift.{0, u}.Carrier).trans
+      ((Manifold.topOpensDiffeomorph (I := 𝓡 3) sphereTwoTimesCircleLift.ulift.{0, u}.Carrier).trans
         sphereTwoTimesCircleUliftProduct))
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

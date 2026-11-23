@@ -47,7 +47,7 @@ def ofDomainDiffeomorph {Q : CompactCarrier.{u}} (U : TopologicalSpace.Opens Q.C
   neighborhood := R.neighborhood
   mem_neighborhood := R.mem_neighborhood
   trivialization b :=
-    (opensComapDiffeomorph e (TopologicalSpace.Opens.comap R.proj (R.neighborhood b))).trans
+    (Manifold.opensComapDiffeomorph e (TopologicalSpace.Opens.comap R.proj (R.neighborhood b))).trans
       (R.trivialization b)
   projection_trivialization b _ := R.projection_trivialization b _
   definingCount := R.definingCount

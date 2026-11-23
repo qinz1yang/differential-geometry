@@ -43,8 +43,8 @@ def relativeInteriorDiffeomorph (τ : PieceTransfer T i U j) :
   let D := componentCarrier U.cutCarrier U.components j
   let et : (⊤ : TopologicalSpace.Opens C.Carrier) ≃ₘ⟮C.model, D.model⟯
       (⊤ : TopologicalSpace.Opens D.Carrier) :=
-    (topOpensDiffeomorph (I := C.model) C.Carrier).trans
-      (τ.map.trans (topOpensDiffeomorph (I := D.model) D.Carrier).symm)
+    (Manifold.topOpensDiffeomorph (I := C.model) C.Carrier).trans
+      (τ.map.trans (Manifold.topOpensDiffeomorph (I := D.model) D.Carrier).symm)
   exact (componentInteriorDiffeomorph T.cutCarrier T.components i).symm.trans
     ((pieceInteriorCongr et).trans (componentInteriorDiffeomorph U.cutCarrier U.components j))
 
