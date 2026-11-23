@@ -3560,7 +3560,6 @@ public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.We
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.TerminalKernel
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.TraceScalarization
 public import DifferentialGeometry.Analysis.Parabolic.MetricDivergenceChart
-public import DifferentialGeometry.Analysis.Parabolic.MetricDivergenceClassicalRegularity
 public import DifferentialGeometry.Analysis.Parabolic.MetricDivergenceClosedBall
 public import DifferentialGeometry.Analysis.Parabolic.MetricDivergenceGradient
 public import DifferentialGeometry.Analysis.Parabolic.MetricDivergenceHigherRegularity
