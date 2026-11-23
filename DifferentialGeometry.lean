@@ -16121,7 +16121,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Fine
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.FullNeckHornCapture
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.GraphSumGluingReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornBaseCoordinates
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornBaseDistance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornComponents
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornCutoffRecord
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornCutoffRecordWithRadialCoordinates
