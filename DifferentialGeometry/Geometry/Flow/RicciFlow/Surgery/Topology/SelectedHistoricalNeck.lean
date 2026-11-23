@@ -1,6 +1,12 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoricalNeckFlow
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Bounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StrongNeckScalarTime
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorCurvature
+public import DifferentialGeometry.Topology.Order.FiniteMonotone
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorNormalizedPinching
+public import DifferentialGeometry.Geometry.Neck.NormalizedLift
+public import DifferentialGeometry.Geometry.Submanifold.EqualDimensionImmersion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingBackwardNeckConstruction
 public import DifferentialGeometry.Geometry.Neck.NormalizedFootprint
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
@@ -8,6 +14,310 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.EndN
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
+
+section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Filter Manifold
+open DifferentialGeometry.Geometry.Curvature
+open scoped Manifold ContDiff Topology NNReal
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+
+universe u
+
+private theorem exists_event_of_mem_Ioo_not_mem_range
+    (H : ObservedHistory.{u}) (first : Fin (H.eventCount + 1))
+    (i : Fin H.eventCount)
+    {t : ℝ} (ht : t ∈ Ioo (H.time first) (H.time i.succ))
+    (hne : t ∉ Set.range H.time) :
+    ∃ j : Fin H.eventCount, first ≤ j.castSucc ∧ j.castSucc ≤ i.castSucc ∧
+      t ∈ Ioo (H.time j.castSucc) (H.time j.succ) := by
+  have hfirst_le_i : first ≤ i.castSucc := by
+    rcases Fin.succ_le_or_le_castSucc first i with h | h
+    · have htle : H.time i.succ ≤ H.time first := H.time_strictMono.monotone h
+      linarith [ht.1, ht.2, htle]
+    · exact h
+  exact DifferentialGeometry.Topology.exists_fin_succ_between_of_strictMono
+    hfirst_le_i ht hne
+
+private theorem abs_derivWithin_scalar_localPullback_le_of_mem_slab
+    {E J M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] [TopologicalSpace J] {I : ModelWithCorners ℝ E J}
+    [I.Boundaryless] [TopologicalSpace M] [ChartedSpace J M]
+    [IsManifold I ∞ M] [T2Space M]
+    (H : ObservedHistory.{u}) (first : Fin (H.eventCount + 1))
+    (i : Fin H.eventCount) (hle : first ≤ i.castSucc)
+    (K : Set (H.event i).incoming.terminalRegularOpen)
+    (G : ℝ → SmoothRiemannianMetric ThreeModel
+      (H.backwardSurvivorFootprintInterior first i hle K))
+    (hslabs : ∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc)
+      (hl : j.succ ≤ i.castSucc), ∀ t ∈ Icc (H.time j.castSucc) (H.time j.succ),
+      G t = ((H.backwardSurvivorSlabMetric first i.castSucc hle j hf hl t).restrictOpen
+        (H.backwardSurvivorTerminalFace first i hle)).restrictOpen
+        (H.backwardSurvivorFootprintInterior first i hle K))
+    (hlast : ∀ t ∈ Icc (H.time i.castSucc) (H.time i.succ),
+      G t = (H.backwardSurvivorTerminalFaceMetric first i hle t).restrictOpen
+        (H.backwardSurvivorFootprintInterior first i hle K))
+    (Phi : M → H.backwardSurvivorFootprintInterior first i hle K)
+    (hPhi : IsLocalDiffeomorph I ThreeModel ∞ Phi)
+    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+    {Q θ q : ℝ} {C : ℝ≥0} (hQ : 0 < Q)
+    (hmetric : ∀ s ∈ Icc (-θ) 0, S.base.metric s =
+      localPullMetric (scaleMetric Q hQ (G (H.time i.succ + s / Q))) Phi hPhi)
+    (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.castSucc ≤ i.castSucc)
+    {s : ℝ} (hs : s ∈ Ioo (-θ) 0)
+    (ht : H.time i.succ + s / Q ∈ Ioo (H.time j.castSucc) (H.time j.succ))
+    (hbound : ∀ x : (H.stage j.castSucc).Carrier,
+      ∀ t ∈ Ioo (H.time j.castSucc) (H.time j.succ),
+      q < (H.event j).incoming.flow.scalar t x →
+      |derivWithin (fun v => (H.event j).incoming.flow.scalar v x) (Iic t) t| ≤
+        C * (H.event j).incoming.flow.scalar t x ^ 2)
+    (x : M) (hhigh : q / Q < S.scalar s x) :
+    |derivWithin (fun v => S.scalar v x) (Iic s) s| ≤ C * S.scalar s x ^ 2 := by
+  let y := H.backwardSurvivorMap first i.castSucc hle j.castSucc hf hl (Phi x).val.val
+  let r := fun t => (H.event j).incoming.flow.scalar t y
+  have heq : (fun v => S.scalar v x) =ᶠ[𝓝 s]
+      (fun v => Q⁻¹ * r (H.time i.succ + v / Q)) := by
+    have htime : ContinuousAt (fun v : ℝ => H.time i.succ + v / Q) s := by fun_prop
+    filter_upwards [Ioo_mem_nhds hs.1 hs.2,
+      htime.eventually (Ioo_mem_nhds ht.1 ht.2)] with v hv htv
+    change metricScalarAt (S.base.metric v) x = _
+    rw [hmetric v ⟨hv.1.le,hv.2.le⟩, metricScalarAt_localPull, metricScalarAt_scaleMetric,
+      H.metricScalarAt_backwardSurvivorFootprint first i hle K G hslabs hlast
+        j hf hl ⟨htv.1.le,htv.2⟩ (Phi x)]
+  have hdiff : DifferentiableWithinAt ℝ r (Iic (H.time i.succ + s / Q))
+      (H.time i.succ + s / Q) :=
+    ((H.event j).incoming.equation.scalarTime ht Ioo_subset_Ico_self y).differentiableAt
+      (Ioo_mem_nhds ht.1 ht.2) |>.differentiableWithinAt
+  rw [heq.derivWithin_eq_of_nhds, heq.eq_of_nhds]
+  apply DifferentialGeometry.Analysis.abs_derivWithin_comp_affine_le_sq hQ hdiff
+    (hbound y _ ht)
+  rwa [← heq.eq_of_nhds]
+
+theorem abs_derivWithin_scalar_parabolic_backwardSurvivorFootprint_le
+    {E J M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] [TopologicalSpace J] {I : ModelWithCorners ℝ E J}
+    [I.Boundaryless] [TopologicalSpace M] [ChartedSpace J M]
+    [IsManifold I ∞ M] [T2Space M]
+    (H : ObservedHistory.{u}) (first : Fin (H.eventCount + 1))
+    (i : Fin H.eventCount) (hle : first ≤ i.castSucc)
+    (K : Set (H.event i).incoming.terminalRegularOpen)
+    (G : ℝ → SmoothRiemannianMetric ThreeModel
+      (H.backwardSurvivorFootprintInterior first i hle K))
+    (hslabs : ∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc)
+      (hl : j.succ ≤ i.castSucc), ∀ t ∈ Icc (H.time j.castSucc) (H.time j.succ),
+      G t = ((H.backwardSurvivorSlabMetric first i.castSucc hle j hf hl t).restrictOpen
+        (H.backwardSurvivorTerminalFace first i hle)).restrictOpen
+        (H.backwardSurvivorFootprintInterior first i hle K))
+    (hlast : ∀ t ∈ Icc (H.time i.castSucc) (H.time i.succ),
+      G t = (H.backwardSurvivorTerminalFaceMetric first i hle t).restrictOpen
+        (H.backwardSurvivorFootprintInterior first i hle K))
+    (Phi : M → H.backwardSurvivorFootprintInterior first i hle K)
+    (hPhi : IsLocalDiffeomorph I ThreeModel ∞ Phi)
+    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+    {Q θ q : ℝ} {C : ℝ≥0} (hQ : 0 < Q)
+    (hmetric : ∀ s ∈ Icc (-θ) 0, S.base.metric s =
+      localPullMetric (scaleMetric Q hQ (G (H.time i.succ + s / Q))) Phi hPhi)
+    (hS : IsSolutionOn S) (hcarrier : Ioo (-θ) 0 ⊆ D.carrier)
+    (hstart : H.time first ≤ H.time i.succ - θ / Q)
+    (hbound : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.castSucc ≤ i.castSucc →
+      ∀ x : (H.stage j.castSucc).Carrier, ∀ t ∈ Ioo (H.time j.castSucc) (H.time j.succ),
+      q < (H.event j).incoming.flow.scalar t x →
+      |derivWithin (fun v => (H.event j).incoming.flow.scalar v x) (Iic t) t| ≤
+        C * (H.event j).incoming.flow.scalar t x ^ 2)
+    {s : ℝ} (hs : s ∈ Ioo (-θ) 0) (x : M) (hhigh : q / Q < S.scalar s x) :
+    |derivWithin (fun v => S.scalar v x) (Iic s) s| ≤ C * S.scalar s x ^ 2 := by
+  let A : Set ℝ := (fun τ => Q * (τ - H.time i.succ)) '' Set.range H.time
+  have hA : A.Finite := (Set.finite_range H.time).image _
+  have hdiff (v : ℝ) (hv : v ∈ Ioo (-θ) 0) :
+      DifferentiableAt ℝ (fun w => S.scalar w x) v :=
+    (hS.scalarTime hv hcarrier x).differentiableAt (Ioo_mem_nhds hv.1 hv.2)
+  have hderiv (v : ℝ) (hv : v ∈ Ioo (-θ) 0) :
+      derivWithin (fun w => S.scalar w x) (Iic v) v = deriv (fun w => S.scalar w x) v :=
+    (hdiff v hv).hasDerivAt.hasDerivWithinAt.derivWithin (uniqueDiffWithinAt_Iic v)
+  rw [hderiv s hs]
+  apply DifferentialGeometry.Analysis.abs_deriv_le_quadratic_of_finite_exception
+    hA hdiff ?_ s hs hhigh
+  intro v hv hvA hvhigh
+  have hphysical : H.time i.succ + v / Q ∈ Ioo (H.time first) (H.time i.succ) := by
+    have hlo := div_lt_div_of_pos_right hv.1 hQ
+    have hhi := div_neg_of_neg_of_pos hv.2 hQ
+    simp only [neg_div] at hlo
+    constructor <;> linarith
+  have hnot : H.time i.succ + v / Q ∉ Set.range H.time := by
+    intro ht
+    apply hvA
+    refine ⟨H.time i.succ + v / Q, ht, ?_⟩
+    dsimp only
+    field_simp
+    ring
+  obtain ⟨j, hf, hl, hj⟩ := exists_event_of_mem_Ioo_not_mem_range H first i hphysical hnot
+  rw [← hderiv v hv]
+  exact abs_derivWithin_scalar_localPullback_le_of_mem_slab H first i hle K G hslabs hlast
+    Phi hPhi S hQ hmetric j hf hl hv hj (hbound j hf hl) x hvhigh
+
+theorem scalar_le_max_at_time_of_backwardSurvivorFootprint_strongNeck
+    (H : ObservedHistory.{u}) (first : Fin (H.eventCount + 1))
+    (i : Fin H.eventCount) (hle : first ≤ i.castSucc)
+    (K : Set (H.event i).incoming.terminalRegularOpen)
+    (G : ℝ → SmoothRiemannianMetric ThreeModel
+      (H.backwardSurvivorFootprintInterior first i hle K))
+    (hslabs : ∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc)
+      (hl : j.succ ≤ i.castSucc), ∀ t ∈ Icc (H.time j.castSucc) (H.time j.succ),
+      G t = ((H.backwardSurvivorSlabMetric first i.castSucc hle j hf hl t).restrictOpen
+        (H.backwardSurvivorTerminalFace first i hle)).restrictOpen
+        (H.backwardSurvivorFootprintInterior first i hle K))
+    (hlast : ∀ t ∈ Icc (H.time i.castSucc) (H.time i.succ),
+      G t = (H.backwardSurvivorTerminalFaceMetric first i hle t).restrictOpen
+        (H.backwardSurvivorFootprintInterior first i hle K))
+    {D : RealTimeInterval}
+    (S : SolutionOn (I := ThreeModel)
+      (M := H.backwardSurvivorFootprintInterior first i hle K) D)
+    (hS : IsSolutionOn S) {a b q : ℝ}
+    (hmetric : ∀ r ∈ Icc a b, S.base.metric r = G r)
+    (hstrip : Icc a b ⊆ D.carrier)
+    (x : H.backwardSurvivorFootprintInterior first i hle K)
+    (hneck : ∀ r ∈ Ioo a b, q < S.scalar r x → ∃ eps : ℝ, Nonempty (Perelman.CanonicalNeighborhood.StrongNeck S eps x r))
+    (hregular : ∀ r ∈ Ioo a b, q < S.scalar r x → ∀ s ∈ Ioo (-1 : ℝ) 0,
+      parabolicTime r (S.scalar r x) s ∈ D.regular)
+    (j k : Fin H.eventCount) (hjf : first ≤ j.castSucc) (hji : j.castSucc ≤ i.castSucc)
+    (hkf : first ≤ k.castSucc) (hki : k.castSucc ≤ i.castSucc)
+    {t : ℝ} (ht : t ∈ Icc a b)
+    (htj : t ∈ Ico (H.time j.castSucc) (H.time j.succ))
+    (hbk : b ∈ Ico (H.time k.castSucc) (H.time k.succ)) :
+    (H.event j).incoming.flow.scalar t
+      (H.backwardSurvivorMap first i.castSucc hle j.castSucc hjf hji x.val.val) ≤
+      max q ((H.event k).incoming.flow.scalar b
+        (H.backwardSurvivorMap first i.castSucc hle k.castSucc hkf hki x.val.val)) := by
+  have hh := Perelman.CanonicalNeighborhood.scalar_le_max_terminal_of_strongNeck_above hS x hstrip hneck hregular ht
+  change metricScalarAt (S.base.metric t) x ≤ max q (metricScalarAt (S.base.metric b) x) at hh
+  rw [hmetric t ht, hmetric b ⟨ht.1.trans ht.2,le_rfl⟩,
+    H.metricScalarAt_backwardSurvivorFootprint first i hle K G hslabs hlast j hjf hji htj x,
+    H.metricScalarAt_backwardSurvivorFootprint first i hle K G hslabs hlast k hkf hki hbk x] at hh
+  exact hh
+
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+
+end
+end
+
+section
+
+noncomputable section
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+
+open Set Bundle Manifold
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+open scoped Manifold ContDiff Topology NNReal
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+
+universe u
+variable {H : ObservedHistory.{u}} {first : Fin (H.eventCount + 1)}
+  {i : Fin H.eventCount} {hle : first ≤ i.castSucc}
+
+theorem NormalizedNeck.exists_historical_pullback_solution
+    {δ : ℝ} {k : ℕ} (N : NormalizedNeck (H.event i).terminal.metric δ k)
+    (K : Set (H.event i).incoming.terminalRegularOpen)
+    (htrace : ∀ x ∈ K, Nonempty (BackwardPointTrace H first i.castSucc hle x.val))
+    (hinside : range N.chart ⊆ interior K)
+    {θ : ℝ} (hθ : 0 ≤ θ) (hstart : H.time first ≤ H.time i.succ - θ / N.scale) :
+    ∃ (Φ : neckBuffer δ → H.backwardSurvivorFootprintInterior first i hle K)
+      (hΦ : IsLocalDiffeomorph NeckCylinderModel ThreeModel ∞ Φ)
+      (G : ℝ → SmoothRiemannianMetric ThreeModel (H.backwardSurvivorFootprintInterior first i hle K))
+      (S : SolutionOn (I := NeckCylinderModel) (M := neckBuffer δ)
+        (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ))),
+      H.backwardSurvivorFootprintMap first i hle K ∘ Φ = N.chart ∧
+      IsSolutionOn S ∧ S.base.metric 0 = N.normalizedMetric ∧
+      (∀ t, S.base.metric t = localPullMetric
+        (scaleMetric N.scale N.scale_pos (G (H.time i.succ + t / N.scale))) Φ hΦ) ∧
+      (∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ i.castSucc),
+        ∀ t ∈ Icc (H.time j.castSucc) (H.time j.succ),
+          G t = ((H.backwardSurvivorSlabMetric first i.castSucc hle j hf hl t).restrictOpen
+            (H.backwardSurvivorTerminalFace first i hle)).restrictOpen
+              (H.backwardSurvivorFootprintInterior first i hle K)) ∧
+      ∀ t ∈ Icc (H.time i.castSucc) (H.time i.succ),
+        G t = (H.backwardSurvivorTerminalFaceMetric first i hle t).restrictOpen
+          (H.backwardSurvivorFootprintInterior first i hle K) := by
+  let Φ := H.backwardSurvivorFootprintLift first i hle K htrace N.chart hinside
+  have hsm := H.backwardSurvivorFootprintLift_isSmoothEmbedding first i hle K htrace N.chart hinside N.chart_smooth
+  have hΦ := fun x =>
+    DifferentialGeometry.Geometry.isLocalDiffeomorphAt_of_isImmersionAt_of_finrank_eq
+      (by simp [ThreeSpace, Module.finrank_prod]) (hsm.isImmersion.isImmersionAt x)
+  obtain ⟨G, hslabs, hlast, hterminal, _, hsol⟩ :=
+    H.exists_backwardSurvivorFootprint_isSolutionOn first i hle K
+  let D := RealTimeInterval.closed (H.time first) (H.time i.succ)
+    (H.time_strictMono.monotone (hle.trans i.castSucc_lt_succ.le))
+  let T : SolutionOn (I := ThreeModel)
+      (M := H.backwardSurvivorFootprintInterior first i hle K) D := { base.metric := G }
+  let U := T.parabolicClosedWindow (H.time i.succ) N.scale θ N.scale_pos hθ
+  have hU := isSolutionOn_parabolicClosedWindow T hsol N.scale_pos hθ
+    (fun t ht => ⟨hstart.trans ht.1, ht.2⟩)
+    (fun t ht => ⟨hstart.trans_lt ht.1, ht.2⟩)
+  let S := U.localPullback Φ hΦ
+  refine ⟨Φ, hΦ, G, S, rfl, hU.localPullback Φ hΦ, ?_, fun _ => rfl, hslabs, hlast⟩
+  change localPullMetric (scaleMetric N.scale N.scale_pos
+    (G (H.time i.succ + 0 / N.scale))) Φ hΦ = N.normalizedMetric
+  rw [zero_div, add_zero, hterminal]
+  exact N.pullback_normalizedMetric _ _ Φ hΦ rfl
+
+theorem NormalizedNeck.exists_historical_pullback_solution_with_scalar_bounds
+    {δ : ℝ} {k : ℕ} (N : NormalizedNeck (H.event i).terminal.metric δ k)
+    (K : Set (H.event i).incoming.terminalRegularOpen)
+    (htrace : ∀ x ∈ K, Nonempty (BackwardPointTrace H first i.castSucc hle x.val))
+    (hinside : range N.chart ⊆ interior K)
+    {θ : ℝ} (hθ : 0 ≤ θ) (hstart : H.time first ≤ H.time i.succ - θ / N.scale)
+    {q : ℝ} {C : ℝ≥0}
+    (hbound : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.castSucc ≤ i.castSucc →
+      ∀ x : (H.stage j.castSucc).Carrier, ∀ t ∈ Ioo (H.time j.castSucc) (H.time j.succ),
+      q < (H.event j).incoming.flow.scalar t x →
+      |derivWithin (fun v => (H.event j).incoming.flow.scalar v x) (Iic t) t| ≤
+        C * (H.event j).incoming.flow.scalar t x ^ 2)
+    {Phi : ℝ → ℝ} (hPhi : Continuous Phi)
+    (hpinch : ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.castSucc ≤ i.castSucc →
+      Perelman.PhiAlmostNonnegative (H.event j).incoming.flow
+        (Ico (H.time j.castSucc) (H.time j.succ)) Phi) :
+    ∃ (Φ : neckBuffer δ → H.backwardSurvivorFootprintInterior first i hle K)
+      (hΦ : IsLocalDiffeomorph NeckCylinderModel ThreeModel ∞ Φ)
+      (G : ℝ → SmoothRiemannianMetric ThreeModel (H.backwardSurvivorFootprintInterior first i hle K))
+      (S : SolutionOn (I := NeckCylinderModel) (M := neckBuffer δ)
+        (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ))),
+      H.backwardSurvivorFootprintMap first i hle K ∘ Φ = N.chart ∧
+      IsSolutionOn S ∧ S.base.metric 0 = N.normalizedMetric ∧
+      (∀ t, S.base.metric t = localPullMetric
+        (scaleMetric N.scale N.scale_pos (G (H.time i.succ + t / N.scale))) Φ hΦ) ∧
+      (∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ i.castSucc),
+        ∀ t ∈ Icc (H.time j.castSucc) (H.time j.succ),
+          G t = ((H.backwardSurvivorSlabMetric first i.castSucc hle j hf hl t).restrictOpen
+            (H.backwardSurvivorTerminalFace first i hle)).restrictOpen
+              (H.backwardSurvivorFootprintInterior first i hle K)) ∧
+      (∀ t ∈ Icc (H.time i.castSucc) (H.time i.succ),
+        G t = (H.backwardSurvivorTerminalFaceMetric first i hle t).restrictOpen
+          (H.backwardSurvivorFootprintInterior first i hle K)) ∧
+      (∀ s ∈ Ioo (-θ) 0, ∀ x : neckBuffer δ, q / N.scale < S.scalar s x →
+        |derivWithin (fun v => S.scalar v x) (Iic s) s| ≤ C * S.scalar s x ^ 2) ∧
+      Perelman.PhiAlmostNonnegative S (Icc (-θ) 0)
+        (DifferentialGeometry.Analysis.rescalePinchingFunction N.scale Phi) := by
+  obtain ⟨F,hF,G,S,hmap,hS,hzero,hmetric,hslabs,hlast⟩ :=
+    N.exists_historical_pullback_solution K htrace hinside hθ hstart
+  refine ⟨F,hF,G,S,hmap,hS,hzero,hmetric,hslabs,hlast,?_,?_⟩
+  · intro s hs x hhigh
+    exact H.abs_derivWithin_scalar_parabolic_backwardSurvivorFootprint_le first i hle
+      K G hslabs hlast F hF S N.scale_pos (fun t _ => hmetric t) hS
+      Ioo_subset_Icc_self hstart hbound hs x hhigh
+  · exact H.phiAlmostNonnegative_parabolic_backwardSurvivorFootprint_localPullback
+      first i hle K G hslabs hlast hPhi hpinch N.scale_pos hstart
+      F hF S (fun t _ => hmetric t)
+
+end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end
+
+end
 
 set_option autoImplicit false
 noncomputable section
