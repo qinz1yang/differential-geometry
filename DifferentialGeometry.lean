@@ -12269,7 +12269,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ConeEndContr
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ConeEndExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ConeFlowExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ConeFlowProduction
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ConeFlowReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ConstantsTable
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ControlledBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoreSurvival
@@ -13276,7 +13275,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NearlyCuspid
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckCurvatureDerivativeBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckCurvaturePinching
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckRayFromLocalCurvatureBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckRayFromMinimizingSegment
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckRayFromSegmentSlices
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckRayLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckRayLimitWithModelBounds
