@@ -8,6 +8,7 @@ public import DifferentialGeometry.Analysis.Matrix.InverseNorm
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.MetricFlatBasis
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Components
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
+public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.Control.Defs
 
 @[expose] public section
 
@@ -101,19 +102,6 @@ theorem tensorComp_mdiffOn {r : ℕ}
     (v := fun (i : Fin r) (b : M) => e₀.localFrame basisE (k i) b) hv
   exact h.contMDiffWithinAt
 
-def akCompField
-    (e₀ : Trivialization E (TotalSpace.proj : TotalSpace E (TangentSpace I : M → Type _) → M))
-    [MemTrivializationAtlas e₀]
-    (gK gRef : SmoothRiemannianMetric I M) (basisE : Module.Basis Idx Real E) :
-    M → (Fin (2 + 1) → Idx) → Real :=
-  fun y m =>
-    christoffelSymbolInFrame (leviCivitaConnection (I := I) gK)
-      (fun a y' => e₀.localFrame basisE a y')
-      (e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE) y (m 0) (m 1) (m 2) -
-    christoffelSymbolInFrame (leviCivitaConnection (I := I) gRef)
-      (fun a y' => e₀.localFrame basisE a y')
-      (e₀.isLocalFrameOn_localFrame_baseSet I 1 basisE) y (m 0) (m 1) (m 2)
-
 omit [I.Boundaryless] [IsManifold I 2 M] [Fintype Idx] [DecidableEq Idx] in
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem akCompField_mdiffOn [Finite Idx]
@@ -150,13 +138,6 @@ theorem gCompField_mdiffOn
     (T := fun b : M => metricTensorField (I := I) g b) hT
     (v := fun (i : Fin 2) (b : M) => e₀.localFrame basisE (k i) b) hv
   exact h.contMDiffWithinAt
-
-def gramE
-    (e₀ : Trivialization E (TotalSpace.proj : TotalSpace E (TangentSpace I : M → Type _) → M))
-    [MemTrivializationAtlas e₀]
-    (g : SmoothRiemannianMetric I M) (basisE : Module.Basis Idx Real E) (y : M) :
-    Matrix Idx Idx Real :=
-  Matrix.of fun i j => g.inner y (e₀.localFrame basisE i y) (e₀.localFrame basisE j y)
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E]
     [SigmaCompactSpace M] [T2Space M] [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I]
@@ -220,13 +201,6 @@ theorem gramE_posDef [Finite Idx]
     rw [Fintype.linearIndependent_iff] at hli
     exact hc (funext (hli c hw0))
   exact g.pos y _ hwnz
-
-def ginvCompField
-    (e₀ : Trivialization E (TotalSpace.proj : TotalSpace E (TangentSpace I : M → Type _) → M))
-    [MemTrivializationAtlas e₀]
-    (g : SmoothRiemannianMetric I M) (basisE : Module.Basis Idx Real E) :
-    M → (Fin (1 + 1) → Idx) → Real :=
-  fun y m => (gramE (I := I) e₀ g basisE y)⁻¹ (m 0) (m 1)
 
 omit [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem ginv_hinv

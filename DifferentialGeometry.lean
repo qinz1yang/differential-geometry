@@ -18451,6 +18451,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.Conne
 public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.ConnectionEvaluation
 public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.ConnectionLimits
 public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.Control
+public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.Control.Defs
 public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.GoodFrame
 public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.InverseGram
 public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.JetBounds
