@@ -12036,7 +12036,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.Distanc
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.DistanceContracts
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.DistanceRateBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.EarlierSeed
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.HdistCond
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.HdistCondAnySeed
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.HgeomAnySeed
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.LateRecordsSupply
