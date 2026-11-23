@@ -92,7 +92,7 @@ include hR hβ2 hβ2s hL2 hLp hL0 hL1 in
 def torCircleFamily (hβ3 : β 3 ≤ 3 / 20) :
     CircleFamily 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.Tor Λ) (fun _ => R) (fun _ => hR) β where
   centres := DifferentialGeometry.FlatTorus.torCentres Λ R N
-  finite_centres := DifferentialGeometry.FlatTorus.torCentres_finite Λ N R
+  finite_centres := ((Set.finite_Ico (0 : ℤ) N).prod (Set.finite_Ico (0 : ℤ) N)).image (fun m : ℤ × ℤ => DifferentialGeometry.FlatTorus.torPi Λ (DifferentialGeometry.FlatTorus.torNode R m.1 m.2))
   centres_subset := by
     rw [torStratum_two_eq_univ Λ hR hβ2 (hβ2s.trans (by norm_num)) hβ3 hL2 hLp]
     exact subset_univ _
@@ -144,7 +144,9 @@ def torCircleFamily (hβ3 : β 3 ≤ 3 / 20) :
       rw [mem_ball] at h
       exact h
     have h1 := Set.ncard_le_ncard hsub
-      ((DifferentialGeometry.FlatTorus.torCentres_finite Λ N R).subset Set.inter_subset_left)
+      ((((Set.finite_Ico (0 : ℤ) N).prod (Set.finite_Ico (0 : ℤ) N)).image
+        (fun m : ℤ × ℤ => DifferentialGeometry.FlatTorus.torPi Λ (DifferentialGeometry.FlatTorus.torNode R m.1 m.2))).subset
+        Set.inter_subset_left)
     have h2 := h1.trans (DifferentialGeometry.FlatTorus.torCentres_ncard_le Λ N hL0 hL1 hR x)
     exact_mod_cast h2
 

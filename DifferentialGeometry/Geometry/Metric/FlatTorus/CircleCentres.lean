@@ -87,9 +87,6 @@ theorem torCentres_eq_image (Λ : DifferentialGeometry.FlatTorus.LatticePeriods)
   rw [Set.image_image]
   rfl
 
-theorem torCentres_finite (R : ℝ) : (torCentres Λ R N).Finite :=
-  ((Set.finite_Ico _ _).prod (Set.finite_Ico _ _)).image _
-
 end Net
 
 section Count
