@@ -8814,7 +8814,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthAngul
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthCovariantPairing
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthDensityLimit
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthGramDensity
-public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthIntervalFlow
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthMetricFrame
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthPhaseContinuation
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthPhaseInitial
