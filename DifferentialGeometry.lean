@@ -1143,9 +1143,6 @@ public import DifferentialGeometry.Analysis.Convex.Connected
 public import DifferentialGeometry.Analysis.Convex.Convolution
 public import DifferentialGeometry.Analysis.Convex.CoordinateBox
 public import DifferentialGeometry.Analysis.Convex.Differentiability
-public import DifferentialGeometry.Analysis.Convex.DirectionalLocalIntegrability
-public import DifferentialGeometry.Analysis.Convex.DirectionalSecondDerivative
-public import DifferentialGeometry.Analysis.Convex.DirectionalSecondDerivativeProduct
 public import DifferentialGeometry.Analysis.Convex.DistanceSupport
 public import DifferentialGeometry.Analysis.Convex.Distribution
 public import DifferentialGeometry.Analysis.Convex.FiniteGeneralPosition
@@ -1179,9 +1176,7 @@ public import DifferentialGeometry.Analysis.Convex.SegmentSigns
 public import DifferentialGeometry.Analysis.Convex.SemiconcaveDerivativeLimit
 public import DifferentialGeometry.Analysis.Convex.SimplexCut
 public import DifferentialGeometry.Analysis.Convex.SmoothMaxAffine
-public import DifferentialGeometry.Analysis.Convex.SpacetimeDirectionalDistribution
 public import DifferentialGeometry.Analysis.Convex.SpacetimeUpperContact
-public import DifferentialGeometry.Analysis.Convex.SpacetimeWeightedDistribution
 public import DifferentialGeometry.Analysis.Convex.SpectralRegion
 public import DifferentialGeometry.Analysis.Convex.SupConvolution
 public import DifferentialGeometry.Analysis.Convex.SuperadditiveGradient
