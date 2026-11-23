@@ -1,6 +1,5 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LinearSeams
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCarrier
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup

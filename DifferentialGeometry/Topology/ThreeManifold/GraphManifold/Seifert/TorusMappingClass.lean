@@ -3,9 +3,6 @@ module
 public import DifferentialGeometry.Topology.Circle.RegularValue
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Adapters
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BundleOverAnnulus
-public import DifferentialGeometry.Analysis.Calculus.Periodic.Affine
-public import DifferentialGeometry.Analysis.Calculus.Derivative.Product
-public import DifferentialGeometry.Analysis.Calculus.Inverse.ParameterizedInverse
 public import DifferentialGeometry.Analysis.Convex.Combination
 public import DifferentialGeometry.Topology.Connected.RealLine
 

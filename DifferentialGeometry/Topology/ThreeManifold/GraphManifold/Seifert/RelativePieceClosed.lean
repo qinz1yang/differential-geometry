@@ -1,7 +1,6 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativePiece
-public import DifferentialGeometry.Topology.ThreeManifold.PresentationSplice
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup

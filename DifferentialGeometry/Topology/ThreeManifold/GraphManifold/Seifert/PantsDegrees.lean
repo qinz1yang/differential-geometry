@@ -1,11 +1,8 @@
 module
 
-public import DifferentialGeometry.Topology.FundamentalGroup.Basic
-public import DifferentialGeometry.Topology.FundamentalGroup.TorusDiffeomorphMatrix
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClassicalInputs
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledGoodness
 public import DifferentialGeometry.Analysis.Complex.Circle
-public import DifferentialGeometry.Topology.FundamentalGroup.MarkedMapComposition
 
 @[expose] public section
 

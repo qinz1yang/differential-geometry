@@ -1,14 +1,6 @@
 module
 
-public import Mathlib.Geometry.Manifold.SmoothEmbedding
-public import Mathlib.Geometry.Manifold.IntegralCurve.Basic
-public import Mathlib.Analysis.LocallyConvex.SeparatingDual
-public import Mathlib.Analysis.Calculus.ContDiff.Bounds
-public import Mathlib.Geometry.Euclidean.Inversion.Calculus
-public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
-public import Mathlib.Order.Interval.Set.IsoIoo
 public import DifferentialGeometry.Topology.Manifold.BoundaryExtrema
-public import DifferentialGeometry.Topology.Manifold.ConnectedInterior
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation
 public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.RegularSublevel
 public import DifferentialGeometry.Topology.Morse.RegularLevel.SuperlevelAtlas

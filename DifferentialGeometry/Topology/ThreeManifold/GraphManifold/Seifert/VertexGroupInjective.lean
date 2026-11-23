@@ -1,8 +1,5 @@
 module
 
-public import DifferentialGeometry.Topology.Connected.ComponentIn
-public import DifferentialGeometry.Topology.FundamentalGroup.Retraction
-public import DifferentialGeometry.Topology.FundamentalGroup.BasedMapComposition
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MultiSeamInjective
 
 @[expose] public section

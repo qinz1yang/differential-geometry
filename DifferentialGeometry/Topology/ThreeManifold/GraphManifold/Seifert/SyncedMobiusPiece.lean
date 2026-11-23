@@ -1,6 +1,5 @@
 module
 
-public import DifferentialGeometry.Topology.Manifold.OneManifold.HalfChart
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringMobiusCore
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SyncedMobiusPieceMap
 import all Mathlib.Algebra.CharZero.Defs

@@ -1,16 +1,11 @@
 module
 
-public import Mathlib.Topology.Instances.Shrink
-public import DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.Signature
 public import DifferentialGeometry.Topology.Morse.BoundaryExcellent
 public import DifferentialGeometry.Topology.Morse.Existence
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BaseMorse
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabUniqueness
 public import DifferentialGeometry.Topology.Manifold.Small
 public import DifferentialGeometry.Analysis.Calculus.FiniteLevels
-public import DifferentialGeometry.Topology.Morse.ExtremumChart
-public import DifferentialGeometry.Topology.Morse.InteriorRestriction
-public import DifferentialGeometry.Topology.Morse.RegularLevel.VectorField
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic
