@@ -8635,7 +8635,6 @@ public import DifferentialGeometry.Geometry.Comparison.Toponogov.HingeComparison
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.HyperbolicComparisonAngle
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.LimitingRadialAngle
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.LimitingRadialAngleKernel
-public import DifferentialGeometry.Geometry.Comparison.Toponogov.LongRankTwoAnchors
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureCoshSupport
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureDistanceSupport
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureHinge
@@ -8673,7 +8672,6 @@ public import DifferentialGeometry.Geometry.Comparison.Toponogov.SquaredDistance
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.SquaredDistanceDefectConvexity
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.SquaredDistanceSupport
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.SquaredDistanceSupportPackage
-public import DifferentialGeometry.Geometry.Comparison.Toponogov.SuppliedProductAnchorGeometry
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.UniformHyperbolicCosine
 public import DifferentialGeometry.Geometry.Comparison.TriangleExcessAngle
 public import DifferentialGeometry.Geometry.Comparison.TwoConeSplitting
