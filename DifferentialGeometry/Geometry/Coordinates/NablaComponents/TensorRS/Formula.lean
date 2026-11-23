@@ -72,7 +72,22 @@ theorem nablaRS_coordFrame_slots {r s : ℕ}
     (upper := upper)
     (lower := lower)
   unfold TensorLieDeriv.mcovariantDerivTensorRSWithin
-  rw [TensorLieDeriv.tensorRSModelAt_trivializationAt_symm]
+  have hsymm : (letI := DifferentialGeometry.Tensor0SBundle.tensorRSBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r s
+      ∀ T : TensorRSModel r s 𝕜 E,
+      TensorLieDeriv.tensorRSModelAt (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+        r s x₀ x₀
+        ((trivializationAt (TensorRSModel r s 𝕜 E)
+          (fun x => TensorRSSpace r s I x) x₀).symm x₀ T) = T) := by
+    let inst := DifferentialGeometry.Tensor0SBundle.tensorRSBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r s
+    intro T
+    unfold TensorLieDeriv.tensorRSModelAt
+    exact congrArg Prod.snd
+      ((trivializationAt (TensorRSModel r s 𝕜 E)
+        (fun x => TensorRSSpace r s I x) x₀).apply_mk_symm
+          (mem_baseSet_trivializationAt (TensorRSModel r s 𝕜 E)
+            (fun x => TensorRSSpace r s I x) x₀)
+          T)
+  rw [hsymm]
   refine hmodel.trans ?_
   simp_rw [connCoeff_eq_christoffelAlong_coord (I := I) cov (fun x => X x) x₀]
   change

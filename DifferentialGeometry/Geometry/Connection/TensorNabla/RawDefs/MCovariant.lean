@@ -49,7 +49,22 @@ theorem modelAt_mcovariantDeriv {r s : ℕ}
         ((extChartAt I x₀).symm ⁻¹' u ∩ Set.range I)
         (extChartAt I x₀ x₀) := by
   unfold mcovariantDerivTensorRSWithin
-  rw [tensorRSModelAt_trivializationAt_symm]
+  have hsymm : (letI := tensorRSBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r s
+      ∀ T : TensorRSModel r s 𝕜 E,
+      tensorRSModelAt (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+        r s x₀ x₀
+        ((trivializationAt (TensorRSModel r s 𝕜 E)
+          (fun x => TensorRSSpace r s I x) x₀).symm x₀ T) = T) := by
+    let inst := tensorRSBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r s
+    intro T
+    unfold tensorRSModelAt
+    exact congrArg Prod.snd
+      ((trivializationAt (TensorRSModel r s 𝕜 E)
+        (fun x => TensorRSSpace r s I x) x₀).apply_mk_symm
+          (mem_baseSet_trivializationAt (TensorRSModel r s 𝕜 E)
+            (fun x => TensorRSSpace r s I x) x₀)
+          T)
+  rw [hsymm]
   rfl
 
 omit [IsManifold I n M] [IsManifold I (n + 1) M] in

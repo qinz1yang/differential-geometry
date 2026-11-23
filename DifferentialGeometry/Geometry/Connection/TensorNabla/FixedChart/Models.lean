@@ -75,23 +75,6 @@ noncomputable def tensorRSModelAt (r s : ℕ) (x₀ x : M)
   exact ((trivializationAt (TensorRSModel r s 𝕜 E)
     (fun x => TensorRSSpace r s I x) x₀) ⟨x, T⟩).2
 
-omit [CompleteSpace 𝕜] in
-theorem tensorRSModelAt_trivializationAt_symm (r s : ℕ) (x₀ : M)
-    (T : TensorRSModel r s 𝕜 E) :
-    letI := tensorRSBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r s
-    tensorRSModelAt (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
-        r s x₀ x₀
-        ((trivializationAt (TensorRSModel r s 𝕜 E)
-          (fun x => TensorRSSpace r s I x) x₀).symm x₀ T) = T := by
-  let := tensorRSBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r s
-  unfold tensorRSModelAt
-  exact congrArg Prod.snd
-    ((trivializationAt (TensorRSModel r s 𝕜 E)
-      (fun x => TensorRSSpace r s I x) x₀).apply_mk_symm
-        (mem_baseSet_trivializationAt (TensorRSModel r s 𝕜 E)
-          (fun x => TensorRSSpace r s I x) x₀)
-        T)
-
 noncomputable def tensorRSModelInChart (r s : ℕ) (x₀ : M)
     (T : (x : M) →
       TensorRSSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r s x)
