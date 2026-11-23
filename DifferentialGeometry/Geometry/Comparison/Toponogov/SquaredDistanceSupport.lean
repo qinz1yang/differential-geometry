@@ -5,12 +5,13 @@ Authors: Bennett Chow, OpenAI
 -/
 module
 
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import Mathlib.Analysis.Calculus.Deriv.Pow
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 public import Mathlib.MeasureTheory.SpecificCodomains.Pi
-public import DifferentialGeometry.Geometry.Comparison.Toponogov.ConvexityBridge
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.Convexity
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.RiemannianComparisonAngle
-public import DifferentialGeometry.Geometry.Comparison.Toponogov.SupportAlgebra
 public import DifferentialGeometry.Geometry.Comparison.Variation.RadialEndpoint
 public import DifferentialGeometry.Geometry.Curvature.Nonnegative
 public import DifferentialGeometry.Geometry.Metric.CurveEnergy
@@ -18,6 +19,135 @@ public import DifferentialGeometry.Geometry.Metric.CurveEnergy
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
 @[expose] public section
+
+section
+
+open Set Topology
+
+noncomputable section
+
+namespace DifferentialGeometry.Toponogov
+
+structure C2LowerSupportAt (f : ℝ → ℝ) (I : Set ℝ) (x : ℝ) where
+  left : ℝ
+  right : ℝ
+  center_mem : x ∈ Ioo left right
+  interval_subset : Ioo left right ⊆ I
+  support : ℝ → ℝ
+  contDiffOn_support : ContDiffOn ℝ 2 support (Ioo left right)
+  support_le : ∀ y ∈ Ioo left right, support y ≤ f y
+  support_eq : support x = f x
+  secondDeriv_nonneg : 0 ≤ deriv (deriv support) x
+
+def C2LowerSupportAt.toLowerSupportAt {f : ℝ → ℝ} {I : Set ℝ} {x : ℝ}
+    (S : C2LowerSupportAt f I x) : LowerSupportAt f I x where
+  support := S.support
+  supportDeriv := deriv S.support
+  supportSecondDeriv := deriv (deriv S.support) x
+  domain := Ioo S.left S.right
+  domain_mem_nhds := Ioo_mem_nhds S.center_mem.1 S.center_mem.2
+  domain_subset := S.interval_subset
+  support_le := S.support_le
+  support_eq := S.support_eq
+  hasDerivAt_support := by
+    intro y hy
+    exact ((S.contDiffOn_support.differentiableOn (by norm_num)) y hy).differentiableAt
+      (isOpen_Ioo.mem_nhds hy) |>.hasDerivAt
+  hasDerivAt_supportDeriv := by
+    have hderiv : ContDiffOn ℝ 1 (deriv S.support) (Ioo S.left S.right) :=
+      S.contDiffOn_support.deriv_of_isOpen isOpen_Ioo (by norm_num)
+    exact ((hderiv.differentiableOn (by norm_num)) x S.center_mem).differentiableAt
+      (isOpen_Ioo.mem_nhds S.center_mem) |>.hasDerivAt
+  supportSecondDeriv_nonneg := S.secondDeriv_nonneg
+
+theorem convexOn_of_c2LowerSupport {I : Set ℝ} {f : ℝ → ℝ}
+    (hI : Convex ℝ I) (hf : ContinuousOn f I)
+    (hsupport : ∀ x ∈ interior I, C2LowerSupportAt f I x) :
+    ConvexOn ℝ I f := by
+  exact convexOn_of_lowerSupport hI hf fun x hx ↦ (hsupport x hx).toLowerSupportAt
+
+end DifferentialGeometry.Toponogov
+
+end
+
+section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Filter Topology
+
+namespace DifferentialGeometry.Toponogov
+
+def lowerSupportAtSqSubSqOfEnergy
+    {distance energy energyDeriv : ℝ → ℝ} {J U : Set ℝ}
+    {r₀ L energySecond : ℝ}
+    (hU : U ∈ 𝓝 r₀) (hUJ : U ⊆ J)
+    (hmajor : ∀ r ∈ U, distance r ^ 2 ≤ L * energy r)
+    (hcontact : distance r₀ ^ 2 = L * energy r₀)
+    (henergy : ∀ r ∈ U, HasDerivAt energy (energyDeriv r) r)
+    (henergy' : HasDerivAt energyDeriv energySecond r₀)
+    (hsecond : L * energySecond ≤ 2) :
+    LowerSupportAt (fun r ↦ r ^ 2 - distance r ^ 2) J r₀ := by
+  refine
+    { support := fun r ↦ r ^ 2 - L * energy r
+      supportDeriv := fun r ↦ 2 * r - L * energyDeriv r
+      supportSecondDeriv := 2 - L * energySecond
+      domain := U
+      domain_mem_nhds := hU
+      domain_subset := hUJ
+      support_le := ?_
+      support_eq := ?_
+      hasDerivAt_support := ?_
+      hasDerivAt_supportDeriv := ?_
+      supportSecondDeriv_nonneg := ?_ }
+  · intro r hr
+    nlinarith [hmajor r hr]
+  · nlinarith [hcontact]
+  · intro r hr
+    convert! (hasDerivAt_pow 2 r).sub ((henergy r hr).const_mul L) using 1
+    all_goals ring
+  · convert! ((hasDerivAt_id r₀).const_mul 2).sub
+      (henergy'.const_mul L) using 1
+    all_goals ring
+  · linarith
+
+def lowerSupportAtSqSubSqOfZero
+    {distance : ℝ → ℝ} {J U : Set ℝ} {r₀ : ℝ}
+    (hU : U ∈ 𝓝 r₀) (hUJ : U ⊆ J)
+    (hdistance_nonneg : ∀ r ∈ U, 0 ≤ distance r)
+    (hdistance_le : ∀ r ∈ U, distance r ≤ |r - r₀|)
+    (hdistance_zero : distance r₀ = 0) :
+    LowerSupportAt (fun r ↦ r ^ 2 - distance r ^ 2) J r₀ := by
+  refine
+    { support := fun r ↦ 2 * r₀ * r - r₀ ^ 2
+      supportDeriv := fun _ ↦ 2 * r₀
+      supportSecondDeriv := 0
+      domain := U
+      domain_mem_nhds := hU
+      domain_subset := hUJ
+      support_le := ?_
+      support_eq := ?_
+      hasDerivAt_support := ?_
+      hasDerivAt_supportDeriv := ?_
+      supportSecondDeriv_nonneg := le_rfl }
+  · intro r hr
+    have hsquare : distance r ^ 2 ≤ |r - r₀| ^ 2 :=
+      (sq_le_sq₀ (hdistance_nonneg r hr) (abs_nonneg _)).2
+        (hdistance_le r hr)
+    rw [sq_abs] at hsquare
+    nlinarith
+  · rw [hdistance_zero]
+    ring
+  · intro r _hr
+    convert! ((hasDerivAt_id r).const_mul (2 * r₀)).sub_const (r₀ ^ 2) using 1
+    all_goals ring
+  · exact hasDerivAt_const r₀ (2 * r₀)
+
+end DifferentialGeometry.Toponogov
+
+end
 
 set_option autoImplicit false
 

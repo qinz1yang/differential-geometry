@@ -8628,7 +8628,6 @@ public import DifferentialGeometry.Geometry.Comparison.Toponogov.Completion
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.CompletionRadialNets
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.ConnectorSmooth
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.Convexity
-public import DifferentialGeometry.Geometry.Comparison.Toponogov.ConvexityBridge
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.EscapingOppositeArms
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.EscapingRadialArms
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.FarTriangleAngles
@@ -8676,7 +8675,6 @@ public import DifferentialGeometry.Geometry.Comparison.Toponogov.SquaredDistance
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.SquaredDistanceSupport
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.SquaredDistanceSupportPackage
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.SuppliedProductAnchorGeometry
-public import DifferentialGeometry.Geometry.Comparison.Toponogov.SupportAlgebra
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.UniformHyperbolicCosine
 public import DifferentialGeometry.Geometry.Comparison.TriangleExcessAngle
 public import DifferentialGeometry.Geometry.Comparison.TwoConeSplitting
