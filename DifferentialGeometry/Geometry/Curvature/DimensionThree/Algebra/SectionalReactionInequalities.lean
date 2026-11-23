@@ -43,16 +43,16 @@ private lemma matrix_product_entry_sub_abs_le
     (p q r s : Fin 3) :
     |A p q * A r s - B p q * B r s| ≤ 2 * R * ‖matrixToEuclidean (A - B)‖ := by
   have h1 : |A p q - B p q| ≤ ‖matrixToEuclidean (A - B)‖ := by
-    have h := euclid_entry_le_norm (matrixToEuclidean (A - B)) (p, q)
+    have h := PiLp.norm_apply_le (matrixToEuclidean (A - B)) (p, q)
     simpa [matrixToEuclidean_sub] using h
   have h2 : |A r s| ≤ R := by
-    have h := euclid_entry_le_norm (matrixToEuclidean A) (r, s)
+    have h := PiLp.norm_apply_le (matrixToEuclidean A) (r, s)
     simpa using le_trans h hA
   have h3 : |B p q| ≤ R := by
-    have h := euclid_entry_le_norm (matrixToEuclidean B) (p, q)
+    have h := PiLp.norm_apply_le (matrixToEuclidean B) (p, q)
     simpa using le_trans h hB
   have h4 : |A r s - B r s| ≤ ‖matrixToEuclidean (A - B)‖ := by
-    have h := euclid_entry_le_norm (matrixToEuclidean (A - B)) (r, s)
+    have h := PiLp.norm_apply_le (matrixToEuclidean (A - B)) (r, s)
     simpa [matrixToEuclidean_sub] using h
   calc
     |A p q * A r s - B p q * B r s| ≤

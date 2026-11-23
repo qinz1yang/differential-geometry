@@ -230,11 +230,6 @@ theorem inner_matrixToEuclidean_symm
           intro ij _
           ring
 
-theorem euclid_entry_le_norm
-    (A : EuclideanSpace ℝ (m × n)) (ij : m × n) :
-    |A ij| ≤ ‖A‖ := by
-  simpa [abs_of_nonneg] using PiLp.norm_apply_le A ij
-
 end Finite
 
 variable [Fintype ι]
