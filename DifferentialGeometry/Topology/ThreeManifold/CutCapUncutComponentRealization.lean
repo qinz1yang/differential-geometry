@@ -137,9 +137,6 @@ theorem boundarySphere_notMem_componentSet (C : ConnectedComponents M.Carrier)
 def coreComponentSet (C : ConnectedComponents M.Carrier) : Set E.tubes.core :=
   {x | (x : M.Carrier) ∈ ClosedOrientedManifold.componentSet M C}
 
-theorem mem_coreComponentSet_iff (C : ConnectedComponents M.Carrier) (x : E.tubes.core) :
-    x ∈ E.coreComponentSet C ↔ (x : M.Carrier) ∈ ClosedOrientedManifold.componentSet M C :=
-  Iff.rfl
 
 theorem isInteriorPoint_of_mem_coreComponentSet (C : ConnectedComponents M.Carrier)
     (hC : E.cutIndices C = ∅) {x : E.tubes.core} (hx : x ∈ E.coreComponentSet C) :

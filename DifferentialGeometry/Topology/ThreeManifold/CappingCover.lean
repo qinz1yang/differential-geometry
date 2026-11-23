@@ -55,12 +55,7 @@ variable {M N : Type*} [TopologicalSpace M] [TopologicalSpace N] {T : TubeSystem
 
 def capInterior (b : T.Boundary) : Set N := Set.range (K.cap b) \ Set.range K.coreInclusion
 
-theorem mem_capInterior_iff {b : T.Boundary} {x : N} :
-    x ∈ K.capInterior b ↔ x ∈ Set.range (K.cap b) ∧ x ∉ Set.range K.coreInclusion :=
-  Iff.rfl
 
-theorem capInterior_subset_range (b : T.Boundary) : K.capInterior b ⊆ Set.range (K.cap b) :=
-  Set.sdiff_subset
 
 theorem capInterior_disjoint_coreInclusion (b : T.Boundary) :
     Disjoint (K.capInterior b) (Set.range K.coreInclusion) := by
@@ -92,9 +87,6 @@ theorem range_coreInclusion_union_iUnion_capInterior :
     · exact Or.inl hcore
     · exact Or.inr (Set.mem_iUnion.mpr ⟨b, hb, hcore⟩)
 
-theorem capInterior_subset_compl_coreInclusion (b : T.Boundary) :
-    K.capInterior b ⊆ (Set.range K.coreInclusion)ᶜ :=
-  fun _ hx hxc => hx.2 hxc
 
 theorem exists_path_cap_to_coreInclusion (b : T.Boundary) (y : Topology.Manifold.ThreeBall) :
     ∃ (p : N) (_ : p ∈ Set.range K.coreInclusion) (γ : Path (K.cap b y) p),

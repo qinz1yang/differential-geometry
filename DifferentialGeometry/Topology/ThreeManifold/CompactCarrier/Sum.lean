@@ -77,7 +77,6 @@ private instance sumCarrierSmooth :
     IsManifold (withBoundarySum C D hC hD).model ∞ (C.Carrier ⊕ D.Carrier) :=
   (withBoundarySum C D hC hD).smooth
 
-theorem withBoundarySum_kind : (withBoundarySum C D hC hD).kind = .withBoundary := rfl
 
 theorem withBoundarySum_inl_local :
     IsLocalDiffeomorph C.model (withBoundarySum C D hC hD).model ∞
@@ -444,8 +443,6 @@ def withBoundarySumComponents (DC : C.Components) (DD : D.Components) :
       exact ⟨x, hi, rfl⟩
   interior_connected i := sumComponentPiece_interior_connected C D hC hD DC DD _
 
-theorem withBoundarySumComponents_count (DC : C.Components) (DD : D.Components) :
-    (withBoundarySumComponents C D hC hD DC DD).count = DC.count + DD.count := rfl
 
 theorem withBoundarySumComponents_piece_left (DC : C.Components) (DD : D.Components)
     (i : Fin DC.count) :
