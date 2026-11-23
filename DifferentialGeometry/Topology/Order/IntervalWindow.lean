@@ -44,9 +44,6 @@ theorem window_subset_delta {a b T tstar δ r : ℝ} {J : Set ℝ}
 
 theorem Ico_subset_Icc {a T : ℝ} : Ico a T ⊆ Icc a T := fun _ ht => ⟨ht.1, ht.2.le⟩
 
-theorem Ico_subset_Ico {a T₁ T₂ : ℝ} (h : T₁ ≤ T₂) : Ico a T₁ ⊆ Ico a T₂ :=
-  fun _ ht => ⟨ht.1, lt_of_lt_of_le ht.2 h⟩
-
 theorem Ico_subset_Icc_of_le {a T₁ T₂ : ℝ} (h : T₁ ≤ T₂) : Ico a T₁ ⊆ Icc a T₂ :=
   fun _ ht => ⟨ht.1, le_trans ht.2.le h⟩
 
