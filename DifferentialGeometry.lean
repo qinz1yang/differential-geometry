@@ -3048,7 +3048,6 @@ public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.LevelTransport
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ManifoldOrbit.Uniqueness
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Regularity.ChartFieldLipschitz
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Regularity.ChartLocalPicardRegular
-public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Regularity.FieldTimeExtension
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Regularity.IntegralCurveFromJointC1
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Regularity.PushforwardSmooth
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Regularity.SpatialC1
