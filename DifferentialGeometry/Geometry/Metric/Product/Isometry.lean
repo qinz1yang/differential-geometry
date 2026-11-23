@@ -161,12 +161,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [PreconnectedSpace M]
 
-omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
-  [PreconnectedSpace M] in
-private theorem euclidean_inner_zero_left (t : ℝ) (w : TangentSpace 𝓘(ℝ) t) :
-    (euclideanMetric (E := ℝ)).inner t 0 w = 0 := by
-  simp
-
 private theorem not_level_of_lt {f : ℝ → ℝ} (hf : StrictConvexOn ℝ univ f)
     {x y z : ℝ} (hxy : x < y) (hyz : y < z) (hx : f x = f y) (hz : f y = f z) : False := by
   have hxz : x ≠ z := by linarith
