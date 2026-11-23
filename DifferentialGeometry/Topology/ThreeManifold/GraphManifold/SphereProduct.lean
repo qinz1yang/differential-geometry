@@ -96,7 +96,6 @@ theorem ofClosedCircleFibration_fibration (i : Fin (ofClosedCircleFibration P F)
 
 end RawGraphPresentation
 
-attribute [local instance 1001] EuclideanSpace.instFactEqNatFinrankFin finrank_real_complex_fact'
 
 abbrev planeComplex : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] ℂ :=
   Complex.orthonormalBasisOneI.repr.symm
