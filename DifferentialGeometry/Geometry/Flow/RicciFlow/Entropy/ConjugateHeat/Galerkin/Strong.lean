@@ -100,23 +100,6 @@ theorem galerkinLimExt_inc
   funext i
   simp only [tensorHsInclusion_coeff_apply, galerkinLimHs]
 
-omit [BoundarylessManifold I M] in
-theorem galerkinLimExt_cont
-    {D : RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D}
-    {T : D.RegularTime} {tau : Real}
-    {u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0}
-    {V : Nat → Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
-    {phi : Nat → Nat}
-    {ulim : Real → Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
-      (S.family.metric (T : Real)) 0 0 → Real}
-    (hτ : 0 ≤ tau)
-    (hlim : IsConjGalerkinSubseq (I := I) (M := M)
-      S T tau u0 V phi ulim) (m : Nat) :
-    Continuous (galerkinLimExt hτ hlim m) := by
-  exact Continuous.Icc_extend' (galerkinLimPath_cont hlim m)
-
 noncomputable def galerkinLimVelocity
     {D : RealTimeInterval}
     {S : SolutionOn (I := I) (M := M) D}
@@ -204,7 +187,7 @@ theorem galerkinLimVelocity_cont
       S T tau u0 V phi ulim) :
     ContinuousOn (galerkinLimVelocity hτ hlim) (Icc (0 : Real) tau) := by
   have hU : ContinuousOn (galerkinLimExt hτ hlim 2) (Icc (0 : Real) tau) :=
-    (galerkinLimExt_cont hτ hlim 2).continuousOn
+    (Continuous.Icc_extend' (galerkinLimPath_cont hlim 2)).continuousOn
   exact
     ((scalarScaleLap (I := I) (M := M)
         (S.family.metric (T : Real))).continuous.comp_continuousOn hU).add
@@ -1343,7 +1326,7 @@ theorem galerkinLimExt_smooth
     | zero =>
         intro m
         apply contDiffOn_zero.mpr
-        exact (galerkinLimExt_cont hτ.le hlim m).continuousOn
+        exact (Continuous.Icc_extend' (galerkinLimPath_cont hlim m)).continuousOn
     | succ k ih =>
         have hvel (m : Nat) : ContDiffOn Real k
             (galerkinLimVelocityCan hτ.le hlim m) (Ioo (0 : Real) tau') := by

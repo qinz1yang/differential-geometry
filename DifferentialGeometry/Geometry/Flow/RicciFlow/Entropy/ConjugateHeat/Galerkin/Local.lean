@@ -523,7 +523,7 @@ theorem galerkinExt_smooth_on
     | zero =>
         intro m
         apply contDiffOn_zero.mpr
-        exact (galerkinLimExt_cont hτ.le hlim m).continuousOn
+        exact (Continuous.Icc_extend' (galerkinLimPath_cont hlim m)).continuousOn
     | succ k ih =>
         have hvel (m : Nat) : ContDiffOn Real k
             (galerkinLimVelocityCan hτ.le hlim m) (Ioo (0 : Real) tau) := by

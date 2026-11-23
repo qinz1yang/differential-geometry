@@ -586,7 +586,7 @@ theorem galerkinLim_mass0
     fun t => J (galerkinLimExt hτ.le hlim (m + k) t)
   have hW : Continuous W := by
     with_unfolding_all
-      exact J.continuous.comp (galerkinLimExt_cont hτ.le hlim (m + k))
+      exact J.continuous.comp (Continuous.Icc_extend' (galerkinLimPath_cont hlim (m + k)))
   have hcoeff : ∀ t ∈ Icc (0 : Real) tau, ∀ i,
       (W t).coeff i = ulim t i := by
     intro t ht i
@@ -777,7 +777,7 @@ theorem galerkinLim_d_zero
   have hN : Tendsto N (𝓝[Set.Icc (0 : Real) tau] 0) (𝓝 0) := by
     have hc : Continuous (fun t =>
         ‖galerkinLimExt hτ hlim D0 t - galerkinLimExt hτ hlim D0 0‖) :=
-      (galerkinLimExt_cont hτ hlim D0).sub continuous_const |>.norm
+      (Continuous.Icc_extend' (galerkinLimPath_cont hlim D0)).sub continuous_const |>.norm
     rw [nhdsWithin]
     simpa only [N, sub_self, norm_zero] using
       (hc.tendsto 0).mono_left inf_le_left
@@ -905,7 +905,7 @@ theorem galerkinLim_d_joint
   have hN0 : Tendsto N (𝓝 (0 : Real)) (𝓝 0) := by
     have hc : Continuous (fun t =>
         ‖galerkinLimExt hτ hlim D0 t - galerkinLimExt hτ hlim D0 0‖) :=
-      (galerkinLimExt_cont hτ hlim D0).sub continuous_const |>.norm
+      (Continuous.Icc_extend' (galerkinLimPath_cont hlim D0)).sub continuous_const |>.norm
     simpa only [N, sub_self, norm_zero] using hc.tendsto 0
   have hN : Tendsto (fun p : Real × M => N p.1)
       (𝓝[K] ((0 : Real), a)) (𝓝 0) :=
