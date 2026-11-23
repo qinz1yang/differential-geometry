@@ -56,11 +56,6 @@ def portLoopRegionMap {L : LateCutFamily F K slices} (E : PersistentCuspExterior
   ⟨fun z => ⟨portLoopMap E i q t ht z, portLoopMap_mem_region E i q t ht z⟩,
     (portLoopMap E i q t ht).continuous.subtype_mk _⟩
 
-theorem portLoopRegionMap_apply {L : LateCutFamily F K slices}
-    (E : PersistentCuspExterior L.cores) (i : Fin L.cores.count)
-    (q : Fin (E.truncation i).count) (t : ℝ) (ht : E.start ≤ t) (z : Torus) :
-    ((portLoopRegionMap E i q t ht z : E.region t) : (postStage F.observation t).Carrier) =
-      portLoopMap E i q t ht z := rfl
 
 theorem hpersist_of_locallyConstant {L : LateCutFamily F K slices}
     (hlocal : ∀ (E : PersistentCuspExterior L.cores) (i : Fin L.cores.count)

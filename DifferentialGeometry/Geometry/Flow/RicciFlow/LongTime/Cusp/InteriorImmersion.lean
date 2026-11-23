@@ -22,20 +22,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem canonicalPositiveDomainMetric_eq
-    {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
-    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (a : ℝ) (ha : 0 < a) (ρ : M → ℝ)
-    (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ) :
-    let U : Opens M := ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
-    canonicalPositiveDomainMetric g
-        ((DifferentialGeometry.Geometry.Metric.cutoff_smooth a).contMDiff.comp hρ) U
-        (fun x => (smoothCutoff_pos_iff ha (ρ x)).symm) =
-      Metric.canonicalPositiveDomainMetric g
-        ((DifferentialGeometry.Geometry.Metric.cutoff_smooth a).contMDiff.comp hρ)
-        U (fun x => (DifferentialGeometry.Geometry.Metric.smoothCutoff_pos_iff ha
-          (ρ x)).symm) :=
-  rfl
 
 theorem hessian_clauses_of_hcvx
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (t : ℝ)
