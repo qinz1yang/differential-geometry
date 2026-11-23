@@ -536,7 +536,7 @@ private noncomputable def curvatureGradContractionBilin
     tensorRSSpaceTopologicalSpace 0 s x
   letI : AddCommGroup (TensorRSSpace 0 s I x) := tensorRSSpaceAddCommGroup 0 s x
   letI : Module ℝ (TensorRSSpace 0 s I x) := tensorRSSpaceModule 0 s x
-  letI : ContinuousAdd (TensorRSSpace 0 s I x) := tensorRSSpace_continuousAdd 0 s x
+  letI : ContinuousAdd (TensorRSSpace 0 s I x) := inferInstance
   letI : ContinuousSMul ℝ (TensorRSSpace 0 s I x) := ContinuousLinearMap.continuousSMul
   haveI iFD : FiniteDimensional ℝ (TensorRSSpace 0 s I x) :=
     inferInstanceAs (FiniteDimensional ℝ (Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x))

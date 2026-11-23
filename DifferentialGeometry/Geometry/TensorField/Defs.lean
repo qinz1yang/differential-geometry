@@ -64,10 +64,6 @@ local instance tangentSpaceFiberBundleExplicit :
     FiberBundle E (TangentSpace I : M → Type _) :=
   TangentSpace.fiberBundle (I := I) (M := M)
 
-local instance tangentSpace_vectorBundleExplicit :
-    VectorBundle 𝕜 E (TangentSpace I : M → Type _) :=
-  TangentSpace.vectorBundle (I := I) (M := M)
-
 @[reducible]
 def Tensor0SModel (s : ℕ) (𝕜 : Type*) (E : Type*) [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [_hfd : FiniteDimensional 𝕜 E] :=
@@ -111,7 +107,7 @@ instance tensor0SSpace_isTopologicalAddGroup (s : ℕ) (x : M) :
     𝕜 _ M _ E _ _ (TangentSpace I : M → Type _)
     (fun y => tangentSpaceNormedAddCommGroup y)
     (fun y => tangentSpaceNormedSpace y) _ tangentSpaceFiberBundleExplicit
-    tangentSpace_vectorBundleExplicit s x
+    (TangentSpace.vectorBundle (I := I) (M := M)) s x
 
 instance tensor0SSpace_continuousAdd (s : ℕ) (x : M) :
     ContinuousAdd (Tensor0SSpace s I x) :=
@@ -124,7 +120,7 @@ instance tensor0SSpace_continuousSMul (s : ℕ) (x : M) :
     𝕜 _ M _ E _ _ (TangentSpace I : M → Type _)
     (fun y => tangentSpaceNormedAddCommGroup y)
     (fun y => tangentSpaceNormedSpace y) _ tangentSpaceFiberBundleExplicit
-    tangentSpace_vectorBundleExplicit s x
+    (TangentSpace.vectorBundle (I := I) (M := M)) s x
 
 instance tensor0SSpace_t2Space (s : ℕ) (x : M) :
     T2Space (Tensor0SSpace s I x) :=
@@ -132,12 +128,7 @@ instance tensor0SSpace_t2Space (s : ℕ) (x : M) :
     𝕜 _ M _ E _ _ (TangentSpace I : M → Type _)
     (fun y => tangentSpaceNormedAddCommGroup y)
     (fun y => tangentSpaceNormedSpace y) _ tangentSpaceFiberBundleExplicit
-    tangentSpace_vectorBundleExplicit s x
-
-instance tensor0SSpace_moduleFree (s : ℕ) (x : M) :
-    Module.Free 𝕜 (Tensor0SSpace s I x) :=
-  inferInstanceAs (Module.Free 𝕜
-    (Bundle.continuousMultilinearMap 𝕜 s E (TangentSpace I : M → Type _) x))
+    (TangentSpace.vectorBundle (I := I) (M := M)) s x
 
 @[reducible]
 instance tensor0SSpaceInstFunLike (s : ℕ) (x : M) :
@@ -250,7 +241,7 @@ theorem tensor0SSpace_topology_eq (s : ℕ) (x : M) :
     𝕜 _ M _ E _ _ (TangentSpace I : M → Type _)
     (fun y => tangentSpaceNormedAddCommGroup y)
     (fun y => tangentSpaceNormedSpace y) _ tangentSpaceFiberBundleExplicit
-    tangentSpace_vectorBundleExplicit s x
+    (TangentSpace.vectorBundle (I := I) (M := M)) s x
 
 @[reducible]
 instance tensor0SSpaceNormedAddCommGroup (s : ℕ) (x : M) :
@@ -296,14 +287,6 @@ instance tensorRSSpace_isTopologicalAddGroup (r s : ℕ) (x : M) :
     IsTopologicalAddGroup (TensorRSSpace r s I x) :=
   inferInstanceAs (IsTopologicalAddGroup
     (Tensor0SSpace r I x →L[𝕜] Tensor0SSpace s I x))
-
-instance tensorRSSpace_continuousAdd (r s : ℕ) (x : M) :
-    ContinuousAdd (TensorRSSpace r s I x) :=
-  inferInstanceAs (ContinuousAdd (Tensor0SSpace r I x →L[𝕜] Tensor0SSpace s I x))
-
-instance tensorRSSpace_moduleFree (r s : ℕ) (x : M) :
-    Module.Free 𝕜 (TensorRSSpace r s I x) :=
-  inferInstanceAs (Module.Free 𝕜 (Tensor0SSpace r I x →L[𝕜] Tensor0SSpace s I x))
 
 @[reducible]
 instance tensorRSSpaceInstFunLike (r s : ℕ) (x : M) :
@@ -386,7 +369,7 @@ noncomputable instance tensor0SSpace_finiteDimensional (s : ℕ) (x : M) :
     𝕜 _ M _ E _ _ (TangentSpace I : M → Type _)
     (fun y => tangentSpaceNormedAddCommGroup y)
     (fun y => tangentSpaceNormedSpace y) _ tangentSpaceFiberBundleExplicit
-    tangentSpace_vectorBundleExplicit _ s x
+    (TangentSpace.vectorBundle (I := I) (M := M)) _ s x
 
 @[simp]
 theorem finrank_tensor0SSpace [CompleteSpace 𝕜] (s : ℕ) (x : M) :
@@ -395,7 +378,7 @@ theorem finrank_tensor0SSpace [CompleteSpace 𝕜] (s : ℕ) (x : M) :
     𝕜 _ M _ E _ _ (TangentSpace I : M → Type _)
     (fun y => tangentSpaceNormedAddCommGroup y)
     (fun y => tangentSpaceNormedSpace y) _ tangentSpaceFiberBundleExplicit
-    tangentSpace_vectorBundleExplicit _ _ s x
+    (TangentSpace.vectorBundle (I := I) (M := M)) _ _ s x
 
 noncomputable instance tensorRSModel_finiteDimensional (r s : ℕ) :
     FiniteDimensional 𝕜 (TensorRSModel r s 𝕜 E) := by
