@@ -31,16 +31,12 @@ theorem seamSide_eq_seamSide_iff {j j' : Fin σ.toTorus.pairing.count} {b b' : B
     σ.seamSide j b = σ.seamSide j' b' ↔ j = j' ∧ b = b' := by
   cases b <;> cases b' <;> simp [seamSide]
 
-theorem solid_ownedSide_subsingleton {i : Fin σ.toTorus.components.count}
-    (hi : i ∉ σ.frozen) (hk : σ.kind i = 1) : Subsingleton (σ.toTorus.OwnedSide i) := by
-  apply Fintype.card_le_one_iff_subsingleton.mp
-  rw [(σ.piece i hi).card_ownedSide, hk]
 
 theorem eq_of_solid_seamPiece_eq {j : Fin σ.toTorus.pairing.count} {b : Bool}
     (hi : σ.seamPiece j b ∉ σ.frozen) (hk : σ.kind (σ.seamPiece j b) = 1)
     {j' : Fin σ.toTorus.pairing.count} {b' : Bool}
     (he : σ.seamPiece j' b' = σ.seamPiece j b) : j' = j ∧ b' = b := by
-  have hs := σ.solid_ownedSide_subsingleton hi hk
+  have hs : Subsingleton (σ.toTorus.OwnedSide (σ.seamPiece j b)) := Fintype.card_le_one_iff_subsingleton.mp (by rw [(σ.piece (σ.seamPiece j b) hi).card_ownedSide, hk])
   have h := congrArg Subtype.val (hs.elim
     (⟨σ.seamSide j' b', (σ.sidePiece_seamSide j' b').trans he⟩ :
       σ.toTorus.OwnedSide (σ.seamPiece j b))
