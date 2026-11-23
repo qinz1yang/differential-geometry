@@ -13,7 +13,6 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-open DifferentialGeometry.RicciFlow.LongTime
 
 structure PrescribedCuspMeridianTop {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (cores : PersistentHyperbolicCores F K) where

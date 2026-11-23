@@ -14,7 +14,7 @@ open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology Set
+open DifferentialGeometry.Topology.ThreeManifold Set
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime

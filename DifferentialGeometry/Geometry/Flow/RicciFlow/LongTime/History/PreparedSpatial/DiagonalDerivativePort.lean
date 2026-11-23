@@ -19,11 +19,6 @@ open scoped Manifold ContDiff NNReal Topology
 namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery (quality_common_prefix_open_stage)
-open DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain (history_isPrefixOf_of_le)
-open DifferentialGeometry.RicciFlow.Surgery (quality_prefix_stage)
-open DifferentialGeometry.RicciFlow.Surgery (overlapCastPoint overlapCastPoint_heq)
-open DifferentialGeometry.RicciFlow.Surgery (metricScalarAt_eq_of_heq)
 
 namespace PreparedSpatialChain
 variable {pBase : CutoffParameters} {C : ClosedBirthConstants}
