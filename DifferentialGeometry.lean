@@ -8262,7 +8262,6 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.Defs
 public import DifferentialGeometry.Geometry.Comparison.Soul.DistanceEscape
 public import DifferentialGeometry.Geometry.Comparison.Soul.DistanceField
 public import DifferentialGeometry.Geometry.Comparison.Soul.DistanceGradient
-public import DifferentialGeometry.Geometry.Comparison.Soul.DistanceGradientPerturbation
 public import DifferentialGeometry.Geometry.Comparison.Soul.DistanceLevelProduct
 public import DifferentialGeometry.Geometry.Comparison.Soul.EmbeddedSlice
 public import DifferentialGeometry.Geometry.Comparison.Soul.EmbeddedSliceEmbedding
