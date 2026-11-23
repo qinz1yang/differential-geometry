@@ -3972,7 +3972,6 @@ public import DifferentialGeometry.Analysis.Parabolic.TensorHeat.Duhamel.MildSol
 public import DifferentialGeometry.Analysis.Parabolic.TensorHeat.Duhamel.TimeRegularity
 public import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Invariance
 public import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Semigroup.Basic
-public import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Semigroup.SobolevInclusion
 public import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Semigroup.TimeInterior
 public import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Semigroup.TimeRegularity
 public import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Semigroup.WeakIdentification
