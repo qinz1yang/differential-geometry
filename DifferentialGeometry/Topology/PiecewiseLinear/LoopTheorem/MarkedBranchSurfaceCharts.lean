@@ -6,7 +6,8 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.ChartTransitionRealisation
-public import DifferentialGeometry.Topology.PiecewiseLinear.CrossHalfPlaneCharts
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossHalfPlaneRectangle
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskChartTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCollarQuarterReading
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCollarSourceCharts
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.MarkedBranchChartPL

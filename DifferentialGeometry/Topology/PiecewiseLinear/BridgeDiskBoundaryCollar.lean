@@ -7,7 +7,9 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.ArcPatternEnds
 public import DifferentialGeometry.Topology.PiecewiseLinear.ArcPatternStripCollar
-public import DifferentialGeometry.Topology.PiecewiseLinear.BridgeDiskLocalChartsCoordinates
+public import DifferentialGeometry.Topology.PiecewiseLinear.BridgeDiskLocalChartsComparison
+public import DifferentialGeometry.Topology.PiecewiseLinear.StandardBoxBridge
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskChartTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.CollarNeighborhood
 
 @[expose] public section

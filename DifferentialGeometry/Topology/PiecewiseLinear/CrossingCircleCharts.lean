@@ -1,7 +1,8 @@
 module
 
 public import Mathlib.Topology.LocalAtTarget
-public import DifferentialGeometry.Topology.PiecewiseLinear.CrossHalfPlaneCharts
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossHalfPlaneRectangle
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskChartTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingSideConnectivity
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellCover
 

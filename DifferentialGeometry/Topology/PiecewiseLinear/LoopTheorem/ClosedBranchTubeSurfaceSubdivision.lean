@@ -5,7 +5,8 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.CrossHalfPlaneCharts
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossHalfPlaneRectangle
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskChartTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellCover
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryBranchTubeCharts
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchDeletion

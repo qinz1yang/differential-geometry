@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCellChain
-public import DifferentialGeometry.Topology.PiecewiseLinear.CrossHalfPlaneCharts
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossHalfPlaneRectangle
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskChartTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingSurfaceLineChart
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellCover
 public import Mathlib.Topology.LocalAtTarget
