@@ -37,8 +37,6 @@ theorem mem_cutSet_of_out
 
 def liftPt (x : M.Carrier) (hx : x ∈ cutSet F) : (cutCarrier F).Carrier := ⟨x, hx⟩
 
-theorem liftPt_val (x : M.Carrier) (hx : x ∈ cutSet F) : (liftPt F x hx).1 = x := rfl
-
 variable (hmem : ∀ p ∈ cuspDomain, 1 ≤ p.2.val 0 → φ p ∈ cutSet F)
 
 def rightLift : CuspHalfSpace → (cutCarrier F).Carrier := fun p =>
