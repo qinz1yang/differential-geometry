@@ -102,21 +102,6 @@ private theorem counterexample_core (m : ℝ) (hm2 : 2 ≤ m) :
     have h' : m ^ 2 ≤ m := (le_max_left (m ^ 2) 1).trans h
     nlinarith
 
-private theorem exists_counterexample (n : ℕ) (hn : 1 ≤ n) :
-    ∃ Cb c Qs s : ℝ, 0 < Cb ∧ Cb ≤ 1 / ((n : ℝ) + 1) ^ 2 ∧ 0 < c ∧
-      ((n : ℝ) + 1) * max (((n : ℝ) + 1) / c) Qs ≤ s ∧ max (0 : ℝ) 1 ≤ Cb * s ∧
-      Qs ≤ ((n : ℝ) + 1) * s ∧ ¬ max Qs 1 ≤ Cb * s := by
-  have h1 : (1 : ℝ) ≤ n := by exact_mod_cast hn
-  exact counterexample_core ((n : ℝ) + 1) (by linarith)
-
-private theorem cbLower_contract_vacuous (n : ℕ) (Cb : ℝ) (hCb : Cb ≤ 1 / ((n : ℝ) + 1) ^ 2)
-    (hlow : 1 / ((n : ℝ) + 1) ≤ Cb) : n = 0 := by
-  have hn0 : (0 : ℝ) ≤ n := Nat.cast_nonneg n
-  have hpos : (0 : ℝ) < (n : ℝ) + 1 := by linarith
-  have h := (one_div_le_one_div hpos (by positivity)).mp (hlow.trans hCb)
-  have hle : (n : ℝ) ≤ 0 := by nlinarith
-  exact Nat.eq_zero_of_le_zero (by exact_mod_cast hle)
-
 namespace ObservedHistory
 
 theorem hOpen8_of_capBirthBudget {P : OrientedThreeStage.{u}} {g : P.Metric}

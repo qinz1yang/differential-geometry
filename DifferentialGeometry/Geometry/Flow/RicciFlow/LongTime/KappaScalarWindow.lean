@@ -339,8 +339,4 @@ theorem KappaScalarWindow.mono {θ₀ θ₁ : ℝ} (hθ : θ₀ ≤ θ₁) (h : 
   exact ⟨h1, fun x hx v' hv' hle => h2 x hx v' hv' (by linarith),
     fun τ hτ => h3 τ (by linarith)⟩
 
-private theorem window_depth_eq {R t θ : ℝ} (hR : 0 < R) : R * (t - (t - θ / R)) = θ := by
-  rw [sub_sub_cancel]
-  field_simp
-
 end DifferentialGeometry.RicciFlow.Surgery.Topology

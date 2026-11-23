@@ -120,10 +120,6 @@ theorem exists_C1_barrier_exteriorDiskArea_of_transport
   · filter_upwards [hspan] with s hs hsS
     exact ⟨hsS, hs hsS⟩
 
-private theorem lt_barrier_bound_of_estimate {d A t₀ c β D : ℝ}
-    (hd : d ≤ 3 * A / (4 * (t₀ + c)) - 2 * Real.pi + β) (hβ : β < D) :
-    d < 3 * A / (4 * (t₀ + c)) - 2 * Real.pi + D := by linarith
-
 theorem lt_pi_shift_bound_of_estimate {d A t₀ c β : ℝ}
     (hd : d ≤ 3 * A / (4 * (t₀ + c)) - 2 * Real.pi + β) (hβ : β < Real.pi) :
     d < 3 * A / (4 * (t₀ + c)) - Real.pi := by linarith
