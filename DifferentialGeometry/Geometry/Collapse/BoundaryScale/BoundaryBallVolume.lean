@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryChartDistance
+public import DifferentialGeometry.Geometry.Metric.CurveSpeed
+public import DifferentialGeometry.Geometry.Metric.EuclideanChart
 public import DifferentialGeometry.Geometry.Metric.ChartDensity
 public import DifferentialGeometry.Geometry.Metric.ChartDistance
 public import DifferentialGeometry.Analysis.Integration.Measure.HalfSpaceBall
