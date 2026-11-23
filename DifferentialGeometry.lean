@@ -16654,7 +16654,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Fini
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FinitePresentedStaticCap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FinitePresentedStaticCapRadialCoordinates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteProtectedCoreEvent
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteTerminatingTower
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FirstCurvatureContactVolumePort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FundamentalClassGeneratorCriterion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
