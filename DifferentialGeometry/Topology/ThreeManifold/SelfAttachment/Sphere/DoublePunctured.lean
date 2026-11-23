@@ -118,15 +118,13 @@ theorem stereographicSmallBallChart_image_closedBall (P : DoublePunctured.S3) :
     · rw [stereographicSmallBallChart_apply, smul_smul]
       norm_num
 
-theorem oppositeStereographicSmallBallChart_image (P : DoublePunctured.S3) (U : Set DoublePunctured.E3) :
-    (oppositeStereographicSmallBallChart P).chart '' U =
-      Neg.neg '' ((stereographicSmallBallChart P).chart '' U) :=
-  Set.image_comp Neg.neg (stereographicSmallBallChart P).chart U
-
 theorem stereographicSmallBallChart_disjoint (P : DoublePunctured.S3) :
     Disjoint ((stereographicSmallBallChart P).chart '' Metric.closedBall 0 2)
       ((oppositeStereographicSmallBallChart P).chart '' Metric.closedBall 0 2) := by
-  rw [oppositeStereographicSmallBallChart_image, stereographicSmallBallChart_image_closedBall]
+  rw [show (oppositeStereographicSmallBallChart P).chart '' Metric.closedBall 0 2 =
+        Neg.neg '' ((stereographicSmallBallChart P).chart '' Metric.closedBall 0 2) from
+      Set.image_comp Neg.neg (stereographicSmallBallChart P).chart (Metric.closedBall 0 2),
+    stereographicSmallBallChart_image_closedBall]
   apply Set.disjoint_left.mpr
   rintro x ⟨y, hy, rfl⟩ ⟨z, hz, heq⟩
   have hmem : -(stereographic' 3 P).symm y ∈
@@ -143,7 +141,10 @@ theorem stereographicSmallBallChart_doublePunctured (P : DoublePunctured.S3) :
       (oppositeStereographicSmallBallChart P).chart '' Metric.ball 0 1)ᶜ =
       (((stereographic' 3 P).symm '' Metric.ball 0 (1 / 2)) ∪
         Neg.neg '' ((stereographic' 3 P).symm '' Metric.ball 0 (4 / 8)))ᶜ := by
-  rw [oppositeStereographicSmallBallChart_image, stereographicSmallBallChart_image_ball]
+  rw [show (oppositeStereographicSmallBallChart P).chart '' Metric.ball 0 1 =
+        Neg.neg '' ((stereographicSmallBallChart P).chart '' Metric.ball 0 1) from
+      Set.image_comp Neg.neg (stereographicSmallBallChart P).chart (Metric.ball 0 1),
+    stereographicSmallBallChart_image_ball]
   norm_num
 
 def sphereDoublePuncturedHomeomorph (P : DoublePunctured.S3) :

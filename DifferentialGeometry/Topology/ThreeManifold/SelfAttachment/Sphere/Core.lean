@@ -55,8 +55,13 @@ theorem sphereDoublePuncturedHomeomorph_mem_first_closedBall (p : Core.S2 × Icc
 theorem sphereDoublePuncturedHomeomorph_mem_second_closedBall (p : Core.S2 × Icc (0 : ℝ) 1) :
     (sphereDoublePuncturedHomeomorph P p).val ∈
       (oppositeStereographicSmallBallChart P).chart '' Metric.closedBall 0 1 ↔ p.2.val = 1 := by
-  rw [oppositeStereographicSmallBallChart_image, stereographicSmallBallChart_image_closedBall_one,
-    sphereDoublePuncturedHomeomorph_apply]
+  rw [show (oppositeStereographicSmallBallChart P).chart '' Metric.closedBall 0 1 =
+        Neg.neg '' ((stereographicSmallBallChart P).chart '' Metric.closedBall 0 1) from by
+      rw [show (oppositeStereographicSmallBallChart P).chart =
+          Neg.neg ∘ (stereographicSmallBallChart P).chart from
+        funext (oppositeStereographicSmallBallChart_apply P)]
+      exact Set.image_comp Neg.neg (stereographicSmallBallChart P).chart (Metric.closedBall 0 1),
+    stereographicSmallBallChart_image_closedBall_one, sphereDoublePuncturedHomeomorph_apply]
   have hneg (x : Core.S3) : x ∈ Neg.neg '' ((stereographic' 3 P).symm '' Metric.closedBall 0 (1 / 2)) ↔
       -x ∈ (stereographic' 3 P).symm '' Metric.closedBall 0 (1 / 2) := by
     constructor

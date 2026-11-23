@@ -152,21 +152,13 @@ abbrev ambient : Set M.Carrier := B.closedBallImagesᶜ
 
 abbrev Punctured : Type u := {x : M.Carrier // x ∉ B.ballImages}
 
-theorem collar_subset_reserve (i : I) : B.collar i ⊆ B.reserve i :=
-  Set.image_mono Metric.ball_subset_closedBall
-
-theorem closedBallImage_subset_collar (i : I) : B.closedBallImage i ⊆ B.collar i :=
-  Set.image_mono (Metric.closedBall_subset_ball (by norm_num : (1 : ℝ) < 2))
-
 theorem closedBallImage_subset_reserve (i : I) : B.closedBallImage i ⊆ B.reserve i :=
-  fun _ hx => B.collar_subset_reserve i (B.closedBallImage_subset_collar i hx)
-
-theorem ballImage_subset_closedBallImage (i : I) : B.ballImage i ⊆ B.closedBallImage i :=
-  Set.image_mono Metric.ball_subset_closedBall
+  (Set.image_mono (Metric.closedBall_subset_ball (by norm_num : (1 : ℝ) < 2))).trans
+    (Set.image_mono Metric.ball_subset_closedBall)
 
 theorem collar_disjoint_closedBallImage {i j : I} (hij : i ≠ j) :
     Disjoint (B.collar i) (B.closedBallImage j) :=
-  (B.reserve_disjoint i j hij).mono_left (B.collar_subset_reserve i)
+  (B.reserve_disjoint i j hij).mono_left (Set.image_mono Metric.ball_subset_closedBall)
 
 theorem disjoint_closedBallImage {i j : I} (hij : i ≠ j) :
     Disjoint (B.closedBallImage i) (B.closedBallImage j) :=
@@ -206,7 +198,7 @@ theorem isPreconnected_ambient [ConnectedSpace M.Carrier] : IsPreconnected B.amb
   have h := isPreconnected_compl_iUnion_of_collar (X := M.Carrier)
     (K := B.closedBallImage) (V := B.collar)
     (fun i => B.isClosed_closedBallImage i) (fun i => B.isOpen_collar i)
-    (fun i => B.closedBallImage_subset_collar i)
+    (fun i => Set.image_mono (Metric.closedBall_subset_ball (by norm_num : (1 : ℝ) < 2)))
     (fun i j hij => B.collar_disjoint_closedBallImage hij)
     (fun i => B.isConnected_collar_diff i)
   simpa only [BallMarking.ambient, BallMarking.closedBallImages] using h
@@ -249,7 +241,7 @@ theorem notMem_closedBallImage_of_mem_reserve {i j : I} (hij : i ≠ j) {w : Bal
 
 theorem notMem_ballImage_of_mem_reserve {i j : I} (hij : i ≠ j) {w : BallMarking.E₃} (hw : ‖w‖ ≤ 2) :
     (B.ball i).chart w ∉ B.ballImage j := fun h =>
-  B.notMem_closedBallImage_of_mem_reserve hij hw (B.ballImage_subset_closedBallImage j h)
+  B.notMem_closedBallImage_of_mem_reserve hij hw (Set.image_mono Metric.ball_subset_closedBall h)
 
 theorem notMem_ballImage_self (i : I) {w : BallMarking.E₃} (hw : 1 ≤ ‖w‖)
     (hws : w ∈ (B.ball i).chart.source) : (B.ball i).chart w ∉ B.ballImage i := by
@@ -266,7 +258,7 @@ theorem ambient_subset_ballImages_compl : B.ambient ⊆ B.ballImagesᶜ := by
   rw [BallMarking.ambient, BallMarking.closedBallImages, mem_compl_iff, mem_iUnion] at hz
   rw [BallMarking.ballImages, mem_compl_iff, mem_iUnion]
   rintro ⟨j, hj⟩
-  exact hz ⟨j, B.ballImage_subset_closedBallImage j hj⟩
+  exact hz ⟨j, Set.image_mono Metric.ball_subset_closedBall hj⟩
 
 theorem continuousOn_radial (i : I) {v : BallMarking.E₃} (hv : ‖v‖ = 1) :
     ContinuousOn (fun t : ℝ => (B.ball i).chart ((1 + t) • v)) (Set.Icc (0 : ℝ) 1) := by

@@ -174,14 +174,6 @@ theorem loopFace_subset_compl {j : Fin D.loopFaceCount} (hj : D.ccL c X DQ i j) 
     D.loopFace j ⊆ (D.sphereSeam c).zeroSphereᶜ :=
   (D.loopFace_subset_face j).trans (D.face_subset_compl_zeroSphere c hj.1)
 
-theorem transport_arcFace_subset {j : Fin D.arcFaceCount} (hj : D.ccA c X DQ i j) :
-    X.transport '' D.arcFace j ⊆ DQ.piece i :=
-  (image_mono (D.arcFace_subset_face j)).trans (transport_face_subset hj)
-
-theorem transport_loopFace_subset {j : Fin D.loopFaceCount} (hj : D.ccL c X DQ i j) :
-    X.transport '' D.loopFace j ⊆ DQ.piece i :=
-  (image_mono (D.loopFace_subset_face j)).trans (transport_face_subset hj)
-
 theorem ccH_arcEnd {j : Fin D.arcFaceCount} (hj : D.ccA c X DQ i j) (e : Bool) :
     D.ccH c X DQ i (D.arcEnd j e).1 := by
   obtain ⟨v, hv⟩ := (NormedSpace.sphere_nonempty (E := EuclideanSpace ℝ (Fin 2)) (x := 0)
@@ -196,7 +188,8 @@ theorem ccH_arcEnd {j : Fin D.arcFaceCount} (hj : D.ccA c X DQ i j) (e : Bool) :
       D.arcAnnulus j (⟨v, hv⟩, iccEnd e) := hx
   change X.transport ((D.handle _).map _) ∈ DQ.piece i
   rw [hx']
-  exact transport_arcFace_subset hj ⟨_, hA, rfl⟩
+  exact ((image_mono (D.arcFace_subset_face j)).trans (transport_face_subset hj))
+    ⟨_, hA, rfl⟩
 
 variable (D c X DQ i)
 
@@ -220,8 +213,10 @@ def ccArcDefining (j : Fin (Nat.card {j // D.ccA c X DQ i j})) :
 def ccArcAnnulus (j : Fin (Nat.card {j // D.ccA c X DQ i j}))
     (q : Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 × Icc (0 : ℝ) 1) :
     (DifferentialGeometry.Topology.componentCarrier X.Q DQ i).Carrier :=
-  ⟨X.transport (D.arcAnnulus (ccEquiv _ j).1 q), transport_arcFace_subset (ccEquiv _ j).2
-    ⟨_, by rw [← D.arcAnnulus_range]; exact ⟨q, rfl⟩, rfl⟩⟩
+  ⟨X.transport (D.arcAnnulus (ccEquiv _ j).1 q),
+    ((image_mono (D.arcFace_subset_face (ccEquiv _ j).1)).trans
+      (transport_face_subset (ccEquiv _ j).2))
+      ⟨_, by rw [← D.arcAnnulus_range]; exact ⟨q, rfl⟩, rfl⟩⟩
 
 def ccLoopFace (j : Fin (Nat.card {j // D.ccL c X DQ i j})) :
     Set (DifferentialGeometry.Topology.componentCarrier X.Q DQ i).Carrier :=
@@ -347,7 +342,8 @@ theorem cc_loopFace_closed (j : Fin (Nat.card {j // D.ccL c X DQ i j})) :
 theorem cc_loopFace_nonempty (j : Fin (Nat.card {j // D.ccL c X DQ i j})) :
     (D.ccLoopFace c X DQ i j).Nonempty := by
   obtain ⟨y, hy⟩ := D.loopFace_nonempty (ccEquiv _ j).1
-  exact ⟨⟨_, transport_loopFace_subset (ccEquiv _ j).2 ⟨y, hy, rfl⟩⟩, ⟨y, hy, rfl⟩⟩
+  exact ⟨⟨_, ((image_mono (D.loopFace_subset_face (ccEquiv _ j).1)).trans
+    (transport_face_subset (ccEquiv _ j).2)) ⟨y, hy, rfl⟩⟩, ⟨y, hy, rfl⟩⟩
 
 theorem cc_arcFace_disjoint : Pairwise fun j j' : Fin (Nat.card {j // D.ccA c X DQ i j}) =>
     Disjoint (D.ccArcFace c X DQ i j) (D.ccArcFace c X DQ i j') := by
