@@ -793,11 +793,11 @@ private theorem measure_symmDiff_rotated_carrier_graph_eq_zero
     (hgraph : Q '' ((fun x => x - ξ) '' S) ∩ ball 0 R = graphOver u (ball 0 R) ∩ ball 0 R)
     (hnull : (μHE[n] : Measure (EuclideanSpace ℝ (Fin (n + ℓ))))
     (symmDiff (M ∩ ball ξ s) (S ∩ ball ξ s)) = 0) :
-    ∀ ρ : ℝ, 0 < ρ → ρ ≤ s → (μHE[n] : Measure (EuclideanSpace ℝ (Fin (n + ℓ))))
+    ∀ ρ : ℝ, ρ ≤ s → (μHE[n] : Measure (EuclideanSpace ℝ (Fin (n + ℓ))))
         (symmDiff (Q '' ((fun x => x - ξ) '' M) ∩ ball 0 ρ)
       (graphOver u {x | x ∈ ball (0 : EuclideanSpace ℝ (Fin n)) ρ ∧
         ‖(finAddEquivProd.symm (x, u x) : EuclideanSpace ℝ (Fin (n + ℓ)))‖ < ρ})) = 0 := by
-  intro ρ hρ hρs
+  intro ρ hρs
   have hnorm : ∀ (x : EuclideanSpace ℝ (Fin n)) (y : EuclideanSpace ℝ (Fin ℓ)), ‖x‖ ≤
       ‖finAddEquivProd.symm (x, y)‖ := by
     intro x y
@@ -1287,8 +1287,8 @@ theorem local_multiplicity_one_of_density_one {U : Set (EuclideanSpace ℝ (Fin 
     · rintro ⟨hzr, hzS, -⟩
       exact ⟨hzS, hzr⟩
   exact ⟨s, hs, hsR, hmult1, hsymm, hweight, hdens1,
-    measure_symmDiff_rotated_carrier_graph_eq_zero M V.supportInDomain hsR
-      hgraph hsymm⟩
+    fun ρ _ hρs => measure_symmDiff_rotated_carrier_graph_eq_zero M V.supportInDomain hsR
+      hgraph hsymm ρ hρs⟩
 
 end Allard
 
