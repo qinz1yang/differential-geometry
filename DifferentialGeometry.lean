@@ -1997,7 +1997,6 @@ public import DifferentialGeometry.Analysis.Heat.Parametrix.BranchEvolution
 public import DifferentialGeometry.Analysis.Heat.Parametrix.BranchFinite
 public import DifferentialGeometry.Analysis.Heat.Parametrix.BranchKernelComparison
 public import DifferentialGeometry.Analysis.Heat.Parametrix.BranchResidualBound
-public import DifferentialGeometry.Analysis.Heat.Parametrix.BranchTransport
 public import DifferentialGeometry.Analysis.Heat.Parametrix.Coefficient
 public import DifferentialGeometry.Analysis.Heat.Parametrix.CoordinateCoefficient
 public import DifferentialGeometry.Analysis.Heat.Parametrix.CoordinateCompatibility
