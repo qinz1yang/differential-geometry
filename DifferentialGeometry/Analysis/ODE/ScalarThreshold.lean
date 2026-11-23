@@ -17,17 +17,16 @@ namespace DifferentialGeometry.Analysis.ODE
 def extinctionThreshold (c A : ℝ) : ℝ :=
   (c ^ (1 / 4 : ℝ) + A / (8 * Real.pi * c ^ (3 / 4 : ℝ))) ^ 4 - c
 
-private theorem fourth_root_pow {x : ℝ} (hx : 0 ≤ x) :
-    (x ^ (1 / 4 : ℝ)) ^ 4 = x := by
-  simpa using Real.rpow_inv_natCast_pow hx (by norm_num : (4 : ℕ) ≠ 0)
-
 theorem extinctionThreshold_nonneg {c A : ℝ} (hc : 0 < c) (hA : 0 ≤ A) :
     0 ≤ extinctionThreshold c A := by
   have hp : 0 < 8 * Real.pi * c ^ (3 / 4 : ℝ) := by positivity
   have hroot : 0 ≤ c ^ (1 / 4 : ℝ) := Real.rpow_nonneg hc.le _
   have h := pow_le_pow_left₀ hroot
     (le_add_of_nonneg_right (div_nonneg hA hp.le)) 4
-  rw [fourth_root_pow hc.le] at h
+  have h4 : (c ^ (1 / 4 : ℝ)) ^ 4 = c := by
+    simpa only [one_div, Nat.cast_ofNat] using
+      Real.rpow_inv_natCast_pow hc.le (by norm_num : (4 : ℕ) ≠ 0)
+  rw [h4] at h
   exact sub_nonneg.mpr h
 
 theorem extinctionThreshold_strictMonoOn {c : ℝ} (hc : 0 < c) :
@@ -45,7 +44,10 @@ theorem extinctionThreshold_strictMonoOn {c : ℝ} (hc : 0 < c) :
 theorem extinctionThreshold_eq_zero_iff {c A : ℝ} (hc : 0 < c) (hA : 0 ≤ A) :
     extinctionThreshold c A = 0 ↔ A = 0 := by
   have hzero : extinctionThreshold c 0 = 0 := by
-    simp only [extinctionThreshold, zero_div, add_zero, fourth_root_pow hc.le, sub_self]
+    have h4 : (c ^ (1 / 4 : ℝ)) ^ 4 = c := by
+      simpa only [one_div, Nat.cast_ofNat] using
+        Real.rpow_inv_natCast_pow hc.le (by norm_num : (4 : ℕ) ≠ 0)
+    simp only [extinctionThreshold, zero_div, add_zero, h4, sub_self]
   constructor
   · intro heq
     by_contra hne
@@ -68,7 +70,10 @@ theorem extinctionThreshold_lt_iff {c A H : ℝ} (hc : 0 < c) (hA : 0 ≤ A)
     add_nonneg (Real.rpow_nonneg hc.le _) (div_nonneg hA (mul_pos hp hc34).le)
   have hroot : 0 ≤ (H + c) ^ (1 / 4 : ℝ) := Real.rpow_nonneg hsum.le _
   have hpowers := pow_lt_pow_iff_left₀ hz hroot (by norm_num : (4 : ℕ) ≠ 0)
-  rw [fourth_root_pow hsum.le] at hpowers
+  have h4 : ((H + c) ^ (1 / 4 : ℝ)) ^ 4 = H + c := by
+    simpa only [one_div, Nat.cast_ofNat] using
+      Real.rpow_inv_natCast_pow hsum.le (by norm_num : (4 : ℕ) ≠ 0)
+  rw [h4] at hpowers
   have hdivide : A / (8 * Real.pi * c ^ (3 / 4 : ℝ)) =
       (A / c ^ (3 / 4 : ℝ)) / (8 * Real.pi) := by ring
   rw [extinctionThreshold, sub_lt_iff_lt_add, hpowers, hdivide]
@@ -97,7 +102,10 @@ theorem extinctionThreshold_mul {c a A : ℝ} (hc : 0 < c) (ha : 0 < a) :
           (8 * Real.pi * (a ^ (3 / 4 : ℝ) * c ^ (3 / 4 : ℝ))) := by rw [hsplit]
       _ = _ := by field_simp [ha34, hc34, Real.pi_ne_zero]
   simp only [extinctionThreshold, Real.mul_rpow ha.le hc.le]
-  rw [hquot, ← mul_add, mul_pow, fourth_root_pow ha.le]
+  have h4 : (a ^ (1 / 4 : ℝ)) ^ 4 = a := by
+    simpa only [one_div, Nat.cast_ofNat] using
+      Real.rpow_inv_natCast_pow ha.le (by norm_num : (4 : ℕ) ≠ 0)
+  rw [hquot, ← mul_add, mul_pow, h4]
   ring
 
 theorem extinctionThreshold_div {c A factor : ℝ} (hc : 0 < c) (hfactor : 0 < factor) :
