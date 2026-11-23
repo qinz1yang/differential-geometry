@@ -44,11 +44,6 @@ private lemma pou_tsupport_subset
     tsupport (pou (I := I) (M := M) γ) ⊆ (chartAt H γ).source :=
   DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M γ
 
-private lemma pou_hasCompactSupport
-    [T2Space M] [SigmaCompactSpace M] [CompactSpace M] (γ : M) :
-    HasCompactSupport (pou (I := I) (M := M) γ) :=
-  (isClosed_tsupport _).isCompact
-
 private lemma hasCompactSupport_chartStrictCutoff
     [T2Space M] [CompactSpace M] (α : M) :
     HasCompactSupport (chartStrictCutoff (I := I) (M := M) α) :=
