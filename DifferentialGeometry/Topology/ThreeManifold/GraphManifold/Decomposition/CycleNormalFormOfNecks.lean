@@ -73,7 +73,7 @@ theorem cycleNormalForm_of_necks (C : BallHandleCycle W)
     neck := M
     neck_source := fun k b => restrictNeck_source_of_subset (N k b) (isOpen_neckDomain ε) (hsub k b)
     neck_disjoint := fun k b k' b' hne =>
-      (hdisj k b k' b' hne).mono (restrictNeck_target_subset _ _) (restrictNeck_target_subset _ _)
+      (hdisj k b k' b' hne).mono inter_subset_left inter_subset_left
     ball := β
     ball_smooth := fun j => (hβ j).1
     ball_mfderiv := fun j => (hβ j).2.1
@@ -95,7 +95,7 @@ theorem cycleNormalForm_of_necks (C : BallHandleCycle W)
       exact hunion k b hq
     neck_pieces := fun k b => by
       rw [hUβ, hUh, hrβ, hrh]
-      exact (inter_subset_inter_left _ (restrictNeck_target_subset _ _)).trans (hpieces k b)
+      exact (inter_subset_inter_left _ inter_subset_left).trans (hpieces k b)
     ball_disjoint := fun j j' hjj' => by
       change Disjoint (range (β j)) (range (β j'))
       rw [hrβ, hrβ]

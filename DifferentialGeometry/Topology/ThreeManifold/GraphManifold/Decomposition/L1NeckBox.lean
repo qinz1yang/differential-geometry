@@ -72,9 +72,6 @@ theorem restrictNeck_source : (restrictNeck Φ s hs).source = Φ.source ∩ s :=
 theorem restrictNeck_source_of_subset (hsub : s ⊆ Φ.source) : (restrictNeck Φ s hs).source = s :=
   inter_eq_right.mpr hsub
 
-theorem restrictNeck_target_subset : (restrictNeck Φ s hs).target ⊆ Φ.target :=
-  inter_subset_left
-
 end restrictNeck
 
 def cylTangentEquiv :
