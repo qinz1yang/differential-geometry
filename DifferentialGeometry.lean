@@ -23891,7 +23891,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BallCyclePair
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallDensity
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallGluing
-public import DifferentialGeometry.Topology.PiecewiseLinear.BallGluingManifold
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallGluingTwo
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallHomotopy
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallInterior
