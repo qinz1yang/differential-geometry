@@ -305,27 +305,18 @@ attribute [instance] BlockData.fintypeι BlockData.fintypeγ BlockData.fintypeη
 
 variable {W : CompactCarrier.{u}} (S : BlockData W)
 
-open scoped Classical in
-def eι : Fin (Fintype.card S.ι) ≃ S.ι := (Fintype.equivFin S.ι).symm
-
-open scoped Classical in
-def eσ : Fin (Fintype.card (S.γ ⊕ S.η)) ≃ S.γ ⊕ S.η := (Fintype.equivFin (S.γ ⊕ S.η)).symm
-
-open scoped Classical in
-def eε : Fin (Fintype.card S.ε) ≃ S.ε := (Fintype.equivFin S.ε).symm
-
-def sideEquiv : (Σ J : Fin (Fintype.card S.ι), Fin (S.kind (S.eι J))) ≃ Σ x, Fin (S.kind x) :=
-  Equiv.sigmaCongrLeft (β := fun x => Fin (S.kind x)) S.eι
+def sideEquiv : (Σ J : Fin (Fintype.card S.ι), Fin (S.kind (((Fintype.equivFin S.ι).symm) J))) ≃ Σ x, Fin (S.kind x) :=
+  Equiv.sigmaCongrLeft (β := fun x => Fin (S.kind x)) ((Fintype.equivFin S.ι).symm)
 
 theorem transport (P : ∀ x : S.ι, Fin (S.kind x) → Prop) (w : Σ x, Fin (S.kind x)) :
-    P (S.eι (S.sideEquiv.symm w).1) (S.sideEquiv.symm w).2 ↔ P w.1 w.2 := by
+    P (((Fintype.equivFin S.ι).symm) (S.sideEquiv.symm w).1) (S.sideEquiv.symm w).2 ↔ P w.1 w.2 := by
   obtain ⟨σ, rfl⟩ := S.sideEquiv.surjective w
   rw [Equiv.symm_apply_apply]
   rfl
 
 theorem map_collar_symm (w : Σ x, Fin (S.kind x)) (p : Circle × EuclideanHalfSpace 1)
     (v : Circle) :
-    S.map (S.eι (S.sideEquiv.symm w).1) ((S.base (S.eι (S.sideEquiv.symm w).1)).collar
+    S.map (((Fintype.equivFin S.ι).symm) (S.sideEquiv.symm w).1) ((S.base (((Fintype.equivFin S.ι).symm) (S.sideEquiv.symm w).1)).collar
       (S.sideEquiv.symm w).2 p, v) = S.map w.1 ((S.base w.1).collar w.2 p, v) :=
   (S.transport (fun x l => S.map x ((S.base x).collar l p, v) =
     S.map w.1 ((S.base w.1).collar w.2 p, v)) w).mpr rfl
@@ -411,68 +402,68 @@ theorem allSeam_interior (c : S.γ ⊕ S.η) : (S.allSeam c).target ⊆ W.interi
 
 theorem sides_bijective_aux :
     Bijective (Sum.elim (uncurry fun (c : Fin (Fintype.card (S.γ ⊕ S.η))) b =>
-      S.sideEquiv.symm (S.allSide (S.eσ c) b)) fun e => S.sideEquiv.symm (S.ext (S.eε e))) := by
+      S.sideEquiv.symm (S.allSide (((Fintype.equivFin (S.γ ⊕ S.η)).symm) c) b)) fun e => S.sideEquiv.symm (S.ext (((Fintype.equivFin S.ε).symm) e))) := by
   let r : (S.γ ⊕ S.η) × Bool ⊕ S.ε ≃ S.γ × Bool ⊕ (S.η × Bool ⊕ S.ε) :=
     (Equiv.sumCongr (Equiv.sumProdDistrib S.γ S.η Bool) (Equiv.refl S.ε)).trans
       (Equiv.sumAssoc _ _ _)
   have h : (Sum.elim (uncurry fun (c : Fin (Fintype.card (S.γ ⊕ S.η))) b =>
-      S.sideEquiv.symm (S.allSide (S.eσ c) b)) fun e => S.sideEquiv.symm (S.ext (S.eε e))) =
+      S.sideEquiv.symm (S.allSide (((Fintype.equivFin (S.γ ⊕ S.η)).symm) c) b)) fun e => S.sideEquiv.symm (S.ext (((Fintype.equivFin S.ε).symm) e))) =
       S.sideEquiv.symm ∘ Sum.elim (uncurry S.side) (Sum.elim (uncurry S.gside) S.ext) ∘ r ∘
-        (Equiv.sumCongr (Equiv.prodCongr S.eσ (Equiv.refl Bool)) S.eε) := by
+        (Equiv.sumCongr (Equiv.prodCongr ((Fintype.equivFin (S.γ ⊕ S.η)).symm) (Equiv.refl Bool)) ((Fintype.equivFin S.ε).symm)) := by
     funext z
     rcases z with ⟨c, b⟩ | e
-    · change S.sideEquiv.symm (S.allSide (S.eσ c) b) = S.sideEquiv.symm
-        (Sum.elim (uncurry S.side) (Sum.elim (uncurry S.gside) S.ext) (r (Sum.inl (S.eσ c, b))))
-      rcases S.eσ c with c' | c' <;> rfl
+    · change S.sideEquiv.symm (S.allSide (((Fintype.equivFin (S.γ ⊕ S.η)).symm) c) b) = S.sideEquiv.symm
+        (Sum.elim (uncurry S.side) (Sum.elim (uncurry S.gside) S.ext) (r (Sum.inl (((Fintype.equivFin (S.γ ⊕ S.η)).symm) c, b))))
+      rcases ((Fintype.equivFin (S.γ ⊕ S.η)).symm) c with c' | c' <;> rfl
     · rfl
   rw [h]
   exact S.sideEquiv.symm.bijective.comp (S.sides_bijective.comp (r.bijective.comp
-    (Equiv.sumCongr (Equiv.prodCongr S.eσ (Equiv.refl Bool)) S.eε).bijective))
+    (Equiv.sumCongr (Equiv.prodCongr ((Fintype.equivFin (S.γ ⊕ S.η)).symm) (Equiv.refl Bool)) ((Fintype.equivFin S.ε).symm)).bijective))
 
 def toSystem : EmbeddedPieceSystem W where
   count := Fintype.card S.ι
   count_pos := by
     have := S.nonempty
     exact Fintype.card_pos
-  kind J := S.kind (S.eι J)
+  kind J := S.kind (((Fintype.equivFin S.ι).symm) J)
   kind_mem J := S.kind_mem _
-  base J := S.base (S.eι J)
-  map J := S.map (S.eι J)
+  base J := S.base (((Fintype.equivFin S.ι).symm) J)
+  map J := S.map (((Fintype.equivFin S.ι).symm) J)
   smooth J := S.smooth _
   mfderiv_bijective J := S.mfderiv_bijective _
   covers := by
     rw [← S.covers]
-    exact S.eι.surjective.iUnion_comp fun x => range (S.map x)
+    exact ((Fintype.equivFin S.ι).symm).surjective.iUnion_comp fun x => range (S.map x)
   seamCount := Fintype.card (S.γ ⊕ S.η)
-  side c b := S.sideEquiv.symm (S.allSide (S.eσ c) b)
+  side c b := S.sideEquiv.symm (S.allSide (((Fintype.equivFin (S.γ ⊕ S.η)).symm) c) b)
   externalCount := Fintype.card S.ε
-  externalSide e := S.sideEquiv.symm (S.ext (S.eε e))
+  externalSide e := S.sideEquiv.symm (S.ext (((Fintype.equivFin S.ε).symm) e))
   sides_bijective := S.sides_bijective_aux
-  matching c := S.allMatching (S.eσ c)
-  seam c := S.allSeam (S.eσ c)
+  matching c := S.allMatching (((Fintype.equivFin (S.γ ⊕ S.η)).symm) c)
+  seam c := S.allSeam (((Fintype.equivFin (S.γ ⊕ S.η)).symm) c)
   seam_source c := S.allSeam_source _
   seam_neg c t s hs hs1 := (S.allSeam_neg _ t s hs hs1).trans (S.map_collar_symm _ _ _).symm
   seam_pos c t s hs hs1 := (S.allSeam_pos _ t s hs hs1).trans (S.map_collar_symm _ _ _).symm
   seam_interior c := S.allSeam_interior _
   external_local e t := (S.transport (fun x l => IsLocalDiffeomorphAt
     ((SurfaceModel.model (S.base x).surface.kind).prod (𝓡 1)) W.model ∞
-    (S.map x) ((S.base x).collar l (t.1, halfZero), t.2)) (S.ext (S.eε e))).mpr
+    (S.map x) ((S.base x).collar l (t.1, halfZero), t.2)) (S.ext (((Fintype.equivFin S.ε).symm) e))).mpr
       (S.external_local _ t)
   overlap J J' q q' h := by
     rcases S.overlap _ _ q q' h with h' | ⟨c, t, h'⟩ | ⟨c, t, h'⟩
     · left
-      have h1 : S.eι J = S.eι J' := congrArg Sigma.fst h'
-      obtain rfl : J = J' := S.eι.injective h1
+      have h1 : ((Fintype.equivFin S.ι).symm) J = ((Fintype.equivFin S.ι).symm) J' := congrArg Sigma.fst h'
+      obtain rfl : J = J' := ((Fintype.equivFin S.ι).symm).injective h1
       have h2 := (Sigma.mk.inj_iff.mp h').2
       rw [eq_of_heq h2]
     · right
-      refine ⟨S.eσ.symm (Sum.inl c), t, ?_⟩
+      refine ⟨((Fintype.equivFin (S.γ ⊕ S.η)).symm).symm (Sum.inl c), t, ?_⟩
       rw [Equiv.apply_symm_apply]
       change _ = S.seam c (t, 0)
       rw [(S.seam_spec c).2.1, mul_zero, S.flow_zero]
       exact h'
     · right
-      refine ⟨S.eσ.symm (Sum.inr c), t, ?_⟩
+      refine ⟨((Fintype.equivFin (S.γ ⊕ S.η)).symm).symm (Sum.inr c), t, ?_⟩
       rw [Equiv.apply_symm_apply]
       exact h'
 
@@ -482,7 +473,7 @@ theorem toSystem_external_collar (e : Fin S.toSystem.externalCount)
     (p : Circle × EuclideanHalfSpace 1) (v : Circle) :
     S.toSystem.map (S.toSystem.externalSide e).1
       ((S.toSystem.base _).collar (S.toSystem.externalSide e).2 p, v) =
-        S.map (S.ext (S.eε e)).1 ((S.base _).collar (S.ext (S.eε e)).2 p, v) :=
+        S.map (S.ext (((Fintype.equivFin S.ε).symm) e)).1 ((S.base _).collar (S.ext (((Fintype.equivFin S.ε).symm) e)).2 p, v) :=
   S.map_collar_symm _ p v
 
 end BlockData
@@ -500,7 +491,7 @@ def _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.Wiring.BlockData.
         T.sideCollar (port e).val p) :
     T.ComponentRefinement i where
   system := S.toSystem
-  port := S.eε.trans port
+  port := ((Fintype.equivFin S.ε).symm).trans port
   port_collar l p hp := (congrArg Subtype.val (S.toSystem_external_collar l _ _)).trans
     (hport _ p hp)
 
