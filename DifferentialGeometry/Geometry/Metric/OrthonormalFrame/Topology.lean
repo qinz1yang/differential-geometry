@@ -31,16 +31,15 @@ instance instMetricSpace : MetricSpace (E ≃ₗᵢ[k] F) where
     rw [h, zero_mul] at hv
     exact le_antisymm hv (norm_nonneg _)
 
-theorem isometry_toContinuousLinearMap :
-    Isometry (fun e : E ≃ₗᵢ[k] F => (e : E →L[k] F)) := fun _ _ => rfl
-
 theorem continuous_toContinuousLinearMap :
     Continuous (fun e : E ≃ₗᵢ[k] F => (e : E →L[k] F)) :=
-  isometry_toContinuousLinearMap.continuous
+  ((PseudoMetricSpace.isometry_induced (fun e : E ≃ₗᵢ[k] F => (e : E →L[k] F)) :
+    Isometry (fun e : E ≃ₗᵢ[k] F => (e : E →L[k] F)))).continuous
 
 theorem continuous_iff {X : Type*} [TopologicalSpace X] {f : X → E ≃ₗᵢ[k] F} :
     Continuous f ↔ Continuous (fun x => (f x : E →L[k] F)) :=
-  isometry_toContinuousLinearMap.isEmbedding.isInducing.continuous_iff
+  ((PseudoMetricSpace.isometry_induced (fun e : E ≃ₗᵢ[k] F => (e : E →L[k] F)) :
+    Isometry (fun e : E ≃ₗᵢ[k] F => (e : E →L[k] F)))).isEmbedding.isInducing.continuous_iff
 
 theorem continuous_apply : Continuous (fun z : (E ≃ₗᵢ[k] F) × E => z.1 z.2) :=
   (continuous_toContinuousLinearMap.comp continuous_fst).clm_apply continuous_snd
@@ -84,8 +83,11 @@ variable {k E F : Type*} [NontriviallyNormedField k]
   [NormedAddCommGroup E] [NormedSpace k E] [NormedAddCommGroup F] [NormedSpace k F]
 
 theorem dist_symm (e f : E ≃ₗᵢ[k] F) : dist e.symm f.symm = dist e f := by
-  rw [← isometry_toContinuousLinearMap.dist_eq e.symm f.symm,
-    ← isometry_toContinuousLinearMap.dist_eq e f, dist_eq_norm, dist_eq_norm]
+  rw [← ((PseudoMetricSpace.isometry_induced (fun e : F ≃ₗᵢ[k] E => (e : F →L[k] E)) :
+      Isometry (fun e : F ≃ₗᵢ[k] E => (e : F →L[k] E)))).dist_eq e.symm f.symm,
+    ← ((PseudoMetricSpace.isometry_induced (fun e : E ≃ₗᵢ[k] F => (e : E →L[k] F)) :
+      Isometry (fun e : E ≃ₗᵢ[k] F => (e : E →L[k] F)))).dist_eq e f,
+    dist_eq_norm, dist_eq_norm]
   have h : (e.symm : F →L[k] E) - (f.symm : F →L[k] E) =
       (e.symm : F →L[k] E).comp
         (((f : E →L[k] F) - (e : E →L[k] F)).comp (f.symm : F →L[k] E)) := by
