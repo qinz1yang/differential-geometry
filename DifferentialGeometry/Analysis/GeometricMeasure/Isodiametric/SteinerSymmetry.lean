@@ -22,10 +22,6 @@ def coordinateReflection {n : ℕ} (j : Fin n) (x : EuclideanSpace ℝ (Fin n)) 
     (x : EuclideanSpace ℝ (Fin n)) : coordinateReflection j x j = -x j := by
   simp [coordinateReflection]
 
-theorem coordinateReflection_of_ne {n : ℕ} {i j : Fin n} (hij : i ≠ j)
-    (x : EuclideanSpace ℝ (Fin n)) : coordinateReflection j x i = x i :=
-  Function.update_of_ne hij _ _
-
 @[simp] theorem coordinateReflection_involutive {n : ℕ} (j : Fin n)
     (x : EuclideanSpace ℝ (Fin n)) :
     coordinateReflection j (coordinateReflection j x) = x := by
@@ -33,7 +29,7 @@ theorem coordinateReflection_of_ne {n : ℕ} {i j : Fin n} (hij : i ≠ j)
   by_cases hij : i = j
   · subst i
     simp
-  · simp only [coordinateReflection_of_ne hij]
+  · simp only [coordinateReflection, Function.update_of_ne hij]
 
 theorem continuous_coordinateReflection {n : ℕ} (j : Fin n) :
     Continuous (coordinateReflection j : EuclideanSpace ℝ (Fin n) → _) := by
@@ -100,7 +96,7 @@ theorem steinerSymmetrization_preserves_reflection {n : ℕ} {i j : Fin n}
   intro x hx
   change coordinateReflection i x j ∈
     centeredSlice (coordinateSlice j A (coordinateReflection i x))
-  rw [coordinateReflection_of_ne hij.symm, coordinateSlice_reflection_of_symmetry hij hA]
+  rw [show (coordinateReflection i x).ofLp j = x.ofLp j from by simpa only [coordinateReflection] using Function.update_of_ne hij.symm (-x i) x.ofLp, coordinateSlice_reflection_of_symmetry hij hA]
   exact hx
 
 private theorem coordinate_reflection_mem_closure {n : ℕ} (i : Fin n)
