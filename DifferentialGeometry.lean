@@ -12179,7 +12179,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitCap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitDistance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitPersistence
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitRicciUpperBoundLastSlab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitScalarCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitStayEstimate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitStayNumerics
