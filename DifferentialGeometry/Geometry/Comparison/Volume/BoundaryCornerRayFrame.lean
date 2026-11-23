@@ -1,17 +1,821 @@
 module
 
-public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCommonPoleInitialFrame
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleJacobiFrame
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthCovariantPairing
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCommonPoleFamily
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthPhaseContinuation
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthPhaseInitial
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthRadialPairing
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalPoleContinuity
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseBirthDensity
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalChartNormalFrame
 public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothAgreement
 public import DifferentialGeometry.Geometry.Geodesic.ParallelNormal
 public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 public import DifferentialGeometry.Geometry.Curve.Reparametrization
+public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 
 @[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
+
+open Bundle Manifold Set
+open scoped Manifold ContDiff Topology
+open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+
+namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+
+variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
+  [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
+
+theorem boundaryPoleJacobiLinear_wronskian_zero
+    (G : SmoothRiemannianMetric 𝓘(ℝ, E) E) (y v w z : E) (t : ℝ)
+    (ht : ((⟨y, v⟩ : TangentBundle 𝓘(ℝ, E) E), t) ∈ G.geodesicFlowDomain) :
+    jacobiWronskian G (boundaryPoleFlowFamily G y v)
+      (fun r => boundaryPoleJacobiLinear (E := E) G y v r w)
+      (fun r => boundaryPoleJacobiLinear (E := E) G y v r z) t = 0 := by
+  let γ := boundaryPoleFlowFamily G y v
+  let s := maximalIntegralCurveInterval G.geodesicSpray
+    (⟨y, v⟩ : TangentBundle 𝓘(ℝ, E) E)
+  have hzero : (0 : ℝ) ∈ s := G.mem_geodesicFlowDomain_zero (r := ⊤) le_top _
+  have hs : Convex ℝ s := ordConnected_maximalIntegralCurveInterval.convex
+  have hfield (u : E) (a : ℝ) (ha : a ∈ s) :
+      ContMDiffAt 𝓘(ℝ) (𝓘(ℝ, E)).tangent ∞
+        (fun r => (⟨γ r, boundaryPoleJacobiLinear (E := E) G y v r u⟩ :
+          TangentBundle 𝓘(ℝ, E) E)) a :=
+    (boundaryPoleJacobiLinear_jacobi (E := E) G y v u a ha).2
+  have hγ (a : ℝ) (ha : a ∈ s) : ContMDiffAt 𝓘(ℝ) 𝓘(ℝ, E) 1 γ a :=
+    ((contMDiff_proj (TangentSpace 𝓘(ℝ, E) : E → Type _)).contMDiffAt.comp a
+      (hfield 0 a ha)).of_le (by norm_num)
+  have hJ (u : E) (a : ℝ) (ha : a ∈ s) :
+      MDifferentiableAt 𝓘(ℝ) (𝓘(ℝ, E)).tangent
+        (fun r => (⟨γ r, boundaryPoleJacobiLinear (E := E) G y v r u⟩ :
+          TangentBundle 𝓘(ℝ, E) E)) a :=
+    (hfield u a ha).mdifferentiableAt (by simp)
+  have hDJ (u : E) (a : ℝ) (ha : a ∈ s) :
+      MDifferentiableAt 𝓘(ℝ) (𝓘(ℝ, E)).tangent
+        (fun r => (⟨γ r, covDerivAlong G γ
+          (fun r => boundaryPoleJacobiLinear (E := E) G y v r u) r⟩ :
+          TangentBundle 𝓘(ℝ, E) E)) a := by
+    have hregular := contMDiffAt_covDerivAlong G (m := 1) (n := 2)
+      (by norm_num) ((hfield u a ha).of_le (by norm_num))
+    exact hregular.mdifferentiableAt (by norm_num)
+  have hJac (u : E) (a : ℝ) (ha : a ∈ interior s) :
+      IsJacobiAt G γ (fun r => boundaryPoleJacobiLinear (E := E) G y v r u) a := by
+    have ham : a ∈ s := interior_subset ha
+    exact (boundaryPoleJacobiLinear_jacobi (E := E) G y v u a ham).1
+  exact jacobiWronskian_eq_zero_of_isJacobiAt G γ
+    (fun r => boundaryPoleJacobiLinear (E := E) G y v r w)
+    (fun r => boundaryPoleJacobiLinear (E := E) G y v r z)
+    hs hγ (hJ w) (hJ z) (hDJ w) (hDJ z) (hJac w) (hJac z) hzero ht
+    (boundaryPoleJacobiLinear_initial (E := E) G y v w).1
+    (boundaryPoleJacobiLinear_initial (E := E) G y v z).1
+
+end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+
+open Bundle Filter Manifold Set TopologicalSpace
+open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open scoped Manifold ContDiff Topology
+open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Boundary
+open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+
+namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+
+variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
+  [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
+  {H : Type*} [modelTopology : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [modelBoundary : HasSmoothBoundary E H I]
+  {M : Type*} [manifoldTopology : TopologicalSpace M] [manifoldCharts : ChartedSpace H M]
+  [manifoldSmooth : IsManifold I ∞ M] [manifoldT2 : T2Space M]
+
+theorem exists_boundary_common_wronskian_frame (g : SmoothRiemannianMetric I M) (p : M)
+    (b : modelBoundary.boundaryE) (hb : extChartAt I p p = modelBoundaryParam I b) :
+    let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
+      (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
+    letI := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
+    letI := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
+    let k := boundaryInteriorAtlasMetric g
+    ∃ G : SmoothRiemannianMetric 𝓘(ℝ, E) E, RiemannianMetricComplete G ∧
+      ∃ O : Opens E, extChartAt I p p ∈ O ∧
+        (∀ y ∈ (O : Set E) ∩ range I, ∀ z w : E,
+          G.inner y z w = DifferentialGeometry.Geometry.Connection.metricFlatModelInChart
+            g p y z w) ∧
+        ∃ V : Opens (E × ℝ), ∃ ρ : E × ℝ → U,
+          ContMDiffOn (𝓘(ℝ, E).prod 𝓘(ℝ)) 𝓘(ℝ, E) ∞ ρ V ∧
+          (∀ q ∈ V,
+            ((⟨extChartAt I p p, q.1⟩ : TangentBundle 𝓘(ℝ, E) E), q.2) ∈
+              G.geodesicFlowDomain ∧
+            boundaryPoleFlowFamily G (extChartAt I p p) q.1 q.2 ∈
+              (O : Set E) ∩ interior (extChartAt I p).target ∧
+            (ρ q : M) = (extChartAt I p).symm
+              (boundaryPoleFlowFamily G (extChartAt I p p) q.1 q.2) ∧
+            HasGeodesicEquationAt k (fun t => ρ (q.1, t)) q.2) ∧
+          (∀ q ∈ V, ∀ w : E,
+            IsJacobiAt k (fun r => ρ (q.1, r))
+                (fun r => boundaryJointJacobiLinear (I := 𝓘(ℝ, E)) ρ q.1 r w) q.2 ∧
+              ContMDiffAt 𝓘(ℝ) (𝓘(ℝ, E)).tangent ∞
+                (fun r => (⟨ρ (q.1, r), boundaryJointJacobiLinear
+                  (I := 𝓘(ℝ, E)) ρ q.1 r w⟩ : TangentBundle 𝓘(ℝ, E) U)) q.2) ∧
+          (∀ q ∈ V, ∀ w z : E,
+            jacobiWronskian k (fun r => ρ (q.1, r))
+              (fun r => boundaryJointJacobiLinear (I := 𝓘(ℝ, E)) ρ q.1 r w)
+              (fun r => boundaryJointJacobiLinear (I := 𝓘(ℝ, E)) ρ q.1 r z) q.2 = 0) ∧
+          ∀ v : E, (∃ w : modelBoundary.boundaryE, ∃ c : ℝ, 0 < c ∧
+            v = fderiv ℝ (modelBoundaryParam I) b w + c • modelBoundary.inwardCoordE) →
+            ∃ ε : ℝ, 0 < ε ∧ ∀ t ∈ Ioo 0 ε, (v, t) ∈ V := by
+  let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
+    (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
+  let := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
+  let := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
+  let k := boundaryInteriorAtlasMetric g
+  dsimp only
+  obtain ⟨G, hcomplete, O, hpO, hG, V, ρ, hρ, hall, hbirth⟩ :=
+    exists_boundary_common_pole_family g p b hb
+  let y := extChartAt I p p
+  have hgeo : ∀ q ∈ V, HasGeodesicEquationAt k (fun r => ρ (q.1, r)) q.2 :=
+    fun q hq => (hall q hq).2.2.2
+  have hpair := boundaryBirthJacobi_covariant_pairing g p G O hG V ρ hρ
+    (fun q hq => ⟨(hall q hq).2.1, (hall q hq).2.2.1⟩)
+  refine ⟨G, hcomplete, O, hpO, hG, V, ρ, hρ, hall, ?_, ?_, hbirth⟩
+  · intro q hq w
+    exact boundaryJointJacobiLinear_jacobi k V ρ hρ hgeo q.1 w q.2 hq
+  · intro q hq w z
+    let γ := fun r => ρ (q.1, r)
+    let Jw := fun r => boundaryJointJacobiLinear (I := 𝓘(ℝ, E)) ρ q.1 r w
+    let Jz := fun r => boundaryJointJacobiLinear (I := 𝓘(ℝ, E)) ρ q.1 r z
+    let Γ := boundaryPoleFlowFamily G y q.1
+    let Pw := fun r => boundaryPoleJacobiLinear (E := E) G y q.1 r w
+    let Pz := fun r => boundaryPoleJacobiLinear (E := E) G y q.1 r z
+    have hleft := hpair q hq w z
+    have hright : k.inner (γ q.2) (Jw q.2) (covDerivAlong k γ Jz q.2) =
+        G.inner (Γ q.2) (covDerivAlong G Γ Pz q.2) (Pw q.2) :=
+      (k.symm (γ q.2) (Jw q.2) (covDerivAlong k γ Jz q.2)).trans (hpair q hq z w)
+    have hzero := boundaryPoleJacobiLinear_wronskian_zero G y q.1 w z q.2 (hall q hq).1
+    change jacobiWronskian k γ Jw Jz q.2 = 0
+    calc
+      _ = G.inner (Γ q.2) (covDerivAlong G Γ Pw q.2) (Pz q.2) -
+          G.inner (Γ q.2) (covDerivAlong G Γ Pz q.2) (Pw q.2) :=
+        congrArg₂ (fun a b : ℝ => a - b) hleft hright
+      _ = jacobiWronskian G Γ Pw Pz q.2 :=
+        congrArg (fun a : ℝ => G.inner (Γ q.2) (covDerivAlong G Γ Pw q.2) (Pz q.2) - a)
+          (G.symm (Γ q.2) (covDerivAlong G Γ Pz q.2) (Pw q.2))
+      _ = 0 := hzero
+
+end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+
+open Bundle Filter Manifold Set TopologicalSpace
+open scoped Manifold ContDiff Topology
+open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+
+namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+
+variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
+  [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
+
+section NativePhase
+
+variable {H : Type*} [modelTopology : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [modelBoundaryless : I.Boundaryless] {N : Type*} [interiorTopology : TopologicalSpace N]
+  [interiorCharts : ChartedSpace H N] [interiorSmooth : IsManifold I ∞ N]
+  [interiorT2 : T2Space N]
+
+theorem boundaryPhaseJacobiLinear_wronskian_constant (g : SmoothRiemannianMetric I N)
+    (W : Opens E) (σ : E → TangentBundle I N)
+    (hσ : ContMDiffOn 𝓘(ℝ, E) I.tangent ∞ σ W) (v : E) (hv : v ∈ W)
+    (w z : E) (t : ℝ) (ht : (σ v, t) ∈ g.geodesicFlowDomain) :
+    jacobiWronskian g (fun r => boundaryPhasePoint g σ v r)
+        (fun r => boundaryPhaseJacobiLinear g σ v r w)
+        (fun r => boundaryPhaseJacobiLinear g σ v r z) t =
+      jacobiWronskian g (fun r => boundaryPhasePoint g σ v r)
+        (fun r => boundaryPhaseJacobiLinear g σ v r w)
+        (fun r => boundaryPhaseJacobiLinear g σ v r z) 0 := by
+  let γ := fun r => boundaryPhasePoint g σ v r
+  let s := maximalIntegralCurveInterval g.geodesicSpray (σ v)
+  have hzero : (0 : ℝ) ∈ s := g.mem_geodesicFlowDomain_zero (r := ⊤) le_top _
+  have hs : Convex ℝ s := ordConnected_maximalIntegralCurveInterval.convex
+  have hfield (u : E) (a : ℝ) (ha : a ∈ s) :
+      ContMDiffAt 𝓘(ℝ) I.tangent ∞
+        (fun r => (⟨γ r, boundaryPhaseJacobiLinear g σ v r u⟩ : TangentBundle I N)) a :=
+    (boundaryPhaseJacobiLinear_jacobi g W σ hσ v hv u a ha).2
+  have hγ (a : ℝ) (ha : a ∈ s) : ContMDiffAt 𝓘(ℝ) I 1 γ a :=
+    ((contMDiff_proj (TangentSpace I : N → Type _)).contMDiffAt.comp a
+      (hfield 0 a ha)).of_le (by norm_num)
+  have hJ (u : E) (a : ℝ) (ha : a ∈ s) :
+      MDifferentiableAt 𝓘(ℝ) I.tangent
+        (fun r => (⟨γ r, boundaryPhaseJacobiLinear g σ v r u⟩ : TangentBundle I N)) a :=
+    (hfield u a ha).mdifferentiableAt (by simp)
+  have hDJ (u : E) (a : ℝ) (ha : a ∈ s) :
+      MDifferentiableAt 𝓘(ℝ) I.tangent
+        (fun r => (⟨γ r, covDerivAlong g γ
+          (fun r => boundaryPhaseJacobiLinear g σ v r u) r⟩ : TangentBundle I N)) a := by
+    have hregular := contMDiffAt_covDerivAlong g (m := 1) (n := 2)
+      (by norm_num) ((hfield u a ha).of_le (by norm_num))
+    exact hregular.mdifferentiableAt (by norm_num)
+  have hJac (u : E) (a : ℝ) (ha : a ∈ interior s) :
+      IsJacobiAt g γ (fun r => boundaryPhaseJacobiLinear g σ v r u) a := by
+    have ham : a ∈ s := interior_subset ha
+    exact (boundaryPhaseJacobiLinear_jacobi g W σ hσ v hv u a ham).1
+  exact jacobiWronskian_eq_of_isJacobiAt g γ
+    (fun r => boundaryPhaseJacobiLinear g σ v r w)
+    (fun r => boundaryPhaseJacobiLinear g σ v r z)
+    hs hγ (hJ w) (hJ z) (hDJ w) (hDJ z) (hJac w) (hJac z) (a := 0) (t := t) hzero ht
+
+end NativePhase
+
+section OriginalBirth
+
+open DifferentialGeometry.Geometry.Boundary
+open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+
+variable {H : Type*} [modelTopology : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [modelBoundary : HasSmoothBoundary E H I]
+  {M : Type*} [manifoldTopology : TopologicalSpace M] [manifoldCharts : ChartedSpace H M]
+  [manifoldSmooth : IsManifold I ∞ M] [manifoldT2 : T2Space M]
+
+theorem exists_boundary_common_phase_wronskian (g : SmoothRiemannianMetric I M) (p : M)
+    (b : modelBoundary.boundaryE) (hb : extChartAt I p p = modelBoundaryParam I b) :
+    let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
+      (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
+    letI := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
+    letI := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
+    let k := boundaryInteriorAtlasMetric g
+    ∃ G : SmoothRiemannianMetric 𝓘(ℝ, E) E, RiemannianMetricComplete G ∧
+      ∃ O : Opens E, extChartAt I p p ∈ O ∧
+        (∀ y ∈ (O : Set E) ∩ range I, ∀ z w : E,
+          G.inner y z w = DifferentialGeometry.Geometry.Connection.metricFlatModelInChart
+            g p y z w) ∧
+        ∃ V : Opens (E × ℝ), ∃ ρ : E × ℝ → U,
+          ContMDiffOn (𝓘(ℝ, E).prod 𝓘(ℝ)) 𝓘(ℝ, E) ∞ ρ V ∧
+          (∀ q ∈ V,
+            ((⟨extChartAt I p p, q.1⟩ : TangentBundle 𝓘(ℝ, E) E), q.2) ∈
+              G.geodesicFlowDomain ∧
+            boundaryPoleFlowFamily G (extChartAt I p p) q.1 q.2 ∈
+              (O : Set E) ∩ interior (extChartAt I p).target ∧
+            (ρ q : M) = (extChartAt I p).symm
+              (boundaryPoleFlowFamily G (extChartAt I p p) q.1 q.2) ∧
+            HasGeodesicEquationAt k (fun t => ρ (q.1, t)) q.2) ∧
+          ∀ v : E, (∃ w : modelBoundary.boundaryE, ∃ c : ℝ, 0 < c ∧
+            v = fderiv ℝ (modelBoundaryParam I) b w + c • modelBoundary.inwardCoordE) →
+            ∃ a : ℝ, 0 < a ∧ ∃ σ : E → TangentBundle 𝓘(ℝ, E) U,
+              ∃ W : Opens E, ∃ ε : ℝ, v ∈ W ∧ 0 < ε ∧
+                ContMDiffOn 𝓘(ℝ, E) (𝓘(ℝ, E)).tangent ∞ σ W ∧
+                (∀ u ∈ W, (u, a) ∈ V ∧ (σ u).proj = ρ (u, a)) ∧
+                (∀ u ∈ W, ∀ r ∈ Metric.ball (0 : ℝ) ε,
+                  (σ u, r) ∈ k.geodesicFlowDomain ∧
+                  boundaryPhasePoint k σ u r = ρ (u, r + a) ∧
+                  ∀ w : E, (boundaryPhaseJacobiLinear k σ u r w : E) =
+                    boundaryJointJacobiLinear (I := 𝓘(ℝ, E)) ρ u (r + a) w) ∧
+                ∀ u ∈ W, ∀ w z : E, ∀ t : ℝ, (σ u, t) ∈ k.geodesicFlowDomain →
+                  jacobiWronskian k (fun r => boundaryPhasePoint k σ u r)
+                    (fun r => boundaryPhaseJacobiLinear k σ u r w)
+                    (fun r => boundaryPhaseJacobiLinear k σ u r z) t = 0 := by
+  let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
+    (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
+  let := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
+  let := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
+  let k := boundaryInteriorAtlasMetric g
+  dsimp only
+  obtain ⟨G, hcomplete, O, hpO, hG, V, ρ, hρ, hall, _hJac, hWr, hbirth⟩ :=
+    exists_boundary_common_wronskian_frame g p b hb
+  refine ⟨G, hcomplete, O, hpO, hG, V, ρ, hρ, hall, ?_⟩
+  intro v hin
+  obtain ⟨δ, hδ, hentry⟩ := hbirth v hin
+  let a := δ / 2
+  have ha : (v, a) ∈ V := hentry a ⟨by dsimp only [a]; linarith,
+    by dsimp only [a]; linarith⟩
+  obtain ⟨σ, W, ε, hv, hε, hσ, hseed, hmatch, _hPhaseJac⟩ :=
+    boundaryBirth_phase_continuation g V ρ hρ
+      (fun q hq => (hall q hq).2.2.2) v a ha
+  refine ⟨a, by dsimp only [a]; linarith, σ, W, ε, hv, hε, hσ, hseed, hmatch, ?_⟩
+  intro u hu w z t ht
+  have hball : (0 : ℝ) ∈ Metric.ball 0 ε := by simpa using hε
+  have hcurve : (fun r => boundaryPhasePoint k σ u r) =ᶠ[𝓝 (0 : ℝ)]
+      (fun r => ρ (u, r + a)) :=
+    eventually_of_mem (Metric.isOpen_ball.mem_nhds hball)
+      (fun r hr => (hmatch u hu r hr).2.1)
+  have hcov (d : E) : covDerivAlong k (fun r => boundaryPhasePoint k σ u r)
+      (fun r => boundaryPhaseJacobiLinear k σ u r d) 0 =
+      covDerivAlong k (fun r => ρ (u, r))
+        (fun r => boundaryJointJacobiLinear (I := 𝓘(ℝ, E)) ρ u r d) a := by
+    have hfield : ∀ᶠ r in 𝓝 (0 : ℝ), (boundaryPhaseJacobiLinear k σ u r d : E) =
+        boundaryJointJacobiLinear (I := 𝓘(ℝ, E)) ρ u (r + a) d :=
+      eventually_of_mem (Metric.isOpen_ball.mem_nhds hball)
+        (fun r hr => (hmatch u hu r hr).2.2 d)
+    have htransport := DifferentialGeometry.Geometry.Riemannian.covDerivAlong_congr_curve k
+      (fun r => boundaryPhaseJacobiLinear k σ u r d)
+      (fun r => boundaryJointJacobiLinear (I := 𝓘(ℝ, E)) ρ u (r + a) d) hcurve hfield
+    have hshift := DifferentialGeometry.Geometry.Riemannian.covDeriv_comp_affine k
+      (fun r => ρ (u, r))
+      (fun r => boundaryJointJacobiLinear (I := 𝓘(ℝ, E)) ρ u r d) 1 a 0
+    have hshiftLiteral : covDerivAlong k (fun r => ρ (u, r + a))
+        (fun r => boundaryJointJacobiLinear (I := 𝓘(ℝ, E)) ρ u (r + a) d) 0 =
+        covDerivAlong k (fun r => ρ (u, r))
+          (fun r => boundaryJointJacobiLinear (I := 𝓘(ℝ, E)) ρ u r d) a := by
+      have hcurveShift : (fun r => ρ (u, 1 * r + a)) =ᶠ[𝓝 (0 : ℝ)]
+          (fun r => ρ (u, r + a)) := Eventually.of_forall (fun r =>
+        congrArg (fun t : ℝ => ρ (u, t))
+          (congrArg (fun t : ℝ => t + a) (one_mul r)))
+      have hfieldShift : ∀ᶠ r in 𝓝 (0 : ℝ),
+          (boundaryJointJacobiLinear (I := 𝓘(ℝ, E)) ρ u (1 * r + a) d : E) =
+            boundaryJointJacobiLinear (I := 𝓘(ℝ, E)) ρ u (r + a) d :=
+        Eventually.of_forall (fun r => congrArg
+          (fun t : ℝ => (boundaryJointJacobiLinear (I := 𝓘(ℝ, E)) ρ u t d : E))
+          (congrArg (fun t : ℝ => t + a) (one_mul r)))
+      have hleft := DifferentialGeometry.Geometry.Riemannian.covDerivAlong_congr_curve k
+        (fun r => boundaryJointJacobiLinear (I := 𝓘(ℝ, E)) ρ u (1 * r + a) d)
+        (fun r => boundaryJointJacobiLinear (I := 𝓘(ℝ, E)) ρ u (r + a) d)
+        hcurveShift hfieldShift
+      have htime : (1 : ℝ) * 0 + a = a := by ring
+      have hright : (1 : ℝ) • covDerivAlong k (fun r => ρ (u, r))
+          (fun r => boundaryJointJacobiLinear (I := 𝓘(ℝ, E)) ρ u r d) (1 * 0 + a) =
+          covDerivAlong k (fun r => ρ (u, r))
+            (fun r => boundaryJointJacobiLinear (I := 𝓘(ℝ, E)) ρ u r d) a :=
+        (one_smul ℝ _).trans (congrArg (fun t : ℝ =>
+          (covDerivAlong k (fun r => ρ (u, r))
+            (fun r => boundaryJointJacobiLinear (I := 𝓘(ℝ, E)) ρ u r d) t : E)) htime)
+      exact hleft.symm.trans (hshift.trans hright)
+    exact htransport.trans hshiftLiteral
+  have hpoint : boundaryPhasePoint k σ u 0 = ρ (u, a) := by
+    simpa only [zero_add] using (hmatch u hu 0 hball).2.1
+  have hfield (d : E) : (boundaryPhaseJacobiLinear k σ u 0 d : E) =
+      boundaryJointJacobiLinear (I := 𝓘(ℝ, E)) ρ u a d := by
+    exact ((hmatch u hu 0 hball).2.2 d).trans (congrArg
+      (fun r : ℝ => (boundaryJointJacobiLinear (I := 𝓘(ℝ, E)) ρ u r d : E))
+      (zero_add a))
+  let γ := fun r => boundaryPhasePoint k σ u r
+  let Jw := fun r => boundaryPhaseJacobiLinear k σ u r w
+  let Jz := fun r => boundaryPhaseJacobiLinear k σ u r z
+  let γ₀ := fun r => ρ (u, r)
+  let Pw := fun r => boundaryJointJacobiLinear (I := 𝓘(ℝ, E)) ρ u r w
+  let Pz := fun r => boundaryJointJacobiLinear (I := 𝓘(ℝ, E)) ρ u r z
+  have hleft := congrArg₂ (fun x y : E => k.inner (γ 0) x y) (hcov w) (hfield z)
+  have hright := congrArg₂ (fun x y : E => k.inner (γ 0) x y) (hfield w) (hcov z)
+  have hleftPoint := congrArg (fun x : U => k.inner x
+    (covDerivAlong k γ₀ Pw a) (Pz a)) hpoint
+  have hrightPoint := congrArg (fun x : U => k.inner x
+    (Pw a) (covDerivAlong k γ₀ Pz a)) hpoint
+  have hinitial : jacobiWronskian k γ Jw Jz 0 = jacobiWronskian k γ₀ Pw Pz a :=
+    congrArg₂ (fun x y : ℝ => x - y) (hleft.trans hleftPoint) (hright.trans hrightPoint)
+  exact (boundaryPhaseJacobiLinear_wronskian_constant k W σ hσ u hu w z t ht).trans
+    (hinitial.trans (hWr (u, a) (hseed u hu).1 w z))
+
+end OriginalBirth
+
+end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+
+open Bundle Filter Manifold Set TopologicalSpace
+open scoped Manifold ContDiff Topology
+open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+
+namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+
+variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
+  [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
+
+section NativePhase
+
+variable {H : Type*} [modelTopology : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [modelBoundaryless : I.Boundaryless] {N : Type*} [interiorTopology : TopologicalSpace N]
+  [interiorCharts : ChartedSpace H N] [interiorSmooth : IsManifold I ∞ N]
+  [interiorT2 : T2Space N]
+
+theorem boundaryPhaseJacobiLinear_radial_pairing (g : SmoothRiemannianMetric I N)
+    (W : Opens E) (σ : E → TangentBundle I N)
+    (hσ : ContMDiffOn 𝓘(ℝ, E) I.tangent ∞ σ W) (v : E) (hv : v ∈ W)
+    (w : E) (t : ℝ) (ht : (σ v, t) ∈ g.geodesicFlowDomain) :
+    let γ := fun r => boundaryPhasePoint g σ v r
+    let J := fun r => boundaryPhaseJacobiLinear g σ v r w
+    g.inner (γ t) (J t) (curveVelocity (I := I) γ t) =
+        g.inner (γ 0) (J 0) (curveVelocity (I := I) γ 0) +
+          t * g.inner (γ 0) (covDerivAlong g γ J 0) (curveVelocity (I := I) γ 0) ∧
+      g.inner (γ t) (covDerivAlong g γ J t) (curveVelocity (I := I) γ t) =
+        g.inner (γ 0) (covDerivAlong g γ J 0) (curveVelocity (I := I) γ 0) := by
+  dsimp only
+  let γ := fun r => boundaryPhasePoint g σ v r
+  let s := maximalIntegralCurveInterval g.geodesicSpray (σ v)
+  have hzero : (0 : ℝ) ∈ s := g.mem_geodesicFlowDomain_zero (r := ⊤) le_top _
+  have hs : Convex ℝ s := ordConnected_maximalIntegralCurveInterval.convex
+  have hfield (u : E) (a : ℝ) (ha : a ∈ s) :
+      ContMDiffAt 𝓘(ℝ) I.tangent ∞
+        (fun r => (⟨γ r, boundaryPhaseJacobiLinear g σ v r u⟩ : TangentBundle I N)) a :=
+    (boundaryPhaseJacobiLinear_jacobi g W σ hσ v hv u a ha).2
+  have hγ (a : ℝ) (ha : a ∈ s) : ContMDiffAt 𝓘(ℝ) I 2 γ a :=
+    ((contMDiff_proj (TangentSpace I : N → Type _)).contMDiffAt.comp a
+      (hfield 0 a ha)).of_le (by norm_num)
+  have hJ (u : E) (a : ℝ) (ha : a ∈ s) :
+      MDifferentiableAt 𝓘(ℝ) I.tangent
+        (fun r => (⟨γ r, boundaryPhaseJacobiLinear g σ v r u⟩ : TangentBundle I N)) a :=
+    (hfield u a ha).mdifferentiableAt (by simp)
+  have hDJ (u : E) (a : ℝ) (ha : a ∈ s) :
+      MDifferentiableAt 𝓘(ℝ) I.tangent
+        (fun r => (⟨γ r, covDerivAlong g γ
+          (fun r => boundaryPhaseJacobiLinear g σ v r u) r⟩ : TangentBundle I N)) a := by
+    have hregular := contMDiffAt_covDerivAlong g (m := 1) (n := 2)
+      (by norm_num) ((hfield u a ha).of_le (by norm_num))
+    exact hregular.mdifferentiableAt (by norm_num)
+  have hJac (u : E) (a : ℝ) (ha : a ∈ interior s) :
+      IsJacobiAt g γ (fun r => boundaryPhaseJacobiLinear g σ v r u) a := by
+    have ham : a ∈ s := interior_subset ha
+    exact (boundaryPhaseJacobiLinear_jacobi g W σ hσ v hv u a ham).1
+  have hgeo : DifferentialGeometry.Geometry.Riemannian.Geodesic.IsGeodesicOn g γ
+      (interior s) := by
+    intro a ha
+    have ham : a ∈ s := interior_subset ha
+    have hi := Bundle.ContMDiffRiemannianMetric.isGeodesicOnWithInitial_geodesicFlow
+      g (σ v).proj (σ v).snd
+    exact (hi.isGeodesicAt
+      (isOpen_maximalIntegralCurveInterval.mem_nhds ham)).hasGeodesicEquationAt
+  have hlinear := inner_curveVelocity_eq_add_mul_of_isJacobiAt g γ
+    (fun r => boundaryPhaseJacobiLinear g σ v r w)
+    hs hγ hgeo (hJ w) (hDJ w) (hJac w) (a := 0) (t := t) hzero ht
+  have hderiv := inner_covDerivAlong_curveVelocity_eq_of_isJacobiAt g γ
+    (fun r => boundaryPhaseJacobiLinear g σ v r w)
+    hs hγ hgeo (hJ w) (hDJ w) (hJac w) (a := 0) (t := t) hzero ht
+  exact ⟨by simpa only [sub_zero] using hlinear, hderiv⟩
+
+theorem boundaryPhasePoint_velocity (g : SmoothRiemannianMetric I N)
+    (σ : E → TangentBundle I N) (v : E) (t : ℝ)
+    (ht : (σ v, t) ∈ g.geodesicFlowDomain) :
+    (curveVelocity (I := I) (fun r => boundaryPhasePoint g σ v r) t : E) =
+      (g.geodesicFlow (σ v) t).snd := by
+  have hMF := g.hasMFDerivAt_geodesicFlow_proj (r := ⊤) le_top ht
+  have hh := congrArg (fun A : ℝ →L[ℝ] E => A (1 : ℝ)) hMF.mfderiv
+  change (curveVelocity (I := I) (fun r => boundaryPhasePoint g σ v r) t : E) =
+    (1 : ℝ) • (g.geodesicFlow (σ v) t).snd at hh
+  simpa only [one_smul] using hh
+
+theorem boundaryPhasePoint_velocity_norm (g : SmoothRiemannianMetric I N)
+    (σ : E → TangentBundle I N) (v : E) (t : ℝ)
+    (ht : (σ v, t) ∈ g.geodesicFlowDomain) :
+    g.inner (boundaryPhasePoint g σ v t)
+        (curveVelocity (I := I) (fun r => boundaryPhasePoint g σ v r) t)
+        (curveVelocity (I := I) (fun r => boundaryPhasePoint g σ v r) t) =
+      g.inner (σ v).proj (σ v).snd (σ v).snd := by
+  have hv := boundaryPhasePoint_velocity g σ v t ht
+  have hm := congrArg₂ (fun x y : E => g.inner (boundaryPhasePoint g σ v t) x y) hv hv
+  exact hm.trans (g.inner_geodesicFlow_eq (r := ⊤) le_top (σ v) t ht)
+
+end NativePhase
+
+section OriginalBirth
+
+open DifferentialGeometry.Geometry.Boundary
+open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+
+variable {H : Type*} [modelTopology : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [modelBoundary : HasSmoothBoundary E H I]
+  {M : Type*} [manifoldTopology : TopologicalSpace M] [manifoldCharts : ChartedSpace H M]
+  [manifoldSmooth : IsManifold I ∞ M] [manifoldT2 : T2Space M]
+
+theorem exists_boundary_common_phase_frame (g : SmoothRiemannianMetric I M) (p : M)
+    (b : modelBoundary.boundaryE) (hb : extChartAt I p p = modelBoundaryParam I b) :
+    let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
+      (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
+    letI := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
+    letI := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
+    let k := boundaryInteriorAtlasMetric g
+    ∃ G : SmoothRiemannianMetric 𝓘(ℝ, E) E, RiemannianMetricComplete G ∧
+      ∃ O : Opens E, extChartAt I p p ∈ O ∧
+        (∀ y ∈ (O : Set E) ∩ range I, ∀ z w : E,
+          G.inner y z w = DifferentialGeometry.Geometry.Connection.metricFlatModelInChart
+            g p y z w) ∧
+        ∃ V : Opens (E × ℝ), ∃ ρ : E × ℝ → U,
+          ContMDiffOn (𝓘(ℝ, E).prod 𝓘(ℝ)) 𝓘(ℝ, E) ∞ ρ V ∧
+          (∀ q ∈ V,
+            ((⟨extChartAt I p p, q.1⟩ : TangentBundle 𝓘(ℝ, E) E), q.2) ∈
+              G.geodesicFlowDomain ∧
+            boundaryPoleFlowFamily G (extChartAt I p p) q.1 q.2 ∈
+              (O : Set E) ∩ interior (extChartAt I p).target ∧
+            (ρ q : M) = (extChartAt I p).symm
+              (boundaryPoleFlowFamily G (extChartAt I p p) q.1 q.2) ∧
+            HasGeodesicEquationAt k (fun t => ρ (q.1, t)) q.2) ∧
+          ∀ v : E, (∃ w : modelBoundary.boundaryE, ∃ c : ℝ, 0 < c ∧
+            v = fderiv ℝ (modelBoundaryParam I) b w + c • modelBoundary.inwardCoordE) →
+            ∃ a : ℝ, 0 < a ∧ ∃ σ : E → TangentBundle 𝓘(ℝ, E) U,
+              ∃ W : Opens E, ∃ ε : ℝ, v ∈ W ∧ 0 < ε ∧
+                ContMDiffOn 𝓘(ℝ, E) (𝓘(ℝ, E)).tangent ∞ σ W ∧
+                (∀ u ∈ W, (u, a) ∈ V ∧ (σ u).proj = ρ (u, a)) ∧
+                (∀ u ∈ W, ∀ r ∈ Metric.ball (0 : ℝ) ε,
+                  (σ u, r) ∈ k.geodesicFlowDomain ∧
+                  boundaryPhasePoint k σ u r = ρ (u, r + a) ∧
+                  ∀ w : E, (boundaryPhaseJacobiLinear k σ u r w : E) =
+                    boundaryJointJacobiLinear (I := 𝓘(ℝ, E)) ρ u (r + a) w) ∧
+                ∀ u ∈ W, ∀ t : ℝ, (σ u, t) ∈ k.geodesicFlowDomain →
+                  k.inner (boundaryPhasePoint k σ u t)
+                      (curveVelocity (I := 𝓘(ℝ, E)) (fun r => boundaryPhasePoint k σ u r) t)
+                      (curveVelocity (I := 𝓘(ℝ, E)) (fun r => boundaryPhasePoint k σ u r) t) =
+                    G.inner (extChartAt I p p) u u ∧
+                  (∀ w : E, G.inner (extChartAt I p p) w u = 0 →
+                    k.inner (boundaryPhasePoint k σ u t) (boundaryPhaseJacobiLinear k σ u t w)
+                        (curveVelocity (I := 𝓘(ℝ, E)) (fun r => boundaryPhasePoint k σ u r) t) = 0 ∧
+                      k.inner (boundaryPhasePoint k σ u t)
+                        (covDerivAlong k (fun r => boundaryPhasePoint k σ u r)
+                          (fun r => boundaryPhaseJacobiLinear k σ u r w) t)
+                        (curveVelocity (I := 𝓘(ℝ, E)) (fun r => boundaryPhasePoint k σ u r) t)
+                        = 0) ∧
+                  (∀ w z : E, jacobiWronskian k (fun r => boundaryPhasePoint k σ u r)
+                    (fun r => boundaryPhaseJacobiLinear k σ u r w)
+                    (fun r => boundaryPhaseJacobiLinear k σ u r z) t = 0) ∧
+                  ∀ w : E, IsJacobiAt k (fun r => boundaryPhasePoint k σ u r)
+                      (fun r => boundaryPhaseJacobiLinear k σ u r w) t ∧
+                    ContMDiffAt 𝓘(ℝ) (𝓘(ℝ, E)).tangent ∞
+                      (fun r => (⟨boundaryPhasePoint k σ u r, boundaryPhaseJacobiLinear k σ u r w⟩ :
+                        TangentBundle 𝓘(ℝ, E) U)) t := by
+  let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
+    (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
+  let := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
+  let := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
+  let k := boundaryInteriorAtlasMetric g
+  dsimp only
+  obtain ⟨G, hcomplete, O, hpO, hG, V, ρ, hρ, hall, _hJac, hWr, hbirth⟩ :=
+    exists_boundary_common_wronskian_frame g p b hb
+  let y := extChartAt I p p
+  have hdata : ∀ q ∈ V,
+      ((⟨y, q.1⟩ : TangentBundle 𝓘(ℝ, E) E), q.2) ∈ G.geodesicFlowDomain ∧
+      boundaryPoleFlowFamily G y q.1 q.2 ∈ (O : Set E) ∩ interior (extChartAt I p).target ∧
+      (ρ q : M) = (extChartAt I p).symm (boundaryPoleFlowFamily G y q.1 q.2) :=
+    fun q hq => ⟨(hall q hq).1, (hall q hq).2.1, (hall q hq).2.2.1⟩
+  have hnorm := boundaryBirth_velocity_norm g p G O hG V ρ hρ hdata
+  have hbornPair := boundaryBirthJacobi_radial_pairing g p G O hG V ρ hρ hdata
+  refine ⟨G, hcomplete, O, hpO, hG, V, ρ, hρ, hall, ?_⟩
+  intro v hin
+  obtain ⟨δ, hδ, hentry⟩ := hbirth v hin
+  let a := δ / 2
+  have ha : (v, a) ∈ V := hentry a ⟨by dsimp only [a]; linarith,
+    by dsimp only [a]; linarith⟩
+  obtain ⟨σ, W, ε, hv, hε, hσ, hseed, hmatch, hseedVel, hjet⟩ :=
+    boundaryBirth_phase_initial_frame g V ρ hρ
+      (fun q hq => (hall q hq).2.2.2) v a ha
+  refine ⟨a, by dsimp only [a]; linarith, σ, W, ε, hv, hε, hσ, hseed, hmatch, ?_⟩
+  intro u hu t ht
+  let γ := fun r => boundaryPhasePoint k σ u r
+  let γ₀ := fun r => ρ (u, r)
+  let J := fun (w : E) (r : ℝ) => boundaryPhaseJacobiLinear k σ u r w
+  let P := fun (w : E) (r : ℝ) => boundaryJointJacobiLinear (I := 𝓘(ℝ, E)) ρ u r w
+  have hzero := k.geodesicFlow_zero (r := ⊤) le_top (σ u)
+  have hpoint : γ 0 = ρ (u, a) :=
+    (congrArg (fun x : TangentBundle 𝓘(ℝ, E) U => x.proj) hzero).trans (hseed u hu).2
+  have hvelocity : (curveVelocity (I := 𝓘(ℝ, E)) γ 0 : E) =
+      curveVelocity (I := 𝓘(ℝ, E)) γ₀ a :=
+    (boundaryPhasePoint_velocity k σ u 0
+      (k.mem_geodesicFlowDomain_zero (r := ⊤) le_top (σ u))).trans
+      ((congrArg (fun x : TangentBundle 𝓘(ℝ, E) U => (x.snd : E)) hzero).trans (hseedVel u hu))
+  have hleft (w : E) : k.inner (γ 0) (J w 0) (curveVelocity (I := 𝓘(ℝ, E)) γ 0) =
+      a * G.inner y w u := by
+    have hm := congrArg₂ (fun x z : E => k.inner (γ 0) x z) (hjet u hu w).1 hvelocity
+    have hp := congrArg (fun x : U => k.inner x (P w a)
+      (curveVelocity (I := 𝓘(ℝ, E)) γ₀ a)) hpoint
+    exact (hm.trans hp).trans (hbornPair (u, a) (hseed u hu).1 w).1
+  have hright (w : E) : k.inner (γ 0) (covDerivAlong k γ (J w) 0)
+      (curveVelocity (I := 𝓘(ℝ, E)) γ 0) = G.inner y w u := by
+    have hm := congrArg₂ (fun x z : E => k.inner (γ 0) x z) (hjet u hu w).2 hvelocity
+    have hp := congrArg (fun x : U => k.inner x (covDerivAlong k γ₀ (P w) a)
+      (curveVelocity (I := 𝓘(ℝ, E)) γ₀ a)) hpoint
+    exact (hm.trans hp).trans (hbornPair (u, a) (hseed u hu).1 w).2
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · have hm := congrArg₂ (fun x z : E => k.inner (σ u).proj x z)
+      (hseedVel u hu) (hseedVel u hu)
+    have hp := congrArg (fun x : U => k.inner x
+      (curveVelocity (I := 𝓘(ℝ, E)) γ₀ a) (curveVelocity (I := 𝓘(ℝ, E)) γ₀ a)) (hseed u hu).2
+    exact (boundaryPhasePoint_velocity_norm k σ u t ht).trans
+      ((hm.trans hp).trans (hnorm (u, a) (hseed u hu).1))
+  · intro w hperp
+    have hh := boundaryPhaseJacobiLinear_radial_pairing k W σ hσ u hu w t ht
+    have hzeroLeft : k.inner (γ 0) (J w 0)
+        (curveVelocity (I := 𝓘(ℝ, E)) γ 0) = 0 :=
+      (hleft w).trans ((congrArg (fun x : ℝ => a * x) hperp).trans (mul_zero a))
+    have hzeroRight : k.inner (γ 0) (covDerivAlong k γ (J w) 0)
+        (curveVelocity (I := 𝓘(ℝ, E)) γ 0) = 0 := (hright w).trans hperp
+    have hzeroAffine : k.inner (γ 0) (J w 0)
+        (curveVelocity (I := 𝓘(ℝ, E)) γ 0) +
+        t * k.inner (γ 0) (covDerivAlong k γ (J w) 0)
+          (curveVelocity (I := 𝓘(ℝ, E)) γ 0) = 0 := by
+      calc
+        _ = (0 : ℝ) + t * 0 :=
+          congrArg₂ (fun x z : ℝ => x + t * z) hzeroLeft hzeroRight
+        _ = 0 := by ring
+    exact ⟨hh.1.trans hzeroAffine, hh.2.trans hzeroRight⟩
+  · intro w z
+    have hl := congrArg₂ (fun x z : E => k.inner (γ 0) x z)
+      (hjet u hu w).2 (hjet u hu z).1
+    have hr := congrArg₂ (fun x z : E => k.inner (γ 0) x z)
+      (hjet u hu w).1 (hjet u hu z).2
+    have hlp := congrArg (fun x : U => k.inner x (covDerivAlong k γ₀ (P w) a) (P z a)) hpoint
+    have hrp := congrArg (fun x : U => k.inner x (P w a) (covDerivAlong k γ₀ (P z) a)) hpoint
+    have hinit : jacobiWronskian k γ (J w) (J z) 0 =
+        jacobiWronskian k γ₀ (P w) (P z) a :=
+      congrArg₂ (fun x z : ℝ => x - z) (hl.trans hlp) (hr.trans hrp)
+    exact (boundaryPhaseJacobiLinear_wronskian_constant k W σ hσ u hu w z t ht).trans
+      (hinit.trans (hWr (u, a) (hseed u hu).1 w z))
+  · intro w
+    exact boundaryPhaseJacobiLinear_jacobi k W σ hσ u hu w t ht
+
+end OriginalBirth
+
+end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+
+open Bundle Filter Manifold Set TopologicalSpace
+open DifferentialGeometry.Geometry.Boundary
+open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Riemannian.AlongCurve
+open DifferentialGeometry.Geometry.Riemannian.Variation
+open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open scoped Manifold ContDiff Topology
+
+namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+
+variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
+  [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
+  {H : Type*} [modelTopology : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [modelBoundary : HasSmoothBoundary E H I]
+  {M : Type*} [manifoldTopology : TopologicalSpace M] [manifoldCharts : ChartedSpace H M]
+  [manifoldSmooth : IsManifold I ∞ M] [manifoldT2 : T2Space M]
+
+theorem exists_boundary_common_pole_initial_frame (g : SmoothRiemannianMetric I M) (p : M)
+    (b : modelBoundary.boundaryE) (hb : extChartAt I p p = modelBoundaryParam I b) :
+    let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
+      (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
+    letI := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
+    letI := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
+    let k := boundaryInteriorAtlasMetric g
+    ∃ G : SmoothRiemannianMetric 𝓘(ℝ, E) E, RiemannianMetricComplete G ∧
+      ∃ O : Opens E, extChartAt I p p ∈ O ∧
+        (∀ y ∈ (O : Set E) ∩ range I, ∀ z w : E,
+          G.inner y z w = DifferentialGeometry.Geometry.Connection.metricFlatModelInChart
+            g p y z w) ∧
+        ∃ V : Opens (E × ℝ), ∃ ρ : E × ℝ → U,
+          ContMDiffOn (𝓘(ℝ, E).prod 𝓘(ℝ)) 𝓘(ℝ, E) ∞ ρ V ∧
+          (∀ q ∈ V,
+            ((⟨extChartAt I p p, q.1⟩ : TangentBundle 𝓘(ℝ, E) E), q.2) ∈
+              G.geodesicFlowDomain ∧
+            boundaryPoleFlowFamily G (extChartAt I p p) q.1 q.2 ∈
+              (O : Set E) ∩ interior (extChartAt I p).target ∧
+            (ρ q : M) = (extChartAt I p).symm
+              (boundaryPoleFlowFamily G (extChartAt I p p) q.1 q.2) ∧
+            HasGeodesicEquationAt k (fun t => ρ (q.1, t)) q.2) ∧
+          ∀ v : E, (∃ w : modelBoundary.boundaryE, ∃ c : ℝ, 0 < c ∧
+            v = fderiv ℝ (modelBoundaryParam I) b w + c • modelBoundary.inwardCoordE) →
+            ∃ δ : ℝ, 0 < δ ∧ ∃ a ∈ Ioo 0 δ,
+              ∃ σ : E → TangentBundle 𝓘(ℝ, E) U,
+              ∃ W : Opens E, ∃ ε : ℝ, v ∈ W ∧ 0 < ε ∧
+                ContMDiffOn 𝓘(ℝ, E) (𝓘(ℝ, E)).tangent ∞ σ W ∧
+                (∀ u ∈ W, (u, a) ∈ V ∧ (σ u).proj = ρ (u, a)) ∧
+                (∀ u ∈ W, ∀ r ∈ Metric.ball (0 : ℝ) ε,
+                  (σ u, r) ∈ k.geodesicFlowDomain ∧
+                  boundaryPhasePoint k σ u r = ρ (u, r + a) ∧
+                  ∀ w : E, (boundaryPhaseJacobiLinear k σ u r w : E) =
+                    boundaryJointJacobiLinear (I := 𝓘(ℝ, E)) ρ u (r + a) w) ∧
+                (∀ t ∈ Ioo 0 δ, (v, t) ∈ V) ∧
+                Tendsto (fun t : ℝ => ((boundaryPhasePoint k σ v (t - a) : U) : M))
+                  (𝓝[>] (0 : ℝ)) (𝓝 p) ∧
+                (∀ u ∈ W, σ u = DifferentialGeometry.velocityLift
+                  (I := 𝓘(ℝ, E)) (fun r => ρ (u, r)) a) ∧
+                (∀ t ∈ Ioo 0 δ, (σ v, t - a) ∈ k.geodesicFlowDomain ∧
+                  boundaryPhasePoint k σ v (t - a) = ρ (v, t) ∧
+                  ∀ w : E, (boundaryPhaseJacobiLinear k σ v (t - a) w : E) =
+                    boundaryJointJacobiLinear (I := 𝓘(ℝ, E)) ρ v t w) ∧
+                (∀ e : Fin 2 → E,
+                  (∀ i j, G.inner (extChartAt I p p) (e i) (e j) = if i = j then 1 else 0) →
+                  Tendsto (fun t : ℝ => curveDensity k
+                    (fun r => boundaryPhasePoint k σ v (r - a))
+                    (fun i r => boundaryPhaseJacobiLinear k σ v (r - a) (e i)) t / t ^ 2)
+                    (𝓝[>] (0 : ℝ)) (𝓝 (1 : ℝ))) ∧
+                ∀ u ∈ W, ∀ t : ℝ, (σ u, t) ∈ k.geodesicFlowDomain →
+                  k.inner (boundaryPhasePoint k σ u t)
+                      (curveVelocity (I := 𝓘(ℝ, E)) (fun r => boundaryPhasePoint k σ u r) t)
+                      (curveVelocity (I := 𝓘(ℝ, E)) (fun r => boundaryPhasePoint k σ u r) t) =
+                    G.inner (extChartAt I p p) u u ∧
+                  (∀ w : E, G.inner (extChartAt I p p) w u = 0 →
+                    k.inner (boundaryPhasePoint k σ u t) (boundaryPhaseJacobiLinear k σ u t w)
+                        (curveVelocity (I := 𝓘(ℝ, E)) (fun r => boundaryPhasePoint k σ u r) t) = 0 ∧
+                      k.inner (boundaryPhasePoint k σ u t)
+                        (covDerivAlong k (fun r => boundaryPhasePoint k σ u r)
+                          (fun r => boundaryPhaseJacobiLinear k σ u r w) t)
+                        (curveVelocity (I := 𝓘(ℝ, E)) (fun r => boundaryPhasePoint k σ u r) t)
+                        = 0) ∧
+                  (∀ w z : E, jacobiWronskian k (fun r => boundaryPhasePoint k σ u r)
+                    (fun r => boundaryPhaseJacobiLinear k σ u r w)
+                    (fun r => boundaryPhaseJacobiLinear k σ u r z) t = 0) ∧
+                  ∀ w : E, IsJacobiAt k (fun r => boundaryPhasePoint k σ u r)
+                      (fun r => boundaryPhaseJacobiLinear k σ u r w) t ∧
+                    ContMDiffAt 𝓘(ℝ) (𝓘(ℝ, E)).tangent ∞
+                      (fun r => (⟨boundaryPhasePoint k σ u r, boundaryPhaseJacobiLinear k σ u r w⟩ :
+                        TangentBundle 𝓘(ℝ, E) U)) t := by
+  let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
+    (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
+  let := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
+  let := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
+  let k := boundaryInteriorAtlasMetric g
+  dsimp only
+  obtain ⟨G, hcomplete, O, hpO, hG, V, ρ, hρ, hall, _hJac, hWr, hbirth⟩ :=
+    exists_boundary_common_wronskian_frame g p b hb
+  let y := extChartAt I p p
+  have hdata : ∀ q ∈ V,
+      ((⟨y, q.1⟩ : TangentBundle 𝓘(ℝ, E) E), q.2) ∈ G.geodesicFlowDomain ∧
+      boundaryPoleFlowFamily G y q.1 q.2 ∈ (O : Set E) ∩ interior (extChartAt I p).target ∧
+      (ρ q : M) = (extChartAt I p).symm (boundaryPoleFlowFamily G y q.1 q.2) :=
+    fun q hq => ⟨(hall q hq).1, (hall q hq).2.1, (hall q hq).2.2.1⟩
+  have hnorm := boundaryBirth_velocity_norm g p G O hG V ρ hρ hdata
+  have hbornPair := boundaryBirthJacobi_radial_pairing g p G O hG V ρ hρ hdata
+  refine ⟨G, hcomplete, O, hpO, hG, V, ρ, hρ, hall, ?_⟩
+  intro v hin
+  obtain ⟨δ, hδ, hentry⟩ := hbirth v hin
+  let a := δ / 2
+  have ha : (v, a) ∈ V := hentry a ⟨by dsimp only [a]; linarith,
+    by dsimp only [a]; linarith⟩
+  obtain ⟨σ, W, ε, hv, hε, hσ, hseed, hmatch, hseedVel, hjet⟩ :=
+    boundaryBirth_phase_initial_frame g V ρ hρ
+      (fun q hq => (hall q hq).2.2.2) v a ha
+  have haI : a ∈ Ioo 0 δ :=
+    ⟨by dsimp only [a]; linarith, by dsimp only [a]; linarith⟩
+  have hlift (u : E) (hu : u ∈ W) : σ u = DifferentialGeometry.velocityLift
+      (I := 𝓘(ℝ, E)) (fun r => ρ (u, r)) a := by
+    apply Bundle.TotalSpace.ext (hseed u hu).2
+    exact heq_of_eq (hseedVel u hu)
+  have hPole := boundaryPhase_original_birth_limit g p G V ρ hρ
+    (fun q hq => (hall q hq).2.2.1) (fun q hq => (hall q hq).2.2.2)
+    v δ a σ W hv haI hentry hlift
+  have hfullBirth := boundaryBirth_angular_continuation k V ρ hρ
+    (fun q hq => (hall q hq).2.2.2) σ W hv haI hentry hlift
+  have hlimit := (boundaryPhase_birth_density_limit g p G O hG V ρ hρ
+    (fun q hq => ⟨(hall q hq).2.1, (hall q hq).2.2.1⟩)
+    (fun q hq => (hall q hq).2.2.2) v δ a σ W hv haI hentry hlift).2
+  refine ⟨δ, hδ, a, haI, σ, W, ε, hv, hε, hσ, hseed, hmatch, hentry, hPole, hlift,
+    hfullBirth, hlimit, ?_⟩
+  intro u hu t ht
+  let γ := fun r => boundaryPhasePoint k σ u r
+  let γ₀ := fun r => ρ (u, r)
+  let J := fun (w : E) (r : ℝ) => boundaryPhaseJacobiLinear k σ u r w
+  let P := fun (w : E) (r : ℝ) => boundaryJointJacobiLinear (I := 𝓘(ℝ, E)) ρ u r w
+  have hzero := k.geodesicFlow_zero (r := ⊤) le_top (σ u)
+  have hpoint : γ 0 = ρ (u, a) :=
+    (congrArg (fun x : TangentBundle 𝓘(ℝ, E) U => x.proj) hzero).trans (hseed u hu).2
+  have hvelocity : (curveVelocity (I := 𝓘(ℝ, E)) γ 0 : E) =
+      curveVelocity (I := 𝓘(ℝ, E)) γ₀ a :=
+    (boundaryPhasePoint_velocity k σ u 0
+      (k.mem_geodesicFlowDomain_zero (r := ⊤) le_top (σ u))).trans
+      ((congrArg (fun x : TangentBundle 𝓘(ℝ, E) U => (x.snd : E)) hzero).trans (hseedVel u hu))
+  have hleft (w : E) : k.inner (γ 0) (J w 0) (curveVelocity (I := 𝓘(ℝ, E)) γ 0) =
+      a * G.inner y w u := by
+    have hm := congrArg₂ (fun x z : E => k.inner (γ 0) x z) (hjet u hu w).1 hvelocity
+    have hp := congrArg (fun x : U => k.inner x (P w a)
+      (curveVelocity (I := 𝓘(ℝ, E)) γ₀ a)) hpoint
+    exact (hm.trans hp).trans (hbornPair (u, a) (hseed u hu).1 w).1
+  have hright (w : E) : k.inner (γ 0) (covDerivAlong k γ (J w) 0)
+      (curveVelocity (I := 𝓘(ℝ, E)) γ 0) = G.inner y w u := by
+    have hm := congrArg₂ (fun x z : E => k.inner (γ 0) x z) (hjet u hu w).2 hvelocity
+    have hp := congrArg (fun x : U => k.inner x (covDerivAlong k γ₀ (P w) a)
+      (curveVelocity (I := 𝓘(ℝ, E)) γ₀ a)) hpoint
+    exact (hm.trans hp).trans (hbornPair (u, a) (hseed u hu).1 w).2
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · have hm := congrArg₂ (fun x z : E => k.inner (σ u).proj x z)
+      (hseedVel u hu) (hseedVel u hu)
+    have hp := congrArg (fun x : U => k.inner x
+      (curveVelocity (I := 𝓘(ℝ, E)) γ₀ a) (curveVelocity (I := 𝓘(ℝ, E)) γ₀ a)) (hseed u hu).2
+    exact (boundaryPhasePoint_velocity_norm k σ u t ht).trans
+      ((hm.trans hp).trans (hnorm (u, a) (hseed u hu).1))
+  · intro w hperp
+    have hh := boundaryPhaseJacobiLinear_radial_pairing k W σ hσ u hu w t ht
+    have hzeroLeft : k.inner (γ 0) (J w 0)
+        (curveVelocity (I := 𝓘(ℝ, E)) γ 0) = 0 :=
+      (hleft w).trans ((congrArg (fun x : ℝ => a * x) hperp).trans (mul_zero a))
+    have hzeroRight : k.inner (γ 0) (covDerivAlong k γ (J w) 0)
+        (curveVelocity (I := 𝓘(ℝ, E)) γ 0) = 0 := (hright w).trans hperp
+    have hzeroAffine : k.inner (γ 0) (J w 0)
+        (curveVelocity (I := 𝓘(ℝ, E)) γ 0) +
+        t * k.inner (γ 0) (covDerivAlong k γ (J w) 0)
+          (curveVelocity (I := 𝓘(ℝ, E)) γ 0) = 0 := by
+      calc
+        _ = (0 : ℝ) + t * 0 :=
+          congrArg₂ (fun x z : ℝ => x + t * z) hzeroLeft hzeroRight
+        _ = 0 := by ring
+    exact ⟨hh.1.trans hzeroAffine, hh.2.trans hzeroRight⟩
+  · intro w z
+    have hl := congrArg₂ (fun x z : E => k.inner (γ 0) x z)
+      (hjet u hu w).2 (hjet u hu z).1
+    have hr := congrArg₂ (fun x z : E => k.inner (γ 0) x z)
+      (hjet u hu w).1 (hjet u hu z).2
+    have hlp := congrArg (fun x : U => k.inner x (covDerivAlong k γ₀ (P w) a) (P z a)) hpoint
+    have hrp := congrArg (fun x : U => k.inner x (P w a) (covDerivAlong k γ₀ (P z) a)) hpoint
+    have hinit : jacobiWronskian k γ (J w) (J z) 0 =
+        jacobiWronskian k γ₀ (P w) (P z) a :=
+      congrArg₂ (fun x z : ℝ => x - z) (hl.trans hlp) (hr.trans hrp)
+    exact (boundaryPhaseJacobiLinear_wronskian_constant k W σ hσ u hu w z t ht).trans
+      (hinit.trans (hWr (u, a) (hseed u hu).1 w z))
+  · intro w
+    exact boundaryPhaseJacobiLinear_jacobi k W σ hσ u hu w t ht
+
+end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
 open Bundle Filter Manifold Set TopologicalSpace
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
@@ -571,6 +1375,470 @@ theorem exists_boundary_corner_ray_pole_frame (g : SmoothRiemannianMetric I M) (
     hFsm hFpar hFON hFperp
   exact ⟨L, haL, hLδ, Φ, Z, hsrc, hmap, hmet, hZ0, hZsm, hZpar, hZON,
     fun r hr => ⟨(hphase' r hr).1, hinv r hr⟩, htransfer⟩
+
+end Binding
+
+end DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+
+open Bundle Filter Manifold Set TopologicalSpace
+open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
+open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Riemannian.Variation
+open scoped Manifold ContDiff Topology
+
+namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+
+theorem exists_smooth_clamp {c d ε : ℝ} (hcd : c ≤ d) (hε : 0 < ε) :
+    ∃ φ : ℝ → ℝ, ContDiff ℝ ∞ φ ∧ (∀ t ∈ Ioo (c - ε) (d + ε), φ t = t) ∧
+      ∀ t, φ t ∈ Icc (c - 2 * ε) (d + 2 * ε) := by
+  let m : ℝ := (c + d) / 2
+  let h : ℝ := (d - c) / 2
+  have hh : 0 ≤ h := by dsimp [h]; linarith
+  let f : ContDiffBump m := ⟨h + ε, h + 2 * ε, by linarith, by linarith⟩
+  refine ⟨fun t => m + f t * (t - m), ?_, ?_, ?_⟩
+  · exact contDiff_const.add (f.contDiff.mul (contDiff_id.sub contDiff_const))
+  · intro t ht
+    have hball : t ∈ Metric.closedBall m f.rIn := by
+      rw [Metric.mem_closedBall, Real.dist_eq, abs_le]
+      change -(h + ε) ≤ t - m ∧ t - m ≤ h + ε
+      dsimp [m, h]
+      constructor <;> linarith [ht.1, ht.2]
+    change m + f t * (t - m) = t
+    rw [f.one_of_mem_closedBall hball]
+    linarith
+  · intro t
+    have hbound : |f t * (t - m)| ≤ h + 2 * ε := by
+      by_cases hsupp : t ∈ Metric.ball m f.rOut
+      · rw [Metric.mem_ball, Real.dist_eq] at hsupp
+        rw [abs_mul, abs_of_nonneg f.nonneg]
+        calc
+          f t * |t - m| ≤ 1 * |t - m| :=
+            mul_le_mul_of_nonneg_right f.le_one (abs_nonneg _)
+          _ ≤ h + 2 * ε := by
+            rw [one_mul]
+            exact hsupp.le
+      · have hzero : f t = 0 := by
+          have hnot : t ∉ Function.support f := by
+            rw [f.support_eq]
+            exact hsupp
+          simpa [Function.mem_support] using hnot
+        rw [hzero, zero_mul, abs_zero]
+        linarith
+    rw [abs_le] at hbound
+    change c - 2 * ε ≤ m + f t * (t - m) ∧ m + f t * (t - m) ≤ d + 2 * ε
+    dsimp [m, h] at hbound ⊢
+    constructor <;> linarith [hbound.1, hbound.2]
+
+section FlowCurve
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {N : Type*} [TopologicalSpace N] [ChartedSpace E N] [IsManifold 𝓘(ℝ, E) ∞ N] [T2Space N]
+
+theorem flowCurve_contMDiffAt (g : SmoothRiemannianMetric 𝓘(ℝ, E) N)
+    (w : TangentBundle 𝓘(ℝ, E) N) {r : ℝ} (hr : (w, r) ∈ g.geodesicFlowDomain) :
+    ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ (fun s => (g.geodesicFlow w s).proj) r := by
+  have hphase : ContMDiff 𝓘(ℝ, ℝ) ((𝓘(ℝ, E)).tangent.prod 𝓘(ℝ, ℝ)) ∞
+      (fun s : ℝ => (w, s)) := contMDiff_const.prodMk contMDiff_id
+  have hflow := (g.contMDiffOn_geodesicFlow (r := ⊤) le_top).contMDiffAt
+    ((g.isOpen_geodesicFlowDomain (r := ⊤) le_top).mem_nhds hr)
+  have hproj : ContMDiff (𝓘(ℝ, E)).tangent 𝓘(ℝ, E) ∞
+      (TotalSpace.proj : TangentBundle 𝓘(ℝ, E) N → N) :=
+    contMDiff_proj (TangentSpace 𝓘(ℝ, E) : N → Type _)
+  exact hproj.contMDiffAt.comp r (hflow.comp r hphase.contMDiffAt)
+
+theorem flowCurve_geodesic (g : SmoothRiemannianMetric 𝓘(ℝ, E) N)
+    (w : TangentBundle 𝓘(ℝ, E) N) {r : ℝ} (hr : (w, r) ∈ g.geodesicFlowDomain) :
+    HasGeodesicEquationAt g (fun s => (g.geodesicFlow w s).proj) r := by
+  obtain ⟨x, u⟩ := w
+  exact ((g.isGeodesicOnWithInitial_geodesicFlow x u).isGeodesicAt
+    (isOpen_maximalIntegralCurveInterval.mem_nhds hr)).hasGeodesicEquationAt
+
+theorem exists_flowCurve_clamp (g : SmoothRiemannianMetric 𝓘(ℝ, E) N)
+    (w : TangentBundle 𝓘(ℝ, E) N) {T : ℝ} (hT : 0 ≤ T)
+    (hdom : ∀ r ∈ Icc (0 : ℝ) T, (w, r) ∈ g.geodesicFlowDomain) :
+    ∃ ε : ℝ, 0 < ε ∧ ∃ Γ : ℝ → N, ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ Γ ∧
+      (∀ r ∈ Ioo (-ε) (T + ε), Γ r = (g.geodesicFlow w r).proj) ∧
+      IsGeodesicOn (I := 𝓘(ℝ, E)) g Γ (Icc 0 T) := by
+  let S : Set ℝ := {r | (w, r) ∈ g.geodesicFlowDomain}
+  have hSopen : IsOpen S := (g.isOpen_geodesicFlowDomain (r := ⊤) le_top).preimage
+    (continuous_const.prodMk continuous_id)
+  have hSconn : S.OrdConnected := by
+    have hpre : IsPreconnected S := by
+      obtain ⟨x, u⟩ := w
+      exact isPreconnected_maximalIntegralCurveInterval
+    exact hpre.ordConnected
+  obtain ⟨ε₀, hε₀, hball₀⟩ := Metric.isOpen_iff.mp hSopen 0 (hdom 0 ⟨le_rfl, hT⟩)
+  obtain ⟨ε₁, hε₁, hball₁⟩ := Metric.isOpen_iff.mp hSopen T (hdom T ⟨hT, le_rfl⟩)
+  let ε : ℝ := min ε₀ ε₁ / 4
+  have hε : 0 < ε := by dsimp [ε]; positivity
+  have hεle₀ : 2 * ε < ε₀ := by
+    dsimp [ε]; linarith [min_le_left ε₀ ε₁, lt_min hε₀ hε₁]
+  have hεle₁ : 2 * ε < ε₁ := by
+    dsimp [ε]; linarith [min_le_right ε₀ ε₁, lt_min hε₀ hε₁]
+  have hleft : -(2 * ε) ∈ S := hball₀ (by
+    rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_neg, abs_of_pos (by positivity)]
+    exact hεle₀)
+  have hright : T + 2 * ε ∈ S := hball₁ (by
+    rw [Metric.mem_ball, Real.dist_eq, add_sub_cancel_left, abs_of_pos (by positivity)]
+    exact hεle₁)
+  have hIcc : Icc (0 - 2 * ε) (T + 2 * ε) ⊆ S := by
+    rw [zero_sub]
+    exact hSconn.out hleft hright
+  obtain ⟨φ, hφ, hφid, hφrange⟩ := exists_smooth_clamp hT hε
+  let Γ₀ : ℝ → N := fun s => (g.geodesicFlow w s).proj
+  refine ⟨ε, hε, fun s => Γ₀ (φ s), ?_, ?_, ?_⟩
+  · intro s
+    have hmem : φ s ∈ S := hIcc (hφrange s)
+    exact (flowCurve_contMDiffAt g w hmem).comp s
+      (hφ.contMDiff.contMDiffAt (x := s))
+  · intro s hs
+    change Γ₀ (φ s) = Γ₀ s
+    rw [hφid s (by simpa only [zero_sub] using hs)]
+  · intro s hs
+    have hsmem : s ∈ Ioo (0 - ε) (T + ε) :=
+      ⟨by linarith [hs.1], by linarith [hs.2]⟩
+    have heq : (fun q => Γ₀ (φ q)) =ᶠ[𝓝 s] Γ₀ := by
+      filter_upwards [isOpen_Ioo.mem_nhds hsmem] with q hq
+      rw [hφid q hq]
+    exact HasGeodesicEquationAt.congr_of_eventuallyEq_at heq.eq_of_nhds heq
+      (flowCurve_geodesic g w (hdom s hs))
+
+theorem flowCurve_frame_continuation (g : SmoothRiemannianMetric 𝓘(ℝ, E) N)
+    (w : TangentBundle 𝓘(ℝ, E) N) {ι : Type*} [DecidableEq ι] {lo r₁ T : ℝ}
+    (hlo : lo < 0) (hr₁ : 0 < r₁) (hT : 0 < T)
+    (hdom : ∀ r ∈ Icc (0 : ℝ) T, (w, r) ∈ g.geodesicFlowDomain)
+    (F₀ : ι → ∀ r : ℝ, TangentSpace 𝓘(ℝ, E) ((g.geodesicFlow w r).proj))
+    (hF₀sm : ∀ i r, r ∈ Ioo lo r₁ →
+      ContMDiffAt 𝓘(ℝ, ℝ) (𝓘(ℝ, E)).tangent ∞
+        (fun q => (⟨(g.geodesicFlow w q).proj, F₀ i q⟩ : TangentBundle 𝓘(ℝ, E) N)) r)
+    (hF₀par : ∀ i r, r ∈ Ioo lo r₁ →
+      covDerivAlong g (fun q => (g.geodesicFlow w q).proj) (F₀ i) r = 0)
+    (hF₀ON : ∀ r, r ∈ Ioo lo r₁ → ∀ i j,
+      g.inner ((g.geodesicFlow w r).proj) (F₀ i r) (F₀ j r) = if i = j then 1 else 0)
+    (hF₀perp : ∀ r, r ∈ Ioo lo r₁ → ∀ i,
+      g.inner ((g.geodesicFlow w r).proj) (F₀ i r)
+        (curveVelocity (I := 𝓘(ℝ, E)) (fun q => (g.geodesicFlow w q).proj) r) = 0) :
+    ∃ F : ι → ∀ r : ℝ, TangentSpace 𝓘(ℝ, E) ((g.geodesicFlow w r).proj),
+      (∀ i r, r ∈ Ioo lo (min r₁ T) → F i r = F₀ i r) ∧
+      (∀ i r, r ∈ Ioo lo T →
+        ContMDiffAt 𝓘(ℝ, ℝ) (𝓘(ℝ, E)).tangent ∞
+          (fun q => (⟨(g.geodesicFlow w q).proj, F i q⟩ : TangentBundle 𝓘(ℝ, E) N)) r) ∧
+      (∀ i r, r ∈ Ioo lo T →
+        covDerivAlong g (fun q => (g.geodesicFlow w q).proj) (F i) r = 0) ∧
+      (∀ r, r ∈ Ioo lo T → ∀ i j,
+        g.inner ((g.geodesicFlow w r).proj) (F i r) (F j r) = if i = j then 1 else 0) ∧
+      (∀ r, r ∈ Ioo lo T → ∀ i,
+        g.inner ((g.geodesicFlow w r).proj) (F i r)
+          (curveVelocity (I := 𝓘(ℝ, E)) (fun q => (g.geodesicFlow w q).proj) r) = 0) := by
+  classical
+  obtain ⟨ε, hε, Γ, hΓ, hΓeq, hΓgeo⟩ := exists_flowCurve_clamp g w hT.le hdom
+  set Γ₀ : ℝ → N := fun q => (g.geodesicFlow w q).proj with hΓ₀
+  have hbase : ∀ {x x' : N}, x = x' → ∀ u u' : E, g.inner x u u' = g.inner x' u u' := by
+    intro x x' h u u'
+    subst h
+    rfl
+  have hev (r : ℝ) (hr : r ∈ Ioo (-ε) (T + ε)) : Γ =ᶠ[𝓝 r] Γ₀ := by
+    filter_upwards [isOpen_Ioo.mem_nhds hr] with q hq
+    exact hΓeq q hq
+  have hvel (r : ℝ) (hr : r ∈ Ioo (-ε) (T + ε)) :
+      (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) Γ r 1 : E) =
+        (curveVelocity (I := 𝓘(ℝ, E)) Γ₀ r : E) := by
+    unfold curveVelocity
+    rw [(hev r hr).mfderiv_eq]
+    rfl
+  have h0ε : (0 : ℝ) ∈ Ioo (-ε) (T + ε) := ⟨by linarith, by linarith⟩
+  have h0r : (0 : ℝ) ∈ Ioo lo r₁ := ⟨hlo, hr₁⟩
+  have hONΓ (i j : ι) :
+      g.inner (Γ 0) (F₀ i 0) (F₀ j 0) = if i = j then 1 else 0 :=
+    (hbase (hΓeq 0 h0ε) _ _).trans (hF₀ON 0 h0r i j)
+  have hnormal (i : ι) :
+      g.inner (Γ 0) (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) Γ 0 1) (F₀ i 0) = 0 := by
+    have h := hF₀perp 0 h0r i
+    rw [← hvel 0 h0ε] at h
+    exact (hbase (hΓeq 0 h0ε) _ _).trans ((g.symm _ _ _).trans h)
+  obtain ⟨V, hV0, hVsm, hVpar, hVON, hVperp⟩ :=
+    exists_parallel_orthonormal_normal_frame (I := 𝓘(ℝ, E)) g Γ hT hΓ hΓgeo
+      (fun i => F₀ i 0) (fun i j => hONΓ i j) (fun i => hnormal i)
+  have hVdiff (i : ι) (t : ℝ) (ht : t ∈ Icc (0 : ℝ) T) :
+      DifferentiableAt ℝ (chartRepAt (I := 𝓘(ℝ, E)) Γ (V i) t) t :=
+    differentiableAt_chartRepAt_of_contMDiffAt_two
+      ((hVsm i t ht).of_le (by norm_num))
+  let s₁ : ℝ := min r₁ T
+  have hs₁ : 0 < s₁ := lt_min hr₁ hT
+  have hs₁r : s₁ ≤ r₁ := min_le_left _ _
+  have hs₁T : s₁ ≤ T := min_le_right _ _
+  have hF₀bundleΓ (i : ι) (t : ℝ) (ht : t ∈ Ico (0 : ℝ) s₁) :
+      ContMDiffAt 𝓘(ℝ, ℝ) (𝓘(ℝ, E)).tangent ∞
+        (fun q => (⟨Γ q, F₀ i q⟩ : TangentBundle 𝓘(ℝ, E) N)) t := by
+    have htε : t ∈ Ioo (-ε) (T + ε) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
+    refine (hF₀sm i t ⟨by linarith [ht.1], by linarith [ht.2]⟩).congr_of_eventuallyEq ?_
+    filter_upwards [isOpen_Ioo.mem_nhds htε] with q hq
+    exact congrArg (fun x : N => (⟨x, (F₀ i q : E)⟩ : TangentBundle 𝓘(ℝ, E) N)) (hΓeq q hq)
+  have hagree (i : ι) (t : ℝ) (ht : t ∈ Ico (0 : ℝ) s₁) : V i t = F₀ i t := by
+    have hsub : ∀ q ∈ Icc (0 : ℝ) t, q ∈ Ico (0 : ℝ) s₁ :=
+      fun q hq => ⟨hq.1, lt_of_le_of_lt hq.2 ht.2⟩
+    have hsubT : ∀ q ∈ Icc (0 : ℝ) t, q ∈ Icc (0 : ℝ) T :=
+      fun q hq => ⟨hq.1, by linarith [hq.2, ht.2]⟩
+    have hF₀diff : ∀ q ∈ Icc (0 : ℝ) t,
+        DifferentiableAt ℝ (chartRepAt (I := 𝓘(ℝ, E)) Γ (F₀ i) q) q := fun q hq =>
+      differentiableAt_chartRepAt_of_contMDiffAt_two
+        ((hF₀bundleΓ i q (hsub q hq)).of_le (by norm_num))
+    have hF₀parΓ : ∀ q ∈ Icc (0 : ℝ) t, covDerivAlong g Γ (F₀ i) q = 0 := by
+      intro q hq
+      have hqε : q ∈ Ioo (-ε) (T + ε) :=
+        ⟨by linarith [hq.1], by linarith [hq.2, ht.2]⟩
+      have h := covDerivAlong_congr_curve g (γ := Γ) (γ' := Γ₀) (F₀ i) (F₀ i) (hev q hqε)
+        (Eventually.of_forall fun _ => rfl)
+      rw [hF₀par i q ⟨by linarith [hq.1], by linarith [hq.2, ht.2]⟩] at h
+      exact h
+    exact parallel_transport_unique_of_eq_at_point g Γ (N := 2) le_rfl
+      (hΓ.of_le (by norm_num)) (V i) (F₀ i) (fun q hq => hVdiff i q (hsubT q hq)) hF₀diff
+      (fun q hq => hVpar i q (hsubT q hq)) hF₀parΓ ⟨le_rfl, ht.1⟩ (hV0 i) t ⟨ht.1, le_rfl⟩
+  let F : ι → ∀ r : ℝ, TangentSpace 𝓘(ℝ, E) (Γ₀ r) := fun i r =>
+    if r < s₁ / 2 then (F₀ i r : E) else (V i r : E)
+  have hFA (i : ι) (r : ℝ) (hr : r ∈ Ioo lo s₁) : F i r = F₀ i r := by
+    change (if r < s₁ / 2 then (F₀ i r : E) else (V i r : E)) = F₀ i r
+    by_cases hrs : r < s₁ / 2
+    · simp only [hrs, ↓reduceIte]
+    · simp only [hrs, ↓reduceIte]
+      exact hagree i r ⟨by linarith [not_lt.mp hrs], hr.2⟩
+  have hFB (i : ι) (r : ℝ) (hr : r ∈ Ioo (s₁ / 2) T) : F i r = V i r := by
+    change (if r < s₁ / 2 then (F₀ i r : E) else (V i r : E)) = V i r
+    simp only [not_lt.mpr hr.1.le, ↓reduceIte]
+    rfl
+  have hcases (r : ℝ) (hr : r ∈ Ioo lo T) : r ∈ Ioo lo s₁ ∨ r ∈ Ioo (s₁ / 2) T := by
+    by_cases hrs : r < s₁
+    · exact Or.inl ⟨hr.1, hrs⟩
+    · exact Or.inr ⟨by linarith [not_lt.mp hrs], hr.2⟩
+  have hBε (r : ℝ) (hr : r ∈ Ioo (s₁ / 2) T) : r ∈ Ioo (-ε) (T + ε) :=
+    ⟨by linarith [hr.1], by linarith [hr.2]⟩
+  have hBT (r : ℝ) (hr : r ∈ Ioo (s₁ / 2) T) : r ∈ Icc (0 : ℝ) T :=
+    ⟨by linarith [hr.1], hr.2.le⟩
+  refine ⟨F, fun i r hr => hFA i r hr, ?_, ?_, ?_, ?_⟩
+  · intro i r hr
+    rcases hcases r hr with hA | hB
+    · refine (hF₀sm i r ⟨hA.1, lt_of_lt_of_le hA.2 hs₁r⟩).congr_of_eventuallyEq ?_
+      filter_upwards [isOpen_Ioo.mem_nhds hA] with q hq
+      rw [hFA i q hq]
+    · refine (hVsm i r (hBT r hB)).congr_of_eventuallyEq ?_
+      filter_upwards [isOpen_Ioo.mem_nhds hB, isOpen_Ioo.mem_nhds (hBε r hB)] with q hq hqε
+      rw [hFB i q hq]
+      exact congrArg (fun x : N => (⟨x, (V i q : E)⟩ : TangentBundle 𝓘(ℝ, E) N))
+        (hΓeq q hqε).symm
+  · intro i r hr
+    rcases hcases r hr with hA | hB
+    · rw [covDerivAlong_congr_of_eventuallyEq g Γ₀ (W := F₀ i) (by
+        filter_upwards [isOpen_Ioo.mem_nhds hA] with q hq
+        exact hFA i q hq)]
+      exact hF₀par i r ⟨hA.1, lt_of_lt_of_le hA.2 hs₁r⟩
+    · have h := covDerivAlong_congr_curve g (γ := Γ₀) (γ' := Γ) (F i) (V i)
+        (hev r (hBε r hB)).symm (by
+          filter_upwards [isOpen_Ioo.mem_nhds hB] with q hq
+          rw [hFB i q hq])
+      rw [hVpar i r (hBT r hB)] at h
+      exact h
+  · intro r hr i j
+    rcases hcases r hr with hA | hB
+    · rw [hFA i r hA, hFA j r hA]
+      exact hF₀ON r ⟨hA.1, lt_of_lt_of_le hA.2 hs₁r⟩ i j
+    · rw [hFB i r hB, hFB j r hB]
+      exact (hbase (hΓeq r (hBε r hB)) _ _).symm.trans (hVON r (hBT r hB) i j)
+  · intro r hr i
+    rcases hcases r hr with hA | hB
+    · rw [hFA i r hA]
+      exact hF₀perp r ⟨hA.1, lt_of_lt_of_le hA.2 hs₁r⟩ i
+    · rw [hFB i r hB]
+      rw [← hvel r (hBε r hB)]
+      exact (g.symm (Γ₀ r) (V i r) (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) Γ r 1)).trans
+        (((hbase (hΓeq r (hBε r hB)) (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) Γ r 1) (V i r)).symm).trans
+          (hVperp r (hBT r hB) i))
+
+end FlowCurve
+
+section Binding
+
+open DifferentialGeometry.Geometry.Boundary
+open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
+open DifferentialGeometry.Geometry.Riemannian.AlongCurve
+
+variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
+  [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
+  [ambientDimension : NeZero (Module.finrank ℝ E)]
+  {H : Type*} [modelTopology : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [modelBoundary : HasSmoothBoundary E H I]
+  {M : Type*} [manifoldTopology : TopologicalSpace M] [manifoldCharts : ChartedSpace H M]
+  [manifoldSmooth : IsManifold I ∞ M] [manifoldT2 : T2Space M]
+
+theorem exists_boundary_corner_ray_frame (g : SmoothRiemannianMetric I M) (p : M)
+    (b : modelBoundary.boundaryE) (hb : extChartAt I p p = modelBoundaryParam I b) :
+    let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
+      (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
+    let := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
+    let := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
+    let k := boundaryInteriorAtlasMetric g
+    ∃ G : SmoothRiemannianMetric 𝓘(ℝ, E) E, RiemannianMetricComplete G ∧
+      ∃ O : Opens E, extChartAt I p p ∈ O ∧
+        (∀ y ∈ (O : Set E) ∩ range I, ∀ z w : E,
+          G.inner y z w = DifferentialGeometry.Geometry.Connection.metricFlatModelInChart
+            g p y z w) ∧
+        ∃ V : Opens (E × ℝ), ∃ ρ : E × ℝ → U,
+          ContMDiffOn (𝓘(ℝ, E).prod 𝓘(ℝ)) 𝓘(ℝ, E) ∞ ρ V ∧
+          (∀ q ∈ V,
+            ((⟨extChartAt I p p, q.1⟩ : TangentBundle 𝓘(ℝ, E) E), q.2) ∈
+              G.geodesicFlowDomain ∧
+            boundaryPoleFlowFamily G (extChartAt I p p) q.1 q.2 ∈
+              (O : Set E) ∩ interior (extChartAt I p).target ∧
+            (ρ q : M) = (extChartAt I p).symm
+              (boundaryPoleFlowFamily G (extChartAt I p p) q.1 q.2) ∧
+            HasGeodesicEquationAt k (fun t => ρ (q.1, t)) q.2) ∧
+          ∀ v : E, (∃ w : modelBoundary.boundaryE, ∃ c : ℝ, 0 < c ∧
+            v = fderiv ℝ (modelBoundaryParam I) b w + c • modelBoundary.inwardCoordE) →
+            ∃ δ : ℝ, 0 < δ ∧ ∃ a ∈ Ioo 0 δ,
+              ∃ σ : E → TangentBundle 𝓘(ℝ, E) U,
+              ∃ W : Opens E, ∃ ε : ℝ, v ∈ W ∧ 0 < ε ∧
+                ContMDiffOn 𝓘(ℝ, E) (𝓘(ℝ, E)).tangent ∞ σ W ∧
+                (∀ u ∈ W, (u, a) ∈ V ∧ (σ u).proj = ρ (u, a)) ∧
+                (∀ u ∈ W, ∀ r ∈ Metric.ball (0 : ℝ) ε,
+                  (σ u, r) ∈ k.geodesicFlowDomain ∧
+                  boundaryPhasePoint k σ u r = ρ (u, r + a) ∧
+                  ∀ w : E, (boundaryPhaseJacobiLinear k σ u r w : E) =
+                    boundaryJointJacobiLinear (I := 𝓘(ℝ, E)) ρ u (r + a) w) ∧
+                (∀ t ∈ Ioo 0 δ, (v, t) ∈ V) ∧
+                Tendsto (fun t : ℝ => ((boundaryPhasePoint k σ v (t - a) : U) : M))
+                  (𝓝[>] (0 : ℝ)) (𝓝 p) ∧
+                (∀ u ∈ W, σ u = DifferentialGeometry.velocityLift
+                  (I := 𝓘(ℝ, E)) (fun r => ρ (u, r)) a) ∧
+                (∀ t ∈ Ioo 0 δ, (σ v, t - a) ∈ k.geodesicFlowDomain ∧
+                  boundaryPhasePoint k σ v (t - a) = ρ (v, t) ∧
+                  ∀ w : E, (boundaryPhaseJacobiLinear k σ v (t - a) w : E) =
+                    boundaryJointJacobiLinear (I := 𝓘(ℝ, E)) ρ v t w) ∧
+                (∀ e : Fin 2 → E,
+                  (∀ i j, G.inner (extChartAt I p p) (e i) (e j) = if i = j then 1 else 0) →
+                  Tendsto (fun t : ℝ => curveDensity k
+                    (fun r => boundaryPhasePoint k σ v (r - a))
+                    (fun i r => boundaryPhaseJacobiLinear k σ v (r - a) (e i)) t / t ^ 2)
+                    (𝓝[>] (0 : ℝ)) (𝓝 (1 : ℝ))) ∧
+                (∀ u ∈ W, ∀ t : ℝ, (σ u, t) ∈ k.geodesicFlowDomain →
+                  k.inner (boundaryPhasePoint k σ u t)
+                      (curveVelocity (I := 𝓘(ℝ, E)) (fun r => boundaryPhasePoint k σ u r) t)
+                      (curveVelocity (I := 𝓘(ℝ, E)) (fun r => boundaryPhasePoint k σ u r) t) =
+                    G.inner (extChartAt I p p) u u ∧
+                  (∀ w : E, G.inner (extChartAt I p p) w u = 0 →
+                    k.inner (boundaryPhasePoint k σ u t) (boundaryPhaseJacobiLinear k σ u t w)
+                        (curveVelocity (I := 𝓘(ℝ, E)) (fun r => boundaryPhasePoint k σ u r) t) = 0 ∧
+                      k.inner (boundaryPhasePoint k σ u t)
+                        (covDerivAlong k (fun r => boundaryPhasePoint k σ u r)
+                          (fun r => boundaryPhaseJacobiLinear k σ u r w) t)
+                        (curveVelocity (I := 𝓘(ℝ, E)) (fun r => boundaryPhasePoint k σ u r) t)
+                        = 0) ∧
+                  (∀ w z : E, jacobiWronskian k (fun r => boundaryPhasePoint k σ u r)
+                    (fun r => boundaryPhaseJacobiLinear k σ u r w)
+                    (fun r => boundaryPhaseJacobiLinear k σ u r z) t = 0) ∧
+                  ∀ w : E, IsJacobiAt k (fun r => boundaryPhasePoint k σ u r)
+                      (fun r => boundaryPhaseJacobiLinear k σ u r w) t ∧
+                    ContMDiffAt 𝓘(ℝ) (𝓘(ℝ, E)).tangent ∞
+                      (fun r => (⟨boundaryPhasePoint k σ u r, boundaryPhaseJacobiLinear k σ u r w⟩ :
+                        TangentBundle 𝓘(ℝ, E) U)) t) ∧
+                (G.inner (extChartAt I p p) v v = 1 →
+                  ∀ e : Fin (Module.finrank ℝ E - 1) → E,
+                  (∀ i j, G.inner (extChartAt I p p) (e i) (e j) = if i = j then 1 else 0) →
+                  (∀ i, G.inner (extChartAt I p p) v (e i) = 0) →
+                  ∃ L : ℝ, a < L ∧ L < δ ∧
+                  ∃ Φ : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) U E ∞,
+                  ∃ Z : Fin (Module.finrank ℝ E - 1) → ∀ t : ℝ,
+                    TangentSpace 𝓘(ℝ, E) (boundaryPoleFlowFamily G (extChartAt I p p) v t),
+                    Φ.source = {z : U | (z : M) ∈
+                      (DifferentialGeometry.Manifold.interiorChart I ∞ p).source ∧
+                        extChartAt I p (z : M) ∈ O} ∧
+                    (∀ z ∈ Φ.source, Φ z = extChartAt I p (z : M)) ∧
+                    (∀ z ∈ Φ.source, ∀ x w : TangentSpace 𝓘(ℝ, E) z,
+                      k.inner z x w = G.inner (Φ z)
+                        (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) Φ z x)
+                        (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) Φ z w)) ∧
+                    (∀ i, Z i 0 = e i) ∧
+                    (∀ i t, t ∈ Icc (0 : ℝ) L →
+                      ContMDiffAt 𝓘(ℝ, ℝ) (𝓘(ℝ, E)).tangent ∞
+                        (fun s => (⟨boundaryPoleFlowFamily G (extChartAt I p p) v s, Z i s⟩ :
+                          TangentBundle 𝓘(ℝ, E) E)) t) ∧
+                    (∀ i t, t ∈ Icc (0 : ℝ) L →
+                      covDerivAlong G (boundaryPoleFlowFamily G (extChartAt I p p) v)
+                        (Z i) t = 0) ∧
+                    (∀ t, t ∈ Icc (0 : ℝ) L → ∀ i j,
+                      G.inner (boundaryPoleFlowFamily G (extChartAt I p p) v t)
+                        (Z i t) (Z j t) = if i = j then 1 else 0) ∧
+                    (∀ r ∈ Ioo (-a) (L - a), (σ v, r) ∈ k.geodesicFlowDomain ∧
+                      Φ.symm (boundaryPoleFlowFamily G (extChartAt I p p) v (r + a)) =
+                        boundaryPhasePoint k σ v r) ∧
+                    (∀ i r, r ∈ Ioo (-a) (L - a) →
+                      ContMDiffAt 𝓘(ℝ, ℝ) (𝓘(ℝ, E)).tangent ∞
+                        (fun q => (⟨boundaryPhasePoint k σ v q,
+                          mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (Φ.symm : E → U)
+                            (boundaryPoleFlowFamily G (extChartAt I p p) v (q + a))
+                            (Z i (q + a))⟩ : TangentBundle 𝓘(ℝ, E) U)) r) ∧
+                    (∀ i r, r ∈ Ioo (-a) (L - a) →
+                      covDerivAlong k (fun q => boundaryPhasePoint k σ v q)
+                        (fun q => mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (Φ.symm : E → U)
+                          (boundaryPoleFlowFamily G (extChartAt I p p) v (q + a))
+                          (Z i (q + a))) r = 0) ∧
+                    (∀ r, r ∈ Ioo (-a) (L - a) → ∀ i j,
+                      k.inner (boundaryPhasePoint k σ v r)
+                        (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (Φ.symm : E → U)
+                          (boundaryPoleFlowFamily G (extChartAt I p p) v (r + a)) (Z i (r + a)))
+                        (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (Φ.symm : E → U)
+                          (boundaryPoleFlowFamily G (extChartAt I p p) v (r + a)) (Z j (r + a))) =
+                        if i = j then 1 else 0) ∧
+                    (∀ r, r ∈ Ioo (-a) (L - a) → ∀ i,
+                      k.inner (boundaryPhasePoint k σ v r)
+                        (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (Φ.symm : E → U)
+                          (boundaryPoleFlowFamily G (extChartAt I p p) v (r + a)) (Z i (r + a)))
+                        (curveVelocity (I := 𝓘(ℝ, E)) (fun q => boundaryPhasePoint k σ v q) r) =
+                        0) ∧
+                    (∀ T : ℝ, 0 < T →
+                      (∀ r ∈ Icc (0 : ℝ) T, (σ v, r) ∈ k.geodesicFlowDomain) →
+                      ∃ F : Fin (Module.finrank ℝ E - 1) → ∀ r : ℝ,
+                        TangentSpace 𝓘(ℝ, E) (boundaryPhasePoint k σ v r),
+                        (∀ i r, r ∈ Ioo (-a) (min (L - a) T) →
+                          F i r = mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (Φ.symm : E → U)
+                            (boundaryPoleFlowFamily G (extChartAt I p p) v (r + a))
+                            (Z i (r + a))) ∧
+                        (∀ i r, r ∈ Ioo (-a) T →
+                          ContMDiffAt 𝓘(ℝ, ℝ) (𝓘(ℝ, E)).tangent ∞
+                            (fun q => (⟨boundaryPhasePoint k σ v q, F i q⟩ :
+                              TangentBundle 𝓘(ℝ, E) U)) r) ∧
+                        (∀ i r, r ∈ Ioo (-a) T →
+                          covDerivAlong k (fun q => boundaryPhasePoint k σ v q) (F i) r = 0) ∧
+                        (∀ r, r ∈ Ioo (-a) T → ∀ i j,
+                          k.inner (boundaryPhasePoint k σ v r) (F i r) (F j r) =
+                            if i = j then 1 else 0) ∧
+                        (∀ r, r ∈ Ioo (-a) T → ∀ i,
+                          k.inner (boundaryPhasePoint k σ v r) (F i r)
+                            (curveVelocity (I := 𝓘(ℝ, E))
+                              (fun q => boundaryPhasePoint k σ v q) r) = 0))) := by
+  let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
+    (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
+  let := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
+  let := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
+  let k := boundaryInteriorAtlasMetric g
+  dsimp only
+  obtain ⟨G, hcomplete, O, hpO, hG, V, ρ, hρ, hall, hbirth⟩ :=
+    exists_boundary_corner_ray_pole_frame g p b hb
+  refine ⟨G, hcomplete, O, hpO, hG, V, ρ, hρ, hall, ?_⟩
+  intro v hv
+  obtain ⟨δ, hδ, a, ha, σ, W, ε, hvW, hε, hσ, hWV, hflow, hvV, hpole, hσvel, hphase, hdens,
+    hphys, hframe⟩ := hbirth v hv
+  refine ⟨δ, hδ, a, ha, σ, W, ε, hvW, hε, hσ, hWV, hflow, hvV, hpole, hσvel, hphase, hdens,
+    hphys, ?_⟩
+  intro hunit e heON heperp
+  obtain ⟨L, haL, hLδ, Φ, Z, hsrc, hmap, hmet, hZ0, hZsm, hZpar, hZON, hdom, hFsm, hFpar,
+    hFON, hFperp⟩ := hframe hunit e heON heperp
+  refine ⟨L, haL, hLδ, Φ, Z, hsrc, hmap, hmet, hZ0, hZsm, hZpar, hZON, hdom, hFsm, hFpar,
+    hFON, hFperp, ?_⟩
+  intro T hT hdomT
+  exact flowCurve_frame_continuation k (σ v) (lo := -a) (r₁ := L - a) (T := T)
+    (by linarith [ha.1]) (by linarith) hT hdomT
+    (fun i r => mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (Φ.symm : E → U)
+      (boundaryPoleFlowFamily G (extChartAt I p p) v (r + a)) (Z i (r + a)))
+    hFsm hFpar hFON hFperp
 
 end Binding
 

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseBirthDensity
-public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseRadialFrame
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCornerRayFrame
 
 @[expose] public section
 

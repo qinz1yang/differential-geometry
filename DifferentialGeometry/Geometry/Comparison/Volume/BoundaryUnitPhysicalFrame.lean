@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCommonPoleInitialFrame
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCornerRayFrame
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhasePhysicalFrame
 
 @[expose] public section

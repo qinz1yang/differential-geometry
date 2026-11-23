@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
-public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCornerRayContinuation
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCornerRayFrame
 public import DifferentialGeometry.Geometry.Metric.Euclidean
 public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
 public import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpace.Instances
