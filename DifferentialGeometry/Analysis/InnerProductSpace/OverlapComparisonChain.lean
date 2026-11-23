@@ -5,7 +5,6 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 public import DifferentialGeometry.Analysis.InnerProductSpace.AnchorAlignment
 public import DifferentialGeometry.Analysis.InnerProductSpace.AsymmetricTestSaturation
 public import DifferentialGeometry.Geometry.Comparison.RiemannianDirectionalComparison
-public import DifferentialGeometry.Geometry.Fibration.FirstGraphModel
 
 @[expose] public section
 
