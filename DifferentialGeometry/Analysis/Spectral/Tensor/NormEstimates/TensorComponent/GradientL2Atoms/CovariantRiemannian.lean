@@ -44,12 +44,6 @@ local instance covariantAtomTensorRSRiemannianNormedAddCommGroup
   (h.g.toCore b).toNormedAddCommGroupOfTopology
     (h.g.continuousAt b) (h.g.isVonNBounded b)
 
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma covRiem_pouTsupport_isCompact (α : M) :
-    IsCompact (tsupport (fun x : M =>
-      ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)) :=
-  (isClosed_tsupport _).isCompact
-
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 private lemma covRiem_pouTsupport_subset_chartSource (α : M) :
     tsupport (fun x : M =>
@@ -169,7 +163,7 @@ private lemma covRiem_chartTensorRSCovariantDerivative_pouWeightedNorm_aestrongl
     (isClosed_tsupport _).measurableSet
   rw [h_indicator_eq, aestronglyMeasurable_indicator_iff h_meas]
   refine ContinuousOn.aestronglyMeasurable_of_isCompact ?_
-    (covRiem_pouTsupport_isCompact (I := I) (M := M) α) h_meas
+    (isClosed_tsupport _).isCompact h_meas
   have hsub : tsupport ρ ⊆ (chartAt H α).source := by
     rw [hρ_def]
     exact covRiem_pouTsupport_subset_chartSource (I := I) (M := M) α
@@ -245,7 +239,7 @@ theorem exists_eLpNorm_pou_mul_sum_fiber_chart_cov_le_const_mul_h1Norm
   have hK_compact :
       IsCompact (tsupport (fun x : M =>
         ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)) :=
-    covRiem_pouTsupport_isCompact (I := I) (M := M) α
+    (isClosed_tsupport _).isCompact
   have hK_sub :
       tsupport (fun x : M =>
           ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ⊆
