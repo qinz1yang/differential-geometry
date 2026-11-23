@@ -8,6 +8,7 @@ public import DifferentialGeometry.Geometry.Neck.SpatialNeckTransport
 public import DifferentialGeometry.Geometry.Operator.Gradient.RegularSublevel
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
+public import DifferentialGeometry.Geometry.Comparison.ScalarComparison
 
 @[expose] public section
 
@@ -43,63 +44,6 @@ variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifo
   {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N]
   [T2Space N] [SigmaCompactSpace N]
 
-theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.abs_metricScalarAt_sub_le_of_rm_bound
-    {g : SmoothRiemannianMetric ThreeSpaceModel P} {g' : SmoothRiemannianMetric ThreeSpaceModel N}
-    {F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P N ∞} {U : TopologicalSpace.Opens P} {order : ℕ}
-    {delta K : ℝ} (C : MetricComparisonOn (fun _ => g) (fun _ => g') F U {0} order delta)
-    (hU : (U : Set P) ⊆ F.source) (hdelta0 : 0 ≤ delta) (hdelta : delta ≤ 1 / 4)
-    (horder : 2 ≤ order) {y : P} (hy : y ∈ U)
-    (hK : Real.sqrt (normSq0S g y 4 (metricRm04At g y)) ≤ K) :
-    |metricScalarAt g' (F y) - metricScalarAt g y| ≤ 243 * (delta + delta * (3 * K)) := by
-  have hK0 : 0 ≤ K := (Real.sqrt_nonneg _).trans hK
-  have hB : normSq0S g y 4 (metricRm04At g y) ≤ K ^ 2 := by
-    have h0 := normSq0S_nonneg g y 4 (metricRm04At g y)
-    have h1 := Real.sq_sqrt h0
-    nlinarith [Real.sqrt_nonneg (normSq0S g y 4 (metricRm04At g y))]
-  have hop : ∀ a b c : TangentSpace ThreeSpaceModel y,
-      Real.sqrt (g.inner y (riemannOp (cov := leviCivitaConnection g) (hcov := leviCivitaConnection_contMDiffCovariantDerivative g) y a b c)
-          (riemannOp (cov := leviCivitaConnection g) (hcov := leviCivitaConnection_contMDiffCovariantDerivative g) y a b c)) ≤
-        K * Real.sqrt (g.inner y a a) * Real.sqrt (g.inner y b b) *
-          Real.sqrt (g.inner y c c) := by
-    intro a b c
-    have hh := riemannOp_normSq_le_of_rmNormSq_le g y hB a b c
-    refine (Real.sqrt_le_sqrt hh).trans (le_of_eq ?_)
-    rw [Real.sqrt_mul' _ (CheegerGromovCompactness.HasCurvDerivBound.inner_self_nonneg g y c), Real.sqrt_mul' _ (CheegerGromovCompactness.HasCurvDerivBound.inner_self_nonneg g y b),
-      Real.sqrt_mul' _ (CheegerGromovCompactness.HasCurvDerivBound.inner_self_nonneg g y a), Real.sqrt_sq hK0]
-  have hdim : (Module.finrank ℝ ThreeSpace : ℝ) = 3 := by
-    rw [show Module.finrank ℝ ThreeSpace = 3 from finrank_euclideanSpace_fin]
-    norm_num
-  have hRic : ∀ v w : TangentSpace ThreeSpaceModel y, |ricciTensor g y v w| ≤
-      (3 * K) * Real.sqrt (g.inner y v v) * Real.sqrt (g.inner y w w) := by
-    intro v w
-    have h := DifferentialGeometry.Geometry.Curvature.abs_ricciTensor_le_of_riemannOp_le g hop v w
-    rwa [hdim] at h
-  have hcmp := C.scalar_sub_le_of_ricci_bound U hU subset_rfl (mem_singleton 0) hdelta0
-    (by linarith) horder hy hRic
-  refine hcmp.trans ((scalarComparisonC_le hdelta0 hdelta (by positivity)).trans (le_of_eq ?_))
-  norm_num
-
-omit [SigmaCompactSpace N] in
-theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.rmNormSq_image_le_of_mem_opens
-    {g : SmoothRiemannianMetric ThreeSpaceModel P} {g' : SmoothRiemannianMetric ThreeSpaceModel N}
-    {F : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel P N ∞} {U : TopologicalSpace.Opens P} {order : ℕ}
-    {delta K : ℝ} (C : MetricComparisonOn (fun _ => g) (fun _ => g') F U {0} order delta)
-    (hU : (U : Set P) ⊆ F.source) (hdelta0 : 0 ≤ delta) (hdelta : delta ≤ 1 / 10)
-    (hK : 40 * delta ≤ K) (horder : 2 ≤ order) {y : P} (hy : y ∈ U)
-    (hrm : normSq0S g y 4 (metricRm04At g y) ≤ K ^ 2) :
-    normSq0S g' (F y) 4 (metricRm04At g' (F y)) ≤ 324 * K ^ 2 := by
-  obtain ⟨g₀, -, hcomplete, -, -, -, -⟩ :=
-    DifferentialGeometry.exists_riemannianMetricComplete_eqOn_of_isCompact g (isCompact_singleton (x := y))
-  obtain ⟨R, hR, -, hball⟩ :=
-    Geometry.Metric.exists_pos_isCompact_riemannianClosedBallOf_subset_of_mem_nhds g₀ y
-      (U.isOpen.mem_nhds hy)
-  have hyball : y ∈ riemannianClosedBallOf g₀ y R := by
-    change riemannianEDistOf g₀ y y ≤ ENNReal.ofReal R
-    rw [riemannianEDistOf_self]
-    exact zero_le
-  have C' := MetricComparisonOn.mono C hball le_rfl le_rfl
-  exact C'.rmNormSq_image_le_of_rmNormSq_le g₀ hcomplete y hR
-    hdelta0 hdelta hK horder (mem_singleton 0) (hU hy) hyball hrm
 
 omit [T2Space P] [SigmaCompactSpace P] in
 private theorem SpatialNeck.map_mem_closedBall_of_mem_window {g : SmoothRiemannianMetric ThreeSpaceModel P}

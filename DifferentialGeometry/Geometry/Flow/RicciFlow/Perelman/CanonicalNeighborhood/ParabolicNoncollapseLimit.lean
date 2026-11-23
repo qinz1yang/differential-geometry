@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Neck.CompactDomainVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedWitnessTransport
 public import DifferentialGeometry.Geometry.Curvature.Bounds.RiemannTensorOperator
 public import DifferentialGeometry.Geometry.Comparison.BallCapture
+public import DifferentialGeometry.Geometry.Comparison.ScalarComparison
 
 @[expose] public section
 
@@ -31,87 +32,6 @@ open DifferentialGeometry.Geometry.Neck
 open scoped _root_.Manifold
 
 universe u
-
-section Transfer
-
-variable {M N : Type u} [TopologicalSpace M] [TopologicalSpace N]
-  [ChartedSpace ThreeSpace M] [ChartedSpace ThreeSpace N]
-  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [IsManifold Topology.Manifold.ThreeSpaceModel ∞ N] [T2Space M] [T2Space N] [SigmaCompactSpace N]
-
-private local instance _root_.DifferentialGeometry.Geometry.Neck.comparisonTransferSourceC1 : IsManifold Topology.Manifold.ThreeSpaceModel 1 M :=
-  IsManifold.of_le (n := ∞) (by decide)
-
-theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.MetricComparisonOn.rmNormSq_image_le_of_rmNormSq_le
-    (g₀ : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel N) (hcomplete : RiemannianMetricComplete g₀)
-    (p : N) {R : ℝ} (hR : 0 < R)
-    {h : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel N} {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M}
-    {F : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel N M ∞} {times : Set ℝ} {order : ℕ} {eps K : ℝ}
-    (C : MetricComparisonOn h g F (riemannianClosedBallOf g₀ p R) times order eps)
-    (heps : 0 ≤ eps) (heps10 : eps ≤ 1 / 10) (hepsK : 40 * eps ≤ K) (horder : 2 ≤ order)
-    {s : ℝ} (hs : s ∈ times) {y : N} (hysrc : y ∈ F.source)
-    (hy : y ∈ riemannianClosedBallOf g₀ p R)
-    (hrm : normSq0S (h s) y 4 (metricRm04At (h s) y) ≤ K ^ 2) :
-    normSq0S (g s) (F y) 4 (metricRm04At (g s) (F y)) ≤ 324 * K ^ 2 := by
-  let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
-  have heps1 : eps < 1 := by linarith
-  have hK : 0 ≤ K := by linarith
-  let y' : sourceOpen F := ⟨y, hysrc⟩
-  let : SigmaCompactSpace (sourceOpen F) := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen Topology.Manifold.ThreeSpaceModel (sourceOpen F).isOpen)
-  have hmodelnorm : normSq0S (witnessModelMetric F h s) y' 4
-      (metricRm04At (witnessModelMetric F h s) y') ≤ K ^ 2 := by
-    rw [witnessModelMetric, rmNormSq_restrictOpen (h s) (sourceOpen F) y']
-    exact hrm
-  have hKb : ∀ a b c : TangentSpace Topology.Manifold.ThreeSpaceModel y',
-      (witnessModelMetric F h s).inner y'
-        (riemannOp (cov := leviCivitaConnection (witnessModelMetric F h s)) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (witnessModelMetric F h s)) y' a b c)
-        (riemannOp (cov := leviCivitaConnection (witnessModelMetric F h s)) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (witnessModelMetric F h s)) y' a b c) ≤
-        K ^ 2 * (witnessModelMetric F h s).inner y' a a *
-          (witnessModelMetric F h s).inner y' b b * (witnessModelMetric F h s).inner y' c c :=
-    fun a b c => riemannOp_normSq_le_of_rmNormSq_le (witnessModelMetric F h s) y' hmodelnorm a b c
-  let Cop := witnessLambda eps ^ 2 * (witnessRiemannC eps + Real.sqrt (K ^ 2))
-  have hT2 : ∀ a b c : TangentSpace Topology.Manifold.ThreeSpaceModel y',
-      Real.sqrt ((witnessPullbackMetric F g s).inner y'
-        (riemannOp (cov := leviCivitaConnection (witnessPullbackMetric F g s)) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (witnessPullbackMetric F g s)) y' a b c)
-        (riemannOp (cov := leviCivitaConnection (witnessPullbackMetric F g s)) (hcov := leviCivitaConnection_contMDiffCovariantDerivative (witnessPullbackMetric F g s)) y' a b c)) ≤
-        Cop * Real.sqrt ((witnessPullbackMetric F g s).inner y' a a) *
-          Real.sqrt ((witnessPullbackMetric F g s).inner y' b b) *
-          Real.sqrt ((witnessPullbackMetric F g s).inner y' c c) := by
-    intro a b c
-    exact C.riemannOp_norm_le g₀ hcomplete p hR heps heps1 horder hs hy (sq_nonneg K) hKb a b c
-  have hL1 := one_le_witnessLambda heps heps1
-  have hL : witnessLambda eps ≤ 10 / 9 := by
-    have hpos : 0 < 1 - eps := by linarith
-    rw [witnessLambda, inv_le_comm₀ hpos (by norm_num)]
-    linarith
-  have hRC := witnessRiemannC_le heps (by linarith)
-  have hRC0 := witnessRiemannC_nonneg heps heps1
-  have hLsq : witnessLambda eps ^ 2 ≤ 100 / 81 := by nlinarith
-  have hsum : witnessRiemannC eps + Real.sqrt (K ^ 2) ≤ 3 / 2 * K := by
-    rw [Real.sqrt_sq hK]
-    linarith
-  have hCop0 : 0 ≤ Cop := mul_nonneg (sq_nonneg _) (add_nonneg hRC0 (Real.sqrt_nonneg _))
-  have hCople : Cop ≤ 2 * K := by
-    have hstep := mul_le_mul hLsq hsum (add_nonneg hRC0 (Real.sqrt_nonneg _))
-      (by norm_num : (0 : ℝ) ≤ 100 / 81)
-    change witnessLambda eps ^ 2 * (witnessRiemannC eps + Real.sqrt (K ^ 2)) ≤ 2 * K
-    nlinarith
-  have hpull := DifferentialGeometry.Geometry.Curvature.normSq0S_metricRm04At_le_of_riemannOp_norm_le (witnessPullbackMetric F g s) y' hCop0 hT2
-  have hnat : normSq0S (witnessPullbackMetric F g s) y' 4
-      (metricRm04At (witnessPullbackMetric F g s) y') =
-      normSq0S (g s) (F y) 4 (metricRm04At (g s) (F y)) := by
-    rw [witnessPullbackMetric, rmNormSq_openPullbackMetric F (sourceOpen F)
-      (sourceOpen_subset F) (g s) y']
-  rw [hnat] at hpull
-  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
-  rw [hdim] at hpull
-  have hsq : Cop ^ 2 ≤ (2 * K) ^ 2 := pow_le_pow_left₀ hCop0 hCople 2
-  refine hpull.trans ?_
-  have h81 : ((3 : ℕ) : ℝ) ^ 4 = 81 := by norm_num
-  rw [h81]
-  nlinarith
-
-end Transfer
 
 section Limit
 

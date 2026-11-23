@@ -8564,6 +8564,7 @@ public import DifferentialGeometry.Geometry.Comparison.PairedCompactPatch
 public import DifferentialGeometry.Geometry.Comparison.PairedDistanceLocalOpenness
 public import DifferentialGeometry.Geometry.Comparison.PairedDistanceOpenness
 public import DifferentialGeometry.Geometry.Comparison.PairedDistanceResidual
+public import DifferentialGeometry.Geometry.Comparison.ParabolicVolume
 public import DifferentialGeometry.Geometry.Comparison.PathLength
 public import DifferentialGeometry.Geometry.Comparison.ProductLineCoordinates
 public import DifferentialGeometry.Geometry.Comparison.RadialAngleShortening

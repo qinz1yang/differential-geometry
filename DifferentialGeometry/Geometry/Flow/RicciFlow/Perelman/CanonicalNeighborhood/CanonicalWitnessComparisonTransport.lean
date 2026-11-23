@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.LocalNeckTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckRegionBoundary
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ParabolicComparisonStability
+public import DifferentialGeometry.Geometry.Comparison.ScalarComparison
 
 @[expose] public section
 
@@ -173,37 +174,6 @@ theorem StrongNeck.exists_rescaled_transport_tolerances
     have hsub := Geometry.Neck.neck_window_subset_of_le (Geometry.Neck.neckModelTolerance_pos ha) (Geometry.Neck.neckModelTolerance_le alpha)
     exact nk.comparison_jet_differentiableWithinAt_of_buffer hS hbuffer hslab hreg q hs y
       (hsub hy) v
-
-theorem _root_.DifferentialGeometry.Geometry.Metric.Comparison.exists_tolerance_abs_metricScalarAt_sub_lt (h : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel P)
-    (s : ℝ) (y : P) {eta : ℝ} (heta : 0 < eta) :
-    ∃ delta : ℝ, 0 < delta ∧
-      ∀ (N : Type u) [TopologicalSpace N] [ChartedSpace ThreeSpace N]
-        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N]
-        {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel N} {F : PartialDiffeomorph Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel P N ∞}
-        {A : Set P} {times : Set ℝ} {order : ℕ},
-        Geometry.Metric.Comparison.MetricComparisonOn h g F A times order delta →
-        ∀ U : TopologicalSpace.Opens P, (U : Set P) ⊆ F.source → (U : Set P) ⊆ A →
-        s ∈ times → 2 ≤ order → y ∈ U →
-        |metricScalarAt (g s) (F y) - metricScalarAt (h s) y| < eta := by
-  let B := normSq0S (h s) y 4 (metricRm04At (h s) y)
-  let Kb := (Module.finrank ℝ ThreeSpace : ℝ) * Real.sqrt B
-  have hRic : ∀ v w : TangentSpace Topology.Manifold.ThreeSpaceModel y, |ricciTensor (h s) y v w| ≤
-      Kb * Real.sqrt ((h s).inner y v v) * Real.sqrt ((h s).inner y w w) := by
-    apply abs_ricciTensor_le_of_riemannOp_le (h s)
-    intro a b c
-    have hh := riemannOp_normSq_le_of_rmNormSq_le (h s) y (le_refl B) a b c
-    refine (Real.sqrt_le_sqrt hh).trans (le_of_eq ?_)
-    rw [Real.sqrt_mul' _ (HasCurvDerivBound.inner_self_nonneg (h s) y c),
-      Real.sqrt_mul' _ (HasCurvDerivBound.inner_self_nonneg (h s) y b),
-      Real.sqrt_mul' _ (HasCurvDerivBound.inner_self_nonneg (h s) y a)]
-  have hlim := scalarComparisonC_tendsto 3 Kb
-  have h0 : ∀ᶠ e in 𝓝[>] (0 : ℝ), 0 < e := self_mem_nhdsWithin
-  have h1 : ∀ᶠ e in 𝓝[>] (0 : ℝ), e < 1 := nhdsWithin_le_nhds (Iio_mem_nhds zero_lt_one)
-  have h2 : ∀ᶠ e in 𝓝[>] (0 : ℝ), scalarComparisonC 3 e Kb < eta := hlim (Iio_mem_nhds heta)
-  obtain ⟨delta, hpos, hone, hsmall⟩ := (h0.and (h1.and h2)).exists
-  refine ⟨delta, hpos, ?_⟩
-  intro N _ _ _ _ _ g F A times order C U hU hUA hs horder hy
-  exact (C.scalar_sub_le_of_ricci_bound U hU hUA hs hpos.le hone horder hy hRic).trans_lt hsmall
 
 theorem StrongNeck.exists_transport_tolerance_of_metricComparisonOn
     {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := P) D} (hS : IsSolutionOn S)
