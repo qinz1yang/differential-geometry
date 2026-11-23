@@ -15369,7 +15369,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StrongStep
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Ancestry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.AncestryCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.AncientLimitCanonicalWitness
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.AncientLimitGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.AncientLimitSurvivorCanonicalWitness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.AncientLimitSurvivorCanonicalWitnessLocalFlow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.AncientPointedCurvature
