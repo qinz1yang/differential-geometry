@@ -1051,6 +1051,7 @@ public import DifferentialGeometry.Analysis.Complex.CauchyTransform.WeakEquation
 public import DifferentialGeometry.Analysis.Complex.Cayley
 public import DifferentialGeometry.Analysis.Complex.Circle
 public import DifferentialGeometry.Analysis.Complex.CircleArc
+public import DifferentialGeometry.Analysis.Complex.CircleFourthRoot
 public import DifferentialGeometry.Analysis.Complex.CircleRotation
 public import DifferentialGeometry.Analysis.Complex.ConformalBoundary
 public import DifferentialGeometry.Analysis.Complex.ConformalGradientHolder
@@ -1113,6 +1114,7 @@ public import DifferentialGeometry.Analysis.Complex.RiemannMapping.LipschitzExte
 public import DifferentialGeometry.Analysis.Complex.RiemannMapping.Onto
 public import DifferentialGeometry.Analysis.Complex.Smooth
 public import DifferentialGeometry.Analysis.Complex.SmoothMul
+public import DifferentialGeometry.Analysis.Complex.SquareDifference
 public import DifferentialGeometry.Analysis.Complex.SquareRoot
 public import DifferentialGeometry.Analysis.Complex.StereographicRotation
 public import DifferentialGeometry.Analysis.Complex.StereographicRotationSmooth

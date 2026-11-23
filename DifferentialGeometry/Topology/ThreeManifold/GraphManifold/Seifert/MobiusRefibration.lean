@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.LensSpace
+public import DifferentialGeometry.Analysis.Complex.CircleFourthRoot
+public import DifferentialGeometry.Analysis.Complex.SquareDifference
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
 public import DifferentialGeometry.Analysis.Complex.Circle
@@ -776,9 +778,7 @@ def modelPoint (p : ℂ × ℂ) : ℂ × ℂ := (modelFibrePoint p, modelAnnulus
 
 def modelDeck (q : ℂ × ℂ) : ℂ × ℂ := (-q.1, q.2⁻¹)
 
-theorem sub_ne_zero_of_sq_sub_sq_ne_zero {p : ℂ × ℂ} (hab : p.1 ^ 2 - p.2 ^ 2 ≠ 0) :
-    p.1 - p.2 ≠ 0 ∧ p.1 + p.2 ≠ 0 :=
-  ⟨fun h => hab (by rw [sq_sub_sq, h, mul_zero]), fun h => hab (by rw [sq_sub_sq, h, zero_mul])⟩
+export Complex (sub_ne_zero_of_sq_sub_sq_ne_zero)
 
 theorem joukowski_modelAnnulusPoint {p : ℂ × ℂ} (hab : p.1 ^ 2 - p.2 ^ 2 ≠ 0) :
     joukowski (modelAnnulusPoint p) = bundleBasePoint p := by
@@ -839,11 +839,7 @@ theorem modelPoint_lensUnitAction_of_sq_eq_neg_one {ε : Circle} (hε : (ε : �
     rw [inv_div, div_neg, neg_div, neg_mul, sub_neg_eq_add, ← sub_eq_add_neg, ← mul_add,
       ← mul_sub, mul_div_mul_left _ _ hne]
 
-theorem sq_eq_one_or_neg_one {ε : Circle} (hε : ε ^ 4 = 1) :
-    (ε : ℂ) ^ 2 = 1 ∨ (ε : ℂ) ^ 2 = -1 := by
-  have h4 : ((ε : ℂ) ^ 2) ^ 2 = 1 ^ 2 := by
-    rw [← pow_mul, one_pow, ← Circle.coe_pow, hε, Circle.coe_one]
-  exact sq_eq_sq_iff_eq_or_eq_neg.mp h4
+export _root_.Circle (sq_eq_one_or_neg_one)
 
 theorem eq_or_eq_neg_of_modelPoint_eq {p q : ℂ × ℂ}
     (hpn : ‖p.1‖ ^ 2 + ‖p.2‖ ^ 2 = 1) (hqn : ‖q.1‖ ^ 2 + ‖q.2‖ ^ 2 = 1)
