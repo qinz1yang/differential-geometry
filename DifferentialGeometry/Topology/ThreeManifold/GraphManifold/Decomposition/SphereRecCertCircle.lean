@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateSphereFaces
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RoundedBaseBundle
+public import DifferentialGeometry.Topology.FiberBundle.Proper
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RoundedBaseBundleApplications
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCertRestrict
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCircle
 
