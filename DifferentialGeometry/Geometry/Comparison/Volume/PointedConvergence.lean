@@ -23,7 +23,6 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
-open DifferentialGeometry
 open DifferentialGeometry.CheegerGromovCompactness
 
 universe u uE uH
@@ -333,15 +332,5 @@ theorem constantPointedRiemannianCGMaps_capturesSourceBalls
     exact mem_univ x
   · intro y hy
     exact ⟨y, hy, rfl⟩
-
-omit [CompleteSpace E] in
-private theorem constantPointedRiemannianCGMaps_capturesSourceBalls_of_complete
-    (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
-    (hY : MetricComplete (I := I) Y) :
-    CapturesSourceBalls (I := I)
-      (constantPointedRiemannianSeq (I := I) Y) Y id
-      (constantPointedRiemannianCGMaps (I := I) Y) :=
-  constantPointedRiemannianCGMaps_capturesSourceBalls (I := I) Y
-    (fun R _ => pointedClosedBall_isCompact_of_complete (I := I) Y hY R)
 
 end DifferentialGeometry.Geometry.Riemannian.VolumeComparison

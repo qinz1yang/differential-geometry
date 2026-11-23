@@ -14,8 +14,6 @@ open scoped Topology Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry
 
-universe u
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]

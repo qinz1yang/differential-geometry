@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Analysis.Calculus.ContDiff.FaaDiBruno
-public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 public import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.ExponentialBallPartialDiffeomorph
 
 @[expose] public section
@@ -12,7 +11,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-universe u uE uH
+universe uE uH
 
 namespace DifferentialGeometry
 namespace Geometry

@@ -283,7 +283,6 @@ end DifferentialGeometry
 end
 
 section
-set_option autoImplicit false
 
 noncomputable section
 

@@ -49,9 +49,6 @@ local instance tangentSpaceInnerProductSpace (x : M) :
     InnerProductSpace Real (TangentSpace I x) :=
   Bundle.instInnerProductSpaceReal (E := fun y : M => TangentSpace I y) x
 
-private local instance tangentSpaceNormedSpace (x : M) :
-    NormedSpace Real (TangentSpace I x) := inferInstance
-
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M

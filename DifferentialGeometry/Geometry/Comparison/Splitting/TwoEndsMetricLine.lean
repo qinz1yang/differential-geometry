@@ -106,7 +106,6 @@ end DifferentialGeometry.Geometry.Topology
 
 end
 
-set_option autoImplicit false
 noncomputable section
 
 open Set

@@ -53,22 +53,11 @@ private theorem distanceExhaustionProfile_deriv_eq_zero {s : Real} (hs : s < 1) 
   change deriv smoothTransitionProfile s = 0
   exact smoothTransitionProfile_deriv_eq_zero hs
 
-private theorem distanceExhaustionProfile_deriv_eq_one {s : Real} (hs : 2 < s) :
-    deriv distanceExhaustionProfile s = 1 := by
-  change deriv smoothTransitionProfile s = 1
-  exact smoothTransitionProfile_deriv_eq_one hs
-
 private theorem distanceExhaustionProfile_second_deriv_eq_zero_of_lt_one
     {s : Real} (hs : s < 1) :
     deriv (deriv distanceExhaustionProfile) s = 0 := by
   change deriv (deriv smoothTransitionProfile) s = 0
   exact smoothTransitionProfile_second_deriv_eq_zero_of_lt_one hs
-
-private theorem distanceExhaustionProfile_second_deriv_eq_zero_of_two_lt
-    {s : Real} (hs : 2 < s) :
-    deriv (deriv distanceExhaustionProfile) s = 0 := by
-  change deriv (deriv smoothTransitionProfile) s = 0
-  exact smoothTransitionProfile_second_deriv_eq_zero_of_two_lt hs
 
 private theorem exists_distanceExhaustionProfile_deriv_bounds :
     ∃ C : Real, 1 ≤ C ∧
