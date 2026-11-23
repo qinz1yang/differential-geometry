@@ -12881,7 +12881,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HdistSeam
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Hfam
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HighCurvatureVolumeBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HighScalarResidual
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HimproveEvent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.BasePort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.BirthBlockLookupPort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.BirthPhysicalRequestsPort
