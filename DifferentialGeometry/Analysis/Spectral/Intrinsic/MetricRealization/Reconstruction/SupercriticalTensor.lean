@@ -143,7 +143,7 @@ def wChartComp (w : TensorL2 r s g) (α : M)
   fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s w α P :
     Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y
 
-def chosenComp_w (w : TensorL2 r s g)
+def smoothChartComponentRepresentative (w : TensorL2 r s g)
     (h_all : ∀ k : ℕ, ∀ (α : M) (P₀ : TensorCompIdx (E := E) r s),
       MemWkp (d := Module.finrank ℝ E) (2 * k) 2
         (wChartComp (I := I) (M := M) g r s w α P₀)
@@ -153,48 +153,48 @@ def chosenComp_w (w : TensorL2 r s g)
     (exists_smooth_supercritical_chart_component_representative
       (I := I) (M := M) g r s w α P (fun k => h_all k α P))
 
-lemma contDiffOn_chosenComp_w (w : TensorL2 r s g)
+lemma contDiffOn_smoothChartComponentRepresentative (w : TensorL2 r s g)
     (h_all : ∀ k : ℕ, ∀ (α : M) (P₀ : TensorCompIdx (E := E) r s),
       MemWkp (d := Module.finrank ℝ E) (2 * k) 2
         (wChartComp (I := I) (M := M) g r s w α P₀)
         (chartTargetEuclid (I := I) (M := M) α))
     (α : M) (P : TensorCompIdx (E := E) r s) :
-    ContDiffOn ℝ ∞ (chosenComp_w (I := I) (M := M) g r s w h_all α P)
+    ContDiffOn ℝ ∞ (smoothChartComponentRepresentative (I := I) (M := M) g r s w h_all α P)
       (chartTargetEuclid (I := I) (M := M) α) :=
   (Classical.choose_spec
     (exists_smooth_supercritical_chart_component_representative
       (I := I) (M := M) g r s w α P (fun k => h_all k α P))).1
 
-private lemma chosenComp_w_hasCompactSupport (w : TensorL2 r s g)
+private lemma smoothChartComponentRepresentative_hasCompactSupport (w : TensorL2 r s g)
     (h_all : ∀ k : ℕ, ∀ (α : M) (P₀ : TensorCompIdx (E := E) r s),
       MemWkp (d := Module.finrank ℝ E) (2 * k) 2
         (wChartComp (I := I) (M := M) g r s w α P₀)
         (chartTargetEuclid (I := I) (M := M) α))
     (α : M) (P : TensorCompIdx (E := E) r s) :
-    HasCompactSupport (chosenComp_w (I := I) (M := M) g r s w h_all α P) :=
+    HasCompactSupport (smoothChartComponentRepresentative (I := I) (M := M) g r s w h_all α P) :=
   (Classical.choose_spec
     (exists_smooth_supercritical_chart_component_representative
       (I := I) (M := M) g r s w α P (fun k => h_all k α P))).2.1
 
-private lemma chosenComp_w_tsupport (w : TensorL2 r s g)
+private lemma smoothChartComponentRepresentative_tsupport (w : TensorL2 r s g)
     (h_all : ∀ k : ℕ, ∀ (α : M) (P₀ : TensorCompIdx (E := E) r s),
       MemWkp (d := Module.finrank ℝ E) (2 * k) 2
         (wChartComp (I := I) (M := M) g r s w α P₀)
         (chartTargetEuclid (I := I) (M := M) α))
     (α : M) (P : TensorCompIdx (E := E) r s) :
-    tsupport (chosenComp_w (I := I) (M := M) g r s w h_all α P) ⊆
+    tsupport (smoothChartComponentRepresentative (I := I) (M := M) g r s w h_all α P) ⊆
       chartTargetEuclid (I := I) (M := M) α :=
   (Classical.choose_spec
     (exists_smooth_supercritical_chart_component_representative
       (I := I) (M := M) g r s w α P (fun k => h_all k α P))).2.2.1
 
-private lemma chosenComp_w_ae_eq (w : TensorL2 r s g)
+private lemma smoothChartComponentRepresentative_ae_eq (w : TensorL2 r s g)
     (h_all : ∀ k : ℕ, ∀ (α : M) (P₀ : TensorCompIdx (E := E) r s),
       MemWkp (d := Module.finrank ℝ E) (2 * k) 2
         (wChartComp (I := I) (M := M) g r s w α P₀)
         (chartTargetEuclid (I := I) (M := M) α))
     (α : M) (P : TensorCompIdx (E := E) r s) :
-    chosenComp_w (I := I) (M := M) g r s w h_all α P
+    smoothChartComponentRepresentative (I := I) (M := M) g r s w h_all α P
       =ᵐ[(volume : Measure EuclN).restrict
           (chartTargetEuclid (I := I) (M := M) α)]
       wChartComp (I := I) (M := M) g r s w α P :=
@@ -202,18 +202,18 @@ private lemma chosenComp_w_ae_eq (w : TensorL2 r s g)
     (exists_smooth_supercritical_chart_component_representative
       (I := I) (M := M) g r s w α P (fun k => h_all k α P))).2.2.2
 
-private lemma chosenComp_w_hsupp (w : TensorL2 r s g)
+private lemma smoothChartComponentRepresentative_hsupp (w : TensorL2 r s g)
     (h_all : ∀ k : ℕ, ∀ (α : M) (P₀ : TensorCompIdx (E := E) r s),
       MemWkp (d := Module.finrank ℝ E) (2 * k) 2
         (wChartComp (I := I) (M := M) g r s w α P₀)
         (chartTargetEuclid (I := I) (M := M) α))
     (α : M) :
     ∀ P : TensorCompIdx (E := E) r s,
-      HasCompactSupport (chosenComp_w (I := I) (M := M) g r s w h_all α P) ∧
-        tsupport (chosenComp_w (I := I) (M := M) g r s w h_all α P) ⊆
+      HasCompactSupport (smoothChartComponentRepresentative (I := I) (M := M) g r s w h_all α P) ∧
+        tsupport (smoothChartComponentRepresentative (I := I) (M := M) g r s w h_all α P) ⊆
           chartTargetEuclid (I := I) (M := M) α :=
-  fun P => ⟨chosenComp_w_hasCompactSupport (I := I) (M := M) g r s w h_all α P,
-    chosenComp_w_tsupport (I := I) (M := M) g r s w h_all α P⟩
+  fun P => ⟨smoothChartComponentRepresentative_hasCompactSupport (I := I) (M := M) g r s w h_all α P,
+    smoothChartComponentRepresentative_tsupport (I := I) (M := M) g r s w h_all α P⟩
 
 private def wSmoothChart (w : TensorL2 r s g)
     (h_all : ∀ k : ℕ, ∀ (α : M) (P₀ : TensorCompIdx (E := E) r s),
@@ -222,9 +222,9 @@ private def wSmoothChart (w : TensorL2 r s g)
         (chartTargetEuclid (I := I) (M := M) α))
     (α : M) : SmoothCcTensor g r s :=
   tensorBundleSectionOfChartComponents (I := I) (M := M) g r s α
-    (chosenComp_w (I := I) (M := M) g r s w h_all α)
-    (contDiffOn_chosenComp_w (I := I) (M := M) g r s w h_all α)
-    (chosenComp_w_hsupp (I := I) (M := M) g r s w h_all α)
+    (smoothChartComponentRepresentative (I := I) (M := M) g r s w h_all α)
+    (contDiffOn_smoothChartComponentRepresentative (I := I) (M := M) g r s w h_all α)
+    (smoothChartComponentRepresentative_hsupp (I := I) (M := M) g r s w h_all α)
 
 private lemma tensorChartComponentRaw_wSmoothChart_self (w : TensorL2 r s g)
     (h_all : ∀ k : ℕ, ∀ (α : M) (P₀ : TensorCompIdx (E := E) r s),
@@ -236,12 +236,12 @@ private lemma tensorChartComponentRaw_wSmoothChart_self (w : TensorL2 r s g)
     tensorChartComponentRaw (I := I) (M := M) g r s
         (wSmoothChart (I := I) (M := M) g r s w h_all α)
         α P.1 P.2 ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) =
-      chosenComp_w (I := I) (M := M) g r s w h_all α P y :=
+      smoothChartComponentRepresentative (I := I) (M := M) g r s w h_all α P y :=
   tensorChartComponentRaw_tensorBundleSectionOfChartComponents
     (I := I) (M := M) g r s α
-    (chosenComp_w (I := I) (M := M) g r s w h_all α)
-    (contDiffOn_chosenComp_w (I := I) (M := M) g r s w h_all α)
-    (chosenComp_w_hsupp (I := I) (M := M) g r s w h_all α) P hy
+    (smoothChartComponentRepresentative (I := I) (M := M) g r s w h_all α)
+    (contDiffOn_smoothChartComponentRepresentative (I := I) (M := M) g r s w h_all α)
+    (smoothChartComponentRepresentative_hsupp (I := I) (M := M) g r s w h_all α) P hy
 
 private lemma wSmoothChart_toSection_eq_zero_off_source (w : TensorL2 r s g)
     (h_all : ∀ k : ℕ, ∀ (α : M) (P₀ : TensorCompIdx (E := E) r s),
@@ -252,9 +252,9 @@ private lemma wSmoothChart_toSection_eq_zero_off_source (w : TensorL2 r s g)
     (wSmoothChart (I := I) (M := M) g r s w h_all α).toSection x = 0 :=
   tensorBundleSectionOfChartComponents_toSection_eq_zero_off_source
     (I := I) (M := M) g r s α
-    (chosenComp_w (I := I) (M := M) g r s w h_all α)
-    (contDiffOn_chosenComp_w (I := I) (M := M) g r s w h_all α)
-    (chosenComp_w_hsupp (I := I) (M := M) g r s w h_all α) hx
+    (smoothChartComponentRepresentative (I := I) (M := M) g r s w h_all α)
+    (contDiffOn_smoothChartComponentRepresentative (I := I) (M := M) g r s w h_all α)
+    (smoothChartComponentRepresentative_hsupp (I := I) (M := M) g r s w h_all α) hx
 
 private lemma tensorChartComponentRaw_wSmoothChart_eq_zero_off_source
     (w : TensorL2 r s g)
@@ -522,21 +522,21 @@ private lemma wChartComp_ae_eq_chartKernelCutoffPushed_mul (w : TensorL2 r s g)
   · exact hy_on hy_mem
   · exact hy_off hy_mem
 
-private lemma chosenComp_w_comp_chartTransition_ae_eq (w : TensorL2 r s g)
+private lemma smoothChartComponentRepresentative_comp_chartTransition_ae_eq (w : TensorL2 r s g)
     (h_all : ∀ k : ℕ, ∀ (α : M) (P₀ : TensorCompIdx (E := E) r s),
       MemWkp (d := Module.finrank ℝ E) (2 * k) 2
         (wChartComp (I := I) (M := M) g r s w α P₀)
         (chartTargetEuclid (I := I) (M := M) α))
     (β γ : M) (Q : TensorCompIdx (E := E) r s) :
-    (fun y => chosenComp_w (I := I) (M := M) g r s w h_all γ Q
+    (fun y => smoothChartComponentRepresentative (I := I) (M := M) g r s w h_all γ Q
         (chartTransitionEuclid (I := I) (M := M) β γ y))
       =ᵐ[(volume : Measure EuclN).restrict
           (chartOverlapEuclid (I := I) (M := M) β γ)]
       (fun y => wChartComp (I := I) (M := M) g r s w γ Q
         (chartTransitionEuclid (I := I) (M := M) β γ y)) := by
-  have h_target := chosenComp_w_ae_eq (I := I) (M := M) g r s w h_all γ Q
+  have h_target := smoothChartComponentRepresentative_ae_eq (I := I) (M := M) g r s w h_all γ Q
   have h_overlap :
-      chosenComp_w (I := I) (M := M) g r s w h_all γ Q
+      smoothChartComponentRepresentative (I := I) (M := M) g r s w h_all γ Q
         =ᵐ[(volume : Measure EuclN).restrict
             (chartOverlapEuclid (I := I) (M := M) γ β)]
         wChartComp (I := I) (M := M) g r s w γ Q :=
@@ -635,7 +635,7 @@ private lemma wSmoothChart_transport_term_aeEq (w : TensorL2 r s g)
           (chartOverlapEuclid (I := I) (M := M) β γ)),
           y ∈ chartOverlapEuclid (I := I) (M := M) β γ :=
         ae_restrict_mem hΩ_meas
-      have h_cc := chosenComp_w_comp_chartTransition_ae_eq
+      have h_cc := smoothChartComponentRepresentative_comp_chartTransition_ae_eq
         (I := I) (M := M) g r s w h_all β γ Q
       have h_kc :=
         wChartComp_comp_chartTransition_ae_eq_cutoff_mul
@@ -663,7 +663,7 @@ private lemma wSmoothChart_transport_term_aeEq (w : TensorL2 r s g)
         exact chartTransitionEuclid_eq_chartα_image (I := I) (M := M) β γ hz_sourceβ
       have hA_y : A y =
           transitionCoeff (E := E) (I := I) (M := M) r s γ β P₀ Q z *
-            chosenComp_w (I := I) (M := M) g r s w h_all γ Q zγ := by
+            smoothChartComponentRepresentative (I := I) (M := M) g r s w h_all γ Q zγ := by
         dsimp only [A]
         rw [chartPushedRaw_apply_of_mem (I := I) (M := M) β _ hy_target,
           ← hz_def, ite_eq_left hz_sourceγ]

@@ -967,7 +967,7 @@ theorem hasWeakGrad_evenReflectGrad_evenReflect
   rw [← h_eq]
   exact h_classical
 
-noncomputable def evenReflectMemW1p_of_smooth_openHalfSpace
+noncomputable def evenReflectMemW1pOfSmoothOpenHalfSpace
     {n : ℕ} [NeZero n]
     {x₀ : EuclideanSpace ℝ (Fin n)}
     {R : ℝ}
@@ -1489,7 +1489,7 @@ theorem hasWeakGrad_evenReflectGrad_evenReflect_closedHalfSpace
     exact h_RHS_tendsto.neg
   exact tendsto_nhds_unique h_LHS_tendsto h_LHS_eq_lim
 
-noncomputable def evenReflectMemW1p_of_smooth_closedHalfSpace
+noncomputable def evenReflectMemW1pOfSmoothClosedHalfSpace
     {n : ℕ} [NeZero n]
     {x₀ : EuclideanSpace ℝ (Fin n)}
     {R : ℝ}
