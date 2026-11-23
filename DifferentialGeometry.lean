@@ -2440,7 +2440,6 @@ public import DifferentialGeometry.Analysis.Integration.Lp.Const
 public import DifferentialGeometry.Analysis.Integration.Lp.ContinuousLinearMap
 public import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
 public import DifferentialGeometry.Analysis.Integration.Lp.Convergence
-public import DifferentialGeometry.Analysis.Integration.Lp.CountableCompactness
 public import DifferentialGeometry.Analysis.Integration.Lp.CovectorConvergence
 public import DifferentialGeometry.Analysis.Integration.Lp.Curry
 public import DifferentialGeometry.Analysis.Integration.Lp.Cutoff
@@ -2524,7 +2523,6 @@ public import DifferentialGeometry.Analysis.Integration.Measure.ConstantJacobian
 public import DifferentialGeometry.Analysis.Integration.Measure.ContinuousRepresentative
 public import DifferentialGeometry.Analysis.Integration.Measure.ConvergenceInMeasure
 public import DifferentialGeometry.Analysis.Integration.Measure.ConvexNullFrontier
-public import DifferentialGeometry.Analysis.Integration.Measure.CountableAEConvergence
 public import DifferentialGeometry.Analysis.Integration.Measure.Counterexamples
 public import DifferentialGeometry.Analysis.Integration.Measure.CubeMeasureBound
 public import DifferentialGeometry.Analysis.Integration.Measure.CylindricalCore
