@@ -25202,6 +25202,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLModelHomologyCarry
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLModelIntersection
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLModelTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLPath
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPathTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLPiece
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLPiece.Defs
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLPieceAtlas
