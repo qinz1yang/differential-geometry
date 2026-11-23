@@ -1,13 +1,5 @@
 module
 
-public import Mathlib.Topology.MetricSpace.HausdorffDistance
-public import Mathlib.Algebra.Order.Field.Pi
-public import Mathlib.Analysis.Convex.Cone.InnerDual
-public import Mathlib.Analysis.Convex.Exposed
-public import Mathlib.Analysis.Matrix.Normed
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
-public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
-public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
 public import DifferentialGeometry.Geometry.Comparison.Soul.UniformCollarDirections
 
 @[expose] public section

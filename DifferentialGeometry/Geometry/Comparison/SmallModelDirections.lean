@@ -1,11 +1,6 @@
 module
 
-public import Mathlib.Analysis.Normed.Module.Connected
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
-public import Mathlib.Geometry.Manifold.Instances.Sphere
-public import Mathlib.MeasureTheory.Measure.Hausdorff
-public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
-public import Mathlib.Topology.Subpath
 public import DifferentialGeometry.Geometry.Comparison.SmallModelGeometry
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
 public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothAgreement

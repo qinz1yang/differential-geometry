@@ -1,13 +1,5 @@
 module
 
-public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
-public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
-public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-public import Mathlib.Topology.VectorBundle.Riemannian
-public import Mathlib.Topology.Compactness.Compact
 public import DifferentialGeometry.Geometry.Comparison.Variation.Curve.SpeedDerivative
 public import DifferentialGeometry.Geometry.Connection.Torsion.MixedDerivative
 
