@@ -260,7 +260,6 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.Diagonal
 public import DifferentialGeometry.Analysis.Calculus.Derivative.DifferentialComparison
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Directional
 public import DifferentialGeometry.Analysis.Calculus.Derivative.DirectionalContraction
-public import DifferentialGeometry.Analysis.Calculus.Derivative.DivergenceProduct
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Elementary
 public import DifferentialGeometry.Analysis.Calculus.Derivative.EndpointIntegrableLimit
 public import DifferentialGeometry.Analysis.Calculus.Derivative.EndpointLimit
@@ -20564,9 +20563,7 @@ public import DifferentialGeometry.Geometry.Operator.Laplacian.Barrier
 public import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
 public import DifferentialGeometry.Geometry.Operator.Laplacian.Bounds
 public import DifferentialGeometry.Geometry.Operator.Laplacian.Calculus
-public import DifferentialGeometry.Geometry.Operator.Laplacian.ChartAdjoint
 public import DifferentialGeometry.Geometry.Operator.Laplacian.ChartLineSupport
-public import DifferentialGeometry.Geometry.Operator.Laplacian.ChartPrincipalPart
 public import DifferentialGeometry.Geometry.Operator.Laplacian.Comparison
 public import DifferentialGeometry.Geometry.Operator.Laplacian.Coordinates
 public import DifferentialGeometry.Geometry.Operator.Laplacian.Difference
