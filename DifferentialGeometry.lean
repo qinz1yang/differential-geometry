@@ -27361,7 +27361,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereUni
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SumLaws
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.TransportDiffeomorphism
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.TriplePunctured
-public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.TriplePuncturedCollar
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.UnitFillingBallChart
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.UnitFillingSmooth
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.UnitLaw
@@ -28947,8 +28946,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.DoubleC
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.LocalMaps
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.LocalMaps.Defs
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.LocalMapsTransport
-public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.PuncturedBall
-public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.RetainedBall
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.RetainedChart
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Smooth
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.SmoothCollarAbsorption
