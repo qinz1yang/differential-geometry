@@ -6142,6 +6142,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarH
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarProduct
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarSublevel
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollarCompletion
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollarCompletionCore
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollarCompletionIndex
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollarCompletionWithOrientation
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollarCountOne
