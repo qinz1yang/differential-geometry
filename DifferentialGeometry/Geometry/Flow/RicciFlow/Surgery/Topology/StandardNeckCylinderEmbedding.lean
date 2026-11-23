@@ -386,9 +386,6 @@ private theorem deriv_cylinderHeight_pos (t : ℝ) : 0 < deriv cylinderHeight t 
   rw [deriv_cylinderHeight]
   exact mul_pos (by norm_num) (deriv_cylinderCompression_pos (t / 4))
 
-private theorem strictMono_cylinderHeight : StrictMono cylinderHeight :=
-  strictMono_of_deriv_pos deriv_cylinderHeight_pos
-
 private theorem cylinderHeight_of_mem_Icc {t : ℝ} (ht : t ∈ Icc (-2 : ℝ) 2) :
     cylinderHeight t = t / 4 := by
   dsimp only [cylinderHeight]
@@ -404,7 +401,7 @@ private theorem abs_cylinderHeight_lt_one (t : ℝ) : |cylinderHeight t| < 1 := 
 private theorem isSmoothEmbedding_cylinderHeight :
     IsSmoothEmbedding 𝓘(ℝ) 𝓘(ℝ) ∞ cylinderHeight := by
   refine DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_of_injective_mfderiv
-    contDiff_cylinderHeight.contMDiff strictMono_cylinderHeight.injective ?_ ?_
+    contDiff_cylinderHeight.contMDiff (strictMono_of_deriv_pos deriv_cylinderHeight_pos).injective ?_ ?_
   · intro x
     rw [mfderiv_eq_fderiv]
     change Function.Injective (fderiv ℝ cylinderHeight x : ℝ →L[ℝ] ℝ)

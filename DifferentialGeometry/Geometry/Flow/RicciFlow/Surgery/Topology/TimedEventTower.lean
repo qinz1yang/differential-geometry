@@ -47,11 +47,8 @@ theorem time_lt_succ (n : ℕ) : C.time n < C.time (n + 1) := by
       exact C.time_le n
     exact h.trans_lt (C.time_gt (n + 1))
 
-theorem time_strictMono : StrictMono C.time :=
-  strictMono_nat_of_lt_succ C.time_lt_succ
-
 theorem time_nonneg (n : ℕ) : 0 ≤ C.time n :=
-  C.time_zero ▸ C.time_strictMono.monotone (Nat.zero_le n)
+  C.time_zero ▸ (strictMono_nat_of_lt_succ C.time_lt_succ).monotone (Nat.zero_le n)
 
 theorem time_le_index (n : ℕ) : C.time n ≤ (n : ℝ) := by
   rcases n with _ | n

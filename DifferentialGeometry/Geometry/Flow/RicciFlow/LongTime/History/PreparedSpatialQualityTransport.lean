@@ -29,25 +29,22 @@ theorem history_isPrefixOf_of_le (m n : ℕ) (hmn : m ≤ n) :
   | base => exact ObservedHistory.IsPrefixOf.refl _
   | succ n _ ih => exact ih.trans (S.successor n).initial_prefix.1
 
-private theorem quality_state_count : Monotone (fun n => (S.state n).history.eventCount) :=
-  monotone_nat_of_le_succ (fun n => (S.successor n).count_le)
-
 private theorem quality_state_records (m n : ℕ) (hmn : m ≤ n)
     (i : Fin (S.state m).history.eventCount) :
-    HEq ((S.state n).records (i.castLE (S.quality_state_count hmn))).nominalRadius
+    HEq ((S.state n).records (i.castLE (monotone_nat_of_le_succ (fun n => (S.successor n).count_le) hmn))).nominalRadius
       ((S.state m).records i).nominalRadius ∧
-    HEq ((S.state n).records (i.castLE (S.quality_state_count hmn))).delta
+    HEq ((S.state n).records (i.castLE (monotone_nat_of_le_succ (fun n => (S.successor n).count_le) hmn))).delta
       ((S.state m).records i).delta ∧
-    HEq ((S.state n).records (i.castLE (S.quality_state_count hmn))).order
+    HEq ((S.state n).records (i.castLE (monotone_nat_of_le_succ (fun n => (S.successor n).count_le) hmn))).order
       ((S.state m).records i).order ∧
-    HEq ((S.state n).records (i.castLE (S.quality_state_count hmn))).neck
+    HEq ((S.state n).records (i.castLE (monotone_nat_of_le_succ (fun n => (S.successor n).count_le) hmn))).neck
       ((S.state m).records i).neck ∧
-    HEq ((S.state n).records (i.castLE (S.quality_state_count hmn))).static
+    HEq ((S.state n).records (i.castLE (monotone_nat_of_le_succ (fun n => (S.successor n).count_le) hmn))).static
       ((S.state m).records i).static := by
   induction n, hmn using Nat.le_induction with
   | base => exact ⟨HEq.rfl, HEq.rfl, HEq.rfl, HEq.rfl, HEq.rfl⟩
   | succ n hmn ih =>
-    have hh := (S.successor n).records_preserved (i.castLE (S.quality_state_count hmn))
+    have hh := (S.successor n).records_preserved (i.castLE (monotone_nat_of_le_succ (fun n => (S.successor n).count_le) hmn))
     exact ⟨hh.1.trans ih.1, hh.2.1.trans ih.2.1, hh.2.2.1.trans ih.2.2.1,
       hh.2.2.2.1.trans ih.2.2.2.1, hh.2.2.2.2.trans ih.2.2.2.2⟩
 
@@ -116,7 +113,8 @@ private theorem quality_observation_record_of_state
       HEq ((S.observation n).records j).static ((S.state (m + 1)).records i).static := by
   let H := (S.state (n + 1)).history
   let a := S.observationTime n
-  let hn := S.quality_state_count (Nat.succ_le_succ hmn)
+  let hn := monotone_nat_of_le_succ (fun n => (S.successor n).count_le)
+      (Nat.succ_le_succ hmn)
   let k : Fin H.eventCount := i.castLE hn
   have htimeK : (S.state (m + 1)).history.time i.succ = H.time k.succ :=
     (quality_prefix_stage (S.history_isPrefixOf_of_le (m + 1) (n + 1)

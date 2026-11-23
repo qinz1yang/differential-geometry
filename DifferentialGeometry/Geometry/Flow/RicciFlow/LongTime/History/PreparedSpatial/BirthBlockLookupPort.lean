@@ -94,7 +94,7 @@ theorem PreparedSpatialChain.exists_native_birth_block_of_observation_event
       omega
     let iFull := R.affine.eventIndex i
     have hcountNext : R.history.eventCount ≤ H.eventCount :=
-      PreparedSpatialChain.quality_state_count S (Nat.succ_le_succ hmn)
+      monotone_nat_of_le_succ (fun n => (S.successor n).count_le) (Nat.succ_le_succ hmn)
     let iH : Fin H.eventCount := iFull.castLE hcountNext
     let jH : Fin H.eventCount := j.castLE hcut
     have hindexH : iH = jH := Fin.ext hindex.symm
