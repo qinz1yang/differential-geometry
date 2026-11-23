@@ -102,19 +102,6 @@ private theorem exists_metricPathLength_lt
   refine ⟨gamma, h0, h1, hgamma, ?_⟩
   rwa [metricPathLength_eq_pathELength]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem edistOf_le_metricPathLength
-    (g : SmoothRiemannianMetric I M) (gamma : ℝ → M)
-    (hgamma : ContMDiff (modelWithCornersSelf ℝ ℝ) I 1 gamma)
-    {a b : ℝ} (hab : a ≤ b) :
-    riemannianEDistOf g (gamma a) (gamma b) ≤
-      metricPathLength g gamma a b := by
-  let : RiemannianBundle (TangentSpace I : M → Type _) :=
-    ⟨g.toRiemannianMetric⟩
-  rw [metricPathLength_eq_pathELength]
-  exact riemannianEDist_le_pathELength hgamma.contMDiffOn rfl rfl hab
-
 private theorem metricPathLength_le_of_quad
     (g h : SmoothRiemannianMetric I M) {Q : ℝ} (hQ : 0 < Q)
     (gamma : ℝ → M) (a b : ℝ)
@@ -174,8 +161,13 @@ theorem riemannianEDistOf_ball_subset_of_local_quad [RegularSpace M]
     first_exit_open hU hgamma.continuous hstart hend
   have hprefix : riemannianEDistOf g y (gamma t) ≤
       metricPathLength g gamma 0 t := by
-    simpa only [hgamma0] using
-      edistOf_le_metricPathLength g gamma hgamma ht.1.le
+    have h : riemannianEDistOf g (gamma 0) (gamma t) ≤
+        metricPathLength g gamma 0 t := by
+      let : RiemannianBundle (TangentSpace I : M → Type _) :=
+        ⟨g.toRiemannianMetric⟩
+      rw [metricPathLength_eq_pathELength]
+      exact riemannianEDist_le_pathELength hgamma.contMDiffOn rfl rfl ht.1.le
+    simpa only [hgamma0] using h
   have hcompare : metricPathLength g gamma 0 t ≤
       ENNReal.ofReal (Real.sqrt Q) * metricPathLength h gamma 0 t :=
     metricPathLength_le_of_quad g h hQ gamma 0 t
