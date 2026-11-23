@@ -11465,7 +11465,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnchoredScal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnchoredScalarEscapeWithModelBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AncientPointedLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AncientTimeControlFromTracedSeed
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AncientVolumeNoncollapse
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardDepthAdvance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardDistanceBoundOfTracedCover
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardNeckSeparation
@@ -11502,7 +11501,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BaseTimePosi
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BirthConstantChain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BirthScaleBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BlockCoreSlice
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BlowupCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BlowupCoreLocal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BlowupDatum
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BlowupTracedRegion
