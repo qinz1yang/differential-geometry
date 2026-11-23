@@ -196,19 +196,19 @@ theorem contMDiffRiemannianMetric_ext_inner
   subst hfield
   rfl
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-theorem mfderiv_diffeomorph_refl (x : M) (v : TangentSpace I x) :
-    mfderiv I I (Diffeomorph.refl I M s) x v = v := by
-  have h : mfderiv I I (fun y : M => (Diffeomorph.refl I M s : M ≃ₘ^s⟮I, I⟯ M) y) x =
-      mfderiv I I (id : M → M) x := rfl
-  rw [h, mfderiv_id]
-  rfl
-
 theorem finitePullbackMetric_refl_inner
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
     (hmn : m ≤ n) (hms : m + 1 ≤ s) (x : M) (v w : TangentSpace I x) :
     (finitePullbackMetric g (Diffeomorph.refl I M s) hmn hms).inner x v w = g.inner x v w := by
-  rw [finitePullbackMetric_inner, mfderiv_diffeomorph_refl, mfderiv_diffeomorph_refl]
+  rw [finitePullbackMetric_inner,
+    show mfderiv I I (Diffeomorph.refl I M s) x v = v from by
+      change mfderiv I I (id : M → M) x v = v
+      rw [mfderiv_id]
+      rfl,
+    show mfderiv I I (Diffeomorph.refl I M s) x w = w from by
+      change mfderiv I I (id : M → M) x w = w
+      rw [mfderiv_id]
+      rfl]
   rfl
 
 theorem finitePullbackMetric_refl
