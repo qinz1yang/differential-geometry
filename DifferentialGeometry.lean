@@ -24476,7 +24476,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ConeBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeComplex
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeExtension
-public import DifferentialGeometry.Topology.PiecewiseLinear.ConeFiber
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeHalfSpace
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeIntersection
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeIsotopy
