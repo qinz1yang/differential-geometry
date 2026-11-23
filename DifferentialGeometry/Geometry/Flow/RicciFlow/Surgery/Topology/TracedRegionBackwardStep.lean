@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingRoom
 public import DifferentialGeometry.Analysis.Real.SqrtBounds
+public import DifferentialGeometry.Analysis.Estimates.ElementaryBounds
 
 @[expose] public section
 
@@ -90,19 +91,6 @@ private theorem time_lt_succ_of_activeStage_eq_castSucc (t : Icc (0 : ℝ) H.toH
   rw [he] at h
   exact h
 
-private theorem le_two_mul_of_abs_inv_max_sub_le_of_time {M R Rt Δ : ℝ} {C : ℝ≥0}
-    (hM : 0 < M) (hRt : Rt ≤ M) (hrec : |(max M R)⁻¹ - (max M Rt)⁻¹| ≤ C * Δ)
-    (htime : C * M * Δ ≤ 1 / 2) : R ≤ 2 * M := by
-  rw [max_eq_left hRt] at hrec
-  have hlow := (abs_le.mp hrec).1
-  have hhalf : C * Δ ≤ (2 * M)⁻¹ := by
-    rw [inv_eq_one_div, le_div_iff₀ (by positivity : 0 < 2 * M)]
-    nlinarith
-  have htwo : M⁻¹ = 2 * (2 * M)⁻¹ := by field_simp
-  have hinv : (2 * M)⁻¹ ≤ (max M R)⁻¹ := by linarith
-  exact (le_max_right M R).trans
-    ((inv_le_inv₀ (by positivity : 0 < 2 * M) (hM.trans_le (le_max_left M R))).mp hinv)
-
 theorem scalar_le_two_mul_of_backwardPointTrace_of_scalar_le_at
     {Ctime : ℝ≥0} {qcan M : ℝ} {u' u t : Icc (0 : ℝ) H.toHistory.horizon}
     (hu'u : u' ≤ u) (hut : u ≤ t)
@@ -150,7 +138,7 @@ theorem scalar_le_two_mul_of_backwardPointTrace_of_scalar_le_at
       (H.toHistory.activeStage_mono hvu) (H.toHistory.activeStage_time_le v)
       (fun i hi => H.time_lt_succ_of_activeStage_eq_castSucc v i hi) hvu
   rw [BackwardPointTrace.restrictLast_point] at hrec
-  refine le_two_mul_of_abs_inv_max_sub_le_of_time hM hanchor hrec ?_
+  refine DifferentialGeometry.Analysis.Estimates.le_two_mul_of_abs_inv_max_sub_le hM hanchor hrec ?_
   have hv : (u' : ℝ) ≤ v := huv
   have hC : 0 ≤ (Ctime : ℝ) * M := mul_nonneg Ctime.coe_nonneg hM.le
   nlinarith

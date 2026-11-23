@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceTracedPositiveWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaScalarWindow
+public import DifferentialGeometry.Analysis.Estimates.ElementaryBounds
 
 @[expose] public section
 
@@ -21,28 +22,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
-
-private theorem rebase_lam_bound_C11KS2 {A K Q R r₀ L : ℝ} (hA : 0 < A) (hK : 1 ≤ K) (hR : 0 < R)
-    (hRQ : R ≤ Q) (hQK : Q ≤ K * R) (hL : 0 < L) (hr₀ : r₀ = L / (2 * Real.sqrt (2 * Q)))
-    {N : ℕ} (hN : (N : ℝ) * r₀ ≤ 2 * (A / Real.sqrt R) + 2 * r₀) :
-    (N : ℝ) * r₀ ≤ (2 * A * Real.sqrt K + L) / Real.sqrt Q := by
-  have hQ : 0 < Q := hR.trans_le hRQ
-  have hsQ : 0 < Real.sqrt Q := Real.sqrt_pos.mpr hQ
-  have hsR : 0 < Real.sqrt R := Real.sqrt_pos.mpr hR
-  have h1 : A / Real.sqrt R ≤ A * Real.sqrt K / Real.sqrt Q := by
-    rw [div_le_div_iff₀ hsR hsQ]
-    have : Real.sqrt Q ≤ Real.sqrt K * Real.sqrt R := by
-      rw [← Real.sqrt_mul (by linarith)]
-      exact Real.sqrt_le_sqrt hQK
-    nlinarith
-  have h2 : 2 * r₀ ≤ L / Real.sqrt Q := by
-    rw [hr₀]
-    have h2Q : Real.sqrt Q ≤ Real.sqrt (2 * Q) := Real.sqrt_le_sqrt (by linarith)
-    rw [show 2 * (L / (2 * Real.sqrt (2 * Q))) = L / Real.sqrt (2 * Q) by field_simp]
-    exact div_le_div_of_nonneg_left hL.le hsQ h2Q
-  calc (N : ℝ) * r₀ ≤ 2 * (A / Real.sqrt R) + 2 * r₀ := hN
-    _ ≤ 2 * (A * Real.sqrt K / Real.sqrt Q) + L / Real.sqrt Q := by linarith
-    _ = (2 * A * Real.sqrt K + L) / Real.sqrt Q := by ring
 
 private theorem false_of_terminal_counterexamples_age_C11KS2 {ε : ℝ}
     (heps : 13000 * (13000 * ε) ≤
@@ -198,7 +177,7 @@ private theorem false_of_terminal_counterexamples_age_C11KS2 {ε : ℝ}
       (2 * A * Real.sqrt K + localPropagationRadius Cgrad) /
         Real.sqrt ((Asl n).flow.scalar (t n) (x n).val) := by
     rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul, hxQ n]
-    exact rebase_lam_bound_C11KS2 hA hK1 (hRpos n) (hQy n) (hQK n) hlp rfl (hNc n)
+    exact DifferentialGeometry.Analysis.Estimates.rebase_lam_bound hA hK1 (hRpos n) (hQy n) (hQK n) hlp rfl (hNc n)
   have hRad2 : 2 * A + 1 ≤ Rad := by
     have : 0 ≤ 2 * A * Real.sqrt K := by positivity
     linarith only [hRad, hA, this]

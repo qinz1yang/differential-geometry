@@ -5,6 +5,7 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.ClippedReciproca
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MasterFlowCompatibility
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceScalarControl.TimeLocal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarTimeComparison
+public import DifferentialGeometry.Analysis.Estimates.ElementaryBounds
 
 @[expose] public section
 
@@ -19,19 +20,6 @@ open scoped Manifold ContDiff NNReal Topology
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-
-private theorem le_two_mul_of_abs_inv_max_sub_le_P6N {M R Rt Δ : ℝ} {C : ℝ≥0} (hM : 0 < M)
-    (hRt : Rt ≤ M) (hrec : |(max M R)⁻¹ - (max M Rt)⁻¹| ≤ C * Δ)
-    (htime : C * M * Δ ≤ 1 / 2) : R ≤ 2 * M := by
-  rw [max_eq_left hRt] at hrec
-  have hlow := (abs_le.mp hrec).1
-  have hhalf : C * Δ ≤ (2 * M)⁻¹ := by
-    rw [inv_eq_one_div, le_div_iff₀ (by positivity : 0 < 2 * M)]
-    nlinarith
-  have htwo : M⁻¹ = 2 * (2 * M)⁻¹ := by field_simp
-  have hinv : (2 * M)⁻¹ ≤ (max M R)⁻¹ := by linarith
-  exact (le_max_right M R).trans
-    ((inv_le_inv₀ (by positivity : 0 < 2 * M) (hM.trans_le (le_max_left M R))).mp hinv)
 
 namespace BackwardPointTrace
 
@@ -197,7 +185,7 @@ theorem scalar_le_two_mul_of_backwardPointTrace_of_derivative_bounds_window
     (H.toHistory.activeStage v) (H.toHistory.activeStage_mono huv)
     (H.toHistory.activeStage_mono hvt) (H.toHistory.activeStage_time_le v)
     (fun i hi => H.lt_time_succ_of_activeStage_eq_P6N v i hi) hvt huv
-  refine le_two_mul_of_abs_inv_max_sub_le_P6N hM hscalar hrec ?_
+  refine DifferentialGeometry.Analysis.Estimates.le_two_mul_of_abs_inv_max_sub_le hM hscalar hrec ?_
   have huv' : (u : ℝ) ≤ v := huv
   have hC : 0 ≤ (Ctime : ℝ) * M := mul_nonneg Ctime.coe_nonneg hM.le
   nlinarith

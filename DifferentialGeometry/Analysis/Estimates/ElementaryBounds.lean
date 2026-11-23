@@ -108,6 +108,31 @@ theorem le_two_mul_of_abs_inv_max_sub_le {M R Rt Δ : ℝ} {C : ℝ≥0} (hM : 0
   exact (le_max_right M R).trans
     ((inv_le_inv₀ (by positivity : 0 < 2 * M) (hM.trans_le (le_max_left M R))).mp hinv)
 
+theorem rebase_lam_bound {A K Q R r₀ L : ℝ} (hA : 0 < A) (hK : 1 ≤ K) (hR : 0 < R)
+    (hRQ : R ≤ Q) (hQK : Q ≤ K * R) (hL : 0 < L) (hr₀ : r₀ = L / (2 * Real.sqrt (2 * Q)))
+    {N : ℕ} (hN : (N : ℝ) * r₀ ≤ 2 * (A / Real.sqrt R) + 2 * r₀) :
+    (N : ℝ) * r₀ ≤ (2 * A * Real.sqrt K + L) / Real.sqrt Q := by
+  have hQ : 0 < Q := hR.trans_le hRQ
+  have hsQ : 0 < Real.sqrt Q := Real.sqrt_pos.mpr hQ
+  have hsR : 0 < Real.sqrt R := Real.sqrt_pos.mpr hR
+  have h1 : A / Real.sqrt R ≤ A * Real.sqrt K / Real.sqrt Q := by
+    rw [div_le_div_iff₀ hsR hsQ]
+    have : Real.sqrt Q ≤ Real.sqrt K * Real.sqrt R := by
+      rw [← Real.sqrt_mul (by linarith only [hK])]
+      exact Real.sqrt_le_sqrt hQK
+    exact (mul_le_mul_of_nonneg_left this hA.le).trans_eq
+      (mul_assoc A (Real.sqrt K) (Real.sqrt R)).symm
+  have h2 : 2 * r₀ ≤ L / Real.sqrt Q := by
+    rw [hr₀]
+    have h2Q : Real.sqrt Q ≤ Real.sqrt (2 * Q) :=
+      Real.sqrt_le_sqrt (by linarith only [hQ])
+    rw [show 2 * (L / (2 * Real.sqrt (2 * Q))) = L / Real.sqrt (2 * Q) by field_simp]
+    exact div_le_div_of_nonneg_left hL.le hsQ h2Q
+  calc (N : ℝ) * r₀ ≤ 2 * (A / Real.sqrt R) + 2 * r₀ := hN
+    _ ≤ 2 * (A * Real.sqrt K / Real.sqrt Q) + L / Real.sqrt Q := by
+      linarith only [h1, h2]
+    _ = (2 * A * Real.sqrt K + L) / Real.sqrt Q := by ring
+
 theorem natCast_add_one_le_add (n N : ℕ) : (n : ℝ) + 1 ≤ ((n + N : ℕ) : ℝ) + 1 := by
   have : (n : ℝ) ≤ ((n + N : ℕ) : ℝ) := by exact_mod_cast Nat.le_add_right n N
   linarith
