@@ -107,9 +107,6 @@ theorem continuousAt_rotTwo {z : ℂ} (h : 1 + conj K.σ.vertexTwo * z ≠ 0) :
   rw [e]
   exact continuousAt_const.mul (hasDerivAt_discV _ h).continuousAt
 
-theorem continuousAt_f {z : ℂ} (hz : z ∈ K.D.U) : ContinuousAt K.D.f z :=
-  K.D.contDiffOn_f.continuousOn.continuousAt (K.D.isOpen_U.mem_nhds hz)
-
 theorem continuousAt_refl (i : Fin 3) {z : ℂ} (hz : z ∈ K.σ.reflChart i) :
     ContinuousAt (K.σ.refl i) z :=
   (CompactShape.continuousOn_refl_sph K.hσ i).continuousAt
@@ -145,18 +142,15 @@ theorem continuousAt_reTwo {z : ℂ} :
   continuous_re.continuousAt.comp
     (continuousAt_const.add (continuousAt_const.mul continuousAt_id))
 
-theorem continuousAt_wall (i : Fin 3) {z : ℂ} : ContinuousAt (K.σ.wallSide i) z :=
-  (K.σ.continuous_wallSide i).continuousAt
-
 theorem ev_goodZero {z : ℂ} (hU : z ∈ K.D.U) (hz : goodZero K z) :
     ∀ᶠ y in 𝓝 z, goodZero K y := by
   obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8⟩ := hz
   have hf : ContinuousAt (fun y => (K.D.f y).re) z :=
-    continuous_re.continuousAt.comp (continuousAt_f K hU)
+    continuous_re.continuousAt.comp (K.D.contDiffOn_f.continuousOn.continuousAt (K.D.isOpen_U.mem_nhds hU))
   have hi : ContinuousAt (fun y : ℂ => |y.im|) z := Complex.continuous_im.abs.continuousAt
   have hr := continuousAt_rotTwo K (Complex.ne_zero_of_re_pos h4)
-  exact (continuousAt_const.eventually_lt (continuousAt_wall K 1) h1).and
-    ((continuousAt_const.eventually_lt (continuousAt_wall K 2) h2).and
+  exact (continuousAt_const.eventually_lt ((K.σ.continuous_wallSide 1).continuousAt) h1).and
+    ((continuousAt_const.eventually_lt ((K.σ.continuous_wallSide 2).continuousAt) h2).and
       ((continuousAt_const.eventually_lt (continuousAt_reOne K) h3).and
         ((continuousAt_const.eventually_lt (continuousAt_reTwo K) h4).and
           ((hf.eventually_lt continuousAt_const h5).and
@@ -170,10 +164,10 @@ theorem ev_goodOne {z : ℂ} (hU : z ∈ K.D.U) (hz : goodOne K z) :
     ∀ᶠ y in 𝓝 z, goodOne K y := by
   obtain ⟨h1, h2, h3, h4, h5, h6, h7⟩ := hz
   have hf : ContinuousAt (fun y => (K.D.f y).re) z :=
-    continuous_re.continuousAt.comp (continuousAt_f K hU)
+    continuous_re.continuousAt.comp (K.D.contDiffOn_f.continuousOn.continuousAt (K.D.isOpen_U.mem_nhds hU))
   have hr := continuousAt_rotOne K (Complex.ne_zero_of_re_pos h3)
-  exact (continuousAt_const.eventually_lt (continuousAt_wall K 0) h1).and
-    ((continuousAt_const.eventually_lt (continuousAt_wall K 2) h2).and
+  exact (continuousAt_const.eventually_lt ((K.σ.continuous_wallSide 0).continuousAt) h1).and
+    ((continuousAt_const.eventually_lt ((K.σ.continuous_wallSide 2).continuousAt) h2).and
       ((continuousAt_const.eventually_lt (continuousAt_reOne K) h3).and
         ((continuousAt_const.eventually_lt (continuousAt_reTwo K) h4).and
           ((continuousAt_const.eventually_lt hf h5).and
@@ -185,13 +179,13 @@ theorem ev_goodTwo {z : ℂ} (hU : z ∈ K.D.U) (hz : goodTwo K z) :
     ∀ᶠ y in 𝓝 z, goodTwo K y := by
   obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9⟩ := hz
   have hf : ContinuousAt (fun y => (K.D.f y).re) z :=
-    continuous_re.continuousAt.comp (continuousAt_f K hU)
+    continuous_re.continuousAt.comp (K.D.contDiffOn_f.continuousOn.continuousAt (K.D.isOpen_U.mem_nhds hU))
   have hn : ContinuousAt (fun y => normSq (K.D.f y)) z :=
-    Complex.continuous_normSq.continuousAt.comp (continuousAt_f K hU)
+    Complex.continuous_normSq.continuousAt.comp (K.D.contDiffOn_f.continuousOn.continuousAt (K.D.isOpen_U.mem_nhds hU))
   have hr1 := continuousAt_rotOne K (Complex.ne_zero_of_re_pos h3)
   have hr2 := continuousAt_rotTwo K (Complex.ne_zero_of_re_pos h4)
-  exact (continuousAt_const.eventually_lt (continuousAt_wall K 0) h1).and
-    ((continuousAt_const.eventually_lt (continuousAt_wall K 1) h2).and
+  exact (continuousAt_const.eventually_lt ((K.σ.continuous_wallSide 0).continuousAt) h1).and
+    ((continuousAt_const.eventually_lt ((K.σ.continuous_wallSide 1).continuousAt) h2).and
       ((continuousAt_const.eventually_lt (continuousAt_reOne K) h3).and
         ((continuousAt_const.eventually_lt (continuousAt_reTwo K) h4).and
           ((continuousAt_const.eventually_lt hf h5).and
