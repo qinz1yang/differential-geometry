@@ -6285,6 +6285,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.SmoothScale
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.StandingSequence
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.VolumeLowerEverywhere
 public import DifferentialGeometry.Geometry.Collapse.BoundarySequenceAssignmentJoint
+public import DifferentialGeometry.Geometry.Collapse.BoundarySequenceBounds
 public import DifferentialGeometry.Geometry.Collapse.BoundarySequenceStageOrder
 public import DifferentialGeometry.Geometry.Collapse.BoundarySequenceSupply
 public import DifferentialGeometry.Geometry.Collapse.BoundarySequenceValidityBridge
