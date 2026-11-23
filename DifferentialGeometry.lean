@@ -10609,7 +10609,6 @@ public import DifferentialGeometry.Geometry.Exponential.GlobalDiffeomorphism
 public import DifferentialGeometry.Geometry.Exponential.HyperbolicComparison
 public import DifferentialGeometry.Geometry.Exponential.HyperbolicComparisonFirstJet
 public import DifferentialGeometry.Geometry.Exponential.HyperbolicSpaceForm
-public import DifferentialGeometry.Geometry.Exponential.Injectivity
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Agreement
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.BallChart
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.BallChartMetric

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Exponential.Injectivity
+public import DifferentialGeometry.Geometry.Geodesic.ClosedGeodesic
 public import DifferentialGeometry.Geometry.Exponential.MinimizingVector
 public import DifferentialGeometry.Geometry.Comparison.Hessian.CurvatureConvexity
 
