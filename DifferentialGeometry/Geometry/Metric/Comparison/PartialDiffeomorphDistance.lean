@@ -205,14 +205,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M N : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N] [T2Space N]
 
-private theorem isCompact_riemannianClosedBallOf_of_le
-    (gL : SmoothRiemannianMetric I M) {O : M} {R R' : ℝ}
-    (hcpt : IsCompact (riemannianClosedBallOf gL O R)) (hR : R' ≤ R) :
-    IsCompact (riemannianClosedBallOf gL O R') :=
-  hcpt.of_isClosed_subset
-    (DifferentialGeometry.Geometry.Metric.isClosed_riemannianClosedBallOf gL O R')
-    (fun _ hz => le_trans hz (ENNReal.ofReal_le_ofReal hR))
-
 theorem abs_edist_map_sub_le_of_metric_close
     (gL : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     (Φ : PartialDiffeomorph I J M N ∞) {O x : M} {ε R D : ℝ}
@@ -263,7 +255,10 @@ theorem abs_edist_map_sub_le_of_metric_close
   have hstep : ∀ η : ℝ, 0 < η → (a + η) / c + 2 * η ≤ R → d ≤ (a + η) / c + 2 * η := by
     intro η hη hηR
     set R' := (a + η) / c + 2 * η with hR'_def
-    have hcpt' := isCompact_riemannianClosedBallOf_of_le gL hcpt hηR
+    have hcpt' : IsCompact (riemannianClosedBallOf gL O R') :=
+      hcpt.of_isClosed_subset
+        (DifferentialGeometry.Geometry.Metric.isClosed_riemannianClosedBallOf gL O R')
+        (fun _ hz => le_trans hz (ENNReal.ofReal_le_ofReal hηR))
     have hsub' : riemannianClosedBallOf gL O R' ⊆ Φ.source :=
       fun z hz => hsub (le_trans hz (ENNReal.ofReal_le_ofReal hηR))
     have hlower : ∀ z ∈ riemannianClosedBallOf gL O R', ∀ v : TangentSpace I z,
