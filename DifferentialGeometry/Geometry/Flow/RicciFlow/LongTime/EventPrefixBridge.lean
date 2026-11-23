@@ -756,7 +756,7 @@ theorem hwinE_of_clock {Hs : ℕ → ObservedHistory.{u}} {ts : ∀ n, Icc (0 : 
     have hTn : (TnE n : ℝ) = ts n :=
       le_antisymm ((TnE n).2.2.trans_eq (htop n).symm) (hsTE n)
     rw [hclock n, hTn]
-  exact DifferentialGeometry.Analysis.eventually_sub_const_div_le_of_tendsto_atTop hrX hRlim ha
+  exact fun T _ => DifferentialGeometry.Analysis.eventually_sub_const_div_le_of_tendsto_atTop hrX hRlim ha T
 
 section Seq
 
