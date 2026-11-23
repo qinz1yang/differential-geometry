@@ -28,26 +28,6 @@ private theorem castPoint_heq {P Q : OrientedThreeStage.{u}} (h : P = Q)
   cases h
   exact HEq.rfl
 
-private theorem ball_mem_iff_of_metric_heq {P Q : OrientedThreeStage.{u}}
-    (h : P = Q) {g : P.Metric} {g' : Q.Metric} (hg : HEq g g')
-    {x p : P.Carrier} {y q : Q.Carrier} (hx : HEq x y) (hp : HEq p q) (r : ℝ) :
-    x ∈ riemannianBallOf g p r ↔ y ∈ riemannianBallOf g' q r := by
-  cases h
-  cases eq_of_heq hg
-  cases eq_of_heq hx
-  cases eq_of_heq hp
-  rfl
-
-private theorem ball_volume_eq_of_metric_heq {P Q : OrientedThreeStage.{u}}
-    (h : P = Q) {g : P.Metric} {g' : Q.Metric} (hg : HEq g g')
-    {p : P.Carrier} {q : Q.Carrier} (hp : HEq p q) (r : ℝ) :
-    riemannianVolumeMeasure ThreeModel P.Carrier g (riemannianBallOf g p r) =
-      riemannianVolumeMeasure ThreeModel Q.Carrier g' (riemannianBallOf g' q r) := by
-  cases h
-  cases eq_of_heq hg
-  cases eq_of_heq hp
-  rfl
-
 private theorem crossing_iff_of_translated_event
     {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
     (E : RetainedCoreEvent P Q a s) (c : ℝ)
@@ -508,7 +488,10 @@ theorem isParabolicallyRmControlledBall_shift_iff (hhor : J.horizon = K.horizon 
         ((A.stageAt_shift_eq hhor t).symm ▸ p :
           (J.toHistory.stageAt (A.shiftTime hhor t)).Carrier) r :=
       (ball_mem_iff_of_metric_heq (A.stageAt_shift_eq hhor t)
-        (A.sliceMetric_shift_heq hhor hfinal t) (castPoint_heq _ x) (castPoint_heq _ p) r).mpr hx
+        (J.toHistory.stageMetric (J.toHistory.activeStage (A.shiftTime hhor t))
+          (A.shiftTime hhor t))
+        (K.toHistory.stageMetric (K.toHistory.activeStage t) t)
+        (A.sliceMetric_shift_heq hhor hfinal t) (castPoint_heq _ p) (castPoint_heq _ x) r).mpr hx
     obtain ⟨B, hB⟩ := htraces y hy
     let C := (A.timeTraceEquiv hhor a t hat x).symm B
     refine ⟨C, (A.timeTraceEquiv_controlled_iff (hat := hat) hhor hfinal C r).mp ?_⟩
@@ -524,8 +507,11 @@ theorem isParabolicallyRmControlledBall_shift_iff (hhor : J.horizon = K.horizon 
       let x : (K.toHistory.stageAt t).Carrier := castPoint (A.stageAt_shift_eq hhor t) y
       have hx : x ∈ riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage t) t) p r :=
         (ball_mem_iff_of_metric_heq (A.stageAt_shift_eq hhor t)
-          (A.sliceMetric_shift_heq hhor hfinal t) (castPoint_heq _ y).symm
-          (castPoint_heq _ p) r).mp hy
+          (J.toHistory.stageMetric (J.toHistory.activeStage (A.shiftTime hhor t))
+            (A.shiftTime hhor t))
+          (K.toHistory.stageMetric (K.toHistory.activeStage t) t)
+          (A.sliceMetric_shift_heq hhor hfinal t) (castPoint_heq _ p)
+          (castPoint_heq _ y).symm r).mp hy
       obtain ⟨B, hB⟩ := htraces x hx
       have he : ((A.stageAt_shift_eq hhor t).symm ▸ x :
           (J.toHistory.stageAt (A.shiftTime hhor t)).Carrier) = y :=
@@ -548,6 +534,9 @@ theorem ball_volume_shift_eq (hhor : J.horizon = K.horizon + c)
       (K.toHistory.stageMetric (K.toHistory.activeStage t) t)
       (riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage t) t) p r) :=
   ball_volume_eq_of_metric_heq (A.stageAt_shift_eq hhor t)
+    (J.toHistory.stageMetric (J.toHistory.activeStage (A.shiftTime hhor t))
+      (A.shiftTime hhor t))
+    (K.toHistory.stageMetric (K.toHistory.activeStage t) t)
     (A.sliceMetric_shift_heq hhor hfinal t) (castPoint_heq _ p) r
 
 end AffineEventPrefix

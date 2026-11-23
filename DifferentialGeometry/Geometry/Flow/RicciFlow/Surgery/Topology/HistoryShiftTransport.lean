@@ -230,16 +230,6 @@ private theorem normSq_eq_of_metric_heq {P Q : OrientedThreeStage.{u}}
   cases eq_of_heq hx
   rfl
 
-private theorem ball_mem_iff_of_metric_heq {P Q : OrientedThreeStage.{u}}
-    (h : P = Q) {g : P.Metric} {g' : Q.Metric} (hg : HEq g g')
-    {x p : P.Carrier} {y q : Q.Carrier} (hx : HEq x y) (hp : HEq p q) (r : ℝ) :
-    x ∈ riemannianBallOf g p r ↔ y ∈ riemannianBallOf g' q r := by
-  cases h
-  cases eq_of_heq hg
-  cases eq_of_heq hx
-  cases eq_of_heq hp
-  rfl
-
 private theorem traceIndexEquiv_point_heq {H : ObservedHistory.{u}}
     {first last first' last' : Fin (H.eventCount + 1)}
     (hf : first' = first) (hl : last' = last) (hle : first ≤ last) (hle' : first' ≤ last')
@@ -527,8 +517,11 @@ theorem isParabolicallyRmControlledBall_shift {K J : ObservedHistory.{u}} {c : �
     let x : (K.stageAt t).Carrier := castPoint (stageAt_shift_eq hcount htime hstage hhor t) y
     have hx : x ∈ riemannianBallOf (K.stageMetric (K.activeStage t) t) p r :=
       (ball_mem_iff_of_metric_heq (stageAt_shift_eq hcount htime hstage hhor t)
-        (sliceMetric_shift_heq hcount htime hmetric hhor t) (castPoint_heq _ y).symm
-        (castPoint_heq _ p) r).mp hy
+        (J.stageMetric (J.activeStage (shiftTime hcount htime hhor t))
+          (shiftTime hcount htime hhor t))
+        (K.stageMetric (K.activeStage t) t)
+        (sliceMetric_shift_heq hcount htime hmetric hhor t)
+        (castPoint_heq _ p) (castPoint_heq _ y).symm r).mp hy
     obtain ⟨B, hB⟩ := htraces x hx
     have he : ((stageAt_shift_eq hcount htime hstage hhor t).symm ▸ x :
         (J.stageAt (shiftTime hcount htime hhor t)).Carrier) = y :=

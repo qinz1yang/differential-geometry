@@ -25,7 +25,7 @@ private theorem cast_point_heq {P Q : OrientedThreeStage.{u}} (h : P = Q) (p : P
   cases h
   exact HEq.rfl
 
-private theorem ball_mem_iff_of_metric_heq
+theorem ball_mem_iff_of_metric_heq
     {P Q : OrientedThreeStage.{u}} (hP : P = Q) (g : P.Metric) (h : Q.Metric)
     (hg : HEq g h) {p x : P.Carrier} {p' x' : Q.Carrier}
     (hp : HEq p p') (hx : HEq x x') (r : ℝ) :
@@ -36,7 +36,7 @@ private theorem ball_mem_iff_of_metric_heq
   cases eq_of_heq hx
   rfl
 
-private theorem ball_volume_eq_of_metric_heq
+theorem ball_volume_eq_of_metric_heq
     {P Q : OrientedThreeStage.{u}} (hP : P = Q) (g : P.Metric) (h : Q.Metric)
     (hg : HEq g h) {p : P.Carrier} {p' : Q.Carrier} (hp : HEq p p') (r : ℝ) :
     riemannianVolumeMeasure ThreeModel P.Carrier g (riemannianBallOf g p r) =
