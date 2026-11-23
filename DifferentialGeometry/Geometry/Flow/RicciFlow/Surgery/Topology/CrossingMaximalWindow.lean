@@ -2,19 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowScalarBoundNeckAlternatives
 public import DifferentialGeometry.Geometry.Comparison.OpenEmbeddingBallCapture
-public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.ScalarConvergence
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialScalarBound
-public import DifferentialGeometry.Geometry.Neck.ScalarBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessTransport
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.AncientPointedFlowLimitBoundedCurvature
-public import DifferentialGeometry.Analysis.Calculus.DifferentialInequalityStability
-public import DifferentialGeometry.Geometry.Metric.Isometry.PartialDiffeomorph
-public import DifferentialGeometry.Geometry.Metric.BallChain
-public import DifferentialGeometry.Geometry.Neck.RelativeNeckPath
-public import DifferentialGeometry.Geometry.Neck.SpatialTolerance
-public import DifferentialGeometry.Topology.Connected.MonotoneCover
-public import DifferentialGeometry.Analysis.Pinching.Admissible
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.AncientLimitTransfer
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.AncientPointedFlowLimitTransfer
 public import DifferentialGeometry.Topology.Manifold.OpenTarget
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LocalFlowLimitWindowTransfer
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CurvatureOperatorStability
