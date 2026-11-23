@@ -42,30 +42,6 @@ variable {D : RealTimeInterval}
 
 omit [InnerProductSpace Real E] [FiniteDimensional Real E]
   [NeZero (Module.finrank Real E)] [I.Boundaryless]
-  [IsManifold I ∞ M] [IsManifold I ∞ N] [T2Space M] [T2Space N]
-  [SigmaCompactSpace M] [SigmaCompactSpace N] in
-private theorem mfderiv_apply_symm_apply
-    (Phi : M ≃ₘ⟮I, I⟯ N) (x : M) (Y : TangentSpace I (Phi x)) :
-    mfderiv I I (Phi : M → N) x
-        (mfderiv I I (Phi.symm : N → M) (Phi x) Y) = Y := by
-  rw [← Diffeomorph.mfderiv_symm_apply Phi x Y]
-  rw [← Phi.mfderivToContinuousLinearEquiv_coe (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)]
-  exact (Phi.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x).apply_symm_apply Y
-
-omit [InnerProductSpace Real E] [FiniteDimensional Real E]
-  [NeZero (Module.finrank Real E)] [I.Boundaryless]
-  [IsManifold I ∞ M] [IsManifold I ∞ N] [T2Space M] [T2Space N]
-  [SigmaCompactSpace M] [SigmaCompactSpace N] in
-private theorem mfderiv_symm_apply_apply
-    (Phi : M ≃ₘ⟮I, I⟯ N) (x : M) (X : TangentSpace I x) :
-    mfderiv I I (Phi.symm : N → M) (Phi x)
-        (mfderiv I I (Phi : M → N) x X) = X := by
-  rw [← Diffeomorph.mfderiv_symm_apply Phi x]
-  rw [← Phi.mfderivToContinuousLinearEquiv_coe (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)]
-  exact (Phi.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x).symm_apply_apply X
-
-omit [InnerProductSpace Real E] [FiniteDimensional Real E]
-  [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [IsManifold I ∞ M] [IsManifold I ∞ N]
   [T2Space M] [T2Space N] [SigmaCompactSpace M] [SigmaCompactSpace N] in
 private theorem lVelocity_pull
@@ -92,8 +68,12 @@ theorem lRegularizedAccel_pull
   apply (metricFlatEquiv (I := I) g (Phi x)).injective
   ext Y
   rw [metricFlatEquiv_apply, metricFlatEquiv_apply]
-  have hY : mfderiv I I (Phi : M → N) x (Yback Y) = Y :=
-    mfderiv_apply_symm_apply (I := I) Phi x Y
+  have hY : mfderiv I I (Phi : M → N) x (Yback Y) = Y := by
+    change mfderiv I I (Phi : M → N) x
+        (mfderiv I I (Phi.symm : N → M) (Phi x) Y) = Y
+    rw [← Diffeomorph.mfderiv_symm_apply Phi x Y]
+    rw [← Phi.mfderivToContinuousLinearEquiv_coe (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)]
+    exact (Phi.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x).apply_symm_apply Y
   have hscalar : SP.scalar t = S.scalar t ∘ (Phi : M → N) := by
     funext y
     exact scalar_pullback (I := I) S Phi t y
@@ -231,7 +211,11 @@ theorem lRegularizedDomain_pull
     have hback := isLRegularizedCurve_pull (I := I)
       (solutionOnPullback (I := I) S Phi) Phi.symm T beta J (Phi x)
       (mfderiv I I (Phi : M → N) x Z) hbeta'
-    have hZ := mfderiv_symm_apply_apply (I := I) Phi x Z
+    have hZ : mfderiv I I (Phi.symm : N → M) (Phi x)
+        (mfderiv I I (Phi : M → N) x Z) = Z := by
+      rw [← Diffeomorph.mfderiv_symm_apply Phi x]
+      rw [← Phi.mfderivToContinuousLinearEquiv_coe (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)]
+      exact (Phi.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x).symm_apply_apply Z
     refine ⟨fun r => Phi.symm (beta r), J, hJopen, hJconn, h0J, hsJ, ?_⟩
     convert hback using 1 <;> simp only [Phi.symm_apply_apply, hZ]
 
