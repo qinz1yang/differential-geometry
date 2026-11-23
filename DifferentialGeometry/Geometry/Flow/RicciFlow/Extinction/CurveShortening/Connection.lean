@@ -856,22 +856,6 @@ theorem hasDerivWithinAt_chartChristoffelContraction_metricFamily
   simp only [Pi.mul_apply]
   ring
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
-private lemma sum_rotate {ι N : Type*} [Fintype ι] [AddCommMonoid N] (F : ι → ι → ι → N) :
-    (∑ i, ∑ j, ∑ k, F i j k) = ∑ k, ∑ i, ∑ j, F i j k := by
-  rw [Finset.sum_congr rfl (fun i _ => Finset.sum_comm)]
-  exact Finset.sum_comm
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
-private lemma sum_smul_univ {ι : Type*} [Fintype ι] (f : ι → ℝ) (b : E) :
-    (∑ i, f i • b) = (∑ i, f i) • b :=
-  (Finset.sum_smul (s := Finset.univ) (f := f) (x := b)).symm
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
-private lemma sum_sum_smul_univ {ι : Type*} [Fintype ι] (f : ι → ι → ℝ) (b : E) :
-    (∑ i, ∑ j, f i j • b) = (∑ i, ∑ j, f i j) • b := by
-  simp only [Finset.sum_smul]
-
 omit [SigmaCompactSpace M] in
 private theorem trivToE_connection_apply_chart
     {D : RealTimeInterval} {a b : ℝ}
@@ -941,23 +925,16 @@ private theorem trivToE_connection_apply_chart
         (chartChristoffel (I := I) (B.family.metric r) β i j k (extChartAt I β β) *
           chartCoord (E := E) i (trivToE (I := I) β β A) *
           chartCoord (E := E) j (trivToE (I := I) β β W)) •
-        DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k :=
-        sum_rotate (fun i j k =>
-          (chartChristoffel (I := I) (B.family.metric r) β i j k (extChartAt I β β) *
-            chartCoord (E := E) i (trivToE (I := I) β β A) *
-            chartCoord (E := E) j (trivToE (I := I) β β W)) •
-          DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k)
+        DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k := by
+          rw [Finset.sum_congr rfl (fun i _ => Finset.sum_comm)]
+          exact Finset.sum_comm
     _ = ∑ k, (∑ i, ∑ j,
         chartChristoffel (I := I) (B.family.metric r) β i j k (extChartAt I β β) *
           chartCoord (E := E) i (trivToE (I := I) β β A) *
           chartCoord (E := E) j (trivToE (I := I) β β W)) •
         DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k := by
           refine Finset.sum_congr rfl (fun k _ => ?_)
-          exact sum_sum_smul_univ (fun i j =>
-            chartChristoffel (I := I) (B.family.metric r) β i j k (extChartAt I β β) *
-              chartCoord (E := E) i (trivToE (I := I) β β A) *
-              chartCoord (E := E) j (trivToE (I := I) β β W))
-            (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k)
+          simp only [Finset.sum_smul]
 
 omit [SigmaCompactSpace M] in
 theorem trivToE_connectionVariation
