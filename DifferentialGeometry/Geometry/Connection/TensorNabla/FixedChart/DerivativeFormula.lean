@@ -69,13 +69,6 @@ theorem contDiffAt_tensor0SModelInChart (n s : ℕ)
     exact hcomp.contDiffWithinAt
   rwa [I.range_eq_univ, contDiffWithinAt_univ] at hw
 
-omit [FiniteDimensional ℝ E] in
-theorem natCast_add_sub (n j : ℕ) :
-    ((n + j : ℕ) : WithTop ℕ∞) - (j : WithTop ℕ∞) = (n : WithTop ℕ∞) := by
-  change (((n + j : ℕ) : ℕ∞) : WithTop ℕ∞) - (((j : ℕ) : ℕ∞) : WithTop ℕ∞) =
-    (((n : ℕ) : ℕ∞) : WithTop ℕ∞)
-  rw [← WithTop.coe_sub, ← ENat.natCast_sub, Nat.add_sub_cancel]
-
 variable [T2Space M]
 
 theorem contDiffAt_iter_model (g : SmoothRiemannianMetric I M) (s : ℕ)
@@ -90,7 +83,11 @@ theorem contDiffAt_iter_model (g : SmoothRiemannianMetric I M) (s : ℕ)
   have hA := (hT.contMDiffAt (hW.mem_nhds hyW)).of_le
     (show ((n + j : ℕ) : WithTop ℕ∞) ≤ ∞ from by exact_mod_cast le_top)
   have h := contMDiffAt_iteratedMetricCovariantDerivative g (n + j) s T _ hA j (by omega)
-  rw [natCast_add_sub] at h
+  have hcast : ((n + j : ℕ) : WithTop ℕ∞) - (j : WithTop ℕ∞) = (n : WithTop ℕ∞) := by
+    change (((n + j : ℕ) : ℕ∞) : WithTop ℕ∞) - (((j : ℕ) : ℕ∞) : WithTop ℕ∞) =
+      (((n : ℕ) : ℕ∞) : WithTop ℕ∞)
+    rw [← WithTop.coe_sub, ← ENat.natCast_sub, Nat.add_sub_cancel]
+  rw [hcast] at h
   exact contDiffAt_tensor0SModelInChart n (s + j) _ c hy h
 
 theorem fderiv_iter_model (g : SmoothRiemannianMetric I M) (s : ℕ)
@@ -109,7 +106,11 @@ theorem fderiv_iter_model (g : SmoothRiemannianMetric I M) (s : ℕ)
   have hA := (hT.contMDiffAt (hW.mem_nhds hyW)).of_le
     (show ((1 + j : ℕ) : WithTop ℕ∞) ≤ ∞ from by exact_mod_cast le_top)
   have h1 := contMDiffAt_iteratedMetricCovariantDerivative g (1 + j) s T _ hA j (by omega)
-  rw [natCast_add_sub] at h1
+  have hcast1 : ((1 + j : ℕ) : WithTop ℕ∞) - (j : WithTop ℕ∞) = (1 : WithTop ℕ∞) := by
+    change (((1 + j : ℕ) : ℕ∞) : WithTop ℕ∞) - (((j : ℕ) : ℕ∞) : WithTop ℕ∞) =
+      (((1 : ℕ) : ℕ∞) : WithTop ℕ∞)
+    rw [← WithTop.coe_sub, ← ENat.natCast_sub, Nat.add_sub_cancel]
+  rw [hcast1] at h1
   have hf := tensor0SModelInChart_metricCovariantDerivative g (s + j)
     (iteratedMetricCovariantDerivative g s T j) c hy (by exact_mod_cast h1)
   rw [I.range_eq_univ, fderivWithin_univ] at hf
