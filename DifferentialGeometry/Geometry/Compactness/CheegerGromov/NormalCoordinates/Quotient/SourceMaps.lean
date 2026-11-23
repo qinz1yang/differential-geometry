@@ -320,8 +320,18 @@ theorem IntrinsicBallChart.exists_local_source_maps_on_compact [Finite ι]
       funext i
       change mu.coordinateWeights U (fun w : U => D.toGlueData.ι a.1 w) (T z) i =
         mu.coordinateWeights U (fun w : U => D.toGlueData.ι b.1 w) z i
-      rw [mu.coordinateWeights_apply U _ ⟨T z, hTU hz⟩,
-        mu.coordinateWeights_apply U _ ⟨z, hKU hz⟩]
+      rw [show mu.coordinateWeights U (fun w : U => D.toGlueData.ι a.1 w) (T z) i =
+            mu i (D.toGlueData.ι a.1 ⟨T z, hTU hz⟩) from by
+          change Function.extend Subtype.val
+            (fun w : U => fun i => mu i (D.toGlueData.ι a.1 w)) (fun _ => 0)
+            (Subtype.val ⟨T z, hTU hz⟩) i = _
+          rw [Subtype.val_injective.extend_apply],
+        show mu.coordinateWeights U (fun w : U => D.toGlueData.ι b.1 w) z i =
+            mu i (D.toGlueData.ι b.1 ⟨z, hKU hz⟩) from by
+          change Function.extend Subtype.val
+            (fun w : U => fun i => mu i (D.toGlueData.ι b.1 w)) (fun _ => 0)
+            (Subtype.val ⟨z, hKU hz⟩) i = _
+          rw [Subtype.val_injective.extend_apply]]
       exact congrArg (mu i) (hrep ⟨z, hKU hz⟩ hz).symm
     have hatomsA := IntrinsicBallChart.eventually_chart_active_atoms
       g hEnorm x hρ c near hclass J hcont hconv a.1 a.2 hr8 (hball a)
@@ -379,8 +389,11 @@ theorem IntrinsicBallChart.exists_local_source_maps_on_compact [Finite ι]
     (IntrinsicBallChart.bufferedTransitionGlueData_ι_eq_iff_graph
       g hEnorm x hρ c near hclass J hcont hconv i₀ i₀ a₀.2 a₀.2).mp rfl
   have hweights0 (i : ι) : weights a₀ 0 i = if i = i₀ then 1 else 0 := by
-    exact (mu.coordinateWeights_apply U (fun z : U => D.toGlueData.ι i₀ z) a₀.2 i).trans
-      (hone _ hbaseW i)
+    refine (show mu.coordinateWeights U (fun z : U => D.toGlueData.ι i₀ z) a₀.2 i =
+        mu i (D.toGlueData.ι i₀ a₀.2) from by
+      change Function.extend Subtype.val (fun z : U => fun i => mu i (D.toGlueData.ι i₀ z))
+        (fun _ => 0) (Subtype.val a₀.2) i = _
+      rw [Subtype.val_injective.extend_apply]).trans (hone _ hbaseW i)
   have hfbase : ∀ᶠ k in atTop, f a₀ k a₀.2 = x i₀ k := by
     filter_upwards [hxiEq a₀, eventually_ge_atTop (N a₀)] with k hk hkN
     have hzero : (0 : E × E) ∈ (e a₀ k).source := by

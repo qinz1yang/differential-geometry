@@ -79,7 +79,7 @@ theorem IntrinsicBallChart.exists_chart_active_configuration_sub_const [Fintype 
     have hmi' : mu i (D.toGlueData.ι j ⟨z, hz⟩) ≠ 0 := by
       have hh := hmi
       change mu.coordinateWeights U (fun z : U => D.toGlueData.ι j z) (⟨z, hz⟩ : U) i ≠ 0 at hh
-      rw [SmoothPartitionOfUnity.coordinateWeights_apply] at hh
+      rw [SmoothPartitionOfUnity.coordinateWeights, Subtype.val_injective.extend_apply] at hh
       exact hh
     have hm := hsub i (subset_closure hmi')
     change (⟨z, hz⟩ : U) ∈ D.toGlueData.ι j ⁻¹' Set.range (D.toGlueData.ι i) at hm
