@@ -2261,7 +2261,6 @@ public import DifferentialGeometry.Analysis.Integration.CurveEnergy
 public import DifferentialGeometry.Analysis.Integration.CutoffLIntegral
 public import DifferentialGeometry.Analysis.Integration.DistributionLocalization
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.BracketDivergenceForm
-public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.EuclideanHalfSpace
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.CompactSupport
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Family
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.IntegrationByParts
