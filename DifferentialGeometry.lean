@@ -1102,7 +1102,6 @@ public import DifferentialGeometry.Analysis.Complex.RiemannMapping.Onto
 public import DifferentialGeometry.Analysis.Complex.Smooth
 public import DifferentialGeometry.Analysis.Complex.SmoothMul
 public import DifferentialGeometry.Analysis.Complex.SquareDifference
-public import DifferentialGeometry.Analysis.Complex.SquareRoot
 public import DifferentialGeometry.Analysis.Complex.StereographicRotation
 public import DifferentialGeometry.Analysis.Complex.StereographicRotationSmooth
 public import DifferentialGeometry.Analysis.Complex.StrictRadius
