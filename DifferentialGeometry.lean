@@ -12861,7 +12861,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HPRrev
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HShi
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HShiftReduce
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HShiftT
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HStep
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HSurvCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HTraceBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HalfOpenIncomingSlabScalarBarrier
