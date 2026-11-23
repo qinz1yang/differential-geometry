@@ -5,7 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.CrosscutExtension
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscut
 public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarDiskUnion
 

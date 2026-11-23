@@ -24014,7 +24014,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CoveringOrientation
 public import DifferentialGeometry.Topology.PiecewiseLinear.CoveringTriangulation
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrossHalfPlaneRectangle
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrossQuarterLink
-public import DifferentialGeometry.Topology.PiecewiseLinear.CrosscutExtension
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingBallSeam
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingBlock
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCellChain
