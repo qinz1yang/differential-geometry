@@ -52,16 +52,10 @@ private def eventIndex (i : Fin K.eventCount) : Fin J.eventCount :=
 def stageIndex (j : Fin (K.eventCount + 1)) : Fin (J.eventCount + 1) :=
   ⟨offset + j.val, by have := A.count_eq; omega⟩
 
-@[simp] private theorem stageIndex_val (j : Fin (K.eventCount + 1)) :
-    (A.stageIndex j).val = offset + j.val := rfl
-
 theorem stageIndex_le_iff (j k : Fin (K.eventCount + 1)) :
     A.stageIndex j ≤ A.stageIndex k ↔ j ≤ k := by
   change offset + j.val ≤ offset + k.val ↔ j.val ≤ k.val
   omega
-
-@[simp] private theorem stageIndex_castSucc (i : Fin K.eventCount) :
-    A.stageIndex i.castSucc = (A.eventIndex i).castSucc := rfl
 
 @[simp] private theorem stageIndex_succ (i : Fin K.eventCount) :
     A.stageIndex i.succ = (A.eventIndex i).succ := by
@@ -91,9 +85,6 @@ def shiftTime (hhor : J.horizon = K.horizon + c)
   ⟨(t : ℝ) + c, add_nonneg t.property.1 A.shift_nonneg, by
     rw [hhor]
     exact add_le_add t.property.2 (le_refl c)⟩
-
-@[simp] private theorem shiftTime_val (hhor : J.horizon = K.horizon + c)
-    (t : Icc (0 : ℝ) K.horizon) : (A.shiftTime hhor t : ℝ) = (t : ℝ) + c := rfl
 
 theorem shiftTime_le_iff (hhor : J.horizon = K.horizon + c)
     (s t : Icc (0 : ℝ) K.horizon) : A.shiftTime hhor s ≤ A.shiftTime hhor t ↔ s ≤ t := by
