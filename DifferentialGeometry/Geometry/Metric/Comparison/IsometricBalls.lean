@@ -163,11 +163,6 @@ private theorem closedBall_subset_ball {h : SmoothRiemannianMetric I N} {p : N} 
     riemannianClosedBallOf h p R ⊆ riemannianBallOf h p r := fun _ hx =>
   lt_of_le_of_lt hx ((ENNReal.ofReal_lt_ofReal_iff (hR.trans_lt hRr)).mpr hRr)
 
-omit [FiniteDimensional ℝ E] [T2Space N] in
-private theorem pos_of_mem_riemannianBallOf {h : SmoothRiemannianMetric I N} {p x : N} {r : ℝ}
-    (hx : x ∈ riemannianBallOf h p r) : 0 < r :=
-  ENNReal.ofReal_pos.mp (lt_of_le_of_lt zero_le hx)
-
 omit [FiniteDimensional ℝ E] [T2Space N] [FiniteDimensional ℝ F] [T2Space M] in
 theorem riemannianEDistOf_map_le_of_isometricOn (h : SmoothRiemannianMetric I N)
     (g : SmoothRiemannianMetric J M) (Φ : PartialDiffeomorph I J N M ∞) {p : N} {r : ℝ}
@@ -176,7 +171,7 @@ theorem riemannianEDistOf_map_le_of_isometricOn (h : SmoothRiemannianMetric I N)
       g.inner (Φ x) (mfderiv I J Φ x v) (mfderiv I J Φ x v) = h.inner x v v)
     {x : N} (hx : x ∈ riemannianBallOf h p r) :
     riemannianEDistOf g (Φ p) (Φ x) ≤ riemannianEDistOf h p x := by
-  have hr : 0 < r := pos_of_mem_riemannianBallOf hx
+  have hr : 0 < r := ENNReal.ofReal_pos.mp (lt_of_le_of_lt zero_le hx)
   have hlt : riemannianEDistOf h p x < ENNReal.ofReal r := hx
   have hfin : riemannianEDistOf h p x ≠ ⊤ := ne_top_of_lt hlt
   have hdr : (riemannianEDistOf h p x).toReal < r := ENNReal.toReal_lt_of_lt_ofReal hlt
@@ -230,7 +225,7 @@ private theorem closedBall_subset_ball_of_mem_quarter {h : SmoothRiemannianMetri
     (hx : x ∈ riemannianBallOf h p (r / 4)) :
     riemannianClosedBallOf h x ρ ⊆ riemannianBallOf h p r := by
   intro z hz
-  have hr : 0 < r / 4 := pos_of_mem_riemannianBallOf hx
+  have hr : 0 < r / 4 := ENNReal.ofReal_pos.mp (lt_of_le_of_lt zero_le hx)
   have hxz : riemannianEDistOf h x z ≤ ENNReal.ofReal ρ := hz
   have hpx : riemannianEDistOf h p x < ENNReal.ofReal (r / 4) := hx
   change riemannianEDistOf h p z < ENNReal.ofReal r
@@ -272,7 +267,7 @@ theorem riemannianEDistOf_map_eq_of_isometricOn [CompactSpace N]
       g.inner (Φ x) (mfderiv I J Φ x v) (mfderiv I J Φ x v) = h.inner x v v)
     {x y : N} (hx : x ∈ riemannianBallOf h p (r / 4)) (hy : y ∈ riemannianBallOf h p (r / 4)) :
     riemannianEDistOf g (Φ x) (Φ y) = riemannianEDistOf h x y := by
-  have hr4 : 0 < r / 4 := pos_of_mem_riemannianBallOf hx
+  have hr4 : 0 < r / 4 := ENNReal.ofReal_pos.mp (lt_of_le_of_lt zero_le hx)
   have hr : 0 < r := by linarith only [hr4]
   have hsub : riemannianClosedBallOf h p (7 * r / 8) ⊆ riemannianBallOf h p r :=
     closedBall_subset_ball (by linarith only [hr]) (by linarith only [hr])
