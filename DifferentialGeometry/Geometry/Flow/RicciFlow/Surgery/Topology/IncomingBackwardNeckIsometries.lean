@@ -28,7 +28,7 @@ variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {δ : ℝ} {k : ℕ}
 
 theorem pullback_metric_smooth (B : IncomingBackwardNeck H i N r)
     (Φ : neckBuffer δ ≃ₘ⟮NeckCylinderModel, NeckCylinderModel⟯ neckBuffer δ) :
-    ∀ p : neckBuffer δ, ∀ t ∈ Icc (-1 : ℝ) 0,
+    ∀ p : neckBuffer δ, ∀ t,
       ∃ U : Set (neckBuffer δ), IsOpen U ∧ p ∈ U ∧
         U ⊆ (trivializationAt (EuclideanSpace ℝ (Fin 2) × ℝ)
           (TangentSpace NeckCylinderModel) p).baseSet ∧
@@ -43,7 +43,7 @@ theorem pullback_metric_smooth (B : IncomingBackwardNeck H i N r)
                 (TangentSpace NeckCylinderModel) p).symmL ℝ x v)
               ((trivializationAt (EuclideanSpace ℝ (Fin 2) × ℝ)
                 (TangentSpace NeckCylinderModel) p).symmL ℝ x w) := by
-  intro p t ht
+  intro p t
   have hg := metricCLMSection_jointContMDiffOn_of_local_coefficients B.metric
     (Icc (-1 : ℝ) 0) B.metric_smooth
   have hg' := metricCLMSection_jointContMDiffOn_of_chartGram_on
@@ -131,7 +131,7 @@ def IncomingBackwardNeck.pullback (B : IncomingBackwardNeck H i N r)
     timeDifferenceJet := fun b v => Geometry.Metric.Convergence.pullbackTensor02FieldCross Φ (B.timeDifferenceJet b v)
     timeDifferenceJet_eq := ?_
     parabolic_closeness := ?_
-    metric_smooth := pullback_metric_smooth B Φ }
+    metric_smooth := fun p t _ => pullback_metric_smooth B Φ p t }
   · intro j hj ha
     change IsSmoothEmbedding NeckCylinderModel ThreeModel ∞ ((B.stageChart j hj ha) ∘ Φ)
     exact DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_diffeomorph_precomp
