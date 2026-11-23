@@ -10355,7 +10355,6 @@ public import DifferentialGeometry.Geometry.Fibration.ModelMarkerPlanes
 public import DifferentialGeometry.Geometry.Fibration.OriginalSlabs
 public import DifferentialGeometry.Geometry.Fibration.OverlapBinding
 public import DifferentialGeometry.Geometry.Fibration.OverlapBindingLift
-public import DifferentialGeometry.Geometry.Fibration.OverlapBindingZeroComparison
 public import DifferentialGeometry.Geometry.Fibration.OverlapBindingZeroRows
 public import DifferentialGeometry.Geometry.Fibration.PrunedPlaneComparison
 public import DifferentialGeometry.Geometry.Fibration.PrunedPlaneMarkers
@@ -10555,6 +10554,7 @@ public import DifferentialGeometry.Geometry.Fibration.ZeroMeetingClausesApplicat
 public import DifferentialGeometry.Geometry.Fibration.ZeroOverlapBinding
 public import DifferentialGeometry.Geometry.Fibration.ZeroRawAlignment
 public import DifferentialGeometry.Geometry.Fibration.ZeroRawAlignmentApplications
+public import DifferentialGeometry.Geometry.Fibration.ZeroSlimComparison
 public import DifferentialGeometry.Geometry.Flow.CurveShortening.Sobolev.CurveSobolevRepresentation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Connection.Leibniz
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.CovariantDerivative.Estimate
