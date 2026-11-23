@@ -10,7 +10,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Riemannian.Variation
 

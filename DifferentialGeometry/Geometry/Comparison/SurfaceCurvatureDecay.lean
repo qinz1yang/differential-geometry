@@ -9,8 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle
-open scoped Manifold ContDiff
+open scoped ContDiff
 
 namespace DifferentialGeometry.Geometry.Riemannian
 

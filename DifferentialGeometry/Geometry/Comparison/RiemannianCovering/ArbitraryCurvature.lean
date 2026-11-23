@@ -8,8 +8,8 @@ public import DifferentialGeometry.Geometry.Metric.RiemannianShortCurves
 @[expose] public section
 
 set_option autoImplicit false
-open Set Metric Manifold
-open scoped Manifold ContDiff ENNReal
+open Set Metric
+open scoped ContDiff
 open DifferentialGeometry.Geometry.Riemannian
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov

@@ -5,12 +5,11 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
 open Matrix
-open scoped Matrix Manifold ContDiff Topology Matrix.Norms.Operator
+open scoped Matrix Manifold ContDiff Matrix.Norms.Operator
 
 namespace DifferentialGeometry
 namespace Geometry

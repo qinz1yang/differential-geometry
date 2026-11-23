@@ -33,7 +33,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Bundle Manifold Set
-open scoped Manifold ContDiff ENNReal Topology
+open scoped ContDiff
 open DifferentialGeometry.Geometry.Riemannian
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Exponential.NormalChartCompatibility
 noncomputable section
 
 open Bundle
-open scoped Manifold ContDiff Topology
+open scoped ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Riemannian.Exponential.ExponentialInverseBranch
 

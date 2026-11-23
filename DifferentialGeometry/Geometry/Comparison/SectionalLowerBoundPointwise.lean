@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Curvature.SectionalLowerBound
 
 set_option autoImplicit false
 noncomputable section
-open scoped Topology Manifold ContDiff ENNReal
+open scoped ContDiff
 
 namespace DifferentialGeometry.Geometry.Curvature
 
