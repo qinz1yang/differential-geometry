@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryGluing
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInteriorConnected
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLAnnulusEnds
-public import DifferentialGeometry.Topology.PiecewiseLinear.SurfacePatchReplacement
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceRegionInSolidTorus
 
 @[expose] public section
 
