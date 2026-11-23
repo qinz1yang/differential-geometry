@@ -2,14 +2,276 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DiskOrientedIsotopy
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimFlowEdgeHandle
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRimChartKit
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRimChartRows
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TraceTop
 public import DifferentialGeometry.Topology.Manifold.InteriorAtlas
 public import DifferentialGeometry.Topology.Manifold.CurveCoordinates
 public import DifferentialGeometry.Topology.Compactness.TubeLemma
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimCornerScale
+public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalLinearization
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.ImmersionOpen
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRimChart
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRimParam
+public import Mathlib.RingTheory.TotallySplit
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Adapted
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFaceFunctionsWithCorners
+public import DifferentialGeometry.Topology.Manifold.ChartRadius
 
 @[expose] public section
+section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function Filter
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open Manifold
+open scoped Manifold ContDiff Topology
+
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+
+section Param
+
+variable {E H Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
+  {I : ModelWithCorners ℝ E H} [TopologicalSpace Y] [ChartedSpace H Y]
+
+theorem rimParamReparam_props {P B : Y → ℝ} (hP : ContMDiff I 𝓘(ℝ, ℝ) ∞ P)
+    {U : TopologicalSpace.Opens Y} (Fl : ℝ → U ≃ₘ⟮I, I⟯ U)
+    (hFl : ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ (fun q : ℝ × U => Fl q.1 q.2)) {a₀ b₀ r' : ℝ}
+    (hFlP : ∀ z : U, P z = 0 → -r' ≤ B z → ∀ t ∈ Ioo a₀ b₀, P (Fl t z) = t)
+    (hFlB : ∀ (z : U) (t : ℝ), |B z| < r' → B (Fl t z) = B z)
+    (C : EuclideanSpace ℝ (Fin 2) → Y) {δ : ℝ} (hδ1 : δ < 1) (hδr : δ ≤ r')
+    (hC : ContMDiffOn (𝓡 2) I ∞ C {z | |‖z‖ - 1| < δ}) (hCinj : InjOn C {z | |‖z‖ - 1| < δ})
+    (hCimm : ∀ z, |‖z‖ - 1| < δ → Injective (mfderiv (𝓡 2) I C z))
+    (hCP : ∀ z, |‖z‖ - 1| < δ → P (C z) = 0 ∧ B (C z) = 1 - ‖z‖)
+    (hCU : ∀ z, |‖z‖ - 1| < δ → C z ∈ U) {lam : ℝ} (hlam : 0 < lam) (hlamδ : 3 * lam < δ)
+    {τ : ℝ → ℝ} (hτ : ContDiff ℝ ∞ τ) (hτd : ∀ y ∈ Icc (-3 : ℝ) 3, 0 < deriv τ y) (b : Bool)
+    (hτw : ∀ y ∈ Icc (-3 : ℝ) 3, endCoord b (τ y) ∈ Ioo a₀ b₀) :
+    ContMDiffOn ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) I ∞
+        (rimParam Fl C 1 ∘ rimReparam lam τ b) {p | p.2 ∈ rimBox 3} ∧
+      InjOn (rimParam Fl C 1 ∘ rimReparam lam τ b) {p | p.2 ∈ rimBox 3} ∧
+      (∀ p : Circle × (ℝ × ℝ), p.2 ∈ rimBox 3 → Injective (mfderiv ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) I
+        (rimParam Fl C 1 ∘ rimReparam lam τ b) p)) ∧
+      ∀ p : Circle × (ℝ × ℝ), p.2 ∈ rimBox 3 →
+        P ((rimParam Fl C 1 ∘ rimReparam lam τ b) p) = endCoord b (τ p.2.2) ∧
+          B ((rimParam Fl C 1 ∘ rimReparam lam τ b) p) = -(lam * p.2.1) := by
+  have hCP' : ∀ z, |‖z‖ - 1| < δ → P (C z) = 0 ∧ B (C z) = 1 * (1 - ‖z‖) := fun z hz =>
+    ⟨(hCP z hz).1, by rw [one_mul]; exact (hCP z hz).2⟩
+  obtain ⟨hsm, hinj, himm, hval⟩ :=
+    rimParam_props hP Fl hFl hFlP hFlB C one_pos hδ1 (by rw [one_mul]; exact hδr) hC hCinj
+      hCimm hCP' hCU
+  have hn : (∞ : WithTop ℕ∞) ≠ 0 := by simp
+  have hmaps : ∀ p : Circle × (ℝ × ℝ), p.2 ∈ rimBox 3 →
+      |(rimReparam lam τ b p).2.1| < 1 * δ ∧ (rimReparam lam τ b p).2.2 ∈ Ioo a₀ b₀ := by
+    intro p hp
+    refine ⟨?_, hτw _ ⟨(abs_lt.mp hp.2).1.le, (abs_lt.mp hp.2).2.le⟩⟩
+    change |lam * p.2.1| < 1 * δ
+    rw [abs_mul, abs_of_pos hlam, one_mul]
+    nlinarith [hp.1, abs_nonneg p.2.1]
+  have hΩ : IsOpen {p : Circle × (ℝ × ℝ) | |p.2.1| < 1 * δ ∧ p.2.2 ∈ Ioo a₀ b₀} :=
+    (isOpen_lt (continuous_abs.comp (continuous_fst.comp continuous_snd)) continuous_const).inter
+      (isOpen_Ioo.preimage (continuous_snd.comp continuous_snd))
+  have hR := contMDiff_rimReparam lam hτ b
+  refine ⟨hsm.comp hR.contMDiffOn fun p hp => hmaps p hp, hinj.comp
+    (rimReparam_injOn hlam.ne' hτ hτd b) fun p hp => hmaps p hp, fun p hp => ?_,
+    fun p hp => ?_⟩
+  · have hFd : MDifferentiableAt ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) I (rimParam Fl C 1)
+        (rimReparam lam τ b p) :=
+      ((hsm _ (hmaps p hp)).contMDiffAt (hΩ.mem_nhds (hmaps p hp))).mdifferentiableAt hn
+    have hRd := (hR p).mdifferentiableAt hn
+    rw [mfderiv_comp p hFd hRd]
+    exact (himm _ (hmaps p hp).1 (hmaps p hp).2).comp (rimReparam_mfderiv_injective
+      hlam.ne' hτ b p (hτd _ ⟨(abs_lt.mp hp.2).1.le, (abs_lt.mp hp.2).2.le⟩).ne')
+  · obtain ⟨h1, h2⟩ := hval _ (hmaps p hp).1 (hmaps p hp).2
+    exact ⟨h1, h2⟩
+
+end Param
+
+section Chart
+
+variable {Y M HM : Type*} [TopologicalSpace Y] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) Y]
+  [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞ Y] [TopologicalSpace HM]
+  {J : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin 3)) HM} [TopologicalSpace M] [ChartedSpace HM M]
+
+theorem exists_rimChart_of_param (ι : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) J Y M ∞)
+    (hι : ι.source = univ) (G : Circle × (ℝ × ℝ) → Y)
+    (hG : ContMDiffOn ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞ G
+      {p | p.2 ∈ rimBox 2})
+    (hGinj : InjOn G {p | p.2 ∈ rimBox 2})
+    (hGimm : ∀ p : Circle × (ℝ × ℝ), p.2 ∈ rimBox 2 →
+      Injective (mfderiv ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) G p)) :
+    ∃ χ : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) J (Circle × (ℝ × ℝ)) M ∞,
+      (∀ p, p ∈ χ.source ↔ p.2 ∈ rimBox 2) ∧ ∀ p, p.2 ∈ rimBox 2 → χ p = ι (G p) := by
+  have hΩ : IsOpen {p : Circle × (ℝ × ℝ) | p.2 ∈ rimBox 2} :=
+    (isOpen_rimBox 2).preimage continuous_snd
+  have hd : Module.finrank ℝ (EuclideanSpace ℝ (Fin 1) × (ℝ × ℝ)) =
+      Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) := by
+    simp
+  obtain ⟨χY, hs, -, hχY⟩ := Manifold.exists_partialDiffeomorph_of_injOn_immersion G hΩ hG hGinj
+    (fun p hp => hGimm p hp) hd
+  refine ⟨χY.trans ι, fun p => ?_, fun p _ => ?_⟩
+  · change p ∈ χY.source ∩ χY ⁻¹' ι.source ↔ _
+    rw [hs, hι, preimage_univ, inter_univ]
+    rfl
+  · change ι (χY p) = ι (G p)
+    rw [hχY]
+
+end Chart
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+end
+end
+
+section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open Manifold
+open scoped Manifold ContDiff Topology
+
+universe u
+
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
+
+theorem PreparedGraphManifoldRows.exists_cornerChartScale (Pr : PreparedGraphManifoldRows W E)
+    (safe : SafeNeighbourhoods Pr.rows) (e : Pr.rows.edge.EdgeEnd) :
+    ∃ l₀ : ℝ, 0 < l₀ ∧ ∀ lam, 0 < lam → lam ≤ l₀ →
+      ∃ κ : PartialDiffeomorph 𝓘(ℝ, ℝ × ℝ) (𝓡 2) (ℝ × ℝ) Pr.rows.circle.Base ∞,
+        κ.source = rimBox 3 ∧
+        (∀ v, κ v = (Pr.rows.labelledTubes.chart e).toPartialEquiv.symm (lam • v)) ∧
+        (∀ v ∈ rimBox 3, Pr.rows.labelledTubes.chart e (κ v) = lam • v) ∧
+        κ (0, 0) = Pr.rows.junctions.rimBase e.1 ∧
+        κ.target ⊆ (safe.cornerBase e : Set _) ∩ (Pr.globalFaces.base : Set Pr.rows.circle.Base) ∧
+        (∀ v : ℝ × ℝ, |v.1| ≤ 3 → |v.2| ≤ 3 →
+          lam • v ∈ (Pr.rows.labelledTubes.chart e).target ∧
+          (Pr.rows.labelledTubes.chart e).toPartialEquiv.symm (lam • v) ∈ safe.cornerBase e) ∧
+        (∀ v ∈ rimBox 3,
+          Pr.globalFaces.fn (Pr.globalFaces.actualFace.symm (.vertical e.component)) (κ v) =
+            -(lam * v.1) ∧
+          Pr.globalFaces.fn (Pr.globalFaces.actualFace.symm
+            (.horizontal (Pr.rows.junctions.horizontal e))) (κ v) = -(lam * v.2)) ∧
+        (∀ f v, f ≠ Pr.globalFaces.actualFace.symm (.vertical e.component) →
+          f ≠ Pr.globalFaces.actualFace.symm (.horizontal (Pr.rows.junctions.horizontal e)) →
+          v ∈ rimBox 3 → Pr.globalFaces.fn f (κ v) < 0) := by
+  classical
+  set GF := Pr.globalFaces with hGF
+  set κ₀ := Pr.rows.labelledTubes.chart e with hκ₀
+  set fv := GF.actualFace.symm (.vertical e.component) with hfv
+  set fh := GF.actualFace.symm (.horizontal (Pr.rows.junctions.horizontal e)) with hfh
+  have _ : Finite GF.Face := GF.finite
+  obtain ⟨Vc, hVc0, hVcsub, hVc⟩ := GF.canonical_near_corner e
+  have hsrc : Pr.rows.junctions.rimBase e.1 ∈ κ₀.source := by
+    rw [hκ₀, Pr.rows.labelledTubes.chart_source e]
+    exact Pr.rows.labelledTubes.rimBase_mem e
+  have hc0 : κ₀ (Pr.rows.junctions.rimBase e.1) = 0 := Pr.rows.labelledTubes.chart_center e
+  set A : GF.Face → Set Pr.rows.circle.Base := fun f =>
+    {c | c ∈ GF.base ∧ (f ≠ fv → f ≠ fh → GF.fn f c < 0)} with hA
+  have hAo : ∀ f, IsOpen (A f) := by
+    intro f
+    by_cases h : f ≠ fv ∧ f ≠ fh
+    · have hset : A f = (GF.base : Set _) ∩ GF.fn f ⁻¹' Iio 0 := by
+        ext c
+        simp only [hA, mem_ofPred_eq, mem_inter_iff, mem_preimage, mem_Iio]
+        exact ⟨fun hc => ⟨hc.1, hc.2 h.1 h.2⟩, fun hc => ⟨hc.1, fun _ _ => hc.2⟩⟩
+      rw [hset]
+      exact (GF.smooth f).continuousOn.isOpen_inter_preimage GF.base.isOpen isOpen_Iio
+    · have hset : A f = (GF.base : Set _) := by
+        ext c
+        simp only [hA, mem_ofPred_eq, SetLike.mem_coe]
+        refine ⟨fun hc => hc.1, fun hc => ⟨hc, fun h1 h2 => absurd ⟨h1, h2⟩ h⟩⟩
+      rw [hset]
+      exact GF.base.isOpen
+  set O : Set Pr.rows.circle.Base :=
+    (safe.cornerBase e : Set _) ∩ (Vc : Set _) ∩ ((GF.base : Set _) ∩ ⋂ f, A f) with hO
+  have hOo : IsOpen O :=
+    ((safe.cornerBase e).isOpen.inter Vc.isOpen).inter (GF.base.isOpen.inter (isOpen_iInter_of_finite hAo))
+  have hcanon0 := hVc _ hVc0
+  have hfv0 : GF.fn fv (Pr.rows.junctions.rimBase e.1) = 0 := by
+    rw [hcanon0.1, ← hκ₀, hc0]
+    simp
+  have hfh0 : GF.fn fh (Pr.rows.junctions.rimBase e.1) = 0 := by
+    rw [hcanon0.2, ← hκ₀, hc0]
+    simp
+  have hvh : fv ≠ fh := by
+    intro h
+    have := GF.actualFace.symm.injective h
+    cases this
+  have hbase0 : Pr.rows.junctions.rimBase e.1 ∈ GF.base := (hVcsub hVc0).1
+  obtain ⟨-, -, -, hneg⟩ := GF.double_registered _ hbase0 fv fh hvh hfv0 hfh0
+  have hcO : Pr.rows.junctions.rimBase e.1 ∈ O := by
+    refine ⟨⟨safe.rimBase_mem e, hVc0⟩, hbase0, mem_iInter.mpr fun f => ⟨hbase0, fun h1 h2 => ?_⟩⟩
+    exact hneg f h1 h2
+  obtain ⟨l₀, hl₀, hscale⟩ := DifferentialGeometry.Topology.Manifold.exists_cornerScale
+    κ₀ hsrc hc0 hOo hcO (by norm_num : (0 : ℝ) < 3)
+  refine ⟨l₀, hl₀, fun lam hlam hll => ?_⟩
+  have hbox : ∀ v ∈ rimBox 3, lam • v ∈ κ₀.target :=
+    fun v hv => (hscale lam hlam hll v hv.1.le hv.2.le).1
+  have hgood : ∀ v ∈ rimBox 3, κ₀.toPartialEquiv.symm (lam • v) ∈ O :=
+    fun v hv => (hscale lam hlam hll v hv.1.le hv.2.le).2
+  refine ⟨scaledChart κ₀ lam 3 hlam hbox, rfl, fun v => rfl,
+    fun v hv => chart_scaledChart κ₀ lam 3 hlam hbox hv, ?_, ?_, fun v h1 h2 =>
+      ⟨(hscale lam hlam hll v h1 h2).1, (hscale lam hlam hll v h1 h2).2.1.1⟩, fun v hv => ?_,
+    fun f v h1 h2 hv => ?_⟩
+  · change κ₀.toPartialEquiv.symm (lam • ((0 : ℝ), (0 : ℝ))) = _
+    rw [show lam • ((0 : ℝ), (0 : ℝ)) = (0 : ℝ × ℝ) by simp, ← hc0]
+    exact κ₀.toPartialEquiv.left_inv hsrc
+  · intro c hc
+    have hc' : c = κ₀.toPartialEquiv.symm (lam • (lam⁻¹ • κ₀ c)) := by
+      rw [smul_smul, mul_inv_cancel₀ hlam.ne', one_smul]
+      exact (κ₀.toPartialEquiv.left_inv hc.1).symm
+    have hmem := hgood _ hc.2
+    rw [← hc'] at hmem
+    exact ⟨hmem.1.1, hmem.2.1⟩
+  · have hmem := hgood v hv
+    have hk := chart_scaledChart κ₀ lam 3 hlam hbox hv
+    obtain ⟨h1, h2⟩ := hVc _ hmem.1.2
+    change GF.fn fv (κ₀.toPartialEquiv.symm (lam • v)) = _ ∧
+      GF.fn fh (κ₀.toPartialEquiv.symm (lam • v)) = _
+    rw [h1, h2]
+    change -(κ₀ (scaledChart κ₀ lam 3 hlam hbox v)).1 = _ ∧
+      -(κ₀ (scaledChart κ₀ lam 3 hlam hbox v)).2 = _
+    rw [hk]
+    simp
+  · have hmem := hgood v hv
+    exact (mem_iInter.mp hmem.2.2 f).2 h1 h2
+
+theorem Rows.proj_eq_chart_symm (Rw : Rows W E) (e : Rw.edge.EdgeEnd)
+    {x : W.Carrier} (hx : x ∈ Rw.circle.tube (Rw.labelledTubes.base e))
+    (hxs : x ∈ Rw.edge.source) {X Y : ℝ}
+    (hX : Rw.edge.height ⟨x, hxs⟩ - Rw.edge.level = X)
+    (hY : Rw.slim.residualFn (Rw.junctions.horizontal e) x = Y) :
+    ∃ hxd : x ∈ Rw.circle.domain,
+      Rw.circle.proj ⟨x, hxd⟩ ∈ Rw.labelledTubes.base e ∧
+      Rw.labelledTubes.chart e (Rw.circle.proj ⟨x, hxd⟩) = (X, Y) ∧
+      Rw.circle.proj ⟨x, hxd⟩ = (Rw.labelledTubes.chart e).toPartialEquiv.symm (X, Y) := by
+  obtain ⟨y, hy, rfl⟩ := hx
+  refine ⟨y.2, hy, ?_, ?_⟩
+  · obtain ⟨hxs', hh⟩ := Rw.labelledTubes.height_eq e y hy
+    have hf := Rw.labelledTubes.face_eq e y hy
+    refine Prod.ext ?_ ?_
+    · rw [hh, ← hX]
+    · rw [hf, ← hY]
+  · have hch : Rw.labelledTubes.chart e (Rw.circle.proj y) = (X, Y) := by
+      obtain ⟨hxs', hh⟩ := Rw.labelledTubes.height_eq e y hy
+      have hf := Rw.labelledTubes.face_eq e y hy
+      refine Prod.ext ?_ ?_
+      · rw [hh, ← hX]
+      · rw [hf, ← hY]
+    have hsrc : Rw.circle.proj y ∈ (Rw.labelledTubes.chart e).source := by
+      rw [Rw.labelledTubes.chart_source e]
+      exact hy
+    rw [← hch]
+    exact ((Rw.labelledTubes.chart e).toPartialEquiv.left_inv hsrc).symm
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+end
+end
 
 set_option autoImplicit false
 
