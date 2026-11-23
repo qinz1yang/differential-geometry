@@ -2937,7 +2937,6 @@ public import DifferentialGeometry.Analysis.ODE.Comparison
 public import DifferentialGeometry.Analysis.ODE.Comparison.Bernoulli
 public import DifferentialGeometry.Analysis.ODE.Comparison.Ceiling
 public import DifferentialGeometry.Analysis.ODE.Comparison.GapComparison
-public import DifferentialGeometry.Analysis.ODE.Comparison.Scalar
 public import DifferentialGeometry.Analysis.ODE.Comparison.WeightedComparison
 public import DifferentialGeometry.Analysis.ODE.Continuation
 public import DifferentialGeometry.Analysis.ODE.CrossingComparison
