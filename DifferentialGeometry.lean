@@ -25026,6 +25026,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskComplementHomo
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskPseudoCell
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLGluing
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLHeightTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorph
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphApproximation
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphComponents
