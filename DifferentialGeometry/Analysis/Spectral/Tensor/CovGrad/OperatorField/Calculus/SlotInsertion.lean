@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Calculus.CovariantDerivative.HomFieldAction
 public import DifferentialGeometry.Geometry.Connection.OperatorField.SlotInsertion
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.SlotInsertion.Defs
 
 @[expose] public section
 
@@ -29,19 +30,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M]
 variable [CompleteSpace E]
 
-def endoCovariantDerivative (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative I (E →L[ℝ] E)
-      (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x) :=
-  HomConnection.homBundleCovariantDerivative I M
-    E (fun x : M => TangentSpace I x) E (fun x : M => TangentSpace I x)
-    (leviCivitaConnection (I := I) g) (leviCivitaConnection (I := I) g)
-
-instance endoCovariantDerivative_contMDiff (g : SmoothRiemannianMetric I M) :
-    (endoCovariantDerivative (I := I) (M := M) g).ContMDiffCovariantDerivative ∞ :=
-  HomConnection.homBundleCovariantDerivative_contMDiff I M
-    E (fun x : M => TangentSpace I x) E (fun x : M => TangentSpace I x)
-    (leviCivitaConnection (I := I) g) (leviCivitaConnection (I := I) g)
-
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 omit [CompleteSpace E] in
@@ -54,22 +42,6 @@ theorem endoCovariantDerivative_apply (g : SmoothRiemannianMetric I M)
   HomConnection.homBundleCovariantDerivative_apply I M
     E (fun x : M => TangentSpace I x) E (fun x : M => TangentSpace I x)
     (leviCivitaConnection (I := I) g) (leviCivitaConnection (I := I) g) Λ Y x v
-
-def endoSlotZeroCcTensor (g : SmoothRiemannianMetric I M) (s : ℕ)
-    (Λ : ContMDiffSection I (E →L[ℝ] E) ∞ (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)) :
-    SmoothCcTensor g (s + 1) (s + 1) where
-  toSection :=
-    { toFun := fun x : M =>
-        TensorRSSpace.ofCLM (slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x (Λ x))
-      contMDiff_toFun :=
-        slotInsertEndoFib_contMDiff (I := I) (M := M) g (s + 1) 0 (fun x : M => Λ x) Λ.contMDiff }
-  hasCompactSupport := HasCompactSupport.of_compactSpace _
-
-abbrev slotInsertEndoCc (g : SmoothRiemannianMetric I M) (s : ℕ)
-    (Λ : ContMDiffSection I (E →L[ℝ] E) ∞
-      (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)) :
-    SmoothCcTensor g (s + 1) (s + 1) :=
-  endoSlotZeroCcTensor g s Λ
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
@@ -290,17 +262,6 @@ theorem covGrad_slotInsertEndoCc_toSection_eq (g : SmoothRiemannianMetric I M) (
   rw [covGrad_toSection_apply_eval (I := I) (M := M) g (s + 1) (s + 1)
     (endoSlotZeroCcTensor (I := I) (M := M) g s Λ) x D v]
   rw [tensorCovDerivAt_slotInsertEndoCc_eq (I := I) (M := M) g s Λ x (v 0)]
-
-def identityHomTensorRSField (r a : ℕ) :
-    HomTensorRSField (E := E) (M := M) r a a I where
-  toFun := fun x : M => (ContinuousLinearMap.id ℝ (TensorRSSpace r a I x) :
-    HomTensorRSSpace r a a I x)
-  contMDiff_toFun :=
-    contMDiff_clm_section_of_pointwise (I := I) (M := M)
-      (V₁ := fun x : M => TensorRSSpace r a I x)
-      (V₂ := fun x : M => TensorRSSpace r a I x)
-      (φ := fun x : M => ContinuousLinearMap.id ℝ (TensorRSSpace r a I x))
-      (fun Y => Y.contMDiff)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [CompleteSpace E] in
