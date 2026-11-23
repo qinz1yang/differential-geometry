@@ -1646,7 +1646,6 @@ public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletFormC
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletForms
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletH1Compl
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletH1EigenBasis
-public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletHeatSemigroup
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletInteriorRegularity
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalForm
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalNirenbergCoercivity
