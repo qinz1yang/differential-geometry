@@ -75,11 +75,8 @@ theorem projection_eq_iff (x y : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) :
 theorem projection_surjective : Function.Surjective G.projection :=
   Quotient.mk_surjective
 
-theorem projection_isQuotientMap : _root_.Topology.IsQuotientMap G.projection :=
-  isQuotientMap_quotient_mk'
-
 theorem projection_continuous : Continuous G.projection :=
-  G.projection_isQuotientMap.continuous
+  (isQuotientMap_quotient_mk').continuous
 
 theorem projection_invariant (γ : G.group)
     (x : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) :
@@ -102,12 +99,9 @@ private theorem projection_localDiffeomorph_aux :
   MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul (M := SphereThree)
     (G := G.group) (n := ∞) (𝓡 3)
 
-theorem projection_covering_aux : IsCoveringMap G.projection :=
-  (isQuotientCoveringMap_quotientMk_of_properlyDiscontinuousSMul (G := G.group)
-    (E := SphereThree)).isCoveringMap
-
 private theorem projection_localHomeo_aux : IsLocalHomeomorph G.projection :=
-  (projection_covering_aux G).isLocalHomeomorph
+  ((isQuotientCoveringMap_quotientMk_of_properlyDiscontinuousSMul (G := G.group)
+    (E := SphereThree)).isCoveringMap).isLocalHomeomorph
 
 private noncomputable def quotientRep (q : G.Orbit) : SphereThree :=
   (Quotient.mk_surjective (s := G.orbitSetoid)).hasRightInverse.choose q
@@ -468,7 +462,8 @@ theorem exists_smooth_quotient : Nonempty G.SmoothQuotient := by
     compact := inferInstance
     connected := inferInstance
     local_diffeomorph := projection_localDiffeomorph_aux G
-    covering := projection_covering_aux G
+    covering := (isQuotientCoveringMap_quotientMk_of_properlyDiscontinuousSMul (G := G.group)
+      (E := SphereThree)).isCoveringMap
     orientation := O
     positive := fun x => by
       rw [hO]
