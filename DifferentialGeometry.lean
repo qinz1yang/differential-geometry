@@ -8790,7 +8790,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.CentreVolume
 public import DifferentialGeometry.Geometry.Comparison.Volume.CheegerGromovTaylorInjectivityRadius
 public import DifferentialGeometry.Geometry.Comparison.Volume.Collapse
 public import DifferentialGeometry.Geometry.Comparison.Volume.CollapseCriteria
-public import DifferentialGeometry.Geometry.Comparison.Volume.CompactAVR
 public import DifferentialGeometry.Geometry.Comparison.Volume.CompactFamily
 public import DifferentialGeometry.Geometry.Comparison.Volume.CompactSmallBall
 public import DifferentialGeometry.Geometry.Comparison.Volume.CompleteSupportMeetingMultiplicitySol
@@ -8804,7 +8803,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.DiffeomorphVolume
 public import DifferentialGeometry.Geometry.Comparison.Volume.DyadicBall
 public import DifferentialGeometry.Geometry.Comparison.Volume.EnlargedBallPackingRow
 public import DifferentialGeometry.Geometry.Comparison.Volume.Entropy
-public import DifferentialGeometry.Geometry.Comparison.Volume.EuclideanBallVolume
 public import DifferentialGeometry.Geometry.Comparison.Volume.EuclideanUnitBall
 public import DifferentialGeometry.Geometry.Comparison.Volume.ExponentialDensity
 public import DifferentialGeometry.Geometry.Comparison.Volume.Family.EarlySlabVolume
@@ -8833,7 +8831,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.JacobianBounds
 public import DifferentialGeometry.Geometry.Comparison.Volume.KcoreUnscaledVolume
 public import DifferentialGeometry.Geometry.Comparison.Volume.LargeTriggerSeed
 public import DifferentialGeometry.Geometry.Comparison.Volume.LocalDoubling
-public import DifferentialGeometry.Geometry.Comparison.Volume.LocalRicci
 public import DifferentialGeometry.Geometry.Comparison.Volume.LocalVolume
 public import DifferentialGeometry.Geometry.Comparison.Volume.Model
 public import DifferentialGeometry.Geometry.Comparison.Volume.Model.Defs
@@ -8875,7 +8872,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.RadialJacobiJets
 public import DifferentialGeometry.Geometry.Comparison.Volume.RadialJacobian
 public import DifferentialGeometry.Geometry.Comparison.Volume.RadialTransport
 public import DifferentialGeometry.Geometry.Comparison.Volume.RecenteredBall
-public import DifferentialGeometry.Geometry.Comparison.Volume.RelativeBallVolume
 public import DifferentialGeometry.Geometry.Comparison.Volume.RescaledVolumeNoncollapse
 public import DifferentialGeometry.Geometry.Comparison.Volume.RescaledVolumeNoncollapseLower
 public import DifferentialGeometry.Geometry.Comparison.Volume.RiemannianBallVolumeComparison

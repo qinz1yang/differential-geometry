@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.SectionalOrthonormalization
 public import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
-public import DifferentialGeometry.Geometry.Comparison.Volume.LocalRicci
+public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBound
 
 @[expose] public section
 

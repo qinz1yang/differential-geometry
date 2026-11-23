@@ -7,7 +7,9 @@ public import DifferentialGeometry.Geometry.Measure.Area.ManifoldEuclidean
 public import DifferentialGeometry.Geometry.Comparison.Volume.EuclideanUnitBall
 public import DifferentialGeometry.Geometry.Metric.Distance.EuclideanBall
 public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicAsymptoticVolumeRatio
-public import DifferentialGeometry.Geometry.Comparison.Volume.EuclideanBallVolume
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Euclidean
 
 @[expose] public section
 

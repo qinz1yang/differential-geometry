@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Comparison.Volume.LocalRicci
+public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBound
 public import DifferentialGeometry.Geometry.Comparison.Volume.RadialComparison
 public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Basic
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.InjectivityRadius.Intrinsic
 public import DifferentialGeometry.Geometry.Comparison.Volume.Ball.Basic
 public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Ball
-public import DifferentialGeometry.Geometry.Comparison.Volume.LocalRicci
+public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBound
 public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.FrameBound
 public import DifferentialGeometry.Analysis.Integration.Measure.ENNRealRatio
 public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Multiplicity

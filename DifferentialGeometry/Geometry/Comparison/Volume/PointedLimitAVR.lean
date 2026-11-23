@@ -9,7 +9,7 @@ public import Mathlib.Topology.Order.IsLocallyClosed
 public import Mathlib.Topology.UniformSpace.Ascoli
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Instances
 public import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
-public import DifferentialGeometry.Geometry.Comparison.Volume.CompactAVR
+public import DifferentialGeometry.Geometry.Comparison.Volume.AsymptoticVolumeRatio
 public import DifferentialGeometry.Geometry.Comparison.Volume.DiffeomorphVolume
 public import DifferentialGeometry.Geometry.Comparison.Volume.PointedConvergence
 public import DifferentialGeometry.Geometry.Comparison.Volume.VolumeNaturality

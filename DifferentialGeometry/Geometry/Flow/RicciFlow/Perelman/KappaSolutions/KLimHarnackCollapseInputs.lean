@@ -11,7 +11,11 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KappaSeedFrontierConsolidation
 public import DifferentialGeometry.Topology.Sphere.SphereSimplyConnected
 public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicAsymptoticVolumeRatio
-public import DifferentialGeometry.Geometry.Comparison.Volume.EuclideanBallVolume
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Euclidean
+public import DifferentialGeometry.Geometry.Comparison.Volume.EuclideanUnitBall
+public import DifferentialGeometry.Geometry.Metric.Distance.EuclideanBall
 
 @[expose] public section
 
