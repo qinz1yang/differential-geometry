@@ -11,11 +11,6 @@ open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-private theorem regionData_unitUnion :
-    (⋃ k : Fin 2, loopBaseCorner (finTwoEquiv k) '' rimBox 1) =
-    ⋃ b : Bool, loopBaseCorner b '' rimBox 1 :=
-  finTwoEquiv.surjective.iUnion_comp (fun b => loopBaseCorner b '' rimBox 1)
-
 def loopCircleRegionData : CircleRegion (NoCuts.carrier standardThreeSphereLift.{0}) where
   Base := loopCircleBase
   domain := loopCircleDomain
@@ -67,7 +62,9 @@ def loopCircleRegionData : CircleRegion (NoCuts.carrier standardThreeSphereLift.
     intro k v hv
     simpa only [one_mul] using loopCircleBaseRounding_corner (finTwoEquiv k) v hv
   rounding_agree := by
-    rw [regionData_unitUnion]
+    rw [show (⋃ k : Fin 2, loopBaseCorner (finTwoEquiv k) '' rimBox 1) =
+        ⋃ b : Bool, loopBaseCorner b '' rimBox 1 from
+      finTwoEquiv.surjective.iUnion_comp (fun b => loopBaseCorner b '' rimBox 1)]
     exact loopCircleCornerBase_rounding_agree
   rounded_compact := loopCircleBaseRounding_compact
 
