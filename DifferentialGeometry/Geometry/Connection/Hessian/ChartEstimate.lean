@@ -46,20 +46,18 @@ def chartConstField (α : M) (w : E) : Π y : M, TangentSpace I y :=
   fun y => trivFromE I α y w
 
 omit [FiniteDimensional ℝ E] in
-theorem chartESectionRepr_chartConstField {α y : M}
-    (hy : y ∈ (trivializationAt E (TangentSpace I) α).baseSet) (w : E) :
-    chartESectionRepr (I := I) α (chartConstField I α w) y = w :=
-  (trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hy w
-
-omit [FiniteDimensional ℝ E] in
 theorem chartESectionRepr_chartConstField_eventuallyEq {α x : M}
     (hint : extChartAt I α x ∈ interior (extChartAt I α).target) (w : E) :
     (chartESectionRepr (I := I) α (chartConstField I α w) ∘ (extChartAt I α).symm)
       =ᶠ[𝓝 (extChartAt I α x)] fun _ => w := by
   filter_upwards [isOpen_interior.mem_nhds hint] with z hz
-  apply chartESectionRepr_chartConstField
-  rw [TangentBundle.trivializationAt_baseSet, ← extChartAt_source (I := I)]
-  exact (extChartAt I α).map_target (interior_subset hz)
+  have hzbase : (extChartAt I α).symm z ∈ (trivializationAt E (TangentSpace I) α).baseSet := by
+    rw [TangentBundle.trivializationAt_baseSet, ← extChartAt_source (I := I)]
+    exact (extChartAt I α).map_target (interior_subset hz)
+  change (trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ
+      ((extChartAt I α).symm z)
+      ((trivializationAt E (TangentSpace I) α).symmL ℝ ((extChartAt I α).symm z) w) = w
+  exact (trivializationAt E (TangentSpace I) α).continuousLinearMapAt_symmL hzbase w
 
 omit [FiniteDimensional ℝ E] in
 theorem mdifferentiableAt_chartConstField {α x : M}
@@ -77,11 +75,16 @@ theorem leviCivita_chartConstField [T2Space M] (g : SmoothRiemannianMetric I M) 
     (leviCivitaConnection g) (chartConstField I α w) x X =
       trivFromE I α x (christoffelCorrection g α x w X) := by
   have hLC_chart := leviCivitaConnection_chart_apply g α hx (mdifferentiableAt_chartConstField hx w) X
+  have hconst : chartESectionRepr (I := I) α (chartConstField I α w) x = w := by
+    change (trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ x
+      ((trivializationAt E (TangentSpace I) α).symmL ℝ x w) = w
+    exact (trivializationAt E (TangentSpace I) α).continuousLinearMapAt_symmL
+      (chartLeviCivitaGoodSet_mem_baseSet hx) w
   rw [hLC_chart,
     chartLeviCivita_apply g α _ hx X,
     (chartESectionRepr_chartConstField_eventuallyEq
       (chartLeviCivitaGoodSet_extChartAt_mem_interior hx) w).fderiv_eq,
-    chartESectionRepr_chartConstField (chartLeviCivitaGoodSet_mem_baseSet hx)]
+    hconst]
   simp
 
 theorem hessian_chartConstField [T2Space M] (g : SmoothRiemannianMetric I M) {α x : M}
