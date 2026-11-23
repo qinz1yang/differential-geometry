@@ -126,8 +126,21 @@ private lemma chartTensor0SParallelExtend_zero_scalar_apply
     funext i; exact i.elim0
   rw [htuple_eq] at happly
   rw [← happly]
-  have hrepr := chartTensor0SParallelExtend_repr_eq
-    (I := I) 0 α b T₀ hb'
+  have hrepr : tensor0SChartESectionRepr (I := I) 0 α
+        (chartTensor0SParallelExtend (I := I) 0 α b T₀) b' =
+      (trivializationAt (Tensor0SModel 0 ℝ E)
+          (fun y : M => Tensor0SSpace 0 I y) α).continuousLinearMapAt ℝ b T₀ := by
+    change (trivializationAt (Tensor0SModel 0 ℝ E)
+        (fun y : M => Tensor0SSpace 0 I y) α).continuousLinearMapAt ℝ b'
+        ((trivializationAt (Tensor0SModel 0 ℝ E)
+            (fun y : M => Tensor0SSpace 0 I y) α).symmL ℝ b'
+          ((trivializationAt (Tensor0SModel 0 ℝ E)
+              (fun y : M => Tensor0SSpace 0 I y) α).continuousLinearMapAt ℝ b T₀)) =
+      (trivializationAt (Tensor0SModel 0 ℝ E)
+          (fun y : M => Tensor0SSpace 0 I y) α).continuousLinearMapAt ℝ b T₀
+    exact (trivializationAt (Tensor0SModel 0 ℝ E)
+        (fun y : M => Tensor0SSpace 0 I y) α).continuousLinearMapAt_symmL
+      (R := ℝ) hb' _
   change (tensor0SChartESectionRepr (I := I) 0 α
         (chartTensor0SParallelExtend (I := I) 0 α b T₀) b')
       (fun i : Fin 0 => Fin.elim0 i) =

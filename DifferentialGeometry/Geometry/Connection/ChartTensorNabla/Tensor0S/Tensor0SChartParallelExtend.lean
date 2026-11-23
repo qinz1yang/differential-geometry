@@ -43,23 +43,6 @@ lemma chartTensor0SParallelExtend_apply
             (fun y : M => Tensor0SSpace r I y) α).continuousLinearMapAt ℝ b T₀) := rfl
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-lemma chartTensor0SParallelExtend_repr_eq
-    (r : ℕ) (α b : M) (T₀ : Tensor0SSpace r I b) {b' : M}
-    (hb' : b' ∈ (trivializationAt (Tensor0SModel r ℝ E)
-        (fun y : M => Tensor0SSpace r I y) α).baseSet) :
-    tensor0SChartESectionRepr (I := I) r α
-        (chartTensor0SParallelExtend (I := I) r α b T₀) b' =
-      (trivializationAt (Tensor0SModel r ℝ E)
-          (fun y : M => Tensor0SSpace r I y) α).continuousLinearMapAt ℝ b T₀ := by
-  classical
-  set e := trivializationAt (Tensor0SModel r ℝ E)
-    (fun y : M => Tensor0SSpace r I y) α with he_def
-  unfold tensor0SChartESectionRepr chartTensor0SParallelExtend
-  exact (trivializationAt (Tensor0SModel r ℝ E)
-      (fun y : M => Tensor0SSpace r I y) α).continuousLinearMapAt_symmL
-    (R := ℝ) hb' _
-
-omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 lemma chartLeviCivitaGoodSet_mem_tensor0S_baseSet
     {α x : M} (r : ℕ)
     (hx : x ∈ chartLeviCivitaGoodSet (I := I) α) :
@@ -95,8 +78,24 @@ lemma chartTensor0SParallelExtend_repr_eventuallyEq_const
   change tensor0SChartESectionRepr (I := I) r α
       (chartTensor0SParallelExtend (I := I) r α b T₀)
       ((extChartAt I α).symm y) = e.continuousLinearMapAt ℝ b T₀
-  exact chartTensor0SParallelExtend_repr_eq
-    (I := I) r α b T₀ hy
+  have hrepr : tensor0SChartESectionRepr (I := I) r α
+        (chartTensor0SParallelExtend (I := I) r α b T₀)
+        ((extChartAt I α).symm y) =
+      e.continuousLinearMapAt ℝ b T₀ := by
+    change (trivializationAt (Tensor0SModel r ℝ E)
+        (fun y : M => Tensor0SSpace r I y) α).continuousLinearMapAt ℝ
+        ((extChartAt I α).symm y)
+        ((trivializationAt (Tensor0SModel r ℝ E)
+            (fun y : M => Tensor0SSpace r I y) α).symmL ℝ
+          ((extChartAt I α).symm y)
+          ((trivializationAt (Tensor0SModel r ℝ E)
+              (fun y : M => Tensor0SSpace r I y) α).continuousLinearMapAt ℝ b T₀)) =
+      (trivializationAt (Tensor0SModel r ℝ E)
+          (fun y : M => Tensor0SSpace r I y) α).continuousLinearMapAt ℝ b T₀
+    exact (trivializationAt (Tensor0SModel r ℝ E)
+        (fun y : M => Tensor0SSpace r I y) α).continuousLinearMapAt_symmL
+      (R := ℝ) hy _
+  rw [hrepr]
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 lemma chartTensor0SParallelExtend_repr_pullback_fderiv_eq_zero
