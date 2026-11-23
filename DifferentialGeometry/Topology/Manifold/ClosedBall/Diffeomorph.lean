@@ -59,25 +59,9 @@ def closedCellDiffeomorph :
 @[simp] theorem closedCellDiffeomorph_symm_apply (x : ClosedCell (m + 1)) :
     ((closedCellDiffeomorph D hD).symm x).val = D.symm x.val := rfl
 
-theorem closedCellDiffeomorph_eq_self_iff (x : ClosedCell (m + 1)) :
-    closedCellDiffeomorph D hD x = x ↔ D x.val = x.val :=
-  Subtype.ext_iff
-
 theorem closedCellDiffeomorph_eq_self_of_norm_le {r : ℝ}
     (hfix : ∀ y : EuclideanSpace ℝ (Fin (m + 1)), ‖y‖ ≤ r → D y = y) (x : ClosedCell (m + 1))
     (hx : ‖x.val‖ ≤ r) : closedCellDiffeomorph D hD x = x :=
-  (closedCellDiffeomorph_eq_self_iff D hD x).mpr (hfix x.val hx)
-
-theorem closedCellDiffeomorph_cellBoundaryInclusion (a : CellBoundary (m + 1) → CellBoundary (m + 1))
-    (ha : ∀ z : CellBoundary (m + 1), D z.val = (a z).val) (z : CellBoundary (m + 1)) :
-    closedCellDiffeomorph D hD (cellBoundaryInclusion (m + 1) z) =
-      cellBoundaryInclusion (m + 1) (a z) :=
-  Subtype.ext (ha z)
-
-theorem closedCellDiffeomorph_boundary_eq_self
-    (hfix : ∀ y : EuclideanSpace ℝ (Fin (m + 1)), ‖y‖ = 1 → D y = y) (z : CellBoundary (m + 1)) :
-    closedCellDiffeomorph D hD (cellBoundaryInclusion (m + 1) z) =
-      cellBoundaryInclusion (m + 1) z :=
-  Subtype.ext (hfix z.val z.property)
+  Subtype.ext_iff.mpr (hfix x.val hx)
 
 end DifferentialGeometry.Topology.Manifold
