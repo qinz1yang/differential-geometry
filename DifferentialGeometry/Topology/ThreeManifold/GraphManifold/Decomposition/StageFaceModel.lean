@@ -31,12 +31,6 @@ theorem isClosed_slimSet {A : SmoothDecompositionGeometry W E} {D : CutChoice A}
   rw [← R.slim.union_eq]
   exact isClosed_iUnion_of_finite fun j => (R.slimPieces.piece j).isClosed_range
 
-theorem zeroCuspComplement_eq_compl_interior_of_isEmpty [IsEmpty (Fin n)] (Z : ZeroDomains W) (C : CuspCores W E) :
-    zeroCuspComplement Z C = (interior (⋃ i, range (Z.piece i).map))ᶜ := by
-  have h : (⋃ b, range (C.piece b).map) = ∅ := iUnion_of_empty _
-  unfold zeroCuspComplement
-  rw [h, union_empty]
-
 theorem faceModel_zero [IsEmpty (Fin n)] {A : SmoothDecompositionGeometry W E}
     {D : CutChoice A} (R : CutRows A D)
     (hKR : ∀ i, pieceBoundary (A.zero.piece i) ∩ D.slimSet ⊆
@@ -84,7 +78,7 @@ theorem faceModel_zero [IsEmpty (Fin n)] {A : SmoothDecompositionGeometry W E}
     have hM2 : x ∈ D.M₂ ↔ x ∈ zeroCuspComplement A.zero A.cusp := by
       change x ∈ zeroCuspComplement A.zero A.cusp \ Topology.relInterior (zeroCuspComplement A.zero A.cusp) D.slimSet ↔ _
       exact ⟨fun h => h.1, fun h => ⟨h, hxrel⟩⟩
-    rw [hM2, zeroCuspComplement_eq_compl_interior_of_isEmpty]
+    rw [hM2, show zeroCuspComplement A.zero A.cusp = (interior (⋃ i, range (A.zero.piece i).map))ᶜ from by have h : (⋃ b, range (A.cusp.piece b).map) = ∅ := iUnion_of_empty _; unfold zeroCuspComplement; rw [h, union_empty]]
     have hint : x ∈ interior (⋃ j, range (A.zero.piece j).map) ↔ A.zero.ratio i x < 0 := by
       constructor
       · intro h
@@ -139,7 +133,7 @@ theorem faceModel_newEnd [IsEmpty (Fin n)] {A : SmoothDecompositionGeometry W E}
     rw [← hunion]
     exact mem_iUnion.2 ⟨e.1.1.1, hx₀r⟩
   have hM' : x₀ ∈ zeroCuspComplement A.zero A.cusp \ Topology.relInterior (zeroCuspComplement A.zero A.cusp) D.slimSet := hM
-  have hM1 := zeroCuspComplement_eq_compl_interior_of_isEmpty A.zero A.cusp
+  have hM1 : zeroCuspComplement A.zero A.cusp = (interior (⋃ i, range (A.zero.piece i).map))ᶜ := by have h : (⋃ b, range (A.cusp.piece b).map) = ∅ := iUnion_of_empty _; unfold zeroCuspComplement; rw [h, union_empty]
   have hnoZ : x₀ ∉ ⋃ i, range (A.zero.piece i).map := by
     intro h
     obtain ⟨i, hi⟩ := mem_iUnion.1 h
