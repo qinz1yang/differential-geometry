@@ -27261,7 +27261,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.CapAttachingOrientatio
 public import DifferentialGeometry.Topology.ThreeManifold.CapBallChart
 public import DifferentialGeometry.Topology.ThreeManifold.CapBoundaryCylinder
 public import DifferentialGeometry.Topology.ThreeManifold.CapBoundaryExtension
-public import DifferentialGeometry.Topology.ThreeManifold.CapCollar
 public import DifferentialGeometry.Topology.ThreeManifold.CapCollarMatching
 public import DifferentialGeometry.Topology.ThreeManifold.CapCollarTwist
 public import DifferentialGeometry.Topology.ThreeManifold.CapComponentBallChart
@@ -27274,7 +27273,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.CapCoreBallReplacement
 public import DifferentialGeometry.Topology.ThreeManifold.CapCoreSimplyConnected
 public import DifferentialGeometry.Topology.ThreeManifold.CapCoverClassification
 public import DifferentialGeometry.Topology.ThreeManifold.CapNormalization
-public import DifferentialGeometry.Topology.ThreeManifold.CapShell
 public import DifferentialGeometry.Topology.ThreeManifold.CappedCoreBandGluing
 public import DifferentialGeometry.Topology.ThreeManifold.CappedCoreCylinderGluing
 public import DifferentialGeometry.Topology.ThreeManifold.CappingCover
