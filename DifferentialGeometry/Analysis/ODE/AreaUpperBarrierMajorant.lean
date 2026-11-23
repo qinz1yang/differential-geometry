@@ -32,9 +32,6 @@ theorem hasLocalSmoothUpperBarrier_of_smooth_majorant_deriv
     hasLocalSmoothUpperBarrier A S t₀ b :=
   ⟨U, F, hU, ht₀, hF, heq, hle, hdb⟩
 
-theorem deriv_eq_of_hasDerivAt {F : ℝ → ℝ} {d t₀ : ℝ} (hd : HasDerivAt F d t₀) :
-    deriv F t₀ = d := hd.deriv
-
 theorem hasLocalSmoothUpperBarrier_mono {A : ℝ → ℝ} {S : Set ℝ} {t₀ b b' : ℝ}
     (h : hasLocalSmoothUpperBarrier A S t₀ b) (hb : b ≤ b') :
     hasLocalSmoothUpperBarrier A S t₀ b' := by
