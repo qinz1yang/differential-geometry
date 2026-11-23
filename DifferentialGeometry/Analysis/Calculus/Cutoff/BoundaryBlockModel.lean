@@ -44,9 +44,6 @@ theorem contDiff_boundaryModel (c R : ℝ) (A : E →L[ℝ] ℝ) (z₀ : E) :
 theorem differentiable_boundaryBlock : Differentiable ℝ boundaryBlock :=
   contDiff_boundaryBlock.differentiable (by simp)
 
-theorem differentiable_fderiv_boundaryBlock : Differentiable ℝ (fderiv ℝ boundaryBlock) :=
-  (contDiff_boundaryBlock.fderiv_right (m := 1) (by simp)).differentiable (by simp)
-
 theorem hasFDerivAt_boundaryModel (c : ℝ) {R : ℝ} (hR : R ≠ 0) (A : E →L[ℝ] ℝ) (z₀ z : E) :
     HasFDerivAt (boundaryModel c R A z₀)
       ((fderiv ℝ boundaryBlock (boundaryModelHeight c R A z₀ z)).comp A) z := by
@@ -104,7 +101,7 @@ theorem fderiv_fderiv_boundaryModel (c : ℝ) {R : ℝ} (hR : R ≠ 0) (A : E �
   have hB2 : HasFDerivAt (fderiv ℝ boundaryBlock)
       (fderiv ℝ (fderiv ℝ boundaryBlock) (boundaryModelHeight c R A z₀ z))
       (boundaryModelHeight c R A z₀ z) :=
-    (differentiable_fderiv_boundaryBlock _).hasFDerivAt
+    (((contDiff_boundaryBlock.fderiv_right (m := 1) (by simp)).differentiable (by simp)) _).hasFDerivAt
   exact (((ContinuousLinearMap.compL ℝ E ℝ (ℝ × ℝ)).flip A).hasFDerivAt.comp z
     (hB2.comp z (hasFDerivAt_boundaryModelHeight c R A z₀ z))).fderiv
 
@@ -183,7 +180,7 @@ theorem norm_fderiv_boundaryBlock_sub_le {P : ℝ}
     (hP2 : ∀ t, ‖fderiv ℝ (fderiv ℝ boundaryBlock) t‖ ≤ P) (s t : ℝ) :
     ‖fderiv ℝ boundaryBlock s - fderiv ℝ boundaryBlock t‖ ≤ P * |s - t| := by
   have h := (convex_univ : Convex ℝ (univ : Set ℝ)).norm_image_sub_le_of_norm_fderiv_le
-    (fun x _ => differentiable_fderiv_boundaryBlock x) (fun x _ => hP2 x) (mem_univ t)
+    (fun x _ => ((contDiff_boundaryBlock.fderiv_right (m := 1) (by simp)).differentiable (by simp)) x) (fun x _ => hP2 x) (mem_univ t)
     (mem_univ s)
   rwa [Real.norm_eq_abs] at h
 
