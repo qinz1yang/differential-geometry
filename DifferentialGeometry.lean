@@ -7872,12 +7872,10 @@ public import DifferentialGeometry.Geometry.Comparison.Busemann.Eikonal
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Hessian
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Laplacian
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Line.Basic
-public import DifferentialGeometry.Geometry.Comparison.Busemann.Line.Flow
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Line.Harmonic
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Line.HigherSobolev
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Line.Laplacian
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Line.MetricSplit
-public import DifferentialGeometry.Geometry.Comparison.Busemann.Line.Product
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Line.Regularity
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Line.Sobolev
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Line.Vanishing
