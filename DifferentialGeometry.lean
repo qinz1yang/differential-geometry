@@ -2498,7 +2498,6 @@ public import DifferentialGeometry.Analysis.Integration.Measure.LowerSemicontinu
 public import DifferentialGeometry.Analysis.Integration.Measure.MeasureCast
 public import DifferentialGeometry.Analysis.Integration.Measure.MetricConvergence
 public import DifferentialGeometry.Analysis.Integration.Measure.MetricTargetConvergence
-public import DifferentialGeometry.Analysis.Integration.Measure.MetricTargetRepresentative
 public import DifferentialGeometry.Analysis.Integration.Measure.ModelChange
 public import DifferentialGeometry.Analysis.Integration.Measure.ModelHaar
 public import DifferentialGeometry.Analysis.Integration.Measure.MonotoneVolumeBound
