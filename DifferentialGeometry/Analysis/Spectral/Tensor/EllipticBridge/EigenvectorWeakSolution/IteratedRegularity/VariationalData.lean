@@ -368,20 +368,6 @@ theorem eigenvectorChartIteratedStep_eq_zero_off_chartPouKernel
         g r s i α P₀ m dirs fChartEffectivePrev l y = 0 := by
   rw [eigenvectorChartIteratedStep, Set.indicator_of_notMem hy]
 
-omit [CompleteSpace E] in
-theorem eigenvectorChartIteratedStep_support_subset_chartPouKernel
-    {g : SmoothRiemannianMetric I M} {r s : ℕ}
-    {i : TensorEigenIdx (I := I) (M := M) g r s}
-    {α : M} {P₀ : TensorCompIdx (E := E) r s} {m : ℕ}
-    {dirs : Fin m → Fin (Module.finrank ℝ E)}
-    {fChartEffectivePrev : EuclN → ℝ}
-    {l : Fin (Module.finrank ℝ E)} :
-    Function.support
-        (eigenvectorChartIteratedStep (I := I) (M := M)
-          g r s i α P₀ m dirs fChartEffectivePrev l) ⊆
-      chartPouKernel (I := I) (M := M) α := by
-  unfold eigenvectorChartIteratedStep
-  exact Set.support_indicator_subset
 
 omit [CompleteSpace E] in
 theorem eigenvectorChartIteratedStep_memLp_two_weighted

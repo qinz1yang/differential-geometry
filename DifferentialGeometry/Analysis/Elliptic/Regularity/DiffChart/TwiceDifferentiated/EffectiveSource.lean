@@ -151,14 +151,6 @@ theorem density_mul_fChartEffectiveTwice_eq_indicator_numerator
     field_simp
   · rw [Set.indicator_of_notMem hy_K, Set.indicator_of_notMem hy_K, mul_zero]
 
-theorem fChartEffectiveTwice_supported_in_chartImagePOUTsupport
-    {g : SmoothRiemannianMetric I M} {α : M}
-    {l₁ l₂ : Fin (Module.finrank ℝ E)}
-    {u_h : H1Compl g} {hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2} :
-    Function.support (effectiveSourceChartSecondOrder (I := I) (M := M) g α l₁ l₂ hu_h) ⊆
-      chartImagePOUTsupport (I := I) (M := M) α := by
-  unfold effectiveSourceChartSecondOrder
-  exact Set.support_indicator_subset
 
 private abbrev Kα (α : M) : Set EuclN :=
   chartImagePOUTsupport (I := I) (M := M) α

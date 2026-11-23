@@ -106,14 +106,6 @@ theorem density_mul_diffChartForcing_eq_indicator_numerator
     field_simp
   · rw [Set.indicator_of_notMem hy_K, Set.indicator_of_notMem hy_K, mul_zero]
 
-theorem diffChartForcing_supported_in_chartImagePOUTsupport
-    {g : SmoothRiemannianMetric I M} {α : M}
-    {l : Fin (Module.finrank ℝ E)}
-    {u_h : H1Compl g} {hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2} :
-    Function.support (diffChartForcing (I := I) (M := M) g α l hu_h) ⊆
-      chartImagePOUTsupport (I := I) (M := M) α := by
-  unfold diffChartForcing
-  exact Set.support_indicator_subset
 
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in

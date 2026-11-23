@@ -329,18 +329,6 @@ theorem density_mul_fChartEffectiveStep_eq_indicator_numerator
     field_simp
   · rw [Set.indicator_of_notMem hy_K, Set.indicator_of_notMem hy_K, mul_zero]
 
-omit [NeZero (Module.finrank ℝ E)] in
-theorem fChartEffectiveStep_supported_in_chartImagePOUTsupport
-    {g : SmoothRiemannianMetric I M} {α : M}
-    {u_h : H1Compl (I := I) (M := M) g} {m : ℕ}
-    {dirs : Fin m → Fin (Module.finrank ℝ E)}
-    {fChartEffectivePrev : EuclN → ℝ}
-    {l : Fin (Module.finrank ℝ E)} :
-    Function.support
-        (fChartEffectiveStep (I := I) (M := M) g α u_h m dirs fChartEffectivePrev l) ⊆
-      chartImagePOUTsupport (I := I) (M := M) α := by
-  unfold fChartEffectiveStep
-  exact Set.support_indicator_subset
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma memLp_two_continuousOn_mul_on_Kα
