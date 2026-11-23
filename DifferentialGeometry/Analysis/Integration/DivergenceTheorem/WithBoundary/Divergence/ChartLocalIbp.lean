@@ -96,23 +96,6 @@ private def vwIntegrandOnE
   fun y => (extChartAt I α).target.indicator
     (fun z => chartCoeffOnE (I := I) α X i z * chartDensityOnE (I := I) g α z) y
 
-private lemma vwIntegrandOnE_apply_of_mem
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (i : Fin (Module.finrank ℝ E)) {y : E}
-    (hy : y ∈ (extChartAt I α).target) :
-    vwIntegrandOnE (I := I) g α X i y =
-      chartCoeffOnE (I := I) α X i y * chartDensityOnE (I := I) g α y :=
-  Set.indicator_of_mem hy _
-
-private lemma vwIntegrandOnE_apply_of_notMem
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (i : Fin (Module.finrank ℝ E)) {y : E}
-    (hy : y ∉ (extChartAt I α).target) :
-    vwIntegrandOnE (I := I) g α X i y = 0 :=
-  Set.indicator_of_notMem hy _
-
 private lemma vwIntegrandOnE_contDiffOn_interior_target
     (g : SmoothRiemannianMetric I M) (α : M)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
@@ -125,7 +108,7 @@ private lemma vwIntegrandOnE_contDiffOn_interior_target
     chartCoeffOnE_mul_chartDensityOnE_contDiffOn (I := I) g α X i
   refine (hsmooth.mono interior_subset).congr ?_
   intro y hy
-  rw [vwIntegrandOnE_apply_of_mem (I := I) g α X i (interior_subset hy)]
+  rw [vwIntegrandOnE, Set.indicator_of_mem (interior_subset hy)]
 
 private def phiOnE (α : M) (φ : M → ℝ) : E → ℝ :=
   fun y => (extChartAt I α).target.indicator
@@ -606,7 +589,7 @@ private lemma localDivergenceWithin_mul_phi_pullback_eq_on_chartImage
           chartCoeffOnE (I := I) α X i z * chartDensityOnE (I := I) g α z) =ᶠ[𝓝 y]
         vwIntegrandOnE (I := I) g α X i := by
       filter_upwards [htarget_nhd] with z hz
-      exact (vwIntegrandOnE_apply_of_mem (I := I) g α X i hz).symm
+      exact (Set.indicator_of_mem hz (fun z : E => chartCoeffOnE (I := I) α X i z * chartDensityOnE (I := I) g α z)).symm
     rw [h_eq.fderiv_eq]
   rw [Finset.sum_congr rfl (fun i _ => h_partial_eq i)]
   field_simp
@@ -731,7 +714,7 @@ private lemma rhs_chart_target
       rw [Finset.mul_sum]
       refine Finset.sum_congr rfl ?_
       intro i _
-      rw [vwIntegrandOnE_apply_of_mem (I := I) g α X i hyT']
+      rw [vwIntegrandOnE, Set.indicator_of_mem hyT']
       have h_fd : fderiv ℝ (phiOnE (I := I) α φ) y =
           fderiv ℝ (scalarOnE (I := I) α φ) y :=
         fderiv_phiOnE_eq_fderiv_scalarOnE (I := I) α φ hy_int
@@ -797,7 +780,7 @@ private lemma rhs_chart_target
     intro y hy
     refine Finset.sum_eq_zero ?_
     intro i _
-    rw [vwIntegrandOnE_apply_of_notMem (I := I) g α X i hy, zero_mul]
+    rw [vwIntegrandOnE, Set.indicator_of_notMem hy, zero_mul]
 
 private lemma summand_int_lhs
     (g : SmoothRiemannianMetric I M) (α : M)
