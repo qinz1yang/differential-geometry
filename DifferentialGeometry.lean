@@ -1751,7 +1751,6 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Compactness.Integra
 public import DifferentialGeometry.Analysis.GeometricMeasure.Compactness.Integral.FlatLimitInteger
 public import DifferentialGeometry.Analysis.GeometricMeasure.Compactness.Rectifiable
 public import DifferentialGeometry.Analysis.GeometricMeasure.Constancy.Theorem
-public import DifferentialGeometry.Analysis.GeometricMeasure.Covering.Besicovitch
 public import DifferentialGeometry.Analysis.GeometricMeasure.Covering.SymmetricVitali
 public import DifferentialGeometry.Analysis.GeometricMeasure.Covering.SymmetricVitaliConsequences
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.AffinePushforward
