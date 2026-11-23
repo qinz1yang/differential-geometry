@@ -60,9 +60,6 @@ theorem scalePt_rad (x : carrierW.Carrier) : scalePt x (rad x) = x := by
     PlaneLift.{0} × Circle) = x.val
   rw [radClamp_of_mem hb.1 hb.2, div_self hx.ne', one_smul]
 
-theorem scalePt_snd (x : carrierW.Carrier) (r : ℝ) :
-    (scalePt x r).val.2 = x.val.2 :=
-  rfl
 
 theorem continuous_scalePt (x : carrierW.Carrier) : Continuous (scalePt x) := by
   apply Continuous.subtype_mk

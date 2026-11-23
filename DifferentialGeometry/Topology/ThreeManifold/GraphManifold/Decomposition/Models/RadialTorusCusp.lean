@@ -85,8 +85,6 @@ def cuspInternalPoint : cuspSet := ⟨internalPoint.val, by
   change bandDefiner (-(1 / 4 : ℝ)) 0 internalPoint.val ≤ 0
   simp only [bandDefiner, hh, sub_self, zero_mul, le_refl]⟩
 
-theorem cuspInternalPoint_map : cuspToCarrier cuspInternalPoint = internalPoint :=
-  Subtype.ext rfl
 
 theorem cusp_boundary_iff {p : cuspSet} :
     (𝓡∂ 3).IsBoundaryPoint p ↔

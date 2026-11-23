@@ -192,8 +192,6 @@ def radialCuspCores : GraphManifold.Decomposition.CuspCores carrier boundary whe
   externalModelFace_eq := fun _ => rfl
   modelFace_cases := fun _ F => (cuspModelFace_cases F).elim Or.inr Or.inl
 
-theorem radialCuspCores_piece : radialCuspCores.piece 0 = cuspPiece := rfl
 
-theorem radialCuspCores_product : radialCuspCores.product 0 = cuspPieceProduct := rfl
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand

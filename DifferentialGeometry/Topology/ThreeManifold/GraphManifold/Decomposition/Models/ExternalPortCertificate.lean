@@ -43,20 +43,12 @@ theorem extportCertificate_circ :
     extportCertificate.1.circ = extportCirc globalFaces :=
   strongCertificateOfAdapted_circleRegion _ _ _
 
-theorem extportCertificate_base : extportCertificate.1.circ.Base = globalFaces.base :=
-  rfl
 
-theorem extportCertificate_defining (l : Fin 2) (c : globalFaces.base) :
-    extportCertificate.1.circ.defining l c = globalFaces.fn (faceIdx globalFaces l) c.val :=
-  rfl
 
 theorem extportCertificate_faceOfDefining (l : Fin 2) :
     (extportFaceLink globalFaces).faceOfDefining l = circleFaceEquiv l :=
   Equiv.apply_symm_apply globalFaces.actualFace (circleFaceEquiv l)
 
-theorem extportCertificate_counts :
-    extportCertificate.1.circ.definingCount = 2 ∧ extportCertificate.1.circ.cornerCount = 0 :=
-  ⟨rfl, rfl⟩
 
 theorem extportCertificate_region :
     extportCertificate.1.circ.region = {x | 3 / 2 ≤ rad x ∧ rad x ≤ 2} :=

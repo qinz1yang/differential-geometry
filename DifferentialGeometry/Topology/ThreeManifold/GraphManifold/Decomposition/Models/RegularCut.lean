@@ -135,7 +135,5 @@ def standardRegularCut :
     exact closedCarrier_boundary_eq_empty _
   external_seam_disjoint i c := i.elim0
 
-theorem standardRegularCut_counts :
-    standardRegularCut.count = 2 ∧ standardRegularCut.seamCount = 1 := ⟨rfl, rfl⟩
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
