@@ -27298,7 +27298,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelZone
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NeckBox
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1Necks
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksBallChart
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksBallChartApplications
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksCharts
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksFlip
