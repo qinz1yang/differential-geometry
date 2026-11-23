@@ -31,11 +31,8 @@ noncomputable section
 
 open Set TopologicalSpace
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
@@ -281,7 +278,6 @@ theorem PersistentCuspExterior.exists_compact_cusp_postMetric_hessian_tolerance
 end DifferentialGeometry.RicciFlow.LongTime
 
 open Filter
-open scoped Topology
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
@@ -356,8 +352,6 @@ theorem PersistentCuspExterior.exists_uniform_cusp_postMetric_hessian_tolerance
 
 end DifferentialGeometry.RicciFlow.LongTime
 
-open Filter
-open scoped Topology
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 

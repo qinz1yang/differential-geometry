@@ -22,7 +22,6 @@ open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Riem
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace

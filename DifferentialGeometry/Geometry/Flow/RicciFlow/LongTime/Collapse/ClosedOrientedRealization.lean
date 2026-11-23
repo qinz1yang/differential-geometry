@@ -22,7 +22,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 theorem exists_oriented_closed_realization (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})

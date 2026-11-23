@@ -16,7 +16,6 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
-local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "T2" => AddCircle (1 : ℝ) × AddCircle (1 : ℝ)
 
