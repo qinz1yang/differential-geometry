@@ -10630,7 +10630,6 @@ public import DifferentialGeometry.Geometry.Fibration.FirstCloudRank
 public import DifferentialGeometry.Geometry.Fibration.FirstComparisonList
 public import DifferentialGeometry.Geometry.Fibration.FirstGraph
 public import DifferentialGeometry.Geometry.Fibration.FirstGraphApplications
-public import DifferentialGeometry.Geometry.Fibration.FirstGraphBlocks
 public import DifferentialGeometry.Geometry.Fibration.FirstGraphCentre
 public import DifferentialGeometry.Geometry.Fibration.FirstGraphData
 public import DifferentialGeometry.Geometry.Fibration.FirstGraphEdgeGroup
