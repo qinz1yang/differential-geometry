@@ -55,15 +55,11 @@ theorem edgeSublevelProfileDeriv_mem_Icc (t : ℝ) : edgeSublevelProfileDeriv t 
   unfold edgeSublevelProfileDeriv
   constructor <;> nlinarith
 
-theorem hasDerivAt_edgeSublevelProfile (q : ℝ) :
-    HasDerivAt edgeSublevelProfile (edgeSublevelProfileDeriv q) q :=
-  (continuous_edgeSublevelProfileDeriv.integral_hasStrictDerivAt 1 q).hasDerivAt
-
 theorem differentiable_edgeSublevelProfile : Differentiable ℝ edgeSublevelProfile :=
-  fun q => (hasDerivAt_edgeSublevelProfile q).differentiableAt
+  fun q => ((continuous_edgeSublevelProfileDeriv.integral_hasStrictDerivAt 1 q).hasDerivAt).differentiableAt
 
 theorem deriv_edgeSublevelProfile : deriv edgeSublevelProfile = edgeSublevelProfileDeriv :=
-  funext fun q => (hasDerivAt_edgeSublevelProfile q).deriv
+  funext fun q => ((continuous_edgeSublevelProfileDeriv.integral_hasStrictDerivAt 1 q).hasDerivAt).deriv
 
 theorem contDiff_edgeSublevelProfile : ContDiff ℝ ∞ edgeSublevelProfile :=
   contDiff_infty_iff_deriv.mpr ⟨differentiable_edgeSublevelProfile,
