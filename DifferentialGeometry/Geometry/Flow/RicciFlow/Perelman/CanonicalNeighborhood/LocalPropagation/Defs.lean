@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsin
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.Interfaces
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.ScalarDifferential
 public import DifferentialGeometry.Geometry.Neck.ModelWitness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness.Basic
 
 @[expose] public section
 
