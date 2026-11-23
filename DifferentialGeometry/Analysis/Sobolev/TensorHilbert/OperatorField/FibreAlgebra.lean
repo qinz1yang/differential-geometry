@@ -23,14 +23,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 abbrev FibreOpL2Algebra (g₀ : SmoothRiemannianMetric I M) : Type _ :=
   Integral.L2.TensorL2 0 2 g₀ →L[ℝ] Integral.L2.TensorL2 0 2 g₀
 
-instance instNormedRingFibreOpL2Algebra (g₀ : SmoothRiemannianMetric I M) :
-    NormedRing (FibreOpL2Algebra (I := I) (M := M) g₀) :=
-  inferInstanceAs (NormedRing (Integral.L2.TensorL2 0 2 g₀ →L[ℝ] Integral.L2.TensorL2 0 2 g₀))
-
-instance instNormedAlgebraFibreOpL2Algebra (g₀ : SmoothRiemannianMetric I M) :
-    NormedAlgebra ℝ (FibreOpL2Algebra (I := I) (M := M) g₀) :=
-  inferInstanceAs (NormedAlgebra ℝ (Integral.L2.TensorL2 0 2 g₀ →L[ℝ] Integral.L2.TensorL2 0 2 g₀))
-
 section Neumann
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
