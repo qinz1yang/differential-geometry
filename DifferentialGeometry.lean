@@ -1989,17 +1989,11 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Varifold.TangentSpa
 public import DifferentialGeometry.Analysis.HamiltonJacobi.Differentiability
 public import DifferentialGeometry.Analysis.HamiltonJacobi.QuadraticHamiltonian
 public import DifferentialGeometry.Analysis.HamiltonJacobi.Stability
-public import DifferentialGeometry.Analysis.Heat.Kernel.Approximation
 public import DifferentialGeometry.Analysis.Heat.Kernel.Basic
 public import DifferentialGeometry.Analysis.Heat.Kernel.Conformal
-public import DifferentialGeometry.Analysis.Heat.Kernel.DuhamelBound
 public import DifferentialGeometry.Analysis.Heat.Kernel.GaussianApproximation
-public import DifferentialGeometry.Analysis.Heat.Kernel.PointwiseForcing
-public import DifferentialGeometry.Analysis.Heat.Kernel.Positivity
-public import DifferentialGeometry.Analysis.Heat.Kernel.Regularity
 public import DifferentialGeometry.Analysis.Heat.Kernel.Representation
 public import DifferentialGeometry.Analysis.Heat.Kernel.Semigroup
-public import DifferentialGeometry.Analysis.Heat.Kernel.Smoothness
 public import DifferentialGeometry.Analysis.Heat.LinearOperatorConvergence
 public import DifferentialGeometry.Analysis.Heat.MaximumPrinciple
 public import DifferentialGeometry.Analysis.Heat.MultiNormHeat
