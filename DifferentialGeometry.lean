@@ -225,7 +225,6 @@ public import DifferentialGeometry.Analysis.Calculus.DefiningFunction
 public import DifferentialGeometry.Analysis.Calculus.Deriv.IsolatedZero
 public import DifferentialGeometry.Analysis.Calculus.Deriv.LocalSign
 public import DifferentialGeometry.Analysis.Calculus.Deriv.Mobius
-public import DifferentialGeometry.Analysis.Calculus.Deriv.SecantDerivative
 public import DifferentialGeometry.Analysis.Calculus.DerivRight
 public import DifferentialGeometry.Analysis.Calculus.Derivative
 public import DifferentialGeometry.Analysis.Calculus.Derivative.AffineComposition
