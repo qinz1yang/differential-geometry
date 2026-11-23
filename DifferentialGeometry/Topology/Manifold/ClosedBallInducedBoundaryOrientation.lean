@@ -24,10 +24,6 @@ local instance ClosedBallInducedBoundaryOrientation.instChartedSpaceE2BoundaryMa
 private local instance {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 3) M]
     [IsManifold (𝓡∂ 3) ∞ M] : IsManifold (𝓡 2) ∞ (BoundaryManifold (𝓡∂ 3) M) :=
   BoundaryManifold.isManifold (I := 𝓡∂ 3)
-def ClosedBallInducedBoundaryOrientation.b2 : Basis (Fin 2) ℝ ClosedBallInducedBoundaryOrientation.E2 := (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis
-def ClosedBallInducedBoundaryOrientation.i2 : Fin 2 ≃ Fin (Module.finrank ℝ ClosedBallInducedBoundaryOrientation.E2) := finCongr (by simp)
-
-def i3 : Fin 3 ≃ Fin (Module.finrank ℝ ClosedBallInducedBoundaryOrientation.E3) := finCongr (by simp)
 def ballInclusionDerivative {L : ℝ} (hL : 0 < L) :
     letI := closedBallChartedSpace hL
     ClosedBallInducedBoundaryOrientation.Ball L → ClosedBallInducedBoundaryOrientation.E3 ≃L[ℝ] ClosedBallInducedBoundaryOrientation.E3 := by
@@ -44,13 +40,13 @@ def closedBallTangentOrientationThree {L : ℝ} (hL : 0 < L) (o : Orientation �
 theorem closedBallTangentOrientationThree_eq {L : ℝ} (hL : 0 < L) (o : Orientation ℝ ClosedBallInducedBoundaryOrientation.E3 (Fin 3)) :
     letI := closedBallChartedSpace hL
     letI := closedBall_isManifold hL
-    ∀ x : ClosedBallInducedBoundaryOrientation.Ball L, Orientation.reindex ℝ ClosedBallInducedBoundaryOrientation.E3 i3 (closedBallTangentOrientationThree hL o x) =
-      (closedBallSmoothOrientation hL (Orientation.reindex ℝ ClosedBallInducedBoundaryOrientation.E3 i3 o)).val x := by
+    ∀ x : ClosedBallInducedBoundaryOrientation.Ball L, Orientation.reindex ℝ ClosedBallInducedBoundaryOrientation.E3 (finCongr (by simp)) (closedBallTangentOrientationThree hL o x) =
+      (closedBallSmoothOrientation hL (Orientation.reindex ℝ ClosedBallInducedBoundaryOrientation.E3 (finCongr (by simp)) o)).val x := by
   let := closedBallChartedSpace hL
   let := closedBall_isManifold hL
   intro x
-  change Orientation.reindex ℝ ClosedBallInducedBoundaryOrientation.E3 i3 (Orientation.map (Fin 3) (ballInclusionDerivative hL x).symm.toLinearEquiv o) =
-    tangentOrientationEquiv (ballInclusionDerivative hL x).symm.toLinearEquiv (Orientation.reindex ℝ ClosedBallInducedBoundaryOrientation.E3 i3 o)
+  change Orientation.reindex ℝ ClosedBallInducedBoundaryOrientation.E3 (finCongr (by simp)) (Orientation.map (Fin 3) (ballInclusionDerivative hL x).symm.toLinearEquiv o) =
+    tangentOrientationEquiv (ballInclusionDerivative hL x).symm.toLinearEquiv (Orientation.reindex ℝ ClosedBallInducedBoundaryOrientation.E3 (finCongr (by simp)) o)
   rw [tangentOrientationEquiv_self]
   induction o using Module.Ray.ind
   rfl
@@ -114,8 +110,8 @@ theorem closedBallBoundarySmoothOrientation_induced {L : ℝ} (hL : 0 < L) (o : 
     letI := closedBallChartedSpace hL
     letI := closedBall_isManifold hL
     ∀ b : BoundaryManifold (𝓡∂ 3) (ClosedBallInducedBoundaryOrientation.Ball L),
-      (closedBallBoundarySmoothOrientation hL o).val b = Orientation.reindex ℝ ClosedBallInducedBoundaryOrientation.E2 ClosedBallInducedBoundaryOrientation.i2
-        (normalFirstOrientation (closedBallBoundaryIntrinsicFrame hL b) ClosedBallInducedBoundaryOrientation.b2 (closedBallTangentOrientationThree hL o b.val)) := by
+      (closedBallBoundarySmoothOrientation hL o).val b = Orientation.reindex ℝ ClosedBallInducedBoundaryOrientation.E2 (finCongr (by simp))
+        (normalFirstOrientation (closedBallBoundaryIntrinsicFrame hL b) ((EuclideanSpace.basisFun (Fin 2) ℝ).toBasis) (closedBallTangentOrientationThree hL o b.val)) := by
   let := closedBallChartedSpace hL
   let := closedBall_isManifold hL
   intro b
@@ -123,6 +119,6 @@ theorem closedBallBoundarySmoothOrientation_induced {L : ℝ} (hL : 0 < L) (o : 
   have h := normalFirstOrientation_map
     (hypersurfaceNormalFrameEquiv (closedBallBoundaryAmbient hL) (closedBallBoundaryRadialNormal hL)
       (closedBallBoundaryNormalFrame_bijective hL) b).toLinearEquiv
-    (ballInclusionDerivative hL b.val).symm.toLinearEquiv ClosedBallInducedBoundaryOrientation.b2 o
-  exact congrArg (Orientation.reindex ℝ ClosedBallInducedBoundaryOrientation.E2 ClosedBallInducedBoundaryOrientation.i2) h.symm
+    (ballInclusionDerivative hL b.val).symm.toLinearEquiv ((EuclideanSpace.basisFun (Fin 2) ℝ).toBasis) o
+  exact congrArg (Orientation.reindex ℝ ClosedBallInducedBoundaryOrientation.E2 (finCongr (by simp))) h.symm
 end DifferentialGeometry.Topology.Manifold
