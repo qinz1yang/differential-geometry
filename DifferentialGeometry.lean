@@ -12083,7 +12083,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.Edg
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.EdgeModelFibreDisk
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.EdgeRowCoreSectionApplications
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.EdgeRowCoreSectionThreshold
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.EdgeRowModelSurface
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.EdgeRowSequence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.EdgeRowSequenceApplications
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.EdgeRowSequenceHpreserving

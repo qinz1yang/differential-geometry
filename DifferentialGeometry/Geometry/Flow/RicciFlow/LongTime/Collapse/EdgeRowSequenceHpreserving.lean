@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.EdgeRowSequence
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowSlabHpreserving
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Analysis.Order.ENatWithTop
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.EdgeRowModelSurface
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.EdgeRowSequence
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowSequenceHpreserving
 
 @[expose] public section
