@@ -3,7 +3,8 @@ module
 public import Mathlib.Analysis.Calculus.Deriv.Pi
 public import Mathlib.Dynamics.Flow
 public import Mathlib.Geometry.Manifold.Instances.Icc
-public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.Def
+public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.Defs
+public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleLevels
 
 @[expose] public section
 

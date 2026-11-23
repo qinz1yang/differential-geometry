@@ -8,7 +8,8 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 public import Mathlib.Geometry.Manifold.Instances.Icc
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.Topology.TietzeExtension
-public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.Def
+public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.Defs
+public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleLevels
 public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.FrameExtension
 
 @[expose] public section

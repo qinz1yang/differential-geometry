@@ -24187,6 +24187,7 @@ public import DifferentialGeometry.Topology.Morse.Handle.Middle.Configuration.Mi
 public import DifferentialGeometry.Topology.Morse.Handle.Middle.Configuration.MiddleSard
 public import DifferentialGeometry.Topology.Morse.Handle.Middle.Configuration.MiddleTransport
 public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleLevels
+public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleLevels.Defs
 public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleSlide
 public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.AngleEstimates
 public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.Chart
@@ -24196,7 +24197,7 @@ public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleW
 public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.CoordSubmersion
 public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.CornerChart
 public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.CornerFrames
-public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.Def
+public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.Defs
 public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.DiameterStrip
 public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.Embedding
 public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.FlowStrip

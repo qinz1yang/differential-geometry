@@ -1,14 +1,7 @@
 module
 
-public import Mathlib.Algebra.Order.Star.Real
-public import Mathlib.Analysis.Calculus.Deriv.Pi
-public import Mathlib.Analysis.Convex.GaugeRescale
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 public import Mathlib.Geometry.Manifold.Instances.Icc
-public import Mathlib.LinearAlgebra.Matrix.PosDef
-public import Mathlib.Topology.TietzeExtension
-public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleLevels
+public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleLevels.Defs
 
 @[expose] public section
 
