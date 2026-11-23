@@ -67,7 +67,6 @@ namespace DifferentialGeometry.Geometry.SphericalProduct
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "CI" => SpatialNeckCylinderModel
-local notation "MM2" => DifferentialGeometry.Topology.Morse.MorseModel 2
 local notation "MM3" => DifferentialGeometry.Topology.Morse.MorseModel 3
 
 universe u
