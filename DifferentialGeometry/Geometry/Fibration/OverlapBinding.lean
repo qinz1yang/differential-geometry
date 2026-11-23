@@ -51,6 +51,19 @@ variable {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
 
+private theorem exists_scaled_segment_data
+    {x y i : X} (hρi : 0 < ρ i) (hpos : 0 < dist x y) (h400 : 400 * ρ i ≤ dist x y) :
+    ∃ (w₀ : TangentSpace 𝓘(ℝ, E3) x) (z : X), g.inner x w₀ w₀ = 1 ∧
+      ScaledGeodesicReaches g hmetric x w₀ y ∧
+      dist x z = 400 * ρ i ∧ dist z y = dist x y - 400 * ρ i ∧
+      ScaledGeodesicReaches g hmetric x w₀ z := by
+  have hxy : x ≠ y := dist_pos.mp hpos
+  obtain ⟨w₀, hw₀, hseg⟩ := exists_scaled_minimizing_seg g hmetric hxy
+  obtain ⟨z, hxz, hzy, hgz⟩ := hseg (400 * ρ i) (mul_nonneg (by norm_num : (0 : ℝ) ≤ 400) hρi.le) h400
+  obtain ⟨y', -, hy'y, hgy⟩ := hseg (dist x y) dist_nonneg le_rfl
+  have hyy : y' = y := dist_le_zero.mp (by linarith only [hy'y])
+  exact ⟨w₀, z, hw₀, hyy ▸ hgy, hxz, hzy, hgz⟩
+
 theorem circle_tests
     (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i j : X} (hi : i ∈ P.circle.centres) (hs : ρ j / ρ i ∈ Ioo (99 / 100 : ℝ) (101 / 100))
@@ -127,14 +140,9 @@ theorem edge_tests
     linarith only [this]
   have ht : 400 * ρ i < (200 * Δ - 3 * b) * ρ j := by
     linarith only [hΔj, hbj, hrj2, hri]
-  have hDpos : 0 < dist x y := lt_of_lt_of_le (by positivity) (ht.le.trans hD1)
-  have hxy : x ≠ y := dist_pos.mp hDpos
-  have h400 : 400 * ρ i ≤ dist x y := ht.le.trans hD1
-  obtain ⟨w₀, hw₀, hseg⟩ := exists_scaled_minimizing_seg g hmetric hxy
-  obtain ⟨z, hxz, hzy, hgz⟩ := hseg (400 * ρ i) (by positivity) h400
-  obtain ⟨y', -, hy'y, hgy⟩ := hseg (dist x y) dist_nonneg le_rfl
-  have hyy : y' = y := dist_le_zero.mp (by linarith only [hy'y])
-  have hgy : ScaledGeodesicReaches g hmetric x w₀ y := hyy ▸ hgy
+  obtain ⟨w₀, z, hw₀, hgy, hxz, hzy, hgz⟩ :=
+    exists_scaled_segment_data (x := x) (y := y) (i := i) (hρ i)
+      (lt_of_lt_of_le (by positivity) (ht.le.trans hD1)) (ht.le.trans hD1)
   have hx100 : x ∈ ball j (100 * Δ * ρ j) := by
     rw [mem_ball]
     linarith only [hxjd, hΔj, hrj]
@@ -204,14 +212,9 @@ theorem slim_tests
     linarith only [this]
   have ht : 400 * ρ i < (10 * (10 ^ 6 * Δ) - 3 * β 1) * ρ j := by
     linarith only [hLj, hbj, hrj2, hri]
-  have hDpos : 0 < dist x y := lt_of_lt_of_le (by positivity) (ht.le.trans hD1)
-  have hxy : x ≠ y := dist_pos.mp hDpos
-  have h400 : 400 * ρ i ≤ dist x y := ht.le.trans hD1
-  obtain ⟨w₀, hw₀, hseg⟩ := exists_scaled_minimizing_seg g hmetric hxy
-  obtain ⟨z, hxz, hzy, hgz⟩ := hseg (400 * ρ i) (by positivity) h400
-  obtain ⟨y', -, hy'y, hgy⟩ := hseg (dist x y) dist_nonneg le_rfl
-  have hyy : y' = y := dist_le_zero.mp (by linarith only [hy'y])
-  have hgy : ScaledGeodesicReaches g hmetric x w₀ y := hyy ▸ hgy
+  obtain ⟨w₀, z, hw₀, hgy, hxz, hzy, hgz⟩ :=
+    exists_scaled_segment_data (x := x) (y := y) (i := i) (hρ i)
+      (lt_of_lt_of_le (by positivity) (ht.le.trans hD1)) (ht.le.trans hD1)
   have hxL : x ∈ ball j (10 ^ 6 * Δ * ρ j) := by
     rw [mem_ball]
     linarith only [hxjd, hLj, hrj]
