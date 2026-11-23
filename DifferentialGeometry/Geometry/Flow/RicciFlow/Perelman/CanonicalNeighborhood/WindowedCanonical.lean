@@ -1,11 +1,70 @@
 module
 
+public import Mathlib.Topology.Connected.LocallyConnected
+public import Mathlib.Data.Finset.Lattice.Fold
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapRegionStructure
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedCanonicalBoundsLimit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedCanonicalDomain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedCanonicalDomainLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedNeckLimit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedStrongNeckTransport
+public import DifferentialGeometry.Topology.Connected.OpenPartialHomeomorph
 
 @[expose] public section
+
+section WindowedComponentImage
+
+set_option autoImplicit false
+noncomputable section
+open Set
+open scoped Manifold ContDiff Topology
+
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+
+open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
+universe u
+
+attribute [local instance] PointedFlowData.topology PointedFlowData.charted
+  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
+
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {D : RealTimeInterval} {S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D}
+
+omit [SigmaCompactSpace M] in
+theorem WindowedModelWitness.image_canonical_domain_eq_connectedComponent_of_isOpen
+    {delta kappa eps C1 C2 : ℝ} {x : M} {t : ℝ}
+    (W : WindowedModelWitness delta kappa S x t)
+    (K : CanonicalWitness W.model.S eps C1 C2 W.model.basepoint 0)
+    (hbuffer : 2 * C1 ≤ modelRadius delta)
+    (hopenU : IsOpen K.domain.carrier) :
+    W.embedding '' K.domain.carrier = connectedComponent x := by
+  have hh := W.embedding.toOpenPartialHomeomorph.image_eq_connectedComponent_of_isCompact
+    K.domain.compact K.domain.connected.isPreconnected hopenU
+    (W.canonical_domain_subset_source K hbuffer) (interior_subset K.center_inside)
+  change W.embedding '' K.domain.carrier = connectedComponent (W.embedding W.model.basepoint) at hh
+  rwa [W.base_map] at hh
+
+omit [SigmaCompactSpace M] in
+theorem WindowedModelWitness.image_canonical_domain_eq_connectedComponent
+    {delta kappa eps C1 C2 : ℝ} {x : M} {t : ℝ}
+    (W : WindowedModelWitness delta kappa S x t)
+    (K : CanonicalWitness W.model.S eps C1 C2 W.model.basepoint 0)
+    (hbuffer : 2 * C1 ≤ modelRadius delta)
+    (hwhole : K.domain.carrier = connectedComponent W.model.basepoint) :
+    W.embedding '' K.domain.carrier = connectedComponent x := by
+  let : LocallyConnectedSpace W.model.M :=
+    ChartedSpace.locallyConnectedSpace ThreeSpace W.model.M
+  exact W.image_canonical_domain_eq_connectedComponent_of_isOpen K hbuffer
+    (hwhole ▸ isOpen_connectedComponent)
+
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+end
+end WindowedComponentImage
+
+section WindowedNeckCanonicalLimit
 
 section
 set_option autoImplicit false
@@ -338,3 +397,55 @@ end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 end
 
 end
+end WindowedNeckCanonicalLimit
+
+section WindowedNeckChainTransport
+
+set_option autoImplicit false
+noncomputable section
+open Set
+open scoped Manifold ContDiff Topology
+
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+
+open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
+universe u
+
+attribute [local instance] PointedFlowData.topology PointedFlowData.charted
+  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
+
+theorem OrderedNeckChain.exists_windowed_transport_tolerance
+    {P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval}
+    [PreconnectedSpace P.M] {alpha : ℝ} {V : Set P.M}
+    (chain : OrderedNeckChain P.S (Geometry.Neck.neckModelTolerance alpha) 0 V)
+    (ha : 0 < alpha) (hsmall : alpha < 1 / 32) :
+    ∃ delta₀ : ℝ, 0 < delta₀ ∧
+      ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+        [IsManifold Topology.Manifold.ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+        (D : RealTimeInterval) (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) D)
+        (delta kappa : ℝ) (x : M) (t : ℝ)
+        (W : WindowedModelWitness delta kappa S x t), delta ≤ delta₀ →
+        IsSolutionOn S → Ioo (t - (delta * S.scalar t x)⁻¹) t ⊆ D.regular →
+        ∀ hmodel : W.model = P,
+          ∃ necks : ∀ i, StrongNeck S (2 * alpha)
+              (W.embedding (hmodel.symm ▸ chain.centers i)) t,
+            ∀ i, (necks i).map = (hmodel.symm ▸ (chain.necks i).map).trans W.embedding := by
+  classical
+  choose d hdpos hd using fun i => (chain.necks i).exists_windowed_transport_tolerance ha hsmall
+  have hn : (Finset.univ : Finset (Fin chain.count)).Nonempty :=
+    ⟨⟨0, chain.count_pos⟩, Finset.mem_univ _⟩
+  let delta₀ := Finset.univ.inf' hn d
+  have hpos : 0 < delta₀ := (Finset.lt_inf'_iff _).mpr fun i _ => hdpos i
+  refine ⟨delta₀, hpos, ?_⟩
+  intro M _ _ _ _ _ D S delta kappa x t W hdelta hS hreg hmodel
+  have hdi (i : Fin chain.count) : delta ≤ d i :=
+    hdelta.trans (Finset.inf'_le _ (Finset.mem_univ i))
+  choose necks hmap using fun i => hd i M D S delta kappa x t W (hdi i) hS hreg hmodel
+  exact ⟨necks, hmap⟩
+
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+end
+end WindowedNeckChainTransport
