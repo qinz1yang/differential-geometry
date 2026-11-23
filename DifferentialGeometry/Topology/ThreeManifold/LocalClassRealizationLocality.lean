@@ -62,7 +62,12 @@ omit [ChartedSpace DifferentialGeometry.RicciFlow.Surgery.Topology.ThreeSpace M]
 theorem integralHomologyMap_self_eq_of_homotopic_id {X : Type u} [TopologicalSpace X]
     (f : C(X, X)) (hf : f.Homotopic (ContinuousMap.id X)) (z : Topology.IntegralHomology X 3) :
     Topology.integralHomologyMap 3 f z = z := by
-  have h := DifferentialGeometry.RicciFlow.Surgery.Topology.integralHomologyMap_eq_of_homotopic (X := X) (Y := X) hf
+  have h : Topology.integralHomologyMap 3 f =
+      Topology.integralHomologyMap 3 (ContinuousMap.id X) :=
+    TopCat.Homotopy.congr_homologyMap_singularChainComplexFunctor
+      (C := ModuleCat.{u} ℤ) (f := TopCat.ofHom f)
+      (g := TopCat.ofHom (ContinuousMap.id X))
+      (Classical.choice hf) Topology.SingularPair.integerCoefficients 3
   rw [h]
   simp only [Topology.integralHomologyMap, TopCat.ofHom_id]
   rw [CategoryTheory.Functor.map_id (Topology.integralHomologyFunctor 3) (TopCat.of X)]

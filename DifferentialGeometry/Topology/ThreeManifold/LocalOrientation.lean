@@ -51,13 +51,6 @@ abbrev LocalIntegralHomology (x : X) (n : ℕ) :=
 
 variable {X} {Y : Type u} [TopologicalSpace Y]
 
-theorem integralHomologyMap_eq_of_homotopic {f g : C(X, Y)}
-    (H : ContinuousMap.Homotopic f g) :
-    Topology.integralHomologyMap 3 f = Topology.integralHomologyMap 3 g := by
-  exact TopCat.Homotopy.congr_homologyMap_singularChainComplexFunctor
-    (C := ModuleCat.{u} ℤ) (f := TopCat.ofHom f) (g := TopCat.ofHom g)
-    (Classical.choice H) Topology.SingularPair.integerCoefficients 3
-
 def pairSubspaceMap (f : C(X, Y)) (A : Set X) (B : Set Y)
     (hf : Set.MapsTo f A B) : TopCat.of A ⟶ TopCat.of B :=
   TopCat.ofHom ⟨fun x => ⟨f x, hf x.property⟩,
