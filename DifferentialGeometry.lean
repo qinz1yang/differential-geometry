@@ -16436,7 +16436,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RfsT
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ScalarDerivativeContact
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ScaledPointedLimitLine
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SelectedHistoricalNeck
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SeparatingSphereAxialArms
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ShrinkingCylinderIsometries
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SingularEventExtinction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabBackwardCurvatureControl
