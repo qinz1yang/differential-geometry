@@ -8484,7 +8484,6 @@ public import DifferentialGeometry.Geometry.Comparison.Toponogov.RadialNets
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.RankTwoProductAnchors
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.RayComparisonAngle
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.RealizedConnectors
-public import DifferentialGeometry.Geometry.Comparison.Toponogov.RemoteTriangle
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.RemoteTriangleDistortion
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.RescaledPointedSequence
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.RiemannianComparisonAngle
