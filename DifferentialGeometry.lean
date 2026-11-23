@@ -3963,7 +3963,6 @@ public import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.ExponentialResc
 public import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.PotentialCongruence
 public import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.SmoothMetricWeakEquation
 public import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.TimeDependent
-public import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.WeakChartEquation
 public import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.WeakPotential
 public import DifferentialGeometry.Analysis.Parabolic.Scaling.ParabolicNormalization
 public import DifferentialGeometry.Analysis.Parabolic.Scaling.ScaledSpeed
