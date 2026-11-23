@@ -11563,7 +11563,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLat
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateTimeCoreFromKernelAndGapResolvents
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateTimeCoreFromLateLinkedRecords
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateTimeCoreFromSelectorSlots
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateTimeCoreKernel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateTimeCoreNormalizedPrefix
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalNbhdLarge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalNeckTopScalar
