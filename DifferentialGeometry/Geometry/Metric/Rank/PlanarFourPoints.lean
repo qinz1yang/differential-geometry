@@ -46,12 +46,6 @@ theorem ratio_five_le {e : ℝ} (he : e ≤ 19 / 25) :
   rw [div_le_div_iff₀ (by linarith) (by norm_num)]
   linarith
 
-theorem dist_pair (x y c d : ℝ) :
-    dist (!₂[x, y] : EuclideanSpace ℝ (Fin 2)) !₂[c, d] =
-      Real.sqrt ((x - c) ^ 2 + (y - d) ^ 2) := by
-  rw [EuclideanSpace.dist_eq]
-  simp [Fin.sum_univ_two, Real.dist_eq, sq_abs]
-
 theorem plane_no_fourth_point (D : EuclideanSpace ℝ (Fin 2))
     (hA : 106 / 25 ≤ dist D !₂[0, 0] ∧ dist D !₂[0, 0] ≤ 144 / 25)
     (hB : 106 / 25 ≤ dist D !₂[5, 0] ∧ dist D !₂[5, 0] ≤ 144 / 25)
@@ -59,15 +53,27 @@ theorem plane_no_fourth_point (D : EuclideanSpace ℝ (Fin 2))
       dist D !₂[5 / 2, 5 * Real.sqrt 3 / 2] ≤ 144 / 25) : False := by
   have h3 : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
   have dAB : dist (!₂[0, 0] : EuclideanSpace ℝ (Fin 2)) !₂[5, 0] = 5 := by
-    rw [dist_pair, show ((0 : ℝ) - 5) ^ 2 + (0 - 0) ^ 2 = 5 ^ 2 by norm_num]
+    rw [show dist (!₂[0, 0] : EuclideanSpace ℝ (Fin 2)) !₂[5, 0] =
+        Real.sqrt (((0 : ℝ) - 5) ^ 2 + (0 - 0) ^ 2) from by
+      rw [EuclideanSpace.dist_eq]
+      simp [Fin.sum_univ_two, Real.dist_eq, sq_abs],
+      show ((0 : ℝ) - 5) ^ 2 + (0 - 0) ^ 2 = 5 ^ 2 by norm_num]
     exact Real.sqrt_sq (by norm_num)
   have dAC : dist (!₂[0, 0] : EuclideanSpace ℝ (Fin 2)) !₂[5 / 2, 5 * Real.sqrt 3 / 2] = 5 := by
-    rw [dist_pair, show ((0 : ℝ) - 5 / 2) ^ 2 + (0 - 5 * Real.sqrt 3 / 2) ^ 2 = 5 ^ 2 by
-      nlinarith]
+    rw [show dist (!₂[0, 0] : EuclideanSpace ℝ (Fin 2)) !₂[5 / 2, 5 * Real.sqrt 3 / 2] =
+        Real.sqrt (((0 : ℝ) - 5 / 2) ^ 2 + (0 - 5 * Real.sqrt 3 / 2) ^ 2) from by
+      rw [EuclideanSpace.dist_eq]
+      simp [Fin.sum_univ_two, Real.dist_eq, sq_abs],
+      show ((0 : ℝ) - 5 / 2) ^ 2 + (0 - 5 * Real.sqrt 3 / 2) ^ 2 = 5 ^ 2 by
+        nlinarith]
     exact Real.sqrt_sq (by norm_num)
   have dBC : dist (!₂[5, 0] : EuclideanSpace ℝ (Fin 2)) !₂[5 / 2, 5 * Real.sqrt 3 / 2] = 5 := by
-    rw [dist_pair, show ((5 : ℝ) - 5 / 2) ^ 2 + (0 - 5 * Real.sqrt 3 / 2) ^ 2 = 5 ^ 2 by
-      nlinarith]
+    rw [show dist (!₂[5, 0] : EuclideanSpace ℝ (Fin 2)) !₂[5 / 2, 5 * Real.sqrt 3 / 2] =
+        Real.sqrt (((5 : ℝ) - 5 / 2) ^ 2 + (0 - 5 * Real.sqrt 3 / 2) ^ 2) from by
+      rw [EuclideanSpace.dist_eq]
+      simp [Fin.sum_univ_two, Real.dist_eq, sq_abs],
+      show ((5 : ℝ) - 5 / 2) ^ 2 + (0 - 5 * Real.sqrt 3 / 2) ^ 2 = 5 ^ 2 by
+        nlinarith]
     exact Real.sqrt_sq (by norm_num)
   have mk : ∀ x y : EuclideanSpace ℝ (Fin 2), 106 / 25 ≤ dist x y ∧ dist x y ≤ 144 / 25 →
       5 - 19 / 25 ≤ dist x y ∧ dist x y ≤ 5 + 19 / 25 := fun x y h => by
