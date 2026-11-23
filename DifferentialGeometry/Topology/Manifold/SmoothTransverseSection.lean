@@ -152,10 +152,6 @@ noncomputable def positiveNormalFunctional (x : B) : TangentSpace J (f x) →L[�
 def positiveNormalHalfSpace (x : B) : Set (TangentSpace J (f x)) :=
   C.positiveNormalFunctional x ⁻¹' Ioi 0
 
-theorem convex_positiveNormalHalfSpace (x : B) :
-    Convex ℝ (C.positiveNormalHalfSpace x) :=
-  (convex_Ioi 0).linear_preimage (C.positiveNormalFunctional x).toLinearMap
-
 set_option backward.isDefEq.respectTransparency false in
 private theorem contMDiff_normalInput [IsManifold I 1 B] :
     ContMDiff I (I.prod (modelWithCornersSelf ℝ ℝ)).tangent (m : ℕ∞ω)
@@ -363,7 +359,8 @@ theorem exists_contMDiffSection_mem_positiveNormalHalfSpace
     fun x ↦ inferInstanceAs (AddCommGroup (TangentSpace J (f x)))
   apply exists_contMDiffSection_forall_mem_convex_of_local I
     (C.continuousMap *ᵖ (TangentSpace J : A → Type _))
-    C.positiveNormalHalfSpace C.convex_positiveNormalHalfSpace
+    C.positiveNormalHalfSpace
+      (fun x => (convex_Ioi 0).linear_preimage (C.positiveNormalFunctional x).toLinearMap)
   intro x₀
   exact ⟨R.baseSet x₀, (R.isOpen_baseSet x₀).mem_nhds (R.mem_baseSet_self x₀),
     C.localNormal x₀, C.contMDiffOn_localNormal hmn x₀,
