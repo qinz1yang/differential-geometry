@@ -8075,7 +8075,6 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteJacobiCh
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelChart
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelDefs
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelSlice
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelSliceApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelTransport
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelTransportApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.HittingTime
