@@ -23,7 +23,8 @@ def map (f : Y → Z) : EuclideanCone Y → EuclideanCone Z :=
 @[simp] theorem map_mk (f : Y → Z) (r : ℝ≥0) (u : Y) :
     map f (mk r u) = mk r (f u) := by
   by_cases hr : 0 < (r : ℝ)
-  · rw [mk_pos hr, mk_pos hr]
+  · rw [show mk r u = some (⟨r, hr⟩, u) from dite_eq_left hr,
+      show mk r (f u) = some (⟨r, hr⟩, f u) from dite_eq_left hr]
     rfl
   · have hz : r = 0 := NNReal.coe_eq_zero.mp (le_antisymm (le_of_not_gt hr) r.property)
     subst r

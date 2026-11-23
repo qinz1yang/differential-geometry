@@ -53,7 +53,8 @@ instance completeSpace {Y : Type*} [MetricSpace Y] [CompleteSpace Y] :
       | some x =>
         dsimp only [rs, d]
         rw [he]
-        exact mk_pos (r := (⟨x.1, x.1.property.le⟩ : ℝ≥0)) x.1.property x.2
+        exact show mk (⟨x.1, x.1.property.le⟩ : ℝ≥0) x.2 = some (x.1, x.2) from
+          dite_eq_left x.1.property
     have hdcone (m n : ℕ) :
         coneDistance (radius (u m), d m) (radius (u n), d n) = dist (u m) (u n) := by
       have h := (dist_mk (rs m) (rs n) (d m) (d n)).symm

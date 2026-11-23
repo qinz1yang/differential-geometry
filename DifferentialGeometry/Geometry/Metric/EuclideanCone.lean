@@ -39,12 +39,9 @@ theorem radius_nonneg (x : EuclideanCone Y) : 0 ≤ radius x := by
 
 @[simp] theorem mk_zero (u : Y) : mk 0 u = tip := by simp [mk]
 
-theorem mk_pos {r : ℝ≥0} (hr : 0 < (r : ℝ)) (u : Y) :
-    mk r u = some (⟨r, hr⟩, u) := dite_eq_left hr
-
 @[simp] theorem radius_mk (r : ℝ≥0) (u : Y) : radius (mk r u) = r := by
   by_cases hr : 0 < (r : ℝ)
-  · rw [mk_pos hr, radius_some]
+  · rw [show mk r u = some (⟨r, hr⟩, u) from dite_eq_left hr, radius_some]
   · have hz : r = 0 := NNReal.coe_eq_zero.mp (le_antisymm (le_of_not_gt hr) r.property)
     subst r
     simp
@@ -152,7 +149,8 @@ variable [MetricSpace Y]
     dist (mk r u) (mk s v) = coneDistance ((r : ℝ), u) ((s : ℝ), v) := by
   by_cases hr : 0 < (r : ℝ)
   · by_cases hs : 0 < (s : ℝ)
-    · rw [mk_pos hr, mk_pos hs, dist_some_some]
+    · rw [show mk r u = some (⟨r, hr⟩, u) from dite_eq_left hr,
+        show mk s v = some (⟨s, hs⟩, v) from dite_eq_left hs, dist_some_some]
     · have hz : s = 0 := NNReal.coe_eq_zero.mp (le_antisymm (le_of_not_gt hs) s.property)
       subst s
       rw [mk_zero, dist_tip, radius_mk, NNReal.coe_zero, scalar_zero_right, abs_of_pos hr]
@@ -194,7 +192,8 @@ theorem eq_tip_or_eq_mk (x : EuclideanCone Y) :
   | none => exact Or.inl rfl
   | some x =>
     refine Or.inr ⟨⟨x.1, x.1.property.le⟩, x.2, x.1.property, ?_⟩
-    exact (mk_pos (r := ⟨x.1, x.1.property.le⟩) x.1.property x.2).symm
+    exact (show mk (⟨x.1, x.1.property.le⟩ : ℝ≥0) x.2 = some (x.1, x.2) from
+      dite_eq_left x.1.property).symm
 
 theorem lipschitzWith_radius : LipschitzWith 1 (radius : EuclideanCone Y → ℝ) := by
   apply LipschitzWith.of_dist_le_mul
@@ -211,7 +210,7 @@ omit [MetricSpace Y] in
 omit [MetricSpace Y] in
 @[simp] theorem dilate_mk (c r : ℝ≥0) (u : Y) : dilate c (mk r u) = mk (c * r) u := by
   by_cases hr : 0 < (r : ℝ)
-  · rw [mk_pos hr]
+  · rw [show mk r u = some (⟨r, hr⟩, u) from dite_eq_left hr]
     rfl
   · have hz : r = 0 := NNReal.coe_eq_zero.mp (le_antisymm (le_of_not_gt hr) r.property)
     subst r

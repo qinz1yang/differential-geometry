@@ -58,7 +58,8 @@ theorem exists_base_segment_of_cone_arc (hdiam : ∀ a b : Y, dist a b ≤ Real.
   choose g hg using hex
   have hi : Function.Injective (mk r : Y → EuclideanCone Y) := by
     intro u v huv
-    rw [mk_pos hr, mk_pos hr] at huv
+    rw [show mk r u = some (⟨r, hr⟩, u) from dite_eq_left hr,
+      show mk r v = some (⟨r, hr⟩, v) from dite_eq_left hr] at huv
     exact congrArg Prod.snd (Option.some.inj huv)
   have hdist : ∀ s t, dist (g s) (g t) = dist a b * dist s t := by
     intro s t
