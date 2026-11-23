@@ -19710,6 +19710,7 @@ public import DifferentialGeometry.Geometry.Metric.UniversalCover.DimensionOne
 public import DifferentialGeometry.Geometry.Metric.UniversalCover.Distance
 public import DifferentialGeometry.Geometry.Metric.UniversalCover.Flat
 public import DifferentialGeometry.Geometry.Metric.UniversalCover.Metric
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.Metric.Defs
 public import DifferentialGeometry.Geometry.Metric.UniversalCover.ParallelLineSplitting
 public import DifferentialGeometry.Geometry.Metric.UniversalCover.ParallelSubbundle
 public import DifferentialGeometry.Geometry.Metric.UniversalCover.ProductScalar

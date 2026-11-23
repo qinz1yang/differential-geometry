@@ -7,6 +7,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.Basic
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.Normed.Operator.LinearIsometry
 public import Mathlib.Topology.VectorBundle.Riemannian
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.Metric.Defs
 public import DifferentialGeometry.Geometry.Metric.UniversalCover.Smoothness
 public import DifferentialGeometry.Geometry.Metric.ModelChange
 public import DifferentialGeometry.Geometry.Metric.Pullback.Cross
@@ -34,32 +35,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [LocallyPathConnectedSpace M]
   [DifferentialGeometry.Geometry.Riemannian.Topology.SemilocallySimplyConnectedSpace M]
   [Inhabited M]
-
-noncomputable def liftedMetric (g : SmoothRiemannianMetric I M) :
-    SmoothRiemannianMetric I
-      (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) where
-  inner x' := g.inner (proj x')
-  symm x' v w := g.symm (proj x') v w
-  pos x' v hv := g.pos (proj x') v hv
-  isVonNBounded x' := g.isVonNBounded (proj x')
-  contMDiff := uc_liftedMetric_contMDiff (I := I) (M := M) g
-
-@[reducible] noncomputable def ucPseudoEMetricSpace
-    (g : SmoothRiemannianMetric I
-        (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M))
-    [RegularSpace
-      (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)] :
-    PseudoEMetricSpace
-      (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) :=
-  letI : RiemannianBundle
-      (fun (x : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) ↦
-        TangentSpace I x) :=
-    ⟨g.toRiemannianMetric⟩
-  letI : IsContinuousRiemannianBundle E
-      (fun (x : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) ↦
-        TangentSpace I x) :=
-    ⟨g.inner, g.contMDiff.continuous, fun _ _ _ ↦ rfl⟩
-  PseudoEMetricSpace.ofRiemannianMetric I _
 
 omit [SigmaCompactSpace M] [ConnectedSpace M] in
 omit [I.Boundaryless] in
