@@ -461,14 +461,6 @@ private theorem SpatialLocalCap.pushforwardLift_tubeMap {eps' : ℝ} {x : N} {V 
     (hVc : IsCompact V) (chain : SpatialOrderedNeckChain g eps' (e '' L.tube)) :
     (Geometry.Neck.SpatialLocalCap.pushforwardLift L e hV hVc chain).tubeMap = L.tubeMap.trans e := rfl
 
-omit [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] [IsManifold ThreeSpaceModel ∞ N] [T2Space N]
-  [SigmaCompactSpace N] in
-private theorem mfderiv_trans_apply {Z : Type*} [TopologicalSpace Z] [ChartedSpace ThreeSpace Z]
-    (m : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel Z N ∞) (e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞) {z : Z}
-    (hz : z ∈ m.source) (hez : m z ∈ e.source) (v : TangentSpace ThreeSpaceModel z) :
-    mfderiv ThreeSpaceModel ThreeSpaceModel (m.trans e) z v = mfderiv ThreeSpaceModel ThreeSpaceModel e (m z) (mfderiv ThreeSpaceModel ThreeSpaceModel m z v) :=
-  mfderiv_comp_apply z (e.mdifferentiableAt (by decide) hez) (m.mdifferentiableAt (by decide) hz) v
-
 omit [SigmaCompactSpace M] [SigmaCompactSpace N] in
 def SpatialRoundComponent.pushforwardLift {x : N} {V : Set N}
     (R : SpatialRoundComponent h eps x V) (e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel N M ∞)
