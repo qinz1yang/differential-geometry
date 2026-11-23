@@ -127,11 +127,6 @@ theorem isLocalDiffeomorphAt_prod_smoothAbs {P : Type*}
   simp only [fderiv_eq_smul_deriv, smul_eq_mul] at hxy
   exact mul_right_cancel₀ (Real.smoothAbs.deriv_pos hε hp).ne' hxy
 
-theorem isSmoothEmbedding_smoothAbs_graph (ε : ℝ) :
-    _root_.Manifold.IsSmoothEmbedding 𝓘(ℝ) 𝓘(ℝ, ℝ × ℝ) ∞
-      (fun r : ℝ => (r, Real.smoothAbs ε r)) :=
-  _root_.Manifold.IsSmoothEmbedding.id.graph (Real.smoothAbs.contDiff ε)
-
 theorem isSmoothEmbedding_neg_smoothAbs_graph (ε : ℝ) :
     _root_.Manifold.IsSmoothEmbedding 𝓘(ℝ) 𝓘(ℝ, ℝ × ℝ) ∞
       (fun r : ℝ => (-r, Real.smoothAbs ε r)) := by
@@ -353,7 +348,7 @@ theorem isLocalDiffeomorphAt_smoothAbs_quadrant {P : Type*}
 theorem isSmoothEmbedding_smoothAbs_quadrant_boundary (ε : ℝ) :
     _root_.Manifold.IsSmoothEmbedding 𝓘(ℝ) 𝓘(ℝ, ℝ × ℝ) ∞
       (fun r : ℝ => ((r + Real.smoothAbs ε r) / 2, (Real.smoothAbs ε r - r) / 2)) :=
-  (isSmoothEmbedding_smoothAbs_graph ε).diffeomorph_comp
+  (_root_.Manifold.IsSmoothEmbedding.id.graph (Real.smoothAbs.contDiff ε)).diffeomorph_comp
     Homeomorph.cornerCoordinates.symm.toDiffeomorph
 
 end DifferentialGeometry.Topology.Manifold
