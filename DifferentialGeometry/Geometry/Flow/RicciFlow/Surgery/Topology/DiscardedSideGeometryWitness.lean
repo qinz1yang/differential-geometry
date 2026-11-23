@@ -197,9 +197,9 @@ theorem nonempty_smoothCutCapTransition_of_discarded (D : OrientedThreeStage.{u}
   ⟨smoothCutCapTransitionOfDiscarded D hd⟩
 
 theorem nonempty_smoothCutCapTransition_of_discarded_sphereStage :
-    Nonempty (SmoothCutCapTransition (discardedOnlyStage sphereStage) emptyStageULift sphereStage
-      (discardedOnlyStage sphereStage)) :=
-  nonempty_smoothCutCapTransition_of_discarded sphereStage
+    Nonempty (SmoothCutCapTransition (discardedOnlyStage sphereThreeStage) emptyStageULift sphereThreeStage
+      (discardedOnlyStage sphereThreeStage)) :=
+  nonempty_smoothCutCapTransition_of_discarded sphereThreeStage
     ⟨(⟨EuclideanSpace.single 0 1, by simp⟩ : Sphere 3)⟩
 
 theorem discardedComponentsRoundOrSphereProduct_of_isEmpty
@@ -210,21 +210,21 @@ theorem discardedComponentsRoundOrSphereProduct_of_isEmpty
   exact fun C => (hEmpty.false C).elim
 
 noncomputable def sphereStageConnected : ConnectedClosedOrientedManifold.{0} 3 where
-  toClosedOrientedManifold := sphereStage.toClosedOrientedManifold
+  toClosedOrientedManifold := sphereThreeStage.toClosedOrientedManifold
   connected := isConnected_iff_connectedSpace.mp (by
     simpa using (isConnected_sphere (E := EuclideanSpace ℝ (Fin 4))
       (Module.one_lt_rank_of_one_lt_finrank (by simp)) 0 (r := 1) (by norm_num) :
         IsConnected (Sphere 3)))
 
 theorem discardedComponentsRoundOrSphereProduct_sphereStage :
-    DiscardedComponentsRoundOrSphereProduct sphereStage.toClosedOrientedManifold := by
+    DiscardedComponentsRoundOrSphereProduct sphereThreeStage.toClosedOrientedManifold := by
   intro C
   exact Or.inl (admitsConstantPositiveSectionalCurvature_of_diffeomorph_sphereThree
-    (sphereStage.toClosedOrientedManifold.component C)
+    (sphereThreeStage.toClosedOrientedManifold.component C)
     (sphereStageConnected.componentOrientedDiffeomorph C).1)
 
 theorem nonempty_connectedComponents_sphereStage :
-    Nonempty (ConnectedComponents sphereStage.toClosedOrientedManifold.Carrier) :=
+    Nonempty (ConnectedComponents sphereThreeStage.toClosedOrientedManifold.Carrier) :=
   ⟨ConnectedComponents.mk (⟨EuclideanSpace.single 0 1, by simp⟩ : Sphere 3)⟩
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

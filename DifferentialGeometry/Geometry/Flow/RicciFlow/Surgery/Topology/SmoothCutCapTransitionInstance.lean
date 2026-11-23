@@ -434,12 +434,6 @@ noncomputable def emptyStage : OrientedThreeStage where
       locally_constant := fun p _ _ => PEmpty.elim p }
 
 @[reducible]
-noncomputable def sphereStage : OrientedThreeStage where
-  Carrier := Sphere 3
-  orientation := TangentOrientationSection.ofManifoldOrientation
-    (DifferentialGeometry.sphereOrientation 3 (by decide))
-
-@[reducible]
 noncomputable def sphereThreeEmptyStage : OrientedThreeStage where
   Carrier := PEmpty.{1} ⊕ Sphere 3
   topology := inferInstanceAs (TopologicalSpace (PEmpty.{1} ⊕ Sphere 3))
@@ -447,7 +441,7 @@ noncomputable def sphereThreeEmptyStage : OrientedThreeStage where
   smooth := inferInstanceAs (IsManifold ThreeModel ∞ (PEmpty.{1} ⊕ Sphere 3))
   hausdorff := inferInstanceAs (T2Space (PEmpty.{1} ⊕ Sphere 3))
   compact := inferInstanceAs (CompactSpace (PEmpty.{1} ⊕ Sphere 3))
-  orientation := (emptyStage.sum sphereStage).orientation
+  orientation := (emptyStage.sum sphereThreeStage).orientation
 
 @[reducible]
 noncomputable def sphereThreeEmptyTubes :
@@ -471,7 +465,7 @@ theorem sphereThreeEmptyTubes_boundary_isEmpty : IsEmpty sphereThreeEmptyTubes.B
 @[reducible]
 noncomputable def sphereThreeEmptyTrace :
     @CutCapTopology (PEmpty.{1} ⊕ Sphere 3) PEmpty.{1} (Sphere 3) (PEmpty.{1} ⊕ Sphere 3)
-      sphereThreeEmptyStage.topology emptyStage.topology sphereStage.topology
+      sphereThreeEmptyStage.topology emptyStage.topology sphereThreeStage.topology
       sphereThreeEmptyStage.topology where
   tubes := sphereThreeEmptyTubes
   capping :=
@@ -505,7 +499,7 @@ theorem sphereThreeEmptyTrace_coreInclusion_eq :
       sphereThreeEmptyTrace.tubes.core → (PEmpty.{1} ⊕ Sphere 3)) = Subtype.val := rfl
 
 noncomputable def smoothCutCapTransitionInstance :
-    SmoothCutCapTransition sphereThreeEmptyStage emptyStage sphereStage
+    SmoothCutCapTransition sphereThreeEmptyStage emptyStage sphereThreeStage
       sphereThreeEmptyStage := by
   letI : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
   letI : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall := Topology.ThreeManifold.Surgery.threeBallChartedSpace
@@ -551,7 +545,7 @@ noncomputable def smoothCutCapTransitionInstance :
         intro v
         rw [LinearEquiv.ofBijective_apply, Diffeomorph.coe_refl, mfderiv_id]
         simp
-      rw [hlin]
+      erw [hlin]
       erw [Orientation.map_refl]
       cases x <;> rfl }
   · rw [subset_boundary_eq_empty sphereThreeEmptyTrace.tubes.core
@@ -581,7 +575,7 @@ noncomputable def smoothCutCapTransitionInstance :
     rfl
 
 theorem nonempty_smoothCutCapTransition :
-    Nonempty (SmoothCutCapTransition sphereThreeEmptyStage emptyStage sphereStage
+    Nonempty (SmoothCutCapTransition sphereThreeEmptyStage emptyStage sphereThreeStage
       sphereThreeEmptyStage) :=
   ⟨smoothCutCapTransitionInstance⟩
 
