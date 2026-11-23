@@ -19,11 +19,6 @@ noncomputable def basisOfOrientation {E : Type*} [AddCommGroup E] [Module ℝ E]
   letI := h
   exact ⟨o.someBasis hm, o.someBasis_orientation hm⟩
 
-theorem orientation_map_refl_apply {M : Type*} [AddCommGroup M] [Module ℝ M] {k : ℕ}
-    (o : Orientation ℝ M (Fin k)) : Orientation.map (Fin k) (LinearEquiv.refl ℝ M) o = o := by
-  rw [Orientation.map_refl]
-  rfl
-
 theorem tangentProdEquiv_eq_refl {E F H H' M N : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace H]
     [TopologicalSpace H'] {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F H'}
@@ -61,7 +56,9 @@ theorem orientation_map_tangentProdEquiv_symm {E F H H' M N : Type*}
     (o : Orientation ℝ (E × F) (Fin k)) :
     Orientation.map (Fin k) (tangentProdEquiv I J p).symm o = o := by
   rw [tangentProdEquiv_symm_eq_refl]
-  exact orientation_map_refl_apply o
+  change Orientation.map (Fin k) (LinearEquiv.refl ℝ (TangentSpace (I.prod J) p)) o = o
+  rw [Orientation.map_refl]
+  rfl
 
 theorem orientation_map_tangentProdEquiv {E F H H' M N : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -71,7 +68,9 @@ theorem orientation_map_tangentProdEquiv {E F H H' M N : Type*}
     (o : Orientation ℝ (E × F) (Fin k)) :
     Orientation.map (Fin k) (tangentProdEquiv I J p) o = o := by
   rw [tangentProdEquiv_eq_refl]
-  exact orientation_map_refl_apply o
+  change Orientation.map (Fin k) (LinearEquiv.refl ℝ (TangentSpace (I.prod J) p)) o = o
+  rw [Orientation.map_refl]
+  rfl
 
 theorem prodCongr_sumElim {E F E' F' : Type*}
     [AddCommGroup E] [Module ℝ E] [AddCommGroup E'] [Module ℝ E']
