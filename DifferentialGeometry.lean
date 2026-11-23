@@ -29037,7 +29037,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.Fini
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapDecomposition
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapExhaustiveness
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapFullInsertion
-public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapIntrinsicBoundaryOrientation
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapLocalInsertion
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapLocalOrientations
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapNeckManifold
@@ -29077,8 +29076,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.Reta
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RetainedCoreInteriorDifferential
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RetainedCoreMaps
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SelectedCoreSmoothManifolds
-public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SelectedInclusionDifferential
-public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SelectedInclusionOrientation
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SphericalCutCore
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SphericalCutCore.Defs
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.NeckRotationCutCore
