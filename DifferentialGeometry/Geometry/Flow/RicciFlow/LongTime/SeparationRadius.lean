@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Real.Inequalities
 public import DifferentialGeometry.Analysis.Real.Reciprocal
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.AdapterAgeObject
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.AdapterAgeObject.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalizedCapWindowAbsence
 public import DifferentialGeometry.Analysis.Estimates.ProfileBounds
 public import DifferentialGeometry.Analysis.Estimates.WindowBounds

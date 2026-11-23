@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.AdapterAgeObject
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.AdapterAgeObject.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FootprintExistence
 
 @[expose] public section
