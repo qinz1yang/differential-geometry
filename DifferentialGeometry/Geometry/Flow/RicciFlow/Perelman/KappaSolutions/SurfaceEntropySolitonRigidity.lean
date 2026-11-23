@@ -1,6 +1,5 @@
 module
 
-public import DifferentialGeometry.Analysis.Elliptic.SurfaceEntropyPoisson
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropySoliton
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionTwo.SurfaceEntropyFlow
 public import DifferentialGeometry.Topology.LocalHomeomorphism

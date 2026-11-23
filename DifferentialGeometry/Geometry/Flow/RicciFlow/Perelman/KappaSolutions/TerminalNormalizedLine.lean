@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.HarnackPointSelection
 public import DifferentialGeometry.Geometry.Curvature.Sections.IntrinsicLineNullPlane
-public import DifferentialGeometry.Geometry.Curvature.Convergence.Sectional
 public import DifferentialGeometry.Geometry.Curvature.PointedSectionalCurvature
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.RiemannianLineLimit
 

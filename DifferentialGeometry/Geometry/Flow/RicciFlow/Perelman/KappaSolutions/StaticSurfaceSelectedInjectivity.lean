@@ -4,14 +4,10 @@ public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Injec
 public import DifferentialGeometry.Geometry.Comparison.ScalarNormalizedRadius
 public import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicAsymptoticVolumeRatio
 public import DifferentialGeometry.Geometry.Comparison.Volume.CheegerGromovTaylorInjectivityRadius
-public import DifferentialGeometry.Geometry.Comparison.Toponogov.RescaledPointedSequence
 public import DifferentialGeometry.Topology.MetricSpace.SpatialPointSelection
-public import DifferentialGeometry.Analysis.Integration.MulLogMinimum
-public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropyBasic
 public import DifferentialGeometry.Geometry.Neck.ModelWitness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.Parabolic
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropy
-public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceRmAlgebra
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.InjectivityRadius
 
 @[expose] public section
