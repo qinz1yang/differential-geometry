@@ -7281,6 +7281,7 @@ public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusChartFamily
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusChartFamilyExamples
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusCircleAdapted
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusCircleChart
+public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusCircleConstants
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusCircleExamples
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusCircleFamily
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusCircleMultiplicity
