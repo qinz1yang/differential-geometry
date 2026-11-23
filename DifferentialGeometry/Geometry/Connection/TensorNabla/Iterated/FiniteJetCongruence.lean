@@ -42,18 +42,6 @@ theorem metricCovariantDerivative_eq_of_coordinate_one_jet
   unfold metricCovariantDerivative
   rw [fderivWithin_of_mem_nhds hx, fderivWithin_of_mem_nhds hx, hderiv, hvalue]
 
-private theorem tensor0SModelAt_apply_center_coordinates (s : ℕ) (x : M)
-    (T : Tensor0SSpace s I x) (slots : Fin s → TangentSpace I x) :
-    tensor0SModelAt s x x T
-        (fun a => (trivializationAt E (TangentSpace I : M → Type _) x).continuousLinearMapAt
-          ℝ x (slots a)) = T slots := by
-  rw [tensor0SModelAt_apply]
-  congr 1
-  funext a
-  exact (trivializationAt E (TangentSpace I : M → Type _) x).symmL_continuousLinearMapAt
-    (R := ℝ)
-      (mem_baseSet_trivializationAt E (TangentSpace I : M → Type _) x) (slots a)
-
 private theorem metricCovariantDerivative_apply_eq_local
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (A : (y : M) → Tensor0SSpace s I y)
@@ -62,6 +50,15 @@ private theorem metricCovariantDerivative_apply_eq_local
     metricCovariantDerivative g s A x (Fin.cons (X x) slots) =
       localCovariantDerivTensor0SAt s (leviCivitaConnection g) X A x slots := by
   let e := trivializationAt E (TangentSpace I : M → Type _) x
+  have hcoord : ∀ (k : ℕ) (T : Tensor0SSpace k I x) (slots : Fin k → TangentSpace I x),
+      tensor0SModelAt k x x T
+        (fun a => e.continuousLinearMapAt ℝ x (slots a)) = T slots := by
+    intro k T slots
+    rw [tensor0SModelAt_apply]
+    congr 1
+    funext a
+    exact e.symmL_continuousLinearMapAt (R := ℝ)
+      (mem_baseSet_trivializationAt E (TangentSpace I : M → Type _) x) (slots a)
   let z := extChartAt I x x
   let Xm : E := e.continuousLinearMapAt ℝ x (X x)
   let vm : Fin s → E := fun a => e.continuousLinearMapAt ℝ x (slots a)
@@ -77,11 +74,7 @@ private theorem metricCovariantDerivative_apply_eq_local
           (fderivWithin ℝ (tensor0SModelInChart s x A) (Set.range I) z Xm)
           (connectionEndomorphismInChartL (leviCivitaConnection g) x z Xm)
           (tensor0SModelAt s x x (A x)) vm := by
-    rw [← tensor0SModelAt_apply_center_coordinates (s + 1) x
-      (metricCovariantDerivative g s A x) (Fin.cons (X x) slots)]
-    change tensor0SModelAt (s + 1) x x (metricCovariantDerivative g s A x)
-      (fun a => e.continuousLinearMapAt ℝ x
-        ((Fin.cons (X x) slots : Fin (s + 1) → TangentSpace I x) a)) = _
+    rw [← hcoord]
     rw [hcons]
     unfold metricCovariantDerivative
     rw [tensor0SModelAt_trivializationAt_symm, totalCovDeriv_tensor0SModelAt_apply_cons]
@@ -92,8 +85,7 @@ private theorem metricCovariantDerivative_apply_eq_local
           (connectionEndomorphismInChart (leviCivitaConnection g)
             (fun y => X y) x z)
           (tensor0SModelInChart s x A z) vm := by
-    rw [← tensor0SModelAt_apply_center_coordinates s x
-      (localCovariantDerivTensor0SAt s (leviCivitaConnection g) X A x) slots]
+    rw [← hcoord]
     unfold localCovariantDerivTensor0SAt
     rw [tensor0SModelAt_trivializationAt_symm]
     unfold covariantDerivTensor0SModelWithin
