@@ -8845,8 +8845,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorEq
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorFlowSpeed
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorMetric
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorMinimum
-public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorRicci
-public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorRicciBall
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInwardGeodesic
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInwardSmooth
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInwardTransfer
