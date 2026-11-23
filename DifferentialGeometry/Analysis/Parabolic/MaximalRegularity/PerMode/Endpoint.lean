@@ -25,10 +25,6 @@ theorem two_lambda_mul_duhamelKernelSqIntegral (lam t : ℝ) :
   rw [← intervalIntegral.integral_const_mul]
   exact kernelIntegral_space (2 * lam) t
 
-theorem duhamelKernelSqIntegral_nonneg {lam t : ℝ} (ht : 0 ≤ t) :
-    0 ≤ duhamelKernelSqIntegral lam t := by
-  unfold duhamelKernelSqIntegral
-  exact intervalIntegral.integral_nonneg ht (fun s _ => (Real.exp_pos _).le)
 
 theorem duhamelKernelSqIntegral_le_t {lam t : ℝ} (hlam : 0 ≤ lam) (ht : 0 ≤ t) :
     duhamelKernelSqIntegral lam t ≤ t := by
@@ -47,7 +43,9 @@ theorem one_add_lambda_mul_duhamel_kernel_sq_integral_le {lam t : ℝ}
     (hlam : 0 ≤ lam) (ht : 0 ≤ t) :
     (1 + lam) * duhamelKernelSqIntegral lam t ≤ t + 1 / 2 := by
   have hmass_nn : 0 ≤ duhamelKernelSqIntegral lam t :=
-    duhamelKernelSqIntegral_nonneg ht
+    (by
+      unfold duhamelKernelSqIntegral
+      exact intervalIntegral.integral_nonneg ht (fun s _ => (Real.exp_pos _).le))
   have hmass_le_t : duhamelKernelSqIntegral lam t ≤ t :=
     duhamelKernelSqIntegral_le_t hlam ht
   have hlam_mass : lam * duhamelKernelSqIntegral lam t ≤ 1 / 2 := by
