@@ -117,7 +117,7 @@ variable (g : SmoothRiemannianMetric I M) (r s : ℕ)
   (α : M) (P₀ : TensorCompIdx (E := E) r s)
 
 omit [CompleteSpace E] in
-private lemma eigenvectorChartComponentFun_memLp_unconditional :
+private lemma eigenvectorChartComponentFun_memLp :
     MemLp (eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀) 2
       ((chartPulledWeightedMeasure (I := I) g α).restrict
         (chartTargetEuclid (I := I) (M := M) α)) := by
@@ -128,7 +128,7 @@ private lemma eigenvectorChartComponentFun_memLp_unconditional :
     α P₀
 
 omit [CompleteSpace E] in
-private lemma eigenvectorChartCrossLeftContraction_summand_memLp_unconditional
+private lemma eigenvectorChartCrossLeftContraction_summand_memLp
     (P Q : TensorCompIdx (E := E) r (s + 1)) :
     MemLp
       (fun y => (covChartMetricGram (I := I) (M := M) g r (s + 1) α P Q y *
@@ -161,7 +161,7 @@ private lemma eigenvectorChartCrossLeftContraction_summand_memLp_unconditional
     h_aezero
 
 omit [CompleteSpace E] in
-private lemma eigenvectorChartCrossLeftContraction_memLp_unconditional :
+private lemma eigenvectorChartCrossLeftContraction_memLp :
     MemLp (eigenvectorChartCrossLeftContraction (I := I) (M := M) g r s i α P₀) 2
       ((chartPulledWeightedMeasure (I := I) g α).restrict
         (chartTargetEuclid (I := I) (M := M) α)) := by
@@ -169,11 +169,11 @@ private lemma eigenvectorChartCrossLeftContraction_memLp_unconditional :
   unfold eigenvectorChartCrossLeftContraction
   exact memLp_finsetSum _
     (fun P _ => memLp_finsetSum _
-      (fun Q _ => eigenvectorChartCrossLeftContraction_summand_memLp_unconditional (I := I) (M := M)
+      (fun Q _ => eigenvectorChartCrossLeftContraction_summand_memLp (I := I) (M := M)
         g r s i α P₀ P Q))
 
 omit [CompleteSpace E] in
-private lemma eigenvectorChartCrossRightContraction_summand_memLp_unconditional
+private lemma eigenvectorChartCrossRightContraction_summand_memLp
     (P Q : TensorCompIdx (E := E) r s) :
     MemLp
       (fun y => (covChartMetricGram (I := I) (M := M) g r s α P Q y *
@@ -206,7 +206,7 @@ private lemma eigenvectorChartCrossRightContraction_summand_memLp_unconditional
     h_aezero
 
 omit [CompleteSpace E] in
-private lemma eigenvectorChartCrossRightContraction_memLp_unconditional :
+private lemma eigenvectorChartCrossRightContraction_memLp :
     MemLp (eigenvectorChartCrossRightContraction (I := I) (M := M) g r s i α P₀) 2
       ((chartPulledWeightedMeasure (I := I) g α).restrict
         (chartTargetEuclid (I := I) (M := M) α)) := by
@@ -214,11 +214,11 @@ private lemma eigenvectorChartCrossRightContraction_memLp_unconditional :
   unfold eigenvectorChartCrossRightContraction
   exact memLp_finsetSum _
     (fun P _ => memLp_finsetSum _
-      (fun Q _ => eigenvectorChartCrossRightContraction_summand_memLp_unconditional (I := I) (M := M)
+      (fun Q _ => eigenvectorChartCrossRightContraction_summand_memLp (I := I) (M := M)
         g r s i α P₀ P Q))
 
 omit [CompleteSpace E] in
-private lemma weightedGradCoeffDivLimit_sum_memLp_unconditional :
+private lemma weightedGradCoeffDivLimit_sum_memLp :
     MemLp
       (fun y => ∑ l : Fin (Module.finrank ℝ E),
         weightedGradCoeffDivLimit (I := I) (M := M)
@@ -231,7 +231,7 @@ private lemma weightedGradCoeffDivLimit_sum_memLp_unconditional :
       (I := I) (M := M) g r s i α P₀ l)
 
 omit [CompleteSpace E] in
-private lemma weightedGradCoeffDivLimit_sum_ae_zero_off_chartPouKernel_unconditional :
+private lemma weightedGradCoeffDivLimit_sum_ae_zero_off_chartPouKernel :
     ∀ᵐ y ∂((chartPulledWeightedMeasure (I := I) g α).restrict
         (chartTargetEuclid (I := I) (M := M) α)),
       y ∉ chartPouKernel (I := I) (M := M) α →
@@ -244,7 +244,7 @@ private lemma weightedGradCoeffDivLimit_sum_ae_zero_off_chartPouKernel_unconditi
         (I := I) (M := M) g r s i α P₀ l hy))
 
 omit [CompleteSpace E] in
-private lemma eigenvectorChartWeightedDivergence_memLp_unconditional :
+private lemma eigenvectorChartWeightedDivergence_memLp :
     MemLp (eigenvectorChartWeightedDivergence (I := I) (M := M) g r s i α P₀) 2
       ((chartPulledWeightedMeasure (I := I) g α).restrict
         (chartTargetEuclid (I := I) (M := M) α)) := by
@@ -254,13 +254,13 @@ private lemma eigenvectorChartWeightedDivergence_memLp_unconditional :
     (chartPouKernel_isCompact (I := I) (M := M) α)
     (chartPouKernel_measurableSet (I := I) (M := M) α)
     (chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α)
-    (weightedGradCoeffDivLimit_sum_memLp_unconditional (I := I) (M := M)
+    (weightedGradCoeffDivLimit_sum_memLp (I := I) (M := M)
       g r s i α P₀)
-    (weightedGradCoeffDivLimit_sum_ae_zero_off_chartPouKernel_unconditional
+    (weightedGradCoeffDivLimit_sum_ae_zero_off_chartPouKernel
       (I := I) (M := M) g r s i α P₀)
 
 omit [CompleteSpace E] in
-private lemma eigenvectorChartCrossRightDivergence_memLp_unconditional :
+private lemma eigenvectorChartCrossRightDivergence_memLp :
     MemLp (eigenvectorChartCrossRightDivergence (I := I) (M := M) g r s i α P₀) 2
       ((chartPulledWeightedMeasure (I := I) g α).restrict
         (chartTargetEuclid (I := I) (M := M) α)) := by
@@ -424,7 +424,7 @@ variable (g : SmoothRiemannianMetric I M) (r s : ℕ)
   (α : M) (P₀ : TensorCompIdx (E := E) r s)
 
 omit [CompleteSpace E] in
-private lemma eigenvectorChartComponentFun_eLpNorm_le_uniform_unconditional :
+private lemma eigenvectorChartComponentFun_eLpNorm_le_uniform :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
         eLpNorm (eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀) 2
@@ -440,7 +440,7 @@ private lemma eigenvectorChartComponentFun_eLpNorm_le_uniform_unconditional :
     g r s i α P₀
 
 omit [CompleteSpace E] in
-private lemma eigenvectorChartCrossLeftContraction_eLpNorm_le_uniform_unconditional :
+private lemma eigenvectorChartCrossLeftContraction_eLpNorm_le_uniform :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
         eLpNorm (eigenvectorChartCrossLeftContraction (I := I) (M := M) g r s i α P₀) 2
@@ -526,7 +526,7 @@ private lemma eigenvectorChartCrossLeftContraction_eLpNorm_le_uniform_unconditio
   exact hC_bd i
 
 omit [CompleteSpace E] in
-private lemma eigenvectorChartCrossRightContraction_eLpNorm_le_uniform_unconditional :
+private lemma eigenvectorChartCrossRightContraction_eLpNorm_le_uniform :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
         eLpNorm (eigenvectorChartCrossRightContraction (I := I) (M := M) g r s i α P₀) 2
@@ -611,7 +611,7 @@ private lemma eigenvectorChartCrossRightContraction_eLpNorm_le_uniform_unconditi
   exact hC_bd i
 
 omit [CompleteSpace E] in
-private lemma covPrincipalRotationCoeffLimit_eLpNorm_le_uniform_unconditional :
+private lemma covPrincipalRotationCoeffLimit_eLpNorm_le_uniform :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
         eLpNorm (covPrincipalRotationCoeffLimit (I := I) (M := M) g r s i α P₀) 2
@@ -628,7 +628,7 @@ private lemma covPrincipalRotationCoeffLimit_eLpNorm_le_uniform_unconditional :
   exact partialLimitELpNormSum_le_rhsELpControl (I := I) (M := M) g r s i α P₀
 
 omit [CompleteSpace E] in
-private lemma covLowerOrderRotationValueCoeffLimit_eLpNorm_le_uniform_unconditional :
+private lemma covLowerOrderRotationValueCoeffLimit_eLpNorm_le_uniform :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
         eLpNorm (covLowerOrderRotationValueCoeffLimit (I := I) (M := M) g r s i α P₀) 2
@@ -685,7 +685,7 @@ private lemma covLowerOrderRotationValueCoeffLimit_eLpNorm_le_uniform_unconditio
           mul_comm C 2]
 
 omit [CompleteSpace E] in
-private lemma weightedGradCoeffDivLimit_sum_eLpNorm_le_uniform_unconditional :
+private lemma weightedGradCoeffDivLimit_sum_eLpNorm_le_uniform :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
         eLpNorm
@@ -770,7 +770,7 @@ private lemma weightedGradCoeffDivLimit_sum_eLpNorm_le_uniform_unconditional :
   exact hC_bd i
 
 omit [CompleteSpace E] in
-private lemma eigenvectorChartWeightedDivergence_eLpNorm_le_uniform_unconditional :
+private lemma eigenvectorChartWeightedDivergence_eLpNorm_le_uniform :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
         eLpNorm (eigenvectorChartWeightedDivergence (I := I) (M := M) g r s i α P₀) 2
@@ -785,7 +785,7 @@ private lemma eigenvectorChartWeightedDivergence_eLpNorm_le_uniform_unconditiona
     (chartPouKernel_isCompact (I := I) (M := M) α)
     (chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α)
   obtain ⟨C₂, hC₂_nn, hC₂_bd⟩ :=
-    weightedGradCoeffDivLimit_sum_eLpNorm_le_uniform_unconditional
+    weightedGradCoeffDivLimit_sum_eLpNorm_le_uniform
       (I := I) (M := M) g r s α P₀
   refine ⟨C₁ * C₂, by positivity, fun i => ?_⟩
   unfold eigenvectorChartWeightedDivergence
@@ -805,9 +805,9 @@ private lemma eigenvectorChartWeightedDivergence_eLpNorm_le_uniform_unconditiona
               ((chartPulledWeightedMeasure (I := I) g α).restrict
                 (chartTargetEuclid (I := I) (M := M) α)) :=
           hC₁_bd _
-            (weightedGradCoeffDivLimit_sum_memLp_unconditional (I := I) (M := M)
+            (weightedGradCoeffDivLimit_sum_memLp (I := I) (M := M)
               g r s i α P₀)
-            (weightedGradCoeffDivLimit_sum_ae_zero_off_chartPouKernel_unconditional
+            (weightedGradCoeffDivLimit_sum_ae_zero_off_chartPouKernel
               (I := I) (M := M) g r s i α P₀)
     _ ≤ ENNReal.ofReal C₁ *
           (ENNReal.ofReal C₂ *
@@ -819,7 +819,7 @@ private lemma eigenvectorChartWeightedDivergence_eLpNorm_le_uniform_unconditiona
         rw [ENNReal.ofReal_mul hC₁_nn, mul_assoc]
 
 omit [CompleteSpace E] in
-private lemma eigenvectorChartCrossRightDivergence_eLpNorm_le_uniform_unconditional :
+private lemma eigenvectorChartCrossRightDivergence_eLpNorm_le_uniform :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
         eLpNorm (eigenvectorChartCrossRightDivergence (I := I) (M := M) g r s i α P₀) 2
@@ -945,7 +945,7 @@ variable (g : SmoothRiemannianMetric I M) (r s : ℕ)
   (α : M) (P₀ : TensorCompIdx (E := E) r s)
 
 omit [CompleteSpace E] in
-private lemma eigenvectorChartRHSNumerator_eLpNorm_le_uniform_unconditional :
+private lemma eigenvectorChartRHSNumerator_eLpNorm_le_uniform :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
         eLpNorm (eigenvectorChartRHSNumerator (I := I) (M := M) g r s i α P₀) 2
@@ -954,19 +954,19 @@ private lemma eigenvectorChartRHSNumerator_eLpNorm_le_uniform_unconditional :
           ≤ ENNReal.ofReal C *
             eigenvectorChartRHSELpControl (I := I) (M := M) g r s i α P₀ := by
   classical
-  obtain ⟨D1, hD1_nn, hD1⟩ := eigenvectorChartComponentFun_eLpNorm_le_uniform_unconditional
+  obtain ⟨D1, hD1_nn, hD1⟩ := eigenvectorChartComponentFun_eLpNorm_le_uniform
     (I := I) (M := M) g r s α P₀
-  obtain ⟨D2, hD2_nn, hD2⟩ := eigenvectorChartCrossLeftContraction_eLpNorm_le_uniform_unconditional
+  obtain ⟨D2, hD2_nn, hD2⟩ := eigenvectorChartCrossLeftContraction_eLpNorm_le_uniform
     (I := I) (M := M) g r s α P₀
-  obtain ⟨D3, hD3_nn, hD3⟩ := eigenvectorChartCrossRightContraction_eLpNorm_le_uniform_unconditional
+  obtain ⟨D3, hD3_nn, hD3⟩ := eigenvectorChartCrossRightContraction_eLpNorm_le_uniform
     (I := I) (M := M) g r s α P₀
-  obtain ⟨D4, hD4_nn, hD4⟩ := covPrincipalRotationCoeffLimit_eLpNorm_le_uniform_unconditional
+  obtain ⟨D4, hD4_nn, hD4⟩ := covPrincipalRotationCoeffLimit_eLpNorm_le_uniform
     (I := I) (M := M) g r s α P₀
-  obtain ⟨D5, hD5_nn, hD5⟩ := covLowerOrderRotationValueCoeffLimit_eLpNorm_le_uniform_unconditional
+  obtain ⟨D5, hD5_nn, hD5⟩ := covLowerOrderRotationValueCoeffLimit_eLpNorm_le_uniform
     (I := I) (M := M) g r s α P₀
-  obtain ⟨D6, hD6_nn, hD6⟩ := eigenvectorChartWeightedDivergence_eLpNorm_le_uniform_unconditional
+  obtain ⟨D6, hD6_nn, hD6⟩ := eigenvectorChartWeightedDivergence_eLpNorm_le_uniform
     (I := I) (M := M) g r s α P₀
-  obtain ⟨D7, hD7_nn, hD7⟩ := eigenvectorChartCrossRightDivergence_eLpNorm_le_uniform_unconditional
+  obtain ⟨D7, hD7_nn, hD7⟩ := eigenvectorChartCrossRightDivergence_eLpNorm_le_uniform
     (I := I) (M := M) g r s α P₀
   refine ⟨D1 + D2 + D3 + D4 + D5 + D6 + D7,
     add_nonneg (add_nonneg (add_nonneg (add_nonneg (add_nonneg
@@ -1033,7 +1033,7 @@ theorem eigenvectorChartRHS_eLpNorm_le_uniform
                       ((chartPulledWeightedMeasure (I := I) g α).restrict
                         (chartTargetEuclid (I := I) (M := M) α)))) := by
   classical
-  obtain ⟨C, hC_nn, hC_bd⟩ := eigenvectorChartRHSNumerator_eLpNorm_le_uniform_unconditional
+  obtain ⟨C, hC_nn, hC_bd⟩ := eigenvectorChartRHSNumerator_eLpNorm_le_uniform
     (I := I) (M := M) g r s α P₀
   refine ⟨C, hC_nn, fun i => ?_⟩
   set μw : Measure EuclN :=

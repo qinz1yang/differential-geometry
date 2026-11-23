@@ -1106,7 +1106,7 @@ private lemma eigenvector_chartComponent_wkpNorm_step_perPair
       C * (i.fst.val)⁻¹ ^ (m + 2) by rw [hC_def]; ring]
 
 omit [CompleteSpace E] in
-private theorem eigenvector_chartComponent_wkpNorm_pm_uniform_β_unconditional
+private theorem eigenvector_chartComponent_wkpNorm_pm_uniform
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (m : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧
@@ -1217,7 +1217,7 @@ theorem eigenvector_chartComponent_wkpNorm_arbitrary
                   g r s) i‖ := by
   classical
   obtain ⟨C, hC_nn, hC_bd⟩ :=
-    eigenvector_chartComponent_wkpNorm_pm_uniform_β_unconditional
+    eigenvector_chartComponent_wkpNorm_pm_uniform
       (I := I) (M := M) g r s k
   refine ⟨C, hC_nn, fun i => ?_⟩
   have h_mono : iteratedWeakSobolevNorm (d := Module.finrank ℝ E) k 2

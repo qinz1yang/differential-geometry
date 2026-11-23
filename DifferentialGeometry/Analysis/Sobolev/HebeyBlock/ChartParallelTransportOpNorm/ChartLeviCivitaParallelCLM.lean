@@ -218,7 +218,7 @@ private lemma norm_basis_le_modelBasisVecSup
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-private lemma christoffelCorrection_summand_opNorm_le_unconditional
+private lemma christoffelCorrection_summand_opNorm_le
     (g : SmoothRiemannianMetric I M) (α : M) (b : M) (Y : E)
     (i j k : Fin (Module.finrank ℝ E))
     (C_J : ℝ)
@@ -427,7 +427,7 @@ theorem christoffelCorrection_opNorm_isBounded_on_pouTsupport
               chartChristoffel (I := I) g α i j k (extChartAt I α b)) •
             (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)‖ ≤ D := by
     intro i j k
-    exact christoffelCorrection_summand_opNorm_le_unconditional (I := I)
+    exact christoffelCorrection_summand_opNorm_le (I := I)
       g α b Y i j k C_J hb_chartJ hCJ_nn C_Γ (hb_Γ i j k) hCΓ_nn
   unfold christoffelCorrection
   have h_outer_norm :

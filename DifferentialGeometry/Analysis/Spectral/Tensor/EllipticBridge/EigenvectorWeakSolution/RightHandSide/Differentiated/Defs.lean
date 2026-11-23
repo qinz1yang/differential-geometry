@@ -69,7 +69,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
-private lemma chosenWeakPartialOrZero_memLp_volume_unconditional
+private lemma chosenWeakPartialOrZero_memLp_volume
     {Ω : Set EuclN} (k : Fin (Module.finrank ℝ E)) (w : EuclN → ℝ) :
     MemLp (chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 k w Ω) 2
       ((volume : Measure EuclN).restrict Ω) := by
@@ -174,7 +174,7 @@ theorem eigenvectorChartIteratedPartial_memLp_volume
         (I := I) (M := M) g r s i α P₀
   | succ m _ih =>
       rw [eigenvectorChartIteratedPartial_succ]
-      exact chosenWeakPartialOrZero_memLp_volume_unconditional
+      exact chosenWeakPartialOrZero_memLp_volume
         (l (Fin.last m)) _
 
 omit [CompleteSpace E] in
@@ -297,7 +297,7 @@ lemma eigenvectorChartRHSDiffNumerator_memLp_volume_compact
     refine memLp_volume_compact_contDiffOn_mul (I := I) (M := M) α
       (weightedInvGramDerivOnEuclid_contDiffOn (I := I) g α a b (l (Fin.last m)))
       hK_compact hK_meas hK_in ?_
-    have h_global := chosenWeakPartialOrZero_memLp_volume_unconditional
+    have h_global := chosenWeakPartialOrZero_memLp_volume
       (Ω := chartTargetEuclid (I := I) (M := M) α) b
       (eigenvectorChartIteratedPartial (I := I) (M := M)
         g r s i α P₀ (m + 1) (Fin.cons a (Fin.init l)))
@@ -334,7 +334,7 @@ lemma eigenvectorChartRHSDiffNumerator_memLp_volume_compact
       ((volume : Measure EuclN).restrict K) := by
     refine memLp_volume_compact_contDiffOn_mul (I := I) (M := M) α
       (densityOnEuclid_contDiffOn (I := I) g α) hK_compact hK_meas hK_in ?_
-    have h_global := chosenWeakPartialOrZero_memLp_volume_unconditional
+    have h_global := chosenWeakPartialOrZero_memLp_volume
       (Ω := chartTargetEuclid (I := I) (M := M) α) (l (Fin.last m)) fChartEffectivePrev
     have h_eq : ((volume : Measure EuclN).restrict
           (chartTargetEuclid (I := I) (M := M) α)).restrict K =

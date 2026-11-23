@@ -149,7 +149,7 @@ private theorem ibp_density_fChartEffectivePrev
     hψ_smooth hψ_cs hψ_support l
 
 omit [CompleteSpace E] in
-private theorem ibp_principal_pair_unconditional
+private theorem ibp_principal_pair
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s)
     (α : M) (P₀ : TensorCompIdx (E := E) r s) (m : ℕ)
@@ -240,7 +240,7 @@ private theorem ibp_principal_pair_unconditional
   exact h_ibp
 
 omit [CompleteSpace E] in
-private theorem ibp_mass_unconditional
+private theorem ibp_mass
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s)
     (α : M) (P₀ : TensorCompIdx (E := E) r s) (m : ℕ)
@@ -278,7 +278,7 @@ private theorem ibp_mass_unconditional
     hψ_smooth hψ_cs hψ_support l
 
 omit [CompleteSpace E] in
-private theorem ibp_inner_j_unconditional
+private theorem ibp_inner_j
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s)
     (α : M) (P₀ : TensorCompIdx (E := E) r s) (m : ℕ)
@@ -581,10 +581,10 @@ noncomputable def eigenvectorIteratedTensorChartBilinearDataStep
       have h_principal_pair : ∀ a j : Fin (Module.finrank ℝ E),
           INT_LHS_m_pair a j = A_pair a j + B_pair a j - PR_pair a j := by
         intro a j
-        have h_pp := ibp_principal_pair_unconditional (I := I) (M := M)
+        have h_pp := ibp_principal_pair (I := I) (M := M)
           g r s i α P₀ m D_m.directions
           h_chart_H_m_plus_2 l a j hψ_smooth hψ_cs hψ_support
-        have h_inner := ibp_inner_j_unconditional (I := I) (M := M)
+        have h_inner := ibp_inner_j (I := I) (M := M)
           g r s i α P₀ m D_m.directions
           h_chart_H_m_plus_2 l a j hψ_smooth hψ_cs hψ_support
         have h_pp' : INT_LHS_m_pair a j =
@@ -801,7 +801,7 @@ noncomputable def eigenvectorIteratedTensorChartBilinearDataStep
             g r s i α P₀ (m + 1) (Fin.snoc D_m.directions l) y * ψ y
           ∂(volume : Measure EuclN)
       have h_mass_ibp : INT_LHS_mass_m_l = -(N_C + N_mass_new) := by
-        have hb := ibp_mass_unconditional (I := I) (M := M) g r s i α P₀ m D_m.directions
+        have hb := ibp_mass (I := I) (M := M) g r s i α P₀ m D_m.directions
           h_chart_H_m_plus_1 l hψ_smooth hψ_cs hψ_support
         change (∫ y in Ω,
             densityOnEuclid (I := I) g α y *
