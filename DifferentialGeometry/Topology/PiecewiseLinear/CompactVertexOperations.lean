@@ -5,7 +5,9 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.LocalInnermostDisk
+public import DifferentialGeometry.Topology.PiecewiseLinear.InnermostDisk
+public import DifferentialGeometry.Topology.PiecewiseLinear.LocalDiskSeparation
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskCircleComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactMouthAvoidance
 
 @[expose] public section

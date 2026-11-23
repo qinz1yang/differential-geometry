@@ -24787,7 +24787,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LocalConnectedness
 public import DifferentialGeometry.Topology.PiecewiseLinear.LocalDiskBallNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.LocalDiskSeparation
 public import DifferentialGeometry.Topology.PiecewiseLinear.LocalFrontierCrossing
-public import DifferentialGeometry.Topology.PiecewiseLinear.LocalInnermostDisk
 public import DifferentialGeometry.Topology.PiecewiseLinear.LocalLinePolyhedron
 public import DifferentialGeometry.Topology.PiecewiseLinear.LocalManifold
 public import DifferentialGeometry.Topology.PiecewiseLinear.LocalMargins
