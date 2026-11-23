@@ -23,12 +23,6 @@ theorem norm_diagonal_lt : ‖diagonal‖ < 1 := by
     norm_num [Fin.sum_univ_two, diagonal, planeCoordinates]
   nlinarith [norm_nonneg diagonal]
 
-private theorem norm_planeCoordinates_symm_sq (p : ℝ × ℝ) :
-    ‖planeCoordinates.symm p‖ ^ 2 = p.1 ^ 2 + p.2 ^ 2 := by
-  rw [EuclideanSpace.real_norm_sq_eq]
-  simp only [Fin.sum_univ_two]
-  rfl
-
 noncomputable def smoothAbsCorner {ε : ℝ} (hε : 0 < ε) : (ℝ × ℝ) ≃ₜ (ℝ × ℝ) :=
   planeCoordinates.symm.toHomeomorph.trans
     ((smoothAbsNormShift hε diagonal norm_diagonal_lt).trans planeCoordinates.toHomeomorph)
@@ -49,7 +43,11 @@ private theorem smoothAbsCorner_apply_norm {ε : ℝ} (hε : 0 < ε) (p : ℝ ×
         Real.sqrt (p.1 ^ 2 + p.2 ^ 2)) / 2,
        p.2 + (Real.smoothAbs ε (Real.sqrt (p.1 ^ 2 + p.2 ^ 2)) -
         Real.sqrt (p.1 ^ 2 + p.2 ^ 2)) / 2) := by
-  rw [smoothAbsCorner_apply_norm, ← norm_planeCoordinates_symm_sq,
+  rw [smoothAbsCorner_apply_norm,
+    ← show ‖planeCoordinates.symm p‖ ^ 2 = p.1 ^ 2 + p.2 ^ 2 from by
+      rw [EuclideanSpace.real_norm_sq_eq]
+      simp only [Fin.sum_univ_two]
+      rfl,
     Real.sqrt_sq (norm_nonneg _)]
 
 theorem smoothAbsCorner_sub {ε : ℝ} (hε : 0 < ε) (p : ℝ × ℝ) :
@@ -98,7 +96,10 @@ theorem smoothAbsCorner_eq_smoothAbsQuadrant {ε : ℝ} (hε : 0 < ε)
     (p : {p : ℝ × ℝ | 0 ≤ p.1 ∧ 0 ≤ p.2}) (hp : p.val.1 = 0 ∨ p.val.2 = 0) :
     smoothAbsCorner hε p.val = (smoothAbsQuadrant hε p).val := by
   have hn : ‖planeCoordinates.symm p.val‖ = p.val.1 + p.val.2 := by
-    have hs := norm_planeCoordinates_symm_sq p.val
+    have hs : ‖planeCoordinates.symm p.val‖ ^ 2 = p.val.1 ^ 2 + p.val.2 ^ 2 := by
+      rw [EuclideanSpace.real_norm_sq_eq]
+      simp only [Fin.sum_univ_two]
+      rfl
     rcases hp with hp | hp <;> rw [hp] at hs ⊢ <;>
       nlinarith [norm_nonneg (planeCoordinates.symm p.val), p.property.1, p.property.2]
   rw [smoothAbsCorner_apply_norm, hn, smoothAbsQuadrant_apply]
@@ -152,7 +153,10 @@ theorem smoothAbsCorner_mem_complementary_quadrant_iff {ε : ℝ} (hε : 0 < ε)
 theorem smoothAbsCorner_apply_eq_self {ε : ℝ} (hε : 0 < ε) {p : ℝ × ℝ}
     (hp : ε ^ 2 ≤ p.1 ^ 2 + p.2 ^ 2) : smoothAbsCorner hε p = p := by
   have hn : ε ≤ ‖planeCoordinates.symm p‖ := by
-    have hs := norm_planeCoordinates_symm_sq p
+    have hs : ‖planeCoordinates.symm p‖ ^ 2 = p.1 ^ 2 + p.2 ^ 2 := by
+      rw [EuclideanSpace.real_norm_sq_eq]
+      simp only [Fin.sum_univ_two]
+      rfl
     nlinarith [norm_nonneg (planeCoordinates.symm p)]
   change planeCoordinates (smoothAbsNormShift hε diagonal norm_diagonal_lt
     (planeCoordinates.symm p)) = p
