@@ -5,7 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.BufferedSlabWedgePush
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSupportedMotionTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
 public import DifferentialGeometry.Topology.PiecewiseLinear.SlabWedgePush
 

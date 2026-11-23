@@ -5,7 +5,9 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.SlabWedgeConjugation
+public import DifferentialGeometry.Topology.PiecewiseLinear.BranchSlideConjugation
+public import DifferentialGeometry.Topology.PiecewiseLinear.SlabWedgePush
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSupportedMotionTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.BigonBoundaryCrossing
 public import DifferentialGeometry.Topology.PiecewiseLinear.InteriorAccess
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalArcBall

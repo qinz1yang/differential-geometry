@@ -10,7 +10,10 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ChartComplexPiece
 public import DifferentialGeometry.Topology.PiecewiseLinear.CollarInwardMap
 public import DifferentialGeometry.Topology.PiecewiseLinear.CollarNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactEmbeddingApproximation
-public import DifferentialGeometry.Topology.PiecewiseLinear.StageTransport
+public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyPolyhedral
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldApproximation
+public import DifferentialGeometry.Topology.PiecewiseLinear.PieceMap
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSupportedMotionTopology
 
 @[expose] public section
 

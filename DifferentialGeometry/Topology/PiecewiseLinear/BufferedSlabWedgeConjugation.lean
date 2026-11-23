@@ -6,9 +6,10 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.Homeomorph.ConjugateFamily
-public import DifferentialGeometry.Topology.PiecewiseLinear.SlabWedgeConjugation
+public import DifferentialGeometry.Topology.PiecewiseLinear.BranchSlideConjugation
 public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.BasedCircle
-public import DifferentialGeometry.Topology.PiecewiseLinear.BufferedSlabWedgePush
+public import DifferentialGeometry.Topology.PiecewiseLinear.SlabWedgePush
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSupportedMotionTopology
 
 @[expose] public section
 
