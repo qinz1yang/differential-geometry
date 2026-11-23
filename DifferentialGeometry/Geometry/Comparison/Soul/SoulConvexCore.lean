@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.CalibratedCoray
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
+public import DifferentialGeometry.Geometry.Comparison.Soul.SoulConvexCore.Defs
 public import DifferentialGeometry.Geometry.Geodesic.LocalGeodesic
 
 @[expose] public section
@@ -23,9 +24,6 @@ namespace DifferentialGeometry.Geometry.Topology
 section Metric
 
 variable {X : Type*} [MetricSpace X]
-
-def rayBusemannSublevel (p : X) (a : ℝ) : Set X :=
-  {x | ∀ c : ℝ≥0 → X, Isometry c → c 0 = p → busemann c x ≤ a}
 
 theorem isClosed_rayBusemannSublevel (p : X) (a : ℝ) :
     IsClosed (rayBusemannSublevel p a) := by
@@ -265,11 +263,6 @@ theorem exists_intrinsicGeodesic_eqOn_of_isGeodesicOn
       EqOn gamma (fun t => intrinsicGeodesic (I := I) g hEnorm q v (t - r)) (Icc a b) :=
   DifferentialGeometry.Geometry.Geodesic.exists_intrinsicGeodesic_eqOn_Icc
     (I := I) g hEnorm hab hgeo hcont
-
-def IsTotallyConvex (g : SmoothRiemannianMetric I M) (S : Set M) : Prop :=
-  ∀ {gamma : ℝ → M} {a b : ℝ}, a ≤ b →
-    Geodesic.IsGeodesicOn (I := I) g gamma (Icc a b) → ContinuousOn gamma (Icc a b) →
-    gamma a ∈ S → gamma b ∈ S → MapsTo gamma (Icc a b) S
 
 theorem isTotallyConvex_rayBusemannSublevel
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)

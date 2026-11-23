@@ -8634,6 +8634,7 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.SliceTangent
 public import DifferentialGeometry.Geometry.Comparison.Soul.SmoothFlowCrossing
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulConvexCore
+public import DifferentialGeometry.Geometry.Comparison.Soul.SoulConvexCore.Defs
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulDiffeomorph
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulExists
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulExterior
