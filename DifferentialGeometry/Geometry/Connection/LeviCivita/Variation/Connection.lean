@@ -1172,10 +1172,6 @@ theorem gammaEvolution_l2_le
   have habs := (sq_le_sq.mp hsquares)
   simpa [abs_of_nonneg (Real.sqrt_nonneg _), abs_of_nonneg hrhs_nonneg] using habs
 
-theorem add_sq_le_two_mul_sq_add_sq (x y : Real) :
-    (x + y) ^ 2 <= 2 * (x ^ 2 + y ^ 2) := by
-  nlinarith [sq_nonneg (x - y)]
-
 theorem metricCov_l2Sq_le
     (A D : Idx -> Idx -> Idx -> Real)
     (hcombo :
@@ -1194,7 +1190,7 @@ theorem metricCov_l2Sq_le
             rw [hcombo]
       _ <= 2 * ((D p.1 p.2.1 p.2.2) ^ 2 +
           (D p.1 p.2.2 p.2.1) ^ 2) :=
-            add_sq_le_two_mul_sq_add_sq (D p.1 p.2.1 p.2.2) (D p.1 p.2.2 p.2.1)
+            add_sq_le
   have hsum_le :
       (∑ p : Idx × Idx × Idx, (A p.1 p.2.1 p.2.2) ^ 2) <=
         ∑ p : Idx × Idx × Idx,
