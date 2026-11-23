@@ -43,7 +43,7 @@ private theorem volume_rmNormSq_le_of_mul_pow_four_le {r a : ℝ} (hr : 0 < r) (
   rw [hval, le_div_iff₀ hr4]
   linarith
 
-private theorem volume_pow_four_mul_le_one_of_le_324 {r a : ℝ} (hr : 0 < r)
+private theorem volume_div_five_pow_four_mul_le_one_of_le {r a : ℝ} (hr : 0 < r)
     (h : a ≤ 324 * (1 / r ^ 2) ^ 2) : (r / 5) ^ 4 * a ≤ 1 := by
   have hval : (r / 5) ^ 4 * (324 * (1 / r ^ 2) ^ 2) = 324 / 625 := by
     field_simp
@@ -113,7 +113,7 @@ theorem MetricComparisonOn.volume_ball_ge_of_image_parabolic_volume_bound
     have hrm := volume_rmNormSq_le_of_mul_pow_four_le hr (hcurvG s (hsub hs) y (hsmallB hy))
     have htr := C.rmNormSq_image_le_of_rmNormSq_le (G t) hcomplete p hr heps.le
       heps10 hepsK le_rfl (hsub hs) (hsrc hyr) hyr hrm
-    exact volume_pow_four_mul_le_one_of_le_324 hr htr
+    exact volume_div_five_pow_four_mul_le_one_of_le hr htr
   have hV : IsOpen (riemannianBallOf (G t) p r) :=
     isOpen_lt (Geometry.Riemannian.continuous_riemannianEDist (G t) p) continuous_const
   have hballsub : riemannianBallOf (G t) p r ⊆ riemannianClosedBallOf (G t) p r := fun y hy =>
