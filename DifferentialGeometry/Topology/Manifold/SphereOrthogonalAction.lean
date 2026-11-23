@@ -27,19 +27,18 @@ omit [FiniteDimensional ℝ E] in
 @[simp] theorem sphereMap_coe (e : E ≃ₗᵢ[ℝ] E) (x : sphere (0 : E) 1) :
     (sphereMap e x : E) = e (x : E) := rfl
 
-theorem sphereMap_contMDiff (e : E ≃ₗᵢ[ℝ] E) :
-    ContMDiff (𝓡 n) (𝓡 n) ∞ (sphereMap e) :=
-  ContMDiff.codRestrict_sphere
-    (e.toContinuousLinearMap.contMDiff.comp contMDiff_coe_sphere) _
-
 noncomputable def sphereDiffeo (e : E ≃ₗᵢ[ℝ] E) :
     sphere (0 : E) 1 ≃ₘ⟮𝓡 n, 𝓡 n⟯ sphere (0 : E) 1 where
   toFun := sphereMap e
   invFun := sphereMap e.symm
   left_inv x := Subtype.ext (by simp)
   right_inv x := Subtype.ext (by simp)
-  contMDiff_toFun := sphereMap_contMDiff (n := n) e
-  contMDiff_invFun := sphereMap_contMDiff (n := n) e.symm
+  contMDiff_toFun :=
+    ContMDiff.codRestrict_sphere
+      (e.toContinuousLinearMap.contMDiff.comp contMDiff_coe_sphere) _
+  contMDiff_invFun :=
+    ContMDiff.codRestrict_sphere
+      (e.symm.toContinuousLinearMap.contMDiff.comp contMDiff_coe_sphere) _
 
 @[simp] theorem sphereDiffeo_coe (e : E ≃ₗᵢ[ℝ] E) (x : sphere (0 : E) 1) :
     ((sphereDiffeo (n := n) e x : sphere (0 : E) 1) : E) = e (x : E) := rfl
