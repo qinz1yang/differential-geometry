@@ -133,11 +133,6 @@ local instance covariantDerivativeTensor01FiberBundle :
   Bundle.ContinuousLinearMap.fiberBundle (RingHom.id ℝ)
     E (TangentSpace I) ℝ (fun _ : M => ℝ)
 
-local instance covariantDerivativeTensor01VectorBundle :
-    VectorBundle ℝ (E →L[ℝ] ℝ) (fun x : M => TangentSpace I x →L[ℝ] ℝ) :=
-  Bundle.ContinuousLinearMap.vectorBundle (RingHom.id ℝ)
-    E (TangentSpace I) ℝ (fun _ : M => ℝ)
-
 local instance covariantDerivativeTensor02TotalSpaceTopology :
     TopologicalSpace
       (TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
