@@ -2741,7 +2741,6 @@ public import DifferentialGeometry.Analysis.Matrix.PositiveRankOne
 public import DifferentialGeometry.Analysis.Matrix.PositiveRankOneField
 public import DifferentialGeometry.Analysis.Matrix.PositiveSemidefinite
 public import DifferentialGeometry.Analysis.Matrix.Rank
-public import DifferentialGeometry.Analysis.Matrix.Rayleigh
 public import DifferentialGeometry.Analysis.Matrix.RayleighDeterminant
 public import DifferentialGeometry.Analysis.Matrix.SmoothInverse
 public import DifferentialGeometry.Analysis.Matrix.Spectrum
