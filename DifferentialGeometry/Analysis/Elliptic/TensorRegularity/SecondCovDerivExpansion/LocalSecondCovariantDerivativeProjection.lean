@@ -34,14 +34,6 @@ open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Sobolev.Chart
 
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-private lemma packageAsCc_toSection
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : Cₛ^∞⟮I; TensorRSModel r s ℝ E,
-                fun b : M => TensorRSSpace r s I b⟯) :
-    (packageAsCcExp (I := I) (M := M) g r s S).toSection = S := rfl
-
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 theorem exists_chartProjection_secondCovDeriv_eq_covDerivComponentEuclid
@@ -94,7 +86,7 @@ theorem exists_chartProjection_secondCovDeriv_eq_covDerivComponentEuclid
   have hσ'_eq_packed :
       σ' = (fun y : M => S_k_packed.toSection y) := by
     funext y
-    simp [hσ'_def, hS_k_packed_def, packageAsCc_toSection]
+    simp [hσ'_def, hS_k_packed_def, packageAsCcExp_toSection]
   have hagree_σ_σ' : ∀ᶠ y in 𝓝 b, σ y = σ' y := by
     have hU_nhds : U ∈ 𝓝 b := hU_open.mem_nhds hb_U
     refine Filter.eventually_of_mem hU_nhds (fun y hy_U => ?_)

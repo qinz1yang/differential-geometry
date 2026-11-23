@@ -148,7 +148,7 @@ def packageAsCcExp
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
-private lemma packageAsCcExp_toSection
+lemma packageAsCcExp_toSection
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : Cₛ^∞⟮I; TensorRSModel r s ℝ E,
                 fun b : M => TensorRSSpace r s I b⟯) :

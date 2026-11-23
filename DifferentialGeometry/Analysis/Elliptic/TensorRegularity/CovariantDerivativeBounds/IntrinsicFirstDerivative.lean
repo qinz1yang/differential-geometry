@@ -102,7 +102,7 @@ lemma contDiffOn_chartESectionRepr_comp_extChartAt_symm_on_chartLeviCivitaGoodSe
   exact chartE_pullback_contDiffOn_goodSet (I := I) α hB_on
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
-private lemma pouTsupport_subset_goodSet (α : M) :
+lemma pouTsupport_subset_goodSet (α : M) :
     tsupport (fun x : M =>
         ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ⊆
       chartLeviCivitaGoodSet (I := I) α := by
