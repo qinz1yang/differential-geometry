@@ -23939,7 +23939,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BigonCarrier
 public import DifferentialGeometry.Topology.PiecewiseLinear.BigonChart
 public import DifferentialGeometry.Topology.PiecewiseLinear.BigonChartTransport
 public import DifferentialGeometry.Topology.PiecewiseLinear.BigonDrag
-public import DifferentialGeometry.Topology.PiecewiseLinear.BigonDragCrossings
 public import DifferentialGeometry.Topology.PiecewiseLinear.BigonDragHomology
 public import DifferentialGeometry.Topology.PiecewiseLinear.BigonExterior
 public import DifferentialGeometry.Topology.PiecewiseLinear.BigonInvariantUpdate
