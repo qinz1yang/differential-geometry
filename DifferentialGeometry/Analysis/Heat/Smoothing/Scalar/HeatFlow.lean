@@ -3099,7 +3099,7 @@ theorem scalarForcedCoeff_hasDerivAt
         ((Real.continuous_exp.comp
           (continuous_const.mul continuous_id)).mul hf_scalar_cont)
       exact h_cont_factor.intervalIntegrable _ _
-    have h_factored := Parabolic.abstractSpectralDuhamel_integral_factor (t := s) lam_i hf_scalar h_int_factor
+    have h_factored := Parabolic.abstractSpectralDuhamel_integral_factor (t := s) lam_i hf_scalar
     change Real.exp (-lam_i * s) * c_u +
       ∫ r in (0 : ℝ)..s, Real.exp (-lam_i * (s - r)) * hf_scalar r =
       c1 s + c2 s
@@ -3231,7 +3231,7 @@ theorem scalarForcedCoeff_eq_exp_integral
             (scalarEigenFunctionLp g i)).continuous.comp hf))
     exact h_cont_factor.intervalIntegrable _ _
   have h_factored := Parabolic.abstractSpectralDuhamel_integral_factor (t := t) lam_i
-    (scalarForcingCoeff (I := I) (M := M) g f i) h_int_factor
+    (scalarForcingCoeff (I := I) (M := M) g f i)
   rw [h_factored]
 
 theorem scalarForcingCoeff_contDiff
@@ -4433,7 +4433,7 @@ private lemma scalarForcedCoeff_eq_exp_integral_on
       exact hE.mul hL
     exact ContinuousOn.intervalIntegrable_of_Icc ht (h_cont_factor.mono hU0t)
   have h_factored := Parabolic.abstractSpectralDuhamel_integral_factor (t := t) lam_i
-    (scalarForcingCoeff (I := I) (M := M) g f i) h_int_factor
+    (scalarForcingCoeff (I := I) (M := M) g f i)
   rw [h_factored]
 
 private def forcingSmoothDomain (U : Set ℝ) : Set ℝ :=
@@ -4498,7 +4498,7 @@ private lemma scalarForcedCoeff_hasDerivAt_on
         (fun r => Real.exp (lam_i * r) * hf_scalar r)
         MeasureTheory.volume 0 s := by
       exact ContinuousOn.intervalIntegrable_of_Icc hs (h_cont_integrand_on.mono hsub)
-    have h_factored := Parabolic.abstractSpectralDuhamel_integral_factor (t := s) lam_i hf_scalar h_int_factor
+    have h_factored := Parabolic.abstractSpectralDuhamel_integral_factor (t := s) lam_i hf_scalar
     change Real.exp (-lam_i * s) * c_u +
       ∫ r in (0 : ℝ)..s, Real.exp (-lam_i * (s - r)) * hf_scalar r =
       c1 s + c2 s

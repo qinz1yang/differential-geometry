@@ -88,9 +88,7 @@ lemma abstractSpectralDuhamel_exp_factor
   ring
 
 lemma abstractSpectralDuhamel_integral_factor
-    (lam : ℝ) {t : ℝ} (h : ℝ → ℝ)
-    (_h_int : IntervalIntegrable (fun s => Real.exp (lam * s) * h s)
-      MeasureTheory.volume 0 t) :
+    (lam : ℝ) {t : ℝ} (h : ℝ → ℝ) :
     ∫ s in (0 : ℝ)..t, Real.exp (-lam * (t - s)) * h s =
       Real.exp (-lam * t) * ∫ s in (0 : ℝ)..t, Real.exp (lam * s) * h s := by
   have h_eq : (fun s : ℝ => Real.exp (-lam * (t - s)) * h s) =
@@ -131,7 +129,7 @@ theorem abstractSpectralDuhamel_hasDerivAt_repr_apply
       ((Real.continuous_exp.comp
         (continuous_const.mul continuous_id)).mul hf).intervalIntegrable 0 s
     have h_factor := abstractSpectralDuhamel_integral_factor
-      (t := s) eigenvalue f h_int
+      (t := s) eigenvalue f
     change Real.exp (-eigenvalue * s) * c₀ +
       ∫ r in (0 : ℝ)..s, Real.exp (-eigenvalue * (s - r)) * f r =
         c₁ s + c₂ s
