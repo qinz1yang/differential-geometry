@@ -24560,7 +24560,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.DiskBoundaryPseudoIs
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCapping
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCellDeletion
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCollar
-public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCollarComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskContactControl
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCover
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscut
