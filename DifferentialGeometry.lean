@@ -8953,9 +8953,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.PolarCoordinates
 public import DifferentialGeometry.Geometry.Comparison.Volume.PolarExpansion
 public import DifferentialGeometry.Geometry.Comparison.Volume.PolarIntegration
 public import DifferentialGeometry.Geometry.Comparison.Volume.PolarJacobianJets
-public import DifferentialGeometry.Geometry.Comparison.Volume.PolarJacobianTaylor
 public import DifferentialGeometry.Geometry.Comparison.Volume.PolarJacobianTrace
-public import DifferentialGeometry.Geometry.Comparison.Volume.PolarTaylorRemainder
 public import DifferentialGeometry.Geometry.Comparison.Volume.PolarTwoJet
 public import DifferentialGeometry.Geometry.Comparison.Volume.ProductNoncollapse
 public import DifferentialGeometry.Geometry.Comparison.Volume.PullbackBallVolume
