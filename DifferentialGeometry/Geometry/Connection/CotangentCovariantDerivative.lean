@@ -30,8 +30,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
 def ccTensorOneForm (g : SmoothRiemannianMetric I M) (σ : SmoothCcTensor g 0 1) :
     Π b : M, TangentSpace I b →L[ℝ] ℝ :=
   fun b => cotangentToCLM (I := I)

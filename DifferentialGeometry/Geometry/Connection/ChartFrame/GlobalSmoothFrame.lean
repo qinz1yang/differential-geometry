@@ -22,8 +22,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
 theorem exists_contMDiff_section_eq_chartFrameNorm_on_nhds
     (g : SmoothRiemannianMetric I M) (α : M) {K : Set M} (hK : IsCompact K)
     (hKsub : K ⊆ (chartAt H α).source) :
