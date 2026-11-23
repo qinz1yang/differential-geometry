@@ -212,16 +212,6 @@ theorem extendLast_frontExtend_comm {p p' : ℕ} (e : Fin p ≃ Fin p') :
           (Fin.succ_castSucc j').symm,
         frontExtendEquiv_succ, extendLastEquiv_castSucc, Fin.succ_castSucc]
 
-omit [Fintype Idx] [DecidableEq Idx] in
-private theorem update_comp_equiv' {α β : Type*} [DecidableEq α] [DecidableEq β]
-    (g : β → Idx) (e : α ≃ β) (s : α) (sv : β) (hsv : e s = sv) (a : Idx) :
-    (fun i => Function.update g sv a (e i)) = Function.update (fun i => g (e i)) s a := by
-  subst hsv
-  funext i
-  by_cases h : i = s
-  · subst h; simp only [Function.update_self]
-  · rw [Function.update_of_ne (fun he => h (e.injective he)), Function.update_of_ne h]
-
 omit [DecidableEq Idx] in
 theorem covDerivStepCompU_compReindex {p p' : ℕ} (e₀ : Fin p ≃ Fin p')
     (ext : (Fin (p + 1) → Idx) → Idx → Real) (chr : Idx → Idx → Idx → Real)
@@ -239,11 +229,13 @@ theorem covDerivStepCompU_compReindex {p p' : ℕ} (e₀ : Fin p ≃ Fin p')
   · congr 1
     rw [← Equiv.sum_comp e₀]
     refine Finset.sum_congr rfl fun t _ => Finset.sum_congr rfl fun a _ => ?_
-    rw [update_comp_equiv' (Fin.tail n) (extendLastEquiv e₀) (Fin.castSucc t)
-      (Fin.castSucc (e₀ t)) (extendLastEquiv_castSucc e₀ t) a]
+    simp only [Function.update_apply_equiv_apply, ← extendLastEquiv_castSucc e₀ t,
+      Equiv.symm_apply_apply]
+    rfl
   · refine Finset.sum_congr rfl fun a _ => ?_
-    rw [update_comp_equiv' (Fin.tail n) (extendLastEquiv e₀) (Fin.last p)
-      (Fin.last p') (extendLastEquiv_last e₀) a]
+    simp only [Function.update_apply_equiv_apply, ← extendLastEquiv_last e₀,
+      Equiv.symm_apply_apply]
+    rfl
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [IsManifold I 1 M]
     [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] [DecidableEq Idx] in
