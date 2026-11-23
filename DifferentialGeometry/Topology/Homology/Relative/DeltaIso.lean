@@ -3,7 +3,6 @@ module
 public import Mathlib.Data.Set.Function
 public import DifferentialGeometry.Topology.Homology.Relative.PairVanishing
 public import DifferentialGeometry.Topology.Homology.Spheres.SphereHomology
-public import DifferentialGeometry.Topology.Homology.MayerVietoris.OpenRelative
 
 @[expose] public section
 
