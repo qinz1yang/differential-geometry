@@ -117,8 +117,8 @@ private theorem radius_pow_le_integral_normal_sq_of_annular_bound : ∀ (n ℓ :
           ∫ x in closedBall ζ (3 * s), ‖(x - ζ) - p x (x - ζ)‖ ^ 2 ∂μ := by
         field_simp
 
-private theorem integral_normal_sq_le_of_cone : ∀ (n ℓ : ℕ) (μ : Measure (EuclideanSpace ℝ (Fin (n + ℓ)))) (p : EuclideanSpace ℝ (Fin (n + ℓ)) → (EuclideanSpace ℝ (Fin (n + ℓ)) →L[ℝ] EuclideanSpace ℝ (Fin (n + ℓ)))) (T : Submodule ℝ (EuclideanSpace ℝ (Fin (n + ℓ)))) (F : Set (EuclideanSpace ℝ (Fin (n + ℓ)))) (ζ : EuclideanSpace ℝ (Fin (n + ℓ))) (s ε : ℝ), 0 < s → AEStronglyMeasurable p μ → (∀ x, ‖p x‖ ≤ 1) → MeasurableSet F → μ (closedBall ζ (3 * s)) ≠ ⊤ → (∀ x ∈ F, ‖(x - ζ) - T.starProjection (x - ζ)‖ ≤ ε * ‖x - ζ‖) → ∫ x in closedBall ζ (3 * s), ‖(x - ζ) - p x (x - ζ)‖ ^ 2 ∂μ ≤ 18 * s ^ 2 * (ε ^ 2 * (μ (closedBall ζ (3 * s))).toReal + (μ (closedBall ζ (3 * s) \ F)).toReal + ∫ x in closedBall ζ (3 * s), (p x - T.starProjection).hilbertSchmidtInner (p x - T.starProjection) ∂μ) := by
-  intro n ℓ μ p T F ζ s ε hs hp hpb hF hfin hslope
+private theorem integral_normal_sq_le_of_cone : ∀ (n ℓ : ℕ) (μ : Measure (EuclideanSpace ℝ (Fin (n + ℓ)))) (p : EuclideanSpace ℝ (Fin (n + ℓ)) → (EuclideanSpace ℝ (Fin (n + ℓ)) →L[ℝ] EuclideanSpace ℝ (Fin (n + ℓ)))) (T : Submodule ℝ (EuclideanSpace ℝ (Fin (n + ℓ)))) (F : Set (EuclideanSpace ℝ (Fin (n + ℓ)))) (ζ : EuclideanSpace ℝ (Fin (n + ℓ))) (s ε : ℝ), AEStronglyMeasurable p μ → (∀ x, ‖p x‖ ≤ 1) → MeasurableSet F → μ (closedBall ζ (3 * s)) ≠ ⊤ → (∀ x ∈ F, ‖(x - ζ) - T.starProjection (x - ζ)‖ ≤ ε * ‖x - ζ‖) → ∫ x in closedBall ζ (3 * s), ‖(x - ζ) - p x (x - ζ)‖ ^ 2 ∂μ ≤ 18 * s ^ 2 * (ε ^ 2 * (μ (closedBall ζ (3 * s))).toReal + (μ (closedBall ζ (3 * s) \ F)).toReal + ∫ x in closedBall ζ (3 * s), (p x - T.starProjection).hilbertSchmidtInner (p x - T.starProjection) ∂μ) := by
+  intro n ℓ μ p T F ζ s ε hp hpb hF hfin hslope
   have hcont := continuous_hilbertSchmidtInner_self (m := n + ℓ)
   have hHS := hilbertSchmidtInner_bounds (m := n + ℓ)
   have hPn : ‖T.starProjection‖ ≤ 1 := Submodule.starProjection_norm_le T
@@ -549,7 +549,7 @@ private theorem exists_hole_bound_of_lipschitzWith : ∀ (n ℓ : ℕ), 1 ≤ n 
   have hslope := norm_sub_starProjection_rotatedPlane_le_of_lipschitzWith n ℓ q f hε hf
   have hU2 := integral_normal_sq_le_of_cone n ℓ V.weight (fun x => (P x).starProjection)
     (rotatedPlane q)
-    (q '' graphOver f univ) ζ s ε hs hmeas hpb hFcl.measurableSet hfin
+    (q '' graphOver f univ) ζ s ε hmeas hpb hFcl.measurableSet hfin
     (fun x hx => hslope x hx ζ hζF)
   have hm3 : (V.weight (closedBall ζ (3 * s))).toReal ≤ 2 * ω * (3 * s) ^ n :=
     ENNReal.toReal_le_of_le_ofReal (by positivity) (hDi ζ hζ3 (3 * s) (by positivity) h3s_le)
