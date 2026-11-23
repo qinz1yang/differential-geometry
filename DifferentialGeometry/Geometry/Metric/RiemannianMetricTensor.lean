@@ -68,20 +68,11 @@ variable {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
 variable (n : WithTop ℕ∞)
 variable (M : Type*) [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
 
-noncomputable def toTensor02CurryCLM :
-    (E →L[ℝ] ℝ) →L[ℝ] ContinuousMultilinearMap ℝ (fun _ : Fin 1 => E) ℝ :=
-  (continuousMultilinearCurryFin1 ℝ E ℝ).symm.toContinuousLinearMap
-
-noncomputable def toTensor02UncurryCLM :
-    (E →L[ℝ] ContinuousMultilinearMap ℝ (fun _ : Fin 1 => E) ℝ) →L[ℝ]
-      ContinuousMultilinearMap ℝ (fun _ : Fin 2 => E) ℝ :=
-  (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin 2 => E) ℝ).symm.toContinuousLinearMap
-
 noncomputable def toTensor02Fiber {x : M}
     (A : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) :
     Tensor0SSpace 2 I x :=
   (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x).symm
-    ((toTensor02CurryCLM (E := E)).comp A).uncurryLeft
+    ((((continuousMultilinearCurryFin1 ℝ E ℝ).symm.toContinuousLinearMap)).comp A).uncurryLeft
 
 private lemma to02Tensor_trivialization_eq {x₀ x : M}
     (A : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)
@@ -90,16 +81,16 @@ private lemma to02Tensor_trivialization_eq {x₀ x : M}
       (fun y => Tensor0SBundle.Tensor0SSpace 2 I y) x₀
       ⟨x, toTensor02Fiber (I := I) (M := M) A⟩).2
       =
-    (toTensor02UncurryCLM (E := E)) ((toTensor02CurryCLM (E := E)).comp
+    (((continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin 2 => E) ℝ).symm.toContinuousLinearMap)) ((((continuousMultilinearCurryFin1 ℝ E ℝ).symm.toContinuousLinearMap)).comp
       ((trivializationAt (E →L[ℝ] E →L[ℝ] ℝ)
       (fun y => TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ) x₀ ⟨x, A⟩).2)) := by
   let e₀ := trivializationAt E (TangentSpace I) x₀
   rw [show toTensor02Fiber (I := I) (M := M) A =
-      ((toTensor02CurryCLM (E := E)).comp A).uncurryLeft from
+      ((((continuousMultilinearCurryFin1 ℝ E ℝ).symm.toContinuousLinearMap)).comp A).uncurryLeft from
     tensor0SSpaceFiberContinuousLinearEquiv_symm_apply (I := I) 2 x _]
   ext m
   change (((e₀.continuousMultilinearMap ℝ 2)
-      ⟨x, ((toTensor02CurryCLM (E := E)).comp
+      ⟨x, ((((continuousMultilinearCurryFin1 ℝ E ℝ).symm.toContinuousLinearMap)).comp
         A).uncurryLeft⟩).2) m = _
   rw [_root_.Bundle.Trivialization.continuousMultilinearMap_apply]
   simp only [ContinuousMultilinearMap.compContinuousLinearMap_apply,
@@ -109,10 +100,10 @@ private lemma to02Tensor_trivialization_eq {x₀ x : M}
     rw [hom_trivializationAt_baseSet]
     exact ⟨hx, by simp⟩
   rw [hom_trivializationAt_apply]
-  change (toTensor02CurryCLM (E := E)) (A
+  change (((continuousMultilinearCurryFin1 ℝ E ℝ).symm.toContinuousLinearMap)) (A
       ((Trivialization.symmL ℝ e₀ x) (m 0)))
       (Fin.tail fun i => (Trivialization.symmL ℝ e₀ x) (m i)) =
-    (toTensor02CurryCLM (E := E)) (ContinuousLinearMap.inCoordinates E (TangentSpace I) (E →L[ℝ] ℝ)
+    (((continuousMultilinearCurryFin1 ℝ E ℝ).symm.toContinuousLinearMap)) (ContinuousLinearMap.inCoordinates E (TangentSpace I) (E →L[ℝ] ℝ)
       (fun y => TangentSpace I y →L[ℝ] ℝ) x₀ x x₀ x
       A (m 0))
       (Fin.tail m)
@@ -146,8 +137,8 @@ theorem contMDiffOn_toTensor0S {S : Set ℝ}
   intro p₀ hp₀
   rw [_root_.Bundle.contMDiffWithinAt_totalSpace]
   refine ⟨contMDiffWithinAt_fst, ?_⟩
-  let eCLM := toTensor02CurryCLM (E := E)
-  let uCLM := toTensor02UncurryCLM (E := E)
+  let eCLM := ((continuousMultilinearCurryFin1 ℝ E ℝ).symm.toContinuousLinearMap)
+  let uCLM := ((continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin 2 => E) ℝ).symm.toContinuousLinearMap)
   have htriv := (_root_.Bundle.contMDiffWithinAt_totalSpace
     (F := E →L[ℝ] E →L[ℝ] ℝ)
     (E := fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)).mp
@@ -190,8 +181,8 @@ def _root_.Bundle.ContMDiffRiemannianMetric.toTensor0S
   unfold Tensor0SBundle.Tensor0SField
   letI := Tensor0SBundle.tensor0SBundleTopology
     (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
-  let eCLM := toTensor02CurryCLM (E := E)
-  let uCLM := toTensor02UncurryCLM (E := E)
+  let eCLM := ((continuousMultilinearCurryFin1 ℝ E ℝ).symm.toContinuousLinearMap)
+  let uCLM := ((continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin 2 => E) ℝ).symm.toContinuousLinearMap)
   let gI := _root_.Bundle.ContMDiffRiemannianMetric.inner g
   exact ⟨fun x => toTensor02Fiber (I := I) (M := M) (gI x), by
     rcases hM with ⟨⟩
