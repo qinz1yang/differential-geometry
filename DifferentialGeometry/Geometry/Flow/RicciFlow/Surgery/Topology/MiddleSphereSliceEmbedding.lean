@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MiddleSphereSliceEmbedding.Defs
 public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierCollaredStarCover
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
@@ -17,10 +18,6 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-
-def middleLevel : Icc (-2 : ℝ) 2 := ⟨0, by norm_num⟩
-
-def middleSphereSlice : Sphere 2 → TubeDomain := fun y => (y, middleLevel)
 
 @[simp] theorem middleSphereSlice_apply (y : Sphere 2) :
     middleSphereSlice y = (y, middleLevel) := rfl
@@ -82,9 +79,6 @@ theorem range_tube_middleSphereSlice (a : T.Index) :
 theorem isEmbedding_tube_middleSphereSlice (a : T.Index) :
     IsEmbedding (fun y : Sphere 2 => T.tube a (middleSphereSlice y)) :=
   (T.embedding a).comp isEmbedding_middleSphereSlice
-
-def middleSphereSliceSmoothEmbedding : Prop :=
-  IsSmoothEmbedding (𝓡 2) ((𝓡 2).prod (𝓡∂ 1)) ∞ middleSphereSlice
 
 section Smooth
 
