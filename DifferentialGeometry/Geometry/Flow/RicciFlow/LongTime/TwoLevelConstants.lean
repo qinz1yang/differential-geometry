@@ -108,14 +108,6 @@ def enlargedFirstClosedTermThreshold (Γ : ClosedBirthConstants) : ℝ :=
 def enlargedSecondClosedTermThreshold (Γ : ClosedBirthConstants) : ℝ :=
   max (secondStandardAdditionalCeiling.{u} Γ) (1200000 * p6BadC.{u} Γ)
 
-theorem two_level_C1_standard_le_enlarged (Γ : ClosedBirthConstants) :
-    firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ ≤ firstClosedTermCeiling.{u} enlargedFirstClosedTermThreshold.{u} Γ :=
-  max_le_max le_rfl (le_max_left _ _)
-
-theorem two_level_C2_standard_le_enlarged (Γ : ClosedBirthConstants) :
-    secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ ≤ secondClosedTermCeiling.{u} enlargedSecondClosedTermThreshold.{u} Γ :=
-  max_le_max le_rfl (le_max_left _ _)
-
 theorem two_mul_bad_le (Γ : ClosedBirthConstants) :
     2 * (max (p6BadC.{u} Γ) 9 + Real.sqrt (p6BadC.{u} Γ)) ≤
       firstClosedTermCeiling.{u} enlargedFirstClosedTermThreshold.{u} Γ :=
