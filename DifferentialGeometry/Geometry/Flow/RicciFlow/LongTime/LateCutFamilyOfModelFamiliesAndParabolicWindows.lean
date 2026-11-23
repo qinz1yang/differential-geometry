@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProf
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KcapPt
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kcore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionScaleRelaxation
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutFamilyOfBufferedCores
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AmbientSliceThin
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PointwiseCurvatureDerivativeBoundBeyondTransition
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardParabolicSeedScaledTraceRadius
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSlicePinching

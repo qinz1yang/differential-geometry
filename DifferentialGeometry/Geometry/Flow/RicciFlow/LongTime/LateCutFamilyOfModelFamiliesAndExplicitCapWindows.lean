@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HtraceU
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kcore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionScaleRelaxation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedHyperbolicOnFixedBalls
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutFamilyOfBufferedCores
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AmbientSliceThin
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroPointwiseK
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardParabolicSeedScaledTraceRadius
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSlicePinching

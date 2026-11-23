@@ -12,7 +12,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalSli
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmoothFlowFamilyWithEinsteinDefectFromEarlierTime
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HLowMain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalHyperbolicPresentationFromWeakNoncollapsing
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalHyperbolicStability
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalHyperbolicStabilityFromShi
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionFromNoCapWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Hfam
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HnegDefect
@@ -22,7 +22,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kcore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegionalTracedRegions
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionScaleRelaxation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedHyperbolicOnFixedBalls
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutFamilyOfBufferedCores
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AmbientSliceThin
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroPointwiseK
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardParabolicSeedScaledTraceRadius
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickSeedBridge
