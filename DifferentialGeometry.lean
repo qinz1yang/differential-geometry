@@ -16005,6 +16005,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Para
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PoincareControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PoincareStandardDiscarded
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PoincareStandardDiscardedModels
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PoincareStandardGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PostCover
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PreparedCapBallCurvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PresentedStaticCapHistory
