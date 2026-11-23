@@ -1,6 +1,9 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Metric
+public import DifferentialGeometry.Geometry.Neck.StaticCap
 import all Mathlib.Data.Nat.Find
 
 @[expose] public section

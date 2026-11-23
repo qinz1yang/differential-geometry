@@ -1,7 +1,10 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.Inequalities.Elementary
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Metric
+public import DifferentialGeometry.Geometry.Neck.StaticCap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRescaling
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Field.Basic
