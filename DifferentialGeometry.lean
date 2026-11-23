@@ -11631,7 +11631,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrNatural
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkRigidity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkTransfer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedBirthAccuracyReserve
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedBirthConstantsAccuracy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedBirthConstantsStrong
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedSlabVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedSlabVolumeSequence
