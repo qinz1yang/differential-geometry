@@ -28,20 +28,17 @@ variable [T2Space M] [I.Boundaryless]
 private def lineOne (x : Real) : TangentSpace (modelWithCornersSelf Real Real) x :=
   1
 
-private theorem lineOne_contMDiff :
-    ContMDiff (modelWithCornersSelf Real Real)
-      ((modelWithCornersSelf Real Real).prod
-        (modelWithCornersSelf Real Real)) ∞
-      (T% lineOne) :=
-  contMDiff_vectorSpace_iff_contDiff.mpr contDiff_const
-
 private theorem lineOne_parallel (s a : Real) :
     (Connection.leviCivitaConnection (I := modelWithCornersSelf Real Real)
       (euclideanMetric (E := Real))).toFun lineOne s a = 0 := by
   let U : (q : Real) → TangentSpace (modelWithCornersSelf Real Real) q := lineOne
   have hU : MDiffAt (T% U) s := by
     have hU' : CMDiff ∞ (T% U) := by
-      simpa [U] using lineOne_contMDiff
+      simpa [U] using (contMDiff_vectorSpace_iff_contDiff.mpr contDiff_const :
+  ContMDiff (modelWithCornersSelf Real Real)
+    ((modelWithCornersSelf Real Real).prod
+      (modelWithCornersSelf Real Real)) ∞
+    (T% lineOne))
     exact hU'.mdifferentiableAt (by simp)
   have hmc := (Connection.leviCivitaConnection_isMetricCompatible
     (I := modelWithCornersSelf Real Real) (euclideanMetric (E := Real)))
@@ -107,7 +104,11 @@ private theorem verticalUnit_contMDiff :
       ((modelWithCornersSelf Real Real).prod
         (modelWithCornersSelf Real Real)) ∞
       (T% W) := by
-    simpa [W] using lineOne_contMDiff
+    simpa [W] using (contMDiff_vectorSpace_iff_contDiff.mpr contDiff_const :
+  ContMDiff (modelWithCornersSelf Real Real)
+    ((modelWithCornersSelf Real Real).prod
+      (modelWithCornersSelf Real Real)) ∞
+    (T% lineOne))
   have hpair : ContMDiff (I.prod (modelWithCornersSelf Real Real))
       ((I.prod (modelWithCornersSelf Real E)).prod
         ((modelWithCornersSelf Real Real).prod
@@ -133,7 +134,7 @@ private theorem verticalUnit_parallel
     ⟨fun _ => 0, contMDiff_zeroSection Real (TangentSpace I)⟩
   let W : ContMDiffSection (modelWithCornersSelf Real Real) Real ∞
       (TangentSpace (modelWithCornersSelf Real Real) : Real → Type _) :=
-    ⟨lineOne, lineOne_contMDiff⟩
+    ⟨lineOne, contMDiff_vectorSpace_iff_contDiff.mpr contDiff_const⟩
   have hZ : (Connection.leviCivitaConnection (I := I) g).toFun
       (⇑Z) x.1 v.1 = 0 := by
     change (Connection.leviCivitaConnection (I := I) g).toFun
