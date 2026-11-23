@@ -8647,9 +8647,7 @@ public import DifferentialGeometry.Geometry.Comparison.Splitting.AffineFlowIsome
 public import DifferentialGeometry.Geometry.Comparison.Splitting.AffineFlowRegularity
 public import DifferentialGeometry.Geometry.Comparison.Splitting.AffineFunctionFlow
 public import DifferentialGeometry.Geometry.Comparison.Splitting.AffineFunctionNormalForm
-public import DifferentialGeometry.Geometry.Comparison.Splitting.AffineFunctionProduct
 public import DifferentialGeometry.Geometry.Comparison.Splitting.AffineFunctionSplitting
-public import DifferentialGeometry.Geometry.Comparison.Splitting.AffineZeroLevelCharts
 public import DifferentialGeometry.Geometry.Comparison.Splitting.AffineZeroLevelCompleteness
 public import DifferentialGeometry.Geometry.Comparison.Splitting.AffineZeroLevelMetric
 public import DifferentialGeometry.Geometry.Comparison.Splitting.AxisDirections
