@@ -6,7 +6,7 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleClosedCover
-public import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellRestrictionE
+public import DifferentialGeometry.Topology.PiecewiseLinear.CutExhaustion
 public import DifferentialGeometry.Topology.PiecewiseLinear.GraphMarkedPoints
 
 @[expose] public section

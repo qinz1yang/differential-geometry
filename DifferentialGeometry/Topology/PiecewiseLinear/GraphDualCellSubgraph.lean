@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryMonotonicity
 public import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellSurface
 public import DifferentialGeometry.Topology.PiecewiseLinear.SplittingDiskRim
-public import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellRestrictionE
+public import DifferentialGeometry.Topology.PiecewiseLinear.CutExhaustion
 
 @[expose] public section
 
