@@ -30,16 +30,6 @@ variable {g₀ : SmoothRiemannianMetric I M} {τ : ℝ} (P : FlowTo (I := I) (M 
   {T B : ℝ}
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] [CompactSpace M] in
-private theorem flowTo_slab (hTτ : T < τ) :
-    Icc 0 T ⊆ (RealTimeInterval.closedOpen 0 τ P.time_pos).carrier :=
-  fun _ ht => ⟨ht.1, lt_of_le_of_lt ht.2 hTτ⟩
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] [CompactSpace M] in
-private theorem flowTo_regular (hTτ : T < τ) :
-    Ioo 0 T ⊆ (RealTimeInterval.closedOpen 0 τ P.time_pos).regular :=
-  fun _ ht => ⟨ht.1, lt_trans ht.2 hTτ⟩
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] [CompactSpace M] in
 private theorem flowTo_rmNormSq_scaled (hB : 0 < B)
     (hcurv : ∀ t ∈ Icc 0 T, ∀ x : M,
       Real.sqrt (Tensor0SBundle.normSq0S (P.S.base.metric t) x 4
@@ -65,7 +55,10 @@ theorem inner_le_exp_mul_inner_of_flowTo (hTτ : T < τ) (hB : 0 < B)
         (P.S.base.metric s₂).inner y v v := by
   have hρ : 0 < (Real.sqrt B)⁻¹ := inv_pos.mpr (Real.sqrt_pos.mpr hB)
   have h := Perelman.inner_le_exp_mul_inner_of_rmNormSq_le (I := I) P.isSolution hρ
-    (flowTo_slab P hTτ) (flowTo_regular P hTτ)
+    (show Icc 0 T ⊆ (RealTimeInterval.closedOpen 0 τ P.time_pos).carrier from
+      Set.Icc_subset_Ico_right hTτ)
+    (show Ioo 0 T ⊆ (RealTimeInterval.closedOpen 0 τ P.time_pos).regular from
+      Set.Ioo_subset_Ioo_right hTτ.le)
     (fun u hu => flowTo_rmNormSq_scaled P hB hcurv u hu y) hs₁ hs₂ v
   have hρ2 : (Module.finrank ℝ E : ℝ) ^ 2 / (Real.sqrt B)⁻¹ ^ 2 =
       (Module.finrank ℝ E : ℝ) ^ 2 * B := by
@@ -117,7 +110,10 @@ theorem ofReal_le_volume_univ_of_flowTo (hTτ : T < τ) (hB : 0 < B)
   have h0 : (0 : ℝ) ∈ Icc 0 T := ⟨le_rfl, ht.1.trans ht.2⟩
   have hρ : 0 < (Real.sqrt B)⁻¹ := inv_pos.mpr (Real.sqrt_pos.mpr hB)
   have hdist := Perelman.riemannianVolumeMeasure_le_exp_mul_of_rmNormSq_le (I := I) P.isSolution
-    hρ (flowTo_slab P hTτ) (flowTo_regular P hTτ) MeasurableSet.univ
+    hρ (show Icc 0 T ⊆ (RealTimeInterval.closedOpen 0 τ P.time_pos).carrier from
+      Set.Icc_subset_Ico_right hTτ)
+    (show Ioo 0 T ⊆ (RealTimeInterval.closedOpen 0 τ P.time_pos).regular from
+      Set.Ioo_subset_Ioo_right hTτ.le) MeasurableSet.univ
     (fun u hu y _ => flowTo_rmNormSq_scaled P hB hcurv u hu y) (subset_refl Set.univ) h0 ht
   have hρ2 : (Module.finrank ℝ E : ℝ) ^ 3 / (Real.sqrt B)⁻¹ ^ 2 * |0 - t| =
       (Module.finrank ℝ E : ℝ) ^ 3 * B * t := by
