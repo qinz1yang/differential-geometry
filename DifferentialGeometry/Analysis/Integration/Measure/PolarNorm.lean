@@ -22,10 +22,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 def radialTruncation (v : E) : E := (max 1 ‖v‖)⁻¹ • v
 
-private theorem continuous_radialTruncation : Continuous (radialTruncation (E := E)) := by
-  exact ((continuous_const.max continuous_norm).inv₀
-    (fun x ↦ ne_of_gt (lt_of_lt_of_le zero_lt_one (le_max_left 1 ‖x‖)))).smul continuous_id
-
 private theorem radialTruncation_zero : radialTruncation (0 : E) = 0 := by
   simp [radialTruncation]
 
@@ -71,7 +67,7 @@ theorem measureReal_univ_le_of_unit_polar_tests
   obtain ⟨g, hgc, hge, hgt, hgi⟩ :=
     hνint.exists_hasCompactSupport_integral_sub_le (half_pos hε)
   let f : C_c(X, E) :=
-    ⟨⟨fun x ↦ radialTruncation (g x), continuous_radialTruncation.comp hgt⟩,
+    ⟨⟨fun x ↦ radialTruncation (g x), (((continuous_const.max continuous_norm).inv₀ (fun x ↦ ne_of_gt (lt_of_lt_of_le zero_lt_one (le_max_left 1 ‖x‖)))).smul continuous_id).comp hgt⟩,
       hgc.comp_left radialTruncation_zero⟩
   have hfunit : ∀ x, ‖f x‖ ≤ 1 := fun x ↦ norm_radialTruncation_le_one (g x)
   have hfi : Integrable f μ := f.integrable
