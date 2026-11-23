@@ -71,9 +71,6 @@ theorem f_outer' {z : ℂ} (h0 : 0 < ‖z‖) (hz : ‖z‖ < D.apexRadius 2) :
     z ∈ D.U ∧ D.f z = compactOuterGerm σ.p₃ z :=
   D.f_outer z h0 hz
 
-theorem continuousAt_f {z : ℂ} (hz : z ∈ D.U) : ContinuousAt D.f z :=
-  (D.contDiffOn_f.continuousOn.continuousAt (D.isOpen_U.mem_nhds hz))
-
 end ClosedTriangle
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert
