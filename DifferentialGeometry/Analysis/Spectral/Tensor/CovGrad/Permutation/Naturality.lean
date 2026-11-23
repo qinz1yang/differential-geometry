@@ -269,9 +269,9 @@ private lemma localSlotCLM_comp_perm
     rw [Equiv.apply_symm_apply,
       DifferentialGeometry.Geometry.Connection.localSlotCLM_self,
       DifferentialGeometry.Geometry.Connection.localSlotCLM_self]
-  · rw [DifferentialGeometry.Geometry.Connection.localSlotCLM_other s k Φ
-        (by intro h; exact hi (by rw [← Equiv.symm_apply_apply σ i, h])),
-      DifferentialGeometry.Geometry.Connection.localSlotCLM_other s (σ.symm k) Φ hi]
+  · simp only [DifferentialGeometry.Geometry.Connection.slotCLM]
+    rw [ite_eq_right (by intro h; exact hi (by rw [← Equiv.symm_apply_apply σ i, h])),
+      ite_eq_right hi]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in

@@ -504,9 +504,9 @@ private lemma localSlotCLM_castAdd_castAdd {b : M} (p q : ℕ) (k₀ : Fin p)
   by_cases hj : j = k₀
   · subst hj
     rw [localSlotCLM_self, localSlotCLM_self]
-  · rw [localSlotCLM_other (I := I) (p + q) (Fin.castAdd q k₀) Φ
-        (by intro h; exact hj (Fin.castAdd_injective p q h)),
-      localSlotCLM_other (I := I) p k₀ Φ hj]
+  · simp only [Geometry.Connection.slotCLM]
+    rw [ite_eq_right (by intro h; exact hj (Fin.castAdd_injective p q h)),
+      ite_eq_right hj]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M]
     [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
@@ -514,7 +514,7 @@ private lemma localSlotCLM_castAdd_natAdd {b : M} (p q : ℕ) (k₀ : Fin p)
     (Φ : TangentSpace I b →L[ℝ] TangentSpace I b) (j : Fin q) :
     Geometry.Connection.slotCLM (I := I) (p + q) (Fin.castAdd q k₀) Φ (Fin.natAdd p j) =
       ContinuousLinearMap.id ℝ (TangentSpace I b) := by
-  rw [localSlotCLM_other (I := I) (p + q) (Fin.castAdd q k₀) Φ]
+  rw [Geometry.Connection.slotCLM, ite_eq_right]
   intro h
   exact absurd h.symm (fin_castAdd_ne_natAdd p q k₀ j)
 
@@ -524,7 +524,7 @@ private lemma localSlotCLM_natAdd_castAdd {b : M} (p q : ℕ) (k₀ : Fin q)
     (Φ : TangentSpace I b →L[ℝ] TangentSpace I b) (j : Fin p) :
     Geometry.Connection.slotCLM (I := I) (p + q) (Fin.natAdd p k₀) Φ (Fin.castAdd q j) =
       ContinuousLinearMap.id ℝ (TangentSpace I b) := by
-  rw [localSlotCLM_other (I := I) (p + q) (Fin.natAdd p k₀) Φ]
+  rw [Geometry.Connection.slotCLM, ite_eq_right]
   intro h
   exact absurd h (fin_castAdd_ne_natAdd p q j k₀)
 
@@ -537,9 +537,9 @@ private lemma localSlotCLM_natAdd_natAdd {b : M} (p q : ℕ) (k₀ : Fin q)
   by_cases hj : j = k₀
   · subst hj
     rw [localSlotCLM_self, localSlotCLM_self]
-  · rw [localSlotCLM_other (I := I) (p + q) (Fin.natAdd p k₀) Φ
-        (by intro h; exact hj (Fin.natAdd_injective q p h)),
-      localSlotCLM_other (I := I) q k₀ Φ hj]
+  · simp only [Geometry.Connection.slotCLM]
+    rw [ite_eq_right (by intro h; exact hj (Fin.natAdd_injective q p h)),
+      ite_eq_right hj]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in

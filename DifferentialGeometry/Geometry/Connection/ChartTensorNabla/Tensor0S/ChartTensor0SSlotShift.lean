@@ -34,15 +34,6 @@ omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [SigmaComp
   unfold slotCLM
   simp
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [SigmaCompactSpace M]
-    [T2Space M] in
-lemma localSlotCLM_other (s : ℕ) {b : M}
-    (k : Fin s) (Φ : TangentSpace I b →L[ℝ] TangentSpace I b)
-    {i : Fin s} (h : i ≠ k) :
-    slotCLM (I := I) s k Φ i = ContinuousLinearMap.id ℝ (TangentSpace I b) := by
-  unfold slotCLM
-  simp [h]
-
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 lemma chartTensor0SSlotCorrection_eq_localSlotCLM_compose (s : ℕ)
     (g : SmoothRiemannianMetric I M) (α : M)
@@ -96,7 +87,7 @@ private lemma slot_shift_tuple_eq (s : ℕ) {b : M}
         ((Fin.cons w m : Fin (s + 1) → TangentSpace I b) 0) =
       (Fin.cons w _ : Fin (s + 1) → TangentSpace I b) 0
     rw [hL_cons, hR_cons]
-    rw [localSlotCLM_other (I := I) (s + 1) k.succ Φ h_ne]
+    simp only [slotCLM, ite_eq_right h_ne]
     rfl
   · intro j
     have hL_cons : (Fin.cons w m : Fin (s + 1) → TangentSpace I b) j.succ = m j :=

@@ -71,23 +71,6 @@ def slotCLM (s : ℕ) {b : M}
     (i : Fin s) : TangentSpace I b →L[ℝ] TangentSpace I b :=
   if i = k then Φ else ContinuousLinearMap.id ℝ (TangentSpace I b)
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [SigmaCompactSpace M]
-    [T2Space M] in
-private lemma slotCLM_self (s : ℕ) {b : M}
-    (k : Fin s) (Φ : TangentSpace I b →L[ℝ] TangentSpace I b) :
-    slotCLM (I := I) s k Φ k = Φ := by
-  unfold slotCLM
-  simp
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [SigmaCompactSpace M]
-    [T2Space M] in
-private lemma slotCLM_other (s : ℕ) {b : M}
-    (k : Fin s) (Φ : TangentSpace I b →L[ℝ] TangentSpace I b)
-    {i : Fin s} (h : i ≠ k) :
-    slotCLM (I := I) s k Φ i = ContinuousLinearMap.id ℝ (TangentSpace I b) := by
-  unfold slotCLM
-  simp [h]
-
 def chartTensor0SSlotCorrection (s : ℕ) (g : SmoothRiemannianMetric I M)
     (α : M) (T : Π b' : M, Tensor0SSpace s I b')
     (X : Π b' : M, TangentSpace I b') (b : M) (k : Fin s) :
