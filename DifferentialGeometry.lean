@@ -11518,7 +11518,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLat
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateCoreGap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateCoreJointCoarse
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateCoreJointGap
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateCoreOfLateHamiltonIvey
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateCoreReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateCoreSelection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateReduction
