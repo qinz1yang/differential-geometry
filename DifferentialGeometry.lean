@@ -3339,7 +3339,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.ThirdWeakDerivat
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.TimeDerivativeEstimate
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.TimeDerivativeUniqueness
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.TimeRegularity
-public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.VariableMassUniqueness
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakCompactness
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakDensity.SpatialTimeDerivatives
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakDensity.TimeDerivatives
