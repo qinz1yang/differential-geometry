@@ -25,12 +25,6 @@ def earlyCylinder (t : ℝ) (x : V) : Set (ℝ × V) :=
 
 omit [InnerProductSpace ℝ V]
   [FiniteDimensional ℝ V]
-  [Nontrivial V] in
-private theorem earlyCylinder_meas (t : ℝ) (x : V) :
-    MeasurableSet (earlyCylinder t x) :=
-  measurableSet_Ioc.prod measurableSet_ball
-omit [InnerProductSpace ℝ V]
-  [FiniteDimensional ℝ V]
   [MeasurableSpace V]
   [BorelSpace V]
   [Nontrivial V] in
@@ -146,7 +140,7 @@ theorem heatEarlyNear_norm {T t : ℝ} {C : ℝ≥0∞}
           ENNReal.ofReal K * ENNReal.ofReal ‖f z‖
             ∂(Euclidean.kochLammVolume : Measure (ℝ × V)) := by
         apply lintegral_mono_ae
-        filter_upwards [ae_restrict_mem (earlyCylinder_meas t x)] with z hz
+        filter_upwards [ae_restrict_mem (measurableSet_Ioc.prod measurableSet_ball)] with z hz
         exact hpoint z hz
       _ = ENNReal.ofReal K *
           (∫⁻ z in earlyCylinder t x, ENNReal.ofReal ‖f z‖
