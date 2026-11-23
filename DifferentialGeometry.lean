@@ -13134,7 +13134,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeparationCl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeparationNumerics
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeparationRadius
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeparationResidual
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeparationTracedDistance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeparationWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SequentialCapWindowWitness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SequentialIncomingSlabBounds
