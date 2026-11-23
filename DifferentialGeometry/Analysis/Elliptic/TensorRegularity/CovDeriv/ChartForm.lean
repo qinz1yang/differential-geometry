@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.ComponentFormula
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.FrameInvariance
 public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartTensorRSCovariantDerivativeAgreement
+public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.ChartForm.Defs
 
 @[expose] public section
 
@@ -33,17 +34,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
-
-noncomputable def covChartMetricGram
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (P Q : (Fin r → Fin (Module.finrank ℝ E)) ×
-      (Fin s → Fin (Module.finrank ℝ E))) :
-    EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ :=
-  fun y =>
-    chartTensorInnerPointwiseRsModel (I := I) (M := M) g r s α
-      ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
-      (tensorChartBasisElement (E := E) r s P.1 P.2)
-      (tensorChartBasisElement (E := E) r s Q.1 Q.2)
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
@@ -354,28 +344,6 @@ lemma tensorCovDerivAt_eq_chartTensorRSCovariantDerivative
     _ = chartTensorRSCovariantDerivative (I := I) r s g α
           (fun y : M => S.toSection y) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m) b :=
         hloc
-
-noncomputable def covPrincipalIntegrand
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S T : SmoothCcTensor g r s) (α : M) :
-    EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ :=
-  fun y =>
-    ∑ P : (Fin r → Fin (Module.finrank ℝ E)) ×
-          (Fin s → Fin (Module.finrank ℝ E)),
-      ∑ Q : (Fin r → Fin (Module.finrank ℝ E)) ×
-            (Fin s → Fin (Module.finrank ℝ E)),
-        covChartMetricGram (I := I) (M := M) g r s α P Q y *
-          ∑ k : Fin (Module.finrank ℝ E),
-            ∑ l : Fin (Module.finrank ℝ E),
-              chartInvGramEuclid (I := I) g α k l y *
-                euclidPartial (E := E) k
-                  (chartPushedRaw I α
-                    (tensorChartComponentRaw (I := I) (M := M)
-                      g r s S α P.1 P.2)) y *
-                euclidPartial (E := E) l
-                  (chartPushedRaw I α
-                    (tensorChartComponentRaw (I := I) (M := M)
-                      g r s T α Q.1 Q.2)) y
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
