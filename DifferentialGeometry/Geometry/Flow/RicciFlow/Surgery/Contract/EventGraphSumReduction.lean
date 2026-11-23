@@ -15,7 +15,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
 public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 public import Mathlib.Order.Interval.Set.IsoIoo
 public import Mathlib.Topology.Separation.Connected
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteHistory
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteHistory.Defs
 public import DifferentialGeometry.Topology.ThreeManifold.CutCapGraphSumFrontier
 
 @[expose] public section
