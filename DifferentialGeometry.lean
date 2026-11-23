@@ -3717,7 +3717,6 @@ public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalR
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.Estimates
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.FiniteProduct
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.LinearResponse
-public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.LinearTransport
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.MildIdentification
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.StrongBackwardIdentification
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.ZeroCrossTerm
@@ -3880,7 +3879,6 @@ public import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.WeakPotential
 public import DifferentialGeometry.Analysis.Parabolic.Scaling.ParabolicNormalization
 public import DifferentialGeometry.Analysis.Parabolic.Scaling.ScaledSpeed
 public import DifferentialGeometry.Analysis.Parabolic.SecondOrderWeakRegularity
-public import DifferentialGeometry.Analysis.Parabolic.Semigroup.Transport
 public import DifferentialGeometry.Analysis.Parabolic.Semilinear
 public import DifferentialGeometry.Analysis.Parabolic.SlotContraction
 public import DifferentialGeometry.Analysis.Parabolic.TensorHeat.Duhamel.ConstantSource
