@@ -92,7 +92,7 @@ theorem orientationCocycle_parity_of_faces_subset (hLK : L.faces ⊆ K.faces)
   have hcL : q.centroid ℝ id ∈ L.space := by
     rw [← hspaceL]
     exact (barycentricSubdivision L).convexHull_subset_space hq
-      (openSimplex_subset_convexHull q
+      (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull q
         (centroid_mem_openSimplex ((barycentricSubdivision L).nonempty_of_mem_faces hq)))
   rw [orientationCocycle_parity_eq_localSubdivisionOrientationSign hL
       (orientationOfLe hLK hK hL o) hq ha hb hqcard,

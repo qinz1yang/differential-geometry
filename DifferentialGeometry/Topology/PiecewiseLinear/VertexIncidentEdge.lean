@@ -37,7 +37,7 @@ theorem exists_vertex_triangle
   have hxopen : x ∈ Analysis.Convex.openSimplex w.1 :=
     centroid_mem_openSimplex (𝒦'.complex.nonempty_of_mem_faces w.2.1)
   have hxHull : x ∈ convexHull ℝ (w.1 : Set Ea) :=
-    openSimplex_subset_convexHull w.1 hxopen
+    DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull w.1 hxopen
   have hxK' : x ∈ 𝒦'.complex.space := 𝒦'.complex.convexHull_subset_space w.2.1 hxHull
   have hxK : x ∈ 𝒦.complex.space := hsub.1 ▸ hxK'
   have hxGraph : 𝒦.map x ∈ graphSkeletonSpace 𝒦 := by

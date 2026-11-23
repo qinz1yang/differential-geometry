@@ -43,7 +43,7 @@ theorem IsCylindricalDiagram.exists_thickening_marked_stdCenter
   let A := f '' ({stdCenter 1} ×ˢ Icc (0 : ℝ) 1)
   have hp : stdCenter 1 ∈ Δ := by
     rw [← convexHull_stdVertices 1]
-    exact openSimplex_subset_convexHull _ (stdCenter_mem_openSimplex 1)
+    exact DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ (stdCenter_mem_openSimplex 1)
   have hA : IsCompact A :=
     (isCompact_singleton.prod isCompact_Icc).image_of_continuousOn
       (hf.isPiecewiseAffineOn.continuousOn.mono

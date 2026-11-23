@@ -36,7 +36,7 @@ theorem IsGlueIso.simplicialMap_centroid (h : IsGlueIso K K' φ ψ) {s : Finset 
       _ = ψ (φ w) := congrArg ψ hvw
       _ = w := h.left s hs w (Finset.mem_coe.mp hw)
   rw [simplicialMap_eq_of_mem K φ hs
-      (openSimplex_subset_convexHull s (centroid_mem_openSimplex hsne)),
+      (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s (centroid_mem_openSimplex hsne)),
     centroid_eq_sum (s.image φ) (hsne.image φ), Finset.sum_image hinj,
     Finset.card_image_of_injOn hinj]
   exact Finset.sum_congr rfl fun v hv => by

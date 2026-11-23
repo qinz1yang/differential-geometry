@@ -63,7 +63,7 @@ theorem incident_of_nonempty_compactDualVertexBall_inter_faceDisk
     Incident w.1 s.1 := by
   obtain ⟨x, hxV, hxF⟩ := hinter
   have hxS : x ∈ convexHull ℝ (s.1 : Set E3) :=
-    openSimplex_subset_convexHull _ (compactDualFaceDisk_subset_openSimplex M K hKM s hxF)
+    DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ (compactDualFaceDisk_subset_openSimplex M K hKM s hxF)
   have hvs : w.1.centroid ℝ id ∈ s.1 := by
     by_contra hvs
     have hzero := graphDualCell_space_inter_convexHull_eq_empty

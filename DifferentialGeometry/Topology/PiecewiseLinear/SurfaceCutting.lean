@@ -145,7 +145,7 @@ theorem IsCombinatorialManifoldWithBoundary.exists_manifold_pair_of_surface_inte
   let _ : Finite B.faces := hBfin.to_subtype
   obtain ⟨T, _, hTcard, hKT⟩ := exists_affineIndependent_openSimplex_superset 3 hdim
     (isPolyhedron_space K).isCompact.isBounded
-  have hsub : K.space ⊆ convexHull ℝ (T : Set E) := hKT.trans (openSimplex_subset_convexHull T)
+  have hsub : K.space ⊆ convexHull ℝ (T : Set E) := hKT.trans (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull T)
   have hAo := isOrientable_of_space_subset_convexHull A hA T hTcard
     ((subset_union_left.trans hcover.subset).trans hsub)
   have hBo := isOrientable_of_space_subset_convexHull B hB T hTcard
@@ -384,9 +384,9 @@ theorem isPolyhedron_of_clopen_sdiff
     intro x hx
     obtain ⟨s, hs, hxs⟩ := exists_face_mem_openSimplex T (hTK.symm ▸ hWK hx.1)
     have hsA : s ∉ A.faces := fun h => hx.2 (hA ▸ A.convexHull_subset_space h
-      (openSimplex_subset_convexHull s hxs))
+      (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxs))
     have hopenS : Analysis.Convex.openSimplex s ⊆ K.space \ L.space := fun y hy =>
-      ⟨hTK ▸ T.convexHull_subset_space hs (openSimplex_subset_convexHull s hy),
+      ⟨hTK ▸ T.convexHull_subset_space hs (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hy),
         hA ▸ notMem_space_of_notMem_faces hAT hs hsA hy⟩
     have hSW : Analysis.Convex.openSimplex s ⊆ W := by
       rcases DifferentialGeometry.Topology.PiecewiseLinear.subset_or_disjoint_of_closed_mem_nhdsWithin hWc hopen (convex_openSimplex s).isPreconnected
@@ -395,7 +395,7 @@ theorem isPolyhedron_of_clopen_sdiff
       · exact (disjoint_left.mp h hxs hx.1).elim
     have hsZ : s ∈ Z.faces := ⟨hs, (convexHull_subset_closure_openSimplex
       (T.nonempty_of_mem_faces hs)).trans (closure_minimal hSW hWc)⟩
-    exact Z.convexHull_subset_space hsZ (openSimplex_subset_convexHull s hxs)
+    exact Z.convexHull_subset_space hsZ (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxs)
   have hWZ : W ⊆ Z.space := by
     intro x hx
     by_cases hxL : x ∈ L.space

@@ -41,7 +41,7 @@ theorem closure_space_sdiff_derivedNeighborhood_space {A K L : Geometry.Simplici
     have hDN : ¬ ∀ e ∈ D, ∃ τ ∈ L.faces, τ.centroid ℝ id ∈ e := fun hall =>
       hyN ((derivedNeighborhood K L).convexHull_subset_space
         ((mem_derivedNeighborhood_faces_iff_of_flag hD hDne).mpr hall)
-        (openSimplex_subset_convexHull _ hyu))
+        (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hyu))
     obtain ⟨e₀, he₀, hbot⟩ := hD.exists_bot hDne
     obtain ⟨d₀, hd₀, hd₀ne, rfl⟩ := hD.1 e₀ he₀
     obtain ⟨σ, hσ, -⟩ := hd₀.exists_bot hd₀ne
@@ -49,7 +49,7 @@ theorem closure_space_sdiff_derivedNeighborhood_space {A K L : Geometry.Simplici
     have hσe₀ : σ.centroid ℝ id ∈ d₀.image fun s => s.centroid ℝ id := Finset.mem_image_of_mem _ hσ
     have hσL : σ ∉ L.faces := fun hσL => hDN fun e he => ⟨σ, hσL, hbot e he hσe₀⟩
     refine mem_iUnion₂.mpr ⟨σ, ⟨hσK, hσL⟩, (derivedNeighborhoodCell K σ).convexHull_subset_space
-      ?_ (openSimplex_subset_convexHull _ hyu)⟩
+      ?_ (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hyu)⟩
     exact (mem_derivedNeighborhoodCell_faces_iff_of_flag hσK hD hDne).mpr fun e he => hbot e he hσe₀
   · refine iUnion₂_subset fun σ hσ x hx => ?_
     obtain ⟨u, hu, hxu⟩ := (derivedNeighborhoodCell K σ).mem_space_iff.mp hx
@@ -82,7 +82,7 @@ theorem closure_space_sdiff_derivedNeighborhood_space {A K L : Geometry.Simplici
       intro z hz
       refine ⟨?_, fun hzN => hu'N ?_⟩
       · rw [← (secondDerived_isSubdivision K).space_eq]
-        exact (secondDerived K).convexHull_subset_space hu'sd (openSimplex_subset_convexHull _ hz)
+        exact (secondDerived K).convexHull_subset_space hu'sd (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hz)
       · exact mem_faces_of_mem_openSimplex_of_mem_space (derivedNeighborhood_faces_subset K L)
           hu'sd hz hzN
     have hsub : (D.image fun e => e.centroid ℝ id) ⊆ u' :=
@@ -114,7 +114,7 @@ theorem closure_convexHull_sdiff_derivedNeighborhood_space {A L : Geometry.Simpl
     · intro hσ
       have hne := S.nonempty_of_mem_faces hσ
       exact ⟨face_subset_of_mem_openSimplex_of_mem_convexHull A (hSA hσ) hs
-        (centroid_mem_openSimplex hne) (hσ.2 (openSimplex_subset_convexHull σ
+        (centroid_mem_openSimplex hne) (hσ.2 (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull σ
           (centroid_mem_openSimplex hne))), hne⟩
     · rintro ⟨hσs, hne⟩
       exact ⟨A.down_closed hs hσs hne, convexHull_mono (Finset.coe_subset.mpr hσs)⟩

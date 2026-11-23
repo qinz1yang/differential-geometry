@@ -506,7 +506,7 @@ theorem derivedFaces_inter {f g : Finset E} (hf : f ∈ derivedFaces l P c)
     exact ⟨σ, Finset.mem_filter.mpr ⟨hσ, hp⟩⟩
   have heq := eq_of_mem_openSimplex_image l P c (hd.mono (Finset.filter_subset _ _))
     (hd'.mono (Finset.filter_subset _ _)) heT heT' hxT hxT'
-  refine convexHull_mono ?_ (openSimplex_subset_convexHull _ hxT)
+  refine convexHull_mono ?_ (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hxT)
   intro p hp
   obtain ⟨σ, hσ, rfl⟩ := Finset.mem_image.mp (Finset.mem_coe.mp hp)
   refine ⟨Finset.mem_coe.mpr (Finset.mem_image_of_mem _ (Finset.mem_of_mem_filter σ hσ)), ?_⟩

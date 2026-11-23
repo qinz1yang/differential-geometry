@@ -370,7 +370,7 @@ private theorem subset_or_subset_of_hinge_of_inter_eq (K : Geometry.SimplicialCo
   have hcl := convexHull_subset_closure_openSimplex (K.nonempty_of_mem_faces hτ) hy
   obtain ⟨V, hV, hVsub⟩ := mem_nhdsWithin_iff_exists_mem_nhds_inter.mp hnhds
   obtain ⟨z, hzV, hzτ⟩ := mem_closure_iff_nhds.mp hcl V hV
-  have hzK : z ∈ K.space := K.convexHull_subset_space hτ (openSimplex_subset_convexHull τ hzτ)
+  have hzK : z ∈ K.space := K.convexHull_subset_space hτ (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull τ hzτ)
   obtain ⟨p, hp, rfl⟩ := hVsub ⟨hzV, hzK⟩
   rcases hmem p hp.1 with hz | hz
   · exact hne.1 (face_subset_of_mem_openSimplex_of_mem_convexHull K hτ h₁ hzτ hz)
@@ -394,7 +394,7 @@ private theorem false_of_maximal_face_of_inter_eq (K : Geometry.SimplicialComple
     · exact fun x hx => mem_iUnion₂.mpr ⟨t, ⟨ht, subset_rfl⟩, hx⟩
   rw [hN] at hnhds
   obtain ⟨c, r, h, hr, hhc, hhi, hhm, -⟩ := exists_ball_chart_of_inter_eq hU ψ hW hWK hyW
-    (K.convexHull_subset_space ht (openSimplex_subset_convexHull t hyt)) hnhds
+    (K.convexHull_subset_space ht (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull t hyt)) hnhds
   have hcard' : t.card = 1 ∨ t.card = 2 := by
     have := Finset.card_pos.mpr htne
     omega
@@ -511,7 +511,7 @@ private theorem exists_second_triangle_of_inter_eq (K : Geometry.SimplicialCompl
     obtain ⟨σ, ⟨hσ, habσ⟩, hxσ⟩ := mem_iUnion₂.mp hx
     exact convexHull_mono (Finset.coe_subset.mpr (hsub σ hσ habσ)) hxσ
   obtain ⟨c₀, r, h, hr, hhc, hhi, hhm, hhy⟩ := exists_ball_chart_of_inter_eq hU ψ hW hWK htW
-    (K.convexHull_subset_space he (openSimplex_subset_convexHull _ hy))
+    (K.convexHull_subset_space he (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hy))
     (Filter.mem_of_superset hnhds hN)
   have hi := affineIndependent_triple_of_mem_faces K hab hac hbc ht
   have hΦ := isPLHomeomorphOn_linearCombination_of_affineIndependent hi

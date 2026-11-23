@@ -95,7 +95,7 @@ theorem exists_isGlueIso_of_isPLHomeomorphOn [FiniteDimensional ℝ E] [FiniteDi
     have hxo : σ₁.centroid ℝ id ∈ Analysis.Convex.openSimplex σ₁ :=
       centroid_mem_openSimplex (K₁.nonempty_of_mem_faces hσ₁)
     have hxσ₁ : σ₁.centroid ℝ id ∈ convexHull ℝ ((σ₁ : Finset E) : Set E) :=
-      openSimplex_subset_convexHull σ₁ hxo
+      DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull σ₁ hxo
     have hx₀ : σ₁.centroid ℝ id ∈ K₀.space :=
       hspace₁ ▸ K₁.convexHull_subset_space hσ₁ hxσ₁
     obtain ⟨τ, hτ, hfxτ⟩ := K.mem_space_iff.mp (hf.bijOn.mapsTo hx₀)

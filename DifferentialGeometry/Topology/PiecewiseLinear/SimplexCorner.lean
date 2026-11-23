@@ -128,7 +128,7 @@ theorem exists_simplex_vertex_star_face_convexHull_subset [DecidableEq E]
     ∃ t ∈ (starComplex (simplexBoundary T hT) a).faces,
       convexHull ℝ (s : Set E) ⊆ convexHull ℝ (t : Set E) := by
   have hcent : s.centroid ℝ id ∈ Analysis.Convex.openSimplex s := centroid_mem_openSimplex hs
-  have hx := hsub (openSimplex_subset_convexHull s hcent)
+  have hx := hsub (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hcent)
   obtain ⟨t, ht, hxt⟩ := (simplexBoundary T hT).mem_space_iff.mp hx.1
   have hat : a ∈ t := by
     by_contra hat
@@ -174,7 +174,7 @@ theorem exists_isConeBase_simplexAvoiding_near_vertex [FiniteDimensional ℝ E] 
     rw [hA i a ha, ite_eq_right (Finset.ne_of_mem_erase i.2).symm]
   let c := T.centroid ℝ id
   have hc : c ∈ Analysis.Convex.openSimplex T := centroid_mem_openSimplex (Finset.card_pos.mp (by omega))
-  have hcT : c ∈ convexHull ℝ (T : Set E) := openSimplex_subset_convexHull _ hc
+  have hcT : c ∈ convexHull ℝ (T : Set E) := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hc
   have hcpos (i : T.erase a) : 0 < A i c := by
     rw [hcoord c hcT i]
     exact (mem_openSimplex_self_iff hT hcT).mp hc i (Finset.mem_of_mem_erase i.2)
@@ -352,7 +352,7 @@ theorem coneComplex_simplexAvoiding_union_convexHull [DecidableEq E]
     (hp : IsConeBase p (simplexAvoiding T hT {T.erase a})) :
     (coneComplex hp).space ∪ convexHull ℝ ((insert p (T.erase a) : Finset E) : Set E) =
       convexHull ℝ (T : Set E) := by
-  have hpT : p ∈ convexHull ℝ (T : Set E) := openSimplex_subset_convexHull _ hpopen
+  have hpT : p ∈ convexHull ℝ (T : Set E) := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hpopen
   apply Subset.antisymm
   · apply union_subset
     · intro x hx

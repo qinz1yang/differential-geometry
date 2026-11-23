@@ -33,7 +33,7 @@ theorem exists_simplex_subdivision_graphDualCell_diam_lt [FiniteDimensional ℝ 
   obtain ⟨L₀, T₀, -, hT₀fin, hL₀, hT₀, hmap, -⟩ := exists_isSubdivision_affineMap L
     (simplexComplex Δ hΔ) (AffineMap.id ℝ E) fun x hx => by
       rw [hΔsp]
-      exact openSimplex_subset_convexHull Δ (hLΔ hx)
+      exact DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull Δ (hLΔ hx)
   let _ : Finite T₀.faces := hT₀fin.to_subtype
   have hL₀T₀ : L₀.faces ⊆ T₀.faces := fun s hs => by simpa using hmap s hs
   obtain ⟨T, L', hT, hL', hTfin, hL'T, hcard', hdiam⟩ :=

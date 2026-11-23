@@ -143,8 +143,8 @@ theorem exists_wallProductBlock_of_triangle_crossing {BdM C : Set M} {ι : Type}
   obtain ⟨A₂, hA₂⟩ := exists_affineMap_eqOn_simplicialMap R φ hσ₂
   have hL₁ := hinjA hσ₁ h3₁ hfr₁ hA₁ hx₁
   have hL₂ := hinjA hσ₂ h3₂ hfr₂ hA₂ hx₂
-  have hx₁h := openSimplex_subset_convexHull σ₁ hx₁
-  have hx₂h := openSimplex_subset_convexHull σ₂ hx₂
+  have hx₁h := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull σ₁ hx₁
+  have hx₂h := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull σ₂ hx₂
   have hRx₁ : x₁ ∈ Rc.space := hhull hσ₁ x₁ hx₁h
   have hRx₂ : x₂ ∈ Rc.space := hhull hσ₂ x₂ hx₂h
   have hysrc : y ∈ ec.source := hgx₁ ▸ (hgR x₁ hRx₁).1

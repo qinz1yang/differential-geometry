@@ -33,11 +33,11 @@ theorem IsCombinatorialManifoldWithBoundary.space_subset_closure_sdiff_space
     have := hcard t h
     omega
   have hopen : Analysis.Convex.openSimplex t ⊆ K.space \ L.space := fun y hy =>
-    ⟨K.convexHull_subset_space ht (openSimplex_subset_convexHull t hy),
+    ⟨K.convexHull_subset_space ht (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull t hy),
       notMem_space_of_notMem_faces hLK ht htL hy⟩
   refine closure_mono hopen (convexHull_subset_closure_openSimplex
     (K.nonempty_of_mem_faces ht) ?_)
-  exact convexHull_mono (Finset.coe_subset.mpr hst) (openSimplex_subset_convexHull s hxs)
+  exact convexHull_mono (Finset.coe_subset.mpr hst) (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxs)
 
 theorem IsCombinatorialManifoldWithBoundary.space_subset_closure_sdiff_boundaryComplex_space
     [DecidableEq E] [FiniteDimensional ℝ E] {n : ℕ} {K : Geometry.SimplicialComplex ℝ E}

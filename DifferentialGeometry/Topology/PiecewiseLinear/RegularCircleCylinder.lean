@@ -169,7 +169,7 @@ theorem IsPLHomeomorphInto.exists_cylindrical_regular_circle_model
   obtain ⟨S, -, hScard, hRS⟩ := exists_affineIndependent_openSimplex_superset 3 (by simp)
     (isPolyhedron_space R).isCompact.isBounded
   have hor : IsOrientable 3 R := isOrientable_of_space_subset_convexHull R hR S hScard
-    (hRS.trans (openSimplex_subset_convexHull S))
+    (hRS.trans (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull S))
   obtain ⟨f, hf, hends⟩ := hdiagram.exists_endMap_id_of_isOrientable (isPLBall_stdSimplex 2)
     R hR hor
   have hRP : R.space ⊆ P := by

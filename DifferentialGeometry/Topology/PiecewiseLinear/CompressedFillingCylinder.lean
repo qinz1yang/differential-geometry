@@ -48,7 +48,7 @@ theorem exists_cylindrical_model_of_interior_essential_disk
   obtain ⟨T, -, hTcard, hRT⟩ := exists_affineIndependent_openSimplex_superset 3 (by simp)
     (isPolyhedron_space R).isCompact.isBounded
   have hor : IsOrientable 3 R := isOrientable_of_space_subset_convexHull R hR T hTcard
-    (hRT.trans (openSimplex_subset_convexHull T))
+    (hRT.trans (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull T))
   have hP : IsPLBall 2 P := ⟨p, hp⟩
   obtain ⟨f, hf, hends⟩ := hf₀.exists_endMap_id_of_isOrientable hP R hR hor
   obtain ⟨K, hKfin, hKspace⟩ := hP.isPolyhedron.exists_simplicialComplex
