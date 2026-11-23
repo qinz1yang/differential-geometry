@@ -19,18 +19,16 @@ namespace DifferentialGeometry.Analysis
 private def transitionPrimitive (x : ℝ) : ℝ :=
   ∫ t in (0 : ℝ)..x, Real.smoothTransition t
 
-private theorem hasDerivAt_transitionPrimitive (x : ℝ) :
-    HasDerivAt transitionPrimitive (Real.smoothTransition x) x :=
-  intervalIntegral.integral_hasDerivAt_right
-    (Real.smoothTransition.continuous.intervalIntegrable _ _)
-    Real.smoothTransition.continuous.aestronglyMeasurable.stronglyMeasurableAtFilter
-    Real.smoothTransition.continuousAt
-
 private theorem contDiff_transitionPrimitive : ContDiff ℝ ∞ transitionPrimitive := by
+  have hprim : ∀ y, HasDerivAt transitionPrimitive (Real.smoothTransition y) y := fun y ↦
+    intervalIntegral.integral_hasDerivAt_right
+      (Real.smoothTransition.continuous.intervalIntegrable _ _)
+      Real.smoothTransition.continuous.aestronglyMeasurable.stronglyMeasurableAtFilter
+      Real.smoothTransition.continuousAt
   apply contDiff_infty_iff_deriv.mpr
-  refine ⟨fun x ↦ (hasDerivAt_transitionPrimitive x).differentiableAt, ?_⟩
+  refine ⟨fun x ↦ (hprim x).differentiableAt, ?_⟩
   have he : deriv transitionPrimitive = Real.smoothTransition :=
-    funext fun x ↦ (hasDerivAt_transitionPrimitive x).deriv
+    funext fun x ↦ (hprim x).deriv
   rw [he]
   exact Real.smoothTransition.contDiff
 
@@ -63,9 +61,14 @@ private def windowDensity (ε x : ℝ) : ℝ :=
 
 private theorem hasDerivAt_windowPrimitive {ε : ℝ} (hε : ε ≠ 0) (x : ℝ) :
     HasDerivAt (windowPrimitive ε) (windowDensity ε x) x := by
-  have h₀ := (hasDerivAt_transitionPrimitive ((x - ε) / ε)).comp x
+  have hprim : ∀ y, HasDerivAt transitionPrimitive (Real.smoothTransition y) y := fun y ↦
+    intervalIntegral.integral_hasDerivAt_right
+      (Real.smoothTransition.continuous.intervalIntegrable _ _)
+      Real.smoothTransition.continuous.aestronglyMeasurable.stronglyMeasurableAtFilter
+      Real.smoothTransition.continuousAt
+  have h₀ := (hprim ((x - ε) / ε)).comp x
     (((hasDerivAt_id x).sub_const ε).div_const ε)
-  have h₁ := (hasDerivAt_transitionPrimitive ((x - (1 - 2 * ε)) / ε)).comp x
+  have h₁ := (hprim ((x - (1 - 2 * ε)) / ε)).comp x
     (((hasDerivAt_id x).sub_const (1 - 2 * ε)).div_const ε)
   convert (h₀.sub h₁).const_mul ε using 1 <;>
     first | rfl | (dsimp only [windowDensity]; field_simp)
