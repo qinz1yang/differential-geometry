@@ -4123,7 +4123,6 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Composition
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.CoordinateTransition
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DifferentiatedEquation
-public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Composition
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Density
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.HarmonicMinimizer
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.HarmonicRegularity
