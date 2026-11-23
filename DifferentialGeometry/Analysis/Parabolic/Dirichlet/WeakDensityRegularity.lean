@@ -34,14 +34,6 @@ private local instance : BorelSpace M := ⟨rfl⟩
 local instance WeakDensityRegularity.instMeasurableSpaceEuclideanSpaceRealFinFinrank_differentialGeometry : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
-private local instance h1ComplDirichletBilinearSeminormed
-    {q : SmoothRiemannianMetric I_hs M} :
-    SeminormedAddCommGroup (H1ComplDirichlet q →L[ℝ] H1ComplDirichlet q →L[ℝ] ℝ) :=
-  @ContinuousLinearMap.toSeminormedAddCommGroup ℝ ℝ
-    (H1ComplDirichlet q) (H1ComplDirichlet q →L[ℝ] ℝ)
-    inferInstance inferInstance inferInstance inferInstance inferInstance inferInstance
-    (RingHom.id ℝ) inferInstance
-
 theorem exists_local_dirichlet_second_weak_derivative_of_weighted_weak_equation
     {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
     (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)

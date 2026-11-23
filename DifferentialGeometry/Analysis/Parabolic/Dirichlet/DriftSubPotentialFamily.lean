@@ -38,28 +38,6 @@ abbrev DriftSubPotentialFamily.I_half (n : ℕ) [NeZero n] :
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-local instance driftSubPotentialFormFamilySeminormed
-    {q : SmoothRiemannianMetric (DriftSubPotentialFamily.I_half n) M} :
-    SeminormedAddCommGroup
-      (Lp ℝ 2 (riemannianVolumeMeasure (I := DriftSubPotentialFamily.I_half n) (M := M) q) →L[ℝ]
-        H1ComplDirichlet q →L[ℝ] ℝ) :=
-  @ContinuousLinearMap.toSeminormedAddCommGroup ℝ ℝ
-    (Lp ℝ 2 (riemannianVolumeMeasure (I := DriftSubPotentialFamily.I_half n) (M := M) q))
-    (H1ComplDirichlet q →L[ℝ] ℝ)
-    inferInstance inferInstance inferInstance inferInstance inferInstance inferInstance
-    (RingHom.id ℝ) inferInstance
-
-private local instance driftSubPotentialAdjointFamilySeminormed
-    {q : SmoothRiemannianMetric (DriftSubPotentialFamily.I_half n) M} :
-    SeminormedAddCommGroup
-      (H1ComplDirichlet q →L[ℝ]
-        Lp ℝ 2 (riemannianVolumeMeasure (I := DriftSubPotentialFamily.I_half n) (M := M) q)) :=
-  @ContinuousLinearMap.toSeminormedAddCommGroup ℝ ℝ
-    (H1ComplDirichlet q)
-    (Lp ℝ 2 (riemannianVolumeMeasure (I := DriftSubPotentialFamily.I_half n) (M := M) q))
-    inferInstance inferInstance inferInstance inferInstance inferInstance inferInstance
-    (RingHom.id ℝ) inferInstance
-
 noncomputable def dirichletDriftSubPotentialFormOnIcc
     (q : SmoothRiemannianMetric (DriftSubPotentialFamily.I_half n) M)
     (Y : ℝ → Cₛ^∞⟮DriftSubPotentialFamily.I_half n; EuclideanSpace ℝ (Fin n),

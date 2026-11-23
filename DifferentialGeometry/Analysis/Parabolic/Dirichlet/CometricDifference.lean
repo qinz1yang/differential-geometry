@@ -41,15 +41,6 @@ abbrev CometricDifference.I_half (n : ℕ) [NeZero n] :
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-local instance smoothScalarDirichletBilinearSeminormed
-    {q : SmoothRiemannianMetric (CometricDifference.I_half n) M} :
-    SeminormedAddCommGroup
-      (SmoothScalarDirichlet q →L[ℝ] SmoothScalarDirichlet q →L[ℝ] ℝ) :=
-  @ContinuousLinearMap.toSeminormedAddCommGroup ℝ ℝ
-    (SmoothScalarDirichlet q) (SmoothScalarDirichlet q →L[ℝ] ℝ)
-    inferInstance inferInstance inferInstance inferInstance inferInstance inferInstance
-    (RingHom.id ℝ) inferInstance
-
 local instance CometricDifference.h1ComplDirichletBilinearSeminormed
     {q : SmoothRiemannianMetric (CometricDifference.I_half n) M} :
     SeminormedAddCommGroup

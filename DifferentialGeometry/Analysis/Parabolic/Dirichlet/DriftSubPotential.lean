@@ -33,28 +33,6 @@ abbrev DriftSubPotential.I_half (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
-local instance driftSubPotentialFormSeminormed
-    {q : SmoothRiemannianMetric (DriftSubPotential.I_half n) M} :
-    SeminormedAddCommGroup
-      (Lp ℝ 2 (riemannianVolumeMeasure (I := DriftSubPotential.I_half n) (M := M) q) →L[ℝ]
-        H1ComplDirichlet q →L[ℝ] ℝ) :=
-  @ContinuousLinearMap.toSeminormedAddCommGroup ℝ ℝ
-    (Lp ℝ 2 (riemannianVolumeMeasure (I := DriftSubPotential.I_half n) (M := M) q))
-    (H1ComplDirichlet q →L[ℝ] ℝ)
-    inferInstance inferInstance inferInstance inferInstance inferInstance inferInstance
-    (RingHom.id ℝ) inferInstance
-
-private local instance driftSubPotentialAdjointSeminormed
-    {q : SmoothRiemannianMetric (DriftSubPotential.I_half n) M} :
-    SeminormedAddCommGroup
-      (H1ComplDirichlet q →L[ℝ]
-        Lp ℝ 2 (riemannianVolumeMeasure (I := DriftSubPotential.I_half n) (M := M) q)) :=
-  @ContinuousLinearMap.toSeminormedAddCommGroup ℝ ℝ
-    (H1ComplDirichlet q)
-    (Lp ℝ 2 (riemannianVolumeMeasure (I := DriftSubPotential.I_half n) (M := M) q))
-    inferInstance inferInstance inferInstance inferInstance inferInstance inferInstance
-    (RingHom.id ℝ) inferInstance
-
 noncomputable def driftSubPotentialAdjointCoefficient
     (q : SmoothRiemannianMetric (DriftSubPotential.I_half n) M)
     (Y : Cₛ^∞⟮DriftSubPotential.I_half n; EuclideanSpace ℝ (Fin n),

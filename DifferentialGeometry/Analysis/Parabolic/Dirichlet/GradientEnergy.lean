@@ -35,14 +35,6 @@ local notation "I_hs" => modelWithCornersEuclideanHalfSpace n
 local notation "EuN" => EuclideanSpace ℝ (Fin n)
 local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
-private local instance h1ComplDirichletBilinearSeminormed
-    {q : SmoothRiemannianMetric I_hs M} :
-    SeminormedAddCommGroup (H1ComplDirichlet q →L[ℝ] H1ComplDirichlet q →L[ℝ] ℝ) :=
-  @ContinuousLinearMap.toSeminormedAddCommGroup ℝ ℝ
-    (H1ComplDirichlet q) (H1ComplDirichlet q →L[ℝ] ℝ)
-    inferInstance inferInstance inferInstance inferInstance inferInstance inferInstance
-    (RingHom.id ℝ) inferInstance
-
 private theorem ae_cutoff_gradient_flux_eq_fixed_density
     (q : SmoothRiemannianMetric I_hs M)
     {D : RealTimeInterval} (G : MetricConnectionFamilyOn (I := I_hs) (M := M) D)

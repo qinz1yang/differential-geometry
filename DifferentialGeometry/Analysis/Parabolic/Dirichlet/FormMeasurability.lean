@@ -33,10 +33,6 @@ local instance FormMeasurability.completedDualSeminormedAddCommGroup (q : Smooth
     SeminormedAddCommGroup (H1ComplDirichlet q →L[ℝ] ℝ) :=
   ContinuousLinearMap.toSeminormedAddCommGroup (𝕜 := ℝ) (E := H1ComplDirichlet q) (F := ℝ)
 
-local instance completedBilinearSeminormedAddCommGroup (q : SmoothRiemannianMetric (FormMeasurability.I_half n) M) :
-    SeminormedAddCommGroup (H1ComplDirichlet q →L[ℝ] H1ComplDirichlet q →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toSeminormedAddCommGroup (𝕜 := ℝ) (𝕜₂ := ℝ) (σ₁₂ := RingHom.id ℝ) (E := H1ComplDirichlet q) (F := H1ComplDirichlet q →L[ℝ] ℝ)
-
 noncomputable def dirichletMassComplOnIcc
     {q : SmoothRiemannianMetric (FormMeasurability.I_half n) M}
     (g : ℝ → SmoothRiemannianMetric (FormMeasurability.I_half n) M)
