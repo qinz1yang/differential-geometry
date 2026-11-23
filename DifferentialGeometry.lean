@@ -512,7 +512,6 @@ public import DifferentialGeometry.Analysis.Calculus.Inverse.VectorParameterized
 public import DifferentialGeometry.Analysis.Calculus.Inverse.WeightedInverseVelocity
 public import DifferentialGeometry.Analysis.Calculus.Inverse.WeightedSum
 public import DifferentialGeometry.Analysis.Calculus.Inverse.WithinInverse
-public import DifferentialGeometry.Analysis.Calculus.InverseAntiderivative
 public import DifferentialGeometry.Analysis.Calculus.InverseDerivative
 public import DifferentialGeometry.Analysis.Calculus.InverseFamily
 public import DifferentialGeometry.Analysis.Calculus.InverseFunction.QuantitativeInjectivity
