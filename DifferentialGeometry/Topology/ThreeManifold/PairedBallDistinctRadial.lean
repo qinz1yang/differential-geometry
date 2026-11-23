@@ -30,8 +30,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.PairedBallGluing
 
 universe u v w
-abbrev PairedBallDistinctRadial.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev S2 := sphere (0 : PairedBallDistinctRadial.E3) 1
 
 variable {V : Type v} {E : Type w}
   (N : V → ConnectedClosedOrientedManifold.{u} 3)
@@ -39,8 +37,8 @@ variable {V : Type v} {E : Type w}
   (chart : (e : E) → (b : Bool) →
     OrientedBallChart (N (endpoint e b)).toClosedOrientedManifold)
   (hdisj : Pairwise fun p q =>
-    Disjoint (flagMap N endpoint chart p '' closedBall (0 : PairedBallDistinctRadial.E3) 2)
-      (flagMap N endpoint chart q '' closedBall (0 : PairedBallDistinctRadial.E3) 2))
+    Disjoint (flagMap N endpoint chart p '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2)
+      (flagMap N endpoint chart q '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2))
   (s : E) (a : BoundaryAttachment) (hends : endpoint s false ≠ endpoint s true)
 
 private theorem radialPoint_cast_sigma (i j : V) (h : i = j)
@@ -54,9 +52,9 @@ theorem left_radial_representative_of_factor_representatives
     (B : OrientedBallChart
       (smoothConnectedSum (N (endpoint s false)) (N (endpoint s true))
         (chart s false) (chart s true) a).toConnectedClosedOrientedManifold.toClosedOrientedManifold)
-    (hB : ∀ v ∈ closedBall (0 : PairedBallDistinctRadial.E3) 2,
+    (hB : ∀ v ∈ closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2,
       ∃ hv : (remainingIncidenceChart N endpoint chart s (endpoint s false) p).chart v ∉
-          (chart s false).chart '' ball (0 : PairedBallDistinctRadial.E3) 1,
+          (chart s false).chart '' ball (0 : (EuclideanSpace ℝ (Fin 3))) 1,
         B.chart v = ConnectedSumQuotient.inl (chart s false).toBallChart (chart s true).toBallChart
           a.1.toHomeomorph ⟨(remainingIncidenceChart N endpoint chart s (endpoint s false) p).chart v, hv⟩)
     {Z : Type*} {K : Set
@@ -67,10 +65,10 @@ theorem left_radial_representative_of_factor_representatives
       ∃ y, H (Quot.mk _ ⟨endpoint s false,x⟩) = Sum.inl y ∧
         y.val = ConnectedSumQuotient.inl (chart s false).toBallChart (chart s true).toBallChart
           a.1.toHomeomorph (selectedPuncturedFactorHomeomorph N endpoint chart s false hends x).val)
-    (q : S2 × Icc (1 : ℝ) 2) :
+    (q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × Icc (1 : ℝ) 2) :
     ∃ y, H (Quot.mk _ ⟨endpoint p.val.1 p.val.2,
       radialPoint N endpoint chart hdisj p.val.1 p.val.2 q.1 q.2.val q.2.property⟩) = Sum.inl y ∧
-        y.val = B.chart ((q.2 : ℝ) • (q.1 : PairedBallDistinctRadial.E3)) := by
+        y.val = B.chart ((q.2 : ℝ) • (q.1 : (EuclideanSpace ℝ (Fin 3)))) := by
   let x : PuncturedFactor N endpoint chart (endpoint s false) :=
     p.property.2 ▸ radialPoint N endpoint chart hdisj p.val.1 p.val.2 q.1 q.2.val q.2.property
   obtain ⟨y,hy,hyval⟩ := hH x
@@ -78,7 +76,7 @@ theorem left_radial_representative_of_factor_representatives
   · exact (congrArg (fun v => H (Quot.mk _ v))
       (radialPoint_cast_sigma N endpoint chart _ _ p.property.2
         (radialPoint N endpoint chart hdisj p.val.1 p.val.2 q.1 q.2.val q.2.property))).symm.trans hy
-  · have hq : (q.2 : ℝ) • (q.1 : PairedBallDistinctRadial.E3) ∈ closedBall (0 : PairedBallDistinctRadial.E3) 2 := by
+  · have hq : (q.2 : ℝ) • (q.1 : (EuclideanSpace ℝ (Fin 3))) ∈ closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2 := by
       rw [mem_closedBall,dist_zero_right,
         BallChart.norm_radial q.1 (le_trans (by norm_num) q.2.property.1)]
       exact q.2.property.2
@@ -87,23 +85,23 @@ theorem left_radial_representative_of_factor_representatives
     congr 1
     apply Subtype.ext
     change x.val = (remainingIncidenceChart N endpoint chart s (endpoint s false) p).chart
-      ((q.2 : ℝ) • (q.1 : PairedBallDistinctRadial.E3))
+      ((q.2 : ℝ) • (q.1 : (EuclideanSpace ℝ (Fin 3))))
     have hxSigma := congrArg (fun y : Σ v, PuncturedFactor N endpoint chart v =>
       (⟨y.fst,y.snd.val⟩ : Σ v, (N v).Carrier))
       (radialPoint_cast_sigma N endpoint chart _ _ p.property.2
         (radialPoint N endpoint chart hdisj p.val.1 p.val.2 q.1 q.2.val q.2.property))
     exact eq_of_heq (Sigma.mk.inj (hxSigma.trans
       (remainingIncidenceChart_sigma_apply N endpoint chart s
-        (endpoint s false) p ((q.2 : ℝ) • (q.1 : PairedBallDistinctRadial.E3))).symm)).2
+        (endpoint s false) p ((q.2 : ℝ) • (q.1 : (EuclideanSpace ℝ (Fin 3))))).symm)).2
 
 theorem right_radial_representative_of_factor_representatives
     (p : {p : E × Bool // p.1 ≠ s ∧ endpoint p.1 p.2 = endpoint s true})
     (B : OrientedBallChart
       (smoothConnectedSum (N (endpoint s false)) (N (endpoint s true))
         (chart s false) (chart s true) a).toConnectedClosedOrientedManifold.toClosedOrientedManifold)
-    (hB : ∀ v ∈ closedBall (0 : PairedBallDistinctRadial.E3) 2,
+    (hB : ∀ v ∈ closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2,
       ∃ hv : (remainingIncidenceChart N endpoint chart s (endpoint s true) p).chart v ∉
-          (chart s true).chart '' ball (0 : PairedBallDistinctRadial.E3) 1,
+          (chart s true).chart '' ball (0 : (EuclideanSpace ℝ (Fin 3))) 1,
         B.chart v = ConnectedSumQuotient.inr (chart s false).toBallChart (chart s true).toBallChart
           a.1.toHomeomorph ⟨(remainingIncidenceChart N endpoint chart s (endpoint s true) p).chart v, hv⟩)
     {Z : Type*} {K : Set
@@ -114,10 +112,10 @@ theorem right_radial_representative_of_factor_representatives
       ∃ y, H (Quot.mk _ ⟨endpoint s true,x⟩) = Sum.inl y ∧
         y.val = ConnectedSumQuotient.inr (chart s false).toBallChart (chart s true).toBallChart
           a.1.toHomeomorph (selectedPuncturedFactorHomeomorph N endpoint chart s true hends x).val)
-    (q : S2 × Icc (1 : ℝ) 2) :
+    (q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × Icc (1 : ℝ) 2) :
     ∃ y, H (Quot.mk _ ⟨endpoint p.val.1 p.val.2,
       radialPoint N endpoint chart hdisj p.val.1 p.val.2 q.1 q.2.val q.2.property⟩) = Sum.inl y ∧
-        y.val = B.chart ((q.2 : ℝ) • (q.1 : PairedBallDistinctRadial.E3)) := by
+        y.val = B.chart ((q.2 : ℝ) • (q.1 : (EuclideanSpace ℝ (Fin 3)))) := by
   let x : PuncturedFactor N endpoint chart (endpoint s true) :=
     p.property.2 ▸ radialPoint N endpoint chart hdisj p.val.1 p.val.2 q.1 q.2.val q.2.property
   obtain ⟨y,hy,hyval⟩ := hH x
@@ -125,7 +123,7 @@ theorem right_radial_representative_of_factor_representatives
   · exact (congrArg (fun v => H (Quot.mk _ v))
       (radialPoint_cast_sigma N endpoint chart _ _ p.property.2
         (radialPoint N endpoint chart hdisj p.val.1 p.val.2 q.1 q.2.val q.2.property))).symm.trans hy
-  · have hq : (q.2 : ℝ) • (q.1 : PairedBallDistinctRadial.E3) ∈ closedBall (0 : PairedBallDistinctRadial.E3) 2 := by
+  · have hq : (q.2 : ℝ) • (q.1 : (EuclideanSpace ℝ (Fin 3))) ∈ closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2 := by
       rw [mem_closedBall,dist_zero_right,
         BallChart.norm_radial q.1 (le_trans (by norm_num) q.2.property.1)]
       exact q.2.property.2
@@ -134,14 +132,14 @@ theorem right_radial_representative_of_factor_representatives
     congr 1
     apply Subtype.ext
     change x.val = (remainingIncidenceChart N endpoint chart s (endpoint s true) p).chart
-      ((q.2 : ℝ) • (q.1 : PairedBallDistinctRadial.E3))
+      ((q.2 : ℝ) • (q.1 : (EuclideanSpace ℝ (Fin 3))))
     have hxSigma := congrArg (fun y : Σ v, PuncturedFactor N endpoint chart v =>
       (⟨y.fst,y.snd.val⟩ : Σ v, (N v).Carrier))
       (radialPoint_cast_sigma N endpoint chart _ _ p.property.2
         (radialPoint N endpoint chart hdisj p.val.1 p.val.2 q.1 q.2.val q.2.property))
     exact eq_of_heq (Sigma.mk.inj (hxSigma.trans
       (remainingIncidenceChart_sigma_apply N endpoint chart s
-        (endpoint s true) p ((q.2 : ℝ) • (q.1 : PairedBallDistinctRadial.E3))).symm)).2
+        (endpoint s true) p ((q.2 : ℝ) • (q.1 : (EuclideanSpace ℝ (Fin 3))))).symm)).2
 
 end DifferentialGeometry.Topology.PairedBallGluing
 
@@ -172,7 +170,7 @@ abbrev Y (v) := PuncturedFactor (mergeFactor N endpoint chart s a)
 theorem mergePuncturedFactorHomeomorph_eq_inl_iff
     (x : Σ v, Y N endpoint chart s a b v)
     (y : {q : (mergeFactor N endpoint chart s a none).Carrier //
-      q ∉ ⋃ p, (b p).chart '' ball (0 : PairedBallDistinctRadial.E3) 1}) :
+      q ∉ ⋃ p, (b p).chart '' ball (0 : (EuclideanSpace ℝ (Fin 3))) 1}) :
     mergePuncturedFactorHomeomorph N endpoint chart s a b hends x = Sum.inl y ↔
       ∃ z : Y N endpoint chart s a b none, x = ⟨none,z⟩ ∧ z.val = y.val := by
   constructor
@@ -180,17 +178,17 @@ theorem mergePuncturedFactorHomeomorph_eq_inl_iff
     have hz : (⟨none,y.val⟩ : Σ v,(mergeFactor N endpoint chart s a v).Carrier) ∉
         ⋃ p,flagMap (mergeFactor N endpoint chart s a)
           (fun e t => (mergeFlag N endpoint chart s a b e t).fst)
-          (fun e t => (mergeFlag N endpoint chart s a b e t).snd) p '' ball (0 : PairedBallDistinctRadial.E3) 1 := by
+          (fun e t => (mergeFlag N endpoint chart s a b e t).snd) p '' ball (0 : (EuclideanSpace ℝ (Fin 3))) 1 := by
       exact fun h => y.property ((Set.ext_iff.mp
-        (mergeFlag_holes_none N endpoint chart s a b hends (ball (0 : PairedBallDistinctRadial.E3) 1)) y.val).mp h)
+        (mergeFlag_holes_none N endpoint chart s a b hends (ball (0 : (EuclideanSpace ℝ (Fin 3))) 1)) y.val).mp h)
     let z : Y N endpoint chart s a b none := ⟨y.val,hz⟩
     refine ⟨z,?_,rfl⟩
     apply (mergePuncturedFactorHomeomorph N endpoint chart s a b hends).injective
     exact h
   · rintro ⟨z,rfl,hzy⟩
-    have hz : z.val ∉ ⋃ p,(b p).chart '' ball (0 : PairedBallDistinctRadial.E3) 1 := by
+    have hz : z.val ∉ ⋃ p,(b p).chart '' ball (0 : (EuclideanSpace ℝ (Fin 3))) 1 := by
       exact fun h => z.property ((Set.ext_iff.mp
-        (mergeFlag_holes_none N endpoint chart s a b hends (ball (0 : PairedBallDistinctRadial.E3) 1)) z.val).mpr h)
+        (mergeFlag_holes_none N endpoint chart s a b hends (ball (0 : (EuclideanSpace ℝ (Fin 3))) 1)) z.val).mpr h)
     exact (mergePuncturedFactorHomeomorph_none N endpoint chart s a b hends z hz).trans
       (congrArg Sum.inl (Subtype.ext hzy))
 
@@ -204,18 +202,18 @@ theorem mergePuncturedFactorHomeomorph_eq_inr_iff
     have hz : (⟨some v,y.val⟩ : Σ v,(mergeFactor N endpoint chart s a v).Carrier) ∉
         ⋃ p,flagMap (mergeFactor N endpoint chart s a)
           (fun e t => (mergeFlag N endpoint chart s a b e t).fst)
-          (fun e t => (mergeFlag N endpoint chart s a b e t).snd) p '' ball (0 : PairedBallDistinctRadial.E3) 1 := by
+          (fun e t => (mergeFlag N endpoint chart s a b e t).snd) p '' ball (0 : (EuclideanSpace ℝ (Fin 3))) 1 := by
       exact fun h => y.property ((Set.ext_iff.mp
-        (mergeFlag_holes_some N endpoint chart s a b v (ball (0 : PairedBallDistinctRadial.E3) 1)) y.val).mp h)
+        (mergeFlag_holes_some N endpoint chart s a b v (ball (0 : (EuclideanSpace ℝ (Fin 3))) 1)) y.val).mp h)
     let z : Y N endpoint chart s a b (some v) := ⟨y.val,hz⟩
     refine ⟨z,?_,rfl⟩
     apply (mergePuncturedFactorHomeomorph N endpoint chart s a b hends).injective
     exact h
   · rintro ⟨z,rfl,hzy⟩
     have hz : (⟨v.val,z.val⟩ : Σ v,(N v).Carrier) ∉
-        ⋃ p,flagMap N endpoint chart p '' ball (0 : PairedBallDistinctRadial.E3) 1 := by
+        ⋃ p,flagMap N endpoint chart p '' ball (0 : (EuclideanSpace ℝ (Fin 3))) 1 := by
       exact fun h => z.property ((Set.ext_iff.mp
-        (mergeFlag_holes_some N endpoint chart s a b v (ball (0 : PairedBallDistinctRadial.E3) 1)) z.val).mpr h)
+        (mergeFlag_holes_some N endpoint chart s a b v (ball (0 : (EuclideanSpace ℝ (Fin 3))) 1)) z.val).mpr h)
     have hy : (⟨z.val,hz⟩ : PuncturedFactor N endpoint chart v.val) = y := Subtype.ext hzy
     simpa only [hy] using mergePuncturedFactorHomeomorph_some N endpoint chart s a b hends v z hz
 
@@ -235,7 +233,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.PairedBallGluing
 
 universe u v w
-private abbrev IC := (𝓡 2).prod 𝓘(ℝ, ℝ)
 
 variable {V : Type v} {E : Type w}
   (N : V → ConnectedClosedOrientedManifold.{u} 3)
@@ -243,8 +240,8 @@ variable {V : Type v} {E : Type w}
   (chart : (e : E) → (b : Bool) →
     OrientedBallChart (N (endpoint e b)).toClosedOrientedManifold)
   (hdisj : Pairwise fun p q =>
-    Disjoint (flagMap N endpoint chart p '' closedBall (0 : PairedBallDistinctRadial.E3) 2)
-      (flagMap N endpoint chart q '' closedBall (0 : PairedBallDistinctRadial.E3) 2))
+    Disjoint (flagMap N endpoint chart p '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2)
+      (flagMap N endpoint chart q '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2))
   (s : E) (a : BoundaryAttachment) (hends : endpoint s false ≠ endpoint s true)
 
 variable (b : PairedBallDistinctLocalMaps.LFlag endpoint s ⊕ PairedBallDistinctLocalMaps.RFlag endpoint s → OrientedBallChart (PairedBallDistinctLocalMaps.connectedSumManifold N endpoint chart s a).toClosedOrientedManifold)
@@ -269,25 +266,25 @@ variable
       (H (Quot.mk _ ⟨v.val, x⟩)) = Sum.inr ⟨v, x⟩)
 
 variable
-    (hbL : ∀ p x, x ∈ closedBall (0 : PairedBallDistinctRadial.E3) 2 →
+    (hbL : ∀ p x, x ∈ closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2 →
       ∃ hx : (remainingIncidenceChart N endpoint chart s (endpoint s false) p).chart x ∉
-          (chart s false).chart '' ball (0 : PairedBallDistinctRadial.E3) 1,
+          (chart s false).chart '' ball (0 : (EuclideanSpace ℝ (Fin 3))) 1,
         (b (Sum.inl p)).chart x = ConnectedSumQuotient.inl (chart s false).toBallChart
           (chart s true).toBallChart a.1.toHomeomorph
           ⟨(remainingIncidenceChart N endpoint chart s (endpoint s false) p).chart x, hx⟩)
-    (hbR : ∀ p x, x ∈ closedBall (0 : PairedBallDistinctRadial.E3) 2 →
+    (hbR : ∀ p x, x ∈ closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2 →
       ∃ hx : (remainingIncidenceChart N endpoint chart s (endpoint s true) p).chart x ∉
-          (chart s true).chart '' ball (0 : PairedBallDistinctRadial.E3) 1,
+          (chart s true).chart '' ball (0 : (EuclideanSpace ℝ (Fin 3))) 1,
         (b (Sum.inr p)).chart x = ConnectedSumQuotient.inr (chart s false).toBallChart
           (chart s true).toBallChart a.1.toHomeomorph
           ⟨(remainingIncidenceChart N endpoint chart s (endpoint s true) p).chart x, hx⟩)
   (hb : Pairwise fun p q =>
     Disjoint (flagMap (mergeFactor N endpoint chart s a)
       (fun e t => (mergeFlag N endpoint chart s a b e t).fst)
-      (fun e t => (mergeFlag N endpoint chart s a b e t).snd) p '' closedBall (0 : PairedBallDistinctRadial.E3) 2)
+      (fun e t => (mergeFlag N endpoint chart s a b e t).snd) p '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2)
       (flagMap (mergeFactor N endpoint chart s a)
       (fun e t => (mergeFlag N endpoint chart s a b e t).fst)
-      (fun e t => (mergeFlag N endpoint chart s a b e t).snd) q '' closedBall (0 : PairedBallDistinctRadial.E3) 2))
+      (fun e t => (mergeFlag N endpoint chart s a b e t).snd) q '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2))
 
 private theorem sigma_subtype_val_injective :
     Function.Injective (fun x : Σ v, PuncturedFactor (mergeFactor N endpoint chart s a)
@@ -301,7 +298,7 @@ private theorem sigma_subtype_val_injective :
 
 include hL hR hu hbL hbR in
 theorem merge_homeomorph_radialPoint (e : {e // e ≠ s}) (t : Bool)
-    (z : Metric.sphere (0 : PairedBallDistinctRadial.E3) 1) (r : ℝ) (hr : r ∈ Icc 1 2) :
+    (z : Metric.sphere (0 : (EuclideanSpace ℝ (Fin 3))) 1) (r : ℝ) (hr : r ∈ Icc 1 2) :
     H (Quot.mk _ ⟨endpoint e.val t,radialPoint N endpoint chart hdisj e.val t z r hr⟩) =
       ⟨(mergeFlag N endpoint chart s a b e t).fst,
         radialPoint (mergeFactor N endpoint chart s a)
