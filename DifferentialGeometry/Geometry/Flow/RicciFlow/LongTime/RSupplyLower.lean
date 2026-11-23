@@ -32,15 +32,10 @@ theorem rNext_lower_of_explicit {R q cMax rSupply : ℝ}
 variable {pBase : CutoffParameters} {C : ClosedBirthConstants}
   {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-theorem qzero_le_qall {Q : OrientedThreeStage.{u}} {h : Q.Metric} {B : ℝ}
-    (K : ClosedBirthPreparedClass pBase C Q h B) : K.Qzero ≤ K.Qall := by
-  rw [K.Qall_eq]
-  exact le_max_right _ _
-
 theorem scalar_lt_qall {Q : OrientedThreeStage.{u}} {h : Q.Metric} {B : ℝ}
     (K : ClosedBirthPreparedClass pBase C Q h B) (y : Q.Carrier) :
     metricScalarAt h y < K.Qall :=
-  (K.zero_bound _ (InitialIdentification.atZero Q h) y).trans_le (qzero_le_qall K)
+  (K.zero_bound _ (InitialIdentification.atZero Q h) y).trans_le (by rw [K.Qall_eq]; exact le_max_right _ _)
 
 theorem native_scalar_lt_radius {E B : ℝ} (L : PreparedSpatialState pBase C P g E B)
     (y : L.nativeStage.Carrier) : metricScalarAt L.nativeMetric y < (L.radius ^ 2)⁻¹ :=
