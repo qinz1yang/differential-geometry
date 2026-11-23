@@ -5,7 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingStability
+public import DifferentialGeometry.Topology.PiecewiseLinear.HeightChange
 
 @[expose] public section
 
