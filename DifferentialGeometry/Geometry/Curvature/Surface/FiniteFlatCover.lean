@@ -4,7 +4,8 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Analysis.ODE.ScalarJacobiComparison
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelTransportApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftFrame
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftInitial
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftJacobi
+public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.TransverseSpeedKernel
 public import DifferentialGeometry.Geometry.Metric.LocalIsometryCovering
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Action.Pi

@@ -8145,7 +8145,6 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesic
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.DimThreeSoulDiffeomorph
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ExhaustionApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteJacobiChart
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteNormalChart
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelChart
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelDefs
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelSlice
@@ -8228,7 +8227,6 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShif
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftFrame
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftGauss
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftGeneral
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftInitial
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftJacobi
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftJacobiField
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftNormalExists
@@ -8494,7 +8492,6 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.SmoothFlowCrossing
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulConvexCore
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulConvexCore.Defs
-public import DifferentialGeometry.Geometry.Comparison.Soul.SoulDiffeomorph
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulExists
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulExterior
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulFlow

@@ -2,7 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteJacobiChart
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftFrame
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftInitial
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftJacobi
+public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.TransverseSpeedKernel
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftParallelRegularity
 
 @[expose] public section

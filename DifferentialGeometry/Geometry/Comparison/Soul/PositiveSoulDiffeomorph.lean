@@ -2,7 +2,10 @@ module
 
 public import Mathlib.Geometry.Manifold.Diffeomorph
 public import DifferentialGeometry.Geometry.Comparison.CompactGeodesicCarrier
-public import DifferentialGeometry.Geometry.Comparison.Soul.SoulDiffeomorph
+public import DifferentialGeometry.Geometry.Comparison.Soul.EmbeddedSliceEmbedding
+public import DifferentialGeometry.Geometry.Comparison.Soul.NormalFlowGluing
+public import DifferentialGeometry.Geometry.Comparison.Soul.SoulRadialField
+public import DifferentialGeometry.Geometry.Comparison.Soul.SoulSubmanifold
 public import DifferentialGeometry.Geometry.Geodesic.Germs
 public import DifferentialGeometry.Geometry.Metric.CompletenessOfMetricNorm
 

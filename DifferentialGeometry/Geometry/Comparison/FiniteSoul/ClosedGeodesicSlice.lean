@@ -1,6 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteNormalChart
+public import DifferentialGeometry.Geometry.Metric.InnerProductPositivity
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.FiniteChartMetric
+public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformNormalCharts
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicCircle
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrderImage
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulArc

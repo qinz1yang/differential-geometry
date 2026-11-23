@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Analysis.ODE.ScalarJacobiComparison
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftInitial
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftJacobi
+public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.TransverseSpeedKernel
 public import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetricBounded
 public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
 
@@ -219,7 +220,6 @@ theorem dist_transverse_shift_le_dim_two (hr : 3 ≤ r)
 end Metric
 
 end DifferentialGeometry.Geometry.FiniteSoul
-
 
 noncomputable section
 

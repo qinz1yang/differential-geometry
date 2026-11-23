@@ -1,6 +1,9 @@
 module
 
-public import DifferentialGeometry.Geometry.Comparison.Soul.SoulDiffeomorph
+public import DifferentialGeometry.Geometry.Comparison.Soul.EmbeddedSliceEmbedding
+public import DifferentialGeometry.Geometry.Comparison.Soul.NormalFlowGluing
+public import DifferentialGeometry.Geometry.Comparison.Soul.SoulRadialField
+public import DifferentialGeometry.Geometry.Comparison.Soul.SoulSubmanifold
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulGeodesicPreservation
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulIsometricEmbedding
 
