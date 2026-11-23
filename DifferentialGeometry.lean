@@ -8545,7 +8545,6 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.Field.Prescribe
 public import DifferentialGeometry.Geometry.Comparison.Variation.Field.Realization
 public import DifferentialGeometry.Geometry.Comparison.Variation.Field.Smoothness
 public import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
-public import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.RegularParameter
 public import DifferentialGeometry.Geometry.Comparison.Variation.Flow
 public import DifferentialGeometry.Geometry.Comparison.Variation.GeodesicEndpoints
 public import DifferentialGeometry.Geometry.Comparison.Variation.GeodesicVariationJacobi
