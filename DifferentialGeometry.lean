@@ -3933,6 +3933,7 @@ public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalR
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.RepresentativeDependence
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.SecondDerivativeRealization
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.Space
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.Space.Defs
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.TimeSupremumTrace
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.State.TensorSobolevLower
 public import DifferentialGeometry.Analysis.Parabolic.QuotientEvolution
@@ -5574,6 +5575,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic.G
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic.Interpolation
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Defs
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Inclusion
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Inclusion.Defs
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.InclusionSmooth
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Product
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.ScalarContinuous

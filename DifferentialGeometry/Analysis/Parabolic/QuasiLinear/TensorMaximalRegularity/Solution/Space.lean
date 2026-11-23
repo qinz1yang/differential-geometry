@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.Space.Defs
 public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Operator.Equation
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Inclusion
 
@@ -31,34 +32,8 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 
-private local instance : MeasurableSpace E := borel E
-private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
-private local instance : BorelSpace M := ⟨rfl⟩
-
 variable {g : SmoothRiemannianMetric I M} {r s : ℕ}
 variable {a : ℝ} {T : ℝ}
-
-abbrev MaximalRegularitySolutionSpace (a : ℝ) (T : ℝ) : Type _ :=
-  timeH1 (TensorHs (I := I) (M := M) g r s a) T
-
-def homModeCoeff {a : ℝ}
-    {T : ℝ}
-    (u₀ : TensorHs (I := I) (M := M) g r s (a + 2))
-    (i : TensorEigenIdx (I := I) (M := M) g r s) : timeL2 ℝ T :=
-  TimeSobolev.ofContinuousOn (X := ℝ) (T := T)
-    (f := fun t => Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) *
-      u₀.coeff i)
-    (Continuous.continuousOn (by fun_prop))
-
-def homDerivModeCoeff {a : ℝ}
-    {T : ℝ}
-    (u₀ : TensorHs (I := I) (M := M) g r s (a + 2))
-    (i : TensorEigenIdx (I := I) (M := M) g r s) : timeL2 ℝ T :=
-  TimeSobolev.ofContinuousOn (X := ℝ) (T := T)
-    (f := fun t => -(TensorEigenIdx.lambda (I := I) (M := M) i) *
-      (Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) * u₀.coeff i))
-    (Continuous.continuousOn (by fun_prop))
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem homDerivModeCoeff_eq_smul
@@ -208,12 +183,6 @@ theorem summable_homDerivModeCoeff (hT : 0 ≤ T)
       (sq_nonneg _)
   · exact weighted_homDerivModeCoeff_le (I := I) (M := M) (a := a) (T := T) hT u₀ i
 
-def maximalRegularityHomogeneousSolutionField (a : ℝ) (T : ℝ)
-    (u₀ : TensorHs (I := I) (M := M) g r s (a + 2)) :
-    timeL2 (TensorHs (I := I) (M := M) g r s (a + 2)) T :=
-  timeL2OfModes (I := I) (M := M) (σ := a + 2)
-    (fun i => homModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ i)
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem maximalRegularityHomogeneousSolutionField_timeModeCoeff (hT : 0 ≤ T)
     (u₀ : TensorHs (I := I) (M := M) g r s (a + 2))
@@ -236,12 +205,6 @@ theorem summable_homModeCoeff_Ha1 (hT : 0 ≤ T)
   · exact mul_le_mul_of_nonneg_right
       (tensorSobolevWeight_mono (I := I) (M := M) i (by linarith)) (sq_nonneg _)
 
-def maximalRegularityHomogeneousSolutionFieldTraceScale (a : ℝ) (T : ℝ)
-    (u₀ : TensorHs (I := I) (M := M) g r s (a + 2)) :
-    timeL2 (TensorHs (I := I) (M := M) g r s (a + 1)) T :=
-  timeL2OfModes (I := I) (M := M) (σ := a + 1)
-    (fun i => homModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ i)
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem maximalRegularityHomogeneousSolutionFieldHa1_timeModeCoeff (hT : 0 ≤ T)
     (u₀ : TensorHs (I := I) (M := M) g r s (a + 2))
@@ -252,12 +215,6 @@ theorem maximalRegularityHomogeneousSolutionFieldHa1_timeModeCoeff (hT : 0 ≤ T
   timeL2OfModes_timeModeCoeff (I := I) (M := M) (σ := a + 1) _
     (summable_homModeCoeff_Ha1 (I := I) (M := M) (a := a) (T := T) hT u₀) i
 
-def maximalRegularityHomogeneousDerivField (a : ℝ) (T : ℝ)
-    (u₀ : TensorHs (I := I) (M := M) g r s (a + 2)) :
-    timeL2 (TensorHs (I := I) (M := M) g r s a) T :=
-  timeL2OfModes (I := I) (M := M) (σ := a)
-    (fun i => homDerivModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ i)
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem maximalRegularityHomogeneousDerivField_timeModeCoeff (hT : 0 ≤ T)
     (u₀ : TensorHs (I := I) (M := M) g r s (a + 2))
@@ -267,14 +224,6 @@ theorem maximalRegularityHomogeneousDerivField_timeModeCoeff (hT : 0 ≤ T)
       homDerivModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ i :=
   timeL2OfModes_timeModeCoeff (I := I) (M := M) (σ := a) _
     (summable_homDerivModeCoeff (I := I) (M := M) (a := a) (T := T) hT u₀) i
-
-def maximalRegularityHomogeneous (a : ℝ) (T : ℝ)
-    (u₀ : TensorHs (I := I) (M := M) g r s (a + 2)) :
-    MaximalRegularitySolutionSpace (I := I) (M := M) (g := g) (r := r) (s := s) a T :=
-  TimeSobolev.timeH1.mk
-    (tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
-      (show a ≤ a + 2 by linarith) u₀)
-    (maximalRegularityHomogeneousDerivField (I := I) (M := M) a T u₀)
 
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] theorem maximalRegularityHomogeneous_initial
@@ -415,27 +364,6 @@ theorem maximalRegularityOp_sub (hT : 0 < T)
     (h_compact := h_compact) (a := a) hT (f - f') f'
   rw [sub_add_cancel] at hadd
   rw [hadd, add_sub_cancel_right]
-
-def maximalRegularityDuhamelSolutionField (a : ℝ) {T : ℝ} (hT : 0 < T)
-    (u₀ : TensorHs (I := I) (M := M) g r s (a + 2))
-    (gforce : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
-    timeL2 (TensorHs (I := I) (M := M) g r s (a + 2)) T :=
-  maximalRegularityHomogeneousSolutionField (I := I) (M := M) a T u₀ +
-    maximalRegularitySolutionField (I := I) (M := M) a hT.le gforce
-
-def maximalRegularityDuhamelSolutionFieldHa1 (a : ℝ) {T : ℝ} (hT : 0 < T)
-    (u₀ : TensorHs (I := I) (M := M) g r s (a + 2))
-    (gforce : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
-    timeL2 (TensorHs (I := I) (M := M) g r s (a + 1)) T :=
-  maximalRegularityHomogeneousSolutionFieldTraceScale (I := I) (M := M) a T u₀ +
-    maximalRegularitySolutionFieldHa1 (I := I) (M := M) a hT gforce
-
-def maximalRegularityDuhamelMap (a : ℝ) {T : ℝ} (hT : 0 < T)
-    (u₀ : TensorHs (I := I) (M := M) g r s (a + 2))
-    (gforce : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
-    MaximalRegularitySolutionSpace (I := I) (M := M) (g := g) (r := r) (s := s) a T :=
-  maximalRegularityHomogeneous (I := I) (M := M) a T u₀ +
-    maximalRegularityOp (I := I) (M := M) a hT gforce
 
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] theorem maximalRegularityDuhamelMap_initial (hT : 0 < T)
