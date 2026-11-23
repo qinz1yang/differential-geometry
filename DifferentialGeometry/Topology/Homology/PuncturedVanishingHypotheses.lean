@@ -1,7 +1,9 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassMinimalHypotheses
-public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassNoncompactDuality
+public import DifferentialGeometry.Topology.Homology.Punctures.FundamentalClassRealizationCriterion
+public import DifferentialGeometry.Topology.Homology.NoncompactPoincareDualityFrontier
+public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassDuality
 public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassReduction
 public import DifferentialGeometry.Topology.Homology.PoincareDualityThreeFrontier
 

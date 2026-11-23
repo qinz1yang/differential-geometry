@@ -2,7 +2,9 @@ module
 
 public import DifferentialGeometry.Topology.Homology.PuncturedVanishingHypotheses
 public import DifferentialGeometry.Topology.Homology.Punctures.FundamentalClassInputReduction
-public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassNoncompactDuality
+public import DifferentialGeometry.Topology.Homology.Punctures.FundamentalClassRealizationCriterion
+public import DifferentialGeometry.Topology.Homology.NoncompactPoincareDualityFrontier
+public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassDuality
 public import DifferentialGeometry.Topology.Homology.NoncompactTopHomologyVanishing
 
 @[expose] public section
