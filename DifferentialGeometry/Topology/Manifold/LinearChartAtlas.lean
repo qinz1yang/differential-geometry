@@ -44,7 +44,12 @@ theorem linearChart_mem_maximalAtlas (W : Set H) (κ : ι → H →L[ℝ] E) (φ
     · have hb' : b ∈ ball (0 : E) r := hb.1
       change κ i' (((continuousLinearChart W (κ j) (φ j) (O j) r (hO j) (hφs j).continuousOn
         (hφ j) (hκ j) z).symm b : W) : H) = κ i' (φ j b)
-      rw [continuousLinearChart_symm_val _ _ _ _ _ _ _ _ _ _ hb']
+      exact congrArg (κ i') (show ((continuousLinearChart W (κ j) (φ j) (O j) r (hO j)
+          (hφs j).continuousOn (hφ j) (hκ j) z).symm b : H) = φ j b from by
+        classical
+        change ((if hb : b ∈ ball (0 : E) r then
+          (⟨φ j b, (hφ j b hb).1.1⟩ : W) else z) : W).1 = φ j b
+        rw [dite_eq_left hb'])
   have hprop : ∀ (f : OpenPartialHomeomorph E E),
       ContDiffOn ℝ ∞ (⇑f) f.source → (contDiffPregroupoid ∞ 𝓘(ℝ, E)).property f f.source := by
     intro f hf
