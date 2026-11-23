@@ -70,9 +70,7 @@ noncomputable def _root_.DifferentialGeometry.Geometry.Neck.hornDepthThreshold :
 theorem _root_.DifferentialGeometry.Geometry.Neck.hornEndGeometryDepth_le_hornDepthThreshold :
     hornEndGeometryDepth.{u} ≤ hornDepthThreshold.{u} := le_max_left _ _
 
-theorem _root_.DifferentialGeometry.Geometry.Neck.one_le_hornDepthThreshold : (1 : ℝ) ≤ hornDepthThreshold.{u} := le_max_right _ _
-
 theorem _root_.DifferentialGeometry.Geometry.Neck.hornDepthThreshold_pos : 0 < hornDepthThreshold.{u} :=
-  zero_lt_one.trans_le one_le_hornDepthThreshold.{u}
+  zero_lt_one.trans_le (le_max_right _ _)
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
