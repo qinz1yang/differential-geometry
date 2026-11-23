@@ -381,8 +381,6 @@ theorem contMDiffAt_flatLift (x₀ : E3) {y : ℂ × Circle} (hy : y ∈ flatTar
   exact ContDiffAt.comp_contMDiffAt (x := y)
     (f := fun y : ℂ × Circle => (y.1, (y.2 : ℂ))) hG hι
 
-private theorem circle_eq_one_mul (u : Circle) : (u : ℂ) = ((1 : ℝ) : ℂ) * u := by
-  rw [Complex.ofReal_one, one_mul]
 
 def flatChart (x₀ : E3) :
     PartialDiffeomorph (𝓡 3) (𝓘(ℝ, ℂ).prod (𝓡 1)) E3 (ℂ × Circle) ∞ where
@@ -398,7 +396,7 @@ def flatChart (x₀ : E3) :
       exact hρ
     · exact Complex.mem_slitPlane_circleExp_neg_mul (by linarith [hρ.1]) h0
     · change (Circle.exp _ : ℂ) * (Circle.exp (2 * Real.pi * x 1) : ℂ) ∈ _
-      rw [circle_eq_one_mul (Circle.exp (2 * Real.pi * x 1))]
+      rw [show (Circle.exp (2 * Real.pi * x 1) : ℂ) = ((1 : ℝ) : ℂ) * (Circle.exp (2 * Real.pi * x 1) : ℂ) from by rw [Complex.ofReal_one, one_mul]]
       exact Complex.mem_slitPlane_circleExp_neg_mul one_pos h1
   map_target' y hy := by
     obtain ⟨_, h0, h1⟩ := hy
@@ -416,7 +414,7 @@ def flatChart (x₀ : E3) :
       exact liftAngle_eq (by linarith [hρ.1]) h0
     · rw [flatLift_one]
       change liftAngle (x₀ 1) (Circle.exp (2 * Real.pi * x 1) : ℂ) = x 1
-      rw [circle_eq_one_mul (Circle.exp (2 * Real.pi * x 1))]
+      rw [show (Circle.exp (2 * Real.pi * x 1) : ℂ) = ((1 : ℝ) : ℂ) * (Circle.exp (2 * Real.pi * x 1) : ℂ) from by rw [Complex.ofReal_one, one_mul]]
       exact liftAngle_eq one_pos h1
     · rw [flatLift_two, norm_flatWrap_fst, flatHeight_flatRadius]
   right_inv' y hy := by
