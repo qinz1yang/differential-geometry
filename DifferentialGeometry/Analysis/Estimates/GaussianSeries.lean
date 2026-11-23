@@ -11,12 +11,6 @@ open scoped ENNReal
 
 namespace DifferentialGeometry.Analysis
 
-theorem summable_exp_neg_mul_sq (c : ℝ) (hc : 0 < c) :
-    Summable (fun k : ℕ ↦ Real.exp (-c * (k : ℝ) ^ 2)) := by
-  exact Real.summable_exp_nat_mul_of_ge (c := -c) (neg_lt_zero.mpr hc)
-    (f := fun k : ℕ ↦ (k : ℝ) ^ 2) fun k ↦ by
-      exact_mod_cast Nat.le_pow (a := k) (b := 2) (by omega)
-
 theorem summable_pow_mul_exp_neg_mul_sq (d : ℕ) {c : ℝ} (hc : 0 < c) :
     Summable (fun k : ℕ => ((k + 1 : ℕ) : ℝ) ^ d * Real.exp (-c * (k : ℝ) ^ 2)) := by
   have hlin : Summable (fun k : ℕ =>
@@ -51,7 +45,10 @@ theorem summable_exp_neg_mul_sq_add_mul (c C : ℝ) (hc : 0 < c) :
       apply (le_div_iff₀ (by positivity : 0 < 2 * c)).2
       nlinarith [sq_nonneg (c * x - C)]
     linarith
-  have hgauss := summable_exp_neg_mul_sq (c / 2) (half_pos hc)
+  have hgauss : Summable (fun k : ℕ ↦ Real.exp (-(c / 2) * (k : ℝ) ^ 2)) :=
+    Real.summable_exp_nat_mul_of_ge (c := -(c / 2)) (neg_lt_zero.mpr (half_pos hc))
+      (f := fun k : ℕ ↦ (k : ℝ) ^ 2) fun k ↦ by
+        exact_mod_cast Nat.le_pow (a := k) (b := 2) (by omega)
   have hmajor : Summable (fun k : ℕ ↦
       Real.exp (C ^ 2 / (2 * c)) * Real.exp (-(c / 2) * (k : ℝ) ^ 2)) :=
     hgauss.mul_left (Real.exp (C ^ 2 / (2 * c)))
