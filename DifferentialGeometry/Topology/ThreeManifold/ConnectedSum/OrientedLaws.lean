@@ -41,12 +41,6 @@ namespace DifferentialGeometry.Topology
 
 universe u v
 
-private theorem orientation_map_eq_self_of_refl {A : Type*} [AddCommGroup A] [Module ℝ A]
-    (e : A ≃ₗ[ℝ] A) (o : Orientation ℝ A (Fin 3)) (h : e = LinearEquiv.refl ℝ A) :
-    Orientation.map (Fin 3) e o = o := by
-  rw [h, Orientation.map_refl]
-  rfl
-
 theorem connectedSumCommDiffeomorph_preservesOrientation
     (M : ConnectedClosedOrientedManifold.{u} 3) (N : ConnectedClosedOrientedManifold.{v} 3) :
     (connectedSumCommDiffeomorph M N).preservesOrientation
@@ -210,8 +204,13 @@ theorem quotientMap_preservesOrientation (F : UnitFilling c d a) (hcollar : Ball
     have hself : Orientation.map (Fin 3) (eA.trans eB)
         (M.orientation.orientation (x : M.Carrier))
         = M.orientation.orientation (x : M.Carrier) :=
-      orientation_map_eq_self_of_refl (eA.trans eB)
-        (M.orientation.orientation (x : M.Carrier)) hlin
+      (by
+        have hrefl : Orientation.map (Fin 3)
+            (LinearEquiv.refl ℝ (TangentSpace (𝓡 3) (x : M.Carrier)))
+            (M.orientation.orientation (x : M.Carrier)) = M.orientation.orientation (x : M.Carrier) := by
+          rw [Orientation.map_refl]
+          rfl
+        exact hlin ▸ hrefl)
     have hpt : M.orientation.orientation (x : M.Carrier)
         = M.orientation.orientation (Φ (IL x)) := rfl
     exact hAeq.trans (hself.trans hpt)
