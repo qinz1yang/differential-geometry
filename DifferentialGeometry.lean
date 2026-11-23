@@ -8608,7 +8608,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.MeanCurvatu
 public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Measure
 public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Polar
 public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.PolarFramed
-public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.TestedBallVolumeSeed
 public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromov
 public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovBoundary
 public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovBoundaryBuffer
