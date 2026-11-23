@@ -99,7 +99,7 @@ theorem isPreconnected_sdiff_iUnion_of_disjoint_isPLBall_two
     simp only [compl_union, compl_compl, sdiff_eq]
   exact heq ▸ h
 
-private theorem exists_isPLHomeomorphOn_map_disk_of_interior_inter
+theorem exists_isPLHomeomorphOn_map_disk_of_interior_inter
     {A B U : Set (EuclideanSpace ℝ (Fin 2))} (hA : IsPLBall 2 A) (hB : IsPLBall 2 B)
     (hU : IsOpen U) (hAU : A ⊆ U) (hBU : B ⊆ U)
     (hinter : (interior A ∩ interior B).Nonempty) :
