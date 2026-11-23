@@ -14,38 +14,6 @@ section NormBridge
 
 variable (F : Type*) [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-noncomputable local instance normBridgeDualNormedAddCommGroup :
-    NormedAddCommGroup (F →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance normBridgeDualNormedSpace :
-    NormedSpace ℝ (F →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-noncomputable local instance normBridgeBilinearNormedAddCommGroup :
-    NormedAddCommGroup (F →L[ℝ] F →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance normBridgeBilinearNormedSpace :
-    NormedSpace ℝ (F →L[ℝ] F →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-noncomputable local instance normBridgeTrilinearNormedAddCommGroup :
-    NormedAddCommGroup (F →L[ℝ] F →L[ℝ] F →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance normBridgeTrilinearNormedSpace :
-    NormedSpace ℝ (F →L[ℝ] F →L[ℝ] F →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-noncomputable local instance normBridgeQuadrilinearNormedAddCommGroup :
-    NormedAddCommGroup (F →L[ℝ] F →L[ℝ] F →L[ℝ] F →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance normBridgeQuadrilinearNormedSpace :
-    NormedSpace ℝ (F →L[ℝ] F →L[ℝ] F →L[ℝ] F →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
 def biForm₂ToModel :
     (F →L[ℝ] F →L[ℝ] ℝ) ≃ₗ[ℝ] ContinuousMultilinearMap ℝ (fun _ : Fin 2 => F) ℝ :=
   ((ContinuousLinearEquiv.refl ℝ F).arrowCongr
