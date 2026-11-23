@@ -4,13 +4,13 @@ public import Batteries.Tactic.OpenPrivate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ProspectiveNeckSurvival
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DeepRecord
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DeepTransport
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PreparedHistoryCutoff
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.UniformDebitSurgeryStepOfFineCutNeckSupplyStrong
 public import Mathlib.Analysis.Calculus.ContDiff.Bounds
 public import Mathlib.Geometry.Euclidean.Inversion.Calculus
 public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
 public import Mathlib.Order.Interval.Set.IsoIoo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PreparedHistoryCutoff
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.UniformDebitSurgeryStepOfFineCutNeckSupplyStrong
 
 @[expose] public section
 
