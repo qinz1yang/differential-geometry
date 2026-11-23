@@ -8493,7 +8493,6 @@ public import DifferentialGeometry.Geometry.Comparison.Toponogov.SmoothRankTwoRe
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.SquaredDistanceConvexity
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.SquaredDistanceDefectConvexity
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.SquaredDistanceSupport
-public import DifferentialGeometry.Geometry.Comparison.Toponogov.SquaredDistanceSupportPackage
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.UniformHyperbolicCosine
 public import DifferentialGeometry.Geometry.Comparison.TriangleExcessAngle
 public import DifferentialGeometry.Geometry.Comparison.TwoConeSplitting
