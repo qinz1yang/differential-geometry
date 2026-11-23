@@ -5,7 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusDiskUnion
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskBoundaryCollar
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallReplacement
 
 @[expose] public section
