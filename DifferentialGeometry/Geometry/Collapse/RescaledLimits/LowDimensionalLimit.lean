@@ -23,6 +23,7 @@ public import Mathlib.Topology.Algebra.Order.LiminfLimsup
 public import Mathlib.Topology.Metrizable.ContinuousMap
 public import Mathlib.Topology.Order.IsLocallyClosed
 public import Mathlib.Topology.UniformSpace.Ascoli
+public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpaceConnected
 
 @[expose] public section
 
@@ -37,34 +38,12 @@ open DifferentialGeometry.Geometry.Comparison.Toponogov
 open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
+export DifferentialGeometry (connectedSpace_of_aligned_metric)
 
 universe u
 
 private theorem integral_sinh_sq_nonneg : 0 ≤ ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2 :=
   intervalIntegral.integral_nonneg zero_le_one fun t _ => sq_nonneg (Real.sinh t)
-
-section Single
-
-variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {M : Type*} [m : MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M]
-
-omit [FiniteDimensional ℝ E] [I.Boundaryless] [SigmaCompactSpace M] in
-theorem connectedSpace_of_aligned_metric (g : SmoothRiemannianMetric I M)
-    (hmetric : ∀ a b, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) (p : M) :
-    ConnectedSpace M := by
-  have : PathConnectedSpace M := by
-    refine ⟨⟨p⟩, fun x y => ?_⟩
-    by_contra h
-    have hp : IsEmpty (Path x y) := not_nonempty_iff.mp h
-    have hinf : riemannianEDistOf g x y = ⊤ := by
-      rw [edistOf_iInf]
-      exact le_antisymm le_top (le_iInf fun γ => (hp.false γ).elim)
-    rw [hmetric] at hinf
-    exact ENNReal.ofReal_ne_top hinf
-  infer_instance
-
-end Single
 
 section Sequence
 

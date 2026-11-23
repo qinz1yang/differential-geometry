@@ -18828,6 +18828,7 @@ public import DifferentialGeometry.Geometry.Metric.Distance.FirstExit
 public import DifferentialGeometry.Geometry.Metric.Distance.Frontier
 public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpaceApplications
+public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpaceConnected
 public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpaceDimension
 public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpaceProper
 public import DifferentialGeometry.Geometry.Metric.Distance.Lipschitz
