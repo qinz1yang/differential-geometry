@@ -8101,10 +8101,8 @@ public import DifferentialGeometry.Geometry.Comparison.Busemann.Line.Sobolev
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Line.Vanishing
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Line.WeakSolution
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.Busemann
-public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannAffinity
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannBasic
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannDifferentiability
-public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannLine
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannSmooth
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannUnitGradient
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannUnitSupport
