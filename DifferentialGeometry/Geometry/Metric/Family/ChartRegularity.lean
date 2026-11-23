@@ -258,18 +258,6 @@ private lemma chartChristoffel_joint_contDiffOn
   refine ContDiffOn.mul (chartInvGramOnE_joint_contDiffOn (I := I) g_DT α T h_gram_E k l) ?_
   exact ((hpd i l j).add (hpd j l i)).sub (hpd l i j)
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [IsManifold I ∞ M]
-    [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
-private lemma contDiffOn_snd_of_contDiffOn_interior {α : M} (T : ℝ)
-    {F : E → ℝ} (hF : ContDiffOn ℝ ∞ F (interior (extChartAt I α).target)) :
-    ContDiffOn ℝ ∞ (fun p : ℝ × E => F p.2)
-      (Set.Ioo (0 : ℝ) T ×ˢ interior (extChartAt I α).target) := by
-  have hsnd : ContDiffOn ℝ ∞ (fun p : ℝ × E => p.2)
-      (Set.Ioo (0 : ℝ) T ×ˢ interior (extChartAt I α).target) :=
-    contDiffOn_snd
-  refine hF.comp hsnd ?_
-  intro p hp; exact hp.2
-
 omit [I.Boundaryless] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma chartDeTurckVFComp_joint_contDiffOn_E
@@ -296,8 +284,8 @@ private lemma chartDeTurckVFComp_joint_contDiffOn_E
   refine ContDiffOn.sum (fun b _ => ?_)
   refine ContDiffOn.mul (chartInvGramOnE_joint_contDiffOn (I := I) g_DT α T h_gram_E a b) ?_
   refine ContDiffOn.sub (chartChristoffel_joint_contDiffOn (I := I) g_DT α T h_gram_E a b k) ?_
-  exact contDiffOn_snd_of_contDiffOn_interior (I := I) T
-    (chartChristoffel_contDiffOn_interior (I := I) g_bg α a b k)
+  exact (chartChristoffel_contDiffOn_interior (I := I) g_bg α a b k).comp
+    contDiffOn_snd (fun p hp => hp.2)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] [T2Space M]
     [BoundarylessManifold I M] in
