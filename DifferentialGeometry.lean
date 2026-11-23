@@ -6218,6 +6218,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryProductPresentation
 public import DifferentialGeometry.Geometry.Collapse.BoundaryProductPresentationApplications
 public import DifferentialGeometry.Geometry.Collapse.BoundaryRegister
 public import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterChainThresholds
+public import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterCore
 public import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterExt
 public import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterExtConsequences
 public import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterOver
