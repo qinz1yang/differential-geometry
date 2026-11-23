@@ -27131,7 +27131,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.CapBoundaryCylinder
 public import DifferentialGeometry.Topology.ThreeManifold.CapBoundaryExtension
 public import DifferentialGeometry.Topology.ThreeManifold.CapCollarMatching
 public import DifferentialGeometry.Topology.ThreeManifold.CapCollarTwist
-public import DifferentialGeometry.Topology.ThreeManifold.CapComponentBallChart
 public import DifferentialGeometry.Topology.ThreeManifold.CapComponentDiffeomorph
 public import DifferentialGeometry.Topology.ThreeManifold.CapComponentQuotient
 public import DifferentialGeometry.Topology.ThreeManifold.CapCore
