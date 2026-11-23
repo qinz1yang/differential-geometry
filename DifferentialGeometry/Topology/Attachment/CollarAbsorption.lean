@@ -927,8 +927,6 @@ namespace DifferentialGeometry.Topology.Attachment
 
 variable {n : ℕ}
 
-abbrev SurvivorFixedModel (n : ℕ) := EuclideanSpace ℝ (Fin n)
-
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M]
@@ -937,8 +935,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (a : Sphere (n := n) ≃ₜ Sphere (n := n))
 
 private theorem coreToBand_of_not_mem_chart_image (x : c.DoublePunctured d)
-    (hc : x.val ∉ c.chart '' Metric.closedBall (0 : SurvivorFixedModel n) 2)
-    (hd : x.val ∉ d.chart '' Metric.closedBall (0 : SurvivorFixedModel n) 2) :
+    (hc : x.val ∉ c.chart '' Metric.closedBall (0 : BallChart.RadialEmbeddingModel n) 2)
+    (hd : x.val ∉ d.chart '' Metric.closedBall (0 : BallChart.RadialEmbeddingModel n) 2) :
     coreToBand c d hdisj a x = coreInclusion c d hdisj a x := by
   apply coreToBand_of_not_mem_range
   · rintro ⟨p, hp⟩
@@ -956,8 +954,8 @@ private theorem coreToBand_of_not_mem_chart_image (x : c.DoublePunctured d)
 
 theorem coreToBand_mem_core_image_iff
     (U : Set (c.DoublePunctured d))
-    (hUc : ∀ x ∈ U, x.val ∉ c.chart '' Metric.closedBall (0 : SurvivorFixedModel n) 2)
-    (hUd : ∀ x ∈ U, x.val ∉ d.chart '' Metric.closedBall (0 : SurvivorFixedModel n) 2)
+    (hUc : ∀ x ∈ U, x.val ∉ c.chart '' Metric.closedBall (0 : BallChart.RadialEmbeddingModel n) 2)
+    (hUd : ∀ x ∈ U, x.val ∉ d.chart '' Metric.closedBall (0 : BallChart.RadialEmbeddingModel n) 2)
     (x : c.DoublePunctured d) :
     coreToBand c d hdisj a x ∈ coreInclusion c d hdisj a '' U ↔ x ∈ U := by
   constructor
@@ -999,7 +997,6 @@ namespace DifferentialGeometry.Topology.Attachment
 
 variable {n : ℕ}
 
-abbrev RestrictedModel (n : ℕ) := EuclideanSpace ℝ (Fin n)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [CompactSpace M]
@@ -1010,8 +1007,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 omit [T2Space M] [CompactSpace M] in
 private theorem directRel_not_mem
     (U : Set (c.DoublePunctured d))
-    (hUc : ∀ x ∈ U, x.val ∉ c.chart '' Metric.closedBall (0 : RestrictedModel n) 2)
-    (hUd : ∀ x ∈ U, x.val ∉ d.chart '' Metric.closedBall (0 : RestrictedModel n) 2)
+    (hUc : ∀ x ∈ U, x.val ∉ c.chart '' Metric.closedBall (0 : BallChart.RadialEmbeddingModel n) 2)
+    (hUd : ∀ x ∈ U, x.val ∉ d.chart '' Metric.closedBall (0 : BallChart.RadialEmbeddingModel n) 2)
     {x y : c.DoublePunctured d} (hxy : DifferentialGeometry.Topology.Attachment.directRel c d hdisj a x y) : x ∉ U ∧ y ∉ U := by
   have hfirst (z : Sphere (n := n)) : c.firstBoundaryMap d hdisj z ∉ U := by
     intro h
@@ -1028,8 +1025,8 @@ private theorem directRel_not_mem
 omit [T2Space M] [CompactSpace M] in
 theorem eqvGen_restrict_compl
     (U : Set (c.DoublePunctured d))
-    (hUc : ∀ x ∈ U, x.val ∉ c.chart '' Metric.closedBall (0 : RestrictedModel n) 2)
-    (hUd : ∀ x ∈ U, x.val ∉ d.chart '' Metric.closedBall (0 : RestrictedModel n) 2) :
+    (hUc : ∀ x ∈ U, x.val ∉ c.chart '' Metric.closedBall (0 : BallChart.RadialEmbeddingModel n) 2)
+    (hUd : ∀ x ∈ U, x.val ∉ d.chart '' Metric.closedBall (0 : BallChart.RadialEmbeddingModel n) 2) :
     ∀ {x y : c.DoublePunctured d}, Relation.EqvGen (DifferentialGeometry.Topology.Attachment.directRel c d hdisj a) x y →
       ∀ (hx : x ∉ U) (hy : y ∉ U),
       Relation.EqvGen (fun p q : ↥(Uᶜ) => DifferentialGeometry.Topology.Attachment.directRel c d hdisj a p.val q.val) ⟨x, hx⟩ ⟨y, hy⟩ := by
@@ -1057,8 +1054,8 @@ theorem eqvGen_restrict_compl
 
 protected def directBandComplementHomeomorph
     (U : Set (c.DoublePunctured d)) (hU : IsOpen U)
-    (hUc : ∀ x ∈ U, x.val ∉ c.chart '' Metric.closedBall (0 : RestrictedModel n) 2)
-    (hUd : ∀ x ∈ U, x.val ∉ d.chart '' Metric.closedBall (0 : RestrictedModel n) 2) :
+    (hUc : ∀ x ∈ U, x.val ∉ c.chart '' Metric.closedBall (0 : BallChart.RadialEmbeddingModel n) 2)
+    (hUd : ∀ x ∈ U, x.val ∉ d.chart '' Metric.closedBall (0 : BallChart.RadialEmbeddingModel n) 2) :
     Quot (fun p q : ↥(Uᶜ) => DifferentialGeometry.Topology.Attachment.directRel c d hdisj a p.val q.val) ≃ₜ
       {q : SelfAttachment.Quotient c d hdisj a // q ∉ coreInclusion c d hdisj a '' U} := by
   let X := ↥(Uᶜ)
