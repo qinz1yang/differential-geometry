@@ -9,7 +9,9 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralBallTopolo
 public import DifferentialGeometry.Topology.PiecewiseLinear.PieceInclusion
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralManifold
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryDiskNeighborhood
-public import DifferentialGeometry.Topology.PiecewiseLinear.InteriorManifoldComplement
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldComplement
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLManifoldTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldRelativeTopology
 
 @[expose] public section

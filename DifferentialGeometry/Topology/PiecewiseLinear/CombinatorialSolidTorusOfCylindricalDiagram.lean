@@ -6,7 +6,8 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCircle
-public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexNhdsWithin
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLManifoldTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain
 public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusProduct
 

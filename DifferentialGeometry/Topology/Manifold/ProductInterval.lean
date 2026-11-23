@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConvexPolytope
-public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexNhdsWithin
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLManifoldTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.ClosedStarNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedIntervalLink
 public import DifferentialGeometry.Topology.PiecewiseLinear.Product

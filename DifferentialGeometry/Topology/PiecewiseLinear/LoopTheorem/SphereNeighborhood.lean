@@ -10,7 +10,8 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.Boundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.LemmaThree
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SurfaceNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInteriorConnected
-public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexNhdsWithin
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLManifoldTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldRelativeTopology
 
 @[expose] public section

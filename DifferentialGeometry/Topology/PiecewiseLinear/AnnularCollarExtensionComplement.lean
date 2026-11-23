@@ -4,7 +4,8 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryMonotonicity
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldComplement
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 public import DifferentialGeometry.Topology.PiecewiseLinear.ClosedStarNeighborhood
-public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexNhdsWithin
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLManifoldTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PrismBoundary
 
 @[expose] public section

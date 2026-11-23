@@ -5,9 +5,108 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldComplement
+public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexNhdsWithin
 public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteSplittingDisks
 
 @[expose] public section
+
+section InteriorManifoldComplement
+
+open Set
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+
+namespace IsCombinatorialManifoldWithBoundary
+
+open Classical in
+theorem
+    exists_isCombinatorialManifoldWithBoundary_closure_sdiff_of_disjoint_boundary
+    {K A : Geometry.SimplicialComplex ℝ E} [Finite K.faces] [Finite A.faces]
+    (hK : IsCombinatorialManifoldWithBoundary 3 K)
+    (hA : IsCombinatorialManifoldWithBoundary 3 A) (hAK : A.space ⊆ K.space)
+    (hdis : Disjoint A.space (boundaryComplex 3 K).space) :
+    ∃ R : Geometry.SimplicialComplex ℝ E, R.faces.Finite ∧
+      IsCombinatorialManifoldWithBoundary 3 R ∧ R.space = closure (K.space \ A.space) := by
+  obtain ⟨T, hT, hTfin, hTA⟩ := exists_isSubdivision_restrict_isSubdivision K A hAK
+  let _ : Finite T.faces := hTfin.to_subtype
+  let B := restrict T A.space
+  let _ : Finite B.faces := (restrict_faces_finite T A.space).to_subtype
+  have hB : IsCombinatorialManifoldWithBoundary 3 B := hA.of_isSubdivision hTA
+  have hBT : B.faces ⊆ T.faces := restrict_faces_subset T A.space
+  have hBspace : B.space = A.space := hTA.space_eq
+  have hdisT : Disjoint B.space (boundaryComplex 3 T).space := by
+    rw [hBspace, boundaryComplex_space_of_isSubdivision K T hK hT]
+    exact hdis
+  have htrace : IsCombinatorialManifoldWithBoundary 2
+      (restrict B (boundaryComplex 3 T).space) := by
+    intro v hv
+    exact (disjoint_left.mp hdisT
+      (B.subset_space hv.1 (Finset.mem_singleton_self v))
+      (hv.2 (subset_convexHull ℝ _ (Finset.mem_singleton_self v)))).elim
+  refine ⟨subcomplexGeneratedBy T B.facesᶜ, subcomplexGeneratedBy_faces_finite T B.facesᶜ,
+    (hK.of_isSubdivision hT).complement T B hB hBT htrace, ?_⟩
+  rw [← closure_space_sdiff_space_eq_subcomplexGeneratedBy T T B Subset.rfl hBT,
+    hT.space_eq, hBspace]
+
+end IsCombinatorialManifoldWithBoundary
+
+end DifferentialGeometry.Topology.PiecewiseLinear
+
+end InteriorManifoldComplement
+
+section ManifoldNeighborhood
+
+open Set Topology
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+
+open Classical in
+theorem isPLSphere_or_isPLBall_geometricLink_of_manifold_neighborhood
+    {n : ℕ} (K L : Geometry.SimplicialComplex ℝ E) [Finite K.faces] [Finite L.faces]
+    (hL : IsCombinatorialManifoldWithBoundary (n + 1) L) (hLK : L.space ⊆ K.space)
+    {p : E} (hp : {p} ∈ K.faces) (hnhds : L.space ∈ 𝓝[K.space] p) :
+    IsPLSphere n (SimplicialComplex.geometricLink K {p}).space ∨
+      IsPLBall n (SimplicialComplex.geometricLink K {p}).space := by
+  classical
+  obtain ⟨R, hR, hRfin, hRL⟩ := exists_isSubdivision_restrict_isSubdivision K L hLK
+  let _ : Finite R.faces := hRfin.to_subtype
+  let A := restrict R L.space
+  let _ : Finite A.faces := (restrict_faces_finite R _).to_subtype
+  have hpR : {p} ∈ R.faces := hR.singleton_mem hp
+  have hnhds' : A.space ∈ 𝓝[R.space] p := by
+    rw [hRL.space_eq, hR.space_eq]
+    exact hnhds
+  have hpA : {p} ∈ A.faces := mem_faces_of_mem_nhdsWithin_space
+    (restrict_faces_subset R L.space) hpR (by simp) hnhds'
+  have hlink := geometricLink_eq_of_space_mem_nhdsWithin (restrict_faces_subset R L.space) hnhds'
+  have hA := hL.of_isSubdivision hRL p hpA
+  rw [hlink] at hA
+  obtain ⟨f, hf⟩ := exists_isPLHomeomorphOn_geometricLink_of_isSubdivision hR hp
+  exact hA.imp (fun h => h.of_isPLHomeomorphOn hf) (fun h => h.of_isPLHomeomorphOn hf)
+
+theorem isCombinatorialManifoldWithBoundary_of_isPLBall_neighborhoods
+    {n : ℕ} (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces]
+    (hlocal : ∀ p ∈ K.space, ∃ C : Set E, IsPLBall (n + 1) C ∧
+      C ⊆ K.space ∧ C ∈ 𝓝[K.space] p) : IsCombinatorialManifoldWithBoundary (n + 1) K := by
+  intro p hp
+  obtain ⟨C, hC, hCK, hCnhds⟩ := hlocal p (K.subset_space hp (Finset.mem_singleton_self p))
+  obtain ⟨L, hLfin, hLC⟩ := hC.isPolyhedron.exists_simplicialComplex
+  let _ : Finite L.faces := hLfin.to_subtype
+  have hL : IsPLBall (n + 1) L.space := hLC.symm ▸ hC
+  exact isPLSphere_or_isPLBall_geometricLink_of_manifold_neighborhood K L
+    hL.isCombinatorialManifoldWithBoundary (hLC ▸ hCK) hp (hLC ▸ hCnhds)
+
+end DifferentialGeometry.Topology.PiecewiseLinear
+
+end ManifoldNeighborhood
+
+section IsCombinatorialManifoldOfLocallyFinitePLPieceIn
 
 open Set Topology
 
@@ -178,3 +277,5 @@ theorem isCombinatorialManifold_of_locallyFinitePLPieceIn [T2Space M₁]
 end
 
 end DifferentialGeometry.Topology.PiecewiseLinear
+
+end IsCombinatorialManifoldOfLocallyFinitePLPieceIn

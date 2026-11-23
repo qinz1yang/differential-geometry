@@ -1,6 +1,8 @@
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.InteriorManifoldComplement
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldComplement
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLManifoldTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.InnerTubeBicollar
 
 @[expose] public section

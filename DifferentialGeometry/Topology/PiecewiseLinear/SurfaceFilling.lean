@@ -7,7 +7,8 @@ module
 
 public import DifferentialGeometry.Topology.Connected.ComponentNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundedSurfaceComponent
-public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexNhdsWithin
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLManifoldTopology
 
 @[expose] public section
 

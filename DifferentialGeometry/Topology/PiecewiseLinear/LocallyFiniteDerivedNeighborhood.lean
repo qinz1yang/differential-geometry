@@ -9,7 +9,8 @@ public import Mathlib.Geometry.Euclidean.Inversion.Basic
 public import Mathlib.Topology.Compactness.LocallyFinite
 public import Mathlib.Topology.LocalAtTarget
 public import DifferentialGeometry.Topology.PiecewiseLinear.GeneratedSubcomplex
-public import DifferentialGeometry.Topology.PiecewiseLinear.IsCombinatorialManifoldOfLocallyFinitePLPieceIn
+public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteSplittingDisks
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLManifoldTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexBallStar
 
 @[expose] public section
