@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Comparison.RadialProperSublevel
 public import DifferentialGeometry.Geometry.Metric.ModelChange
 public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
-public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
+public import DifferentialGeometry.Geometry.Operator.Scalar.Defs
 public import DifferentialGeometry.Topology.Morse.LevelSetInclusion
 public import DifferentialGeometry.Topology.Morse.SublevelBoundaryDiffeomorph
 import all Mathlib.Algebra.Module.Defs

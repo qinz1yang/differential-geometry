@@ -20347,6 +20347,7 @@ public import DifferentialGeometry.Geometry.Operator.RoughLaplacian.SurfaceCommu
 public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 public import DifferentialGeometry.Geometry.Operator.Scalar.ConnectionTraceAlgebra
 public import DifferentialGeometry.Geometry.Operator.Scalar.ConnectionTraceDivergence
+public import DifferentialGeometry.Geometry.Operator.Scalar.Defs
 public import DifferentialGeometry.Geometry.Operator.Scalar.DivergenceGradient
 public import DifferentialGeometry.Geometry.Operator.Scalar.WeightedCalculus
 public import DifferentialGeometry.Geometry.Operator.Scalar.WeightedVariationFormula

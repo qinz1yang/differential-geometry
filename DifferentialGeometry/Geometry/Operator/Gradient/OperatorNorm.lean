@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
-public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
+public import DifferentialGeometry.Geometry.Operator.Scalar.Defs
 
 @[expose] public section
 

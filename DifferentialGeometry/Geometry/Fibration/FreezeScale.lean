@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 public import DifferentialGeometry.Topology.Order.Interval
 public import DifferentialGeometry.Topology.Sequences.EventualDiagonal
-public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
+public import DifferentialGeometry.Geometry.Operator.Scalar.Defs
 public import DifferentialGeometry.Geometry.Comparison.FreezeScale
 
 @[expose] public section

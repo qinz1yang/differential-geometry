@@ -6,7 +6,7 @@ public import Mathlib.Tactic
 public import DifferentialGeometry.Geometry.Coordinates.Frame.Coordinate
 public import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
-public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
+public import DifferentialGeometry.Geometry.Operator.Scalar.Defs
 
 @[expose] public section
 

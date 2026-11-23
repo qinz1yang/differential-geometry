@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Integration.Measure.Pullback
 public import DifferentialGeometry.Geometry.Bundle.VectorField.Pushforward
-public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
+public import DifferentialGeometry.Geometry.Operator.Scalar.Defs
 
 @[expose] public section
 

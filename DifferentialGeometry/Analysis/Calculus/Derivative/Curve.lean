@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 public import DifferentialGeometry.Analysis.TimeInterval
 public import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartSection
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.MFDerivAlongCurve
-public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
+public import DifferentialGeometry.Geometry.Operator.Scalar.Defs
 
 @[expose] public section
 
