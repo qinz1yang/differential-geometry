@@ -7347,7 +7347,6 @@ public import DifferentialGeometry.Geometry.Collapse.SlimFibreChart
 public import DifferentialGeometry.Geometry.Collapse.SlimFibreChartApplications
 public import DifferentialGeometry.Geometry.Collapse.SlimGraphComparison
 public import DifferentialGeometry.Geometry.Collapse.SlimZeroEndFace
-public import DifferentialGeometry.Geometry.Collapse.SmallAdaptersApplications
 public import DifferentialGeometry.Geometry.Collapse.SmallEdgeThreshold
 public import DifferentialGeometry.Geometry.Collapse.SmallRadial
 public import DifferentialGeometry.Geometry.Collapse.SmallZeroRows
