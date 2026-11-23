@@ -21,12 +21,6 @@ noncomputable def leviCivitaConnection (g : SmoothRiemannianMetric I M) :
   let : RiemannianBundle (fun x : M => TangentSpace I x) := ⟨g.toRiemannianMetric⟩
   CovariantDerivative.leviCivitaConnection I M
 
-theorem isLeviCivitaConnection_leviCivitaConnection (g : SmoothRiemannianMetric I M) :
-    let : RiemannianBundle (fun x : M => TangentSpace I x) := ⟨g.toRiemannianMetric⟩
-    (leviCivitaConnection g).IsLeviCivitaConnection := by
-  let : RiemannianBundle (fun x : M => TangentSpace I x) := ⟨g.toRiemannianMetric⟩
-  exact CovariantDerivative.isLeviCivitaConnection_leviCivitaConnection I
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem leviCivitaConnection_isMetricCompatible (g : SmoothRiemannianMetric I M) :

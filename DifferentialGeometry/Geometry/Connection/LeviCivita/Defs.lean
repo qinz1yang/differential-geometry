@@ -210,8 +210,9 @@ theorem leviCivitaConnection_unique (g : SmoothRiemannianMetric I M)
   let : RiemannianBundle (fun x : M => TangentSpace I x) := ⟨g.toRiemannianMetric⟩
   have hcov : cov.IsLeviCivitaConnection :=
     ⟨(isMetricCompatible_iff_covariantDerivative_isMetricCompatible cov g).1 hmc, htor⟩
-  exact CovariantDerivative.IsLeviCivitaConnection.uniqueness I hcov
-    (isLeviCivitaConnection_leviCivitaConnection g) hσ v
+  have hlc : (leviCivitaConnection (I := I) g).IsLeviCivitaConnection :=
+    CovariantDerivative.isLeviCivitaConnection_leviCivitaConnection I
+  exact CovariantDerivative.IsLeviCivitaConnection.uniqueness I hcov hlc hσ v
 
 end Connection
 end Geometry
