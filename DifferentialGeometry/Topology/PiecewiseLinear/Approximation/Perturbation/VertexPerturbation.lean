@@ -5,7 +5,11 @@ public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Analysis.Normed.Affine.AddTorsor
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Topology.Piecewise
-public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.PiecewiseLinear
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.Analysis.Convex.Topology
+public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+public import Mathlib.Topology.LocallyFinite
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralRealizationTopology
 public import DifferentialGeometry.Analysis.Calculus.Inverse.LipschitzPerturbationHomeomorph
 
 @[expose] public section

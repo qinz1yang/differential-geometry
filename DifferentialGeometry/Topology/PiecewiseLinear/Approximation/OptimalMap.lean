@@ -3,7 +3,11 @@ module
 public import Mathlib.Analysis.Convex.Combination
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import DifferentialGeometry.Analysis.Convex.FiniteGeneralPosition
-public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.PiecewiseLinear
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.Analysis.Convex.Topology
+public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+public import Mathlib.Topology.LocallyFinite
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralRealizationTopology
 public import DifferentialGeometry.Geometry.Affine.AffineSpan
 
 @[expose] public section

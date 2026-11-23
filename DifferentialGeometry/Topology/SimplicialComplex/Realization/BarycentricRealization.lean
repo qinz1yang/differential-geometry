@@ -1,6 +1,9 @@
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Quotient.PolyhedralQuotient
+public import Mathlib.Order.Interval.Finset.Nat
+public import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates.BarycentricChain
+public import DifferentialGeometry.Topology.SimplicialComplex.Realization.StandardRealizationCoordinates
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralRealizationTopology
 public import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.BarycentricCoverage
 public import DifferentialGeometry.Topology.SimplicialComplex.Realization.GeometricRealization
 
@@ -12,7 +15,6 @@ open Set _root_.Geometry _root_.Topology
 open scoped BigOperators
 
 noncomputable section
-
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
 

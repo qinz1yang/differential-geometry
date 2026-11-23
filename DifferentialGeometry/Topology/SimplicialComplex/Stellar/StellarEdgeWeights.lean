@@ -1,12 +1,15 @@
 module
 
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.PiecewiseLinear
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.Analysis.Convex.Topology
+public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+public import Mathlib.Topology.LocallyFinite
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralRealizationTopology
 
 @[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
-
 
 open Set _root_.Geometry
 open scoped BigOperators

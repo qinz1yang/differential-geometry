@@ -1,7 +1,11 @@
 module
 
 public import Mathlib.Analysis.Convex.Join
-public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.PiecewiseLinear
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.Analysis.Convex.Topology
+public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+public import Mathlib.Topology.LocallyFinite
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralRealizationTopology
 public import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates.BarycentricWeights
 public import DifferentialGeometry.Topology.SimplicialComplex.Expansion.PrincipalFaces
 
@@ -13,7 +17,6 @@ open Set _root_.Geometry
 open scoped BigOperators
 
 noncomputable section
-
 
 variable {E : Type*} [DecidableEq E] [NormedAddCommGroup E] [NormedSpace ℝ E]
 
