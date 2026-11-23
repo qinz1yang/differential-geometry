@@ -19,13 +19,10 @@ namespace DifferentialGeometry.TensorMetric
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [FiniteDimensional ℝ V]
 
-private def coordCLM {n : ℕ} (b : Module.Basis (Fin n) ℝ V) (i : Fin n) : V →L[ℝ] ℝ :=
-  (b.coord i).toContinuousLinearMap
-
 private def chartMonomial {n s : ℕ} (b : Module.Basis (Fin n) ℝ V)
     (I : Fin s → Fin n) : ContinuousMultilinearMap ℝ (fun _ : Fin s => V) ℝ :=
   (ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin s) ℝ).compContinuousLinearMap
-    (fun k : Fin s => coordCLM b (I k))
+    (fun k : Fin s => (b.coord (I k)).toContinuousLinearMap)
 
 private lemma chartMonomial_apply {n s : ℕ} (b : Module.Basis (Fin n) ℝ V)
     (I : Fin s → Fin n) (v : Fin s → V) :
