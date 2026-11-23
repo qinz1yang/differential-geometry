@@ -12821,7 +12821,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncollapseR
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncollapsedCanonicalHypothesesAlignment
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncollapsedCanonicalHypothesesDefs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncorePoint
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncorePointBase
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NormalizedPersistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NormalizedScalarEventBranch
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ObservedHistoryCanonicalControl
