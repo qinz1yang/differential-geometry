@@ -138,23 +138,21 @@ theorem towerCtl_mono (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed
   exact le_add_of_nonneg_right (le_max_right _ _)
 
 omit [I.Boundaryless] in
-theorem towerU_nonneg (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    {Tst : ℝ} (Mf : ℝ → TF 2) (q : ℕ) {t : ℝ} (ht : t < Tst) (x : M) :
-    0 ≤ towerU S Tst Mf q t x :=
-  mul_nonneg (pow_nonneg (by linarith) _) (normSq0S_nonneg _ _ _ _)
-
-omit [I.Boundaryless] in
 theorem towerCtl_eq_sum (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     {Tst : ℝ} (Mf : ℝ → TF 2) (n : ℕ) {t : ℝ} (ht : t < Tst) (x : M) :
     towerCtl S Tst Mf n t x = ∑ j ∈ Finset.range (n + 1), towerU S Tst Mf j t x :=
-  Finset.sum_congr rfl fun j _ => max_eq_left (towerU_nonneg S Mf j ht x)
+  Finset.sum_congr rfl fun j _ => max_eq_left (by
+    simpa only [towerU] using
+      mul_nonneg (pow_nonneg (by linarith) _) (normSq0S_nonneg _ _ _ _))
 
 omit [I.Boundaryless] in
 theorem towerU_le_towerCtl (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     {Tst : ℝ} (Mf : ℝ → TF 2) (q : ℕ) {t : ℝ} (ht : t < Tst) (x : M) :
     towerU S Tst Mf q t x ≤ towerCtl S Tst Mf q t x := by
   rw [towerCtl_eq_sum S Mf q ht x, Finset.sum_range_succ]
-  exact le_add_of_nonneg_left (Finset.sum_nonneg fun j _ => towerU_nonneg S Mf j ht x)
+  exact le_add_of_nonneg_left (Finset.sum_nonneg fun j _ => by
+    simpa only [towerU] using
+      mul_nonneg (pow_nonneg (by linarith) _) (normSq0S_nonneg _ _ _ _))
 
 private theorem surfaceFlow_towerU_step_estimate
     (q : ℕ) (ρ N N1 iE iL NE R U KE KR : ℝ) (hρ : 0 < ρ) (hNn : 0 ≤ N)
@@ -406,8 +404,9 @@ theorem surfaceFlow_tracelessHess_derivative_decay (hdim : Module.finrank ℝ E 
       (fun p : ℝ × M => towerU S Tst Mf q p.1 p.2) (Ioo 0 T ×ˢ univ) := fun q =>
     ((contMDiffOn_const.mul (contMDiffOn_const.sub contMDiffOn_fst)).pow (2 + q)).mul
       (tracelessHess_iterCov_normSq_contMDiffOn S hS f hf Mf hM q)
-  have hnonneg : ∀ q, ∀ t ∈ Ioo 0 T, ∀ x, 0 ≤ towerU S Tst Mf q t x := fun q t ht x =>
-    towerU_nonneg S Mf q (by linarith [ht.2]) x
+  have hnonneg : ∀ q, ∀ t ∈ Ioo 0 T, ∀ x, 0 ≤ towerU S Tst Mf q t x := fun q t ht x => by
+    simpa only [towerU] using
+      mul_nonneg (pow_nonneg (by linarith [ht.2]) _) (normSq0S_nonneg _ _ _ _)
   have hinit : ∃ K : ℝ, ∀ t ∈ Ico t₀ T, ∀ x, towerU S Tst Mf 0 t x ≤ K * (Tst - t) ^ c := by
     refine ⟨4 * C₀, fun t ht x => ?_⟩
     have h := hdecay t ht x
