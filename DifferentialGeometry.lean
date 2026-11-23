@@ -14716,7 +14716,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsin
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.SingularityModel.Classification
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.SingularityModel.CompactParabolicLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.BoundedFlowExtension
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CanonicalWitnessPositiveAge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CapReferenceRestart
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CarrierActionContinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CarrierActionDilation
