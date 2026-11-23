@@ -8141,7 +8141,6 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeShaveT
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.Separation
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShapeLocal
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShapeTwo
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShapeTwoApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveConcavity
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveFootPoint
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveGeneralConcavity
