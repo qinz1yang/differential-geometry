@@ -120,7 +120,7 @@ theorem loopHandleRotation_section {y : ModelSpace}
     · rw [loopHandleRotation_second hy 1]
       exact (loopCircleProjection_val ⟨loopHandleChart y, hd⟩).symm
     · rw [loopHandleRotation_first hy 1, unitOf_smul (handleOrbit_amplitude_pos hy hd)]
-  have hs := loopCircleSection_inverse z
+  have hs : loopCircleCoordinates.symm (loopCircleSection z) = (z.val, 1) := loopCircleCoordinates.left_inv z.property
   have hh := congrArg loopCircleCoordinates (hs.trans he.symm)
   exact (loopCircleCoordinates.right_inv (loopCircleSection_domain z)).symm.trans
     (hh.trans (loopCircleCoordinates.right_inv (loopHandleRotation_domain hy hd 1)))

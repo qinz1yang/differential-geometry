@@ -14,7 +14,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 theorem loopBallArcBase_section (t : Set.Icc (0 : ℝ) 1) :
     loopCircleSection (loopBallArcBase t) = loopBallAnnulus (1,t) := by
-  have hs := loopCircleSection_inverse (loopBallArcBase t)
+  have hs : loopCircleCoordinates.symm (loopCircleSection (loopBallArcBase t)) = ((loopBallArcBase t).val, 1) := loopCircleCoordinates.left_inv (loopBallArcBase t).property
   have ha := loopBallAnnulus_orbit_inverse (1 : Circle) t
   have he := congrArg loopCircleCoordinates (hs.trans ha.symm)
   exact (loopCircleCoordinates.right_inv

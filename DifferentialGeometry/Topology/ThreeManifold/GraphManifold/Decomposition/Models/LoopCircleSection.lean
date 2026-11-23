@@ -27,10 +27,6 @@ theorem loopCircleSection_projection (z : loopCircleBase) :
   change (loopCircleBundle (loopCircleBundle.symm (z, 1))).1 = z
   rw [loopCircleBundle.apply_symm_apply]
 
-theorem loopCircleSection_inverse (z : loopCircleBase) :
-    loopCircleCoordinates.symm (loopCircleSection z) = (z.val, 1) :=
-  loopCircleCoordinates.left_inv z.property
-
 theorem loopCircleSection_rim (b : Bool) {v : ℝ × ℝ} (hv : v ∈ rimBox 2) :
     loopCircleSection (loopBaseCorner b v) =
       standardLoopBallHandleCycle.rimChart ⟨0, standardLoopBallHandleCycle.len_pos⟩ b (1, v) := by

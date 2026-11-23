@@ -123,7 +123,7 @@ theorem loopBallRotation_section {x : EuclideanSpace ℝ (Fin 3)}
     · rw [loopBallRotation_second hx 1]
       exact (loopCircleProjection_val ⟨loopBallChart x, hd⟩).symm
     · rw [loopBallRotation_first hx 1, unitOf_smul (ballOrbit_amplitude_pos hx hd)]
-  have hs := loopCircleSection_inverse z
+  have hs : loopCircleCoordinates.symm (loopCircleSection z) = (z.val, 1) := loopCircleCoordinates.left_inv z.property
   have hh := congrArg loopCircleCoordinates (hs.trans he.symm)
   exact (loopCircleCoordinates.right_inv (loopCircleSection_domain z)).symm.trans
     (hh.trans (loopCircleCoordinates.right_inv (loopBallRotation_domain hx hd 1)))
