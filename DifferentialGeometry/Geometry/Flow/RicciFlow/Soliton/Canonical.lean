@@ -41,10 +41,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 def canonicalTimeDomain (sigma : Real) : Set Real :=
   {t : Real | 1 - sigma * t > 0}
 
-theorem zero_mem_canonicalTimeDomain (sigma : Real) :
-    0 ∈ canonicalTimeDomain sigma := by
-  simp [canonicalTimeDomain]
-
 theorem mem_canonicalTimeDomain_iff {sigma t : Real} :
     t ∈ canonicalTimeDomain sigma ↔ 1 - sigma * t > 0 := by
   rfl
@@ -57,10 +53,6 @@ theorem canonicalFlowParameter_zero (sigma : Real) :
   by_cases hσ : sigma = 0
   · simp [canonicalFlowParameter, hσ]
   · simp [canonicalFlowParameter, hσ]
-
-theorem canonicalFlowParameter_of_zero {t : Real} :
-    canonicalFlowParameter 0 t = t := by
-  simp [canonicalFlowParameter]
 
 theorem canonicalFlowParameter_deriv {sigma t : Real}
     (ht : t ∈ canonicalTimeDomain sigma) :
@@ -1012,7 +1004,7 @@ theorem canonicalMetric_zero
     (sigma : Real) (hcomplete : RiemannianMetricComplete (I := I) g)
     (hsol : gradientRicciSoliton (I := I) g f sigma) :
     canonicalMetric (I := I) g f sigma hcomplete hsol
-      (zero_mem_canonicalTimeDomain sigma) = g := by
+      (show 0 ∈ canonicalTimeDomain sigma from by simp [canonicalTimeDomain]) = g := by
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
   rw [canonicalMetric_inner]
@@ -1039,7 +1031,7 @@ theorem canonicalMetricFamily_zero
     (hsol : gradientRicciSoliton (I := I) g f sigma) :
     canonicalMetricFamily (I := I) g f sigma hcomplete hsol 0 = g := by
   rw [canonicalMetricFamily_eq (I := I) g f sigma hcomplete hsol
-    (zero_mem_canonicalTimeDomain sigma)]
+    (show 0 ∈ canonicalTimeDomain sigma from by simp [canonicalTimeDomain])]
   exact canonicalMetric_zero (I := I) g f sigma hcomplete hsol
 
 theorem canonicalMetric_complete

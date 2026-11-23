@@ -71,7 +71,7 @@ open DifferentialGeometry.RicciFlow
     curvatureOperatorImageAt_finrank_eq_at_later_time
     curvatureOperatorImageAt_finrank_trichotomy_at_later_time)
 open DifferentialGeometry.RicciFlow.Soliton
-  (zero_mem_canonicalTimeDomain canonicalMetricFamily canonicalMetricFamily_eq canonicalMetric_curvatureOperator_nonnegative canonicalTimeDomain canonicalSolutionOn canonicalSolutionOn_metric_zero
+  (canonicalMetricFamily canonicalMetricFamily_eq canonicalMetric_curvatureOperator_nonnegative canonicalTimeDomain canonicalSolutionOn canonicalSolutionOn_metric_zero
     canonicalSolutionOn_isSolutionOn canonicalSolutionOn_complete)
 
 private theorem exists_nonnegative_canonical_slab
@@ -91,7 +91,7 @@ private theorem exists_nonnegative_canonical_slab
   have hopen : IsOpen (canonicalTimeDomain σ) :=
     isOpen_lt continuous_const (continuous_const.sub (continuous_const.mul continuous_id))
   obtain ⟨a, b, hzero, hsub⟩ := mem_nhds_iff_exists_Ioo_subset.mp
-    (hopen.mem_nhds (zero_mem_canonicalTimeDomain σ))
+    (hopen.mem_nhds (show 0 ∈ canonicalTimeDomain σ from by simp [canonicalTimeDomain]))
   let D := RealTimeInterval.openInterval a b 0 hzero
   have hD : D.carrier ⊆ canonicalTimeDomain σ := hsub
   let S := canonicalSolutionOn (I := I) g f σ hcomplete hsol D
