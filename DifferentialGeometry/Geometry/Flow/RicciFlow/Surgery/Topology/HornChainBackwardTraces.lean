@@ -307,7 +307,7 @@ theorem eventually_chain_backward_traces_of_mem_hornHalfRange :
   have hSbounds : ∀ w ∈ S, mlow < G.flow.scalar τ w ∧ G.flow.scalar τ w ≤ Mmax := by
     intro w hw
     obtain ⟨j, hj, hwj⟩ := mem_iUnion₂.mp hw
-    have hd := DifferentialGeometry.Geometry.Metric.riemannianEDistOf_lt_of_mem_ball_chain
+    have hd := DifferentialGeometry.riemannianEDistOf_lt_of_mem_ball_chain
       (G.flow.base.metric τ) hδ hch j hj w hwj
     rw [hp0] at hd
     have hmem : w ∈ riemannianClosedBallOf (G.flow.base.metric τ) x.val
@@ -320,7 +320,7 @@ theorem eventually_chain_backward_traces_of_mem_hornHalfRange :
   set S' : Set G.terminalRegularOpen := Subtype.val ⁻¹' S with hS'def
   have hS'pre : IsPreconnected S' := by
     refine Topology.IsInducing.subtypeVal.isPreconnected_image.mp ?_
-    convert DifferentialGeometry.Geometry.Metric.isPreconnected_biUnion_riemannianBallOf_chain
+    convert DifferentialGeometry.isPreconnected_biUnion_riemannianBallOf_chain
       (G.flow.base.metric τ) hδ hch using 1
     ext w
     constructor

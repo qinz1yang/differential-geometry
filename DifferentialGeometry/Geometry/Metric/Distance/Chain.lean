@@ -12,7 +12,7 @@ noncomputable section
 open Set Filter
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.Geometry.Metric
+namespace DifferentialGeometry
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -43,4 +43,4 @@ theorem isPreconnected_biUnion_riemannianBallOf_chain (g : SmoothRiemannianMetri
   rw [riemannianEDistOf_self]
   exact ENNReal.ofReal_pos.mpr (hδ (j + 1) hj1')
 
-end DifferentialGeometry.Geometry.Metric
+end DifferentialGeometry

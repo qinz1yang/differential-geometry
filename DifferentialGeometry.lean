@@ -18798,7 +18798,6 @@ public import DifferentialGeometry.Geometry.Metric.Distance
 public import DifferentialGeometry.Geometry.Metric.Distance.Approximation
 public import DifferentialGeometry.Geometry.Metric.Distance.Ball
 public import DifferentialGeometry.Geometry.Metric.Distance.BallBuffer
-public import DifferentialGeometry.Geometry.Metric.Distance.BallContainment
 public import DifferentialGeometry.Geometry.Metric.Distance.Basic
 public import DifferentialGeometry.Geometry.Metric.Distance.Boundary
 public import DifferentialGeometry.Geometry.Metric.Distance.Chain

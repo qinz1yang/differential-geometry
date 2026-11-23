@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Estimates.ElementaryBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BallContainmentSameSlab
-public import DifferentialGeometry.Geometry.Metric.Distance.BallContainment
+public import DifferentialGeometry.Geometry.Metric.Distance.Ball
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HclosFirstExit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallKappa
 
