@@ -28104,6 +28104,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereSu
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Transport
 public import DifferentialGeometry.Topology.ThreeManifold.Homology
 public import DifferentialGeometry.Topology.ThreeManifold.Homology.FundamentalClassDegree
+public import DifferentialGeometry.Topology.ThreeManifold.Homology.LocalOrientationDegree
 public import DifferentialGeometry.Topology.ThreeManifold.HomologyFrontier
 public import DifferentialGeometry.Topology.ThreeManifold.L1NecksCollarApplications
 public import DifferentialGeometry.Topology.ThreeManifold.L1NecksMasterApplications
