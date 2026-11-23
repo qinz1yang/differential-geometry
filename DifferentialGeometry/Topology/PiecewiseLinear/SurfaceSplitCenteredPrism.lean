@@ -5,7 +5,6 @@ Authors: Yuan Liao
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.BallStarring
 public import DifferentialGeometry.Topology.PiecewiseLinear.PrismDisk
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskPair
 

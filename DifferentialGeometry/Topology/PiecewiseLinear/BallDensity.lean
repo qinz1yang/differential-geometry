@@ -5,7 +5,6 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallPairTwoSimplices
 
 @[expose] public section

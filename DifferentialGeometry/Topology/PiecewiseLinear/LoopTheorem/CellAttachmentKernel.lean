@@ -11,9 +11,6 @@ public import Mathlib.Analysis.Normed.Module.Connected
 public import Mathlib.GroupTheory.QuotientGroup.Defs
 public import Mathlib.Topology.Piecewise
 public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.BasedCircle
-public import DifferentialGeometry.Topology.FundamentalGroup.Circle
-public import DifferentialGeometry.Topology.Homotopy.ClosedCell
-public import DifferentialGeometry.Topology.VanKampen.Based
 public import DifferentialGeometry.Topology.VanKampen.CellAttachment
 
 @[expose] public section
