@@ -8628,7 +8628,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhysicalMi
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhysicalModelRatio
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleFlowFamily
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleGramLimit
-public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleInteriorFamily
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleJacobiFrame
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPolePositiveFamily
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPositiveRayDistance
