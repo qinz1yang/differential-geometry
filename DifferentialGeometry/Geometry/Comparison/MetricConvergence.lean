@@ -2,8 +2,6 @@ module
 
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.OfMetricDerivNorm
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Comparison
-public import Mathlib.Topology.UniformSpace.Basic
-public import Mathlib.Tactic
 
 @[expose] public section
 

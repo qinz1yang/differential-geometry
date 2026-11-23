@@ -1,6 +1,5 @@
 module
 
-public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 @[expose] public section
@@ -9,7 +8,6 @@ set_option autoImplicit false
 
 namespace Metric
 
-open Set
 
 variable {D : Type*} [MetricSpace D]
 

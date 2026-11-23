@@ -1,10 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Asymptotics.CurvatureScale
-public import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
 public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBound
-public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
-public import DifferentialGeometry.Geometry.Metric.Distance.Ball
 
 @[expose] public section
 
@@ -12,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Filter Metric DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open Filter Metric DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
 universe u

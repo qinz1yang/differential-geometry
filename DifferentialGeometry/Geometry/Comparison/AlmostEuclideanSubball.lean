@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Analysis.Calculus.UniformRelativeContinuity
 public import DifferentialGeometry.Geometry.Comparison.MicroGlueVolumeTest
-public import DifferentialGeometry.Geometry.Comparison.Volume.Model
 public import DifferentialGeometry.Geometry.Comparison.Volume.AllCentreSeedVolume
 
 @[expose] public section
@@ -11,7 +10,6 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set
 open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Collapse

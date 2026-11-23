@@ -1,6 +1,5 @@
 module
 
-public import Mathlib.Topology.Order.Compact
 public import DifferentialGeometry.Geometry.Comparison.FarPoint
 public import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
 
@@ -10,12 +9,11 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Filter Function Manifold Set
+open Bundle Manifold Set
 open scoped Bundle ContDiff ENNReal Manifold Topology
 
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
 
 namespace DifferentialGeometry.Geometry
 

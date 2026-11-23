@@ -1,6 +1,5 @@
 module
 
-public import Mathlib.Topology.Baire.Lemmas
 public import DifferentialGeometry.Geometry.Comparison.PairedAngleLocalization
 public import DifferentialGeometry.Topology.MetricSpace.BaireSelection
 

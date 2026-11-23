@@ -1,6 +1,5 @@
 module
 
-public import Mathlib.Topology.Maps.Basic
 public import DifferentialGeometry.Geometry.Comparison.CanonicalGermAngle
 
 @[expose] public section
