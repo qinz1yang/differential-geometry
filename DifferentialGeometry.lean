@@ -12904,7 +12904,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaFromFre
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaGuardedEventSlabContradiction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaGuardedEventSlabContradictionCoarse
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaGuardedLastSlabContradiction
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaGuardedLastSlabRingsBody
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaLastSlabAnchorBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaLastSlabContradiction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaLastSlabControlledBall
@@ -12927,7 +12926,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaSmallSc
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaTimeConstantSelection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaTracedRegion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaTracedRegionDistance
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaTruncatedLastSlabRingsBody
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaTruncatedLastSlabRingsBodyCoarse
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaTruncatedSlabDerivativeSupply
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaVolumeCoarse
