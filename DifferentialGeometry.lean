@@ -12721,7 +12721,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverCrossi
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverCrossingResidualWithRecentCutoffSupply
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidual
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualAtHorizon
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualDepthExtendability
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualDepthExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualDerivativeBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualEngine
