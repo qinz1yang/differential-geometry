@@ -32,9 +32,6 @@ def initialOrientedDiffeomorph {P : OrientedThreeStage.{u}} {g : P.Metric}
       (H.stage 0).toClosedOrientedManifold :=
   ⟨A.map, OrientedThreeStage.preservesOrientation_toClosedOrientedManifold A.positive⟩
 
-theorem initial_map {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (A : InitialIdentification P g H) :
-    (initialOrientedDiffeomorph A).val = A.map := rfl
 
 def atZero (P : OrientedThreeStage.{u}) (g : P.Metric) :
     HistoryReconstruction (ObservedHistory.atZero P g) where
