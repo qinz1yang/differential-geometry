@@ -44,11 +44,6 @@ private theorem measurable_eLpNorm_slice (hp : p ≠ ⊤) {F : A × B → E}
   simp_rw [eLpNorm_eq_lintegral_rpow_enorm_toReal hp0 hp (hslice _)]
   exact (hF.enorm.pow_const p.toReal).lintegral_prod_right'.pow_const _
 
-private theorem measurableSet_memLp_slice (hp : p ≠ ⊤) (f : Lp E p (μ.prod ν)) :
-    MeasurableSet {a | MemLp (fun b => f (a, b)) p ν} := by
-  change MeasurableSet {a | eLpNorm (fun b => f (a, b)) p ν < ⊤}
-  exact measurableSet_lt (measurable_eLpNorm_slice hp (Lp.stronglyMeasurable f)) measurable_const
-
 omit [SFinite ν] [Fact (1 ≤ p)] in
 open Classical in
 private theorem edist_slice (f : Lp E p (μ.prod ν)) (g : Lp E p ν) (a : A) :
@@ -79,7 +74,9 @@ private theorem measurable_slice (hp : p ≠ ⊤) (f : Lp E p (μ.prod ν))
     funext a
     exact edist_slice f g a
   rw [heq]
-  exact Measurable.ite (measurableSet_memLp_slice hp f) hd measurable_const
+  exact Measurable.ite ((by
+    change MeasurableSet {a | eLpNorm (fun b => f (a, b)) p ν < ⊤}
+    exact measurableSet_lt (measurable_eLpNorm_slice hp (Lp.stronglyMeasurable f)) measurable_const)) hd measurable_const
 
 omit [Fact (1 ≤ p)] in
 private theorem slice_coeFn (hp : p ≠ ⊤) (f : Lp E p (μ.prod ν)) :
