@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Topology.Compactness.SigmaCompact
 public import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
-public import DifferentialGeometry.Geometry.Metric.Pullback.Local
+public import DifferentialGeometry.Geometry.Metric.Pullback.Local.Defs
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.GroupWithZero.Defs
 import all Mathlib.Algebra.Module.Defs

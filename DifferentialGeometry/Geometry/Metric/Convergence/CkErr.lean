@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Metric.Pullback.Local
+public import DifferentialGeometry.Geometry.Metric.Pullback.Local.Defs
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
 
 @[expose] public section

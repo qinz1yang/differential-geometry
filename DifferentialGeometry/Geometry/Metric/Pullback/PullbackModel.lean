@@ -19,7 +19,8 @@ public import Mathlib.RingTheory.Derivation.Lie
 public import Mathlib.Tactic
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.Models
 public import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
-public import DifferentialGeometry.Geometry.Metric.Pullback.Local
+public import DifferentialGeometry.Geometry.Metric.Pullback.Local.Defs
+public import DifferentialGeometry.Geometry.Metric.Pullback.FinitePullbackMetric
 public import DifferentialGeometry.Topology.Manifold.InteriorChart
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Scalar
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph

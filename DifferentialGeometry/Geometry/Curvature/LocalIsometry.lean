@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Local
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalNorm
 public import DifferentialGeometry.Geometry.Curvature.SectionalLowerBound
-public import DifferentialGeometry.Geometry.Metric.Pullback.Local
+public import DifferentialGeometry.Geometry.Metric.Pullback.Local.Defs
 public import DifferentialGeometry.Topology.Manifold.Background
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 public import DifferentialGeometry.Topology.Manifold.OpenSubtype

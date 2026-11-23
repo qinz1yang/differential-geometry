@@ -19262,6 +19262,7 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.ImmersionDistance
 public import DifferentialGeometry.Geometry.Metric.Pullback.Isometry
 public import DifferentialGeometry.Geometry.Metric.Pullback.IsometryLimit
 public import DifferentialGeometry.Geometry.Metric.Pullback.Local
+public import DifferentialGeometry.Geometry.Metric.Pullback.Local.Defs
 public import DifferentialGeometry.Geometry.Metric.Pullback.LocalComposition
 public import DifferentialGeometry.Geometry.Metric.Pullback.LocalDiffeomorph
 public import DifferentialGeometry.Geometry.Metric.Pullback.LocalDistance

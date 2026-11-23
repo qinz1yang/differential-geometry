@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Metric.Pullback.Local
+public import DifferentialGeometry.Geometry.Metric.Pullback.Local.Defs
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section

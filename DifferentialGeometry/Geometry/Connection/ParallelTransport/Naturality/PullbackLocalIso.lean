@@ -2,7 +2,9 @@ module
 
 public import DifferentialGeometry.Geometry.Connection.OpenTarget
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PullbackCross
-public import DifferentialGeometry.Geometry.Metric.Pullback.Local
+public import DifferentialGeometry.Geometry.Metric.Pullback.Local.Defs
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
+public import Mathlib.Geometry.Manifold.Riemannian.PathELength
 import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Ring.Defs
 import all Mathlib.Analysis.Normed.Group.Defs
