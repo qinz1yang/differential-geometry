@@ -11610,7 +11610,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundedCurva
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundedDepthTerminal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundedDepthTerminalCompactness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BridgeIoo
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BridgeIooCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BridgeIooF
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BridgeTrace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BufferLowCurv
@@ -11674,7 +11673,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapBirthBudg
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapBirthBudgetCutoffRecords
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapBirthBudgetKernel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapBirthBudgetLateThreshold
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapBirthBudgetParabolicWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapBirthLateness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapBirthSupply
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapCeiling
@@ -13145,7 +13143,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecentSepara
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RefJetScale
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RefJetsU
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RefinedDriverResidual
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegimeGlue
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegionalScalarCurvatureBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegionalTracedRegions
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularCrossingGradientBound
