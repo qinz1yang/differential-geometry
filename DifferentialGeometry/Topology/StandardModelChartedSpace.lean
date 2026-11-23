@@ -8,7 +8,7 @@ import all DifferentialGeometry.Topology.StandardModel
 noncomputable section
 open scoped Manifold ContDiff
 
-open DifferentialGeometry.Geometry.Topology (standardCharts standard_diffeo standard_mfld)
+open DifferentialGeometry.Geometry.Topology (standardCharts standardDiffeomorph standard_mfld)
 
 namespace DifferentialGeometry.Geometry.Topology
 
@@ -22,6 +22,6 @@ theorem exists_standard_chartedSpace :
       IsManifold 𝓘(ℝ, E) ∞ Q ∧ Nonempty (Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ Q) := by
   refine ⟨standardCharts (I := I) (M := Q) (ContinuousLinearEquiv.refl ℝ E), ?_, ?_⟩
   · exact standard_mfld (I := I) (M := Q) (ContinuousLinearEquiv.refl ℝ E)
-  · exact ⟨standard_diffeo (I := I) (M := Q) (ContinuousLinearEquiv.refl ℝ E)⟩
+  · exact ⟨standardDiffeomorph (I := I) (M := Q) (ContinuousLinearEquiv.refl ℝ E)⟩
 
 end DifferentialGeometry.Geometry.Topology

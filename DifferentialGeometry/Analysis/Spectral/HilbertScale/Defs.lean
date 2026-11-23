@@ -143,7 +143,7 @@ noncomputable def shiftEquiv (θ σ : ℝ) :
           _ = w i ^ σ * (S.coeff i * T.coeff i) := by
             rw [show σ - 2 * θ + (θ + θ) = σ by ring])
 
-def weightedL2_succEquiv (σ : ℝ) :
+def weightedL2SuccEquiv (σ : ℝ) :
     WeightedL2 (fun i => w i ^ (σ + 2)) ≃ₗᵢ[ℝ]
       WeightedL2 (fun i => w i ^ (σ + 2 - 2 * 1)) :=
   shiftEquiv (w := w) 1 (σ + 2)

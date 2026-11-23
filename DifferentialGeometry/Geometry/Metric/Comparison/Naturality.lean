@@ -113,7 +113,7 @@ theorem correction_apply_eq_zero
   rw [correction_apply, Geometry.Metric.Convergence.pullbackTensor02FieldCross_apply, metricTensorField_apply,
     metricTensorField_apply, hT y (v 0) (v 1), sub_self]
 
-def comp_model_isometry
+def compModelIsometry
     {h : ℝ → SmoothRiemannianMetric J N} {g : ℝ → SmoothRiemannianMetric I M}
     {F : N → M} {U : Set N} {times : Set ℝ} {order : ℕ} {eps : ℝ}
     (C : MetricComparison h g F U times order eps)

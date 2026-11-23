@@ -54,7 +54,7 @@ noncomputable def standardCharts
     h.toOpenPartialHomeomorph.singletonChartedSpace (by simp [h])
   ChartedSpace.comp F H M
 
-noncomputable def standard_diffeo
+noncomputable def standardDiffeomorph
     [I.Boundaryless]
     {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (e : E ≃L[ℝ] F) :
@@ -162,7 +162,7 @@ noncomputable def standardModelCopy
   let c : ChartedSpace F M := standardCharts (I := I) e
   letI : ChartedSpace F M := c
   letI : IsManifold 𝓘(ℝ, F) ∞ M := standard_mfld (I := I) e
-  let d : M ≃ₘ⟮I, 𝓘(ℝ, F)⟯ M := standard_diffeo (I := I) e
+  let d : M ≃ₘ⟮I, 𝓘(ℝ, F)⟯ M := standardDiffeomorph (I := I) e
   let h : ULift.{0} M ≃ₜ M := Homeomorph.ulift
   let qBase : ChartedSpace M (ULift.{0} M) :=
     h.toOpenPartialHomeomorph.singletonChartedSpace (by simp [h])

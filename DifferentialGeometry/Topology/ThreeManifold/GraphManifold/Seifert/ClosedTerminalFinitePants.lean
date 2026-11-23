@@ -151,7 +151,7 @@ def radialAnnulusHomotopyEquiv (hr : 0 < r) (hS : Metric.sphere c r ⊆ K)
 theorem bijective_map_radialAnnulusCircle (hr : 0 < r)
     (hS : Metric.sphere c r ⊆ K) (hK : Convex ℝ K) (t : Circle) :
     Function.Bijective (FundamentalGroup.map (radialAnnulusCircle K c r hr hS) t) := by
-  let e := radialAnnulus_homotopyEquiv_sphere K c r hr hS hK
+  let e := radialAnnulusHomotopyEquivSphere K c r hr hS hK
   let H : C(Circle, ↥(Metric.sphere (c : ℂ) r)) :=
     ⟨radialSphereHomeomorph (c := c) (r := r) hr,
       (radialSphereHomeomorph (c := c) (r := r) hr).continuous⟩
@@ -177,7 +177,7 @@ private theorem pathConnectedSpace_radialAnnulus_aux (hr : 0 < r)
   have : PathConnectedSpace ↥(Metric.sphere (c : ℂ) r) :=
     (radialSphereHomeomorph (c := c) (r := r) hr).pathConnectedSpace
   exact pathConnectedSpace_of_homotopyEquiv
-    (radialAnnulus_homotopyEquiv_sphere K c r hr hS hK).symm
+    (radialAnnulusHomotopyEquivSphere K c r hr hS hK).symm
 
 theorem pathConnectedSpace_radialAnnulus (hr : 0 < r)
     (hS : Metric.sphere c r ⊆ K) (hK : Convex ℝ K) :

@@ -14,7 +14,7 @@ namespace DifferentialGeometry.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-def radialAnnulus_homotopyEquiv_sphere (K : Set E) (c : E) (r : ℝ) (hr : 0 < r)
+def radialAnnulusHomotopyEquivSphere (K : Set E) (c : E) (r : ℝ) (hr : 0 < r)
     (hS : Metric.sphere c r ⊆ K) (hK : Convex ℝ K) :
     ContinuousMap.HomotopyEquiv {x : E // x ∈ K ∧ r ≤ ‖x - c‖}
       ↥(Metric.sphere c r) := by
