@@ -56,10 +56,6 @@ private def s16j_dir (x : ThreeSpace) (hx : x ≠ 0) : Sphere 2 :=
     rw [mem_sphere_zero_iff_norm, norm_smul, norm_inv, norm_norm,
       inv_mul_cancel₀ (norm_ne_zero_iff.mpr hx)]⟩
 
-private theorem s16j_polar_norm {r : ℝ} (hr : 0 ≤ r) (om : Sphere 2) :
-    ‖r • (om : ThreeSpace)‖ = r := by
-  rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hr, norm_eq_of_mem_sphere, mul_one]
-
 private theorem s16j_window_radial (S : E.PresentedStaticCap fixed D m ε b)
     (hcan : S.hasCanonicalWindow) (hcoord : S.witness.HasRadialCoordinates)
     {x : standardCapWindow D} (hx : StandardCap.transitionEnd < ‖x.val‖) :
@@ -78,7 +74,7 @@ private theorem s16j_window_radial (S : E.PresentedStaticCap fixed D m ε b)
     · have hc2 : c.1.2 < S.delta⁻¹ := c.2.2
       have hmem : (Neck.StandardCap.standardCapL + c.1.2) • (c.1.1 : ThreeSpace) ∈ standardCapWindow D := by
         change ‖(Neck.StandardCap.standardCapL + c.1.2) • (c.1.1 : ThreeSpace)‖ < D + 1
-        rw [s16j_polar_norm (by linarith [c.2.1]) c.1.1]
+        rw [norm_smul_of_nonneg (by linarith [c.2.1]), norm_eq_of_mem_sphere, mul_one]
         linarith
       have h := hcoord.2 c hmem
       have heq : S.window ⟨_, hmem⟩ = S.window x := by
@@ -87,7 +83,7 @@ private theorem s16j_window_radial (S : E.PresentedStaticCap fixed D m ε b)
       have hxx := congrArg (fun w : standardCapWindow D => ‖w.val‖)
         (S.window_smooth.isEmbedding.injective heq)
       simp only at hxx
-      rw [s16j_polar_norm (by linarith [c.2.1]) c.1.1] at hxx
+      rw [norm_smul_of_nonneg (by linarith [c.2.1]), norm_eq_of_mem_sphere, mul_one] at hxx
       linarith
     · exact absurd hz.symm (window_ne_cap_of_transitionEnd_lt_norm S hcan hx z)
   have hc : 0 ≤ ‖x.val‖ - Neck.StandardCap.standardCapL ∧ ‖x.val‖ - Neck.StandardCap.standardCapL < S.delta⁻¹ :=
@@ -186,8 +182,9 @@ theorem splicePost_band_points {H : RetainedCoreHistory.{u}} {p : CutoffParamete
   have hρhi : ρ < ‖d.x.val‖ + (L + 1) := by
     have := le_abs_self (σ * (w'.1.2 - u.1.1.2))
     linarith
-  have hnorm : ‖ρ • (w'.1.1 : ThreeSpace)‖ = ρ :=
-    s16j_polar_norm (by linarith only [hρlo, hxbig, hLcap, hTE]) w'.1.1
+  have hnorm : ‖ρ • (w'.1.1 : ThreeSpace)‖ = ρ := by
+    rw [norm_smul_of_nonneg (by linarith only [hρlo, hxbig, hLcap, hTE]),
+      norm_eq_of_mem_sphere, mul_one]
   have hv : ρ • (w'.1.1 : ThreeSpace) ∈ standardCapWindow Dc := by
     change ‖ρ • (w'.1.1 : ThreeSpace)‖ < Dc + 1
     rw [hnorm]
