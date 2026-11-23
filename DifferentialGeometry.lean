@@ -8185,7 +8185,6 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDi
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirectionsSingleton
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.RiemannianHinge
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.RiemannianHingeSegments
-public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.RiemannianHingeSmooth
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.ScaledMinimizingDirections
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.SquaredDistance
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.SquaredDistanceBall
