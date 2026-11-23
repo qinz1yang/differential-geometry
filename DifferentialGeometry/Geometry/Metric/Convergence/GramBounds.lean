@@ -107,9 +107,8 @@ theorem fineGram_of_orders
     let Kc : Set M := chartClosedBall (extChartAt I α)
       ((extChartAt I α) (z.1 : K)) (2 * ε)
     have hKc : IsCompact Kc :=
-      chartClosedBall_compact_of_continuousOn (extChartAt I α)
-        ((extChartAt I α) (z.1 : K)) (2 * ε)
-        (continuousOn_extChartAt_symm α) (houter z)
+      (isCompact_closedBall ((extChartAt I α) (z.1 : K)) (2 * ε)).image_of_continuousOn
+        ((continuousOn_extChartAt_symm α).mono (houter z))
     have hKsrc : Kc ⊆ (extChartAt I α).source :=
       chartClosedBall_source (extChartAt I α)
         ((extChartAt I α) (z.1 : K)) (2 * ε) (houter z)

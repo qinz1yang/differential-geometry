@@ -51,20 +51,10 @@ def chartClosedBall (e : PartialEquiv M E) (z : E) (r : ℝ) : Set M :=
   e.symm '' Metric.closedBall z r
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem chartClosedBall_compact_of_continuousOn
-    (e : PartialEquiv M E) (z : E) (r : ℝ)
-    (he : ContinuousOn e.symm e.target)
-    (hball : Metric.closedBall z r ⊆ e.target) :
-    IsCompact (chartClosedBall e z r) := by
-  exact (isCompact_closedBall z r).image_of_continuousOn
-    (he.mono hball)
-
-omit [T2Space M] [SigmaCompactSpace M] in
 theorem chartClosedBall_compact (e : OpenPartialHomeomorph M E) (z : E) (r : ℝ)
     (hball : Metric.closedBall z r ⊆ e.target) :
     IsCompact (chartClosedBall e.toPartialEquiv z r) :=
-  chartClosedBall_compact_of_continuousOn e.toPartialEquiv z r
-    e.continuousOn_symm hball
+  (isCompact_closedBall z r).image_of_continuousOn (e.continuousOn_symm.mono hball)
 
 omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace M]
   [T2Space M] [SigmaCompactSpace M] in
