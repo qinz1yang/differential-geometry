@@ -20,10 +20,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 def collarOpen (δ : ℝ) : Set (neckBuffer δ) := {y | 0 < y.1.2 ∧ y.1.2 < δ⁻¹}
 
-theorem isOpen_collarOpen (δ : ℝ) : IsOpen (collarOpen δ) :=
-  (isOpen_lt continuous_const (continuous_snd.comp continuous_subtype_val)).inter
-    (isOpen_lt (continuous_snd.comp continuous_subtype_val) continuous_const)
-
 end Neck
 
 section Event
@@ -46,7 +42,7 @@ theorem collar_mem_interior_retained (y : neckBuffer (R.static b).delta)
   have hO : IsOpen (Subtype.val '' ((R.static b).neck.chart '' collarOpen (R.static b).delta)) :=
     (H.event i).incoming.terminalRegularOpen.isOpen.isOpenMap_subtype_val _
       (((R.static b).neck.isOpenEmbedding_chart).isOpenMap _
-        (isOpen_collarOpen _))
+        ((isOpen_lt continuous_const (continuous_snd.comp continuous_subtype_val)).inter (isOpen_lt (continuous_snd.comp continuous_subtype_val) continuous_const)))
   exact interior_maximal (collar_image_subset_retained R b) hO ⟨_, ⟨y, hy, rfl⟩, rfl⟩
 
 theorem collar_regularCrossing (y : neckBuffer (R.static b).delta)
@@ -85,7 +81,7 @@ theorem exists_collar_partialDiffeomorph :
   have hδ : 0 < δ := N.delta_pos
   let W : TopologicalSpace.Opens (H.event i).incoming.terminalRegularOpen :=
     ⟨N.chart '' collarOpen δ, (N.isOpenEmbedding_chart).isOpenMap _
-      (isOpen_collarOpen δ)⟩
+      ((isOpen_lt continuous_const (continuous_snd.comp continuous_subtype_val)).inter (isOpen_lt (continuous_snd.comp continuous_subtype_val) continuous_const))⟩
   let y₀ : neckBuffer δ := ⟨(N.sphereMark, δ⁻¹ / 2), by
     have := inv_pos.mpr hδ
     constructor <;> simp only <;> linarith⟩
