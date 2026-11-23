@@ -23,12 +23,6 @@ def quadRead (B : X -> (V →L[Real] V →L[Real] Real))
     (v : X -> V) (x : X) : Real :=
   B x (v x) (v x)
 
-theorem quadRead_contDiff {B : X -> (V →L[Real] V →L[Real] Real)}
-    {v : X -> V} {n : WithTop ℕ∞}
-    (hB : ContDiff Real n B) (hv : ContDiff Real n v) :
-    ContDiff Real n (quadRead B v) := by
-  exact (hB.clm_apply hv).clm_apply hv
-
 theorem quadRead_convergence
     [FiniteDimensional Real V]
     {U : Set X} (hU : IsOpen U)
