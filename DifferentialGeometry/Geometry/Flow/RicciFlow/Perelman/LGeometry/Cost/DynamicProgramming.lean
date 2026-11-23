@@ -3,7 +3,6 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CarrierJoinCost
 public import DifferentialGeometry.Analysis.Calculus.Variation.PathCostConcatenation
 public import DifferentialGeometry.Geometry.Curve.Connecting
-public import DifferentialGeometry.Topology.Order.Interval
 
 @[expose] public section
 

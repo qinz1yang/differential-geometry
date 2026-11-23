@@ -3,7 +3,6 @@ module
 public import Mathlib.Analysis.Convex.Contractible
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.LocalPullback
 public import DifferentialGeometry.Topology.Covering.SmoothLift.Regularity
-public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Jacobian.Naturality
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Module.Defs

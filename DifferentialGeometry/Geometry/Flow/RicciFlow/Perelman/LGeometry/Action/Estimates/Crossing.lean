@@ -1,6 +1,5 @@
 module
 
-public import DifferentialGeometry.Geometry.Comparison.Variation.Curve.PathLength
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Defs
 
 @[expose] public section

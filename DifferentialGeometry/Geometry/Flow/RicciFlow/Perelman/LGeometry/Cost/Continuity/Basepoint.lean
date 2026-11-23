@@ -1,10 +1,6 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Minimizer.Existence
-public import Mathlib.Topology.UniformSpace.Uniformizable
-public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
-public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Compactness.Basic
-public import DifferentialGeometry.Topology.UniformConvergence.CompactTarget
 
 @[expose] public section
 

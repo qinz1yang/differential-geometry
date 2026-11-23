@@ -1,13 +1,9 @@
 module
 
-public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Nonlinear.EulerLagrange
-public import DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.FixedChartIdentities
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.Force
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.Force
-public import DifferentialGeometry.Analysis.Calculus.Variation.QuadraticLagrangian
 public import DifferentialGeometry.Analysis.Calculus.Variation.WeakEulerLagrange
-public import DifferentialGeometry.Analysis.Calculus.Variations.EulerLagrange
 
 @[expose] public section
 
