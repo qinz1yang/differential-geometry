@@ -7,7 +7,13 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.CommonWallComplex
 public import DifferentialGeometry.Topology.PiecewiseLinear.CutOutPieceOfClosureSubset
-public import DifferentialGeometry.Topology.PiecewiseLinear.DoubleHalfSpaceChart
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import Mathlib.Topology.OpenPartialHomeomorph.Composition
+public import Mathlib.Topology.OpenPartialHomeomorph.Constructions
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryDouble
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ProjectedBoundaryHalfSpace
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCrossingChartTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.DoublePointFibreAgreement
 public import DifferentialGeometry.Topology.PiecewiseLinear.GluedCellInAdaptedChart
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.GeneralPositionInDouble

@@ -5,6 +5,9 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedron
+public import DifferentialGeometry.Topology.PiecewiseLinear.ChartSlideLong
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 public import Mathlib.Topology.OpenPartialHomeomorph.Composition
@@ -13,6 +16,152 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryDouble
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ProjectedBoundaryHalfSpace
 
 @[expose] public section
+
+section BoundaryCrossingChart_Defs
+
+open Set Topology
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+structure PLTwoSidedCrossingChartData (F : Type*) [NormedAddCommGroup F] [NormedSpace ℝ F] where
+  source : Set F
+  target : Set F
+  homeomorph : F → F
+  firstPlane : Submodule ℝ F
+  secondPlane : Submodule ℝ F
+
+namespace PLTwoSidedCrossingChartData
+
+variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+
+def IsCrossingAt (c : PLTwoSidedCrossingChartData F) (A B : Set F) (x : F) : Prop :=
+  IsOpen c.source ∧ IsOpen c.target ∧ x ∈ c.source ∧
+    IsPLHomeomorphOn c.homeomorph c.source c.target ∧ c.homeomorph x = 0 ∧
+      Module.finrank ℝ c.firstPlane = 2 ∧ Module.finrank ℝ c.secondPlane = 2 ∧
+        Module.finrank ℝ (c.firstPlane ⊓ c.secondPlane : Submodule ℝ F) = 1 ∧
+          c.firstPlane ⊔ c.secondPlane = ⊤ ∧
+            ∀ᶠ y in 𝓝 x, (y ∈ A ↔ c.homeomorph y ∈ c.firstPlane) ∧
+              (y ∈ B ↔ c.homeomorph y ∈ c.secondPlane)
+
+theorem IsCrossingAt.isOpen_source {A B : Set F} {x : F}
+    {c : PLTwoSidedCrossingChartData F} (hc : c.IsCrossingAt A B x) : IsOpen c.source := hc.1
+
+theorem IsCrossingAt.isOpen_target {A B : Set F} {x : F}
+    {c : PLTwoSidedCrossingChartData F} (hc : c.IsCrossingAt A B x) : IsOpen c.target := hc.2.1
+
+theorem IsCrossingAt.mem_source {A B : Set F} {x : F}
+    {c : PLTwoSidedCrossingChartData F} (hc : c.IsCrossingAt A B x) : x ∈ c.source :=
+  hc.2.2.1
+
+theorem IsCrossingAt.isPLHomeomorphOn {A B : Set F} {x : F}
+    {c : PLTwoSidedCrossingChartData F} (hc : c.IsCrossingAt A B x) :
+    IsPLHomeomorphOn c.homeomorph c.source c.target := hc.2.2.2.1
+
+theorem IsCrossingAt.homeomorph_apply_eq_zero {A B : Set F} {x : F}
+    {c : PLTwoSidedCrossingChartData F} (hc : c.IsCrossingAt A B x) :
+    c.homeomorph x = 0 := hc.2.2.2.2.1
+
+theorem IsCrossingAt.finrank_firstPlane {A B : Set F} {x : F}
+    {c : PLTwoSidedCrossingChartData F} (hc : c.IsCrossingAt A B x) :
+    Module.finrank ℝ c.firstPlane = 2 := hc.2.2.2.2.2.1
+
+theorem IsCrossingAt.finrank_secondPlane {A B : Set F} {x : F}
+    {c : PLTwoSidedCrossingChartData F} (hc : c.IsCrossingAt A B x) :
+    Module.finrank ℝ c.secondPlane = 2 := hc.2.2.2.2.2.2.1
+
+theorem IsCrossingAt.finrank_inf {A B : Set F} {x : F}
+    {c : PLTwoSidedCrossingChartData F} (hc : c.IsCrossingAt A B x) :
+    Module.finrank ℝ (c.firstPlane ⊓ c.secondPlane : Submodule ℝ F) = 1 :=
+  hc.2.2.2.2.2.2.2.1
+
+theorem IsCrossingAt.sup_eq_top {A B : Set F} {x : F}
+    {c : PLTwoSidedCrossingChartData F} (hc : c.IsCrossingAt A B x) :
+    c.firstPlane ⊔ c.secondPlane = ⊤ := hc.2.2.2.2.2.2.2.2.1
+
+theorem IsCrossingAt.eventually_mem_iff {A B : Set F} {x : F}
+    {c : PLTwoSidedCrossingChartData F} (hc : c.IsCrossingAt A B x) :
+    ∀ᶠ y in 𝓝 x, (y ∈ A ↔ c.homeomorph y ∈ c.firstPlane) ∧
+      (y ∈ B ↔ c.homeomorph y ∈ c.secondPlane) := hc.2.2.2.2.2.2.2.2.2
+
+end PLTwoSidedCrossingChartData
+
+end DifferentialGeometry.Topology.PiecewiseLinear
+end BoundaryCrossingChart_Defs
+
+section BranchSlideSeparation_Defs
+
+open Set Topology
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+variable {M : Type*} [NormedAddCommGroup M] [NormedSpace ℝ M]
+
+omit [NormedSpace ℝ M] in
+theorem isCompact_symm_image_slideSupportLong {R : ℝ}
+    {e : OpenPartialHomeomorph M (ℝ × ℝ × ℝ)} (hsub : slideSupportLong R ⊆ e.target) :
+    IsCompact (e.symm '' slideSupportLong R) :=
+  (isCompact_slideSupportLong R).image_of_continuousOn (e.continuousOn_symm.mono hsub)
+
+omit [NormedSpace ℝ M] in
+theorem symm_image_subset_source {T : Set (ℝ × ℝ × ℝ)}
+    {e : OpenPartialHomeomorph M (ℝ × ℝ × ℝ)} (hsub : T ⊆ e.target) :
+    e.symm '' T ⊆ e.source := by
+  rintro x ⟨p, hp, rfl⟩
+  exact e.map_target (hsub hp)
+
+omit [NormedSpace ℝ M] in
+theorem sheet_subset_source {c : ℝ} {P : Set M} {e : OpenPartialHomeomorph M (ℝ × ℝ × ℝ)}
+    (hsheet : P = e.symm '' slideBandA c) (hsub : slideBandA c ⊆ e.target) : P ⊆ e.source := by
+  rw [hsheet]
+  exact symm_image_subset_source hsub
+
+omit [NormedSpace ℝ M] in
+theorem crossing_subset_source {a b : ℝ} {Q : Set M} {e : OpenPartialHomeomorph M (ℝ × ℝ × ℝ)}
+    (hcrossing : Q = e.symm '' slideBandQ a b) (hsub : slideBandQ a b ⊆ e.target) :
+    Q ⊆ e.source := by
+  rw [hcrossing]
+  exact symm_image_subset_source hsub
+
+omit [NormedSpace ℝ M] in
+theorem sheet_image {c : ℝ} {P : Set M} {e : OpenPartialHomeomorph M (ℝ × ℝ × ℝ)}
+    (hsheet : P = e.symm '' slideBandA c) (hsub : slideBandA c ⊆ e.target) :
+    e '' P = slideBandA c := by
+  rw [hsheet]
+  simpa using e.image_symm_image_of_subset_target hsub
+
+omit [NormedSpace ℝ M] in
+theorem crossing_image {a b : ℝ} {Q : Set M} {e : OpenPartialHomeomorph M (ℝ × ℝ × ℝ)}
+    (hcrossing : Q = e.symm '' slideBandQ a b) (hsub : slideBandQ a b ⊆ e.target) :
+    e '' Q = slideBandQ a b := by
+  rw [hcrossing]
+  simpa using e.image_symm_image_of_subset_target hsub
+
+omit [NormedSpace ℝ M] in
+theorem mem_sheet_iff {c : ℝ} {P : Set M} {e : OpenPartialHomeomorph M (ℝ × ℝ × ℝ)}
+    (hsheet : P = e.symm '' slideBandA c) (hsub : slideBandA c ⊆ e.target) {x : M}
+    (hx : x ∈ e.source) : x ∈ P ↔ e x ∈ slideBandA c := by
+  rw [hsheet]
+  constructor
+  · rintro ⟨p, hp, rfl⟩
+    rwa [e.right_inv (hsub hp)]
+  · intro hxT
+    exact ⟨e x, hxT, e.left_inv hx⟩
+
+omit [NormedSpace ℝ M] in
+theorem mem_crossing_iff {a b : ℝ} {Q : Set M} {e : OpenPartialHomeomorph M (ℝ × ℝ × ℝ)}
+    (hcrossing : Q = e.symm '' slideBandQ a b) (hsub : slideBandQ a b ⊆ e.target) {x : M}
+    (hx : x ∈ e.source) : x ∈ Q ↔ e x ∈ slideBandQ a b := by
+  rw [hcrossing]
+  constructor
+  · rintro ⟨p, hp, rfl⟩
+    rwa [e.right_inv (hsub hp)]
+  · intro hxT
+    exact ⟨e x, hxT, e.left_inv hx⟩
+
+end DifferentialGeometry.Topology.PiecewiseLinear
+end BranchSlideSeparation_Defs
+
+section DoubleHalfSpaceChart
 
 open Set Topology
 
@@ -210,3 +359,4 @@ theorem exists_adaptedHalfSpaceChart_in_double {E : Type} [NormedAddCommGroup E]
         exact iff_of_false hxBd hxne
 
 end DifferentialGeometry.Topology.PiecewiseLinear
+end DoubleHalfSpaceChart

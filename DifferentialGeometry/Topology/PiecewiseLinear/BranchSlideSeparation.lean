@@ -5,7 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.BranchSlideSeparation.Defs
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCrossingChartTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.ChartSlideLong
 
 @[expose] public section

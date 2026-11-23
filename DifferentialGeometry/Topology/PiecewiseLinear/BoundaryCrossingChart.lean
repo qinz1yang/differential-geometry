@@ -6,7 +6,9 @@ Authors: DifferentialGeometry contributors
 module
 
 public import Mathlib.Topology.OpenPartialHomeomorph.IsImage
-public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryCrossingChart.Defs
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedron
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCrossingChartTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.TransversePlaneNormalForm
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexChartTransport
 
