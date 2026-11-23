@@ -3282,7 +3282,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MaximalRegularit
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MaximalRegularity.SolutionSpace
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MaximalRegularity.Synthesis
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MixedTimeSpatialRegularity
-public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MixedWeakDerivative
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MovingMassTrace
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.NirenbergEstimate
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.QuantitativeGradientSource
