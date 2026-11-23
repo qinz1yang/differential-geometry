@@ -6320,6 +6320,7 @@ public import DifferentialGeometry.Geometry.Collapse.ClosedFamilyDensity
 public import DifferentialGeometry.Geometry.Collapse.ClosedFamilyOrientation
 public import DifferentialGeometry.Geometry.Collapse.ClosedGeometricExportsOfRows
 public import DifferentialGeometry.Geometry.Collapse.ClosedModelCusp
+public import DifferentialGeometry.Geometry.Collapse.ClosedModelPresentationLift
 public import DifferentialGeometry.Geometry.Collapse.ClosedModelUniverseLift
 public import DifferentialGeometry.Geometry.Collapse.ClosedStageCut
 public import DifferentialGeometry.Geometry.Collapse.ClosedStageExits
