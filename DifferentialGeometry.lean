@@ -17930,7 +17930,6 @@ public import DifferentialGeometry.Geometry.Metric.AffineCloudBindings
 public import DifferentialGeometry.Geometry.Metric.AffineIsometry
 public import DifferentialGeometry.Geometry.Metric.AffinePlaneCoherence
 public import DifferentialGeometry.Geometry.Metric.AffineRestrictionWeakening
-public import DifferentialGeometry.Geometry.Metric.AffineRestrictionWeakeningApplications
 public import DifferentialGeometry.Geometry.Metric.AffineScaleCover
 public import DifferentialGeometry.Geometry.Metric.AmbientSmoothChart
 public import DifferentialGeometry.Geometry.Metric.AnnularCutoffs
@@ -18078,7 +18077,6 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.LineUnitBallSpl
 public import DifferentialGeometry.Geometry.Metric.Approximation.LocalLipschitz
 public import DifferentialGeometry.Geometry.Metric.Approximation.LongOppositeCoordinates
 public import DifferentialGeometry.Geometry.Metric.Approximation.LongTestValues
-public import DifferentialGeometry.Geometry.Metric.Approximation.LongTestValuesApplications
 public import DifferentialGeometry.Geometry.Metric.Approximation.LowDimensionalModels
 public import DifferentialGeometry.Geometry.Metric.Approximation.LowDimensionalRankApplications
 public import DifferentialGeometry.Geometry.Metric.Approximation.Maps
@@ -18166,7 +18164,6 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.RayRescalingBou
 public import DifferentialGeometry.Geometry.Metric.Approximation.RayTargetRescaling
 public import DifferentialGeometry.Geometry.Metric.Approximation.RayZeroRank
 public import DifferentialGeometry.Geometry.Metric.Approximation.RealAnchorAlignment
-public import DifferentialGeometry.Geometry.Metric.Approximation.RealAnchorAlignmentApplications
 public import DifferentialGeometry.Geometry.Metric.Approximation.RealBallExamples
 public import DifferentialGeometry.Geometry.Metric.Approximation.RealProductRescaling
 public import DifferentialGeometry.Geometry.Metric.Approximation.RealSplitting
