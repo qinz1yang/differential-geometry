@@ -1,6 +1,5 @@
 module
 
-public import Mathlib.Analysis.Calculus.TangentCone.Real
 public import DifferentialGeometry.Geometry.Comparison.Soul.DistanceEscape
 
 @[expose] public section

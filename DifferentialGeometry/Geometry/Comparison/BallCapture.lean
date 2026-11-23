@@ -1,6 +1,5 @@
 module
 
-public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
 public import DifferentialGeometry.Topology.FirstExit
 

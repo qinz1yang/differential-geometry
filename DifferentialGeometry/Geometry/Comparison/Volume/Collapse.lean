@@ -1,6 +1,5 @@
 module
 
-public import Mathlib.Topology.Instances.ENNReal.Lemmas
 public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.CompactBall
 public import DifferentialGeometry.Analysis.Integration.Measure.VolumeRatioLimit
 

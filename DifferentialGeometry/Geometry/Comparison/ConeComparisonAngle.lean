@@ -3,7 +3,6 @@ module
 public import DifferentialGeometry.Geometry.Comparison.FourPoint
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngleOrder
 public import DifferentialGeometry.Geometry.Metric.EuclideanCone
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 public import Mathlib.Analysis.Real.Pi.Bounds
 
 @[expose] public section

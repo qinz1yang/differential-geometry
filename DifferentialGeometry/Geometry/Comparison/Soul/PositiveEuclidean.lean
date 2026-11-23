@@ -1,6 +1,5 @@
 module
 
-public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import DifferentialGeometry.Geometry.Comparison.Soul.PositiveSoulDiffeomorph
 
 @[expose] public section
