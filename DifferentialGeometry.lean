@@ -12199,7 +12199,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCollarTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvature.ConnectionErrorBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvature.ContinuousFillBoundaryFlux
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvature.ContinuousFillBoundaryFluxEstimate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvature.ContinuousFillCurvatureBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvature.ContinuousFillWindowBoundaryFlux
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvature.ContinuousFillWindowBoundaryFluxComparison
