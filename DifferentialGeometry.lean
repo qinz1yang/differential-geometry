@@ -2225,7 +2225,6 @@ public import DifferentialGeometry.Analysis.Integration.CompactExhaustionDerivat
 public import DifferentialGeometry.Analysis.Integration.CompactExhaustionIntegral
 public import DifferentialGeometry.Analysis.Integration.Comparison
 public import DifferentialGeometry.Analysis.Integration.ConformalScalarCurvature
-public import DifferentialGeometry.Analysis.Integration.ConvexScaling
 public import DifferentialGeometry.Analysis.Integration.Convolution
 public import DifferentialGeometry.Analysis.Integration.Convolution.Approximation
 public import DifferentialGeometry.Analysis.Integration.Convolution.Bilinear
@@ -2301,7 +2300,6 @@ public import DifferentialGeometry.Analysis.Integration.Holder.Weighted
 public import DifferentialGeometry.Analysis.Integration.ImproperIntegral
 public import DifferentialGeometry.Analysis.Integration.Integral.AffineReciprocal
 public import DifferentialGeometry.Analysis.Integration.Integral.Asymptotics
-public import DifferentialGeometry.Analysis.Integration.Integral.AverageDifference
 public import DifferentialGeometry.Analysis.Integration.Integral.Circle
 public import DifferentialGeometry.Analysis.Integration.Integral.CompactPlaneEnergy
 public import DifferentialGeometry.Analysis.Integration.Integral.CompactSupport
@@ -2482,7 +2480,6 @@ public import DifferentialGeometry.Analysis.Integration.Measure.AddCircle
 public import DifferentialGeometry.Analysis.Integration.Measure.AddHaar.HalfSpace
 public import DifferentialGeometry.Analysis.Integration.Measure.Affine
 public import DifferentialGeometry.Analysis.Integration.Measure.AreaFormula
-public import DifferentialGeometry.Analysis.Integration.Measure.BallIntersection
 public import DifferentialGeometry.Analysis.Integration.Measure.BallLowerBound
 public import DifferentialGeometry.Analysis.Integration.Measure.BallMeasureLowerBound
 public import DifferentialGeometry.Analysis.Integration.Measure.BallPacking
@@ -4350,7 +4347,6 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.Pro
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.SmoothCoefWeakPartialIBP
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.SmoothDifferentialOperator
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Poincare
-public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Poincare.Convex
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Poincare.Lipschitz
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.PositivePart
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.PullbackEnergy
