@@ -14003,7 +14003,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Subsequentia
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Supplies
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SuppliesNonempty
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SuppliesOfAstra
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SupplyFourOfClosedBirth
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryCrossingPropagation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryFromObservations
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryGuardWindow
