@@ -40,13 +40,6 @@ private lemma chartPushed_mul_eq_chartPushed_mul_chartLifted
   unfold chartPushed chartLifted
   simp only [mul_assoc]
 
-omit [IsManifold I ∞ M] in
-private lemma chartLifted_apply_norm_le
-    (α : M) (v : M → ℝ) {Cv : ℝ} (hCv : ∀ x : M, ‖v x‖ ≤ Cv) (y : EuclN) :
-    ‖chartLifted (I := I) (M := M) α v y‖ ≤ Cv := by
-  unfold chartLifted
-  exact hCv _
-
 private lemma chartPushed_norm_le_sup
     [T2Space M] [SigmaCompactSpace M]
     (α : M) (u : M → ℝ) {Cu : ℝ} (hCu : ∀ x : M, ‖u x‖ ≤ Cu) (y : EuclN) :
