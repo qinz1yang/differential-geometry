@@ -8329,7 +8329,6 @@ public import DifferentialGeometry.Geometry.Comparison.OppositeAngleExcess
 public import DifferentialGeometry.Geometry.Comparison.OppositeCrossAngles
 public import DifferentialGeometry.Geometry.Comparison.OriginalFactorGeometry
 public import DifferentialGeometry.Geometry.Comparison.OrthogonalLineCoordinates
-public import DifferentialGeometry.Geometry.Comparison.OrthogonalLineFactor
 public import DifferentialGeometry.Geometry.Comparison.OrthogonalLineSplitting
 public import DifferentialGeometry.Geometry.Comparison.OutwardPrefixCalibration
 public import DifferentialGeometry.Geometry.Comparison.PairedAngleAnchors
