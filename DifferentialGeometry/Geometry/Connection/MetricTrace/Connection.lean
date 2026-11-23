@@ -216,21 +216,6 @@ private theorem traceFlat_apply_sum
         refine Finset.sum_congr rfl (fun r _ => ?_)
         congr 1
 
-private theorem sumFourComm
-    {ι κ η μ α : Type*} [Fintype ι] [Fintype κ] [Fintype η] [Fintype μ]
-    [AddCommMonoid α]
-    (F : ι → κ → η → μ → α) :
-    (∑ a : ι, ∑ b : κ, ∑ c : η, ∑ d : μ, F a b c d) =
-      ∑ b : κ, ∑ c : η, ∑ d : μ, ∑ a : ι, F a b c d := by
-  classical
-  rw [Finset.sum_comm]
-  apply Finset.sum_congr rfl
-  intro b _
-  rw [Finset.sum_comm]
-  apply Finset.sum_congr rfl
-  intro c _
-  rw [Finset.sum_comm]
-
 private theorem traceAlg
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (gInv G : Idx → Idx → Real)
@@ -280,8 +265,13 @@ private theorem traceAlg
           ∑ r : Idx,
             ∑ q : Idx,
               gInv p q * (gInv i j * (G q r * C r i j)) := by
-        exact sumFourComm
-          (fun q i j r => gInv p q * (gInv i j * (G q r * C r i j)))
+        rw [Finset.sum_comm]
+        refine Finset.sum_congr rfl ?_
+        intro i _
+        rw [Finset.sum_comm]
+        refine Finset.sum_congr rfl ?_
+        intro j _
+        rw [Finset.sum_comm]
       _ =
       ∑ i : Idx,
         ∑ j : Idx,
