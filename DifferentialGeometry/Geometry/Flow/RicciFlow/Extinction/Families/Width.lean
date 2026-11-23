@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Width.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ComponentFlow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.ClassWidth
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.SurgeryWidthEvolution
@@ -50,22 +51,6 @@ theorem canonicalWidth_smooth_on_regular_slab
 end CanonicalSlab
 
 universe u
-
-def componentHalfScalar (P : OrientedThreeStage.{u})
-    (F : SolutionFamily (I := ThreeModel) (M := P.Carrier))
-    (c : ConnectedComponents P.Carrier) (t : ℝ) : ℝ :=
-  sInf (range (fun x : (P.component c).Carrier => F.scalar t x.1)) / 2
-
-def componentFactor (P : OrientedThreeStage.{u})
-    (F : SolutionFamily (I := ThreeModel) (M := P.Carrier))
-    (c : ConnectedComponents P.Carrier) (s t : ℝ) : ℝ :=
-  Real.exp (∫ r in s..t, componentHalfScalar P F c r)
-
-def componentAffine (P : OrientedThreeStage.{u})
-    (F : SolutionFamily (I := ThreeModel) (M := P.Carrier))
-    (c : ConnectedComponents P.Carrier) (s t z : ℝ) : ℝ :=
-  (componentFactor P F c s t)⁻¹ *
-    (z - 2 * Real.pi * ∫ r in s..t, componentFactor P F c s r)
 
 variable {P : OrientedThreeStage.{u}} {a b : ℝ}
 

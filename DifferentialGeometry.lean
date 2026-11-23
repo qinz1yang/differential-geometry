@@ -11926,6 +11926,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.S
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.SliceRegularityFrontier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.UniformRampFrontier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Width
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Width.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.WidthDeformation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.AreaTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.CanonicalClass
