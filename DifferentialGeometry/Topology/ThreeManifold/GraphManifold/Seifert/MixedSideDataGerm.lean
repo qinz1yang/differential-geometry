@@ -20,7 +20,7 @@ local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage
 
-open DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation (clampDisc clampPants clampDisc_val clampPants_val discCollar_eq pantsCollar_eq isLocalDiffeomorphAt_clampDisc isLocalDiffeomorphAt_clampPants sideHeight sideHeight_not sideHeight_neg seamRadius_one OnSolidBoundary neg_three_lt_sgnR_mul sgnR_mul_lt_three sqrt_three_half_lt_one seamHeight_pos_of_lt seamHeight_sqrt_three_half seamHeight_neg_sqrt_three_half exists_bandHeight_eq abs_sgnR_mul_of_pos sgnR_false sgnR_true exists_sgnR_mul_eq_abs germHol germHol_apply collarHol collarDepth_three_sub norm_three_sub_smul norm_embedding_le embedding_injective embedding_clampDisc embedding_collar onSolidBoundary_of_norm bijective_mfderiv_embedding contMDiff_embedding contMDiff_embeddingProd bijective_mfderiv_embeddingProd embedding_eq_of_mem_target norm_embedding_of_mem_target)
+open DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation (clampDisc clampPants clampDisc_val clampPants_val discCollar_eq pantsCollar_eq isLocalDiffeomorphAt_clampDisc isLocalDiffeomorphAt_clampPants sideHeight sideHeight_not sideHeight_neg seamRadius_one OnSolidBoundary neg_three_lt_sgnR_mul sgnR_mul_lt_three sqrt_three_half_lt_one seamHeight_pos_of_lt seamHeight_sqrt_three_half seamHeight_neg_sqrt_three_half exists_bandHeight_eq abs_sgnR_mul_of_pos sgnR_false sgnR_true exists_sgnR_mul_eq_abs germHol germHol_apply collarHol collarDepth_three_sub norm_three_sub_smul norm_embedding_le embedding_injective embedding_clampDisc embedding_collar onSolidBoundary_of_norm bijective_mfderiv_embedding contMDiff_embedding bijective_mfderiv_embeddingProd embedding_eq_of_mem_target norm_embedding_of_mem_target)
 open DifferentialGeometry.Topology.ThreeManifold (halfSpacePoint_coord_eq)
 
 section
@@ -214,9 +214,9 @@ theorem isLocalDiffeomorphAt_germSolid_interior (t : Bool)
         (𝓡 3) (germSolid S t) q) := by
   have hs := (S t).isLocalDiffeomorphAt_solMap (q := ((discPlanarBase.{u} 1).embedding q.1, q.2)) h3
   rw [germSolid_eq_comp]
-  refine ⟨hs.contMDiffAt.comp q contMDiff_embeddingProd.contMDiffAt, ?_⟩
+  refine ⟨hs.contMDiffAt.comp q (contMDiff_embedding.prodMap contMDiff_id).contMDiffAt, ?_⟩
   rw [mfderiv_comp q (hs.contMDiffAt.mdifferentiableAt (by simp))
-    (contMDiff_embeddingProd.mdifferentiableAt (by simp)), ContinuousLinearMap.coe_comp]
+    ((contMDiff_embedding.prodMap contMDiff_id).mdifferentiableAt (by simp)), ContinuousLinearMap.coe_comp]
   exact (DifferentialGeometry.Topology.Manifold.IsLocalDiffeomorphAt.bijective_mfderiv hs).comp (bijective_mfderiv_embeddingProd q)
 
 theorem germSolid_boundary (t : Bool) {q : (discPlanarBase.{u} 1).surface.Carrier × Circle}

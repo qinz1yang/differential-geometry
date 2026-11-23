@@ -38,11 +38,6 @@ theorem contMDiff_embedding :
       (discPlanarBase.{u} 1).embedding :=
   (discPlanarBase.{u} 1).isSmoothEmbedding.contMDiff
 
-theorem contMDiff_embeddingProd :
-    ContMDiff ((SurfaceModel.model (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1))
-      (𝓘(ℝ, ℂ).prod (𝓡 1)) ∞ (Prod.map (discPlanarBase.{u} 1).embedding (id : Circle → Circle)) :=
-  contMDiff_embedding.prodMap contMDiff_id
-
 theorem bijective_mfderiv_embeddingProd (q : (discPlanarBase.{u} 1).surface.Carrier × Circle) :
     Bijective (mfderiv ((SurfaceModel.model (discPlanarBase.{u} 1).surface.kind).prod (𝓡 1))
       (𝓘(ℝ, ℂ).prod (𝓡 1)) (Prod.map (discPlanarBase.{u} 1).embedding (id : Circle → Circle))
@@ -149,9 +144,9 @@ theorem isLocalDiffeomorphAt_germSolid_interior (t : Bool)
         (𝓡 3) (germSolid S t) q) := by
   have hs := (S t).isLocalDiffeomorphAt_solMap (q := ((discPlanarBase.{u} 1).embedding q.1, q.2)) h3
   rw [germSolid_eq_comp]
-  refine ⟨hs.contMDiffAt.comp q contMDiff_embeddingProd.contMDiffAt, ?_⟩
+  refine ⟨hs.contMDiffAt.comp q (contMDiff_embedding.prodMap contMDiff_id).contMDiffAt, ?_⟩
   rw [mfderiv_comp q (hs.contMDiffAt.mdifferentiableAt (by simp))
-    (contMDiff_embeddingProd.mdifferentiableAt (by simp))]
+    ((contMDiff_embedding.prodMap contMDiff_id).mdifferentiableAt (by simp))]
   exact (DifferentialGeometry.Topology.Manifold.IsLocalDiffeomorphAt.bijective_mfderiv hs).comp (bijective_mfderiv_embeddingProd q)
 
 theorem germSolid_boundary (t : Bool) {q : (discPlanarBase.{u} 1).surface.Carrier × Circle}
