@@ -30,8 +30,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold I ∞ M] [IsManifold J ∞ N]
   [T2Space M] [T2Space N] [SigmaCompactSpace M] [SigmaCompactSpace N]
 
-private local instance : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
-private local instance : IsManifold J 1 N := IsManifold.of_le (n := ∞) (by decide)
 private local instance : T2Space (TangentBundle I M) := inferInstance
 private local instance : T2Space (TangentBundle J N) := inferInstance
 
