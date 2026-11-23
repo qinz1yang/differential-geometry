@@ -24218,6 +24218,7 @@ public import DifferentialGeometry.Topology.Morse.Rearrangement.Rearrange
 public import DifferentialGeometry.Topology.Morse.Rearrangement.SelfIndexing
 public import DifferentialGeometry.Topology.Morse.Rearrangement.Swap
 public import DifferentialGeometry.Topology.Morse.Rearrangement.Transversality
+public import DifferentialGeometry.Topology.Morse.Rearrangement.Transversality.Defs
 public import DifferentialGeometry.Topology.Morse.RegularExtension
 public import DifferentialGeometry.Topology.Morse.RegularLevel.Band
 public import DifferentialGeometry.Topology.Morse.RegularLevel.BandGraphIsotopy
