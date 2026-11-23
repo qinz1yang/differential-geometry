@@ -12024,7 +12024,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CollarS
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CompactPatchDatum
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CompactPatchEmbed
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CompactPatchHistory
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CompactPatchKernel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CompactPatchMain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CompactPatchPatch
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ConfinedMorreyDiskExistence
@@ -12084,7 +12083,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.Surgery
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryExteriorLeftMain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryExteriorMain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryExteriorParent
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryExteriorParentInj
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryExteriorSlice
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryKernelHistory
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryKernelParent
@@ -12097,7 +12095,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.Surgery
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryTpwTopRange
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryTransportTop
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurvivorConfinement
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.TransportedBand
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.TransportedBandSign
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.TransportedNonneg
