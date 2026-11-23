@@ -9,15 +9,6 @@ open scoped ENNReal
 
 namespace MeasureTheory
 
-private theorem aestronglyMeasurable_of_continuous_injective
-    {α E F : Type*} [MeasurableSpace α]
-    [NormedAddCommGroup E] [CompleteSpace E] [TopologicalSpace.SeparableSpace E]
-    [NormedAddCommGroup F] {μ : Measure α} {f : α → E} {j : E → F}
-    (hj : Continuous j) (hinj : Function.Injective j)
-    (hf : AEStronglyMeasurable (j ∘ f) μ) : AEStronglyMeasurable f μ := by
-  borelize E F
-  exact ((hj.measurableEmbedding hinj).aemeasurable_comp_iff.mp hf.aemeasurable).aestronglyMeasurable
-
 theorem exists_lp_lift_of_ae_exists_norm_le
     {α E F : Type*} [MeasurableSpace α]
     [NormedAddCommGroup E] [CompleteSpace E] [TopologicalSpace.SeparableSpace E]
@@ -36,7 +27,10 @@ theorem exists_lp_lift_of_ae_exists_norm_le
     simpa only [f, dite_eq_left ha] using ha.choose_spec
   have hfg : (j ∘ f) =ᵐ[μ] g := hf.mono fun _ ha => ha.1
   have hfm : AEStronglyMeasurable f μ :=
-    aestronglyMeasurable_of_continuous_injective hj hinj (hg.congr hfg.symm)
+    (by
+    borelize E F
+    exact ((hj.measurableEmbedding hinj).aemeasurable_comp_iff.mp
+      (hg.congr hfg.symm).aemeasurable).aestronglyMeasurable)
   have hLp : MemLp f p μ := hb.mono' hfm (hf.mono fun _ ha => ha.2)
   refine ⟨hLp.toLp f, ?_, ?_⟩
   · filter_upwards [hLp.coeFn_toLp, hf] with a ha hfa
