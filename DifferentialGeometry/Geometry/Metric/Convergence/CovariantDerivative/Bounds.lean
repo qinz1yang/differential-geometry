@@ -1934,15 +1934,6 @@ theorem applyCons3
     fin_cases q <;> rfl
   rw [hslots]
 
-private theorem sub_swap_of_sub_eq_sub
-    {V : Type*} [AddCommGroup V] {a b c d : V}
-    (h : a - b = c - d) :
-    a - c = b - d := by
-  have ha : a = (c - d) + b := sub_eq_iff_eq_add.mp h
-  calc
-    a - c = ((c - d) + b) - c := by rw [ha]
-    _ = b - d := by abel
-
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] in
 theorem coord_eq_inner_id
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
@@ -2242,7 +2233,7 @@ theorem connectionDifferenceBasisSymm
         ((covG (fun p : M => Y p) x) (X x)) -
           ((covG (fun p : M => X p) x) (Y x)) := by
       rw [htorH, htorG]
-    exact sub_swap_of_sub_eq_sub htor
+    exact sub_eq_sub_iff_sub_eq_sub.mp htor
   calc
     ((CovariantDerivative.difference
         (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) h)
