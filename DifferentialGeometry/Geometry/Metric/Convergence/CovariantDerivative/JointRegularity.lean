@@ -45,14 +45,6 @@ private theorem nativeFrame_chart_expansion (x₀ : M) {x : M}
   conv_lhs => rw [← (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).sum_repr ((Module.finBasis ℝ E) i), map_sum]
   exact Finset.sum_congr rfl fun j _ => by rw [map_smul]; rfl
 
-omit [CompleteSpace E] [I.Boundaryless] [NeZero (Module.finrank ℝ E)] [T2Space M] in
-private theorem constant_gram (gRef : SmoothRiemannianMetric I M)
-    (x₀ : M) (i j : Fin (Module.finrank ℝ E)) :
-    ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-      (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix gRef x₀ p.2 i j)
-      ((univ : Set ℝ) ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) :=
-  (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_entry_contMDiffOn gRef x₀ i j).comp contMDiffOn_snd (fun _ hp => hp.2)
-
 omit [CompleteSpace E] [T2Space M] [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
 theorem contDiffOn_metricFrameComponents
     (g : ℝ → SmoothRiemannianMetric I M) (J : Set ℝ)
@@ -131,7 +123,9 @@ theorem contDiffOn_metricCovDerivNorm
         (coordinateFrameAt (I := I) x₀) (coordinateFrameAt_isLocalFrame_one (I := I) x₀) x)
       (fun t => frameComp0S (metricTensorField (g t)) (coordinateFrameAt (I := I) x₀))
       (fun i j k => (connectionComponents_contMDiffOn (fun _ => gRef) univ
-        (constant_gram gRef) uniqueDiffOn_univ x₀ i j k).mono (prod_mono (subset_univ J) subset_rfl))
+        (fun x₀ i j =>
+  (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_entry_contMDiffOn gRef x₀ i j).comp
+    contMDiffOn_snd (fun _ hp => hp.2)) uniqueDiffOn_univ x₀ i j k).mono (prod_mono (subset_univ J) subset_rfl))
       (hframe x₀) a n
     apply hc.congr
     intro p hp
@@ -155,7 +149,9 @@ theorem contDiffOn_metricCovDerivNorm
       intro q hq
       refine ContMDiffWithinAt.sum fun ns _ => ContMDiffWithinAt.sum fun ms _ => ?_
       exact ((ContMDiffWithinAt.prod fun i _ =>
-        ((inverseComponents_contMDiffOn (fun _ => gRef) univ (constant_gram gRef)
+        ((inverseComponents_contMDiffOn (fun _ => gRef) univ (fun x₀ i j =>
+  (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_entry_contMDiffOn gRef x₀ i j).comp
+    contMDiffOn_snd (fun _ hp => hp.2))
           p.2 (ns i) (ms i)).mono (prod_mono (subset_univ J) subset_rfl)) q hq).mul
           (hcomp p.2 ns q hq)).mul
           (hcomp p.2 ms q hq)
