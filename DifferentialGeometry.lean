@@ -8727,7 +8727,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.ModifiedVolumeScal
 public import DifferentialGeometry.Geometry.Comparison.Volume.NormalChartJets
 public import DifferentialGeometry.Geometry.Comparison.Volume.NormalChartMeasure
 public import DifferentialGeometry.Geometry.Comparison.Volume.NormalChartSmoothness
-public import DifferentialGeometry.Geometry.Comparison.Volume.NormalChristoffelAlgebra
 public import DifferentialGeometry.Geometry.Comparison.Volume.NormalGramJets
 public import DifferentialGeometry.Geometry.Comparison.Volume.NormalJacobian
 public import DifferentialGeometry.Geometry.Comparison.Volume.NormalJacobianCompatibility
