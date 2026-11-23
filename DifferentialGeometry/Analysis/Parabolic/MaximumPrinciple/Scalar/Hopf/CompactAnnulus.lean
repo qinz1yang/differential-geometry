@@ -303,14 +303,6 @@ private theorem gradientFun_exp_mul
       simp only [Pi.smul_apply, smul_eq_mul]]
   exact gradientFun_const_smul (I := I) g (Real.exp (-L * T)) hu
 
-omit [FiniteDimensional Real E] [IsManifold I ∞ M] in
-private theorem exp_mul_mdiffAt
-    (L t : Real) (u : M → Real) (x : M)
-    (hu : MDifferentiableAt I (modelWithCornersSelf Real Real) u x) :
-    MDifferentiableAt I (modelWithCornersSelf Real Real)
-      (fun y => Real.exp (-L * t) * u y) x := by
-  exact (mdifferentiableAt_const (c := Real.exp (-L * t))).mul hu
-
 private theorem exp_neg_mul_differentiableWithinAt
     (L T t : Real) :
     DifferentiableWithinAt Real (fun s => Real.exp (-L * s))
@@ -440,7 +432,7 @@ theorem scalar_hopf_boundary_point_with_potential_on_compact_annulus
   have hz_mdiff : ∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x : M,
       MDifferentiableAt I (modelWithCornersSelf Real Real) (z t) x := by
     intro t ht htpos x
-    exact exp_mul_mdiffAt (I := I) L t (u t) x
+    exact (mdifferentiableAt_const (c := Real.exp (-L * t))).mul
       (hu_mdiff t ht htpos x)
   have hz_grad : ∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x : M,
       MDiffAt (T% fun y : M =>
