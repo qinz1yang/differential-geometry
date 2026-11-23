@@ -8952,7 +8952,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.SegmentRadialDensi
 public import DifferentialGeometry.Geometry.Comparison.Volume.SmallBall
 public import DifferentialGeometry.Geometry.Comparison.Volume.SmallBallRatio
 public import DifferentialGeometry.Geometry.Comparison.Volume.SmallRadius
-public import DifferentialGeometry.Geometry.Comparison.Volume.UniversalCoverBall
 public import DifferentialGeometry.Geometry.Comparison.Volume.UniversalCoverNoncollapse
 public import DifferentialGeometry.Geometry.Comparison.Volume.VolumeNaturality
 public import DifferentialGeometry.Geometry.Conformal.ConformalGaussBonnet
