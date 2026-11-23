@@ -10638,7 +10638,6 @@ public import DifferentialGeometry.Geometry.Fibration.FirstGraphEdgeGroup
 public import DifferentialGeometry.Geometry.Fibration.FirstGraphKernel
 public import DifferentialGeometry.Geometry.Fibration.FirstGraphModel
 public import DifferentialGeometry.Geometry.Fibration.FirstGraphPoint
-public import DifferentialGeometry.Geometry.Fibration.FirstGraphScale
 public import DifferentialGeometry.Geometry.Fibration.FirstGraphTable
 public import DifferentialGeometry.Geometry.Fibration.FirstGraphTags
 public import DifferentialGeometry.Geometry.Fibration.FirstGraphTagsScalar
