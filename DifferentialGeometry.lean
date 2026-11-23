@@ -1511,11 +1511,7 @@ public import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.Intrinsi
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.Submodule
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.ToLpChartBridge
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.WeakPartialLimit
-public import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart.ChristoffelCorrection
-public import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart.Frobenius
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart.Invariance
-public import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart.Lp
-public import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart.Matrix
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart.WeakHessian
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Lp.Basic
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Pairing.Chart
