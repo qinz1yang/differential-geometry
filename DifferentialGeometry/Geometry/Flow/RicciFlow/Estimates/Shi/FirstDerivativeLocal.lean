@@ -29,10 +29,6 @@ def shiFirstDerivativeLocalBound (d : Nat) (a T A B Dcoef cn : Real) : Real :=
     (bernsteinSelfCoupledBound (shiFirstTimeCoeff a) (shiFirstTimeConst d a T)
       A B Dcoef (shiFirstDerivativeCoupling a cn) T / a)
 
-theorem shiFirstDerivativeLocalBound_nonneg (d : Nat) (a T A B Dcoef cn : Real) :
-    0 ≤ shiFirstDerivativeLocalBound d a T A B Dcoef cn :=
-  Real.sqrt_nonneg _
-
 def shiFirstDerivativeLocalConst (d : Nat) (a T r₁ r₂ Clap Cconn cn : Real) : Real :=
   shiFirstDerivativeLocalBound d a T (shiInitialCutoffA d T 1 r₁ r₂)
     (shiInitialCutoffB d T 1 r₁ r₂ Clap) (shiInitialCutoffD r₁ r₂ Cconn) cn
@@ -40,7 +36,7 @@ def shiFirstDerivativeLocalConst (d : Nat) (a T r₁ r₂ Clap Cconn cn : Real) 
 theorem shiFirstDerivativeLocalConst_nonneg
     (d : Nat) (a T r₁ r₂ Clap Cconn cn : Real) :
     0 ≤ shiFirstDerivativeLocalConst d a T r₁ r₂ Clap Cconn cn :=
-  shiFirstDerivativeLocalBound_nonneg _ _ _ _ _ _ _
+  Real.sqrt_nonneg _
 
 end Constants
 

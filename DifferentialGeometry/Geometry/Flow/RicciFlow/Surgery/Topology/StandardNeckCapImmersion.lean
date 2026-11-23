@@ -174,9 +174,6 @@ private theorem capScaleFactor_sq : capScaleFactor ^ 2 = 20 / 3 := by
 private theorem capAmbientDen_pos (v : CapE3) :
     0 < 1 + Topology.capRadius ^ 2 * ‖v‖ ^ 2 := by positivity
 
-private theorem standardNeckCapAmbientRadius_nonneg : 0 ≤ Topology.capRadius :=
-  Real.sqrt_nonneg _
-
 private theorem capONB_eq_capBasis :
     (OrthonormalBasis.fromOrthogonalSpanSingleton 3
       (ne_zero_of_mem_unit_sphere capPole)).repr = capBasis := rfl
@@ -194,7 +191,7 @@ private theorem capStereographicSymm_apply (x : CapE3) :
 private theorem standardNeckCapDenAmbient_eq_radius (v : CapE3) :
     standardNeckCapDenAmbient v = 1 + Topology.capRadius ^ 2 * ‖v‖ ^ 2 := by
   rw [standardNeckCapDenAmbient, standardNeckCapWAmbient, norm_smul,
-    Real.norm_of_nonneg standardNeckCapAmbientRadius_nonneg, mul_pow]
+    show ‖Topology.capRadius‖ = Topology.capRadius from Real.norm_of_nonneg (Real.sqrt_nonneg _), mul_pow]
 
 private theorem standardNeckCapUAmbient_ofLp (v : CapE3) (j : Fin 3) :
     (standardNeckCapUAmbient v).ofLp j =
@@ -209,7 +206,7 @@ private theorem standardNeckCapCAmbient_eq_radius (v : CapE3) :
       (1 - Topology.capRadius ^ 2 * ‖v‖ ^ 2) /
         (1 + Topology.capRadius ^ 2 * ‖v‖ ^ 2) := by
   rw [standardNeckCapCAmbient, standardNeckCapDenAmbient_eq_radius, standardNeckCapWAmbient,
-    norm_smul, Real.norm_of_nonneg standardNeckCapAmbientRadius_nonneg, mul_pow]
+    norm_smul, show ‖Topology.capRadius‖ = Topology.capRadius from Real.norm_of_nonneg (Real.sqrt_nonneg _), mul_pow]
 
 private theorem capStereographicLast_algebra (t : ℝ) :
     (20 / 3 * t ^ 2 + 4)⁻¹ * (4 - 20 / 3 * t ^ 2) =

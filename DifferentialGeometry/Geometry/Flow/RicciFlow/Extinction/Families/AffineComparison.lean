@@ -74,10 +74,6 @@ def affineComparison (G : SolutionFamily (I := I) (M := Q)) (s t z : ℝ) : ℝ 
     (z - 2 * Real.pi * ∫ v in s..t, areaIntegratingFactor G s v)
 
 omit [SigmaCompactSpace Q] hT2 hCompact hNonempty hBoundary in
-theorem areaIntegratingFactor_pos (G : SolutionFamily (I := I) (M := Q)) (s t : ℝ) :
-    0 < areaIntegratingFactor G s t := Real.exp_pos _
-
-omit [SigmaCompactSpace Q] hT2 hCompact hNonempty hBoundary in
 private theorem areaIntegratingFactor_eq_factor (G : SolutionFamily (I := I) (M := Q)) (s t : ℝ) :
     areaIntegratingFactor G s t = affineComparisonFactor (halfScalarMinimum G) s t := by
   unfold areaIntegratingFactor affineComparisonFactor halfScalarMinimum
@@ -109,9 +105,10 @@ omit [SigmaCompactSpace Q] hT2 hCompact hNonempty hBoundary in
 theorem affineComparison_strictMono (G : SolutionFamily (I := I) (M := Q)) (s t : ℝ) :
     StrictMono (affineComparison G s t) := by
   intro z z' h
+  have hpos : 0 < areaIntegratingFactor G s t := by
+    simpa only [areaIntegratingFactor] using Real.exp_pos _
   unfold affineComparison
-  exact mul_lt_mul_of_pos_left (sub_lt_sub_right h _)
-    (inv_pos.mpr (areaIntegratingFactor_pos G s t))
+  exact mul_lt_mul_of_pos_left (sub_lt_sub_right h _) (inv_pos.mpr hpos)
 
 variable [hConnected : ConnectedSpace Q] {D : RealTimeInterval} {a b : ℝ}
 include hT2 hCompact hNonempty hBoundary hConnected

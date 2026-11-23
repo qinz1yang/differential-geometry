@@ -132,6 +132,8 @@ private theorem integrated_class_width_endpoints_of_deformation {a b : ℝ} (hab
       areaIntegratingFactor G a b * Width.classWidth (G.metric b) ξ ≤
         Width.classWidth (G.metric a) ξ -
           2 * Real.pi * ∫ v in a..b, areaIntegratingFactor G a v := by
+  have hpos : 0 < areaIntegratingFactor G a b := by
+    simpa only [areaIntegratingFactor] using Real.exp_pos _
   have hfamily (Γ : Width.RegularRepresentative (I := I) ξ) :
       Width.classWidth (G.metric b) ξ ≤
         affineComparison G a b (Width.familyMaximum (G.metric a) Γ.1) := by
@@ -145,13 +147,13 @@ private theorem integrated_class_width_endpoints_of_deformation {a b : ℝ} (hab
         Width.classWidth (G.metric a) ξ := by
     apply le_csInf (Width.representativeMaxima_nonempty (G.metric a) ξ)
     rintro _ ⟨Γ, rfl⟩
-    have h := (le_inv_mul_iff₀ (areaIntegratingFactor_pos G a b)).mp (hfamily Γ)
+    have h := (le_inv_mul_iff₀ hpos).mp (hfamily Γ)
     linarith
   have hintegrated : areaIntegratingFactor G a b * Width.classWidth (G.metric b) ξ ≤
       Width.classWidth (G.metric a) ξ -
         2 * Real.pi * ∫ v in a..b, areaIntegratingFactor G a v := by linarith
   exact ⟨Width.classWidth_nonneg (G.metric b) ξ,
-    (le_inv_mul_iff₀ (areaIntegratingFactor_pos G a b)).mpr hintegrated, hintegrated⟩
+    (le_inv_mul_iff₀ hpos).mpr hintegrated, hintegrated⟩
 
 omit [SigmaCompactSpace Q] in
 theorem rfs_integrated_class_width_of_rampFamilyDeformation {a b : ℝ}
@@ -211,14 +213,16 @@ theorem rfs_smooth_class_width_of_rampFamilyDeformation {a b : ℝ}
     have hfactor : ContinuousOn (areaIntegratingFactor B.family t) (Icc t v) :=
       (areaIntegratingFactor_continuousOn B ht).mono
         (fun u hu => ⟨ht.1.trans hu.1, hu.2.trans hv.2⟩)
+    have hpos : ∀ u : ℝ, 0 < areaIntegratingFactor B.family t u := fun u => by
+      simpa only [areaIntegratingFactor] using Real.exp_pos _
     have hpositive : 0 < ∫ u in t..v, areaIntegratingFactor B.family t u :=
       intervalIntegral.integral_pos hv.1 hfactor
-        (fun u _ => (areaIntegratingFactor_pos B.family t u).le)
-        ⟨t, ⟨le_rfl, hv.1.le⟩, areaIntegratingFactor_pos B.family t t⟩
+        (fun u _ => (hpos u).le)
+        ⟨t, ⟨le_rfl, hv.1.le⟩, hpos t⟩
     obtain ⟨hW, _, hbound⟩ := hcomparison t ht v ⟨hv.1.le, hv.2⟩
     have hproduct : 0 ≤ areaIntegratingFactor B.family t v *
         Width.classWidth (B.family.metric v) ξ :=
-      mul_nonneg (areaIntegratingFactor_pos B.family t v).le hW
+      mul_nonneg (hpos v).le hW
     exact ⟨mul_pos (mul_pos (by norm_num) Real.pi_pos) hpositive, by linarith⟩
 
 end DifferentialGeometry.RicciFlow.Extinction.Families
