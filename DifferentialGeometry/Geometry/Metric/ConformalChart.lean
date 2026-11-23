@@ -249,11 +249,4 @@ theorem conformalChart_metric_inner_cylindrical (q : ConformalChart.S2 × ℝ) (
   have hs : Real.sqrt 2 ≠ 0 := by positivity
   simp only [div_self hs, one_pow, one_mul]
 
-theorem conformalChart_linearIsometryEquiv (f : ConformalChart.E3 ≃ₗᵢ[ℝ] ConformalChart.E3) (q : ConformalChart.S2 × ℝ) :
-    (conformalChart (⟨f (q.1 : ConformalChart.E3), by
-      simpa only [Metric.mem_sphere, dist_zero_right] using
-        (f.norm_map (q.1 : ConformalChart.E3)).trans (norm_eq_of_mem_sphere q.1)⟩, q.2) : ConformalChart.E3) =
-      f (conformalChart q : ConformalChart.E3) :=
-  (f.map_smul (conformalRadius q.2) (q.1 : ConformalChart.E3)).symm
-
 end DifferentialGeometry.Geometry.Neck.StandardCap
