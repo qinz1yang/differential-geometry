@@ -24570,7 +24570,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.DiskDerivedNeighborh
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskFillingForeignSupport
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskFillingTrace
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskFrontierPerturbation
-public import DifferentialGeometry.Topology.PiecewiseLinear.DiskInteriorMove
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskMeetsGraph
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskMotionPullback
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskMotionTrace
