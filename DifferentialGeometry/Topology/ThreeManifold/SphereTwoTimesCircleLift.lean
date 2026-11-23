@@ -9,6 +9,7 @@ public import DifferentialGeometry.Topology.Manifold.DiffeomorphPullbackOrientat
 public import DifferentialGeometry.Topology.StandardModel
 public import DifferentialGeometry.Topology.ThreeManifold.CutCapReconstruction
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanThree
+public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Nat.Defs
 import all Mathlib.Algebra.Module.Defs
@@ -51,86 +52,6 @@ noncomputable section
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology
-
-abbrev sumArrowProdContinuousLinearEquiv :
-    ((Fin 2 → ℝ) × (Fin 1 → ℝ)) ≃L[ℝ] (Fin 2 ⊕ Fin 1 → ℝ) :=
-  (LinearEquiv.sumArrowLequivProdArrow (Fin 2) (Fin 1) ℝ ℝ).symm.toContinuousLinearEquiv
-
-abbrev arrowFinContinuousLinearEquiv :
-    (Fin 2 ⊕ Fin 1 → ℝ) ≃L[ℝ] (Fin 3 → ℝ) :=
-  ContinuousLinearEquiv.piCongrLeft ℝ (fun _ : Fin 3 => ℝ)
-    (finSumFinEquiv : Fin 2 ⊕ Fin 1 ≃ Fin 3)
-
-def sphereTwoTimesCircleModelEquiv :
-    (EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 1)) ≃L[ℝ]
-      EuclideanSpace ℝ (Fin 3) :=
-  ((EuclideanSpace.equiv (Fin 2) ℝ).prodCongr (EuclideanSpace.equiv (Fin 1) ℝ)).trans
-    (sumArrowProdContinuousLinearEquiv.trans
-      (arrowFinContinuousLinearEquiv.trans (EuclideanSpace.equiv (Fin 3) ℝ).symm))
-
-abbrev sphereTwoTimesCircleModelCopy :
-    DifferentialGeometry.Geometry.Topology.StandardModelCopy ((𝓡 2).prod (𝓡 1))
-      SphereTwoTimesCircle (EuclideanSpace ℝ (Fin 3)) :=
-  DifferentialGeometry.Geometry.Topology.standardModelCopy (I := (𝓡 2).prod (𝓡 1))
-    (M := SphereTwoTimesCircle) sphereTwoTimesCircleModelEquiv
-
-theorem sphereTwoTimesCircleModelCopy_compactSpace :
-    CompactSpace sphereTwoTimesCircleModelCopy.Q :=
-  isCompact_univ_iff.mp (by
-    simpa using (sphereTwoTimesCircleModelCopy.equiv.toHomeomorph.isCompact_image
-      (s := Set.univ)).mpr isCompact_univ)
-
-theorem connectedSpace_sphereTwoTimesCircle : ConnectedSpace SphereTwoTimesCircle :=
-  @instConnectedSpaceProd _ _ _ _
-    (isConnected_iff_connectedSpace.mp
-      (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp))
-        (0 : EuclideanSpace ℝ (Fin 3)) (by norm_num)))
-    (isConnected_iff_connectedSpace.mp
-      (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp))
-        (0 : EuclideanSpace ℝ (Fin 2)) (by norm_num)))
-
-theorem sphereTwoTimesCircleModelCopy_connectedSpace :
-    ConnectedSpace sphereTwoTimesCircleModelCopy.Q :=
-  (sphereTwoTimesCircleModelCopy.equiv.toHomeomorph.connectedSpace_iff).mp
-    connectedSpace_sphereTwoTimesCircle
-
-noncomputable def sphereTwoTimesCircleSmoothOrientation :
-    Manifold.SmoothOrientation ((𝓡 2).prod (𝓡 1)) SphereTwoTimesCircle :=
-  Manifold.smoothOrientationOfManifoldOrientation ((𝓡 2).prod (𝓡 1))
-    (ThreeManifold.ConnectedSum.SeamOrientation.reindexManifoldOrientation ((𝓡 2).prod (𝓡 1))
-      (finCongr sphereTwoTimesCircleOrientation.dimension_eq.symm)
-      sphereTwoTimesCircleOrientation)
-
-noncomputable def sphereTwoTimesCircleLiftSmoothOrientation :
-    Manifold.SmoothOrientation (𝓡 3) sphereTwoTimesCircleModelCopy.Q :=
-  Manifold.pullbackSmoothOrientation (𝓡 3) ((𝓡 2).prod (𝓡 1))
-    sphereTwoTimesCircleModelCopy.equiv.symm
-    sphereTwoTimesCircleModelCopy.equiv.symm.contMDiff
-    (fun x => by
-      rw [← Diffeomorph.mfderivToContinuousLinearEquiv_coe
-        sphereTwoTimesCircleModelCopy.equiv.symm
-        (by exact fun h => ENat.top_ne_zero (WithTop.coe_injective h))]
-      exact (sphereTwoTimesCircleModelCopy.equiv.symm.mfderivToContinuousLinearEquiv
-        (by exact fun h => ENat.top_ne_zero (WithTop.coe_injective h)) x).bijective)
-    sphereTwoTimesCircleSmoothOrientation
-
-noncomputable def sphereTwoTimesCircleLiftOrientation :
-    ManifoldOrientation (𝓡 3) sphereTwoTimesCircleModelCopy.Q 3 :=
-  ThreeManifold.ConnectedSum.SeamOrientation.reindexManifoldOrientation (𝓡 3)
-    (finCongr DifferentialGeometry.Analysis.finrank_euclideanSpace_three)
-    (Classical.choose
-      (Manifold.exists_manifoldOrientation_eq_of_smoothOrientation
-        (𝓡 3) sphereTwoTimesCircleLiftSmoothOrientation))
-
-noncomputable def sphereTwoTimesCircleLift : ConnectedClosedOrientedManifold.{0} 3 where
-  Carrier := sphereTwoTimesCircleModelCopy.Q
-  topology := sphereTwoTimesCircleModelCopy.topos
-  charts := sphereTwoTimesCircleModelCopy.charted
-  smooth := sphereTwoTimesCircleModelCopy.mfld
-  hausdorff := sphereTwoTimesCircleModelCopy.t2
-  compact := sphereTwoTimesCircleModelCopy_compactSpace
-  orientation := sphereTwoTimesCircleLiftOrientation
-  connected := sphereTwoTimesCircleModelCopy_connectedSpace
 
 @[simp]
 theorem sphereTwoTimesCircleLift_carrier :
