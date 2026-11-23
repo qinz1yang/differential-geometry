@@ -655,7 +655,6 @@ public import DifferentialGeometry.Analysis.Calculus.MapConvergence.WeightedComp
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.WeightedComposition
 public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
 public import DifferentialGeometry.Analysis.Calculus.Matrix.Determinant
-public import DifferentialGeometry.Analysis.Calculus.Matrix.Factorization
 public import DifferentialGeometry.Analysis.Calculus.Matrix.Inverse
 public import DifferentialGeometry.Analysis.Calculus.Matrix.InverseJetLipschitz
 public import DifferentialGeometry.Analysis.Calculus.Matrix.Trace
