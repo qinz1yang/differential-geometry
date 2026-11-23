@@ -23,10 +23,6 @@ def piLpForward :
   (PiLp.continuousLinearEquiv 2 𝕜 (fun i => Lp (X i) 2 μ)).symm.toContinuousLinearMap.comp
     (ContinuousLinearMap.pi fun i => (PiLp.proj (𝕜 := 𝕜) 2 X i).compLpL 2 μ)
 
-private theorem piLpForward_apply (u : Lp (PiLp 2 X) 2 μ) (i : ι) :
-    (piLpForward (𝕜 := 𝕜) μ u i : α → X i) =ᵐ[μ] (fun a => u a i) := by
-  exact (PiLp.proj (𝕜 := 𝕜) 2 X i).coeFn_compLpL u
-
 def piLpBackward (u : PiLp 2 (fun i => Lp (X i) 2 μ)) :
     Lp (PiLp 2 X) 2 μ :=
   (MemLp.of_eval_piLp (fun i => Lp.memLp (u i))).toLp
@@ -42,7 +38,7 @@ theorem piLpBackward_forward (u : Lp (PiLp 2 X) 2 μ) :
     piLpBackward μ (piLpForward (𝕜 := 𝕜) μ u) = u := by
   apply Lp.ext
   have hf : ∀ᵐ a ∂μ, ∀ i, piLpForward (𝕜 := 𝕜) μ u i a = u a i :=
-    ae_all_iff.mpr (piLpForward_apply (𝕜 := 𝕜) μ u)
+    ae_all_iff.mpr (fun i => (PiLp.proj (𝕜 := 𝕜) 2 X i).coeFn_compLpL u)
   filter_upwards [piLpBackward_apply μ (piLpForward (𝕜 := 𝕜) μ u), hf] with a hb hf
   rw [hb]
   exact PiLp.ext hf
@@ -52,7 +48,9 @@ theorem piLpForward_backward (u : PiLp 2 (fun i => Lp (X i) 2 μ)) :
   apply PiLp.ext
   intro i
   apply Lp.ext
-  filter_upwards [piLpForward_apply (𝕜 := 𝕜) μ (piLpBackward μ u) i, piLpBackward_apply μ u] with a hf hb
+  filter_upwards [(show (piLpForward (𝕜 := 𝕜) μ (piLpBackward μ u) i : α → X i) =ᵐ[μ]
+    (fun a => (piLpBackward μ u) a i) from
+  (PiLp.proj (𝕜 := 𝕜) 2 X i).coeFn_compLpL (piLpBackward μ u)), piLpBackward_apply μ u] with a hf hb
   rw [hf, hb]
 
 private theorem norm_sq_eq_integral {Y : Type*} [NormedAddCommGroup Y]
@@ -78,7 +76,7 @@ theorem piLpForward_norm (u : Lp (PiLp 2 X) 2 μ) :
     rw [← integral_finsetSum _ (fun i _ => integrable_norm_sq μ (piLpForward (𝕜 := 𝕜) μ u i))]
     apply integral_congr_ae
     have hf : ∀ᵐ a ∂μ, ∀ i, piLpForward (𝕜 := 𝕜) μ u i a = u a i :=
-      ae_all_iff.mpr (piLpForward_apply (𝕜 := 𝕜) μ u)
+      ae_all_iff.mpr (fun i => (PiLp.proj (𝕜 := 𝕜) 2 X i).coeFn_compLpL u)
     filter_upwards [hf] with a ha
     simp only [ha, PiLp.norm_sq_eq_of_L2]
   nlinarith only [hn, norm_nonneg (piLpForward (𝕜 := 𝕜) μ u), norm_nonneg u]
@@ -95,7 +93,7 @@ def piLpEquiv :
 
 theorem piLpEquiv_apply (u : Lp (PiLp 2 X) 2 μ) (i : ι) :
     (piLpEquiv (𝕜 := 𝕜) μ u i : α → X i) =ᵐ[μ] (fun a => u a i) :=
-  piLpForward_apply (𝕜 := 𝕜) μ u i
+  (PiLp.proj (𝕜 := 𝕜) 2 X i).coeFn_compLpL u
 
 theorem piLpEquiv_symm_apply (u : PiLp 2 (fun i => Lp (X i) 2 μ)) :
     ((piLpEquiv (𝕜 := 𝕜) μ).symm u : α → PiLp 2 X) =ᵐ[μ]
