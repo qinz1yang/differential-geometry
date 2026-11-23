@@ -41,18 +41,6 @@ private theorem pieceLagrangian_of_mem (j : H.StageInterval first last) {Z : Thr
   unfold pieceLagrangian
   exact dite_eq_left hZ
 
-private theorem mem_Ioo_of_mem_regularizedStage_Ioo' {j : Fin (H.eventCount + 1)} {u r : ℝ}
-    (hr : r ∈ Ioo (H.regularizedStageStart T u j) (H.regularizedStageEnd T v j)) :
-    T - r ^ 2 ∈ Ioo (H.time j) (H.stageEndTime j) := by
-  have hr0 : 0 < r := (Real.sqrt_nonneg _).trans_lt hr.1
-  have h1 := (Real.sqrt_lt' hr0).1 hr.1
-  have h2 := (Real.lt_sqrt hr0.le).1 hr.2
-  constructor
-  · have := le_max_right (T - v ^ 2) (H.time j)
-    linarith
-  · have := min_le_right (T - u ^ 2) (H.stageEndTime j)
-    linarith
-
 private theorem continuousAt_pieceLagrangian (hv : 0 < v) {Z₀ : ThreeSpace}
     (hZ₀ : (Z₀ : TangentSpace ThreeModel p) ∈ H.historyLExpOpenDomain hle T v p)
     (j : H.StageInterval first last) {r : ℝ}
@@ -69,7 +57,7 @@ private theorem continuousAt_pieceLagrangian (hv : 0 < v) {Z₀ : ThreeSpace}
   have hr0v : r ∈ Ioo 0 v := ⟨hb.1.trans_lt hr.1, hr.2.trans_le hb.2.2⟩
   obtain ⟨V, hV, hZ₀V, -, hVdom, lo, hi, hlo, hhi, W, K, hK, hrK, hKW, β, hβ, -, hrep⟩ :=
     exists_contMDiffOn_window_family_historyLCurve hv hZ₀ hr0v
-  have hIoo := mem_Ioo_of_mem_regularizedStage_Ioo' hr
+  have hIoo := mem_Ioo_of_mem_regularizedStage_Ioo hr
   have hjW : lo ≤ j.val ∧ j.val ≤ hi :=
     LWindow.mem_range_of_mem_clock_Icc W (hKW hrK) ⟨hIoo.1.le, hIoo.2.le⟩
   have hopen : IsOpen (V ×ˢ K) := hV.prod hK
@@ -88,7 +76,7 @@ private theorem continuousAt_pieceLagrangian (hv : 0 < v) {Z₀ : ThreeSpace}
       W.f ⟨j.val, hjW⟩ ∘ fun s => β (Z, s) := by
     filter_upwards [hO.mem_nhds ⟨hrK, hr⟩] with s hs
     exact hrep Z hZ ⟨j.val, hjW⟩ s ⟨hs.1, mem_regularizedStage_Ioo W.nonneg (hKW hs.1)
-      (mem_Ioo_of_mem_regularizedStage_Ioo' hs.2)⟩
+      (mem_Ioo_of_mem_regularizedStage_Ioo hs.2)⟩
   have hmd : MDifferentiableAt 𝓘(ℝ, ℝ) ThreeModel (fun s => β (Z, s)) r :=
     ((((hβ (Z, r) ⟨hZ, hrK⟩).contMDiffAt (hopen.mem_nhds ⟨hZ, hrK⟩)).comp r
       (contMDiffAt_const.prodMk contMDiffAt_id)).mdifferentiableAt (by decide))

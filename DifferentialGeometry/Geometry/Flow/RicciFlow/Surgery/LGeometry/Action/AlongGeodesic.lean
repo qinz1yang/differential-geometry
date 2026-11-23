@@ -32,7 +32,7 @@ universe u
 
 variable {H : ObservedHistory.{u}}
 
-private theorem mem_Ioo_of_mem_regularizedStage_Ioo {j : Fin (H.eventCount + 1)} {T u v r : ℝ}
+theorem mem_Ioo_of_mem_regularizedStage_Ioo {j : Fin (H.eventCount + 1)} {T u v r : ℝ}
     (hr : r ∈ Ioo (H.regularizedStageStart T u j) (H.regularizedStageEnd T v j)) :
     T - r ^ 2 ∈ Ioo (H.time j) (H.stageEndTime j) := by
   have hr0 : 0 < r := (Real.sqrt_nonneg _).trans_lt hr.1
