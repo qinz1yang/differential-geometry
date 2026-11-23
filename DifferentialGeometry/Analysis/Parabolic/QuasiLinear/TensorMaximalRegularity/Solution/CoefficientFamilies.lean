@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.CoefficientFamilies.Defs
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.ShiftedCoefficients
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.RepresentativeDependence
@@ -29,43 +30,6 @@ attribute [local instance] ShiftedCoefficients.vectorTensorHsNormedSpace
 variable {n : ℕ}
 
 variable {ι : Type*} [Fintype ι]
-
-def circleSymmetricCoefficientFacts
-    (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    (f₀ : CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 2))
-    (P : CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 2) →L[ℝ] CircleHsPi g₀ (Fin n ⊕ Fin n) 1)
-    (J : CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) →L[ℝ] CircleHsPi g₀ (Fin n ⊕ Fin n) 1)
-    (F : (Option (Fin n ⊕ Fin n) → ℝ) → ℝ)
-    (G : (Option (Fin n ⊕ Fin n) → ℝ) → Fin n → ℝ)
-    (S : Set (Option (Fin n ⊕ Fin n) → ℝ))
-    (δ ρ : ℝ)
-    (alpha : Metric.closedBall f₀ δ → ℝ → CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → TensorHs g₀
-      0 0 1)
-    (reaction : Metric.closedBall f₀ δ → ℝ → CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) →
-      CircleHsPi g₀ (Fin n) 1) : Prop :=
-  (∀ (f : Metric.closedBall f₀ δ) t, t ∈ Set.Icc (-ρ) ρ → ∀ z, ‖z‖ ≤ ρ →
-    Set.range (scalarH1PiToContinuous g₀
-      (scalarH1TimeCoordinate g₀ (t, P f.val + J z))) ⊆ S) ∧
-  (∀ f t, t ∈ Set.Icc (-ρ) ρ → ∀ z, ‖z‖ ≤ ρ → ∀ x,
-    scalarH1ToContinuous g₀ (alpha f t z) x =
-      F (fun i => match i with
-        | none => t
-        | some i => scalarH1ToContinuous g₀ ((P f) i + (J z) i) x)) ∧
-  (∀ f t, t ∈ Set.Icc (-ρ) ρ → ∀ z, ‖z‖ ≤ ρ → ∀ x j,
-    scalarH1ToContinuous g₀ (reaction f t z j) x =
-      G (fun i => match i with
-        | none => t
-        | some i => scalarH1ToContinuous g₀ ((P f) i + (J z) i) x) j)
-
-def circlePrincipalNormBounds
-    {n : ℕ} {P X : Type*} [NormedAddCommGroup X]
-    (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (ρ : ℝ)
-    (alpha : P → ℝ → X → TensorHs g₀ 0 0 1) : Prop :=
-  ∀ f t, t ∈ Set.Icc (-ρ) ρ → ∀ z, ‖z‖ ≤ ρ →
-    let E₁ := tensorHsCongrL g₀ 0 0
-      (Nat.cast_one.symm : (1 : ℝ) = ((1 : ℕ) : ℝ))
-    ‖AddCircle.parameterPrincipalOperatorHsPi (ι := Fin n) g₀ (E₁ (alpha f t z))‖ ≤ (1 / 4 : ℝ) ∧
-    ‖AddCircle.parameterPrincipalOperatorH0Pi (ι := Fin n) g₀ (E₁ (alpha f t z))‖ ≤ (1 / 4 : ℝ)
 
 private theorem reference_shifted_coefficients_continuousOn
     {n : ℕ}
@@ -401,28 +365,6 @@ theorem exists_continuousOn_principal_coefficient
   exact ⟨aTop₁, haTop₁, N.continuous.comp_continuousOn hRawCont,
     fun x => (hbound x).mono fun _ h => h.1,
     fun x => (hbound x).mono fun _ h => h.2⟩
-
-def circleDerivativeH1
-    (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) :
-    TensorHs g 0 0 (1 + 1) →L[ℝ] TensorHs g 0 0 1 :=
-  (tensorHsCongrL g 0 0 (by norm_num : ((1 : ℕ) : ℝ) = 1)).comp
-    ((AddCircle.parameterDerivativeHs g 1).comp
-      (tensorHsCongrL g 0 0 (by norm_num : (1 : ℝ) + 1 = ((1 : ℕ) : ℝ) + 1)))
-
-def circleFirstJet
-    {ι : Type*}
-    (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) :
-    PiLp 2 (fun _ : ι => TensorHs g 0 0 (1 + 1)) →L[ℝ]
-      PiLp 2 (fun _ : ι ⊕ ι => TensorHs g 0 0 1) :=
-  (PiLp.continuousLinearEquiv 2 ℝ (fun _ : ι ⊕ ι => TensorHs g 0 0 1)).symm.toContinuousLinearMap.comp
-    (ContinuousLinearMap.pi fun j => match j with
-      | .inl i =>
-          (tensorHsInclusion (g := g) (r := 0) (s := 0)
-            (by norm_num : (1 : ℝ) ≤ 1 + 1)).comp
-              (PiLp.proj 2 (fun _ : ι => TensorHs g 0 0 (1 + 1)) i)
-      | .inr i =>
-          (circleDerivativeH1 g).comp
-            (PiLp.proj 2 (fun _ : ι => TensorHs g 0 0 (1 + 1)) i))
 
 private theorem circleFirstJet_eq_normalized_firstJetHs
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
