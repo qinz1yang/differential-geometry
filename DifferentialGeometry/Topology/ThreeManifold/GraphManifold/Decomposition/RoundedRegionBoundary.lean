@@ -328,7 +328,7 @@ theorem range_vertex_inter_collar_target {c : Fin D.torusSeamCount} (hc : D.IsVe
       · exact not_le.mp hs
       · exact not_le.mp hs
     have hxO : x ∈ D.openHalfCollar c (!b) := ⟨_, ⟨hS ▸ hp, hs'⟩, hxp⟩
-    have hxI := D.openHalfCollar_subset_interior c (!b) hxO
+    have hxI := interior_maximal (D.openHalfCollar_subset c (!b)) (D.isOpen_openHalfCollar c (!b)) hxO
     rw [hk'] at hxI
     change x ∈ interior (D.vertex k').image at hxI
     rw [← Vertex.image_eq_range_piece] at hxk

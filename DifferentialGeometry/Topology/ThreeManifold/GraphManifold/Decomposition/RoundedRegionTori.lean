@@ -147,7 +147,7 @@ theorem exists_levelTorus_seams (V : Set W.Carrier) (hV : IsOpen V) (hZV : R.rou
       ∀ c, ∀ p ∈ signedCollarSource, R.roundedFunction ((S c).collar p) = δ c * p.2 := by
   obtain ⟨N, hNo, hTN, hNd⟩ := R.exists_disjoint_nhds_levelTorus
   have h := fun c => R.exists_levelTorus_seam c (V ∩ N c) (hV.inter (hNo c))
-    (subset_inter ((R.levelTorus_subset_roundedLevel c).trans hZV) (hTN c))
+    (subset_inter ((image_mono (preimage_mono (R.levelCircle_subset_level c))).trans hZV) (hTN c))
   choose δ hδ S hS hrange hval using h
   refine ⟨δ, S, hδ, fun c x hx => ⟨(hS c hx).1.1, (hS c hx).2⟩, hrange, fun c c' hcc' => ?_, hval⟩
   exact (hNd hcc').mono (fun x hx => (hS c hx).1.2) (fun x hx => (hS c' hx).1.2)
@@ -158,7 +158,7 @@ theorem exists_levelTorus_subset_range_roundedRegionPiece (c : ConnectedComponen
   obtain ⟨x, hx⟩ := (R.isConnected_levelTorus c).nonempty
   have hxr : x ∈ ⋃ j, range (R.roundedRegionPiece j).map := by
     rw [R.iUnion_range_roundedRegionPiece]
-    exact R.roundedLevel_subset_rounded (R.levelTorus_subset_roundedLevel c hx)
+    exact R.roundedLevel_subset_rounded (image_mono (preimage_mono (R.levelCircle_subset_level c)) hx)
   obtain ⟨j₀, hj₀⟩ := mem_iUnion.mp hxr
   let _ : Nonempty (ConnectedComponents R.roundedBase) := ⟨j₀⟩
   let F : ConnectedComponents R.roundedBase → Set W.Carrier :=
@@ -171,7 +171,7 @@ theorem exists_levelTorus_subset_range_roundedRegionPiece (c : ConnectedComponen
   have hSC : R.levelTorus c ⊆ Cᶜ := by
     intro y hy
     rw [← hcover, R.iUnion_range_roundedRegionPiece]
-    exact R.roundedLevel_subset_rounded (R.levelTorus_subset_roundedLevel c hy)
+    exact R.roundedLevel_subset_rounded (image_mono (preimage_mono (R.levelCircle_subset_level c)) hy)
   exact IsPreconnected.subset_of_finite_disjoint_closed_cover hclosed hdisj hcover
     (R.isConnected_levelTorus c).isPreconnected (R.isConnected_levelTorus c).nonempty hSC
 

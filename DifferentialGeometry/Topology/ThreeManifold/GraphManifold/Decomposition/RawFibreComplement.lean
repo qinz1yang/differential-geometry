@@ -227,9 +227,6 @@ def fibreComplementLift :
   Quotient.lift (G.fibreComplementMap φ h3 hI)
     (fun x y h => (G.fibreComplementMap_eq_iff φ h3 hI x y).mpr h)
 
-theorem fibreComplementLift_continuous : Continuous (G.fibreComplementLift φ h3 hI) :=
-  continuous_quot_lift _ (G.fibreComplementMap φ h3 hI).continuous
-
 theorem fibreComplementLift_bijective : Bijective (G.fibreComplementLift φ h3 hI) := by
   constructor
   · intro x y h
@@ -246,7 +243,7 @@ def fibreComplementQuotientHomeomorph :
   let e := Equiv.ofBijective (G.fibreComplementLift φ h3 hI)
     (G.fibreComplementLift_bijective φ h3 hI)
   exact Continuous.homeoOfEquivCompactToT2 (f := e)
-    (G.fibreComplementLift_continuous φ h3 hI)
+    (continuous_quot_lift _ (G.fibreComplementMap φ h3 hI).continuous)
 
 theorem fibreComplementQuotientHomeomorph_apply (x : G.FibreCutComplement φ) :
     (G.fibreComplementQuotientHomeomorph φ h3 hI (Quotient.mk'' x)).val =

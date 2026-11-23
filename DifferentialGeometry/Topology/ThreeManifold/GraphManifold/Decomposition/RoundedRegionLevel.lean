@@ -182,11 +182,6 @@ theorem openHalfCollar_subset (c : Fin D.torusSeamCount) (b : Bool) :
   · exact D.torusSide_pos c p.1 p.2 (le_of_lt hs) hp.2
   · exact D.torusSide_neg c p.1 p.2 hp.1 (le_of_lt hs)
 
-theorem openHalfCollar_subset_interior (c : Fin D.torusSeamCount) (b : Bool) :
-    D.openHalfCollar c b ⊆
-      interior ((D.torusSide c b).elim D.circ.region fun k => (D.vertex k).image) :=
-  interior_maximal (D.openHalfCollar_subset c b) (D.isOpen_openHalfCollar c b)
-
 theorem disjoint_openHalfCollar_roundedLevel (c : Fin D.torusSeamCount) (b : Bool) :
     Disjoint (D.openHalfCollar c b) D.circ.roundedLevel := by
   rw [Set.disjoint_left]
@@ -196,7 +191,7 @@ theorem disjoint_openHalfCollar_roundedLevel (c : Fin D.torusSeamCount) (b : Boo
     apply (D.torusSeam c).collar.map_source
     rw [(D.torusSeam c).source_eq]
     exact hp.1
-  have hxi := D.openHalfCollar_subset_interior c b hx
+  have hxi := interior_maximal (D.openHalfCollar_subset c b) (D.isOpen_openHalfCollar c b) hx
   rcases hside : D.torusSide c b with _ | k
   · rw [hside] at hxi
     exact D.not_mem_interior_region_of_mem_roundedLevel hxZ (D.collar_not_mem_rimCore c hxT) hxi
@@ -292,7 +287,7 @@ theorem exists_levelTorus_eq_seamTorus_of_none (hbad : D.badVertexCount = 0)
     apply Subset.antisymm
     · exact fun y hy => ⟨hy.1, D.seamTorus_subset_target c hy.2⟩
     · exact fun y hy => ⟨hy.1, D.roundedLevel_inter_target_subset c
-        ⟨D.circ.levelTorus_subset_roundedLevel l hy.1, hy.2⟩⟩
+        ⟨image_mono (preimage_mono (D.circ.levelCircle_subset_level l)) hy.1, hy.2⟩⟩
   intro y hy
   by_contra hny
   obtain ⟨x0, hx0⟩ := (D.isConnected_seamTorus c).nonempty

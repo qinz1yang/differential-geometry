@@ -21,10 +21,6 @@ def wholeFunction (Q : ConnectedClosedOrientedManifold.{0} 3) : Q.Carrier → �
 abbrev WholeCarrier (Q : ConnectedClosedOrientedManifold.{0} 3) :=
   {x : Q.Carrier // wholeFunction Q x ≤ 0}
 
-theorem wholeFunction_smooth (Q : ConnectedClosedOrientedManifold.{0} 3) :
-    ContMDiff (NoCuts.carrier Q).model 𝓘(ℝ, ℝ) ∞ (wholeFunction Q) :=
-  contMDiff_const
-
 theorem wholeFunction_regular (Q : ConnectedClosedOrientedManifold.{0} 3) :
     ∀ x, wholeFunction Q x = 0 →
       mfderiv (NoCuts.carrier Q).model 𝓘(ℝ, ℝ) (wholeFunction Q) x ≠ 0 := by
@@ -39,12 +35,12 @@ theorem wholeFunction_interior (Q : ConnectedClosedOrientedManifold.{0} 3) :
 instance wholeChartedSpace (Q : ConnectedClosedOrientedManifold.{0} 3) :
     ChartedSpace (EuclideanHalfSpace 3) (WholeCarrier Q) :=
   carrierSublevelChartedSpace (NoCuts.carrier Q) (wholeFunction Q) 0
-    (wholeFunction_smooth Q) (wholeFunction_regular Q) (wholeFunction_interior Q)
+    (contMDiff_const : ContMDiff (NoCuts.carrier Q).model 𝓘(ℝ, ℝ) ∞ (wholeFunction Q)) (wholeFunction_regular Q) (wholeFunction_interior Q)
 
 instance wholeIsManifold (Q : ConnectedClosedOrientedManifold.{0} 3) :
     IsManifold (𝓡∂ 3) ∞ (WholeCarrier Q) :=
   carrierSublevel_isManifold (NoCuts.carrier Q) (wholeFunction Q) 0
-    (wholeFunction_smooth Q) (wholeFunction_regular Q) (wholeFunction_interior Q)
+    (contMDiff_const : ContMDiff (NoCuts.carrier Q).model 𝓘(ℝ, ℝ) ∞ (wholeFunction Q)) (wholeFunction_regular Q) (wholeFunction_interior Q)
 
 def wholeHomeomorph (Q : ConnectedClosedOrientedManifold.{0} 3) :
     WholeCarrier Q ≃ₜ Q.Carrier where
@@ -73,9 +69,9 @@ def wholePiece (Q : ConnectedClosedOrientedManifold.{0} 3) :
   Piece := WholeCarrier Q
   map := Subtype.val
   smooth := carrierSublevel_contMDiff_val (NoCuts.carrier Q) (wholeFunction Q) 0
-    (wholeFunction_smooth Q) (wholeFunction_regular Q) (wholeFunction_interior Q)
+    (contMDiff_const : ContMDiff (NoCuts.carrier Q).model 𝓘(ℝ, ℝ) ∞ (wholeFunction Q)) (wholeFunction_regular Q) (wholeFunction_interior Q)
   mfderiv_bijective := Manifold.regularSublevel_mfderiv_val_bijective (NoCuts.carrier Q)
-    (wholeFunction Q) 0 (wholeFunction_smooth Q) (wholeFunction_regular Q)
+    (wholeFunction Q) 0 (contMDiff_const : ContMDiff (NoCuts.carrier Q).model 𝓘(ℝ, ℝ) ∞ (wholeFunction Q)) (wholeFunction_regular Q)
     (wholeFunction_interior Q)
   injective := Subtype.val_injective
 
@@ -89,14 +85,15 @@ theorem wholePiece_boundary (Q : ConnectedClosedOrientedManifold.{0} 3) :
     (𝓡∂ 3).boundary (wholePiece Q).Piece = ∅ := by
   apply eq_empty_of_forall_notMem
   intro x hx
-  have hb := (Manifold.regularSublevel_isBoundaryPoint_iff (wholeFunction_smooth Q)
+  have hb := (Manifold.regularSublevel_isBoundaryPoint_iff (contMDiff_const : ContMDiff (NoCuts.carrier Q).model 𝓘(ℝ, ℝ) ∞ (wholeFunction Q))
     (wholeFunction_regular Q) (wholeFunction_interior Q)).mp hx
   rcases hb with hb | hz
   · have hclosed := closedCarrier_boundary_eq_empty Q
     have hb' : x.val ∈ (NoCuts.carrier Q).model.boundary Q.Carrier := hb
     rw [hclosed] at hb'
     exact hb'.elim
-  · norm_num [wholeFunction, Function.const] at hz
+  · change (-1 : ℝ) = 0 at hz
+    norm_num at hz
 
 def wholeDiffeomorph (Q : ConnectedClosedOrientedManifold.{0} 3) :
     (wholePiece Q).Piece ≃ₘ⟮𝓡∂ 3, 𝓡 3⟯ Q.Carrier :=

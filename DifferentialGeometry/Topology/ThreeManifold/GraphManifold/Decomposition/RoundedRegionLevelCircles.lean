@@ -164,12 +164,8 @@ theorem isConnected_levelTorus (c : ConnectedComponents R.BaseLevel) :
   (R.isConnected_proj_preimage (R.isCompact_levelCircle c).isClosed
     (R.isConnected_levelCircle c)).image _ continuous_subtype_val.continuousOn
 
-theorem levelTorus_subset_roundedLevel (c : ConnectedComponents R.BaseLevel) :
-    R.levelTorus c ⊆ R.roundedLevel :=
-  image_mono (preimage_mono (R.levelCircle_subset_level c))
-
 theorem iUnion_levelTorus : (⋃ c, R.levelTorus c) = R.roundedLevel := by
-  apply Subset.antisymm (iUnion_subset R.levelTorus_subset_roundedLevel)
+  apply Subset.antisymm (iUnion_subset fun c => image_mono (preimage_mono (R.levelCircle_subset_level c)))
   rintro _ ⟨y, hy, rfl⟩
   have hb : R.proj y ∈ ⋃ c, R.levelCircle c := by
     rw [R.iUnion_levelCircle]

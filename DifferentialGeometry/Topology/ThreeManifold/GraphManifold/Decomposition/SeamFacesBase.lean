@@ -155,10 +155,6 @@ theorem catImage_nonempty {V : VertexLayer W} (p : Catalogue V) :
   rw [hc]
   exact mem_connectedComponentIn hx
 
-theorem catImage_subset_boundaryImage {V : VertexLayer W} (p : Catalogue V) :
-    catImage p ⊆ (V.vertex p.1).boundaryImage :=
-  image_mono p.2.subset
-
 theorem catalogue_eq_of_meet {V : VertexLayer W} {p p' : Catalogue V} (h1 : p.1 = p'.1)
     (h : (catImage p ∩ catImage p').Nonempty) : p = p' := by
   obtain ⟨k, m⟩ := p
@@ -174,7 +170,7 @@ theorem catalogue_exhausted {V : VertexLayer W} {m : ℕ} (e : Fin m ≃ Catalog
   apply Subset.antisymm
   · refine iUnion₂_subset fun f hf => ?_
     rw [← hf]
-    exact catImage_subset_boundaryImage (e f)
+    exact image_mono (e f).2.subset
   · rintro _ ⟨q, hq, rfl⟩
     refine mem_iUnion₂.2 ⟨e.symm ⟨k, Component.of hq⟩, by rw [Equiv.apply_symm_apply], ?_⟩
     rw [Equiv.apply_symm_apply]

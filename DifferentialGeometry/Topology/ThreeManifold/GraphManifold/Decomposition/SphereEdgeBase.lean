@@ -109,10 +109,6 @@ open scoped Classical in
 def edgeOffset (x : sphereW.Carrier) : ℝ :=
   if x ∈ edgeSide true then 3 else 0
 
-theorem chart_mem_edgeSide {b : Bool} {p : E2 × ℝ} (hp : p ∈ edgeBox) :
-    cycleHandleChart b p ∈ edgeSide b :=
-  mem_image_of_mem _ hp
-
 theorem not_mem_edgeSide_true {x : sphereW.Carrier} (hx : x ∈ edgeSide false) :
     x ∉ edgeSide true :=
   Set.disjoint_left.1 edgeSide_disjoint hx
@@ -131,12 +127,12 @@ theorem edgeOffset_eq_of_mem {b : Bool} {x : sphereW.Carrier} (hx : x ∈ edgeSi
 
 theorem edgeCoord_chart {b : Bool} {p : E2 × ℝ} (hp : p ∈ edgeBox) :
     edgeCoord (cycleHandleChart b p) = p := by
-  rw [edgeCoord_eq_of_mem (chart_mem_edgeSide hp)]
+  rw [edgeCoord_eq_of_mem (mem_image_of_mem _ hp)]
   exact (cycleHandleChart b).left_inv (edgeBox_subset_source b hp)
 
 theorem edgeOffset_chart {b : Bool} {p : E2 × ℝ} (hp : p ∈ edgeBox) :
     edgeOffset (cycleHandleChart b p) = edgeShift b :=
-  edgeOffset_eq_of_mem (chart_mem_edgeSide hp)
+  edgeOffset_eq_of_mem (mem_image_of_mem _ hp)
 
 theorem edgeCoord_eventuallyEq {b : Bool} {x : sphereW.Carrier} (hx : x ∈ edgeSide b) :
     edgeCoord =ᶠ[𝓝 x] (cycleHandleChart b).symm := by
@@ -232,7 +228,7 @@ theorem mem_edgeSource_iff {x : sphereW.Carrier} : x ∈ edgeSource ↔ ∃ b, x
 
 theorem chart_mem_edgeSource {b : Bool} {p : E2 × ℝ} (hp : p ∈ edgeBox) :
     cycleHandleChart b p ∈ edgeSource :=
-  mem_edgeSource_iff.2 ⟨b, chart_mem_edgeSide hp⟩
+  mem_edgeSource_iff.2 ⟨b, mem_image_of_mem _ hp⟩
 
 def edgeProjE (x : sphereW.Carrier) : E1 :=
   edgeLineEquiv ((edgeCoord x).2 + edgeOffset x)

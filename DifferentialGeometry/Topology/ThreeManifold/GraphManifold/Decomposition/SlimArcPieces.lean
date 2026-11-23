@@ -119,12 +119,6 @@ def torusArcModel (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier) (m : Torus × Ic
   .torusInterval (torusIntervalPieceDiffeo (e ∘ m) (e.contMDiff.comp hm)
     (torusArc_bijective_comp e hm hmi) (e.injective.comp hinj))
 
-theorem range_torusArcPiece (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier) (m : Torus × Icc (0 : ℝ) 1 → X)
-    (hm : ContMDiff (torusModel.prod (𝓡∂ 1)) (𝓡 3) ∞ m)
-    (hmi : ∀ z, Injective (mfderiv (torusModel.prod (𝓡∂ 1)) (𝓡 3) m z)) (hinj : Injective m) :
-    range (torusArcPiece e m hm hmi hinj).map = e '' range m :=
-  range_comp e m
-
 theorem image_end_torusArcModel (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier)
     (m : Torus × Icc (0 : ℝ) 1 → X) (hm : ContMDiff (torusModel.prod (𝓡∂ 1)) (𝓡 3) ∞ m)
     (hmi : ∀ z, Injective (mfderiv (torusModel.prod (𝓡∂ 1)) (𝓡 3) m z)) (hinj : Injective m)
@@ -180,7 +174,8 @@ theorem WholeSurfaceIntervalProduct.exists_slimPiece_torus74
       ∀ b : Bool, Pc.map '' slimModelEnd mo b = e '' (Pr.toFun ⁻¹' {γ.toFun (iccEnd b)}) := by
   refine ⟨torusArcPiece e Wp.map Wp.smooth Wp.fullRank Wp.injective,
     torusArcModel e Wp.map Wp.smooth Wp.fullRank Wp.injective, trivial, rfl, ?_, fun b => ?_⟩
-  · rw [range_torusArcPiece, Wp.range_eq]
+  · change range (e ∘ Wp.map) = e '' (Pr.toFun ⁻¹' (γ.toFun '' Icc 0 1))
+    rw [range_comp e Wp.map, Wp.range_eq]
   · rw [image_end_torusArcModel]
     congr 1
     cases b

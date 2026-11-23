@@ -227,10 +227,6 @@ theorem restrictProj_eq (O : TopologicalSpace.Opens R.Base) (x : R.restrictDomai
       R.proj ⟨x, hx⟩ = ((R.restrictProj O x : O) : R.Base) :=
   (R.toSmoothFiberBundle).restrictProj_eq O x
 
-theorem contMDiff_val (O : TopologicalSpace.Opens R.Base) :
-    ContMDiff (𝓡 2) (𝓡 2) ∞ (Subtype.val : O → R.Base) :=
-  contMDiff_subtype_val
-
 theorem mfderiv_val_bijective (O : TopologicalSpace.Opens R.Base) (c : O) :
     Bijective (mfderiv (𝓡 2) (𝓡 2) (Subtype.val : O → R.Base) c) := by
   rw [DifferentialGeometry.mfderiv_subtype_val O c]

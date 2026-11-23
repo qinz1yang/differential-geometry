@@ -24,7 +24,7 @@ def zeroDomains : ZeroDomains zeroW where
   ratio i := wholeFunction standardThreeSphere
   near i := ⊤
   near_interior i x hx := ((NoCuts.interiorDiffeomorph standardThreeSphere).symm x).property
-  ratio_smooth i := wholeFunction_smooth standardThreeSphere
+  ratio_smooth i := (contMDiff_const : ContMDiff (NoCuts.carrier standardThreeSphere).model 𝓘(ℝ, ℝ) ∞ (wholeFunction standardThreeSphere))
   ratio_regular i := wholeFunction_regular standardThreeSphere
   zero_subset_near i x hx := trivial
   boundary_eq i := by

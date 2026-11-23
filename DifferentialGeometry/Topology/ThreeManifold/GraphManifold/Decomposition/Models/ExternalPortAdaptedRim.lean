@@ -183,7 +183,7 @@ def extportCircLink : CircleRestrictionLink extportRowsW.circle (extportCirc GF)
     exact extportRowsW.circle.region_restrict GF.base GF.cbase_subset
   ι := Subtype.val
   ι_isOpenEmbedding := TopologicalSpace.Opens.isOpenEmbedding' GF.base
-  ι_smooth := extportRowsW.circle.contMDiff_val GF.base
+  ι_smooth := contMDiff_subtype_val
   ι_mfderiv := extportRowsW.circle.mfderiv_val_bijective GF.base
   domain_eq := extportRowsW.circle.restrictDomain_eq GF.base
   proj_eq := extportRowsW.circle.restrictProj_eq GF.base

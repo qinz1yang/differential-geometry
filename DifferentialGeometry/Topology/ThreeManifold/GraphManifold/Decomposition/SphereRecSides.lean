@@ -125,10 +125,6 @@ theorem openHalf_subset_image (c : Fin D.sphereSeamCount) (b : Bool) :
   · simp only [↓reduceIte, neg_mul, one_mul, neg_pos] at hpos
     exact D.sphereSide_neg c p.1 p.2 hpos.le hs.1
 
-theorem openHalf_subset_interior_image (c : Fin D.sphereSeamCount) (b : Bool) :
-    (D.sphereSeam c).openHalf (sideCopy b) ⊆ interior (D.vertex (D.sphereSide c b)).image :=
-  interior_maximal (D.openHalf_subset_image c b) ((D.sphereSeam c).isOpen_openHalf _)
-
 theorem sphereSide_ne_not (c : Fin D.sphereSeamCount) (b : Bool) :
     D.sphereSide c b ≠ D.sphereSide c (!b) := by
   cases b
@@ -146,7 +142,7 @@ theorem disjoint_image_openHalf_not (c : Fin D.sphereSeamCount) (b : Bool) :
     ((D.sphereSeam c).isOpen_openHalf _) hxo
   rw [← Vertex.image_eq_range_piece] at hyi
   exact Set.disjoint_left.mp (D.vertex_disjoint (D.sphereSide_ne_not c b)) hyi
-    (D.openHalf_subset_interior_image c (!b) hyo)
+    (interior_maximal (D.openHalf_subset_image c (!b)) ((D.sphereSeam c).isOpen_openHalf _) hyo)
 
 theorem sideVertex_side (c : Fin D.sphereSeamCount) (b : Bool)
     {q : (D.vertex (D.sphereSide c b)).piece.Piece} {p : ClosureSphere.{u} × ℝ}
@@ -176,7 +172,7 @@ theorem disjoint_sphereCollar_of_interior {M : Type*} [TopologicalSpace M]
   obtain ⟨j, w, hwi, hwo⟩ := (D.sphereSeam c).exists_openHalf_of_inter_target isOpen_interior
     ⟨y, hyi, hyT⟩
   obtain ⟨b, rfl⟩ := exists_sideCopy_eq j
-  exact Set.disjoint_left.mp (hdis b) hwi (D.openHalf_subset_interior_image c b hwo)
+  exact Set.disjoint_left.mp (hdis b) hwi (interior_maximal (D.openHalf_subset_image c b) ((D.sphereSeam c).isOpen_openHalf _) hwo)
 
 theorem vertex_image_disjoint_sphereCollar {c : Fin D.sphereSeamCount} {k : Fin D.vertexCount}
     (h1 : k ≠ D.sphereSide c true) (h2 : k ≠ D.sphereSide c false) :

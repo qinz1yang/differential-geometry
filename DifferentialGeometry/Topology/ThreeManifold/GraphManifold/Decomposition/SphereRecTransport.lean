@@ -40,11 +40,8 @@ theorem continuous_zeroSection : Continuous fun z : ClosureSphere.{u} => S.colla
   S.collar.contMDiffOn.continuousOn.comp_continuous (continuous_id.prodMk continuous_const)
     S.zero_mem_source
 
-theorem isCompact_zeroSphere : IsCompact S.zeroSphere :=
-  isCompact_range S.continuous_zeroSection
-
 theorem isClosed_zeroSphere : IsClosed S.zeroSphere :=
-  S.isCompact_zeroSphere.isClosed
+  (isCompact_range S.continuous_zeroSection).isClosed
 
 theorem zeroSphere_subset_target : S.zeroSphere ⊆ S.collar.target := by
   rintro _ ⟨z, rfl⟩

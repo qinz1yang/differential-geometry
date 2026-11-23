@@ -202,7 +202,7 @@ variable (Rw : Rows W E) (V : VertexLayer W) (vlink : VertexModelLink Rw V)
 
 theorem catImage_subset_rowBoundary (p : Catalogue V) :
     catImage p ⊆ Rw.rowBoundary (vlink.index p.1) := by
-  have h := catImage_subset_boundaryImage p
+  have h : catImage p ⊆ (V.vertex p.1).boundaryImage := image_mono p.2.subset
   have hb : (V.vertex p.1).boundaryImage = Rw.rowBoundary (vlink.index p.1) := by
     unfold Vertex.boundaryImage Rows.rowBoundary
     rw [vlink.vertex_piece]
