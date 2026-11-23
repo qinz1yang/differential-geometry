@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CapChart
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopRimProduct
-public import DifferentialGeometry.Topology.ThreeManifold.SolidTorus.CliffordModel
 
 @[expose] public section
 

@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.ExternalPortBand
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TorusMonodromy
-public import DifferentialGeometry.Topology.Manifold.MFDeriv.Invertibility
 
 @[expose] public section
 

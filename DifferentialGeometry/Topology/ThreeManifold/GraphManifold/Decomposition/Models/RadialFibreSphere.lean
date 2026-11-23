@@ -2,9 +2,6 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialEdgeCircle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialTorusInterior
-public import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
-public import DifferentialGeometry.Topology.Manifold.OpenTarget
-public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundarySource
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Module.Pi
 import all Mathlib.Algebra.Order.Group.Unbundled.Basic

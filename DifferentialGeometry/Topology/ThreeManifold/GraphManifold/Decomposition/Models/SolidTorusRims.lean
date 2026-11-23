@@ -1,6 +1,5 @@
 module
 
-public import DifferentialGeometry.Geometry.Metric.Rank.PlanarObstruction
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusLocalFaceCases
 
 @[expose] public section

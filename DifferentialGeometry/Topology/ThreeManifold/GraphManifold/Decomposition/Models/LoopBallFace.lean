@@ -1,7 +1,6 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopComplement
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopRimProduct
 public import DifferentialGeometry.Geometry.Boundary.EmbeddingFrontier
 
 @[expose] public section

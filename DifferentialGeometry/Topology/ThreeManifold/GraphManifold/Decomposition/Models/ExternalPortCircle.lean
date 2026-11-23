@@ -1,6 +1,5 @@
 module
 
-public import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenfunctionComplex
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenfunctionComplexNorm
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCircleChart
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.ExternalPortCusps
