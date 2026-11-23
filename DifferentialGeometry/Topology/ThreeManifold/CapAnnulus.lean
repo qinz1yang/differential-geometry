@@ -131,11 +131,6 @@ private theorem norm_capAnnulusPoint_le_quarter (z : S2) :
     ‖(capAnnulusPoint (z, ⟨1 / 4, by norm_num⟩)).val‖ ≤ 1 / 4 := by
   rw [capAnnulusPoint_norm]
 
-private theorem capAnnulusPoint_outer (z : S2) :
-    capAnnulusPoint (z, ⟨1, by norm_num⟩) = sphereToClosedCell z := by
-  apply Subtype.ext
-  exact one_smul ℝ z.val
-
 private theorem norm_ge_quarter_of_fixes_small
     (B : ClosedCell 3 ≃ₜ ClosedCell 3)
     (hsmall : ∀ x : ClosedCell 3, ‖x.val‖ ≤ 1 / 4 → B x = x)
@@ -233,8 +228,10 @@ theorem capAnnulusHomeomorph_inner (b : T.Boundary) (B : ClosedCell 3 ≃ₜ Clo
   apply C.capAnnulusMap_injective b
   rw [show C.capAnnulusHomeomorph b B hsmall (z, ⟨1, by norm_num⟩) =
     C.capAnnulusMapHomeomorph b B hsmall (z, ⟨1, by norm_num⟩) from rfl,
-    C.capAnnulusMapHomeomorph_equation, capAnnulusPoint_outer, hboundary]
+    C.capAnnulusMapHomeomorph_equation,
+    (show capAnnulusPoint (z, ⟨1, by norm_num⟩) = sphereToClosedCell z from by apply Subtype.ext; exact one_smul ℝ z.val),
+    hboundary]
   change C.cap b (sphereToClosedCell z) = C.cap b (capAnnulusPoint (z, ⟨1, by norm_num⟩))
-  rw [capAnnulusPoint_outer]
+  rw [show capAnnulusPoint (z, ⟨1, by norm_num⟩) = sphereToClosedCell z from by apply Subtype.ext; exact one_smul ℝ z.val]
 
 end DifferentialGeometry.Topology.SphericalCapping
