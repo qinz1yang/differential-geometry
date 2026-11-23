@@ -2612,7 +2612,6 @@ public import DifferentialGeometry.Analysis.Integration.MetricBall
 public import DifferentialGeometry.Analysis.Integration.MulLogMinimum
 public import DifferentialGeometry.Analysis.Integration.ParametricIntegral
 public import DifferentialGeometry.Analysis.Integration.Periodic
-public import DifferentialGeometry.Analysis.Integration.PlaneRotation
 public import DifferentialGeometry.Analysis.Integration.PlaneScaling
 public import DifferentialGeometry.Analysis.Integration.Polar
 public import DifferentialGeometry.Analysis.Integration.PolarAnnulus
