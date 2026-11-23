@@ -15,10 +15,6 @@ namespace DifferentialGeometry.Analysis.Matrix
 
 open Filter
 
-private theorem matrix_mulVec_continuous {n : ℕ} (v : Fin n → ℝ) :
-    Continuous (fun A : _root_.Matrix (Fin n) (Fin n) ℝ => A *ᵥ v) :=
-  continuous_id.matrix_mulVec continuous_const
-
 theorem ker_eq_of_eventually_const_ker_of_continuousWithinAt
     {n : ℕ} {b : ℝ} {A : ℝ → _root_.Matrix (Fin n) (Fin n) ℝ}
     {R : _root_.Matrix (Fin n) (Fin n) ℝ → _root_.Matrix (Fin n) (Fin n) ℝ}
@@ -35,7 +31,9 @@ theorem ker_eq_of_eventually_const_ker_of_continuousWithinAt
   have hle : K ≤ LinearMap.ker (A b).mulVecLin := by
     intro v hv
     have hlim : Tendsto (fun t => A t *ᵥ v) (𝓝[<] b) (𝓝 (A b *ᵥ v)) :=
-      ((matrix_mulVec_continuous v).tendsto (A b)).comp hA
+      ((continuous_id.matrix_mulVec continuous_const :
+        Continuous (fun A : _root_.Matrix (Fin n) (Fin n) ℝ => A *ᵥ v)).tendsto
+          (A b)).comp hA
     have hzero : ∀ᶠ t in 𝓝[<] b, A t *ᵥ v = 0 := by
       filter_upwards [hfixed] with t ht
       change v ∈ LinearMap.ker (A t).mulVecLin
@@ -51,7 +49,9 @@ theorem ker_eq_of_eventually_const_ker_of_continuousWithinAt
   have hleQ : K ≤ LinearMap.ker (R (A b)).mulVecLin := by
     intro v hv
     have hlim : Tendsto (fun t => R (A t) *ᵥ v) (𝓝[<] b) (𝓝 (R (A b) *ᵥ v)) :=
-      ((matrix_mulVec_continuous v).tendsto (R (A b))).comp hQ
+      ((continuous_id.matrix_mulVec continuous_const :
+        Continuous (fun A : _root_.Matrix (Fin n) (Fin n) ℝ => A *ᵥ v)).tendsto
+          (R (A b))).comp hQ
     have hzero : ∀ᶠ t in 𝓝[<] b, R (A t) *ᵥ v = 0 := by
       filter_upwards [hfixed, hnull] with t hker hreaction
       apply hreaction
