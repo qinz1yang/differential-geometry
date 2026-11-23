@@ -15621,6 +15621,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Cano
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalTimeControlPointSelection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapAmbientDerivatives
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapPersistence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapSlabBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindow.PreparedExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindow.UniformBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowAction
