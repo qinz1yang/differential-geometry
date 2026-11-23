@@ -3619,7 +3619,6 @@ public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurve
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening.SmoothData
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening.Sobolev
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening.SobolevBounds
-public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening.Uniqueness
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Lift
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.LocalUniqueness
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.MetricExistence
