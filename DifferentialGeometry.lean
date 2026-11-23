@@ -23910,7 +23910,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BallPairCutConfig
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallPairCutModel
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallPairModel
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallPairRelativeGluing
-public import DifferentialGeometry.Topology.PiecewiseLinear.BallPairSimplex
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallPairTwoSimplices
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallRegularClosed
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallReplacement
