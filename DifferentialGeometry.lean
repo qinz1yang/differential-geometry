@@ -13661,7 +13661,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarAnchor
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarBackwardDoubling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarBadRegime
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarBadSequence
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarBallBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarBlowupExclusionFromVanishingNeckRatio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarBlowupSequenceExclusionWithBirthConstants
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarBlowupSequenceExclusionWithUniformConstants
