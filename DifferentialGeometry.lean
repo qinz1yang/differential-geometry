@@ -4144,7 +4144,6 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.Complex
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.LocalLowerSemicontinuity
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.QuadraticConvergence
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.QuadraticLowerSemicontinuity
-public import DifferentialGeometry.Analysis.Sobolev.Euclidean.H1Energy
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.InteriorH2
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevAlgebra
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.FiniteSum
