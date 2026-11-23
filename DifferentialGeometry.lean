@@ -7391,7 +7391,6 @@ public import DifferentialGeometry.Geometry.Collapse.PartialBoundaryThresholdVal
 public import DifferentialGeometry.Geometry.Collapse.PointSoulSphereOuter
 public import DifferentialGeometry.Geometry.Collapse.RadialAnnularCutoffApplications
 public import DifferentialGeometry.Geometry.Collapse.RadialNormalizationRow
-public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.Applications
 public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.LowDimensionalLimit
 public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.MetricModelTail
 public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.ModifiedScaleSmooth
@@ -7533,8 +7532,6 @@ public import DifferentialGeometry.Geometry.Collapse.StrongEdgeDiskCoverApplicat
 public import DifferentialGeometry.Geometry.Collapse.StrongEdgeFullCollarCover
 public import DifferentialGeometry.Geometry.Collapse.StrongEdgeFullCollarCoverApplications
 public import DifferentialGeometry.Geometry.Collapse.StrongEdgeRiemannian
-public import DifferentialGeometry.Geometry.Collapse.StrongEdgeRiemannianApplications
-public import DifferentialGeometry.Geometry.Collapse.StrongEdgeTail
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CoreSublevelIsotopy
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.DiscCoreRow
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.DistanceBallIsotopy
