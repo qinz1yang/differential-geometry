@@ -7895,7 +7895,6 @@ public import DifferentialGeometry.Geometry.Comparison.Distance.Eikonal
 public import DifferentialGeometry.Geometry.Comparison.Distance.Exhaustion
 public import DifferentialGeometry.Geometry.Comparison.Distance.GradientEstimate
 public import DifferentialGeometry.Geometry.Comparison.Distance.Hessian
-public import DifferentialGeometry.Geometry.Comparison.Distance.LocalSmoothness
 public import DifferentialGeometry.Geometry.Comparison.Distance.RadialIntegral
 public import DifferentialGeometry.Geometry.Comparison.Distance.RadialPairing
 public import DifferentialGeometry.Geometry.Comparison.Distance.SegmentSmoothness
