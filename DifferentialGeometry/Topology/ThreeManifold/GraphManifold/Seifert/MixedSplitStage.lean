@@ -45,11 +45,6 @@ def ProductCert.toNative {A : ConnectedClosedOrientedManifold.{u} 3}
     (C : P.ProductCert (P.pieceEquiv z) k) : RelativeCapNativeProduct P.toCutSystem z k :=
   ⟨C.base, C.map, C.port, C.collar⟩
 
-theorem pieceEquiv_side_fst {A : ConnectedClosedOrientedManifold.{u} 3}
-    (P : MixedClosedSystem.{u} A.Carrier kind) (d : Fin P.toCutSystem.seamCount) (β : Bool) :
-    P.pieceEquiv (P.toCutSystem.side d β).1 = (P.side (P.seamEquiv d) β).1 :=
-  congrArg Sigma.fst (P.portEquiv.apply_symm_apply (P.side (P.seamEquiv d) β))
-
 end MixedClosedSystem
 
 namespace RelativeNormalization
@@ -219,7 +214,9 @@ def capStage (c : ConnectedComponents N.Carrier) : MixedStage (N.component c) wh
     (capCert D hC _ fun hf => hz (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hf⟩)))).piece
   left_prot d hd := by
     have hf := (Finset.mem_filter.mp hd).2
-    have e := MixedClosedSystem.pieceEquiv_side_fst (capComponentSystem D hC c) d true
+    have e := congrArg Sigma.fst
+      ((capComponentSystem D hC c).portEquiv.apply_symm_apply
+        ((capComponentSystem D hC c).side ((capComponentSystem D hC c).seamEquiv d) true))
     have hf' : capFrozen σ j b ((capComponentSystem D hC c).side
         ((capComponentSystem D hC c).seamEquiv d) true).1.1 := by
       rw [← e]
@@ -227,7 +224,9 @@ def capStage (c : ConnectedComponents N.Carrier) : MixedStage (N.component c) wh
     exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, capSide_frozen_prot D hC _ true hf'⟩
   right_prot d hd := by
     have hf := (Finset.mem_filter.mp hd).2
-    have e := MixedClosedSystem.pieceEquiv_side_fst (capComponentSystem D hC c) d false
+    have e := congrArg Sigma.fst
+      ((capComponentSystem D hC c).portEquiv.apply_symm_apply
+        ((capComponentSystem D hC c).side ((capComponentSystem D hC c).seamEquiv d) false))
     have hf' : capFrozen σ j b ((capComponentSystem D hC c).side
         ((capComponentSystem D hC c).seamEquiv d) false).1.1 := by
       rw [← e]
