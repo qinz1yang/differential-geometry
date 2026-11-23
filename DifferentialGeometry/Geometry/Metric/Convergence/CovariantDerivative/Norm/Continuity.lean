@@ -168,25 +168,12 @@ theorem metricCovDerivNorm_continuousAt
 
 omit [BoundarylessManifold I M] in
 omit [SigmaCompactSpace M] in
-theorem metricCovDerivNorm_continuous
-    (q : Nat) (h gRef : SmoothRiemannianMetric I M) :
-    Continuous (fun z : M => metricCovDerivNorm (I := I) q h gRef z) :=
-  continuous_iff_continuousAt.mpr
-    (fun z₀ => metricCovDerivNorm_continuousAt (I := I) q h gRef z₀)
-
-omit [BoundarylessManifold I M] in
-omit [SigmaCompactSpace M] in
-theorem metricCovDerivNorm_bddAbove_of_isCompact
-    (q : Nat) (h gRef : SmoothRiemannianMetric I M) {K : Set M} (hK : IsCompact K) :
-    BddAbove ((fun z : M => metricCovDerivNorm (I := I) q h gRef z) '' K) :=
-  (hK.image (metricCovDerivNorm_continuous (I := I) q h gRef)).bddAbove
-
-omit [BoundarylessManifold I M] in
-omit [SigmaCompactSpace M] in
 theorem metricCovDerivNorm_le_of_isCompact
     (q : Nat) (h gRef : SmoothRiemannianMetric I M) {K : Set M} (hK : IsCompact K) :
     ∃ C : Real, ∀ z : M, z ∈ K -> metricCovDerivNorm (I := I) q h gRef z <= C := by
-  obtain ⟨C, hC⟩ := metricCovDerivNorm_bddAbove_of_isCompact (I := I) q h gRef hK
+  obtain ⟨C, hC⟩ := (hK.image
+    (continuous_iff_continuousAt.mpr
+      (fun z₀ => metricCovDerivNorm_continuousAt (I := I) q h gRef z₀))).bddAbove
   refine ⟨C, fun z hz => ?_⟩
   exact hC ⟨z, hz, rfl⟩
 
