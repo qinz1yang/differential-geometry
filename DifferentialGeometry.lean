@@ -1193,7 +1193,6 @@ public import DifferentialGeometry.Analysis.Distribution.WeakEquation
 public import DifferentialGeometry.Analysis.Elliptic.Barrier.ChartAnnulusComparison
 public import DifferentialGeometry.Analysis.Elliptic.Barrier.CompactUpperSupportComparison
 public import DifferentialGeometry.Analysis.Elliptic.Barrier.CompleteLocalSupport
-public import DifferentialGeometry.Analysis.Elliptic.Barrier.ExpBarrier
 public import DifferentialGeometry.Analysis.Elliptic.Barrier.LocalStrictSubharmonic
 public import DifferentialGeometry.Analysis.Elliptic.Barrier.ManifoldTouchingSupports
 public import DifferentialGeometry.Analysis.Elliptic.Barrier.StrongMinimum
