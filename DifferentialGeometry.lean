@@ -2679,13 +2679,11 @@ public import DifferentialGeometry.Analysis.Integration.Measure.PullbackPartial
 public import DifferentialGeometry.Analysis.Integration.Measure.RadiusScaling
 public import DifferentialGeometry.Analysis.Integration.Measure.Radon.CaratheodoryIntegral
 public import DifferentialGeometry.Analysis.Integration.Measure.Radon.CompactDecomposition
-public import DifferentialGeometry.Analysis.Integration.Measure.Radon.Density
 public import DifferentialGeometry.Analysis.Integration.Measure.Radon.FieldGluing
 public import DifferentialGeometry.Analysis.Integration.Measure.Radon.LocalDualField
 public import DifferentialGeometry.Analysis.Integration.Measure.Radon.LocalMeasurability
 public import DifferentialGeometry.Analysis.Integration.Measure.Radon.OuterMeasure
 public import DifferentialGeometry.Analysis.Integration.Measure.Radon.PolarRepresentation
-public import DifferentialGeometry.Analysis.Integration.Measure.Radon.Topology
 public import DifferentialGeometry.Analysis.Integration.Measure.Radon.VectorFunctionalEnvelope
 public import DifferentialGeometry.Analysis.Integration.Measure.Radon.VectorFunctionalL1
 public import DifferentialGeometry.Analysis.Integration.Measure.RadonCompactness
