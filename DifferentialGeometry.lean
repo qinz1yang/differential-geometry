@@ -23896,6 +23896,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CircleAnnulusOrienta
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcCycle
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcPair
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcSplit
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcs
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleCappingComponentInvariants
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleCappingMarkedComponents
