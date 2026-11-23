@@ -43,14 +43,8 @@ def reparametrizeCaps : Capping T N where
     rw [(A b).surjective.range_comp, (A c).surjective.range_comp]
     exact K.cap_disjoint hbc
 
-theorem reparametrizeCaps_coreInclusion :
-    (K.reparametrizeCaps A a hboundary).coreInclusion = K.coreInclusion := rfl
 
-theorem reparametrizeCaps_cap (b : T.Boundary) (x : Topology.Manifold.ThreeBall) :
-    (K.reparametrizeCaps A a hboundary).cap b x = K.cap b (A b x) := rfl
 
-theorem reparametrizeCaps_attaching (b : T.Boundary) (y : Sphere 2) :
-    (K.reparametrizeCaps A a hboundary).attaching b y = K.attaching b (a b y) := rfl
 
 theorem range_cap_reparametrizeCaps (b : T.Boundary) :
     range ((K.reparametrizeCaps A a hboundary).cap b) = range (K.cap b) :=
@@ -72,12 +66,7 @@ def reparametrizeCaps : CutCapTopology M Q D N where
   presentation := E.presentation
   nontrivial := E.nontrivial
 
-theorem reparametrizeCaps_retainedCore :
-    (E.reparametrizeCaps A a hboundary).retainedCore = E.retainedCore := rfl
 
-theorem reparametrizeCaps_tubes : (E.reparametrizeCaps A a hboundary).tubes = E.tubes := rfl
 
-theorem reparametrizeCaps_presentation :
-    (E.reparametrizeCaps A a hboundary).presentation = E.presentation := rfl
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.CutCapTopology
