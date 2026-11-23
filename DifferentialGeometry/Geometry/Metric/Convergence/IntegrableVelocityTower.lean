@@ -143,10 +143,6 @@ noncomputable def velTowerCoeffs
     offset := velFrameC d ^ (2 + N) *
       (velCompC d N Bmax Cg KShi).2 }
 
-private theorem velKg_nonneg (N : Nat) (Cg : Nat → Real) :
-    0 ≤ velKg N Cg := by
-  exact Finset.sum_nonneg fun j _ => by positivity
-
 private theorem velShiC_nonneg
     {N : Nat} {Bmax KShi : Real} (hBmax1 : 1 ≤ Bmax) (hKShi0 : 0 ≤ KShi) :
     0 ≤ velShiC N Bmax KShi := by
@@ -162,7 +158,8 @@ private theorem velDBound_nonneg
     (d N : Nat) (Bmax : Real) (Cg : Nat → Real) (c : Nat) :
     0 ≤ velDBound d N Bmax Cg c := by
   exact mul_nonneg (velCL_nonneg d N Bmax Cg c)
-    (by linarith [velKg_nonneg N Cg])
+    (by linarith [show 0 ≤ velKg N Cg from
+      (Finset.sum_nonneg fun j _ => by positivity)])
 
 private theorem velCompC_fst_nonneg
     (d N : Nat) (Bmax : Real) (Cg : Nat → Real) (KShi : Real)
@@ -254,7 +251,7 @@ private theorem velPerDomain_bound
               (velCompC (Module.finrank Real E) N Bmax Cg KShi).2 := by
   classical
   have hBmax0 : (0 : Real) < Bmax := lt_of_lt_of_le one_pos hBmax1
-  have hKg0 : 0 ≤ velKg N Cg := velKg_nonneg N Cg
+  have hKg0 : 0 ≤ velKg N Cg := Finset.sum_nonneg fun j _ => by positivity
   have hKShiC0 : 0 ≤ velShiC N Bmax KShi :=
     velShiC_nonneg hBmax1 hKShi0
   have hCLb := fun c : ℕ => connection_difference_component_bound_in_frame (I := I) hwopen gRef
