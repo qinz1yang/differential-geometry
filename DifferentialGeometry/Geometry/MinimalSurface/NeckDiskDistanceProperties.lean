@@ -25,7 +25,7 @@ omit [FiniteDimensional ℝ E] in
 theorem diskEDist_le_sum {n : ℕ} {c : ℕ → ℂ} {z w : ℂ} (hz : c 0 = z) (hw : c n = w)
     (hc : ∀ i ≤ n, c i ∈ Metric.ball (0 : ℂ) 1) :
     diskEDist g q z w ≤ ∑ i ∈ Finset.range n, diskSegLength g q (c i) (c (i + 1)) :=
-  DifferentialGeometry.Geometry.chainEDist_le_sum hz hw hc
+  iInf_le_of_le n (iInf_le_of_le c (iInf_le_of_le ⟨hz, hw, hc⟩ le_rfl))
 
 omit [FiniteDimensional ℝ E] in
 theorem diskEDist_self {z : ℂ} (hz : z ∈ Metric.ball (0 : ℂ) 1) :

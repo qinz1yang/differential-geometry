@@ -24,25 +24,27 @@ theorem chainEDist_eq_iInf {S : Set α} {L : α → α → ℝ≥0∞} (z w : α
       ⨅ (n : ℕ) (c : ℕ → α) (_ : c 0 = z ∧ c n = w ∧ ∀ i ≤ n, c i ∈ S),
         ∑ i ∈ Finset.range n, L (c i) (c (i + 1)) := rfl
 
-theorem chainEDist_le_sum {S : Set α} {L : α → α → ℝ≥0∞} {n : ℕ} {c : ℕ → α}
-    {z w : α} (hz : c 0 = z) (hw : c n = w) (hc : ∀ i ≤ n, c i ∈ S) :
-    chainEDist S L z w ≤ ∑ i ∈ Finset.range n, L (c i) (c (i + 1)) :=
-  iInf_le_of_le n (iInf_le_of_le c (iInf_le_of_le ⟨hz, hw, hc⟩ le_rfl))
-
 theorem chainEDist_self {S : Set α} {L : α → α → ℝ≥0∞} {z : α} (hz : z ∈ S) :
     chainEDist S L z z = 0 := by
-  have := chainEDist_le_sum (S := S) (L := L) (n := 0) (c := fun _ => z) rfl rfl
-    (fun _ _ => hz)
-  simpa using this
+  have h := (iInf_le_of_le (0 : ℕ) (iInf_le_of_le (fun _ : ℕ => z)
+    (iInf_le_of_le ⟨rfl, rfl, fun _ _ => hz⟩ le_rfl)) :
+      chainEDist S L z z ≤ ∑ i ∈ Finset.range 0, L z z)
+  rw [chainEDist_eq_iInf]
+  exact le_antisymm h bot_le
 
 theorem chainEDist_le_segment {S : Set α} {L : α → α → ℝ≥0∞} {p p' : α}
     (hp : p ∈ S) (hp' : p' ∈ S) :
     chainEDist S L p p' ≤ L p p' := by
-  have := chainEDist_le_sum (S := S) (L := L) (n := 1)
-    (c := fun i => if i = 0 then p else p') (z := p) (w := p') (by simp) (by simp) (by
+  have h := (iInf_le_of_le (1 : ℕ) (iInf_le_of_le (fun i => if i = 0 then p else p')
+    (iInf_le_of_le ⟨by simp, by simp, by
       intro i hi
-      by_cases h : i = 0 <;> simp [h, hp, hp'])
-  simpa using this
+      by_cases h : i = 0 <;> simp [h, hp, hp']⟩ le_rfl)) :
+      chainEDist S L p p' ≤
+        ∑ i ∈ Finset.range 1, L ((fun i => if i = 0 then p else p') i)
+          ((fun i => if i = 0 then p else p') (i + 1)))
+  rw [chainEDist_eq_iInf]
+  have h01 : (0 + 1 : ℕ) ≠ 0 := by norm_num
+  simpa only [Finset.sum_range_one, ite_eq_right h01, ite_true] using h
 
 theorem exists_chain_lt {S : Set α} {L : α → α → ℝ≥0∞} {z w : α} {r : ℝ≥0∞}
     (h : chainEDist S L z w < r) :
@@ -69,16 +71,19 @@ theorem chainEDist_le_append {S : Set α} {L : α → α → ℝ≥0∞} {n₁ n
       rw [h1.2.1, h2.1]
     · have : ¬ n₁ + x ≤ n₁ := by omega
       simp [hcdef, this]
-  have hsum := chainEDist_le_sum (S := S) (L := L) (n := n₁ + n₂) (c := c) (z := z) (w := u)
-    (by rw [hc1 0 (Nat.zero_le _)]; exact h1.1)
-    (by rw [hc2 n₂]; exact h2.2.1)
-    (by
-      intro i hi
-      by_cases h : i ≤ n₁
-      · rw [hc1 i h]; exact h1.2.2 i h
-      · have : i = n₁ + (i - n₁) := by omega
-        rw [this, hc2]
-        exact h2.2.2 _ (by omega))
+  have hsum := (iInf_le_of_le (n₁ + n₂) (iInf_le_of_le c (iInf_le_of_le
+    ⟨by rw [hc1 0 (Nat.zero_le _)]; exact h1.1,
+     by rw [hc2 n₂]; exact h2.2.1,
+     by
+       intro i hi
+       by_cases h : i ≤ n₁
+       · rw [hc1 i h]; exact h1.2.2 i h
+       · have : i = n₁ + (i - n₁) := by omega
+         rw [this, hc2]
+         exact h2.2.2 _ (by omega)⟩ le_rfl)) :
+    chainEDist S L z u ≤
+      ∑ i ∈ Finset.range (n₁ + n₂), L (c i) (c (i + 1)))
+  rw [chainEDist_eq_iInf]
   refine hsum.trans ?_
   rw [Finset.sum_range_add]
   apply add_le_add
