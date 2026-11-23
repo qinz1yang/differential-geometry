@@ -25867,7 +25867,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellEnlargement
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellInterior
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellInteriorImage
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellIntersectionBoundary
-public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellLocallyFiniteCover
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellMapInterior
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellMarkerMove
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOn
