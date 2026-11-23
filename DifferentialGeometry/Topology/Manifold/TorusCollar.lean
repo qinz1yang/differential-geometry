@@ -182,28 +182,17 @@ section Interpolation
 
 def stepThirds (θ : ℝ) : ℝ := Real.smoothTransition (3 * θ - 1)
 
-theorem contDiff_stepThirds : ContDiff ℝ ∞ stepThirds :=
-  (Real.smoothTransition.contDiff (n := ⊤)).comp
-    ((contDiff_const.mul contDiff_id).sub contDiff_const)
-
-theorem stepThirds_of_le {θ : ℝ} (h : θ ≤ 1 / 3) : stepThirds θ = 0 :=
-  Real.smoothTransition.zero_of_nonpos (by linarith)
-
-theorem stepThirds_of_ge {θ : ℝ} (h : 2 / 3 ≤ θ) : stepThirds θ = 1 :=
-  Real.smoothTransition.one_of_one_le (by linarith)
-
-theorem stepThirds_nonneg (θ : ℝ) : 0 ≤ stepThirds θ := Real.smoothTransition.nonneg _
-
-theorem stepThirds_le_one (θ : ℝ) : stepThirds θ ≤ 1 := Real.smoothTransition.le_one _
-
 def lineInterp (G : ℝ → ℝ) (q : ℝ × ℝ) : ℝ :=
   (1 - stepThirds q.1) * q.2 + stepThirds q.1 * G q.2
 
 variable {G : ℝ → ℝ}
 
-theorem contDiff_lineInterp (hG : ContDiff ℝ ∞ G) : ContDiff ℝ ∞ (lineInterp G) :=
-  ((contDiff_const.sub (contDiff_stepThirds.comp contDiff_fst)).mul contDiff_snd).add
-    ((contDiff_stepThirds.comp contDiff_fst).mul (hG.comp contDiff_snd))
+theorem contDiff_lineInterp (hG : ContDiff ℝ ∞ G) : ContDiff ℝ ∞ (lineInterp G) := by
+  have hstep : ContDiff ℝ ∞ stepThirds :=
+    (Real.smoothTransition.contDiff (n := ⊤)).comp
+      ((contDiff_const.mul contDiff_id).sub contDiff_const)
+  exact ((contDiff_const.sub (hstep.comp contDiff_fst)).mul contDiff_snd).add
+    ((hstep.comp contDiff_fst).mul (hG.comp contDiff_snd))
 
 theorem lineInterp_add_one (hG1 : ∀ t, G (t + 1) = G t + 1) (θ x : ℝ) :
     lineInterp G (θ, x + 1) = lineInterp G (θ, x) + 1 := by
@@ -221,8 +210,8 @@ theorem hasDerivAt_lineInterp (hG : ContDiff ℝ ∞ G) (θ x : ℝ) :
 
 theorem deriv_lineInterp_pos (hG' : ∀ t, 0 < deriv G t) (θ x : ℝ) :
     0 < (1 - stepThirds θ) + stepThirds θ * deriv G x := by
-  have h0 := stepThirds_nonneg θ
-  have h1 := stepThirds_le_one θ
+  have h0 : 0 ≤ stepThirds θ := Real.smoothTransition.nonneg _
+  have h1 : stepThirds θ ≤ 1 := Real.smoothTransition.le_one _
   have h2 := hG' x
   rcases eq_or_lt_of_le h1 with h | h
   · rw [h]
@@ -551,12 +540,20 @@ theorem exists_torus_param_of_positive_cut {S : Type u} [TopologicalSpace S]
     have h1 : CI (θ + 1) (x : AddCircle (1 : ℝ)) = (G x : AddCircle (1 : ℝ)) := by
       change circleInterp hG1 (θ + 1) (x : AddCircle (1 : ℝ)) = _
       rw [circleInterp_coe]
-      simp only [lineInterp, stepThirds_of_ge (show 2 / 3 ≤ θ + 1 by linarith only [hθ.1]), sub_self,
+      simp only [lineInterp,
+        show stepThirds (θ + 1) = 1 from
+          Real.smoothTransition.one_of_one_le (by
+            change 1 ≤ 3 * (θ + 1) - 1
+            linarith only [hθ.1]), sub_self,
         zero_mul, one_mul, zero_add]
     have h0 : CI θ (x : AddCircle (1 : ℝ)) = (x : AddCircle (1 : ℝ)) := by
       change circleInterp hG1 θ (x : AddCircle (1 : ℝ)) = _
       rw [circleInterp_coe]
-      simp only [lineInterp, stepThirds_of_le hθ.2, sub_zero, one_mul, zero_mul, add_zero]
+      simp only [lineInterp,
+        show stepThirds θ = 0 from
+          Real.smoothTransition.zero_of_nonpos (by
+            change 3 * θ - 1 ≤ 0
+            linarith only [hθ.2]), sub_zero, one_mul, zero_mul, add_zero]
     change Ψ (CI (θ + 1) (x : AddCircle (1 : ℝ)), θ + 1) = Ψ (CI θ (x : AddCircle (1 : ℝ)), θ)
     rw [h1, h0, hper, hpos, hFG]
   let e₀ : AddCircle (1 : ℝ) × AddCircle (1 : ℝ) → S := fun q => E (angleLift 0 q.1, q.2)
