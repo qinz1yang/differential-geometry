@@ -31,7 +31,7 @@ theorem hbound_of_eventSlabs (K : RetainedCoreHistory.{u}) {C : ℝ≥0} {q : �
     (A : BackwardPointTrace K.toHistory (K.toHistory.activeStage a) (K.toHistory.activeStage t)
       (K.toHistory.activeStage_mono hat) y) :
     ∀ (v : Icc (0 : ℝ) K.toHistory.horizon) (hav : a ≤ v) (hvt : v ≤ t),
-      K.toHistory.time (K.toHistory.activeStage v) < (v : ℝ) → (v : ℝ) < K.toHistory.horizon →
+      K.toHistory.time (K.toHistory.activeStage v) < (v : ℝ) →
       q < metricScalarAt (K.toHistory.stageMetric (K.toHistory.activeStage v) v)
         (A.point (K.toHistory.activeStage v) (K.toHistory.activeStage_mono hav)
           (K.toHistory.activeStage_mono hvt)) →
@@ -41,7 +41,7 @@ theorem hbound_of_eventSlabs (K : RetainedCoreHistory.{u}) {C : ℝ≥0} {q : �
         C * metricScalarAt (K.toHistory.stageMetric (K.toHistory.activeStage v) v)
           (A.point (K.toHistory.activeStage v) (K.toHistory.activeStage_mono hav)
             (K.toHistory.activeStage_mono hvt)) ^ 2 := by
-  intro v hav hvt htv _ hq
+  intro v hav hvt htv hq
   have hlt : K.toHistory.activeStage v < Fin.last K.eventCount :=
     lt_of_le_of_lt (K.toHistory.activeStage_mono hvt) htl
   obtain ⟨e, he⟩ := Fin.exists_castSucc_eq.mpr (ne_of_lt hlt)
@@ -134,7 +134,7 @@ theorem scalar_gt_of_slabs_prefix (K : RetainedCoreHistory.{u}) {C : ℝ≥0} {Q
     rw [hact]
     exact Fin.castSucc_lt_last j
   have hlow := BackwardPointTrace.scalar_gt_of_time_local_derivative_control hvs A hQ
-    (K.hbound_of_eventSlabs hslab hvs htl A) (by rw [hsc]; exact hend)
+    (fun v hav hvt htv _ hq => K.hbound_of_eventSlabs hslab hvs htl A v hav hvt htv hq) (by rw [hsc]; exact hend)
     (by rw [hsc]; exact htime) v' le_rfl hvs
   let e : Fin K.eventCount := Fin.castLE (Nat.le_of_lt_succ j.castSucc.isLt) i
   have hvact : K.toHistory.activeStage v' = e.castSucc :=
