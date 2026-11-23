@@ -2469,7 +2469,6 @@ public import DifferentialGeometry.Analysis.Integration.Measure.BallMeasureLower
 public import DifferentialGeometry.Analysis.Integration.Measure.BallPacking
 public import DifferentialGeometry.Analysis.Integration.Measure.BorelManifold.Defs
 public import DifferentialGeometry.Analysis.Integration.Measure.BorelManifold.Derived
-public import DifferentialGeometry.Analysis.Integration.Measure.BorelManifold.StandardInstances
 public import DifferentialGeometry.Analysis.Integration.Measure.Boundary
 public import DifferentialGeometry.Analysis.Integration.Measure.BoundaryDensity
 public import DifferentialGeometry.Analysis.Integration.Measure.BoundedDensity
@@ -2662,11 +2661,9 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scali
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.TimeIntegral
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.VolumeComparison
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.VolumePushforward
-public import DifferentialGeometry.Analysis.Integration.Measure.RieszRepresentation
 public import DifferentialGeometry.Analysis.Integration.Measure.SandwichConvergence
 public import DifferentialGeometry.Analysis.Integration.Measure.SetIntegral
 public import DifferentialGeometry.Analysis.Integration.Measure.SetIntegralBounds
-public import DifferentialGeometry.Analysis.Integration.Measure.SetIntegralZero
 public import DifferentialGeometry.Analysis.Integration.Measure.SliceVolume
 public import DifferentialGeometry.Analysis.Integration.Measure.SmoothDenseLp
 public import DifferentialGeometry.Analysis.Integration.Measure.SmoothDensity
@@ -2679,7 +2676,6 @@ public import DifferentialGeometry.Analysis.Integration.Measure.TimeRescaling
 public import DifferentialGeometry.Analysis.Integration.Measure.UniformIntegrability
 public import DifferentialGeometry.Analysis.Integration.Measure.UniformLimit
 public import DifferentialGeometry.Analysis.Integration.Measure.UniformPairing
-public import DifferentialGeometry.Analysis.Integration.Measure.VectorRieszRepresentation
 public import DifferentialGeometry.Analysis.Integration.Measure.VolumeBudget
 public import DifferentialGeometry.Analysis.Integration.Measure.VolumeComparison
 public import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensity
