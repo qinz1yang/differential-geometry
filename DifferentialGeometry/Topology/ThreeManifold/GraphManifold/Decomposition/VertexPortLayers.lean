@@ -75,11 +75,6 @@ theorem exists_portLayer (Rw : Rows W E) (V : VertexLayer W)
     ∃ O : PortLayer W E V, PortModelLink Rw vlink O :=
   ⟨portLayer Rw V vlink, portModelLink Rw V vlink⟩
 
-theorem PortModelLink.externalOwner_eq {Rw : Rows W E} {V : VertexLayer W}
-    {vlink : VertexModelLink Rw V} {O : PortLayer W E V} (olink : PortModelLink Rw vlink O)
-    (i : Fin n) : O.externalOwner i = vlink.index.symm (.inr (.inl i)) := by
-  rw [← olink.owner_index i, Equiv.symm_apply_apply]
-
 theorem PortModelLink.owner_vertex {Rw : Rows W E} {V : VertexLayer W}
     {vlink : VertexModelLink Rw V} {O : PortLayer W E V} (olink : PortModelLink Rw vlink O)
     (i : Fin n) :
