@@ -6581,7 +6581,6 @@ public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.BufferedR
 public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.RadialFunctionAtScaleApplications
 public import DifferentialGeometry.Geometry.Collapse.EdgeAdaptedStability
 public import DifferentialGeometry.Geometry.Collapse.EdgeChart
-public import DifferentialGeometry.Geometry.Collapse.EdgeCollarRowsApplications
 public import DifferentialGeometry.Geometry.Collapse.EdgeCutBaseDomain
 public import DifferentialGeometry.Geometry.Collapse.EdgeCutFacts
 public import DifferentialGeometry.Geometry.Collapse.EdgeCutSublevel
