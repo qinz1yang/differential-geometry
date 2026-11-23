@@ -417,10 +417,6 @@ theorem chartDeTurckVFComp_partialDeriv2_abs_le
     |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
       (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartDeTurckVFComp (I := I) g g_bg α k)) y| ≤
       (Module.finrank ℝ E : ℝ) ^ 2 * (T * P + 2 * D * R + M_b * S) := by
-  change |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
-        (chartRaisedConnectionDifference (I := I) g g_bg α k)) y| ≤
-    (Module.finrank ℝ E : ℝ) ^ 2 * (T * P + 2 * D * R + M_b * S)
   exact chartRaisedConnectionDifference_partialDeriv2_abs_le (I := I) (M := M) g g_bg α hy d m k
     hMb_nn hD_nn hT_nn hMb hD hT hP hR hS
 

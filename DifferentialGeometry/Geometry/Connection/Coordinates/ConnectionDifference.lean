@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.Ch
 public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Algebra
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.PartialDerivWithin
 public import DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference
+public import DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.Components
 
 @[expose] public section
 
@@ -24,13 +25,6 @@ variable
       [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-noncomputable def chartRaisedConnectionDifference (g g' : SmoothRiemannianMetric I M) (α : M)
-    (k : Fin (Module.finrank ℝ E)) : E → ℝ :=
-  fun y => ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-    chartInvGramOnE (I := I) g α a b y *
-      (chartChristoffel (I := I) g α a b k y -
-        chartChristoffel (I := I) g' α a b k y)
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma chartInvGramOnE_differentiableAt_int'
@@ -126,7 +120,7 @@ theorem partialDeriv_chartRaisedConnectionDifference_eq
     (g g_bg : SmoothRiemannianMetric I M) (α : M)
     (m k : Fin (Module.finrank ℝ E)) {y : E}
     (hy : y ∈ interior (extChartAt I α).target) :
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartRaisedConnectionDifference (I := I) g g_bg α k) y =
+    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (DifferentialGeometry.RicciFlow.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I) g g_bg α k) y =
       ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
         (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g α a b) y *
             (chartChristoffel (I := I) g α a b k y -
@@ -135,13 +129,13 @@ theorem partialDeriv_chartRaisedConnectionDifference_eq
             (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g α a b k) y -
               DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g_bg α a b k) y)) := by
   classical
-  have heq : chartRaisedConnectionDifference (I := I) g g_bg α k =
+  have heq : DifferentialGeometry.RicciFlow.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I) g g_bg α k =
       fun z : E => ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
         chartInvGramOnE (I := I) g α a b z *
           (chartChristoffel (I := I) g α a b k z -
             chartChristoffel (I := I) g_bg α a b k z) := by
     rfl
-  rw [show DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartRaisedConnectionDifference (I := I) g g_bg α k) y =
+  rw [show DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (DifferentialGeometry.RicciFlow.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I) g g_bg α k) y =
         DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
           (fun z : E => ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
             chartInvGramOnE (I := I) g α a b z *
@@ -193,7 +187,7 @@ theorem partialDeriv2_chartRaisedConnectionDifference_eq
     (d m k : Fin (Module.finrank ℝ E)) {y : E}
     (hy : y ∈ interior (extChartAt I α).target) :
     DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartRaisedConnectionDifference (I := I) g g_bg α k)) y =
+        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (DifferentialGeometry.RicciFlow.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I) g g_bg α k)) y =
       ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
         (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
               (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g α a b)) y *
@@ -214,7 +208,7 @@ theorem partialDeriv2_chartRaisedConnectionDifference_eq
   let s : Set E := interior (extChartAt I α).target
   have hs_open : IsOpen s := isOpen_interior
   have hEqOn : Set.EqOn
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartRaisedConnectionDifference (I := I) g g_bg α k))
+      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (DifferentialGeometry.RicciFlow.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I) g g_bg α k))
       (fun z => ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
         (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g α a b) z *
             (chartChristoffel (I := I) g α a b k z -
@@ -302,7 +296,7 @@ theorem chartRaisedConnectionDifference_partialDeriv2_abs_le
       DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e
         (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) r (chartChristoffel (I := I) g_bg α a b k)) y| ≤ S) :
     |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartRaisedConnectionDifference (I := I) g g_bg α k)) y| ≤
+      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (DifferentialGeometry.RicciFlow.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I) g g_bg α k)) y| ≤
       (Module.finrank ℝ E : ℝ) ^ 2 * (T * P + 2 * D * R + M_b * S) := by
   classical
   rw [partialDeriv2_chartRaisedConnectionDifference_eq (I := I) g g_bg α d m k hy]
@@ -393,9 +387,9 @@ theorem chartRaisedConnectionDifference_partialDeriv2_sub_abs_le
         (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) r (chartChristoffel (I := I) g₂ α a b q)) y| ≤
         G₂ * DifferentialGeometry.Tensor.Coordinates.chartMetricJet3DiffSum (I := I) (M := M) g₁ g₂ α y) :
     |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartRaisedConnectionDifference (I := I) g₁ g_bg α k)) y -
+        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (DifferentialGeometry.RicciFlow.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I) g₁ g_bg α k)) y -
       DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartRaisedConnectionDifference (I := I) g₂ g_bg α k)) y| ≤
+        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (DifferentialGeometry.RicciFlow.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I) g₂ g_bg α k)) y| ≤
       (Module.finrank ℝ E : ℝ) ^ 2 *
         ((C₂ * P + T * G₀) + 2 * (C₁ * R + D * G₁) + (C₀ * S + M_b * G₂)) *
         DifferentialGeometry.Tensor.Coordinates.chartMetricJet3DiffSum (I := I) (M := M) g₁ g₂ α y := by

@@ -138,12 +138,6 @@ theorem chartDeTurckVFComp_partialDeriv2_sub_abs_le
       (Module.finrank ℝ E : ℝ) ^ 2 *
         ((C₂ * P + T * G₀) + 2 * (C₁ * R + D * G₁) + (C₀ * S + M_b * G₂)) *
         DifferentialGeometry.Tensor.Coordinates.chartMetricJet3DiffSum (I := I) (M := M) g₁ g₂ α y := by
-  change |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
-          (chartRaisedConnectionDifference (I := I) g₁ g_bg α k)) y -
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
-          (chartRaisedConnectionDifference (I := I) g₂ g_bg α k)) y| ≤ _
   exact chartRaisedConnectionDifference_partialDeriv2_sub_abs_le (I := I) (M := M) g₁ g₂ g_bg α hy d m k
     hMb_nn hD_nn hT_nn hC₀_nn hC₁_nn hC₂_nn hMb₂ hD₂ hT₂ hP₁ hR₁ hS₁ hInv hInvD hInvD2
     hΓ hΓD hΓD2
