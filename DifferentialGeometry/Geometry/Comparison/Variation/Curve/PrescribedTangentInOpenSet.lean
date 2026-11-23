@@ -13,7 +13,6 @@ public import Mathlib.Analysis.Normed.Module.Alternating.Curry
 public import Mathlib.Analysis.ODE.ExistUnique
 public import Mathlib.Geometry.Manifold.DerivationBundle
 public import Mathlib.Geometry.Manifold.IntegralCurve.Transform
-public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 public import Mathlib.Geometry.Manifold.Metrizable
 public import Mathlib.Geometry.Manifold.SmoothApprox
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
@@ -32,7 +31,7 @@ public import DifferentialGeometry.Topology.Manifold.CurveExtension
 
 noncomputable section
 
-open Set Function Filter Manifold Bundle
+open Set Bundle
 open scoped Topology Manifold ContDiff
 
 namespace DifferentialGeometry

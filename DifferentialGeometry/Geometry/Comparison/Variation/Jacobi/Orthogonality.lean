@@ -1,12 +1,10 @@
 module
 
-public import Mathlib.Analysis.Calculus.Deriv.MeanValue
-public import Mathlib.Order.Directed
 public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Basic
 
 @[expose] public section
 
-open Set Manifold Bundle
+open Set Bundle
 open scoped Manifold ContDiff
 open DifferentialGeometry.Geometry.Curvature (riemannOp riemannOp_metric_skew)
 open DifferentialGeometry.Geometry.Connection (leviCivitaConnection)

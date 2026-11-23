@@ -8,7 +8,6 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Manifold
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry

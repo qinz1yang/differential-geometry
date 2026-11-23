@@ -1,8 +1,5 @@
 module
 
-public import Mathlib.Geometry.Manifold.PartitionOfUnity
-public import Mathlib.Geometry.Manifold.Riemannian.Basic
-public import Mathlib.Algebra.Order.Field.Pi
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Smoothness
 public import DifferentialGeometry.Analysis.InnerProductSpace.GramSchmidt
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.Interval
@@ -10,12 +7,10 @@ public import DifferentialGeometry.Geometry.Geodesic.ParallelField
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
-open Set Function Filter Bundle Manifold
+open Set Function Filter Bundle
 open scoped Topology Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Riemannian
@@ -25,7 +20,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Riemannian.AlongCurve
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Riemannian.Geodesic

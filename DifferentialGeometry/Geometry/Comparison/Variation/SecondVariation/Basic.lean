@@ -1,13 +1,5 @@
 module
 
-public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
-public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
-public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-public import Mathlib.Topology.VectorBundle.Riemannian
-public import Mathlib.Topology.Compactness.Compact
 public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.CurvatureCommutation
 public import DifferentialGeometry.Analysis.Calculus.ParametricIntegral.Sqrt
 
@@ -18,7 +10,7 @@ open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Set Function Filter Manifold Bundle MeasureTheory intervalIntegral
+open Set Bundle MeasureTheory intervalIntegral
 open scoped Topology Manifold ContDiff
 
 namespace DifferentialGeometry
@@ -59,7 +51,6 @@ noncomputable local instance secondVariationTrilinearNormedSpace :
     NormedSpace ℝ (E →L[ℝ] E →L[ℝ] E →L[ℝ] E) :=
   ContinuousLinearMap.toNormedSpace
 
-open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Riemannian.AlongCurve
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open Geometry.Riemannian.CovariantDerivativeAlong

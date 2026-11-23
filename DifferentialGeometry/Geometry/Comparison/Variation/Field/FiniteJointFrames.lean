@@ -8,8 +8,8 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Filter Set
-open scoped Manifold Topology ContDiff BigOperators
+open Filter Set
+open scoped Manifold Topology ContDiff
 
 namespace DifferentialGeometry.Geometry.Riemannian.Variation
 
