@@ -26,7 +26,8 @@ theorem isotopyExtend_of_not_mem_image (hι : Injective ι) {C : Set D}
     isotopyExtend ι Φ s t x = x := by
   by_cases hr : x ∈ range ι
   · obtain ⟨w, rfl⟩ := hr
-    rw [isotopyExtend_apply hι, hsupp s t w (fun hw => hx ⟨w, hw, rfl⟩)]
+    rw [show isotopyExtend ι Φ s t = Function.extend ι (fun w => ι (Φ s t w)) id from rfl,
+      hι.extend_apply _ _, hsupp s t w (fun hw => hx ⟨w, hw, rfl⟩)]
   · exact isotopyExtend_of_not_range s t hr
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
@@ -59,7 +60,10 @@ theorem contMDiff_isotopyExtend [Nonempty D]
       exact h1.prodMk h2
     refine hg.congr ?_
     rintro q ⟨-, w, hw⟩
-    rw [← hw, hψ w, isotopyExtend_apply hι.injective]
+    rw [← hw, hψ w,
+      show isotopyExtend ι Φ q.1.1 q.1.2 =
+        Function.extend ι (fun w => ι (Φ q.1.1 q.1.2 w)) id from rfl,
+      hι.injective.extend_apply _ _]
     rfl
   · have hcl : IsClosed (ι '' C) := (hC.image hιld.contMDiff.continuous).isClosed
     refine ⟨univ ×ˢ (ι '' C)ᶜ, isOpen_univ.prod hcl.isOpen_compl,
@@ -73,7 +77,8 @@ theorem isotopyExtend_self (hι : Injective ι) (hself : ∀ s y, Φ s s y = y) 
     (x : X) : isotopyExtend ι Φ s s x = x := by
   by_cases hr : x ∈ range ι
   · obtain ⟨w, rfl⟩ := hr
-    rw [isotopyExtend_apply hι, hself]
+    rw [show isotopyExtend ι Φ s s = Function.extend ι (fun w => ι (Φ s s w)) id from rfl,
+      hι.extend_apply _ _, hself]
   · exact isotopyExtend_of_not_range s s hr
 
 omit [TopologicalSpace X] [T2Space X] [TopologicalSpace D] in
@@ -82,7 +87,12 @@ theorem isotopyExtend_comp (hι : Injective ι)
     isotopyExtend ι Φ t u (isotopyExtend ι Φ s t x) = isotopyExtend ι Φ s u x := by
   by_cases hr : x ∈ range ι
   · obtain ⟨w, rfl⟩ := hr
-    rw [isotopyExtend_apply hι, isotopyExtend_apply hι, isotopyExtend_apply hι, hcoc]
+    rw [show isotopyExtend ι Φ s t = Function.extend ι (fun w => ι (Φ s t w)) id from rfl,
+      hι.extend_apply _ _,
+      show isotopyExtend ι Φ t u = Function.extend ι (fun w => ι (Φ t u w)) id from rfl,
+      hι.extend_apply _ _,
+      show isotopyExtend ι Φ s u = Function.extend ι (fun w => ι (Φ s u w)) id from rfl,
+      hι.extend_apply _ _, hcoc]
   · rw [isotopyExtend_of_not_range s t hr, isotopyExtend_of_not_range t u hr,
       isotopyExtend_of_not_range s u hr]
 

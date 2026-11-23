@@ -25,8 +25,9 @@ def isotopyExtend (ι : D → X) (Φ : ℝ → ℝ → D → D) (s t : ℝ) : X 
 variable {ι : D → X} {Φ : ℝ → ℝ → D → D}
 
 theorem isotopyExtend_apply (hι : Injective ι) (s t : ℝ) (w : D) :
-    isotopyExtend ι Φ s t (ι w) = ι (Φ s t w) :=
-  DifferentialGeometry.Topology.Manifold.isotopyExtend_apply hι s t w
+    isotopyExtend ι Φ s t (ι w) = ι (Φ s t w) := by
+  change Function.extend ι (fun w => ι (Φ s t w)) id (ι w) = ι (Φ s t w)
+  exact hι.extend_apply _ _ w
 
 theorem isotopyExtend_of_not_range (s t : ℝ) {x : X} (hx : x ∉ range ι) :
     isotopyExtend ι Φ s t x = x :=
