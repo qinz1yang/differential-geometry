@@ -3477,6 +3477,7 @@ public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationLoca
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationProduct
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationTimeTest
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEvolution
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEvolution.Defs
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakExistence
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakFormIntegration
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakGradientSource

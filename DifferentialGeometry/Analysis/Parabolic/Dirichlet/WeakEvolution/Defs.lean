@@ -1,0 +1,72 @@
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.FormMeasurability
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
+
+@[expose] public section
+
+noncomputable section
+
+open Bundle Filter Manifold MeasureTheory Set
+open scoped ContDiff ENNReal InnerProductSpace Manifold NNReal
+  RealInnerProductSpace Topology
+
+namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
+
+open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
+open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Integral.Measure
+
+variable {n : ℕ} [NeZero n]
+variable {M : Type*} [TopologicalSpace M]
+  [ChartedSpace (EuclideanHalfSpace n) M]
+  [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
+  [T2Space M] [CompactSpace M]
+
+abbrev WeakEvolution.I_half (n : ℕ) [NeZero n] :
+    ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
+  modelWithCornersEuclideanHalfSpace n
+
+def IsWeakEvolutionSolution
+    {q : SmoothRiemannianMetric (WeakEvolution.I_half n) M}
+    {D : RealTimeInterval}
+    {G : MetricConnectionFamilyOn (I := WeakEvolution.I_half n) (M := M) D}
+    (hG : MetricFamilySmoothOn (I := WeakEvolution.I_half n) (M := M) D G.metric)
+    {T : ℝ} (hT : 0 ≤ T) (hreg : Icc (0 : ℝ) T ⊆ D.regular)
+    (X : ℝ → Cₛ^∞⟮WeakEvolution.I_half n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (WeakEvolution.I_half n) : M → Type _)⟯)
+    (a : ℝ → ℝ) (Bx Bv : ℝ)
+    (hX : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
+      (G.metric t).inner x (X t x) (X t x) ≤ Bx)
+    (htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
+      |traceTimeDerivMetric (I := WeakEvolution.I_half n) G.metric t x| ≤ Bv)
+    (f₀ : Lp ℝ 2
+      (riemannianVolumeMeasure (I := WeakEvolution.I_half n) (M := M) q))
+    (u : timeL2 (H1ComplDirichlet q) T) : Prop :=
+  ∃ Cg : ℝ, ∃ Cv : ℝ≥0∞,
+    ∃ hCg : 1 ≤ Cg,
+    ∃ hequiv : ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M,
+      ∀ v : TangentSpace (WeakEvolution.I_half n) x,
+        Cg⁻¹ * q.inner x v v ≤ (G.metric t).inner x v v ∧
+          (G.metric t).inner x v v ≤ Cg * q.inner x v v,
+    ∃ hCv0 : Cv ≠ 0, ∃ hCvtop : Cv ≠ ⊤,
+    ∃ hvol : ∀ t ∈ Icc (0 : ℝ) T,
+      riemannianVolumeMeasure (I := WeakEvolution.I_half n) (M := M) (G.metric t) ≤
+        Cv • riemannianVolumeMeasure (I := WeakEvolution.I_half n) (M := M) q,
+    ∀ v : H1ComplDirichlet q,
+      ∃ w : timeH1 ℝ T,
+        w.initial = dirichletMassLp (G.metric 0) Cv hCvtop
+          (hvol 0 ⟨le_rfl, hT⟩) f₀ (H1ComplDirichletToLp q v) ∧
+        (fun t ↦ dirichletMassComplOnIcc G.metric hCg hequiv
+            Cv hCv0 hCvtop hvol t (u t) v) =ᵐ[timeMeasure T] w.toFun ∧
+        w.deriv =ᵐ[timeMeasure T]
+          fun t ↦ dirichletMassVariationComplOnIco hG hreg Bv htrace
+              hCg hequiv Cv hCv0 hCvtop hvol t (u t) v +
+            dirichletWeakFormComplOnIco G.metric X a Bx hX
+              hCg hequiv Cv hCv0 hCvtop hvol t (u t) v
+
+end DifferentialGeometry.Analysis.Parabolic.Dirichlet
+
+end
