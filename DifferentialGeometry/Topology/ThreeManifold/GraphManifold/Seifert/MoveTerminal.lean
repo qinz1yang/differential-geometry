@@ -261,11 +261,11 @@ theorem contractTransfer_preservesOrientation {i : Fin T.components.count} (hi :
         (T.contract S hext hk hconn).components (T.contractIndex S hext hk hconn hi)).orientation :=
   DifferentialGeometry.Topology.Manifold.preservesOrientation_of_comp _ (T.cutMap ∘ Subtype.val)
     (T.contractFold S hext hk ∘ Subtype.val)
-    (fun _ => ((T.contMDiff_contractFold S hext hk).comp contMDiff_subtype_val).mdifferentiableAt
+    (fun _ => (((ContMDiff.sumElim (I := T.cutCarrier.model) (T.contMDiff_sub_cutMap Sᶜ) (T.contMDiff_region_val S hext hk))).comp contMDiff_subtype_val).mdifferentiableAt
       (by simp))
     (fun _ => rfl) _ _ W.orientation
     (T.isOrientedFold_cutMap.restrict T.quotient_smooth _)
-    ((T.isOrientedFold_contractFold S hext hk).restrict (T.contMDiff_contractFold S hext hk) _)
+    ((T.isOrientedFold_contractFold S hext hk).restrict ((ContMDiff.sumElim (I := T.cutCarrier.model) (T.contMDiff_sub_cutMap Sᶜ) (T.contMDiff_region_val S hext hk))) _)
 
 section StarRegion
 
@@ -609,10 +609,10 @@ theorem restrictContractDiffeomorph_preservesOrientation :
         (T.contract S hext hk hconn).components (T.contractLast S hext hk hconn)).orientation :=
   DifferentialGeometry.Topology.Manifold.preservesOrientation_of_comp _ (fun r : (T.restrictCarrier S hext).Carrier => r.val)
     (T.contractFold S hext hk ∘ Subtype.val)
-    (fun _ => ((T.contMDiff_contractFold S hext hk).comp contMDiff_subtype_val).mdifferentiableAt
+    (fun _ => (((ContMDiff.sumElim (I := T.cutCarrier.model) (T.contMDiff_sub_cutMap Sᶜ) (T.contMDiff_region_val S hext hk))).comp contMDiff_subtype_val).mdifferentiableAt
       (by simp))
     (fun _ => rfl) _ _ W.orientation (T.isOrientedFold_restrictCarrier_val S hext)
-    ((T.isOrientedFold_contractFold S hext hk).restrict (T.contMDiff_contractFold S hext hk) _)
+    ((T.isOrientedFold_contractFold S hext hk).restrict ((ContMDiff.sumElim (I := T.cutCarrier.model) (T.contMDiff_sub_cutMap Sᶜ) (T.contMDiff_region_val S hext hk))) _)
 
 end LastPiece
 

@@ -302,11 +302,6 @@ theorem contMDiff_sub_cutMap (S' : Finset (Fin T.components.count)) :
       (fun a : (T.subCarrier S').Carrier => T.cutMap a.val) :=
   T.quotient_smooth.comp (contMDiff_subtype_val (I := T.cutCarrier.model) (U := T.subPiece S'))
 
-theorem contMDiff_contractFold (hext : ∀ i, T.externalPiece i ∉ S)
-    (hk : T.cutCarrier.kind = .withBoundary) :
-    ContMDiff T.cutCarrier.model W.model ∞ (T.contractFold S hext hk) :=
-  ContMDiff.sumElim (T.contMDiff_sub_cutMap Sᶜ) (T.contMDiff_region_val S hext hk)
-
 theorem mfderiv_sub_cutMap_bijective (S' : Finset (Fin T.components.count))
     (a : (T.subCarrier S').Carrier) :
     Function.Bijective (mfderiv (T.subCarrier S').model W.model
@@ -341,7 +336,7 @@ theorem mfderiv_contractFold_bijective (hext : ∀ i, T.externalPiece i ∉ S)
     (hk : T.cutCarrier.kind = .withBoundary) (x : T.ContractCut S hext hk) :
     Function.Bijective (mfderiv T.cutCarrier.model W.model (T.contractFold S hext hk) x) := by
   have hf : MDifferentiableAt T.cutCarrier.model W.model (T.contractFold S hext hk) x :=
-    (T.contMDiff_contractFold S hext hk).mdifferentiableAt (by simp)
+    ((ContMDiff.sumElim (I := T.cutCarrier.model) (T.contMDiff_sub_cutMap Sᶜ) (T.contMDiff_region_val S hext hk))).mdifferentiableAt (by simp)
   rcases x with a | r
   · have hi : MDifferentiableAt T.cutCarrier.model T.cutCarrier.model
         (Sum.inl : (T.subCarrier Sᶜ).Carrier → T.ContractCut S hext hk) a :=
@@ -370,7 +365,7 @@ def contractCutOrientation (hext : ∀ i, T.externalPiece i ∉ S)
     (hk : T.cutCarrier.kind = .withBoundary) :
     ManifoldOrientation T.cutCarrier.model (T.ContractCut S hext hk) 3 :=
   Manifold.manifoldOrientationPullback T.cutCarrier.model W.model finrank_euclideanSpace_fin
-    (T.contractFold S hext hk) (T.contMDiff_contractFold S hext hk)
+    (T.contractFold S hext hk) ((ContMDiff.sumElim (I := T.cutCarrier.model) (T.contMDiff_sub_cutMap Sᶜ) (T.contMDiff_region_val S hext hk)))
     (T.mfderiv_contractFold_bijective S hext hk) W.orientation
 
 abbrev contractCut (hext : ∀ i, T.externalPiece i ∉ S) (hk : T.cutCarrier.kind = .withBoundary) :
@@ -386,7 +381,7 @@ theorem contractCut_orientation_map (hext : ∀ i, T.externalPiece i ∉ S)
       ((T.contractCut S hext hk).orientation.orientation x) =
         W.orientation.orientation (T.contractFold S hext hk x) :=
   Manifold.orientation_map_manifoldOrientationPullback T.cutCarrier.model W.model
-    finrank_euclideanSpace_fin (T.contractFold S hext hk) (T.contMDiff_contractFold S hext hk)
+    finrank_euclideanSpace_fin (T.contractFold S hext hk) ((ContMDiff.sumElim (I := T.cutCarrier.model) (T.contMDiff_sub_cutMap Sᶜ) (T.contMDiff_region_val S hext hk)))
     (T.mfderiv_contractFold_bijective S hext hk) W.orientation x
 
 private theorem seam_mem_closure (k : Fin T.pairing.count) (t : Torus) (c : ℝ)
@@ -992,7 +987,7 @@ def contractPairing (hext : ∀ i, T.externalPiece i ∉ S) (hk : T.cutCarrier.k
       fun x => T.quotient_smooth.mdifferentiableAt (by simp)
     have hF'd : ∀ x, MDifferentiableAt (T.contractCut S hext hk).model W.model
         (T.contractFold S hext hk) x :=
-      fun x => (T.contMDiff_contractFold S hext hk).mdifferentiableAt (by simp)
+      fun x => ((ContMDiff.sumElim (I := T.cutCarrier.model) (T.contMDiff_sub_cutMap Sᶜ) (T.contMDiff_region_val S hext hk))).mdifferentiableAt (by simp)
     obtain ⟨L', hL', hoL'⟩ := collar_orientation_transfer
       (T.reconstruction ∘ T.pairing.quotientMap) (T.contractFold S hext hk)
       T.quotient_oriented (T.contractCut_oriented S hext hk) hFd hF'd
@@ -1399,7 +1394,7 @@ def contractReconstruction (hext : ∀ i, T.externalPiece i ∉ S)
     (T.contractPairing S hext hk).QuotientSpace ≃ₜ W.Carrier :=
   @Continuous.homeoOfEquivCompactToT2 _ _ _ _ _ _
     (Equiv.ofBijective _ (T.contractQuotientFold_bijective S hext hk))
-    (continuous_quot_lift _ (T.contMDiff_contractFold S hext hk).continuous)
+    (continuous_quot_lift _ ((ContMDiff.sumElim (I := T.cutCarrier.model) (T.contMDiff_sub_cutMap Sᶜ) (T.contMDiff_region_val S hext hk))).continuous)
 
 theorem contractReconstruction_quotientMap (hext : ∀ i, T.externalPiece i ∉ S)
     (hk : T.cutCarrier.kind = .withBoundary) (x : T.ContractCut S hext hk) :
@@ -1685,7 +1680,7 @@ def contract (hext : ∀ i, T.externalPiece i ∉ S) (hk : T.cutCarrier.kind = .
   cut_boundary_exhausted := T.contractCut_boundary S hext hk
   external_disjoint := T.contract_external_disjoint S hext hk
   reconstruction := T.contractReconstruction S hext hk
-  quotient_smooth := T.contMDiff_contractFold S hext hk
+  quotient_smooth := (ContMDiff.sumElim (I := T.cutCarrier.model) (T.contMDiff_sub_cutMap Sᶜ) (T.contMDiff_region_val S hext hk))
   quotient_oriented := T.contractCut_oriented S hext hk
   interiorImage := (T.isLocalDiffeomorph_contractInteriorFold S hext hk).image
   interiorDiffeomorph := DifferentialGeometry.Topology.Manifold.diffeomorphOntoImage _
