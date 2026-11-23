@@ -132,13 +132,6 @@ private theorem graphProj_graphMap {v : EuclideanSpace ℝ (Fin (n + 1))}
     graphProj R (graphMap R y) = y := by
   simp [graphProj, graphMap]
 
-private theorem norm_graphProj_le {v : EuclideanSpace ℝ (Fin (n + 1))}
-    (R : EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] (ℝ ∙ v)ᗮ) (w : EuclideanSpace ℝ (Fin (n + 1))) :
-    ‖graphProj R w‖ ≤ ‖w‖ := by
-  change ‖R.symm ((ℝ ∙ v)ᗮ.orthogonalProjectionOnto w)‖ ≤ ‖w‖
-  rw [LinearIsometryEquiv.norm_map]
-  exact (ℝ ∙ v)ᗮ.norm_orthogonalProjectionOnto_apply_le w
-
 private theorem norm_le_norm_fderiv_graphMap {v : EuclideanSpace ℝ (Fin (n + 1))}
     (R : EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] (ℝ ∙ v)ᗮ) {y : EuclideanSpace ℝ (Fin n)}
     (hy : ‖y‖ < 1) (z : EuclideanSpace ℝ (Fin n)) :
@@ -157,7 +150,11 @@ private theorem norm_le_norm_fderiv_graphMap {v : EuclideanSpace ℝ (Fin (n + 1
       huniq
     simpa using this
   calc ‖z‖ = ‖graphProj R (fderiv ℝ (graphMap R) y z)‖ := by rw [hz]
-    _ ≤ ‖fderiv ℝ (graphMap R) y z‖ := norm_graphProj_le R _
+    _ ≤ ‖fderiv ℝ (graphMap R) y z‖ := by
+      change ‖R.symm ((ℝ ∙ v)ᗮ.orthogonalProjectionOnto
+        (fderiv ℝ (graphMap R) y z))‖ ≤ ‖fderiv ℝ (graphMap R) y z‖
+      rw [LinearIsometryEquiv.norm_map]
+      exact (ℝ ∙ v)ᗮ.norm_orthogonalProjectionOnto_apply_le _
 
 private theorem dIncl_mfderiv_graphParam {v : EuclideanSpace ℝ (Fin (n + 1))} (hv : ‖v‖ = 1)
     (R : EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] (ℝ ∙ v)ᗮ) {y : EuclideanSpace ℝ (Fin n)}
