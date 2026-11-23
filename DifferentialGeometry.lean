@@ -14823,9 +14823,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsin
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.SingularityModel.Classification
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.SingularityModel.CompactParabolicLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.BoundedFlowExtension
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.BranchHessian
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.BranchTrace
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.BranchTraceBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CanonicalWitnessPositiveAge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CapReferenceRestart
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CarrierActionContinuity
@@ -14887,7 +14884,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.OriginalVolumeSplit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.RayleighSupport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.RedJacobian
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.RedLengthRay
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ReducedVolumeBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ReducedVolumeComplete
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ReducedVolumeComplete.Defs
