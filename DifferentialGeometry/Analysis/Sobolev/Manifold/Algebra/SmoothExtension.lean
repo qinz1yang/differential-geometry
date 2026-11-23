@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Sobolev.Manifold.Algebra.SmoothExtension.Defs
 public import DifferentialGeometry.Analysis.Sobolev.Tools.StrictStrongSupport
 
 @[expose] public section
@@ -41,13 +42,6 @@ lemma exists_chart_cutoff
       h_tsupp_in_int_K
   refine ⟨η, hη_smooth, hη_range, hη_one_on_tsupp, ?_⟩
   exact hη_tsupport_in_K.trans hK_chart
-
-def smoothExtension (α : M) (f : M → ℝ) : EuclN → ℝ := by
-  classical
-  exact fun y =>
-    if (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target then
-      f ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
-    else 0
 
 omit [IsManifold I ∞ M] in
 private lemma smoothExtension_apply_of_mem_target

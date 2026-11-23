@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureCom
 public import DifferentialGeometry.Geometry.Coordinates.Chart.Extension
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
 public import Mathlib.Topology.UniformSpace.Uniformizable
-public import DifferentialGeometry.Analysis.Sobolev.Manifold.Algebra.SmoothExtension
+public import DifferentialGeometry.Analysis.Sobolev.Manifold.Algebra.SmoothExtension.Defs
 
 @[expose] public section
 

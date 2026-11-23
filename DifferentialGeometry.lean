@@ -4636,6 +4636,7 @@ public import DifferentialGeometry.Analysis.Sobolev.LinearDifferentialOperator
 public import DifferentialGeometry.Analysis.Sobolev.Manifold.Algebra.Basic
 public import DifferentialGeometry.Analysis.Sobolev.Manifold.Algebra.ChartSmoothFactors
 public import DifferentialGeometry.Analysis.Sobolev.Manifold.Algebra.SmoothExtension
+public import DifferentialGeometry.Analysis.Sobolev.Manifold.Algebra.SmoothExtension.Defs
 public import DifferentialGeometry.Analysis.Sobolev.Manifold.Algebra.SmoothMultiplierWkpBound
 public import DifferentialGeometry.Analysis.Sobolev.Manifold.ChartEnergy.Density
 public import DifferentialGeometry.Analysis.Sobolev.Manifold.ChartEnergy.Identification
