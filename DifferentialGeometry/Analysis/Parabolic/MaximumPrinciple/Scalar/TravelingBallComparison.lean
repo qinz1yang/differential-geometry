@@ -14,12 +14,11 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Opera
 open DifferentialGeometry.Analysis.Parabolic
 open scoped Manifold ContDiff Topology InnerProductSpace
 namespace DifferentialGeometry.Analysis
-abbrev TravelingBallComparison.E3 := EuclideanSpace ℝ (Fin 3)
 
-def travelingBallPhase (T : ℝ) (x₀ : TravelingBallComparison.E3) (r t : ℝ) (x : TravelingBallComparison.E3) : ℝ :=
+def travelingBallPhase (T : ℝ) (x₀ : (EuclideanSpace ℝ (Fin 3))) (r t : ℝ) (x : (EuclideanSpace ℝ (Fin 3))) : ℝ :=
   r ^ 2 - ‖x - (t / T) • x₀‖ ^ 2
 
-private def smoothTravelingBump (T : ℝ) (x₀ : TravelingBallComparison.E3) (r ε A t : ℝ) (x : TravelingBallComparison.E3) : ℝ :=
+private def smoothTravelingBump (T : ℝ) (x₀ : (EuclideanSpace ℝ (Fin 3))) (r ε A t : ℝ) (x : (EuclideanSpace ℝ (Fin 3))) : ℝ :=
   ε * Real.exp (-A * t) * travelingBallPhase T x₀ r t x ^ 2
 
 private abbrev travelingPhase {n : ℕ} (T : ℝ) (x₀ : EuclideanSpace ℝ (Fin n)) (r : ℝ) :
@@ -416,19 +415,19 @@ theorem positive_at_terminal_of_traveling_ball_upper_supports {n : ℕ}
   linarith only [hfinal, hvend]
 
 theorem positive_of_traveling_ball_upper_supports
-    (G : MetricConnectionFamily (I := 𝓡 3) (M := TravelingBallComparison.E3) ℝ)
-    (T : ℝ) (hT : 0 < T) (x₀ : TravelingBallComparison.E3) (r η C c : ℝ)
+    (G : MetricConnectionFamily (I := 𝓡 3) (M := (EuclideanSpace ℝ (Fin 3))) ℝ)
+    (T : ℝ) (hT : 0 < T) (x₀ : (EuclideanSpace ℝ (Fin 3))) (r η C c : ℝ)
     (hr : 0 < r) (hη : 0 < η) (hc : 0 < c)
-    (u : ℝ → TravelingBallComparison.E3 → ℝ)
-    (hcont : ContinuousOn (fun p : ℝ × TravelingBallComparison.E3 => u p.1 p.2) (spacetimeSlab (M := TravelingBallComparison.E3) T))
-    (hnonneg : ∀ t ∈ Icc 0 T, ∀ x : TravelingBallComparison.E3, 0 ≤ u t x)
-    (hsupport : ∀ t ∈ Icc 0 T, 0 < t → ∀ x : TravelingBallComparison.E3,
+    (u : ℝ → (EuclideanSpace ℝ (Fin 3)) → ℝ)
+    (hcont : ContinuousOn (fun p : ℝ × (EuclideanSpace ℝ (Fin 3)) => u p.1 p.2) (spacetimeSlab (M := (EuclideanSpace ℝ (Fin 3))) T))
+    (hnonneg : ∀ t ∈ Icc 0 T, ∀ x : (EuclideanSpace ℝ (Fin 3)), 0 ≤ u t x)
+    (hsupport : ∀ t ∈ Icc 0 T, 0 < t → ∀ x : (EuclideanSpace ℝ (Fin 3)),
       Nonempty (ParabolicUpperSupportAt G T (fun _ _ => 0) u t x))
-    (hinit : ∀ x ∈ Metric.closedBall (0 : TravelingBallComparison.E3) r, η ≤ u 0 x)
-    (hphase : ∀ t ∈ Icc 0 T, 0 < t → ∀ x : TravelingBallComparison.E3,
+    (hinit : ∀ x ∈ Metric.closedBall (0 : (EuclideanSpace ℝ (Fin 3))) r, η ≤ u 0 x)
+    (hphase : ∀ t ∈ Icc 0 T, 0 < t → ∀ x : (EuclideanSpace ℝ (Fin 3)),
       0 < travelingBallPhase T x₀ r t x →
         parabolicOperatorWithDrift G T (fun _ _ => 0) (travelingBallPhase T x₀ r) t x ≤ C)
-    (hgradient : ∀ t ∈ Icc 0 T, 0 < t → ∀ x : TravelingBallComparison.E3,
+    (hgradient : ∀ t ∈ Icc 0 T, 0 < t → ∀ x : (EuclideanSpace ℝ (Fin 3)),
       0 < travelingBallPhase T x₀ r t x →
         c * ‖x - (t / T) • x₀‖ ^ 2 ≤
           (G.metric t).inner x
@@ -436,7 +435,7 @@ theorem positive_of_traveling_ball_upper_supports
             (gradientAt G t (travelingBallPhase T x₀ r t) x)) :
     0 < u T x₀ := by
   have hphase_eq : DifferentialGeometry.Analysis.travelingBallPhase T x₀ r =
-      (fun s : ℝ => fun y : TravelingBallComparison.E3 => r ^ 2 - ‖y - (s / T) • x₀‖ ^ 2) := rfl
+      (fun s : ℝ => fun y : (EuclideanSpace ℝ (Fin 3)) => r ^ 2 - ‖y - (s / T) • x₀‖ ^ 2) := rfl
   apply positive_at_terminal_of_traveling_ball_upper_supports
     (n := 3) G T hT x₀ r η C c hr hη hc u hcont hnonneg
   · intro t ht htpos x

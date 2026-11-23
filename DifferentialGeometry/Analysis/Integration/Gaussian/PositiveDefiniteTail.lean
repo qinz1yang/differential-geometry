@@ -16,31 +16,29 @@ open scoped ENNReal RealInnerProductSpace Topology
 
 variable {n : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
 
-abbrev Eucl := EuclideanSpace Real n
-
-private def standardGauss (y : Eucl (n := n)) : Real :=
+private def standardGauss (y : (EuclideanSpace Real n)) : Real :=
   ((Real.pi : Real) ^ ((Fintype.card n : Real) / 2))⁻¹ *
     Real.exp (-‖y‖ ^ 2)
 
 omit [DecidableEq n] in
 private theorem standardGauss_int :
     Integrable (standardGauss (n := n)) := by
-  change Integrable (fun y : Eucl (n := n) ↦
+  change Integrable (fun y : (EuclideanSpace Real n) ↦
     ((Real.pi : Real) ^ ((Fintype.card n : Real) / 2))⁻¹ *
       Real.exp (-‖y‖ ^ 2))
   simpa only [neg_one_mul] using
-    (gauss_integrable (V := Eucl (n := n)) (a := 1) zero_lt_one).const_mul
+    (gauss_integrable (V := (EuclideanSpace Real n)) (a := 1) zero_lt_one).const_mul
       (((Real.pi : Real) ^ ((Fintype.card n : Real) / 2))⁻¹)
 
 omit [DecidableEq n] in
 private theorem standardGauss_tail :
     Tendsto
       (fun R : Real ↦
-        ∫⁻ y : Eucl (n := n) in {y | R < ‖y‖},
+        ∫⁻ y : (EuclideanSpace Real n) in {y | R < ‖y‖},
           ENNReal.ofReal (standardGauss y) ∂volume)
       atTop (nhds 0) := by
-  let s : Real → Set (Eucl (n := n)) := fun R ↦ {y | R < ‖y‖}
-  let ν : Measure (Eucl (n := n)) :=
+  let s : Real → Set ((EuclideanSpace Real n)) := fun R ↦ {y | R < ‖y‖}
+  let ν : Measure ((EuclideanSpace Real n)) :=
     volume.withDensity (fun y ↦ ENNReal.ofReal (standardGauss y))
   have hs : ∀ R, MeasurableSet (s R) := by
     intro R
@@ -53,7 +51,7 @@ private theorem standardGauss_tail :
     · intro y hy
       exact False.elim ((lt_irrefl ‖y‖) (mem_iInter.mp hy ‖y‖))
     · exact empty_subset _
-  have hstd_nonneg : ∀ y : Eucl (n := n), 0 ≤ standardGauss y := by
+  have hstd_nonneg : ∀ y : (EuclideanSpace Real n), 0 ≤ standardGauss y := by
     intro y
     exact mul_nonneg
       (inv_nonneg.mpr (Real.rpow_nonneg Real.pi_pos.le _))
@@ -74,7 +72,7 @@ private theorem standardGauss_tail :
   have heq :
       (ν ∘ s) =
         (fun R : Real ↦
-          ∫⁻ y : Eucl (n := n) in {y | R < ‖y‖},
+          ∫⁻ y : (EuclideanSpace Real n) in {y | R < ‖y‖},
             ENNReal.ofReal (standardGauss y) ∂volume) := by
     funext R
     simp only [Function.comp_apply, ν, withDensity_apply _ (hs R), s]
@@ -84,7 +82,7 @@ private theorem standardGauss_tail :
 omit [Nonempty n] in
 theorem gaussianTail_posDef_eq_standard_gaussian
     (A : Matrix n n Real) (hA : A.PosDef) (R : Real) :
-    (∫⁻ x : Eucl (n := n) in
+    (∫⁻ x : (EuclideanSpace Real n) in
         {x | R < Real.sqrt
           (inner Real x (Matrix.toEuclideanCLM (n := n) (𝕜 := Real) A x))},
         ENNReal.ofReal
@@ -92,31 +90,31 @@ theorem gaussianTail_posDef_eq_standard_gaussian
             Real.sqrt A.det *
             Real.exp (-inner Real x
               (Matrix.toEuclideanCLM (n := n) (𝕜 := Real) A x))) ∂volume) =
-      ∫⁻ y : Eucl (n := n) in {y | R < ‖y‖},
+      ∫⁻ y : (EuclideanSpace Real n) in {y | R < ‖y‖},
         ENNReal.ofReal
           (((Real.pi : Real) ^ ((Fintype.card n : Real) / 2))⁻¹ *
             Real.exp (-‖y‖ ^ 2)) ∂volume := by
   let L := spdSqrtEquiv A hA
   let d : Real := LinearMap.det
-    (L : Eucl (n := n) →ₗ[Real] Eucl (n := n))
-  let f : Eucl (n := n) → ENNReal :=
+    (L : (EuclideanSpace Real n) →ₗ[Real] (EuclideanSpace Real n))
+  let f : (EuclideanSpace Real n) → ENNReal :=
     fun y ↦ ENNReal.ofReal (standardGauss y)
-  let s : Set (Eucl (n := n)) := {y | R < ‖y‖}
+  let s : Set ((EuclideanSpace Real n)) := {y | R < ‖y‖}
   have hd : d = Real.sqrt A.det := spdSqrt_det A hA
   have hdpos : 0 < d := hd ▸ Real.sqrt_pos.2 hA.det_pos
   have hdetpos : 0 < LinearMap.det
-      (L : Eucl (n := n) →ₗ[Real] Eucl (n := n)) := by
+      (L : (EuclideanSpace Real n) →ₗ[Real] (EuclideanSpace Real n)) := by
     simpa only [d] using hdpos
   have hmap : Measure.map
-      (L : Eucl (n := n) →ₗ[Real] Eucl (n := n))
-      (volume : Measure (Eucl (n := n))) =
+      (L : (EuclideanSpace Real n) →ₗ[Real] (EuclideanSpace Real n))
+      (volume : Measure ((EuclideanSpace Real n))) =
         ENNReal.ofReal (d⁻¹) • volume := by
     dsimp only [d]
     rw [Measure.map_linearMap_addHaar_eq_smul_addHaar
-      (volume : Measure (Eucl (n := n))) hdetpos.ne']
+      (volume : Measure ((EuclideanSpace Real n))) hdetpos.ne']
     rw [abs_of_pos (inv_pos.mpr hdetpos)]
   have hset :
-      {x : Eucl (n := n) | R < Real.sqrt
+      {x : (EuclideanSpace Real n) | R < Real.sqrt
         (inner Real x (Matrix.toEuclideanCLM (n := n) (𝕜 := Real) A x))} =
         L ⁻¹' s := by
     ext x
@@ -128,9 +126,9 @@ theorem gaussianTail_posDef_eq_standard_gaussian
     fun_prop
   have hs : MeasurableSet s := by
     exact measurableSet_lt measurable_const continuous_norm.measurable
-  let g : Eucl (n := n) → ENNReal := s.indicator f
+  let g : (EuclideanSpace Real n) → ENNReal := s.indicator f
   have hg : Measurable g := hf.indicator hs
-  have hdens : ∀ x : Eucl (n := n),
+  have hdens : ∀ x : (EuclideanSpace Real n),
       ENNReal.ofReal
           (((Real.pi : Real) ^ ((Fintype.card n : Real) / 2))⁻¹ *
             Real.sqrt A.det *
@@ -162,13 +160,13 @@ theorem gaussianTail_posDef_eq_standard_gaussian
     norm_num
   rw [hset]
   calc
-    (∫⁻ x : Eucl (n := n) in L ⁻¹' s,
+    (∫⁻ x : (EuclideanSpace Real n) in L ⁻¹' s,
         ENNReal.ofReal
           (((Real.pi : Real) ^ ((Fintype.card n : Real) / 2))⁻¹ *
             Real.sqrt A.det *
             Real.exp (-inner Real x
               (Matrix.toEuclideanCLM (n := n) (𝕜 := Real) A x))) ∂volume) =
-        ∫⁻ x : Eucl (n := n), ENNReal.ofReal d * g (L x) ∂volume := by
+        ∫⁻ x : (EuclideanSpace Real n), ENNReal.ofReal d * g (L x) ∂volume := by
       rw [← lintegral_indicator (hs.preimage L.continuous.measurable)]
       refine lintegral_congr fun x ↦ ?_
       by_cases hx : L x ∈ s
@@ -178,21 +176,21 @@ theorem gaussianTail_posDef_eq_standard_gaussian
       · have hx' : x ∉ L ⁻¹' s := hx
         simp only [Set.indicator_of_notMem hx', g,
           Set.indicator_of_notMem hx, mul_zero]
-    _ = ENNReal.ofReal d * ∫⁻ x : Eucl (n := n), g (L x) ∂volume := by
+    _ = ENNReal.ofReal d * ∫⁻ x : (EuclideanSpace Real n), g (L x) ∂volume := by
       simpa only [Function.comp_apply] using
         (lintegral_const_mul (ENNReal.ofReal d)
           (hg.comp L.continuous.measurable))
-    _ = ENNReal.ofReal d * ∫⁻ y : Eucl (n := n), g y
-          ∂(Measure.map (L : Eucl (n := n) →ₗ[Real] Eucl (n := n)) volume) := by
+    _ = ENNReal.ofReal d * ∫⁻ y : (EuclideanSpace Real n), g y
+          ∂(Measure.map (L : (EuclideanSpace Real n) →ₗ[Real] (EuclideanSpace Real n)) volume) := by
       congr 1
       exact (lintegral_map hg L.continuous.measurable).symm
     _ = ENNReal.ofReal d *
-          (ENNReal.ofReal (d⁻¹) * ∫⁻ y : Eucl (n := n), g y ∂volume) := by
+          (ENNReal.ofReal (d⁻¹) * ∫⁻ y : (EuclideanSpace Real n), g y ∂volume) := by
       rw [hmap, lintegral_smul_measure]
       rfl
-    _ = ∫⁻ y : Eucl (n := n), g y ∂volume := by
+    _ = ∫⁻ y : (EuclideanSpace Real n), g y ∂volume := by
       rw [← mul_assoc, hcancel, one_mul]
-    _ = ∫⁻ y : Eucl (n := n) in {y | R < ‖y‖},
+    _ = ∫⁻ y : (EuclideanSpace Real n) in {y | R < ‖y‖},
           ENNReal.ofReal
             (((Real.pi : Real) ^ ((Fintype.card n : Real) / 2))⁻¹ *
               Real.exp (-‖y‖ ^ 2)) ∂volume := by
@@ -201,7 +199,7 @@ theorem gaussianTail_posDef_eq_standard_gaussian
 
 theorem gaussianPosDef_uniform_tail (eps : ENNReal) (heps : 0 < eps) :
     ∃ R : Real, 0 ≤ R ∧ ∀ (A : Matrix n n Real), A.PosDef →
-      (∫⁻ x : Eucl (n := n) in
+      (∫⁻ x : (EuclideanSpace Real n) in
           {x | R < Real.sqrt
             (inner Real x (Matrix.toEuclideanCLM (n := n) (𝕜 := Real) A x))},
           ENNReal.ofReal
