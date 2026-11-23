@@ -425,7 +425,7 @@ theorem sphSideTwo_of_wallZero {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallS
     exact (mul_nonneg_iff_of_pos_left σ.sin_θ₂_pos).1 this
   have hn : ‖σ.rotTwo z‖ = u.re := by
     rw [hW, norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, one_mul]
-    conv_lhs => rw [eq_ofReal_re_of_im_sph him]
+    conv_lhs => rw [Complex.eq_ofReal_re_of_im_eq_zero him]
     rw [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hre]
   rw [hY, hn]
 
@@ -438,7 +438,7 @@ theorem sphSideTwo_ge_of_wallOne {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wal
     exact (mul_eq_zero.1 e.symm).resolve_right (Complex.normSq_pos.2 hv1).ne'
   have hre := re_rotOne_nonneg_sph hs hz
   have hn : ‖σ.rotOne z‖ = (σ.rotOne z).re := by
-    conv_lhs => rw [eq_ofReal_re_of_im_sph him]
+    conv_lhs => rw [Complex.eq_ofReal_re_of_im_eq_zero him]
     rw [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hre]
   have hv2 : 1 + conj σ.vertexTwo * z ≠ 0 := by
     rw [conj_vertexTwo_sph]

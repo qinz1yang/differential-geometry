@@ -11,6 +11,7 @@ public import DifferentialGeometry.Analysis.Complex.NormSq
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Estimates
 
 public import Mathlib.Topology.Order.OrderClosed
+public import DifferentialGeometry.Analysis.Complex.CircleRotation
 
 @[expose] public section
 
@@ -116,7 +117,7 @@ include h
 
 theorem hd_zero_eq_mob_rotTwo {z : ℂ} (hz : ‖z‖ < 1) :
     hd σ 0 z = ‖Complex.diskMoebius (CompactShape.sphTOneTwo σ : ℂ) (σ.rotTwo z)‖ := by
-  rw [← norm_rotOne_eq_hd h, rotOne_eq_mob_rotTwo h hz, norm_mul, norm_neg_exp, one_mul]
+  rw [← norm_rotOne_eq_hd h, rotOne_eq_mob_rotTwo h hz, norm_mul, Complex.norm_neg_exp_ofReal_mul_I, one_mul]
 
 theorem tauMin_le_sideOneTwo : tauMin σ ≤ CompactShape.sphTOneTwo σ := by
   rw [← oplus_tauOne_tauTwo h]

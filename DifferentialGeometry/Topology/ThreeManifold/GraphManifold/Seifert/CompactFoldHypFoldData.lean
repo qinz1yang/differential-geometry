@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypBijective
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypCover
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
 
 @[expose] public section
 
@@ -53,7 +54,7 @@ theorem core_far {z : ℂ} (hz : ‖z‖ < 1) (hc : ‖Complex.diskMoebius (hypC
     have := third_lt_norm_mob (tauOne_pos h) tauOne_lt_one hu (by linarith) hX hY
     simp only [hypLayout]
     linarith [tauMin_le_one (σ := σ)]
-  · rw [hd_one_eq_pChart h hz, ← norm_diskMoebius_ofReal_neg_conj]
+  · rw [hd_one_eq_pChart h hz, ← Complex.norm_diskMoebius_ofReal_neg_conj]
     have := third_lt_norm_mob (Z := -conj (pChart σ z)) (tauTwo_pos h) tauTwo_lt_one hu
       (by linarith) (by simpa using hX) (by simpa using hY)
     simp only [hypLayout]

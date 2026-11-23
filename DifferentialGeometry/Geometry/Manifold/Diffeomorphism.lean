@@ -104,4 +104,74 @@ theorem nonempty_diffeomorph_sphereThree_sphereThree :
       (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) ∞) :=
   ⟨Diffeomorph.refl (𝓡 3) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) ∞⟩
 
+section Generic
+
+open TopologicalSpace
+
+variable {EN HN EN' HN' : Type*} [NormedAddCommGroup EN] [NormedSpace ℝ EN] [TopologicalSpace HN]
+  [NormedAddCommGroup EN'] [NormedSpace ℝ EN'] [TopologicalSpace HN']
+  {I : ModelWithCorners ℝ EN HN} {I' : ModelWithCorners ℝ EN' HN'} {N N' : Type*}
+  [TopologicalSpace N] [ChartedSpace HN N] [TopologicalSpace N'] [ChartedSpace HN' N']
+
+def imageOpens (Φ : N ≃ₘ⟮I, I'⟯ N') (U : Opens N) : Opens N' :=
+  ⟨Φ '' U, Φ.toHomeomorph.isOpenMap _ U.isOpen⟩
+
+def restrictOpens (Φ : N ≃ₘ⟮I, I'⟯ N') (U : Opens N) :
+    Φ.imageOpens U ≃ₘ⟮I', I⟯ U where
+  toFun y := ⟨Φ.symm y.1, by
+    obtain ⟨x, hx, hxy⟩ := y.2
+    rw [← hxy, Φ.symm_apply_apply]
+    exact hx⟩
+  invFun x := ⟨Φ x.1, ⟨x.1, x.2, rfl⟩⟩
+  left_inv y := Subtype.ext (Φ.apply_symm_apply y.1)
+  right_inv x := Subtype.ext (Φ.symm_apply_apply x.1)
+  contMDiff_toFun := (ContMDiff.subtypeVal_comp_iff U _).mp
+    (Φ.symm.contMDiff.comp contMDiff_subtype_val)
+  contMDiff_invFun := (ContMDiff.subtypeVal_comp_iff (Φ.imageOpens U) _).mp
+    (Φ.contMDiff.comp contMDiff_subtype_val)
+
+def restrictPreimage (Φ : N ≃ₘ⟮I, I'⟯ N') (V : Opens N') :
+    Opens.comap ⟨Φ, Φ.continuous⟩ V ≃ₘ⟮I, I'⟯ V where
+  toFun x := ⟨Φ x.1, x.2⟩
+  invFun y := ⟨Φ.symm y.1, by
+    change Φ (Φ.symm y.1) ∈ V
+    rw [Φ.apply_symm_apply]
+    exact y.2⟩
+  left_inv x := Subtype.ext (Φ.symm_apply_apply x.1)
+  right_inv y := Subtype.ext (Φ.apply_symm_apply y.1)
+  contMDiff_toFun := (ContMDiff.subtypeVal_comp_iff V _).mp
+    (Φ.contMDiff.comp contMDiff_subtype_val)
+  contMDiff_invFun := (ContMDiff.subtypeVal_comp_iff (Opens.comap ⟨Φ, Φ.continuous⟩ V) _).mp
+    (Φ.symm.contMDiff.comp contMDiff_subtype_val)
+
+theorem image_restrictOpens (Φ : N ≃ₘ⟮I, I'⟯ N') (U : Opens N)
+    (Q : U → Prop) :
+    Subtype.val '' {x : Φ.imageOpens U | Q (Φ.restrictOpens U x)} =
+      Φ '' (Subtype.val '' {y : U | Q y}) := by
+  ext z
+  constructor
+  · rintro ⟨x, hx, rfl⟩
+    exact ⟨Φ.restrictOpens U x, ⟨_, hx, rfl⟩, Φ.apply_symm_apply x.1⟩
+  · rintro ⟨_, ⟨y, hy, rfl⟩, rfl⟩
+    refine ⟨(Φ.restrictOpens U).symm y, ?_, rfl⟩
+    change Q (Φ.restrictOpens U ((Φ.restrictOpens U).symm y))
+    rw [Diffeomorph.apply_symm_apply]
+    exact hy
+
+theorem image_setOf {α : Type*} (Φ : N ≃ₘ⟮I, I'⟯ N') (S : Set N) (f : N → α)
+    (Q : α → Prop) :
+    {x | x ∈ Φ '' S ∧ Q ((f ∘ Φ.symm) x)} = Φ '' {y | y ∈ S ∧ Q (f y)} := by
+  ext x
+  constructor
+  · rintro ⟨⟨y, hy, rfl⟩, hq⟩
+    refine ⟨y, ⟨hy, ?_⟩, rfl⟩
+    change Q (f (Φ.symm (Φ y))) at hq
+    rwa [Φ.symm_apply_apply] at hq
+  · rintro ⟨y, ⟨hy, hq⟩, rfl⟩
+    refine ⟨⟨y, hy, rfl⟩, ?_⟩
+    change Q (f (Φ.symm (Φ y)))
+    rwa [Φ.symm_apply_apply]
+
+end Generic
+
 end Diffeomorph

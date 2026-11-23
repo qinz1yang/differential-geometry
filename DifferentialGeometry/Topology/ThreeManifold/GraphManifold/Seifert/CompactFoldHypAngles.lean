@@ -347,7 +347,7 @@ theorem exists_hasDerivAt_angleTwoAtTwo {z : ℂ} (hz : z ∈ domOneTwo σ)
   have hB0 : 0 < modOne σ z := by linarith [(modOne_mem h hz1).1]
   have hP0 := cofBridgeTwo_pos h hz
   obtain ⟨c, hc0, hc⟩ := exists_hasDerivAt_canon_hcirc h 0 (u := -exp ((σ.θ₂ : ℂ) * I))
-    (norm_neg_exp σ.θ₂) hv2 hz1 hv.2 (sideOneTwo_pos h) (α := 0) (by
+    (Complex.norm_neg_exp_ofReal_mul_I σ.θ₂) hv2 hz1 hv.2 (sideOneTwo_pos h) (α := 0) (by
       rw [ofReal_zero, zero_mul, Complex.exp_zero, mul_one, ← rotTwo_eq_mul_mob h]
       exact rotTwo_vertexOne h)
   have hB' : HasDerivAt (fun t => modOne σ (hcirc σ.vertexTwo z t))
@@ -571,7 +571,7 @@ theorem exists_hasDerivAt_angleZeroAtTwo {z : ℂ} (hz : z ∈ domZeroThree σ)
   have hP0 : 0 < cofBridgeZero σ z * gZero σ z ^ 2 :=
     mul_pos (cofBridgeZero_pos h hz) (pow_pos (gZero_pos h hz1) 2)
   obtain ⟨c, hc0, hc⟩ := exists_hasDerivAt_canon_hcirc h 2 (u := -exp ((σ.θ₂ : ℂ) * I))
-    (norm_neg_exp σ.θ₂) hv2 hz1 hv.1 (sideTwoThree_pos h) (α := σ.θ₂) (by
+    (Complex.norm_neg_exp_ofReal_mul_I σ.θ₂) hv2 hz1 hv.1 (sideTwoThree_pos h) (α := σ.θ₂) (by
       rw [← rotTwo_eq_mul_mob h]
       exact rotTwo_zero_eq)
   have hB' : HasDerivAt (fun t => modThree σ (hcirc σ.vertexTwo z t))

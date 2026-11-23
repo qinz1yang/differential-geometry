@@ -230,4 +230,24 @@ theorem re_sq_add_im_sq_eq_of_norm_eq {u : ℂ} {S : ℝ} (h : ‖u‖ = S) :
   rw [← h, Complex.sq_norm, normSq_apply]
   ring
 
+theorem eq_ofReal_re_of_im_eq_zero {ζ : ℂ} (hY : ζ.im = 0) : ζ = (ζ.re : ℂ) := by
+  apply Complex.ext <;> simp [hY]
+
+theorem pos_norm_add_re {W : ℂ} (h : W.im ≠ 0 ∨ 0 < W.re) : 0 < ‖W‖ + W.re := by
+  have h1 : |W.re| ≤ ‖W‖ := Complex.abs_re_le_norm W
+  rcases h with h | h
+  · have h2 : |W.re| < ‖W‖ := by
+      rw [← sq_lt_sq₀ (abs_nonneg _) (norm_nonneg _), sq_abs, Complex.sq_norm,
+        Complex.normSq_apply]
+      have : 0 < W.im * W.im := mul_self_pos.2 h
+      nlinarith
+    linarith [neg_abs_le W.re]
+  · linarith [le_abs_self W.re]
+
+theorem norm_mul_ofReal_mul_exp_lt_one {u : ℂ} {ϖ : ℝ} (hu : ‖u‖ = 1) (hϖ0 : 0 ≤ ϖ)
+    (hϖ1 : ϖ < 1) (φ : ℝ) : ‖u * ((ϖ : ℂ) * exp ((φ : ℂ) * I))‖ < 1 := by
+  rw [norm_mul, hu, one_mul, norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, mul_one,
+    Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hϖ0]
+  exact hϖ1
+
 end Complex

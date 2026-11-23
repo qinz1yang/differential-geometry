@@ -92,15 +92,6 @@ theorem sphOuterRadial_of_ge_sphInj {p : ℕ} {a b τ x : ℝ} (hab : a < b) (hx
 
 def sphInjArc (a u : ℂ) (ρ φ : ℝ) : ℂ := sphMoebInv a (u * ((ρ : ℂ) * exp ((φ : ℂ) * I)))
 
-theorem sphInjArc_ne {a u : ℂ} (ha : ‖a‖ ≤ 1) (hu : ‖u‖ = 1) {ρ : ℝ} (hρ0 : 0 ≤ ρ)
-    (hρ1 : ρ < 1) (φ : ℝ) : 1 - conj a * (u * ((ρ : ℂ) * exp ((φ : ℂ) * I))) ≠ 0 := by
-  intro h0
-  rw [sub_eq_zero] at h0
-  have hn := congrArg norm h0
-  rw [norm_one, norm_mul, norm_mul, norm_mul, Complex.norm_conj, hu,
-    _root_.Complex.norm_exp_ofReal_mul_I, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hρ0] at hn
-  nlinarith [norm_nonneg a]
-
 theorem sphMoeb_sphInjArc {a u : ℂ} {ρ φ : ℝ}
     (h : 1 - conj a * (u * ((ρ : ℂ) * exp ((φ : ℂ) * I))) ≠ 0) :
     sphMoeb a (sphInjArc a u ρ φ) = u * ((ρ : ℂ) * exp ((φ : ℂ) * I)) :=
@@ -319,12 +310,12 @@ theorem discAngle_mem_sphInj {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) :
 
 theorem sphInjArcOne_ne {ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1) (φ : ℝ) :
     1 - conj σ.vertexOne * (-exp ((σ.θ₃ : ℂ) * I) * ((ρ : ℂ) * exp ((φ : ℂ) * I))) ≠ 0 :=
-  sphInjArc_ne (norm_vertexOne_le_sphInj hs) (by rw [norm_neg, _root_.Complex.norm_exp_ofReal_mul_I])
+  Complex.one_sub_conj_mul_ofReal_mul_exp_ne_zero (norm_vertexOne_le_sphInj hs) (by rw [norm_neg, _root_.Complex.norm_exp_ofReal_mul_I])
     hρ0 hρ1 φ
 
 theorem sphInjArcTwo_ne {ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1) (φ : ℝ) :
     1 - conj σ.vertexTwo * (-exp (-((σ.θ₂ : ℂ) * I)) * ((ρ : ℂ) * exp ((φ : ℂ) * I))) ≠ 0 :=
-  sphInjArc_ne (norm_vertexTwo_le_sphInj hs) (by
+  Complex.one_sub_conj_mul_ofReal_mul_exp_ne_zero (norm_vertexTwo_le_sphInj hs) (by
     rw [norm_neg, exp_neg_ofReal_mul_I_sph, _root_.Complex.norm_exp_ofReal_mul_I]) hρ0 hρ1 φ
 
 theorem rotOne_sphInjArcOne {ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1) (φ : ℝ) :

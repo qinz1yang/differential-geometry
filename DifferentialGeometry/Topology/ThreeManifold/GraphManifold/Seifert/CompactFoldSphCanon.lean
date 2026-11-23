@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.Complex.StereographicRotation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypShape
 public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.Angle
 public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.Arctan
+public import DifferentialGeometry.Analysis.Complex.Circle
 
 @[expose] public section
 
@@ -58,9 +59,6 @@ theorem pairQ_pos_sph {t : ℝ} {ζ : ℂ} (ht : 0 < t) (h1 : 0 < ‖ζ‖ + ζ.
   have hB : 0 ≤ (1 + t ^ 2) * (1 + 2 * t * ζ.re - t ^ 2) /
       (Complex.normSq (1 + t * ζ) * sphPairNum t ζ) := by positivity
   linarith
-
-theorem eq_ofReal_re_of_im_sph {ζ : ℂ} (hY : ζ.im = 0) : ζ = (ζ.re : ℂ) := by
-  apply Complex.ext <;> simp [hY]
 
 theorem pairNum_pos_sph {t : ℝ} {ζ : ℂ} (ht : 0 < t) (hX : 0 ≤ ζ.re) (hne : ζ ≠ t)
     (hwall : ζ.im = 0 → ζ.re ≤ t) : 0 < sphPairNum t ζ := by
@@ -384,7 +382,7 @@ theorem sphCanon_add_two {z : ℂ} (h1 : 1 + conj σ.vertexOne * z ≠ 0)
 theorem re_le_of_wall_zero_sph {z : ℂ} (hz : z ∈ σ.triangle) (hY : z.im = 0) :
     z.re ≤ σ.sideTanTwo := by
   have hs2 := (sector_two_sph hs hz).1
-  rw [rotTwo_apply_sph hs, σ.vertexTwo_eq_real, DifferentialGeometry.Topology.ThreeManifold.Seifert.eq_ofReal_re_of_im_sph hY] at hs2
+  rw [rotTwo_apply_sph hs, σ.vertexTwo_eq_real, Complex.eq_ofReal_re_of_im_eq_zero hY] at hs2
   have e : -(exp ((σ.θ₂ : ℂ) * I) * ((z.re : ℂ) - σ.sideTanTwo) / (1 + σ.sideTanTwo * z.re)) =
       -(exp ((σ.θ₂ : ℂ) * I) * (((z.re - σ.sideTanTwo) / (1 + σ.sideTanTwo * z.re) : ℝ) : ℂ)) :=
           by
@@ -427,7 +425,7 @@ theorem re_le_of_wall_one_sph {z : ℂ} (hz : z ∈ σ.triangle)
     (hY : (exp (-((σ.θ₃ : ℂ) * I)) * z).im = 0) :
     (exp (-((σ.θ₃ : ℂ) * I)) * z).re ≤ σ.sideTanOne := by
   have hr := re_rotOne_nonneg_sph hs hz
-  rw [rotOne_eq_neg_sphMoeb hs, DifferentialGeometry.Topology.ThreeManifold.Seifert.eq_ofReal_re_of_im_sph hY, Complex.sphMoeb_ofReal, neg_re, ofReal_re] at hr
+  rw [rotOne_eq_neg_sphMoeb hs, Complex.eq_ofReal_re_of_im_eq_zero hY, Complex.sphMoeb_ofReal, neg_re, ofReal_re] at hr
   have hpos : 0 < 1 + σ.sideTanOne * (exp (-((σ.θ₃ : ℂ) * I)) * z).re := by
     have := mul_nonneg (tOneThree_pos_sph hs).le (re_exp_neg_mul_nonneg_sph hs hz)
     linarith
@@ -478,7 +476,7 @@ theorem re_le_of_wall_two_sph {z : ℂ} (hz : z ∈ σ.triangle) (hY : (σ.rotTw
     rw [conj_vertexTwo_sph]
     exact one_add_vertexTwo_ne_sph hs hz
   have hr := (sector_one_sph hs hz).1
-  rw [rotOne_eq_rotTwo_sph hs hc1 hc2, DifferentialGeometry.Topology.ThreeManifold.Seifert.eq_ofReal_re_of_im_sph hY, Complex.sphMoeb_ofReal, neg_im, mul_im,
+  rw [rotOne_eq_rotTwo_sph hs hc1 hc2, Complex.eq_ofReal_re_of_im_eq_zero hY, Complex.sphMoeb_ofReal, neg_im, mul_im,
     Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im, ofReal_re, ofReal_im, mul_zero,
     zero_add] at hr
   have hpos : 0 < 1 + σ.sphTOneTwo * (σ.rotTwo z).re := by

@@ -11,6 +11,8 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative
 public import Mathlib.RingTheory.Etale.Weakly
 public import Mathlib.RingTheory.Flat.TorsionFree
 public import Mathlib.RingTheory.TotallySplit
+public import DifferentialGeometry.Analysis.Complex.Circle
+public import DifferentialGeometry.Analysis.Complex.CircleRotation
 
 @[expose] public section
 
@@ -121,18 +123,12 @@ section Arc
 variable {v u : ℂ} {ϖ : ℝ} (hv : ‖v‖ < 1) (hu : ‖u‖ = 1) (hϖ0 : 0 ≤ ϖ) (hϖ1 : ϖ < 1)
 include hv hu hϖ0 hϖ1
 
-omit hv in
-theorem norm_hypArc_arg (φ : ℝ) : ‖u * ((ϖ : ℂ) * exp ((φ : ℂ) * I))‖ < 1 := by
-  rw [norm_mul, hu, one_mul, norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, mul_one, Complex.norm_real,
-    Real.norm_eq_abs, abs_of_nonneg hϖ0]
-  exact hϖ1
-
 theorem mob_hypArc (φ : ℝ) : Complex.diskMoebius v (hypArc v u ϖ φ) = u * ((ϖ : ℂ) * exp ((φ : ℂ) * I)) :=
   mob_mobInv (by have := Geometry.Hyperbolic.normSq_lt_one_of_norm_lt hv; linarith)
-    (one_add_conj_mul_ne_zero hv (norm_hypArc_arg hu hϖ0 hϖ1 φ))
+    (one_add_conj_mul_ne_zero hv (Complex.norm_mul_ofReal_mul_exp_lt_one hu hϖ0 hϖ1 φ))
 
 theorem norm_hypArc_lt_one (φ : ℝ) : ‖hypArc v u ϖ φ‖ < 1 := by
-  have h := Complex.norm_diskMoebius_lt_one (a := -v) (by rwa [norm_neg]) (norm_hypArc_arg hu hϖ0 hϖ1 φ)
+  have h := Complex.norm_diskMoebius_lt_one (a := -v) (by rwa [norm_neg]) (Complex.norm_mul_ofReal_mul_exp_lt_one hu hϖ0 hϖ1 φ)
   unfold hypArc mobInv
   rw [Complex.diskMoebius] at h
   simpa [sub_neg_eq_add] using h
@@ -146,7 +142,7 @@ theorem hcirc_hypArc (φ t : ℝ) : hcirc v (hypArc v u ϖ φ) t = hypArc v u ϖ
 
 theorem continuous_hypArc : Continuous (hypArc v u ϖ) := by
   have hd : ∀ φ : ℝ, 1 + conj v * (u * ((ϖ : ℂ) * exp ((φ : ℂ) * I))) ≠ 0 :=
-    fun φ => one_add_conj_mul_ne_zero hv (norm_hypArc_arg hu hϖ0 hϖ1 φ)
+    fun φ => one_add_conj_mul_ne_zero hv (Complex.norm_mul_ofReal_mul_exp_lt_one hu hϖ0 hϖ1 φ)
   unfold hypArc mobInv
   exact Continuous.div (by fun_prop) (by fun_prop) hd
 
@@ -261,7 +257,7 @@ include h
 theorem rotOne_hypArc {ϖ φ : ℝ} (hϖ0 : 0 ≤ ϖ) (hϖ1 : ϖ < 1) :
     σ.rotOne (hypArc σ.vertexOne (-exp ((σ.θ₃ : ℂ) * I)) ϖ φ) =
       (ϖ : ℂ) * exp ((φ : ℂ) * I) := by
-  rw [rotOne_eq_mul_mob h, mob_hypArc (norm_vertexOne_lt_one h) (norm_neg_exp σ.θ₃) hϖ0 hϖ1]
+  rw [rotOne_eq_mul_mob h, mob_hypArc (norm_vertexOne_lt_one h) (Complex.norm_neg_exp_ofReal_mul_I σ.θ₃) hϖ0 hϖ1]
   linear_combination ((ϖ : ℂ) * exp ((φ : ℂ) * I)) * Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg σ.θ₃
 
 theorem rotTwo_hypArc {ϖ φ : ℝ} (hϖ0 : 0 ≤ ϖ) (hϖ1 : ϖ < 1) :
@@ -284,7 +280,7 @@ theorem hypArcOne_valid {a b β β' : ℝ} (hβ : β < β') {ϖ φ : ℝ} (hϖ0 
         (hcirc σ.vertexOne (hypArc σ.vertexOne (-exp ((σ.θ₃ : ℂ) * I)) ϖ φ) t)) D 0 := by
   set y := hypArc σ.vertexOne (-exp ((σ.θ₃ : ℂ) * I)) ϖ φ with hy
   have hy1 : ‖y‖ < 1 :=
-    norm_hypArc_lt_one (norm_vertexOne_lt_one h) (norm_neg_exp σ.θ₃) hϖ0.le hϖ1 φ
+    norm_hypArc_lt_one (norm_vertexOne_lt_one h) (Complex.norm_neg_exp_ofReal_mul_I σ.θ₃) hϖ0.le hϖ1 φ
   have hr := rotOne_hypArc h (φ := φ) hϖ0.le hϖ1
   rw [← hy] at hr
   obtain ⟨hs1, hs2⟩ := Complex.im_pos_and_exp_neg_mul_im_neg_of_angle hϖ0 hφ0 hφ1 (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_le σ)
@@ -311,8 +307,8 @@ theorem hypArcOne_valid {a b β β' : ℝ} (hβ : β < β') {ϖ φ : ℝ} (hϖ0 
     (Or.inl hne) (Or.inl hne)
   have d12 : y ∈ domOneTwo σ := ⟨hy1, mem_pairDom t12 t12' (norm_rotTwo_lt_one h hy1)
     (Or.inl hs3.ne') (Or.inl hs3.ne')⟩
-  have hψ := norm_add_re_pos (Or.inl hs1.ne')
-  have hψ' := norm_add_re_pos (Or.inl hs2.ne)
+  have hψ := Complex.pos_norm_add_re (Or.inl hs1.ne')
+  have hψ' := Complex.pos_norm_add_re (Or.inl hs2.ne)
   have hpos1 := hpos_one_at_one h hy1
   have hpos2 := hpos_two_at_one h d12
   have hord := angleOneAtOne_le_angleTwoAtOne h d13 d12 hpos1 hpos2 hw1.le hs3.le
@@ -346,7 +342,7 @@ theorem hypArcTwo_valid {a b β β' : ℝ} (hβ : β < β') {ϖ φ : ℝ} (hϖ0 
   have d12 : y ∈ domOneTwo σ := ⟨hy1, mem_pairDom t12 t12' (norm_rotTwo_lt_one h hy1)
     (Or.inl hs1.ne') (Or.inl hs1.ne')⟩
   have d03 : y ∈ domZeroThree σ := mem_pairDom t23 t23' hy1 (Or.inl hw0'.ne') (Or.inl hw0'.ne')
-  have hψ' := norm_add_re_pos (Or.inl hs2.ne)
+  have hψ' := Complex.pos_norm_add_re (Or.inl hs2.ne)
   have hpos2 := hpos_two_at_two h d12
   have hpos0 := hpos_zero_at_two h hy1
   have hord := angleTwoAtTwo_le_angleZeroAtTwo h d12 d03 hpos2 hpos0 hs1.le hw0.le
@@ -375,7 +371,7 @@ theorem hypArcThree_valid {a b w δ : ℝ} (hw : 0 < w) (hδ : 0 < δ) {r φ : �
     (by rw [_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.norm_exp_neg_mul_sph]; exact hy1) (Or.inl hs2.ne) (Or.inl hs2.ne)
   have d03 : y ∈ domZeroThree σ := mem_pairDom (sideTwoThree_pos h) (sideTwoThree_lt_one h) hy1
     (Or.inl hs1.ne') (Or.inl hs1.ne')
-  have hψ := norm_add_re_pos (Or.inl hs1.ne')
+  have hψ := Complex.pos_norm_add_re (Or.inl hs1.ne')
   have hpos1 := hpos_one_at_three h hy1
   have hpos0 := hpos_zero_at_three h hy1
   have hord := angleOneAtThree_le_angleZeroAtThree h d13 d03 hpos1 hpos0 hw1.le hw0.le
@@ -492,7 +488,7 @@ theorem eq_of_cornerOne {a b β β' : ℝ} (hβ : β < β') {z w : ℂ} (hz : z 
     (hϖ : hd σ 0 w = hd σ 0 z)
     (hΘ : angleCornerOne σ a b β β' z = angleCornerOne σ a b β β' w) : z = w := by
   have hv := norm_vertexOne_lt_one h
-  have hu := norm_neg_exp σ.θ₃
+  have hu := Complex.norm_neg_exp_ofReal_mul_I σ.θ₃
   have hzn := norm_lt_one_of_mem h hz
   have hwn := norm_lt_one_of_mem h hw
   have hR : ∀ x : ℂ, Complex.diskMoebius σ.vertexOne x = -exp ((σ.θ₃ : ℂ) * I) * σ.rotOne x := fun x => by
@@ -967,8 +963,8 @@ theorem injOn_hypRegionLens
   have t1 := sideOneTwo_lt_one h
   have hWz := norm_rotTwo_lt_one h hzn
   have hWw := norm_rotTwo_lt_one h hwn
-  have qz := norm_mob_ofReal_sq (Geometry.Hyperbolic.one_sub_ofReal_mul_ne_zero t0 t1 hWz)
-  have qw := norm_mob_ofReal_sq (Geometry.Hyperbolic.one_sub_ofReal_mul_ne_zero t0 t1 hWw)
+  have qz := Complex.norm_diskMoebius_ofReal_sq (Geometry.Hyperbolic.one_sub_ofReal_mul_ne_zero t0 t1 hWz)
+  have qw := Complex.norm_diskMoebius_ofReal_sq (Geometry.Hyperbolic.one_sub_ofReal_mul_ne_zero t0 t1 hWw)
   rw [n0] at qw
   have hm := norm_mob_ofReal_lt_one t0 t1 hWz
   have hm0 := norm_nonneg (Complex.diskMoebius (CompactShape.sphTOneTwo σ : ℂ) (σ.rotTwo z))

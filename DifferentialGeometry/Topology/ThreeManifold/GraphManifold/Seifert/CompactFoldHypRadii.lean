@@ -6,6 +6,8 @@ public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalRadii
 public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCanon
 public import Batteries.Tactic.OpenPrivate
+public import DifferentialGeometry.Analysis.Complex.Circle
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
 import all DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
 
 @[expose] public section
@@ -30,27 +32,11 @@ theorem bracket_identity_real {t X Y r m : ℝ} (hr : r ^ 2 = X ^ 2 + Y ^ 2)
     r + m - t * (1 + r * m) = Y ^ 2 * bracketCof t X Y r m := by
   exact DifferentialGeometry.Geometry.Hyperbolic.bracket_identity_real hr hm hN h1 h2
 
-theorem norm_add_re_pos {W : ℂ} (h : W.im ≠ 0 ∨ 0 < W.re) : 0 < ‖W‖ + W.re := by
-  have h1 : |W.re| ≤ ‖W‖ := Complex.abs_re_le_norm W
-  rcases h with h | h
-  · have h2 : |W.re| < ‖W‖ := by
-      rw [← sq_lt_sq₀ (abs_nonneg _) (norm_nonneg _), sq_abs, Complex.sq_norm,
-        Complex.normSq_apply]
-      have : 0 < W.im * W.im := mul_self_pos.2 h
-      nlinarith
-    linarith [neg_abs_le W.re]
-  · linarith [le_abs_self W.re]
-
 theorem canon_add_aux {a b x y t : ℝ} (ht : Geometry.Hyperbolic.oplus x y = t) (hxy : 0 < 1 + x * y)
     (ha : 1 - a * x ≠ 0) (hb : 1 - b * y ≠ 0) :
     (a - x) / (1 - a * x) + (b - y) / (1 - b * y) =
       (1 + x * y) / ((1 - a * x) * (1 - b * y)) * (a + b - t * (1 + a * b)) := by
   exact DifferentialGeometry.Geometry.Hyperbolic.canon_add_aux ht hxy ha hb
-
-theorem norm_mob_ofReal_sq {t : ℝ} {W : ℂ} (h : 1 - (t : ℂ) * W ≠ 0) :
-    ‖Complex.diskMoebius (t : ℂ) W‖ ^ 2 * ((1 - t * W.re) ^ 2 + t ^ 2 * W.im ^ 2) =
-      (W.re - t) ^ 2 + W.im ^ 2 := by
-  exact Complex.norm_diskMoebius_ofReal_sq h
 
 def pairCof (t a b : ℝ) (W : ℂ) : ℝ :=
   (1 + a * b) / ((1 - ‖W‖ * a) * (1 - ‖Complex.diskMoebius (t : ℂ) W‖ * b)) *
@@ -80,12 +66,12 @@ theorem pairCof_pos {t a b : ℝ} (ht0 : 0 < t) (ht1 : t < 1) (ha0 : 0 < a) (ha1
 
 theorem mem_pairDom {t : ℝ} (ht0 : 0 < t) (ht1 : t < 1) {W : ℂ} (hW : ‖W‖ < 1)
     (h1 : W.im ≠ 0 ∨ 0 < W.re) (h2 : W.im ≠ 0 ∨ W.re < t) : W ∈ pairDom t := by
-  refine ⟨hW, norm_add_re_pos h1, ?_⟩
+  refine ⟨hW, Complex.pos_norm_add_re h1, ?_⟩
   have hX : W.re < 1 := lt_of_le_of_lt (Complex.re_le_norm W) hW
   have hm0 := norm_nonneg (Complex.diskMoebius (t : ℂ) W)
   rcases h2 with h2 | h2
   · exact Geometry.Hyperbolic.bracket_den_pos_of_im_ne_zero ht0 ht1 hX h2 hm0
-      (by linear_combination norm_mob_ofReal_sq (Geometry.Hyperbolic.one_sub_ofReal_mul_ne_zero ht0 ht1 hW))
+      (by linear_combination Complex.norm_diskMoebius_ofReal_sq (Geometry.Hyperbolic.one_sub_ofReal_mul_ne_zero ht0 ht1 hW))
   · exact Geometry.Hyperbolic.bracket_den_pos_of_re_lt ht0 ht1 hX h2 hm0
 
 variable (σ : CompactShape)
@@ -299,7 +285,7 @@ theorem mem_domZeroThree {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) (h2 :
     · right
       by_contra hc
       push Not at hc
-      have hx : z = (z.re : ℂ) := eq_ofReal_re_of_im_sph hi
+      have hx : z = (z.re : ℂ) := Complex.eq_ofReal_re_of_im_eq_zero hi
       rcases hc.lt_or_eq with hc | hc
       · have hw := hz.2 2
         rw [hx, wallSide_two_ofReal h] at hw
@@ -349,7 +335,7 @@ theorem mem_domOneThree {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) (h1 : 
     · right
       by_contra hc
       push Not at hc
-      have hx : W = (W.re : ℂ) := eq_ofReal_re_of_im_sph hi
+      have hx : W = (W.re : ℂ) := Complex.eq_ofReal_re_of_im_eq_zero hi
       rcases hc.lt_or_eq with hc | hc
       · have hw := hz.2 2
         have hr := wallSide_two_ray h W.re
@@ -396,7 +382,7 @@ theorem mem_domOneTwo {z : ℂ} (hz : z ∈ σ.triangle) (h1 : z ≠ σ.vertexOn
     · right
       by_contra hc
       push Not at hc
-      have hx : W = (W.re : ℂ) := eq_ofReal_re_of_im_sph hi
+      have hx : W = (W.re : ℂ) := Complex.eq_ofReal_re_of_im_eq_zero hi
       rcases hc.lt_or_eq with hc | hc
       · have hr1 : W.re < 1 := lt_of_le_of_lt (Complex.re_le_norm W) hW1
         have hone := (sector_one h hz).1

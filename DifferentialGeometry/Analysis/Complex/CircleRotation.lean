@@ -81,6 +81,9 @@ theorem norm_exp_two_mul_ofReal_mul_I (x : ℝ) : ‖exp (2 * (x : ℂ) * I)‖ 
   rw [show 2 * (x : ℂ) * I = ((2 * x : ℝ) : ℂ) * I by push_cast; ring,
     _root_.Complex.norm_exp_ofReal_mul_I]
 
+theorem norm_neg_exp_ofReal_mul_I (x : ℝ) : ‖-exp ((x : ℂ) * I)‖ = 1 := by
+  rw [norm_neg, _root_.Complex.norm_exp_ofReal_mul_I]
+
 theorem hasDerivAt_mul_exp_I (ζ : ℂ) :
     HasDerivAt (fun t : ℝ => ζ * exp ((t : ℂ) * I)) (ζ * I) 0 := by
   have h := ((Complex.ofRealCLM.hasDerivAt (x := (0 : ℝ))).mul_const I).cexp.const_mul ζ

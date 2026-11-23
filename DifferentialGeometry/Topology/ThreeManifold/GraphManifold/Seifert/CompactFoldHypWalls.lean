@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypBlend
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypPreFold
 public import DifferentialGeometry.Topology.GroupAction.Involution
+public import DifferentialGeometry.Analysis.Complex.Circle
 
 @[expose] public section
 
@@ -272,7 +273,7 @@ theorem lensCoord_of_wallZero {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSi
   have hW : σ.rotTwo z = exp ((σ.θ₂ : ℂ) * I) * u := by
     rw [hu, ← mul_assoc, Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg, one_mul]
   have hn : ‖σ.rotTwo z‖ = u.re := by
-    rw [hW, norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, one_mul, eq_ofReal_re_of_im_sph him,
+    rw [hW, norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, one_mul, Complex.eq_ofReal_re_of_im_eq_zero him,
       Complex.norm_real, Real.norm_eq_abs, ofReal_re, abs_of_nonneg hre]
   have hd1 : hd σ 1 z = u.re := by
     change ‖Complex.diskMoebius σ.vertexTwo z‖ = u.re
@@ -294,7 +295,7 @@ theorem lensCoord_of_wallOne {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSid
       (Complex.normSq_pos.2 (one_sub_conj_vertexOne_mul_ne_zero h hz1)).ne'
   have hre : 0 ≤ (σ.rotOne z).re := Complex.re_nonneg_of_im_exp_neg_mul_nonpos (CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ) hs.1 hs.2
   have hn : ‖σ.rotOne z‖ = (σ.rotOne z).re := by
-    rw [eq_ofReal_re_of_im_sph him, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hre, ofReal_re]
+    rw [Complex.eq_ofReal_re_of_im_eq_zero him, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hre, ofReal_re]
   have hd0 : hd σ 0 z = (σ.rotOne z).re := by
     change ‖Complex.diskMoebius σ.vertexOne z‖ = _
     rw [← norm_rotOne h, hn]

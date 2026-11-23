@@ -231,10 +231,6 @@ theorem rotOne_eq_mul_mob (z : ℂ) :
     σ.rotOne z = -exp (-((σ.θ₃ : ℂ) * I)) * diskMoebius σ.vertexOne z := by
   rw [CompactShape.rotOne, CompactShape.disc_eq_mob h, neg_mul]
 
-omit h in
-theorem norm_neg_exp (x : ℝ) : ‖-exp ((x : ℂ) * I)‖ = 1 := by
-  rw [norm_neg, _root_.Complex.norm_exp_ofReal_mul_I]
-
 theorem normSq_vertexTwo_ne_one : normSq σ.vertexTwo ≠ 1 := by
   have h1 := Geometry.Hyperbolic.normSq_lt_one_of_norm_lt (norm_vertexTwo_lt_one h)
   exact h1.ne
@@ -254,7 +250,7 @@ theorem rotOne_eq_mob_rotTwo {z : ℂ} (hz : ‖z‖ < 1) :
       diskMoebius σ.vertexOne z *
         ((1 - σ.vertexTwo * conj σ.vertexOne) / (1 - conj σ.vertexTwo * σ.vertexOne)) := by
     exact Complex.diskMoebius_cocycle (normSq_vertexTwo_ne_one h) h1 h2 h3
-  rw [rotTwo_eq_mul_mob h, ← ht, Complex.diskMoebius_mul_mul (norm_neg_exp σ.θ₂), hm, rotOne_eq_mul_mob h,
+  rw [rotTwo_eq_mul_mob h, ← ht, Complex.diskMoebius_mul_mul (Complex.norm_neg_exp_ofReal_mul_I σ.θ₂), hm, rotOne_eq_mul_mob h,
     (show conj σ.vertexTwo = σ.vertexTwo from Complex.conj_ofReal _)]
   have hk := one_sub_mul_vertex_eq h
   have h1' : 1 - σ.vertexTwo * σ.vertexOne ≠ 0 := by rwa [(show conj σ.vertexTwo = σ.vertexTwo from Complex.conj_ofReal _)] at h1
@@ -351,7 +347,7 @@ theorem norm_lt_one_of_mem {z : ℂ} (hz : z ∈ σ.triangle) : ‖z‖ < 1 := b
   simpa using h1
 
 theorem norm_rotTwo_lt_one {z : ℂ} (hz : ‖z‖ < 1) : ‖σ.rotTwo z‖ < 1 := by
-  rw [rotTwo_eq_mul_mob h, norm_mul, norm_neg_exp, one_mul]
+  rw [rotTwo_eq_mul_mob h, norm_mul, Complex.norm_neg_exp_ofReal_mul_I, one_mul]
   exact Complex.norm_diskMoebius_lt_one (norm_vertexTwo_lt_one h) hz
 
 theorem norm_rotOne_lt_one {z : ℂ} (hz : ‖z‖ < 1) : ‖σ.rotOne z‖ < 1 := by
@@ -359,7 +355,7 @@ theorem norm_rotOne_lt_one {z : ℂ} (hz : ‖z‖ < 1) : ‖σ.rotOne z‖ < 1 
   exact Complex.norm_diskMoebius_lt_one (norm_vertexOne_lt_one h) hz
 
 theorem norm_rotTwo (z : ℂ) : ‖σ.rotTwo z‖ = ‖diskMoebius σ.vertexTwo z‖ := by
-  rw [rotTwo_eq_mul_mob h, norm_mul, norm_neg_exp, one_mul]
+  rw [rotTwo_eq_mul_mob h, norm_mul, Complex.norm_neg_exp_ofReal_mul_I, one_mul]
 
 theorem norm_rotOne (z : ℂ) : ‖σ.rotOne z‖ = ‖diskMoebius σ.vertexOne z‖ := by
   rw [rotOne_eq_mul_mob h, norm_mul, Complex.norm_neg_exp_neg_ofReal_mul_I, one_mul]

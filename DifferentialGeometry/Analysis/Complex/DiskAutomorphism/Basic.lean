@@ -40,6 +40,17 @@ theorem diskMoebius_denominator_ne_zero {a z : ℂ} (ha : ‖a‖ < 1) (hz : ‖
   rw [← h, norm_one] at ht
   exact (lt_irrefl 1) ht
 
+theorem one_sub_conj_mul_ofReal_mul_exp_ne_zero {a u : ℂ} (ha : ‖a‖ ≤ 1) (hu : ‖u‖ = 1)
+    {ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1) (φ : ℝ) :
+    1 - conj a * (u * ((ρ : ℂ) * exp ((φ : ℂ) * I))) ≠ 0 := by
+  intro h0
+  rw [sub_eq_zero] at h0
+  have hn := congrArg norm h0
+  rw [norm_one, norm_mul, norm_mul, norm_mul, Complex.norm_conj, hu,
+    _root_.Complex.norm_exp_ofReal_mul_I, Complex.norm_real, Real.norm_eq_abs,
+    abs_of_nonneg hρ0] at hn
+  nlinarith [norm_nonneg a]
+
 theorem one_sub_ne_zero_of_norm_lt_one {w : ℂ} (h : ‖w‖ < 1) : 1 - w ≠ 0 := by
   intro h0
   have : w = 1 := by linear_combination -h0
@@ -445,6 +456,10 @@ theorem diskMoebius_ofReal_neg_conj (t : ℝ) (Z : ℂ) :
     map_add, map_one, map_mul]
   rw [← neg_div]
   congr 1 <;> ring
+
+theorem norm_diskMoebius_ofReal_neg_conj (t : ℝ) (Z : ℂ) :
+    ‖diskMoebius (t : ℂ) (-conj Z)‖ = ‖diskMoebius (-(t : ℂ)) Z‖ := by
+  rw [diskMoebius_ofReal_neg_conj, norm_neg, Complex.norm_conj]
 
 theorem diskMoebius_re_ofReal_neg_conj (t : ℝ) (Z : ℂ) :
     (diskMoebius (t : ℂ) (-conj Z)).re = -(diskMoebius (-(t : ℂ)) Z).re := by

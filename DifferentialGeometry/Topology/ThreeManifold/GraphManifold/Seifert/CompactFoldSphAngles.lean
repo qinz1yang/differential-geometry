@@ -8,6 +8,7 @@ public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 public import DifferentialGeometry.Analysis.Calculus.TwoCircleAngle
 public import DifferentialGeometry.Analysis.Complex.StereographicRotationSmooth
 public import DifferentialGeometry.Analysis.Complex.NormSq
+public import DifferentialGeometry.Analysis.Complex.Circle
 
 @[expose] public section
 
@@ -91,7 +92,7 @@ theorem re_lt_of_pairDom_im_zero {t : ℝ} {ζ : ℂ} (hζ : ζ ∈ sphPairDom t
   obtain ⟨-, h2, h3, -, -, -⟩ := hζ
   by_contra hc
   push Not at hc
-  have hz : ζ = (ζ.re : ℂ) := eq_ofReal_re_of_im_sph hY
+  have hz : ζ = (ζ.re : ℂ) := Complex.eq_ofReal_re_of_im_eq_zero hY
   have hm : ‖sphMoeb t ζ‖ = (ζ.re - t) / (1 + t * ζ.re) := by
     rw [hz, Complex.sphMoeb_ofReal, ofReal_re, Complex.norm_real, Real.norm_eq_abs,
       abs_of_nonneg (div_nonneg (by linarith) h2.le)]
@@ -526,7 +527,7 @@ theorem exists_hasDerivAt_sphAngleZeroAtTwo {z : ℂ} (hz : z ∈ σ.sphDomZero)
   refine ⟨_, ?_, h⟩
   split_ifs with hw
   · have hx := re_lt_of_pairDom_im_zero hz hw
-    have hzr : z = (z.re : ℂ) := eq_ofReal_re_of_im_sph hw
+    have hzr : z = (z.re : ℂ) := Complex.eq_ofReal_re_of_im_eq_zero hw
     set x := z.re
     set t := σ.sideTanTwo
     have h2 : 0 < 1 + t * x := hz.2.1
@@ -670,7 +671,7 @@ theorem exists_hasDerivAt_sphAngleOneAtOne {z : ℂ} (hz : z ∈ σ.sphDomOne)
         linarith
       have hX0 := DifferentialGeometry.Topology.ThreeManifold.Seifert.re_pos_of_im_eq_zero_sph hz.1 hY
       have hXt := re_lt_of_pairDom_im_zero hz hY
-      rw [rotOne_eq_neg_sphMoeb hs, eq_ofReal_re_of_im_sph hY, Complex.sphMoeb_ofReal, neg_re, ofReal_re]
+      rw [rotOne_eq_neg_sphMoeb hs, Complex.eq_ofReal_re_of_im_eq_zero hY, Complex.sphMoeb_ofReal, neg_re, ofReal_re]
       have h2' : 0 < 1 + σ.sideTanOne * (exp (-((σ.θ₃ : ℂ) * I)) * z).re := hz.2.1
       rw [neg_pos]
       exact div_neg_of_neg_of_pos (by linarith) h2'
@@ -804,7 +805,7 @@ theorem exists_hasDerivAt_sphAngleTwoAtOne {z : ℂ} (hz : z ∈ σ.sphDomTwo)
       have hX0 := DifferentialGeometry.Topology.ThreeManifold.Seifert.re_pos_of_im_eq_zero_sph hz.2.2.1 hY
       have hXt := re_lt_of_pairDom_im_zero hz.2.2 hY
       have h2' : 0 < 1 + σ.sphTOneTwo * (σ.rotTwo z).re := hz.2.2.2.1
-      rw [hcdef, rotOne_eq_rotTwo_sph hs hv1 hv2, eq_ofReal_re_of_im_sph hY, Complex.sphMoeb_ofReal,
+      rw [hcdef, rotOne_eq_rotTwo_sph hs hv1 hv2, Complex.eq_ofReal_re_of_im_eq_zero hY, Complex.sphMoeb_ofReal,
         map_neg, map_mul, Complex.conj_ofReal, Geometry.Euclidean.EuclidShape.conj_exp_mul_I, mul_neg, ← mul_assoc,
         Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg, one_mul, neg_re, ofReal_re, neg_pos]
       exact div_neg_of_neg_of_pos (by linarith) h2'
