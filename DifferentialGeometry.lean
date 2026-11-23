@@ -13220,7 +13220,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.Kap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.KappaNoncollapsingTowerSeedWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.KappaRegionalNoncollapsingTower
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.ProfileAlign
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.WideAlign
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.WideAt
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.WindowGlue
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.WindowGlueSeedScale
