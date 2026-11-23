@@ -37,9 +37,6 @@ private def weight (c t : ℝ) : ℝ := (t + c) ^ (-(3 / 4 : ℝ))
 
 private def primitive (c t : ℝ) : ℝ := 8 * Real.pi * (t + c) ^ (1 / 4 : ℝ)
 
-private theorem weight_pos {c t : ℝ} (ht : 0 < t + c) : 0 < weight c t :=
-  Real.rpow_pos_of_pos ht _
-
 private theorem hasDerivAt_weight {c t : ℝ} (ht : 0 < t + c) :
     HasDerivAt (weight c) (-(3 * weight c t) / (4 * (t + c))) t := by
   apply (((hasDerivAt_id t).add_const c).rpow_const
@@ -88,7 +85,8 @@ private theorem weighted_dini {c H : ℝ} {E : Set ℝ} {W : ℝ → ℝ}
   have htc : 0 < t + c := add_pos_of_nonneg_of_pos ht.1 h.c_pos
   have hd := upperRightDiniLE_mul_add (hasDerivAt_weight htc)
     (hasDerivAt_primitive htc)
-    ((h.right_continuous t ht).mono Ioi_subset_Ici_self) (weight_pos htc) (h.dini t ht htE)
+    ((h.right_continuous t ht).mono Ioi_subset_Ici_self)
+      (show 0 < weight c t from Real.rpow_pos_of_pos htc (-(3/4 : ℝ))) (h.dini t ht htE)
   have hzero : weight c t * (-2 * Real.pi + 3 * W t / (4 * (t + c))) +
       (-(3 * weight c t) / (4 * (t + c))) * W t +
       2 * Real.pi * weight c t = 0 := by ring
@@ -109,7 +107,8 @@ private theorem weighted_incoming_jump {c H : ℝ} {E : Set ℝ} {W : ℝ → �
     ((hasDerivAt_primitive hec).continuousAt.tendsto.mono_left nhdsWithin_le_nhds)
   have hp0 : ∀ᶠ s in 𝓝[<] e, (0 : EReal) ≤ (weight c s : EReal) := by
     filter_upwards [Ioo_mem_nhdsLT heH.1] with s hs
-    exact_mod_cast (weight_pos (add_pos hs.1 h.c_pos)).le
+    exact_mod_cast (show 0 ≤ weight c s from
+      (Real.rpow_pos_of_pos (add_pos hs.1 h.c_pos) (-(3/4 : ℝ))).le)
   have hW0 : ∀ᶠ s in 𝓝[<] e, (0 : EReal) ≤ (W s : EReal) := by
     filter_upwards [Ioo_mem_nhdsLT heH.1] with s hs
     exact_mod_cast h.nonneg s ⟨hs.1.le, hs.2.le.trans heH.2⟩
@@ -120,7 +119,8 @@ private theorem weighted_incoming_jump {c H : ℝ} {E : Set ℝ} {W : ℝ → �
     (v := fun s => (primitive c s : EReal)) (f := 𝓝[<] e)
   rw [hq.liminf_eq] at hsum
   have hp_nonneg : (0 : EReal) ≤ (weight c e : EReal) := by
-    exact_mod_cast (weight_pos hec).le
+    exact_mod_cast (show 0 ≤ weight c e from
+      (Real.rpow_pos_of_pos hec (-(3/4 : ℝ))).le)
   calc
     (scalarWeightedWidth c W e : EReal) =
         (weight c e : EReal) * (W e : EReal) + (primitive c e : EReal) := by
@@ -181,14 +181,17 @@ theorem scalarComparison_incoming_limit {c H : ℝ} {E : Set ℝ} {W : ℝ → �
       (hasDerivAt_weight hec).continuousAt.tendsto.mono_left nhdsWithin_le_nhds
     have hq : Tendsto (primitive c) (𝓝[<] e) (𝓝 (primitive c e)) :=
       (hasDerivAt_primitive hec).continuousAt.tendsto.mono_left nhdsWithin_le_nhds
-    have hquot := (hL.sub hq).div hp (weight_pos hec).ne'
+    have hquot := (hL.sub hq).div hp
+      (show weight c e ≠ 0 from (Real.rpow_pos_of_pos hec (-(3/4 : ℝ))).ne')
     apply hquot.congr'
     filter_upwards [Ioo_mem_nhdsLT heH.1] with s hs
-    have hp_ne := (weight_pos (add_pos hs.1 h.c_pos)).ne'
+    have hp_ne := (show weight c s ≠ 0 from
+      (Real.rpow_pos_of_pos (add_pos hs.1 h.c_pos) (-(3/4 : ℝ))).ne')
     change (weight c s * W s + primitive c s - primitive c s) / weight c s = W s
     field_simp [hp_ne]
     ring
-  · apply (le_div_iff₀ (weight_pos hec)).mpr
+  · apply (le_div_iff₀ (show 0 < weight c e from
+      Real.rpow_pos_of_pos hec (-(3/4 : ℝ)))).mpr
     change weight c e * W e + primitive c e ≤ L at heL
     nlinarith
 
