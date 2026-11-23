@@ -17,10 +17,4 @@ theorem potential_density (n : ℕ) {tau : ℝ} (htau : 0 < tau) (f : M → ℝ)
   simp only [perelmanPotential, perelmanDensity]
   rw [mul_div_cancel_left₀ _ hpref, Real.log_exp, neg_neg]
 
-theorem perelmanDensity_injective (n : ℕ) {tau : ℝ} (htau : 0 < tau) :
-    Function.Injective (perelmanDensity (M := M) n tau) := by
-  intro f g h
-  have hh := congrArg (perelmanPotential n tau) h
-  simpa only [potential_density n htau] using hh
-
 end DifferentialGeometry.RicciFlow.Entropy
