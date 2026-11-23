@@ -1993,7 +1993,6 @@ public import DifferentialGeometry.Analysis.Heat.Parametrix.DiagonalAsymptotics
 public import DifferentialGeometry.Analysis.Heat.Parametrix.KernelComparison
 public import DifferentialGeometry.Analysis.Heat.Parametrix.ParameterCoefficientBounds
 public import DifferentialGeometry.Analysis.Heat.Parametrix.ResidualBound
-public import DifferentialGeometry.Analysis.Heat.Parametrix.UniformBound
 public import DifferentialGeometry.Analysis.Heat.Parametrix.WeightedDiagonalAsymptotics
 public import DifferentialGeometry.Analysis.Heat.Semigroup.Defs
 public import DifferentialGeometry.Analysis.Heat.Semigroup.Generator
