@@ -363,18 +363,6 @@ theorem exists_mixed_covariant_component_bound {r₀ : ℕ} {u : Set M} (hu : Is
     two_index_recurrence_uniform_bound_nonneg L (fun k => oneStepConst B k (r₀ + L)) K,
     mixed_covariant_component_bound hu frame chrH hframe hchrH B hB L K hK0⟩
 
-private theorem chain_le (V Q : ℕ → Real) (N : ℕ)
-    (hstep : ∀ i, i < N → V i ≤ V (i + 1) + Q i) :
-    V 0 ≤ V N + ∑ i ∈ Finset.range N, Q i := by
-  induction N with
-  | zero => simp
-  | succ n ih =>
-    have h1 : V 0 ≤ V n + ∑ i ∈ Finset.range n, Q i :=
-      ih fun i hi => hstep i (by omega)
-    have h2 : V n ≤ V (n + 1) + Q n := hstep n (by omega)
-    rw [Finset.sum_range_succ]
-    linarith
-
 def mixedDescentConst (r₀ N : ℕ) (B : ℕ → Real) (C₂ K : Real) : Real :=
   K + (N : Real) *
     ((((r₀ + N : ℕ) : Real) * (1 + ∑ c ∈ Finset.range N, B c) * C₂) +
@@ -539,15 +527,25 @@ theorem mixed_descent_bound {r₀ : ℕ} {u : Set M} (hu : IsOpen u)
         (((r₀ + N : ℕ) : Real) *
             (compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH (Metric.Convergence.christoffelDifferenceField chrG chrH) (N - 1) x) +
               ∑ c ∈ Finset.range N, B c) * C₂ +
-          (∑ k ∈ Finset.range N, oneStepConst B k (r₀ + N)) * ((N : Real) * C₂)) :=
-    chain_le
-      (fun i => compL2 (iterCovComp (I := I) frame chrH
-        (iterCovComp (I := I) frame chrG T i) (N - i) x))
-      (fun _ => ((r₀ + N : ℕ) : Real) *
-          (compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH (Metric.Convergence.christoffelDifferenceField chrG chrH) (N - 1) x) +
-            ∑ c ∈ Finset.range N, B c) * C₂ +
-        (∑ k ∈ Finset.range N, oneStepConst B k (r₀ + N)) * ((N : Real) * C₂))
-      N hstep
+          (∑ k ∈ Finset.range N, oneStepConst B k (r₀ + N)) * ((N : Real) * C₂)) := by
+    let V : ℕ → Real := fun i => compL2 (iterCovComp (I := I) frame chrH
+      (iterCovComp (I := I) frame chrG T i) (N - i) x)
+    let Q : ℕ → Real := fun _ => ((r₀ + N : ℕ) : Real) *
+        (compL2 (Metric.Convergence.iterCovCompU (I := I) frame chrH (Metric.Convergence.christoffelDifferenceField chrG chrH) (N - 1) x) +
+          ∑ c ∈ Finset.range N, B c) * C₂ +
+      (∑ k ∈ Finset.range N, oneStepConst B k (r₀ + N)) * ((N : Real) * C₂)
+    have h : ∀ N' : ℕ, (∀ i, i < N' → V i ≤ V (i + 1) + Q i) →
+        V 0 ≤ V N' + ∑ i ∈ Finset.range N', Q i := by
+      intro N' hstep'
+      induction N' with
+      | zero => simp
+      | succ n ih =>
+        have h1 : V 0 ≤ V n + ∑ i ∈ Finset.range n, Q i :=
+          ih fun i hi => hstep' i (by omega)
+        have h2 : V n ≤ V (n + 1) + Q n := hstep' n (by omega)
+        rw [Finset.sum_range_succ]
+        linarith
+    exact h N hstep
   rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul] at hchain
   have hVN : compL2 (iterCovComp (I := I) frame chrH
       (iterCovComp (I := I) frame chrG T N) (N - N) x) ≤ K := by
