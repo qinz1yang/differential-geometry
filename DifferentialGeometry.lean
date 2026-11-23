@@ -2865,7 +2865,6 @@ public import DifferentialGeometry.Analysis.Multilinear.Alternating.Wedge
 public import DifferentialGeometry.Analysis.Multilinear.Basic
 public import DifferentialGeometry.Analysis.Multilinear.BilinearForm
 public import DifferentialGeometry.Analysis.Multilinear.Composition
-public import DifferentialGeometry.Analysis.Multilinear.Contraction.Curvature
 public import DifferentialGeometry.Analysis.Multilinear.Contraction.ProductRules
 public import DifferentialGeometry.Analysis.Multilinear.Coordinates.CurvatureAction
 public import DifferentialGeometry.Analysis.Multilinear.Coordinates.ModelBasis
@@ -4898,7 +4897,6 @@ public import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.Transvers
 public import DifferentialGeometry.Analysis.Spectral.FredholmAlternative
 public import DifferentialGeometry.Analysis.Spectral.HamiltonBlockCoercivity
 public import DifferentialGeometry.Analysis.Spectral.HamiltonGram
-public import DifferentialGeometry.Analysis.Spectral.HamiltonTraceContractions
 public import DifferentialGeometry.Analysis.Spectral.HamiltonTraceQuadratic
 public import DifferentialGeometry.Analysis.Spectral.HeatTrace
 public import DifferentialGeometry.Analysis.Spectral.HilbertBasisCoefficientBound
