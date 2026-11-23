@@ -78,7 +78,6 @@ private lemma real_split_triple_bound {S AB A B C R : ℝ}
     S ≤ 4 * R ^ 2 + 4 * R ^ 2 + 2 * R ^ 2 := by
   linarith
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in

@@ -61,7 +61,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 noncomputable def trilinFormToModel (F : Type*) [NormedAddCommGroup F]
     [NormedSpace ℝ F] (B : F →L[ℝ] F →L[ℝ] F →L[ℝ] ℝ) :
