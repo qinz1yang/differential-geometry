@@ -46,18 +46,15 @@ def cStar : rows.circle.Base :=
     rw [this]
     norm_num⟩, trivial⟩
 
-theorem qOfBase_cStar : qOfBase cStar.1 = qStar :=
-  modelPlaneComplex.apply_symm_apply _
-
 theorem norm_cStar : ‖qOfBase cStar.1‖ ^ 2 = 49 / 64 := by
-  rw [qOfBase_cStar, Complex.sq_norm, Complex.normSq_apply]
+  rw [show qOfBase cStar.1 = qStar from modelPlaneComplex.apply_symm_apply _, Complex.sq_norm, Complex.normSq_apply]
   change (0 : ℝ) * 0 + 7 / 8 * (7 / 8) = 49 / 64
   norm_num
 
 theorem cStar_mem_cbase : cStar ∈ rows.circle.cbase := by
   change (5 / 8 ≤ ‖qOfBase cStar.1‖ ^ 2 ∧ ‖qOfBase cStar.1‖ ^ 2 ≤ 15 / 16 ∧
     (qOfBase cStar.1).re ≤ 4 / 5)
-  rw [norm_cStar, qOfBase_cStar]
+  rw [norm_cStar, show qOfBase cStar.1 = qStar from modelPlaneComplex.apply_symm_apply _]
   change 5 / 8 ≤ (49 / 64 : ℝ) ∧ (49 / 64 : ℝ) ≤ 15 / 16 ∧ (0 : ℝ) ≤ 4 / 5
   norm_num
 
@@ -78,7 +75,7 @@ theorem region_nonempty : ∃ p : Wc.Carrier, p ∈ rows.circle.region ∧
     exact cStar_mem_cbase
   refine ⟨x, hreg, region_subset_domain hreg, ?_, ?_⟩
   · obtain ⟨-, hs⟩ := mem_fibre.1 hx
-    rw [hs, qOfBase_cStar]
+    rw [hs, show qOfBase cStar.1 = qStar from modelPlaneComplex.apply_symm_apply _]
   · rw [fibre_height cStar x hx, norm_cStar]
     norm_num
 
