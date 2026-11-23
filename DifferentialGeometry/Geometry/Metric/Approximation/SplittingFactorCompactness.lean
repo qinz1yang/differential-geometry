@@ -141,9 +141,9 @@ theorem eventually_ball_subset_image_of_partialDiffeomorph
     (hexh : ∀ C : Set N, IsCompact C → ∀ᶠ i in atTop, C ⊆ (j i).source)
     (hdist : ∀ R ε : ℝ, 0 < ε → ∀ᶠ i in atTop, ∀ x ∈ ball q R, ∀ y ∈ ball q R,
       |dist (j i x) (j i y) - dist x y| < ε) :
-    ∀ a b : ℝ, 0 < a → a < b → ∀ᶠ i in atTop,
+    ∀ a b : ℝ, a < b → ∀ᶠ i in atTop,
       ball (j i q) a ⊆ (j i : N → X i) '' ball q b := by
-  intro a b _ hab
+  intro a b hab
   have hloc : ∀ᶠ i in atTop,
       IsLocalDiffeomorphOn I I (K : ℕ∞ω) (j i : N → X i) (ball q b) := by
     filter_upwards [hexh (closedBall q b) (isCompact_closedBall q b)] with i hi
