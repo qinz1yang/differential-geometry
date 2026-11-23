@@ -7462,7 +7462,6 @@ public import DifferentialGeometry.Geometry.Collapse.SplittingCompatibility.Cois
 public import DifferentialGeometry.Geometry.Collapse.SplittingCompatibility.RiemannianOverlapBindings
 public import DifferentialGeometry.Geometry.Collapse.StaticCounterexamples
 public import DifferentialGeometry.Geometry.Collapse.StaticRegister
-public import DifferentialGeometry.Geometry.Collapse.StaticRegisterApplications
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterBranchOuts
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChain
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCaps
