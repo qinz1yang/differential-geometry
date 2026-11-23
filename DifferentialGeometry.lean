@@ -13020,7 +13020,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarDeriva
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarEscape
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarEscapeAtNeck
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarEscapeAtNeckWithModelBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarMismatchExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarNegDefect
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarNonnegativeBranch
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarNonnegativeHistory
