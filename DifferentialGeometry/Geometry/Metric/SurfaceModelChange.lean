@@ -47,27 +47,25 @@ namespace DifferentialGeometry.Geometry
 local notation "MM2" => DifferentialGeometry.Topology.Morse.MorseModel 2
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-def surfaceModelEquiv : MM2 ≃L[ℝ] E2 := (EuclideanSpace.equiv (Fin 2) ℝ).symm
-
 abbrev surfaceModel : ModelWithCorners ℝ E2 MM2 :=
-  𝓘(ℝ, MM2).transContinuousLinearEquiv surfaceModelEquiv
+  𝓘(ℝ, MM2).transContinuousLinearEquiv ((EuclideanSpace.equiv (Fin 2) ℝ).symm)
 
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace MM2 N] [IsManifold 𝓘(ℝ, MM2) ∞ N]
   [T2Space N]
 
 variable (N) in
 def toSurfaceModel : N ≃ₘ⟮𝓘(ℝ, MM2), surfaceModel⟯ N :=
-  ContinuousLinearEquiv.toTransContinuousLinearEquiv 𝓘(ℝ, MM2) N surfaceModelEquiv
+  ContinuousLinearEquiv.toTransContinuousLinearEquiv 𝓘(ℝ, MM2) N ((EuclideanSpace.equiv (Fin 2) ℝ).symm)
 
 theorem toSurfaceModel_metric (g : SmoothRiemannianMetric 𝓘(ℝ, MM2) N) :
     Diffeomorph.pullbackMetricCross g (toSurfaceModel N).symm =
-      g.transContinuousLinearEquiv surfaceModelEquiv :=
+      g.transContinuousLinearEquiv ((EuclideanSpace.equiv (Fin 2) ℝ).symm) :=
   rfl
 
 theorem pullback_toSurfaceModel_metric (g : SmoothRiemannianMetric 𝓘(ℝ, MM2) N) :
     Diffeomorph.pullbackMetricCross (Diffeomorph.pullbackMetricCross g (toSurfaceModel N).symm)
       (toSurfaceModel N) = g :=
-  SmoothRiemannianMetric.pullback_transContinuousLinearEquiv g surfaceModelEquiv
+  SmoothRiemannianMetric.pullback_transContinuousLinearEquiv g ((EuclideanSpace.equiv (Fin 2) ℝ).symm)
 
 theorem toSurfaceModel_scalar (g : SmoothRiemannianMetric 𝓘(ℝ, MM2) N) (x : N) :
     metricScalarAt (Diffeomorph.pullbackMetricCross g (toSurfaceModel N).symm) x =
