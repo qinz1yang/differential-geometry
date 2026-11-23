@@ -8813,7 +8813,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseBirth
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseJacobiLinearFrame
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseJacobiVariation
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhasePhysicalFrame
-public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhysicalBirthRank
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhysicalBirthRatio
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhysicalDomain
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhysicalIndex
