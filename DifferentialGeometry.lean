@@ -26637,6 +26637,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.CappedCoreCylinderGlui
 public import DifferentialGeometry.Topology.ThreeManifold.CappingCover
 public import DifferentialGeometry.Topology.ThreeManifold.ChartSimplexBlend
 public import DifferentialGeometry.Topology.ThreeManifold.ChartSphereBall
+public import DifferentialGeometry.Topology.ThreeManifold.CircleFactorTopology
 public import DifferentialGeometry.Topology.ThreeManifold.CircleFibre
 public import DifferentialGeometry.Topology.ThreeManifold.Closed
 public import DifferentialGeometry.Topology.ThreeManifold.ClosedOrientedStage
