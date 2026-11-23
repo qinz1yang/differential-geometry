@@ -35,14 +35,6 @@ noncomputable def loweredCompose
       DifferentialGeometry.Tensor.Tensor0SRiemannian.chartTrivializationLinearMapSymm
         (I := I) (M := M) α b)
 
-lemma loweredCompose_zero
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α b : M) :
-    loweredCompose (I := I) (M := M) g r s α b (0 : TensorRSModel r s ℝ E) =
-      (0 : Tensor0SModel (r + s) ℝ E) := by
-  unfold loweredCompose
-  rw [ContinuousLinearMap.map_zero]
-  rfl
-
 noncomputable def chartTensorInnerPointwise
     (g : SmoothRiemannianMetric I M) (α : M) (r s : ℕ) (b : M)
     (T S : TensorRSModel r s ℝ E) : ℝ :=
@@ -128,7 +120,8 @@ lemma chartTensorInnerPointwise_zero_left
     (g : SmoothRiemannianMetric I M) (α : M) (r s : ℕ) (b : M)
     (S : TensorRSModel r s ℝ E) :
     chartTensorInnerPointwise (I := I) (M := M) g α r s b 0 S = 0 := by
-  rw [chartTensorInnerPointwise_apply, loweredCompose_zero]
+  have hz : loweredCompose (I := I) (M := M) g r s α b (0 : TensorRSModel r s ℝ E) = (0 : Tensor0SModel (r + s) ℝ E) := by unfold loweredCompose; rw [ContinuousLinearMap.map_zero]; rfl
+  rw [chartTensorInnerPointwise_apply, hz]
   have h := chartTensorInnerPointwise_0s_add_left
     (I := I) (M := M) g α b (r + s) (0 : Tensor0SModel (r + s) ℝ E) 0
     (loweredCompose (I := I) (M := M) g r s α b S)
@@ -140,7 +133,8 @@ lemma chartTensorInnerPointwise_zero_right
     (g : SmoothRiemannianMetric I M) (α : M) (r s : ℕ) (b : M)
     (T : TensorRSModel r s ℝ E) :
     chartTensorInnerPointwise (I := I) (M := M) g α r s b T 0 = 0 := by
-  rw [chartTensorInnerPointwise_apply, loweredCompose_zero]
+  have hz : loweredCompose (I := I) (M := M) g r s α b (0 : TensorRSModel r s ℝ E) = (0 : Tensor0SModel (r + s) ℝ E) := by unfold loweredCompose; rw [ContinuousLinearMap.map_zero]; rfl
+  rw [chartTensorInnerPointwise_apply, hz]
   have h := chartTensorInnerPointwise_0s_add_right
     (I := I) (M := M) g α b (r + s)
     (loweredCompose (I := I) (M := M) g r s α b T)
