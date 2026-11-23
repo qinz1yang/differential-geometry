@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Field
 public import DifferentialGeometry.Geometry.Curvature.Riemann.Tensor
 public import DifferentialGeometry.Geometry.Metric.Duality
+public import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Pointwise.Defs
 import all DifferentialGeometry.Geometry.TensorField.Defs
 
 @[expose] public section
@@ -336,50 +337,6 @@ private theorem connectionRiemannCurvatureField_tangentConst_smul_third
   simp
   module
 
-noncomputable def riemannCurvatureCotangent
-    (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
-    (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞) (x : M)
-    (α : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
-    (X Y : TangentSpace I x) :
-    TangentSpace I x →L[Real] Real :=
-  let _ : T2Space (TangentSpace I x) := inferInstanceAs (T2Space E)
-  LinearMap.toContinuousLinearMap
-    { toFun := fun Z =>
-        cotangentToDual α
-          (connectionRiemannCurvatureField cov
-            (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X)) (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y))
-            (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)) x)
-      map_add' := by
-        intro Z₁ Z₂
-        change
-          cotangentToDual α
-              (connectionRiemannCurvatureField cov
-                (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X)) (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y))
-                (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x (Z₁ + Z₂))) x) =
-            cotangentToDual α
-                (connectionRiemannCurvatureField cov
-                  (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X)) (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y))
-                  (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z₁)) x) +
-              cotangentToDual α
-                (connectionRiemannCurvatureField cov
-                  (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X)) (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y))
-                  (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z₂)) x)
-        rw [connectionRiemannCurvatureField_tangentConst_add_third cov hcov x X Y Z₁ Z₂]
-        exact map_add (cotangentToDual α) _ _
-      map_smul' := by
-        intro a Z
-        change
-          cotangentToDual α
-              (connectionRiemannCurvatureField cov
-                (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X)) (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y))
-                (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x (a • Z))) x) =
-            a • cotangentToDual α
-              (connectionRiemannCurvatureField cov
-                (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X)) (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y))
-                (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)) x)
-        rw [connectionRiemannCurvatureField_tangentConst_smul_third cov hcov x a X Y Z]
-        exact map_smul (cotangentToDual α) a _ }
-
 omit [CompleteSpace E] in
 @[simp] private theorem riemannCurvatureCotangent_apply
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
@@ -391,53 +348,6 @@ omit [CompleteSpace E] in
         (connectionRiemannCurvatureField cov
           (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X)) (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y))
           (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)) x) := rfl
-
-noncomputable def riemannCurvatureCotangentForm
-    (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
-    (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞) (x : M)
-    (α : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
-    (X : TangentSpace I x) :
-    ContinuousMultilinearMap ℝ (fun _ : Fin 2 => TangentSpace I x) ℝ :=
-  ContinuousLinearMap.uncurryLeft
-    (𝕜 := Real) (n := 1) (Ei := fun _ : Fin 2 => TangentSpace I x) (G := Real)
-    (LinearMap.toContinuousLinearMap
-      { toFun := fun Y =>
-          (continuousMultilinearCurryFin1 Real (TangentSpace I x) Real).symm
-            (riemannCurvatureCotangent cov hcov x α X Y)
-        map_add' := by
-          intro Y₁ Y₂
-          apply (continuousMultilinearCurryFin1 Real (TangentSpace I x) Real).injective
-          ext Z
-          change
-            cotangentToDual α
-                (connectionRiemannCurvatureField cov
-                  (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X)) (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x (Y₁ + Y₂)))
-                  (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)) x) =
-              cotangentToDual α
-                  (connectionRiemannCurvatureField cov
-                    (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X)) (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y₁))
-                    (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)) x) +
-                cotangentToDual α
-                  (connectionRiemannCurvatureField cov
-                    (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X)) (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y₂))
-                    (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)) x)
-          rw [connectionRiemannCurvatureField_tangentConst_add_second cov hcov x X Y₁ Y₂ Z]
-          exact map_add (cotangentToDual α) _ _
-        map_smul' := by
-          intro a Y
-          apply (continuousMultilinearCurryFin1 Real (TangentSpace I x) Real).injective
-          ext Z
-          change
-            cotangentToDual α
-                (connectionRiemannCurvatureField cov
-                  (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X)) (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x (a • Y)))
-                  (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)) x) =
-              a • cotangentToDual α
-                (connectionRiemannCurvatureField cov
-                  (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x X)) (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Y))
-                  (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z)) x)
-          rw [connectionRiemannCurvatureField_tangentConst_smul_second cov hcov x a X Y Z]
-          exact map_smul (cotangentToDual α) a _ })
 
 @[simp] private theorem riemannCurvatureCotangentForm_apply_vec2
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
@@ -464,89 +374,6 @@ noncomputable def riemannCurvatureCotangentForm
     fin_cases i
     simp [vec2]]
   rfl
-
-noncomputable def riemannCurvatureModel
-    (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
-    (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞) (x : M)
-    (α : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x) :
-    ContinuousMultilinearMap ℝ (fun _ : Fin 3 => TangentSpace I x) ℝ :=
-  ContinuousLinearMap.uncurryLeft
-    (𝕜 := Real) (n := 2) (Ei := fun _ : Fin 3 => TangentSpace I x) (G := Real)
-    (LinearMap.toContinuousLinearMap
-      { toFun := fun X => riemannCurvatureCotangentForm cov hcov x α X
-        map_add' := by
-          intro X₁ X₂
-          apply ContinuousMultilinearMap.ext
-          intro v
-          have hv : v = vec2 (v 0) (v 1) := by
-            funext i
-            fin_cases i <;> simp [vec2]
-          rw [hv]
-          simp only [riemannCurvatureCotangentForm_apply_vec2]
-          rw [connectionRiemannCurvatureField_tangentConst_add_first cov hcov x X₁ X₂ (v 0) (v 1)]
-          exact map_add (cotangentToDual α) _ _
-        map_smul' := by
-          intro a X
-          apply ContinuousMultilinearMap.ext
-          intro v
-          have hv : v = vec2 (v 0) (v 1) := by
-            funext i
-            fin_cases i <;> simp [vec2]
-          rw [hv]
-          simp only [riemannCurvatureCotangentForm_apply_vec2]
-          rw [connectionRiemannCurvatureField_tangentConst_smul_first cov hcov x a X (v 0) (v 1)]
-          exact map_smul (cotangentToDual α) a _ })
-
-noncomputable def riemannCurvatureAt
-    (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
-    (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞) (x : M) :
-    Tensor13At (I := I) (M := M) x :=
-  TensorRSSpace.ofModel (I := I) (x := x)
-    (LinearMap.toContinuousLinearMap
-    { toFun := fun α =>
-        riemannCurvatureModel cov hcov x
-          (Tensor0SSpace.ofModel (𝕜 := Real) (I := I) (x := x) α)
-      map_add' := by
-        intro α β
-        apply ContinuousMultilinearMap.ext
-        intro v
-        let R := connectionRiemannCurvatureField cov
-          (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x (v 0))) (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x (v 1)))
-          (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x (v 2))) x
-        change cotangentToDual (I := I)
-            (Tensor0SSpace.ofModel (𝕜 := Real) (I := I) (x := x) (α + β)) R =
-          cotangentToDual (I := I)
-              (Tensor0SSpace.ofModel (𝕜 := Real) (I := I) (x := x) α) R +
-            cotangentToDual (I := I)
-              (Tensor0SSpace.ofModel (𝕜 := Real) (I := I) (x := x) β) R
-        have hαβ :
-            Tensor0SSpace.ofModel (𝕜 := Real) (I := I) (x := x) (α + β) =
-              Tensor0SSpace.ofModel (𝕜 := Real) (I := I) (x := x) α +
-                Tensor0SSpace.ofModel (𝕜 := Real) (I := I) (x := x) β := by
-          exact map_add
-            (tensor0SSpaceContinuousLinearEquiv (𝕜 := Real) (E := E) (H := H)
-              (I := I) (M := M) 1 x).symm α β
-        rw [hαβ]
-        rfl
-      map_smul' := by
-        intro c α
-        apply ContinuousMultilinearMap.ext
-        intro v
-        let R := connectionRiemannCurvatureField cov
-          (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x (v 0))) (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x (v 1)))
-          (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x (v 2))) x
-        change cotangentToDual (I := I)
-            (Tensor0SSpace.ofModel (𝕜 := Real) (I := I) (x := x) (c • α)) R =
-          c • cotangentToDual (I := I)
-            (Tensor0SSpace.ofModel (𝕜 := Real) (I := I) (x := x) α) R
-        have hα :
-            Tensor0SSpace.ofModel (𝕜 := Real) (I := I) (x := x) (c • α) =
-              c • Tensor0SSpace.ofModel (𝕜 := Real) (I := I) (x := x) α := by
-          exact map_smul
-            (tensor0SSpaceContinuousLinearEquiv (𝕜 := Real) (E := E) (H := H)
-              (I := I) (M := M) 1 x).symm c α
-        rw [hα]
-        rfl })
 
 @[simp]
 theorem riemannCurvatureAt_apply_const
@@ -625,33 +452,6 @@ theorem riemannCurvatureAt_congr
   rw [hv, riemannCurvatureAt_apply_const, riemannCurvatureAt_apply_const,
     connectionRiemannCurvatureField_tangentConst_congr D C hD hC hDC]
 
-noncomputable def tangentFlatCotangentModelCLM
-    (g : SmoothRiemannianMetric I M) (x : M) :
-    E →L[Real] ContinuousMultilinearMap Real (fun _ : Fin 1 => E) Real :=
-  LinearMap.toContinuousLinearMap
-    { toFun := fun W =>
-        (continuousMultilinearCurryFin1 Real E Real).symm
-          (LinearMap.toContinuousLinearMap ((tangentFlatLinear (I := I) g x) W))
-      map_add' := by
-        intro W W'
-        apply (continuousMultilinearCurryFin1 Real E Real).injective
-        ext V
-        change
-          ((tangentFlatLinear (I := I) g x) (W + W')) V =
-            (((tangentFlatLinear (I := I) g x) W) +
-              ((tangentFlatLinear (I := I) g x) W')) V
-        exact congrArg (fun L : Module.Dual Real (TangentSpace I x) => L V)
-          ((tangentFlatLinear (I := I) g x).map_add W W')
-      map_smul' := by
-        intro c W
-        apply (continuousMultilinearCurryFin1 Real E Real).injective
-        ext V
-        change
-          ((tangentFlatLinear (I := I) g x) (c • W)) V =
-            (c • ((tangentFlatLinear (I := I) g x) W)) V
-        exact congrArg (fun L : Module.Dual Real (TangentSpace I x) => L V)
-          ((tangentFlatLinear (I := I) g x).map_smul c W) }
-
 omit [CompleteSpace E] in
 @[simp] private theorem tangentFlatCotangentModelCLM_apply
     (g : SmoothRiemannianMetric I M) (x : M) (W : TangentSpace I x) :
@@ -659,20 +459,6 @@ omit [CompleteSpace E] in
       (continuousMultilinearCurryFin1 Real E Real).symm
         (LinearMap.toContinuousLinearMap ((tangentFlatLinear (I := I) g x) W)) := by
   simp [tangentFlatCotangentModelCLM]
-
-noncomputable def riemannCurvature04At
-    (g : SmoothRiemannianMetric I M)
-    (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
-    (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞) (x : M) :
-    Tensor04At (I := I) (M := M) x :=
-  tensor04StandardOfOutAt (I := I) (M := M)
-    (Tensor0SSpace.ofModel (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      (ContinuousLinearMap.uncurryLeft
-        (𝕜 := Real) (n := 3) (Ei := fun _ : Fin 4 => E) (G := Real)
-        (((TensorRSSpace.toModel (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-            (riemannCurvatureAt cov hcov x)).comp
-          (tangentFlatCotangentModelCLM (I := I) g x)) :
-          E →L[Real] ContinuousMultilinearMap Real (fun _ : Fin 3 => E) Real)))
 
 @[simp]
 theorem riemannCurvature04At_apply_const
@@ -743,12 +529,6 @@ theorem riemannCurvature04At_congr
     riemannCurvature04At g D hD x = riemannCurvature04At g C hC x := by
   unfold riemannCurvature04At
   rw [riemannCurvatureAt_congr D C hD hC hDC]
-
-noncomputable def ricciCurvatureAt
-    (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
-    (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞) (x : M) :
-    Tensor02At (I := I) (M := M) x :=
-  ricciFromRm13At (riemannCurvatureAt cov hcov x)
 
 @[simp]
 theorem ricciCurvatureAt_eq_trace

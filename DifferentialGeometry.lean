@@ -10250,6 +10250,7 @@ public import DifferentialGeometry.Geometry.Curvature.RicciTraceEstimate
 public import DifferentialGeometry.Geometry.Curvature.RicciUniformPerturbation
 public import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Field
 public import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Pointwise
+public import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Pointwise.Defs
 public import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Sections
 public import DifferentialGeometry.Geometry.Curvature.Riemann.Bianchi
 public import DifferentialGeometry.Geometry.Curvature.Riemann.Bianchi.Defs
