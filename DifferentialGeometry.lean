@@ -6556,6 +6556,7 @@ public import DifferentialGeometry.Geometry.Collapse.CircleStageProjection
 public import DifferentialGeometry.Geometry.Collapse.ClosedCollapseRegisterConstruction
 public import DifferentialGeometry.Geometry.Collapse.ClosedCollapseRegisterExamples
 public import DifferentialGeometry.Geometry.Collapse.ClosedCollapseValidity
+public import DifferentialGeometry.Geometry.Collapse.ClosedCurvatureScale
 public import DifferentialGeometry.Geometry.Collapse.ClosedCutComponent
 public import DifferentialGeometry.Geometry.Collapse.ClosedCutCover
 public import DifferentialGeometry.Geometry.Collapse.ClosedCutTransport
@@ -6721,7 +6722,6 @@ public import DifferentialGeometry.Geometry.Collapse.GoodAnnulusConeScaleFull
 public import DifferentialGeometry.Geometry.Collapse.GoodAnnulusConeScaleRiemannian
 public import DifferentialGeometry.Geometry.Collapse.GraphManifold
 public import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
-public import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparisonApplications
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.BoundaryComponentCount
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.CompactDerivativeControl
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.CuspBoundaryModel
@@ -7332,7 +7332,6 @@ public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.RankExclusio
 public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.UniformMetricModel
 public import DifferentialGeometry.Geometry.Collapse.RiemannianConeAtInfinity
 public import DifferentialGeometry.Geometry.Collapse.ScaleComparisonBounds
-public import DifferentialGeometry.Geometry.Collapse.ScaleInvarianceApplications
 public import DifferentialGeometry.Geometry.Collapse.SelectedZeroModelBalls
 public import DifferentialGeometry.Geometry.Collapse.SelectedZeroModelBallsApplications
 public import DifferentialGeometry.Geometry.Collapse.SelectedZeroModelInputs
