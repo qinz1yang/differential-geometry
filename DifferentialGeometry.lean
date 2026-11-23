@@ -20775,6 +20775,7 @@ public import DifferentialGeometry.Geometry.TensorField.Estimates
 public import DifferentialGeometry.Geometry.TensorField.Evaluation
 public import DifferentialGeometry.Geometry.TensorField.Evaluation.Defs
 public import DifferentialGeometry.Geometry.TensorField.ExteriorPower.Basic
+public import DifferentialGeometry.Geometry.TensorField.ExteriorPower.Defs
 public import DifferentialGeometry.Geometry.TensorField.Field
 public import DifferentialGeometry.Geometry.TensorField.Functoriality.Pullback
 public import DifferentialGeometry.Geometry.TensorField.Mixed.Bundle
