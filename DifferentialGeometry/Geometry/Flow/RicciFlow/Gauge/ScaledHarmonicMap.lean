@@ -48,19 +48,6 @@ omit [FiniteDimensional ℝ E]
     transportScalar (I := I) r Φ y = r (Φ.symm y) :=
   rfl
 
-omit [FiniteDimensional ℝ E]
-  [NeZero (Module.finrank ℝ E)]
-  [IsManifold I ∞ M]
-  [CompactSpace M]
-  [I.Boundaryless]
-  [SigmaCompactSpace M]
-  [T2Space M]
-  [BoundarylessManifold I M] in
-theorem trScalar_image
-    (r : ScalarField (I := I) (M := M)) (Φ : M ≃ₘ⟮I, I⟯ M) (x : M) :
-    transportScalar (I := I) r Φ (Φ x) = r x := by
-  simp only [trScalar_apply, Diffeomorph.symm_apply_apply]
-
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 theorem ricci_pullback_drift
@@ -190,7 +177,7 @@ theorem scaled_harmonic_map_flow_target_gauge
     -((transportScalar (I := I) r Φ) (Φ x) •
       (deTurckVF (I := I) (Diffeomorph.pullbackMetric g Φ.symm) h :
         VectorField (I := I) (M := M)) (Φ x))
-  rw [trScalar_image, smul_neg]
+  rw [trScalar_apply, Diffeomorph.symm_apply_apply, smul_neg]
 
 omit [CompactSpace M]
   [I.Boundaryless] [SigmaCompactSpace M] in
