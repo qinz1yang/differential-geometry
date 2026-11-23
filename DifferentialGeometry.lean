@@ -2847,7 +2847,6 @@ public import DifferentialGeometry.Analysis.Multilinear.Alternating.Reindexing.P
 public import DifferentialGeometry.Analysis.Multilinear.Alternating.Shuffle.Decomposition
 public import DifferentialGeometry.Analysis.Multilinear.Alternating.Shuffle.Derivative
 public import DifferentialGeometry.Analysis.Multilinear.Alternating.Shuffle.Placement
-public import DifferentialGeometry.Analysis.Multilinear.Alternating.Shuffle.Split
 public import DifferentialGeometry.Analysis.Multilinear.Alternating.Trace
 public import DifferentialGeometry.Analysis.Multilinear.Alternating.Trilinear
 public import DifferentialGeometry.Analysis.Multilinear.Alternating.TwoForm
