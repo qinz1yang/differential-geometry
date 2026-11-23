@@ -1,25 +1,7 @@
 module
 
-public import DifferentialGeometry.Analysis.Pinching.Admissible
-public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CurvatureOperatorStability
-public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Defs
-public import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorCone
-public import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorConeMetric
-public import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
-public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.PartialDiffeomorph
-public import DifferentialGeometry.Geometry.Curvature.Riemann.Tensor
-public import DifferentialGeometry.Geometry.Curvature.SectionalLowerBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.VariableIntervals
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BlowupConvergence
-public import DifferentialGeometry.Geometry.Metric.Basic
-public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ReferenceChange
-public import DifferentialGeometry.Geometry.Metric.Convergence.Defs
-public import DifferentialGeometry.Geometry.Metric.Family.Curvature
-public import DifferentialGeometry.Geometry.Metric.SolutionBasic
-public import DifferentialGeometry.Topology.Homotopy.LoopModel
-public import DifferentialGeometry.Topology.SigmaCompactOpen
-public import DifferentialGeometry.Topology.ThreeManifold.CapCore
 
 public section
 

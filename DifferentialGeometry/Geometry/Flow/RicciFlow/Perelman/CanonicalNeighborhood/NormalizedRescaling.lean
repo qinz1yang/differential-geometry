@@ -1,11 +1,9 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.ParabolicRescaling
-public import DifferentialGeometry.Analysis.Real.SqrtBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.WindowRestriction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RecenteredSourceInputs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SelectedCountersequenceAdapter
-public import DifferentialGeometry.Analysis.Pinching.Admissible
 public import DifferentialGeometry.Analysis.Pinching.Rescale
 
 @[expose] public section

@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.MetricDistanceTransfer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.AncientExtensionTerminalInputs
-public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 

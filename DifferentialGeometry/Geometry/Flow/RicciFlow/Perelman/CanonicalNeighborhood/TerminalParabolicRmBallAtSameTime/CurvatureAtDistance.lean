@@ -1,19 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Norm
-public import DifferentialGeometry.Geometry.Curvature.Riemann.Tensor
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BlowupConvergence
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornStructure
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalParabolicBallNesting
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalParabolicBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AdditiveDistance
-public import DifferentialGeometry.Geometry.Metric.Completeness
-public import DifferentialGeometry.Geometry.Metric.Distance.Basic
-public import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
-public import DifferentialGeometry.Geometry.Metric.Family.Curvature
-public import DifferentialGeometry.Topology.Homotopy.LoopModel
-public import DifferentialGeometry.Topology.ThreeManifold.CapCore
 
 public section
 
