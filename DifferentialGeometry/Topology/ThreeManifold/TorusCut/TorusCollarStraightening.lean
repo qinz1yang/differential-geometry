@@ -183,11 +183,6 @@ end Chart
 
 section Signed
 
-private theorem snd_pos_of_fixes_zero {Φ : Torus × ℝ → Torus × ℝ} (hc : Continuous Φ)
-    (hinj : Injective Φ) (hfix : ∀ q, Φ (q, 0) = (q, 0)) {L : Set (Torus × ℝ)}
-    (hL : IsCompact L) (hid : ∀ x ∉ L, Φ x = x) {y : Torus × ℝ} (hy : 0 < y.2) :
-    0 < (Φ y).2 :=
-  DifferentialGeometry.Topology.snd_pos_of_fixes_zero hc hinj hfix hL hid hy
 
 private theorem snd_nonneg_of_fixes_zero {Φ : Torus × ℝ → Torus × ℝ} (hc : Continuous Φ)
     (hinj : Injective Φ) (hfix : ∀ q, Φ (q, 0) = (q, 0)) {L : Set (Torus × ℝ)}
