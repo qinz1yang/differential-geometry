@@ -8207,9 +8207,7 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.BandProduct
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.BilinearSeparation
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.BoundedFlow
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicCircle
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicCylinder
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicNormal
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicOrientation
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicSlice
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicSubmanifold
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicTube
@@ -8313,7 +8311,6 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShif
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftParallelRegularity
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftRegularity
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftRiccatiApplications
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TubeHalfBandGluing
 public import DifferentialGeometry.Geometry.Comparison.FiniteSubgroupFixedPoint
 public import DifferentialGeometry.Geometry.Comparison.FourPoint
 public import DifferentialGeometry.Geometry.Comparison.FourPointMonotone
