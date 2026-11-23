@@ -114,15 +114,6 @@ private theorem quadraticLagrangian_line_at
   rw [inner_quadraticVariationalForce]
   ring
 
-private theorem zero_slice_continuousOn
-    {Y : Type*} [TopologicalSpace Y] {L : ℝ}
-    {f : ℝ × ℝ → Y}
-    (hf : ContinuousOn f
-      (Icc (-1 : ℝ) 1 ×ˢ Icc (0 : ℝ) L)) :
-    ContinuousOn (fun r : ℝ => f (0, r)) (Icc (0 : ℝ) L) := by
-  exact hf.comp' (continuousOn_const.prodMk continuousOn_id)
-    (fun _ hr => ⟨by norm_num, hr⟩)
-
 private theorem coeff_int_deriv_bound
     (B : X →L[ℝ] X)
     (DB : X →L[ℝ] (X →L[ℝ] X))
@@ -412,7 +403,9 @@ private theorem timeCoeff_action_line_of_contDiffOn
   have hA0 : AEStronglyMeasurable
       (fun r => B r (u.toFun r)) (timeMeasure L) := by
     have hc : ContinuousOn (fun r => B r (pos (0, r)))
-        (Icc (0 : ℝ) L) := zero_slice_continuousOn hBJoint
+        (Icc (0 : ℝ) L) :=
+      hBJoint.comp' (continuousOn_const.prodMk continuousOn_id)
+        (fun _ hr => ⟨by norm_num, hr⟩)
     simpa only [timeMeasure, pos, zero_smul, add_zero] using
       hc.aestronglyMeasurable measurableSet_Icc
   have hA0b : ∀ᵐ r ∂timeMeasure L,
@@ -430,7 +423,9 @@ private theorem timeCoeff_action_line_of_contDiffOn
   have hD0Meas : AEStronglyMeasurable
       (fun r => DB r (u.toFun r)) (timeMeasure L) := by
     have hc : ContinuousOn (fun r => fderiv ℝ (B r) (pos (0, r)))
-        (Icc (0 : ℝ) L) := zero_slice_continuousOn hDBJoint
+        (Icc (0 : ℝ) L) :=
+      hDBJoint.comp' (continuousOn_const.prodMk continuousOn_id)
+        (fun _ hr => ⟨by norm_num, hr⟩)
     simpa only [timeMeasure, DB, pos, zero_smul, add_zero] using
       hc.aestronglyMeasurable measurableSet_Icc
   have hdlineMeas : AEStronglyMeasurable
