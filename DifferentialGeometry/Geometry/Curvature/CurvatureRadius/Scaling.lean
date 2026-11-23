@@ -126,7 +126,12 @@ theorem volumeCollapsedAtCurvatureScale_scaleMetric_iff (hdim : Module.finrank �
       volumeCollapsedAtCurvatureScale g w p := by
   unfold volumeCollapsedAtCurvatureScale
   refine forall_pos_iff_of_mul (Real.sqrt_pos.mpr hc) fun t _ => ?_
-  rw [curvatureRadius_scaleMetric_eq_ofReal_mul_iff, ballVolume_scaleMetric_le_iff hdim]
+  have hcr : curvatureRadius (scaleMetric c hc g) p = ENNReal.ofReal (Real.sqrt c * t) ↔
+      curvatureRadius g p = ENNReal.ofReal t := by
+    rw [curvatureRadius_scaleMetric, ENNReal.ofReal_mul (Real.sqrt_nonneg c)]
+    exact ENNReal.mul_right_inj (ENNReal.ofReal_pos.mpr (Real.sqrt_pos.mpr hc)).ne'
+      ENNReal.ofReal_ne_top
+  rw [hcr, ballVolume_scaleMetric_le_iff hdim]
 
 theorem curvatureDerivativesControlled_scaleMetric_iff (hdim : Module.finrank ℝ E = 3) (c : ℝ)
     (hc : 0 < c) {g : SmoothRiemannianMetric I M} {K : ℕ} {A : ℝ → ℝ} {w₀ : ℝ} :
@@ -145,8 +150,12 @@ theorem curvatureDerivativesControlled_scaleMetric_iff (hdim : Module.finrank �
       ∀ k : ℕ, k ≤ K → ∀ q ∈ riemannianBallOf g p t,
         curvatureDerivativeNorm g k q ≤ A w * (t ^ (k + 2))⁻¹) := by
     refine forall_pos_iff_of_mul (Real.sqrt_pos.mpr hc) fun t _ => ?_
-    rw [ofReal_mul_lt_curvatureRadius_scaleMetric_iff, le_ballVolume_scaleMetric_iff hdim,
-      riemannianBallOf_scaleMetric]
+    have hcr : ENNReal.ofReal (Real.sqrt c * t) < curvatureRadius (scaleMetric c hc g) p ↔
+        ENNReal.ofReal t < curvatureRadius g p := by
+      rw [curvatureRadius_scaleMetric, ENNReal.ofReal_mul (Real.sqrt_nonneg c)]
+      exact ENNReal.mul_lt_mul_iff_right (ENNReal.ofReal_pos.mpr (Real.sqrt_pos.mpr hc)).ne'
+        ENNReal.ofReal_ne_top
+    rw [hcr, le_ballVolume_scaleMetric_iff hdim, riemannianBallOf_scaleMetric]
     simp only [curvatureDerivativeNorm_scaleMetric_le_iff]
   constructor
   · intro h t hw₀ hw ht
