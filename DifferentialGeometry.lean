@@ -2020,7 +2020,6 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.HilbertBasisFuncti
 public import DifferentialGeometry.Analysis.InnerProductSpace.HilbertSchmidt
 public import DifferentialGeometry.Analysis.InnerProductSpace.Interpolation
 public import DifferentialGeometry.Analysis.InnerProductSpace.IsometryStability
-public import DifferentialGeometry.Analysis.InnerProductSpace.IsometryTransitive
 public import DifferentialGeometry.Analysis.InnerProductSpace.KernelSecondDerivative
 public import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
 public import DifferentialGeometry.Analysis.InnerProductSpace.LeastEigenvalueGap
