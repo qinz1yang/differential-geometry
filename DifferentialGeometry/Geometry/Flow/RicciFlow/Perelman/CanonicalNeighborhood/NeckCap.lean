@@ -7,7 +7,6 @@ public import DifferentialGeometry.Geometry.Neck.CompactDomain
 public import DifferentialGeometry.Topology.SphereSeparation.BicollarSliceEmbedding
 public import DifferentialGeometry.Topology.SphereSeparation.SchoenfliesSides
 public import DifferentialGeometry.Topology.ThreeManifold.SmoothSchoenflies
-import all Mathlib.Geometry.Manifold.Immersion
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
