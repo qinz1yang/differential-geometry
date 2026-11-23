@@ -49,15 +49,11 @@ theorem neighborhood_nonempty (B : MarkedBall N) : B.neighborhood.Nonempty :=
   ⟨B.ball (closedCellCenter 3),
     B.range_ball_subset_neighborhood (mem_range_self (closedCellCenter 3))⟩
 
-theorem neighborhood_ne_univ_of_disjoint (B : MarkedBall N) {C : Set N.Carrier}
-    (h : Disjoint B.neighborhood C) (hC : C.Nonempty) : B.neighborhood ≠ univ := by
-  intro hc
-  obtain ⟨x, hx⟩ := hC
-  exact Set.disjoint_left.mp h (by simp [hc]) hx
-
 theorem not_disjoint_of_neighborhood_eq_univ (B B' : MarkedBall N) (h : B.neighborhood = univ) :
     ¬ Disjoint B.neighborhood B'.neighborhood :=
-  fun hd => neighborhood_ne_univ_of_disjoint B hd B'.neighborhood_nonempty h
+  fun hd => (fun hc => by
+    obtain ⟨x, hx⟩ := B'.neighborhood_nonempty
+    exact Set.disjoint_left.mp hd (by simp [hc]) hx) h
 
 end MarkedBall
 
@@ -106,8 +102,10 @@ theorem flag_neighborhood_ne_univ_of_ne (e e' : G.Edge) (b b' : Bool)
       ⟨(e', b'), hv⟩ := fun hh => h (congrArg Subtype.val hh)
   have hdisj : Disjoint (G.flag e b).neighborhood (hv ▸ (G.flag e' b').neighborhood) := by
     simpa using G.flag_neighborhood_disjoint (G.endpoint e b) ⟨(e, b), rfl⟩ ⟨(e', b'), hv⟩ hne
-  exact MarkedBall.neighborhood_ne_univ_of_disjoint (G.flag e b) hdisj
-    (set_nonempty_cast (fun v => (G.vertexManifold v).Carrier) hv (G.flag e' b').neighborhood_nonempty)
+  exact (fun hc => by
+    obtain ⟨x, hx⟩ :=
+      set_nonempty_cast (fun v => (G.vertexManifold v).Carrier) hv (G.flag e' b').neighborhood_nonempty
+    exact Set.disjoint_left.mp hdisj (by simp [hc]) hx)
 
 end MarkedManifoldGraph
 
