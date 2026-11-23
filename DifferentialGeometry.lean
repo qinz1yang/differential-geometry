@@ -10334,6 +10334,7 @@ public import DifferentialGeometry.Geometry.Fibration.HalfSaturatedCircleFibres
 public import DifferentialGeometry.Geometry.Fibration.HeightComparison
 public import DifferentialGeometry.Geometry.Fibration.InnerSections
 public import DifferentialGeometry.Geometry.Fibration.InnerSectionsApplications
+public import DifferentialGeometry.Geometry.Fibration.LocalCollarGeometry
 public import DifferentialGeometry.Geometry.Fibration.MarkerCutoffCoordinateBounds
 public import DifferentialGeometry.Geometry.Fibration.MarkerKernelLocality
 public import DifferentialGeometry.Geometry.Fibration.MarkerPlateau
