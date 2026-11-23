@@ -1857,7 +1857,6 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Density.General
 public import DifferentialGeometry.Analysis.GeometricMeasure.Density.HausdorffComparison
 public import DifferentialGeometry.Analysis.GeometricMeasure.Density.InfiniteSet
 public import DifferentialGeometry.Analysis.GeometricMeasure.Density.Quotient
-public import DifferentialGeometry.Analysis.GeometricMeasure.Density.RadonNikodym
 public import DifferentialGeometry.Analysis.GeometricMeasure.Density.RadonNikodymDecomposition
 public import DifferentialGeometry.Analysis.GeometricMeasure.Density.RelativeComparison
 public import DifferentialGeometry.Analysis.GeometricMeasure.Density.Semicontinuity
