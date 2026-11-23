@@ -63,7 +63,5 @@ def corePunctureHomeomorph : C.Carrier ≃ₜ ↥K.capInteriorImageᶜ :=
   K.core_embedding.isEmbedding.toHomeomorph.trans
     (Homeomorph.setCongr K.core_range_eq_capInteriorImage_compl)
 
-theorem corePunctureHomeomorph_apply (x : C.Carrier) :
-    (K.corePunctureHomeomorph x).val = K.core x := rfl
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RelativeSphereCapping

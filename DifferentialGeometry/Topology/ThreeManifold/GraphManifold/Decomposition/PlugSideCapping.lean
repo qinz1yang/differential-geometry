@@ -398,11 +398,7 @@ def plugSideCapping (i : Fin 2) : RelativeSphereCapping (Cᵢ i) (Sᵢ i)
         ((EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation)) hL).trans ho
   }
 
-theorem plugSideBoundary_torusCount (i : Fin 2) :
-    (E.plugSideBoundary h hlin d hs hI heq hc hn hρ hρ1 havρ i).torusCount = 1 := rfl
 
-theorem plugSideBoundary_sphereCount (i : Fin 2) :
-    (E.plugSideBoundary h hlin d hs hI heq hc hn hρ hρ1 havρ i).sphereCount = 1 := rfl
 
 theorem plugSideBoundary_torus_source (i : Fin 2) :
     ((E.plugSideBoundary h hlin d hs hI heq hc hn hρ hρ1 havρ i).tori.collar 0).source =

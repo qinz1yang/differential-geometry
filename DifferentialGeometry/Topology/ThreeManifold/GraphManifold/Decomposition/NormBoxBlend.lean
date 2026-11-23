@@ -344,18 +344,9 @@ def boxScaling (ε : ℝ) (hε : 0 < ε) :
   contMDiffOn_toFun := (contDiff_const_smul ε).contMDiff.contMDiffOn
   contMDiffOn_invFun := (contDiff_const_smul ε⁻¹).contMDiff.contMDiffOn
 
-theorem boxScaling_source (ε : ℝ) (hε : 0 < ε) : (boxScaling ε hε).source = rimBox 2 :=
-  rfl
 
-theorem boxScaling_target (ε : ℝ) (hε : 0 < ε) : (boxScaling ε hε).target = rimBox (2 * ε) :=
-  rfl
 
-theorem boxScaling_apply (ε : ℝ) (hε : 0 < ε) (v : ℝ × ℝ) : boxScaling ε hε v = ε • v :=
-  rfl
 
-theorem boxScaling_symm_apply (ε : ℝ) (hε : 0 < ε) (w : ℝ × ℝ) :
-    (boxScaling ε hε).symm w = ε⁻¹ • w :=
-  rfl
 
 def rimScaleMap (ε : ℝ) (p : Circle × (ℝ × ℝ)) : Circle × (ℝ × ℝ) :=
   (p.1, ε • p.2)
@@ -391,12 +382,6 @@ theorem rimScaling_source (ε : ℝ) (hε : 0 < ε) {p : Circle × (ℝ × ℝ)}
     p ∈ (rimScaling ε hε).source ↔ p.2 ∈ rimBox 2 :=
   Iff.rfl
 
-theorem rimScaling_target {ε : ℝ} {hε : 0 < ε} {p : Circle × (ℝ × ℝ)} :
-    p ∈ (rimScaling ε hε).target ↔ p.2 ∈ rimBox (2 * ε) :=
-  Iff.rfl
 
-theorem rimScaling_apply (ε : ℝ) (hε : 0 < ε) (p : Circle × (ℝ × ℝ)) :
-    rimScaling ε hε p = (p.1, ε • p.2) :=
-  rfl
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
