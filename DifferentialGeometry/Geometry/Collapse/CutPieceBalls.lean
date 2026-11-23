@@ -106,23 +106,6 @@ def partialDiffeomorphOfInjOn [Nonempty X] (f : X → Y) (s : TopologicalSpace.O
     exact hinj (Function.invFunOn_mem hmem) (hz.localInverse y).property
       ((Function.invFunOn_eq hmem).trans hright.symm)
 
-@[simp]
-theorem coe_partialDiffeomorphOfInjOn [Nonempty X] (f : X → Y) (s : TopologicalSpace.Opens X)
-    (hf : ContMDiffOn I J ∞ f s) (hF : IsLocalDiffeomorph I J ∞ (fun x : s => f x))
-    (hinj : InjOn f s) : ⇑(partialDiffeomorphOfInjOn f s hf hF hinj) = f := rfl
-
-@[simp]
-theorem partialDiffeomorphOfInjOn_source [Nonempty X] (f : X → Y)
-    (s : TopologicalSpace.Opens X)
-    (hf : ContMDiffOn I J ∞ f s) (hF : IsLocalDiffeomorph I J ∞ (fun x : s => f x))
-    (hinj : InjOn f s) : (partialDiffeomorphOfInjOn f s hf hF hinj).source = s := rfl
-
-@[simp]
-theorem partialDiffeomorphOfInjOn_target [Nonempty X] (f : X → Y)
-    (s : TopologicalSpace.Opens X)
-    (hf : ContMDiffOn I J ∞ f s) (hF : IsLocalDiffeomorph I J ∞ (fun x : s => f x))
-    (hinj : InjOn f s) : (partialDiffeomorphOfInjOn f s hf hF hinj).target = f '' s := rfl
-
 end OfInjOn
 
 section CutPiece
@@ -213,20 +196,6 @@ def cutPiecePartialDiffeomorph (D : TorusDecomposition M) (i : Fin D.components.
   partialDiffeomorphOfInjOn (cutPieceMap D i) (D.component i).interior
     (contMDiff_cutPieceMap D i).contMDiffOn (isLocalDiffeomorph_cutPieceInteriorMap D i)
     (injOn_cutPieceMap_interior D i)
-
-@[simp]
-theorem coe_cutPiecePartialDiffeomorph (D : TorusDecomposition M) (i : Fin D.components.count) :
-    ⇑(cutPiecePartialDiffeomorph D i) = cutPieceMap D i := rfl
-
-@[simp]
-theorem cutPiecePartialDiffeomorph_source (D : TorusDecomposition M)
-    (i : Fin D.components.count) :
-    (cutPiecePartialDiffeomorph D i).source = (D.component i).interior := rfl
-
-theorem mem_cutPiecePartialDiffeomorph_source_iff {D : TorusDecomposition M}
-    {i : Fin D.components.count} {x : (D.component i).Carrier} :
-    x ∈ (cutPiecePartialDiffeomorph D i).source ↔
-      x ∈ (D.component i).model.interior (D.component i).Carrier := Iff.rfl
 
 end CutPiece
 
