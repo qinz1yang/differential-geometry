@@ -1,12 +1,121 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PathLengthFlow
+public import DifferentialGeometry.Geometry.Comparison.PathLength
+public import DifferentialGeometry.Geometry.Comparison.Variation.ArcLengthContinuity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmoothFirstExit
+public import DifferentialGeometry.Geometry.Metric.Distance.PathLength
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.GoodPointDerivatives
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.JointRegularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalTimeExtension
 public import DifferentialGeometry.Geometry.Metric.PathLength.RestrictOpen
 
 @[expose] public section
+section PathLengthFlow
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Filter Bundle Manifold MeasureTheory DifferentialGeometry
+  DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+  DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
+  DifferentialGeometry.Geometry.Riemannian
+open scoped Manifold ContDiff Topology ENNReal
+
+namespace DifferentialGeometry.RicciFlow.LongTime
+
+universe u
+
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+  [IsManifold ThreeModel ∞ M] [T2Space M]
+
+theorem continuousOn_pathLength {D : RealTimeInterval}
+    (S : SolutionOn (I := ThreeModel) (M := M) D) (hS : IsSolutionOn S)
+    {a b : ℝ} (hcarrier : Icc a b ⊆ D.carrier) {γ : ℝ → M}
+    (hγ : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ) :
+    ContinuousOn (fun t => metricPathELength (S.base.metric t) γ 0 1) (Icc a b) := by
+  have hv : Continuous (fun z : ℝ =>
+      (⟨γ z, mfderiv 𝓘(ℝ, ℝ) ThreeModel γ z (1 : ℝ)⟩ : TangentBundle ThreeModel M)) :=
+    MFDerivAlongCurve.continuous_tangentMap_unitLift le_rfl hγ
+  have hc := Variation.continuousOn_arcLength_of_continuous_tangentLift
+    isCompact_Icc zero_le_one S.base.metric hS.smoothMetric.metricTensor_cont
+    id continuousOn_id hcarrier (fun _ : ℝ => γ) (hv.comp continuous_snd).continuousOn
+  exact (ENNReal.continuous_ofReal.comp_continuousOn hc).congr
+    (fun t _ => DifferentialGeometry.Geometry.pathLength_eq_ofReal_arcLength (S.base.metric t) hγ)
+
+theorem pathLength_exp {D : RealTimeInterval}
+    (S : SolutionOn (I := ThreeModel) (M := M) D) (hS : IsSolutionOn S)
+    {a b K v w : ℝ} (hK : 0 ≤ K) (hcarrier : Icc a b ⊆ D.carrier)
+    (hregular : Ioo a b ⊆ D.regular) (γ : ℝ → M)
+    (hRm : ∀ t ∈ Icc a b, ∀ z ∈ Icc (0 : ℝ) 1,
+      Real.sqrt (normSq0S (S.base.metric t) (γ z) 4 (S.base.rm04 t (γ z))) ≤ K)
+    (hv : v ∈ Icc a b) (hw : w ∈ Icc a b) :
+    metricPathELength (S.base.metric v) γ 0 1 ≤
+      ENNReal.ofReal (Real.exp (9 * K * |v - w|)) * metricPathELength (S.base.metric w) γ 0 1 := by
+  apply metricPathELength_le_mul_of_inner_le (I := ThreeModel) (S.base.metric v) (S.base.metric w) γ (Real.exp_pos _).le
+  intro z hz V
+  have hm := (metric_inner_exp_bounds_of_curvature_bound S hS hcarrier hregular (γ z)
+    (fun t ht => (Real.sqrt_le_iff.mp (hRm t ht z ⟨hz.1.le, hz.2.le⟩)).2) hv hw V).2
+  rw [Real.sqrt_sq hK] at hm
+  norm_num [ThreeSpace] at hm
+  have heq : Real.exp (18 * K * |v - w|) = Real.exp (9 * K * |v - w|) ^ 2 := by
+    rw [← Real.exp_nat_mul]
+    congr 1
+    ring
+  rwa [heq] at hm
+
+theorem pathLength_first_exit {D : RealTimeInterval}
+    (S : SolutionOn (I := ThreeModel) (M := M) D) (hS : IsSolutionOn S)
+    {a b K ℓ R : ℝ} (hab : a ≤ b) (hK : 0 ≤ K) (hℓ : 0 ≤ ℓ)
+    (hcarrier : Icc a b ⊆ D.carrier) (hregular : Ioo a b ⊆ D.regular)
+    (γ : ℝ → M) (hγ : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ)
+    (hlen : metricPathELength (S.base.metric b) γ 0 1 ≤ ENNReal.ofReal ℓ)
+    (hroom : Real.exp (9 * K * (b - a)) * ℓ < R)
+    (hRm : ∀ t ∈ Icc a b, metricPathELength (S.base.metric t) γ 0 1 < ENNReal.ofReal R →
+      ∀ z ∈ Icc (0 : ℝ) 1,
+        Real.sqrt (normSq0S (S.base.metric t) (γ z) 4 (S.base.rm04 t (γ z))) ≤ K) :
+    ∀ t ∈ Icc a b,
+      metricPathELength (S.base.metric t) γ 0 1 ≤
+        ENNReal.ofReal (Real.exp (9 * K * (b - t))) * metricPathELength (S.base.metric b) γ 0 1 ∧
+      metricPathELength (S.base.metric t) γ 0 1 < ENNReal.ofReal R ∧
+      ∀ z ∈ Icc (0 : ℝ) 1,
+        Real.sqrt (normSq0S (S.base.metric t) (γ z) 4 (S.base.rm04 t (γ z))) ≤ K := by
+  let B := Real.exp (9 * K * (b - a))
+  have hB : 0 < B := Real.exp_pos _
+  have hB1 : 1 ≤ B := Real.one_le_exp (mul_nonneg (by positivity) (sub_nonneg.mpr hab))
+  have hℓR : ℓ < R := (le_mul_of_one_le_left hℓ hB1).trans_lt hroom
+  have hR : 0 < R := hℓ.trans_lt hℓR
+  have hc := continuousOn_pathLength S hS hcarrier hγ
+  let f : ℝ × Unit → ℝ≥0∞ := fun q => metricPathELength (S.base.metric q.1) γ 0 1
+  have hfc : ContinuousOn f (Icc a b ×ˢ (univ : Set Unit)) :=
+    hc.comp continuousOn_fst (fun _ h => h.1)
+  have hfinal : ∀ z : Unit, f (b, z) < ENNReal.ofReal R := fun _ =>
+    hlen.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hR).mpr hℓR)
+  have hstay : ∀ t ∈ Icc a b, metricPathELength (S.base.metric t) γ 0 1 < ENNReal.ofReal R := by
+    have hh := DifferentialGeometry.Analysis.Order.compact_backward_first_exit hfc
+      ((ENNReal.ofReal_lt_ofReal_iff hR).mpr hroom) hfinal
+    apply fun t ht => hh ?_ t ht ()
+    intro v hv hgood z
+    have hb := pathLength_exp S hS hK
+      (fun t ht => hcarrier ⟨hv.1.trans ht.1, ht.2⟩)
+      (fun t ht => hregular ⟨hv.1.trans_lt ht.1, ht.2⟩) γ
+      (fun t ht => hRm t ⟨hv.1.trans ht.1, ht.2⟩ (hgood t ht ()))
+      ⟨le_rfl, hv.2⟩ ⟨hv.2, le_rfl⟩
+    have he : Real.exp (9 * K * |v - b|) ≤ B := by
+      rw [abs_of_nonpos (sub_nonpos.mpr hv.2)]
+      apply Real.exp_le_exp.mpr
+      nlinarith [mul_nonneg hK (sub_nonneg.mpr hv.1)]
+    have hmul := mul_le_mul' (ENNReal.ofReal_le_ofReal he) hlen
+    exact (hb.trans hmul).trans_eq (ENNReal.ofReal_mul hB.le).symm
+  intro t ht
+  refine ⟨?_, hstay t ht, hRm t ht (hstay t ht)⟩
+  have hb := pathLength_exp S hS hK hcarrier hregular γ
+    (fun v hv => hRm v hv (hstay v hv)) ht ⟨hab, le_rfl⟩
+  simpa only [abs_of_nonpos (sub_nonpos.mpr ht.2), neg_sub] using hb
+
+end DifferentialGeometry.RicciFlow.LongTime
+end
+end PathLengthFlow
 
 set_option autoImplicit false
 
