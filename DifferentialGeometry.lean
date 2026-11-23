@@ -25337,7 +25337,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLApproximationInwar
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLApproximationOfOpen
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLArcChainUnion
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLBall
-public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallPairCenteredPrism
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallPairNormalForm
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCell.SphereComplement
