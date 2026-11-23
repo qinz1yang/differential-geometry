@@ -12869,7 +12869,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryPathI
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryPathState
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryPathStep
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryPinching
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistorySliceScalarBarrier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryTransition
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HliftBridge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HnegDefect
@@ -12950,7 +12949,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaB
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaBudgetLevel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaClockAttain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaContracts
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaDataSupply
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaDoublingEndToEnd
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaEndToEnd
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaEventContact
