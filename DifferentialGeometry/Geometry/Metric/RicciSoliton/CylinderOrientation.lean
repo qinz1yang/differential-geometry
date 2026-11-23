@@ -110,12 +110,6 @@ end
 
 namespace DifferentialGeometry.Geometry
 
-private theorem alternating_three_apply_neg
-    (α : EuclideanSpace Real (Fin 3) [⋀^Fin 3]→L[Real] Real)
-    (v : Fin 3 → EuclideanSpace Real (Fin 3)) : α (fun i => -v i) = -α v := by
-  simpa [show (-1 : Real) ^ 3 = -1 by norm_num] using
-    α.map_smul_univ (fun _ => (-1 : Real)) v
-
 private theorem alternating_three_apply_reflection
     (α : EuclideanSpace Real (Fin 3) [⋀^Fin 3]→L[Real] Real)
     {y : EuclideanSpace Real (Fin 3)} (hy : y ≠ 0)
@@ -199,7 +193,9 @@ theorem cylinderDifferentialForm_antipodal
       (fun i => mfderiv ((𝓡 2).prod 𝓘(Real, Real)) ((𝓡 2).prod 𝓘(Real, Real))
         cylinderAntipodalDiffeomorph x (v i)) = -cylinderDifferentialForm α x v := by
   simp only [cylinderDifferentialForm_apply, cylinderTangentFraming_antipodal]
-  exact alternating_three_apply_neg α _
+  simpa [show (-1 : Real) ^ 3 = -1 by norm_num, add_comm] using
+    α.map_smul_univ (fun _ => (-1 : Real))
+      (fun i => cylinderTangentFraming x (v i))
 
 theorem cylinderDifferentialForm_diagonal
     (α : EuclideanSpace Real (Fin 3) [⋀^Fin 3]→L[Real] Real)
