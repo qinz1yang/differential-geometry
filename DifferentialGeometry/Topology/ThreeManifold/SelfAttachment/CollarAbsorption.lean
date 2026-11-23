@@ -238,8 +238,6 @@ section
 
 namespace DifferentialGeometry.Topology.SelfAttachment
 
-abbrev CoreToBandDomain := Sphere (n := 3) × Icc (1 : ℝ) 2
-
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [T2Space M]
@@ -260,7 +258,7 @@ private theorem continuous_firstCollarExtension :
   exact stretchedLowerCollar_of_ge c d hdisj a p (by dsimp at hp; linarith)
 
 omit [T2Space M] in
-private theorem firstCollarExtension_second (p : CoreToBandDomain) :
+private theorem firstCollarExtension_second (p : BandCollarMapsDomain) :
     firstCollarExtension c d hdisj a (c.secondClosedRadial d hdisj p) =
       coreInclusion c d hdisj a (c.secondClosedRadial d hdisj p) := by
   apply Function.extend_apply'
@@ -280,7 +278,7 @@ theorem continuous_coreToBand : Continuous (coreToBand c d hdisj a) := by
     (firstCollarExtension_second c d hdisj a p).symm
 
 omit [T2Space M] in
-theorem coreToBand_first (p : CoreToBandDomain) :
+theorem coreToBand_first (p : BandCollarMapsDomain) :
     coreToBand c d hdisj a (c.firstClosedRadial d hdisj p) =
       stretchedLowerCollar c d hdisj a p := by
   have hp : c.firstClosedRadial d hdisj p ∉ range (c.secondClosedRadial d hdisj) :=
@@ -290,7 +288,7 @@ theorem coreToBand_first (p : CoreToBandDomain) :
   exact (c.firstClosedRadial_injective d hdisj).extend_apply _ _ p
 
 omit [T2Space M] in
-theorem coreToBand_second (p : CoreToBandDomain) :
+theorem coreToBand_second (p : BandCollarMapsDomain) :
     coreToBand c d hdisj a (c.secondClosedRadial d hdisj p) =
       stretchedUpperCollar c d hdisj a p :=
   (c.secondClosedRadial_injective d hdisj).extend_apply _ _ p
@@ -369,8 +367,6 @@ section
 
 namespace DifferentialGeometry.Topology.SelfAttachment
 
-abbrev BandCollarFibersDomain := Sphere (n := 3) × Icc (1 : ℝ) 2
-
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M]
@@ -378,19 +374,19 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (hdisj : Disjoint (c.chart '' Metric.closedBall 0 2) (d.chart '' Metric.closedBall 0 2))
   (a : Sphere (n := 3) ≃ₜ Sphere (n := 3))
 
-private theorem first_ne_second_radial (p q : BandCollarFibersDomain) :
+private theorem first_ne_second_radial (p q : BandCollarMapsDomain) :
     c.firstRadialMap d hdisj p.1 p.2 p.2.property ≠
       c.secondRadialMap d hdisj q.1 q.2 q.2.property := by
   intro h
   exact disjoint_left.mp (c.disjoint_range_closedRadial d hdisj)
     ⟨p, rfl⟩ ⟨q, h.symm⟩
 
-private theorem second_radial_eq (p q : BandCollarFibersDomain)
+private theorem second_radial_eq (p q : BandCollarMapsDomain)
     (h : c.secondRadialMap d hdisj p.1 p.2 p.2.property =
       c.secondRadialMap d hdisj q.1 q.2 q.2.property) : p = q :=
   c.secondClosedRadial_injective d hdisj h
 
-private theorem band_ne_first_radial (b : Band (n := 3)) (p : BandCollarFibersDomain) (hp : 1
+private theorem band_ne_first_radial (b : Band (n := 3)) (p : BandCollarMapsDomain) (hp : 1
     < (p.2 : ℝ)) :
     bandInclusion c d hdisj a b ≠
       coreInclusion c d hdisj a (c.firstRadialMap d hdisj p.1 p.2 p.2.property) := by
@@ -410,7 +406,7 @@ private theorem band_ne_first_radial (b : Band (n := 3)) (p : BandCollarFibersDo
       (c.secondRadialMap_one d hdisj (a z) _).trans hz
     exact first_ne_second_radial c d hdisj p (a z, ⟨1, by norm_num⟩) hrad.symm
 
-private theorem band_ne_second_radial (b : Band (n := 3)) (p : BandCollarFibersDomain) (hp : 1
+private theorem band_ne_second_radial (b : Band (n := 3)) (p : BandCollarMapsDomain) (hp : 1
     < (p.2 : ℝ)) :
     bandInclusion c d hdisj a b ≠
       coreInclusion c d hdisj a (c.secondRadialMap d hdisj p.1 p.2 p.2.property) := by
@@ -426,7 +422,7 @@ private theorem band_ne_second_radial (b : Band (n := 3)) (p : BandCollarFibersD
     have hrad : c.secondRadialMap d hdisj (a z) 1 (by norm_num) =
         c.secondRadialMap d hdisj p.1 p.2 p.2.property :=
       (c.secondRadialMap_one d hdisj (a z) _).trans hz
-    have hr := congrArg (fun p : BandCollarFibersDomain => p.2.val)
+    have hr := congrArg (fun p : BandCollarMapsDomain => p.2.val)
       (second_radial_eq c d hdisj (a z, ⟨1, by norm_num⟩) p hrad)
     dsimp at hr
     linarith
@@ -488,12 +484,12 @@ theorem stretchedUpperCollar_injective : Injective (stretchedUpperCollar c d hdi
         (collarStretch_mem_Icc p.2.property).2⟩)
       (q.1, ⟨collarStretch q.2, (lt_of_not_ge hq).le,
         (collarStretch_mem_Icc q.2.property).2⟩) hh
-    have hz := congrArg (fun z : BandCollarFibersDomain => z.1) hh'
+    have hz := congrArg (fun z : BandCollarMapsDomain => z.1) hh'
     have hr : collarStretch p.2 = collarStretch q.2 := congrArg (fun z :
-        BandCollarFibersDomain => z.2.val) hh'
+        BandCollarMapsDomain => z.2.val) hh'
     exact Prod.ext hz (Subtype.ext (collarStretch_strictMono.injective hr))
 
-theorem stretchedLowerCollar_eq_upper_iff (p q : BandCollarFibersDomain) :
+theorem stretchedLowerCollar_eq_upper_iff (p q : BandCollarMapsDomain) :
     stretchedLowerCollar c d hdisj a p = stretchedUpperCollar c d hdisj a q ↔
       p.2.val = 1 ∧ q.2.val = 1 ∧ a p.1 = q.1 := by
   constructor
@@ -545,7 +541,7 @@ private theorem band_ne_core_of_not_mem_range (b : Band (n := 3)) (x : c.DoubleP
   | true => exact hd ⟨(a z, ⟨1, by norm_num⟩),
       (c.secondRadialMap_one d hdisj (a z) _).trans hz⟩
 
-theorem stretchedLowerCollar_ne_core_of_not_mem_range (p : BandCollarFibersDomain) (x :
+theorem stretchedLowerCollar_ne_core_of_not_mem_range (p : BandCollarMapsDomain) (x :
     c.DoublePunctured d)
     (hc : x ∉ range (c.firstClosedRadial d hdisj))
     (hd : x ∉ range (c.secondClosedRadial d hdisj)) :
@@ -558,7 +554,7 @@ theorem stretchedLowerCollar_ne_core_of_not_mem_range (p : BandCollarFibersDomai
     exact hc ⟨(p.1, ⟨collarStretch p.2, (lt_of_not_ge hp).le,
       (collarStretch_mem_Icc p.2.property).2⟩), coreInclusion_injective c d hdisj a h⟩
 
-theorem stretchedUpperCollar_ne_core_of_not_mem_range (p : BandCollarFibersDomain) (x :
+theorem stretchedUpperCollar_ne_core_of_not_mem_range (p : BandCollarMapsDomain) (x :
     c.DoublePunctured d)
     (hc : x ∉ range (c.firstClosedRadial d hdisj))
     (hd : x ∉ range (c.secondClosedRadial d hdisj)) :
@@ -783,7 +779,7 @@ section
 
 namespace DifferentialGeometry.Topology.SelfAttachment
 
-abbrev SurvivorFixedModel := EuclideanSpace ℝ (Fin 3)
+abbrev RestrictedModel := EuclideanSpace ℝ (Fin 3)
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -793,8 +789,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (a : Sphere (n := 3) ≃ₜ Sphere (n := 3))
 
 theorem coreToBand_of_not_mem_chart_image (x : c.DoublePunctured d)
-    (hc : x.val ∉ c.chart '' Metric.closedBall (0 : SurvivorFixedModel) 2)
-    (hd : x.val ∉ d.chart '' Metric.closedBall (0 : SurvivorFixedModel) 2) :
+    (hc : x.val ∉ c.chart '' Metric.closedBall (0 : RestrictedModel) 2)
+    (hd : x.val ∉ d.chart '' Metric.closedBall (0 : RestrictedModel) 2) :
     coreToBand c d hdisj a x = coreInclusion c d hdisj a x := by
   apply coreToBand_of_not_mem_range
   · rintro ⟨p, hp⟩
@@ -814,7 +810,7 @@ theorem directBandHomeomorph_survivor [T2Space M] [CompactSpace M]
     (e : BallChart 3 I M)
     (hec : Disjoint (e.chart '' Metric.closedBall 0 2) (c.chart '' Metric.closedBall 0 2))
     (hed : Disjoint (e.chart '' Metric.closedBall 0 2) (d.chart '' Metric.closedBall 0 2))
-    (x : SurvivorFixedModel) (hx : x ∈ Metric.closedBall (0 : SurvivorFixedModel) 2)
+    (x : RestrictedModel) (hx : x ∈ Metric.closedBall (0 : RestrictedModel) 2)
     (hp : e.chart x ∈ (c.chart '' Metric.ball 0 1 ∪ d.chart '' Metric.ball 0 1)ᶜ) :
     directBandHomeomorph c d hdisj a (Quot.mk _ ⟨e.chart x, hp⟩) =
       coreInclusion c d hdisj a ⟨e.chart x, hp⟩ := by
@@ -824,8 +820,8 @@ theorem directBandHomeomorph_survivor [T2Space M] [CompactSpace M]
 
 theorem coreToBand_mem_core_image_iff
     (U : Set (c.DoublePunctured d))
-    (hUc : ∀ x ∈ U, x.val ∉ c.chart '' Metric.closedBall (0 : SurvivorFixedModel) 2)
-    (hUd : ∀ x ∈ U, x.val ∉ d.chart '' Metric.closedBall (0 : SurvivorFixedModel) 2)
+    (hUc : ∀ x ∈ U, x.val ∉ c.chart '' Metric.closedBall (0 : RestrictedModel) 2)
+    (hUd : ∀ x ∈ U, x.val ∉ d.chart '' Metric.closedBall (0 : RestrictedModel) 2)
     (x : c.DoublePunctured d) :
     coreToBand c d hdisj a x ∈ coreInclusion c d hdisj a '' U ↔ x ∈ U := by
   constructor
@@ -865,7 +861,6 @@ section
 
 namespace DifferentialGeometry.Topology.SelfAttachment
 
-abbrev RestrictedModel := EuclideanSpace ℝ (Fin 3)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [CompactSpace M]
