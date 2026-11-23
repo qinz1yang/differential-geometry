@@ -114,7 +114,7 @@ theorem loop_false {Hm : FiniteVolumeHyperbolicModel.{u}} (C : HyperbolicCusp)
     False := by
   have hℓpos : 0 < ‖x1 - x0‖ := norm_pos_iff.mpr (sub_ne_zero.mpr hne)
   obtain ⟨a, R, ha, hR, hFa, hHa, hHma, hHge, hHgt⟩ :=
-    exists_semicircle (s := 1) (ℓ := ‖x1 - x0‖) one_pos hℓpos
+    exists_semicircle (s := 1) (ℓ := ‖x1 - x0‖) hℓpos
   have hγm := scCurve_neg hFa hHma hne
   have hγp := scCurve_pos hFa hHa hne
   have hgeo := scCurve_geodesic C ψ hψ hiso hcov hcovm hne hR hHge

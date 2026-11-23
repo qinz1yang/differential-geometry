@@ -219,7 +219,7 @@ theorem scH''_eq {R : ℝ} (hR : 0 < R) (τ : ℝ) :
   rw [this]
   field_simp
 
-theorem exists_semicircle {s ℓ : ℝ} (_ : 0 < s) (hℓ : 0 < ℓ) :
+theorem exists_semicircle {s ℓ : ℝ} (hℓ : 0 < ℓ) :
     ∃ a R : ℝ, 0 < a ∧ 0 < R ∧ scF R a = ℓ / 2 ∧ scH R a = s ∧ scH R (-a) = s ∧
       (∀ τ ∈ Set.Icc (-a) a, s ≤ scH R τ) ∧ s < scH R 0 := by
   set z0 : ℝ := Real.exp (s / 2) with hz0
