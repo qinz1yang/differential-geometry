@@ -23,14 +23,6 @@ def smoothTimeWedge (u : ℝ) : ℝ := u + (1 - u) * Real.smoothTransition u
 theorem contDiff_smoothTimeWedge : ContDiff ℝ ∞ smoothTimeWedge :=
   contDiff_id.add ((contDiff_const.sub contDiff_id).mul Real.smoothTransition.contDiff)
 
-theorem smoothTimeWedge_eq_self_of_nonpos {u : ℝ} (hu : u ≤ 0) : smoothTimeWedge u = u := by
-  rw [smoothTimeWedge, Real.smoothTransition.zero_of_nonpos hu]
-  simp only [mul_zero, add_zero]
-
-theorem smoothTimeWedge_eq_one_of_one_le {u : ℝ} (hu : 1 ≤ u) : smoothTimeWedge u = 1 := by
-  rw [smoothTimeWedge, Real.smoothTransition.one_of_one_le hu]
-  ring
-
 def loopTimeFold (a b α β : ℝ) (t : ℝ) : ℝ :=
   t - (t - α) * Real.smoothTransition ((a - t) / (a - α))
     + (β - t) * Real.smoothTransition ((t - b) / (β - b))
