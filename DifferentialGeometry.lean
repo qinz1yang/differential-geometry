@@ -14804,7 +14804,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CapTopology.
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.ClosedRowsOfSlimExitAt3
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.Fibration.SlimBundle
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.Fibration.SlimLevelFibreTypes
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.Fibration.SlimWholeFibre
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.Fibration.StageChainSlimLoopCircle
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface.ClosedSurfaceType
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface.LineOrientedSurfaceRows
