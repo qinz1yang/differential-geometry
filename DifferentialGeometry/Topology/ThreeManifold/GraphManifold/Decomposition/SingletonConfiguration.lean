@@ -18,9 +18,9 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompositio
 instance configurationConnected (b : Bool) : ConnectedSpace (configurationW b).Carrier :=
   (configurationQ b).connected
 
-instance zeroFixtureConnected : ConnectedSpace zeroW.Carrier := standardThreeSphere.connected
+instance zeroWConnected : ConnectedSpace zeroW.Carrier := standardThreeSphere.connected
 
-instance slimFixtureConnected : ConnectedSpace slimW.Carrier := sphereTwoTimesCircleLift.connected
+instance slimWConnected : ConnectedSpace slimW.Carrier := sphereTwoTimesCircleLift.connected
 
 theorem configurationInhabitants (b : Bool) :
     Nonempty (Rows (configurationW b) (BoundaryTori.empty (configurationW b))) ∧
