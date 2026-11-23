@@ -2505,7 +2505,6 @@ public import DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient.In
 public import DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient.MeasurableDescent
 public import DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient.ThickPartCompactness
 public import DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient.Unimodularity
-public import DifferentialGeometry.Analysis.Integration.Measure.HaarQuasiMeasurePreserving
 public import DifferentialGeometry.Analysis.Integration.Measure.HalfBallRatio
 public import DifferentialGeometry.Analysis.Integration.Measure.HalfSpaceBall
 public import DifferentialGeometry.Analysis.Integration.Measure.HausdorffDimension
