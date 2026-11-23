@@ -18,17 +18,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
 
 omit [FiniteDimensional ℝ E] in
-protected theorem inner_smul_left (g : SmoothRiemannianMetric 𝓘(ℝ, E) E)
-    (y : E) (a : ℝ) (v w : E) : g.inner y (a • v) w = a * g.inner y v w := by
-  have h := (g.inner y).map_smul a v
-  exact DFunLike.congr_fun h w
-
-omit [FiniteDimensional ℝ E] in
-protected theorem inner_smul_right (g : SmoothRiemannianMetric 𝓘(ℝ, E) E)
-    (y : E) (a : ℝ) (v w : E) : g.inner y v (a • w) = a * g.inner y v w :=
-  (g.inner y v).map_smul a w
-
-omit [FiniteDimensional ℝ E] in
 private theorem hasFDerivAt_regularizedNorm (y : E) :
     HasFDerivAt (fun z : E => Real.sqrt (‖z‖ ^ 2 + 1))
       ((Real.sqrt (‖y‖ ^ 2 + 1))⁻¹ • innerSL ℝ y) y := by
@@ -94,7 +83,14 @@ theorem riemannianEDist_smul_le_of_inner_le
             ((ContinuousLinearMap.toSpanSingleton ℝ ((s' - s) • e)) 1)
             ((ContinuousLinearMap.toSpanSingleton ℝ ((s' - s) • e)) 1)) =
               Real.sqrt ((s' - s) ^ 2 * g.inner (γ τ) e e) := by
-          rw [hts, Riemannian.inner_smul_left, Riemannian.inner_smul_right]
+          rw [hts]
+          have hL : g.inner (γ τ) ((s' - s) • e) ((s' - s) • e) =
+              (s' - s) * g.inner (γ τ) e ((s' - s) • e) :=
+            DFunLike.congr_fun ((g.inner (γ τ)).map_smul (s' - s) e) ((s' - s) • e)
+          have hR : g.inner (γ τ) e ((s' - s) • e) =
+              (s' - s) * g.inner (γ τ) e e :=
+            (g.inner (γ τ) e).map_smul (s' - s) e
+          rw [hL, hR]
           ring_nf
         refine key.le.trans ?_
         rw [Real.sqrt_le_left (by positivity)]
@@ -161,7 +157,12 @@ theorem riemannianEDist_le_of_radial_upper_bound
       have h := hfar (r • e) (by rw [hn]; exact hr.1)
       rw [hn] at h
       have hexp : g.inner (r • e) (r • e) (r • e) = r ^ 2 * g.inner (r • e) e e := by
-        rw [Riemannian.inner_smul_left, Riemannian.inner_smul_right]
+        have hL : g.inner (r • e) (r • e) (r • e) =
+            r * g.inner (r • e) e (r • e) :=
+          DFunLike.congr_fun ((g.inner (r • e)).map_smul r e) (r • e)
+        have hR : g.inner (r • e) e (r • e) = r * g.inner (r • e) e e :=
+          (g.inner (r • e) e).map_smul r e
+        rw [hL, hR]
         ring
       rw [hexp] at h
       have hr2 : 0 < r ^ 2 := by positivity

@@ -146,7 +146,7 @@ private theorem radial_bounds_core {s θ : ℝ} (hs : s < 1) (hθ : θ < 1)
     have hrad : ⟪x, v⟫_ℝ = ‖x‖ * u.2 := by
       calc ⟪x, v⟫_ℝ = StandardCap.metric.inner x x v := (StandardCap.metric_inner_radial x v).symm
         _ = StandardCap.metric.inner x (‖x‖ • w) v := by rw [← hxw]
-        _ = ‖x‖ * StandardCap.metric.inner x w v := DifferentialGeometry.Geometry.Riemannian.inner_smul_left _ _ _ _ _
+        _ = ‖x‖ * StandardCap.metric.inner x w v := DFunLike.congr_fun ((StandardCap.metric.inner x).map_smul ‖x‖ w) v
         _ = ‖x‖ * u.2 := by rw [← hinv, hmet]
     have h1 := (hbd u).1
     rw [e] at h1
@@ -162,8 +162,11 @@ private theorem radial_bounds_core {s θ : ℝ} (hs : s < 1) (hθ : θ < 1)
     have hexp : g.inner x x x = ‖x‖ ^ 2 * g.inner x w w := by
       calc g.inner x x x = g.inner x (‖x‖ • w) (‖x‖ • w) := by rw [← hxw]
         _ = ‖x‖ ^ 2 * g.inner x w w := by
-          rw [DifferentialGeometry.Geometry.Riemannian.inner_smul_left,
-            DifferentialGeometry.Geometry.Riemannian.inner_smul_right]
+          rw [show g.inner x (‖x‖ • w) (‖x‖ • w) =
+                ‖x‖ * g.inner x w (‖x‖ • w) from
+              DFunLike.congr_fun ((g.inner x).map_smul ‖x‖ w) (‖x‖ • w),
+            show g.inner x w (‖x‖ • w) = ‖x‖ * g.inner x w w from
+              (g.inner x w).map_smul ‖x‖ w]
           ring
     rw [hexp]
     calc ‖x‖ ^ 2 * g.inner x w w ≤ ‖x‖ ^ 2 * (1 + θ) :=
