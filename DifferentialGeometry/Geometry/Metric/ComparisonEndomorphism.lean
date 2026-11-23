@@ -4,6 +4,7 @@ public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 public import DifferentialGeometry.Geometry.Metric.Perturbation.Pointwise
 public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
+public import DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.Defs
 public import DifferentialGeometry.Analysis.InnerProductSpace.MetricComparison
 
 @[expose] public section
@@ -30,11 +31,6 @@ variable
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-def g0FlatCLM (g₀ : SmoothRiemannianMetric I M) (x : M) :
-    TangentSpace I x →L[ℝ] Tensor0SSpace 1 I x := by
-  let _ : T2Space (TangentSpace I x) := inferInstanceAs (T2Space E)
-  exact LinearMap.toContinuousLinearMap
-    ((dualToCotangentLinear (I := I) (x := x)).comp (tangentFlatLinear (I := I) g₀ x))
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
 @[simp] lemma g0FlatCLM_apply (g₀ : SmoothRiemannianMetric I M) (x : M) (v : TangentSpace I x) :
@@ -82,10 +78,6 @@ lemma g0FlatCLM_inverseMetricSharpFib
     (inverseMetricSharpFib (I := I) g₀ x θ) w]
   rw [inverseMetricSharpFib_inner (I := I) g₀ x θ w]
   rw [cotangentToDualLinear_apply]
-def metricComparisonDifferenceEndomorphism (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) :
-    TangentSpace I x →L[ℝ] TangentSpace I x :=
-  (inverseMetricSharpFib (I := I) g₁ x).comp (g0FlatCLM (I := I) g₀ x)
-    - ContinuousLinearMap.id ℝ (TangentSpace I x)
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
 @[simp] lemma metricComparisonDifferenceEndomorphism_toLinearMap_apply

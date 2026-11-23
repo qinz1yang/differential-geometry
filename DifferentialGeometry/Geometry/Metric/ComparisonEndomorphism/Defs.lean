@@ -1,0 +1,38 @@
+module
+
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
+
+@[expose] public section
+
+noncomputable section
+
+open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
+open scoped Manifold Topology ContDiff BigOperators
+
+namespace DifferentialGeometry.Analysis.Sobolev.TensorHilbert
+
+variable
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+      [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+      [IsManifold I ∞ M] [CompactSpace M] [BoundarylessManifold I M]
+      [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
+
+private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+
+def g0FlatCLM (g₀ : SmoothRiemannianMetric I M) (x : M) :
+    TangentSpace I x →L[ℝ] Tensor0SSpace 1 I x := by
+  let _ : T2Space (TangentSpace I x) := inferInstanceAs (T2Space E)
+  exact LinearMap.toContinuousLinearMap
+    ((dualToCotangentLinear (I := I) (x := x)).comp (tangentFlatLinear (I := I) g₀ x))
+
+def metricComparisonDifferenceEndomorphism (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) :
+    TangentSpace I x →L[ℝ] TangentSpace I x :=
+  (inverseMetricSharpFib (I := I) g₁ x).comp (g0FlatCLM (I := I) g₀ x)
+    - ContinuousLinearMap.id ℝ (TangentSpace I x)
+
+end DifferentialGeometry.Analysis.Sobolev.TensorHilbert
+
+end

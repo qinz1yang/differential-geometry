@@ -18381,6 +18381,7 @@ public import DifferentialGeometry.Geometry.Metric.Comparison.ScalarBarrier
 public import DifferentialGeometry.Geometry.Metric.Comparison.ScalarGradient
 public import DifferentialGeometry.Geometry.Metric.Comparison.TensorSlotBound
 public import DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism
+public import DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism.Defs
 public import DifferentialGeometry.Geometry.Metric.CompleteMetricExists
 public import DifferentialGeometry.Geometry.Metric.Completeness
 public import DifferentialGeometry.Geometry.Metric.Completeness.ConnectedComponent
