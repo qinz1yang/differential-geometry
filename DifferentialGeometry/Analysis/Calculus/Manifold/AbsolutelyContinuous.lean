@@ -430,13 +430,6 @@ theorem absolutelyContinuousOnInterval_comp_contMDiff
 
 end Manifold
 
-private theorem absolutelyContinuousOnInterval_same {X : Type*} [PseudoMetricSpace X]
-    (f : ℝ → X) (t : ℝ) : AbsolutelyContinuousOnInterval f t t := by
-  apply LipschitzOnWith.absolutelyContinuousOnInterval (K := 0)
-  intro x hx y hy
-  rw [uIcc_self, mem_singleton_iff] at hx hy
-  simp [hx, hy]
-
 theorem AbsolutelyContinuousOnInterval.of_forall_nhds {X : Type*} [PseudoMetricSpace X]
     {f : ℝ → X} {c d : ℝ} (hcd : c ≤ d)
     (h : ∀ t ∈ Icc c d, ∃ U ∈ 𝓝 t, ∀ x y, x ≤ y → Icc x y ⊆ U → Icc x y ⊆ Icc c d →
@@ -479,7 +472,7 @@ theorem AbsolutelyContinuousOnInterval.of_forall_nhds {X : Type*} [PseudoMetricS
     induction k with
     | zero =>
       intro _
-      simpa only [Nat.cast_zero, zero_mul, add_zero] using absolutelyContinuousOnInterval_same f c
+      simpa only [Nat.cast_zero, zero_mul, add_zero] using AbsolutelyContinuousOnInterval.refl f c
     | succ k ih =>
       intro hk
       have hk' : k < N := hk
