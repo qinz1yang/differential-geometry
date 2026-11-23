@@ -12486,7 +12486,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.Prescri
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.PresentationOfCutCast
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.PresentationOfCutPieces
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.PresentationOfCutPorts
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.RetainedBandData
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.RetainedConfinement
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SeamDecompositionPresentation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ShortGeodesicClosedRange
