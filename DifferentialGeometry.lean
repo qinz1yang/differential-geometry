@@ -3432,7 +3432,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Potenti
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Product
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Spaces
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Tail.Gaussian
-public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Tail.Scale
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Value
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Nondivergence.ClassicalSchauder
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Nondivergence.Coefficients
