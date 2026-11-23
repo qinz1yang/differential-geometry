@@ -12655,7 +12655,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FixedRadiusD
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FixedWindowCanonicalNeighborhood
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FlowlineUnique
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Footprint
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FootprintEstimateEventTimeSequenceExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FootprintExistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FootprintMargin
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ForwardEvolutionCore
@@ -12829,7 +12828,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixC
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixDistanceControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixEventContradiction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixEventTime
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixEventTimeTransition
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixKappaOnlyContradiction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixNoUncontrolledLatePoint
