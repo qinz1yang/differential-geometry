@@ -16433,6 +16433,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Anci
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Backward
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Backward.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardNeckMetric
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardNeckMetric.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTrace.Scalar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceChainCapture
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceConcat

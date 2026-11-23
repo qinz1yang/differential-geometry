@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessNormalizedTimeJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderTimeErrorJets
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardNeckMetric.Defs
 public import DifferentialGeometry.Geometry.Neck.NeckTensorPullback
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalTimeExtension
 public import DifferentialGeometry.Geometry.Metric.Family.CoefficientExtension
@@ -72,14 +73,6 @@ private local instance neckSigmaCompact (δ : ℝ) : SigmaCompactSpace (neckBuff
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen NeckCylinderModel
       (neckBuffer δ).isOpen)
 
-def TerminalLimitMetric.neckMetric (L : G.TerminalLimitMetric) {δ : ℝ} {k : ℕ}
-    (N : NormalizedNeck L.metric δ k) (v : ℝ) :
-    SmoothRiemannianMetric NeckCylinderModel (neckBuffer δ) :=
-  let V := N.cylindricalChart.target
-  let Φ : neckBuffer δ ≃ₘ⟮NeckCylinderModel, ThreeModel⟯ V := N.cylindricalChart.chart
-  scaleMetric N.scale N.scale_pos
-    (Diffeomorph.pullbackMetricCross ((L.extendedMetric (s + v / N.scale)).restrictOpen V) Φ)
-
 theorem TerminalLimitMetric.neckMetric_inner (L : G.TerminalLimitMetric) {δ : ℝ} {k : ℕ}
     (N : NormalizedNeck L.metric δ k) (v : ℝ) (z : neckBuffer δ)
     (V W : TangentSpace NeckCylinderModel z) :
@@ -111,10 +104,6 @@ theorem TerminalLimitMetric.neckMetric_inner_before (L : G.TerminalLimitMetric)
   rw [L.neckMetric_inner, L.extendedMetric_before
     (by have := div_neg_of_neg_of_pos hv N.scale_pos; linarith),
     SmoothRiemannianMetric.restrictOpen_inner]
-
-abbrev BackwardNeckMetric.cylinderJet (δ : ℝ) (q : ℕ) (v : ℝ) :
-    Tensor0SField (I := NeckCylinderModel) (M := neckBuffer δ) ∞ 2 :=
-  shrinkingCylinderTimeJet δ q v
 
 theorem strongNeckBackgroundMetric_eq_shrinkingCylinderMetric (δ v : ℝ) :
     strongNeckBackgroundMetric δ v =
