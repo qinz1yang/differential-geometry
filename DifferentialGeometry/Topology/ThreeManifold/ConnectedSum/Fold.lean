@@ -32,9 +32,6 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold
 
-abbrev Sphere := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
-abbrev CollarModel := (𝓡 2).prod 𝓘(ℝ, ℝ)
-
 section FoldContent
 
 variable (M N Q : ConnectedClosedOrientedManifold.{u} 3)
@@ -177,7 +174,7 @@ private theorem foldCollar_local_left
     (hsL : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞
       (fL ∘ c.toBallChart.interiorToPunctured))
     (p : ConnectedSumQuotient.CollarDomain) (hp : 0 < (p.2 : ℝ)) :
-    IsLocalDiffeomorphAt CollarModel (𝓡 3) ∞
+    IsLocalDiffeomorphAt ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞
       (connectedSumFoldCollar M N Q c d a fL fR) p := by
   let S := smoothConnectedSum M N c d a
   let := S.charts
@@ -225,7 +222,7 @@ private theorem foldCollar_local_right
     (hsR : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞
       (fR ∘ d.toBallChart.interiorToPunctured))
     (p : ConnectedSumQuotient.CollarDomain) (hp : (p.2 : ℝ) < 0) :
-    IsLocalDiffeomorphAt CollarModel (𝓡 3) ∞
+    IsLocalDiffeomorphAt ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞
       (connectedSumFoldCollar M N Q c d a fL fR) p := by
   let S := smoothConnectedSum M N c d a
   let := S.charts
@@ -270,15 +267,15 @@ private theorem foldCollar_local_right
   rfl
 
 variable
-  (q : PartialDiffeomorph CollarModel (𝓡 3) (Sphere × ℝ) Q.Carrier ∞)
-  (aL aR : Sphere ≃ₘ⟮𝓡 2, 𝓡 2⟯ Sphere)
-  (hangle : ∀ z : Sphere, aR (a.1 z) = aL z)
+  (q : PartialDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ) Q.Carrier ∞)
+  (aL aR : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 ≃ₘ⟮𝓡 2, 𝓡 2⟯ Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
+  (hangle : ∀ z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1, aR (a.1 z) = aL z)
   (δ : ℝ) (hδ : 0 < δ) (hδhalf : δ ≤ 1 / 2)
-  (hq : ∀ z : Sphere, ∀ s : ℝ, |s| < 2 * δ → (z, s) ∈ q.source)
-  (hL : ∀ (z : Sphere) (s : ℝ) (hs : 0 ≤ s) (hlt : s < δ),
+  (hq : ∀ z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1, ∀ s : ℝ, |s| < 2 * δ → (z, s) ∈ q.source)
+  (hL : ∀ (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) (s : ℝ) (hs : 0 ≤ s) (hlt : s < δ),
     fL (c.toBallChart.radialMap z (1 + s)
       ⟨by linarith, by linarith⟩) = q (aL z, 2 * s))
-  (hR : ∀ (z : Sphere) (s : ℝ) (hs : 0 ≤ s) (hlt : s < δ),
+  (hR : ∀ (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) (s : ℝ) (hs : 0 ≤ s) (hlt : s < δ),
     fR (d.toBallChart.radialMap z (1 + s)
       ⟨by linarith, by linarith⟩) = q (aR z, -(2 * s)))
   (hsL : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞
@@ -288,7 +285,7 @@ variable
 
 include hangle hδ hq hL hR hsL hsR in
 theorem connectedSumFoldCollar_isLocalDiffeomorph :
-    IsLocalDiffeomorph CollarModel (𝓡 3) ∞
+    IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞
       (connectedSumFoldCollar M N Q c d a fL fR) := by
   intro p
   by_cases hp : (p.2 : ℝ) = 0
