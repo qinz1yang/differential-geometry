@@ -21,13 +21,10 @@ variable {V F : Type*}
   [NormedAddCommGroup V] [NormedSpace ℝ V]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-abbrev JetValue (j : ℕ) :=
-  ContinuousMultilinearMap ℝ (fun _ : Fin j => V) F
-
 abbrev ParHolderJet (τ : ℝ) :=
-  ((Set.Icc (0 : ℝ) τ × V) →ᵇ (JetValue (V := V) (F := F) 0)) ×
-    (((Set.Icc (0 : ℝ) τ × V) →ᵇ (JetValue (V := V) (F := F) 1)) ×
-      ((Set.Icc (0 : ℝ) τ × V) →ᵇ (JetValue (V := V) (F := F) 2)))
+  ((Set.Icc (0 : ℝ) τ × V) →ᵇ ((ContinuousMultilinearMap ℝ (fun _ : Fin 0 => V) F))) ×
+    (((Set.Icc (0 : ℝ) τ × V) →ᵇ ((ContinuousMultilinearMap ℝ (fun _ : Fin 1 => V) F))) ×
+      ((Set.Icc (0 : ℝ) τ × V) →ᵇ ((ContinuousMultilinearMap ℝ (fun _ : Fin 2 => V) F))))
 abbrev FinHolderJet (ι : Type*) (τ : ℝ) :=
   ι → ParHolderJet (V := V) (F := F) τ
 
