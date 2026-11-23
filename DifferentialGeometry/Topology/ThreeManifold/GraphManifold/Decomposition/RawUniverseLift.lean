@@ -4,24 +4,7 @@ public import DifferentialGeometry.Topology.Manifold.Diffeomorph
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
 public import DifferentialGeometry.Topology.Attachment.BoundaryGluingUniverseLift
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CircleFibrationUniverseLift
-import all Mathlib.Algebra.Group.Basic
-import all Mathlib.Algebra.Module.Defs
-import all Mathlib.Algebra.Module.Pi
-import all Mathlib.Algebra.Order.Group.Unbundled.Basic
-import all Mathlib.Algebra.Order.Monoid.Defs
-import all Mathlib.Algebra.Ring.Defs
-import all Mathlib.Analysis.Normed.Group.Constructions
-import all Mathlib.Analysis.Normed.Group.Defs
-import all Mathlib.Analysis.Normed.Group.Real
-import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
-import all Mathlib.Data.Set.BooleanAlgebra
-import all Mathlib.Data.Set.Image
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
-import all Mathlib.LinearAlgebra.Ray
-import all Mathlib.Order.BooleanAlgebra.Basic
-import all Mathlib.Order.Notation
 
 @[expose] public section
 
