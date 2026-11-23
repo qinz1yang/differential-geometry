@@ -17,13 +17,6 @@ open DifferentialGeometry.CheegerGromovCompactness (MapCPConvergenceOn
   tendstoUniformlyOn_of_cPConvergence)
 namespace DifferentialGeometry.MetricGeometry
 
-private theorem contDiffOn_partialDiffeomorph_transition
-    {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [TopologicalSpace M] [ChartedSpace E M]
-    (a b : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E M ∞) :
-    ContDiffOn ℝ ∞ (fun u => b.symm (a u)) (a.trans b.symm).source :=
-  (a.trans b.symm).contMDiffOn_toFun.contDiffOn
-
 theorem openPartialHomeomorph_limit_laws_of_radial_chart
     {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MetricSpace X]
     {Y : ℕ → Type*} [∀ i, MetricSpace (Y i)] [∀ i, ChartedSpace E (Y i)]
@@ -168,7 +161,7 @@ theorem eventually_transition_regular_of_buffered_limit
   obtain ⟨s, _, _, hst, hbuf, hconv⟩ := hU
   refine ⟨?_, ⟨closedBall 0 s, isCompact_closedBall 0 s, hst.trans hψV, ?_⟩, ?_, ?_⟩
   · filter_upwards [hbuf] with i hi
-    exact ((contDiffOn_partialDiffeomorph_transition (Φa i) (Φd i)).mono
+    exact ((((Φa i).trans (Φd i).symm).contMDiffOn_toFun.contDiffOn).mono
       (subset_closure.trans hi.1)).of_le (by exact_mod_cast le_top)
   · filter_upwards [hbuf] with i hi
     exact fun x hx => hi.2 (subset_closure hx)
