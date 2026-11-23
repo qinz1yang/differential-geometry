@@ -25815,7 +25815,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SmoothBoundaryDisksT
 public import DifferentialGeometry.Topology.PiecewiseLinear.SmoothBoundaryPlane
 public import DifferentialGeometry.Topology.PiecewiseLinear.SmoothChartFamilyGluing
 public import DifferentialGeometry.Topology.PiecewiseLinear.SmoothedRampPath
-public import DifferentialGeometry.Topology.PiecewiseLinear.Smoothing
 public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorus
 public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusComplementHomology
 public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusFilling
