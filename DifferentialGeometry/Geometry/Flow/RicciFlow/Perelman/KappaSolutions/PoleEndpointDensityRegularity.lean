@@ -69,9 +69,6 @@ namespace HalfLineMetricConvergenceData
 
 local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
-local instance instMeasurableSpacePoleEndpointDensityWeakEquation : MeasurableSpace EuStd :=
-  WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ E)) → ℝ)
-
 theorem exists_lp_weak_equation_poleEndpoint_redDensity_limit_of_chartResidual_eq_zero
     [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
@@ -480,9 +477,6 @@ local notation "Y" => poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsig
 namespace HalfLineMetricConvergenceData
 
 local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
-
-local instance instMeasurableSpacePoleEndpointDensityRegularity2 : MeasurableSpace EuStd :=
-  WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ E)) → ℝ)
 
 theorem contDiffOn_poleEndpoint_redDensity_limit_time_chart_of_chartResidual_eq_zero
     [ConnectedSpace P.M]
