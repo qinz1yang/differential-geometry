@@ -27,22 +27,6 @@ abbrev FormCompletion.I_half (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
-local instance FormCompletion.smoothDualSeminormedAddCommGroup (q : SmoothRiemannianMetric (FormCompletion.I_half n) M) :
-    SeminormedAddCommGroup (SmoothScalarDirichlet q →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toSeminormedAddCommGroup (𝕜 := ℝ) (E := SmoothScalarDirichlet q) (F := ℝ)
-
-local instance FormCompletion.smoothBilinearNorm (q : SmoothRiemannianMetric (FormCompletion.I_half n) M) :
-    Norm (SmoothScalarDirichlet q →L[ℝ] SmoothScalarDirichlet q →L[ℝ] ℝ) :=
-  ContinuousLinearMap.hasOpNorm (𝕜 := ℝ) (𝕜₂ := ℝ) (σ₁₂ := RingHom.id ℝ) (E := SmoothScalarDirichlet q) (F := SmoothScalarDirichlet q →L[ℝ] ℝ)
-
-local instance FormCompletion.completedDualSeminormedAddCommGroup (q : SmoothRiemannianMetric (FormCompletion.I_half n) M) :
-    SeminormedAddCommGroup (H1ComplDirichlet q →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toSeminormedAddCommGroup (𝕜 := ℝ) (E := H1ComplDirichlet q) (F := ℝ)
-
-local instance FormCompletion.completedBilinearNorm (q : SmoothRiemannianMetric (FormCompletion.I_half n) M) :
-    Norm (H1ComplDirichlet q →L[ℝ] H1ComplDirichlet q →L[ℝ] ℝ) :=
-  ContinuousLinearMap.hasOpNorm (𝕜 := ℝ) (𝕜₂ := ℝ) (σ₁₂ := RingHom.id ℝ) (E := H1ComplDirichlet q) (F := H1ComplDirichlet q →L[ℝ] ℝ)
-
 noncomputable def dirichletMassVariationSmooth
     {q : SmoothRiemannianMetric (FormCompletion.I_half n) M}
     {D : RealTimeInterval}

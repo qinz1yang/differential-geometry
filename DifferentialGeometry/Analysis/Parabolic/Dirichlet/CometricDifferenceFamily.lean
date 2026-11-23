@@ -38,15 +38,6 @@ abbrev CometricDifferenceFamily.I_half (n : ℕ) [NeZero n] :
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-local instance CometricDifferenceFamily.h1ComplDirichletBilinearSeminormed
-    {q : SmoothRiemannianMetric (CometricDifferenceFamily.I_half n) M} :
-    SeminormedAddCommGroup
-      (H1ComplDirichlet q →L[ℝ] H1ComplDirichlet q →L[ℝ] ℝ) :=
-  @ContinuousLinearMap.toSeminormedAddCommGroup ℝ ℝ
-    (H1ComplDirichlet q) (H1ComplDirichlet q →L[ℝ] ℝ)
-    inferInstance inferInstance inferInstance inferInstance inferInstance inferInstance
-    (RingHom.id ℝ) inferInstance
-
 noncomputable def dirichletCometricDifferenceFormComplOnIcc
     (q : SmoothRiemannianMetric (CometricDifferenceFamily.I_half n) M)
     (g : ℝ → SmoothRiemannianMetric (CometricDifferenceFamily.I_half n) M)
