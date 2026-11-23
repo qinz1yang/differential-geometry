@@ -39,7 +39,7 @@ private theorem inner_sum_right (g : SmoothRiemannianMetric I M) (x : M)
   rw [map_smul, smul_eq_mul]
 
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem rm04ChartComp (g₁ g₂ : SmoothRiemannianMetric I M) (α : M)
+theorem rm04ChartComp (g₁ g₂ : SmoothRiemannianMetric I M) (α : M)
     (i j k n : Fin (Module.finrank ℝ E)) {x : M}
     (hx : x ∈ chartLeviCivitaGoodSet (I := I) α) :
     CovariantDerivative.riemannCurvature04At (I := I) g₁ (metricCov (I := I) g₂)
@@ -84,7 +84,7 @@ private theorem rm04ChartComp (g₁ g₂ : SmoothRiemannianMetric I M) (α : M)
     rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
 
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem rm04ChartMap (g₁ g₂ : SmoothRiemannianMetric I M) (α : M)
+theorem rm04ChartMap (g₁ g₂ : SmoothRiemannianMetric I M) (α : M)
     (K : Fin 4 → Fin (Module.finrank ℝ E)) {x : M}
     (hx : x ∈ chartLeviCivitaGoodSet (I := I) α) :
     CovariantDerivative.riemannCurvature04At (I := I) g₁ (metricCov (I := I) g₂)
@@ -105,7 +105,7 @@ private theorem rm04ChartMap (g₁ g₂ : SmoothRiemannianMetric I M) (α : M)
   exact rm04ChartComp (I := I) g₁ g₂ α (K 2) (K 0) (K 1) (K 3) hx
 
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem rmChartComp (g₁ g₂ : SmoothRiemannianMetric I M) (α : M)
+theorem rmChartComp (g₁ g₂ : SmoothRiemannianMetric I M) (α : M)
     (K : Fin 4 → Fin (Module.finrank ℝ E)) {x : M}
     (hx : x ∈ chartLeviCivitaGoodSet (I := I) α) :
     rmDiffLowAt (I := I) g₁ g₂ x

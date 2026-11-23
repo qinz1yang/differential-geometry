@@ -9611,7 +9611,6 @@ public import DifferentialGeometry.Geometry.Curvature.Bounds.SectionalPinching
 public import DifferentialGeometry.Geometry.Curvature.Bounds.Supremum
 public import DifferentialGeometry.Geometry.Curvature.Bounds.Tower
 public import DifferentialGeometry.Geometry.Curvature.CanonicalCurvaturePerturbation
-public import DifferentialGeometry.Geometry.Curvature.ChartComponents
 public import DifferentialGeometry.Geometry.Curvature.Closure
 public import DifferentialGeometry.Geometry.Curvature.CompactDoubleCurvature
 public import DifferentialGeometry.Geometry.Curvature.CompactPositive
