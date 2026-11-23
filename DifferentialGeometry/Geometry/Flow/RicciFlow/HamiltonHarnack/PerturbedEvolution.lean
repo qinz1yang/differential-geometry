@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.BlockInterface
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.BlockInterface.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.ExactBlockEvolution
 public import DifferentialGeometry.Analysis.Spectral.BlockReaction
 public import DifferentialGeometry.Geometry.TensorField.Coordinates.Norm
 

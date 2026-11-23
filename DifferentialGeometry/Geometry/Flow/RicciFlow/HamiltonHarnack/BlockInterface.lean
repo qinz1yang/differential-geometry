@@ -11,6 +11,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.Exact
 public import DifferentialGeometry.Analysis.Spectral.TraceHarnackAlgebra
 public import DifferentialGeometry.Analysis.Spectral.BlockReaction
 public import DifferentialGeometry.Analysis.Spectral.HamiltonTraceQuadratic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.BlockInterface.Defs
 
 @[expose] public section
 
@@ -28,13 +29,6 @@ open DifferentialGeometry.Analysis.Spectral
 open scoped _root_.Manifold ContDiff BigOperators
 
 variable {Idx : Type*} [Fintype Idx]
-
-def hamiltonBlockQuadratic
-    (K : Idx -> Idx -> Idx -> Idx -> Real)
-    (P : Idx -> Idx -> Idx -> Real)
-    (M : Idx -> Idx -> Real)
-    (U : Idx -> Idx -> Real) (W : Idx -> Real) : Real :=
-  hamiltonBlockPolarized K P M U U W W
 
 theorem hamiltonBlockQuadratic_eq_hamiltonQuadraticForm
     (K : Idx -> Idx -> Idx -> Idx -> Real)
@@ -56,13 +50,6 @@ theorem hamiltonBlockQuadratic_nonneg_of_gram
       (DifferentialGeometry.Analysis.Spectral.hamiltonGramM X) U W := by
   unfold hamiltonBlockQuadratic
   exact hamiltonBlockPolarized_diag_nonneg_of_gram Y X U W
-
-def hamiltonBlockPosSemidef
-    (K : Idx -> Idx -> Idx -> Idx -> Real)
-    (P : Idx -> Idx -> Idx -> Real)
-    (M : Idx -> Idx -> Real) : Prop :=
-  ∀ (U : Idx -> Idx -> Real) (W : Idx -> Real),
-    0 ≤ hamiltonBlockQuadratic K P M U W
 
 theorem hamiltonBlockPosSemidef_of_gram
     {ι κ : Type*} [Fintype ι] [Fintype κ]
@@ -117,13 +104,6 @@ theorem hamiltonBlockPosSemidef_iff_exists_gram_factorization
     intro U W
     rw [hamiltonBlockQuadratic_eq_hamiltonQuadraticForm]
     exact DifferentialGeometry.Tensor.QuadraticForm.blockQuadraticForm_gram_nonneg Y X U W
-
-def hamiltonBlockExactEvolution
-    (K : Idx -> Idx -> Idx -> Idx -> Real)
-    (P : Idx -> Idx -> Idx -> Real)
-    (M : Idx -> Idx -> Real)
-    (U : Idx -> Idx -> Real) (W : Idx -> Real) : Real :=
-  hamiltonBlockPreSquare K P M U W
 
 theorem hamiltonBlockPosSemidef_reaction_nonneg_of_gram
     {ι κ : Type*} [Fintype ι] [Fintype κ]
@@ -254,18 +234,6 @@ theorem hamiltonBlockSigma_eq_zero_of_psd_quadratic_eq_zero
   rw [hK, hP]
   exact hamiltonBlockSigma_eq_zero_of_gram_quadratic_eq_zero
     Y X U W hzero a b
-
-def hamiltonShiftedM
-    (clock : HarnackClock) (M Ric : Idx -> Idx -> Real) : Idx -> Idx -> Real :=
-  fun a b => M a b + (1 / (2 * clock.elapsed) : Real) * Ric a b
-
-def hamiltonShiftedBlockQuadratic
-    (clock : HarnackClock)
-    (K : Idx -> Idx -> Idx -> Idx -> Real)
-    (P : Idx -> Idx -> Idx -> Real)
-    (M Ric : Idx -> Idx -> Real)
-    (U : Idx -> Idx -> Real) (W : Idx -> Real) : Real :=
-  hamiltonBlockQuadratic K P (hamiltonShiftedM clock M Ric) U W
 
 theorem hamiltonShiftedBlockQuadratic_expand
     (clock : HarnackClock)
@@ -432,30 +400,6 @@ theorem hamilton_trace_from_shifted
   · exact hRFirst
   · exact hRLast
   · exact hRPair
-
-def hamiltonCoordinateCurvature
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
-    {H : Type*} [TopologicalSpace H]
-    {I : ModelWithCorners Real E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-    [IsManifold I ∞ M]
-    {x : M}
-    (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x)
-    (basis : Module.Basis Idx Real (TangentSpace I x))
-    (a b c d : Idx) : Real :=
-  tensor04StandardAt (I := I) (M := M) (A : Tensor04At (I := I) (M := M) x)
-    (basis a) (basis b) (basis d) (basis c)
-
-def hamiltonCoordinateTwoForm
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
-    {H : Type*} [TopologicalSpace H]
-    {I : ModelWithCorners Real E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-    {x : M}
-    (basis : Module.Basis Idx Real (TangentSpace I x))
-    (U : HamiltonHarnackTwoForm (TangentSpace I x))
-    (a b : Idx) : Real :=
-  U (vec2 (I := I) (basis a) (basis b))
 
 private theorem sum_fin_two_fun {A : Type*} [Fintype A]
     {B : Type*} [AddCommMonoid B] (F : (Fin 2 -> A) -> B) :

@@ -12055,6 +12055,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Thurst
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Thurston.SphericalStructureStandard
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Thurston.ZeroCutHyperbolic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.BlockInterface
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.BlockInterface.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.Evolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.ExactBlockEvolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.MEvolution
