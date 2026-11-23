@@ -4041,7 +4041,6 @@ public import DifferentialGeometry.Analysis.Schauder.Cutoff.Parabolic.Basic
 public import DifferentialGeometry.Analysis.Schauder.Cutoff.Parabolic.JointSupport
 public import DifferentialGeometry.Analysis.Schauder.Cutoff.Product
 public import DifferentialGeometry.Analysis.Schauder.Elliptic.CompactEllipticity
-public import DifferentialGeometry.Analysis.Schauder.Elliptic.ConstantCoefficient.BallInterior
 public import DifferentialGeometry.Analysis.Schauder.Elliptic.ConstantCoefficient.Estimate
 public import DifferentialGeometry.Analysis.Schauder.Elliptic.ConstantCoefficient.Interior
 public import DifferentialGeometry.Analysis.Schauder.Elliptic.ConstantCoefficient.Operator
