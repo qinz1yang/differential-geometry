@@ -2,7 +2,6 @@ module
 
 public import Mathlib.Analysis.Normed.Group.AddCircle
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralMetric
-public import DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphereProductModel
 public import DifferentialGeometry.Geometry.Metric.LocalIsometryCovering
 public import DifferentialGeometry.Geometry.Measure.Area.ManifoldEuclidean
 public import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
