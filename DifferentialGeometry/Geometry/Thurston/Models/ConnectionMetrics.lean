@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.ModelAtlas
 public import DifferentialGeometry.Geometry.Metric.Product.UnitCylinderMetric
 public import DifferentialGeometry.Geometry.Thurston.Atlas
+public import DifferentialGeometry.Geometry.Thurston.Models.CoordinateMetrics
 public import Mathlib.Analysis.CStarAlgebra.Classes
 public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 public import DifferentialGeometry.Topology.LoopSpace.RadialLoopExtension
@@ -271,31 +272,24 @@ theorem inverseStereoAmbient_mem (p : ModelCoordinates) :
   unfold stereoDenom
   ring
 
-private abbrev coordL (i : Fin 3) : ModelCoordinates →L[ℝ] ℝ :=
-  PiLp.proj 2 (fun _ : Fin 3 => ℝ) i
-
-private theorem hasFDerivAt_coord (p : ModelCoordinates) (i : Fin 3) :
-    HasFDerivAt (fun q : ModelCoordinates => q i) (coordL i) p :=
-  PiLp.hasFDerivAt_apply 2 p i
-
 private theorem hasFDerivAt_stereoDenom (p : ModelCoordinates) :
-    HasFDerivAt stereoDenom ((2 * p 0) • coordL 0 +
-      (2 * p 1) • coordL 1) p := by
-  have h := (((hasFDerivAt_coord p 0).pow 2).const_add 1).add ((hasFDerivAt_coord p 1).pow 2)
+    HasFDerivAt stereoDenom ((2 * p 0) • CoordinateMetrics.coord 0 +
+      (2 * p 1) • CoordinateMetrics.coord 1) p := by
+  have h := (((show HasFDerivAt (fun q : ModelCoordinates => q 0) (CoordinateMetrics.coord 0) p from PiLp.hasFDerivAt_apply 2 p 0).pow 2).const_add 1).add ((show HasFDerivAt (fun q : ModelCoordinates => q 1) (CoordinateMetrics.coord 1) p from PiLp.hasFDerivAt_apply 2 p 1).pow 2)
   refine h.congr_fderiv (ContinuousLinearMap.ext fun v => ?_)
   simp
 
 private theorem hasFDerivAt_stereoDenom_inv (p : ModelCoordinates) :
     HasFDerivAt (fun q => (stereoDenom q)⁻¹)
-      ((-(stereoDenom p ^ 2)⁻¹) • ((2 * p 0) • coordL 0 +
-        (2 * p 1) • coordL 1)) p := by
+      ((-(stereoDenom p ^ 2)⁻¹) • ((2 * p 0) • CoordinateMetrics.coord 0 +
+        (2 * p 1) • CoordinateMetrics.coord 1)) p := by
   have h := (hasFDerivAt_inv (stereoDenom_pos p).ne').comp p (hasFDerivAt_stereoDenom p)
   refine h.congr_fderiv (ContinuousLinearMap.ext fun v => ?_)
   simp
   ring
 
 theorem contDiff_inverseStereoAmbient : ContDiff ℝ ∞ inverseStereoAmbient := by
-  have hc (j : Fin 3) : ContDiff ℝ ∞ (fun q : ModelCoordinates => q j) := (coordL j).contDiff
+  have hc (j : Fin 3) : ContDiff ℝ ∞ (fun q : ModelCoordinates => q j) := (CoordinateMetrics.coord j).contDiff
   have hD : ContDiff ℝ ∞ stereoDenom := by unfold stereoDenom; fun_prop
   have hne : ∀ q, stereoDenom q ≠ 0 := fun q => (stereoDenom_pos q).ne'
   refine contDiff_euclidean.2 fun i => ?_
@@ -327,7 +321,7 @@ theorem fderiv_inverseStereoAmbient_apply (p v : ModelCoordinates) :
         (2 * v i * stereoDenom p - 2 * p i * (2 * p 0 * v 0 + 2 * p 1 * v 1)) /
           stereoDenom p ^ 2 := by
     have h : HasFDerivAt (fun q => 2 * q i * (stereoDenom q)⁻¹) _ p :=
-      ((hasFDerivAt_coord p i).const_mul 2).mul hinv
+      ((show HasFDerivAt (fun q : ModelCoordinates => q i) (CoordinateMetrics.coord i) p from PiLp.hasFDerivAt_apply 2 p i).const_mul 2).mul hinv
     simp only [div_eq_mul_inv]
     rw [h.fderiv]
     change 2 * p i * (-(stereoDenom p ^ 2)⁻¹ * (2 * p 0 * v 0 + 2 * p 1 * v 1)) +
@@ -397,7 +391,7 @@ def cylinderParam (p : ModelCoordinates) : SpatialNeckCylinder := (inverseStereo
 
 theorem contMDiff_cylinderParam :
     ContMDiff (𝓡 3) SpatialNeckCylinderModel ∞ cylinderParam :=
-  contMDiff_inverseStereo.prodMk (coordL 2).contDiff.contMDiff
+  contMDiff_inverseStereo.prodMk (CoordinateMetrics.coord 2).contDiff.contMDiff
 
 theorem unitCylinderMetric_cylinderParam (p v w : ModelCoordinates) :
     unitCylinderMetric.inner (cylinderParam p)
@@ -407,7 +401,7 @@ theorem unitCylinderMetric_cylinderParam (p v w : ModelCoordinates) :
   have hd : MDifferentiableAt (𝓡 3) (𝓡 2) inverseStereo p :=
     contMDiff_inverseStereo.contMDiffAt.mdifferentiableAt (by decide)
   have h2 : MDifferentiableAt (𝓡 3) 𝓘(ℝ, ℝ) (fun q : ModelCoordinates => q 2) p :=
-    ((coordL 2).contDiff (n := ∞)).contMDiff.contMDiffAt.mdifferentiableAt (by decide)
+    ((CoordinateMetrics.coord 2).contDiff (n := ∞)).contMDiff.contMDiffAt.mdifferentiableAt (by decide)
   have hprod : mfderiv (𝓡 3) SpatialNeckCylinderModel cylinderParam p =
       (mfderiv (𝓡 3) (𝓡 2) inverseStereo p).prod
         (mfderiv (𝓡 3) 𝓘(ℝ, ℝ) (fun q : ModelCoordinates => q 2) p) :=
@@ -415,7 +409,7 @@ theorem unitCylinderMetric_cylinderParam (p v w : ModelCoordinates) :
   have hlin (u : ModelCoordinates) :
       mfderiv (𝓡 3) 𝓘(ℝ, ℝ) (fun q : ModelCoordinates => q 2) p u = u 2 := by
     rw [mfderiv_eq_fderiv]
-    exact congrArg (fun L : ModelCoordinates →L[ℝ] ℝ => L u) (coordL 2).fderiv
+    exact congrArg (fun L : ModelCoordinates →L[ℝ] ℝ => L u) (CoordinateMetrics.coord 2).fderiv
   have h1 (u : ModelCoordinates) :
       (mfderiv (𝓡 3) SpatialNeckCylinderModel cylinderParam p u).1 =
         mfderiv (𝓡 3) (𝓡 2) inverseStereo p u := by
@@ -492,7 +486,7 @@ theorem contMDiffOn_stereoProj :
   have hG : ContDiffAt ℝ ∞ (fun z : EuclideanSpace ℝ (Fin 3) × ℝ => stereoProjAmbient z.1 z.2)
       ((y.1 : EuclideanSpace ℝ (Fin 3)), y.2) := by
     have hc (j : Fin 3) : ContDiff ℝ ∞ (fun z : EuclideanSpace ℝ (Fin 3) × ℝ => z.1 j) :=
-      (coordL j).contDiff.comp contDiff_fst
+      (CoordinateMetrics.coord j).contDiff.comp contDiff_fst
     have hne : (1 : ℝ) - (y.1 : EuclideanSpace ℝ (Fin 3)) 2 ≠ 0 := sub_ne_zero.mpr (Ne.symm hy)
     refine contDiffAt_euclidean.2 fun i => ?_
     fin_cases i
@@ -577,7 +571,7 @@ theorem hopfAmbient_mem (p : ModelCoordinates) :
   nlinarith [norm_nonneg (hopfAmbient p)]
 
 theorem contDiff_hopfFrame : ContDiff ℝ ∞ hopfFrame := by
-  have hc (j : Fin 3) : ContDiff ℝ ∞ (fun q : ModelCoordinates => q j) := (coordL j).contDiff
+  have hc (j : Fin 3) : ContDiff ℝ ∞ (fun q : ModelCoordinates => q j) := (CoordinateMetrics.coord j).contDiff
   refine contDiff_euclidean.2 fun i => ?_
   fin_cases i
   · change ContDiff ℝ ∞ (fun q : ModelCoordinates => Real.cos (q 2))
@@ -594,7 +588,7 @@ theorem contDiff_hopfFrame : ContDiff ℝ ∞ hopfFrame := by
 theorem contDiff_hopfAmbient : ContDiff ℝ ∞ hopfAmbient := by
   have hD : ContDiff ℝ ∞ stereoDenom := by
     have hc (j : Fin 3) : ContDiff ℝ ∞ (fun q : ModelCoordinates => q j) :=
-      (coordL j).contDiff
+      (CoordinateMetrics.coord j).contDiff
     unfold stereoDenom; fun_prop
   have hs : ContDiff ℝ ∞ (fun q => Real.sqrt (stereoDenom q)) :=
     hD.sqrt fun q => (stereoDenom_pos q).ne'
@@ -614,12 +608,12 @@ theorem fderiv_hopfFrame_apply (p v : ModelCoordinates) :
     rw [show (fun q => hopfFrame q i) =
       (PiLp.proj (𝕜 := ℝ) 2 (fun _ : Fin 4 => ℝ) i) ∘ hopfFrame from rfl, h]
     rfl
-  have hx := hasFDerivAt_coord p 0
-  have hy := hasFDerivAt_coord p 1
+  have hx := show HasFDerivAt (fun q : ModelCoordinates => q 0) (CoordinateMetrics.coord 0) p from PiLp.hasFDerivAt_apply 2 p 0
+  have hy := show HasFDerivAt (fun q : ModelCoordinates => q 1) (CoordinateMetrics.coord 1) p from PiLp.hasFDerivAt_apply 2 p 1
   have hc : HasFDerivAt (fun q : ModelCoordinates => Real.cos (q 2)) _ p :=
-    (hasFDerivAt_coord p 2).cos
+    (show HasFDerivAt (fun q : ModelCoordinates => q 2) (CoordinateMetrics.coord 2) p from PiLp.hasFDerivAt_apply 2 p 2).cos
   have hs : HasFDerivAt (fun q : ModelCoordinates => Real.sin (q 2)) _ p :=
-    (hasFDerivAt_coord p 2).sin
+    (show HasFDerivAt (fun q : ModelCoordinates => q 2) (CoordinateMetrics.coord 2) p from PiLp.hasFDerivAt_apply 2 p 2).sin
   have e0 : (fderiv ℝ hopfFrame p v) 0 = -Real.sin (p 2) * v 2 := by
     rw [hcomp]
     change fderiv ℝ (fun q : ModelCoordinates => Real.cos (q 2)) p v = _

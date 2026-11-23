@@ -286,10 +286,6 @@ theorem RadialProfile.hasThurstonAtlas_quotient (P : RadialProfile) {k : Thursto
     HasThurstonAtlas (quotientMetric (ScrewGroup θ ℓ) P.metric P.metric_invariant) k :=
   hP.quotient P.metric_invariant
 
-private theorem hasFDerivAt_coord (p : ModelCoordinates) (i : Fin 3) :
-    HasFDerivAt (fun q : ModelCoordinates => q i) (CoordinateMetrics.coord i) p :=
-  PiLp.hasFDerivAt_apply 2 p i
-
 private theorem fderiv_apply_coord {f : ModelCoordinates → ModelCoordinates} {p : ModelCoordinates}
     (hf : DifferentiableAt ℝ f p) (v : ModelCoordinates) (i : Fin 3) :
     fderiv ℝ f p v i = fderiv ℝ (fun q => f q i) p v := by
@@ -333,16 +329,16 @@ theorem fderiv_shearMap (l : ℝ) (p v : ModelCoordinates) :
   have hd := (contDiff_shearMap l).differentiable (by decide) p
   have e0 : fderiv ℝ (fun q => shearMap l q 0) p v = v 0 := by
     rw [show (fun q => shearMap l q 0) = fun q => q 0 from funext fun q => by simp [shearMap],
-      (hasFDerivAt_coord p 0).fderiv]
+      (show HasFDerivAt (fun q : ModelCoordinates => q 0) (CoordinateMetrics.coord 0) p from PiLp.hasFDerivAt_apply 2 p 0).fderiv]
     simp
   have e1 : fderiv ℝ (fun q => shearMap l q 1) p v = v 1 := by
     rw [show (fun q => shearMap l q 1) = fun q => q 1 from funext fun q => by simp [shearMap],
-      (hasFDerivAt_coord p 1).fderiv]
+      (show HasFDerivAt (fun q : ModelCoordinates => q 1) (CoordinateMetrics.coord 1) p from PiLp.hasFDerivAt_apply 2 p 1).fderiv]
     simp
   have e2 : fderiv ℝ (fun q => shearMap l q 2) p v = v 2 - l / 2 * (v 0 * p 1 + p 0 * v 1) := by
     have h : HasFDerivAt (fun q : ModelCoordinates => q 2 - l / 2 * (q 0 * q 1)) _ p :=
-      (hasFDerivAt_coord p 2).sub (((hasFDerivAt_coord p 0).mul
-        (hasFDerivAt_coord p 1)).const_mul (l / 2))
+      (show HasFDerivAt (fun q : ModelCoordinates => q 2) (CoordinateMetrics.coord 2) p from PiLp.hasFDerivAt_apply 2 p 2).sub (((show HasFDerivAt (fun q : ModelCoordinates => q 0) (CoordinateMetrics.coord 0) p from PiLp.hasFDerivAt_apply 2 p 0).mul
+        (show HasFDerivAt (fun q : ModelCoordinates => q 1) (CoordinateMetrics.coord 1) p from PiLp.hasFDerivAt_apply 2 p 1)).const_mul (l / 2))
     rw [show (fun q => shearMap l q 2) = fun q => q 2 - l / 2 * (q 0 * q 1) from
       funext fun q => by simp [shearMap], h.fderiv]
     simp
@@ -460,13 +456,13 @@ theorem fderiv_hyperboloidMap (l : ℝ) (p v : ModelCoordinates) :
         v 2 + 2 * l * ((v 0 * (Real.exp (p 1) + 1) - p 0 * Real.exp (p 1) * v 1) /
           ((Real.exp (p 1) + 1) ^ 2 + p 0 ^ 2))] := by
   have hd := (contDiff_hyperboloidMap l).differentiable (by decide) p
-  have h1 := hasFDerivAt_coord p 1
+  have h1 := show HasFDerivAt (fun q : ModelCoordinates => q 1) (CoordinateMetrics.coord 1) p from PiLp.hasFDerivAt_apply 2 p 1
   have hE : HasFDerivAt (fun q : ModelCoordinates => Real.exp (-q 1)) _ p := h1.neg.exp
   have hE' : HasFDerivAt (fun q : ModelCoordinates => Real.exp (q 1)) _ p := h1.exp
   have e0 : fderiv ℝ (fun q => hyperboloidMap l q 0) p v =
       Real.exp (-p 1) * v 0 - p 0 * Real.exp (-p 1) * v 1 := by
     have h : HasFDerivAt (fun q : ModelCoordinates => q 0 * Real.exp (-q 1)) _ p :=
-      (hasFDerivAt_coord p 0).mul hE
+      (show HasFDerivAt (fun q : ModelCoordinates => q 0) (CoordinateMetrics.coord 0) p from PiLp.hasFDerivAt_apply 2 p 0).mul hE
     rw [show (fun q => hyperboloidMap l q 0) = fun q : ModelCoordinates =>
       q 0 * Real.exp (-q 1) from funext fun q => by simp [hyperboloidMap], h.fderiv]
     simp
@@ -476,7 +472,7 @@ theorem fderiv_hyperboloidMap (l : ℝ) (p v : ModelCoordinates) :
         (-(p 0 ^ 2 * Real.exp (-p 1)) + Real.exp (p 1) + Real.exp (-p 1)) / 2 * v 1 := by
     have h : HasFDerivAt (fun q : ModelCoordinates => 2⁻¹ * (q 0 ^ 2 * Real.exp (-q 1)) +
         2⁻¹ * (Real.exp (q 1) - Real.exp (-q 1))) _ p :=
-      ((((hasFDerivAt_coord p 0).pow 2).mul hE).const_mul 2⁻¹).add ((hE'.sub hE).const_mul 2⁻¹)
+      ((((show HasFDerivAt (fun q : ModelCoordinates => q 0) (CoordinateMetrics.coord 0) p from PiLp.hasFDerivAt_apply 2 p 0).pow 2).mul hE).const_mul 2⁻¹).add ((hE'.sub hE).const_mul 2⁻¹)
     rw [show (fun q => hyperboloidMap l q 1) = fun q : ModelCoordinates =>
       2⁻¹ * (q 0 ^ 2 * Real.exp (-q 1)) + 2⁻¹ * (Real.exp (q 1) - Real.exp (-q 1)) from
       funext fun q => by simp [hyperboloidMap]; ring, h.fderiv]
@@ -490,7 +486,7 @@ theorem fderiv_hyperboloidMap (l : ℝ) (p v : ModelCoordinates) :
       (hasDerivAt_inv hne).comp_hasFDerivAt p (hE'.add_const 1)
     have h : HasFDerivAt (fun q : ModelCoordinates =>
         q 2 + 2 * l * Real.arctan (q 0 * (Real.exp (q 1) + 1)⁻¹)) _ p :=
-      (hasFDerivAt_coord p 2).add (((hasFDerivAt_coord p 0).mul hden).arctan.const_mul (2 * l))
+      (show HasFDerivAt (fun q : ModelCoordinates => q 2) (CoordinateMetrics.coord 2) p from PiLp.hasFDerivAt_apply 2 p 2).add (((show HasFDerivAt (fun q : ModelCoordinates => q 0) (CoordinateMetrics.coord 0) p from PiLp.hasFDerivAt_apply 2 p 0).mul hden).arctan.const_mul (2 * l))
     rw [show (fun q => hyperboloidMap l q 2) = fun q : ModelCoordinates =>
       q 2 + 2 * l * Real.arctan (q 0 * (Real.exp (q 1) + 1)⁻¹) from
       funext fun q => by simp [hyperboloidMap, div_eq_mul_inv], h.fderiv]
