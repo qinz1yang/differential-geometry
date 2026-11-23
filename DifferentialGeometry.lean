@@ -8711,7 +8711,6 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.NoConjugatePoin
 public import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.Basic
 public import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.IndexForm
 public import DifferentialGeometry.Geometry.Comparison.Variation.PositiveExponential
-public import DifferentialGeometry.Geometry.Comparison.Variation.RadialCurvatureEstimate
 public import DifferentialGeometry.Geometry.Comparison.Variation.RadialEndpoint
 public import DifferentialGeometry.Geometry.Comparison.Variation.RadialIndex
 public import DifferentialGeometry.Geometry.Comparison.Variation.RicciIntegral
