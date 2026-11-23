@@ -28532,6 +28532,7 @@ public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.AdjustedScale
 public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.HeightQuotient
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.MetricDistortion
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CompactTransfer
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CoreIsotopyGeometry
 public import DifferentialGeometry.Analysis.GeometricMeasure.Allard.GraphCampanato
 public import DifferentialGeometry.Analysis.GeometricMeasure.Allard.TiltExcessDecayAtOrigin
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Noncollapsing.PreparedOverlapExtension
