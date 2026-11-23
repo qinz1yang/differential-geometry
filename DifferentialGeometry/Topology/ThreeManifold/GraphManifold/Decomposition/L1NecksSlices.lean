@@ -1,6 +1,8 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BallHandleCycle
+public import DifferentialGeometry.Topology.Connected.ProductBoundary
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRounding
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BallHandleCycleOfBallAndHandle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1Standard
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeBaseComponents
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Bounds
