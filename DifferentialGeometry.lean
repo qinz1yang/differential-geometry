@@ -8698,7 +8698,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthRadia
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthTangentMap
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryChartDistance
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryChartGeodesic
-public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryChartLength
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCommonBirthPhase
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCommonPoleFamily
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCornerRayContinuationHalfSpace
