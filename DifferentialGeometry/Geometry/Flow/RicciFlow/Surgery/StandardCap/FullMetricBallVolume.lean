@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.BallVolumeComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullMetricWindowCapture
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness.Defs
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 

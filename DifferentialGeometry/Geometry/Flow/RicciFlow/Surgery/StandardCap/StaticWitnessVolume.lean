@@ -1,13 +1,13 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.NormalizedInsertion
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness.Defs
 public import DifferentialGeometry.Geometry.Neck.StandardCap.InsertionVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.QuotientCollapse
 public import DifferentialGeometry.Geometry.Measure.PullbackOpen
 public import DifferentialGeometry.Topology.Attachment.Defs
 public import DifferentialGeometry.Geometry.Metric.DerivativeENorm
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness.Defs
 import all DifferentialGeometry.Geometry.Neck.StandardCap.InsertionVolume
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.QuotientCollapse
 import all DifferentialGeometry.Geometry.Measure.PullbackOpen

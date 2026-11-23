@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Even
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoffGeometryReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.OpenCoreSubmanifold
 public import DifferentialGeometry.Geometry.Manifold.LocallyPathConnected
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness.Defs
 import all DifferentialGeometry.Geometry.Metric.Sphere.Isometry.KillingHopf
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Action.Units

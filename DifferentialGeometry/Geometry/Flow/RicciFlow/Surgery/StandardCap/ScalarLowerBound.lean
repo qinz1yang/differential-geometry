@@ -1,9 +1,10 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness.Defs
 public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.ScalarPerturbation
+public import DifferentialGeometry.Geometry.Curvature.OpenEmbeddingPullback
 public import DifferentialGeometry.Topology.SigmaCompactOpen
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness.Defs
 import all DifferentialGeometry.Geometry.Metric.Sphere.Isometry.KillingHopf
 
 @[expose] public section
