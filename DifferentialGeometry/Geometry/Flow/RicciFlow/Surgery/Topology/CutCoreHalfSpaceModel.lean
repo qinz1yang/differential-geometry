@@ -50,12 +50,6 @@ theorem TubeSystem.boundary_eq_iUnion_coreBoundarySphere_of_euclideanHalfSpacePr
     (𝓡∂ 3).boundary T.core = ⋃ b : T.Boundary, Set.range (T.coreBoundarySphere b) :=
   (euclideanHalfSpaceProd_boundary T.core).trans h
 
-theorem TubeSystem.iUnion_range_coreBoundarySphere_eq_empty (T : TubeSystem M) [IsEmpty T.Index] :
-    (⋃ b : T.Boundary, Set.range (T.coreBoundarySphere b)) = ∅ := by
-  apply Set.iUnion_eq_empty.mpr
-  intro b
-  exact isEmptyElim b.1
-
 end TubeSystemSlots
 
 section CutCoreWorld
