@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteCongruence
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Statement
 public import DifferentialGeometry.Topology.ThreeManifold.StandardFactors
 public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift
@@ -84,6 +85,7 @@ public import Mathlib.Dynamics.Flow
 public import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
 public import Mathlib.Geometry.Euclidean.Inversion.Calculus
 public import Mathlib.Geometry.Euclidean.Sphere.Basic
+public import Mathlib.Geometry.Manifold.Instances.Quotient
 public import Mathlib.Geometry.Manifold.Submersion
 public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
 public import Mathlib.Geometry.Manifold.WhitneyEmbedding
@@ -152,3 +154,68 @@ theorem cycle_geometrizes_of_standard (standard : StandardFactorEndpoints.{u}) :
   exact ⟨U.val.trans f, Diffeomorph.preservesOrientation_trans U.property hf⟩
 
 end DifferentialGeometry.Topology.ThreeManifold
+
+
+section FiniteConnectedSum
+
+set_option autoImplicit false
+noncomputable section
+open DifferentialGeometry DifferentialGeometry.Topology
+open scoped Manifold ContDiff
+namespace DifferentialGeometry.Topology.ThreeManifold
+universe u
+
+def GeometrizationCertificate.connectedSum
+    {M N : ConnectedClosedOrientedManifold.{u} 3}
+    (C : GeometrizationCertificate M) (D : GeometrizationCertificate N) :
+    GeometrizationCertificate (DifferentialGeometry.Topology.connectedSum M N) := by
+  let L := C.primeData.factors
+  let K := D.primeData.factors
+  let e := (finiteConnectedSum_append_orientedDiffeomorph L K).some
+  let f := (connectedSumOrientedTransport_holds
+    (finiteConnectedSum L) M (finiteConnectedSum K) N
+    ⟨C.primeData.reconstruction⟩ ⟨D.primeData.reconstruction⟩).some
+  refine {
+    primeData := {
+      factors := L ++ K
+      factors_nonempty := by
+        intro h
+        exact C.primeData.factors_nonempty (List.append_eq_nil_iff.mp h).1
+      prime := by
+        intro P hP
+        rcases List.mem_append.mp hP with hP | hP
+        · exact C.primeData.prime P hP
+        · exact D.primeData.prime P hP
+      reconstruction := e.trans f }
+    geometricFactors := ?_ }
+  intro i
+  by_cases hi : i.val < L.length
+  · have he : (L ++ K).get i = L.get ⟨i.val, hi⟩ := by
+      simp only [List.get_eq_getElem, List.getElem_append_left hi]
+    exact he.symm ▸ C.geometricFactors ⟨i.val, hi⟩
+  · have hj : i.val - L.length < K.length := by
+      have := i.isLt
+      simp only [List.length_append] at this
+      omega
+    have he : (L ++ K).get i = K.get ⟨i.val - L.length, hj⟩ := by
+      simp only [List.get_eq_getElem, List.getElem_append_right (Nat.le_of_not_gt hi)]
+    exact he.symm ▸ D.geometricFactors ⟨i.val - L.length, hj⟩
+
+theorem geometrizes_connectedSum
+    {M N : ConnectedClosedOrientedManifold.{u} 3}
+    (hM : Geometrizes M) (hN : Geometrizes N) :
+    Geometrizes (connectedSum M N) := by
+  obtain ⟨C⟩ := hM
+  obtain ⟨D⟩ := hN
+  exact ⟨C.connectedSum D⟩
+
+def MarkedFactorReconstruction (M : ConnectedClosedOrientedManifold.{u} 3)
+    (L : List (ConnectedClosedOrientedManifold.{u} 3)) : Prop :=
+  Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
+    (finiteConnectedSum L).toClosedOrientedManifold M.toClosedOrientedManifold)
+
+end DifferentialGeometry.Topology.ThreeManifold
+
+end
+
+end FiniteConnectedSum
