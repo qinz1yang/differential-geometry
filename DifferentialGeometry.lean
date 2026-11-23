@@ -3864,7 +3864,6 @@ public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.LpMultiplicati
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.MetricFamily.C1Velocity
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.MetricFamily.Velocity
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.MixedWeakDerivative
-public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Nonlinear.Action
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Nonlinear.EulerLagrange
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.Basic
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.L2
