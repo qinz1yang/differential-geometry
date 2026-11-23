@@ -589,11 +589,6 @@ theorem contDiffOn_curveShorteningParametricChartReaction
   exact ((contDiffOn_curveShorteningChartDiffusionCoefficient hg β) q hq).smul
     hΓ.contDiffWithinAt
 
-theorem curveShorteningChartDiffusionCoefficient_pos
-    {D : RealTimeInterval} (g : ℝ → SmoothRiemannianMetric I M) (β : M)
-    {q : ℝ × E × E} (hq : q ∈ curveShorteningChartFirstJetDomain D g β) :
-    0 < curveShorteningChartDiffusionCoefficient g β q := inv_pos.mpr hq.2.2
-
 theorem curveShorteningParametricChartRhs_acceleration_sub
     (g : ℝ → SmoothRiemannianMetric I M) (β : M) (t : ℝ) (z p r s : E) :
     curveShorteningParametricChartRhs g β (t, z, p, r) -

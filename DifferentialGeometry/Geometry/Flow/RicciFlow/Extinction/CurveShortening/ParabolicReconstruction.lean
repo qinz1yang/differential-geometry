@@ -464,7 +464,7 @@ private theorem periodic_mem_range_of_retraction_equation
     rintro q ⟨⟨x, t⟩, hxt, rfl⟩
     exact hjet x t hxt.2
   obtain ⟨δ, hδ, hδa⟩ := hK.exists_forall_le' (ha.continuousOn.mono hKU)
-    (fun q hq => curveShorteningChartDiffusionCoefficient_pos G β (hKU hq))
+    (fun q hq => by simpa only [a, curveShorteningChartDiffusionCoefficient] using inv_pos.mpr (hKU hq).2.2)
   apply periodic_mem_range_of_christoffel_parabolic_equation_on_open_set_of_continuous_deriv
     g G β hG hj hgeo (fun p => hleft p) hU Subset.rfl O.isOpen Subset.rfl
     (hr.of_le (by decide : (3 : ℕ∞ω) ≤ ∞)) ha hUJO hT hδ hper hcont hinit hx (fun x t ht => (hpde x t ht).differentiableAt) hDu hjet hprojected
@@ -640,7 +640,7 @@ theorem periodic_mem_range_of_retraction_equation_of_firstJet_mem
     rintro q ⟨⟨x, t⟩, hxt, rfl⟩
     exact hjet x t hxt.2
   obtain ⟨δ, hδ, hδa⟩ := hK.exists_forall_le' (ha.mono hKU)
-    (fun q hq => curveShorteningChartDiffusionCoefficient_pos G β (hKU hq))
+    (fun q hq => by simpa only [a, curveShorteningChartDiffusionCoefficient] using inv_pos.mpr (hKU hq).2.2)
   obtain ⟨A, hA⟩ := hK.exists_bound_of_continuousOn (ha.mono hKU)
   let A₀ : ℝ≥0 := ⟨max A 0, le_max_right _ _⟩
   apply periodic_mem_range_of_scaled_christoffel_equation g G β hG hj hgeo

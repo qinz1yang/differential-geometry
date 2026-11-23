@@ -34,7 +34,7 @@ theorem exists_pos_le_curveShorteningChartDiffusionCoefficient
   have ha : ContinuousOn (fun x => curveShorteningChartDiffusionCoefficient g β (j x)) S :=
     (contDiffOn_curveShorteningChartDiffusionCoefficient hg β).continuousOn.comp hj hjD
   obtain ⟨x, hx, hmin⟩ := hS.exists_isMinOn hSn ha
-  exact ⟨_, curveShorteningChartDiffusionCoefficient_pos g β (hjD hx), hmin⟩
+  exact ⟨_, (by simpa only [curveShorteningChartDiffusionCoefficient] using inv_pos.mpr (hjD hx).2.2), hmin⟩
 
 theorem exists_holderOnWith_curveShorteningChart_coefficients
     (hg : MetricFamilySmoothOn D g) (β : M)
