@@ -103,9 +103,4 @@ theorem capSurfaceMetricNorm : IsMetricNorm
     (scaledCapMetric capExampleEpsilon capExampleEpsilon_pos) :=
   isMetricNorm_of_smoothRiemannianMetric _
 
-theorem capSurface_sectional (x : E2) :
-    SectionalBoundedBelowAt (scaledCapMetric capExampleEpsilon capExampleEpsilon_pos) x 0 := by
-  intro u v
-  simpa only [zero_mul] using scaledCapRm capExampleEpsilon capExampleEpsilon_pos x u v
-
 end DifferentialGeometry.Geometry.Collapse.EdgeCapSplitting

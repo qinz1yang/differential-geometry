@@ -135,23 +135,6 @@ theorem exists_dihedralTips_rayApprox_scale (δ : ℝ) (hδ : 0 < δ) (hδ1 : δ
           (by simpa only [dist_self] using hδ.le) }
   exact ⟨⟨build false⟩, ⟨build true⟩⟩
 
-theorem exists_dihedralTips_rayApprox (δ : ℝ) (hδ : 0 < δ) (hδ1 : δ < 1) :
-  ∃ (ε L : ℝ) (hε : 0 < ε) (hL : 0 < L),
-    Nonempty (@KleinerLottApprox
-      (connectedSum projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u}).Carrier
-      (Ici (0 : ℝ)) (inducedMetricSpace (dihedralMetric ε L hε hL)) inferInstance
-      dihedralLeftTip (⟨0, by simp⟩ : Ici (0 : ℝ)) δ) ∧
-    Nonempty (@KleinerLottApprox
-      (connectedSum projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u}).Carrier
-      (Ici (0 : ℝ)) (inducedMetricSpace (dihedralMetric ε L hε hL)) inferInstance
-      dihedralRightTip (⟨0, by simp⟩ : Ici (0 : ℝ)) δ) := by
-  obtain ⟨ε, hε, hmaps⟩ := exists_dihedralTips_rayApprox_scale.{u} δ hδ hδ1
-  let L := δ⁻¹ + 1
-  have hL : 0 < L := by dsimp only [L]; positivity
-  have hLbig : δ⁻¹ < L := by dsimp only [L]; linarith
-  obtain ⟨left, right⟩ := hmaps L hL hLbig
-  exact ⟨ε, L, hε, hL, left, right⟩
-
 theorem exists_dihedral_zeroRankTips_scale (β : ℕ → ℝ)
     (hβ : ∀ k, 0 < k → k ≤ 3 → β k < 1 / 100) :
     ∃ (ε : ℝ) (hε : 0 < ε), ∀ (L : ℝ) (hL : 0 < L), 200 < L →
@@ -176,20 +159,5 @@ theorem exists_dihedral_zeroRankTips_scale (β : ℕ → ℝ)
   rw [inducedMetricSpace_hmetric (dihedralMetric ε L hε hL)] at hdistance
   have hreal := (ENNReal.ofReal_le_ofReal_iff dist_nonneg).mp hdistance
   exact ⟨leftZero, rightZero, hreal⟩
-
-theorem exists_dihedral_zeroRankTips (β : ℕ → ℝ)
-    (hβ : ∀ k, 0 < k → k ≤ 3 → β k < 1 / 100) :
-    ∃ (ε L : ℝ) (hε : 0 < ε) (hL : 0 < L),
-      @splittingRank.{u, v}
-        (connectedSum projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u}).Carrier
-        (inducedMetricSpace (dihedralMetric ε L hε hL)) dihedralLeftTip β 3 = 0 ∧
-      @splittingRank.{u, v}
-        (connectedSum projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u}).Carrier
-        (inducedMetricSpace (dihedralMetric ε L hε hL)) dihedralRightTip β 3 = 0 ∧
-      L ≤ @dist (connectedSum projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u}).Carrier
-        (inducedMetricSpace (dihedralMetric ε L hε hL)).toDist
-        dihedralLeftTip dihedralRightTip := by
-  obtain ⟨ε, hε, hranks⟩ := exists_dihedral_zeroRankTips_scale.{u, v} β hβ
-  exact ⟨ε, 201, hε, by norm_num, hranks 201 (by norm_num) (by norm_num)⟩
 
 end DifferentialGeometry.Geometry.Collapse

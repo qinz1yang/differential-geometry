@@ -87,12 +87,6 @@ theorem capExampleDelta_height_error : 9 * capExampleEpsilon < capExampleDelta /
   have hm := mul_pos h he
   nlinarith
 
-theorem capCollarHeight_nonneg (ε : ℝ) (hε : 0 ≤ ε) (x : E2) :
-    0 ≤ capCollarHeight ε x := by
-  have hp := (edgeProfiles_mem_Icc ‖x‖).2.1
-  unfold capCollarHeight capRadialProfile
-  exact mul_nonneg hε (mul_nonneg (norm_nonneg x) (sub_nonneg.mpr hp.2))
-
 theorem capCollarHeight_le_radius (ε : ℝ) (hε : 0 ≤ ε) (x : E2) :
     capCollarHeight ε x ≤ ε * ‖x‖ := by
   have hp := (edgeProfiles_mem_Icc ‖x‖).2.1
