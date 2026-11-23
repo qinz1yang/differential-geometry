@@ -72,7 +72,7 @@ theorem IsRadonOuterMeasure.regular_of_toOuterMeasure [MeasurableSpace X]
   obtain ⟨K, hKU, hK, hr⟩ := hr
   exact ⟨K, hKU, hK, hr⟩
 
-theorem IsRadonOuterMeasure.measure_eq_iSup_isCompact [T2Space X]
+theorem IsRadonOuterMeasure.measure_eq_iSup_isCompact
     {μ : OuterMeasure X} (hμ : IsRadonOuterMeasure μ)
     {A : Set X} (hA : μ.IsCaratheodory A) (hAfin : μ A < ∞) :
     μ A = ⨆ (K : Set X) (_ : K ⊆ A) (_ : IsCompact K), μ K := by
