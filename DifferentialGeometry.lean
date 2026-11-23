@@ -256,7 +256,6 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.DerivativeNorm
 public import DifferentialGeometry.Analysis.Calculus.Derivative.DeterminantSign
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Diagonal
 public import DifferentialGeometry.Analysis.Calculus.Derivative.DifferentialComparison
-public import DifferentialGeometry.Analysis.Calculus.Derivative.Directional
 public import DifferentialGeometry.Analysis.Calculus.Derivative.DirectionalContraction
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Elementary
 public import DifferentialGeometry.Analysis.Calculus.Derivative.EndpointIntegrableLimit
