@@ -14857,7 +14857,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.FarRegion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.FiniteDistanceCutoff
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.FixedBallMovingControl
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.FixedBallScalarGradient
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.FixedSetVolumeComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.GaussianTailRate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.HighCurvatureModels
