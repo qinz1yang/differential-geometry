@@ -53,18 +53,12 @@ lemma metricFlatLinear_injective (g : SmoothRiemannianMetric I M) (x : M) :
   have hpos : 0 < g.inner x (v - w) (v - w) := g.pos x (v - w) hvw_ne
   exact (lt_irrefl 0) (hzero (v - w) ▸ hpos)
 
-omit [Module.Finite ℝ E] [IsManifold I ∞ M] in
-lemma finrank_tangentSpace_eq_finrank_dual (x : M) :
-    Module.finrank ℝ (TangentSpace I x) =
-      Module.finrank ℝ (TangentSpace I x →ₗ[ℝ] ℝ) :=
-  Subspace.dual_finrank_eq.symm
-
 def metricFlatMap (g : SmoothRiemannianMetric I M) (x : M) :
     TangentSpace I x ≃ₗ[ℝ] (TangentSpace I x →ₗ[ℝ] ℝ) :=
   LinearMap.linearEquivOfInjective
     (metricFlatLinear (I := I) g x)
     (metricFlatLinear_injective (I := I) g x)
-    (finrank_tangentSpace_eq_finrank_dual (I := I) (M := M) x)
+    (Subspace.dual_finrank_eq.symm)
 
 @[simp] lemma metricFlatMap_apply (g : SmoothRiemannianMetric I M) (x : M)
     (v w : TangentSpace I x) :

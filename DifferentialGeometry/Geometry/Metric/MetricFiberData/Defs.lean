@@ -26,18 +26,13 @@ namespace MetricFiberData
 
 variable {V : Type*} [AddCommGroup V] [Module Real V] [FiniteDimensional Real V]
 
-omit [FiniteDimensional ℝ V] in
-theorem dual_finrank_eq :
-    Module.finrank Real V = Module.finrank Real (Module.Dual Real V) :=
-  Subspace.dual_finrank_eq.symm
-
 def ofFlat
     (flat : V →ₗ[Real] Module.Dual Real V)
     (hinj : Function.Injective flat)
     (hsymm : forall v w : V, flat v w = flat w v)
     (hnonneg : forall v : V, 0 <= flat v v) :
     MetricFiberData V where
-  flat := LinearMap.linearEquivOfInjective flat hinj dual_finrank_eq
+  flat := LinearMap.linearEquivOfInjective flat hinj Subspace.dual_finrank_eq.symm
   symm := hsymm
   nonneg := hnonneg
 

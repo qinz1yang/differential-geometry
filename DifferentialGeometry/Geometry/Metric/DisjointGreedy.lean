@@ -64,18 +64,12 @@ theorem disjointGreedyDelete_eq_exhaustive_list {X Y : Type*} (S : Finset X)
   disjointGreedyDelete_eq_list A l.length l le_rfl (disjointGreedy_pairwise S A l hn hl hd)
 
 open Classical in
-theorem disjointGreedy_eq_list {X Y : Type*} (A : X → Set Y) (l : List X)
-    (hd : l.Pairwise (fun x y => Disjoint (A x) (A y))) :
-    List.pwFilter (fun x y => Disjoint (A x) (A y)) l = l :=
-  List.pwFilter_eq_self.mpr hd
-
-open Classical in
 theorem disjointGreedy_eq_exhaustive_list {X Y : Type*} (S : Finset X) (A : X → Set Y)
     (l : List X) (hn : l.Nodup) (hl : l.toFinset = S)
     (hd : (S : Set X).PairwiseDisjoint A) :
     List.pwFilter (fun x y => Disjoint (A x) (A y)) l = l := by
   classical
-  exact disjointGreedy_eq_list A l (disjointGreedy_pairwise S A l hn hl hd)
+  exact List.pwFilter_eq_self.mpr (disjointGreedy_pairwise S A l hn hl hd)
 
 theorem exhaustive_disjoint_selection_eq {X Y : Type*} {S I : Set X} (A : X → Set Y)
     (hIS : I ⊆ S) (hd : S.PairwiseDisjoint A)
