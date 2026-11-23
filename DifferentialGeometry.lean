@@ -13491,7 +13491,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongUnifor
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowBirth
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowCommon
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowDeepBackwardNecks
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSpliceAffine
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSpliceBand
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSpliceCyl
