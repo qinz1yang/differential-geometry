@@ -21,22 +21,6 @@ variable {V E W : Type*}
 
 open DifferentialGeometry.Geometry.Connection (bundleMapCovDeriv_curvature)
 
-@[simp]
-theorem pullbackConnectionForm_id
-    (C : E → E →L[ℝ] W →L[ℝ] W) :
-    pullbackConnectionForm C id = C := by
-  funext x
-  simp only [pullbackConnectionForm, id_eq, fderiv_id, ContinuousLinearMap.comp_id]
-
-theorem pullbackConnectionForm_comp
-    {U : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U]
-    (C : E → E →L[ℝ] W →L[ℝ] W) {F : V → E} {G : U → V} {x : U}
-    (hF : DifferentiableAt ℝ F (G x)) (hG : DifferentiableAt ℝ G x) :
-    pullbackConnectionForm C (F ∘ G) x =
-      pullbackConnectionForm (pullbackConnectionForm C F) G x := by
-  simp only [pullbackConnectionForm, fderiv_comp x hF hG, Function.comp_apply,
-    ContinuousLinearMap.comp_assoc]
-
 theorem pullbackConnectionForm_contDiffAt
     {n : ℕ∞ω} {C : E → E →L[ℝ] W →L[ℝ] W} {F : V → E} {x : V}
     (hC : ContDiffAt ℝ n C (F x)) (hF : ContDiffAt ℝ (n + 1) F x) :
