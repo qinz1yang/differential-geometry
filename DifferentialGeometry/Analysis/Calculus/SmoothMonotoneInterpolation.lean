@@ -281,10 +281,6 @@ private theorem plateau_eq_zero_of_ge {c₁ c₂ δ t : ℝ} (hδ : 0 < δ) (ht 
 
 private def rimWeight (t : ℝ) : ℝ := 1 / (1 + t ^ 2)
 
-private theorem contDiff_rimWeight : ContDiff ℝ ∞ rimWeight := by
-  unfold rimWeight
-  exact contDiff_const.div (contDiff_const.add (contDiff_id.pow 2)) (fun t => by positivity)
-
 private theorem rimWeight_pos (t : ℝ) : 0 < rimWeight t := by
   unfold rimWeight
   positivity
@@ -301,7 +297,7 @@ private theorem contDiff_compressionDensity (c₁ c₂ δ θ : ℝ) :
     ContDiff ℝ ∞ (compressionDensity c₁ c₂ δ θ) := by
   unfold compressionDensity
   exact (contDiff_plateau c₁ c₂ δ).add
-    ((contDiff_const.sub (contDiff_plateau c₁ c₂ δ)).mul (contDiff_const.mul contDiff_rimWeight))
+    ((contDiff_const.sub (contDiff_plateau c₁ c₂ δ)).mul (contDiff_const.mul (show ContDiff ℝ ∞ rimWeight from by unfold rimWeight; exact contDiff_const.div (contDiff_const.add (contDiff_id.pow 2)) (fun t => by positivity))))
 
 private theorem compressionDensity_pos {c₁ c₂ δ θ : ℝ} (hθ : 0 < θ) (hθ1 : θ ≤ 1) (t : ℝ) :
     0 < compressionDensity c₁ c₂ δ θ t := by
@@ -439,7 +435,7 @@ theorem exists_compression_profile {c₁ c₂ κ : ℝ} (hc : c₁ < c₂) (hκ 
         have hP : IntervalIntegrable (plateau c₁ c₂ δ) MeasureTheory.volume y c₁ :=
           (contDiff_plateau c₁ c₂ δ).continuous.intervalIntegrable _ _
         have hW : IntervalIntegrable (fun t => θ * rimWeight t) MeasureTheory.volume y c₁ :=
-          (continuous_const.mul contDiff_rimWeight.continuous).intervalIntegrable _ _
+          (continuous_const.mul (show ContDiff ℝ ∞ rimWeight from by unfold rimWeight; exact contDiff_const.div (contDiff_const.add (contDiff_id.pow 2)) (fun t => by positivity)).continuous).intervalIntegrable _ _
         have hbound : ∫ t in y..c₁, h t ≤
             ∫ t in y..c₁, (plateau c₁ c₂ δ t + θ * rimWeight t) :=
           intervalIntegral.integral_mono_on hy.le (hint _ _) (hP.add hW)
@@ -461,7 +457,7 @@ theorem exists_compression_profile {c₁ c₂ κ : ℝ} (hc : c₁ < c₂) (hκ 
         have hP : IntervalIntegrable (plateau c₁ c₂ δ) MeasureTheory.volume c₂ y :=
           (contDiff_plateau c₁ c₂ δ).continuous.intervalIntegrable _ _
         have hW : IntervalIntegrable (fun t => θ * rimWeight t) MeasureTheory.volume c₂ y :=
-          (continuous_const.mul contDiff_rimWeight.continuous).intervalIntegrable _ _
+          (continuous_const.mul (show ContDiff ℝ ∞ rimWeight from by unfold rimWeight; exact contDiff_const.div (contDiff_const.add (contDiff_id.pow 2)) (fun t => by positivity)).continuous).intervalIntegrable _ _
         have hbound : ∫ t in c₂..y, h t ≤
             ∫ t in c₂..y, (plateau c₁ c₂ δ t + θ * rimWeight t) :=
           intervalIntegral.integral_mono_on hy.le (hint _ _) (hP.add hW)
