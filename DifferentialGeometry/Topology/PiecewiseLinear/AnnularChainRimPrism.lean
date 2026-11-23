@@ -6,7 +6,7 @@ Authors: DifferentialGeometry contributors
 module
 
 public import Mathlib.Topology.Homeomorph.Lemmas
-public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularChainRimRadial
+public import DifferentialGeometry.Topology.Simplex.RadialSection
 
 @[expose] public section
 

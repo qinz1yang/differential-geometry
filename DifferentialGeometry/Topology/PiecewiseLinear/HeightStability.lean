@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CarrierInvariance
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightFiber
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightPerturbation
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightProjection
-public import DifferentialGeometry.Topology.PiecewiseLinear.HeightSubdivision
+public import DifferentialGeometry.Topology.PiecewiseLinear.CoveredHeightSubdivision
 
 @[expose] public section
 

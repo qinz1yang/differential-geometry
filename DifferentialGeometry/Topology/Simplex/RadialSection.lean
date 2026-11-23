@@ -101,3 +101,14 @@ theorem exists_openSimplex_radialSection (n : ℕ) :
   exact ⟨radialSectionMap, radialRetraction_radialSectionPoint⟩
 
 end DifferentialGeometry.Simplex
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+open DifferentialGeometry.Simplex
+
+theorem exists_open_simplex_radial_section :
+    ∃ s : C(boundary (Fin 3), {x : punctured (Fin 3) | ∀ i, 0 < x.val.val i}),
+      ∀ b, radialRetraction (s b).val = b := by
+  simpa using exists_openSimplex_radialSection 2
+
+end DifferentialGeometry.Topology.PiecewiseLinear

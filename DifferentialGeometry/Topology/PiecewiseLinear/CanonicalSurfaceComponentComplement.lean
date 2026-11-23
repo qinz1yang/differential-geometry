@@ -6,7 +6,7 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalSurfaceClosedTraces
-public import DifferentialGeometry.Topology.PiecewiseLinear.CollaredTraceRemoval
+public import DifferentialGeometry.Topology.PiecewiseLinear.CollaredTraceLocality
 
 @[expose] public section
 

@@ -215,4 +215,13 @@ theorem IsCombinatorialManifoldWithBoundary.dualGraph_preconnected
         · exact hb.isConnected.isPreconnected
       exact dualGraph_reachable_of_geometricLink_preconnected (ih hL hLc) s t hvs hvt
 
+variable [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+
+open Classical in
+theorem IsCombinatorialManifold.exists_face_superset_card_eq {n : ℕ}
+    (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces]
+    (hK : IsCombinatorialManifold n K) {s : Finset E} (hs : s ∈ K.faces) :
+    ∃ t ∈ K.faces, s ⊆ t ∧ t.card = n + 1 :=
+  hK.isCombinatorialManifoldWithBoundary.exists_face_superset_card_eq hs
+
 end DifferentialGeometry.Topology.PiecewiseLinear

@@ -21,6 +21,7 @@ universe u
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 local notation "D2" => Metric.closedBall (0 : E2) 1
 local notation "S1" => Metric.sphere (0 : E2) 1
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 private noncomputable def circleSphereHomeomorph : Circle ≃ₜ S1 :=
   Complex.orthonormalBasisOneI.repr.toHomeomorph.subtype fun z => by
@@ -68,6 +69,10 @@ theorem IsTopologicalSolidTorus.hurewiczOne_bijective
       ((circleSphereHomeomorph.symm.toHomotopyEquiv).trans
         (AddCircle.homeomorphCircle one_ne_zero).symm.toHomotopyEquiv)
   exact hurewiczOne_bijective_of_homotopyEquiv_circle ⟨e⟩ x
+
+theorem IsTopologicalSolidTorus.hurewiczOne_injective {S : Set E3}
+    (hS : IsTopologicalSolidTorus S) (x : S) : Function.Injective (hurewiczOne x) :=
+  (hS.hurewiczOne_bijective x).1
 
 theorem CarriesFirstHomologyOnto.carriesFundamentalGroupOnto_of_hurewiczOne_injective
     {Y : Type u} [TopologicalSpace Y] {G T : Set Y} (hH : CarriesFirstHomologyOnto G T)

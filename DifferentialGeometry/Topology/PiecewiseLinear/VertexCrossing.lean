@@ -6,7 +6,7 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingNeighborhood
-public import DifferentialGeometry.Topology.PiecewiseLinear.HeightSubdivision
+public import DifferentialGeometry.Topology.PiecewiseLinear.CoveredHeightSubdivision
 public import DifferentialGeometry.Topology.PiecewiseLinear.LinkPair
 public import DifferentialGeometry.Topology.PiecewiseLinear.StarPair
 public import DifferentialGeometry.Topology.PiecewiseLinear.TransverseHeight

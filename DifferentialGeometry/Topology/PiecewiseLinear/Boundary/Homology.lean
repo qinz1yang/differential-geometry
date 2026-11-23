@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldFaces
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldConnectivity
 public import DifferentialGeometry.Topology.PiecewiseLinear.OrderedChainCoordinates
 public import DifferentialGeometry.Topology.Homology.BettiNumber
 public import DifferentialGeometry.Topology.PiecewiseLinear.Orientation

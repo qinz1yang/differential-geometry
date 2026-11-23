@@ -5,7 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusHurewiczOne
+public import DifferentialGeometry.Topology.PiecewiseLinear.TopologicalSolidTorusHomology
 public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusFundamentalGroup
 
 @[expose] public section
