@@ -28703,7 +28703,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.L1NecksCollarApplicati
 public import DifferentialGeometry.Topology.ThreeManifold.L1NecksMasterApplications
 public import DifferentialGeometry.Topology.ThreeManifold.LensCover
 public import DifferentialGeometry.Topology.ThreeManifold.LensSpace
-public import DifferentialGeometry.Topology.ThreeManifold.LinearOrientation
 public import DifferentialGeometry.Topology.ThreeManifold.LocalClassRealizationLocality
 public import DifferentialGeometry.Topology.ThreeManifold.LocalClassRealizationTransport
 public import DifferentialGeometry.Topology.ThreeManifold.LocalOrientation
