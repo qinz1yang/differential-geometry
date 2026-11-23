@@ -94,11 +94,6 @@ def tubeDomainToBufferedCylinder (δ : ℝ) (hδ : 0 < δ) (hδ1 : δ < 1) :
     TubeDomain → DifferentialGeometry.Geometry.Neck.bufferedCylinder δ := fun z =>
   ⟨tubeDomainCoord z, tubeDomainCoord_mem_bufferedCylinder δ hδ hδ1 z⟩
 
-theorem continuous_tubeDomainToBufferedCylinder (δ : ℝ) (hδ : 0 < δ) (hδ1 : δ < 1) :
-    Continuous (tubeDomainToBufferedCylinder δ hδ hδ1) :=
-  Continuous.subtype_mk continuous_tubeDomainCoord
-    (tubeDomainCoord_mem_bufferedCylinder δ hδ hδ1)
-
 theorem tubeDomainToBufferedCylinder_injective (δ : ℝ) (hδ : 0 < δ) (hδ1 : δ < 1) :
     Injective (tubeDomainToBufferedCylinder δ hδ hδ1) := by
   intro z w hzw

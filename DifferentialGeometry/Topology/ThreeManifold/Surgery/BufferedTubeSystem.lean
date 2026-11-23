@@ -24,10 +24,10 @@ def ofBufferedCharts : TubeSystem M where
   Index := ι
   finiteIndex := inferInstance
   tube i := ⟨f i ∘ tubeDomainToBufferedCylinder (δ i) (hδ i) (hδ1 i),
-    (hf i).continuous.comp (continuous_tubeDomainToBufferedCylinder (δ i) (hδ i) (hδ1 i))⟩
+    (hf i).continuous.comp (Continuous.subtype_mk (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)) (tubeDomainCoord_mem_bufferedCylinder (δ i) (hδ i) (hδ1 i)))⟩
   embedding i :=
     (hf i).isEmbedding.comp
-      ((continuous_tubeDomainToBufferedCylinder (δ i) (hδ i) (hδ1 i)).isClosedEmbedding
+      ((Continuous.subtype_mk (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)) (tubeDomainCoord_mem_bufferedCylinder (δ i) (hδ i) (hδ1 i))).isClosedEmbedding
         (tubeDomainToBufferedCylinder_injective (δ i) (hδ i) (hδ1 i))).isEmbedding
   disjoint := by
     intro i j hij

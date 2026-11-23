@@ -19,10 +19,6 @@ abbrev CuttingSphereTwoSidedCollar.S2 := Metric.sphere (0 : CuttingSphereTwoSide
 
 def cuttingTwoSidedWidth (δ : ℝ) : ℝ := min (1 / 2) (δ⁻¹ / 2)
 
-theorem cuttingTwoSidedWidth_pos {δ : ℝ} (hδ : 0 < δ) :
-    0 < cuttingTwoSidedWidth δ :=
-  lt_min (by norm_num) (half_pos (inv_pos.mpr hδ))
-
 def outwardRaw {δ : ℝ} (b : Bool)
     (q : CuttingSphereTwoSidedCollar.S2 × Ioo (-cuttingTwoSidedWidth δ) (cuttingTwoSidedWidth δ)) : CuttingSphereTwoSidedCollar.S2 × ℝ :=
   (q.1, Topology.boolSign b - Topology.boolSign b * q.2.val)
@@ -70,7 +66,7 @@ def cuttingSphereTwoSidedCollar (hδ : ∀ i, 0 < precision i)
     (f : ∀ i : ι, bufferedCylinder (precision i) → M)
     (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i)) (b : ι × Bool) :
     TwoSidedCollar (fun y : CuttingSphereTwoSidedCollar.S2 => cuttingSphereMap hδ f ⟨b, y⟩) := by
-  refine TwoSidedCollar.ofOpenInterval (cuttingTwoSidedWidth_pos (hδ b.1))
+  refine TwoSidedCollar.ofOpenInterval (lt_min (by norm_num) (half_pos (inv_pos.mpr (hδ b.1))))
     (f b.1 ∘ cuttingOutwardCylinderMap (hδ b.1) b.2)
     ((hf b.1).comp (isOpenEmbedding_cuttingOutwardCylinderMap (hδ b.1) b.2)) ?_
   intro y
@@ -84,7 +80,7 @@ theorem cuttingSphereTwoSidedCollar_apply (hδ : ∀ i, 0 < precision i)
     (cuttingSphereTwoSidedCollar hδ f hf b).toFun (y, t) =
       f b.1 (cuttingOutwardCylinderMap (hδ b.1) b.2 (y,
         TwoSidedCollar.realHomeomorphIoo (cuttingTwoSidedWidth (precision b.1))
-          (cuttingTwoSidedWidth_pos (hδ b.1)) t)) := rfl
+          (lt_min (by norm_num) (half_pos (inv_pos.mpr (hδ b.1)))) t)) := rfl
 
 omit [TopologicalSpace M] in
 theorem cuttingOutward_mem_cutCore_iff (hδ : ∀ i, 0 < precision i)
@@ -112,7 +108,7 @@ theorem cuttingSphereTwoSidedCollar_mem_cutCore_iff (hδ : ∀ i, 0 < precision 
     cuttingOutward_mem_cutCore_iff hδ f (fun i => (hf i).injective) hdisj]
   exact not_lt.symm.trans ((not_congr
     (TwoSidedCollar.realHomeomorphIoo_pos_iff
-      (cuttingTwoSidedWidth (precision b.1)) (cuttingTwoSidedWidth_pos (hδ b.1)) t)).trans not_lt)
+      (cuttingTwoSidedWidth (precision b.1)) (lt_min (by norm_num) (half_pos (inv_pos.mpr (hδ b.1)))) t)).trans not_lt)
 
 omit [TopologicalSpace M] in
 theorem pairwise_disjoint_cuttingOutwardCollars (hδ : ∀ i, 0 < precision i)

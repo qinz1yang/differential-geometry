@@ -33,10 +33,6 @@ def originalTubularMap (hδ : 0 < δ) (hδ1 : δ < 1) (f : bufferedCylinder δ �
     TubeS2 × Icc (-2 : ℝ) 2 → M := f ∘ originalTubularDomainMap hδ hδ1
 
 omit [TopologicalSpace M] in
-theorem range_originalTubularMap_subset (hδ : 0 < δ) (hδ1 : δ < 1) (f : bufferedCylinder δ → M) :
-    range (originalTubularMap hδ hδ1 f) ⊆ range f := range_comp_subset_range (originalTubularDomainMap hδ hδ1) f
-
-omit [TopologicalSpace M] in
 theorem originalTubularMap_central_image (hδ : 0 < δ) (hδ1 : δ < 1) (f : bufferedCylinder δ → M) :
     originalTubularMap hδ hδ1 f '' {q : TubeS2 × Icc (-2 : ℝ) 2 | q.2.val ∈ Ioo (-1 : ℝ) 1} = removedSlab f := by
   ext p
@@ -86,8 +82,8 @@ theorem originalTubularMap_pairwise_disjoint (hδ : ∀ i, 0 < precision i) (hδ
     Pairwise (fun i j => Disjoint (range (originalTubularMap (hδ i) (hδ1 i) (f i)))
       (range (originalTubularMap (hδ j) (hδ1 j) (f j)))) := by
   intro i j hij
-  exact (hdisj hij).mono (range_originalTubularMap_subset (hδ i) (hδ1 i) (f i))
-    (range_originalTubularMap_subset (hδ j) (hδ1 j) (f j))
+  exact (hdisj hij).mono (range_comp_subset_range (originalTubularDomainMap (hδ i) (hδ1 i)) (f i))
+    (range_comp_subset_range (originalTubularDomainMap (hδ j) (hδ1 j)) (f j))
 
 omit [TopologicalSpace M] in
 theorem cutCore_eq_originalTubularComplement (hδ : ∀ i, 0 < precision i) (hδ1 : ∀ i, precision i < 1)

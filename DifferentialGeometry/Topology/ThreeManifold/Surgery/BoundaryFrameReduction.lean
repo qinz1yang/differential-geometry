@@ -26,19 +26,6 @@ theorem smooth_boundarySphere_ofSmoothCutCapTransition (X : SmoothCutCapTransiti
       (z, DifferentialGeometry.Topology.SphericalTubeSystem.boundaryLevel b.2))
   exact (X.tube_smooth b.1).contMDiff.comp (contMDiff_id.prodMk contMDiff_const)
 
-theorem mfderiv_attaching_boundarySphere_apply (X : SmoothCutCapTransition P Q D N)
-    (b : X.trace.tubes.Boundary)
-    (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
-    (v : TangentSpace (𝓡 2) z) :
-    mfderiv (𝓡 2) (𝓡 3)
-        (((SphericalTubeSystem.ofSmoothCutCapTransition X).boundarySphere b) ∘
-          ⇑(X.attaching b)) z v =
-      mfderiv (𝓡 2) (𝓡 3) ((SphericalTubeSystem.ofSmoothCutCapTransition X).boundarySphere b)
-        (X.attaching b z) (mfderiv (𝓡 2) (𝓡 2) (⇑(X.attaching b)) z v) :=
-  mfderiv_comp_apply z
-    ((smooth_boundarySphere_ofSmoothCutCapTransition X b).mdifferentiableAt (by norm_num))
-    ((X.attaching b).contMDiff.mdifferentiableAt (by norm_num)) v
-
 def SmoothCutCapTransition.attachingFrameReversing (X : SmoothCutCapTransition P Q D N) : Prop :=
   ∀ (b : (SphericalTubeSystem.ofSmoothCutCapTransition X).Boundary)
     (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
@@ -72,16 +59,24 @@ theorem SmoothCutCapTransition.boundaryFrameReversing_iff_attachingFrameReversin
       (mfderiv (𝓡 2) (𝓡 2) (⇑(X.attaching b)) z v)
       (mfderiv (𝓡 2) (𝓡 2) (⇑(X.attaching b)) z w)
     simp only [] at hh
-    rw [← mfderiv_attaching_boundarySphere_apply X b z v,
-      ← mfderiv_attaching_boundarySphere_apply X b z w] at hh
+    rw [← mfderiv_comp_apply z
+      ((smooth_boundarySphere_ofSmoothCutCapTransition X b).mdifferentiableAt (by norm_num))
+      ((X.attaching b).contMDiff.mdifferentiableAt (by norm_num)) v,
+    ← mfderiv_comp_apply z
+      ((smooth_boundarySphere_ofSmoothCutCapTransition X b).mdifferentiableAt (by norm_num))
+      ((X.attaching b).contMDiff.mdifferentiableAt (by norm_num)) w] at hh
     exact hh.symm.trans (hX b z v w)
   · intro hX b z v w
     have hh := h b (X.attaching b z)
       (mfderiv (𝓡 2) (𝓡 2) (⇑(X.attaching b)) z v)
       (mfderiv (𝓡 2) (𝓡 2) (⇑(X.attaching b)) z w)
     simp only [] at hh
-    rw [← mfderiv_attaching_boundarySphere_apply X b z v,
-      ← mfderiv_attaching_boundarySphere_apply X b z w] at hh
+    rw [← mfderiv_comp_apply z
+      ((smooth_boundarySphere_ofSmoothCutCapTransition X b).mdifferentiableAt (by norm_num))
+      ((X.attaching b).contMDiff.mdifferentiableAt (by norm_num)) v,
+    ← mfderiv_comp_apply z
+      ((smooth_boundarySphere_ofSmoothCutCapTransition X b).mdifferentiableAt (by norm_num))
+      ((X.attaching b).contMDiff.mdifferentiableAt (by norm_num)) w] at hh
     exact hh.trans (hX b z v w)
 
 theorem SmoothCutCapTransition.boundaryFrameReversing_of_attachingFrameReversing

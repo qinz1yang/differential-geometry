@@ -138,9 +138,6 @@ def fromMappingTorus : SphereMappingTorus f → Space f :=
     | symm _ _ _ ih => exact ih.symm
     | trans _ _ _ _ _ ih ih' => exact ih.trans ih')
 
-theorem continuous_fromMappingTorus : Continuous (fromMappingTorus f) :=
-  Continuous.quotient_lift (continuous_fromRepresentative f) _
-
 theorem from_to_core (p : Cylinder) : fromMappingTorus f (toMappingTorus f (core f p)) = core f p := by
   change fromRepresentative f (p.1, ⟨p.2.val / 2, _⟩) = _
   rw [fromRepresentative_of_le f _ (by dsimp; linarith [p.2.property.2])]
@@ -194,7 +191,7 @@ def mappingTorusHomeomorph : Space f ≃ₜ SphereMappingTorus f where
   left_inv := from_to f
   right_inv := to_from f
   continuous_toFun := continuous_toMappingTorus f
-  continuous_invFun := continuous_fromMappingTorus f
+  continuous_invFun := Continuous.quotient_lift (continuous_fromRepresentative f) _
 
 abbrev DoubleCylinderMappingTorus.CollarModel := (𝓡 2).prod 𝓘(ℝ, ℝ)
 
