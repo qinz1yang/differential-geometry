@@ -35,12 +35,6 @@ def IsDiskCollarCutoff (χ : ℂ → ℝ) (δ : ℝ) : Prop :=
 def diskCollarClamp (δ : ℝ) (z : ℂ) : ℝ :=
   (Set.projIcc 0 1 zero_le_one ((‖z‖ - (1 - 2 * δ)) / δ) : Set.Icc (0 : ℝ) 1)
 
-theorem diskCollarClamp_nonneg (δ : ℝ) (z : ℂ) : 0 ≤ diskCollarClamp δ z :=
-  (Set.projIcc 0 1 zero_le_one ((‖z‖ - (1 - 2 * δ)) / δ)).2.1
-
-theorem diskCollarClamp_le_one (δ : ℝ) (z : ℂ) : diskCollarClamp δ z ≤ 1 :=
-  (Set.projIcc 0 1 zero_le_one ((‖z‖ - (1 - 2 * δ)) / δ)).2.2
-
 theorem diskCollarClamp_eq_zero {δ : ℝ} (hδ : 0 < δ) {z : ℂ} (hz : ‖z‖ ≤ 1 - 2 * δ) :
     diskCollarClamp δ z = 0 := by
   have h : (‖z‖ - (1 - 2 * δ)) / δ ≤ 0 :=
@@ -61,7 +55,8 @@ theorem continuous_diskCollarClamp (δ : ℝ) : Continuous (diskCollarClamp δ) 
 
 theorem isDiskCollarCutoff_diskCollarClamp {δ : ℝ} (hδ : 0 < δ) :
     IsDiskCollarCutoff (diskCollarClamp δ) δ :=
-  ⟨hδ, diskCollarClamp_nonneg δ, diskCollarClamp_le_one δ,
+  ⟨hδ, fun z => (Set.projIcc 0 1 zero_le_one ((‖z‖ - (1 - 2 * δ)) / δ)).2.1,
+    fun z => (Set.projIcc 0 1 zero_le_one ((‖z‖ - (1 - 2 * δ)) / δ)).2.2,
     fun _ hz => diskCollarClamp_eq_zero hδ hz, fun _ hz => diskCollarClamp_eq_one hδ hz⟩
 
 theorem diskBoundary_norm_coe (θ : loopCircle) :
