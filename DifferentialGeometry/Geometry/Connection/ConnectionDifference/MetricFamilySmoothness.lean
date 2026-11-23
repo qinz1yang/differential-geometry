@@ -47,22 +47,6 @@ local instance connectionDifferenceJointTensorRSFiberBundle (r s : ℕ) :
     FiberBundle (TensorRSModel r s ℝ E) (fun x : M => TensorRSSpace r s I x) :=
   Tensor0SBundle.tensorRSBundleFiber r s
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [I.Boundaryless]
-    [BoundarylessManifold I M] in
-private theorem contMDiffOn_finsetSum {ι : Type*} {u : Set M} {t : Finset ι}
-    {F : ι → M → ℝ}
-    (hF : ∀ i ∈ t, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (F i) u) :
-    ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => ∑ i ∈ t, F i y) u := by
-  classical
-  induction t using Finset.induction_on with
-  | empty => simpa using contMDiffOn_const (c := (0 : ℝ))
-  | insert a s has ih =>
-    have hsum : (fun y => ∑ i ∈ insert a s, F i y) =
-        fun y => F a y + ∑ i ∈ s, F i y := by
-      funext y; rw [Finset.sum_insert has]
-    rw [hsum]
-    exact (hF a (by simp)).add (ih fun i hi => hF i (by simp [hi]))
-
 omit [T2Space M] [I.Boundaryless] [BoundarylessManifold I M] in
 private theorem const_gram_joint
     (q : SmoothRiemannianMetric I M) (α : M) {S : Set ℝ} :
