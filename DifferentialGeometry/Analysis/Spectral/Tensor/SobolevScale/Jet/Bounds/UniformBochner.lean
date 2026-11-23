@@ -80,7 +80,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
@@ -332,7 +331,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
@@ -460,8 +458,6 @@ theorem jetEvenC_nonneg (Fc : ℕ → ℝ) (d k : ℕ) : 0 ≤ jetEvenC Fc d k :
 
 theorem modeJetC_nonneg (Fc : ℕ → ℝ) (d j : ℕ) : 0 ≤ modeJetC Fc d j := sq_nonneg _
 
-theorem hsCovsumC_nonneg (Fc : ℕ → ℝ) (d n : ℕ) : 0 ≤ hsCovsumC Fc d n := Real.sqrt_nonneg _
-
 structure BochnerCoefficientNonneg (C : BochnerCoefficients) : Prop where
   roughLapComm : ∀ m p, 0 ≤ C.roughLapComm m p
   rawLapIter : ∀ a, 0 ≤ C.rawLapIter a
@@ -537,7 +533,7 @@ theorem bochnerCoefficients_nonneg (Fc : ℕ → ℝ) (d : ℕ) (hFc : ∀ p, 0 
       jetEven := fun k => jetEvenC_nonneg Fc d k
       iterRawLap := hiter
       modeJet := fun j => modeJetC_nonneg Fc d j
-      hsCovsum := fun n => hsCovsumC_nonneg Fc d n
+      hsCovsum := fun n => Real.sqrt_nonneg _
       lapGradComm := hlap
       jetOdd := hodd
       covsumHs := hcov
@@ -2294,7 +2290,7 @@ theorem hsCovsum_uniform
         C * ∑ j ∈ Finset.range (n + 1),
           ‖iteratedCovGrad (I := I) g₀ 0 s j S‖ := by
   exact ⟨hsCovsumC Fc (Module.finrank ℝ E) n,
-    hsCovsumC_nonneg Fc (Module.finrank ℝ E) n,
+    Real.sqrt_nonneg _,
     fun S => hsCovsum_uniform_const (I := I) (M := M) g₀ Fc hFc hcurv s n S⟩
 
 omit [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in

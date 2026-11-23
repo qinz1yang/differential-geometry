@@ -452,20 +452,6 @@ noncomputable def smoothScalarDirichletMulNormBound
     (φ : C^∞⟮DirichletSmoothMul.I_half n, M; ℝ⟯) : ℝ :=
   Real.sqrt (3 * dirichletSmoothMulBound g φ)
 
-omit [T2Space M] in
-private lemma smoothScalarDirichletMulNormBound_nonneg
-    (g : SmoothRiemannianMetric (DirichletSmoothMul.I_half n) M)
-    (φ : C^∞⟮DirichletSmoothMul.I_half n, M; ℝ⟯) :
-    0 ≤ smoothScalarDirichletMulNormBound g φ := Real.sqrt_nonneg _
-
-omit [T2Space M] in
-private lemma smoothScalarDirichletMulNormBound_sq
-    (g : SmoothRiemannianMetric (DirichletSmoothMul.I_half n) M)
-    (φ : C^∞⟮DirichletSmoothMul.I_half n, M; ℝ⟯) :
-    smoothScalarDirichletMulNormBound g φ ^ 2 =
-      3 * dirichletSmoothMulBound g φ := by
-  exact Real.sq_sqrt (mul_nonneg (by norm_num) (dirichletSmoothMulBound_nonneg g φ))
-
 lemma norm_smoothScalarDirichletMulFun_le
     (g : SmoothRiemannianMetric (DirichletSmoothMul.I_half n) M)
     (φ : C^∞⟮DirichletSmoothMul.I_half n, M; ℝ⟯) (v : SmoothScalarDirichlet g) :
@@ -473,9 +459,9 @@ lemma norm_smoothScalarDirichletMulFun_le
       smoothScalarDirichletMulNormBound g φ * ‖v‖ := by
   have hsq := norm_smoothScalarDirichletMulFun_sq_le g φ v
   have hrhs : 0 ≤ smoothScalarDirichletMulNormBound g φ * ‖v‖ :=
-    mul_nonneg (smoothScalarDirichletMulNormBound_nonneg g φ) (norm_nonneg _)
+    mul_nonneg (Real.sqrt_nonneg _) (norm_nonneg _)
   apply abs_le_of_sq_le_sq' _ hrhs |>.2
-  rw [mul_pow, smoothScalarDirichletMulNormBound_sq]
+  rw [mul_pow, show smoothScalarDirichletMulNormBound g φ = Real.sqrt (3 * dirichletSmoothMulBound g φ) from rfl, Real.sq_sqrt (mul_nonneg (by norm_num) (dirichletSmoothMulBound_nonneg g φ))]
   exact hsq
 
 noncomputable def smoothScalarDirichletMul

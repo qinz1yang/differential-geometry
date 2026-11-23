@@ -415,12 +415,6 @@ section PerChartHasDerivAt
 
 variable {g_fam : ℝ → SmoothRiemannianMetric I M}
 
-private lemma chartDensity_nonneg_of_base
-    (g : SmoothRiemannianMetric I M) (α : M) (x : M) :
-    0 ≤ chartDensity (I := I) g α x := by
-  unfold chartDensity
-  exact Real.sqrt_nonneg _
-
 private lemma integrable_chartLocalMeasure_of_compactSupport_subset_chartSource
     [T2Space M]
     (g : SmoothRiemannianMetric I M) (α : M)
