@@ -151,13 +151,6 @@ private theorem hasDerivWithinAt_finsum {J : Type} [Fintype J]
   have hh := HasDerivWithinAt.sum (u := (Finset.univ : Finset J)) (fun i _ => h i)
   rwa [hfun] at hh
 
-private theorem sum3_neg_sub_add {Idx : Type} [Fintype Idx]
-    (F G Hh : Idx → Idx → Idx → Real) :
-    (∑ j, ∑ i, ∑ l, (-(F j i l) - G j i l + Hh j i l))
-      = -(∑ j, ∑ i, ∑ l, F j i l) - (∑ j, ∑ i, ∑ l, G j i l)
-        + ∑ j, ∑ i, ∑ l, Hh j i l := by
-  simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.sum_neg_distrib]
-
 omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M] in
 private theorem tensor3_expand_slot0 {Idx : Type} [Fintype Idx] {x : M}
@@ -461,7 +454,9 @@ theorem hasDerivWithinAt_connectionDifference_pairing
               + ∑ j, ∑ i, ∑ l,
                 (bas.repr u j * bas.repr w i * bas.repr P l) *
                   nablaRicci (I := I) S s x (vec3 (I := I) (bas l) (bas i) (bas j)) :=
-            sum3_neg_sub_add _ _ _
+            by
+              simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib,
+                Finset.sum_neg_distrib]
         _ = (S.base.metric s).inner x
               (connectionVariationSpeed (I := I) S s x u w) P := by
             rw [hT1, hT2, hT3, hkoszul]
