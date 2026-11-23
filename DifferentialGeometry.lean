@@ -8610,7 +8610,6 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.
 public import DifferentialGeometry.Geometry.Comparison.Variation.Flow
 public import DifferentialGeometry.Geometry.Comparison.Variation.GeodesicEndpoints
 public import DifferentialGeometry.Geometry.Comparison.Variation.GeodesicVariationJacobi
-public import DifferentialGeometry.Geometry.Comparison.Variation.IndexFormFrame
 public import DifferentialGeometry.Geometry.Comparison.Variation.IntervalNormBounds
 public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Basic
 public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Coordinates
