@@ -61,15 +61,6 @@ theorem area_tendsto_of_chart_metric_tendsto [T2Space M]
   area_tendsto_of_metric_tendsto (fun _ hε => Metric.relative_metric_tendsto_of_chart_tendsto hB
     hGn hε) hqB hqint
 
-theorem bilinear_expand (Φ : E →ₗ[ℝ] E →ₗ[ℝ] ℝ) (ξ : E) :
-    Φ ξ ξ = ∑ i, ∑ j, (Module.finBasis ℝ E).repr ξ i * (Module.finBasis ℝ E).repr ξ j *
-      Φ (Module.finBasis ℝ E i) (Module.finBasis ℝ E j) := by
-  exact bilinearForm_expand Φ ξ
-
-theorem bilinear_bound : ∃ K : ℝ, 0 ≤ K ∧ ∀ (Φ : E →ₗ[ℝ] E →ₗ[ℝ] ℝ) (δ : ℝ), 0 ≤ δ →
-    (∀ i j, |Φ (Module.finBasis ℝ E i) (Module.finBasis ℝ E j)| ≤ δ) →
-    ∀ ξ : E, |Φ ξ ξ| ≤ δ * K ^ 2 * ‖ξ‖ ^ 2 := by
-  exact bilinearForm_bound
 
 
 
