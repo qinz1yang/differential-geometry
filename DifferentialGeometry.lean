@@ -4780,7 +4780,6 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Principal
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalTerm.SobolevBounds
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalTerm.SpectralGarding
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Bounds.AbstractSecondJet
-public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Bounds.ChartCoverSecondJet
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Bounds.PointwiseLipschitz
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.AtZero
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.CovariantJet
