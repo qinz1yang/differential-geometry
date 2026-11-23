@@ -7904,7 +7904,6 @@ public import DifferentialGeometry.Geometry.Comparison.CenteredPairedChart
 public import DifferentialGeometry.Geometry.Comparison.CheegerGromov.Limit.NonnegativeCurvatureLimit
 public import DifferentialGeometry.Geometry.Comparison.CheegerGromov.Limit.SmoothCompactness
 public import DifferentialGeometry.Geometry.Comparison.CheegerGromov.NormalCoordinates.FiniteNormalCharts
-public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Core.Geometry
 public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.Basic
 public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.ExponentialDecay
 public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.Extension
@@ -7913,7 +7912,6 @@ public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Injec
 public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.UniformLocalVolume
 public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.VolumeLowerBound
 public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Pullback.CompleteMetricExtension
-public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Pullback.Metric
 public import DifferentialGeometry.Geometry.Comparison.CollarDiameter
 public import DifferentialGeometry.Geometry.Comparison.CommonTangentDimension
 public import DifferentialGeometry.Geometry.Comparison.CompactGeodesicCarrier
