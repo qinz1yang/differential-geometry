@@ -3261,7 +3261,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatHessianTimeE
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatHessianTimeRegularity
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatInteriorRegularity
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatNirenbergEnergy
-public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatThirdOrderRegularity
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatThirdWeakDerivative
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatTimeDerivativeHessian
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatWeakEquation
@@ -3301,7 +3300,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SpacetimeWeakDer
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SpatialCommutator
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SpatialGradientEquation
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.Stability
-public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.ThirdOrderRegularity
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.ThirdOrderTimeNorm
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.ThirdWeakDerivative
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.TimeDerivativeEstimate
