@@ -5,7 +5,9 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.ComponentPartitionEquivalence
+public import DifferentialGeometry.Topology.PiecewiseLinear.ComponentComplex
+public import DifferentialGeometry.Topology.Connected.FinitePartition
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSurfaceComponentTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
 
 @[expose] public section

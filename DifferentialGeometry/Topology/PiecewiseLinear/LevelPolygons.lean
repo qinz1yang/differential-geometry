@@ -5,7 +5,9 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.CirclePartition
+public import DifferentialGeometry.Topology.Connected.FinitePartition
+public import DifferentialGeometry.Topology.PiecewiseLinear.CurveInclusion
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSurfaceComponentTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.FiberCoordinates
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightIndex
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalCycles

@@ -20,7 +20,8 @@ public import DifferentialGeometry.External.ClassificationOfSurfaces.Topology.In
 public import DifferentialGeometry.Topology.PiecewiseLinear.Triangulation
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLPolyhedronTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexBallGluing
-public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.StarComponents
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSurfaceComponentTopology
 
 @[expose] public section
 

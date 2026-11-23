@@ -8,7 +8,9 @@ module
 public import DifferentialGeometry.Topology.Connected.TwoComponentPartition
 public import DifferentialGeometry.Topology.Covering.SimplyConnectedCover
 public import DifferentialGeometry.Topology.PiecewiseLinear.ChartPolyhedron
-public import DifferentialGeometry.Topology.PiecewiseLinear.CirclePartition
+public import DifferentialGeometry.Topology.Connected.FinitePartition
+public import DifferentialGeometry.Topology.PiecewiseLinear.CurveInclusion
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSurfaceComponentTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.ClosedStarNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.CoveringLift
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscut

@@ -15,7 +15,8 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldConnectivity
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLPath
 public import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
-public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.StarComponents
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSurfaceComponentTopology
 
 @[expose] public section
 
