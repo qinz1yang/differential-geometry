@@ -8389,7 +8389,6 @@ public import DifferentialGeometry.Geometry.Comparison.IntrinsicSixteenBufferCom
 public import DifferentialGeometry.Geometry.Comparison.IntrinsicStrutDirections
 public import DifferentialGeometry.Geometry.Comparison.InwardBallBuffer
 public import DifferentialGeometry.Geometry.Comparison.Jacobi.FrameBounds
-public import DifferentialGeometry.Geometry.Comparison.Jacobi.LocalDiffeomorphism
 public import DifferentialGeometry.Geometry.Comparison.LandauGeodesic
 public import DifferentialGeometry.Geometry.Comparison.LandauStep
 public import DifferentialGeometry.Geometry.Comparison.Laplacian.Radial
