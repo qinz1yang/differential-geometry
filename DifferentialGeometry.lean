@@ -15814,6 +15814,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Disc
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedComponentGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCoreGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedGlobalOrientation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedModelGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedProjectiveCap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedProjectiveOrientation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedSideGeometryWitness
