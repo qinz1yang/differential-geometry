@@ -378,7 +378,7 @@ def zspFace (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b
     ((f p (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 =
       2 / 5 * (f p (.inr (.inr (.inr (.inl k))))).snd}
 
-private theorem zsp_sublevel_convex_le_ZSP35 {x y a t : ℝ}
+private theorem zsp_sublevel_convex_le {x y a t : ℝ}
     (hx : x ≤ a) (hy : y ≤ a) (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
     x + t * (y - x) ≤ a := by
   calc
@@ -388,7 +388,7 @@ private theorem zsp_sublevel_convex_le_ZSP35 {x y a t : ℝ}
       (mul_le_mul_of_nonneg_left hy ht0)
     _ = a := by ring
 
-private theorem zsp_sublevel_convex_lt_ZSP35 {x y a t : ℝ}
+private theorem zsp_sublevel_convex_lt {x y a t : ℝ}
     (hx : a < x) (hy : a < y) (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
     a < x + t * (y - x) := by
   by_cases ht : t = 0
@@ -509,7 +509,7 @@ theorem zsp_sublevel_eq
         exact standardSmoothRamp_le_iff.mpr (by linarith only [hC])
       · push Not at h31
         rw [zspPsi_eq_self h31 (by linarith only [hC])]
-        exact zsp_sublevel_convex_le_ZSP35 (by linarith only [hC]) hqlt.le c0 c1
+        exact zsp_sublevel_convex_le (by linarith only [hC]) hqlt.le c0 c1
     push Not at hC
     have hclose := zsp_q_close L Z k f hZE (p := z) ⟨hA, by linarith only [hB]⟩
     have hnb : ¬ ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius)⁻¹ *
@@ -532,7 +532,7 @@ theorem zsp_sublevel_eq
       by_cases h49 : (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z ≤ 49 / 100
       · rw [zspPsi_eq_self (by linarith only [hC]) h49] at h
         exfalso
-        exact not_le_of_gt (zsp_sublevel_convex_lt_ZSP35
+        exact not_le_of_gt (zsp_sublevel_convex_lt
           (x := (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z)
           (by linarith only [hD]) hq4 c0 c1) h
       · push Not at h49

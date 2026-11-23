@@ -60,27 +60,27 @@ end BoundarySupplyCore
 
 namespace BoundaryStageChainWithBounds
 
-private theorem edge_height_loc_small_BBP {t d : ℝ} (hd : 0 < d)
+private theorem edge_height_loc_small {t d : ℝ} (hd : 0 < d)
     (ht : t ≤ 7 / 20 * d) : t < 401 / 100 * d := by
   linarith only [ht, hd]
 
-private theorem edge_height_loc_middle_lower_BBP {t d : ℝ} (hd : 0 < d)
+private theorem edge_height_loc_middle_lower {t d : ℝ} (hd : 0 < d)
     (ht : 7 / 20 * d < t) : 3 / 10 * d ≤ t := by
   linarith only [ht, hd]
 
-private theorem edge_height_loc_high_lower_BBP {t d : ℝ} (hd : 0 < d)
+private theorem edge_height_loc_high_lower {t d : ℝ} (hd : 0 < d)
     (ht : 8 * d < t) : 3 / 10 * d ≤ t := by
   linarith only [ht, hd]
 
-private theorem edge_height_loc_scale_BBP {s r a : ℝ}
+private theorem edge_height_loc_scale {s r a : ℝ}
     (h : s - r < a * r) : s < (1 + a) * r := by
   linarith only [h]
 
-private theorem edge_height_loc_error_BBP {a f e : ℝ}
+private theorem edge_height_loc_error {a f e : ℝ}
     (h : -e < a - f) : f - e < a := by
   linarith only [h]
 
-private theorem edge_height_loc_marker_BBP {a b : ℝ}
+private theorem edge_height_loc_marker {a b : ℝ}
     (ha : 897 / 1000 ≤ a) (hb : 3 / 4 ≤ b) : 6 / 10 ≤ a * b := by
   have hp := mul_le_mul ha hb (by norm_num) (by linarith only [ha])
   linarith only [hp]
@@ -101,12 +101,12 @@ theorem edge_height_loc (j : S.EdgeIdx) {q : W.pieceInterior ⊤}
   have hc0 : c 0 ≤ 1 / 512 := C.toChain.numbers.2.2.1
   have hc2 := C.c_two_le
   by_cases ht35 : S.edgeHeightRaw q ≤ 7 / 20 * Δ
-  · exact edge_height_loc_small_BBP hΔ ht35
+  · exact edge_height_loc_small hΔ ht35
   push Not at ht35
   obtain ⟨-, hsd, hspos⟩ := C.scale_pos q.val
   have hsρ : C.toChain.scale q.val < (1 + c 0) * S.rho q.val := by
     have hsupper := (abs_lt.mp hsd).2
-    exact edge_height_loc_scale_BBP hsupper
+    exact edge_height_loc_scale hsupper
   have hAs : C.toChain.height q.val ≤ 4 * Δ * C.toChain.scale q.val := by
     have h : C.toChain.height q.val / C.toChain.scale q.val ≤ 4 * Δ := hT
     rwa [div_le_iff₀ hspos] at h
@@ -123,10 +123,10 @@ theorem edge_height_loc (j : S.EdgeIdx) {q : W.pieceInterior ⊤}
   have hF : S.edgeHeightRaw q = S.family.edgeB.smoothing q / S.rho q.val := rfl
   by_cases ht8 : S.edgeHeightRaw q ≤ 8 * Δ
   · have hm := S.edgeBMarker_eq_one hΔ j q hd hη
-      (edge_height_loc_middle_lower_BBP hΔ ht35) ht8
+      (edge_height_loc_middle_lower hΔ ht35) ht8
     rw [hm, one_mul] at hA
     have hlow := height_low_numbers (F := S.family.edgeB.smoothing q) hΔ1 hρq hc0 hc2
-      (edge_height_loc_error_BBP hA) hAs hsρ
+      (edge_height_loc_error hA) hAs hsρ
     rw [hF, div_lt_iff₀ hρq]
     exact hlow
   · exfalso
@@ -134,7 +134,7 @@ theorem edge_height_loc (j : S.EdgeIdx) {q : W.pieceInterior ⊤}
     have h3 : 3 / 10 ≤ S.family.edgeBHeight q / Δ := by
       rw [le_div_iff₀ hΔ]
       change 3 / 10 * Δ ≤ S.edgeHeightRaw q
-      exact edge_height_loc_high_lower_BBP hΔ ht8
+      exact edge_height_loc_high_lower hΔ ht8
     have hH := cgpEdgeH_eq_of_le h3
     have hdom : q.val ∈ S.edgeDomW j := ⟨q, mem_ball.mpr hd, rfl⟩
     have hη' : ‖S.edgeCoordW j q.val‖ < 8 * Δ := by
@@ -159,12 +159,12 @@ theorem edge_height_loc (j : S.EdgeIdx) {q : W.pieceInterior ⊤}
         have hheight : S.edgeHeightRaw q / Δ = S.family.edgeBHeight q / Δ := rfl
         rw [hheight] at hid
         exact hζ.le.trans_eq hid
-      exact edge_height_loc_marker_BBP hH' hramp
+      exact edge_height_loc_marker hH' hramp
     have hP8 : 8 * Δ * S.rho q.val < S.family.edgeB.smoothing q := by
       rw [hF] at ht8
       rwa [lt_div_iff₀ hρq] at ht8
     exact height_high_numbers_weak (F := S.family.edgeB.smoothing q) hΔ1 hρq hc0 hc2
-      hz6 hP8 (edge_height_loc_error_BBP hA) hAs hsρ
+      hz6 hP8 (edge_height_loc_error hA) hAs hsρ
 
 end BoundaryStageChainWithBounds
 

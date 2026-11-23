@@ -44,7 +44,7 @@ variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
   {P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
-private theorem slimPiece_topological_spec_ZSP35
+private theorem slimPiece_topological_spec
     {A B : Type*} [TopologicalSpace A] [CompactSpace A]
     [TopologicalSpace B] [T2Space B] {I : Type*}
     (f : A → B) (Z : Set A) (U D F Kb : Set B) (faces : I → Set A)
@@ -215,7 +215,7 @@ theorem slimPiece_spec
   obtain ⟨-, hfrU⟩ := DifferentialGeometry.Topology.frontier_iUnion_of_finite_disjoint_isClosed
     (fun k : P.zero.finite_centres.toFinset => zspDomain P.toLocalChartFamily P.zero k C.E)
     hclk (fun k k' hkk => C.toStageChainWithPlanes.disjoint hεr hkk)
-  exact slimPiece_topological_spec_ZSP35 C.slimMap C.zeroUnion
+  exact slimPiece_topological_spec C.slimMap C.zeroUnion
     C.slimBs C.slimC3 C.slimFacePoints Kb
     (fun k : P.zero.finite_centres.toFinset =>
       frontier (zspDomain P.toLocalChartFamily P.zero k C.E))

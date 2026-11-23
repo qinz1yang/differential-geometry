@@ -30,14 +30,14 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] interiorCharted interiorManifold
 
-private theorem delta_ge_one_BCG4 {β₂ Δ : ℝ} (hβ₂ : 0 < β₂)
+private theorem delta_ge_one {β₂ Δ : ℝ} (hβ₂ : 0 < β₂)
     (hβ₂small : β₂ < 1 / 100) (hΔ : 100 / β₂ < Δ) : 1 ≤ Δ := by
   have h100 : 1 < 100 / β₂ := by
     rw [lt_div_iff₀ hβ₂]
     linarith only [hβ₂small]
   exact le_of_lt (h100.trans hΔ)
 
-private theorem lambda_value_bounds_BCG4 {Δ Λ : ℝ} (hΔ1 : 1 ≤ Δ) (hΛ : 0 < Λ)
+private theorem lambda_value_bounds {Δ Λ : ℝ} (hΔ1 : 1 ≤ Δ) (hΛ : 0 < Λ)
     (hsmall : 100 * Δ * Λ ≤ 1 / 1000000) :
     10 * Λ ≤ 1 / 2 ∧ 20 * Δ * Λ ≤ 1 / 2 := by
   have hΛΔ : Λ ≤ Δ * Λ := le_mul_of_one_le_left hΛ.le hΔ1
@@ -45,7 +45,7 @@ private theorem lambda_value_bounds_BCG4 {Δ Λ : ℝ} (hΔ1 : 1 ≤ Δ) (hΛ : 
   · linarith only [hΛΔ, hsmall]
   · linarith only [hsmall]
 
-private theorem scale_value_bounds_BCG4 {Δ b s b' : ℝ} (hΔ1 : 1 ≤ Δ) (hb : 0 < b)
+private theorem scale_value_bounds {Δ b s b' : ℝ} (hΔ1 : 1 ≤ Δ) (hb : 0 < b)
     (hl1 : b < s / 100000) (hl4 : 100 * Δ < b⁻¹) (hi2 : s < 1 / 100)
     (hi3 : s < b' / 100000) (hi5 : b' < 1 / (1000000 * Δ)) :
     b * (2 * (20 * Δ + 1)) ≤ 1 ∧ b < 1 / 1000000 ∧ s < 1 / 1000000 := by
@@ -60,10 +60,10 @@ private theorem scale_value_bounds_BCG4 {Δ b s b' : ℝ} (hΔ1 : 1 ≤ Δ) (hb 
   · linarith only [hl1, hi2]
   · linarith only [hi3, hi5, hb'6]
 
-private theorem tail_index_ge_one_BCG4 {n : ℕ} (hn : (1 : ℝ) ≤ n) : 1 ≤ n := by
+private theorem tail_index_ge_one {n : ℕ} (hn : (1 : ℝ) ≤ n) : 1 ≤ n := by
   exact_mod_cast hn
 
-private theorem interior_value_threshold_BCG4 :
+private theorem interior_value_threshold :
     ENNReal.ofReal 5 < ENNReal.ofReal 10 := by
   exact (ENNReal.ofReal_lt_ofReal_iff (by norm_num)).mpr (by norm_num)
 
@@ -325,7 +325,7 @@ theorem eventually_circle_and_edge_value_clauses
   refine (t3.2.2 βc γc hβc hβγ hγc hγc1).elim fun σ₀ t4 => ?_
   refine t4.2.elim fun Δ₀ t5 => ?_
   refine ⟨σ₀, t4.1, Δ₀, t5.1, fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ hβ₂σ => ?_⟩
-  have hΔ1 : 1 ≤ Δ := delta_ge_one_BCG4 hβ₂ hβ₂small hΔ
+  have hΔ1 : 1 ≤ Δ := delta_ge_one hβ₂ hβ₂small hΔ
   have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ1
   refine (exists_sign_raw_alignment hθ hν hν1 hΔ1).elim fun σE e1 => ?_
   refine e1.2.2.elim fun ηE e2 => ?_
@@ -354,13 +354,13 @@ theorem eventually_circle_and_edge_value_clauses
   refine ⟨V, t16.1, δ, t17.1, t17.2.1, fun Lmax hLmax hσCL hσEL => ?_⟩
   have hK1 : 1 ≤ K := le_trans (by norm_num) hK
   have hβsq : 0 < β 1 ^ 2 / 1000 := div_pos (pow_pos hβ1 2) (by norm_num)
-  have hΛbounds := lambda_value_bounds_BCG4 hΔ1 hΛ k3
+  have hΛbounds := lambda_value_bounds hΔ1 hΛ k3
   have hΛ10 : 10 * Λ ≤ 1 / 2 := hΛbounds.1
   have hΛ20 : 20 * Δ * Λ ≤ 1 / 2 := hΛbounds.2
   have hβ31 : β 3 < 1 :=
     lt_of_le_of_lt hβ3 (threeSplittingExclusionThreshold_lt.{0, 0}.trans (by norm_num))
   have hβ₂3 : 3 * β 2 ≤ σC := by rw [hβ2]; exact hβ₂σ
-  have hscale := scale_value_bounds_BCG4 hΔ1 hb l1 l4 i2 i3 i5
+  have hscale := scale_value_bounds hΔ1 hb l1 l4 i2 i3 i5
   have hbΔ : b * (2 * (20 * Δ + 1)) ≤ 1 := hscale.1
   have hb6 : b < 1 / 1000000 := hscale.2.1
   have hs6 : s < 1 / 1000000 := hscale.2.2
@@ -370,7 +370,7 @@ theorem eventually_circle_and_edge_value_clauses
     ((hnR.eventually_ge_atTop (32 * ηE⁻¹)).and ((hnR.eventually_ge_atTop 1).and
     (hnR.eventually_ge_atTop (1 / (16 * (β 1 ^ 2 / 1000)))))))
   refine hev.mono fun n hn => ?_
-  have hn1 : 1 ≤ n := tail_index_ge_one_BCG4 hn.2.2.2.1
+  have hn1 : 1 ≤ n := tail_index_ge_one hn.2.2.2.1
   have hw : boundaryCounterexampleRatio δ₀ n ≤ β 1 ^ 2 / 1000 :=
     boundaryCounterexampleRatio_le_of δ₀ hβsq hn1
       (one_le_sixteen_mul_of_ge hβsq hn.2.2.2.2)
@@ -387,7 +387,7 @@ theorem eventually_circle_and_edge_value_clauses
   have hU₁ : ∀ x ∈ {x : (W n).pieceInterior ⊤ |
       ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x},
       ENNReal.ofReal 5 < distanceToBoundary (W n) (g n) x := fun _ hx =>
-    lt_trans interior_value_threshold_BCG4 hx
+    lt_trans interior_value_threshold hx
   refine ⟨P, v1.1, v1.2.1, ρ, hρpos, v3.1, v3.2.1, v3.2.2.1, v3.2.2.2.1, v3.2.2.2.2.1,
     v3.2.2.2.2.2.1, v3.2.2.2.2.2.2.1, v3.2.2.2.2.2.2.2.1, v3.2.2.2.2.2.2.2.2.1,
     v3.2.2.2.2.2.2.2.2.2.1, hconn, ĝ, O, v6.1, v6.2.1, v6.2.2.1, v6.2.2.2.1, hcN, F, v8.1,

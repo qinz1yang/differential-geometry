@@ -26,7 +26,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
 
-private theorem zspRatio_value_ZSP35 (A B C D : ℝ) (hC : C ≠ 0) (hD : D ≠ 0) :
+private theorem zspRatio_value (A B C D : ℝ) (hC : C ≠ 0) (hD : D ≠ 0) :
     A + 1 * (C⁻¹ * (B - 2 / 5 * D) + 2 / 5 - A) - 2 / 5 = C⁻¹ * D * (B / D - 2 / 5) := by
   field_simp [hC, hD]
   ring
@@ -64,7 +64,7 @@ theorem zspDefiner_sub_eq
   have hR := (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos
   rw [zspDefiner, zspPsi_eq_self (by linarith only [h1]) (by linarith only [h2]),
     zspChi_eq_one (by linarith only [h1]) (by linarith only [h2]), zeroBlockRadialFunctional_apply]
-  exact zspRatio_value_ZSP35 _ _ _ _ (ne_of_gt hR) hv
+  exact zspRatio_value _ _ _ _ (ne_of_gt hR) hv
 
 end Kernel
 
@@ -76,7 +76,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
 omit [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] in
-private theorem zspRatio_shift_regular_ZSP35 (H : X → ℝ) (a : ℝ)
+private theorem zspRatio_shift_regular (H : X → ℝ) (a : ℝ)
     (hH : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ H)
     (hreg : ∀ x, H x = a → Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) H x)) :
     ∀ x, H x - a = 0 →
@@ -94,11 +94,11 @@ private theorem zspRatio_shift_regular_ZSP35 (H : X → ℝ) (a : ℝ)
     (sub_zero _).symm.trans h1
   exact (zero_ne_one : (0 : ℝ) ≠ 1) (show (0 : ℝ) = 1 from h2.symm.trans hv)
 
-private theorem zspRatio_marker_lower_ZSP35 {R v d : ℝ} (hR : 0 < R)
+private theorem zspRatio_marker_lower {R v d : ℝ} (hR : 0 < R)
     (hd : d < 1 / 1000) (hv : (1 - d) * R < v) : 99 / 100 * R < v := by
   exact (mul_lt_mul_of_pos_right (by linarith only [hd]) hR).trans hv
 
-private theorem zspRatio_of_definer_ZSP35 (H η v r : X → ℝ) (R : ℝ) (D B : Set X)
+private theorem zspRatio_of_definer (H η v r : X → ℝ) (R : ℝ) (D B : Set X)
     (hH : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ H)
     (hreg : ∀ x, H x = 2 / 5 → Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) H x))
     (hsub : {z | H z ≤ 2 / 5} = D) (hlev : {z | H z = 2 / 5} = B)
@@ -131,7 +131,7 @@ private theorem zspRatio_of_definer_ZSP35 (H η v r : X → ℝ) (R : ℝ) (D B 
     exact ⟨by linarith only [h1], by linarith only [h2]⟩
   obtain ⟨F, N, hNo, hZN, hNO, hFs, hFr, hFle, hF0, hFreg⟩ :=
     DifferentialGeometry.Topology.Manifold.exists_ratioCompatible_global_definer
-      hG (zspRatio_shift_regular_ZSP35 H (2 / 5) hH hreg) hO hzero (r := r)
+      hG (zspRatio_shift_regular H (2 / 5) hH hreg) hO hzero (r := r)
       (a := fun z => R⁻¹ * v z)
       (contMDiff_const.mul hv).contMDiffOn
       (fun z hz => mul_pos (inv_pos.mpr hR) (hvpos z hz.1 hz.2))
@@ -173,7 +173,7 @@ theorem StageChainWithPlanes.global_ratio
   have hv : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ v :=
     (blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
       (.inr (.inr (.inr (.inl k))))).contDiff.comp_contMDiff hf
-  refine zspRatio_of_definer_ZSP35
+  refine zspRatio_of_definer
     (zspDefiner P.toLocalChartFamily P.zero k Ĉ.E)
     (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial
     v
@@ -183,7 +183,7 @@ theorem StageChainWithPlanes.global_ratio
     (zspFace P.toLocalChartFamily P.zero k Ĉ.E)
     hH hreg hsub hlev hηc hv hR hface ?_ ?_
   · intro z h1 h2
-    exact zspRatio_marker_lower_ZSP35 hR hδ₀
+    exact zspRatio_marker_lower hR hδ₀
       (zsp_band_marker P.toLocalChartFamily P.zero k Ĉ.E (hZE k)
         ⟨by linarith only [h1], by linarith only [h2]⟩)
   · intro z h1 h2 hvz

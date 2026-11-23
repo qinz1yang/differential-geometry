@@ -42,7 +42,7 @@ local instance opensCharted {P : OrientedThreeStage.{u}}
 local instance opensIsManifold {P : OrientedThreeStage.{u}}
     (U : TopologicalSpace.Opens P.Carrier) : IsManifold ThreeModel ∞ ↥U := inferInstance
 
-private local instance opensLocallyCompact_C11KX {P : OrientedThreeStage.{u}}
+private local instance opensLocallyCompactSpace {P : OrientedThreeStage.{u}}
     (U : TopologicalSpace.Opens P.Carrier) : LocallyCompactSpace ↥U :=
   ChartedSpace.locallyCompactSpace ThreeSpace U
 
@@ -319,17 +319,17 @@ local instance opensCharted {P : OrientedThreeStage.{u}}
 local instance opensIsManifold {P : OrientedThreeStage.{u}}
     (U : TopologicalSpace.Opens P.Carrier) : IsManifold ThreeModel ∞ ↥U := inferInstance
 
-private local instance opensLocallyCompact_C11KX {P : OrientedThreeStage.{u}}
+private local instance opensLocallyCompactSpace {P : OrientedThreeStage.{u}}
     (U : TopologicalSpace.Opens P.Carrier) : LocallyCompactSpace ↥U :=
   ChartedSpace.locallyCompactSpace ThreeSpace U
 
-private local instance pointedOpensTopology_C11KX {L : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
+private local instance pointedOpensTopology {L : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
     (U : TopologicalSpace.Opens L.M) : TopologicalSpace ↥U := inferInstance
 
-private local instance pointedOpensCharted_C11KX {L : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
+private local instance pointedOpensCharted {L : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
     (U : TopologicalSpace.Opens L.M) : ChartedSpace ThreeSpace ↥U := inferInstance
 
-private local instance pointedOpensManifold_C11KX {L : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
+private local instance pointedOpensManifold {L : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
     (U : TopologicalSpace.Opens L.M) : IsManifold ThreeModel ∞ ↥U := inferInstance
 
 theorem

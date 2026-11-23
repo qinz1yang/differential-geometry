@@ -22,15 +22,15 @@ universe u
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
 
-private theorem tube_time_scale_S147 (τ r : ℝ) :
+private theorem tube_time_scale (τ r : ℝ) :
     (1600 * τ) * (r / 40) ^ 2 = τ * r ^ 2 := by
   ring
 
-private theorem tube_product_scale_S147 (τ K : ℝ) :
+private theorem tube_product_scale (τ K : ℝ) :
     9 * K * (1600 * (τ + τ)) = τ * (28800 * K) := by
   ring
 
-private theorem tube_exp_bound_S147 {K τ : ℝ} (hK : 0 < K) (hτ : 0 < τ)
+private theorem tube_exp_bound {K τ : ℝ} (hK : 0 < K) (hτ : 0 < τ)
     (h28 : τ * (28800 * K) ≤ 1 / 2) : Real.exp (9 * K * (1600 * τ)) < 2 := by
   have hx0 : 0 < 9 * K * (1600 * τ) := by positivity
   have hx1 : 9 * K * (1600 * τ) ≤ 1 / 4 := by
@@ -42,7 +42,7 @@ private theorem tube_exp_bound_S147 {K τ : ℝ} (hK : 0 < K) (hτ : 0 < τ)
     linarith only [hx1]
   linarith only [h, this]
 
-private theorem tube_depth_bound_S147 {τ θ a ρ R : ℝ}
+private theorem tube_depth_bound {τ θ a ρ R : ℝ}
     (hτ : 0 < τ) (ha : 0 < a) (ha1 : a ≤ 1) (hρ : 0 < ρ)
     (hρR : ρ ≤ R) (hR : 0 < R) (hb : a ≤ θ / (2 * τ) / R ^ 2) :
     (1600 * (τ + τ)) * (a * ρ / 40) ^ 2 ≤ θ := by
@@ -58,10 +58,10 @@ private theorem tube_depth_bound_S147 {τ θ a ρ R : ℝ}
   have h2 : (2 * τ) * (a * ρ) ^ 2 ≤ θ := by
     have := (le_div_iff₀ (by positivity : (0 : ℝ) < 2 * τ)).mp hB
     linarith only [this]
-  rw [tube_time_scale_S147]
+  rw [tube_time_scale]
   linarith only [h2]
 
-private theorem tube_curvature_scale_S147 (K r : ℝ) (hr : 0 < r) :
+private theorem tube_curvature_scale (K r : ℝ) (hr : 0 < r) :
     K / (r / 40) ^ 2 = 1600 * K * (r ^ 2)⁻¹ := by
   field_simp [hr.ne']
   ring
@@ -300,20 +300,20 @@ theorem hFEcore_of_trace_T
   have hτGpos : 0 < τG := mul_pos (by norm_num) hτs
   have hτBpos : 0 < τB := mul_pos (by norm_num) (add_pos hτs hτs)
   have hτB_scale_S147 : τB * (θ' * ρ / 40) ^ 2 = (τs + τs) * (θ' * ρ) ^ 2 := by
-    rw [hτB, tube_time_scale_S147]
+    rw [hτB, tube_time_scale]
   have hτK : 9 * K' * τB ≤ c₀ * θ := by
-    rw [hτB, tube_product_scale_S147]
+    rw [hτB, tube_product_scale]
     exact h28a
   have hτB9 : 9 * K' * τB ≤ 1 := by
-    rw [hτB, tube_product_scale_S147]
+    rw [hτB, tube_product_scale]
     exact h28b.trans (by norm_num)
   have hexpG : Real.exp (9 * K' * τG) < 2 := by
     rw [hτG]
-    exact tube_exp_bound_S147 hK' hτs h28b
+    exact tube_exp_bound hK' hτs h28b
   have hτr_S147 : τB * (θ' * ρ / 40) ^ 2 ≤ θ := by
     rw [hτB_scale_S147]
-    simpa only [tube_time_scale_S147] using
-      tube_depth_bound_S147 hτs hθ' hθ'1 hρ hρR hRpos hθ'9
+    simpa only [tube_time_scale] using
+      tube_depth_bound hτs hθ' hθ'1 hρ hρR hRpos hθ'9
   obtain ⟨a₀, hat, X, ha₀, hbound⟩ := hTr' s hsTFt T₀ hTFt₀ hT₀b pp records h1 h2 h3 h4 hmr hacc₅ hord
     hlink p ρ hρ hρbF hev hnn hsec hvol hRb q hq hnc θ' hθ' hθ'T q' hq'
   clear hTr'
@@ -369,10 +369,10 @@ theorem hFEcore_of_trace_T
     intro u hau hut
     have ha₀u : a₀ ≤ u := ha₀a'.trans hau
     have hτG_scale_S147 : τG * (θ' * ρ / 40) ^ 2 = τs * (θ' * ρ) ^ 2 := by
-      rw [hτG, tube_time_scale_S147]
+      rw [hτG, tube_time_scale]
     have hK_scale_S147 : K' / (θ' * ρ / 40) ^ 2 = 1600 * K' * ((θ' * ρ) ^ 2)⁻¹ := by
       simpa only [div_eq_mul_inv] using
-        tube_curvature_scale_S147 K' (θ' * ρ) (mul_pos hθ' hρ)
+        tube_curvature_scale K' (θ' * ρ) (mul_pos hθ' hρ)
     have hau' : (restrictTime (sliceTowerHistory s) (sliceTowerTime s) a₀).val + τG * (θ' * ρ / 40) ^ 2 ≤ (restrictTime (sliceTowerHistory s) (sliceTowerTime s) u).val := by
       change (a₀ : ℝ) + τG * (θ' * ρ / 40) ^ 2 ≤ (u : ℝ)
       have h0 : (a₀ : ℝ) + τG * (θ' * ρ / 40) ^ 2 = s.time - τs * (θ' * ρ) ^ 2 := by
@@ -391,7 +391,7 @@ theorem hFEcore_of_trace_T
       have h1 := h.1
       change (a₀ : ℝ) < _ at h1
       have h0 : (a₀ : ℝ) = s.time - τB * (θ' * ρ / 40) ^ 2 := by
-        rw [ha₀, hτB, tube_time_scale_S147]
+        rw [ha₀, hτB, tube_time_scale]
       rw [h0] at h1
       exact h1
     have htr := traced_family_of_trace (sliceTowerHistory s)
