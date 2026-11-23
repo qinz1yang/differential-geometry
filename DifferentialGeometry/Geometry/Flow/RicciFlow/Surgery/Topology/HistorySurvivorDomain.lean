@@ -205,10 +205,6 @@ theorem backwardSurvivorMap_metric_crossing
     (H.backwardSurvivorTerminalMap_isSmoothEmbedding first last hle i hf hl) rfl
     (H.backwardSurvivorMap_crossing first last hle i hf hl) x v w
 
-theorem subset_backwardSurvivorDomain_iff {F : Set (H.stage last).Carrier} :
-    F ⊆ H.backwardSurvivorDomain first last hle ↔
-      ∀ x ∈ F, Nonempty (BackwardPointTrace H first last hle x) := Iff.rfl
-
 end ObservedHistory
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology
