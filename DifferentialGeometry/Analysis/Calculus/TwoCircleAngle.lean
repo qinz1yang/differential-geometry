@@ -305,4 +305,18 @@ theorem hasDerivAt_negHalfArg_twoCircle_curve {a b : ℝ} (hab : a ≠ b) {A B W
   filter_upwards [hA] with t ht
   rw [ht]
 
+theorem contDiffAt_halfArg_comp {S R J : ℂ → ℝ} {z : ℂ} (hS : ContDiffAt ℝ ∞ S z)
+    (hR : ContDiffAt ℝ ∞ R z) (hJ : ContDiffAt ℝ ∞ J z) (hSR : 0 < S z + R z) :
+    ContDiffAt ℝ ∞ (fun u => halfArg (S u) (R u) (J u)) z := by
+  unfold halfArg
+  exact contDiffAt_const.mul (Real.contDiff_arctan.contDiffAt.comp z
+    (hJ.div (hS.add hR) hSR.ne'))
+
+theorem contDiffAt_negHalfArg_comp {S R J : ℂ → ℝ} {z : ℂ} (hS : ContDiffAt ℝ ∞ S z)
+    (hR : ContDiffAt ℝ ∞ R z) (hJ : ContDiffAt ℝ ∞ J z) (hSR : 0 < S z - R z) :
+    ContDiffAt ℝ ∞ (fun u => negHalfArg (S u) (R u) (J u)) z := by
+  unfold negHalfArg
+  exact contDiffAt_const.sub (contDiffAt_const.mul (Real.contDiff_arctan.contDiffAt.comp z
+    (hJ.div (hS.sub hR) hSR.ne')))
+
 end DifferentialGeometry.Analysis

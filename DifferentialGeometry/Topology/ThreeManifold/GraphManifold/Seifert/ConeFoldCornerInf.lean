@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Complex.PolarJacobian
+public import DifferentialGeometry.Analysis.Calculus.TwoCircleAngle
 public import DifferentialGeometry.Geometry.Euclidean.CircleAngle
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldAngles
@@ -21,6 +22,8 @@ open scoped ComplexConjugate ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace ConeShape
+
+export DifferentialGeometry.Analysis (contDiffAt_halfArg_comp contDiffAt_negHalfArg_comp)
 
 variable (σ : ConeShape)
 
@@ -88,20 +91,6 @@ theorem angleOneInf_mem {z : ℂ} (hz : z ∈ σ.domOne) :
       3 / 2 + coneProfile σ.constK z.im - (σ.bridgeOne z).re := by ring
   rw [e] at h1 h2
   constructor <;> unfold angleOneInf negHalfArg <;> linarith
-
-theorem contDiffAt_halfArg_comp {S R J : ℂ → ℝ} {z : ℂ} (hS : ContDiffAt ℝ ∞ S z)
-    (hR : ContDiffAt ℝ ∞ R z) (hJ : ContDiffAt ℝ ∞ J z) (hSR : 0 < S z + R z) :
-    ContDiffAt ℝ ∞ (fun u => halfArg (S u) (R u) (J u)) z := by
-  unfold halfArg
-  exact contDiffAt_const.mul (Real.contDiff_arctan.contDiffAt.comp z
-    (hJ.div (hS.add hR) hSR.ne'))
-
-theorem contDiffAt_negHalfArg_comp {S R J : ℂ → ℝ} {z : ℂ} (hS : ContDiffAt ℝ ∞ S z)
-    (hR : ContDiffAt ℝ ∞ R z) (hJ : ContDiffAt ℝ ∞ J z) (hSR : 0 < S z - R z) :
-    ContDiffAt ℝ ∞ (fun u => negHalfArg (S u) (R u) (J u)) z := by
-  unfold negHalfArg
-  exact contDiffAt_const.sub (contDiffAt_const.mul (Real.contDiff_arctan.contDiffAt.comp z
-    (hJ.div (hS.sub hR) hSR.ne')))
 
 theorem contDiffAt_outerModulus (z : ℂ) :
     ContDiffAt ℝ ∞ (fun u : ℂ => 3 / 2 + coneProfile σ.constK u.im) z :=
