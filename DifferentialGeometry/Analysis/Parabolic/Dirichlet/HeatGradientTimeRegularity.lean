@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatMixedTimeSpatialRegularity
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatGradientSourceRegularity
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakGradientTimeRegularity
 
 @[expose] public section

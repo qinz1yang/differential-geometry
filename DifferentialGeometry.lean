@@ -3433,7 +3433,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatHessianTimeD
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatHessianTimeEquation
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatHessianTimeRegularity
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatInteriorRegularity
-public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatMixedTimeSpatialRegularity
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatNirenbergEnergy
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatSecondTimeDerivative
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatThirdOrderRegularity
