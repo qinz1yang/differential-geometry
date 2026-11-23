@@ -18,8 +18,6 @@ attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIs
 
 variable (m : ℕ)
 
-abbrev inside := Manifold.intrinsicInterior (𝓡∂ (m + 1)) ∞ (by simp)
-  (M := ClosedCell (m + 1))
 abbrev openBall :=
   (⟨Metric.ball (0 : EuclideanSpace ℝ (Fin (m + 1))) 1, Metric.isOpen_ball⟩ :
     TopologicalSpace.Opens (EuclideanSpace ℝ (Fin (m + 1))))
@@ -31,12 +29,12 @@ theorem closedCell_interior_eq_ball :
   change ¬‖x.val‖ = 1 ↔ ‖x.val‖ < 1
   exact (lt_iff_le_and_ne.trans (and_iff_right x.property)).symm
 
-def interiorToBall (x : inside m) : openBall m :=
+def interiorToBall (x : (Manifold.intrinsicInterior (𝓡∂ (m + 1)) ∞ (by simp) (M := ClosedCell (m + 1)))) : openBall m :=
   ⟨x.val.val, mem_ball_zero_iff.mpr (by
     have h : x.val ∈ (𝓡∂ (m + 1)).interior (ClosedCell (m + 1)) := x.property
     rwa [closedCell_interior_eq_ball] at h)⟩
 
-def ballToInterior (x : openBall m) : inside m :=
+def ballToInterior (x : openBall m) : (Manifold.intrinsicInterior (𝓡∂ (m + 1)) ∞ (by simp) (M := ClosedCell (m + 1))) :=
   ⟨⟨x.val, (mem_ball_zero_iff.mp x.property).le⟩, by
     change (⟨x.val, (mem_ball_zero_iff.mp x.property).le⟩ : ClosedCell (m + 1)) ∈
       (𝓡∂ (m + 1)).interior (ClosedCell (m + 1))
@@ -56,7 +54,7 @@ def closedCellInteriorDiffeomorph :
     apply (ContMDiff.subtypeVal_comp_iff (openBall m) (interiorToBall m)).mp
     exact (isSmoothEmbedding_closedCell_inclusion m).contMDiff.comp contMDiff_subtype_val
   contMDiff_invFun := by
-    apply (ContMDiff.subtypeVal_comp_iff (inside m) (ballToInterior m)).mp
+    apply (ContMDiff.subtypeVal_comp_iff ((Manifold.intrinsicInterior (𝓡∂ (m + 1)) ∞ (by simp) (M := ClosedCell (m + 1)))) (ballToInterior m)).mp
     apply (ContMDiff.iff_comp_isImmersion
       (isSmoothEmbedding_closedCell_inclusion m).isImmersion).mpr
     exact ⟨continuous_subtype_val.subtype_mk _, contMDiff_subtype_val⟩
