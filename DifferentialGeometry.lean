@@ -12036,7 +12036,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalNeighborhoodGate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalNeighborhoodScalarLevel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalNeighborhoodScalarSpread
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalNeighborhoodSlice
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalNeighborhoodVolumeDeficit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalRecords
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalResidualAtHorizon
@@ -13713,7 +13712,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceBandPos
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceBodyScalarBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceBoundedCurvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceBridge
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceCanonicalPrefixTransfer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceCurvatureNormFromScalarBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceDefectQuad
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceDichotomy
