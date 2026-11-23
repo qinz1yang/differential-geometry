@@ -78,7 +78,7 @@ lemma chartSmoothExt_apply_of_notMem_chartTargetEuclid
 omit [IsManifold I ∞ M] in
 private lemma chartSmoothExt_eq_zero_off_image_tsupport
     (α : M) {f : M → ℝ}
-    (_hf_support : tsupport f ⊆ (chartAt H α).source) {y : EuclN}
+    {y : EuclN}
     (hy_off : y ∉ (toEuclidean (E := E)) ''
         ((extChartAt I α) '' (tsupport f))) :
     Chart.smoothExtension (I := I) (M := M) α f y = 0 := by
@@ -117,7 +117,7 @@ private lemma tsupport_chartSmoothExt_subset
     by_contra hyK
     apply hy
     exact chartSmoothExt_eq_zero_off_image_tsupport
-      (I := I) (M := M) α (f := f) hf_support hyK
+      (I := I) (M := M) α (f := f) hyK
   rw [tsupport]
   exact hK_closed.closure_subset_iff.mpr h_support_sub
 
