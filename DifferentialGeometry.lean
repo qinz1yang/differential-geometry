@@ -5351,7 +5351,6 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Equ
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Order.First
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Order.Second
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Order.Third
-public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Lipschitz
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Pairing.CrossScale
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Pairing.CrossScaleCauchySchwarz
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Pairing.FiniteSpectral
