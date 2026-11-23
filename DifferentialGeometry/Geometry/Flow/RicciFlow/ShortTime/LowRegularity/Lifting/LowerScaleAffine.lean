@@ -972,7 +972,7 @@ theorem low_order_forcing_eq_affine_fixed_point
       liftForceLo (I := I) (M := M) g g T =ᵐ[timeMeasure T]
         fun _ => lowerScaleForce (I := I) (M := M) g := by
     rw [liftForceLo_lowerScale (I := I) (M := M)]
-    exact timeConstL2_coeFn T (lowerScaleForce (I := I) (M := M) g)
+    exact MemLp.coeFn_toLp _
   refine Lp.ext ?_
   filter_upwards [hforce, hlift, hstateCoe, htop, hfirst, hrepr, hconst,
     Lp.coeFn_add
