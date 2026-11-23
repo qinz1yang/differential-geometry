@@ -46,8 +46,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 abbrev lieFirstOrderPiece := @deTurckLieTraceCoeffPiece
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
     [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in

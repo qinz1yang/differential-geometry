@@ -57,8 +57,6 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
 omit [I.Boundaryless] in
 theorem iteratedCovGrad_slotExtend_norm_sq_le
     (g : SmoothRiemannianMetric I M) (r s i : ℕ)
