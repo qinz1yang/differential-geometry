@@ -56,10 +56,6 @@ def vertexSeamSide (c : {c : Fin D.torusSeamCount // D.IsVertexSeam c}) (b : Boo
     Fin D.vertexCount :=
   (D.torusSide c.1 b).get (by cases b with | false => exact c.2.2 | true => exact c.2.1)
 
-theorem torusSide_vertexSide (c : {c : Fin D.torusSeamCount // D.IsVertexSeam c}) (b : Bool) :
-    D.torusSide c.1 b = some (D.vertexSeamSide c b) :=
-  (Option.some_get _).symm
-
 theorem not_isBall_of_torusSide {c : Fin D.torusSeamCount} {b : Bool} {k : Fin D.vertexCount}
     (hk : D.torusSide c b = some k) : ¬ (D.vertex k).IsBall := by
   intro hb
@@ -139,7 +135,7 @@ theorem exists_regularCutData_of_badVertexCount_eq_zero [Nonempty W.Carrier]
     Sum.elim (fun c => (D.torusSeam c.1).shrink h12 h12') Sl
   let side : σ → Bool → ι := fun c b => match c, b with
     | .inl c, b => .inl (.inr (.inl ⟨D.vertexSeamSide c b,
-        D.not_isBall_of_torusSide (D.torusSide_vertexSide c b)⟩))
+        D.not_isBall_of_torusSide (Option.some_get _).symm⟩))
     | .inr l, true => .inr (negOwner l)
     | .inr l, false => .inl (posOwner l)
   let own : Fin n → ι := fun i =>
@@ -169,7 +165,7 @@ theorem exists_regularCutData_of_badVertexCount_eq_zero [Nonempty W.Carrier]
       (S c).collar '' {p | p ∈ signedCollarSource ∧ if b then p.2 ≤ 0 else 0 ≤ p.2} := by
     rintro (c | l) b
     · exact (D.torusSeam c.1).range_inter_shrink_target h12 h12' b
-        (D.range_vertex_inter_collar_target c.2 b (D.torusSide_vertexSide c b))
+        (D.range_vertex_inter_collar_target c.2 b (Option.some_get _).symm)
     · cases b
       · exact hposOwner l
       · have hz : (Sl l).collar ((1, 1), 0) ∈ D.circ.levelTorus l := by
@@ -196,7 +192,7 @@ theorem exists_regularCutData_of_badVertexCount_eq_zero [Nonempty W.Carrier]
         obtain ⟨t, ht⟩ := hxc
         refine ⟨.inl ⟨c, hc⟩, b, t, ?_, ?_⟩
         · have hvk : D.vertexSeamSide ⟨c, hc⟩ b = k.1 :=
-            Option.some_injective _ ((D.torusSide_vertexSide ⟨c, hc⟩ b).symm.trans hsd)
+            Option.some_injective _ ((Option.some_get _).symm.symm.trans hsd)
           subst hak
           exact congrArg (fun k => (Sum.inl (Sum.inr (Sum.inl k)) : ι)) (Subtype.ext hvk)
         · change (D.posPiece P a).map q = ((D.torusSeam c).shrink h12 h12').collar (t, 0)
