@@ -119,10 +119,6 @@ theorem eventually_modelAccuracy_le {p : ℕ → CutoffParameters}
   rw [div_le_iff₀ (by positivity)]
   nlinarith
 
-theorem eventually_two_le_modelOrder {p : ℕ → CutoffParameters}
-    (hord : ∀ n : ℕ, n + 2 ≤ (p n).modelOrder) : ∀ᶠ n in atTop, 2 ≤ (p n).modelOrder :=
-  Eventually.of_forall fun n => le_trans (Nat.le_add_left 2 n) (hord n)
-
 theorem neckScale_gt_two_mul_max_of_smallNominalRadius {K : ℕ → RetainedCoreHistory.{u}}
     {j : ∀ n, Fin (K n).eventCount} {T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters}
     (recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
