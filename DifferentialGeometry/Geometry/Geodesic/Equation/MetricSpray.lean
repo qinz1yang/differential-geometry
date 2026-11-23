@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
 public import DifferentialGeometry.Geometry.Geodesic.Equation.Koszul
+public import DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray.Defs
 
 @[expose] public section
 
@@ -73,32 +74,11 @@ noncomputable local instance sprayTriFiniteDim
     FiniteDimensional Real (E →L[Real] E →L[Real] E →L[Real] Real) :=
   ContinuousLinearMap.finiteDimensional
 
-noncomputable def koszulRieszOp :
-    (E →L[Real] E →L[Real] E →L[Real] Real) →L[Real]
-      (E →L[Real] E →L[Real] E) :=
-  (ContinuousLinearMap.compL Real E
-      (E →L[Real] E →L[Real] Real) (E →L[Real] E)
-      (ContinuousLinearMap.compL Real E (E →L[Real] Real) E
-        (ContinuousDualEquiv.equiv (E := E)).symm.toContinuousLinearMap)).comp
-    koszulCovCLM
-
 @[simp] private theorem koszulRieszOp_apply
     (D : E →L[Real] E →L[Real] E →L[Real] Real) (u v : E) :
     koszulRieszOp D u v =
       (ContinuousDualEquiv.equiv (E := E)).symm (koszulCov D u v) := by
   simp [koszulRieszOp]
-
-noncomputable def postBilin :
-    (E →L[Real] E) →L[Real]
-      (E →L[Real] E →L[Real] E) →L[Real]
-        (E →L[Real] E →L[Real] E) :=
-  (ContinuousLinearMap.compL Real E (E →L[Real] E) (E →L[Real] E)).comp
-    (ContinuousLinearMap.compL Real E E E)
-
-noncomputable def gramCLM :
-    (E →L[Real] E →L[Real] Real) →L[Real] (E →L[Real] E) :=
-  ContinuousLinearMap.compL Real E (E →L[Real] Real) E
-    (ContinuousDualEquiv.equiv (E := E)).symm.toContinuousLinearMap
 
 @[simp] private theorem gramCLM_apply
     (B : E →L[Real] E →L[Real] Real) :
@@ -119,14 +99,6 @@ private theorem gramCLM_isUnit
   change (ContinuousDualEquiv.equiv (E := E)).symm.toContinuousLinearMap.comp B =
     gramCLM B
   rfl
-
-noncomputable def raisedKoszulOp
-    (B : E →L[Real] E →L[Real] Real)
-    (D : E →L[Real] E →L[Real] E →L[Real] Real) :
-    E →L[Real] E →L[Real] E :=
-  postBilin
-    (Ring.inverse (gramCLM B))
-    (koszulRieszOp D)
 
 @[simp] theorem raisedKoszulOp_apply
     (B : E →L[Real] E →L[Real] Real)
@@ -158,10 +130,6 @@ theorem raisedKoszulOp_eq
       (B (e.symm ((ContinuousDualEquiv.equiv (E := E)).symm (koszulCov D u v)))) =
     (ContinuousDualEquiv.equiv (E := E)).symm (koszulCov D u v) at he
   exact (ContinuousDualEquiv.equiv (E := E)).symm.injective he
-
-noncomputable def metricSpray
-    (g : E → E →L[Real] E →L[Real] Real) (z : E × E) : E × E :=
-  (z.2, -raisedKoszulOp (g z.1) (fderiv Real g z.1) z.2 z.2)
 
 theorem metricSpray_eq
     [CompleteSpace E] [CoerciveBilinInverse E]

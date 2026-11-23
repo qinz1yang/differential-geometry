@@ -17162,6 +17162,7 @@ public import DifferentialGeometry.Geometry.Geodesic.Equation.FiniteMetric
 public import DifferentialGeometry.Geometry.Geodesic.Equation.FromIntegralCurve
 public import DifferentialGeometry.Geometry.Geodesic.Equation.Koszul
 public import DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray
+public import DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray.Defs
 public import DifferentialGeometry.Geometry.Geodesic.Equation.MetricSprayFiniteRegularity
 public import DifferentialGeometry.Geometry.Geodesic.Equation.ProjectionDerivative
 public import DifferentialGeometry.Geometry.Geodesic.EquationGerm
