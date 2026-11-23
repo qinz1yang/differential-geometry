@@ -421,17 +421,16 @@ def baseInclusion : PartialDiffeomorph (𝓡 2) (𝓡 2)
   DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
     loopCircleBase loopCircleBase_nonempty
 
-private theorem baseInclusion_target : baseInclusion.target = loopCircleBase :=
-  TopologicalSpace.Opens.openPartialHomeomorphSubtypeCoe_target
-    loopCircleBase loopCircleBase_nonempty
-
 def loopBaseCorner (b : Bool) : PartialDiffeomorph 𝓘(ℝ, ℝ × ℝ) (𝓡 2)
     (ℝ × ℝ) loopCircleBase ∞ :=
   (loopCornerChart b).trans baseInclusion.symm
 
 theorem loopBaseCorner_source (b : Bool) : (loopBaseCorner b).source = rimBox 2 := by
   rw [loopBaseCorner, PartialDiffeomorph.trans_source, loopCornerChart_source,
-    PartialDiffeomorph.symm_source, baseInclusion_target]
+    PartialDiffeomorph.symm_source,
+    show baseInclusion.target = loopCircleBase from
+      TopologicalSpace.Opens.openPartialHomeomorphSubtypeCoe_target
+        loopCircleBase loopCircleBase_nonempty]
   ext v
   constructor
   · exact fun hv => hv.1
@@ -442,7 +441,9 @@ theorem loopBaseCorner_val (b : Bool) (v : ℝ × ℝ) (hv : v ∈ rimBox 2) :
     (loopBaseCorner b v).val = loopCornerChart b v := by
   rw [loopBaseCorner, PartialDiffeomorph.trans_apply]
   apply baseInclusion.right_inv
-  rw [baseInclusion_target]
+  rw [show baseInclusion.target = loopCircleBase from
+    TopologicalSpace.Opens.openPartialHomeomorphSubtypeCoe_target
+      loopCircleBase loopCircleBase_nonempty]
   exact loopCornerChart_unitDisc b ((loopCornerChart b).map_source hv)
 
 theorem loopBaseCorner_disjoint :
@@ -455,10 +456,6 @@ theorem loopCircleProjection_val (p : loopCircleDomain) :
     (loopCircleProjection p).val = modelPlaneComplex.symm (sphereSecond p.val) := by
   change (loopCircleCoordinates.symm p.val).1 = _
   rw [loopCircleCoordinates_inverse]
-
-private theorem baseInclusion_source : baseInclusion.source = Set.univ :=
-  TopologicalSpace.Opens.openPartialHomeomorphSubtypeCoe_source
-    loopCircleBase loopCircleBase_nonempty
 
 def loopCircleBaseRounding (z : loopCircleBase) : ℝ := loopShellRounding z.val
 
