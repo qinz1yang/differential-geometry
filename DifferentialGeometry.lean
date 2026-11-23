@@ -2611,7 +2611,6 @@ public import DifferentialGeometry.Analysis.Integration.Measure.SublevelSurface
 public import DifferentialGeometry.Analysis.Integration.Measure.SublevelVolume
 public import DifferentialGeometry.Analysis.Integration.Measure.SurfaceFlux
 public import DifferentialGeometry.Analysis.Integration.Measure.TightConvergence
-public import DifferentialGeometry.Analysis.Integration.Measure.TimeRescaling
 public import DifferentialGeometry.Analysis.Integration.Measure.UniformIntegrability
 public import DifferentialGeometry.Analysis.Integration.Measure.UniformPairing
 public import DifferentialGeometry.Analysis.Integration.Measure.VolumeComparison
