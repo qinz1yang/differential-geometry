@@ -7,8 +7,8 @@ public section
 
 set_option autoImplicit false
 noncomputable section
-open Set Topology TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
+open Set
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology.ThreeManifold

@@ -6,7 +6,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormOrie
 @[expose] public section
 
 namespace DifferentialGeometry.Topology
-open DifferentialGeometry.Topology
 open scoped _root_.Manifold ContDiff
 set_option autoImplicit false
 universe u

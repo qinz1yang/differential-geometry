@@ -100,8 +100,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Filter
-open Bundle Manifold
+open Set
 open scoped Topology Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Calculus
