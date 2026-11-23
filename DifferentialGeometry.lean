@@ -24289,7 +24289,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ClosedSeamResolution
 public import DifferentialGeometry.Topology.PiecewiseLinear.ClosedStarCone
 public import DifferentialGeometry.Topology.PiecewiseLinear.ClosedStarFiber
 public import DifferentialGeometry.Topology.PiecewiseLinear.ClosedStarNeighborhood
-public import DifferentialGeometry.Topology.PiecewiseLinear.CocycleCycleWalk
 public import DifferentialGeometry.Topology.PiecewiseLinear.CocycleMonodromy
 public import DifferentialGeometry.Topology.PiecewiseLinear.CocycleWalkLift
 public import DifferentialGeometry.Topology.PiecewiseLinear.CofaceSeparation
