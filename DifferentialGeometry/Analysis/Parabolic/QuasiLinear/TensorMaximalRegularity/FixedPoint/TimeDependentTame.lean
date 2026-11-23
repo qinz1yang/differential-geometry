@@ -117,7 +117,7 @@ private theorem time_partial_tame_at
     (a : ℝ) hT.le
   have hL (F : timeL2 Y T) : ‖L F‖ ≤ (1 + T) * ‖F‖ := by
     exact (L.le_opNorm F).trans (mul_le_mul_of_nonneg_right
-      (maximalRegularitySolutionFieldL_norm_le hT.le) (norm_nonneg F))
+      (LinearMap.mkContinuous_norm_le _ (by linarith) _) (norm_nonneg F))
   have hpoint (F : timeL2 Y T) : ∀ᵐ t ∂(timeMeasure T), ‖J (L F t)‖ ≤
       Real.sqrt (1 + T) * ‖F‖ := by
     have hp := maximalRegularityDuhamelSolutionField_inclusion_Ha1_ae_pointwise_le hT F

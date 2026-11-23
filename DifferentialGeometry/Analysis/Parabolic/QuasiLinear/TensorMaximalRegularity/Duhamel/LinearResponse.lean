@@ -50,11 +50,6 @@ def maximalRegularitySolutionFieldL (a : ℝ) {T : ℝ} (hT : 0 ≤ T) :
     maximalRegularitySolutionFieldL a hT f = maximalRegularitySolutionField a hT f :=
   rfl
 
-theorem maximalRegularitySolutionFieldL_norm_le (hT : 0 ≤ T) :
-    ‖maximalRegularitySolutionFieldL (I := I) (M := M) (g := g) (r := r) (s := s) a hT‖ ≤
-      1 + T := by
-  exact LinearMap.mkContinuous_norm_le _ (by linarith) _
-
 theorem maximalRegularitySolutionFieldL_eq_duhamel (hT : 0 < T)
     (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
     maximalRegularitySolutionFieldL a hT.le f =

@@ -336,10 +336,6 @@ theorem diskCauchyTransform_apply (a : ℂ) (R : ℝ) (hR : 0 < R)
       (Real.pi : ℂ)⁻¹ • ∫ w : closedBall a R, ((z : ℂ) - (w : ℂ))⁻¹ • f w
         ∂(volume.comap ((↑) : closedBall a R → ℂ)) := rfl
 
-theorem norm_diskCauchyTransform_le (a : ℂ) (R : ℝ) (hR : 0 < R) :
-    ‖diskCauchyTransform (F := F) a R hR‖ ≤ 4 * R :=
-  LinearMap.mkContinuous_norm_le _ (by positivity) _
-
 theorem diskCauchyTransform_sub_le (a : ℂ) (R : ℝ) (hR : 0 < R)
     (f : C(closedBall a R, F)) (z w : closedBall a R) :
     ‖diskCauchyTransform a R hR f z - diskCauchyTransform a R hR f w‖ ≤
