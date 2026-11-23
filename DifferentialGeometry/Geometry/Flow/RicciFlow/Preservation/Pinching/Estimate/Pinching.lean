@@ -424,14 +424,6 @@ theorem pinchQuotient_initial_bound
     (fun x : M => pinchQuotient (I := I) S epsilon 0 x)
     (pinchQuotient_initial_continuous (I := I) S hS epsilon h0D hscalar0)
 
-private theorem continuousOn_of_restrict
-    {α β : Type*} [TopologicalSpace α] [TopologicalSpace β]
-    {s : Set α} {f : α -> β}
-    (h : Continuous (s.domRestrict f)) :
-    ContinuousOn f s := by
-  intro x hx
-  exact (continuousWithinAt_iff_continuousAt_domRestrict f hx).mpr h.continuousAt
-
 omit [Module.Finite ℝ E] in
 private theorem ricciComp_coordCont
     [Module.Finite ℝ E]
@@ -493,12 +485,20 @@ private theorem ricciComp_coordCont
         if a = 0 then frame i q.1.2 else frame j q.1.2))
     exact heval
   simpa [K, u, P, frame] using
-    continuousOn_of_restrict
-      (s := D.carrier ×ˢ DifferentialGeometry.Tensor.Coordinates.coordinateFrameSet (I := I) x0)
-      (f := fun p : Real × M =>
+    (show ContinuousOn
+      (fun p : Real × M =>
         ricciCompInFrame (I := I) S
           (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x0) p.1 p.2 i j)
-      hcomp
+      (D.carrier ×ˢ
+        DifferentialGeometry.Tensor.Coordinates.coordinateFrameSet (I := I) x0) from
+      fun x hx =>
+        (continuousWithinAt_iff_continuousAt_domRestrict
+          (s := D.carrier ×ˢ
+            DifferentialGeometry.Tensor.Coordinates.coordinateFrameSet (I := I) x0)
+          (f := fun p : Real × M =>
+            ricciCompInFrame (I := I) S
+              (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x0) p.1 p.2 i j)
+          hx).mpr hcomp.continuousAt)
 
 omit [Module.Finite ℝ E] in
 private theorem ricciNorm_coordCont
