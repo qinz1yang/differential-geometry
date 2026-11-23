@@ -460,7 +460,7 @@ theorem historyWidth_rightContinuousAt_event (H : ObservedHistory.{u})
     (h0 : ∀ c : ConnectedComponents (H.stage 0).Carrier,
       SimplyConnectedSpace ((H.stage 0).component c).Carrier)
     (terminal : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier)
-    (i : Fin H.eventCount) (_hi : H.time i.succ < H.horizon) :
+    (i : Fin H.eventCount) :
     ContinuousWithinAt (historyWidth H h0 terminal)
       (Ici (historyStageTime H i.succ)) (historyStageTime H i.succ) := by
   exact historyWidth_tendsto_of_stage_eventually_constant H h0 terminal _ _ inf_le_left
@@ -555,7 +555,7 @@ theorem rfs_initial_width_data_of_homeomorph
       exact hbound
     · exact fun t ht => historyWidth_continuousAt_of_not_event H h0 terminal t ht
     · exact fun i => historyWidth_event_jump H parameters cutoff h0 terminal i
-    · exact fun i hi => historyWidth_rightContinuousAt_event H h0 terminal i hi
+    · exact fun i _ => historyWidth_rightContinuousAt_event H h0 terminal i
 
 theorem initialIdentification_riemannianEDist_eq (P : OrientedThreeStage.{u}) (g : P.Metric)
     (H : ObservedHistory.{u}) (d : InitialIdentification P g H) (x y : P.Carrier) :

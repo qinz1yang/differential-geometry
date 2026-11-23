@@ -66,7 +66,7 @@ theorem observedComparisonRecord_of_childComparison (H : ObservedHistory.{u})
     Nonempty (ObservedComparisonRecord H c A) :=
   observedComparisonRecord_of_historyWidth H h0 terminal hc hHpos hinitial
     (fun t ht => observedHistoryWidthValue_not_event_continuousAt H h0 terminal t ht)
-    (fun i hi => Extinction.Width.historyWidth_rightContinuousAt_event H h0 terminal i hi)
+    (fun i _ => Extinction.Width.historyWidth_rightContinuousAt_event H h0 terminal i)
     (fun i => Extinction.Width.historyWidth_event_jump_of_childComparison H parameters cutoff
       h0 terminal i (hchild i))
     hdini

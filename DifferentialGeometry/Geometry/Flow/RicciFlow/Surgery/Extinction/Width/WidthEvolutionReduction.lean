@@ -117,7 +117,7 @@ theorem observedComparisonRecord_of_historyWidthFrontiers (H : ObservedHistory.{
     Nonempty (ObservedComparisonRecord H c A) :=
   observedComparisonRecord_of_historyWidth H h0 terminal hc hHpos hinitial
     (fun t ht => observedHistoryWidthValue_not_event_continuousAt H h0 terminal t ht)
-    (fun i hi => historyWidth_rightContinuousAt_event H h0 terminal i hi)
+    (fun i _ => historyWidth_rightContinuousAt_event H h0 terminal i)
     hjump hdini
 
 theorem scalarComparisonHypotheses_of_historyWidthFrontiers (H : ObservedHistory.{u})

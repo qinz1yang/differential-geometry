@@ -39,7 +39,7 @@ theorem exists_observedComparisonRecord_of_historyWidth (H : ObservedHistory.{u}
   observedComparisonRecord_of_historyWidth_of_scalarLowerBound H h0 terminal hc
     ((extinctionThreshold_nonneg hc hA).trans_lt hthr) hscalar hinitial
     (fun t ht => historyWidth_continuousAt_of_not_event H h0 terminal t fun i hi => ht ⟨i, hi.symm⟩)
-    (fun i hi => historyWidth_rightContinuousAt_event H h0 terminal i hi)
+    (fun i _ => historyWidth_rightContinuousAt_event H h0 terminal i)
     (fun i => historyWidth_event_jump H parameters cutoff h0 terminal i)
 
 theorem isExtinctAtHorizon_of_historyWidth (H : ObservedHistory.{u})
