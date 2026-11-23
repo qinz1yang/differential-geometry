@@ -67,18 +67,6 @@ theorem capClosedCell_apply (X : SmoothCutCapTransition P Q D N)
     (b : X.trace.tubes.Boundary) (z : DifferentialGeometry.Topology.ClosedCell 3) :
     X.capClosedCell b z = X.trace.capping.cap b (X.closedCellBallDiffeomorph z) := rfl
 
-theorem range_capClosedCell (X : SmoothCutCapTransition P Q D N)
-    (b : X.trace.tubes.Boundary) :
-    Set.range (X.capClosedCell b) = Set.range (X.trace.capping.cap b) :=
-  Function.Surjective.range_comp (f := (X.closedCellBallDiffeomorph :
-      DifferentialGeometry.Topology.ClosedCell 3 → Topology.Manifold.ThreeBall))
-    X.closedCellBallDiffeomorph.surjective ⇑(X.trace.capping.cap b)
-
-theorem iUnion_range_capClosedCell (X : SmoothCutCapTransition P Q D N) :
-    (⋃ b, Set.range (X.capClosedCell b)) =
-      ⋃ b, Set.range (X.trace.capping.cap b) :=
-  iUnion_congr fun b => range_capClosedCell X b
-
 theorem capClosedCell_isSmoothEmbedding (X : SmoothCutCapTransition P Q D N)
     (b : X.trace.tubes.Boundary) :
     IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ (X.capClosedCell b) :=
@@ -104,7 +92,12 @@ theorem capClosedCell_boundary_eq (X : SmoothCutCapTransition P Q D N)
 theorem exhaustive_capClosedCell (X : SmoothCutCapTransition P Q D N) :
     Set.range (X.trace.capping.coreInclusion) ∪
         (⋃ b, Set.range (X.capClosedCell b)) = Set.univ := by
-  rw [iUnion_range_capClosedCell]
+  rw [show (⋃ b, Set.range (X.capClosedCell b)) =
+      ⋃ b, Set.range (X.trace.capping.cap b) from
+    iUnion_congr fun b =>
+      Function.Surjective.range_comp (f := (X.closedCellBallDiffeomorph :
+        DifferentialGeometry.Topology.ClosedCell 3 → Topology.Manifold.ThreeBall))
+        X.closedCellBallDiffeomorph.surjective ⇑(X.trace.capping.cap b)]
   exact X.trace.capping.exhaustive
 
 theorem core_cap_intersection_capClosedCell (X : SmoothCutCapTransition P Q D N)
@@ -112,14 +105,23 @@ theorem core_cap_intersection_capClosedCell (X : SmoothCutCapTransition P Q D N)
     Set.range (X.trace.capping.coreInclusion) ∩ Set.range (X.capClosedCell b) =
       Set.range (X.trace.capping.coreInclusion.comp
         ((SphericalTubeSystem.ofSmoothCutCapTransition X).coreBoundarySphere b)) := by
-  rw [range_capClosedCell, coreBoundarySphere_ofSmoothCutCapTransition]
+  rw [show Set.range (X.capClosedCell b) = Set.range (X.trace.capping.cap b) from
+    Function.Surjective.range_comp (f := (X.closedCellBallDiffeomorph :
+      DifferentialGeometry.Topology.ClosedCell 3 → Topology.Manifold.ThreeBall))
+      X.closedCellBallDiffeomorph.surjective ⇑(X.trace.capping.cap b),
+    coreBoundarySphere_ofSmoothCutCapTransition]
   exact X.trace.capping.core_cap_intersection b
 
 theorem cap_disjoint_capClosedCell (X : SmoothCutCapTransition P Q D N) :
     Pairwise fun b b' => Disjoint (Set.range (X.capClosedCell b))
       (Set.range (X.capClosedCell b')) :=
   fun b b' hne => (X.trace.capping.cap_disjoint hne).mono
-    (range_capClosedCell X b).le (range_capClosedCell X b').le
+    (Function.Surjective.range_comp (f := (X.closedCellBallDiffeomorph :
+      DifferentialGeometry.Topology.ClosedCell 3 → Topology.Manifold.ThreeBall))
+      X.closedCellBallDiffeomorph.surjective ⇑(X.trace.capping.cap b)).le
+    (Function.Surjective.range_comp (f := (X.closedCellBallDiffeomorph :
+      DifferentialGeometry.Topology.ClosedCell 3 → Topology.Manifold.ThreeBall))
+      X.closedCellBallDiffeomorph.surjective ⇑(X.trace.capping.cap b')).le
 
 theorem capClosedCell_positive (X : SmoothCutCapTransition P Q D N)
     (b : X.trace.tubes.Boundary)

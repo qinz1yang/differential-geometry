@@ -96,10 +96,6 @@ theorem range_capMap (b : T.Boundary) :
     Set.range ⇑(K.capMap b) = Set.range ⇑(K.cap b) := by
   rw [capMap_coe, Set.range_comp, ballHomeomorph.surjective.range_eq, Set.image_univ]
 
-theorem iUnion_range_capMap :
-    (⋃ b, Set.range ⇑(K.capMap b)) = ⋃ b, Set.range ⇑(K.cap b) :=
-  iUnion_congr fun b => range_capMap K b
-
 noncomputable def toTopological :
     DifferentialGeometry.RicciFlow.Surgery.Topology.Capping T.toTopological N.Carrier := by
   letI := K.coreCharts
@@ -116,7 +112,7 @@ noncomputable def toTopological :
         (K.boundary_eq b y)
     exhaustive :=
       (congrArg (fun s => Set.range ⇑K.coreInclusion ∪ s)
-        (iUnion_range_capMap K)).trans K.exhaustive
+        (iUnion_congr fun b => range_capMap K b)).trans K.exhaustive
     core_cap_intersection := fun b =>
       (congrArg (fun s => Set.range ⇑K.coreInclusion ∩ s)
         (range_capMap K b)).trans (K.core_cap_intersection b)
@@ -148,7 +144,7 @@ theorem range_toTopological_cap (b : T.Boundary) :
 
 theorem iUnion_range_toTopological_cap :
     (⋃ b, Set.range ⇑(K.toTopological.cap b)) = ⋃ b, Set.range ⇑(K.cap b) :=
-  iUnion_range_capMap K
+  iUnion_congr fun b => range_capMap K b
 
 def componentMap : ConnectedComponents T.core → ConnectedComponents N.Carrier :=
   K.coreInclusion.continuous.connectedComponentsMap
@@ -272,10 +268,6 @@ theorem cappedCutComponents_nonempty (C : ConnectedComponents M.Carrier) :
     (E.cappedCutComponents C).Nonempty := by
   obtain ⟨d, hd⟩ := E.coreCutComponents_nonempty C
   exact ⟨E.coreToCapped C ⟨d, hd⟩, (E.coreToCapped C ⟨d, hd⟩).2⟩
-
-theorem natCard_coreCutComponents_eq_cappedCutComponents (C : ConnectedComponents M.Carrier) :
-    Nat.card (E.coreCutComponents C) = Nat.card (E.cappedCutComponents C) :=
-  Nat.card_eq_of_bijective _ (E.coreToCapped_bijective C)
 
 theorem ncard_associatedFactors_le_natCard_cappedCutComponents
     (C : ConnectedComponents M.Carrier) :
