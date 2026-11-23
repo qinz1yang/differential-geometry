@@ -1,10 +1,31 @@
 module
 
 public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 public import DifferentialGeometry.Analysis.Schauder.Holder.Scaling
-public import DifferentialGeometry.Analysis.Calculus.HolderLocalization
 
 @[expose] public section
+
+section
+
+noncomputable section
+
+namespace DifferentialGeometry.Analysis.Calculus
+
+def bufferedBallHolderConst
+    (alpha C B delta : NNReal) : NNReal :=
+  C + 2 * B / delta ^ (alpha : Real)
+
+theorem bufferedBallHolderConst_def
+    (alpha C B delta : NNReal) :
+    bufferedBallHolderConst alpha C B delta =
+      C + 2 * B / delta ^ (alpha : Real) := rfl
+
+end DifferentialGeometry.Analysis.Calculus
+
+end
+
+end
 
 noncomputable section
 

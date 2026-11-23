@@ -384,7 +384,6 @@ public import DifferentialGeometry.Analysis.Calculus.Hessian.Quadratic
 public import DifferentialGeometry.Analysis.Calculus.Holder.MetricDifference
 public import DifferentialGeometry.Analysis.Calculus.Holder.Path
 public import DifferentialGeometry.Analysis.Calculus.HolderInterpolation
-public import DifferentialGeometry.Analysis.Calculus.HolderLocalization
 public import DifferentialGeometry.Analysis.Calculus.Homeomorphism.Quantitative
 public import DifferentialGeometry.Analysis.Calculus.HomogeneousBounds
 public import DifferentialGeometry.Analysis.Calculus.Implicit.SmoothBranch
