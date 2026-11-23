@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Radial
+public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.MeanCurvature
 public import DifferentialGeometry.Geometry.Exponential.ConjugatePoint.MinimizingGeodesic
 public import DifferentialGeometry.Geometry.Exponential.VolumeDensity
 

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Matrix.RayleighDeterminant
 public import Mathlib.Analysis.Matrix.PosDef
 public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
 public import DifferentialGeometry.Geometry.Comparison.Volume.Radial.JacobiScaling
@@ -42,43 +43,6 @@ lemma sqrt_det_le_of_entry_bound
     rw [AbsoluteValue.abs_apply, abs_of_nonneg hdet_nonneg, nsmul_eq_mul] at hdet_abs
     exact hdet_abs
   exact Real.sqrt_le_sqrt hdet_le
-
-lemma sqrt_pow_le_sqrt_det
-    {A : Matrix ι ι ℝ} {a : ℝ}
-    (hA : A.PosSemidef)
-    (ha : 0 ≤ a)
-    (heig : ∀ i, a ≤ hA.isHermitian.eigenvalues i) :
-    Real.sqrt (a ^ Fintype.card ι) ≤ Real.sqrt A.det := by
-  have hprod :
-      a ^ Fintype.card ι ≤ ∏ i, hA.isHermitian.eigenvalues i := by
-    have hprod_const :
-        (∏ _ : ι, a) ≤ ∏ i, hA.isHermitian.eigenvalues i :=
-      Finset.prod_le_prod₀ (fun _ _ => ha) (fun i _ => heig i)
-    simpa using hprod_const
-  have hdet : a ^ Fintype.card ι ≤ A.det := by
-    rw [hA.isHermitian.det_eq_prod_eigenvalues]
-    exact hprod
-  exact Real.sqrt_le_sqrt hdet
-
-lemma eigenvalues_ge_of_rayleigh
-    {A : Matrix ι ι ℝ} {a : ℝ}
-    (hA : A.IsHermitian)
-    (hray : ∀ v : EuclideanSpace ℝ ι, ‖v‖ = 1 →
-      a ≤ RCLike.re (dotProduct (star ⇑v) (Matrix.mulVec A ⇑v))) :
-    ∀ i, a ≤ hA.eigenvalues i := by
-  intro i
-  rw [hA.eigenvalues_eq i]
-  exact hray (hA.eigenvectorBasis i) (hA.eigenvectorBasis.norm_eq_one i)
-
-lemma sqrt_pow_le_sqrt_det_of_rayleigh
-    {A : Matrix ι ι ℝ} {a : ℝ}
-    (hA : A.PosSemidef)
-    (ha : 0 ≤ a)
-    (hray : ∀ v : EuclideanSpace ℝ ι, ‖v‖ = 1 →
-      a ≤ RCLike.re (dotProduct (star ⇑v) (Matrix.mulVec A ⇑v))) :
-    Real.sqrt (a ^ Fintype.card ι) ≤ Real.sqrt A.det :=
-  sqrt_pow_le_sqrt_det (A := A) hA ha
-    (eigenvalues_ge_of_rayleigh hA.isHermitian hray)
 
 end MatrixBounds
 
@@ -610,7 +574,7 @@ lemma normalDensity_ge_of_eigen_bound
     Real.sqrt (a ^ Module.finrank ℝ E) ≤ normalChartDensity (I := I) g p x := by
   rw [normalDensity_radial (I := I) g p hxsrc hxrad]
   simpa [Fintype.card_fin] using
-    sqrt_pow_le_sqrt_det
+    Matrix.sqrt_pow_le_sqrt_det
       (ι := Fin (Module.finrank ℝ E))
       (A := radialJacobiGram (I := I) g p x)
       (a := a)
@@ -630,7 +594,7 @@ lemma normalDensity_ge_of_rayleigh_bound
     Real.sqrt (a ^ Module.finrank ℝ E) ≤ normalChartDensity (I := I) g p x := by
   rw [normalDensity_radial (I := I) g p hxsrc hxrad]
   simpa [Fintype.card_fin] using
-    sqrt_pow_le_sqrt_det_of_rayleigh
+    Matrix.sqrt_pow_le_sqrt_det_of_rayleigh
       (ι := Fin (Module.finrank ℝ E))
       (A := radialJacobiGram (I := I) g p x)
       (a := a)

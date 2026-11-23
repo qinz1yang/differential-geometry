@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.Variation.NoConjugatePoints.MinimizingSegment
-public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Intrinsic
+public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.MeanCurvature
 public import DifferentialGeometry.Geometry.Metric.OrthogonalComplement
 public import DifferentialGeometry.Analysis.Calculus.MonotoneRatio
 

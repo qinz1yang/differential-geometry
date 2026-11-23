@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.Laplacian.Radial
 public import DifferentialGeometry.Geometry.Comparison.Variation.NoConjugatePoints.MinimizingSegment
-public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.IntrinsicLocal
+public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.MeanCurvature
 public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInverse
 public import DifferentialGeometry.Geometry.Metric.Comparison.CurveLength
 import all DifferentialGeometry.Geometry.Exponential.Inverse.Radius

@@ -2,7 +2,7 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.PolarFramed
-public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Radial
+public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.MeanCurvature
 public import DifferentialGeometry.Analysis.Calculus.RatioMonotonicity
 public import Mathlib.Algebra.Ring.IsFormallyReal
 

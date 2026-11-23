@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Intrinsic
+public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.MeanCurvature
 
 @[expose] public section
 

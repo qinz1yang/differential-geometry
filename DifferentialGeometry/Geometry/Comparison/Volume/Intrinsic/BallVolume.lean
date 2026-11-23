@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
+public import DifferentialGeometry.Analysis.Matrix.RayleighDeterminant
 public import DifferentialGeometry.Geometry.Comparison.Volume.JacobianBounds
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.BallChart
 
@@ -170,7 +171,7 @@ theorem param_dens_ge
           (paramGramMatrix (I := I) g c.hom z) *ᵥ (⇑v) := hquad.symm
     simpa using hfinal
   simpa only [a, paramDensity_apply, Fintype.card_fin] using
-    (sqrt_pow_le_sqrt_det_of_rayleigh
+    (Matrix.sqrt_pow_le_sqrt_det_of_rayleigh
       (ι := Fin (Module.finrank Real E))
       (A := paramGramMatrix (I := I) g c.hom z) (a := a)
       hgram.posSemidef ha hray)
