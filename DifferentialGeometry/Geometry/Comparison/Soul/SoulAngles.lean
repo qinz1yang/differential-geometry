@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.LocalToGlobal
 public import DifferentialGeometry.Geometry.Exponential.ProperBalls
 
 @[expose] public section
@@ -89,10 +90,10 @@ private theorem directions_close_of_remote_hinge
   obtain ⟨w, hw, hwr⟩ := soul_unit_minimizing_initial (I := I) g hEnorm q r hd
   have hminU : (riemannianEDist I p
       (intrinsicGeodesic (I := I) g hEnorm p U (dist p q))).toReal = dist p q := by
-    rw [hUq, riemannianEDist_toReal_eq_dist (I := I)]
+    rw [hUq, DifferentialGeometry.Geometry.Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I)]
   have hfirst := complete_hinge_sq (I := I) g hEnorm hsec p U V
     (dist p q) (dist p r) ha hb hU hV hminU
-  rw [hUq, hVr, riemannianEDist_toReal_eq_dist (I := I)] at hfirst
+  rw [hUq, hVr, DifferentialGeometry.Geometry.Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I)] at hfirst
   have htri : dist q r ≤ dist p q + dist p r := by
     simpa only [dist_comm q p] using dist_triangle q p r
   have hinner (z : TangentSpace I q) (hz : g.inner q z z = 1)
@@ -100,10 +101,10 @@ private theorem directions_close_of_remote_hinge
       g.inner q z w < -1 + 2 * eta := by
     have hminz : (riemannianEDist I q
         (intrinsicGeodesic (I := I) g hEnorm q z (dist p q))).toReal = dist p q := by
-      rw [hzp, riemannianEDist_toReal_eq_dist (I := I), dist_comm]
+      rw [hzp, DifferentialGeometry.Geometry.Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I), dist_comm]
     have hsecond := complete_hinge_sq (I := I) g hEnorm hsec q z w
       (dist p q) (dist q r) ha hd hz hw hminz
-    rw [hzp, hwr, riemannianEDist_toReal_eq_dist (I := I)] at hsecond
+    rw [hzp, hwr, DifferentialGeometry.Geometry.Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I)] at hsecond
     exact two_hinge_inner_lt ha hb hd heta heta1 hfar hclose htri hfirst hsecond
   have huw := hinner u hu hup
   have hvw := hinner v hv hvp
@@ -450,7 +451,7 @@ theorem exists_smooth_distance_upper_support_of_dist_pos
   obtain ⟨v, hv, hlen⟩ := minExp_of_ne_top (I := I) g hEnorm p q hfin
   change intrinsicGeodesic (I := I) g hEnorm p v 1 = q at hv
   have hlen' : Real.sqrt (g.inner p v v) = dist p q := by
-    simpa only [riemannianEDist_toReal_eq_dist (I := I)] using hlen
+    simpa only [DifferentialGeometry.Geometry.Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I)] using hlen
   have hvpos : 0 < g.inner p v v := Real.sqrt_pos.mp (hlen'.symm ▸ hpq)
   have hs := smooth_distance_upper_support_of_minimizing_exp (I := I) g hEnorm p v hvpos
     (by rw [hv]; exact hlen)
@@ -466,7 +467,7 @@ theorem exists_smooth_distance_upper_support_of_dist_pos
   obtain ⟨ρ, hρ, hval, hupper, hgrad⟩ := hs
   let u : TangentSpace I q := -(dist p q)⁻¹ • w
   refine ⟨ρ, u, hρ, hval, ?_, ?_, ?_, ?_⟩
-  · simpa only [riemannianEDist_toReal_eq_dist (I := I)] using hupper
+  · simpa only [DifferentialGeometry.Geometry.Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I)] using hupper
   · dsimp only [u]
     rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I), hspeed, neg_sq, ← mul_pow,
       inv_mul_cancel₀ hpq.ne', one_pow]
