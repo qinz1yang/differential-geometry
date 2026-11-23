@@ -18219,6 +18219,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank
 public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRank.Defs
 public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankLocality
 public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata
+public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingRankStrata.Defs
 public import DifferentialGeometry.Geometry.Metric.Approximation.StripChart
 public import DifferentialGeometry.Geometry.Metric.Approximation.StrongEdgeDensity
 public import DifferentialGeometry.Geometry.Metric.Approximation.StrongEdgeLifts
