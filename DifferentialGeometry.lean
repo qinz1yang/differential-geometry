@@ -6808,6 +6808,7 @@ public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralModelMa
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralPointedModels
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralRay
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralZeroFamily
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralZeroSource
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspBoundaryInst
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspBoundaryInstApplications
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspCollars

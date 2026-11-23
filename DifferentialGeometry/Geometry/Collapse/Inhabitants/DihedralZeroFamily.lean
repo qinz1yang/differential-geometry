@@ -3,6 +3,7 @@ module
 public import Mathlib.Topology.VectorBundle.Riemannian
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralPointedModels
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralRay
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralZeroSource
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall
 public import DifferentialGeometry.Geometry.Metric.Convergence.ScalingLimit
 
@@ -43,9 +44,6 @@ def dihedralZeroConeRadial (ε : ℝ) (hε : 0 < ε) (b : Unit ⊕ ℝ) :
 theorem dihedralZeroConeProper (ε : ℝ) (hε : 0 < ε) (b : Unit ⊕ ℝ) :
     letI := dihedralZeroConeMetric ε hε b
     ProperSpace (dihedralZeroConeCarrier ε hε b) := (dihedralZeroConeClauses ε hε b).2.1
-abbrev dihedralZeroSource :=
-  (connectedSum projectiveThreeSpaceLift.{0} projectiveThreeSpaceLift.{0}).Carrier
-
 theorem dihedralZeroScaleMetricUnit (g : SmoothRiemannianMetric (𝓡 3) dihedralZeroSource) :
     scaleMetric ((1 : ℝ)⁻¹ ^ 2) (by positivity) g = g := by
   apply SmoothRiemannianMetric.ext_inner

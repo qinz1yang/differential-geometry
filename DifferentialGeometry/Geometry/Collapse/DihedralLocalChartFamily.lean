@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralZeroFamily
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralZeroSource
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralCurvature
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusEmptyFamilies
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
