@@ -10,6 +10,7 @@ public import Mathlib.Analysis.Calculus.TangentCone.Real
 public import Mathlib.Topology.Constructions.SumProd
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.CalculusGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Connection
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Evolution.Defs
 public import DifferentialGeometry.Analysis.Calculus.SqrtBounds
 public import DifferentialGeometry.Analysis.ODE.Gronwall.ClosedEdge
 public import DifferentialGeometry.Geometry.Metric.CurveVariation.MovingCurve
@@ -47,19 +48,6 @@ omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem curvature_sq (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M)
     (x t : ℝ) : c.curvature g x t ^ 2 = c.curvatureSq g x t :=
   Real.sq_sqrt (c.normSq_nonneg g (c.curvatureVector g) x t)
-
-def ricciTangent (c : CurveMap M) (G : SolutionFamily (I := I) (M := M)) (x t : ℝ) : ℝ :=
-  G.ricciAt t (c.lift x t) (vec2 (c.unitTangent G.metric x t) (c.unitTangent G.metric x t))
-
-def q (c : CurveMap M) (G : SolutionFamily (I := I) (M := M)) (x t : ℝ) : ℝ :=
-  c.curvatureSq G.metric x t + c.ricciTangent G x t
-
-def normalCurvatureDerivative (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M) :
-    c.Field (I := I) := fun x t =>
-  c.Ds g (c.curvatureVector g) x t + c.curvatureSq g x t • c.unitTangent g x t
-
-def regularizedCurvature (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M)
-    (ε x t : ℝ) : ℝ := Real.sqrt (c.curvatureSq g x t + ε ^ 2)
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem regularizedCurvature_error (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M)
@@ -190,12 +178,6 @@ private theorem normSq_velocity_eq_speed_sq (c : CurveMap M)
   rw [CurveMap.speed]
   exact (Real.sq_sqrt
     (DifferentialGeometry.metric_inner_self_nonneg (g r) (c.lift x r) (c.X x r))).symm
-
-def CurveMap.PairingEvolution (B : RicciBackground (I := I) (M := M) D a b)
-    (c : CurveMap M) : Prop :=
-  ∀ x t, t ∈ Icc s u → HasDerivWithinAt
-    (fun r => c.normSq B.family.metric (c.X) x r)
-    (-2 * c.normSq B.family.metric (c.X) x t * c.q B.family x t) (Icc s u) t
 
 theorem CurveMap.pairingEvolution {D : RealTimeInterval} {a b s u : ℝ}
     (B : RicciBackground (I := I) (M := M) D a b)
@@ -1174,11 +1156,6 @@ private theorem q_upper_bound
       c.curvatureSq B.family.metric x τ + c.ricciTangent B.family x τ := rfl
   rw [hq]
   linarith
-
-def CurveMap.SpeedEvolution (B : RicciBackground (I := I) (M := M) D a b)
-    (c : CurveMap M) : Prop :=
-  ∀ x t, t ∈ Icc s u → HasDerivWithinAt (c.speed B.family.metric x)
-    (-(c.q B.family x t) * c.speed B.family.metric x t) (Icc s u) t
 
 omit [SigmaCompactSpace M] hBoundary in
 theorem CurveMap.speedEvolution_of_pairingEvolution
