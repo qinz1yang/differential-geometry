@@ -57,15 +57,6 @@ theorem covariantDerivativeAlong_tsupport_subset
   intro x hx hzero
   exact hx (by rw [hzero, zero_apply])
 
-theorem covariantDerivativeAlong_hasCompactSupport
-    (cov : CovariantDerivative I F V)
-    (Vf : ContMDiffSection I E ∞ (TangentSpace I))
-    (S : ContMDiffSection I F ∞ V)
-    (hS : IsCompact (closure {x : M | S x ≠ 0})) :
-    IsCompact (closure {x : M | cov (fun y => S y) x (Vf x) ≠ 0}) :=
-  hS.of_isClosed_subset isClosed_closure
-    (covariantDerivativeAlong_tsupport_subset cov Vf S)
-
 variable [Module.Finite ℝ E] in
 omit [VectorBundle ℝ F V] in
 theorem covariantDerivativeAlong_gradient_tsupport_subset
