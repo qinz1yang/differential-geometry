@@ -112,8 +112,6 @@ theorem integrable_and_integral_fderiv_add_mul_nonneg_of_smooth_tests
 variable {Y : Type*} [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
   [FiniteDimensional ℝ Y] [MeasurableSpace Y] [BorelSpace Y]
 
-local instance instNormedSpaceLipschitzTests : NormedSpace ℝ Y := inferInstance
-
 theorem integrable_and_integral_fderiv_add_mul_nonneg_on_prod_of_smooth_tests
     {Ω : Set (ℝ × Y)} (hΩ : IsOpen Ω)
     (b : (ℝ × Y) → ((ℝ × Y) →L[ℝ] ℝ) →L[ℝ] ℝ) (c : (ℝ × Y) → ℝ)
