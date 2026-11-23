@@ -31,13 +31,6 @@ private theorem mfderiv_line_one (a b t : ℝ) :
   rw [hfun, fderiv_add_const, fderiv_mul_const differentiableAt_id]
   simp
 
-private theorem flatModelMetric_inner_real (s a c : ℝ) :
-    (flatModelMetric ℝ).inner s a c = a * c := by
-  change inner ℝ a c = a * c
-  rw [RCLike.inner_apply]
-  simp
-  ring
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [CompleteSpace E] in
@@ -100,7 +93,10 @@ theorem exists_path_length_le_sqrt_diameter_sq_add_sq
       rw [SmoothRiemannianMetric.prod_inner, hdvalue]
       rw [show (mfderiv 𝓘(ℝ, ℝ) I (fun _ : ℝ => x) t 1 : E) = 0 by simp]
       simp only [map_zero, zero_add]
-      rw [hline_deriv, flatModelMetric_inner_real]
+      rw [hline_deriv, show (flatModelMetric ℝ).inner (line t) δ δ = δ * δ from by
+        change inner ℝ δ δ = δ * δ
+        rw [RCLike.inner_apply]
+        simp]
       ring
     have hlen : metricPathELength (g.prod (flatModelMetric ℝ)) γ 0 1 =
         ENNReal.ofReal (Real.sqrt (δ ^ 2)) := by
@@ -166,7 +162,10 @@ theorem exists_path_length_le_sqrt_diameter_sq_add_sq
       change mfderiv 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, ℝ)) γ t 1 =
         (mfderiv 𝓘(ℝ, ℝ) I c t 1, mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) line t 1) at hdvalue
       rw [SmoothRiemannianMetric.prod_inner, hdvalue]
-      rw [hc_speed, hline_deriv, flatModelMetric_inner_real]
+      rw [hc_speed, hline_deriv, show (flatModelMetric ℝ).inner (line t) δ δ = δ * δ from by
+        change inner ℝ δ δ = δ * δ
+        rw [RCLike.inner_apply]
+        simp]
       ring
     have hlen_le : metricPathELength (g.prod (flatModelMetric ℝ)) γ 0 1 ≤
         ENNReal.ofReal (Real.sqrt (D ^ 2 + δ ^ 2)) := by
