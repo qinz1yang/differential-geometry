@@ -16,7 +16,9 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ThreeSurfaces
 public import DifferentialGeometry.Topology.PiecewiseLinear.Annuli
 public import DifferentialGeometry.Topology.PiecewiseLinear.Separation
 public import DifferentialGeometry.Topology.PiecewiseLinear.Torus
-public import DifferentialGeometry.Topology.PiecewiseLinear.SeparatesOfLocallyEventuallyEq
+public import Mathlib.Topology.Connected.LocallyPathConnected
+public import DifferentialGeometry.Topology.Connected.LimitSeparation
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLLocalSeparationTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.TwoComponentsOfPseudoCell
 
 @[expose] public section

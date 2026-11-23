@@ -24922,6 +24922,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomologyTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLLevelCircles
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLLocalSeparationTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLManifoldTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLMap
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLMeridianGraph
@@ -25224,7 +25225,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SeamMarkedBandFillin
 public import DifferentialGeometry.Topology.PiecewiseLinear.SecondMotionCarriers
 public import DifferentialGeometry.Topology.PiecewiseLinear.SecondVertexMotion
 public import DifferentialGeometry.Topology.PiecewiseLinear.SegmentSplit
-public import DifferentialGeometry.Topology.PiecewiseLinear.SeparatesOfLocallyEventuallyEq
 public import DifferentialGeometry.Topology.PiecewiseLinear.SeparatingPolygonDisk
 public import DifferentialGeometry.Topology.PiecewiseLinear.SeparatingSurfaceNullSeams
 public import DifferentialGeometry.Topology.PiecewiseLinear.SeparatingSurfacePairSplit
@@ -25514,7 +25514,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.TetrahedronStarCompl
 public import DifferentialGeometry.Topology.PiecewiseLinear.ThreeCrossingModel
 public import DifferentialGeometry.Topology.PiecewiseLinear.ThreeSurfaces
 public import DifferentialGeometry.Topology.PiecewiseLinear.ThroughTube
-public import DifferentialGeometry.Topology.PiecewiseLinear.ToleranceControl
 public import DifferentialGeometry.Topology.PiecewiseLinear.TopologicalCellInterior
 public import DifferentialGeometry.Topology.PiecewiseLinear.TopologicalCellNestedShell
 public import DifferentialGeometry.Topology.PiecewiseLinear.TopologicalSolidTorusHomology
