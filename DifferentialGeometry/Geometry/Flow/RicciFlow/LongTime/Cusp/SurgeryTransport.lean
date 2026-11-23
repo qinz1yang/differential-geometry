@@ -151,13 +151,6 @@ theorem windowTransport_contMDiffOn
     (s := s) (t := t)
   simpa [windowTransport] using h
 
-theorem isotopy_slice_injective
-    (hself : ∀ s y, Φ s s y = y) (hcoc : ∀ s t u y, Φ t u (Φ s t y) = Φ s u y) :
-    Function.Injective (Φ s t) := by
-  intro y y' h
-  have h1 : ∀ y, Φ t s (Φ s t y) = y := fun y => by rw [hcoc, hself]
-  rw [← h1 y, ← h1 y', h]
-
 theorem windowTransport_injOn
     (hself : ∀ s y, Φ s s y = y) (hcoc : ∀ s t u y, Φ t u (Φ s t y) = Φ s u y) :
     InjOn (windowTransport T N Fs Ls hFL J hJh hst Φ s t hs ht w₀)
@@ -249,7 +242,8 @@ theorem windowTransport_region (E : PersistentCuspExterior cores)
         (E.region s ∩ range (windowEmbed F.observation N Fs Ls hFL J hJh hst s hs)) =
       E.region t ∩ range (windowEmbed F.observation N Fs Ls hFL J hJh hst t ht) := by
   have hinjΦ : ∀ a b, Function.Injective (Φ a b) := fun a b =>
-    isotopy_slice_injective F.observation N Fs Ls hFL Φ a b hself hcoc
+    Function.LeftInverse.injective (g := fun y => Φ b a y)
+      (fun y => (hcoc a b a y).trans (hself a y))
   have key : ∀ (a b : ℝ) (ha : a ∈ J) (hb : b ∈ J) (ha' : E.start ≤ a) (hb' : E.start ≤ b),
       (∀ i, ∀ x ∈ S i, Φ a b (z i (a, x)) = z i (b, x)) → ∀ w,
       windowEmbed F.observation N Fs Ls hFL J hJh hst a ha w ∈ E.region a →
