@@ -579,7 +579,6 @@ public import DifferentialGeometry.Analysis.Calculus.LocalExponentialComparison
 public import DifferentialGeometry.Analysis.Calculus.LocalExtr.SmoothTest
 public import DifferentialGeometry.Analysis.Calculus.LocalExtrema
 public import DifferentialGeometry.Analysis.Calculus.LocalExtremum
-public import DifferentialGeometry.Analysis.Calculus.LocalHomeomorph
 public import DifferentialGeometry.Analysis.Calculus.LocallyLipschitzExponentialProduct
 public import DifferentialGeometry.Analysis.Calculus.LogGrowth
 public import DifferentialGeometry.Analysis.Calculus.LogLift
