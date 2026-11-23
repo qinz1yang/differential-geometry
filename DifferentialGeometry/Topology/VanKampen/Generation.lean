@@ -19,7 +19,7 @@ theorem mapOfEq_rfl {Y Z : Type*} [TopologicalSpace Y] [TopologicalSpace Z]
   rw [FundamentalGroup.mapOfEq_apply]
   exact Path.Homotopic.Quotient.cast_rfl_rfl _
 
-private theorem fundamentalGroupEquivAmalgamatedProduct_of_false {X : Type*} [TopologicalSpace X]
+theorem fundamentalGroupEquivAmalgamatedProduct_of_false {X : Type*} [TopologicalSpace X]
     (U V : Set X) (hU : IsOpen U) (hV : IsOpen V) (hcover : U ∪ V = univ)
     (x : ↥(U ∩ V)) [PathConnectedSpace U] [PathConnectedSpace V]
     [PathConnectedSpace (↑(U ∩ V))] (g : FundamentalGroup U (interToLeft U V x)) :
@@ -33,7 +33,7 @@ private theorem fundamentalGroupEquivAmalgamatedProduct_of_false {X : Type*} [To
   rw [mapOfEq_rfl] at h
   exact h
 
-private theorem fundamentalGroupEquivAmalgamatedProduct_of_true {X : Type*} [TopologicalSpace X]
+theorem fundamentalGroupEquivAmalgamatedProduct_of_true {X : Type*} [TopologicalSpace X]
     (U V : Set X) (hU : IsOpen U) (hV : IsOpen V) (hcover : U ∪ V = univ)
     (x : ↥(U ∩ V)) [PathConnectedSpace U] [PathConnectedSpace V]
     [PathConnectedSpace (↑(U ∩ V))] (g : FundamentalGroup V (interToRight U V x)) :

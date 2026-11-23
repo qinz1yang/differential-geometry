@@ -15,34 +15,6 @@ open CategoryTheory Set
 
 namespace DifferentialGeometry.Topology.VanKampen
 
-private theorem fundamentalGroupEquivAmalgamatedProduct_of_false {X : Type*} [TopologicalSpace X]
-    (U V : Set X) (hU : IsOpen U) (hV : IsOpen V) (hcover : U ∪ V = univ)
-    (x : ↥(U ∩ V)) [PathConnectedSpace U] [PathConnectedSpace V]
-    [PathConnectedSpace (↑(U ∩ V))] (g : FundamentalGroup U (interToLeft U V x)) :
-    fundamentalGroupEquivAmalgamatedProduct U V hU hV hcover x.1 x.2
-        (Monoid.PushoutI.of (φ := fundamentalGroupAmalgamation U V x.1 x.2) false g) =
-      FundamentalGroup.map (subsetToAmbient U) (interToLeft U V x) g := by
-  have h := DFunLike.congr_fun
-    (fundamentalGroupEquivAmalgamatedProduct_comp_left U V hU hV hcover x.1 x.2) g
-  change _ = FundamentalGroup.mapOfEq (subsetToAmbient U)
-    (rfl : subsetToAmbient U (interToLeft U V x) = subsetToAmbient U (interToLeft U V x)) g at h
-  rw [mapOfEq_rfl] at h
-  exact h
-
-private theorem fundamentalGroupEquivAmalgamatedProduct_of_true {X : Type*} [TopologicalSpace X]
-    (U V : Set X) (hU : IsOpen U) (hV : IsOpen V) (hcover : U ∪ V = univ)
-    (x : ↥(U ∩ V)) [PathConnectedSpace U] [PathConnectedSpace V]
-    [PathConnectedSpace (↑(U ∩ V))] (g : FundamentalGroup V (interToRight U V x)) :
-    fundamentalGroupEquivAmalgamatedProduct U V hU hV hcover x.1 x.2
-        (Monoid.PushoutI.of (φ := fundamentalGroupAmalgamation U V x.1 x.2) true g) =
-      FundamentalGroup.map (subsetToAmbient V) (interToRight U V x) g := by
-  have h := DFunLike.congr_fun
-    (fundamentalGroupEquivAmalgamatedProduct_comp_right U V hU hV hcover x.1 x.2) g
-  change _ = FundamentalGroup.mapOfEq (subsetToAmbient V)
-    (rfl : subsetToAmbient V (interToRight U V x) = subsetToAmbient V (interToRight U V x)) g at h
-  rw [mapOfEq_rfl] at h
-  exact h
-
 private theorem conj_multiplicative_int (k g : Multiplicative ℤ) :
     k * g * k⁻¹ = g := by
   rw [mul_comm k g, mul_assoc, mul_inv_cancel, mul_one]
