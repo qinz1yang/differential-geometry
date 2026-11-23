@@ -168,8 +168,6 @@ theorem elementaryTrivialPieceRefinement_zero (m : Fin E.toTorus.externalCount) 
 
 namespace ElementarizeSelfSeam
 
-abbrev Target := Torus × Circle
-
 abbrev targetModel := torusModel.prod (𝓡 1)
 
 def productCoordinates (m n : ℕ) :
@@ -189,10 +187,10 @@ def targetCoordinates :
     (productCoordinates 2 1)
 
 abbrev targetCopy :=
-  DifferentialGeometry.Geometry.Topology.standardModelCopy (I := targetModel) (M := Target)
+  DifferentialGeometry.Geometry.Topology.standardModelCopy (I := targetModel) (M := ((Circle × Circle) × Circle))
     targetCoordinates
 
-def targetOrientation : ManifoldOrientation targetModel Target 3 :=
+def targetOrientation : ManifoldOrientation targetModel ((Circle × Circle) × Circle) 3 :=
   productOrientation torusModel (𝓡 1) (by norm_num) le_rfl
     productTorusOrientation circleOrientation
 
@@ -211,10 +209,10 @@ abbrev carrier : CompactCarrier where
 
 def radialPhase (z : ℂ) : ℝ := (‖z‖ - 1 / 2) / (5 / 2)
 
-def fold (q : planarSet.{u} 2 × Circle) : Target :=
+def fold (q : planarSet.{u} 2 × Circle) : ((Circle × Circle) × Circle) :=
   ((unitOf q.1.val.down, q.2), AnnulusStraightening.cexp (radialPhase q.1.val.down))
 
-def seamMap (p : Torus × ℝ) : Target :=
+def seamMap (p : Torus × ℝ) : ((Circle × Circle) × Circle) :=
   (p.1, AnnulusStraightening.cexp (p.2 / 10))
 
 def collar (j : Fin 2) (p : Torus × EuclideanHalfSpace 1) :
@@ -307,7 +305,7 @@ def phaseDiffeomorph : ℝ ≃ₘ⟮𝓘(ℝ, ℝ), 𝓘(ℝ, ℝ)⟯ ℝ where
   contMDiff_toFun := ((contDiff_id.add contDiff_const).div_const 5).contMDiff
   contMDiff_invFun := ((contDiff_const.mul contDiff_id).sub contDiff_const).contMDiff
 
-def phaseMap (p : Torus × ℝ) : Target :=
+def phaseMap (p : Torus × ℝ) : ((Circle × Circle) × Circle) :=
   (p.1, AnnulusStraightening.cexp ((p.2 + 1) / 5))
 
 theorem phaseMap_local : IsLocalDiffeomorph signedCollarModel targetModel ∞ phaseMap :=
@@ -315,7 +313,7 @@ theorem phaseMap_local : IsLocalDiffeomorph signedCollarModel targetModel ∞ ph
     (DifferentialGeometry.isLocalDiffeomorph_comp
       AnnulusStraightening.isLocalDiffeomorph_cexp phaseDiffeomorph.isLocalDiffeomorph)
 
-def ambientFold (q : ℂ × Circle) : Target := phaseMap (chartPolar 1 q)
+def ambientFold (q : ℂ × Circle) : ((Circle × Circle) × Circle) := phaseMap (chartPolar 1 q)
 
 theorem ambientFold_eq (q : planarSet.{u} 2 × Circle) :
     ambientFold (q.1.val.down, q.2) = fold q := by
@@ -327,7 +325,7 @@ theorem ambientFold_eq (q : planarSet.{u} 2 × Circle) :
 
 theorem ambientFold_local {q : ℂ × Circle} (hne : q.1 ≠ 0) :
     IsLocalDiffeomorphAt PlaneCircleModel targetModel ∞ ambientFold q :=
-  _root_.IsLocalDiffeomorphAt.comp targetModel Target
+  _root_.IsLocalDiffeomorphAt.comp targetModel ((Circle × Circle) × Circle)
     ((chartPolar 1).isLocalDiffeomorphAt PlaneCircleModel signedCollarModel ∞ hne)
     (phaseMap_local (chartPolar 1 q))
 
@@ -376,8 +374,8 @@ theorem radialPhase_bounds (z : planarSet.{u} 2) :
 theorem fold_overlap (q q' : planarSet.{u} 2 × Circle) (he : fold q = fold q') :
     q = q' ∨ ∃ t : Torus, fold q = seamMap (t, 0) := by
   have hu : unitOf q.1.val.down = unitOf q'.1.val.down :=
-    congrArg (fun p : Target => p.1.1) he
-  have hf : q.2 = q'.2 := congrArg (fun p : Target => p.1.2) he
+    congrArg (fun p : ((Circle × Circle) × Circle) => p.1.1) he
+  have hf : q.2 = q'.2 := congrArg (fun p : ((Circle × Circle) × Circle) => p.1.2) he
   have ht : AnnulusStraightening.cexp (radialPhase q.1.val.down) =
       AnnulusStraightening.cexp (radialPhase q'.1.val.down) := congrArg Prod.snd he
   by_cases hp : radialPhase q.1.val.down = radialPhase q'.1.val.down
