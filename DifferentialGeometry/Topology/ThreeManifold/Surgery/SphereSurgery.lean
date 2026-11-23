@@ -1,12 +1,6 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.CutCapExistence
-public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Irreducible
-public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.SphereTube
-public import DifferentialGeometry.Topology.ThreeManifold.PairedBallDistinctRadial
-public import DifferentialGeometry.Topology.ThreeManifold.PairedBallDistinctSmooth
-public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedCongruence
-public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift
 
 @[expose] public section
 

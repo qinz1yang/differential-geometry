@@ -3,7 +3,6 @@ module
 public import DifferentialGeometry.Topology.Manifold.ProductOrientation
 public import DifferentialGeometry.Topology.Manifold.SphereOrientation
 public import DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction
-public import Mathlib.Topology.Covering.Basic
 public import Mathlib.Analysis.InnerProductSpace.Dual
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import Mathlib.Geometry.Manifold.Riemannian.Basic
