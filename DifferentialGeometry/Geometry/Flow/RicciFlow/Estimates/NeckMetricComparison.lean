@@ -55,7 +55,6 @@ namespace DifferentialGeometry.RicciFlow
 abbrev Model := (𝓡 2).prod 𝓘(ℝ)
 private abbrev Param := EuclideanSpace ℝ (Fin 2) × ℝ
 abbrev Space := EuclideanSpace ℝ (Fin 3)
-instance instFactNeckMetricComparison : Fact (Module.finrank ℝ Space = 3) := ⟨by simp⟩
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace Space M]
   [IsManifold (𝓡 3) ∞ M] [T2Space M] [SigmaCompactSpace M]
