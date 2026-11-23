@@ -38,11 +38,6 @@ local instance terminalConstantRankSmooth : IsManifold I ∞ F.M := F.smooth
 local instance terminalConstantRankT2 : T2Space F.M := F.t2
 local instance terminalConstantRankSigma : SigmaCompactSpace F.M := F.sigmaCompact
 local instance terminalConstantRankInhabited : Inhabited F.M := ⟨F.basepoint⟩
-local instance terminalConstantRankLocallyPathConnected :
-    LocallyPathConnectedSpace F.M := by
-  let _ : LocallyPathConnectedSpace H :=
-    I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
-  exact ChartedSpace.locallyPathConnectedSpace H F.M
 local instance terminalConstantRankSemilocallySimplyConnected :
     SemilocallySimplyConnectedSpace F.M :=
   manifold_semilocallySimplyConnectedSpace (I := I) (M := F.M)
