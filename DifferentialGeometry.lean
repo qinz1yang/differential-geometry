@@ -18401,6 +18401,7 @@ public import DifferentialGeometry.Geometry.Metric.Construction.TensorBumpTimeJe
 public import DifferentialGeometry.Geometry.Metric.Construction.TensorOpenExtension
 public import DifferentialGeometry.Geometry.Metric.ContinuousMetricFamilyQuadraticCloseness
 public import DifferentialGeometry.Geometry.Metric.Contraction.CometricDoubleTrace
+public import DifferentialGeometry.Geometry.Metric.Contraction.CometricDoubleTrace.Defs
 public import DifferentialGeometry.Geometry.Metric.Contraction.InteriorProduct
 public import DifferentialGeometry.Geometry.Metric.Convergence.AtlasDistance
 public import DifferentialGeometry.Geometry.Metric.Convergence.BackgroundJetComparison

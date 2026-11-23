@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Geometry.Metric.Contraction.CometricDoubleTrace.Defs
+
 public import DifferentialGeometry.Geometry.Connection.CovariantGradient.Defs
 public import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetricField
@@ -31,13 +33,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
-
-omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] [CompactSpace M]
-  [I.Boundaryless] [SigmaCompactSpace M] in
-noncomputable def modelRankCast {m n : ℕ} (h : m = n) :
-    Tensor0SBundle.Tensor0SModel m ℝ E →L[ℝ] Tensor0SBundle.Tensor0SModel n ℝ E :=
-  (ContinuousMultilinearMap.domDomCongrₗᵢ ℝ E ℝ
-    (finCongr h)).toContinuousLinearEquiv.toContinuousLinearMap
 
 omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] in
 @[simp] theorem modelRankCast_refl {m : ℕ} (T : Tensor0SBundle.Tensor0SModel m ℝ E) :
@@ -263,12 +258,6 @@ theorem tensor0SField_castRank_contMDiff {m n : ℕ} (h : m = n)
   refine hY.congr (fun x => ?_)
   simp only [modelRankCast_refl, Tensor0SBundle.Tensor0SSpace.ofModel_toModel]
 
-noncomputable def cometricLmodel (g₀ : SmoothRiemannianMetric I M) (x : M) :
-    Tensor0SBundle.Tensor0SModel 1 ℝ E →L[ℝ] E :=
-  (inverseMetricSharpFib (I := I) g₀ x).comp
-    (Tensor0SBundle.tensor0SSpaceContinuousLinearEquiv (𝕜 := ℝ) (I := I) 1
-      x).symm.toContinuousLinearMap
-
 omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 theorem cometricLmodel_covectorOfCLM_inner (g₁ : SmoothRiemannianMetric I M) (y : M)
@@ -288,14 +277,6 @@ theorem cometricLmodel_covectorOfCLM_inner (g₁ : SmoothRiemannianMetric I M) (
     φ (tangentSpaceModelContinuousLinearEquiv (I := I) y u)
   rw [Tensor0SBundle.model_covectorOfCLM_apply]
 
-noncomputable def modelDoubleTrace (s : ℕ) (L : Tensor0SBundle.Tensor0SModel 1 ℝ E →L[ℝ] E) :
-    Tensor0SBundle.Tensor0SModel (s + 2) ℝ E →L[ℝ] Tensor0SBundle.Tensor0SModel s ℝ E :=
-  ∑ k : Fin (Module.finrank ℝ E),
-    (Tensor0SBundle.modelInteriorProduct (𝕜 := ℝ) (E := E) s ((Module.finBasis ℝ E) k)).comp
-      (Tensor0SBundle.modelInteriorProduct (𝕜 := ℝ) (E := E) (s + 1)
-        (L (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-          ((Module.finBasis ℝ E).cDualBasis k))))
-
 omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] in
 theorem modelDoubleTrace_apply (s : ℕ) (L : Tensor0SBundle.Tensor0SModel 1 ℝ E →L[ℝ] E)
     (D : Tensor0SBundle.Tensor0SModel (s + 2) ℝ E) (m : Fin s → E) :
@@ -310,16 +291,6 @@ theorem modelDoubleTrace_apply (s : ℕ) (L : Tensor0SBundle.Tensor0SModel 1 ℝ
     ContinuousLinearMap.comp_apply]
   rfl
 
-noncomputable def ricciCometricDoubleTraceFib (g₀ : SmoothRiemannianMetric I M) (a : ℕ) (x : M) :
-    Tensor0SBundle.Tensor0SSpace (4 + a) I x →L[ℝ] Tensor0SBundle.Tensor0SSpace (2 + a) I x :=
-  (-2 : ℝ) •
-    (Tensor0SBundle.tensor0SSpaceContinuousLinearEquiv (I := I) (2 + a)
-      x).symm.toContinuousLinearMap.comp
-      ((modelDoubleTrace (E := E) (2 + a) (cometricLmodel (I := I) g₀ x)).comp
-        ((modelRankCast (E := E) (by omega : (4 + a) = (2 + a) + 2)).comp
-          (Tensor0SBundle.tensor0SSpaceContinuousLinearEquiv (I := I) (4 + a)
-            x).toContinuousLinearMap))
-
 omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 @[simp] theorem ricciCometricDoubleTraceFib_toModel (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
@@ -329,11 +300,6 @@ omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] [CompactSpace M] [I.Bound
       (-2 : ℝ) • modelDoubleTrace (E := E) (2 + a) (cometricLmodel (I := I) g₀ x)
         (modelRankCast (E := E) (by omega : (4 + a) = (2 + a) + 2)
           (Tensor0SBundle.Tensor0SSpace.toModel D)) := rfl
-
-noncomputable def raiseSlot0ModelL (s : ℕ) (L : Tensor0SBundle.Tensor0SModel 1 ℝ E →L[ℝ] E) :
-    Tensor0SBundle.Tensor0SModel (s + 2) ℝ E →L[ℝ] Tensor0SBundle.TensorRSModel 1 (s + 1) ℝ E :=
-  ContinuousLinearMap.flip
-    ((Tensor0SBundle.modelInteriorBilinear ℝ E (s + 1)).comp L)
 
 omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] in
 @[simp] theorem raiseSlot0ModelL_apply (s : ℕ) (L : Tensor0SBundle.Tensor0SModel 1 ℝ E →L[ℝ] E)
@@ -377,13 +343,6 @@ theorem model_contract_trace_raiseSlot0ModelL (s : ℕ)
         congr 1
         exact congrFun (Module.Basis.coe_dualBasis (Module.finBasis ℝ E)) i]
   rfl
-
-noncomputable def cometricRaiseSlot0Fib (g₀ : SmoothRiemannianMetric I M) (s : ℕ) (x : M) :
-    Tensor0SBundle.Tensor0SSpace (s + 2) I x →L[ℝ] Tensor0SBundle.TensorRSSpace 1 (s + 1) I x :=
-  (Tensor0SBundle.tensorRSSpaceContinuousLinearEquiv (I := I) 1 (s + 1)
-    x).symm.toContinuousLinearMap.comp
-    ((raiseSlot0ModelL (E := E) s (cometricLmodel (I := I) g₀ x)).comp
-      (Tensor0SBundle.tensor0SSpaceContinuousLinearEquiv (I := I) (s + 2) x).toContinuousLinearMap)
 
 omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
@@ -503,14 +462,6 @@ theorem ricciCometricDoubleTraceFib_contMDiff (g₀ : SmoothRiemannianMetric I M
   rw [contract_trace_unitZero_toModel (I := I) (2 + a) x
     (cometricRaiseSlot0Fib (I := I) g₀ (2 + a) x (Y' x))]
   congr 1
-
-noncomputable def cometricDoubleTraceFib (g₀ : SmoothRiemannianMetric I M) (p : ℕ) (x : M) :
-    Tensor0SBundle.Tensor0SSpace (p + 2) I x →L[ℝ] Tensor0SBundle.Tensor0SSpace p I x :=
-  (Tensor0SBundle.tensor0SSpaceContinuousLinearEquiv (I := I) p x).symm.toContinuousLinearMap.comp
-    ((modelDoubleTrace (E := E) p (cometricLmodel (I := I) g₀ x)).comp
-      ((modelRankCast (E := E) (rfl : (p + 2) = p + 2)).comp
-        (Tensor0SBundle.tensor0SSpaceContinuousLinearEquiv (I := I) (p + 2)
-          x).toContinuousLinearMap))
 
 omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
