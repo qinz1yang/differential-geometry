@@ -164,9 +164,9 @@ theorem isLocalDiffeomorphAt_chart_rad (hc : OrientedBallChart M.toClosedOriente
       open_target :=
         (ConnectedSumQuotient.seamChartX hc.toBallChart hd.toBallChart ha.1.toHomeomorph).open_target
       contMDiffOn_toFun :=
-        ConnectedSumQuotient.contMDiffOn_seamChartX hc.toBallChart hd.toBallChart ha.1 hseam
+        contMDiffOn_of_mem_maximalAtlas (IsManifold.subset_maximalAtlas (I := (𝓡 3)) (n := ∞) hseam)
       contMDiffOn_invFun :=
-        ConnectedSumQuotient.contMDiffOn_seamChartX_symm hc.toBallChart hd.toBallChart ha.1 hseam }
+        contMDiffOn_symm_of_mem_maximalAtlas (IsManifold.subset_maximalAtlas (I := (𝓡 3)) (n := ∞) hseam) }
   have hsrc : φ.source =
       (ConnectedSumQuotient.seamChartX hc.toBallChart hd.toBallChart ha.1.toHomeomorph).source :=
     rfl

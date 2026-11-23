@@ -54,7 +54,7 @@ theorem mfderiv_leftChart_symm_comp_interiorLeft
   have hsymmsmooth : ContMDiffOn (𝓡 3) (𝓡 3) ∞
       (leftChart c d aD.toHomeomorph hn3 f).symm
       (leftChart c d aD.toHomeomorph hn3 f).target :=
-    contMDiffOn_leftChart_symm c d aD f (hL f hf)
+    contMDiffOn_of_mem_maximalAtlas (IsManifold.subset_maximalAtlas (I := (𝓡 3)) (n := ∞) (hL f hf))
   have hmd_e : MDifferentiableAt (𝓡 3) 𝓘(ℝ, csModel)
       (leftChart c d aD.toHomeomorph hn3 f).symm (interiorLeft c d aD u) :=
     (hsymmsmooth.contMDiffAt
@@ -107,7 +107,7 @@ theorem mfderiv_rightChart_symm_comp_interiorRight
   have hsymmsmooth : ContMDiffOn (𝓡 3) (𝓡 3) ∞
       (rightChart c d aD.toHomeomorph hn3 g).symm
       (rightChart c d aD.toHomeomorph hn3 g).target :=
-    contMDiffOn_rightChart_symm c d aD g (hR g hg)
+    contMDiffOn_of_mem_maximalAtlas (IsManifold.subset_maximalAtlas (I := (𝓡 3)) (n := ∞) (hR g hg))
   have hmd_e : MDifferentiableAt (𝓡 3) 𝓘(ℝ, csModel)
       (rightChart c d aD.toHomeomorph hn3 g).symm (interiorRight c d aD v) :=
     (hsymmsmooth.contMDiffAt

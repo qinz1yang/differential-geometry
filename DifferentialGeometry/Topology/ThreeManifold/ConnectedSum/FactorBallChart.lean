@@ -162,12 +162,12 @@ theorem exists_ballChart_inr (c : BallChart 3 (𝓡 3) M) (d : BallChart 3 (𝓡
     have hLmem : L.symm ∈ atlas csModel (ConnectedSumQuotient c d a.toHomeomorph) :=
       ThreeManifold.ConnectedSum.SeamOrientation.mem_atlas_rightChart c d a.toHomeomorph g hgmem
     have hLon : ContMDiffOn (𝓡 3) (𝓡 3) ∞ L L.source :=
-      contMDiffOn_rightChart c d a g hLmem
+      contMDiffOn_symm_of_mem_maximalAtlas (IsManifold.subset_maximalAtlas (I := (𝓡 3)) (n := ∞) hLmem)
     have hLsymm : ContMDiffOn (𝓡 3) (𝓡 3) ∞ L.symm L.target :=
-      contMDiffOn_rightChart_symm c d a g hLmem
-    have hgon : ContMDiffOn (𝓡 3) (𝓡 3) ∞ g g.source := contMDiffOn_chart_of_mem g hgmem
+      contMDiffOn_of_mem_maximalAtlas (IsManifold.subset_maximalAtlas (I := (𝓡 3)) (n := ∞) hLmem)
+    have hgon : ContMDiffOn (𝓡 3) (𝓡 3) ∞ g g.source := contMDiffOn_of_mem_maximalAtlas (IsManifold.subset_maximalAtlas (I := (𝓡 3)) (n := ∞) hgmem)
     have hgsymm : ContMDiffOn (𝓡 3) (𝓡 3) ∞ g.symm g.target :=
-      contMDiffOn_chart_symm_of_mem g hgmem
+      contMDiffOn_symm_of_mem_maximalAtlas (IsManifold.subset_maximalAtlas (I := (𝓡 3)) (n := ∞) hgmem)
     have hqg : d'.chart x ∈ g.source := mem_chart_source csModel (d'.chart x)
     have hgq : g (d'.chart x) ∈ L.source := ⟨d'.chart x, ⟨hqg, hxint⟩, rfl⟩
     have hqT : d'.chart x ∈ (g.trans L).source := ⟨hqg, hgq⟩
@@ -263,12 +263,12 @@ theorem exists_ballChart_inl (c : BallChart 3 (𝓡 3) M) (d : BallChart 3 (𝓡
     have hLmem : L.symm ∈ atlas csModel (ConnectedSumQuotient c d a.toHomeomorph) :=
       ThreeManifold.ConnectedSum.SeamOrientation.mem_atlas_leftChart c d a.toHomeomorph g hgmem
     have hLon : ContMDiffOn (𝓡 3) (𝓡 3) ∞ L L.source :=
-      contMDiffOn_leftChart c d a g hLmem
+      contMDiffOn_symm_of_mem_maximalAtlas (IsManifold.subset_maximalAtlas (I := (𝓡 3)) (n := ∞) hLmem)
     have hLsymm : ContMDiffOn (𝓡 3) (𝓡 3) ∞ L.symm L.target :=
-      contMDiffOn_leftChart_symm c d a g hLmem
-    have hgon : ContMDiffOn (𝓡 3) (𝓡 3) ∞ g g.source := contMDiffOn_chart_of_mem g hgmem
+      contMDiffOn_of_mem_maximalAtlas (IsManifold.subset_maximalAtlas (I := (𝓡 3)) (n := ∞) hLmem)
+    have hgon : ContMDiffOn (𝓡 3) (𝓡 3) ∞ g g.source := contMDiffOn_of_mem_maximalAtlas (IsManifold.subset_maximalAtlas (I := (𝓡 3)) (n := ∞) hgmem)
     have hgsymm : ContMDiffOn (𝓡 3) (𝓡 3) ∞ g.symm g.target :=
-      contMDiffOn_chart_symm_of_mem g hgmem
+      contMDiffOn_symm_of_mem_maximalAtlas (IsManifold.subset_maximalAtlas (I := (𝓡 3)) (n := ∞) hgmem)
     have hqg : c'.chart x ∈ g.source := mem_chart_source csModel (c'.chart x)
     have hgq : g (c'.chart x) ∈ L.source := ⟨c'.chart x, ⟨hqg, hxint⟩, rfl⟩
     have hqT : c'.chart x ∈ (g.trans L).source := ⟨hqg, hgq⟩
