@@ -1,13 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ReferenceChange
-public import DifferentialGeometry.Geometry.Metric.Comparison.NormBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RecenteredScalarBoundReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ScalarComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedWitnessTransport
-public import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
-public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciRiemannNorm
-public import DifferentialGeometry.Analysis.Pinching.Admissible
 public import DifferentialGeometry.Geometry.Metric.Convergence.ScalarTransfer
 
 @[expose] public section

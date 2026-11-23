@@ -2,8 +2,6 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.FlowLayerAncientLimit
 public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
-public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
-public import DifferentialGeometry.Topology.FiberBundle.Separation
 
 @[expose] public section
 

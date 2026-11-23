@@ -1,9 +1,6 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessComparisonConstruction
-public import DifferentialGeometry.Geometry.TensorField.Functoriality.Pullback
-public import DifferentialGeometry.Geometry.Metric.Construction.TensorOpenExtension
-public import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessBallCapture
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PartialPullback

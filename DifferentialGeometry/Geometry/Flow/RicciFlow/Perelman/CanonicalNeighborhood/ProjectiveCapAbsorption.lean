@@ -3,7 +3,6 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapCollarDepth
 public import DifferentialGeometry.Geometry.Neck.ProjectivePresentation
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.BallComplementCylinder
-public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
