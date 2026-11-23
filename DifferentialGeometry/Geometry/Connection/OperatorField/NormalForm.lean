@@ -272,22 +272,21 @@ theorem operatorFieldComposition_zero_left (g : SmoothRiemannianMetric I M) (a b
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
     [SigmaCompactSpace M] [CompleteSpace E] in
-theorem operatorFieldComposition_neg_left (g : SmoothRiemannianMetric I M) (a b c : ℕ)
-    (Φ : SmoothCcTensor g b c) (W : SmoothCcTensor g a b) :
-    ccOperatorFieldComp (I := I) (M := M) g a b c (-Φ) W = -ccOperatorFieldComp (I := I) (M := M) g
-      a b c Φ W := by
-  have h := operatorFieldComposition_add_left (I := I) (M := M) g a b c Φ (-Φ) W
-  rw [add_neg_cancel, operatorFieldComposition_zero_left] at h
-  exact (neg_eq_of_add_eq_zero_right h.symm).symm
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
-    [SigmaCompactSpace M] [CompleteSpace E] in
 theorem operatorFieldComposition_sub_left (g : SmoothRiemannianMetric I M) (a b c : ℕ)
     (Φ₁ Φ₂ : SmoothCcTensor g b c) (W : SmoothCcTensor g a b) :
     ccOperatorFieldComp (I := I) (M := M) g a b c (Φ₁ - Φ₂) W =
       ccOperatorFieldComp (I := I) (M := M) g a b c Φ₁ W - ccOperatorFieldComp (I := I) (M := M) g a
         b c Φ₂ W := by
-  rw [sub_eq_add_neg, operatorFieldComposition_add_left, operatorFieldComposition_neg_left, sub_eq_add_neg]
+  have hneg : ccOperatorFieldComp (I := I) (M := M) g a b c (-Φ₂) W =
+      -ccOperatorFieldComp (I := I) (M := M) g a b c Φ₂ W := by
+    apply SmoothCcTensor.ext
+    apply ContMDiffSection.ext
+    intro x
+    change ((-Φ₂).toSection x).comp (W.toSection x) =
+      -((ccOperatorFieldComp (I := I) (M := M) g a b c Φ₂ W).toSection x)
+    rw [SmoothCcTensor.toSection_neg, operatorFieldComposition_toSection]
+    exact ContinuousLinearMap.neg_comp _ _
+  rw [sub_eq_add_neg, operatorFieldComposition_add_left, hneg, sub_eq_add_neg]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
     [SigmaCompactSpace M] [CompleteSpace E] in
