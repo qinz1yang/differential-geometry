@@ -12560,7 +12560,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeWindowD
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeWindowNeckCeilingDistance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargerBallAccuracy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargerBallCanonicalSupply
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabAnchorInputs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabCanonicalWitness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabClosure
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabClosure.Defs
@@ -12978,7 +12977,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PointedScala
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PointwiseCurvatureDerivativeBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PointwiseCurvatureDerivativeBoundBeyondTransition
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PointwiseGuardEventAnchor
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PointwiseGuardSlabAnchor
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PostCoverLeftShift
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PostMetricSmooth
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PostStageRight
@@ -13162,7 +13160,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SingleTimeCu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SingleTimeFam
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SingleTimeHLow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SlabForward
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SlabScalarWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SlabSeedFirstExit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SlabStayEstimate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SlabThreshold
