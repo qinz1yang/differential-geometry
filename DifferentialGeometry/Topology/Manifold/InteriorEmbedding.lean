@@ -12,20 +12,6 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology.Manifold
 
-private theorem ne_zero_of_surjective_real
-    {V : Type*} [AddCommGroup V] [Module ℝ V] [TopologicalSpace V]
-    {a : ℝ} (L : V →L[ℝ] TangentSpace 𝓘(ℝ, ℝ) a)
-    (h : Surjective L) : L ≠ 0 := by
-  intro hL
-  let t : TangentSpace 𝓘(ℝ, ℝ) a ≃L[ℝ] ℝ :=
-    NormedSpace.fromTangentSpace (𝕜 := ℝ) (E := ℝ) a
-  obtain ⟨v, hv⟩ := h (t.symm 1)
-  have h1 : (0 : TangentSpace 𝓘(ℝ, ℝ) a) = t.symm 1 := by
-    simpa [hL] using hv
-  have h2 : (0 : ℝ) = 1 := by
-    simpa using congrArg t h1
-  exact zero_ne_one h2
-
 theorem mfderiv_ne_zero_of_surjective_comp
     {EU HU U : Type*} [NormedAddCommGroup EU] [NormedSpace ℝ EU]
     [TopologicalSpace HU] {J : ModelWithCorners ℝ EU HU}
@@ -44,7 +30,13 @@ theorem mfderiv_ne_zero_of_surjective_comp
     mfderiv_comp u (hf.mdifferentiableAt hn) (he.mdifferentiableAt hn)
   have hL : mfderiv J 𝓘(ℝ, ℝ) (fun v : U => f (e v)) u = 0 := by
     rw [hcomp, h0, ContinuousLinearMap.zero_comp]
-  exact ne_zero_of_surjective_real _ hs hL
+  exact
+    letI : Nontrivial (TangentSpace (𝓘(ℝ, ℝ)) (f (e u))) :=
+      inferInstanceAs (Nontrivial ℝ)
+    (LinearMap.ne_zero_of_surjective hs) (by
+      ext x
+      exact congrArg (fun g : TangentSpace J u →L[ℝ]
+          TangentSpace (𝓘(ℝ, ℝ)) (f (e u)) => g x) hL)
 
 theorem mfderiv_ne_zero_of_surjective_restrict_open
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -53,8 +45,15 @@ theorem mfderiv_ne_zero_of_surjective_restrict_open
     {U : TopologicalSpace.Opens M} (f : M → ℝ) (u : U)
     (hs : Surjective (mfderiv I 𝓘(ℝ, ℝ) (fun v : U => f v) u)) :
     mfderiv I 𝓘(ℝ, ℝ) f u.1 ≠ 0 := by
-  have hL : mfderiv I 𝓘(ℝ, ℝ) (fun v : U => f v) u ≠ 0 :=
-    ne_zero_of_surjective_real _ hs
+  have hL : mfderiv I 𝓘(ℝ, ℝ) (fun v : U => f v) u ≠ 0 := by
+    intro hL0
+    exact
+      letI : Nontrivial (TangentSpace (𝓘(ℝ, ℝ)) (f u.1)) :=
+        inferInstanceAs (Nontrivial ℝ)
+      (LinearMap.ne_zero_of_surjective hs) (by
+        ext x
+        exact congrArg (fun g : TangentSpace I u →L[ℝ]
+            TangentSpace (𝓘(ℝ, ℝ)) (f u.1) => g x) hL0)
   rwa [DifferentialGeometry.mfderiv_restrict_open (I := I) f U u] at hL
 
 end DifferentialGeometry.Topology.Manifold
