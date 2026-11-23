@@ -7735,6 +7735,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Sou
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source.Cover
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.StageComparison
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.StageComparison.Basic
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.StageComparison.Defs
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.StageComparison.HigherRegularity
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.StageComparison.Map
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.StageComparison.MetricLimits

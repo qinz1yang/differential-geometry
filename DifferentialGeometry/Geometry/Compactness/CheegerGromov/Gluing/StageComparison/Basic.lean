@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.Inverse.DerivativePerturbat
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Construction.ChartSolution
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Construction.Support
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Convergence.StageRoot
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.StageComparison.Defs
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.StageComparison.Map
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
@@ -2141,47 +2142,6 @@ theorem cm_tail
 
 end BoundedGeometryNormalChartData
 
-def HasStageRootChartEquation
-    (inp : MetricCompactSeedWithDivisor (I := I) X)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData inp.decay inp.D P) {r : Real} (hr : 0 ≤ r)
-    (phi : Nat → Nat) (hphi : StrictMono phi)
-    (C0 : LiveSlot L inp.pack r → Set E)
-    (alpha : LiveSlot L inp.pack r)
-    (Phi3 : Nat → Nat → Nat → E → E)
-    (chart : NormalChartFamily (I := I) X :=
-      c2RadiusNormalChartFamily (I := I) X) : Prop :=
-  ∃ N : Nat, ∀ k ≥ N, ∀ l ≥ N, ∀ z ∈ C0 alpha,
-    let Lphi := L.subseq hphi
-    let Yk := X.obj (Lphi.φ k)
-    let Yl := X.obj (Lphi.φ l)
-    letI : TopologicalSpace Yk.M := Yk.topology
-    letI : ChartedSpace H Yk.M := Yk.charted
-    letI : IsManifold I ∞ Yk.M := Yk.smooth
-    letI : T2Space Yk.M := Yk.t2
-    letI : T2Space (TangentBundle I Yk.M) := Yk.t2TangentBundle
-    letI : TopologicalSpace Yl.M := Yl.topology
-    letI : ChartedSpace H Yl.M := Yl.charted
-    letI : IsManifold I ∞ Yl.M := Yl.smooth
-    letI : T2Space Yl.M := Yl.t2
-    letI : T2Space (TangentBundle I Yl.M) := Yl.t2TangentBundle
-    let chiK := chart (Lphi.φ k)
-      (seqCenterD inp.decay P Lphi k (alpha.1 : Nat))
-    let chiL := chart (Lphi.φ l)
-      (seqCenterD inp.decay P Lphi l (alpha.1 : Nat))
-    chiK.hom z ∈ Lphi.hatSourceBall inp.decay P r k →
-      chiL.inv
-          (stageComparisonMap inp P Lphi r hr k l
-            (chiK.hom z) (chart := chart)) =
-          Phi3 l k l z ∧
-        Phi3 l k l z ∈ Metric.ball 0 chiL.radius ∧
-        stageComparisonMap inp P Lphi r hr k l
-            (chiK.hom z) (chart := chart) =
-          chiL.hom (Phi3 l k l z) ∧
-        stageComparisonMap inp P Lphi r hr k l
-            (chiK.hom z) (chart := chart) ∈
-          chiL.hom.target
-
 theorem HasSupportedCenterMapConvergence.stage_root_tail
     (inp : MetricCompactnessAssumptions (I := I) X)
     (aMin : Real) (haMin : 0 < aMin)
@@ -2808,45 +2768,6 @@ theorem HasSupportedCenterMapConvergence.stage_jet_of_root
   · simpa only [chiK, Yk, Lphi] using htarget
   · simpa only [Psi] using hout
 
-def HasStageJetTail
-    (inp : MetricCompactSeedWithDivisor (I := I) X)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData inp.decay inp.D P) {r : Real} (hr : 0 ≤ r)
-    (phi : Nat → Nat) (hphi : StrictMono phi)
-    (C0 : LiveSlot L inp.pack r → Set E)
-    (R : Real) (p : Nat) (eps : Real)
-    (chart : NormalChartFamily (I := I) X :=
-      c2RadiusNormalChartFamily (I := I) X) : Prop :=
-  ∃ N : Nat, ∀ k ≥ N, ∀ l ≥ N,
-    ∀ alpha : LiveSlot L inp.pack r, ∀ z ∈ C0 alpha,
-      let Lphi := L.subseq hphi
-      let Yk := X.obj (Lphi.φ k)
-      let Yl := X.obj (Lphi.φ l)
-      letI : TopologicalSpace Yk.M := Yk.topology
-      letI : ChartedSpace H Yk.M := Yk.charted
-      letI : IsManifold I ∞ Yk.M := Yk.smooth
-      letI : T2Space Yk.M := Yk.t2
-      letI : T2Space (TangentBundle I Yk.M) := Yk.t2TangentBundle
-      letI : TopologicalSpace Yl.M := Yl.topology
-      letI : ChartedSpace H Yl.M := Yl.charted
-      letI : IsManifold I ∞ Yl.M := Yl.smooth
-      letI : T2Space Yl.M := Yl.t2
-      letI : T2Space (TangentBundle I Yl.M) := Yl.t2TangentBundle
-      let chiK := chart (Lphi.φ k)
-        (seqCenterD inp.decay P Lphi k (alpha.1 : Nat))
-      let chiL := chart (Lphi.φ l)
-        (seqCenterD inp.decay P Lphi l (alpha.1 : Nat))
-      let Fkl := fun w =>
-        chiL.inv
-          (stageComparisonMap inp P Lphi r hr k l
-            (chiK.hom w) (chart := chart))
-      z ∈ interior (C0 alpha) →
-      chiK.hom z ∈ Lphi.hatSourceBall inp.decay P R k →
-        stageComparisonMap inp P Lphi r hr k l
-            (chiK.hom z) (chart := chart) ∈ chiL.restrictBall.target ∧
-          ContDiffAt Real ∞ Fkl z ∧
-          ∀ j ≤ p, mapDerivNorm j Fkl id z ≤ eps
-
 theorem HasStageJetTail.subseq
     (inp : MetricCompactSeedWithDivisor (I := I) X)
     (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
@@ -3097,19 +3018,6 @@ theorem HasSupportedCenterMapConvergence.exists_stage_tail
   exact hdata.stage_jet_tail inp P L hr phi hphi U C0 C1 aInf Jinf
     Jbarinf e W PhiInf rootRho Phi3 hroot hread R hRr p eps heps
 
-def HasStageBaseTail
-    (inp : MetricCompactSeedWithDivisor (I := I) X)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData inp.decay inp.D P) {r : Real} (hr : 0 ≤ r)
-    (phi : Nat → Nat) (hphi : StrictMono phi)
-    (chart : NormalChartFamily (I := I) X :=
-      c2RadiusNormalChartFamily (I := I) X) : Prop :=
-  let Lphi := L.subseq hphi
-  ∀ᶠ k in Filter.atTop, ∀ l,
-    stageComparisonMap inp P Lphi r hr k l (chart := chart)
-        (X.obj (Lphi.φ k)).basepoint =
-      (X.obj (Lphi.φ l)).basepoint
-
 theorem HasStageBaseTail.subseq
     (inp : MetricCompactSeedWithDivisor (I := I) X)
     (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
@@ -3133,27 +3041,6 @@ theorem HasStageBaseTail.subseq
   rw [congrFun hmap _]
   simpa only [NetLimitData.subseq_phi, Function.comp_apply] using hk (ψ l)
 
-def HasStageMetricOn
-    (inp : MetricCompactSeedWithDivisor (I := I) X)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData inp.decay inp.D P) {r : Real}
-    (phi : Nat → Nat) (hphi : StrictMono phi)
-    (chart : NormalChartFamily (I := I) X)
-    (V C1 : LiveSlot L inp.pack r → Set E)
-    (gInf : LiveSlot L inp.pack r →
-      E → (E →L[Real] E →L[Real] Real)) : Prop :=
-  ∀ alpha,
-    let Lphi := L.subseq hphi
-    C1 alpha ⊆ V alpha ∧
-    ContDiffOn Real (∞ : WithTop ℕ∞) (gInf alpha) (V alpha) ∧
-    MapCInfConvergenceOnCompacts (V alpha)
-      (fun n => chart.metric (Lphi.φ n)
-        (seqCenterD inp.decay P Lphi n (alpha.1 : Nat)))
-      (gInf alpha) ∧
-    ∀ z ∈ V alpha, ∀ v : E,
-      (1 / 2 : Real) * ‖v‖ ^ 2 ≤ gInf alpha z v v ∧
-        gInf alpha z v v ≤ 2 * ‖v‖ ^ 2
-
 theorem HasStageMetricOn.subseq
     (inp : MetricCompactSeedWithDivisor (I := I) X)
     (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
@@ -3173,27 +3060,6 @@ theorem HasStageMetricOn.subseq
   simpa only [NetLimitData.subseq_phi, Function.comp_apply,
     seqCenterD_subseq] using
     hconv.comp_tendsto_atTop hψ.tendsto_atTop
-
-def HasStageJetConvergenceOn
-    (inp : MetricCompactSeedWithDivisor (I := I) X)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData inp.decay inp.D P) {r : Real} (hr : 0 ≤ r)
-    (phi : Nat → Nat) (hphi : StrictMono phi)
-    (chart : NormalChartFamily (I := I) X)
-    (V U C0 C1 : LiveSlot L inp.pack r → Set E)
-    (aInf : (alpha : LiveSlot L inp.pack r) →
-      Fin (inp.pack.A r) → E → Real)
-    (Jinf Jbarinf : (alpha : LiveSlot L inp.pack r) →
-      InterSlot L inp.pack r alpha → E → E)
-    (gInf : LiveSlot L inp.pack r →
-      E → (E →L[Real] E →L[Real] Real)) : Prop :=
-  HasSupportedCenterMapConvergenceOn (I := I) inp P L r hr phi hphi chart U C0 C1
-      aInf Jinf Jbarinf ∧
-  HasStageMetricOn inp P L phi hphi chart V C1 gInf ∧
-  (∀ R, R < r → ∀ p eps, 0 < eps →
-    HasStageJetTail inp P L hr phi hphi C0 R p eps
-      (chart := chart)) ∧
-  HasStageBaseTail inp P L hr phi hphi (chart := chart)
 
 theorem HasStageJetConvergenceOn.subseq
     (inp : MetricCompactSeedWithDivisor (I := I) X)
@@ -3223,39 +3089,6 @@ theorem HasStageJetConvergenceOn.subseq
   intro R hR p eps heps
   exact (hjets R hR p eps heps).subseq inp P L hr hphi
     C0 R p eps (chart := chart) (hψ := hψ)
-
-def HasStageJetConvergence
-    (inp : MetricCompactnessAssumptions (I := I) X)
-    (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
-    (L : NetLimitData inp.decay inp.D P) {r : Real} (hr : 0 ≤ r)
-    (phi : Nat → Nat) (hphi : StrictMono phi)
-    (U C0 C1 : LiveSlot L inp.pack r → Set E)
-    (aInf : (alpha : LiveSlot L inp.pack r) →
-      Fin (inp.pack.A r) → E → Real)
-    (Jinf Jbarinf : (alpha : LiveSlot L inp.pack r) →
-      InterSlot L inp.pack r alpha → E → E)
-    (gInf : LiveSlot L inp.pack r →
-      E → (E →L[Real] E →L[Real] Real)) : Prop :=
-  HasSupportedCenterMapConvergence (I := I) inp P L r hr phi hphi U C0 C1
-      aInf Jinf Jbarinf ∧
-  (∀ alpha,
-    let Lphi := L.subseq hphi
-    let Ralpha := L.rInf (alpha.1 : Nat) + 1
-    let Ualpha := Metric.ball (0 : E)
-      (inp.normalRadius.phaseRadius Ralpha)
-    C1 alpha ⊆ Ualpha ∧
-    ContDiffOn Real (∞ : WithTop ℕ∞) (gInf alpha) Ualpha ∧
-    MapCInfConvergenceOnCompacts Ualpha
-      (fun n => normalCoordMetric (I := I)
-        (X.obj (Lphi.φ n))
-        (seqCenterD inp.decay P Lphi n (alpha.1 : Nat)))
-      (gInf alpha) ∧
-    ∀ z ∈ Ualpha, ∀ v : E,
-      (1 / 2 : Real) * ‖v‖ ^ 2 ≤ gInf alpha z v v ∧
-        gInf alpha z v v ≤ 2 * ‖v‖ ^ 2) ∧
-  (∀ R, R < r → ∀ p eps, 0 < eps →
-    HasStageJetTail inp P L hr phi hphi C0 R p eps) ∧
-  HasStageBaseTail inp P L hr phi hphi
 
 theorem HasStageJetConvergence.subseq
     (inp : MetricCompactnessAssumptions (I := I) X)
