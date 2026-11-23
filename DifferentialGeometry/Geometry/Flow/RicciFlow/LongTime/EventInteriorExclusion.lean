@@ -26,9 +26,7 @@ open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
 namespace ObservedHistory
 
 theorem false_of_event_interior_selection_late_hamilton_ivey_kappa_only :
-    ∀ epsW : ℝ, ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
-    ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
-    ∀ C : ℝ, 1 ≤ C →
+    ∀ ε : ℝ, ∀ C : ℝ,
     (∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ}, (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) →
       {K : ℕ → RetainedCoreHistory.{u}} → {j : ∀ n, Fin (K n).eventCount} → {t : ℕ → ℝ} →
@@ -385,7 +383,7 @@ theorem false_of_event_interior_selection_late_hamilton_ivey_kappa_only :
                 ENNReal.ofReal (L n / Real.sqrt (R n))) →
       (hsel : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
       False := by
-  intro epsW ε hε hsmall hεW hεX hεN hεcone C hC hB'
+  intro ε C hB'
   refine fun {C1' C2' Ctime'} hC1 hC2 hCt => ?_
   intro Ctime phi hphi K Q T₀ p pF recordsK recordsF a₀ hHI hcanK hδF hacc hrad hord hscaleK
     hbirthA hpinchK0 hslabK Kh hKh σ y hpos R hRdef hRpos hRlt hQR hnotKs κd hκd hvolK aP haP hpinL

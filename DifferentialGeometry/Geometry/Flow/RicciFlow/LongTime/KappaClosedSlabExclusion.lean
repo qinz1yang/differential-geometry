@@ -26,8 +26,7 @@ open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
 namespace ObservedHistory
 
 theorem false_of_selection_event_slab_late_hamilton_ivey_closed_conditional_kappa_only_uniform :
-    ∀ epsW : ℝ, ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
-    ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
+    ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ coneAccuracy →
     ∀ C : ℝ, 1 ≤ C →
     (∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ},
@@ -359,7 +358,7 @@ theorem false_of_selection_event_slab_late_hamilton_ivey_closed_conditional_kapp
                 ENNReal.ofReal (L n / Real.sqrt (R n))) →
       (hsel : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
       False := by
-  intro epsW ε hε hsmall hεW hεX hεN hεcone C hC hB'
+  intro ε hε hsmall hεcone C hC hB'
   refine fun {C1' C2' Ctime'} hC1 hC2 hCt => ?_
   intro Ctime phi hphi K j t hjt htj Q T₀ p pF recordsK recordsF yG a₀ hHI hcanK hδF hacc hrad
     hord hscaleK hbirthA hpinchK0 hslabK hqR hnotK Kh hKh σ y R hσ hyG hRn hRpos κd hκd hvolK aP haP

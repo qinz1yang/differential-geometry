@@ -27,9 +27,7 @@ open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
 namespace ObservedHistory
 
 theorem canonicalLateTimeCore_of_joint_weak_noncollapsing_uniform :
-    ∀ epsW : ℝ, ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
-    ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
-    ∀ C : ℝ, 1 ≤ C →
+    ∀ ε : ℝ, ∀ C : ℝ,
     (∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ}, (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) →
       {K : ℕ → RetainedCoreHistory.{u}} →
@@ -472,7 +470,7 @@ theorem canonicalLateTimeCore_of_joint_weak_noncollapsing_uniform :
             ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ε C1 C2 (y k), W.capTubeHasNeckChart ε)) → False) →
       DifferentialGeometry.RicciFlow.LongTime.CanonicalLateTimeCore F ε C1 C2 Ctime := by
-  intro epsW ε hε hsmall' hεW hεX hεN hεcone C hC hB'
+  intro ε C hB'
   obtain ⟨Phi, hPhi, hK⟩ := KdataRescale.{u}
   intro C1 C2 Ctime hC1 hC2 hCt P g F q hanti hcan hder Ctime₀ T₀ Qt hT₀m hQm hgap hrest
   have evb : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),

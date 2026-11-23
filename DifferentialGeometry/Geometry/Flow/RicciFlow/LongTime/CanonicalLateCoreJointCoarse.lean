@@ -304,10 +304,9 @@ theorem canonicalLateCore_of_jointD_coarse :
   intro P g F q hanti hcan hder Ctime₀ T₀ Qt hT₀m hQm hgap hrest
   exact canonicalLateCore_of_joint_weak_noncollapsing_uniform.{u} LongTime.epsW.{u} ε hε hsmall hεW hεX hεN
     hεcone _ hC
-    (false_of_event_interior_selection_late_hamilton_ivey_kappa_only.{u} LongTime.epsW.{u} ε
-      hε hsmall hεW hεX hεN hεcone _ hC
-      (false_of_selection_event_slab_late_hamilton_ivey_closed_conditional_kappa_only_uniform.{u} LongTime.epsW.{u} ε
-        hε hsmall hεW hεX hεN hεcone _ hC
+    (false_of_event_interior_selection_late_hamilton_ivey_kappa_only.{u} ε _
+      (false_of_selection_event_slab_late_hamilton_ivey_closed_conditional_kappa_only_uniform.{u} ε
+        hε hsmall hεcone _ hC
         (false_of_selection_eventSlab_lateHamiltonIvey_prefix_with_explicit_constants.{u} LongTime.epsW.{u} ε hε hsmall
           hεW hεX hεN _ hC (hdec ε hε hεW))))
     hC1 hC2 hCt hanti hcan hder Ctime₀ T₀ Qt hT₀m hQm (hmap ε Ctime₀ T₀ Qt hgap) hrest
