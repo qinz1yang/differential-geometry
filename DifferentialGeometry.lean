@@ -13012,7 +13012,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledCone
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledFootprintAndKappa
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledHighScalarCapWindowResidualDefs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledHighScalarResidual
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledIncomingSlabScalarComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledLateWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledLocallyCanonicalFromRecentCutoff
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledNeckRadiusBound
