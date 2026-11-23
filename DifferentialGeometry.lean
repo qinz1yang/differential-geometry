@@ -1062,7 +1062,6 @@ public import DifferentialGeometry.Analysis.Complex.GradientRegularity
 public import DifferentialGeometry.Analysis.Complex.HolomorphicBoundaryRegularity
 public import DifferentialGeometry.Analysis.Complex.Inversion
 public import DifferentialGeometry.Analysis.Complex.LocalPower
-public import DifferentialGeometry.Analysis.Complex.LogarithmicGradient
 public import DifferentialGeometry.Analysis.Complex.Mobius
 public import DifferentialGeometry.Analysis.Complex.Norm
 public import DifferentialGeometry.Analysis.Complex.NormSq
