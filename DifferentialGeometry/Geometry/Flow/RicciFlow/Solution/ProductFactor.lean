@@ -22,13 +22,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M]
 
-omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] in
-set_option backward.isDefEq.respectTransparency false in
-private theorem mfderiv_prod_zero (x : M) (v : TangentSpace I x) :
-    mfderiv I (I.prod 𝓘(ℝ, ℝ)) (fun y : M => (y, (0 : ℝ))) x v = (v, 0) := by
-  exact congrArg (fun L => L v)
-    (mfderiv_prod_left (I := I) (I' := 𝓘(ℝ, ℝ)) (x₀ := x) (y₀ := (0 : ℝ)))
-
 set_option backward.isDefEq.respectTransparency false in
 private theorem metricRicciAt_prod_real_horizontal
     (g : SmoothRiemannianMetric I M) (x : M)
@@ -125,7 +118,7 @@ theorem isSolutionOn_sliceFst_of_prod_euclidean
     intro v
     change metricRicciAt (S.family.metric t) (x, 0)
       (fun i => mfderiv I (I.prod 𝓘(ℝ, ℝ)) Y x (v i)) = _
-    simp only [Y, mfderiv_prod_zero]
+    simp only [Y, mfderiv_prod_left]
     rw [hprod t ht]
     exact metricRicciAt_prod_real_horizontal (g t) x v
   · have hpull := tensor0SFamilyContinuousOnSet.pullback_of_contMDiff
@@ -136,7 +129,7 @@ theorem isSolutionOn_sliceFst_of_prod_euclidean
     intro v
     change metricRm04At (S.family.metric t) (x, 0)
       (fun i => mfderiv I (I.prod 𝓘(ℝ, ℝ)) Y x (v i)) = _
-    simp only [Y, mfderiv_prod_zero]
+    simp only [Y, mfderiv_prod_left]
     rw [hprod t ht]
     exact metricRm04At_prod_real_horizontal (g t) x v
 
