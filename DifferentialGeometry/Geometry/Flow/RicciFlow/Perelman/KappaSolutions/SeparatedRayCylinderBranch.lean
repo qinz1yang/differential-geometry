@@ -30,14 +30,8 @@ open CanonicalNeighborhood CanonicalNeighborhood
 universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted PointedFlowData.smooth
   PointedFlowData.t2 PointedFlowData.sigmaCompact
-private local instance sphereTwoC1 : IsManifold SphereModel 1 (Sphere 2) :=
-  IsManifold.of_le (n := ∞) (by decide)
-private local instance cylinderC1 : IsManifold Neck.CylinderModel 1 Neck.Cylinder :=
-  IsManifold.of_le (n := ∞) (by decide)
 
 variable {P : PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval}
-private local instance sourceC1 : IsManifold Topology.Manifold.ThreeSpaceModel 1 P.M :=
-  IsManifold.of_le (n := ∞) (by decide)
 
 private theorem ShrinkingCylinderCover.projection_eq_diagonal (C : ShrinkingCylinderCover P)
     (hdiag : C.DiagonalModel) (z : Neck.Cylinder) :
