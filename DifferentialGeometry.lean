@@ -16239,12 +16239,10 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jac
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.AlongGeodesic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.ClosedStart
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.Derivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.EventBaseGaussianBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.GaussianBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.Monotonicity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.ReducedJacobianContinuity
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.StageMonotonicity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.PoleAvoidance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.VariationalStrip
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Window
