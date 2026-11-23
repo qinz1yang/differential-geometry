@@ -38,28 +38,16 @@ private theorem integral_rpow_one_quarter :
   rw [integral_rpow (Or.inl (by norm_num : (-1 : ℝ) < (1 / 4)))]
   norm_num
 
-private theorem intervalIntegrable_rpow_neg_three_quarters :
-    IntervalIntegrable (fun s : ℝ => s ^ (-(3 / 4) : ℝ)) volume 0 1 :=
-  intervalIntegral.intervalIntegrable_rpow' (by norm_num : (-1 : ℝ) < -(3 / 4))
-
-private theorem intervalIntegrable_rpow_neg_one_quarter :
-    IntervalIntegrable (fun s : ℝ => s ^ (-(1 / 4) : ℝ)) volume 0 1 :=
-  intervalIntegral.intervalIntegrable_rpow' (by norm_num : (-1 : ℝ) < -(1 / 4))
-
-private theorem intervalIntegrable_rpow_one_quarter :
-    IntervalIntegrable (fun s : ℝ => s ^ ((1 / 4) : ℝ)) volume 0 1 :=
-  intervalIntegral.intervalIntegrable_rpow' (by norm_num : (-1 : ℝ) < (1 / 4))
-
 private theorem integral_weighted_sum :
     (∫ s in (0 : ℝ)..1, ((8 + Real.sqrt 3) * s ^ (-(3 / 4) : ℝ) +
         4 * Real.sqrt 3 * s ^ (-(1 / 4) : ℝ) + 3 * s ^ ((1 / 4) : ℝ))) =
       boundMajor := by
   have h1 : IntervalIntegrable (fun s : ℝ => (8 + Real.sqrt 3) * s ^ (-(3 / 4) : ℝ))
-      volume 0 1 := intervalIntegrable_rpow_neg_three_quarters.const_mul _
+      volume 0 1 := (intervalIntegral.intervalIntegrable_rpow' (by norm_num : (-1 : ℝ) < -(3 / 4))).const_mul _
   have h2 : IntervalIntegrable (fun s : ℝ => 4 * Real.sqrt 3 * s ^ (-(1 / 4) : ℝ))
-      volume 0 1 := intervalIntegrable_rpow_neg_one_quarter.const_mul _
+      volume 0 1 := (intervalIntegral.intervalIntegrable_rpow' (by norm_num : (-1 : ℝ) < -(1 / 4))).const_mul _
   have h3 : IntervalIntegrable (fun s : ℝ => 3 * s ^ ((1 / 4) : ℝ)) volume 0 1 :=
-    intervalIntegrable_rpow_one_quarter.const_mul _
+    (intervalIntegral.intervalIntegrable_rpow' (by norm_num : (-1 : ℝ) < (1 / 4))).const_mul _
   rw [intervalIntegral.integral_add (h1.add h2) h3, intervalIntegral.integral_add h1 h2,
     intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul,
     intervalIntegral.integral_const_mul, integral_rpow_neg_three_quarters,
@@ -79,12 +67,12 @@ private theorem integral_weightedIntegrand {Lm LM : ℝ} :
   have hsum : IntervalIntegrable
       (fun s : ℝ => (8 + Real.sqrt 3) * s ^ (-(3 / 4) : ℝ) +
         4 * Real.sqrt 3 * s ^ (-(1 / 4) : ℝ) + 3 * s ^ ((1 / 4) : ℝ)) volume 0 1 :=
-    ((intervalIntegrable_rpow_neg_three_quarters.const_mul _).add
-      (intervalIntegrable_rpow_neg_one_quarter.const_mul _)).add
-      (intervalIntegrable_rpow_one_quarter.const_mul _)
+    (((intervalIntegral.intervalIntegrable_rpow' (by norm_num : (-1 : ℝ) < -(3 / 4))).const_mul _).add
+      ((intervalIntegral.intervalIntegrable_rpow' (by norm_num : (-1 : ℝ) < -(1 / 4))).const_mul _)).add
+      ((intervalIntegral.intervalIntegrable_rpow' (by norm_num : (-1 : ℝ) < (1 / 4))).const_mul _)
   have htail : IntervalIntegrable
       (fun s : ℝ => Real.sqrt 3 * s ^ (-(3 / 4) : ℝ) * Real.sqrt (LM + 1)) volume 0 1 :=
-    (intervalIntegrable_rpow_neg_three_quarters.const_mul _).mul_const _
+    ((intervalIntegral.intervalIntegrable_rpow' (by norm_num : (-1 : ℝ) < -(3 / 4))).const_mul _).mul_const _
   simp only [weightedIntegrand]
   rw [intervalIntegral.integral_add (hsum.mul_const (Real.sqrt (Lm + 1))) htail,
     intervalIntegral.integral_mul_const, integral_weighted_tail,
@@ -95,12 +83,12 @@ private theorem intervalIntegrable_weightedIntegrand {Lm LM : ℝ} :
   have hsum : IntervalIntegrable
       (fun s : ℝ => (8 + Real.sqrt 3) * s ^ (-(3 / 4) : ℝ) +
         4 * Real.sqrt 3 * s ^ (-(1 / 4) : ℝ) + 3 * s ^ ((1 / 4) : ℝ)) volume 0 1 :=
-    ((intervalIntegrable_rpow_neg_three_quarters.const_mul _).add
-      (intervalIntegrable_rpow_neg_one_quarter.const_mul _)).add
-      (intervalIntegrable_rpow_one_quarter.const_mul _)
+    (((intervalIntegral.intervalIntegrable_rpow' (by norm_num : (-1 : ℝ) < -(3 / 4))).const_mul _).add
+      ((intervalIntegral.intervalIntegrable_rpow' (by norm_num : (-1 : ℝ) < -(1 / 4))).const_mul _)).add
+      ((intervalIntegral.intervalIntegrable_rpow' (by norm_num : (-1 : ℝ) < (1 / 4))).const_mul _)
   have htail : IntervalIntegrable
       (fun s : ℝ => Real.sqrt 3 * s ^ (-(3 / 4) : ℝ) * Real.sqrt (LM + 1)) volume 0 1 :=
-    (intervalIntegrable_rpow_neg_three_quarters.const_mul _).mul_const _
+    ((intervalIntegral.intervalIntegrable_rpow' (by norm_num : (-1 : ℝ) < -(3 / 4))).const_mul _).mul_const _
   exact (hsum.mul_const (Real.sqrt (Lm + 1))).add htail
 
 private theorem boundMajor_sq_add_boundMinor_sq_le :
