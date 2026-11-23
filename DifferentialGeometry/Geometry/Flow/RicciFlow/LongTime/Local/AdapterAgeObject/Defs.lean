@@ -6,6 +6,7 @@ public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Metric
 public import DifferentialGeometry.Geometry.Neck.StaticCap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRescaling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Field.Basic
 import all Mathlib.Algebra.Group.Basic
