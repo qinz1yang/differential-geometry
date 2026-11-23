@@ -8019,16 +8019,9 @@ public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.CalibratedCo
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.CalibratedRay
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.CorayGradient
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.MetricOppositeRays
-public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.OppositeBusemann
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.OppositeSumDifferentiability
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.RemoteLevel
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.ApproximateSupportConvexity
-public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.CalabiChartPhase
-public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.CalabiExponential
-public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.CalabiMaximum
-public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.CalabiMaximumPerturbation
-public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.CalabiPhase
-public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.CompactSmoothExtension
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.CoraySmoothSupport
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.DistanceEikonal
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.DistanceGerm
