@@ -6207,6 +6207,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeight
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightApproximation
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightChordEstimate
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightGeometry
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightGeometryCore
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightLevels
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightTransversal
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
