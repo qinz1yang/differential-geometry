@@ -30,21 +30,15 @@ local notation "Cylinder" => SphereTwo × ℝ
 local notation "CylinderI" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
 local notation "gS" => roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)
 
-private noncomputable def lineMul (c : ℝ) (hc : c ≠ 0) : ℝ ≃ₘ⟮𝓘(ℝ, ℝ), 𝓘(ℝ, ℝ)⟯ ℝ :=
-  (LinearEquiv.smulOfNeZero ℝ ℝ c hc).toContinuousLinearEquiv.toDiffeomorph
-
 private noncomputable def lineScale (c : ℝ) (hc : c ≠ 0) :
     Cylinder ≃ₘ⟮CylinderI, CylinderI⟯ Cylinder :=
-  (Diffeomorph.refl (𝓡 2) SphereTwo ∞).prodCongr (lineMul c hc)
-
-@[simp] private theorem lineMul_apply (c : ℝ) (hc : c ≠ 0) (s : ℝ) :
-    lineMul c hc s = c * s := rfl
+  (Diffeomorph.refl (𝓡 2) SphereTwo ∞).prodCongr (((LinearEquiv.smulOfNeZero ℝ ℝ c hc).toContinuousLinearEquiv.toDiffeomorph))
 
 @[simp] private theorem lineScale_apply (c : ℝ) (hc : c ≠ 0) (x : Cylinder) :
     lineScale c hc x = (x.1, c * x.2) := rfl
 
 private theorem lineMul_mfderiv (c : ℝ) (hc : c ≠ 0) (s : ℝ) :
-    mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (lineMul c hc : ℝ → ℝ) s =
+    mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (((LinearEquiv.smulOfNeZero ℝ ℝ c hc).toContinuousLinearEquiv.toDiffeomorph) : ℝ → ℝ) s =
       (LinearEquiv.smulOfNeZero ℝ ℝ c hc).toContinuousLinearEquiv.toContinuousLinearMap := by
   rw [mfderiv_eq_fderiv]
   change fderiv ℝ
@@ -55,7 +49,7 @@ private theorem lineMul_mfderiv (c : ℝ) (hc : c ≠ 0) (s : ℝ) :
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 private theorem lineMul_pullback_euclidean (c : ℝ) (hc : c ≠ 0) :
-    Diffeomorph.pullbackMetric (euclideanMetric (E := ℝ)) (lineMul c hc) =
+    Diffeomorph.pullbackMetric (euclideanMetric (E := ℝ)) (((LinearEquiv.smulOfNeZero ℝ ℝ c hc).toContinuousLinearEquiv.toDiffeomorph)) =
       scaleMetric (c ^ 2) (sq_pos_of_ne_zero hc) (euclideanMetric (E := ℝ)) := by
   apply SmoothRiemannianMetric.ext_inner
   intro s v w
